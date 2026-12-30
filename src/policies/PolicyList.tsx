@@ -5,14 +5,14 @@ import { useScenario } from '../curves/useScenario';
 import { InfoButton } from '../provenance/InfoButton';
 import type { StageClock } from '../stage/clock';
 import { useEntry, usePlaying } from '../stage/useClock';
-import { answerOf, doesNothing, hiredAt, OFFERED } from './answers';
+import { answerOf, doesNothing, OFFERED } from './answers';
 import { useOther } from '../stage/other';
-import { formatPeople } from '../app/format';
 import { billOf, billParts, debtRange } from './bill';
 import { BillPanel } from './BillPanel';
+import { lineOf } from './brings';
+import { Pieces } from './Pieces';
 import { useAnswers, useDifference } from './useAnswers';
-import { debtWords, paidWords, SHORT } from './words';
-import type { Piece } from './words';
+import { debtWords, SHORT } from './words';
 import { usePanel } from './panel';
 import styles from './policies.module.css';
 
@@ -24,35 +24,6 @@ interface Props {
   readonly caption: ReactNode;
   /** On a phone: a sheet from below over the charts, so that rows and places stay in sight. */
   readonly sheet?: boolean;
-}
-
-/** Amounts strong, the rest as it is. */
-function Pieces({ pieces }: { readonly pieces: readonly Piece[] }) {
-  // Keyed by where each amount begins in the sentence.
-  let at = 0;
-  return pieces.map(piece => {
-    const text = typeof piece === 'string' ? piece : piece.strong;
-    const begins = at;
-    at += text.length;
-    return typeof piece === 'string' ? piece : <b key={begins}>{text}</b>;
-  });
-}
-
-/** "Here 5.7m are hired, 2.0m others go: 3.7m more work.", from both runs in this month, so that the three add up. */
-function hiredWords(run: Run, without: Run, entry: number): string {
-  const { hired } = hiredAt(run, entry);
-  if (hired < 500) {
-    return '';
-  }
-  const at = (of: Run) =>
-    of.metrics.employed.values[Math.min(entry, of.metrics.employed.values.length - 1)] ?? 0;
-  const more = at(run) - at(without);
-  const people = (value: number) => formatPeople(Math.abs(value), 'short', { steady: true });
-  const result = `${people(more)} ${more >= 0 ? 'more' : 'fewer'} work.`;
-  const gone = hired - more;
-  return gone < 500
-    ? ` Here ${people(hired)} are hired, and ${result}`
-    : ` Here ${people(hired)} are hired, ${people(gone)} others go: ${result}`;
 }
 
 /** After the last step of the arrow keys, before the run follows. */
@@ -82,7 +53,7 @@ export function PolicyList({ run, clock, place, caption, sheet = false }: Props)
     shown && without
       ? { ...billOf(shown, without), debt: billParts(shown, without).debt }
       : undefined;
-  const range = without ? debtRange(ranges, without) : undefined;
+  const range = debtRange(ranges);
 
   const backToPill = useCallback(() => {
     closeList();
@@ -201,10 +172,10 @@ export function PolicyList({ run, clock, place, caption, sheet = false }: Props)
           <div className={styles.caption}>{caption}</div>
         ) : chosen ? (
           <div className={styles.sentences}>
-            {bill ? (
+            {bill && shown && without ? (
               <>
                 <p>
-                  <Pieces pieces={paidWords(chosen.id, bill, range)} />
+                  <Pieces pieces={[...lineOf(chosen.id, shown, without, ranges), '.']} />
                 </p>
                 <p>
                   <Pieces pieces={debtWords(bill, range)} />
@@ -218,11 +189,7 @@ export function PolicyList({ run, clock, place, caption, sheet = false }: Props)
                 ? chosen.id === 'profitTax'
                   ? 'Changes nothing here: profits don’t rise in this run.'
                   : 'Changes nothing here: it pays out nothing in this run.'
-                : `Disputed: ${SHORT[chosen.id].disputed}${
-                    chosen.id === 'publicJobs' && shown && without
-                      ? hiredWords(shown, without, entry)
-                      : ''
-                  }`}
+                : `Disputed: ${SHORT[chosen.id].disputed}`}
             </p>
           </div>
         ) : (

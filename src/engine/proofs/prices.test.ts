@@ -133,11 +133,8 @@ describe('a price level that is only scaled', () => {
 });
 
 describe('debts owed in money', () => {
-  const causeOf = (
-    run: Run,
-    metric: 'publicDebt' | 'consumption' | 'mortgageDefaults',
-    id: string,
-  ) => run.metrics[metric].causes.find(cause => cause.id === id)?.values;
+  const causeOf = (run: Run, metric: 'debtOwed' | 'consumption' | 'mortgageDefaults', id: string) =>
+    run.metrics[metric].causes.find(cause => cause.id === id)?.values;
 
   // Theory: a debt is owed in money. When prices go from P_(m-1) to P_m the debt of last month weighs P_(m-1)/P_m as much in
   // prices of the start, so the part of the state's debt due to prices is the running sum of D_(m-1) (P_(m-1)/P_m - 1) (D2p).
@@ -154,8 +151,8 @@ describe('debts owed in money', () => {
         continue;
       }
       const P = run.money.priceLevel.values;
-      const debt = run.metrics.publicDebt.values;
-      const prices = causeOf(run, 'publicDebt', 'prices')!;
+      const debt = run.metrics.debtOwed.values;
+      const prices = causeOf(run, 'debtOwed', 'prices')!;
       let sum = 0;
       const d2 = firstMonth(run, m => {
         if (m > 0) {

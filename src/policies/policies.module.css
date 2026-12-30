@@ -87,6 +87,32 @@
   font-weight: 400;
 }
 
+/* The name of the answer, and under it in small what it costs and brings, as the list has its names. */
+.pill > span,
+.pill > span > span,
+.pill small {
+  display: block;
+}
+
+.pill > span {
+  line-height: 18px;
+}
+
+.pill:has(small) {
+  /* The × beside it and the margins of a phone. Its words never widen the page. */
+  max-width: calc(100vw / var(--scale, 1) - 68px);
+  min-width: 0;
+  padding: 0 14px;
+}
+
+.pill small {
+  overflow: hidden;
+  font-size: 12px;
+  line-height: 15px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
 .takeBack,
 .close {
   display: grid;
@@ -282,6 +308,13 @@
 
   .takeBack {
     color: var(--on-deep);
+  }
+}
+
+/* The longest line, "$800bn by 2045, 476,000 fewer without income", on the narrowest phones. */
+@media (max-width: 380px) {
+  .pill small {
+    font-size: 11px;
   }
 }
 

@@ -79,7 +79,11 @@ describe('direction', () => {
   // and more of the same loss never raises them (M3). It is not a theorem of all models: where the jobless spend almost
   // as before and owners spend much of the profit, spending could rise. With the effects as they are it holds.
   it('M3 more jobs lost, with output kept at most 1, never raise GDP or capacity', async () => {
-    for (const one of await drawCases(24, 501)) {
+    // Each case as drawn and with none of the output kept, where freed people can't make anything more.
+    const drawn = await drawCases(24, 501);
+    const without = drawn.map(one => ({ ...one, scenario: { ...one.scenario, outputKept: 0 } }));
+    for (const one of [...drawn, ...without]) {
+      const kept = one.scenario.outputKept;
       const [half, full, more] = await Promise.all(
         [0.5, 1, 1.5].map(scale => runOf(lossesOnly(one, scale))),
       );
@@ -87,11 +91,14 @@ describe('direction', () => {
         const { baseline } = full!.metrics[id];
         // Not what worry takes from capacity: it follows how fast unemployment rises, so after an earlier and larger loss people may
         // already be calmer than after a smaller one. Nor people hired beyond the start because sales rose: where machines keep
-        // the output of the jobs they took, the people they freed make something more once customers want it. GDP has no such
-        // part, so for GDP nothing is left out.
+        // the output of the jobs they took, the people they freed make something more once customers want it. Where no output
+        // is kept, whoever is hired left a place that stands empty, so nothing is left out. GDP has no such part either.
         const apartFrom = (run: Run, k: number): number =>
           run.metrics[id].causes
-            .filter(cause => cause.id === 'worry' || (id === 'capacity' && cause.id === 'grown'))
+            .filter(
+              cause =>
+                cause.id === 'worry' || (id === 'capacity' && kept > 0 && cause.id === 'grown'),
+            )
             .reduce((sum, { values }) => sum + values[k]!, 0);
         const at = (run: Run, k: number): number => run.metrics[id].values[k]! - apartFrom(run, k);
         const m = firstMonth(

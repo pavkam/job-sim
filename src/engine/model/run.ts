@@ -264,6 +264,7 @@ export function beginRun(
       debtInterest,
     policyCost: 0,
     budgetBalance: share('government_balance'),
+    debtOwed: share('public_debt'),
     publicDebt: fact('public_debt'),
     crimeCost: share('business_crime_cost'),
     insuranceLosses: share('insured_theft_losses'),
@@ -342,6 +343,7 @@ export function beginRun(
     shock,
     lostToSales,
     atWork,
+    filled,
     filledPay,
     sales,
     jobSales,
@@ -416,10 +418,7 @@ export function beginRun(
     unemployment0: base.unemploymentRate,
     months,
   });
-  const currency = beginMoney(definition.money.use, {
-    // Where no rate is known it does not matter: under 'none' nothing reads it.
-    policyRate0: () => factOf(country, 'policy_rate')?.value ?? 0,
-    unionWeight: () => factOf(country, 'union_gdp_weight')?.value ?? 0,
+  const currency = beginMoney(definition.money.currency, {
     effects,
     gdp0,
     consumption0: start.consumption,
@@ -430,7 +429,6 @@ export function beginRun(
       return now === undefined || expected === undefined ? undefined : now - expected;
     },
     months,
-    regime: 'fact' in definition.money.why ? definition.money.why.fact.category : undefined,
     // Read from the month before: output runs after money.
     savedPay: () => production.savedPay(),
     // Where FIGARO has no table, the share of all goods used that is made abroad stands in, as for machines.
@@ -462,6 +460,7 @@ export function beginRun(
     income,
     jobs0,
     shock,
+    filled,
     filledPay,
     lostToSales,
     sales,
@@ -486,7 +485,7 @@ export function beginRun(
   const demand = beginDemand(e, { start, gdp0, spentOfMore, ownedAbroad, abroad });
   const state = beginState(e, {
     start,
-    taxes,
+    taxes: definition.taxation.rule({ brings: taxes, onIncome: e.incomeTax }),
     kept,
     priceLevel: () => moneyLast?.priceLevel ?? 1,
     gdp0,

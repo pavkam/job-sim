@@ -149,6 +149,7 @@ const FACTS: Readonly<Record<MetricId, readonly IndicatorId[]>> = {
   otherStateSpending: ['gdp', 'government_spending'],
   policyCost: ['gdp'],
   budgetBalance: ['gdp', 'government_balance'],
+  debtOwed: ['gdp', 'public_debt'],
   publicDebt: ['gdp', 'public_debt'],
   crimeCost: ['gdp', 'business_crime_cost'],
   insuranceLosses: ['gdp', 'insured_theft_losses'],
@@ -396,11 +397,18 @@ const EQUATIONS_OF: Partial<Record<MetricId, readonly { label: string; says: str
     { label: 'W1', says: 'Pay follows how many look for the same kind of work: the wage curve' },
   ],
   taxRevenue: [{ label: 'W8', says: 'Tax on pay follows the jobs and the pay per job' }],
+  debtOwed: [
+    {
+      label: 'C12',
+      says: 'A year’s deficit adds to the debt, a twelfth each month. What rescuing banks costs comes on top',
+    },
+  ],
   publicDebt: [
     {
       label: 'C12',
       says: 'A year’s deficit adds to the debt, a twelfth each month. What rescuing banks costs comes on top',
     },
+    { label: 'C12b', says: 'It is held against the GDP of the same month, not of the start' },
   ],
   interestCost: [{ label: 'C13', says: 'New debt costs the interest after inflation' }],
 };

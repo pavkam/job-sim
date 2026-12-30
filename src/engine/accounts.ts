@@ -1,0 +1,142 @@
+/**
+ * Where the money of a run goes, read off a finished run. Nothing here changes a run.
+ *
+ * Two accounts. `wherePayGoes` follows the pay that people no longer earn to whoever has it now. `lendingOf` asks whether each
+ * payment has a payer and a receiver: what a country doesn't spend, it lends abroad. All amounts are dollars a year against the
+ * start, in prices of the start.
+ */
+import type { MetricId, Run } from '../contract';
+
+const change = (run: Run, id: MetricId, month: number): number =>
+  run.metrics[id].values[month]! - run.metrics[id].baseline;
+/** What one cause made of a series by this month. Nothing where the series has no such cause. */
+const part = (run: Run, id: MetricId, cause: string, month: number): number =>
+  run.metrics[id].causes.find(one => one.id === cause)?.values[month] ?? 0;
+
+/** The pay that people no longer earn, and where it is instead. The parts add up to `lost`. */
+export interface PayGoes {
+  /** Pay in money that is gone. Below zero where people earn more than at the start. */
+  readonly lost: number;
+  /** Comes back to those who work, as goods that got cheaper. */
+  readonly cheaper: number;
+  /** Nobody has it: it was pay for what is no longer made. */
+  readonly notMade: number;
+  /** Paid abroad for the machines that do the work. */
+  readonly machinesAbroad: number;
+  /** The state has it, from taxes on profits and on what is bought. Below zero where these fall. */
+  readonly taxes: number;
+  /** Belongs to owners abroad. */
+  readonly ownersAbroad: number;
+  /** Belongs to owners here, who spend it. */
+  readonly ownersSpend: number;
+  /** Belongs to owners here, who keep it, themselves or in their companies. */
+  readonly ownersKeep: number;
+  /** What the state pays companies on top, which no pay was lost for. Below zero, since it takes from the sum. */
+  readonly subsidies: number;
+}
+
+/** What is left of a change in profits for the owners, after the taxes on profits and on what companies sell. */
+export function leftForOwners(run: Run, month: number): number {
+  // Profits are GDP less pay, and GDP counts goods at what buyers pay for them. The tax in that price is never the owners'.
+  return (
+    change(run, 'profits', month) -
+    change(run, 'taxOnProfits', month) -
+    change(run, 'taxOnSpending', month)
+  );
+}
+
+/** `ownedAbroad`: the part of the country's profits that belongs to owners abroad (`profit_owned_abroad`). */
+export function wherePayGoes(run: Run, month: number, ownedAbroad: number): PayGoes {
+  const cheaper = part(run, 'labourIncome', 'prices', month);
+  const machinesAbroad = -part(run, 'gdp', 'machines', month);
+  const owners = leftForOwners(run, month);
+  const spent =
+    part(run, 'consumption', 'owners', month) + part(run, 'consumption', 'ownersAbroad', month);
+  return {
+    lost: cheaper - change(run, 'labourIncome', month),
+    cheaper,
+    notMade: -change(run, 'gdp', month) - machinesAbroad,
+    machinesAbroad,
+    taxes: change(run, 'taxOnProfits', month) + change(run, 'taxOnSpending', month),
+    ownersAbroad: ownedAbroad * owners,
+    ownersSpend: spent,
+    ownersKeep: (1 - ownedAbroad) * owners - spent,
+    subsidies: -part(run, 'profits', 'policy', month),
+  };
+}
+
+/**
+ * Paid for machines that are made and run in the country itself, by the companies that use them to those that make them. It is part
+ * of what owners here have, since makers belong to them. `imported`: the part of machines bought abroad (`machine_import_share`).
+ */
+export function machinesMadeHere(run: Run, month: number, imported: number): number {
+  return imported > 0 ? (-part(run, 'gdp', 'machines', month) * (1 - imported)) / imported : 0;
+}
+
+/** What owners here have more by each month than without the shock, because they didn't spend it: a twelfth of a year's each month. */
+export function keptByOwners(run: Run, ownedAbroad: number): Float64Array {
+  const kept = new Float64Array(run.months + 1);
+  for (let m = 1; m <= run.months; m++) {
+    kept[m] = kept[m - 1]! + wherePayGoes(run, m, ownedAbroad).ownersKeep / 12;
+  }
+  return kept;
+}
+
+/** What each part of the country lends to the others, or borrows below zero, against the start. */
+export interface Lending {
+  /** Households and companies: what they earn after taxes and payments from the state, less what they buy. */
+  readonly households: number;
+  readonly state: number;
+  /** What the country sells abroad less what it buys there. */
+  readonly abroad: number;
+  /** What the state pays that nobody in the run gets. With these, lending here is what is lent abroad. */
+  readonly nobodyGets: {
+    readonly health: number;
+    readonly policing: number;
+    readonly interest: number;
+    readonly policy: number;
+    /** Paid for goods that could not be made or were destroyed. */
+    readonly undelivered: number;
+  };
+}
+
+/** What the state buys and what is sold abroad at the start, as shares of GDP (`government_consumption`, `exports`). */
+export interface BoughtAtStart {
+  readonly state: number;
+  readonly exports: number;
+}
+
+/** For a run of one country, where owners abroad count as part of its companies until what they get is booked. */
+export function lendingOf(run: Run, month: number, bought: BoughtAtStart): Lending {
+  const of = (id: MetricId): number => change(run, id, month);
+  const levy = part(run, 'taxOnProfits', 'policy', month);
+  const made = part(run, 'gdp', 'policy', month);
+  const subsidies = part(run, 'profits', 'policy', month);
+  // Goods that are missing are missing for the state and for buyers abroad alike. Those abroad don't pay for them, the state does.
+  const soldAbroad = bought.exports * run.metrics.gdp.baseline + part(run, 'gdp', 'abroad', month);
+  const forState = bought.state * run.metrics.gdp.baseline;
+  const both = forState + soldAbroad;
+  const undelivered = both > 0 ? (-part(run, 'gdp', 'missing', month) * forState) / both : 0;
+  return {
+    households:
+      of('labourIncome') +
+      of('profits') -
+      of('taxRevenue') +
+      of('welfareCost') +
+      levy -
+      of('consumption') -
+      of('investment'),
+    state: of('budgetBalance'),
+    abroad: ['abroad', 'imports', 'machines', 'missing'].reduce(
+      (sum, cause) => sum + part(run, 'gdp', cause, month),
+      undelivered,
+    ),
+    nobodyGets: {
+      health: of('healthCost'),
+      policing: of('policingCost'),
+      interest: of('interestCost'),
+      policy: of('policyCost') - levy - made - subsidies,
+      undelivered,
+    },
+  };
+}

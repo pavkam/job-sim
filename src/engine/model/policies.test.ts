@@ -436,10 +436,8 @@ describe('what an answer costs in the end', () => {
           (sum, value, month) => sum + value - without.metrics[id].values[month]!,
           0,
         ) / 12;
-      /** Kept as shares of a year of GDP. */
-      const atEnd = (id: 'bankRescue' | 'publicDebt'): number =>
-        (withIt.metrics[id].values.at(-1)! - without.metrics[id].values.at(-1)!) *
-        without.metrics.gdp.baseline;
+      const atEnd = (id: 'bankRescue' | 'debtOwed'): number =>
+        withIt.metrics[id].values.at(-1)! - without.metrics[id].values.at(-1)!;
       const parts =
         over('policyCost') +
         over('welfareCost') +
@@ -447,8 +445,9 @@ describe('what an answer costs in the end', () => {
         over('policingCost') +
         over('interestCost') -
         over('taxRevenue') +
-        atEnd('bankRescue');
-      const owed = atEnd('publicDebt');
+        // Kept as a share of a year of GDP.
+        atEnd('bankRescue') * without.metrics.gdp.baseline;
+      const owed = atEnd('debtOwed');
       expect(Math.abs(parts - owed)).toBeLessThan(1e-6 * without.metrics.gdp.baseline);
     },
   );

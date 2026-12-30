@@ -20,6 +20,7 @@ import {
   type WorldRun,
 } from '../contract';
 import { beyondLimits, beyondReal } from './model/beyond';
+import { debtOfAll } from './model/debt';
 import { beyondSpans } from './model/spans';
 import type { Abroad, Simulation } from './model/run';
 import { linkOwners } from './owners';
@@ -237,6 +238,7 @@ export function beginWorld(
       }),
     );
     metrics.unemploymentRate = ofAllPeople(metrics.unemploymentRate, people);
+    metrics.publicDebt = debtOfAll(metrics);
     for (const { id } of METRICS) {
       metrics[id] = withAllOwners(metrics[id]);
     }

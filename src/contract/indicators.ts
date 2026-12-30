@@ -924,6 +924,15 @@ export const INDICATORS = [
     what: 'Bonds of all issuers of this partner held here, at market value, end of year',
   },
   {
+    id: 'owns_companies_in',
+    unit: 'usd',
+    // The kind direct of foreign_assets_share_gdp is its total, counted another way: the note on other gives the gap.
+    by: 'country',
+    topic: 'economy',
+    need: 'app',
+    what: 'Companies of this partner that are owned or part-owned from here, a tenth or more, end of year',
+  },
+  {
     id: 'homicide_rate',
     unit: 'per_100k',
     by: '',
@@ -1133,6 +1142,30 @@ export const INDICATORS = [
     what: 'Share of the workers of this group who are not citizens of the country',
   },
   {
+    id: 'job_tied_stay_share',
+    unit: 'share',
+    by: '',
+    topic: 'labour',
+    need: 'app',
+    what: 'Share of the workers without citizenship whose right to stay depends on their job',
+  },
+  {
+    id: 'must_leave_months',
+    unit: 'months',
+    by: '',
+    topic: 'labour',
+    need: 'app',
+    what: 'Months that a worker from abroad whose stay depends on the job may stay after losing it',
+  },
+  {
+    id: 'noncitizen_mean_age',
+    unit: 'years',
+    by: '',
+    topic: 'labour',
+    need: 'app',
+    what: 'Average age of the workers who are not citizens of the country',
+  },
+  {
     id: 'migrant_origin',
     unit: 'share',
     by: 'country',
@@ -1155,6 +1188,23 @@ export const INDICATORS = [
     topic: 'economy',
     need: 'app',
     what: 'Value of the shares of companies listed at home',
+  },
+  {
+    id: 'exports_billed_in',
+    unit: 'share',
+    // USD, EUR, own and other. No row for own where the dollar or the euro is the country's own money.
+    by: 'currency',
+    topic: 'economy',
+    need: 'app',
+    what: 'Share of the goods sold abroad that is billed in this currency',
+  },
+  {
+    id: 'imports_billed_in',
+    unit: 'share',
+    by: 'currency',
+    topic: 'economy',
+    need: 'app',
+    what: 'Share of the goods bought abroad that is billed in this currency',
   },
   {
     id: 'reserve_currency_share',
@@ -1180,6 +1230,92 @@ export const INDICATORS = [
     topic: 'economy',
     need: 'app',
     what: "Share of the state's debt owed to people, banks, funds and governments abroad",
+  },
+  {
+    id: 'public_debt_held_by',
+    unit: 'share',
+    // All from one table where there is one, so abroad can differ from public_debt_held_abroad. Take this one where it is known.
+    by: 'holder',
+    topic: 'economy',
+    need: 'app',
+    what: 'To whom the state owes its debt: abroad, the central bank, banks, funds and others. They add up to 1',
+  },
+  {
+    id: 'foreign_debt_in_currency',
+    unit: 'share',
+    // USD, EUR, own and other. No row for own where the dollar or the euro is the country's own money.
+    by: 'currency',
+    topic: 'economy',
+    need: 'app',
+    what: 'Share of all debt owed abroad, by the state, banks and companies, that is in this currency',
+  },
+  {
+    id: 'state_foreign_debt_in_currency',
+    unit: 'share',
+    // USD, EUR and other. Debt in the country's own money has no line in the source and sits in other. Take foreign_debt_in_currency where it is known.
+    by: 'currency',
+    topic: 'economy',
+    need: 'app',
+    what: "Share of the state's long-term debt abroad that is in this currency",
+  },
+  {
+    id: 'foreign_assets_share_gdp',
+    unit: 'share_of_gdp',
+    // all, direct, shares, bonds, loans, reserves and derivatives. The kinds add up to all.
+    by: 'claim',
+    topic: 'economy',
+    need: 'app',
+    what: 'What the country owns abroad at the end of the year, by kind',
+  },
+  {
+    id: 'foreign_liabilities_share_gdp',
+    unit: 'share_of_gdp',
+    by: 'claim',
+    topic: 'economy',
+    need: 'app',
+    what: 'What the rest of the world owns in the country at the end of the year, by kind',
+  },
+  {
+    id: 'investment_income_received_share_gdp',
+    unit: 'share_of_gdp',
+    by: 'claim',
+    topic: 'economy',
+    need: 'app',
+    what: 'Interest, dividends and profits that the country earned abroad in the year, by kind',
+  },
+  {
+    id: 'investment_income_paid_share_gdp',
+    unit: 'share_of_gdp',
+    by: 'claim',
+    topic: 'economy',
+    need: 'app',
+    what: 'Interest, dividends and profits that the country paid to the rest of the world in the year, by kind',
+  },
+  {
+    id: 'household_buys_share',
+    unit: 'share',
+    by: 'sector',
+    topic: 'economy',
+    need: 'app',
+    what: 'Share of what households buy that this kind of business makes, at home or abroad',
+  },
+  {
+    id: 'household_import_share',
+    unit: 'share',
+    by: 'sector',
+    topic: 'economy',
+    need: 'app',
+    what: 'Share of what households buy from this kind of business that is made abroad',
+  },
+  {
+    id: 'state_foreign_assets_share_gdp',
+    unit: 'share_of_gdp',
+    // Without the reserves of the central bank, and without a fund that the country counts outside the state. It overlaps with
+    // swf_assets_share_gdp (Norway 386% and 423% of GDP): take the fund where it is above 0, else this, never both added.
+    by: '',
+    topic: 'economy',
+    need: 'app',
+    what: 'Bonds, shares, loans and deposits abroad that belong to the state, against GDP',
   },
   {
     id: 'swf_assets_share_gdp',
@@ -1494,6 +1630,14 @@ export const INDICATORS = [
     what: 'Share of the software, computers and machinery a country uses that is made abroad',
   },
   {
+    id: 'machine_export_share',
+    unit: 'share',
+    by: '',
+    topic: 'economy',
+    need: 'app',
+    what: 'Share of all software, computers and machinery sold abroad in the world that comes from this country',
+  },
+  {
     id: 'consumption_import_share',
     unit: 'share',
     by: '',
@@ -1683,6 +1827,24 @@ export const TAX_NAMES = {
   trade: 'Tax on trade',
   other: 'Other taxes',
 } as const satisfies Record<(typeof TAX_IDS)[number], string>;
+/** To whom a state owes its debt. */
+export const HOLDER_NAMES = {
+  abroad: 'Owners abroad',
+  central_bank: 'The central bank',
+  banks: 'Banks',
+  funds: 'Insurers, pension funds and other funds',
+  others: 'Households, companies and public bodies',
+} as const;
+/** Kinds of what one country owns in another. */
+export const CLAIM_NAMES = {
+  all: 'Everything',
+  direct: 'Companies owned or controlled',
+  shares: 'Shares',
+  bonds: 'Bonds',
+  loans: 'Loans, deposits and unpaid bills',
+  reserves: 'Reserves of the central bank',
+  derivatives: 'Derivatives',
+} as const;
 export const RELIGION_NAMES = {
   christian: 'Christians',
   muslim: 'Muslims',
@@ -1698,6 +1860,11 @@ export const PART_NAMES: Readonly<Partial<Record<string, Readonly<Record<string,
   income_source_by_group: INCOME_NAMES,
   tax_by_type: TAX_NAMES,
   wealth_by_asset: ASSET_NAMES,
+  public_debt_held_by: HOLDER_NAMES,
+  foreign_assets_share_gdp: CLAIM_NAMES,
+  foreign_liabilities_share_gdp: CLAIM_NAMES,
+  investment_income_received_share_gdp: CLAIM_NAMES,
+  investment_income_paid_share_gdp: CLAIM_NAMES,
   religion: RELIGION_NAMES,
   population_by_age: {
     '0_14': '0 to 14 years',

@@ -22,6 +22,7 @@ import { useSpoken } from './spoken';
 import {
   drawnAs,
   reachTogether,
+  seriesFor,
   standApart,
   TOGETHER,
   togetherChange,
@@ -111,7 +112,7 @@ export function Together({ run, clock, ranges, size: room = 'wide' }: Props) {
     return k > 0 ? { x: x(k), isUp: y(lines.publicDebt[k]!) < 0 } : undefined;
   }, [lines, x, y, height]);
   const band = useMemo(() => {
-    const range = front && ranges && rangeOf(ranges, front);
+    const range = front && ranges && rangeOf(ranges, seriesFor(front, inWhat));
     if (!range) {
       return undefined;
     }
@@ -273,7 +274,7 @@ type Lines = Readonly<Record<TogetherId, Float64Array>>;
 
 function linesIn(run: Run, inWhat: InWhat): Lines {
   const drawn = (id: TogetherId) =>
-    Float64Array.from(run.metrics[id].values, drawnAs(run, id, inWhat));
+    Float64Array.from(run.metrics[seriesFor(id, inWhat)].values, drawnAs(run, id, inWhat));
   return {
     gdp: drawn('gdp'),
     taxRevenue: drawn('taxRevenue'),

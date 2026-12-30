@@ -17,28 +17,45 @@ describe('definitions of countries', () => {
   it('take their money from the monetary_regime fact, and keep none where a fact it needs is missing', () => {
     const moneyOf = (category: string, more: Record<string, number> = {}) =>
       definitionOf(exampleCountry('FRA', { [`monetary_regime:${category}`]: 1, ...more })).money;
+    const kindOf = (category: string, more?: Record<string, number>) =>
+      moneyOf(category, more).currency.kind;
     const rate = { policy_rate: 0.04 };
-    expect(moneyOf('target|none|none', rate)).toEqual({
-      use: 'target',
-      why: { fact: { fact: 'monetary_regime', category: 'target|none|none' } },
+    const own = moneyOf('target|none|none', rate);
+    expect(own.currency).toMatchObject({
+      kind: 'target',
+      rate: 0.04,
+      decides: { decidedBy: 'the country’s own central bank' },
     });
-    expect(moneyOf('target|none|none').use).toBe('none');
-    expect(moneyOf('union|none|EMU', { ...rate, union_gdp_weight: 0.2 }).use).toBe('union');
-    expect(moneyOf('union|none|EMU', rate).use).toBe('none');
+    expect(own.why).toEqual({ fact: { fact: 'monetary_regime', category: 'target|none|none' } });
+    expect(kindOf('target|none|none')).toBe('none');
+    const euro = moneyOf('union|none|EMU', { ...rate, union_gdp_weight: 0.2 });
+    expect(euro.currency).toMatchObject({
+      kind: 'union',
+      decides: { decidedBy: 'the European Central Bank', members: 'the euro' },
+    });
+    expect(kindOf('union|none|EMU', rate)).toBe('none');
     // The bank of the two CFA francs and of the Eastern Caribbean dollar holds a peg itself.
-    expect(moneyOf('union|EUR|WAEMU').use).toBe('peg');
+    expect(moneyOf('union|EUR|WAEMU').currency).toMatchObject({
+      kind: 'peg',
+      decides: { decidedBy: 'the European Central Bank', members: 'the West African CFA franc' },
+    });
+    expect(moneyOf('dollarised|USD|none').currency.decides).toEqual({
+      decidedBy: 'the US Federal Reserve',
+      members: 'the US dollar',
+    });
+    expect(moneyOf('basket|composite|none').currency.decides).toEqual({});
     expect(
-      ['peg|USD|none', 'basket|composite|none', 'dollarised|USD|none'].map(c => moneyOf(c).use),
+      ['peg|USD|none', 'basket|composite|none', 'dollarised|USD|none'].map(one => kindOf(one)),
     ).toEqual(['peg', 'basket', 'dollarised']);
-    expect(moneyOf('none|none|none').use).toBe('none');
+    expect(kindOf('none|none|none')).toBe('none');
   });
 
   it('are the standard rules where nobody wrote one', () => {
     const country = exampleCountry('USA');
     const made = fromFacts(country);
-    expect(definitionOf(country)).toEqual(made);
+    expect(JSON.stringify(definitionOf(country))).toBe(JSON.stringify(made));
     expect(made.made).toBe('from facts');
-    expect([made.housing[0]?.use, made.support[0]?.use, made.money.use]).toEqual([
+    expect([made.housing[0]?.use, made.support[0]?.use, made.money.currency.kind]).toEqual([
       'mortgage_market',
       'state_insurance',
       'none',
@@ -51,6 +68,7 @@ describe('definitions of countries', () => {
       ...definition.support.map(({ why }) => why),
       definition.stateSpending.why,
       definition.money.why,
+      definition.taxation.why,
       definition.foreignWorkers.why,
       ...definition.stateIncome.map(({ why }) => why),
       ...Object.values(definition.industries).flatMap(mix => mix?.map(({ why }) => why) ?? []),

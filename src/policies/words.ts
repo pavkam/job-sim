@@ -69,22 +69,6 @@ export function debtCell(range: DebtRange | undefined, text: string): string {
 
 const end = (value: number) => `${money(value)} ${value < 0 ? 'less' : 'more'}`;
 
-/** "$435bn paid by 2045, $218bn comes back." and its kin, one sum over the whole run, never "a year" (DESIGN.md). */
-export function paidWords(id: PolicyId, bill: Bill, range: DebtRange | undefined): Piece[] {
-  const by = ` paid by ${bill.until}`;
-  if (id === 'profitTax') {
-    // The tax itself never counts as coming back.
-    return [{ strong: money(bill.paid) }, `${by}, by companies.`];
-  }
-  if (debtOpen(range)) {
-    return [{ strong: money(bill.paid) }, `${by}. What comes back is open.`];
-  }
-  if (bill.back < bill.paid * NOTHING_BACK) {
-    return [{ strong: money(bill.paid) }, `${by}, nothing comes back.`];
-  }
-  return [{ strong: money(bill.paid) }, `${by}, `, { strong: money(bill.back) }, ' comes back.'];
-}
-
 /** "$233bn more debt in the end.", with the interest when it is over a tenth, or the range unless all of it says more. */
 export function debtWords(bill: Bill, range: DebtRange | undefined): Piece[] {
   if (!range) {

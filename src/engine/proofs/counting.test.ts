@@ -299,10 +299,11 @@ describe('money', () => {
   // rescuing banks costs, which is paid at once.
   it('C12 the deficit and what rescuing banks costs are the change in debt', () => {
     inEveryCase(({ run }) => {
-      const { gdp, budgetBalance, publicDebt, bankRescue } = run.metrics;
+      const { gdp, budgetBalance, debtOwed, bankRescue } = run.metrics;
+      const owed = (values: Float64Array, m: number) => values[m]! / gdp.baseline;
       return firstMonth(run, m => {
         if (m === 0) {
-          return publicDebt.values[0] === publicDebt.baseline
+          return debtOwed.values[0] === debtOwed.baseline
             ? undefined
             : 'debt moved before the first month';
         }
@@ -310,12 +311,32 @@ describe('money', () => {
           bankRescue.values[m]! -
           bankRescue.values[m - 1]! -
           (budgetBalance.values[m]! - budgetBalance.baseline) / 12 / gdp.baseline;
-        const prices = publicDebt.causes.find(({ id }) => id === 'prices')!.values;
+        const prices = debtOwed.causes.find(({ id }) => id === 'prices')!.values;
         const got =
-          publicDebt.values[m]! - publicDebt.values[m - 1]! - (prices[m]! - prices[m - 1]!);
+          owed(debtOwed.values, m) -
+          owed(debtOwed.values, m - 1) -
+          (owed(prices, m) - owed(prices, m - 1));
         return Math.abs(got - want) < 1e-12
           ? undefined
           : `debt rose by ${got}, the deficit says ${want}`;
+      });
+    });
+  });
+
+  // Accounting: a debt is held against the GDP of its own month, as statistics do, so the share shown times that GDP is what is
+  // owed. Its causes are those of the debt over the GDP at the start, and what GDP itself does (C12b).
+  it('C12b the share of GDP times the GDP of the month is what the state owes', () => {
+    inEveryCase(({ run }) => {
+      const { gdp, publicDebt, debtOwed } = run.metrics;
+      return firstMonth(run, m => {
+        const got = publicDebt.values[m]! * gdp.values[m]!;
+        const want = debtOwed.values[m]!;
+        const byGdp = publicDebt.causes.find(({ id }) => id === 'gdp')!.values[m]!;
+        // It weighs more exactly where GDP is smaller.
+        const isTurned = byGdp * (gdp.baseline - gdp.values[m]!) < -EXACT * gdp.baseline;
+        return Math.abs(got - want) <= 1e-9 * Math.max(gdp.baseline, Math.abs(want)) && !isTurned
+          ? undefined
+          : `the share says ${got}, owed is ${want}, and GDP adds ${byGdp}`;
       });
     });
   });
@@ -326,12 +347,12 @@ describe('money', () => {
       const r = factOf(country, 'interest_rate_debt')?.value ?? 0;
       const inflation = factOf(country, 'inflation_expected')?.value;
       const rate = inflation === undefined ? r : (1 + r) / (1 + inflation) - 1;
-      const { gdp, interestCost, publicDebt } = run.metrics;
+      const { interestCost, debtOwed } = run.metrics;
       return firstMonth(run, m => {
         if (m === 0) {
           return undefined;
         }
-        const want = rate * (publicDebt.values[m - 1]! - publicDebt.baseline) * gdp.baseline;
+        const want = rate * (debtOwed.values[m - 1]! - debtOwed.baseline);
         const got = interestCost.values[m]! - interestCost.baseline;
         return Math.abs(got - want) <= EXACT * Math.max(1, interestCost.baseline)
           ? undefined

@@ -37,6 +37,16 @@ $$
 - $\text{undone}_s$: what people leave undone because they fear for their jobs, at most 1% (`worry_output` times worry, see [Spending](spending.md)) of what people there make. Machines that took over a job don't worry.
 - $O_s$: output compared with the start (`output`).
 
+What all companies together can make ("What companies can produce") counts each person once. Some people whose place stands empty for lack of customers find work in a place that wasn't there at the start. They can't fill both:
+
+$$
+V = \min\Big(\sum_g E_g,\ \max\big(0,\ \sum_g (N_g + H_g) - \sum_g L_g\big)\Big), \qquad
+\text{moved} = \min\Big(R,\ \frac{V}{\sum_g E_g} \sum_s \text{VA}_s\,\frac{\sum_g J_{s,g}\,y_g\,E_g / J^0_g}{\sum_g J_{s,g}\,y_g}\Big)
+$$
+
+- $E_g$: places of group $g$ that stand empty for lack of customers. $N_g$: people in new jobs drawn. $H_g$: people hired beyond the start because companies sell more. $V$: those of them whose old place still waits. As many as the shock put out of work ($\sum_g L_g$) are taken to come from there first.
+- $R$: what companies could make beyond what they sell. Only places without customers stand empty, so $\text{moved}$ is taken from there and nothing that is sold goes missing. What worry leaves undone ($\text{undone}_s$) isn't counted for those places either. What is made, sold and earned doesn't change by it.
+
 Above 100% kept, companies could make more than before. It then also costs less to make, and where the country's money is known most of that reaches prices ([What gets cheaper](money.md#what-gets-cheaper)). But the goods of one kind of business don't get cheaper than those of another, and what nobody buys is simply not made.
 
 ## Who works where

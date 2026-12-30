@@ -433,6 +433,13 @@ export const CAUSES = {
       from: 'gdp',
     },
     {
+      id: 'moved',
+      up: 'Some whose old place stands empty work elsewhere now',
+      down: 'Some whose old place stands empty work elsewhere now',
+      only: true,
+      from: 'jobsLostKnockOn',
+    },
+    {
       id: 'worry',
       up: 'People who fear for their jobs get a little less done',
       down: 'People who fear for their jobs get a little less done',
@@ -663,7 +670,7 @@ export const CAUSES = {
       // Where prices are expected to rise faster than the interest, more debt costs less: so the direction isn't fixed.
       up: 'Interest on what the state has borrowed since the start',
       down: 'Less interest: the state owes less, or prices rise faster than the interest',
-      from: 'publicDebt',
+      from: 'debtOwed',
     },
   ],
   otherStateSpending: [],
@@ -725,6 +732,29 @@ export const CAUSES = {
       from: 'policyCost',
     },
   ],
+  debtOwed: [
+    {
+      id: 'balance',
+      up: 'The state borrows more',
+      down: 'The state borrows less',
+      moves: 'opposite',
+      from: 'budgetBalance',
+    },
+    {
+      id: 'prices',
+      up: 'Prices stay lower than without the shock, but the debt is owed in money, so it weighs more',
+      down: 'Prices rise more than without the shock, but the debt is owed in money, so it weighs less',
+      effects: ['cost_price_pass_through'],
+    },
+    {
+      id: 'rescue',
+      up: 'The state rescues banks',
+      down: 'The state rescues banks',
+      only: true,
+      moves: 'same',
+      from: 'bankRescue',
+    },
+  ],
   publicDebt: [
     {
       id: 'balance',
@@ -746,6 +776,13 @@ export const CAUSES = {
       only: true,
       moves: 'same',
       from: 'bankRescue',
+    },
+    {
+      id: 'gdp',
+      up: 'GDP is smaller, so the same debt weighs more',
+      down: 'GDP is larger, so the same debt weighs less',
+      moves: 'opposite',
+      from: 'gdp',
     },
   ],
   crimeCost: [

@@ -1,7 +1,15 @@
 import { describe, expect, it } from 'vitest';
 import type { Book } from './book';
 import type { Effects } from './effects';
-import { beginMoney, CLOSE_WITHIN, FELT_WITHIN, PUSH_PER_EFFECT } from './money';
+import { CLOSE_WITHIN, FELT_WITHIN, holds } from './centralBank';
+import {
+  followingCurrency,
+  ownCurrency,
+  sharedCurrency,
+  stillMoney,
+  type Currency,
+} from './currency';
+import { beginMoney, PUSH_PER_EFFECT } from './money';
 import type { Work } from './month';
 
 /** The money effects at the defaults of data/effects/money.csv. */
@@ -30,21 +38,25 @@ const bookWith = (gap: number) =>
     change: (id: string) => (id === 'gdp' ? -2 * gap * 1000 : id === 'capacity' ? 0 : gap),
     part: () => 0,
   }) as unknown as Book;
+/** One of each kind, all with a rate of 4% at the start, the union's member with a quarter of its GDP. */
+const CURRENCIES = {
+  target: ownCurrency(0.04),
+  union: sharedCurrency(0.04, 0.25, {
+    decidedBy: 'the European Central Bank',
+    members: 'the euro',
+  }),
+  peg: followingCurrency('peg', 0.04, {}),
+  basket: followingCurrency('basket', 0.04, {}),
+  dollarised: followingCurrency('dollarised', 0.04, {}),
+} satisfies Record<string, Currency>;
 const setup = {
-  policyRate0: () => 0.04,
-  unionWeight: () => 0.25,
   effects,
   gdp0: 1000,
   consumption0: 600,
   investment0: 200,
 };
-const run = (
-  use: 'target' | 'union' | 'peg' | 'basket' | 'dollarised',
-  gap: number,
-  months: number,
-  more = {},
-) => {
-  const money = beginMoney(use, { ...setup, ...more });
+const run = (use: keyof typeof CURRENCIES | Currency, gap: number, months: number, more = {}) => {
+  const money = beginMoney(typeof use === 'string' ? CURRENCIES[use] : use, { ...setup, ...more });
   let now = money.step(1, {} as Work, bookWith(gap));
   for (let m = 2; m <= months; m++) {
     now = money.step(m, {} as Work, bookWith(gap));
@@ -55,7 +67,7 @@ const run = (
 describe('money', () => {
   it('passes a part of the pay companies save on to prices over some years, and counts it as inflation', () => {
     // 10 a year saved on what is still made, with nobody out of work: prices fall by the part passed on, and nothing else moves them.
-    const money = beginMoney('peg', { ...setup, savedPay: () => 10, months: 120 });
+    const money = beginMoney(CURRENCIES.peg, { ...setup, savedPay: () => 10, months: 120 });
     let now = money.step(1, {} as Work, bookWith(0));
     for (let m = 2; m <= 120; m++) {
       now = money.step(m, {} as Work, bookWith(0));
@@ -73,15 +85,15 @@ describe('money', () => {
     expect(parts).toBeCloseTo(run.priceLevel.values[120]! - 1, 10);
   });
 
-  it("leaves prices and the rate where they started under 'none', and needs the effects for any other kind", () => {
-    const money = beginMoney('none', { policyRate0: () => 0.04 });
+  it('leaves prices and the rate where they started where nothing is known of the money, and needs the effects for any other', () => {
+    const money = beginMoney(stillMoney, {});
     const first = money.step(1, {} as Work, {} as Book);
     const { expectedRate, ...rest } = first;
-    expect(expectedRate(5)).toBe(0.04);
+    expect(expectedRate(5)).toBe(stillMoney.rate);
     expect(rest).toEqual({
       inflation: 0,
       priceLevel: 1,
-      policyRate: 0.04,
+      policyRate: stillMoney.rate,
       realRate: 0,
       ratePush: 0,
       spendingPush: 0,
@@ -90,7 +102,7 @@ describe('money', () => {
       costLevel: 1,
     });
     expect(money.step(2, {} as Work, {} as Book)).toBe(first);
-    expect(() => beginMoney('basket', { policyRate0: () => 0.04 })).toThrow(/needs the effects/);
+    expect(() => beginMoney(CURRENCIES.basket, {})).toThrow(/needs the effects/);
   });
 
   it('moves nothing without a slump', () => {
@@ -140,7 +152,7 @@ describe('money', () => {
     // It moves to the rate that closes the gap over the 18 months until its rate is felt in full: with GDP 2% below what
     // companies can make and 0.6% of GDP per point of rate, 2/0.6 points over 18 months. The first month in full, then by less,
     // since a part of its help is on its way.
-    const money = beginMoney('target', { ...setup, months: 12 });
+    const money = beginMoney(CURRENCIES.target, { ...setup, months: 12 });
     for (let m = 1; m <= 12; m++) {
       money.step(m, {} as Work, bookWith(0.01));
     }
@@ -154,7 +166,7 @@ describe('money', () => {
   });
 
   it('hands the run its rate and prices, with causes that add up, and says who decides', () => {
-    const money = beginMoney('union', { ...setup, months: 120, regime: 'union|none|EMU' });
+    const money = beginMoney(CURRENCIES.union, { ...setup, months: 120 });
     for (let m = 1; m <= 120; m++) {
       money.step(m, {} as Work, bookWith(m < 60 ? 0.08 : 0.02));
     }
@@ -171,10 +183,11 @@ describe('money', () => {
       }
     }
     expect(made.priceLevel.values[120]).toBeLessThan(1);
-    const peg = beginMoney('peg', { ...setup, months: 12, regime: 'union|EUR|WAEMU' });
+    const franc = followingCurrency('peg', 0.04, { decidedBy: 'the European Central Bank' });
+    const peg = beginMoney(franc, { ...setup, months: 12 });
     expect(peg.finish!()).toMatchObject({
+      regime: 'peg',
       decidedBy: 'the European Central Bank',
-      members: 'the West African CFA franc',
       policyRate: { causes: [] },
     });
   });
@@ -205,7 +218,7 @@ describe('money', () => {
 
   /** GDP that lacks 2% for good, but for what the bank's help makes of it: the gap a month later. */
   const lastingGap = (use: 'target' | 'union', months: number, more = {}) => {
-    const money = beginMoney(use, { ...setup, ...more });
+    const money = beginMoney(CURRENCIES[use], { ...setup, ...more });
     const gaps = [-0.02];
     for (let m = 1; m <= months; m++) {
       const gdp = gaps.at(-1)! * 1000;
@@ -242,7 +255,7 @@ describe('money', () => {
   });
 
   it('feels a held rate in full within about half a year, and buys bonds for part of a cut below the floor', () => {
-    const held = run('peg', 0, FELT_WITHIN * 6, { heldAt: 0.01 });
+    const held = run({ ...CURRENCIES.peg, bank: holds(0.01) }, 0, FELT_WITHIN * 6);
     expect(held.ratePush).toBeCloseTo(1, 2);
     const deep = run('target', 0.1, 240);
     // The rule wants far below zero; bonds stand in for qe_points of it. Expected inflation, a quarter point lower past the

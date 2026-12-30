@@ -44,7 +44,7 @@ export function BillPanel({ run, policy, place, question }: Props) {
     );
   }
   const parts = billParts(withIt, without);
-  const range = debtRange(ranges[policy], without);
+  const range = debtRange(ranges[policy]);
   const sure = range !== undefined && range.low > 0;
   const until = withIt.scenario.to;
   const rangeWords =

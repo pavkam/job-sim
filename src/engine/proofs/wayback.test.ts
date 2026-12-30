@@ -112,6 +112,21 @@ describe('the way back from a lasting fall of demand', () => {
     expect(misses).toEqual(KNOWN_MISSES.map(([at]) => at));
   }, 60_000);
 
+  // Theory: nobody works in two places. With less demand alone nobody new comes, so whoever is hired beyond the start left a place
+  // that stands empty, and together they can't make more than everybody made at the start. Finding of the architect, 2026-12-30:
+  // Brazil's companies could make 0.08% more than at the start while fewer people worked.
+  it('M5 a fall of demand alone never raises what companies can make', async () => {
+    for (const where of [...OWN, ...BOUND]) {
+      for (const stateCut of [0.01, 0.05]) {
+        const { values, baseline } = (await lastingCut(where, { stateCut })).cut.metrics.capacity;
+        const most = Math.max(...values);
+        expect(most, `${where}, ${100 * stateCut}% less: ${most / baseline}`).toBeLessThanOrEqual(
+          baseline * (1 + 1e-12),
+        );
+      }
+    }
+  }, 60_000);
+
   // Theory: the way back closes only the gap of demand. Jobs that machines took stay taken: with the way back off and on the jobs
   // lost to the shock are the same within 10%, and the way back never adds unemployment.
   it('V4 an AI shock keeps the jobs that machines took, with the way back on or off', async () => {

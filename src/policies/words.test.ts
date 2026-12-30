@@ -1,6 +1,7 @@
 import { expect, test } from 'vitest';
 import type { Bill } from './bill';
-import { debtCell, debtWords, paidShort, paidWords } from './words';
+import { debtCell, debtWords, paidShort } from './words';
+import type { Piece } from './words';
 
 const bill: Bill = {
   paid: 435e9,
@@ -11,13 +12,10 @@ const bill: Bill = {
   debt: 233e9,
   until: 2045,
 };
-const text = (pieces: ReturnType<typeof paidWords>) =>
+const text = (pieces: readonly Piece[]) =>
   pieces.map(piece => (typeof piece === 'string' ? piece : piece.strong)).join('');
 
 test('the bill is one sum over the run, never an amount a year', () => {
-  expect(text(paidWords('training', bill, { low: 100e9, high: 300e9 }))).toBe(
-    '$435bn paid by 2045, $218bn comes back.',
-  );
   expect(text(debtWords(bill, { low: 100e9, high: 300e9 }))).toBe('$233bn more debt in the end.');
   expect(text(debtWords({ ...bill, interest: 30e9 }, { low: 1, high: 2 }))).toBe(
     '$233bn more debt in the end, $30.0bn of it interest.',
@@ -27,15 +25,11 @@ test('the bill is one sum over the run, never an amount a year', () => {
 
 test('a debt that may go either way gives the range and no best guess, never "pays for itself"', () => {
   const open = { low: -205e9, high: 103e9 };
-  expect(text(paidWords('shortTime', bill, open))).toBe(
-    '$435bn paid by 2045. What comes back is open.',
-  );
   expect(text(debtWords(bill, open))).toBe('Debt then: $205bn less to $103bn more.');
   expect(paidShort('shortTime', bill, open)).toBe('$435bn paid, back: open');
 });
 
 test('the profit tax is paid by companies, and the tax itself never counts as coming back', () => {
-  expect(text(paidWords('profitTax', bill, undefined))).toBe('$435bn paid by 2045, by companies.');
   expect(paidShort('profitTax', bill, undefined)).toBe('$435bn, companies pay');
 });
 

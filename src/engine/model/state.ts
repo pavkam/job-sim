@@ -1,9 +1,11 @@
 /** The state's books: taxes, what it pays, interest and debt. Today's rules, the standard implementation. */
+import { againstGdp } from './debt';
 import type { Book } from './book';
 import type { PeopleNow, Wanted, Work } from './month';
 import { sumOf } from './numbers';
 import type { Rules } from './rules';
 import type { Start } from './start';
+import type { TaxesAtWork } from './taxation';
 
 const GROUPS = 8;
 
@@ -11,7 +13,7 @@ export interface StateSetup {
   /** For experiments only: what the state no longer buys, a share of GDP at the start a year. */
   readonly stateCut?: number;
   readonly start: Start;
-  readonly taxes: Start['taxes'];
+  readonly taxes: TaxesAtWork;
   /** Part of what is bought that is made at home. */
   readonly kept: number;
   readonly gdp0: number;
@@ -50,7 +52,6 @@ export function beginState(e: Rules, setup: StateSetup): State {
     book: Book,
   ): void {
     const incomeMove = labourIncome / setup.start.labourIncome;
-    // Fewer people at work pay less in proportion. Only lower pay also means a lower tax rate.
     const jobsMove = Math.max(0, 1 + jobsPart / setup.start.labourIncome);
     const payMove = jobsMove > 0 ? Math.max(0, incomeMove / jobsMove) : 0;
     // What is sold abroad needs imported parts too, so losing those sales also lowers imports.
@@ -64,31 +65,26 @@ export function beginState(e: Rules, setup: StateSetup): State {
       byRateInvesting -
       lostAbroad * setup.start.exports;
     const imports = setup.start.imports > 0 ? (wanted * (1 - setup.kept)) / setup.start.imports : 0;
-    // No more customs can be lost than there were.
-    const customs = wanted === 0 ? 0 : (setup.taxes.trade * Math.max(-1, imports)) / wanted;
+    const customs = wanted === 0 ? 0 : setup.taxes.onImports(imports) / wanted;
     state.importsMoved = imports;
     book.add('taxOnPay', month, {
-      pay:
-        setup.taxes.income * (jobsMove * payMove ** e.incomeTax - 1) +
-        setup.taxes.social * (incomeMove - 1),
+      pay: setup.taxes.onPay({ jobs: jobsMove, pay: payMove, income: incomeMove }),
     });
     book.add('taxOnSpending', month, {
       spending:
-        (setup.taxes.consumption * book.change('consumption', month)) / setup.start.consumption +
+        setup.taxes.onSpending(book.change('consumption', month), setup.start.consumption) +
         customs * wantedSpending,
       investment: customs * (homes + bySales + byBanks + byTax + byRateInvesting),
       abroad: -customs * lostAbroad * setup.start.exports,
     });
     book.add('taxOnProfits', month, {
-      profits: Math.max(
-        -setup.taxes.profit,
-        setup.taxes.profit *
-          (setup.profits0 > 0 ? book.change('profits', month) / setup.profits0 : 0),
+      profits: setup.taxes.onProfits(
+        setup.profits0 > 0 ? book.change('profits', month) / setup.profits0 : 0,
       ),
       policy: now.levy,
     });
     book.add('otherStateIncome', month, {
-      homes: setup.taxes.property * book.change('housePrices', month),
+      homes: setup.taxes.onHomes(book.change('housePrices', month)),
     });
     book.add('taxRevenue', month, {
       pay: book.change('taxOnPay', month),
@@ -125,7 +121,7 @@ export function beginState(e: Rules, setup: StateSetup): State {
     book.add('crimeCost', month, { crime: setup.crimeCost0 * theft });
     book.add('insuranceLosses', month, { crime: setup.insuranceLosses0 * theft });
     book.add('interestCost', month, {
-      debt: book.change('publicDebt', month - 1) * setup.gdp0 * setup.rateOnNewDebt,
+      debt: book.change('debtOwed', month - 1) * setup.rateOnNewDebt,
     });
     book.add('policyCost', month, {
       policy:
@@ -145,20 +141,32 @@ export function beginState(e: Rules, setup: StateSetup): State {
     });
     // The debt is owed in money: when prices fall, what was owed last month weighs more in prices of the start.
     const prices = setup.priceLevel?.() ?? 1;
-    const owed = book.series.publicDebt.values[month - 1]! * (state.pricesBefore / prices - 1);
+    const owed = book.series.debtOwed.values[month - 1]! * (state.pricesBefore / prices - 1);
     state.pricesBefore = prices;
     const byPricesBefore = state.debtByPrices;
     state.debtByPrices += owed;
-    book.add('publicDebt', month, {
+    const parts = {
       balance:
-        book.change('publicDebt', month - 1) -
+        book.change('debtOwed', month - 1) -
         byPricesBefore -
-        book.change('bankRescue', month - 1) -
-        book.change('budgetBalance', month) / 12 / setup.gdp0,
+        book.change('bankRescue', month - 1) * setup.gdp0 -
+        book.change('budgetBalance', month) / 12,
       prices: state.debtByPrices,
       // Paid at once, so it isn't part of the yearly balance. Its interest is, and what falling prices add to it is in `prices`.
-      rescue: book.change('bankRescue', month),
-    });
+      rescue: book.change('bankRescue', month) * setup.gdp0,
+    };
+    book.add('debtOwed', month, parts);
+    // Against the GDP of the same month, as statistics do. Both are in prices of the start, so prices are in it only once.
+    book.add(
+      'publicDebt',
+      month,
+      againstGdp(
+        parts,
+        book.series.debtOwed.values[month]!,
+        setup.gdp0,
+        book.series.gdp.values[month]!,
+      ),
+    );
   }
 
   return { step, importsMoved: () => state.importsMoved };

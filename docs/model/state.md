@@ -44,7 +44,7 @@ $$
 D_m = D_{m-1} - \frac{\Delta\text{balance}_m}{12\,\text{GDP}^0} + R_m - R_{m-1}
 $$
 
-- $D$: public debt in points of the first year's GDP. The balance is a yearly rate, so a twelfth of it is added each month.
+- $D$: what the state owes, in points of the first year's GDP. The balance is a yearly rate, so a twelfth of it is added each month. The app shows it in dollars, and as a share against the GDP of the same month, as statistics do ($D_m\,\text{GDP}^0 / \text{GDP}_m$). So the share also rises when GDP falls.
 - $R$: what the state has paid so far to rescue banks, in points of the first year's GDP, see below. We model it as a financial deal, as when a state buys a part of a bank: it raises the debt at once and stays out of the yearly balance. Its interest is part of the balance.
 
 ## Rescuing banks
@@ -95,5 +95,6 @@ Lower pay costs the state more than the benefits it pays. Profits change by +182
 ## In the code
 
 - Taxes by type at the start: [`prepare`](../../src/engine/model/start.ts).
+- How each tax moves with the economy: [`normalTaxation`](../../src/engine/model/taxation.ts), an object in the country's definition, so a country can bring its own.
 - Taxes, benefits, health, police, interest, balance and debt: [`beginState`](../../src/engine/model/state.ts).
 - Bank rescues: [`beginRescue`](../../src/engine/model/rescue.ts).

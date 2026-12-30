@@ -1,0 +1,7 @@
+method_id,title,explanation,formula,inputs
+m_debt_holders,To whom the state owes its debt,"One table of the statistical office, the debt office or the central bank lists who holds the debt of the state. We divide each holder by the whole, so the shares add up to 1.
+
+Funds are insurers, pension funds, investment funds and other finance. Others are households, companies and public bodies. In the euro area, what the European Central Bank itself holds counts as abroad.",debt held by the group / all the debt in the table,public_debt_held_by
+m_debt_holders_books,"To whom the state owes its debt, from the books of the banks","Where no table lists the holders, we ask the holders. The central bank, the banks and other finance report to the IMF what the state owes them. We divide each by the gross debt of the state. The part abroad comes from another record, and what is then left belongs to others: households, companies and public bodies.
+
+The pieces come from different tables, and banks count at market value while the debt is counted at its nominal value. So the parts can be a few points off. Where they add up to more than 1.1, we leave the country out.",claims on the state / gross debt; others = 1 - abroad - central bank - banks - funds,public_debt_held_abroad

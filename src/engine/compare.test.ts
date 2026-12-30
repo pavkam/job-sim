@@ -52,12 +52,7 @@ const episodes = [
   ),
   record('unemployment_rate', 2029, unemploymentRate.values[36]!),
   record('gdp', 2029, gdpThen),
-  record(
-    'public_debt',
-    2029,
-    ((before('public_debt') + publicDebt.values[36]! - publicDebt.baseline) * before('gdp')) /
-      gdpThen,
-  ),
+  record('public_debt', 2029, publicDebt.values[36]!),
 ];
 const source = { id: 'known', title: 'Known', publisher: '', url: '', accessed: '', licence: '' };
 const result = compareCrisis(country, crisis, episodes, EXAMPLE_EFFECTS, {

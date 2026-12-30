@@ -18,8 +18,13 @@ Looked up on 2026-12-29 and 2026-12-30. This is a guide, not legal advice. If yo
 | UN Comtrade, through WITS (second values in `data/checks`) | Free apps and fewer than 100,000 records need no permission | We keep a few hundred |
 | Singapore Department of Statistics, SingStat (jobs by kind of business) | No licence is named on its site or in its Table Builder | We keep shares, not its table |
 | Ministry of Manpower, Singapore (one count: foreign domestic workers) | Its terms of use: no reuse for commercial purposes without its written permission | **Not for commercial use** |
+| Global Currencies Database (which money trade is billed in: `data/facts/economy_invoicing.csv`) | [CC BY-NC-SA 4.0](https://globalcurrenciesdatabase.com/terms-of-licence/): name the authors, pass on under the same licence | **Not for commercial use** |
 | Norges Bank Investment Management, Bank of Botswana (size of the state's funds) | Their sites allow copies for non-commercial use, with the source named | **Not for commercial use.** We quote single figures |
 | State Oil Fund of Azerbaijan, National Bank of Kazakhstan, budget office of Chile, Public Investment Fund of Saudi Arabia (size of the state's funds) | Copyright stays with them, or no terms were found | We quote single figures |
+| Government of Alberta (size of its fund) | Its site allows copies for non-commercial use, with the source named | **Not for commercial use.** We quote one figure |
+| Future Fund of Australia, China Investment Corporation, Korea Investment Corporation, Alaska Permanent Fund (size of the fund) | Copyright stays with them, or no terms were found. The first two ask for permission before their material is passed on | We quote one figure of each |
+| United Kingdom Debt Management Office (who holds its government bonds) | No terms were found on its site. The figures are those of the Office for National Statistics | We quote single figures |
+| Ministry of Finance of Russia (size of the fund) | CC BY 4.0 | We quote one figure |
 | US Treasury, US Department of Health and Human Services | Public domain, as works of the US government | |
 | World Inequality Database (second values in `data/checks`) | Cite as: World Inequality Database, https://wid.world | No licence is stated |
 | UN Statistics Division, UN Population Division, UNODC, ECB, EBA, national offices and central banks | Free with the source named, as noted for each source | |

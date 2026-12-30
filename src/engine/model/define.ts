@@ -4,6 +4,15 @@
  * See docs/ARCHITECTURE.md.
  */
 import { factOf, type Country, type IndicatorId, type Iso3 } from '../../contract';
+import {
+  followingCurrency,
+  ownCurrency,
+  sharedCurrency,
+  stillMoney,
+  type Currency,
+  type Decides,
+} from './currency';
+import { normalTaxation, type Taxation } from './taxation';
 
 /** Why a choice was made. Shown in the (i). Without a source it is our judgement, and is marked so. */
 export type Why =
@@ -33,7 +42,6 @@ export const IMPLEMENTATIONS = {
   support: ['state_insurance', 'savings_fund_and_transfer', 'family_informal'],
   stateIncome: ['tax', 'fund_returns', 'commodity'],
   stateSpending: ['steady', 'procyclical'],
-  money: ['none', 'target', 'union', 'peg', 'basket', 'dollarised'],
   foreignWorkers: ['stay', 'leave_on_job_loss'],
   industry: ['standard', 'largeScale', 'byHand'],
 } as const;
@@ -46,7 +54,6 @@ const RUNNABLE: { readonly [B in BlockId]: readonly Implementation<B>[] } = {
   support: ['state_insurance'],
   stateIncome: ['tax'],
   stateSpending: ['steady'],
-  money: ['none', 'target', 'union', 'peg', 'basket', 'dollarised'],
   foreignWorkers: ['stay'],
   industry: ['standard'],
 };
@@ -61,7 +68,9 @@ export interface CountryDefinition {
   readonly support: Mix<Implementation<'support'>>;
   readonly stateIncome: Mix<Implementation<'stateIncome'>>;
   readonly stateSpending: Use<Implementation<'stateSpending'>>;
-  readonly money: Use<Implementation<'money'>>;
+  /** Its currency brings the rule of the bank that sets its rate. */
+  readonly money: { readonly currency: Currency; readonly why: Why };
+  readonly taxation: { readonly rule: Taxation; readonly why: Why };
   readonly foreignWorkers: Use<Implementation<'foreignWorkers'>>;
   /** By sector of data/taxonomy/sectors.csv. A sector left out is standard. */
   readonly industries: Readonly<Partial<Record<string, Mix<Implementation<'industry'>>>>>;
@@ -81,38 +90,56 @@ export const whyOf = (_country: Country, indicator: IndicatorId, category?: stri
 });
 
 const MONEY_FACT = 'monetary_regime';
+/** The banks that decide for others, by the currency that others hold on to. */
+const BANKS: Readonly<Record<string, string>> = {
+  USD: 'the US Federal Reserve',
+  EUR: 'the European Central Bank',
+};
+/** What the members of a union use, and what a country uses that has no money of its own. */
+const USED: Readonly<Record<string, string>> = {
+  EMU: 'the euro',
+  WAEMU: 'the West African CFA franc',
+  CEMAC: 'the Central African CFA franc',
+  ECCU: 'the Eastern Caribbean dollar',
+  USD: 'the US dollar',
+  EUR: 'the euro',
+};
+const decidedBy = (bank: string | undefined, used: string | undefined): Decides => ({
+  ...(bank !== undefined && { decidedBy: bank }),
+  ...(used !== undefined && { members: used }),
+});
 
 /**
  * The money of a country, from its monetary_regime fact (regime|anchor|union, docs/MONEY.md section 4). Where a fact that the kind
- * needs is missing, the country keeps 'none', the model as it was. A union whose bank holds a peg (the two CFA francs, the Eastern
- * Caribbean dollar) gets its rate from outside, as a peg does.
+ * needs is missing, prices and the rate stand still, the model as it was. A union whose bank holds a peg (the two CFA francs, the
+ * Eastern Caribbean dollar) gets its rate from outside, as a peg does.
  */
-function moneyOf(country: Country): Use<Implementation<'money'>> {
+function moneyOf(country: Country): CountryDefinition['money'] {
+  const still = { currency: stillMoney, why: STANDARD };
   const key = Object.keys(country.facts).find(one => one.startsWith(`${MONEY_FACT}:`));
-  const category = key?.slice(MONEY_FACT.length + 1);
-  if (category === undefined || factOf(country, MONEY_FACT, category) === undefined) {
-    return standard('money');
+  if (key === undefined) {
+    return still;
   }
-  const [regime, anchor] = category.split('|');
+  const category = key.slice(MONEY_FACT.length + 1);
+  const [regime, anchor = '', union = ''] = category.split('|');
   const why = whyOf(country, MONEY_FACT, category);
-  const has = (indicator: IndicatorId) => factOf(country, indicator) !== undefined;
-  switch (regime) {
-    case 'target':
-      return has('policy_rate') ? { use: 'target', why } : standard('money');
-    case 'union':
-      if (anchor !== 'none') {
-        return { use: 'peg', why };
-      }
-      return has('policy_rate') && has('union_gdp_weight')
-        ? { use: 'union', why }
-        : standard('money');
-    case 'peg':
-    case 'basket':
-    case 'dollarised':
-      return { use: regime, why };
-    default:
-      return standard('money');
+  const known = factOf(country, 'policy_rate')?.value;
+  const rate = known ?? 0;
+  if (regime === 'target') {
+    return known === undefined ? still : { currency: ownCurrency(rate), why };
   }
+  if (regime === 'union' && anchor === 'none') {
+    const weight = factOf(country, 'union_gdp_weight')?.value;
+    return known === undefined || weight === undefined
+      ? still
+      : { currency: sharedCurrency(rate, weight, decidedBy(BANKS.EUR, USED[union])), why };
+  }
+  if (regime === 'union' || regime === 'peg' || regime === 'basket' || regime === 'dollarised') {
+    const used = (regime === 'dollarised' ? USED[anchor] : undefined) ?? USED[union];
+    const kind = regime === 'union' ? 'peg' : regime;
+    return { currency: followingCurrency(kind, rate, decidedBy(BANKS[anchor], used)), why };
+  }
+  return still;
 }
 
 /** The definition of a country that has no file of its own: the standard everywhere but where its facts say otherwise. */
@@ -126,6 +153,7 @@ export function fromFacts(country: Country): CountryDefinition {
     stateIncome: [{ ...standard('stateIncome'), share: 'rest' }],
     stateSpending: standard('stateSpending'),
     money: moneyOf(country),
+    taxation: { rule: normalTaxation, why: STANDARD },
     foreignWorkers: standard('foreignWorkers'),
     industries: {},
   };
@@ -148,7 +176,6 @@ function checkRunnable(definition: CountryDefinition): void {
     ...definition.housing.map(({ use }): [BlockId, string] => ['housing', use]),
     ...definition.support.map(({ use }): [BlockId, string] => ['support', use]),
     ['stateSpending', definition.stateSpending.use],
-    ['money', definition.money.use],
     ['foreignWorkers', definition.foreignWorkers.use],
     ...definition.stateIncome.map(({ use }): [BlockId, string] => ['stateIncome', use]),
     ...Object.values(definition.industries).flatMap(

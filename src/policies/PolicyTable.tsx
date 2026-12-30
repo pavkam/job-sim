@@ -53,12 +53,11 @@ function bandOf(ranges: DifferenceRanges | undefined, measure: Measure, entry: n
           ? ranges.fifthsRatio
           : measure.id === 'economy'
             ? ranges.metrics.gdp
-            : ranges.metrics.publicDebt;
+            : ranges.metrics.debtOwed;
   const at = measure.atEnd ? band.low.length - 1 : entry;
   const low = band.low[at];
   const high = band.high[at];
-  // GDP's band is in dollars, the caller turns it into a share of GDP without the shock; the debt's is a share of GDP
-  // before the shock, the caller turns it into dollars.
+  // GDP's band is in dollars, the caller turns it into a share of GDP without the shock. The debt stays in dollars.
   return low === undefined || high === undefined ? undefined : { low, high };
 }
 
@@ -242,7 +241,7 @@ export function PolicyTable({ run, clock, left }: Props) {
               {rows.map((row, r) => {
                 const answer = answerOf(row.answered.id as typeof policy);
                 const bill = answer && without ? billOf(row.answered.run, without) : undefined;
-                const debt = answer && without ? debtRange(ranges[answer.id], without) : undefined;
+                const debt = answer && without ? debtRange(ranges[answer.id]) : undefined;
                 return (
                   <tr
                     key={row.answered.id}
@@ -265,12 +264,7 @@ export function PolicyTable({ run, clock, left }: Props) {
                         return null;
                       }
                       const scale = scales[k]!;
-                      const share =
-                        cell.measure.id === 'economy'
-                          ? 1 / gdpBase
-                          : cell.measure.id === 'debt'
-                            ? gdpBase
-                            : 1;
+                      const share = cell.measure.id === 'economy' ? 1 / gdpBase : 1;
                       const raw = answer && bandOf(ranges[answer.id], cell.measure, entry);
                       const band = raw && { low: raw.low * share, high: raw.high * share };
                       // The debt is a number only when its whole range says more; the others when it lies on one side.

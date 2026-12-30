@@ -112,7 +112,7 @@ export const SGP = {
     { use: 'tax', share: 'rest', why: { source: 'mof_fy2026_are', locator: 's. 1.6, p. 7' } },
     { use: 'fund_returns', share: { fact: 'fund_returns_share_revenue' }, why: { source: 'mof_fy2026_are', locator: 's. 1.6, p. 7' } },
   ],
-  money: { use: 'basket', why: { source: 'imf_sgp_aiv_2025', locator: 'section Monetary policy and external reserves' } },
+  money: { currency: followingCurrency('basket', rate, decides), why: { source: 'imf_sgp_aiv_2025', locator: 'section Monetary policy and external reserves' } },
   industries: {}, // every sector standard
   cohorts: {}, // every cohort as in fromFacts
 } as const satisfies CountryDefinition;
@@ -127,7 +127,7 @@ export const GHA = {
     { use: 'commodity', share: { fact: 'resource_share_revenue' }, why: { judgement: 'gold, oil and cocoa; the share is still to be found' } },
   ],
   stateSpending: { use: 'procyclical', why: { source: 'ilzetzki_vegh_2008', locator: 'Tables 1-4' } },
-  money: { use: 'target', why: { source: 'bog_ar_2025', locator: 'pp. 2, 9' } },
+  money: { currency: ownCurrency(rate), why: { source: 'bog_ar_2025', locator: 'pp. 2, 9' } },
   industries: {
     mining: [
       { use: 'largeScale', share: 'rest', why: { source: 'eiti_gha_asm_2020', locator: 'p. 2' } },

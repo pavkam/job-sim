@@ -1,0 +1,5 @@
+method_id,title,explanation,formula,inputs
+m_foreign_position,What a country owns and owes abroad,"Each country tells the IMF what its people, companies, banks and state own in other countries at the end of the year, and what the rest of the world owns in it, at market value where there is one. We divide it by what the country makes in a year.
+
+Direct investment is a company or a lasting stake in one. Shares and bonds are holdings without a say in the company. Loans include deposits in banks abroad and unpaid bills. Reserves are what the central bank keeps.",position at the end of the year / GDP,foreign_assets_share_gdp;foreign_liabilities_share_gdp
+m_foreign_income,What a country earns and pays on it,"Interest, dividends and profits that came in from abroad in the year, or went out, by the kind of holding that earned them, divided by GDP. Profits that a company keeps count as paid to its owner and invested again. Set against what is owned, it gives the return.",investment income of the year / GDP,investment_income_received_share_gdp;investment_income_paid_share_gdp

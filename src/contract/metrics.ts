@@ -100,7 +100,7 @@ export const METRICS = [
     better: 'more',
     combine: 'sum',
     name: 'GDP',
-    what: 'Everything produced and sold in a year',
+    what: 'Everything produced and sold in a year, in dollars at the prices of the start',
   },
   {
     id: 'profits',
@@ -116,7 +116,7 @@ export const METRICS = [
     better: 'more',
     combine: 'sum',
     name: 'Tax income',
-    what: 'All taxes and social contributions in a year',
+    what: 'All taxes and social contributions in a year, in dollars at the prices of the start',
   },
   {
     id: 'taxOnPay',
@@ -156,7 +156,7 @@ export const METRICS = [
     better: 'less',
     combine: 'sum',
     name: 'Welfare costs',
-    what: 'What the state pays in a year in benefits and other support',
+    what: 'What the state pays in a year in benefits and other support, in dollars at the prices of the start',
   },
   {
     id: 'healthCost',
@@ -207,12 +207,20 @@ export const METRICS = [
     what: 'Income minus spending of the state in a year. Below zero it borrows',
   },
   {
+    id: 'debtOwed',
+    unit: 'usd',
+    better: 'less',
+    combine: 'sum',
+    name: 'What the state owes',
+    what: 'All that the state owes, in dollars at the prices of the start',
+  },
+  {
     id: 'publicDebt',
     unit: 'share_of_gdp',
     better: 'less',
     combine: 'gdp',
     name: 'State debt',
-    what: 'Debt of the state compared with a year of GDP before the shock',
+    what: 'What the state owes, compared with the GDP of the same year. So it also rises when GDP falls',
   },
   {
     id: 'crimeCost',

@@ -179,6 +179,18 @@ export const TERMS: readonly Terms[] = [
     credit: 'Board of Governors of the Federal Reserve System, Survey of Consumer Finances',
   },
   {
+    id: 'global-currencies',
+    name: 'Global Currencies Database',
+    publisher: /^Global Currencies Database/,
+    licence: 'Creative Commons Attribution, non-commercial, share alike 4.0 (CC BY-NC-SA 4.0)',
+    url: 'https://globalcurrenciesdatabase.com/terms-of-licence/',
+    asks: 'Anyone may copy, change and pass on the numbers when the authors are named, but not to earn money with them, and only under the same licence. Those who sell data may not take them into what they sell.',
+    credit:
+      'E. Boz, A. Brüggen, C. Casas, G. Georgiadis, G. Gopinath and A. Mehl (2025), Patterns of invoicing currency in global trade in a fragmenting world economy, CC BY-NC-SA 4.0',
+    changed: CHANGED,
+    note: 'This app is free and earns nothing. The shares by country in data/facts/economy_invoicing.csv stay under this licence.',
+  },
+  {
     id: 'us',
     name: 'Offices of the United States',
     publisher: /^U\.S\./,

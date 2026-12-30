@@ -2,9 +2,9 @@
 // money out, each from the fund's own report or its government's, read from the pages saved in data/raw/funds. Every
 // figure is found again in the downloaded text by a pattern, so a changed page stops the script instead of passing an old
 // number. GDP from the IMF World Economic Outlook, in the fund's currency. The IMF's international investment position
-// (the state's holdings abroad) is the second source. A country without a row is unknown, never without a fund: a rule for
+// (the state's holdings abroad) is the second source. A country without a row in either file is unknown, not without a fund: a rule for
 // writing 0 was tried and dropped, as 13 of the 32 countries that it picked do have a fund (Peru, Colombia, Uganda, Namibia).
-// Funds that publish no size (ADIA, KIA, QIA, GIC) get no row. RESUME=1 uses the saved downloads.
+// Further funds, those that publish no size, and countries without one are in economy_state_wealth.mjs. RESUME=1 uses the saved downloads.
 import { execFileSync } from 'node:child_process';
 import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { toCsv } from './lib/csv.mjs';
@@ -166,7 +166,7 @@ writeFileSync('data/sources/economy_state_funds.csv', toCsv(['source_id', 'title
   { source_id: 'imf_iip', title: 'International Investment Position, general government and reserve assets, US dollars, annual', publisher: 'International Monetary Fund', url: 'https://api.imf.org/external/sdmx/2.1/data/IMF.STA,IIP/', accessed: READ, licence: 'IMF data terms: free to use with attribution' },
 ]));
 writeFileSync('data/methods/economy_state_funds.csv', toCsv(['method_id', 'title', 'explanation', 'formula', 'inputs'], [
-  { method_id: 'm_swf_share_gdp', title: 'How large the fund is next to the economy', explanation: "The fund's own value at market prices, from its own report or its government's, divided by what the country produces in a year (GDP, from the IMF), both in the same currency. Where the fund reports during 2026, the IMF's GDP for 2026 is its own estimate.", formula: 'fund value / GDP', inputs: 'swf_assets_share_gdp' },
+  { method_id: 'm_swf_share_gdp', title: 'How large the fund is next to the economy', explanation: "The fund's own value at market prices, from its own report or its government's, or as the US State Department reports it, divided by what the country produces in a year (GDP, from the IMF), both in the same currency. Where the fund reports during 2026, the IMF's GDP for 2026 is its own estimate.", formula: 'fund value / GDP', inputs: 'swf_assets_share_gdp' },
   { method_id: 'm_swf_equity_share', title: 'How much of the fund is in shares', explanation: "The shares the fund holds, listed and unlisted, divided by the whole fund. Property and wind and solar farms are not counted as shares.", formula: 'shares / fund value', inputs: 'swf_equity_share' },
 ]));
 console.log(FUNDS.map((f) => f.iso3 + ' ' + (f.value / f.gdp).toFixed(3)).join(', '));

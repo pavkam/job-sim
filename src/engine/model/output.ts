@@ -16,8 +16,12 @@ export interface OutputSetup {
   /** Labour income of one worker by group, and jobs at the start. */
   readonly income: readonly number[];
   readonly jobs0: Float64Array;
-  /** The labour market's own arrays by group, read only: jobs lost to the shock, filled at lower pay, and lost to sales. */
+  /**
+   * The labour market's own arrays by group, read only: jobs lost to the shock, new jobs taken as people and as the pay they bring,
+   * and jobs lost to sales.
+   */
   readonly shock: Float64Array;
+  readonly filled: Float64Array;
   readonly filledPay: Float64Array;
   readonly lostToSales: Float64Array;
   /** Written here: sales of each sector against the start, and what each sector makes by month. */
@@ -47,6 +51,27 @@ export interface Output {
   madeForState(): number;
   /** Pay that companies saved last month on what they still made, less what the machines cost them, dollars a year. */
   savedPay(): number;
+}
+
+/**
+ * People whose place stands empty for lack of customers and who work in a place that wasn't there at the start. Places taken beyond
+ * those at the start go first to as many people as the shock put out of work; only what is left over was taken by people whose old
+ * place still waits. Counted in both, one person would make two people's goods.
+ */
+export function movedOn(
+  shock: ArrayLike<number>,
+  filled: ArrayLike<number>,
+  lostToSales: ArrayLike<number>,
+): number {
+  let free = 0;
+  let taken = 0;
+  let empty = 0;
+  for (let g = 0; g < lostToSales.length; g++) {
+    free += shock[g]!;
+    taken += filled[g]! + Math.max(0, -lostToSales[g]!);
+    empty += Math.max(0, lostToSales[g]!);
+  }
+  return Math.min(empty, Math.max(0, taken - free));
 }
 
 export function beginOutput(setup: OutputSetup): Output {
@@ -86,6 +111,13 @@ export function beginOutput(setup: OutputSetup): Output {
     let capacityAdded = 0;
     let capacityGrown = 0;
     let capacityUndone = 0;
+    // What could be made beyond what is sold, and what the empty places could make, as shares of GDP.
+    let spare = 0;
+    let inEmptyPlaces = 0;
+    let emptyPlaces = 0;
+    for (let g = 0; g < GROUPS; g++) {
+      emptyPlaces += Math.max(0, setup.lostToSales[g]!);
+    }
     let shortage = 0;
     at.lessDone = now.lessDone;
     // How many per cent households want to spend less than at the start: buyers move to cheap places as they do.
@@ -137,6 +169,7 @@ export function beginOutput(setup: OutputSetup): Output {
       let missing = 0;
       let extra = 0;
       let grown = 0;
+      let empty = 0;
       for (let g = 0; g < GROUPS; g++) {
         const value = setup.sectors.jobs[s * GROUPS + g]! * setup.income[g]!;
         work += value;
@@ -150,6 +183,7 @@ export function beginOutput(setup: OutputSetup): Output {
           // Below zero, more people came back than had left: companies grow because they sell more. Hiring because pay fell
           // adds nothing, those people stand in for machines.
           grown += (value * Math.max(0, -setup.lostToSales[g]!)) / setup.jobs0[g]!;
+          empty += (value * Math.max(0, setup.lostToSales[g]!)) / setup.jobs0[g]!;
         }
       }
       at.work = work;
@@ -167,15 +201,28 @@ export function beginOutput(setup: OutputSetup): Output {
       capacityAdded += setup.sectors.valueAdded[s]! * more;
       capacityGrown += setup.sectors.valueAdded[s]! * growth;
       capacityUndone += setup.sectors.valueAdded[s]! * undone;
+      spare +=
+        setup.sectors.valueAdded[s]! * Math.max(0, 1 - less + more + growth - undone - output[s]!);
+      inEmptyPlaces += work > 0 ? (setup.sectors.valueAdded[s]! * empty) / work : 0;
       setup.sectorSales[s]![month] = output[s]!;
       setup.sectorJobSales[s]![month] =
         setup.sales[s]! > 0 ? (output[s]! * setup.jobSales[s]!) / setup.sales[s]! : output[s]!;
     }
+    // Who moved on can't also fill the old place. Only places without customers are empty, so what is made doesn't change.
+    const moved =
+      emptyPlaces > 0
+        ? Math.min(
+            spare / (1 - now.lessDone),
+            (inEmptyPlaces * movedOn(setup.shock, setup.filled, setup.lostToSales)) / emptyPlaces,
+          )
+        : 0;
     book.add('capacity', month, {
       lost: -capacityLost * setup.gdp0,
       created: capacityAdded * setup.gdp0,
       grown: capacityGrown * setup.gdp0,
-      worry: -capacityUndone * setup.gdp0,
+      moved: -moved * setup.gdp0,
+      // Nor does an empty place leave anything undone out of worry.
+      worry: -(capacityUndone - now.lessDone * moved) * setup.gdp0,
     });
     // What can't be made or is destroyed is missing for all buyers, in proportion to what they still want.
     const forHomes = Math.max(0, setup.start.consumption + wantedSpending);

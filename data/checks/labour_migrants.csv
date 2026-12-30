@@ -8,7 +8,6 @@ BDI,foreign_born_share_by_group,,total,,0.0085,1.2,agrees,researcher-2,2026-12-3
 BEL,foreign_born_share_by_group,,total,,0.2156,1.5,agrees,researcher-2,2026-12-30,The groups weighted by their employment give 0.2156 against 0.2124 for all workers.,,0.2124
 BEN,foreign_born_share_by_group,,total,,0.184,-0.1,agrees,researcher-2,2026-12-30,The groups weighted by their employment give 0.184 against 0.1841 for all workers.,,0.1841
 BGD,foreign_born_share_by_group,,total,,0.0009,5.2,agrees,researcher-2,2026-12-30,The groups weighted by their employment give 0.0009 against 0.0009 for all workers.,,0.0009
-BGR,foreign_born_share_by_group,,total,,0.0058,6.9,agrees,researcher-2,2026-12-30,The groups weighted by their employment give 0.0058 against 0.0055 for all workers.,,0.0055
 BHS,foreign_born_share_by_group,,total,,0.1227,-1.8,agrees,researcher-2,2026-12-30,The groups weighted by their employment give 0.1227 against 0.1249 for all workers.,,0.1249
 BIH,foreign_born_share_by_group,,total,,0.0148,0.6,agrees,researcher-2,2026-12-30,The groups weighted by their employment give 0.0148 against 0.0147 for all workers.,,0.0147
 BLZ,foreign_born_share_by_group,,total,,0.1571,0.6,agrees,researcher-2,2026-12-30,The groups weighted by their employment give 0.1571 against 0.1562 for all workers.,,0.1562
@@ -38,13 +37,10 @@ GBR,foreign_born_share_by_group,,total,,0.213,0.0,agrees,researcher-2,2026-12-30
 GHA,foreign_born_share_by_group,,total,,0.0123,0.1,agrees,researcher-2,2026-12-30,The groups weighted by their employment give 0.0123 against 0.0122 for all workers.,,0.0122
 GIN,foreign_born_share_by_group,,total,,0.0122,22.5,differs_explained,researcher-2,2026-12-30,"The groups weighted by their employment give 0.0122 against 0.01 for all workers. The two tables are different surveys or years, and some majors have no split by birth.",,0.01
 GMB,foreign_born_share_by_group,,total,,0.0771,0.4,agrees,researcher-2,2026-12-30,The groups weighted by their employment give 0.0771 against 0.0768 for all workers.,,0.0768
-GRC,foreign_born_share_by_group,,total,,0.0868,1.2,agrees,researcher-2,2026-12-30,The groups weighted by their employment give 0.0868 against 0.0858 for all workers.,,0.0858
 GRD,foreign_born_share_by_group,,total,,0.0581,12.3,differs_explained,researcher-2,2026-12-30,"The groups weighted by their employment give 0.0581 against 0.0517 for all workers. The two tables are different surveys or years, and some majors have no split by birth.",,0.0517
 GTM,foreign_born_share_by_group,,total,,0.0066,0.2,agrees,researcher-2,2026-12-30,The groups weighted by their employment give 0.0066 against 0.0066 for all workers.,,0.0066
 GUY,foreign_born_share_by_group,,total,,0.0139,-0.8,agrees,researcher-2,2026-12-30,The groups weighted by their employment give 0.0139 against 0.014 for all workers.,,0.014
 HND,foreign_born_share_by_group,,total,,0.0038,12.0,differs_explained,researcher-2,2026-12-30,"The groups weighted by their employment give 0.0038 against 0.0034 for all workers. The two tables are different surveys or years, and some majors have no split by birth.",,0.0034
-HRV,foreign_born_share_by_group,,total,,0.1062,1.4,agrees,researcher-2,2026-12-30,The groups weighted by their employment give 0.1062 against 0.1047 for all workers.,,0.1047
-HUN,foreign_born_share_by_group,,total,,0.0348,-0.3,agrees,researcher-2,2026-12-30,The groups weighted by their employment give 0.0348 against 0.0349 for all workers.,,0.0349
 IDN,foreign_born_share_by_group,,total,,0.0006,-0.8,agrees,researcher-2,2026-12-30,The groups weighted by their employment give 0.0006 against 0.0006 for all workers.,,0.0006
 IRL,foreign_born_share_by_group,,total,,0.3053,0.2,agrees,researcher-2,2026-12-30,The groups weighted by their employment give 0.3053 against 0.3048 for all workers.,,0.3048
 IRQ,foreign_born_share_by_group,,total,,0.0046,-2.0,agrees,researcher-2,2026-12-30,The groups weighted by their employment give 0.0046 against 0.0047 for all workers.,,0.0047
@@ -56,7 +52,6 @@ KIR,foreign_born_share_by_group,,total,,0.0194,5.1,agrees,researcher-2,2026-12-3
 KOS,foreign_born_share_by_group,,total,,0.0025,22.1,differs_explained,researcher-2,2026-12-30,"The groups weighted by their employment give 0.0025 against 0.0021 for all workers. The two tables are different surveys or years, and some majors have no split by birth.",,0.0021
 LAO,foreign_born_share_by_group,,total,,0.0017,-0.4,agrees,researcher-2,2026-12-30,The groups weighted by their employment give 0.0017 against 0.0017 for all workers.,,0.0017
 LBR,foreign_born_share_by_group,,total,,0.0249,28.0,differs_explained,researcher-2,2026-12-30,"The groups weighted by their employment give 0.0249 against 0.0195 for all workers. The two tables are different surveys or years, and some majors have no split by birth.",,0.0195
-LTU,foreign_born_share_by_group,,total,,0.0592,2.0,agrees,researcher-2,2026-12-30,The groups weighted by their employment give 0.0592 against 0.0581 for all workers.,,0.0581
 LUX,foreign_born_share_by_group,,total,,0.621,2.8,agrees,researcher-2,2026-12-30,The groups weighted by their employment give 0.621 against 0.6042 for all workers.,,0.6042
 LVA,foreign_born_share_by_group,,total,,0.0935,1.7,agrees,researcher-2,2026-12-30,The groups weighted by their employment give 0.0935 against 0.0919 for all workers.,,0.0919
 MEX,foreign_born_share_by_group,,total,,0.006,-0.4,agrees,researcher-2,2026-12-30,The groups weighted by their employment give 0.006 against 0.0061 for all workers.,,0.0061
@@ -78,10 +73,7 @@ PAN,foreign_born_share_by_group,,total,,0.0575,2.6,agrees,researcher-2,2026-12-3
 PER,foreign_born_share_by_group,,total,,0.006,-1.6,agrees,researcher-2,2026-12-30,The groups weighted by their employment give 0.006 against 0.0061 for all workers.,,0.0061
 PLW,foreign_born_share_by_group,,total,,0.479,0.0,agrees,researcher-2,2026-12-30,The groups weighted by their employment give 0.479 against 0.4788 for all workers.,,0.4788
 PNG,foreign_born_share_by_group,,total,,0.0068,69.6,differs_explained,researcher-2,2026-12-30,"The groups weighted by their employment give 0.0068 against 0.004 for all workers. The two tables are different surveys or years, and some majors have no split by birth.",,0.004
-POL,foreign_born_share_by_group,,total,,0.0313,0.9,agrees,researcher-2,2026-12-30,The groups weighted by their employment give 0.0313 against 0.0311 for all workers.,,0.0311
-PRT,foreign_born_share_by_group,,total,,0.1549,0.3,agrees,researcher-2,2026-12-30,The groups weighted by their employment give 0.1549 against 0.1545 for all workers.,,0.1545
 PSE,foreign_born_share_by_group,,total,,0.0502,-4.1,agrees,researcher-2,2026-12-30,The groups weighted by their employment give 0.0502 against 0.0523 for all workers.,,0.0523
-ROU,foreign_born_share_by_group,,total,,0.0029,0.3,agrees,researcher-2,2026-12-30,The groups weighted by their employment give 0.0029 against 0.0029 for all workers.,,0.0029
 RUS,foreign_born_share_by_group,,total,,0.0062,-1.5,agrees,researcher-2,2026-12-30,The groups weighted by their employment give 0.0062 against 0.0063 for all workers.,,0.0063
 RWA,foreign_born_share_by_group,,total,,0.0311,-0.0,agrees,researcher-2,2026-12-30,The groups weighted by their employment give 0.0311 against 0.0311 for all workers.,,0.0311
 SDN,foreign_born_share_by_group,,total,,0.0177,5.6,agrees,researcher-2,2026-12-30,The groups weighted by their employment give 0.0177 against 0.0168 for all workers.,,0.0168
@@ -89,7 +81,6 @@ SLE,foreign_born_share_by_group,,total,,0.0114,2.5,agrees,researcher-2,2026-12-3
 SOM,foreign_born_share_by_group,,total,,0.0083,7.1,agrees,researcher-2,2026-12-30,The groups weighted by their employment give 0.0083 against 0.0078 for all workers.,,0.0078
 SRB,foreign_born_share_by_group,,total,,0.0881,-0.0,agrees,researcher-2,2026-12-30,The groups weighted by their employment give 0.0881 against 0.0881 for all workers.,,0.0881
 SUR,foreign_born_share_by_group,,total,,0.0423,21.3,differs_explained,researcher-2,2026-12-30,"The groups weighted by their employment give 0.0423 against 0.0348 for all workers. The two tables are different surveys or years, and some majors have no split by birth.",,0.0348
-SVK,foreign_born_share_by_group,,total,,0.015,7.6,agrees,researcher-2,2026-12-30,The groups weighted by their employment give 0.015 against 0.014 for all workers.,,0.014
 SVN,foreign_born_share_by_group,,total,,0.1595,4.3,agrees,researcher-2,2026-12-30,The groups weighted by their employment give 0.1595 against 0.1529 for all workers.,,0.1529
 SWE,foreign_born_share_by_group,,total,,0.2392,0.1,agrees,researcher-2,2026-12-30,The groups weighted by their employment give 0.2392 against 0.239 for all workers.,,0.239
 SWZ,foreign_born_share_by_group,,total,,0.0288,18.1,differs_explained,researcher-2,2026-12-30,"The groups weighted by their employment give 0.0288 against 0.0244 for all workers. The two tables are different surveys or years, and some majors have no split by birth.",,0.0244
@@ -117,7 +108,6 @@ BDI,noncitizen_share_by_group,,total,,0.0019,4.2,agrees,researcher-2,2026-12-30,
 BEL,noncitizen_share_by_group,,total,,0.1243,1.4,agrees,researcher-2,2026-12-30,The groups weighted by their employment give 0.1243 against 0.1226 for all workers.,,0.1226
 BEN,noncitizen_share_by_group,,total,,0.0138,-0.0,agrees,researcher-2,2026-12-30,The groups weighted by their employment give 0.0138 against 0.0138 for all workers.,,0.0138
 BFA,noncitizen_share_by_group,,total,,0.0052,-21.4,differs_explained,researcher-2,2026-12-30,"The groups weighted by their employment give 0.0052 against 0.0066 for all workers. The two tables are different surveys or years, and some majors have no split by birth.",,0.0066
-BGR,noncitizen_share_by_group,,total,,0.0034,2.0,agrees,researcher-2,2026-12-30,The groups weighted by their employment give 0.0034 against 0.0034 for all workers.,,0.0034
 BHS,noncitizen_share_by_group,,total,,0.1139,-1.9,agrees,researcher-2,2026-12-30,The groups weighted by their employment give 0.1139 against 0.1162 for all workers.,,0.1162
 BIH,noncitizen_share_by_group,,total,,0.0002,0.0,agrees,researcher-2,2026-12-30,The groups weighted by their employment give 0.0002 against 0.0002 for all workers.,,0.0002
 BLR,noncitizen_share_by_group,,total,,0.0084,-0.2,agrees,researcher-2,2026-12-30,The groups weighted by their employment give 0.0084 against 0.0085 for all workers.,,0.0085
@@ -149,9 +139,6 @@ GIN,noncitizen_share_by_group,,total,,0.0029,-8.8,agrees,researcher-2,2026-12-30
 GMB,noncitizen_share_by_group,,total,,0.0651,0.4,agrees,researcher-2,2026-12-30,The groups weighted by their employment give 0.0651 against 0.0648 for all workers.,,0.0648
 GNB,noncitizen_share_by_group,,total,,0.0142,3.0,agrees,researcher-2,2026-12-30,The groups weighted by their employment give 0.0142 against 0.0138 for all workers.,,0.0138
 GNQ,noncitizen_share_by_group,,total,,0.092,4.5,agrees,researcher-2,2026-12-30,The groups weighted by their employment give 0.092 against 0.088 for all workers.,,0.088
-GRC,noncitizen_share_by_group,,total,,0.0289,1.3,agrees,researcher-2,2026-12-30,The groups weighted by their employment give 0.0289 against 0.0285 for all workers.,,0.0285
-HRV,noncitizen_share_by_group,,total,,0.009,14.2,differs_explained,researcher-2,2026-12-30,"The groups weighted by their employment give 0.009 against 0.0079 for all workers. The two tables are different surveys or years, and some majors have no split by birth.",,0.0079
-HUN,noncitizen_share_by_group,,total,,0.0097,1.3,agrees,researcher-2,2026-12-30,The groups weighted by their employment give 0.0097 against 0.0096 for all workers.,,0.0096
 IDN,noncitizen_share_by_group,,total,,0,31.2,differs_explained,researcher-2,2026-12-30,"The groups weighted by their employment give 0 against 0 for all workers. The two tables are different surveys or years, and some majors have no split by birth.",,0
 IRL,noncitizen_share_by_group,,total,,0.2158,2.6,agrees,researcher-2,2026-12-30,The groups weighted by their employment give 0.2158 against 0.2103 for all workers.,,0.2103
 IRN,noncitizen_share_by_group,,total,,0.0371,2.0,agrees,researcher-2,2026-12-30,The groups weighted by their employment give 0.0371 against 0.0363 for all workers.,,0.0363
@@ -166,7 +153,6 @@ KOS,noncitizen_share_by_group,,total,,0.0048,37.9,differs_explained,researcher-2
 LAO,noncitizen_share_by_group,,total,,0.0057,3.1,agrees,researcher-2,2026-12-30,The groups weighted by their employment give 0.0057 against 0.0056 for all workers.,,0.0056
 LBN,noncitizen_share_by_group,,total,,0.2294,5.0,agrees,researcher-2,2026-12-30,The groups weighted by their employment give 0.2294 against 0.2184 for all workers.,,0.2184
 LBR,noncitizen_share_by_group,,total,,0.0319,34.8,differs_explained,researcher-2,2026-12-30,"The groups weighted by their employment give 0.0319 against 0.0237 for all workers. The two tables are different surveys or years, and some majors have no split by birth.",,0.0237
-LTU,noncitizen_share_by_group,,total,,0.0343,0.8,agrees,researcher-2,2026-12-30,The groups weighted by their employment give 0.0343 against 0.0341 for all workers.,,0.0341
 LUX,noncitizen_share_by_group,,total,,0.5541,2.8,agrees,researcher-2,2026-12-30,The groups weighted by their employment give 0.5541 against 0.5388 for all workers.,,0.5388
 LVA,noncitizen_share_by_group,,total,,0.1174,2.3,agrees,researcher-2,2026-12-30,The groups weighted by their employment give 0.1174 against 0.1147 for all workers.,,0.1147
 MDG,noncitizen_share_by_group,,total,,0.0019,2.5,agrees,researcher-2,2026-12-30,The groups weighted by their employment give 0.0019 against 0.0018 for all workers.,,0.0018
@@ -183,17 +169,13 @@ NOR,noncitizen_share_by_group,,total,,0.108,-1.3,agrees,researcher-2,2026-12-30,
 NRU,noncitizen_share_by_group,,total,,0.0716,17.2,differs_explained,researcher-2,2026-12-30,"The groups weighted by their employment give 0.0716 against 0.0611 for all workers. The two tables are different surveys or years, and some majors have no split by birth.",,0.0611
 PAN,noncitizen_share_by_group,,total,,0.0672,-1.5,agrees,researcher-2,2026-12-30,The groups weighted by their employment give 0.0672 against 0.0682 for all workers.,,0.0682
 PLW,noncitizen_share_by_group,,total,,0.4404,0.0,agrees,researcher-2,2026-12-30,The groups weighted by their employment give 0.4404 against 0.4402 for all workers.,,0.4402
-POL,noncitizen_share_by_group,,total,,0.0289,1.1,agrees,researcher-2,2026-12-30,The groups weighted by their employment give 0.0289 against 0.0286 for all workers.,,0.0286
-PRT,noncitizen_share_by_group,,total,,0.0724,0.4,agrees,researcher-2,2026-12-30,The groups weighted by their employment give 0.0724 against 0.0721 for all workers.,,0.0721
 PSE,noncitizen_share_by_group,,total,,0.0025,3.0,agrees,researcher-2,2026-12-30,The groups weighted by their employment give 0.0025 against 0.0024 for all workers.,,0.0024
-ROU,noncitizen_share_by_group,,total,,0.0024,-6.2,agrees,researcher-2,2026-12-30,The groups weighted by their employment give 0.0024 against 0.0025 for all workers.,,0.0025
 RUS,noncitizen_share_by_group,,total,,0.0023,-0.0,agrees,researcher-2,2026-12-30,The groups weighted by their employment give 0.0023 against 0.0023 for all workers.,,0.0023
 RWA,noncitizen_share_by_group,,total,,0.0036,-1.2,agrees,researcher-2,2026-12-30,The groups weighted by their employment give 0.0036 against 0.0036 for all workers.,,0.0036
 SDN,noncitizen_share_by_group,,total,,0.0296,10.8,differs_explained,researcher-2,2026-12-30,"The groups weighted by their employment give 0.0296 against 0.0267 for all workers. The two tables are different surveys or years, and some majors have no split by birth.",,0.0267
 SEN,noncitizen_share_by_group,,total,,0.0124,-18.6,differs_explained,researcher-2,2026-12-30,"The groups weighted by their employment give 0.0124 against 0.0152 for all workers. The two tables are different surveys or years, and some majors have no split by birth.",,0.0152
 SOM,noncitizen_share_by_group,,total,,0.0095,11.6,differs_explained,researcher-2,2026-12-30,"The groups weighted by their employment give 0.0095 against 0.0086 for all workers. The two tables are different surveys or years, and some majors have no split by birth.",,0.0086
 SRB,noncitizen_share_by_group,,total,,0.0044,0.7,agrees,researcher-2,2026-12-30,The groups weighted by their employment give 0.0044 against 0.0044 for all workers.,,0.0044
-SVK,noncitizen_share_by_group,,total,,0.0068,-0.5,agrees,researcher-2,2026-12-30,The groups weighted by their employment give 0.0068 against 0.0069 for all workers.,,0.0069
 SVN,noncitizen_share_by_group,,total,,0.118,5.2,agrees,researcher-2,2026-12-30,The groups weighted by their employment give 0.118 against 0.1122 for all workers.,,0.1122
 SWE,noncitizen_share_by_group,,total,,0.0755,-0.1,agrees,researcher-2,2026-12-30,The groups weighted by their employment give 0.0755 against 0.0756 for all workers.,,0.0756
 SWZ,noncitizen_share_by_group,,total,,0.0156,17.0,differs_explained,researcher-2,2026-12-30,"The groups weighted by their employment give 0.0156 against 0.0133 for all workers. The two tables are different surveys or years, and some majors have no split by birth.",,0.0133
@@ -211,6 +193,9 @@ VUT,noncitizen_share_by_group,,total,,0.0047,86.5,differs_explained,researcher-2
 WSM,noncitizen_share_by_group,,total,,0.0289,-0.3,agrees,researcher-2,2026-12-30,The groups weighted by their employment give 0.0289 against 0.029 for all workers.,,0.029
 ZMB,noncitizen_share_by_group,,total,,0.0054,8.1,agrees,researcher-2,2026-12-30,The groups weighted by their employment give 0.0054 against 0.005 for all workers.,,0.005
 ZWE,noncitizen_share_by_group,,total,,0.0057,0.4,agrees,researcher-2,2026-12-30,The groups weighted by their employment give 0.0057 against 0.0057 for all workers.,,0.0057
+SAU,noncitizen_worker_share,,total,,0.7813,0,agrees,researcher-2,2026-12-30,"Social insurance, civil service and homes add up to the total, and the occupations to theirs",,
+KWT,noncitizen_worker_share,,total,,0.8579,0,agrees,researcher-2,2026-12-30,The counters of the front page give the same Kuwaitis and others in the state and companies as the dashboard of the office,,
+OMN,noncitizen_worker_share,,total,,0.6713,0,agrees,researcher-2,2026-12-30,The sectors and the occupations add up to the totals,,
 AGO,foreign_born_worker_share,,second_source,wb_migrant_stock,0.018,45.0,differs_explained,researcher-2,2026-12-30,"UN migrant stock, share of the whole population (SM.POP.TOTL.ZS, 2024). Less than two points apart, but far in percent: few people from abroad are in the sample of a survey.",2024,
 ALB,foreign_born_worker_share,,second_source,wb_migrant_stock,0.017,876.0,differs_explained,researcher-2,2026-12-30,"UN migrant stock, share of the whole population (SM.POP.TOTL.ZS, 2024). Less than two points apart, but far in percent: few people from abroad are in the sample of a survey.",2024,
 AND,foreign_born_worker_share,,second_source,wb_migrant_stock,0.591,-19.2,agrees,researcher-2,2026-12-30,"UN migrant stock, share of the whole population (SM.POP.TOTL.ZS, 2024). Within 25%.",2024,
@@ -222,7 +207,6 @@ BDI,foreign_born_worker_share,,second_source,wb_migrant_stock,0.028,233.7,differ
 BEL,foreign_born_worker_share,,second_source,wb_migrant_stock,0.2,-5.8,agrees,researcher-2,2026-12-30,"UN migrant stock, share of the whole population (SM.POP.TOTL.ZS, 2024). Within 25%.",2024,
 BEN,foreign_born_worker_share,,second_source,wb_migrant_stock,0.029,-84.2,differs_open,researcher-2,2026-12-30,"UN migrant stock, share of the whole population (SM.POP.TOTL.ZS, 2024). Too far apart for the difference between workers and all people. We do not know which of the two is right.",2024,
 BGD,foreign_born_worker_share,,second_source,wb_migrant_stock,0.017,1799.5,differs_explained,researcher-2,2026-12-30,"UN migrant stock, share of the whole population (SM.POP.TOTL.ZS, 2024). Less than two points apart, but far in percent: few people from abroad are in the sample of a survey.",2024,
-BGR,foreign_born_worker_share,,second_source,wb_migrant_stock,0.044,704.5,differs_open,researcher-2,2026-12-30,"UN migrant stock, share of the whole population (SM.POP.TOTL.ZS, 2024). Too far apart for the difference between workers and all people. We do not know which of the two is right.",2024,
 BHS,foreign_born_worker_share,,second_source,wb_migrant_stock,0.168,34.5,differs_explained,researcher-2,2026-12-30,"UN migrant stock, share of the whole population (SM.POP.TOTL.ZS, 2024). Fewer among workers than among all people: surveys of households miss people in dormitories and camps, and the UN also counts refugees and people who moved before borders changed.",2024,
 BIH,foreign_born_worker_share,,second_source,wb_migrant_stock,0.011,-25.0,differs_explained,researcher-2,2026-12-30,"UN migrant stock, share of the whole population (SM.POP.TOTL.ZS, 2024). Less than two points apart, but far in percent: few people from abroad are in the sample of a survey.",2024,
 BLZ,foreign_born_worker_share,,second_source,wb_migrant_stock,0.165,5.6,agrees,researcher-2,2026-12-30,"UN migrant stock, share of the whole population (SM.POP.TOTL.ZS, 2024). Within 25%.",2024,
@@ -254,13 +238,10 @@ GBR,foreign_born_worker_share,,second_source,wb_migrant_stock,0.171,-19.7,agrees
 GHA,foreign_born_worker_share,,second_source,wb_migrant_stock,0.015,22.5,agrees,researcher-2,2026-12-30,"UN migrant stock, share of the whole population (SM.POP.TOTL.ZS, 2024). Within 25%.",2024,
 GIN,foreign_born_worker_share,,second_source,wb_migrant_stock,0.008,-19.7,agrees,researcher-2,2026-12-30,"UN migrant stock, share of the whole population (SM.POP.TOTL.ZS, 2024). Within 25%.",2024,
 GMB,foreign_born_worker_share,,second_source,wb_migrant_stock,0.086,11.9,agrees,researcher-2,2026-12-30,"UN migrant stock, share of the whole population (SM.POP.TOTL.ZS, 2024). Within 25%.",2024,
-GRC,foreign_born_worker_share,,second_source,wb_migrant_stock,0.142,65.6,differs_explained,researcher-2,2026-12-30,"UN migrant stock, share of the whole population (SM.POP.TOTL.ZS, 2024). Fewer among workers than among all people: surveys of households miss people in dormitories and camps, and the UN also counts refugees and people who moved before borders changed.",2024,
 GRD,foreign_born_worker_share,,second_source,wb_migrant_stock,0.063,21.8,agrees,researcher-2,2026-12-30,"UN migrant stock, share of the whole population (SM.POP.TOTL.ZS, 2024). Within 25%.",2024,
 GTM,foreign_born_worker_share,,second_source,wb_migrant_stock,0.005,-24.4,agrees,researcher-2,2026-12-30,"UN migrant stock, share of the whole population (SM.POP.TOTL.ZS, 2024). Within 25%.",2024,
 GUY,foreign_born_worker_share,,second_source,wb_migrant_stock,0.065,363.0,differs_open,researcher-2,2026-12-30,"UN migrant stock, share of the whole population (SM.POP.TOTL.ZS, 2024). Too far apart for the difference between workers and all people. We do not know which of the two is right.",2024,
 HND,foreign_born_worker_share,,second_source,wb_migrant_stock,0.004,18.5,agrees,researcher-2,2026-12-30,"UN migrant stock, share of the whole population (SM.POP.TOTL.ZS, 2024). Within 25%.",2024,
-HRV,foreign_born_worker_share,,second_source,wb_migrant_stock,0.136,29.9,differs_explained,researcher-2,2026-12-30,"UN migrant stock, share of the whole population (SM.POP.TOTL.ZS, 2024). Fewer among workers than among all people: surveys of households miss people in dormitories and camps, and the UN also counts refugees and people who moved before borders changed.",2024,
-HUN,foreign_born_worker_share,,second_source,wb_migrant_stock,0.071,103.4,differs_open,researcher-2,2026-12-30,"UN migrant stock, share of the whole population (SM.POP.TOTL.ZS, 2024). Too far apart for the difference between workers and all people. We do not know which of the two is right.",2024,
 IDN,foreign_born_worker_share,,second_source,wb_migrant_stock,0.002,260.2,differs_explained,researcher-2,2026-12-30,"UN migrant stock, share of the whole population (SM.POP.TOTL.ZS, 2024). Less than two points apart, but far in percent: few people from abroad are in the sample of a survey.",2024,
 IRL,foreign_born_worker_share,,second_source,wb_migrant_stock,0.231,-24.2,agrees,researcher-2,2026-12-30,"UN migrant stock, share of the whole population (SM.POP.TOTL.ZS, 2024). Within 25%.",2024,
 IRQ,foreign_born_worker_share,,second_source,wb_migrant_stock,0.008,68.7,differs_explained,researcher-2,2026-12-30,"UN migrant stock, share of the whole population (SM.POP.TOTL.ZS, 2024). Less than two points apart, but far in percent: few people from abroad are in the sample of a survey.",2024,
@@ -274,7 +255,6 @@ KOS,foreign_born_worker_share,,second_source,,,,no_second_source,researcher-2,20
 LAO,foreign_born_worker_share,,second_source,wb_migrant_stock,0.007,306.0,differs_explained,researcher-2,2026-12-30,"UN migrant stock, share of the whole population (SM.POP.TOTL.ZS, 2024). Less than two points apart, but far in percent: few people from abroad are in the sample of a survey.",2024,
 LBR,foreign_born_worker_share,,second_source,wb_migrant_stock,0.013,-33.3,differs_explained,researcher-2,2026-12-30,"UN migrant stock, share of the whole population (SM.POP.TOTL.ZS, 2024). Less than two points apart, but far in percent: few people from abroad are in the sample of a survey.",2024,
 LCA,foreign_born_worker_share,,second_source,wb_migrant_stock,0.045,156.1,differs_open,researcher-2,2026-12-30,"UN migrant stock, share of the whole population (SM.POP.TOTL.ZS, 2024). Too far apart for the difference between workers and all people. We do not know which of the two is right.",2024,
-LTU,foreign_born_worker_share,,second_source,wb_migrant_stock,0.061,5.0,agrees,researcher-2,2026-12-30,"UN migrant stock, share of the whole population (SM.POP.TOTL.ZS, 2024). Within 25%.",2024,
 LUX,foreign_born_worker_share,,second_source,wb_migrant_stock,0.512,-15.3,agrees,researcher-2,2026-12-30,"UN migrant stock, share of the whole population (SM.POP.TOTL.ZS, 2024). Within 25%.",2024,
 LVA,foreign_born_worker_share,,second_source,wb_migrant_stock,0.118,28.3,differs_explained,researcher-2,2026-12-30,"UN migrant stock, share of the whole population (SM.POP.TOTL.ZS, 2024). Fewer among workers than among all people: surveys of households miss people in dormitories and camps, and the UN also counts refugees and people who moved before borders changed.",2024,
 MEX,foreign_born_worker_share,,second_source,wb_migrant_stock,0.013,114.8,differs_explained,researcher-2,2026-12-30,"UN migrant stock, share of the whole population (SM.POP.TOTL.ZS, 2024). Less than two points apart, but far in percent: few people from abroad are in the sample of a survey.",2024,
@@ -299,11 +279,8 @@ PAN,foreign_born_worker_share,,second_source,wb_migrant_stock,0.106,89.0,differs
 PER,foreign_born_worker_share,,second_source,wb_migrant_stock,0.054,780.1,differs_open,researcher-2,2026-12-30,"UN migrant stock, share of the whole population (SM.POP.TOTL.ZS, 2024). Too far apart for the difference between workers and all people. We do not know which of the two is right.",2024,
 PLW,foreign_born_worker_share,,second_source,wb_migrant_stock,0.295,-38.4,differs_explained,researcher-2,2026-12-30,"UN migrant stock, share of the whole population (SM.POP.TOTL.ZS, 2024). More among workers than among all people: the UN counts children and old people too, and people from abroad are more often of working age.",2024,
 PNG,foreign_born_worker_share,,second_source,wb_migrant_stock,0.003,-25.7,differs_explained,researcher-2,2026-12-30,"UN migrant stock, share of the whole population (SM.POP.TOTL.ZS, 2024). Less than two points apart, but far in percent: few people from abroad are in the sample of a survey.",2024,
-POL,foreign_born_worker_share,,second_source,wb_migrant_stock,0.045,44.9,differs_explained,researcher-2,2026-12-30,"UN migrant stock, share of the whole population (SM.POP.TOTL.ZS, 2024). Less than two points apart, but far in percent: few people from abroad are in the sample of a survey.",2024,
-PRT,foreign_born_worker_share,,second_source,wb_migrant_stock,0.108,-30.1,differs_explained,researcher-2,2026-12-30,"UN migrant stock, share of the whole population (SM.POP.TOTL.ZS, 2024). More among workers than among all people: the UN counts children and old people too, and people from abroad are more often of working age.",2024,
 PRY,foreign_born_worker_share,,second_source,wb_migrant_stock,0.026,-12.1,agrees,researcher-2,2026-12-30,"UN migrant stock, share of the whole population (SM.POP.TOTL.ZS, 2024). Within 25%.",2024,
 PSE,foreign_born_worker_share,,second_source,wb_migrant_stock,0.05,-4.4,agrees,researcher-2,2026-12-30,"UN migrant stock, share of the whole population (SM.POP.TOTL.ZS, 2024). Within 25%.",2024,
-ROU,foreign_born_worker_share,,second_source,wb_migrant_stock,0.034,1077.8,differs_open,researcher-2,2026-12-30,"UN migrant stock, share of the whole population (SM.POP.TOTL.ZS, 2024). Too far apart for the difference between workers and all people. We do not know which of the two is right.",2024,
 RUS,foreign_born_worker_share,,second_source,wb_migrant_stock,0.053,738.6,differs_open,researcher-2,2026-12-30,"UN migrant stock, share of the whole population (SM.POP.TOTL.ZS, 2024). Too far apart for the difference between workers and all people. We do not know which of the two is right.",2024,
 RWA,foreign_born_worker_share,,second_source,wb_migrant_stock,0.036,15.8,agrees,researcher-2,2026-12-30,"UN migrant stock, share of the whole population (SM.POP.TOTL.ZS, 2024). Within 25%.",2024,
 SDN,foreign_born_worker_share,,second_source,wb_migrant_stock,0.048,185.8,differs_open,researcher-2,2026-12-30,"UN migrant stock, share of the whole population (SM.POP.TOTL.ZS, 2024). Too far apart for the difference between workers and all people. We do not know which of the two is right.",2024,
@@ -311,7 +288,6 @@ SLE,foreign_born_worker_share,,second_source,wb_migrant_stock,0.006,-46.0,differ
 SOM,foreign_born_worker_share,,second_source,wb_migrant_stock,0.004,-48.6,differs_explained,researcher-2,2026-12-30,"UN migrant stock, share of the whole population (SM.POP.TOTL.ZS, 2024). Less than two points apart, but far in percent: few people from abroad are in the sample of a survey.",2024,
 SRB,foreign_born_worker_share,,second_source,wb_migrant_stock,0.106,20.3,agrees,researcher-2,2026-12-30,"UN migrant stock, share of the whole population (SM.POP.TOTL.ZS, 2024). Within 25%.",2024,
 SUR,foreign_born_worker_share,,second_source,wb_migrant_stock,0.082,135.4,differs_open,researcher-2,2026-12-30,"UN migrant stock, share of the whole population (SM.POP.TOTL.ZS, 2024). Too far apart for the difference between workers and all people. We do not know which of the two is right.",2024,
-SVK,foreign_born_worker_share,,second_source,wb_migrant_stock,0.059,322.1,differs_open,researcher-2,2026-12-30,"UN migrant stock, share of the whole population (SM.POP.TOTL.ZS, 2024). Too far apart for the difference between workers and all people. We do not know which of the two is right.",2024,
 SVN,foreign_born_worker_share,,second_source,wb_migrant_stock,0.149,-2.5,agrees,researcher-2,2026-12-30,"UN migrant stock, share of the whole population (SM.POP.TOTL.ZS, 2024). Within 25%.",2024,
 SWE,foreign_born_worker_share,,second_source,wb_migrant_stock,0.214,-10.4,agrees,researcher-2,2026-12-30,"UN migrant stock, share of the whole population (SM.POP.TOTL.ZS, 2024). Within 25%.",2024,
 SWZ,foreign_born_worker_share,,second_source,wb_migrant_stock,0.027,10.6,agrees,researcher-2,2026-12-30,"UN migrant stock, share of the whole population (SM.POP.TOTL.ZS, 2024). Within 25%.",2024,
@@ -336,6 +312,9 @@ ZAF,foreign_born_worker_share,,second_source,wb_migrant_stock,0.041,-53.9,differ
 ZMB,foreign_born_worker_share,,second_source,wb_migrant_stock,0.012,84.6,differs_explained,researcher-2,2026-12-30,"UN migrant stock, share of the whole population (SM.POP.TOTL.ZS, 2024). Less than two points apart, but far in percent: few people from abroad are in the sample of a survey.",2024,
 ZWE,foreign_born_worker_share,,second_source,wb_migrant_stock,0.026,129.4,differs_explained,researcher-2,2026-12-30,"UN migrant stock, share of the whole population (SM.POP.TOTL.ZS, 2024). Less than two points apart, but far in percent: few people from abroad are in the sample of a survey.",2024,
 SGP,noncitizen_worker_share,,second_source,wb_migrant_stock,0.487,21.8,differs_explained,researcher-2,2026-12-30,"UN migrant stock, share of the whole population (SM.POP.TOTL.ZS, 2024). Smaller, as expected here: most people from abroad come alone for a job, while children and old people are mostly citizens. In Singapore the UN also counts permanent residents and naturalised citizens",2024,
+SAU,noncitizen_worker_share,,second_source,wb_migrant_stock,0.403,-48.4,differs_explained,researcher-2,2026-12-30,"UN migrant stock, share of the whole population (SM.POP.TOTL.ZS, 2024). Smaller, as expected here: most people from abroad come alone for a job, while children and old people are mostly citizens",2024,
+KWT,noncitizen_worker_share,,second_source,wb_migrant_stock,0.673,-21.6,differs_explained,researcher-2,2026-12-30,"UN migrant stock, share of the whole population (SM.POP.TOTL.ZS, 2024). Smaller, as expected here: most people from abroad come alone for a job, while children and old people are mostly citizens",2024,
+OMN,noncitizen_worker_share,,second_source,wb_migrant_stock,0.432,-35.7,differs_explained,researcher-2,2026-12-30,"UN migrant stock, share of the whole population (SM.POP.TOTL.ZS, 2024). Smaller, as expected here: most people from abroad come alone for a job, while children and old people are mostly citizens",2024,
 BHR,noncitizen_worker_share,,second_source,wb_migrant_stock,0.523,-33.9,differs_explained,researcher-2,2026-12-30,"UN migrant stock, share of the whole population (SM.POP.TOTL.ZS, 2024). Smaller, as expected here: most people from abroad come alone for a job, while children and old people are mostly citizens",2024,
 ABW,foreign_born_worker_share,,range,,,,no_second_source,researcher-2,2026-12-30,Estimated by method m_migrants_fill,,
 AFG,foreign_born_worker_share,,range,,,,no_second_source,researcher-2,2026-12-30,Estimated by method m_migrants_fill,,
@@ -346,6 +325,8 @@ ATF,foreign_born_worker_share,,range,,,,no_second_source,researcher-2,2026-12-30
 ATG,foreign_born_worker_share,,range,,,,no_second_source,researcher-2,2026-12-30,Estimated by method m_migrants_fill,,
 AZE,foreign_born_worker_share,,range,,,,no_second_source,researcher-2,2026-12-30,Estimated by method m_migrants_fill,,
 BFA,foreign_born_worker_share,,range,,,,no_second_source,researcher-2,2026-12-30,Estimated by method m_migrants_fill,,
+BGR,foreign_born_worker_share,,second_source,eurostat_population,0.0383,218.0,differs_open,researcher-2,2026-12-30,"246575 people born abroad among all residents of any age on 1 January 2025 (Eurostat migr_pop3ctb). It holds children, old people, refugees and people born abroad to parents from here. How many of them work is not published, so the gap stays open",2025,
+BGR,foreign_born_worker_share,,second_source,wb_migrant_stock,0.044,265.3,differs_open,researcher-2,2026-12-30,"UN migrant stock, share of the whole population (SM.POP.TOTL.ZS, 2024). Too far apart for the difference between workers and all people. We do not know which of the two is right.",2024,
 BHR,foreign_born_worker_share,,range,,,,no_second_source,researcher-2,2026-12-30,Estimated by method m_migrants_fill,,
 BLM,foreign_born_worker_share,,range,,,,no_second_source,researcher-2,2026-12-30,Estimated by method m_migrants_fill,,
 BLR,foreign_born_worker_share,,range,,,,no_second_source,researcher-2,2026-12-30,Estimated by method m_migrants_fill,,
@@ -375,11 +356,17 @@ GEO,foreign_born_worker_share,,range,,,,no_second_source,researcher-2,2026-12-30
 GGY,foreign_born_worker_share,,range,,,,no_second_source,researcher-2,2026-12-30,Estimated by method m_migrants_fill,,
 GNB,foreign_born_worker_share,,range,,,,no_second_source,researcher-2,2026-12-30,Estimated by method m_migrants_fill,,
 GNQ,foreign_born_worker_share,,range,,,,no_second_source,researcher-2,2026-12-30,Estimated by method m_migrants_fill,,
+GRC,foreign_born_worker_share,,second_source,eurostat_population,0.1101,16.9,agrees,researcher-2,2026-12-30,1142215 people born abroad among all residents of any age on 1 January 2025 (Eurostat migr_pop3ctb). Within 25%.,2025,
+GRC,foreign_born_worker_share,,second_source,wb_migrant_stock,0.142,50.8,differs_explained,researcher-2,2026-12-30,"UN migrant stock, share of the whole population (SM.POP.TOTL.ZS, 2024). Fewer among workers than among all people: surveys of households miss people in dormitories and camps, and the UN also counts refugees and people who moved before borders changed.",2024,
 GRL,foreign_born_worker_share,,range,,,,no_second_source,researcher-2,2026-12-30,Estimated by method m_migrants_fill,,
 GUM,foreign_born_worker_share,,range,,,,no_second_source,researcher-2,2026-12-30,Estimated by method m_migrants_fill,,
 HKG,foreign_born_worker_share,,range,,,,no_second_source,researcher-2,2026-12-30,Estimated by method m_migrants_fill,,
 HMD,foreign_born_worker_share,,range,,,,no_second_source,researcher-2,2026-12-30,Estimated by method m_migrants_fill,,
+HRV,foreign_born_worker_share,,second_source,eurostat_population,0.1411,-6.7,agrees,researcher-2,2026-12-30,546622 people born abroad among all residents of any age on 1 January 2025 (Eurostat migr_pop3ctb). Within 25%.,2025,
+HRV,foreign_born_worker_share,,second_source,wb_migrant_stock,0.136,-10.1,agrees,researcher-2,2026-12-30,"UN migrant stock, share of the whole population (SM.POP.TOTL.ZS, 2024). Within 25%.",2024,
 HTI,foreign_born_worker_share,,range,,,,no_second_source,researcher-2,2026-12-30,Estimated by method m_migrants_fill,,
+HUN,foreign_born_worker_share,,second_source,eurostat_population,0.0727,62.8,differs_open,researcher-2,2026-12-30,"693156 people born abroad among all residents of any age on 1 January 2025 (Eurostat migr_pop3ctb). It holds children, old people, refugees and people born abroad to parents from here. How many of them work is not published, so the gap stays open",2025,
+HUN,foreign_born_worker_share,,second_source,wb_migrant_stock,0.071,59.1,differs_explained,researcher-2,2026-12-30,"UN migrant stock, share of the whole population (SM.POP.TOTL.ZS, 2024). Fewer among workers than among all people: surveys of households miss people in dormitories and camps, and the UN also counts refugees and people who moved before borders changed.",2024,
 IMN,foreign_born_worker_share,,range,,,,no_second_source,researcher-2,2026-12-30,Estimated by method m_migrants_fill,,
 IND,foreign_born_worker_share,,range,,,,no_second_source,researcher-2,2026-12-30,Estimated by method m_migrants_fill,,
 IOT,foreign_born_worker_share,,range,,,,no_second_source,researcher-2,2026-12-30,Estimated by method m_migrants_fill,,
@@ -392,11 +379,14 @@ KAZ,foreign_born_worker_share,,range,,,,no_second_source,researcher-2,2026-12-30
 KEN,foreign_born_worker_share,,range,,,,no_second_source,researcher-2,2026-12-30,Estimated by method m_migrants_fill,,
 KGZ,foreign_born_worker_share,,range,,,,no_second_source,researcher-2,2026-12-30,Estimated by method m_migrants_fill,,
 KNA,foreign_born_worker_share,,range,,,,no_second_source,researcher-2,2026-12-30,Estimated by method m_migrants_fill,,
+KWT,foreign_born_worker_share,,range,,,,no_second_source,researcher-2,2026-12-30,Estimated by method m_migrants_fill,,
 LBN,foreign_born_worker_share,,range,,,,no_second_source,researcher-2,2026-12-30,Estimated by method m_migrants_fill,,
 LBY,foreign_born_worker_share,,range,,,,no_second_source,researcher-2,2026-12-30,Estimated by method m_migrants_fill,,
 LIE,foreign_born_worker_share,,range,,,,no_second_source,researcher-2,2026-12-30,Estimated by method m_migrants_fill,,
 LKA,foreign_born_worker_share,,range,,,,no_second_source,researcher-2,2026-12-30,Estimated by method m_migrants_fill,,
 LSO,foreign_born_worker_share,,range,,,,no_second_source,researcher-2,2026-12-30,Estimated by method m_migrants_fill,,
+LTU,foreign_born_worker_share,,second_source,eurostat_population,0.0972,3.4,agrees,researcher-2,2026-12-30,280950 people born abroad among all residents of any age on 1 January 2025 (Eurostat migr_pop3ctb). Within 25%.,2025,
+LTU,foreign_born_worker_share,,second_source,wb_migrant_stock,0.061,-35.1,differs_explained,researcher-2,2026-12-30,"UN migrant stock, share of the whole population (SM.POP.TOTL.ZS, 2024). More among workers than among all people: the UN counts children and old people too, and people from abroad are more often of working age.",2024,
 MAC,foreign_born_worker_share,,range,,,,no_second_source,researcher-2,2026-12-30,Estimated by method m_migrants_fill,,
 MAF,foreign_born_worker_share,,range,,,,no_second_source,researcher-2,2026-12-30,Estimated by method m_migrants_fill,,
 MAR,foreign_born_worker_share,,range,,,,no_second_source,researcher-2,2026-12-30,Estimated by method m_migrants_fill,,
@@ -414,12 +404,20 @@ NFK,foreign_born_worker_share,,range,,,,no_second_source,researcher-2,2026-12-30
 NGA,foreign_born_worker_share,,range,,,,no_second_source,researcher-2,2026-12-30,Estimated by method m_migrants_fill,,
 NIC,foreign_born_worker_share,,range,,,,no_second_source,researcher-2,2026-12-30,Estimated by method m_migrants_fill,,
 NPL,foreign_born_worker_share,,range,,,,no_second_source,researcher-2,2026-12-30,Estimated by method m_migrants_fill,,
+OMN,foreign_born_worker_share,,range,,,,no_second_source,researcher-2,2026-12-30,Estimated by method m_migrants_fill,,
 PCN,foreign_born_worker_share,,range,,,,no_second_source,researcher-2,2026-12-30,Estimated by method m_migrants_fill,,
 PHL,foreign_born_worker_share,,range,,,,no_second_source,researcher-2,2026-12-30,Estimated by method m_migrants_fill,,
+POL,foreign_born_worker_share,,second_source,eurostat_population,0.0258,-30.5,differs_open,researcher-2,2026-12-30,"940259 people born abroad among all residents of any age on 1 January 2025 (Eurostat migr_pop3ctb). It holds children, old people, refugees and people born abroad to parents from here. How many of them work is not published, so the gap stays open",2025,
+POL,foreign_born_worker_share,,second_source,wb_migrant_stock,0.045,21.4,agrees,researcher-2,2026-12-30,"UN migrant stock, share of the whole population (SM.POP.TOTL.ZS, 2024). Within 25%.",2024,
 PRI,foreign_born_worker_share,,range,,,,no_second_source,researcher-2,2026-12-30,Estimated by method m_migrants_fill,,
 PRK,foreign_born_worker_share,,range,,,,no_second_source,researcher-2,2026-12-30,Estimated by method m_migrants_fill,,
+PRT,foreign_born_worker_share,,second_source,eurostat_population,0.2017,18.2,agrees,researcher-2,2026-12-30,2296974 people born abroad among all residents of any age on 1 January 2025 (Eurostat migr_pop3ctb). Within 25%.,2025,
+PRT,foreign_born_worker_share,,second_source,wb_migrant_stock,0.108,-36.7,differs_explained,researcher-2,2026-12-30,"UN migrant stock, share of the whole population (SM.POP.TOTL.ZS, 2024). More among workers than among all people: the UN counts children and old people too, and people from abroad are more often of working age.",2024,
 PYF,foreign_born_worker_share,,range,,,,no_second_source,researcher-2,2026-12-30,Estimated by method m_migrants_fill,,
 QAT,foreign_born_worker_share,,range,,,,no_second_source,researcher-2,2026-12-30,Estimated by method m_migrants_fill,,
+ROU,foreign_born_worker_share,,second_source,eurostat_population,0.0615,222.0,differs_open,researcher-2,2026-12-30,"1171823 people born abroad among all residents of any age on 1 January 2025 (Eurostat migr_pop3ctb). It holds children, old people, refugees and people born abroad to parents from here. How many of them work is not published, so the gap stays open",2025,
+ROU,foreign_born_worker_share,,second_source,wb_migrant_stock,0.034,77.9,differs_explained,researcher-2,2026-12-30,"UN migrant stock, share of the whole population (SM.POP.TOTL.ZS, 2024). Less than two points apart, but far in percent: few people from abroad are in the sample of a survey.",2024,
+SAU,foreign_born_worker_share,,range,,,,no_second_source,researcher-2,2026-12-30,Estimated by method m_migrants_fill,,
 SEN,foreign_born_worker_share,,range,,,,no_second_source,researcher-2,2026-12-30,Estimated by method m_migrants_fill,,
 SGP,foreign_born_worker_share,,range,,,,no_second_source,researcher-2,2026-12-30,Estimated by method m_migrants_fill,,
 SGS,foreign_born_worker_share,,range,,,,no_second_source,researcher-2,2026-12-30,Estimated by method m_migrants_fill,,
@@ -430,6 +428,8 @@ SMR,foreign_born_worker_share,,range,,,,no_second_source,researcher-2,2026-12-30
 SPM,foreign_born_worker_share,,range,,,,no_second_source,researcher-2,2026-12-30,Estimated by method m_migrants_fill,,
 SSD,foreign_born_worker_share,,range,,,,no_second_source,researcher-2,2026-12-30,Estimated by method m_migrants_fill,,
 STP,foreign_born_worker_share,,range,,,,no_second_source,researcher-2,2026-12-30,Estimated by method m_migrants_fill,,
+SVK,foreign_born_worker_share,,second_source,eurostat_population,0.0398,-6.0,agrees,researcher-2,2026-12-30,215941 people born abroad among all residents of any age on 1 January 2025 (Eurostat migr_pop3ctb). Within 25%.,2025,
+SVK,foreign_born_worker_share,,second_source,wb_migrant_stock,0.059,39.2,differs_explained,researcher-2,2026-12-30,"UN migrant stock, share of the whole population (SM.POP.TOTL.ZS, 2024). Less than two points apart, but far in percent: few people from abroad are in the sample of a survey.",2024,
 SXM,foreign_born_worker_share,,range,,,,no_second_source,researcher-2,2026-12-30,Estimated by method m_migrants_fill,,
 SYR,foreign_born_worker_share,,range,,,,no_second_source,researcher-2,2026-12-30,Estimated by method m_migrants_fill,,
 TCA,foreign_born_worker_share,,range,,,,no_second_source,researcher-2,2026-12-30,Estimated by method m_migrants_fill,,
@@ -457,7 +457,7 @@ ATF,noncitizen_worker_share,,range,,,,no_second_source,researcher-2,2026-12-30,E
 ATG,noncitizen_worker_share,,range,,,,no_second_source,researcher-2,2026-12-30,Estimated by method m_migrants_fill,,
 AZE,noncitizen_worker_share,,range,,,,no_second_source,researcher-2,2026-12-30,Estimated by method m_migrants_fill,,
 BGD,noncitizen_worker_share,,range,,,,no_second_source,researcher-2,2026-12-30,Estimated by method m_migrants_fill,,
-BHR,noncitizen_worker_share,,range,,,,no_second_source,researcher-2,2026-12-30,Estimated by method m_migrants_fill,,
+BGR,noncitizen_worker_share,,second_source,ilostat_noncitizen,0.0034,-66.2,differs_explained,researcher-2,2026-12-30,The labour force survey alone. It asks households and misses people in shared housing and those who just came: there are more valid permits for work than workers without citizenship in it,2025,
 BLM,noncitizen_worker_share,,range,,,,no_second_source,researcher-2,2026-12-30,Estimated by method m_migrants_fill,,
 BLZ,noncitizen_worker_share,,range,,,,no_second_source,researcher-2,2026-12-30,Estimated by method m_migrants_fill,,
 BMU,noncitizen_worker_share,,range,,,,no_second_source,researcher-2,2026-12-30,Estimated by method m_migrants_fill,,
@@ -481,6 +481,7 @@ FLK,noncitizen_worker_share,,range,,,,no_second_source,researcher-2,2026-12-30,E
 FRO,noncitizen_worker_share,,range,,,,no_second_source,researcher-2,2026-12-30,Estimated by method m_migrants_fill,,
 FSM,noncitizen_worker_share,,range,,,,no_second_source,researcher-2,2026-12-30,Estimated by method m_migrants_fill,,
 GGY,noncitizen_worker_share,,range,,,,no_second_source,researcher-2,2026-12-30,Estimated by method m_migrants_fill,,
+GRC,noncitizen_worker_share,,second_source,ilostat_noncitizen,0.0285,-23.9,differs_explained,researcher-2,2026-12-30,The labour force survey alone. It asks households and misses people in shared housing and those who just came: there are more valid permits for work than workers without citizenship in it,2025,
 GRD,noncitizen_worker_share,,range,,,,no_second_source,researcher-2,2026-12-30,Estimated by method m_migrants_fill,,
 GRL,noncitizen_worker_share,,range,,,,no_second_source,researcher-2,2026-12-30,Estimated by method m_migrants_fill,,
 GTM,noncitizen_worker_share,,range,,,,no_second_source,researcher-2,2026-12-30,Estimated by method m_migrants_fill,,
@@ -489,7 +490,9 @@ GUY,noncitizen_worker_share,,range,,,,no_second_source,researcher-2,2026-12-30,E
 HKG,noncitizen_worker_share,,range,,,,no_second_source,researcher-2,2026-12-30,Estimated by method m_migrants_fill,,
 HMD,noncitizen_worker_share,,range,,,,no_second_source,researcher-2,2026-12-30,Estimated by method m_migrants_fill,,
 HND,noncitizen_worker_share,,range,,,,no_second_source,researcher-2,2026-12-30,Estimated by method m_migrants_fill,,
+HRV,noncitizen_worker_share,,second_source,ilostat_noncitizen,0.0079,-86.8,differs_explained,researcher-2,2026-12-30,The labour force survey alone. It asks households and misses people in shared housing and those who just came: there are more valid permits for work than workers without citizenship in it,2025,
 HTI,noncitizen_worker_share,,range,,,,no_second_source,researcher-2,2026-12-30,Estimated by method m_migrants_fill,,
+HUN,noncitizen_worker_share,,second_source,ilostat_noncitizen,0.0096,-51.0,differs_explained,researcher-2,2026-12-30,The labour force survey alone. It asks households and misses people in shared housing and those who just came: there are more valid permits for work than workers without citizenship in it,2025,
 IMN,noncitizen_worker_share,,range,,,,no_second_source,researcher-2,2026-12-30,Estimated by method m_migrants_fill,,
 IND,noncitizen_worker_share,,range,,,,no_second_source,researcher-2,2026-12-30,Estimated by method m_migrants_fill,,
 IOT,noncitizen_worker_share,,range,,,,no_second_source,researcher-2,2026-12-30,Estimated by method m_migrants_fill,,
@@ -505,6 +508,7 @@ LBY,noncitizen_worker_share,,range,,,,no_second_source,researcher-2,2026-12-30,E
 LCA,noncitizen_worker_share,,range,,,,no_second_source,researcher-2,2026-12-30,Estimated by method m_migrants_fill,,
 LKA,noncitizen_worker_share,,range,,,,no_second_source,researcher-2,2026-12-30,Estimated by method m_migrants_fill,,
 LSO,noncitizen_worker_share,,range,,,,no_second_source,researcher-2,2026-12-30,Estimated by method m_migrants_fill,,
+LTU,noncitizen_worker_share,,second_source,ilostat_noncitizen,0.0341,-51.9,differs_explained,researcher-2,2026-12-30,The labour force survey alone. It asks households and misses people in shared housing and those who just came: there are more valid permits for work than workers without citizenship in it,2025,
 MAC,noncitizen_worker_share,,range,,,,no_second_source,researcher-2,2026-12-30,Estimated by method m_migrants_fill,,
 MAF,noncitizen_worker_share,,range,,,,no_second_source,researcher-2,2026-12-30,Estimated by method m_migrants_fill,,
 MAR,noncitizen_worker_share,,range,,,,no_second_source,researcher-2,2026-12-30,Estimated by method m_migrants_fill,,
@@ -528,10 +532,12 @@ PCN,noncitizen_worker_share,,range,,,,no_second_source,researcher-2,2026-12-30,E
 PER,noncitizen_worker_share,,range,,,,no_second_source,researcher-2,2026-12-30,Estimated by method m_migrants_fill,,
 PHL,noncitizen_worker_share,,range,,,,no_second_source,researcher-2,2026-12-30,Estimated by method m_migrants_fill,,
 PNG,noncitizen_worker_share,,range,,,,no_second_source,researcher-2,2026-12-30,Estimated by method m_migrants_fill,,
+POL,noncitizen_worker_share,,second_source,ilostat_noncitizen,0.0286,-17.4,differs_explained,researcher-2,2026-12-30,The labour force survey alone. It asks households and misses people in shared housing and those who just came: there are more valid permits for work than workers without citizenship in it,2025,
 PRI,noncitizen_worker_share,,range,,,,no_second_source,researcher-2,2026-12-30,Estimated by method m_migrants_fill,,
 PRK,noncitizen_worker_share,,range,,,,no_second_source,researcher-2,2026-12-30,Estimated by method m_migrants_fill,,
+PRT,noncitizen_worker_share,,second_source,ilostat_noncitizen,0.0721,-19.7,differs_explained,researcher-2,2026-12-30,The labour force survey alone. It asks households and misses people in shared housing and those who just came: there are more valid permits for work than workers without citizenship in it,2025,
 PYF,noncitizen_worker_share,,range,,,,no_second_source,researcher-2,2026-12-30,Estimated by method m_migrants_fill,,
-SGP,noncitizen_worker_share,,range,,,,no_second_source,researcher-2,2026-12-30,Estimated by method m_migrants_fill,,
+ROU,noncitizen_worker_share,,second_source,ilostat_noncitizen,0.0025,-86.6,differs_explained,researcher-2,2026-12-30,The labour force survey alone. It asks households and misses people in shared housing and those who just came: there are more valid permits for work than workers without citizenship in it,2025,
 SGS,noncitizen_worker_share,,range,,,,no_second_source,researcher-2,2026-12-30,Estimated by method m_migrants_fill,,
 SHN,noncitizen_worker_share,,range,,,,no_second_source,researcher-2,2026-12-30,Estimated by method m_migrants_fill,,
 SLB,noncitizen_worker_share,,range,,,,no_second_source,researcher-2,2026-12-30,Estimated by method m_migrants_fill,,
@@ -542,6 +548,7 @@ SPM,noncitizen_worker_share,,range,,,,no_second_source,researcher-2,2026-12-30,E
 SSD,noncitizen_worker_share,,range,,,,no_second_source,researcher-2,2026-12-30,Estimated by method m_migrants_fill,,
 STP,noncitizen_worker_share,,range,,,,no_second_source,researcher-2,2026-12-30,Estimated by method m_migrants_fill,,
 SUR,noncitizen_worker_share,,range,,,,no_second_source,researcher-2,2026-12-30,Estimated by method m_migrants_fill,,
+SVK,noncitizen_worker_share,,second_source,ilostat_noncitizen,0.0069,-80.6,differs_explained,researcher-2,2026-12-30,The labour force survey alone. It asks households and misses people in shared housing and those who just came: there are more valid permits for work than workers without citizenship in it,2025,
 SXM,noncitizen_worker_share,,range,,,,no_second_source,researcher-2,2026-12-30,Estimated by method m_migrants_fill,,
 SYR,noncitizen_worker_share,,range,,,,no_second_source,researcher-2,2026-12-30,Estimated by method m_migrants_fill,,
 TCA,noncitizen_worker_share,,range,,,,no_second_source,researcher-2,2026-12-30,Estimated by method m_migrants_fill,,
@@ -1079,7 +1086,6 @@ BDI,noncitizen_worker_share,,range,,,,no_second_source,researcher-2,2026-12-30,A
 BEL,noncitizen_worker_share,,range,,,,no_second_source,researcher-2,2026-12-30,All 1 values from 0 to 1. No second source by kind of work,,
 BEN,noncitizen_worker_share,,range,,,,no_second_source,researcher-2,2026-12-30,All 1 values from 0 to 1. No second source by kind of work,,
 BFA,noncitizen_worker_share,,range,,,,no_second_source,researcher-2,2026-12-30,All 1 values from 0 to 1. No second source by kind of work,,
-BGR,noncitizen_worker_share,,range,,,,no_second_source,researcher-2,2026-12-30,All 1 values from 0 to 1. No second source by kind of work,,
 BHS,noncitizen_worker_share,,range,,,,no_second_source,researcher-2,2026-12-30,All 1 values from 0 to 1. No second source by kind of work,,
 BIH,noncitizen_worker_share,,range,,,,no_second_source,researcher-2,2026-12-30,All 1 values from 0 to 1. No second source by kind of work,,
 BLR,noncitizen_worker_share,,range,,,,no_second_source,researcher-2,2026-12-30,All 1 values from 0 to 1. No second source by kind of work,,
@@ -1118,9 +1124,6 @@ GIN,noncitizen_worker_share,,range,,,,no_second_source,researcher-2,2026-12-30,A
 GMB,noncitizen_worker_share,,range,,,,no_second_source,researcher-2,2026-12-30,All 1 values from 0 to 1. No second source by kind of work,,
 GNB,noncitizen_worker_share,,range,,,,no_second_source,researcher-2,2026-12-30,All 1 values from 0 to 1. No second source by kind of work,,
 GNQ,noncitizen_worker_share,,range,,,,no_second_source,researcher-2,2026-12-30,All 1 values from 0 to 1. No second source by kind of work,,
-GRC,noncitizen_worker_share,,range,,,,no_second_source,researcher-2,2026-12-30,All 1 values from 0 to 1. No second source by kind of work,,
-HRV,noncitizen_worker_share,,range,,,,no_second_source,researcher-2,2026-12-30,All 1 values from 0 to 1. No second source by kind of work,,
-HUN,noncitizen_worker_share,,range,,,,no_second_source,researcher-2,2026-12-30,All 1 values from 0 to 1. No second source by kind of work,,
 IDN,noncitizen_worker_share,,range,,,,no_second_source,researcher-2,2026-12-30,All 1 values from 0 to 1. No second source by kind of work,,
 IRL,noncitizen_worker_share,,range,,,,no_second_source,researcher-2,2026-12-30,All 1 values from 0 to 1. No second source by kind of work,,
 IRN,noncitizen_worker_share,,range,,,,no_second_source,researcher-2,2026-12-30,All 1 values from 0 to 1. No second source by kind of work,,
@@ -1137,7 +1140,6 @@ LBN,noncitizen_worker_share,,range,,,,no_second_source,researcher-2,2026-12-30,A
 LBR,noncitizen_worker_share,,range,,,,no_second_source,researcher-2,2026-12-30,All 1 values from 0 to 1. No second source by kind of work,,
 LIE,noncitizen_worker_share,,range,,,,no_second_source,researcher-2,2026-12-30,All 1 values from 0 to 1. No second source by kind of work,,
 LIE,noncitizen_share_by_group,,range,,,,no_second_source,researcher-2,2026-12-30,All 8 values from 0 to 1. No second source by kind of work,,
-LTU,noncitizen_worker_share,,range,,,,no_second_source,researcher-2,2026-12-30,All 1 values from 0 to 1. No second source by kind of work,,
 LUX,noncitizen_worker_share,,range,,,,no_second_source,researcher-2,2026-12-30,All 1 values from 0 to 1. No second source by kind of work,,
 MDA,noncitizen_worker_share,,range,,,,no_second_source,researcher-2,2026-12-30,All 1 values from 0 to 1. No second source by kind of work,,
 MDA,noncitizen_share_by_group,,range,,,,no_second_source,researcher-2,2026-12-30,All 8 values from 0 to 1. No second source by kind of work,,
@@ -1161,21 +1163,17 @@ NOR,noncitizen_worker_share,,range,,,,no_second_source,researcher-2,2026-12-30,A
 NRU,noncitizen_worker_share,,range,,,,no_second_source,researcher-2,2026-12-30,All 1 values from 0 to 1. No second source by kind of work,,
 PAN,noncitizen_worker_share,,range,,,,no_second_source,researcher-2,2026-12-30,All 1 values from 0 to 1. No second source by kind of work,,
 PLW,noncitizen_worker_share,,range,,,,no_second_source,researcher-2,2026-12-30,All 1 values from 0 to 1. No second source by kind of work,,
-POL,noncitizen_worker_share,,range,,,,no_second_source,researcher-2,2026-12-30,All 1 values from 0 to 1. No second source by kind of work,,
-PRT,noncitizen_worker_share,,range,,,,no_second_source,researcher-2,2026-12-30,All 1 values from 0 to 1. No second source by kind of work,,
 PRY,noncitizen_worker_share,,range,,,,no_second_source,researcher-2,2026-12-30,All 1 values from 0 to 1. No second source by kind of work,,
 PRY,noncitizen_share_by_group,,range,,,,no_second_source,researcher-2,2026-12-30,All 8 values from 0 to 1. No second source by kind of work,,
 PSE,noncitizen_worker_share,,range,,,,no_second_source,researcher-2,2026-12-30,All 1 values from 0 to 1. No second source by kind of work,,
 QAT,noncitizen_worker_share,,range,,,,no_second_source,researcher-2,2026-12-30,All 1 values from 0 to 1. No second source by kind of work,,
 QAT,noncitizen_share_by_group,,range,,,,no_second_source,researcher-2,2026-12-30,All 8 values from 0 to 1. No second source by kind of work,,
-ROU,noncitizen_worker_share,,range,,,,no_second_source,researcher-2,2026-12-30,All 1 values from 0 to 1. No second source by kind of work,,
 RUS,noncitizen_worker_share,,range,,,,no_second_source,researcher-2,2026-12-30,All 1 values from 0 to 1. No second source by kind of work,,
 RWA,noncitizen_worker_share,,range,,,,no_second_source,researcher-2,2026-12-30,All 1 values from 0 to 1. No second source by kind of work,,
 SDN,noncitizen_worker_share,,range,,,,no_second_source,researcher-2,2026-12-30,All 1 values from 0 to 1. No second source by kind of work,,
 SEN,noncitizen_worker_share,,range,,,,no_second_source,researcher-2,2026-12-30,All 1 values from 0 to 1. No second source by kind of work,,
 SOM,noncitizen_worker_share,,range,,,,no_second_source,researcher-2,2026-12-30,All 1 values from 0 to 1. No second source by kind of work,,
 SRB,noncitizen_worker_share,,range,,,,no_second_source,researcher-2,2026-12-30,All 1 values from 0 to 1. No second source by kind of work,,
-SVK,noncitizen_worker_share,,range,,,,no_second_source,researcher-2,2026-12-30,All 1 values from 0 to 1. No second source by kind of work,,
 SVN,noncitizen_worker_share,,range,,,,no_second_source,researcher-2,2026-12-30,All 1 values from 0 to 1. No second source by kind of work,,
 SWE,noncitizen_worker_share,,range,,,,no_second_source,researcher-2,2026-12-30,All 1 values from 0 to 1. No second source by kind of work,,
 SWZ,noncitizen_worker_share,,range,,,,no_second_source,researcher-2,2026-12-30,All 1 values from 0 to 1. No second source by kind of work,,
@@ -1206,6 +1204,7 @@ ATF,foreign_born_share_by_group,,range,,,,no_second_source,researcher-2,2026-12-
 ATG,foreign_born_share_by_group,,range,,,,no_second_source,researcher-2,2026-12-30,All 8 values from 0 to 1. No second source by kind of work,,
 AZE,foreign_born_share_by_group,,range,,,,no_second_source,researcher-2,2026-12-30,All 8 values from 0 to 1. No second source by kind of work,,
 BFA,foreign_born_share_by_group,,range,,,,no_second_source,researcher-2,2026-12-30,All 8 values from 0 to 1. No second source by kind of work,,
+BGR,foreign_born_share_by_group,,range,,,,no_second_source,researcher-2,2026-12-30,All 8 values from 0 to 1. No second source by kind of work,,
 BHR,foreign_born_share_by_group,,range,,,,no_second_source,researcher-2,2026-12-30,All 8 values from 0 to 1. No second source by kind of work,,
 BLM,foreign_born_share_by_group,,range,,,,no_second_source,researcher-2,2026-12-30,All 8 values from 0 to 1. No second source by kind of work,,
 BLR,foreign_born_share_by_group,,range,,,,no_second_source,researcher-2,2026-12-30,All 8 values from 0 to 1. No second source by kind of work,,
@@ -1235,11 +1234,14 @@ GEO,foreign_born_share_by_group,,range,,,,no_second_source,researcher-2,2026-12-
 GGY,foreign_born_share_by_group,,range,,,,no_second_source,researcher-2,2026-12-30,All 8 values from 0 to 1. No second source by kind of work,,
 GNB,foreign_born_share_by_group,,range,,,,no_second_source,researcher-2,2026-12-30,All 8 values from 0 to 1. No second source by kind of work,,
 GNQ,foreign_born_share_by_group,,range,,,,no_second_source,researcher-2,2026-12-30,All 8 values from 0 to 1. No second source by kind of work,,
+GRC,foreign_born_share_by_group,,range,,,,no_second_source,researcher-2,2026-12-30,All 8 values from 0 to 1. No second source by kind of work,,
 GRL,foreign_born_share_by_group,,range,,,,no_second_source,researcher-2,2026-12-30,All 8 values from 0 to 1. No second source by kind of work,,
 GUM,foreign_born_share_by_group,,range,,,,no_second_source,researcher-2,2026-12-30,All 8 values from 0 to 1. No second source by kind of work,,
 HKG,foreign_born_share_by_group,,range,,,,no_second_source,researcher-2,2026-12-30,All 8 values from 0 to 1. No second source by kind of work,,
 HMD,foreign_born_share_by_group,,range,,,,no_second_source,researcher-2,2026-12-30,All 8 values from 0 to 1. No second source by kind of work,,
+HRV,foreign_born_share_by_group,,range,,,,no_second_source,researcher-2,2026-12-30,All 8 values from 0 to 1. No second source by kind of work,,
 HTI,foreign_born_share_by_group,,range,,,,no_second_source,researcher-2,2026-12-30,All 8 values from 0 to 1. No second source by kind of work,,
+HUN,foreign_born_share_by_group,,range,,,,no_second_source,researcher-2,2026-12-30,All 8 values from 0 to 1. No second source by kind of work,,
 IMN,foreign_born_share_by_group,,range,,,,no_second_source,researcher-2,2026-12-30,All 8 values from 0 to 1. No second source by kind of work,,
 IND,foreign_born_share_by_group,,range,,,,no_second_source,researcher-2,2026-12-30,All 8 values from 0 to 1. No second source by kind of work,,
 IOT,foreign_born_share_by_group,,range,,,,no_second_source,researcher-2,2026-12-30,All 8 values from 0 to 1. No second source by kind of work,,
@@ -1252,11 +1254,13 @@ KAZ,foreign_born_share_by_group,,range,,,,no_second_source,researcher-2,2026-12-
 KEN,foreign_born_share_by_group,,range,,,,no_second_source,researcher-2,2026-12-30,All 8 values from 0 to 1. No second source by kind of work,,
 KGZ,foreign_born_share_by_group,,range,,,,no_second_source,researcher-2,2026-12-30,All 8 values from 0 to 1. No second source by kind of work,,
 KNA,foreign_born_share_by_group,,range,,,,no_second_source,researcher-2,2026-12-30,All 8 values from 0 to 1. No second source by kind of work,,
+KWT,foreign_born_share_by_group,,range,,,,no_second_source,researcher-2,2026-12-30,All 8 values from 0 to 1. No second source by kind of work,,
 LBN,foreign_born_share_by_group,,range,,,,no_second_source,researcher-2,2026-12-30,All 8 values from 0 to 1. No second source by kind of work,,
 LBY,foreign_born_share_by_group,,range,,,,no_second_source,researcher-2,2026-12-30,All 8 values from 0 to 1. No second source by kind of work,,
 LIE,foreign_born_share_by_group,,range,,,,no_second_source,researcher-2,2026-12-30,All 8 values from 0 to 1. No second source by kind of work,,
 LKA,foreign_born_share_by_group,,range,,,,no_second_source,researcher-2,2026-12-30,All 8 values from 0 to 1. No second source by kind of work,,
 LSO,foreign_born_share_by_group,,range,,,,no_second_source,researcher-2,2026-12-30,All 8 values from 0 to 1. No second source by kind of work,,
+LTU,foreign_born_share_by_group,,range,,,,no_second_source,researcher-2,2026-12-30,All 8 values from 0 to 1. No second source by kind of work,,
 MAC,foreign_born_share_by_group,,range,,,,no_second_source,researcher-2,2026-12-30,All 8 values from 0 to 1. No second source by kind of work,,
 MAF,foreign_born_share_by_group,,range,,,,no_second_source,researcher-2,2026-12-30,All 8 values from 0 to 1. No second source by kind of work,,
 MAR,foreign_born_share_by_group,,range,,,,no_second_source,researcher-2,2026-12-30,All 8 values from 0 to 1. No second source by kind of work,,
@@ -1274,12 +1278,17 @@ NFK,foreign_born_share_by_group,,range,,,,no_second_source,researcher-2,2026-12-
 NGA,foreign_born_share_by_group,,range,,,,no_second_source,researcher-2,2026-12-30,All 8 values from 0 to 1. No second source by kind of work,,
 NIC,foreign_born_share_by_group,,range,,,,no_second_source,researcher-2,2026-12-30,All 8 values from 0 to 1. No second source by kind of work,,
 NPL,foreign_born_share_by_group,,range,,,,no_second_source,researcher-2,2026-12-30,All 8 values from 0 to 1. No second source by kind of work,,
+OMN,foreign_born_share_by_group,,range,,,,no_second_source,researcher-2,2026-12-30,All 8 values from 0 to 1. No second source by kind of work,,
 PCN,foreign_born_share_by_group,,range,,,,no_second_source,researcher-2,2026-12-30,All 8 values from 0 to 1. No second source by kind of work,,
 PHL,foreign_born_share_by_group,,range,,,,no_second_source,researcher-2,2026-12-30,All 8 values from 0 to 1. No second source by kind of work,,
+POL,foreign_born_share_by_group,,range,,,,no_second_source,researcher-2,2026-12-30,All 8 values from 0 to 1. No second source by kind of work,,
 PRI,foreign_born_share_by_group,,range,,,,no_second_source,researcher-2,2026-12-30,All 8 values from 0 to 1. No second source by kind of work,,
 PRK,foreign_born_share_by_group,,range,,,,no_second_source,researcher-2,2026-12-30,All 8 values from 0 to 1. No second source by kind of work,,
+PRT,foreign_born_share_by_group,,range,,,,no_second_source,researcher-2,2026-12-30,All 8 values from 0 to 1. No second source by kind of work,,
 PYF,foreign_born_share_by_group,,range,,,,no_second_source,researcher-2,2026-12-30,All 8 values from 0 to 1. No second source by kind of work,,
 QAT,foreign_born_share_by_group,,range,,,,no_second_source,researcher-2,2026-12-30,All 8 values from 0 to 1. No second source by kind of work,,
+ROU,foreign_born_share_by_group,,range,,,,no_second_source,researcher-2,2026-12-30,All 8 values from 0 to 1. No second source by kind of work,,
+SAU,foreign_born_share_by_group,,range,,,,no_second_source,researcher-2,2026-12-30,All 8 values from 0 to 1. No second source by kind of work,,
 SEN,foreign_born_share_by_group,,range,,,,no_second_source,researcher-2,2026-12-30,All 8 values from 0 to 1. No second source by kind of work,,
 SGP,foreign_born_share_by_group,,range,,,,no_second_source,researcher-2,2026-12-30,All 8 values from 0 to 1. No second source by kind of work,,
 SGS,foreign_born_share_by_group,,range,,,,no_second_source,researcher-2,2026-12-30,All 8 values from 0 to 1. No second source by kind of work,,
@@ -1290,6 +1299,7 @@ SMR,foreign_born_share_by_group,,range,,,,no_second_source,researcher-2,2026-12-
 SPM,foreign_born_share_by_group,,range,,,,no_second_source,researcher-2,2026-12-30,All 8 values from 0 to 1. No second source by kind of work,,
 SSD,foreign_born_share_by_group,,range,,,,no_second_source,researcher-2,2026-12-30,All 8 values from 0 to 1. No second source by kind of work,,
 STP,foreign_born_share_by_group,,range,,,,no_second_source,researcher-2,2026-12-30,All 8 values from 0 to 1. No second source by kind of work,,
+SVK,foreign_born_share_by_group,,range,,,,no_second_source,researcher-2,2026-12-30,All 8 values from 0 to 1. No second source by kind of work,,
 SXM,foreign_born_share_by_group,,range,,,,no_second_source,researcher-2,2026-12-30,All 8 values from 0 to 1. No second source by kind of work,,
 SYR,foreign_born_share_by_group,,range,,,,no_second_source,researcher-2,2026-12-30,All 8 values from 0 to 1. No second source by kind of work,,
 TCA,foreign_born_share_by_group,,range,,,,no_second_source,researcher-2,2026-12-30,All 8 values from 0 to 1. No second source by kind of work,,
@@ -1317,6 +1327,7 @@ ATF,noncitizen_share_by_group,,range,,,,no_second_source,researcher-2,2026-12-30
 ATG,noncitizen_share_by_group,,range,,,,no_second_source,researcher-2,2026-12-30,All 8 values from 0 to 1. No second source by kind of work,,
 AZE,noncitizen_share_by_group,,range,,,,no_second_source,researcher-2,2026-12-30,All 8 values from 0 to 1. No second source by kind of work,,
 BGD,noncitizen_share_by_group,,range,,,,no_second_source,researcher-2,2026-12-30,All 8 values from 0 to 1. No second source by kind of work,,
+BGR,noncitizen_share_by_group,,range,,,,no_second_source,researcher-2,2026-12-30,All 8 values from 0 to 1. No second source by kind of work,,
 BHR,noncitizen_share_by_group,,range,,,,no_second_source,researcher-2,2026-12-30,All 8 values from 0 to 1. No second source by kind of work,,
 BLM,noncitizen_share_by_group,,range,,,,no_second_source,researcher-2,2026-12-30,All 8 values from 0 to 1. No second source by kind of work,,
 BLZ,noncitizen_share_by_group,,range,,,,no_second_source,researcher-2,2026-12-30,All 8 values from 0 to 1. No second source by kind of work,,
@@ -1341,6 +1352,7 @@ FLK,noncitizen_share_by_group,,range,,,,no_second_source,researcher-2,2026-12-30
 FRO,noncitizen_share_by_group,,range,,,,no_second_source,researcher-2,2026-12-30,All 8 values from 0 to 1. No second source by kind of work,,
 FSM,noncitizen_share_by_group,,range,,,,no_second_source,researcher-2,2026-12-30,All 8 values from 0 to 1. No second source by kind of work,,
 GGY,noncitizen_share_by_group,,range,,,,no_second_source,researcher-2,2026-12-30,All 8 values from 0 to 1. No second source by kind of work,,
+GRC,noncitizen_share_by_group,,range,,,,no_second_source,researcher-2,2026-12-30,All 8 values from 0 to 1. No second source by kind of work,,
 GRD,noncitizen_share_by_group,,range,,,,no_second_source,researcher-2,2026-12-30,All 8 values from 0 to 1. No second source by kind of work,,
 GRL,noncitizen_share_by_group,,range,,,,no_second_source,researcher-2,2026-12-30,All 8 values from 0 to 1. No second source by kind of work,,
 GTM,noncitizen_share_by_group,,range,,,,no_second_source,researcher-2,2026-12-30,All 8 values from 0 to 1. No second source by kind of work,,
@@ -1349,7 +1361,9 @@ GUY,noncitizen_share_by_group,,range,,,,no_second_source,researcher-2,2026-12-30
 HKG,noncitizen_share_by_group,,range,,,,no_second_source,researcher-2,2026-12-30,All 8 values from 0 to 1. No second source by kind of work,,
 HMD,noncitizen_share_by_group,,range,,,,no_second_source,researcher-2,2026-12-30,All 8 values from 0 to 1. No second source by kind of work,,
 HND,noncitizen_share_by_group,,range,,,,no_second_source,researcher-2,2026-12-30,All 8 values from 0 to 1. No second source by kind of work,,
+HRV,noncitizen_share_by_group,,range,,,,no_second_source,researcher-2,2026-12-30,All 8 values from 0 to 1. No second source by kind of work,,
 HTI,noncitizen_share_by_group,,range,,,,no_second_source,researcher-2,2026-12-30,All 8 values from 0 to 1. No second source by kind of work,,
+HUN,noncitizen_share_by_group,,range,,,,no_second_source,researcher-2,2026-12-30,All 8 values from 0 to 1. No second source by kind of work,,
 IMN,noncitizen_share_by_group,,range,,,,no_second_source,researcher-2,2026-12-30,All 8 values from 0 to 1. No second source by kind of work,,
 IND,noncitizen_share_by_group,,range,,,,no_second_source,researcher-2,2026-12-30,All 8 values from 0 to 1. No second source by kind of work,,
 IOT,noncitizen_share_by_group,,range,,,,no_second_source,researcher-2,2026-12-30,All 8 values from 0 to 1. No second source by kind of work,,
@@ -1361,10 +1375,12 @@ KEN,noncitizen_share_by_group,,range,,,,no_second_source,researcher-2,2026-12-30
 KGZ,noncitizen_share_by_group,,range,,,,no_second_source,researcher-2,2026-12-30,All 8 values from 0 to 1. No second source by kind of work,,
 KNA,noncitizen_share_by_group,,range,,,,no_second_source,researcher-2,2026-12-30,All 8 values from 0 to 1. No second source by kind of work,,
 KOR,noncitizen_share_by_group,,range,,,,no_second_source,researcher-2,2026-12-30,All 8 values from 0 to 1. No second source by kind of work,,
+KWT,noncitizen_share_by_group,,range,,,,no_second_source,researcher-2,2026-12-30,All 8 values from 0 to 1. No second source by kind of work,,
 LBY,noncitizen_share_by_group,,range,,,,no_second_source,researcher-2,2026-12-30,All 8 values from 0 to 1. No second source by kind of work,,
 LCA,noncitizen_share_by_group,,range,,,,no_second_source,researcher-2,2026-12-30,All 8 values from 0 to 1. No second source by kind of work,,
 LKA,noncitizen_share_by_group,,range,,,,no_second_source,researcher-2,2026-12-30,All 8 values from 0 to 1. No second source by kind of work,,
 LSO,noncitizen_share_by_group,,range,,,,no_second_source,researcher-2,2026-12-30,All 8 values from 0 to 1. No second source by kind of work,,
+LTU,noncitizen_share_by_group,,range,,,,no_second_source,researcher-2,2026-12-30,All 8 values from 0 to 1. No second source by kind of work,,
 MAC,noncitizen_share_by_group,,range,,,,no_second_source,researcher-2,2026-12-30,All 8 values from 0 to 1. No second source by kind of work,,
 MAF,noncitizen_share_by_group,,range,,,,no_second_source,researcher-2,2026-12-30,All 8 values from 0 to 1. No second source by kind of work,,
 MAR,noncitizen_share_by_group,,range,,,,no_second_source,researcher-2,2026-12-30,All 8 values from 0 to 1. No second source by kind of work,,
@@ -1383,14 +1399,19 @@ NIC,noncitizen_share_by_group,,range,,,,no_second_source,researcher-2,2026-12-30
 NIU,noncitizen_share_by_group,,range,,,,no_second_source,researcher-2,2026-12-30,All 8 values from 0 to 1. No second source by kind of work,,
 NPL,noncitizen_share_by_group,,range,,,,no_second_source,researcher-2,2026-12-30,All 8 values from 0 to 1. No second source by kind of work,,
 NZL,noncitizen_share_by_group,,range,,,,no_second_source,researcher-2,2026-12-30,All 8 values from 0 to 1. No second source by kind of work,,
+OMN,noncitizen_share_by_group,,range,,,,no_second_source,researcher-2,2026-12-30,All 8 values from 0 to 1. No second source by kind of work,,
 PAK,noncitizen_share_by_group,,range,,,,no_second_source,researcher-2,2026-12-30,All 8 values from 0 to 1. No second source by kind of work,,
 PCN,noncitizen_share_by_group,,range,,,,no_second_source,researcher-2,2026-12-30,All 8 values from 0 to 1. No second source by kind of work,,
 PER,noncitizen_share_by_group,,range,,,,no_second_source,researcher-2,2026-12-30,All 8 values from 0 to 1. No second source by kind of work,,
 PHL,noncitizen_share_by_group,,range,,,,no_second_source,researcher-2,2026-12-30,All 8 values from 0 to 1. No second source by kind of work,,
 PNG,noncitizen_share_by_group,,range,,,,no_second_source,researcher-2,2026-12-30,All 8 values from 0 to 1. No second source by kind of work,,
+POL,noncitizen_share_by_group,,range,,,,no_second_source,researcher-2,2026-12-30,All 8 values from 0 to 1. No second source by kind of work,,
 PRI,noncitizen_share_by_group,,range,,,,no_second_source,researcher-2,2026-12-30,All 8 values from 0 to 1. No second source by kind of work,,
 PRK,noncitizen_share_by_group,,range,,,,no_second_source,researcher-2,2026-12-30,All 8 values from 0 to 1. No second source by kind of work,,
+PRT,noncitizen_share_by_group,,range,,,,no_second_source,researcher-2,2026-12-30,All 8 values from 0 to 1. No second source by kind of work,,
 PYF,noncitizen_share_by_group,,range,,,,no_second_source,researcher-2,2026-12-30,All 8 values from 0 to 1. No second source by kind of work,,
+ROU,noncitizen_share_by_group,,range,,,,no_second_source,researcher-2,2026-12-30,All 8 values from 0 to 1. No second source by kind of work,,
+SAU,noncitizen_share_by_group,,range,,,,no_second_source,researcher-2,2026-12-30,All 8 values from 0 to 1. No second source by kind of work,,
 SGP,noncitizen_share_by_group,,range,,,,no_second_source,researcher-2,2026-12-30,All 8 values from 0 to 1. No second source by kind of work,,
 SGS,noncitizen_share_by_group,,range,,,,no_second_source,researcher-2,2026-12-30,All 8 values from 0 to 1. No second source by kind of work,,
 SHN,noncitizen_share_by_group,,range,,,,no_second_source,researcher-2,2026-12-30,All 8 values from 0 to 1. No second source by kind of work,,
@@ -1402,6 +1423,7 @@ SPM,noncitizen_share_by_group,,range,,,,no_second_source,researcher-2,2026-12-30
 SSD,noncitizen_share_by_group,,range,,,,no_second_source,researcher-2,2026-12-30,All 8 values from 0 to 1. No second source by kind of work,,
 STP,noncitizen_share_by_group,,range,,,,no_second_source,researcher-2,2026-12-30,All 8 values from 0 to 1. No second source by kind of work,,
 SUR,noncitizen_share_by_group,,range,,,,no_second_source,researcher-2,2026-12-30,All 8 values from 0 to 1. No second source by kind of work,,
+SVK,noncitizen_share_by_group,,range,,,,no_second_source,researcher-2,2026-12-30,All 8 values from 0 to 1. No second source by kind of work,,
 SXM,noncitizen_share_by_group,,range,,,,no_second_source,researcher-2,2026-12-30,All 8 values from 0 to 1. No second source by kind of work,,
 SYR,noncitizen_share_by_group,,range,,,,no_second_source,researcher-2,2026-12-30,All 8 values from 0 to 1. No second source by kind of work,,
 TCA,noncitizen_share_by_group,,range,,,,no_second_source,researcher-2,2026-12-30,All 8 values from 0 to 1. No second source by kind of work,,

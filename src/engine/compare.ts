@@ -303,8 +303,7 @@ export function compareCrisis(
       kind: 'change',
       of: oldGdp,
       ...change(inOldGdp, 'public_debt'),
-      // Already in GDP of the first year.
-      ...moved('publicDebt', false),
+      ...moved('debtOwed', true),
       records: behind('public_debt', 'gdp'),
     },
     {

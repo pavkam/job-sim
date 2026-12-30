@@ -4,9 +4,10 @@
 // finds each number in the publisher's own text, checks it and writes the facts.
 // Run: node scripts/data/countries_sau_nga.mjs          writes data/build/countries_sau_nga.csv, for the check
 //      node scripts/data/countries_sau_nga.mjs --land   writes data/facts/countries_sau_nga.csv
-// Needs pdftotext for the PDFs. Downloads are data: they are parsed, never executed.
-import { execFileSync } from 'node:child_process';
+// Downloads are data: they are parsed, never executed.
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { saudiRegisters } from './lib/gulf.mjs';
+import { pdfText } from './lib/pdf.mjs';
 
 const RAW = 'data/raw';
 const READ = '2026-12-29';
@@ -17,7 +18,7 @@ function text(name) {
   if (!cache.has(name)) {
     const path = `${RAW}/${name}`;
     const raw = name.endsWith('.pdf')
-      ? execFileSync('pdftotext', ['-layout', '-q', path, '-'], { maxBuffer: 1 << 28 }).toString('utf8')
+      ? pdfText(path)
       : readFileSync(path, 'utf8')
           .replace(/<(script|style|noscript)[^>]*>[\s\S]*?<\/\1>/gi, ' ')
           .replace(/<[^>]+>/g, ' ')
@@ -71,15 +72,12 @@ const rate = (iso3, year) => {
 // ---------------- Saudi Arabia ----------------
 const SAU = 'countries_sau';
 
-// Workers by nationality, register data of GASTAT (social insurance, civil service, domestic workers), Q3 2025.
-const [, , sauS, , , nonSaudi, , , total] = readAll(`${SAU}/grc_employed_nat.pdf`,
-  /Q2 2025 ([\d,]+) ([\d,]+) ([\d,]+) ([\d,]+) ([\d,]+) ([\d,]+) ([\d,]+) ([\d,]+) ([\d,]+) Q3 Source/);
-has(`${SAU}/grc_employed_nat.pdf`, /in civil service and as domestic workers/);
-expect('SAU Saudis + non-Saudis = all employed', sauS + nonSaudi - total, 0, 0);
-expect('SAU employed (millions)', total / 1e6, 15, 22);
-fact('SAU', 'foreign_worker_share', '', nonSaudi / total, 'share', 2025,
-  'glmm_sau_employed_nat', `Employed population by nationality, Q3 2025: non-Saudis ${nonSaudi}, all ${total}`, 'measured', 'm_foreign_worker_share_sau',
-  `Register counts: social insurance, civil service and domestic workers. Military and security staff and workers in no register are left out. Of the non-Saudis, ${read(`${SAU}/grc_nonsaudi_employed.pdf`, /Q3 (?:[\d,]+ ){22}([\d,]+) 2025 Source/)} are in social insurance; the rest are domestic workers and non-Saudis in the civil service.`);
+// Workers by citizenship, register data of GASTAT (social insurance, civil service, domestic workers), Q2 2026.
+const registers = saudiRegisters(`${RAW}/${SAU}/saudi_registers.xlsx`);
+expect('SAU employed (millions)', registers.total / 1e6, 15, 22);
+fact('SAU', 'foreign_worker_share', '', registers.foreign / registers.total, 'share', 2026,
+  'gastat_registers_q2_2026', `Register-based Labour Market Statistics, Q2 2026, table 2-2: non-Saudis ${registers.foreign}, all ${registers.total}`, 'measured', 'm_foreign_worker_share_sau',
+  `Register counts: social insurance, civil service and domestic workers. Military and security staff and workers in no register are left out. Of the non-Saudis, ${registers.insured} are in social insurance, ${registers.homes} work in homes and ${registers.civil} in the civil service.`);
 
 // Home ownership of Saudi households, Housing Program annual report 2024 (as reported by the Saudi Press Agency).
 const sauOwn = read(`${SAU}/sgz_654597.html`, /Saudi household ownership rate reached (\d+\.\d) percent by the end of 2024/);
@@ -161,7 +159,7 @@ fact('NGA', 'goods_export_share', 'oil', crude / (crude + nonCrude), 'share', 20
 // The third-quarter report could not be found; its totals come back from the changes the fourth-quarter report gives.
 const cbn = q => `${NGA}/cbn_${q}_2025_er.pdf`;
 const [g1, o1] = readAll(cbn('q1'), /At ₦(\d+\.\d+) trillion, provisional gross federation account receipts[^]*?Oil revenue rose by 25\.05 per cent to ₦(\d+\.\d+) trillion/);
-const [g2, n2] = readAll(cbn('q2'), /At ₦(\d+\.\d+) trillion, provisional gross Federation Revenue Federation Account receipts[^]*?Non-oil revenue, at ₦(\d+\.\d+) trillion/);
+const [g2, n2] = readAll(cbn('q2'), /At ₦(\d+\.\d+) trillion, provisional gross (?:Federation Revenue )?Federation Account receipts[^]*?Non-oil revenue, at ₦(\d+\.\d+) trillion/);
 const [g4, g4drop, o4, o4drop] = readAll(cbn('q4'), /Federation Account fell to ₦(\d+\.\d+) trillion, a (\d+\.\d+) per cent decline from the level in Q32025[^]*?At ₦(\d+\.\d+) trillion, oil revenue fell by (\d+\.\d+) per cent, relative to the level in Q32025/);
 const g3 = g4 / (1 - g4drop / 100);
 const o3 = o4 / (1 - o4drop / 100);

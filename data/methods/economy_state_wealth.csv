@@ -1,0 +1,7 @@
+method_id,title,explanation,formula,inputs
+m_state_abroad,What the state owns abroad,"Each country tells the IMF once a year what its residents own abroad and who among them owns it. We add up what belongs to the state: bonds, shares, and loans and deposits in other countries, at their value at the end of the year, and divide by GDP. It shows how far a state can live on savings abroad. Where the state has a fund abroad, the fund is in this number too, so the two must not be added: for Norway the fund alone is 386% of GDP and this number 423%.
+
+The reserves of the central bank are counted apart. Some countries count their fund outside the state, as China does with its investment company, so a small number here does not prove that there is no fund.",(bonds + shares + loans and deposits abroad of the general government) / GDP,state_foreign_assets_share_gdp
+m_swf_outside_estimate,The size of a fund that keeps it secret,"Some states do not say how large their fund is. We take the estimate that the US State Department quotes in its yearly report on the country, mostly from institutes that follow such funds, and divide it by GDP.
+
+Nobody outside can check these figures. We take the true size to lie between half and one and a half times the estimate, which is our own judgement.",estimated fund value / GDP,swf_assets_share_gdp

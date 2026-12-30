@@ -61,7 +61,7 @@ GDP's −0.6% already holds every channel, so home loans and savers only spread 
 
 ## 4. Not every country has one
 
-One mechanism, six variants, set per country in `CountryDefinition.money` . IMF Annual Report 2025, appendix II.9 (AREAER, as of 30 April 2025), 195 members: no own legal tender 15, currency board 12, conventional peg 41, stabilized 25, crawling 3, crawl-like 25, band 1, other managed 12, floating 29, free floating 32. Frameworks: dollar anchor 38, euro 25, composite 8, other anchor 11, money aggregate 26, inflation targeting 45, other 42. The US and the euro area stand under "Other" though both aim at 2% (ECB strategy 2021, 3.1: "two per cent … over the medium term", "not … a ceiling"), so the variant can't come from that column alone.
+One mechanism, six variants, set per country in `CountryDefinition.money`, which holds a currency object that brings its rule (`src/engine/model/currency.ts`). IMF Annual Report 2025, appendix II.9 (AREAER, as of 30 April 2025), 195 members: no own legal tender 15, currency board 12, conventional peg 41, stabilized 25, crawling 3, crawl-like 25, band 1, other managed 12, floating 29, free floating 32. Frameworks: dollar anchor 38, euro 25, composite 8, other anchor 11, money aggregate 26, inflation targeting 45, other 42. The US and the euro area stand under "Other" though both aim at 2% (ECB strategy 2021, 3.1: "two per cent … over the medium term", "not … a ceiling"), so the variant can't come from that column alone.
 
 | Variant | Examples (AREAER 2025) | In a slump it can … | Rule |
 | --- | --- | --- | --- |

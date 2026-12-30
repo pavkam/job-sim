@@ -18,13 +18,13 @@ function rangesOf(scenario: Scenario, other: Scenario, months: number): Differen
     low: Array.from({ length: months + 1 }, () => low),
     high: Array.from({ length: months + 1 }, () => high),
   });
-  const debt = scenario.policy === 'benefits' ? band(0.02, 0.05) : band(-0.03, 0.04);
+  const debt = scenario.policy === 'benefits' ? band(0.6e12, 1.5e12) : band(-0.9e12, 1.2e12);
   return {
     scenario,
     other,
     draws: 10,
     share: 0.9,
-    metrics: { gdp: band(-1e9, 1e9), publicDebt: debt },
+    metrics: { gdp: band(-1e9, 1e9), debtOwed: debt },
     places: { noIncome: band(-1000, 1000) },
     outOfWork: band(-1000, 1000),
     fifthsRatio: band(-0.1, 0.1),

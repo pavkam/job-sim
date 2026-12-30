@@ -1,6 +1,6 @@
 iso3,indicator,category,check,second_source_id,second_value,difference_pct,result,checked_by,checked_on,note
-SAU,foreign_worker_share,,source_reread,,,,agrees,researcher-2,2026-12-29,"GAStat register table, Q3 2025 row: non-Saudis 14,399,069 of 18,544,265 employed = 0.7765"
-SAU,foreign_worker_share,,total,,,,agrees,researcher-2,2026-12-29,"Saudis 4,145,196 plus non-Saudis 14,399,069 = 18,544,265, the total in the table"
+SAU,foreign_worker_share,,source_reread,,,,agrees,researcher-2,2026-12-30,"Workbook of the statistics authority, Q2 2026, table 2-2: non-Saudis 15,203,237 of 19,459,402 = 0.7813. Table 2-3, by sector, gives the same"
+SAU,foreign_worker_share,,total,,,,agrees,researcher-2,2026-12-30,"Saudis 4,256,165 plus non-Saudis 15,203,237 = 19,459,402, the sum of the three registers"
 SAU,foreign_worker_share,,second_source,,,,no_second_source,researcher-2,2026-12-29,The GAStat labour force survey bulletin of Q3 2025 gives rates by nationality but no counts; ILOSTAT has no Saudi employment by citizenship. Registers leave out military staff and workers in no register
 SAU,home_ownership_rate,,source_reread,,,,agrees,researcher-2,2026-12-29,"Saudi Gazette, 21 July 2025: Saudi household ownership rate reaches 65.4% in 2024"
 SAU,home_ownership_rate,,second_source,sama_fsr_2026,0.66,0.92,differs_explained,researcher-2,2026-12-29,"SAMA Financial Stability Report 2026, Box on real estate, p. 29: homeownership increased to over 66 percent by the end of 2025. A year later than our 65.4% (end of 2024); the rise fits the housing programme. Saudi households only in both"

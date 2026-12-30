@@ -1,26 +1,21 @@
 /**
- * Money: prices and the central bank's rate. A country picks its kind of money in its definition; 'none' is the model as it was,
- * where prices stand still and the rate stays where it started. The others move prices along a flat Phillips curve and the rate
- * by the central bank's rule, and push spending and investment by the change in the real rate. Every number is a change from the
- * start, so a run without a shock moves nothing and no neutral rate is needed. See docs/model/money.md and docs/MONEY.md.
+ * Money: prices, and what the rate of the central bank does. A country's currency is an object that brings its bank's rule along
+ * (currency.ts, centralBank.ts). Prices move along a flat Phillips curve, the bank says what rate it wishes, and spending and
+ * investment feel the change in the real rate. Every number is a change from the start, so a run without a shock moves nothing and no
+ * neutral rate is needed. See docs/model/money.md and docs/MONEY.md.
  */
-import type { Cause, MoneyRegime, RunMoney } from '../../contract';
+import type { Cause, RunMoney } from '../../contract';
 import type { Book } from './book';
-import type { Implementation } from './define';
+import { CLOSE_WITHIN, FELT_WITHIN, type BankRule } from './centralBank';
+import type { Currency } from './currency';
 import type { Effects } from './effects';
 import type { MoneyNow, Work } from './month';
 
 export interface MoneySetup {
-  /** The central bank's rate at the start, a share a year. Read only when asked for, so that a run names only facts it uses. */
-  readonly policyRate0: () => number;
-  /** The country's part of the GDP of its currency union. Read only for a union. */
-  readonly unionWeight?: () => number;
   readonly effects?: Effects;
   readonly gdp0?: number;
   readonly consumption0?: number;
   readonly investment0?: number;
-  /** Holds the rate this far above its start, a share a year: 0 for "what if the central bank did nothing", and to calibrate. */
-  readonly heldAt?: number;
   /**
    * Inflation at the start above what people expect for the years ahead, a share a year: where it is far above, the bank leans
    * less on unemployment. Read only when asked for; without it the bank leans in full.
@@ -28,8 +23,6 @@ export interface MoneySetup {
   readonly inflationAbove0?: () => number | undefined;
   /** Months in the run, for the series that finish returns. Without it, finish returns nothing. */
   readonly months?: number;
-  /** The category of the country's monetary_regime fact, regime|anchor|union, for who decides the rate. */
-  readonly regime?: string;
   /** Pay that companies no longer pay for what they still make, dollars a year, as of last month. Without it nothing gets cheaper. */
   readonly savedPay?: () => number;
   /** Of what households buy, the share made at home, 1 without it. Only that part gets cheaper when costs here fall. */
@@ -44,7 +37,7 @@ export interface Money {
   finish?(): RunMoney;
 }
 
-/** The money effects, read only where a country's money isn't 'none'. */
+/** The money effects, read only where something is known of how a country's money works. */
 export function readMoneyRules(effects: Effects) {
   return {
     slope: effects.of('phillips_slope'),
@@ -65,8 +58,6 @@ export function readMoneyRules(effects: Effects) {
 }
 export type MoneyRules = ReturnType<typeof readMoneyRules>;
 
-/** Months in which a change in the real rate comes to be felt in full by those who borrow and spend. */
-export const FELT_WITHIN = 6;
 /** Months in which a saving in costs comes to reach prices: the lag of cost_price_pass_through, "after some years". */
 export const PASSED_WITHIN = 24;
 /** Months after which normal unemployment begins to follow a rise that lasts: the lag of nairu_follow_speed. */
@@ -79,45 +70,6 @@ export const SLUMP_FROM = 0.005;
  * spends less, the model makes into fewer jobs, less pay and less spending again. Measured with .tmp/money/calibrate.mjs.
  */
 export const PUSH_PER_EFFECT = 0.6;
-/** Months over which the bank means to close the gap: the lag after which rate_on_gdp is felt in full (its lag_months). */
-export const CLOSE_WITHIN = 18;
-
-const USD = { decidedBy: 'the US Federal Reserve' };
-const EUR = { decidedBy: 'the European Central Bank' };
-/**
- * Who sets the rate, and what the members use, from the anchor and the union of the regime fact. A peg, a basket or another
- * country's currency takes the rate of the anchor: where that is the dollar or the euro, its bank decides. The banks of the two CFA
- * francs and of the Eastern Caribbean dollar hold a peg themselves, so the anchor's bank decides there too.
- */
-function whoDecides(
-  use: Implementation<'money'>,
-  regime: string | undefined,
-): Pick<RunMoney, 'decidedBy' | 'members'> {
-  const [, anchor, union] = (regime ?? '').split('|');
-  const members: Record<string, string> = {
-    EMU: 'the euro',
-    WAEMU: 'the West African CFA franc',
-    CEMAC: 'the Central African CFA franc',
-    ECCU: 'the Eastern Caribbean dollar',
-  };
-  const of = union === undefined ? undefined : members[union];
-  const named = of === undefined ? {} : { members: of };
-  if (use === 'target') {
-    return { decidedBy: 'the country’s own central bank' };
-  }
-  if (use === 'union') {
-    return { ...EUR, ...named };
-  }
-  const bank = anchor === 'USD' ? USD : anchor === 'EUR' ? EUR : {};
-  const used =
-    use === 'dollarised' && anchor === 'USD'
-      ? { members: 'the US dollar' }
-      : use === 'dollarised' && anchor === 'EUR'
-        ? { members: 'the euro' }
-        : named;
-  return { ...bank, ...used };
-}
-
 /** The words of the causes of the rate and of prices. */
 const RATE_CAUSES = {
   prices: {
@@ -155,40 +107,29 @@ const PRICE_CAUSES = {
 } as const;
 
 /** Prices stand still and the rate stays at its start. The same answer every month, so it costs nothing. */
-function none(setup: MoneySetup): Money {
+function still({ rate }: Currency): Money {
   const now: MoneyNow = Object.freeze({
     inflation: 0,
     priceLevel: 1,
-    get policyRate() {
-      return setup.policyRate0();
-    },
+    policyRate: rate,
     realRate: 0,
     ratePush: 0,
     spendingPush: 0,
     investmentPush: 0,
     cheaper: 0,
     costLevel: 1,
-    expectedRate: () => setup.policyRate0(),
+    expectedRate: () => rate,
   });
   return { step: () => now };
 }
 
-/** How much of the bank's rule the country's own slump moves. */
-function weightOf(use: Implementation<'money'>, setup: MoneySetup): number {
-  if (use === 'target') {
-    return 1;
-  }
-  if (use === 'union') {
-    // A union's bank looks at all members together; one member moves it by its part of their GDP.
-    return setup.unionWeight?.() ?? 0;
-  }
-  // A peg, a basket or another country's currency: the rate comes from abroad, which a slump here doesn't move.
-  return 0;
-}
-
-function moving(use: Implementation<'money'>, setup: MoneySetup, e: MoneyRules): Money {
-  const rate0 = setup.policyRate0();
-  const weight = weightOf(use, setup);
+function moving(
+  { kind, rate: rate0, decides }: Currency & { readonly kind: RunMoney['regime'] },
+  rule: BankRule,
+  setup: MoneySetup,
+  e: MoneyRules,
+): Money {
+  const bank = rule({ rules: e, inflationAbove0: setup.inflationAbove0?.() });
   const gdp0 = setup.gdp0 ?? 0;
   const consumption0 = Math.max(0, setup.consumption0 ?? 0);
   const investment0 = Math.max(0, setup.investment0 ?? 0);
@@ -196,18 +137,12 @@ function moving(use: Implementation<'money'>, setup: MoneySetup, e: MoneyRules):
   const at = {
     inflation: 0,
     expected: 0,
-    wishedPrices: 0,
-    /** How far the bank has moved its rate to close the gap between what companies could make and what they sell. */
-    closing: 0,
     felt: 0,
-    /** The part of that which is felt by now: today's GDP already holds it. */
-    feltClosing: 0,
     priceLevel: 1,
     cheaper: 0,
     /** How far normal unemployment has followed the rise since the start. */
     normal: 0,
   };
-  const above0 = setup.inflationAbove0?.();
   const months = setup.months ?? 0;
   const line = () => new Float64Array(months + 1);
   const rates = line().fill(rate0);
@@ -251,7 +186,11 @@ function moving(use: Implementation<'money'>, setup: MoneySetup, e: MoneyRules):
     // customers are missing leave goods unsold, and once sales are back at what companies can make the bank stops cutting.
     // People hired beyond the start because sales rose make more this month, but that is the boom itself and not what companies
     // can make in normal times. Were they counted, GDP could never stand above it, and the bank would only ever cut.
-    const normally = book.change('capacity', month - 1) - book.part('capacity', 'grown', month - 1);
+    // And those of them whose old place waits for customers are counted there again: in normal times they work in it.
+    const normally =
+      book.change('capacity', month - 1) -
+      book.part('capacity', 'grown', month - 1) -
+      book.part('capacity', 'moved', month - 1);
     const outputGap = month > 1 && gdp0 > 0 ? (book.change('gdp', month - 1) - normally) / gdp0 : 0;
     // Expectations hold most of a change in inflation at the target, and follow the rest within about a year.
     at.expected += ((1 - e.anchoring) * at.inflation - at.expected) / 12;
@@ -278,37 +217,17 @@ function moving(use: Implementation<'money'>, setup: MoneySetup, e: MoneyRules):
       sums.expectations += (rise * at.expected) / at.inflation;
       sums.costs += (rise * costs) / at.inflation;
     }
-    // The bank's rule on its own slump, smoothed. Below the floor it is kept as a wish, so the rate stays low for longer after.
-    at.wishedPrices =
-      e.smoothing * at.wishedPrices + (1 - e.smoothing) * weight * e.onInflation * at.inflation;
-    // Where inflation stands well above what people expect, a bank that cut for a slump would lose its word: it leans on the
-    // output gap in full up to fade above, and not at all from twice that (Brazil 2015-2017).
-    const above = above0 === undefined ? 0 : above0 + at.inflation;
-    // Smoothly, so that a country near either end doesn't jump when prices move a little.
-    const far = Math.min(1, Math.max(0, (above - e.fade) / e.fade));
-    const leans = 1 - far * far * (3 - 2 * far);
-    // The bank works out the rate that closes the gap from what its own rate does to GDP (rate_on_gdp, felt in full after its
-    // lag). Today's GDP already holds the part of its help that is felt, so the gap without help is today's and that part. It
-    // moves to the rate that closes this over the lag, and so counts what it has ordered and nobody feels yet. In a union the
-    // gap is that of all members, of which this country is a part. Below the floor it is a wish, never more than would close
-    // the gap, so it doesn't grow while the floor holds the rate.
     gapsOut[month] = outputGap;
-    const perShare = -e.onGdp * 100;
-    if (setup.heldAt === undefined && perShare > 0) {
-      const needed = weight * (outputGap / perShare + at.feltClosing);
-      // Raising its rate in a boom costs a bank none of its word: only cuts wait for inflation.
-      const pace = needed < at.closing ? leans : 1;
-      at.closing += (pace * (needed - at.closing)) / CLOSE_WITHIN;
-    }
-    const ruled = at.wishedPrices + at.closing;
-    const wished = rate0 + (setup.heldAt ?? ruled);
+    const { forPrices, forGap } = bank.wish({ inflation: at.inflation, outputGap });
+    const ruled = forPrices + forGap;
+    const wished = rate0 + ruled;
     const policyRate = Math.max(e.floor, wished);
     if (month <= months) {
       rates[month] = policyRate;
       prices[month] = at.priceLevel * (setup.pricesTimes ?? 1);
-      parts.prices[month] = at.wishedPrices;
-      parts.sales[month] = at.closing;
-      // What the floor (or a rate held for a test) adds: the rest, so that the parts add up to the rate's change.
+      parts.prices[month] = forPrices;
+      parts.sales[month] = forGap;
+      // What the floor adds: the rest, so that the parts add up to the rate's change.
       parts.floor[month] = policyRate - rate0 - ruled;
       parts.slack[month] = sums.slack;
       parts.expectations[month] = sums.expectations;
@@ -325,10 +244,7 @@ function moving(use: Implementation<'money'>, setup: MoneySetup, e: MoneyRules):
     const sinking = Math.min(1, Math.max(0, risen / SLUMP_FROM));
     const felt = 1 - (1 - e.inSlump) * sinking;
     at.felt += (realRate * 100 * felt - at.felt) / FELT_WITHIN;
-    // The part of it that the bank gave for the gap, bonds included, felt alike: what its rate on prices leaves of the cut.
-    const given = policyRate - bonds - rate0 - at.wishedPrices;
-    const forGap = Math.min(Math.max(given, Math.min(0, at.closing)), Math.max(0, at.closing));
-    at.feltClosing += (forGap * felt - at.feltClosing) / FELT_WITHIN;
+    bank.gave?.(policyRate - bonds - rate0, felt);
     const push = PUSH_PER_EFFECT * e.onGdp * at.felt * gdp0;
     return {
       inflation: at.inflation,
@@ -359,14 +275,13 @@ function moving(use: Implementation<'money'>, setup: MoneySetup, e: MoneyRules):
       values,
       ...(from === undefined ? {} : { from, moves: 'opposite' as const }),
     });
-    const moves = weight !== 0 || setup.heldAt !== undefined;
     return {
-      regime: use as MoneyRegime,
-      ...whoDecides(use, setup.regime),
+      regime: kind,
+      ...decides,
       policyRate: {
         values: rates,
         baseline: rate0,
-        causes: moves
+        causes: bank.moves
           ? [
               cause('prices', RATE_CAUSES.prices, parts.prices),
               cause('sales', RATE_CAUSES.sales, parts.sales),
@@ -390,12 +305,13 @@ function moving(use: Implementation<'money'>, setup: MoneySetup, e: MoneyRules):
   return months === 0 ? { step } : { step, finish };
 }
 
-export function beginMoney(use: Implementation<'money'>, setup: MoneySetup): Money {
-  if (use === 'none') {
-    return none(setup);
+export function beginMoney(currency: Currency, setup: MoneySetup): Money {
+  const { kind, bank } = currency;
+  if (kind === 'none' || bank === undefined) {
+    return still(currency);
   }
   if (setup.effects === undefined) {
-    throw new Error(`Money "${use}" needs the effects`);
+    throw new Error(`Money "${kind}" needs the effects`);
   }
-  return moving(use, setup, readMoneyRules(setup.effects));
+  return moving({ ...currency, kind }, bank, setup, readMoneyRules(setup.effects));
 }

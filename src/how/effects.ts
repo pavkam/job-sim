@@ -383,6 +383,7 @@ const SAID: Readonly<Record<string, Said>> = {
     'Where unemployment rises by a tenth, pay falls by #.',
   ],
   pay_adjust_months: [months, 'Pay needs about # to follow.'],
+  moving_cost: [months, 'A move to another country costs about as much as # of pay.'],
   unemployment_floor: [percent, 'For pay, unemployment at the start counts as at least #.'],
   labour_demand_elasticity: [asPercent, 'Where pay falls by 1%, companies hire # more people.'],
   downgrade_share: [percent, '# of those who find work again change to another kind of work.'],

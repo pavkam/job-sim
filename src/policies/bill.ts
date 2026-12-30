@@ -32,21 +32,21 @@ export function overRun(run: Run, id: MetricId): number {
   return sum;
 }
 
-/** At the end, in dollars: the share is of a year's GDP before the shock. */
-const atEnd = (run: Run, id: 'publicDebt' | 'bankRescue') =>
-  (run.metrics[id].values.at(-1) ?? 0) * run.metrics.gdp.baseline;
-export const debtAtEnd = (run: Run) => atEnd(run, 'publicDebt');
+const lastOf = (values: Float64Array) => values.at(-1) ?? 0;
+export const debtAtEnd = ({ metrics }: Run) => lastOf(metrics.debtOwed.values);
+
+/** What banks cost until the end, in dollars: the share is of a year's GDP before the shock. */
+const banksAtEnd = ({ metrics }: Run) => lastOf(metrics.bankRescue.values) * metrics.gdp.baseline;
 
 /** The part of the debt at the end that comes from prices, in dollars. */
 const byPrices = ({ metrics }: Run) =>
-  (metrics.publicDebt.causes.find(({ id }) => id === 'prices')?.values.at(-1) ?? 0) *
-  metrics.gdp.baseline;
+  metrics.debtOwed.causes.find(({ id }) => id === 'prices')?.values.at(-1) ?? 0;
 
 export function billOf(run: Run, without: Run): Bill {
   const paid = overRun(run, 'policyCost');
   const interest = overRun(run, 'interestCost') - overRun(without, 'interestCost');
   const debt = debtAtEnd(run) - debtAtEnd(without);
-  const banks = atEnd(run, 'bankRescue') - atEnd(without, 'bankRescue');
+  const banks = banksAtEnd(run) - banksAtEnd(without);
   const prices = byPrices(run) - byPrices(without);
   return {
     paid,
@@ -60,16 +60,14 @@ export function billOf(run: Run, without: Run): Bill {
 }
 
 /** The range of the debt added at the end, in dollars, from the range of the difference between the two runs. */
-export function debtRange(ranges: DifferenceRanges | undefined, without: Run) {
+export function debtRange(ranges: DifferenceRanges | undefined) {
   if (!ranges) {
     return undefined;
   }
-  const band = ranges.metrics.publicDebt;
+  const band = ranges.metrics.debtOwed;
   const low = band.low[band.low.length - 1];
   const high = band.high[band.high.length - 1];
-  return low === undefined || high === undefined
-    ? undefined
-    : { low: low * without.metrics.gdp.baseline, high: high * without.metrics.gdp.baseline };
+  return low === undefined || high === undefined ? undefined : { low, high };
 }
 
 export interface BillParts {

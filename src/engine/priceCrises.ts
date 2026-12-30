@@ -12,6 +12,7 @@ import { recordsOf, withSources, type Sources } from './explain';
 import type { PackedEffect, PackedEpisode } from './files';
 import type { Book } from './model/book';
 import { chooseEffect, readEffects, type Effects } from './model/effects';
+import { ownCurrency } from './model/currency';
 import { beginMoney } from './model/money';
 import type { Work } from './model/month';
 
@@ -55,7 +56,7 @@ export function pricesAfter(
   effects: Effects,
   usual: number,
 ): { readonly model: number; readonly real: number } {
-  const money = beginMoney('target', { policyRate0: () => 0, effects });
+  const money = beginMoney(ownCurrency(0), { effects });
   const outOfWork = (year: number): number => history.get(UNEMPLOYMENT, year);
   let model = 1;
   let real = 1;

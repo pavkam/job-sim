@@ -61,14 +61,15 @@ describe('bank rescues', () => {
     const first = run!.bankRescue.values.findIndex(paid => paid > 0);
     expect(first).toBeGreaterThan(0);
     expect(run!.budgetBalance.values[first]).toBe(without!.budgetBalance.values[first]);
-    expect(run!.publicDebt.values[first]! - without!.publicDebt.values[first]!).toBeCloseTo(
-      run!.bankRescue.values[first]!,
-      12,
-    );
+    const gdp0 = run!.gdp.baseline;
+    const more = run!.debtOwed.values[first]! - without!.debtOwed.values[first]!;
+    expect(more / gdp0).toBeCloseTo(run!.bankRescue.values[first]!, 12);
     expect(run!.investment.values[first]).toBe(without!.investment.values[first]);
     // The debt says exactly what was paid for banks, whatever interest does to the rest of it.
-    const part = run!.publicDebt.causes.find(({ id }) => id === 'rescue')!.values;
-    part.forEach((value, month) => expect(value).toBeCloseTo(run!.bankRescue.values[month]!, 12));
+    const part = run!.debtOwed.causes.find(({ id }) => id === 'rescue')!.values;
+    part.forEach((value, month) =>
+      expect(value / gdp0).toBeCloseTo(run!.bankRescue.values[month]!, 12),
+    );
     // From then on the state pays interest on it.
     expect(run!.interestCost.values[first + 1]).toBeGreaterThan(
       without!.interestCost.values[first + 1]!,

@@ -62,7 +62,13 @@ describe('bank rescues', () => {
     const free = effects.map(effect =>
       effect.id === 'bank_rescue_cost_per_bad_loans' ? { ...effect, default: 0 } : effect,
     );
-    const books = new Set(['bankRescue', 'publicDebt', 'interestCost', 'budgetBalance']);
+    const books = new Set([
+      'bankRescue',
+      'debtOwed',
+      'publicDebt',
+      'interestCost',
+      'budgetBalance',
+    ]);
     let tried = 0;
     for (const one of await drawCases(40, 2201)) {
       const country = await library.country(one.scenario.where);

@@ -203,7 +203,7 @@ function Menu({ run, beside, className, abroad }: MenuProps) {
           other: compared ? compared.run : other,
           otherName: compared?.name,
           guessed,
-          bill: bill && billLine(bill.paid, bill.debt, bill.until, debtRange(difference, other)),
+          bill: bill && billLine(bill.paid, bill.debt, bill.until, debtRange(difference)),
           borrowed,
           bySpending: where !== WORLD && countsSpending(country),
           rangeless: !ranged,

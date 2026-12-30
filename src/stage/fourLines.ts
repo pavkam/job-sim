@@ -22,17 +22,14 @@ export const useInWhat = create<InWhatState>()(set => ({
   choose: inWhat => set({ inWhat }),
 }));
 
-/** Debt is counted in years of GDP before the shock, so in dollars it is that many times that GDP. */
-export const inDollars = (run: Run, id: TogetherId): number =>
-  id === 'publicDebt' ? run.metrics.gdp.baseline : 1;
+/** The series that a line follows: the debt against GDP, or in dollars what the state owes. */
+export const seriesFor = (id: TogetherId, inWhat: InWhat) =>
+  id === 'publicDebt' && inWhat === 'money' ? 'debtOwed' : id;
 
-/** One value of a series as the graph draws it. */
+/** One value of that series as the graph draws it. */
 export const drawnAs = (run: Run, id: TogetherId, inWhat: InWhat): ((value: number) => number) => {
   const { baseline } = run.metrics[id];
-  const dollars = inDollars(run, id);
-  return inWhat === 'money'
-    ? value => value * dollars
-    : value => (baseline > 0 ? value / baseline - 1 : 0);
+  return value => (inWhat === 'money' ? value : baseline > 0 ? value / baseline - 1 : 0);
 };
 
 /** "175% of GDP" for the debt, as everywhere in the app, and dollars for the others. */

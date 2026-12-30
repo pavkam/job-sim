@@ -1,6 +1,7 @@
 // Who owns what across borders, pair by pair: iso3 = the holder, category = the partner (iso3), US dollars, end of year.
-// holds_state_bonds_in: bonds of the partner's state. For the USA as partner from the US Treasury (TIC table 5, major
-// foreign holders, end of 2025), with the IMF's portfolio survey as the second source; for all other partners from the
+// holds_state_bonds_in: bonds of the partner's state. For the USA as partner from the US Treasury for every holder (TIC
+// table 3, end of 2025, by where the bonds are kept), as most large holders do not tell the IMF who issued their bonds and
+// the survey leaves out reserves; holders that do report are the second source. For all other partners from the
 // IMF's Portfolio Investment Positions by Counterpart Economy (formerly CPIS), debt securities issued by the partner's
 // general government (counterpart sector S13), end of 2025, which about 27 holders report.
 // Places that hold for others (custody, funds and companies passing money through) are named in the note.
@@ -30,11 +31,12 @@ if (process.env.RESUME !== '1' || !existsSync(RAW + '/pip_assets.csv')) {
   const pipRaw = get('pip_all.csv', 'https://api.imf.org/external/sdmx/2.1/data/IMF.STA,PIP/*.*.P_TOTINV_P_USD+P_F3_P_USD+P_F51_P_USD.S1.*.*.A?startPeriod=2024', ['-H', CSV]);
   await slim(pipRaw, RAW + '/pip_assets.csv', ['COUNTRY', 'INDICATOR', 'SECTOR', 'COUNTERPART_SECTOR', 'COUNTERPART_COUNTRY', 'TIME_PERIOD', 'OBS_VALUE', 'ACCOUNTING_ENTRY']);
 }
-const tic = readFileSync(get('tic_slt5.txt', 'https://ticdata.treasury.gov/resource-center/data-chart-center/tic/Documents/slt_table5.txt'), 'utf8').split(/\r?\n/);
+const TIC = 'https://ticdata.treasury.gov/resource-center/data-chart-center/tic/Documents/slt_table3.txt';
+const tic = readFileSync(get('tic_slt3.txt', TIC), 'utf8').split(/\r?\n/).map((l) => l.split('\t'));
 
 const NAMES = new Map(readTable('data/taxonomy/countries.csv').map((r) => [r.name, r.iso3]));
 const KNOWN = new Set(NAMES.values());
-const TIC_NAME = { 'China, Mainland': 'CHN', 'Korea, South': 'KOR', Taiwan: 'TWN', 'Hong Kong': 'HKG', 'United Kingdom': 'GBR' };
+const TIC_NAME = { 'China, Mainland': 'CHN', 'Korea, South': 'KOR', Russia: 'RUS', Taiwan: 'TWN', 'Hong Kong': 'HKG', 'United Kingdom': 'GBR' };
 const THROUGH = new Set(['BEL', 'LUX', 'IRL', 'NLD', 'CYM', 'BMU', 'VGB', 'CHE', 'GGY', 'JEY', 'IMN', 'BHS', 'CUW', 'MUS', 'CYP', 'SGP', 'HKG', 'MLT', 'PAN']);
 const through = (iso) => (THROUGH.has(iso) ? ' Much of it is held there for owners elsewhere (custody, funds, companies that pass money through), so the real owners may be in other countries.' : '');
 
@@ -56,37 +58,39 @@ for (const l of readFileSync(RAW + '/pip_assets.csv', 'utf8').trim().split('\n')
   pip.set(c + '|' + cc + '|' + ind + '|' + cs, Number(v));
 }
 
-// USA: Treasury table 5
-const head = tic.find((l) => l.startsWith('Country')).split('\t');
-const col = head.indexOf(YEAR + '-12');
-if (col < 0) { throw new Error('TIC table 5 has no ' + YEAR + '-12'); }
-const latest = head[1];
-let nTic = 0;
-for (const l of tic) {
-  const c = l.split('\t');
+// USA: Treasury table 3, every holder, all Treasury securities, millions of dollars
+const columns = tic.find((c) => c[0] === 'country');
+const at = columns?.indexOf('for_treas_pos') ?? -1;
+if (at < 0) { throw new Error('TIC table 3 has changed'); }
+let nTic = 0; let sumTic = 0; let grand = 0; const unknown = [];
+for (const c of tic) {
+  if (c[2] !== YEAR + '-12') { continue; }
+  const v = Number(c[at]) * 1e6;
+  if (c[0] === 'All Countries') { grand = v; continue; }
   const iso = TIC_NAME[c[0]] ?? NAMES.get(c[0]);
-  if (!iso || c.length < col + 1) { continue; }
-  nTic++;
-  const v = Number(c[col]) * 1e9;
-  facts.push({ iso3: iso, indicator: 'holds_state_bonds_in', category: 'USA', value: sig(v), unit: 'usd', year: YEAR, source_id: 'us_tic_mfh', locator: 'US Treasury TIC, table 5, Major Foreign Holders of Treasury Securities, ' + c[0] + ', ' + YEAR + '-12: ' + c[col] + ' billion dollars', quality: 'measured', method_id: '',
-    note: 'US Treasury securities held in ' + c[0] + ', end of ' + YEAR + '; ' + c[1] + ' billion at ' + latest + '. Counted where they are kept, not by who owns them.' + through(iso) });
+  if (!iso) { unknown.push([c[0], v]); continue; }
+  if (!(v > 0)) { continue; }
+  nTic++; sumTic += v;
+  facts.push({ iso3: iso, indicator: 'holds_state_bonds_in', category: 'USA', value: sig(v), unit: 'usd', year: YEAR, source_id: 'us_tic_holders', locator: 'US Treasury TIC, table 3, column for_treas_pos, ' + c[0] + ', ' + YEAR + '-12: ' + c[at] + ' million dollars', quality: 'measured', method_id: '',
+    note: 'US Treasury securities held in ' + c[0] + ', by households, companies, banks, funds and the central bank, end of ' + YEAR + '. Counted for all countries by where they are kept, not by who owns them.' + through(iso) });
   const p = pip.get(iso + '|USA|P_F3_P_USD|S13');
   if (p !== undefined) {
     const d = (p / v - 1) * 100;
     checks.push({ iso3: iso, indicator: 'holds_state_bonds_in', category: 'USA', check: 'second_source', second_source_id: 'imf_pip', second_value: sig(p), difference_pct: +d.toFixed(1), result: Math.abs(d) <= 15 ? 'agrees' : 'differs_explained', ...CHK, second_year: yearOf.get(iso),
-      note: 'The holder\'s own report to the IMF, all bonds of the US state, end of ' + yearOf.get(iso) + '. ' + (Math.abs(d) <= 15 ? 'Close.' : 'The Treasury counts by where the bonds are kept, the holder by who owns them; the IMF figure also has bonds of US states and cities, and leaves out what the central bank holds as reserves in some countries.') });
+      note: 'The holder\'s own report to the IMF, all bonds of the US state, end of ' + yearOf.get(iso) + '. ' + (Math.abs(d) <= 15 ? 'Close.' : 'The Treasury counts by where the bonds are kept, the holder by who owns them; the IMF figure also has bonds of US states and cities, and leaves out what the central bank holds as reserves.') });
   } else {
     checks.push({ iso3: iso, indicator: 'holds_state_bonds_in', category: 'USA', check: 'second_source', second_source_id: '', second_value: '', difference_pct: '', result: 'no_second_source', ...CHK, note: 'The holder does not report holdings by issuing sector to the IMF.' });
   }
 }
-if (nTic < 18) { throw new Error('TIC table 5: only ' + nTic + ' holders'); }
-const fromTic = new Set(facts.map((f) => f.iso3));
+console.log('Treasury: holders', nTic, 'sum', (sumTic / 1e9).toFixed(0), 'of', (grand / 1e9).toFixed(0), 'for all countries; no country of ours:', unknown.filter(([n, v]) => v > 0 && !/^(?:Total|Memo|Of Which|International|Grand)/.test(n)).map(([n]) => n).join(', '));
+// The Treasury names the larger holders and leaves the others out; those get no row, as a second way of counting would not fit beside it.
+if (!(sumTic > 0.9 * grand && sumTic <= grand)) { throw new Error('TIC table 3: the countries do not add up to the total'); }
 
 // Other partners: PIP, state as issuer
 let nPip = 0; const holders = new Set();
 for (const [k, v] of pip) {
   const [c, cc, ind, cs] = k.split('|');
-  if (ind !== 'P_F3_P_USD' || cs !== 'S13' || (cc === 'USA' && fromTic.has(c))) { continue; }
+  if (ind !== 'P_F3_P_USD' || cs !== 'S13' || cc === 'USA') { continue; }
   nPip++; holders.add(c);
   facts.push({ iso3: c, indicator: 'holds_state_bonds_in', category: cc, value: sig(v), unit: 'usd', year: yearOf.get(c), source_id: 'imf_pip', locator: 'IMF PIP (formerly CPIS), ' + c + ' on ' + cc + ', debt securities, issuer general government (S13), end of ' + yearOf.get(c), quality: 'measured', method_id: '',
     note: 'Bonds of the state of ' + cc + ' held by residents of ' + c + ', end of ' + yearOf.get(c) + ', as ' + c + ' reports them.' + through(c) });
@@ -159,7 +163,7 @@ writeFileSync('data/methods/economy_crossborder.csv', toCsv(['method_id', 'title
   { method_id: 'm_pairs_floor', title: 'Small holdings added up', explanation: "To keep the tables light, a holding in a partner country that is worth less than 0.1% of the holder's GDP is not shown on its own: all of them are added up into one line called other. The total of each holder stays what the source says.", formula: 'other = sum of pairs with value < 0.001 GDP of the holder', inputs: 'holds_state_bonds_in; holds_shares_in; holds_bonds_in; gdp' },
 ]));
 writeFileSync('data/sources/economy_crossborder.csv', toCsv(['source_id', 'title', 'publisher', 'url', 'accessed', 'licence'], [
-  { source_id: 'us_tic_mfh', title: 'Treasury International Capital, table 5: Major Foreign Holders of Treasury Securities', publisher: 'U.S. Department of the Treasury', url: 'https://ticdata.treasury.gov/resource-center/data-chart-center/tic/Documents/slt_table5.txt', accessed: READ, licence: 'Public domain (work of the US government)' },
+  { source_id: 'us_tic_holders', title: 'Treasury International Capital, table 3: U.S. Treasury Securities Held by Foreign Residents', publisher: 'U.S. Department of the Treasury', url: TIC, accessed: READ, licence: 'Public domain (work of the US government)' },
   { source_id: 'imf_pip', title: 'Portfolio Investment Positions by Counterpart Economy (formerly CPIS)', publisher: 'International Monetary Fund', url: 'https://api.imf.org/external/sdmx/2.1/data/IMF.STA,PIP/', accessed: READ, licence: 'IMF data terms: free to use with attribution' },
 ]));
 console.log('USA holders', nTic, '| other pairs', nPip, 'from', holders.size, 'holders |', JSON.stringify(cnt));

@@ -1369,6 +1369,7 @@ export function beginLabour(input: LabourInput) {
     shock,
     lostToSales,
     atWork,
+    filled,
     filledPay,
     sales,
     jobSales,
