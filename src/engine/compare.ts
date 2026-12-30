@@ -18,7 +18,9 @@ import {
 import { checksOf } from './checks';
 import type { Crisis } from './crises';
 import type { LibraryFile, PackedEffect, PackedEpisode, PackedKind } from './files';
+import { readEffects } from './model/effects';
 import { simulate, type Missing } from './model/run';
+import { prepare } from './model/start';
 import { TAXONOMY } from './taxonomy';
 
 export { CRISES, type Crisis } from './crises';
@@ -132,19 +134,23 @@ export function followJobs(
   history: History,
   effects: readonly PackedEffect[],
   outputKept: number,
+  byKind?: LostByKind,
 ): Run {
   const net: number[] = [];
   const runWith = (all: readonly number[]): Run =>
     // It hit this country, or this one more than others, so what got cheaper here won customers.
     simulate(
       country,
-      sameForAll(iso3, from + 1, all, outputKept),
+      byKind
+        ? drawnByKind(iso3, from + 1, all, outputKept, byKind)
+        : sameForAll(iso3, from + 1, all, outputKept),
       effects,
       TAXONOMY,
       undefined,
       undefined,
       {
         alone: true,
+        ...(byKind && { lostFrom: byKind.lostFrom }),
       },
     );
   const jobs0 = history.get('employment', from);
@@ -154,9 +160,70 @@ export function followJobs(
       const { months, metrics } = runWith([...net, loss]);
       return metrics.employed.values[months]! / metrics.employed.baseline - wanted;
     };
-    net.push(findZero(tooMany, -0.15, 0.3));
+    // By kind it is how much of the real losses is drawn: the rest follows because customers stay away.
+    net.push(byKind ? findZero(tooMany, -1, 3) : findZero(tooMany, -0.15, 0.3));
   }
   return runWith(net);
+}
+
+/** Which kinds of business lost or won jobs in a crisis. */
+export interface LostByKind {
+  /** By kind of business and month: the share of its jobs at the start that went so far. */
+  readonly lostFrom: readonly Float64Array[];
+  /** By group and year of the crisis: the share of its jobs at the start that went or came because of the kinds it works in. */
+  readonly lost: readonly (readonly number[])[];
+  readonly won: readonly (readonly number[])[];
+}
+
+/**
+ * Reads from the records of a crisis which kinds of business lost jobs. How many jobs there were in all is from the labour survey, how they
+ * were split from the accounts. Undefined where a year has no split. `country` has the kinds of the first year (withKindsOf).
+ */
+export function lostByKind(
+  country: Country,
+  { iso3, from, to }: Pick<Crisis, 'iso3' | 'from' | 'to'>,
+  history: History,
+  effects: readonly PackedEffect[],
+  kinds: readonly PackedKind[],
+): LostByKind | undefined {
+  const ids = TAXONOMY.sectors.map(({ id }) => id);
+  const share = new Map(
+    kinds
+      .filter(one => one.iso3 === iso3 && one.indicator === 'employment_by_sector')
+      .map(one => [`${one.category} ${one.year}`, one.value]),
+  );
+  const years = Array.from({ length: to - from }, (_, k) => from + 1 + k);
+  if ([from, ...years].some(year => ids.some(id => !share.has(`${id} ${year}`)))) {
+    return undefined;
+  }
+  const jobs = (id: string, year: number): number =>
+    share.get(`${id} ${year}`)! * history.get('employment', year);
+  // The change in each year, as a share of the jobs at the start.
+  const moved = ids.map(id =>
+    years.map(year =>
+      jobs(id, from) > 0 ? (jobs(id, year) - jobs(id, year - 1)) / jobs(id, from) : 0,
+    ),
+  );
+  const { sectors } = prepare(country, readEffects(effects, country), TAXONOMY);
+  const ofGroups = (part: (change: number) => number): number[][] =>
+    GROUP_IDS.map((_, g) => {
+      const there = ids.map((_id, s) => sectors.jobs[s * GROUP_IDS.length + g]!);
+      const all = there.reduce((sum, one) => sum + one, 0);
+      return years.map((_year, k) =>
+        all > 0 ? there.reduce((sum, one, s) => sum + one * part(moved[s]![k]!), 0) / all : 0,
+      );
+    });
+  return {
+    lostFrom: moved.map(changes => {
+      const gone = new Float64Array(12 * years.length + 1);
+      for (let month = 1; month < gone.length; month++) {
+        gone[month] = gone[month - 1]! + Math.max(0, -changes[Math.ceil(month / 12) - 1]!) / 12;
+      }
+      return gone;
+    }),
+    lost: ofGroups(change => Math.max(0, -change)),
+    won: ofGroups(change => Math.max(0, change)),
+  };
 }
 
 /** The country with the kinds of business of that year, as far as there are records: what each adds, who works in it, who has it build. */
@@ -249,6 +316,34 @@ function sameForAll(
     ...quiet,
     outputKept,
     groups: { ...quiet.groups, ...Object.fromEntries(GROUP_IDS.map(id => [id, shock])) },
+  };
+}
+
+/** The real losses of each group, all times the same number of that year: `parts`. What a group won is drawn as it was. */
+function drawnByKind(
+  iso3: string,
+  from: number,
+  parts: readonly number[],
+  outputKept: number,
+  { lost, won }: LostByKind,
+): Scenario {
+  const quiet = emptyScenario(iso3, from, from + parts.length - 1);
+  return {
+    ...quiet,
+    outputKept,
+    groups: {
+      ...quiet.groups,
+      ...Object.fromEntries(
+        GROUP_IDS.map((id, g) => [
+          id,
+          {
+            lost: parts.map((part, k) => Math.max(0, part * lost[g]![k]!)),
+            created: parts.map((part, k) => won[g]![k]! + Math.max(0, -part * lost[g]![k]!)),
+            pay: parts.map(() => 1),
+          },
+        ]),
+      ),
+    },
   };
 }
 

@@ -38,7 +38,7 @@ Measured on 2026-12-29 at commit b1a7489, on a Linux computer with 4 cores. What
 
 The heart of the coupling is the people: `covered` and `others` (out of work, by group and months out) are written by 5 functions, `others` by 7, `jobs`, `payMass` and `agreedPay` by 5, `informal` by 5, `onSupport` by 5. Three of the five policy functions write labour state directly. Money and society are cleaner: they read one summary of the month (`Work`), last month's `sales` and the `book`, and write only the book. The month already has a fixed order and a one-month lag (jobs follow last month's sales). That lag is what makes the cut possible without changing a number.
 
-**Two more couplings.** What a metric's (i) shows is in three hand-kept lists: `CAUSES` in `model/causes.ts`, `FACTS` in `explain.ts` and the metric in `contract/metrics.ts`. Adding a mechanism means touching all three and `run.ts`. The world links countries by one channel only, `Abroad.exportsLost`, through `trade.ts`.
+**Two more couplings.** What a metric's (i) shows is kept by hand, one file for each part of the model in `model/series/`: what moves its series, which facts they start from, and which studies they are only held against. `causes.ts`, `explain.ts` and `effects.ts` put the parts together. A new indicator goes into the file of its part in `contract/indicators/`. The metric itself is in `contract/metrics.ts`. Adding a mechanism means touching its part and, so far, `run.ts`. The world links countries by one channel only, `Abroad.exportsLost`, through `trade.ts`.
 
 ## 2. The target
 
@@ -190,7 +190,7 @@ Steps that only move code must give **exactly the same numbers, to the last bit*
 | 5 | `industries`: each sector through the industry interface, `standard` | same |
 | 6 | `answers` and `support` behind a labour API | same |
 | 7 | `labour` runs cohorts: 8 cohorts = the 8 groups | same |
-| 8 | Causes, facts, effects declared by each implementation | same |
+| 8 | Causes, facts, effects declared by each part (`model/series/`, landed), then by each implementation | same |
 | 9 | `Abroad` as channels, trade first | same |
 | 10+ | New, one per landing: SGP.ts, GHA.ts, mining mix, more cohorts, tourism, markets and wealth, holdings abroad | new |
 

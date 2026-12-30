@@ -37,62 +37,29 @@ import {
 } from '../contract';
 import { checksOf } from './checks';
 import type { LibraryFile, PackedEffect, PackedRecord } from './files';
-import { PLACE_EFFECTS } from './model/causes';
+import { PLACE_EFFECTS } from './model/series/places';
 import { effectRows, markBorrowed, readEffects } from './model/effects';
+import { COMPANIES_FACTS } from './model/series/companies';
+import { HOMES_FACTS } from './model/series/homes';
+import { HOUSEHOLDS_FACTS } from './model/series/households';
+import { SOCIETY_FACTS } from './model/series/society';
+import { STATE_FACTS } from './model/series/state';
+import { WORK_FACTS } from './model/series/work';
+import {
+  SUPPORT,
+  WHO_BUYS,
+  WHAT_PEOPLE_BUY,
+  TAX_STEPS,
+  TAX_LAW,
+  WHO_RENTS,
+  TRADE,
+  USUAL_PRICES,
+} from './model/series/facts';
 import { prepare } from './model/start';
 import { movesAt } from './moves';
 import { TAXONOMY } from './taxonomy';
 import { tracePovertyLine, type LawAtPay } from './traced';
 
-const JOBS: readonly IndicatorId[] = ['workforce', 'unemployment_rate', 'employment_by_group'];
-/** What someone lives on when unemployment benefits have ended. */
-const SUPPORT: readonly IndicatorId[] = ['assistance_replacement', 'assistance_coverage'];
-/** Who leaves work for good after a layoff, and what the state pays them. */
-const LEFT_FOR_GOOD: readonly IndicatorId[] = [
-  'early_exit_retire_share',
-  'early_exit_disabled_share',
-  'early_exit_retire_years',
-  'early_exit_disabled_years',
-  'pension_coverage',
-  'pension_replacement',
-  'disability_coverage',
-];
-const WHO_SAVES: readonly IndicatorId[] = [
-  'benefit_replacement',
-  'benefit_months',
-  ...SUPPORT,
-  'savings_months',
-  'saving_rate_by_band',
-];
-/** How fast people find informal work, and what they compare it with: what they have without it. */
-const WHO_TAKES_INFORMAL: readonly IndicatorId[] = [
-  'informal_share',
-  'informal_share_nonfarm',
-  'job_finding_rate',
-  'benefit_right_after_job_loss',
-  'benefit_replacement',
-  'benefit_months',
-  ...SUPPORT,
-];
-/** Who buys at cheap and at expensive places: what people of each income spend, and where they eat out. */
-const WHO_BUYS: readonly IndicatorId[] = [
-  'spending_share_by_band',
-  'eating_out_cheap_share_by_band',
-  'income_share_by_band',
-];
-/** What people spend their money on, and how much of it is made abroad. */
-const WHAT_PEOPLE_BUY: readonly IndicatorId[] = [
-  'spending_share_by_band',
-  'consumption_share_by_band',
-  'consumption_import_share',
-];
-/** What people at work pay out of their pay: from which pay on, and how much of it. Only where somebody read the law. */
-const TAX_STEPS = [
-  ['income_tax_from', 'income_tax_rate'],
-  ['worker_contribution_from', 'worker_contribution_rate'],
-  ['company_contribution_from', 'company_contribution_rate'],
-] as const satisfies readonly (readonly [IndicatorId, IndicatorId])[];
-const TAX_LAW: readonly IndicatorId[] = ['tax_average_pay', ...TAX_STEPS.flat()];
 const TAX_BY_STEPS: MethodRecord = {
   id: 'tax_by_steps',
   title: 'Tax at this pay, by the steps of the law',
@@ -101,198 +68,19 @@ const TAX_BY_STEPS: MethodRecord = {
   formula: '',
   inputs: [...TAX_LAW, 'tax_by_type'],
 };
-/** Who pays rent, how much of their budget it is, and how fast it follows what people can pay. */
-const WHO_RENTS: readonly IndicatorId[] = [
-  'consumption_share_by_band',
-  'actual_rent_share',
-  'actual_rent_share_by_income',
-  'home_tenure_by_income',
-  'tenants_moved_share',
-  'rent_running_rule',
-  'rent_contract_months',
-  'rent_level_months',
-  'rent_rise_cap_3y',
-];
-/** Who buys what from whom, the largest tables last. */
-const TRADE: readonly IndicatorId[] = [
-  'sector_value_added',
-  'sector_pay_share',
-  'sector_self_employed_share',
-  'sector_household_share',
-  'sector_export_share',
-  'sector_inputs',
-];
-/** What a country's money is worth against others, which decides how much it sells abroad and what it owes there. */
-const WORTH: readonly IndicatorId[] = [
-  'policy_rate_abroad',
-  'foreign_assets_share_gdp',
-  'foreign_liabilities_share_gdp',
-  'foreign_owned_in_currency',
-  'foreign_owed_in_currency',
-  'investment_income_received_share_gdp',
-  'investment_income_paid_share_gdp',
-  'trend_growth_real',
-  'trend_growth_prices',
-  'money_held_down',
-  'money_held_down_bought',
-];
-/** The facts each series starts from. */
-/** What the state owes, for how long and to whom. */
-const STATE_DEBT = [
-  'gdp',
-  'public_debt',
-  'interest_rate_debt',
-  'inflation_expected',
-  'debt_maturity',
-  'public_debt_held_by',
-] as const satisfies readonly IndicatorId[];
 
+/** The facts each series starts from. */
 const FACTS: Readonly<Record<MetricId, readonly IndicatorId[]>> = {
-  employed: [...JOBS, ...WHO_TAKES_INFORMAL],
-  unemploymentRate: ['workforce', 'unemployment_rate', ...WHO_TAKES_INFORMAL],
-  jobsLostShock: JOBS,
-  jobsLostKnockOn: [
-    ...JOBS,
-    'employment_by_sector',
-    'group_by_sector',
-    'construction_share_by_buyer',
-    ...TRADE,
-  ],
-  jobsCreated: [...JOBS, 'job_finding_rate'],
-  averagePay: [
-    'average_pay',
-    'pay_by_group',
-    'sector_value_added',
-    'employment_by_sector',
-    'unemployment_rate',
-    ...WHO_TAKES_INFORMAL,
-    'consumption_import_share',
-  ],
-  labourIncome: [
-    'gdp',
-    'labour_share',
-    'pay_by_group',
-    'sector_value_added',
-    'employment_by_sector',
-  ],
-  // The poverty line stands beside it in words, no rule reads it.
-  informalIncome: [
-    'workforce',
-    'pay_by_group',
-    'average_pay',
-    ...WHO_TAKES_INFORMAL,
-    'poverty_line',
-  ],
-  consumption: [
-    'gdp',
-    'household_consumption',
-    ...WHO_SAVES,
-    'profit_owned_abroad',
-    'spending_share_by_band',
-    'eating_out_cheap_share_by_band',
-    ...WHO_RENTS,
-    'business_crime_cost',
-    'insured_theft_losses',
-  ],
-  investment: [
-    'gdp',
-    'investment',
-    'construction_share_by_buyer',
-    'business_capital_to_gdp',
-    'state_investment_share_gdp',
-    'capital_per_value_added',
-  ],
-  capacity: ['gdp', 'employment_by_group', 'pay_by_group', 'employment_by_sector'],
-  gdp: [
-    'gdp',
-    'household_consumption',
-    'investment',
-    'machine_import_share',
-    'government_consumption',
-    'exports',
-    'exports_billed_in',
-    'world_price_share_exports',
-    'world_price_share_imports',
-    'employment_by_sector',
-    ...TRADE,
-    ...WORTH,
-  ],
-  profits: ['gdp', 'labour_share', 'business_crime_cost', 'insured_theft_losses'],
-  taxRevenue: ['gdp', 'tax_revenue', 'tax_by_type', ...TAX_LAW],
-  taxOnPay: [
-    'gdp',
-    'tax_revenue',
-    'tax_by_type',
-    ...TAX_LAW,
-    'pay_by_occupation',
-    'employment_by_occupation',
-    'pay_spread_within',
-  ],
-  taxOnSpending: ['gdp', 'tax_revenue', 'tax_by_type'],
-  taxOnProfits: ['gdp', 'tax_revenue', 'tax_by_type'],
-  otherStateIncome: [
-    'gdp',
-    'government_spending',
-    'government_balance',
-    'tax_by_type',
-    'household_consumption',
-    ...WHO_RENTS,
-  ],
-  welfareCost: [
-    'gdp',
-    'welfare_spending',
-    'benefit_coverage',
-    'benefit_right_after_job_loss',
-    'benefit_replacement',
-    'benefit_months',
-    ...SUPPORT,
-    ...LEFT_FOR_GOOD,
-    'labour_share',
-    'tax_revenue',
-    'tax_by_type',
-  ],
-  healthCost: ['gdp', 'health_spending', 'population'],
-  policingCost: ['gdp', 'police_spending', 'prison_spending'],
-  interestCost: STATE_DEBT,
-  interestHere: [...STATE_DEBT, 'policy_rate', 'tax_revenue', 'tax_by_type'],
-  interestAbroad: STATE_DEBT,
-  otherStateSpending: ['gdp', 'government_spending'],
-  policyCost: ['gdp'],
-  budgetBalance: ['gdp', 'government_balance'],
-  debtOwed: ['gdp', 'public_debt', 'state_debt_in_currency'],
-  publicDebt: ['gdp', 'public_debt', 'state_debt_in_currency'],
-  crimeCost: ['gdp', 'business_crime_cost'],
-  insuranceLosses: ['gdp', 'insured_theft_losses'],
-  officeVacancy: ['office_vacancy', 'employment_by_group'],
-  mortgageDefaults: ['mortgage_default_rate'],
-  badLoans: ['bad_loans', 'mortgage_debt', 'consumer_debt', 'office_loans'],
-  bankLosses: ['gdp', 'bad_loans', 'mortgage_debt', 'consumer_debt', 'office_loans'],
-  bankRescue: ['gdp', 'bad_loans'],
-  housePrices: ['workforce'],
-  gini: ['gini', 'income_share_by_band', 'benefit_replacement', ...SUPPORT, 'profit_owned_abroad'],
-  worry: ['unemployment_rate', ...WHO_TAKES_INFORMAL],
-  resentment: ['trust_in_government', 'gini'],
-  unrestChance: ['gini'],
-  unrestCost: ['gdp'],
-  infantDeaths: [
-    'gdp',
-    'population',
-    'birth_rate',
-    'sex_ratio_at_birth',
-    'infant_mortality_girls',
-    'infant_mortality_boys',
-  ],
+  ...WORK_FACTS,
+  ...COMPANIES_FACTS,
+  ...HOUSEHOLDS_FACTS,
+  ...HOMES_FACTS,
+  ...STATE_FACTS,
+  ...SOCIETY_FACTS,
 };
 
 /** Read only where the other countries run too: who gets the profits that leave them. */
 const ARRIVING: IndicatorId = 'profit_received_abroad';
-/** How fast prices rise without the shock. */
-const USUAL_PRICES: readonly IndicatorId[] = [
-  'inflation_expected',
-  'inflation_expected_by_year',
-  'inflation_target',
-  'inflation',
-];
 
 /** What each place needs besides the facts about unemployment. */
 const PLACE_FACTS: Readonly<Record<PlaceId, readonly IndicatorId[]>> = {

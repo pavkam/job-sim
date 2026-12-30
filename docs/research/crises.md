@@ -70,18 +70,31 @@ The app gives the model the jobs that were really lost, and sales follow. Then p
 | --- | --- | --- | --- | --- | --- |
 | Greece 2008 to 2013 | real | -27.0% | -23.6% | -24.8% | -29.0% |
 | | lost jobs given | -20.3% | -21.7% | -28.5% | -10.2% |
-| | missing demand given | -15.2% | -6.7% | -11.0% | -20.6% |
+| | lost jobs given, by kind of business | -18.5% | -21.7% | -28.8% | -5.8% |
+| | missing demand given | -15.5% | -6.8% | -11.1% | -21.0% |
 | Spain 2007 to 2013 | real | -7.7% | -16.4% | -10.4% | -3.9% |
-| | lost jobs given | -14.7% | -15.5% | -21.2% | -4.1% |
-| | missing demand given | -5.1% | -2.2% | -3.9% | -7.1% |
+| | lost jobs given | -14.6% | -15.5% | -21.2% | -4.0% |
+| | lost jobs given, by kind of business | -16.7% | -15.5% | -20.4% | -10.7% |
+| | missing demand given | -5.2% | -2.3% | -4.0% | -7.3% |
 | Germany 2008 to 2009 | real | -5.6% | -0.3% | -1.4% | -10.7% |
 | | lost jobs given | -0.2% | -0.2% | -0.2% | -0.1% |
+| | lost jobs given, by kind of business | -0.7% | -0.2% | -0.2% | -1.5% |
 | | missing demand given | -5.5% | -0.9% | -1.2% | -12.9% |
 
 - **What it gets right:** profits fall before pay as soon as customers are missing, and Germany comes out close.
 - **What it gets wrong is jobs.** Far too few are lost in Greece and Spain, a little too many in Germany. In the model jobs follow sales at the same speed everywhere.
 - **What isn't given:** changed taxes and credit that dried up. So the slump in Greece comes out too small. All euro countries sold less at once and their central bank cut its rate for all of them; in these runs it answers to one country's part only.
 - **Read with care:** homes built are partly a result of the slump and not only its cause. Profits include what people earn who work for themselves. Jobs are those of the labour survey: by the national accounts, where pay and profits come from, Greece lost only 11.6%.
+
+## Which businesses lost the jobs
+
+The first form takes the same share of jobs from every kind of business. That isn't what happened: in Spain, building went from 13 to 6 of 100 jobs. So the test bench has a third line, which takes each year's lost jobs from the kinds of business that lost them (`lostByKind` in `src/engine/compare.ts`, Eurostat nama_10_a64_e). How many jobs went in all is still from the labour survey, and what kinds of business won is drawn as new jobs.
+
+- **It fits worse in Spain and Greece, a little better in Germany, and we keep it.** What it is given is closer to what happened, and a test isn't chosen by how well it fits. GDP in Spain falls too far with both, and further with this one. In Greece it falls too little with both.
+- **We expected this for Spain, but not for Greece.** Before the first run we wrote down that Greek GDP would fall by 20% to 23%. It fell by 18.5%. The reason: a job that went in Greece, often in shops, on farms or in clothing, had made 12% less than the average job. In Spain it had made 6% more, in Germany 46% more.
+- **Profits move most, partly for a reason of ours.** The model takes the average pay of a group for each lost job, whatever the business. In Greece that is 3% more than those businesses paid, in Spain 3% less, and profits carry the difference.
+- **What it simplifies:** within a business all groups lose the same share, and new jobs are spread over all businesses of a group. For Greece the accounts show half the fall in jobs that the survey shows, so the losses of every business are scaled up. German farm jobs are an estimate of the ILO.
+- **Not known:** Thailand's survey of 1997 and 1998 has only a few broad branches, and for Saudi Arabia from 2016 to 2018 we found no table by kind of business. The USA and Brazil have one at the ILO, but not yet the other numbers that this form needs.
 
 ## Checked, and what could not be found
 

@@ -6,8 +6,9 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { emptyScenario, factOf } from '../../contract';
+import { emptyScenario, factOf, GROUP_IDS } from '../../contract';
 import { keptByOwners, lendingOf, wherePayGoes } from '../accounts';
+import { followJobs, lostByKind } from '../compare';
 import type { PackedKind } from '../files';
 import { simulate, type Missing } from '../model/run';
 import { TAXONOMY } from '../taxonomy';
@@ -77,6 +78,73 @@ describe('a crisis drawn by missing demand', () => {
         ),
         name,
       ).toBe(true);
+    }
+  });
+});
+
+describe('a crisis drawn by the jobs that each kind of business lost', () => {
+  // Identity: whoever lost or won a job is in one group, so the groups together moved as all jobs did.
+  it('splits the change of all jobs among the groups, and nothing gets lost', async () => {
+    const effects = await library.effects();
+    for (const { country, crisis, history } of await runs()) {
+      const split = lostByKind(country, crisis, history, effects, kinds)!;
+      const quiet = emptyScenario(country.iso3, crisis.from + 1, crisis.to);
+      const { people } = simulate(country, quiet, effects, TAXONOMY);
+      const at = GROUP_IDS.map((_, g) => people[g]![0]!);
+      const all = at.reduce((a, b) => a + b, 0);
+      const moved = at.reduce(
+        (sum, count, g) =>
+          sum + count * split.won[g]!.reduce((own, won, k) => own + won - split.lost[g]![k]!, 0),
+        0,
+      );
+      const real =
+        history.get('employment', crisis.to) / history.get('employment', crisis.from) - 1;
+      expect(Math.abs(moved / all - real), country.iso3).toBeLessThan(0.001);
+    }
+  });
+
+  // Theory: where every kind loses the same share, it says nothing new, so it changes nothing.
+  it('changes nothing where every kind of business lost the same share', async () => {
+    const effects = await library.effects();
+    for (const { country } of await runs()) {
+      const quiet = emptyScenario(country.iso3, 2027, 2028);
+      const shock = { lost: [0.03, 0.02], created: [0, 0], pay: [1, 1] };
+      const scenario = {
+        ...quiet,
+        outputKept: 0,
+        groups: { ...quiet.groups, ...Object.fromEntries(GROUP_IDS.map(id => [id, shock])) },
+      };
+      const same = TAXONOMY.sectors.map(() => Float64Array.from({ length: 25 }, (_, m) => m / 500));
+      const [plain, told] = [{ alone: true }, { alone: true, lostFrom: same }].map(probe =>
+        simulate(country, scenario, effects, TAXONOMY, undefined, undefined, probe),
+      );
+      for (const id of ['gdp', 'labourIncome', 'profits', 'employed'] as const) {
+        const { values, baseline } = plain!.metrics[id];
+        for (let m = 1; m <= plain!.months; m++) {
+          const place = `${country.iso3}, ${id}, month ${m}`;
+          expect(apart(told!.metrics[id].values[m]!, values[m]!, baseline), place).toBeLessThan(
+            EXACT,
+          );
+        }
+      }
+    }
+  });
+
+  // Identity, as for the form by missing demand.
+  it('has a payer and a receiver for every dollar of pay, in every month', async () => {
+    const effects = await library.effects();
+    for (const { country, crisis, history } of await runs()) {
+      const split = lostByKind(country, crisis, history, effects, kinds)!;
+      const run = followJobs(country, crisis, history, effects, 0, split);
+      const abroad = factOf(country, 'profit_owned_abroad')!.value;
+      for (let m = 1; m <= run.months; m++) {
+        const { lost, ...parts } = wherePayGoes(run, m, abroad);
+        const found = Object.values(parts).reduce((a, b) => a + b, 0);
+        expect(
+          apart(found, lost, run.metrics.gdp.baseline),
+          `${country.iso3}, month ${m}`,
+        ).toBeLessThan(EXACT);
+      }
     }
   });
 });

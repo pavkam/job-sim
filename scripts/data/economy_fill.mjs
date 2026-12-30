@@ -3,6 +3,7 @@
 // Run last: node scripts/data/economy_fill.mjs. Reads data/facts/economy*.csv (not its own output), writes data/facts/economy_filled.csv,
 // data/methods/economy.csv and data/checks/economy_filled.csv. Every filled row is quality=estimated with its method.
 import { readFileSync, readdirSync, writeFileSync } from 'node:fs';
+import { INDICATORS } from '../../src/contract/indicators.ts';
 import { donors as fillDonors, median, FILL_EXPLANATION, FILL_FORMULA } from './lib/fill.mjs';
 
 const today = new Date().toISOString().slice(0, 10);
@@ -45,14 +46,10 @@ function parseCsv(t) {
   }
   return out;
 }
-// which indicators to fill: the engine ones of the contract with a plain or one-part category, from the contract file
-const contract = readFileSync('src/contract/indicators.ts', 'utf8');
-const WANT = new Map();
-for (const m of contract.matchAll(/id: '([a-z_0-9]+)',\s*unit: '([a-z_]+)',\s*by: '([^']*)',\s*topic: 'economy',\s*need: 'engine'/g)) {
-  if (m[3] === '' || m[3] === 'band' || m[3] === 'tax') {
-    WANT.set(m[1], { unit: m[2], by: m[3] });
-  }
-}
+// Which indicators to fill: those of the economy that the engine needs, with one number or a simple list of them.
+const WANT = new Map(
+  INDICATORS.filter(({ by, topic, need }) => topic === 'economy' && need === 'engine' && ['', 'band', 'tax'].includes(by)).map(({ id, unit, by }) => [id, { unit, by }]),
+);
 WANT.delete('population');
 WANT.delete('gdp');
 // Last, because its fill asks who is covered by unemployment benefits, which may itself be filled.

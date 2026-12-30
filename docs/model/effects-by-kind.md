@@ -21,7 +21,7 @@ Kinds: **a** accounting or a rule written down (law, a central bank's rule); **b
 | automation_cost_share_ai | 3.7 | 0.3 | c | what AI costs per dollar of pay it replaces: a story setting |
 | house_price_unemployment | 2.6 | 1.0 | **d** (ours) | house prices per point of unemployment |
 | `mpc_by_band` | 2.3 | 1.0 | c, ought to be b | spent of a lost dollar, by income tenth; the same in every country |
-| `phillips_slope` | 2.4 | 0.9 | **d** | inflation per point of unemployment |
+| `phillips_slope` | 2.4 | 0.9 | c | inflation per point of unemployment: how fast prices answer to goods that stay unsold, which theory leaves open |
 | price_fall_alone | 2.2 | 0.8 | c | borrowers in work who default on price alone |
 | jobs_per_output_years_building | 1.0 | 1.8 | **d** | as jobs_per_output_years, building |
 | mortgage_default_unemployment | 1.9 | 0.7 | c | the equity fall that equals losing a job (double trigger) |
@@ -59,7 +59,7 @@ Below these, nothing moves GDP or jobs by more than 0.2 points, tiers, health, u
 | 3. rate_on_gdp | The rate works through what it moves: debt service of households (cash), the user cost of capital in investment (row 9), homes (row 8), and the exchange rate. No reduced form on top. | household_debt_service_ratio, company_debt_service_ratio, capital_output_ratio, government_bond_yield_10y | **all four held, unread** |
 | 4. mortgage_arrears_without_work, loan_default_unemployment | A household falls behind when income after needs is below debt service and its liquid savings are used up; companies fail when profits no longer cover debt service, Φ((ln s − ln π)/σ). σ is the one behaviour number. | liquid_savings_months, mortgage_share, homeowner_share (all by group), household_debt_service_ratio, company_debt, company_debt_service_ratio, benefits | **all held, unread**, except company_debt (read) |
 | 5. house_price_unemployment | Price = rent ÷ (rate − growth + upkeep) (user cost): prices follow rents, which follow incomes, and the long rate. | government_bond_yield_10y, rent share of budgets, home_ownership_rate | **bond yield and ownership held, unread**; rents in budgets (read) |
-| 6. phillips_slope | Prices follow pay (wage_curve, c) through costs, with the cuts that never come (pay_never_cut, c). **Done**, the bend is gone. The slope is left for what companies can't sell. | labour_share | read |
+| 6. phillips_slope | Prices follow pay (wage_curve, c) through costs, with the cuts that never come (pay_never_cut, c). **Done**, the bend is gone. The slope is left for what companies can't sell. It is a behaviour number now (c), and 1035 asks what a company with goods to spare would do. | labour_share | read |
 | 7. precautionary_saving_rise_later | Buffer stock: households rebuild liquid savings towards a target number of months of income, the target rising with the chance of losing a job. | liquid_savings_months by group, job_finding_rate, unemployment_rate | **liquid savings held, unread**; the others read |
 | 8. investment_response_wait / _long | **Done.** Capital of each kind of business follows the sales it expects, and what it invests closes the gap. The old numbers are tests. | capital_per_value_added, business_capital_to_gdp, state_investment_share_gdp | **read** |
 | 9. construction_cut_homes_* | Stock of dwellings: new building = δ_H·H + (H* − H)/T_H, H* from households and incomes . | dwellings stock and its wear | **to read** (Eurostat N111N, BEA) |

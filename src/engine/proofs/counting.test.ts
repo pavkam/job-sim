@@ -17,6 +17,7 @@ import {
   type MetricId,
   type Run,
 } from '../../contract';
+import { followJobs, lostByKind } from '../compare';
 import type { PackedKind } from '../files';
 import { TAXONOMY } from '../taxonomy';
 import { openProofs, apart, told, type Case } from './cases';
@@ -52,6 +53,7 @@ beforeAll(async () => {
     readFileSync(join(ROOT, 'public/data/crisis-kinds.json'), 'utf8'),
   ) as PackedKind[];
   const crises = await crisisRuns(kinds);
+  const effects = await library.effects();
   expect(crises.length).toBeGreaterThan(0);
   cases = [
     ...cases,
@@ -60,6 +62,12 @@ beforeAll(async () => {
       run,
       country,
     })),
+    // And where it is drawn by the jobs that each kind of business lost.
+    ...crises.map(({ crisis, history, country }) => {
+      const byKind = lostByKind(country, crisis, history, effects, kinds);
+      const run = followJobs(country, crisis, history, effects, 0, byKind);
+      return { one: { seed: 0, scenario: run.scenario }, run, country };
+    }),
   ];
 });
 

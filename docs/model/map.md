@@ -1,48 +1,53 @@
 # One map of the engine
 
-Who decides what, who pays whom, how sure we are, and in which order the open work goes. Written on 30 December 2026 at commit 64c9a798, with 568 tests of the engine green and four rules marked as open faults (H5, H10, H17, S3). The labels lead to [the equations](equations.md), the numbers to [the open tasks](#the-order).
+Who decides what, who pays whom, how sure we are, and in which order the open work goes. Written on 30 December 2026 at commit 97e8d872, with 579 tests of the engine green and four rules marked as open faults (H5, H10, H17, S3). The labels lead to [the equations](equations.md), the numbers to [the open tasks](#the-order).
 
-**The marks.** *Proven*: follows from theory or accounting, and its proof is green today. *Assumed*: the rule holds together, but a step or a number in it is a judgement of ours or one behaviour number from a study. *Wrong*: it breaks theory or accounting, or it is a line drawn through old data, which [our own rule](../decisions/theory-first.md) rules out. *Missing*: theory asks for it and the engine has nothing. A swing is how far GDP moves between the low and the high end of the number ([how measured](effects-by-kind.md)).
+**The marks.** One for each row, the weakest that applies. A known fault in a rule that otherwise holds is named beside it. *Proven*: follows from theory or accounting, and its proof is green today. *Assumed*: the rule holds together, but a step or a number in it is a judgement of ours or one behaviour number from a study. *Wrong*: it breaks theory or accounting, or it is a line drawn through old data, which [our own rule](../decisions/theory-first.md) rules out. *Missing*: theory asks for it and the engine has nothing. A swing is how far GDP moves between the low and the high end of the number ([how measured](effects-by-kind.md)).
 
 ## Who decides what
 
 | Who decides | Today's rule | Who pays whom | Mark | Open work |
 | --- | --- | --- | --- | --- |
-| **People**: take informal work | what leaves them more (C20, C21, I1 to I3) | buyers pay them instead of companies | proven, but for the worth of free time (assumed) | |
-| find work again | the country's own pace; who is out for long loses no skill | | assumed; skill is missing | 862 |
+| **People**: take informal work | what leaves them more (C20, C21, I1 to I3); the end of the flow is not proven, the worth of free time is ours | buyers pay them instead of companies | assumed | |
+| find work again | the country's own pace | | assumed | |
+| lose skill while out of work | never | | missing | 862 |
 | spend | a share by income tenth, the same in every country; who cuts what follows budgets (C17) | households to companies | assumed | 534, 543 |
 | save out of worry | a line on unemployment (K1 to K4 hold around it), swing 1.1 | households buy less | wrong | 1036 |
 | pay back loans | a fixed share of those without income stops, swing 4.7 | borrowers to banks | wrong | 1034 |
-| rent a home | the rule of each lease (RE1 to RE12) | tenants to landlords and the state | proven, but for how rents follow incomes (assumed) | |
+| rent a home | the rule of each lease (RE1 to RE12); how rents follow incomes is ours | tenants to landlords and the state | assumed | |
 | buy a home | a line on people without work, swing 2.6 | buyer to seller | wrong | 987, with 882, 973, 974, 976 |
-| **Companies**: make | what is asked, up to their people and machines (M1, N1) | sales become pay and profit (C7) | proven; F18 and F19 are open | |
-| let people go when sales fall | a line on sales, swing 3.2 | | wrong. A rule from the cost of letting go is built (967) but does not land: jobs and investment then follow the same sales, and the USA and Brazil swing for 30 years | 967, one piece of work with investment |
+| **Companies**: make | what is asked, up to their people and machines (M1, N1); faults F18 and F19 | sales become pay and profit (C7) | proven | |
+| let people go when sales fall | a line on sales, swing 3.2; a rule from the cost of letting go is built but makes the USA and Brazil swing for 30 years | | wrong | 1044 with 967 |
 | pay notice and severance, also for jobs that machines take | nothing | should be companies to people | missing | 967 |
 | keep people on shorter hours, as the law of many countries offers | only as an answer that the visitor picks | the state and companies to people | missing | 967 |
 | work for oneself | loses the job like an employee, where the place would be kept and earn less | buyers to them | missing | 967 |
 | hire when pay falls, and set pay | jobs per point of pay; the wage curve (W1, P2, X12) | companies to people | assumed | |
-| set prices | what they save is passed on (K1 to K10, W1c) | companies to buyers | proven, but for how much of it (assumed) | |
-| cut prices of unsold goods | a slope measured on people out of work, not on goods; swing 2.4 | companies to buyers | assumed, and weak | 1035 |
-| invest | capital follows the sales expected (C18) | companies to builders and makers of machines | assumed; can swing twice where companies are quick | with 967 |
+| set prices | what they save is passed on (K1 to K10, W1c); how much of it is ours | companies to buyers | assumed | |
+| cut prices of unsold goods | a slope measured on people out of work, not on goods; swing 2.4 | companies to buyers | assumed | 1035 |
+| invest | capital follows the sales expected (C18) | companies to builders and makers of machines | assumed | 1044 with 967 |
 | build homes | a line on income | households to builders | wrong | 1037 |
 | buy machines abroad | the money leaves the country (H14) | nobody abroad gets it | missing | 1040 |
 | fail | never | | missing | 874 |
 | pay rent when sales fall | rent falls with sales, though the lease goes on | companies to owners of buildings | missing | 874 |
-| found companies and build workplaces where people are idle | never: jobs drawn as gone stay gone | owners to builders; companies to those they hire | missing | 1044 |
+| found companies and build workplaces where people are idle | never: jobs drawn as gone stay gone | owners to builders; companies to those they hire | missing | 1044 with 967 |
 | **Banks**: lend less | a line on bad loans, swing 5.2 | | wrong | 874 |
+| lose loans on empty offices | two lines of ours, swing 0.3 | owners of offices to banks | wrong | 1034 |
 | loans in foreign money | the state's and the country's are counted, those of companies and households not | borrowers to banks | missing | 995, 996 |
 | **Owners**: spend profits | two sizes for one payment (H5 fails, F10) | companies to owners | wrong | 863, 864 |
 | earn on what the country owns abroad | moves its money, reaches nobody (F20) | nobody gets it | missing | 1039 |
-| **State**: tax | income tax by a line from Spain | people to the state | wrong | 908, 909, 921 |
-| pay benefits, pensions, support | the law of the country (H1 to H13) | the state to people | proven; F15 is open and small | |
-| pay interest | each loan keeps its rate (C13, H17b) | the state to its lenders | proven; the bank's rate doesn't reach it: missing | 879 |
+| **State**: tax pay, where we have read the law | the steps of the law (W8, H18), 39 countries | people and companies to the state | proven | |
+| tax pay, all other countries | income tax by a line from Spain (W8b) | people to the state | wrong | 909, 921 |
+| pay benefits, pensions, support | the law of the country (H1 to H13); fault F15, small | the state to people | proven | |
+| pay interest | each loan keeps its rate (C13, H17b) | the state to its lenders | proven | |
+| borrow at the bank's new rate | a cut never reaches the state | the state to its lenders | missing | 879 |
 | pay for care and police | rises with those out of work (H17 fails, F16, F17) | nobody gets it | wrong | 1038 |
 | answer a loss | never saves, whatever it owes | | missing | 877 |
 | **Central bank**: set its rate | people out of work, goods that are short, prices (R1 to R4, V1) | | assumed | 861 |
 | its rate moves spending | a line on GDP, swing 4.7 | should be borrowers to lenders; nobody pays it | wrong | 1033 |
 | how long others expect a rate to last | as long again as it already has; only tests read it so far | | wrong | 879 and 973 |
 | **Abroad**: buy less from us | every dollar not bought is not sold (G1 to G8) | buyer to seller | proven | 1023 is unexplained |
-| what a money is worth | all moneys add up (X1 to X12); how long a gap of rates lasts and what lenders ask for debt are numbers of ours | what is gained is paid (X8) | proven that it adds up, the size is assumed. In a run of one country, prices at home don't follow the anchor (X12): missing | 998 |
+| what a money is worth | all moneys add up (X1 to X12); how long a gap of rates lasts and what lenders ask for debt are ours | what is gained is paid (X8) | assumed | 998 |
+| prices at home in a run of one country | don't follow the anchor (X12) | | missing | |
 | buy elsewhere when prices move | buyers move slowly, by two numbers from many studies | buyers to other sellers | assumed | |
 | oil, metals and food | one price for all, and it stands still (X10) | | missing | 878, 926 |
 
@@ -54,31 +59,31 @@ Yes, where a slump took it. Let the state buy less, up to 6% of GDP after two ye
 
 ## The order
 
-**One rule, so one piece of work:** 879 with 973 (the path of the rate that people expect, read by the state and by homes); 882, 974 and 976 within 987; 863 with 864.
+**One rule, so one piece of work:** 879 with 973 (the path of the rate that people expect, read by the state and by homes); 967 within 1044; 882, 974 and 976 within 987; 863 with 864.
 
-1. **908** (taxes), nearly done. 967 stays on its branch for now.
-2. **The cut below.** It moves code and no number.
-3. **World as code** (866 to 868), alone: it changes what every run reads.
-4. Then side by side:
+1. **The cut below.** It moves code and no number. 908 (taxes) is on main, so it can begin.
+2. **World as code** (866 to 868), alone: it changes what every run reads.
+3. Then the lanes:
 
 | Lane | In this order | Works in |
 | --- | --- | --- |
-| Companies and banks | 873, 874, 995, then 967 with investment | `finance.ts`, `output.ts`, `demand.ts`, `capital.ts`, `labour.ts` |
-| Money and the world | 1044, 926, 1023 | `capital.ts`, `labour.ts`, `worth.ts`, `world.ts` |
-| Loans, rate and homes | 1034, 879 with 973, 987, 1033 | `housing.ts`, `money.ts`, `tenants.ts`, `finance.ts` |
-| State | 877, then 878 | `state.ts`, `stateDebt.ts` |
-| No rule of the engine | 916, 921, 931, 949, 956, 996, 1026 | data, scripts, app |
+| Companies and banks | 873, 874, 995 | `finance.ts`, `output.ts`, `demand.ts` |
+| Money and the world | 1044 with 967, 926, 1023, 1035, 1039, 1040 | `capital.ts`, `labour.ts`, `worth.ts`, `world.ts` |
+| Loans, rate and homes | 1034, 879 with 973, 987, 1033, 1037 | `housing.ts`, `money.ts`, `tenants.ts`, `finance.ts` |
+| State | 1038, 877, 878 | `state.ts`, `stateDebt.ts` |
+| No rule of the engine | 909, 916, 921, 931, 949, 956, 996, 1026 | data, scripts, app |
 
-Where lanes meet: 879, 973 and 987 wait for 1044, 877 for 879, and 878 for 926. 1044 and 967 both change how companies invest, so 1044 lands first and 967 builds on it. Which home loans fail is decided in 1034 and then in 987. 874, 995 and 1034 all change `finance.ts`, so they land one after the other. 1033 takes out the line that holds the whole force of the rate, homes among it, so it lands with 987 or after it and never beside the line. After the lanes come 863 with 864, 861, 862, 534 and 543.
+**What can really start side by side after step 2:** 873 with 874, 1044, 1038, the rule of 1034, and the last lane. 926, 1023, 1039 and 1040 wait for nobody either, if somebody is free. The rest is one chain: 1044, then 879 with 973, then 987 and 877, then 1033 and 1037. And 878 waits for 926. 967 is a part of 1044, since a place to work and its machine are one decision, with one expected amount of sales. Each on its own makes GDP swing. Which home loans fail is decided in 1034 and then in 987. 874, 995 and 1034 all change `finance.ts`, so they land one after the other. 1033 takes out the line that holds the whole force of the rate, homes among it, so it lands with 987 or after it and never beside the line. After the lanes come 863 with 864, 861, 862, 1036, 534 and 543.
 
-**New tasks from this map:** the rules of 1033 and 1034 are written first, with a swing of 4.7 each. Then 1035 (2.4), 1036 (1.1) and 1037 (0.5). 1038, 1039 and 1040 are payments that nobody gets; how much they move isn't measured.
+**New from this map:** 1033 to 1040 and 1044. The rules of 1033 and 1034 are written first. How much 1038, 1039 and 1040 move isn't measured.
 
 ## Where to cut
 
-- **The months hold, the wiring doesn't.** Of 96 landings in `run.ts` in the last days, 18 touched the stages of a month and 78 the 525 lines that tie the parts together.
-- **Four lists make everybody meet:** `indicators.ts`, `causes.ts`, `explain.ts` and `effects.ts`. Of 103 changes to the first, 92 only added lines.
+- **Everybody meets in the wiring.** Of 96 landings in `run.ts` in three days, 78 touched the 525 lines that tie the parts together.
+- **And in five lists:** `indicators.ts`, `causes.ts`, `explain.ts`, `effects.ts` and `month.ts`, which says what crosses from part to part. Of 103 changes to the first, 92 only added lines. The last changed 26 times: 262 lines came and 16 went.
+- **The first four are cut:** each part has its own file in `contract/indicators/` and in `engine/model/series/`. A test makes sure that nothing stands in two of them.
 - **So two pieces of work, with the same numbers to the last bit** (the golden test proves it). Each part keeps its own causes, facts and effects, and the lists are put together from them (step 8 of [ARCHITECTURE.md](../ARCHITECTURE.md#5-the-way-there)). And each part ties itself in, so `run.ts` holds only the order.
-- **The parts:** people and work, companies, households and owners, homes and banks, state, money, world. What crosses a border is in `month.ts` today: `Work`, `MoneyNow`, `Wanted` and `PeopleNow`. A change there is announced. All else has one owner.
+- **The parts:** people and work, companies, households and owners, homes and banks, state, money, world. What crosses a border is in `month.ts`: `Work`, `MoneyNow`, `Wanted` and `PeopleNow`. These borders aren't fixed yet, every new rule adds to them. So the cut also gives each part its own piece of `month.ts`, and a change to what others read is announced.
 
 ## How we stop writing things twice
 

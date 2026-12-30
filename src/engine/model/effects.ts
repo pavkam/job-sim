@@ -1,6 +1,12 @@
 import { WORLD, type Country } from '../../contract';
 import type { PackedEffect } from '../files';
-import { TAXONOMY } from '../taxonomy';
+import { COMPANIES_EVIDENCE } from './series/companies';
+import { HOMES_EVIDENCE } from './series/homes';
+import { HOUSEHOLDS_EVIDENCE } from './series/households';
+import { MONEY_EVIDENCE } from './series/money';
+import { SOCIETY_EVIDENCE } from './series/society';
+import { STATE_EVIDENCE } from './series/state';
+import { WORK_EVIDENCE } from './series/work';
 
 /** Income levels as data/effects writes them, by the first words of the World Bank's names. */
 const LEVELS: readonly (readonly [code: string, start: string])[] = [
@@ -12,76 +18,13 @@ const LEVELS: readonly (readonly [code: string, start: string])[] = [
 
 /** What studies found on questions that the model answers in another way. The reader sees them, no run changes with them. */
 export const EVIDENCE_ONLY: readonly string[] = [
-  // How much each kind of business lost in real slumps. The run cuts by income tenth instead; these are what it can be held against.
-  ...TAXONOMY.sectors.flatMap(({ id }) => [
-    `spending_elasticity_${id}_rich`,
-    `spending_elasticity_${id}_poorer`,
-  ]),
-  // How households of different means split their spending. Homes don't become fewer in a slump, so a fall in income makes them
-  // cheaper instead (rent_new_contract_income), as fast as the leases of the country let it. These are held against that.
-  'spending_cut_rent_lower',
-  'spending_cut_rent_upper',
-  'rent_average_follows_new',
-  // A check on cost_price_pass_through, not a force of its own (data/effects/costs_technology.csv).
-  'cost_disease_relative_price',
-  // How banks answer a gap by rule of thumb (the Fed's balanced approach). The bank here works the rate out from rate_on_gdp; this
-  // is what its answer is held against.
-  'rate_rule_output_gap',
-  // Debt payments that the Fisher effect already holds for households, and company debt, which no run weighs yet.
-  'household_debt_payment_rate',
-  'company_debt_payment_rate',
-  'alcohol_deaths_after_job_loss',
-  'consumption_drop_benefits',
-  'fertility_after_job_loss',
-  'fiscal_multiplier',
-  'job_multiplier',
-  'lasting_pay_loss_high_unemployment',
-  'mental_illness_unemployment',
-  'mortgage_default_unemployment_recourse',
-  'overdose_unemployment',
-  'suicide_unemployment',
-  'suicide_unemployment_population',
-  // How many put off large purchases when they worry. The run counts it in money, by precautionary_saving_rise.
-  'large_purchases_per_worry',
-  // What worry foretells, and what people save by the unemployment they expect. The run counts saving by how much unemployment rose.
-  'expected_unemployment_per_worry',
-  'precautionary_saving',
-  // Our old rule for jobs that follow sales, replaced by jobs_per_output_*. It leaves data/effects/model.csv.
-  'jobs_per_sales',
-  // How much investment fell with GDP: our judgement, then measured in Europe as a cut for good and a waiting part. The run builds
-  // up capital instead, and these are what its investment is held against.
-  'investment_response',
-  'investment_response_long',
-  'investment_response_wait',
-  // How builders lost businesses and the state in real slumps. Businesses build by the model's investment, and the state keeps its
-  // budget, so its cuts wait for a rule that cuts it.
-  'construction_cut_business',
-  'construction_cut_state',
-  'construction_cut_state_late',
-  // Not read by any implementation yet: loans to companies, except those on offices, are left out (docs/model/homes.md).
-  'company_default_output',
-  // Not read by any implementation yet (docs/MONEY.md, 2.2).
-  'cost_pass_through',
-  'shortage_inflation',
-  // How many who lost formal jobs work informally some years later, in Brazil. The run lets people choose what leaves them more
-  // (src/engine/model/choice.ts), and this is what it is held against.
-  'informal_absorption_share',
-  // How much newcomers to informal work add, for a slump in Brazil. The run has its customers pay for it: what those who were there
-  // before lose and what companies add less come to all that newcomers earn, so this would count it a second time.
-  'informal_entry_added_output',
-  // The rule of the team for who retires after a layoff, replaced by early_exit_retire_share. It leaves data/effects/model.csv.
-  'early_retirement',
-  // Shares by age at the layoff. The model reads them through early_exit_*, weighted by the age of each country's workers.
-  ...['y15_44', 'y45_54', 'y55_59', 'y60_64', 'y65'].flatMap(band => [
-    `early_retirement_${band}`,
-    `disabled_after_job_loss_${band}`,
-  ]),
-  // The six answers in src/contract/policies.ts. Each leaves this list with the rule that reads it.
-  'public_jobs_after',
-  'public_jobs_cost_per_place',
-  'cash_transfer_employment',
-  'hiring_credit_anyway',
-  'hiring_credit_after',
+  ...WORK_EVIDENCE,
+  ...COMPANIES_EVIDENCE,
+  ...HOUSEHOLDS_EVIDENCE,
+  ...HOMES_EVIDENCE,
+  ...STATE_EVIDENCE,
+  ...SOCIETY_EVIDENCE,
+  ...MONEY_EVIDENCE,
 ];
 
 export interface Effects {

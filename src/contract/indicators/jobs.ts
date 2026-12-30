@@ -1,0 +1,77 @@
+/** Each occupation and each group of workers. */
+import type { Indicator } from './indicator';
+
+export const JOBS = [
+  {
+    id: 'employment_by_occupation',
+    unit: 'share',
+    by: 'occupation',
+    topic: 'labour',
+    need: 'engine',
+    what: 'Share of all workers in this occupation',
+  },
+  {
+    id: 'employment_by_isco',
+    unit: 'people',
+    by: 'isco08',
+    topic: 'labour',
+    need: 'app',
+    what: 'Workers by occupation code of the international classification ISCO-08',
+  },
+  {
+    id: 'employment_by_isic_section',
+    unit: 'people',
+    by: 'isic4',
+    topic: 'labour',
+    need: 'app',
+    what: 'Workers by industry code of the international classification ISIC rev. 4',
+  },
+  {
+    id: 'pay_share_by_group',
+    unit: 'share',
+    by: 'group',
+    topic: 'labour',
+    need: 'app',
+    what: 'Share of all pay earned by this group',
+  },
+  {
+    id: 'gdp_share_by_group',
+    unit: 'share',
+    by: 'group',
+    topic: 'labour',
+    need: 'app',
+    what: 'Share of GDP that comes from this group',
+  },
+  {
+    id: 'consumption_share_by_group',
+    unit: 'share',
+    by: 'group',
+    topic: 'labour',
+    need: 'app',
+    what: 'Share of household spending made by this group',
+  },
+  {
+    id: 'investment_share_by_group',
+    unit: 'share',
+    by: 'group',
+    topic: 'labour',
+    need: 'app',
+    what: 'Share of investment that belongs to this group',
+  },
+  {
+    id: 'pay_by_occupation',
+    unit: 'ratio',
+    by: 'occupation',
+    topic: 'labour',
+    need: 'app',
+    what: 'Average pay in this occupation divided by average pay of all workers',
+  },
+  {
+    id: 'income_source_by_group',
+    unit: 'share',
+    by: 'group|income',
+    topic: 'economy',
+    need: 'app',
+    what: 'Where income comes from, by kind of work',
+  },
+] as const satisfies readonly Indicator[];

@@ -35,6 +35,8 @@ export interface OutputSetup {
   /** The same by month for what each sector makes. */
   readonly sectorJobSales: readonly Float64Array[];
   readonly outputKept: number;
+  /** By kind of business and month: the share of its jobs at the start that went, where a real crisis tells it (Probe.lostFrom). */
+  readonly lostFrom?: readonly ArrayLike<number>[] | undefined;
   /** By group and year: of the pay of the work machines took over, what the machines cost a year, AI and robots. */
   readonly machineCost: readonly Float64Array[];
   /** Of what companies pay for the machines, the part bought abroad. */
@@ -104,7 +106,22 @@ export function beginOutput(setup: OutputSetup): Output {
     Array.from(setup.start.byBuyer[EVERYONE]!, (part, s) => part * setup.sectors.valueAdded[s]!),
   );
 
+  const { lostFrom, sectors } = setup;
+  /** Share of each group's jobs at the start that went, by what its kinds of business lost. */
+  const wentFrom = new Float64Array(GROUPS);
+  /** How much more of a group's lost jobs this kind of business lost than its share of them. 1 where nobody says where they went. */
+  const fromHere = (s: number, g: number, month: number): number =>
+    lostFrom && wentFrom[g]! > 0 ? lostFrom[s]![month]! / wentFrom[g]! : 1;
+
   function step(month: number, wanted: Wanted, now: PeopleNow, book: Book, byMoney = 0): void {
+    lostFrom?.forEach((gone, s) => {
+      for (let g = 0; g < GROUPS; g++) {
+        wentFrom[g] = s === 0 ? 0 : wentFrom[g]!;
+        if (setup.jobs0[g]! > 0) {
+          wentFrom[g]! += (sectors.jobs[s * GROUPS + g]! * gone[month]!) / setup.jobs0[g]!;
+        }
+      }
+    });
     const toInformal = madeHere > 0 ? wanted.informalNet / (setup.gdp0 * madeHere) : 0;
     const { byJobless, byPay, byHomes, byPolicy, byRate, wantedSpending } = wanted;
     const { bySales, byBanks, byTax, lostAbroad, byRateInvesting, byHomesNew, byHomesRepair } =
@@ -208,11 +225,11 @@ export function beginOutput(setup: OutputSetup): Output {
         const value = setup.sectors.jobs[s * GROUPS + g]! * setup.sectors.pay[s * GROUPS + g]!;
         work += value;
         if (setup.jobs0[g]! > 0) {
-          missing += (value * setup.shock[g]!) / setup.jobs0[g]!;
+          const gone = setup.shock[g]! * fromHere(s, g, month);
+          missing += (value * gone) / setup.jobs0[g]!;
           // The machines cost what the work they took over paid, by the part of it they do, never more than all of it.
           machines +=
-            (Math.min(1, outputKept) * value * setup.shock[g]! * machineCostNow[g]!) /
-            setup.jobs0[g]!;
+            (Math.min(1, outputKept) * value * gone * machineCostNow[g]!) / setup.jobs0[g]!;
           extra += (value * setup.filledPay[g]!) / setup.jobs0[g]!;
           // Below zero, more people came back than had left: companies grow because they sell more. Hiring because pay fell
           // adds nothing, those people stand in for machines.

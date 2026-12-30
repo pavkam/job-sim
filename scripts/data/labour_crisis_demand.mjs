@@ -109,17 +109,23 @@ for (const [iso3, geo, from, to] of CRISES) {
 
   // The kinds of business of the last year before.
   const added = read(geo + '_kinds', 'nama_10_a64?unit=CP_MNAC&na_item=B1G' + first);
-  const people = read(geo + '_people', 'nama_10_a64_e?unit=THS_PER&na_item=EMP_DC' + first);
-  for (const [id, table, all, unit, locator] of [['sector_value_added', added, gdp0, 'share_of_gdp', 'nama_10_a64, B1G over GDP'], ['employment_by_sector', people, must(people({ nace_r2: 'TOTAL' }), 'everyone at work'), 'share', 'nama_10_a64_e, EMP_DC over all kinds']]) {
+  const people = read(geo + '_people_years', 'nama_10_a64_e?unit=THS_PER&na_item=EMP_DC' + time);
+  const peopleIn = (year) => (codes) => people({ ...codes, time: String(year) });
+  // Who worked where in each year of the crisis tells which kinds lost the jobs. What each added is needed for the first year only.
+  const inYears = Array.from({ length: to - from + 1 }, (_, k) => {
+    const year = from + k;
+    return ['employment_by_sector', peopleIn(year), must(peopleIn(year)({ nace_r2: 'TOTAL' }), iso3 + ' everyone at work ' + year), 'share', 'nama_10_a64_e, EMP_DC over all kinds', year];
+  });
+  for (const [id, table, all, unit, locator, year] of [['sector_value_added', added, gdp0, 'share_of_gdp', 'nama_10_a64, B1G over GDP', from], ...inYears]) {
     for (const [names, codes] of Object.entries(KINDS)) {
       const kinds = names.split('|');
       // Households that employ people are missing in some countries: next to nothing.
-      const value = codes.reduce((sum, code) => sum + (code === 'T' ? (table({ nace_r2: code }) ?? 0) : must(table({ nace_r2: code }), iso3 + ' ' + id + ' ' + code)), 0) / all;
+      const value = codes.reduce((sum, code) => sum + (code === 'T' ? (table({ nace_r2: code }) ?? 0) : must(table({ nace_r2: code }), iso3 + ' ' + id + ' ' + code + ' ' + year)), 0) / all;
       const parts = kinds.map((k) => now.get([iso3, id, k].join()) ?? 0);
       const sum = parts.reduce((a, b) => a + b, 0);
       kinds.forEach((kind, k) => {
         const split = kinds.length > 1;
-        put(iso3, id, kind, split ? (value * parts[k]) / must(sum || NaN, iso3 + ' ' + names) : value, unit, from, 'eurostat_crisis_accounts', locator + ', ' + geo + ', NACE ' + codes.join(' + ') + ', ' + from, split ? 'estimated' : 'measured', split ? 'm_crisis_kinds' : '', split ? 'Published only together with another kind, split as today' : '', [0, 0.4], 'At most 40%');
+        put(iso3, id, kind, split ? (value * parts[k]) / must(sum || NaN, iso3 + ' ' + names) : value, unit, year, 'eurostat_crisis_accounts', locator + ', ' + geo + ', NACE ' + codes.join(' + ') + ', ' + year, split ? 'estimated' : 'measured', split ? 'm_crisis_kinds' : '', split ? 'Published only together with another kind, split as today' : '', [0, 0.4], 'At most 40%');
       });
     }
   }

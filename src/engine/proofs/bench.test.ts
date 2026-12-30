@@ -10,7 +10,7 @@ import { describe, expect, it } from 'vitest';
 import { emptyScenario } from '../../contract';
 import type { CrisisComparison, MetricId } from '../../contract';
 import { realBySeconds } from '../../how/compared';
-import { compareCrisis, CRISES, followJobs } from '../compare';
+import { compareCrisis, CRISES, followJobs, lostByKind } from '../compare';
 import { beginRun, simulate, type Probe } from '../model/run';
 import type { PackedEffect, PackedKind } from '../files';
 import { comparePrices, PRICE_SLUMPS } from '../priceCrises';
@@ -97,9 +97,18 @@ async function bothForms(): Promise<Row[]> {
   for (const { crisis, history, country, run } of await crisisRuns(kinds)) {
     const { iso3, from, to } = crisis;
     const lost = followJobs(country, crisis, history, effects, 0);
+    const byKind = lostByKind(country, crisis, history, effects, kinds);
     for (const [form, { metrics, months }] of [
       ['missing demand', run],
       ['lost jobs', lost],
+      ...(byKind
+        ? [
+            [
+              'lost jobs by kind of business',
+              followJobs(country, crisis, history, effects, 0, byKind),
+            ] as const,
+          ]
+        : []),
     ] as const) {
       const last = (id: MetricId): number => {
         const { values, baseline } = metrics[id];
@@ -121,7 +130,7 @@ async function bothForms(): Promise<Row[]> {
           figure: `${figure} (change, average of the year)`,
           engine,
           real,
-          ...(form === 'lost jobs' && figure === 'jobs' ? { fitted: true } : {}),
+          ...(form !== 'missing demand' && figure === 'jobs' ? { fitted: true } : {}),
         });
       }
     }

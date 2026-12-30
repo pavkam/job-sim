@@ -375,7 +375,7 @@ export const LIMITS: readonly { readonly simple: string; readonly lost: string }
   {
     simple:
       'The nearer goods are to sold out, the less a central bank here cuts for people out of work. Once goods are short, it looks only at that.',
-    lost: 'A steady course. Brazil, Colombia and some others go up and down in waves of about 1% that aren’t real.',
+    lost: 'A steady course. Brazil, Colombia and some others go up and down in small waves that aren’t real.',
   },
   {
     simple:

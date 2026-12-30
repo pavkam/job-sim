@@ -22,7 +22,7 @@ The chain is found like this: start with the series asked for; for each cause at
 ## In the code
 
 - Facts: [`explainFacts`](../../src/engine/explain.ts). Simulated numbers: [`explainRun`](../../src/engine/explain.ts), with the chain of effects in [`effectsBehind`](../../src/engine/explain.ts).
-- The causes of each series, in plain words: [`CAUSES`](../../src/engine/model/causes.ts), and what decides each place: [`PLACE_EFFECTS`](../../src/engine/model/causes.ts).
-- The facts behind each series: [`FACTS`](../../src/engine/explain.ts).
+- The causes of each series, in plain words: [`CAUSES`](../../src/engine/model/causes.ts), put together from one file for each part in [`series`](../../src/engine/model/series), and what decides each place: [`PLACE_EFFECTS`](../../src/engine/model/series/places.ts).
+- The facts behind each series: [`FACTS`](../../src/engine/explain.ts), from the same files.
 - Effects from other places: [`markBorrowed`](../../src/engine/model/effects.ts).
 - What the app gets: [`Question`](../../src/contract/simulator.ts) and [`Explanation`](../../src/contract/simulator.ts).

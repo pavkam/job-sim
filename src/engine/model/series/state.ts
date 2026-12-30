@@ -1,0 +1,443 @@
+/** What the state takes in, spends and owes: what moves each series, which facts it starts from, and which studies it is only held against. */
+import type { Causes, Facts } from './cause';
+import { SUPPORT, LEFT_FOR_GOOD, TAX_LAW, WHO_RENTS, STATE_DEBT } from './facts';
+import { PLACE_EFFECTS } from './places';
+
+export const STATE_CAUSES = {
+  taxOnPay: [
+    {
+      id: 'pay',
+      up: 'People earn more',
+      down: 'People earn less',
+      moves: 'same',
+      from: 'labourIncome',
+      effects: ['tax_elasticity'],
+    },
+  ],
+  taxOnSpending: [
+    {
+      id: 'spending',
+      up: 'Households spend more',
+      down: 'Households spend less',
+      moves: 'same',
+      from: 'consumption',
+    },
+    {
+      id: 'investment',
+      up: 'Companies import more to invest',
+      down: 'Companies import less to invest',
+      moves: 'same',
+      from: 'investment',
+    },
+    {
+      id: 'abroad',
+      up: 'More parts are imported for exports',
+      down: 'Fewer parts are imported for exports',
+    },
+    {
+      id: 'instead',
+      up: 'Goods from here got dearer, so more is bought abroad',
+      down: 'Goods from here got cheaper, so less is bought abroad',
+      effects: ['trade_price_years', 'trade_price_first_year'],
+    },
+  ],
+  taxOnProfits: [
+    {
+      id: 'profits',
+      up: 'Companies make more profit',
+      down: 'Companies make less profit',
+      moves: 'same',
+      from: 'profits',
+    },
+    {
+      id: 'policy',
+      up: 'The rise in profits is taxed',
+      down: 'The rise in profits is taxed',
+      only: true,
+      effects: ['policy_profit_share', 'profit_tax_collected', 'policy_budget'],
+    },
+  ],
+  otherStateIncome: [
+    {
+      id: 'homes',
+      up: 'Homes are worth more',
+      down: 'Homes are worth less',
+      moves: 'same',
+      from: 'housePrices',
+    },
+    {
+      id: 'interest',
+      up: 'Tax on the interest that people here get',
+      down: 'Less tax on the interest that people here get',
+      moves: 'same',
+      from: 'interestHere',
+    },
+    {
+      id: 'centralBank',
+      up: 'The central bank earns more and hands it to the state',
+      down: 'The central bank earns less for the state',
+    },
+    {
+      id: 'rents',
+      up: 'More tax comes from landlords, because rents rise',
+      down: 'Less tax comes from landlords, because rents fall',
+      effects: ['rent_new_contract_income'],
+    },
+  ],
+  taxRevenue: [
+    {
+      id: 'pay',
+      up: 'More tax comes from pay',
+      down: 'Less tax comes from pay',
+      moves: 'same',
+      from: 'taxOnPay',
+    },
+    {
+      id: 'spending',
+      up: 'More tax comes from spending',
+      down: 'Less tax comes from spending',
+      moves: 'same',
+      from: 'taxOnSpending',
+    },
+    {
+      id: 'profits',
+      up: 'More tax comes from companies',
+      down: 'Less tax comes from companies',
+      moves: 'same',
+      from: 'taxOnProfits',
+    },
+    {
+      id: 'property',
+      up: 'More tax comes from property',
+      down: 'Less tax comes from property',
+      moves: 'same',
+      from: 'housePrices',
+    },
+    {
+      id: 'interest',
+      up: 'More tax comes from interest on the state’s debt',
+      down: 'Less tax comes from interest on the state’s debt',
+      moves: 'same',
+      from: 'interestHere',
+    },
+    {
+      id: 'rents',
+      up: 'More tax comes from landlords, because rents rise',
+      down: 'Less tax comes from landlords, because rents fall',
+      effects: ['rent_new_contract_income'],
+    },
+  ],
+  welfareCost: [
+    {
+      id: 'benefits',
+      up: 'People who lost their jobs get benefits',
+      down: 'People who lost their jobs get benefits',
+      only: true,
+      moves: 'same',
+      from: 'unemploymentRate',
+    },
+    {
+      id: 'support',
+      up: 'People get basic income support once benefits end',
+      down: 'People get basic income support once benefits end',
+      only: true,
+      moves: 'same',
+      from: 'unemploymentRate',
+      effects: ['support_counts_from'],
+    },
+    {
+      id: 'pensions',
+      up: 'Some who lost their job retire early and get a pension',
+      down: 'Some who lost their job retire early and get a pension',
+      only: true,
+      moves: 'same',
+      from: 'unemploymentRate',
+    },
+    {
+      id: 'disability',
+      up: 'Some who lost their job become too ill to work and get a disability benefit',
+      down: 'Some who lost their job become too ill to work and get a disability benefit',
+      only: true,
+      moves: 'same',
+      from: 'unemploymentRate',
+      effects: ['disability_pay_share'],
+    },
+    {
+      id: 'before',
+      up: 'People who were out of work before find new jobs',
+      down: 'People who were out of work before find new jobs',
+      only: true,
+      from: 'jobsCreated',
+    },
+  ],
+  healthCost: [
+    {
+      id: 'ill',
+      up: 'More people are too ill to work',
+      down: 'Fewer people are too ill to work',
+      from: 'employed',
+      effects: [...PLACE_EFFECTS.ill, 'illness_cost'],
+    },
+  ],
+  policingCost: [
+    {
+      id: 'crime',
+      up: 'More crime',
+      down: 'Less crime',
+      from: 'employed',
+      effects: [
+        'crime_property_unemployment',
+        'crime_violent_unemployment',
+        'violence_in_policing',
+      ],
+    },
+  ],
+  interestCost: [
+    {
+      id: 'debt',
+      up: 'Interest on what the state has borrowed since the start',
+      down: 'Less interest: the state owes less than at the start',
+      moves: 'same',
+      from: 'debtOwed',
+    },
+    {
+      id: 'bank',
+      up: 'Lenders expect the central bank to keep its rate higher, so new loans cost more',
+      down: 'Lenders expect the central bank to keep its rate lower, so new loans cost less',
+      effects: ['rate_on_gdp', 'rate_rule_inflation', 'rate_floor'],
+    },
+  ],
+  // The central bank lends no more when the state borrows more. So these can get more while all the interest together falls.
+  interestHere: [
+    {
+      id: 'banks',
+      up: 'Banks here get more on what the state owes them',
+      down: 'Banks here get less on what the state owes them',
+      from: 'interestCost',
+    },
+    {
+      id: 'funds',
+      up: 'Pension funds and insurers here get more',
+      down: 'Pension funds and insurers here get less',
+      from: 'interestCost',
+    },
+    {
+      id: 'others',
+      up: 'Households and companies here get more',
+      down: 'Households and companies here get less',
+      from: 'interestCost',
+    },
+    {
+      id: 'reserves',
+      up: 'The central bank pays banks more on the money they hold with it',
+      down: 'The central bank pays banks less on the money they hold with it',
+    },
+  ],
+  interestAbroad: [
+    {
+      id: 'lenders',
+      up: 'Lenders abroad get more on what the state owes them',
+      down: 'Lenders abroad get less on what the state owes them',
+      from: 'interestCost',
+    },
+  ],
+  // Only in past crises that are drawn by the demand that went missing. No scenario reaches it.
+  otherStateSpending: [{ id: 'bought', up: 'The state buys more', down: 'The state buys less' }],
+  policyCost: [
+    {
+      id: 'policy',
+      up: 'What the state does about the job losses',
+      down: 'What the state does about the job losses',
+      only: true,
+    },
+  ],
+  budgetBalance: [
+    {
+      id: 'spending',
+      up: 'The state buys less',
+      down: 'The state buys more',
+    },
+    {
+      id: 'tax',
+      up: 'The state takes in more tax',
+      down: 'The state takes in less tax',
+      moves: 'same',
+      from: 'taxRevenue',
+    },
+    {
+      id: 'centralBank',
+      up: 'The central bank earns more and hands it to the state',
+      down: 'The central bank earns less for the state',
+    },
+    {
+      id: 'welfare',
+      up: 'Benefits cost less',
+      down: 'Benefits cost more',
+      moves: 'opposite',
+      from: 'welfareCost',
+    },
+    {
+      id: 'health',
+      up: 'Health costs less',
+      down: 'Health costs more',
+      moves: 'opposite',
+      from: 'healthCost',
+    },
+    {
+      id: 'policing',
+      up: 'Police and prisons cost less',
+      down: 'Police and prisons cost more',
+      moves: 'opposite',
+      from: 'policingCost',
+    },
+    {
+      id: 'interest',
+      up: 'Interest costs less',
+      down: 'Interest costs more',
+      moves: 'opposite',
+      from: 'interestCost',
+    },
+    {
+      id: 'policy',
+      up: 'What the state does about the job losses',
+      down: 'What the state does about the job losses',
+      only: true,
+      moves: 'opposite',
+      from: 'policyCost',
+    },
+  ],
+  debtOwed: [
+    {
+      id: 'balance',
+      up: 'The state borrows more',
+      down: 'The state borrows less',
+      moves: 'opposite',
+      from: 'budgetBalance',
+    },
+    {
+      id: 'prices',
+      up: 'Prices stay lower than without the shock, but the debt is owed in money, so it weighs more',
+      down: 'Prices rise more than without the shock, but the debt is owed in money, so it weighs less',
+      effects: ['cost_price_pass_through'],
+    },
+    {
+      id: 'moneys',
+      up: 'The country’s money is worth less, so what the state owes in other money weighs more',
+      down: 'The country’s money is worth more, so what the state owes in other money weighs less',
+      effects: ['trade_price_years'],
+    },
+    {
+      id: 'inflation',
+      up: 'Prices rise every year, so what the state has paid back since the start weighed more',
+      down: 'Prices rise every year, so what the state has borrowed since the start weighs less',
+      effects: [],
+    },
+    {
+      id: 'rescue',
+      up: 'The state rescues banks',
+      down: 'The state rescues banks',
+      only: true,
+      moves: 'same',
+      from: 'bankRescue',
+    },
+  ],
+  publicDebt: [
+    {
+      id: 'balance',
+      up: 'The state borrows more',
+      down: 'The state borrows less',
+      moves: 'opposite',
+      from: 'budgetBalance',
+    },
+    {
+      id: 'prices',
+      up: 'Prices stay lower than without the shock, but the debt is owed in money, so it weighs more',
+      down: 'Prices rise more than without the shock, but the debt is owed in money, so it weighs less',
+      effects: ['cost_price_pass_through'],
+    },
+    {
+      id: 'moneys',
+      up: 'The country’s money is worth less, so what the state owes in other money weighs more',
+      down: 'The country’s money is worth more, so what the state owes in other money weighs less',
+      effects: ['trade_price_years'],
+    },
+    {
+      id: 'inflation',
+      up: 'Prices rise every year, so what the state has paid back since the start weighed more',
+      down: 'Prices rise every year, so what the state has borrowed since the start weighs less',
+      effects: [],
+    },
+    {
+      id: 'rescue',
+      up: 'The state rescues banks',
+      down: 'The state rescues banks',
+      only: true,
+      moves: 'same',
+      from: 'bankRescue',
+    },
+    {
+      id: 'gdp',
+      up: 'GDP is smaller, so the same debt weighs more',
+      down: 'GDP is larger, so the same debt weighs less',
+      moves: 'opposite',
+      from: 'gdp',
+    },
+  ],
+} as const satisfies Causes;
+
+export const STATE_FACTS = {
+  taxRevenue: ['gdp', 'tax_revenue', 'tax_by_type', ...TAX_LAW],
+  taxOnPay: [
+    'gdp',
+    'tax_revenue',
+    'tax_by_type',
+    ...TAX_LAW,
+    'pay_by_occupation',
+    'employment_by_occupation',
+    'pay_spread_within',
+  ],
+  taxOnSpending: ['gdp', 'tax_revenue', 'tax_by_type'],
+  taxOnProfits: ['gdp', 'tax_revenue', 'tax_by_type'],
+  otherStateIncome: [
+    'gdp',
+    'government_spending',
+    'government_balance',
+    'tax_by_type',
+    'household_consumption',
+    ...WHO_RENTS,
+  ],
+  welfareCost: [
+    'gdp',
+    'welfare_spending',
+    'benefit_coverage',
+    'benefit_right_after_job_loss',
+    'benefit_replacement',
+    'benefit_months',
+    ...SUPPORT,
+    ...LEFT_FOR_GOOD,
+    'labour_share',
+    'tax_revenue',
+    'tax_by_type',
+  ],
+  healthCost: ['gdp', 'health_spending', 'population'],
+  policingCost: ['gdp', 'police_spending', 'prison_spending'],
+  interestCost: STATE_DEBT,
+  interestHere: [...STATE_DEBT, 'policy_rate', 'tax_revenue', 'tax_by_type'],
+  interestAbroad: STATE_DEBT,
+  otherStateSpending: ['gdp', 'government_spending'],
+  policyCost: ['gdp'],
+  budgetBalance: ['gdp', 'government_balance'],
+  debtOwed: ['gdp', 'public_debt', 'state_debt_in_currency'],
+  publicDebt: ['gdp', 'public_debt', 'state_debt_in_currency'],
+} as const satisfies Facts;
+
+/** What studies found on questions that the model answers in another way. The reader sees them, no run changes with them. */
+export const STATE_EVIDENCE: readonly string[] = [
+  'fiscal_multiplier',
+  // The six answers in src/contract/policies.ts. Each leaves this list with the rule that reads it.
+  'public_jobs_after',
+  'public_jobs_cost_per_place',
+  'cash_transfer_employment',
+  'hiring_credit_anyway',
+  'hiring_credit_after',
+];

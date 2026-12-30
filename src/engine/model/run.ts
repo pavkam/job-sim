@@ -147,6 +147,13 @@ export interface Probe {
    */
   readonly missing?: Missing;
   /**
+   * For real crises, where the accounts tell it: by kind of business and month, the share of its jobs at the start that went so far,
+   * never below 0: jobs that a kind won aren't taken off, they are new jobs of the scenario. The
+   * jobs that the scenario takes from a group then come from these kinds. Without it each kind loses the same share of a group. The
+   * number of people by kind that a run gives back doesn't follow it.
+   */
+  readonly lostFrom?: readonly ArrayLike<number>[];
+  /**
    * Whether what happens here happens in this country alone, as in a crisis of the past. A drawn story happens everywhere: machines are
    * for sale to all. By default a cut of what the state buys is alone and a story is not.
    */
@@ -662,6 +669,7 @@ export function beginRun(
     jobSales,
     sectorJobSales,
     outputKept: scenario.outputKept,
+    lostFrom: probe?.lostFrom,
     machineCost: machineCostOf(
       scenario,
       effects.of('automation_cost_share_robots'),
