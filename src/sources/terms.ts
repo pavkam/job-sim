@@ -157,7 +157,7 @@ export const TERMS: readonly Terms[] = [
     url: 'https://eng.dgbas.gov.tw/cp.aspx?n=2287',
     asks: `${ANY_USE} The licence lets anyone copy, adapt and build on the data, forever and free of charge.`,
     credit:
-      'Directorate-General of Budget, Accounting and Statistics, and Ministry of Finance, Taiwan',
+      'Directorate-General of Budget, Accounting and Statistics, Ministry of Finance, and Central Bank of the Republic of China, Taiwan',
   },
   {
     id: 'fed',

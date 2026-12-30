@@ -45,8 +45,13 @@ export interface Series {
 }
 
 export interface GroupSeries {
-  /** Average yearly pay in the group, US dollars. Entry 0 is the baseline. */
+  /** Average yearly pay in the group, US dollars in prices of the start: what it buys. Entry 0 is the baseline. */
   readonly pay: Float64Array;
+  /**
+   * The same as the labour market sets it, without what cheaper goods add: `pay` is this times 1 / (prices from cheaper goods
+   * alone, last month), see RunMoney.costLevel. The same as `pay` where nothing got cheaper.
+   */
+  readonly marketPay: Float64Array;
 }
 
 export interface OccupationSeries {
@@ -132,6 +137,11 @@ export interface RunMoney {
   readonly policyRate: Series;
   /** Prices against the start, which is 1. Without the shock they would stay at 1. */
   readonly priceLevel: Series;
+  /**
+   * Prices from cheaper goods alone: 1 less what companies pass on of the pay they save on what they still make, as a share of
+   * GDP at the start. Pay and labour income buy 1 / (last month's) - 1 more by it; profits are less by as much.
+   */
+  readonly costLevel: Float64Array;
 }
 
 export interface Run {

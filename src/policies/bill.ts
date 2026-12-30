@@ -1,6 +1,6 @@
 /**
  * The bill of an answer: one sum over the whole run, never an amount of one month (DESIGN.md, "What could be done?").
- * Only over the whole run do the parts add up: paid, minus what comes back, plus interest, is the debt added at the end.
+ * Only over the whole run do the parts add up: paid, minus what comes back, plus interest, what banks cost more and what prices do to the debt, is the debt added at the end.
  * No screen, no React.
  */
 import type { DifferenceRanges, MetricId, Run } from '../contract';
@@ -12,6 +12,10 @@ export interface Bill {
   readonly back: number;
   /** More interest than without the answer. */
   readonly interest: number;
+  /** What rescuing banks costs more than without the answer. Below zero where the answer keeps loans from failing. */
+  readonly banks: number;
+  /** How much more the debt weighs at the end because prices fell, than without the answer. Debts are fixed in money. */
+  readonly prices: number;
   /** Debt at the end above that of the run without the answer, dollars. */
   readonly debt: number;
   /** The year the run ends in. */
@@ -28,16 +32,31 @@ export function overRun(run: Run, id: MetricId): number {
   return sum;
 }
 
-/** State debt at the end, in dollars: the share is of a year's GDP before the shock. */
-export const debtAtEnd = (run: Run) =>
-  (run.metrics.publicDebt.values[run.metrics.publicDebt.values.length - 1] ?? 0) *
-  run.metrics.gdp.baseline;
+/** At the end, in dollars: the share is of a year's GDP before the shock. */
+const atEnd = (run: Run, id: 'publicDebt' | 'bankRescue') =>
+  (run.metrics[id].values.at(-1) ?? 0) * run.metrics.gdp.baseline;
+export const debtAtEnd = (run: Run) => atEnd(run, 'publicDebt');
+
+/** The part of the debt at the end that comes from prices, in dollars. */
+const byPrices = ({ metrics }: Run) =>
+  (metrics.publicDebt.causes.find(({ id }) => id === 'prices')?.values.at(-1) ?? 0) *
+  metrics.gdp.baseline;
 
 export function billOf(run: Run, without: Run): Bill {
   const paid = overRun(run, 'policyCost');
   const interest = overRun(run, 'interestCost') - overRun(without, 'interestCost');
   const debt = debtAtEnd(run) - debtAtEnd(without);
-  return { paid, back: paid + interest - debt, interest, debt, until: run.scenario.to };
+  const banks = atEnd(run, 'bankRescue') - atEnd(without, 'bankRescue');
+  const prices = byPrices(run) - byPrices(without);
+  return {
+    paid,
+    back: paid + interest + banks + prices - debt,
+    interest,
+    banks,
+    prices,
+    debt,
+    until: run.scenario.to,
+  };
 }
 
 /** The range of the debt added at the end, in dollars, from the range of the difference between the two runs. */
@@ -60,7 +79,11 @@ export interface BillParts {
   /** Less for welfare, health, police and the rest of the state's spending. */
   readonly saved: number;
   readonly interest: number;
-  /** Paid, minus tax, minus saved, plus interest: the sum of the rounded parts, so that it adds up where it stands. */
+  /** More for bank rescues, or less below zero. */
+  readonly banks: number;
+  /** What prices do to the weight of the debt, more or less. */
+  readonly prices: number;
+  /** Paid, minus tax, minus saved, plus interest, banks and prices: the sum of the rounded parts, so that it adds up where it stands. */
   readonly debt: number;
 }
 
@@ -75,17 +98,16 @@ const roundTo3 = (value: number) => {
 
 export function billParts(run: Run, without: Run): BillParts {
   const bill = billOf(run, without);
-  const tax =
-    overRun(run, 'taxRevenue') -
-    overRun(without, 'taxRevenue') +
-    overRun(run, 'otherStateIncome') -
-    overRun(without, 'otherStateIncome');
+  // Other income of the state, as from homes, is already part of it.
+  const tax = overRun(run, 'taxRevenue') - overRun(without, 'taxRevenue');
   const saved = bill.back - tax;
   const largest = Math.max(
     Math.abs(bill.paid),
     Math.abs(tax),
     Math.abs(saved),
     Math.abs(bill.interest),
+    Math.abs(bill.banks),
+    Math.abs(bill.prices),
     1,
   );
   const unit = 10 ** (Math.floor(Math.log10(largest)) - 2);
@@ -94,7 +116,10 @@ export function billParts(run: Run, without: Run): BillParts {
   const paid = round(bill.paid);
   const taxBack = round(tax);
   const interest = round(bill.interest);
+  const banks = round(bill.banks);
+  const prices = round(bill.prices);
   // To three places of its own, as the table writes it.
   const debt = roundTo3(bill.debt);
-  return { paid, tax: taxBack, saved: paid - taxBack + interest - debt, interest, debt };
+  const savedRest = paid - taxBack + interest + banks + prices - debt;
+  return { paid, tax: taxBack, saved: savedRest, interest, banks, prices, debt };
 }

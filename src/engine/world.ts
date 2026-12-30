@@ -98,6 +98,7 @@ export function beginWorld(
   const people = NODE_IDS.map(empty);
   const flows = new Map<string, Flow>();
   const pay = GROUP_IDS.map(empty);
+  const marketPay = GROUP_IDS.map(empty);
   const fifths = Array.from({ length: 5 }, empty);
   const unrestRange = { low: empty(), high: empty() };
   const longOut = empty();
@@ -180,6 +181,8 @@ export function beginWorld(
         const own = run.groups[id].pay;
         const working = run.people[g]!;
         pay[g]!.forEach((value, m) => (pay[g]![m] = value + own[m]! * working[m]!));
+        const market = run.groups[id].marketPay;
+        marketPay[g]!.forEach((value, m) => (marketPay[g]![m] = value + market[m]! * working[m]!));
       });
       if (c === 0) {
         occupations = run.occupations.map(({ id }) => ({ id, people: empty() }));
@@ -206,12 +209,14 @@ export function beginWorld(
     if (metrics === undefined) {
       throw new Error('A world needs countries');
     }
-    pay.forEach((values, g) => {
-      values.forEach((value, m) => {
-        const working = people[g]![m]!;
-        values[m] = working === 0 ? 0 : value / working;
-      });
-    });
+    [pay, marketPay].forEach(each =>
+      each.forEach((values, g) => {
+        values.forEach((value, m) => {
+          const working = people[g]![m]!;
+          values[m] = working === 0 ? 0 : value / working;
+        });
+      }),
+    );
     metrics.unemploymentRate = ofAllPeople(metrics.unemploymentRate, people);
     for (const { id } of METRICS) {
       metrics[id] = withAllOwners(metrics[id]);
@@ -234,7 +239,10 @@ export function beginWorld(
         flows: [...flows.values()],
         metrics,
         groups: Object.fromEntries(
-          GROUP_IDS.map((id, g) => [id, { pay: pay[g]! } satisfies GroupSeries]),
+          GROUP_IDS.map((id, g) => [
+            id,
+            { pay: pay[g]!, marketPay: marketPay[g]! } satisfies GroupSeries,
+          ]),
         ) as Record<GroupId, GroupSeries>,
         fifths,
         // Each country has its own times of unrest. The world has none of its own.

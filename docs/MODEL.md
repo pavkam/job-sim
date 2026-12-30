@@ -58,7 +58,7 @@ How the model is run through seven real crises (Greece 2008 to 2013, Spain 2007 
 | --- | --- |
 | Flat baseline | real growth, which would soften or hide the losses |
 | One firm for each kind of business | who goes bankrupt, regional and small-firm effects |
-| The state doesn't react by itself (no cuts, no rescue), only through one of the six answers | the choice that decides many real crises |
+| Except for rescuing banks the state doesn't react by itself (no cuts, no stimulus), only through one of the six answers | the choice that decides many real crises |
 | What companies save in pay doesn't make their goods cheaper. Where a country's money is known, prices follow unemployment and what people expect, else only pay and homes get cheaper | cheaper goods, which would help those with income |
 | Exchange rates stand still, and the central bank's rate doesn't change what home loans cost. The bank itself is built: it moves its rate, and that moves what people and companies buy, in each country whose money is known, 128 of 180 on 2026-12-29. In the others prices and the rate stay as they were ([Money](model/money.md)) | the cushion of a cheaper currency or, for poor countries, one more shock |
 | New state debt costs today's interest less the inflation expected over the next six years (`inflation_expected`), as (1 + interest) / (1 + inflation) - 1. Where nobody projects inflation, the full interest. The interest on the debt of the start is measured and stays as it is | where inflation is high, the real rate is below zero, so new debt there costs nothing or shrinks. The run's own prices don't change it |

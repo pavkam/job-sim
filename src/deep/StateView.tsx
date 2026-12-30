@@ -2,6 +2,7 @@ import { useMemo } from 'react';
 import { formatMoney, formatPercent } from '../app/format';
 import type { Run } from '../contract';
 import type { StageClock } from '../stage/clock';
+import { dateWords } from '../stage/words';
 import styles from './deep.module.css';
 import { Explain } from '../stage/Explain';
 import { COIN_KEYS, budgetAt, coinFor } from './logic';
@@ -52,12 +53,30 @@ function Coins({
   );
 }
 
+/** A smaller part of GDP than this is shown as nothing. */
+const HARDLY = 0.0005;
+
+/**
+ * When the state has paid a quarter of what it pays in this run. The first months cost next to nothing, so the month in which it
+ * begins would say little. No run knows when a state really would, and the (i) says so.
+ */
+function rescueWords(run: Run): string {
+  const { values } = run.metrics.bankRescue;
+  const all = values[run.months] ?? 0;
+  if (all < HARDLY) {
+    return 'no bank needs the state';
+  }
+  const { month, year } = dateWords(run, values.findIndex(paid => paid >= all / 4) - 1);
+  return `a quarter paid by ${month.slice(0, 3)} ${year}`;
+}
+
 /** Two sides of coins, "Comes in" and "Goes out", always the same number. Debt and borrowing below. */
 export function StateView({ run, clock, entry }: Props) {
   const coin = useMemo(() => coinFor(run), [run]);
   const budget = budgetAt(run, entry, coin);
   const debt = run.metrics.publicDebt;
   const balance = run.metrics.budgetBalance;
+  const rescue = run.metrics.bankRescue;
   return (
     <>
       <p className={styles.legend}>
@@ -117,6 +136,17 @@ export function StateView({ run, clock, entry }: Props) {
           values={debt.values}
           baseline={debt.baseline}
           words={value => `${formatPercent(value)} of GDP`}
+        />
+        <SmallChart
+          run={run}
+          clock={clock}
+          entry={entry}
+          name="Bank rescues"
+          figure={{ of: 'metric', id: 'bankRescue' }}
+          values={rescue.values}
+          baseline={rescue.baseline}
+          words={value => (value >= HARDLY ? `${formatPercent(value)} of GDP` : 'none')}
+          change={() => rescueWords(run)}
         />
       </div>
     </>

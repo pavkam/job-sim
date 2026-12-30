@@ -228,10 +228,15 @@ describe('a small shock', () => {
         for (const m of [12, 36, 60]) {
           const small = change(e2!, id, m) / change(e1!, id, m);
           const smaller = change(e1!, id, m) / change(e0!, id, m);
-          // Halving e at least nearly halves the distance from 2, and at the finest step the distance is small.
+          // Halving e at least nearly halves the distance from 2, and the limit is 2. Since R(e) - 2 shrinks in proportion
+          // to e, the limit is read as 2 R(e/2) - R(e) (Richardson): where a change is a small difference of larger parts, as a
+          // debt that rose and fell again, R is still far from 2 at the finest step although nothing has a kink.
           const [far, nearer] = [Math.abs(small - 2), Math.abs(smaller - 2)];
-          if (!(nearer < 0.05 && nearer <= 0.6 * far + 0.002)) {
-            failed.push(`${where} ${id} month ${m}: R(0.0005) = ${small}, R(0.00025) = ${smaller}`);
+          const limit = 2 * smaller - small;
+          if (!(Math.abs(limit - 2) < 0.05 && nearer <= 0.6 * far + 0.002)) {
+            failed.push(
+              `${where} ${id} month ${m}: R(0.0005) = ${small}, R(0.00025) = ${smaller}, limit ${limit}`,
+            );
           }
         }
       }

@@ -45,6 +45,8 @@ const WEIGHED = (
 ).split(' ');
 /** Behind the version: the jobs go where software can do more of the work. Without it, evenly, as in every older link. */
 const EXPOSED = '~';
+/** Before the part of the jobs that robots take, only where two setups are told apart. */
+const ROBOTS = '*';
 const DIGITS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_';
 
 const SHARE_WIDTH = 3;
@@ -110,6 +112,23 @@ const readWeights = (reader: Reader): Record<string, number> =>
     ),
   );
 
+/** One digit for each group and year, or one for a group in which every year is the same. */
+const writeRobots = (parts: NonNullable<CurveDraft['robotShare']>, span: Span): string =>
+  GROUP_IDS.map(id =>
+    writeValues(parts[id] ?? Array<number>(lengthOf(span)).fill(0), WEIGHT_STEPS, 1),
+  ).join('');
+
+const readRobots = (reader: Reader, span: Span): NonNullable<CurveDraft['robotShare']> =>
+  Object.fromEntries(
+    GROUP_IDS.map(
+      id =>
+        [
+          id,
+          readValues(reader, lengthOf(span), 1, WEIGHT_STEPS).map(value => value / WEIGHT_STEPS),
+        ] as const,
+    ).filter(([, parts]) => parts.some(part => part > 0)),
+  );
+
 function writeLine({ start, end, values }: Line, { from }: Span): string {
   const active = values.slice(start - from, end - from + 1);
   return [
@@ -149,11 +168,20 @@ function inFull({ draft, outputKept, benefits }: Setup): string {
     ...groups.map((text, k) => (text === groups[k - 1] ? SAME : text)),
     // Only to tell two setups apart. No link was ever sent in this format with weights.
     draft.lossesByOccupation ? writeWeights(draft.lossesByOccupation) : '',
+    draft.robotShare ? `${ROBOTS}${writeRobots(draft.robotShare, draft)}` : '',
   ].join('');
 }
 
 /** What a link has to say besides the story. */
-const SAYS = { exposed: 1, outputKept: 2, benefits: 4, groups: 8, weights: 16 } as const;
+const SAYS = {
+  exposed: 1,
+  outputKept: 2,
+  benefits: 4,
+  groups: 8,
+  weights: 16,
+  robots: 32,
+} as const;
+const SAYS_ALL = Object.values(SAYS).reduce((sum, one) => sum + one, 0);
 /** What a group has that its story doesn't have, or that it is the same as the group before. */
 const OWN = { lost: 1, created: 2, pay: 4, asBefore: 8 } as const;
 const EACH = 0;
@@ -240,6 +268,7 @@ function pack({ draft, outputKept, benefits }: Setup, id: StoryId | undefined): 
     benefits: rounded(benefits, DIAL_STEPS) !== BENEFITS,
     groups: groups.some(text => text !== none),
     weights: draft.lossesByOccupation !== undefined,
+    robots: draft.robotShare !== undefined,
   };
   return [
     VERSION,
@@ -249,13 +278,15 @@ function pack({ draft, outputKept, benefits }: Setup, id: StoryId | undefined): 
         (says.outputKept ? SAYS.outputKept : 0) +
         (says.benefits ? SAYS.benefits : 0) +
         (says.groups ? SAYS.groups : 0) +
-        (says.weights ? SAYS.weights : 0),
+        (says.weights ? SAYS.weights : 0) +
+        (says.robots ? SAYS.robots : 0),
       1,
     ),
     story ? '' : write(draft.from - FIRST_YEAR, 1) + write(draft.to - FIRST_YEAR, 1),
     says.outputKept ? write(outputKept * DIAL_STEPS, DIAL_WIDTH) : '',
     says.benefits ? write(benefits * DIAL_STEPS, DIAL_WIDTH) : '',
     draft.lossesByOccupation ? writeWeights(draft.lossesByOccupation) : '',
+    draft.robotShare ? writeRobots(draft.robotShare, draft) : '',
     ...(says.groups
       ? groups.map((text, k) =>
           text === groups[k - 1] && text.length > 1 && sameBefore(draft, k)
@@ -315,7 +346,7 @@ const readBenefits = (reader: Reader) =>
 
 function setupOf(
   { from, to }: Span,
-  within: Pick<CurveDraft, 'lossesWithin' | 'lossesByOccupation'>,
+  within: Pick<CurveDraft, 'lossesWithin' | 'lossesByOccupation' | 'robotShare'>,
   groups: Partial<Record<GroupId, GroupCurves>>,
   dials: Pick<Setup, 'outputKept' | 'benefits'>,
 ): Setup {
@@ -331,13 +362,14 @@ function setupOf(
 function unpack(reader: Reader): Setup {
   const number = reader.number(1, 0, NUMBERED.length);
   const story = STORIES.find(({ id }) => id === NUMBERED[number - 1])?.draft;
-  const says = reader.number(1, 0, 31);
+  const says = reader.number(1, 0, SAYS_ALL);
   const span = story ?? readYears(reader);
   const outputKept = says & SAYS.outputKept ? readOutputKept(reader) : OUTPUT_KEPT;
   const benefits = says & SAYS.benefits ? readBenefits(reader) : BENEFITS;
   const within = {
     ...(says & SAYS.exposed && { lossesWithin: 'exposure' as const }),
     ...(says & SAYS.weights && { lossesByOccupation: readWeights(reader) }),
+    ...(says & SAYS.robots && { robotShare: readRobots(reader, span) }),
   };
   const groups: Partial<Record<GroupId, GroupCurves>> = { ...story?.groups };
   if (says & SAYS.groups) {

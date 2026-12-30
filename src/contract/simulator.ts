@@ -103,6 +103,8 @@ export type SimulatedFigure =
   | { readonly of: 'pay'; readonly id: GroupId }
   /** How many times as much the highest fifth of the people gets as the lowest: `fifthsRatio`. */
   | { readonly of: 'gap'; readonly id: 'fifths' }
+  /** Prices and the central bank's rate, in `run.money`. Only where the country has money of its own. */
+  | { readonly of: 'money'; readonly id: 'priceLevel' | 'policyRate' }
   | { readonly of: 'occupation' | 'sectorSales' | 'sectorPeople'; readonly id: string };
 
 export interface ExplanationStep {

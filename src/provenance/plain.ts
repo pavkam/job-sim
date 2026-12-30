@@ -95,3 +95,22 @@ export function sourceName({
   }
   return `${house}, ${plain.charAt(0).toUpperCase()}${plain.slice(1)}`;
 }
+
+const MONEY_KIND: Readonly<Record<string, string>> = {
+  target: 'its central bank sets its own rate',
+  union: 'it shares a currency with other countries',
+  peg: 'its currency is held to another one',
+  basket: 'its currency is steered against several others',
+  dollarised: 'it uses the money of another country',
+  none: 'none of the kinds that we can model',
+};
+
+/** A record that says which kind something is has a 1 as its number. This is what it means, or nothing for a real number. */
+export const kindWords = ({
+  indicator,
+  category,
+}: Pick<FactRecord, 'indicator' | 'category'>): string | undefined => {
+  const words =
+    indicator === 'monetary_regime' ? MONEY_KIND[category.split('|')[0] ?? ''] : undefined;
+  return words && `How its money works: ${words}`;
+};

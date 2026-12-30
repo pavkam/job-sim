@@ -339,7 +339,7 @@
   gap: 16px;
   min-height: 0;
   padding: 4px 16px;
-  overflow-x: auto;
+  overflow: auto hidden;
   scroll-padding: 16px;
   scroll-snap-type: x mandatory;
   scrollbar-width: none;
@@ -378,10 +378,18 @@
   display: none;
 }
 
+/* Four rows of 24, room enough for a finger, and the line of the range. */
 .swipe > dl {
+  --row: 1.5rem;
+
   flex-basis: calc(100% - 32px);
   margin: 0;
   font-size: var(--text-s);
+}
+
+/* A low phone has 96 for all of them. */
+.band[data-low='true'] .swipe > dl {
+  --row: 1.21875rem;
 }
 
 @media (max-width: 359px) {

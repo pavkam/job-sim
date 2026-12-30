@@ -23,6 +23,10 @@ export interface OutputSetup {
   readonly sales: Float64Array;
   readonly sectorSales: readonly Float64Array[];
   readonly outputKept: number;
+  /** By group and year: of the pay of the work machines took over, what the machines cost a year, AI and robots. */
+  readonly machineCost: readonly Float64Array[];
+  /** Of what companies pay for the machines, the part bought abroad. */
+  readonly machinesImported: number;
   readonly statePay: number;
   readonly cheaperHiring: boolean;
 }
@@ -31,6 +35,8 @@ export interface Output {
   step(month: number, wanted: Wanted, now: PeopleNow, book: Book): void;
   /** What the state made last month with the people it hired. */
   madeForState(): number;
+  /** Pay that companies saved last month on what they still made, less what the machines cost them, dollars a year. */
+  savedPay(): number;
 }
 
 export function beginOutput(setup: OutputSetup): Output {
@@ -38,12 +44,15 @@ export function beginOutput(setup: OutputSetup): Output {
   const output = new Float64Array(setup.sectors.count).fill(1);
   const at: SectorWork = { work: 0, missing: 0, extra: 0, grown: 0, lessDone: 0 };
   const made: Made = { output: 1, less: 0, more: 0, growth: 0, undone: 0 };
-  const state = { madeForState: 0 };
+  const state = { madeForState: 0, savedPay: 0, machines: 0 };
 
   function step(month: number, wanted: Wanted, now: PeopleNow, book: Book): void {
     const { byJobless, byPay, byHomes, byPolicy, byRate, wantedSpending } = wanted;
     const { bySales, byBanks, byTax, lostAbroad, byRateInvesting, byHomesNew, byHomesRepair } =
       wanted;
+    const { byPrices, byDebts } = wanted;
+    let saved = 0;
+    let machines = 0;
     const { gdp, investment } = setup.start;
     const invested = setup.sectors.invested * gdp;
     const investmentMove =
@@ -54,6 +63,10 @@ export function beginOutput(setup: OutputSetup): Output {
     const homesNewMove = (byHomesNew + wanted.byBanksHomes) / gdp;
     const homesRepairMove = byHomesRepair / gdp;
     const homes = byHomesNew + byHomesRepair;
+    const year = Math.floor((month - 1) / 12);
+    const machineCostNow = setup.machineCost.map(
+      cost => cost[Math.min(year, cost.length - 1)] ?? 0,
+    );
     let demandGdp = 0;
     let capacityLost = 0;
     let capacityAdded = 0;
@@ -87,6 +100,10 @@ export function beginOutput(setup: OutputSetup): Output {
         work += value;
         if (setup.jobs0[g]! > 0) {
           missing += (value * setup.shock[g]!) / setup.jobs0[g]!;
+          // The machines cost what the work they took over paid, by the part of it they do, never more than all of it.
+          machines +=
+            (Math.min(1, outputKept) * value * setup.shock[g]! * machineCostNow[g]!) /
+            setup.jobs0[g]!;
           extra += (value * setup.filledPay[g]!) / setup.jobs0[g]!;
           // Below zero, more people came back than had left: companies grow because they sell more. Hiring because pay fell
           // adds nothing, those people stand in for machines.
@@ -97,6 +114,8 @@ export function beginOutput(setup: OutputSetup): Output {
       at.missing = missing;
       at.extra = extra;
       at.grown = grown;
+      // Pay of the jobs gone to the shock whose work is still done: what it costs less to make what is sold.
+      saved += outputKept * missing;
       industries[s]!.make(setup.sales[s]!, at, outputKept, made);
       const { less, more, growth, undone } = made;
       output[s] = made.output;
@@ -120,6 +139,9 @@ export function beginOutput(setup: OutputSetup): Output {
       0,
       investment + homes + bySales + byBanks + byTax + byRateInvesting,
     );
+    // What the machines cost is no saving: it is paid to those who make and run them, at home or abroad.
+    state.savedPay = saved - machines;
+    state.machines = machines;
     const buyers = Math.max(
       1,
       forHomes + forInvestment + setup.start.state + setup.start.exports * (1 - lostAbroad),
@@ -140,6 +162,8 @@ export function beginOutput(setup: OutputSetup): Output {
       policy: byPolicy,
       rate: byRate,
       worry: wanted.byWorry,
+      prices: byPrices,
+      debts: byDebts,
       shortage: (-missingGoods * forHomes) / buyers,
       unrest: (-damage * forHomes) / buyers,
     });
@@ -165,6 +189,7 @@ export function beginOutput(setup: OutputSetup): Output {
       ...byBuyer,
       imports: demandGdp * setup.gdp0 - missingGoods - damage - sumOf(Object.values(byBuyer)),
       policy: state.madeForState,
+      machines: -setup.machinesImported * machines,
     });
     book.add('profits', month, {
       sales: book.change('gdp', month) - state.madeForState,
@@ -173,5 +198,5 @@ export function beginOutput(setup: OutputSetup): Output {
     });
   }
 
-  return { step, madeForState: () => state.madeForState };
+  return { step, madeForState: () => state.madeForState, savedPay: () => state.savedPay };
 }

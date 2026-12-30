@@ -2,7 +2,7 @@
  * From a few answers about AI to the curves that the engine plays. Pure: the same answers and the same country always give the
  * same curves. The form is explained in docs/SCENARIOS.md.
  */
-import type { GroupId } from '../contract';
+import type { GroupId, Yearly } from '../contract';
 import { GROUP_IDS } from '../contract';
 import {
   DIAL_STEPS,
@@ -156,6 +156,10 @@ function courseOf(answers: Answers, one: Work, ability: readonly number[], from:
     reach: software.map((value, k) => value + machines[k]!),
     use,
     lost: use.map(value => jobsLost(value, answers.costsJobs)),
+    // Of the jobs lost so far robots have the part that they have of the work that machines do.
+    toRobots: use.map((value, k) =>
+      value > 0 ? (jobsLost(value, answers.costsJobs) * byRobots[k]!) / value : 0,
+    ),
   };
 }
 
@@ -185,6 +189,19 @@ function weightsOf(work: readonly Work[], of: (work: Work) => number): Record<st
   );
 }
 
+/**
+ * Which part of the jobs lost in each year robots take, from two running totals. Neither total ever falls, so it lies between 0
+ * and 1. Undefined where robots take none.
+ */
+function partOfRobots(toRobots: Yearly, lost: Yearly): number[] | undefined {
+  const parts = lost.map((value, k) => {
+    const more = value - (lost[k - 1] ?? 0);
+    const part = more > 0 ? (toRobots[k]! - (toRobots[k - 1] ?? 0)) / more : 0;
+    return rounded(Math.min(1, Math.max(0, part)), WEIGHT_STEPS);
+  });
+  return parts.some(part => part > 0) ? parts : undefined;
+}
+
 /** `from` is the share of work that is in firms with AI in the country today. */
 export function drawScenario(
   answers: Answers,
@@ -195,15 +212,22 @@ export function drawScenario(
   const { newWork } = answers;
   const paths = new Map(work.map(one => [one, courseOf(answers, one, ability, from)]));
 
+  const yearlyOf = (list: readonly Work[], which: 'reach' | 'use' | 'lost' | 'toRobots') =>
+    YEARS.map((_, k) => average(list, one => paths.get(one)![which][k]!));
   const over = (list: readonly Work[]): Course => {
-    const yearly = (which: 'reach' | 'use' | 'lost') =>
-      YEARS.map((_, k) => average(list, one => paths.get(one)![which][k]!));
+    const yearly = (which: 'reach' | 'use' | 'lost') => yearlyOf(list, which);
     const lost = yearly('lost');
     const created = YEARS.map((_, k) => newWork.share * (lost[k - newWork.later] ?? 0));
     return { reach: yearly('reach'), use: yearly('use'), lost, created };
   };
 
-  const groups = mapGroups(id => over(work.filter(({ group }) => group === id)));
+  const inGroup = mapGroups(id => work.filter(({ group }) => group === id));
+  const groups = mapGroups(id => over(inGroup[id]));
+  const robotShare = Object.fromEntries(
+    GROUP_IDS.map(
+      id => [id, partOfRobots(yearlyOf(inGroup[id], 'toRobots'), groups[id].lost)] as const,
+    ).filter(([, parts]) => parts !== undefined),
+  );
   const pay = YEARS.map(() => rounded(newWork.pay, DIAL_STEPS));
   return {
     from,
@@ -213,6 +237,7 @@ export function drawScenario(
     draft: {
       ...SPAN,
       lossesByOccupation: weightsOf(work, one => paths.get(one)!.lost.at(-1)!),
+      ...(Object.keys(robotShare).length > 0 && { robotShare }),
       groups: mapGroups(id => ({
         lost: toLine(groups[id].lost),
         created: toLine(groups[id].created),

@@ -48,9 +48,9 @@ The United States, 10% of office jobs drawn as lost in 2027, spread evenly over 
 
 | | Start | Month 12 | Month 60 |
 | --- | --- | --- | --- |
-| House prices | 100 | 99.5 | 99.1 |
-| Home loans in default | 0.63% | 0.97% | 1.12% |
-| Bad loans | 0.96% | 1.30% | 1.38% |
+| House prices | 100 | 99.5 | 99.0 |
+| Home loans in default | 0.63% | 1.02% | 1.47% |
+| Bad loans | 0.96% | 1.33% | 1.61% |
 | Empty office space | 22.5% | 22.8% | 23.1% |
 
 Most of the rise in defaults comes from borrowers with work whose homes lost value, because in the United States the model lets them all walk away (`price_fall_alone` = 1).
@@ -59,8 +59,8 @@ Most of the rise in defaults comes from borrowers with work whose homes lost val
 ## What it leaves out
 
 - How much of their homes people own, which isn't known for most countries.
-- Loans to companies, except those on offices, and a bank crash like 2008.
-- Homes worth less don't make their owners spend less: we have no study yet for how much they would.
+- Loans to companies, except those on offices, and a bank crash like 2008. What the state pays when too many loans fail is in [The state](state.md#rescuing-banks).
+- Homes worth less don't make their owners spend less yet. The study is there (`wealth_effect_housing`, see [Spending](spending.md)), but it counts per dollar of housing wealth, and that figure for each country isn't in the data yet.
 - Rent, and housing that works differently, such as public flats paid from a savings fund. See [What comes next](next.md).
 
 ## In the code

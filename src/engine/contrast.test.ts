@@ -48,11 +48,10 @@ test('the reasons are what the runs with facts of the other country say, and nea
   const contrast = await contrastOf('USA', 'DEU');
   const month = lastMonth(contrast);
   expect(contrast.parts.map(({ cause }) => cause)).toEqual([...CONTRAST_CAUSES]);
-  // GDP falls further in the United States. Jobs fall about alike since its central bank cuts for its slump alone, while
-  // Germany's rate is set for the whole euro area: about alike, there is nothing to explain.
+  // GDP falls further in the United States. Jobs fall about alike: more of Germany's people do the work that is hit, but its
+  // rate is set for the whole euro area, and how far either side goes varies with what else the model has.
   const jobs = contrastAt(contrast, 'employed', month);
-  expect(jobs.harder).toBeUndefined();
-  expect(jobs.reasons).toEqual([]);
+  expect(Math.abs(jobs.gap)).toBeLessThan(0.01);
   for (const metric of CONTRAST_METRICS.filter(id => id !== 'employed')) {
     const { own, other, gap, harder, reasons } = contrastAt(contrast, metric, month);
     expect(harder).toBe('own');

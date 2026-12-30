@@ -113,7 +113,12 @@ async function check(page: Page, where: string, least: number, part?: Locator): 
     const isRow = !name && part !== undefined && !beside.startsWith('Everyone else');
     // A caption that gives the scale of a picture ("100 working people.", "in coins of 1%") is no figure the sheet has to repeat.
     const isScale = /^(?:All income, in coins of 1%|100 [^.]*\.)/.test(beside);
-    const [first] = (name || isRow) && !isScale ? (beside.match(NUMBER) ?? []) : [];
+    // "We gave the model the job losses of 7 real crises" counts the crises; the figure of this sign is the "5 of 46" after it.
+    const said = beside.replace(
+      /We gave the model the job losses of \d+ real crises and compared the rest\.\s*/,
+      '',
+    );
+    const [first] = (name || isRow) && !isScale ? (said.match(NUMBER) ?? []) : [];
     if (first) {
       compared += 1;
       if (!holds(head, first)) {
@@ -402,7 +407,7 @@ test('How it works: every effect and every comparison with a real crisis has its
   }
   await expectNoneWithout(page, 'How it works', [
     // The steps of the explanation are numbered.
-    /^\d[A-Z]/,
+    /^\d+[A-Z]/,
     // Each arrow in it says below what stands behind it.
     /The model as a picture/,
     // Counts of what stands right below, and words of the limits, whose effects are in the table.
@@ -411,6 +416,7 @@ test('How it works: every effect and every comparison with a real crisis has its
     /^And \d+ more/,
     /crash like 2008/,
     /could be 30% or 80%/,
+    /^How much really reaches households outside Europe/,
     /crisis of 1998/,
   ]);
   await check(page, 'How it works', 80);

@@ -609,8 +609,8 @@ describe('output kept', () => {
 });
 
 describe('the evidence', () => {
-  /** The engine leaves this link out until someone finds evidence for it. */
-  const AWAITED = 'housing_wealth_effect';
+  /** What homes worth less do to spending. The study is there, but the link stays off until housing wealth by country is in the data. */
+  const AWAITED: readonly string[] = ['housing_wealth_effect', 'wealth_effect_housing'];
   /** Leans on everything: two groups hit differently, new jobs, output partly lost. */
   const scenario = {
     ...shocked({ lost: 0.05, created: 0.02 }),
@@ -642,7 +642,7 @@ describe('the evidence', () => {
     );
     expect(used.length).toBeGreaterThan(35);
     expect(used.filter(id => !named.includes(id))).toEqual([]);
-    expect(named.filter(id => !ids.includes(id) && id !== AWAITED)).toEqual([]);
+    expect(named.filter(id => !ids.includes(id) && !AWAITED.includes(id))).toEqual([]);
   });
 
   it('is marked where it comes from richer countries, and may then be no effect at all', () => {
@@ -671,7 +671,7 @@ describe('the evidence', () => {
     const indicators: readonly string[] = INDICATORS.map(({ id }) => id);
     expect(used.filter(id => !inDocs.includes(id))).toEqual([]);
     expect(
-      inDocs.filter(id => !ids.includes(id) && !indicators.includes(id) && id !== AWAITED),
+      inDocs.filter(id => !ids.includes(id) && !indicators.includes(id) && !AWAITED.includes(id)),
     ).toEqual([]);
   });
 });
@@ -935,7 +935,7 @@ describe('one number for one thing', () => {
   });
 
   it.each(cases)(
-    'and GDP stays what all kinds of business make, less the damage, with %s',
+    'and GDP stays what all kinds of business make, less the damage and the machines bought abroad, with %s',
     (_, shock, more) => {
       const { metrics, sectors, months } = run(shock, more);
       const { valueAdded } = prepare(
@@ -947,8 +947,13 @@ describe('one number for one thing', () => {
       for (let m = 0; m <= months; m++) {
         const made = sectors.reduce((sum, { sales }, s) => sum + valueAdded[s]! * sales[m]!, 0);
         const damage = unrestCost.values[m]! - unrestCost.baseline;
+        const machines = gdp.causes.find(({ id }) => id === 'machines')!.values[m]!;
         expect(
-          Math.abs(gdp.values[m]! / gdp.baseline - Math.max(0, made - damage / gdp.baseline)),
+          Math.abs(
+            gdp.values[m]! / gdp.baseline -
+              Math.max(0, made - damage / gdp.baseline) -
+              machines / gdp.baseline,
+          ),
         ).toBeLessThan(1e-9);
       }
     },

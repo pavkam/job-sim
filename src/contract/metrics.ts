@@ -60,7 +60,7 @@ export const METRICS = [
     better: 'more',
     combine: 'people',
     name: 'Average pay',
-    what: 'Yearly pay before tax of those who work',
+    what: 'Yearly pay before tax of those who work, in prices of the start, so it is what the pay can buy',
   },
   {
     id: 'labourIncome',
@@ -261,6 +261,14 @@ export const METRICS = [
     combine: 'sum',
     name: 'Bank losses',
     what: 'What banks lose in a year on loans that fail',
+  },
+  {
+    id: 'bankRescue',
+    unit: 'share_of_gdp',
+    better: 'less',
+    combine: 'gdp',
+    name: 'Bank rescues',
+    what: 'What the state has paid so far to rescue banks, compared with a year of GDP before the shock. The more loans fail, the more of the cost it takes over. One way it could go: when states step in, and what it costs, differed widely in past crises',
   },
   {
     id: 'housePrices',

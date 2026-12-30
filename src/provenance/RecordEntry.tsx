@@ -4,7 +4,7 @@ import { Formula } from './Formula';
 import { checkLines, mainCheck, sayFact, sentence, sentenceCase } from './checks';
 import { shortSteps } from './methodParts';
 import { MethodText } from './MethodText';
-import { isOwn, isSplit, originName, plainText } from './plain';
+import { isOwn, isSplit, kindWords, originName, plainText } from './plain';
 import { CheckSign, Properties, Property } from './Properties';
 import { QualityMark } from './QualityMark';
 import { SourceLink } from './SourceLink';
@@ -30,14 +30,17 @@ export function RecordEntry({ record, name }: Props) {
   const lines = checkLines(record);
   const check = mainCheck(lines);
   const said = sentence(note);
+  const kind = kindWords(record);
   return (
     <li className={styles.entry}>
       <p className={styles.top}>
-        <span>{name ?? label}</span>
-        <strong>
-          {(quality === 'estimated' || isSplit(record)) && '≈ '}
-          {sayFact(record, value)}
-        </strong>
+        <span>{kind ?? name ?? label}</span>
+        {kind === undefined && (
+          <strong>
+            {(quality === 'estimated' || isSplit(record)) && '≈ '}
+            {sayFact(record, value)}
+          </strong>
+        )}
       </p>
       <p className={styles.line}>
         <QualityMark quality={quality} />

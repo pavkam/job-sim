@@ -294,18 +294,25 @@ describe('money', () => {
     );
   });
 
-  // Theory: what the state borrows is what it owes more. The balance is a yearly rate, so a month adds a twelfth (C12).
-  it('C12 the deficit is the change in debt', () => {
+  // Theory: what the state borrows is what it owes more. The balance is a yearly rate, so a month adds a twelfth (C12). The debt
+  // is owed in money, so where prices move it also weighs more or less in prices of the start: that part is apart. So is what
+  // rescuing banks costs, which is paid at once.
+  it('C12 the deficit and what rescuing banks costs are the change in debt', () => {
     inEveryCase(({ run }) => {
-      const { gdp, budgetBalance, publicDebt } = run.metrics;
+      const { gdp, budgetBalance, publicDebt, bankRescue } = run.metrics;
       return firstMonth(run, m => {
         if (m === 0) {
           return publicDebt.values[0] === publicDebt.baseline
             ? undefined
             : 'debt moved before the first month';
         }
-        const want = -(budgetBalance.values[m]! - budgetBalance.baseline) / 12 / gdp.baseline;
-        const got = publicDebt.values[m]! - publicDebt.values[m - 1]!;
+        const want =
+          bankRescue.values[m]! -
+          bankRescue.values[m - 1]! -
+          (budgetBalance.values[m]! - budgetBalance.baseline) / 12 / gdp.baseline;
+        const prices = publicDebt.causes.find(({ id }) => id === 'prices')!.values;
+        const got =
+          publicDebt.values[m]! - publicDebt.values[m - 1]! - (prices[m]! - prices[m - 1]!);
         return Math.abs(got - want) < 1e-12
           ? undefined
           : `debt rose by ${got}, the deficit says ${want}`;

@@ -63,3 +63,19 @@ test('checks of different days say their own', () => {
   expect(screen.getByText('Checked on 29 December 2026')).toBeDefined();
   expect(screen.getByText('Checked on 28 December 2026')).toBeDefined();
 });
+
+test('a record of a kind says the kind in words, and not the 1 that stands for it', () => {
+  render(
+    <RecordEntry
+      record={{
+        ...record([]),
+        key: 'monetary_regime:none|none|none',
+        indicator: 'monetary_regime',
+        category: 'none|none|none',
+        value: 1,
+      }}
+    />,
+  );
+  expect(screen.getByText('How its money works: none of the kinds that we can model')).toBeTruthy();
+  expect(screen.queryByText('100%')).toBeNull();
+});

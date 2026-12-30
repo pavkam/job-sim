@@ -81,8 +81,16 @@ function* pushesOf(run: Run): Generator<CauseShare & { metric: MetricId; month: 
   }
 }
 
-const change = (run: Run, id: MetricId, month: number) =>
-  run.metrics[id].values[month]! - run.metrics[id].baseline;
+/**
+ * How far a series behind a cause moved. Pay that buys more because goods got cheaper is a part of pay of its own: a reason that
+ * comes from pay is about pay as the labour market sets it, so that part is left out (agreed with the architect, 2026-12-30).
+ */
+const change = (run: Run, id: MetricId, month: number) => {
+  const { values, baseline, causes } = run.metrics[id];
+  const cheaper =
+    id === 'averagePay' ? (causes.find(c => c.id === 'prices')?.values[month] ?? 0) : 0;
+  return values[month]! - baseline - cheaper;
+};
 
 /** Whether the series behind a cause moved the way that the cause says. Undefined where it says nothing about that. */
 function holds(run: Run, { cause, amount }: CauseShare, month: number): boolean | undefined {

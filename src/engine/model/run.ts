@@ -29,7 +29,7 @@ import { Distribution } from './distribution';
 import { definitionOf } from './define';
 import { clamp, sumOf } from './numbers';
 import { jobsPerSalesOf, readRules } from './rules';
-import { runMonth, type PeopleNow, type Stages } from './month';
+import { runMonth, type MoneyNow, type PeopleNow, type Stages } from './month';
 import { beginDemand } from './demand';
 import { beginFinance } from './finance';
 import { beginHousing } from './housing';
@@ -41,6 +41,7 @@ import { beginSociety, infantsAt, societyStart } from './society';
 import { beginState } from './state';
 import { splitOccupations } from './occupations';
 import { prepare, type Start } from './start';
+import { beginRescue } from './rescue';
 import { beginWorry } from './worry';
 import type { Pace } from '../pace';
 
@@ -72,7 +73,34 @@ export interface Simulation {
   finish(): Run;
 }
 
+/** For proofs only: moves something that the model must not see, so that a proof can show it doesn't. */
+export interface Probe {
+  /** Every price this much of what it is, from the start. Nothing in prices of the start may change by it. */
+  readonly pricesTimes?: number;
+}
+
 /** The whole run of one country. */
+/**
+ * By group and year of the scenario: what the machines of all jobs lost to the shock so far cost a year, per dollar of the pay
+ * they replace. Each year's losses bring robots and AI in that year's mix.
+ */
+function machineCostOf(scenario: Scenario, robots: number, ai: number): Float64Array[] {
+  return GROUP_IDS.map(id => {
+    const { lost } = scenario.groups[id];
+    const share = scenario.robotShare?.[id];
+    const cost = new Float64Array(lost.length);
+    let all = 0;
+    let costs = 0;
+    lost.forEach((value, y) => {
+      const byRobots = clamp(share?.[y] ?? 0, 0, 1);
+      all += value;
+      costs += value * (byRobots * robots + (1 - byRobots) * ai);
+      cost[y] = all > 0 ? costs / all : ai;
+    });
+    return cost;
+  });
+}
+
 export function simulate(
   country: Country,
   scenario: Scenario,
@@ -80,8 +108,9 @@ export function simulate(
   taxonomy: Taxonomy,
   abroad?: Abroad,
   report?: (progress: Progress) => void,
+  probe?: Probe,
 ): Run {
-  const simulation = beginRun(country, scenario, records, taxonomy, abroad);
+  const simulation = beginRun(country, scenario, records, taxonomy, abroad, probe);
   const months = yearCount(scenario) * 12;
   for (let month = 1; month <= months; month++) {
     simulation.step(month);
@@ -143,6 +172,7 @@ export function beginRun(
   records: readonly PackedEffect[],
   taxonomy: Taxonomy,
   abroad?: Abroad,
+  probe?: Probe,
 ): Simulation {
   if (country.cannotRun) {
     throw new Error(
@@ -235,6 +265,7 @@ export function beginRun(
     mortgageDefaults: fact('mortgage_default_rate'),
     badLoans: fact('bad_loans'),
     bankLosses: e.bankLoss * fact('bad_loans') * allDebts,
+    bankRescue: 0,
     housePrices: 1,
     gini: gini0,
     worry: 0,
@@ -247,6 +278,7 @@ export function beginRun(
   const groupPay = GROUP_IDS.map((_, g) =>
     new Float64Array(months + 1).fill(income[g]! * start.payPart),
   );
+  const groupMarketPay = groupPay.map(pay => Float64Array.from(pay));
   const sectorSales = Array.from({ length: sectors.count }, () =>
     new Float64Array(months + 1).fill(1),
   );
@@ -256,6 +288,7 @@ export function beginRun(
     e,
     taxonomy.sectors.map(({ id }) => id),
   );
+  let moneyLast: MoneyNow | undefined;
   const labour = beginLabour({
     country,
     scenario,
@@ -274,7 +307,13 @@ export function beginRun(
     base,
     book,
     groupPay,
+    groupMarketPay,
     jobsPerSales,
+    // Last month's: money runs after the labour market. The same pay buys 1/P - 1 more where prices are P of what they were.
+    pricesFell: () => {
+      const cheaper = moneyLast?.cheaper ?? 0;
+      return cheaper > 0 && gdp0 > cheaper ? cheaper / (gdp0 - cheaper) : 0;
+    },
   });
   const {
     replaced,
@@ -378,9 +417,13 @@ export function beginRun(
     },
     months,
     regime: 'fact' in definition.money.why ? definition.money.why.fact.category : undefined,
+    // Read from the month before: output runs after money.
+    savedPay: () => production.savedPay(),
+    ...(probe?.pricesTimes !== undefined && { pricesTimes: probe.pricesTimes }),
   });
   const housing = beginHousing(definition.housing, e, {
     mortgageDefaults0: base.mortgageDefaults,
+    priceLevel: () => moneyLast?.priceLevel ?? 1,
   });
   const finance = beginFinance(e, {
     jobs,
@@ -391,6 +434,7 @@ export function beginRun(
     debts,
     allDebts,
   });
+  const rescue = beginRescue(effects, base.badLoans);
   const production = beginOutput({
     start,
     sectors,
@@ -407,6 +451,14 @@ export function beginRun(
     sales,
     sectorSales,
     outputKept: scenario.outputKept,
+    machineCost: machineCostOf(
+      scenario,
+      effects.of('automation_cost_share_robots'),
+      effects.of('automation_cost_share_ai'),
+    ),
+    // Software and computer services, computers and machines: what of them is bought abroad (FIGARO).
+    // Where FIGARO has no row (or a test country lacks it), the import share of all that is bought here.
+    machinesImported: clamp(factOf(country, 'machine_import_share')?.value ?? 1 - kept, 0, 1),
     statePay,
     cheaperHiring: scenario.policy === 'cheaperHiring',
   });
@@ -415,6 +467,7 @@ export function beginRun(
     start,
     taxes,
     kept,
+    priceLevel: () => moneyLast?.priceLevel ?? 1,
     gdp0,
     profits0,
     benefitPay,
@@ -478,8 +531,9 @@ export function beginRun(
     moveWorry: month => worry.step(month, now, book),
     moveHomes: (month, work) => housing.step(month, work, book),
     moveDebts: (month, work) => finance.step(month, work, book),
+    rescueBanks: month => rescue.step(month, book),
     moveSociety: (month, work) => society.step(month, work, now, book),
-    moveMoney: (month, work) => currency.step(month, work, book),
+    moveMoney: (month, work) => (moneyLast = currency.step(month, work, book)),
     askFor: (month, work, badLoans, moneyNow) =>
       demand.askFor(month, work, badLoans, moneyNow, now, book),
     makeAndSell: (month, wanted) => production.step(month, wanted, now, book),
@@ -519,7 +573,10 @@ export function beginRun(
       flows: ledger.flows(),
       metrics: book.series,
       groups: Object.fromEntries(
-        GROUP_IDS.map((id, g) => [id, { pay: groupPay[g]! } satisfies GroupSeries]),
+        GROUP_IDS.map((id, g) => [
+          id,
+          { pay: groupPay[g]!, marketPay: groupMarketPay[g]! } satisfies GroupSeries,
+        ]),
       ) as Record<GroupId, GroupSeries>,
       fifths: incomes.fifths,
       unrest: society.unrest,

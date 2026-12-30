@@ -30,10 +30,12 @@ export interface CurveDraft extends Span {
   readonly lossesWithin?: 'exposure' | undefined;
   /** How much each occupation loses against the others of its group, 0 to 1. Goes before `lossesWithin`. */
   readonly lossesByOccupation?: Readonly<Record<string, number>> | undefined;
+  /** Which part of the jobs a group loses in each year of the span robots take over, 0 to 1. AI takes the rest, and all of a group that isn't here. */
+  readonly robotShare?: Readonly<Partial<Record<GroupId, Yearly>>> | undefined;
   readonly groups: Readonly<Record<GroupId, GroupCurves>>;
 }
 
-/** Steps of a weight in `lossesByOccupation`: one digit in a link. */
+/** Steps of a weight in `lossesByOccupation` and of a part in `robotShare`: one digit in a link. */
 export const WEIGHT_STEPS = 63;
 /** New jobs may pay up to one and a half times the old ones. */
 export const PAY_MAX = 1.5;
@@ -225,9 +227,19 @@ export function respanDraft(draft: CurveDraft, span: Span): CurveDraft {
       span,
     );
   };
+  const { robotShare } = draft;
   return {
     ...draft,
     ...span,
+    ...(robotShare && {
+      robotShare: Object.fromEntries(
+        Object.entries(robotShare).map(([id, parts]) => [
+          id,
+          // Jobs that a hand lets go after the last year go as they did in it.
+          respan(parts, draft, span, year => (year < draft.from ? 0 : parts.at(-1)!)),
+        ]),
+      ),
+    }),
     groups: mapGroups(id => {
       const { lost, created, pay } = draft.groups[id];
       return {

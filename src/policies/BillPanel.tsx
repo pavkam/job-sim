@@ -102,6 +102,22 @@ export function BillPanel({ run, policy, place, question }: Props) {
               <td>{`${parts.interest >= 0 ? '+' : '−'}${money(parts.interest)}`}</td>
             </tr>
           )}
+          {Math.abs(parts.banks) > 0 && (
+            <tr>
+              <th scope="row">
+                {parts.banks >= 0 ? 'More to rescue banks' : 'Less to rescue banks'}
+              </th>
+              <td>{`${parts.banks >= 0 ? '+' : '−'}${money(parts.banks)}`}</td>
+            </tr>
+          )}
+          {Math.abs(parts.prices) > 0 && (
+            <tr>
+              <th scope="row">
+                {parts.prices >= 0 ? 'Prices make debt weigh more' : 'Prices make debt weigh less'}
+              </th>
+              <td>{`${parts.prices >= 0 ? '+' : '−'}${money(parts.prices)}`}</td>
+            </tr>
+          )}
           <tr className={styles.total}>
             <th scope="row">
               {parts.debt >= 0 ? 'More debt' : 'Less debt'} than without this answer

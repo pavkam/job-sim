@@ -7,6 +7,7 @@ import type { StageLayout } from './layout';
 import { openGroup, teamsOf } from './open';
 import type { Team } from './open';
 import { isPhone, layOutPhone } from './phone';
+import { showsPrices } from './priceWords';
 
 export interface Cast {
   readonly peoplePerFigure: number;
@@ -57,7 +58,14 @@ export function castFor(
     );
     const layout = isPhone(width)
       ? layOutPhone(width, height, plan)
-      : layOut(width, height, plan, { compared, note, calm, story, pill });
+      : layOut(width, height, plan, {
+          compared,
+          note,
+          calm,
+          story,
+          pill,
+          prices: showsPrices(run),
+        });
     // Seats come out up to 3% smaller than the height allows.
     const least = Math.min(LEAST_SEAT, layout.seatLimit * 0.96);
     if ((layout.seatWidth >= least && layout.placesFit) || plan.figures < 50) {

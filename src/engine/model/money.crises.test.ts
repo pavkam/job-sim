@@ -49,6 +49,8 @@ type Crisis = (typeof CRISES)[keyof typeof CRISES];
 const RULES: Record<string, number> = {
   phillips_slope: -0.2,
   phillips_kink: 0.05,
+  // data/effects/automation_cost.csv
+  nairu_follow_speed: 0.1,
   inflation_anchoring: 0.8,
   rate_rule_inflation: 1.5,
   rate_rule_output_gap: 1,

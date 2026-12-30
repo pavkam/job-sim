@@ -49,6 +49,8 @@ export interface StageLayout {
   readonly opened?: Opened;
   /** Places on top, rows below, and people walk through the rows. */
   readonly phone?: true;
+  /** The rows below the country stand closer, so that one more of them doesn't take its place. */
+  readonly tight?: true;
   /** Under the list of "What could be done?", which has words where people would cross. */
   readonly passage?: Passage;
 }
@@ -101,6 +103,9 @@ export const OTHER_LINE = 18;
 const WORDS_ABOVE = 184;
 const MOVED_LINES = 48;
 const MOOD_BELOW = 128;
+/** One more row of the mood, for prices. In a low window all rows stand closer instead, and the country keeps its place. */
+export const MOOD_LINE = 26;
+const LOW_MAP = 120;
 /** Clear ground between the country and the pill of "What could be done?", so that no border touches it. */
 export const UNDER_MAP = 20;
 /** The pill with its gap below and this one: the map gives up this much for it (DESIGN.md). */
@@ -203,6 +208,7 @@ export function layOut(
     calm = false,
     story = false,
     pill = false,
+    prices = false,
   }: {
     compared?: boolean;
     /** Lines of doubt, "likely fewer", one for each country that has them. */
@@ -210,6 +216,8 @@ export function layOut(
     calm?: boolean;
     story?: boolean;
     pill?: boolean;
+    /** The world has no row for prices. */
+    prices?: boolean;
   } = {},
 ): StageLayout {
   const more = (compared ? OTHER_LINE : 0) + Number(note) * OTHER_LINE;
@@ -315,7 +323,13 @@ export function layOut(
   const above = story
     ? STORY_ABOVE + (columns.country < STORY_WIDE ? STORY_LINE : 0)
     : WORDS_ABOVE + (calm ? MOVED_LINES : 0);
-  const below = story ? STORY_BELOW : MOOD_BELOW + (pill ? PILL_ROOM : 0);
+  const pillRoom = pill ? PILL_ROOM : 0;
+  const tight =
+    prices &&
+    !narrow &&
+    !story &&
+    middle.height - above - MOOD_BELOW - MOOD_LINE - pillRoom < LOW_MAP;
+  const below = story ? STORY_BELOW : MOOD_BELOW + (prices && !tight ? MOOD_LINE : 0) + pillRoom;
   const mapHeight = narrow
     ? middle.height * 0.5
     : Math.min(middle.height * 0.52, middle.width * 0.8, middle.height - above - below);
@@ -341,6 +355,7 @@ export function layOut(
     heads: plates.map((_, node) => (node < GROUP_IDS.length ? 0 : headOf(node - GROUP_IDS.length))),
     pad: columns.pad,
     unitY: height - AIR - 18,
+    ...(tight && { tight }),
   };
 }
 

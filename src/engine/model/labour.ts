@@ -48,8 +48,15 @@ export interface LabourInput {
   readonly book: Book;
   /** Pay of each group by month, written here. */
   readonly groupPay: readonly Float64Array[];
+  /** The same without what cheaper goods add: as the labour market sets it. */
+  readonly groupMarketPay: readonly Float64Array[];
   /** How many jobs follow 1% less sales of a kind of business, by how long they have been down (jobsPerSalesOf in rules.ts). */
   readonly jobsPerSales: (sector: number, monthsDown: number) => number;
+  /**
+   * How much more the same pay buys because companies sell for less what they make with fewer people, a share, as of last month.
+   * Pay holds in money terms, so it buys this much more; the profits of companies are less by as much. Without it nothing changes.
+   */
+  readonly pricesFell?: () => number;
 }
 
 export function beginLabour(input: LabourInput) {
@@ -1149,6 +1156,7 @@ export function beginLabour(input: LabourInput) {
     let stillAtWork = 0;
     let atUsualPay = 0;
     let paidByState = 0;
+    const groupPricesFell = input.pricesFell?.() ?? 0;
     for (let h = 0; h < GROUPS; h++) {
       const now = payMass[h]! * wage[h]!;
       const usual = jobs[h]! * income[h]!;
@@ -1179,14 +1187,24 @@ export function beginLabour(input: LabourInput) {
       const gone =
         away.leftWorkforce[h]! + away.ill[h]! + away.crime[h]! + away.diedEarly[h]! + pool;
       stillAtWork += (jobs0[h]! - gone) * income[h]!;
-      groupPay[h]![month] =
+      const market =
         (atWork[h]! > 1e-6 ? (earned + savedPay) / atWork[h]! : income[h]! * wage[h]!) *
         start.payPart;
+      input.groupMarketPay[h]![month] = market;
+      groupPay[h]![month] = market * (1 + groupPricesFell);
     }
     const stateIncome = sumOf(hiredByState) * statePay;
     labourIncome += stateIncome;
     jobsPart += stateIncome;
-    book.add('labourIncome', month, { jobs: jobsPart, pay: crowdPart + newPart });
+    // All pay here is what it buys, in prices of the start. Where companies sell for less what they make with fewer people, and pay
+    // holds in money, it buys more by as much: a part of its own, which the wage curve doesn't set.
+    const pricesFell = input.pricesFell?.() ?? 0;
+    const pricesGain = labourIncome * pricesFell;
+    book.add('labourIncome', month, {
+      jobs: jobsPart,
+      pay: crowdPart + newPart,
+      prices: pricesGain,
+    });
     informalOut[month] = sumOf(informal);
     crowdPool = crowding() * fade;
     informalBefore = sumOf(informal);
@@ -1201,6 +1219,7 @@ export function beginLabour(input: LabourInput) {
       where: crowdEach - overallEach,
       newJobs: newEach,
       mix: average * start.payPart - base.averagePay - crowdEach - newEach,
+      prices: average * start.payPart * pricesFell,
     });
     /** Share of the starting workforce that lost its place at work, wherever it is now. Informal work makes up for a part. */
     const without =
@@ -1214,13 +1233,14 @@ export function beginLabour(input: LabourInput) {
     const payLost = base.averagePay > 0 ? -(crowdEach + newEach) / base.averagePay : 0;
     return {
       without,
-      labourIncome,
+      labourIncome: labourIncome + pricesGain,
       jobsPart,
       payGap,
       payGapBy,
       stillAtWork,
       atUsualPay,
       payLost,
+      pricesGain,
     };
   }
   /** Fills jobs that came back, or that opened because pay fell. */

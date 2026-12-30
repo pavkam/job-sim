@@ -112,6 +112,8 @@ export function seriesBehind(figure: SimulatedFigure, hasLosses = false): Metric
       return 'averagePay';
     case 'gap':
       return 'gini';
+    case 'money':
+      return figure.id === 'priceLevel' ? 'unemploymentRate' : 'gdp';
     case 'sectorSales':
       return 'gdp';
     case 'sectorPeople':

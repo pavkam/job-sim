@@ -11,6 +11,8 @@ import type { Rules } from './rules';
 export interface HousingSetup {
   /** Share of mortgages unpaid at the start. */
   readonly mortgageDefaults0: number;
+  /** Prices of this month against the start, where the country has money of its own. A loan is owed in money, the home is worth it in prices of the day. */
+  readonly priceLevel?: () => number;
 }
 
 export interface Housing {
@@ -29,17 +31,25 @@ function mortgageMarket(e: Rules, setup: HousingSetup): Housing {
       const missed = Math.max(-setup.mortgageDefaults0, e.arrears * without);
       // So large a fall in what is theirs does as much as losing the job. It counts for all who lost their work, and of the others
       // for those who would walk away: many where a bank can't ask for more than the home, few where they still owe the rest.
-      const deep = Math.min(1, Math.max(0, -homes) / e.equity);
+      // The loan stays as it was in money while the home is worth its price of the day, so falling prices sink a home under its
+      // loan as a fall of its own price does.
+      const prices = setup.priceLevel?.() ?? 1;
+      const deepAtStart = Math.min(1, Math.max(0, -homes) / e.equity);
+      const deep = Math.min(1, Math.max(0, 1 - (1 + homes) * prices) / e.equity);
       const out = clamp(without, 0, 1);
-      const bothTogether = e.arrears * deep * out;
-      const underwater = e.arrears * deep * e.walkAway * (1 - out);
+      const sunk = (fell: number) =>
+        e.arrears * fell * out + e.arrears * fell * e.walkAway * (1 - out);
+      const bothTogether = e.arrears * deepAtStart * out;
+      const underwater = e.arrears * deepAtStart * e.walkAway * (1 - out);
+      const byPrices = sunk(deep) - sunk(deepAtStart);
       book.set(
         'mortgageDefaults',
         month,
-        clamp(setup.mortgageDefaults0 + missed + bothTogether + underwater, 0, 1),
+        clamp(setup.mortgageDefaults0 + missed + bothTogether + underwater + byPrices, 0, 1),
         {
           jobless: missed + bothTogether,
           homes: underwater,
+          prices: byPrices,
         },
       );
     },

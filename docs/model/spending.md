@@ -101,7 +101,7 @@ $$
 | The chosen answer | the payment to everyone |
 | People out of work | their cuts are counted for them alone, and only people in work save out of worry |
 
-**Homes.** Homes worth less make their owners spend less only if research finds a `housing_wealth_effect`. Until then this link is off.
+**Homes.** Homes worth less would make their owners spend less: about 3 cents a year less for each dollar their home loses, after 12 months, in high-income countries (`wealth_effect_housing`, 0.024 to 0.072). The effect is measured per dollar of housing wealth, and how much housing wealth each country has isn't in the data yet. Until it is, this link is off: 0 in every country.
 
 All of it together is the change in what households want to buy:
 
@@ -179,11 +179,11 @@ Household spending of the whole country, from the engine, in billions of dollars
 
 | Month | Out of work | Lower pay | Worry of those in work | Owners | Central bank | Rest | All, change |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| 12 | −28.4 | −30.3 | −59.6 | +1.4 | +2.8 | −1.5 | −115.5 |
-| 24 | −33.4 | −64.5 | −3.7 | +6.9 | +16.2 | −1.4 | −79.8 |
-| 60 | −27.3 | −67.1 | −6.4 | +15.1 | +24.8 | −3.5 | −64.4 |
+| 12 | −28.9 | −30.8 | −60.5 | +1.0 | +3.5 | −0.1 | −115.8 |
+| 24 | −35.6 | −67.5 | −6.4 | +5.2 | +20.8 | +0.1 | −83.3 |
+| 60 | −29.8 | −73.5 | −6.6 | +12.9 | +35.2 | −1.8 | −63.6 |
 
-In month 12 worry weighs most, in month 60 lower pay. Crowding lowers the pay of everyone who still works, and the owners' part grows as profits reach them. In all, households spend 0.3% less after five years, and companies have 194,007 fewer jobs because their sales fell.
+In month 12 worry weighs most, in month 60 lower pay. Crowding lowers the pay of everyone who still works, and the owners' part grows as profits reach them. In all, households spend 0.3% less after five years, and companies have 325,067 fewer jobs because their sales fell.
 <!-- /example -->
 
 ## What it leaves out

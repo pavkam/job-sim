@@ -573,7 +573,7 @@
 
 .band[data-upright='true'] .mood {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr)) minmax(0, 1.5fr) minmax(0, 1fr);
 }
 
 .band[data-upright='true'] .mood div {
@@ -581,10 +581,24 @@
   line-height: 1.5rem;
 }
 
+.mood {
+  --row: 1.625rem;
+}
+
+/* A low window: four rows in the height of three. */
+.mood[data-tight='true'] {
+  --row: 1.21875rem;
+}
+
+/* There the outline has no room of its own and would cross the row below. */
+.mood[data-tight='true'] > div {
+  outline-offset: -1px;
+}
+
 .mood div {
   display: flex;
   justify-content: space-between;
-  line-height: 1.625rem;
+  line-height: var(--row);
 }
 
 /* The picture stands right beside its number. Short numbers take the room of "100%", so that the pictures end on one line. */
@@ -593,8 +607,28 @@
   text-align: right;
 }
 
-.mood[data-stacked='true'] div:last-child {
-  min-height: calc(1.625rem + var(--lead-s));
+.mood[data-stacked='true'] [data-ranged] {
+  min-height: calc(var(--row) + var(--lead-s));
+}
+
+.mood .prices {
+  --bar: var(--scale-width, 4em);
+  --bar-high: 8px;
+
+  display: flex;
+  gap: var(--space-1);
+  align-items: center;
+  white-space: nowrap;
+}
+
+.mood .leftOut {
+  color: var(--ink-soft);
+  font-weight: var(--weight-text);
+}
+
+[data-ground='deep'] .mood .leftOut,
+[data-ground='deep'] .outbreak {
+  color: inherit;
 }
 
 /* The number, the bar and the words of a row stand in columns of their own. */
@@ -631,7 +665,7 @@
 /* On the line of the range, so that it moves nothing. */
 .outbreak {
   position: absolute;
-  top: 1.625rem;
+  top: var(--row);
   left: 0;
   color: var(--ink-soft);
   font-size: var(--text-s);

@@ -40,7 +40,7 @@ const SAID: Readonly<Record<string, Said>> = {
   ],
   bank_rescue_threshold: [
     percent,
-    'The state rescues its banks once about # of their loans have gone bad.',
+    'In past crises about # of all loans had gone bad at the peak. By our own rule the state begins to pay at half of that and pays everything at one and a half times that.',
   ],
   bank_rescue_cost_per_bad_loans: [
     value => percent(value / 100),

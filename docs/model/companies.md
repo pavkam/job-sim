@@ -100,16 +100,16 @@ The United States, 10% of office jobs drawn as lost in 2027, spread evenly over 
 
 | | Month 12 | Month 60 |
 | --- | --- | --- |
-| What can be made | −54.8 | −37.1 |
-| GDP | −136.3 (−0.44%) | −72.2 (−0.23%) |
-| of that: households buy less | −115.5 | −64.4 |
-| investment | −38.8 | −16.1 |
-| less imported | +18.6 | +9.4 |
-| Profits | +62.6 | +202.9 |
-| of that: pay saved | +198.9 | +275.1 |
-| sales lost | −136.3 | −72.2 |
+| What can be made | −55.1 | −37.0 |
+| GDP | −155.4 (−0.51%) | −108.3 (−0.35%) |
+| of that: households buy less | −115.8 | −63.6 |
+| investment | −49.8 | −48.2 |
+| less imported | +20.1 | +13.5 |
+| Profits | +44.0 | +175.3 |
+| of that: pay saved | +199.4 | +283.6 |
+| sales lost | −155.4 | −108.3 |
 
-With 80% kept, companies can still make more than customers want, so GDP falls only by what they don't buy. Profits rise, because companies save more in pay than they lose in sales. Bad loans rise by 0.4 points, below the threshold of 1 point, so banks don't lend less.
+With 80% kept, companies can still make more than customers want, so GDP falls only by what they don't buy. Profits rise, because companies save more in pay than they lose in sales. Bad loans rise by 0.7 points, below the threshold of 1 point, so banks don't lend less.
 <!-- /example -->
 
 ## What it leaves out

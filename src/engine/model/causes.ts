@@ -197,6 +197,13 @@ export const CAUSES = {
       down: 'Many of those out of work look for well-paid work',
       effects: ['wage_curve', 'pay_adjust_months'],
     },
+    {
+      id: 'prices',
+      up: 'Companies sell for less what they make with fewer people, so the same pay buys more',
+      down: 'Companies sell for less what they make with fewer people, so the same pay buys more',
+      only: true,
+      effects: ['cost_price_pass_through'],
+    },
   ],
   labourIncome: [
     {
@@ -212,6 +219,13 @@ export const CAUSES = {
       down: 'Those who work earn less',
       moves: 'same',
       from: 'averagePay',
+    },
+    {
+      id: 'prices',
+      up: 'Companies sell for less what they make with fewer people, so the same pay buys more',
+      down: 'Companies sell for less what they make with fewer people, so the same pay buys more',
+      only: true,
+      effects: ['cost_price_pass_through'],
     },
   ],
   consumption: [
@@ -304,6 +318,19 @@ export const CAUSES = {
         'rate_floor',
         'qe_points',
       ],
+    },
+    {
+      id: 'prices',
+      up: 'Companies sell for less what they make with fewer people, so the same money buys more',
+      down: 'Companies sell for less what they make with fewer people, so the same money buys more',
+      only: true,
+      effects: ['cost_price_pass_through'],
+    },
+    {
+      id: 'debts',
+      up: 'Prices are higher than people expected, so debts owed in money weigh less and those who owe spend more',
+      down: 'Prices are lower than people expected, so debts owed in money weigh more and those who owe spend less',
+      effects: ['fisher_consumption_elasticity'],
     },
     {
       id: 'policy',
@@ -446,6 +473,13 @@ export const CAUSES = {
       down: 'Work in jobs from the state',
       only: true,
       from: 'policyCost',
+    },
+    {
+      id: 'machines',
+      up: 'Companies pay for AI and robots. Part of that money goes to makers abroad',
+      down: 'Companies pay for AI and robots. Part of that money goes to makers abroad',
+      only: true,
+      effects: ['automation_cost_share_ai', 'automation_cost_share_robots'],
     },
   ],
   profits: [
@@ -676,6 +710,20 @@ export const CAUSES = {
       moves: 'opposite',
       from: 'budgetBalance',
     },
+    {
+      id: 'prices',
+      up: 'Prices fall while the debt stays what it was in money, so it weighs more',
+      down: 'Prices rise while the debt stays what it was in money, so it weighs less',
+      effects: ['cost_price_pass_through'],
+    },
+    {
+      id: 'rescue',
+      up: 'The state rescues banks',
+      down: 'The state rescues banks',
+      only: true,
+      moves: 'same',
+      from: 'bankRescue',
+    },
   ],
   crimeCost: [
     {
@@ -725,6 +773,12 @@ export const CAUSES = {
         'mortgage_arrears_without_work',
       ],
     },
+    {
+      id: 'prices',
+      up: 'Prices fall while a loan stays what it was in money, so more homes are worth less than their loan',
+      down: 'Prices rise while a loan stays what it was in money, so fewer homes are worth less than their loan',
+      effects: ['mortgage_default_unemployment', 'price_fall_alone', 'cost_price_pass_through'],
+    },
   ],
   badLoans: [
     {
@@ -759,6 +813,17 @@ export const CAUSES = {
       moves: 'same',
       from: 'badLoans',
       effects: ['bank_loss_given_default'],
+    },
+  ],
+  bankRescue: [
+    {
+      id: 'loans',
+      up: 'So many loans failed that the state helps the banks',
+      down: 'So many loans failed that the state helps the banks',
+      only: true,
+      moves: 'same',
+      from: 'badLoans',
+      effects: ['bank_rescue_threshold', 'bank_rescue_cost_per_bad_loans'],
     },
   ],
   housePrices: [

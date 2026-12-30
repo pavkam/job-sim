@@ -13,6 +13,11 @@ const host = createHost(
 );
 let run: Run;
 
+const PAYS_LESS =
+  'Desk work was hit hardest. Now every kind of work pays less, because more people look for the same jobs.';
+const CHEAPER_TOO =
+  'More people look for the same jobs, so all work pays less than it would have. But things cost less too, so most pay buys about the same.';
+
 beforeAll(async () => {
   const simulator = {
     taxonomy: () => Promise.resolve(TAXONOMY),
@@ -44,9 +49,50 @@ test('everything it says is true in the run of the first story', () => {
   expect(words[1].text).toBe('Shops sell less, and the state collects less tax.');
   expect(words[1].charts).toEqual(['consumption', 'taxRevenue']);
   expect(words[2].head).toBe('It reaches everyone.');
-  expect(words[2].text).toBe(
-    'Desk work was hit hardest. Now every kind of work pays less, because more people look for the same jobs.',
+  // The rows beside it show what pay buys, so they decide which of the two sentences is true.
+  const { from } = planTour(run);
+  const buys = (id: (typeof GROUP_IDS)[number], entry: number) =>
+    run.groups[id].pay[entry]! / run.groups[id].pay[0]!;
+  const steady = GROUP_IDS.filter(id =>
+    [from[3]!, run.months].every(entry => buys(id, entry) >= 0.995),
   );
+  if (steady.length > GROUP_IDS.length / 2) {
+    expect(words[2].text).toBe(CHEAPER_TOO);
+  } else {
+    expect(words[2].text).toBe(PAYS_LESS);
+    expect(Math.max(...GROUP_IDS.map(id => buys(id, run.months)))).toBeLessThan(0.995);
+  }
+});
+
+test('where things get cheaper by as much as pay falls, it says both', () => {
+  const steady: Run = {
+    ...run,
+    groups: Object.fromEntries(
+      GROUP_IDS.map(id => {
+        const { pay } = run.groups[id];
+        return [id, { ...run.groups[id], pay: pay.map(() => pay[0]!) }];
+      }),
+    ) as Run['groups'],
+  };
+  expect(planTour(steady).words[2]).toMatchObject({
+    head: 'It reaches everyone.',
+    text: CHEAPER_TOO,
+  });
+});
+
+/** Where nothing got cheaper, pay buys less by as much as it falls. */
+const withoutCheaper = (): Run => ({
+  ...run,
+  groups: Object.fromEntries(
+    GROUP_IDS.map(id => [id, { ...run.groups[id], pay: run.groups[id].marketPay }]),
+  ) as Run['groups'],
+});
+
+test('where nothing got cheaper, every kind of work pays less and buys less', () => {
+  expect(planTour(withoutCheaper()).words[2]).toMatchObject({
+    head: 'It reaches everyone.',
+    text: PAYS_LESS,
+  });
 });
 
 test('what the story takes for granted is what its answers say', () => {
@@ -67,12 +113,11 @@ test('the last part says why pay falls, and the model gives the same reason', as
 });
 
 test('where some work still pays as much, it says most and not every', () => {
+  const cut = withoutCheaper();
+  const still = cut.groups.farming.pay.map(() => 1);
   const steady: Run = {
-    ...run,
-    groups: {
-      ...run.groups,
-      farming: { ...run.groups.farming, pay: run.groups.farming.pay.map(() => 1) },
-    },
+    ...cut,
+    groups: { ...cut.groups, farming: { ...cut.groups.farming, pay: still, marketPay: still } },
   };
   expect(planTour(steady).words[2].text).toBe(
     'Desk work was hit hardest, but most kinds of work now pay less.',
@@ -86,7 +131,10 @@ test('what the run does not show is not said', () => {
     people: run.people.map(still),
     flows: [],
     groups: Object.fromEntries(
-      GROUP_IDS.map(id => [id, { ...run.groups[id], pay: still(run.groups[id].pay) }]),
+      GROUP_IDS.map(id => {
+        const pay = still(run.groups[id].pay);
+        return [id, { ...run.groups[id], pay, marketPay: pay }];
+      }),
     ) as Run['groups'],
     sectors: run.sectors.map(sector => ({ ...sector, sales: still(sector.sales) })),
     metrics: {

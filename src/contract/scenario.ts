@@ -46,6 +46,11 @@ export interface Scenario {
   readonly lossesByOccupation?: Readonly<Record<string, number>>;
   /** 1: companies produce as much without the people they let go. 0: output falls by all of their work. 2: twice as much, the most. */
   readonly outputKept: number;
+  /**
+   * Of the jobs each group loses to the shock in each year, the share (0 to 1) that robots take over; the rest is AI. It sets
+   * what the machines cost a company. Absent for a group: all AI.
+   */
+  readonly robotShare?: Readonly<Partial<Record<GroupId, Yearly>>>;
   /** Multiplies what benefits pay and how long they last. 1 is as today, 0 is none, 2 is the most. */
   readonly benefits: number;
   /** What the state does about it, one of POLICIES. Absent: nothing new. Compare it with the same scenario without it. */

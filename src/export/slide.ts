@@ -94,12 +94,13 @@ function font(ctx: CanvasRenderingContext2D, weight: number, size: number) {
 
 /** The ready-made scenario that the run began with, if nobody has changed its curves. */
 function storyName({ scenario }: Run): string | undefined {
-  const asText = ({ groups, from, to, lossesWithin, lossesByOccupation }: Scenario) =>
+  const asText = ({ groups, from, to, lossesWithin, lossesByOccupation, robotShare }: Scenario) =>
     JSON.stringify([
       from,
       to,
       lossesWithin ?? '',
       lossesByOccupation ?? '',
+      robotShare ?? '',
       GROUP_IDS.map(id => groups[id]),
     ]);
   const { outputKept, benefits } = scenario;

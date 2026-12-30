@@ -1,0 +1,4 @@
+iso3,indicator,category,value,unit,year,source_id,locator,quality,method_id,note
+TWN,policy_rate,,0.02125,share,2026,cbc_tw_rates,"Key indicators, ""Discount Rate"", 2026-12-18",measured,,"The rate at which the central bank lends to banks against collateral, its policy rate."
+TWN,inflation,,0.01658,share,2025,imf_weo,"WEO PCPIPCH: consumer prices, average of the year, change in %. Taiwan Province of China in IMF tables",measured,,The World Bank does not cover Taiwan.
+TWN,monetary_regime,target|none|none,1,share,2026,cbc_tw_press,"Press release of the board meeting, 17 December 2026, section on the policy rate",estimated,m_monetary_regime_taiwan,The IMF table of money policies has no row for Taiwan.

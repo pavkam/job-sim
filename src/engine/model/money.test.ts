@@ -17,6 +17,9 @@ const RULES: Record<string, number> = {
   rate_on_gdp_slump: 0.6,
   rate_unemployment_fade: 0.01,
   rate_on_gdp: -0.006,
+  cost_price_pass_through: 0.85,
+  // Normal unemployment stands still here, but in the test of its own.
+  nairu_follow_speed: 0,
 };
 const effects = { of: (id: string) => RULES[id]! } as unknown as Effects;
 /**
@@ -50,6 +53,26 @@ const run = (
 };
 
 describe('money', () => {
+  it('passes a part of the pay companies save on to prices over some years, and counts it as inflation', () => {
+    // 10 a year saved on what is still made, with nobody out of work: prices fall by the part passed on, and nothing else moves them.
+    const money = beginMoney('peg', { ...setup, savedPay: () => 10, months: 120 });
+    let now = money.step(1, {} as Work, bookWith(0));
+    for (let m = 2; m <= 120; m++) {
+      now = money.step(m, {} as Work, bookWith(0));
+    }
+    // Within some years nearly all of it: a twenty-fourth of what is left each month.
+    expect(now.cheaper).toBeGreaterThan(0.99 * 0.85 * 10);
+    expect(now.cheaper).toBeLessThan(0.85 * 10);
+    // Prices also follow what people come to expect, so they end a little below what the saving alone gives.
+    expect(now.priceLevel).toBeLessThan(1 - (0.85 * 10) / 1000 + 1e-4);
+    expect(now.priceLevel).toBeGreaterThan(1 - (2 * 0.85 * 10) / 1000);
+    const run = money.finish!();
+    const costs = run.priceLevel.causes.find(({ id }) => id === 'costs')!;
+    expect(costs.values[120]!).toBeLessThan(0);
+    const parts = run.priceLevel.causes.reduce((sum, { values }) => sum + values[120]!, 0);
+    expect(parts).toBeCloseTo(run.priceLevel.values[120]! - 1, 10);
+  });
+
   it("leaves prices and the rate where they started under 'none', and needs the effects for any other kind", () => {
     const money = beginMoney('none', { policyRate0: () => 0.04 });
     const first = money.step(1, {} as Work, {} as Book);
@@ -61,6 +84,7 @@ describe('money', () => {
       ratePush: 0,
       spendingPush: 0,
       investmentPush: 0,
+      cheaper: 0,
     });
     expect(money.step(2, {} as Work, {} as Book)).toBe(first);
     expect(() => beginMoney('basket', { policyRate0: () => 0.04 })).toThrow(/needs the effects/);
@@ -87,6 +111,20 @@ describe('money', () => {
     expect(run('target', 0.05, 360).inflation).toBeCloseTo(deep.inflation, 8);
     // Fourteen years of a deep slump take prices about 1.2% a year below their path, not a quarter in all.
     expect(1 - run('target', 0.1, 168).priceLevel).toBeLessThan(0.17);
+  });
+
+  it('lets the push of a lasting slump fade, as normal unemployment follows it', () => {
+    RULES.nairu_follow_speed = 0.1;
+    try {
+      const early = run('target', 0.05, 24);
+      const late = run('target', 0.05, 360);
+      expect(early.inflation).toBeLessThan(0);
+      // After thirty years at five points more, normal unemployment has nearly caught up: the push is nearly gone.
+      expect(late.inflation).toBeLessThan(0);
+      expect(Math.abs(late.inflation)).toBeLessThan(0.2 * Math.abs(early.inflation));
+    } finally {
+      RULES.nairu_follow_speed = 0;
+    }
   });
 
   it('lowers prices a little and the rate by the rule, at most to the floor', () => {

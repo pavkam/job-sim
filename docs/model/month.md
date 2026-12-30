@@ -20,7 +20,7 @@ Without a shock, nothing moves. The model compares a country with itself without
 | 8. Work in figures | Jobs, unemployment and labour income are counted. | this month |
 | 9. Worry | How much people fear for their jobs, how much less they get done, and what those in work save because unemployment rises. | this month, a year ago and five years ago |
 | 10. Money | Prices and the central bank's rate, where the country's money is known. Elsewhere both stay as they were. | this month |
-| 11. Debts and homes | House prices, office vacancy, bad loans and bank losses. | this month |
+| 11. Debts and homes | House prices, office vacancy, bad loans and bank losses. Once too many loans have gone bad, the state rescues the banks. | this month |
 | 12. Society | Inequality, resentment and the chance of unrest. | last month's profits |
 | 13. What is asked for | Spending of households by reason, and investment. | last month's GDP, this month's rate and worry |
 | 14. Output | Sales and output of each kind of business, and GDP. | this month |
@@ -68,7 +68,7 @@ Every series, such as GDP or household spending, is kept as its starting value p
 ## Example
 
 <!-- example:month -->
-The United States, 10% of office jobs drawn as lost in 2027, spread evenly over the year, 80% of output kept. In the first month 117,081 office jobs end: 10% of 14,049,721, divided by 12. Nobody yet loses a job because of lower sales, because sales only fall at the end of the first month. By month 6 companies have cut 35,240 more jobs because customers spend less, by month 12 142,741, and by month 24 250,928. That slow build-up is the lag at work.
+The United States, 10% of office jobs drawn as lost in 2027, spread evenly over the year, 80% of output kept. In the first month 117,081 office jobs end: 10% of 14,049,721, divided by 12. Nobody yet loses a job because of lower sales, because sales only fall at the end of the first month. By month 6 companies have cut 39,040 more jobs because customers spend less, by month 12 165,301, and by month 24 343,335. That slow build-up is the lag at work.
 <!-- /example -->
 
 ## What it leaves out

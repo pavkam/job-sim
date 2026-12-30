@@ -2,7 +2,15 @@ import { expect, test } from 'vitest';
 import type { Bill } from './bill';
 import { debtCell, debtWords, paidShort, paidWords } from './words';
 
-const bill: Bill = { paid: 435e9, back: 218e9, interest: 16e9, debt: 233e9, until: 2045 };
+const bill: Bill = {
+  paid: 435e9,
+  back: 218e9,
+  interest: 16e9,
+  banks: 0,
+  prices: 0,
+  debt: 233e9,
+  until: 2045,
+};
 const text = (pieces: ReturnType<typeof paidWords>) =>
   pieces.map(piece => (typeof piece === 'string' ? piece : piece.strong)).join('');
 

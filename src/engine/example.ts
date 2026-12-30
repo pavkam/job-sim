@@ -12,6 +12,7 @@ import {
 import effectsCsv from '../../data/effects/effects.csv?raw';
 import modelCsv from '../../data/effects/model.csv?raw';
 import moneyCsv from '../../data/effects/money.csv?raw';
+import bankRescuesCsv from '../../data/effects/bank_rescues.csv?raw';
 import labourSpendingCsv from '../../data/effects/labour_spending.csv?raw';
 import labourWorryCsv from '../../data/effects/labour_worry.csv?raw';
 import spendingCsv from '../../data/effects/spending.csv?raw';
@@ -22,6 +23,9 @@ import informalPayCsv from '../../data/effects/informal_pay.csv?raw';
 import labourBuysCsv from '../../data/effects/labour_buys.csv?raw';
 import infantDeathsCsv from '../../data/effects/infant_deaths.csv?raw';
 import labourBuildingCsv from '../../data/effects/labour_building.csv?raw';
+import costsCsv from '../../data/effects/costs_technology.csv?raw';
+import automationCsv from '../../data/effects/automation_cost.csv?raw';
+import debtServiceCsv from '../../data/effects/debt_service.csv?raw';
 import { parseCsv } from './csv';
 import { withExampleFacts } from './exampleFacts';
 import {
@@ -52,6 +56,7 @@ const sourced = [
   ...parseCsv(spendingCsv),
   ...parseCsv(labourSpendingCsv),
   ...parseCsv(labourWorryCsv),
+  ...parseCsv(bankRescuesCsv),
   ...parseCsv(informalCsv),
   ...parseCsv(profitsAbroadCsv),
   ...parseCsv(profitsReceivedCsv),
@@ -59,6 +64,9 @@ const sourced = [
   ...parseCsv(labourBuysCsv),
   ...parseCsv(infantDeathsCsv),
   ...parseCsv(labourBuildingCsv),
+  ...parseCsv(costsCsv),
+  ...parseCsv(automationCsv),
+  ...parseCsv(debtServiceCsv),
 ].map(toEffect);
 export const EXAMPLE_EFFECTS: readonly PackedEffect[] = [
   ...sourced,

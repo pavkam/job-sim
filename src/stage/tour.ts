@@ -112,11 +112,18 @@ function moneyWords(run: Run, end: number): TourWords {
   };
 }
 
-/** Why pay falls also where hardly any jobs went. Pay follows how many people look for work, that is the wage curve. */
+/**
+ * Why pay falls also where hardly any jobs went. Pay follows how many people look for work, that is the wage curve.
+ * The rows beside it show what the pay can buy. Where prices fall about as much as pay, that hardly changes, so then it says both.
+ */
 function everyoneWords(run: Run, begin: number, end: number): TourWords {
-  const lower = GROUP_IDS.filter(id => {
+  const isLower = (pay: Float64Array) =>
+    [begin, end].every(entry => pay[entry]! < pay[0]! * (1 - CLEAR));
+  const lower = GROUP_IDS.filter(id => isLower(run.groups[id].pay));
+  const paidLess = GROUP_IDS.every(id => isLower(run.groups[id].marketPay));
+  const buysAsMuch = GROUP_IDS.filter(id => {
     const { pay } = run.groups[id];
-    return [begin, end].every(entry => pay[entry]! < pay[0]! * (1 - CLEAR));
+    return [begin, end].every(entry => pay[entry]! >= pay[0]! * (1 - CLEAR));
   });
   const left = (id: (typeof GROUP_IDS)[number]) => {
     const people = run.people[nodeIndex(id)]!;
@@ -125,11 +132,16 @@ function everyoneWords(run: Run, begin: number, end: number): TourWords {
   const hardest = GROUP_IDS.reduce((most, id) => (left(id) < left(most) ? id : most));
   const without = (entry: number) =>
     run.people[nodeIndex('benefits')]![entry]! + run.people[nodeIndex('noIncome')]![entry]!;
-  const holds =
-    lower.length > GROUP_IDS.length / 2 &&
-    DESK.some(id => id === hardest) &&
-    without(end) > without(0);
-  if (!holds) {
+  const half = GROUP_IDS.length / 2;
+  const more = without(end) > without(0);
+  if (more && paidLess && buysAsMuch.length > half) {
+    return {
+      head: 'It reaches everyone.',
+      text: 'More people look for the same jobs, so all work pays less than it would have. But things cost less too, so most pay buys about the same.',
+      charts: ['averagePay'],
+    };
+  }
+  if (!more || lower.length <= half || !DESK.some(id => id === hardest)) {
     return { head: '', text: '', charts: [] };
   }
   const all = lower.length === GROUP_IDS.length;

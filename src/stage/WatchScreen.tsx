@@ -30,7 +30,17 @@ import { FigureIcon } from './FigureIcon';
 import { gridOf } from './grid';
 import { GroupSheet } from './GroupSheet';
 import { WORLD_FLATNESS } from '../map/countryShape';
-import { isNarrow, isUpright, LEAST_MAP, OTHER_LINE, UNDER_MAP, withPassage } from './layout';
+import {
+  isNarrow,
+  isUpright,
+  LEAST_MAP,
+  MOOD_LINE,
+  OTHER_LINE,
+  UNDER_MAP,
+  withPassage,
+} from './layout';
+import { Prices } from './Prices';
+import { showsPrices } from './priceWords';
 import { NotAForecast } from './NotAForecast';
 import type { Box } from './layout';
 import { MoneyChart } from './MoneyChart';
@@ -221,6 +231,8 @@ function tabletBand({
 
 /** As in share.module.css. */
 const ARRIVAL_LINE = 40;
+/** What the row of prices takes from the people on a phone, beside what the other rows give up. */
+const PRICES_ON_PHONE = { usual: 10, low: 30 };
 /** The pill of "What could be done?" in the band on a phone. */
 const PILL_IN_BAND = 48;
 
@@ -253,7 +265,10 @@ function Everything({ run, clock, size: { width, height } }: StageProps) {
   /** Where the charts have no height to give away, the words of the other future get their own. On a phone also its name. */
   const beside = other ? (phone ? 2 : low || narrow ? 1 : 0) * OTHER_LINE : 0;
   const band = phone
-    ? beside + (bandPill || bandMenu ? PILL_IN_BAND : 0) + (lowPhone ? 170 : 208)
+    ? beside +
+      (bandPill || bandMenu ? PILL_IN_BAND : 0) +
+      (lowPhone ? 170 : 208) +
+      (showsPrices(run) ? PRICES_ON_PHONE[lowPhone ? 'low' : 'usual'] : 0)
     : narrow
       ? tabletBand({ upright, lined, hasMood, beside })
       : beside + (low ? LOW_BAND : full < 944 ? 236 : 264);
@@ -426,10 +441,15 @@ const besideShare = (own: number, other: OtherFuture, there: number) =>
     : `, ${inOther(other, sayPercent(there), ROOM_IN_MOOD)}`;
 
 /**
- * The people who work, the resentment and the chance of unrest. The chance always stands there, also while there is unrest.
+ * The people who work, the resentment, the chance of unrest and the prices. The chance always stands there, also while there is unrest.
  * Stacked, its range has a line of its own, which also says when unrest broke out in this run, as one example.
  */
-function Mood({ run, clock, stacked = false }: Clocked & { readonly stacked?: boolean }) {
+function Mood({
+  run,
+  clock,
+  stacked = false,
+  tight = false,
+}: Clocked & { readonly stacked?: boolean; readonly tight?: boolean | undefined }) {
   const entry = useEntry(clock);
   const metric = (id: MetricId) => run.metrics[id].values[entry]!;
   const info = (id: MetricId, name: string) => (
@@ -441,7 +461,7 @@ function Mood({ run, clock, stacked = false }: Clocked & { readonly stacked?: bo
   const resentment = useSpoken({ of: 'metric', id: 'resentment' });
   const unrest = useSpoken({ of: 'metric', id: 'unrestChance' });
   return (
-    <dl className={styles.mood} data-stacked={stacked}>
+    <dl className={styles.mood} data-stacked={stacked} data-tight={tight}>
       <div data-spoken={employed}>
         <dt>Working people{info('employed', 'Working people')}</dt>
         <dd>
@@ -464,7 +484,7 @@ function Mood({ run, clock, stacked = false }: Clocked & { readonly stacked?: bo
           <Level level={metric('resentment')} />
         </dd>
       </div>
-      <div data-spoken={unrest}>
+      <div data-spoken={unrest} data-ranged>
         <dt>
           Unrest within a year{info('unrestChance', 'Unrest within a year')}
           {stacked && outbreak && <span className={styles.outbreak}>{outbreak}</span>}
@@ -478,6 +498,7 @@ function Mood({ run, clock, stacked = false }: Clocked & { readonly stacked?: bo
           />
         </dd>
       </div>
+      {showsPrices(run) && <Prices run={run} entry={entry} />}
     </dl>
   );
 }
@@ -611,6 +632,7 @@ function PeopleStage({
   // The whole world has a menu of countries in its place.
   const world = run.scenario.where === WORLD;
   const policyList = usePanel(state => state.list) && pill && !isSheet;
+  const withPrices = showsPrices(run);
   const placeName = use(PlaceContext);
   /** The middle belongs to both countries, unless the list of answers stands there. */
   const isPair = other?.iso3 !== undefined && !policyList;
@@ -646,12 +668,14 @@ function PeopleStage({
         ? {
             ...opened,
             layout: withPassage(opened.layout, {
-              below: hasMood ? MOOD_WITH_GAP : 0,
+              below: hasMood
+                ? MOOD_WITH_GAP + (withPrices && !opened.layout.tight ? MOOD_LINE : 0)
+                : 0,
               open: policyList,
             }),
           }
         : opened,
-    [opened, pill, policyList, hasMood],
+    [opened, pill, policyList, hasMood, withPrices],
   );
   const [units, setUnits] = useState<MarkUnits | null>(null);
   const keepUnits = useCallback(
@@ -771,7 +795,7 @@ function PeopleStage({
             !isPair && <Caption run={run} clock={clock} />
           )}
           {clock.calm && !policyList && !isPair && <Moved run={run} clock={clock} />}
-          {hasMood && <Mood run={run} clock={clock} stacked />}
+          {hasMood && <Mood run={run} clock={clock} stacked tight={layout.tight} />}
         </div>
       )}
       {!layout.narrow && isPair && other?.iso3 !== undefined && (

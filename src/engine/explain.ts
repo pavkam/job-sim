@@ -29,6 +29,7 @@ import {
   type Run,
   type SimulatedFigure,
   type Unit,
+  factOf,
 } from '../contract';
 import { checksOf } from './checks';
 import type { LibraryFile, PackedEffect, PackedRecord } from './files';
@@ -97,6 +98,7 @@ const FACTS: Readonly<Record<MetricId, readonly IndicatorId[]>> = {
     'gdp',
     'household_consumption',
     'investment',
+    'machine_import_share',
     'government_consumption',
     'exports',
     'employment_by_sector',
@@ -133,6 +135,7 @@ const FACTS: Readonly<Record<MetricId, readonly IndicatorId[]>> = {
   mortgageDefaults: ['mortgage_default_rate'],
   badLoans: ['bad_loans', 'mortgage_debt', 'consumer_debt', 'office_loans'],
   bankLosses: ['gdp', 'bad_loans', 'mortgage_debt', 'consumer_debt', 'office_loans'],
+  bankRescue: ['gdp', 'bad_loans'],
   housePrices: ['workforce'],
   gini: ['gini', 'income_share_by_band', 'benefit_replacement', ...SUPPORT, 'profit_owned_abroad'],
   worry: ['unemployment_rate'],
@@ -177,7 +180,7 @@ export const NAMED_FACTS: ReadonlySet<IndicatorId> = new Set([
 const OF_A_RUN =
   'This is a simulation, not a forecast. It compares the country with itself without the job losses and leaves out growth, new policies and everything the model doesn’t know. The effects behind it have wide ranges.';
 const OF_THE_WORLD =
-  'Some effects were studied only in richer countries. In poorer ones they may be weaker than the ranges here say, or not there at all.';
+  'Some effects were studied only in richer countries. In poorer ones they may be weaker than the ranges here say, or not there at all. What companies pay for AI and robots bought abroad doesn’t yet arrive in the countries that make them, so the world loses it.';
 /** What someone may take for a mistake in one place. */
 const OF_A_PLACE: Partial<Record<SimulatedFigure['id'], string>> = {
   crime:
@@ -360,7 +363,12 @@ const EQUATIONS_OF: Partial<Record<MetricId, readonly { label: string; says: str
     { label: 'W1', says: 'Pay follows how many look for the same kind of work: the wage curve' },
   ],
   taxRevenue: [{ label: 'W8', says: 'Tax on pay follows the jobs and the pay per job' }],
-  publicDebt: [{ label: 'C12', says: 'A year’s deficit adds to the debt, a twelfth each month' }],
+  publicDebt: [
+    {
+      label: 'C12',
+      says: 'A year’s deficit adds to the debt, a twelfth each month. What rescuing banks costs comes on top',
+    },
+  ],
   interestCost: [{ label: 'C13', says: 'New debt costs the interest after inflation' }],
 };
 
@@ -387,17 +395,25 @@ export function explainRun(
     figure.of === 'people' && !isGroup(figure.id)
       ? { facts: PLACE_FACTS[figure.id], effects: PLACE_EFFECTS[figure.id] }
       : { facts: [], effects: [] };
+  const moneySeries = figure.of === 'money' ? run.money?.[figure.id] : undefined;
   const causes =
     figure.of === 'metric'
       ? causesAt(run.metrics[figure.id], month)
-      : figure.of === 'people'
-        ? movesAt(run, figure.id, month)
-        : [];
+      : moneySeries !== undefined
+        ? causesAt(moneySeries, month)
+        : figure.of === 'people'
+          ? movesAt(run, figure.id, month)
+          : [];
   // An answer to the job losses reaches every number, mostly through causes that are there without it too.
   const ofAnswer: readonly string[] =
     POLICIES.find(({ id }) => id === run.scenario.policy)?.effects ?? [];
   const isAdded = figure.of === 'people' && before === 0 && value !== 0;
-  const behind = effectsBehind(run, metric, month);
+  const behind = [
+    ...new Set([
+      ...causes.flatMap(({ cause }) => cause.effects),
+      ...effectsBehind(run, metric, month),
+    ]),
+  ];
   const hasArriving =
     figure.id === 'consumption' &&
     (country.iso3 === WORLD || causes.some(({ cause }) => cause.id === 'profitsAbroad'));
@@ -406,7 +422,10 @@ export function explainRun(
     : [
         { text: 'Before the shock', value: before, unit },
         ...causes.map(({ name, amount }) => ({ text: name, value: amount, unit })),
-        ...(figure.of === 'metric' || figure.of === 'people' || figure.of === 'gap'
+        ...(figure.of === 'metric' ||
+        figure.of === 'people' ||
+        figure.of === 'gap' ||
+        figure.of === 'money'
           ? []
           : [{ text: 'Change since then', value: value - before, unit }]),
         ...(figure.of === 'gap' ? fifthsAt(run, month) : []),
@@ -468,6 +487,7 @@ export function explainRun(
       figure.id === 'welfareCost' && nobodyPaid(run, month) ? NOBODY_PAID : undefined,
       country.iso3 === WORLD ? OF_THE_WORLD : undefined,
       behind.includes('rate_on_gdp') ? ofMoney(run) : undefined,
+      figure.of === 'money' && figure.id === 'priceLevel' ? fallingFor(country, run) : undefined,
       OF_A_RUN,
     ]
       .filter(text => text !== undefined)
@@ -541,6 +561,32 @@ function effectsBehind(run: Run, first: MetricId, month: number): string[] {
   return [...effects];
 }
 
+/**
+ * Where prices fall for years, how fast against the year before, with the rise that people expect, and that no country has seen
+ * it so long. Japan's fall is that of the World Bank series FP.CPI.TOTL.ZG, 1999 to 2012 (data/episodes/price_crises.csv).
+ */
+function fallingFor(country: Country, run: Run): string | undefined {
+  const prices = run.money?.priceLevel.values;
+  if (prices === undefined) {
+    return undefined;
+  }
+  const expected =
+    factOf(country, 'inflation_expected')?.value ?? factOf(country, 'inflation_target')?.value ?? 0;
+  let worst = 0;
+  let falling = 0;
+  for (let m = 12; m < prices.length; m += 12) {
+    const year = (prices[m]! / prices[m - 12]!) * (1 + expected) - 1;
+    worst = Math.min(worst, year);
+    falling += year < 0 ? 1 : 0;
+  }
+  if (falling < 3) {
+    return undefined;
+  }
+  const pct = (share: number) =>
+    `${(Math.abs(share) * 100).toLocaleString('en-US', { maximumFractionDigits: 1 })}%`;
+  return `Here prices fall against the year before in ${falling} years, by up to ${pct(worst)} in a year, counting the ${pct(expected)} a year that people expect without the shock. No country has seen that for so long: in Japan prices fell by 0.3% a year from 1999 to 2012, and by 1.4% in its worst year, 2009. A central bank or a government would probably act before, in ways this model doesn’t have.`;
+}
+
 /** These two hold everyone out of work, also those who already were before the losses. */
 const OUT_OF_WORK: Partial<Record<PlaceId, string>> = {
   benefits:
@@ -598,11 +644,27 @@ function pick(run: Run, figure: SimulatedFigure, isWorld: boolean): Picked {
     case 'pay':
       return of(
         `Pay: ${GROUP_NAMES[figure.id]}`,
-        'Average yearly pay before tax.',
+        'Average yearly pay before tax, in prices of the start, so it is what the pay can buy.',
         'usd_per_year',
         'averagePay',
         run.groups[figure.id].pay,
       );
+    case 'money':
+      return figure.id === 'priceLevel'
+        ? of(
+            'Prices',
+            'What things cost, with 100 for what they would cost without the job losses: 89 means 11% lower than without the shock. Pay and all other amounts are in prices of the start, so they already count what cheaper goods add.',
+            'index',
+            'unemploymentRate',
+            run.money?.priceLevel.values,
+          )
+        : of(
+            'Interest rate of the central bank',
+            'The rate the central bank sets, a share a year.',
+            'share',
+            'gdp',
+            run.money?.policyRate.values,
+          );
     case 'gap':
       return of(
         'Highest to lowest 20%',

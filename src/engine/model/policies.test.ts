@@ -425,7 +425,7 @@ describe('what an answer costs in the end', () => {
   );
 
   it.each(cases)(
-    '%s, %s: paid, less what comes back, plus interest, is what the state owes more',
+    '%s, %s: paid, less what comes back, plus interest and bank rescues, is what the state owes more',
     (policy, _, where) => {
       const [without, withIt] = [
         exampleRun(where, scenarioWith(0.03)),
@@ -436,16 +436,19 @@ describe('what an answer costs in the end', () => {
           (sum, value, month) => sum + value - without.metrics[id].values[month]!,
           0,
         ) / 12;
+      /** Kept as shares of a year of GDP. */
+      const atEnd = (id: 'bankRescue' | 'publicDebt'): number =>
+        (withIt.metrics[id].values.at(-1)! - without.metrics[id].values.at(-1)!) *
+        without.metrics.gdp.baseline;
       const parts =
         over('policyCost') +
         over('welfareCost') +
         over('healthCost') +
         over('policingCost') +
         over('interestCost') -
-        over('taxRevenue');
-      const owed =
-        (withIt.metrics.publicDebt.values.at(-1)! - without.metrics.publicDebt.values.at(-1)!) *
-        without.metrics.gdp.baseline;
+        over('taxRevenue') +
+        atEnd('bankRescue');
+      const owed = atEnd('publicDebt');
       expect(Math.abs(parts - owed)).toBeLessThan(1e-6 * without.metrics.gdp.baseline);
     },
   );

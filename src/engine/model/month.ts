@@ -15,6 +15,8 @@ export interface Work {
   readonly stillAtWork: number;
   readonly atUsualPay: number;
   readonly payLost: number;
+  /** What the same pay buys more because prices fell, dollars a year. Part of labourIncome. */
+  readonly pricesGain: number;
 }
 
 /** Changes in what is asked for, US dollars a year: spending of households by reason, then investment. */
@@ -48,6 +50,10 @@ export interface Wanted {
   readonly byRateInvesting: number;
   /** What those in work put aside because they fear for their jobs. Part of wantedSpending. */
   readonly byWorry: number;
+  /** What households buy more because their pay buys more, part of wantedSpending, dollars a year. */
+  readonly byPrices: number;
+  /** What households buy less because their debts weigh more where prices fell, part of wantedSpending, dollars a year. */
+  readonly byDebts: number;
   /**
    * What households spend less than at the start, by who: the 8 groups, owners and everyone (see BUYERS). Adds up to
    * wantedSpending. Sales of each kind of business follow it, because each buyer cuts other things first.
@@ -73,6 +79,8 @@ export interface MoneyNow {
   /** What the rate adds to what households and companies spend, dollars a year. */
   readonly spendingPush: number;
   readonly investmentPush: number;
+  /** Of the pay companies save on what they still make, what reaches the prices of what they sell, dollars a year. */
+  readonly cheaper: number;
 }
 
 /** Who buys: the 8 groups first, then owners, then what everyone shares alike. */
@@ -148,6 +156,8 @@ export interface Stages {
   moveHomes(month: number, work: Work): void;
   /** Offices, loans and banks. Returns the share of bad loans. */
   moveDebts(month: number, work: Work): number;
+  /** What the state pays when too many loans fail. Lending doesn't loosen by it. */
+  rescueBanks(month: number): void;
   /** Inequality, resentment and unrest. */
   moveSociety(month: number, work: Work): void;
   askFor(month: number, work: Work, badLoans: number, money: MoneyNow): Wanted;
@@ -171,6 +181,7 @@ export function runMonth(month: number, stages: Stages): void {
   const money = stages.moveMoney(month, work);
   stages.moveHomes(month, work);
   const badLoans = stages.moveDebts(month, work);
+  stages.rescueBanks(month);
   stages.moveSociety(month, work);
   const wanted = stages.askFor(month, work, badLoans, money);
   stages.makeAndSell(month, wanted);

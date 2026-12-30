@@ -14,6 +14,8 @@ export interface StateSetup {
   readonly kept: number;
   readonly gdp0: number;
   readonly profits0: number;
+  /** Prices of this month against the start, where the country has money of its own. */
+  readonly priceLevel?: () => number;
   /** What one person on benefits gets, by group, and on basic support, dollars a year. */
   readonly benefitPay: readonly number[];
   readonly supportPay: number;
@@ -36,7 +38,7 @@ export interface State {
 }
 
 export function beginState(e: Rules, setup: StateSetup): State {
-  const state = { importsMoved: 0 };
+  const state = { importsMoved: 0, pricesBefore: 1, debtByPrices: 0 };
 
   function step(
     month: number,
@@ -130,10 +132,21 @@ export function beginState(e: Rules, setup: StateSetup): State {
       interest: -book.change('interestCost', month),
       policy: -book.change('policyCost', month),
     });
+    // The debt is owed in money: when prices fall, what was owed last month weighs more in prices of the start.
+    const prices = setup.priceLevel?.() ?? 1;
+    const owed = book.series.publicDebt.values[month - 1]! * (state.pricesBefore / prices - 1);
+    state.pricesBefore = prices;
+    const byPricesBefore = state.debtByPrices;
+    state.debtByPrices += owed;
     book.add('publicDebt', month, {
       balance:
         book.change('publicDebt', month - 1) -
+        byPricesBefore -
+        book.change('bankRescue', month - 1) -
         book.change('budgetBalance', month) / 12 / setup.gdp0,
+      prices: state.debtByPrices,
+      // Paid at once, so it isn't part of the yearly balance. Its interest is, and what falling prices add to it is in `prices`.
+      rescue: book.change('bankRescue', month),
     });
   }
 

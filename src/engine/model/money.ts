@@ -30,6 +30,10 @@ export interface MoneySetup {
   readonly months?: number;
   /** The category of the country's monetary_regime fact, regime|anchor|union, for who decides the rate. */
   readonly regime?: string;
+  /** Pay that companies no longer pay for what they still make, dollars a year, as of last month. Without it nothing gets cheaper. */
+  readonly savedPay?: () => number;
+  /** For proofs only: every price this much of what it is, from the start, and nothing else. Nothing real may change by it. */
+  readonly pricesTimes?: number;
 }
 
 export interface Money {
@@ -53,12 +57,19 @@ export function readMoneyRules(effects: Effects) {
     onGdp: effects.of('rate_on_gdp'),
     inSlump: effects.of('rate_on_gdp_slump'),
     fade: effects.of('rate_unemployment_fade'),
+    passOn: effects.of('cost_price_pass_through'),
+    /** The share of its gap to unemployment that normal unemployment closes in a month. */
+    follow: 1 - (1 - effects.of('nairu_follow_speed')) ** (1 / 12),
   };
 }
 export type MoneyRules = ReturnType<typeof readMoneyRules>;
 
 /** Months in which a change in the real rate comes to be felt in full by those who borrow and spend. */
 export const FELT_WITHIN = 6;
+/** Months in which a saving in costs comes to reach prices: the lag of cost_price_pass_through, "after some years". */
+export const PASSED_WITHIN = 24;
+/** Months after which normal unemployment begins to follow a rise that lasts: the lag of nairu_follow_speed. */
+export const NORMAL_AFTER = 12;
 /** A rise of unemployment over a year, as a share, from which money pushes as in a slump in full. Ours: a choice, below any recession. */
 export const SLUMP_FROM = 0.005;
 /**
@@ -133,6 +144,11 @@ const PRICE_CAUSES = {
     down: 'People expect prices to rise more slowly',
     effects: ['inflation_anchoring'],
   },
+  costs: {
+    up: 'Companies pay more to make what they sell, so prices rise',
+    down: 'Companies make the same with fewer people, so they can sell it for less',
+    effects: ['cost_price_pass_through'],
+  },
 } as const;
 
 /** Prices stand still and the rate stays at its start. The same answer every month, so it costs nothing. */
@@ -147,6 +163,7 @@ function none(setup: MoneySetup): Money {
     ratePush: 0,
     spendingPush: 0,
     investmentPush: 0,
+    cheaper: 0,
   });
   return { step: () => now };
 }
@@ -171,24 +188,41 @@ function moving(use: Implementation<'money'>, setup: MoneySetup, e: MoneyRules):
   const consumption0 = Math.max(0, setup.consumption0 ?? 0);
   const investment0 = Math.max(0, setup.investment0 ?? 0);
   const toHomes = consumption0 + investment0 > 0 ? consumption0 / (consumption0 + investment0) : 1;
-  const at = { inflation: 0, expected: 0, wishedPrices: 0, wishedGap: 0, felt: 0, priceLevel: 1 };
+  const at = {
+    inflation: 0,
+    expected: 0,
+    wishedPrices: 0,
+    wishedGap: 0,
+    felt: 0,
+    priceLevel: 1,
+    cheaper: 0,
+    /** How far normal unemployment has followed the rise since the start. */
+    normal: 0,
+  };
   const above0 = setup.inflationAbove0?.();
   const months = setup.months ?? 0;
   const line = () => new Float64Array(months + 1);
   const rates = line().fill(rate0);
-  const prices = line().fill(1);
+  const prices = line().fill(setup.pricesTimes ?? 1);
+  const costLevels = line().fill(1);
+  const gaps: number[] = [];
   const parts = {
     prices: line(),
     sales: line(),
     floor: line(),
     slack: line(),
     expectations: line(),
+    costs: line(),
   };
-  const sums = { slack: 0, expectations: 0 };
+  const sums = { slack: 0, expectations: 0, costs: 0 };
 
   function step(month: number, _work: Work, book: Book): MoneyNow {
     // Slack as the literature and the rules measure it: unemployment above its start, written by the labour market this month.
     const gap = book.change('unemploymentRate', month);
+    gaps[month] = gap;
+    // Where unemployment stays high, what counts as normal follows it a little each year (hysteresis, Ball 1999): people long out
+    // of work push pay and prices down less, and the push fades.
+    at.normal += e.follow * ((gaps[month - NORMAL_AFTER] ?? 0) - at.normal);
     // What the rule leans on, as the Fed writes it: last month's GDP against what companies could make, the output gap. Jobs gone
     // because companies need fewer people leave what can be made as it was and no rate brings them back; jobs gone because
     // customers are missing leave goods unsold, and once sales are back at what companies can make the bank stops cutting.
@@ -200,8 +234,16 @@ function moving(use: Implementation<'money'>, setup: MoneySetup, e: MoneyRules):
     at.expected += ((1 - e.anchoring) * at.inflation - at.expected) / 12;
     // A flat Phillips curve: people out of work push prices down a little, and beyond the kink no further, because pay is
     // seldom cut in money terms.
-    const pushed = e.slope * Math.min(gap, e.kink);
-    at.inflation = at.expected + pushed;
+    const pushed = e.slope * Math.min(gap - at.normal, e.kink);
+    // Companies that make the same with fewer people pass a part of the pay they save on to their buyers, over some years. Prices
+    // fall by it against what is made, and the fall is inflation like any other for those who buy and for the bank.
+    const costsBefore = gdp0 > 0 ? 1 - at.cheaper / gdp0 : 1;
+    if (setup.savedPay !== undefined) {
+      at.cheaper += (e.passOn * Math.max(0, setup.savedPay()) - at.cheaper) / PASSED_WITHIN;
+    }
+    const costsNow = gdp0 > 0 ? Math.max(0.01, 1 - at.cheaper / gdp0) : 1;
+    const costs = (costsNow / Math.max(0.01, costsBefore)) ** 12 - 1;
+    at.inflation = at.expected + pushed + costs;
     const before = at.priceLevel;
     at.priceLevel *= (1 + at.inflation) ** (1 / 12);
     // This month's rise of prices, shared between its two parts by their parts of inflation.
@@ -209,6 +251,7 @@ function moving(use: Implementation<'money'>, setup: MoneySetup, e: MoneyRules):
       const rise = at.priceLevel - before;
       sums.slack += (rise * pushed) / at.inflation;
       sums.expectations += (rise * at.expected) / at.inflation;
+      sums.costs += (rise * costs) / at.inflation;
     }
     // The bank's rule on its own slump, smoothed. Below the floor it is kept as a wish, so the rate stays low for longer after.
     at.wishedPrices =
@@ -216,7 +259,9 @@ function moving(use: Implementation<'money'>, setup: MoneySetup, e: MoneyRules):
     // Where inflation stands well above what people expect, a bank that cut for a slump would lose its word: it leans on the
     // output gap in full up to fade above, and not at all from twice that (Brazil 2015-2017).
     const above = above0 === undefined ? 0 : above0 + at.inflation;
-    const leans = Math.min(1, Math.max(0, (2 * e.fade - above) / e.fade));
+    // Smoothly, so that a country near either end doesn't jump when prices move a little.
+    const far = Math.min(1, Math.max(0, (above - e.fade) / e.fade));
+    const leans = 1 - far * far * (3 - 2 * far);
     at.wishedGap =
       e.smoothing * at.wishedGap + (1 - e.smoothing) * weight * leans * e.onSlack * outputGap;
     const ruled = at.wishedPrices + at.wishedGap;
@@ -224,13 +269,15 @@ function moving(use: Implementation<'money'>, setup: MoneySetup, e: MoneyRules):
     const policyRate = Math.max(e.floor, wished);
     if (month <= months) {
       rates[month] = policyRate;
-      prices[month] = at.priceLevel;
+      prices[month] = at.priceLevel * (setup.pricesTimes ?? 1);
       parts.prices[month] = at.wishedPrices;
       parts.sales[month] = at.wishedGap;
       // What the floor (or a rate held for a test) adds: the rest, so that the parts add up to the rate's change.
       parts.floor[month] = policyRate - rate0 - ruled;
       parts.slack[month] = sums.slack;
       parts.expectations[month] = sums.expectations;
+      parts.costs[month] = sums.costs;
+      costLevels[month] = costsNow;
     }
     // Below the floor, buying bonds stands in for part of the cut, up to qe_points.
     const bonds = Math.min(Math.max(0, e.floor - wished), e.bonds);
@@ -245,12 +292,14 @@ function moving(use: Implementation<'money'>, setup: MoneySetup, e: MoneyRules):
     const push = PUSH_PER_EFFECT * e.onGdp * at.felt * gdp0;
     return {
       inflation: at.inflation,
+      // What the rest of the model reads is never scaled by the probe: only the series it shows are.
       priceLevel: at.priceLevel,
       policyRate,
       realRate,
       ratePush: at.felt,
       spendingPush: push * toHomes,
       investmentPush: push * (1 - toHomes),
+      cheaper: at.cheaper,
     };
   }
   function finish(): RunMoney {
@@ -282,12 +331,14 @@ function moving(use: Implementation<'money'>, setup: MoneySetup, e: MoneyRules):
             ]
           : [],
       },
+      costLevel: costLevels,
       priceLevel: {
         values: prices,
         baseline: 1,
         causes: [
           cause('slack', PRICE_CAUSES.slack, parts.slack, 'unemploymentRate'),
           cause('expectations', PRICE_CAUSES.expectations, parts.expectations),
+          cause('costs', PRICE_CAUSES.costs, parts.costs),
         ],
       },
     };

@@ -50,7 +50,7 @@ export function beginDemand(e: Rules, setup: DemandSetup): Demand {
 
   function askFor(
     month: number,
-    { payGap, payGapBy, stillAtWork, atUsualPay }: Work,
+    { payGap, payGapBy, stillAtWork, atUsualPay, pricesGain }: Work,
     badLoans: number,
     money: MoneyNow,
     now: PeopleNow,
@@ -80,6 +80,11 @@ export function beginDemand(e: Rules, setup: DemandSetup): Demand {
     // The rate comes last, so that the sum of today's terms keeps its order.
     const byRate = money.spendingPush;
     const byWorry = -sumOf(now.savedOutOfWorry);
+    // Pay that buys more is spent as pay is.
+    const byPrices = (1 - setup.start.taxOnPay) * pricesGain * (sumOf(setup.start.mpc) / GROUPS);
+    // Debts are owed in money. When prices end lower than people expected, those who owe pay more of what they have and cut
+    // more than those owed to them spend more: Auclert's measure of the whole, per share of the price level.
+    const byDebts = e.fisher * (money.priceLevel - 1) * setup.start.consumption;
     const wantedSpending =
       byJobless +
       byPay +
@@ -89,12 +94,16 @@ export function beginDemand(e: Rules, setup: DemandSetup): Demand {
       byHomes +
       byPolicy +
       byRate +
-      byWorry;
+      byWorry +
+      byPrices +
+      byDebts;
     byBuyer[EVERYONE] =
       -keptOfPay * (moved - extraWork) * (sumOf(setup.start.mpc) / GROUPS) +
       byHomes +
       byPolicy +
-      byRate;
+      byRate +
+      byPrices +
+      byDebts;
     // Companies go by what they sell themselves.
     const slump = (book.change('gdp', month - 1) - now.madeForState) / setup.gdp0;
     // Each further point takes a share of the investment that is left, so it never falls to nothing.
@@ -149,6 +158,8 @@ export function beginDemand(e: Rules, setup: DemandSetup): Demand {
       byTax,
       lostAbroad,
       byRateInvesting: money.investmentPush,
+      byPrices,
+      byDebts,
       byBuyer,
     };
   }

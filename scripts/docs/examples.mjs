@@ -248,7 +248,7 @@ const examples = {
     const lasting = Math.max(spend * d0, Math.min(spend, net * start.mpc[g]));
     const part = (key, m) => cause('consumption', key, m);
     const NAMED = ['jobless', 'pay', 'worry', 'owners', 'rate'];
-    const rest = m => ['ownersAbroad', 'profitsAbroad', 'homes', 'shortage', 'unrest', 'policy'].reduce((sum, key) => sum + part(key, m), 0);
+    const rest = m => ['ownersAbroad', 'profitsAbroad', 'homes', 'shortage', 'unrest', 'prices', 'debts', 'policy'].reduce((sum, key) => sum + part(key, m), 0);
     for (const m of [12, 24, END]) {
       const parts = NAMED.reduce((sum, key) => sum + part(key, m), rest(m));
       if (Math.abs(parts - change('consumption', m)) > 1e8) {
@@ -515,6 +515,83 @@ const examples = {
   },
 };
 
+/** The crises again with these effects switched off. Each set runs once. */
+const switchedOff = new Map();
+const crisesWithout = (...ids) => {
+  const key = ids.join();
+  if (!switchedOff.has(key)) {
+    const off = records.map(one => (ids.includes(one.id) ? { ...one, default: 0 } : one));
+    switchedOff.set(
+      key,
+      Promise.all(CRISES.map(async crisis => compareCrisis(await library.country(crisis.iso3), crisis, episodes, off, sources))),
+    );
+  }
+  return switchedOff.get(key);
+};
+/** Without the extra saving of people in work. */
+const crisesWithoutWorry = () => crisesWithout('precautionary_saving_rise', 'precautionary_saving_rise_later');
+
+/** What rescuing banks does to the debt of the two countries that had to in the model, in points of GDP. */
+const rescued = async () => {
+  const [withIt, without] = await Promise.all([crises(), crisesWithout('bank_rescue_cost_per_bad_loans')]);
+  return ['Greece', 'Spain'].map(name => {
+    const k = withIt.findIndex(c => c.name === name);
+    const debt = one => one.figures.find(f => f.id === 'publicDebt');
+    const [own, other] = [100 * debt(withIt[k]).model, 100 * debt(without[k]).model];
+    return { name, own: own.toFixed(1), other: other.toFixed(1), adds: (own - other).toFixed(1), real: (100 * debt(withIt[k]).real).toFixed(1) };
+  });
+};
+
+/**
+ * Numbers that stand inside a sentence or a table cell, between <!-- n:NAME --> and <!-- /n -->. Each returns the text that
+ * goes there, so the prose keeps in step with the engine as the examples do.
+ */
+const numbers = {
+  async 'rescue-debt'() {
+    const [one, two] = await rescued();
+    const say = ({ name, own, other, real }) => `by ${own} points instead of ${other} in ${name} (${real} really)`;
+    return `${say(one)} and ${say(two)}`;
+  },
+
+  async 'rescue-adds'() {
+    const [one, two] = await rescued();
+    return `${one.adds} and ${two.adds} points`;
+  },
+
+  async 'worry-crises'() {
+    const [withIt, without] = await Promise.all([crises(), crisesWithoutWorry()]);
+    const fall = (c, figures) => -100 * figures.find(f => f.id === 'consumption').model;
+    const shown = x => x.toFixed(1);
+    const parts = withIt.map((c, k) => {
+      const one = c.figures.find(f => f.id === 'consumption');
+      const real = -100 * one.real;
+      const model = fall(c, c.figures);
+      const calm = fall(c, without[k].figures);
+      return { name: c.name, real, model, calm, closer: Math.abs(model - real) < Math.abs(calm - real) };
+    }).filter(p => Number.isFinite(p.real));
+    const the = name => (/^(United|Netherlands|Philippines)/.test(name) ? `the ${name}` : name);
+    const and = items => (items.length < 2 ? items.join('') : `${items.slice(0, -1).join(', ')} and ${items.at(-1)}`);
+    const say = (p, first) =>
+      first
+        ? `${shown(p.model)} points in ${the(p.name)} (${shown(p.calm)} without this saving, ${shown(p.real)} really)`
+        : `${shown(p.model)} in ${the(p.name)} (${shown(p.calm)} without, ${shown(p.real)} really)`;
+    const nearer = parts.filter(p => Math.abs(p.model - p.real) < Math.abs(p.calm - p.real) - 0.05);
+    const away = parts.filter(p => Math.abs(p.model - p.real) > Math.abs(p.calm - p.real) + 0.05);
+    const same = parts.filter(p => !nearer.includes(p) && !away.includes(p));
+    const sentences = [];
+    if (nearer.length > 0) {
+      sentences.push(`household spending now falls by ${and(nearer.map((p, k) => say(p, k === 0)))}, all closer.`);
+    }
+    if (away.length > 0) {
+      sentences.push(`${and(away.map((p, k) => `${k === 0 ? 'In' : 'in'} ${the(p.name)} ${k === 0 ? 'it falls ' : ''}by ${shown(p.model)} (${shown(p.calm)} without, ${shown(p.real)} really)`))}, further away.`);
+    }
+    if (same.length > 0) {
+      sentences.push(`In ${and(same.map(p => the(p.name)))} it makes no difference.`);
+    }
+    return sentences.join(' ');
+  },
+};
+
 const args = process.argv.slice(2);
 if (args.includes('--json')) {
   const months = [0, 1, 6, 12, 24, END];
@@ -526,6 +603,7 @@ if (args.includes('--json')) {
   const pages = ['month', 'work', 'pay', 'spending', 'ranges', 'companies', 'state', 'homes', 'society', 'health', 'crises', 'effects', 'world', 'answers']
     .map(page => `docs/model/${page}.md`)
     .concat('docs/README.md');
+  const inline = /(<!-- n:([\w-]+) -->)[\s\S]*?(<!-- \/n -->)/g;
   const old = [];
   for (const path of pages) {
     const text = await readFile(path, 'utf8');
@@ -538,7 +616,16 @@ if (args.includes('--json')) {
       parts.push(await examples[name]());
     }
     let k = 0;
-    const made = text.replace(marker, (all, open, name, close) => open + parts[k++] + close);
+    let made = text.replace(marker, (all, open, name, close) => open + parts[k++] + close);
+    const said = [];
+    for (const [, , name] of made.matchAll(inline)) {
+      if (!numbers[name]) {
+        throw new Error(`${path}: no number called ${name}`);
+      }
+      said.push(await numbers[name]());
+    }
+    let n = 0;
+    made = made.replace(inline, (all, open, name, close) => open + said[n++] + close);
     if (made === text && !text.includes('<!-- example:')) {
       throw new Error(`${path} has no example between markers`);
     }

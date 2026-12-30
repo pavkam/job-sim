@@ -97,7 +97,7 @@ function shares(iso, data, over) {
   return out;
 }
 
-const facts = []; const checks = []; const CHK = { checked_by: 'job-shock-research-3', checked_on: READ };
+const facts = []; const checks = []; const CHK = { checked_by: 'researcher-3', checked_on: READ };
 const r5 = (x) => +x.toPrecision(5);
 const report = [];
 const kept = [];

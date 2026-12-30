@@ -41,10 +41,28 @@ $$
 
 $$
 \text{balance} = \Delta T - \Delta\text{benefits} - \Delta\text{health} - \Delta\text{police} - \Delta\text{interest} - \text{policy}, \qquad
-D_m = D_{m-1} - \frac{\Delta\text{balance}_m}{12\,\text{GDP}^0}
+D_m = D_{m-1} - \frac{\Delta\text{balance}_m}{12\,\text{GDP}^0} + R_m - R_{m-1}
 $$
 
 - $D$: public debt in points of the first year's GDP. The balance is a yearly rate, so a twelfth of it is added each month.
+- $R$: what the state has paid so far to rescue banks, in points of the first year's GDP, see below. We model it as a financial deal, as when a state buys a part of a bank: it raises the debt at once and stays out of the yearly balance. Its interest is part of the balance.
+
+## Rescuing banks
+
+The more loans go bad, the more of what that costs the banks the state takes over. With $B_m$ the share of all loans that are bad, $\hat B_m$ the highest it has been so far and $B_0$ the share at the start:
+
+$$
+K(B) = \kappa\,B\,\min\Big(1, \max\Big(0,\ \frac{B - \beta/2}{\beta}\Big)\Big), \qquad R_m = K(\hat B_m) - K(B_0)
+$$
+
+- $\beta$: `bank_rescue_threshold`, 11% of loans in high-income countries and 30% in others. That is how many loans were bad at the peak of a typical past crisis ([banks.md](../research/banks.md)).
+- $\kappa$: `bank_rescue_cost_per_bad_loans`, a share of a year of GDP for each 1 of bad loans, 0.56 in high-income countries and 0.49 in others.
+- **Our rule: a slope, not a line.** The state pays nothing up to half of $\beta$, half of the cost at $\beta$ and all of it from one and a half times $\beta$ on. So no single loan decides whether there is a rescue. In a rich country that is nothing up to 5.5% bad loans, 3.1% of GDP at 11% and 9.3% at 16.5%.
+- $K(B_0)$: with the bad loans that banks had before the shock they have lived without a rescue, so only what comes on top counts.
+- **Its interest can be below zero.** The state pays interest on what it borrowed for the rescue, after inflation. In Germany or Japan people expect prices to rise faster than that interest, so the debt from a rescue shrinks a little over the years.
+- **One way it could go.** No state follows such a rule. Rescues begin when banks run out of capital or cash, which these numbers don't know, and the link between bad loans and cost was loose in past crises.
+- **It doesn't undo the cut in lending.** Investment falls by `credit_tightening` as before.
+- **Nothing comes back.** In rich countries states got about half of it back later. The model leaves that out, so the debt is too high in the years after.
 
 ## Example
 
@@ -53,23 +71,24 @@ The United States, 10% of office jobs drawn as lost in 2027, spread evenly over 
 
 | | Month 12 | Month 60 |
 | --- | --- | --- |
-| Tax on pay | −73.5 | −114.0 |
-| Tax on profits | +3.3 | +10.6 |
-| Tax on property | −4.5 | −8.3 |
-| Tax on spending | −7.1 | −3.9 |
-| Benefits and support | +8.4 | +5.4 |
+| Tax on pay | −73.3 | −116.4 |
+| Tax on profits | +2.3 | +9.2 |
+| Tax on property | −4.5 | −9.0 |
+| Tax on spending | −7.1 | −4.0 |
+| Benefits and support | +8.6 | +5.8 |
 | Health care | +0.1 | +0.5 |
-| Police and prisons | +3.2 | +2.3 |
-| Interest | +0.3 | +3.7 |
-| Balance, change | −94 | −127 |
-| Debt, points of GDP | +0.15 | +1.80 |
+| Police and prisons | +3.2 | +2.5 |
+| Interest | +0.5 | +5.7 |
+| Balance, change | −95 | −135 |
+| Debt, points of GDP | +0.28 | +2.80 |
 
-Lower pay costs the state more than the benefits it pays. Profits change by +203 billion, and the tax on them by +10.6 billion.
+Lower pay costs the state more than the benefits it pays. Profits change by +175 billion, and the tax on them by +9.2 billion.
 <!-- /example -->
 
 ## What it leaves out
 
-- The state doesn't react by itself: no cuts, no rescue, no stimulus.
+- Except for rescuing banks the state doesn't react by itself: no cuts, no stimulus.
+- What states get back from the banks they rescued.
 - People too ill to work get no income in the model: the state pays only their health care.
 - What the state pays on new debt doesn't follow the central bank's rate or the markets: it stays at its rate at the start. See [Prices, the central bank and interest rates](money.md).
 
@@ -77,3 +96,4 @@ Lower pay costs the state more than the benefits it pays. Profits change by +203
 
 - Taxes by type at the start: [`prepare`](../../src/engine/model/start.ts).
 - Taxes, benefits, health, police, interest, balance and debt: [`beginState`](../../src/engine/model/state.ts).
+- Bank rescues: [`beginRescue`](../../src/engine/model/rescue.ts).

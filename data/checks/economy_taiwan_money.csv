@@ -1,0 +1,5 @@
+iso3,indicator,category,check,second_source_id,second_value,difference_pct,result,checked_by,checked_on,note
+TWN,policy_rate,,second_source,cbc_tw_press,0.02125,0,agrees,researcher-3,2026-12-30,"The press release raises the discount rate from 2% to 2.125% from 12月18日 (18 December), the same as the key indicators."
+TWN,policy_rate,,range,,,,agrees,researcher-3,2026-12-30,Between 0 and 10%.
+TWN,inflation,,second_source,dgbas_cpi_2025_12,0.0131,26.6,differs_explained,researcher-3,2026-12-30,"The statistics office has prices 1.31% higher in December 2025 than a year before; the IMF's 1.66% is the average of the whole year over the year before, which also counts the higher months early in 2025."
+TWN,monetary_regime,target|none|none,source_reread,,,,no_second_source,researcher-3,2026-12-30,"Read again in the press release: the board changed the policy rate itself, ""to keep prices and the financial system stable"". No other source sorts Taiwan into the IMF's kinds."

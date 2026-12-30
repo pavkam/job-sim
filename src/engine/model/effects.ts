@@ -17,6 +17,11 @@ export const EVIDENCE_ONLY: readonly string[] = [
     `spending_elasticity_${id}_rich`,
     `spending_elasticity_${id}_poorer`,
   ]),
+  // A check on cost_price_pass_through, not a force of its own (data/effects/costs_technology.csv).
+  'cost_disease_relative_price',
+  // Debt payments that the Fisher effect already holds for households, and company debt, which no run weighs yet.
+  'household_debt_payment_rate',
+  'company_debt_payment_rate',
   'alcohol_deaths_after_job_loss',
   'consumption_drop_benefits',
   'fertility_after_job_loss',
@@ -40,6 +45,8 @@ export const EVIDENCE_ONLY: readonly string[] = [
   'construction_cut_business',
   'construction_cut_state',
   'construction_cut_state_late',
+  // Not read by any implementation yet: loans to companies, except those on offices, are left out (docs/model/homes.md).
+  'company_default_output',
   // Not read by any implementation yet (docs/MONEY.md, 2.2).
   'cost_pass_through',
   'shortage_inflation',

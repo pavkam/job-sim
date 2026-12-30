@@ -80,6 +80,7 @@ interface Block<V extends string, Config = unknown> {
 | `answers` | the six policies, through a labour API | — |
 | `housing` | `mortgage_market` (standard), `public_lease_fund`, `family_self_built` | house prices, arrears, rent |
 | `finance` | standard (loans, offices, banks) | bad loans, lending |
+| `rescue` | standard | what the state pays to rescue banks |
 | `markets`, `wealth` | new | prices of shares and bonds, owners' wealth |
 | `society` | standard | inequality, resentment, unrest |
 | `worry` | standard | worry about jobs, what people in work save because of it, and what they leave undone |

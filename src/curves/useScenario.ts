@@ -142,13 +142,15 @@ export function scenarioFor(
   policy: PolicyId | null = null,
 ): Scenario {
   const same = years.from === draft.from && years.to === draft.to;
+  const drawn = same ? draft : respanDraft(draft, { from: years.from, to: years.to });
   return {
     ...emptyScenario(where, years.from, years.to),
-    groups: toShocks(same ? draft : respanDraft(draft, { from: years.from, to: years.to })),
+    groups: toShocks(drawn),
     outputKept: rounded(outputKept, DIAL_STEPS),
     benefits: rounded(benefits, DIAL_STEPS),
     ...(draft.lossesWithin && { lossesWithin: draft.lossesWithin }),
     ...(draft.lossesByOccupation && { lossesByOccupation: draft.lossesByOccupation }),
+    ...(drawn.robotShare && { robotShare: drawn.robotShare }),
     ...(policy && { policy }),
   };
 }

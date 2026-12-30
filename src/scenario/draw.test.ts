@@ -329,6 +329,29 @@ describe('the curves', () => {
     expect(scenarioFor('USA', setup).lossesByOccupation).toEqual(alone);
   });
 
+  test('robots take a part of the jobs lost each year, none where nothing needs hands, and a link keeps it', () => {
+    expect(draw({}).draft.robotShare).toBeUndefined();
+    const { draft } = draw({ robots: { year: 2029, useYears: 17 } });
+    const shares = draft.robotShare!;
+    for (const parts of Object.values(shares)) {
+      expect(parts).toHaveLength(YEARS.length);
+      expect(parts.slice(0, 2)).toEqual([0, 0]);
+      expect(parts.every(part => part >= 0 && part <= 1)).toBe(true);
+    }
+    // Factories need hands, desks hardly do.
+    expect(shares.factory!.at(-1)!).toBeGreaterThan(0.5);
+    expect(shares.office?.at(-1) ?? 0).toBeLessThan(shares.factory!.at(-1)! / 2);
+    const setup = { draft, outputKept: 1, benefits: 1 };
+    expect(decode(encode(setup))).toEqual(setup);
+    expect(scenarioFor('USA', setup).robotShare).toEqual(shares);
+    const without = { ...setup, draft: { ...draft, robotShare: undefined } };
+    expect(sameSetup(setup, without)).toBe(false);
+    // Other years keep the part of each year.
+    const later = scenarioFor('USA', setup, { from: 2028, to: 2047 }).robotShare!.factory!;
+    expect(later.slice(0, -2)).toEqual(shares.factory!.slice(1));
+    expect(later.slice(-2)).toEqual([shares.factory!.at(-1), shares.factory!.at(-1)]);
+  });
+
   test('robots take the published share of what software leaves', () => {
     for (const one of work) {
       expect(one.robots).toBeLessThanOrEqual(1 - one.exposure);

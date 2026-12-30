@@ -21,12 +21,8 @@ const MOVES: Readonly<
   },
   gdp: ({ metrics }) => fall(metrics.gdp),
   consumption: ({ metrics }) => fall(metrics.consumption),
-  // What pay buys: where the run has prices of its own, pay is divided by them.
-  pay: ({ metrics, money }) => {
-    const { values, baseline } = metrics.averagePay;
-    const prices = money?.priceLevel.values;
-    return m => (baseline > 0 ? 1 - values[m]! / (prices?.[m] ?? 1) / baseline : 0);
-  },
+  // Pay is what it buys already, in prices of the start, as the limit measures it: never divided by prices again.
+  pay: ({ metrics }) => fall(metrics.averagePay),
   // Without money of its own the run keeps prices as they were.
   prices: ({ money }) => {
     if (money === undefined) {

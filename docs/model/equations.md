@@ -139,7 +139,7 @@ $$
 \lim_{\varepsilon \to 0} R(\varepsilon) = 2.
 $$
 
-A kink at the start would leave $R$ at a distance from 2. Curvature (the wage curve is a power, taxes on pay follow pay to the power `tax_elasticity`) makes $R(\varepsilon) - 2$ shrink in proportion to $\varepsilon$, so the proof asks that halving $\varepsilon$ nearly halves the distance, and that at the finest step, $\varepsilon = 0.00025$, it is below 0.05. A wider bar would let a kink through; a finer step only shows the limit closer. In Japan the curvature is the largest of the six countries tried: $R(0.001) = 1.95$ for GDP after three years.
+A kink at the start would leave $R$ at a distance from 2. Curvature (the wage curve is a power, taxes on pay follow pay to the power `tax_elasticity`) makes $R(\varepsilon) - 2$ shrink in proportion to $\varepsilon$, so the proof asks that halving $\varepsilon$ nearly halves the distance, and reads the limit with that first-order term taken out (Richardson): $|2R(\varepsilon) - R(2\varepsilon) - 2| < 0.05$ at the finest step, $\varepsilon = 0.00025$. Where a change is a small difference of larger parts, $R$ itself is still far from 2 there although nothing has a kink: Nigeria's debt after five years, which rose and fell again, gives $R$ = 1.51, 1.78, 1.89, 1.95, 1.97 as $\varepsilon$ halves from 0.0005, and the extrapolated limit 2.05 at the finest step of the proof. A wider bar would let a kink through; a finer step only shows the limit closer. In Japan the curvature is the largest of the six countries tried: $R(0.001) = 1.95$ for GDP after three years.
 
 ## Where the model ends
 
@@ -187,7 +187,7 @@ Not an identity: a lost job takes what it made (for $k < 1$) and the pay its peo
 
 Direction and bounds of jobs, pay and benefits ([Losing and finding work](work.md), [Pay](pay.md)). Proofs in [labour.test.ts](../../src/engine/proofs/labour.test.ts). $W_{g,m}$ is pay in group $g$, $J^{\text{new}}_m$ the new jobs filled, $c_g$ the share of the group's starting jobs drawn as new.
 
-**W1. A loss of jobs alone never raises pay.** By the wage curve $W^*_h = (u_h / u^0_h)^{\beta}$ with $\beta < 0$ (`wage_curve`), pay follows the unemployment of those who look for a group's jobs. A loss only adds people who look and takes jobs away, so $u_h \ge u^0_h$ and, with output kept at most 1, $W_{g,m} \le W_{g,0}$ for every group. Evidence for the curve (Blanchflower and Oswald); the bound follows from its sign.
+**W1. A loss of jobs alone never raises the pay the labour market sets.** By the wage curve $W^*_h = (u_h / u^0_h)^{\beta}$ with $\beta < 0$ (`wage_curve`), pay follows the unemployment of those who look for a group's jobs. A loss only adds people who look and takes jobs away, so $u_h \ge u^0_h$ and, with output kept at most 1, $W_{g,m} \le W_{g,0}$ for every group. Evidence for the curve (Blanchflower and Oswald); the bound follows from its sign. $W$ here is that pay (marketPay); what it buys can rise as goods get cheaper, by W1b and W1c below.
 
 **W2. No more new jobs are filled than were drawn**: $J^{\text{new}}_m \le \sum_g P_{g,0} \sum_{t \le m} c_{g,t}/12$, up to one person a group and month. Identity: a drawn job is filled at most once.
 
@@ -215,6 +215,22 @@ with $j$ labour income from the number of jobs alone and $w$ labour income per j
 **W10. With nobody fallen back the gap changes nothing**: no shock gives the same run for every $g$, and with a shock the months before anyone falls back are the same too. Identity.
 
 **W11. A lost job costs $p$ once**: the labour income the gap takes is in the ratio $(1 - p_1)/(1 - p_2)$ between two $p$ (Mexico, $p$ 0 and 0.2, within 1%). Identity. That who is hired back from informal work takes $p$ once, on the new job, is in the code and not tested on its own.
+
+## Prices
+
+Cheaper goods and the price level ([Prices, the central bank and interest rates](money.md)). Proofs in [prices.test.ts](../../src/engine/proofs/prices.test.ts). Every amount in dollars is in prices of the start. With $W^{\text{mkt}}_{g,m}$ the pay the labour market sets, $W_{g,m}$ the pay shown, $c_m$ the price level from cheaper goods alone (`costLevel`, 1 at the start) and $Y^0$ GDP at the start:
+
+**W1b. Cheaper goods only raise what pay buys**: $W_{g,m} = W^{\text{mkt}}_{g,m} / c_{m-1}$, one month late, and $W = W^{\text{mkt}}$ where a country has no money of its own in the model. A series that divided by prices twice, or took start prices on one side and prices of the month on the other, would fail it. Identity.
+
+**W1c. Prices fall by at most what companies save, less what the machines cost them**: after a loss alone, $c_m \le 1$ and $Y^0 (1 - c_m) \le \max\big(0,\ Y_L^0 - (Y_{L,m} - \Delta Y_{L,m}|_{\text{prices}}) - C^M_m\big)$, with $C^M_m \ge 0$ what AI and robots cost the companies that use them a year, read back from GDP's cause $\Delta Y_m|_{\text{machines}} = -s_M\,C^M_m$, $s_M$ the share bought abroad (`machine_import_share`). What the machines cost is paid to those who make and run them: the part made at home stays in GDP as their income, the part bought abroad leaves GDP and profits alike, so C7 still holds. Identity; how much of the saving is passed on, and what the machines cost (`automation_cost_share_ai`, `automation_cost_share_robots`), are evidence (money.md).
+
+**N1. A price level that is only scaled changes nothing real.** With every price halved from the start and nothing else changed (a probe of the engine), every series and every count of people is the same, in the United States, Germany, Brazil and Japan. Money is a veil. The probe reaches only the price level the model shows, never what it reads, so N1 shows that no series mixes prices of the start with money of the month. That debts fixed in money weigh more when prices fall is D2p to D4p. Identity.
+
+**D2p. The state's debt weighs more by exactly the fall of prices**: its part due to prices is $\sum_{k \le m} D_{k-1}\,(P_{k-1}/P_k - 1)$, $D$ the debt as a share of GDP at the start, $P$ the price level. C12 takes this part out. Identity.
+
+**D3p. Those who owe spend less where prices end lower**: the part of spending due to debts is $\varphi\,(P_m - 1)\,C^0$, $C^0$ spending at the start, $\varphi$ = `fisher_consumption_elasticity` (Auclert). Identity of the rule; $\varphi$ is evidence.
+
+**D4p. Lower prices never make fewer home loans fail**: equity counts at $(1 + h_m)\,P_m - 1$, so the part of mortgage defaults due to prices is 0 while prices haven't moved and never below 0 while $P_m < 1$. Identity.
 
 ## Informal work
 
