@@ -613,6 +613,7 @@ export function beginRun(
       return Math.exp(sumOfWorth(worthNow));
     },
     buysAbroad,
+    pricesApart: () => worthNow.pricesApart ?? 0,
     // Read from the month before: output runs after money.
     savedPay: () => production.savedPay(),
     gap: () => production.gap(),

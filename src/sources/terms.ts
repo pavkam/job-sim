@@ -152,6 +152,16 @@ export const TERMS: readonly Terms[] = [
     credit: 'UNdata, United Nations Statistics Division, and Population Division',
   },
   {
+    id: 'usafacts',
+    name: 'USAFacts',
+    publisher: /^USAFacts$/,
+    licence: 'Creative Commons Attribution-ShareAlike 4.0 (CC BY-SA 4.0)',
+    url: 'https://usafacts.org/terms-and-conditions/',
+    asks: 'Their own content may be used when USAFacts is named with the page, and what is built from it is passed on under the same licence. Nothing may suggest that they endorse the use.',
+    credit: 'USAFacts, with the address of the page; the numbers are from the US Census Bureau',
+    changed: CHANGED,
+  },
+  {
     id: 'eba',
     name: 'European Banking Authority',
     publisher: /^European Banking/,

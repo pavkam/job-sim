@@ -137,7 +137,6 @@ const YEARS: readonly RegExp[] = [
   /CIA World Factbook [\d.]+ \((\d{4})\)/,
   /^WIOD (\d{4}) against/,
   /medium variant, (\d{4})/,
-  /\(WITS (\d{4})\)/,
   /\b[A-Z]{2}(?:\.[A-Z0-9]+){2,} (\d{4})\./,
   /same year (\d{4})/i,
 ];

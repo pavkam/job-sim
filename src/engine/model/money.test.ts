@@ -31,6 +31,7 @@ const RULES: Record<string, number> = {
   cost_price_pass_through: 0.85,
   household_loan_years: 18,
   pay_never_cut: 0.28,
+  pay_adjust_months: 12,
 };
 const effects = { of: (id: string) => RULES[id]! } as unknown as Effects;
 /**
@@ -401,5 +402,35 @@ describe('money', () => {
     expect(unknown.finish!().policyRate).toBeUndefined();
     const alone = begin(followingCurrency('peg', undefined, {}, { follows: 'USD' }), setup);
     expect(alone.step(1, NOBODY_INFORMAL, bookWith(0)).expectedRate(1)).toBeUndefined();
+  });
+
+  /** Nothing happens here, but prices where the money is decided moved by `there` for good. How far prices here are from them, by month. */
+  const tiedTo = (there: number, months: number, more: Partial<MoneySetup> = {}): number[] => {
+    const money: Money = begin(CURRENCIES.peg, {
+      ...setup,
+      madeAtHome: 0.7,
+      buysAbroad: () => Math.exp(money.told().homePrices - there),
+      pricesApart: () => money.told().homePrices - there,
+      ...more,
+    });
+    return Array.from({ length: months }, (_, m) => {
+      money.step(m + 1, NOBODY_INFORMAL, bookWith(0));
+      return money.told().homePrices - there;
+    });
+  };
+
+  it('X12 brings prices of who is tied level with those of its anchor, and stops there', () => {
+    for (const there of [-0.15, -0.03, 0.03, 0.15]) {
+      // Also where pay is hardly ever cut: it takes longer, and ends at the same place.
+      for (const usualRise of [1, 0]) {
+        const apart = tiedTo(there, 1200, { usualRise });
+        expect(Math.abs(apart[119]!)).toBeLessThan(Math.abs(there) / 2);
+        expect(Math.abs(apart[1199]!)).toBeLessThan(1e-4);
+        // It never swings to the other side by more than a tenth of the way.
+        expect(Math.max(...apart.map(one => (one * there) / there ** 2))).toBeLessThan(0.1);
+      }
+    }
+    // Nothing moved there: nothing moves here.
+    expect(tiedTo(0, 60).every(one => one === 0)).toBe(true);
   });
 });

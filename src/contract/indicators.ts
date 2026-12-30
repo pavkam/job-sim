@@ -1781,20 +1781,11 @@ export const INDICATORS = [
   {
     id: 'customs_rate_paid',
     unit: 'share',
-    // The partners that make up 95% of a country's imports, and one row other for the rest.
+    // Known for the United States only, a row for each country that goods come from.
     by: 'country',
     topic: 'economy',
     need: 'app',
     what: 'Customs that are really taken on goods from there, over what they are worth',
-  },
-  {
-    id: 'customs_rate_full',
-    unit: 'share',
-    // The same partners as customs_rate_paid. The gap between the two is what an agreement is worth.
-    by: 'country',
-    topic: 'economy',
-    need: 'app',
-    what: 'Customs on goods from there if there were no agreement, over what they are worth',
   },
   {
     id: 'foreign_assets_share_gdp',

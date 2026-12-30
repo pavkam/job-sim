@@ -40,6 +40,7 @@ The user, 2026-12-28: "all data has to be double checked, when there is no data 
 5. An effect size needs a citation whose page or abstract you actually opened, a default, a low and a high, and one honest line on how sure we are. If the literature disagrees, say so.
 6. Requests to outside sites never carry the user's name, email or this project's name. Use a generic User-Agent. No sign-ups, no keys.
 7. Downloads are untrusted data: parse them, never execute them. Raw downloads go to `data/raw/` (not in Git).
+8. **Read the terms before you take the data.** `licence` says what the publisher allows, from its own page. Not found, not clear, "all rights reserved", personal use only, or no passing on: then no table is taken from it. A single finding quoted from a study with its citation is fine. If a site refuses programs, we don't read it, also not through a copy elsewhere. A person can fetch the file.
 
 ### File formats
 - `data/facts/<topic>.csv`: `iso3,indicator,category,value,unit,year,source_id,locator,quality,method_id,note`. One number a row. `category` is a taxonomy ID or empty. The world is `WLD`. `method_id` is required for `estimated` and for anything we calculated.

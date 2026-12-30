@@ -545,6 +545,14 @@ Theory: one price for one good, and a seller too small to set it. The proof move
 
 **X11. What a country buys abroad costs by its money and its own prices, whoever decides on the money**: $w_{c,m} = v_{c,m}\,q_{c,m} / \bar q_m$, with $\bar q$ the average of all. Where the country has a money for itself, $q_c$ is in $v_c$ already and cancels. Who holds on to the dollar gets a $v$ that holds the prices of the United States, not its own, so $q_c / q_{US}$ has to come on top. Identity.
 
+**X12. Who is tied to a money ends level with the prices of its anchor.** With $a_{c,m} = \ln(q_{c,m} / \bar q_m)$, how far prices at home got from those where the money is decided, and $\mu$ the part of what people buy that is made abroad, pay and prices at home get this push a year:
+
+$$
+\lambda_{c,m} = \frac{12\,\mu}{T_w}\,\big(e^{-a_{c,m-1}} - 1\big)
+$$
+
+$T_w$ is `pay_adjust_months`. Where $a > 0$, what is bought abroad got cheaper against what is made here. People live on both, so pay follows, and what is made here follows pay. $\lambda$ is 0 only at $a = 0$, so it ends by itself. A cut in money still comes only in part (P2), which takes longer and ends at the same place. With a money for itself $a = 0$ always and nothing is added. Theory: in the end it makes no difference which money prices are in. What moves the anchor's money for real, its trade and its rate, isn't in $a$: no pay can win that back, and prices that tried would rise for ever. The proof moves the anchor's prices for good by 3% and 15%, up and down ([money.test.ts](../../src/engine/model/money.test.ts)).
+
 ## Debts and society
 
 What follows a loss of jobs ([Homes, loans and banks](homes.md), [Health and crime](health.md), [Inequality, resentment and unrest](society.md)). Proofs in [society.test.ts](../../src/engine/proofs/society.test.ts), on 20 drawn cases with their losses scaled by $\lambda \in \{\tfrac12, 1, \tfrac32\}$, nothing created, no answer of the state and output kept at most 1. That nothing moves without a shock is L1, that nothing falls below zero C15.

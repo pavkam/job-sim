@@ -1,6 +1,6 @@
 # The test bench
 
-Made by npm run bench on 2026-12-30, commit 59a0982b ("The examples and the bench, made with one world price for fuel, ores and food"). The engine against what was measured, or against the range of studies. Nothing here passes or fails: a number moves with each change, and history.csv keeps every run. "fitted": one of our numbers was chosen with this in view, so that it fits proves little.
+Made by npm run bench on 2026-12-30, commit 81ee84b2 ("Pay follows what people live on, so who is tied to a money ends level with its prices"). The engine against what was measured, or against the range of studies. Nothing here passes or fails: a number moves with each change, and history.csv keeps every run. "fitted": one of our numbers was chosen with this in view, so that it fits proves little.
 
 | Bench | Case | Figure | Engine | Real | Studies | Distance | |
 | --- | --- | --- | --- | --- | --- | --- | --- |

@@ -117,6 +117,8 @@ export interface MoneySetup {
   readonly worth?: (month: number) => number;
   /** How much more it buys abroad against what is made here, once `worth` was asked. Its worth where nobody tells. */
   readonly buysAbroad?: () => number;
+  /** How far prices here moved from those where the money is decided, as a logarithm, as of last month. 0 where they are the same. */
+  readonly pricesApart?: () => number;
   /**
    * What tenants pay less, after inflation, as of last month: a share of all that households spend. Undefined where nobody knows what
    * they pay.
@@ -150,6 +152,8 @@ export function readMoneyRules(effects: Effects) {
     /** How far off a bank's own reading of unsold goods may be, as a share of GDP. */
     gapUnsure: Math.max(1e-6, effects.of('bank_gap_unsure')),
     passOn: effects.of('cost_price_pass_through'),
+    /** Months until pay has followed what it follows. */
+    payMonths: Math.max(1, effects.of('pay_adjust_months')),
     /** Months of a gap between the rates of two banks that people reckon with, all added up while it fades. */
     gapLasts: effects.of('rate_gap_lasts_months'),
     /** The share of cuts of pay in money that never come. */
@@ -224,6 +228,11 @@ const PRICE_CAUSES = {
     up: 'The country’s money is worth less, so what comes from abroad costs more',
     down: 'The country’s money is worth more, so what comes from abroad costs less',
     effects: ['cost_price_pass_through', 'trade_price_years'],
+  },
+  level: {
+    up: 'Prices fell behind those of the countries that share this money or set its worth, so pay and prices catch up',
+    down: 'Prices got ahead of those of the countries that share this money or set its worth, so pay and prices follow them down',
+    effects: ['pay_adjust_months', 'pay_never_cut'],
   },
   rents: {
     up: 'Rents rise more, or fall less, than other prices',
@@ -333,9 +342,10 @@ function moving(
     pay: line(),
     costs: line(),
     imports: line(),
+    level: line(),
     rents: line(),
   };
-  const sums = { slack: 0, expectations: 0, pay: 0, costs: 0, imports: 0 };
+  const sums = { slack: 0, expectations: 0, pay: 0, costs: 0, imports: 0, level: 0 };
   let told = QUIET;
 
   function step(month: number, { paySaved }: Work, book: Book): MoneyNow {
@@ -384,8 +394,15 @@ function moving(
     // Pay follows these prices, or companies would sell for less than it costs them to make things. It can fall behind by as much as
     // it usually rises and nobody gets less money. Beyond that it takes cuts, and a part of those never comes, nor does that part of
     // the fall of prices. Prices that already fall for lower pay use up the same room.
-    const cuts = Math.max(0, -(at.expected + asked + byPay) - Math.max(0, setup.usualRise ?? 0));
-    const pushed = asked < 0 ? Math.min(0, asked + e.neverCut * cuts) : asked;
+    // Pay also follows what people live on, a part of which is made abroad. Where prices here got ahead of those where the money is
+    // decided, that part got cheaper for them, so pay and prices here come down until they are level again. With a money of its own
+    // that is never so: what prices do here is in what the money is worth.
+    const living = ((1 - home) * (Math.exp(-(setup.pricesApart?.() ?? 0)) - 1) * 12) / e.payMonths;
+    const wanted = asked + living;
+    const cuts = Math.max(0, -(at.expected + wanted + byPay) - Math.max(0, setup.usualRise ?? 0));
+    const kept = wanted < 0 ? Math.min(-wanted, e.neverCut * cuts) : 0;
+    const pushed = asked + (asked < 0 ? (kept * asked) / Math.min(asked, wanted) : 0);
+    const follows = wanted + kept - pushed;
     // What is bought abroad is paid in other moneys. Where this one is worth less, it costs more, and that reaches the shops as
     // any cost does.
     const value = setup.worth?.(month) ?? 1;
@@ -397,7 +414,7 @@ function moving(
     /** What is made here alone costs this much of the start to make. */
     const homeCost = levelAt(at.cheaper + at.cheaperByPay);
     /** The rise of everything but rent. */
-    const inflation = at.expected + pushed + byPay + costs + imports;
+    const inflation = at.expected + pushed + follows + byPay + costs + imports;
     const before = at.priceLevel;
     at.priceLevel *= (1 + inflation) ** (1 / 12);
     // What people and the bank see holds the rents too. Those of this month come after prices, so it is last month's.
@@ -418,6 +435,7 @@ function moving(
       sums.pay += (rise * byPay) / inflation;
       sums.costs += (rise * costs) / inflation;
       sums.imports += (rise * imports) / inflation;
+      sums.level += (rise * follows) / inflation;
     }
     const { together, anchor } = setup.abroad?.() ?? {};
     rate0 = known ?? anchor?.rate ?? 0;
@@ -456,6 +474,7 @@ function moving(
       parts.pay[month] = sums.pay;
       parts.costs[month] = sums.costs;
       parts.imports[month] = sums.imports;
+      parts.level[month] = sums.level;
       parts.rents[month] = at.priceLevel * (withRents - 1) * (setup.pricesTimes ?? 1);
       costLevels[month] = costLevel;
       homePrices[month] = (at.priceLevel * homeCost) / costLevel;
@@ -577,6 +596,10 @@ function moving(
           cause('expectations', PRICE_CAUSES.expectations, parts.expectations),
           cause('costs', PRICE_CAUSES.costs, parts.costs),
           cause('imports', PRICE_CAUSES.imports, parts.imports),
+          // A country with a money for itself has nobody to be level with.
+          ...(kind === 'target' || kind === 'unknown'
+            ? []
+            : [cause('level', PRICE_CAUSES.level, parts.level)]),
           ...(setup.savedOnRent ? [cause('rents', PRICE_CAUSES.rents, parts.rents)] : []),
         ],
       },
