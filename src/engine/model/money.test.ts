@@ -85,6 +85,7 @@ describe('money', () => {
       spendingPush: 0,
       investmentPush: 0,
       cheaper: 0,
+      costLevel: 1,
     });
     expect(money.step(2, {} as Work, {} as Book)).toBe(first);
     expect(() => beginMoney('basket', { policyRate0: () => 0.04 })).toThrow(/needs the effects/);

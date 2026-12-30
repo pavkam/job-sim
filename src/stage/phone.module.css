@@ -393,6 +393,11 @@
 }
 
 @media (max-width: 359px) {
+  /* What prices are against needs the whole width. */
+  .swipe > dl {
+    flex-basis: 100%;
+  }
+
   .controls {
     gap: 4px;
   }

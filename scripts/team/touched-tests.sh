@@ -7,5 +7,5 @@ if touched data scripts/build-data; then
 fi
 # A new number for an effect changes every run, so it can break the engine's tests as much as new code can. About 80 seconds.
 if touched src/engine src/contract src/scenario data/effects data/facts data/ties data/taxonomy; then
-  npx vitest run --project logic src/engine/model src/scenario || { echo "A test of the engine fails, see above. If the new number is right, mend the test in the same landing."; exit 1; }
+  npx vitest run --project logic src/engine/model src/engine/contrast.test.ts src/scenario || { echo "A test of the engine fails, see above. If the new number is right, mend the test in the same landing."; exit 1; }
 fi

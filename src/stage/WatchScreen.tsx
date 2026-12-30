@@ -1144,7 +1144,10 @@ function Counters({ run, clock, cast: { layout, peoplePerFigure }, units, onOpen
               <InOther
                 said={amount(other.run.people[node]![entry]!, fine ? 'word' : 'short')}
                 room={lettersIn(room)}
-                doubted={otherBorrowed.includes(id) && other.run.people[node]![entry]! > 0}
+                // Two futures of one country rest on the same studies, and its own number says so already.
+                doubted={
+                  isPair && otherBorrowed.includes(id) && other.run.people[node]![entry]! > 0
+                }
               />
             )}
             {fine && unit !== undefined && (

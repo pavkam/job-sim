@@ -542,6 +542,46 @@ const rescued = async () => {
   });
 };
 
+
+/** A run of a country with the given records: every group loses `lost` of its jobs in the first year, or a story is followed. */
+const runOf = async (iso3, { lost, kept, story, rows = records, from = YEAR, years = YEARS }) => {
+  const place = await library.country(iso3);
+  if (story) {
+    const { draft } = STORIES.find(s => s.id === story);
+    const one = { ...emptyScenario(iso3, draft.from, draft.to), groups: toShocks(draft), outputKept: kept, benefits: 1 };
+    return simulate(place, one, rows, TAXONOMY);
+  }
+  const shares = Array.from({ length: years }, (_, k) => (k === 0 ? lost : 0));
+  const shock = { lost: shares, created: shares.map(() => 0), pay: shares.map(() => 1) };
+  const one = { ...emptyScenario(iso3, from, from + years - 1), outputKept: kept, groups: Object.fromEntries(GROUP_IDS.map(id => [id, shock])) };
+  return simulate(place, one, rows, TAXONOMY);
+};
+const lastOf = (r, id) => r.metrics[id].values.at(-1);
+const fallOf = (r, id, m) => 1 - (m === undefined ? lastOf(r, id) : r.metrics[id].values[m]) / r.metrics[id].baseline;
+const riseOf = (r, id) => lastOf(r, id) / r.metrics[id].baseline - 1;
+const NAMES = { USA: 'the United States', DEU: 'Germany', JPN: 'Japan', GRC: 'Greece', ESP: 'Spain', BRA: 'Brazil', SWE: 'Sweden', NGA: 'Nigeria' };
+const andList = items => (items.length < 2 ? items.join('') : `${items.slice(0, -1).join(', ')} and ${items.at(-1)}`);
+const p1 = x => `${(100 * x).toFixed(1)}%`;
+const p2 = x => `${(100 * x).toFixed(2)}%`;
+
+/** GDP lost for each point of unemployment after five years, a one-off loss of 10% of all jobs, in six countries. */
+const OKUN = ['USA', 'DEU', 'JPN', 'GRC', 'ESP', 'BRA'];
+let okunDone;
+const okun = () =>
+  (okunDone ??= (async () => {
+    const at = {};
+    for (const kept of [0, 0.5, 0.8]) {
+      at[kept] = {};
+      for (const iso3 of OKUN) {
+        const r = await runOf(iso3, { lost: 0.1, kept });
+        const points = 100 * (lastOf(r, 'unemploymentRate') - r.metrics.unemploymentRate.baseline);
+        at[kept][iso3] = (100 * fallOf(r, 'gdp')) / points / 100;
+      }
+    }
+    return at;
+  })());
+const span = values => `${p2(Math.min(...values))} to ${p2(Math.max(...values))}`;
+
 /**
  * Numbers that stand inside a sentence or a table cell, between <!-- n:NAME --> and <!-- /n -->. Each returns the text that
  * goes there, so the prose keeps in step with the engine as the examples do.
@@ -558,6 +598,62 @@ const numbers = {
     return `${one.adds} and ${two.adds} points`;
   },
 
+
+  async 'okun'() {
+    const at = await okun();
+    const studies = [0.0061, 0.0102];
+    const low = OKUN.filter(iso3 => at[0.8][iso3] < studies[0]).map(iso3 => NAMES[iso3]);
+    return [
+      `GDP falls for each point of unemployment after five years by ${span(Object.values(at[0]))} in ${andList(OKUN.map(c => NAMES[c]))} if nothing of the output is kept, by ${span(Object.values(at[0.5]))} if half is kept, and by ${span(Object.values(at[0.8]))} at our preset of 80%.`,
+      `Studies find ${p2(studies[0])} to ${p2(studies[1])}.`,
+      low.length > 0 ? `At our preset the model is below that in ${andList(low)}.` : 'At our preset every country lies within it or above.',
+    ].join(' ');
+  },
+
+  async 'kept-usa'() {
+    const runs = {};
+    for (const kept of [1, 0.8, 0.5, 0]) {
+      runs[kept] = await runOf('USA', { lost: 0.1, kept });
+    }
+    const end = kept => p1(fallOf(runs[kept], 'gdp'));
+    const first = kept => p1(fallOf(runs[kept], 'gdp', 12));
+    return `In the United States, with 10% of jobs lost in ${YEAR}, GDP ends ${end(0.8)} lower if 80% is kept (${end(1)} with all of it), ${end(0.5)} at half and ${end(0)} if nothing is kept. In the first year: ${first(0.8)} lower at 80% kept, ${first(0.5)} at half, ${first(0)} at nothing.`;
+  },
+
+  async 'kept-deu'() {
+    const end = {};
+    for (const kept of [1, 0.8, 0.5, 0]) {
+      end[kept] = p1(fallOf(await runOf('DEU', { lost: 0.1, kept }), 'gdp'));
+    }
+    return `${end[1]} lower with everything kept, ${end[0.8]} at 80%, ${end[0.5]} with half, ${end[0]} with nothing`;
+  },
+
+  async 'kept-above'() {
+    const out = [];
+    for (const iso3 of ['USA', 'DEU']) {
+      const [at80, at200] = [await runOf(iso3, { story: 'desk', kept: 0.8 }), await runOf(iso3, { story: 'desk', kept: 2 })];
+      out.push(`${p1(fallOf(at80, 'gdp'))} lower in ${NAMES[iso3]} at 80% and ${p1(fallOf(at200, 'gdp'))} at 200%`);
+    }
+    return `With "Software takes the desk work" it ends ${andList(out)}`;
+  },
+
+  async 'informal-looking'() {
+    const end = {};
+    for (const share of [0, 0.5, 1]) {
+      const rows = records.map(one => (one.id === 'informal_still_looking' ? { ...one, default: share } : one));
+      end[share] = p1(fallOf(await runOf('NGA', { story: 'desk', kept: KEPT, rows }), 'gdp'));
+    }
+    return `In the story "Software takes the desk work" the GDP of Nigeria ends ${end[0]} lower if they don't, ${end[0.5]} if half of them do, which is our default, and ${end[1]} if all do`;
+  },
+
+  async 'pay-in-time'() {
+    const out = [];
+    for (const iso3 of ['USA', 'SWE']) {
+      const rise = riseOf(await runOf(iso3, { story: 'inTime', kept: KEPT }), 'averagePay');
+      out.push(`${p1(Math.abs(rise))} ${rise >= 0 ? 'higher' : 'lower'} in ${NAMES[iso3]}`);
+    }
+    return `Average pay still ends ${andList(out)} in the story "New jobs come in time"`;
+  },
   async 'worry-crises'() {
     const [withIt, without] = await Promise.all([crises(), crisesWithoutWorry()]);
     const fall = (c, figures) => -100 * figures.find(f => f.id === 'consumption').model;
@@ -602,7 +698,7 @@ if (args.includes('--json')) {
   await prepareGhana();
   const pages = ['month', 'work', 'pay', 'spending', 'ranges', 'companies', 'state', 'homes', 'society', 'health', 'crises', 'effects', 'world', 'answers']
     .map(page => `docs/model/${page}.md`)
-    .concat('docs/README.md');
+    .concat('docs/README.md', 'docs/MODEL.md');
   const inline = /(<!-- n:([\w-]+) -->)[\s\S]*?(<!-- \/n -->)/g;
   const old = [];
   for (const path of pages) {
@@ -626,7 +722,7 @@ if (args.includes('--json')) {
     }
     let n = 0;
     made = made.replace(inline, (all, open, name, close) => open + said[n++] + close);
-    if (made === text && !text.includes('<!-- example:')) {
+    if (made === text && !text.includes('<!-- example:') && !text.includes('<!-- n:')) {
       throw new Error(`${path} has no example between markers`);
     }
     if (made !== text) {

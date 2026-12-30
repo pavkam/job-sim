@@ -17,15 +17,17 @@ export function InOther({
   return (
     other && (
       <>
-        <p className={styles.inOther} title={other.name}>
-          <i aria-hidden="true" />
-          <span aria-hidden="true">
+        {/* One line, read as a whole: who can't see the stroke hears the name of the run instead of "the other". */}
+        <p
+          className={styles.inOther}
+          title={other.name}
+          role="img"
+          aria-label={`${said} in ${other.name}${doubted ? ', likely fewer' : ''}`}
+        >
+          <i />
+          <span>
             {said}
             <span className={styles.which}>{whereWords(other, said, room)}</span>
-          </span>
-          <span className={styles.unseen}>
-            in {other.name}: {said}
-            {doubted && ', likely fewer'}
           </span>
         </p>
         {/* A line of its own, so that the stroke stands beside the number only. */}

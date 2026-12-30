@@ -1,6 +1,6 @@
 import { expect, test } from 'vitest';
 import type { PriceCrisis } from '../contract';
-import { againstNone, behindPrices, sayPrices } from './priceWords';
+import { againstNone, behindClose, behindPrices, sayPrices } from './priceWords';
 
 const crisis = (over: Partial<PriceCrisis>): PriceCrisis => ({
   iso3: 'GRC',
@@ -32,6 +32,12 @@ test('where the model comes close and where it misses follows from the numbers',
     'It comes close in Greece and Spain. In the United States its prices end too low. In Japan its prices end too high. There people came to expect falling prices, and the model doesn’t know that.',
   );
   expect(sayPrices([greece])).toBe('It comes close in Greece.');
+  const { what, steps } = behindClose([greece, spain, usa, japan]);
+  expect(what).toBe('In 2 of 4 real crises the prices of the model end close to the real ones.');
+  // -10% against -12%, and -10% against +4%.
+  expect(steps.map(({ text }) => text)).toEqual(
+    expect.arrayContaining(['Greece: 2.0 points too high.', 'United States: 14 points too low.']),
+  );
 });
 
 test('the sheet says both numbers, what they are held against, and whether the rule was set by them', () => {

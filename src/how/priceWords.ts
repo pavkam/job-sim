@@ -31,12 +31,13 @@ const TOO_HIGH_BECAUSE: Readonly<Record<string, string>> = {
   JPN: 'There people came to expect falling prices, and the model doesn’t know that.',
 };
 
+function missOf(crisis: PriceCrisis): number {
+  const { model, real } = againstNone(crisis);
+  return model - real;
+}
+
 /** Where the model comes close and where it doesn't. Follows from the numbers, never by hand. */
 export function sayPrices(crises: readonly PriceCrisis[]): string {
-  const missOf = (crisis: PriceCrisis) => {
-    const { model, real } = againstNone(crisis);
-    return model - real;
-  };
   const close = crises.filter(crisis => Math.abs(missOf(crisis)) <= CLOSE);
   const tooLow = crises.filter(crisis => missOf(crisis) < -CLOSE);
   const tooHigh = crises.filter(crisis => missOf(crisis) > CLOSE);
@@ -92,3 +93,20 @@ export const behindWorst = ({ name, from, to, worst, records }: PriceCrisis): Ex
     ['The year with the highest unemployment, against the first year.'],
     records.filter(({ indicator }) => indicator === 'unemployment_rate_national'),
   );
+
+/** For the sheet of "It comes close in Greece and Spain". */
+export function behindClose(crises: readonly PriceCrisis[]): Explanation {
+  const close = crises.filter(crisis => Math.abs(missOf(crisis)) <= CLOSE).length;
+  return sheetOf(
+    'Where prices come close',
+    `In ${close} of ${crises.length} real crises the prices of the model end close to the real ones.`,
+    [
+      `Close means at most ${CLOSE * 100} points apart at the end, against prices without the crisis. We chose that limit.`,
+      ...crises.map(
+        crisis =>
+          `${crisis.name}: ${pointsOf(Math.abs(missOf(crisis)))} points ${missOf(crisis) < 0 ? 'too low' : 'too high'}.`,
+      ),
+      'The records are behind the numbers in the table below.',
+    ],
+  );
+}

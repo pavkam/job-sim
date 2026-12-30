@@ -18,7 +18,7 @@ import { COVERAGE, sayCoverage } from './coverage';
 import { groupEffects, placesOf, type SaidEffect } from './effects';
 import { EffectInfo, EveryEffect } from './EveryEffect';
 import { Prices } from './Prices';
-import { sayPrices } from './priceWords';
+import { behindClose, sayPrices } from './priceWords';
 import { LIMITS, LINKS, SENTENCES } from './model';
 import { Picture } from './Picture';
 import styles from './How.module.css';
@@ -192,7 +192,17 @@ export function HowScreen() {
         <p className={styles.crash}>
           <strong>We tested prices on their own.</strong> We gave the model only how many people
           were out of work in {prices ? prices.length : 'some'} real crises, and it worked out what
-          that does to prices.{prices && ' ' + sayPrices(prices)}
+          that does to prices.
+          {prices && (
+            <>
+              {` ${sayPrices(prices)}`}
+              <InfoButton
+                question={NOTHING_ASKED}
+                name="Where prices come close"
+                known={() => behindClose(prices)}
+              />
+            </>
+          )}
         </p>
         {prices ? (
           <Prices crises={prices} />

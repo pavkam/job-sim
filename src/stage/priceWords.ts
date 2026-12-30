@@ -6,7 +6,7 @@ import { changeWords } from './words';
 /** The world has no prices of its own: each country has its own money, and nobody adds them up. */
 export const showsPrices = ({ scenario }: Run): boolean => scenario.where !== WORLD;
 
-/** "7.9% lower" than without the shock, or nothing where the run has no prices. */
+/** "7.9% lower", said "than without the shock" beside it, or nothing where the run has no prices. */
 export function priceWords({ money }: Run, entry: number): string | undefined {
   if (!money) {
     return undefined;
@@ -21,11 +21,11 @@ const HARDLY = 0.01;
 const times = (ratio: number) =>
   `${ratio.toLocaleString('en-US', { maximumFractionDigits: ratio < 10 ? 1 : 0 })} times`;
 const percent = (ratio: number) => formatPercent(Math.abs(ratio - 1), 0);
-const side = (ratio: number) => (ratio < 1 ? 'lower' : 'higher');
+const way = (ratio: number) => (ratio < 1 ? 'down' : 'up');
 
 /**
- * What the same prices are against the first year, and what they would be without the shock: "13% higher than in 2027 instead of
- * 57%". "27.7% lower" alone reads as if shops had cut their prices, while they only rose less.
+ * What the same prices are against the first year, and what they would be without the shock: "up 13% since 2027, not 57%".
+ * "27.7% lower" alone reads as if shops had cut their prices, while they only rose less.
  */
 export function sinceWords(run: Run, country: Country, entry: number): string | undefined {
   const since = pricesSinceStart(run, country, entry);
@@ -40,23 +40,25 @@ export function sinceWords(run: Run, country: Country, entry: number): string | 
     const [own, other] = [times(now), times(without)];
     const said =
       now >= 2 ? `${own === '2 times' ? 'twice' : own} as high as in ${year}` : against(now, year);
-    return own === other ? `${said}${asWithout}` : `${said} instead of ${other}`;
+    return own === other
+      ? `${said}${asWithout}`
+      : `${said}, not ${other}${now >= 2 ? '' : ' as high'}`;
   }
   const said = against(now, year);
   if (against(without, year) === said) {
     return `${said}${asWithout}`;
   }
-  const isClose = Math.abs(now - 1) < HARDLY;
-  const other = Math.abs(without - 1) < HARDLY ? 'the same' : percent(without);
-  return isClose || side(now) !== side(without)
-    ? `${said} instead of ${other}${other === 'the same' ? '' : ` ${side(without)}`}`
-    : `${said} instead of ${other}`;
+  if (Math.abs(without - 1) < HARDLY) {
+    return `${said}, not the same`;
+  }
+  const isTurned = Math.abs(now - 1) < HARDLY || way(now) !== way(without);
+  return `${said}, not ${isTurned ? `${way(without)} ` : ''}${percent(without)}`;
 }
 
 const against = (ratio: number, year: number) =>
   Math.abs(ratio - 1) < HARDLY
     ? `about the same as in ${year}`
-    : `${percent(ratio)} ${side(ratio)} than in ${year}`;
+    : `${way(ratio)} ${percent(ratio)} since ${year}`;
 
 const REGIME = 'monetary_regime:';
 

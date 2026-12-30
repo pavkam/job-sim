@@ -573,7 +573,8 @@
 
 .band[data-narrow='true'] .mood {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr)) minmax(0, 1.5fr) minmax(0, 1fr);
+  /* As wide as what stands in them at most: a count, a level, a chance with its range, and what prices are against. */
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 0.95fr) minmax(0, 2.15fr) minmax(0, 2fr);
 }
 
 .band[data-narrow='true'] .mood div {
@@ -612,13 +613,7 @@
 }
 
 .mood .prices {
-  --bar: var(--scale-width, 4em);
-  --bar-high: 8px;
-
-  display: flex;
   position: relative;
-  gap: var(--space-1);
-  align-items: center;
   align-self: flex-start;
   min-height: var(--row);
   white-space: nowrap;
@@ -631,6 +626,16 @@
 
 [data-ground='deep'] .mood .leftOut,
 [data-ground='deep'] .outbreak {
+  color: inherit;
+}
+
+/* What the change of prices is against. The rows around it name a share or a chance, which says so by itself. */
+.against {
+  color: var(--ink-soft);
+  font-weight: var(--weight-text);
+}
+
+[data-ground='deep'] .against {
   color: inherit;
 }
 

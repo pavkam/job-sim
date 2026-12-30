@@ -2,6 +2,7 @@
 import {
   WORLD,
   factKey,
+  factOf,
   BAND_NAMES,
   causesAt,
   fifthsRatio,
@@ -87,6 +88,7 @@ const FACTS: Readonly<Record<MetricId, readonly IndicatorId[]>> = {
     'unemployment_rate',
     'informal_share',
     'informal_share_nonfarm',
+    'consumption_import_share',
   ],
   labourIncome: [
     'gdp',
@@ -521,6 +523,10 @@ export function explainRun(
       country.iso3 === WORLD ? OF_THE_WORLD : undefined,
       behind.includes('rate_on_gdp') ? ofMoney(run) : undefined,
       figure.of === 'money' && figure.id === 'priceLevel' ? fallingFor(country, run) : undefined,
+      (figure.of === 'money' && figure.id === 'priceLevel') ||
+      (figure.of === 'metric' && figure.id === 'averagePay')
+        ? importsGuessed(country)
+        : undefined,
       OF_A_RUN,
     ]
       .filter(text => text !== undefined)
@@ -622,6 +628,13 @@ function sinceStart(country: Country, run: Run, month: number): string | undefin
  * Where prices fall for years, how fast against the year before, with the rise that people expect, and that no country has seen
  * it so long. Japan's fall is that of the World Bank series FP.CPI.TOTL.ZG, 1999 to 2012 (data/episodes/price_crises.csv).
  */
+/** Where no study says how much of what people buy is made abroad, the (i) says that the part is our estimate. */
+function importsGuessed(country: Country): string | undefined {
+  return country.iso3 === WORLD || factOf(country, 'consumption_import_share') !== undefined
+    ? undefined
+    : "What people buy from abroad doesn't get cheaper when costs here fall. How much of what they buy is made abroad is not yet known for this country, so it is estimated: as all imports against GDP and imports, which also counts what comes in to be made into exports.";
+}
+
 function fallingFor(country: Country, run: Run): string | undefined {
   const prices = run.money?.priceLevel.values;
   if (prices === undefined) {

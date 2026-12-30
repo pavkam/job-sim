@@ -66,6 +66,7 @@ export const FACTS: Readonly<Record<ContrastCause, readonly IndicatorId[]>> = {
   investment: ['investment', 'machine_import_share', 'construction_share_by_buyer'],
   spending: [
     'household_consumption',
+    'consumption_import_share',
     'government_consumption',
     'government_spending',
     'welfare_spending',

@@ -86,7 +86,9 @@ test('a tile says the number of the other future, for the month that is shown', 
   const said = changeWords(other.metrics.gdp.values[200]!, baseline);
   expect(said).not.toBe(changeWords(run.metrics.gdp.values[200]!, baseline));
   expect(document.body.textContent).toContain(`${said} in the other`);
-  expect(screen.getByText(`in New jobs come in time: ${said}`)).toBeTruthy();
+  // Heard with the name of the run, and in the text of the page only once.
+  expect(screen.getByRole('img', { name: `${said} in New jobs come in time` })).toBeTruthy();
+  expect(document.body.textContent.split(said)).toHaveLength(2);
 });
 
 test('household spending within one percent of the start says no direction, and welfare says what an answer leaves out', () => {
@@ -121,7 +123,9 @@ test('another country starts where this one does, and its name stands behind the
     </SimulatorContext>,
   );
   const [start, now] = [fifthsRatio(other)[0]!, fifthsRatio(other)[200]!];
-  expect(screen.getByText(`in Germany: ${changeWords(now, start, undefined, false)}`)).toBeTruthy();
+  expect(
+    screen.getByRole('img', { name: `${changeWords(now, start, undefined, false)} in Germany` }),
+  ).toBeTruthy();
 });
 
 test('a number that has doubled in the other future is that number, not the one from the start', () => {

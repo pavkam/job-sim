@@ -1262,6 +1262,14 @@ export const INDICATORS = [
     what: 'Share of the software, computers and machinery a country uses that is made abroad',
   },
   {
+    id: 'consumption_import_share',
+    unit: 'share',
+    by: '',
+    topic: 'economy',
+    need: 'app',
+    what: 'Share of what households buy that is made abroad, also inside goods made at home',
+  },
+  {
     id: 'fund_returns_share_revenue',
     unit: 'share',
     by: '',

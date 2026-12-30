@@ -311,8 +311,8 @@ export function beginRun(
     jobsPerSales,
     // Last month's: money runs after the labour market. The same pay buys 1/P - 1 more where prices are P of what they were.
     pricesFell: () => {
-      const cheaper = moneyLast?.cheaper ?? 0;
-      return cheaper > 0 && gdp0 > cheaper ? cheaper / (gdp0 - cheaper) : 0;
+      const level = moneyLast?.costLevel ?? 1;
+      return level < 1 ? 1 / level - 1 : 0;
     },
   });
   const {
@@ -419,6 +419,8 @@ export function beginRun(
     regime: 'fact' in definition.money.why ? definition.money.why.fact.category : undefined,
     // Read from the month before: output runs after money.
     savedPay: () => production.savedPay(),
+    // Where FIGARO has no table, the share of all goods used that is made abroad stands in, as for machines.
+    madeAtHome: 1 - clamp(factOf(country, 'consumption_import_share')?.value ?? 1 - kept, 0, 1),
     ...(probe?.pricesTimes !== undefined && { pricesTimes: probe.pricesTimes }),
   });
   const housing = beginHousing(definition.housing, e, {

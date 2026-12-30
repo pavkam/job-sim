@@ -230,8 +230,12 @@ export const LINKS: readonly ModelLink[] = [
       'investment_response_wait',
       'rate_on_gdp',
       'rate_on_gdp_slump',
+      'construction_cut_homes_new',
+      'construction_cut_homes_new_wait',
+      'construction_homes_wait_months',
+      'construction_cut_homes_renovation',
     ],
-    says: 'Machines and buildings that nobody orders are sales that nobody makes. A lower rate of the central bank holds back part of the fall.',
+    says: 'Machines and buildings that nobody orders are sales that nobody makes. Builders have four buyers: households build fewer new homes and repairs when they earn less, and put off part of the new homes for years; businesses follow investment; the state keeps its budget. A lower rate of the central bank holds back part of the fall.',
   },
   {
     id: 'jobless-unrest',

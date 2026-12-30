@@ -4,6 +4,7 @@ Short records of choices that aren't obvious, each with why we made it, what els
 
 | Decision |
 | --- |
+| [Theory and the country’s own facts first, studies as a test](theory-first.md) |
 | [A country without the shock stays still](flat-baseline.md) |
 | [Whole people, by rounding running totals](whole-people.md) |
 | [Debts, crime and unrest follow "without work", not the unemployment rate](without-work.md) |

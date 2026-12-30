@@ -53,6 +53,22 @@ $$
 
 **Why.** All male workers in Brazil were 23% more likely to commit a crime after a mass layoff, unchanged after four years, where the data end; in Norway the rate of charges rose by 20%, mostly in the year of the layoff. In Brazil benefits held it back entirely while they were paid, in Denmark hardly at all, so our default is the middle, 0.5. The costs of crime are on [Inequality, resentment and unrest](society.md#costs-of-crime).
 
+## Babies who die when incomes fall
+
+In poor countries more babies die in their first year when the income of a country falls below its usual path. The model counts that only in the 59 countries of the study, and only while GDP is below the run without the shock:
+
+$
+D^{\text{inf}}_m = \Big(G\,\frac{\beta_G}{1000}\,s_G + B\,\frac{\beta_B}{1000}\,s_B\Big)\,\min(f,\ x_{m-1}), \qquad s = \min\Big(1,\ \frac{q}{q_0}\Big)
+$
+
+- $G$, $B$: girls and boys born in a year, from `birth_rate`, `population` and `sex_ratio_at_birth`.
+- $\beta_G$: `infant_deaths_income_girls`, 0.55 more deaths per 1,000 girls born for each 1% that income per person is below its path (0.33 to 1.05). $\beta_B$: `infant_deaths_income_boys`, 0.21 for boys (0 to 0.53).
+- $s$: today's infant mortality $q$ (`infant_mortality_girls`, `infant_mortality_boys`) over that of the study's surveys, $q_0$, 78.5 girls and 88.4 boys per 1,000 (`infant_deaths_sample_mortality_*`): where fewer babies die today, fewer die of a fall in income too. At the high end of `infant_deaths_plain_share` the study's numbers hold unchanged.
+- $x_{m-1}$: how many per cent GDP was below the run without the shock last month. $f$: `infant_deaths_largest_fall`, 5.9%: the study saw no deeper falls, so the link is not carried further.
+- Girls and boys are causes of their own. Elsewhere, and without a shock, nothing moves.
+
+**Why.** Baird, Friedman and Schady (2011) followed 1.7 million births in 59 developing countries: a fall of 1% in GDP per head below its trend raised infant deaths by 0.24 to 0.40 per 1,000, much more for girls than for boys. Shown soberly: these are deaths of babies.
+
 ## Example
 
 <!-- example:health -->
@@ -76,3 +92,4 @@ The United States, 10% of office jobs drawn as lost in 2027, spread evenly over 
 
 - Who was laid off when: [`dismiss`](../../src/engine/model/labour.ts).
 - Illness, deaths and crime each month: [`leaveOrWait`](../../src/engine/model/labour.ts).
+- Babies who die when incomes fall: [`infantsAt`](../../src/engine/model/society.ts), counted each month in the society block.

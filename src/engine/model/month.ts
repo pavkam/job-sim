@@ -81,6 +81,8 @@ export interface MoneyNow {
   readonly investmentPush: number;
   /** Of the pay companies save on what they still make, what reaches the prices of what they sell, dollars a year. */
   readonly cheaper: number;
+  /** What households pay against the start for the same goods, from costs alone: what they buy from abroad doesn't get cheaper. */
+  readonly costLevel: number;
 }
 
 /** Who buys: the 8 groups first, then owners, then what everyone shares alike. */

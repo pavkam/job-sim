@@ -4,7 +4,7 @@
 
 The simulation runs one month at a time, from January of the first year to December of the last. In each month the same steps happen in the same order: jobs are lost and opened, people look for work and find it or not, some leave, pay moves, and then the money follows: spending, sales, output, taxes, debts. Most steps react to what happened in the month before, so a change takes a few months to travel around the loop.
 
-Without a shock, nothing moves. The model compares a country with itself without the shock: no growth, no inflation, no ageing and no change of policy. So every movement on screen is caused by what was drawn.
+Without a shock, nothing moves. The model compares a country with itself without the shock: no growth, no change in inflation, no ageing and no change of policy. So every movement on screen is caused by what was drawn.
 
 ## The order
 

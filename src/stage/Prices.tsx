@@ -1,6 +1,5 @@
 import { useCountry } from '../app/simulator';
 import type { Explanation, Run } from '../contract';
-import { ChangeBar } from '../design/values';
 import { InfoButton } from '../provenance/InfoButton';
 import { Explain } from './Explain';
 import { usePlaceIn } from './place';
@@ -50,11 +49,8 @@ export function Prices({ run, entry }: { readonly run: Run; readonly entry: numb
         <dd className={styles.leftOut}>not simulated here</dd>
       ) : (
         <dd className={styles.prices}>
-          <ChangeBar
-            now={run.money!.priceLevel.values[entry]!}
-            start={run.money!.priceLevel.baseline}
-          />
           {words}
+          <span className={styles.against}> than without the shock</span>
           {since !== undefined && <span className={styles.since}>{since}</span>}
         </dd>
       )}

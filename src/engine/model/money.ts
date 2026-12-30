@@ -32,6 +32,8 @@ export interface MoneySetup {
   readonly regime?: string;
   /** Pay that companies no longer pay for what they still make, dollars a year, as of last month. Without it nothing gets cheaper. */
   readonly savedPay?: () => number;
+  /** Of what households buy, the share made at home, 1 without it. Only that part gets cheaper when costs here fall. */
+  readonly madeAtHome?: number;
   /** For proofs only: every price this much of what it is, from the start, and nothing else. Nothing real may change by it. */
   readonly pricesTimes?: number;
 }
@@ -164,6 +166,7 @@ function none(setup: MoneySetup): Money {
     spendingPush: 0,
     investmentPush: 0,
     cheaper: 0,
+    costLevel: 1,
   });
   return { step: () => now };
 }
@@ -237,11 +240,13 @@ function moving(use: Implementation<'money'>, setup: MoneySetup, e: MoneyRules):
     const pushed = e.slope * Math.min(gap - at.normal, e.kink);
     // Companies that make the same with fewer people pass a part of the pay they save on to their buyers, over some years. Prices
     // fall by it against what is made, and the fall is inflation like any other for those who buy and for the bank.
-    const costsBefore = gdp0 > 0 ? 1 - at.cheaper / gdp0 : 1;
+    // Prices as households pay them: what they buy from abroad is made at costs that didn't fall.
+    const home = setup.madeAtHome ?? 1;
+    const costsBefore = gdp0 > 0 ? 1 - (home * at.cheaper) / gdp0 : 1;
     if (setup.savedPay !== undefined) {
       at.cheaper += (e.passOn * Math.max(0, setup.savedPay()) - at.cheaper) / PASSED_WITHIN;
     }
-    const costsNow = gdp0 > 0 ? Math.max(0.01, 1 - at.cheaper / gdp0) : 1;
+    const costsNow = gdp0 > 0 ? Math.max(0.01, 1 - (home * at.cheaper) / gdp0) : 1;
     const costs = (costsNow / Math.max(0.01, costsBefore)) ** 12 - 1;
     at.inflation = at.expected + pushed + costs;
     const before = at.priceLevel;
@@ -300,6 +305,7 @@ function moving(use: Implementation<'money'>, setup: MoneySetup, e: MoneyRules):
       spendingPush: push * toHomes,
       investmentPush: push * (1 - toHomes),
       cheaper: at.cheaper,
+      costLevel: costsNow,
     };
   }
   function finish(): RunMoney {
