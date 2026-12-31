@@ -754,6 +754,8 @@ export const PARTS = {
         'average_pay|m_average_pay_from_cost_ratio',
         'pay_by_group|m_pay_by_group',
         'pay_by_group|m_pay_by_group_cluster',
+        'pay_by_group|m_pay_by_group_gulf',
+        'pay_by_group|m_pay_by_group_rich',
       ],
       'indicator source_id': [
         'employment_by_occupation|ilostat_lfs_isco2',

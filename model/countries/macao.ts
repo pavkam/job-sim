@@ -67,10 +67,10 @@ export const macao = countryModel({
     }),
     readyForAi: estimatedBy(method.aiPreparednessFill),
     groups: estimatedBy(method.groupSplitCluster),
-    payOfGroups: estimatedBy(method.payByGroupCluster),
+    payOfGroups: estimatedBy(method.payByGroupRich),
     payMedian: estimatedBy(method.payFromTenths),
     bestPaidTenthFrom: estimatedBy(method.payFromTenths),
-    paySpreadWithin: estimatedBy(method.paySpreadFill),
+    paySpreadWithin: estimatedBy(method.paySpreadWithin),
     payOfTenths: by.work.payOfTenths.of(
       {
         d1: 0.01306,

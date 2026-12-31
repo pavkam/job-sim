@@ -76,7 +76,7 @@ export const unitedArabEmirates = countryModel({
     averagePay: estimatedBy(method.averagePayFromCostRatio),
     readyForAi: by.work.readyForAi.of(0.628, 2023),
     groups: estimatedBy(method.groupSplitOwn),
-    payOfGroups: estimatedBy(method.payByGroupCluster),
+    payOfGroups: estimatedBy(method.payByGroup),
     payMedian: estimatedBy(method.payFromTenths),
     bestPaidTenthFrom: estimatedBy(method.payFromTenths),
     paySpreadWithin: estimatedBy(method.paySpreadFill),

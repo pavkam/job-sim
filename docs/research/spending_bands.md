@@ -56,6 +56,13 @@ Germany:
 
 In the US the richest tenth puts twice the average share into hotels and 1.6 times into culture and sport; in Germany a quarter more into hotels. In both, the richest put more into cars, electronics and schooling. The poorest put more into food, energy and rent. Restaurants differ less than one might think (US d10 about 1.1 against 0.85 at d1), because the survey counts all eating out together, from fast food to restaurants with service. The split between cheap and expensive kinds follows below.
 
+## Second check
+Somebody who did not enter the ratios worked them out again from a fresh download, with a script of their own (`scripts/data/check_spending_bands.mjs`). All 9,240 of 33 European countries and all 41,440 filled ones agree. The first time they did not: some purchases added up to 0.7 or 1.2, and that is put right. The American ratios (280) were not checked and still have the fault.
+
+- **The fifths give the whole back.** Weighed by what each fifth spends, they come within 3% of all households in 95% of 535 cases.
+- **Small kinds are coarse.** For 1,580 of the 9,240 ratios, all households spend under 0.5% there. The survey rounds to a tenth of a percent, so these can jump.
+- **What goes to whom is a judgement**, such as 30% of the price of goods to the shop. The check took it as it is.
+
 ## What it cannot say
 - No survey of a lower-middle or low income country was read. There the gap between poor and rich households is probably larger.
 - The US poorest tenth spends more on education than its income suggests, probably because it includes students and people who live on savings: its retirement income is larger than its wages (3,709 against 2,303 dollars).

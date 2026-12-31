@@ -73,10 +73,10 @@ export const oman = countryModel({
     averagePay: estimatedBy(method.averagePayFromCostRatio),
     readyForAi: by.work.readyForAi.of(0.533, 2023),
     groups: estimatedBy(method.groupSplitCluster),
-    payOfGroups: estimatedBy(method.payByGroupCluster),
+    payOfGroups: estimatedBy(method.payByGroupGulf),
     payMedian: estimatedBy(method.payFromTenths),
     bestPaidTenthFrom: estimatedBy(method.payFromTenths),
-    paySpreadWithin: estimatedBy(method.paySpreadWithin),
+    paySpreadWithin: estimatedBy(method.paySpreadFill),
     payOfTenths: by.work.payOfTenths.of(
       {
         d1: 0.01365,

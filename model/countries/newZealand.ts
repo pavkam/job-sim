@@ -63,7 +63,7 @@ export const newZealand = countryModel({
     }),
     readyForAi: by.work.readyForAi.of(0.754, 2023),
     groups: estimatedBy(method.groupSplitCluster),
-    payOfGroups: estimatedBy(method.payByGroupCluster),
+    payOfGroups: estimatedBy(method.payByGroupRich),
     payMedian: estimatedBy(method.payMedianDecile),
     bestPaidTenthFrom: estimatedBy(method.payMedianDecile),
     paySpreadWithin: estimatedBy(method.paySpreadFill),

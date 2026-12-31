@@ -131,7 +131,8 @@ for (const fact of measured) {
   }
 }
 // The filled ones: the middle of the measured countries of the same income level. Poorer countries take the upper-middle one.
-const kept = (indicator) => facts.filter((f) => f.indicator === indicator && f.quality === 'measured' && f.iso3 !== 'JPN');
+// The American ratios lend to nobody: their weights are still wrong, and their file can only be fetched by a person.
+const kept = (indicator) => facts.filter((f) => f.indicator === indicator && f.quality === 'measured' && f.iso3 !== 'JPN' && !(indicator === RATIO && f.iso3 === 'USA'));
 const from = { 'High income': 'High income', 'Upper-middle income': 'Upper-middle income', 'Lower-middle income': 'Upper-middle income', 'Low income': 'Upper-middle income' };
 for (const indicator of [RATIO, SHARE]) {
   const known = kept(indicator);

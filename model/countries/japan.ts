@@ -60,10 +60,10 @@ export const japan = countryModel({
     }),
     readyForAi: by.work.readyForAi.of(0.733, 2023),
     groups: estimatedBy(method.groupSplitOwn),
-    payOfGroups: estimatedBy(method.payByGroupCluster),
+    payOfGroups: estimatedBy(method.payByGroupRich),
     payMedian: estimatedBy(method.payMedianDecile),
     bestPaidTenthFrom: estimatedBy(method.payMedianDecile),
-    paySpreadWithin: estimatedBy(method.paySpreadFill),
+    paySpreadWithin: estimatedBy(method.paySpreadWithin),
     payOfTenths: by.work.payOfTenths.of(
       {
         d1: 0.00849,

@@ -70,12 +70,12 @@ export const australia = countryModel({
     }),
     readyForAi: by.work.readyForAi.of(0.727, 2023),
     groups: estimatedBy(method.groupSplitOwn),
-    payOfGroups: estimatedBy(method.payByGroupCluster),
+    payOfGroups: estimatedBy(method.payByGroupRich),
     payMedian: by.work.payMedian.of(0.8467, 2021, {
       at: 'EAR_EMTM_SEX_NB_A / EAR_EMTA_SEX_NB_A; SEX_T; survey BB:15747',
     }),
     bestPaidTenthFrom: estimatedBy(method.payTopTenth),
-    paySpreadWithin: estimatedBy(method.paySpreadFill),
+    paySpreadWithin: estimatedBy(method.paySpreadWithin),
     payOfTenths: by.work.payOfTenths.of(
       {
         d1: 0.01334,

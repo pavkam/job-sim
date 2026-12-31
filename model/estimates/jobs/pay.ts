@@ -1639,33 +1639,33 @@ export const pay = {
   ARE: joined(
     listTeamLabourGroups.of(
       row(columns2)([
-        0.8434, 0.8212, 0.5604, 0.6171, 0.9743, 0.952, 0.7453, 0.7687, 0.752, 0.8945, 0.9707,
-        0.7107, 0.5795, 0.6233, 0.6925, 0.7022, 0.5904, 0.6567, 2.0067, 0.9333, 1.0667, 0.6065,
-        0.8282, 0.8899, 0.8592, 0.9163, 0.822, 1.483, 1.764, 1.3062, 1.0879, 1.1469, 1.0471, 1.0845,
-        1.7946, 1.9292, 1.7127, 1.434, 1.8069, 1.2458, 2.4378, 0.6496, 0.572, 0.5639, 0.6117,
-        0.7579, 0.8574, 1.0113,
+        0.2044, 0.1991, 0.1358, 0.1496, 0.3772, 0.3685, 0.2885, 0.2976, 0.2911, 0.4, 0.434, 0.3178,
+        0.2591, 0.2787, 0.3651, 0.3702, 0.3113, 0.3462, 2.1545, 1.0021, 1.1453, 0.6512, 0.8892,
+        0.9922, 0.958, 1.0216, 0.9165, 1.9873, 2.3639, 1.7504, 1.4579, 1.5369, 1.4032, 1.4533,
+        2.9625, 3.1847, 2.8273, 2.3672, 2.4214, 1.6695, 3.2669, 0.3425, 0.3016, 0.2973, 0.2735,
+        0.3389, 0.956, 1.0858,
       ]),
       2025,
       {
         note: words(
           "The country's pay for the group ",
           {
-            'farm_market forest_fish subsistence farm_labour': 'farming (0.72',
-            'metal_mach craft_print food_garment plant_ops assemblers': 'factory (0.89',
+            'farm_market forest_fish subsistence farm_labour': 'farming (0.17',
+            'metal_mach craft_print food_garment plant_ops assemblers': 'factory (0.35',
             'build_trades elec_trades drivers labourers refuse_other delivery lorry':
-              'trades (0.79',
+              'trades (0.35',
             'sales personal_serv fast_food cleaners shop_assist cashiers fastfood':
-              'services (0.67',
-            'health_pro health_assoc teachers care_personal protect primary_teach': 'care (1.14',
-            'clerks_gen clerks_cust clerks_num clerks_other callcentre': 'office (0.88',
-            'mgr_top mgr_admin mgr_prod mgr_hosp': 'executive (1.84',
-            rest: 'knowledge (1.24',
+              'services (0.35',
+            'health_pro health_assoc teachers care_personal protect primary_teach': 'care (1.23',
+            'clerks_gen clerks_cust clerks_num clerks_other callcentre': 'office (0.98',
+            'mgr_top mgr_admin mgr_prod mgr_hosp': 'executive (3.03',
+            rest: 'knowledge (1.66',
           },
           ' times the average) is kept; how far this occupation lies above or below its group is taken from the United States.',
         ),
       },
     ),
-    listOecdHealthRemun.of({ doctors: 2.5117, nurses: 1.1896 }, 2024, {
+    listOecdHealthRemun.of({ doctors: 2.6967, nurses: 1.3071 }, 2024, {
       at: words(
         'median over ',
         {
@@ -1760,33 +1760,33 @@ export const pay = {
   AUS: joined(
     listTeamLabourGroups.of(
       row(columns3)([
-        0.3922, 0.3818, 0.2869, 0.5374, 0.5251, 0.4111, 0.424, 0.4148, 0.4514, 0.4899, 0.3587,
-        0.2924, 0.3146, 0.4147, 0.4205, 0.3536, 0.3933, 2.0455, 0.9514, 1.0873, 0.6182, 0.8442,
-        0.6791, 0.6557, 0.6992, 0.6272, 1.554, 1.8484, 1.3687, 1.14, 1.2018, 1.0973, 1.1364, 2.0701,
-        2.2253, 1.9756, 1.6541, 1.8934, 1.3055, 2.5545, 0.389, 0.3425, 0.3377, 0.3087, 0.3825,
-        0.6543, 1.0309,
+        0.7045, 0.6858, 0.5154, 0.9212, 0.9001, 0.7047, 0.7268, 0.711, 0.8424, 0.9143, 0.6694,
+        0.5457, 0.5871, 0.6231, 0.6318, 0.5313, 0.591, 1.7696, 0.8231, 0.9406, 0.5348, 0.7303,
+        0.8073, 0.7795, 0.8312, 0.7456, 1.3492, 1.6048, 1.1883, 0.9898, 1.0434, 0.9527, 0.9866,
+        1.7776, 1.9109, 1.6965, 1.4204, 1.6439, 1.1335, 2.2179, 0.5845, 0.5146, 0.5074, 0.5761,
+        0.7138, 0.7778, 0.8918,
       ]),
       2025,
       {
         note: words(
           "The country's pay for the group ",
           {
-            'farm_market forest_fish farm_labour': 'farming (0.36',
-            'metal_mach craft_print food_garment plant_ops assemblers': 'factory (0.48',
+            'farm_market forest_fish farm_labour': 'farming (0.65',
+            'metal_mach craft_print food_garment plant_ops assemblers': 'factory (0.82',
             'build_trades elec_trades drivers labourers refuse_other delivery lorry':
-              'trades (0.39',
+              'trades (0.72',
             'sales personal_serv fast_food cleaners shop_assist cashiers fastfood':
-              'services (0.41',
-            'health_pro health_assoc teachers care_personal protect primary_teach': 'care (1.21',
-            'clerks_gen clerks_cust clerks_num clerks_other callcentre': 'office (0.68',
-            'mgr_top mgr_admin mgr_prod mgr_hosp': 'executive (1.96',
-            rest: 'knowledge (1.31',
+              'services (0.61',
+            'health_pro health_assoc teachers care_personal protect primary_teach': 'care (1.04',
+            'clerks_gen clerks_cust clerks_num clerks_other callcentre': 'office (0.81',
+            'mgr_top mgr_admin mgr_prod mgr_hosp': 'executive (1.69',
+            rest: 'knowledge (1.14',
           },
           ' times the average) is kept; how far this occupation lies above or below its group is taken from the United States.',
         ),
       },
     ),
-    listOecdHealthRemun.of({ doctors: 2.5603 }, 2024, {
+    listOecdHealthRemun.of({ doctors: 2.215 }, 2024, {
       at: "median over 31 measured countries (High income) of pay of doctors divided by pay of the health professionals group x this country's health professionals pay",
     }),
   ),
@@ -1819,7 +1819,7 @@ export const pay = {
         ),
       },
     ),
-    listOecdHealthRemun.of({ doctors: 2.3573, nurses: 1.1164 }, 2024, {
+    listOecdHealthRemun.of({ doctors: 2.3573, nurses: 1.1426 }, 2024, {
       at: words(
         'median over ',
         {
@@ -2051,33 +2051,33 @@ export const pay = {
   BHR: joined(
     listTeamLabourGroups.of(
       row(columns3)([
-        0.774, 0.7536, 0.5663, 1.0199, 0.9965, 0.7801, 0.8046, 0.7871, 0.938, 1.0179, 0.7453,
-        0.6076, 0.6536, 0.6812, 0.6907, 0.5808, 0.646, 1.9723, 0.9174, 1.0484, 0.5961, 0.814,
-        0.8895, 0.8589, 0.9159, 0.8216, 1.4842, 1.7654, 1.3072, 1.0888, 1.1478, 1.048, 1.0854,
-        1.9155, 2.0591, 1.8281, 1.5306, 1.8083, 1.2469, 2.4398, 0.639, 0.5626, 0.5547, 0.6414,
-        0.7948, 0.857, 0.994,
+        0.3433, 0.3342, 0.2512, 0.4303, 0.4204, 0.3291, 0.3395, 0.3321, 0.4392, 0.4766, 0.349,
+        0.2845, 0.306, 0.4501, 0.4564, 0.3838, 0.4269, 2.5201, 1.1722, 1.3396, 0.7617, 1.0401,
+        1.1229, 1.0842, 1.1562, 1.0371, 2.0827, 2.4773, 1.8344, 1.5279, 1.6107, 1.4706, 1.5231,
+        3.3112, 3.5594, 3.1601, 2.6458, 2.5375, 1.7497, 3.4237, 0.4222, 0.3717, 0.3665, 0.3003,
+        0.3721, 1.0818, 1.2701,
       ]),
       2025,
       {
         note: words(
           "The country's pay for the group ",
           {
-            'farm_market forest_fish farm_labour': 'farming (0.72',
-            'metal_mach craft_print food_garment plant_ops assemblers': 'factory (0.90',
+            'farm_market forest_fish farm_labour': 'farming (0.32',
+            'metal_mach craft_print food_garment plant_ops assemblers': 'factory (0.38',
             'build_trades elec_trades drivers labourers refuse_other delivery lorry':
-              'trades (0.79',
+              'trades (0.37',
             'sales personal_serv fast_food cleaners shop_assist cashiers fastfood':
-              'services (0.67',
-            'health_pro health_assoc teachers care_personal protect primary_teach': 'care (1.15',
-            'clerks_gen clerks_cust clerks_num clerks_other callcentre': 'office (0.88',
-            'mgr_top mgr_admin mgr_prod mgr_hosp': 'executive (1.84',
-            rest: 'knowledge (1.25',
+              'services (0.44',
+            'health_pro health_assoc teachers care_personal protect primary_teach': 'care (1.46',
+            'clerks_gen clerks_cust clerks_num clerks_other callcentre': 'office (1.12',
+            'mgr_top mgr_admin mgr_prod mgr_hosp': 'executive (3.18',
+            rest: 'knowledge (1.75',
           },
           ' times the average) is kept; how far this occupation lies above or below its group is taken from the United States.',
         ),
       },
     ),
-    listOecdHealthRemun.of({ doctors: 2.4687, nurses: 1.1692 }, 2024, {
+    listOecdHealthRemun.of({ doctors: 3.1543, nurses: 1.5289 }, 2024, {
       at: words(
         'median over ',
         {
@@ -2118,7 +2118,7 @@ export const pay = {
         ),
       },
     ),
-    listOecdHealthRemun.of({ doctors: 2.4071, nurses: 1.14 }, 2024, {
+    listOecdHealthRemun.of({ doctors: 2.4071, nurses: 1.1667 }, 2024, {
       at: words(
         'median over ',
         {
@@ -2348,7 +2348,7 @@ export const pay = {
         ),
       },
     ),
-    listOecdHealthRemun.of({ doctors: 3.1039, nurses: 1.47 }, 2024, {
+    listOecdHealthRemun.of({ doctors: 3.1039, nurses: 1.5045 }, 2024, {
       at: words(
         'median over ',
         {
@@ -2389,7 +2389,7 @@ export const pay = {
         ),
       },
     ),
-    listOecdHealthRemun.of({ doctors: 2.9412, nurses: 1.393 }, 2024, {
+    listOecdHealthRemun.of({ doctors: 2.9412, nurses: 1.4256 }, 2024, {
       at: words(
         'median over ',
         {
@@ -2933,7 +2933,7 @@ export const pay = {
         ),
       },
     ),
-    listOecdHealthRemun.of({ doctors: 2.463, nurses: 1.1665 }, 2024, {
+    listOecdHealthRemun.of({ doctors: 2.463, nurses: 1.1938 }, 2024, {
       at: words(
         'median over ',
         {
@@ -3681,33 +3681,33 @@ export const pay = {
   GUM: joined(
     listTeamLabourGroups.of(
       row(columns3)([
-        0.4523, 0.4404, 0.3309, 0.6275, 0.6132, 0.48, 0.4951, 0.4843, 0.5641, 0.6122, 0.4482,
-        0.3654, 0.3931, 0.4756, 0.4823, 0.4055, 0.4511, 2.302, 1.0707, 1.2236, 0.6957, 0.95, 0.7819,
-        0.7549, 0.8051, 0.7222, 1.7966, 2.137, 1.5824, 1.3179, 1.3894, 1.2685, 1.3138, 2.2692,
-        2.4393, 2.1656, 1.8132, 2.1889, 1.5093, 2.9533, 0.4462, 0.3929, 0.3873, 0.3857, 0.478,
-        0.7533, 1.1602,
+        0.7613, 0.7413, 0.557, 1.0079, 0.9849, 0.771, 0.7952, 0.7779, 0.9864, 1.0706, 0.7838, 0.639,
+        0.6874, 0.6696, 0.6791, 0.5709, 0.6352, 1.8661, 0.8679, 0.9919, 0.564, 0.7701, 0.871,
+        0.8409, 0.8968, 0.8045, 1.4616, 1.7386, 1.2874, 1.0722, 1.1304, 1.032, 1.0688, 1.8259,
+        1.9628, 1.7426, 1.459, 1.7808, 1.2279, 2.4027, 0.6283, 0.5532, 0.5453, 0.6745, 0.8359,
+        0.8391, 0.9405,
       ]),
       2025,
       {
         note: words(
           "The country's pay for the group ",
           {
-            'farm_market forest_fish farm_labour': 'farming (0.42',
-            'metal_mach craft_print food_garment plant_ops assemblers': 'factory (0.55',
+            'farm_market forest_fish farm_labour': 'farming (0.70',
+            'metal_mach craft_print food_garment plant_ops assemblers': 'factory (0.88',
             'build_trades elec_trades drivers labourers refuse_other delivery lorry':
-              'trades (0.44',
+              'trades (0.78',
             'sales personal_serv fast_food cleaners shop_assist cashiers fastfood':
-              'services (0.47',
-            'health_pro health_assoc teachers care_personal protect primary_teach': 'care (1.38',
-            'clerks_gen clerks_cust clerks_num clerks_other callcentre': 'office (0.78',
-            'mgr_top mgr_admin mgr_prod mgr_hosp': 'executive (2.25',
-            rest: 'knowledge (1.50',
+              'services (0.66',
+            'health_pro health_assoc teachers care_personal protect primary_teach': 'care (1.12',
+            'clerks_gen clerks_cust clerks_num clerks_other callcentre': 'office (0.87',
+            'mgr_top mgr_admin mgr_prod mgr_hosp': 'executive (1.81',
+            rest: 'knowledge (1.22',
           },
           ' times the average) is kept; how far this occupation lies above or below its group is taken from the United States.',
         ),
       },
     ),
-    listOecdHealthRemun.of({ doctors: 2.8814, nurses: 1.3646 }, 2024, {
+    listOecdHealthRemun.of({ doctors: 2.3357, nurses: 1.1321 }, 2024, {
       at: words(
         'median over ',
         {
@@ -3748,7 +3748,7 @@ export const pay = {
         ),
       },
     ),
-    listOecdHealthRemun.of({ doctors: 2.3857, nurses: 1.1299 }, 2024, {
+    listOecdHealthRemun.of({ doctors: 2.3857, nurses: 1.1563 }, 2024, {
       at: words(
         'median over ',
         {
@@ -3788,7 +3788,7 @@ export const pay = {
         ),
       },
     ),
-    listOecdHealthRemun.of({ doctors: 2.597, nurses: 1.2299 }, 2024, {
+    listOecdHealthRemun.of({ doctors: 2.597, nurses: 1.2588 }, 2024, {
       at: words(
         'median over ',
         {
@@ -4251,29 +4251,29 @@ export const pay = {
   JPN: joined(
     listTeamLabourGroups.of(
       row(columns13)([
-        0.4808, 0.7268, 0.7102, 0.5559, 0.561, 0.5865, 0.4782, 0.5144, 0.538, 0.5455, 0.5102,
-        2.5149, 1.3368, 0.7601, 1.0379, 0.9041, 0.931, 0.8351, 1.996, 1.4642, 2.5968, 2.4318,
-        1.6768, 3.2811, 0.5047, 0.4443, 0.4381, 0.5048, 0.6255, 0.8711, 1.2675,
+        0.763, 1.1006, 1.0754, 0.8418, 0.8495, 0.9669, 0.7884, 0.8481, 0.7142, 0.7241, 0.6772,
+        1.922, 1.0216, 0.5809, 0.7932, 0.9495, 0.9777, 0.877, 1.5309, 1.123, 1.9699, 1.8652, 1.2861,
+        2.5166, 0.6699, 0.5898, 0.5815, 0.8322, 1.0312, 0.9148, 0.9687,
       ]),
       2025,
       {
         note: words(
           "The country's pay for the group ",
           {
-            farm_market: 'farming (0.48',
-            'metal_mach craft_print food_garment assemblers': 'factory (0.63',
-            'drivers labourers refuse_other delivery lorry': 'trades (0.51',
-            'health_pro teachers care_personal protect primary_teach': 'care (1.59',
-            'clerks_gen clerks_num clerks_other callcentre': 'office (0.90',
-            'sci_eng legal_culture software accountants lawyers': 'knowledge (1.73',
-            mgr_admin: 'executive (2.60',
-            rest: 'services (0.54',
+            farm_market: 'farming (0.76',
+            'metal_mach craft_print food_garment assemblers': 'factory (0.95',
+            'drivers labourers refuse_other delivery lorry': 'trades (0.84',
+            'health_pro teachers care_personal protect primary_teach': 'care (1.22',
+            'clerks_gen clerks_num clerks_other callcentre': 'office (0.94',
+            'sci_eng legal_culture software accountants lawyers': 'knowledge (1.33',
+            mgr_admin: 'executive (1.97',
+            rest: 'services (0.71',
           },
           ' times the average) is kept; how far this occupation lies above or below its group is taken from the United States.',
         ),
       },
     ),
-    listOecdHealthRemun.of({ doctors: 3.1478 }, 2024, {
+    listOecdHealthRemun.of({ doctors: 2.4057 }, 2024, {
       at: "median over 31 measured countries (High income) of pay of doctors divided by pay of the health professionals group x this country's health professionals pay",
     }),
   ),
@@ -4411,24 +4411,24 @@ export const pay = {
   ),
   KOR: listTeamLabourGroups.of(
     row(columns3)([
-      0.4703, 0.458, 0.3441, 0.6526, 0.6377, 0.4992, 0.5149, 0.5037, 0.5867, 0.6366, 0.4661, 0.38,
-      0.4088, 0.4947, 0.5016, 0.4218, 0.4691, 2.394, 1.1135, 1.2725, 0.7235, 0.988, 0.8131, 0.7851,
-      0.8372, 0.751, 1.8684, 2.2223, 1.6456, 1.3706, 1.4449, 1.3192, 1.3663, 2.3599, 2.5368, 2.2522,
-      1.8856, 2.2764, 1.5696, 3.0713, 0.464, 0.4086, 0.4028, 0.4012, 0.4971, 0.7834, 1.2065,
+      0.7644, 0.7444, 0.5593, 1.0802, 1.0556, 0.8263, 0.8523, 0.8338, 1.0056, 1.0911, 0.7989,
+      0.6513, 0.7007, 0.6887, 0.6983, 0.5872, 0.6531, 1.6792, 0.781, 0.8926, 0.5075, 0.693, 1.1569,
+      1.1171, 1.1912, 1.0686, 1.4032, 1.669, 1.2359, 1.0293, 1.0851, 0.9907, 1.0261, 3.0263, 3.2531,
+      2.8882, 2.4181, 1.7096, 1.1788, 2.3066, 0.646, 0.5688, 0.5608, 0.6877, 0.852, 1.1147, 0.8463,
     ]),
     2025,
     {
       note: words(
         "The country's pay for the group ",
         {
-          'farm_market forest_fish farm_labour': 'farming (0.43',
-          'metal_mach craft_print food_garment plant_ops assemblers': 'factory (0.57',
-          'build_trades elec_trades drivers labourers refuse_other delivery lorry': 'trades (0.46',
-          'sales personal_serv fast_food cleaners shop_assist cashiers fastfood': 'services (0.49',
-          'health_pro health_assoc teachers care_personal protect primary_teach': 'care (1.44',
-          'clerks_gen clerks_cust clerks_num clerks_other callcentre': 'office (0.81',
-          'mgr_top mgr_admin mgr_prod mgr_hosp': 'executive (2.34',
-          rest: 'knowledge (1.56',
+          'farm_market forest_fish farm_labour': 'farming (0.70',
+          'metal_mach craft_print food_garment plant_ops assemblers': 'factory (0.94',
+          'build_trades elec_trades drivers labourers refuse_other delivery lorry': 'trades (0.79',
+          'sales personal_serv fast_food cleaners shop_assist cashiers fastfood': 'services (0.68',
+          'health_pro health_assoc teachers care_personal protect primary_teach': 'care (1.01',
+          'clerks_gen clerks_cust clerks_num clerks_other callcentre': 'office (1.15',
+          'mgr_top mgr_admin mgr_prod mgr_hosp': 'executive (3.00',
+          rest: 'knowledge (1.17',
         },
         ' times the average) is kept; how far this occupation lies above or below its group is taken from the United States.',
       ),
@@ -4437,33 +4437,33 @@ export const pay = {
   KWT: joined(
     listTeamLabourGroups.of(
       row(columns3)([
-        0.8246, 0.8029, 0.6033, 1.0865, 1.0617, 0.8311, 0.8572, 0.8386, 0.9993, 1.0844, 0.794,
-        0.6473, 0.6964, 0.7257, 0.7359, 0.6188, 0.6882, 2.1013, 0.9773, 1.117, 0.6351, 0.8672,
-        0.9477, 0.915, 0.9758, 0.8753, 1.5813, 1.8808, 1.3927, 1.16, 1.2229, 1.1165, 1.1564, 2.0407,
-        2.1937, 1.9476, 1.6306, 1.9266, 1.3284, 2.5993, 0.6808, 0.5994, 0.591, 0.6833, 0.8467,
-        0.9131, 1.059,
+        0.3998, 0.3892, 0.2925, 0.5011, 0.4896, 0.3833, 0.3953, 0.3867, 0.5115, 0.555, 0.4064,
+        0.3313, 0.3564, 0.5242, 0.5315, 0.447, 0.4971, 2.935, 1.365, 1.5602, 0.8871, 1.2113, 1.3077,
+        1.2626, 1.3465, 1.2078, 2.4256, 2.8851, 2.1363, 1.7794, 1.8759, 1.7127, 1.7739, 3.8561,
+        4.1452, 3.6802, 3.0812, 2.9553, 2.0377, 3.9872, 0.4917, 0.4329, 0.4269, 0.3497, 0.4334,
+        1.26, 1.4792,
       ]),
       2025,
       {
         note: words(
           "The country's pay for the group ",
           {
-            'farm_market forest_fish farm_labour': 'farming (0.76',
-            'metal_mach craft_print food_garment plant_ops assemblers': 'factory (0.96',
+            'farm_market forest_fish farm_labour': 'farming (0.37',
+            'metal_mach craft_print food_garment plant_ops assemblers': 'factory (0.44',
             'build_trades elec_trades drivers labourers refuse_other delivery lorry':
-              'trades (0.85',
+              'trades (0.43',
             'sales personal_serv fast_food cleaners shop_assist cashiers fastfood':
-              'services (0.72',
-            'health_pro health_assoc teachers care_personal protect primary_teach': 'care (1.22',
-            'clerks_gen clerks_cust clerks_num clerks_other callcentre': 'office (0.94',
-            'mgr_top mgr_admin mgr_prod mgr_hosp': 'executive (1.96',
-            rest: 'knowledge (1.33',
+              'services (0.52',
+            'health_pro health_assoc teachers care_personal protect primary_teach': 'care (1.70',
+            'clerks_gen clerks_cust clerks_num clerks_other callcentre': 'office (1.30',
+            'mgr_top mgr_admin mgr_prod mgr_hosp': 'executive (3.71',
+            rest: 'knowledge (2.04',
           },
           ' times the average) is kept; how far this occupation lies above or below its group is taken from the United States.',
         ),
       },
     ),
-    listOecdHealthRemun.of({ doctors: 2.6301, nurses: 1.2457 }, 2024, {
+    listOecdHealthRemun.of({ doctors: 3.6737, nurses: 1.7806 }, 2024, {
       at: words(
         'median over ',
         {
@@ -4798,33 +4798,33 @@ export const pay = {
   MAC: joined(
     listTeamLabourGroups.of(
       row(columns3)([
-        0.4563, 0.4443, 0.3339, 0.6332, 0.6187, 0.4843, 0.4995, 0.4887, 0.5692, 0.6177, 0.4523,
-        0.3687, 0.3966, 0.4799, 0.4866, 0.4092, 0.4552, 2.3227, 1.0803, 1.2347, 0.702, 0.9586,
-        0.7889, 0.7617, 0.8123, 0.7287, 1.8128, 2.1562, 1.5966, 1.3298, 1.4019, 1.28, 1.3257,
-        2.2897, 2.4614, 2.1852, 1.8296, 2.2087, 1.5229, 2.9799, 0.4502, 0.3964, 0.3908, 0.3892,
-        0.4823, 0.7601, 1.1706,
+        0.7651, 0.745, 0.5599, 1.0131, 0.9899, 0.7749, 0.7992, 0.7819, 0.9915, 1.076, 0.7879,
+        0.6423, 0.6909, 0.6731, 0.6825, 0.5739, 0.6384, 1.8756, 0.8723, 0.997, 0.5669, 0.7741,
+        0.8754, 0.8452, 0.9013, 0.8086, 1.4691, 1.7474, 1.2939, 1.0777, 1.1361, 1.0373, 1.0744,
+        1.8353, 1.9729, 1.7515, 1.4665, 1.7899, 1.2342, 2.4149, 0.6314, 0.556, 0.5481, 0.678,
+        0.8401, 0.8434, 0.9452,
       ]),
       2025,
       {
         note: words(
           "The country's pay for the group ",
           {
-            'farm_market forest_fish farm_labour': 'farming (0.42',
-            'metal_mach craft_print food_garment plant_ops assemblers': 'factory (0.55',
+            'farm_market forest_fish farm_labour': 'farming (0.71',
+            'metal_mach craft_print food_garment plant_ops assemblers': 'factory (0.88',
             'build_trades elec_trades drivers labourers refuse_other delivery lorry':
-              'trades (0.45',
+              'trades (0.78',
             'sales personal_serv fast_food cleaners shop_assist cashiers fastfood':
-              'services (0.47',
-            'health_pro health_assoc teachers care_personal protect primary_teach': 'care (1.39',
-            'clerks_gen clerks_cust clerks_num clerks_other callcentre': 'office (0.78',
-            'mgr_top mgr_admin mgr_prod mgr_hosp': 'executive (2.27',
-            rest: 'knowledge (1.51',
+              'services (0.66',
+            'health_pro health_assoc teachers care_personal protect primary_teach': 'care (1.13',
+            'clerks_gen clerks_cust clerks_num clerks_other callcentre': 'office (0.87',
+            'mgr_top mgr_admin mgr_prod mgr_hosp': 'executive (1.82',
+            rest: 'knowledge (1.23',
           },
           ' times the average) is kept; how far this occupation lies above or below its group is taken from the United States.',
         ),
       },
     ),
-    listOecdHealthRemun.of({ doctors: 2.9073, nurses: 1.3769 }, 2024, {
+    listOecdHealthRemun.of({ doctors: 2.3476, nurses: 1.1379 }, 2024, {
       at: words(
         'median over ',
         {
@@ -5102,7 +5102,7 @@ export const pay = {
         ),
       },
     ),
-    listOecdHealthRemun.of({ doctors: 2.2876, nurses: 1.0834 }, 2024, {
+    listOecdHealthRemun.of({ doctors: 2.2876, nurses: 1.1088 }, 2024, {
       at: words(
         'median over ',
         {
@@ -5437,33 +5437,33 @@ export const pay = {
   NCL: joined(
     listTeamLabourGroups.of(
       row(columns3)([
-        0.4185, 0.4075, 0.3062, 0.5807, 0.5674, 0.4441, 0.4581, 0.4482, 0.522, 0.5664, 0.4147,
-        0.3381, 0.3637, 0.4401, 0.4463, 0.3753, 0.4174, 2.13, 0.9907, 1.1322, 0.6438, 0.8791,
-        0.7235, 0.6985, 0.7449, 0.6682, 1.6624, 1.9773, 1.4642, 1.2195, 1.2856, 1.1738, 1.2157,
-        2.0997, 2.2571, 2.0038, 1.6777, 2.0254, 1.3965, 2.7327, 0.4129, 0.3635, 0.3584, 0.3569,
-        0.4423, 0.697, 1.0735,
+        0.7366, 0.7172, 0.5389, 0.9753, 0.9529, 0.7459, 0.7694, 0.7527, 0.9545, 1.0357, 0.7583,
+        0.6182, 0.665, 0.6479, 0.6571, 0.5525, 0.6145, 1.8054, 0.8397, 0.9597, 0.5457, 0.7451,
+        0.8427, 0.8136, 0.8676, 0.7783, 1.4142, 1.682, 1.2456, 1.0374, 1.0936, 0.9985, 1.0342,
+        1.7666, 1.8991, 1.6859, 1.4116, 1.7229, 1.188, 2.3246, 0.6079, 0.5352, 0.5277, 0.6526,
+        0.8087, 0.8118, 0.9099,
       ]),
       2025,
       {
         note: words(
           "The country's pay for the group ",
           {
-            'farm_market forest_fish farm_labour': 'farming (0.39',
-            'metal_mach craft_print food_garment plant_ops assemblers': 'factory (0.51',
+            'farm_market forest_fish farm_labour': 'farming (0.68',
+            'metal_mach craft_print food_garment plant_ops assemblers': 'factory (0.85',
             'build_trades elec_trades drivers labourers refuse_other delivery lorry':
-              'trades (0.41',
+              'trades (0.75',
             'sales personal_serv fast_food cleaners shop_assist cashiers fastfood':
-              'services (0.43',
-            'health_pro health_assoc teachers care_personal protect primary_teach': 'care (1.28',
-            'clerks_gen clerks_cust clerks_num clerks_other callcentre': 'office (0.72',
-            'mgr_top mgr_admin mgr_prod mgr_hosp': 'executive (2.08',
-            rest: 'knowledge (1.39',
+              'services (0.64',
+            'health_pro health_assoc teachers care_personal protect primary_teach': 'care (1.08',
+            'clerks_gen clerks_cust clerks_num clerks_other callcentre': 'office (0.84',
+            'mgr_top mgr_admin mgr_prod mgr_hosp': 'executive (1.75',
+            rest: 'knowledge (1.18',
           },
           ' times the average) is kept; how far this occupation lies above or below its group is taken from the United States.',
         ),
       },
     ),
-    listOecdHealthRemun.of({ doctors: 2.6661, nurses: 1.2627 }, 2024, {
+    listOecdHealthRemun.of({ doctors: 2.2598, nurses: 1.0953 }, 2024, {
       at: words(
         'median over ',
         {
@@ -5654,25 +5654,25 @@ export const pay = {
   ),
   NZL: listTeamLabourGroups.of(
     row(columns3)([
-      0.3745, 0.3646, 0.274, 0.5196, 0.5077, 0.3975, 0.41, 0.4011, 0.4671, 0.5069, 0.3712, 0.3026,
-      0.3255, 0.3939, 0.3994, 0.3358, 0.3735, 1.9062, 0.8866, 1.0132, 0.5761, 0.7867, 0.6475,
-      0.6251, 0.6667, 0.598, 1.4877, 1.7696, 1.3103, 1.0913, 1.1505, 1.0504, 1.0879, 1.879, 2.0199,
-      1.7933, 1.5014, 1.8126, 1.2498, 2.4455, 0.3695, 0.3253, 0.3207, 0.3194, 0.3958, 0.6238,
-      0.9607,
+      0.6758, 0.6579, 0.4944, 0.8947, 0.8742, 0.6844, 0.706, 0.6906, 0.8756, 0.9503, 0.6959, 0.5673,
+      0.6102, 0.5945, 0.6029, 0.5069, 0.5638, 1.6565, 0.7705, 0.8805, 0.5006, 0.6836, 0.7732,
+      0.7465, 0.7961, 0.7141, 1.2975, 1.5433, 1.1428, 0.9518, 1.0034, 0.9161, 0.9488, 1.6208,
+      1.7424, 1.5469, 1.2951, 1.5808, 1.09, 2.1328, 0.5577, 0.491, 0.4841, 0.5988, 0.742, 0.7449,
+      0.8348,
     ]),
     2025,
     {
       note: words(
         "The country's pay for the group ",
         {
-          'farm_market forest_fish farm_labour': 'farming (0.35',
-          'metal_mach craft_print food_garment plant_ops assemblers': 'factory (0.45',
-          'build_trades elec_trades drivers labourers refuse_other delivery lorry': 'trades (0.37',
-          'sales personal_serv fast_food cleaners shop_assist cashiers fastfood': 'services (0.39',
-          'health_pro health_assoc teachers care_personal protect primary_teach': 'care (1.14',
-          'clerks_gen clerks_cust clerks_num clerks_other callcentre': 'office (0.64',
-          'mgr_top mgr_admin mgr_prod mgr_hosp': 'executive (1.86',
-          rest: 'knowledge (1.24',
+          'farm_market forest_fish farm_labour': 'farming (0.62',
+          'metal_mach craft_print food_garment plant_ops assemblers': 'factory (0.78',
+          'build_trades elec_trades drivers labourers refuse_other delivery lorry': 'trades (0.69',
+          'sales personal_serv fast_food cleaners shop_assist cashiers fastfood': 'services (0.58',
+          'health_pro health_assoc teachers care_personal protect primary_teach': 'care (0.99',
+          'clerks_gen clerks_cust clerks_num clerks_other callcentre': 'office (0.77',
+          'mgr_top mgr_admin mgr_prod mgr_hosp': 'executive (1.61',
+          rest: 'knowledge (1.08',
         },
         ' times the average) is kept; how far this occupation lies above or below its group is taken from the United States.',
       ),
@@ -5681,33 +5681,33 @@ export const pay = {
   OMN: joined(
     listTeamLabourGroups.of(
       row(columns3)([
-        0.807, 0.7857, 0.5904, 1.0634, 1.0391, 0.8134, 0.8389, 0.8207, 0.978, 1.0613, 0.7771,
-        0.6335, 0.6815, 0.7103, 0.7202, 0.6056, 0.6736, 2.0565, 0.9565, 1.0932, 0.6216, 0.8487,
-        0.9275, 0.8955, 0.955, 0.8567, 1.5476, 1.8408, 1.363, 1.1352, 1.1968, 1.0927, 1.1317,
-        1.9972, 2.147, 1.9061, 1.5959, 1.8855, 1.3001, 2.5439, 0.6663, 0.5866, 0.5784, 0.6688,
-        0.8287, 0.8936, 1.0364,
+        0.3391, 0.3302, 0.2481, 0.4251, 0.4154, 0.3252, 0.3354, 0.3281, 0.4339, 0.4709, 0.3448,
+        0.2811, 0.3024, 0.4447, 0.4509, 0.3792, 0.4218, 2.49, 1.1581, 1.3236, 0.7526, 1.0276,
+        1.1095, 1.0712, 1.1424, 1.0248, 2.0579, 2.4478, 1.8124, 1.5095, 1.5914, 1.453, 1.5049,
+        3.2715, 3.5169, 3.1223, 2.6141, 2.5072, 1.7288, 3.3827, 0.4172, 0.3673, 0.3622, 0.2967,
+        0.3677, 1.0689, 1.2549,
       ]),
       2025,
       {
         note: words(
           "The country's pay for the group ",
           {
-            'farm_market forest_fish farm_labour': 'farming (0.75',
-            'metal_mach craft_print food_garment plant_ops assemblers': 'factory (0.94',
+            'farm_market forest_fish farm_labour': 'farming (0.31',
+            'metal_mach craft_print food_garment plant_ops assemblers': 'factory (0.37',
             'build_trades elec_trades drivers labourers refuse_other delivery lorry':
-              'trades (0.83',
+              'trades (0.37',
             'sales personal_serv fast_food cleaners shop_assist cashiers fastfood':
-              'services (0.70',
-            'health_pro health_assoc teachers care_personal protect primary_teach': 'care (1.19',
-            'clerks_gen clerks_cust clerks_num clerks_other callcentre': 'office (0.92',
-            'mgr_top mgr_admin mgr_prod mgr_hosp': 'executive (1.92',
-            rest: 'knowledge (1.30',
+              'services (0.44',
+            'health_pro health_assoc teachers care_personal protect primary_teach': 'care (1.45',
+            'clerks_gen clerks_cust clerks_num clerks_other callcentre': 'office (1.10',
+            'mgr_top mgr_admin mgr_prod mgr_hosp': 'executive (3.15',
+            rest: 'knowledge (1.73',
           },
           ' times the average) is kept; how far this occupation lies above or below its group is taken from the United States.',
         ),
       },
     ),
-    listOecdHealthRemun.of({ doctors: 2.5741, nurses: 1.2191 }, 2024, {
+    listOecdHealthRemun.of({ doctors: 3.1167, nurses: 1.5107 }, 2024, {
       at: words(
         'median over ',
         {
@@ -5778,7 +5778,7 @@ export const pay = {
         ),
       },
     ),
-    listOecdHealthRemun.of({ doctors: 3.024, nurses: 1.4322 }, 2024, {
+    listOecdHealthRemun.of({ doctors: 3.024, nurses: 1.4658 }, 2024, {
       at: words(
         'median over ',
         {
@@ -5954,7 +5954,7 @@ export const pay = {
         ),
       },
     ),
-    listOecdHealthRemun.of({ doctors: 2.682, nurses: 1.2702 }, 2024, {
+    listOecdHealthRemun.of({ doctors: 2.682, nurses: 1.3 }, 2024, {
       at: words(
         'median over ',
         {
@@ -6064,33 +6064,33 @@ export const pay = {
   PYF: joined(
     listTeamLabourGroups.of(
       row(columns3)([
-        0.459, 0.4469, 0.3359, 0.6369, 0.6223, 0.4872, 0.5025, 0.4916, 0.5726, 0.6213, 0.4549,
-        0.3709, 0.399, 0.4828, 0.4895, 0.4116, 0.4578, 2.3364, 1.0867, 1.2419, 0.7061, 0.9642,
-        0.7936, 0.7662, 0.8171, 0.733, 1.8235, 2.1689, 1.606, 1.3376, 1.4102, 1.2875, 1.3335,
-        2.3031, 2.4758, 2.198, 1.8403, 2.2216, 1.5319, 2.9975, 0.4529, 0.3987, 0.3931, 0.3915,
-        0.4851, 0.7646, 1.1775,
+        0.7689, 0.7487, 0.5627, 1.0181, 0.9948, 0.7788, 0.8033, 0.7859, 0.9966, 1.0813, 0.7917,
+        0.6455, 0.6944, 0.6766, 0.686, 0.5768, 0.6415, 1.885, 0.8767, 1.002, 0.5697, 0.7779, 0.8798,
+        0.8495, 0.9059, 0.8127, 1.4765, 1.7562, 1.3004, 1.0831, 1.1418, 1.0425, 1.0797, 1.8444,
+        1.9827, 1.7603, 1.4738, 1.7988, 1.2404, 2.4271, 0.6347, 0.5587, 0.5509, 0.6814, 0.8443,
+        0.8477, 0.95,
       ]),
       2025,
       {
         note: words(
           "The country's pay for the group ",
           {
-            'farm_market forest_fish farm_labour': 'farming (0.42',
-            'metal_mach craft_print food_garment plant_ops assemblers': 'factory (0.55',
+            'farm_market forest_fish farm_labour': 'farming (0.71',
+            'metal_mach craft_print food_garment plant_ops assemblers': 'factory (0.89',
             'build_trades elec_trades drivers labourers refuse_other delivery lorry':
-              'trades (0.45',
+              'trades (0.78',
             'sales personal_serv fast_food cleaners shop_assist cashiers fastfood':
-              'services (0.47',
-            'health_pro health_assoc teachers care_personal protect primary_teach': 'care (1.40',
-            'clerks_gen clerks_cust clerks_num clerks_other callcentre': 'office (0.79',
-            'mgr_top mgr_admin mgr_prod mgr_hosp': 'executive (2.29',
-            rest: 'knowledge (1.52',
+              'services (0.66',
+            'health_pro health_assoc teachers care_personal protect primary_teach': 'care (1.13',
+            'clerks_gen clerks_cust clerks_num clerks_other callcentre': 'office (0.87',
+            'mgr_top mgr_admin mgr_prod mgr_hosp': 'executive (1.83',
+            rest: 'knowledge (1.23',
           },
           ' times the average) is kept; how far this occupation lies above or below its group is taken from the United States.',
         ),
       },
     ),
-    listOecdHealthRemun.of({ doctors: 2.9244, nurses: 1.385 }, 2024, {
+    listOecdHealthRemun.of({ doctors: 2.3594, nurses: 1.1436 }, 2024, {
       at: words(
         'median over ',
         {
@@ -6131,7 +6131,7 @@ export const pay = {
         ),
       },
     ),
-    listOecdHealthRemun.of({ doctors: 3.7256, nurses: 1.7645 }, 2024, {
+    listOecdHealthRemun.of({ doctors: 3.7256, nurses: 1.8058 }, 2024, {
       at: words(
         'median over ',
         {
@@ -6171,7 +6171,7 @@ export const pay = {
         ),
       },
     ),
-    listOecdHealthRemun.of({ doctors: 2.3841, nurses: 1.1291 }, 2024, {
+    listOecdHealthRemun.of({ doctors: 2.3841, nurses: 1.1556 }, 2024, {
       at: words(
         'median over ',
         {
@@ -6212,7 +6212,7 @@ export const pay = {
         ),
       },
     ),
-    listOecdHealthRemun.of({ doctors: 2.3028, nurses: 1.0906 }, 2024, {
+    listOecdHealthRemun.of({ doctors: 2.3028, nurses: 1.1162 }, 2024, {
       at: words(
         'median over ',
         {
@@ -6285,7 +6285,7 @@ export const pay = {
         ),
       },
     ),
-    listOecdHealthRemun.of({ doctors: 3.0033, nurses: 1.4224 }, 2024, {
+    listOecdHealthRemun.of({ doctors: 3.0033, nurses: 1.4557 }, 2024, {
       at: words(
         'median over ',
         {
@@ -6388,7 +6388,7 @@ export const pay = {
         ),
       },
     ),
-    listOecdHealthRemun.of({ doctors: 2.0624, nurses: 0.9768 }, 2024, {
+    listOecdHealthRemun.of({ doctors: 2.0624, nurses: 0.9996 }, 2024, {
       at: words(
         'median over ',
         {
@@ -7022,7 +7022,7 @@ export const pay = {
         ),
       },
     ),
-    listOecdHealthRemun.of({ doctors: 2.6206, nurses: 1.2412 }, 2024, {
+    listOecdHealthRemun.of({ doctors: 2.6206, nurses: 1.2702 }, 2024, {
       at: words(
         'median over ',
         {
@@ -7094,33 +7094,33 @@ export const pay = {
   TWN: joined(
     listTeamLabourGroups.of(
       row(columns3)([
-        0.48, 0.4674, 0.3512, 0.666, 0.6508, 0.5095, 0.5255, 0.5141, 0.5987, 0.6497, 0.4757, 0.3879,
-        0.4172, 0.5048, 0.5119, 0.4304, 0.4788, 2.4433, 1.1364, 1.2987, 0.7384, 1.0083, 0.8299,
-        0.8013, 0.8545, 0.7665, 1.9069, 2.2681, 1.6795, 1.3988, 1.4747, 1.3464, 1.3945, 2.4085,
-        2.589, 2.2985, 1.9245, 2.3232, 1.6019, 3.1345, 0.4736, 0.417, 0.4111, 0.4094, 0.5073,
-        0.7996, 1.2314,
+        0.7877, 0.7671, 0.5764, 1.043, 1.0192, 0.7979, 0.823, 0.8051, 1.0208, 1.1077, 0.8111,
+        0.6614, 0.7113, 0.693, 0.7027, 0.5909, 0.6573, 1.9311, 0.8982, 1.0264, 0.5836, 0.7969,
+        0.9013, 0.8703, 0.9281, 0.8325, 1.5126, 1.7991, 1.3322, 1.1095, 1.1698, 1.068, 1.1061,
+        1.8896, 2.0312, 1.8033, 1.5098, 1.8428, 1.2706, 2.4863, 0.6502, 0.5725, 0.5644, 0.698,
+        0.8649, 0.8684, 0.9733,
       ]),
       2025,
       {
         note: words(
           "The country's pay for the group ",
           {
-            'farm_market forest_fish farm_labour': 'farming (0.44',
-            'metal_mach craft_print food_garment plant_ops assemblers': 'factory (0.58',
+            'farm_market forest_fish farm_labour': 'farming (0.73',
+            'metal_mach craft_print food_garment plant_ops assemblers': 'factory (0.91',
             'build_trades elec_trades drivers labourers refuse_other delivery lorry':
-              'trades (0.47',
+              'trades (0.80',
             'sales personal_serv fast_food cleaners shop_assist cashiers fastfood':
-              'services (0.50',
-            'health_pro health_assoc teachers care_personal protect primary_teach': 'care (1.47',
-            'clerks_gen clerks_cust clerks_num clerks_other callcentre': 'office (0.82',
-            'mgr_top mgr_admin mgr_prod mgr_hosp': 'executive (2.39',
-            rest: 'knowledge (1.59',
+              'services (0.68',
+            'health_pro health_assoc teachers care_personal protect primary_teach': 'care (1.16',
+            'clerks_gen clerks_cust clerks_num clerks_other callcentre': 'office (0.90',
+            'mgr_top mgr_admin mgr_prod mgr_hosp': 'executive (1.87',
+            rest: 'knowledge (1.26',
           },
           ' times the average) is kept; how far this occupation lies above or below its group is taken from the United States.',
         ),
       },
     ),
-    listOecdHealthRemun.of({ doctors: 3.0582, nurses: 1.4484 }, 2024, {
+    listOecdHealthRemun.of({ doctors: 2.4171, nurses: 1.1716 }, 2024, {
       at: words(
         'median over ',
         {
@@ -7262,7 +7262,7 @@ export const pay = {
         ),
       },
     ),
-    listOecdHealthRemun.of({ doctors: 2.8263, nurses: 1.3385 }, 2024, {
+    listOecdHealthRemun.of({ doctors: 2.8263, nurses: 1.3699 }, 2024, {
       at: words(
         'median over ',
         {

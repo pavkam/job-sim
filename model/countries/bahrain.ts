@@ -57,7 +57,7 @@ export const bahrain = countryModel({
     }),
     readyForAi: by.work.readyForAi.of(0.515, 2023),
     groups: estimatedBy(method.groupSplitCluster),
-    payOfGroups: estimatedBy(method.payByGroupCluster),
+    payOfGroups: estimatedBy(method.payByGroupGulf),
     payMedian: estimatedBy(method.payFromTenths),
     bestPaidTenthFrom: estimatedBy(method.payFromTenths),
     paySpreadWithin: estimatedBy(method.paySpreadFill),

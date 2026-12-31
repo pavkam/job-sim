@@ -66,10 +66,10 @@ export const republicOfKorea = countryModel({
     averagePay: estimatedBy(method.averagePayFromCostRatio),
     readyForAi: by.work.readyForAi.of(0.727, 2023),
     groups: estimatedBy(method.groupSplitCluster),
-    payOfGroups: estimatedBy(method.payByGroupCluster),
+    payOfGroups: estimatedBy(method.payByGroup),
     payMedian: estimatedBy(method.payMedianDecile),
     bestPaidTenthFrom: estimatedBy(method.payMedianDecile),
-    paySpreadWithin: estimatedBy(method.paySpreadFill),
+    paySpreadWithin: estimatedBy(method.paySpreadWithin),
     payOfTenths: by.work.payOfTenths.of(
       {
         d1: 0.01175,

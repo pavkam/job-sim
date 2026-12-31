@@ -210,7 +210,7 @@ export const gdpShare: readonly Check[] = [
     '2026-12-29',
     '8 numbers worked out again from the words of the method and what it starts from, with a script of its own. All agree within half a percent or rounding.',
   ).of({
-    'ALB ARG AUS AUT BEL BGD BGR BRA CAN CHL CHN CIV CMR COL CPV CRI CYP CZE DEU DNK EGY ESP EST FIN FRA GBR GEO GRC GUM HKG HRV HUN IND ISL ITA JOR KAZ KEN LTU LVA MAR MKD MYS NLD NOR NZL PER PHL POL PRT ROU SEN SGP SRB STP SVK SVN SWE THA TUN TUR TWN UKR USA ZAF':
+    'ALB ARG AUT BEL BGD BGR BRA CAN CHL CHN CIV CMR COL CPV CRI CYP CZE DEU DNK EGY ESP EST FIN FRA GBR GEO GRC HKG HRV HUN IND ISL ITA JOR KAZ KEN LTU LVA MAR MKD MYS NLD NOR PER PHL POL PRT ROU SEN SGP SRB STP SVK SVN SWE THA TUN TUR UKR USA ZAF':
       'whole',
   }),
 ];

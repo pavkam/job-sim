@@ -3544,6 +3544,34 @@ export const payByGroupCluster: Method = {
     ],
   },
 };
+export const payByGroupGulf: Method = {
+  id: 'm_pay_by_group_gulf',
+  title: 'Pay by kind of work in Bahrain, Kuwait and Oman',
+  explanation:
+    'This is a guess. No survey was found that says what each kind of work earns here. We take the middle of Qatar, Saudi Arabia and the United Arab Emirates, and scale it so that everybody together earns the average.\n\nIn these countries most simple work is done by people from abroad for little pay, and managers earn about three times the average. Other rich countries are not like that.',
+  formula: 'middle of three neighbours / sum over groups of share of workers x middle',
+  inputs: ['pay_by_group', 'employment_by_group'],
+  maths: {
+    tex: String.raw`r_g = \frac{m_g}{\sum_h e_h\, m_h}`,
+    where: [
+      'r_g: pay of kind of work g, as a ratio to the average; m_g: the middle of three neighbours; e_h: share of workers in kind h',
+    ],
+  },
+};
+export const payByGroupRich: Method = {
+  id: 'm_pay_by_group_rich',
+  title: 'Pay by kind of work in rich countries of Asia and the Pacific without a figure',
+  explanation:
+    "This is a guess. No survey was found that says what each kind of work earns here. We take the middle of all rich countries that have one, and scale it so that everybody together earns the average.\n\nWhy not the neighbours\nThe rich neighbours with figures are Brunei, Hong Kong and Singapore. Many who do simple work there come from abroad and earn little, so builders would earn less than half of the average. That doesn't fit Australia or Japan.\n\nHow good it is\nKorea has its own survey. This rule would have said 0.80 of the average for trades, and the survey says 0.79. For managers it would have been far too low: about 1.9 against 3.0.",
+  formula: 'middle of rich countries / sum over groups of share of workers x middle',
+  inputs: ['pay_by_group', 'employment_by_group'],
+  maths: {
+    tex: String.raw`r_g = \frac{m_g}{\sum_h e_h\, m_h}`,
+    where: [
+      'r_g: pay of kind of work g, as a ratio to the average; m_g: the middle of all rich countries with a survey; e_h: share of workers in kind h',
+    ],
+  },
+};
 export const averagePayFromCostRatio: Method = {
   id: 'm_average_pay_from_cost_ratio',
   title: 'Average yearly pay from the labour cost of a worker',

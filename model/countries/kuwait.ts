@@ -56,10 +56,10 @@ export const kuwait = countryModel({
     }),
     readyForAi: by.work.readyForAi.of(0.461, 2023),
     groups: estimatedBy(method.groupSplitCluster),
-    payOfGroups: estimatedBy(method.payByGroupCluster),
+    payOfGroups: estimatedBy(method.payByGroupGulf),
     payMedian: estimatedBy(method.payFromTenths),
     bestPaidTenthFrom: estimatedBy(method.payFromTenths),
-    paySpreadWithin: estimatedBy(method.paySpreadWithin),
+    paySpreadWithin: estimatedBy(method.paySpreadFill),
     payOfTenths: by.work.payOfTenths.of(
       {
         d1: 0.01394,

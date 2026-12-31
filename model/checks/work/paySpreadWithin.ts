@@ -60,7 +60,6 @@ export const paySpreadWithin: readonly Check[] = [
     BFA: [1.258, -2.3, 2025],
     BGD: [0.5166, 5.1, 2024],
     BRA: [0.6694, 1.6, 2025],
-    BRN: [0.6943, 13, 2014],
     BWA: [0.7966, -4.1, 2024],
     CHE: [0.5576, 11.9, 2025],
     CHL: [0.5712, 9.1, 2024],
@@ -72,7 +71,6 @@ export const paySpreadWithin: readonly Check[] = [
     FJI: [0.6506, 18.7, 2024],
     GBR: [0.4745, 0.8, 2025],
     GHA: [1.007, 7.7, 2024],
-    GRC: [0.378, -19.7, 2020],
     GTM: [0.696, 10.7, 2025],
     GUY: [0.5668, 17.4, 2024],
     HND: [0.6156, -11.5, 2025],
@@ -89,10 +87,7 @@ export const paySpreadWithin: readonly Check[] = [
     MOZ: [0.9589, -1.2, 2022],
     MUS: [0.5279, 14.9, 2024],
     NGA: [0.8932, 10, 2024],
-    PAN: [0.57, -2.6, 2025],
     PER: [0.5589, -6.2, 2025],
-    PRI: [0.7084, -5.3, 2020],
-    PRT: [0.3993, -15.1, 2025],
     PRY: [0.5488, 18, 2025],
     PSE: [0.5553, 15.5, 2025],
     RWA: [0.9788, 19.5, 2024],
@@ -103,7 +98,6 @@ export const paySpreadWithin: readonly Check[] = [
     SWZ: [1.286, 4.3, 2025],
     TZA: [0.7615, -10.9, 2025],
     UGA: [1.187, 1.8, 2021],
-    URY: [0.5397, 2.1, 2024],
     USA: [0.7412, 10.9, 2025],
     ZMB: [0.8996, 7.9, 2024],
   }),
@@ -114,33 +108,58 @@ export const paySpreadWithin: readonly Check[] = [
     '2026-12-30',
     'The spread within occupations is not published for this country.',
   ).of({
-    'ALB ARE AUS AUT AZE BDI BEL BEN BGR BHR BLR BRB CAN CHN CMR CPV CUB CYP CZE DEU DJI DNK DZA ESP EST FIN GAB GEO GIN GNB GUM HKG HRV HTI HUN IRL IRN IRQ ISL ISR JPN KAZ KGZ KOR KWT LBY LCA LTU LUX LVA MAC MAR MKD MLT MNE MRT MYS NAM NCL NER NIC NLD NOR NZL OMN PNG POL PYF QAT ROU RUS SAU SGP SLB SOM SRB STP SUR SVK SVN SWE TCD TGO TJK TKM TTO TWN UZB VCT VEN YEM ZAF':
+    'ALB AZE BDI BEL BEN BGR BLR CAN CHN CMR CPV CUB CZE DEU DJI DNK DZA ESP EST FIN GAB GEO GIN GNB HRV HTI HUN IRL IRN IRQ ISL ISR KAZ KGZ LBY LCA LTU LUX LVA MAR MKD MNE MRT MYS NAM NER NIC NLD NOR PNG POL RUS SLB SOM SRB STP SUR SVK SVN SWE TCD TGO TJK TKM UZB VCT VEN YEM ZAF':
       'whole',
   }),
+  check(
+    'second_source',
+    'no_second_source',
+    'researcher-3',
+    '2026-12-30',
+    'The spread within occupations is not published for this country.',
+  )
+    .own()
+    .of({
+      'ARE AUS AUT BHR BRB CYP GUM HKG JPN KOR KWT MAC MLT NCL NZL OMN PYF QAT ROU SAU SGP TTO TWN':
+        'whole',
+    }),
   check(
     'range',
     'differs_open',
     'researcher-3',
     '2026-12-30',
     'With this spread all pay together lies further apart (Gini index {a}) than published ({b}), until the pay by occupation of this country is better known.',
-  ).with(['a', 'b'], {
-    ARE: [0.331, '0.210'],
-    AUS: [0.421, 0.364],
-    BHR: [0.333, 0.223],
-    GRC: [0.308, 0.213],
-    GUM: [0.426, 0.317],
-    HKG: [0.396, 0.309],
-    JPN: [0.407, 0.249],
-    KOR: [0.414, '0.340'],
-    MAC: [0.419, 0.276],
-    NCL: [0.418, 0.361],
-    NZL: [0.427, 0.256],
-    PRT: [0.322, 0.237],
-    PYF: [0.429, 0.358],
-    QAT: [0.524, 0.154],
-    SAU: [0.448, 0.233],
-    SGP: [0.385, 0.265],
-    TTO: [0.354, 0.253],
-    TWN: [0.419, 0.322],
-  }),
+  )
+    .own()
+    .with(['a', 'b'], {
+      ARE: [0.518, '0.210'],
+      BHR: [0.532, 0.223],
+      GRC: [0.309, 0.213],
+      HKG: [0.396, 0.309],
+      KWT: [0.505, 0.246],
+      NZL: [0.343, 0.256],
+      OMN: [0.498, 0.264],
+      PRT: [0.323, 0.237],
+      QAT: [0.524, 0.154],
+      SAU: [0.448, 0.233],
+      SGP: [0.385, 0.265],
+      TTO: [0.354, 0.253],
+    }),
+  check(
+    'second_source',
+    'agrees',
+    'researcher-3',
+    '2026-12-30',
+    'Measured directly: the spread of hourly pay within 9 large groups of occupations, their plain average.',
+    from.iloPaySpread,
+  )
+    .own()
+    .with(['value', 'off', 'year'], {
+      BRN: [0.6943, 13, 2014],
+      GRC: [0.378, -19.8, 2020],
+      PAN: [0.57, -2.6, 2025],
+      PRI: [0.7084, -5.3, 2020],
+      PRT: [0.3993, -15.3, 2025],
+      URY: [0.5397, 2.2, 2024],
+    }),
 ];

@@ -5893,6 +5893,14 @@ export const ilostatEarnings = source({
   read: '2026-12-28',
   licence: 'CC BY 4.0 (ilo.org/rights-and-permissions)',
 });
+export const ilostatEarningsOccupation = source({
+  id: 'ilostat_earnings_occupation',
+  title: 'Average monthly earnings of employees by sex and occupation, in local currency',
+  publisher: 'International Labour Organization (ILOSTAT)',
+  url: 'https://ilostat.ilo.org/data/',
+  read: '2026-12-31',
+  licence: 'CC BY 4.0',
+});
 export const iloGenai2025 = source({
   id: 'ilo_genai_2025',
   title:

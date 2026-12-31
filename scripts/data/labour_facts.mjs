@@ -1,6 +1,7 @@
 // Builds data/facts/labour.csv (+ labour_source.csv, methods, checks) from the ILOSTAT files in data/raw/.
 // Run: node scripts/data/labour_facts.mjs   (after labour_download.mjs). Deterministic.
 import { streamTable, quote } from './lib/csv.mjs';
+import { PAY_ELSEWHERE } from './lib/pay_elsewhere.mjs';
 import { readTable, save, writeFileSync } from './lib/tables.mjs';
 // Where many who work in a country live elsewhere or are left out of the survey, the count of people stays the ILO's, so that
 // all countries are counted alike, and the note says how many work there: SingStat table M182841 (the four groups of
@@ -275,7 +276,9 @@ const payMedian = (iso, grp) => {
   return null;
 };
 let nPayOwn = 0; let nPayFill = 0;
-for (const iso of isoList) {
+// These have a rule of their own in pay_of_rich_countries.mjs, so what stands there stays. Run it after this script.
+facts.push(...readTable('data/facts/labour.csv').filter((r) => r.indicator === 'pay_by_group' && PAY_ELSEWHERE.includes(r.iso3)));
+for (const iso of isoList.filter((i) => !PAY_ELSEWHERE.includes(i))) {
   const ge = groupEmp.get(iso); const p = payOf.get(iso);
   const weights = new Map(); const gt = [...ge.g.values()].reduce((a, b) => a + b, 0);
   for (const [grp, v] of ge.g) { weights.set(grp, v / gt); }

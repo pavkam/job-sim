@@ -15,6 +15,16 @@ export const byIndustry: readonly Check[] = [
         every(280),
     }),
   check(
+    'recalculated',
+    'agrees',
+    'researcher-2',
+    '2026-12-31',
+    'Worked out again as the middle of the measured countries, with a script of its own',
+  ).of({
+    'AFG AGO ALB ARE ARG ARM AUS AZE BDI BEN BFA BGD BHR BHS BIH BLR BLZ BOL BRA BRB BRN BTN BWA CAN CHE CHL CHN CIV CMR COD COG COL COM CPV CRI CUB DJI DOM DZA ECU EGY ETH FJI GAB GEO GHA GIN GMB GNB GTM GUM GUY HKG HND HTI IDN IND IRN IRQ ISL ISR ITA JAM JOR JPN KAZ KEN KGZ KHM KOR KWT LAO LBN LBR LBY LCA LKA LSO MAC MAR MDA MDG MDV MEX MLI MMR MNG MOZ MRT MUS MWI MYS NAM NCL NER NGA NIC NPL NZL OMN PAK PAN PER PHL PNG PRI PRY PSE PYF QAT RUS RWA SAU SDN SEN SGP SLB SLE SLV SOM STP SUR SWZ TCD TGO THA TJK TKM TLS TON TTO TUN TWN TZA UGA UKR URY UZB VCT VEN VNM VUT WLD WSM YEM ZAF ZMB ZWE':
+      every(280),
+  }),
+  check(
     'second_source',
     'no_second_source',
     'researcher-1',
@@ -26,6 +36,26 @@ export const byIndustry: readonly Check[] = [
       'AUT BEL BGR CYP CZE DEU DNK ESP EST FIN FRA GBR GRC HRV HUN IRL LTU LUX LVA MKD MLT MNE NLD NOR POL PRT ROU SRB SVK SVN SWE TUR USA XKX':
         every(280),
     }),
+  check(
+    'recalculated',
+    'agrees',
+    'researcher-2',
+    '2026-12-31',
+    'Worked out again from a fresh download of the survey, with a script of its own',
+  ).of({
+    'AUT BEL BGR CYP CZE DEU DNK ESP EST FIN FRA GBR GRC HRV HUN IRL LTU LUX LVA MKD MLT MNE NLD NOR POL PRT ROU SRB SVK SVN SWE TUR XKX':
+      every(280),
+  }),
+  check(
+    'range',
+    'differs_open',
+    'researcher-2',
+    '2026-12-31',
+    'Read rightly, but the survey of this country has no rent that owners save, and most others have. So housing is too small here, most of all for the rich, who own',
+  ).of({
+    'CZE GBR MKD MLT':
+      'd1.real_estate d2.real_estate d3.real_estate d4.real_estate d5.real_estate d6.real_estate d7.real_estate d8.real_estate d9.real_estate d10.real_estate',
+  }),
   check(
     'source_reread',
     'agrees',
@@ -97,4 +127,13 @@ export const byIndustry: readonly Check[] = [
     'Same, highest tenth: 8,982 of 180,758. Off by 2.5% for the same reason',
     from.blsCe2023,
   ).with(['value', 'off'], { USA: { 'd10.food_service': [1.066, -2.47] } }),
+  check(
+    'range',
+    'differs_open',
+    'researcher-2',
+    '2026-12-31',
+    'Read rightly, but the parts of housing in the survey add up to much less than its total (all households: 86 of 296 per mille), so rent is too small here',
+  ).of({
+    XKX: 'd1.real_estate d2.real_estate d3.real_estate d4.real_estate d5.real_estate d6.real_estate d7.real_estate d8.real_estate d9.real_estate d10.real_estate',
+  }),
 ];

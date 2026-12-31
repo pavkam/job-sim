@@ -63,12 +63,12 @@ export const newCaledonia = countryModel({
     }),
     readyForAi: estimatedBy(method.aiPreparednessFill),
     groups: estimatedBy(method.groupSplitCluster),
-    payOfGroups: estimatedBy(method.payByGroupCluster),
+    payOfGroups: estimatedBy(method.payByGroupRich),
     payMedian: by.work.payMedian.of(0.8725, 2017, {
       at: 'EAR_EMTM_SEX_NB_A / EAR_EMTA_SEX_NB_A; SEX_T; survey BA:15961',
     }),
     bestPaidTenthFrom: estimatedBy(method.payTopTenth),
-    paySpreadWithin: estimatedBy(method.paySpreadFill),
+    paySpreadWithin: estimatedBy(method.paySpreadWithin),
     payOfTenths: by.work.payOfTenths.of(
       {
         d1: 0.01173,

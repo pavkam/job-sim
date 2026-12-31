@@ -29,3 +29,17 @@ Totals (majors, sections, groups, occupations, sectors) agree. Rates in range. I
 
 ## Detailed jobs against published counts (2026-12-29)
 Doctors and nurses (World Bank WDI density times population, from WHO and OECD; WHO's own terms limit its table to public health use, so we take the CC BY 4.0 World Bank copy; nurses scaled to ISCO professionals by the US ratio), and primary/early-years teachers (World Bank SE.PRM.TCHR and SE.PRE.TCHR, from UNESCO, CC BY 4.0) now use published head counts in 171, 171 and 157 countries. Against those counts the old US split of the parent occupation was off by a median of 54% (doctors), 34% (nurses) and 29% (teachers); the within-50% rate was 78 of 171, 108 of 171 and 123 of 157. The other detailed jobs (software, accountants, lawyers, shop assistants, cashiers, fast food, lorry drivers, call centres, delivery) have no published count and still use the US split, so expect errors of this size or more outside rich countries.
+
+## Pay by kind of work in rich countries without a figure
+
+Until 2026-12-31 nine rich places in Asia and the Pacific took the middle of Brunei, Hong Kong and Singapore. There many who do simple work come from abroad and earn little. So trades earned 0.39 of the average in Australia. Bahrain, Kuwait, Oman and the Emirates took all rich countries, which is wrong the other way round. Now (`scripts/data/pay_of_rich_countries.mjs`):
+
+- **Korea** has its own survey (ILO, 2022). The old rule left it out, since it doesn't show technicians apart from professionals. **The Emirates** have one of 2009.
+- **Japan, Australia, New Zealand, Taiwan, Macao, New Caledonia, French Polynesia and Guam** take the middle of all rich countries with a survey.
+- **Bahrain, Kuwait and Oman** take the middle of Qatar, Saudi Arabia and the Emirates, where trades earn 0.34 to 0.41 of the average.
+
+**How good the loan is:** Korea can tell. For trades it would have said 0.80 of the average, and the survey says 0.79. For managers it would have said about 1.9, and the survey says 3.0.
+
+**What it changes:** a tenth of all service jobs goes in one year, with 80% of output kept. After five years GDP is lower by 0.69% in Japan (0.38% before), 0.24% in Australia (0.15%), 0.15% in Korea (0.09%) and 1.18% in Oman (1.56%). People at work move by 0.3 points or less.
+
+**What is weak:** the loans are guesses. The statistics offices of Japan, Australia, New Zealand and Taiwan were not read yet.
