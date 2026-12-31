@@ -559,7 +559,7 @@ export const wholeWorld: World = {
 
   state: {
     income: estimated(
-      ofGdp(0.262791),
+      ofGdp(0.262824),
       method.worldWeighted,
       from.ourFill.at(
         'Mean weighted by GDP of 236 countries covering 100% of world GDP, filled countries counted; 100% has a published figure',
@@ -685,7 +685,7 @@ export const wholeWorld: World = {
   taxation: {
     brings: estimated(
       ofGdp(
-        row(TAXES)([0.00702329, 0.0709838, 0.0660223, 0.0306201, 0.0184182, 0.0662689, 0.00345443]),
+        row(TAXES)([0.00570958, 0.0714428, 0.0661643, 0.0312213, 0.0184279, 0.0663016, 0.00355679]),
       ),
       method.worldWeighted,
       from.ourFill.at(

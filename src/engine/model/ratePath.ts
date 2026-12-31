@@ -33,6 +33,8 @@ export interface RateNow {
 export interface RatePath {
   /** How far it lies from the start so many months from now, 0 for today. */
   readonly away: (months: number) => number;
+  /** The same if there were no floor: how far the bank would go so many months from now. */
+  readonly wanted: (months: number) => number;
   /** How far its mean over the coming years lies from the start. */
   readonly moved: (years: number) => number;
   /** The rate so many months from now, 0 for today. */
@@ -46,13 +48,16 @@ export type ExpectRate = (rule: RateRule) => (now: RateNow) => RatePath;
 
 const MONTHS = 12;
 
-/** A path from the distance to the start in each month to come, worked out only as far as somebody asks. */
-function pathOf(rate0: number, next: () => number): RatePath {
+/** A path from what the bank wants in each month to come, worked out only as far as somebody asks. `lowest`: how far it can go at all. */
+function pathOf(rate0: number, lowest: number, next: () => number): RatePath {
+  const wants: number[] = [];
   const away: number[] = [];
   const sums = [0];
   const upTo = (months: number): void => {
     while (away.length < months) {
-      const distance = next();
+      const want = next();
+      const distance = Math.max(lowest, want);
+      wants.push(want);
       away.push(distance);
       sums.push(sums[sums.length - 1]! + distance);
     }
@@ -68,6 +73,10 @@ function pathOf(rate0: number, next: () => number): RatePath {
   };
   return {
     moved,
+    wanted: months => {
+      upTo(months + 1);
+      return wants[months]!;
+    },
     away: awayIn,
     rateIn: months => rate0 + awayIn(months),
     mean: years => rate0 + moved(years),
@@ -79,15 +88,14 @@ const wayBack =
   ({ rate0, floor, gapFades, closesWithin, smoothing }: RateRule, lasting: number) =>
   (now: RateNow): RatePath => {
     const left = Math.exp(-1 / gapFades);
-    const lowest = floor - rate0;
     let { forGap, forPrices } = now;
     let passing = now.needed - lasting;
-    return pathOf(rate0, () => {
-      const distance = Math.max(lowest, forGap + forPrices);
+    return pathOf(rate0, floor - rate0, () => {
+      const want = forGap + forPrices;
       passing *= left;
       forGap += (lasting + passing - forGap) / closesWithin;
       forPrices *= smoothing;
-      return distance;
+      return want;
     });
   };
 
@@ -117,6 +125,6 @@ export function learnsToStay(gapFades: number) {
 export const staysForGood: ExpectRate =
   ({ rate0, floor }) =>
   ({ forGap, forPrices }) => {
-    const distance = Math.max(floor - rate0, forGap + forPrices);
-    return pathOf(rate0, () => distance);
+    const want = forGap + forPrices;
+    return pathOf(rate0, floor - rate0, () => want);
   };

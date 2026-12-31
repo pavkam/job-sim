@@ -505,15 +505,7 @@ export const brings: readonly Check[] = [
         social: [0.210093],
         trade: [0.210093],
       },
-      AFG: {
-        other: [0.117619],
-        consumption: [0.117619],
-        income: [0.117619],
-        profit: [0.117619],
-        property: [0.117619],
-        social: [0.117619],
-        trade: [0.117619],
-      },
+      AFG: { consumption: [0.117619], property: [0.117619], social: [0.117619], trade: [0.117619] },
       AGO: {
         other: [0.0684175],
         consumption: [0.0684175],
@@ -532,24 +524,8 @@ export const brings: readonly Check[] = [
         social: [0.264269],
         trade: [0.264269],
       },
-      AND: {
-        other: [0.277601],
-        consumption: [0.277601],
-        income: [0.277601],
-        profit: [0.277601],
-        property: [0.277601],
-        social: [0.277601],
-        trade: [0.277601],
-      },
-      ARE: {
-        other: [0.217752],
-        consumption: [0.217752],
-        income: [0.217752],
-        profit: [0.217752],
-        property: [0.217752],
-        social: [0.217752],
-        trade: [0.217752],
-      },
+      AND: { consumption: [0.277601], property: [0.277601], social: [0.277601], trade: [0.277601] },
+      ARE: { income: [0.217752], property: [0.217752], social: [0.217752] },
       ARG: {
         other: [0.291837],
         consumption: [0.291837],
@@ -748,15 +724,7 @@ export const brings: readonly Check[] = [
         social: [0.163583],
         trade: [0.163583],
       },
-      BWA: {
-        other: [0.134592],
-        consumption: [0.134592],
-        income: [0.134592],
-        profit: [0.134592],
-        property: [0.134592],
-        social: [0.134592],
-        trade: [0.134592],
-      },
+      BWA: { social: [0.134592] },
       CAF: {
         other: [0.0573862],
         consumption: [0.0573862],
@@ -847,15 +815,7 @@ export const brings: readonly Check[] = [
         social: [0.142704],
         trade: [0.142704],
       },
-      COM: {
-        other: [0.109981],
-        consumption: [0.109981],
-        income: [0.109981],
-        profit: [0.109981],
-        property: [0.109981],
-        social: [0.109981],
-        trade: [0.109981],
-      },
+      COM: { consumption: [0.109981], property: [0.109981], social: [0.109981], trade: [0.109981] },
       CPV: {
         other: [0.232693],
         consumption: [0.232693],
@@ -873,15 +833,6 @@ export const brings: readonly Check[] = [
         property: [0.143646],
         social: [0.143646],
         trade: [0.143646],
-      },
-      CYP: {
-        other: [0.305568],
-        consumption: [0.305568],
-        income: [0.305568],
-        profit: [0.305568],
-        property: [0.305568],
-        social: [0.305568],
-        trade: [0.305568],
       },
       CZE: {
         other: [0.344963],
@@ -946,15 +897,7 @@ export const brings: readonly Check[] = [
         social: [0.106975],
         trade: [0.106975],
       },
-      ECU: {
-        other: [0.20969],
-        consumption: [0.20969],
-        income: [0.20969],
-        profit: [0.20969],
-        property: [0.20969],
-        social: [0.20969],
-        trade: [0.20969],
-      },
+      ECU: { consumption: [0.20969], property: [0.20969], social: [0.20969], trade: [0.20969] },
       EGY: {
         other: [0.129949],
         consumption: [0.129949],
@@ -1027,15 +970,7 @@ export const brings: readonly Check[] = [
         social: [0.440044],
         trade: [0.440044],
       },
-      FSM: {
-        other: [0.19727],
-        consumption: [0.19727],
-        income: [0.19727],
-        profit: [0.19727],
-        property: [0.19727],
-        social: [0.19727],
-        trade: [0.19727],
-      },
+      FSM: { property: [0.19727], social: [0.19727] },
       GAB: {
         other: [0.125961],
         consumption: [0.125961],
@@ -1172,10 +1107,7 @@ export const brings: readonly Check[] = [
         trade: [0.385791],
       },
       HTI: {
-        other: [0.0214387],
         consumption: [0.0214387],
-        income: [0.0214387],
-        profit: [0.0214387],
         property: [0.0214387],
         social: [0.0214387],
         trade: [0.0214387],
@@ -1351,15 +1283,7 @@ export const brings: readonly Check[] = [
         social: [0.256583],
         trade: [0.256583],
       },
-      KWT: {
-        other: [0.0284981],
-        consumption: [0.0284981],
-        income: [0.0284981],
-        profit: [0.0284981],
-        property: [0.0284981],
-        social: [0.0284981],
-        trade: [0.0284981],
-      },
+      KWT: { income: [0.0284981], property: [0.0284981], social: [0.0284981] },
       LAO: {
         other: [0.153264],
         consumption: [0.153264],
@@ -1388,10 +1312,7 @@ export const brings: readonly Check[] = [
         trade: [0.127481],
       },
       LBY: {
-        other: [0.0124271],
         consumption: [0.0124271],
-        income: [0.0124271],
-        profit: [0.0124271],
         property: [0.0124271],
         social: [0.0124271],
         trade: [0.0124271],
@@ -1550,10 +1471,7 @@ export const brings: readonly Check[] = [
         trade: [0.307448],
       },
       MMR: {
-        other: [0.0771371],
         consumption: [0.0771371],
-        income: [0.0771371],
-        profit: [0.0771371],
         property: [0.0771371],
         social: [0.0771371],
         trade: [0.0771371],
@@ -1684,15 +1602,7 @@ export const brings: readonly Check[] = [
         social: [0.168009],
         trade: [0.168009],
       },
-      NRU: {
-        other: [0.131397],
-        consumption: [0.131397],
-        income: [0.131397],
-        profit: [0.131397],
-        property: [0.131397],
-        social: [0.131397],
-        trade: [0.131397],
-      },
+      NRU: { consumption: [0.131397], property: [0.131397], social: [0.131397], trade: [0.131397] },
       NZL: {
         other: [0.32234],
         consumption: [0.32234],
@@ -1711,15 +1621,7 @@ export const brings: readonly Check[] = [
         social: [0.0572038],
         trade: [0.0572038],
       },
-      PAK: {
-        other: [0.153465],
-        consumption: [0.153465],
-        income: [0.153465],
-        profit: [0.153465],
-        property: [0.153465],
-        social: [0.153465],
-        trade: [0.153465],
-      },
+      PAK: { social: [0.153465] },
       PAN: {
         other: [0.0696663],
         consumption: [0.0696663],
@@ -1891,15 +1793,7 @@ export const brings: readonly Check[] = [
         social: [0.194476],
         trade: [0.194476],
       },
-      SMR: {
-        other: [0.0940998],
-        consumption: [0.0940998],
-        income: [0.0940998],
-        profit: [0.0940998],
-        property: [0.0940998],
-        social: [0.0940998],
-        trade: [0.0940998],
-      },
+      SMR: { property: [0.0940998], social: [0.0940998] },
       SOM: {
         other: [0.0198865],
         consumption: [0.0198865],
@@ -2152,15 +2046,7 @@ export const brings: readonly Check[] = [
         social: [0.233528],
         trade: [0.233528],
       },
-      VEN: {
-        other: [0.129588],
-        consumption: [0.129588],
-        income: [0.129588],
-        profit: [0.129588],
-        property: [0.129588],
-        social: [0.129588],
-        trade: [0.129588],
-      },
+      VEN: { consumption: [0.129588], property: [0.129588], social: [0.129588], trade: [0.129588] },
       VNM: {
         other: [0.195085],
         consumption: [0.195085],
@@ -2232,6 +2118,78 @@ export const brings: readonly Check[] = [
     '2026-12-29',
     '7 numbers worked out again from the words of the method by someone who did not enter them, largest difference 0.00%',
   ).with(['off'], { ABW: { income: [0] }, HTI: { social: [0] }, IND: { social: [0] } }),
+  check('total', 'agrees', 'researcher-3', '2026-12-29', 'The seven kinds add up to tax_revenue')
+    .own()
+    .with(['value', 'saw'], {
+      AFG: { other: [0.117619, 0.0372333], income: [0.117619, 0], profit: [0.117619, 0] },
+      AND: { other: [0.277601, 0.0775545], income: [0.277601, 0], profit: [0.277601, 0] },
+      ARE: {
+        other: [0.217752, 0.168503],
+        consumption: [0.217752, 0],
+        profit: [0.217752, 0],
+        trade: [0.217752, 0],
+      },
+      BWA: {
+        other: [0.134592, 0.0945758],
+        consumption: [0.134592, 0.0397842],
+        income: [0.134592, 0],
+        profit: [0.134592, 0],
+        property: [0.134592, 0.000227967],
+        trade: [0.134592, 0.00000379955],
+      },
+      COM: { other: [0.109981, 0.019131], income: [0.109981, 0], profit: [0.109981, 0] },
+      CYP: {
+        other: [0.305568, 0.236457],
+        consumption: [0.305568, 0],
+        income: [0.305568, 0],
+        profit: [0.305568, 0],
+        property: [0.305568, 0],
+        social: [0.305568, 0.0691102],
+        trade: [0.305568, 0],
+      },
+      ECU: { other: [0.20969, 0.0553415], income: [0.20969, 0], profit: [0.20969, 0] },
+      FSM: {
+        other: [0.19727, 0.152654],
+        consumption: [0.19727, 0],
+        income: [0.19727, 0],
+        profit: [0.19727, 0],
+        trade: [0.19727, 0],
+      },
+      HTI: { other: [0.0214387, 0.00896395], income: [0.0214387, 0], profit: [0.0214387, 0] },
+      KWT: {
+        other: [0.0284981, 0.0236973],
+        consumption: [0.0284981, 0],
+        profit: [0.0284981, 0],
+        trade: [0.0284981, 0],
+      },
+      LBY: { other: [0.0124271, 0.0108895], income: [0.0124271, 0], profit: [0.0124271, 0] },
+      MMR: { other: [0.0771371, 0.0145711], income: [0.0771371, 0], profit: [0.0771371, 0] },
+      NRU: { other: [0.131397, 0.0704925], income: [0.131397, 0], profit: [0.131397, 0] },
+      PAK: {
+        other: [0.153465, 0.0916451],
+        consumption: [0.153465, 0.0513238],
+        income: [0.153465, 0],
+        profit: [0.153465, 0],
+        property: [0.153465, 0.000531008],
+        trade: [0.153465, 0.00996475],
+      },
+      SMR: {
+        other: [0.0940998, 0.0939493],
+        consumption: [0.0940998, 0],
+        income: [0.0940998, 0],
+        profit: [0.0940998, 0],
+        trade: [0.0940998, 0],
+      },
+      VEN: { other: [0.129588, 0.0550738], income: [0.129588, 0], profit: [0.129588, 0] },
+    }),
+  check('total', 'agrees', 'researcher-2', '2026-12-31', 'The seven kinds add up to all taxes')
+    .own()
+    .of({
+      'AFG AND ARE COM CYP FSM HTI KWT LBY MMR SMR VEN WLD': every(7),
+      'BWA PAK': 'other consumption income profit property trade',
+      ECU: 'other consumption income profit social trade',
+      NRU: 'other income profit trade',
+    }),
   check(
     'recalculated',
     'agrees',
@@ -4697,7 +4655,7 @@ export const brings: readonly Check[] = [
       social: [0, null],
       trade: [0.0087048, 0],
     },
-    BWA: { social: [0, null], trade: [0.0000058576, 54.2] },
+    BWA: { social: [0, null] },
     CAN: {
       other: [0.012686, 0],
       consumption: [0.073427, 0],
@@ -5398,7 +5356,6 @@ export const brings: readonly Check[] = [
       trade: [0.00081898, 0],
     },
     NRU: {
-      other: [0.070493, 0],
       consumption: [0.013976, 0],
       property: [0, null],
       social: [0, null],
@@ -7029,13 +6986,17 @@ export const brings: readonly Check[] = [
     '2026-12-31',
     'Its income taxes are counted twice: the OECD gives them only undivided, and both the heading and its only part were added to the other taxes',
     from.oecdTaxes,
-  ).with(['value', 'off'], {
-    BWA: { other: [0.072901, -22.9], consumption: [0.061333, 54.2], property: [0.00035145, 54.2] },
+  ).with(['value', 'off', 'saw'], {
+    BWA: {
+      other: [0.072901, -22.9, 0.0945758],
+      consumption: [0.061333, 54.2, 0.0397842],
+      property: [0.00035145, 54.2, 0.000227967],
+    },
     PAK: {
-      other: [0.066057, -27.9],
-      consumption: [0.072568, 41.4],
-      property: [0.0007508, 41.4],
-      trade: [0.014089, 41.4],
+      other: [0.066057, -27.9, 0.0916451],
+      consumption: [0.072568, 41.4, 0.0513238],
+      property: [0.0007508, 41.4, 0.000531008],
+      trade: [0.014089, 41.4, 0.00996475],
     },
   }),
   check(
@@ -7069,6 +7030,22 @@ export const brings: readonly Check[] = [
     },
     NRU: { property: [0, 0, 2024], social: [0, 0, 2024] },
     SLE: { other: [0, 0, 2025] },
+  }),
+  check('total', 'agrees', 'researcher-2', '2026-12-31', 'The seven kinds add up to all taxes').of({
+    'BWA PAK': 'social',
+    ECU: 'property',
+    NRU: 'consumption property social',
+  }),
+  check(
+    'source_reread',
+    'agrees',
+    'researcher-2',
+    '2026-12-31',
+    "This kind's part of all taxes read again at the OECD, times all taxes as the record gives them",
+    from.oecdTaxes,
+  ).with(['value', 'off', 'saw'], {
+    BWA: { trade: [0.0000058576, 54.2, 0.00000379955] },
+    NRU: { other: [0.070493, 0, 0.0704925] },
   }),
   check(
     'total',
@@ -7112,8 +7089,12 @@ export const brings: readonly Check[] = [
     '2026-12-31',
     'The OECD divides its income taxes between people and companies only in money, not in percent of GDP, and only the percentages were read',
     from.oecdTaxes,
-  ).with(['value', 'off'], {
-    ECU: { other: [0.025654, -53.6], income: [0.0023507, null], profit: [0.027337, null] },
+  ).with(['value', 'off', 'saw'], {
+    ECU: {
+      other: [0.025654, -53.6, 0.0553415],
+      income: [0.0023507, null, 0],
+      profit: [0.027337, null, 0],
+    },
   }),
   check(
     'recalculated',
@@ -7123,7 +7104,14 @@ export const brings: readonly Check[] = [
     '7 numbers worked out again from the words of the method by someone who did not enter them, largest difference 0.00%',
   )
     .own()
-    .with(['off'], { GUM: [0], NCL: [0], PRI: [0], PSE: [0], PYF: [0], WLD: [0] }),
+    .with(['off'], {
+      GUM: [0],
+      NCL: [0],
+      PRI: [0],
+      PSE: [0],
+      PYF: [0],
+      WLD: { income: [0], property: [0], social: [0] },
+    }),
   check(
     'second_source',
     'no_second_source',
@@ -7179,6 +7167,22 @@ export const brings: readonly Check[] = [
   )
     .own()
     .of({ TWN: every(7) }),
+  check(
+    'recalculated',
+    'agrees',
+    'developer-2',
+    '2026-12-29',
+    '7 numbers worked out again from the words of the method by someone who did not enter them, largest difference 0.00%',
+  )
+    .own()
+    .with(['off', 'saw'], {
+      WLD: {
+        other: [0, 0.00702329],
+        consumption: [0, 0.0709838],
+        profit: [0, 0.0306201],
+        trade: [0, 0.00345443],
+      },
+    }),
   check(
     'second_source',
     'no_second_source',

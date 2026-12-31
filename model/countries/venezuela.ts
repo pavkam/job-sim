@@ -193,29 +193,19 @@ export const venezuela = countryModel({
   },
 
   taxation: normalTaxation.adjusted({
-    brings: by.taxation.brings.imfWorld.of(
-      {
-        other: 0.0550738,
-        consumption: 0.0617026,
-        income: 0,
-        profit: 0,
-        property: 0,
-        social: 0.0105989,
-        trade: 0.00221271,
-      },
-      2025,
-      {
-        at: words(
-          'IMF WoRLD, sector S13, 2017: taxes G11 + social security contributions G121, 6.66% of GDP; this kind is ',
-          { other: '42.5%', consumption: '47.6%', social: '8.2%', trade: '1.7%', rest: '0.0%' },
-          ' of the taxes, applied to tax_revenue',
-        ),
-        note: {
-          other:
-            'The IMF does not split income taxes between people and companies for this country: they are here',
-          rest: '',
+    brings: withRest(
+      by.taxation.brings.imfWorld.of(
+        { consumption: 0.0617026, property: 0, social: 0.0105989, trade: 0.00221271 },
+        2025,
+        {
+          at: words(
+            'IMF WoRLD, sector S13, 2017: taxes G11 + social security contributions G121, 6.66% of GDP; this kind is ',
+            { consumption: '47.6%', property: '0.0%', social: '8.2%', trade: '1.7%' },
+            ' of the taxes, applied to tax_revenue',
+          ),
         },
-      },
+      ),
+      estimatedBy(method.taxUnsplit),
     ),
   }),
 

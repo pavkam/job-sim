@@ -17,7 +17,7 @@ import { definitionOf, type CountryDefinition } from './define';
 import { jobsPerSalesOf } from './rules';
 import { runMonth, type Stages, type Work } from './month';
 import { sumOf } from './numbers';
-import { withNewcomers } from './informal';
+import { soldByNewcomers, withNewcomers } from './informal';
 import { beginLabour } from './labour';
 import { prepare, type Start } from './start';
 import type { Pace } from '../pace';
@@ -211,9 +211,11 @@ export function beginRun(
     askFor: (month, work, badLoans, money) => companies.askFor(month, work, badLoans, money, now),
     makeAndSell: (month, wanted) => {
       companies.makeAndSell(month, wanted, now);
+      const started = soldByNewcomers(work?.informalNetIn, start);
       ownIncome?.step({
         // Newcomers sell to customers of this kind too, so for who shares them nothing is lost by that.
-        sales: withNewcomers(labour.sales, work?.informalNetIn, start),
+        sales: withNewcomers(labour.sales, started),
+        started,
         left: labour.left,
         saved: companies.production.savedBy(),
         lowerPay: (work?.paySaved ?? 0) / payOfEmployees,
@@ -242,6 +244,7 @@ export function beginRun(
       finishRun({ setting, labour, households, companies, prices, jobsPerSales }, until),
     earn: run => households.earnings.finish(run.occupations),
     market: () => labour.market,
+    whoSells: sector => labour.whoSells(sector),
     earnKinds: (run, month) => households.earnings.kinds(run.occupations, month),
   };
 }

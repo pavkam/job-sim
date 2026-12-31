@@ -8,6 +8,7 @@ import type { HiringHere } from './hiringHere';
 import { beginStaffByKind } from './staffByKind';
 import { clamp } from './numbers';
 import { customersOfPlaces } from './customersOfPlaces';
+import type { OwnIncome } from './ownIncome';
 import { staffingOf, waitingFor, type Staffing } from './staffing';
 
 const GROUPS = GROUP_IDS.length;
@@ -79,6 +80,7 @@ export function beginHiringNow(setup: HiringSetup) {
   const counted = new Float64Array(count).fill(1);
   /** Where places are counted, `counted` is how full each one that the shock left is. What is made for the kind fills it by so much. */
   const served = new Float64Array(count).fill(1);
+  const askedOf = new Float64Array(count).fill(1);
   const monthsDown = new Float64Array(count);
   const follow = new Float64Array(count);
   /** Undefined where the shock left nobody. */
@@ -136,13 +138,28 @@ export function beginHiringNow(setup: HiringSetup) {
       const kind = places[sector];
       return kind && kind.staffed > 0 ? kind.sellHere / kind.staffed : 1;
     },
+    /** What was asked of the places of a kind last month, against the start. */
+    asks: (sector: number): number => askedOf[sector]!,
     /** Months in order. What was asked of each kind last month and what the shock left of it, against the start. */
-    news(sales: ArrayLike<number>, leftOfKind: ArrayLike<number>): void {
+    news(
+      sales: ArrayLike<number>,
+      leftOfKind: ArrayLike<number>,
+      /** Who left own work or began it. Without it nobody did. */
+      own?: Pick<OwnIncome, 'moved' | 'placesSell'>,
+    ): void {
       for (let s = 0; s < count; s++) {
         const kind = places[s];
         const there =
-          kind && customersOfPlaces({ sales: sales[s]!, left: leftOfKind[s]!, ...kind });
-        const asked = there ? there.customers : sales[s]!;
+          kind &&
+          customersOfPlaces({
+            sales: sales[s]!,
+            left: leftOfKind[s]!,
+            sellHere: kind.sellHere,
+            ...own?.moved(s),
+          });
+        const asked = (askedOf[s] = there
+          ? there.customers
+          : (own?.placesSell(s, sales[s]!) ?? sales[s]!));
         believed[s]! += (asked - believed[s]!) / expectMonths;
         // Who hires counts on what lasts, who lets go sees who stays away now.
         const lasts = Math.min(asked, believed[s]!);

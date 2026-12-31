@@ -36,6 +36,8 @@ and the money moves by $S$ less the mean $S$ of the others, by the same weights 
 
 The rise of prices in $\hat r$ is the one that people expect on the same path, and not that of last month. Otherwise prices that rise once would move the money for years.
 
+**What bonds do belongs to it.** In every month to come the floor holds back a part of what the bank wants, and by buying bonds it does as much of that as it can, at most 1.2 points. So $\hat r$ lies below the rate by $\min(1.2,\ \text{what is held back})$ in that month. At first the engine took all 1.2 points for every month in which the rate stood at its floor. Then a money jumped the day the rate got there, in Egypt and India by a tenth in one month. Now the largest move in a month is 3.7, in Egypt, and no money of the 180 swings. That no small change in what a bank wants moves a money by much is proved (GA9). A country run alone is compared with its twin from the first month, since everybody sees the two part long before they do.
+
 - **Why it ends.** A gap that stays for good would move a money without end if nothing else happened. But a cheap money sells more abroad, the country comes to own more there, and lenders ask less of it until both rates bring them the same. That takes as long as trade needs. $D$ already counts what lenders ask over these same $N$ months. So a gap and a premium of the same size for good weigh the same, as they have to: to a lender they are the same dollar.
 - **No new number.** $\hat r$ comes from the path, $N$ is in the engine. `rate_gap_lasts_months` is no longer read, and becomes a test.
 - **That trade closes one part in $N$ of what is left each month** is our assumption, the same as in $D$.
@@ -45,7 +47,7 @@ The rise of prices in $\hat r$ is the one that people expect on the same path, a
 1. Without a gap nothing moves. Two countries with the same path see no move.
 2. A gap for good counts $N$ months, the same as a premium for good in $D$. No path counts more than its largest gap for $N$ months.
 3. A gap that fades counts less the nearer its end is, and nothing when it is over.
-4. The longer a gap is believed to last, the more it counts: comes back, learned, stays, in this order once the bank has made its cut. Before that, who takes today's rate for the one of all years to come doesn't see the cut that is on its way.
+4. The longer a gap is believed to last, the more it counts: comes back, learned, stays, in this order. **Failed as written:** in Brazil after half a year the last counts least. Who takes today's rate for the one of all years to come doesn't see the cut that is on its way. It holds between the first two always, and for the third once the bank has made its cut.
 5. Twice the gap counts twice, as long as no floor is in the way.
 6. At the floor the rate stands still, but a deeper slump keeps it there longer. So the money moves by more, though the rate of the day is the same.
 7. Off, every run is the same to the last bit.
@@ -59,21 +61,21 @@ The rise of prices in $\hat r$ is the one that people expect on the same path, a
 | | spend the whole, as now | by the path | pile up, as now | by the path |
 | --- | --- | --- | --- | --- |
 | World | +12.5 | +11.3 | +1.2 | +1.3 |
-| United States | +26 (−21) | +26 (−27) | +5 (−4) | +6 (−7) |
+| United States | +26 (−21) | +26 (−26) | +5 (−4) | +6 (−6) |
 | Germany | +14 (+4) | +12 (+10) | +3 (+2) | 0 (+7) |
 | Brazil | +14 (−14) | +14 (−19) | +14 (−31) | +15 (−42) |
-| Mexico | +9 (−3) | +12 (−13) | −1 (−3) | +11 (−34) |
+| Mexico | +9 (−3) | +12 (−13) | −1 (−3) | +12 (−35) |
 | Korea | +14 (+17) | +19 (+6) | −1 (+19) | −2 (+20) |
 | Japan | +11 (+13) | +2 (+29) | −1 (+12) | −8 (+27) |
 | Sweden | +5 (+13) | −9 (+36) | −5 (+9) | −14 (+27) |
-| Taiwan | +4 (+36) | −24 (+66) | −9 (+29) | −23 (+49) |
+| Taiwan | +4 (+36) | −25 (+66) | −9 (+29) | −23 (+49) |
 | Thailand | +5 (+15) | −29 (+68) | −10 (+19) | −28 (+53) |
 
-The world hardly changes, but who gets what does. In the first three years little moves. With half of $N$, 51 months, Thailand ends at −7, Taiwan at −5, Sweden at −1 and Japan at +8 at the upper end. So much hangs on $N$.
+The world hardly changes, but who gets what does. In the first three years little moves. With half of $N$, 51 months, Thailand ends at −7, Taiwan at −5, Sweden at −1 and Japan at +8 at the upper end (run with the bonds as they were at first, which moved no number of this table by more than a point). So much hangs on $N$.
 
 **Why it hits those four.** Their banks stand near zero before the shock. Thailand's can cut by 1 point, that of the United States by 3.7 and Brazil's by 5. People learn that this stays, and lenders pay for all those years at once. Thailand sells less abroad, its prices fall, and falling prices make its money earn still more. After 10 years interest alone makes the baht dearer by 28, where today's rule has 4.
 
-**What is missing: a bank can always keep its own money from rising.** It makes that money itself, so at a rate of zero it can sell as much of it as anybody wants. Here it can only where it did so before, and no more a year than it bought then. That is a line through old data and not theory. Thailand, Sweden and Korea are down as never having done it, for Taiwan nobody knows. As a trial, each bank at its floor sold as much as it took:
+**What is missing: a bank can always keep its own money from rising.** (The table below was run with the bonds as they were at first too.) It makes that money itself, so at a rate of zero it can sell as much of it as anybody wants. Here it can only where it did so before, and no more a year than it bought then. That is a line through old data and not theory. Thailand, Sweden and Korea are down as never having done it, for Taiwan nobody knows. As a trial, each bank at its floor sold as much as it took:
 
 | GDP in %, by the path | spend the whole | sold without a limit | pile up | sold without a limit |
 | --- | --- | --- | --- | --- |
@@ -85,6 +87,14 @@ The world hardly changes, but who gets what does. In the first three years littl
 | Germany | +12 | +10 | 0 | −1 |
 
 That is no rule either: nobody asked what a bank risks with so much foreign money, or whether the countries whose money it lifts would stand by. The truth lies between the two columns, and it decides more than $N$ does. **Until that is settled this rule stays off.**
+
+**Does it come to rest?** At a floor falling prices raise what the money earns after inflation, that makes it dearer, and prices fall more. The world was run for 59 years, with nothing new after the first 19. It stops, but not because anything heals:
+
+- **The part of interest is held by two bounds.** Once nobody expects prices to fall any more, it is $T$ times the way down to the floor and the 1.2 points that buying bonds can do: 18.6 in Thailand, 27.1 in Taiwan, before the mean of the others. In Thailand it does most to the money after 10 years, 28, and 17 at the end.
+- **Prices stop falling when nothing is left unsold,** in Sweden after 15 years, in Taiwan after 25 and in Thailand after 35 to 40. By then companies have fewer machines, not more customers. In Taiwan 17% are still out of work then, 3.5% at the start.
+- **What goes on rising is the part of trade:** in Thailand from 5 after 10 years to 35 after 35, in Taiwan from 16 to 29 after 25. The country is poorer and buys less abroad: after 18 years Thais buy 11% of GDP less there for themselves. They could make a quarter more than they sell, and with that they would buy more again. But the rule sees only 5% of GDP of that quarter as a slump, so it takes 8 of the 11 for lost for good. What others would buy more at the prices of the start, 17% of GDP, hardly counts beside it: 12 of it are parts from abroad and 5 come back with slumps elsewhere.
+
+GDP is lowest in Thailand after 35 years, at −34%, in Taiwan after 20, at −25, and in Sweden after about 10, at −16. After 55 years it is at −30, −8 and −1. **So in Thailand interest begins it, and trade keeps it there.** That is [question 2](lasting-shortage.md#question-2-what-brings-a-money-back): by theory a money ends where trade pays with as many at work as usual, each making what they can.
 
 ## Whose money moves
 
@@ -108,7 +118,7 @@ This is known in theory. Cook and Devereux (*Exchange Rate Flexibility under the
 
 ### How far a bank keeps its money from rising
 
-**A design, read by no run yet** (task 1748). Today a bank sells its own money only where it did so before, and no more a year than it bought then (X6 in [the equations](equations.md)). That is a line through old data.
+**In the engine behind a switch, `ownMoney`, and off** (task 1748). The rule alone is in [holdsMoney.ts](../../src/engine/model/holdsMoney.ts), its proofs in [holdsMoney.test.ts](../../src/engine/proofs/holdsMoney.test.ts), X14 and GP6. Today a bank sells its own money only where it did so before, and no more a year than it bought then (X6 in [the equations](equations.md)). That is a line through old data.
 
 **Theory.** A bank makes its own money, so it can sell any amount of it. It isn't so the other way round: a bank that has to stop a fall runs out of the money of others. What holds it back is what it stands to lose. By the engine's own rule for debts abroad ($D$), lenders ask $\rho$ a year for each part of its GDP that a country owes. A bank that buys foreign money for its own takes the other side of that. To keep its money cheaper by $b$ it has to hold
 
@@ -151,7 +161,29 @@ with $\bar B$ what the sales of all others do to its money. The ends that we sho
 6. A little more held back moves it a little more: no jump when a bank comes to its floor or leaves it.
 7. Off, every run is the same to the last bit.
 
-**What is left out.** The gain counts in full only while people are idle, so $b^{*}$ is too high for a slump that is nearly over; there $c_m$ is small and holds it. The bank is taken to count what its whole country wins and loses. One that fears for its own books stops earlier. $\rho$ is little known, 0.25 to 1.9, and $b^{*}$ goes with it. The countries whose money is lifted don't answer.
+**What came.** All 180 countries, the money by the path, GDP in % after 18 years, and in brackets what the money is worth as above:
+
+| | spend the whole: left to rise | sold while it pays | sold as it takes | pile up: left to rise | sold while it pays | sold as it takes |
+| --- | --- | --- | --- | --- | --- | --- |
+| World | +11.3 | +11.3 | +11.0 | +1.3 | +0.7 | +0.6 |
+| Thailand | −26 (+63) | −7 (+35) | +7 (+11) | −27 (+51) | −21 (+41) | −1 (+6) |
+| Taiwan | −20 (+61) | +15 (+20) | +16 (+18) | −22 (+49) | −1 (+24) | +6 (+16) |
+| Japan | −13 (+51) | −6 (+43) | +9 (+20) | −15 (+41) | −13 (+37) | −2 (+17) |
+| Switzerland | −9 (+34) | +6 (+15) | +12 (+4) | −20 (+31) | −10 (+18) | +5 (−1) |
+| Sweden | −8 (+34) | +2 (+18) | +9 (+9) | −14 (+26) | −9 (+17) | −1 (+5) |
+| Korea | +21 (+1) | +16 (+13) | +17 (+13) | −1 (+20) | +4 (+15) | +5 (+15) |
+| Germany | +12 (+8) | +14 (+4) | +15 (+4) | +1 (+6) | +4 (+1) | +5 (0) |
+| United Kingdom | +17 (−17) | +14 (−8) | +13 (−3) | +5 (−10) | +4 (−7) | +4 (−6) |
+| United States | +26 (−27) | +26 (−23) | +26 (−25) | +6 (−8) | +5 (−5) | +5 (−4) |
+
+The moneys add up to nothing, as they have to. GDP needn't, but it hardly moves either. What the countries with banks at zero win, others mostly lose: the United Kingdom, and Korea at the upper end. For Taiwan, $b^{*}$ is nearly as good as no limit. For Thailand and Japan it isn't: they sell too little abroad for it to pay, and their money still ends 35 to 43 dearer.
+
+**What is still too much.** Between the two ends Thailand's GDP lies anywhere from −26 to −7%. We doubt that a bank would let its money get that much dearer for so long. Two things are open:
+
+- **What trade explains is itself too much** for a country that got poorer, as above. A bank doesn't sell against that.
+- **How many years count.** $T$ stands for 102 months in $S$, in $D$ and here, but the engine's own buyers close one part in 34 of what is left each month, a third of that. And taken strictly, theory asks for neither. Where lenders ask more for debts and a cheaper money brings trade, a gap for good counts $1/\sqrt{\rho h / Y}$ years: 14 in Taiwan and 18 in Thailand. So the years aren't too many by theory. But the path that lenders go by is worked out as if their own buying changed nothing here.
+
+**What is left out.** $b^{*}$ is the upper end of what pays: $h$ is what trade brings in the end, and the bank pays from the first year. Over the $T$ years, with buyers as quick as the engine's, the gain is about a third less, and so is $b^{*}$: 12% for Switzerland and 8 for Thailand. **The books aren't closed.** Nobody pays the loss and what the bank buys stands in no account yet. $\rho$ was measured on what a whole country owes, less what it owns. That it holds for what a bank swaps is our assumption. The gain counts in full only while people are idle, so $b^{*}$ is too high for a slump that is nearly over; there $c_m$ is small and holds it. The bank is taken to count what its whole country wins and loses. One that fears for its own books stops earlier. $\rho$ is little known, 0.25 to 1.9, and $b^{*}$ goes with it. The countries whose money is lifted don't answer.
 
 ## Tied to the dollar
 

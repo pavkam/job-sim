@@ -1,6 +1,6 @@
 /**
  * Starting for want of a job, inside a run (labour.ts). The rule by itself: startingOwn.test.ts. Design: docs/model/own-business.md, SR1 to
- * SR10. Only the United States have the facts so far. How far apart people are in what they sell isn't known yet (1667), so both ends are ours.
+ * SR11. Only the United States have the facts so far. How far apart people are in what they sell isn't known yet (1667), so both ends are ours.
  */
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -278,5 +278,29 @@ describe('starting for want of a job, in a run', () => {
     await expect(runOf(quiet('DEU'), undefined, CASES[0]!.on)).rejects.toThrow(
       'own_business_start_money',
     );
+  });
+
+  // Accounting: WG6 in a run. Jobs follow what the places sell, and those alone lose what newcomers take from them. While customers are short.
+  it('SR11 places and newcomers and who works alone sell together what is asked for', async () => {
+    const effects = await library.effects();
+    const country = await library.country('USA');
+    for (const { on, alone, seen } of CASES) {
+      const run = beginRun(country, loses(0.08), effects, TAXONOMY, undefined, { newRules: on });
+      let most = 0;
+      for (let month = 1; month <= 60; month++) {
+        run.step(month);
+        TAXONOMY.sectors.forEach(({ id }, s) => {
+          const { sales, sellHere, started, alike } = run.whoSells(s)!;
+          const asked = sales + started;
+          if (asked < 1 && sellHere > 0) {
+            const all = sellHere * alike + (1 - sellHere) * asked + started;
+            expect(all, `${seen}, ${id}, month ${month}`).toBeCloseTo(asked, 12);
+            most = Math.max(most, started);
+          }
+        });
+      }
+      // Where newcomers share only with others who work alone, no place sees them.
+      expect(most > 1e-3, seen).toBe(!alone);
+    }
   });
 });

@@ -158,7 +158,12 @@ describe('a story that happens everywhere, for one country', () => {
     {},
     ...NEW_RULES,
     { ...NEW_RULES[0], rate: 'is learned', machines: 'paid to makers' } as const,
-    { ...NEW_RULES[0], rate: 'is learned', moneys: 'by the path' } as const,
+    {
+      ...NEW_RULES[0],
+      rate: 'is learned',
+      moneys: 'by the path',
+      ownMoney: 'sold while it pays',
+    } as const,
   ])('EV6 from a kept world a country is the same to the last bit', async newRules => {
     const places = [...PLACES, ...FOLLOWERS];
     const { effects, countries } = await open(places);

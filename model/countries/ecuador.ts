@@ -247,25 +247,26 @@ export const ecuador = countryModel({
   taxation: normalTaxation.adjusted({
     brings: by.taxation.brings.oecdTaxes.of(
       {
-        other: 0.0553415,
-        consumption: 0.0951248,
-        income: 0,
-        profit: 0,
+        other: 0.0256541,
+        consumption: 0.0951249,
+        income: 0.00235074,
+        profit: 0.0273367,
         property: 0.00356727,
-        social: 0.0469943,
-        trade: 0.00866181,
+        social: 0.0469944,
+        trade: 0.00866183,
       },
       2025,
       {
         at: words(
-          'OECD Global Revenue Statistics (DF_RSGLOBAL), sector S13, 2024, 21.69% of GDP; this kind is ',
+          'OECD Global Revenue Statistics (DF_RSGLOBAL), sector S13, 2024, in money of the country; this kind is ',
           {
-            other: '26.4%',
+            other: '12.2%',
             consumption: '45.4%',
+            income: '1.1%',
+            profit: '13.0%',
             property: '1.7%',
             social: '22.4%',
             trade: '4.1%',
-            rest: '0.0%',
           },
           ' of the taxes, applied to tax_revenue',
         ),

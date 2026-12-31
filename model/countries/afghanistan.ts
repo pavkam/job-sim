@@ -183,24 +183,12 @@ export const afghanistan = countryModel({
   },
 
   taxation: normalTaxation.adjusted({
-    brings: by.taxation.brings.imfWorld.of(
-      {
-        other: 0.0372333,
-        consumption: 0.0326697,
-        income: 0,
-        profit: 0,
-        property: 0,
-        social: 0,
-        trade: 0.0477162,
-      },
-      2025,
-      {
-        note: {
-          other:
-            'The IMF does not split income taxes between people and companies for this country: they are here',
-          rest: '',
-        },
-      },
+    brings: withRest(
+      by.taxation.brings.imfWorld.of(
+        { consumption: 0.0326696, property: 0, social: 0, trade: 0.0477161 },
+        2025,
+      ),
+      estimatedBy(method.taxUnsplit),
     ),
   }),
 

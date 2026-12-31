@@ -133,20 +133,7 @@ export const federatedStatesOfMicronesia = placeOnMap({
   },
 
   taxation: {
-    brings: withRest(
-      by.taxation.brings.imfWorld.of(
-        { other: 0.152654, consumption: 0, income: 0, profit: 0, property: 0, trade: 0 },
-        2025,
-        {
-          at: words(
-            'IMF WoRLD, sector S13, 2024: taxes G11 + social contributions estimated as 29% of taxes, the median of the countries in the same coverage that publish them, at most the revenue besides taxes, 21.27% of GDP; this kind is ',
-            { other: '77.4%', rest: '0.0%' },
-            ' of the taxes, applied to tax_revenue',
-          ),
-        },
-      ),
-      estimatedBy(method.stateTaxCoverage),
-    ),
+    brings: estimatedBy(method.taxUnsplit, method.stateTaxCoverage),
   },
 
   // Money and banks

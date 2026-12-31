@@ -114,7 +114,8 @@ export function openProofs(load: Load) {
 }
 
 const EVERY_NEW_RULE: NewRules = {
-  bankCounts: 'all idle',
+  // Each proof adds `hiring` where it is about it. In the app the one never goes without the other.
+  bankCounts: 'all idle, though nobody hires them',
   investment: 'by what capital costs',
   interest: 'from who pays to who gets it',
   endedBenefits: 'not spent',

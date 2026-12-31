@@ -88,6 +88,11 @@ export function beginPrices(
       'What a money is worth goes by the path of the rate: turn on `rate` with `moneys`',
     );
   }
+  if (probe?.newRules?.bankCounts === 'all idle' && !probe.newRules.hiring) {
+    throw new Error(
+      'A bank that counts all idle people cuts and raises by turns if nobody hires them: turn on `hiring` with `bankCounts`',
+    );
+  }
   const currency = beginMoney(definition.money.currency, {
     abroad: () => abroad?.bank,
     effects,

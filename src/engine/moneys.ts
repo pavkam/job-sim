@@ -1,5 +1,6 @@
 /** What each money of the world is worth, from all countries that use it or hold on to it. */
 import type { Currency } from './model/currency';
+import { holdTogether, mostThatPays } from './model/holdsMoney';
 import {
   NOTHING_MOVED,
   settled,
@@ -97,23 +98,50 @@ export function linkMoneys(currencies: readonly Currency[], trade: readonly numb
     );
     // A bank that sells its own money buys that of others, so what it keeps from rising makes theirs rise.
     const holding = standsFor.map(at => told[at]!.holds);
+    /** The same from theory, where the countries tell it: what all sales together do to each. */
+    const sold: number[] = [];
     const askedLess = standsFor.map(at => {
       const who = members.get(at) ?? [at];
       const gdp = who.reduce((sum, k) => sum + told[k]!.gdp, 0);
       return gdp > 0 ? who.reduce((sum, k) => sum + told[k]!.gdp * told[k]!.askedLess, 0) / gdp : 0;
     });
+    if (told.some(one => one.sells !== undefined)) {
+      const among = apart.flatMap((one, k) => (one === undefined ? [] : [k]));
+      const both = holdTogether(
+        among.map(k => {
+          const at = standsFor[k]!;
+          const who = members.get(at) ?? [at];
+          const all = (of: (one: WorthTold) => number): number =>
+            who.reduce((sum, one) => sum + of(told[one]!), 0);
+          const { cut = 0, premium = 0, years = 0 } = told[at]!.sells ?? {};
+          const { interest = 0, debts = 0 } = apart[k]!;
+          const room = all(one => one.room) / all(one => one.gdp);
+          return {
+            cut,
+            pays: mostThatPays(room, premium, years),
+            rise: interest + debts,
+            weight: trade[k]!,
+          };
+        }),
+      );
+      among.forEach((k, place) => (sold[k] = both[place]!));
+    }
     let bought = 0;
     let held = apart.map(() => 0);
-    for (let turn = 0; turn < TURNS && holding.some(most => most > 0); turn++) {
+    for (
+      let turn = 0;
+      sold.length === 0 && turn < TURNS && holding.some(most => most > 0);
+      turn++
+    ) {
       held = apart.map((one, k) =>
         one === undefined ? 0 : Math.min(0, Math.max(-holding[k]!, -(sumOfWorth(one) + bought))),
       );
-      const [sold, among] = apart.reduce(
+      const [gone, among] = apart.reduce(
         ([sum, all], one, k) =>
           one === undefined ? [sum, all] : [sum + trade[k]! * held[k]!, all + trade[k]!],
         [0, 0],
       );
-      bought = among > 0 ? -sold / among : 0;
+      bought = among > 0 ? -gone / among : 0;
     }
     return apart.map((one, k) => {
       // Its own prices against those of all who decide on its money, or against all where its money goes with the average.
@@ -121,7 +149,7 @@ export function linkMoneys(currencies: readonly Currency[], trade: readonly numb
       if (one === undefined) {
         return { ...NOTHING_MOVED, pricesApart };
       }
-      const now = settled(last[k]!, { ...one, held: held[k]! + bought }, askedLess[k]!);
+      const now = settled(last[k]!, { ...one, held: sold[k] ?? held[k]! + bought }, askedLess[k]!);
       last[k] = sumOfWorth(now);
       return { ...now, pricesApart };
     });

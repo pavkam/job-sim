@@ -93,6 +93,7 @@ async function doorsHere(
     expectMonths: 6,
     buildMonths: 24,
     uncounted,
+    lostOfDebt: 0.4,
   });
   return { doors, employed, start };
 }

@@ -240,29 +240,19 @@ export const myanmar = countryModel({
   },
 
   taxation: normalTaxation.adjusted({
-    brings: by.taxation.brings.imfWorld.of(
-      {
-        other: 0.0145711,
-        consumption: 0.055519,
-        income: 0,
-        profit: 0,
-        property: 0,
-        social: 0.00160739,
-        trade: 0.00543953,
-      },
-      2025,
-      {
-        at: words(
-          'IMF WoRLD, sector S13, 2024: taxes G11 + social security contributions G121, 5.67% of GDP; this kind is ',
-          { other: '18.9%', consumption: '72.0%', social: '2.1%', trade: '7.1%', rest: '0.0%' },
-          ' of the taxes, applied to tax_revenue',
-        ),
-        note: {
-          other:
-            'The IMF does not split income taxes between people and companies for this country: they are here',
-          rest: '',
+    brings: withRest(
+      by.taxation.brings.imfWorld.of(
+        { consumption: 0.0555191, property: 0, social: 0.00160739, trade: 0.00543954 },
+        2025,
+        {
+          at: words(
+            'IMF WoRLD, sector S13, 2024: taxes G11 + social security contributions G121, 5.67% of GDP; this kind is ',
+            { consumption: '72.0%', property: '0.0%', social: '2.1%', trade: '7.1%' },
+            ' of the taxes, applied to tax_revenue',
+          ),
         },
-      },
+      ),
+      estimatedBy(method.taxUnsplit),
     ),
   }),
 

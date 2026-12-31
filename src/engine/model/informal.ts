@@ -20,18 +20,21 @@ export interface InformalBooks {
 export const takenOfSales = (earned: number, added: number): number =>
   added > 0 ? earned / added : 0;
 
-/** What each kind sells with its newcomers in it. By what the places alone sell, the others who work alone would lose the same customers twice. */
-export const withNewcomers = (
-  sales: Float64Array,
+/** The same for every kind. Undefined where nobody can start. */
+export const soldByNewcomers = (
   earned: ArrayLike<number> | undefined,
   {
     gdp,
     sectors,
   }: { readonly gdp: number; readonly sectors: { readonly valueAdded: Float64Array } },
-): Float64Array =>
-  earned
-    ? sales.map((sold, s) => sold + takenOfSales(earned[s]!, gdp * sectors.valueAdded[s]!))
-    : sales;
+): Float64Array | undefined =>
+  earned && sectors.valueAdded.map((part, s) => takenOfSales(earned[s]!, gdp * part));
+
+/** What each kind sells with its newcomers in it. By what the places alone sell, the others who work alone would lose the same customers twice. */
+export const withNewcomers = (
+  sales: Float64Array,
+  started: ArrayLike<number> | undefined,
+): Float64Array => (started ? sales.map((sold, s) => sold + started[s]!) : sales);
 
 /** `left`: what crowding leaves of informal pay, 1 at the start. `others`: what those who were there before earned at the start. */
 export function informalBooks(earned: number, others: number, left: number): InformalBooks {

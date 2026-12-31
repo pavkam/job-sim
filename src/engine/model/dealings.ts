@@ -10,6 +10,7 @@ import type { MoneyTold } from './money';
 import type { MoneyNow } from './month';
 import { clamp } from './numbers';
 import { oneWorldPrice } from './pull';
+import { LOSS_COUNTED, mostThatPays } from './holdsMoney';
 import type { RateNow } from './ratePath';
 import type { Rules } from './rules';
 import type { Abroad, Probe, Simulation } from './simulation';
@@ -135,6 +136,15 @@ export function beginDealings({
       prices: homePrices,
       // It does this way what its rate can't do any more, and no more than it did in the past.
       holds: account.room > 0 ? Math.min(heldBack, (soldToHold * gdp0) / account.room) : 0,
+      ...(probe?.newRules?.ownMoney && {
+        sells: {
+          // Where the state steers what the money is worth, no floor of a rate holds anything back.
+          cut: moneyKind === 'target' || moneyKind === 'union' ? heldBack : 0,
+          premium:
+            (LOSS_COUNTED[probe.newRules.ownMoney] * effects.of('debt_abroad_premium')) / 100,
+          years: effects.lag('trade_price_years') / 12,
+        },
+      }),
       surplus: account.surplus(),
       room: account.room,
       asked: -asks * account.owned(),
@@ -176,7 +186,17 @@ export function beginDealings({
     }
     const ours = alone ? worthTold() : againstOthers(worthTold());
     const now = worthOf([ours], moneyKind === 'target');
-    const held = Math.min(0, Math.max(-ours.holds, -sumOfWorth(now)));
+    const { sells } = ours;
+    const held = sells
+      ? -Math.max(
+          0,
+          Math.min(
+            sells.cut,
+            mostThatPays(ours.room / ours.gdp, sells.premium, sells.years),
+            (now.interest ?? 0) + (now.debts ?? 0),
+          ),
+        )
+      : Math.min(0, Math.max(-ours.holds, -sumOfWorth(now)));
     return settled(sumOfWorth(worthNow), held < 0 ? { ...now, held } : now, ours.askedLess);
   };
   // Of each dollar that people and companies ask for, the part that isn't kept is bought abroad.

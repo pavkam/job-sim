@@ -77,6 +77,47 @@ describe('what a gap between rates counts', () => {
     }
   });
 
+  // Theory: before the bank has made its cut only who sees the cut coming counts it. Whoever takes today's rate for the one of all years to
+  // come can then count less than both others.
+  it('GA4b: is more for who has learned that the need lasts, also with the cut still to come', () => {
+    let fewer = 0;
+    for (const one of cases(true)) {
+      const early = { ...one, now: { ...one.now, forGap: 0.2 * one.now.needed } };
+      const [back, learned, stays] = [comesBack, isLearned, staysForGood].map(
+        way => -ahead(way, early),
+      ) as [number, number, number];
+      expect(learned, one.name).toBeGreaterThan(back);
+      fewer += Number(stays < back);
+    }
+    expect(fewer).toBeGreaterThan(0);
+  });
+
+  // Theory: what the bank wants moves little from one month to the next, so what it reaches does too, and the sum with it. Bonds that came
+  // all at once where the rate touches its floor made a money jump by a tenth in a month (Egypt, India).
+  it('GA9: moves by no more than what the bank wants does, also where the rate comes to its floor', () => {
+    for (const one of cases(false)) {
+      const bonds = 0.012;
+      const sum = (more: number): number => {
+        const { needed } = one.now;
+        const path = isLearned(one.rule)({
+          ...one.now,
+          needed: needed * more,
+          forGap: needed * more,
+        });
+        return gapAhead(
+          months => path.away(months) - Math.min(bonds, path.away(months) - path.wanted(months)),
+          one.trade,
+        );
+      };
+      const change = 0.001;
+      for (let more = 0.2; more < 1.5; more += 0.1) {
+        expect(Math.abs(sum(more + change) - sum(more)), one.name).toBeLessThanOrEqual(
+          (change * -one.now.needed * one.trade) / 12 + 1e-12,
+        );
+      }
+    }
+  });
+
   it('GA5: is twice as much for twice the gap, away from the floor', () => {
     for (const one of cases(true)) {
       const { needed, forGap, forPrices, lasting } = one.now;

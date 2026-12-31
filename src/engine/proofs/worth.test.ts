@@ -182,6 +182,43 @@ describe('what moneys are worth', () => {
     }
   });
 
+  // The same from theory (holdsMoney.ts): a bank sells against what lenders do, and not against what trade and prices do (X14).
+  it('X14 what banks at their floor sell adds up to nothing, and one that lets its money rise sells nothing', () => {
+    for (const { seed, told } of CASES) {
+      const worth = (premium: number, floor: (k: number) => boolean) =>
+        linkMoneys(
+          MONEYS,
+          TRADE,
+        )(
+          told.map((one, k) => ({
+            ...one,
+            askedLess: 0,
+            holds: 0.3,
+            sells: { cut: floor(k) ? 0.2 : 0, premium, years: 8.5 },
+          })),
+        );
+      const some = (k: number): boolean => k !== 0;
+      const without = linkMoneys(
+        MONEYS,
+        TRADE,
+      )(told.map(one => ({ ...one, askedLess: 0, holds: 0 })));
+      const left = worth(0, some);
+      logs(left).forEach((value, k) =>
+        expect(value, `seed ${seed}`).toBeCloseTo(logs(without)[k]!, 12),
+      );
+      const sold = worth(Infinity, some);
+      expect(mean(logs(sold)), `seed ${seed}`).toBeCloseTo(0, 12);
+      // Who shares a money or holds on to it goes with it.
+      expect(sold[2]!.held, `seed ${seed}`).toBe(sold[1]!.held);
+      expect(sold[3]!.held, `seed ${seed}`).toBe(sold[1]!.held);
+      // The dollar's bank isn't at its floor. It only gets dearer by what the others sell, and none gets dearer by more.
+      expect(sold[0]!.held, `seed ${seed}`).toBeGreaterThanOrEqual(0);
+      FREE.forEach(k =>
+        expect(sold[k]!.held, `seed ${seed}`).toBeLessThanOrEqual(sold[0]!.held! + 1e-12),
+      );
+    }
+  });
+
   // Accounting: whoever buys abroad with a money that is worth more pays less, and whoever billed in other money gets less for it (X8).
   it('X8 a country gains on what it buys when its money rises, and on its bills in other money when it falls', () => {
     const still = { bought: 30, sold: 20, kept: 1, buysAbroad: 1, onBills: 0 };

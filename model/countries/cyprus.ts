@@ -1,6 +1,6 @@
 import { countryModel } from '../kit/country';
 import { estimatedBy, withRest } from '../kit/estimate';
-import { joined, measured, share, words } from '../kit/number';
+import { joined, measured, ofGdp, share, words } from '../kit/number';
 import * as method from '../methods';
 import * as note from '../notes';
 import * as by from '../series';
@@ -203,7 +203,15 @@ export const cyprus = countryModel({
   // The state
 
   state: {
-    income: estimatedBy(method.stateTaxCoverage),
+    income: measured(
+      ofGdp(0.323472),
+      from.eurostatGov10aTaxag.at(
+        'Eurostat gov_10a_taxag, general government (S13), 2024, taxes and compulsory social contributions without imputed ones, 34.6% of GDP; over IMF WoRLD revenue G1 2024 (44.18% of GDP): 78.3% of the state income; times the state income of the WEO, 41.30% of GDP (2025)',
+        2025,
+        note.taxRevenue3,
+      ),
+      method.stateTaxCoverage,
+    ),
     spends: by.state.spends.eurostatEdp.of(0.379, 2025),
     onWelfare: by.state.onWelfare.of(0.151388, 2023),
     onUnemployment: by.state.onUnemployment.imfStateBooks.of(0.00440332, 2023),
@@ -257,19 +265,33 @@ export const cyprus = countryModel({
   },
 
   taxation: normalTaxation.adjusted({
-    brings: withRest(
-      by.taxation.brings.imfWorld.of(
-        { other: 0.236457, consumption: 0, income: 0, profit: 0, property: 0, trade: 0 },
+    brings: measured(
+      ofGdp({
+        other: 0.0110838,
+        consumption: 0.108709,
+        income: 0.0330944,
+        profit: 0.0617397,
+        property: 0.00373322,
+        social: 0.104942,
+        trade: 0.000169926,
+      }),
+      from.eurostatGov10aTaxag.at(
+        words(
+          'Eurostat gov_10a_taxag, general government (S13), 2024; this kind is ',
+          {
+            other: '3.4%',
+            consumption: '33.6%',
+            income: '10.2%',
+            profit: '19.1%',
+            property: '1.2%',
+            social: '32.4%',
+            trade: '0.1%',
+          },
+          ' of the taxes, applied to tax_revenue',
+        ),
         2025,
-        {
-          at: words(
-            'IMF WoRLD, sector S13, 2024: taxes G11 + social contributions estimated as 29% of taxes, the median of the countries in the same coverage that publish them, at most the revenue besides taxes, 32.68% of GDP; this kind is ',
-            { other: '77.4%', rest: '0.0%' },
-            ' of the taxes, applied to tax_revenue',
-          ),
-        },
       ),
-      estimatedBy(method.stateTaxCoverage),
+      method.stateTaxCoverage,
     ),
   }),
 

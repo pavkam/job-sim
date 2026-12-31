@@ -157,12 +157,9 @@ describe('people who work alone may leave, in a run', () => {
     expect(seen).toBeGreaterThan(3);
   });
 
-  it('LV5 it says what it can’t run without, and with what it can’t yet', async () => {
+  it('LV5 it says what it can’t run without', async () => {
     const quiet = emptyScenario('USA', 2027, 2028);
     const without = { ...NEW_RULES[0]!, ownLeaves: 'for what is worth more' } as const;
     await expect(runOf(quiet, undefined, without)).rejects.toThrow('payOfWork');
-    await expect(
-      runOf(quiet, undefined, { ...LEAVE[0]!, closing: 'whole places' }),
-    ).rejects.toThrow('customers');
   });
 });

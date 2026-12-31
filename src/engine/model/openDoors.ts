@@ -7,13 +7,14 @@
 import type { Country, NoPlaces, RunBySize, RunPlaces, RunUnpaid, Taxonomy } from '../../contract';
 import type { CareInRun } from './careBought';
 import { closingLacks, closingOf, NOT_BY_SALES, splitHere, type ClosingAssumed } from './closingOf';
-import { customersOfPlaces } from './customersOfPlaces';
+import { customersOfPlaces, type OwnMoved } from './customersOfPlaces';
 import type { PlacesOfKind, Refills } from './hiringNow';
-import { sizesHere, type SizeEnds, type SizesHere } from './companySizes';
+import { OWES_ON_BUILDINGS, sizesHere, type SizeEnds, type SizesHere } from './companySizes';
 import { bySize } from './debtsBySize';
 import { clamp } from './numbers';
 import { unpaidOf, type OwedByKind, type Unpaid } from './leftUnpaid';
 import { owedHere, type OwedHere } from './leftUnpaidHere';
+import { lostInRun } from './lostInRun';
 import {
   NoSuchPlaces,
   openPlacesOf,
@@ -51,6 +52,8 @@ export interface OpenDoorsSetup {
   readonly uncounted?: 'take staff back' | undefined;
   /** Small and large companies owe and close each in their own way (companySizes.ts). Only what lenders aren't paid is read from it. */
   readonly debtsBySize?: SizeEnds | undefined;
+  /** Of a debt in a closed place, what lenders don't get back. */
+  readonly lostOfDebt: number;
   /** Other numbers for what theory leaves open, for proofs. */
   readonly assumed?: Partial<ClosingAssumed>;
 }
@@ -63,6 +66,11 @@ export interface JobsMoved {
   readonly byNewDoors: number;
   /** With what the open places sell. Companies take their time to let go and to hire. */
   readonly bySales: number;
+}
+
+export interface Served {
+  readonly here: number;
+  readonly each: number;
 }
 
 export interface OpenDoors {
@@ -81,11 +89,15 @@ export interface OpenDoors {
      * them at the door, so for as many new places nobody else is needed there. Without it there are none.
      */
     newJobs?: ArrayLike<number>,
+    /** Who left own work in a kind or began it. `sales` holds what newcomers sell. Without it nobody did. */
+    own?: (sector: number) => OwnMoved,
   ): void;
   /** Undefined where today's rule holds. */
   jobsMoved(sector: number, month: number): JobsMoved | undefined;
   /** What the rule for hiring goes by where places of a kind are followed, with child care and the rest of its kind together. */
   placesOf(sector: number): PlacesOfKind | undefined;
+  /** The part of the places of a kind that the shock left, and what each of them sells against the start. Undefined with child care in it. */
+  served(sector: number, month: number): Served | undefined;
   /** Of a kind whose places nobody counts, whether it takes staff back after a loss. */
   refills(sector: number): Refills | undefined;
   /** For the run, up to a month that is done. */
@@ -248,6 +260,8 @@ function followPlaces(places: PlacesOf) {
   return {
     needs: () => needs,
     others: () => others,
+    /** Leases that were there last month, against those at the start. */
+    still: () => leased,
     step({ before, here, each, expected, notFound, byNew }: MonthOfPlaces): OpenPlacesNow {
       const unstaffed = needs * notFound;
       const now = run.step({
@@ -278,22 +292,26 @@ const quietMonth = (places: PlacesOf): OpenPlacesNow =>
 /** What nobody pays in all kinds together, month by month. */
 function beginUnpaid({ lenders, staff }: OwedHere, months: number) {
   const values = WHO.map(() => new Float64Array(months + 1));
-  const normal = WHO.map(() => 0);
+  const usual = WHO.map(() => new Float64Array(months + 1));
   return {
-    /** Another sort of places, and what it leaves unpaid in a month without a shock, which month 0 shows too. */
-    adds(unpaid: Unpaid): void {
+    /**
+     * What one sort of places leaves unpaid in a month, and what it does in a month without a shock. `still`: of its leases at the start, the
+     * part that is there. Who is gone fails no more, but pays no interest either that would cover the usual losses.
+     */
+    add(month: number, unpaid: Unpaid, quiet: Unpaid, still: number): void {
       WHO.forEach((who, k) => {
-        normal[k]! += unpaid[who];
-        values[k]![0]! += unpaid[who];
+        values[k]![month]! += unpaid[who];
+        usual[k]![month]! += quiet[who] * still;
       });
-    },
-    step(month: number, unpaid: Unpaid): void {
-      WHO.forEach((who, k) => (values[k]![month]! += unpaid[who]));
     },
     told: (until: number): RunUnpaid => {
       const of = (who: (typeof WHO)[number]) => {
         const k = WHO.indexOf(who);
-        return { values: values[k]!.slice(0, until + 1), normal: normal[k]! };
+        return {
+          values: values[k]!.slice(0, until + 1),
+          normal: usual[k]![0]!,
+          usual: usual[k]!.slice(0, until + 1),
+        };
       };
       return {
         ...(lenders && {
@@ -338,41 +356,45 @@ export function beginOpenDoors(setup: OpenDoorsSetup): OpenDoors {
   /** Places that share their customers. `staffed`: of all people in the kind, those who work there. `sellHere`: of what is sold, what they sell. */
   const unpaid = beginUnpaid(found.owed, months);
   const ofLarge = beginUnpaid(found.owed, months);
+  const ofLandlords = beginUnpaid(found.owed, months);
   const beginSort = (
     places: PlacesOf,
     owed: OwedByKind,
     staffed: number,
     sellHere: number,
     sizes: readonly SizeOfKind[] | undefined,
+    onBuildings = false,
   ) => {
-    const run = followPlaces(places);
-    const ofSizes = sizes?.map(one => ({ ...one, run: followPlaces(one.places) }));
-    /** Doors, staff and rent are those of the kind. Whose debts fail goes by the size of companies, where that is known. */
-    const leaves = (
-      now: OpenPlacesNow,
-      add: (sum: ReturnType<typeof beginUnpaid>, unpaid: Unpaid) => void,
-      ofSize: (one: NonNullable<typeof ofSizes>[number]) => OpenPlacesNow,
-    ): void => {
+    /** Without lenders where debts go by the size of companies: doors, staff and rent stay with the kind as a whole. */
+    const leavesOf = (now: OpenPlacesNow): Unpaid => {
       const all = unpaidOf(owed, now);
-      if (!ofSizes) {
-        add(unpaid, all);
-        return;
-      }
-      add(unpaid, { ...NOTHING, staff: all.staff, landlord: all.landlord });
-      for (const one of ofSizes) {
-        const own = unpaidOf(one.owed, ofSize(one));
-        const debts = { ...own, staff: 0, landlord: 0 };
-        add(unpaid, debts);
-        if (one.large) {
-          add(ofLarge, debts);
-        }
+      return sizes ? { ...NOTHING, staff: all.staff, landlord: all.landlord } : all;
+    };
+    const followed = { places, large: false, of: leavesOf };
+    const [kind, ...ofSizes] = [
+      followed,
+      ...(sizes ?? []).map(one => ({
+        ...one,
+        of: (now: OpenPlacesNow): Unpaid => ({ ...unpaidOf(one.owed, now), staff: 0, landlord: 0 }),
+      })),
+    ].map(one => ({
+      ...one,
+      run: followPlaces(one.places),
+      quiet: one.of(quietMonth(one.places)),
+    }));
+    const run = kind!.run;
+    const add = (month: number, one: NonNullable<typeof kind>, own: Unpaid): void => {
+      for (const sum of [
+        unpaid,
+        ...(one.large ? [ofLarge] : []),
+        ...(onBuildings ? [ofLandlords] : []),
+      ]) {
+        sum.add(month, own, one.quiet, month === 0 ? 1 : one.run.still());
       }
     };
-    leaves(
-      quietMonth(places),
-      (sum, own) => sum.adds(own),
-      one => quietMonth(one.places),
-    );
+    for (const one of [kind!, ...ofSizes]) {
+      add(0, one, one.quiet);
+    }
     /** The part of the places at the start that the shock left, by month, and all places with a lease last month against the first. */
     const spared = new Float64Array(months + 1).fill(1);
     const open = new Float64Array(months + 1).fill(1);
@@ -381,9 +403,17 @@ export function beginOpenDoors(setup: OpenDoorsSetup): OpenDoors {
     let believed = 1;
     return {
       open,
+      served: (month: number): Served => ({ here: spared[month]!, each: sold[month]! }),
       /** `byNew`: the customers whom people in new jobs serve, against those of all these places at the start. */
-      step(month: number, sales: number, left: number, notFound: number, byNew: number): void {
-        const { here, customers } = customersOfPlaces({ sales, left, sellHere });
+      step(
+        month: number,
+        sales: number,
+        left: number,
+        notFound: number,
+        byNew: number,
+        own: OwnMoved | undefined,
+      ): void {
+        const { here, customers } = customersOfPlaces({ sales, left, sellHere, ...own });
         const each = here > 0 ? customers / here : 1;
         believed += (customers - believed) / expectMonths;
         const news = {
@@ -398,11 +428,10 @@ export function beginOpenDoors(setup: OpenDoorsSetup): OpenDoors {
         spared[month] = here;
         open[month] = now.open;
         sold[month] = each;
-        leaves(
-          now,
-          (sum, own) => sum.step(month, own),
-          one => one.run.step(news),
-        );
+        add(month, kind!, kind!.of(now));
+        for (const one of ofSizes) {
+          add(month, one, one.of(one.run.step(news)));
+        }
       },
       jobsMoved(month: number): JobsMoved {
         const here = spared[month]!;
@@ -435,6 +464,7 @@ export function beginOpenDoors(setup: OpenDoorsSetup): OpenDoors {
         employed.ofKind[s]! - (s === childCare?.sector ? ofCare!.staffed : 0),
         employed.soldByPlaces[s]!,
         sizesFor(s, s === childCare?.sector ? 1 - careSells : 1),
+        OWES_ON_BUILDINGS.includes(taxonomy.sectors[s]!.id),
       ),
   );
   const carePlaces = childCare && found.kinds[childCare.sector];
@@ -448,7 +478,7 @@ export function beginOpenDoors(setup: OpenDoorsSetup): OpenDoors {
       sizesFor(childCare.sector, careSells),
     );
   return {
-    step(month, sales, left, notFound = () => 0, newJobs) {
+    step(month, sales, left, notFound = () => 0, newJobs, own) {
       sorts.forEach((sort, s) => {
         if (!sort) {
           return;
@@ -457,13 +487,16 @@ export function beginOpenDoors(setup: OpenDoorsSetup): OpenDoors {
         const byNew = newJobs ? newJobs[s]! / employed.soldByPlaces[s]! : 0;
         if (care && s === childCare.sector) {
           const { rest, places } = childCare.now();
-          sort.step(month, rest, left[s]!, notFound(s), byNew);
-          care.step(month, places, left[s]!, notFound(s), byNew);
+          const began = own?.(s).started ?? 0;
+          sort.step(month, rest + began, left[s]!, notFound(s), byNew, own?.(s));
+          care.step(month, places + began, left[s]!, notFound(s), byNew, own?.(s));
           return;
         }
-        sort.step(month, sales[s]!, left[s]!, notFound(s), byNew);
+        sort.step(month, sales[s]!, left[s]!, notFound(s), byNew, own?.(s));
       });
     },
+    served: (sector, month) =>
+      care && sector === childCare.sector ? undefined : sorts[sector]?.served(month),
     jobsMoved(sector, month) {
       const moved = sorts[sector]?.jobsMoved(month);
       if (!moved || !care || sector !== childCare.sector) {
@@ -496,6 +529,11 @@ export function beginOpenDoors(setup: OpenDoorsSetup): OpenDoors {
     },
     childCareOpen: until => care?.open.slice(0, until + 1),
     told: until => ({
+      lost: lostInRun(
+        setup.country,
+        { all: unpaid.told(until), landlords: ofLandlords.told(until) },
+        setup.lostOfDebt,
+      ),
       open: Object.fromEntries(
         taxonomy.sectors.flatMap(({ id }, s) =>
           sorts[s] ? [[id, sorts[s].open.slice(0, until + 1)] as const] : [],

@@ -104,6 +104,7 @@ for (const f of readdirSync('data/facts').filter(f => f.endsWith('.csv') && f !=
     }
   }
 }
+// Income taxes that nobody divides land in "other" here, once. undivided_taxes.mjs goes after this and divides them, also where the parts are only in money.
 const kinds = m => {
   const g = c => m[c] ?? 0;
   const trade = g('T_5123') + g('T_5124');
@@ -114,7 +115,7 @@ const kinds = m => {
     consumption: Math.max(0, g('T_5000') - trade),
     property: g('T_4000'),
     trade,
-    other: Math.max(0, g('T_3000') + g('T_6000') + g('T_1300') + (m.T_1000 > 0 && !('T_1100' in m) ? g('T_1000') : 0)),
+    other: Math.max(0, g('T_3000') + g('T_6000') + (m.T_1000 > 0 && !('T_1100' in m) ? g('T_1000') : g('T_1300'))),
   };
 };
 // Social contributions: published (G121), else what revenue holds besides taxes, grants and other revenue (revenue is

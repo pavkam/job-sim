@@ -9,6 +9,7 @@ import { emptyScenario, factOf, WORLD, type Scenario } from '../../contract';
 import { readEffects } from '../model/effects';
 import { beginRun } from '../model/run';
 import type { NewRules } from '../model/simulation';
+import { sumOfWorth, type WorthNow } from '../model/worth';
 import { TAXONOMY } from '../taxonomy';
 import { runWorld } from '../world';
 import { byGroup, NEW_RULES, openProofs } from './cases';
@@ -24,6 +25,7 @@ const all = await library.all();
 const countries = PLACES.map(iso3 => all.find(one => one.iso3 === iso3)!);
 /** Months that trade needs to answer prices. */
 const TRADE = readEffects(effects, countries[0]!).lag('trade_price_years');
+type Held = (iso3: string, month: number) => WorthNow;
 const WAYS = ['comes back', 'is learned', 'stays'] as const;
 
 const story = (part: number): Scenario => {
@@ -112,5 +114,73 @@ describe('a money goes by the path of the rate (1472)', () => {
         newRules: { moneys: 'by the path' },
       }),
     ).toThrow('path of the rate');
+  });
+
+  // Theory: a country alone is held against a twin that has the mean rate of the others. Its money rises where its bank runs out of room
+  // and the twin's doesn't. Thailand's can do 1 point and 1.2 by bonds, and this slump asks for more. In Sweden the two together do all that
+  // it asks for, so there it takes a deeper one.
+  it('GP7 alone, nothing moves without a shock, and a bank at its floor that lacks room gets a dearer money', () => {
+    const newRules = { ...NEW_RULES[0], rate: 'is learned', moneys: 'by the path' } as const;
+    for (const country of countries) {
+      const alone = (part: number) => {
+        const run = beginRun(
+          country,
+          { ...story(part), where: country.iso3 },
+          effects,
+          TAXONOMY,
+          undefined,
+          { newRules },
+        );
+        return Array.from({ length: 84 }, (_, month) => {
+          run.step(month + 1);
+          const { interest, heldBack } = run.moneyTold();
+          return { interest, heldBack };
+        });
+      };
+      const most = (told: ReturnType<typeof alone>): number =>
+        Math.max(...told.map(one => one.heldBack));
+      expect(Math.max(...alone(0).map(one => Math.abs(one.interest))), country.iso3).toBeLessThan(
+        1e-9,
+      );
+      const slump = alone(0.03);
+      const interest = slump.map(one => one.interest);
+      if (country.iso3 === 'THA') {
+        expect(most(slump), country.iso3).toBeGreaterThan(0);
+        expect(interest[59], country.iso3).toBeGreaterThan(0.01);
+      }
+      if (country.iso3 === 'SWE') {
+        expect(most(slump), country.iso3).toBeLessThan(1e-9);
+        expect(Math.max(...interest), country.iso3).toBeLessThan(0.01);
+        const deeper = alone(0.12);
+        expect(most(deeper), country.iso3).toBeGreaterThan(0);
+        expect(deeper[35]!.interest, country.iso3).toBeGreaterThan(0.01);
+      }
+      // Bonds that came all at once at the floor would be worth 1.2 points over the months of trade, 0.1, in one month.
+      const jumps = interest.slice(1).map((now, k) => Math.abs(now - interest[k]!));
+      expect(Math.max(...jumps), country.iso3).toBeLessThan(0.05);
+    }
+  });
+
+  // Theory: a bank at its floor that sells its money keeps it cheaper, and lifts those of banks that aren't there (1748).
+  it('GP6 a bank at its floor keeps its money cheaper the more it sells, in this order', () => {
+    const [left, pays, takes] = (
+      ['left to rise', 'sold while it pays', 'sold as it takes'] as const
+    ).map(ownMoney => {
+      const newRules = {
+        ...NEW_RULES[0],
+        rate: 'is learned',
+        moneys: 'by the path',
+        ownMoney,
+      } as const;
+      const { abroad } = world(0.03, newRules);
+      return (iso3: string, month: number) => abroad.get(iso3)!.worth![month]!;
+    }) as [Held, Held, Held];
+    for (const iso3 of PLACES) {
+      expect(left(iso3, 60).held, iso3).toBeCloseTo(0, 12);
+    }
+    expect(pays('THA', 60).held).toBeLessThan(-0.005);
+    expect(takes('THA', 60).held).toBeLessThan(pays('THA', 60).held! + 1e-9);
+    expect(sumOfWorth(pays('THA', 60))).toBeLessThan(sumOfWorth(left('THA', 60)));
+    expect(pays('BRA', 60).held).toBeGreaterThan(0);
   });
 });

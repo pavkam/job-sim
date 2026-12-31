@@ -22,6 +22,7 @@ import { beginHiringNow } from './hiringNow';
 import { Ledger } from './ledger';
 import type { Work } from './month';
 import { clamp, sumOf } from './numbers';
+import type { WhoSells } from './customersOfPlaces';
 import type { OpenDoors } from './openDoors';
 import type { OwnIncome } from './ownIncome';
 import type { StartingNow } from './startingOwn';
@@ -269,6 +270,8 @@ export function beginLabour(input: LabourInput) {
   const stillOwn = zeros().fill(1);
   const joined = zeros();
   const mayLeave = input.ownLeaves ? input.ownIncome : undefined;
+  /** Where people leave own work or begin it, customers move between them and the places. */
+  const ownMoves = input.ownLeaves || input.starting ? input.ownIncome : undefined;
   const employeePay = jobs0.map((count, g) =>
     input.ownPay && count > ownHeads[g]!
       ? (count * income[g]! - ownPay[g]!) / (count - ownHeads[g]!)
@@ -586,6 +589,8 @@ export function beginLabour(input: LabourInput) {
     outOfWork: byMonth(),
     started: byMonth(),
   };
+  /** For proofs: what a kind sold when companies last looked, who left own work there or began it, and what the rules for places made of it. */
+  let whoSells: ((sector: number) => WhoSells) | undefined;
   const fromPool = zeros();
   /** Who works alone and looks for a job this month, and who of them took the place of somebody who left it as in normal times. */
   const ownLook = zeros();
@@ -686,12 +691,14 @@ export function beginLabour(input: LabourInput) {
       }
     }
   }
+  /** What is asked of a kind of business, with what newcomers sell in it. */
+  const asked = (s: number): number => jobSales[s]! + (ownMoves?.moved(s).started ?? 0);
   /** What each part of a kind of business that the shock left sells, against the start. Today's rule takes all of the start. */
   const soldEach = (s: number): number => {
-    if (mayLeave) {
-      return mayLeave.placesSell(s, jobSales[s]!);
-    }
     const whole = doors ? left[s]! : 1;
+    if (ownMoves) {
+      return ownMoves.placesSell(s, asked(s), whole);
+    }
     return whole > 0 ? jobSales[s]! / whole : 1;
   };
   /** Jobs that end or open this month: those drawn, those that follow from sales, and those that open because pay fell. */
@@ -713,8 +720,26 @@ export function beginLabour(input: LabourInput) {
       monthsDown[s] = soldEach(s) < 1 ? monthsDown[s]! + 1 : 0;
       followSales[s] = input.jobsPerSales(s, monthsDown[s]!);
     }
-    doors?.step(month, jobSales, left, hiring && (s => hiring.notFound(s)), newJobs);
-    hiring?.news(jobSales, left);
+    const all = ownMoves ? jobSales.map((_, s) => asked(s)) : jobSales;
+    if (ownMoves) {
+      const [sales, spared] = [jobSales.slice(), left.slice()];
+      const moved = Array.from(sales, (_, s) => ownMoves.moved(s));
+      const each = Array.from(sales, (_, s) => soldEach(s));
+      whoSells = s => ({
+        ...{ sales: sales[s]!, left: spared[s]!, sellHere: input.employed!.soldByPlaces[s]! },
+        ...{ ...moved[s]!, alike: each[s]!, doors: doors?.served(s, month) },
+        hiring: hiring?.asks(s),
+      });
+    }
+    doors?.step(
+      month,
+      all,
+      left,
+      hiring && (s => hiring.notFound(s)),
+      newJobs,
+      ownMoves && (s => ownMoves.moved(s)),
+    );
+    hiring?.news(all, left, ownMoves);
     for (let g = 0; g < GROUPS; g++) {
       let demand = 0;
       /** Of the jobs that places with closed doors took along, less those of new places. */
@@ -1996,6 +2021,7 @@ export function beginLabour(input: LabourInput) {
     loseJobs,
     fillOpenings,
     market,
+    whoSells: (sector: number): WhoSells | undefined => whoSells?.(sector),
     findWork,
     leaveOrWait,
     movePay,

@@ -10,7 +10,7 @@ export const brings = {
     from.imfWorld,
     words(
       'IMF WoRLD, sector S1311MIXED, 2024: taxes G11 + social contributions as revenue G1 less taxes G11, grants G13 and other revenue G14, 10.87% of GDP; this kind is ',
-      { other: '31.7%', consumption: '27.8%', trade: '40.6%', rest: '0.0%' },
+      { consumption: '27.8%', trade: '40.6%', rest: '0.0%' },
       ' of the taxes, applied to tax_revenue',
     ),
     { error: noneKnown, method: method.stateTaxCoverage },

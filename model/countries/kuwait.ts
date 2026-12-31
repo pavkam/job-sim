@@ -248,24 +248,11 @@ export const kuwait = countryModel({
   },
 
   taxation: normalTaxation.adjusted({
-    brings: by.taxation.brings.imfWorld.of(
-      {
-        other: 0.0236973,
-        consumption: 0,
-        income: 0,
-        profit: 0,
-        property: 0,
-        social: 0.00480084,
-        trade: 0,
-      },
-      2025,
-      {
-        at: words(
-          'IMF WoRLD, sector S1311MIXED, 2024: taxes G11 + social security contributions G121, 1.71% of GDP; this kind is ',
-          { other: '83.2%', social: '16.8%', rest: '0.0%' },
-          ' of the taxes, applied to tax_revenue',
-        ),
-      },
+    brings: withRest(
+      by.taxation.brings.imfWorld.of({ social: 0.00480084 }, 2025, {
+        at: 'IMF WoRLD, sector S1311MIXED, 2024: taxes G11 + social security contributions G121, 1.71% of GDP; this kind is 16.8% of the taxes, applied to tax_revenue',
+      }),
+      estimatedBy(method.taxUnsplit),
     ),
   }),
 

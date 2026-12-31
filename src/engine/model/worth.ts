@@ -13,6 +13,7 @@
  */
 
 import { heavier, inForeign, type ByMoney } from './claims';
+import type { Sells } from './holdsMoney';
 
 /** What decides the worth of a money after a month. All who use one money are added up. */
 export interface WorthTold {
@@ -28,6 +29,8 @@ export interface WorthTold {
   readonly askedLess: number;
   /** How far its bank keeps its money down by selling it, 0 where it doesn't: it stands in for the cut that the floor holds back. */
   readonly holds: number;
+  /** The same from theory (holdsMoney.ts). Where it is there, `holds` isn't read. */
+  readonly sells?: Sells;
   /** How much more trade brings in than at the start at the same prices, and what more is earned abroad, dollars a year. */
   readonly surplus: number;
   /** How much more trade would bring in, in the end, for each part by which the money is worth less, dollars a year. */

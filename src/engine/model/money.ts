@@ -592,7 +592,11 @@ function moving(
     // Where the same happens everywhere, others cut as this bank does, from their own rate down to the floor. Only what is left
     // between them moves money.
     const lowest = setup.rateAbroad === undefined ? undefined : e.floor - setup.rateAbroad;
-    if (lowest !== undefined && ruled < Math.max(lowest, floor - rate0)) {
+    // By the path everybody sees that coming, so there they are asked from the first month on.
+    if (
+      lowest !== undefined &&
+      (setup.tradeMonths !== undefined || ruled < Math.max(lowest, floor - rate0))
+    ) {
       at.parted = true;
     }
     // Until then all banks do the same. After it, what this country loses by its money is no news for the others.
@@ -608,41 +612,26 @@ function moving(
     let interest = (apart * e.gapLasts) / 12;
     let heldBack = (Math.max(0, floor - wished - bonds) * e.gapLasts) / 12;
     if (tradeMonths !== undefined && path && expectedReal) {
-      // The bank goes on buying bonds for as long as its rate is expected to stand at the floor.
-      const withBonds = (way: RatePath, end: number, bought: number) => (ahead: number) => {
-        const away = way.away(ahead);
-        return away <= end ? away - bought : away;
-      };
-      const own = withBonds(path, lowestOwn - rate0, bonds);
-      const free = heldBack > 0 ? pathFrom(rate0, -Infinity, bankNow) : undefined;
-      heldBack = free
-        ? gapAhead(ahead => Math.max(0, own(ahead) - free.away(ahead)), tradeMonths)
-        : 0;
+      // Whatever the floor will hold back, bonds do a part of, up to what they can. The rest no rate can do.
+      const held = (way: RatePath, ahead: number): number => way.away(ahead) - way.wanted(ahead);
+      const byBonds = (way: RatePath, ahead: number): number => Math.min(e.bonds, held(way, ahead));
+      const reached = (way: RatePath, ahead: number): number =>
+        way.away(ahead) - byBonds(way, ahead);
+      heldBack = gapAhead(ahead => held(path, ahead) - byBonds(path, ahead), tradeMonths);
       if (lowest === undefined) {
         const { rateMoved, inflationMoved } = expectedReal;
         const upTo = (month: number): number =>
           month === 0 ? 0 : month * (rateMoved(month / 12) - inflationMoved(month / 12));
-        const [first, end] = [path.away(0), lowestOwn - rate0];
         interest = gapAhead(
-          ahead =>
-            upTo(ahead + 1) - upTo(ahead) - (first <= end && path.away(ahead) <= end ? bonds : 0),
+          ahead => upTo(ahead + 1) - upTo(ahead) - byBonds(path, ahead),
           tradeMonths,
         );
       } else {
-        // The others go by the same rule from their own rate. What prices are expected to do is the same until the two part, and in what
-        // the money is worth by itself after that.
+        // The others go by the same rule from their own rate. What prices are expected to do is taken to be the same there. Where it
+        // isn't, that is in what the money is worth by itself.
         const from = setup.rateAbroad!;
-        const theirs = pathFrom(
-          from,
-          Math.min(from, e.floor),
-          at.parted ? (setup.bankAbroad?.(month) ?? bankNow) : bankNow,
-        )!;
-        const other = withBonds(
-          theirs,
-          Math.min(0, lowest),
-          Math.min(Math.max(0, lowest - others), e.bonds),
-        );
-        interest = gapAhead(ahead => own(ahead) - other(ahead), tradeMonths);
+        const theirs = pathFrom(from, Math.min(from, e.floor), setup.bankAbroad!(month))!;
+        interest = gapAhead(ahead => reached(path, ahead) - reached(theirs, ahead), tradeMonths);
       }
     }
     told = {

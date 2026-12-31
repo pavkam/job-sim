@@ -100,29 +100,19 @@ export const andorra = placeOnMap({
   },
 
   taxation: {
-    brings: by.taxation.brings.imfWorld.of(
-      {
-        other: 0.0775545,
-        consumption: 0.0428667,
-        income: 0,
-        profit: 0,
-        property: 0,
-        social: 0.110462,
-        trade: 0.0467178,
-      },
-      2025,
-      {
-        at: words(
-          'IMF WoRLD, sector S13, 2024: taxes G11 + social security contributions G121, 26.26% of GDP; this kind is ',
-          { other: '27.9%', consumption: '15.4%', social: '39.8%', trade: '16.8%', rest: '0.0%' },
-          ' of the taxes, applied to tax_revenue',
-        ),
-        note: {
-          other:
-            'The IMF does not split income taxes between people and companies for this country: they are here',
-          rest: '',
+    brings: withRest(
+      by.taxation.brings.imfWorld.of(
+        { consumption: 0.0428667, property: 0, social: 0.110462, trade: 0.0467178 },
+        2025,
+        {
+          at: words(
+            'IMF WoRLD, sector S13, 2024: taxes G11 + social security contributions G121, 26.26% of GDP; this kind is ',
+            { consumption: '15.4%', property: '0.0%', social: '39.8%', trade: '16.8%' },
+            ' of the taxes, applied to tax_revenue',
+          ),
         },
-      },
+      ),
+      estimatedBy(method.taxUnsplit),
     ),
   },
 

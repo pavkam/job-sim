@@ -339,6 +339,22 @@ Tried on 31 December 2026 in 180 countries, with the closings, reasons, reserves
 
 Behind the switch, [openDoors.ts](../../src/engine/model/openDoors.ts). Which customers go to places and which to people who work alone says [customersOfPlaces.ts](../../src/engine/model/customersOfPlaces.ts). For every country, since a kind of business without a number of its own borrows the one of [the world's row](../research/closing_everywhere.md), marked as an estimate. The state and banks have rules of their own, and 23 of 4,594 kinds in 180 countries have accounts that leave a place nothing, none of them in the ten countries below. They follow today's rule, and the run names them. People in the story's new jobs work in normal places, some of them at the door, so new places for the customers whom they serve need nobody else there. The equation and the proofs OD1 to OD17 are [here](equations.md#places-that-shut-close-and-open).
 
+**When people who work alone give up or begin** (1327, 1328), customers move between them and the places. Of what the kind sold at the start, places sold $p$ and those who worked alone $a = 1 - p$. Of the last, the part $q$ has given up since. The shock left $\ell$ of the kind. Asked for is $s$ now, and people who began since sell $n$ of it to customers of the places. Then all places together sell, against the start,
+
+$$c = \frac{1}{p}\,\max\Big(0,\ s - n - a\,(1-q)\,\min\big(1, \tfrac{s}{\ell - a\,q}\big)\Big)$$
+
+- **WG1. All together sell what is asked for.** Accounting. **WG2. Where nobody gave up or began, it is the rule as it was**, to the last bit. **WG3. While customers are short, those of who gave up go to everybody in step with what each sells.** Judgement, the same as in [what people earn who work alone](equations.md#what-people-earn-who-work-alone).
+- **WG4. The more give up, the more customers places get, and the more begin, the fewer. WG5. No place is lost because somebody who worked alone gave up.** Consequences.
+- **WG6. Where nobody counts places** and jobs follow what the whole kind sells, the same people move the same customers: each place gets $\big(c - c_{q=n=0}\big)/h$ on top of $s/\ell$, with $h$ the part of the places that the shock left. Accounting.
+
+500 drawn kinds, in [customersOfPlaces.test.ts](../../src/engine/proofs/customersOfPlaces.test.ts). Closing, hiring, today's rule for jobs and [what who works alone earns](../../src/engine/model/ownIncome.ts) all ask this one function. In whole runs, with places and hiring on, in [ownMovesWithPlaces.test.ts](../../src/engine/proofs/ownMovesWithPlaces.test.ts):
+
+- **MP1. Without a shock nobody leaves**, to the last bit, **and nobody begins**, but for rounding. Identity. **MP2. Every dollar has a payer and a receiver.** Accounting.
+- **MP3. Every month places, who works alone and newcomers sell together what is asked for**, in every kind whose places are counted, and hiring counts the same customers as closing. Accounting.
+- **MP4. Where newcomers share everybody's customers, places close and have fewer people** in the first years. Theory.
+
+What came is on the page of [own work](own-business.md#with-places-that-close-and-companies-that-hire).
+
 **In the United States** the state buys 1% of GDP less for good. Jobs in %, after so many years. In all rows nobody lays off who works for themselves, and no other new rule is on:
 
 | | 1 | 2 | 5 | 10 |

@@ -2,8 +2,10 @@
 import type { Buyers } from './ownEarnings';
 import type { Run } from '../../contract';
 import type { StaysHome } from './careBought';
+import type { WhoSells } from './customersOfPlaces';
 import type { Currency } from './currency';
 import type { Earnings } from './earnings';
+import type { LOSS_COUNTED } from './holdsMoney';
 import type { PayEnd } from './kindPayNow';
 import type { BankAbroad, MoneyTold } from './money';
 import type { StartingEnd } from './startingOwnOf';
@@ -77,6 +79,8 @@ export interface Simulation {
       readonly Float64Array[]
     >
   >;
+  /** For proofs: who sells what in a kind of business, as companies last saw it. Undefined where nobody can leave own work or begin it. */
+  whoSells(sector: number): WhoSells | undefined;
   /** For proofs: who is counted there in a month. */
   earnKinds(run: Run, month: number): ReturnType<Earnings['kinds']>;
 }
@@ -102,8 +106,12 @@ export interface NewRules {
    * more of the second the longer the gap is there.
    */
   readonly rate?: 'comes back' | 'stays' | 'is learned';
-  /** Whom the bank counts as idle: all of them, and not only those for whom machines stand ready. */
-  readonly bankCounts?: 'all idle';
+  /**
+   * Whom the bank counts as idle: all of them, and not only those for whom machines stand ready. It takes companies that hire for whoever
+   * waits, so only with `hiring`: without it the bank sees everybody one month and nobody the next (F38). The second is for proofs of one
+   * rule at a time, never for the app.
+   */
+  readonly bankCounts?: 'all idle' | 'all idle, though nobody hires them';
   /**
    * Which prices the bank answers: those that people expect to go on rising or falling, and not all of last year's. Once its rate works
    * the gap is closed, and what cheaper goods or a gap did to prices before is over by then.
@@ -178,14 +186,13 @@ export interface NewRules {
   /**
    * People who work for themselves leave for a job that is worth more, and give up where they earn less than they have without work
    * (ownLeaves.ts). This is the end at which the most of them leave, and without it nobody does. Farmers stay until it is known how much of
-   * a harvest households make. Only with `payOfWork` and `ownEarns`, which say what a job and what their own work is worth. Not together
-   * with `closing` or `hiring` yet.
+   * a harvest households make. Only with `payOfWork` and `ownEarns`, which say what a job and what their own work is worth.
    */
   readonly ownLeaves?: 'for what is worth more';
   /**
    * People without a job start for themselves as long as a try is worth what it costs, and give up once it brings less than what they have
    * without it (startingOwn.ts). More of them share the same customers. It takes the place of the way into informal work. Only with `payOfWork`
-   * and `ownEarns`, and not together with `ownLeaves`, `closing` or `hiring` yet.
+   * and `ownEarns`, and not together with `ownLeaves` yet.
    */
   readonly starting?: StartingEnd;
   /**
@@ -208,6 +215,12 @@ export interface NewRules {
    * needs to answer prices (gapAhead.ts). Without it the gap of the day counts 20 months, every month anew. Only with `rate`.
    */
   readonly moneys?: 'by the path';
+  /**
+   * What a bank does about its own money when its rate can fall no further and lenders make that money dearer (holdsMoney.ts). It lets it rise,
+   * or it sells it as long as the country wins more than the bank stands to lose. The third is a trial only: it sells whatever it takes. Without
+   * it, only banks that did so before sell, and no more than they did then.
+   */
+  readonly ownMoney?: keyof typeof LOSS_COUNTED;
   /**
    * What the state does about money that it lacks or has over for good: it taxes and spends until its books close, by its law or within
    * the years of parts/ends.ts (stateActs.ts). Without it, it borrows for ever. Only with `rate`, since it goes by what its loans will cost.

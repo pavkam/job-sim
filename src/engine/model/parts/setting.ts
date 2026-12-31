@@ -163,6 +163,7 @@ export function settingOf(given: Given) {
           buildMonths: e.capitalGapMonths,
           uncounted: probe.newRules.uncounted,
           debtsBySize: probe.newRules.debtsBySize,
+          lostOfDebt: e.bankLoss,
         })
       : undefined;
   /** Under the new rules only: the part of what a kind of business makes that needs its people. */
@@ -195,21 +196,14 @@ export function settingOf(given: Given) {
       'Who works alone leaves by what a job and their own work are worth: turn on `payOfWork` and `ownEarns` with `ownLeaves`',
     );
   }
-  if (ownLeaves && (doors ?? hiring)) {
-    throw new Error(
-      'Closing and hiring do not know yet who takes over the customers of those who gave up their own work',
-    );
-  }
   const starts = probe?.newRules?.starting;
   if (starts && !(probe.newRules?.payOfWork && ownIncome)) {
     throw new Error(
       'Who starts for themselves goes by what a job and own work are worth: turn on `payOfWork` and `ownEarns` with `starting`',
     );
   }
-  if (starts && (ownLeaves || doors || hiring)) {
-    throw new Error(
-      'Who starts for themselves is not tied to who leaves their own work, nor to closing and hiring, yet',
-    );
+  if (starts && ownLeaves) {
+    throw new Error('Who starts for themselves is not tied to who leaves their own work yet');
   }
   /** Under the new rules only: what each kind of work pays, and who does it now, as far as the shock is drawn. */
   const payOfWork = probe?.newRules?.payOfWork

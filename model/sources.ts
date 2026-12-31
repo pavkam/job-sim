@@ -9109,6 +9109,15 @@ export const wbWdiSuicide = source({
   read: '2026-12-29',
   licence: 'CC BY 4.0',
 });
+export const wbWdiTaxes = source({
+  id: 'wb_wdi_taxes',
+  title:
+    'World Development Indicators: taxes on income, profits and capital gains, on goods and services, on international trade, and other taxes, % of revenue',
+  publisher: 'World Bank',
+  url: 'https://data.worldbank.org/indicator/GC.TAX.YPKG.RV.ZS',
+  read: '2026-12-31',
+  licence: 'CC BY 4.0',
+});
 export const wbWdiLifeExpectancy = source({
   id: 'wb_wdi_life_expectancy',
   title: 'Life expectancy at birth, total (years), SP.DYN.LE00.IN',

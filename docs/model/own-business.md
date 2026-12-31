@@ -106,13 +106,13 @@ The small case again, with 5 who start in a quiet month and 811 there. How many 
 
 ## The tie-in
 
-The rule for all kinds of business at once is [startingOwn.ts](../../src/engine/model/startingOwn.ts), with proofs ST1 to ST10. [startingOwnOf.ts](../../src/engine/model/startingOwnOf.ts) reads a country's facts, and a run moves the people behind the switch `starting` ([labour.ts](../../src/engine/model/labour.ts)), with proofs SR1 to SR10. For each kind of business $s$ but farms, with $N_s$ people who work alone at the start and $e_s$ what each earns a month in dollars:
+The rule for all kinds of business at once is [startingOwn.ts](../../src/engine/model/startingOwn.ts), with proofs ST1 to ST10. [startingOwnOf.ts](../../src/engine/model/startingOwnOf.ts) reads a country's facts, and a run moves the people behind the switch `starting` ([labour.ts](../../src/engine/model/labour.ts)), with proofs SR1 to SR11. For each kind of business $s$ but farms, with $N_s$ people who work alone at the start and $e_s$ what each earns a month in dollars:
 
 1. **What people earn is said once**, by the run (ownIncome.ts): what all who work alone in a kind earn together, after goods, price and what is paid in any case, against the start. This rule only shares that among more or fewer people. So where nobody comes or goes, each earns exactly what the run says.
 2. **Set up from the facts.** $e_s$, $K_s$ and the spread are given. What a month is worth without the business, $x_s$, follows: the one at which a try is worth just $K_s$ and those who are there earn $e_s$. It holds the taste for being one's own master. *Two ends* for what becomes of that when jobs get worse: it stays the same in dollars, or the same part of what people have without the business.
 3. **What moves $x_s$** is only what looking for a job is worth: $x_s + \sum_g n_{sg}\, w_g\, (U_{g,m} - U_{g,0})$ with $n_{sg}$ the part of them that is from group $g$, $w_g$ what a job pays and $U$ from the pay rule, which is right to twelve digits. Less than $10^{-10}$ counts as nothing. What all of a kind earn together never counts for less than a thousandth of the start: where costs that run on are more than customers bring, nobody starts, and no number below that changes it.
 4. **Below zero.** At the first of these ends $x_s$ can fall below 0: having no job is then worth less than nothing to those who value being their own master least. Free entry has no end there, so all start who can, and nobody who has started gives up. The rule holds on both sides without a jump.
-5. **Whose customers.** *Two ends:* newcomers sell only to customers of others who work alone, or to everybody's in the kind, places with a staff among them. What newcomers earn, others lose, to the dollar, and places lose it in the kind where the newcomer sells. What a kind sells is counted with the newcomers in it before the others' earnings are worked out, or these would lose the same customers twice.
+5. **Whose customers.** *Two ends:* newcomers sell only to customers of others who work alone, or to everybody's in the kind, places with a staff among them. What newcomers earn, others lose, to the dollar, and places lose it in the kind where the newcomer sells, none of it by those who work alone there ([who gets which customers](closing.md#in-a-run)). What a kind sells is counted with the newcomers in it before the others' earnings are worked out, or these would lose the same customers twice.
 6. **Who can start, in this step:** who is out of work because of the shock. Who has a job has more to lose, and follows with cheaper starts. Each month a part of them has the thought and the money. That part is open. *Two ends:* as often as somebody finds a job in normal times, as today's way into informal work has it, or all at once. Who has less than a month of income in money and savings (`households_short_of_money`) can't: a start costs from two weeks of what one earns to three months. People look where others of their group work alone.
 7. **Who gives up** goes back to looking for work in their group, and nobody insured them. Who hasn't found out yet doesn't.
 8. **In the books** newcomers stay where today's informal workers are, so worry, illness, crime and what companies lose go on as they do. Only three things are replaced: the way in, what each earns, and the way out. As there, what newcomers earn is paid in the hand and not taxed, and what others lose to them isn't taken off their tax.
@@ -142,19 +142,37 @@ That is for six kinds of business each. With what a start really costs there, an
 | **Least**, today's way into informal work | 0.5 / 2.5 / 5.1 / 8.9 | 20.9 / 17.0 / 14.0 | −8.5 / −2.0 / −1.0 |
 | only customers of others who work alone, taste in dollars | 0.7 / 0.4 / 0.5 / 0.3 | 22.0 / 19.5 / 18.7 | −8.7 / −2.4 / −1.6 |
 | the same, taste as a part | 0.4 / 0 / 0 / 0 | 22.2 / 19.8 / 18.8 | −8.7 / −2.4 / −1.6 |
-| everybody's customers, taste in dollars | 6.9 / 8.8 / 10.6 / 8.0 | 18.3 / 14.4 / 14.6 | −9.4 / −1.4 / −0.9 |
-| the same, taste as a part | 6.0 / 2.2 / 0.5 / 0 | 21.7 / 19.7 / 18.7 | −9.8 / −2.4 / −1.5 |
+| everybody's customers, taste in dollars | 6.9 / 8.8 / 10.6 / 8.0 | 18.4 / 14.4 / 14.6 | −9.4 / −1.4 / −0.9 |
+| the same, taste as a part | 6.1 / 2.2 / 0.5 / 0 | 21.7 / 19.7 / 18.7 | −9.8 / −2.4 / −1.5 |
 | **Most**, today's way into informal work | 0.5 / 2.2 / 4.7 / 8.4 | 19.4 / 16.0 / 13.5 | −8.7 / −3.1 / −1.5 |
 | only customers of others who work alone, taste in dollars | 2.1 / 5.5 / 6.2 / 5.9 | 17.5 / 15.1 / 14.7 | −8.6 / −3.2 / −1.8 |
 | the same, taste as a part | 1.6 / 2.6 / 3.5 / 3.4 | 19.1 / 16.6 / 16.1 | −8.7 / −3.3 / −1.9 |
-| everybody's customers, taste in dollars | 7.6 / 22.9 / 26.0 / 26.7 | 9.2 / 5.3 / 4.7 | −8.0 / −0.2 / +0.7 |
-| the same, taste as a part | 7.5 / 22.0 / 25.4 / 26.4 | 9.7 / 5.7 / 4.9 | −8.0 / −0.1 / +0.9 |
+| everybody's customers, taste in dollars | 7.6 / 23.1 / 26.3 / 26.9 | 9.2 / 5.3 / 4.7 | −8.0 / −0.2 / +0.6 |
+| the same, taste as a part | 7.6 / 22.1 / 25.6 / 26.7 | 9.7 / 5.7 / 4.9 | −8.1 / −0.1 / +0.8 |
 
 - **At "least" the result is a small gap between two large effects.** What looking for a job is worth falls, and what customers bring falls nearly as much. Two points more or less in either of them, with everybody's customers, turn 8 million after 20 years into anything from 4 to 13. The two ends of the taste differ by all of it for the same reason. So nothing finer than "a few million at most" can be read from these rows.
 - **At "most" everybody without a job starts.** There it hardly matters what customers bring, nor how strong the taste is: 26 to 27 million, nearly three times as many as work alone today. That is too many to be shown. In real slumps few start for want of a job.
 - **Two explanations that I tried, and neither brings that end down.** *Customers:* that a person alone can't win those of a hotel or a factory. In a trial newcomers shared only with others who work alone and with places of fewer than 20 employees (`jobs_in_small_places`), and still 18 to 23 million were there after 20 years. *People:* that who likes it most works alone already, and the next one likes it less. This was only worked out by hand, not in a run. People turn to what is worth more by $e^{\theta\,(\text{worth}_h - \text{worth}_k)}$ ([pay-by-kind.md](pay-by-kind.md)). At "most" $\theta$ is 10 and what looking for a job is worth falls by about a third, so own work becomes $e^{3.3} \approx 27$ times as likely against it. From 6 in 100 that makes 63 in 100, about 19 of 30 million out of work. By the form of 1327 it would be nearly all. A $\theta$ that high says that people are nearly alike.
 - **So that number itself is what to look at next.** At 10 half of the people who work alone leave as well ([1327](equations.md#when-people-stop-working-for-themselves)). It is the same cause seen from the other side. How far apart people are in what they like has to come from what is known about how people choose, and not from what makes a slump look right. **Until then this rule stays off.**
 - **Where they only share with others who work alone, few find room**, since these lose customers too. Today's rule, with its one number from Brazil, lies between the two ends.
+
+### With places that close and companies that hire
+
+The same story and the same numbers, but places close as a whole and companies hire where customers wait. The last column is how many places are open against the start, a plain average over the kinds of business:
+
+| | Started and still there, millions, after 2 / 5 / 10 / 20 years | Out of work, %, after 5 / 10 / 20 years | GDP against the start, %, after 5 / 10 / 20 years | Places open after 5 / 10 / 20 years |
+| --- | --- | --- | --- | --- |
+| **Least**, today's way into informal work | 0.5 / 2.6 / 4.2 / 5.3 | 21.3 / 14.8 / 9.4 | −6.5 / +2.4 / +7.3 | 0.97 / 1.02 / 1.12 |
+| the same, and who works alone may leave (7% do) | 0.5 / 2.6 / 4.2 / 5.2 | 21.4 / 14.8 / 9.4 | −6.6 / +2.6 / +7.5 | 0.97 / 1.02 / 1.13 |
+| only customers of others who work alone, taste in dollars | 0.8 / 0.7 / 0.2 / 0 | 22.3 / 16.9 / 11.5 | −6.7 / +2.1 / +7.8 | 0.97 / 1.02 / 1.13 |
+| everybody's customers, taste in dollars | 7.7 / 14.6 / 8.0 / 1.4 | 17.1 / 14.1 / 10.9 | −7.2 / +1.9 / +7.7 | 0.94 / 1.00 / 1.13 |
+| **Most**, today's way into informal work | 0.4 / 2.3 / 4.8 / 7.7 | 21.0 / 16.9 / 13.0 | −8.9 / −3.3 / +0.1 | 0.96 / 0.96 / 1.02 |
+| only customers of others who work alone, taste in dollars | 2.2 / 6.4 / 6.4 / 4.9 | 18.6 / 15.8 / 14.1 | −8.7 / −3.2 / +0.1 | 0.96 / 0.97 / 1.03 |
+| everybody's customers, taste in dollars | 8.2 / 27.8 / 31.3 / 28.5 | 9.9 / 5.5 / 4.7 | −8.5 / −1.2 / +1.2 | 0.92 / 0.92 / 0.98 |
+
+- **Where companies hire, starting is a bridge.** At "least" up to 15 million work for themselves after five years, and after twenty all but 1.4 million have gone back to jobs.
+- **Newcomers take customers from places, and some of these close**: 3 to 5 in 100 more than without them after five to ten years.
+- **At "most" the upper end is as much too high as before.** Hiring doesn't bring it down, since jobs stay worth little there.
 
 ## Limits, written before the code
 

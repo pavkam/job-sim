@@ -144,24 +144,19 @@ export const nauru = placeOnMap({
   },
 
   taxation: {
-    brings: by.taxation.brings.oecdTaxes.of(
-      {
-        other: 0.0704925,
-        consumption: 0.0139761,
-        income: 0,
-        profit: 0,
-        property: 0,
-        social: 0,
-        trade: 0.0469282,
-      },
-      2025,
-      {
-        at: words(
-          'OECD Global Revenue Statistics (DF_RSGLOBAL), sector S13, 2024, 15.10% of GDP; this kind is ',
-          { other: '53.6%', consumption: '10.6%', trade: '35.7%', rest: '0.0%' },
-          ' of the taxes, applied to tax_revenue',
-        ),
-      },
+    brings: withRest(
+      by.taxation.brings.oecdTaxes.of(
+        { other: 0, consumption: 0.0139761, property: 0, social: 0, trade: 0.0469283 },
+        2025,
+        {
+          at: words(
+            'OECD Global Revenue Statistics (DF_RSGLOBAL), sector S13, 2024, in money of the country; this kind is ',
+            { consumption: '10.6%', trade: '35.7%', rest: '0.0%' },
+            ' of the taxes, applied to tax_revenue',
+          ),
+        },
+      ),
+      estimatedBy(method.taxUnsplit),
     ),
   },
 

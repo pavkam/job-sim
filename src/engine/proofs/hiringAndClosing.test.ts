@@ -87,7 +87,8 @@ describe.each(BOTH)(
         expect(hiringLacks(await library.country(where))).toEqual([]);
         for (const kept of [0, 0.5, 1]) {
           const run = await runOf(losing(where, kept), undefined, newRules);
-          const { employed, gdp, unemploymentRate: out, jobsLostShock, jobsCreated } = run.metrics;
+          const { employed, gdp, capacity, unemploymentRate: out } = run.metrics;
+          const { jobsLostShock, jobsCreated } = run.metrics;
           for (let month = 0; month <= 12 * YEARS; month++) {
             const byCause = employed.causes.reduce((sum, { values }) => sum + values[month]!, 0);
             const moved = employed.values[month]! - employed.baseline;
@@ -107,12 +108,14 @@ describe.each(BOTH)(
             {
               gdp: yearly(gdp, gdp.baseline),
               unemploymentRate: yearly(out, 1),
+              employed: yearly(employed, employed.baseline),
               unemployed0: out.baseline,
               added: 0,
+              canMake: (capacity.values.at(-1)! - capacity.baseline) / gdp.baseline,
               lost: jobsLostShock.values.at(-1)! / employed.baseline,
               created: jobsCreated.values.at(-1)! / employed.baseline,
             },
-            where === 'DEU' || where === 'FRA',
+            { boomExplained: where === 'DEU' || where === 'FRA' },
           );
           expect(wrong, `${kept} kept`).toEqual([]);
         }

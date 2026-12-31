@@ -1,7 +1,7 @@
 /**
  * Who loses what lenders don't get back when places of companies run out of money: banks here, lenders abroad and all others here, such
  * as funds and who holds bonds. Only what is beyond a normal month is news to them: the usual losses are in the interest that they ask.
- * A pure rule, not tied into a run yet. Equations: docs/model/lost-loans.md.
+ * A run tells it (lostInRun.ts), and nothing reads it yet. Equations: docs/model/lost-loans.md.
  */
 import { lossesOf, type PaidFirst, type Unpaid } from './leftUnpaid';
 

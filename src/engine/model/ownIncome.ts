@@ -4,6 +4,7 @@
  * docs/model/equations.md, "What people earn who work alone".
  */
 import { GROUP_IDS } from '../../contract';
+import { customersOfPlaces, eachPlaceSells, type OwnMoved } from './customersOfPlaces';
 import { sumOf } from './numbers';
 import { beginOwnEarnings, type Buyers } from './ownEarnings';
 import type { OwnSplit } from './ownWork';
@@ -13,7 +14,7 @@ import type { SectorStart } from './start';
 const WAITS: readonly string[] = ['agri'];
 
 export interface OwnMonth {
-  /** What each kind of business sells, and what the shock left of it, both against the start. */
+  /** What each kind of business sells with its newcomers in it, and what the shock left of it, both against the start. */
   readonly sales: ArrayLike<number>;
   readonly left: ArrayLike<number>;
   /** What places in each kind save because machines do the work, less what the machines cost, US dollars a year. */
@@ -22,6 +23,8 @@ export interface OwnMonth {
   readonly lowerPay: number;
   /** By group, the part of them that is still there. Undefined where nobody can leave. */
   readonly still: ArrayLike<number> | undefined;
+  /** What newcomers sell in each kind to customers of its places, against what it sold at the start. Undefined where nobody can start. */
+  readonly started?: ArrayLike<number> | undefined;
 }
 
 export interface OwnIncome {
@@ -31,11 +34,10 @@ export interface OwnIncome {
   now(group: number): number;
   /** How many they are at the start, by group. */
   readonly people: Float64Array;
-  /**
-   * What the places of a kind sell against the start, when all of the kind sells `sales`. The customers of those who left go to everybody
-   * who is still there, and what who works alone can't sell on top of the start goes to the places too.
-   */
-  placesSell(kind: number, sales: number): number;
+  /** Who left own work in a kind or began it, as of the last step. */
+  moved(kind: number): OwnMoved;
+  /** What a place of a kind sells against the start where nobody counts places, when all of the kind sells `sales` (customersOfPlaces.ts). */
+  placesSell(kind: number, sales: number, left?: number): number;
   /**
    * What all buyers of each kind gain where its places save so much, both in dollars a year. Where who works alone has to sell at the price
    * of the places it is more, and they pay the rest themselves. Where machines cost places more than they save, nobody follows them.
@@ -101,40 +103,38 @@ export function beginOwnIncome(setup: {
   const people = Float64Array.from({ length: groups }, (_, g) =>
     kinds.reduce((sum, kind) => sum + kind.people[g]!, 0),
   );
-  const goneOf = new Float64Array(split.length);
+  const gaveUp = new Float64Array(split.length);
+  const began = new Float64Array(split.length);
+  const moved = (s: number): OwnMoved => ({ gaveUp: gaveUp[s]!, started: began[s]! });
   const together = new Float64Array(split.length).fill(1);
   return {
     together,
     kinds,
     start,
     people,
-    placesSell(s, sales) {
-      const gone = goneOf[s]!;
-      const { ofSales } = split[s]!;
-      if (gone === 0 || ofSales >= 1) {
-        return sales;
-      }
-      const still = ofSales - gone;
-      const taken = ofSales * Math.min(1, sales) - still * Math.min(1, sales / (1 - gone));
-      return sales + taken / (1 - ofSales);
-    },
+    moved,
+    placesSell: (s, sales, left = 1) =>
+      eachPlaceSells({ sales, left, sellHere: 1 - split[s]!.ofSales, ...moved(s) }),
     buyers,
     forBuyers: saved => Float64Array.from(saved, (one, s) => (one > 0 ? one * gain[s]! : one)),
-    step({ sales, left, saved, lowerPay, still }) {
+    step({ sales, left, saved, lowerPay, still, started }) {
       for (const kind of kinds) {
         const { s, byPlaces, staff } = kind;
         const byMachines = byPlaces > 0 ? Math.max(0, saved[s]!) / byPlaces : 0;
         kind.passed += (passOn * (byMachines + staff * lowerPay) - kind.passed) / within;
         // Who left did so with what they sold. Their customers go to everybody who is still there.
         const all = sumOf(kind.own);
-        const partGone =
+        gaveUp[s] =
           still && all > 0
             ? kind.own.reduce((sum, one, g) => sum + one * (1 - still[g]!), 0) / all
             : 0;
-        const gone = kind.sells * partGone;
-        goneOf[s] = gone;
-        const there = left[s]! - gone;
-        const customers = there > 0 ? Math.min(1, sales[s]! / there) : 1;
+        began[s] = started?.[s] ?? 0;
+        const { alone: customers } = customersOfPlaces({
+          sales: sales[s]!,
+          left: left[s]!,
+          sellHere: 1 - kind.sells,
+          ...moved(s),
+        });
         // What suppliers save makes the goods cheaper that both sorts buy, and the price by as much. So only the rest is told here.
         kind.left =
           customers === 1 && kind.passed === 0

@@ -1,6 +1,6 @@
 /** Starting for want of a job, by group and kind of business. Design: docs/model/own-business.md, ST1 to ST7. All cases are drawn, none is a country. */
 import { describe, expect, it } from 'vitest';
-import { takenOfSales, withNewcomers } from '../model/informal';
+import { soldByNewcomers, takenOfSales, withNewcomers } from '../model/informal';
 import { sumOf } from '../model/numbers';
 import {
   beginStarting,
@@ -187,10 +187,10 @@ describe('starting for want of a job, by group and kind of business', () => {
     const places = before.map(
       (sold, s) => sold - takenOfSales(earned[s]!, gdp * sectors.valueAdded[s]!),
     );
-    withNewcomers(places, earned, { gdp, sectors }).forEach((sold, s) => {
+    withNewcomers(places, soldByNewcomers(earned, { gdp, sectors })).forEach((sold, s) => {
       expect(sold, String(s)).toBeCloseTo(before[s]!, 12);
     });
-    expect(withNewcomers(before, undefined, { gdp, sectors })).toBe(before);
+    expect(withNewcomers(before, soldByNewcomers(undefined, { gdp, sectors }))).toBe(before);
   });
 
   // Theory: the other end of what it is worth to be one's own master. It shrinks along with what a job is worth, and never turns into a loss.

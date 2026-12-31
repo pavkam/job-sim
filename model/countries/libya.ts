@@ -213,29 +213,19 @@ export const libya = countryModel({
   },
 
   taxation: normalTaxation.adjusted({
-    brings: by.taxation.brings.imfWorld.of(
-      {
-        other: 0.0108895,
-        consumption: 0,
-        income: 0,
-        profit: 0,
-        property: 0,
-        social: 0,
-        trade: 0.0015376,
-      },
-      2025,
-      {
-        at: words(
-          'IMF WoRLD, sector S1311MIXED, 2024: taxes G11 + social security contributions G121, 1.22% of GDP; this kind is ',
-          { other: '87.6%', trade: '12.4%', rest: '0.0%' },
-          ' of the taxes, applied to tax_revenue',
-        ),
-        note: {
-          other:
-            'The IMF does not split income taxes between people and companies for this country: they are here',
-          rest: '',
+    brings: withRest(
+      by.taxation.brings.imfWorld.of(
+        { consumption: 0, property: 0, social: 0, trade: 0.0015376 },
+        2025,
+        {
+          at: words(
+            'IMF WoRLD, sector S1311MIXED, 2024: taxes G11 + social security contributions G121, 1.22% of GDP; this kind is ',
+            { trade: '12.4%', rest: '0.0%' },
+            ' of the taxes, applied to tax_revenue',
+          ),
         },
-      },
+      ),
+      estimatedBy(method.taxUnsplit),
     ),
   }),
 

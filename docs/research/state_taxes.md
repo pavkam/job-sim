@@ -1,6 +1,6 @@
 # Taxes in the same part of the state as its income
 
-2026-12-29. Facts in `data/facts/countries_state_taxes.csv` (`tax_revenue`, `tax_by_type`), made by `scripts/data/state_taxes.mjs`.
+2026-12-29. Facts in `data/facts/countries_state_taxes.csv` (`tax_revenue`, `tax_by_type`), made by `scripts/data/state_taxes.mjs` and `scripts/data/undivided_taxes.mjs`.
 
 ## The fault
 - **Where the figures come from.** The state's income, spending and balance come from the IMF World Economic Outlook. Taxes came from the OECD's Revenue Statistics.
@@ -38,6 +38,23 @@ All three columns are percent of GDP.
 - 100 are within 10% of their earlier value; the median change is 9%.
 - 54 of the 192 had no published taxes before and used a fill. Some now have their own figure, a lot lower than the fill: in the Gulf states and Iraq the state lives on oil, and taxes are 2-6% of GDP. Other fills were too low: Serbia, Belarus and Bosnia had the median 24.5%, and now have 38-41%.
 
+## Kinds that a source gives only together (2026-12-31)
+A second look found that some kinds of tax stood as a published 0, though the source only doesn't divide them. `scripts/data/undivided_taxes.mjs` mends it in 16 places. All taxes together stay as they were, but for Cyprus.
+
+- **Botswana, Pakistan.** Their income taxes had been counted twice. **Nauru** also gives one sum. The sum is now divided as in similar countries (an estimate).
+- **Ecuador.** The OECD has its taxes on pay and on profits only in money, and the percentages were empty. Now read from the money. Nearly half of its income taxes stay undivided, under other taxes.
+- **Cyprus.** The IMF names no kinds, so it had no taxes on goods. Eurostat has all kinds and the social contributions. Taxes are 32.3% of GDP, before 30.6%.
+- **Afghanistan, Andorra, Comoros, Haiti, Libya, Myanmar, Venezuela.** Income taxes were inside the other taxes. They are taken out by the World Bank's own figure for the country (three of them), Venezuela's last year at the OECD, or similar countries, then divided.
+- **Micronesia, San Marino, the United Arab Emirates, Kuwait.** No kinds at all. The first two take the World Bank's proportions, the others those of their neighbours in the Gulf.
+
+| Percent of GDP, before and now | On pay | On profits | On goods | Budget after 5 years |
+| --- | --- | --- | --- | --- |
+| Botswana | 0 → 3.0 | 0 → 4.2 | 4.0 → 6.1 | −6.15 → −6.17 |
+| Pakistan | 0 → 2.4 | 0 → 4.0 | 6.1 → 8.7 | −5.39 → −5.41 |
+| Ecuador | 4.7 → 4.9 | 0 → 2.7 | 10.4 → 10.4 | −2.89 → −2.89 |
+
+The run loses 10% of office jobs in 2027. On pay includes social contributions, on goods includes customs.
+
 ## Checks
 - Each tax total is compared with the other publisher for the same part of the state and year.
   - 67 agree within 10%.
@@ -46,6 +63,8 @@ All three columns are percent of GDP.
 - The seven kinds add up to the total, and the total is between 0 and the state's income.
 
 ## What it can't say
+- **Old proportions.** Afghanistan's are from 2017 and Myanmar's from 2019, before their governments fell. Venezuela's are from 2015.
+- **Other zeros.** Where the IMF is the source, a 0 for taxes on property or for social contributions may also mean that nobody reported it. Its site doesn't let programs read it now, so we couldn't look.
 - **Different parts in different countries.** Where the IMF counts only the central government, regional and local taxes and the social security funds are left out of both income and taxes. Countries are then compared on different parts of the state.
 - **Years.** The share of taxes is from 2024 or earlier; it is applied to the income of the latest year.
 - **Places without IMF revenue figures.** Territories and small places keep their earlier filled figures.

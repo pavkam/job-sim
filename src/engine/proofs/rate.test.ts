@@ -14,7 +14,7 @@ import type { NewRules } from '../model/simulation';
 import { gapSeen } from '../model/gapSeen';
 import { beginRun, simulate } from '../model/run';
 import { TAXONOMY } from '../taxonomy';
-import { byGroup, NEW_RULES, openProofs, told } from './cases';
+import { aiStory, byGroup, NEW_RULES, openProofs, told } from './cases';
 
 const ROOT = join(import.meta.dirname, '../../..');
 const { library, drawCases, runOf } = openProofs(path =>
@@ -333,6 +333,44 @@ describe('the central bank', () => {
       }
     },
   );
+
+  // Theory: a gap is what isn't made in a slump, and a slump doesn't come and go by the month.
+  const turnsIn = async (where: string, newRules: NewRules): Promise<number> => {
+    const run = beginRun(
+      await library.country(where),
+      aiStory(where),
+      await library.effects(),
+      TAXONOMY,
+      undefined,
+      { newRules },
+    );
+    let [turns, before, moved] = [0, 0, 0];
+    for (let month = 1; month <= 216; month++) {
+      run.step(month);
+      const gap = run.moneyTold().outputGap;
+      const move = gap - before;
+      turns += Number(Math.abs(move) > 0.005 && move * moved < 0);
+      [before, moved] = [gap, move];
+    }
+    return turns;
+  };
+  it('R14 the gap that a bank sees doesn’t turn round from month to month', async () => {
+    for (const rules of HIRING) {
+      for (const where of ['BRA', 'MEX', 'USA', 'THA']) {
+        expect(await turnsIn(where, rules), `${where}, the rate ${rules.rate}`).toBeLessThan(6);
+      }
+    }
+  });
+  // F38: without the hiring rule nobody hires the idle whom the bank counts, so it sees all of them or none.
+  it.fails('R14 the same where nobody hires them, in Brazil', async () => {
+    expect(await turnsIn('BRA', NEW_RULES[0]!)).toBeLessThan(6);
+  });
+  it('R14 so the engine refuses to count them without the rule for hiring', async () => {
+    await expect(turnsIn('BRA', { ...NEW_RULES[0], bankCounts: 'all idle' })).rejects.toThrow(
+      'turn on `hiring`',
+    );
+    await expect(turnsIn('BRA', { ...HIRING[0], bankCounts: 'all idle' })).resolves.toBeLessThan(6);
+  });
 
   const LEARNED = { ...NEW_RULES[0], rate: 'is learned' } as const;
   // Theory: a slump that is over leaves the bank nothing to do (R8). It holds back what its own low rate asks for too much, so the help

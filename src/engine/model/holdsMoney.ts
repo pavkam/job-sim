@@ -22,11 +22,28 @@ export interface Holder {
  * long they ask for it.
  */
 export const mostThatPays = (room: number, premium: number, years: number): number =>
-  (Math.max(0, room) * premium * years ** 2) / 2;
+  room > 0 ? (room * premium * years ** 2) / 2 : 0;
 
 /** The foreign money that it has to hold for that, a share of its country's GDP. */
 export const heldAbroad = (cheaper: number, premium: number, years: number): number =>
   cheaper / (premium * years);
+
+/** What a bank would do about its money, told each month. */
+export interface Sells {
+  /** As in `Holder`. */
+  readonly cut: number;
+  /** What lenders ask a year for debts of a whole GDP: 0 where the bank lets its money rise, Infinity where it doesn't count what it loses. */
+  readonly premium: number;
+  /** How long they ask for it. */
+  readonly years: number;
+}
+
+/** What NewRules.ownMoney means: what a bank counts as its loss. */
+export const LOSS_COUNTED = {
+  'left to rise': 0,
+  'sold while it pays': 1,
+  'sold as it takes': Infinity,
+} as const;
 
 /** Halvings of the range in which the answer lies. By then nothing is left of it. */
 const HALVINGS = 60;

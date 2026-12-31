@@ -1200,22 +1200,28 @@ export const tradeScaled: Method = {
 };
 export const taxUnsplit: Method = {
   id: 'm_tax_unsplit',
-  title: 'Kinds of tax that the OECD does not show apart',
+  title: 'Kinds of tax that a source gives only together',
   explanation:
-    'Some countries publish only one figure for two kinds of tax: the income taxes of people and companies together (Botswana, Pakistan, Nauru, and nearly half of them in Ecuador), or customs duties together with other taxes on goods (Cuba). We shared that sum in the proportion that is typical (median) of similar countries which publish both. The countries are chosen as for every other gap: same region and income level first, then wider, at least four. For Ecuador the split part is published in dollars, so we took its share of the income taxes. Where the OECD lists no tax of a kind at all, we take what is left of the total, which is 0 or close to it. That can mean that there is no such tax or that it was not reported. These are guesses. The total of all taxes is measured.',
+    "Some sources give one sum for several kinds of tax. We never show the kinds inside it as 0. We divide the sum, and mark the parts as our estimate. All taxes together are not touched by this.\n\nOne sum for the income taxes of people and companies\nBotswana, Pakistan and Nauru. We divide it as the middle one of similar countries does.\n\nIncome taxes inside the other taxes\nAfghanistan, Andorra, Comoros, Haiti, Libya, Myanmar and Venezuela, whose taxes come from the IMF. First we take out the income taxes, by the proportion that the World Bank has for that country. Venezuela's comes from its last year at the OECD. Where neither has one, it is the middle one of similar countries. Then we divide them as above.\n\nNo kinds at all\nMicronesia and San Marino take the proportions of the World Bank, the United Arab Emirates and Kuwait the middle ones of Bahrain's, Oman's, Qatar's and Saudi Arabia's, as far as they have them.\n\nCustoms duties inside the taxes on goods\nCuba. We take the proportion that is usual in similar countries.\n\nWhich countries count as similar\nThe same region and income level first, then wider, at least three. Three is fewer than for other gaps. In the Gulf people pay no income tax, and three neighbours there say more than sixty rich countries elsewhere.",
   formula:
-    'income = T1100 + unsplit * p; profit = T1200 + unsplit * (1 - p); p = median(T1100 / (T1100 + T1200)) of similar countries; trade = T5000 * median((T5123 + T5124) / T5000) of similar countries; not listed = total - the other kinds',
-  inputs: ['OECD revenue codes'],
+    'income = divided income + together * p; profit = divided profit + together * (1 - p); together = all undivided * q; p = median(income / (income + profit)) and q = median(income taxes / (income taxes + other taxes)) of similar countries, q of the country itself where the World Bank or the OECD has it; trade = T5000 * median((T5123 + T5124) / T5000) of similar countries',
+  inputs: [
+    'tax_by_type of similar countries, OECD revenue codes, World Bank GC.TAX.YPKG.RV.ZS GC.TAX.GSRV.RV.ZS GC.TAX.INTT.RV.ZS GC.TAX.OTHR.RV.ZS',
+  ],
   maths: {
-    tex: String.raw`\begin{aligned} I &= T_{1100} + U p \\ P &= T_{1200} + U (1 - p) \\ M &= T_{5000}\, \mu \end{aligned}`,
+    tex: String.raw`\begin{aligned} U &= q\,O \\ I &= I_0 + U p \\ P &= P_0 + U (1 - p) \\ M &= T_{5000}\, \mu \end{aligned}`,
     where: [
-      'I: tax on income',
-      'P: tax on profit',
-      'M: tax on trade',
-      'U: tax on income and profit not split',
-      'p: median of T1100 / (T1100 + T1200) of similar countries',
-      'μ: median of (T5123 + T5124) / T5000 of similar countries',
-      'T_n: line n of the OECD statistics; not listed = total less the other kinds',
+      'I: taxes on the income of people',
+      'P: taxes on profits',
+      'M: customs duties',
+      'U: income taxes that nobody divides',
+      'O: the sum that they are in',
+      'q: part of the income taxes in it',
+      'I_0: income taxes of people where a part is divided',
+      'P_0: the same for companies',
+      'p: part that people pay, the middle one of similar countries',
+      'T_{5000}: taxes on goods at the OECD',
+      'μ: part of the customs duties in them, the middle one of similar countries',
     ],
   },
 };

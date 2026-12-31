@@ -286,6 +286,8 @@ export interface NoPlaces {
 export interface UnpaidByMonth {
   readonly values: Float64Array;
   readonly normal: number;
+  /** The same as `normal` for the places that are still there, by month. Only what is beyond it is a loss that nobody reckoned with. */
+  readonly usual: Float64Array;
 }
 
 /**
@@ -324,6 +326,20 @@ export interface RunUnpaid {
   readonly bySize?: RunBySize;
 }
 
+/**
+ * What lenders lose on what places can't pay, dollars of the month beyond the usual, by who lent it. Below 0 they lose less.
+ * The usual losses on the loans that are still there are in the interest that these pay, so nobody is poorer for them.
+ */
+export interface RunLost {
+  /** Banks here, and all others: funds, who holds bonds, other companies and lenders abroad. Absent where facts are missing. */
+  readonly banks?: Float64Array;
+  readonly others?: Float64Array;
+  /** What all of them lose on companies that let buildings. It isn't in the two above: `bankLosses` has loans on empty offices already. */
+  readonly onBuildings?: Float64Array;
+  /** Facts that nobody has, or that can't both be true. */
+  readonly missing: readonly IndicatorId[];
+}
+
 /** Shops, workshops and offices that close or open as a whole, by kind of business. */
 export interface RunPlaces {
   /** Places with open doors against the start, by month: 0.9 is a tenth fewer. */
@@ -331,6 +347,7 @@ export interface RunPlaces {
   /** The kinds whose jobs still follow what is sold by one strength for all, and why. */
   readonly without: Readonly<Record<string, NoPlaces>>;
   readonly unpaid: RunUnpaid;
+  readonly lost: RunLost;
 }
 
 export interface RunState {

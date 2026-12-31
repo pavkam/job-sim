@@ -1169,8 +1169,6 @@ export const publicDebtHeldBy13 =
   'What the state owes abroad at the end of 2025, from external debt statistics, over all its debt.';
 export const taxByType =
   'Estimated, not measured; scaled to the total tax of the country, which may itself be estimated';
-export const taxByType2 =
-  'The IMF does not split income taxes between people and companies for this country: they are here';
 export const taxShareByBand =
   'Divided over the two tenths of the fifth in proportion to their income. Income and wealth taxes only: taxes on goods and social contributions are not included';
 export const taxShareByBand2 =

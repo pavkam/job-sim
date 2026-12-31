@@ -275,24 +275,25 @@ export const botswana = countryModel({
   },
 
   taxation: normalTaxation.adjusted({
-    brings: by.taxation.brings.oecdTaxes.of(
-      {
-        other: 0.0945758,
-        consumption: 0.0397842,
-        income: 0,
-        profit: 0,
-        property: 0.000227967,
-        social: 0,
-        trade: 0.00000379955,
-      },
-      2025,
-      {
-        at: words(
-          'OECD Global Revenue Statistics (DF_RSGLOBAL), sector S1311, 2024, 12.87% of GDP; this kind is ',
-          { other: '70.3%', consumption: '29.6%', property: '0.2%', rest: '0.0%' },
-          ' of the taxes, applied to tax_revenue',
-        ),
-      },
+    brings: withRest(
+      by.taxation.brings.oecdTaxes.of(
+        {
+          other: 0,
+          consumption: 0.0613333,
+          property: 0.000351446,
+          social: 0,
+          trade: 0.00000585758,
+        },
+        2025,
+        {
+          at: words(
+            'OECD Global Revenue Statistics (DF_RSGLOBAL), sector S1311, 2024, in money of the country; this kind is ',
+            { consumption: '45.6%', property: '0.3%', rest: '0.0%' },
+            ' of the taxes, applied to tax_revenue',
+          ),
+        },
+      ),
+      estimatedBy(method.taxUnsplit),
     ),
   }),
 

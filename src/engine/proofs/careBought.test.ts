@@ -221,6 +221,7 @@ describe('child care in a run', () => {
       employed,
       expectMonths: 6,
       buildMonths: 36,
+      lostOfDebt: 0.4,
     };
     let sold = 1;
     const now = () => ({ rest: sold, places: sold });

@@ -228,29 +228,19 @@ export const comoros = countryModel({
   },
 
   taxation: normalTaxation.adjusted({
-    brings: by.taxation.brings.imfWorld.of(
-      {
-        other: 0.019131,
-        consumption: 0.0712684,
-        income: 0,
-        profit: 0,
-        property: 0,
-        social: 1.24158e-10,
-        trade: 0.0195811,
-      },
-      2025,
-      {
-        at: words(
-          'IMF WoRLD, sector S1311MIXED, 2024: taxes G11 + social contributions as revenue G1 less taxes G11, grants G13 and other revenue G14, 8.86% of GDP; this kind is ',
-          { other: '17.4%', consumption: '64.8%', trade: '17.8%', rest: '0.0%' },
-          ' of the taxes, applied to tax_revenue',
-        ),
-        note: {
-          other:
-            'The IMF does not split income taxes between people and companies for this country: they are here',
-          rest: '',
+    brings: withRest(
+      by.taxation.brings.imfWorld.of(
+        { consumption: 0.0712687, property: 0, social: 1.24159e-10, trade: 0.0195812 },
+        2025,
+        {
+          at: words(
+            'IMF WoRLD, sector S1311MIXED, 2024: taxes G11 + social contributions as revenue G1 less taxes G11, grants G13 and other revenue G14, 8.86% of GDP; this kind is ',
+            { consumption: '64.8%', trade: '17.8%', rest: '0.0%' },
+            ' of the taxes, applied to tax_revenue',
+          ),
         },
-      },
+      ),
+      estimatedBy(method.taxUnsplit),
     ),
   }),
 

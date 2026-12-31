@@ -263,24 +263,31 @@ export const pakistan = countryModel({
   },
 
   taxation: normalTaxation.adjusted({
-    brings: by.taxation.brings.oecdTaxes.of(
-      {
-        other: 0.0916451,
-        consumption: 0.0513238,
-        income: 0,
-        profit: 0,
-        property: 0.000531008,
-        social: 0,
-        trade: 0.00996475,
-      },
-      2025,
-      {
-        at: words(
-          'OECD Global Revenue Statistics (DF_RSGLOBAL), sector S13, 2024, 12.28% of GDP; this kind is ',
-          { other: '59.7%', consumption: '33.4%', property: '0.3%', trade: '6.5%', rest: '0.0%' },
-          ' of the taxes, applied to tax_revenue',
-        ),
-      },
+    brings: withRest(
+      by.taxation.brings.oecdTaxes.of(
+        {
+          other: 0.00253484,
+          consumption: 0.0725679,
+          property: 0.000750804,
+          social: 0,
+          trade: 0.0140894,
+        },
+        2025,
+        {
+          at: words(
+            'OECD Global Revenue Statistics (DF_RSGLOBAL), sector S13, 2024, in money of the country; this kind is ',
+            {
+              other: '1.7%',
+              consumption: '47.3%',
+              property: '0.5%',
+              social: '0.0%',
+              trade: '9.2%',
+            },
+            ' of the taxes, applied to tax_revenue',
+          ),
+        },
+      ),
+      estimatedBy(method.taxUnsplit),
     ),
   }),
 

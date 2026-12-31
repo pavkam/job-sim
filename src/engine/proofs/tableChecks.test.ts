@@ -1,11 +1,35 @@
 import { describe, expect, it } from 'vitest';
-import { cannotBe, fewerOutOfWork, moreThanAdded, runsAway, type Told } from './tableChecks';
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { definitionOf } from '../model/define';
+import { openProofs } from './cases';
+import {
+  bankHere,
+  byCountry,
+  cannotBe,
+  gaveUp,
+  moreAtWork,
+  moreThanAdded,
+  overheats,
+  runsAway,
+  type Told,
+} from './tableChecks';
+
+const { library } = openProofs(path =>
+  Promise.resolve(
+    JSON.parse(
+      readFileSync(join(import.meta.dirname, '../../../public/data', path), 'utf8'),
+    ) as unknown,
+  ),
+);
 
 const FINE: Told = {
   gdp: [-0.01, -0.02, -0.01],
   unemploymentRate: [0.01, 0.02, 0.01],
+  employed: [-0.01, -0.02, -0.01],
   unemployed0: 0.05,
   added: 0.04,
+  canMake: 0.05,
   lost: 0.1,
   created: 0.04,
 };
@@ -15,19 +39,63 @@ describe('what cannot be in a story of lost jobs', () => {
     expect(cannotBe(FINE)).toEqual([]);
   });
 
-  it('finds fewer people out of work than at the start, but not for a single year', () => {
-    expect(cannotBe({ ...FINE, unemploymentRate: [0.01, -0.02, 0.01] })).toEqual([]);
-    expect(cannotBe({ ...FINE, unemploymentRate: [0.01, -0.02, -0.02] })).toEqual([
-      'fewer out of work than at the start at the end of 2 years',
+  it('finds more people at work than at the start, but not for a single year', () => {
+    expect(cannotBe({ ...FINE, employed: [-0.01, 0.02, -0.01] })).toEqual([]);
+    const boom = { ...FINE, employed: [-0.01, 0.02, 0.03] };
+    const said = 'more people at work than at the start at the end of 2 years, by up to 3.0%';
+    expect(cannotBe(boom)).toEqual([said]);
+    expect(moreAtWork(boom)).toBe(said);
+    // Where the reason is known the page says it, and only what can never be is left.
+    expect(cannotBe(boom, { boomExplained: true })).toEqual([]);
+    expect(
+      cannotBe({ ...boom, unemploymentRate: [0, -0.02, -0.045] }, { boomExplained: true }),
+    ).toEqual(['only 0.5% out of work, 5.0% at the start']);
+  });
+
+  it('stops at a country whose own bank answers, and only names one where the engine has no bank that would', async () => {
+    const boom = { ...FINE, employed: [-0.01, 0.02, 0.03], unemploymentRate: [0, -0.02, -0.045] };
+    expect(overheats(boom)).toHaveLength(2);
+    const bankIn = async (where: string) =>
+      bankHere(definitionOf(await library.country(where)).money.currency);
+    // A bank of its own, and one that a country shares with others: both look at it.
+    for (const where of ['USA', 'IND', 'DEU']) {
+      const bank = await bankIn(where);
+      expect(bank, where).toBe('answers');
+      expect(cannotBe(boom, { bank }), where).toEqual(overheats(boom));
+    }
+    // Ecuador pays in dollars. For China the engine has no rule, for Vietnam it doesn't know whose money it follows.
+    for (const [where, whose] of [
+      ['ECU', 'from abroad'],
+      ['CHN', 'none'],
+      ['VNM', 'none'],
+    ] as const) {
+      const bank = await bankIn(where);
+      expect(bank, where).toBe(whose);
+      expect(cannotBe(boom, { bank }), where).toEqual([]);
+      // What no bank could make true stops it there too.
+      expect(cannotBe({ ...boom, canMake: -0.05 }, { bank }), where).toHaveLength(1);
+    }
+  });
+
+  it('puts what was found into one line a country, the largest first', () => {
+    const found = [
+      { where: 'AAA', run: 'one', size: 0.01 },
+      { where: 'BBB', run: 'one', size: -0.05 },
+      { where: 'AAA', run: 'two', size: 0.02 },
+    ];
+    expect(byCountry(found)).toEqual([
+      { where: 'BBB', runs: ['one'], most: -0.05 },
+      { where: 'AAA', runs: ['two', 'one'], most: 0.02 },
     ]);
   });
 
-  it('takes fewer people out of work for no fault where the bank of another country sets the rate', () => {
-    const boom = { ...FINE, unemploymentRate: [0.01, -0.02, -0.02] };
-    expect(cannotBe(boom, true)).toEqual([]);
-    expect(fewerOutOfWork(boom)).toBe('fewer out of work than at the start at the end of 2 years');
-    const nobodyLeft = { ...boom, unemploymentRate: [0, -0.02, -0.045] };
-    expect(cannotBe(nobodyLeft, true)).toEqual(['only 0.5% out of work, 5.0% at the start']);
+  it('takes fewer people out of work with fewer jobs for people who gave up looking', () => {
+    const fewer = { ...FINE, unemploymentRate: [0.01, -0.02, -0.02] };
+    expect(cannotBe(fewer)).toEqual([]);
+    // Of 100, 95 had work. Now 94.05 have, and 3% of those who work or look are out of work, so 96.96 are left.
+    expect(gaveUp(fewer)).toBeCloseTo(1 - 0.9405 / 0.97, 12);
+    expect(gaveUp(FINE)).toBeUndefined();
+    expect(gaveUp({ ...fewer, employed: [0, 0.02, 0.02] })).toBeUndefined();
   });
 
   it('finds a country where nobody is left to hire, unless it began that way', () => {
@@ -62,6 +130,14 @@ describe('what cannot be in a story of lost jobs', () => {
     expect(debt[0]).toContain('debt rises by');
     expect(rate).toHaveLength(1);
     expect(rate[0]).toContain('rate rises by');
+  });
+
+  it('finds a country that ends with more than its machines and people can make', () => {
+    expect(cannotBe({ ...FINE, gdp: [0, 0.02, 0.05] })).toEqual([]);
+    expect(cannotBe({ ...FINE, gdp: [0, 0.02, 0.08] })).toEqual([
+      'GDP ends at 8.0% against the start, machines and people can make 5.0%',
+    ]);
+    expect(cannotBe({ ...FINE, canMake: -0.05 })).toHaveLength(1);
   });
 
   it('finds a story that opens more jobs than it takes', () => {
