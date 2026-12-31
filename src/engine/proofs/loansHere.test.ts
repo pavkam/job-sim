@@ -39,7 +39,7 @@ function booksOfLender(country: Country, run: Run): number[] {
   const books = loansOf(country, run.metrics.gdp.baseline).map(({ kind }) => ({
     kind,
     /** Owed on loans of the start, and by month since. */
-    signed: [kind.owed0 * (1 - kind.follows)],
+    signed: [kind.owed0 * (1 - kind.follows - kind.byLaw)],
   }));
   return Array.from({ length: run.months }, (_, k) => {
     const month = k + 1;
@@ -48,7 +48,7 @@ function booksOfLender(country: Country, run: Run): number[] {
     return books.reduce((sum, { kind, signed }) => {
       signed.forEach((owed, s) => (signed[s] = (owed / dearer) * (1 - kind.setAnew)));
       const left = signed.reduce((all, owed) => all + owed, 0);
-      signed.push(kind.owed0 * (1 - kind.follows) - left);
+      signed.push(kind.owed0 * (1 - kind.follows - kind.byLaw) - left);
       const ofNew = signed.slice(1).reduce((all, owed) => all + owed, 0);
       return sum + POINT * (kind.owed0 * kind.follows + ofNew);
     }, 0);
@@ -120,9 +120,15 @@ describe('interest on running loans in a run', () => {
     for (const where of await places()) {
       const country = await library.country(where);
       for (const { kind, byShort } of loansOf(country, 1)) {
-        for (const part of [kind.follows, kind.setAnew, byShort]) {
+        for (const part of [
+          kind.follows,
+          kind.byLaw,
+          kind.follows + kind.byLaw,
+          kind.setAnew,
+          byShort,
+        ]) {
           expect(part, where).toBeGreaterThanOrEqual(0);
-          expect(part, where).toBeLessThanOrEqual(1);
+          expect(part, where).toBeLessThanOrEqual(1 + 1e-12);
         }
       }
       const owed = loansOf(country, 1).reduce((sum, { kind }) => sum + kind.owed0, 0);
@@ -131,6 +137,30 @@ describe('interest on running loans in a run', () => {
         0,
       );
       expect(owed, where).toBeLessThanOrEqual(most + 1e-12);
+    }
+  });
+
+  // What follows the bank is known for all that people owe. Where home loans can't be in it, the other loans hold it, and none is lost.
+  it('RL15 loans with a rate by law take nothing from those that follow the bank, and a move of the bank reaches less', async () => {
+    const country = await library.country('BRA');
+    const facts = [
+      'home_loans_rate_by_law',
+      'other_household_loans_rate_by_law',
+      'company_loans_rate_by_law',
+    ] as const;
+    const following = (one: Country): number =>
+      loansOf(one, 1).reduce((sum, { kind }) => sum + kind.owed0 * kind.follows, 0);
+    expect(following(country)).toBeCloseTo(following(without(country, ...facts)), 12);
+    const [none, some] = [
+      await heldAt(without(country, ...facts), POINT, RULES),
+      await heldAt(country, POINT, RULES),
+    ];
+    for (const who of ['households', 'companies'] as const) {
+      for (let month = 1; month <= none.months; month++) {
+        const [least, most] = [some, none].map(run => run.interestMoved!.paid[who]![month]!);
+        expect(least, `${who} month ${month}`).toBeGreaterThan(0);
+        expect(least, `${who} month ${month}`).toBeLessThan(most!);
+      }
     }
   });
 

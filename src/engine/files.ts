@@ -36,7 +36,14 @@ export interface PackedCountry extends Omit<Country, 'facts'> {
 
 export interface PackedCheck extends Pick<
   CheckRecord,
-  'check' | 'result' | 'secondYear' | 'comparedValue' | 'differencePct' | 'note' | 'own'
+  | 'check'
+  | 'result'
+  | 'secondYear'
+  | 'comparedValue'
+  | 'seenValue'
+  | 'differencePct'
+  | 'note'
+  | 'own'
 > {
   /** ID of the second source. */
   readonly source?: string;

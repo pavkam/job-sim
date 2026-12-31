@@ -520,7 +520,7 @@ export const stateBuys: readonly Check[] = [
     '2026-12-29',
     'BEA 24-15, Table 1.1, 2022, read again in the PDF: 4,633 over 6,910 million dollars',
     from.beaGuamGdp,
-  ).with(['value', 'off'], { GUM: [0.670478, 0] }),
+  ).with(['value', 'off', 'saw'], { GUM: [0.670478, 0, 0.445449] }),
   check(
     'total',
     'agrees',
@@ -528,7 +528,7 @@ export const stateBuys: readonly Check[] = [
     '2026-12-29',
     'Table 1.1, 2022: the five parts add up to GDP (99.9% after rounding)',
     from.beaGuamGdp,
-  ).with(['value', 'off'], { GUM: [0.999, -0.1] }),
+  ).with(['value', 'off', 'saw'], { GUM: [0.999, -0.1, 0.445449] }),
   check(
     'second_source',
     'no_second_source',

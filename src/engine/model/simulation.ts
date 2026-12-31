@@ -92,6 +92,12 @@ export interface NewRules {
   readonly owners?: 'bonds run for years' | 'bonds pay the rate of the day';
   /** Who was on benefits before the shock and finds work no longer spends them (paidBefore.ts). */
   readonly endedBenefits?: 'not spent';
+  /**
+   * What a drawn loss of jobs means for people who work for themselves (ownWork.ts). Machines take over that part of the work of a
+   * group: who has an employer loses the place, who works for themselves keeps it. Fewer customers cost only employees their place too.
+   * That those who keep the work earn less is a rule of its own, still to come.
+   */
+  readonly ownWork?: 'nobody lays them off';
 }
 
 /** For proofs and tests only, never for the app: moves something that nobody draws in a scenario. */

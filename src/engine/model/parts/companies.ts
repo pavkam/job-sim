@@ -46,6 +46,7 @@ export function beginCompanies(
     ownersSpending,
     loansHere,
     ownersHere,
+    employed,
     book,
   } = setting;
   const { shock, lostToSales, filled, filledPay, sales, jobSales, statePay } = labour;
@@ -99,6 +100,7 @@ export function beginCompanies(
     sectorJobSales,
     outputKept: scenario.outputKept,
     lostFrom: probe?.lostFrom,
+    employed,
     machineCost: machineCostOf(
       scenario,
       effects.of('automation_cost_share_robots'),

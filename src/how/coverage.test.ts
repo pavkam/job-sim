@@ -30,7 +30,7 @@ test('the smallest part is never said to be nothing', () => {
 
 test('it says who checked, and leaves out what isn’t so', () => {
   const said = (compared: number, roughly: number) =>
-    sayCoverage({ ...COVERAGE!, others: { all: 1000, compared, roughly } })[0];
+    sayCoverage({ ...COVERAGE!, others: { all: 1000, compared, roughly, outlived: 0 } })[0];
   expect(said(100, 300)).toMatch(
     /worked out again 10% of .* For another 30%, .* The other 60% have been checked only by/,
   );

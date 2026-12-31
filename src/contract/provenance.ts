@@ -94,6 +94,8 @@ export interface CheckRecord {
   readonly secondYear?: number;
   /** Our number that it was compared with, in our unit, where it isn't the value of the record: ours of that other year. */
   readonly comparedValue?: number;
+  /** Our number when somebody looked, only where it is another one now: then the check no longer holds and counts for nothing. */
+  readonly seenValue?: number;
   readonly differencePct?: number;
   /** Done by the person who entered the number, so it is no second pair of eyes. */
   readonly own?: true;

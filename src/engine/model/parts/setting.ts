@@ -14,6 +14,7 @@ import { Book } from '../book';
 import type { CountryDefinition } from '../define';
 import type { Effects } from '../effects';
 import { sumOf } from '../numbers';
+import { employedOf } from '../ownWork';
 import { readRules } from '../rules';
 import type { Abroad, Probe } from '../simulation';
 import type { Start } from '../start';
@@ -34,7 +35,7 @@ export interface Given {
 }
 
 export function settingOf(given: Given) {
-  const { country, scenario, definition, effects, start, probe } = given;
+  const { country, scenario, taxonomy, definition, effects, start, probe } = given;
   const fact = (indicator: IndicatorId, ...category: readonly string[]): number => {
     const found = factOf(country, indicator, ...category);
     if (found === undefined) {
@@ -73,6 +74,18 @@ export function settingOf(given: Given) {
   /** Part of what is bought that is made at home. */
   const kept = start.gdp / (start.gdp + Math.max(0, start.imports));
   const missing = probe?.missing;
+  /** Under the new rules only: who has an employer who could lay them off. */
+  const employed =
+    probe?.newRules?.ownWork &&
+    employedOf(
+      sectors.jobs,
+      taxonomy.sectors.map(({ id }, s) =>
+        GROUP_IDS.some((_, g) => sectors.jobs[s * GROUP_IDS.length + g]! > 0)
+          ? fact('sector_self_employed_share', id)
+          : 0,
+      ),
+      jobs0,
+    );
   const stateCut = (month: number): number => (probe?.stateCut ?? 0) - (missing?.state[month] ?? 0);
   const lasting = probe?.newRules?.lasting;
   /** Of a dollar that lasts, what people spend. Under the new rules only. */
@@ -135,6 +148,7 @@ export function settingOf(given: Given) {
     loansHere,
     ownersHere,
     ofLasting: spentOfLasting?.workers,
+    employed,
     alone,
   };
 }

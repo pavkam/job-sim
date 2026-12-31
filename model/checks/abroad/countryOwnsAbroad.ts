@@ -9,12 +9,13 @@ export const countryOwnsAbroad: readonly Check[] = [
     '2026-12-30',
     'The kinds add up to the total of the IMF.',
   ).of({
-    'ABW AGO AND ARG ARM ATG AUS AUT BEL BEN BFA BGD BGR BIH BLR BMU BOL BRA BTN BWA CHE CHL CHN CIV CMR COL CPV CRI CYP CZE DEU DMA DNK DOM ECU ESP EST FIN FRA GBR GEO GHA GIN GRC GRD GUY HKG HND HRV HUN IDN IRL ISL ISR ITA JAM JPN KAZ KEN KHM KNA KOR KWT LBR LCA LTU LUX LVA MAR MDA MDG MEX MKD MLT MNE MNG MOZ MUS MYS NAM NER NGA NLD NOR NZL PAK PAN PER PHL POL PRT PRY ROU RUS RWA SGP SLB SLE SLV SMR SRB STP SVK SVN SWE THA TLS TON TTO TUR TUV TZA UGA URY USA UZB VCT WSM ZAF':
+    'ABW AGO AND ARG ARM ATG AUS AUT BEL BEN BFA BGD BGR BIH BLR BMU BOL BRA BTN BWA CHE CHL CHN CIV CMR COL CPV CRI CYP CZE DEU DMA DNK DOM ECU ESP EST FIN FRA GBR GEO GHA GIN GRC GRD GUY HKG HND HRV HUN IDN IRL ISL ISR ITA JAM JPN KAZ KEN KHM KNA KOR LBR LCA LTU LUX LVA MAR MDA MDG MEX MKD MLT MNE MNG MOZ MUS MYS NAM NER NGA NLD NOR NZL PAK PAN PER PHL POL PRT PRY ROU RUS RWA SGP SLB SLE SLV SMR SRB STP SVK SVN SWE THA TLS TON TTO TUR TUV TZA UGA URY USA UZB VCT WSM ZAF':
       every(7),
     'ALB BHR CAN EGY FRO GNB GTM IND JOR KGZ MLI NIC OMN SAU SUR SWZ SYC TJK UKR': every(6),
     'DJI DZA MHL NPL': every(4),
     'FJI GMB KIR LKA LSO MWI NRU TUN VUT ZMB': every(5),
     'HTI PLW': every(3),
+    KWT: 'derivatives direct loans reserves',
   }),
   check(
     'range',
@@ -37,6 +38,13 @@ export const countryOwnsAbroad: readonly Check[] = [
   )
     .own()
     .of({ BMU: 'direct' }),
+  check(
+    'total',
+    'agrees',
+    'researcher-3',
+    '2026-12-30',
+    'The kinds add up to the total of the IMF.',
+  ).with(['saw'], { KWT: { all: [1.577], bonds: [0.1394], shares: [0.07073] } }),
   check(
     'second_source',
     'differs_explained',

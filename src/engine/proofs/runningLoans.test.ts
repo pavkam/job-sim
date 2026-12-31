@@ -21,10 +21,12 @@ const CASES = Array.from({ length: 200 }, (_, n) => {
   const between = (low: number, high: number): number => low + (high - low) * next();
   const kinds = Array.from({ length: 4 }, (_unused, k): LoanKind => {
     const byFunds = between(0, 0.5);
+    const follows = next();
     return {
       owedBy: k < 2 ? 'households' : 'companies',
       owed0: between(0, 1000),
-      follows: next(),
+      follows,
+      byLaw: between(0, 1 - follows),
       setAnew: between(0, 0.2),
       years: between(1, 30),
       failing: between(0, 0.1),
@@ -114,7 +116,7 @@ describe('loans that are running', () => {
 
   it('RL3 where all loans follow the bank, a cut reaches all of them in the same month', () => {
     for (const { name, kinds, savings } of CASES) {
-      const following = kinds.map(kind => ({ ...kind, follows: 1 }));
+      const following = kinds.map(kind => ({ ...kind, follows: 1, byLaw: 0 }));
       const { paid } = beginRunningLoans(following, savings).step(cutFor(following, savings));
       const owed = (by: LoanKind['owedBy']): number =>
         kinds.reduce((sum, kind) => sum + (kind.owedBy === by ? kind.owed0 : 0), 0);
@@ -123,16 +125,44 @@ describe('loans that are running', () => {
     }
   });
 
+  // Law: such a rate is set by a rule or a program, and no bank can move it, also not where the loan is made anew.
+  it('RL14 a loan whose rate the law sets costs the same whatever the bank does, and the others cost what they would without it', () => {
+    for (const { name, kinds, story } of CASES) {
+      const byLaw = beginRunningLoans(
+        kinds.map(kind => ({ ...kind, follows: 0, byLaw: 1 })),
+        [],
+      );
+      const all = beginRunningLoans(kinds, []);
+      const others = beginRunningLoans(
+        kinds.map(kind => {
+          const rest = 1 - kind.byLaw;
+          return { ...kind, owed0: kind.owed0 * rest, follows: kind.follows / rest, byLaw: 0 };
+        }),
+        [],
+      );
+      for (const month of story) {
+        expect(Math.abs(allPaid(byLaw.step(month))), name).toBe(0);
+        const owed = kinds.map((kind, k) => month.owed[k]! * (1 - kind.byLaw));
+        expect(allPaid(all.step(month)), name).toBeCloseTo(
+          allPaid(others.step({ ...month, owed })),
+          8,
+        );
+      }
+    }
+  });
+
   // Counted the long way: every loan by the month in which its rate was set, each with the rate of that month.
   it('RL4 borrowers pay what their loans say, counted one month of signing after another', () => {
     for (const { name, kinds, story } of CASES) {
       const loans = beginRunningLoans(kinds, []);
-      const signed = kinds.map(kind => [{ owed: kind.owed0 * (1 - kind.follows), moved: 0 }]);
+      const signed = kinds.map(kind => [
+        { owed: kind.owed0 * (1 - kind.follows - kind.byLaw), moved: 0 },
+      ]);
       for (const month of story) {
         let sum = 0;
         kinds.forEach((kind, k) => {
           const owed = month.owed[k]!;
-          const isSet = owed * (1 - kind.follows);
+          const isSet = owed * (1 - kind.follows - kind.byLaw);
           const kept = signed[k]!.map(one => ({
             ...one,
             owed: one.owed * month.weighsMore * (1 - kind.setAnew),

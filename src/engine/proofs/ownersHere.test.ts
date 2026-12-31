@@ -4,6 +4,7 @@ import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { emptyScenario, factOf, type Country, type IndicatorId, type Run } from '../../contract';
 import { ownersOf } from '../model/ownersHere';
+import { beginOwnersSpend } from '../model/ownersSpend';
 import type { NewRules } from '../model/simulation';
 import { aiStory, openProofs } from './cases';
 
@@ -23,6 +24,19 @@ const without = (country: Country, missing: IndicatorId): Country => ({
   facts: Object.fromEntries(
     Object.entries(country.facts).filter(([key]) => key.split(':')[0] !== missing),
   ),
+});
+/** The same country with other values. */
+const withValues = (country: Country, values: Readonly<Record<string, number>>): Country => ({
+  ...country,
+  facts: {
+    ...country.facts,
+    ...Object.fromEntries(
+      Object.entries(values).map(([key, value]) => [
+        key,
+        { ...country.facts.household_wealth!, value },
+      ]),
+    ),
+  },
 });
 /** Every country with all the facts. */
 const known = async (): Promise<Country[]> => {
@@ -124,9 +138,9 @@ describe('what people spend who own something, in a run', () => {
       const spend = owners.part * factOf(country, 'household_consumption')!.value;
       const paid = owned.reduce((sum, { amount0 }) => sum + amount0, 0) * asked;
       expect(paid, country.iso3).toBeCloseTo(spend, 9);
-      expect(Math.min(...owned.map(({ amount0 }) => amount0)), country.iso3).toBeGreaterThanOrEqual(
-        0,
-      );
+      const stillToCome = owned.at(-1)!;
+      expect(stillToCome.years, country.iso3).toBe(Infinity);
+      expect(stillToCome.amount0, country.iso3).toBeGreaterThanOrEqual(0);
     }
     const country = await library.country('USA');
     const wealth = factOf(country, 'household_wealth')!;
@@ -135,5 +149,49 @@ describe('what people spend who own something, in a run', () => {
       facts: { ...country.facts, household_wealth: { ...wealth, value: 3 * wealth.value } },
     };
     expect(() => ownersOf(richer, MOVES, 'bonds run for years')).toThrow('USA');
+  });
+
+  // Accounting: whoever owes a loan at the rate of the day and has as much more in the bank pays and gets the same interest.
+  it('OW20 a loan at the rate of the day and as much more in the bank change nothing that they spend, however the rate moves', async () => {
+    const paths = [-0.03, -0.01, 0.02].flatMap(moved =>
+      [2, 10, Infinity].map(years => ({
+        rateMoved: (ahead: number): number => (ahead <= years ? moved : (moved * years) / ahead),
+        inflationMoved: () => 0,
+      })),
+    );
+    for (const known0 of await known()) {
+      const country = withValues(without(known0, 'loans_in_foreign_currency_by_borrower'), {
+        mortgage_debt: 0,
+        consumer_debt: 0,
+      });
+      const of = (id: IndicatorId): number => factOf(country, id)!.value;
+      const owed = 0.4;
+      const wealth = of('household_wealth');
+      const more = owed / (1 - of('short_of_money_part_of_wealth'));
+      const kinds = Object.keys(country.facts).filter(key => key.startsWith('wealth_by_asset:'));
+      const both = withValues(country, {
+        mortgage_debt: owed,
+        home_loans_owed_moving_rate: 1,
+        short_of_money_owe_home_loans: 0,
+        household_wealth: wealth + more,
+        ...Object.fromEntries(
+          kinds.map(key => [
+            key,
+            (country.facts[key]!.value * wealth + (key.endsWith(':deposits') ? more : 0)) /
+              (wealth + more),
+          ]),
+        ),
+      });
+      const [neither, withBoth] = [country, both].map(one => {
+        const owners = ownersOf(one, MOVES, 'bonds run for years');
+        if (!('setup' in owners)) {
+          throw new Error(`${country.iso3} lacks a fact`);
+        }
+        return beginOwnersSpend(owners.setup);
+      });
+      for (const path of paths) {
+        expect(withBoth!(path).spending, country.iso3).toBeCloseTo(neither!(path).spending, 12);
+      }
+    }
   });
 });

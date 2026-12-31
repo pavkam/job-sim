@@ -5,6 +5,7 @@ const NUMBERS = {
   off: 'difference_pct',
   year: 'second_year',
   compared: 'compared_value',
+  saw: 'seen_value',
 };
 const LETTERS = 'abcdefghijklmnopqrstuvwxyz';
 /** A number inside words. The point or comma at the end of a sentence isn't part of it. */
@@ -36,6 +37,8 @@ export function checkWriter({ sourceName, q, key }) {
         one.checked_by,
         one.checked_on,
         one.own,
+        // Those of numbers that have changed since stand apart, or one of them would unfold the short list of all.
+        (one.seen_value ?? '') !== '',
         words,
       ].join('~');
       if (!groups.has(head)) {

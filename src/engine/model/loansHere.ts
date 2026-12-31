@@ -19,14 +19,16 @@ export interface LoansOf {
 
 /**
  * Where nobody knows how fast the other loans get a new rate, only those that follow the bank are counted: then this is the least that
- * moves. Loans in foreign money are left out: the bank here doesn't set their rate, now or when they are renewed. `follows` and `aYear` are
- * parts of what is owed in home money. Who lent it, banks here, funds or somebody abroad, isn't known by country.
+ * moves. Loans in foreign money are left out: the bank here doesn't set their rate, now or when they are renewed. `follows` and `byLaw`
+ * are parts of what is owed in home money, and `aYear` of the rest of it. Who lent it, banks here, funds or somebody abroad, isn't known by
+ * country.
  */
 function kindOf(
   owedBy: Borrower,
   owed0: number,
   inForeignMoney: number,
   follows: number,
+  byLaw: number,
   aYear: number | undefined,
 ): LoanKind {
   const known = aYear !== undefined && aYear > 0;
@@ -35,6 +37,7 @@ function kindOf(
     owedBy,
     owed0: known ? atHome : atHome * follows,
     follows: known ? follows : 1,
+    byLaw: known ? byLaw : 0,
     setAnew: known ? Math.min(1, aYear / 12) : 0,
     // A part 1/n of loans whose rate is set for n years comes due in a year.
     years: known ? 1 / aYear : 0,
@@ -58,9 +61,18 @@ export function loansOf(country: Country, gdp0: number): LoansOf[] {
     owed('consumer_debt'),
     owed('bank_loans_companies'),
   ];
+  // Nobody looked for such loans in most countries, so none are taken out there.
+  const byLaw = {
+    homes: clamp(known('home_loans_rate_by_law') ?? 0, 0, 1),
+    other: clamp(known('other_household_loans_rate_by_law') ?? 0, 0, 1),
+    companies: clamp(known('company_loans_rate_by_law') ?? 0, 0, 1),
+  };
   const ofPeople = known('household_loans_moving_rate');
-  const ofHomes = known('home_loans_owed_moving_rate');
   const anew = known('household_loans_set_anew');
+  // A home loan whose rate the law sets doesn't follow the bank, so where nearly all are such, few are left that can.
+  const ofHomes =
+    known('home_loans_owed_moving_rate') ??
+    (ofPeople !== undefined && byLaw.homes > 0 ? Math.min(ofPeople, 1 - byLaw.homes) : undefined);
   // Where home loans have a part of their own, the other loans have the rest of what follows.
   const ofOther =
     ofPeople === undefined || ofHomes === undefined || other === 0
@@ -74,12 +86,20 @@ export function loansOf(country: Country, gdp0: number): LoansOf[] {
     owedBy: Borrower,
     owed0: number,
     follows: number | undefined,
+    setByLaw: number,
     aYear: number | undefined,
     byShort: number | undefined,
   ): void => {
     if (follows !== undefined && byShort !== undefined) {
       loans.push({
-        kind: kindOf(owedBy, owed0, inForeignMoney(owedBy), follows, aYear),
+        kind: kindOf(
+          owedBy,
+          owed0,
+          inForeignMoney(owedBy),
+          follows,
+          Math.min(setByLaw, 1 - follows),
+          aYear,
+        ),
         byShort,
       });
     }
@@ -88,11 +108,12 @@ export function loansOf(country: Country, gdp0: number): LoansOf[] {
     'households',
     homes,
     ofHomes ?? ofPeople,
+    byLaw.homes,
     known('home_loans_set_anew') ?? anew,
     known('short_of_money_owe_home_loans'),
   );
-  add('households', other, ofOther, anew, known('short_of_money_owe_other_loans'));
-  add('companies', companies, ofCompanies, known('company_loans_set_anew'), 0);
+  add('households', other, ofOther, byLaw.other, anew, known('short_of_money_owe_other_loans'));
+  add('companies', companies, ofCompanies, byLaw.companies, known('company_loans_set_anew'), 0);
   return loans;
 }
 

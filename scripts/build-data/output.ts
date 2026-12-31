@@ -25,7 +25,7 @@ import { WORLD } from '../../src/contract/ids.ts';
 import { ALL_COUNTRIES, listOf, toEffect } from '../../src/engine/files.ts';
 import { chooseDifferences } from '../../src/different/choose.ts';
 import type { PackedTie } from '../../src/engine/ties.ts';
-import { checkIds, episodeId, factId, placeOf, rowsBy, wholeId } from './check.ts';
+import { checkIds, episodeId, factId, outlivedAt, placeOf, rowsBy, wholeId } from './check.ts';
 import type { Coverage } from './coverage.ts';
 import { isOwnCheck } from './entered.ts';
 import { noticesOf, sourcesOf } from './sources.ts';
@@ -83,6 +83,7 @@ function packCheck(check: Row, record: Row): PackedCheck {
   const difference = text(cells, 'difference_pct');
   const year = text(cells, 'second_year');
   const compared = text(cells, 'compared_value');
+  const seen = outlivedAt(check, Number(text(record.cells, 'value')));
   return {
     check: text(cells, 'check') as PackedCheck['check'],
     result: text(cells, 'result') as PackedCheck['result'],
@@ -91,6 +92,7 @@ function packCheck(check: Row, record: Row): PackedCheck {
     ...(year === '' ? {} : { secondYear: Number(year) }),
     ...(compared === '' ? {} : { comparedValue: Number(compared) }),
     ...(difference === '' ? {} : { differencePct: Number(difference) }),
+    ...(seen !== undefined && { seenValue: seen }),
     ...(isOwnCheck(record, check) && { own: true }),
     by: text(cells, 'checked_by'),
     on: text(cells, 'checked_on'),
@@ -340,6 +342,7 @@ const NUMBERS = [
   'difference_pct',
   'second_year',
   'compared_value',
+  'seen_value',
   'default',
   'low',
   'high',

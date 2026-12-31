@@ -505,7 +505,7 @@ export const investment: readonly Check[] = [
     '2026-12-29',
     'BEA 24-15, Table 1.1, 2022, read again in the PDF: 2,013 over 6,910 million dollars',
     from.beaGuamGdp,
-  ).with(['value', 'off'], { GUM: [0.291317, 0] }),
+  ).with(['value', 'off', 'saw'], { GUM: [0.291317, 0, 0.516346] }),
   check(
     'total',
     'agrees',
@@ -513,7 +513,7 @@ export const investment: readonly Check[] = [
     '2026-12-29',
     'Table 1.1, 2022: consumption 4,140 + investment 2,013 + state 4,633 + exports 545 - imports 4,421 = 6,910 GDP; exports and imports agree with the World Bank shares we have (7.9% and 64.0%)',
     from.beaGuamGdp,
-  ).with(['value', 'off'], { GUM: [0.999, -0.1] }),
+  ).with(['value', 'off', 'saw'], { GUM: [0.999, -0.1, 0.516346] }),
   check(
     'second_source',
     'no_second_source',

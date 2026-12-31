@@ -10,6 +10,7 @@ import type { Calming } from './calming';
 import { CLOSE_WITHIN, FELT_WITHIN, type BankRule } from './centralBank';
 import type { Currency } from './currency';
 import type { Effects } from './effects';
+import { gapSeen } from './gapSeen';
 import type { MoneyNow, Work } from './month';
 import { inWhatItBuys, type ExpectPrices } from './pricePath';
 import type { ExpectRate, RatePath } from './ratePath';
@@ -116,9 +117,9 @@ export interface MoneySetup {
   /** What companies made last month against what they could make in normal times, a share of GDP at the start (output.ts). */
   readonly gap?: () => number;
   /**
-   * The same against all that its people could make, whether machines stand ready for them or not (output.ts). Where it is given, the
-   * bank goes by it: machines can be bought, and a low rate is what gets them bought. Without it the bank goes by `gap`, and forgets
-   * who is idle once machines have worn out.
+   * What was asked for last month against all that its people could make, whether machines stand ready for them or not (output.ts). Where
+   * it is given, the bank goes by it: machines can be bought, and a low rate is what gets them bought. Without it the bank goes by
+   * `gap`, forgets who is idle once machines have worn out, and never sees a shortage that its own low rate brings.
    */
   readonly unmade?: () => number;
   /**
@@ -374,20 +375,15 @@ function moving(
 
   function step(month: number, { paySaved }: Work, book: Book): MoneyNow {
     const gap = book.change('unemploymentRate', month);
-    // Two gaps. A company asks less for goods that it could really make and can't sell. A bank looks at what the country could make with
-    // its people at work: who is out of work beyond the usual is idle however few machines are left, since machines can be bought and
-    // a low rate is what gets them bought. Where more is asked for than can be made, cheaper money brings nobody work, only dearer
-    // goods, so then it raises. A bank knows only roughly how near to sold out companies are. Within what it can't tell, the nearer
-    // they are, the less it cuts for people, so it goes over from the one to the other and never jumps. Fewer people out of work than
-    // usual let it take back its help, and no more than that: machines may make all that is asked for.
+    // Two gaps. A company asks less for goods that it could really make and can't sell. A bank looks at people (gapSeen.ts).
     const outputGap = month > 1 ? (setup.gap?.() ?? 0) : 0;
-    const bankSees = month > 1 ? (setup.unmade?.() ?? outputGap) : 0;
-    const short = Math.max(0, bankSees);
     const people = -gap / (1 - (setup.unemployment0 ?? 0));
-    // Never less than the unsold goods that it sees call for by themselves: a small slump is closed like a large one.
-    const notSold = Math.max(0, -bankSees);
-    const surelyUnsold = Math.min(1, notSold / Math.min(e.gapUnsure, Math.max(1e-9, -people)));
-    const forBank = short > 0 ? short : people * (people < 0 ? surelyUnsold : 1);
+    const { gap: forBank, short } = gapSeen({
+      goods: month > 1 ? (setup.unmade?.() ?? outputGap) : 0,
+      people,
+      unsure: e.gapUnsure,
+      idleCanMakeIt: setup.unmade !== undefined,
+    });
     // Expectations hold most of a change in inflation at the target, and follow the rest within about a year.
     at.expected += ((1 - e.anchoring) * at.inflation - at.expected) / 12;
     // Companies that make the same with fewer people pass a part of the pay they save on to their buyers, over some years. Where more

@@ -1,4 +1,4 @@
-import { check, type Check } from '../../kit/check';
+import { check, every, type Check } from '../../kit/check';
 
 export const spending: readonly Check[] = [
   check(
@@ -20395,4 +20395,41 @@ export const spending: readonly Check[] = [
         'd10.eat_out': [1.002],
       },
     }),
+  check(
+    'recalculated',
+    'agrees',
+    'researcher-2',
+    '2026-12-31',
+    'Worked out again as the middle of the measured countries, with a script of its own',
+  ).of({
+    'AFG AGO ALB ARE ARG ARM AUS AZE BDI BEN BFA BGD BHR BHS BIH BLR BLZ BOL BRB BRN BTN BWA CAN CHE CHL CHN CIV CMR COD COG COL COM CPV CRI CUB DJI DOM DZA ECU EGY ETH FJI GAB GEO GHA GIN GMB GNB GTM GUM GUY HKG HND HTI IDN IND IRN IRQ ISL ISR ITA JAM JOR KAZ KEN KGZ KHM KOR KWT LAO LBN LBR LBY LCA LKA LSO MAC MAR MDA MDG MDV MEX MLI MMR MNG MOZ MRT MUS MWI MYS NAM NCL NER NGA NIC NPL NZL OMN PAK PAN PER PHL PNG PRI PRY PSE PYF QAT RUS RWA SAU SDN SEN SGP SLB SLE SLV SOM STP SUR SWZ TCD TGO THA TJK TKM TLS TON TTO TUN TWN TZA UGA UKR URY UZB VCT VEN VNM VUT WLD WSM YEM ZAF ZMB ZWE':
+      every(110),
+  }),
+  check(
+    'recalculated',
+    'agrees',
+    'researcher-2',
+    '2026-12-31',
+    'Worked out again from a fresh download of the survey, with a script of its own',
+  ).of({
+    'AUT BEL BGR CYP CZE DEU DNK ESP EST FIN FRA GBR GRC HRV HUN IRL LTU LUX LVA MKD MLT MNE NLD NOR POL PRT ROU SRB SVK SVN SWE TUR XKX':
+      every(110),
+  }),
+  check(
+    'range',
+    'differs_open',
+    'researcher-2',
+    '2026-12-31',
+    'Read rightly, but the survey of this country has no rent that owners save, and most others have. So housing is too small here, most of all for the rich, who own',
+  ).of({
+    'CZE GBR MKD MLT':
+      'd1.rent d2.rent d3.rent d4.rent d5.rent d6.rent d7.rent d8.rent d9.rent d10.rent',
+  }),
+  check(
+    'range',
+    'differs_open',
+    'researcher-2',
+    '2026-12-31',
+    'Read rightly, but the parts of housing in the survey add up to much less than its total (all households: 86 of 296 per mille), so rent is too small here',
+  ).of({ XKX: 'd1.rent d2.rent d3.rent d4.rent d5.rent d6.rent d7.rent d8.rent d9.rent d10.rent' }),
 ];

@@ -44,6 +44,7 @@ export function finishRun(
     total,
     jobs0,
     sectors,
+    employed,
     book,
     groupPay,
     groupMarketPay,
@@ -77,10 +78,17 @@ export function finishRun(
       let there = 0;
       for (let g = 0; g < GROUPS; g++) {
         if (jobs0[g]! > 0) {
-          there += (sectors.jobs[s * GROUPS + g]! * people[g]![m]!) / jobs0[g]!;
+          const here = sectors.jobs[s * GROUPS + g]!;
+          there += (here * people[g]![m]!) / jobs0[g]!;
+          if (employed) {
+            // Who has an employer goes first, so a kind where few have one keeps more of its people.
+            there += here * (1 - employed.losesMore(s, g)) * (1 - people[g]![m]! / jobs0[g]!);
+          }
         }
       }
-      return there * Math.max(0, 1 + jobsPerSales(s, monthsDown[s]) * (values[m]! - 1));
+      return (
+        Math.max(0, there) * Math.max(0, 1 + jobsPerSales(s, monthsDown[s]) * (values[m]! - 1))
+      );
     });
     shareOut(weights, metrics.employed.values[m]!).forEach(
       (count, s) => (inSectors[s]![m] = count),
@@ -153,7 +161,7 @@ export function finishRun(
     longOut: cut(longOut),
     informal,
     informalPay: cut(informalPay),
-    occupations: splitOccupations(country, taxonomy, people, scenario),
+    occupations: splitOccupations(country, taxonomy, people, scenario, employed?.ofGroup),
     sectors: taxonomy.sectors.map(({ id }, s) => {
       const t = tiers.findIndex(({ sector }) => sector === s);
       const [tier, its] = [tiers[t], tierSales[t]];

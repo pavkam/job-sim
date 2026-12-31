@@ -7,7 +7,8 @@ import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { emptyScenario, yearCount, type Run } from '../../contract';
 import type { NewRules } from '../model/simulation';
-import { simulate } from '../model/run';
+import { gapSeen } from '../model/gapSeen';
+import { beginRun, simulate } from '../model/run';
 import { TAXONOMY } from '../taxonomy';
 import { byGroup, NEW_RULES, openProofs, told } from './cases';
 
@@ -103,6 +104,71 @@ describe('the central bank', () => {
   );
   it.each(NEW_RULES)('R5 holds under the new rules, the rate $rate', newRules =>
     takesNoneBack(newRules),
+  );
+
+  // Theory: what is asked for is short only as far as nobody who is idle could make it (R6). And a bank that knows only roughly how near
+  // to sold out companies are can't change its mind within a month (R7).
+  it('R6 and R7 the bank sees a shortage only beyond what idle people could make, and what it sees never jumps', () => {
+    const unsure = 0.01;
+    const step = 1e-4;
+    const grid = (from: number, to: number): number[] =>
+      Array.from({ length: Math.round((to - from) / step) + 1 }, (_, k) => from + k * step);
+    for (const people of grid(-0.05, 0).filter((_, k) => k % 10 === 0)) {
+      const sees = (goods: number, out = people) =>
+        gapSeen({ goods, people: out, unsure, idleCanMakeIt: true });
+      for (const goods of grid(-0.06, 0.06)) {
+        const now = sees(goods);
+        const where = `${goods} of goods, ${people} of people`;
+        expect(now.short, where).toBe(Math.max(0, goods + people));
+        if (goods <= -people) {
+          expect(now.gap, where).toBeLessThanOrEqual(0);
+        }
+        // Within what it can't tell it goes from all idle people to none, so by at most this much for each step.
+        const most = step * (1 + Math.max(1, -people / unsure)) + 1e-12;
+        expect(Math.abs(sees(goods + step).gap - now.gap), where).toBeLessThanOrEqual(most);
+        expect(Math.abs(sees(goods, people - step).gap - now.gap), where).toBeLessThanOrEqual(most);
+      }
+    }
+  });
+
+  // Theory: a slump that is over leaves the bank nothing to do (R8). It holds back what its own low rate asks for too much, so the help
+  // goes. A bank that sees only what is made finds a place to rest at any rate (F31).
+  it.each(NEW_RULES)(
+    'R8 a slump that is over leaves no lower rate, the rate $rate',
+    async newRules => {
+      const effects = await library.effects();
+      for (const where of ['USA', 'BRA'] as const) {
+        const country = await library.country(where);
+        const rateOf = (cut: number): Float64Array => {
+          let month = 0;
+          const run = beginRun(
+            country,
+            emptyScenario(where, 2027, 2037),
+            effects,
+            TAXONOMY,
+            undefined,
+            {
+              alone: true,
+              newRules,
+              get stateCut() {
+                return month <= 12 ? cut : 0;
+              },
+            },
+          );
+          for (month = 1; month <= 132; month++) {
+            run.step(month);
+          }
+          return run.finish().money!.policyRate!.values;
+        };
+        const [cut, usual] = [rateOf(0.01), rateOf(0)];
+        const away = Array.from(cut, (value, m) => value - usual[m]!);
+        const most = Math.max(...away.map(Math.abs));
+        expect(most, `${where}: the bank answers`).toBeGreaterThan(0.001);
+        expect(Math.abs(away[120]!), `${where}: ${away[120]} left of ${most}`).toBeLessThan(
+          most / 5,
+        );
+      }
+    },
   );
 });
 

@@ -12,12 +12,17 @@ import {
 
 const sumOf = (values: readonly number[]): number => values.reduce((all, value) => all + value, 0);
 
-/** Part of the group's starting jobs that the drawn losses have left, by month. */
-function leftByDrawing(scenario: Scenario, group: GroupId, entries: number): Float64Array {
+/** Part of the group's starting jobs that the drawn losses have left, by month. `employed` is the part of it that can be laid off. */
+function leftByDrawing(
+  scenario: Scenario,
+  group: GroupId,
+  entries: number,
+  employed: number,
+): Float64Array {
   const lost = effectiveShares(scenario, group, 'lost');
   const left = new Float64Array(entries).fill(1);
   for (let m = 1; m < entries; m++) {
-    left[m] = Math.max(0, left[m - 1]! - lost[Math.floor((m - 1) / 12)]! / 12);
+    left[m] = Math.max(0, left[m - 1]! - (employed * lost[Math.floor((m - 1) / 12)]!) / 12);
   }
   return left;
 }
@@ -35,6 +40,8 @@ export function splitOccupations(
   { occupations }: Taxonomy,
   people: readonly Float64Array[],
   scenario: Scenario,
+  /** By group, the part that has an employer. Without it everybody can be laid off. */
+  employed?: ArrayLike<number>,
 ): OccupationSeries[] {
   const entries = people[0]!.length;
   const series = occupations.map(({ id }) => ({ id, people: new Float64Array(entries) }));
@@ -48,7 +55,7 @@ export function splitOccupations(
     const list = occupations.flatMap((one, k) =>
       one.group === group && one.parent === undefined ? [k] : [],
     );
-    const left = leftByDrawing(scenario, group, entries);
+    const left = leftByDrawing(scenario, group, entries, employed?.[g] ?? 1);
     const powers = powersOf(country, occupations, weights, list);
     const given = givenWeights(scenario, occupations, weights, list);
     const byExposure = given === undefined && scenario.lossesWithin === 'exposure';

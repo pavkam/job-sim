@@ -281,3 +281,20 @@ test('two shares are compared in percentage points, also where ours is nothing',
   );
   expect(share(0, 0.065, -100).text).not.toContain('∞');
 });
+
+test('a check of a number that was changed since says so and hides behind nothing', () => {
+  const none = check({ result: 'no_second_source' });
+  const old = check({ check: 'recalculated', secondValue: 9, seenValue: 9 });
+  const range = check({ check: 'range', seenValue: 9, note: 'Between 0 and 60' });
+  const months = { key: 'benefit_months', unit: 'months', value: 6 } as const;
+  const lines = checkLines(record([none, old, range], months));
+  expect(lines.filter(({ outlived }) => outlived)).toHaveLength(1);
+  expect(mainCheck(lines)).toMatchObject({
+    sign: 'none',
+    brief: 'Not checked again since it was changed',
+  });
+  expect(lines.find(({ outlived }) => outlived)!.text).toContain('9 months');
+  // Somebody else has looked at the number that stands here now.
+  const now = check({ check: 'source_reread' });
+  expect(mainCheck(checkLines(record([none, old, now], months))).sign).toBe('agrees');
+});

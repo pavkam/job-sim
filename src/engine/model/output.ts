@@ -3,6 +3,7 @@ import type { Book } from './book';
 import type { Industry, Made, SectorWork } from './industries';
 import { BUYERS, EVERYONE, type PeopleNow, type Wanted } from './month';
 import { sumOf } from './numbers';
+import type { Employed } from './ownWork';
 import type { Start } from './start';
 import { basicPartOf, splitTiers, type Tier, type TierSales } from './tiers';
 
@@ -37,6 +38,8 @@ export interface OutputSetup {
   readonly outputKept: number;
   /** By kind of business and month: the share of its jobs at the start that went, where a real crisis tells it (Probe.lostFrom). */
   readonly lostFrom?: readonly ArrayLike<number>[] | undefined;
+  /** Who has an employer: jobs go where people do. Without it each kind loses the same share of a group. */
+  readonly employed?: Employed | undefined;
   /** By group and year: of the pay of the work machines took over, what the machines cost a year, AI and robots. */
   readonly machineCost: readonly Float64Array[];
   /** Of what companies pay for the machines, the part bought abroad. */
@@ -59,8 +62,9 @@ export interface Output {
   /** What companies made last month against what they could make in normal times, a share of GDP at the start (gapOf). */
   gap(): number;
   /**
-   * What was made last month against what the country's people make in normal times, a share of GDP at the start: below 0 people are
-   * idle, whether machines stand ready for them or not. For the central bank under the new rules.
+   * What was asked for last month against what the country's people make in normal times, a share of GDP at the start: below 0 people
+   * are idle, whether machines stand ready for them or not, and above 0 more is asked for than they make. Whom the shock put out of work
+   * isn't among them. For the central bank under the new rules.
    */
   unmade(): number;
 }
@@ -111,12 +115,14 @@ export function beginOutput(setup: OutputSetup): Output {
     Array.from(setup.start.byBuyer[EVERYONE]!, (part, s) => part * setup.sectors.valueAdded[s]!),
   );
 
-  const { lostFrom, sectors } = setup;
+  const { lostFrom, sectors, employed } = setup;
   /** Share of each group's jobs at the start that went, by what its kinds of business lost. */
   const wentFrom = new Float64Array(GROUPS);
   /** How much more of a group's lost jobs this kind of business lost than its share of them. 1 where nobody says where they went. */
   const fromHere = (s: number, g: number, month: number): number =>
-    lostFrom && wentFrom[g]! > 0 ? lostFrom[s]![month]! / wentFrom[g]! : 1;
+    lostFrom && wentFrom[g]! > 0
+      ? lostFrom[s]![month]! / wentFrom[g]!
+      : (employed?.losesMore(s, g) ?? 1);
 
   function step(month: number, wanted: Wanted, now: PeopleNow, book: Book, byMoney = 0): void {
     lostFrom?.forEach((gone, s) => {
@@ -239,8 +245,12 @@ export function beginOutput(setup: OutputSetup): Output {
           extra += (value * setup.filledPay[g]!) / setup.jobs0[g]!;
           // Below zero, more people came back than had left: companies grow because they sell more. Hiring because pay fell
           // adds nothing, those people stand in for machines.
-          grown += (value * Math.max(0, -setup.lostToSales[g]!)) / setup.jobs0[g]!;
-          empty += (value * Math.max(0, setup.lostToSales[g]!)) / setup.jobs0[g]!;
+          grown +=
+            (value * Math.max(0, -setup.lostToSales[g]!) * (employed?.losesMore(s, g) ?? 1)) /
+            setup.jobs0[g]!;
+          empty +=
+            (value * Math.max(0, setup.lostToSales[g]!) * (employed?.losesMore(s, g) ?? 1)) /
+            setup.jobs0[g]!;
         }
       }
       at.work = work;
@@ -263,7 +273,7 @@ export function beginOutput(setup: OutputSetup): Output {
       // make in normal times. Were they counted, nothing could stand above it, and the bank would only ever cut.
       const people = 1 - less + more - undone;
       gap += setup.sectors.valueAdded[s]! * gapOf(people, wanted.capital[s]!, output[s]!);
-      unmade += setup.sectors.valueAdded[s]! * (output[s]! - people);
+      unmade += setup.sectors.valueAdded[s]! * (setup.sales[s]! - people);
       spare +=
         setup.sectors.valueAdded[s]! * Math.max(0, 1 - less + more + growth - undone - output[s]!);
       inEmptyPlaces += work > 0 ? (setup.sectors.valueAdded[s]! * empty) / work : 0;

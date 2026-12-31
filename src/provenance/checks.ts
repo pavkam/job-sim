@@ -27,6 +27,8 @@ export interface CheckLine {
   readonly days: readonly string[];
   /** Done by the person who entered the number. */
   readonly own: boolean;
+  /** Of a number that has been changed since, so it says nothing about the one that stands here. */
+  readonly outlived?: true;
 }
 
 /** A number of this record, said as the record says its own. */
@@ -254,6 +256,18 @@ function lineOf(record: FactRecord, check: CheckRecord): CheckLine {
   const shown = said.length <= LONG;
   const notes = said === '' ? [] : [said];
   const quiet = { notes: shown ? [] : notes };
+  if (check.seenValue !== undefined) {
+    const title = 'Not checked again since it was changed';
+    return {
+      ...base,
+      sign: 'none',
+      title,
+      text: `When somebody looked, this number was ${sayFact(record, check.seenValue)}.`,
+      brief: title,
+      notes: [],
+      outlived: true,
+    };
+  }
   const known = SIGNS[result];
   const why = known === 'open' ? 'and we don’t know why' : 'for a known reason';
 
@@ -421,7 +435,7 @@ export function checkLines(record: FactRecord): CheckLine[] {
   for (const line of record.checks.map(check => lineOf(record, check))) {
     const { kind, sign, title, value, text } = line;
     const what = value ?? (kind === 'second_source' && sign === 'none' ? '' : text);
-    const key = [kind, sign, title, what].join('|');
+    const key = [line.outlived ? 'outlived' : kind, sign, title, what].join('|');
     const twin = lines.get(key);
     // The one that names the year says more.
     const first =
@@ -489,6 +503,8 @@ export function mainCheck(lines: readonly CheckLine[]): Pick<CheckLine, 'sign' |
     [...second, ...again, ...found].find(isOpen) ??
     second[0] ??
     again.find(({ own }) => !own) ??
+    // Somebody else had looked, but at another number. That says more than that nobody publishes a second one.
+    (found.some(({ own }) => !own) ? undefined : lines.find(({ outlived }) => outlived)) ??
     lines.find(({ kind }) => kind === 'second_source') ??
     again[0] ??
     lines[0] ?? { sign: 'none', brief: 'Not checked a second time yet' }

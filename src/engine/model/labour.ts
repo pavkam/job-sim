@@ -18,6 +18,7 @@ import { informalBooks } from './informal';
 import { Ledger } from './ledger';
 import type { Work } from './month';
 import { clamp, sumOf } from './numbers';
+import type { Employed } from './ownWork';
 import type { Rules } from './rules';
 import { payStep } from './pay';
 import type { Start } from './start';
@@ -64,6 +65,8 @@ export interface LabourInput {
   readonly usualRise: number;
   /** Of a lasting dollar, what people spend. Without it, as much as of one that may pass. */
   readonly ofLasting?: number | undefined;
+  /** Who has an employer. Without it companies can lay off everybody at work. */
+  readonly employed?: Employed | undefined;
 }
 
 export function beginLabour(input: LabourInput) {
@@ -290,8 +293,15 @@ export function beginLabour(input: LabourInput) {
     months,
   );
 
-  const lost = GROUP_IDS.map(id => effectiveShares(scenario, id, 'lost'));
+  const { employed } = input;
+  const lost = GROUP_IDS.map((id, g) => {
+    const drawn = effectiveShares(scenario, id, 'lost');
+    return employed ? drawn.map(share => share * employed.ofGroup[g]!) : drawn;
+  });
   const created = GROUP_IDS.map(id => effectiveShares(scenario, id, 'created'));
+  /** Of so many people of a group at work, those whom a company can let go. */
+  const withEmployer = (g: number, atWork: number): number =>
+    employed ? Math.max(0, atWork - employed.forThemselves[g]!) : atWork;
 
   /** Puts people who lost their job on benefits or on nothing. */
   function putOut(g: number, amount: number): void {
@@ -316,13 +326,17 @@ export function beginLabour(input: LabourInput) {
    * as in normal times, and never more.
    */
   function shrink(g: number, wanted: number): void {
-    const hiredCheaply = Math.min(wanted, jobs[g]!, Math.max(0, gainedByPay[g]!));
+    const hiredCheaply = Math.min(wanted, withEmployer(g, jobs[g]!), Math.max(0, gainedByPay[g]!));
     if (hiredCheaply > 0) {
       takeOffTheBooks(g, hiredCheaply);
       putOut(g, hiredCheaply);
     }
     const room = unemployed0 - allBefore();
-    const notReplaced = clamp(wanted - hiredCheaply, 0, Math.min(jobs[g]!, Math.max(0, room)));
+    const notReplaced = clamp(
+      wanted - hiredCheaply,
+      0,
+      Math.min(withEmployer(g, jobs[g]!), Math.max(0, room)),
+    );
     if (notReplaced > 0) {
       takeOffTheBooks(g, notReplaced);
       moveBefore(g, -notReplaced);
@@ -330,9 +344,9 @@ export function beginLabour(input: LabourInput) {
     gainedByPay[g]! -= hiredCheaply + notReplaced;
   }
 
-  /** Lays people off. Returns how many, at most those that are left. */
+  /** Lays people off. Returns how many, at most those that a company can let go. */
   function endJobs(g: number, wanted: number, month: number): number {
-    const amount = Math.min(wanted, jobs[g]!);
+    const amount = Math.min(wanted, withEmployer(g, jobs[g]!));
     if (amount <= 0) {
       return 0;
     }
@@ -374,7 +388,7 @@ export function beginLabour(input: LabourInput) {
     }
     const spent = sumOf(onHours.map((count, h) => count * savedCost(h)));
     const room = Math.max(0, budget - spent) / savedCost(g);
-    const amount = Math.min(e.hoursSave * Math.min(wanted, jobs[g]!), room);
+    const amount = Math.min(e.hoursSave * Math.min(wanted, withEmployer(g, jobs[g]!)), room);
     if (amount <= 0) {
       return 0;
     }
@@ -539,10 +553,11 @@ export function beginLabour(input: LabourInput) {
         demand += sectors.jobs[s * GROUPS + g]! * followSales[s]! * (jobSales[s]! - 1);
       }
       const remaining = Math.max(0, jobs[g]! + lostToSales[g]! - gainedByPay[g]! - placed[g]!);
-      const perJob = jobs0[g]! > 0 ? remaining / jobs0[g]! : 0;
+      const withEmployer0 = withEmployer(g, jobs0[g]!);
+      const perJob = withEmployer0 > 0 ? withEmployer(g, remaining) / withEmployer0 : 0;
       const part = jobs0[g]! / working0;
       // Jobs that companies drop because the state hires. They let nobody go for it, they don't refill the places of those who leave.
-      const refilledLess = Math.min(jobs[g]!, notRefilled * part);
+      const refilledLess = Math.min(withEmployer(g, jobs[g]!), notRefilled * part);
       if (refilledLess > 0) {
         takeOffTheBooks(g, refilledLess);
         putOut(g, refilledLess);
@@ -553,7 +568,8 @@ export function beginLabour(input: LabourInput) {
       // Where customers return, those on shorter hours work as before, ahead of anyone new.
       const gap = tooMany < 0 ? tooMany + takeBack(g, -tooMany) : tooMany;
       const cheaperGap =
-        (-e.hiring * Math.log(wage[g]!) * remaining - gainedByPay[g]!) / e.payMonths;
+        (-e.hiring * Math.log(wage[g]!) * withEmployer(g, remaining) - gainedByPay[g]!) /
+        e.payMonths;
       vacancies[g] = 0;
       if (gap > 0) {
         const saved = saveJobs('sales', g, gap, month);

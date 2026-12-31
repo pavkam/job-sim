@@ -121,8 +121,8 @@ const EVERY_NEW_RULE: NewRules = {
 };
 /**
  * All new rules together, at both ends of what theory leaves open in them. Where people pile up money the rate has to stay low, so those
- * two ends go together (docs/model/expected-path.md). What owners spend is in the first alone: where a rate stays far below its start for
- * ever, what they own has no worth that anybody could name, and the run stops.
+ * two ends go together (docs/model/expected-path.md). No fact says how many of the bonds that people own pay the rate of the day, so each
+ * end takes one of the two (ownersHere.ts). They differ by little.
  */
 export const NEW_RULES: readonly NewRules[] = [
   {
@@ -131,7 +131,12 @@ export const NEW_RULES: readonly NewRules[] = [
     lasting: 'alike',
     owners: 'bonds run for years',
   },
-  { ...EVERY_NEW_RULE, rate: 'stays', lasting: 'pile up' },
+  {
+    ...EVERY_NEW_RULE,
+    rate: 'stays',
+    lasting: 'pile up',
+    owners: 'bonds pay the rate of the day',
+  },
 ];
 
 /** Of a dollar a year that lasts, what workers and owners here spend, from the books of a run at its start and the facts. */

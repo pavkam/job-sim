@@ -119,8 +119,8 @@ export const TABLES = {
 export type TableId = keyof typeof TABLES;
 /** Columns that a row may leave out. */
 export const OPTIONAL: Readonly<Partial<Record<TableId, readonly string[]>>> = {
-  checks: ['second_year', 'compared_value'],
-  episode_checks: ['second_year', 'compared_value'],
+  checks: ['second_year', 'compared_value', 'seen_value'],
+  episode_checks: ['second_year', 'compared_value', 'seen_value'],
 };
 /** Effects set by the model itself, see docs/MODEL.md. */
 const OWN_RULES = 'effects/model.';

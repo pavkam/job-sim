@@ -7136,7 +7136,6 @@ export const valueAdded: readonly Check[] = [
     TCA: { mining: [0, 2021, 0.0061484] },
     VEN: { mining: [0.1603, 2014, 0.3025] },
     VUT: { mining: [0, 2021, 0.0011819] },
-    WLD: { mining: [0.020815, 2021, 0.02642] },
     XKX: { mining: [0.0057928, 2021, 0.0061484] },
     YEM: { mining: [0.024838, 2018, 0.020075] },
     ZWE: { mining: [0.032602, 2021, 0.16424] },
@@ -8526,6 +8525,16 @@ export const valueAdded: readonly Check[] = [
     .with(['value', 'off', 'year', 'compared'], {
       TWN: { public_admin: [0.0542, 1.2, 2022, 0.054826] },
     }),
+  check(
+    'range',
+    'agrees',
+    'researcher-3',
+    '2026-12-30',
+    'What the ground earns above its cost is a part of what mining adds, so mining can hardly be smaller. Prices moved between the years, so four tenths less still passes.',
+    from.wbWdiRents,
+  ).with(['value', 'year', 'compared', 'saw'], {
+    WLD: { mining: [0.020815, 2021, 0.02642, 0.026146] },
+  }),
   check(
     'total',
     'differs_explained',

@@ -11,6 +11,7 @@ import { spawnSync } from 'node:child_process';
 import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
+import { isAnother } from '../build-data/check.ts';
 import { OPTIONAL, TABLES } from '../build-data/data.ts';
 import { readTable } from '../data/lib/csv.mjs';
 import { filesOf } from './files.mjs';
@@ -55,6 +56,20 @@ function whole(name, cells) {
     );
   }
   return { ...Object.fromEntries(COLUMNS[name].map(cell => [cell, ''])), ...text(cells) };
+}
+
+/**
+ * Where a new one goes in a list that stays as it is: behind the one whose name comes right before its own. Were it always the end, two
+ * people who each add one would change the same line, and the second could never land without a conflict.
+ */
+export function placeOf(id, ids) {
+  let before = -1;
+  ids.forEach((other, k) => {
+    if (other < id && (before < 0 || other > ids[before])) {
+      before = k;
+    }
+  });
+  return before + 1;
 }
 
 /** The rows after a script has put its own in, by table. Stops at what breaks a rule. */
@@ -186,7 +201,7 @@ export function rowsAfter(before, { by, mine, topic, ...own }) {
         { at: ofTopics ? `effects/${topic}` : at, cells: text(cells) },
       ]),
     );
-    // Each stays where it was, and a new one comes last. Of a topic, what you no longer give goes.
+    // Each stays where it was. Of a topic, what you no longer give goes.
     after[name] = before[name].flatMap(row => {
       if (!isYours(row.at)) {
         return [row];
@@ -195,28 +210,70 @@ export function rowsAfter(before, { by, mine, topic, ...own }) {
       rows.delete(idOf(row.cells));
       return own ? [{ at: row.at, cells: own.cells }] : ofTopics ? [] : [row];
     });
-    after[name].push(...rows.values());
+    for (const row of rows.values()) {
+      after[name].splice(
+        ofTopics
+          ? after[name].length
+          : placeOf(
+              idOf(row.cells),
+              after[name].map(({ cells }) => idOf(cells)),
+            ),
+        0,
+        row,
+      );
+    }
   }
-  return after;
+  return withOldNumbers(before, after);
 }
 
-/** Checks that still stand on a number that has changed since, so that somebody looks again. */
-export function outdated(before, after) {
-  return Object.entries(CHECKS).flatMap(([name, table]) => {
+/** The numbers of a table that are another one now, each with what it was. */
+function changedNumbers(before, after, name) {
+  const table = CHECKS[name];
+  const ofPast = name === 'episode_checks';
+  const now = new Map(after[table].map(({ cells }) => [numberOf(cells, ofPast), cells.value]));
+  return new Map(
+    before[table].flatMap(({ cells }) => {
+      const id = numberOf(cells, ofPast);
+      return now.has(id) && isAnother(Number(cells.value), Number(now.get(id)))
+        ? [[id, cells.value]]
+        : [];
+    }),
+  );
+}
+
+/**
+ * A check holds only for the value it was made with. Those that still stand on a number that is another one now keep the old one, so
+ * that the build no longer counts them and the app says so. That nobody publishes a second number stays true whatever ours is.
+ */
+function withOldNumbers(before, after) {
+  const marked = {};
+  for (const [name, table] of Object.entries(CHECKS)) {
     if (after[table] === before[table]) {
+      continue;
+    }
+    const was = changedNumbers(before, after, name);
+    const stood = new Set(before[name]);
+    marked[name] = after[name].map(row => {
+      const old = was.get(numberOf(row.cells, name === 'episode_checks'));
+      const isOld = old !== undefined && stood.has(row) && row.cells.result !== 'no_second_source';
+      return isOld
+        ? { at: row.at, cells: { ...row.cells, seen_value: row.cells.seen_value || old } }
+        : row;
+    });
+  }
+  return { ...after, ...marked };
+}
+
+/** Checks of numbers that a script has just changed, so that somebody looks again. */
+export function outdated(before, after) {
+  return Object.keys(CHECKS).flatMap(name => {
+    if (after[CHECKS[name]] === before[CHECKS[name]]) {
       return [];
     }
     const ofPast = name === 'episode_checks';
-    const old = new Map(before[table].map(({ cells }) => [numberOf(cells, ofPast), cells.value]));
-    const changed = new Set(
-      after[table]
-        .map(({ cells }) => [numberOf(cells, ofPast), cells.value])
-        .filter(([id, value]) => old.has(id) && Number(old.get(id)) !== Number(value))
-        .map(([id]) => id),
-    );
-    const stood = new Set(before[name]);
+    const was = changedNumbers(before, after, name);
     return after[name]
-      .filter(row => stood.has(row) && changed.has(numberOf(row.cells, ofPast)))
+      .filter(({ cells }) => (cells.seen_value ?? '') !== '' && was.has(numberOf(cells, ofPast)))
       .map(
         ({ cells }) => `${numberOf(cells, ofPast)}: ${cells.checked_by} looked at the old number`,
       );
@@ -464,7 +521,9 @@ export async function putRows(rows, after) {
   loaded = undefined;
   console.log(`${changes.size} files of model/ changed`);
   if (again.length > 0) {
-    console.log(`${again.length} checks are of numbers that changed. Look again:`);
+    console.log(
+      `${again.length} checks are of numbers that changed and no longer count. Look again:`,
+    );
     again.slice(0, 20).forEach(one => console.log(`  ${one}`));
   }
 }

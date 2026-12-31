@@ -46,6 +46,11 @@ Facts: `spending_share_by_band` (category `<band>|<kind>`) in the same files. Ef
 - **Brazil** (POF 2017-2018, IBGE tables 6715, 6972, 6977): seven classes of family income, weighted into fifths by their number of families, so marked estimated. Food is split into home and out by table 6972; paid care takes the upper-middle median.
 - **India** keeps the estimate: the HCES 2023-24 report gives spending by class and item groups only for all households or by state, never both together. The split exists only in the unit-level data, which needs a sign-up.
 
+## Second check
+Somebody who did not enter the shares worked them out again from a fresh download, with a script of their own (`scripts/data/check_spending_bands.mjs`): all 3,630 of 33 European countries and all 16,060 filled ones agree. This shows that they were read and calculated rightly, not that the surveys are right: no second survey was read. The United States, Japan and Brazil (110 each) were not worked out again.
+
+**Rent is too small in five countries.** The surveys of Czechia, Malta, the United Kingdom and North Macedonia hold no rent that owners save, and most others do. In Kosovo the parts of housing add up to 86 of its 296 per mille. These numbers are marked as open. North Macedonia and Kosovo are two of the five countries that stand in for all poorer ones.
+
 ## How each half cuts
 When a household's total spending is 1% lower, by how many percent each kind is lower. The value is measured between neighbouring fifths of the same country and year: median over 33 countries, with the middle half as the range. Lower is fifths 1 to 3, upper is 3 to 5.
 

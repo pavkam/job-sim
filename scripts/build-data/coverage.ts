@@ -1,6 +1,6 @@
 /** How well every number was checked, for "How it works". The same ranks as in tests/evidence/coverage.mjs. */
 import { INDICATORS } from '../../src/contract/indicators.ts';
-import { checkIds, factId, placeOf, rowsBy } from './check.ts';
+import { checkIds, factId, outlivedAt, placeOf, rowsBy } from './check.ts';
 import type { Data, Row } from './data.ts';
 import { isOwnCheck } from './entered.ts';
 
@@ -24,6 +24,8 @@ export interface Others {
   readonly compared: number;
   /** Only its total or its range. */
   readonly roughly: number;
+  /** Not checked again since the number was changed. Among those that nobody else has checked. */
+  readonly outlived: number;
 }
 
 export interface Coverage {
@@ -44,18 +46,21 @@ export function coverageOf(data: Data): Coverage {
   const none = { published: 0, second: 0, open: 0, reread: 0, fits: 0 };
   const [figures, tables] = [{ ...none }, { ...none }];
   let ours = 0;
-  let [compared, roughly] = [0, 0];
+  let [compared, roughly, outlived] = [0, 0, 0];
   for (const [iso3, facts] of rowsBy(data.tables.facts, placeOf)) {
     const checks = rowsBy(checksOf.get(iso3) ?? [], factId);
     for (const row of facts) {
-      const own = checkIds(row).flatMap(id => checks.get(id) ?? []);
-      const done = own.filter(
-        check => check.cells.result !== 'no_second_source' && !isOwnCheck(row, check),
-      );
+      const all = checkIds(row).flatMap(id => checks.get(id) ?? []);
+      const own = all.filter(check => outlivedAt(check, Number(row.cells.value)) === undefined);
+      const byOthers = (check: Row): boolean =>
+        check.cells.result !== 'no_second_source' && !isOwnCheck(row, check);
+      const done = own.filter(byOthers);
       if (done.some(({ cells }) => COMPARING.has(cells.check ?? ''))) {
         compared += 1;
       } else if (done.length > 0) {
         roughly += 1;
+      } else if (all.some(byOthers)) {
+        outlived += 1;
       }
       if (row.cells.quality === 'estimated') {
         ours += 1;
@@ -66,7 +71,12 @@ export function coverageOf(data: Data): Coverage {
       counts[rankOf(own)] += 1;
     }
   }
-  return { figures, tables, ours, others: { all: data.tables.facts.length, compared, roughly } };
+  return {
+    figures,
+    tables,
+    ours,
+    others: { all: data.tables.facts.length, compared, roughly, outlived },
+  };
 }
 
 function rankOf(rows: readonly Row[]): 'second' | 'open' | 'reread' | 'fits' {

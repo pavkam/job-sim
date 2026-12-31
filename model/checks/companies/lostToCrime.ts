@@ -24,7 +24,7 @@ export const lostToCrime: readonly Check[] = [
     'developer-2',
     '2026-12-29',
     'Worked out again from the words of the method by someone who did not enter it',
-  ).with(['value', 'off'], { TWN: [0.00123, 0], WLD: [0.00163725, 0] }),
+  ).with(['value', 'off', 'saw'], { TWN: [0.00123, 0, 0.00123], WLD: [0.00163725, 0, 0.00163728] }),
   check(
     'range',
     'no_second_source',

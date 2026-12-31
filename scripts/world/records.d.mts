@@ -16,6 +16,7 @@ export interface Given {
   readonly [table: string]: unknown;
 }
 
+export function placeOf(id: string, ids: readonly string[]): number;
 export function rowsAfter(before: Rows, given: Given): Rows;
 export function outdated(before: Rows, after: Rows): string[];
 export function listed(

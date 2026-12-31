@@ -40,8 +40,8 @@ export interface OwnersSetup {
 
 export interface OwnersNow {
   /**
-   * What each thing owned is worth against the start, in the order of the start. To be shown and proven, never to move spending again:
-   * `spending` holds it.
+   * What each thing owned is worth against the start to an owner who may become short of money, in the order of the start. Not its price
+   * in the market, so never to be shown as one. To be proven, never to move spending again: `spending` holds it.
    */
   readonly worth: readonly number[];
   /** What the owners spend against the start, 1 at the start. */

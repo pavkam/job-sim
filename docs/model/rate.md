@@ -80,7 +80,7 @@ So people and companies in Brazil would **get** less, not more, unless the state
 ## Proofs it must pass
 
 1. Each month all interest that moves adds up to 0 over payers and receivers, those abroad among them.
-2. If everybody spent the same part of a dollar, parts 1 and 2 would move no spending at all.
+2. If everybody spent the same part of a dollar, parts 1 and 2 would move no spending at all. Since part 4 answers for all who aren't short of money, this has two halves: what borrowers pay more is what lenders get more (RL8), and a loan with as much more in the bank changes nothing that its owner spends (OW20). Both hold. What companies and the state owe still lacks its other side ([what owners spend](equations.md#what-owners-spend-when-the-rate-moves)).
 3. If all loans keep their rate for good, a cut reaches no running loan. If all move at once, it reaches all in that month.
 4. A cut that everybody expects to be gone next month moves investment by almost nothing.
 5. A bank that never moves, and prices that nobody expects to move, give the same run as without this rule. Where the bank never moves but prices fall, a loan costs more in what money buys, by the part that is borrowed times what the tax takes off, and companies build less.

@@ -6,6 +6,7 @@
  * rate moves".
  */
 import { factOf, type Country, type IndicatorId, type RunOwners } from '../../contract';
+import { loansOf } from './loansHere';
 import type { MoneyNow } from './month';
 import type { NewRules } from './simulation';
 import { beginOwnersSpend, type Owned, type OwnersSetup } from './ownersSpend';
@@ -20,10 +21,27 @@ export type OwnersOf =
   | { readonly missing: readonly IndicatorId[] };
 
 /**
- * All of it in years of GDP. What they spend at the start has to be paid for by something: by what they own, and for the rest by pay and
- * pensions still to come, one more thing that pays for good. Homes aren't named apart, so they are in that rest: what living in one is
- * worth counts as spending. One that is let belongs with companies and is there too. `moves`: how readily people move spending to a
- * later year.
+ * What they owe on loans in home money, below 0: what is owned is told before debts, and whoever pays less on a loan has as much more as
+ * the lender has less. Loans that follow the bank's rate are like money at the bank. The others are signed evenly over time, so half of
+ * the years between two resets are still to run. Where nobody knows how fast those get a new rate, they are left in what pays for good.
+ */
+const owedOf = (country: Country): Owned[] =>
+  loansOf(country, 1).flatMap(({ kind, byShort }) => {
+    if (kind.owedBy !== 'households') {
+      return [];
+    }
+    const owed = kind.owed0 * (1 - byShort);
+    return [
+      { amount0: -owed * kind.follows, years: 0 },
+      { amount0: -owed * (1 - kind.follows), years: kind.years / 2 },
+    ];
+  });
+
+/**
+ * All of it in years of GDP. What they spend at the start has to be paid for by something: by what they own less what they owe, and for the
+ * rest by pay and pensions still to come, one more thing that pays for good. Homes aren't named apart, so they are in that rest: what
+ * living in one is worth counts as spending. One that is let belongs with companies and is there too. `moves`: how readily people move
+ * spending to a later year.
  */
 export function ownersOf(
   country: Country,
@@ -62,6 +80,7 @@ export function ownersOf(
   if (missing.size > 0) {
     return { missing: [...missing] };
   }
+  owned.push(...owedOf(country));
   const toCome = spend / asked - owned.reduce((sum, { amount0 }) => sum + amount0, 0);
   if (toCome < 0) {
     throw new Error(

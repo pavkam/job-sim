@@ -7,6 +7,7 @@ import {
   changesOf,
   listed,
   outdated,
+  placeOf,
   rowsAfter,
   rowsTaken,
   type Rows,
@@ -38,13 +39,51 @@ describe('what a script of research puts into model/', () => {
     expect([...(await kept(rates)).keys()]).toEqual([]);
   });
 
-  it('changes one file for one number, and says who looked at the old one', async () => {
+  it('changes the number and its checks for one number, and says who looked at the old one', async () => {
     const changes = await kept(changed());
-    expect([...changes.keys()]).toEqual([BRAZIL]);
+    expect([...changes.keys()].sort()).toEqual(['model/checks/work/unemployed.ts', BRAZIL]);
     expect(changes.get(BRAZIL)).toContain('unemployed: by.work.unemployed.of(0.0611, ');
     const after = rowsAfter(rows, { by: 'someone', mine, facts: changed() });
     expect(outdated(rows, after)[0]).toContain('looked at the old number');
     expect(outdated(rows, rows)).toEqual([]);
+  });
+
+  it('keeps the old value at a check whose number changes, until somebody looks again', () => {
+    const at = (row: Cells) => row.iso3 === 'BRA' && mine(row);
+    const looks = (all: Rows) => all.checks!.map(({ cells }) => cells).filter(at);
+    const old = rates.find(at)!.value;
+    const after = rowsAfter(rows, { by: 'someone', mine, facts: changed() });
+    const held = looks(after).filter(({ result }) => result !== 'no_second_source');
+    expect(held.length).toBeGreaterThan(0);
+    expect(held.every(({ seen_value: seen }) => seen === old)).toBe(true);
+    const others = (all: Rows) => all.checks!.filter(({ cells }) => !at(cells)).length;
+    expect(others(after)).toBe(others(rows));
+    const [first] = held;
+    const look = { ...first!, checked_by: 'someone', seen_value: '' };
+    const looked = rowsAfter(after, { by: 'someone', mine, checks: [look] });
+    expect(looks(looked).find(one => one.checked_by === 'someone')!.seen_value).toBe('');
+  });
+
+  it('puts a new source behind the one that comes before it by name, so that two people rarely change one line', () => {
+    const names = (all: Rows) => all.sources!.map(({ cells }) => cells.source_id!);
+    const old = names(rows);
+    const cells = {
+      title: 'T',
+      publisher: 'P',
+      url: 'https://a.b',
+      accessed: '2026-12-31',
+      licence: 'L',
+    };
+    const now = names(rowsAfter(rows, { sources: [{ ...cells, source_id: 'imf_new' }] }));
+    expect(now.filter(id => id !== 'imf_new')).toEqual(old);
+    const before = old
+      .filter(id => id < 'imf_new')
+      .sort()
+      .at(-1);
+    expect(now[now.indexOf('imf_new') - 1]).toBe(before);
+    expect(placeOf('a', ['b', 'c'])).toBe(0);
+    expect(placeOf('d', ['b', 'c'])).toBe(2);
+    expect(placeOf('c', ['d', 'b', 'a'])).toBe(2);
   });
 
   it('leaves alone what a person wrote beside it', async () => {

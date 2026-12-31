@@ -49,6 +49,7 @@ const looked = (own: Look, cells: Row['cells']): Row['cells'] => ({
   note: own.note,
   second_year: textOf(own.year),
   compared_value: textOf(own.compared),
+  seen_value: textOf(own.saw),
   own: own.own ? 'yes' : 'no',
 });
 

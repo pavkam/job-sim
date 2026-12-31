@@ -17,6 +17,8 @@ export interface LoanKind {
   readonly owed0: number;
   /** Part of it whose rate follows the bank's by contract. */
   readonly follows: number;
+  /** Part of it whose rate the law or a program of the state sets, whatever the bank does. */
+  readonly byLaw: number;
   /** Part of the others whose rate is set anew each month: 0 never, 1 every month. */
   readonly setAnew: number;
   /** Years for which such a new rate is set. */
@@ -98,7 +100,7 @@ export function beginRunningLoans(
   const books = kinds.map(kind => ({
     kind,
     dearer: perPointOfFunding(kind),
-    isSet: kind.owed0 * (1 - kind.follows),
+    isSet: kind.owed0 * (1 - kind.follows - kind.byLaw),
     moved: 0,
   }));
 
@@ -109,7 +111,7 @@ export function beginRunningLoans(
       let [funds, lendersAbroad, banks] = [0, 0, 0];
       const byKind = books.map((book, k) => {
         const { kind } = book;
-        const isSet = owed[k]! * (1 - kind.follows);
+        const isSet = owed[k]! * (1 - kind.follows - kind.byLaw);
         const kept = book.isSet * weighsMore * (1 - kind.setAnew);
         // Where less is owed than what kept its rate, loans of all days were paid back alike, and their mean rate stays.
         if (isSet > kept) {

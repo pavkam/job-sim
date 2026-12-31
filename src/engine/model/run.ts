@@ -142,11 +142,14 @@ export function beginRun(
     abroad,
     probe,
   });
-  const { months, e } = setting;
-  const jobsPerSales = jobsPerSalesOf(
+  const { months, e, employed } = setting;
+  const perSales = jobsPerSalesOf(
     e,
     taxonomy.sectors.map(({ id }) => id),
   );
+  const jobsPerSales: typeof perSales = employed
+    ? (s, monthsDown) => employed.ofKind[s]! * perSales(s, monthsDown)
+    : perSales;
   const labour = beginLabour({
     ...setting,
     jobsPerSales,

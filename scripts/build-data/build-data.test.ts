@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { parseCsv } from '../../src/engine/csv';
-import { findProblems, oldIn, uncheckedIn } from './check';
+import { findProblems, oldIn, outlivedAt, uncheckedIn } from './check';
 import { type Data, type Row } from './data';
 
 const rows = (...cells: Record<string, string>[]): Row[] =>
@@ -116,6 +116,23 @@ describe('the data rules', () => {
     expect(findProblems(checked(second))).toEqual([]);
     expect(findProblems(checked({ ...second, second_year: 'last' }))).toHaveLength(1);
     expect(findProblems(checked({ ...second, compared_value: 'ours' }))).toHaveLength(1);
+  });
+
+  it('a check holds only for the value it was made with', () => {
+    const look = { check: 'range', result: 'agrees', second_value: '', difference_pct: '' };
+    const at = (cells: Record<string, string>, value: number) =>
+      outlivedAt({ at: '', cells: { ...look, ...cells } }, value);
+    expect(at({}, 5)).toBeUndefined();
+    expect(at({ seen_value: '9' }, 7.5)).toBe(9);
+    // Rounded, or back where it was.
+    expect(at({ seen_value: '9' }, 9.004)).toBeUndefined();
+    // Worked out again and "0% apart", yet far off: that was said of another number.
+    const again = { check: 'recalculated', second_value: '0.129', difference_pct: '0' };
+    expect(at(again, 0.1176)).toBe(0.129);
+    expect(at(again, 0.1291)).toBeUndefined();
+    expect(at({ ...again, difference_pct: '9.7' }, 0.1176)).toBeUndefined();
+    // Nobody publishes a second number, whatever ours is.
+    expect(at({ result: 'no_second_source', seen_value: '9' }, 7.5)).toBeUndefined();
   });
 
   it('list engine numbers older than 10 years, and stop at those older than 15 without a note', () => {

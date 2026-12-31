@@ -24,7 +24,10 @@ export const theftInsured: readonly Check[] = [
     'developer-2',
     '2026-12-29',
     'Worked out again from the words of the method by someone who did not enter it',
-  ).with(['value', 'off'], { TWN: [0.000084, 0], WLD: [0.0000785127, 0] }),
+  ).with(['value', 'off', 'saw'], {
+    TWN: [0.000084, 0, 0.000084],
+    WLD: [0.0000785127, 0, 0.0000785147],
+  }),
   check(
     'range',
     'no_second_source',
