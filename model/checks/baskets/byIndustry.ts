@@ -5,20 +5,20 @@ export const byIndustry: readonly Check[] = [
   check(
     'range',
     'agrees',
-    'researcher-3',
-    '2026-12-29',
-    'Between 0 and 10; the spending shares behind each band add up to 1 (checked by scripts/data/spending_bands.mjs)',
+    'researcher-1',
+    '2026-12-31',
+    'Between 0 and 10. The parts of every purchase add up to 1, and so do the shares of every band (scripts/data/spending_bands.mjs)',
   )
     .own()
     .of({
-      'AFG AGO ALB ARE ARG ARM AUS AUT AZE BDI BEL BEN BFA BGD BGR BHR BHS BIH BLR BLZ BOL BRA BRB BRN BTN BWA CAN CHE CHL CHN CIV CMR COD COG COL COM CPV CRI CUB CYP CZE DEU DJI DNK DOM DZA ECU EGY ESP EST ETH FIN FJI FRA GAB GBR GEO GHA GIN GMB GNB GRC GTM GUM GUY HKG HND HRV HTI HUN IDN IND IRL IRN IRQ ISL ISR ITA JAM JOR JPN KAZ KEN KGZ KHM KOR KWT LAO LBN LBR LBY LCA LKA LSO LTU LUX LVA MAC MAR MDA MDG MDV MEX MKD MLI MLT MMR MNE MNG MOZ MRT MUS MWI MYS NAM NCL NER NGA NIC NLD NOR NPL NZL OMN PAK PAN PER PHL PNG POL PRI PRT PRY PSE PYF QAT ROU RUS RWA SAU SDN SEN SGP SLB SLE SLV SOM SRB STP SUR SVK SVN SWE SWZ TCD TGO THA TJK TKM TLS TON TTO TUN TUR TWN TZA UGA UKR URY USA UZB VCT VEN VNM VUT WLD WSM XKX YEM ZAF ZMB ZWE':
+      'AFG AGO ALB ARE ARG ARM AUS AUT AZE BDI BEL BEN BFA BGD BGR BHR BHS BIH BLR BLZ BOL BRA BRB BRN BTN BWA CAN CHE CHL CHN CIV CMR COD COG COL COM CPV CRI CUB CYP CZE DEU DJI DNK DOM DZA ECU EGY ESP EST ETH FIN FJI FRA GAB GBR GEO GHA GIN GMB GNB GRC GTM GUM GUY HKG HND HRV HTI HUN IDN IND IRL IRN IRQ ISL ISR ITA JAM JOR JPN KAZ KEN KGZ KHM KOR KWT LAO LBN LBR LBY LCA LKA LSO LTU LUX LVA MAC MAR MDA MDG MDV MEX MKD MLI MLT MMR MNE MNG MOZ MRT MUS MWI MYS NAM NCL NER NGA NIC NLD NOR NPL NZL OMN PAK PAN PER PHL PNG POL PRI PRT PRY PSE PYF QAT ROU RUS RWA SAU SDN SEN SGP SLB SLE SLV SOM SRB STP SUR SVK SVN SWE SWZ TCD TGO THA TJK TKM TLS TON TTO TUN TUR TWN TZA UGA UKR URY UZB VCT VEN VNM VUT WLD WSM XKX YEM ZAF ZMB ZWE':
         every(280),
     }),
   check(
     'second_source',
     'no_second_source',
-    'researcher-3',
-    '2026-12-29',
+    'researcher-1',
+    '2026-12-31',
     'Only one survey by income band was read for this country',
   )
     .own()
@@ -33,7 +33,7 @@ export const byIndustry: readonly Check[] = [
     '2026-12-29',
     'By hand from hbs_str_t223 and t211, DE 2020: CP111 share of the 45 mapped COICOP groups, first fifth against all households. Per mille alone gives 34/44 = 0.773',
     from.eurostatHbs,
-  ).with(['value', 'off'], { DEU: { 'd1.food_service': [0.77, 0.76] } }),
+  ).with(['value', 'off', 'saw'], { DEU: { 'd1.food_service': [0.77, 0.76, 0.7642] } }),
   check(
     'second_source',
     'no_second_source',
@@ -48,7 +48,7 @@ export const byIndustry: readonly Check[] = [
     '2026-12-29',
     'CP041 plus CP042, first fifth',
     from.eurostatHbs,
-  ).with(['value', 'off'], { DEU: { 'd1.real_estate': [1.239, 0.73] } }),
+  ).with(['value', 'off', 'saw'], { DEU: { 'd1.real_estate': [1.239, 0.73, 1.23] } }),
   check(
     'source_reread',
     'agrees',
@@ -65,6 +65,15 @@ export const byIndustry: readonly Check[] = [
     'CP041 plus CP042, fifth fifth',
     from.eurostatHbs,
   ).with(['value', 'off'], { DEU: { 'd10.real_estate': [0.887, -0.28] } }),
+  check(
+    'total',
+    'differs_open',
+    'researcher-1',
+    '2026-12-31',
+    'The parts of five purchases behind it add up to 1.2 to 1.32, not to 1. To be worked out again once a person has saved the table',
+  )
+    .own()
+    .of({ USA: every(280) }),
   check(
     'source_reread',
     'agrees',

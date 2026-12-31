@@ -25,6 +25,8 @@ What we know is missing or weak, on 2026-12-29 at commit e60327d. Nothing here s
 11. How it works says 100% of the numbers were worked out again, and right below that 1% are checked only by their total. Both come from the build; the second counts only readings that agree. Mend in `scripts/build-data/coverage.ts`.
 12. The dev server notices new data only once. Restart it after changing data.
 13. Licences, looked up on 2026-12-29, are in `data/LICENCES.md`. Still open: WID.world and World Prison Brief state none, and the UN's rules for passing on Comtrade data haven't been read.
+14. **What each income tenth buys in the United States is still a little wrong.** Five purchases that are part goods and part services count 1.2 to 1.32 times, so shops and wholesale get too much. The other countries are corrected. Mend: a person saves [Table 1110 of 2023](https://www.bls.gov/cex/tables/calendar-year/mean-item-share-average-standard-error/cu-income-deciles-before-taxes-2023.xlsx) (BLS refuses programs) as `data/raw/spending/ce_deciles_2023.xlsx`, then run `scripts/data/spending_bands.mjs`. No run reads these numbers, they are only shown.
+15. **The rent that owners save is missing** in the household surveys of Czechia, Malta, the United Kingdom and North Macedonia, and far too low in Kosovo. What poor and rich households there spend on property is mostly what tenants pay. Mend: take that rent from the national accounts and split it by who owns a home.
 
 ## The app
 1. On a very slow computer, going back from a question to the list can look almost empty for a moment (seen once in a test under load).

@@ -35,7 +35,7 @@ Of what one income tenth spends on eating out, the share that goes to cheap plac
 
 # Who buys what: shares by kind, and how each half cuts
 
-Facts: `spending_share_by_band` (category `<band>|<kind>`) in the same files. Effects: `spending_cut_<kind>_<lower|upper>` in `data/effects/labour_buys.csv`. Kinds onto our kinds of business: `data/taxonomy/spending_kinds.csv`, with shares adding up to 1 for each kind and the same weights as `spending_bands.mjs`.
+Facts: `spending_share_by_band` (category `<band>|<kind>`) in the same files. Effects: `spending_cut_<kind>_<lower|upper>` in `data/effects/labour_buys.csv`. Kinds onto our kinds of business: `data/taxonomy/spending_kinds.csv`, made by `scripts/data/spending_kinds.mjs`, with shares adding up to 1 for each kind and the same weights as `spending_bands.mjs` (`scripts/data/lib/buying.mjs`).
 
 ## Shares
 - **Eleven kinds:** food for home, eating out, travel and holidays, sport, culture and entertainment, paid care (home help, nurseries, care homes), housing, energy at home, repairs and upkeep of the home, everyday goods (clothes and shoes, medicines, drink and tobacco, cleaning goods, books), goods that can wait (cars, furniture, appliances, electronics, jewellery, sports equipment), and everything else. Eating out is split further by `eating_out_cheap_share_by_band`.

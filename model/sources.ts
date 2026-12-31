@@ -1310,7 +1310,7 @@ export const eurostatHbs = source({
     'Household budget survey: structure of consumption expenditure by income quintile and COICOP (hbs_str_t223) and for all households (hbs_str_t211)',
   publisher: 'Eurostat',
   url: 'https://ec.europa.eu/eurostat/databrowser/view/hbs_str_t223/default/table',
-  read: '2026-12-29',
+  read: '2026-12-31',
   licence: 'Eurostat reuse policy: free with attribution',
 });
 export const blsCe2023 = source({

@@ -8,11 +8,19 @@ For each income tenth (d1 the poorest, d10 the richest) and each of our 28 kinds
 ## Where it comes from
 - **Europe, 33 countries:** Eurostat household budget survey, 2020 (2015 where 2020 is missing). Spending structure by income fifth (`hbs_str_t223`) against all households (`hbs_str_t211`), by COICOP group. Both tenths of a fifth get the same ratio.
 - **United States:** BLS Consumer Expenditure Surveys 2023, Table 1110, by tenth of income before taxes. bls.gov refuses programs, so the Internet Archive copy was read. Three amounts withheld for single tenths (miscellaneous d4, drugs d5, gifts d9) take the share of total spending of their neighbours. Education and reading are the rest of the total. Pensions, life insurance and gifts are left out, and owners count the rent their home would fetch.
-- **Spending to kinds of business:** goods go 30% to shops, 10% to wholesale and 60% to whoever made them. Services go to whoever provides them. The table is in the script and is our judgement.
-- **Everyone else (203 countries):** the median of the measured countries of the same income level, marked estimated. Lower-middle and low income countries take the upper-middle median (Montenegro, North Macedonia, Serbia, Türkiye, Kosovo).
+- **Spending to kinds of business:** goods go 30% to shops, 10% to wholesale and 60% to whoever made them. Services go to whoever provides them. The table is `scripts/data/lib/buying.mjs`, one for all scripts, and is our judgement. The parts of every purchase add up to 1, and a test holds that.
+- **Everyone else:** the median of the measured countries of the same income level, marked estimated. The United States are left out of it until their numbers are mended. Lower-middle and low income countries take the upper-middle median (Montenegro, North Macedonia, Serbia, Türkiye, Kosovo).
+
+## Corrected on 2026-12-31
+Purchases that are part goods and part services were added up wrongly. Running a car lost the half that goes to repairs and kept only 0.7 of itself. Repairs of the home's things and care of the body counted 1.2 times. A second pair of eyes found it.
+
+- **Europe and everyone filled from it:** worked out again from Eurostat. In the measured countries shops moved by 1.2% in the middle case and 8.3% at most (Bulgaria's poorest fifth, 1.00 to 0.92), wholesale by 0.8% and 6.9%, everything else by at most 1.6%. Four figures for Germany that somebody had worked out by hand before now agree to the last digit.
+- **What the engine reads** (`data/taxonomy/spending_kinds.csv`, "everything else"): shops 0.139 to 0.195, wholesale 0.046 to 0.022. We ran the same shock in ten countries, 2% of jobs lost a year for five years. Jobs lost through less spending changed by 0.3% or less by the fifth year, people at work and GDP by about 0.01% or less. By 2040, when few such losses are left, they changed by up to 1.7% (Nigeria).
+- **United States: still wrong.** Five purchases count 1.2 to 1.32 times there. BLS refuses programs, so a person has to save the table. Each of these numbers says so.
+- **Owners' rent is missing** in the surveys of Czechia, Malta, the United Kingdom and North Macedonia (0 of 1,000 spent), and far too low in Kosovo (23, against 159 in the middle country). There, property is mostly what tenants pay. Each of these numbers says so.
 
 ## What it shows
-United States, d1 / d3 / d5 / d8 / d10:
+United States (with the fault above), d1 / d3 / d5 / d8 / d10:
 
 | Kind of business | d1 | d3 | d5 | d8 | d10 |
 | --- | --- | --- | --- | --- | --- |
@@ -33,17 +41,17 @@ Germany:
 
 | Kind of business | d1 | d3 | d5 | d8 | d10 |
 | --- | --- | --- | --- | --- | --- |
-| agri | 1.23 | 1.11 | 1.04 | 1.00 | 0.88 |
-| food_service | 0.76 | 0.91 | 0.93 | 1.02 | 1.10 |
-| hotels | 0.58 | 0.76 | 0.93 | 1.03 | 1.25 |
-| arts_sport | 0.99 | 1.06 | 1.00 | 0.96 | 1.01 |
+| agri | 1.24 | 1.12 | 1.04 | 1.00 | 0.88 |
+| food_service | 0.77 | 0.91 | 0.93 | 1.02 | 1.10 |
+| hotels | 0.58 | 0.76 | 0.93 | 1.02 | 1.24 |
+| arts_sport | 1.00 | 1.06 | 1.00 | 0.96 | 1.00 |
 | mfg_elec_veh | 0.49 | 0.57 | 0.82 | 0.94 | 1.42 |
-| education | 0.16 | 0.33 | 0.50 | 1.16 | 1.34 |
+| education | 0.17 | 0.33 | 0.50 | 1.16 | 1.34 |
 | health | 0.57 | 0.71 | 0.86 | 1.14 | 1.10 |
-| social_care | 0.49 | 0.50 | 1.00 | 1.00 | 1.01 |
-| utilities | 1.58 | 1.32 | 1.10 | 0.95 | 0.72 |
-| real_estate | 1.23 | 1.10 | 1.05 | 0.98 | 0.89 |
-| retail | 0.88 | 0.94 | 0.98 | 1.00 | 1.08 |
+| social_care | 0.50 | 0.50 | 1.00 | 1.00 | 1.00 |
+| utilities | 1.59 | 1.32 | 1.11 | 0.95 | 0.72 |
+| real_estate | 1.24 | 1.11 | 1.05 | 0.98 | 0.89 |
+| retail | 0.84 | 0.93 | 0.98 | 1.01 | 1.08 |
 | construction | 0.37 | 0.50 | 1.00 | 1.25 | 1.26 |
 
 In the US the richest tenth puts twice the average share into hotels and 1.6 times into culture and sport; in Germany a quarter more into hotels. In both, the richest put more into cars, electronics and schooling. The poorest put more into food, energy and rent. Restaurants differ less than one might think (US d10 about 1.1 against 0.85 at d1), because the survey counts all eating out together, from fast food to restaurants with service. The split between cheap and expensive kinds follows below.

@@ -8,12 +8,15 @@
 // Needs unzip for the BLS workbook. Downloads are data: they are parsed, never executed.
 import { execFileSync } from 'node:child_process';
 import { mkdirSync, rmSync } from 'node:fs';
+import { CE, COICOP } from './lib/buying.mjs';
 import { quote } from './lib/csv.mjs';
 import { curl } from './lib/download.mjs';
 import { existsSync, readFileSync, readTable, save, writeFileSync } from './lib/tables.mjs';
 
 const RAW = 'data/raw/spending';
-const READ = '2026-12-29';
+const READ = '2026-12-31';
+// The day the American table was read, by a copy that we no longer read.
+const READ_US = '2026-12-29';
 const UA = 'Mozilla/5.0 (X11; Linux x86_64) research-data-reader';
 const CE_URL = 'https://www.bls.gov/cex/tables/calendar-year/mean-item-share-average-standard-error/cu-income-deciles-before-taxes-2023.xlsx';
 const FILES = {
@@ -22,12 +25,12 @@ const FILES = {
   // Not fetched: bls.gov refuses programs. A person saves it from CE_URL to data/raw/spending/ce_deciles_2023.xlsx.
   'ce_deciles_2023.xlsx': undefined,
 };
+/** Without the American table its ratios stay as they are, and say what is wrong with them. */
+const US_FILE = existsSync(RAW + '/ce_deciles_2023.xlsx');
 mkdirSync(RAW, { recursive: true });
 for (const [name, url] of Object.entries(FILES)) {
   if (url === undefined) {
-    if (!existsSync(RAW + '/' + name)) {
-      throw new Error('Save ' + RAW + '/' + name + ' by hand first: see the note at its name.');
-    }
+    continue;
   } else if (process.env.RESUME !== '1' || !existsSync(RAW + '/' + name)) {
     curl(['-s', '-f', '-L', '-m', '300', '-A', UA, '-o', RAW + '/' + name, url]);
   }
@@ -43,59 +46,6 @@ const median = a => {
   const s = [...a].sort((x, y) => x - y);
   const n = s.length;
   return n % 2 ? s[(n - 1) / 2] : (s[n / 2 - 1] + s[n / 2]) / 2;
-};
-
-// Goods reach households through shops: of each unit, 0.3 goes to retail, 0.1 to wholesale and 0.6 to who made it.
-const GOODS = { retail: 0.3, wholesale: 0.1 };
-const goods = makers => ({ ...GOODS, ...Object.fromEntries(Object.entries(makers).map(([s, w]) => [s, w * 0.6])) });
-
-// COICOP groups (household budget survey) to our kinds of business. Our judgement; see the method.
-const COICOP = {
-  CP011: goods({ agri: 0.4, mfg_food: 0.6 }),
-  CP012: goods({ mfg_food: 1 }),
-  CP021: goods({ mfg_food: 1 }),
-  CP022: goods({ mfg_food: 1 }),
-  CP031: goods({ mfg_light: 1 }),
-  CP032: goods({ mfg_light: 1 }),
-  CP041: { real_estate: 1 },
-  CP042: { real_estate: 1 },
-  CP043: { construction: 1 },
-  CP044: { utilities: 1 },
-  CP045: { utilities: 1 },
-  CP051: goods({ mfg_light: 1 }),
-  CP052: goods({ mfg_light: 1 }),
-  CP053: goods({ mfg_elec_veh: 1 }),
-  CP054: goods({ mfg_process: 1 }),
-  CP055: goods({ mfg_metal: 1 }),
-  CP056: { personal_household: 0.5, ...goods({ mfg_process: 0.5 }) },
-  CP061: goods({ mfg_process: 1 }),
-  CP062: { health: 1 },
-  CP063: { health: 1 },
-  CP071: goods({ mfg_elec_veh: 1 }),
-  CP072: { retail: 0.5, ...goods({ mfg_process: 0.5 }) },
-  CP073: { transport: 1 },
-  CP081: { logistics: 1 },
-  CP082: goods({ mfg_elec_veh: 1 }),
-  CP083: { info_comms: 1 },
-  CP091: goods({ mfg_elec_veh: 1 }),
-  CP092: goods({ mfg_elec_veh: 1 }),
-  CP093: goods({ mfg_light: 1 }),
-  CP094: { arts_sport: 0.7, info_comms: 0.3 },
-  CP095: goods({ info_comms: 1 }),
-  CP096: { hotels: 0.4, transport: 0.3, admin_support: 0.3 },
-  CP101: { education: 1 },
-  CP102: { education: 1 },
-  CP103: { education: 1 },
-  CP104: { education: 1 },
-  CP105: { education: 1 },
-  CP111: { food_service: 1 },
-  CP112: { hotels: 1 },
-  CP121: { personal_household: 0.5, ...goods({ mfg_process: 0.5 }) },
-  CP123: goods({ mfg_light: 1 }),
-  CP124: { social_care: 1 },
-  CP125: { insurance: 1 },
-  CP126: { banking: 1 },
-  CP127: { legal_account: 0.5, personal_household: 0.5 },
 };
 
 /** Spending by sector from spending by purpose: sum of amount x weight. */
@@ -151,10 +101,17 @@ for (const geo of geo223) {
   if (!iso || !levelOf.has(iso)) {
     throw new Error('no country for Eurostat ' + geo + ' ' + geoLabel[geo]);
   }
-  measured.set(iso, { year, ratios, source: 'eurostat_hbs', locator: 'Eurostat hbs_str_t223 (income fifths QU1-QU5, per mille) over hbs_str_t211 (all households), COICOP 3 digit, ' + year + '; both tenths of a fifth get its ratio' });
+  const saved = t211({ coicop: 'CP042', geo, time: year });
+  measured.set(iso, { year, ratios, saved, source: 'eurostat_hbs', locator: 'Eurostat hbs_str_t223 (income fifths QU1-QU5, per mille) over hbs_str_t211 (all households), COICOP 3 digit, ' + year + '; both tenths of a fifth get its ratio' });
 }
 
 // 2. BLS Consumer Expenditure Surveys 2023 by tenth.
+/** Tenths of single items that BLS withholds, filled from their neighbours. */
+const withheld = US_FILE ? [] : ['Miscellaneous d4', 'Drugs d5', 'Cash contributions d9'];
+if (US_FILE) {
+  measured.set('USA', readAmerican());
+}
+function readAmerican() {
 rmSync(RAW + '/ce_x', { recursive: true, force: true });
 execFileSync('unzip', ['-q', '-o', RAW + '/ce_deciles_2023.xlsx', '-d', RAW + '/ce_x']);
 const strings = [...readFileSync(RAW + '/ce_x/xl/sharedStrings.xml', 'utf8').matchAll(/<si>([\s\S]*?)<\/si>/g)].map(m => m[1].replace(/<[^>]+>/g, ''));
@@ -170,7 +127,6 @@ for (const m of sheet.matchAll(/<row [^>]*>([\s\S]*?)<\/row>/g)) {
   }
 }
 /** A mean; where BLS withholds a tenth, the item's share of total spending in the nearest tenths that have it. */
-const withheld = [];
 const item = (name, k) => {
   const row = ce.get(name);
   if (!row) {
@@ -237,44 +193,13 @@ function ceAmounts(k) {
     misc: item('Miscellaneous', k),
   };
 }
-const CE_MAP = {
-  food_home: goods({ agri: 0.4, mfg_food: 0.6 }),
-  food_away: { food_service: 1 },
-  alcohol: { food_service: 0.5, ...goods({ mfg_food: 0.5 }) },
-  rent: { real_estate: 1 },
-  owned_upkeep: { construction: 0.6, insurance: 0.4 },
-  other_lodging: { hotels: 1 },
-  utilities: { utilities: 1 },
-  phone: { info_comms: 1 },
-  household_operations: { personal_household: 0.6, social_care: 0.4 },
-  supplies: goods({ mfg_process: 1 }),
-  furnishings: goods({ mfg_light: 0.45, mfg_elec_veh: 0.35, mfg_metal: 0.2 }),
-  apparel: goods({ mfg_light: 1 }),
-  vehicles: goods({ mfg_elec_veh: 1 }),
-  fuel: goods({ mfg_process: 1 }),
-  vehicle_finance: { banking: 1 },
-  vehicle_repair: { retail: 1 },
-  vehicle_other: { admin_support: 0.5, public_admin: 0.5 },
-  vehicle_insurance: { insurance: 1 },
-  fares: { transport: 1 },
-  health_insurance: { insurance: 1 },
-  medical: { health: 0.8, ...goods({ mfg_process: 0.2 }) },
-  fees: { arts_sport: 1 },
-  av: { info_comms: 0.5, ...goods({ mfg_elec_veh: 0.5 }) },
-  fun_other: { arts_sport: 0.3, prof_other: 0.2, ...goods({ mfg_light: 0.5 }) },
-  personal_care: { personal_household: 0.6, ...goods({ mfg_process: 0.4 }) },
-  schooling: { education: 0.9, info_comms: 0.1 },
-  misc: { legal_account: 0.3, banking: 0.3, personal_household: 0.4 },
-  tobacco: goods({ mfg_food: 1 }),
-};
-{
-  const all = toSectors(ceAmounts(0), CE_MAP);
+  const all = toSectors(ceAmounts(0), CE);
   const ratios = {};
   BANDS.forEach((band, n) => {
-    const s = toSectors(ceAmounts(n + 1), CE_MAP);
+    const s = toSectors(ceAmounts(n + 1), CE);
     ratios[band] = Object.fromEntries(SECTORS.map(x => [x, all[x] > 0 ? s[x] / all[x] : 1]));
   });
-  measured.set('USA', { year: '2023', ratios, source: 'bls_ce_2023', locator: 'BLS Consumer Expenditure Surveys 2023, Table 1110 (deciles of income before taxes), annual means; cash contributions, pensions and personal insurance left out' });
+  return { year: '2023', ratios, source: 'bls_ce_2023', locator: 'BLS Consumer Expenditure Surveys 2023, Table 1110 (deciles of income before taxes), annual means; cash contributions, pensions and personal insurance left out' };
 }
 
 // 3. Everyone else: the median of the measured countries of the same income level; low and lower-middle income get
@@ -287,21 +212,42 @@ const medianOf = list => Object.fromEntries(BANDS.map(b => [b, Object.fromEntrie
 const FILL = { 'High income': 'High income', 'Upper-middle income': 'Upper-middle income', 'Lower-middle income': 'Upper-middle income', 'Low income': 'Upper-middle income', '': 'all' };
 byLevel.all = [...measured.values()];
 
-const rows = [];
+const SHARES = 'Share of this band\'s spending that goes to this kind of business, against all households';
+// Owners save the rent of their own home, and a survey should count it. Where it shows next to nothing, property holds little more
+// than what tenants pay, and rich and poor differ there for that reason too.
+const savedRents = [...measured.values()].map(m => m.saved).filter(x => x !== undefined);
+const usualSaved = median(savedRents);
+const LITTLE = 50;
+const noteOf = (m, sector) =>
+  sector === 'real_estate' && m.saved < LITTLE
+    ? SHARES + '. The rent that owners save is missing or far too low in this survey: ' + m.saved + ' of 1,000 spent, against ' + usualSaved + ' in the middle country. So this is mostly what tenants pay'
+    : SHARES;
+// The American table can't be read by a program, so what stands there stays, and says so.
+const FAULT = 'Still a little wrong, because this table can\'t be read by a program and nobody has saved it for us yet. Five purchases behind it that are part goods and part services (drinks, doctors and medicines, television and music, hobbies, care of the body) were counted 1.2 to 1.32 times, with too much for shops and wholesale';
+const american = US_FILE
+  ? []
+  : readTable('data/facts/countries_spending_bands.csv')
+      .filter(row => row.iso3 === 'USA')
+      .map(row => [row.iso3, row.indicator, row.category, Number(row.value), row.unit, row.year, row.source_id, row.locator, row.quality, row.method_id, SHARES + '. ' + FAULT]);
+if (!US_FILE && american.length !== BANDS.length * SECTORS.length) {
+  throw new Error('the American ratios are gone, and only a person can fetch them');
+}
+
+const rows = [...american];
 const r4 = x => Number(x.toPrecision(4));
 for (const iso of countries) {
   const m = measured.get(iso);
   const lvl = levelOf.get(iso);
   const from = FILL[lvl];
-  if (!m && !(from && byLevel[from])) {
+  if ((iso === 'USA' && !US_FILE) || (!m && !(from && byLevel[from]))) {
     continue;
   }
   const ratios = m ? m.ratios : medianOf(byLevel[from]);
   for (const band of BANDS) {
     for (const sector of SECTORS) {
       rows.push(m
-        ? [iso, 'spending_ratio_by_band', band + '|' + sector, r4(ratios[band][sector]), 'ratio', m.year, m.source, m.locator, 'measured', 'm_spending_ratio_by_band', 'Share of this band\'s spending that goes to this kind of business, against all households']
-        : [iso, 'spending_ratio_by_band', band + '|' + sector, r4(ratios[band][sector]), 'ratio', '2020', 'eurostat_hbs', 'median of the ' + byLevel[from].length + ' measured countries' + (from === 'all' ? '' : ' of ' + from.toLowerCase()) + ' (Eurostat hbs_str_t223' + (from === 'Upper-middle income' ? '' : '; the United States from BLS CE 2023 Table 1110, source bls_ce_2023') + ')', 'estimated', 'm_spending_ratio_fill', lvl === from ? 'No survey by income band read for this country' : from === 'all' ? 'No survey by income band read and no income level known: the median of all measured countries' : 'No survey by income band read for a ' + lvl.toLowerCase() + ' country; the upper-middle income median stands in']);
+        ? [iso, 'spending_ratio_by_band', band + '|' + sector, r4(ratios[band][sector]), 'ratio', m.year, m.source, m.locator, 'measured', 'm_spending_ratio_by_band', noteOf(m, sector)]
+        : [iso, 'spending_ratio_by_band', band + '|' + sector, r4(ratios[band][sector]), 'ratio', '2020', 'eurostat_hbs', 'median of the ' + byLevel[from].length + ' measured countries' + (from === 'all' ? '' : ' of ' + from.toLowerCase()) + ' (Eurostat hbs_str_t223' + (from === 'Upper-middle income' ? '' : US_FILE ? '; the United States from BLS CE 2023 Table 1110, source bls_ce_2023' : '; without the United States, whose ratios still have a fault') + ')', 'estimated', 'm_spending_ratio_fill', lvl === from ? 'No survey by income band read for this country' : from === 'all' ? 'No survey by income band read and no income level known: the median of all measured countries' : 'No survey by income band read for a ' + lvl.toLowerCase() + ' country; the upper-middle income median stands in']);
     }
   }
 }
@@ -318,27 +264,31 @@ writeFileSync('data/facts/countries_spending_bands.csv', [header, ...rows.map(r 
 // Own check rows: every ratio in range, and for measured countries a note that no second publisher was compared yet.
 const checkRows = [];
 for (const r of rows) {
-  checkRows.push([r[0], r[1], r[2], 'range', '', '', '', 'agrees', 'researcher-3', READ, 'Between 0 and 10; the spending shares behind each band add up to 1 (checked by scripts/data/spending_bands.mjs)']);
+  checkRows.push(
+    r[0] === 'USA' && !US_FILE
+      ? [r[0], r[1], r[2], 'total', '', '', '', 'differs_open', 'researcher-1', READ, 'The parts of five purchases behind it add up to 1.2 to 1.32, not to 1. To be worked out again once a person has saved the table']
+      : [r[0], r[1], r[2], 'range', '', '', '', 'agrees', 'researcher-1', READ, 'Between 0 and 10. The parts of every purchase add up to 1, and so do the shares of every band (scripts/data/spending_bands.mjs)'],
+  );
   if (r[8] === 'measured') {
-    checkRows.push([r[0], r[1], r[2], 'second_source', '', '', '', 'no_second_source', 'researcher-3', READ, 'Only one survey by income band was read for this country']);
+    checkRows.push([r[0], r[1], r[2], 'second_source', '', '', '', 'no_second_source', 'researcher-1', READ, 'Only one survey by income band was read for this country']);
   }
 }
 writeFileSync('data/checks/countries_spending_bands.csv', ['iso3,indicator,category,check,second_source_id,second_value,difference_pct,result,checked_by,checked_on,note', ...checkRows.map(r => r.map(quote).join(','))].join('\n') + '\n');
 
 const methods = [
   ['m_spending_ratio_by_band', 'Who buys what: spending of each income band by kind of business',
-    'Household surveys say how each income band splits its spending: food, rent, cars, restaurants, holidays and so on. We hand each kind of spending to the businesses that sell it (goods: 30% to shops, 10% to wholesale and 60% to whoever made them; restaurants to restaurants; rent to property, and so on; the table is in the script and is our judgement) and compare each band with all households. A ratio of 2 for hotels in the richest tenth means that tenth puts twice the share of its spending into hotels that the average household does. The European survey gives fifths, so both tenths of a fifth get the same ratio. In the US survey a few amounts are withheld for single tenths (' + withheld.join(', ') + '); for them we use the share of total spending of the nearest tenths. Spending on pensions, life insurance and gifts is left out; owners count the rent their home would fetch.',
+    'Household surveys say how each income band splits its spending: food, rent, cars, restaurants, holidays and so on. We hand each kind of spending to the businesses that sell it (goods: 30% to shops, 10% to wholesale and 60% to whoever made them; restaurants to restaurants; rent to property, and so on; the table is our judgement) and compare each band with all households. A ratio of 2 for hotels in the richest tenth means that tenth puts twice the share of its spending into hotels that the average household does. The European survey gives fifths, so both tenths of a fifth get the same ratio. In the US survey a few amounts are withheld for single tenths (' + withheld.join(', ') + '); for them we use the share of total spending of the nearest tenths. Spending on pensions, life insurance and gifts is left out; owners count the rent their home would fetch.' + (US_FILE ? '' : '\n\nStill wrong for the United States\nUntil 31 December 2026 the parts of a few purchases added up to more or less than 1: running a car, repairs of the home\'s things and care of the body in Europe, five others in the United States. Europe is worked out again. The American table can only be fetched by a person, so its ratios still have the fault, and no other country is filled from them.'),
     'ratio(band, sector) = share of the band\'s spending going to the sector / share of all households\' spending going to the sector; share = sum over spending groups of amount x weight(group, sector)',
     'Eurostat hbs_str_t223, hbs_str_t211; BLS CE 2023 Table 1110'],
   ['m_spending_ratio_fill', 'Who buys what, for countries without a survey',
-    'Where we read no survey by income band, each ratio is the median of the measured countries of the same income level. Only European countries and the United States were measured, so poorer countries take the median of the upper-middle income ones (' + [...measured.keys()].filter(i => levelOf.get(i) === 'Upper-middle income').map(i => nameOf.get(i)).join(', ') + '), and countries without an income level the median of all. In poorer countries the gap between rich and poor households is probably larger than this shows.',
+    'Where we read no survey by income band, each ratio is the median of the measured countries of the same income level. Only European countries and the United States were measured' + (US_FILE ? '' : ', and the United States are left out here until their numbers are mended') + ', so poorer countries take the median of the upper-middle income ones (' + [...measured.keys()].filter(i => levelOf.get(i) === 'Upper-middle income').map(i => nameOf.get(i)).join(', ') + '), and countries without an income level the median of all. In poorer countries the gap between rich and poor households is probably larger than this shows.',
     'ratio(country, band, sector) = median over measured countries of the same income level',
     'spending_ratio_by_band of measured countries'],
 ];
 writeFileSync('data/methods/countries_spending_bands.csv', ['method_id,title,explanation,formula,inputs', ...methods.map(r => r.map(quote).join(','))].join('\n') + '\n');
 const sources = [
   ['eurostat_hbs', 'Household budget survey: structure of consumption expenditure by income quintile and COICOP (hbs_str_t223) and for all households (hbs_str_t211)', 'Eurostat', 'https://ec.europa.eu/eurostat/databrowser/view/hbs_str_t223/default/table', READ, 'Eurostat reuse policy: free with attribution'],
-  ['bls_ce_2023', 'Consumer Expenditure Surveys 2023, Table 1110: deciles of income before taxes, annual expenditure means', 'U.S. Bureau of Labor Statistics', CE_URL, READ, 'Public domain (U.S. federal government work); read from the Internet Archive copy because bls.gov refuses scripts'],
+  ['bls_ce_2023', 'Consumer Expenditure Surveys 2023, Table 1110: deciles of income before taxes, annual expenditure means', 'U.S. Bureau of Labor Statistics', CE_URL, US_FILE ? READ : READ_US, 'Public domain (U.S. federal government work); read from the Internet Archive copy because bls.gov refuses scripts'],
 ];
 writeFileSync('data/sources/countries_spending_bands.csv', ['source_id,title,publisher,url,accessed,licence', ...sources.map(r => r.map(quote).join(','))].join('\n') + '\n');
 await save();

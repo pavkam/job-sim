@@ -9,6 +9,7 @@
 import { execFileSync } from 'node:child_process';
 import { mkdirSync, rmSync } from 'node:fs';
 import { curl } from './lib/download.mjs';
+import { KIND_CODES } from './lib/buying.mjs';
 import { existsSync, readFileSync, save, writeFileSync } from './lib/tables.mjs';
 
 const RAW = 'data/raw/buys';
@@ -250,19 +251,6 @@ const level = jsonStat('hbs_exp_t133_all.json');
 const nama = jsonStat('nama_cp00.json');
 const pop = jsonStat('nama_pop.json');
 const QU = ['QU1', 'QU2', 'QU3', 'QU4', 'QU5'];
-/** COICOP groups of each kind. Eating out is one kind in the survey and split by eating_out_cheap_share_by_band. */
-const KIND_CODES = {
-  food_home: ['CP011', 'CP012'],
-  eat_out: ['CP111'],
-  travel: ['CP096', 'CP112', 'CP073'],
-  leisure: ['CP094'],
-  care: ['CP124'],
-  rent: ['CP041', 'CP042'],
-  energy: ['CP045'],
-  home_repair: ['CP043'],
-  goods_everyday: ['CP02', 'CP03', 'CP054', 'CP055', 'CP061', 'CP093', 'CP095'],
-  goods_durable: ['CP051', 'CP052', 'CP053', 'CP071', 'CP082', 'CP091', 'CP092', 'CP123'],
-};
 const KINDS = [...Object.keys(KIND_CODES), 'other'];
 /** Shares of a fifth's spending by kind, or null where a group is missing. */
 function sharesOf(geo, time) {
@@ -291,60 +279,6 @@ function sharesOf(geo, time) {
   return out;
 }
 const perAdult = (geo, quant_inc, time) => level.at({ freq: 'A', quant_inc, unit: 'PPS_AE', geo, time });
-
-// Each survey group onto our kinds of business: the same weights as scripts/data/spending_bands.mjs (our judgement, see m_spending_ratio_by_band).
-// Goods reach households through shops: of each unit, 0.3 goes to retail, 0.1 to wholesale and 0.6 to who made it.
-const GOODS = { retail: 0.3, wholesale: 0.1 };
-const goods = makers => ({ ...GOODS, ...Object.fromEntries(Object.entries(makers).map(([s, w]) => [s, w * 0.6])) });
-
-// COICOP groups (household budget survey) to our kinds of business. Our judgement; see the method.
-const COICOP = {
-  CP011: goods({ agri: 0.4, mfg_food: 0.6 }),
-  CP012: goods({ mfg_food: 1 }),
-  CP021: goods({ mfg_food: 1 }),
-  CP022: goods({ mfg_food: 1 }),
-  CP031: goods({ mfg_light: 1 }),
-  CP032: goods({ mfg_light: 1 }),
-  CP041: { real_estate: 1 },
-  CP042: { real_estate: 1 },
-  CP043: { construction: 1 },
-  CP044: { utilities: 1 },
-  CP045: { utilities: 1 },
-  CP051: goods({ mfg_light: 1 }),
-  CP052: goods({ mfg_light: 1 }),
-  CP053: goods({ mfg_elec_veh: 1 }),
-  CP054: goods({ mfg_process: 1 }),
-  CP055: goods({ mfg_metal: 1 }),
-  CP056: { personal_household: 0.5, ...goods({ mfg_process: 0.5 }) },
-  CP061: goods({ mfg_process: 1 }),
-  CP062: { health: 1 },
-  CP063: { health: 1 },
-  CP071: goods({ mfg_elec_veh: 1 }),
-  CP072: { retail: 0.5, ...goods({ mfg_process: 0.5 }) },
-  CP073: { transport: 1 },
-  CP081: { logistics: 1 },
-  CP082: goods({ mfg_elec_veh: 1 }),
-  CP083: { info_comms: 1 },
-  CP091: goods({ mfg_elec_veh: 1 }),
-  CP092: goods({ mfg_elec_veh: 1 }),
-  CP093: goods({ mfg_light: 1 }),
-  CP094: { arts_sport: 0.7, info_comms: 0.3 },
-  CP095: goods({ info_comms: 1 }),
-  CP096: { hotels: 0.4, transport: 0.3, admin_support: 0.3 },
-  CP101: { education: 1 },
-  CP102: { education: 1 },
-  CP103: { education: 1 },
-  CP104: { education: 1 },
-  CP105: { education: 1 },
-  CP111: { food_service: 1 },
-  CP112: { hotels: 1 },
-  CP121: { personal_household: 0.5, ...goods({ mfg_process: 0.5 }) },
-  CP123: goods({ mfg_light: 1 }),
-  CP124: { social_care: 1 },
-  CP125: { insurance: 1 },
-  CP126: { banking: 1 },
-  CP127: { legal_account: 0.5, personal_household: 0.5 },
-};
 
 // Budget shares, Europe: the newest of 2020, 2015 and 2010 for each country
 const ISO2 = { BE: 'BEL', BG: 'BGR', CZ: 'CZE', DK: 'DNK', DE: 'DEU', EE: 'EST', IE: 'IRL', EL: 'GRC', ES: 'ESP', FR: 'FRA', HR: 'HRV', IT: 'ITA', CY: 'CYP', LV: 'LVA', LT: 'LTU', LU: 'LUX', HU: 'HUN', MT: 'MLT', NL: 'NLD', AT: 'AUT', PL: 'POL', PT: 'PRT', RO: 'ROU', SI: 'SVN', SK: 'SVK', FI: 'FIN', SE: 'SWE', NO: 'NOR', UK: 'GBR', ME: 'MNE', MK: 'MKD', RS: 'SRB', TR: 'TUR', XK: 'XKX' };
@@ -821,41 +755,6 @@ for (const kind of Object.keys(WORDS)) {
   }
 }
 
-// Kinds of spending onto our kinds of business, weighted by what households in the measured European countries spend on each group
-const KIND_GROUPS = { ...KIND_CODES };
-const groupsAll = ['CP011', 'CP012', 'CP021', 'CP022', 'CP031', 'CP032', 'CP041', 'CP042', 'CP043', 'CP044', 'CP045', 'CP051', 'CP052', 'CP053', 'CP054', 'CP055', 'CP056', 'CP061', 'CP062', 'CP063', 'CP071', 'CP072', 'CP073', 'CP081', 'CP082', 'CP083', 'CP091', 'CP092', 'CP093', 'CP094', 'CP095', 'CP096', 'CP101', 'CP102', 'CP103', 'CP104', 'CP105', 'CP111', 'CP112', 'CP121', 'CP123', 'CP124', 'CP125', 'CP126', 'CP127'];
-const expand = (codes) => codes.flatMap((c) => (c === 'CP02' ? ['CP021', 'CP022'] : c === 'CP03' ? ['CP031', 'CP032'] : [c]));
-const used = new Set(Object.values(KIND_GROUPS).flatMap(expand));
-KIND_GROUPS.other = groupsAll.filter((c) => !used.has(c));
-const weightOf = (coicop) => {
-  let s = 0;
-  for (const [, m] of europe) {
-    for (const qu of QU) {
-      s += (hbs.at({ freq: 'A', quant_inc: qu, coicop, unit: 'PM', geo: m.geo, time: m.time }) ?? 0) / 1000;
-    }
-  }
-  return s;
-};
-const mapRows = [];
-for (const [kind, codes] of Object.entries(KIND_GROUPS)) {
-  const out = {};
-  let total = 0;
-  for (const c of expand(codes)) {
-    const w = weightOf(c);
-    for (const [sector, x] of Object.entries(COICOP[c] ?? {})) {
-      out[sector] = (out[sector] ?? 0) + w * x;
-    }
-    total += w * Object.values(COICOP[c] ?? {}).reduce((a, b) => a + b, 0);
-  }
-  const kinds = kind === 'eat_out' ? ['eat_out_cheap', 'eat_out_full'] : [kind];
-  for (const k of kinds) {
-    for (const [sector, v] of Object.entries(out).sort((a, b) => b[1] - a[1])) {
-      mapRows.push([k, sector, r3(v / total), q(expand(codes).join(' '))].join(','));
-    }
-  }
-}
-
-const SPENDING_KINDS = 'kind,sector,share,coicop\n' + mapRows.join('\n') + '\n';
 
 const sources = [
   ['bls_ce_series', 'Consumer Expenditure Surveys, annual means by fifth of income before taxes (time series database)', 'U.S. Bureau of Labor Statistics', BLS_CX, today, 'Public domain (U.S. federal government work); read from the Internet Archive copy because bls.gov refuses scripts'],
@@ -872,7 +771,6 @@ writeFileSync('data/facts/labour_buys.csv', head + '\n' + [...facts, ...shareFac
 writeFileSync('data/checks/labour_buys.csv', 'iso3,indicator,category,check,second_source_id,second_value,difference_pct,result,checked_by,checked_on,note,second_year,compared_value\n' + [...checks, ...shareChecks].join('\n') + '\n');
 writeFileSync('data/sources/labour_buys.csv', 'source_id,title,publisher,url,accessed,licence\n' + sources.map((s) => s.map(q).join(',')).join('\n') + '\n');
 writeFileSync('data/effects/labour_buys.csv', 'effect_id,cause,outcome,form,default,low,high,unit,lag_months,applies_to,source_ids,locator,confidence,note\n' + effects.map((e) => e.map((v, i) => ([7, 11, 13].includes(i) ? q(v) : v)).join(',')).join('\n') + '\n');
-writeFileSync('data/taxonomy/spending_kinds.csv', SPENDING_KINDS);
 console.log('cheap: US', us.map((x) => r3(x.share)).join(' '), '| UK', uk.map((x) => r3(x.share)).join(' '), '| fill', fill.join(' '));
 console.log('measured shares:', Object.keys(measured).length, 'countries; facts', shareFacts.length);
 for (const e of effects) {

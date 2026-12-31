@@ -266,27 +266,6 @@ export const soldAbroad: readonly Check[] = [
     '2026-12-30',
     'More is sold abroad than mining can make by its value added. Either that is too low, or gold and ore of neighbours pass through.',
   ).of({ 'ARM ECU ERI KGZ LAO MNG MOZ MRT NCL NGA SUR TGO UZB': 'mining' }),
-  check('range', 'agrees', 'researcher-1', '2026-12-31', 'Between 0 and 100%.')
-    .own()
-    .of({ 'BWA SLE SRB': 'mining' }),
-  check(
-    'second_source',
-    'no_second_source',
-    'researcher-1',
-    '2026-12-31',
-    'The OECD trade tables leave this country out.',
-  )
-    .own()
-    .of({ 'BWA LSO SLE SRB': 'mining' }),
-  check(
-    'range',
-    'differs_open',
-    'researcher-1',
-    '2026-12-31',
-    'More is sold abroad than mining can make by its value added. Either that is too low, or gold and ore of neighbours pass through.',
-  )
-    .own()
-    .of({ LSO: 'mining' }),
   check('range', 'agrees', 'researcher-3', '2026-12-30', 'Between 0 and 100%.').with(['saw'], {
     AZE: { mining: [0.57] },
     BFA: { mining: [0.6693] },
@@ -324,6 +303,27 @@ export const soldAbroad: readonly Check[] = [
     YEM: { mining: [0.4754] },
     ZWE: { mining: [0.4496] },
   }),
+  check('range', 'agrees', 'researcher-1', '2026-12-31', 'Between 0 and 100%.')
+    .own()
+    .of({ 'BWA SLE SRB': 'mining' }),
+  check(
+    'second_source',
+    'no_second_source',
+    'researcher-1',
+    '2026-12-31',
+    'The OECD trade tables leave this country out.',
+  )
+    .own()
+    .of({ 'BWA LSO SLE SRB': 'mining' }),
+  check(
+    'range',
+    'differs_open',
+    'researcher-1',
+    '2026-12-31',
+    'More is sold abroad than mining can make by its value added. Either that is too low, or gold and ore of neighbours pass through.',
+  )
+    .own()
+    .of({ LSO: 'mining' }),
   check(
     'recalculated',
     'agrees',
