@@ -431,6 +431,7 @@ export const cyprus = countryModel({
     holdsBondsOf: table.links.holdsBondsOf.CYP,
     holdsSharesOf: table.links.holdsSharesOf.CYP,
     ownsCompaniesIn: table.links.ownsCompaniesIn.CYP,
+    profitsControlledFrom: table.links.profitsControlledFrom.CYP,
     banksLendTo: by.links.banksLendTo.bisLbs.of({ other: 16_410_000_000 }, 2025, {
       at: 'WS_LBS_D_PUB, 2025-Q4, stocks, claims, loans and deposits (G), reporting CY, all countries (5J)',
       note: 'This country publishes only the total, not the borrowers. All pairs come to 16.4 billion dollars. All loans and deposits abroad of the whole country, not only of banks, are 101.8 billion dollars in the record by kind (2025).',

@@ -4,13 +4,55 @@
  */
 import type { Country } from '../contract';
 import { linkBanks } from './banks';
-import type { BankAbroad } from './model/money';
+import type { Currency } from './model/currency';
+import type { BankAbroad, MoneyTold } from './model/money';
 import type { Away } from './model/pull';
 import type { Abroad, Simulation } from './model/simulation';
-import { NOTHING_MOVED, sumOfWorth, type WorthNow } from './model/worth';
+import { NOTHING_MOVED, sumOfWorth, type WorthTold } from './model/worth';
+import { linkMakers } from './makers';
 import { linkMoneys } from './moneys';
 import { linkOwners } from './owners';
 import { linkPrices, linkTrade, type Trader } from './trade';
+
+/** What a country lets the others know after a month. Nothing else crosses a border. */
+export interface Told {
+  readonly importsLost: number;
+  readonly importsInSlump: number;
+  readonly away: Away;
+  readonly profitsSent: number;
+  readonly machinesPaid: number;
+  readonly worth: WorthTold;
+  readonly money: MoneyTold;
+}
+
+/** A country as the others see it. */
+export interface Neighbour extends Trader {
+  readonly currency: Currency;
+}
+
+/** A world that has been run: what each country told, by month from 1. */
+export interface KeptWorld {
+  readonly countries: readonly Neighbour[];
+  readonly months: number;
+  readonly told: readonly (readonly Told[])[];
+}
+
+const wordsOf = (one: Simulation): Told => ({
+  importsLost: one.importsLost(),
+  importsInSlump: one.importsInSlump(),
+  away: one.away(),
+  profitsSent: one.profitsSent(),
+  machinesPaid: one.machinesPaid(),
+  worth: one.worthTold(),
+  money: one.moneyTold(),
+});
+
+const asNeighbour = (country: Country, one: Simulation): Neighbour => ({
+  country,
+  exports: one.exports,
+  imports: one.imports,
+  currency: one.currency,
+});
 
 export interface Links {
   readonly running: readonly Simulation[];
@@ -20,6 +62,84 @@ export interface Links {
   readonly known: readonly number[];
   /** Months in order, from 1. */
   step(month: number): void;
+  /** All that was told, once the last month is done. */
+  keep(): KeptWorld;
+}
+
+/** What countries hear, by month. It is there before they begin, and fills as they tell. */
+function beginHearing(count: number, months: number) {
+  const line = (): Float64Array => new Float64Array(months + 1);
+  const moneys = { dollar: line().fill(1), euro: line().fill(1) };
+  return {
+    moneys,
+    abroad: Array.from({ length: count }, () => ({
+      moneys,
+      exportsLost: line(),
+      exportsInSlump: line(),
+      profitsReceived: line(),
+      moved: { exports: line(), replaced: line() },
+      worth: Array.from({ length: months + 1 }, () => NOTHING_MOVED),
+      bank: undefined as BankAbroad | undefined,
+    })),
+  };
+}
+
+/** Turns what everybody told after a month into what each hears in the next. */
+function beginPassing(
+  { moneys, abroad }: ReturnType<typeof beginHearing>,
+  traders: readonly Neighbour[],
+  others: readonly Trader[],
+  months: number,
+) {
+  const everybody = [...traders, ...others];
+  const passOn = linkTrade(everybody, traders.length);
+  const byPrices = linkPrices(everybody);
+  const passProfits = linkOwners(everybody.map(({ country }) => country));
+  const payMakers = linkMakers(everybody.map(({ country }) => country));
+  /** What those that are run say, and for each of the others the mean of it. */
+  const withOthers = meanOf(traders, others);
+  const currencies = traders.map(({ currency }) => currency);
+  /** A country whose own money it is, so that its worth can be read there. */
+  const homeOf = (money: string): number =>
+    currencies.findIndex(({ code, follows }) => code === money && follows === undefined);
+  const homes = { dollar: homeOf('USD'), euro: homeOf('EUR') };
+  const passWorth = linkMoneys(
+    currencies,
+    traders.map(({ exports, imports }) => exports + imports),
+  );
+  const banks = linkBanks(currencies, months);
+  banks.heard.forEach((bank, c) => (abroad[c]!.bank = bank));
+  const pass = (told: readonly Told[], next: number): void => {
+    const lost = passOn(told.map(one => one.importsLost));
+    // What others pay for its machines is a sale abroad like any other, on top of what they no longer buy.
+    const forMachines = payMakers(withOthers.paid(told.map(one => one.machinesPaid)));
+    lost.forEach((share, c) => {
+      const { exports } = traders[c]!;
+      abroad[c]!.exportsLost[next] = share - (exports > 0 ? forMachines[c]! / exports : 0);
+    });
+    const inSlump = passOn(told.map(one => one.importsInSlump));
+    inSlump.forEach((share, c) => (abroad[c]!.exportsInSlump[next] = share));
+    const away = told.map(one => one.away);
+    const moves = byPrices([...away, ...withOthers.away(away)]);
+    const received = passProfits(withOthers.sent(told.map(one => one.profitsSent)));
+    abroad.forEach(({ moved, profitsReceived }, c) => {
+      moved.exports[next] = moves.exports[c]!;
+      moved.replaced[next] = moves.replaced[c]!;
+      profitsReceived[next] = received[c]!;
+    });
+    passWorth(told.map(one => one.worth)).forEach((worth, c) => (abroad[c]!.worth[next] = worth));
+    for (const money of ['dollar', 'euro'] as const) {
+      const worth = abroad[homes[money]]?.worth[next];
+      if (worth !== undefined) {
+        moneys[money][next] = Math.exp(sumOfWorth(worth));
+      }
+    }
+    banks.pass(
+      told.map(one => one.money),
+      next,
+    );
+  };
+  return { known: passOn.known, pass };
 }
 
 /**
@@ -32,86 +152,60 @@ export function linkCountries(
   begin: (country: Country, abroad: Abroad) => Simulation,
   others: readonly Trader[] = [],
 ): Links {
-  const moneys = {
-    dollar: new Float64Array(months + 1).fill(1),
-    euro: new Float64Array(months + 1).fill(1),
-  };
-  const abroad: {
-    exportsLost: Float64Array;
-    exportsInSlump: Float64Array;
-    profitsReceived: Float64Array;
-    moved: { exports: Float64Array; replaced: Float64Array };
-    worth: WorthNow[];
-    moneys: typeof moneys;
-    bank?: BankAbroad;
-  }[] = countries.map(() => ({
-    moneys,
-    exportsLost: new Float64Array(months + 1),
-    exportsInSlump: new Float64Array(months + 1),
-    profitsReceived: new Float64Array(months + 1),
-    moved: { exports: new Float64Array(months + 1), replaced: new Float64Array(months + 1) },
-    worth: Array.from({ length: months + 1 }, () => NOTHING_MOVED),
-  }));
-  const running = countries.map((country, c) => begin(country, abroad[c]!));
-  const traders = countries.map((country, c) => ({
-    country,
-    exports: running[c]!.exports,
-    imports: running[c]!.imports,
-  }));
-  const everybody = [...traders, ...others];
-  const passOn = linkTrade(everybody, traders.length);
-  const byPrices = linkPrices(everybody);
-  const passProfits = linkOwners(everybody.map(({ country }) => country));
-  /** What those that are run say, and for each of the others the mean of it. */
-  const withOthers = meanOf(traders, others);
-  const currencies = running.map(({ currency }) => currency);
-  /** A country whose own money it is, so that its worth can be read there. */
-  const homeOf = (money: string): number =>
-    currencies.findIndex(({ code, follows }) => code === money && follows === undefined);
-  const homes = { dollar: homeOf('USD'), euro: homeOf('EUR') };
-  const passWorth = linkMoneys(
-    currencies,
-    traders.map(({ exports, imports }) => exports + imports),
-  );
-  const banks = linkBanks(currencies, months);
-  banks.heard.forEach((bank, c) => {
-    if (bank !== undefined) {
-      abroad[c]!.bank = bank;
-    }
-  });
+  const hearing = beginHearing(countries.length, months);
+  const running = countries.map((country, c) => begin(country, hearing.abroad[c]!));
+  const traders = running.map((one, c) => asNeighbour(countries[c]!, one));
+  const { known, pass } = beginPassing(hearing, traders, others, months);
+  const told: Told[][] = [];
   const step = (month: number): void => {
     running.forEach(one => one.step(month));
     if (month < months) {
-      const lost = passOn(running.map(one => one.importsLost()));
-      lost.forEach((share, c) => (abroad[c]!.exportsLost[month + 1] = share));
-      const inSlump = passOn(running.map(one => one.importsInSlump()));
-      inSlump.forEach((share, c) => (abroad[c]!.exportsInSlump[month + 1] = share));
-      const moves = byPrices([
-        ...running.map(one => one.away()),
-        ...withOthers.away(running.map(one => one.away())),
-      ]);
-      running.forEach((_, c) => {
-        abroad[c]!.moved.exports[month + 1] = moves.exports[c]!;
-        abroad[c]!.moved.replaced[month + 1] = moves.replaced[c]!;
-      });
-      const received = passProfits(withOthers.sent(running.map(one => one.profitsSent())));
-      running.forEach((_, c) => (abroad[c]!.profitsReceived[month + 1] = received[c]!));
-      passWorth(running.map(one => one.worthTold())).forEach(
-        (worth, c) => (abroad[c]!.worth[month + 1] = worth),
-      );
-      for (const money of ['dollar', 'euro'] as const) {
-        const worth = abroad[homes[money]]?.worth[month + 1];
-        if (worth !== undefined) {
-          moneys[money][month + 1] = Math.exp(sumOfWorth(worth));
-        }
-      }
-      banks.pass(
-        running.map(one => one.moneyTold()),
-        month + 1,
-      );
+      const now = running.map(wordsOf);
+      told[month] = now;
+      pass(now, month + 1);
     }
   };
-  return { running, abroad, known: passOn.known, step };
+  return {
+    running,
+    abroad: hearing.abroad,
+    known,
+    step,
+    keep: () => ({ countries: traders, months, told }),
+  };
+}
+
+/**
+ * One country among a world that has been run. The others say again what they said then, and the country speaks for itself, so its own
+ * prices, its money and its bank go on moving its trade. With the story it had there it is the same run, to the last bit. With another
+ * answer of its state all is there but what the others would do about it in return.
+ */
+export function beginInWorld(
+  iso3: string,
+  world: KeptWorld,
+  begin: (country: Country, abroad: Abroad) => Simulation,
+): {
+  readonly run: Simulation;
+  /** What it hears from the others, by month. The months fill as the run goes on. */
+  readonly abroad: Abroad;
+  step(month: number): void;
+} {
+  const at = world.countries.findIndex(({ country }) => country.iso3 === iso3);
+  if (at < 0) {
+    throw new Error(`${iso3} isn't in this world`);
+  }
+  const hearing = beginHearing(world.countries.length, world.months);
+  const run = begin(world.countries[at]!.country, hearing.abroad[at]!);
+  const { pass } = beginPassing(hearing, world.countries, [], world.months);
+  return {
+    run,
+    abroad: hearing.abroad[at]!,
+    step(month) {
+      run.step(month);
+      if (month < world.months) {
+        pass(world.told[month]!.with(at, wordsOf(run)), month + 1);
+      }
+    },
+  };
 }
 
 function meanOf(traders: readonly Trader[], others: readonly Trader[]) {
@@ -130,6 +224,11 @@ function meanOf(traders: readonly Trader[], others: readonly Trader[]) {
         unbilled: mean(told.map(({ unbilled }) => unbilled)),
       };
       return others.map(() => one);
+    },
+    /** What is paid for machines goes by what a country buys abroad. */
+    paid(told: readonly number[]): number[] {
+      const perDollar = all > 0 ? told.reduce((a, b) => a + b, 0) / all : 0;
+      return [...told, ...others.map(one => Math.max(0, one.imports) * perDollar)];
     },
     /** Profits go by what companies export: that is the size which a trader brings along. */
     sent(told: readonly number[]): number[] {

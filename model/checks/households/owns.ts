@@ -33,5 +33,7 @@ export const owns: readonly Check[] = [
     '2026-12-30',
     'The same six kinds from the balance sheets at the OECD, which count churches, clubs and charities with households. That alone may not explain the difference',
     from.oecdHouseholdSheets,
-  ).with(['value', 'off', 'year'], { USA: [6.58, 11.5, 2025] }),
+  )
+    .own()
+    .with(['value', 'off', 'year'], { USA: [6.58, 11.5, 2025] }),
 ];

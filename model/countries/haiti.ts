@@ -351,7 +351,6 @@ export const haiti = countryModel({
     rateOfOtherBanks: estimatedBy(method.policyRateAbroad),
     stateDebtAbroadIn: by.abroad.stateDebtAbroadIn.of({ other: 0.1491, EUR: 0, USD: 0.8509 }, 2025),
     countryOwesAbroadIn: estimatedBy(method.currencySharesFilled),
-    agreements: by.abroad.agreements.wtoRta.of({ caricom: 2002 }, 2026),
   },
 
   links: {

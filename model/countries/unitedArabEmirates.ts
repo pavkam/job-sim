@@ -353,54 +353,10 @@ export const unitedArabEmirates = countryModel({
     countryOwnsAbroad: by.abroad.countryOwnsAbroad.wbReserves.of({ reserves: 0.4758 }, 2025),
     rateOfOtherBanks: estimatedBy(method.policyRateAbroad),
     sellsMachines: estimatedBy(method.machineExportSplit),
-    agreements: joined(
-      by.abroad.agreements.wtoRta.of(
-        {
-          australia_emirates: 2025,
-          efta_gcc: 2014,
-          emirates_indonesia: 2023,
-          gcc_singapore: 2013,
-          gcc: 2003,
-          india_emirates: 2022,
-          morocco_emirates: 2003,
-          pafta: 1998,
-          turkey_emirates: 2023,
-          ukraine_emirates: 2026,
-        },
-        2026,
-        {
-          at: words(
-            'Export of all agreements, sheet 1, RTA ID ',
-            {
-              australia_emirates: '1276,',
-              efta_gcc: '462,',
-              emirates_indonesia: '1229,',
-              gcc_singapore: '921,',
-              gcc: '17,',
-              india_emirates: '1198,',
-              morocco_emirates: '665,',
-              pafta: '16,',
-              turkey_emirates: '1241,',
-              ukraine_emirates: '1251,',
-            },
-            ' columns Current signatories, Type and Entry into Force',
-          ),
-          note: {
-            australia_emirates: 'Australia - United Arab Emirates: free trade in goods.',
-            efta_gcc: 'EFTA - GCC: free trade in goods.',
-            emirates_indonesia: 'United Arab Emirates - Indonesia: free trade in goods.',
-            gcc_singapore: 'GCC - Singapore: free trade in goods.',
-            gcc: 'Gulf Cooperation Council (GCC): a customs union.',
-            india_emirates: 'India - United Arab Emirates: free trade in goods.',
-            morocco_emirates: 'Morocco - United Arab Emirates: free trade in goods.',
-            pafta: 'Pan-Arab Free Trade Area (PAFTA): free trade in goods.',
-            turkey_emirates: 'Türkiye - United Arab Emirates: free trade in goods.',
-            ukraine_emirates: 'Ukraine - United Arab Emirates: free trade in goods.',
-          },
-        },
-      ),
-      by.abroad.agreements.nzTradeAgreements.of({ new_zealand_emirates: 2025 }, 2026),
-    ),
+    agreements: by.abroad.agreements.nzTradeAgreements.of({ new_zealand_emirates: 2025 }, 2026, {
+      at: 'www.mfat.govt.nz/en/trade/free-trade-agreements/free-trade-agreements-in-force/new-zealand-united-arab-emirates-free-trade-agreement, "entered into force on 28 August 2025"',
+      note: 'New Zealand - United Arab Emirates: free trade in goods.',
+    }),
   },
 
   links: {

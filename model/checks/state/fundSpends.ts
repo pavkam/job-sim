@@ -7,12 +7,16 @@ export const fundSpends: readonly Check[] = [
     'researcher-3',
     '2026-12-30',
     'Read again in the saved page.',
-  ).of({ NOR: 'whole' }),
+  )
+    .own()
+    .of({ NOR: 'whole' }),
   check(
     'source_reread',
     'no_second_source',
     'researcher-3',
     '2026-12-30',
     'Read once, by one person.',
-  ).of({ 'TLS TTO': 'whole' }),
+  )
+    .own()
+    .of({ 'TLS TTO': 'whole' }),
 ];

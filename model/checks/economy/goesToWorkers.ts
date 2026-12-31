@@ -384,7 +384,9 @@ export const goesToWorkers: readonly Check[] = [
     'developer-2',
     '2026-12-29',
     'Worked out again from the words of the method by someone who did not enter it',
-  ).with(['value', 'off'], { TWN: [0.52942, 0], WLD: [0.537245, 0] }),
+  )
+    .own()
+    .with(['value', 'off'], { TWN: [0.52942, 0], WLD: [0.537245, 0] }),
   check(
     'second_source',
     'no_second_source',

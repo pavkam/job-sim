@@ -15,8 +15,15 @@ export interface KindOfWork {
   readonly above: number;
   /** The part of the people of this kind whose pay the state sets, from 0 to 1. */
   readonly stateSets: number;
-  /** The law's minimum as a part of the mean pay of this kind, and how far pay is spread within it. */
-  readonly minimum?: { readonly part: number; readonly spread: number };
+  /**
+   * The law's minimum as a part of the mean pay of this kind, how far pay is spread within it, and the part of the people whom the law
+   * reaches: all of them without `reaches`. Informal jobs pay what both agree on.
+   */
+  readonly minimum?: {
+    readonly part: number;
+    readonly spread: number;
+    readonly reaches?: number;
+  };
 }
 
 export interface PaySetup {
@@ -74,12 +81,22 @@ export function meanWithMinimum(mean: number, least: number, spread: number): nu
   return least * belowAt(line) + mean * belowAt(spread - line);
 }
 
+/** The same where the law reaches only a part of the people. The others are paid what they agree on, also below it. */
+export const meanWhereItReaches = (
+  mean: number,
+  least: number,
+  { spread, reaches = 1 }: { readonly spread: number; readonly reaches?: number },
+): number =>
+  reaches === 1
+    ? meanWithMinimum(mean, least, spread)
+    : (1 - reaches) * mean + reaches * meanWithMinimum(mean, least, spread);
+
 /** The mean without a minimum at which 1 is paid with it. */
-function meanBefore(least: number, spread: number): number {
+function meanBefore(least: number, law: { spread: number; reaches?: number }): number {
   let [low, high] = [0, 1];
   for (let k = 0; k < 80; k++) {
     const middle = (low + high) / 2;
-    [low, high] = meanWithMinimum(middle, least, spread) < 1 ? [middle, high] : [low, middle];
+    [low, high] = meanWhereItReaches(middle, least, law) < 1 ? [middle, high] : [low, middle];
   }
   return high;
 }
@@ -115,10 +132,10 @@ export function beginPayOfWork(setup: PaySetup): PayOfWork {
     return (1 - without0[k]!) / (1 + above - without0[k]!);
   });
   const means = kinds.map(({ minimum }) =>
-    minimum && minimum.part > 0 ? meanBefore(minimum.part, minimum.spread) : 1,
+    minimum && minimum.part > 0 ? meanBefore(minimum.part, minimum) : 1,
   );
-  if (kinds.some(({ minimum }) => minimum && minimum.part >= 1)) {
-    throw new Error('The minimum by law is above the mean pay of a kind of work');
+  if (kinds.some(({ minimum }) => minimum && minimum.part * (minimum.reaches ?? 1) >= 1)) {
+    throw new Error('The minimum by law alone is more than all the pay of a kind of work');
   }
   /** What is paid in a kind when `bargain` is agreed on. */
   const paid = (
@@ -129,7 +146,7 @@ export function beginPayOfWork(setup: PaySetup): PayOfWork {
     const { stateSets, minimum: law } = kinds[k]!;
     const free =
       law && law.part > 0
-        ? meanWithMinimum(means[k]! * bargain, minimum * law.part, law.spread)
+        ? meanWhereItReaches(means[k]! * bargain, minimum * law.part, law)
         : bargain;
     return stateSets * (statePays?.[k] ?? 1) + (1 - stateSets) * free;
   };
@@ -231,20 +248,26 @@ export function beginHiring(
   usual: FromTo,
 ): (now: {
   /** Open places by kind, or how many are filled when people look like this. */
-  readonly open: readonly number[] | ((parts: FromTo) => readonly number[]);
+  readonly open:
+    | readonly number[]
+    | ((parts: FromTo, alone: readonly number[] | undefined) => readonly number[]);
   /** People without work by their old kind, and those who look in no other. */
   readonly looking: readonly number[];
   readonly atHome?: readonly number[] | undefined;
+  /** Who works alone and looks for a job in their own kind, by what looking is worth there and what a new job pays. */
+  readonly alone?:
+    ((looking: readonly number[], pays: readonly number[]) => readonly number[]) | undefined;
   readonly news?: Omit<PayNews, 'finds'>;
 }) => Hiring {
   const without0 = pay.offered({ finds: usual }).without;
   let without = without0;
   const kept: Kept = {};
-  return ({ open, looking, atHome, news = {} }) => {
+  return ({ open, looking, atHome, alone, news = {} }) => {
     const lookingAt = (believed: readonly number[]) => {
       const parts = looks(believed.map((one, k) => one / without0[k]!));
-      const places = typeof open === 'function' ? open(parts) : open;
-      const seek = places.map((_, h) => atHome?.[h] ?? 0);
+      const own = alone?.(believed, pay.agreed(believed, news).pay);
+      const places = typeof open === 'function' ? open(parts, own) : open;
+      const seek = places.map((_, h) => (atHome?.[h] ?? 0) + (own?.[h] ?? 0));
       parts.forEach((row, k) => {
         const people = looking[k]!;
         for (let h = 0; h < row.length; h++) {

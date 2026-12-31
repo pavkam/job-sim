@@ -444,40 +444,6 @@ export const uzbekistan = countryModel({
     ),
     countryOwnsAbroadIn: estimatedBy(method.currencySharesFilled),
     countryOwesAbroadIn: estimatedBy(method.currencySharesFilled),
-    agreements: by.abroad.agreements.wtoRta.of(
-      {
-        cis: 1994,
-        kazakhstan_uzbekistan: 1998,
-        kyrgyzstan_uzbekistan: 1998,
-        russia_uzbekistan: 1993,
-        ukraine_uzbekistan: 1996,
-      },
-      2026,
-      {
-        at: words(
-          'Export of all agreements, sheet 1, RTA ID ',
-          {
-            cis: '99,',
-            kazakhstan_uzbekistan: '1249,',
-            kyrgyzstan_uzbekistan: '105,',
-            russia_uzbekistan: '861,',
-            ukraine_uzbekistan: '578,',
-          },
-          ' columns Current signatories, Type and Entry into Force',
-        ),
-        note: words(
-          '',
-          {
-            cis: 'Commonwealth of Independent States (CIS):',
-            kazakhstan_uzbekistan: 'Kazakhstan - Uzbekistan:',
-            kyrgyzstan_uzbekistan: 'Kyrgyz Republic - Uzbekistan:',
-            russia_uzbekistan: 'Russian Federation - Uzbekistan:',
-            ukraine_uzbekistan: 'Ukraine - Uzbekistan:',
-          },
-          ' free trade in goods.',
-        ),
-      },
-    ),
   },
 
   links: {

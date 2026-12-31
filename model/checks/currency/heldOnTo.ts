@@ -7,12 +7,14 @@ export const heldOnTo: readonly Check[] = [
     'researcher-3',
     '2026-12-30',
     'No second source was read.',
-  ).of({
-    BRN: 'SGD',
-    'BTN NPL': 'INR',
-    'KIR NRU TUV': 'AUD',
-    LIE: 'CHF',
-    'LSO NAM SWZ': 'ZAR',
-    MAC: 'HKD',
-  }),
+  )
+    .own()
+    .of({
+      BRN: 'SGD',
+      'BTN NPL': 'INR',
+      'KIR NRU TUV': 'AUD',
+      LIE: 'CHF',
+      'LSO NAM SWZ': 'ZAR',
+      MAC: 'HKD',
+    }),
 ];

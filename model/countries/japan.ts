@@ -115,7 +115,12 @@ export const japan = countryModel({
           note: 'The newest count of each, from two different years: 445,251 primary teachers in 2024 and 102,459 pre-primary teachers in 2018, divided by all workers. The year of this record is the newer one. Teaching assistants and private-school teachers are counted differently between countries.',
         }),
       ),
-      estimatedBy(method.occupationSplitOwn, method.detailPublishedNurses, method.detailSplitUs),
+      estimatedBy(
+        method.occupationSplitOwn,
+        method.detailPublishedNurses,
+        method.carersSplit,
+        method.detailSplitUs,
+      ),
     ),
     pay: withRest(
       by.jobs.pay.of({ nurses: 1.04 }, 2024, {
@@ -125,6 +130,53 @@ export const japan = countryModel({
       estimatedBy(method.payByOccupationUsSpread, method.healthPayRelation),
     ),
     hours: estimatedBy(method.hoursOfGroup, method.hoursFill),
+    trainingByLaw: joined(
+      measured(
+        years({ teachers: 2, primary_teach: 2 }),
+        from.jpnTeacherLaw.at(
+          words(
+            'Article 3 and table 1: the second class certificate ',
+            { teachers: 'for primary and middle schools asks', primary_teach: 'asks' },
+            ' for a degree of a junior college',
+          ),
+          2026,
+          {
+            teachers:
+              'The shorter of the ways in. High schools ask for a full degree of four years',
+            primary_teach:
+              'A junior college takes two or three years (School Education Act, Article 108). The first class asks for a full degree of four',
+          },
+        ),
+        method.trainingByLaw,
+      ),
+      measured(
+        years({ doctors: 6 }),
+        from.jpnSchoolLaw.at(
+          'Article 87 (2): courses in medicine take six years',
+          2026,
+          'Only who has passed the state exam may practise, and only graduates of medicine may sit it (Medical Practitioners Act, Articles 11 and 17)',
+        ),
+        method.trainingByLaw,
+      ),
+      measured(
+        years({ nurses: 3 }),
+        from.jpnNurseLaw.at(
+          'Article 21 (2): three years or more at a school that the minister names; Article 31: nobody else may nurse',
+          2026,
+          'Assistant nurses, whom another article covers, train for two years (Article 22)',
+        ),
+        method.trainingByLaw,
+      ),
+      measured(
+        years({ child_carers: 0 }),
+        from.jpnNurseryStandards.at(
+          'Articles 33 and 95 to 97: a nursery counts registered nursery carers, two thirds at least',
+          2026,
+          'Closed: a nursery carer is registered after a school of two years or an exam, which somebody can take after two or five years of work in a home for children (Child Welfare Act, Article 18-6; its rules, Articles 6-2-3 and 6-9). Helpers beside them need no paper',
+        ),
+        method.trainingByLaw,
+      ),
+    ),
     byIsco: by.jobs.byIsco.of(
       {
         '1': 1_234_400,
@@ -476,7 +528,11 @@ export const japan = countryModel({
         ),
       },
     ),
-    agreements: table.abroad.agreements.JPN,
+    agreements: joined(
+      by.abroad.agreements.nzTradeAgreements.of({ cptpp: 2018 }, 2026),
+      by.abroad.agreements.ecTradeAgreements.of({ eu_japan: 2019 }, 2026),
+      by.abroad.agreements.ukPreferentialTariffs.of({ uk_japan: 2021 }, 2026),
+    ),
   },
 
   links: {
@@ -491,6 +547,7 @@ export const japan = countryModel({
     holdsBondsOf: table.links.holdsBondsOf.JPN,
     holdsSharesOf: table.links.holdsSharesOf.JPN,
     ownsCompaniesIn: table.links.ownsCompaniesIn.JPN,
+    profitsControlledFrom: estimatedBy(method.profitOwnerStock),
     banksLendTo: estimatedBy(method.bankLoansRest),
   },
 

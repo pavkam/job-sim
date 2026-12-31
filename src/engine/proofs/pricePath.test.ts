@@ -3,6 +3,7 @@ import { describe, expect, it } from 'vitest';
 import {
   inWhatItBuys,
   pricesComeBack,
+  pricesLearned,
   pricesStay,
   WAYS,
   type PriceRule,
@@ -179,5 +180,19 @@ describe('the path of prices that everybody expects', () => {
     const real = inWhatItBuys(without, { away: () => 0 }, path);
     expect(real.inflationMoved(20)).toBeLessThan(push);
     expect(Number.isFinite(real.inflationMoved(20))).toBe(true);
+  });
+
+  it('PP11 what is learned lies between the two ends, and nothing or all of it learned is one of them', () => {
+    for (const { name, rule, now, between } of CASES) {
+      const [back, stays] = [pricesComeBack(rule)(now), pricesStay(rule)(now)];
+      const at = (gapLasts: number) => pricesLearned(rule)({ ...now, gapLasts });
+      const [none, some, all] = [at(0), at(between(0, 1)), at(1)];
+      for (let m = 0; m < 240; m++) {
+        expect(none(m), name).toBe(back(m));
+        expect(all(m), name).toBeCloseTo(stays(m), 15);
+        expect(some(m), name).toBeGreaterThanOrEqual(Math.min(back(m), stays(m)) - 1e-15);
+        expect(some(m), name).toBeLessThanOrEqual(Math.max(back(m), stays(m)) + 1e-15);
+      }
+    }
   });
 });

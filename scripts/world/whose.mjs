@@ -18,6 +18,59 @@ export function partOf(entry = {}) {
   return cells => ways.some(way => way(cells));
 }
 
+/**
+ * Whether somebody may have entered a record: everybody who wrote a table that it came from, and anybody where no name is known for the
+ * table. Undefined for a record that came later and is of no table.
+ */
+export function enteredBy(parts, entered) {
+  const tables = Object.entries(parts).map(([name, entry]) => ({
+    isOf: partOf(entry),
+    byPlace: entry['by place'] ?? {},
+    who: Object.keys(entered).filter(one => entered[one].includes(name)),
+  }));
+  const known = new Map();
+  return (cells, person) => {
+    const id = idOf(cells, FINEST);
+    const key = tables.some(({ byPlace }) => id in byPlace) ? `${id}|${cells.iso3}` : id;
+    if (!known.has(key)) {
+      known.set(
+        key,
+        tables.filter(({ isOf }) => isOf(cells)).map(({ who }) => who),
+      );
+    }
+    const wrote = known.get(key);
+    return wrote.length === 0
+      ? undefined
+      : wrote.some(who => who.length === 0 || who.includes(person));
+  };
+}
+
+/**
+ * Whether a look is that of whoever entered the number. A number of no old table was signed by whoever put it in, and where nobody did,
+ * nothing better is claimed. A look at a whole table is their own as soon as one of its numbers is theirs.
+ */
+export function ownLooks({ numbers, looks, mayBeOf, numberOf }) {
+  const wholeOf = cells => numberOf({ ...cells, category: '' });
+  const inTable = new Map();
+  for (const cells of numbers) {
+    const id = wholeOf(cells);
+    inTable.set(id, [...(inTable.get(id) ?? []), cells]);
+  }
+  const signed = new Map();
+  for (const cells of looks.filter(({ own }) => own === 'yes')) {
+    const id = numberOf(cells);
+    signed.set(id, (signed.get(id) ?? new Set()).add(cells.checked_by));
+  }
+  const isOf = (cells, person) => {
+    const signers = [numberOf(cells), wholeOf(cells)].flatMap(id => [...(signed.get(id) ?? [])]);
+    return mayBeOf(cells, person) ?? (signers.length === 0 || signers.includes(person));
+  };
+  return look =>
+    (inTable.get(wholeOf(look)) ?? [])
+      .filter(({ category = '' }) => (look.category ?? '') === '' || category === look.category)
+      .some(cells => isOf(cells, look.checked_by));
+}
+
 /** The entry for these records, so that it holds none of the others. */
 function entryOf(own, others) {
   const taken = new Set(others.map(cells => idOf(cells, FINEST)));

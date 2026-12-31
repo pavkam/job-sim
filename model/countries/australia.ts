@@ -401,7 +401,37 @@ export const australia = countryModel({
     }),
     countryOwnsAbroadIn: estimatedBy(method.currencySharesFilled),
     countryOwesAbroadIn: estimatedBy(method.currencySharesFilled),
-    agreements: table.abroad.agreements.AUS,
+    agreements: joined(
+      by.abroad.agreements.nzTradeAgreements.of(
+        { australia_new_zealand: 1983, cptpp: 2018 },
+        2026,
+        {
+          at: {
+            australia_new_zealand:
+              'www.mfat.govt.nz/en/trade/free-trade-agreements/free-trade-agreements-in-force/nz-australia-closer-economic-relations-cer/the-pathway-to-cer, "comes in to force in March 1983"',
+            cptpp:
+              'www.mfat.govt.nz/en/trade/free-trade-agreements/free-trade-agreements-in-force/cptpp/information-for-exporters, "The agreement is in force for all Members"',
+          },
+          note: words(
+            '',
+            {
+              australia_new_zealand:
+                'Australia - New Zealand Closer Economic Relations Trade Agreement (ANZCERTA):',
+              cptpp:
+                'Comprehensive and Progressive Agreement for Trans-Pacific Partnership (CPTPP):',
+            },
+            ' free trade in goods.',
+          ),
+        },
+      ),
+      by.abroad.agreements.ukPreferentialTariffs.of({ uk_australia: 2023 }, 2026, {
+        note: 'United Kingdom - Australia: free trade in goods.',
+      }),
+      by.abroad.agreements.usaTradeAgreements.of({ usa_australia: 2005 }, 2026, {
+        at: 'www.trade.gov/australia-free-trade-agreement, "entered into force on January 1, 2005"',
+        note: 'United States - Australia: free trade in goods.',
+      }),
+    ),
   },
 
   links: {

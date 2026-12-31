@@ -31,7 +31,7 @@ Doctors and nurses: [Directive 2005/36/EC](https://www.legislation.gov.uk/eudr/2
 | Nursing and care assistants | 21 | a certificate or less in 16, a diploma of a year or more in 5 |
 | Child care workers | 14 | a certificate or less in 7, a year or more in 7 |
 
-The list has no line for helping old people at home. So the crowd from the shops reaches care at home first, and nursing homes and child care later, through a course. These two are not in the model yet, because our group of carers mixes them with work that is open.
+The list has no line for helping old people at home. So the crowd from the shops reaches care at home first, and nursing homes and child care later, through a course. They are not in the model yet: nobody whose numbers we may read says how many carers in each country need the paper.
 
 ### Outside Europe
 
@@ -41,6 +41,38 @@ The list has no line for helping old people at home. So the crowd from the shops
 | China | not read | 3 | [Regulations on nurses](https://www.gov.cn/zwgk/2008-02/04/content_882178.htm), Article 7 |
 | India | 5.5 | 3 | answers of the [medical](https://nmc.org.in/whats-new/download/546) and the [nursing](https://www.indiannursingcouncil.org/uploads/pdf/1776332073108329228369e0ad299177d.pdf) council |
 | United States | 5, **our guess** | 2, **our guess** | [California](https://www.law.cornell.edu/regulations/california/16-CCR-1426) stands in for nurses, Europe's law for doctors |
+
+Eight more large countries, with teachers. **0** means closed, but the law that we read names no number of years.
+
+| Country | Doctors | Nurses | Teachers | Read in |
+| --- | --- | --- | --- | --- |
+| Japan | 6 | 3 | 2 | the laws on [schools](https://laws.e-gov.go.jp/api/1/lawdata/322AC0000000026), [nurses](https://laws.e-gov.go.jp/api/1/lawdata/323AC0000000203) and [teachers](https://laws.e-gov.go.jp/api/1/lawdata/324AC0000000147) |
+| United Kingdom | 0 | 3 | 3 | [Medical Act](https://www.legislation.gov.uk/ukpga/1983/54/section/5), [council of nurses](https://www.nmc.org.uk/globalassets/sitedocuments/standards/2023-pre-reg-standards/part-3-updated-standards-for-pre-registration-nursing-programmes-2023.pdf), [rules for teachers](https://www.legislation.gov.uk/uksi/2003/1662/schedule/2) in England |
+| Türkiye | 6 | 4 | 4 | [courses in health](https://sbu.edu.tr/uploads/3d06468d-523d-f67a-3a3f-3a0814c819c9/hemfakultemevzuatasegitimkosul.pdf), [law on teachers](https://www.mevzuat.gov.tr/mevzuatmetin/1.5.7528.htm) |
+| Mexico | 0 | 0 | 0 | [law on professions](https://www.ordenjuridico.gob.mx/Documentos/Federal/html/wo94137.html), [norm for nursing](https://platiica.economia.gob.mx/wp-content/uploads/sites/2/PDF_Normas_Publicas/019ssa32013.pdf) |
+| Indonesia | not read | not read | 4 | [law on teachers](https://jdih.kemenkeu.go.id/fulltext/2005/14TAHUN2005UU.htm); sites with the law on health turn programs away |
+| Kenya | 6 | 0 | 0 | [council of doctors](https://kmpdc.go.ke/resources/training_curriculums/2025/KMPDC_Curriculum_MBChB_Final_WEB.pdf), [law on nurses](https://extranet.who.int/cpcd/sites/default/files/public_file_repository/KEN_Kenya_The-Nurses-and-Midwives-Act_1983asof2017.pdf), a [newspaper](https://standardmedia.co.ke/education/article/2001563462/tsc-eases-teacher-entry-rules-expands-recognised-qualifications) |
+| Nigeria | 4.5 | 0 | 3 | [council of doctors](https://nigeriahealthwatch.com/wp-content/themes/NigeriaHealthWatch/resources/462.pdf), [law on nurses](https://placng.org/lawsofnigeria/laws/N143.pdf), [colleges for teachers](https://ncce.gov.ng/NCCE-Digitization/minstandard/new_cul_pdf/general_edu.pdf) |
+| Ethiopia | 0 | 0 | 0 | [exam for a licence](https://www.moh.gov.et/sites/default/files/2026-03/1124_2026_Health_Profession_Licensing_Exam_Implementation_Directive1.pdf), a [profile by UNESCO](https://education-profiles.org/node/1438) |
+
+- **0 is not short.** Schools take years there, too: three for a nurse at the [college of the state](https://www.kmtc.ac.ke/images/document/departments/Department-of-Nursing.pdf) in Kenya, six for a doctor at a [university](https://arsiun.edu.et/school-overview/) in Ethiopia. But that is what schools do, not what the law asks.
+- **The law is not always kept.** In 2014 no teacher in Ethiopia had a licence, and the state [planned](https://www.unicef.org/ethiopia/media/1396/file/Education%20Sector%20Development%20Programme%20V%20(ESDP%20V).pdf) that 38% would have one by 2018 (PDF page 41). So more of this work can be open in life than on paper.
+- **Police have no number.** Our group mixes officers with security guards, who need far less.
+
+### Carers in these eight
+
+Laws on children and laws on old and sick people differ. So the group of carers has two parts now. A number goes in only where the law keeps untrained people out of most of that work.
+
+| Country | Children | Old and sick people |
+| --- | --- | --- |
+| Japan | **Closed** in nurseries: [at least two thirds](https://laws.e-gov.go.jp/api/1/lawdata/323M40000100063) of the carers a nursery must have are registered, after [two years of school or an exam](https://laws.e-gov.go.jp/api/1/lawdata/323M40000100011) | Open in homes, with a [basic course within a year](https://jsite.mhlw.go.jp/ishikawa-roudoukyoku/content/contents/001790771.pdf). 130 hours before somebody may wash and dress people at their home |
+| Türkiye | A [certificate](https://www.resmigazete.gov.tr/eskiler/2015/04/20150430-4.htm) in nurseries (Article 28). Nannies: not found | A [certificate](https://www.mevzuat.gov.tr/MevzuatMetin/yonetmelik/7.5.45129.pdf) in care homes (Article 4). Hospitals and families: not found |
+| United Kingdom | Open to helpers in [England](https://assets.publishing.service.gov.uk/media/6a4bc9cbc5aa1b17abab40b5/Early_years_qualification_requirements_and_standards_document_July26.pdf), who may work without a certificate | Open in [England](https://www.cqc.org.uk/guidance-providers/regulations-enforcement/regulation-18-staffing): the employer trains them. The other three countries keep registers that we have not read |
+| Mexico | Not read | Open: the [norm for homes](https://platiica.economia.gob.mx/) asks for training “preferably once a year” |
+| Kenya | Not found | Open: the council of nurses regulates only nurses and midwives, says a [newspaper](https://www.businessdailyafrica.com/bd/lifestyle/careers/kenyans-ditch-other-professions-for-nursing-assistant-courses-5085268) |
+| Indonesia, Nigeria, Ethiopia | Not found | Not found |
+
+So of these eight only Japan gets a number, for children. In Türkiye the certificate binds nurseries and care homes, and we don't know how many carers work elsewhere.
 
 **Carers in the United States: 75 hours.** So says [federal law](https://www.ecfr.gov/current/title-42/chapter-IV/subchapter-G/part-484/subpart-C/section-484.80) for aides of agencies that Medicare or Medicaid pays, and the [same for nursing homes](https://www.ecfr.gov/current/title-42/chapter-IV/subchapter-G/part-483/subpart-D/section-483.152). Families may hire anybody.
 
@@ -79,6 +111,6 @@ The same accounts one edition before, printed by the [commission that advises Co
 
 ## What we don't know
 
-- Closed work in the other countries. For doctors and nurses, 5 and 3 years are a fair stand-in, marked as a guess. In the United States each state has its own law, and the sites with all of them refuse programs.
+- Closed work in the other 140 countries or so. For doctors and nurses, 5 and 3 years are a fair stand-in, marked as a guess. In the United States each state has its own law, and the sites with all of them refuse programs.
 - Whether countries report correctly. Six countries, Greece and Italy among them, report a longer way for nurses than the common law asks.
 - How many places schools of nursing have. That limits who can come, even after years.

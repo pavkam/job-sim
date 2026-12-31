@@ -1,6 +1,6 @@
 import { countryModel } from '../kit/country';
 import { estimatedBy, withRest } from '../kit/estimate';
-import { joined, measured, modelled, months, share, words } from '../kit/number';
+import { joined, measured, modelled, months, share, words, years } from '../kit/number';
 import * as method from '../methods';
 import { floatingCurrency } from '../money/currency';
 import * as note from '../notes';
@@ -139,6 +139,34 @@ export const unitedKingdom = countryModel({
       estimatedBy(method.payByOccupationUsSpread),
     ),
     hours: withRest(table.jobs.hours.GBR, estimatedBy(method.hoursOfGroup)),
+    trainingByLaw: joined(
+      measured(
+        years({ teachers: 3, primary_teach: 3 }),
+        from.gbrTeacherRules.at(
+          'Schedule 2, paragraph 7: a first degree and a course of teacher training',
+          2026,
+          'England, for schools of the state. The law names a degree, not years: 360 credits at 120 in a usual year (credit framework of the Quality Assurance Agency, PDF pages 15 and 29). Academies and private schools may take others',
+        ),
+        method.trainingByLaw,
+      ),
+      measured(
+        years({ doctors: 0 }),
+        from.gbrMedicalAct.at(
+          'Section 5; its subsection (2A) was taken out on 31 December 2020',
+          2026,
+          'Only a doctor on the register may practise. It names no number of years. Until 2020 the common law of Europe held here, with five years',
+        ),
+        method.trainingByLaw,
+      ),
+      measured(
+        years({ nurses: 3 }),
+        from.gbrNursingStandards.at(
+          'Part 3, standard 2.12, PDF page 9: at least three academic years and 4,600 hours',
+          2026,
+        ),
+        method.trainingByLaw,
+      ),
+    ),
     byIsco: by.jobs.byIsco.of(
       {
         '1': 5_569_271,

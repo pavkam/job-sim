@@ -308,22 +308,6 @@ export const republicOfTheCongo = countryModel({
       { other: 0.1481, EUR: 0.05727, USD: 0.7947 },
       2025,
     ),
-    agreements: by.abroad.agreements.wtoRta.of(
-      { afcfta: 2019, cemac: 1999, china_congo: 2026 },
-      2026,
-      {
-        at: words(
-          'Export of all agreements, sheet 1, RTA ID ',
-          { afcfta: '1086,', cemac: '95,', china_congo: '1365,' },
-          ' columns Current signatories, Type and Entry into Force',
-        ),
-        note: {
-          afcfta: 'African Continental Free Trade Area (AfCFTA): free trade in goods.',
-          cemac: 'Economic and Monetary Community of Central Africa (CEMAC): a customs union.',
-          china_congo: 'China - Congo: free trade in goods.',
-        },
-      },
-    ),
   },
 
   links: {

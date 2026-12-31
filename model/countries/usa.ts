@@ -628,6 +628,7 @@ export const usa = countryModel({
     holdsBondsOf: table.links.holdsBondsOf.USA,
     holdsSharesOf: table.links.holdsSharesOf.USA,
     ownsCompaniesIn: table.links.ownsCompaniesIn.USA,
+    profitsControlledFrom: estimatedBy(method.profitOwnerStock),
     banksLendTo: table.links.banksLendTo.USA,
     paysCustomsTo: table.links.paysCustomsTo.USA,
   },

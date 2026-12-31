@@ -525,6 +525,7 @@ export const czechRepublic = countryModel({
     holdsBondsOf: table.links.holdsBondsOf.CZE,
     holdsSharesOf: table.links.holdsSharesOf.CZE,
     ownsCompaniesIn: table.links.ownsCompaniesIn.CZE,
+    profitsControlledFrom: table.links.profitsControlledFrom.CZE,
   },
 
   // What the country makes

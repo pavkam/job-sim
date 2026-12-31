@@ -414,7 +414,10 @@ export const china = countryModel({
     ),
     countryOwnsAbroadIn: estimatedBy(method.currencySharesFilled),
     countryOwesAbroadIn: estimatedBy(method.currencySharesFilled),
-    agreements: table.abroad.agreements.CHN,
+    agreements: by.abroad.agreements.nzTradeAgreements.of({ china_new_zealand: 2008 }, 2026, {
+      at: 'www.mfat.govt.nz/en/trade/free-trade-agreements/free-trade-agreements-in-force/nz-china-free-trade-agreement/overview, "was signed and entered into force in 2008"',
+      note: 'China - New Zealand: free trade in goods.',
+    }),
   },
 
   links: {

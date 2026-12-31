@@ -399,35 +399,7 @@ export const montenegro = countryModel({
     ),
     countryOwnsAbroadIn: estimatedBy(method.currencySharesFilled),
     countryOwesAbroadIn: estimatedBy(method.currencySharesFilled),
-    agreements: joined(
-      by.abroad.agreements.wtoRta.of(
-        { cefta: 2007, efta_montenegro: 2012, turkey_montenegro: 2010, ukraine_montenegro: 2013 },
-        2026,
-        {
-          at: words(
-            'Export of all agreements, sheet 1, RTA ID ',
-            {
-              cefta: '4,',
-              efta_montenegro: '765,',
-              turkey_montenegro: '708,',
-              ukraine_montenegro: '868,',
-            },
-            ' columns Current signatories, Type and Entry into Force',
-          ),
-          note: words(
-            '',
-            {
-              cefta: 'Central European Free Trade Agreement (CEFTA) 2006:',
-              efta_montenegro: 'EFTA - Montenegro:',
-              turkey_montenegro: 'Türkiye - Montenegro:',
-              ukraine_montenegro: 'Ukraine - Montenegro:',
-            },
-            ' free trade in goods.',
-          ),
-        },
-      ),
-      by.abroad.agreements.ecTradeAgreements.of({ eu_montenegro: 2010 }, 2026),
-    ),
+    agreements: by.abroad.agreements.ecTradeAgreements.of({ eu_montenegro: 2010 }, 2026),
   },
 
   links: {

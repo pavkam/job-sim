@@ -119,6 +119,20 @@ describe('a state that answers, in a run', () => {
     'SA2 with a bank that answers: $where, $name',
     settles,
   );
+  // Theory: who sees for years that a low rate stays no longer counts on its end, so the state spends what it saves on interest and stops
+  // paying back. Said before it was run (expected-path.md): not in Brazil, whose law leaves interest out.
+  const LEARNED = FREE.map(one => ({
+    ...one,
+    rules: { ...one.rules, rate: 'is learned' } as const,
+  }));
+  it.each(LEARNED.filter(({ where }) => where !== 'BRA'))(
+    'SA9 where people learn that a rate stays its debt comes to rest: $where, $name',
+    settles,
+  );
+  it.fails.each(LEARNED.filter(({ where }) => where === 'BRA'))(
+    'SA9 where people learn that a rate stays its debt comes to rest: $where, $name',
+    settles,
+  );
 
   // Identity: what the state takes and pays differently in a month is what its rule decides from the books of the month before, read here
   // from the run alone, with its own answer left out of what it lost. The bank is held, so no loan costs more by its rate.

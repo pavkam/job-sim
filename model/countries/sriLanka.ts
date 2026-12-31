@@ -409,39 +409,6 @@ export const sriLanka = countryModel({
     ),
     countryOwnsAbroadIn: estimatedBy(method.currencySharesFilled),
     countryOwesAbroadIn: estimatedBy(method.currencySharesFilled),
-    agreements: by.abroad.agreements.wtoRta.of(
-      {
-        apta: 1976,
-        gstp: 1989,
-        india_sri_lanka: 2000,
-        pakistan_sri_lanka: 2005,
-        safta: 2006,
-        sapta: 1995,
-      },
-      2026,
-      {
-        at: words(
-          'Export of all agreements, sheet 1, RTA ID ',
-          {
-            apta: '140,',
-            gstp: '146,',
-            india_sri_lanka: '72,',
-            pakistan_sri_lanka: '561,',
-            safta: '188,',
-            sapta: '124,',
-          },
-          ' columns Current signatories, Type and Entry into Force',
-        ),
-        note: {
-          apta: 'Asia Pacific Trade Agreement (APTA): lower customs on some goods.',
-          gstp: 'Global System of Trade Preferences among Developing Countries (GSTP): lower customs on some goods.',
-          india_sri_lanka: 'India - Sri Lanka: free trade in goods.',
-          pakistan_sri_lanka: 'Pakistan - Sri Lanka: free trade in goods.',
-          safta: 'South Asian Free Trade Agreement (SAFTA): free trade in goods.',
-          sapta: 'South Asian Preferential Trade Arrangement (SAPTA): lower customs on some goods.',
-        },
-      },
-    ),
   },
 
   links: {

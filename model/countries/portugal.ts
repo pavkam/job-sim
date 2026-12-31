@@ -467,6 +467,7 @@ export const portugal = countryModel({
     holdsBondsOf: table.links.holdsBondsOf.PRT,
     holdsSharesOf: table.links.holdsSharesOf.PRT,
     ownsCompaniesIn: table.links.ownsCompaniesIn.PRT,
+    profitsControlledFrom: table.links.profitsControlledFrom.PRT,
     banksLendTo: by.links.banksLendTo.bisLbs.of({ other: 33_080_000_000 }, 2025, {
       at: 'WS_LBS_D_PUB, 2025-Q4, stocks, claims, loans and deposits (G), reporting PT, all countries (5J)',
       note: 'This country publishes only the total, not the borrowers. All pairs come to 33.1 billion dollars. All loans and deposits abroad of the whole country, not only of banks, are 154.7 billion dollars in the record by kind (2025).',

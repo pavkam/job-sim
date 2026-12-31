@@ -397,58 +397,12 @@ export const elSalvador = countryModel({
     countryOwnsAbroadIn: estimatedBy(method.currencySharesFilled),
     countryOwesAbroadIn: estimatedBy(method.currencySharesFilled),
     agreements: joined(
-      by.abroad.agreements.wtoRta.of(
-        {
-          cacm: 1961,
-          chile_el_salvador: 2002,
-          colombia_northern_triangle: 2010,
-          dominican_republic_central_america: 2001,
-          el_salvador_cuba: 2012,
-          el_salvador_ecuador: 2017,
-          korea_central_america: 2020,
-          mexico_central_america: 2012,
-          panama_el_salvador: 2003,
-        },
-        2026,
-        {
-          at: words(
-            'Export of all agreements, sheet 1, RTA ID ',
-            {
-              cacm: '151,',
-              chile_el_salvador: '55,',
-              colombia_northern_triangle: '755,',
-              dominican_republic_central_america: '764,',
-              el_salvador_cuba: '881,',
-              el_salvador_ecuador: '1048,',
-              korea_central_america: '901,',
-              mexico_central_america: '863,',
-              panama_el_salvador: '39,',
-            },
-            ' columns Current signatories, Type and Entry into Force',
-          ),
-          note: {
-            cacm: 'Central American Common Market (CACM): a customs union.',
-            chile_el_salvador:
-              'Chile - El Salvador (Chile - Central America): free trade in goods.',
-            colombia_northern_triangle:
-              'Colombia - Northern Triangle (El Salvador, Guatemala, Honduras): free trade in goods.',
-            dominican_republic_central_america:
-              'Dominican Republic - Central America: free trade in goods.',
-            el_salvador_cuba: 'El Salvador - Cuba: lower customs on some goods.',
-            el_salvador_ecuador: 'El Salvador - Ecuador: lower customs on some goods.',
-            korea_central_america: 'Korea, Republic of - Central America: free trade in goods.',
-            mexico_central_america: 'Mexico - Central America: free trade in goods.',
-            panama_el_salvador:
-              'Panama - El Salvador (Panama - Central America): free trade in goods.',
-          },
-        },
-      ),
       by.abroad.agreements.usaTradeAgreements.of({ cafta_dr: 2006 }, 2026),
       by.abroad.agreements.ecTradeAgreements.of({ eu_central_america: 2013 }, 2026, {
-        note: note.inTradeAgreement60,
+        note: note.inTradeAgreement11,
       }),
       by.abroad.agreements.ukPreferentialTariffs.of({ uk_central_america: 2021 }, 2026, {
-        note: note.inTradeAgreement126,
+        note: note.inTradeAgreement54,
       }),
     ),
   },

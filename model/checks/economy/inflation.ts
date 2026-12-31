@@ -644,5 +644,7 @@ export const inflation: readonly Check[] = [
     '2026-12-30',
     "The statistics office has prices 1.31% higher in December 2025 than a year before; the IMF's 1.66% is the average of the whole year over the year before, which also counts the higher months early in 2025.",
     from.dgbasCpi202512,
-  ).with(['value', 'off'], { TWN: [0.0131, 26.6] }),
+  )
+    .own()
+    .with(['value', 'off'], { TWN: [0.0131, 26.6] }),
 ];

@@ -1,6 +1,6 @@
 import { countryModel } from '../kit/country';
 import { estimatedBy, withRest } from '../kit/estimate';
-import { joined, measured, months, share, words } from '../kit/number';
+import { joined, measured, months, share, words, years } from '../kit/number';
 import * as method from '../methods';
 import { floatingCurrency } from '../money/currency';
 import * as note from '../notes';
@@ -101,6 +101,7 @@ export const indonesia = countryModel({
     bornAbroadByGroup: estimatedBy(method.migrantsByGroup),
     withoutCitizenshipByGroup: estimatedBy(method.migrantsByGroup),
     ageWithoutCitizenship: estimatedBy(method.noncitizenAge),
+    lowestPay: estimatedBy(method.minimumLowest),
     fullTimeHours: estimatedBy(method.fullTimeHoursByBands),
     payWhereTheyCameFrom: estimatedBy(method.migrantsHome),
     workWhereTheyCameFrom: estimatedBy(method.migrantsHome),
@@ -119,6 +120,15 @@ export const indonesia = countryModel({
     ),
     pay: estimatedBy(method.payByOccupationUsSpread, method.healthPayRelation),
     hours: withRest(table.jobs.hours.IDN, estimatedBy(method.hoursOfGroup)),
+    trainingByLaw: measured(
+      years({ teachers: 4, primary_teach: 4 }),
+      from.idnTeacherLaw.at(
+        'Article 9: a first degree or a diploma IV',
+        2026,
+        'Four years, as the name of the diploma says. A certificate as a teacher comes on top',
+      ),
+      method.trainingByLaw,
+    ),
     byIsco: by.jobs.byIsco.of(
       {
         '1': 3_111_057,
@@ -447,7 +457,6 @@ export const indonesia = countryModel({
         ),
       },
     ),
-    agreements: table.abroad.agreements.IDN,
   },
 
   links: {

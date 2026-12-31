@@ -1,4 +1,5 @@
 /** Output by kind of business: what is asked for, less what can't be made, and GDP and profits from it. */
+import { takenOfSales } from './informal';
 import type { Book } from './book';
 import type { CareInRun } from './careBought';
 import type { Goods } from './gapSeen';
@@ -8,6 +9,7 @@ import { BUYERS, EVERYONE, type PeopleNow, type Wanted } from './month';
 import { sumOf } from './numbers';
 import type { Employed } from './ownWork';
 import type { Start } from './start';
+import { beyondNormal } from './staffing';
 import { basicPartOf, splitTiers, type Tier, type TierSales } from './tiers';
 
 const GROUPS = 8;
@@ -41,6 +43,8 @@ export interface OutputSetup {
    * Jobs whose work machines do leave it whole.
    */
   readonly left: Float64Array;
+  /** Written here: what people in new jobs make in each kind of business, a part of what it made at the start. */
+  readonly newJobs: Float64Array;
   /** New places open where customers wait (openDoors.ts). */
   readonly placesOpen: boolean;
   /** Sales weighted by people as in `jobSales`, by month, for what each sector makes. */
@@ -81,7 +85,10 @@ export interface Output {
    * isn't among them. `byHired` is what people make who were hired beyond the start because more was asked for: it is in neither.
    * `perPerson` is what one more person would make, 1 as one at the start. For the central bank under the new rules.
    */
-  unmade(): Pick<Goods, 'goods' | 'byHired' | 'byLetGo' | 'waiting' | 'hires' | 'perPerson'>;
+  unmade(): Pick<
+    Goods,
+    'goods' | 'byHired' | 'byLetGo' | 'waiting' | 'hires' | 'perPerson' | 'fuller'
+  >;
 }
 
 /**
@@ -130,6 +137,7 @@ export function beginOutput(setup: OutputSetup): Output {
       waiting: 0,
       hires: setup.hiring !== undefined,
       perPerson: 1,
+      fuller: 0,
     },
   };
   const savedBy = new Float64Array(setup.sectors.count);
@@ -208,6 +216,8 @@ export function beginOutput(setup: OutputSetup): Output {
     let gap = 0;
     let unmade = 0;
     let perPerson = 0;
+    /** What people hired for customers make beyond as many in new places, and those let go beyond as many in places that shut. */
+    let fuller = 0;
     /** What the machines cost that come along with people hired for customers. No pay is saved on them, so no price falls for them. */
     let machinesMore = 0;
     at.lessDone = now.lessDone;
@@ -221,7 +231,9 @@ export function beginOutput(setup: OutputSetup): Output {
       for (let b = 0; b < BUYERS; b++) {
         bought += wanted.byBuyer[b]! * setup.start.byBuyer[b]![s]!;
       }
-      const instead = -toInformal * setup.start.byBuyer[EVERYONE]![s]!;
+      const instead = wanted.informalNetIn
+        ? -takenOfSales(wanted.informalNetIn[s]!, setup.gdp0 * setup.sectors.valueAdded[s]!)
+        : -toInformal * setup.start.byBuyer[EVERYONE]![s]!;
       bought += instead;
       const move =
         bought +
@@ -289,6 +301,8 @@ export function beginOutput(setup: OutputSetup): Output {
       let extra = 0;
       let grown = 0;
       let empty = 0;
+      /** The same for all who came or went because of customers, with those whom doors brought along. */
+      let staffMoved = 0;
       for (let g = 0; g < GROUPS; g++) {
         const value = setup.sectors.jobs[s * GROUPS + g]! * setup.sectors.pay[s * GROUPS + g]!;
         work += value;
@@ -306,9 +320,11 @@ export function beginOutput(setup: OutputSetup): Output {
           // Below zero, more people came back than had left: companies grow because they sell more. Hiring because pay fell
           // adds nothing, those people stand in for machines.
           if (hiring) {
-            const here = hiring.staff[s * GROUPS + g]! * setup.sectors.pay[s * GROUPS + g]!;
+            const each = setup.sectors.pay[s * GROUPS + g]! * hiring.against(s);
+            const here = hiring.serving[s * GROUPS + g]! * each;
             grown += Math.max(0, here);
             empty += Math.max(0, -here);
+            staffMoved += hiring.staff[s * GROUPS + g]! * each;
           } else {
             grown +=
               (value * Math.max(0, -setup.lostToSales[g]!) * (employed?.takesMore(s, g) ?? 1)) /
@@ -322,6 +338,7 @@ export function beginOutput(setup: OutputSetup): Output {
       at.work = work;
       at.missing = missing;
       at.extra = extra;
+      setup.newJobs[s] = work > 0 ? extra / work : 0;
       at.grown = grown;
       // Pay of the jobs gone to the shock whose work is still done: what it costs less to make what is sold.
       saved += outputKept * missing;
@@ -333,7 +350,7 @@ export function beginOutput(setup: OutputSetup): Output {
           lost: missing / work,
           ofGroup: goneOfGroup,
           machineCost: doneByMachines > 0 ? byMachinesHere / doneByMachines : 0,
-          newJobs: extra / work,
+          newJobs: setup.newJobs[s]!,
         });
       }
       const staffing = hiring?.staffing(s);
@@ -341,7 +358,19 @@ export function beginOutput(setup: OutputSetup): Output {
       industries[s]!.make(setup.sales[s]!, at, outputKept, made);
       machinesMore += staffing ? (made.growth * byMachinesHere) / staffing.canMake : 0;
       const { byPeople } = industries[s]!;
-      perPerson += setup.sectors.valueAdded[s]! * byPeople * at.perPerson;
+      // In a normal year a kind needs its part of the staff for the doors, whoever is idle now.
+      const inNewPlace = staffing?.onAverage ?? 1;
+      perPerson += setup.sectors.valueAdded[s]! * byPeople * inNewPlace;
+      if (inNewPlace < at.perPerson && work > 0) {
+        fuller +=
+          (setup.sectors.valueAdded[s]! *
+            byPeople *
+            beyondNormal(
+              { onAverage: inNewPlace, each: at.perPerson },
+              { serving: grown - empty, all: staffMoved },
+            )) /
+          work;
+      }
       const { less, more, growth, undone } = made;
       // What is left of its places, for those who work there: a home that stands serves no customer of an agent.
       setup.left[s] = 1 - less / byPeople;
@@ -400,6 +429,7 @@ export function beginOutput(setup: OutputSetup): Output {
       waiting: shortage,
       hires: hiring !== undefined,
       perPerson: hiring || industries.some(({ byPeople }) => byPeople < 1) ? perPerson : 1,
+      fuller,
     };
     state.savedPay = saved - machines;
     state.machines = machines;
@@ -431,6 +461,7 @@ export function beginOutput(setup: OutputSetup): Output {
       prices: byPrices,
       debts: byDebts,
       benefits: wanted.byBenefits,
+      owned: wanted.byOwned,
       shortage: (-missingGoods * forHomes) / buyers,
       unrest: (-damage * forHomes) / buyers,
     });

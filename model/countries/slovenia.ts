@@ -476,6 +476,7 @@ export const slovenia = countryModel({
     holdsBondsOf: table.links.holdsBondsOf.SVN,
     holdsSharesOf: table.links.holdsSharesOf.SVN,
     ownsCompaniesIn: table.links.ownsCompaniesIn.SVN,
+    profitsControlledFrom: table.links.profitsControlledFrom.SVN,
   },
 
   // What the country makes

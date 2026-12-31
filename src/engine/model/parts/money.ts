@@ -81,7 +81,13 @@ export function beginPrices(
     profitsSent: () => society.profitsSent(),
     likeThis: () => alike(ownCurrency(rateAbroad ?? 0)),
   });
-  const { onePrice, wishedAbroad, priceAbroad } = dealings;
+  const { onePrice, wishedAbroad, bankAbroad, priceAbroad } = dealings;
+  const byThePath = probe?.newRules?.moneys === 'by the path';
+  if (byThePath && !probe?.newRules?.rate) {
+    throw new Error(
+      'What a money is worth goes by the path of the rate: turn on `rate` with `moneys`',
+    );
+  }
   const currency = beginMoney(definition.money.currency, {
     abroad: () => abroad?.bank,
     effects,
@@ -93,7 +99,7 @@ export function beginPrices(
     ...(abroad === undefined &&
       !alone &&
       !probe?.others &&
-      rateAbroad !== undefined && { rateAbroad, wishedAbroad }),
+      rateAbroad !== undefined && { rateAbroad, wishedAbroad, bankAbroad }),
     unemployment0: base.unemploymentRate,
     payShare: start.labourIncome / gdp0,
     usualRise,
@@ -117,6 +123,7 @@ export function beginPrices(
         gapFades: fact('slump_months'),
       },
     }),
+    ...(byThePath && { tradeMonths: effects.lag('trade_price_years') }),
     ...(probe?.newRules?.bankCounts && { unmade: () => made.unmade() }),
     looksAhead: probe?.newRules?.bankPrices !== undefined,
     ...(probe?.pricesTimes !== undefined && { pricesTimes: probe.pricesTimes }),

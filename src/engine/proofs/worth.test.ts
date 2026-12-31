@@ -95,6 +95,31 @@ describe('what moneys are worth', () => {
     );
   });
 
+  // The mean of the others goes by what each trades. So where a border lies changes nothing (X13).
+  it('X13 two halves of a country with the same news move as the whole does, and nobody else notices', () => {
+    for (const { seed, told } of CASES) {
+      const whole = logs(linkMoneys(MONEYS, TRADE)(told));
+      const { gdp, surplus, room, gap, holds, ...news } = told[5]!;
+      const half = {
+        ...news,
+        gdp: gdp / 2,
+        surplus: surplus / 2,
+        room: room / 2,
+        gap: gap / 2,
+        holds: holds / 2,
+      };
+      const parted = logs(
+        linkMoneys(
+          [...MONEYS, MONEYS[5]!],
+          [...TRADE.with(5, TRADE[5]! / 2), TRADE[5]! / 2],
+        )([...told.with(5, half), half]),
+      );
+      [...whole, whole[5]!].forEach((value, k) =>
+        expect(parted[k], `seed ${seed}, money ${k}`).toBeCloseTo(value, 12),
+      );
+    }
+  });
+
   // Accounting: one money has one price, whoever pays with it (X3).
   it('X3 all who share a money, use it or hold on to it have its worth, and a basket stays with the average', () => {
     for (const { seed, told } of CASES) {

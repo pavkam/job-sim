@@ -423,26 +423,6 @@ export const albania = countryModel({
       2025,
     ),
     agreements: joined(
-      by.abroad.agreements.wtoRta.of(
-        { cefta: 2007, efta_albania: 2010, turkey_albania: 2008 },
-        2026,
-        {
-          at: words(
-            'Export of all agreements, sheet 1, RTA ID ',
-            { cefta: '4,', efta_albania: '600,', turkey_albania: '560,' },
-            ' columns Current signatories, Type and Entry into Force',
-          ),
-          note: words(
-            '',
-            {
-              cefta: 'Central European Free Trade Agreement (CEFTA) 2006:',
-              efta_albania: 'EFTA - Albania:',
-              turkey_albania: 'Türkiye - Albania:',
-            },
-            ' free trade in goods.',
-          ),
-        },
-      ),
       by.abroad.agreements.ecTradeAgreements.of({ eu_albania: 2009 }, 2026),
       by.abroad.agreements.ukPreferentialTariffs.of({ uk_albania: 2021 }, 2026),
     ),

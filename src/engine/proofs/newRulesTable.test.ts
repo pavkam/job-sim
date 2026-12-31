@@ -20,12 +20,13 @@ import { holds } from '../model/centralBank';
 import { definitionOf, type CountryDefinition } from '../model/define';
 import { hiringLacks } from '../model/hiringHere';
 import { beginRun, simulate } from '../model/run';
+import { stateAnswersLack } from '../model/stateAnswersOf';
 import type { Abroad, NewRules, Probe, Simulation } from '../model/simulation';
 import { NOTHING_MOVED } from '../model/worth';
 import { TAXONOMY } from '../taxonomy';
 import { beginWorld } from '../world';
 import { NEW_RULES, openProofs } from './cases';
-import { cannotBe, fewerOutOfWork, moreThanAdded } from './tableChecks';
+import { cannotBe, fewerOutOfWork, moreThanAdded, runsAway } from './tableChecks';
 
 const ROOT = join(import.meta.dirname, '../../..');
 const { library, places } = openProofs(path =>
@@ -53,6 +54,16 @@ interface Held {
   /** Whose money is worth as much as at the start. */
   readonly money?: string;
 }
+/** Whole places close and open too (openDoors.ts). Without it one strength for all says how many jobs follow what is sold. */
+const PLACES = 'places close too';
+/**
+ * The state's answer to lost taxes: it closes its books by its own law, and without one within so many years. Only by name in TABLE_SETS:
+ * where all states save at once GDP falls off a cliff, and nobody can say yet whether that is theory or a fault. Without these runs the page says so.
+ */
+const CLOSES = [
+  ['books closed within 1 year', 'soon'],
+  ['books closed within 7 years', 'late'],
+] as const;
 const end = (
   name: string,
   rules: NewRules | undefined,
@@ -64,6 +75,8 @@ const end = (
     [`${name}, all of it`, { ...on, shortSpend: 'all of it' }],
     [`${name}, spent as at the other`, { ...on, lasting: other?.lasting }],
     [`${name}, nobody hired for who waits`, { ...on, hiring: undefined }],
+    [`${name}, ${PLACES}`, { ...on, closing: 'whole places' }],
+    ...CLOSES.map(([more, state]) => [`${name}, ${more}`, { ...on, state }] as const),
     [`${name}, no bank moves`, on, { bank: 'every bank' }],
     ...EXPLAINED.flatMap(where => [
       [`${name}, only ${where} holds`, on, { bank: where }] as const,
@@ -87,7 +100,7 @@ const withMoneyStill = (abroad: Abroad): Abroad =>
   Object.create(abroad, { worth: { value: abroad.worth?.map(() => NOTHING_MOVED) } }) as Abroad;
 const WANTED =
   TABLE_SETS === 'every'
-    ? SETS.map(([name]) => name)
+    ? SETS.map(([name]) => name).filter(name => !CLOSES.some(([more]) => name.endsWith(more)))
     : (TABLE_SETS ?? 'today;comes back;stays').split(';');
 
 const LEVELS: readonly MetricId[] = [
@@ -189,9 +202,10 @@ const storyOf = (country: Country, kept: number): Scenario => {
 };
 /** The set as it can be on in this country. */
 const probeOf = (country: Country, rules: NewRules | undefined): Probe | undefined => {
-  const { hiring, ...others } = rules ?? {};
+  const { hiring, state, ...others } = rules ?? {};
   const known = hiring && hiringLacks(country).length === 0;
-  return rules && { newRules: { ...others, ...(known && { hiring }) } };
+  const lawKnown = state && stateAnswersLack(country).length === 0;
+  return rules && { newRules: { ...others, ...(known && { hiring }), ...(lawKnown && { state }) } };
 };
 const strengths = async (): Promise<Awaited<ReturnType<typeof library.effects>>> =>
   (await library.effects()).map(effect =>
@@ -431,6 +445,36 @@ describe.runIf(TABLE_OUT && TABLE_PAGE)('the page of the table', () => {
     };
     const shown = (value: number | undefined): string =>
       value === undefined ? 'not run' : percent(value);
+    /** Whose debt or rate rises ever faster in this set. */
+    const awayIn = (set: string): (readonly [string, readonly string[]])[] =>
+      wheres.flatMap(where => {
+        const line = at.get(`${where} ${set}`);
+        const what = line && 'gdp' in line ? runsAway(line) : [];
+        return what.length > 0 ? [[where, what] as const] : [];
+      });
+    const partOfWorld = (some: readonly string[]): number => {
+      const sizeOf = (of: readonly string[]): number =>
+        of.reduce((sum, where) => {
+          const line = at.get(`${where} today`);
+          return sum + (line && 'gdp' in line ? line.gdp0 : 0);
+        }, 0);
+      return sizeOf(some) / sizeOf(wheres);
+    };
+    const lawUnknown = countries
+      .filter(country => wheres.includes(country.iso3) && stateAnswersLack(country).length > 0)
+      .map(({ iso3 }) => iso3);
+    const STATE_SETS = ['comes back', 'stays'].flatMap(name => [
+      name,
+      ...CLOSES.map(([more]) => `${name}, ${more}`),
+    ]);
+    const stateRuns = lines.some(({ set }) => CLOSES.some(([more]) => set.endsWith(more)));
+    const PLACE_SETS = ['comes back', 'stays'].flatMap(name => [name, `${name}, ${PLACES}`]);
+    const gdpAnd = (where: string, set: string, other: 'publicDebt' | 'employed'): string => {
+      const line = at.get(`${where} ${set}`);
+      return line && 'gdp' in line
+        ? `${percent(line.gdp.at(-1)!)} (${percent(line[other].at(-1)!)})`
+        : 'not run';
+    };
     const doubts = CORNERS.flatMap(([name, set]) =>
       wheres.flatMap(where => {
         const line = at.get(`${where} ${set}`);
@@ -547,10 +591,9 @@ describe.runIf(TABLE_OUT && TABLE_PAGE)('the page of the table', () => {
       '',
       'What is missing for all of them:',
       '',
-      '- The state doesn’t answer lost taxes yet. It borrows, whatever its law says.',
+      '- In the tables the state doesn’t answer lost taxes. It borrows for ever, whatever its law says. We left its answer out on purpose: where all states save at once GDP falls off a cliff in some runs, and nobody can say yet whether that is theory or a fault.',
       '- Child care that closes when fewer parents work isn’t in it.',
-      '- Hiring and the closing of whole places don’t run together yet. So nothing is said here about shocks that take output too.',
-      '- 386 of 3,291 numbers on how many work for themselves, by kind of business, are wrong, in 117 countries and other places: an empty cell of a survey was read as nobody. The new rules read them. They are being mended, and then all of this runs again.',
+      '- Whole places that close and open are in a part of their own below, and not in the other tables. Nothing is said here yet about shocks that take output too.',
       '- The bank reckons with what past studies say that its rate does to GDP, the same for every country, and not with what it does in this engine.',
       '- Homes, offices and shops still count as gone with the jobs of those who manage them. The rule that lets them stand isn’t in this set yet.',
       '- How the bank goes too far, and what its money is worth while it is at its floor, is still being looked at.',
@@ -566,6 +609,15 @@ describe.runIf(TABLE_OUT && TABLE_PAGE)('the page of the table', () => {
           `| ${set} | ${[4, 9, -1].map(k => shown(ofWorld(at, set, k, 'gdp'))).join(' | ')} | ${shown(ofWorld(alone, set, -1, 'gdp'))} | ${shown(ofWorld(at, set, -1, 'employed'))} |`,
       ),
       '',
+      ...['comes back', 'stays'].flatMap(set => {
+        const some = awayIn(set).map(([where]) => where);
+        return some.length > 0
+          ? [
+              `In "${set}" the state’s debt or the bank’s rate rises ever faster in ${some.length} countries with ${(100 * partOfWorld(some)).toFixed(1)}% of the world’s GDP. They are counted in the row, but their numbers say when the story stops and not where they end.`,
+              '',
+            ]
+          : [];
+      }),
       '### From the lowest to the highest',
       '',
       'Theory leaves two things open. What do people expect of the bank’s rate: that it comes back as jobs do, or that it stays? And who gets a gain that lasts, do all spend it alike, or do the richest pile it up? So there are four answers, the lowest and the highest in bold. This isn’t the whole range: how readily people move spending to a later year matters as much, see "What else theory leaves open". GDP after 19 years.',
@@ -574,6 +626,54 @@ describe.runIf(TABLE_OUT && TABLE_PAGE)('the page of the table', () => {
       `| --- | ${CORNERS.map(() => '---').join(' | ')} |`,
       corners('**The world**', set => ofWorld(at, set, -1, 'gdp')),
       ...all.map(where => corners(names.get(where)!, set => gdpAt(where, set))),
+      '',
+      '## When whole places close',
+      '',
+      'Above, one strength for all kinds of business says how many jobs follow what is sold. Here places close when their lease or their money ends and new ones open where customers are, and part of the staff is there as long as the doors are open. GDP after 19 years, and jobs in brackets.',
+      '',
+      `| Country | ${PLACE_SETS.join(' | ')} |`,
+      `| --- | ${PLACE_SETS.map(() => '---').join(' | ')} |`,
+      `| **The world** | ${PLACE_SETS.map(set => `${shown(ofWorld(at, set, -1, 'gdp'))} (${shown(ofWorld(at, set, -1, 'employed'))})`).join(' | ')} |`,
+      ...all.map(
+        where =>
+          `| ${names.get(where)} | ${PLACE_SETS.map(set => gdpAnd(where, set, 'employed')).join(' | ')} |`,
+      ),
+      '',
+      ...(stateRuns
+        ? [
+            '## What the state does about lost taxes',
+            '',
+            `In the tables above the state borrows for ever. Here it closes its books by its own law, and where that names no time within 1 or within 7 years: it pays people less, buys less and asks more tax. GDP after 19 years, and in brackets the state’s debt in points of GDP. For ${lawUnknown.length} countries nobody has collected what this needs, so there the state goes on borrowing${
+              all.some(where => lawUnknown.includes(where))
+                ? `, among them ${all
+                    .filter(where => lawUnknown.includes(where))
+                    .map(where => names.get(where))
+                    .join(', ')}`
+                : ''
+            }.`,
+            '',
+            `| Country | ${STATE_SETS.join(' | ')} |`,
+            `| --- | ${STATE_SETS.map(() => '---').join(' | ')} |`,
+            `| **The world** | ${STATE_SETS.map(set => shown(ofWorld(at, set, -1, 'gdp'))).join(' | ')} |`,
+            ...all
+              .filter(where => !lawUnknown.includes(where))
+              .map(
+                where =>
+                  `| ${names.get(where)} | ${STATE_SETS.map(set => gdpAnd(where, set, 'publicDebt')).join(' | ')} |`,
+              ),
+            '',
+          ]
+        : []),
+      '### Where debt or the rate runs away',
+      '',
+      'It rises by more than a point of GDP a year, or the rate by more than half a point, and faster in the last five years than in the five before. Both limits are our judgement. A state that owes more pays more interest, people spend it, goods run short and the bank raises its rate, which costs the state more again. No country goes on like that, so these are no results.',
+      '',
+      ...[...new Set([...PLACE_SETS, ...(stateRuns ? STATE_SETS : [])])].flatMap(set => {
+        const some = awayIn(set);
+        return [
+          `- **${set}:** ${some.length === 0 ? 'none.' : `${some.map(([where, what]) => `${names.get(where)} (${what.join(', ')})`).join('; ')}.`}`,
+        ];
+      }),
       '',
       '## Hard to believe',
       '',

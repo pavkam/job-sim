@@ -56,7 +56,7 @@ const idle = ({ metrics: { unemploymentRate: rate } }: Run, month: number): numb
 /** The last five years of a run. */
 const atTheEnd = (run: Run): number[] => Array.from({ length: 60 }, (_, k) => run.months - 59 + k);
 
-// On top of all other new rules. It isn't among them yet, since it doesn't run together with closing.
+// On top of all other new rules, without closing. Both together: hiringAndClosing.test.ts.
 describe.each(NEW_RULES)('hiring where customers wait, the rate $rate', others => {
   const newRules = { ...others, hiring: 'where customers wait' } as const;
   // Theory: one more person brings a company what customers pay for the work, and costs it the pay and the hiring. While customers wait

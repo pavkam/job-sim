@@ -25,5 +25,7 @@ export const fundPays: readonly Check[] = [
     'researcher-3',
     '2026-12-29',
     'Re-read: section 1.6, "Revised FY2025 NIRC is $27.53 billion ... makes up 17.4% of Total Revenue".',
-  ).of({ SGP: 'whole' }),
+  )
+    .own()
+    .of({ SGP: 'whole' }),
 ];

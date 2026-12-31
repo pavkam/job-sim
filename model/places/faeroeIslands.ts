@@ -140,38 +140,6 @@ export const faeroeIslands = placeOnMap({
       by.abroad.agreements.ecTradeAgreements.of({ eu_faroe_islands: 1997 }, 2026, {
         note: 'EU - Faroe Islands: free trade in goods.',
       }),
-      by.abroad.agreements.wtoRta.of(
-        {
-          faroe_islands_norway: 1993,
-          faroe_islands_switzerland_liechtenstein: 1995,
-          iceland_faroe_islands: 2006,
-          turkey_faroe_islands: 2017,
-        },
-        2026,
-        {
-          at: words(
-            'Export of all agreements, sheet 1, RTA ID ',
-            {
-              faroe_islands_norway: '115,',
-              faroe_islands_switzerland_liechtenstein: '116,',
-              iceland_faroe_islands: '566,',
-              turkey_faroe_islands: '501,',
-            },
-            ' columns Current signatories, Type and Entry into Force',
-          ),
-          note: words(
-            '',
-            {
-              faroe_islands_norway: 'Faroe Islands - Norway:',
-              faroe_islands_switzerland_liechtenstein:
-                'Faroe Islands - Switzerland - Liechtenstein:',
-              iceland_faroe_islands: 'Iceland - Faroe Islands:',
-              turkey_faroe_islands: 'Türkiye - Faroe Islands:',
-            },
-            ' free trade in goods.',
-          ),
-        },
-      ),
       by.abroad.agreements.ukPreferentialTariffs.of({ uk_faroe_islands: 2021 }, 2026, {
         note: 'United Kingdom - Faroe Islands: free trade in goods. Lower customs that began on 1 January 2021 are in the law since the evening before.',
       }),

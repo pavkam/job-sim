@@ -22,6 +22,8 @@
 ## Checked
 Against life expectancy by single years of age from Eurostat, for 37 countries. Half are within 0.2 years and 36 within 1.5. Cyprus is open: 37.5 here, 39.2 there. We don't know why.
 
+Somebody else then worked both out again (`scripts/data/check_life_years.mjs`), from the United Nations' count of people by single years of age. All 460 numbers of 230 places agree, the widest by 0.22 years. It is the same publisher, so this checks our sum and not its estimate.
+
 ## What the numbers can't say
 - They hold if people of each age go on dying as often as now. Where health gets better, people live longer.
 - One age stands for all adults. Who is 25 plans further ahead, and who is 75 less far. People who own much are older than the middle.

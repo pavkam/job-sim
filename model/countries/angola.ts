@@ -403,18 +403,6 @@ export const angola = countryModel({
     ),
     countryOwnsAbroadIn: estimatedBy(method.currencySharesFilled),
     countryOwesAbroadIn: estimatedBy(method.currencySharesFilled),
-    agreements: by.abroad.agreements.wtoRta.of({ afcfta: 2019, comesa: 1994, sadc: 2000 }, 2026, {
-      at: words(
-        'Export of all agreements, sheet 1, RTA ID ',
-        { afcfta: '1086,', comesa: '121,', sadc: '45,' },
-        ' columns Current signatories, Type and Entry into Force',
-      ),
-      note: {
-        afcfta: 'African Continental Free Trade Area (AfCFTA): free trade in goods.',
-        comesa: 'Common Market for Eastern and Southern Africa (COMESA): a customs union.',
-        sadc: 'Southern African Development Community (SADC): free trade in goods.',
-      },
-    }),
   },
 
   links: {

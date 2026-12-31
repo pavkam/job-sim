@@ -357,18 +357,6 @@ export const lebanon = countryModel({
       2025,
     ),
     agreements: joined(
-      by.abroad.agreements.wtoRta.of({ efta_lebanon: 2007, pafta: 1998 }, 2026, {
-        at: words(
-          'Export of all agreements, sheet 1, RTA ID ',
-          { efta_lebanon: '15,', pafta: '16,' },
-          ' columns Current signatories, Type and Entry into Force',
-        ),
-        note: words(
-          '',
-          { efta_lebanon: 'EFTA - Lebanon:', pafta: 'Pan-Arab Free Trade Area (PAFTA):' },
-          ' free trade in goods.',
-        ),
-      }),
       by.abroad.agreements.ecTradeAgreements.of({ eu_lebanon: 2006 }, 2026),
       by.abroad.agreements.ukPreferentialTariffs.of({ uk_lebanon: 2021 }, 2026),
     ),

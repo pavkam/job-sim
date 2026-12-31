@@ -128,6 +128,28 @@ export const trainingByLaw: readonly Check[] = [
   check(
     'second_source',
     'no_second_source',
+    'researcher-1',
+    '2026-12-31',
+    'Read in the law or in what the office in charge says of it. No second source was opened',
+  )
+    .own()
+    .of({
+      'ETH GBR KEN MEX NGA TUR': every(4),
+      IDN: every(2),
+      JPN: 'teachers doctors nurses primary_teach',
+    }),
+  check(
+    'source_reread',
+    'no_second_source',
+    'researcher-1',
+    '2026-12-31',
+    'The law itself, read at the legal database of the state',
+  )
+    .own()
+    .of({ JPN: 'child_carers' }),
+  check(
+    'second_source',
+    'no_second_source',
     'researcher-2',
     '2026-12-31',
     'Our stand-in. No list of all states was found that we may read',

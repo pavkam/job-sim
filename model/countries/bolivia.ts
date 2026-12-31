@@ -391,23 +391,6 @@ export const bolivia = countryModel({
     ),
     countryOwnsAbroadIn: estimatedBy(method.currencySharesFilled),
     countryOwesAbroadIn: estimatedBy(method.currencySharesFilled),
-    agreements: by.abroad.agreements.wtoRta.of(
-      { andean_community: 1988, gstp: 1989, laia: 1981, mexico_bolivia: 2010 },
-      2026,
-      {
-        at: words(
-          'Export of all agreements, sheet 1, RTA ID ',
-          { andean_community: '127,', gstp: '146,', laia: '135,', mexico_bolivia: '773,' },
-          ' columns Current signatories, Type and Entry into Force',
-        ),
-        note: {
-          andean_community: 'Andean Community (CAN): a customs union.',
-          gstp: 'Global System of Trade Preferences among Developing Countries (GSTP): lower customs on some goods.',
-          laia: 'Latin American Integration Association (LAIA): lower customs on some goods.',
-          mexico_bolivia: 'Mexico - Bolivia, Plurinational State of: lower customs on some goods.',
-        },
-      },
-    ),
   },
 
   links: {

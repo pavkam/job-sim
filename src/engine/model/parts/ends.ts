@@ -14,10 +14,10 @@ const RICHEST_AGAINST_MIDDLE = 0.5 / 0.91;
 /** `spentOfIncome`: the part of their income that people here spend at the start. */
 export function ofLastingDollar(end: OfLasting, spentOfIncome: number) {
   if (end === 'alike') {
-    return { workers: spentOfIncome, owners: spentOfIncome };
+    return { workers: spentOfIncome, fromState: spentOfIncome, owners: spentOfIncome };
   }
   const workers = LESS_THAN_IN_STEP * spentOfIncome;
-  return { workers, owners: workers * RICHEST_AGAINST_MIDDLE };
+  return { workers, fromState: workers, owners: workers * RICHEST_AGAINST_MIDDLE };
 }
 
 /**

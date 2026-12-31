@@ -446,12 +446,8 @@ export const madagascar = countryModel({
       by.abroad.agreements.ecTradeAgreements.of(
         { eu_eastern_and_southern_africa_states: 2012 },
         2026,
-        { note: note.inTradeAgreement65 },
+        { note: note.inTradeAgreement16 },
       ),
-      by.abroad.agreements.wtoRta.of({ sadc: 2007 }, 2026, {
-        at: 'Export of all agreements, sheet 1, RTA ID 45, columns Current signatories, Type and Entry into Force',
-        note: note.inTradeAgreement123,
-      }),
       by.abroad.agreements.ukPreferentialTariffs.of(
         { uk_eastern_and_southern_africa_states: 2024 },
         2026,

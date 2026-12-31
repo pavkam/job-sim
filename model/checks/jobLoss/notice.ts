@@ -7,10 +7,12 @@ export const notice: readonly Check[] = [
     'researcher-2',
     '2026-12-30',
     'From 0 to 60 months and never less after more years. No second source for all countries was found that a program may read',
-  ).of({
-    'AFG AGO ALB ARE ARG ARM ATG AUS AUT AZE BDI BEL BEN BFA BGD BGR BHR BHS BIH BLR BLZ BRA BRB BRN BTN BWA CAF CAN CHE CHL CHN CIV CMR COD COG COL COM CPV CRI CYP CZE DEU DJI DMA DNK DOM DZA ECU EGY ERI ESP EST ETH FIN FJI FRA FSM GAB GBR GEO GHA GIN GMB GNB GNQ GRC GRD GTM GUY HKG HND HRV HTI HUN IDN IND IRL IRN IRQ ISL ISR ITA JAM JOR JPN KAZ KEN KGZ KHM KIR KNA KOR KWT LAO LBN LBR LBY LCA LIE LKA LSO LTU LUX LVA MAR MDA MDG MDV MEX MHL MKD MLI MLT MMR MNE MNG MOZ MRT MUS MWI MYS NAM NER NGA NIC NLD NOR NPL NZL PAK PAN PER PHL PLW PNG POL PRI PRT PRY PSE QAT ROU RUS RWA SAU SDN SEN SGP SLB SLE SLV SMR SOM SRB SSD STP SUR SVK SVN SWE SWZ SYC SYR TCD TGO THA TJK TLS TTO TUN TUR TWN TZA UGA UKR URY USA UZB VCT VNM VUT WSM XKX YEM ZAF ZMB ZWE':
-      'whole',
-  }),
+  )
+    .own()
+    .of({
+      'AFG AGO ALB ARE ARG ARM ATG AUS AUT AZE BDI BEL BEN BFA BGD BGR BHR BHS BIH BLR BLZ BRA BRB BRN BTN BWA CAF CAN CHE CHL CHN CIV CMR COD COG COL COM CPV CRI CYP CZE DEU DJI DMA DNK DOM DZA ECU EGY ERI ESP EST ETH FIN FJI FRA FSM GAB GBR GEO GHA GIN GMB GNB GNQ GRC GRD GTM GUY HKG HND HRV HTI HUN IDN IND IRL IRN IRQ ISL ISR ITA JAM JOR JPN KAZ KEN KGZ KHM KIR KNA KOR KWT LAO LBN LBR LBY LCA LIE LKA LSO LTU LUX LVA MAR MDA MDG MDV MEX MHL MKD MLI MLT MMR MNE MNG MOZ MRT MUS MWI MYS NAM NER NGA NIC NLD NOR NPL NZL PAK PAN PER PHL PLW PNG POL PRI PRT PRY PSE QAT ROU RUS RWA SAU SDN SEN SGP SLB SLE SLV SMR SOM SRB SSD STP SUR SVK SVN SWE SWZ SYC SYR TCD TGO THA TJK TLS TTO TUN TUR TWN TZA UGA UKR URY USA UZB VCT VNM VUT WSM XKX YEM ZAF ZMB ZWE':
+        'whole',
+    }),
   check(
     'range',
     'agrees',
@@ -20,4 +22,19 @@ export const notice: readonly Check[] = [
   )
     .own()
     .of({ 'BOL CUB GUM MAC NCL OMN PYF TKM TON VEN WLD': every(3) }),
+  check(
+    'recalculated',
+    'agrees',
+    'researcher-2',
+    '2026-12-31',
+    'Worked out again by its own rule from the numbers of today, with other code. This says that the sum is right, not that the guess is',
+  ).with(['value', 'off'], {
+    CUB: { y1: [0.462, 0], y5: [0.923, 0], y10: [0.923, 0] },
+    GUM: { y1: [0.462, 0], y5: [0.923, 0], y10: [0.923, 0] },
+    MAC: { y1: [0.462, 0], y5: [0.923, 0], y10: [0.923, 0] },
+    NCL: { y1: [0.462, 0], y5: [0.923, 0], y10: [0.923, 0] },
+    PYF: { y1: [0.462, 0], y5: [0.923, 0], y10: [0.923, 0] },
+    TKM: { y1: [1, 0], y5: [1.192, 0], y10: [1.423, 0] },
+    WLD: { y1: [1, 0], y5: [1, 0], y10: [1, 0] },
+  }),
 ];

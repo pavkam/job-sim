@@ -27,7 +27,7 @@ Who decides what, who pays whom, how sure we are, and in which order the open wo
 | cut prices of unsold goods | a slope measured on people out of work, not on goods; swing 2.4 | companies to buyers | assumed | 1035 |
 | invest | capital follows the sales expected (C18) | companies to builders and makers of machines | assumed | 1044 with 967 |
 | build homes | a line on income | households to builders | wrong | 1037 |
-| buy machines abroad | the money leaves the country (H14) | nobody abroad gets it | missing | 1040 |
+| buy machines abroad | the money leaves the country (H14). [Behind the switch](machines-abroad.md) it is a sale of those that make them | nobody abroad gets it, today | missing in the app | 1040 |
 | fail | never | | missing | 874 |
 | pay rent when sales fall | rent falls with sales, though the lease goes on | companies to owners of buildings | missing | 874 |
 | found companies and build workplaces where people are idle | never: jobs drawn as gone stay gone | owners to builders; companies to those they hire | missing | 1044 with 967 |

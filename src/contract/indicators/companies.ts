@@ -11,6 +11,15 @@ export const COMPANIES = [
     what: 'Share of the profits of companies here that belongs to owners abroad',
   },
   {
+    id: 'foreign_profit_owner',
+    unit: 'share',
+    // Only of companies that somebody abroad controls. profit_owned_abroad also holds what goes to people and funds with a few shares.
+    by: 'country',
+    topic: 'economy',
+    need: 'app',
+    what: 'Of the profits of companies here that owners abroad control: the part of each country, by the last owner. Not read yet',
+  },
+  {
     id: 'profit_received_abroad',
     unit: 'share_of_gdp',
     by: '',

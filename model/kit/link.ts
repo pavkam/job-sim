@@ -12,6 +12,8 @@ export interface Outward {
   readonly holdsBondsOf?: Known<'dollars', To>;
   /** Companies there that belong to owners here, a tenth or more. */
   readonly ownsCompaniesIn?: Known<'dollars', To>;
+  /** Of the profits here in companies that somebody abroad controls: the part of each country, by the last owner. */
+  readonly profitsControlledFrom?: Known<'share', To>;
   readonly holdsSharesOf?: Known<'dollars', To>;
   /** What its banks lend there. */
   readonly banksLendTo?: Known<'dollars', To>;

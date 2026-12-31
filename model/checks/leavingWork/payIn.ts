@@ -25,5 +25,7 @@ export const payIn: readonly Check[] = [
     'researcher-3',
     '2026-12-29',
     'Re-read: 2.1 million active members (GNA, 31 Oct 2025); employment 14187441 (ILO modelled). 2.1/14.19 = 0.148.',
-  ).of({ GHA: 'whole' }),
+  )
+    .own()
+    .of({ GHA: 'whole' }),
 ];

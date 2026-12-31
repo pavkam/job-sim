@@ -40,7 +40,6 @@ export const spends: readonly Check[] = [
     BEN: [18.640279, 0],
     BFA: [25.074731, 0],
     BGD: [11.107164, 0],
-    BGR: [38.874316, 0],
     BHR: [28.199312, 0],
     BHS: [20.881643, 0],
     BIH: [44.120339, 0],
@@ -54,7 +53,6 @@ export const spends: readonly Check[] = [
     BWA: [31.645035, 0],
     CAF: [14.505838, 0],
     CAN: [43.971833, 0],
-    CHE: [31.830929, 0],
     CHL: [26.235319, 0],
     CHN: [32.878623, 0],
     CIV: [19.980865, 0],
@@ -65,7 +63,6 @@ export const spends: readonly Check[] = [
     COM: [21.398085, 0],
     CPV: [27.20086, 0],
     CRI: [17.768793, 0],
-    CYP: [40.23808, 0],
     CZE: [43.109273, 0],
     DEU: [50.114555, 0],
     DJI: [20.006125, 0],
@@ -169,7 +166,6 @@ export const spends: readonly Check[] = [
     PRT: [42.686729, 0],
     PRY: [19.761628, 0],
     QAT: [27.786989, 0],
-    ROU: [40.332358, 0],
     RUS: [39.142142, 0],
     RWA: [23.259564, 0],
     SAU: [29.07203, 0],
@@ -224,7 +220,7 @@ export const spends: readonly Check[] = [
     '2026-12-29',
     'Percent of GDP must lie between 0 and 150.',
   ).of({
-    'ABW AFG AGO ALB AND ARE ARG ARM ATG AUS AUT AZE BDI BEL BEN BFA BGD BGR BHR BHS BIH BLR BLZ BOL BRA BRB BRN BTN BWA CAF CAN CHE CHL CHN CIV CMR COD COG COL COM CPV CRI CYP CZE DEU DJI DMA DNK DOM DZA ECU EGY ERI ESP EST ETH FIN FJI FRA FSM GAB GBR GEO GHA GIN GMB GNB GNQ GRC GRD GTM GUY HKG HND HRV HTI HUN IDN IND IRL IRN IRQ ISL ISR ITA JAM JOR JPN KAZ KEN KGZ KHM KIR KNA KOR KWT LAO LBN LBR LBY LCA LIE LKA LSO LTU LUX LVA MAC MAR MDA MDG MDV MEX MHL MKD MLI MLT MMR MNE MNG MOZ MRT MUS MWI MYS NAM NER NGA NIC NLD NOR NPL NRU NZL OMN PAK PAN PER PHL PLW PNG POL PRI PRT PRY QAT ROU RUS RWA SAU SDN SEN SGP SLB SLE SLV SMR SOM SRB SSD STP SUR SVK SVN SWE SWZ SYC TCD TGO THA TJK TKM TLS TON TTO TUN TUR TUV TZA UGA UKR URY USA UZB VCT VEN VNM VUT WSM YEM ZAF ZMB ZWE':
+    'ABW AFG AGO ALB AND ARE ARG ARM ATG AUS AUT AZE BDI BEL BEN BFA BGD BHR BHS BIH BLR BLZ BOL BRA BRB BRN BTN BWA CAF CAN CHL CHN CIV CMR COD COG COL COM CPV CRI CZE DEU DJI DMA DNK DOM DZA ECU EGY ERI ESP EST ETH FIN FJI FRA FSM GAB GBR GEO GHA GIN GMB GNB GNQ GRC GRD GTM GUY HKG HND HRV HTI HUN IDN IND IRL IRN IRQ ISL ISR ITA JAM JOR JPN KAZ KEN KGZ KHM KIR KNA KOR KWT LAO LBN LBR LBY LCA LIE LKA LSO LTU LUX LVA MAC MAR MDA MDG MDV MEX MHL MKD MLI MLT MMR MNE MNG MOZ MRT MUS MWI MYS NAM NER NGA NIC NLD NOR NPL NRU NZL OMN PAK PAN PER PHL PLW PNG POL PRI PRT PRY QAT RUS RWA SAU SDN SEN SGP SLB SLE SLV SMR SOM SRB SSD STP SUR SVK SVN SWE SWZ SYC TCD TGO THA TJK TKM TLS TON TTO TUN TUR TUV TZA UGA UKR URY USA UZB VCT VEN VNM VUT WSM YEM ZAF ZMB ZWE':
       'whole',
   }),
   check(
@@ -267,19 +263,41 @@ export const spends: readonly Check[] = [
     SWE: [49.3, -0.375],
   }),
   check(
+    'source_reread',
+    'agrees',
+    'reviewer-1',
+    '2026-12-29',
+    'Fresh read of IMF WEO GGX_NGDP (SDMX), same year; difference in percentage points of GDP.',
+    from.imfOutlook,
+  ).with(['value', 'off', 'saw'], {
+    BGR: [38.874316, 0, 0.38874316],
+    CHE: [31.830929, 0, 0.31830929],
+    CYP: [40.23808, 0, 0.4023808],
+    ROU: [40.332358, 0, 0.40332358],
+  }),
+  check(
+    'range',
+    'agrees',
+    'reviewer-1',
+    '2026-12-29',
+    'Percent of GDP must lie between 0 and 150.',
+  ).with(['saw'], { BGR: [0.38874316], CHE: [0.31830929], CYP: [0.4023808], ROU: [0.40332358] }),
+  check(
     'recalculated',
     'agrees',
     'developer-2',
     '2026-12-29',
     'Worked out again from the words of the method by someone who did not enter it',
-  ).with(['value', 'off'], {
-    CUB: [0.311318, 0],
-    GUM: [0.359357, 0],
-    NCL: [0.359357, 0],
-    PSE: [0.227451, 0],
-    PYF: [0.359357, 0],
-    WLD: [0.3709, 0],
-  }),
+  )
+    .own()
+    .with(['value', 'off'], {
+      CUB: [0.311318, 0],
+      GUM: [0.359357, 0],
+      NCL: [0.359357, 0],
+      PSE: [0.227451, 0],
+      PYF: [0.359357, 0],
+      WLD: [0.3709, 0],
+    }),
   check(
     'second_source',
     'no_second_source',
@@ -297,16 +315,18 @@ export const spends: readonly Check[] = [
     'Worked out again: spending at the IMF plus the social contributions. Difference in percent.',
     from.imfOutlook,
   ).with(['value', 'off'], { TWN: [0.214755, 0] }),
-  check('range', 'agrees', 'developer-2', '2026-12-29', 'Between 0 and 100% of GDP').of({
-    TWN: 'whole',
-  }),
+  check('range', 'agrees', 'developer-2', '2026-12-29', 'Between 0 and 100% of GDP')
+    .own()
+    .of({ TWN: 'whole' }),
   check(
     'second_source',
     'no_second_source',
     'developer-2',
     '2026-12-29',
     'Nobody publishes both together',
-  ).of({ TWN: 'whole' }),
+  )
+    .own()
+    .of({ TWN: 'whole' }),
   check(
     'second_source',
     'no_second_source',

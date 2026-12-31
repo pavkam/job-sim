@@ -30,6 +30,7 @@ export interface Wanted {
   readonly building: Float64Array;
   /** What companies sell less because buyers go to people in informal work, dollars a year of what is made here (Work.informalNet). */
   readonly informalNet: number;
+  readonly informalNetIn?: ArrayLike<number> | undefined;
   /** Share of the exports that other countries no longer buy. */
   readonly lostAbroad: number;
   /** What people here buy at home instead of abroad because goods from here got cheaper against those, dollars a year. */
@@ -45,6 +46,8 @@ export interface Wanted {
   readonly byDebts: number;
   /** What those who get money from the state spend more because it pays them more, part of wantedSpending, dollars a year. */
   readonly byBenefits: number;
+  /** What people spend more because they own more than they want to, part of wantedSpending, dollars a year. */
+  readonly byOwned: number;
   /**
    * What households spend less than at the start, by who: the 8 groups, owners and everyone (see BUYERS). Adds up to
    * wantedSpending. Sales of each kind of business follow it, because each buyer cuts other things first.
@@ -52,4 +55,6 @@ export interface Wanted {
   readonly byBuyer: Float64Array;
   /** The capital each kind of business has and would also have at the bank's usual rate, against its start. Read only. */
   readonly capital: Float64Array;
+  /** The part of all capital that is replaced in a year for it to stay as it is (capital.ts). */
+  readonly capitalReplaced: number;
 }

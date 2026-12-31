@@ -8,3 +8,14 @@ export function partsAfter(
   all: readonly Cells[],
   numberOf: (cells: Cells) => string,
 ): Record<string, Entry>;
+export type MayBeOf = (cells: Cells, person: string) => boolean | undefined;
+export function enteredBy(
+  parts: Readonly<Record<string, Entry>>,
+  entered: Readonly<Record<string, readonly string[]>>,
+): MayBeOf;
+export function ownLooks(given: {
+  readonly numbers: readonly Cells[];
+  readonly looks: readonly Cells[];
+  readonly mayBeOf: MayBeOf;
+  readonly numberOf: (cells: Cells) => string;
+}): (look: Cells) => boolean;

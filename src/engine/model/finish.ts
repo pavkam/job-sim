@@ -109,6 +109,7 @@ export function finishRun(
   const ownWork = ownPay &&
     employed && {
       people: sumOf(employed.forThemselves),
+      ...(setting.ownLeaves && { still: cut(labour.aloneOut) }),
       earned: plain(cut(ownOut)),
       employees: plain(
         cut(ownOut).map((own, m) => metrics.labourIncome.values[m]! - own - fellBackOut[m]!),
@@ -171,6 +172,14 @@ export function finishRun(
     }),
     ...(doors && { places: doors.told(until) }),
     ...(stateActs && { state: cannotPay <= until ? { cannotPayFrom: cannotPay } : {} }),
+    ...(setting.ownHere && {
+      owned: {
+        owned: cut(setting.ownHere.run.owned),
+        inCompanies: cut(setting.ownHere.run.inCompanies),
+        inHomes: cut(setting.ownHere.run.inHomes),
+        byState: cut(setting.ownHere.run.byState),
+      },
+    }),
     ...(setting.ownersHere && {
       ownersMoved: {
         spending: cut(setting.ownersHere.run.spending),

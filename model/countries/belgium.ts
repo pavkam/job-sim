@@ -488,6 +488,7 @@ export const belgium = countryModel({
     holdsBondsOf: table.links.holdsBondsOf.BEL,
     holdsSharesOf: table.links.holdsSharesOf.BEL,
     ownsCompaniesIn: table.links.ownsCompaniesIn.BEL,
+    profitsControlledFrom: table.links.profitsControlledFrom.BEL,
     banksLendTo: table.links.banksLendTo.BEL,
   },
 

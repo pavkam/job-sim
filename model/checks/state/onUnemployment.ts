@@ -204,10 +204,12 @@ export const onUnemployment: readonly Check[] = [
     'developer-2',
     '2026-12-30',
     'A guess from other countries: there is nothing to compare it with',
-  ).of({
-    'AGO ARG ATG BDI BEN BFA BGD BHR BHS BIH BLZ BMU BOL BRB BRN BTN BWA CHN CIV CMR COD COG COL COM CPV CUB CUW CYM DJI DMA DZA ECU EGY ETH FJI FSM GAB GHA GIN GMB GNB GNQ GRD GUM GUY HND HTI IDN IND IRN IRQ JAM JOR KHM KIR KNA KWT LAO LBN LBR LBY LCA LKA LSO MAC MAR MDG MDV MEX MHL MKD MLI MNE MOZ MRT MWI MYS NCL NER NGA NIC OMN PAK PER PHL PLW PNG PRI PRY PSE PYF QAT RWA SAU SDN SEN SLB SLE SRB SSD STP SUR SWZ TCA TCD TGO TKM TLS TON TTO TUN TUV TWN TZA UGA URY VCT VEN VGB VNM VUT WSM YEM ZMB ZWE':
-      'whole',
-  }),
+  )
+    .own()
+    .of({
+      'AGO ARG ATG BDI BEN BFA BGD BHR BHS BIH BLZ BMU BOL BRB BRN BTN BWA CHN CIV CMR COD COG COL COM CPV CUB CUW CYM DJI DMA DZA ECU EGY ETH FJI FSM GAB GHA GIN GMB GNB GNQ GRD GUM GUY HND HTI IDN IND IRN IRQ JAM JOR KHM KIR KNA KWT LAO LBN LBR LBY LCA LKA LSO MAC MAR MDG MDV MEX MHL MKD MLI MNE MOZ MRT MWI MYS NCL NER NGA NIC OMN PAK PER PHL PLW PNG PRI PRY PSE PYF QAT RWA SAU SDN SEN SLB SLE SRB SSD STP SUR SWZ TCA TCD TGO TKM TLS TON TTO TUN TUV TWN TZA UGA URY VCT VEN VGB VNM VUT WSM YEM ZMB ZWE':
+        'whole',
+    }),
   check(
     'source_reread',
     'agrees',
@@ -319,23 +321,21 @@ export const onUnemployment: readonly Check[] = [
     NZL: [0.0053300000000000005, 0, 2022, 0.533],
     USA: [0.00113, 0, 2023, 0.113],
   }),
-  check('range', 'agrees', 'developer-2', '2026-12-29', 'Between 0 and 40% of GDP').of({
-    'CHL CRI KOR NZL USA': 'whole',
-  }),
-  check(
-    'second_source',
-    'no_second_source',
-    'developer-2',
-    '2026-12-29',
-    'The IMF has no figure',
-  ).of({ 'CHL KOR NZL USA': 'whole' }),
+  check('range', 'agrees', 'developer-2', '2026-12-29', 'Between 0 and 40% of GDP')
+    .own()
+    .of({ 'CHL CRI KOR NZL USA': 'whole' }),
+  check('second_source', 'no_second_source', 'developer-2', '2026-12-29', 'The IMF has no figure')
+    .own()
+    .of({ 'CHL KOR NZL USA': 'whole' }),
   check(
     'second_source',
     'no_second_source',
     'developer-2',
     '2026-12-29',
     'The IMF reports 0, which can’t be all, as the OECD lists spending',
-  ).of({ CRI: 'whole' }),
+  )
+    .own()
+    .of({ CRI: 'whole' }),
   check(
     'source_reread',
     'agrees',
@@ -385,7 +385,9 @@ export const onUnemployment: readonly Check[] = [
     'developer-2',
     '2026-12-29',
     'Worked out again from the words of the method by someone who did not enter it',
-  ).with(['value', 'off'], { WLD: [0.00386543, 0] }),
+  )
+    .own()
+    .with(['value', 'off'], { WLD: [0.00386543, 0] }),
   check(
     'second_source',
     'no_second_source',

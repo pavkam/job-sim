@@ -14,8 +14,12 @@ import { join } from 'node:path';
 import { isAnother } from '../build-data/check.ts';
 import { OPTIONAL, TABLES } from '../build-data/data.ts';
 import { readTable } from '../data/lib/csv.mjs';
+import { ENTERED } from '../data/lib/entered.mjs';
+import { PARTS } from '../data/lib/parts.mjs';
 import { filesOf } from './files.mjs';
 import { load } from './load.mjs';
+import { lookByNumber } from './seen.mjs';
+import { enteredBy, ownLooks } from './whose.mjs';
 import { format, put } from './write.mjs';
 
 /** Each stands for one country, fact and cell, and belongs to whoever is answerable for that number. */
@@ -39,6 +43,17 @@ export const COLUMNS = {
 };
 const numberOf = ({ iso3, indicator, category = '', year }, ofPast) =>
   [iso3, indicator, category, ...(ofPast ? [year] : [])].join('/');
+/** Says of a check whether it is by whoever entered the number, from the rows as they are. `only` keeps it to some of the facts. */
+export function ownIn(rows, name = 'checks', only = () => true) {
+  const [table, ofPast] = [CHECKS[name], name === 'episode_checks'];
+  const cellsOf = own => own.map(({ cells }) => cells).filter(({ indicator }) => only(indicator));
+  return ownLooks({
+    numbers: cellsOf(rows[table]),
+    looks: cellsOf(rows[name]),
+    mayBeOf: enteredBy(PARTS[table], ENTERED[table]),
+    numberOf: cells => numberOf(cells, ofPast),
+  });
+}
 /** The topic of an effect, from where it stands: a table called ai_cost is model/effects/aiCost.ts. */
 const topicOf = at =>
   (/^effects\/(\w+)/.exec(at)?.[1] ?? '').replace(/_(\w)/g, (_, one) => one.toUpperCase());
@@ -193,10 +208,14 @@ export function rowsAfter(before, { by, mine, topic, ...own }) {
         .filter(({ cells }) => isSame(numberOf(cells, ofPast)))
         .map(({ cells }) => [lookOf(cells), cells.own]),
     );
+    const indicators = new Set(given[name]?.map(({ indicator }) => indicator));
+    const isOwn = ownIn({ ...before, [table]: after[table] }, name, one => indicators.has(one));
     // Each stays where it was, and a new one comes last.
     const looks = new Map();
     for (const cells of given[name] ?? []) {
-      const own = known.get(lookOf(cells)) ?? (entered && cells.checked_by === by ? 'yes' : 'no');
+      const own = isOwn(cells)
+        ? 'yes'
+        : (known.get(lookOf(cells)) ?? (entered && cells.checked_by === by ? 'yes' : 'no'));
       const row = { at, cells: { ...text(cells), own } };
       looks.set(lineOf(cells), [...(looks.get(lineOf(cells)) ?? []), row]);
     }
@@ -268,6 +287,32 @@ function changedNumbers(before, after, name) {
  * that the build no longer counts them and the app says so. That nobody publishes a second number stays true whatever ours is.
  */
 function withOldNumbers(before, after) {
+  // A look at a whole table saw the numbers that were there: each of them, and none that came later.
+  const parted = (name, table, was) => {
+    const ofPast = name === 'episode_checks';
+    const tableOf = cells => numberOf({ ...cells, category: '' }, ofPast);
+    const partsIn = rows => {
+      const parts = new Map();
+      for (const { cells } of rows.filter(row => (row.cells.category ?? '') !== '')) {
+        const id = tableOf(cells);
+        parts.set(id, (parts.get(id) ?? new Map()).set(cells.category, numberOf(cells, ofPast)));
+      }
+      return parts;
+    };
+    const [old, now] = [partsIn(before[table]), partsIn(after[table])];
+    return ({ cells }) => {
+      const [saw, there] = [old, now].map(parts => parts.get(tableOf(cells)));
+      if ((cells.category ?? '') !== '' || saw === undefined || there === undefined) {
+        return undefined;
+      }
+      const isSame = [...there].every(([one, id]) => saw.has(one) && !was.has(id));
+      return isSame
+        ? undefined
+        : new Map(
+            [...there].filter(([one]) => saw.has(one)).map(([one, id]) => [one, was.get(id)]),
+          );
+    };
+  };
   const marked = {};
   for (const [name, table] of Object.entries(CHECKS)) {
     if (after[table] === before[table]) {
@@ -275,8 +320,14 @@ function withOldNumbers(before, after) {
     }
     const was = changedNumbers(before, after, name);
     const stood = new Set(before[name]);
-    marked[name] = after[name].map(row => {
+    const partsOf = parted(name, table, was);
+    marked[name] = after[name].flatMap(row => {
       const old = was.get(numberOf(row.cells, name === 'episode_checks'));
+      const parts =
+        stood.has(row) && row.cells.result !== 'no_second_source' ? partsOf(row) : undefined;
+      if (parts) {
+        return lookByNumber(row, parts);
+      }
       const isOld = old !== undefined && stood.has(row) && row.cells.result !== 'no_second_source';
       return isOld
         ? { at: row.at, cells: { ...row.cells, seen_value: row.cells.seen_value || old } }

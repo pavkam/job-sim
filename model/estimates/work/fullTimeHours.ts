@@ -1,4 +1,4 @@
-/** A full-time week over the average week of all employees. Not read yet. */
+/** A full-time week over the average week of all employees. */
 import { noneKnown } from '../../kit/number';
 import { guesses } from '../../kit/series';
 import * as method from '../../methods';

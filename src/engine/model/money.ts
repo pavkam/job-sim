@@ -10,11 +10,12 @@ import type { Calming } from './calming';
 import { CLOSE_WITHIN, FELT_WITHIN, type BankRule } from './centralBank';
 import type { Currency } from './currency';
 import type { Effects } from './effects';
+import { gapAhead } from './gapAhead';
 import { gapSeen } from './gapSeen';
 import type { MoneyNow, Work } from './month';
 import type { Output } from './output';
 import { inWhatItBuys, type ExpectPrices } from './pricePath';
-import type { ExpectRate, RatePath } from './ratePath';
+import { learnsToStay, type ExpectRate, type RateNow, type RatePath } from './ratePath';
 
 /**
  * What a bank hears from abroad, by month. Each entry is of the month before, as with all that comes from other countries. In a run
@@ -62,6 +63,8 @@ export interface MoneyTold {
   readonly lasts: number;
   /** What people expect of its bank's rate, under the new rules. */
   readonly path?: RatePath;
+  /** Where its bank stands, from which that path begins. */
+  readonly bankNow: RateNow;
   /** What money earns more here than at the start until people expect that to end, after inflation, as a share of it. */
   readonly interest: number;
   /** What is made here against the start, as a log. */
@@ -81,6 +84,7 @@ const QUIET: MoneyTold = {
   change: 0,
   bonds: 0,
   lasts: 0,
+  bankNow: { needed: 0, forGap: 0, forPrices: 0 },
   interest: 0,
   homePrices: 0,
   heldBack: 0,
@@ -107,6 +111,13 @@ export interface MoneySetup {
   readonly rateAbroad?: number;
   /** By how much those banks would change their rates in a month. Asked for only once a floor makes them differ from this one. */
   readonly wishedAbroad?: (month: number) => number;
+  /** Where those banks stand, for the path of their rate that everybody expects. Asked for as `wishedAbroad` is. */
+  readonly bankAbroad?: (month: number) => RateNow;
+  /**
+   * Months that trade needs to answer prices. With it, and only with `expects`, a gap between rates counts along the path that everybody
+   * expects (gapAhead.ts). Without it the gap of the day counts for the same time in every month.
+   */
+  readonly tradeMonths?: number;
   /** What people are paid, as a share of GDP at the start. */
   readonly payShare?: number;
   /** Unemployment at the start, a share of all who could work. */
@@ -354,6 +365,10 @@ function moving(
     };
   }
   const ageOfRate = beginAge();
+  /** What of the gap, and of what it does to prices, people take to stay. Read only where that is learned. */
+  const learnsOver = setup.expects?.gapFades ?? 1;
+  const rateStays = learnsToStay(learnsOver);
+  const pushStays = learnsToStay(learnsOver);
   function expectedMean(years: number, away: number, lasts: number): number {
     const months = Math.max(1, Math.round(years * 12));
     let sum = 0;
@@ -391,6 +406,7 @@ function moving(
       waiting: 0,
       hires: false,
       perPerson: 1,
+      fuller: 0,
     };
     const { gap: forBank, short } = gapSeen({
       ...wantedOfPeople,
@@ -532,15 +548,18 @@ function moving(
     // Who follows another bank reads that bank's path, a month later like all that comes from there. Outside a run of the world it
     // stands still.
     const lowestOwn = Math.min(rate0, floor);
-    const path =
-      anchor?.paths?.[month] ??
+    const bankNow: RateNow = { needed, forGap, forPrices, lasting: rateStays.lasting(needed) };
+    /** The path of a bank that goes by the same rule, from its own rate and floor. */
+    const pathFrom = (from: number, lowestRate: number, now: RateNow): RatePath | undefined =>
       setup.expects?.rate({
-        rate0,
-        floor: lowestOwn,
+        rate0: from,
+        floor: lowestRate,
         gapFades: setup.expects.gapFades,
         closesWithin: CLOSE_WITHIN,
         smoothing: e.smoothing,
-      })({ needed, forGap, forPrices });
+      })(now);
+    const path = anchor?.paths?.[month] ?? pathFrom(rate0, lowestOwn, bankNow);
+    rateStays.step(needed);
     const expectedMoved = (years: number): number =>
       path === undefined
         ? // The larger of the two, so that a rate below the floor at the start isn't expected to rise for that.
@@ -562,8 +581,14 @@ function moving(
           anchoring: e.anchoring,
           gapFades: setup.expects.gapFades,
           costsReach: PASSED_WITHIN,
-        })({ expected: at.expected, byGap: pushed, byCosts: follows + byPay + costs + imports }),
+        })({
+          expected: at.expected,
+          byGap: pushed,
+          byCosts: follows + byPay + costs + imports,
+          gapLasts: pushed === 0 ? 0 : pushStays.lasting(pushed) / pushed,
+        }),
       );
+    pushStays.step(pushed);
     // Where the same happens everywhere, others cut as this bank does, from their own rate down to the floor. Only what is left
     // between them moves money.
     const lowest = setup.rateAbroad === undefined ? undefined : e.floor - setup.rateAbroad;
@@ -579,6 +604,47 @@ function moving(
           bonds -
           rate0 -
           (Math.max(others, lowest) - Math.min(Math.max(0, lowest - others), e.bonds));
+    const { tradeMonths } = setup;
+    let interest = (apart * e.gapLasts) / 12;
+    let heldBack = (Math.max(0, floor - wished - bonds) * e.gapLasts) / 12;
+    if (tradeMonths !== undefined && path && expectedReal) {
+      // The bank goes on buying bonds for as long as its rate is expected to stand at the floor.
+      const withBonds = (way: RatePath, end: number, bought: number) => (ahead: number) => {
+        const away = way.away(ahead);
+        return away <= end ? away - bought : away;
+      };
+      const own = withBonds(path, lowestOwn - rate0, bonds);
+      const free = heldBack > 0 ? pathFrom(rate0, -Infinity, bankNow) : undefined;
+      heldBack = free
+        ? gapAhead(ahead => Math.max(0, own(ahead) - free.away(ahead)), tradeMonths)
+        : 0;
+      if (lowest === undefined) {
+        const { rateMoved, inflationMoved } = expectedReal;
+        const upTo = (month: number): number =>
+          month === 0 ? 0 : month * (rateMoved(month / 12) - inflationMoved(month / 12));
+        const [first, end] = [path.away(0), lowestOwn - rate0];
+        interest = gapAhead(
+          ahead =>
+            upTo(ahead + 1) - upTo(ahead) - (first <= end && path.away(ahead) <= end ? bonds : 0),
+          tradeMonths,
+        );
+      } else {
+        // The others go by the same rule from their own rate. What prices are expected to do is the same until the two part, and in what
+        // the money is worth by itself after that.
+        const from = setup.rateAbroad!;
+        const theirs = pathFrom(
+          from,
+          Math.min(from, e.floor),
+          at.parted ? (setup.bankAbroad?.(month) ?? bankNow) : bankNow,
+        )!;
+        const other = withBonds(
+          theirs,
+          Math.min(0, lowest),
+          Math.min(Math.max(0, lowest - others), e.bonds),
+        );
+        interest = gapAhead(ahead => own(ahead) - other(ahead), tradeMonths);
+      }
+    }
     told = {
       inflation: pricesForBank,
       outputGap: forBank,
@@ -590,10 +656,11 @@ function moving(
       bonds,
       lasts,
       ...(path && { path }),
+      bankNow,
       // What holding this money brings more, over all the months that people expect the gap to last.
-      interest: (apart * e.gapLasts) / 12,
+      interest,
       homePrices: Math.log(Math.max(0.01, (at.priceLevel * homeCost) / costLevel)),
-      heldBack: (Math.max(0, floor - wished - bonds) * e.gapLasts) / 12,
+      heldBack,
       wished: ruled,
     };
     const push = PUSH_PER_EFFECT * e.onGdp * at.felt * gdp0;

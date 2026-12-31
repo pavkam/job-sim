@@ -25,5 +25,7 @@ export const cashTransfers: readonly Check[] = [
     'researcher-3',
     '2026-12-29',
     'Re-read: para. 2, "By end 2022, LEAP had reached about 346,019 households".',
-  ).of({ GHA: 'whole' }),
+  )
+    .own()
+    .of({ GHA: 'whole' }),
 ];

@@ -216,7 +216,7 @@ export const WORK = [
     by: '',
     topic: 'labour',
     need: 'app',
-    what: 'A full-time week over the average week of all employees. Not read yet',
+    what: 'A full-time week over the average week of all employees',
   },
   {
     id: 'agreement_coverage',

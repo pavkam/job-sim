@@ -74,6 +74,8 @@ export interface StateDebt {
   borrow(month: DebtMonth): void;
   /** What rising prices take this month from the debt added since the start, dollars. The debt of the start is kept as it is. */
   wornAway(): number;
+  /** What it owes to those who live here more than at the start, dollars, and what a year takes from that. */
+  toHere(): { readonly owed: number; readonly worn: number };
 }
 
 export function beginStateDebt(setup: StateDebtSetup): StateDebt {
@@ -118,6 +120,11 @@ export function beginStateDebt(setup: StateDebtSetup): StateDebt {
       };
     },
     wornAway: () => sum(one => (one.owed - one.start) * wearsAll) / 12,
+    toHere() {
+      const here: readonly Holder[] = HOLDERS_HERE;
+      const owed = sum(one => (here.includes(one.id) ? one.owed - one.start : 0));
+      return { owed, worn: owed * wearsAll };
+    },
     borrow({ borrows, weighsMore, expectedMoved }) {
       // Nobody pays a state to borrow from it: in money the rate of a new loan stays at zero or above.
       const byBank = Math.max(expectedMoved, -Math.max(0, rate0));

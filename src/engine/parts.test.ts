@@ -86,7 +86,11 @@ describe('the first months of a world', () => {
       }
     }
     const whole = work.finish();
-    expect(whole).toEqual(undisturbed.finish());
+    const other = undisturbed.finish();
+    expect(whole.world).toEqual(other.world);
+    expect(whole.abroad).toEqual(other.abroad);
+    // What is kept holds each country's bank too, which is a rule and not a number. What the countries told are numbers.
+    expect(whole.kept.told).toEqual(other.kept.told);
     expect(whole.world.unrest.flat().length).toBeGreaterThan(0);
 
     for (const part of parts) {

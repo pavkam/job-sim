@@ -393,7 +393,17 @@ export const panama = countryModel({
     rateOfOtherBanks: estimatedBy(method.policyRateAbroad),
     countryOwnsAbroadIn: estimatedBy(method.currencySharesFilled),
     countryOwesAbroadIn: estimatedBy(method.currencySharesFilled),
-    agreements: table.abroad.agreements.PAN,
+    agreements: joined(
+      by.abroad.agreements.ecTradeAgreements.of({ eu_central_america: 2013 }, 2026, {
+        note: note.inTradeAgreement11,
+      }),
+      by.abroad.agreements.ukPreferentialTariffs.of({ uk_central_america: 2021 }, 2026, {
+        note: note.inTradeAgreement54,
+      }),
+      by.abroad.agreements.usaCustomsAgreements.of({ usa_panama: 2012 }, 2026, {
+        at: 'www.cbp.gov/trade/free-trade-agreements/panama, "went into effect on October 31, 2012"',
+      }),
+    ),
   },
 
   links: {

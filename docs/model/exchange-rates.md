@@ -22,6 +22,70 @@ $D$ counts the premium over the years that trade needs to pay a debt back. That 
 
 What is owned and owed abroad brings interest, and only what is left after the rise of prices counts. Abroad that is taken as 2% a year, what the banks of the dollar and the euro aim at (our assumption), at home it is the country's own.
 
+## How long a gap between two rates counts
+
+**In the engine behind a switch, `moneys: 'by the path'`, and off** (task 1472). The pure part is in [gapAhead.ts](../../src/engine/model/gapAhead.ts), its proofs in [gapAhead.test.ts](../../src/engine/proofs/gapAhead.test.ts), those of the runs in [moneyByPath.test.ts](../../src/engine/proofs/moneyByPath.test.ts).
+
+**What is wrong today.** $S$ is the gap of the day times 20 months, in every month and whatever people expect. Under the new rules everybody expects [a path of the rate](expected-path.md): homes, machines and the state's loans go by it, only the money doesn't. A gap that everybody expects to end next year moves the money as much as one that is believed to stay.
+
+**The rule.** With $\hat r_{m+s}$ how far the bank's rate less the rise of prices is expected to lie from its path without the shock, $s$ months from now, and $N$ the months that trade needs to answer prices (`trade_price_years`, 102):
+
+$$S_m = \frac{1}{12} \sum_{s \ge 0} \hat r_{m+s} \left(1 - \frac1N\right)^{s}, \qquad\text{so}\qquad S_m - \left(1 - \frac1N\right) S_{m+1} = \frac{\hat r_m}{12}$$
+
+and the money moves by $S$ less the mean $S$ of the others, by the same weights as $D$. The second equation says why it is this sum: on a path that comes true, who holds the money for a month gets the gap of that month and nothing more.
+
+The rise of prices in $\hat r$ is the one that people expect on the same path, and not that of last month. Otherwise prices that rise once would move the money for years.
+
+- **Why it ends.** A gap that stays for good would move a money without end if nothing else happened. But a cheap money sells more abroad, the country comes to own more there, and lenders ask less of it until both rates bring them the same. That takes as long as trade needs. $D$ already counts what lenders ask over these same $N$ months. So a gap and a premium of the same size for good weigh the same, as they have to: to a lender they are the same dollar.
+- **No new number.** $\hat r$ comes from the path, $N$ is in the engine. `rate_gap_lasts_months` is no longer read, and becomes a test.
+- **That trade closes one part in $N$ of what is left each month** is our assumption, the same as in $D$.
+
+**Limits, written before any code**
+
+1. Without a gap nothing moves. Two countries with the same path see no move.
+2. A gap for good counts $N$ months, the same as a premium for good in $D$. No path counts more than its largest gap for $N$ months.
+3. A gap that fades counts less the nearer its end is, and nothing when it is over.
+4. The longer a gap is believed to last, the more it counts: comes back, learned, stays, in this order once the bank has made its cut. Before that, who takes today's rate for the one of all years to come doesn't see the cut that is on its way.
+5. Twice the gap counts twice, as long as no floor is in the way.
+6. At the floor the rate stands still, but a deeper slump keeps it there longer. So the money moves by more, though the rate of the day is the same.
+7. Off, every run is the same to the last bit.
+
+**A test held apart.** By this rule a gap that has just opened counts 17 months in the United States, 21 in Germany and Sweden, 25 in Japan, 27 in Mexico, 32 in Brazil and Taiwan, with half a year for the bank to close a gap. What was measured since 2001 is 20, 15 to 64. The measurement went into nothing here. A gap that people have wholly come to take for lasting counts 102 months, more than was measured. That is the end to doubt.
+
+**What I expect.** In the first years little changes. Later, where people have learned that a gap stays, moneys move further than today: cheaper where a bank has cut more than others, as in Brazil and Turkey, and dearer where a bank stands at its floor, as in Taiwan and Sweden. **So it won't mend moneys that end too dear. It may make them worse.** The cause of those is [imports that idle people don't buy](lasting-shortage.md#question-2-what-brings-a-money-back).
+
+**What came.** All 180 countries, the makers of machines paid, what machines make is kept, and people learn that a gap stays. GDP in % after 18 years, and in brackets what the money is worth against the start, 100 times the logarithm. The first two columns are the upper end of what owners spend, the last two the lower end:
+
+| | spend the whole, as now | by the path | pile up, as now | by the path |
+| --- | --- | --- | --- | --- |
+| World | +12.5 | +11.3 | +1.2 | +1.3 |
+| United States | +26 (−21) | +26 (−27) | +5 (−4) | +6 (−7) |
+| Germany | +14 (+4) | +12 (+10) | +3 (+2) | 0 (+7) |
+| Brazil | +14 (−14) | +14 (−19) | +14 (−31) | +15 (−42) |
+| Mexico | +9 (−3) | +12 (−13) | −1 (−3) | +11 (−34) |
+| Korea | +14 (+17) | +19 (+6) | −1 (+19) | −2 (+20) |
+| Japan | +11 (+13) | +2 (+29) | −1 (+12) | −8 (+27) |
+| Sweden | +5 (+13) | −9 (+36) | −5 (+9) | −14 (+27) |
+| Taiwan | +4 (+36) | −24 (+66) | −9 (+29) | −23 (+49) |
+| Thailand | +5 (+15) | −29 (+68) | −10 (+19) | −28 (+53) |
+
+The world hardly changes, but who gets what does. In the first three years little moves. With half of $N$, 51 months, Thailand ends at −7, Taiwan at −5, Sweden at −1 and Japan at +8 at the upper end. So much hangs on $N$.
+
+**Why it hits those four.** Their banks stand near zero before the shock. Thailand's can cut by 1 point, that of the United States by 3.7 and Brazil's by 5. People learn that this stays, and lenders pay for all those years at once. Thailand sells less abroad, its prices fall, and falling prices make its money earn still more. After 10 years interest alone makes the baht dearer by 28, where today's rule has 4.
+
+**What is missing: a bank can always keep its own money from rising.** It makes that money itself, so at a rate of zero it can sell as much of it as anybody wants. Here it can only where it did so before, and no more a year than it bought then. That is a line through old data and not theory. Thailand, Sweden and Korea are down as never having done it, for Taiwan nobody knows. As a trial, each bank at its floor sold as much as it took:
+
+| GDP in %, by the path | spend the whole | sold without a limit | pile up | sold without a limit |
+| --- | --- | --- | --- | --- |
+| World | +11.3 | +11.5 | +1.3 | +1.1 |
+| Japan | +2 | +18 | −8 | +6 |
+| Sweden | −9 | +13 | −14 | +2 |
+| Taiwan | −24 | +20 | −23 | +11 |
+| Thailand | −29 | +8 | −28 | +2 |
+| Germany | +12 | +10 | 0 | −1 |
+
+That is no rule either: nobody asked what a bank risks with so much foreign money, or whether the countries whose money it lifts would stand by. The truth lies between the two columns, and it decides more than $N$ does. **Until that is settled this rule stays off.**
+
 ## Whose money moves
 
 - **Its own central bank:** all five parts.
@@ -41,6 +105,53 @@ In a run of the world each money stands against all others. In a run of one coun
 A bank that is at zero can't cut while others do. Its money then rises, its goods get dearer abroad, prices at home fall, and that lifts the money again. So **for years a country with its own money can lose more than the same country tied to the dollar.** It turns round by itself: what it sells less abroad becomes debt, lenders ask more for that, and its money falls.
 
 This is known in theory. Cook and Devereux (*Exchange Rate Flexibility under the Zero Lower Bound*, Dallas Fed working paper 198, 2014, pages 2 and 3) find that at the floor "the exchange rate moves in the 'wrong direction'", and that a shared money can then do better, unless the bank can promise credibly to keep its rate low for long after the slump. Corsetti, Kuester and Müller (*Fixed on Flexible*, 2017, pages 1 to 3) agree where the slump comes from home. Where it comes from abroad and all banks are at the floor, they find that a floating money helps, but that it rises where "foreign rates are not at the ZLB". That is the case here: banks that begin at 5% have more room than one at 1%. A promise to stay low for long isn't in our model.
+
+### How far a bank keeps its money from rising
+
+**A design, read by no run yet** (task 1748). Today a bank sells its own money only where it did so before, and no more a year than it bought then (X6 in [the equations](equations.md)). That is a line through old data.
+
+**Theory.** A bank makes its own money, so it can sell any amount of it. It isn't so the other way round: a bank that has to stop a fall runs out of the money of others. What holds it back is what it stands to lose. By the engine's own rule for debts abroad ($D$), lenders ask $\rho$ a year for each part of its GDP that a country owes. A bank that buys foreign money for its own takes the other side of that. To keep its money cheaper by $b$ it has to hold
+
+$$F = \frac{b}{\rho\,T}\,Y, \qquad\text{and that costs}\qquad \rho\,\frac{F^2}{Y} = \frac{b^2}{\rho\,T^2}\,Y \quad\text{a year},$$
+
+because its money rises after all in the years to come and what it holds is worth less then. What it wins is what the country sells more, $h\,b$ a year, as long as people are idle who can make it. The cost grows with the square and the gain in a straight line. The two are furthest apart at
+
+$$b^{*} = \tfrac12\,\frac{h}{Y}\,\rho\,T^2.$$
+
+Nothing in it is new: $\rho$ is `debt_abroad_premium`, 1 point for debts of a whole GDP, $T$ is `trade_price_years`, 8.5 years, and $h$ comes from the country's trade.
+
+| | $h/Y$ | $b^{*}$ | $F$ at $b^{*}$, share of GDP |
+| --- | --- | --- | --- |
+| Switzerland | 0.49 | 18% | 2.1 |
+| Taiwan | 0.52 | 19% | 2.2 |
+| Sweden | 0.39 | 14% | 1.6 |
+| Thailand | 0.30 | 11% | 1.3 |
+| Japan | 0.27 | 10% | 1.1 |
+| United States | 0.19 | 7% | 0.8 |
+
+**A test held apart.** Switzerland's bank bought 10.8% of its GDP a year for 13 years, 1.4 times its GDP in all. The rule lets it go to 2.1. So it isn't far from what a bank has done that said "in unlimited quantities".
+
+**The rule.** In real terms a money moves by $S + D + L$. $L$ is what trade explains, and a bank doesn't stand against it. So it sells only against $S + D$, never more than the cut does that its floor holds back ($c_m$), and never more than pays:
+
+$$-B = \min\big(c_m,\; b^{*},\; \max(0,\, S + D + \bar B)\big),$$
+
+with $\bar B$ what the sales of all others do to its money. The ends that we show:
+
+- **It lets its money rise.** $B = 0$ for all. A bank may have to by its law, or it doesn't want to take from others.
+- **It sells as long as that pays.** The rule above.
+- *As a trial only:* it sells whatever it takes, without $b^{*}$.
+
+**Limits, written before any code**
+
+1. Away from its floor no bank sells.
+2. What all sales do to all moneys adds up to nothing, by the weights of trade. What one keeps from rising lifts another.
+3. Two banks at zero in the same place that both sell get nothing by it: their moneys stay level with each other, and only those rise who don't sell.
+4. If all sell, no money can fall below all others: the best they can reach is that none is worth more than another by $S + D$.
+5. A bank never pushes its money below what trade explains.
+6. A little more held back moves it a little more: no jump when a bank comes to its floor or leaves it.
+7. Off, every run is the same to the last bit.
+
+**What is left out.** The gain counts in full only while people are idle, so $b^{*}$ is too high for a slump that is nearly over; there $c_m$ is small and holds it. The bank is taken to count what its whole country wins and loses. One that fears for its own books stops earlier. $\rho$ is little known, 0.25 to 1.9, and $b^{*}$ goes with it. The countries whose money is lifted don't answer.
 
 ## Tied to the dollar
 

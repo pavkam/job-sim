@@ -216,7 +216,7 @@ export interface RunInterest {
 
 /**
  * What people who aren't short of money spend because the rate that everybody expects has moved, by month. What they don't spend they
- * save. A run keeps no stock of what people own, so that saving stands nowhere.
+ * save. That saving stands in `RunOwned` where a run keeps that book, and nowhere else.
  */
 export interface RunOwners {
   /** Dollars a year more than at the start, below 0 less. */
@@ -228,12 +228,27 @@ export interface RunOwners {
 }
 
 /**
+ * What people here own more than at the start, by month, dollars, put aside by themselves. What it is worth more by its price isn't in it.
+ * The rest of it is owed by other countries, or was paid by the state for what nobody in a run gets.
+ */
+export interface RunOwned {
+  readonly owned: Float64Array;
+  /** Of that, what was built and still stands: machines and buildings of companies here, and homes. */
+  readonly inCompanies: Float64Array;
+  readonly inHomes: Float64Array;
+  /** What the state owes people here more at the start of the month. */
+  readonly byState: Float64Array;
+}
+
+/**
  * What work earns, by who earns it: US dollars a year before tax, in prices of the start. The three add up to `metrics.labourIncome` in
  * every month. They have no causes of their own yet.
  */
 export interface RunOwnWork {
-  /** People who work for themselves from the start on. Nobody can lay them off, so they are as many in every month. */
+  /** People who work for themselves at the start. Nobody can lay them off. */
   readonly people: number;
+  /** How many of them still do, by month. Absent where none of them can leave: then they are as many in every month. */
+  readonly still?: Float64Array;
   /** What these people earn, all together. */
   readonly earned: Series;
   /** What people with an employer earn, those in jobs from the state included. */
@@ -263,12 +278,32 @@ export interface NoPlaces {
    */
   readonly why: 'facts' | 'accounts' | 'other';
   readonly missing: readonly IndicatorId[];
+  /** What the kind adds, a part of GDP at the start. */
+  readonly partOfGdp: number;
 }
 
 /** Dollars of the month that nobody pays, and what they are in a month without a shock. */
 export interface UnpaidByMonth {
   readonly values: Float64Array;
   readonly normal: number;
+}
+
+/**
+ * Whose debts fail, by the size of companies: small ones close often and owe little, large ones hardly ever close and owe most. Doors, jobs,
+ * staff and rent don't go by it.
+ */
+export interface RunBySize {
+  /** What large companies owe of each part. The rest is that of small ones and of kinds that stay of one size. Absent where all do. */
+  readonly large?: Pick<RunUnpaid, 'closed' | 'runOn' | 'writtenDown'>;
+  /** What small companies owe for a dollar sold, against large ones. */
+  readonly ratio?: number;
+  /** One size would have owed more interest than it can pay, so the nearest that can be is taken. */
+  readonly cut?: boolean;
+  /** Facts that the country lacks, for all kinds and by kind of business. */
+  readonly missing: readonly IndicatorId[];
+  readonly missingByKind: Readonly<Record<string, readonly IndicatorId[]>>;
+  /** Kinds of business that can't be split so that both sizes can pay. Then the whole country stays of one size. */
+  readonly cannotPay: readonly string[];
 }
 
 /**
@@ -285,6 +320,8 @@ export interface RunUnpaid {
   readonly staff?: UnpaidByMonth;
   /** Rent on leases that nobody pays any more. */
   readonly landlord: UnpaidByMonth;
+  /** Absent where the run doesn't tell companies apart by size. */
+  readonly bySize?: RunBySize;
 }
 
 /** Shops, workshops and offices that close or open as a whole, by kind of business. */
@@ -326,6 +363,8 @@ export interface Run {
   readonly interestMoved?: RunInterest;
   /** What people spend who aren't short of money because the rate moved. Absent in a run of today's rules. */
   readonly ownersMoved?: RunOwners;
+  /** What people own more than at the start. Absent in a run of today's rules, which counts it nowhere. */
+  readonly owned?: RunOwned;
   /** What people earn who work for themselves. Absent in a run of today's rules, and where nobody does. */
   readonly ownWork?: RunOwnWork;
   /** Places in child care that families and the state pay for. Absent in a run of today's rules. */

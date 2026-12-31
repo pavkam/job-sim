@@ -151,11 +151,11 @@ it('follows the money of the bill at first and that of the seller later, and no 
 });
 
 it('stays still when no country loses jobs', () => {
-  const { world, abroad } = together(quiet);
-  for (const { exportsLost } of abroad.values()) {
+  const result = together(quiet);
+  for (const { exportsLost } of result.abroad.values()) {
     expect(Array.from(exportsLost).every(share => Math.abs(share) < 1e-9)).toBe(true);
   }
-  expect(gdpOf({ world, abroad }, 'PRT')).toBeCloseTo(1, 6);
+  expect(gdpOf(result, 'PRT')).toBeCloseTo(1, 6);
 });
 
 it('carries the losses of one country to those that sell to it, the most to who sells it the most', () => {

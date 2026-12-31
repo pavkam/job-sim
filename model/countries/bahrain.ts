@@ -417,26 +417,9 @@ export const bahrain = countryModel({
     rateOfOtherBanks: estimatedBy(method.policyRateAbroad),
     countryOwnsAbroadIn: estimatedBy(method.currencySharesFilled),
     countryOwesAbroadIn: estimatedBy(method.currencySharesFilled),
-    agreements: joined(
-      by.abroad.agreements.wtoRta.of(
-        { efta_gcc: 2014, gcc_singapore: 2013, gcc: 2003, pafta: 1998 },
-        2026,
-        {
-          at: words(
-            'Export of all agreements, sheet 1, RTA ID ',
-            { efta_gcc: '462,', gcc_singapore: '921,', gcc: '17,', pafta: '16,' },
-            ' columns Current signatories, Type and Entry into Force',
-          ),
-          note: {
-            efta_gcc: 'EFTA - GCC: free trade in goods.',
-            gcc_singapore: 'GCC - Singapore: free trade in goods.',
-            gcc: 'Gulf Cooperation Council (GCC): a customs union.',
-            pafta: 'Pan-Arab Free Trade Area (PAFTA): free trade in goods.',
-          },
-        },
-      ),
-      by.abroad.agreements.usaCustomsAgreements.of({ usa_bahrain: 2006 }, 2026),
-    ),
+    agreements: by.abroad.agreements.usaCustomsAgreements.of({ usa_bahrain: 2006 }, 2026, {
+      at: 'www.cbp.gov/trade/free-trade-agreements/bahrain, "went into effect on August 1, 2006"',
+    }),
   },
 
   links: {

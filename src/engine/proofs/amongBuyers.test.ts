@@ -2,24 +2,35 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { emptyScenario, WORLD, type Country, type Scenario } from '../../contract';
+import {
+  emptyScenario,
+  METRICS,
+  WORLD,
+  type Country,
+  type PolicyId,
+  type Scenario,
+} from '../../contract';
 import { beginAmongBuyers, tradersOf } from '../amongBuyers';
 import type { PackedEffect } from '../files';
-import { beginRun } from '../model/run';
+import { beginInWorld, type KeptWorld } from '../links';
+import { beginRun, simulate } from '../model/run';
+import type { Abroad, NewRules } from '../model/simulation';
 import { TAXONOMY } from '../taxonomy';
 import { linkTrade } from '../trade';
 import { runWorld } from '../world';
-import { byGroup, openProofs } from './cases';
+import { byGroup, NEW_RULES, openProofs } from './cases';
 
 const ROOT = join(import.meta.dirname, '../../..');
 const { library } = openProofs(path =>
   Promise.resolve(JSON.parse(readFileSync(join(ROOT, 'public/data', path), 'utf8')) as unknown),
 );
 const PLACES = ['USA', 'CHN', 'DEU', 'FRA', 'JPN', 'MEX', 'POL', 'NOR', 'BRA', 'KEN'];
-const open = async () => {
+/** One whose money holds on to the dollar and one to the euro, so that banks are heard as well. */
+const FOLLOWERS = ['SAU', 'DNK'];
+const open = async (places: readonly string[] = PLACES) => {
   const [effects, ...countries] = await Promise.all([
     library.effects(),
-    ...PLACES.map(iso3 => library.country(iso3)),
+    ...places.map(iso3 => library.country(iso3)),
   ]);
   return { effects, countries, traders: tradersOf(countries, effects, TAXONOMY) };
 };
@@ -124,5 +135,70 @@ describe('a story that happens everywhere, for one country', () => {
     last.forEach(part => {
       expect(part).toBeCloseTo(1, 12);
     });
+  });
+
+  const inWorld = (
+    where: string,
+    kept: KeptWorld,
+    effects: readonly PackedEffect[],
+    { newRules, ...more }: { newRules?: NewRules; policy?: PolicyId } = {},
+  ) => {
+    const scenario = { ...everywhere(), where, ...more };
+    const inside = beginInWorld(where, kept, (country, abroad) =>
+      beginRun(country, scenario, effects, TAXONOMY, abroad, newRules && { newRules }),
+    );
+    for (let month = 1; month <= kept.months; month++) {
+      inside.step(month);
+    }
+    return { run: inside.run.finish(), heard: inside.abroad };
+  };
+
+  // Identity: the others say what they said, so the country does what it did. Whether it makes a money, shares one or holds on to one.
+  it.each([
+    {},
+    ...NEW_RULES,
+    { ...NEW_RULES[0], rate: 'is learned', machines: 'paid to makers' } as const,
+    { ...NEW_RULES[0], rate: 'is learned', moneys: 'by the path' } as const,
+  ])('EV6 from a kept world a country is the same to the last bit', async newRules => {
+    const places = [...PLACES, ...FOLLOWERS];
+    const { effects, countries } = await open(places);
+    const { abroad, kept } = runWorld(everywhere(), countries, (country, own, given) =>
+      beginRun(country, own, effects, TAXONOMY, given, { newRules }),
+    );
+    for (const where of ['USA', 'DEU', 'FRA', 'KEN', ...FOLLOWERS]) {
+      const { run, heard } = inWorld(where, kept, effects, { newRules });
+      if (FOLLOWERS.includes(where)) {
+        const { change } = heard.bank!.anchor!;
+        expect(Math.max(...Array.from(change, Math.abs)), where).toBeGreaterThan(1e-4);
+      }
+      const there = simulate(
+        countries[places.indexOf(where)]!,
+        { ...everywhere(), where },
+        effects,
+        TAXONOMY,
+        abroad.get(where),
+        undefined,
+        { newRules },
+      );
+      for (const { id } of METRICS) {
+        expect(run.metrics[id].values, `${where} ${id}`).toEqual(there.metrics[id].values);
+      }
+    }
+  });
+
+  // Theory: what a state does moves its own prices, its money and its bank, and those its trade. Only what the others do in return is left out.
+  it('EV7 with another answer of its state its own prices and its bank still answer', async () => {
+    const { effects, countries } = await open();
+    const { kept } = runWorld(everywhere(), countries, begins(effects));
+    const apart = (where: string, of: (heard: Abroad) => ArrayLike<number>): number => {
+      const [plain, answered] = [
+        inWorld(where, kept, effects),
+        inWorld(where, kept, effects, { policy: 'benefits' }),
+      ].map(({ heard }) => Array.from(of(heard)));
+      return Math.max(...answered!.map((one, m) => Math.abs(one - plain![m]!)));
+    };
+    expect(apart('USA', ({ moved }) => moved!.exports)).toBeGreaterThan(1e-6);
+    // The bank that Germany shares hears it from Germany itself.
+    expect(apart('DEU', ({ bank }) => bank!.together!.outputGap)).toBeGreaterThan(1e-6);
   });
 });

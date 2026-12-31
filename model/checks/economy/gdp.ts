@@ -976,14 +976,18 @@ export const gdp: readonly Check[] = [
     'developer-2',
     '2026-12-29',
     'Plausible range 10000000 to 200000000000000',
-  ).of({ 'ERI SSD YEM': 'whole' }),
+  )
+    .own()
+    .of({ 'ERI SSD YEM': 'whole' }),
   check(
     'second_source',
     'no_second_source',
     'developer-2',
     '2026-12-29',
     'The World Bank has no figure for {a}',
-  ).with(['a'], { ERI: [2019], SSD: [2025], YEM: [2024] }),
+  )
+    .own()
+    .with(['a'], { ERI: [2019], SSD: [2025], YEM: [2024] }),
   check(
     'source_reread',
     'agrees',

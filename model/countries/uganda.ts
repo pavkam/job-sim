@@ -455,18 +455,6 @@ export const uganda = countryModel({
     ),
     countryOwnsAbroadIn: estimatedBy(method.currencySharesFilled),
     countryOwesAbroadIn: estimatedBy(method.currencySharesFilled),
-    agreements: by.abroad.agreements.wtoRta.of({ afcfta: 2019, comesa: 1994, eac: 2000 }, 2026, {
-      at: words(
-        'Export of all agreements, sheet 1, RTA ID ',
-        { afcfta: '1086,', comesa: '121,', eac: '94,' },
-        ' columns Current signatories, Type and Entry into Force',
-      ),
-      note: {
-        afcfta: 'African Continental Free Trade Area (AfCFTA): free trade in goods.',
-        comesa: 'Common Market for Eastern and Southern Africa (COMESA): a customs union.',
-        eac: 'East African Community (EAC): a customs union.',
-      },
-    }),
   },
 
   links: {

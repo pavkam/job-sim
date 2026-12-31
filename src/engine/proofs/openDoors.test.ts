@@ -66,14 +66,24 @@ const furthest = (run: Run): number =>
 const whole = TAXONOMY.sectors.map(() => 1);
 
 /** The places of the United States, and which part of each kind has an employer. */
-async function doorsHere(alone = 0.1) {
-  const country = await library.country('USA');
+async function doorsHere(
+  alone = 0.1,
+  where = 'USA',
+  uncounted?: 'take staff back',
+  /** What one who works alone sells, against one in a place with a staff. */
+  aloneSells = 1,
+) {
+  const country = await library.country(where);
   const start = prepare(country, readEffects(await library.effects(), country), TAXONOMY);
-  const employed = employedOf(
+  const byPeople = employedOf(
     start.sectors.jobs,
     TAXONOMY.sectors.map(() => alone),
     start.jobs,
   );
+  const employed = {
+    ...byPeople,
+    soldByPlaces: byPeople.ofKind.map(part => part / (part + (1 - part) * aloneSells)),
+  };
   const doors = beginOpenDoors({
     country,
     start,
@@ -82,6 +92,7 @@ async function doorsHere(alone = 0.1) {
     employed,
     expectMonths: 6,
     buildMonths: 24,
+    uncounted,
   });
   return { doors, employed, start };
 }
@@ -112,6 +123,125 @@ describe('places that close and open in a whole run', () => {
       }
     });
     expect(looked).toBeGreaterThan(20);
+  });
+
+  // Accounting: each of the people in new jobs makes as much as one in a normal place, where a part of the staff is at the door. So the
+  // customers whom they serve have their places with them, and nobody else is needed for these doors. Any further place needs its own. Also
+  // where the doors open only years after the jobs, because the customers come later.
+  it('OD16 people in new jobs stand at the doors of the places that they fill, and nobody is hired for these again', async () => {
+    const { smallestStaff } = CLOSING_ASSUMED;
+    for (const left of [1, 0.8]) {
+      for (const [more, byNew, comeIn] of [
+        [0.1, 0.1, 1],
+        [0.1, 0.1, 37],
+        [0.1, 0.05, 1],
+        [0.1, 0, 1],
+        [0, 0.1, 1],
+      ] as const) {
+        const { doors, employed } = await doorsHere();
+        const newJobs = TAXONOMY.sectors.map(() => byNew);
+        const atDoors: number[][] = [];
+        for (let month = 1; month <= MONTHS; month++) {
+          const asked = left + (month < comeIn ? 0 : more);
+          doors.step(
+            month,
+            TAXONOMY.sectors.map(() => asked),
+            TAXONOMY.sectors.map(() => left),
+            undefined,
+            newJobs,
+          );
+          atDoors[month] = TAXONOMY.sectors.map((_, s) => doors.jobsMoved(s, month)?.byDoors ?? 0);
+        }
+        const { open } = doors.told(MONTHS);
+        TAXONOMY.sectors.forEach(({ id }, s) => {
+          const places = open[id];
+          if (!places) {
+            return;
+          }
+          const sell = employed.soldByPlaces[s]!;
+          const spared = 1 - (1 - left) / sell;
+          const said = `${id}, ${left} left, ${more} more customers from month ${comeIn}, ${byNew} served by new jobs`;
+          for (let month = 1; month <= MONTHS; month++) {
+            const beyond = places[month]! - spared;
+            const further = beyond - Math.min(Math.max(0, beyond), byNew / sell);
+            const staff = (employed.ofKind[s]! * smallestStaff * further) / spared;
+            expect(Math.abs(atDoors[month]![s]! - staff), `${said}, month ${month}`).toBeLessThan(
+              1e-12,
+            );
+          }
+          // In the end there are places for all customers. Without a loss and with as many new jobs, no staff was hired for a door.
+          const needed = Math.max(0, more - byNew) / sell / spared;
+          expect(atDoors[MONTHS]![s]! / (employed.ofKind[s]! * smallestStaff), said).toBeCloseTo(
+            needed,
+            2,
+          );
+        });
+      }
+    }
+  });
+
+  // Accounting: what people in new jobs make and what those make who were hired since is what customers buy beyond what the shock left, and
+  // never more. In the end places are as full as normal ones, so all who were hired, at doors or not, make it at the average of such a place.
+  it('OD17 those who were there, people in new jobs and those hired since make just what customers buy', async () => {
+    const usa = await library.country('USA');
+    const start = prepare(usa, readEffects(await library.effects(), usa), TAXONOMY);
+    const { count, jobs } = start.sectors;
+    const groups = GROUP_IDS.length;
+    for (const [lost, asked, byNew] of [
+      [0, 1.1, 0.1],
+      [0, 1.1, 0.04],
+      [0.1, 1, 0.05],
+      [0.1, 1.05, 0.15],
+      [0.1, 1.05, 0],
+    ] as const) {
+      const { doors, employed } = await doorsHere();
+      const hiring = beginHiringNow({
+        here: { pays: () => true },
+        ...{ count, jobs, kept: 0, expectMonths: 6, letGoMonths: 6, months: MONTHS },
+        jobsPerSales: () => 0.4,
+        places: s => doors.placesOf(s),
+      });
+      const newJobs = TAXONOMY.sectors.map(() => byNew);
+      const ofGroup = new Float64Array(groups).fill(lost);
+      for (let month = 1; month <= MONTHS; month++) {
+        for (let s = 0; s < count; s++) {
+          hiring.took(s, { lost, ofGroup, machineCost: 0, newJobs: byNew });
+        }
+        const sales = TAXONOMY.sectors.map(() => asked);
+        const left = TAXONOMY.sectors.map(() => 1 - lost);
+        doors.step(month, sales, left, s => hiring.notFound(s), newJobs);
+        hiring.news(sales, left);
+        const moved = TAXONOMY.sectors.map((_, s) => doors.jobsMoved(s, month));
+        const ofDoors = (what: 'byDoors' | 'byNewDoors') =>
+          moved.map((one, s) => jobs[s * groups]! * (one?.[what] ?? 0));
+        const byDoors = { all: ofDoors('byDoors'), opened: ofDoors('byNewDoors') };
+        // All that was lost came from employees: who works alone wasn't laid off.
+        const perJob = 1 - lost / employed.ofKind[0]!;
+        const want = hiring.wants(0, perJob, byDoors);
+        // Everybody whom they want is found.
+        hiring.settle(month, 0, want + perJob * byDoors.all.reduce((sum, one) => sum + one, 0));
+        TAXONOMY.sectors.forEach(({ id }, s) => {
+          const people = jobs[s * groups]!;
+          if (!moved[s] || people <= 0) {
+            return;
+          }
+          const said = `${id}, ${lost} lost, ${asked} asked for, ${byNew} by new jobs, month ${month}`;
+          const { makes, onAverage } = hiring.staffing(s)!;
+          const each = hiring.against(s);
+          const serving = (hiring.serving[s * groups]! / people) * each * makes(1);
+          const others = 1 - lost + byNew;
+          expect(others + serving, said).toBeLessThan(Math.max(asked, others) + 1e-3);
+          if (month === MONTHS) {
+            expect(others + serving, said).toBeCloseTo(Math.max(asked, others), 2);
+            const all = (hiring.staff[s * groups]! / people) * each * onAverage;
+            expect(others + all, `${said}, in normal places`).toBeCloseTo(
+              Math.max(asked, others),
+              2,
+            );
+          }
+        });
+      }
+    }
   });
 
   // Accounting: nobody can lose a job who has none with a company.
@@ -177,11 +307,32 @@ describe('places that close and open in a whole run', () => {
     const told = (await follow(usa, emptyScenario('USA', 2027, 2028), CLOSING)).places!;
     const named = [...Object.keys(told.open), ...Object.keys(told.without)].sort();
     expect(named).toEqual(TAXONOMY.sectors.map(({ id }) => id).sort());
-    expect(told.without.public_admin).toEqual({ why: 'other', missing: [] });
+    expect(told.without.public_admin).toMatchObject({ why: 'other', missing: [] });
+    const start = prepare(usa, readEffects(await library.effects(), usa), TAXONOMY);
+    TAXONOMY.sectors.forEach(({ id }, s) => {
+      expect(told.without[id]?.partOfGdp ?? start.sectors.valueAdded[s], id).toBe(
+        start.sectors.valueAdded[s],
+      );
+    });
     for (const { why, missing } of Object.values(told.without)) {
       expect(missing.length > 0).toBe(why === 'facts');
     }
     expect((await follow(usa, emptyScenario('USA', 2027, 2028), {})).places).toBeUndefined();
+  });
+
+  // Identity: by which rule a kind takes staff back is settled once, and a kind whose facts are missing is never guessed at.
+  it('OD15 the state hires by its budget, banks where one more pays, and only where nobody counts the places', async () => {
+    for (const where of ['USA', 'IND', 'BRA']) {
+      for (const uncounted of [undefined, 'take staff back'] as const) {
+        const { doors } = await doorsHere(0.1, where, uncounted);
+        const { open, without } = doors.told(0);
+        TAXONOMY.sectors.forEach(({ id }, s) => {
+          const banksToo = without[id]?.why === 'facts' ? undefined : uncounted && 'where it pays';
+          const rule = id === 'public_admin' ? 'by its budget' : banksToo;
+          expect(doors.refills(s), `${where}, ${id}`).toBe(open[id] ? undefined : rule);
+        });
+      }
+    }
   });
 
   // Accounting: runs of one country share the places as they are at the start, and nothing else.
@@ -325,15 +476,21 @@ describe('places that close and open in a whole run', () => {
 
   // Identity: how many people customers bring to a place or cost it is asked by the rule for places and by the one for hiring. They must say
   // the same, or a run with both counts customers twice or not at all. Here with everybody's news come through, and with nobody who works
-  // alone, some and most. Of those who are left `part` can still be let go.
-  it.each([0, 0.1, 0.8])(
-    'HI9 hiring wants as many as the rule for places, whatever is kept: %s work alone',
-    async alone => {
-      const { employed, start } = await doorsHere(alone);
+  // alone, some and most, who sell as much as the others or a fifth. Of those who are left `part` can still be let go.
+  it.each([
+    [0, 1],
+    [0.1, 1],
+    [0.8, 1],
+    [0.1, 0.2],
+    [0.8, 0.2],
+  ])(
+    'HI9 hiring wants as many as the rule for places, whatever is kept: %s work alone and sell %s of the others',
+    async (alone, aloneSells) => {
+      const { employed, start } = await doorsHere(alone, 'USA', undefined, aloneSells);
       const count = TAXONOMY.sectors.length;
       const groups = GROUP_IDS.length;
       for (const [lost, kept, customers] of STATES) {
-        const { doors } = await doorsHere(alone);
+        const { doors } = await doorsHere(alone, 'USA', undefined, aloneSells);
         const sales = TAXONOMY.sectors.map(() => customers);
         const left = TAXONOMY.sectors.map(() => 1 - lost * (1 - kept));
         const ofGroup = new Float64Array(groups).fill(lost);
@@ -359,7 +516,7 @@ describe('places that close and open in a whole run', () => {
             hiring.news(sales, left);
           }
           doors.step(1, sales, left);
-          const part = Math.max(0, 1 - lost / staffed);
+          const part = Math.max(0, 1 - lost / employed.soldByPlaces[s]!);
           const jobs = start.sectors.jobs[s * groups]!;
           const said = `${id}, ${lost} lost, ${kept} kept, ${customers} asked for`;
           expect(hiring.wants(0, 1) / jobs, said).toBeCloseTo(
@@ -370,6 +527,54 @@ describe('places that close and open in a whole run', () => {
       }
     },
   );
+
+  // Accounting: a place is open only with its people. Whose door nobody was found for hasn't opened, and is wanted as before.
+  it('OD13 new places open only with staff, and as before where all are found', async () => {
+    const open = async (notFound?: () => number) => {
+      const { doors } = await doorsHere();
+      const left = TAXONOMY.sectors.map(() => 0.9);
+      for (let month = 1; month <= MONTHS; month++) {
+        doors.step(month, whole, left, notFound);
+      }
+      return doors.told(MONTHS).open;
+    };
+    const [usual, all, half, none] = [
+      await open(),
+      await open(() => 0),
+      await open(() => 0.5),
+      await open(() => 1),
+    ];
+    expect(all).toEqual(usual);
+    for (const [id, now] of Object.entries(usual)) {
+      expect(now[36]!, id).toBeGreaterThan(half[id]![36]!);
+      expect(half[id]![36]!, id).toBeGreaterThan(none[id]![36]!);
+    }
+  });
+
+  // Identity: with a lease are those of last month, less who closed, more who opened and found people for the door. The rest signed nothing.
+  it('OD14 a place that finds nobody for the door leaves no lease behind', async () => {
+    const country = await library.country('USA');
+    const start = prepare(country, readEffects(await library.effects(), country), TAXONOMY);
+    closingOf(country, start, TAXONOMY, { ...CLOSING_ASSUMED, buildMonths: 24 }).forEach(
+      (kind, s) => {
+        if (!kind) {
+          return;
+        }
+        for (const part of [0, 0.4, 1]) {
+          const run = openPlacesOf(kind).begin();
+          const quiet = { price: 1, dearer: AS_BEFORE, setUp: 1, customers: 1, expected: 1 };
+          let last = run.step({ ...quiet, gone: 0.1 });
+          for (let month = 2; month <= 60; month++) {
+            const now = run.step({ ...quiet, unstaffed: part * last.opened });
+            const { lease, money, other } = last.closed;
+            const there = last.leased - lease - money - other + (1 - part) * last.opened;
+            expect(now.leased, `${TAXONOMY.sectors[s]!.id}, ${part}`).toBeCloseTo(there, 9);
+            last = now;
+          }
+        }
+      },
+    );
+  });
 
   // Theory: who works alone doesn't work longer, so every customer of a lost place looks for another place.
   it.each([0.1, 0.8])(

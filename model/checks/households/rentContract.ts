@@ -7,7 +7,9 @@ export const rentContract: readonly Check[] = [
     'researcher-3',
     '2026-12-30',
     'The answer of the ministry to the OECD. The law itself was not read.',
-  ).of({
-    'AUT BEL CAN CHE CHL COL CRI CZE FIN FRA GBR GRC IRL ISR ITA MLT NOR POL PRT USA': 'whole',
-  }),
+  )
+    .own()
+    .of({
+      'AUT BEL CAN CHE CHL COL CRI CZE FIN FRA GBR GRC IRL ISR ITA MLT NOR POL PRT USA': 'whole',
+    }),
 ];

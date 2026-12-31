@@ -510,6 +510,7 @@ export const spain = countryModel({
     holdsBondsOf: table.links.holdsBondsOf.ESP,
     holdsSharesOf: table.links.holdsSharesOf.ESP,
     ownsCompaniesIn: table.links.ownsCompaniesIn.ESP,
+    profitsControlledFrom: table.links.profitsControlledFrom.ESP,
     banksLendTo: table.links.banksLendTo.ESP,
   },
 

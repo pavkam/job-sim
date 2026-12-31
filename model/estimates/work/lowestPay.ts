@@ -1,5 +1,5 @@
 /** Legal minimum wage over the pay of the employee in the middle; 0 where no law sets one. */
-import { noneKnown } from '../../kit/number';
+import { estimated, noneKnown, ratio } from '../../kit/number';
 import { guesses } from '../../kit/series';
 import * as method from '../../methods';
 import * as note from '../../notes';
@@ -116,6 +116,15 @@ export const lowestPay = {
     at: 'EAR_INEE_NOC_NB_A (XA:3149) 11507.77 / EAR_EMTM_SEX_NB_A (BX:504) 8000, 2024, local money',
     note: 'Minimum wage over the pay of the middle employee, part-time ones among them. The minimum of factories. Above 1: more than half of all employees earn less than the minimum, so it does not hold for them',
   }),
+  IDN: estimated(
+    ratio(0.885),
+    method.minimumLowest,
+    from.idnCentralJavaMinimum.at(
+      'Decree 561/54 of 2023 of the governor of Central Java: 2036947 / EAR_EMTM_SEX_NB_A (BA:510) 2302539.127 of the ILO, 2024, local money',
+      2024,
+      'The lowest of the provinces. Jakarta has the highest, two and a half times as much',
+    ),
+  ),
   IND: listIlostatMinimumWage.of(0.309, 2024, {
     at: 'EAR_INEE_NOC_NB_A (FX:3291) 4628 / EAR_EMTM_SEX_NB_A (BA:14121) 15000, 2024, local money',
   }),
@@ -129,6 +138,15 @@ export const lowestPay = {
   KAZ: listIlostatMinimumAndAverage.of(0.238, 2022, {
     at: 'EAR_INEE_NOC_NB_A (FX:3295) 60000 / EAR_EMTA_SEX_ECO_NB_A (FK:613) 309867, 2022, local money, over middle to average pay 0.8127',
   }),
+  KEN: estimated(
+    ratio(1.123),
+    method.minimumLowest,
+    from.kenSurveyMinimum.at(
+      'Table 3.12, unskilled employees on farms, 2019: 6736 / EAR_EMTM_SEX_NB_A (BX:3465) 6000 of the ILO, 2019, local money',
+      2019,
+      'The lowest that the law knows, that of farms. Outside farming it began at 7,241 shillings. Above 1: more than half of all employees earned less than the minimum, so it did not hold for them',
+    ),
+  ),
   KGZ: listIlostatMinimumAndAverage.of(0.124, 2022, {
     at: 'EAR_INEE_NOC_NB_A (FX:3249) 2337 / EAR_EMTA_SEX_ECO_NB_A (DA:1316) 27684, 2022, local money, over middle to average pay 0.6802',
   }),

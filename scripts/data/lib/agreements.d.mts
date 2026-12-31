@@ -5,6 +5,5 @@ export interface Listed {
   readonly kind: string;
   readonly since: string;
   readonly source: string;
-  readonly wto?: string;
 }
 export function writeAgreements(list: readonly Listed[]): Promise<void>;

@@ -494,6 +494,7 @@ export const ireland = countryModel({
     holdsBondsOf: table.links.holdsBondsOf.IRL,
     holdsSharesOf: table.links.holdsSharesOf.IRL,
     ownsCompaniesIn: table.links.ownsCompaniesIn.IRL,
+    profitsControlledFrom: table.links.profitsControlledFrom.IRL,
     banksLendTo: table.links.banksLendTo.IRL,
   },
 

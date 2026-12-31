@@ -293,37 +293,6 @@ export const taiwan = countryModel({
     boughtAtWorldPrice: estimatedBy(method.worldPriceShareFill),
     rateOfOtherBanks: estimatedBy(method.policyRateAbroad),
     sellsMachines: estimatedBy(method.machineExportSplit),
-    agreements: by.abroad.agreements.wtoRta.of(
-      {
-        guatemala_taiwan: 2006,
-        new_zealand_taiwan: 2013,
-        panama_taiwan: 2004,
-        singapore_taiwan: 2014,
-      },
-      2026,
-      {
-        at: words(
-          'Export of all agreements, sheet 1, RTA ID ',
-          {
-            guatemala_taiwan: '424,',
-            new_zealand_taiwan: '874,',
-            panama_taiwan: '425,',
-            singapore_taiwan: '890,',
-          },
-          ' columns Current signatories, Type and Entry into Force',
-        ),
-        note: words(
-          '',
-          {
-            guatemala_taiwan: 'Guatemala',
-            new_zealand_taiwan: 'New Zealand',
-            panama_taiwan: 'Panama',
-            singapore_taiwan: 'Singapore',
-          },
-          ' - Chinese Taipei: free trade in goods.',
-        ),
-      },
-    ),
   },
 
   links: {

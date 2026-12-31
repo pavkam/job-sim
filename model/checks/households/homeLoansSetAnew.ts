@@ -7,5 +7,7 @@ export const homeLoansSetAnew: readonly Check[] = [
     'researcher-1',
     '2026-12-30',
     'People took new loans in place of old ones when rates fell, so in a year of rising rates it is lower',
-  ).of({ USA: 'whole' }),
+  )
+    .own()
+    .of({ USA: 'whole' }),
 ];

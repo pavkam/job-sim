@@ -439,10 +439,6 @@ export const mongolia = countryModel({
     ),
     countryOwnsAbroadIn: estimatedBy(method.currencySharesFilled),
     countryOwesAbroadIn: estimatedBy(method.currencySharesFilled),
-    agreements: by.abroad.agreements.wtoRta.of({ japan_mongolia: 2016 }, 2026, {
-      at: 'Export of all agreements, sheet 1, RTA ID 835, columns Current signatories, Type and Entry into Force',
-      note: 'Japan - Mongolia: free trade in goods.',
-    }),
   },
 
   links: {

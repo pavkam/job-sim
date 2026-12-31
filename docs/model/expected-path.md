@@ -75,6 +75,76 @@ GDP moves by less than 0.2 points in all of them, since nobody spends less yet b
 
 If the gap doesn't close, everybody expects a way back year after year and is wrong each time. That can go on in this engine, and real people would learn. We don't know how fast. So each story is also run with the other end: everybody takes today's gap and rate to last for good. The app shows the space between the two. For homes and what owners hold this end is a bound: they are worth at once what the old rule reached only slowly, 85% more after 20 years and still rising. If [owners pile up money](workplaces.md#rule-2-every-dollar-of-profit-goes-to-somebody), the other end is the likelier one, since then the rate itself has to stay low.
 
+## How people learn that a rate stays
+
+**Behind the switch, never in the app** (`rate: 'is learned'`, 1286). It is to take the place of the two ends above after a table of all countries. It mends F36: a state that expects its rate back for 40 years and so never takes for lasting what it saves on interest.
+
+**What is wrong.** At one end everybody expects the rate back within a few years, and is wrong each year for as long as the story goes. At the other everybody takes the first month for the rest of time. Nobody learns at either end.
+
+**The rule.** Of what would close the gap, $w_m$, people take a part $\ell_m$ for lasting, and learn it as they learn whether [their own income](equations.md#what-lasts-in-an-income) lasts. The rest goes the way back as before:
+
+$$
+\bar\ell_m = \ell_{m-1} \text{ cut to between } 0 \text{ and } w_m, \qquad \hat w_{m+s} = \bar\ell_m + (w_m - \bar\ell_m)\,e^{-s/\tau}, \qquad \ell_m = \bar\ell_m + \frac{w_m - \bar\ell_m}{\tau}
+$$
+
+It is cut before it is used: when a gap closes nobody expects it to open again. And $w_m$ is counted from the start, not on top of what the bank has done: it holds the help that is felt already. So a gap that is closed only because the rate is low leaves $w_m$ where it was, and what was learned with it.
+
+$\hat c$, $\hat p$ and the floor stay as they are in part 2. $\tau$ is still the country's own `slump_months`, so there is **no new number**. That somebody learns over the time that slumps lasted is judgement, the same as for incomes.
+
+- **Why by $w$ and not by the rate.** At the floor the rate stands still and says nothing. What the bank would do if it could says how deep the slump is.
+- **Why the old rule went wrong and this one doesn't.** "As long again as it has lasted" has no end: each year homes got dearer. Here $\ell$ never goes beyond $w$. What is learned ends at "it stays", and gets there over years and not in the first month.
+- **The two clocks become one.** After 18 years of an open gap a company no longer expects the rate back within a few years while it takes its lost sales for lasting. That was the weak point named above.
+- **Prices go by the same part.** What a gap does to prices lasts by a share and fades by the rest. The share is learned in the same way, from that push itself, since a country without a bank of its own has no $w$. Whoever expects the gap to stay expects its push on prices to stay too. What the bank adds for prices fades as before.
+- **Who reads another bank's path** gets the learned part with it. Members of a union learn from the gap of the union.
+
+### What must hold, written before any code
+
+1. In the first month of a gap the path is that of "comes back", to the last bit.
+2. The same gap **and the same learned part** give the same path. This takes the place of 2 below and of EP2, which asks for the same path however long the gap is there. It is changed here, before anything runs, because learning is what this rule is for.
+3. Where the bank has gone as far as it wants to, every mean over coming years lies between "comes back" and "it stays".
+4. The longer the same gap is there, the lower the expected rate for every loan, and it comes to rest.
+5. A gap that closes leaves nothing learned. A slump that is over leaves no lower rate (R8).
+6. A gap that changes sides starts anew, and after one that got smaller nobody expects a later month to need more than today.
+7. Without a shock nobody expects anything to move.
+8. Off, and at both ends of today, every run is the same to the last bit.
+9. A country in a kept world is the same as in the world (EV6) with this rule too. So the kept world has to keep the learned part.
+
+### What I expect
+
+- **F36.** In the United States and India the state takes what it saves on interest for lasting, spends it, and its debt comes to rest. In Brazil I don't expect it: its law leaves interest out, which is a reason of its own. Germany rests already.
+- **A cut that is new** reaches a loan of ten years as today: 26% of it in the United States, against 44% in studies. This rule doesn't mend that.
+- **Homes** where the rate stays at its floor get dearer over the years that people learn, up to what "it stays" gives at once.
+- **The shortage** gets smaller by what is built and bought because of a rate that is believed to stay, and doesn't end by it.
+- **A test held apart:** what forecasters expected of the rate in Japan and the euro area against what came. The rule should be wrong in the same direction as they were, and less so the longer it lasted. Research looks for it, and the rule was written before.
+
+### What came
+
+2% of jobs lost in each of three years, all output kept, the state answers over seven years, one country alone, people spend alike. What the state owes more than at the start, % of GDP, after 10, 20 and 40 years, and its move in the last five:
+
+| | The rate comes back | It is learned | It stays |
+| --- | --- | --- | --- |
+| United States | 5.9 / −3.4 / −24.5, −5.6 | 8.5 / 6.1 / 3.0, −0.6 | 8.7 / 9.9 / 10.3, −0.1 |
+| India | 2.0 / −0.4 / −5.0, −1.2 | 1.6 / 0.6 / 0.4, 0.0 | 1.3 / 0.4 / 0.6, 0.1 |
+| Brazil | −1.3 / −18.2 / −73.0, −17.0 | −1.1 / −18.0 / −71.1, −16.2 | −0.2 / −13.6 / −58.8, −14.1 |
+| Germany | 14.8 / 16.7 / 17.4, 0.0 | 14.7 / 16.7 / 17.5, 0.1 | 14.1 / 16.5 / 17.8, 0.1 |
+
+As expected in all four. GDP in the United States ends 0.4% above the start and not 0.7% below, beyond both ends. Why it isn't between them is not traced yet.
+
+The whole world in "AI stops improving", all output kept, people spend alike, no state that answers, after 18 years:
+
+Each as "comes back / learned / stays":
+
+| | Rate, points | GDP, % | Out of work, points | The money, % |
+| --- | --- | --- | --- | --- |
+| Brazil | −13.5 / −9.1 / −9.6 | 13.7 / 13.5 / 13.7 | 0.0 / 0.0 / 0.0 | −27 / −22 / −22 |
+| Turkey | −15.4 / −8.9 / −9.7 | 15.7 / 15.6 / 15.6 | 0.1 / 0.1 / 0.1 | −31 / −25 / −25 |
+| United States | −3.7 / −3.7 / −3.7 | 10.8 / 15.5 / 15.7 | 6.2 / 4.2 / 4.1 | −6 / −10 / −10 |
+| Germany | −2.5 / −2.5 / −2.5 | 0.3 / 2.0 / 2.0 | 10.6 / 10.5 / 10.5 | 1 / 2 / 2 |
+| Sweden | −1.3 / −1.3 / −1.3 | −10.8 / −9.8 / −9.9 | 12.7 / 12.4 / 12.5 | 10 / 12 / 12 |
+| Taiwan | −2.0 / −2.0 / −2.0 | −21.3 / −20.9 / −21.0 | 14.4 / 14.3 / 14.4 | 24 / 27 / 27 |
+
+After 18 years people have learned nearly all of it, so the world ends close to "it stays". A bank with room needs a smaller cut, since what it does is believed to last. Where banks stand at their floor little changes against "it stays", and moneys that end too dear stay so. So [the shortage](lasting-shortage.md) isn't a matter of what people expect of the rate.
+
 ## Proofs it must pass
 
 1. Without a shock nobody expects anything to move.

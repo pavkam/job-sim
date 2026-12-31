@@ -452,6 +452,7 @@ export const malta = countryModel({
     holdsBondsOf: table.links.holdsBondsOf.MLT,
     holdsSharesOf: table.links.holdsSharesOf.MLT,
     ownsCompaniesIn: table.links.ownsCompaniesIn.MLT,
+    profitsControlledFrom: table.links.profitsControlledFrom.MLT,
   },
 
   // What the country makes

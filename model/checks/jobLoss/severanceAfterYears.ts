@@ -39,7 +39,9 @@ export const severanceAfterYears: readonly Check[] = [
     'researcher-3',
     '2026-12-29',
     'Re-read: "Employees who have served the company for at least 2 years are eligible for retrenchment benefit."',
-  ).of({ SGP: 'whole' }),
+  )
+    .own()
+    .of({ SGP: 'whole' }),
   check(
     'second_source',
     'no_second_source',

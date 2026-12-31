@@ -411,52 +411,12 @@ export const nicaragua = countryModel({
     countryOwnsAbroadIn: estimatedBy(method.currencySharesFilled),
     countryOwesAbroadIn: estimatedBy(method.currencySharesFilled),
     agreements: joined(
-      by.abroad.agreements.wtoRta.of(
-        {
-          cacm: 1961,
-          chile_nicaragua: 2012,
-          china_nicaragua: 2024,
-          dominican_republic_central_america: 2002,
-          gstp: 1989,
-          korea_central_america: 2019,
-          mexico_central_america: 2012,
-          panama_nicaragua: 2009,
-        },
-        2026,
-        {
-          at: words(
-            'Export of all agreements, sheet 1, RTA ID ',
-            {
-              cacm: '151,',
-              chile_nicaragua: '646,',
-              china_nicaragua: '1209,',
-              dominican_republic_central_america: '764,',
-              gstp: '146,',
-              korea_central_america: '901,',
-              mexico_central_america: '863,',
-              panama_nicaragua: '417,',
-            },
-            ' columns Current signatories, Type and Entry into Force',
-          ),
-          note: {
-            cacm: 'Central American Common Market (CACM): a customs union.',
-            chile_nicaragua: 'Chile - Nicaragua (Chile - Central America): free trade in goods.',
-            china_nicaragua: 'China - Nicaragua: free trade in goods.',
-            dominican_republic_central_america:
-              'Dominican Republic - Central America: free trade in goods.',
-            gstp: 'Global System of Trade Preferences among Developing Countries (GSTP): lower customs on some goods.',
-            korea_central_america: 'Korea, Republic of - Central America: free trade in goods.',
-            mexico_central_america: 'Mexico - Central America: free trade in goods.',
-            panama_nicaragua: 'Panama - Nicaragua (Panama - Central America): free trade in goods.',
-          },
-        },
-      ),
       by.abroad.agreements.usaTradeAgreements.of({ cafta_dr: 2006 }, 2026),
       by.abroad.agreements.ecTradeAgreements.of({ eu_central_america: 2013 }, 2026, {
-        note: note.inTradeAgreement60,
+        note: note.inTradeAgreement11,
       }),
       by.abroad.agreements.ukPreferentialTariffs.of({ uk_central_america: 2021 }, 2026, {
-        note: note.inTradeAgreement126,
+        note: note.inTradeAgreement54,
       }),
     ),
   },

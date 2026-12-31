@@ -7,5 +7,7 @@ export const mostRentRise: readonly Check[] = [
     'researcher-3',
     '2026-12-30',
     'The text of the law was read twice.',
-  ).of({ DEU: 'whole' }),
+  )
+    .own()
+    .of({ DEU: 'whole' }),
 ];

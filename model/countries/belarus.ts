@@ -377,40 +377,6 @@ export const belarus = countryModel({
     ),
     countryOwnsAbroadIn: estimatedBy(method.currencySharesFilled),
     countryOwesAbroadIn: estimatedBy(method.currencySharesFilled),
-    agreements: by.abroad.agreements.wtoRta.of(
-      {
-        cis_free_trade: 2012,
-        eaeu_iran: 2025,
-        eaeu_serbia: 2021,
-        eaeu_vietnam: 2016,
-        eaeu: 2015,
-        ukraine_belarus: 2006,
-      },
-      2026,
-      {
-        at: words(
-          'Export of all agreements, sheet 1, RTA ID ',
-          {
-            cis_free_trade: '762,',
-            eaeu_iran: '1316,',
-            eaeu_serbia: '1149,',
-            eaeu_vietnam: '973,',
-            eaeu: '909,',
-            ukraine_belarus: '571,',
-          },
-          ' columns Current signatories, Type and Entry into Force',
-        ),
-        note: {
-          cis_free_trade:
-            'Treaty on a Free Trade Area between members of the Commonwealth of Independent States (CIS): free trade in goods.',
-          eaeu_iran: 'EAEU - Iran: free trade in goods.',
-          eaeu_serbia: 'EAEU - Serbia: free trade in goods.',
-          eaeu_vietnam: 'EAEU - Viet Nam: free trade in goods.',
-          eaeu: 'Eurasian Economic Union (EAEU): a customs union.',
-          ukraine_belarus: 'Ukraine - Belarus: free trade in goods.',
-        },
-      },
-    ),
   },
 
   links: {

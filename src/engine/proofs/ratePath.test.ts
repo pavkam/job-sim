@@ -1,5 +1,12 @@
 import { describe, expect, it } from 'vitest';
-import { comesBack, staysForGood, type RateNow, type RateRule } from '../model/ratePath';
+import {
+  comesBack,
+  isLearned,
+  learnsToStay,
+  staysForGood,
+  type RateNow,
+  type RateRule,
+} from '../model/ratePath';
 import { random } from '../random';
 
 /** Banks and slumps from one seed each. A failing proof names the seed. */
@@ -117,6 +124,124 @@ describe('the path of the rate that everybody expects', () => {
         expect(staysForGood(rule)(gone).mean(years), name).toBeLessThanOrEqual(
           comesBack(rule)(gone).mean(years) + 1e-12,
         );
+      }
+    }
+  });
+});
+
+describe('people learn that a rate stays (expected-path.md, 1286)', () => {
+  /** The path after so many months of the same gap, with a bank that has gone as far as it wants to. */
+  const after = (rule: RateRule, needed: number, months: number) => {
+    const learns = learnsToStay(rule.gapFades);
+    for (let m = 0; m < months; m++) {
+      learns.step(needed);
+    }
+    return isLearned(rule)({
+      needed,
+      forGap: needed,
+      forPrices: 0,
+      lasting: learns.lasting(needed),
+    });
+  };
+
+  it('EP8 in the first month of a gap everybody expects it to close', () => {
+    for (const { name, rule, now } of CASES) {
+      const [first, back] = [
+        isLearned(rule)({ ...now, lasting: learnsToStay(rule.gapFades).lasting(now.needed) }),
+        comesBack(rule)(now),
+      ];
+      for (let m = 0; m < 360; m++) {
+        expect(first.rateIn(m), name).toBe(back.rateIn(m));
+      }
+    }
+  });
+
+  it('EP9 the longer the same gap is there, the less of a way back, and never beyond the end where it stays', () => {
+    for (const { name, rule, now } of CASES) {
+      const needed = -Math.abs(now.needed);
+      const gone = { needed, forGap: needed, forPrices: 0 };
+      const paths = [0, 1, 12, 60, 240, 2400].map(months => after(rule, needed, months));
+      for (const years of SPANS) {
+        const means = paths.map(path => path.mean(years));
+        means
+          .slice(1)
+          .forEach((mean, k) => expect(mean, name).toBeLessThanOrEqual(means[k]! + 1e-12));
+        expect(means[0], name).toBeCloseTo(comesBack(rule)(gone).mean(years), 12);
+        const stays = staysForGood(rule)(gone).mean(years);
+        expect(means.at(-1), name).toBeGreaterThanOrEqual(stays - 1e-12);
+        expect(means.at(-1), name).toBeCloseTo(stays, 9);
+      }
+    }
+  });
+
+  it('EP10 a gap that closes leaves nothing learned, and one that changes sides starts anew', () => {
+    for (const { name, rule, now, between } of CASES) {
+      const learns = learnsToStay(rule.gapFades);
+      const months = Math.round(between(1, 480));
+      for (let m = 0; m < months; m++) {
+        learns.step(now.needed);
+      }
+      expect(Math.abs(learns.lasting(now.needed)), name).toBeLessThanOrEqual(Math.abs(now.needed));
+      // Nobody expects a gap that is closed to open again, nor one that changed sides to change back.
+      expect(learns.lasting(0), name).toBeCloseTo(0, 15);
+      expect(learns.lasting(-now.needed), name).toBeCloseTo(0, 15);
+      learns.step(-now.needed);
+      // One month of the new gap, and nothing of the old one.
+      expect(learns.lasting(-now.needed) * now.needed, name).toBeLessThanOrEqual(0);
+      expect(learns.lasting(now.needed), name).toBeCloseTo(0, 15);
+    }
+  });
+
+  it('EP11 how it came to what is learned plays no part: a deeper slump that got milder, or a mild one all along', () => {
+    for (const { name, rule, now, between } of CASES) {
+      const needed = -Math.abs(now.needed);
+      const [mild, milder] = [learnsToStay(rule.gapFades), learnsToStay(rule.gapFades)];
+      const deeper = needed * between(1.5, 3);
+      for (let m = 0; m < 4000; m++) {
+        mild.step(needed);
+        milder.step(m < 3999 ? deeper : needed);
+      }
+      const [one, other] = [mild, milder].map(({ lasting }) =>
+        isLearned(rule)({ ...now, needed, lasting: lasting(needed) }),
+      );
+      for (const years of SPANS) {
+        expect(other!.mean(years), name).toBeCloseTo(one!.mean(years), 12);
+      }
+    }
+  });
+
+  // Away from the floor: this month and all to come, less the part that stays, add up as in EP3.
+  it('EP12 what is not taken for lasting adds up to what the two speeds say', () => {
+    for (const { name, rule, now, between } of CASES) {
+      const free = { ...rule, floor: NEVER_BINDS };
+      const lasting = now.needed * between(0, 1);
+      const years = 400;
+      const path = isLearned(free)({ ...now, forPrices: 0, lasting });
+      const all = (path.mean(years) - rule.rate0 - lasting) * years * 12;
+      const said =
+        rule.closesWithin * (now.forGap - lasting) +
+        (now.needed - lasting) / (Math.exp(1 / rule.gapFades) - 1);
+      expect(all, name).toBeCloseTo(said, 8);
+    }
+  });
+
+  it('EP13 after a gap got smaller nobody expects a later month to need more than this one', () => {
+    for (const { name, rule, now, between } of CASES) {
+      const needed = -Math.abs(now.needed);
+      const learns = learnsToStay(rule.gapFades);
+      const months = between(12, 480);
+      for (let m = 0; m < months; m++) {
+        learns.step(needed);
+      }
+      const less = needed * between(0, 1);
+      const path = isLearned({ ...rule, floor: NEVER_BINDS })({
+        needed: less,
+        forGap: less,
+        forPrices: 0,
+        lasting: learns.lasting(less),
+      });
+      for (let m = 0; m < 360; m++) {
+        expect(path.away(m), name).toBeGreaterThanOrEqual(less - 1e-12);
       }
     }
   });

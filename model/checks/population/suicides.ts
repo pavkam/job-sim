@@ -148,9 +148,10 @@ export const suicides: readonly Check[] = [
     NCL: [12.5, 0],
     PYF: [12.5, 0],
   }),
-  check('range', 'agrees', 'reviewer-1', '2026-12-29', 'Between 0 and 100 (per 100,000).').of({
-    'GUM HKG MAC NCL PYF': 'whole',
-  }),
+  check('range', 'agrees', 'reviewer-1', '2026-12-29', 'Between 0 and 100 (per 100,000).').with(
+    ['saw'],
+    { GUM: [13.3], HKG: [13.3], MAC: [13.3], NCL: [13.3], PYF: [13.3] },
+  ),
   check(
     'second_source',
     'no_second_source',

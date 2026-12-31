@@ -409,7 +409,26 @@ export const malaysia = countryModel({
     sellsMachines: estimatedBy(method.machineExportSplit),
     countryOwnsAbroadIn: estimatedBy(method.currencySharesFilled),
     countryOwesAbroadIn: estimatedBy(method.currencySharesFilled),
-    agreements: table.abroad.agreements.MYS,
+    agreements: by.abroad.agreements.nzTradeAgreements.of(
+      { cptpp: 2022, new_zealand_malaysia: 2010 },
+      2026,
+      {
+        at: {
+          cptpp:
+            'www.mfat.govt.nz/en/trade/free-trade-agreements/free-trade-agreements-in-force/cptpp/information-for-exporters, "The agreement is in force for all Members"',
+          new_zealand_malaysia:
+            'www.mfat.govt.nz/en/trade/free-trade-agreements/free-trade-agreements-in-force/nz-malaysia-free-trade-agreement, "came into effect August 2010"',
+        },
+        note: words(
+          '',
+          {
+            cptpp: 'Comprehensive and Progressive Agreement for Trans-Pacific Partnership (CPTPP):',
+            new_zealand_malaysia: 'New Zealand - Malaysia:',
+          },
+          ' free trade in goods.',
+        ),
+      },
+    ),
   },
 
   links: {

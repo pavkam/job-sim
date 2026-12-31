@@ -408,52 +408,6 @@ export const cambodia = countryModel({
     ),
     countryOwnsAbroadIn: estimatedBy(method.currencySharesFilled),
     countryOwesAbroadIn: estimatedBy(method.currencySharesFilled),
-    agreements: by.abroad.agreements.wtoRta.of(
-      {
-        afta: 2010,
-        asean_australia_new_zealand: 2011,
-        asean_china: 2010,
-        asean_hong_kong: 2021,
-        asean_india: 2011,
-        asean_japan: 2009,
-        asean_korea: 2010,
-        china_cambodia: 2022,
-        korea_cambodia: 2022,
-      },
-      2026,
-      {
-        at: words(
-          'Export of all agreements, sheet 1, RTA ID ',
-          {
-            afta: '1170,',
-            asean_australia_new_zealand: '437,',
-            asean_china: '42,',
-            asean_hong_kong: '994,',
-            asean_india: '438,',
-            asean_japan: '176,',
-            asean_korea: '169,',
-            china_cambodia: '1092,',
-            korea_cambodia: '1168,',
-          },
-          ' columns Current signatories, Type and Entry into Force',
-        ),
-        note: words(
-          '',
-          {
-            afta: 'ASEAN Free Trade Area (AFTA):',
-            asean_australia_new_zealand: 'ASEAN - Australia - New Zealand:',
-            asean_china: 'ASEAN - China:',
-            asean_hong_kong: 'ASEAN - Hong Kong, China:',
-            asean_india: 'ASEAN - India:',
-            asean_japan: 'ASEAN - Japan:',
-            asean_korea: 'ASEAN - Korea, Republic of:',
-            china_cambodia: 'China - Cambodia:',
-            korea_cambodia: 'Korea, Republic of - Cambodia:',
-          },
-          ' free trade in goods.',
-        ),
-      },
-    ),
   },
 
   links: {

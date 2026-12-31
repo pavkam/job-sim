@@ -369,22 +369,6 @@ export const bhutan = countryModel({
     ),
     countryOwnsAbroadIn: estimatedBy(method.currencySharesFilled),
     countryOwesAbroadIn: estimatedBy(method.currencySharesFilled),
-    agreements: by.abroad.agreements.wtoRta.of(
-      { india_bhutan: 2006, safta: 2006, sapta: 1995 },
-      2026,
-      {
-        at: words(
-          'Export of all agreements, sheet 1, RTA ID ',
-          { india_bhutan: '562,', safta: '188,', sapta: '124,' },
-          ' columns Current signatories, Type and Entry into Force',
-        ),
-        note: {
-          india_bhutan: 'India - Bhutan: lower customs on some goods.',
-          safta: 'South Asian Free Trade Agreement (SAFTA): free trade in goods.',
-          sapta: 'South Asian Preferential Trade Arrangement (SAPTA): lower customs on some goods.',
-        },
-      },
-    ),
   },
 
   links: {

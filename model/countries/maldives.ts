@@ -341,22 +341,6 @@ export const maldives = countryModel({
       { other: 0.1676, EUR: 0.05295, USD: 0.7795 },
       2025,
     ),
-    agreements: by.abroad.agreements.wtoRta.of(
-      { china_maldives: 2025, safta: 2006, sapta: 1995 },
-      2026,
-      {
-        at: words(
-          'Export of all agreements, sheet 1, RTA ID ',
-          { china_maldives: '990,', safta: '188,', sapta: '124,' },
-          ' columns Current signatories, Type and Entry into Force',
-        ),
-        note: {
-          china_maldives: 'China - Maldives: free trade in goods.',
-          safta: 'South Asian Free Trade Agreement (SAFTA): free trade in goods.',
-          sapta: 'South Asian Preferential Trade Arrangement (SAPTA): lower customs on some goods.',
-        },
-      },
-    ),
   },
 
   links: {

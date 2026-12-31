@@ -398,23 +398,6 @@ export const tanzania = countryModel({
     ),
     countryOwnsAbroadIn: estimatedBy(method.currencySharesFilled),
     countryOwesAbroadIn: estimatedBy(method.currencySharesFilled),
-    agreements: by.abroad.agreements.wtoRta.of(
-      { afcfta: 2019, eac: 2000, gstp: 1989, sadc: 2000 },
-      2026,
-      {
-        at: words(
-          'Export of all agreements, sheet 1, RTA ID ',
-          { afcfta: '1086,', eac: '94,', gstp: '146,', sadc: '45,' },
-          ' columns Current signatories, Type and Entry into Force',
-        ),
-        note: {
-          afcfta: 'African Continental Free Trade Area (AfCFTA): free trade in goods.',
-          eac: 'East African Community (EAC): a customs union.',
-          gstp: 'Global System of Trade Preferences among Developing Countries (GSTP): lower customs on some goods.',
-          sadc: 'Southern African Development Community (SADC): free trade in goods.',
-        },
-      },
-    ),
   },
 
   links: {

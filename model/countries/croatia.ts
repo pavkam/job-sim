@@ -443,6 +443,7 @@ export const croatia = countryModel({
   links: {
     sellsTo: table.links.sellsTo.HRV,
     ownsCompaniesIn: table.links.ownsCompaniesIn.HRV,
+    profitsControlledFrom: table.links.profitsControlledFrom.HRV,
   },
 
   // What the country makes

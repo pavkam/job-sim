@@ -135,10 +135,12 @@ describe('pay by kind of work from the facts of a country', () => {
     }
   });
 
-  // The minimum is for a full week, pay by occupation for the hours people work (task 1360). Until both count alike the rule refuses.
-  it('is refused for one reason only: a minimum by law above what a kind of work earns', async () => {
+  // Accounting: whom the minimum reaches can't be paid more than all people of the kind together.
+  it('is refused for one reason only: the minimum by law alone is more than a kind of work earns', async () => {
     for (const { country, here } of await everywhere()) {
-      const above = here.kinds.some(({ minimum }) => (minimum?.part ?? 0) >= 1);
+      const above = here.kinds.some(
+        ({ minimum }) => (minimum ? minimum.part * minimum.reaches! : 0) >= 1,
+      );
       if (above) {
         expect(() => beginPayOfWork(setup(here)), country.iso3).toThrow('minimum by law');
       } else {

@@ -295,17 +295,6 @@ export const afghanistan = countryModel({
       { other: 0.2702, EUR: 0.01377, USD: 0.716 },
       2025,
     ),
-    agreements: by.abroad.agreements.wtoRta.of({ india_afghanistan: 2003, safta: 2011 }, 2026, {
-      at: words(
-        'Export of all agreements, sheet 1, RTA ID ',
-        { india_afghanistan: '389,', safta: '188,' },
-        ' columns Current signatories, Type and Entry into Force',
-      ),
-      note: {
-        india_afghanistan: 'India - Afghanistan: lower customs on some goods.',
-        safta: 'South Asian Free Trade Agreement (SAFTA): free trade in goods.',
-      },
-    }),
   },
 
   links: {

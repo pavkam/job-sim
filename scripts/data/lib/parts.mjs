@@ -957,7 +957,6 @@ export const PARTS = {
     society_religion: { indicator: ['religion'] },
     support: { indicator: ['assistance_coverage', 'assistance_replacement'] },
     tourism: { indicator: ['tourism_receipts_share_gdp', 'tourism_spending_abroad_share_gdp'] },
-    trade_agreements: { indicator: ['in_trade_agreement'] },
     trade_customs: { indicator: ['customs_rate_paid'] },
     wealth: {
       'indicator source_id': [

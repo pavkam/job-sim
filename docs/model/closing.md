@@ -217,7 +217,7 @@ $c$ is the part of staff that works in a company that closes in a year, for all,
 
 | | What we take | Why, and how sure |
 | --- | --- | --- |
-| $\sigma$ | 0.48, from the United States, for every country and kind | the only country that tells the three apart. Staff stands in for sales. By kind and country it is asked for |
+| $\sigma$ | 0.48, from the United States, for every country and kind | the only country that tells the three apart. Staff stands in for sales. By kind and country it is known now, see below |
 | $\beta$, one end | small companies owe their part of the bank loans, and large ones all the rest | bonds are mostly of large ones |
 | $\beta$, other end | they owe the same part of all debts | nobody has counted the rest by size |
 | closings of large ones | 0.2% a year, and 0.6% | American staff and American companies, 500 people or more. A guess elsewhere |
@@ -253,6 +253,57 @@ $c$ is the part of staff that works in a company that closes in a year, for all,
 - The less often large companies close, the less is owed by places that close (DS3). The more they owe, the more of them get a new owner (DS4). Theory.
 - Who owes nothing fails nothing (DS5). The part of staff in small companies gives back how much staff works in closing ones (DS6). A kind of one size alone is one kind (DS7). Both hold cash for as many months of all that they pay (DS8). Accounting.
 
+### Two sizes from the facts of a country
+
+**Told by a run, and read by nothing yet** ([companySizes.ts](../../src/engine/model/companySizes.ts)). How much of the sales large companies make is known by kind of business in 35 European countries, and how much of the staff they have in the United States. What small companies owe is known only for a whole country. So it has to be shared out.
+
+**The rule.** Small companies owe $k$ times as much for a dollar sold as large ones, the same in every kind of business. With $\sigma_s$ the part of the sales of kind $s$ that small ones make and $D_s$ all that the kind owes:
+
+$$
+\beta_s = \frac{k\,\sigma_s}{k\,\sigma_s + 1 - \sigma_s}, \qquad \sum_s \beta_s D_s = \beta \sum_s D_s
+$$
+
+The second equation finds $k$. That $k$ is the same everywhere is our assumption, and it is a strong one.
+
+**Landlords stay of one size.** A company that lets a hundred flats needs two people and owes very much, so counting staff says nothing about its debts. Whose those debts are is open, so there are two ends: small companies owe the same part of them as of all others, or nothing.
+
+**Nobody owes more than they can pay for.** Who has to pay more interest in a normal year than is left after all costs can't go on, and no lender gives that much. That sets a lowest and a highest $k$ for each kind. Where one of the ends lies beyond, the end is cut to what can be. Where nothing between the two ends can be, the country stays of one size. In Italy that is so because of hotels. The facts of Italy don't contradict each other: they contradict our assumption that $k$ is the same in every kind.
+
+**No bad loans were looked at for any of this.** The first try had no limit and split landlords too. In Italy, Norway and Portugal 65 to 94% of all debts of companies then went unpaid in a normal year, at the end where large ones owe the bonds. That can't be, and it led to the two rules above.
+
+What companies can't pay in a normal year, in % of what they owe:
+
+| | One size | Two sizes, landlords' debts as all others | Two sizes, landlords' debts at large companies | Of the four ends for bonds and landlords, cut |
+| --- | --- | --- | --- | --- |
+| United States | 4.6 | 3.2 to 3.6 | 3.3 to 3.9 | 0 |
+| Germany | 3.2 | 2.2 to 3.8 | 2.6 to 3.8 | 2 |
+| France | 4.9 | 3.7 to 4.1 | 3.8 to 4.2 | 2 |
+| Spain | 4.3 | 3.1 to 3.6 | 3.4 to 4.5 | 1 |
+| Poland | 6.2 | 4.5 to 5.5 | 4.7 to 7.2 | 2 |
+| Netherlands | 4.4 | 3.0 to 3.4 | 3.0 to 3.8 | 2 |
+| Sweden | 5.2 | 3.5 to 4.1 | 3.7 to 4.6 | 0 |
+| Norway | 6.9 | can’t be | 6.5 to 6.9 | 2 |
+
+- **Size carries less than the first table above says.** There one part of sales stood for every kind, and landlords were split. In the United States 4.6 becomes 3.2 to 3.9, not 1.8 to 3.4.
+- **It can go up.** In Poland and Spain more fails than with one size at some ends, because one of the two then owes much for each dollar sold.
+- **25 countries have two sizes**, Greece and Norway only where large companies owe what landlords owe. Italy can't, and Estonia lacks the interest that each kind pays. All others lack what large companies sell or what small ones owe, and are named. Brazil and India are among them.
+- **"Large" is three things:** 250 people or more in Europe, 500 in the United States, and for loans what each country calls it. In Italy that is probably why nothing fits, but we couldn't read the definitions.
+
+**In a run** it is behind a switch of its own, `debtsBySize`, and only told: `unpaid.bySize` in what the run says of its places. Each size of a kind goes through the same months with the same customers, and only what lenders aren't paid is read from the two. Which doors shut, whose jobs go, what staff and landlords aren't paid stays with the kind as a whole.
+
+**Proofs**, SH1 to SH8 in [companySizes.test.ts](../../src/engine/proofs/companySizes.test.ts), for all countries and all sixteen ends:
+
+- The debts of small companies add up to their part in the country, and those of both sizes to all (SH1). Accounting.
+- Where small companies owe the part that they sell, both owe as much for a dollar (SH2). The ratio gives back the one that the debts were made with (SH3). Identity.
+- No size owes more interest than it has left (SH4). At the limit a hair more debt changes the ratio by a hair, so no country jumps (SH5). Theory.
+- Every country has two sizes, or names what is missing or can't be (SH6), also when a fact is taken away (SH7). The closing rule refuses no size (SH8).
+
+In whole runs, SH9 to SH13 in [debtsBySizeHere.test.ts](../../src/engine/proofs/debtsBySizeHere.test.ts):
+
+- Everything but what lenders aren't paid is the same to the last bit (SH9). Without a shock every month leaves as much unpaid as a normal one (SH10).
+- What large companies leave unpaid is a part of all, and after a shock more is unpaid (SH11). A country that lacks a fact is told as before and names it (SH12).
+- Child care counted apart leaves together with the rest what the whole kind does (SH13).
+
 ## What I expect
 
 No run of this exists in the engine. Past crises then test it, and nothing is chosen by them.
@@ -286,7 +337,7 @@ Tried on 31 December 2026 in 180 countries, with the closings, reasons, reserves
 
 ## In a run
 
-Behind the switch, [openDoors.ts](../../src/engine/model/openDoors.ts). Which customers go to places and which to people who work alone says [customersOfPlaces.ts](../../src/engine/model/customersOfPlaces.ts). For every country, since a kind of business without a number of its own borrows the one of [the world's row](../research/closing_everywhere.md), marked as an estimate. The state and banks have rules of their own, and 23 of 4,594 kinds in 180 countries have accounts that leave a place nothing, none of them in the ten countries below. They follow today's rule, and the run names them. The equation and the proofs OD1 to OD8 are [here](equations.md#places-that-shut-close-and-open).
+Behind the switch, [openDoors.ts](../../src/engine/model/openDoors.ts). Which customers go to places and which to people who work alone says [customersOfPlaces.ts](../../src/engine/model/customersOfPlaces.ts). For every country, since a kind of business without a number of its own borrows the one of [the world's row](../research/closing_everywhere.md), marked as an estimate. The state and banks have rules of their own, and 23 of 4,594 kinds in 180 countries have accounts that leave a place nothing, none of them in the ten countries below. They follow today's rule, and the run names them. People in the story's new jobs work in normal places, some of them at the door, so new places for the customers whom they serve need nobody else there. The equation and the proofs OD1 to OD17 are [here](equations.md#places-that-shut-close-and-open).
 
 **In the United States** the state buys 1% of GDP less for good. Jobs in %, after so many years. In all rows nobody lays off who works for themselves, and no other new rule is on:
 

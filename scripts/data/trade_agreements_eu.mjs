@@ -1,6 +1,6 @@
 // The European Union's trade agreements from its own lists, which anybody may use with the source named (CC BY 4.0): who is in the union since
-// when, and with whom it trades at lower customs. They take the place of the rows that came from the list of the World Trade Organization, which
-// allows no free use. Agreements of others stay as they are.
+// when, and with whom it trades at lower customs. The one with
+// MERCOSUR is applied for the time being, until every member state has agreed. Agreements of others stay as they are.
 // The Commission's list names the year an agreement came into force in full. Where its page on the country says that lower customs began earlier,
 // that year counts. Agreements that lower no customs are left out, as it says of Azerbaijan and Iraq.
 // Run: node scripts/data/trade_agreements_eu.mjs (RESUME=1 reuses the downloads in data/raw/trade_agreements_eu, DRY=1 writes nothing)
@@ -76,7 +76,7 @@ for (const [code, [name, words]] of [...Object.entries(BEGAN), ...Object.entries
 /** One agreement with several countries: what stands in brackets in the list, and the title. */
 const TOGETHER = [
   [/CARIFORUM/, 'EU - CARIFORUM States'], [/Central America/, 'EU - Central America'], [/Pacific/, 'EU - Pacific States'], [/ESA/, 'EU - Eastern and Southern Africa States'], [/SADC|^South Africa$/, 'EU - SADC'],
-  [/Colombia|Ecuador|Peru/, 'EU - Colombia, Ecuador and Peru'],
+  [/Colombia|Ecuador|Peru/, 'EU - Colombia, Ecuador and Peru'], [/Mercosur/, 'EU - MERCOSUR (interim agreement)'],
 ];
 const TITLES = { "Côte d'Ivoire": "EU - Côte d'Ivoire", 'South Korea': 'EU - Korea', 'Palestinian Authority': 'EU - Palestine' };
 /** Partnership agreements that lower no customs. The Commission says so of the first two, and the others are of the same kind. */
@@ -87,7 +87,7 @@ const leftOut = [];
 for (const line of place.split('\n')) {
   const [where, name, ...rest] = line.split(' | ').map((cell) => cell.trim());
   const status = rest.find((cell) => /in force|applied/i.test(cell));
-  if (!status || where.startsWith('Country') || /Mercosur/.test(where)) {
+  if (!status || where.startsWith('Country')) {
     continue;
   }
   const country = where.replace(/\(.*\)|\*/g, '').trim();
@@ -124,8 +124,9 @@ for (const { title, kind, partners, source } of agreements.values()) {
   const early = [...partners.keys()].filter((code) => BEGAN[code]).map((code) => TRADE.replace('https://', '') + 'countries-and-regions/' + BEGAN[code][0] + '_en, "' + BEGAN[code][1] + '"');
   const locator = { ec_trade_agreements: 'Table "Agreements in place"' + (early.length > 0 ? '; ' + early.join('; ') : ''), ec_overseas_territories: '"As of 1 February 2020, they are", and the decision of 5 October 2021 that holds now', eu_members: 'The days on which members joined' }[source];
   const note = title.replace('EU Treaty', 'European Union') + ': ' + KIND[kind] + '.';
+  const waits = /MERCOSUR/.test(title) ? ' Applied for the time being, until every member state has agreed. Most customs fall in steps over years, so little has changed yet.' : '';
   const rows = [...partners, ...[...joined].map(([code, year]) => [code, Math.max(year, since)])];
-  rows.forEach(([iso3, value]) => facts.push({ iso3, indicator: IN, category, value: String(value), unit: 'calendar_year', year: '2026', source_id: source, locator, quality: 'measured', method_id: '', note: joined.has(iso3) && source !== 'eu_members' ? note + ' A member of the union is in it since it joined the union, or since the agreement began.' : note }));
+  rows.forEach(([iso3, value]) => facts.push({ iso3, indicator: IN, category, value: String(value), unit: 'calendar_year', year: '2026', source_id: source, locator, quality: 'measured', method_id: '', note: joined.has(iso3) && source !== 'eu_members' ? note + ' A member of the union is in it since it joined the union, or since the agreement began.' + waits : note + waits }));
 }
 const mine = (row) => row.indicator === IN && isOfTheUnion(row.category);
 const before = (await records('facts')).filter(mine);

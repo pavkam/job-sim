@@ -449,7 +449,15 @@ export const costaRica = countryModel({
     sellsMachines: estimatedBy(method.machineExportSplit),
     countryOwnsAbroadIn: estimatedBy(method.currencySharesFilled),
     countryOwesAbroadIn: estimatedBy(method.currencySharesFilled),
-    agreements: table.abroad.agreements.CRI,
+    agreements: joined(
+      by.abroad.agreements.usaTradeAgreements.of({ cafta_dr: 2009 }, 2026),
+      by.abroad.agreements.ecTradeAgreements.of({ eu_central_america: 2013 }, 2026, {
+        note: note.inTradeAgreement11,
+      }),
+      by.abroad.agreements.ukPreferentialTariffs.of({ uk_central_america: 2021 }, 2026, {
+        note: note.inTradeAgreement54,
+      }),
+    ),
   },
 
   links: {

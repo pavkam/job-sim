@@ -379,17 +379,6 @@ export const iraq = countryModel({
         ),
       },
     ),
-    agreements: by.abroad.agreements.wtoRta.of({ gstp: 1989, pafta: 1998 }, 2026, {
-      at: words(
-        'Export of all agreements, sheet 1, RTA ID ',
-        { gstp: '146,', pafta: '16,' },
-        ' columns Current signatories, Type and Entry into Force',
-      ),
-      note: {
-        gstp: 'Global System of Trade Preferences among Developing Countries (GSTP): lower customs on some goods.',
-        pafta: 'Pan-Arab Free Trade Area (PAFTA): free trade in goods.',
-      },
-    }),
   },
 
   links: {

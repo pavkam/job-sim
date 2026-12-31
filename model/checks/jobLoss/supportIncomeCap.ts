@@ -25,5 +25,7 @@ export const supportIncomeCap: readonly Check[] = [
     'researcher-3',
     '2026-12-29',
     'Re-read: average pay of $5,000 or less a month (Annex A, criterion 2a). 5000 x 12 / 1.30745 = 45890.',
-  ).of({ SGP: 'whole' }),
+  )
+    .own()
+    .of({ SGP: 'whole' }),
 ];

@@ -15,6 +15,9 @@ scripts/team/check-landing.sh HEAD
 # GitHub checks the format of everything. Here only of what this landing changes.
 git diff --name-only --diff-filter=d -z main HEAD | xargs -0 npx prettier --check --ignore-unknown --log-level warn ||
   { echo "Format these with npx prettier --write, commit and land again." >&2; exit 1; }
+# So does lint, which GitHub runs over everything. A number without its source stops there.
+git diff --name-only --diff-filter=d -z main HEAD -- '*.ts' '*.tsx' '*.js' '*.mjs' | xargs -0 -r npx eslint --max-warnings 0 --no-warn-ignored ||
+  { echo "Mend what lint found above, commit and land again." >&2; exit 1; }
 npx tsc -b
 # Data that lacks its formula, its source or its check turns main red for everyone.
 npm run --silent data

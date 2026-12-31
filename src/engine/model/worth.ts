@@ -132,6 +132,8 @@ export interface TradeNow {
   /** The parts of both that are missing only while countries make less than in normal times. */
   readonly exportsInSlump: number;
   readonly importsInSlump: number;
+  /** What is paid abroad for machines that took over work, dollars a year. It isn't among the imports above. */
+  readonly machinesPaid: number;
   /** What people here get from companies abroad, less what owners abroad get from here, against the start, dollars a year. */
   readonly profitsFromAbroad: number;
   /** The same two with what prices moved. */
@@ -203,6 +205,7 @@ export function beginAccount(setup: AccountSetup): Account {
       importsInSlump,
       exportsLostInAll,
       importsLostInAll,
+      machinesPaid,
       profitsFromAbroad,
       byMoney,
       weigh,
@@ -215,7 +218,8 @@ export function beginAccount(setup: AccountSetup): Account {
       const lessGrowth = at.saved > 0 ? setup.earnsLessGrowth : setup.paysLessGrowth;
       at.saved +=
         (earned -
-          paid +
+          paid -
+          machinesPaid +
           byMoney +
           profitsFromAbroad +
           lessGrowth * at.saved +
@@ -224,7 +228,8 @@ export function beginAccount(setup: AccountSetup): Account {
       // What lasts is what counts: in a slump a country buys less abroad, and that comes back with its sales.
       at.surplus =
         setup.imports * (importsLost - importsInSlump) -
-        setup.exports * (exportsLost - exportsInSlump) +
+        setup.exports * (exportsLost - exportsInSlump) -
+        machinesPaid +
         profitsFromAbroad +
         brings();
     },

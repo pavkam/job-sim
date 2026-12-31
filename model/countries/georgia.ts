@@ -429,7 +429,12 @@ export const georgia = countryModel({
     ),
     countryOwnsAbroadIn: estimatedBy(method.currencySharesFilled),
     countryOwesAbroadIn: estimatedBy(method.currencySharesFilled),
-    agreements: table.abroad.agreements.GEO,
+    agreements: joined(
+      by.abroad.agreements.ecTradeAgreements.of({ eu_georgia: 2014 }, 2026, {
+        at: 'Table "Agreements in place"; policy.trade.ec.europa.eu/eu-trade-relationships-country-and-region/countries-and-regions/georgia_en, "The DCFTA has been provisionally applied since 1 September 2014"',
+      }),
+      by.abroad.agreements.ukPreferentialTariffs.of({ uk_georgia: 2021 }, 2026),
+    ),
   },
 
   links: {

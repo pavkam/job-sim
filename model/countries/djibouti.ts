@@ -373,10 +373,6 @@ export const djibouti = countryModel({
       2025,
     ),
     countryOwesAbroadIn: estimatedBy(method.currencySharesFilled),
-    agreements: by.abroad.agreements.wtoRta.of({ afcfta: 2019 }, 2026, {
-      at: 'Export of all agreements, sheet 1, RTA ID 1086, columns Current signatories, Type and Entry into Force',
-      note: note.inTradeAgreement8,
-    }),
   },
 
   links: {

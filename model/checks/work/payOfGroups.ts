@@ -118,7 +118,16 @@ export const payOfGroups: readonly Check[] = [
     'developer-2',
     '2026-12-29',
     '8 numbers worked out again from the words of the method by someone who did not enter them, largest difference 0.00%',
-  ).with(['off'], { WLD: [0] }),
+  ).with(['off', 'saw'], {
+    WLD: {
+      farming: [0, 0.725533],
+      factory: [0, 0.991864],
+      trades: [0, 0.880235],
+      office: [0, 1.19501],
+      knowledge: [0, 1.6275],
+      care: [0, 1.48044],
+    },
+  }),
   check(
     'range',
     'no_second_source',
@@ -159,4 +168,11 @@ export const payOfGroups: readonly Check[] = [
         care: [0.853704, 4.61797],
       },
     }),
+  check(
+    'recalculated',
+    'agrees',
+    'developer-2',
+    '2026-12-29',
+    '8 numbers worked out again from the words of the method by someone who did not enter them, largest difference 0.00%',
+  ).with(['off'], { WLD: { services: [0], executive: [0] } }),
 ];

@@ -447,46 +447,10 @@ export const mauritius = countryModel({
     countryOwnsAbroadIn: estimatedBy(method.currencySharesFilled),
     countryOwesAbroadIn: estimatedBy(method.currencySharesFilled),
     agreements: joined(
-      by.abroad.agreements.wtoRta.of(
-        {
-          afcfta: 2019,
-          china_mauritius: 2021,
-          comesa: 1994,
-          india_mauritius: 2021,
-          mauritius_pakistan: 2007,
-          sadc: 2000,
-          turkey_mauritius: 2013,
-        },
-        2026,
-        {
-          at: words(
-            'Export of all agreements, sheet 1, RTA ID ',
-            {
-              afcfta: '1086,',
-              china_mauritius: '1034,',
-              comesa: '121,',
-              india_mauritius: '517,',
-              mauritius_pakistan: '638,',
-              sadc: '45,',
-              turkey_mauritius: '806,',
-            },
-            ' columns Current signatories, Type and Entry into Force',
-          ),
-          note: {
-            afcfta: 'African Continental Free Trade Area (AfCFTA): free trade in goods.',
-            china_mauritius: 'China - Mauritius: free trade in goods.',
-            comesa: 'Common Market for Eastern and Southern Africa (COMESA): a customs union.',
-            india_mauritius: 'India - Mauritius: free trade in goods.',
-            mauritius_pakistan: 'Mauritius - Pakistan: lower customs on some goods.',
-            sadc: 'Southern African Development Community (SADC): free trade in goods.',
-            turkey_mauritius: 'Türkiye - Mauritius: free trade in goods.',
-          },
-        },
-      ),
       by.abroad.agreements.ecTradeAgreements.of(
         { eu_eastern_and_southern_africa_states: 2012 },
         2026,
-        { note: note.inTradeAgreement65 },
+        { note: note.inTradeAgreement16 },
       ),
       by.abroad.agreements.ukPreferentialTariffs.of(
         { uk_eastern_and_southern_africa_states: 2021 },

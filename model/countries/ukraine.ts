@@ -385,7 +385,12 @@ export const ukraine = countryModel({
     ),
     countryOwnsAbroadIn: estimatedBy(method.currencySharesFilled),
     countryOwesAbroadIn: estimatedBy(method.currencySharesFilled),
-    agreements: table.abroad.agreements.UKR,
+    agreements: joined(
+      by.abroad.agreements.ecTradeAgreements.of({ eu_ukraine: 2016 }, 2026, {
+        at: 'Table "Agreements in place"; policy.trade.ec.europa.eu/eu-trade-relationships-country-and-region/countries-and-regions/ukraine_en, "The DCFTA has provisionally applied since 1 January 2016"',
+      }),
+      by.abroad.agreements.ukPreferentialTariffs.of({ uk_ukraine: 2021 }, 2026),
+    ),
   },
 
   links: {

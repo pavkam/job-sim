@@ -40,6 +40,8 @@ mgr_prod,Production and specialist services managers,executive,13,2,,0,"Managers
 mgr_hosp,"Hospitality, retail and other service managers",executive,14,2,,0,"Managers of shops, restaurants, hotels and similar."
 doctors,Medical doctors,care,221,3,health_pro,0,
 nurses,Nurses and midwives,care,222,3,health_pro,0,
+child_carers,Childcare workers and teaching aides,care,531,3,care_personal,0,
+health_carers,Carers of old and sick people,care,532,3,care_personal,0,
 software,Software and applications developers,knowledge,251,3,ict_pro,0,
 accountants,Accountants,knowledge,2411,3,bus_pro,0,
 lawyers,Lawyers and judges,knowledge,261,3,legal_culture,0,

@@ -17,6 +17,7 @@ import {
 } from './month';
 import { sumOf } from './numbers';
 import type { WorkersSpending } from './workersSpending';
+import type { OwnHere } from './ownHere';
 import type { OwnersSpending } from './ownersSpending';
 import type { Rules } from './rules';
 import type { Start } from './start';
@@ -71,6 +72,8 @@ export interface DemandSetup {
   readonly byLoans?: LoansHere['spend'];
   /** What people spend more this month who aren't short of money, because the rate moved, dollars a year. Without it they don't answer. */
   readonly byOwning?: OwnersHere['spend'];
+  /** What people own against what they want to own (ownBook.ts). Without it nobody counts what was put aside. */
+  readonly ownHere?: Pick<OwnHere, 'spend' | 'upkeep'> | undefined;
 }
 
 export interface Demand {
@@ -123,7 +126,16 @@ export function beginDemand(e: Rules, setup: DemandSetup): Demand {
 
   function askFor(
     month: number,
-    { payGap, payGapBy, shortBy, stillAtWork, atUsualPay, pricesGainKept, informalNet }: Work,
+    {
+      payGap,
+      payGapBy,
+      shortBy,
+      stillAtWork,
+      atUsualPay,
+      pricesGainKept,
+      informalNet,
+      informalNetIn,
+    }: Work,
     badLoans: number,
     money: MoneyNow,
     now: PeopleNow,
@@ -154,12 +166,14 @@ export function beginDemand(e: Rules, setup: DemandSetup): Demand {
     // spent here, and what comes from companies abroad is.
     const perDollar = e.dividends * e.dividendsSpent * e.perOwnedHere;
     const fromAbroad = setup.abroad?.profitsReceived?.[month] ?? 0;
+    const byOwned = setup.ownHere?.spend() ?? 0;
     const byThem = setup.ownersSpending?.step({
       afterTax:
         book.change('profits', month - 1) -
         book.change('taxOnProfits', month - 1) -
         book.change('taxOnSpending', month - 1),
       invested: investedMore,
+      upkeep: setup.ownHere?.upkeep() ?? 0,
       fromAbroad,
     });
     const byOwners = byThem?.owners ?? now.payoutMoved * perDollar;
@@ -211,7 +225,8 @@ export function beginDemand(e: Rules, setup: DemandSetup): Demand {
       byWorry +
       byPrices +
       byDebts +
-      byBenefits;
+      byBenefits +
+      byOwned;
     byBuyer[EVERYONE] =
       byWhere +
       byTheft +
@@ -221,7 +236,8 @@ export function beginDemand(e: Rules, setup: DemandSetup): Demand {
       byLoans +
       byPrices +
       byDebts +
-      byBenefits;
+      byBenefits +
+      byOwned;
     // Of what was asked for last month, all buyers got the same part. That part went into the capital.
     if (month > 1 && asked.all > 0) {
       const delivered = Math.max(0, setup.start.investment + book.change('investment', month - 1));
@@ -307,14 +323,17 @@ export function beginDemand(e: Rules, setup: DemandSetup): Demand {
       building,
       byTax,
       informalNet,
+      informalNetIn,
       lostAbroad,
       replaced,
       byRateInvesting,
       byPrices,
       byDebts,
       byBenefits,
+      byOwned,
       byBuyer,
       capital: capital.atUsualRate,
+      capitalReplaced: capital.replaced,
     };
   }
 

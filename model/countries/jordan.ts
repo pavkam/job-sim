@@ -436,40 +436,6 @@ export const jordan = countryModel({
     countryOwnsAbroadIn: estimatedBy(method.currencySharesFilled),
     countryOwesAbroadIn: estimatedBy(method.currencySharesFilled),
     agreements: joined(
-      by.abroad.agreements.wtoRta.of(
-        {
-          agadir_agreement: 2007,
-          canada_jordan: 2012,
-          efta_jordan: 2002,
-          jordan_singapore: 2005,
-          pafta: 1998,
-        },
-        2026,
-        {
-          at: words(
-            'Export of all agreements, sheet 1, RTA ID ',
-            {
-              agadir_agreement: '583,',
-              canada_jordan: '568,',
-              efta_jordan: '75,',
-              jordan_singapore: '23,',
-              pafta: '16,',
-            },
-            ' columns Current signatories, Type and Entry into Force',
-          ),
-          note: words(
-            '',
-            {
-              agadir_agreement: 'Agadir Agreement:',
-              canada_jordan: 'Canada - Jordan:',
-              efta_jordan: 'EFTA - Jordan:',
-              jordan_singapore: 'Jordan - Singapore:',
-              pafta: 'Pan-Arab Free Trade Area (PAFTA):',
-            },
-            ' free trade in goods.',
-          ),
-        },
-      ),
       by.abroad.agreements.ecTradeAgreements.of({ eu_jordan: 2002 }, 2026),
       by.abroad.agreements.ukPreferentialTariffs.of({ uk_jordan: 2021 }, 2026),
       by.abroad.agreements.usaCustomsAgreements.of({ usa_jordan: 2001 }, 2026, {

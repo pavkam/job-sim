@@ -55,7 +55,9 @@ export const supportMonthsByLaw: readonly Check[] = [
     'researcher-3',
     '2026-12-29',
     'Read again in the table of § 147 (2) SGB III: 24 months of insured work give 12 months of benefit; 30 months and age 50 give 15, 36 and 55 give 18, 48 and 58 give 24',
-  ).of({ DEU: 'whole' }),
+  )
+    .own()
+    .of({ DEU: 'whole' }),
   check(
     'source_reread',
     'agrees',
@@ -86,7 +88,9 @@ export const supportMonthsByLaw: readonly Check[] = [
     'researcher-3',
     '2026-12-29',
     'Re-read: Annex A, payout details, "up to $6,000 over six months, starting with $1,500 in the first month".',
-  ).of({ SGP: 'whole' }),
+  )
+    .own()
+    .of({ SGP: 'whole' }),
   check(
     'second_source',
     'no_second_source',

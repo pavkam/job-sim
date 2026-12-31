@@ -13,6 +13,7 @@ const told = (over: Partial<MoneyTold>): MoneyTold => ({
   change: 0,
   bonds: 0,
   lasts: 0,
+  bankNow: { needed: 0, forGap: 0, forPrices: 0 },
   interest: 0,
   homePrices: 0,
   heldBack: 0,

@@ -1,8 +1,8 @@
 /**
  * What people here who aren't short of money spend more or less because the real rate that everybody expects has moved, read from the
  * facts of the country (ownersSpend.ts holds the rule). For them this is the whole answer to the rate: the interest on loans moves only
- * what people spend who are short of money (loansHere.ts). What they don't spend they save. A run keeps no stock of what people own, so
- * that saving is what is left of their income and stands nowhere else. Equations: docs/model/equations.md, "What owners spend when the
+ * what people spend who are short of money (loansHere.ts). What they don't spend they save: it is what is left of their income, and
+ * goes into the book of what people own where a run keeps one (ownHere.ts). Equations: docs/model/equations.md, "What owners spend when the
  * rate moves".
  */
 import { factOf, type Country, type IndicatorId, type RunOwners } from '../../contract';

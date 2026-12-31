@@ -23,6 +23,16 @@ That employers of informal workers pay less than the minimum is our reading. The
 
 From 4% of average pay in Rwanda and 8% in Kyrgyzstan and Qatar to 60% in Montenegro, the only one where it lies above single occupations (five, with pay of 2014). China has no single minimum, the ILO gives that of one region. Rwanda and Kyrgyzstan look odd but are what the ILO has: 2,600 francs a month in Rwanda, where average pay is about 40,000. For 48 countries nothing usable was found: no minimum or no average pay, other money, one branch only, a ratio that jumps from year to year, or no word on whom it holds for (Malaysia). Saudi Arabia’s is for its own citizens only.
 
+## Where the law has many minimums
+The ILO gives one amount for each country, and for two large ones it is a high one. We take the lowest that the law knows instead (script `scripts/data/minimum_lowest.mjs`), as for the Philippines, where the ILO itself gives a low one.
+
+- **Indonesia, 0.88 in 2024.** Each province sets its own. The ILO has Jakarta's, 5,067,381 rupiah a month. The lowest is that of [Central Java](https://jatengprov.go.id/publik/ump-jawa-tengah-2024-naik-402-persen), 2,036,947, against 2,302,539 for the employee in the middle.
+- **Kenya, 1.12 in 2019.** The law has rates by kind of work and place. The lowest is that of unskilled work on farms, 6,736 shillings a month ([statistics office](https://www.knbs.or.ke/reports/2023-economic-survey/), table 3.12), against 6,000 for the employee in the middle. So the law did not reach more than half of them. 2019 is the newest year with a survey of pay.
+
+In seven of the 41 countries with every fact that [pay by kind of work](../model/pay-by-kind.md) asks for, this minimum stands above the average pay of at least one kind, most often helpers on farms: France, the United Kingdom, Luxembourg, Mexico, Nigeria, Indonesia and Kenya. The rule stops there so far. Part of the reason is the hours, as said above, and part is work that the law doesn't reach.
+
+Many live where the minimum is higher. For them the law asks more than these numbers say.
+
 ## How it was checked
 - **Informal jobs:** informal and formal employees add up to all of them, and so do the groups, in every country. No second source was read.
 - **Against Eurostat**, which asks for usual hours, not for those of one week: 308 of 313 broad groups in Europe lie within 5% of the ILO, the middle gap is 0.8%. The other five are mostly farm workers, few of whom are employees.

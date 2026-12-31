@@ -465,6 +465,7 @@ export const lithuania = countryModel({
       ),
     ),
     ownsCompaniesIn: table.links.ownsCompaniesIn.LTU,
+    profitsControlledFrom: table.links.profitsControlledFrom.LTU,
   },
 
   // What the country makes

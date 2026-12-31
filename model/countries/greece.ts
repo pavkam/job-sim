@@ -516,6 +516,7 @@ export const greece = countryModel({
       ),
     ),
     ownsCompaniesIn: table.links.ownsCompaniesIn.GRC,
+    profitsControlledFrom: table.links.profitsControlledFrom.GRC,
     banksLendTo: joined(
       by.links.banksLendTo.bisLbs.of({ other: 16_820_000_000 }, 2025, {
         at: 'WS_LBS_D_PUB, 2025-Q4, stocks, claims, loans and deposits (G), reporting GR, all countries (5J) less the pairs shown',

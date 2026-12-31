@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { cannotBe, fewerOutOfWork, moreThanAdded, type Told } from './tableChecks';
+import { cannotBe, fewerOutOfWork, moreThanAdded, runsAway, type Told } from './tableChecks';
 
 const FINE: Told = {
   gdp: [-0.01, -0.02, -0.01],
@@ -44,6 +44,24 @@ describe('what cannot be in a story of lost jobs', () => {
     expect(moreThanAdded({ ...FINE, added: -0.02, gdp: [0, 0, 0.01] })).toBe(
       'GDP ends 1.0% above the start, the story itself adds 0.0%',
     );
+  });
+
+  it('names debt and a rate that rise ever faster, but not what rises evenly or slows down', () => {
+    const years = Array.from({ length: 19 }, (_, year) => year + 1);
+    const evenly = years.map(year => 0.03 * year);
+    const slower = years.map(year => 0.3 * Math.sqrt(year));
+    const faster = years.map(year => 0.01 * 1.3 ** year);
+    expect(runsAway({ publicDebt: slower, rate: slower })).toEqual([]);
+    expect(runsAway({ publicDebt: evenly.map(value => -value), rate: undefined })).toEqual([]);
+    expect(runsAway({ publicDebt: [0.1, 0.9] })).toEqual([]);
+    const [debt, rate] = [
+      runsAway({ publicDebt: faster, rate: slower }),
+      runsAway({ publicDebt: slower, rate: faster }),
+    ];
+    expect(debt).toHaveLength(1);
+    expect(debt[0]).toContain('debt rises by');
+    expect(rate).toHaveLength(1);
+    expect(rate[0]).toContain('rate rises by');
   });
 
   it('finds a story that opens more jobs than it takes', () => {

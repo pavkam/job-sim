@@ -13,9 +13,12 @@ import {
   yearCount,
 } from '../../contract';
 import { lendingOf } from '../accounts';
+import { readEffects } from '../model/effects';
+import { beginGroupPay } from '../model/groupPay';
 import type { PayEnd } from '../model/kindPayNow';
 import { beginRun } from '../model/run';
 import type { NewRules } from '../model/simulation';
+import { prepare } from '../model/start';
 import { TAXONOMY } from '../taxonomy';
 import { aiStory, apart, byGroup, NEW_RULES, openProofs } from './cases';
 
@@ -165,7 +168,84 @@ describe.each(ENDS)('pay by kind of work in a run, agreed $agreed', payOfWork =>
 
   // Nothing is filled in.
   it('PG5 a country that lacks a fact says which', async () => {
-    const run = runOf(emptyScenario('KEN', 2027, 2028), undefined, { payOfWork });
+    const run = runOf(emptyScenario('GHA', 2027, 2028), undefined, { payOfWork });
     await expect(run).rejects.toThrow('training_years_by_law');
+  });
+
+  // Identity: people who work alone are nobody's staff. However many of them there are beside the same staff and the same people without
+  // work, new pay reaches the staff as fast and settles at the same.
+  it('PG7 who works alone changes nothing in what the others are paid', async () => {
+    const records = await library.effects();
+    for (const where of PLACES) {
+      const country = await library.country(where);
+      const effects = readEffects(records, country);
+      const start = prepare(country, effects, TAXONOMY);
+      const out = start.onBenefits + start.noIncome;
+      const staff = start.jobs.reduce((sum, one) => sum + one, 0);
+      /** As many people beside the staff, who work alone, and the same number without work. */
+      const payWith = (alone: number): readonly number[][] => {
+        const rate = out / (out + staff * (1 + alone));
+        const unemployment = { ...factOf(country, 'unemployment_rate')!, value: rate };
+        const own = start.jobs.map(one => one * alone);
+        const rule = beginGroupPay({
+          country: { ...country, facts: { ...country.facts, unemployment_rate: unemployment } },
+          scenario: emptyScenario(where, 2027, 2036),
+          taxonomy: TAXONOMY,
+          start: { ...start, jobs: start.jobs.map((one, g) => one + own[g]!) },
+          effects,
+          usualRise: 0.02,
+          end: payOfWork,
+          months: 120,
+          alone: own,
+        })!;
+        // A tenth of the staff is out as well, and places are filled at the usual pace.
+        const jobs = start.jobs.map(one => 0.9 * one);
+        const looking = start.jobs.map(one => 0.1 * one);
+        const finding = factOf(country, 'job_finding_rate')!.value;
+        return Array.from({ length: 48 }, (_, m) => {
+          rule.meet(m + 1, {
+            pool: looking,
+            before: out,
+            filled: ({ pool, before }) => {
+              const there = jobs.map((_one, h) =>
+                looking.reduce((sum, people, g) => sum + people * pool[g]![h]!, before[h]!),
+              );
+              const all = jobs.map(one => (finding * out * one) / (0.9 * staff));
+              const part = there.map((people, h) => (people > 0 ? all[h]! / people : 0));
+              return {
+                all,
+                pool: there.map((people, h) => (people - before[h]!) * part[h]!),
+                before: before.map((people, h) => people * part[h]!),
+              };
+            },
+            jobs,
+          });
+          return [...rule.pay(m + 1, jobs)];
+        });
+      };
+      const [none, many] = [payWith(0), payWith(3)];
+      expect(none.at(-1)![GROUP_IDS.indexOf('care')], where).toBeLessThan(0.999);
+      many.forEach((row, m) => {
+        row.forEach((pay, g) => {
+          expect(pay / none[m]![g]!, `${where} ${GROUP_IDS[g]} month ${m + 1}`).toBeCloseTo(1, 9);
+        });
+      });
+    }
+  });
+
+  // Identity: the same as PG1 where some work alone.
+  it('PG8 without a shock nothing moves, also where nobody lays off who works alone', async () => {
+    for (const where of [...PLACES, 'ITA', 'POL']) {
+      const quiet = emptyScenario(where, 2027, 2030);
+      for (const rules of NEW_RULES) {
+        const [on, off] = [
+          await runOf(quiet, undefined, { ...rules, payOfWork }),
+          await runOf(quiet, undefined, rules),
+        ];
+        for (const { id } of METRICS) {
+          expect(on.metrics[id].values, `${where} ${id}`).toEqual(off.metrics[id].values);
+        }
+      }
+    }
   });
 });

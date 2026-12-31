@@ -1,4 +1,4 @@
-/** When people stop working for themselves. Rule and equations: docs/model/equations.md, OL1 to OL8. */
+/** When people stop working for themselves. Rule and equations: docs/model/equations.md, OL1 to OL9. */
 import { describe, expect, it } from 'vitest';
 import {
   beginOwnLeaves,
@@ -22,7 +22,7 @@ function drawn(count: number) {
       asked: between(0.0005, 0.005),
       turn: between(2, 10),
     };
-    const quiet: OwnLeavesNews = { earns: 1, pays: 1, looking: setup.looking, without };
+    const quiet: OwnLeavesNews = { earns: 1, pays: 1, looking: setup.looking, without, left: 0 };
     return { seen: `seed ${SEED}, case ${k}: ${JSON.stringify({ setup, quiet })}`, setup, quiet };
   });
 }
@@ -126,5 +126,24 @@ describe('when people stop working for themselves', () => {
         expect(beginOwnLeaves(setup)({ ...quiet, earns }).stop, seen).toBe(1);
       }
     }
+  });
+
+  // Theory: who values their own work least goes first, and those left value it more than a job. A flow that goes on as long as a job is a
+  // little better would empty all own work in the end.
+  it('OL9 it comes to rest: once those have gone to whom a job is worth more, nobody else looks', () => {
+    let some = 0;
+    for (const { setup, quiet, seen } of CASES) {
+      const news = { ...quiet, earns: 0.8, pays: 1.05 };
+      const leaves = beginOwnLeaves(setup);
+      const wants = leaves(news).look;
+      let left = 0;
+      for (let month = 0; month < 600; month++) {
+        left += 0.1 * (1 - left) * leaves({ ...news, left }).look;
+        expect(left, seen).toBeLessThanOrEqual(wants + 1e-12);
+      }
+      expect(left, seen).toBeCloseTo(wants, 9);
+      some += Number(wants > 0.01 && wants < 0.99);
+    }
+    expect(some).toBeGreaterThan(100);
   });
 });

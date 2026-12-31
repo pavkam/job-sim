@@ -240,18 +240,6 @@ export const palestine = countryModel({
     countryOwnsAbroad: by.abroad.countryOwnsAbroad.wbReserves.of({ reserves: 0.1063 }, 2025),
     rateOfOtherBanks: estimatedBy(method.policyRateAbroad),
     agreements: joined(
-      by.abroad.agreements.wtoRta.of({ efta_palestine: 1999, turkey_palestine: 2005 }, 2026, {
-        at: words(
-          'Export of all agreements, sheet 1, RTA ID ',
-          { efta_palestine: '101,', turkey_palestine: '34,' },
-          ' columns Current signatories, Type and Entry into Force',
-        ),
-        note: words(
-          '',
-          { efta_palestine: 'EFTA', turkey_palestine: 'Türkiye' },
-          ' - Palestine: free trade in goods.',
-        ),
-      }),
       by.abroad.agreements.ecTradeAgreements.of({ eu_palestine: 1997 }, 2026),
       by.abroad.agreements.ukPreferentialTariffs.of({ uk_palestine: 2021 }, 2026),
     ),

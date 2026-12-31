@@ -487,6 +487,30 @@ export const gbrCharter = source({
   read: '2026-12-30',
   licence: 'quoted for single figures from a law or an official report',
 });
+export const gbrMedicalAct = source({
+  id: 'gbr_medical_act',
+  title: 'Medical Act 1983',
+  publisher: 'UK legislation, The National Archives',
+  url: 'https://www.legislation.gov.uk/ukpga/1983/54/section/5',
+  read: '2026-12-31',
+  licence: 'quoted for single figures from a law or an official report',
+});
+export const gbrNursingStandards = source({
+  id: 'gbr_nursing_standards',
+  title: 'Standards for pre-registration nursing programmes, 2023',
+  publisher: 'Nursing and Midwifery Council, United Kingdom',
+  url: 'https://www.nmc.org.uk/globalassets/sitedocuments/standards/2023-pre-reg-standards/part-3-updated-standards-for-pre-registration-nursing-programmes-2023.pdf',
+  read: '2026-12-31',
+  licence: 'quoted for single figures from a law or an official report',
+});
+export const gbrTeacherRules = source({
+  id: 'gbr_teacher_rules',
+  title: 'The Education (School Teachers’ Qualifications) (England) Regulations 2003',
+  publisher: 'UK legislation, The National Archives',
+  url: 'https://www.legislation.gov.uk/uksi/2003/1662/schedule/2',
+  read: '2026-12-31',
+  licence: 'quoted for single figures from a law or an official report',
+});
 export const braLcp200 = source({
   id: 'bra_lcp_200',
   title: 'Lei Complementar 200/2023: regime fiscal sustentável',
@@ -512,6 +536,23 @@ export const ngaFra2007 = source({
   read: '2026-12-30',
   licence: 'quoted for single figures from a law or an official report',
 });
+export const ngaMedicalStandards = source({
+  id: 'nga_medical_standards',
+  title:
+    'Guidelines on minimum standards of medical and dental education in Nigeria (the Red Book), 2006',
+  publisher: 'Medical and Dental Council of Nigeria, read at Nigeria Health Watch',
+  url: 'https://nigeriahealthwatch.com/wp-content/themes/NigeriaHealthWatch/resources/462.pdf',
+  read: '2026-12-31',
+  licence: 'quoted for single figures from a law or an official report',
+});
+export const ngaNursingAct = source({
+  id: 'nga_nursing_act',
+  title: 'Nursing and Midwifery (Registration, etc.) Act',
+  publisher: 'Federal Republic of Nigeria, read at the Policy and Legal Advocacy Centre',
+  url: 'https://placng.org/lawsofnigeria/laws/N143.pdf',
+  read: '2026-12-31',
+  licence: 'quoted for single figures from a law or an official report',
+});
 export const kenSenate2025 = source({
   id: 'ken_senate_2025',
   title: 'Report on the 2025 Medium Term Debt Management Strategy',
@@ -519,6 +560,22 @@ export const kenSenate2025 = source({
   url: 'https://www.parliament.go.ke/sites/default/files/2025-03/Standing%20Committee%20on%20Finance%20and%20Budget%20Report%20on%20the%202025%20Medium%20Term%20Debt%20Management%20Strategy.pdf',
   read: '2026-12-30',
   licence: 'quoted for single figures from a law or an official report',
+});
+export const kenSurveyMinimum = source({
+  id: 'ken_survey_minimum',
+  title: 'Economic Survey 2023: employment, earnings and consumer price indices',
+  publisher: 'Kenya National Bureau of Statistics',
+  url: 'https://www.knbs.or.ke/reports/2023-economic-survey/',
+  read: '2026-12-31',
+  licence: 'quoted for single figures from a law or an official report',
+});
+export const kenTeacherRulesNews = source({
+  id: 'ken_teacher_rules_news',
+  title: 'TSC eases teacher entry rules, expands recognised qualifications',
+  publisher: 'The Standard, Kenya',
+  url: 'https://standardmedia.co.ke/education/article/2001563462/tsc-eases-teacher-entry-rules-expands-recognised-qualifications',
+  read: '2026-12-31',
+  licence: 'quoted for a finding',
 });
 export const cemac2024 = source({
   id: 'cemac_2024',
@@ -1222,6 +1279,14 @@ export const ngaPra2014 = source({
   url: 'https://www.pencom.gov.ng/wp-content/uploads/2018/01/PRA_2014.pdf',
   read: '2026-12-29',
   licence: 'quoted for figures; Nigerian law, source named',
+});
+export const ngaTeacherStandards = source({
+  id: 'nga_teacher_standards',
+  title: 'Nigeria Certificate in Education: minimum standards for general education courses, 2012',
+  publisher: 'National Commission for Colleges of Education, Nigeria',
+  url: 'https://ncce.gov.ng/NCCE-Digitization/minstandard/new_cul_pdf/general_edu.pdf',
+  read: '2026-12-31',
+  licence: 'quoted for single figures from a law or an official report',
 });
 export const nbsGhsW5 = source({
   id: 'nbs_ghs_w5',
@@ -2213,6 +2278,38 @@ export const jpmcBufferDays = source({
   read: '2026-12-30',
   licence: 'All rights reserved. Single findings quoted, no table taken',
 });
+export const jpnNurseLaw = source({
+  id: 'jpn_nurse_law',
+  title: 'Act on Public Health Nurses, Midwives and Nurses (Act 203 of 1948), in Japanese',
+  publisher: 'Government of Japan, e-Gov',
+  url: 'https://laws.e-gov.go.jp/api/1/lawdata/323AC0000000203',
+  read: '2026-12-31',
+  licence: 'quoted for single figures from a law or an official report',
+});
+export const jpnNurseryStandards = source({
+  id: 'jpn_nursery_standards',
+  title: 'Standards for the equipment and running of child welfare institutions, in Japanese',
+  publisher: 'Government of Japan, e-Gov',
+  url: 'https://laws.e-gov.go.jp/api/1/lawdata/323M40000100063',
+  read: '2026-12-31',
+  licence: 'quoted for single figures from a law or an official report',
+});
+export const jpnSchoolLaw = source({
+  id: 'jpn_school_law',
+  title: 'School Education Act (Act 26 of 1947), in Japanese',
+  publisher: 'Government of Japan, e-Gov',
+  url: 'https://laws.e-gov.go.jp/api/1/lawdata/322AC0000000026',
+  read: '2026-12-31',
+  licence: 'quoted for single figures from a law or an official report',
+});
+export const jpnTeacherLaw = source({
+  id: 'jpn_teacher_law',
+  title: 'Educational Personnel Certification Act (Act 147 of 1949), in Japanese',
+  publisher: 'Government of Japan, e-Gov',
+  url: 'https://laws.e-gov.go.jp/api/1/lawdata/324AC0000000147',
+  read: '2026-12-31',
+  licence: 'quoted for single figures from a law or an official report',
+});
 export const censusAbs2017 = source({
   id: 'census_abs_2017',
   title:
@@ -3151,6 +3248,38 @@ export const kazTransfers = source({
   url: 'https://kz.kursiv.media/en/2026-04-15/engk-yeri-the-transfer-trap-why-high-oil-prices-arent-saving-kazakhstans-wealth-fund/',
   read: '2026-12-30',
   licence: 'quoted for single sentences; the publisher keeps the copyright',
+});
+export const kenMedicalCollege = source({
+  id: 'ken_medical_college',
+  title: 'Department of Nursing: programmes',
+  publisher: 'Kenya Medical Training College',
+  url: 'https://www.kmtc.ac.ke/images/document/departments/Department-of-Nursing.pdf',
+  read: '2026-12-31',
+  licence: 'quoted for single figures from a law or an official report',
+});
+export const kenMedicineCurriculum = source({
+  id: 'ken_medicine_curriculum',
+  title: 'Bachelor of Medicine and Bachelor of Surgery: core curriculum, 2022',
+  publisher: 'Kenya Medical Practitioners and Dentists Council',
+  url: 'https://kmpdc.go.ke/resources/training_curriculums/2025/KMPDC_Curriculum_MBChB_Final_WEB.pdf',
+  read: '2026-12-31',
+  licence: 'quoted for single figures from a law or an official report',
+});
+export const kenMinimumNews = source({
+  id: 'ken_minimum_news',
+  title: 'Kenya’s lowest paying jobs, by the Economic Survey',
+  publisher: 'Citizen Digital, Kenya',
+  url: 'https://www.citizen.digital/article/kenyas-lowest-paying-jobs-economic-survey-n297909',
+  read: '2026-12-31',
+  licence: 'quoted for single figures from a law or an official report',
+});
+export const kenNursesAct = source({
+  id: 'ken_nurses_act',
+  title: 'Nurses and Midwives Act, chapter 257, revised 2017',
+  publisher: 'Republic of Kenya, read at the World Health Organization',
+  url: 'https://extranet.who.int/cpcd/sites/default/files/public_file_repository/KEN_Kenya_The-Nurses-and-Midwives-Act_1983asof2017.pdf',
+  read: '2026-12-31',
+  licence: 'quoted for single figures from a law or an official report',
 });
 export const kazAssets2026 = source({
   id: 'kaz_assets_2026',
@@ -4369,6 +4498,23 @@ export const turDecree32 = source({
   read: '2026-12-30',
   licence: 'quoted for a figure; the publisher keeps its rights',
 });
+export const turHealthCourses = source({
+  id: 'tur_health_courses',
+  title:
+    'Regulation on the least training of doctors, nurses, midwives, dentists, vets, pharmacists and architects, in Turkish',
+  publisher: 'Council of Higher Education, Türkiye, read at the University of Health Sciences',
+  url: 'https://sbu.edu.tr/uploads/3d06468d-523d-f67a-3a3f-3a0814c819c9/hemfakultemevzuatasegitimkosul.pdf',
+  read: '2026-12-31',
+  licence: 'quoted for single figures from a law or an official report',
+});
+export const turTeacherLaw = source({
+  id: 'tur_teacher_law',
+  title: 'Law 7528 on the profession of teachers, in Turkish',
+  publisher: 'Presidency of Türkiye, legislation system',
+  url: 'https://www.mevzuat.gov.tr/mevzuatmetin/1.5.7528.htm',
+  read: '2026-12-31',
+  licence: 'quoted for single figures from a law or an official report',
+});
 export const fhfaNmdbRunning = source({
   id: 'fhfa_nmdb_running',
   title: 'National Mortgage Database, home loans that are owed and new home loans, by quarter',
@@ -5453,6 +5599,14 @@ export const oecdFamilyPf31 = source({
   read: '2026-12-31',
   licence: 'CC BY 4.0',
 });
+export const oecdFdiLastOwner = source({
+  id: 'oecd_fdi_last_owner',
+  title: 'Direct investment positions by counterpart area, ultimate counterpart (BMD4)',
+  publisher: 'OECD',
+  url: 'https://sdmx.oecd.org/public/rest/dataflow/OECD.DAF.INV/DSD_FDI@DF_FDI_POS_CTRY',
+  read: '2026-12-31',
+  licence: 'OECD terms: free to use with attribution',
+});
 export const oecdIdd = source({
   id: 'oecd_idd',
   title: 'Income Distribution Database (DSD_WISE_IDD@DF_IDD)',
@@ -5533,6 +5687,14 @@ export const eurostatFarmForm = source({
   url: 'https://ec.europa.eu/eurostat/databrowser/view/ef_m_farmleg/default/table',
   read: '2026-12-30',
   licence: 'CC BY 4.0',
+});
+export const eurostatFatsControl = source({
+  id: 'eurostat_fats_control',
+  title: 'Foreign controlled EU enterprises by country of control (fats_ctrl)',
+  publisher: 'Eurostat',
+  url: 'https://ec.europa.eu/eurostat/databrowser/view/fats_ctrl/default/table',
+  read: '2026-12-31',
+  licence: 'Eurostat reuse policy: free with attribution',
 });
 export const ibgeFamilyFarms = source({
   id: 'ibge_family_farms',
@@ -6372,6 +6534,22 @@ export const metrTimeHorizons = source({
   read: '2026-12-29',
   licence: 'quoted for findings',
 });
+export const mexNursingNorm = source({
+  id: 'mex_nursing_norm',
+  title: 'Official norm NOM-019-SSA3-2013 for the practice of nursing, in Spanish',
+  publisher: 'Ministry of Health of Mexico',
+  url: 'https://platiica.economia.gob.mx/wp-content/uploads/sites/2/PDF_Normas_Publicas/019ssa32013.pdf',
+  read: '2026-12-31',
+  licence: 'quoted for single figures from a law or an official report',
+});
+export const mexProfessions = source({
+  id: 'mex_professions',
+  title: 'Law on Article 5 of the Constitution, on the exercise of professions, in Spanish',
+  publisher: 'Ministry of the Interior of Mexico, Orden Jurídico Nacional',
+  url: 'https://www.ordenjuridico.gob.mx/Documentos/Federal/html/wo94137.html',
+  read: '2026-12-31',
+  licence: 'quoted for single figures from a law or an official report',
+});
 export const mhlwEmploymentTrends = source({
   id: 'mhlw_employment_trends',
   title:
@@ -6621,6 +6799,39 @@ export const ibgePof = source({
   read: '2026-12-30',
   licence: 'quoted for figures; IBGE allows reuse with the source named',
 });
+export const idnCentralJavaMinimum = source({
+  id: 'idn_central_java_minimum',
+  title: 'The minimum wage of Central Java for 2024 rises by 4.02 percent, in Indonesian',
+  publisher: 'Province of Central Java, Indonesia',
+  url: 'https://jatengprov.go.id/publik/ump-jawa-tengah-2024-naik-402-persen',
+  read: '2026-12-31',
+  licence: 'quoted for single figures from a law or an official report',
+});
+export const idnHealthLaw = source({
+  id: 'idn_health_law',
+  title: 'Law 17 of 2023 on health, in Indonesian',
+  publisher: 'Republic of Indonesia, read at the legal database of the FAO',
+  url: 'https://faolex.fao.org/docs/pdf/ins245483.pdf',
+  read: '2026-12-31',
+  licence: 'quoted for single figures from a law or an official report',
+});
+export const idnMinimumList = source({
+  id: 'idn_minimum_list',
+  title:
+    'Four provinces have not set their minimum wage for 2024 yet, with a list of the others, in Indonesian',
+  publisher: 'Liputan6, Indonesia',
+  url: 'https://www.liputan6.com/bisnis/read/5462261/ump-2024-di-4-provinsi-masih-belum-ditetapkan-ini-daftarnya',
+  read: '2026-12-31',
+  licence: 'quoted for single figures from a law or an official report',
+});
+export const idnTeacherLaw = source({
+  id: 'idn_teacher_law',
+  title: 'Law 14 of 2005 on teachers and lecturers, in Indonesian',
+  publisher: 'Ministry of Finance of Indonesia, legal documents',
+  url: 'https://jdih.kemenkeu.go.id/fulltext/2005/14TAHUN2005UU.htm',
+  read: '2026-12-31',
+  licence: 'quoted for single figures from a law or an official report',
+});
 export const eurostatNamaPe = source({
   id: 'eurostat_nama_pe',
   title: 'Population and employment, national accounts (nama_10_pe)',
@@ -6868,6 +7079,39 @@ export const escoOnetCrosswalk = source({
   url: 'https://esco.ec.europa.eu/en/about-esco/data-science-and-esco/crosswalk-between-esco-and-onet',
   read: '2026-12-29',
   licence: 'European Commission: free to reuse with attribution',
+});
+export const ethHealthExam = source({
+  id: 'eth_health_exam',
+  title: 'Directive 1124 of 2026 on the licensing exam of health professions',
+  publisher: 'Ministry of Health, Ethiopia',
+  url: 'https://www.moh.gov.et/sites/default/files/2026-03/1124_2026_Health_Profession_Licensing_Exam_Implementation_Directive1.pdf',
+  read: '2026-12-31',
+  licence: 'quoted for single figures from a law or an official report',
+});
+export const ethMedicalSchool = source({
+  id: 'eth_medical_school',
+  title: 'School of Medicine: overview',
+  publisher: 'Arsi University, Ethiopia',
+  url: 'https://arsiun.edu.et/school-overview/',
+  read: '2026-12-31',
+  licence: 'quoted for single figures from a law or an official report',
+});
+export const ethMidwivesStudy = source({
+  id: 'eth_midwives_study',
+  title:
+    'How well does pre-service education prepare midwives for practice: competence assessment of midwifery students at the point of graduation in Ethiopia',
+  publisher: 'BMC Medical Education, 2015',
+  url: 'https://link.springer.com/article/10.1186/s12909-015-0410-6',
+  read: '2026-12-31',
+  licence: 'quoted for a finding (the article is under CC BY 4.0)',
+});
+export const ethTeacherProfile = source({
+  id: 'eth_teacher_profile',
+  title: 'Ethiopia: school leadership',
+  publisher: 'UNESCO, Global Education Monitoring Report, PEER profiles',
+  url: 'https://education-profiles.org/node/1438',
+  read: '2026-12-31',
+  licence: 'quoted for a finding',
 });
 export const sartorSeamansThompson2026 = source({
   id: 'sartor_seamans_thompson_2026',
@@ -7336,6 +7580,14 @@ export const unWpp2024Ages = source({
   publisher: 'United Nations Department of Economic and Social Affairs Population Division',
   url: 'https://population.un.org/wpp/downloads',
   read: '2026-12-30',
+  licence: 'CC BY 3.0 IGO',
+});
+export const unWpp2024SingleAges = source({
+  id: 'un_wpp_2024_single_ages',
+  title: 'World Population Prospects 2024: people by single years of age, medium variant',
+  publisher: 'United Nations Department of Economic and Social Affairs Population Division',
+  url: 'https://population.un.org/wpp/assets/Excel%20Files/1_Indicator%20(Standard)/CSV_FILES/WPP2024_PopulationBySingleAgeSex_Medium_2024-2100.csv.gz',
+  read: '2026-12-31',
   licence: 'CC BY 3.0 IGO',
 });
 export const eurostatLifeByAge = source({
@@ -9310,23 +9562,6 @@ export const rbfQrMar2026 = source({
   read: '2026-12-29',
   licence: 'quoted for figures; the publisher keeps its rights',
 });
-export const wtoRta = source({
-  id: 'wto_rta',
-  title: 'Regional Trade Agreements Database, export of all agreements',
-  publisher: 'World Trade Organization',
-  url: 'https://rtais.wto.org/UI/ExportAllRTAList.aspx',
-  read: '2026-12-30',
-  licence:
-    'quoted for facts: names, members, kinds and dates; the WTO allows no commercial use of its data without asking',
-});
-export const ecowasWithdrawal = source({
-  id: 'ecowas_withdrawal',
-  title: 'Press statement on the withdrawal of Burkina Faso, Mali and Niger, 29 January 2025',
-  publisher: 'ECOWAS Commission',
-  url: 'https://www.ecowas.int/wp-content/uploads/2025/01/FINAL_Press-Statement-_-ECOWAS-_-Withdrawal-BURKINA_MALI_NIGER.pdf',
-  read: '2026-12-30',
-  licence: 'quoted for a single rule',
-});
 export const wtoPreferenceUse = source({
   id: 'wto_preference_use',
   title: 'Over 80 per cent of global merchandise trade is on most-favoured-nation basis',
@@ -9359,14 +9594,6 @@ export const ukTradeAgreements = source({
   url: 'https://www.gov.uk/guidance/uk-trade-agreements-in-effect',
   read: '2026-12-31',
   licence: 'Open Government Licence v3.0',
-});
-export const ecMercosurInterim = source({
-  id: 'ec_mercosur_interim',
-  title: 'Provisional application of the EU-Mercosur agreement',
-  publisher: 'European Commission',
-  url: 'https://policy.trade.ec.europa.eu/eu-trade-relationships-country-and-region/countries-and-regions/mercosur/eu-mercosur-agreement/factsheet-provisional-application-eu-mercosur-agreement-how-export-agricultural-goods_en',
-  read: '2026-12-30',
-  licence: 'quoted for a single date; free to reuse with the source named',
 });
 export const ecOverseasTerritories = source({
   id: 'ec_overseas_territories',

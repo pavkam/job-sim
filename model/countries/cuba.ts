@@ -280,27 +280,6 @@ export const cuba = countryModel({
       },
     ),
     rateOfOtherBanks: estimatedBy(method.policyRateAbroad),
-    agreements: by.abroad.agreements.wtoRta.of(
-      { el_salvador_cuba: 2012, gstp: 1989, laia: 1999, mexico_cuba: 2001 },
-      2026,
-      {
-        at: words(
-          'Export of all agreements, sheet 1, RTA ID ',
-          { el_salvador_cuba: '881,', gstp: '146,', laia: '135,', mexico_cuba: '659,' },
-          ' columns Current signatories, Type and Entry into Force',
-        ),
-        note: words(
-          '',
-          {
-            el_salvador_cuba: 'El Salvador - Cuba:',
-            gstp: 'Global System of Trade Preferences among Developing Countries (GSTP):',
-            laia: 'Latin American Integration Association (LAIA):',
-            mexico_cuba: 'Mexico - Cuba:',
-          },
-          ' lower customs on some goods.',
-        ),
-      },
-    ),
   },
 
   links: {

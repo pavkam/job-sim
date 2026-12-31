@@ -180,7 +180,14 @@ export const liechtenstein = placeOnMap({
   // Trade, and what is owned abroad
 
   abroad: {
-    agreements: table.abroad.agreements.LIE,
+    agreements: joined(
+      by.abroad.agreements.ecTradeAgreements.of({ european_economic_area: 1995 }, 2026, {
+        note: 'European Economic Area: free trade in goods.',
+      }),
+      by.abroad.agreements.ukPreferentialTariffs.of({ uk_switzerland_liechtenstein: 2021 }, 2026, {
+        note: 'United Kingdom - Switzerland - Liechtenstein: free trade in goods. Lower customs that began on 1 January 2021 are in the law since the evening before.',
+      }),
+    ),
   },
 
   links: {

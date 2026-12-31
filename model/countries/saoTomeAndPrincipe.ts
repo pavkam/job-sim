@@ -391,10 +391,6 @@ export const saoTomeAndPrincipe = countryModel({
     sellsMachines: estimatedBy(method.machineExportSplit),
     countryOwnsAbroadIn: estimatedBy(method.currencySharesFilled),
     countryOwesAbroadIn: estimatedBy(method.currencySharesFilled),
-    agreements: by.abroad.agreements.wtoRta.of({ afcfta: 2019 }, 2026, {
-      at: 'Export of all agreements, sheet 1, RTA ID 1086, columns Current signatories, Type and Entry into Force',
-      note: note.inTradeAgreement8,
-    }),
   },
 
   links: {

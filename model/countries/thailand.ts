@@ -452,7 +452,10 @@ export const thailand = countryModel({
     ),
     countryOwnsAbroadIn: estimatedBy(method.currencySharesFilled),
     countryOwesAbroadIn: estimatedBy(method.currencySharesFilled),
-    agreements: table.abroad.agreements.THA,
+    agreements: by.abroad.agreements.nzTradeAgreements.of({ thailand_new_zealand: 2005 }, 2026, {
+      at: 'www.mfat.govt.nz/en/trade/free-trade-agreements/free-trade-agreements-in-force/nz-thailand-closer-economic-partnership, "The CEP came into force in July 2005"',
+      note: 'Thailand - New Zealand: free trade in goods.',
+    }),
   },
 
   links: {

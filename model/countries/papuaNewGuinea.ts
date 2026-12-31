@@ -365,29 +365,12 @@ export const papuaNewGuinea = countryModel({
       },
     ),
     agreements: joined(
-      by.abroad.agreements.wtoRta.of(
-        { australia_papua_new_guinea: 1977, msg: 1994, picta: 2003 },
-        2026,
-        {
-          at: words(
-            'Export of all agreements, sheet 1, RTA ID ',
-            { australia_papua_new_guinea: '139,', msg: '98,', picta: '582,' },
-            ' columns Current signatories, Type and Entry into Force',
-          ),
-          note: {
-            australia_papua_new_guinea:
-              'Australia - Papua New Guinea (PATCRA): free trade in goods.',
-            msg: 'Melanesian Spearhead Group (MSG): lower customs on some goods.',
-            picta: 'Pacific Island Countries Trade Agreement (PICTA): free trade in goods.',
-          },
-        },
-      ),
       by.abroad.agreements.ecTradeAgreements.of({ eu_pacific_states: 2009 }, 2026, {
         at: 'Table "Agreements in place"; policy.trade.ec.europa.eu/eu-trade-relationships-country-and-region/countries-and-regions/pacific_en, "the entry into force of the agreement with Papua New Guinea in 2009"',
         note: 'EU - Pacific States: free trade in goods.',
       }),
       by.abroad.agreements.ukPreferentialTariffs.of({ uk_pacific_states: 2021 }, 2026, {
-        note: note.inTradeAgreement127,
+        note: note.inTradeAgreement55,
       }),
     ),
   },

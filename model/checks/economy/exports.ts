@@ -352,25 +352,27 @@ export const exports: readonly Check[] = [
     'developer-2',
     '2026-12-29',
     'Worked out again from the words of the method by someone who did not enter it',
-  ).with(['value', 'off'], {
-    AND: [0.555561, 0],
-    BDI: [0.15424, 0],
-    BRB: [0.481321, 0],
-    DMA: [0.310664, 0],
-    GRD: [0.310664, 0],
-    JAM: [0.310664, 0],
-    KNA: [0.481321, 0],
-    LBR: [0.212553, 0],
-    LCA: [0.310664, 0],
-    LIE: [0.555561, 0],
-    MCO: [0.555561, 0],
-    MMR: [0.255526, 0],
-    SXM: [0.38084, 0],
-    TCA: [0.481321, 0],
-    TTO: [0.487233, 0],
-    TUV: [0.331025, 0],
-    VCT: [0.310664, 0],
-  }),
+  )
+    .own()
+    .with(['value', 'off'], {
+      AND: [0.555561, 0],
+      BDI: [0.15424, 0],
+      BRB: [0.481321, 0],
+      DMA: [0.310664, 0],
+      GRD: [0.310664, 0],
+      JAM: [0.310664, 0],
+      KNA: [0.481321, 0],
+      LBR: [0.212553, 0],
+      LCA: [0.310664, 0],
+      LIE: [0.555561, 0],
+      MCO: [0.555561, 0],
+      MMR: [0.255526, 0],
+      SXM: [0.38084, 0],
+      TCA: [0.481321, 0],
+      TTO: [0.487233, 0],
+      TUV: [0.331025, 0],
+      VCT: [0.310664, 0],
+    }),
   check(
     'second_source',
     'no_second_source',
@@ -524,14 +526,16 @@ export const exports: readonly Check[] = [
     "Read again in the table of Taiwan's statistics office, each item by its name; the GDP is within 0.04% of the IMF's. Difference in percent.",
     from.dgbasNa,
   ).with(['value', 'off'], { TWN: [0.629116, 0] }),
-  check('range', 'agrees', 'developer-2', '2026-12-29', 'Between 0 and 100% of GDP').of({
-    TWN: 'whole',
-  }),
+  check('range', 'agrees', 'developer-2', '2026-12-29', 'Between 0 and 100% of GDP')
+    .own()
+    .of({ TWN: 'whole' }),
   check(
     'second_source',
     'no_second_source',
     'developer-2',
     '2026-12-29',
     'The parts add up to GDP, and that GDP is within 0.5% of the IMF’s in Taiwan dollars',
-  ).of({ TWN: 'whole' }),
+  )
+    .own()
+    .of({ TWN: 'whole' }),
 ];

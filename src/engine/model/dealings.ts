@@ -10,6 +10,7 @@ import type { MoneyTold } from './money';
 import type { MoneyNow } from './month';
 import { clamp } from './numbers';
 import { oneWorldPrice } from './pull';
+import type { RateNow } from './ratePath';
 import type { Rules } from './rules';
 import type { Abroad, Probe, Simulation } from './simulation';
 import type { Start } from './start';
@@ -92,6 +93,10 @@ export function beginDealings({
       others.step(++othersDone);
     }
     return others.moneyTold().wished;
+  };
+  const bankAbroad = (month: number): RateNow => {
+    wishedAbroad(month);
+    return others!.moneyTold().bankNow;
   };
   const priceAbroad = (homePrice: number): number =>
     others === undefined
@@ -177,7 +182,7 @@ export function beginDealings({
   // Of each dollar that people and companies ask for, the part that isn't kept is bought abroad.
   const importsInSlump = (): number =>
     start.imports > 0 && kept > 0 ? (-told().unsold * gdp0 * (1 - kept)) / kept / start.imports : 0;
-  const trade = (month: number, lostAbroad: number): void => {
+  const trade = (month: number, lostAbroad: number, machinesPaid: number): void => {
     const exportsLost =
       missing && start.exports > 0
         ? (-missing.exports[month]! * gdp0) / start.exports
@@ -192,6 +197,7 @@ export function beginDealings({
       importsInSlump: importsInSlump(),
       exportsLostInAll: lostAbroad,
       importsLostInAll: inAll,
+      machinesPaid,
       profitsFromAbroad: (abroad?.profitsReceived?.[month] ?? 0) - profitsSent(),
       byMoney: gained,
       weigh: weighNow,
@@ -202,6 +208,7 @@ export function beginDealings({
     onePrice,
     buysAbroad,
     wishedAbroad,
+    bankAbroad,
     priceAbroad,
     worthTold,
     importsInSlump,

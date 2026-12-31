@@ -1,5 +1,5 @@
 /** Share of all workers in this occupation. */
-import { joined, noneKnown, words } from '../../kit/number';
+import { estimated, joined, noneKnown, share, words } from '../../kit/number';
 import { guesses } from '../../kit/series';
 import { row } from '../../kit/table';
 import * as method from '../../methods';
@@ -3134,6 +3134,32 @@ export const workers = {
       },
     ),
     listWorldBank.of({ nurses: 0.02028 }, 2022),
+    estimated(
+      share({ child_carers: 0.006465, health_carers: 0.031015 }),
+      method.carersSplit,
+      from.japanWageStructure.at(
+        words(
+          'Table 1 by small occupation group, full-time (statInfId 000040247854) and part-time (000040247973), number of workers: ',
+          {
+            child_carers: '保育士',
+            health_carers:
+              '介護職員（医療・福祉施設等）, 訪問介護従事者, 看護助手, その他の保健医療サービス職業従事者',
+          },
+        ),
+        2025,
+        words(
+          '',
+          { child_carers: '17.2%', health_carers: '82.8%' },
+          ' of all carers. The survey counts employees of firms from 10 workers',
+        ),
+      ),
+    ).between(
+      {
+        child_carers: { low: 0.005732, high: 0.006855 },
+        health_carers: { low: 0.030625, high: 0.031748 },
+      },
+      'The same division with full-time staff alone and with part-time staff alone',
+    ),
     listTeamLabourGroups.of(
       {
         lawyers: 0.011332,

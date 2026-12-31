@@ -180,13 +180,6 @@ export const federatedStatesOfMicronesia = placeOnMap({
 
   // Trade, and what is owned abroad
 
-  abroad: {
-    agreements: by.abroad.agreements.wtoRta.of({ picta: 2003 }, 2026, {
-      at: 'Export of all agreements, sheet 1, RTA ID 582, columns Current signatories, Type and Entry into Force',
-      note: note.inTradeAgreement117,
-    }),
-  },
-
   links: {
     sellsTo: estimatedBy(method.tradeScaled),
   },

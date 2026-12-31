@@ -25,5 +25,7 @@ export const onWorkPermits: readonly Check[] = [
     'researcher-3',
     '2026-12-29',
     'Re-read: Work Permit (Total) Dec 2025 1,222,700 of 1,635,700 = 0.7475; domestic workers 316,900 among them.',
-  ).of({ SGP: 'whole' }),
+  )
+    .own()
+    .of({ SGP: 'whole' }),
 ];

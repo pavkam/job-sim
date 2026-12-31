@@ -80,6 +80,12 @@ export const HOUSEHOLDS_CAUSES = {
       effects: ['mpc_by_band'],
     },
     {
+      id: 'owned',
+      up: 'People have put aside more than they want to own, so they spend a part of it',
+      down: 'People own less than they want to, so they save and spend less',
+      effects: ['wealth_effect_stocks'],
+    },
+    {
       id: 'worry',
       up: 'People who have work save more, because they fear for their jobs',
       down: 'People who have work save more, because they fear for their jobs',

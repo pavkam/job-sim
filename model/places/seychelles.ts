@@ -301,22 +301,10 @@ export const seychelles = placeOnMap({
     countryOwnsAbroadIn: estimatedBy(method.currencySharesFilled),
     countryOwesAbroadIn: estimatedBy(method.currencySharesFilled),
     agreements: joined(
-      by.abroad.agreements.wtoRta.of({ afcfta: 2019, comesa: 2009, sadc: 2015 }, 2026, {
-        at: words(
-          'Export of all agreements, sheet 1, RTA ID ',
-          { afcfta: '1086,', comesa: '121,', sadc: '45,' },
-          ' columns Current signatories, Type and Entry into Force',
-        ),
-        note: {
-          afcfta: 'African Continental Free Trade Area (AfCFTA): free trade in goods.',
-          comesa: 'Common Market for Eastern and Southern Africa (COMESA): a customs union.',
-          sadc: 'Southern African Development Community (SADC): free trade in goods.',
-        },
-      }),
       by.abroad.agreements.ecTradeAgreements.of(
         { eu_eastern_and_southern_africa_states: 2012 },
         2026,
-        { note: note.inTradeAgreement65 },
+        { note: note.inTradeAgreement16 },
       ),
       by.abroad.agreements.ukPreferentialTariffs.of(
         { uk_eastern_and_southern_africa_states: 2021 },

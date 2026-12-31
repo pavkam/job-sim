@@ -129,7 +129,9 @@ export const checks: readonly Check[] = [
     'reviewer-2',
     '2026-12-29',
     'Unit and size are possible for a whole country. First year, so nothing to compare it with.',
-  ).of({ 'ESP GRC USA': '2007' }),
+  )
+    .own()
+    .of({ 'ESP GRC USA': '2007' }),
   check(
     'second_source',
     'agrees',
@@ -137,21 +139,23 @@ export const checks: readonly Check[] = [
     '2026-12-29',
     'Unemployment rate, ILO modelled against IMF WEO LUR. Ours {a}, second source {b}. Difference in percentage points; 1.5 or less counts as agreeing. Equal to the second decimal: both publishers pass on the same national figures, so this confirms that nothing was lost on the way, not the statistic itself.',
     from.imfOutlook,
-  ).with(['value', 'off', 'a', 'b'], {
-    ESP: {
-      '2007': [0.08232, 0, 8.23, 8.23],
-      '2008': [0.11245, 0.01, 11.25, 11.24],
-      '2009': [0.17855, 0, 17.86, 17.86],
-      '2010': [0.19858, 0, 19.86, 19.86],
-      '2011': [0.2139, 0, 21.39, 21.39],
-      '2012': [0.24788, 0, 24.79, 24.79],
-      '2013': [0.26095, 0, 26.09, 26.09],
-      '2014': [0.24443, 0, 24.44, 24.44],
-      '2015': [0.22058, 0, 22.06, 22.06],
-    },
-    GRC: { '2010': [0.12725, -0.01, 12.72, 12.72] },
-    USA: { '2007': [0.04617, 0.01, 4.62, 4.62], '2012': [0.08075, -0.01, 8.07, 8.07] },
-  }),
+  )
+    .own()
+    .with(['value', 'off', 'a', 'b'], {
+      ESP: {
+        '2007': [0.08232, 0, 8.23, 8.23],
+        '2008': [0.11245, 0.01, 11.25, 11.24],
+        '2009': [0.17855, 0, 17.86, 17.86],
+        '2010': [0.19858, 0, 19.86, 19.86],
+        '2011': [0.2139, 0, 21.39, 21.39],
+        '2012': [0.24788, 0, 24.79, 24.79],
+        '2013': [0.26095, 0, 26.09, 26.09],
+        '2014': [0.24443, 0, 24.44, 24.44],
+        '2015': [0.22058, 0, 22.06, 22.06],
+      },
+      GRC: { '2010': [0.12725, -0.01, 12.72, 12.72] },
+      USA: { '2007': [0.04617, 0.01, 4.62, 4.62], '2012': [0.08075, -0.01, 8.07, 8.07] },
+    }),
   check(
     'second_source',
     'agrees',
@@ -159,21 +163,25 @@ export const checks: readonly Check[] = [
     '2026-12-29',
     'Eurostat lfsa_urgan, people aged 15 to 74. Both come from the same national labour force survey, so this checks the reading and the ILO model, not the survey. Difference in percentage points; 1 or less counts as agreeing.',
     from.eurostatLfsEpisodes,
-  ).with(['value', 'off'], {
-    ESP: { '2007': [0.082, 0.03], '2013': [0.261, -0.01] },
-    GRC: { '2008': [0.078, -0.14], '2013': [0.275, 0.19] },
-  }),
+  )
+    .own()
+    .with(['value', 'off'], {
+      ESP: { '2007': [0.082, 0.03], '2013': [0.261, -0.01] },
+      GRC: { '2008': [0.078, -0.14], '2013': [0.275, 0.19] },
+    }),
   check(
     'range',
     'agrees',
     'reviewer-2',
     '2026-12-29',
     'Unit and size are possible for a whole country. Rises by {a}% since {b}: large, but it goes with the crisis or with the time after it.',
-  ).with(['a', 'b'], {
-    ESP: { '2008': [37, 2007], '2009': [59, 2008] },
-    GRC: { '2010': [33, 2009], '2011': [41, 2010], '2012': [38, 2011] },
-    USA: { '2008': [25, 2007], '2009': [60, 2008] },
-  }),
+  )
+    .own()
+    .with(['a', 'b'], {
+      ESP: { '2008': [37, 2007], '2009': [59, 2008] },
+      GRC: { '2010': [33, 2009], '2011': [41, 2010], '2012': [38, 2011] },
+      USA: { '2008': [25, 2007], '2009': [60, 2008] },
+    }),
   check(
     'second_source',
     'agrees',
@@ -181,41 +189,45 @@ export const checks: readonly Check[] = [
     '2026-12-29',
     'Unemployment rate, ILO modelled against Eurostat une_rt_a (age 15 to 74). Ours {a}, second source {b}. Difference in percentage points; 1 or less counts as agreeing.',
     from.eurostatUneRt,
-  ).with(['value', 'off', 'a', 'b'], {
-    ESP: {
-      '2009': [0.179, -0.04, 17.86, '17.90'],
-      '2010': [0.199, -0.04, 19.86, '19.90'],
-      '2012': [0.248, -0.01, 24.79, '24.80'],
-      '2014': [0.245, -0.06, 24.44, '24.50'],
-      '2015': [0.221, -0.04, 22.06, '22.10'],
-    },
-    GRC: {
-      '2009': [0.098, -0.25, 9.55, '9.80'],
-      '2010': [0.129, -0.18, 12.72, '12.90'],
-      '2011': [0.181, -0.13, 17.97, '18.10'],
-      '2012': [0.248, -0.07, 24.73, '24.80'],
-      '2014': [0.266, 0.11, 26.71, '26.60'],
-      '2015': [0.25, -0.02, 24.98, '25.00'],
-    },
-  }),
+  )
+    .own()
+    .with(['value', 'off', 'a', 'b'], {
+      ESP: {
+        '2009': [0.179, -0.04, 17.86, '17.90'],
+        '2010': [0.199, -0.04, 19.86, '19.90'],
+        '2012': [0.248, -0.01, 24.79, '24.80'],
+        '2014': [0.245, -0.06, 24.44, '24.50'],
+        '2015': [0.221, -0.04, 22.06, '22.10'],
+      },
+      GRC: {
+        '2009': [0.098, -0.25, 9.55, '9.80'],
+        '2010': [0.129, -0.18, 12.72, '12.90'],
+        '2011': [0.181, -0.13, 17.97, '18.10'],
+        '2012': [0.248, -0.07, 24.73, '24.80'],
+        '2014': [0.266, 0.11, 26.71, '26.60'],
+        '2015': [0.25, -0.02, 24.98, '25.00'],
+      },
+    }),
   check(
     'range',
     'agrees',
     'reviewer-2',
     '2026-12-29',
     'Unit and size are possible for a whole country. No jump since {a}.',
-  ).with(['a'], {
-    ESP: {
-      '2010': [2009],
-      '2011': [2010],
-      '2012': [2011],
-      '2013': [2012],
-      '2014': [2013],
-      '2015': [2014],
-    },
-    GRC: { '2008': [2007], '2009': [2008], '2013': [2012], '2014': [2013], '2015': [2014] },
-    USA: { '2010': [2009], '2011': [2010], '2012': [2011], '2013': [2012] },
-  }),
+  )
+    .own()
+    .with(['a'], {
+      ESP: {
+        '2010': [2009],
+        '2011': [2010],
+        '2012': [2011],
+        '2013': [2012],
+        '2014': [2013],
+        '2015': [2014],
+      },
+      GRC: { '2008': [2007], '2009': [2008], '2013': [2012], '2014': [2013], '2015': [2014] },
+      USA: { '2010': [2009], '2011': [2010], '2012': [2011], '2013': [2012] },
+    }),
   check(
     'second_source',
     'agrees',
@@ -223,7 +235,9 @@ export const checks: readonly Check[] = [
     '2026-12-29',
     'Unemployment rate, ILO modelled against Eurostat une_rt_a (age 15 to 74). Ours 21.39, second source 21.40. Difference in percentage points; 1 or less counts as agreeing. Equal to the second decimal: both publishers pass on the same national figures, so this confirms that nothing was lost on the way, not the statistic itself.',
     from.eurostatUneRt,
-  ).with(['value', 'off'], { ESP: { '2011': [0.214, -0.01] } }),
+  )
+    .own()
+    .with(['value', 'off'], { ESP: { '2011': [0.214, -0.01] } }),
   check(
     'second_source',
     'agrees',
@@ -231,25 +245,27 @@ export const checks: readonly Check[] = [
     '2026-12-29',
     'Unemployment rate, ILO modelled against IMF WEO LUR. Ours {a}, second source {b}. Difference in percentage points; 1.5 or less counts as agreeing.',
     from.imfOutlook,
-  ).with(['value', 'off', 'a', 'b'], {
-    GRC: {
-      '2007': [0.084, -0.05, 8.35, '8.40'],
-      '2008': [0.0775, -0.09, 7.66, 7.75],
-      '2009': [0.096, -0.05, 9.55, '9.60'],
-      '2011': [0.1785, 0.12, 17.97, 17.85],
-      '2012': [0.24425, 0.31, 24.73, 24.43],
-      '2013': [0.27475, 0.21, 27.69, 27.48],
-      '2014': [0.265, 0.21, 26.71, '26.50'],
-      '2015': [0.249, 0.08, 24.98, '24.90'],
-    },
-    USA: {
-      '2008': [0.058, -0.02, 5.78, '5.80'],
-      '2009': [0.09283, -0.03, 9.25, 9.28],
-      '2010': [0.09608, 0.02, 9.63, 9.61],
-      '2011': [0.08933, 0.02, 8.95, 8.93],
-      '2013': [0.07358, 0.02, 7.38, 7.36],
-    },
-  }),
+  )
+    .own()
+    .with(['value', 'off', 'a', 'b'], {
+      GRC: {
+        '2007': [0.084, -0.05, 8.35, '8.40'],
+        '2008': [0.0775, -0.09, 7.66, 7.75],
+        '2009': [0.096, -0.05, 9.55, '9.60'],
+        '2011': [0.1785, 0.12, 17.97, 17.85],
+        '2012': [0.24425, 0.31, 24.73, 24.43],
+        '2013': [0.27475, 0.21, 27.69, 27.48],
+        '2014': [0.265, 0.21, 26.71, '26.50'],
+        '2015': [0.249, 0.08, 24.98, '24.90'],
+      },
+      USA: {
+        '2008': [0.058, -0.02, 5.78, '5.80'],
+        '2009': [0.09283, -0.03, 9.25, 9.28],
+        '2010': [0.09608, 0.02, 9.63, 9.61],
+        '2011': [0.08933, 0.02, 8.95, 8.93],
+        '2013': [0.07358, 0.02, 7.38, 7.36],
+      },
+    }),
   check(
     'second_source',
     'differs_open',
@@ -277,9 +293,11 @@ export const checks: readonly Check[] = [
     '2026-12-29',
     'Unemployment rate, ILO modelled against the BLS Current Population Survey (annual average, age 16 and over). Ours {a}, second source {b}. Difference in percentage points; 1 or less counts as agreeing. Equal to the second decimal: both publishers pass on the same national figures, so this confirms that nothing was lost on the way, not the statistic itself.',
     from.fredUnrate,
-  ).with(['value', 'off', 'a', 'b'], {
-    USA: { '2007': [0.04617, 0.01, 4.62, 4.62], '2012': [0.08075, -0.01, 8.07, 8.08] },
-  }),
+  )
+    .own()
+    .with(['value', 'off', 'a', 'b'], {
+      USA: { '2007': [0.04617, 0.01, 4.62, 4.62], '2012': [0.08075, -0.01, 8.07, 8.08] },
+    }),
   check(
     'second_source',
     'agrees',
@@ -287,7 +305,9 @@ export const checks: readonly Check[] = [
     '2026-12-29',
     'BLS series LNU04000000, mean of twelve months, aged 16 and over. Both come from the same national labour force survey, so this checks the reading and the ILO model, not the survey. Difference in percentage points; 1 or less counts as agreeing.',
     from.blsCpsEpisodes,
-  ).with(['value', 'off'], { USA: { '2007': [0.04616667, 0.01], '2009': [0.09266667, -0.01] } }),
+  )
+    .own()
+    .with(['value', 'off'], { USA: { '2007': [0.04616667, 0.01], '2009': [0.09266667, -0.01] } }),
   check(
     'second_source',
     'agrees',
@@ -295,13 +315,15 @@ export const checks: readonly Check[] = [
     '2026-12-29',
     'Unemployment rate, ILO modelled against the BLS Current Population Survey (annual average, age 16 and over). Ours {a}, second source {b}. Difference in percentage points; 1 or less counts as agreeing.',
     from.fredUnrate,
-  ).with(['value', 'off', 'a', 'b'], {
-    USA: {
-      '2008': [0.058, -0.02, 5.78, '5.80'],
-      '2009': [0.09283, -0.03, 9.25, 9.28],
-      '2010': [0.09608, 0.02, 9.63, 9.61],
-      '2011': [0.08933, 0.02, 8.95, 8.93],
-      '2013': [0.07358, 0.02, 7.38, 7.36],
-    },
-  }),
+  )
+    .own()
+    .with(['value', 'off', 'a', 'b'], {
+      USA: {
+        '2008': [0.058, -0.02, 5.78, '5.80'],
+        '2009': [0.09283, -0.03, 9.25, 9.28],
+        '2010': [0.09608, 0.02, 9.63, 9.61],
+        '2011': [0.08933, 0.02, 8.95, 8.93],
+        '2013': [0.07358, 0.02, 7.38, 7.36],
+      },
+    }),
 ];

@@ -191,17 +191,6 @@ export const centralAfricanRepublic = placeOnMap({
       { other: 0.3498, EUR: 0.05219, USD: 0.598 },
       2025,
     ),
-    agreements: by.abroad.agreements.wtoRta.of({ afcfta: 2019, cemac: 1999 }, 2026, {
-      at: words(
-        'Export of all agreements, sheet 1, RTA ID ',
-        { afcfta: '1086,', cemac: '95,' },
-        ' columns Current signatories, Type and Entry into Force',
-      ),
-      note: {
-        afcfta: 'African Continental Free Trade Area (AfCFTA): free trade in goods.',
-        cemac: 'Economic and Monetary Community of Central Africa (CEMAC): a customs union.',
-      },
-    }),
   },
 
   links: {

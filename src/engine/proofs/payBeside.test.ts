@@ -7,6 +7,7 @@ import { readEffects, type Effects } from '../model/effects';
 import type { PayEnd } from '../model/kindPayNow';
 import { payBeside } from '../model/payBeside';
 import { AGREED } from '../model/payOfWork';
+import { payOfWorkLacks } from '../model/payOfWorkOf';
 import { beginRun } from '../model/run';
 import { prepare } from '../model/start';
 import { TAXONOMY } from '../taxonomy';
@@ -113,7 +114,9 @@ describe('pay by kind of work beside a run', () => {
 
   // Nothing is filled in: where a fact is missing there is no answer.
   it('PD4 says nothing of a country that lacks a fact', async () => {
-    const read = await reader('KEN', losing());
+    const lacks = payOfWorkLacks(await library.country('BDI'), TAXONOMY.occupations);
+    expect(lacks).not.toEqual([]);
+    const read = await reader('BDI', losing());
     expect(read(ENDS[0]!)).toBeUndefined();
   });
 });

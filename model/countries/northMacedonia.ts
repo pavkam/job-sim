@@ -425,37 +425,6 @@ export const northMacedonia = countryModel({
     countryOwnsAbroadIn: estimatedBy(method.currencySharesFilled),
     countryOwesAbroadIn: estimatedBy(method.currencySharesFilled),
     agreements: joined(
-      by.abroad.agreements.wtoRta.of(
-        {
-          cefta: 2007,
-          efta_north_macedonia: 2002,
-          turkey_north_macedonia: 2000,
-          ukraine_north_macedonia: 2001,
-        },
-        2026,
-        {
-          at: words(
-            'Export of all agreements, sheet 1, RTA ID ',
-            {
-              cefta: '4,',
-              efta_north_macedonia: '88,',
-              turkey_north_macedonia: '89,',
-              ukraine_north_macedonia: '573,',
-            },
-            ' columns Current signatories, Type and Entry into Force',
-          ),
-          note: words(
-            '',
-            {
-              cefta: 'Central European Free Trade Agreement (CEFTA) 2006:',
-              efta_north_macedonia: 'EFTA - North Macedonia:',
-              turkey_north_macedonia: 'Türkiye - North Macedonia:',
-              ukraine_north_macedonia: 'Ukraine - North Macedonia:',
-            },
-            ' free trade in goods.',
-          ),
-        },
-      ),
       by.abroad.agreements.ecTradeAgreements.of({ eu_north_macedonia: 2004 }, 2026),
       by.abroad.agreements.ukPreferentialTariffs.of({ uk_north_macedonia: 2021 }, 2026),
     ),
@@ -555,6 +524,7 @@ export const northMacedonia = countryModel({
         },
       ),
     ),
+    profitsControlledFrom: table.links.profitsControlledFrom.MKD,
   },
 
   // What the country makes

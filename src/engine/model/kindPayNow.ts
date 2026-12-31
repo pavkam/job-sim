@@ -13,6 +13,7 @@ import {
   type Agreed,
   type FromTo,
 } from './payOfWork';
+import { beginOwnLeaves } from './ownLeaves';
 import { payOfWorkHere, setupOf, type PayHere } from './payOfWorkOf';
 import type { Start } from './start';
 
@@ -34,13 +35,21 @@ export interface WorkNow {
   readonly atHome?: readonly number[];
   /** Out of work as in normal times. What they did before nobody but this rule keeps. */
   readonly before: number;
-  /** Places filled by group when people look like this, and how many of them go to the pool and to those out of work as in normal times. */
-  readonly filled: (where: WhereNow) => {
+  /** Who works alone and may leave, by group: people, and what their customers leave each against the start. */
+  readonly alone?: { readonly earns: readonly number[] };
+  /**
+   * Places filled by group when people look like this, and how many of them go to the pool and to those out of work as in normal times.
+   * `alone`: people who look for a job while they work alone, by group.
+   */
+  readonly filled: (
+    where: WhereNow,
+    alone: readonly number[],
+  ) => {
     readonly all: readonly number[];
     readonly pool: readonly number[];
     readonly before: readonly number[];
   };
-  /** People at work, by kind of work. */
+  /** People at work who have an employer, by kind of work. */
   readonly jobs: readonly number[];
 }
 
@@ -62,24 +71,42 @@ export interface KindPayNow {
   cameIn: readonly number[];
   /** Of them, those out of work since the shock. */
   cameInFromPool: readonly number[];
+  /** By group, what looking for a job is worth more than at the start, a part of what a job paid. Below 0 where jobs got worse. */
+  looking: readonly number[];
+  /** The same as at the start, not the difference. */
+  readonly looking0: readonly number[];
+  /** The return that people ask for, a share a month. */
+  readonly asked: number;
   where: WhereNow;
+  /** Who works alone and looks for a job this month, by group. */
+  aloneLook: readonly number[];
   step(now: WorkNow): void;
+  /** Those who work alone in a group and give up at once, when each earns so much against the start. How many people. */
+  giveUp(group: number, earns: number): number;
   /**
    * Closes the month: who took a place in another kind belongs there. `went`: by group, of those who were to go, the part that did. Fewer do
-   * where hardly anybody is left to look. All of them without it.
+   * where hardly anybody is left to look. All of them without it. `joined`: by group, who worked alone until now and took a job.
    */
-  settle: (went?: readonly number[]) => void;
+  settle: (went?: readonly number[], joined?: readonly number[]) => void;
   /** The pay of each group: of its people as they are spread over the kinds now, each at the pay of the start times what became of it. */
   ofGroups(jobs: readonly number[]): number[];
 }
 
-/** Undefined where the country lacks a fact for it. `jobs0`: people at work at the start, by kind of work. */
+/** Who works alone at the start, by group: people, and what each earns, a part of what a job pays there. */
+export interface OwnAtStart {
+  readonly people: ArrayLike<number>;
+  readonly earned: readonly number[];
+}
+
+/** Undefined where the country lacks a fact for it. `jobs0`: people at work at the start who have an employer, by kind of work, and `staff` the part of all that they are. */
 export function beginKindPay({
   country,
   start,
   occupations,
   effects,
   jobs0: countOf,
+  staff,
+  own: alone0,
   usualRise,
   end,
 }: {
@@ -88,17 +115,26 @@ export function beginKindPay({
   readonly occupations: readonly Occupation[];
   readonly effects: Pick<Effects, 'of'>;
   readonly jobs0: (work: PayHere['work']) => readonly number[];
+  readonly staff?: number;
+  /** Who works alone and may leave, by group. */
+  readonly own?: OwnAtStart | undefined;
   readonly usualRise: number;
   readonly end: PayEnd;
 }): KindPayNow | undefined {
-  const here = payOfWorkHere(country, start, occupations, {
-    empty: end.empty,
-    freeTime: end.freeTime,
-    hiring: {
-      simple: effects.of('hiring_cost_simple'),
-      trained: effects.of('hiring_cost_trained'),
+  const here = payOfWorkHere(
+    country,
+    start,
+    occupations,
+    {
+      empty: end.empty,
+      freeTime: end.freeTime,
+      hiring: {
+        simple: effects.of('hiring_cost_simple'),
+        trained: effects.of('hiring_cost_trained'),
+      },
     },
-  });
+    staff,
+  );
   if (here === undefined) {
     return undefined;
   }
@@ -122,7 +158,24 @@ export function beginKindPay({
   });
   const usual = looks(work.map(() => 1)).map(row => row.map(one => one * here.finding));
   const nowhere = work.map(() => 0);
-  const hire = beginHiring(beginPayOfWork(setupOf(here, nowhere, usual)), looks, usual);
+  const rule = beginPayOfWork(setupOf(here, nowhere, usual));
+  const without0 = rule.offered({ finds: usual }).without;
+  const hire = beginHiring(rule, looks, usual);
+  const nobody = GROUP_IDS.map(() => 0);
+  const leaves =
+    alone0 &&
+    work.map((_, k) => {
+      const earned = alone0.earned[group[k]!]!;
+      return earned > 0
+        ? beginOwnLeaves({
+            earned,
+            looking: without0[k]!,
+            ends: here.ends,
+            asked: here.asked,
+            turn: end.turn,
+          })
+        : undefined;
+    });
   const average = work.map(() =>
     beginPaidOnAverage(end.agreed, { usualRise, neverCut: effects.of('pay_never_cut') }),
   );
@@ -137,6 +190,13 @@ export function beginKindPay({
   /** Who came into a kind for good, all months together: whoever took a place there belongs there from then on. */
   const moved = work.map(() => 0);
   const beforeIn = jobs0.map(jobs => outBefore * jobs);
+  /** Who works alone, by kind: at the start spread over the kinds of their group as the staff is, and now. */
+  const ownAtStart = work.map((_, k) =>
+    alone0 && leaves?.[k] ? alone0.people[group[k]!]! * part(h => jobs0[h]!, k) : 0,
+  );
+  const ownNow = [...ownAtStart];
+  /** Those of a kind leave first to whom staying is worth least. So it counts how many of that kind have left. */
+  const ownLeft = (k: number): number => (ownAtStart[k]! > 0 ? 1 - ownNow[k]! / ownAtStart[k]! : 0);
   return {
     work,
     open,
@@ -144,8 +204,35 @@ export function beginKindPay({
     paid: same,
     cameIn: nowhere,
     cameInFromPool: nowhere,
+    looking: nobody,
+    looking0: byGroup(k => jobs0[k]! * without0[k]!).map((sum, g) => {
+      const people = work.reduce((all, _, k) => (group[k] === g ? all + jobs0[k]! : all), 0);
+      return people > 0 ? sum / people : 0;
+    }),
+    asked: here.asked,
     where: { pool: GROUP_IDS.map(() => GROUP_IDS.map(() => 0)), before: GROUP_IDS.map(() => 0) },
-    step({ pool, atHome, before, filled, jobs }) {
+    aloneLook: nobody,
+    giveUp(g, earns) {
+      return work.reduce((sum, _, k) => {
+        const leave = group[k] === g ? leaves?.[k] : undefined;
+        if (!leave || !(ownNow[k]! > 0)) {
+          return sum;
+        }
+        const news = {
+          earns,
+          pays: 1,
+          looking: without0[k]!,
+          without: here.withoutRight,
+          left: ownLeft(k),
+        };
+        const count = ownNow[k]! * leave(news).stop;
+        ownNow[k]! -= count;
+        // They belong to this kind and look for work from today on.
+        moved[k]! += count;
+        return sum + count;
+      }, 0);
+    },
+    step({ pool, atHome, before, filled, jobs, alone }) {
       const allBefore = sumOf(beforeIn);
       const calm = beforeIn.map(one => (allBefore > 0 ? (one * before) / allBefore : 0));
       // Whoever belongs to a kind is at work there or looks for work. So who looks is who belonged there, and came in since, less who works.
@@ -167,9 +254,28 @@ export function beginKindPay({
           before: from(calm, undefined),
         };
       };
+      /** Who works alone and looks, by kind. */
+      let own: readonly number[] | undefined;
       const { finds, seek, chance, offered } = hire({
-        open: parts => {
-          const places = filled(whereAt(parts)).all;
+        ...(alone &&
+          leaves && {
+            alone: (looking: readonly number[], pays: readonly number[]) =>
+              (own = work.map((_, k) => {
+                const people = ownNow[k]!;
+                return people > 0 && leaves[k]
+                  ? people *
+                      leaves[k]({
+                        earns: alone.earns[group[k]!]!,
+                        pays: pays[k]!,
+                        looking: looking[k]!,
+                        without: here.withoutRight,
+                        left: ownLeft(k),
+                      }).look
+                  : 0;
+              })),
+          }),
+        open: (parts, look) => {
+          const places = filled(whereAt(parts), look ? byGroup(k => look[k]!) : nobody).all;
           return work.map((_, k) => places[group[k]!]! * part(h => jobs[h]!, k));
         },
         looking: work.map((_, k) => calm[k]! + lost[k]!),
@@ -177,9 +283,15 @@ export function beginKindPay({
       });
       const parts = finds.map(row => row.map((one, h) => (chance[h]! > 0 ? one / chance[h]! : 0)));
       this.where = whereAt(parts);
-      const takes = filled(this.where);
+      const ownLook = own;
+      this.aloneLook = ownLook ? byGroup(k => ownLook[k]!) : nobody;
+      const takes = filled(this.where, this.aloneLook);
       const whereAll = this.where.pool;
       this.offered = offered.pay;
+      const people = byGroup(k => jobs0[k]!);
+      this.looking = byGroup(k => jobs0[k]! * (offered.without[k]! - without0[k]!)).map((sum, g) =>
+        people[g]! > 0 ? sum / people[g]! : 0,
+      );
       this.paid = work.map((_, k) => {
         const come = seek[k]! * chance[k]!;
         return average[k]!({
@@ -227,7 +339,7 @@ export function beginKindPay({
         ),
       };
       const calmNet = net(moves(calm, takes.before));
-      this.settle = went => {
+      this.settle = (went, joined) => {
         this.cameInFromPool = net(
           fromPool.map((row, k) => row.map(one => one * (went?.[group[k]!] ?? 1))),
         );
@@ -235,6 +347,9 @@ export function beginKindPay({
         work.forEach((_, k) => {
           beforeIn[k] = Math.max(0, beforeIn[k]! + calmNet[k]!);
           moved[k]! += this.cameIn[k]!;
+          const left = joined && ownLook ? joined[group[k]!]! * part(h => ownLook[h]!, k) : 0;
+          ownNow[k] = Math.max(0, ownNow[k]! - left);
+          moved[k]! += left;
         });
       };
     },

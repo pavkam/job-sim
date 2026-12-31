@@ -610,6 +610,7 @@ export const romania = countryModel({
         note: 'ROU does not report, so this is what LUX reports. Below zero: the companies there lent more to their owners than the stake is worth. Many companies there only pass the money on to other countries.',
       }),
     ),
+    profitsControlledFrom: table.links.profitsControlledFrom.ROU,
   },
 
   // What the country makes

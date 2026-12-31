@@ -555,7 +555,12 @@ export const switzerland = countryModel({
         ),
       },
     ),
-    agreements: table.abroad.agreements.CHE,
+    agreements: joined(
+      by.abroad.agreements.ecTradeAgreements.of({ eu_switzerland: 1973 }, 2026),
+      by.abroad.agreements.ukPreferentialTariffs.of({ uk_switzerland_liechtenstein: 2021 }, 2026, {
+        note: 'United Kingdom - Switzerland - Liechtenstein: free trade in goods. Lower customs that began on 1 January 2021 are in the law since the evening before.',
+      }),
+    ),
   },
 
   links: {
@@ -567,6 +572,7 @@ export const switzerland = countryModel({
     holdsBondsOf: table.links.holdsBondsOf.CHE,
     holdsSharesOf: table.links.holdsSharesOf.CHE,
     ownsCompaniesIn: table.links.ownsCompaniesIn.CHE,
+    profitsControlledFrom: estimatedBy(method.profitOwnerStock),
     banksLendTo: table.links.banksLendTo.CHE,
   },
 

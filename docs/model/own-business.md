@@ -1,0 +1,182 @@
+# Starting for oneself, and how long it lasts
+
+**A design, and the rule for one kind of business as functions with proofs** ([trying.ts](../../src/engine/model/trying.ts) and [tryingNow.ts](../../src/engine/model/tryingNow.ts), task 1328). Nothing of it is in a run yet. It is the other half of [people who stop working for themselves](equations.md#when-people-stop-working-for-themselves). The user expects that AI lets many people start a business, above all in software, and that most of them don't last. [What is known](../research/own_business.md) and [how long businesses live](../research/business_lives.md) stand on pages of their own.
+
+Three things have to stay apart:
+
+1. **Who starts because there is no job.** Looking for work is worth less than before.
+2. **Who starts because it got cheap.** Starting costs less than before.
+3. **How long they last.** That is a result. No rate of death goes in.
+
+## The rule
+
+People don't know how good they are at it. They find out only by trying. With $z$ how much one sells for each customer dollar that comes the average seller's way, $A$ what an average one earns a month, $x$ what a month is worth without the own business, less what it is worth to be one's own master, and $K$ what it costs to start:
+
+- **Trying.** At first everybody takes themselves for average, $z = 1$. Each month they find out with the chance $\lambda$ how good they really are.
+- **Giving up.** Who has found out stops where $z A < x$. Who hasn't goes on, since it may still turn out well.
+- **Starting.** People start until a try is worth just what it costs, $V(A, x) = K$. If it were worth more, more would start, share the same customers, and $A$ would fall.
+- **Customers.** More sellers bring no more customers. With $S$ what customers spend and $z_i$ of all who are there, $A = S / \sum_i z_i$.
+
+This is known theory: people learn their own worth by trying ([Jovanovic 1982](https://econometricsociety.org/publications/econometrica/1982/05/01/selection-and-evolution-industry), of which only the abstract was read), and free entry. $x$ is what the run knows already: for who is out of work, what looking for a job is worth, and for who has one, what the job is worth ([pay by kind](pay-by-kind.md#the-rule)). The first is always less, so with the same tools who is out of work starts first.
+
+## Smallest case
+
+Invented numbers. A month without the business is worth 1, starting costs 6 such months, people differ by $\pm 0.5$ in $z$, it takes them two years on average to find out, and 3 of 100 stop each year for other reasons. Customers spend 1,000 a month. In the end, once all has settled:
+
+| | Start in a year | Are there | Each earns | Left after 1 year | After 5 years | Close in a year |
+| --- | --- | --- | --- | --- | --- | --- |
+| before | 60 | 811 | 1.23 | 73% | 36% | 7.4% |
+| starting costs a quarter | 78 | 858 | 1.17 | 69% | 30% | 9.1% |
+| no job: $x$ is 0.7 | 77 | 1,128 | 0.89 | 74% | 39% | 6.8% |
+| both | 107 | 1,215 | 0.82 | 70% | 31% | 8.8% |
+| starting costs a quarter, and customers spend 30% more | 102 | 1,116 | 1.17 | 69% | 30% | 9.1% |
+
+**One rule tells the three things apart:**
+
+- **If starting gets cheap, more start, and hardly more are there in the end.** Many try who wouldn't have, and fewer of them last.
+- **If jobs are missing, more start, many more are there, and each earns much less.** They last *longer*, because they have nothing better to go to. Short lives aren't a sign of need, and long ones no sign of success.
+- **If customers spend more, there is room for more**, but each earns as much and lasts as long as without it. So the open question what people buy when software gets cheaper decides how many find room, not how long one lasts.
+
+**What is sure in it, and what isn't.** The directions hold in 60 drawn cases. How many are there in the end, and what each earns, hardly depends on how people learn: with a start at a quarter of the cost 5 to 6% more sellers who each earn 5 to 6% less, with $x$ of 0.7 it is 39 to 40% more who each earn 28% less, whether people differ by 0.3 or 0.8 and find out in one year or in four. **How many try and give up does depend on it.** At a quarter of the cost 1.2 times as many start where it takes four years to find out, 1.5 times where it takes one. A first version let people learn bit by bit from each month's sales, with much more to compute. There it was 2.2 to 2.3 times, since many give up in the first months. So a run may say how many own businesses there are and what they bring, and has to give a wide range for how many were tried.
+
+$$
+V = \frac{A - x + \kappa\,\lambda\,V^+}{1 - \kappa\,(1-\lambda)}, \qquad V^+ = \frac{E\,\max(0,\ zA - x)}{1-\kappa}, \qquad \kappa = \frac{1-\delta}{1+r}
+$$
+
+with $r$ the return that people ask for a month and $\delta$ the chance to stop for other reasons.
+
+### Proofs
+
+In [trying.test.ts](../../src/engine/proofs/trying.test.ts), on 60 drawn kinds of business:
+
+- **TR1. All sellers together earn what customers bring**, however many they are. Accounting. **TR6. Twice all money, the same people.** Identity.
+- **TR2. A try is worth just what it costs**, added up month by month over 8,000 months. Theory: free entry.
+- **TR3. Cheaper to start: more start, each earns less, fewer last, and the number there grows less than the starts. TR4. Worse jobs: more start, each earns less, and they last longer. TR5. More customers: more sellers, each earns and lasts the same.** Consequences.
+- **TR7. 20,000 people drawn one by one last as long as the rule says**, after 3, 12 and 60 months, and are there and earn as much. The same by a road of its own.
+- **TR8. It says where it has nothing to say**: where all are alike, or a start costs nothing. **TR9. The table above is what the rule gives.**
+
+## The way there
+
+[tryingNow.ts](../../src/engine/model/tryingNow.ts) takes the same kind of business month by month. It knows how many don't know yet how good they are, and how many know, in steps of a twentieth of the spread. All of it is counted as more or fewer than in a quiet run. People take this month for what lasts. What an average seller earns is where starting is just worth it, unless nobody starts, or all start who can: then it follows from the customers and who is there.
+
+The small case again, with 5 who start in a quiet month and 811 there. How many start in the month, and how many are there:
+
+| | Month 1 | Month 12 | Month 60 | Month 360 |
+| --- | --- | --- | --- | --- |
+| starting costs a quarter | 299, 955 | 11, 934 | 8, 885 | 7, 858 |
+| no job: $x$ is 0.7 | 433, 1,240 | 11, 1,206 | 8, 1,139 | 6, 1,121 |
+| the same, and at most 20 can start in a month | 20, 827 | 20, 982 | 9, 1,154 | 6, 1,121 |
+| customers spend a fifth less | 0, 679 | 0, 634 | 4, 622 | 4, 638 |
+
+- **Left alone, everybody who finds room starts in the first month.** Nobody in the rule needs time. So how fast it goes in a run is set by who can start: who is out of work, has thought of it and has the money. That has to come from the run, and it matters for the first years, not for the end.
+- **More try at first than there is room for in the end.** Newcomers sell no more than the average, since they don't know yet. Once they find out, the better ones stay and serve more customers each, and so fewer are there.
+- **If customers go, some give up at once** and nobody starts for a while. Those who are left earn as much again within a year.
+
+**Proofs**, in [tryingNow.test.ts](../../src/engine/proofs/tryingNow.test.ts), on 12 drawn kinds of business: **TN1.** Where nothing moves all is exactly 0, over 240 months. Identity. **TN2.** Held still after each of four changes it ends where the rule above settles, which knows nothing of months. **TN3.** In every month all together earn what customers bring, no fewer than nobody start, and no more than can. Accounting. **TN4.** Where few can start, each who is there earns more until the others have come, and it ends at the same place. **TN5.** Where jobs come back, it ends as it began. **TN6.** Twice all money, the same people. TN2 found a mistake in the first draft: in the step where the line between staying and giving up falls, the same part left again every month.
+
+## What comes from the country, and what stays open
+
+| | From | |
+| --- | --- | --- |
+| $x$ | the pay rule: jobs, benefits, support, how fast people find work | there |
+| $S$ | what a kind of business sells in the run | there |
+| what each earns at the start | the accounts ([who earns what](equations.md#who-earns-what-in-a-kind-of-business)) | there |
+| $K$ | what people say that they began with, by kind of business. Known for the USA, asked from research for others | a range |
+| what it is worth to be one's own master | **follows**: it is what makes a try worth just $K$ at the start. Where own work brings less than a job, it has to be much, or a job is out of reach | nothing to choose |
+| how much people differ | how far apart the self-employed earn, by country | asked from research |
+| how long until people know how good they are | theory leaves it open | one value and a range, marked |
+| stopping for other reasons, $\delta$ | age, illness and moving: from how many retire and die | to be read |
+| the return that people ask for, $r$ | the pay rule has it (`safe_return`) | there |
+| how much cheaper AI makes a start | nobody has measured it | a control in the app that says so |
+| how much more people buy when it gets cheaper | nobody has measured it | a control in the app that says so |
+
+**The lives are a test and no input.** In the EU 81 of 100 new businesses are left after a year and 45 after five, in software 84 and 48. With two years to find out the invented case has 73 and 36, with four years 84 and 50. That is no reason to take four: how long it takes needs a reason of its own.
+
+## How it goes into a run
+
+- **It takes the place of the way into informal work for who is out of work** ([Leaving](work.md#leaving)), where the pay rule can run. Who falls back there today starts something small, and that is this rule. So `informal_pay_crowding`, a number from one study of Brazil, is no longer needed: customers who are shared say how far earnings fall. Both together would count the same people twice.
+- **Only the difference from a quiet run is counted.** At rest some 7 of 100 close in a year and as many start. Those are in the turnover of normal times already. So a run holds how many more or fewer there are than at rest, and where nothing changes that is exactly 0.
+- **It is kept by kind of business**: how many don't know yet, and how many know, by how good they are. Not by group of work, or cheaper software would bring more hairdressers too.
+- **People leave by one rule, not by two.** Today's draft lets those leave first who value their own work least ([1327](equations.md#when-people-stop-working-for-themselves)). Here those leave first who sell least. Together they would send the same people away twice. Where this rule runs, how good people are takes the place of that taste, and the rest of 1327 stays: they wait in line for a job, and their customers go to who is still there.
+- **Who starts sells to whose customers?** Two ends, as for prices: only those of others who work alone, or everybody's in that kind, places with a staff among them. At the second end places lose sales, and some lay off or close, so a job that comes from starting can cost another.
+- **No more can start than there are.** Free entry says how many find room. In a run people have to come from somewhere: first who is out of work, since they have least to lose, and then who has a job.
+- **Who has nothing left to live on can't wait** (not in the rule yet). Somebody with savings or benefits compares what both are worth over the years. Somebody without takes what brings something this month, also where looking for a job would be worth more. Today's rule for informal work compares like that for everybody.
+- **Who lacks the money can't start** where tools cost a lot. `households_short_of_money` says how many that are.
+- **Where a country lacks a fact of the pay rule**, today's way into informal work stays, and the run says so. That is most countries, and those where own work matters most are among them, until it is known which work their law closes (1653).
+
+## The tie-in
+
+The rule for all kinds of business at once is [startingOwn.ts](../../src/engine/model/startingOwn.ts), with proofs ST1 to ST10. [startingOwnOf.ts](../../src/engine/model/startingOwnOf.ts) reads a country's facts, and a run moves the people behind the switch `starting` ([labour.ts](../../src/engine/model/labour.ts)), with proofs SR1 to SR10. For each kind of business $s$ but farms, with $N_s$ people who work alone at the start and $e_s$ what each earns a month in dollars:
+
+1. **What people earn is said once**, by the run (ownIncome.ts): what all who work alone in a kind earn together, after goods, price and what is paid in any case, against the start. This rule only shares that among more or fewer people. So where nobody comes or goes, each earns exactly what the run says.
+2. **Set up from the facts.** $e_s$, $K_s$ and the spread are given. What a month is worth without the business, $x_s$, follows: the one at which a try is worth just $K_s$ and those who are there earn $e_s$. It holds the taste for being one's own master. *Two ends* for what becomes of that when jobs get worse: it stays the same in dollars, or the same part of what people have without the business.
+3. **What moves $x_s$** is only what looking for a job is worth: $x_s + \sum_g n_{sg}\, w_g\, (U_{g,m} - U_{g,0})$ with $n_{sg}$ the part of them that is from group $g$, $w_g$ what a job pays and $U$ from the pay rule, which is right to twelve digits. Less than $10^{-10}$ counts as nothing. What all of a kind earn together never counts for less than a thousandth of the start: where costs that run on are more than customers bring, nobody starts, and no number below that changes it.
+4. **Below zero.** At the first of these ends $x_s$ can fall below 0: having no job is then worth less than nothing to those who value being their own master least. Free entry has no end there, so all start who can, and nobody who has started gives up. The rule holds on both sides without a jump.
+5. **Whose customers.** *Two ends:* newcomers sell only to customers of others who work alone, or to everybody's in the kind, places with a staff among them. What newcomers earn, others lose, to the dollar, and places lose it in the kind where the newcomer sells. What a kind sells is counted with the newcomers in it before the others' earnings are worked out, or these would lose the same customers twice.
+6. **Who can start, in this step:** who is out of work because of the shock. Who has a job has more to lose, and follows with cheaper starts. Each month a part of them has the thought and the money. That part is open. *Two ends:* as often as somebody finds a job in normal times, as today's way into informal work has it, or all at once. Who has less than a month of income in money and savings (`households_short_of_money`) can't: a start costs from two weeks of what one earns to three months. People look where others of their group work alone.
+7. **Who gives up** goes back to looking for work in their group, and nobody insured them. Who hasn't found out yet doesn't.
+8. **In the books** newcomers stay where today's informal workers are, so worry, illness, crime and what companies lose go on as they do. Only three things are replaced: the way in, what each earns, and the way out. As there, what newcomers earn is paid in the hand and not taxed, and what others lose to them isn't taken off their tax.
+9. **Fewer than at the start.** Where customers go and jobs don't get worse, fewer are left than there were. This rule says how many. Where good ones go while others try, more people may sell less together. Then only as many count as came as sell what an average one does, and the rest stand in for those who went. That is because leaving and starting are two rules here. Until it takes the place of [1327](equations.md#when-people-stop-working-for-themselves) they are counted and stay, or the same people would be sent away twice.
+
+**How near to zero, in numbers.** A story in which AI takes over work, the switch of the pay rule at its two ends, `x` against the start after five years, if a start costs what one earns in seven weeks:
+
+| | Pay rule, least | Pay rule, most |
+| --- | --- | --- |
+| United States | 0.83–0.85 | 0.65–0.69 |
+| Germany | 0.88–0.94 | 0.73–0.85 |
+| Spain | 0.89–0.94 | 0.75–0.85 |
+| Brazil | 0.80–0.90 | 0.53–0.77 |
+| India | 0.76–0.90 | 0.54–0.80 |
+| China | 0.77–0.88 | 0.48–0.73 |
+
+That is for six kinds of business each. With what a start really costs there, and all kinds and months, the lowest in the United States is 0.45 of what they earn at one end and just below 0 at the other, in wholesale and mining. So the case below zero is no matter for poor countries only, and a run has to be able to go there.
+
+**Where it can run.** What it costs to start is known by kind of business for the United States only, and how far apart earnings are (1667) for no country yet. Nothing is filled in inside the engine: a country without both keeps today's way into informal work, and its run says so. The United States come first. Nobody starts there in a kind of business for which nobody knows what a start costs.
+
+## What came in the United States
+
+4% of all work goes in each of five years. People find out within two years on average how good they are. "Least" and "most" are the two ends of the other new rules. The table has 0.4 for how far apart people are in what they sell, and as many who think of starting as find a job in normal times. With 0.8 and all at once they move by less than half after the first two years, but where everybody's customers are shared, with the taste in dollars, at "least": there it is up to 17 million.
+
+| | Started and still there, millions, after 2 / 5 / 10 / 20 years | Out of work, %, after 5 / 10 / 20 years | GDP against the start, %, after 5 / 10 / 20 years |
+| --- | --- | --- | --- |
+| **Least**, today's way into informal work | 0.5 / 2.5 / 5.1 / 8.9 | 20.9 / 17.0 / 14.0 | −8.5 / −2.0 / −1.0 |
+| only customers of others who work alone, taste in dollars | 0.7 / 0.4 / 0.5 / 0.3 | 22.0 / 19.5 / 18.7 | −8.7 / −2.4 / −1.6 |
+| the same, taste as a part | 0.4 / 0 / 0 / 0 | 22.2 / 19.8 / 18.8 | −8.7 / −2.4 / −1.6 |
+| everybody's customers, taste in dollars | 6.9 / 8.8 / 10.6 / 8.0 | 18.3 / 14.4 / 14.6 | −9.4 / −1.4 / −0.9 |
+| the same, taste as a part | 6.0 / 2.2 / 0.5 / 0 | 21.7 / 19.7 / 18.7 | −9.8 / −2.4 / −1.5 |
+| **Most**, today's way into informal work | 0.5 / 2.2 / 4.7 / 8.4 | 19.4 / 16.0 / 13.5 | −8.7 / −3.1 / −1.5 |
+| only customers of others who work alone, taste in dollars | 2.1 / 5.5 / 6.2 / 5.9 | 17.5 / 15.1 / 14.7 | −8.6 / −3.2 / −1.8 |
+| the same, taste as a part | 1.6 / 2.6 / 3.5 / 3.4 | 19.1 / 16.6 / 16.1 | −8.7 / −3.3 / −1.9 |
+| everybody's customers, taste in dollars | 7.6 / 22.9 / 26.0 / 26.7 | 9.2 / 5.3 / 4.7 | −8.0 / −0.2 / +0.7 |
+| the same, taste as a part | 7.5 / 22.0 / 25.4 / 26.4 | 9.7 / 5.7 / 4.9 | −8.0 / −0.1 / +0.9 |
+
+- **At "least" the result is a small gap between two large effects.** What looking for a job is worth falls, and what customers bring falls nearly as much. Two points more or less in either of them, with everybody's customers, turn 8 million after 20 years into anything from 4 to 13. The two ends of the taste differ by all of it for the same reason. So nothing finer than "a few million at most" can be read from these rows.
+- **At "most" everybody without a job starts.** There it hardly matters what customers bring, nor how strong the taste is: 26 to 27 million, nearly three times as many as work alone today. That is too many to be shown. In real slumps few start for want of a job.
+- **Two explanations that I tried, and neither brings that end down.** *Customers:* that a person alone can't win those of a hotel or a factory. In a trial newcomers shared only with others who work alone and with places of fewer than 20 employees (`jobs_in_small_places`), and still 18 to 23 million were there after 20 years. *People:* that who likes it most works alone already, and the next one likes it less. This was only worked out by hand, not in a run. People turn to what is worth more by $e^{\theta\,(\text{worth}_h - \text{worth}_k)}$ ([pay-by-kind.md](pay-by-kind.md)). At "most" $\theta$ is 10 and what looking for a job is worth falls by about a third, so own work becomes $e^{3.3} \approx 27$ times as likely against it. From 6 in 100 that makes 63 in 100, about 19 of 30 million out of work. By the form of 1327 it would be nearly all. A $\theta$ that high says that people are nearly alike.
+- **So that number itself is what to look at next.** At 10 half of the people who work alone leave as well ([1327](equations.md#when-people-stop-working-for-themselves)). It is the same cause seen from the other side. How far apart people are in what they like has to come from what is known about how people choose, and not from what makes a slump look right. **Until then this rule stays off.**
+- **Where they only share with others who work alone, few find room**, since these lose customers too. Today's rule, with its one number from Brazil, lies between the two ends.
+
+## Limits, written before the code
+
+1. Without a shock nothing moves, to the last bit, and with the switch off neither.
+2. A kind sells what customers ask for, whatever the number of sellers.
+3. If starting gets cheaper, more start, each earns less and they last less long. The number there grows by less than the number who start.
+4. If jobs get worse, more start, each earns less and they last longer.
+5. If customers spend more and nothing else moves, in the end more are there, each earns the same and lasts as long.
+6. Twice all money and prices, the same people.
+7. Nobody goes on for less than they have without it, and nobody starts for less than it costs.
+8. Who starts leaves the place where they were, and nobody is in two.
+9. A run held still after a change ends where the pure rule says that it settles.
+10. The rule and the run give the average seller the same, in every month in which nobody came or went.
+11. No jump: a story that is a little harder never sends more than a little more people, below zero and above.
+
+**Tests held apart:** how many of 100 are left after one, three and five years, by kind. That in slumps closures rise by one to three points while fewer companies open. The rule can go both ways there, since jobs are missing and customers too, and which is stronger is a result. That more of those who start in a slump come out of unemployment.
+
+**What it leaves out.** That somebody who does well hires people. That some start beside a job, as most small ones do. That new sellers bring something new which people then want. That who gets benefits is slower to start than who gets nothing: both start alike here, and benefits count only in what looking for a job is worth to everybody of a kind of work. That nobody can sell less than nothing: people differ by a normal spread, so where it is wide a few of those who try only lose money until they find out. Farms wait for 1323.
+
+## Steps
+
+1. The pure rule for one kind of business: trying, giving up, starting. With limits 2 to 7. *Done.*
+2. The way there, month by month, for one kind of business: limits 1 and 9. *Done.*
+3. Who starts for want of a job, by group and for all kinds of business, with limits 2 and 8. *Done, read by no run.* Then in a run, in place of the way into informal work: the United States first, others as their facts come. Then 1327 and 1328 can go live together.
+4. Starting gets cheaper, by kind of business, with the two controls. The app gets its section "Working for yourself".

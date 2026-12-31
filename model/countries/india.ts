@@ -494,7 +494,15 @@ export const india = countryModel({
     ),
     countryOwnsAbroadIn: estimatedBy(method.currencySharesFilled),
     countryOwesAbroadIn: estimatedBy(method.currencySharesFilled),
-    agreements: table.abroad.agreements.IND,
+    agreements: joined(
+      by.abroad.agreements.nzTradeAgreements.of({ india_new_zealand: 2026 }, 2026, {
+        at: 'www.mfat.govt.nz/en/trade/free-trade-agreements/free-trade-agreements-in-force/new-zealand-india-free-trade-agreement, "entered into force on 20 October 2026"',
+        note: 'India - New Zealand: free trade in goods.',
+      }),
+      by.abroad.agreements.ukPreferentialTariffs.of({ uk_india: 2026 }, 2026, {
+        note: 'United Kingdom - India: free trade in goods.',
+      }),
+    ),
   },
 
   links: {

@@ -126,26 +126,6 @@ export const kosovo = placeOnMap({
       },
     ),
     agreements: joined(
-      by.abroad.agreements.wtoRta.of(
-        { cefta: 2007, efta_kosovo: 2026, turkey_kosovo: 2019 },
-        2026,
-        {
-          at: words(
-            'Export of all agreements, sheet 1, RTA ID ',
-            { cefta: '4,', efta_kosovo: '1056,', turkey_kosovo: '930,' },
-            ' columns Current signatories, Type and Entry into Force',
-          ),
-          note: words(
-            '',
-            {
-              cefta: 'Central European Free Trade Agreement (CEFTA) 2006:',
-              efta_kosovo: 'EFTA - Kosovo:',
-              turkey_kosovo: 'Türkiye - Kosovo:',
-            },
-            ' free trade in goods.',
-          ),
-        },
-      ),
       by.abroad.agreements.ecTradeAgreements.of({ eu_kosovo: 2016 }, 2026),
       by.abroad.agreements.ukPreferentialTariffs.of({ uk_kosovo: 2021 }, 2026),
     ),

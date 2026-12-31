@@ -52,6 +52,8 @@ export interface PlacesNews {
    * what they made. Their leases go with them. 0 where nothing is said.
    */
   readonly gone?: number;
+  /** Places that opened last month but found nobody for the door, against those open at the start. They never opened. 0 where nothing is said. */
+  readonly unstaffed?: number;
 }
 
 /** What is paid and to whom, dollars a year for each dollar sold in a year at the start. */
@@ -703,8 +705,13 @@ export function openPlacesOf(kind: PlaceKind, finer = 1): PlacesOf {
     }
 
     return {
-      step({ customers, expected, price, dearer, setUp, gone = 0 }) {
+      step({ customers, expected, price, dearer, setUp, gone = 0, unstaffed = 0 }) {
         const now = termsOf(costs, price, dearer);
+        if (unstaffed > 0) {
+          // They never opened, so nobody signed a lease or a loan for them. The gap stays, and is tried again.
+          places = places.map((count, k) => Math.max(0, count - unstaffed * open0 * drawn[k]!));
+          light = light.map((few, k) => Math.min(few, places[k]!));
+        }
         const taken = gone > 0 ? gone * places.reduce((sum, one) => sum + one, 0) : 0;
         if (gone > 0) {
           // Good and bad ones alike.

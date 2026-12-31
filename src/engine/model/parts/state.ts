@@ -38,6 +38,7 @@ export function beginStateBooks(
     stateGrows,
     book,
     probe,
+    ownHere,
   } = setting;
   const { savedCost, statePay } = labour;
 
@@ -82,8 +83,11 @@ export function beginStateBooks(
     savedCost,
   });
 
+  const machinesHaveMakers = probe?.newRules?.machines === 'paid to makers';
+  let machinesPaid = 0;
   return {
     state,
+    machinesPaid: (): number => machinesPaid,
     /** What those who hold its debt here have more to spend from the interest, after tax, dollars a year. */
     interestHere: (): number => {
       const { toSpend, taxed } = stateDebt.interest(bankMoved());
@@ -91,12 +95,16 @@ export function beginStateBooks(
     },
     keepTheBooks: (month: number, work: Work, wanted: Wanted, now: PeopleNow): void => {
       dealings.weighAgain(month, last());
+      // What it owed before it borrows: that is what prices and growth take from this month.
+      const owed = stateDebt.toHere();
       state.step(month, work, wanted, now, book);
+      ownHere?.close(book, month, wanted.capitalReplaced, owed);
       stateActs?.learn(month, book, {
         expectedMoved: years => rate()?.expectedMoved(years) ?? 0,
         worn: 12 * stateDebt.wornAway(),
       });
-      dealings.trade(month, wanted.lostAbroad);
+      machinesPaid = machinesHaveMakers ? 0 - book.part('gdp', 'machines', month) : 0;
+      dealings.trade(month, wanted.lostAbroad, machinesPaid);
     },
   };
 }

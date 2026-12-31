@@ -517,6 +517,7 @@ export const luxembourg = countryModel({
     holdsBondsOf: table.links.holdsBondsOf.LUX,
     holdsSharesOf: table.links.holdsSharesOf.LUX,
     ownsCompaniesIn: table.links.ownsCompaniesIn.LUX,
+    profitsControlledFrom: table.links.profitsControlledFrom.LUX,
     banksLendTo: table.links.banksLendTo.LUX,
   },
 

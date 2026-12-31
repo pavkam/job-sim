@@ -9,6 +9,7 @@ import {
   beginPaidOnAverage,
   beginPayOfWork,
   beginWhoLooksWhere,
+  meanWhereItReaches,
   meanWithMinimum,
   type Agreed,
   type FromTo,
@@ -389,6 +390,42 @@ describe('pay for each kind of work', () => {
       expect(off(sum(people) / people.length, meanWithMinimum(mean, least, spread))).toBeLessThan(
         0.01,
       );
+    }
+  });
+
+  // Informal jobs pay what both agree on. So the law can ask for more than a whole kind of work earns on average, and still be the law.
+  it('PK8 where the minimum reaches only a part, the others are paid what they agree on', () => {
+    const draw = random(SEED);
+    const [least, spread, reaches] = [1.3, 0.5, 0.25];
+    const people = Array.from({ length: 200_000 }, () => {
+      const luck = Math.sqrt(-2 * Math.log(1 - draw())) * Math.cos(2 * Math.PI * draw());
+      const agreed = 0.8 * Math.exp(spread * luck - spread ** 2 / 2);
+      return draw() < reaches ? Math.max(least, agreed) : agreed;
+    });
+    const mean = meanWhereItReaches(0.8, least, { spread, reaches });
+    expect(off(sum(people) / people.length, mean)).toBeLessThan(0.01);
+    for (const world of drawn(60)) {
+      const finds = world.kinds.map((_, k) =>
+        world.kinds.map((__, h) => (h === k ? world.find : 0)),
+      );
+      const withLaw = (law: { part: number; spread: number; reaches?: number }) =>
+        beginPayOfWork({
+          ...world,
+          finds,
+          kinds: world.kinds.map(kind => ({ ...kind, minimum: law })),
+        });
+      const news = { finds };
+      for (const pay of withLaw({ part: least, spread, reaches }).offered(news).pay) {
+        expect(off(pay, 1), world.seen).toBeLessThan(1e-9);
+      }
+      const higher = withLaw({ part: least, spread, reaches }).offered({ ...news, minimum: 1.1 });
+      for (const pay of higher.pay) {
+        expect(pay, world.seen).toBeGreaterThan(1);
+      }
+      // Reaching all is as before, to the last bit, and what can't be true is refused.
+      const law = { part: 0.6, spread };
+      expect(withLaw({ ...law, reaches: 1 }).offered(news)).toEqual(withLaw(law).offered(news));
+      expect(() => withLaw({ part: least, spread, reaches: 0.8 })).toThrow('minimum by law');
     }
   });
 

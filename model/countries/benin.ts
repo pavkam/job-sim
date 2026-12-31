@@ -383,18 +383,6 @@ export const benin = countryModel({
     ),
     countryOwnsAbroadIn: estimatedBy(method.currencySharesFilled),
     countryOwesAbroadIn: estimatedBy(method.currencySharesFilled),
-    agreements: by.abroad.agreements.wtoRta.of({ ecowas: 1995, gstp: 1989, waemu: 2000 }, 2026, {
-      at: words(
-        'Export of all agreements, sheet 1, RTA ID ',
-        { ecowas: '36,', gstp: '146,', waemu: '97,' },
-        ' columns Current signatories, Type and Entry into Force',
-      ),
-      note: {
-        ecowas: 'Economic Community of West African States (ECOWAS): a customs union.',
-        gstp: 'Global System of Trade Preferences among Developing Countries (GSTP): lower customs on some goods.',
-        waemu: 'West African Economic and Monetary Union (WAEMU): a customs union.',
-      },
-    }),
   },
 
   links: {

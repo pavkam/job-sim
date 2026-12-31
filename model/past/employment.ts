@@ -69,7 +69,9 @@ export const checks: readonly Check[] = [
     'reviewer-2',
     '2026-12-29',
     'Unit and size are possible for a whole country. First year, so nothing to compare it with.',
-  ).of({ 'ESP GRC USA': '2007' }),
+  )
+    .own()
+    .of({ 'ESP GRC USA': '2007' }),
   check(
     'second_source',
     'agrees',
@@ -77,46 +79,50 @@ export const checks: readonly Check[] = [
     '2026-12-29',
     'Eurostat lfsa_egan, employed people aged 15 and over. Both come from the same national labour force survey, so this checks the reading and the ILO model, not the survey. Difference in percent; 3 or less counts as agreeing.',
     from.eurostatLfsEpisodes,
-  ).with(['value', 'off'], {
-    ESP: { '2007': [20579800, 1.12], '2013': [17138800, 1.48] },
-    GRC: { '2008': [4610300, -0.9], '2013': [3513200, -0.66] },
-  }),
+  )
+    .own()
+    .with(['value', 'off'], {
+      ESP: { '2007': [20579800, 1.12], '2013': [17138800, 1.48] },
+      GRC: { '2008': [4610300, -0.9], '2013': [3513200, -0.66] },
+    }),
   check(
     'range',
     'agrees',
     'reviewer-2',
     '2026-12-29',
     'Unit and size are possible for a whole country. No jump since {a}.',
-  ).with(['a'], {
-    ESP: {
-      '2008': [2007],
-      '2009': [2008],
-      '2010': [2009],
-      '2011': [2010],
-      '2012': [2011],
-      '2013': [2012],
-      '2014': [2013],
-      '2015': [2014],
-    },
-    GRC: {
-      '2008': [2007],
-      '2009': [2008],
-      '2010': [2009],
-      '2011': [2010],
-      '2012': [2011],
-      '2013': [2012],
-      '2014': [2013],
-      '2015': [2014],
-    },
-    USA: {
-      '2008': [2007],
-      '2009': [2008],
-      '2010': [2009],
-      '2011': [2010],
-      '2012': [2011],
-      '2013': [2012],
-    },
-  }),
+  )
+    .own()
+    .with(['a'], {
+      ESP: {
+        '2008': [2007],
+        '2009': [2008],
+        '2010': [2009],
+        '2011': [2010],
+        '2012': [2011],
+        '2013': [2012],
+        '2014': [2013],
+        '2015': [2014],
+      },
+      GRC: {
+        '2008': [2007],
+        '2009': [2008],
+        '2010': [2009],
+        '2011': [2010],
+        '2012': [2011],
+        '2013': [2012],
+        '2014': [2013],
+        '2015': [2014],
+      },
+      USA: {
+        '2008': [2007],
+        '2009': [2008],
+        '2010': [2009],
+        '2011': [2010],
+        '2012': [2011],
+        '2013': [2012],
+      },
+    }),
   check(
     'second_source',
     'agrees',
@@ -124,24 +130,26 @@ export const checks: readonly Check[] = [
     '2026-12-29',
     'Change in the number of people with work from one year to the next, ILO modelled against Eurostat lfsa_egan (age 15 to 74). Ours {a}, second source {b}. Difference in percentage points; 0.7 or less counts as agreeing.',
     from.eurostatLfsaEgan,
-  ).with(['off', 'a', 'b'], {
-    ESP: {
-      '2008': [-0.07, -0.61, -0.54],
-      '2009': [0.16, -6.52, -6.67],
-      '2010': [0.04, -1.96, '-2.00'],
-      '2011': [-0.03, -1.66, -1.62],
-      '2014': [0.07, 1.27, '1.20'],
-      '2015': [-0.08, 2.95, 3.03],
-    },
-    GRC: {
-      '2009': [0.18, '-1.00', -1.18],
-      '2010': [0.6, -3.07, -3.67],
-      '2011': [0.17, -7.48, -7.65],
-      '2012': [-0.41, -9.22, -8.81],
-      '2014': [-0.49, '0.10', 0.59],
-      '2015': [-0.37, 1.74, 2.11],
-    },
-  }),
+  )
+    .own()
+    .with(['off', 'a', 'b'], {
+      ESP: {
+        '2008': [-0.07, -0.61, -0.54],
+        '2009': [0.16, -6.52, -6.67],
+        '2010': [0.04, -1.96, '-2.00'],
+        '2011': [-0.03, -1.66, -1.62],
+        '2014': [0.07, 1.27, '1.20'],
+        '2015': [-0.08, 2.95, 3.03],
+      },
+      GRC: {
+        '2009': [0.18, '-1.00', -1.18],
+        '2010': [0.6, -3.07, -3.67],
+        '2011': [0.17, -7.48, -7.65],
+        '2012': [-0.41, -9.22, -8.81],
+        '2014': [-0.49, '0.10', 0.59],
+        '2015': [-0.37, 1.74, 2.11],
+      },
+    }),
   check(
     'second_source',
     'agrees',
@@ -149,7 +157,9 @@ export const checks: readonly Check[] = [
     '2026-12-29',
     'Change in the number of people with work from one year to the next, ILO modelled against Eurostat lfsa_egan (age 15 to 74). Ours -4.29, second source -4.29. Difference in percentage points; 0.7 or less counts as agreeing. Equal to the second decimal: both publishers pass on the same national figures, so this confirms that nothing was lost on the way, not the statistic itself.',
     from.eurostatLfsaEgan,
-  ).with(['off'], { ESP: { '2012': [0] } }),
+  )
+    .own()
+    .with(['off'], { ESP: { '2012': [0] } }),
   check(
     'second_source',
     'agrees',
@@ -157,7 +167,9 @@ export const checks: readonly Check[] = [
     '2026-12-29',
     'BLS series LNU02000000, mean of twelve months, civilians aged 16 and over. The two start from another number of people: from 2007 to 2009 the population behind the ILO figure grows by 2.3%, that of the American survey by 1.7%. So jobs fall by 3.6% in our record and by 4.2% in the American count. Difference in percent; 3 or less counts as agreeing.',
     from.blsCpsEpisodes,
-  ).with(['value', 'off'], { USA: { '2007': [146046700, 2.47] } }),
+  )
+    .own()
+    .with(['value', 'off'], { USA: { '2007': [146046700, 2.47] } }),
   check(
     'second_source',
     'agrees',
@@ -165,15 +177,17 @@ export const checks: readonly Check[] = [
     '2026-12-29',
     'Change in the number of people with work from one year to the next, ILO modelled against the BLS household survey (civilian employment, age 16 and over). Ours {a}, second source {b}. Difference in percentage points; 0.7 or less counts as agreeing.',
     from.fredCe16ov,
-  ).with(['off', 'a', 'b'], {
-    USA: {
-      '2008': [0.39, -0.07, -0.46],
-      '2009': [0.25, -3.52, -3.77],
-      '2010': [0.29, '-0.30', -0.58],
-      '2011': [0.49, 1.07, 0.58],
-      '2013': [0.2, 1.22, 1.03],
-    },
-  }),
+  )
+    .own()
+    .with(['off', 'a', 'b'], {
+      USA: {
+        '2008': [0.39, -0.07, -0.46],
+        '2009': [0.25, -3.52, -3.77],
+        '2010': [0.29, '-0.30', -0.58],
+        '2011': [0.49, 1.07, 0.58],
+        '2013': [0.2, 1.22, 1.03],
+      },
+    }),
   check(
     'second_source',
     'differs_explained',
@@ -181,7 +195,9 @@ export const checks: readonly Check[] = [
     '2026-12-29',
     'BLS series LNU02000000, mean of twelve months, civilians aged 16 and over. The two start from another number of people: from 2007 to 2009 the population behind the ILO figure grows by 2.3%, that of the American survey by 1.7%. So jobs fall by 3.6% in our record and by 4.2% in the American count. Difference in percent; 3 or less counts as agreeing.',
     from.blsCpsEpisodes,
-  ).with(['value', 'off'], { USA: { '2009': [139877500, 3.15] } }),
+  )
+    .own()
+    .with(['value', 'off'], { USA: { '2009': [139877500, 3.15] } }),
   check(
     'second_source',
     'agrees',
@@ -189,5 +205,7 @@ export const checks: readonly Check[] = [
     '2026-12-29',
     'Change in the number of people with work from one year to the next, ILO modelled against the BLS household survey (civilian employment, age 16 and over). Ours 1.85, second source 1.85. Difference in percentage points; 0.7 or less counts as agreeing. Equal to the second decimal: both publishers pass on the same national figures, so this confirms that nothing was lost on the way, not the statistic itself.',
     from.fredCe16ov,
-  ).with(['off'], { USA: { '2012': [0] } }),
+  )
+    .own()
+    .with(['off'], { USA: { '2012': [0] } }),
 ];

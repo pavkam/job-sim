@@ -384,29 +384,31 @@ export const stateBuys: readonly Check[] = [
     'developer-2',
     '2026-12-29',
     'Worked out again from the words of the method by someone who did not enter it',
-  ).with(['value', 'off'], {
-    AND: [0.21589, 0],
-    ATG: [0.154238, 0],
-    BRB: [0.138442, 0],
-    DMA: [0.131667, 0],
-    GRD: [0.131667, 0],
-    JAM: [0.131667, 0],
-    KNA: [0.138442, 0],
-    LBR: [0.145586, 0],
-    LCA: [0.131667, 0],
-    LIE: [0.21589, 0],
-    MCO: [0.21589, 0],
-    MMR: [0.157358, 0],
-    NGA: [0.137455, 0],
-    NRU: [0.210584, 0],
-    SSD: [0.14612, 0],
-    SXM: [0.169366, 0],
-    TCA: [0.138442, 0],
-    TTO: [0.140143, 0],
-    TUV: [0.181492, 0],
-    VCT: [0.131667, 0],
-    VEN: [0.145771, 0],
-  }),
+  )
+    .own()
+    .with(['value', 'off'], {
+      AND: [0.21589, 0],
+      ATG: [0.154238, 0],
+      BRB: [0.138442, 0],
+      DMA: [0.131667, 0],
+      GRD: [0.131667, 0],
+      JAM: [0.131667, 0],
+      KNA: [0.138442, 0],
+      LBR: [0.145586, 0],
+      LCA: [0.131667, 0],
+      LIE: [0.21589, 0],
+      MCO: [0.21589, 0],
+      MMR: [0.157358, 0],
+      NGA: [0.137455, 0],
+      NRU: [0.210584, 0],
+      SSD: [0.14612, 0],
+      SXM: [0.169366, 0],
+      TCA: [0.138442, 0],
+      TTO: [0.140143, 0],
+      TUV: [0.181492, 0],
+      VCT: [0.131667, 0],
+      VEN: [0.145771, 0],
+    }),
   check(
     'second_source',
     'no_second_source',
@@ -520,7 +522,9 @@ export const stateBuys: readonly Check[] = [
     '2026-12-29',
     'BEA 24-15, Table 1.1, 2022, read again in the PDF: 4,633 over 6,910 million dollars',
     from.beaGuamGdp,
-  ).with(['value', 'off', 'saw'], { GUM: [0.670478, 0, 0.445449] }),
+  )
+    .own()
+    .with(['value', 'off', 'saw'], { GUM: [0.670478, 0, 0.445449] }),
   check(
     'total',
     'agrees',
@@ -528,14 +532,18 @@ export const stateBuys: readonly Check[] = [
     '2026-12-29',
     'Table 1.1, 2022: the five parts add up to GDP (99.9% after rounding)',
     from.beaGuamGdp,
-  ).with(['value', 'off', 'saw'], { GUM: [0.999, -0.1, 0.445449] }),
+  )
+    .own()
+    .with(['value', 'off', 'saw'], { GUM: [0.999, -0.1, 0.445449] }),
   check(
     'second_source',
     'no_second_source',
     'developer-3',
     '2026-12-29',
     'The World Bank and the UN give no state consumption for Guam',
-  ).of({ GUM: 'whole' }),
+  )
+    .own()
+    .of({ GUM: 'whole' }),
   check(
     'second_source',
     'differs_open',
@@ -555,14 +563,16 @@ export const stateBuys: readonly Check[] = [
     "Read again in the table of Taiwan's statistics office, each item by its name; the GDP is within 0.04% of the IMF's. Difference in percent.",
     from.dgbasNa,
   ).with(['value', 'off'], { TWN: [0.132075, 0] }),
-  check('range', 'agrees', 'developer-2', '2026-12-29', 'Between 0 and 100% of GDP').of({
-    TWN: 'whole',
-  }),
+  check('range', 'agrees', 'developer-2', '2026-12-29', 'Between 0 and 100% of GDP')
+    .own()
+    .of({ TWN: 'whole' }),
   check(
     'second_source',
     'no_second_source',
     'developer-2',
     '2026-12-29',
     'The parts add up to GDP, and that GDP is within 0.5% of the IMF’s in Taiwan dollars',
-  ).of({ TWN: 'whole' }),
+  )
+    .own()
+    .of({ TWN: 'whole' }),
 ];

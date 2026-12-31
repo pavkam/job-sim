@@ -403,28 +403,11 @@ export const mozambique = countryModel({
     countryOwnsAbroadIn: estimatedBy(method.currencySharesFilled),
     countryOwesAbroadIn: estimatedBy(method.currencySharesFilled),
     agreements: joined(
-      by.abroad.agreements.wtoRta.of(
-        { afcfta: 2019, gstp: 1989, mozambique_indonesia: 2022, sadc: 2000 },
-        2026,
-        {
-          at: words(
-            'Export of all agreements, sheet 1, RTA ID ',
-            { afcfta: '1086,', gstp: '146,', mozambique_indonesia: '1151,', sadc: '45,' },
-            ' columns Current signatories, Type and Entry into Force',
-          ),
-          note: {
-            afcfta: 'African Continental Free Trade Area (AfCFTA): free trade in goods.',
-            gstp: 'Global System of Trade Preferences among Developing Countries (GSTP): lower customs on some goods.',
-            mozambique_indonesia: 'Mozambique - Indonesia: free trade in goods.',
-            sadc: 'Southern African Development Community (SADC): free trade in goods.',
-          },
-        },
-      ),
       by.abroad.agreements.ecTradeAgreements.of({ eu_sadc: 2018 }, 2026, {
-        note: note.inTradeAgreement89,
+        note: note.inTradeAgreement40,
       }),
       by.abroad.agreements.ukPreferentialTariffs.of({ uk_sacu_and_mozambique: 2021 }, 2026, {
-        note: note.inTradeAgreement128,
+        note: note.inTradeAgreement56,
       }),
     ),
   },

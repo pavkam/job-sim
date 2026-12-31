@@ -390,26 +390,6 @@ export const tajikistan = countryModel({
     ),
     countryOwnsAbroadIn: estimatedBy(method.currencySharesFilled),
     countryOwesAbroadIn: estimatedBy(method.currencySharesFilled),
-    agreements: by.abroad.agreements.wtoRta.of(
-      { cis_free_trade: 2015, ukraine_tajikistan: 2002 },
-      2026,
-      {
-        at: words(
-          'Export of all agreements, sheet 1, RTA ID ',
-          { cis_free_trade: '762,', ukraine_tajikistan: '576,' },
-          ' columns Current signatories, Type and Entry into Force',
-        ),
-        note: words(
-          '',
-          {
-            cis_free_trade:
-              'Treaty on a Free Trade Area between members of the Commonwealth of Independent States (CIS):',
-            ukraine_tajikistan: 'Ukraine - Tajikistan:',
-          },
-          ' free trade in goods.',
-        ),
-      },
-    ),
   },
 
   links: {

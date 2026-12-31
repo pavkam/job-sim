@@ -23,7 +23,7 @@ import { beyondLimits, beyondReal } from './model/beyond';
 import { debtOfAll } from './model/debt';
 import { beyondSpans } from './model/spans';
 import type { Abroad, Simulation } from './model/simulation';
-import { linkCountries } from './links';
+import { linkCountries, type KeptWorld } from './links';
 import type { Pace } from './pace';
 
 /** What one country goes through in a world run. */
@@ -50,6 +50,8 @@ export interface LinkedWorld {
   readonly world: WorldRun;
   /** What each country could no longer sell abroad and what its owners got from there, by month. With it, a country runs alone as it did here. */
   readonly abroad: ReadonlyMap<string, Abroad>;
+  /** What each country told the others. With it, a country can go through something else than it did here (beginInWorld in links.ts). */
+  readonly kept: KeptWorld;
 }
 
 /**
@@ -268,6 +270,7 @@ export function beginWorld(
     finish: () => ({
       world: addUp(all, report),
       abroad: new Map(countries.map(({ iso3 }, c) => [iso3, abroad[c]!])),
+      kept: links.keep(),
     }),
   };
 }

@@ -24,6 +24,8 @@ import type { Work } from './month';
 import { clamp, sumOf } from './numbers';
 import type { OpenDoors } from './openDoors';
 import type { OwnIncome } from './ownIncome';
+import type { StartingNow } from './startingOwn';
+import type { StartingHere } from './startingOwnOf';
 import type { Employed } from './ownWork';
 import type { Rules } from './rules';
 import { payStep } from './pay';
@@ -87,6 +89,10 @@ export interface LabourInput {
   readonly hiring?: HiringHere | undefined;
   /** What each group is paid by its kinds of work. Without it one curve says so for all, by how many are out of work. */
   readonly payOfWork?: GroupPay | undefined;
+  /** Who works alone may leave for a job, or give up. Only with `payOfWork` and `ownIncome`. */
+  readonly ownLeaves?: boolean | undefined;
+  /** Who starts for themselves for want of a job, in place of the way into informal work. Only with `payOfWork` and `ownIncome`. */
+  readonly starting?: StartingHere | undefined;
 }
 
 export function beginLabour(input: LabourInput) {
@@ -109,6 +115,11 @@ export function beginLabour(input: LabourInput) {
     book,
     groupPay,
   } = input;
+  const { starting } = input;
+  /** What those who started for want of a job are and earn this month, and what they take from others. */
+  let started: StartingNow | undefined;
+  const startedEarn = (g: number): number =>
+    started && started.came[g]! > 0 ? started.earn[g]! / started.came[g]! : 0;
   const finding = clamp(fact('job_finding_rate'), 0.005, 0.95);
   // Of those who have just lost a job more have a right to benefits than of all the unemployed, who include people out of work
   // for long and those who never had a job. Where that share is not known it is taken as the share of all.
@@ -164,7 +175,11 @@ export function beginLabour(input: LabourInput) {
    */
   const informalToUsual = (1 - e.informalGap) / (1 - e.informalGap * fact('informal_share'));
   const informalPaid = (1 - e.payLoss) * informalToUsual;
-  const informalLost = (): number => 1 - informalPaid * crowded();
+  /** The same for a group where people start by a rule of their own: what is left of what a job there paid after tax. */
+  const informalLost = (g: number): number =>
+    starting
+      ? 1 - (afterTax[g]! > 0 ? Math.min(1, startedEarn(g) / afterTax[g]!) : 0)
+      : 1 - informalPaid * crowded();
   const crimeRate = (e.crime * fact('theft_rate')) / 100_000 / 12;
   const dropWith = (part: number): number =>
     clamp(e.dropNoIncome - e.dropPerPay * part, 0, e.dropNoIncome);
@@ -213,7 +228,8 @@ export function beginLabour(input: LabourInput) {
    * What someone from each group has in the hand from informal work. The gap to formal pay was measured before tax, where most pay no
    * income tax. Where they do, people would move until both leave them about as much, so it is taken from pay after tax everywhere.
    */
-  const informalInHand = (g: number): number => afterTax[g]! * informalPaid * crowded();
+  const informalInHand = (g: number): number =>
+    starting ? startedEarn(g) : afterTax[g]! * informalPaid * crowded();
 
   /** Part of the people with a right to benefits who still get them after so many months. */
   const paid = Float64Array.from({ length: BINS + 1 }, (_, d) => clamp(benefitMonths - d, 0, 1));
@@ -248,6 +264,11 @@ export function beginLabour(input: LabourInput) {
    */
   const ownPay = GROUP_IDS.map((_, g) => input.ownPay?.[g] ?? 0);
   const ownHeads = GROUP_IDS.map((_, g) => (input.ownPay ? input.employed!.forThemselves[g]! : 0));
+  /** Who gave up their own work since the start, by group, and the part of those who could that is still there. */
+  const leftOwn = zeros();
+  const stillOwn = zeros().fill(1);
+  const joined = zeros();
+  const mayLeave = input.ownLeaves ? input.ownIncome : undefined;
   const employeePay = jobs0.map((count, g) =>
     input.ownPay && count > ownHeads[g]!
       ? (count * income[g]! - ownPay[g]!) / (count - ownHeads[g]!)
@@ -275,6 +296,8 @@ export function beginLabour(input: LabourInput) {
   /** What those earn who worked alone from the start, and those who fell back on informal work, dollars a year in prices of the start. */
   const ownOut = new Float64Array(months + 1);
   const fellBackOut = new Float64Array(months + 1);
+  /** People who still work for themselves, by month. */
+  const aloneOut = new Float64Array(months + 1).fill(sumOf(ownHeads));
   ownOut[0] = sumOf(ownPay);
   const informalPay = new Float64Array(months + 1).fill(1);
   /** People out of work before the shock: on benefits, on support, or without income. */
@@ -310,6 +333,11 @@ export function beginLabour(input: LabourInput) {
    */
   const goneWithDoors = zeros();
   const closedDoors = zeros();
+  /** The same by kind of business, for the group that is counted right now. */
+  const byDoors = {
+    all: new Float64Array(sectors.count),
+    opened: new Float64Array(sectors.count),
+  };
   const lostLastMonth = zeros();
   /** People who took informal work after losing their job. They are at work, but no company hired them. */
   const informal = zeros();
@@ -332,6 +360,8 @@ export function beginLabour(input: LabourInput) {
    * went with what they made, those that are left let nobody go for it.
    */
   const left = new Float64Array(sectors.count).fill(1);
+  /** What people in new jobs make in each kind of business, a part of what it made at the start, written by output. */
+  const newJobs = new Float64Array(sectors.count);
   /** Months that the sales of each kind of business have been below the start, and the jobs that follow 1% of them now. */
   const monthsDown = new Float64Array(sectors.count);
   const followSales = new Float64Array(sectors.count);
@@ -351,6 +381,8 @@ export function beginLabour(input: LabourInput) {
       expectMonths: e.salesExpectedMonths,
       letGoMonths: e.jobsMonths,
       jobsPerSales: input.jobsPerSales,
+      places: doors && (s => doors.placesOf(s)),
+      refills: doors && (s => doors.refills(s)),
       months,
     });
   /** Both curves are drawn over the same work, so of both only the part of the employees is places. */
@@ -362,7 +394,40 @@ export function beginLabour(input: LabourInput) {
   const [lost, created] = [drawnOf('lost'), drawnOf('created')];
   /** Of so many people of a group at work, those whom a company can let go. */
   const withEmployer = (g: number, atWork: number): number =>
-    employed ? Math.max(0, atWork - employed.forThemselves[g]!) : atWork;
+    employed ? Math.max(0, atWork - (employed.forThemselves[g]! - leftOwn[g]!)) : atWork;
+  const staffAtStart = GROUP_IDS.map((_, g) => withEmployer(g, jobs0[g]!));
+
+  /** So many give up their own work. What they earned was never pay of a company. */
+  function leaveOwn(g: number, count: number): void {
+    const each = mayLeave!.start[g]! / mayLeave!.people[g]!;
+    leftOwn[g]! += count;
+    stillOwn[g] = Math.max(0, 1 - leftOwn[g]! / mayLeave!.people[g]!);
+    ownHeads[g]! -= count;
+    ownPay[g]! -= count * each;
+    payMass[g]! -= count * each;
+    agreedPay[g]! -= count * each;
+    jobs[g]! -= count;
+  }
+
+  /**
+   * Who earns less from their own work than they have without any gives up. Nobody insured them, so they have no right to unemployment
+   * benefits, only to support as far as it reaches. The books count both under one name.
+   */
+  function giveUp(): void {
+    joined.fill(0);
+    if (!mayLeave) {
+      return;
+    }
+    for (let g = 0; g < GROUPS; g++) {
+      const count = input.payOfWork!.kinds.giveUp(g, mayLeave.now(g));
+      if (count > 0) {
+        leaveOwn(g, count);
+        others[g * BINS]! += count;
+        ledger.add(GROUP_IDS[g]!, 'benefits', count * reached);
+        ledger.add(GROUP_IDS[g]!, 'noIncome', count * (1 - reached));
+      }
+    }
+  }
 
   /** Puts people who lost their job on benefits or on nothing. */
   function putOut(g: number, amount: number): void {
@@ -516,8 +581,15 @@ export function beginLabour(input: LabourInput) {
     filled: byMonth(),
     cameIn: byMonth(),
     cameInByPay: byMonth(),
+    ownEach: byMonth(),
+    ownStill: byMonth(),
+    outOfWork: byMonth(),
+    started: byMonth(),
   };
   const fromPool = zeros();
+  /** Who works alone and looks for a job this month, and who of them took the place of somebody who left it as in normal times. */
+  const ownLook = zeros();
+  const ownInstead = zeros();
   const payOfNew = zeros();
   const vacancies = zeros();
   const returning = zeros();
@@ -616,11 +688,15 @@ export function beginLabour(input: LabourInput) {
   }
   /** What each part of a kind of business that the shock left sells, against the start. Today's rule takes all of the start. */
   const soldEach = (s: number): number => {
+    if (mayLeave) {
+      return mayLeave.placesSell(s, jobSales[s]!);
+    }
     const whole = doors ? left[s]! : 1;
     return whole > 0 ? jobSales[s]! / whole : 1;
   };
   /** Jobs that end or open this month: those drawn, those that follow from sales, and those that open because pay fell. */
   function loseJobs(month: number): void {
+    giveUp();
     const year = Math.floor((month - 1) / 12);
     for (let g = 0; g < GROUPS; g++) {
       endSaved(g, month);
@@ -637,20 +713,24 @@ export function beginLabour(input: LabourInput) {
       monthsDown[s] = soldEach(s) < 1 ? monthsDown[s]! + 1 : 0;
       followSales[s] = input.jobsPerSales(s, monthsDown[s]!);
     }
-    doors?.step(month, jobSales, left);
+    doors?.step(month, jobSales, left, hiring && (s => hiring.notFound(s)), newJobs);
     hiring?.news(jobSales, left);
     for (let g = 0; g < GROUPS; g++) {
       let demand = 0;
       /** Of the jobs that places with closed doors took along, less those of new places. */
       let withDoors = 0;
+      byDoors.all.fill(0);
+      byDoors.opened.fill(0);
       for (let s = 0; s < sectors.count; s++) {
         const places = doors?.jobsMoved(s, month);
         const here = sectors.jobs[s * GROUPS + g]!;
         demand += places ? here * places.bySales : here * followSales[s]! * (soldEach(s) - 1);
         withDoors += places ? here * places.byDoors : 0;
+        byDoors.all[s] = places ? here * places.byDoors : 0;
+        byDoors.opened[s] = places ? here * places.byNewDoors : 0;
       }
       const remaining = Math.max(0, jobs[g]! + lostToSales[g]! - gainedByPay[g]! - placed[g]!);
-      const withEmployer0 = withEmployer(g, jobs0[g]!);
+      const withEmployer0 = staffAtStart[g]!;
       const perJob = withEmployer0 > 0 ? withEmployer(g, remaining) / withEmployer0 : 0;
       const part = jobs0[g]! / working0;
       // Jobs that companies drop because the state hires. They let nobody go for it, they don't refill the places of those who leave.
@@ -665,7 +745,7 @@ export function beginLabour(input: LabourInput) {
       const found = Math.max(0, lostLastMonth[g]! - lostToSales[g]!);
       const still = Math.max(closedDoors[g]!, goneWithDoors[g]! - found);
       const gone = -withDoors * perJob;
-      const more = hiring ? hiring.wants(g, perJob) : demand * perJob;
+      const more = hiring ? hiring.wants(g, perJob, byDoors) : demand * perJob;
       const off = forState - more - (lostToSales[g]! - still);
       // Whom they don't need they keep for a while. Once hiring pays, waiting saves nothing: it goes as fast as people are found.
       const tooMany = gone - still + off / (hiring && off < 0 ? 1 : e.jobsMonths);
@@ -696,13 +776,15 @@ export function beginLabour(input: LabourInput) {
     }
   }
 
+  /** Whose places change hands. The rule for pay by kind of work counts those with an employer only: nobody hires who works alone. */
+  const staff = (h: number): number => (input.payOfWork ? withEmployer(h, jobs[h]!) : jobs[h]!);
+  const staff0 = GROUP_IDS.reduce((sum, _, h) => sum + staff(h), 0);
   /** What changes hands in a group as in normal times. */
-  const usualTurnover = (h: number): number =>
-    (finding * unemployed0 * effort * jobs[h]!) / working0;
+  const usualTurnover = (h: number): number => (finding * unemployed0 * effort * staff(h)) / staff0;
 
   /** Places filled in a group when so many look there: those that came back, and those that are new. */
-  function takenUp(h: number, applying: number, beforeShock: number) {
-    const looks = finding * (effort * fit * applying + informal[h]!);
+  function takenUp(h: number, applying: number, beforeShock: number, alone = 0) {
+    const looks = finding * (effort * fit * applying + informal[h]! + alone);
     const back = Math.min(vacancies[h]!, looks);
     const rest = Math.max(0, looks + finding * beforeShock - back);
     return { back, drawn: Math.min(open[h]!, rest) };
@@ -716,17 +798,24 @@ export function beginLabour(input: LabourInput) {
       pool: Array.from(looking),
       atHome: Array.from(informal),
       before: stillBefore,
-      filled: ({ pool, before: calm }) => {
+      ...(mayLeave && {
+        alone: {
+          earns: GROUP_IDS.map((_, h) => mayLeave.now(h)),
+        },
+      }),
+      filled: ({ pool, before: calm }, alone) => {
         const taken = GROUP_IDS.map((_, h) => {
           const here = applying(pool, h);
-          const { back, drawn } = takenUp(h, here, calm[h]!);
+          const own = alone[h]!;
+          const { back, drawn } = takenUp(h, here, calm[h]!, own);
           const usual = usualTurnover(h);
           // As fillOpenings and findWork share them out: what came back goes to who lost work, what is usual to nobody with informal work.
           const each = (of: number, among: number): number => (among > 0 ? of / among : 0);
-          const toAll = each(drawn, here + informal[h]! + calm[h]!) + each(usual, here + calm[h]!);
+          const toAll =
+            each(drawn, here + informal[h]! + calm[h]! + own) + each(usual, here + calm[h]! + own);
           return {
             all: back + drawn + usual,
-            pool: here * (each(back, here + informal[h]!) + toAll),
+            pool: here * (each(back, here + informal[h]! + own) + toAll),
             before: calm[h]! * toAll,
           };
         });
@@ -736,14 +825,16 @@ export function beginLabour(input: LabourInput) {
           before: taken.map(one => one.before),
         };
       },
-      jobs,
+      jobs: GROUP_IDS.map((_, h) => staff(h)),
     });
     where = met.pool;
-    const all = sumOf(looking) + stillBefore;
-    const working = sumOf(jobs);
+    const alone = rule.kinds.aloneLook;
+    ownLook.set(alone);
+    const all = sumOf(looking) + stillBefore + sumOf(ownLook);
+    const working = GROUP_IDS.reduce((sum, _, h) => sum + staff(h), 0);
     for (let h = 0; h < GROUPS; h++) {
-      const there = applying(where, h) + met.before[h]!;
-      turnsOver[h] = there > 0 && working > 0 ? (jobs[h]! / working) * (all / there) : 0;
+      const there = applying(where, h) + met.before[h]! + ownLook[h]!;
+      turnsOver[h] = there > 0 && working > 0 ? (staff(h) / working) * (all / there) : 0;
     }
     return met.before;
   }
@@ -765,18 +856,20 @@ export function beginLabour(input: LabourInput) {
         applicants[h]! += looking[g]! * where[g]![h]!;
       }
     }
-    const allLooking = sumOf(looking);
+    const allLooking = sumOf(looking) + sumOf(ownLook);
     // In normal times as many people leave jobs as find them. Those out of work share these openings.
     const turnover =
       allLooking + stillBefore > 0
-        ? (finding * unemployed0 * (sumOf(jobs) / working0)) / (allLooking + stillBefore)
+        ? (finding * unemployed0 * (GROUP_IDS.reduce((sum, _, h) => sum + staff(h), 0) / staff0)) /
+          (allLooking + stillBefore)
         : 0;
     for (let h = 0; h < GROUPS; h++) {
       const beforeShock = calm ? calm[h]! : (stillBefore * jobs0[h]!) / working0;
       // Who took informal work would rather have one of these jobs, in their own group.
-      const shocked = applicants[h]! + informal[h]!;
-      const { back, drawn } = takenUp(h, applicants[h]!, beforeShock);
-      market.seeking[h]![month] = looking[h]! + informal[h]! + beforeShock;
+      const own = ownLook[h]!;
+      const shocked = applicants[h]! + informal[h]! + own;
+      const { back, drawn } = takenUp(h, applicants[h]!, beforeShock, own);
+      market.seeking[h]![month] = looking[h]! + informal[h]! + beforeShock + own;
       // What changes hands as in normal times comes on top of what is new.
       market.filled[h]![month] = back + drawn + usualTurnover(h);
       const everyone = shocked + beforeShock;
@@ -784,14 +877,23 @@ export function beginLabour(input: LabourInput) {
       const partInformal = everyone > 0 ? informal[h]! / everyone : 0;
       const pay = open[h]! > 0 ? openPay[h]! / open[h]! : 1;
       const backInformal = shocked > 0 ? (back * informal[h]!) / shocked : 0;
-      fromPool[h] = back - backInformal + drawn * partPool;
+      const partOwn = own > 0 ? own / everyone : 0;
+      const backOwn = own > 0 ? (back * own) / shocked : 0;
+      fromPool[h] = back - backInformal - backOwn + drawn * partPool;
       payOfNew[h] = pay;
       drawnPart[h] = fromPool[h]! > 0 ? (drawn * partPool) / fromPool[h]! : 0;
       returningPart[h] = vacancies[h]! > 0 ? returning[h]! / vacancies[h]! : 0;
       informal[h]! -= backInformal + drawn * partInformal;
       hire(h, backInformal, (1 - e.payLoss) * employeePay[h]!);
       takeNewJobs(h, drawn * partInformal, pay);
-      const fromBefore = drawn * (1 - partPool - partInformal);
+      if (own > 0) {
+        ownInstead[h] = own * turnover * turnsOver[h]!;
+        joined[h] = backOwn + drawn * partOwn + ownInstead[h]!;
+        leaveOwn(h, joined[h]!);
+        hire(h, backOwn, employeePay[h]!);
+        takeNewJobs(h, drawn * partOwn, pay);
+      }
+      const fromBefore = drawn * (1 - partPool - partInformal - partOwn);
       if (fromBefore > 0) {
         // People who were out of work before the shock take some of the new jobs.
         moveBefore(h, fromBefore);
@@ -803,7 +905,9 @@ export function beginLabour(input: LabourInput) {
 
   /** People find work, or trade places with someone in normal turnover. */
   function findWork(month: number, turnover: number): void {
-    pushedOut.fill(0);
+    // Who worked alone and took somebody's place: that one looks for work now.
+    pushedOut.set(ownInstead);
+    ownInstead.fill(0);
     wentFrom.fill(1);
     for (let g = 0; g < GROUPS; g++) {
       if (looking[g]! <= 0) {
@@ -877,9 +981,11 @@ export function beginLabour(input: LabourInput) {
     for (let h = 0; h < GROUPS; h++) {
       putOut(h, pushedOut[h]!);
     }
-    input.payOfWork?.settle(Array.from(wentFrom)).forEach((came, h) => {
-      market.cameInByPay[h]![month] = came;
-    });
+    input.payOfWork
+      ?.settle(Array.from(wentFrom), mayLeave && Array.from(joined))
+      .forEach((came, h) => {
+        market.cameInByPay[h]![month] = came;
+      });
   }
 
   /** How many more people look for a job than in normal times. */
@@ -892,6 +998,9 @@ export function beginLabour(input: LabourInput) {
    * for those who look beyond that number.
    */
   function fallingBack(month: number) {
+    if (starting) {
+      return startOwn(month, starting);
+    }
     const still = input.benefitsPart(month);
     const all = sumOf(covered) + sumOf(others);
     const beyond = all > 0 ? clamp(lookingMore() / all, 0, 1) : 0;
@@ -915,8 +1024,53 @@ export function beginLabour(input: LabourInput) {
     });
   }
 
+  /**
+   * The chance in a month that someone out of work starts for themselves, by group, so that as many are there as the rule finds room for.
+   * Who gives up looks for a job again. The rule first hears how many found a job, fell ill or died since a month ago.
+   */
+  function startOwn(month: number, { rule, could }: StartingHere) {
+    if (started) {
+      const { came } = started;
+      rule.keep(came.map((one, g) => (one > 0 ? informal[g]! / one : 1)));
+    }
+    const pools = zeros();
+    /** The same, each by the chance of an offer after so many months. */
+    const byOffers = zeros();
+    for (let g = 0; g < GROUPS; g++) {
+      for (let d = 0; d < BINS; d++) {
+        const here = covered[g * BINS + d]! + others[g * BINS + d]!;
+        pools[g]! += here;
+        byOffers[g]! += here * chance[d]!;
+      }
+    }
+    const all = sumOf(pools);
+    const beyond = all > 0 ? clamp(lookingMore() / all, 0, 1) : 0;
+    started = rule.month({
+      looking: input.payOfWork!.kinds.looking,
+      looking0: input.payOfWork!.kinds.looking0,
+      earned: input.ownIncome!.together,
+      could: pools.map(pool => pool * beyond * could),
+    });
+    return GROUP_IDS.map((id, g) => {
+      const more = started!.came[g]! - informal[g]!;
+      if (more < 0) {
+        informal[g]! += more;
+        others[g * BINS + 12]! -= more;
+        ledger.add(id, 'benefits', -more * reached);
+        ledger.add(id, 'noIncome', -more * (1 - reached));
+      }
+      // How many the rule finds room for. A few of them retire, fall ill or die in the same month instead.
+      market.started[g]![month] = more;
+      const part = more > 0 && byOffers[g]! > 0 ? Math.min(1, more / byOffers[g]!) : 0;
+      return { benefits: part, reached: part, nothing: part };
+    });
+  }
+
   /** Where new jobs leave fewer people looking than in normal times, that many of those in informal work look for a job again. */
   function lookAgain(): void {
+    if (starting) {
+      return;
+    }
     const waiting = sumOf(informal);
     const part = waiting > 0 ? clamp(-lookingMore() / waiting, 0, 1) : 0;
     if (part <= 0) {
@@ -984,7 +1138,7 @@ export function beginLabour(input: LabourInput) {
       // For everyone laid off as long as the studies saw it last. After that for as many as are still out of work because of the
       // shock: no study says that it ends for them. Less for those who get money from the state.
       // Those in informal work count for the part of their pay that they lost.
-      const inWorseWork = informal[g]! * informalLost();
+      const inWorseWork = informal[g]! * informalLost(g);
       const stillOut = (poolAll > 0 ? (pool / poolAll) * more : 0) + inWorseWork;
       const tempted = pool + inWorseWork;
       const crime =
@@ -1029,18 +1183,24 @@ export function beginLabour(input: LabourInput) {
           deaths[1] += without * death;
           crimes[0] += withPay * crimeWithMoney;
           crimes[1] += without * crime;
+          const stay = 1 - e.exit - ill - death;
+          // Nobody starts who has just retired, fallen ill or died. Only a rule that counts on everybody comes near to that.
+          const most = starting ? Math.max(0, stay - crime) : Infinity;
           // The longer without work, the fewer offers of any kind.
           const offers = chance[d]!;
           const fallCovered =
             onMoney[d]! > 0
-              ? (offers * (paid[d]! * falls.benefits + (1 - paid[d]!) * reached * falls.reached)) /
-                onMoney[d]!
+              ? Math.min(
+                  most,
+                  (offers *
+                    (paid[d]! * falls.benefits + (1 - paid[d]!) * reached * falls.reached)) /
+                    onMoney[d]!,
+                )
               : 0;
-          const fallReached = offers * falls.reached;
-          const fallOut = offers * falls.nothing;
+          const fallReached = Math.min(most, offers * falls.reached);
+          const fallOut = Math.min(most, offers * falls.nothing);
           toInformal[0] += coveredPaid * fallCovered + othersPaid * fallReached;
           toInformal[1] += without * fallOut;
-          const stay = 1 - e.exit - ill - death;
           const stayCovered = Math.max(0, stay - crimeWithMoney - fallCovered);
           const stayReached = Math.max(0, stay - crimeWithMoney - fallReached);
           const stayOut = Math.max(0, stay - crime - fallOut);
@@ -1273,8 +1433,10 @@ export function beginLabour(input: LabourInput) {
       }
       // Both are work. So many leave informal work that what it pays the others rises to what the state pays.
       const usual = own * informalPaid;
-      const equal =
-        e.informalCrowding < 0 && usual > 0
+      const equal = starting
+        ? // They share the same customers: so many stay that each has what the state pays.
+          (crowd * startedEarn(g)) / offer
+        : e.informalCrowding < 0 && usual > 0
           ? crowdedBase * ((offer / usual) ** (1 / e.informalCrowding) - 1)
           : offer > usual
             ? 0
@@ -1443,7 +1605,10 @@ export function beginLabour(input: LabourInput) {
 
   function movePay(month: number): void {
     if (input.payOfWork) {
-      const now = input.payOfWork.pay(month, jobs);
+      const now = input.payOfWork.pay(
+        month,
+        GROUP_IDS.map((_, h) => staff(h)),
+      );
       let [all, paid] = [0, 0];
       for (let h = 0; h < GROUPS; h++) {
         wage[h] = now[h]!;
@@ -1522,7 +1687,17 @@ export function beginLabour(input: LabourInput) {
       jobs: byJobs,
       gone: rate - base.unemploymentRate - byJobs,
     });
-    const left = crowded();
+    /** Of what those who started earn by the rule, the part that is earned after this month's illness and deaths. They took so much. */
+    const earnedStill =
+      started && sumOf(started.earn) > 0
+        ? informal.reduce((all, one, g) => all + one * startedEarn(g), 0) / sumOf(started.earn)
+        : 0;
+    const takenIn = started?.fromPlacesIn.map(one => one * earnedStill);
+    const takenFrom = started && sumOf(started.fromOthers) * earnedStill;
+    const left =
+      takenFrom === undefined
+        ? crowded()
+        : 1 - takenFrom / Math.max(1, sumOf(input.ownIncome!.start));
     let earnedInformally = 0;
     let othersEarned = 0;
     let informalShort = 0;
@@ -1550,7 +1725,7 @@ export function beginLabour(input: LabourInput) {
     const groupPricesFell = input.pricesFell?.() ?? 0;
     for (let h = 0; h < GROUPS; h++) {
       // Whose earnings follow their own customers has no wage: the rest of the group's pay moves with it.
-      const following = input.ownIncome?.start[h] ?? 0;
+      const following = (input.ownIncome?.start[h] ?? 0) * stillOwn[h]!;
       const theirs = following > 0 ? following * input.ownIncome!.now(h) : 0;
       const now =
         following > 0 ? (payMass[h]! - following) * wage[h]! + theirs : payMass[h]! * wage[h]!;
@@ -1568,7 +1743,7 @@ export function beginLabour(input: LabourInput) {
       const ownInformal = informal[h]! * informalInHand(h);
       // Those there before: the usual pay of the group holds theirs already, so they only lose what crowding takes.
       const thereBefore = jobs[h]! * informalThere[h]! * afterTax[h]! * informalToUsual;
-      const othersLose = thereBefore * (1 - left);
+      const othersLose = started ? started.fromOthers[h]! * earnedStill : thereBefore * (1 - left);
       earnedInformally += ownInformal;
       othersEarned += thereBefore;
       labourIncome += now + ownInformal - othersLose;
@@ -1630,6 +1805,14 @@ export function beginLabour(input: LabourInput) {
       input.groupMarketPay[h]![month] = market;
       groupPay[h]![month] = market * (1 + groupPricesFell);
     }
+    GROUP_IDS.forEach((_, h) => {
+      market.ownEach[h]![month] = input.ownIncome?.now(h) ?? 1;
+      market.ownStill[h]![month] = stillOwn[h]!;
+      market.outOfWork[h]![month] =
+        (allBefore() * jobs0[h]!) / working0 +
+        sumOf(covered.subarray(h * BINS, (h + 1) * BINS)) +
+        sumOf(others.subarray(h * BINS, (h + 1) * BINS));
+    });
     const stateIncome = sumOf(hiredByState) * statePay;
     labourIncome += stateIncome;
     jobsPart += stateIncome;
@@ -1640,7 +1823,14 @@ export function beginLabour(input: LabourInput) {
     const pricesGain = labourIncome * pricesFell;
     // The steps of the law hold in money too, so tax buys more by as much.
     const taxedMore = taxed * pricesFell;
-    const paidByBuyers = informalBooks(earnedInformally, othersEarned, left);
+    const paidByBuyers =
+      takenFrom === undefined
+        ? informalBooks(earnedInformally, othersEarned, left)
+        : {
+            earned: earnedInformally,
+            fromOthers: takenFrom,
+            fromCompanies: earnedInformally - takenFrom,
+          };
     book.add('informalIncome', month, {
       others: paidByBuyers.fromOthers,
       companies: paidByBuyers.fromCompanies,
@@ -1654,6 +1844,7 @@ export function beginLabour(input: LabourInput) {
     informalOut[month] = sumOf(informal);
     // Only who has customers of their own can lose them to others.
     ownOut[month] = (ownEarned - ownShared) * (1 + pricesFell);
+    aloneOut[month] = sumOf(ownHeads);
     fellBackOut[month] = earnedInformally * (1 + pricesFell);
     informalPay[month] = left;
     const paidNow = sumOf(atWork) + sumOf(hiredByState);
@@ -1678,7 +1869,9 @@ export function beginLabour(input: LabourInput) {
         sumOf(jobs) -
         sumOf(onHours) -
         sumOf(hiredByState) -
-        sumOf(informal) * (1 - informalLost())) /
+        (starting
+          ? informal.reduce((sum, one, g) => sum + one * (1 - informalLost(g)), 0)
+          : sumOf(informal) * (1 - informalLost(0)))) /
       total;
     const incomeLost = without - replacedNow(without * total, input.benefitsPart(month)) / total;
     /** Share by which pay fell, without the change that comes from which jobs remain and without what those who fell back lose. */
@@ -1699,6 +1892,7 @@ export function beginLabour(input: LabourInput) {
       pricesGain,
       pricesGainKept: pricesGain - taxedMore - higher * taxedMore,
       informalNet: paidByBuyers.fromCompanies,
+      informalNetIn: takenIn,
       paySaved: ownMoved - crowdPart,
     };
   }
@@ -1769,6 +1963,8 @@ export function beginLabour(input: LabourInput) {
     informalOut,
     informalPay,
     ownOut,
+    aloneOut,
+    stillOwn: mayLeave && stillOwn,
     fellBackOut,
     informalEarned,
     support0,
@@ -1782,6 +1978,7 @@ export function beginLabour(input: LabourInput) {
     jobSales,
     hiring,
     left,
+    newJobs,
     ledger,
     savedCost,
     stillLooking,

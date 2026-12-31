@@ -42,7 +42,9 @@ export const ownTheirHome: readonly Check[] = [
     'researcher-3',
     '2026-12-29',
     'Read again in the WISTA 2/2026 PDF, p. 3: "Die Eigentumsquote der Wohnungen betrug im Jahr 2022 für Deutschland 44,3 % gegenüber 45,9 % im Jahr 2011"',
-  ).of({ DEU: 'whole' }),
+  )
+    .own()
+    .of({ DEU: 'whole' }),
   check(
     'second_source',
     'differs_explained',
@@ -50,7 +52,9 @@ export const ownTheirHome: readonly Check[] = [
     '2026-12-29',
     "EU-SILC 2022: 46.5% of people live in a home their household owns (47.2% in 2024 and 2025). It counts people, not dwellings: owners' households are larger than tenants', so the share of people is a little higher than the census share of dwellings. The two fit",
     from.eurostatIlcLvho02,
-  ).with(['value', 'off'], { DEU: [0.465, 4.97] }),
+  )
+    .own()
+    .with(['value', 'off'], { DEU: [0.465, 4.97] }),
   check(
     'second_source',
     'no_second_source',
@@ -66,7 +70,9 @@ export const ownTheirHome: readonly Check[] = [
     'researcher-3',
     '2026-12-29',
     'Re-read: Table 5.6, all locality types, owner-occupied 4,047,751 of 8,356,966 households, 48.4%; renting 34.6%.',
-  ).of({ GHA: 'whole' }),
+  )
+    .own()
+    .of({ GHA: 'whole' }),
   check(
     'source_reread',
     'agrees',
@@ -113,7 +119,9 @@ export const ownTheirHome: readonly Check[] = [
     'researcher-3',
     '2026-12-29',
     'Re-read: "Home ownership rates increased from 87.9% in 2020 to 91.2% in 2025", key findings p. 1.',
-  ).of({ SGP: 'whole' }),
+  )
+    .own()
+    .of({ SGP: 'whole' }),
   check(
     'second_source',
     'no_second_source',

@@ -399,29 +399,13 @@ export const dominicanRepublic = countryModel({
     countryOwesAbroadIn: estimatedBy(method.currencySharesFilled),
     agreements: joined(
       by.abroad.agreements.usaTradeAgreements.of({ cafta_dr: 2007 }, 2026, {
-        note: note.inTradeAgreement15,
+        note: note.inTradeAgreement2,
       }),
-      by.abroad.agreements.wtoRta.of(
-        { dominican_republic_central_america: 2001, panama_dominican_republic: 2003 },
-        2026,
-        {
-          at: words(
-            'Export of all agreements, sheet 1, RTA ID ',
-            { dominican_republic_central_america: '764,', panama_dominican_republic: '385,' },
-            ' columns Current signatories, Type and Entry into Force',
-          ),
-          note: {
-            dominican_republic_central_america:
-              'Dominican Republic - Central America: free trade in goods.',
-            panama_dominican_republic: 'Panama - Dominican Republic: lower customs on some goods.',
-          },
-        },
-      ),
       by.abroad.agreements.ecTradeAgreements.of({ eu_cariforum_states: 2008 }, 2026, {
-        note: note.inTradeAgreement56,
+        note: note.inTradeAgreement7,
       }),
       by.abroad.agreements.ukPreferentialTariffs.of({ uk_cariforum_states: 2021 }, 2026, {
-        note: note.inTradeAgreement125,
+        note: note.inTradeAgreement53,
       }),
     ),
   },

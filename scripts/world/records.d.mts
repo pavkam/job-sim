@@ -18,6 +18,12 @@ export interface Given {
 
 export function placeOf(id: string, ids: readonly string[]): number;
 export function rowsAfter(before: Rows, given: Given): Rows;
+/** Whether a check is by whoever entered the number. A gap in what we know makes it their own. */
+export function ownIn(
+  rows: Rows,
+  name?: 'checks' | 'episode_checks',
+  only?: (indicator: string) => boolean,
+): (check: Cells) => boolean;
 export function outdated(before: Rows, after: Rows): string[];
 export const compare: { on: boolean; found: OtherNumber[] };
 interface OtherNumber {

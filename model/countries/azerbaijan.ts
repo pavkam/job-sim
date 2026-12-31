@@ -420,49 +420,6 @@ export const azerbaijan = countryModel({
         ),
       },
     ),
-    agreements: by.abroad.agreements.wtoRta.of(
-      {
-        cis: 1996,
-        georgia_azerbaijan: 1996,
-        guam: 2003,
-        kazakhstan_azerbaijan: 1999,
-        kyrgyzstan_azerbaijan: 2006,
-        moldova_azerbaijan: 1996,
-        russia_azerbaijan: 1993,
-        ukraine_azerbaijan: 1996,
-      },
-      2026,
-      {
-        at: words(
-          'Export of all agreements, sheet 1, RTA ID ',
-          {
-            cis: '99,',
-            georgia_azerbaijan: '83,',
-            guam: '620,',
-            kazakhstan_azerbaijan: '1071,',
-            kyrgyzstan_azerbaijan: '1072,',
-            moldova_azerbaijan: '1339,',
-            russia_azerbaijan: '830,',
-            ukraine_azerbaijan: '570,',
-          },
-          ' columns Current signatories, Type and Entry into Force',
-        ),
-        note: words(
-          '',
-          {
-            cis: 'Commonwealth of Independent States (CIS):',
-            georgia_azerbaijan: 'Georgia - Azerbaijan:',
-            guam: 'GUAM:',
-            kazakhstan_azerbaijan: 'Kazakhstan - Azerbaijan:',
-            kyrgyzstan_azerbaijan: 'Kyrgyz Republic - Azerbaijan:',
-            moldova_azerbaijan: 'Moldova, Republic of - Azerbaijan:',
-            russia_azerbaijan: 'Russian Federation - Azerbaijan:',
-            ukraine_azerbaijan: 'Ukraine - Azerbaijan:',
-          },
-          ' free trade in goods.',
-        ),
-      },
-    ),
   },
 
   links: {

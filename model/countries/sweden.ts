@@ -499,6 +499,7 @@ export const sweden = countryModel({
     holdsBondsOf: table.links.holdsBondsOf.SWE,
     holdsSharesOf: table.links.holdsSharesOf.SWE,
     ownsCompaniesIn: table.links.ownsCompaniesIn.SWE,
+    profitsControlledFrom: table.links.profitsControlledFrom.SWE,
     banksLendTo: table.links.banksLendTo.SWE,
   },
 

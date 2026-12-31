@@ -27,7 +27,9 @@ export const payInRate: readonly Check[] = [
     'researcher-3',
     '2026-12-29',
     'Re-read: "total contribution rate is 18.5 per cent of basic salary: 13.5 per cent to SSNIT Tier One, five per cent to Tier Two, and 2.5 per cent to the National Health Insurance Scheme". The 2.5 for health is part of the 13.5, as the fact note says from the SSNIT leaflet.',
-  ).of({ GHA: 'whole' }),
+  )
+    .own()
+    .of({ GHA: 'whole' }),
   check(
     'source_reread',
     'agrees',
@@ -57,5 +59,7 @@ export const payInRate: readonly Check[] = [
     'researcher-3',
     '2026-12-29',
     'Re-read: CPF table from 1 January 2026, age 55 and below, wages above $750: employer 17, employee 20, total 37.',
-  ).of({ SGP: 'whole' }),
+  )
+    .own()
+    .of({ SGP: 'whole' }),
 ];

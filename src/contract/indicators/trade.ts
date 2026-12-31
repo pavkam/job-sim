@@ -66,7 +66,7 @@ export const TRADE = [
     by: 'agreement',
     topic: 'economy',
     need: 'app',
-    what: 'Year in which this agreement on trade in goods began for the country',
+    what: 'Year in which this agreement on trade in goods began for the country. We have only the agreements of the European Union, the United Kingdom and the USA, and most of New Zealand’s. A country that is missing here can still have agreements with others',
   },
   {
     id: 'customs_rate_paid',

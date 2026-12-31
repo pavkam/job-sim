@@ -399,45 +399,6 @@ export const serbia = countryModel({
     countryOwnsAbroadIn: estimatedBy(method.currencySharesFilled),
     countryOwesAbroadIn: estimatedBy(method.currencySharesFilled),
     agreements: joined(
-      by.abroad.agreements.wtoRta.of(
-        {
-          cefta: 2007,
-          china_serbia: 2024,
-          eaeu_serbia: 2021,
-          efta_serbia: 2010,
-          kazakhstan_serbia: 2012,
-          ptn: 1973,
-          russia_serbia: 2006,
-          turkey_serbia: 2010,
-        },
-        2026,
-        {
-          at: words(
-            'Export of all agreements, sheet 1, RTA ID ',
-            {
-              cefta: '4,',
-              china_serbia: '1232,',
-              eaeu_serbia: '1149,',
-              efta_serbia: '603,',
-              kazakhstan_serbia: '1248,',
-              ptn: '147,',
-              russia_serbia: '858,',
-              turkey_serbia: '627,',
-            },
-            ' columns Current signatories, Type and Entry into Force',
-          ),
-          note: {
-            cefta: 'Central European Free Trade Agreement (CEFTA) 2006: free trade in goods.',
-            china_serbia: 'China - Serbia: free trade in goods.',
-            eaeu_serbia: 'EAEU - Serbia: free trade in goods.',
-            efta_serbia: 'EFTA - Serbia: free trade in goods.',
-            kazakhstan_serbia: 'Kazakhstan - Serbia: free trade in goods.',
-            ptn: 'Protocol on Trade Negotiations (PTN): lower customs on some goods.',
-            russia_serbia: 'Russian Federation - Serbia: free trade in goods.',
-            turkey_serbia: 'Türkiye - Serbia: free trade in goods.',
-          },
-        },
-      ),
       by.abroad.agreements.ecTradeAgreements.of({ eu_serbia: 2013 }, 2026),
       by.abroad.agreements.ukPreferentialTariffs.of({ uk_serbia: 2021 }, 2026),
     ),
@@ -446,6 +407,7 @@ export const serbia = countryModel({
   links: {
     sellsTo: table.links.sellsTo.SRB,
     ownsCompaniesIn: table.links.ownsCompaniesIn.SRB,
+    profitsControlledFrom: table.links.profitsControlledFrom.SRB,
   },
 
   // What the country makes

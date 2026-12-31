@@ -135,6 +135,36 @@ export const turkey = countryModel({
       estimatedBy(method.payByOccupationUsSpread),
     ),
     hours: withRest(table.jobs.hours.TUR, estimatedBy(method.hoursOfGroup, method.hoursFill)),
+    trainingByLaw: joined(
+      measured(
+        years({ teachers: 4, primary_teach: 4 }),
+        from.turTeacherLaw.at(
+          'Article 7 (2): at least a bachelor’s degree, then training at the academy of the ministry',
+          2026,
+          'A bachelor’s degree takes at least eight half-years (Law 2547, Article 3). The time at the academy comes on top and is not counted',
+        ),
+        method.trainingByLaw,
+      ),
+      measured(
+        years({ doctors: 6, nurses: 4 }),
+        from.turHealthCourses.at(
+          words(
+            'Article ',
+            {
+              doctors: '3 (2): at least six years or 5,500',
+              nurses: '4 (2): at least four years or 4,600',
+            },
+            ' hours',
+          ),
+          2026,
+          {
+            doctors: '',
+            nurses: 'The law on nursing takes graduates of universities only (Law 6283, Article 1)',
+          },
+        ),
+        method.trainingByLaw,
+      ),
+    ),
     byIsco: by.jobs.byIsco.of(
       {
         '1': 1_929_758,
@@ -521,7 +551,14 @@ export const turkey = countryModel({
         ),
       },
     ),
-    agreements: table.abroad.agreements.TUR,
+    agreements: joined(
+      by.abroad.agreements.ecTradeAgreements.of({ eu_turkey: 1995 }, 2026, {
+        note: 'EU - Türkiye: a customs union.',
+      }),
+      by.abroad.agreements.ukPreferentialTariffs.of({ uk_turkey: 2021 }, 2026, {
+        note: 'United Kingdom - Türkiye: free trade in goods. Lower customs that began on 1 January 2021 are in the law since the evening before.',
+      }),
+    ),
   },
 
   links: {
@@ -573,6 +610,7 @@ export const turkey = countryModel({
         },
       ),
     ),
+    profitsControlledFrom: table.links.profitsControlledFrom.TUR,
     banksLendTo: by.links.banksLendTo.bisLbs.of({ other: 129_600_000_000 }, 2025, {
       at: 'WS_LBS_D_PUB, 2025-Q4, stocks, claims, loans and deposits (G), reporting TR, all countries (5J)',
       note: 'This country publishes only the total, not the borrowers. All pairs come to 129.6 billion dollars. All loans and deposits abroad of the whole country, not only of banks, are 159.1 billion dollars in the record by kind (2025).',

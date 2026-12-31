@@ -26,21 +26,27 @@ export const goods: readonly Check[] = [
     'researcher-3',
     '2026-12-29',
     'Re-read: same page, cocoa beans and products US$4.00 billion: 4.00/31.25 = 0.128.',
-  ).of({ GHA: 'cocoa' }),
+  )
+    .own()
+    .of({ GHA: 'cocoa' }),
   check(
     'source_reread',
     'agrees',
     'researcher-3',
     '2026-12-29',
     'Re-read: section 3.9, printed p. 19, gold US$20.98 billion, exports US$31.25 billion: 0.6714.',
-  ).of({ GHA: 'gold' }),
+  )
+    .own()
+    .of({ GHA: 'gold' }),
   check(
     'source_reread',
     'agrees',
     'researcher-3',
     '2026-12-29',
     'Re-read: same page, crude oil US$2.62 billion: 2.62/31.25 = 0.0838.',
-  ).of({ GHA: 'oil' }),
+  )
+    .own()
+    .of({ GHA: 'oil' }),
   check(
     'source_reread',
     'agrees',

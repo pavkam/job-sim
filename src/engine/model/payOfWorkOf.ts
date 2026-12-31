@@ -54,6 +54,8 @@ export interface PayHere {
   readonly open: readonly number[];
   /** What people have without a job, how often jobs end, what return people ask for, and the usual chance to find work, all a month. */
   readonly without: number;
+  /** The same for who has no right to benefits: support, and what their time is worth. */
+  readonly withoutRight: number;
   readonly ends: number;
   readonly asked: number;
   readonly finding: number;
@@ -71,14 +73,18 @@ const NEEDED = [
   'pay_median',
   'pay_spread_within',
   'minimum_wage_to_middle_pay',
+  'full_time_hours',
 ] as const satisfies readonly IndicatorId[];
 
 const TRAINING = 'training_years_by_law' satisfies IndicatorId;
+const HOURS = 'hours_by_occupation' satisfies IndicatorId;
 
 /** The facts that this country lacks. Where nobody has looked which work the law closes, no occupation has a number. */
 export const payOfWorkLacks = (country: Country, occupations: readonly Occupation[]): string[] => [
   ...NEEDED.filter(id => factOf(country, id) === undefined),
-  ...(occupations.some(({ id }) => factOf(country, TRAINING, id)) ? [] : [TRAINING]),
+  ...([TRAINING, HOURS] as const).filter(
+    fact => !occupations.some(({ id }) => factOf(country, fact, id)),
+  ),
 ];
 
 /**
@@ -138,12 +144,42 @@ function notPay({ sectors, gdp }: Start): number[] {
   });
 }
 
+/**
+ * How long a week is in this work, 1 as that of all employees, and the part of its employees whose job is informal: the law's minimum doesn't
+ * reach them. That who pays informally pays less than the minimum is our reading, no survey says it. Without a survey the minimum counts for
+ * all, so it holds up pay by the most that it can. An occupation without hours counts as the others of its kind do.
+ */
+function jobsOf(
+  country: Country,
+  of: readonly string[],
+  occupations: readonly Occupation[],
+): { readonly hours: number; readonly informal: number } {
+  const average = (known: (id: string) => number | undefined, otherwise: number): number => {
+    let [people, sum] = [0, 0];
+    for (const id of of) {
+      const here = factOf(country, 'employment_by_occupation', id)?.value ?? 0;
+      const one = known(id);
+      people += one === undefined ? 0 : here;
+      sum += here * (one ?? 0);
+    }
+    return people > 0 ? sum / people : otherwise;
+  };
+  const mainGroup = (id: string): string =>
+    occupations.find(one => one.id === id)!.isco08.charAt(0);
+  return {
+    hours: average(id => factOf(country, 'hours_by_occupation', id)?.value, 1),
+    informal: average(id => factOf(country, 'informal_employees_by_isco', mainGroup(id))?.value, 0),
+  };
+}
+
 /** Undefined where a fact is missing. */
 export function payOfWorkHere(
   country: Country,
   start: Start,
   occupations: readonly Occupation[],
   { empty, hiring, freeTime }: PayGiven,
+  /** The part of all people at work who have an employer. Only their jobs end and are filled. */
+  staff = 1,
 ): PayHere | undefined {
   const work = workHere(country, occupations);
   if (work === undefined || payOfWorkLacks(country, occupations).length > 0) {
@@ -151,15 +187,18 @@ export function payOfWorkHere(
   }
   const of = (id: (typeof NEEDED)[number]): number => factOf(country, id)!.value;
   const finding = of('job_finding_rate');
-  const ends = jobsEnd(finding, of('unemployment_rate'));
+  const ends = jobsEnd(finding, of('unemployment_rate')) / staff;
   const asked = of('safe_return') / 12;
   const covered = factOf(country, 'benefit_right_after_job_loss')?.value ?? of('benefit_coverage');
   const byLaw = withoutJob(of, covered);
+  const support = of('assistance_replacement') * of('assistance_coverage');
   const most = notPay(start);
-  const least = of('minimum_wage_to_middle_pay') * of('pay_median');
+  // For an hour: the minimum is set for a full week, and pay is what people get for the hours that they work.
+  const least = (of('minimum_wage_to_middle_pay') * of('pay_median')) / of('full_time_hours');
   return {
     work,
     kinds: work.map(({ kind, pay }) => {
+      const { hours, informal } = jobsOf(country, kind.of, occupations);
       const above = abovePay(
         {
           notPay: most[GROUP_IDS.indexOf(kind.group)]!,
@@ -170,11 +209,18 @@ export function payOfWorkHere(
       );
       return {
         above,
-        ...(least > 0 && { minimum: { part: least / pay, spread: of('pay_spread_within') } }),
+        ...(least > 0 && {
+          minimum: {
+            part: (least * hours) / pay,
+            spread: of('pay_spread_within'),
+            reaches: 1 - informal,
+          },
+        }),
       };
     }),
     open: work.map(one => openPart(country, one, occupations)),
     without: byLaw + freeTime * (1 - byLaw),
+    withoutRight: support + freeTime * (1 - support),
     ends,
     asked,
     finding,

@@ -388,7 +388,13 @@ export const vietnam = countryModel({
         ),
       },
     ),
-    agreements: table.abroad.agreements.VNM,
+    agreements: joined(
+      by.abroad.agreements.nzTradeAgreements.of({ cptpp: 2019 }, 2026),
+      by.abroad.agreements.ecTradeAgreements.of({ eu_vietnam: 2020 }, 2026),
+      by.abroad.agreements.ukPreferentialTariffs.of({ uk_vietnam: 2021 }, 2026, {
+        note: 'United Kingdom - Viet Nam: free trade in goods. Lower customs that began on 1 January 2021 are in the law since the evening before.',
+      }),
+    ),
   },
 
   links: {

@@ -9,7 +9,7 @@ export const averagePay: readonly Check[] = [
     '2026-12-29',
     '1 numbers worked out again from the words of the method and what it starts from, with a script of its own. All agree within half a percent or rounding.',
   ).of({
-    'AFG AGO ARE ARM BDI BFA BHS BLR BOL BRN CIV CMR COD COG COM CUB CYP DZA EGY ETH FIN FRA GAB GEO GNB GUY HKG HTI IDN IRN IRQ JAM KGZ KHM KOR LBN LBR LBY MAR MDG MKD MLI MLT MNG MOZ MRT MWI NER NGA NIC OMN PAK PNG PRI PRT PSE PYF QAT SDN SGP SLB SLE SOM SRB STP SUR TCD TGO TJK TKM TLS TUN TZA UGA UKR URY VCT VEN VUT YEM ZAF ZMB ZWE':
+    'AFG AGO ARE ARM BDI BFA BHS BLR BOL BRN CIV CMR COD COG COM CUB CYP DZA EGY ETH FIN FRA GAB GEO GNB GUY HKG HTI IDN IRN IRQ JAM KGZ KHM KOR LBN LBR LBY MAR MDG MKD MLI MLT MNG MOZ MRT MWI NER NGA NIC OMN PAK PNG PRI PRT PSE PYF QAT SDN SGP SLB SLE SOM SRB STP SUR TCD TGO TJK TKM TLS TUN TZA UGA UKR URY VCT VEN VUT ZAF ZMB ZWE':
       'whole',
   }),
   check(
@@ -436,6 +436,13 @@ export const averagePay: readonly Check[] = [
   )
     .own()
     .of({ WLD: 'whole' }),
+  check(
+    'recalculated',
+    'agrees',
+    'model-architect-1',
+    '2026-12-29',
+    '1 numbers worked out again from the words of the method and what it starts from, with a script of its own. All agree within half a percent or rounding.',
+  ).with(['saw'], { YEM: [793.067152] }),
   check(
     'recalculated',
     'agrees',

@@ -104,4 +104,6 @@ Effects are given by topic, all of it at once: `keep({ topic: 'housing', effects
 
 A branch from before 2026-12-30 still has tables. `git switch -c NEW main`, then `node scripts/world/take.mjs OLD` brings it over with its scripts and puts only what it changed into `model/`.
 
+**Whose look it is.** A check counts as somebody else's only where we know who entered the number and it was another person. For what came from the old tables, `scripts/data/lib/entered.mjs` says who wrote each, from the script or the commit that did it. For later numbers it is whoever put them in with `keep` and signed for them. Where nobody knows, the check counts as the enterer's own. After a change to that list, `node scripts/world/own.mjs --write` marks the checks.
+
 `node scripts/world/again.mjs` says whether `model/` is laid out as a script would write it, and `--write` puts it so. Run it after a larger change by hand.

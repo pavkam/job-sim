@@ -249,7 +249,9 @@ const formulas = [
   { method_id: 'm_training_stand_in', formula_tex: 'Y = Y_s', where: 'Y: years of training at least; s: the state or the group of countries whose law stands in', numbers_tex: '', values: '' },
   { method_id: 'm_state_pays_with_insurance', formula_tex: 's = \\frac{\\sum_p P_p}{E}', where: 's: part that the state pays; P: what each public programme pays; E: all that is spent', numbers_tex: '', values: '' },
 ];
-const mine = (row) => ['training_years_by_law', 'state_pays_with_insurance'].includes(row.indicator);
+/** Eight large countries come from closed_work_large.mjs. */
+const ELSEWHERE = new Set(['JPN', 'GBR', 'MEX', 'TUR', 'IDN', 'KEN', 'NGA', 'ETH']);
+const mine = (row) => ['training_years_by_law', 'state_pays_with_insurance'].includes(row.indicator) && !ELSEWHERE.has(row.iso3);
 for (const c of ['doctors', 'nurses', 'lawyers', 'primary_teach', 'teachers', 'elec_trades', 'care_personal']) {
   const own = facts.filter((f) => f.category === c);
   console.log(c, own.length, own.map((f) => f.iso3 + ' ' + f.value).join(', '));

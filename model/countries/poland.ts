@@ -586,6 +586,7 @@ export const poland = countryModel({
       ),
     ),
     ownsCompaniesIn: table.links.ownsCompaniesIn.POL,
+    profitsControlledFrom: table.links.profitsControlledFrom.POL,
   },
 
   // What the country makes

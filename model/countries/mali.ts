@@ -394,20 +394,6 @@ export const mali = countryModel({
     ),
     countryOwnsAbroadIn: estimatedBy(method.currencySharesFilled),
     countryOwesAbroadIn: estimatedBy(method.currencySharesFilled),
-    agreements: joined(
-      by.abroad.agreements.wtoRta.of({ afcfta: 2019, waemu: 2000 }, 2026, {
-        at: words(
-          'Export of all agreements, sheet 1, RTA ID ',
-          { afcfta: '1086,', waemu: '97,' },
-          ' columns Current signatories, Type and Entry into Force',
-        ),
-        note: {
-          afcfta: 'African Continental Free Trade Area (AfCFTA): free trade in goods.',
-          waemu: 'West African Economic and Monetary Union (WAEMU): a customs union.',
-        },
-      }),
-      by.abroad.agreements.ecowasWithdrawal.of({ ecowas: 1995 }, 2026),
-    ),
   },
 
   links: {

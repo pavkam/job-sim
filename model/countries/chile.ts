@@ -460,7 +460,29 @@ export const chile = countryModel({
     sellsMachines: estimatedBy(method.machineExportSplit),
     countryOwnsAbroadIn: estimatedBy(method.currencySharesFilled),
     countryOwesAbroadIn: estimatedBy(method.currencySharesFilled),
-    agreements: table.abroad.agreements.CHL,
+    agreements: joined(
+      by.abroad.agreements.nzTradeAgreements.of({ cptpp: 2023, trans_pacific_p4: 2006 }, 2026, {
+        at: {
+          cptpp:
+            'www.mfat.govt.nz/en/trade/free-trade-agreements/free-trade-agreements-in-force/cptpp/information-for-exporters, "The agreement is in force for all Members"',
+          trans_pacific_p4:
+            'www.mfat.govt.nz/en/trade/free-trade-agreements/free-trade-agreements-in-force/trans-pacific-strategic-economic-partnership-p4, "came into force for all countries in 2006"',
+        },
+        note: words(
+          '',
+          {
+            cptpp: 'Comprehensive and Progressive Agreement for Trans-Pacific Partnership (CPTPP):',
+            trans_pacific_p4: 'Trans-Pacific Strategic Economic Partnership:',
+          },
+          ' free trade in goods.',
+        ),
+      }),
+      by.abroad.agreements.ecTradeAgreements.of({ eu_chile: 2025 }, 2026),
+      by.abroad.agreements.ukPreferentialTariffs.of({ uk_chile: 2021 }, 2026),
+      by.abroad.agreements.usaCustomsAgreements.of({ usa_chile: 2004 }, 2026, {
+        at: 'www.cbp.gov/trade/free-trade-agreements/chile, "went into effect on January 1, 2004"',
+      }),
+    ),
   },
 
   links: {

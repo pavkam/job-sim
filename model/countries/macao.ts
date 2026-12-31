@@ -337,18 +337,6 @@ export const macao = countryModel({
       2025,
     ),
     rateOfOtherBanks: estimatedBy(method.policyRateAbroad),
-    agreements: by.abroad.agreements.wtoRta.of({ china_macao: 2003, hong_kong_macao: 2017 }, 2026, {
-      at: words(
-        'Export of all agreements, sheet 1, RTA ID ',
-        { china_macao: '56,', hong_kong_macao: '1029,' },
-        ' columns Current signatories, Type and Entry into Force',
-      ),
-      note: words(
-        '',
-        { china_macao: 'China', hong_kong_macao: 'Hong Kong, China' },
-        ' - Macao, China: free trade in goods.',
-      ),
-    }),
   },
 
   links: {

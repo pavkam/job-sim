@@ -25,5 +25,7 @@ export const credit: readonly Check[] = [
     'researcher-3',
     '2026-12-29',
     'Re-read: credit to the private sector GH¢106.99 billion (3.5); debt GH¢641.1 billion = 44.7% of GDP (3.8.2), so GDP about 1434 billion and 106.99/1434 = 0.0746.',
-  ).of({ GHA: 'whole' }),
+  )
+    .own()
+    .of({ GHA: 'whole' }),
 ];

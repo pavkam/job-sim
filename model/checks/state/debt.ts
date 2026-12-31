@@ -65,7 +65,6 @@ export const debt: readonly Check[] = [
     COM: [30.506738, 0],
     CPV: [115.414732, 0],
     CRI: [60.411707, 0],
-    CYP: [55.032946, 0],
     CZE: [44.165931, 0],
     DEU: [62.658294, 0],
     DJI: [31.333239, 0],
@@ -91,7 +90,6 @@ export const debt: readonly Check[] = [
     GMB: [73.66764, 0],
     GNB: [75.104673, 0],
     GNQ: [35.373215, 0],
-    GRC: [146.558522, 0],
     GRD: [69.355566, 0],
     GTM: [26.702297, 0],
     GUY: [28.907213, 0],
@@ -168,7 +166,6 @@ export const debt: readonly Check[] = [
     PRT: [89.670141, 0],
     PRY: [38.194161, 0],
     QAT: [42.465497, 0],
-    ROU: [60.446626, 0],
     RUS: [16.58712, 0],
     RWA: [64.680511, 0],
     SAU: [31.806109, 0],
@@ -220,7 +217,7 @@ export const debt: readonly Check[] = [
     '2026-12-29',
     'Percent of GDP must lie between 0 and 600.',
   ).of({
-    'ABW AFG AGO ALB AND ARE ARG ARM ATG AUS AUT AZE BDI BEL BEN BFA BGD BGR BHR BHS BIH BLR BLZ BOL BRA BRB BRN BTN BWA CAF CAN CHE CHL CHN CIV CMR COD COG COL COM CPV CRI CYP CZE DEU DJI DMA DNK DOM DZA ECU EGY ERI ESP EST ETH FIN FJI FRA FSM GAB GBR GEO GHA GIN GMB GNB GNQ GRC GRD GTM GUY HKG HND HRV HTI HUN IDN IND IRL IRN IRQ ISL ISR ITA JAM JOR JPN KAZ KEN KGZ KHM KIR KNA KOR KWT LAO LBN LBR LBY LCA LIE LKA LSO LTU LUX LVA MAR MDA MDG MDV MEX MHL MKD MLI MLT MMR MNE MNG MOZ MRT MUS MWI MYS NAM NER NGA NIC NLD NOR NPL NRU NZL OMN PAK PAN PER PHL PLW PNG POL PRI PRT PRY QAT ROU RUS RWA SAU SDN SEN SGP SLB SLE SLV SMR SRB SSD STP SUR SVK SVN SWE SWZ SYC TCD TGO THA TJK TKM TLS TON TTO TUN TUR TUV TZA UGA UKR URY USA UZB VCT VNM VUT WSM ZAF ZMB ZWE':
+    'ABW AFG AGO ALB AND ARE ARG ARM ATG AUS AUT AZE BDI BEL BEN BFA BGD BGR BHR BHS BIH BLR BLZ BOL BRA BRB BRN BTN BWA CAF CAN CHE CHL CHN CIV CMR COD COG COL COM CPV CRI CZE DEU DJI DMA DNK DOM DZA ECU EGY ERI ESP EST ETH FIN FJI FRA FSM GAB GBR GEO GHA GIN GMB GNB GNQ GRD GTM GUY HKG HND HRV HTI HUN IDN IND IRL IRN IRQ ISL ISR ITA JAM JOR JPN KAZ KEN KGZ KHM KIR KNA KOR KWT LAO LBN LBR LBY LCA LIE LKA LSO LTU LUX LVA MAR MDA MDG MDV MEX MHL MKD MLI MLT MMR MNE MNG MOZ MRT MUS MWI MYS NAM NER NGA NIC NLD NOR NPL NRU NZL OMN PAK PAN PER PHL PLW PNG POL PRI PRT PRY QAT RUS RWA SAU SDN SEN SGP SLB SLE SLV SMR SRB SSD STP SUR SVK SVN SWE SWZ SYC TCD TGO THA TJK TKM TLS TON TTO TUN TUR TUV TZA UGA UKR URY USA UZB VCT VNM VUT WSM ZAF ZMB ZWE':
       'whole',
   }),
   check(
@@ -265,18 +262,20 @@ export const debt: readonly Check[] = [
     'developer-2',
     '2026-12-29',
     'Worked out again from the words of the method by someone who did not enter it',
-  ).with(['value', 'off'], {
-    CUB: [0.669262, 0],
-    GUM: [0.521627, 0],
-    MAC: [0.521627, 0],
-    NCL: [0.521627, 0],
-    PSE: [0.493511, 0],
-    PYF: [0.521627, 0],
-    SOM: [0.531907, 0],
-    VEN: [0.374847, 0],
-    WLD: [0.937192, 0],
-    YEM: [0.531716, 0],
-  }),
+  )
+    .own()
+    .with(['value', 'off'], {
+      CUB: [0.669262, 0],
+      GUM: [0.521627, 0],
+      MAC: [0.521627, 0],
+      NCL: [0.521627, 0],
+      PSE: [0.493511, 0],
+      PYF: [0.521627, 0],
+      SOM: [0.531907, 0],
+      VEN: [0.374847, 0],
+      WLD: [0.937192, 0],
+      YEM: [0.531716, 0],
+    }),
   check(
     'second_source',
     'no_second_source',
@@ -286,6 +285,25 @@ export const debt: readonly Check[] = [
   )
     .own()
     .of({ 'CUB GUM MAC NCL PSE PYF SOM VEN YEM': 'whole' }),
+  check(
+    'source_reread',
+    'agrees',
+    'reviewer-1',
+    '2026-12-29',
+    'Fresh read of IMF WEO GGXWDG_NGDP (SDMX), same year; difference in percentage points of GDP.',
+    from.imfOutlook,
+  ).with(['value', 'off', 'saw'], {
+    CYP: [55.032946, 0, 0.55032946],
+    GRC: [146.558522, 0, 1.4655852],
+    ROU: [60.446626, 0, 0.60446626],
+  }),
+  check(
+    'range',
+    'agrees',
+    'reviewer-1',
+    '2026-12-29',
+    'Percent of GDP must lie between 0 and 600.',
+  ).with(['saw'], { CYP: [0.55032946], GRC: [1.4655852], ROU: [0.60446626] }),
   check(
     'second_source',
     'agrees',
@@ -304,16 +322,18 @@ export const debt: readonly Check[] = [
     'Read again at the IMF. Difference in percent.',
     from.imfOutlook,
   ).with(['value', 'off'], { TWN: [0.267817, 0] }),
-  check('range', 'agrees', 'developer-2', '2026-12-29', 'Between 0 and 100% of GDP').of({
-    TWN: 'whole',
-  }),
+  check('range', 'agrees', 'developer-2', '2026-12-29', 'Between 0 and 100% of GDP')
+    .own()
+    .of({ TWN: 'whole' }),
   check(
     'second_source',
     'no_second_source',
     'developer-2',
     '2026-12-29',
     'Only the IMF series was read',
-  ).of({ TWN: 'whole' }),
+  )
+    .own()
+    .of({ TWN: 'whole' }),
   check(
     'second_source',
     'no_second_source',

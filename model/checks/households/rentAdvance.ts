@@ -25,7 +25,9 @@ export const rentAdvance: readonly Check[] = [
     'researcher-3',
     '2026-12-29',
     'Re-read: the article says section 25(5) of Act 220 prohibits more than six months rent in advance for tenancies over six months. The Act itself was not opened by me either.',
-  ).of({ GHA: 'whole' }),
+  )
+    .own()
+    .of({ GHA: 'whole' }),
   check(
     'source_reread',
     'agrees',

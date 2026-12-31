@@ -411,22 +411,11 @@ export const guyana = countryModel({
     countryOwnsAbroadIn: estimatedBy(method.currencySharesFilled),
     countryOwesAbroadIn: estimatedBy(method.currencySharesFilled),
     agreements: joined(
-      by.abroad.agreements.wtoRta.of({ caricom: 1973, gstp: 1989 }, 2026, {
-        at: words(
-          'Export of all agreements, sheet 1, RTA ID ',
-          { caricom: '141,', gstp: '146,' },
-          ' columns Current signatories, Type and Entry into Force',
-        ),
-        note: {
-          caricom: 'Caribbean Community and Common Market (CARICOM): a customs union.',
-          gstp: 'Global System of Trade Preferences among Developing Countries (GSTP): lower customs on some goods.',
-        },
-      }),
       by.abroad.agreements.ecTradeAgreements.of({ eu_cariforum_states: 2008 }, 2026, {
-        note: note.inTradeAgreement56,
+        note: note.inTradeAgreement7,
       }),
       by.abroad.agreements.ukPreferentialTariffs.of({ uk_cariforum_states: 2021 }, 2026, {
-        note: note.inTradeAgreement125,
+        note: note.inTradeAgreement53,
       }),
     ),
   },

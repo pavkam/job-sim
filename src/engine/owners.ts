@@ -1,8 +1,25 @@
 /** Whom companies belong to, so that a profit that leaves one country arrives in the others. */
 import { factOf, type Country, type IndicatorId } from '../contract';
 
-/** Turns what each country sends to owners abroad into what the owners in each get, dollars a year. */
-export type PassProfits = (sent: readonly number[]) => number[];
+/** Turns what each country sends abroad into what each gets, dollars a year. */
+export type PassMoney = (sent: readonly number[]) => number[];
+/** The same for profits, from owners abroad to the owners in each country. */
+export type PassProfits = PassMoney;
+
+/** Every dollar sent arrives once, in another country than the one it left, by the weight of each country that can get it. */
+export function passBy(weights: readonly number[]): PassMoney {
+  const all = weights.reduce((a, b) => a + b, 0);
+  return sent => {
+    // What each country sends, by unit of weight of all the others. Where nobody else could get it, which no real world has, it
+    // arrives nowhere.
+    const perWeight = sent.map((value, k) => {
+      const others = all - weights[k]!;
+      return others > 0 ? value / others : 0;
+    });
+    const together = perWeight.reduce((a, b) => a + b, 0);
+    return weights.map((weight, k) => weight * (together - perWeight[k]!));
+  };
+}
 
 /**
  * How much of what leaves the others arrives in each country: by the profits its owners get from abroad today. What belongs to
@@ -19,17 +36,5 @@ function weightsOf(countries: readonly Country[]): readonly number[] {
 }
 
 /** Every dollar sent arrives once, in another country than the one it left. The same when profits fall and less is sent. */
-export function linkOwners(countries: readonly Country[]): PassProfits {
-  const weights = weightsOf(countries);
-  const all = weights.reduce((a, b) => a + b, 0);
-  return sent => {
-    // What each country sends, by unit of weight of all the others. Where nobody else could get it, which no real world has, it
-    // arrives nowhere.
-    const perWeight = sent.map((value, k) => {
-      const others = all - weights[k]!;
-      return others > 0 ? value / others : 0;
-    });
-    const together = perWeight.reduce((a, b) => a + b, 0);
-    return weights.map((weight, k) => weight * (together - perWeight[k]!));
-  };
-}
+export const linkOwners = (countries: readonly Country[]): PassProfits =>
+  passBy(weightsOf(countries));

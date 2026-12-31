@@ -378,45 +378,6 @@ export const myanmar = countryModel({
         ),
       },
     ),
-    agreements: by.abroad.agreements.wtoRta.of(
-      {
-        afta: 2010,
-        asean_australia_new_zealand: 2010,
-        asean_china: 2010,
-        asean_hong_kong: 2019,
-        asean_india: 2010,
-        asean_japan: 2010,
-        asean_korea: 2010,
-        gstp: 1989,
-      },
-      2026,
-      {
-        at: words(
-          'Export of all agreements, sheet 1, RTA ID ',
-          {
-            afta: '1170,',
-            asean_australia_new_zealand: '437,',
-            asean_china: '42,',
-            asean_hong_kong: '994,',
-            asean_india: '438,',
-            asean_japan: '176,',
-            asean_korea: '169,',
-            gstp: '146,',
-          },
-          ' columns Current signatories, Type and Entry into Force',
-        ),
-        note: {
-          afta: 'ASEAN Free Trade Area (AFTA): free trade in goods.',
-          asean_australia_new_zealand: 'ASEAN - Australia - New Zealand: free trade in goods.',
-          asean_china: 'ASEAN - China: free trade in goods.',
-          asean_hong_kong: 'ASEAN - Hong Kong, China: free trade in goods.',
-          asean_india: 'ASEAN - India: free trade in goods.',
-          asean_japan: 'ASEAN - Japan: free trade in goods.',
-          asean_korea: 'ASEAN - Korea, Republic of: free trade in goods.',
-          gstp: 'Global System of Trade Preferences among Developing Countries (GSTP): lower customs on some goods.',
-        },
-      },
-    ),
   },
 
   links: {

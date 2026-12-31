@@ -8,10 +8,12 @@ export const rate: readonly Check[] = [
     'researcher-3',
     '2026-12-30',
     'No second source was read.',
-  ).of({
-    'ABW AGO AND ARE ATG AZE BEN BFA BHR BHS BIH BLR BLZ BRB BTN CAF CIV CMR COG COM CPV CUW DJI DMA ECU ERI FJI FSM GAB GMB GNB GNQ GRD GUY HND IRQ JOR KHM KIR KNA LCA LIE LSO MAC MDV MHL MLI MNE NAM NER NGA NIC NPL NRU OMN PAN PLW PNG QAT SEN SLE SLV SMR STP SWZ SXM TCD TGO TKM TLS TTO TUV VCT XKX':
-      'whole',
-  }),
+  )
+    .own()
+    .of({
+      'ABW AGO AND ARE ATG AZE BEN BFA BHR BHS BIH BLR BLZ BRB BTN CAF CIV CMR COG COM CPV CUW DJI DMA ECU ERI FJI FSM GAB GMB GNB GNQ GRD GUY HND IRQ JOR KHM KIR KNA LCA LIE LSO MAC MDV MHL MLI MNE NAM NER NGA NIC NPL NRU OMN PAN PLW PNG QAT SEN SLE SLV SMR STP SWZ SXM TCD TGO TKM TLS TTO TUV VCT XKX':
+        'whole',
+    }),
   check(
     'range',
     'no_second_source',
@@ -80,6 +82,10 @@ export const rate: readonly Check[] = [
     '2026-12-30',
     'The press release raises the discount rate from 2% to 2.125% from 12月18日 (18 December), the same as the key indicators.',
     from.cbcTwPress,
-  ).with(['value', 'off'], { TWN: [0.02125, 0] }),
-  check('range', 'agrees', 'researcher-3', '2026-12-30', 'Between 0 and 10%.').of({ TWN: 'whole' }),
+  )
+    .own()
+    .with(['value', 'off'], { TWN: [0.02125, 0] }),
+  check('range', 'agrees', 'researcher-3', '2026-12-30', 'Between 0 and 10%.')
+    .own()
+    .of({ TWN: 'whole' }),
 ];

@@ -7,10 +7,12 @@ export const fundTakesIn: readonly Check[] = [
     'researcher-3',
     '2026-12-30',
     'Read once, by one person.',
-  ).of({
-    'ARE BWA KWT LBY OMN QAT SGP': 'surplus',
-    'AZE GUY KAZ NOR TLS': 'all',
-    'DZA NGA RUS TTO': 'above_price',
-    IRQ: 'none',
-  }),
+  )
+    .own()
+    .of({
+      'ARE BWA KWT LBY OMN QAT SGP': 'surplus',
+      'AZE GUY KAZ NOR TLS': 'all',
+      'DZA NGA RUS TTO': 'above_price',
+      IRQ: 'none',
+    }),
 ];

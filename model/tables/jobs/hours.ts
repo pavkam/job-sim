@@ -1,4 +1,4 @@
-/** Hours that employees in this occupation work in a week, over the hours of all employees. Not read yet. */
+/** Hours that employees in this occupation work in a week, over the hours of all employees. */
 import { noneKnown, words } from '../../kit/number';
 import { measures } from '../../kit/series';
 import { row } from '../../kit/table';

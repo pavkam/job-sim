@@ -97,68 +97,6 @@ export const stateDebtAbroadIn = measures(
     method: method.debtCurrency,
   },
 );
-export const agreements = {
-  wtoRta: measures(
-    'calendar year',
-    from.wtoRta,
-    'Export of all agreements, sheet 1, RTA ID 141, columns Current signatories, Type and Entry into Force',
-    { error: noneKnown, note: note.inTradeAgreement10 },
-  ),
-  ecTradeAgreements: measures(
-    'calendar year',
-    from.ecTradeAgreements,
-    'Table "Agreements in place"',
-    { error: noneKnown, note: 'EU - {country}: free trade in goods.' },
-  ),
-  ukPreferentialTariffs: measures(
-    'calendar year',
-    from.ukPreferentialTariffs,
-    'Schedule 1, in the text of 31 December 2020 and in the text of today with its notes',
-    {
-      error: noneKnown,
-      note: 'United Kingdom - {country}: free trade in goods. Lower customs that began on 1 January 2021 are in the law since the evening before.',
-    },
-  ),
-  nzTradeAgreements: measures(
-    'calendar year',
-    from.nzTradeAgreements,
-    'www.mfat.govt.nz/en/trade/free-trade-agreements/free-trade-agreements-in-force/new-zealand-united-arab-emirates-free-trade-agreement, "entered into force on 28 August 2025"',
-    { error: noneKnown, note: 'New Zealand - {country}: free trade in goods.' },
-  ),
-  ecMercosurInterim: measures(
-    'calendar year',
-    from.ecMercosurInterim,
-    '"From 1 May {year}, the EU-Mercosur interim trade agreement provisionally applies"',
-    { error: noneKnown, note: note.inTradeAgreement78 },
-  ),
-  ecowasWithdrawal: measures(
-    'calendar year',
-    from.ecowasWithdrawal,
-    'Export of all agreements, sheet 1, RTA ID 36, columns Current signatories, Type and Entry into Force',
-    {
-      error: noneKnown,
-      note: 'Economic Community of West African States (ECOWAS): a customs union. Left the community on 29 January 2025. The community told its members to go on treating goods from here by its trade scheme until something else is agreed, so the agreement still counts. The list of the World Trade Organization also still has it.',
-    },
-  ),
-  usaCustomsAgreements: measures(
-    'calendar year',
-    from.usaCustomsAgreements,
-    'www.cbp.gov/trade/free-trade-agreements/bahrain, "went into effect on August 1, 2006"',
-    { error: noneKnown, note: 'United States - {country}: free trade in goods.' },
-  ),
-  usaTradeAgreements: measures(
-    'calendar year',
-    from.usaTradeAgreements,
-    'www.trade.gov/cafta, "entered into force between the United States and"',
-    { error: noneKnown, note: note.inTradeAgreement15 },
-  ),
-  ecOverseasTerritories: measures(
-    'calendar year',
-    from.ecOverseasTerritories,
-    '"As of 1 February 2020, they are", and the decision of 5 October 2021 that holds now',
-    { error: noneKnown, note: note.inTradeAgreement85 },
-  ),
-};
 export const exportsBilledIn = measures(
   'share',
   from.invoicing2025,
@@ -293,3 +231,44 @@ export const sellsMachines = measures(
   'naio_10_fcp_ii4; c_orig=AL; all c_dest but its own; ind_ava=J62_63+C26+C28; all ind_use; {year}',
   { error: noneKnown, note: note.machineExportShare2, method: method.machineExportShare },
 );
+export const agreements = {
+  ecTradeAgreements: measures(
+    'calendar year',
+    from.ecTradeAgreements,
+    'Table "Agreements in place"',
+    { error: noneKnown, note: 'EU - {country}: free trade in goods.' },
+  ),
+  ukPreferentialTariffs: measures(
+    'calendar year',
+    from.ukPreferentialTariffs,
+    'Schedule 1, in the text of 31 December 2020 and in the text of today with its notes',
+    {
+      error: noneKnown,
+      note: 'United Kingdom - {country}: free trade in goods. Lower customs that began on 1 January 2021 are in the law since the evening before.',
+    },
+  ),
+  nzTradeAgreements: measures(
+    'calendar year',
+    from.nzTradeAgreements,
+    'www.mfat.govt.nz/en/trade/free-trade-agreements/free-trade-agreements-in-force/cptpp/information-for-exporters, "The agreement is in force for all Members"',
+    { error: noneKnown, note: note.inTradeAgreement },
+  ),
+  usaTradeAgreements: measures(
+    'calendar year',
+    from.usaTradeAgreements,
+    'www.trade.gov/cafta, "entered into force between the United States and"',
+    { error: noneKnown, note: note.inTradeAgreement2 },
+  ),
+  usaCustomsAgreements: measures(
+    'calendar year',
+    from.usaCustomsAgreements,
+    'www.cbp.gov/trade/priority-issues/trade-agreements/free-trade-agreements/USMCA, "entered into force on July 1, 2020"',
+    { error: noneKnown, note: 'United States - {country}: free trade in goods.' },
+  ),
+  ecOverseasTerritories: measures(
+    'calendar year',
+    from.ecOverseasTerritories,
+    '"As of 1 February 2020, they are", and the decision of 5 October 2021 that holds now',
+    { error: noneKnown, note: note.inTradeAgreement36 },
+  ),
+};

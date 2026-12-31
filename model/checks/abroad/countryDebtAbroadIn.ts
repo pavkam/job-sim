@@ -7,16 +7,20 @@ export const countryDebtAbroadIn: readonly Check[] = [
     'researcher-3',
     '2026-12-30',
     'Own money, foreign money and what is not named come to 100.0% of the total.',
-  ).of({
-    'ALB BRA CHE CZE HUN IDN ISL JPN KOR MEX POL RUS TUR': every(4),
-    'DEU ESP NLD USA': every(3),
-    FRA: every(2),
-  }),
+  )
+    .own()
+    .of({
+      'ALB BRA CHE CZE HUN IDN ISL JPN KOR MEX POL RUS TUR': every(4),
+      'DEU ESP NLD USA': every(3),
+      FRA: every(2),
+    }),
   check(
     'total',
     'differs_open',
     'researcher-3',
     '2026-12-30',
     'Own money, foreign money and what is not named come to 103.8% of the total.',
-  ).of({ CAN: every(4) }),
+  )
+    .own()
+    .of({ CAN: every(4) }),
 ];

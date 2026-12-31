@@ -480,7 +480,18 @@ export const iceland = countryModel({
         ),
       },
     ),
-    agreements: table.abroad.agreements.ISL,
+    agreements: joined(
+      by.abroad.agreements.ecTradeAgreements.of({ european_economic_area: 1994 }, 2026, {
+        note: 'European Economic Area: free trade in goods.',
+      }),
+      by.abroad.agreements.ukPreferentialTariffs.of(
+        { uk_iceland_liechtenstein_and_norway: 2021 },
+        2026,
+        {
+          note: 'United Kingdom - Iceland, Liechtenstein and Norway: free trade in goods. Lower customs that began on 1 January 2021 are in the law since the evening before.',
+        },
+      ),
+    ),
   },
 
   links: {
@@ -563,6 +574,7 @@ export const iceland = countryModel({
         },
       ),
     ),
+    profitsControlledFrom: estimatedBy(method.profitOwnerStock),
   },
 
   // What the country makes

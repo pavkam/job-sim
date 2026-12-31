@@ -393,21 +393,8 @@ export const solomonIslands = countryModel({
         at: 'Table "Agreements in place"; policy.trade.ec.europa.eu/eu-trade-relationships-country-and-region/countries-and-regions/pacific_en, "the entry into force of the agreement with Papua New Guinea in 2009"',
         note: 'EU - Pacific States: free trade in goods.',
       }),
-      by.abroad.agreements.wtoRta.of({ msg: 1994, pacer_plus: 2020, picta: 2003 }, 2026, {
-        at: words(
-          'Export of all agreements, sheet 1, RTA ID ',
-          { msg: '98,', pacer_plus: '683,', picta: '582,' },
-          ' columns Current signatories, Type and Entry into Force',
-        ),
-        note: {
-          msg: 'Melanesian Spearhead Group (MSG): lower customs on some goods.',
-          pacer_plus:
-            'Pacific Agreement on Closer Economic Relations Plus (PACER Plus): free trade in goods.',
-          picta: 'Pacific Island Countries Trade Agreement (PICTA): free trade in goods.',
-        },
-      }),
       by.abroad.agreements.ukPreferentialTariffs.of({ uk_pacific_states: 2021 }, 2026, {
-        note: note.inTradeAgreement127,
+        note: note.inTradeAgreement55,
       }),
     ),
   },

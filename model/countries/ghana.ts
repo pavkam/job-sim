@@ -473,18 +473,6 @@ export const ghana = countryModel({
     countryOwnsAbroadIn: estimatedBy(method.currencySharesFilled),
     countryOwesAbroadIn: estimatedBy(method.currencySharesFilled),
     agreements: joined(
-      by.abroad.agreements.wtoRta.of({ afcfta: 2019, ecowas: 1995, gstp: 1989 }, 2026, {
-        at: words(
-          'Export of all agreements, sheet 1, RTA ID ',
-          { afcfta: '1086,', ecowas: '36,', gstp: '146,' },
-          ' columns Current signatories, Type and Entry into Force',
-        ),
-        note: {
-          afcfta: 'African Continental Free Trade Area (AfCFTA): free trade in goods.',
-          ecowas: 'Economic Community of West African States (ECOWAS): a customs union.',
-          gstp: 'Global System of Trade Preferences among Developing Countries (GSTP): lower customs on some goods.',
-        },
-      }),
       by.abroad.agreements.ecTradeAgreements.of({ eu_ghana: 2016 }, 2026),
       by.abroad.agreements.ukPreferentialTariffs.of({ uk_ghana: 2021 }, 2026),
     ),

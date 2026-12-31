@@ -409,49 +409,6 @@ export const laoPDR = countryModel({
         ),
       },
     ),
-    agreements: by.abroad.agreements.wtoRta.of(
-      {
-        afta: 2010,
-        apta: 1976,
-        asean_australia_new_zealand: 2011,
-        asean_china: 2010,
-        asean_hong_kong: 2019,
-        asean_india: 2011,
-        asean_japan: 2010,
-        asean_korea: 2010,
-        laos_thailand: 1991,
-      },
-      2026,
-      {
-        at: words(
-          'Export of all agreements, sheet 1, RTA ID ',
-          {
-            afta: '1170,',
-            apta: '140,',
-            asean_australia_new_zealand: '437,',
-            asean_china: '42,',
-            asean_hong_kong: '994,',
-            asean_india: '438,',
-            asean_japan: '176,',
-            asean_korea: '169,',
-            laos_thailand: '131,',
-          },
-          ' columns Current signatories, Type and Entry into Force',
-        ),
-        note: {
-          afta: 'ASEAN Free Trade Area (AFTA): free trade in goods.',
-          apta: 'Asia Pacific Trade Agreement (APTA): lower customs on some goods.',
-          asean_australia_new_zealand: 'ASEAN - Australia - New Zealand: free trade in goods.',
-          asean_china: 'ASEAN - China: free trade in goods.',
-          asean_hong_kong: 'ASEAN - Hong Kong, China: free trade in goods.',
-          asean_india: 'ASEAN - India: free trade in goods.',
-          asean_japan: 'ASEAN - Japan: free trade in goods.',
-          asean_korea: 'ASEAN - Korea, Republic of: free trade in goods.',
-          laos_thailand:
-            "Lao People's Democratic Republic - Thailand: lower customs on some goods.",
-        },
-      },
-    ),
   },
 
   links: {

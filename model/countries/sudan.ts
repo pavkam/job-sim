@@ -327,18 +327,6 @@ export const sudan = countryModel({
       { other: 0.4567, EUR: 0.06242, USD: 0.4809 },
       2025,
     ),
-    agreements: by.abroad.agreements.wtoRta.of({ comesa: 1994, gstp: 1989, pafta: 1998 }, 2026, {
-      at: words(
-        'Export of all agreements, sheet 1, RTA ID ',
-        { comesa: '121,', gstp: '146,', pafta: '16,' },
-        ' columns Current signatories, Type and Entry into Force',
-      ),
-      note: {
-        comesa: 'Common Market for Eastern and Southern Africa (COMESA): a customs union.',
-        gstp: 'Global System of Trade Preferences among Developing Countries (GSTP): lower customs on some goods.',
-        pafta: 'Pan-Arab Free Trade Area (PAFTA): free trade in goods.',
-      },
-    }),
   },
 
   links: {

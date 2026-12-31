@@ -8,32 +8,34 @@ export const investment: readonly Check[] = [
     'developer-2',
     '2026-12-29',
     'Worked out again from the words of the method by someone who did not enter it',
-  ).with(['value', 'off'], {
-    ABW: [0.229017, 0],
-    AND: [0.222465, 0],
-    ATG: [0.243973, 0],
-    BDI: [0.148781, 0],
-    BRB: [0.218988, 0],
-    CPV: [0.174067, 0],
-    CYM: [0.19638, 0],
-    DMA: [0.20064, 0],
-    GRD: [0.20064, 0],
-    JAM: [0.20064, 0],
-    KNA: [0.218988, 0],
-    LBR: [0.205029, 0],
-    LCA: [0.20064, 0],
-    LIE: [0.222465, 0],
-    MCO: [0.222465, 0],
-    MMR: [0.292795, 0],
-    MOZ: [0.19715, 0],
-    NGA: [0.216039, 0],
-    NRU: [0.258645, 0],
-    QAT: [0.312449, 0],
-    SXM: [0.229695, 0],
-    TCA: [0.218988, 0],
-    TUV: [0.307692, 0],
-    VCT: [0.20064, 0],
-  }),
+  )
+    .own()
+    .with(['value', 'off'], {
+      ABW: [0.229017, 0],
+      AND: [0.222465, 0],
+      ATG: [0.243973, 0],
+      BDI: [0.148781, 0],
+      BRB: [0.218988, 0],
+      CPV: [0.174067, 0],
+      CYM: [0.19638, 0],
+      DMA: [0.20064, 0],
+      GRD: [0.20064, 0],
+      JAM: [0.20064, 0],
+      KNA: [0.218988, 0],
+      LBR: [0.205029, 0],
+      LCA: [0.20064, 0],
+      LIE: [0.222465, 0],
+      MCO: [0.222465, 0],
+      MMR: [0.292795, 0],
+      MOZ: [0.19715, 0],
+      NGA: [0.216039, 0],
+      NRU: [0.258645, 0],
+      QAT: [0.312449, 0],
+      SXM: [0.229695, 0],
+      TCA: [0.218988, 0],
+      TUV: [0.307692, 0],
+      VCT: [0.20064, 0],
+    }),
   check(
     'second_source',
     'no_second_source',
@@ -505,7 +507,9 @@ export const investment: readonly Check[] = [
     '2026-12-29',
     'BEA 24-15, Table 1.1, 2022, read again in the PDF: 2,013 over 6,910 million dollars',
     from.beaGuamGdp,
-  ).with(['value', 'off', 'saw'], { GUM: [0.291317, 0, 0.516346] }),
+  )
+    .own()
+    .with(['value', 'off', 'saw'], { GUM: [0.291317, 0, 0.516346] }),
   check(
     'total',
     'agrees',
@@ -513,14 +517,18 @@ export const investment: readonly Check[] = [
     '2026-12-29',
     'Table 1.1, 2022: consumption 4,140 + investment 2,013 + state 4,633 + exports 545 - imports 4,421 = 6,910 GDP; exports and imports agree with the World Bank shares we have (7.9% and 64.0%)',
     from.beaGuamGdp,
-  ).with(['value', 'off', 'saw'], { GUM: [0.999, -0.1, 0.516346] }),
+  )
+    .own()
+    .with(['value', 'off', 'saw'], { GUM: [0.999, -0.1, 0.516346] }),
   check(
     'second_source',
     'no_second_source',
     'developer-3',
     '2026-12-29',
     'The World Bank and the UN give no investment for Guam',
-  ).of({ GUM: 'whole' }),
+  )
+    .own()
+    .of({ GUM: 'whole' }),
   check(
     'second_source',
     'agrees',
@@ -541,14 +549,16 @@ export const investment: readonly Check[] = [
     "Read again in the table of Taiwan's statistics office, each item by its name; the GDP is within 0.04% of the IMF's. Difference in percent.",
     from.dgbasNa,
   ).with(['value', 'off'], { TWN: [0.258645, 0] }),
-  check('range', 'agrees', 'developer-2', '2026-12-29', 'Between 0 and 100% of GDP').of({
-    TWN: 'whole',
-  }),
+  check('range', 'agrees', 'developer-2', '2026-12-29', 'Between 0 and 100% of GDP')
+    .own()
+    .of({ TWN: 'whole' }),
   check(
     'second_source',
     'no_second_source',
     'developer-2',
     '2026-12-29',
     'With the change in stocks it is 26.9% of GDP',
-  ).of({ TWN: 'whole' }),
+  )
+    .own()
+    .of({ TWN: 'whole' }),
 ];

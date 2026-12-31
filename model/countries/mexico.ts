@@ -1,6 +1,6 @@
 import { countryModel } from '../kit/country';
 import { estimatedBy, withRest } from '../kit/estimate';
-import { joined, measured, ofGdp, share, words } from '../kit/number';
+import { joined, measured, ofGdp, share, words, years } from '../kit/number';
 import * as method from '../methods';
 import { floatingCurrency } from '../money/currency';
 import * as note from '../notes';
@@ -120,6 +120,33 @@ export const mexico = countryModel({
       estimatedBy(method.payByOccupationUsSpread),
     ),
     hours: withRest(table.jobs.hours.MEX, estimatedBy(method.hoursOfGroup)),
+    trainingByLaw: joined(
+      measured(
+        years({ teachers: 0, doctors: 0, primary_teach: 0 }),
+        from.mexProfessions.at(
+          'Second transitional article of the decree published on 2 January 1974: list of professions that need a title',
+          2026,
+          words(
+            '',
+            {
+              teachers: 'Teachers of the early years, of primary and of secondary schools.',
+              rest: 'The law closes the work.',
+            },
+            ' It names no number of years. It is the law of Mexico City; the states have their own',
+          ),
+        ),
+        method.trainingByLaw,
+      ),
+      measured(
+        years({ nurses: 0 }),
+        from.mexNursingNorm.at(
+          'Sections 4.6, 4.13.1 and 5.5, PDF pages 6 to 8: a nurse has a degree and a licence that the state has registered',
+          2026,
+          'The rule for the whole country. It names no number of years. Technicians of nursing do part of the work with a diploma of upper secondary school',
+        ),
+        method.trainingByLaw,
+      ),
+    ),
     byIsco: by.jobs.byIsco.of(
       {
         '1': 1_989_861,
@@ -439,7 +466,14 @@ export const mexico = countryModel({
     ),
     countryOwnsAbroadIn: estimatedBy(method.currencySharesFilled),
     countryOwesAbroadIn: estimatedBy(method.currencySharesFilled),
-    agreements: table.abroad.agreements.MEX,
+    agreements: joined(
+      by.abroad.agreements.nzTradeAgreements.of({ cptpp: 2018 }, 2026),
+      by.abroad.agreements.ecTradeAgreements.of({ eu_mexico: 2000 }, 2026),
+      by.abroad.agreements.ukPreferentialTariffs.of({ uk_mexico: 2021 }, 2026),
+      by.abroad.agreements.usaCustomsAgreements.of({ usmca: 2020 }, 2026, {
+        note: 'United States-Mexico-Canada Agreement (USMCA/CUSMA/T-MEC): free trade in goods.',
+      }),
+    ),
   },
 
   links: {

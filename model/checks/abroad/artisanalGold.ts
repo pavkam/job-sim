@@ -25,5 +25,7 @@ export const artisanalGold: readonly Check[] = [
     'researcher-3',
     '2026-12-29',
     'Re-read: executive summary, "ASM accounts for about 31% of total gold production".',
-  ).of({ GHA: 'whole' }),
+  )
+    .own()
+    .of({ GHA: 'whole' }),
 ];

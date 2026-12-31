@@ -358,24 +358,10 @@ export const comoros = countryModel({
       { other: 0.5368, EUR: 0.04978, USD: 0.4134 },
       2025,
     ),
-    agreements: joined(
-      by.abroad.agreements.wtoRta.of({ afcfta: 2019, comesa: 1994, sadc: 2000 }, 2026, {
-        at: words(
-          'Export of all agreements, sheet 1, RTA ID ',
-          { afcfta: '1086,', comesa: '121,', sadc: '45,' },
-          ' columns Current signatories, Type and Entry into Force',
-        ),
-        note: {
-          afcfta: 'African Continental Free Trade Area (AfCFTA): free trade in goods.',
-          comesa: 'Common Market for Eastern and Southern Africa (COMESA): a customs union.',
-          sadc: 'Southern African Development Community (SADC): free trade in goods.',
-        },
-      }),
-      by.abroad.agreements.ecTradeAgreements.of(
-        { eu_eastern_and_southern_africa_states: 2019 },
-        2026,
-        { note: note.inTradeAgreement65 },
-      ),
+    agreements: by.abroad.agreements.ecTradeAgreements.of(
+      { eu_eastern_and_southern_africa_states: 2019 },
+      2026,
+      { note: note.inTradeAgreement16 },
     ),
   },
 

@@ -412,53 +412,6 @@ export const moldova = countryModel({
     countryOwnsAbroadIn: estimatedBy(method.currencySharesFilled),
     countryOwesAbroadIn: estimatedBy(method.currencySharesFilled),
     agreements: joined(
-      by.abroad.agreements.wtoRta.of(
-        {
-          armenia_moldova: 1995,
-          cefta: 2007,
-          cis_free_trade: 2012,
-          efta_moldova: 2024,
-          guam: 2003,
-          kyrgyzstan_moldova: 1996,
-          moldova_azerbaijan: 1996,
-          turkey_moldova: 2016,
-          ukraine_moldova: 2005,
-        },
-        2026,
-        {
-          at: words(
-            'Export of all agreements, sheet 1, RTA ID ',
-            {
-              armenia_moldova: '49,',
-              cefta: '4,',
-              cis_free_trade: '762,',
-              efta_moldova: '1154,',
-              guam: '620,',
-              kyrgyzstan_moldova: '102,',
-              moldova_azerbaijan: '1339,',
-              turkey_moldova: '931,',
-              ukraine_moldova: '574,',
-            },
-            ' columns Current signatories, Type and Entry into Force',
-          ),
-          note: words(
-            '',
-            {
-              armenia_moldova: 'Armenia - Moldova, Republic of:',
-              cefta: 'Central European Free Trade Agreement (CEFTA) 2006:',
-              cis_free_trade:
-                'Treaty on a Free Trade Area between members of the Commonwealth of Independent States (CIS):',
-              efta_moldova: 'EFTA - Moldova, Republic of:',
-              guam: 'GUAM:',
-              kyrgyzstan_moldova: 'Kyrgyz Republic - Moldova, Republic of:',
-              moldova_azerbaijan: 'Moldova, Republic of - Azerbaijan:',
-              turkey_moldova: 'Türkiye - Moldova, Republic of:',
-              ukraine_moldova: 'Ukraine - Moldova, Republic of:',
-            },
-            ' free trade in goods.',
-          ),
-        },
-      ),
       by.abroad.agreements.ecTradeAgreements.of({ eu_moldova: 2014 }, 2026, {
         at: 'Table "Agreements in place"; policy.trade.ec.europa.eu/eu-trade-relationships-country-and-region/countries-and-regions/moldova_en, "Since the Agreement\'s provisional application since September 2014"',
       }),

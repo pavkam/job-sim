@@ -506,7 +506,23 @@ export const republicOfKorea = countryModel({
         ),
       },
     ),
-    agreements: table.abroad.agreements.KOR,
+    agreements: joined(
+      by.abroad.agreements.ecTradeAgreements.of({ eu_korea: 2011 }, 2026, {
+        at: 'Table "Agreements in place"; policy.trade.ec.europa.eu/eu-trade-relationships-country-and-region/countries-and-regions/south-korea_en, "provisionally applied since July 2011"',
+        note: 'EU - Korea: free trade in goods.',
+      }),
+      by.abroad.agreements.nzTradeAgreements.of({ korea_new_zealand: 2015 }, 2026, {
+        at: 'www.mfat.govt.nz/en/trade/free-trade-agreements/free-trade-agreements-in-force/korea-new-zealand-free-trade-agreement/overview, "in force since 20 December 2015"',
+        note: 'Korea, Republic of - New Zealand: free trade in goods.',
+      }),
+      by.abroad.agreements.usaCustomsAgreements.of({ korea_usa: 2012 }, 2026, {
+        at: 'www.cbp.gov/trade/free-trade-agreements/korea, "went into effect on March 15, 2012"',
+        note: 'Korea, Republic of - United States: free trade in goods.',
+      }),
+      by.abroad.agreements.ukPreferentialTariffs.of({ uk_korea: 2021 }, 2026, {
+        note: 'United Kingdom - Korea, Republic of: free trade in goods. Lower customs that began on 1 January 2021 are in the law since the evening before.',
+      }),
+    ),
   },
 
   links: {

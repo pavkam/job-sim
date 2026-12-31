@@ -28,6 +28,8 @@ export interface Work {
   readonly pricesGainKept: number;
   /** What buyers pay people who fell back on informal work and no longer spend at companies, dollars a year (informal.ts). */
   readonly informalNet: number;
+  /** The same by kind of business, where a rule says who they took it from (startingOwn.ts). Without it they take it as households buy. */
+  readonly informalNetIn?: ArrayLike<number> | undefined;
   /** What companies pay less for the same work because more people look for it, dollars a year. */
   readonly paySaved: number;
 }

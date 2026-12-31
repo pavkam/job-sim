@@ -397,18 +397,6 @@ export const senegal = countryModel({
         ),
       },
     ),
-    agreements: by.abroad.agreements.wtoRta.of({ afcfta: 2019, ecowas: 1995, waemu: 2000 }, 2026, {
-      at: words(
-        'Export of all agreements, sheet 1, RTA ID ',
-        { afcfta: '1086,', ecowas: '36,', waemu: '97,' },
-        ' columns Current signatories, Type and Entry into Force',
-      ),
-      note: {
-        afcfta: 'African Continental Free Trade Area (AfCFTA): free trade in goods.',
-        ecowas: 'Economic Community of West African States (ECOWAS): a customs union.',
-        waemu: 'West African Economic and Monetary Union (WAEMU): a customs union.',
-      },
-    }),
   },
 
   links: {

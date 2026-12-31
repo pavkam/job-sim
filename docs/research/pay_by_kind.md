@@ -27,4 +27,5 @@ By somebody who did not enter the numbers: `scripts/data/check_kind_shares.mjs`.
 - **In government nobody can work for themselves.** In 17 countries the surveys have more than 5% there, the most in Burkina Faso (54%) and Timor-Leste (39%). They are open.
 - Beside the national accounts, 360 of 493 numbers for people who work for themselves agree within 5 points, in 35 countries. They are furthest apart in property (11 points on average) and farming (8), and we did not find out why.
 - **Pay holds**: 948 of 975 are within 5 points of the OECD's table by industry. So does capital: 851 of 869 are within 5%, Italy, Hungary and the Netherlands have the rest. Both come from the same statistical offices, so this checks our reading more than the truth.
-- 838 numbers have no second table yet: pay in countries that report only to the United Nations, and capital in Cyprus, Malta and Norway.
+- **Kinds published only together**, for example all factories, get the number of their group. All 1,016 for people who work for themselves agree with the ILO's tables read again, and all 881 for pay that rest on the accounts at the United Nations agree with those. That each kind in a group is like the group stays a guess.
+- 838 of the published numbers have no second table yet: pay in countries that report only to the United Nations, and capital in Cyprus, Malta and Norway.

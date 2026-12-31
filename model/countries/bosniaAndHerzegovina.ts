@@ -411,32 +411,9 @@ export const bosniaAndHerzegovina = countryModel({
     ),
     countryOwnsAbroadIn: estimatedBy(method.currencySharesFilled),
     countryOwesAbroadIn: estimatedBy(method.currencySharesFilled),
-    agreements: joined(
-      by.abroad.agreements.wtoRta.of(
-        { cefta: 2007, efta_bosnia_and_herzegovina: 2015, turkey_bosnia_and_herzegovina: 2021 },
-        2026,
-        {
-          at: words(
-            'Export of all agreements, sheet 1, RTA ID ',
-            {
-              cefta: '4,',
-              efta_bosnia_and_herzegovina: '740,',
-              turkey_bosnia_and_herzegovina: '1177,',
-            },
-            ' columns Current signatories, Type and Entry into Force',
-          ),
-          note: words(
-            '',
-            {
-              cefta: 'Central European Free Trade Agreement (CEFTA) 2006:',
-              efta_bosnia_and_herzegovina: 'EFTA - Bosnia and Herzegovina:',
-              turkey_bosnia_and_herzegovina: 'Türkiye - Bosnia and Herzegovina:',
-            },
-            ' free trade in goods.',
-          ),
-        },
-      ),
-      by.abroad.agreements.ecTradeAgreements.of({ eu_bosnia_and_herzegovina: 2015 }, 2026),
+    agreements: by.abroad.agreements.ecTradeAgreements.of(
+      { eu_bosnia_and_herzegovina: 2015 },
+      2026,
     ),
   },
 
@@ -452,6 +429,7 @@ export const bosniaAndHerzegovina = countryModel({
         { at: 'IMF DIP, BIH, reported, OTWD_D_NETAL_FALL_ALL, counterpart {cell}, 2025', note: '' },
       ),
     ),
+    profitsControlledFrom: table.links.profitsControlledFrom.BIH,
   },
 
   // What the country makes

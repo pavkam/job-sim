@@ -400,15 +400,17 @@ export const onHealth: readonly Check[] = [
     'developer-2',
     '2026-12-29',
     'Worked out again from the words of the method by someone who did not enter it',
-  ).with(['value', 'off'], {
-    GUM: [0.0713279, 0],
-    HKG: [0.0713279, 0],
-    MAC: [0.0713279, 0],
-    NCL: [0.0713279, 0],
-    PRI: [0.0395382, 0],
-    PYF: [0.0713279, 0],
-    TWN: [0.0713279, 0],
-  }),
+  )
+    .own()
+    .with(['value', 'off'], {
+      GUM: [0.0713279, 0],
+      HKG: [0.0713279, 0],
+      MAC: [0.0713279, 0],
+      NCL: [0.0713279, 0],
+      PRI: [0.0395382, 0],
+      PYF: [0.0713279, 0],
+      TWN: [0.0713279, 0],
+    }),
   check(
     'second_source',
     'no_second_source',

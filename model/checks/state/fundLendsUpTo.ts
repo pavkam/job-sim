@@ -9,5 +9,7 @@ export const fundLendsUpTo: readonly Check[] = [
     '2026-12-30',
     'Another paper reports the same limit from the same decree.',
     from.kwtDecree2026B,
-  ).with(['value', 'off', 'year'], { KWT: [0.1, 0, 2026] }),
+  )
+    .own()
+    .with(['value', 'off', 'year'], { KWT: [0.1, 0, 2026] }),
 ];

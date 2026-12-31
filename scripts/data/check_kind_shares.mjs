@@ -5,11 +5,13 @@
 // Writes checks, no facts.
 // Run: node scripts/data/check_kind_shares.mjs (RESUME=1 reuses the downloads in data/raw/check_kinds, DRY=1 writes nothing)
 import { existsSync, mkdirSync, readFileSync } from 'node:fs';
+import { execFileSync } from 'node:child_process';
 import { gunzipSync } from 'node:zlib';
 import { keep, records } from '../world/records.mjs';
 import { parseLine } from './lib/csv.mjs';
 import { curl } from './lib/download.mjs';
 import { readTable } from './lib/tables.mjs';
+import { codesByName } from './lib/undata.mjs';
 
 const READ = '2026-12-31';
 const WHO = 'researcher-2';
@@ -18,9 +20,9 @@ const [OWN, PAY, CAPITAL] = ['sector_self_employed_share', 'sector_pay_share', '
 const OECD = 'https://sdmx.oecd.org/public/rest/data/OECD.SDD.NAD,DSD_NAMAIN10@';
 const ILO = 'https://rplumber.ilo.org/data/indicator/?type=code&sex=SEX_T&timefrom=2015&format=.csv.gz&id=EMP_TEMP_SEX_STE_';
 mkdirSync(RAW, { recursive: true });
-function fetched(name, url) {
+function fetched(name, url, ...more) {
   if (!(process.env.RESUME === '1' && existsSync(RAW + name))) {
-    curl(['-g', '-sS', '-L', '--fail', '--max-time', '400', '-o', RAW + name, url]);
+    curl(['-g', '-sS', '-L', '--fail', '--max-time', '400', ...more, '-o', RAW + name, url]);
   }
   return readFileSync(RAW + name);
 }
@@ -43,7 +45,8 @@ const survey = Object.fromEntries(['EC2', 'ECO'].map((level) => {
 const KINDS = Object.fromEntries(readTable('data/taxonomy/sectors.csv').map((row) => [row.id, row.isic4.split(';')]));
 const ALL = Object.values(KINDS).flat();
 /** The divisions behind a code of the OECD, such as C, C10T12 or M69_70. */
-function divisions(code) {
+function divisions(whole) {
+  const code = whole.replace(/_[A-Z]/g, '_');
   const own = ALL.filter((d) => d[0] === code[0]);
   return code.length === 1 ? own : code.slice(1).split('_').flatMap((part) => {
     const [from, to = from] = part.split('T').map(Number);
@@ -52,8 +55,8 @@ function divisions(code) {
 }
 const CODES = [...new Set([...added.keys(), ...workers.keys()].map((id) => id.split('|')[3]))].filter((code) => /^[A-U](\d\d(T\d\d|_\d\d)?)?$/.test(code)).map((code) => ({ code, holds: divisions(code) })).filter(({ holds }) => holds.length > 0).sort((a, b) => b.holds.length - a.holds.length);
 /** One amount over another for exactly this kind of business. Households and bodies of many states (T, U) may be missing. */
-function over(top, bottom, kind) {
-  const left = new Set(KINDS[kind]);
+function over(top, bottom, held) {
+  const left = new Set(held);
   let [a, b] = [0, 0];
   for (const { code, holds } of CODES) {
     if (holds.every((d) => left.has(d)) && top(code) !== undefined && bottom(code) !== undefined) {
@@ -68,7 +71,11 @@ function over(top, bottom, kind) {
 const nearest = (year, find) => [0, -1, 1, -2, 2].map((step) => ({ year: Number(year) + step, value: find(Number(year) + step) })).find(({ value }) => value !== undefined);
 const from = (table, iso3, year, item) => (code) => table.get([iso3, year, item, code].join('|'));
 
-const facts = (await records('facts')).filter((f) => f.quality === 'measured' && [OWN, PAY, CAPITAL].includes(f.indicator));
+/** Kinds of business that are published only together share the number of their group. Its divisions stand in the place of the record. */
+const isOfGroup = (f) => f.method_id === 'm_kind_pay_group';
+const codesOf = (f) => f.locator.match(/(?:ISIC rev\. 4|NACE|activities) (.*), \d{4}/)[1].split(' ');
+const held = (f) => (isOfGroup(f) ? codesOf(f).flatMap(divisions) : KINDS[f.category]);
+const facts = (await records('facts')).filter((f) => (f.quality === 'measured' || isOfGroup(f)) && [OWN, PAY, CAPITAL].includes(f.indicator));
 const checks = [];
 const tally = {};
 const look = (f, check, result, note, second) => {
@@ -85,7 +92,7 @@ const points = (a, b) => Math.abs(a - b) * 100;
 function again(f) {
   const cells = survey[f.locator.includes('EC2') ? 'EC2' : 'ECO'];
   let [own, staff, empty] = [0, 0, false];
-  for (const code of f.locator.match(/ISIC rev\. 4 (.*), \d{4}/)[1].split(' ')) {
+  for (const code of codesOf(f)) {
     const cell = (who) => cells.get([f.iso3, f.year, code, who].join('|'));
     const [self, employees] = [cell('SLF'), cell('EES')];
     const rest = Math.max(0, (cell('TOTAL') ?? 0) - (self ?? 0) - (employees ?? 0) - (cell('X') ?? 0));
@@ -102,14 +109,46 @@ for (const f of facts.filter((row) => row.indicator === OWN)) {
   if (f.category === 'public_admin' && f.value > 0.05) {
     look(f, 'range', 'differs_open', 'Nobody can work for themselves as a public authority, so the survey probably counts some people in the wrong place');
   }
-  const near = nearest(f.year, (year) => ['PS', 'JB'].map((unit) => over(from(workers, f.iso3, year, 'SELF' + unit), from(workers, f.iso3, year, 'EMP' + unit), f.category)).find((v) => v !== undefined));
+  const near = nearest(f.year, (year) => ['PS', 'JB'].map((unit) => over(from(workers, f.iso3, year, 'SELF' + unit), from(workers, f.iso3, year, 'EMP' + unit), held(f))).find((v) => v !== undefined));
   if (near) {
     const close = points(f.value, near.value) <= 5;
     look(f, 'second_source', close ? 'agrees' : 'differs_open', close ? 'National accounts' + another(f, near) + ', within 5 points' : 'The national accounts' + unlike(f, near), { source: 'oecd_accounts_by_industry', ...near });
   }
 }
+/** What countries report to the United Nations: pay (D.1) and value added (B.1g) of each section, the newest series of a year. */
+const reported = new Map();
+const nameOf = codesByName(readTable('data/taxonomy/countries.csv').map((row) => [row.name, row.iso3]));
+for (const year of new Set(facts.filter((f) => f.source_id === 'undata_pay').map((f) => f.year))) {
+  const name = 'un26_' + year + '.zip';
+  fetched(name, 'https://data.un.org/legacy/Handlers/DownloadHandler.ashx?DataMartId=SNA&Format=csv&DataFilter=group_code:206;fiscal_year:' + year, '-e', 'https://data.un.org/Data.aspx?d=SNA');
+  for (const row of rows(execFileSync('unzip', ['-p', RAW + name], { encoding: 'utf8', maxBuffer: 1e9 }))) {
+    const code = nameOf(row['Country or Area'] ?? '');
+    const section = /\(([A-U](?:\s*\+\s*[A-U])*)\)$/.exec(row['Sub Item'] ?? '')?.[1].replace(/\s/g, '');
+    const item = { 'D.1': 'paid', 'B.1g': 'added' }[row['SNA93 Item Code']];
+    if (code && section && item && row.Value !== '') {
+      const at = [code, year, section].join('|');
+      const series = reported.get(at) ?? reported.set(at, new Map()).get(at);
+      series.set(Number(row.Series), { ...series.get(Number(row.Series)), [item]: Number(row.Value) });
+    }
+  }
+}
+/** Pay over value added in the newest series that has both for every section of the group. */
+function reportedShare(f) {
+  const read = (section) => reported.get([f.iso3, f.year, section].join('|'));
+  const parts = read(codesOf(f).join('+')) ? [read(codesOf(f).join('+'))] : codesOf(f).map((section) => read(section) ?? new Map());
+  const series = [...parts[0].keys()].sort((a, b) => b - a).find((one) => parts.every((part) => part.get(one)?.paid !== undefined && part.get(one)?.added !== undefined));
+  const sum = (item) => parts.reduce((all, part) => all + part.get(series)[item], 0);
+  return series === undefined ? undefined : sum('paid') / sum('added');
+}
 for (const f of facts.filter((row) => row.indicator === PAY)) {
-  const near = nearest(f.year, (year) => over(from(paid, f.iso3, year, 'paid'), from(added, f.iso3, year, 'added'), f.category));
+  if (f.source_id === 'undata_pay' && isOfGroup(f)) {
+    const value = reportedShare(f);
+    if (value !== undefined) {
+      const same = points(f.value, value) <= 0.5;
+      look(f, 'source_reread', same ? 'agrees' : 'differs_open', same ? 'The same table of the United Nations read again, with other code' : 'The same table of the United Nations read again gives another number, and we did not find out why', { source: 'undata_pay', year: f.year, value });
+    }
+  }
+  const near = nearest(f.year, (year) => over(from(paid, f.iso3, year, 'paid'), from(added, f.iso3, year, 'added'), held(f)));
   if (near) {
     const close = points(f.value, near.value) <= 5;
     look(f, 'second_source', close ? 'agrees' : 'differs_open', close ? 'The tables of the OECD by industry' + another(f, near) + ', within 5 points. Both come from the same statistical office' : 'The tables of the OECD by industry' + unlike(f, near), { source: 'oecd_accounts_by_industry', ...near });

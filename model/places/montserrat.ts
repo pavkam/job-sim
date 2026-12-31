@@ -72,10 +72,6 @@ export const montserrat = placeOnMap({
 
   // Trade, and what is owned abroad
 
-  abroad: {
-    agreements: by.abroad.agreements.wtoRta.of({ caricom: 1974 }, 2026),
-  },
-
   links: {
     ownsCompaniesIn: joined(
       by.links.ownsCompaniesIn.imfDip.of({ other: 124_900 }, 2025, {

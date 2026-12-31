@@ -475,6 +475,7 @@ export const bulgaria = countryModel({
       ),
     ),
     ownsCompaniesIn: table.links.ownsCompaniesIn.BGR,
+    profitsControlledFrom: table.links.profitsControlledFrom.BGR,
   },
 
   // What the country makes

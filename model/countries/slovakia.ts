@@ -524,6 +524,7 @@ export const slovakia = countryModel({
         { at: 'IMF DIP, SVK, reported, OTWD_D_NETAL_FALL_ALL, counterpart {cell}, 2025', note: '' },
       ),
     ),
+    profitsControlledFrom: table.links.profitsControlledFrom.SVK,
   },
 
   // What the country makes

@@ -1,0 +1,193 @@
+/**
+ * Who starts for oneself for want of a job, by kind of business and by the group they come from, month by month. trying.ts holds the rule for
+ * one kind. All who work alone in a kind share what they earn together, which ownIncome.ts says, so nobody's money is made here. Behind
+ * the switch `starting`. Design: docs/model/own-business.md, "The tie-in".
+ */
+import { sumOf } from './numbers';
+import { beginTrying, type TryingSetup } from './trying';
+import { beginTryingNow } from './tryingNow';
+
+/** Whose customers newcomers take: only those of others who work alone, or everybody's in the kind. */
+export const SHARED = ['who works alone', 'everybody'] as const;
+export type Shared = (typeof SHARED)[number];
+
+export interface StartingKind {
+  /** Who works alone there at the start, by group. */
+  readonly people: readonly number[];
+  /** What one of them earns there, and what a job pays there by group, dollars a month. */
+  readonly earns: number;
+  readonly job: readonly number[];
+  /** What it costs to start, dollars. */
+  readonly cost: number;
+  /** What places with a staff sell for each dollar that who works alone sells. */
+  readonly places: number;
+}
+
+export interface StartingMonth {
+  /** By group, what looking for a job is worth more or less than at the start, a part of what a job paid. */
+  readonly looking: ArrayLike<number>;
+  /** The same as at the start, a part of what a job paid. */
+  readonly looking0: ArrayLike<number>;
+  /** By kind, what all who work alone would earn together against the start if nobody had come or gone. */
+  readonly earned: ArrayLike<number>;
+  /** By group, how many could start this month because they have no job. */
+  readonly could: ArrayLike<number>;
+}
+
+export interface StartingNow {
+  /** By group: how many have come more than there were at the start, and how many fewer are there. */
+  readonly came: Float64Array;
+  readonly left: Float64Array;
+  /** What those who came earn, by group, and what it takes from those who were there and from places, dollars a year. */
+  readonly earn: Float64Array;
+  readonly fromOthers: Float64Array;
+  readonly fromPlaces: number;
+  /** The same by kind of business. */
+  readonly fromPlacesIn: Float64Array;
+}
+
+/** What looking for work is worth is right to twelve digits. Nobody starts for less than that. */
+const SEEN = 1e-10;
+/** What all who work alone in a kind earn together is never taken for less than this part of the start. */
+const LEAST = 1e-3;
+
+/** What a month is worth without the business where a try is worth just what it costs, and those who are there earn `earns`. */
+export function worthWithout(
+  setup: TryingSetup,
+  { earns, cost }: { earns: number; cost: number },
+): number {
+  const trying = beginTrying(setup);
+  // The more a month is worth without it, the more those earn who stay. Below the lowest one here everybody would start.
+  let [low, high] = [-cost, earns];
+  for (let i = 0; i < 60; i++) {
+    const without = (low + high) / 2;
+    const few =
+      trying.averageAt({ cost, without }) === 0 ||
+      trying.settle({ cost, without, customers: 1 }).eachEarns < earns;
+    [low, high] = few ? [without, high] : [low, without];
+  }
+  return high;
+}
+
+/** What being one's own master is worth to people: the same dollars whatever happens to jobs, or the same part of what they have without it. */
+export const TASTES = ['in dollars', 'as a part'] as const;
+export type Taste = (typeof TASTES)[number];
+
+export function beginStarting(
+  setup: TryingSetup,
+  shared: Shared,
+  all: readonly StartingKind[],
+  taste: Taste = 'in dollars',
+) {
+  const groups = all[0]?.people.length ?? 0;
+  const zeros = (): Float64Array => new Float64Array(groups);
+  const inGroup = zeros().map((_, g) => all.reduce((sum, { people }) => sum + people[g]!, 0));
+  const kinds = all.map(kind => {
+    const count = sumOf(kind.people);
+    if (!(count > 0) || !(kind.earns > 0) || !(kind.cost > 0)) {
+      return undefined;
+    }
+    const without = worthWithout(setup, kind);
+    const start = { cost: kind.cost, without, customers: count * kind.earns };
+    const { average } = beginTrying(setup).settle(start);
+    const sellers = start.customers / average;
+    const beside = shared === 'everybody' ? kind.places * sellers : 0;
+    const now = { ...start, customers: average * (sellers + beside), beside };
+    return {
+      ...kind,
+      count,
+      without,
+      now,
+      sellers,
+      average,
+      trying: beginTryingNow(setup, now),
+      came: zeros(),
+      there: 0,
+    };
+  });
+  return {
+    /** Ends a month. */
+    month({ looking, looking0, earned, could }: StartingMonth): StartingNow {
+      const [came, left, earn, fromOthers] = [zeros(), zeros(), zeros(), zeros()];
+      const fromPlacesIn = new Float64Array(kinds.length);
+      kinds.forEach((kind, s) => {
+        if (!kind) {
+          return;
+        }
+        const { people, job, count, trying, sellers } = kind;
+        let [moved, had] = [0, 0];
+        for (let g = 0; g < groups; g++) {
+          const pay = (people[g]! / count) * job[g]!;
+          had += pay * looking0[g]!;
+          moved += Math.abs(looking[g]!) > SEEN ? pay * looking[g]! : 0;
+        }
+        // In dollars it is the same step whoever values it. As a part, what they have without it can fall to nothing but never below.
+        const without =
+          taste === 'in dollars' || !(had > 0)
+            ? kind.without + moved
+            : kind.without * (1 + moved / had);
+        // Whoever has no job looks where people of their group work alone.
+        const from = zeros().map((_, g) =>
+          inGroup[g]! > 0 ? (could[g]! * people[g]!) / inGroup[g]! : 0,
+        );
+        // Where costs that run on are more than what customers bring, all together earn less than nothing. Then nobody starts, and who has
+        // something better goes. A try is worth next to nothing already, so it needs no number below that.
+        const all0 = Math.max(LEAST, earned[s]!);
+        const customers = kind.now.customers * all0;
+        const free = trying.month(
+          { ...kind.now, without, customers },
+          trying.quiet.starts + sumOf(from),
+        );
+        // Fewer give up too, and who doesn't look for work isn't among those without a job. So all who are there more come from these.
+        const before = Math.max(0, kind.there);
+        const most = before + sumOf(from);
+        // The good ones may go while others try. Then more people sell less together, and only as many count as came as sell what an average
+        // one does: the rest stand in for those who went.
+        const extra = Math.min(free.there, free.sellers);
+        const kept = extra > most ? most / extra : 1;
+        if (kept < 1) {
+          trying.keep(kept);
+        }
+        const now = {
+          there: extra * kept,
+          sellers: free.sellers * kept,
+          average:
+            kept < 1 ? customers / (sellers + kind.now.beside + free.sellers * kept) : free.average,
+        };
+        const there = Math.max(0, now.there);
+        if (there > before && sumOf(from) > 0) {
+          const each = (there - before) / sumOf(from);
+          kind.came = kind.came.map((one, g) => one + from[g]! * each);
+        } else if (before > 0) {
+          kind.came = kind.came.map(one => (one * there) / before);
+        }
+        kind.there = now.there;
+        const all = sumOf(kind.came);
+        // Those who came sell this much, in average sellers. Below 0 only where fewer are there than at the start.
+        const sold = all > 0 ? 12 * now.average * now.sellers : 0;
+        const lose = all > 0 ? 12 * (kind.average * all0 - now.average) * sellers : 0;
+        fromPlacesIn[s] = sold - lose;
+        for (let g = 0; g < groups; g++) {
+          came[g]! += kind.came[g]!;
+          left[g]! += (Math.max(0, -now.there) * people[g]!) / count;
+          earn[g]! += all > 0 ? (sold * kind.came[g]!) / all : 0;
+          fromOthers[g]! += (lose * people[g]!) / count;
+        }
+      });
+      return { came, left, earn, fromOthers, fromPlaces: sumOf(fromPlacesIn), fromPlacesIn };
+    },
+    /** By group, the part of those who came that is still there after some found a job, fell ill or died. */
+    keep(part: ArrayLike<number>): void {
+      kinds.forEach(kind => {
+        const before = kind ? sumOf(kind.came) : 0;
+        if (kind && before > 0) {
+          kind.came = kind.came.map((one, g) => one * part[g]!);
+          const kept = sumOf(kind.came) / before;
+          kind.there *= kept;
+          kind.trying.keep(kept);
+        }
+      });
+    },
+  };
+}
+export type Starting = ReturnType<typeof beginStarting>;

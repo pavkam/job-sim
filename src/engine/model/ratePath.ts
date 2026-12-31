@@ -1,8 +1,10 @@
 /**
  * How long everybody expects the central bank's rate to stay away from its start: one path, read by lenders, buyers of homes, builders
  * of machines and owners alike. A gap closes as the country's slumps did, and the bank follows its own rule on that way. How long the
- * gap has been open plays no part. Read only under the new rules (NewRules in simulation.ts). See docs/model/expected-path.md.
+ * gap has been open plays a part only where people learn that a rate stays (`learnsToStay`). Read only under the new rules (NewRules in simulation.ts). See docs/model/expected-path.md.
  */
+
+import { beginLastingIncome } from './lastingIncome';
 
 /** What everybody knows of a bank and its country. Rates are shares a year. */
 export interface RateRule {
@@ -24,6 +26,8 @@ export interface RateNow {
   /** How far the bank has gone for it. */
   readonly forGap: number;
   readonly forPrices: number;
+  /** Of `needed`, what people take for lasting (`learnsToStay`). Read only where it is learned. */
+  readonly lasting?: number;
 }
 
 export interface RatePath {
@@ -70,21 +74,44 @@ function pathOf(rate0: number, next: () => number): RatePath {
   };
 }
 
-/** The gap closes, and the bank takes its rate back as its own rule says. */
-export const comesBack: ExpectRate =
-  ({ rate0, floor, gapFades, closesWithin, smoothing }) =>
-  now => {
+/** A part of the gap stays, the rest closes, and the bank follows its own rule on that way. */
+const wayBack =
+  ({ rate0, floor, gapFades, closesWithin, smoothing }: RateRule, lasting: number) =>
+  (now: RateNow): RatePath => {
     const left = Math.exp(-1 / gapFades);
     const lowest = floor - rate0;
-    let { needed, forGap, forPrices } = now;
+    let { forGap, forPrices } = now;
+    let passing = now.needed - lasting;
     return pathOf(rate0, () => {
       const distance = Math.max(lowest, forGap + forPrices);
-      needed *= left;
-      forGap += (needed - forGap) / closesWithin;
+      passing *= left;
+      forGap += (lasting + passing - forGap) / closesWithin;
       forPrices *= smoothing;
       return distance;
     });
   };
+
+/** All of the gap closes, however long it is there, and the bank takes its rate back. */
+export const comesBack: ExpectRate = rule => now => wayBack(rule, 0)(now);
+
+/** What people have learned to take for lasting stays, and only the rest closes. */
+export const isLearned: ExpectRate = rule => now => wayBack(rule, now.lasting ?? 0)(now);
+
+/**
+ * What of the gap people take for lasting. They learn it as whether their own income lasts, over the months that slumps lasted here: more
+ * of it the longer it is there, never more than there is, and nothing of a gap that has closed. By what would close the gap and not by the
+ * rate, which stands still at its floor.
+ */
+export function learnsToStay(gapFades: number) {
+  const learned = beginLastingIncome(gapFades, { lasting: 1, passing: 0 });
+  return {
+    /** Takes in what would close the gap this month. People expect this month's path by what they knew before. */
+    step: (needed: number): void => void learned.step(needed),
+    /** What of this month's gap people take for lasting: what they knew before, and never more than there is now. */
+    lasting: (needed: number): number =>
+      Math.max(Math.min(0, needed), Math.min(Math.max(0, needed), learned.lasting())),
+  };
+}
 
 /** The other end: whatever the rate is today, it stays. */
 export const staysForGood: ExpectRate =

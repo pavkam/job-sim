@@ -43,19 +43,19 @@ export const stateByIsic = {
       }),
     })
     .between(
-      { P: { low: 0.7, high: 1.0 }, Q: { low: 0.0, high: 0.38 } },
+      { P: { low: 0.7, high: 1 }, Q: { low: 0, high: 0.38 } },
       'In nine of ten countries that have a survey too, this way comes that close to it',
     ),
   BGR: list
     .of({ P: 0.93, Q: 0.49 }, 2024)
     .between(
-      { P: { low: 0.75, high: 1.0 }, Q: { low: 0.24, high: 0.73 } },
+      { P: { low: 0.75, high: 1 }, Q: { low: 0.24, high: 0.73 } },
       'In nine of ten countries that have a survey too, this way comes that close to it',
     ),
   CZE: list
     .of({ P: 0.85, Q: 0.58 }, 2024)
     .between(
-      { P: { low: 0.67, high: 1.0 }, Q: { low: 0.34, high: 0.83 } },
+      { P: { low: 0.67, high: 1 }, Q: { low: 0.34, high: 0.83 } },
       'In nine of ten countries that have a survey too, this way comes that close to it',
     ),
   DEU: list
@@ -66,7 +66,7 @@ export const stateByIsic = {
       }),
     })
     .between(
-      { P: { low: 0.48, high: 0.84 }, Q: { low: 0.0, high: 0.37 } },
+      { P: { low: 0.48, high: 0.84 }, Q: { low: 0, high: 0.37 } },
       'In nine of ten countries that have a survey too, this way comes that close to it',
     ),
   DNK: list
@@ -84,7 +84,7 @@ export const stateByIsic = {
   EST: list
     .of({ P: 0.91, Q: 0.63 }, 2024)
     .between(
-      { P: { low: 0.73, high: 1.0 }, Q: { low: 0.38, high: 0.88 } },
+      { P: { low: 0.73, high: 1 }, Q: { low: 0.38, high: 0.88 } },
       'In nine of ten countries that have a survey too, this way comes that close to it',
     ),
   FIN: list
@@ -96,7 +96,7 @@ export const stateByIsic = {
   HRV: list
     .of({ P: 0.82, Q: 0.89 }, 2024)
     .between(
-      { P: { low: 0.64, high: 1.0 }, Q: { low: 0.65, high: 1.0 } },
+      { P: { low: 0.64, high: 1 }, Q: { low: 0.65, high: 1 } },
       'In nine of ten countries that have a survey too, this way comes that close to it',
     ),
   HUN: list
@@ -108,37 +108,37 @@ export const stateByIsic = {
   IRL: list
     .of({ P: 0.82, Q: 0.62 }, 2024)
     .between(
-      { P: { low: 0.64, high: 1.0 }, Q: { low: 0.37, high: 0.86 } },
+      { P: { low: 0.64, high: 1 }, Q: { low: 0.37, high: 0.86 } },
       'In nine of ten countries that have a survey too, this way comes that close to it',
     ),
   ISL: list
     .of({ P: 0.87, Q: 0.82 }, 2024)
     .between(
-      { P: { low: 0.69, high: 1.0 }, Q: { low: 0.57, high: 1.0 } },
+      { P: { low: 0.69, high: 1 }, Q: { low: 0.57, high: 1 } },
       'In nine of ten countries that have a survey too, this way comes that close to it',
     ),
   ITA: list
     .of({ P: 0.85, Q: 0.52 }, 2024)
     .between(
-      { P: { low: 0.66, high: 1.0 }, Q: { low: 0.27, high: 0.77 } },
+      { P: { low: 0.66, high: 1 }, Q: { low: 0.27, high: 0.77 } },
       'In nine of ten countries that have a survey too, this way comes that close to it',
     ),
   LTU: list
     .of({ P: 0.88, Q: 0.66 }, 2024)
     .between(
-      { P: { low: 0.7, high: 1.0 }, Q: { low: 0.41, high: 0.9 } },
+      { P: { low: 0.7, high: 1 }, Q: { low: 0.41, high: 0.9 } },
       'In nine of ten countries that have a survey too, this way comes that close to it',
     ),
   LUX: list
     .of({ P: 0.83, Q: 0.32 }, 2025)
     .between(
-      { P: { low: 0.65, high: 1.0 }, Q: { low: 0.07, high: 0.56 } },
+      { P: { low: 0.65, high: 1 }, Q: { low: 0.07, high: 0.56 } },
       'In nine of ten countries that have a survey too, this way comes that close to it',
     ),
   LVA: list
     .of({ P: 0.95, Q: 0.61 }, 2024)
     .between(
-      { P: { low: 0.76, high: 1.0 }, Q: { low: 0.37, high: 0.86 } },
+      { P: { low: 0.76, high: 1 }, Q: { low: 0.37, high: 0.86 } },
       'In nine of ten countries that have a survey too, this way comes that close to it',
     ),
   NLD: list
@@ -149,13 +149,13 @@ export const stateByIsic = {
       }),
     })
     .between(
-      { P: { low: 0.59, high: 0.96 }, Q: { low: 0.0, high: 0.35 } },
+      { P: { low: 0.59, high: 0.96 }, Q: { low: 0, high: 0.35 } },
       'In nine of ten countries that have a survey too, this way comes that close to it',
     ),
   NOR: list
     .of({ P: 0.81, Q: 0.62 }, 2024)
     .between(
-      { P: { low: 0.63, high: 1.0 }, Q: { low: 0.38, high: 0.87 } },
+      { P: { low: 0.63, high: 1 }, Q: { low: 0.38, high: 0.87 } },
       'In nine of ten countries that have a survey too, this way comes that close to it',
     ),
   PRT: list
@@ -167,7 +167,7 @@ export const stateByIsic = {
   ROU: list
     .of({ P: 0.95, Q: 0.67 }, 2024)
     .between(
-      { P: { low: 0.77, high: 1.0 }, Q: { low: 0.43, high: 0.92 } },
+      { P: { low: 0.77, high: 1 }, Q: { low: 0.43, high: 0.92 } },
       'In nine of ten countries that have a survey too, this way comes that close to it',
     ),
   SVN: list

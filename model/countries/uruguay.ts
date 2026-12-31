@@ -400,51 +400,9 @@ export const uruguay = countryModel({
     rateOfOtherBanks: estimatedBy(method.policyRateAbroad),
     countryOwnsAbroadIn: estimatedBy(method.currencySharesFilled),
     countryOwesAbroadIn: estimatedBy(method.currencySharesFilled),
-    agreements: joined(
-      by.abroad.agreements.wtoRta.of(
-        {
-          efta_mercosur: 2026,
-          laia: 1981,
-          mercosur_egypt: 2017,
-          mercosur_india: 2009,
-          mercosur_israel: 2009,
-          mercosur_sacu: 2016,
-          mercosur: 1991,
-          mexico_uruguay: 2004,
-          ptn: 1973,
-        },
-        2026,
-        {
-          at: words(
-            'Export of all agreements, sheet 1, RTA ID ',
-            {
-              efta_mercosur: '1022,',
-              laia: '135,',
-              mercosur_egypt: '722,',
-              mercosur_india: '520,',
-              mercosur_israel: '521,',
-              mercosur_sacu: '752,',
-              mercosur: '130,',
-              mexico_uruguay: '651,',
-              ptn: '147,',
-            },
-            ' columns Current signatories, Type and Entry into Force',
-          ),
-          note: {
-            efta_mercosur: 'EFTA - MERCOSUR: free trade in goods.',
-            laia: 'Latin American Integration Association (LAIA): lower customs on some goods.',
-            mercosur_egypt: 'MERCOSUR - Egypt: free trade in goods.',
-            mercosur_india: 'MERCOSUR - India: lower customs on some goods.',
-            mercosur_israel: 'MERCOSUR - Israel: free trade in goods.',
-            mercosur_sacu: 'MERCOSUR - SACU: lower customs on some goods.',
-            mercosur: 'Southern Common Market (MERCOSUR): a customs union.',
-            mexico_uruguay: 'Mexico - Uruguay: free trade in goods.',
-            ptn: 'Protocol on Trade Negotiations (PTN): lower customs on some goods.',
-          },
-        },
-      ),
-      by.abroad.agreements.ecMercosurInterim.of({ eu_mercosur: 2026 }, 2026),
-    ),
+    agreements: by.abroad.agreements.ecTradeAgreements.of({ eu_mercosur: 2026 }, 2026, {
+      note: 'EU - MERCOSUR (interim agreement): free trade in goods. Applied for the time being, until every member state has agreed. Most customs fall in steps over years, so little has changed yet.',
+    }),
   },
 
   links: {

@@ -141,10 +141,6 @@ export const eritrea = placeOnMap({
       { other: 0.1914, EUR: 0.05322, USD: 0.7554 },
       2025,
     ),
-    agreements: by.abroad.agreements.wtoRta.of({ comesa: 1994 }, 2026, {
-      at: 'Export of all agreements, sheet 1, RTA ID 121, columns Current signatories, Type and Entry into Force',
-      note: note.inTradeAgreement13,
-    }),
   },
 
   links: {

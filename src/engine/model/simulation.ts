@@ -6,8 +6,11 @@ import type { Currency } from './currency';
 import type { Earnings } from './earnings';
 import type { PayEnd } from './kindPayNow';
 import type { BankAbroad, MoneyTold } from './money';
+import type { StartingEnd } from './startingOwnOf';
 import type { Closes } from './parts/ends';
 import type { Away, TradeMoved } from './pull';
+import type { SizeEnds } from './companySizes';
+import type { ProfitGoes } from './wantsToOwn';
 import type { WorthNow, WorthTold } from './worth';
 
 /** What other countries do to this one, month by month. Used by the world run. */
@@ -41,6 +44,8 @@ export interface Simulation {
   away(): Away;
   /** What leaves for owners abroad, compared with the start, dollars a year, after the last step. */
   profitsSent(): number;
+  /** What companies here pay abroad for machines that took over work, dollars a year, after the last step. 0 under today's rules. */
+  machinesPaid(): number;
   /** Its money, and what others hear of it after the last step. */
   readonly currency: Currency;
   moneyTold(): MoneyTold;
@@ -56,9 +61,21 @@ export interface Simulation {
   /**
    * By group and month, index 0 stays empty: who looks for work, by their old group, and the places filled. Then who came into a group from
    * the pool of others, less who left it: as the run moved them, and as pay by kind of work counted on.
+   * Then what is left of what each earns who works alone, and the part of them that is still there. Last who is out of work, those of normal
+   * times too, and who starts for want of a job this month, below 0 where more give up.
    */
   market(): Readonly<
-    Record<'seeking' | 'filled' | 'cameIn' | 'cameInByPay', readonly Float64Array[]>
+    Record<
+      | 'seeking'
+      | 'filled'
+      | 'cameIn'
+      | 'cameInByPay'
+      | 'ownEach'
+      | 'ownStill'
+      | 'outOfWork'
+      | 'started',
+      readonly Float64Array[]
+    >
   >;
   /** For proofs: who is counted there in a month. */
   earnKinds(run: Run, month: number): ReturnType<Earnings['kinds']>;
@@ -80,8 +97,11 @@ export interface Missing {
  * set is live.
  */
 export interface NewRules {
-  /** What people expect of the bank's rate: to come back as the gap closes, or to stay as it is today. */
-  readonly rate?: 'comes back' | 'stays';
+  /**
+   * What people expect of the bank's rate: to come back as the gap closes, to stay as it is today, or the first at the start and more and
+   * more of the second the longer the gap is there.
+   */
+  readonly rate?: 'comes back' | 'stays' | 'is learned';
   /** Whom the bank counts as idle: all of them, and not only those for whom machines stand ready. */
   readonly bankCounts?: 'all idle';
   /**
@@ -94,6 +114,11 @@ export interface NewRules {
    * least (parts/ends.ts). Until they take it for lasting, workers go by what is measured for a passing one, and owners save it.
    */
   readonly lasting?: 'alike' | 'pile up';
+  /**
+   * People save until they own as many years of their income as today and spend what is too much (ownBook.ts), in place of `lasting`, which
+   * isn't read then. Who gets a dollar of profit has two ends. Only where a country has every fact (wantsToOwn.ts).
+   */
+  readonly wants?: ProfitGoes;
   /** How the bank's rate reaches what companies invest: through what capital costs (capitalPerPlace.ts). Only with `rate`, whose path it reads. */
   readonly investment?: 'by what capital costs';
   /**
@@ -131,14 +156,38 @@ export interface NewRules {
   readonly closing?: 'whole places';
   /**
    * A kind of business hires one for one while customers wait, people are free and one more of them pays (hiringNow.ts). Without it, more
-   * customers bring as few people as fewer customers cost, and the rest of them wait for good. Not together with `closing` yet.
+   * customers bring as few people as fewer customers cost, and the rest of them wait for good.
    */
   readonly hiring?: 'where customers wait';
+  /**
+   * After a loss banks take staff back where one more pays, as well as the few kinds whose accounts leave a place nothing. Nobody knows what
+   * a place costs there, so there are two ends. Without it they wait for places that nobody builds. Only with `closing` and `hiring`.
+   */
+  readonly uncounted?: 'take staff back';
+  /**
+   * Whose debts fail goes by the size of companies: small ones close often and owe little, large ones hardly ever close and owe most
+   * (companySizes.ts). Nobody has counted who owes the bonds and what landlords owe, how often large ones close elsewhere and why, so each
+   * has two ends. Only told, nothing in a run reads it. Only with `closing`.
+   */
+  readonly debtsBySize?: SizeEnds;
   /**
    * What each kind of work pays: what a new job there is worth to who takes it and to who offers it, and who else looks for it
    * (kindPayNow.ts), in place of one curve for all by how many are out of work. The ends of what theory leaves open come from outside.
    */
   readonly payOfWork?: PayEnd;
+  /**
+   * People who work for themselves leave for a job that is worth more, and give up where they earn less than they have without work
+   * (ownLeaves.ts). This is the end at which the most of them leave, and without it nobody does. Farmers stay until it is known how much of
+   * a harvest households make. Only with `payOfWork` and `ownEarns`, which say what a job and what their own work is worth. Not together
+   * with `closing` or `hiring` yet.
+   */
+  readonly ownLeaves?: 'for what is worth more';
+  /**
+   * People without a job start for themselves as long as a try is worth what it costs, and give up once it brings less than what they have
+   * without it (startingOwn.ts). More of them share the same customers. It takes the place of the way into informal work. Only with `payOfWork`
+   * and `ownEarns`, and not together with `ownLeaves`, `closing` or `hiring` yet.
+   */
+  readonly starting?: StartingEnd;
   /**
    * How many places in child care are wanted: a child needs one while all its parents work (careBought.ts). No fact says how many children
    * stay at home with a parent who lost the job, so there are two ends. Only where a country has every fact, which the run tells.
@@ -149,6 +198,16 @@ export interface NewRules {
    * (buildingsStandOf.ts). Without it, a home is gone with the job of who managed it.
    */
   readonly buildings?: 'stand without staff';
+  /**
+   * Who gets what companies pay abroad for machines: those who make them, and the buyer owes it (docs/model/machines-abroad.md). Without it,
+   * the money leaves the country and arrives nowhere.
+   */
+  readonly machines?: 'paid to makers';
+  /**
+   * How long a gap between the rates of two banks counts for what a money is worth: along the path that everybody expects, for as long as trade
+   * needs to answer prices (gapAhead.ts). Without it the gap of the day counts 20 months, every month anew. Only with `rate`.
+   */
+  readonly moneys?: 'by the path';
   /**
    * What the state does about money that it lacks or has over for good: it taxes and spends until its books close, by its law or within
    * the years of parts/ends.ts (stateActs.ts). Without it, it borrows for ever. Only with `rate`, since it goes by what its loans will cost.

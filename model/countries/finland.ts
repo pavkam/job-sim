@@ -471,6 +471,7 @@ export const finland = countryModel({
     holdsBondsOf: table.links.holdsBondsOf.FIN,
     holdsSharesOf: table.links.holdsSharesOf.FIN,
     ownsCompaniesIn: table.links.ownsCompaniesIn.FIN,
+    profitsControlledFrom: table.links.profitsControlledFrom.FIN,
     banksLendTo: joined(
       by.links.banksLendTo.bisLbs.of({ other: 25_210_000_000 }, 2025, {
         at: 'WS_LBS_D_PUB, 2025-Q4, stocks, claims, loans and deposits (G), reporting FI, all countries (5J) less the pairs shown',

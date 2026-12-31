@@ -21,6 +21,7 @@ import { buildingsLack, madeByPeople } from '../buildingsStandOf';
 import { childCareLacks, childCareOf } from '../childCareOf';
 import { PASSED_WITHIN } from '../money';
 import { beginOwnIncome } from '../ownIncome';
+import { startingHere, startingLacks } from '../startingOwnOf';
 import { employedOf, splitOwnWork } from '../ownWork';
 import { readRules } from '../rules';
 import { beginStateActs } from '../stateActs';
@@ -29,6 +30,9 @@ import { higherBy } from '../taxation';
 import type { Abroad, Probe } from '../simulation';
 import type { Start } from '../start';
 import { beginOwnersSpending } from '../ownersSpending';
+import { spentAtFirst } from '../ownBook';
+import { beginOwnHere } from '../ownHere';
+import { wantsLack, wantsToOwn } from '../wantsToOwn';
 import { ofLastingDollar } from './ends';
 import { hiringHere, hiringLacks } from '../hiringHere';
 import { beginGroupPay } from '../groupPay';
@@ -109,11 +113,13 @@ export function settingOf(given: Given) {
   const ownIncome =
     probe?.newRules?.ownEarns &&
     ownWork &&
+    forThemselves &&
     beginOwnIncome({
       sectors,
       ids: taxonomy.sectors.map(({ id }) => id),
       gdp: gdp0,
       split: ownWork,
+      alone: forThemselves,
       buyers: probe.newRules.ownEarns,
       passOn: effects.of('cost_price_pass_through'),
       within: PASSED_WITHIN,
@@ -155,11 +161,10 @@ export function settingOf(given: Given) {
           childCare,
           expectMonths: e.salesExpectedMonths,
           buildMonths: e.capitalGapMonths,
+          uncounted: probe.newRules.uncounted,
+          debtsBySize: probe.newRules.debtsBySize,
         })
       : undefined;
-  if (probe?.newRules?.hiring && doors) {
-    throw new Error('Hiring where customers wait does not know yet who comes with a new place');
-  }
   /** Under the new rules only: the part of what a kind of business makes that needs its people. */
   const byPeople: ReadonlyMap<string, number> = probe?.newRules?.buildings
     ? madeByPeople(country)
@@ -184,6 +189,28 @@ export function settingOf(given: Given) {
       `${country.iso3} lacks what hiring goes by: ${hiringLacks(country).join(', ') || 'pay by occupation'}`,
     );
   }
+  const ownLeaves = probe?.newRules?.ownLeaves !== undefined;
+  if (ownLeaves && !(probe?.newRules?.payOfWork && ownIncome)) {
+    throw new Error(
+      'Who works alone leaves by what a job and their own work are worth: turn on `payOfWork` and `ownEarns` with `ownLeaves`',
+    );
+  }
+  if (ownLeaves && (doors ?? hiring)) {
+    throw new Error(
+      'Closing and hiring do not know yet who takes over the customers of those who gave up their own work',
+    );
+  }
+  const starts = probe?.newRules?.starting;
+  if (starts && !(probe.newRules?.payOfWork && ownIncome)) {
+    throw new Error(
+      'Who starts for themselves goes by what a job and own work are worth: turn on `payOfWork` and `ownEarns` with `starting`',
+    );
+  }
+  if (starts && (ownLeaves || doors || hiring)) {
+    throw new Error(
+      'Who starts for themselves is not tied to who leaves their own work, nor to closing and hiring, yet',
+    );
+  }
   /** Under the new rules only: what each kind of work pays, and who does it now, as far as the shock is drawn. */
   const payOfWork = probe?.newRules?.payOfWork
     ? beginGroupPay({
@@ -195,12 +222,48 @@ export function settingOf(given: Given) {
         usualRise,
         end: probe.newRules.payOfWork,
         months,
-        employed: employed?.ofGroup,
+        alone: employed?.forThemselves,
+        ...(ownLeaves &&
+          ownIncome &&
+          employed && {
+            own: {
+              people: ownIncome.people,
+              earned: GROUP_IDS.map((_, g) => {
+                const people = ownIncome.people[g]!;
+                const staff = jobs0[g]! - employed.forThemselves[g]!;
+                const aJob =
+                  staff > 0 ? (jobs0[g]! * income[g]! - (ownPay?.[g] ?? 0)) / staff : income[g]!;
+                return people > 0 && aJob > 0 ? ownIncome.start[g]! / people / aJob : 0;
+              }),
+            },
+          }),
       })
     : undefined;
   if (probe?.newRules?.payOfWork && !payOfWork) {
     throw new Error(
       `${country.iso3} lacks what pay by kind of work goes by: ${payOfWorkLacks(country, taxonomy.occupations).join(', ') || 'pay by occupation'}`,
+    );
+  }
+  /** Under the new rules only: who starts for themselves for want of a job. */
+  const starting =
+    starts &&
+    ownIncome &&
+    payOfWork &&
+    startingHere({
+      country,
+      ids: taxonomy.sectors.map(({ id }) => id),
+      sectors,
+      ownIncome,
+      asked: payOfWork.kinds.asked,
+      finding: fact('job_finding_rate'),
+      end: starts,
+    });
+  if (starts && !starting) {
+    throw new Error(
+      `${country.iso3} lacks what starting for oneself goes by: ${startingLacks(
+        country,
+        taxonomy.sectors.map(({ id }) => id),
+      ).join(', ')}`,
     );
   }
   const childCareMissing = probe?.newRules?.childCare ? childCareLacks(country) : undefined;
@@ -237,7 +300,35 @@ export function settingOf(given: Given) {
     own ? month => (outside?.(month) ?? 0) + own() : outside;
   const lasting = probe?.newRules?.lasting;
   /** Of a dollar that lasts, what people spend. Under the new rules only. */
-  const spentOfLasting = lasting && ofLastingDollar(lasting, atStart.partSpent());
+  const wants = probe?.newRules?.wants;
+  /** What people own is counted against the same growth as what the state owes. */
+  const owning = wants && {
+    perOwned: effects.of('wealth_effect_stocks'),
+    grows: answers?.grows ?? 0,
+  };
+  const years = wants && wantsToOwn(country, start.consumption / atStart.partSpent() / gdp0, wants);
+  if (wants && !years) {
+    throw new Error(
+      `${country.iso3} lacks what people want to own: ${wantsLack(country).join(', ')}`,
+    );
+  }
+  const spentOfLasting =
+    owning && years
+      ? {
+          workers: spentAtFirst(years.pay, owning),
+          fromState: spentAtFirst(years.fromState, owning),
+          owners: spentAtFirst(years.profit, owning),
+        }
+      : lasting && ofLastingDollar(lasting, atStart.partSpent());
+  const ownHere =
+    owning &&
+    beginOwnHere({
+      ...owning,
+      months,
+      abroad: atStart.ownedAbroad,
+      fromAbroad: given.abroad?.profitsReceived,
+      homesWear: fact('dwellings_wear'),
+    });
   /** One for spending and for the gap between rich and poor, so that both read one amount. */
   const ownersSpending =
     spentOfLasting &&
@@ -245,6 +336,7 @@ export function settingOf(given: Given) {
       learnMonths: fact('slump_months'),
       ofLasting: spentOfLasting.owners,
       abroad: atStart.ownedAbroad,
+      ownWhatIsBuilt: ownHere !== undefined,
     });
   /** Under the new rules only: the loans that people and companies already have. */
   const loansHere = probe?.newRules?.interest
@@ -299,6 +391,7 @@ export function settingOf(given: Given) {
     profitTaxHigher: higherBy(withAnswer(probe?.taxesHigher?.profits, stateActs?.profitTaxHigher)),
     spentOfLasting,
     ownersSpending,
+    ownHere,
     loansHere,
     ownersHere,
     ofLasting: spentOfLasting?.workers,
@@ -310,6 +403,8 @@ export function settingOf(given: Given) {
     doors,
     hiring,
     payOfWork,
+    ownLeaves,
+    starting,
     childCare,
     childCareMissing,
     byPeople,

@@ -22,6 +22,8 @@ export interface OwnersSetup {
   readonly ofLasting: number;
   /** Part of the profits made here that belongs to owners abroad. */
   readonly abroad: number;
+  /** What a company builds is saved for its owners (saved.ts), so only what the capital that was added needs to stay is taken off. */
+  readonly ownWhatIsBuilt?: boolean | undefined;
 }
 /** All against the start, dollars a year. */
 export interface ProfitsNow {
@@ -29,6 +31,8 @@ export interface ProfitsNow {
   readonly afterTax: number;
   /** What companies here put into their places and machines. */
   readonly invested: number;
+  /** What the capital that was added needs each year to stay as it is. Read only with `ownWhatIsBuilt`. */
+  readonly upkeep?: number;
   /** What owners here get from companies abroad. */
   readonly fromAbroad: number;
 }
@@ -46,7 +50,10 @@ export interface OwnersSpend {
  * below 0: what they no longer build first makes good for the profit that their owners lose, and the rest pays back loans. Who lent it
  * then has money in place of a loan and is no richer. So nobody has more because a company builds less.
  */
-export const keptToBuild = ({ afterTax, invested }: Omit<ProfitsNow, 'fromAbroad'>): number => {
+export const keptToBuild = ({
+  afterTax,
+  invested,
+}: Pick<ProfitsNow, 'afterTax' | 'invested'>): number => {
   if (Math.sign(afterTax) !== Math.sign(invested)) {
     return 0;
   }
@@ -57,6 +64,7 @@ export function beginOwnersSpending({
   learnMonths,
   ofLasting,
   abroad,
+  ownWhatIsBuilt = false,
 }: OwnersSetup): OwnersSpending {
   // One person's income, wherever it comes from: a gain abroad makes good for a loss here before anything counts as lost for good.
   const all = beginLastingIncome(learnMonths, { lasting: ofLasting, passing: 0 });
@@ -64,7 +72,7 @@ export function beginOwnersSpending({
   return {
     have: () => have,
     step(now) {
-      const theirs = now.afterTax - keptToBuild(now);
+      const theirs = now.afterTax - (ownWhatIsBuilt ? (now.upkeep ?? 0) : keptToBuild(now));
       have = (1 - abroad) * theirs + now.fromAbroad;
       const spent = all.step(have);
       const ofEach = have === 0 ? 0 : spent / have;

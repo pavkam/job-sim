@@ -403,42 +403,6 @@ export const morocco = countryModel({
     countryOwnsAbroadIn: estimatedBy(method.currencySharesFilled),
     countryOwesAbroadIn: estimatedBy(method.currencySharesFilled),
     agreements: joined(
-      by.abroad.agreements.wtoRta.of(
-        {
-          afcfta: 2019,
-          agadir_agreement: 2007,
-          efta_morocco: 1999,
-          gstp: 1989,
-          morocco_emirates: 2003,
-          pafta: 1998,
-          turkey_morocco: 2006,
-        },
-        2026,
-        {
-          at: words(
-            'Export of all agreements, sheet 1, RTA ID ',
-            {
-              afcfta: '1086,',
-              agadir_agreement: '583,',
-              efta_morocco: '96,',
-              gstp: '146,',
-              morocco_emirates: '665,',
-              pafta: '16,',
-              turkey_morocco: '29,',
-            },
-            ' columns Current signatories, Type and Entry into Force',
-          ),
-          note: {
-            afcfta: 'African Continental Free Trade Area (AfCFTA): free trade in goods.',
-            agadir_agreement: 'Agadir Agreement: free trade in goods.',
-            efta_morocco: 'EFTA - Morocco: free trade in goods.',
-            gstp: 'Global System of Trade Preferences among Developing Countries (GSTP): lower customs on some goods.',
-            morocco_emirates: 'Morocco - United Arab Emirates: free trade in goods.',
-            pafta: 'Pan-Arab Free Trade Area (PAFTA): free trade in goods.',
-            turkey_morocco: 'Türkiye - Morocco: free trade in goods.',
-          },
-        },
-      ),
       by.abroad.agreements.ecTradeAgreements.of({ eu_morocco: 2000 }, 2026),
       by.abroad.agreements.ukPreferentialTariffs.of({ uk_morocco: 2021 }, 2026),
       by.abroad.agreements.usaCustomsAgreements.of({ usa_morocco: 2006 }, 2026, {

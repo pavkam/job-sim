@@ -8,6 +8,7 @@ import {
   listed,
   otherNumbers,
   outdated,
+  ownIn,
   placeOf,
   rowsAfter,
   rowsTaken,
@@ -207,6 +208,62 @@ describe('what a script of research puts into model/', () => {
     expect(lookAgain(rates)).toContain('no');
     const own = rates.map(cells => (cells.iso3 === iso3 ? { ...cells, value: '0.0123' } : cells));
     expect(lookAgain(own)).toContain('yes');
+  });
+
+  it('counts no look of whoever entered the number as that of somebody else', () => {
+    // Red? Then node scripts/world/own.mjs --write marks them. Who entered what: scripts/data/lib/entered.mjs.
+    for (const name of ['checks', 'episode_checks'] as const) {
+      const isOwn = ownIn(rows, name);
+      const wrong = rows[name]!.map(({ cells }) => cells).filter(
+        cells => cells.own !== 'yes' && isOwn(cells),
+      );
+      expect(wrong.slice(0, 5)).toEqual([]);
+    }
+  });
+
+  it('takes a look by whoever entered the number as their own, also from a script that only checks', () => {
+    const [pay] = rows
+      .facts!.map(({ cells }) => cells)
+      .filter(({ indicator, iso3 }) => indicator === 'notice_months' && iso3 === 'DEU');
+    const lookOf = (by: string) => {
+      const { iso3, indicator, category } = pay!;
+      const look = {
+        ...{ iso3, indicator, category, check: 'source_reread', result: 'agrees' },
+        ...{ checked_by: by, checked_on: '2026-12-31' },
+      };
+      const after = rowsAfter(rows, { by, mine: () => false, checks: [look] });
+      return after.checks!.at(-1)!.cells.own;
+    };
+    expect(lookOf('researcher-2')).toBe('yes');
+    expect(lookOf('researcher-3')).toBe('no');
+  });
+
+  it('keeps a look at a whole table for the numbers that it saw, and says which of them is another one now', () => {
+    const shares = ({ indicator, iso3 }: Cells) =>
+      indicator === 'consumption_share_by_band' && iso3 === 'BRA';
+    const facts = rows.facts!.map(({ cells }) => cells).filter(shares);
+    const whole = {
+      ...{ at: 'x', iso3: 'BRA', indicator: 'consumption_share_by_band', category: '' },
+      ...{
+        check: 'total',
+        result: 'agrees',
+        checked_by: 'eve',
+        checked_on: '2026-12-31',
+        own: 'no',
+      },
+    };
+    const before = { ...rows, checks: [{ at: 'x', cells: whole }] };
+    const looksAfter = (own: readonly Cells[]) =>
+      rowsAfter(before, { by: 'someone', mine: shares, facts: own }).checks!.map(({ cells }) => [
+        cells.category,
+        cells.seen_value ?? '',
+      ]);
+    expect(looksAfter(facts)).toEqual([['', '']]);
+    const [first, ...others] = facts;
+    const changed = [{ ...first!, value: String(Number(first!.value) * 2) }, ...others];
+    expect(looksAfter(changed)).toEqual(
+      facts.map(({ category }) => [category, category === first!.category ? first!.value : '']),
+    );
   });
 
   it('leaves the check of a whole table alone when only a part of its numbers is yours', () => {

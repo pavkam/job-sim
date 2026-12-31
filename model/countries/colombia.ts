@@ -445,7 +445,18 @@ export const colombia = countryModel({
     ),
     countryOwnsAbroadIn: estimatedBy(method.currencySharesFilled),
     countryOwesAbroadIn: estimatedBy(method.currencySharesFilled),
-    agreements: table.abroad.agreements.COL,
+    agreements: joined(
+      by.abroad.agreements.ecTradeAgreements.of({ eu_colombia_ecuador_and_peru: 2013 }, 2026, {
+        at: 'Table "Agreements in place"; policy.trade.ec.europa.eu/eu-trade-relationships-country-and-region/countries-and-regions/andean-community_en, "has been provisionally applied since 1 January 2017"',
+        note: 'EU - Colombia, Ecuador and Peru: free trade in goods.',
+      }),
+      by.abroad.agreements.ukPreferentialTariffs.of({ uk_colombia_ecuador_and_peru: 2021 }, 2026, {
+        note: 'United Kingdom - Colombia, Ecuador and Peru: free trade in goods. Lower customs that began on 1 January 2021 are in the law since the evening before.',
+      }),
+      by.abroad.agreements.usaCustomsAgreements.of({ usa_colombia: 2012 }, 2026, {
+        at: 'www.cbp.gov/trade/free-trade-agreements/colombia, "went into effect on May 15, 2012"',
+      }),
+    ),
   },
 
   links: {

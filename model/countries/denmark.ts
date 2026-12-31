@@ -498,6 +498,7 @@ export const denmark = countryModel({
     holdsBondsOf: table.links.holdsBondsOf.DNK,
     holdsSharesOf: table.links.holdsSharesOf.DNK,
     ownsCompaniesIn: table.links.ownsCompaniesIn.DNK,
+    profitsControlledFrom: table.links.profitsControlledFrom.DNK,
     banksLendTo: table.links.banksLendTo.DNK,
   },
 

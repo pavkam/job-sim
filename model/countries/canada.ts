@@ -490,7 +490,14 @@ export const canada = countryModel({
         ),
       },
     ),
-    agreements: table.abroad.agreements.CAN,
+    agreements: joined(
+      by.abroad.agreements.nzTradeAgreements.of({ cptpp: 2018 }, 2026),
+      by.abroad.agreements.ecTradeAgreements.of({ eu_canada: 2017 }, 2026),
+      by.abroad.agreements.ukPreferentialTariffs.of({ uk_canada: 2021 }, 2026),
+      by.abroad.agreements.usaCustomsAgreements.of({ usmca: 2020 }, 2026, {
+        note: 'United States-Mexico-Canada Agreement (USMCA/CUSMA/T-MEC): free trade in goods.',
+      }),
+    ),
   },
 
   links: {
@@ -501,6 +508,7 @@ export const canada = countryModel({
     holdsBondsOf: table.links.holdsBondsOf.CAN,
     holdsSharesOf: table.links.holdsSharesOf.CAN,
     ownsCompaniesIn: table.links.ownsCompaniesIn.CAN,
+    profitsControlledFrom: estimatedBy(method.profitOwnerStock),
     banksLendTo: table.links.banksLendTo.CAN,
   },
 

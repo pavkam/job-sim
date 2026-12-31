@@ -7,8 +7,10 @@ export const land: readonly Check[] = [
     'researcher-3',
     '2026-12-30',
     'No second source was found.',
-  ).of({
-    'AUS AUT BEL BGR CAN CZE DEU DNK ESP EST FIN FRA GBR GRC HRV HUN IRL ISR ITA JPN KOR LTU LUX LVA MEX NLD POL PRT ROU SVK SVN SWE USA':
-      'whole',
-  }),
+  )
+    .own()
+    .of({
+      'AUS AUT BEL BGR CAN CZE DEU DNK ESP EST FIN FRA GBR GRC HRV HUN IRL ISR ITA JPN KOR LTU LUX LVA MEX NLD POL PRT ROU SVK SVN SWE USA':
+        'whole',
+    }),
 ];

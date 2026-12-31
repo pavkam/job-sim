@@ -1,6 +1,6 @@
 import { countryModel } from '../kit/country';
 import { estimatedBy, withRest } from '../kit/estimate';
-import { joined, measured, ofGdp, share, words } from '../kit/number';
+import { joined, measured, ofGdp, share, words, years } from '../kit/number';
 import * as method from '../methods';
 import { floatingCurrency } from '../money/currency';
 import * as note from '../notes';
@@ -113,6 +113,7 @@ export const kenya = countryModel({
     bornAbroadByGroup: estimatedBy(method.migrantsFill),
     withoutCitizenshipByGroup: estimatedBy(method.migrantsFill),
     ageWithoutCitizenship: estimatedBy(method.noncitizenAge),
+    lowestPay: estimatedBy(method.minimumLowest),
     fullTimeHours: estimatedBy(method.fullTimeHoursByBands),
     agreementsCover: by.work.agreementsCover.ilostatAgreements.of(0.097, 2019, {
       at: 'ILR_CBCT_NOC_RT_A (XX:16051), 2019',
@@ -141,6 +142,38 @@ export const kenya = countryModel({
     ),
     pay: estimatedBy(method.payByOccupationUsSpread, method.healthPayRelation),
     hours: withRest(table.jobs.hours.KEN, estimatedBy(method.hoursOfGroup, method.hoursFill)),
+    trainingByLaw: joined(
+      measured(
+        years({ teachers: 0, primary_teach: 0 }),
+        from.kenTeacherRulesNews.at(
+          'What the commission for teachers said of Regulation 20 of its code',
+          2026,
+          words(
+            '',
+            {
+              teachers: 'Primary and secondary schools ask for a diploma.',
+              primary_teach: 'A diploma replaced the shorter certificate in 2020.',
+            },
+            ' It names no number of years. The site of the commission did not answer, so this is a newspaper that quotes it',
+          ),
+        ),
+        method.trainingByLaw,
+      ),
+      measured(
+        years({ doctors: 6 }),
+        from.kenMedicineCurriculum.at('PDF page 14: not less than six years', 2026),
+        method.trainingByLaw,
+      ),
+      measured(
+        years({ nurses: 0 }),
+        from.kenNursesAct.at(
+          'Sections 13 and 19, PDF pages 11 and 15: a nurse has done the course that the council sets',
+          2026,
+          'It names no number of years. We could not open what the council sets. The college of the state takes three years (Kenya Medical Training College, Department of Nursing)',
+        ),
+        method.trainingByLaw,
+      ),
+    ),
     byIsco: by.jobs.byIsco.of(
       {
         '1': 2_097_939,
@@ -440,18 +473,6 @@ export const kenya = countryModel({
     countryOwnsAbroadIn: estimatedBy(method.currencySharesFilled),
     countryOwesAbroadIn: estimatedBy(method.currencySharesFilled),
     agreements: joined(
-      by.abroad.agreements.wtoRta.of({ afcfta: 2019, comesa: 1994, eac: 2000 }, 2026, {
-        at: words(
-          'Export of all agreements, sheet 1, RTA ID ',
-          { afcfta: '1086,', comesa: '121,', eac: '94,' },
-          ' columns Current signatories, Type and Entry into Force',
-        ),
-        note: {
-          afcfta: 'African Continental Free Trade Area (AfCFTA): free trade in goods.',
-          comesa: 'Common Market for Eastern and Southern Africa (COMESA): a customs union.',
-          eac: 'East African Community (EAC): a customs union.',
-        },
-      }),
       by.abroad.agreements.ecTradeAgreements.of({ eu_kenya: 2024 }, 2026, {
         at: 'Table "Agreements in place"; policy.trade.ec.europa.eu/eu-trade-relationships-country-and-region/countries-and-regions/east-african-community-eac_en, "entered into force on 1 July 2024"',
       }),

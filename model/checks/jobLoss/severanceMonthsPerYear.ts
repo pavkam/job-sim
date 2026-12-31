@@ -54,7 +54,9 @@ export const severanceMonthsPerYear: readonly Check[] = [
     'researcher-3',
     '2026-12-29',
     'Read again in § 1a (2) KSchG at gesetze-im-internet.de: "Die Höhe der Abfindung beträgt 0,5 Monatsverdienste für jedes Jahr des Bestehens des Arbeitsverhältnisses"',
-  ).of({ DEU: 'whole' }),
+  )
+    .own()
+    .of({ DEU: 'whole' }),
   check(
     'source_reread',
     'agrees',
@@ -99,5 +101,7 @@ export const severanceMonthsPerYear: readonly Check[] = [
     'researcher-3',
     '2026-12-29',
     'Re-read: para. 3, "the overall median of retrenchment benefit paid is one month of salary per year of service"; para. 2, about 90% of eligible employees received it.',
-  ).of({ SGP: 'whole' }),
+  )
+    .own()
+    .of({ SGP: 'whole' }),
 ];

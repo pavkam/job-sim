@@ -9,5 +9,7 @@ export const fundMayGive: readonly Check[] = [
     '2026-12-30',
     'The fund itself says the same.',
     from.ifswfSgp,
-  ).with(['value', 'off', 'year'], { SGP: [0.5, 0, 2025] }),
+  )
+    .own()
+    .with(['value', 'off', 'year'], { SGP: [0.5, 0, 2025] }),
 ];

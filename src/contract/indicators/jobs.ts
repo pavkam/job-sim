@@ -24,7 +24,7 @@ export const JOBS = [
     by: 'isco08',
     topic: 'labour',
     need: 'app',
-    what: 'Share of the employees in this kind of work whose job is informal. Not read yet',
+    what: 'Share of the employees in this kind of work whose job is informal. No number: nobody has counted them',
   },
   {
     id: 'state_employed_by_isic',
@@ -88,7 +88,7 @@ export const JOBS = [
     by: 'occupation',
     topic: 'labour',
     need: 'app',
-    what: 'Hours that employees in this occupation work in a week, over the hours of all employees. Not read yet',
+    what: 'Hours that employees in this occupation work in a week, over the hours of all employees',
   },
   {
     id: 'income_source_by_group',
@@ -105,5 +105,13 @@ export const JOBS = [
     topic: 'labour',
     need: 'app',
     what: 'Years of training for this work that the law asks for, at least. 0: closed by a certificate or an exam, and no length is known. No number: not known to be closed',
+  },
+  {
+    id: 'work_open_by_law',
+    unit: 'share',
+    by: 'occupation',
+    topic: 'labour',
+    need: 'app',
+    what: '1: somebody looked, and no law of the country closes this work. No number: closed, or nobody has looked',
   },
 ] as const satisfies readonly Indicator[];

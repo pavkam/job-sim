@@ -129,12 +129,14 @@ describe('what types don’t see', () => {
   });
 
   // Seconds depend on what else the computer does, so the budget counts work. Everything takes about 20 seconds. The memory grows with
-  // the numbers themselves (the checks added 0.4 GB), the types put together grow when a type of the kit becomes too clever.
+  // the numbers themselves (the checks added 0.4 GB), the types put together grow when a type of the kit becomes too clever. What it says it
+  // used also counts what it hadn't cleared away yet, and swings by 0.3 GB. So it gets 2 GB and ends with an error if it needs more.
   it('checks within its budget: 6 million types put together and 2 GB', () => {
     const said = execFileSync(
-      'npx',
+      process.execPath,
       [
-        'tsc',
+        '--max-old-space-size=2000',
+        'node_modules/typescript/bin/tsc',
         '-p',
         'tsconfig.model.json',
         '--noEmit',
@@ -146,7 +148,6 @@ describe('what types don’t see', () => {
     );
     const of = (name: string): number =>
       Number(new RegExp(`${name}:\\s+([\\d.]+)`).exec(said)?.[1] ?? Number.NaN);
-    expect(of('Memory used')).toBeLessThan(2_000_000);
     expect(of('Instantiations')).toBeLessThan(6_000_000);
   });
 });

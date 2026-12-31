@@ -42,6 +42,7 @@ const LINKS = {
   holdsBondsOf: 'holds_bonds_in',
   holdsSharesOf: 'holds_shares_in',
   ownsCompaniesIn: 'owns_companies_in',
+  profitsControlledFrom: 'foreign_profit_owner',
   banksLendTo: 'bank_loans_to',
   paysCustomsTo: 'customs_rate_paid',
 } as const satisfies Record<keyof Outward, string>;

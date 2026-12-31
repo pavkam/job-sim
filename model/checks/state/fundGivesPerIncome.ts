@@ -8,7 +8,9 @@ export const fundGivesPerIncome: readonly Check[] = [
     'researcher-3',
     '2026-12-30',
     'Read once, by one person.',
-  ).of({ 'AZE GUY NOR': 'whole' }),
+  )
+    .own()
+    .of({ 'AZE GUY NOR': 'whole' }),
   check(
     'second_source',
     'differs_explained',
@@ -16,5 +18,7 @@ export const fundGivesPerIncome: readonly Check[] = [
     '2026-12-30',
     'What happened in the first three months of 2026: 800 billion tenge out, 784 billion in. Ours is the plan for all of 2027.',
     from.kazTransfers,
-  ).with(['value', 'off', 'year'], { KAZ: [1.02, -12.3, 2026] }),
+  )
+    .own()
+    .with(['value', 'off', 'year'], { KAZ: [1.02, -12.3, 2026] }),
 ];

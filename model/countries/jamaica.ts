@@ -409,12 +409,11 @@ export const jamaica = countryModel({
     countryOwnsAbroadIn: estimatedBy(method.currencySharesFilled),
     countryOwesAbroadIn: estimatedBy(method.currencySharesFilled),
     agreements: joined(
-      by.abroad.agreements.wtoRta.of({ caricom: 1973 }, 2026),
       by.abroad.agreements.ecTradeAgreements.of({ eu_cariforum_states: 2008 }, 2026, {
-        note: note.inTradeAgreement56,
+        note: note.inTradeAgreement7,
       }),
       by.abroad.agreements.ukPreferentialTariffs.of({ uk_cariforum_states: 2021 }, 2026, {
-        note: note.inTradeAgreement125,
+        note: note.inTradeAgreement53,
       }),
     ),
   },

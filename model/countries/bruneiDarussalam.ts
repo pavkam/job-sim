@@ -340,51 +340,10 @@ export const bruneiDarussalam = countryModel({
     countryOwnsAbroad: by.abroad.countryOwnsAbroad.wbReserves.of({ reserves: 0.366 }, 2025),
     rateOfOtherBanks: estimatedBy(method.policyRateAbroad),
     sellsMachines: estimatedBy(method.machineExportSplit),
-    agreements: joined(
-      by.abroad.agreements.wtoRta.of(
-        {
-          afta: 2010,
-          asean_australia_new_zealand: 2010,
-          asean_china: 2010,
-          asean_hong_kong: 2020,
-          asean_india: 2010,
-          asean_japan: 2009,
-          asean_korea: 2010,
-          brunei_japan: 2008,
-        },
-        2026,
-        {
-          at: words(
-            'Export of all agreements, sheet 1, RTA ID ',
-            {
-              afta: '1170,',
-              asean_australia_new_zealand: '437,',
-              asean_china: '42,',
-              asean_hong_kong: '994,',
-              asean_india: '438,',
-              asean_japan: '176,',
-              asean_korea: '169,',
-              brunei_japan: '567,',
-            },
-            ' columns Current signatories, Type and Entry into Force',
-          ),
-          note: words(
-            '',
-            {
-              afta: 'ASEAN Free Trade Area (AFTA):',
-              asean_australia_new_zealand: 'ASEAN - Australia - New Zealand:',
-              asean_china: 'ASEAN - China:',
-              asean_hong_kong: 'ASEAN - Hong Kong, China:',
-              asean_india: 'ASEAN - India:',
-              asean_japan: 'ASEAN - Japan:',
-              asean_korea: 'ASEAN - Korea, Republic of:',
-              brunei_japan: 'Brunei Darussalam - Japan:',
-            },
-            ' free trade in goods.',
-          ),
-        },
-      ),
-      by.abroad.agreements.nzTradeAgreements.of({ cptpp: 2023, trans_pacific_p4: 2006 }, 2026, {
+    agreements: by.abroad.agreements.nzTradeAgreements.of(
+      { cptpp: 2023, trans_pacific_p4: 2006 },
+      2026,
+      {
         at: {
           cptpp:
             'www.mfat.govt.nz/en/trade/free-trade-agreements/free-trade-agreements-in-force/cptpp/information-for-exporters, "The agreement is in force for all Members"',
@@ -399,7 +358,7 @@ export const bruneiDarussalam = countryModel({
           },
           ' free trade in goods.',
         ),
-      }),
+      },
     ),
   },
 

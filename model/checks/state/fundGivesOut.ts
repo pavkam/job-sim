@@ -7,13 +7,15 @@ export const fundGivesOut: readonly Check[] = [
     'researcher-3',
     '2026-12-30',
     'Read once, by one person.',
-  ).of({
-    ARE: 'need',
-    'AZE BWA KAZ OMN': 'budget',
-    'DZA RUS TTO': 'shortfall',
-    GUY: 'ceiling',
-    KWT: 'loan',
-    'NGA QAT': 'emergency',
-    'NOR SGP TLS': 'return',
-  }),
+  )
+    .own()
+    .of({
+      ARE: 'need',
+      'AZE BWA KAZ OMN': 'budget',
+      'DZA RUS TTO': 'shortfall',
+      GUY: 'ceiling',
+      KWT: 'loan',
+      'NGA QAT': 'emergency',
+      'NOR SGP TLS': 'return',
+    }),
 ];

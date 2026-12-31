@@ -89,9 +89,9 @@ The engine is plain TypeScript, runs in a Web Worker and gives the same result e
 
 ## The data
 
-About 340,000 numbers from the ILO, World Bank, OECD, IMF, Eurostat, the UN and others, as code in `model/`: one file for each country, and beside them the sources, the methods (how estimates were made), the checks (the second look at each number) and the effects (how strongly one thing pulls on another, with the studies). A number without a source doesn't compile. [How it is laid out](docs/engine/countries.md#countries-as-code).
+About 341,000 numbers from the ILO, World Bank, OECD, IMF, Eurostat, the UN and others, as code in `model/`: one file for each country, and beside them the sources, the methods (how estimates were made), the checks (the second look at each number) and the effects (how strongly one thing pulls on another, with the studies). A number without a source doesn't compile. [How it is laid out](docs/engine/countries.md#countries-as-code).
 
-**The data was collected and checked by AI agents, not by economists.** Of about 340,000 numbers, about 266,000 were checked by an agent that hadn't entered them, some of them only by total or range. The other 74,000, most of them estimates, still wait for that check, and the app says so at each one. For about 2,000 published numbers another source differs and we found no reason. The app shows both. If you find a mistake, please [tell us](https://github.com/pavkam/job-sim/issues/new/choose).
+**The data was collected and checked by AI agents, not by economists.** Of about 341,000 numbers, about 248,000 were checked by an agent that hadn't entered them, some of them only by total or range. Where we don't know who entered a number, or it was changed after the check, it counts as not checked. For an estimate of ours the check says that it follows its own rule, not that the guess is right. The other 93,000, most of them estimates, still wait for that check, and the app says so at each one. For about 2,000 published numbers another source differs and we found no reason. The app shows both. If you find a mistake, please [tell us](https://github.com/pavkam/job-sim/issues/new/choose).
 
 **Refresh it**
 

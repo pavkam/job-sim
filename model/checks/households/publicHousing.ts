@@ -27,5 +27,7 @@ export const publicHousing: readonly Check[] = [
     'researcher-3',
     '2026-12-29',
     'Re-read: Statistical Highlights p. 7, resident population living in HDB flats 75.7 (FY2024 76.0); in sold flats 72.7.',
-  ).of({ SGP: 'whole' }),
+  )
+    .own()
+    .of({ SGP: 'whole' }),
 ];

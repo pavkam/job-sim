@@ -289,40 +289,6 @@ export const turkmenistan = countryModel({
         ),
       },
     ),
-    agreements: by.abroad.agreements.wtoRta.of(
-      {
-        armenia_turkmenistan: 1996,
-        cis: 1994,
-        georgia_turkmenistan: 2000,
-        russia_turkmenistan: 1993,
-        ukraine_turkmenistan: 1995,
-      },
-      2026,
-      {
-        at: words(
-          'Export of all agreements, sheet 1, RTA ID ',
-          {
-            armenia_turkmenistan: '47,',
-            cis: '99,',
-            georgia_turkmenistan: '86,',
-            russia_turkmenistan: '862,',
-            ukraine_turkmenistan: '577,',
-          },
-          ' columns Current signatories, Type and Entry into Force',
-        ),
-        note: words(
-          '',
-          {
-            armenia_turkmenistan: 'Armenia - Turkmenistan:',
-            cis: 'Commonwealth of Independent States (CIS):',
-            georgia_turkmenistan: 'Georgia - Turkmenistan:',
-            russia_turkmenistan: 'Russian Federation - Turkmenistan:',
-            ukraine_turkmenistan: 'Ukraine - Turkmenistan:',
-          },
-          ' free trade in goods.',
-        ),
-      },
-    ),
   },
 
   links: {

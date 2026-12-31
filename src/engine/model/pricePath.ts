@@ -5,7 +5,7 @@
  * docs/model/expected-path.md.
  */
 import type { ExpectedNow } from './capitalCost';
-import { comesBack, staysForGood, type ExpectRate, type RatePath } from './ratePath';
+import { comesBack, isLearned, staysForGood, type ExpectRate, type RatePath } from './ratePath';
 
 const YEAR = 12;
 
@@ -26,6 +26,8 @@ export interface PricesNow {
   readonly byGap: number;
   /** What lower pay, machines and dearer imports do. */
   readonly byCosts: number;
+  /** The part of the gap that people take for lasting, 0 to 1 (`learnsToStay` in ratePath.ts). Read only where it is learned. */
+  readonly gapLasts?: number;
 }
 
 /** How far inflation lies from its path without the shock, so many months from now, 0 for this month. */
@@ -34,18 +36,25 @@ export type PricePath = (months: number) => number;
 /** What people make of where prices stand. */
 export type ExpectPrices = (rule: PriceRule) => (now: PricesNow) => PricePath;
 
-/** `gapLeft`: what is left of the push of unsold goods a month later. */
-function pathOf({ anchoring, costsReach }: PriceRule, now: PricesNow, gapLeft: number): PricePath {
+/** `gapLeft`: what is left of the push of unsold goods a month later, but for the part `lasts` of it, which stays. */
+function pathOf(
+  { anchoring, costsReach }: PriceRule,
+  now: PricesNow,
+  gapLeft: number,
+  lasts = 0,
+): PricePath {
   const costsLeft = Math.exp(-1 / costsReach);
-  let { expected, byGap, byCosts } = now;
-  const path = [expected + byGap + byCosts];
+  let { expected, byCosts } = now;
+  const stays = now.byGap * lasts;
+  let passing = now.byGap - stays;
+  const path = [expected + now.byGap + byCosts];
   return months => {
     while (path.length <= months) {
       // What people expect follows as it does in the run (money.ts), within about a year.
       expected += ((1 - anchoring) * path.at(-1)! - expected) / YEAR;
-      byGap *= gapLeft;
+      passing *= gapLeft;
       byCosts *= costsLeft;
-      path.push(expected + byGap + byCosts);
+      path.push(expected + (stays + passing) + byCosts);
     }
     return path[months]!;
   };
@@ -54,6 +63,10 @@ function pathOf({ anchoring, costsReach }: PriceRule, now: PricesNow, gapLeft: n
 /** The gap closes, and its push on prices ends with it. */
 export const pricesComeBack: ExpectPrices = rule => now =>
   pathOf(rule, now, Math.exp(-1 / rule.gapFades));
+
+/** What people have learned to take for lasting goes on pushing, and only the rest ends. */
+export const pricesLearned: ExpectPrices = rule => now =>
+  pathOf(rule, now, Math.exp(-1 / rule.gapFades), now.gapLasts ?? 0);
 
 /**
  * The other end: the gap of today stays, and pushes for good. Costs still end, since a level that is reached moves no more. Where nobody
@@ -65,6 +78,8 @@ export const pricesStay: ExpectPrices = rule => now => pathOf(rule, now, 1);
 export const WAYS = {
   'comes back': { rate: comesBack, prices: pricesComeBack },
   stays: { rate: staysForGood, prices: pricesStay },
+  /** A way back at first, and the longer the gap is there the more of it is taken to stay. Between the two. */
+  'is learned': { rate: isLearned, prices: pricesLearned },
 } as const satisfies Record<string, { rate: ExpectRate; prices: ExpectPrices }>;
 
 /** The country without the shock, by months from now, each a share a year. */

@@ -384,6 +384,42 @@ export const profitOwnedAbroadIncome: Method = {
     ],
   },
 };
+export const profitOwnerControlled: Method = {
+  id: 'm_profit_owner_controlled',
+  title: 'Whom the profits of foreign companies belong to in the end',
+  explanation:
+    'Statistical offices in Europe know of each company who controls it in the end, also when holdings in other countries stand in between. Eurostat adds up what the companies of each owner’s country earn. We divide that by what all companies under foreign control earn.\n\nWhat counts as profit\nWhat is left of the value added after pay, before interest, tax and the wear of machines. Farms, the state and clubs aren’t counted.\n\nWhat to keep in mind\nA company counts in full for the country that controls it, also if others own part of it. People and funds abroad with a few shares aren’t in here. Countries whose companies lost money get no part. One big company can move the number of a small country from year to year.',
+  formula:
+    'part of a country = what the companies it controls earn / what all companies under foreign control earn',
+  inputs: [],
+  maths: {
+    tex: String.raw`s_o = \frac{\max(\Pi_o, 0)}{\sum_k \max(\Pi_k, 0) + \Pi_x}`,
+    where: [
+      's_o: part of a country',
+      '\\Pi_o: what the companies that it controls earn',
+      '\\Pi_k: the same of each country',
+      '\\Pi_x: what is kept secret',
+    ],
+  },
+};
+export const profitOwnerStock: Method = {
+  id: 'm_profit_owner_stock',
+  title: 'Whom the profits of foreign companies belong to, by what the companies are worth',
+  explanation:
+    'For some countries nobody publishes profits by owner, but the OECD publishes what foreign companies there are worth, by the last owner. We divide profits as that worth is divided, as if every dollar earned the same.\n\nHow far off that can be\n14 countries have both. In the middle one of them, 25% of the profits would go to the wrong country, and in the worst 46%. The range beside each number comes from the same comparison.\n\nWhat to keep in mind\nThe worth counts stakes from a tenth, and loans inside the group. What owners at home hold through another country is left out, and the row “other” says how much that is.',
+  formula:
+    'part of a country = worth of the companies whose last owner is there / worth of all whose last owner is abroad',
+  inputs: [],
+  maths: {
+    tex: String.raw`s_o = \frac{\max(W_o, 0)}{\sum_k \max(W_k, 0) + W_x}`,
+    where: [
+      's_o: part of a country',
+      'W_o: worth of the companies whose last owner is there',
+      'W_k: the same of each country abroad',
+      'W_x: what is kept secret',
+    ],
+  },
+};
 export const profitOwnedAbroadFill: Method = {
   id: 'm_profit_owned_abroad_fill',
   title: 'Profits owned abroad, for countries without the figures',
@@ -5315,6 +5351,22 @@ export const minimumFromAverage: Method = {
     ],
   },
 };
+export const minimumLowest: Method = {
+  id: 'm_minimum_lowest',
+  title: 'The lowest minimum wage against the pay in the middle',
+  explanation:
+    'Some countries have many minimum wages, by province or by kind of work, and the table of the ILO holds a high one. So we take the lowest one that the law knows, for a month, and divide it by the pay for a month of the employee in the middle, from the ILO’s table for the same year.\n\nWhat to keep in mind\nMany employees live where the minimum is higher, or do work with a higher one. For them the law asks more than this number says.',
+  formula: 'ratio = lowest legal minimum wage for a month / pay for a month of the middle employee',
+  inputs: ['minimum_wage_to_middle_pay'],
+  maths: {
+    tex: String.raw`r = \frac{M}{P}`,
+    where: [
+      'r: minimum wage over middle pay [minimum_wage_to_middle_pay]',
+      'M: lowest legal minimum wage for a month',
+      'P: pay for a month of the employee in the middle',
+    ],
+  },
+};
 export const netMigrationRate: Method = {
   id: 'm_net_migration_rate',
   title: 'How many more people come than go, each year',
@@ -5553,6 +5605,24 @@ export const capitalScar: Method = {
       's_t: how much less is produced for lack of capital [output_scar]',
       'λ: the labour share of income [labour_share]',
       'K̄_t: capital on the path without the shock [capital_path]',
+    ],
+  },
+};
+export const carersSplit: Method = {
+  id: 'm_carers_split',
+  title: 'Carers of children and carers of old and sick people',
+  explanation:
+    'Statistics count all carers together, but laws treat them differently. So we divide them as a second survey of the country does, one that asks companies for each job by name.\n\nWhat to keep in mind\nThe second survey leaves out small companies and families that hire somebody. Which job belongs to which kind of care is our judgement.',
+  formula:
+    'people in one kind of care = all carers × (its workers in the survey of companies / carers in that survey)',
+  inputs: ['employment_by_occupation'],
+  maths: {
+    tex: String.raw`c = a\,\frac{s}{t}`,
+    where: [
+      'c: people in one kind of care',
+      'a: all carers [employment_by_occupation]',
+      's: its workers in the survey of companies',
+      't: carers in that survey',
     ],
   },
 };

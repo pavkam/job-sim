@@ -482,7 +482,13 @@ export const israel = countryModel({
     sellsMachines: estimatedBy(method.machineExportSplit),
     countryOwnsAbroadIn: estimatedBy(method.currencySharesFilled),
     countryOwesAbroadIn: estimatedBy(method.currencySharesFilled),
-    agreements: table.abroad.agreements.ISR,
+    agreements: joined(
+      by.abroad.agreements.ecTradeAgreements.of({ eu_israel: 2000 }, 2026),
+      by.abroad.agreements.ukPreferentialTariffs.of({ uk_israel: 2021 }, 2026),
+      by.abroad.agreements.usaCustomsAgreements.of({ usa_israel: 1985 }, 2026, {
+        at: 'www.cbp.gov/trade/free-trade-agreements/Israel, "went into effect on September 1, 1985"',
+      }),
+    ),
   },
 
   links: {

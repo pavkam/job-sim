@@ -323,10 +323,6 @@ export const yemen = countryModel({
         ),
       },
     ),
-    agreements: by.abroad.agreements.wtoRta.of({ pafta: 1998 }, 2026, {
-      at: 'Export of all agreements, sheet 1, RTA ID 16, columns Current signatories, Type and Entry into Force',
-      note: note.inTradeAgreement118,
-    }),
   },
 
   links: {

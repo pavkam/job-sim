@@ -87,6 +87,19 @@ describe('which customers wait for somebody to be hired', () => {
     }
   });
 
+  // Accounting: whoever stands at the door has a part in what is sold there.
+  it('ST11 on average each makes what the kind can make, shared by all who are there', () => {
+    for (const { place, seen } of CASES) {
+      const { canMake, makes, onAverage } = staffingOf(place);
+      expect(off(onAverage * (1 - place.lost), canMake), seen).toBeLessThan(1e-12);
+      // Doors don't move it, and without them one more makes just as much.
+      const without = staffingOf({ ...place, withDoors: 0 });
+      expect(off(without.onAverage, onAverage), seen).toBeLessThan(1e-12);
+      expect(without.onAverage, seen).toBe(without.makes(1));
+      expect(makes(1), seen).toBeGreaterThanOrEqual(onAverage);
+    }
+  });
+
   // Accounting: a customer is served once. And up to the start they wait for a new place where places aren't counted.
   it('ST9 nobody waits whom people in new jobs serve, nor for a place that nobody counts', () => {
     for (const { place, customers, seen } of CASES) {
@@ -143,7 +156,7 @@ describe('when hiring for a customer pays', () => {
   });
 
   // Accounting: in a normal year as many people are out of work next month as this month.
-  it('ST7 as many jobs end in a month as people find one', () => {
+  it('ST10 as many jobs end in a month as people find one', () => {
     const draw = random(SEED);
     for (let k = 0; k < 300; k++) {
       const [finding, out] = [0.01 + 0.9 * draw(), 0.01 + 0.4 * draw()];

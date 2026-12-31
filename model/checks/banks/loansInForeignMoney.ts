@@ -80,14 +80,18 @@ export const loansInForeignMoney: readonly Check[] = [
     '2026-12-30',
     'The second value is for all loans of the banks, those abroad included. At least 4.1% is in foreign money: advances on contracts to exchange it',
     from.imfFsiLoans,
-  ).with(['value', 'off'], { BRA: { companies: [0.1203, -32.3] } }),
+  )
+    .own()
+    .with(['value', 'off'], { BRA: { companies: [0.1203, -32.3] } }),
   check(
     'range',
     'no_second_source',
     'researcher-1',
     '2026-12-30',
     'One report counts loans and the other credit in all. The central bank’s own page couldn’t be read by a program',
-  ).of({ EGY: 'companies' }),
+  )
+    .own()
+    .of({ EGY: 'companies' }),
   check(
     'second_source',
     'agrees',
@@ -109,7 +113,9 @@ export const loansInForeignMoney: readonly Check[] = [
     'researcher-1',
     '2026-12-30',
     'At most this. No second publisher has it',
-  ).of({ KAZ: 'companies' }),
+  )
+    .own()
+    .of({ KAZ: 'companies' }),
   check(
     'second_source',
     'differs_explained',
@@ -117,14 +123,18 @@ export const loansInForeignMoney: readonly Check[] = [
     '2026-12-30',
     'The second value is for all loans of the banks. Those of people are in it, and people may not borrow foreign money',
     from.imfFsiLoans,
-  ).with(['value', 'off'], { TUR: { companies: [0.3552, 37.7] } }),
+  )
+    .own()
+    .with(['value', 'off'], { TUR: { companies: [0.3552, 37.7] } }),
   check(
     'range',
     'no_second_source',
     'researcher-1',
     '2026-12-30',
     'No published figure read. The report on stability names none for people',
-  ).of({ TUR: 'households' }),
+  )
+    .own()
+    .of({ TUR: 'households' }),
   check(
     'total',
     'agrees',
@@ -132,5 +142,7 @@ export const loansInForeignMoney: readonly Check[] = [
     '2026-12-30',
     'Loans in foreign money and in soum add up to all loans of companies in the same report, in trillions of soum',
     from.cbuFsr2025,
-  ).with(['value', 'off', 'compared'], { UZB: { companies: [383.7, 0, 383.7] } }),
+  )
+    .own()
+    .with(['value', 'off', 'compared'], { UZB: { companies: [383.7, 0, 383.7] } }),
 ];

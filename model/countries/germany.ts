@@ -593,6 +593,7 @@ export const germany = countryModel({
     holdsBondsOf: table.links.holdsBondsOf.DEU,
     holdsSharesOf: table.links.holdsSharesOf.DEU,
     ownsCompaniesIn: table.links.ownsCompaniesIn.DEU,
+    profitsControlledFrom: table.links.profitsControlledFrom.DEU,
     banksLendTo: estimatedBy(method.bankLoansOther, method.bankLoansSplit),
   },
 

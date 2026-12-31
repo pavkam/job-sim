@@ -477,52 +477,6 @@ export const russianFederation = countryModel({
     ),
     countryOwnsAbroadIn: estimatedBy(method.currencySharesFilled),
     countryOwesAbroadIn: estimatedBy(method.currencySharesFilled),
-    agreements: by.abroad.agreements.wtoRta.of(
-      {
-        cis_free_trade: 2012,
-        eaeu_iran: 2025,
-        eaeu_serbia: 2021,
-        eaeu_vietnam: 2016,
-        eaeu: 2015,
-        georgia_russia: 1994,
-        russia_azerbaijan: 1993,
-        russia_serbia: 2006,
-        russia_turkmenistan: 1993,
-        russia_uzbekistan: 1993,
-      },
-      2026,
-      {
-        at: words(
-          'Export of all agreements, sheet 1, RTA ID ',
-          {
-            cis_free_trade: '762,',
-            eaeu_iran: '1316,',
-            eaeu_serbia: '1149,',
-            eaeu_vietnam: '973,',
-            eaeu: '909,',
-            georgia_russia: '85,',
-            russia_azerbaijan: '830,',
-            russia_serbia: '858,',
-            russia_turkmenistan: '862,',
-            russia_uzbekistan: '861,',
-          },
-          ' columns Current signatories, Type and Entry into Force',
-        ),
-        note: {
-          cis_free_trade:
-            'Treaty on a Free Trade Area between members of the Commonwealth of Independent States (CIS): free trade in goods.',
-          eaeu_iran: 'EAEU - Iran: free trade in goods.',
-          eaeu_serbia: 'EAEU - Serbia: free trade in goods.',
-          eaeu_vietnam: 'EAEU - Viet Nam: free trade in goods.',
-          eaeu: 'Eurasian Economic Union (EAEU): a customs union.',
-          georgia_russia: 'Georgia - Russian Federation: free trade in goods.',
-          russia_azerbaijan: 'Russian Federation - Azerbaijan: free trade in goods.',
-          russia_serbia: 'Russian Federation - Serbia: free trade in goods.',
-          russia_turkmenistan: 'Russian Federation - Turkmenistan: free trade in goods.',
-          russia_uzbekistan: 'Russian Federation - Uzbekistan: free trade in goods.',
-        },
-      },
-    ),
   },
 
   links: {

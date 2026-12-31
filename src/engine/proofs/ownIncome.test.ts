@@ -1,4 +1,4 @@
-/** What people earn who work for themselves, in whole runs: their customers and their price. Equations: docs/model/equations.md, OI1 to OI6. */
+/** What people earn who work for themselves, in whole runs: their customers and their price. Equations: docs/model/equations.md, OI1 to OI8. */
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
@@ -40,16 +40,24 @@ async function alone(where: string, buyers: Buyers) {
     readEffects(await library.effects(), country),
     TAXONOMY,
   );
-  const split = splitOwnWork(
-    sectors,
-    gdp,
-    TAXONOMY.sectors.map(({ id }) => factOf(country, 'sector_self_employed_share', id)?.value ?? 0),
+  const forThemselves = TAXONOMY.sectors.map(
+    ({ id }) => factOf(country, 'sector_self_employed_share', id)?.value ?? 0,
   );
-  const ids = TAXONOMY.sectors.map(({ id }) => id);
-  const setup = { sectors, ids, gdp, split, buyers, passOn: 0.8, within: PASSED_WITHIN };
-  return { own: beginOwnIncome(setup), sectors, gdp, split, passOn: setup.passOn };
+  const split = splitOwnWork(sectors, gdp, forThemselves);
+  const setup = {
+    sectors,
+    ids,
+    gdp,
+    split,
+    alone: forThemselves,
+    buyers,
+    passOn: 0.8,
+    within: PASSED_WITHIN,
+  };
+  return { own: beginOwnIncome(setup), sectors, gdp, split, forThemselves, passOn: setup.passOn };
 }
 const ones = TAXONOMY.sectors.map(() => 1);
+const ids = TAXONOMY.sectors.map(({ id }) => id);
 
 describe('what people earn who work for themselves, in a run', () => {
   it.each(BUYERS)('OI1 where nothing happens nothing moves: %s', async buyers => {
@@ -80,7 +88,7 @@ describe('what people earn who work for themselves, in a run', () => {
       const byPay = own.start.reduce((sum, one) => sum + one, 0) * lowerPay;
       let passed = 0;
       for (let month = 1; month <= 36; month++) {
-        own.step({ sales: ones, left: ones, saved, lowerPay });
+        own.step({ sales: ones, left: ones, saved, lowerPay, still: undefined });
         passed += (passOn * (more + byPay) - passed) / PASSED_WITHIN;
         const loses = own.start.reduce((sum, one, g) => sum + one * (1 - own.now(g)), 0);
         expect(loses / passed, `${where}, month ${month}`).toBeCloseTo(1, 6);
@@ -93,7 +101,13 @@ describe('what people earn who work for themselves, in a run', () => {
   it('OI3 machines of others take nothing at own customers but what fewer buyers bring, and more at one price', async () => {
     for (const where of COUNTRIES) {
       const { own } = await alone(where, 'own customers');
-      own.step({ sales: ones, left: ones, saved: ones.map(() => 1e9), lowerPay: 0.1 });
+      own.step({
+        sales: ones,
+        left: ones,
+        saved: ones.map(() => 1e9),
+        lowerPay: 0.1,
+        still: undefined,
+      });
       GROUP_IDS.forEach((_, g) => expect(own.now(g)).toBeCloseTo(1, 12));
       const [one, theirs] = await Promise.all(
         BUYERS.map(buyers => runOf(machinesOn(where, 0.05), undefined, rules(buyers))),
@@ -109,12 +123,12 @@ describe('what people earn who work for themselves, in a run', () => {
     for (const where of COUNTRIES) {
       const { own } = await alone(where, 'one price');
       const [nothing, tenth] = [ones.map(() => 0), ones.map(() => 0.9)];
-      own.step({ sales: tenth, left: ones, saved: nothing, lowerPay: 0 });
+      own.step({ sales: tenth, left: ones, saved: nothing, lowerPay: 0, still: undefined });
       const now = GROUP_IDS.map((_, g) => own.now(g));
       now.forEach((left, g) =>
         expect(left, where).toBeLessThanOrEqual(own.start[g]! > 0 ? 0.9 + 1e-9 : 1),
       );
-      own.step({ sales: tenth, left: tenth, saved: nothing, lowerPay: 0 });
+      own.step({ sales: tenth, left: tenth, saved: nothing, lowerPay: 0, still: undefined });
       GROUP_IDS.forEach((_, g) => expect(own.now(g), where).toBe(1));
     }
   });
@@ -175,6 +189,51 @@ describe('what people earn who work for themselves, in a run', () => {
           ).money!,
       );
       expect(now!.costLevel[24]!, where).toBeGreaterThanOrEqual(before!.costLevel[24]! - 0.0005);
+    }
+  });
+
+  // Accounting: a customer of somebody who gave up buys elsewhere. So a kind sells as much as before, and who stays earns more.
+  it('OI7 customers of those who left go to who is still there, to the last dollar', async () => {
+    for (const where of COUNTRIES) {
+      const { own, split } = await alone(where, 'own customers');
+      const nothing = ones.map(() => 0);
+      for (const sold of [0.8, 0.95, 1]) {
+        const month = { sales: ones.map(() => sold), left: ones, saved: nothing, lowerPay: 0 };
+        own.step({ ...month, still: undefined });
+        const before = GROUP_IDS.map((_, g) => own.now(g));
+        const half = GROUP_IDS.map(() => 0.5);
+        own.step({ ...month, still: half });
+        GROUP_IDS.forEach((_, g) => {
+          if (sold < 1 && own.start[g]! > 0) {
+            expect(own.now(g), where).toBeGreaterThan(before[g]!);
+          }
+        });
+        split.forEach(({ ofPay, ofSales }, s) => {
+          if (!(ofPay > 0) || !(ofSales < 1) || ids[s] === 'agri') {
+            return;
+          }
+          const still = 0.5 * ofSales;
+          const byThem = still * Math.min(1, sold / (1 - still));
+          const byPlaces = (1 - ofSales) * own.placesSell(s, sold);
+          expect(byThem + byPlaces, `${where} ${s}`).toBeCloseTo(sold, 12);
+        });
+      }
+    }
+  });
+
+  // Limit: nobody has counted how much of a harvest households make, so farmers who work alone stay (task 1323).
+  it('OI8 who may leave works outside of farming', async () => {
+    for (const where of COUNTRIES) {
+      const { own, sectors, forThemselves } = await alone(where, 'own customers');
+      const outside = sumOf(
+        ids.map((id, s) =>
+          id === 'agri'
+            ? 0
+            : forThemselves[s]! *
+              sumOf(GROUP_IDS.map((_, g) => sectors.jobs[s * GROUP_IDS.length + g]!)),
+        ),
+      );
+      expect(sumOf(own.people) / outside, where).toBeCloseTo(1, 9);
     }
   });
 });

@@ -41,5 +41,7 @@ export const supportCap: readonly Check[] = [
     'researcher-3',
     '2026-12-29',
     'Re-read: S$6,000 (Annex A). World Bank 2025 average rate 1.30745 S$ a US$, read again from the World Bank API: 6000/1.30745 = 4589.',
-  ).of({ SGP: 'whole' }),
+  )
+    .own()
+    .of({ SGP: 'whole' }),
 ];

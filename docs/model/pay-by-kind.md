@@ -58,7 +58,7 @@ Both go on the table. Neither needs `pay_adjust_months`.
 
 **6. What stops pay.**
 
-- **The law's minimum** ends the bargain for those below it, not for the average. Where it lies above what a place earns, nobody is hired there, and [the place goes](workplaces.md). With pay spread as in `pay_spread_within` ($\sigma$), a mean $w$ and a minimum $F$, the average that is paid is $F\,\Phi(a) + w\,\Phi(\sigma - a)$ with $a = \ln(F/w)/\sigma + \sigma/2$.
+- **The law's minimum** ends the bargain for those below it, not for the average. Where it lies above what a place earns, nobody is hired there, and [the place goes](workplaces.md). With pay spread as in `pay_spread_within` ($\sigma$), a mean $w$ and a minimum $F$, the average that is paid is $F\,\Phi(a) + w\,\Phi(\sigma - a)$ with $a = \ln(F/w)/\sigma + \sigma/2$. **It counts for an hour and only for whom it reaches.** It is set for a full week, so it is held against pay over the hours that people work (`hours_by_occupation`, `full_time_hours`). Informal jobs pay what both agree on: with $\iota$ their part of the kind (`informal_employees_by_isco`) the average is $\iota\,w$ and $(1-\iota)$ of the average above. Where nobody has counted them it reaches all, so then it holds up pay by the most that it can. That who pays informally pays less than the minimum is our reading, the surveys don't say it.
 - **The state** sets the pay of the people that it employs. There more hands don't lower pay. They fill empty places sooner. Where it only pays the bill, as public insurance does in the United States, the company sets the pay of its carers. A crowd lowers it there too, and the company keeps the difference until the state lowers its price. When the state must save, it does so by [its own rule](state-answers.md), with fewer places or lower pay.
 - **Agreements** of unions and employers (`agreement_coverage`) are left out and named: we don't know how they answer.
 
@@ -152,10 +152,10 @@ The order is right: what one can start soon falls, what needs training doesn't. 
 | People and pay by occupation, benefits, months of benefits, chance to find a job, minimum pay, spread of pay | yes |
 | The part of a kind that the state employs | only for all work together (`public_sector_share`), by kind it is asked for (1359) |
 | Profit after the cost of capital, by kind of business | [capital cost](../research/capital_cost.md), to be worked out by kind of work |
-| Which occupations are closed by law, and years of training | [read](../research/closed_work.md) for 34 countries (`training_years_by_law`). A course of less than a month closes nothing. What nobody has listed counts as open, so the open part is the most that it can be: teachers in France and the United States |
+| Which occupations are closed by law, and years of training | [read](../research/closed_work.md) for 34 countries (`training_years_by_law`). A course of less than a month closes nothing. Where somebody looked and found it open, `work_open_by_law` says so. That alone doesn't let a country use the rule: wherever anybody looked, the law closes the work of doctors, so a country without any closed work hasn't been looked at in full. What nobody has listed counts as open, so the open part is the most that it can be: teachers in France and the United States |
 | Cost of hiring somebody, in months of pay | 3.6 for trained work, 0.7 for what is learned on the spot ([the two effects](../../model/effects/hiringCosts.ts)), both with [wide ranges](../research/closed_work.md) |
 | What free time is worth to people out of work, $\zeta$ | open, a behaviour number with a range. From 0 to two thirds the slope goes from −0.12 to −0.09 |
-| Hours by kind of work, and whom the minimum reaches | **no** (1360). The minimum is for a full week, pay by occupation for the hours people work. In 37 of the 117 countries with all other facts it lies above what a whole kind of work earns, so the rule [can't be set up](../../src/engine/model/payOfWorkOf.ts) there |
+| Hours by kind of work, and whom the minimum reaches | [read](../research/hours_and_minimum.md): hours in 139 countries, else a marked guess, and informal employees in 105 |
 
 ## Proofs it must pass
 
@@ -166,7 +166,7 @@ The order is right: what one can start soon falls, what needs training doesn't. 
 5. **PK5** If a kind loses jobs that nobody there can leave for care, nothing in care moves. If all can, new carers earn less.
 6. **PK6** A crowd without the licence doesn't lower the pay of a closed kind.
 7. **PK7** Pay of who keeps their job never falls faster than [pay in money can](equations.md), at both ends (P2).
-8. **PK8** No one is paid below the law's minimum. A higher minimum never lowers the average.
+8. **PK8** No one is paid below the law's minimum. A higher minimum never lowers the average. Where it reaches only a part, the others are paid what they agree on, as 200,000 people drawn one by one show, and it may be more than a whole kind earns on average.
 9. **PK9** Where the state sets all pay of a kind, the crowd doesn't move it.
 10. **PK10** What new workers get less is what their employers pay less, the same dollar.
 11. **PK11** Two kinds that are alike in everything move alike, and one kind cut in two gives the same as before.
@@ -208,14 +208,39 @@ With `payOfWork` in the switch the kinds of work set the pay of the eight groups
 
 *Moving least:* a place stays empty for 0.8 months, a pay stands until a new job begins, free time is worth two thirds of what a job pays beyond benefits, people turn by 2. *Moving most:* a place stays empty for three months, all pay is agreed anew each year, free time is worth nothing, people turn by 10. How long a place stays empty is a fact by now (task 1554), about 0.8 months in the United States and 2.3 in Germany, and the engine will read it. It matters little: from 0.8 to 3 months pay in care falls by at most 1.3 points more.
 - **One curve for all countries gave Germany the pay cuts of the United States.** By its own facts pay there falls by a tenth to a half of that: 0.4% of jobs end in a month, in the United States 1.1%, and who has none gets 46% of their pay, there 14%. So more people stay out of work, and profits rise by less.
-- **33 of 180 countries can use it.** The others lack a fact, most often which work their law closes.
+- **34 of 180 countries have every fact for it.** The others lack one, most often which work their law closes. **In 8 countries the minimum can't be right beside the pay**: whom it reaches would earn more than all people of a kind of work together. There the rule can't be set up and says so. Luxembourg is the one of them that has every fact. The others are Egypt, Honduras, Liberia, Montenegro, New Caledonia, New Zealand and Venezuela. Where it comes close to that, what people would agree on without a law comes out far too low: a quarter to a half of what is paid, in some work in Egypt, Lesotho, Montenegro, Trinidad and Tobago and Venezuela. None of them has every fact yet. Before they can use the rule, their minimum or their pay has to be looked at. Before pay counted by the hour and informal jobs apart it was 33, France, the United Kingdom, Mexico and Nigeria among them.
 
 **One table says who moves where**, and both the run and the rule go by it. Whoever takes a place in another kind of work belongs there from then on. So who looks for work in a kind is who belonged there at the start and came in since, less who works there. Before, the rule moved people whom the run left where they were, twice as many out of farming in the United States as work there. That changed who pressed on care, but hardly how many: how many look for work was always the run's. So when it was mended pay in care fell by up to half a point more in three of the four countries, and by up to 1.2 points more in India.
 
-**Two things are open, so it stays off:**
+**Only who has an employer is counted.** Nobody hires who works alone, and none of their jobs ends. So under the [rule for own work](equations.md) staff, hires and the chance that a job ends are all counted over people with an employer. Before, those who work alone counted as at work, so too few seemed to be hired and pay moved too slowly. "AI stops improving", all new rules with it, pay in care after 5, 10 and 15 years in %, before and after:
 
-1. **How large the loss of a laid-off person is.** `lasting_pay_loss` is what they lose with their place in normal times, and a slump comes on top through what new jobs pay. That counts nothing twice. But it was measured over years with slumps in them, so a part of one may sit in the number.
-2. **With own work on, too few seem to be hired.** People who work alone count as at work, and nobody hires them. So pay that changes with a new job moves too slowly where many work alone, as in India.
+| | Moving least, before | After | Moving most, before | After |
+| --- | --- | --- | --- | --- |
+| United States | −4.7, −9.5, −11.7 | −5.0, −9.9, −12.1 | −14.0, −16.4, −16.9 | −14.4, −16.9, −17.4 |
+| Germany | −1.2, −2.6, −3.6 | −1.3, −2.8, −3.8 | −5.4, −6.8, −7.1 | −5.6, −7.0, −7.4 |
+| Italy | −1.2, −1.9, −2.5 | −1.2, −2.0, −2.7 | −2.3, −2.8, −3.2 | −2.5, −3.0, −3.5 |
+| Poland | −1.7, −3.2, −4.4 | −1.8, −3.4, −4.6 | −5.2, −7.2, −8.0 | −5.5, −7.5, −8.4 |
+| Brazil | −4.5, −8.1, −10.2 | −4.8, −8.8, −11.1 | −6.9, −10.0, −11.6 | −7.8, −11.0, −12.7 |
+| India | −9.3, −11.1, −11.7 | −11.8, −14.5, −14.9 | −9.9, −10.9, −10.9 | −13.7, −15.1, −15.2 |
+
+People out of work move by at most 0.1 points. GDP moves by at most 0.1 as well, but for India, where it is 0.7 to 1.2 points lower after five years and the same after ten.
+
+**The minimum by the hour, and for whom it reaches.** Before and after, the same story, pay in services after 5, 10 and 15 years in %. In care it moves by at most 0.3 points, people out of work and GDP by at most 0.1. Italy, India, Greece, Romania and China move by at most 0.1 in services too.
+
+| | Moving least, before | After | Moving most, before | After |
+| --- | --- | --- | --- | --- |
+| United States | −5.2, −9.3, −11.4 | −5.2, −9.5, −11.6 | −14.6, −16.6, −17.1 | −14.8, −16.8, −17.4 |
+| Germany | −1.3, −2.7, −3.3 | −1.5, −3.0, −3.8 | −3.9, −4.7, −5.0 | −5.2, −6.2, −6.5 |
+| Spain | −2.5, −4.1, −4.9 | −2.6, −4.4, −5.2 | −4.3, −4.4, −4.8 | −4.8, −4.9, −5.3 |
+| Poland | −4.3, −5.8, −6.9 | −4.4, −5.9, −7.0 | −7.4, −9.5, −10.3 | −7.7, −9.9, −10.7 |
+| Brazil | −5.2, −9.0, −10.9 | −5.3, −9.1, −11.0 | −5.3, −7.4, −9.3 | −5.6, −7.7, −9.6 |
+| France | can't run | −3.2, −4.3, −4.9 | can't run | −5.5, −6.2, −6.4 |
+
+Many in services work short weeks. So the minimum seemed to hold up their pay more than it does, most of all in Germany.
+
+- **PG7. Who works alone changes nothing in what the others are paid**: three times as many of them beside the same staff and the same people without work, and pay is the same to nine digits. Identity. **PG8. Without a shock nothing moves** with own work on either, to the last bit. Identity. Both in [groupPay.test.ts](../../src/engine/proofs/groupPay.test.ts).
+
+**One thing is open, so it stays off: how large the loss of a laid-off person is.** `lasting_pay_loss` is what they lose with their place in normal times, and a slump comes on top through what new jobs pay. That counts nothing twice. But it was measured over years with slumps in them, so a part of one may sit in the number.
 
 ## What is not here
 

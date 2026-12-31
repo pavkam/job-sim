@@ -63,3 +63,35 @@ export function moreThanAdded({ gdp, added }: Told): string | undefined {
     ? `GDP ends ${inPercent(end)}% above the start, the story itself adds ${inPercent(own)}%`
     : undefined;
 }
+
+/** Points of GDP and of the rate by which they rise in five years before we call it running away: a point and half a point a year. */
+const FAST = { debt: 0.05, rate: 0.025 };
+
+/**
+ * What of the state's debt and the bank's rate rises ever faster: more in the last five years than in the five before. Then the numbers at
+ * the end say when the story stops, and not where a country ends. Both limits are judgement.
+ */
+export function runsAway({
+  publicDebt,
+  rate,
+}: {
+  readonly publicDebt: readonly number[];
+  readonly rate?: readonly number[] | undefined;
+}): string[] {
+  const rises = (name: string, values: readonly number[], fast: number): string[] => {
+    const [end, middle, before] = [values.at(-1), values.at(-6), values.at(-11)];
+    if (end === undefined || middle === undefined || before === undefined) {
+      return [];
+    }
+    const [last, earlier] = [end - middle, middle - before];
+    return last > fast && last > earlier
+      ? [
+          `${name} rises by ${inPercent(last)} points in the last five years, by ${inPercent(earlier)} in the five before`,
+        ]
+      : [];
+  };
+  return [
+    ...rises('the state’s debt', publicDebt, FAST.debt),
+    ...rises('the bank’s rate', rate ?? [], FAST.rate),
+  ];
+}

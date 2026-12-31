@@ -3,7 +3,7 @@ import { readFileSync } from 'node:fs';
 import { format, put } from '../../world/write.mjs';
 import { readTable } from './tables.mjs';
 
-/** Names of countries as people say them, where the World Trade Organization writes them out. */
+/** Names of countries as people say them, where an official title writes them out. */
 const SHORT = [
   [/Korea, Republic of/g, 'Korea'],
   [/United States/g, 'USA'],
@@ -114,14 +114,14 @@ const OF_USA_OR_NZ = new Set(
 );
 export const isOfUsaOrNz = (name) => OF_USA_OR_NZ.has(name);
 
-/** The agreements of the European Union that scripts/data/trade_agreements_eu.mjs answers for: all but the one with MERCOSUR. */
-export const isOfTheUnion = (name) => name === 'european_union' || name === 'european_economic_area' || (name.startsWith('eu_') && name !== 'eu_mercosur');
+/** The agreements of the European Union that scripts/data/trade_agreements_eu.mjs answers for. */
+export const isOfTheUnion = (name) => name === 'european_union' || name === 'european_economic_area' || name.startsWith('eu_');
 
 /** The agreements of model/agreements.ts as writeAgreements takes them, for a script that answers for some of them only. */
 export function knownAgreements() {
   const text = readFileSync('model/agreements.ts', 'utf8').replace(/\s+/g, ' ');
   const kinds = Object.fromEntries(Object.entries(KINDS).map(([kind, name]) => [name, kind]));
-  const list = [...text.matchAll(/(\w+): (customsUnion|freeTrade|partialAgreement)\( ?('(?:[^'\\]|\\.)*'|"[^"]*"), \{ since: '([^']+)',(?: wto: '(\w+)',)? from: (\w+),? \}/g)].map(([, name, kind, title, since, wto, source]) => ({ name, kind: kinds[kind], title: title.slice(1, -1).replaceAll("\\'", "'"), since, wto, source }));
+  const list = [...text.matchAll(/(\w+): (customsUnion|freeTrade|partialAgreement)\( ?('(?:[^'\\]|\\.)*'|"[^"]*"), \{ since: '([^']+)', from: (\w+),? \}/g)].map(([, name, kind, title, since, source]) => ({ name, kind: kinds[kind], title: title.slice(1, -1).replaceAll("\\'", "'"), since, source }));
   const all = [...text.matchAll(/ since: '/g)].length;
   if (list.length !== all) {
     throw new Error('Read ' + list.length + ' of ' + all + ' agreements');
@@ -131,7 +131,7 @@ export function knownAgreements() {
 
 const KINDS = { customs_union: 'customsUnion', free_trade: 'freeTrade', partial: 'partialAgreement' };
 const variable = (id) => id.replace(/_(\w)/g, (_, one) => one.toUpperCase());
-/** Writes model/agreements.ts. Each has a name, title, kind, the day it began, its source and its number at the World Trade Organization. */
+/** Writes model/agreements.ts. Each has a name, title, kind, the day it began, and its source. */
 export async function writeAgreements(list) {
   const twice = [...Map.groupBy(list, ({ name }) => name)].filter(([, same]) => same.length > 1);
   if (twice.length > 0) {
@@ -140,12 +140,12 @@ export async function writeAgreements(list) {
   const sources = [...new Set(list.map(({ source }) => variable(source)))].sort();
   const lines = list
     .toSorted((a, b) => (a.name < b.name ? -1 : 1))
-    .map(({ name, title, kind, since, source, wto }) => name + ': ' + KINDS[kind] + '(' + JSON.stringify(title.replace(/\s+/g, ' ')) + ', { since: ' + JSON.stringify(since) + ', ' + (wto ? 'wto: ' + JSON.stringify(wto) + ', ' : '') + 'from: ' + variable(source) + ' }),');
+    .map(({ name, title, kind, since, source }) => name + ': ' + KINDS[kind] + '(' + JSON.stringify(title.replace(/\s+/g, ' ')) + ', { since: ' + JSON.stringify(since) + ', ' + 'from: ' + variable(source) + ' }),');
   put(
     'model/agreements.ts',
     await format(
-      '/** Agreements on trade in goods. Who is in one, and since when, stands with each country. Written by scripts/data/trade_agreements.mjs. */\n' +
-        "import { customsUnion, freeTrade, partialAgreement, type TradeAgreement } from './kit/agreement';\n" +
+      '/** Agreements on trade in goods. Who is in one, and since when, stands with each country. Written by scripts/data/trade_agreements_eu.mjs and its neighbours for the United Kingdom, the USA and New Zealand. */\n' +
+        'import { ' + [...new Set(list.map(({ kind }) => KINDS[kind]))].sort().join(', ') + ", type TradeAgreement } from './kit/agreement';\n" +
         "import type { Agreement } from './kit/names';\n" +
         'import { ' + sources.join(', ') + " } from './sources';\n\n" +
         'export const AGREEMENTS: Readonly<Record<Agreement, TradeAgreement>> = {\n' + lines.join('\n') + '\n};\n',

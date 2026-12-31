@@ -397,22 +397,6 @@ export const nepal = countryModel({
     ),
     countryOwnsAbroadIn: estimatedBy(method.currencySharesFilled),
     countryOwesAbroadIn: estimatedBy(method.currencySharesFilled),
-    agreements: by.abroad.agreements.wtoRta.of(
-      { india_nepal: 2009, safta: 2006, sapta: 1995 },
-      2026,
-      {
-        at: words(
-          'Export of all agreements, sheet 1, RTA ID ',
-          { india_nepal: '392,', safta: '188,', sapta: '124,' },
-          ' columns Current signatories, Type and Entry into Force',
-        ),
-        note: {
-          india_nepal: 'India - Nepal: lower customs on some goods.',
-          safta: 'South Asian Free Trade Agreement (SAFTA): free trade in goods.',
-          sapta: 'South Asian Preferential Trade Arrangement (SAPTA): lower customs on some goods.',
-        },
-      },
-    ),
   },
 
   links: {

@@ -11,8 +11,6 @@ export interface TradeAgreement {
   /** The day it began, or the year where the source has no more. Who joined later says so. */
   readonly since: string;
   readonly from: Source;
-  /** Its number in the list of the World Trade Organization, where it stands there. */
-  readonly wto?: string;
 }
 type Known = Omit<TradeAgreement, 'name' | 'kind'>;
 const agreement =

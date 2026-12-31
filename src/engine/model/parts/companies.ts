@@ -46,6 +46,7 @@ export function beginCompanies(
     stateActs,
     spentOfLasting,
     ownersSpending,
+    ownHere,
     loansHere,
     ownersHere,
     employed,
@@ -54,7 +55,18 @@ export function beginCompanies(
     byPeople,
     book,
   } = setting;
-  const { shock, lostToSales, filled, filledPay, sales, jobSales, hiring, left, statePay } = labour;
+  const {
+    shock,
+    lostToSales,
+    filled,
+    filledPay,
+    sales,
+    jobSales,
+    hiring,
+    left,
+    newJobs,
+    statePay,
+  } = labour;
   const { supportPay, support0 } = labour;
   if ((probe?.newRules?.investment ?? loansHere) && !probe?.newRules?.rate) {
     throw new Error(
@@ -105,6 +117,7 @@ export function beginCompanies(
     jobSales,
     hiring,
     left,
+    newJobs,
     placesOpen: doors !== undefined,
     sectorJobSales,
     outputKept: scenario.outputKept,
@@ -152,10 +165,11 @@ export function beginCompanies(
       byBenefits: beginBenefitsSpending({
         less: (month, now) => benefits.now(month, now).less,
         learnMonths: fact('slump_months'),
-        ofLasting: spentOfLasting?.workers,
+        ofLasting: spentOfLasting?.fromState,
         ofPassing: start.mpc,
       }),
     }),
+    ownHere,
     ...(loansHere && { byLoans: loansHere.spend }),
     ...(ownersHere && { byOwning: ownersHere.spend }),
     ...(probe?.newRules?.investment && {

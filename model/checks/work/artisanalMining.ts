@@ -25,5 +25,7 @@ export const artisanalMining: readonly Check[] = [
     'researcher-3',
     '2026-12-29',
     'Re-read: executive summary, "60% of the country\'s mining labour force".',
-  ).of({ GHA: 'whole' }),
+  )
+    .own()
+    .of({ GHA: 'whole' }),
 ];

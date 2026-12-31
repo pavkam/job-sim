@@ -464,6 +464,7 @@ export const estonia = countryModel({
     holdsBondsOf: table.links.holdsBondsOf.EST,
     holdsSharesOf: table.links.holdsSharesOf.EST,
     ownsCompaniesIn: table.links.ownsCompaniesIn.EST,
+    profitsControlledFrom: table.links.profitsControlledFrom.EST,
   },
 
   // What the country makes

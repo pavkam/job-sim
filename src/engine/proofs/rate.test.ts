@@ -32,7 +32,10 @@ const firstMove = (values: Float64Array, baseline: number): number =>
   values.findIndex(value => Math.abs(value - baseline) > 1e-12 * Math.max(1, Math.abs(baseline)));
 
 /** What a bank sees where companies don't hire for customers who wait. */
-const NOBODY_HIRES = { byHired: 0, byLetGo: 0, waiting: 0, hires: false, idleCanMakeIt: true };
+const NOBODY_HIRES = {
+  ...{ byHired: 0, byLetGo: 0, waiting: 0, fuller: 0 },
+  ...{ hires: false, idleCanMakeIt: true },
+};
 
 /** The table's own rules: both ends, with hiring. */
 const HIRING = NEW_RULES.map((rules): NewRules => ({
@@ -168,6 +171,7 @@ describe('the central bank', () => {
 
   /** What a bank sees where companies hire. Without `waiting` all are one kind of business: it is sold out or has goods to spare. */
   const whereTheyHire = (one: {
+    fuller?: number;
     goods: number;
     people: number;
     byHired?: number;
@@ -175,11 +179,11 @@ describe('the central bank', () => {
     perPerson?: number;
     waiting?: number;
   }) => {
-    const { goods, byHired = 0, byLetGo = 0, perPerson = 1 } = one;
+    const { goods, byHired = 0, byLetGo = 0, perPerson = 1, fuller = 0 } = one;
     const { waiting = Math.max(0, goods - byHired + byLetGo) } = one;
     const { idleCanMakeIt } = NOBODY_HIRES;
     return gapSeen({
-      ...{ goods, byHired, byLetGo, perPerson, waiting, idleCanMakeIt },
+      ...{ goods, byHired, byLetGo, perPerson, fuller, waiting, idleCanMakeIt },
       ...{ people: one.people, hires: true, unsure: 0.01 },
     });
   };
@@ -213,6 +217,33 @@ describe('the central bank', () => {
             const byLetGo = some * perPerson;
             const letGo = whereTheyHire({ goods, people: -idle - some, byLetGo, perPerson }).gap;
             expect(letGo, `${where}, let go`).toBeCloseTo(before, 12);
+          }
+        }
+      }
+    }
+  });
+
+  // Accounting: a country can make what all would make in normal places. Where a tenth of them is gone, those that are left can serve all with
+  // fewer people, since their doors are open anyway. Who is still out of work is then missing at the doors of new places and would make
+  // nothing more. So lost places by themselves are no slump, however far the way back has come, and only customers who stay away are.
+  it('R13 places that are gone are no slump, whoever came back, and fewer customers are one', () => {
+    for (const lost of [0.02, 0.1, 0.3, 1]) {
+      for (const withDoors of [0, 0.4, 0.8]) {
+        for (const served of [0, 0.3, 1]) {
+          for (const opened of [0, 0.5 * served, served]) {
+            for (const away of [0, 0.01]) {
+              const hired = lost * ((1 - withDoors) * served + withDoors * opened);
+              const seen = whereTheyHire({
+                goods: lost * (1 - served) - away,
+                people: hired - lost,
+                fuller: lost * served - hired,
+              });
+              const where = `${lost} gone, ${withDoors} at doors, ${served} served, ${opened} open, ${away} away`;
+              // The bank can't tell nearer than a hundredth who is idle, and with nobody idle nothing unsold is a slump (R12).
+              const idle = Math.min(1, (lost - hired) / 0.01);
+              expect(seen.gap, where).toBeCloseTo(-away * idle, 12);
+              expect(seen.short, where).toBeCloseTo(0, 12);
+            }
           }
         }
       }
@@ -303,11 +334,15 @@ describe('the central bank', () => {
     },
   );
 
+  const LEARNED = { ...NEW_RULES[0], rate: 'is learned' } as const;
   // Theory: a slump that is over leaves the bank nothing to do (R8). It holds back what its own low rate asks for too much, so the help
   // goes. A bank that sees only what is made finds a place to rest at any rate (F31).
   it.each([
-    ...NEW_RULES.map(rules => ({ ...rules, hiring: undefined })),
-    ...NEW_RULES.map(rules => ({ ...rules, hiring: 'where customers wait' as const })),
+    ...[...NEW_RULES, LEARNED].map(rules => ({ ...rules, hiring: undefined })),
+    ...[...NEW_RULES, LEARNED].map(rules => ({
+      ...rules,
+      hiring: 'where customers wait' as const,
+    })),
   ])(
     'R8 a slump that is over leaves no lower rate, the rate $rate, hiring $hiring',
     async newRules => {

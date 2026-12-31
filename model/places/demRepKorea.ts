@@ -2,7 +2,6 @@ import { placeOnMap } from '../kit/country';
 import { estimatedBy, withRest } from '../kit/estimate';
 import { joined, words } from '../kit/number';
 import * as method from '../methods';
-import * as note from '../notes';
 import * as by from '../series';
 import * as table from '../tables';
 
@@ -57,13 +56,6 @@ export const demRepKorea = placeOnMap({
   },
 
   // Trade, and what is owned abroad
-
-  abroad: {
-    agreements: by.abroad.agreements.wtoRta.of({ gstp: 1989 }, 2026, {
-      at: 'Export of all agreements, sheet 1, RTA ID 146, columns Current signatories, Type and Entry into Force',
-      note: note.inTradeAgreement107,
-    }),
-  },
 
   links: {
     ownsCompaniesIn: joined(

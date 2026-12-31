@@ -1,6 +1,6 @@
 import { countryModel } from '../kit/country';
 import { estimatedBy, withRest } from '../kit/estimate';
-import { joined, measured, share, words } from '../kit/number';
+import { joined, measured, share, words, years } from '../kit/number';
 import * as method from '../methods';
 import { stillCurrency } from '../money/currency';
 import * as note from '../notes';
@@ -127,6 +127,33 @@ export const ethiopia = countryModel({
     ),
     pay: estimatedBy(method.payByOccupationUsSpread, method.healthPayRelation),
     hours: withRest(table.jobs.hours.ETH, estimatedBy(method.hoursOfGroup)),
+    trainingByLaw: joined(
+      measured(
+        years({ teachers: 0, primary_teach: 0 }),
+        from.ethTeacherProfile.at(
+          'Section on professional standards: Directive 83 of 2013 on licences for teachers',
+          2026,
+          'A licence asks for a degree and an exam. It names no number of years. Not every teacher has one yet',
+        ),
+        method.trainingByLaw,
+      ),
+      measured(
+        years({ doctors: 0, nurses: 0 }),
+        from.ethHealthExam.at(
+          'Article 2 (1), PDF page 2: an exam after the studies, for a licence',
+          2026,
+          words(
+            'It names no number of years. ',
+            {
+              doctors: 'A university of the state takes six years (Arsi',
+              nurses: 'Universities take four years (Wachemo',
+            },
+            ' University)',
+          ),
+        ),
+        method.trainingByLaw,
+      ),
+    ),
     byIsco: by.jobs.byIsco.of(
       {
         '1': 315_707,
@@ -385,17 +412,6 @@ export const ethiopia = countryModel({
       { other: 0.09875, EUR: 0.08365, USD: 0.8176 },
       2025,
     ),
-    agreements: by.abroad.agreements.wtoRta.of({ afcfta: 2019, comesa: 1994 }, 2026, {
-      at: words(
-        'Export of all agreements, sheet 1, RTA ID ',
-        { afcfta: '1086,', comesa: '121,' },
-        ' columns Current signatories, Type and Entry into Force',
-      ),
-      note: {
-        afcfta: 'African Continental Free Trade Area (AfCFTA): free trade in goods.',
-        comesa: 'Common Market for Eastern and Southern Africa (COMESA): a customs union.',
-      },
-    }),
   },
 
   links: {

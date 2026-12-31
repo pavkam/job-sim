@@ -430,6 +430,7 @@ export const austria = countryModel({
     holdsBondsOf: table.links.holdsBondsOf.AUT,
     holdsSharesOf: table.links.holdsSharesOf.AUT,
     ownsCompaniesIn: table.links.ownsCompaniesIn.AUT,
+    profitsControlledFrom: table.links.profitsControlledFrom.AUT,
     banksLendTo: table.links.banksLendTo.AUT,
   },
 

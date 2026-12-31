@@ -4,7 +4,9 @@ Read on 31 December 2026. The records are `in_trade_agreement`: the year in whic
 
 ## Where they come from
 
-We had all of them from the list of the World Trade Organization, which reserves all rights and allows no commercial use without asking. Now 1,482 of 2,526 rows come from open pages of governments. The other 1,044, in 280 agreements, still rest on that list alone.
+We had all of them from the list of the World Trade Organization, which reserves all rights and allows no commercial use without asking. What governments publish under open terms took the place of 1,479 rows. The other 1,047, in 280 agreements, had no open source, and we took them out on 31 December 2026. No run changed, as no rule reads them.
+
+**A country that is missing here can still have agreements with others.** The list is complete for the European Union, the United Kingdom and the USA. For New Zealand three are missing, because its pages don't say when each member joined: with Australia and the countries of South-East Asia, with the Pacific islands (PACER Plus), and among 15 countries of Asia (RCEP). All agreements among others are missing, such as MERCOSUR, the African free trade area and the West African community.
 
 | Agreements of | Source | Rows | What the years mean |
 | --- | --- | --- | --- |
@@ -26,11 +28,10 @@ The new years were compared with the old ones. For the USA and New Zealand all 6
 
 - **How much lower customs are.** An agreement may free everything or a few goods.
 - **When customs first fell.** The Commission's list gives the year of the full agreement. In the Western Balkans and Lebanon a part for trade alone began up to seven years earlier.
-- **The Asian agreement of 15 countries (RCEP)** is missing, as it was in the old list. New Zealand's page says that it began on 1 January 2022, but not when each member joined.
 
 ## Lists that we may not read or pass on
 
 - Closed to programs: Australia, Canada, Norway, Singapore, Japan, Korea and the EFTA secretariat. A person can open them.
 - All rights reserved or no reuse: Türkiye, Peru, Mexico.
-- Chile has the best list of all, each partner with its day, but we found no terms on its site. Asking its trade office could settle some dozens of rows.
-- The World Bank's table of agreements lies on a server that refuses programs. It is on the list for a person to fetch, and could settle most of the rest.
+- Chile has the best list of all, each partner with its day, but we found no terms on its site. Asking its trade office could bring back some dozens of rows.
+- The World Bank's table of agreements lies on a server that refuses programs. It is on the list for a person to fetch, and could bring back most of the rest.

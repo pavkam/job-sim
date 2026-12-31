@@ -109,6 +109,32 @@ Written before any run. In "AI stops improving", with everything else as today, 
 - **With owners who [pile up money](workplaces.md#rule-2-every-dollar-of-profit-goes-to-somebody):** worse than without this rule. A state that closes its books is one borrower less for what they save, so GDP falls until they save less. With owners who spend it all this doesn't happen.
 - **Brazil:** spending grows more slowly year by year, so GDP ends lower as well, but with a delay.
 
+## How soon a state closes its books: a cliff, and where it comes from
+
+A run of six countries (United States, Germany, Brazil, Kenya, India, Turkey), 4% of all jobs go in each of five years, all output kept, the rate comes back, companies hire where customers wait. GDP of the United States after 19 years, in %, by how many years a state takes to close most of what it lacks:
+
+| | Never | 1 year | 2 | 3 | 5 | 7 |
+| --- | --- | --- | --- | --- | --- | --- |
+| people spend the whole of a dollar that lasts, as the engine is | +13.4 | −20.7 | −20.1 | −19.0 | +0.3 | +2.9 |
+| the same, [makers of machines paid](machines-abroad.md) | +25.2 | +21.9 | +21.4 | +21.5 | +22.1 | +22.8 |
+| people pile a part up, as the engine is | −2.0 | −13.3 | not run | −12.4 | not run | −9.7 |
+| [what people want to own](lasting-shortage.md), profit by surveys, as the engine is | +4.8 | −19.3 | −17.9 | −16.3 | −13.5 | −11.4 |
+| the same, makers paid | +20.4 | +3.5 | +4.2 | +5.0 | +6.6 | +8.0 |
+
+**The cliff stands in one row only.** It needs two things at once: money for machines that reaches nobody, and people who spend the whole of a lasting dollar. Without either of them the United States moves in small steps between 1 and 7 years. (Never is another thing: a state that borrows for ever.) It doesn't need others to answer too: with its state alone it ends at −21.1 and +3.1.
+
+**What happens there.** The United States then has two places to come to rest. In the upper one owners spend 7 to 9% of GDP more than at the start, and that outweighs what workers lose. In the lower one owners have no more than at the start and spend nothing more. Closing in 4 years it holds the upper one for 12 years and has fallen by year 19. A cut of one more dollar costs it 1 to 2 dollars of GDP a year where it stays in the upper one, and up to 9 just before the fall. If owners spend a tenth less of what lasts, it ends in the lower one at every length from 1 to 7 years. If workers cut 40% less, it ends at +12 at every length. So this end is a knife's edge, and **a state's answer isn't to be shown at it while the makers aren't paid**.
+
+**A guess of mine that was wrong.** What companies no longer build reaches no owner while profits are still above the start (`keptToBuild`). I counted the upkeep of what stands there instead. The cliff stayed, and the United States fell to −34%.
+
+**Why one length looked best in one country and worst in the next.** Germany closes in 4 years in all of these runs, by the plan of its union, so only the others changed. What Germany and India show is mostly what the United States does to them. How it reaches them isn't taken apart.
+
+**Cuts of one state and cuts of all.** With makers paid and the whole of a dollar spent, Germany owes 49% of GDP more after 19 years if no state answers, 29% if only Germany does and 57% if all six do within a year. Alone it saves, since others go on buying from it. Together they take each other's sales away. That is theory. The price is large: Germany's GDP is at +2.4, −11.9 and −26.9%.
+
+**Fewer people out of work than at the start** in Brazil, Turkey, India and Kenya, by 0.9 points at most and from the eleventh year on, comes only where people spend the whole of a lasting dollar. With makers paid it comes in Brazil and Kenya without any answer of the state too. Where people pile a part up it never comes, in any of the four. **In Brazil and Turkey that is no boom but people who gave up looking.** With makers paid and the books closed within a year, 0.41 and 0.36 points fewer are out of work after 19 years, but there are 0.23 and 0.19% fewer jobs too, and 0.66 and 0.58% fewer people who work or look for work. In Kenya, with no answer of the state, it is about half and half: 0.58 points fewer out of work, 0.27% more jobs and 0.35% fewer people. The bank counts only those who look for work as idle, so it doesn't see who gave up and may take its cut back too early.
+
+**Not done:** all 180 countries, and a proof that two nearby lengths end near each other.
+
 ## What is missing
 
 - Whether spending of today stands at its limit, country by country. We know the limits, not how far away each is.

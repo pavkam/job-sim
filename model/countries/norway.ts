@@ -545,7 +545,18 @@ export const norway = countryModel({
     }),
     countryOwnsAbroadIn: estimatedBy(method.currencySharesFilled),
     countryOwesAbroadIn: estimatedBy(method.currencySharesFilled),
-    agreements: table.abroad.agreements.NOR,
+    agreements: joined(
+      by.abroad.agreements.ecTradeAgreements.of({ european_economic_area: 1994 }, 2026, {
+        note: 'European Economic Area: free trade in goods.',
+      }),
+      by.abroad.agreements.ukPreferentialTariffs.of(
+        { uk_iceland_liechtenstein_and_norway: 2021 },
+        2026,
+        {
+          note: 'United Kingdom - Iceland, Liechtenstein and Norway: free trade in goods. Lower customs that began on 1 January 2021 are in the law since the evening before.',
+        },
+      ),
+    ),
   },
 
   links: {
@@ -556,6 +567,7 @@ export const norway = countryModel({
     holdsBondsOf: table.links.holdsBondsOf.NOR,
     holdsSharesOf: table.links.holdsSharesOf.NOR,
     ownsCompaniesIn: table.links.ownsCompaniesIn.NOR,
+    profitsControlledFrom: table.links.profitsControlledFrom.NOR,
     banksLendTo: by.links.banksLendTo.bisLbs.of({ other: 130_900_000_000 }, 2025, {
       at: 'WS_LBS_D_PUB, 2025-Q4, stocks, claims, loans and deposits (G), reporting NO, all countries (5J)',
       note: 'This country publishes only the total, not the borrowers. All pairs come to 130.9 billion dollars. All loans and deposits abroad of the whole country, not only of banks, are 336.9 billion dollars in the record by kind (2025).',

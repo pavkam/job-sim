@@ -24,6 +24,8 @@ export interface Staffing {
   readonly wants: (waiting: number) => number;
   /** What people hired for customers make, a part of what was made at the start. Undoes `wants`. */
   readonly makes: (hired: number) => number;
+  /** What each makes on average in a place like those of the start, with a part of the staff at the door. `makes(1)` is what one more makes. */
+  readonly onAverage: number;
   /** Work that machines do for one more customer, a part of what it took at the start. With `wants(1)` it is all but what the doors need. */
   readonly byMachines: number;
 }
@@ -42,9 +44,19 @@ export function staffingOf({ lost, kept, withDoors }: StaffingSetup): Staffing {
     canMake,
     wants: waiting => perCustomer * Math.max(0, waiting),
     makes: hired => Math.max(0, hired) / perCustomer,
+    onAverage: (1 - withDoors) / perCustomer,
     byMachines: ((1 - withDoors) * lost * kept) / canMake,
   };
 }
+
+/**
+ * What people make beyond as many in places like those of the start: more where places are fuller, since their doors are open anyway.
+ * `serving` came to serve customers, less those who went, and `all` are the same with whom doors brought along.
+ */
+export const beyondNormal = (
+  { onAverage, each }: Pick<Staffing, 'onAverage'> & { readonly each: number },
+  { serving, all }: { readonly serving: number; readonly all: number },
+): number => serving * each - all * onAverage;
 
 export interface Customers {
   /** What companies count on, a part of what was asked for at the start. */

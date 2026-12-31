@@ -1,6 +1,6 @@
 import { countryModel } from '../kit/country';
 import { estimatedBy, withRest } from '../kit/estimate';
-import { joined, measured, months, ofGdp, share, words } from '../kit/number';
+import { joined, measured, months, ofGdp, share, words, years } from '../kit/number';
 import * as method from '../methods';
 import { stillCurrency } from '../money/currency';
 import * as note from '../notes';
@@ -127,6 +127,35 @@ export const nigeria = countryModel({
     ),
     pay: estimatedBy(method.payByOccupationUsSpread, method.healthPayRelation),
     hours: withRest(table.jobs.hours.NGA, estimatedBy(method.hoursOfGroup, method.hoursFill)),
+    trainingByLaw: joined(
+      measured(
+        years({ teachers: 3, primary_teach: 3 }),
+        from.ngaTeacherStandards.at(
+          'PDF page 12: at least three years',
+          2026,
+          'The certificate in education is the least that the council for teachers registers.',
+        ),
+        method.trainingByLaw,
+      ),
+      measured(
+        years({ doctors: 4.5 }),
+        from.ngaMedicalStandards.at(
+          'PDF page 94: not less than 54 months from direct entry',
+          2026,
+          'Who comes straight from school needs one more year before it',
+        ),
+        method.trainingByLaw,
+      ),
+      measured(
+        years({ nurses: 0 }),
+        from.ngaNursingAct.at(
+          'Section 20, PDF page 12: who is not registered may not work as a nurse',
+          2026,
+          'It names no number of years. The council of nurses sets the course, and its site did not answer',
+        ),
+        method.trainingByLaw,
+      ),
+    ),
     byIsco: by.jobs.byIsco.of(
       {
         '1': 826_172,
@@ -485,18 +514,6 @@ export const nigeria = countryModel({
     ),
     countryOwnsAbroadIn: estimatedBy(method.currencySharesFilled),
     countryOwesAbroadIn: estimatedBy(method.currencySharesFilled),
-    agreements: by.abroad.agreements.wtoRta.of({ afcfta: 2019, ecowas: 1995, gstp: 1989 }, 2026, {
-      at: words(
-        'Export of all agreements, sheet 1, RTA ID ',
-        { afcfta: '1086,', ecowas: '36,', gstp: '146,' },
-        ' columns Current signatories, Type and Entry into Force',
-      ),
-      note: {
-        afcfta: 'African Continental Free Trade Area (AfCFTA): free trade in goods.',
-        ecowas: 'Economic Community of West African States (ECOWAS): a customs union.',
-        gstp: 'Global System of Trade Preferences among Developing Countries (GSTP): lower customs on some goods.',
-      },
-    }),
   },
 
   links: {

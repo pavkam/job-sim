@@ -1,5 +1,4 @@
-/** Hours that employees in this occupation work in a week, over the hours of all employees. Not read yet. */
-import { OCCUPATIONS } from '../../kit/names';
+/** Hours that employees in this occupation work in a week, over the hours of all employees. */
 import { joined, noneKnown, words } from '../../kit/number';
 import { guesses } from '../../kit/series';
 import { row } from '../../kit/table';
@@ -170,6 +169,59 @@ const columns7 = [
   'primary_teach',
 ] as const;
 const columns8 = [
+  'farm_market',
+  'forest_fish',
+  'subsistence',
+  'farm_labour',
+  'metal_mach',
+  'craft_print',
+  'food_garment',
+  'plant_ops',
+  'assemblers',
+  'build_trades',
+  'elec_trades',
+  'drivers',
+  'labourers',
+  'refuse_other',
+  'sales',
+  'personal_serv',
+  'fast_food',
+  'cleaners',
+  'health_pro',
+  'health_assoc',
+  'teachers',
+  'care_personal',
+  'protect',
+  'armed',
+  'clerks_gen',
+  'clerks_cust',
+  'clerks_num',
+  'clerks_other',
+  'sci_eng',
+  'ict_pro',
+  'bus_pro',
+  'legal_culture',
+  'tech_sci',
+  'bus_assoc',
+  'ict_tech',
+  'mgr_top',
+  'mgr_admin',
+  'mgr_prod',
+  'mgr_hosp',
+  'doctors',
+  'nurses',
+  'software',
+  'accountants',
+  'lawyers',
+  'shop_assist',
+  'cashiers',
+  'fastfood',
+  'delivery',
+  'lorry',
+  'callcentre',
+  'primary_teach',
+] as const;
+const columns9 = [
   'forest_fish',
   'subsistence',
   'doctors',
@@ -185,7 +237,7 @@ const columns8 = [
   'callcentre',
   'primary_teach',
 ] as const;
-const columns9 = [
+const columns10 = [
   'forest_fish',
   'farm_labour',
   'assemblers',
@@ -206,7 +258,7 @@ const columns9 = [
   'callcentre',
   'primary_teach',
 ] as const;
-const columns10 = [
+const columns11 = [
   'craft_print',
   'plant_ops',
   'assemblers',
@@ -225,24 +277,7 @@ const columns10 = [
   'callcentre',
   'primary_teach',
 ] as const;
-const columns11 = [
-  'subsistence',
-  'assemblers',
-  'doctors',
-  'nurses',
-  'software',
-  'accountants',
-  'lawyers',
-  'shop_assist',
-  'cashiers',
-  'fastfood',
-  'delivery',
-  'lorry',
-  'callcentre',
-  'primary_teach',
-] as const;
 const columns12 = [
-  'forest_fish',
   'subsistence',
   'assemblers',
   'doctors',
@@ -262,7 +297,6 @@ const columns13 = [
   'forest_fish',
   'subsistence',
   'assemblers',
-  'fast_food',
   'doctors',
   'nurses',
   'software',
@@ -277,6 +311,24 @@ const columns13 = [
   'primary_teach',
 ] as const;
 const columns14 = [
+  'forest_fish',
+  'subsistence',
+  'assemblers',
+  'fast_food',
+  'doctors',
+  'nurses',
+  'software',
+  'accountants',
+  'lawyers',
+  'shop_assist',
+  'cashiers',
+  'fastfood',
+  'delivery',
+  'lorry',
+  'callcentre',
+  'primary_teach',
+] as const;
+const columns15 = [
   'assemblers',
   'ict_tech',
   'doctors',
@@ -292,7 +344,7 @@ const columns14 = [
   'callcentre',
   'primary_teach',
 ] as const;
-const columns15 = [
+const columns16 = [
   'forest_fish',
   'subsistence',
   'food_garment',
@@ -308,7 +360,7 @@ const columns15 = [
   'software',
   'fastfood',
 ] as const;
-const columns16 = [
+const columns17 = [
   'doctors',
   'nurses',
   'accountants',
@@ -320,7 +372,7 @@ const columns16 = [
   'callcentre',
   'primary_teach',
 ] as const;
-const columns17 = [
+const columns18 = [
   'forest_fish',
   'subsistence',
   'craft_print',
@@ -349,7 +401,7 @@ const columns17 = [
   'callcentre',
   'primary_teach',
 ] as const;
-const columns18 = [
+const columns19 = [
   'subsistence',
   'food_garment',
   'plant_ops',
@@ -377,7 +429,7 @@ const columns18 = [
   'callcentre',
   'primary_teach',
 ] as const;
-const columns19 = [
+const columns20 = [
   'farm_market',
   'forest_fish',
   'subsistence',
@@ -425,27 +477,8 @@ const columns19 = [
   'callcentre',
   'primary_teach',
 ] as const;
-const columns20 = [
-  'subsistence',
-  'mgr_hosp',
-  'doctors',
-  'nurses',
-  'software',
-  'accountants',
-  'lawyers',
-  'shop_assist',
-  'cashiers',
-  'fastfood',
-  'delivery',
-  'lorry',
-  'callcentre',
-  'primary_teach',
-] as const;
 const columns21 = [
-  'forest_fish',
   'subsistence',
-  'farm_labour',
-  'craft_print',
   'mgr_hosp',
   'doctors',
   'nurses',
@@ -463,6 +496,25 @@ const columns21 = [
 const columns22 = [
   'forest_fish',
   'subsistence',
+  'farm_labour',
+  'craft_print',
+  'mgr_hosp',
+  'doctors',
+  'nurses',
+  'software',
+  'accountants',
+  'lawyers',
+  'shop_assist',
+  'cashiers',
+  'fastfood',
+  'delivery',
+  'lorry',
+  'callcentre',
+  'primary_teach',
+] as const;
+const columns23 = [
+  'forest_fish',
+  'subsistence',
   'food_garment',
   'refuse_other',
   'fast_food',
@@ -486,7 +538,7 @@ const columns22 = [
   'callcentre',
   'primary_teach',
 ] as const;
-const columns23 = [
+const columns24 = [
   'subsistence',
   'fast_food',
   'care_personal',
@@ -507,7 +559,7 @@ const columns23 = [
   'callcentre',
   'primary_teach',
 ] as const;
-const columns24 = [
+const columns25 = [
   'forest_fish',
   'subsistence',
   'clerks_gen',
@@ -524,7 +576,7 @@ const columns24 = [
   'callcentre',
   'primary_teach',
 ] as const;
-const columns25 = [
+const columns26 = [
   'assemblers',
   'clerks_other',
   'ict_pro',
@@ -542,7 +594,7 @@ const columns25 = [
   'callcentre',
   'primary_teach',
 ] as const;
-const columns26 = [
+const columns27 = [
   'subsistence',
   'assemblers',
   'fast_food',
@@ -559,7 +611,7 @@ const columns26 = [
   'callcentre',
   'primary_teach',
 ] as const;
-const columns27 = [
+const columns28 = [
   'farm_labour',
   'craft_print',
   'assemblers',
@@ -585,7 +637,7 @@ const columns27 = [
   'callcentre',
   'primary_teach',
 ] as const;
-const columns28 = [
+const columns29 = [
   'subsistence',
   'armed',
   'doctors',
@@ -601,7 +653,7 @@ const columns28 = [
   'callcentre',
   'primary_teach',
 ] as const;
-const columns29 = [
+const columns30 = [
   'subsistence',
   'craft_print',
   'assemblers',
@@ -620,7 +672,7 @@ const columns29 = [
   'callcentre',
   'primary_teach',
 ] as const;
-const columns30 = [
+const columns31 = [
   'forest_fish',
   'subsistence',
   'ict_tech',
@@ -637,7 +689,7 @@ const columns30 = [
   'callcentre',
   'primary_teach',
 ] as const;
-const columns31 = [
+const columns32 = [
   'forest_fish',
   'subsistence',
   'armed',
@@ -654,7 +706,7 @@ const columns31 = [
   'callcentre',
   'primary_teach',
 ] as const;
-const columns32 = [
+const columns33 = [
   'forest_fish',
   'craft_print',
   'assemblers',
@@ -679,7 +731,7 @@ const columns32 = [
   'callcentre',
   'primary_teach',
 ] as const;
-const columns33 = [
+const columns34 = [
   'subsistence',
   'craft_print',
   'assemblers',
@@ -697,7 +749,7 @@ const columns33 = [
   'callcentre',
   'primary_teach',
 ] as const;
-const columns34 = [
+const columns35 = [
   'forest_fish',
   'subsistence',
   'food_garment',
@@ -724,7 +776,7 @@ const columns34 = [
   'callcentre',
   'primary_teach',
 ] as const;
-const columns35 = [
+const columns36 = [
   'forest_fish',
   'assemblers',
   'clerks_other',
@@ -744,7 +796,7 @@ const columns35 = [
   'callcentre',
   'primary_teach',
 ] as const;
-const columns36 = [
+const columns37 = [
   'farm_market',
   'forest_fish',
   'subsistence',
@@ -779,7 +831,7 @@ const columns36 = [
   'lorry',
   'callcentre',
 ] as const;
-const columns37 = [
+const columns38 = [
   'metal_mach',
   'craft_print',
   'food_garment',
@@ -799,7 +851,7 @@ const columns37 = [
   'lawyers',
   'primary_teach',
 ] as const;
-const columns38 = [
+const columns39 = [
   'craft_print',
   'plant_ops',
   'elec_trades',
@@ -823,7 +875,7 @@ const columns38 = [
   'callcentre',
   'primary_teach',
 ] as const;
-const columns39 = [
+const columns40 = [
   'forest_fish',
   'subsistence',
   'ict_pro',
@@ -840,7 +892,7 @@ const columns39 = [
   'callcentre',
   'primary_teach',
 ] as const;
-const columns40 = [
+const columns41 = [
   'forest_fish',
   'subsistence',
   'assemblers',
@@ -864,34 +916,12 @@ const columns40 = [
   'callcentre',
   'primary_teach',
 ] as const;
-const columns41 = [
+const columns42 = [
   'assemblers',
   'fast_food',
   'clerks_other',
   'ict_pro',
   'ict_tech',
-  'mgr_hosp',
-  'doctors',
-  'nurses',
-  'software',
-  'accountants',
-  'lawyers',
-  'shop_assist',
-  'cashiers',
-  'fastfood',
-  'delivery',
-  'lorry',
-  'callcentre',
-  'primary_teach',
-] as const;
-const columns42 = [
-  'forest_fish',
-  'subsistence',
-  'farm_labour',
-  'craft_print',
-  'plant_ops',
-  'assemblers',
-  'mgr_top',
   'mgr_hosp',
   'doctors',
   'nurses',
@@ -909,6 +939,28 @@ const columns42 = [
 const columns43 = [
   'forest_fish',
   'subsistence',
+  'farm_labour',
+  'craft_print',
+  'plant_ops',
+  'assemblers',
+  'mgr_top',
+  'mgr_hosp',
+  'doctors',
+  'nurses',
+  'software',
+  'accountants',
+  'lawyers',
+  'shop_assist',
+  'cashiers',
+  'fastfood',
+  'delivery',
+  'lorry',
+  'callcentre',
+  'primary_teach',
+] as const;
+const columns44 = [
+  'forest_fish',
+  'subsistence',
   'craft_print',
   'assemblers',
   'armed',
@@ -926,7 +978,7 @@ const columns43 = [
   'callcentre',
   'primary_teach',
 ] as const;
-const columns44 = [
+const columns45 = [
   'farm_labour',
   'metal_mach',
   'craft_print',
@@ -975,7 +1027,7 @@ const columns44 = [
   'callcentre',
   'primary_teach',
 ] as const;
-const columns45 = [
+const columns46 = [
   'subsistence',
   'food_garment',
   'refuse_other',
@@ -1000,7 +1052,7 @@ const columns45 = [
   'callcentre',
   'primary_teach',
 ] as const;
-const columns46 = [
+const columns47 = [
   'farm_labour',
   'craft_print',
   'plant_ops',
@@ -1019,7 +1071,7 @@ const columns46 = [
   'callcentre',
   'primary_teach',
 ] as const;
-const columns47 = [
+const columns48 = [
   'subsistence',
   'ict_pro',
   'ict_tech',
@@ -1036,7 +1088,7 @@ const columns47 = [
   'callcentre',
   'primary_teach',
 ] as const;
-const columns48 = [
+const columns49 = [
   'farm_market',
   'forest_fish',
   'subsistence',
@@ -1056,7 +1108,7 @@ const columns48 = [
   'callcentre',
   'primary_teach',
 ] as const;
-const columns49 = [
+const columns50 = [
   'forest_fish',
   'subsistence',
   'farm_labour',
@@ -1074,7 +1126,7 @@ const columns49 = [
   'callcentre',
   'primary_teach',
 ] as const;
-const columns50 = [
+const columns51 = [
   'farm_market',
   'assemblers',
   'elec_trades',
@@ -1094,7 +1146,7 @@ const columns50 = [
   'callcentre',
   'primary_teach',
 ] as const;
-const columns51 = [
+const columns52 = [
   'forest_fish',
   'craft_print',
   'plant_ops',
@@ -1123,7 +1175,7 @@ const columns51 = [
   'callcentre',
   'primary_teach',
 ] as const;
-const columns52 = [
+const columns53 = [
   'farm_market',
   'forest_fish',
   'subsistence',
@@ -1151,7 +1203,7 @@ const columns52 = [
   'callcentre',
   'primary_teach',
 ] as const;
-const columns53 = [
+const columns54 = [
   'subsistence',
   'farm_labour',
   'craft_print',
@@ -1169,7 +1221,7 @@ const columns53 = [
   'callcentre',
   'primary_teach',
 ] as const;
-const columns54 = [
+const columns55 = [
   'forest_fish',
   'ict_pro',
   'mgr_hosp',
@@ -1186,7 +1238,7 @@ const columns54 = [
   'callcentre',
   'primary_teach',
 ] as const;
-const columns55 = [
+const columns56 = [
   'farm_market',
   'subsistence',
   'assemblers',
@@ -1203,7 +1255,7 @@ const columns55 = [
   'callcentre',
   'primary_teach',
 ] as const;
-const columns56 = [
+const columns57 = [
   'subsistence',
   'sales',
   'armed',
@@ -1221,7 +1273,7 @@ const columns56 = [
   'callcentre',
   'primary_teach',
 ] as const;
-const columns57 = [
+const columns58 = [
   'forest_fish',
   'subsistence',
   'assemblers',
@@ -1240,7 +1292,7 @@ const columns57 = [
   'callcentre',
   'primary_teach',
 ] as const;
-const columns58 = [
+const columns59 = [
   'subsistence',
   'assemblers',
   'clerks_other',
@@ -1257,7 +1309,7 @@ const columns58 = [
   'callcentre',
   'primary_teach',
 ] as const;
-const columns59 = [
+const columns60 = [
   'craft_print',
   'elec_trades',
   'care_personal',
@@ -1283,7 +1335,7 @@ const columns59 = [
   'callcentre',
   'primary_teach',
 ] as const;
-const columns60 = [
+const columns61 = [
   'ict_tech',
   'mgr_admin',
   'mgr_hosp',
@@ -1300,7 +1352,7 @@ const columns60 = [
   'callcentre',
   'primary_teach',
 ] as const;
-const columns61 = [
+const columns62 = [
   'subsistence',
   'craft_print',
   'assemblers',
@@ -1322,7 +1374,7 @@ const columns61 = [
   'callcentre',
   'primary_teach',
 ] as const;
-const columns62 = [
+const columns63 = [
   'farm_market',
   'subsistence',
   'craft_print',
@@ -1350,7 +1402,7 @@ const columns62 = [
   'callcentre',
   'primary_teach',
 ] as const;
-const columns63 = [
+const columns64 = [
   'forest_fish',
   'subsistence',
   'assemblers',
@@ -1379,7 +1431,7 @@ const columns63 = [
   'callcentre',
   'primary_teach',
 ] as const;
-const columns64 = [
+const columns65 = [
   'forest_fish',
   'craft_print',
   'assemblers',
@@ -1403,7 +1455,7 @@ const columns64 = [
   'callcentre',
   'primary_teach',
 ] as const;
-const columns65 = [
+const columns66 = [
   'forest_fish',
   'subsistence',
   'farm_labour',
@@ -1430,7 +1482,7 @@ const columns65 = [
   'callcentre',
   'primary_teach',
 ] as const;
-const columns66 = [
+const columns67 = [
   'forest_fish',
   'subsistence',
   'metal_mach',
@@ -1452,7 +1504,7 @@ const columns66 = [
   'callcentre',
   'primary_teach',
 ] as const;
-const columns67 = [
+const columns68 = [
   'forest_fish',
   'subsistence',
   'food_garment',
@@ -1478,7 +1530,7 @@ const columns67 = [
   'callcentre',
   'primary_teach',
 ] as const;
-const columns68 = [
+const columns69 = [
   'assemblers',
   'fast_food',
   'care_personal',
@@ -1501,7 +1553,7 @@ const columns68 = [
   'callcentre',
   'primary_teach',
 ] as const;
-const columns69 = [
+const columns70 = [
   'subsistence',
   'mgr_admin',
   'doctors',
@@ -1517,7 +1569,7 @@ const columns69 = [
   'callcentre',
   'primary_teach',
 ] as const;
-const columns70 = [
+const columns71 = [
   'craft_print',
   'plant_ops',
   'assemblers',
@@ -1538,7 +1590,7 @@ const columns70 = [
   'callcentre',
   'primary_teach',
 ] as const;
-const columns71 = [
+const columns72 = [
   'forest_fish',
   'subsistence',
   'craft_print',
@@ -1561,7 +1613,7 @@ const columns71 = [
   'callcentre',
   'primary_teach',
 ] as const;
-const columns72 = [
+const columns73 = [
   'craft_print',
   'assemblers',
   'care_personal',
@@ -1583,7 +1635,7 @@ const columns72 = [
   'callcentre',
   'primary_teach',
 ] as const;
-const columns73 = [
+const columns74 = [
   'forest_fish',
   'craft_print',
   'assemblers',
@@ -1661,7 +1713,7 @@ const listIlostatHoursHoursFill = guesses(
 );
 
 const shared = listIlostatHoursHoursFill.of(
-  row(OCCUPATIONS)([
+  row(columns8)([
     1.027, 0.973, 0.956, 0.982, 1.034, 1.006, 1.045, 1.021, 1.022, 1.051, 1.014, 1.051, 1.022,
     1.004, 1.038, 1.04, 1.044, 0.955, 0.976, 0.993, 0.894, 1.013, 1.025, 0.98, 0.974, 1.006, 0.997,
     0.949, 0.972, 0.968, 0.975, 0.949, 1.004, 0.976, 0.995, 0.966, 0.97, 0.97, 1.008, 0.976, 0.976,
@@ -1683,7 +1735,7 @@ const shared = listIlostatHoursHoursFill.of(
   },
 );
 const shared2 = listIlostatHoursHoursFill.of(
-  row(OCCUPATIONS)([
+  row(columns8)([
     0.952, 0.943, 0.95, 0.766, 1.107, 1.073, 1.072, 1.157, 1.304, 1.012, 1.017, 1.28, 1.038, 0.924,
     1.137, 1.135, 1.243, 0.983, 1.024, 1.039, 0.797, 0.926, 1.303, 1.186, 0.959, 1.034, 0.994,
     0.916, 1.024, 0.991, 0.909, 0.921, 1.023, 0.989, 0.998, 0.918, 1.026, 0.974, 1.123, 1.024,
@@ -1710,7 +1762,7 @@ const shared2 = listIlostatHoursHoursFill.of(
   },
 );
 const shared3 = listIlostatHoursHoursFill.of(
-  row(OCCUPATIONS)([
+  row(columns8)([
     0.919, 1.115, 0.899, 0.892, 1.05, 1.004, 1.037, 1.079, 1.042, 0.936, 0.953, 1.172, 0.974, 0.952,
     1.103, 1.081, 1.071, 0.953, 0.987, 0.962, 0.782, 0.985, 1.192, 1.114, 0.928, 1.015, 0.977,
     0.966, 0.974, 0.984, 0.951, 0.878, 0.978, 0.978, 1.001, 1.005, 0.951, 0.96, 1.09, 0.987, 0.987,
@@ -1738,7 +1790,7 @@ const shared3 = listIlostatHoursHoursFill.of(
   },
 );
 const shared4 = listIlostatHoursHoursFill.of(
-  row(OCCUPATIONS)([
+  row(columns8)([
     1.026, 1.038, 1.012, 0.985, 1.078, 1.019, 1.024, 1.059, 1.036, 1.066, 1.055, 1.078, 1.01, 0.953,
     0.96, 0.973, 0.929, 0.857, 1.005, 0.988, 0.929, 0.917, 1.075, 1.101, 0.955, 0.963, 1.007, 0.95,
     1.022, 1.027, 1.018, 0.962, 1.06, 1.006, 1.016, 1.073, 1.07, 1.079, 1.105, 1.005, 1.005, 1.027,
@@ -1747,7 +1799,7 @@ const shared4 = listIlostatHoursHoursFill.of(
   2025,
 );
 const shared5 = listIlostatHoursHoursFill.of(
-  row(OCCUPATIONS)([
+  row(columns8)([
     1.041, 1.095, 1.012, 0.981, 1.084, 1.034, 1.007, 1.126, 1.072, 1.044, 1.055, 1.114, 1.044,
     0.978, 1.006, 0.996, 0.979, 0.891, 0.982, 1.008, 0.886, 0.902, 1.123, 1.101, 0.978, 0.966,
     1.011, 0.955, 1.019, 1.04, 1.006, 0.93, 1.082, 1.028, 1.009, 1.026, 1.042, 1.057, 1.104, 0.982,
@@ -1771,7 +1823,7 @@ const shared5 = listIlostatHoursHoursFill.of(
   },
 );
 const shared6 = listIlostatHoursHoursFill.of(
-  row(OCCUPATIONS)([
+  row(columns8)([
     1.013, 1.006, 0.956, 0.909, 1.077, 0.988, 1.029, 1.061, 1.047, 1.04, 1.038, 1.146, 1.016, 1.008,
     1.054, 1.03, 0.966, 0.882, 0.981, 0.99, 0.823, 0.924, 1.298, 1.223, 0.974, 1.018, 1.043, 0.973,
     0.996, 0.987, 0.987, 0.922, 1.045, 1.009, 0.984, 0.987, 1.017, 1.02, 1.129, 0.981, 0.981, 0.987,
@@ -1794,7 +1846,7 @@ const shared6 = listIlostatHoursHoursFill.of(
   },
 );
 const shared7 = listIlostatHoursHoursFill.of(
-  row(OCCUPATIONS)([
+  row(columns8)([
     0.963, 1.006, 0.956, 0.909, 1.049, 0.988, 1.046, 1.06, 1.067, 1.033, 1.02, 1.102, 1.021, 0.996,
     1.058, 1.041, 1.032, 0.936, 0.992, 0.988, 0.854, 0.973, 1.176, 1.106, 0.963, 1.006, 1.012,
     0.958, 0.982, 0.961, 0.974, 0.914, 1.027, 0.976, 0.98, 0.962, 0.994, 0.976, 1.09, 0.992, 0.992,
@@ -1824,7 +1876,7 @@ const shared7 = listIlostatHoursHoursFill.of(
   },
 );
 const shared8 = listIlostatHoursHoursFill.of(
-  row(OCCUPATIONS)([
+  row(columns8)([
     0.932, 1.088, 0.885, 0.908, 1.054, 1.011, 1.043, 1.07, 1.04, 0.988, 0.996, 1.122, 0.993, 0.976,
     1.095, 1.089, 1.066, 0.932, 0.987, 0.967, 0.779, 0.972, 1.147, 1.106, 0.928, 1.008, 1.026,
     0.966, 1.011, 0.984, 0.965, 0.895, 1.017, 0.987, 0.974, 0.942, 0.989, 0.964, 1.069, 0.987,
@@ -2077,7 +2129,7 @@ export const hours = {
   AZE: shared,
   BDI: shared2,
   BEL: listIlostatHours.of(
-    row(columns8)([
+    row(columns9)([
       1.031, 1.031, 1.007, 1.007, 1.092, 1.125, 0.992, 0.858, 0.858, 0.682, 1.072, 1.072, 0.952,
       0.934,
     ]),
@@ -2107,7 +2159,7 @@ export const hours = {
   ),
   BEN: shared3,
   BFA: listIlostatHours.of(
-    row(columns9)([
+    row(columns10)([
       0.925, 0.923, 1.082, 1.168, 0.835, 1.02, 1.02, 0.912, 0.912, 0.835, 0.857, 0.782, 1.167,
       1.167, 1.113, 1.089, 1.089, 0.996, 0.802,
     ]),
@@ -2207,7 +2259,7 @@ export const hours = {
       },
     ),
     listIlostatHours.of(
-      row(columns10)([
+      row(columns11)([
         1.054, 1.027, 1.027, 0.936, 1.084, 1.1, 1.1, 0.936, 0.952, 0.897, 1.006, 1.006, 0.975,
         1.027, 1.027, 0.966, 0.912,
       ]),
@@ -2265,7 +2317,7 @@ export const hours = {
   ),
   BLR: shared,
   BLZ: listIlostatHours.of(
-    row(OCCUPATIONS)([
+    row(columns8)([
       1.004, 1.004, 1.004, 0.947, 0.978, 0.978, 0.978, 1.076, 1.076, 0.978, 0.978, 1.076, 0.947,
       0.947, 1.061, 1.061, 0.947, 0.947, 0.917, 0.973, 0.917, 1.061, 1.061, 1.261, 1.014, 1.014,
       1.014, 1.014, 0.917, 0.917, 0.917, 0.917, 0.973, 0.973, 0.973, 0.98, 0.98, 0.98, 0.98, 0.917,
@@ -2293,7 +2345,7 @@ export const hours = {
     },
   ),
   BOL: listIlostatHours.of(
-    row(columns11)([
+    row(columns12)([
       1.052, 1.176, 0.98, 0.98, 0.956, 1.054, 0.835, 0.996, 0.996, 0.87, 1.21, 1.21, 1.041, 0.631,
     ]),
     2025,
@@ -2347,7 +2399,7 @@ export const hours = {
   ),
   BRB: shared5,
   BRN: listIlostatHours.of(
-    row(columns12)([
+    row(columns13)([
       0.902, 0.902, 1.046, 0.949, 0.949, 0.907, 0.868, 0.84, 1.016, 1.016, 1.109, 1.036, 1.036,
       0.963, 0.808,
     ]),
@@ -2378,7 +2430,7 @@ export const hours = {
     },
   ),
   BTN: listIlostatHours.of(
-    row(columns13)([
+    row(columns14)([
       1.083, 1.083, 1.036, 1.046, 0.88, 0.88, 0.941, 0.906, 0.984, 1.177, 1.177, 1.046, 1.044,
       1.044, 0.921, 0.885,
     ]),
@@ -2421,7 +2473,7 @@ export const hours = {
       },
     ),
     listIlostatHours.of(
-      row(columns14)([
+      row(columns15)([
         1.146, 0.943, 0.994, 0.994, 0.858, 0.944, 0.815, 1.13, 1.13, 0.768, 1.171, 1.171, 0.95,
         0.912,
       ]),
@@ -2478,7 +2530,7 @@ export const hours = {
   ),
   CHL: joined(
     listIlostatHours.of(
-      row(columns15)([
+      row(columns16)([
         1.001, 1.001, 1.035, 0.939, 0.939, 0.982, 0.982, 1.027, 1.027, 0.986, 1.026, 1.043, 0.986,
         0.939,
       ]),
@@ -2502,7 +2554,7 @@ export const hours = {
       },
     ),
     listIlostatHours.of(
-      row(columns16)([1.005, 1.005, 0.966, 0.988, 0.976, 0.976, 1.114, 1.114, 0.944, 0.886]),
+      row(columns17)([1.005, 1.005, 0.966, 0.988, 0.976, 0.976, 1.114, 1.114, 0.944, 0.886]),
       2013,
       {
         at: words(
@@ -2523,7 +2575,7 @@ export const hours = {
     ),
   ),
   CHN: listIlostatHoursHoursFill.of(
-    row(OCCUPATIONS)([
+    row(columns8)([
       0.852, 1.04, 0.956, 0.872, 1.054, 0.996, 1.051, 1.069, 1.09, 1.015, 1.026, 1.086, 1.024,
       0.997, 1.077, 1.044, 1.044, 0.983, 1.029, 0.956, 0.873, 0.971, 1.156, 1.22, 0.963, 0.994,
       1.018, 0.951, 0.99, 0.953, 0.974, 0.848, 1.043, 0.973, 0.961, 0.915, 0.981, 0.969, 1.037,
@@ -2550,7 +2602,7 @@ export const hours = {
   ),
   CIV: joined(
     listIlostatHours.of(
-      row(columns17)([
+      row(columns18)([
         0.874, 0.874, 1.071, 1.162, 1.162, 1.005, 0.813, 0.835, 0.835, 0.813, 0.964, 1.216, 1.216,
         1.216, 1.216, 0.813, 0.813, 0.813, 1.029, 0.767, 1.064, 1.064, 1.005, 1.168, 1.168, 0.835,
         0.77,
@@ -2591,7 +2643,7 @@ export const hours = {
   ),
   CMR: shared3,
   COD: listIlostatHours.of(
-    row(columns18)([
+    row(columns19)([
       0.702, 1.073, 1.364, 1.062, 1.062, 1.136, 1.136, 0.993, 1.024, 1.024, 0.972, 0.972, 0.907,
       0.977, 0.969, 0.969, 0.972, 0.972, 0.939, 1.137, 1.137, 1.062, 1.368, 1.368, 1.032, 0.856,
     ]),
@@ -2654,7 +2706,7 @@ export const hours = {
   ),
   COM: joined(
     listIlostatHours.of(
-      row(columns19)([
+      row(columns20)([
         0.978, 0.978, 0.978, 1.052, 1.001, 1.001, 1.001, 1.066, 1.066, 1.001, 1.001, 1.066, 1.052,
         1.052, 1.203, 1.203, 1.052, 1.052, 0.637, 0.751, 0.637, 1.203, 1.203, 1.08, 1.08, 1.08,
         1.08, 0.637, 0.637, 0.637, 0.637, 0.751, 0.751, 0.751, 0.637, 0.637, 0.637, 0.637, 0.637,
@@ -2692,7 +2744,7 @@ export const hours = {
     ),
   ),
   CPV: listIlostatHours.of(
-    row(OCCUPATIONS)([
+    row(columns8)([
       1.029, 1.029, 1.029, 0.944, 1.052, 1.052, 1.052, 1.164, 1.164, 1.052, 1.052, 1.164, 0.944,
       0.944, 1.077, 1.077, 0.944, 0.944, 0.876, 0.971, 0.876, 1.077, 1.077, 0.858, 0.975, 0.975,
       0.975, 0.975, 0.876, 0.876, 0.876, 0.876, 0.971, 0.971, 0.971, 1.018, 1.018, 1.018, 1.018,
@@ -2721,7 +2773,7 @@ export const hours = {
   ),
   CRI: joined(
     listIlostatHours.of(
-      row(columns20)([
+      row(columns21)([
         1.131, 1.028, 1.045, 1.045, 1.005, 1.013, 0.93, 1.02, 1.02, 0.984, 1.135, 1.135, 1.011,
         0.818,
       ]),
@@ -2756,7 +2808,7 @@ export const hours = {
   ),
   CUB: shared6,
   CYP: listIlostatHours.of(
-    row(columns12)([
+    row(columns13)([
       1.138, 1.138, 1.032, 1.018, 1.018, 0.997, 0.999, 0.969, 1.008, 1.008, 1.1, 1.037, 1.037,
       0.986, 0.859,
     ]),
@@ -2788,7 +2840,7 @@ export const hours = {
   ),
   CZE: joined(
     listIlostatHours.of(
-      row(columns8)([
+      row(columns9)([
         0.996, 0.996, 1.013, 1.013, 0.986, 1.004, 0.997, 0.961, 0.961, 0.858, 1.077, 1.077, 0.966,
         0.933,
       ]),
@@ -2846,7 +2898,7 @@ export const hours = {
   ),
   DJI: shared3,
   DNK: listIlostatHours.of(
-    row(columns8)([
+    row(columns9)([
       1.171, 1.171, 1.032, 1.032, 1.099, 1.135, 0.949, 0.685, 0.685, 0.647, 1.172, 1.172, 0.895,
       1.031,
     ]),
@@ -2875,7 +2927,7 @@ export const hours = {
     },
   ),
   DOM: listIlostatHours.of(
-    row(columns8)([
+    row(columns9)([
       1.029, 1.029, 0.889, 0.889, 0.928, 0.976, 0.885, 1.11, 1.11, 1.023, 1.083, 1.083, 1.101,
       0.857,
     ]),
@@ -3030,7 +3082,7 @@ export const hours = {
     },
   ),
   FIN: listIlostatHours.of(
-    row(columns21)([
+    row(columns22)([
       1.039, 1.039, 0.842, 1.116, 1.148, 1.026, 1.026, 1.019, 1.036, 0.942, 0.858, 0.858, 0.8,
       1.151, 1.151, 0.92, 0.96,
     ]),
@@ -3064,7 +3116,7 @@ export const hours = {
   ),
   FJI: joined(
     listIlostatHours.of(
-      row(columns22)([
+      row(columns23)([
         0.847, 0.847, 1.016, 0.949, 0.949, 1.064, 1.064, 1.012, 1.012, 0.934, 0.934, 0.951, 1.055,
         1.055, 0.934, 0.909, 0.934, 1.057, 1.057, 0.949, 1.079, 1.079, 1.031, 0.898,
       ]),
@@ -3126,7 +3178,7 @@ export const hours = {
     },
   ),
   GAB: listIlostatHours.of(
-    row(columns23)([
+    row(columns24)([
       1.007, 0.965, 1.14, 0.851, 0.851, 0.851, 0.941, 1.059, 1.059, 0.851, 0.851, 0.851, 1.27, 1.27,
       0.965, 1.148, 1.148, 1.006, 0.715,
     ]),
@@ -3180,7 +3232,7 @@ export const hours = {
     },
   ),
   GEO: listIlostatHours.of(
-    row(columns24)([
+    row(columns25)([
       1.042, 1.042, 1.01, 0.949, 0.949, 0.969, 0.959, 0.914, 1.106, 1.106, 1.03, 1.128, 1.128,
       1.016, 0.63,
     ]),
@@ -3212,7 +3264,7 @@ export const hours = {
   ),
   GHA: joined(
     listIlostatHours.of(
-      row(columns25)([
+      row(columns26)([
         1.226, 1.032, 0.805, 0.941, 1.002, 1.002, 0.805, 0.965, 0.765, 1.13, 1.13, 1.227, 1.274,
         1.274, 1.046, 0.75,
       ]),
@@ -3249,7 +3301,7 @@ export const hours = {
   ),
   GIN: shared3,
   GMB: listIlostatHours.of(
-    row(columns26)([
+    row(columns27)([
       0.978, 1.273, 0.815, 0.943, 0.943, 0.96, 0.92, 0.666, 1.301, 1.301, 0.815, 1.293, 1.293,
       1.161, 0.79,
     ]),
@@ -3280,7 +3332,7 @@ export const hours = {
     },
   ),
   GNB: listIlostatHours.of(
-    row(columns27)([
+    row(columns28)([
       1.015, 1.068, 1.079, 1.068, 1.015, 0.845, 0.918, 0.845, 1.02, 0.917, 0.917, 0.917, 0.845,
       0.845, 0.845, 0.899, 0.915, 0.932, 0.932, 1.015, 1.125, 1.125, 0.714, 0.807,
     ]),
@@ -3313,7 +3365,7 @@ export const hours = {
     },
   ),
   GRC: listIlostatHours.of(
-    row(columns28)([
+    row(columns29)([
       1.026, 1.053, 1.047, 1.047, 0.996, 1.009, 0.964, 1.004, 1.004, 1.031, 1.077, 1.077, 1.031,
       0.725,
     ]),
@@ -3344,7 +3396,7 @@ export const hours = {
   ),
   GTM: joined(
     listIlostatHours.of(
-      row(columns8)([
+      row(columns9)([
         1.002, 1.002, 0.969, 0.969, 0.904, 0.946, 0.829, 1.178, 1.178, 0.975, 1.238, 1.238, 1.006,
         0.607,
       ]),
@@ -3378,7 +3430,7 @@ export const hours = {
   ),
   GUM: shared4,
   GUY: listIlostatHours.of(
-    row(columns29)([
+    row(columns30)([
       1.055, 1.019, 1.21, 0.854, 0.961, 0.918, 0.918, 0.854, 0.9, 0.871, 1.042, 1.042, 1.029, 1.148,
       1.148, 0.945, 0.807,
     ]),
@@ -3443,7 +3495,7 @@ export const hours = {
     }),
   ),
   HND: listIlostatHours.of(
-    row(columns30)([
+    row(columns31)([
       1.028, 1.028, 1.013, 0.996, 0.996, 1.028, 0.977, 0.812, 1.095, 1.095, 0.984, 1.237, 1.237,
       1.104, 0.72,
     ]),
@@ -3576,7 +3628,7 @@ export const hours = {
     }),
   ),
   IRL: listIlostatHours.of(
-    row(columns31)([
+    row(columns32)([
       0.965, 0.965, 1.244, 1.012, 1.012, 1.113, 1.089, 0.98, 0.806, 0.806, 0.759, 1.133, 1.133,
       0.904, 0.873,
     ]),
@@ -3635,7 +3687,7 @@ export const hours = {
     }),
   ),
   IRQ: listIlostatHours.of(
-    row(columns32)([
+    row(columns33)([
       0.891, 0.983, 1.009, 0.72, 1.284, 0.74, 0.74, 0.72, 1.075, 0.671, 0.671, 1.211, 1.211, 0.72,
       0.902, 0.68, 1.344, 1.344, 1.529, 1.047, 1.047, 0.946, 0.72,
     ]),
@@ -3671,7 +3723,7 @@ export const hours = {
   ),
   ISL: joined(
     listIlostatHours.of(
-      row(columns33)([
+      row(columns34)([
         1.496, 1.088, 1.147, 0.908, 0.97, 0.97, 1.026, 1.055, 0.933, 0.808, 0.808, 0.838, 1.199,
         1.199, 0.882, 0.969,
       ]),
@@ -3709,7 +3761,7 @@ export const hours = {
   ),
   ISR: joined(
     listIlostatHours.of(
-      row(columns8)([
+      row(columns9)([
         1.052, 1.052, 0.969, 0.969, 1.086, 1.058, 0.927, 0.91, 0.91, 0.834, 1.107, 1.107, 0.938,
         0.833,
       ]),
@@ -3766,7 +3818,7 @@ export const hours = {
     },
   ),
   JAM: listIlostatHours.of(
-    row(columns34)([
+    row(columns35)([
       0.906, 0.906, 1.013, 0.95, 0.95, 1.06, 1.06, 0.982, 0.982, 0.971, 0.965, 1.027, 1.027, 1.057,
       1.057, 0.971, 0.972, 0.974, 1.018, 1.018, 0.95, 1.156, 1.156, 0.989, 0.935,
     ]),
@@ -3802,7 +3854,7 @@ export const hours = {
   ),
   JOR: joined(
     listIlostatHours.of(
-      row(columns35)([
+      row(columns36)([
         0.973, 0.96, 0.907, 0.804, 0.804, 0.804, 0.911, 0.911, 0.934, 0.892, 0.877, 1.035, 1.035,
         1.155, 0.949, 0.949, 0.947, 0.757,
       ]),
@@ -3840,7 +3892,7 @@ export const hours = {
   ),
   JPN: joined(
     listIlostatHours.of(
-      row(columns36)([
+      row(columns37)([
         1, 1, 1, 0.839, 1.116, 1.116, 1.116, 0.839, 0.839, 0.863, 0.863, 0.839, 0.839, 1.087, 0.863,
         0.863, 0.976, 0.976, 0.976, 0.976, 1.087, 1.087, 1.087, 1.087, 1.087, 1.087, 1.087, 0.863,
         0.863, 0.839, 1.116, 1.116, 0.976,
@@ -3864,7 +3916,7 @@ export const hours = {
       },
     ),
     listIlostatHoursHoursFill.of(
-      row(columns37)([
+      row(columns38)([
         1.078, 1.019, 1.024, 1.066, 1.055, 1.005, 0.929, 1.101, 1.022, 1.027, 1.018, 0.962, 1.005,
         1.005, 1.027, 1.018, 0.962, 0.929,
       ]),
@@ -3885,7 +3937,7 @@ export const hours = {
     ),
   ),
   KAZ: listIlostatHours.of(
-    row(OCCUPATIONS)([
+    row(columns8)([
       0.895, 0.895, 0.895, 0.868, 1.079, 1.079, 1.079, 1.132, 1.132, 1.079, 1.079, 1.132, 0.868,
       0.868, 1.105, 1.105, 0.868, 0.868, 1.026, 1.053, 1.026, 1.105, 1.105, 1.079, 1.053, 1.053,
       1.053, 1.053, 1.026, 1.026, 1.026, 1.026, 1.053, 1.053, 1.053, 1.079, 1.079, 1.079, 1.079,
@@ -3914,7 +3966,7 @@ export const hours = {
   ),
   KEN: joined(
     listIlostatHours.of(
-      row(columns38)([
+      row(columns39)([
         1.039, 1.255, 1.039, 1.255, 0.901, 0.901, 0.971, 0.971, 0.93, 0.948, 0.906, 0.906, 0.87,
         0.937, 0.93, 1.413, 1.413, 0.901, 1.255, 1.255, 1.052, 1.057,
       ]),
@@ -3952,7 +4004,7 @@ export const hours = {
   ),
   KGZ: joined(
     listIlostatHours.of(
-      row(columns8)([
+      row(columns9)([
         0.492, 0.492, 0.98, 0.98, 1.035, 1.007, 1.006, 1.052, 1.052, 1.025, 1.082, 1.082, 1.007,
         0.768,
       ]),
@@ -3985,7 +4037,7 @@ export const hours = {
     }),
   ),
   KHM: listIlostatHours.of(
-    row(columns39)([
+    row(columns40)([
       0.897, 0.897, 0.843, 0.947, 0.947, 0.843, 0.946, 0.961, 1.06, 1.06, 0.768, 1.034, 1.034,
       1.206, 0.772,
     ]),
@@ -4048,7 +4100,7 @@ export const hours = {
   ),
   KWT: shared4,
   LAO: listIlostatHours.of(
-    row(columns40)([
+    row(columns41)([
       0.949, 0.949, 1.101, 1.045, 0.963, 1.054, 0.984, 0.984, 0.938, 0.963, 1.028, 1.028, 0.938,
       1.011, 1.2, 0.99, 0.99, 1.045, 1.126, 1.126, 0.984, 0.849,
     ]),
@@ -4081,7 +4133,7 @@ export const hours = {
     },
   ),
   LBN: listIlostatHours.of(
-    row(columns11)([
+    row(columns12)([
       0.855, 1.104, 0.987, 0.987, 0.935, 0.956, 0.855, 1.099, 1.099, 1.159, 1.11, 1.11, 0.973,
       0.589,
     ]),
@@ -4176,7 +4228,7 @@ export const hours = {
     }),
   ),
   LKA: listIlostatHours.of(
-    row(columns11)([
+    row(columns12)([
       1.085, 1.077, 1.139, 1.139, 1.067, 1.004, 1.07, 1.175, 1.175, 1.026, 1.086, 1.086, 1.038,
       0.752,
     ]),
@@ -4218,7 +4270,7 @@ export const hours = {
       },
     ),
     listIlostatHours.of(
-      row(columns41)([
+      row(columns42)([
         1.039, 1.029, 0.87, 0.78, 0.89, 0.902, 0.86, 0.86, 0.78, 0.765, 0.878, 1.078, 1.078, 1.029,
         1.177, 1.177, 0.926, 0.756,
       ]),
@@ -4252,7 +4304,7 @@ export const hours = {
     ),
   ),
   LTU: listIlostatHours.of(
-    row(columns8)([
+    row(columns9)([
       0.982, 0.982, 1.021, 1.021, 1.007, 0.991, 0.99, 1, 1, 0.975, 1.055, 1.055, 0.996, 0.913,
     ]),
     2024,
@@ -4281,7 +4333,7 @@ export const hours = {
   ),
   LUX: joined(
     listIlostatHours.of(
-      row(columns42)([
+      row(columns43)([
         1.067, 1.067, 0.863, 1.031, 1.042, 1.042, 1.114, 1.114, 0.899, 0.899, 1.093, 1.062, 0.988,
         0.931, 0.931, 0.842, 1.034, 1.034, 0.865, 0.872,
       ]),
@@ -4319,7 +4371,7 @@ export const hours = {
     }),
   ),
   LVA: listIlostatHours.of(
-    row(columns43)([
+    row(columns44)([
       1.011, 1.011, 1.034, 1.041, 1.082, 0.985, 0.945, 0.945, 0.985, 1.009, 0.946, 1.031, 1.031,
       0.973, 1.035, 1.035, 1.006, 0.929,
     ]),
@@ -4366,7 +4418,7 @@ export const hours = {
       },
     ),
     listIlostatHours.of(
-      row(columns44)([
+      row(columns45)([
         1, 1.044, 1.044, 1.044, 1.111, 1.111, 1.044, 1.044, 1.111, 1, 1, 1.111, 1.111, 1, 1, 0.689,
         0.911, 0.689, 1.111, 1.111, 0.978, 0.978, 0.978, 0.978, 0.689, 0.689, 0.689, 0.689, 0.911,
         0.911, 0.911, 0.956, 0.956, 0.956, 0.956, 0.689, 0.689, 0.689, 0.689, 0.689, 1.111, 1.111,
@@ -4425,7 +4477,7 @@ export const hours = {
     }),
   ),
   MDG: listIlostatHours.of(
-    row(columns45)([
+    row(columns46)([
       0.963, 1.144, 0.947, 0.947, 1.358, 1.358, 1.157, 1.157, 0.824, 0.951, 0.939, 1.009, 1.009,
       0.824, 0.795, 0.927, 1.279, 1.279, 0.947, 1.459, 1.459, 1.236, 0.797,
     ]),
@@ -4476,7 +4528,7 @@ export const hours = {
       },
     ),
     listIlostatHours.of(
-      row(columns46)([
+      row(columns47)([
         1.027, 1.077, 1.11, 1.11, 1.054, 0.928, 0.928, 0.904, 0.922, 0.833, 1.043, 1.043, 1.113,
         1.108, 1.108, 0.893, 0.873,
       ]),
@@ -4534,7 +4586,7 @@ export const hours = {
     },
   ),
   MKD: listIlostatHours.of(
-    row(columns20)([
+    row(columns21)([
       1.052, 0.977, 0.99, 0.99, 0.978, 0.979, 0.975, 1.031, 1.031, 1.044, 1.019, 1.019, 1.006,
       0.953,
     ]),
@@ -4564,7 +4616,7 @@ export const hours = {
     },
   ),
   MLI: listIlostatHours.of(
-    row(OCCUPATIONS)([
+    row(columns8)([
       0.913, 0.913, 0.913, 1.088, 1.065, 1.065, 1.065, 1.122, 1.122, 1.065, 1.065, 1.122, 1.088,
       1.088, 1.089, 1.089, 1.088, 1.088, 0.849, 0.878, 0.849, 1.089, 1.089, 1.044, 0.974, 0.974,
       0.974, 0.974, 0.849, 0.849, 0.849, 0.849, 0.878, 0.878, 0.878, 1.004, 1.004, 1.004, 1.004,
@@ -4592,7 +4644,7 @@ export const hours = {
     },
   ),
   MLT: listIlostatHours.of(
-    row(OCCUPATIONS)([
+    row(columns8)([
       0.949, 0.949, 0.949, 1.016, 1.037, 1.037, 1.037, 1.036, 1.036, 1.037, 1.037, 1.036, 1.016,
       1.016, 0.991, 0.991, 1.016, 1.016, 0.98, 1.007, 0.98, 0.991, 0.991, 1.163, 0.944, 0.944,
       0.944, 0.944, 0.98, 0.98, 0.98, 0.98, 1.007, 1.007, 1.007, 1.031, 1.031, 1.031, 1.031, 0.98,
@@ -4620,7 +4672,7 @@ export const hours = {
     },
   ),
   MMR: listIlostatHours.of(
-    row(columns47)([
+    row(columns48)([
       1.045, 0.852, 0.981, 0.979, 0.979, 0.852, 0.942, 0.954, 1.033, 1.033, 1.065, 1.003, 1.003,
       0.968, 0.831,
     ]),
@@ -4651,7 +4703,7 @@ export const hours = {
     },
   ),
   MNE: listIlostatHours.of(
-    row(columns48)([
+    row(columns49)([
       0.876, 0.876, 0.876, 1.055, 0.926, 0.926, 0.976, 0.976, 0.939, 0.919, 0.949, 1.054, 1.054,
       1.046, 1.075, 1.075, 0.995, 0.894,
     ]),
@@ -4683,7 +4735,7 @@ export const hours = {
     },
   ),
   MNG: listIlostatHours.of(
-    row(columns49)([
+    row(columns50)([
       1.114, 1.114, 1.011, 1.144, 0.909, 0.909, 0.911, 0.899, 0.928, 1.039, 1.039, 1.022, 1.154,
       1.154, 0.952, 0.883,
     ]),
@@ -4715,7 +4767,7 @@ export const hours = {
     },
   ),
   MOZ: listIlostatHours.of(
-    row(columns26)([
+    row(columns27)([
       0.833, 1.159, 1.032, 1.039, 1.039, 0.884, 0.867, 0.742, 1.125, 1.125, 1.032, 1.18, 1.18,
       0.987, 0.715,
     ]),
@@ -4748,7 +4800,7 @@ export const hours = {
   MRT: shared3,
   MUS: joined(
     listIlostatHours.of(
-      row(columns11)([
+      row(columns12)([
         0.925, 1.111, 1.06, 1.06, 0.951, 0.96, 0.958, 1.096, 1.096, 1.061, 1.124, 1.124, 1.005,
         0.713,
       ]),
@@ -4782,7 +4834,7 @@ export const hours = {
     }),
   ),
   MWI: listIlostatHours.of(
-    row(columns50)([
+    row(columns51)([
       0.568, 1.752, 1.105, 1.397, 1.1, 1.39, 1.207, 1.207, 1.1, 1.315, 1.329, 1.272, 1.272, 1.243,
       1.922, 1.922, 1.655, 1.167,
     ]),
@@ -4850,7 +4902,7 @@ export const hours = {
   NAM: shared3,
   NCL: shared4,
   NER: listIlostatHours.of(
-    row(columns51)([
+    row(columns52)([
       0.731, 1.008, 1.218, 1.218, 1.008, 0.93, 1.177, 0.947, 0.947, 0.947, 0.972, 1.054, 1.042,
       1.042, 1.042, 1.482, 1.482, 0.972, 1.107, 1.03, 0.994, 0.994, 0.93, 1.28, 1.28, 0.947, 0.854,
     ]),
@@ -4886,7 +4938,7 @@ export const hours = {
   ),
   NGA: joined(
     listIlostatHours.of(
-      row(columns52)([
+      row(columns53)([
         1.136, 1.136, 1.136, 0.941, 1.046, 0.941, 1.112, 0.882, 1.09, 1.09, 1.09, 0.958, 0.958,
         1.008, 1.106, 1.106, 0.958, 1.018, 0.958, 1.112, 1.112, 0.882, 1.049, 1.049, 1.09, 0.93,
       ]),
@@ -4925,7 +4977,7 @@ export const hours = {
   ),
   NIC: shared8,
   NLD: listIlostatHours.of(
-    row(columns8)([
+    row(columns9)([
       1.083, 1.083, 0.999, 0.999, 1.196, 1.149, 0.959, 0.741, 0.741, 0.537, 1.14, 1.14, 0.902,
       1.012,
     ]),
@@ -4954,7 +5006,7 @@ export const hours = {
     },
   ),
   NOR: listIlostatHours.of(
-    row(columns53)([
+    row(columns54)([
       0.987, 0.825, 1.09, 1.354, 1.036, 1.036, 1.01, 1.062, 0.966, 0.736, 0.736, 0.852, 1.139,
       1.139, 0.867, 1.006,
     ]),
@@ -4987,7 +5039,7 @@ export const hours = {
     },
   ),
   NPL: listIlostatHours.of(
-    row(columns54)([
+    row(columns55)([
       0.903, 0.865, 0.996, 1.045, 1.045, 0.865, 1.003, 0.915, 1.138, 1.138, 1.067, 1.169, 1.169,
       0.95, 0.843,
     ]),
@@ -5021,7 +5073,7 @@ export const hours = {
   OMN: shared4,
   PAK: joined(
     listIlostatHours.of(
-      row(columns8)([
+      row(columns9)([
         1.014, 1.014, 1.005, 1.005, 0.996, 0.942, 0.957, 1.113, 1.113, 1.139, 1.099, 1.099, 0.981,
         0.868,
       ]),
@@ -5100,7 +5152,7 @@ export const hours = {
     ),
   ),
   PER: listIlostatHours.of(
-    row(columns55)([
+    row(columns56)([
       1.223, 1.223, 1.203, 0.971, 0.971, 1.01, 1.008, 0.861, 1.07, 1.07, 0.913, 1.219, 1.219, 1.064,
       0.739,
     ]),
@@ -5155,7 +5207,7 @@ export const hours = {
     },
   ),
   PNG: listIlostatHoursHoursFill.of(
-    row(OCCUPATIONS)([
+    row(columns8)([
       0.938, 1.038, 0.885, 0.932, 1.053, 1.028, 1.045, 1.078, 1.036, 1.028, 1.013, 1.099, 1.039,
       0.968, 1.083, 1.095, 1.067, 0.919, 0.995, 0.959, 0.849, 0.953, 1.116, 1.058, 0.927, 1.002,
       1.028, 0.959, 1.016, 0.989, 0.95, 0.948, 1.036, 0.992, 0.996, 0.935, 1.006, 1, 1.056, 0.995,
@@ -5182,7 +5234,7 @@ export const hours = {
     },
   ),
   POL: listIlostatHours.of(
-    row(columns56)([
+    row(columns57)([
       0.994, 0.995, 1.068, 0.973, 0.99, 0.99, 1.019, 0.994, 0.973, 0.995, 0.995, 0.943, 1.072,
       1.072, 0.956, 0.898,
     ]),
@@ -5213,7 +5265,7 @@ export const hours = {
     },
   ),
   PRI: listIlostatHours.of(
-    row(OCCUPATIONS)([
+    row(columns8)([
       0.894, 0.894, 0.894, 0.928, 0.996, 0.996, 0.996, 1.054, 1.054, 0.996, 0.996, 1.054, 0.928,
       0.928, 0.962, 0.962, 0.928, 0.928, 1.055, 1.029, 1.055, 0.962, 0.962, 1.224, 0.925, 0.925,
       0.925, 0.925, 1.055, 1.055, 1.055, 1.055, 1.029, 1.029, 1.029, 1.163, 1.163, 1.163, 1.163,
@@ -5265,7 +5317,7 @@ export const hours = {
     },
   ),
   PRY: listIlostatHours.of(
-    row(OCCUPATIONS)([
+    row(columns8)([
       1.056, 1.056, 1.056, 0.937, 1.085, 1.085, 1.085, 1.185, 1.185, 1.085, 1.085, 1.185, 0.937,
       0.937, 1.124, 1.124, 0.937, 0.937, 0.786, 0.893, 0.786, 1.124, 1.124, 1.164, 1.015, 1.015,
       1.015, 1.015, 0.786, 0.786, 0.786, 0.786, 0.893, 0.893, 0.893, 1.013, 1.013, 1.013, 1.013,
@@ -5293,7 +5345,7 @@ export const hours = {
     },
   ),
   PSE: listIlostatHours.of(
-    row(columns57)([
+    row(columns58)([
       1.083, 1.083, 1.019, 0.962, 0.929, 0.962, 0.962, 0.984, 1.005, 0.877, 1.139, 1.139, 1.123,
       1.018, 1.018, 1, 0.775,
     ]),
@@ -5413,7 +5465,7 @@ export const hours = {
   ),
   RWA: joined(
     listIlostatHours.of(
-      row(columns58)([
+      row(columns59)([
         0.944, 1.406, 1.54, 1.483, 1.483, 1.751, 1.426, 1.208, 1.508, 1.508, 1.536, 1.484, 1.484,
         1.598, 1.184,
       ]),
@@ -5450,7 +5502,7 @@ export const hours = {
   ),
   SAU: shared4,
   SDN: listIlostatHours.of(
-    row(columns59)([
+    row(columns60)([
       0.968, 0.968, 1.101, 0.857, 0.857, 0.857, 0.807, 0.807, 1.101, 0.972, 0.972, 0.972, 0.768,
       0.768, 0.807, 0.872, 0.807, 1.064, 1.064, 1.304, 1.201, 1.201, 0.857, 0.788,
     ]),
@@ -5483,7 +5535,7 @@ export const hours = {
     },
   ),
   SEN: listIlostatHours.of(
-    row(columns60)([
+    row(columns61)([
       0.887, 0.879, 0.879, 1.054, 1.054, 0.984, 0.845, 0.887, 1.255, 1.255, 0.938, 1.101, 1.101,
       0.919, 0.782,
     ]),
@@ -5515,7 +5567,7 @@ export const hours = {
   SGP: shared4,
   SLB: joined(
     listIlostatHours.of(
-      row(columns61)([
+      row(columns62)([
         0.944, 1.048, 1.129, 0.973, 0.973, 0.971, 0.899, 1.02, 1.074, 1.074, 0.899, 0.95, 0.821,
         1.057, 1.057, 0.973, 1.169, 1.169, 0.98, 0.874,
       ]),
@@ -5553,7 +5605,7 @@ export const hours = {
     }),
   ),
   SLE: listIlostatHours.of(
-    row(columns62)([
+    row(columns63)([
       1.025, 1.025, 0.988, 1.146, 1.102, 1.102, 1.114, 0.906, 0.906, 0.833, 0.979, 0.849, 0.849,
       0.849, 1.063, 1.063, 0.833, 0.963, 0.643, 1.072, 1.072, 1.102, 1.144, 1.144, 1.012, 0.749,
     ]),
@@ -5613,7 +5665,7 @@ export const hours = {
     },
   ),
   SOM: listIlostatHours.of(
-    row(OCCUPATIONS)([
+    row(columns8)([
       1.037, 1.037, 1.037, 0.958, 0.862, 0.862, 0.862, 1.281, 1.281, 0.862, 0.862, 1.281, 0.958,
       0.958, 1.056, 1.056, 0.958, 0.958, 1.008, 0.989, 1.008, 1.056, 1.056, 0.955, 1.258, 1.258,
       1.258, 1.258, 1.008, 1.008, 1.008, 1.008, 0.989, 0.989, 0.989, 0.961, 0.961, 0.961, 0.961,
@@ -5740,7 +5792,7 @@ export const hours = {
   ),
   SWZ: joined(
     listIlostatHours.of(
-      row(columns63)([
+      row(columns64)([
         0.93, 0.93, 1.078, 0.991, 0.926, 0.992, 1.212, 0.934, 0.864, 0.864, 0.864, 0.992, 0.992,
         0.955, 0.955, 1.016, 1.016, 0.864, 0.864, 0.732, 1.067, 1.067, 0.926, 1.122, 1.122, 0.934,
         0.798,
@@ -5806,7 +5858,7 @@ export const hours = {
     },
   ),
   TJK: listIlostatHours.of(
-    row(columns64)([
+    row(columns65)([
       0.985, 1.148, 1.041, 0.968, 1.143, 1.055, 0.961, 0.993, 0.947, 0.947, 0.928, 0.928, 1.016,
       0.962, 0.975, 1.125, 1.125, 0.968, 1.073, 1.073, 1.001, 0.764,
     ]),
@@ -5845,7 +5897,7 @@ export const hours = {
   TKM: shared,
   TLS: joined(
     listIlostatHours.of(
-      row(columns65)([
+      row(columns66)([
         0.966, 0.966, 1.017, 1.026, 1.2, 1.2, 1.017, 1.017, 1.11, 1.032, 0.793, 1.018, 0.885, 1.013,
         1.013, 0.793, 0.913, 0.917, 1.096, 1.096, 1.017, 1.209, 1.209, 1.055, 0.705,
       ]),
@@ -5885,7 +5937,7 @@ export const hours = {
     }),
   ),
   TON: listIlostatHours.of(
-    row(columns66)([
+    row(columns67)([
       0.666, 0.666, 0.999, 1.029, 1.056, 1.019, 0.962, 1.023, 1.12, 1.12, 0.962, 1.028, 0.787,
       1.129, 1.129, 1.181, 1.051, 1.051, 1.016, 0.979,
     ]),
@@ -5981,7 +6033,7 @@ export const hours = {
   TWN: shared4,
   TZA: joined(
     listIlostatHours.of(
-      row(columns67)([
+      row(columns68)([
         0.868, 0.868, 0.968, 0.969, 0.969, 1.113, 0.999, 0.999, 0.866, 0.844, 0.864, 0.864, 0.934,
         0.934, 0.866, 0.831, 0.833, 1.289, 1.289, 0.969, 1.236, 1.236, 1.009, 0.831,
       ]),
@@ -6020,7 +6072,7 @@ export const hours = {
     }),
   ),
   UGA: listIlostatHours.of(
-    row(columns68)([
+    row(columns69)([
       1.138, 0.885, 1.223, 0.964, 0.964, 0.964, 0.847, 1.006, 0.939, 0.96, 0.96, 0.847, 0.874,
       0.845, 1.174, 1.174, 0.885, 1.136, 1.136, 0.964, 0.774,
     ]),
@@ -6141,7 +6193,7 @@ export const hours = {
   VCT: shared6,
   VEN: shared8,
   VNM: listIlostatHours.of(
-    row(columns69)([
+    row(columns70)([
       0.95, 0.925, 0.988, 0.988, 0.976, 0.974, 0.926, 1.005, 1.005, 0.959, 1.026, 1.026, 0.994,
       0.878,
     ]),
@@ -6171,7 +6223,7 @@ export const hours = {
     },
   ),
   VUT: listIlostatHours.of(
-    row(columns70)([
+    row(columns71)([
       0.913, 1.282, 1.282, 1.103, 1.059, 0.944, 1.027, 0.956, 0.956, 0.944, 1.104, 0.948, 1.083,
       1.083, 1.298, 1.298, 1.298, 1.105, 0.905,
     ]),
@@ -6206,7 +6258,7 @@ export const hours = {
   ),
   WSM: joined(
     listIlostatHours.of(
-      row(columns71)([
+      row(columns72)([
         0.87, 0.87, 1.078, 1.084, 1.084, 1.078, 0.995, 0.883, 0.974, 1.09, 1.09, 0.883, 0.925,
         0.848, 1.077, 1.077, 0.995, 1.083, 1.083, 0.961, 0.855,
       ]),
@@ -6243,7 +6295,7 @@ export const hours = {
     }),
   ),
   YEM: listIlostatHoursHoursFill.of(
-    row(OCCUPATIONS)([
+    row(columns8)([
       0.971, 0.943, 0.95, 0.766, 1.101, 1.073, 1.058, 1.131, 1.304, 1.017, 1.017, 1.24, 1.036,
       0.925, 1.152, 1.137, 1.243, 1.026, 1.009, 1.024, 0.793, 0.921, 1.282, 1.219, 0.972, 1.032,
       0.994, 0.957, 1.01, 0.991, 0.909, 0.915, 1.023, 0.989, 0.974, 0.928, 1.026, 0.971, 1.04,
@@ -6272,7 +6324,7 @@ export const hours = {
   ),
   ZAF: shared7,
   ZMB: listIlostatHours.of(
-    row(columns72)([
+    row(columns73)([
       0.988, 1.228, 1.127, 1.007, 0.919, 1.001, 0.961, 0.961, 1.004, 1.004, 0.919, 0.988, 0.881,
       1.127, 1.127, 1.185, 1.247, 1.247, 1.036, 0.883,
     ]),
@@ -6308,7 +6360,7 @@ export const hours = {
   ),
   ZWE: joined(
     listIlostatHours.of(
-      row(columns73)([
+      row(columns74)([
         1.013, 1.028, 1.138, 0.982, 0.913, 0.791, 0.9, 0.943, 0.936, 0.936, 0.791, 0.849, 0.857,
         1.22, 1.22, 0.982, 1.184, 1.184, 0.87, 0.714,
       ]),

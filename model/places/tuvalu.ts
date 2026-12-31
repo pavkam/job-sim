@@ -209,21 +209,6 @@ export const tuvalu = placeOnMap({
     ),
     countryOwnsAbroadIn: estimatedBy(method.currencySharesFilled),
     countryOwesAbroadIn: estimatedBy(method.currencySharesFilled),
-    agreements: by.abroad.agreements.wtoRta.of({ pacer_plus: 2022, picta: 2008 }, 2026, {
-      at: words(
-        'Export of all agreements, sheet 1, RTA ID ',
-        { pacer_plus: '683,', picta: '582,' },
-        ' columns Current signatories, Type and Entry into Force',
-      ),
-      note: words(
-        'Pacific ',
-        {
-          pacer_plus: 'Agreement on Closer Economic Relations Plus (PACER Plus):',
-          picta: 'Island Countries Trade Agreement (PICTA):',
-        },
-        ' free trade in goods.',
-      ),
-    }),
   },
 
   links: {

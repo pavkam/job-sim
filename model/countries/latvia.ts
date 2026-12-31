@@ -469,6 +469,7 @@ export const latvia = countryModel({
     holdsBondsOf: table.links.holdsBondsOf.LVA,
     holdsSharesOf: table.links.holdsSharesOf.LVA,
     ownsCompaniesIn: table.links.ownsCompaniesIn.LVA,
+    profitsControlledFrom: table.links.profitsControlledFrom.LVA,
   },
 
   // What the country makes
