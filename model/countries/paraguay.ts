@@ -105,6 +105,7 @@ export const paraguay = countryModel({
     withoutCitizenshipByGroup: estimatedBy(method.migrantsByGroup),
     ageWithoutCitizenship: estimatedBy(method.noncitizenAge),
     lowestPay: estimatedBy(method.minimumToMiddle),
+    fullTimeHours: estimatedBy(method.fullTimeHoursByBands),
     agreementsCover: by.work.agreementsCover.ilostatAgreements.of(0.007, 2016, {
       at: 'ILR_CBCT_NOC_RT_A (FX:1568), 2016',
     }),
@@ -128,6 +129,7 @@ export const paraguay = countryModel({
       method.detailSplitUs,
     ),
     pay: estimatedBy(method.payByOccupationUsSpread, method.healthPayRelation),
+    hours: estimatedBy(method.hoursOfGroup),
     byIsco: by.jobs.byIsco.of(
       {
         '1': 140_863,
@@ -140,6 +142,23 @@ export const paraguay = countryModel({
         '96': 1_076_654,
       },
       2025,
+    ),
+    informalByIsco: by.jobs.informalByIsco.of(
+      {
+        '1': 0.228,
+        '2': 0.232,
+        '3': 0.3871,
+        '4': 0.3858,
+        '5': 0.6024,
+        '6': 0.7422,
+        '7': 0.7847,
+        '8': 0.4754,
+        '9': 0.7796,
+      },
+      2025,
+      {
+        at: 'EES_TEES_SEX_IFL_OCU_NB_A, PRY, BX:14043, both sexes, informal over all, ISCO-08 major groups',
+      },
     ),
     byIsic: table.jobs.byIsic.PRY,
     payShare: estimatedBy(method.payShareByGroup),

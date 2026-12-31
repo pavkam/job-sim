@@ -108,6 +108,7 @@ export const democraticRepublicOfTheCongo = countryModel({
     withoutCitizenshipByGroup: estimatedBy(method.migrantsByGroup),
     ageWithoutCitizenship: estimatedBy(method.noncitizenAge),
     lowestPay: estimatedBy(method.minimumToMiddle),
+    fullTimeHours: estimatedBy(method.fullTimeHoursByBands),
     payWhereTheyCameFrom: estimatedBy(method.migrantsHome),
     workWhereTheyCameFrom: estimatedBy(method.migrantsHome),
   },
@@ -124,6 +125,7 @@ export const democraticRepublicOfTheCongo = countryModel({
       estimatedBy(method.occupationSplitOwn, method.detailPublishedNurses, method.detailSplitUs),
     ),
     pay: estimatedBy(method.payByOccupationUsSpread, method.healthPayRelation),
+    hours: withRest(table.jobs.hours.COD, estimatedBy(method.hoursOfGroup)),
     byIsco: by.jobs.byIsco.of(
       {
         '1': 984_114,
@@ -136,6 +138,22 @@ export const democraticRepublicOfTheCongo = countryModel({
         '96': 27_561_550,
       },
       2025,
+    ),
+    informalByIsco: by.jobs.informalByIsco.of(
+      {
+        '1': 0.8838,
+        '2': 0.88,
+        '3': 0.8893,
+        '4': 0.7506,
+        '5': 0.9571,
+        '6': 0.998,
+        '8': 0.9603,
+        '9': 1,
+      },
+      2020,
+      {
+        at: 'EES_TEES_SEX_IFL_OCU_NB_A, COD, BB:7091, both sexes, informal over all, ISCO-08 major groups',
+      },
     ),
     byIsic: table.jobs.byIsic.COD,
     payShare: estimatedBy(method.payShareByGroup),

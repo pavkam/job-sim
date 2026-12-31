@@ -106,6 +106,7 @@ export const ethiopia = countryModel({
     withoutCitizenshipByGroup: estimatedBy(method.migrantsFill),
     ageWithoutCitizenship: estimatedBy(method.noncitizenAge),
     lowestPay: by.work.lowestPay.iloMinimumWageGuide.of(0, 2015),
+    fullTimeHours: estimatedBy(method.fullTimeHoursByBands),
     agreementsCover: by.work.agreementsCover.ilostatAgreements.of(0.01, 2019, {
       at: 'ILR_CBCT_NOC_RT_A (FX:7127), 2019',
     }),
@@ -125,6 +126,7 @@ export const ethiopia = countryModel({
       estimatedBy(method.occupationSplitOwn, method.detailPublishedNurses, method.detailSplitUs),
     ),
     pay: estimatedBy(method.payByOccupationUsSpread, method.healthPayRelation),
+    hours: withRest(table.jobs.hours.ETH, estimatedBy(method.hoursOfGroup)),
     byIsco: by.jobs.byIsco.of(
       {
         '1': 315_707,
@@ -138,6 +140,25 @@ export const ethiopia = countryModel({
       },
       2025,
     ),
+    informalByIsco: by.jobs.informalByIsco.of(
+      {
+        '0': 0.0931,
+        '1': 0.1378,
+        '2': 0.0452,
+        '3': 0.0978,
+        '4': 0.1108,
+        '5': 0.6262,
+        '6': 0.6756,
+        '7': 0.7783,
+        '8': 0.5668,
+        '9': 0.7914,
+      },
+      2021,
+      {
+        at: 'EES_TEES_SEX_IFL_OCU_NB_A, ETH, BA:1126, both sexes, informal over all, ISCO-08 major groups',
+      },
+    ),
+    stateByIsic: table.jobs.stateByIsic.ETH,
     byIsic: table.jobs.byIsic.ETH,
     payShare: estimatedBy(method.payShareByGroup),
     gdpShare: estimatedBy(method.gdpShareByGroup),

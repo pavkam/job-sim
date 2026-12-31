@@ -103,6 +103,7 @@ export const laoPDR = countryModel({
     withoutCitizenshipByGroup: estimatedBy(method.migrantsByGroup),
     ageWithoutCitizenship: estimatedBy(method.noncitizenAge),
     lowestPay: estimatedBy(method.minimumToMiddle),
+    fullTimeHours: estimatedBy(method.fullTimeHoursByBands),
     workplaces: withRest(
       by.work.workplaces.iloWorkplaceSize.of({ large: 0.06829 }, 2022, {
         at: 'EMP_TEMP_SEX_ECO_EST_NB, BA:6651, making, building, mines and power, and market services, 2022',
@@ -126,6 +127,7 @@ export const laoPDR = countryModel({
       estimatedBy(method.occupationSplitOwn, method.detailPublishedNurses, method.detailSplitUs),
     ),
     pay: estimatedBy(method.payByOccupationUsSpread, method.healthPayRelation),
+    hours: withRest(table.jobs.hours.LAO, estimatedBy(method.hoursOfGroup)),
     byIsco: by.jobs.byIsco.of(
       {
         '1': 26_788,
@@ -139,6 +141,24 @@ export const laoPDR = countryModel({
       },
       2025,
     ),
+    informalByIsco: by.jobs.informalByIsco.of(
+      {
+        '0': 0.2514,
+        '1': 0.2899,
+        '2': 0.3345,
+        '3': 0.3803,
+        '5': 0.7632,
+        '6': 0.8586,
+        '7': 0.8455,
+        '8': 0.8923,
+        '9': 0.957,
+      },
+      2022,
+      {
+        at: 'EES_TEES_SEX_IFL_OCU_NB_A, LAO, BA:6651, both sexes, informal over all, ISCO-08 major groups',
+      },
+    ),
+    stateByIsic: table.jobs.stateByIsic.LAO,
     byIsic: table.jobs.byIsic.LAO,
     payShare: estimatedBy(method.payShareByGroup),
     gdpShare: estimatedBy(method.gdpShareByGroup),

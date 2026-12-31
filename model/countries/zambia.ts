@@ -99,6 +99,7 @@ export const zambia = countryModel({
     bornAbroadByGroup: estimatedBy(method.migrantsByGroup),
     withoutCitizenshipByGroup: estimatedBy(method.migrantsByGroup),
     ageWithoutCitizenship: estimatedBy(method.noncitizenAge),
+    fullTimeHours: estimatedBy(method.fullTimeHoursByBands),
     agreementsCover: by.work.agreementsCover.ilostatAgreements.of(0.276, 2020, {
       at: 'ILR_CBCT_NOC_RT_A (BA:2212), 2020',
     }),
@@ -121,6 +122,7 @@ export const zambia = countryModel({
       method.detailSplitUs,
     ),
     pay: estimatedBy(method.payByOccupationUsSpread, method.healthPayRelation),
+    hours: withRest(table.jobs.hours.ZMB, estimatedBy(method.hoursOfGroup)),
     byIsco: by.jobs.byIsco.of(
       {
         '1': 43_519,
@@ -133,6 +135,42 @@ export const zambia = countryModel({
         '96': 5_135_589,
       },
       2025,
+    ),
+    informalByIsco: by.jobs.informalByIsco.of(
+      {
+        '2': 0.1265,
+        '3': 0.1301,
+        '4': 0.1947,
+        '5': 0.4368,
+        '6': 0.8855,
+        '7': 0.61,
+        '8': 0.5137,
+        '9': 0.7859,
+      },
+      2024,
+      {
+        at: 'EES_TEES_SEX_IFL_OCU_NB_A, ZMB, BA:2212, both sexes, informal over all, ISCO-08 major groups',
+      },
+    ),
+    stateByIsic: by.jobs.stateByIsic.of(
+      {
+        A: 0.0027,
+        D: 0.7321,
+        H: 0.0488,
+        I: 0,
+        J: 0,
+        L: 0,
+        O: 0.9328,
+        P: 0.7389,
+        Q: 0.8223,
+        R: 0,
+        S: 0,
+        T: 0,
+      },
+      2024,
+      {
+        at: 'EMP_TEMP_SEX_ECO_INS_NB_A, ZMB, BA:2212, both sexes, public over all, ISIC rev. 4 sections',
+      },
     ),
     byIsic: table.jobs.byIsic.ZMB,
     payShare: estimatedBy(method.payShareByGroup),

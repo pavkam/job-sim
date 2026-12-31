@@ -9,6 +9,7 @@ import { factKey, factOf, type Country } from '../../contract';
 import { closingLacks, closingOf, type ClosingAssumed } from '../model/closingOf';
 import { readEffects } from '../model/effects';
 import { beginOpenPlaces } from '../model/openPlaces';
+import { OWN_CAPITAL } from '../model/ownWork';
 import { prepare } from '../model/start';
 import { TAXONOMY } from '../taxonomy';
 import { openProofs } from './cases';
@@ -44,26 +45,33 @@ const withFacts = (country: Country, change: Readonly<Record<string, number>>): 
 
 describe('what a place costs in a country', () => {
   // A budget: the places pay their employees what the accounts say, and who works alone earns the rest of all income from work.
-  it('CF1 the staff of all places is paid what the accounts say, on what the places sell', async () => {
-    const usa = await library.country('USA');
-    const { sectors, gdp } = await startOf(usa);
-    let looked = 0;
-    closingOf(usa, { sectors, gdp }, TAXONOMY, ASSUMED).forEach((kind, s) => {
-      if (!kind) {
-        return;
-      }
-      const all = Array.from(
-        { length: GROUPS },
-        (_, g) => sectors.jobs[s * GROUPS + g]! * sectors.pay[s * GROUPS + g]!,
-      ).reduce((sum, one) => sum + one, 0);
-      const alone = Math.max(0, all / gdp - sectors.paid[s]!);
-      const sold = sectors.sales[s]! * (1 - alone / sectors.valueAdded[s]!);
-      const staff = (kind.costs.endsWithDoor / ASSUMED.smallestStaff) * sold;
-      expect(staff + alone, TAXONOMY.sectors[s]!.id).toBeCloseTo(all / gdp, 9);
-      looked++;
-    });
-    expect(looked).toBeGreaterThan(20);
-  });
+  // What they sell depends on the machines and buildings that they have, so it holds at both ends of that.
+  it.each(OWN_CAPITAL)(
+    'CF1 the staff of all places is paid what the accounts say, on what the places sell: %s',
+    async ownCapital => {
+      const usa = await library.country('USA');
+      const { sectors, gdp } = await startOf(usa);
+      let looked = 0;
+      closingOf(usa, { sectors, gdp }, TAXONOMY, { ...ASSUMED, ownCapital }).forEach((kind, s) => {
+        if (!kind) {
+          return;
+        }
+        const all = Array.from(
+          { length: GROUPS },
+          (_, g) => sectors.jobs[s * GROUPS + g]! * sectors.pay[s * GROUPS + g]!,
+        ).reduce((sum, one) => sum + one, 0);
+        const alone = Math.max(0, all / gdp - sectors.paid[s]!);
+        // With as many machines for each dollar of pay as places have they sell as much for it too. With none, just what they earn.
+        const theirs =
+          ownCapital === 'alike' ? alone / (all / gdp) : alone / sectors.valueAdded[s]!;
+        const sold = sectors.sales[s]! * (1 - theirs);
+        const staff = (kind.costs.endsWithDoor / ASSUMED.smallestStaff) * sold;
+        expect(staff + alone, TAXONOMY.sectors[s]!.id).toBeCloseTo(all / gdp, 9);
+        looked++;
+      });
+      expect(looked).toBeGreaterThan(20);
+    },
+  );
 
   // Whoever has the facts can use the rule. Only accounts that leave places nothing are refused: work takes all that the kind adds.
   it('CF2 no kind in any country with the facts is refused, but where work takes all it adds', async () => {

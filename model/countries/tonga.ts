@@ -103,6 +103,7 @@ export const tonga = countryModel({
     bornAbroadByGroup: estimatedBy(method.migrantsByGroup),
     withoutCitizenshipByGroup: estimatedBy(method.migrantsByGroup),
     ageWithoutCitizenship: estimatedBy(method.noncitizenAge),
+    fullTimeHours: estimatedBy(method.fullTimeHoursByBands),
     workplaces: by.work.workplaces.iloWorkplaceSize.of(
       { large: 0.08987, middle: 0.2792, small: 0.6309 },
       2023,
@@ -128,10 +129,28 @@ export const tonga = countryModel({
       ),
     ),
     pay: estimatedBy(method.payByOccupationUsSpread, method.healthPayRelation),
+    hours: withRest(table.jobs.hours.TON, estimatedBy(method.hoursOfGroup)),
     byIsco: by.jobs.byIsco.of(
       { '1': 1240, '2': 3826, '3': 2096, '4': 1324, '5': 4485, '7': 6876, '8': 1721, '96': 12_516 },
       2025,
     ),
+    informalByIsco: by.jobs.informalByIsco.of(
+      {
+        '1': 0.1252,
+        '2': 0.1337,
+        '3': 0.1779,
+        '4': 0.1944,
+        '5': 0.6052,
+        '7': 0.7782,
+        '8': 0.6192,
+        '9': 0.7458,
+      },
+      2023,
+      {
+        at: 'EES_TEES_SEX_IFL_OCU_NB_A, TON, BA:1712, both sexes, informal over all, ISCO-08 major groups',
+      },
+    ),
+    stateByIsic: table.jobs.stateByIsic.TON,
     byIsic: table.jobs.byIsic.TON,
     payShare: estimatedBy(method.payShareByGroup),
     gdpShare: estimatedBy(method.gdpShareByGroup),

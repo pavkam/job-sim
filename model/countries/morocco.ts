@@ -105,6 +105,7 @@ export const morocco = countryModel({
     withoutCitizenship: estimatedBy(method.migrantsFill),
     bornAbroadByGroup: estimatedBy(method.migrantsFill),
     withoutCitizenshipByGroup: estimatedBy(method.migrantsFill),
+    fullTimeHours: estimatedBy(method.fullTimeHoursByBands),
     agreementsCover: by.work.agreementsCover.ilostatAgreements.of(0.03, 2020, {
       at: 'ILR_CBCT_NOC_RT_A (FX:16063), 2020',
     }),
@@ -122,6 +123,7 @@ export const morocco = countryModel({
       ),
     ),
     pay: estimatedBy(method.payByOccupationUsSpread, method.healthPayRelation),
+    hours: estimatedBy(method.hoursFill, method.hoursOfGroup),
     byIsco: by.jobs.byIsco.of(
       {
         '1': 158_796,
@@ -135,6 +137,7 @@ export const morocco = countryModel({
       },
       2025,
     ),
+    stateByIsic: table.jobs.stateByIsic.MAR,
     byIsic: table.jobs.byIsic.MAR,
     payShare: estimatedBy(method.payShareByGroup),
     gdpShare: estimatedBy(method.gdpShareByGroup),

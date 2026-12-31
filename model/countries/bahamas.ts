@@ -100,6 +100,7 @@ export const bahamas = countryModel({
     withoutCitizenshipByGroup: estimatedBy(method.migrantsByGroup),
     ageWithoutCitizenship: estimatedBy(method.noncitizenAge),
     lowestPay: estimatedBy(method.minimumToMiddle),
+    fullTimeHours: estimatedBy(method.fullTimeHoursByBands),
     workplaces: by.work.workplaces.iloWorkplaceSize.of(
       { large: 0.3104, middle: 0.2686, small: 0.4211 },
       2024,
@@ -124,6 +125,7 @@ export const bahamas = countryModel({
       estimatedBy(method.occupationSplitOwn, method.detailPublishedNurses, method.detailSplitUs),
     ),
     pay: estimatedBy(method.payByOccupationUsSpread, method.healthPayRelation),
+    hours: withRest(table.jobs.hours.BHS, estimatedBy(method.hoursFill, method.hoursOfGroup)),
     byIsco: by.jobs.byIsco.of(
       {
         '1': 17_759,
@@ -136,6 +138,20 @@ export const bahamas = countryModel({
         '96': 42_159,
       },
       2025,
+    ),
+    informalByIsco: by.jobs.informalByIsco.of(
+      { '2': 0.0403, '3': 0.0652, '5': 0.1013, '6': 0.4296, '7': 0.1786, '8': 0.1439, '9': 0.1497 },
+      2024,
+      {
+        at: 'EES_TEES_SEX_IFL_OCU_NB_A, BHS, BA:17, both sexes, informal over all, ISCO-08 major groups',
+      },
+    ),
+    stateByIsic: by.jobs.stateByIsic.of(
+      { A: 0, C: 0, D: 0.6285, H: 0.2224, L: 0, O: 0.9729, P: 0.5267, Q: 0.4505, S: 0, T: 0 },
+      2024,
+      {
+        at: 'EMP_TEMP_SEX_ECO_INS_NB_A, BHS, BA:17, both sexes, public over all, ISIC rev. 4 sections',
+      },
     ),
     byIsic: table.jobs.byIsic.BHS,
     payShare: estimatedBy(method.payShareByGroup),

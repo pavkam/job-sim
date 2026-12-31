@@ -114,6 +114,7 @@ export const armenia = countryModel({
     withoutCitizenshipByGroup: estimatedBy(method.migrantsByGroup),
     ageWithoutCitizenship: estimatedBy(method.noncitizenAge),
     lowestPay: estimatedBy(method.minimumToMiddle),
+    fullTimeHours: estimatedBy(method.fullTimeHoursByBands),
     agreementsCover: by.work.agreementsCover.ilostatAgreements.of(0.194, 2019, {
       at: 'ILR_CBCT_NOC_RT_A (FI:171), 2019',
     }),
@@ -142,6 +143,7 @@ export const armenia = countryModel({
       ),
     ),
     pay: estimatedBy(method.payByOccupationUsSpread, method.healthPayRelation),
+    hours: estimatedBy(method.hoursOfGroup, method.hoursFill),
     byIsco: by.jobs.byIsco.of(
       {
         '1': 77_751,
@@ -155,6 +157,23 @@ export const armenia = countryModel({
       },
       2025,
     ),
+    informalByIsco: by.jobs.informalByIsco.of(
+      {
+        '1': 0.5435,
+        '2': 0.4807,
+        '3': 0.7604,
+        '4': 0.7017,
+        '5': 0.6853,
+        '7': 0.8643,
+        '8': 0.8372,
+        '9': 0.7854,
+      },
+      2017,
+      {
+        at: 'EES_TEES_SEX_IFL_OCU_NB_A, ARM, BA:867, both sexes, informal over all, ISCO-08 major groups',
+      },
+    ),
+    stateByIsic: table.jobs.stateByIsic.ARM,
     byIsic: table.jobs.byIsic.ARM,
     payShare: estimatedBy(method.payShareByGroup),
     gdpShare: estimatedBy(method.gdpShareByGroup),

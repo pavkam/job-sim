@@ -87,6 +87,7 @@ export const japan = countryModel({
     withoutCitizenshipByGroup: estimatedBy(method.migrantsByGroup),
     ageWithoutCitizenship: estimatedBy(method.noncitizenAge),
     lowestPay: by.work.lowestPay.oecdMinimumWage.of(0.464, 2025),
+    fullTimeHours: estimatedBy(method.fullTimeHoursByBands),
     agreementsCover: by.work.agreementsCover.oecdAgreements.of(0.151, 2024),
     workplaces: by.work.workplaces.oecdCompanySize.of(
       { large: 0.69, middle: 0.1908, small: 0.1191 },
@@ -114,6 +115,7 @@ export const japan = countryModel({
       }),
       estimatedBy(method.payByOccupationUsSpread, method.healthPayRelation),
     ),
+    hours: estimatedBy(method.hoursOfGroup, method.hoursFill),
     byIsco: by.jobs.byIsco.of(
       {
         '1': 1_234_400,
@@ -127,6 +129,7 @@ export const japan = countryModel({
       },
       2025,
     ),
+    stateByIsic: table.jobs.stateByIsic.JPN,
     byIsic: table.jobs.byIsic.JPN,
     payShare: estimatedBy(method.payShareByGroup),
     gdpShare: estimatedBy(method.gdpShareByGroup),
@@ -594,6 +597,7 @@ export const japan = countryModel({
   companies: {
     debt: by.companies.debt.of(1.1632, 2024),
     bankLoans: estimatedBy(method.bankLoansCompaniesCredit),
+    bankLoansWithMovingRate: estimatedBy(method.companyLoansFollow),
     loanRate: by.companies.loanRate.wbLendingRate.of(0.0099, 2017),
     cash: by.companies.cash.oecdFinBs.of(0.5791, 2025),
     profitsOwnedAbroad: by.companies.profitsOwnedAbroad.of(0.0369, 2023, {
@@ -719,6 +723,20 @@ export const japan = countryModel({
     mortgagesUnpaid: estimatedBy(method.mortgageNplFromBankNpl),
     eatOutCheaply: estimatedBy(method.eatingOutCheapFill),
     debtService: by.households.debtService.of(0.076, 2026),
+    owns: by.households.owns.oecdHouseholdAccounts.of(5.62, 2024),
+    holds: withRest(
+      by.households.holds.oecdHouseholdAccounts.of(
+        { bonds: 0.01494, deposits: 0.3262, housing: 0.3662, pensions: 0.1591 },
+        2024,
+        {
+          note: {
+            housing: 'With all land of households, also a little that is not under homes',
+            rest: '',
+          },
+        },
+      ),
+      estimatedBy(method.wealthLargeSplit),
+    ),
     rent: by.households.rent.oecdRentsPaid.of(0.0466, 2024),
     rentByIncome: measured(
       share({ q1: 0.027, q2: 0.027, q3: 0.032, q4: 0.03, q5: 0.026 }),

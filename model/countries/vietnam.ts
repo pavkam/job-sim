@@ -100,6 +100,7 @@ export const vietnam = countryModel({
     withoutCitizenshipByGroup: estimatedBy(method.migrantsFill),
     ageWithoutCitizenship: estimatedBy(method.noncitizenAge),
     lowestPay: estimatedBy(method.minimumToMiddle),
+    fullTimeHours: estimatedBy(method.fullTimeHoursByBands),
     agreementsCover: by.work.agreementsCover.ilostatAgreements.of(0.245, 2018, {
       at: 'ILR_CBCT_NOC_RT_A (XX:16061), 2018',
     }),
@@ -126,6 +127,7 @@ export const vietnam = countryModel({
       estimatedBy(method.occupationSplitOwn, method.detailPublishedNurses, method.detailSplitUs),
     ),
     pay: estimatedBy(method.payByOccupationUsSpread, method.healthPayRelation),
+    hours: withRest(table.jobs.hours.VNM, estimatedBy(method.hoursOfGroup)),
     byIsco: by.jobs.byIsco.of(
       {
         '1': 599_288,
@@ -139,6 +141,25 @@ export const vietnam = countryModel({
       },
       2025,
     ),
+    informalByIsco: by.jobs.informalByIsco.of(
+      {
+        '0': 0.0113,
+        '1': 0.011,
+        '2': 0.0266,
+        '3': 0.0706,
+        '4': 0.1456,
+        '5': 0.608,
+        '6': 0.8294,
+        '7': 0.6791,
+        '8': 0.1557,
+        '9': 0.8048,
+      },
+      2024,
+      {
+        at: 'EES_TEES_SEX_IFL_OCU_NB_A, VNM, BA:1788, both sexes, informal over all, ISCO-08 major groups',
+      },
+    ),
+    stateByIsic: table.jobs.stateByIsic.VNM,
     byIsic: table.jobs.byIsic.VNM,
     payShare: estimatedBy(method.payShareByGroup),
     gdpShare: estimatedBy(method.gdpShareByGroup),

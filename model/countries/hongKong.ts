@@ -103,6 +103,7 @@ export const hongKong = countryModel({
     bornAbroadByGroup: estimatedBy(method.migrantsFill),
     withoutCitizenshipByGroup: estimatedBy(method.migrantsFill),
     ageWithoutCitizenship: estimatedBy(method.noncitizenAge),
+    fullTimeHours: estimatedBy(method.fullTimeHoursByBands),
     payWhereTheyCameFrom: estimatedBy(method.migrantsHome),
     workWhereTheyCameFrom: estimatedBy(method.migrantsHome),
   },
@@ -120,6 +121,7 @@ export const hongKong = countryModel({
       ),
     ),
     pay: estimatedBy(method.payByOccupationUsSpread, method.healthPayRelation),
+    hours: estimatedBy(method.hoursOfGroup, method.hoursFill),
     byIsco: by.jobs.byIsco.of(
       {
         '1': 420_425,

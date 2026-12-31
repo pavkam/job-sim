@@ -98,6 +98,7 @@ export const senegal = countryModel({
     withoutCitizenshipByGroup: estimatedBy(method.migrantsByGroup),
     ageWithoutCitizenship: estimatedBy(method.noncitizenAge),
     lowestPay: estimatedBy(method.minimumToMiddle),
+    fullTimeHours: estimatedBy(method.fullTimeHoursByBands),
     agreementsCover: by.work.agreementsCover.ilostatAgreements.of(0.101, 2019, {
       at: 'ILR_CBCT_NOC_RT_A (EA:13417), 2019',
     }),
@@ -121,6 +122,7 @@ export const senegal = countryModel({
       ),
     ),
     pay: estimatedBy(method.payByOccupationUsSpread, method.healthPayRelation),
+    hours: withRest(table.jobs.hours.SEN, estimatedBy(method.hoursOfGroup)),
     byIsco: by.jobs.byIsco.of(
       {
         '1': 41_969,
@@ -134,6 +136,25 @@ export const senegal = countryModel({
       },
       2025,
     ),
+    informalByIsco: by.jobs.informalByIsco.of(
+      {
+        '0': 0.5421,
+        '1': 0.622,
+        '2': 0.6181,
+        '3': 0.7763,
+        '4': 0.6715,
+        '5': 0.8892,
+        '6': 0.9928,
+        '7': 0.9762,
+        '8': 0.917,
+        '9': 0.989,
+      },
+      2025,
+      {
+        at: 'EES_TEES_SEX_IFL_OCU_NB_A, SEN, BA:13368, both sexes, informal over all, ISCO-08 major groups',
+      },
+    ),
+    stateByIsic: table.jobs.stateByIsic.SEN,
     byIsic: table.jobs.byIsic.SEN,
     payShare: estimatedBy(method.payShareByGroup),
     gdpShare: estimatedBy(method.gdpShareByGroup),

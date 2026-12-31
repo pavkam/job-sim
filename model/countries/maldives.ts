@@ -91,6 +91,7 @@ export const maldives = countryModel({
     bornAbroadByGroup: estimatedBy(method.migrantsFill),
     withoutCitizenshipByGroup: estimatedBy(method.migrantsByGroup),
     ageWithoutCitizenship: estimatedBy(method.noncitizenAge),
+    fullTimeHours: estimatedBy(method.fullTimeHoursByBands),
     workplaces: by.work.workplaces.iloWorkplaceSize.of(
       { large: 0.1944, middle: 0.2779, small: 0.5277 },
       2025,
@@ -115,6 +116,7 @@ export const maldives = countryModel({
       estimatedBy(method.occupationSplitOwn, method.detailPublishedNurses, method.detailSplitUs),
     ),
     pay: estimatedBy(method.payByOccupationUsSpread, method.healthPayRelation),
+    hours: withRest(table.jobs.hours.MDV, estimatedBy(method.hoursFill, method.hoursOfGroup)),
     byIsco: by.jobs.byIsco.of(
       {
         '1': 24_032,
@@ -128,6 +130,24 @@ export const maldives = countryModel({
       },
       2025,
     ),
+    informalByIsco: by.jobs.informalByIsco.of(
+      {
+        '0': 0.1499,
+        '1': 0.2918,
+        '2': 0.3948,
+        '3': 0.292,
+        '4': 0.2822,
+        '5': 0.6412,
+        '7': 0.8275,
+        '8': 0.657,
+        '9': 0.804,
+      },
+      2025,
+      {
+        at: 'EES_TEES_SEX_IFL_OCU_NB_A, MDV, BA:17293, both sexes, informal over all, ISCO-08 major groups',
+      },
+    ),
+    stateByIsic: table.jobs.stateByIsic.MDV,
     byIsic: table.jobs.byIsic.MDV,
     payShare: estimatedBy(method.payShareByGroup),
     gdpShare: estimatedBy(method.gdpShareByGroup),

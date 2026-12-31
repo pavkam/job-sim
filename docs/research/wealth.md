@@ -68,7 +68,7 @@ Facts: `data/facts/wealth.csv` (178 rows), with first checks in `data/checks/wea
 ## What is missing
 
 - **`equity_share_by_band` outside the US.** The HFCS would give euro-area countries. I recommend filling the other countries only from a survey, not by method: who owns shares depends on pension rules (retirement accounts in the US, state pensions in much of Europe).
-- **Wealth outside Europe and the US.** No national balance sheet I opened covers it. The OECD Wealth Distribution Database (already used for `wealth_share_by_band`) has only financial assets, non-financial assets and debts, with no split by kind of asset.
+- **Wealth outside Europe and the US.** 20 more countries stand in [wealth_more.md](wealth_more.md) and [wealth_large.md](wealth_large.md). The OECD Wealth Distribution Database (already used for `wealth_share_by_band`) has only financial assets, non-financial assets and debts, with no split by kind of asset.
 
 ## How to repeat
 

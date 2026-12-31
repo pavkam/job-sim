@@ -1,13 +1,14 @@
 /**
  * What a place of each kind of business costs in a country, from its own accounts: what openPlaces.ts needs to say how places shut, close
  * and open. A place is one of a business with employees. Who works alone follows a rule of its own (ownWork.ts) and is taken out here on
- * both sides: what they earn is no staff cost of a place, and what they add, which is just that, is no sale of one.
+ * both sides: what they earn is no staff cost of a place, and what they sell is no sale of one (splitOwnWork).
  * Only reads facts. A country that lacks one can't use the rule, and closingLacks names it. Not tied into the run yet. See
  * docs/model/closing.md.
  */
 import { factOf, GROUP_IDS, type Country, type IndicatorId, type Taxonomy } from '../../contract';
 import { askedAtStart } from './capitalCost';
 import type { PlaceKind } from './openPlaces';
+import { splitOwnWork, type OwnCapital } from './ownWork';
 import type { Start } from './start';
 
 /** What theory leaves open. */
@@ -19,6 +20,8 @@ export interface ClosingAssumed {
   /** The part of all differences between places that lasts. The rest is the year that a place has. */
   readonly lasts: number;
   readonly buildMonths: number;
+  /** What machines and buildings those have who work alone. Without it as many for each dollar of pay as places have. */
+  readonly ownCapital?: OwnCapital;
 }
 
 /** The state opens and closes its offices by a budget. A bank lives from interest and closes when its own money is gone. */
@@ -75,22 +78,26 @@ export function closingOf(
 ): (PlaceKind | undefined)[] {
   const { smallestStaff, newLuck, lasts, buildMonths } = assumed;
   const lacks = closingLacks(country, taxonomy);
+  const split = splitOwnWork(
+    sectors,
+    gdp,
+    taxonomy.sectors.map(({ id }) => factOf(country, 'sector_self_employed_share', id)?.value ?? 0),
+    assumed.ownCapital,
+  );
   return taxonomy.sectors.map(({ id }, s) => {
     if (NOT_BY_SALES.includes(id) || lacks[id] !== undefined || !(sectors.sales[s]! > 0)) {
       return undefined;
     }
     const of = (fact: (typeof OF_KIND)[number]): number => factOf(country, fact, id)!.value;
     const all = (fact: (typeof OF_COUNTRY)[number]): number => factOf(country, fact)!.value;
-    const work = GROUP_IDS.reduce((sum, _, g) => {
+    const { ofPay, ofSales, added } = split[s]!;
+    const earned = GROUP_IDS.reduce((sum, _, g) => {
       const at = s * GROUP_IDS.length + g;
       return sum + sectors.jobs[at]! * sectors.pay[at]!;
     }, 0);
-    const employees = Math.min(sectors.paid[s]!, work / gdp);
-    const alone = work / gdp - employees;
-    const addedByPlaces = sectors.valueAdded[s]! - alone;
-    // Both sorts buy the same for each dollar that they sell. What is bought counts the goods, the services and the rooms.
-    const added = sectors.valueAdded[s]! / sectors.sales[s]!;
-    const staff = addedByPlaces > 0 ? (added * employees) / addedByPlaces : added;
+    // Of a dollar that places sell, what goes to their staff.
+    const soldByPlaces = sectors.sales[s]! * (1 - ofSales);
+    const staff = soldByPlaces > 0 ? ((earned / gdp) * (1 - ofPay)) / soldByPlaces : added;
     const [rent, debts] = [of('company_cost_rent'), of('company_cost_interest')];
     const endsWithDoor = smallestStaff * staff;
     const followsSales = Math.max(0, 1 - added - rent) + (1 - smallestStaff) * staff;

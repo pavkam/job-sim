@@ -108,6 +108,7 @@ export const libya = countryModel({
     withoutCitizenship: estimatedBy(method.migrantsFill),
     bornAbroadByGroup: estimatedBy(method.migrantsFill),
     withoutCitizenshipByGroup: estimatedBy(method.migrantsFill),
+    fullTimeHours: estimatedBy(method.hoursFill),
     payWhereTheyCameFrom: estimatedBy(method.migrantsHome),
     workWhereTheyCameFrom: estimatedBy(method.migrantsHome),
   },
@@ -120,6 +121,7 @@ export const libya = countryModel({
       method.detailSplitUs,
     ),
     pay: estimatedBy(method.payByOccupationUsSpread, method.healthPayRelation),
+    hours: estimatedBy(method.hoursFill),
     byIsco: by.jobs.byIsco.of(
       {
         '1': 129_759,

@@ -97,6 +97,7 @@ export const kingdomOfESwatini = countryModel({
     withoutCitizenshipByGroup: estimatedBy(method.migrantsByGroup),
     ageWithoutCitizenship: estimatedBy(method.noncitizenAge),
     lowestPay: estimatedBy(method.minimumToMiddle),
+    fullTimeHours: estimatedBy(method.fullTimeHoursByBands),
     agreementsCover: by.work.agreementsCover.ilostatAgreements.of(0.284, 2016, {
       at: 'ILR_CBCT_NOC_RT_A (BA:1672), 2016',
     }),
@@ -119,6 +120,7 @@ export const kingdomOfESwatini = countryModel({
       method.detailSplitUs,
     ),
     pay: estimatedBy(method.payByOccupationUsSpread, method.healthPayRelation),
+    hours: withRest(table.jobs.hours.SWZ, estimatedBy(method.hoursOfGroup, method.hoursFill)),
     byIsco: by.jobs.byIsco.of(
       {
         '1': 10_572,
@@ -131,6 +133,20 @@ export const kingdomOfESwatini = countryModel({
         '96': 91_645,
       },
       2025,
+    ),
+    informalByIsco: by.jobs.informalByIsco.of(
+      { '2': 0.0818, '3': 0.3513, '5': 0.2842, '6': 0.4155, '7': 0.3501, '8': 0.2777, '9': 0.4842 },
+      2025,
+      {
+        at: 'EES_TEES_SEX_IFL_OCU_NB_A, SWZ, BA:1672, both sexes, informal over all, ISCO-08 major groups',
+      },
+    ),
+    stateByIsic: by.jobs.stateByIsic.of(
+      { A: 0.1363, B: 0, F: 0.1213, H: 0, K: 0.3208, N: 0.2376, O: 0.6306, P: 0.7773, Q: 0.51 },
+      2025,
+      {
+        at: 'EMP_TEMP_SEX_ECO_INS_NB_A, SWZ, BA:1672, both sexes, public over all, ISIC rev. 4 sections',
+      },
     ),
     byIsic: table.jobs.byIsic.SWZ,
     payShare: estimatedBy(method.payShareByGroup),

@@ -250,6 +250,27 @@ export const TERMS: readonly Terms[] = [
       'We counted the households short of money and what they owe ourselves, from the open data of the survey.',
   },
   {
+    id: 'scb',
+    name: 'Statistics Sweden',
+    publisher: /^Statistics Sweden \(SCB\)$/,
+    licence: BY,
+    url: 'https://www.scb.se/en/About-us/about-the-website-and-terms-of-use/',
+    asks: ANY_USE,
+    credit: 'Statistics Sweden, www.scb.se, CC BY 4.0',
+    changed: CHANGED,
+  },
+  {
+    id: 'bankstats',
+    name: 'Bank of England, Bankstats',
+    publisher: /^Bank of England, Bankstats$/,
+    licence: 'Open Government Licence v3.0',
+    url: 'https://www.bankofengland.co.uk/legal',
+    asks: `${ANY_USE} The source and the licence have to be named.`,
+    credit:
+      'Bank of England, Bankstats table G1.4. Contains public sector information licensed under the Open Government Licence v3.0',
+    changed: 'We calculated the part of loans with a floating rate from three average rates.',
+  },
+  {
     id: 'cepii',
     name: 'CEPII',
     publisher: /^CEPII$/,

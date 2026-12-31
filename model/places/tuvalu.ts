@@ -63,6 +63,17 @@ export const tuvalu = placeOnMap({
     workWhereTheyCameFrom: estimatedBy(method.migrantsHome),
   },
 
+  jobs: {
+    informalByIsco: by.jobs.informalByIsco.of(
+      { '1': 0.1293, '2': 0.1051, '3': 0.1405, '4': 0.1769, '5': 0.1672, '7': 0.2191, '9': 0.1671 },
+      2022,
+      {
+        at: 'EES_TEES_SEX_IFL_OCU_NB_A, TUV, AA:1732, both sexes, informal over all, ISCO-08 major groups',
+      },
+    ),
+    stateByIsic: table.jobs.stateByIsic.TUV,
+  },
+
   // Who loses a job, and who leaves work
 
   jobLoss: {

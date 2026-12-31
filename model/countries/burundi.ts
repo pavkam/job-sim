@@ -104,6 +104,7 @@ export const burundi = countryModel({
     bornAbroadByGroup: estimatedBy(method.migrantsByGroup),
     withoutCitizenshipByGroup: estimatedBy(method.migrantsByGroup),
     ageWithoutCitizenship: estimatedBy(method.noncitizenAge),
+    fullTimeHours: estimatedBy(method.fullTimeHoursByBands),
     payWhereTheyCameFrom: estimatedBy(method.migrantsHome),
     workWhereTheyCameFrom: estimatedBy(method.migrantsHome),
   },
@@ -120,6 +121,7 @@ export const burundi = countryModel({
       estimatedBy(method.occupationSplitOwn, method.detailPublishedNurses, method.detailSplitUs),
     ),
     pay: estimatedBy(method.payByOccupationUsSpread, method.healthPayRelation),
+    hours: estimatedBy(method.hoursFill),
     byIsco: by.jobs.byIsco.of(
       {
         '1': 17_669,
@@ -133,6 +135,7 @@ export const burundi = countryModel({
       },
       2025,
     ),
+    stateByIsic: table.jobs.stateByIsic.BDI,
     byIsic: table.jobs.byIsic.BDI,
     payShare: estimatedBy(method.payShareByGroup),
     gdpShare: estimatedBy(method.gdpShareByGroup),

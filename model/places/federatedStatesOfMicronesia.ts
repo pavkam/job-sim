@@ -68,6 +68,28 @@ export const federatedStatesOfMicronesia = placeOnMap({
     workWhereTheyCameFrom: estimatedBy(method.migrantsHome),
   },
 
+  jobs: {
+    stateByIsic: by.jobs.stateByIsic.of(
+      {
+        A: 0.0127,
+        C: 0,
+        D: 0.8354,
+        F: 0.2069,
+        G: 0.1116,
+        H: 0.2317,
+        M: 0.7621,
+        O: 0.8874,
+        P: 0.8582,
+        Q: 0.7713,
+        T: 0,
+      },
+      2014,
+      {
+        at: 'EMP_TEMP_SEX_ECO_INS_NB_A, FSM, BB:14055, both sexes, public over all, ISIC rev. 4 sections',
+      },
+    ),
+  },
+
   // Who loses a job, and who leaves work
 
   jobLoss: {

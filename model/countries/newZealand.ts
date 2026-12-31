@@ -109,6 +109,7 @@ export const newZealand = countryModel({
     withoutCitizenshipByGroup: estimatedBy(method.migrantsFill),
     ageWithoutCitizenship: estimatedBy(method.noncitizenAge),
     lowestPay: by.work.lowestPay.oecdMinimumWage.of(0.64, 2025),
+    fullTimeHours: estimatedBy(method.fullTimeHoursByBands),
     agreementsCover: by.work.agreementsCover.oecdAgreements.of(0.189, 2025),
     payWhereTheyCameFrom: estimatedBy(method.migrantsHome),
     workWhereTheyCameFrom: estimatedBy(method.migrantsHome),
@@ -138,6 +139,7 @@ export const newZealand = countryModel({
       }),
       estimatedBy(method.payByOccupationUsSpread),
     ),
+    hours: estimatedBy(method.hoursFill),
     byIsco: by.jobs.byIsco.of(
       {
         '1': 580_112,
@@ -597,6 +599,8 @@ export const newZealand = countryModel({
     becomesShortOfMoney: estimatedBy(method.becomesShortElsewhere),
     mortgagesUnpaid: estimatedBy(method.gapMedianPeers),
     eatOutCheaply: estimatedBy(method.eatingOutCheapFill),
+    owns: estimatedBy(method.wealthLargeHomes),
+    holds: estimatedBy(method.wealthLargeHomes),
     rent: estimatedBy(method.actualRentTotal),
     rentByIncome: estimatedBy(method.actualRentFilled),
     homes: estimatedBy(method.tenantsFilled),

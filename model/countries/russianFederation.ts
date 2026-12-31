@@ -110,6 +110,7 @@ export const russianFederation = countryModel({
     bornAbroadByGroup: estimatedBy(method.migrantsByGroup),
     withoutCitizenshipByGroup: estimatedBy(method.migrantsByGroup),
     ageWithoutCitizenship: estimatedBy(method.noncitizenAge),
+    fullTimeHours: estimatedBy(method.fullTimeHoursByBands),
     agreementsCover: by.work.agreementsCover.ilostatAgreements.of(0.285, 2019, {
       at: 'ILR_CBCT_NOC_RT_A (XX:8298), 2019',
     }),
@@ -123,6 +124,7 @@ export const russianFederation = countryModel({
       estimatedBy(method.occupationSplitOwn, method.detailPublishedNurses, method.detailSplitUs),
     ),
     pay: estimatedBy(method.payByOccupationUsSpread, method.healthPayRelation),
+    hours: withRest(table.jobs.hours.RUS, estimatedBy(method.hoursFill, method.hoursOfGroup)),
     byIsco: by.jobs.byIsco.of(
       {
         '1': 3_429_701,
@@ -135,6 +137,23 @@ export const russianFederation = countryModel({
         '96': 6_276_868,
       },
       2025,
+    ),
+    informalByIsco: by.jobs.informalByIsco.of(
+      {
+        '1': 0.0557,
+        '2': 0.0412,
+        '3': 0.088,
+        '4': 0.0684,
+        '5': 0.2718,
+        '6': 0.3037,
+        '7': 0.1753,
+        '8': 0.1623,
+        '9': 0.1877,
+      },
+      2025,
+      {
+        at: 'EES_TEES_SEX_IFL_OCU_NB_A, RUS, BA:120, both sexes, informal over all, ISCO-08 major groups',
+      },
     ),
     byIsic: table.jobs.byIsic.RUS,
     payShare: estimatedBy(method.payShareByGroup),
@@ -642,6 +661,14 @@ export const russianFederation = countryModel({
   companies: {
     debt: by.companies.debt.of(0.7652, 2024),
     bankLoans: estimatedBy(method.bankLoansCompaniesCredit),
+    bankLoansWithMovingRate: measured(
+      share(0.667),
+      from.cbrStability20261.at(
+        'Page 3: two thirds of the loans of companies were made at a floating rate',
+        2026,
+        'The central bank gives no decimals. It writes that a lower key rate therefore cuts what companies pay without anything else being done',
+      ),
+    ),
     loanRate: by.companies.loanRate.wbLendingRate.of(0.1709, 2024),
     cash: estimatedBy(method.banksFill),
     profitsOwnedAbroad: estimatedBy(method.profitOwnedAbroadIncome),
@@ -727,6 +754,8 @@ export const russianFederation = countryModel({
     becomesShortOfMoney: estimatedBy(method.becomesShortElsewhere),
     mortgagesUnpaid: estimatedBy(method.mortgageNplFromBankNpl),
     eatOutCheaply: estimatedBy(method.eatingOutCheapFill),
+    owns: estimatedBy(method.wealthLargeHomes),
+    holds: estimatedBy(method.wealthLargeHomes),
     rent: estimatedBy(method.actualRentTotal),
     rentByIncome: estimatedBy(method.actualRentFilled),
     homes: estimatedBy(method.tenantsFilled),

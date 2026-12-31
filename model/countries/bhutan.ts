@@ -1,6 +1,6 @@
 import { countryModel } from '../kit/country';
 import { estimatedBy, withRest } from '../kit/estimate';
-import { joined, words } from '../kit/number';
+import { joined, measured, share, words } from '../kit/number';
 import * as method from '../methods';
 import { peggedCurrency } from '../money/currency';
 import * as note from '../notes';
@@ -55,7 +55,14 @@ export const bhutan = countryModel({
     }),
     findWorkInAMonth: estimatedBy(method.jobFindingFromLongTerm),
     takePart: by.work.takePart.of(0.64737, 2025),
-    forTheState: estimatedBy(method.fillClusterMedian),
+    forTheState: measured(
+      share(0.2284),
+      from.ilostatStateEmploys.at(
+        'EMP_TEMP_SEX_ECO_INS_NB_A, BTN, BA:625, both sexes, public over all',
+        2024,
+        'In the survey of 2025 hardly anybody in public administration works for the state, so this is the one before',
+      ),
+    ),
     selfEmployed: by.work.selfEmployed.of(0.59911, 2025),
     informal: estimatedBy(method.fillClusterMedian),
     averagePay: by.work.averagePay.of(3865.056, 2025, {
@@ -91,6 +98,7 @@ export const bhutan = countryModel({
     bornAbroadByGroup: estimatedBy(method.migrantsFill),
     withoutCitizenshipByGroup: estimatedBy(method.migrantsByGroup),
     ageWithoutCitizenship: estimatedBy(method.noncitizenAge),
+    fullTimeHours: estimatedBy(method.fullTimeHoursByBands),
     payWhereTheyCameFrom: estimatedBy(method.migrantsHome),
     workWhereTheyCameFrom: estimatedBy(method.migrantsHome),
   },
@@ -107,6 +115,7 @@ export const bhutan = countryModel({
       estimatedBy(method.occupationSplitOwn, method.detailPublishedNurses, method.detailSplitUs),
     ),
     pay: estimatedBy(method.payByOccupationUsSpread, method.healthPayRelation),
+    hours: withRest(table.jobs.hours.BTN, estimatedBy(method.hoursOfGroup)),
     byIsco: by.jobs.byIsco.of(
       {
         '1': 46_227,
@@ -120,6 +129,7 @@ export const bhutan = countryModel({
       },
       2025,
     ),
+    stateByIsic: table.jobs.stateByIsic.BTN,
     byIsic: table.jobs.byIsic.BTN,
     payShare: estimatedBy(method.payShareByGroup),
     gdpShare: estimatedBy(method.gdpShareByGroup),

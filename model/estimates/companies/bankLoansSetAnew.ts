@@ -14,6 +14,15 @@ export const bankLoansSetAnew = {
       '46.5% of what is owed at other rates is due within a year, 25.0% within 90 days. Purchases by card that cost no interest are left out',
     ),
   ),
+  SWE: estimated(
+    share(0.513),
+    method.loansSetAnewDue,
+    from.scbLendingFixation.at(
+      'Table FM5001AterstRtebind, counterparty sector 20, remaining fixation period up to three months and 3 months up to 1 year, less original period up to three months, 2026M11',
+      2026,
+      'Of the 786 billion kronor whose rate was fixed for longer, 40.8% get a new one within a year',
+    ),
+  ),
   TUR: estimated(
     share(0.808),
     method.loansSetAnewDue,

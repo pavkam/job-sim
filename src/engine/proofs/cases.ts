@@ -118,11 +118,13 @@ const EVERY_NEW_RULE: NewRules = {
   investment: 'by what capital costs',
   interest: 'from who pays to who gets it',
   endedBenefits: 'not spent',
+  ownWork: 'nobody lays them off',
 };
 /**
  * All new rules together, at both ends of what theory leaves open in them. Where people pile up money the rate has to stay low, so those
  * two ends go together (docs/model/expected-path.md). No fact says how many of the bonds that people own pay the rate of the day, so each
- * end takes one of the two (ownersHere.ts). They differ by little.
+ * end takes one of the two (ownersHere.ts). They differ by little. Nor does one say how readily buyers go from who works alone to a
+ * cheaper place (ownIncome.ts): each end takes one of the two there as well.
  */
 export const NEW_RULES: readonly NewRules[] = [
   {
@@ -130,12 +132,14 @@ export const NEW_RULES: readonly NewRules[] = [
     rate: 'comes back',
     lasting: 'alike',
     owners: 'bonds run for years',
+    ownEarns: 'one price',
   },
   {
     ...EVERY_NEW_RULE,
     rate: 'stays',
     lasting: 'pile up',
     owners: 'bonds pay the rate of the day',
+    ownEarns: 'own customers',
   },
 ];
 

@@ -107,6 +107,7 @@ export const rwanda = countryModel({
     bornAbroadByGroup: estimatedBy(method.migrantsByGroup),
     withoutCitizenshipByGroup: estimatedBy(method.migrantsByGroup),
     ageWithoutCitizenship: estimatedBy(method.noncitizenAge),
+    fullTimeHours: estimatedBy(method.fullTimeHoursByBands),
     agreementsCover: by.work.agreementsCover.ilostatAgreements.of(0.057, 2019, {
       at: 'ILR_CBCT_NOC_RT_A (XX:16056), 2019',
     }),
@@ -133,6 +134,7 @@ export const rwanda = countryModel({
       estimatedBy(method.occupationSplitOwn, method.detailPublishedNurses, method.detailSplitUs),
     ),
     pay: estimatedBy(method.payByOccupationUsSpread, method.healthPayRelation),
+    hours: withRest(table.jobs.hours.RWA, estimatedBy(method.hoursOfGroup, method.hoursFill)),
     byIsco: by.jobs.byIsco.of(
       {
         '1': 44_202,
@@ -146,6 +148,24 @@ export const rwanda = countryModel({
       },
       2025,
     ),
+    informalByIsco: by.jobs.informalByIsco.of(
+      {
+        '1': 0.2128,
+        '2': 0.1917,
+        '3': 0.4229,
+        '4': 0.4468,
+        '5': 0.7596,
+        '6': 0.9616,
+        '7': 0.9402,
+        '8': 0.7556,
+        '9': 0.9827,
+      },
+      2025,
+      {
+        at: 'EES_TEES_SEX_IFL_OCU_NB_A, RWA, BA:1590, both sexes, informal over all, ISCO-08 major groups',
+      },
+    ),
+    stateByIsic: table.jobs.stateByIsic.RWA,
     byIsic: table.jobs.byIsic.RWA,
     payShare: estimatedBy(method.payShareByGroup),
     gdpShare: estimatedBy(method.gdpShareByGroup),

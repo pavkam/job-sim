@@ -121,6 +121,7 @@ export const republicOfKorea = countryModel({
     ),
     ageWithoutCitizenship: estimatedBy(method.noncitizenAge),
     lowestPay: by.work.lowestPay.oecdMinimumWage.of(0.596, 2025),
+    fullTimeHours: estimatedBy(method.fullTimeHoursByBands),
     agreementsCover: by.work.agreementsCover.oecdAgreements.of(0.162, 2024),
     workplaces: by.work.workplaces.oecdCompanySize.of(
       { large: 0.3337, middle: 0.2268, small: 0.4395 },
@@ -150,6 +151,7 @@ export const republicOfKorea = countryModel({
       by.jobs.pay.of({ doctors: 3.23, nurses: 1.19 }, 2020),
       estimatedBy(method.payByOccupationUsSpread),
     ),
+    hours: estimatedBy(method.hoursOfGroup, method.hoursFill),
     byIsco: by.jobs.byIsco.of(
       {
         '1': 420_140,
@@ -162,6 +164,26 @@ export const republicOfKorea = countryModel({
         '96': 5_335_763,
       },
       2025,
+    ),
+    stateByIsic: by.jobs.stateByIsic.of(
+      {
+        D: 0.3871,
+        F: 0,
+        H: 0.1048,
+        K: 0.0804,
+        M: 0.0818,
+        N: 0.0358,
+        O: 0.9641,
+        P: 0.3486,
+        Q: 0.1453,
+        R: 0.1843,
+        S: 0.0339,
+        T: 0,
+      },
+      2019,
+      {
+        at: 'EMP_TEMP_SEX_ECO_INS_NB_A, KOR, BB:14110, both sexes, public over all, ISIC rev. 4 sections',
+      },
     ),
     byIsic: table.jobs.byIsic.KOR,
     payShare: estimatedBy(method.payShareByGroup),
@@ -620,6 +642,14 @@ export const republicOfKorea = countryModel({
   companies: {
     debt: by.companies.debt.of(1.1052, 2024),
     bankLoans: estimatedBy(method.bankLoansCompaniesCredit),
+    bankLoansWithMovingRate: measured(
+      share(0.705),
+      from.moneyTodayKorea2026.at(
+        'Loans of companies at deposit-taking banks, end of July 2026, from the Economic Statistics System of the Bank of Korea',
+        2026,
+        'A newspaper quotes the central bank, whose own tables need a key. A year before it was 60.8%. Fixed loans that run for less than a year aren’t counted, so by our measure it is at least this much',
+      ),
+    ),
     loanRate: by.companies.loanRate.wbLendingRate.of(0.0419, 2025),
     cash: by.companies.cash.oecdFinBs.of(0.3799, 2025),
     profitsOwnedAbroad: by.companies.profitsOwnedAbroad.of(0.0362, 2023, {
@@ -1001,6 +1031,20 @@ export const republicOfKorea = countryModel({
     mortgagesUnpaid: estimatedBy(method.mortgageNplFromBankNpl),
     eatOutCheaply: estimatedBy(method.eatingOutCheapFill),
     debtService: by.households.debtService.of(0.11, 2026),
+    owns: by.households.owns.oecdHouseholdAccounts.of(6, 2025),
+    holds: withRest(
+      by.households.holds.oecdHouseholdAccounts.of(
+        { bonds: 0.0112, deposits: 0.1672, housing: 0.6168, pensions: 0.1028 },
+        2025,
+        {
+          note: {
+            housing: 'With all land of households, also a little that is not under homes',
+            rest: '',
+          },
+        },
+      ),
+      estimatedBy(method.wealthLargeSplit),
+    ),
     rent: estimatedBy(method.actualRentTotal),
     rentByIncome: estimatedBy(method.actualRentFilled),
     homes: table.households.homes.KOR,

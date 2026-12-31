@@ -103,6 +103,7 @@ export const ecuador = countryModel({
     withoutCitizenshipByGroup: estimatedBy(method.migrantsFill),
     ageWithoutCitizenship: estimatedBy(method.noncitizenAge),
     lowestPay: estimatedBy(method.minimumToMiddle),
+    fullTimeHours: estimatedBy(method.fullTimeHoursByBands),
     workplaces: by.work.workplaces.iloWorkplaceSize.of(
       { large: 0.1986, middle: 0.04334, small: 0.758 },
       2025,
@@ -127,6 +128,7 @@ export const ecuador = countryModel({
       estimatedBy(method.occupationSplitOwn, method.detailPublishedNurses, method.detailSplitUs),
     ),
     pay: estimatedBy(method.payByOccupationUsSpread, method.healthPayRelation),
+    hours: withRest(table.jobs.hours.ECU, estimatedBy(method.hoursOfGroup)),
     byIsco: by.jobs.byIsco.of(
       {
         '1': 87_108,
@@ -140,6 +142,24 @@ export const ecuador = countryModel({
       },
       2025,
     ),
+    informalByIsco: by.jobs.informalByIsco.of(
+      {
+        '1': 0.0651,
+        '2': 0.0873,
+        '3': 0.1869,
+        '4': 0.1894,
+        '5': 0.5188,
+        '6': 0.8571,
+        '7': 0.7281,
+        '8': 0.3565,
+        '9': 0.7163,
+      },
+      2025,
+      {
+        at: 'EES_TEES_SEX_IFL_OCU_NB_A, ECU, BA:19, both sexes, informal over all, ISCO-08 major groups',
+      },
+    ),
+    stateByIsic: table.jobs.stateByIsic.ECU,
     byIsic: table.jobs.byIsic.ECU,
     payShare: estimatedBy(method.payShareByGroup),
     gdpShare: estimatedBy(method.gdpShareByGroup),

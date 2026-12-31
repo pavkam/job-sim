@@ -103,6 +103,9 @@ export const sweden = countryModel({
     mustLeaveWithin: estimatedBy(method.mustLeaveEu),
     ageWithoutCitizenship: estimatedBy(method.noncitizenAge),
     lowestPay: by.work.lowestPay.eurostatMinimumWageNotes.of(0, 2026),
+    fullTimeHours: by.work.fullTimeHours.of(1.094, 2025, {
+      at: 'lfsa_ewhuis, SE, 2025, employees, all occupations: full-time 40.9 over all 37.4 hours',
+    }),
     agreementsCover: by.work.agreementsCover.oecdAgreements.of(0.882, 2025),
     workplaces: by.work.workplaces.eurostatCompanySize.of(
       { large: 0.5935, middle: 0.1592, small: 0.2473 },
@@ -129,6 +132,7 @@ export const sweden = countryModel({
       by.jobs.pay.of({ doctors: 2.215, nurses: 0.99 }, 2024),
       estimatedBy(method.payByOccupationUsSpread),
     ),
+    hours: withRest(table.jobs.hours.SWE, estimatedBy(method.hoursOfGroup)),
     trainingByLaw: joined(
       by.jobs.trainingByLaw.euRegulatedProfessions.of(
         { teachers: 3, lawyers: 4, primary_teach: 3 },
@@ -588,6 +592,8 @@ export const sweden = countryModel({
     bankLoans: by.companies.bankLoans.of(0.463, 2025, {
       at: 'ECB BSI.M.SE.N.A.A20.A.1.U6.2240.Z01.E, loans to companies by banks, December 2025, over GDP (Eurostat nama_10_gdp, B1GQ, CP_MEUR)',
     }),
+    bankLoansWithMovingRate: estimatedBy(method.loansFollowNordic),
+    bankLoansSetAnew: estimatedBy(method.loansSetAnewDue),
     loanRate: estimatedBy(method.banksFill),
     cash: by.companies.cash.eurostatFinAccounts.of(0.2849, 2024),
     profitsOwnedAbroad: by.companies.profitsOwnedAbroad.of(0.1351, 2023, {
@@ -728,6 +734,8 @@ export const sweden = countryModel({
       at: 'IMF Global Debt Database GDD, F3T4_S14_POGDP_PT (household loans and debt securities, % of GDP): all household debt 0.82688 of GDP, times one minus the share of home loans',
       note: 'Loans for homes are 77.6% of all that households owe on loans, to every lender (OECD table 7HH, F4B long-term over F4), 2025-Q4',
     }),
+    loansWithMovingRate: estimatedBy(method.loansFollowNordic),
+    loansSetAnew: estimatedBy(method.loansSetAnewDue),
     shortOfMoney: estimatedBy(method.shortOfMoneyLink),
     shortOfMoneyOweHomeLoans: estimatedBy(method.shortOfMoneyLoans),
     shortOfMoneyOweOtherLoans: estimatedBy(method.shortOfMoneyLoans),
@@ -739,8 +747,8 @@ export const sweden = countryModel({
     mortgagesUnpaid: by.households.mortgagesUnpaid.of(0.002, 2026),
     eatOutCheaply: estimatedBy(method.eatingOutCheapFill),
     debtService: by.households.debtService.of(0.115, 2026),
-    owns: by.households.owns.of(4.979, 2025),
-    holds: by.households.holds.of(
+    owns: by.households.owns.eurostatHouseholdBalanceSheets.of(4.979, 2025),
+    holds: by.households.holds.eurostatHouseholdBalanceSheets.of(
       {
         bonds: 0.0031923,
         business_unlisted: 0.19669,

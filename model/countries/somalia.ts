@@ -113,6 +113,7 @@ export const somalia = countryModel({
     withoutCitizenshipByGroup: estimatedBy(method.migrantsByGroup),
     ageWithoutCitizenship: estimatedBy(method.noncitizenAge),
     lowestPay: by.work.lowestPay.iloMinimumWageGuide.of(0, 2015),
+    fullTimeHours: estimatedBy(method.fullTimeHoursByBands),
     workplaces: by.work.workplaces.iloWorkplaceSize.of(
       { large: 0.09705, middle: 0.1603, small: 0.7427 },
       2019,
@@ -131,6 +132,7 @@ export const somalia = countryModel({
       estimatedBy(method.occupationSplitOwn, method.detailPublishedNurses, method.detailSplitUs),
     ),
     pay: estimatedBy(method.payByOccupationUsSpread, method.healthPayRelation),
+    hours: estimatedBy(method.hoursOfGroup),
     byIsco: by.jobs.byIsco.of(
       {
         '1': 328_938,
@@ -144,6 +146,14 @@ export const somalia = countryModel({
       },
       2025,
     ),
+    informalByIsco: by.jobs.informalByIsco.of(
+      { '0': 0.5151, '1': 0.8291, '2': 0.7658, '6': 0.9295, '9': 0.9235 },
+      2019,
+      {
+        at: 'EES_TEES_SEX_IFL_OCU_NB_A, SOM, BA:15656, both sexes, informal over all, ISCO-08 major groups',
+      },
+    ),
+    stateByIsic: table.jobs.stateByIsic.SOM,
     byIsic: table.jobs.byIsic.SOM,
     payShare: estimatedBy(method.payShareByGroup),
     gdpShare: estimatedBy(method.gdpShareByGroup),

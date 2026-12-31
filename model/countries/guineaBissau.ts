@@ -110,6 +110,7 @@ export const guineaBissau = countryModel({
     withoutCitizenshipByGroup: estimatedBy(method.migrantsByGroup),
     ageWithoutCitizenship: estimatedBy(method.noncitizenAge),
     lowestPay: estimatedBy(method.minimumToMiddle),
+    fullTimeHours: estimatedBy(method.fullTimeHoursByBands),
     workplaces: by.work.workplaces.iloWorkplaceSize.of(
       { large: 0.01831, middle: 0.03779, small: 0.9439 },
       2018,
@@ -128,6 +129,7 @@ export const guineaBissau = countryModel({
       estimatedBy(method.occupationSplitOwn, method.detailPublishedNurses, method.detailSplitUs),
     ),
     pay: estimatedBy(method.payByOccupationUsSpread, method.healthPayRelation),
+    hours: withRest(table.jobs.hours.GNB, estimatedBy(method.hoursOfGroup)),
     byIsco: by.jobs.byIsco.of(
       {
         '1': 2881,
@@ -141,6 +143,14 @@ export const guineaBissau = countryModel({
       },
       2025,
     ),
+    informalByIsco: by.jobs.informalByIsco.of(
+      { '0': 0.437, '2': 0.5335, '3': 0.5978, '4': 0.5027, '5': 0.8577, '8': 0.8699, '9': 0.9819 },
+      2022,
+      {
+        at: 'EES_TEES_SEX_IFL_OCU_NB_A, GNB, BB:15952, both sexes, informal over all, ISCO-08 major groups',
+      },
+    ),
+    stateByIsic: table.jobs.stateByIsic.GNB,
     byIsic: table.jobs.byIsic.GNB,
     payShare: estimatedBy(method.payShareByGroup),
     gdpShare: estimatedBy(method.gdpShareByGroup),

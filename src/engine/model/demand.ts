@@ -58,6 +58,8 @@ export interface DemandSetup {
    * pay and no longer the benefit. Without it they spend as if they had both.
    */
   readonly paidBefore?: (now: PeopleNow) => number;
+  /** What people spend more this month because the state changed what it pays them (benefitsNow.ts), dollars a year. Without it nothing. */
+  readonly byBenefits?: (month: number, now: PeopleNow) => number;
   /** What owners spend of a change in profits. Without it, a fixed part of what dividends were measured to be. */
   readonly ownersSpending?: OwnersSpending;
   /** What people at work spend of a change in their pay. Without it, the same part whether it lasts or not. */
@@ -173,6 +175,7 @@ export function beginDemand(e: Rules, setup: DemandSetup): Demand {
       const cut = byWorkers ? -byWorkers.byGroup[g]! : payGapBy[g]!;
       byBuyer[g] = -now.spendingLost[g]! - cut - now.savedOutOfWorry[g]!;
     }
+    const byBenefits = setup.byBenefits?.(month, now) ?? 0;
     // Rent only changes hands. It is no part of what companies sell less, see buyersOf in start.ts.
     // The prices behind byPrices are those of everything but rent (kindPrices.ts), so tenants get this gain once.
     const byRents = now.rent.tenantsSpend - now.rent.landlordsCut;
@@ -207,9 +210,18 @@ export function beginDemand(e: Rules, setup: DemandSetup): Demand {
       byRate +
       byWorry +
       byPrices +
-      byDebts;
+      byDebts +
+      byBenefits;
     byBuyer[EVERYONE] =
-      byWhere + byTheft + byHomes + now.rent.tenantsSpend + byPolicy + byLoans + byPrices + byDebts;
+      byWhere +
+      byTheft +
+      byHomes +
+      now.rent.tenantsSpend +
+      byPolicy +
+      byLoans +
+      byPrices +
+      byDebts +
+      byBenefits;
     // Of what was asked for last month, all buyers got the same part. That part went into the capital.
     if (month > 1 && asked.all > 0) {
       const delivered = Math.max(0, setup.start.investment + book.change('investment', month - 1));
@@ -300,6 +312,7 @@ export function beginDemand(e: Rules, setup: DemandSetup): Demand {
       byRateInvesting,
       byPrices,
       byDebts,
+      byBenefits,
       byBuyer,
       capital: capital.atUsualRate,
     };

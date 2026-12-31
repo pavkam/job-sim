@@ -107,6 +107,7 @@ export const haiti = countryModel({
     withoutCitizenship: estimatedBy(method.migrantsFill),
     bornAbroadByGroup: estimatedBy(method.migrantsFill),
     withoutCitizenshipByGroup: estimatedBy(method.migrantsFill),
+    fullTimeHours: estimatedBy(method.fullTimeHoursByBands),
     payWhereTheyCameFrom: estimatedBy(method.migrantsHome),
     workWhereTheyCameFrom: estimatedBy(method.migrantsHome),
   },
@@ -121,6 +122,7 @@ export const haiti = countryModel({
       ),
     ),
     pay: estimatedBy(method.payByOccupationUsSpread, method.healthPayRelation),
+    hours: estimatedBy(method.hoursFill),
     byIsco: by.jobs.byIsco.of(
       {
         '1': 20_847,
@@ -134,6 +136,7 @@ export const haiti = countryModel({
       },
       2025,
     ),
+    stateByIsic: table.jobs.stateByIsic.HTI,
     byIsic: table.jobs.byIsic.HTI,
     payShare: estimatedBy(method.payShareByGroup),
     gdpShare: estimatedBy(method.gdpShareByGroup),

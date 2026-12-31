@@ -102,6 +102,9 @@ export const germany = countryModel({
     mustLeaveWithin: estimatedBy(method.mustLeaveEu),
     ageWithoutCitizenship: estimatedBy(method.noncitizenAge),
     lowestPay: by.work.lowestPay.oecdMinimumWage.of(0.496, 2025),
+    fullTimeHours: by.work.fullTimeHours.of(1.174, 2025, {
+      at: 'lfsa_ewhuis, DE, 2025, employees, all occupations: full-time 39.8 over all 33.9 hours',
+    }),
     agreementsCover: by.work.agreementsCover.oecdAgreements.of(0.487, 2025),
     workplaces: by.work.workplaces.eurostatCompanySize.of(
       { large: 0.6064, middle: 0.2068, small: 0.1868 },
@@ -139,6 +142,7 @@ export const germany = countryModel({
       ),
       estimatedBy(method.payByOccupationUsSpread),
     ),
+    hours: withRest(table.jobs.hours.DEU, estimatedBy(method.hoursOfGroup)),
     trainingByLaw: joined(
       by.jobs.trainingByLaw.euRegulatedProfessions.of({ elec_trades: 1, teachers: 4 }, 2026, {
         at: words(
@@ -838,8 +842,8 @@ export const germany = countryModel({
     mortgagesUnpaid: by.households.mortgagesUnpaid.of(0.011, 2026),
     eatOutCheaply: estimatedBy(method.eatingOutCheapFill),
     debtService: by.households.debtService.of(0.053, 2026),
-    owns: by.households.owns.of(5.018, 2024),
-    holds: by.households.holds.of(
+    owns: by.households.owns.eurostatHouseholdBalanceSheets.of(5.018, 2024),
+    holds: by.households.holds.eurostatHouseholdBalanceSheets.of(
       {
         bonds: 0.011016,
         business_unlisted: 0.058151,

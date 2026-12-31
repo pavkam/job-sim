@@ -105,6 +105,7 @@ export const zimbabwe = countryModel({
     bornAbroadByGroup: estimatedBy(method.migrantsByGroup),
     withoutCitizenshipByGroup: estimatedBy(method.migrantsByGroup),
     ageWithoutCitizenship: estimatedBy(method.noncitizenAge),
+    fullTimeHours: estimatedBy(method.fullTimeHoursByBands),
     workplaces: by.work.workplaces.iloWorkplaceSize.of(
       { large: 0.08552, middle: 0.09201, small: 0.8225 },
       2019,
@@ -125,6 +126,7 @@ export const zimbabwe = countryModel({
       method.detailSplitUs,
     ),
     pay: estimatedBy(method.payByOccupationUsSpread, method.healthPayRelation),
+    hours: withRest(table.jobs.hours.ZWE, estimatedBy(method.hoursOfGroup, method.hoursFill)),
     byIsco: by.jobs.byIsco.of(
       {
         '1': 119_692,
@@ -137,6 +139,41 @@ export const zimbabwe = countryModel({
         '96': 3_820_381,
       },
       2025,
+    ),
+    informalByIsco: by.jobs.informalByIsco.of(
+      {
+        '1': 0.2208,
+        '2': 0.1404,
+        '3': 0.1639,
+        '4': 0.1832,
+        '5': 0.5931,
+        '7': 0.526,
+        '8': 0.6108,
+        '9': 0.7815,
+      },
+      2025,
+      {
+        at: 'EES_TEES_SEX_IFL_OCU_NB_A, ZWE, BA:1823, both sexes, informal over all, ISCO-08 major groups',
+      },
+    ),
+    stateByIsic: by.jobs.stateByIsic.of(
+      {
+        C: 0.031,
+        E: 0.6356,
+        F: 0.0529,
+        G: 0.0169,
+        J: 0,
+        M: 0.4239,
+        N: 0.1682,
+        O: 0.9273,
+        P: 0.7339,
+        Q: 0.4842,
+        T: 0,
+      },
+      2025,
+      {
+        at: 'EMP_TEMP_SEX_ECO_INS_NB_A, ZWE, BA:1823, both sexes, public over all, ISIC rev. 4 sections',
+      },
     ),
     byIsic: table.jobs.byIsic.ZWE,
     payShare: estimatedBy(method.payShareByGroup),

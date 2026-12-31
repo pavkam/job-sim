@@ -100,6 +100,7 @@ export const sriLanka = countryModel({
     withoutCitizenshipByGroup: estimatedBy(method.migrantsFill),
     ageWithoutCitizenship: estimatedBy(method.noncitizenAge),
     lowestPay: estimatedBy(method.minimumToMiddle),
+    fullTimeHours: estimatedBy(method.fullTimeHoursByBands),
     agreementsCover: by.work.agreementsCover.ilostatAgreements.of(0.032, 2019, {
       at: 'ILR_CBCT_NOC_RT_A (FX:661), 2019',
     }),
@@ -119,6 +120,7 @@ export const sriLanka = countryModel({
       estimatedBy(method.occupationSplitOwn, method.detailPublishedNurses, method.detailSplitUs),
     ),
     pay: estimatedBy(method.payByOccupationUsSpread, method.healthPayRelation),
+    hours: withRest(table.jobs.hours.LKA, estimatedBy(method.hoursOfGroup)),
     byIsco: by.jobs.byIsco.of(
       {
         '1': 371_773,
@@ -132,6 +134,23 @@ export const sriLanka = countryModel({
       },
       2025,
     ),
+    informalByIsco: by.jobs.informalByIsco.of(
+      {
+        '1': 0.1063,
+        '2': 0.1294,
+        '3': 0.1443,
+        '4': 0.2028,
+        '5': 0.5375,
+        '7': 0.7807,
+        '8': 0.4529,
+        '9': 0.7803,
+      },
+      2025,
+      {
+        at: 'EES_TEES_SEX_IFL_OCU_NB_A, LKA, BA:1359, both sexes, informal over all, ISCO-08 major groups',
+      },
+    ),
+    stateByIsic: table.jobs.stateByIsic.LKA,
     byIsic: table.jobs.byIsic.LKA,
     payShare: estimatedBy(method.payShareByGroup),
     gdpShare: estimatedBy(method.gdpShareByGroup),

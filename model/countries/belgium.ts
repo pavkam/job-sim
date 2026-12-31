@@ -103,6 +103,9 @@ export const belgium = countryModel({
     mustLeaveWithin: estimatedBy(method.mustLeaveEu),
     ageWithoutCitizenship: estimatedBy(method.noncitizenAge),
     lowestPay: by.work.lowestPay.oecdMinimumWage.of(0.475, 2025),
+    fullTimeHours: by.work.fullTimeHours.of(1.121, 2025, {
+      at: 'lfsa_ewhuis, BE, 2025, employees, all occupations: full-time 38.9 over all 34.7 hours',
+    }),
     agreementsCover: by.work.agreementsCover.oecdAgreements.of(1, 2025),
     workplaces: by.work.workplaces.eurostatCompanySize.of(
       { large: 0.5377, middle: 0.1423, small: 0.32 },
@@ -134,6 +137,7 @@ export const belgium = countryModel({
       }),
       estimatedBy(method.payByOccupationUsSpread),
     ),
+    hours: withRest(table.jobs.hours.BEL, estimatedBy(method.hoursOfGroup)),
     trainingByLaw: joined(
       by.jobs.trainingByLaw.euRegulatedProfessions.of(
         { teachers: 3, lawyers: 4, primary_teach: 3 },
@@ -762,8 +766,8 @@ export const belgium = countryModel({
     mortgagesUnpaid: by.households.mortgagesUnpaid.of(0.006, 2026),
     eatOutCheaply: estimatedBy(method.eatingOutCheapFill),
     debtService: by.households.debtService.of(0.07, 2026),
-    owns: by.households.owns.of(5.799, 2025),
-    holds: by.households.holds.of(
+    owns: by.households.owns.eurostatHouseholdBalanceSheets.of(5.799, 2025),
+    holds: by.households.holds.eurostatHouseholdBalanceSheets.of(
       {
         bonds: 0.014108,
         business_unlisted: 0.11063,

@@ -95,6 +95,7 @@ export const india = countryModel({
     withoutCitizenshipByGroup: estimatedBy(method.migrantsFill),
     ageWithoutCitizenship: estimatedBy(method.noncitizenAge),
     lowestPay: estimatedBy(method.minimumToMiddle),
+    fullTimeHours: estimatedBy(method.fullTimeHoursByBands),
     payWhereTheyCameFrom: estimatedBy(method.migrantsHome),
     workWhereTheyCameFrom: estimatedBy(method.migrantsHome),
   },
@@ -111,6 +112,7 @@ export const india = countryModel({
       estimatedBy(method.occupationSplitOwn, method.detailPublishedNurses, method.detailSplitUs),
     ),
     pay: estimatedBy(method.payByOccupationUsSpread, method.healthPayRelation),
+    hours: withRest(table.jobs.hours.IND, estimatedBy(method.hoursOfGroup, method.hoursFill)),
     trainingByLaw: joined(
       measured(
         years({ doctors: 5.5 }),
@@ -142,6 +144,23 @@ export const india = countryModel({
         '96': 331_542_075,
       },
       2025,
+    ),
+    informalByIsco: by.jobs.informalByIsco.of(
+      {
+        '1': 0.222,
+        '2': 0.3062,
+        '3': 0.3885,
+        '4': 0.3655,
+        '5': 0.7478,
+        '6': 0.5896,
+        '7': 0.7326,
+        '8': 0.7252,
+        '9': 0.7446,
+      },
+      2025,
+      {
+        at: 'EES_TEES_SEX_IFL_OCU_NB_A, IND, BA:14121, both sexes, informal over all, ISCO-08 major groups',
+      },
     ),
     byIsic: table.jobs.byIsic.IND,
     payShare: estimatedBy(method.payShareByGroup),
@@ -754,6 +773,8 @@ export const india = countryModel({
     becomesShortOfMoney: estimatedBy(method.becomesShortElsewhere),
     mortgagesUnpaid: estimatedBy(method.mortgageNplFromBankNpl),
     eatOutCheaply: estimatedBy(method.eatingOutCheapFill),
+    owns: estimatedBy(method.wealthLargeHomes),
+    holds: estimatedBy(method.wealthLargeHomes),
     rent: estimatedBy(method.actualRentTotal),
     rentByIncome: estimatedBy(method.actualRentFilled),
     homes: estimatedBy(method.tenantsFilled),

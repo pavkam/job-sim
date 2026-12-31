@@ -55,6 +55,27 @@ export const equatorialGuinea = placeOnMap({
     lowestPay: estimatedBy(method.minimumToMiddle),
   },
 
+  jobs: {
+    informalByIsco: by.jobs.informalByIsco.of(
+      {
+        '1': 0.2211,
+        '2': 0.3314,
+        '3': 0.3757,
+        '4': 0.4798,
+        '5': 0.8593,
+        '6': 1,
+        '7': 0.8362,
+        '8': 0.8767,
+        '9': 0.9684,
+      },
+      2023,
+      {
+        at: 'EES_TEES_SEX_IFL_OCU_NB_A, GNQ, BB:16937, both sexes, informal over all, ISCO-08 major groups',
+      },
+    ),
+    stateByIsic: table.jobs.stateByIsic.GNQ,
+  },
+
   // Who loses a job, and who leaves work
 
   jobLoss: {

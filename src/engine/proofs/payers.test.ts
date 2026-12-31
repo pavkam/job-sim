@@ -24,7 +24,7 @@ import { readEffects } from '../model/effects';
 import { simulate } from '../model/run';
 import { prepare } from '../model/start';
 import { TAXONOMY } from '../taxonomy';
-import type { NewRules } from '../model/simulation';
+import type { NewRules, Probe } from '../model/simulation';
 import { apart, byGroup, NEW_RULES, openProofs, spentOfLasting } from './cases';
 
 const ROOT = join(import.meta.dirname, '../../..');
@@ -69,6 +69,7 @@ async function runWith(
   scenario: Scenario,
   { effects = {}, facts = {} }: Changes = {},
   newRules?: NewRules,
+  probe: Probe = {},
 ): Promise<Run> {
   return simulate(
     withFacts(await library.country(scenario.where), facts),
@@ -79,7 +80,7 @@ async function runWith(
     TAXONOMY,
     undefined,
     undefined,
-    newRules && { newRules },
+    { ...probe, ...(newRules && { newRules }) },
   );
 }
 
@@ -133,8 +134,14 @@ describe('incomes with a payer', () => {
       ...ALIKE,
       'employment_by_sector:agri': () => 0,
     };
-    for (const where of PLACES) {
-      const run = await runWith(steady(where), { facts: alike, effects: { mpc_by_band: c } });
+    // Also when the state raises that tax by a tenth after a year.
+    const raised: Probe = { taxesHigher: { pay: month => (month > 12 ? 0.1 : 0) } };
+    for (const [where, probe] of PLACES.flatMap(place => [
+      [place, {}] as const,
+      [place, raised] as const,
+    ])) {
+      const changes = { facts: alike, effects: { mpc_by_band: c } };
+      const run = await runWith(steady(where), changes, undefined, probe);
       const { labourIncome, taxOnPay, employed } = run.metrics;
       const usual = (labourIncome.baseline - taxOnPay.baseline) / employed.baseline;
       for (const m of [1, 12, 30, 72]) {

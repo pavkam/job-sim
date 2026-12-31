@@ -95,6 +95,9 @@ export const lithuania = countryModel({
     mustLeaveWithin: estimatedBy(method.mustLeaveEu),
     ageWithoutCitizenship: estimatedBy(method.noncitizenAge),
     lowestPay: by.work.lowestPay.oecdMinimumWage.of(0.501, 2025),
+    fullTimeHours: by.work.fullTimeHours.of(1.023, 2025, {
+      at: 'lfsa_ewhuis, LT, 2025, employees, all occupations: full-time 40 over all 39.1 hours',
+    }),
     agreementsCover: by.work.agreementsCover.oecdAgreements.of(0.255, 2025),
     workplaces: by.work.workplaces.eurostatCompanySize.of(
       { large: 0.456, middle: 0.1918, small: 0.3521 },
@@ -121,6 +124,7 @@ export const lithuania = countryModel({
       by.jobs.pay.of({ doctors: 1.835, nurses: 1.03 }, 2022),
       estimatedBy(method.payByOccupationUsSpread),
     ),
+    hours: withRest(table.jobs.hours.LTU, estimatedBy(method.hoursOfGroup)),
     trainingByLaw: joined(
       by.jobs.trainingByLaw.euRegulatedProfessions.of(
         { teachers: 3, lawyers: 4, primary_teach: 3 },
@@ -653,8 +657,8 @@ export const lithuania = countryModel({
     cannotPayAMonthOfBasics: by.households.cannotPayAMonthOfBasics.of(0.411, 2025),
     mortgagesUnpaid: by.households.mortgagesUnpaid.of(0.006, 2026),
     eatOutCheaply: estimatedBy(method.eatingOutCheapFill),
-    owns: by.households.owns.of(1.897, 2023),
-    holds: by.households.holds.of(
+    owns: by.households.owns.eurostatHouseholdBalanceSheets.of(1.897, 2023),
+    holds: by.households.holds.eurostatHouseholdBalanceSheets.of(
       {
         bonds: 0.005512,
         business_unlisted: 0.16463,

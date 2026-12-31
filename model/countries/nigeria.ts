@@ -108,6 +108,7 @@ export const nigeria = countryModel({
     withoutCitizenshipByGroup: estimatedBy(method.migrantsFill),
     ageWithoutCitizenship: estimatedBy(method.noncitizenAge),
     lowestPay: estimatedBy(method.minimumToMiddle),
+    fullTimeHours: estimatedBy(method.fullTimeHoursByBands),
     workplaces: by.work.workplaces.iloWorkplaceSize.of(
       { large: 0.02243, middle: 0.04775, small: 0.9298 },
       2025,
@@ -125,6 +126,7 @@ export const nigeria = countryModel({
       estimatedBy(method.occupationSplitOwn, method.detailPublishedNurses, method.detailSplitUs),
     ),
     pay: estimatedBy(method.payByOccupationUsSpread, method.healthPayRelation),
+    hours: withRest(table.jobs.hours.NGA, estimatedBy(method.hoursOfGroup, method.hoursFill)),
     byIsco: by.jobs.byIsco.of(
       {
         '1': 826_172,
@@ -137,6 +139,42 @@ export const nigeria = countryModel({
         '96': 48_905_679,
       },
       2025,
+    ),
+    informalByIsco: by.jobs.informalByIsco.of(
+      {
+        '1': 0.3897,
+        '2': 0.5626,
+        '3': 0.405,
+        '4': 0.5643,
+        '5': 0.8198,
+        '6': 0.9605,
+        '7': 0.9472,
+        '8': 0.8233,
+        '9': 0.9408,
+      },
+      2025,
+      {
+        at: 'EES_TEES_SEX_IFL_OCU_NB_A, NGA, BA:8313, both sexes, informal over all, ISCO-08 major groups',
+      },
+    ),
+    stateByIsic: by.jobs.stateByIsic.of(
+      {
+        C: 0.0041,
+        E: 0,
+        H: 0.0169,
+        L: 0,
+        M: 0.3018,
+        N: 0.3154,
+        O: 0.9324,
+        P: 0.4255,
+        Q: 0.3684,
+        R: 0,
+        T: 0,
+      },
+      2025,
+      {
+        at: 'EMP_TEMP_SEX_ECO_INS_NB_A, NGA, BA:8313, both sexes, public over all, ISIC rev. 4 sections',
+      },
     ),
     byIsic: table.jobs.byIsic.NGA,
     payShare: estimatedBy(method.payShareByGroup),

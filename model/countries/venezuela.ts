@@ -95,6 +95,7 @@ export const venezuela = countryModel({
     withoutCitizenshipByGroup: estimatedBy(method.migrantsFill),
     ageWithoutCitizenship: estimatedBy(method.noncitizenAge),
     lowestPay: estimatedBy(method.minimumToMiddle),
+    fullTimeHours: estimatedBy(method.fullTimeHoursByBands),
     agreementsCover: by.work.agreementsCover.ilostatAgreements.of(0.234, 2016, {
       at: 'ILR_CBCT_NOC_RT_A (FF:386), 2016',
     }),
@@ -120,6 +121,7 @@ export const venezuela = countryModel({
       ),
     ),
     pay: estimatedBy(method.payByOccupationUsSpread, method.healthPayRelation),
+    hours: estimatedBy(method.hoursFill),
     byIsco: by.jobs.byIsco.of(
       {
         '1': 453_816,

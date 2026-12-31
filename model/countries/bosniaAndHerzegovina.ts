@@ -102,6 +102,9 @@ export const bosniaAndHerzegovina = countryModel({
     bornAbroadByGroup: estimatedBy(method.migrantsByGroup),
     withoutCitizenshipByGroup: estimatedBy(method.migrantsByGroup),
     ageWithoutCitizenship: estimatedBy(method.noncitizenAge),
+    fullTimeHours: by.work.fullTimeHours.of(1.002, 2025, {
+      at: 'lfsa_ewhuis, BA, 2025, employees, all occupations: full-time 41.6 over all 41.5 hours',
+    }),
     agreementsCover: by.work.agreementsCover.ilostatAgreements.of(0.5, 2012, {
       at: 'ILR_CBCT_NOC_RT_A (XX:8244), 2012',
     }),
@@ -126,6 +129,7 @@ export const bosniaAndHerzegovina = countryModel({
       estimatedBy(method.occupationSplitOwn, method.detailPublishedNurses, method.detailSplitUs),
     ),
     pay: estimatedBy(method.payByOccupationUsSpread, method.healthPayRelation),
+    hours: withRest(table.jobs.hours.BIH, estimatedBy(method.hoursOfGroup)),
     byIsco: by.jobs.byIsco.of(
       {
         '1': 30_978,
@@ -139,6 +143,23 @@ export const bosniaAndHerzegovina = countryModel({
       },
       2025,
     ),
+    informalByIsco: by.jobs.informalByIsco.of(
+      {
+        '2': 0.017,
+        '3': 0.0281,
+        '4': 0.0303,
+        '5': 0.0326,
+        '6': 0.115,
+        '7': 0.0442,
+        '8': 0.0181,
+        '9': 0.062,
+      },
+      2025,
+      {
+        at: 'EES_TEES_SEX_IFL_OCU_NB_A, BIH, BA:493, both sexes, informal over all, ISCO-08 major groups',
+      },
+    ),
+    stateByIsic: table.jobs.stateByIsic.BIH,
     byIsic: table.jobs.byIsic.BIH,
     payShare: estimatedBy(method.payShareByGroup),
     gdpShare: estimatedBy(method.gdpShareByGroup),

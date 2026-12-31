@@ -203,6 +203,14 @@ export const WORK = [
     what: 'Legal minimum wage over the pay of the employee in the middle; 0 where no law sets one',
   },
   {
+    id: 'full_time_hours',
+    unit: 'ratio',
+    by: '',
+    topic: 'labour',
+    need: 'app',
+    what: 'A full-time week over the average week of all employees. Not read yet',
+  },
+  {
     id: 'agreement_coverage',
     unit: 'share',
     by: '',

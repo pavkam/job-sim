@@ -1,6 +1,6 @@
 import { countryModel } from '../kit/country';
 import { estimatedBy, withRest } from '../kit/estimate';
-import { joined, measured, ratio, words } from '../kit/number';
+import { joined, measured, ratio, share, words } from '../kit/number';
 import * as method from '../methods';
 import { foreignMoney } from '../money/currency';
 import * as note from '../notes';
@@ -57,9 +57,14 @@ export const montenegro = countryModel({
       at: 'Eurostat lfsi_long_q, wstatus=UNE_EMP, unit=PC_UNE, s_adj=SA, sex=T, mean of last 2 quarters (quarterly 10.9%)',
     }),
     takePart: by.work.takePart.of(0.63836, 2025),
-    forTheState: by.work.forTheState.of(0.822574, 2024, {
-      at: 'EMP_TEMP_SEX_AGE_INS_NB_A; sex=SEX_T; survey BA:14129',
-    }),
+    forTheState: measured(
+      share(0.3114),
+      from.ilostatStateEmploys.at(
+        'EMP_TEMP_SEX_ECO_INS_NB_A, MNE, BA:14129, both sexes, public over all',
+        2020,
+        'The surveys of 2022 to 2024 have the state as the employer of more than 80% of all at work, also in shops. That can’t be, so this is the last one before',
+      ),
+    ),
     selfEmployed: by.work.selfEmployed.of(0.173997, 2025),
     informal: estimatedBy(method.fillClusterMedian),
     averagePay: by.work.averagePay.of(11157.588, 2022, {
@@ -114,6 +119,9 @@ export const montenegro = countryModel({
     bornAbroadByGroup: estimatedBy(method.migrantsByGroup),
     withoutCitizenshipByGroup: estimatedBy(method.migrantsByGroup),
     ageWithoutCitizenship: estimatedBy(method.noncitizenAge),
+    fullTimeHours: by.work.fullTimeHours.of(1.007, 2025, {
+      at: 'lfsa_ewhuis, ME, 2025, employees, all occupations: full-time 42.7 over all 42.4 hours',
+    }),
     payWhereTheyCameFrom: estimatedBy(method.migrantsHome),
     workWhereTheyCameFrom: estimatedBy(method.migrantsHome),
   },
@@ -126,6 +134,7 @@ export const montenegro = countryModel({
       method.detailSplitUs,
     ),
     pay: estimatedBy(method.payByOccupationUsSpread, method.healthPayRelation),
+    hours: withRest(table.jobs.hours.MNE, estimatedBy(method.hoursOfGroup)),
     byIsco: by.jobs.byIsco.of(
       {
         '1': 13_900,
@@ -139,6 +148,7 @@ export const montenegro = countryModel({
       },
       2025,
     ),
+    stateByIsic: table.jobs.stateByIsic.MNE,
     byIsic: table.jobs.byIsic.MNE,
     payShare: estimatedBy(method.payShareByGroup),
     gdpShare: estimatedBy(method.gdpShareByGroup),

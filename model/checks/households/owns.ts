@@ -3,6 +3,15 @@ import * as from from '../../sources';
 
 export const owns: readonly Check[] = [
   check(
+    'second_source',
+    'no_second_source',
+    'researcher-2',
+    '2026-12-31',
+    'No second publisher read',
+  )
+    .own()
+    .of({ 'AUS CAN CHE CHL COL GBR IDN IND IRL ISL ISR JPN KOR NZL RUS SGP TWN': 'whole' }),
+  check(
     'range',
     'no_second_source',
     'researcher-1',

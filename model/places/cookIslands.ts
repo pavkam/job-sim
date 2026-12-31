@@ -62,6 +62,23 @@ export const cookIslands = placeOnMap({
     workWhereTheyCameFrom: estimatedBy(method.migrantsHome),
   },
 
+  jobs: {
+    informalByIsco: by.jobs.informalByIsco.of(
+      { '1': 0.4025, '2': 0.2631, '3': 0.2132, '5': 0.3442, '7': 0.3369, '9': 0.4381 },
+      2023,
+      {
+        at: 'EES_TEES_SEX_IFL_OCU_NB_A, COK, BA:15665, both sexes, informal over all, ISCO-08 major groups',
+      },
+    ),
+    stateByIsic: by.jobs.stateByIsic.of(
+      { A: 0, C: 0, F: 0, G: 0, I: 0, J: 0, N: 0, O: 0.9885, P: 0.9423, Q: 0.8111 },
+      2023,
+      {
+        at: 'EMP_TEMP_SEX_ECO_INS_NB_A, COK, BA:15665, both sexes, public over all, ISIC rev. 4 sections',
+      },
+    ),
+  },
+
   // Who loses a job, and who leaves work
 
   jobLoss: {

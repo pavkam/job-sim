@@ -103,6 +103,7 @@ export const guatemala = countryModel({
     withoutCitizenshipByGroup: estimatedBy(method.migrantsFill),
     ageWithoutCitizenship: estimatedBy(method.noncitizenAge),
     lowestPay: estimatedBy(method.minimumToMiddle),
+    fullTimeHours: estimatedBy(method.fullTimeHoursByBands),
     workplaces: by.work.workplaces.iloWorkplaceSize.of(
       { large: 0.1372, middle: 0.09482, small: 0.7679 },
       2025,
@@ -122,6 +123,7 @@ export const guatemala = countryModel({
       method.detailSplitUs,
     ),
     pay: estimatedBy(method.payByOccupationUsSpread, method.healthPayRelation),
+    hours: withRest(table.jobs.hours.GTM, estimatedBy(method.hoursOfGroup, method.hoursFill)),
     byIsco: by.jobs.byIsco.of(
       {
         '1': 48_872,
@@ -135,6 +137,24 @@ export const guatemala = countryModel({
       },
       2025,
     ),
+    informalByIsco: by.jobs.informalByIsco.of(
+      {
+        '1': 0.0941,
+        '2': 0.2071,
+        '3': 0.2582,
+        '4': 0.1926,
+        '5': 0.5566,
+        '6': 0.7357,
+        '7': 0.7657,
+        '8': 0.4447,
+        '9': 0.8332,
+      },
+      2025,
+      {
+        at: 'EES_TEES_SEX_IFL_OCU_NB_A, GTM, BA:660, both sexes, informal over all, ISCO-08 major groups',
+      },
+    ),
+    stateByIsic: table.jobs.stateByIsic.GTM,
     byIsic: table.jobs.byIsic.GTM,
     payShare: estimatedBy(method.payShareByGroup),
     gdpShare: estimatedBy(method.gdpShareByGroup),

@@ -1,4 +1,5 @@
 export { gdpShare } from './gdpShare';
+export { hours } from './hours';
 export { incomeFrom } from './incomeFrom';
 export { investmentShare } from './investmentShare';
 export { pay } from './pay';

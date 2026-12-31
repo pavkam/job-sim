@@ -74,6 +74,12 @@ export const HOUSEHOLDS_CAUSES = {
       effects: ['rent_new_contract_income', 'mpc_by_band', 'mpc_dividends'],
     },
     {
+      id: 'benefits',
+      up: 'The state pays people more than its rules at the start say, and they spend a part of it',
+      down: 'The state pays people less than its rules at the start say, so they spend less',
+      effects: ['mpc_by_band'],
+    },
+    {
       id: 'worry',
       up: 'People who have work save more, because they fear for their jobs',
       down: 'People who have work save more, because they fear for their jobs',

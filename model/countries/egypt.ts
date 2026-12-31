@@ -94,6 +94,7 @@ export const egypt = countryModel({
     withoutCitizenshipByGroup: estimatedBy(method.migrantsFill),
     ageWithoutCitizenship: estimatedBy(method.noncitizenAge),
     lowestPay: estimatedBy(method.minimumToMiddle),
+    fullTimeHours: estimatedBy(method.fullTimeHoursByBands),
     payWhereTheyCameFrom: estimatedBy(method.migrantsHome),
     workWhereTheyCameFrom: estimatedBy(method.migrantsHome),
   },
@@ -110,6 +111,7 @@ export const egypt = countryModel({
       estimatedBy(method.occupationSplitOwn, method.detailPublishedNurses, method.detailSplitUs),
     ),
     pay: estimatedBy(method.payByOccupationUsSpread, method.healthPayRelation),
+    hours: withRest(table.jobs.hours.EGY, estimatedBy(method.hoursFill, method.hoursOfGroup)),
     byIsco: by.jobs.byIsco.of(
       {
         '1': 1_331_732,
@@ -123,6 +125,24 @@ export const egypt = countryModel({
       },
       2025,
     ),
+    informalByIsco: by.jobs.informalByIsco.of(
+      {
+        '1': 0.1146,
+        '2': 0.1944,
+        '3': 0.2383,
+        '4': 0.2492,
+        '5': 0.6912,
+        '6': 0.9827,
+        '7': 0.9235,
+        '8': 0.5621,
+        '9': 0.7773,
+      },
+      2024,
+      {
+        at: 'EES_TEES_SEX_IFL_OCU_NB_A, EGY, BA:582, both sexes, informal over all, ISCO-08 major groups',
+      },
+    ),
+    stateByIsic: table.jobs.stateByIsic.EGY,
     byIsic: table.jobs.byIsic.EGY,
     payShare: estimatedBy(method.payShareByGroup),
     gdpShare: estimatedBy(method.gdpShareByGroup),

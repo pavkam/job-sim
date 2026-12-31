@@ -19,6 +19,8 @@ Read on 29 December 2026. The app is public, free, carries no advertising, and i
 | Japan, e-Stat | https://www.e-stat.go.jp/en/terms-of-use | Compatible with CC BY 4.0; numerical data is not subject to copyright and "may be used freely" | no | source and that it was edited | allowed |
 | Taiwan DGBAS | https://eng.dgbas.gov.tw/cp.aspx?n=2287 | Open Government Data License 1.0: reproduce, adapt, compile, derivative works | no | attribution required | allowed |
 | Federal Reserve Board | https://www.federalreserve.gov/disclaimer.htm | public domain unless marked; "Please cite to the Board" | no | the Board | allowed |
+| Statistics Sweden | https://www.scb.se/en/About-us/about-the-website-and-terms-of-use/ | CC BY 4.0 | no | Statistics Sweden | to be indicated |
+| Bank of England, Bankstats and database | https://www.bankofengland.co.uk/legal | UK Open Government Licence; its other pages keep all rights and are only quoted | no | the Bank and the licence | allowed |
 | Hong Kong (DATA.GOV.HK) | https://data.gov.hk/en/terms-and-conditions | browse, download, distribute, reproduce, for commercial purposes too, free of charge | the user indemnifies the government against claims that arise from the use | the source, the government and the office, and that the rights are theirs | not addressed |
 | US offices, CIA World Factbook | US government work | public domain | no | none required; we name them | allowed |
 | Anthropic | the data set's README | CC BY 4.0; O*NET 29.3 (CC BY 4.0) to be named with a note on changes | no | as on the Sources page | said on the page |

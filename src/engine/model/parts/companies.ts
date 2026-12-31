@@ -1,6 +1,7 @@
 /** Who buys what, and what companies make, invest and sell. */
 import { BAND_IDS, factOf, GROUP_IDS } from '../../../contract';
 import { capitalPerPlaceOf } from '../capitalPerPlace';
+import { beginBenefitsSpending } from '../benefitsNow';
 import { beginDemand } from '../demand';
 import { industriesOf } from '../industries';
 import type { Labour } from '../labour';
@@ -19,7 +20,7 @@ export function beginCompanies(
   setting: Setting,
   labour: Labour,
   { pull, dealings }: Pick<Prices, 'pull' | 'dealings'>,
-  { benefitPayBefore }: Pick<Households, 'benefitPayBefore'>,
+  { benefits, benefitPayBefore }: Pick<Households, 'benefits' | 'benefitPayBefore'>,
 ) {
   const {
     country,
@@ -47,9 +48,11 @@ export function beginCompanies(
     loansHere,
     ownersHere,
     employed,
+    doors,
+    childCare,
     book,
   } = setting;
-  const { shock, lostToSales, filled, filledPay, sales, jobSales, hiring, statePay } = labour;
+  const { shock, lostToSales, filled, filledPay, sales, jobSales, hiring, left, statePay } = labour;
   const { supportPay, support0 } = labour;
   if ((probe?.newRules?.investment ?? loansHere) && !probe?.newRules?.rate) {
     throw new Error(
@@ -98,6 +101,8 @@ export function beginCompanies(
     tierSales,
     jobSales,
     hiring,
+    left,
+    placesOpen: doors !== undefined,
     sectorJobSales,
     outputKept: scenario.outputKept,
     lostFrom: probe?.lostFrom,
@@ -114,6 +119,7 @@ export function beginCompanies(
     cheaperHiring: scenario.policy === 'cheaperHiring',
     buysTraining: scenario.policy === 'training',
     stateCut,
+    childCare,
   });
   const demand = beginDemand(e, {
     start,
@@ -138,6 +144,14 @@ export function beginCompanies(
         ofPassing: start.mpc,
       }),
       ownersSpending,
+    }),
+    ...(probe?.benefitsLower && {
+      byBenefits: beginBenefitsSpending({
+        less: (month, now) => benefits.now(month, now).less,
+        learnMonths: fact('slump_months'),
+        ofLasting: spentOfLasting?.workers,
+        ofPassing: start.mpc,
+      }),
     }),
     ...(loansHere && { byLoans: loansHere.spend }),
     ...(ownersHere && { byOwning: ownersHere.spend }),

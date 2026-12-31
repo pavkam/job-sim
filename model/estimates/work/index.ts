@@ -5,6 +5,7 @@ export { bornAbroad } from './bornAbroad';
 export { bornAbroadByGroup } from './bornAbroadByGroup';
 export { findWorkInAMonth } from './findWorkInAMonth';
 export { forTheState } from './forTheState';
+export { fullTimeHours } from './fullTimeHours';
 export { groups } from './groups';
 export { informal } from './informal';
 export { lowestPay } from './lowestPay';

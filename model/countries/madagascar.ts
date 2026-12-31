@@ -102,6 +102,7 @@ export const madagascar = countryModel({
     bornAbroadByGroup: estimatedBy(method.migrantsFill),
     withoutCitizenshipByGroup: estimatedBy(method.migrantsByGroup),
     ageWithoutCitizenship: estimatedBy(method.noncitizenAge),
+    fullTimeHours: estimatedBy(method.fullTimeHoursByBands),
     workplaces: by.work.workplaces.iloWorkplaceSize.of(
       { large: 0.03543, middle: 0.07827, small: 0.8863 },
       2022,
@@ -125,6 +126,7 @@ export const madagascar = countryModel({
       estimatedBy(method.occupationSplitOwn, method.detailPublishedNurses, method.detailSplitUs),
     ),
     pay: estimatedBy(method.payByOccupationUsSpread, method.healthPayRelation),
+    hours: withRest(table.jobs.hours.MDG, estimatedBy(method.hoursOfGroup)),
     byIsco: by.jobs.byIsco.of(
       {
         '1': 77_188,
@@ -137,6 +139,44 @@ export const madagascar = countryModel({
         '96': 11_335_124,
       },
       2025,
+    ),
+    informalByIsco: by.jobs.informalByIsco.of(
+      {
+        '0': 0.4281,
+        '1': 0.6645,
+        '2': 0.6811,
+        '3': 0.6522,
+        '4': 0.4614,
+        '5': 0.833,
+        '6': 0.9806,
+        '7': 0.9176,
+        '8': 0.7285,
+        '9': 0.9822,
+      },
+      2022,
+      {
+        at: 'EES_TEES_SEX_IFL_OCU_NB_A, MDG, BX:220, both sexes, informal over all, ISCO-08 major groups',
+      },
+    ),
+    stateByIsic: by.jobs.stateByIsic.of(
+      {
+        C: 0.0074,
+        F: 0.0197,
+        H: 0.0231,
+        I: 0,
+        L: 0,
+        M: 0.3329,
+        N: 0.1431,
+        O: 0.9077,
+        P: 0.7357,
+        Q: 0.5172,
+        R: 0,
+        T: 0,
+      },
+      2022,
+      {
+        at: 'EMP_TEMP_SEX_ECO_INS_NB_A, MDG, BX:220, both sexes, public over all, ISIC rev. 4 sections',
+      },
     ),
     byIsic: table.jobs.byIsic.MDG,
     payShare: estimatedBy(method.payShareByGroup),

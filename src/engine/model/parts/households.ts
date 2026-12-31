@@ -1,6 +1,7 @@
 /** Those who live here: what they have, whether they rent, what they fear, and what becomes of trust, theft and unrest. */
 import { factOf } from '../../../contract';
 import { hash, random } from '../../random';
+import { beginBenefits } from '../benefitsNow';
 import { Distribution } from '../distribution';
 import { beginEarnings } from '../earnings';
 import type { Labour } from '../labour';
@@ -28,6 +29,7 @@ export function beginHouseholds(setting: Setting, labour: Labour, priceLevel: ()
     working0,
     e,
     profits0,
+    benefitsPart,
     ownedAbroad,
     ownedHere,
     ownersHave,
@@ -55,6 +57,19 @@ export function beginHouseholds(setting: Setting, labour: Labour, priceLevel: ()
   const benefitPay = afterTax.map(own => own * replaced);
   /** What someone gets who was on benefits before the shock. Today's rules hold for them, whatever the scenario says. */
   const benefitPayBefore = averageAfterTax * fact('benefit_replacement');
+  const benefits = beginBenefits({
+    atStart: base.welfareCost,
+    benefitPay,
+    supportPay,
+    before: {
+      onBenefits: start.onBenefits,
+      benefitPay: benefitPayBefore,
+      onSupport: support0,
+      supportPay,
+    },
+    ...(scenario.policy === 'benefits' && { answered: people => people.paidOut }),
+    part: benefitsPart,
+  });
   /**
    * Under the new rules there are two gaps: with every dollar that owners here have, and as published figures count it, with the part
    * that is paid out. What was measured against published figures, such as unrest, goes by the second.
@@ -86,6 +101,7 @@ export function beginHouseholds(setting: Setting, labour: Labour, priceLevel: ()
 
   const society = beginSociety(societyAt, e, {
     start,
+    benefitsPart: benefits.part,
     incomes,
     groupPay,
     afterTax,
@@ -109,6 +125,7 @@ export function beginHouseholds(setting: Setting, labour: Labour, priceLevel: ()
     infants: infantsAt(indicator => factOf(country, indicator)?.value, effects),
   });
   const earnings = beginEarnings({
+    benefitsPart: benefits.part,
     country,
     taxonomy,
     start,
@@ -144,7 +161,7 @@ export function beginHouseholds(setting: Setting, labour: Labour, priceLevel: ()
   });
 
   return {
-    benefitPay,
+    benefits,
     benefitPayBefore,
     incomes,
     society,

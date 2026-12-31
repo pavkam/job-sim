@@ -101,6 +101,7 @@ export const pakistan = countryModel({
     withoutCitizenshipByGroup: estimatedBy(method.migrantsFill),
     ageWithoutCitizenship: estimatedBy(method.noncitizenAge),
     lowestPay: estimatedBy(method.minimumToMiddle),
+    fullTimeHours: estimatedBy(method.fullTimeHoursByBands),
     workplaces: by.work.workplaces.iloWorkplaceSize.of(
       { large: 0.006156, middle: 0.04745, small: 0.9464 },
       2025,
@@ -119,6 +120,7 @@ export const pakistan = countryModel({
       estimatedBy(method.occupationSplitOwn, method.detailPublishedNurses, method.detailSplitUs),
     ),
     pay: estimatedBy(method.payByOccupationUsSpread, method.healthPayRelation),
+    hours: withRest(table.jobs.hours.PAK, estimatedBy(method.hoursOfGroup, method.hoursFill)),
     byIsco: by.jobs.byIsco.of(
       {
         '1': 1_917_953,
@@ -132,6 +134,24 @@ export const pakistan = countryModel({
       },
       2025,
     ),
+    informalByIsco: by.jobs.informalByIsco.of(
+      {
+        '1': 0.3938,
+        '2': 0.4805,
+        '3': 0.4893,
+        '4': 0.3522,
+        '5': 0.6982,
+        '6': 0.5373,
+        '7': 0.899,
+        '8': 0.8125,
+        '9': 0.9152,
+      },
+      2025,
+      {
+        at: 'EES_TEES_SEX_IFL_OCU_NB_A, PAK, BA:538, both sexes, informal over all, ISCO-08 major groups',
+      },
+    ),
+    stateByIsic: table.jobs.stateByIsic.PAK,
     byIsic: table.jobs.byIsic.PAK,
     payShare: estimatedBy(method.payShareByGroup),
     gdpShare: estimatedBy(method.gdpShareByGroup),

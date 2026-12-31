@@ -4,6 +4,7 @@ import { joined, words } from '../kit/number';
 import * as method from '../methods';
 import * as note from '../notes';
 import * as by from '../series';
+import * as table from '../tables';
 
 export const wallisAndFutunaIslands = placeOnMap({
   name: 'Wallis and Futuna Islands',
@@ -41,6 +42,13 @@ export const wallisAndFutunaIslands = placeOnMap({
     ageWithoutCitizenship: estimatedBy(method.noncitizenAge),
     payWhereTheyCameFrom: estimatedBy(method.migrantsHome),
     workWhereTheyCameFrom: estimatedBy(method.migrantsHome),
+  },
+
+  jobs: {
+    informalByIsco: by.jobs.informalByIsco.of({ '5': 0.1959, '7': 0.2704, '9': 0.2496 }, 2019, {
+      at: 'EES_TEES_SEX_IFL_OCU_NB_A, WLF, BB:16123, both sexes, informal over all, ISCO-08 major groups',
+    }),
+    stateByIsic: table.jobs.stateByIsic.WLF,
   },
 
   // Who loses a job, and who leaves work

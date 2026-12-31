@@ -91,6 +91,7 @@ export const lebanon = countryModel({
     withoutCitizenshipByGroup: estimatedBy(method.migrantsByGroup),
     ageWithoutCitizenship: estimatedBy(method.noncitizenAge),
     lowestPay: estimatedBy(method.minimumToMiddle),
+    fullTimeHours: estimatedBy(method.fullTimeHoursByBands),
     workplaces: by.work.workplaces.iloWorkplaceSize.of(
       { large: 0.09938, middle: 0.1727, small: 0.7279 },
       2019,
@@ -115,6 +116,7 @@ export const lebanon = countryModel({
       estimatedBy(method.occupationSplitOwn, method.detailPublishedNurses, method.detailSplitUs),
     ),
     pay: estimatedBy(method.payByOccupationUsSpread, method.healthPayRelation),
+    hours: withRest(table.jobs.hours.LBN, estimatedBy(method.hoursOfGroup)),
     byIsco: by.jobs.byIsco.of(
       {
         '1': 132_629,
@@ -128,6 +130,24 @@ export const lebanon = countryModel({
       },
       2023,
     ),
+    informalByIsco: by.jobs.informalByIsco.of(
+      {
+        '1': 0.1375,
+        '2': 0.2835,
+        '3': 0.311,
+        '4': 0.238,
+        '5': 0.4927,
+        '6': 0.8266,
+        '7': 0.7245,
+        '8': 0.5421,
+        '9': 0.8719,
+      },
+      2019,
+      {
+        at: 'EES_TEES_SEX_IFL_OCU_NB_A, LBN, BA:14074, both sexes, informal over all, ISCO-08 major groups',
+      },
+    ),
+    stateByIsic: table.jobs.stateByIsic.LBN,
     byIsic: table.jobs.byIsic.LBN,
     payShare: estimatedBy(method.payShareByGroup),
     gdpShare: estimatedBy(method.gdpShareByGroup),

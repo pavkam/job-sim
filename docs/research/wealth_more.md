@@ -25,4 +25,4 @@ What they own in all, before debts, in years of GDP (`household_wealth`): Brazil
 - They are for all households together. Most people own a home or nothing, and few own shares.
 - How much of the money in Turkey is in gold at home isn't known to any of the sources.
 - Austria, Denmark, Greece, Latvia and Romania publish homes without land. Their part of homes in `wealth_by_asset` is too low, as their notes say.
-- Britain, Japan, Switzerland and others have money but no homes at the OECD. Their own statistics weren't read, so they are left out instead of guessed.
+- Britain, Japan, Switzerland and others had money but no homes at the OECD on that day. They are in [wealth_large.md](wealth_large.md) now.

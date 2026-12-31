@@ -137,6 +137,8 @@ export interface Work {
   readonly ageWithoutCitizenship?: Known<'years'>;
   /** Legal minimum wage over the pay of the employee in the middle; 0 where no law sets one. */
   readonly lowestPay?: Known<'ratio'>;
+  /** A full-time week over the average week of all employees. Not read yet. */
+  readonly fullTimeHours?: Known<'ratio'>;
   /** Share of employees whose pay an agreement of unions and employers sets. */
   readonly agreementsCover?: Known<'share'>;
   /** People at work outside farming and the state, by how many work in the same company or place. */
@@ -712,10 +714,16 @@ export interface Jobs {
   readonly workers?: Known<'share', Partial<By<Occupation>>>;
   /** Average pay in this occupation divided by average pay of all workers. */
   readonly pay?: Known<'ratio', Partial<By<Occupation>>>;
+  /** Hours that employees in this occupation work in a week, over the hours of all employees. Not read yet. */
+  readonly hours?: Known<'ratio', Partial<By<Occupation>>>;
   /** Years of training for this work that the law asks for, at least. 0: closed by a certificate or an exam, and no length is known. No number: not known to be closed. Not read yet. */
   readonly trainingByLaw?: Known<'years', Partial<By<Occupation>>>;
   /** Workers by occupation code of the international classification ISCO-08. */
-  readonly byIsco?: Known<'people', By<IscoGroup>>;
+  readonly byIsco?: Known<'people', By<Exclude<IscoGroup, '0' | '6' | '9'>>>;
+  /** Share of the employees in this kind of work whose job is informal, by the main groups of ISCO-08. Not read yet. */
+  readonly informalByIsco?: Known<'share', Partial<By<IscoGroup>>>;
+  /** Share of the people at work in this industry whom the state employs, by section of ISIC rev. 4. Not read yet. */
+  readonly stateByIsic?: Known<'share', Partial<By<IsicSection>>>;
   /** Workers by industry code of the international classification ISIC rev. 4. */
   readonly byIsic?: Known<'people', By<IsicSection>>;
   /** Share of all pay earned by this group. */

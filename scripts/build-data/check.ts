@@ -98,10 +98,13 @@ export const isAnother = (a: number, b: number): boolean =>
   Math.abs(a - b) > ANOTHER * Math.max(Math.abs(a), Math.abs(b));
 /** So many percent may lie between a number and the one that somebody worked out again. */
 const SAME_AGAIN = 2;
+/** The units in which a source gives a number that is ours in ones: as it is, in percent, thousands, millions, billions. */
+const UNITS = [1, 100, 1e3, 1e6, 1e9];
 
 /**
  * A check holds only for the value it was made with. Our number when somebody looked, where it is another one now, else undefined.
- * Where nobody wrote it down, a number worked out again tells it: "0% apart" beside a number that lies far off was said of another one.
+ * Where nobody wrote it down, a number worked out or read again tells it: "0% apart" beside a number that lies far off was said of
+ * another one. Who read it again may have noted it in the unit of the source, so it counts in the unit that brings it nearest to ours.
  */
 export function outlivedAt({ cells }: Row, value: number): number | undefined {
   if (cells.result === 'no_second_source') {
@@ -112,7 +115,8 @@ export function outlivedAt({ cells }: Row, value: number): number | undefined {
     return isAnother(seen, value) ? seen : undefined;
   }
   const { second_value: again = '', difference_pct: said = '' } = cells;
-  const isAgain = cells.check === 'recalculated' && cells.result === 'agrees';
+  const isReread = cells.check === 'source_reread';
+  const isAgain = (isReread || cells.check === 'recalculated') && cells.result === 'agrees';
   if (
     !isAgain ||
     again === '' ||
@@ -122,10 +126,11 @@ export function outlivedAt({ cells }: Row, value: number): number | undefined {
   ) {
     return undefined;
   }
-  const apart = Math.abs(Number(again) / value - 1) * 100;
-  return apart > SAME_AGAIN && Math.abs(apart - Math.abs(Number(said))) > 1
-    ? Number(again)
-    : undefined;
+  const far = (unit: number): number => Math.abs(Math.log(Math.abs(Number(again) / unit / value)));
+  const unit = isReread ? UNITS.reduce((best, one) => (far(one) < far(best) ? one : best)) : 1;
+  const then = Number(again) / unit;
+  const apart = Math.abs(then / value - 1) * 100;
+  return apart > SAME_AGAIN && Math.abs(apart - Math.abs(Number(said))) > 1 ? then : undefined;
 }
 
 export function findProblems(data: Data): string[] {

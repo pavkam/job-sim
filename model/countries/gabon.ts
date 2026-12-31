@@ -115,6 +115,7 @@ export const gabon = countryModel({
     bornAbroadByGroup: estimatedBy(method.migrantsFill),
     withoutCitizenshipByGroup: estimatedBy(method.migrantsByGroup),
     ageWithoutCitizenship: estimatedBy(method.noncitizenAge),
+    fullTimeHours: estimatedBy(method.fullTimeHoursByBands),
     payWhereTheyCameFrom: estimatedBy(method.migrantsHome),
     workWhereTheyCameFrom: estimatedBy(method.migrantsHome),
   },
@@ -125,6 +126,7 @@ export const gabon = countryModel({
       estimatedBy(method.occupationSplitOwn, method.detailPublishedNurses, method.detailSplitUs),
     ),
     pay: estimatedBy(method.payByOccupationUsSpread, method.healthPayRelation),
+    hours: withRest(table.jobs.hours.GAB, estimatedBy(method.hoursOfGroup)),
     byIsco: by.jobs.byIsco.of(
       {
         '1': 19_644,
@@ -137,6 +139,20 @@ export const gabon = countryModel({
         '96': 202_429,
       },
       2025,
+    ),
+    informalByIsco: by.jobs.informalByIsco.of(
+      { '0': 0.7965, '2': 0.8646, '3': 0.855, '4': 0.8392, '6': 0.9913 },
+      2024,
+      {
+        at: 'EES_TEES_SEX_IFL_OCU_NB_A, GAB, BA:583, both sexes, informal over all, ISCO-08 major groups',
+      },
+    ),
+    stateByIsic: by.jobs.stateByIsic.of(
+      { A: 0, B: 0, C: 0, D: 0, G: 0, I: 0, N: 0, O: 0.9216, P: 0.691, Q: 0.7561, R: 0 },
+      2024,
+      {
+        at: 'EMP_TEMP_SEX_ECO_INS_NB_A, GAB, BA:583, both sexes, public over all, ISIC rev. 4 sections',
+      },
     ),
     byIsic: table.jobs.byIsic.GAB,
     payShare: estimatedBy(method.payShareByGroup),

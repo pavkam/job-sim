@@ -57,6 +57,45 @@ export const grenada = placeOnMap({
     workWhereTheyCameFrom: estimatedBy(method.migrantsHome),
   },
 
+  jobs: {
+    informalByIsco: by.jobs.informalByIsco.of(
+      {
+        '0': 0.3673,
+        '2': 0.1286,
+        '3': 0.1901,
+        '4': 0.2168,
+        '5': 0.3495,
+        '7': 0.7221,
+        '8': 0.3692,
+        '9': 0.4454,
+      },
+      2023,
+      {
+        at: 'EES_TEES_SEX_IFL_OCU_NB_A, GRD, BA:1193, both sexes, informal over all, ISCO-08 major groups',
+      },
+    ),
+    stateByIsic: by.jobs.stateByIsic.of(
+      {
+        A: 0.1327,
+        G: 0.0503,
+        H: 0.2874,
+        I: 0,
+        J: 0,
+        K: 0,
+        O: 0.9192,
+        P: 0.6838,
+        Q: 0.6818,
+        S: 0.2676,
+        T: 0,
+        U: 0.1549,
+      },
+      2023,
+      {
+        at: 'EMP_TEMP_SEX_ECO_INS_NB_A, GRD, BA:1193, both sexes, public over all, ISIC rev. 4 sections',
+      },
+    ),
+  },
+
   // Who loses a job, and who leaves work
 
   jobLoss: {

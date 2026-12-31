@@ -64,6 +64,27 @@ export const marshallIslands = placeOnMap({
     workWhereTheyCameFrom: estimatedBy(method.migrantsHome),
   },
 
+  jobs: {
+    informalByIsco: by.jobs.informalByIsco.of(
+      {
+        '1': 0.0807,
+        '2': 0.0454,
+        '3': 0.0612,
+        '4': 0.0744,
+        '5': 0.1517,
+        '6': 0.5597,
+        '7': 0.1492,
+        '8': 0.2568,
+        '9': 0.1253,
+      },
+      2021,
+      {
+        at: 'EES_TEES_SEX_IFL_OCU_NB_A, MHL, AA:1406, both sexes, informal over all, ISCO-08 major groups',
+      },
+    ),
+    stateByIsic: table.jobs.stateByIsic.MHL,
+  },
+
   // Who loses a job, and who leaves work
 
   jobLoss: {

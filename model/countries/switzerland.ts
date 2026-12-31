@@ -114,6 +114,9 @@ export const switzerland = countryModel({
     lowestPay: by.work.lowestPay.eurostatMinimumWageNotes.of(0, 2026, {
       note: 'No legal minimum wage for the whole country. Agreements of unions and employers set the lowest pay, and some cantons have a minimum of their own',
     }),
+    fullTimeHours: by.work.fullTimeHours.of(1.207, 2025, {
+      at: 'lfsa_ewhuis, CH, 2025, employees, all occupations: full-time 42.6 over all 35.3 hours',
+    }),
     agreementsCover: by.work.agreementsCover.oecdAgreements.of(0.534, 2024),
     workplaces: by.work.workplaces.eurostatCompanySize.of(
       { large: 0.5906, middle: 0.2558, small: 0.1536 },
@@ -143,6 +146,7 @@ export const switzerland = countryModel({
       }),
       estimatedBy(method.payByOccupationUsSpread, method.healthPayRelation),
     ),
+    hours: withRest(table.jobs.hours.CHE, estimatedBy(method.hoursOfGroup)),
     trainingByLaw: joined(
       by.jobs.trainingByLaw.euRegulatedProfessions.of(
         { elec_trades: 1, teachers: 3, lawyers: 4, primary_teach: 3 },
@@ -184,6 +188,7 @@ export const switzerland = countryModel({
       },
       2025,
     ),
+    stateByIsic: table.jobs.stateByIsic.CHE,
     byIsic: table.jobs.byIsic.CHE,
     payShare: estimatedBy(method.payShareByGroup),
     gdpShare: estimatedBy(method.gdpShareByGroup),
@@ -728,6 +733,8 @@ export const switzerland = countryModel({
     cannotPayAMonthOfBasics: by.households.cannotPayAMonthOfBasics.of(0.2, 2024),
     mortgagesUnpaid: estimatedBy(method.mortgageNplFromBankNpl),
     eatOutCheaply: estimatedBy(method.eatingOutCheapFill),
+    owns: estimatedBy(method.wealthLargeHomes),
+    holds: estimatedBy(method.wealthLargeHomes),
     rent: estimatedBy(method.actualRentTotal),
     rentByIncome: estimatedBy(method.actualRentFilled),
     homes: table.households.homes.CHE,

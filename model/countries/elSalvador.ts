@@ -98,6 +98,7 @@ export const elSalvador = countryModel({
     withoutCitizenshipByGroup: estimatedBy(method.migrantsFill),
     ageWithoutCitizenship: estimatedBy(method.noncitizenAge),
     lowestPay: estimatedBy(method.minimumToMiddle),
+    fullTimeHours: estimatedBy(method.fullTimeHoursByBands),
     agreementsCover: by.work.agreementsCover.ilostatAgreements.of(0.046, 2018, {
       at: 'ILR_CBCT_NOC_RT_A (EA:13419), 2018',
     }),
@@ -124,6 +125,7 @@ export const elSalvador = countryModel({
       estimatedBy(method.occupationSplitOwn, method.detailPublishedNurses, method.detailSplitUs),
     ),
     pay: estimatedBy(method.payByOccupationUsSpread, method.healthPayRelation),
+    hours: withRest(table.jobs.hours.SLV, estimatedBy(method.hoursOfGroup)),
     byIsco: by.jobs.byIsco.of(
       {
         '1': 43_172,
@@ -136,6 +138,43 @@ export const elSalvador = countryModel({
         '96': 865_434,
       },
       2025,
+    ),
+    informalByIsco: by.jobs.informalByIsco.of(
+      {
+        '1': 0.1388,
+        '2': 0.0992,
+        '3': 0.2111,
+        '4': 0.1246,
+        '5': 0.437,
+        '6': 0.7208,
+        '7': 0.6513,
+        '8': 0.3189,
+        '9': 0.8003,
+      },
+      2025,
+      {
+        at: 'EES_TEES_SEX_IFL_OCU_NB_A, SLV, BX:461, both sexes, informal over all, ISCO-08 major groups',
+      },
+    ),
+    stateByIsic: by.jobs.stateByIsic.of(
+      {
+        B: 0,
+        E: 0.2454,
+        F: 0.0327,
+        H: 0.0327,
+        I: 0,
+        K: 0.1297,
+        L: 0,
+        M: 0.115,
+        N: 0.0439,
+        O: 0.9567,
+        P: 0.5837,
+        Q: 0.5551,
+      },
+      2025,
+      {
+        at: 'EMP_TEMP_SEX_ECO_INS_NB_A, SLV, BX:461, both sexes, public over all, ISIC rev. 4 sections',
+      },
     ),
     byIsic: table.jobs.byIsic.SLV,
     payShare: estimatedBy(method.payShareByGroup),

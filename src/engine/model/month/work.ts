@@ -10,6 +10,8 @@ export interface Work {
   readonly labourIncome: number;
   /** Income tax and contributions that people at work pay out of their pay, dollars a year (payTax.ts). */
   readonly taxOnPay: number;
+  /** What they pay on top because the state raised that tax. It is in payGap, shortBy and pricesGainKept already. */
+  readonly taxOnPayHigher: number;
   /** What people cut because they are paid less, after tax. */
   readonly payGap: number;
   /** The same by group, the parts of payGap. Labour's own array, read only. */

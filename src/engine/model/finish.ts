@@ -9,6 +9,7 @@ import {
   type Series,
 } from '../../contract';
 import { beyondLimits, beyondReal } from './beyond';
+import { sumOf } from './numbers';
 import { splitOccupations } from './occupations';
 import type { jobsPerSalesOf } from './rules';
 import { beyondSpans } from './spans';
@@ -45,12 +46,13 @@ export function finishRun(
     jobs0,
     sectors,
     employed,
+    ownPay,
     doors,
     book,
     groupPay,
     groupMarketPay,
   } = setting;
-  const { ledger, longOut, informalOut, informalPay, hiring } = labour;
+  const { ledger, longOut, informalOut, informalPay, hiring, ownOut, fellBackOut } = labour;
   const { incomes, society, rents } = households;
   const { sectorSales, sectorJobSales, tiers, tierSales } = companies;
   const { currency, kindPrices } = prices;
@@ -100,6 +102,16 @@ export function finishRun(
       (count, s) => (inSectors[s]![m] = count),
     );
   }
+  const plain = (values: Float64Array): Series => ({ values, baseline: values[0]!, causes: [] });
+  const ownWork = ownPay &&
+    employed && {
+      people: sumOf(employed.forThemselves),
+      earned: plain(cut(ownOut)),
+      employees: plain(
+        cut(ownOut).map((own, m) => metrics.labourIncome.values[m]! - own - fellBackOut[m]!),
+      ),
+      fellBack: plain(cut(fellBackOut)),
+    };
   const all = currency.finish?.();
   const kinds = all && kindPrices?.finish(all.priceLevel, all.costLevel);
   const money = all && {
@@ -143,6 +155,14 @@ export function finishRun(
           Object.entries(setting.loansHere.interest.paid).map(([id, values]) => [id, cut(values)]),
         ),
         got: { lenders: cut(setting.loansHere.interest.got.lenders) },
+      },
+    }),
+    ...(ownWork && { ownWork }),
+    ...(setting.childCareMissing && {
+      childCare: {
+        ...setting.childCare?.told(until),
+        ...(setting.childCare && doors && { open: doors.childCareOpen(until) }),
+        missing: setting.childCareMissing,
       },
     }),
     ...(doors && { places: doors.told(until) }),

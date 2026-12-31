@@ -127,6 +127,7 @@ export const angola = countryModel({
     bornAbroadByGroup: estimatedBy(method.migrantsByGroup),
     withoutCitizenshipByGroup: estimatedBy(method.migrantsByGroup),
     ageWithoutCitizenship: estimatedBy(method.noncitizenAge),
+    fullTimeHours: estimatedBy(method.fullTimeHoursByBands),
     workplaces: by.work.workplaces.iloWorkplaceSize.of(
       { large: 0.01386, middle: 0.1056, small: 0.8805 },
       2025,
@@ -148,6 +149,7 @@ export const angola = countryModel({
       estimatedBy(method.occupationSplitOwn, method.detailPublishedNurses, method.detailSplitUs),
     ),
     pay: estimatedBy(method.payByOccupationUsSpread, method.healthPayRelation),
+    hours: withRest(table.jobs.hours.AGO, estimatedBy(method.hoursOfGroup)),
     byIsco: by.jobs.byIsco.of(
       {
         '1': 161_206,
@@ -161,6 +163,25 @@ export const angola = countryModel({
       },
       2025,
     ),
+    informalByIsco: by.jobs.informalByIsco.of(
+      {
+        '0': 0.9992,
+        '1': 0.8021,
+        '2': 0.7941,
+        '3': 0.7419,
+        '4': 0.79,
+        '5': 0.8452,
+        '6': 0.9196,
+        '7': 0.8448,
+        '8': 0.8272,
+        '9': 0.9444,
+      },
+      2025,
+      {
+        at: 'EES_TEES_SEX_IFL_OCU_NB_A, AGO, BA:13951, both sexes, informal over all, ISCO-08 major groups',
+      },
+    ),
+    stateByIsic: table.jobs.stateByIsic.AGO,
     byIsic: table.jobs.byIsic.AGO,
     payShare: estimatedBy(method.payShareByGroup),
     gdpShare: estimatedBy(method.gdpShareByGroup),

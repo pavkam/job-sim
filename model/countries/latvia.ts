@@ -99,6 +99,9 @@ export const latvia = countryModel({
     mustLeaveWithin: estimatedBy(method.mustLeaveEu),
     ageWithoutCitizenship: estimatedBy(method.noncitizenAge),
     lowestPay: by.work.lowestPay.oecdMinimumWage.of(0.448, 2025),
+    fullTimeHours: by.work.fullTimeHours.of(1.031, 2025, {
+      at: 'lfsa_ewhuis, LV, 2025, employees, all occupations: full-time 40 over all 38.8 hours',
+    }),
     agreementsCover: by.work.agreementsCover.oecdAgreements.of(0.316, 2022),
     workplaces: by.work.workplaces.eurostatCompanySize.of(
       { large: 0.4318, middle: 0.2371, small: 0.3311 },
@@ -125,6 +128,7 @@ export const latvia = countryModel({
       by.jobs.pay.of({ doctors: 1.89, nurses: 1.19 }, 2022),
       estimatedBy(method.payByOccupationUsSpread),
     ),
+    hours: withRest(table.jobs.hours.LVA, estimatedBy(method.hoursOfGroup)),
     trainingByLaw: joined(
       by.jobs.trainingByLaw.euRegulatedProfessions.of({ teachers: 4, lawyers: 4 }, 2026, {
         at: words(
@@ -655,8 +659,10 @@ export const latvia = countryModel({
     cannotPayAMonthOfBasics: by.households.cannotPayAMonthOfBasics.of(0.437, 2025),
     mortgagesUnpaid: by.households.mortgagesUnpaid.of(0.004, 2026),
     eatOutCheaply: estimatedBy(method.eatingOutCheapFill),
-    owns: by.households.owns.of(1.705, 2023, { note: note.householdWealth2 }),
-    holds: by.households.holds.of(
+    owns: by.households.owns.eurostatHouseholdBalanceSheets.of(1.705, 2023, {
+      note: note.householdWealth2,
+    }),
+    holds: by.households.holds.eurostatHouseholdBalanceSheets.of(
       {
         bonds: 0.0060333,
         business_unlisted: 0.22531,

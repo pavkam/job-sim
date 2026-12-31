@@ -64,7 +64,7 @@ export const OCCUPATIONS = [
   'primary_teach',
 ] as const;
 export type Occupation = (typeof OCCUPATIONS)[number];
-export const ISCO_GROUPS = ['1', '2', '3', '4', '5', '7', '8', '96'] as const;
+export const ISCO_GROUPS = ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9', '96'] as const;
 export type IscoGroup = (typeof ISCO_GROUPS)[number];
 export const ISIC_SECTIONS = [
   'A',

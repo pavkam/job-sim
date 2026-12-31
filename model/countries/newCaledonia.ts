@@ -109,6 +109,7 @@ export const newCaledonia = countryModel({
     withoutCitizenshipByGroup: estimatedBy(method.migrantsFill),
     ageWithoutCitizenship: estimatedBy(method.noncitizenAge),
     lowestPay: estimatedBy(method.minimumToMiddle),
+    fullTimeHours: estimatedBy(method.fullTimeHoursByBands),
     workplaces: withRest(
       by.work.workplaces.iloWorkplaceSize.of({ large: 0.3119 }, 2020, {
         at: 'EMP_TEMP_SEX_ECO_EST_NB, BA:15961, making, building, mines and power, and market services, 2020',
@@ -123,6 +124,7 @@ export const newCaledonia = countryModel({
   jobs: {
     workers: estimatedBy(method.occupationSplitCluster, method.detailSplitUs),
     pay: estimatedBy(method.payByOccupationUsSpread, method.healthPayRelation),
+    hours: estimatedBy(method.hoursFill),
     byIsco: by.jobs.byIsco.of(
       {
         '1': 8504,
@@ -135,6 +137,25 @@ export const newCaledonia = countryModel({
         '96': 22_032,
       },
       2025,
+    ),
+    stateByIsic: by.jobs.stateByIsic.of(
+      {
+        A: 0,
+        B: 0,
+        C: 0,
+        G: 0,
+        H: 0.172,
+        J: 0.2694,
+        K: 0.3453,
+        L: 0,
+        O: 0.8706,
+        P: 0.8488,
+        Q: 0.3002,
+      },
+      2020,
+      {
+        at: 'EMP_TEMP_SEX_ECO_INS_NB_A, NCL, BA:15961, both sexes, public over all, ISIC rev. 4 sections',
+      },
     ),
     byIsic: table.jobs.byIsic.NCL,
     payShare: estimatedBy(method.payShareByGroup),

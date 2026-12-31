@@ -1,3 +1,6 @@
+import { GROUP_IDS } from '../../contract';
+import type { SectorStart } from './start';
+
 /**
  * Who works for an employer. Nobody can lay off people who work for themselves: a company lets go only those it employs. Read under the
  * new rules only (NewRules in simulation.ts). Equations: docs/model/equations.md, W14 to W18.
@@ -11,6 +14,10 @@ export interface Employed {
   readonly forThemselves: Float64Array;
   /** How much more of a group's lost jobs a kind loses than its share of the group: more where more have an employer. */
   readonly losesMore: (kind: number, group: number) => number;
+  /** The same for pay. An employee earns more than who works alone in the same kind, so more goes with each job there. */
+  readonly takesMore: (kind: number, group: number) => number;
+  /** For each kind of business, the part of its sales that places with a staff make. */
+  readonly soldByPlaces: Float64Array;
 }
 
 /**
@@ -21,6 +28,7 @@ export function employedOf(
   jobs: ArrayLike<number>,
   forThemselves: readonly number[],
   jobs0: ArrayLike<number>,
+  split?: readonly OwnSplit[],
 ): Employed {
   const groups = jobs0.length;
   const ofKind = Float64Array.from(forThemselves, own => 1 - Math.min(1, Math.max(0, own)));
@@ -38,5 +46,68 @@ export function employedOf(
     ofGroup,
     forThemselves: ofGroup.map((employed, g) => (1 - employed) * jobs0[g]!),
     losesMore: (kind, group) => (ofGroup[group]! > 0 ? ofKind[kind]! / ofGroup[group]! : 1),
+    takesMore: (kind, group) =>
+      ofGroup[group]! > 0 ? (split ? 1 - split[kind]!.ofPay : ofKind[kind]!) / ofGroup[group]! : 1,
+    soldByPlaces: split ? Float64Array.from(split, ({ ofSales }) => 1 - ofSales) : ofKind,
   };
+}
+
+/**
+ * What machines and buildings those have who work alone. The accounts give only what all machines and buildings of a kind of business
+ * earn, so there are two ends. 'alike': as much for each dollar of pay as places have. 'none': only places have any.
+ */
+export const OWN_CAPITAL = ['alike', 'none'] as const;
+export type OwnCapital = (typeof OWN_CAPITAL)[number];
+
+/** Who works alone in one kind of business at the start, and what places with a staff have there. */
+export interface OwnSplit {
+  /** Of all that is earned by work in the kind, the part that they earn. */
+  readonly ofPay: number;
+  /** Of all that the kind sells, the part that they sell. */
+  readonly ofSales: number;
+  /** Of a dollar sold, what is left after goods bought. Both sorts buy alike for a dollar that they sell. */
+  readonly added: number;
+  /** Of a dollar that they sell, what they pay whatever they sell: wear of their tools and what is asked for the money in them. */
+  readonly standing: number;
+}
+
+/**
+ * Splits each kind of business into who works alone and places with a staff. Everything that reads one of the two reads it from here, so
+ * nobody is in both. Where nobody works alone all is the places'. `forThemselves` is the part of the people of each kind.
+ */
+export function splitOwnWork(
+  {
+    jobs,
+    pay,
+    paid,
+    valueAdded,
+    sales,
+  }: Pick<SectorStart, 'jobs' | 'pay' | 'paid' | 'valueAdded' | 'sales'>,
+  gdp: number,
+  forThemselves: ArrayLike<number>,
+  capital: OwnCapital = 'alike',
+): OwnSplit[] {
+  const groups = GROUP_IDS.length;
+  const work = Array.from(
+    valueAdded,
+    (_, s) =>
+      GROUP_IDS.reduce((sum, _id, g) => sum + jobs[s * groups + g]! * pay[s * groups + g]!, 0) /
+      gdp,
+  );
+  // Where the accounts hold as much pay of employees as all income from work, or more, they can't be right for both and leave nothing
+  // to who works alone. Until they are mended (task 1409) everybody in a kind earns the same there.
+  const contradict =
+    paid.reduce((sum, one) => sum + one, 0) >= work.reduce((sum, one) => sum + one, 0);
+  return work.map((earned, s) => {
+    const added = sales[s]! > 0 ? valueAdded[s]! / sales[s]! : 1;
+    if (!(forThemselves[s]! > 0) || !(earned > 0) || !(valueAdded[s]! > 0)) {
+      return { ofPay: 0, ofSales: 0, added, standing: 0 };
+    }
+    const ofPay = contradict ? Math.min(1, forThemselves[s]!) : Math.max(0, 1 - paid[s]! / earned);
+    // What work earns of what the kind adds. The rest goes to machines and buildings.
+    const byWork = Math.min(1, earned / valueAdded[s]!);
+    return capital === 'alike'
+      ? { ofPay, ofSales: ofPay, added, standing: added * (1 - byWork) }
+      : { ofPay, ofSales: ofPay * byWork, added, standing: 0 };
+  });
 }

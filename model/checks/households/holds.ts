@@ -2,6 +2,24 @@ import { check, every, type Check } from '../../kit/check';
 import * as from from '../../sources';
 
 export const holds: readonly Check[] = [
+  check(
+    'total',
+    'agrees',
+    'researcher-2',
+    '2026-12-31',
+    'The six kinds add up to one, and with loans to others and unpaid bills to all that the accounts say households hold in money',
+  )
+    .own()
+    .of({ 'AUS CAN CHE CHL COL GBR IDN IND IRL ISL ISR JPN KOR NZL RUS': 'whole' }),
+  check(
+    'second_source',
+    'no_second_source',
+    'researcher-2',
+    '2026-12-31',
+    'No second publisher read',
+  )
+    .own()
+    .of({ 'AUS CAN CHE CHL COL GBR IDN IND IRL ISL ISR JPN KOR NZL RUS SGP TWN': 'whole' }),
   check('total', 'agrees', 'researcher-1', '2026-12-30', 'The six shares add up to 1.0000')
     .own()
     .of({
@@ -35,6 +53,9 @@ export const holds: readonly Check[] = [
   )
     .own()
     .of({ 'BRA MEX TUR': every(6) }),
+  check('total', 'agrees', 'researcher-2', '2026-12-31', 'The six kinds add up to one')
+    .own()
+    .of({ 'SGP TWN': 'whole' }),
   check(
     'second_source',
     'differs_open',

@@ -13,6 +13,8 @@ interface Incomes {
   readonly payout: number;
   /** What someone on benefits gets by group, where it isn't as at the start. */
   readonly benefitPay?: ArrayLike<number>;
+  /** The part of all benefits and support that is still paid, where the state pays less than its rules of the start say. */
+  readonly benefitsPart?: number;
   /** People in jobs from the state, and what one of them gets after tax. */
   readonly hiredByState?: { readonly count: number; readonly pay: number };
   /** What everyone gets alike, owners too. */
@@ -124,20 +126,21 @@ export class Distribution {
 
   private measure(who: Incomes, pay: Float64Array, payout: number, alike = 0): number {
     const { people, income, start } = this;
+    const paid = who.benefitsPart ?? 1;
     for (let g = 0; g < GROUPS; g++) {
       people[g] = who.jobs[g]!;
       income[g] = pay[g]!;
       people[GROUPS + g] = who.onBenefits[g]!;
-      income[GROUPS + g] = (who.benefitPay ?? start.benefitPay)[g]!;
+      income[GROUPS + g] = (who.benefitPay ?? start.benefitPay)[g]! * paid;
     }
     people[2 * GROUPS] = who.benefitsBefore;
-    income[2 * GROUPS] = start.benefitPayBefore;
+    income[2 * GROUPS] = start.benefitPayBefore * paid;
     people[2 * GROUPS + 1] = Math.max(0, who.noIncome);
     income[2 * GROUPS + 1] = 0;
     people[2 * GROUPS + 2] = start.owners;
     income[2 * GROUPS + 2] = start.owners > 0 ? payout / start.owners : 0;
     people[2 * GROUPS + 3] = who.onSupport;
-    income[2 * GROUPS + 3] = start.supportPay;
+    income[2 * GROUPS + 3] = start.supportPay * paid;
     people[2 * GROUPS + 4] = who.hiredByState?.count ?? 0;
     income[2 * GROUPS + 4] = who.hiredByState?.pay ?? 0;
     if (alike > 0) {

@@ -44,6 +44,9 @@ export const loansSetAnew: readonly Check[] = [
     'The second value counts only loans that end or get a new rate by their old contract. It leaves out what is paid back in instalments or early and lent again, so it should be lower. Here it is higher, so the true part is at least that',
     from.ecbBsiResets,
   ).with(['value', 'off'], { IRL: [0.252, -21.7] }),
+  check('range', 'no_second_source', 'researcher-1', '2026-12-31', 'Only this table has it')
+    .own()
+    .of({ SWE: 'whole' }),
   check(
     'range',
     'no_second_source',

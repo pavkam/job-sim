@@ -111,6 +111,9 @@ export const ireland = countryModel({
     ),
     ageWithoutCitizenship: estimatedBy(method.noncitizenAge),
     lowestPay: by.work.lowestPay.oecdMinimumWage.of(0.511, 2025),
+    fullTimeHours: by.work.fullTimeHours.of(1.118, 2025, {
+      at: 'lfsa_ewhuis, IE, 2025, employees, all occupations: full-time 38.8 over all 34.7 hours',
+    }),
     agreementsCover: by.work.agreementsCover.oecdAgreements.of(0.4, 2025),
     workplaces: by.work.workplaces.eurostatCompanySize.of(
       { large: 0.5253, middle: 0.2102, small: 0.2645 },
@@ -136,6 +139,7 @@ export const ireland = countryModel({
       }),
       estimatedBy(method.payByOccupationUsSpread),
     ),
+    hours: withRest(table.jobs.hours.IRL, estimatedBy(method.hoursOfGroup)),
     trainingByLaw: joined(
       by.jobs.trainingByLaw.euRegulatedProfessions.of(
         { elec_trades: 3, teachers: 4, lawyers: 4, primary_teach: 4 },
@@ -755,6 +759,8 @@ export const ireland = countryModel({
     cannotPayAMonthOfBasics: by.households.cannotPayAMonthOfBasics.of(0.306, 2025),
     mortgagesUnpaid: by.households.mortgagesUnpaid.of(0.014, 2026),
     eatOutCheaply: estimatedBy(method.eatingOutCheapFill),
+    owns: estimatedBy(method.wealthLargeHomes),
+    holds: estimatedBy(method.wealthLargeHomes),
     rent: by.households.rent.oecdRentsPaid.of(0.0514, 2025),
     rentByIncome: by.households.rentByIncome.of(
       { q1: 0.183, q2: 0.071, q3: 0.067, q4: 0.035, q5: 0.02 },

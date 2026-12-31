@@ -12,7 +12,7 @@ Who decides what, who pays whom, how sure we are, and in which order the open wo
 | find work again | the country's own pace | | assumed | |
 | lose skill while out of work | never | | missing | 862 |
 | spend | a share by income tenth, the same in every country; who cuts what follows budgets (C17) | households to companies | assumed | 534, 543 |
-| need child care, care for the old, schools and doctors | follows income like any other purchase, or the state's budget. [Designed](need.md): child care hangs on parents who work, care on age and on who pays | families and the state to those who care | missing | 1268 |
+| need child care, care for the old, schools and doctors | follows income like any other purchase, or the state's budget. Child care hangs on parents who work, [behind a switch](equations.md#need-of-child-care). [Designed](need.md): care by age and by who pays | families and the state to those who care | missing | 1268 |
 | save out of worry | a line on unemployment (K1 to K4 hold around it), swing 1.1 | households buy less | wrong | 1036 |
 | pay back loans | a fixed share of those without income stops, swing 4.7 | borrowers to banks | wrong | 1034 |
 | rent a home | the rule of each lease (RE1 to RE12); how rents follow incomes is ours | tenants to landlords and the state | assumed | |

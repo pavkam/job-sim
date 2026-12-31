@@ -99,6 +99,7 @@ export const theGambia = countryModel({
     withoutCitizenshipByGroup: estimatedBy(method.migrantsByGroup),
     ageWithoutCitizenship: estimatedBy(method.noncitizenAge),
     lowestPay: estimatedBy(method.minimumToMiddle),
+    fullTimeHours: estimatedBy(method.fullTimeHoursByBands),
     workplaces: by.work.workplaces.iloWorkplaceSize.of(
       { large: 0.04007, middle: 0.06861, small: 0.8913 },
       2026,
@@ -122,6 +123,7 @@ export const theGambia = countryModel({
       estimatedBy(method.occupationSplitOwn, method.detailPublishedNurses, method.detailSplitUs),
     ),
     pay: estimatedBy(method.payByOccupationUsSpread, method.healthPayRelation),
+    hours: withRest(table.jobs.hours.GMB, estimatedBy(method.hoursOfGroup)),
     byIsco: by.jobs.byIsco.of(
       {
         '1': 20_729,
@@ -135,6 +137,23 @@ export const theGambia = countryModel({
       },
       2025,
     ),
+    informalByIsco: by.jobs.informalByIsco.of(
+      {
+        '1': 0.3297,
+        '2': 0.2885,
+        '3': 0.4276,
+        '4': 0.5081,
+        '5': 0.7037,
+        '7': 0.9719,
+        '8': 0.8289,
+        '9': 0.8765,
+      },
+      2026,
+      {
+        at: 'EES_TEES_SEX_IFL_OCU_NB_A, GMB, BA:7014, both sexes, informal over all, ISCO-08 major groups',
+      },
+    ),
+    stateByIsic: table.jobs.stateByIsic.GMB,
     byIsic: table.jobs.byIsic.GMB,
     payShare: estimatedBy(method.payShareByGroup),
     gdpShare: estimatedBy(method.gdpShareByGroup),

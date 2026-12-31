@@ -110,6 +110,7 @@ export const australia = countryModel({
     ),
     ageWithoutCitizenship: estimatedBy(method.noncitizenAge),
     lowestPay: by.work.lowestPay.oecdMinimumWage.of(0.545, 2025),
+    fullTimeHours: estimatedBy(method.fullTimeHoursByBands),
     agreementsCover: by.work.agreementsCover.oecdAgreements.of(0.599, 2025),
     workplaces: by.work.workplaces.iloWorkplaceSize.of(
       { large: 0.3675, middle: 0.285, small: 0.3475 },
@@ -135,6 +136,7 @@ export const australia = countryModel({
       }),
       estimatedBy(method.payByOccupationUsSpread, method.healthPayRelation),
     ),
+    hours: estimatedBy(method.hoursOfGroup, method.hoursFill),
     byIsco: by.jobs.byIsco.of(
       {
         '1': 1_624_181,
@@ -613,6 +615,23 @@ export const australia = countryModel({
     mortgagesUnpaid: estimatedBy(method.mortgageNplFromBankNpl),
     eatOutCheaply: estimatedBy(method.eatingOutCheapFill),
     debtService: by.households.debtService.of(0.162, 2026),
+    owns: by.households.owns.oecdHouseholdAccounts.of(7.3, 2024, {
+      at: 'DSD_NASEC20@DF_T710R_A, AUS, S1M, assets, end of 2024; homes: DSD_NASEC10@DF_TABLE9B, over World Bank NY.GDP.MKTP.CN, 2024',
+    }),
+    holds: by.households.holds.oecdHouseholdAccounts.of(
+      {
+        bonds: 0.0003411,
+        business_unlisted: 0.06202,
+        deposits: 0.09358,
+        equity_listed: 0.01792,
+        housing: 0.6031,
+        pensions: 0.223,
+      },
+      2024,
+      {
+        at: 'DSD_NASEC20@DF_T710R_A, AUS, S1M, assets, end of 2024; homes: DSD_NASEC10@DF_TABLE9B',
+      },
+    ),
     rent: by.households.rent.oecdRentsPaid.of(0.0479, 2025, {
       at: 'Actual rentals for housing (CP041, COICOP 1999), over final consumption of households and those that serve them (P3, S1M), current prices, 2025',
     }),

@@ -102,6 +102,7 @@ export const austria = countryModel({
     mustLeaveWithin: estimatedBy(method.mustLeaveEu),
     ageWithoutCitizenship: estimatedBy(method.noncitizenAge),
     lowestPay: by.work.lowestPay.eurostatMinimumWageNotes.of(0, 2026),
+    fullTimeHours: by.work.fullTimeHours.of(1.167, 2025),
     agreementsCover: by.work.agreementsCover.oecdAgreements.of(0.98, 2025),
     workplaces: by.work.workplaces.eurostatCompanySize.of(
       { large: 0.5154, middle: 0.2013, small: 0.2832 },
@@ -125,6 +126,7 @@ export const austria = countryModel({
       estimatedBy(method.occupationSplitOwn, method.detailPublishedNurses, method.detailSplitUs),
     ),
     pay: estimatedBy(method.payByOccupationUsSpread, method.healthPayRelation),
+    hours: withRest(table.jobs.hours.AUT, estimatedBy(method.hoursOfGroup)),
     trainingByLaw: joined(
       by.jobs.trainingByLaw.euRegulatedProfessions.of(
         { teachers: 4, lawyers: 3, primary_teach: 4 },
@@ -596,8 +598,10 @@ export const austria = countryModel({
     cannotPayAMonthOfBasics: by.households.cannotPayAMonthOfBasics.of(0.209, 2025),
     mortgagesUnpaid: by.households.mortgagesUnpaid.of(0.011, 2026),
     eatOutCheaply: estimatedBy(method.eatingOutCheapFill),
-    owns: by.households.owns.of(3.302, 2025, { note: note.householdWealth2 }),
-    holds: by.households.holds.of(
+    owns: by.households.owns.eurostatHouseholdBalanceSheets.of(3.302, 2025, {
+      note: note.householdWealth2,
+    }),
+    holds: by.households.holds.eurostatHouseholdBalanceSheets.of(
       {
         bonds: 0.025031,
         business_unlisted: 0.13907,

@@ -91,6 +91,9 @@ export const malta = countryModel({
     mustLeaveWithin: estimatedBy(method.mustLeaveEu),
     ageWithoutCitizenship: estimatedBy(method.noncitizenAge),
     lowestPay: estimatedBy(method.minimumToMiddle),
+    fullTimeHours: by.work.fullTimeHours.of(1.052, 2025, {
+      at: 'lfsa_ewhuis, MT, 2025, employees, all occupations: full-time 40.7 over all 38.7 hours',
+    }),
     agreementsCover: by.work.agreementsCover.ilostatAgreements.of(0.418, 2012, {
       at: 'ILR_CBCT_NOC_RT_A (FX:344), 2012',
     }),
@@ -120,6 +123,7 @@ export const malta = countryModel({
       ),
     ),
     pay: estimatedBy(method.payByOccupationUsSpread, method.healthPayRelation),
+    hours: estimatedBy(method.hoursOfGroup),
     trainingByLaw: joined(
       by.jobs.trainingByLaw.euRegulatedProfessions.of({ teachers: 3, lawyers: 3 }, 2026, {
         at: words(
@@ -750,8 +754,8 @@ export const malta = countryModel({
     cannotPayAMonthOfBasics: by.households.cannotPayAMonthOfBasics.of(0.187, 2025),
     mortgagesUnpaid: by.households.mortgagesUnpaid.of(0.008, 2026),
     eatOutCheaply: estimatedBy(method.eatingOutCheapFill),
-    owns: by.households.owns.of(5.661, 2025),
-    holds: by.households.holds.of(
+    owns: by.households.owns.eurostatHouseholdBalanceSheets.of(5.661, 2025),
+    holds: by.households.holds.eurostatHouseholdBalanceSheets.of(
       {
         bonds: 0.040975,
         business_unlisted: 0.077975,

@@ -119,6 +119,7 @@ export const suriname = countryModel({
     withoutCitizenshipByGroup: estimatedBy(method.migrantsFill),
     ageWithoutCitizenship: estimatedBy(method.noncitizenAge),
     lowestPay: estimatedBy(method.minimumToMiddle),
+    fullTimeHours: estimatedBy(method.hoursFill),
     workplaces: withRest(
       by.work.workplaces.iloWorkplaceSize.of({ large: 0.2156 }, 2022, {
         at: 'EMP_TEMP_SEX_ECO_EST_NB, BB:15691, making, building, mines and power, and market services, 2022',
@@ -142,6 +143,7 @@ export const suriname = countryModel({
       estimatedBy(method.occupationSplitOwn, method.detailPublishedNurses, method.detailSplitUs),
     ),
     pay: estimatedBy(method.payByOccupationUsSpread, method.healthPayRelation),
+    hours: estimatedBy(method.hoursFill),
     byIsco: by.jobs.byIsco.of(
       {
         '1': 8597,
@@ -154,6 +156,41 @@ export const suriname = countryModel({
         '96': 66_977,
       },
       2025,
+    ),
+    informalByIsco: by.jobs.informalByIsco.of(
+      {
+        '1': 0.2092,
+        '2': 0.2245,
+        '3': 0.3648,
+        '4': 0.3111,
+        '5': 0.5561,
+        '6': 0.7992,
+        '7': 0.7984,
+        '8': 0.635,
+        '9': 0.677,
+      },
+      2022,
+      {
+        at: 'EES_TEES_SEX_IFL_OCU_NB_A, SUR, BB:15691, both sexes, informal over all, ISCO-08 major groups',
+      },
+    ),
+    stateByIsic: by.jobs.stateByIsic.of(
+      {
+        A: 0.1272,
+        C: 0.056,
+        E: 0.2542,
+        G: 0,
+        H: 0.1732,
+        N: 0.435,
+        O: 0.6775,
+        P: 0.8246,
+        Q: 0.3972,
+        T: 0,
+      },
+      2022,
+      {
+        at: 'EMP_TEMP_SEX_ECO_INS_NB_A, SUR, BB:15691, both sexes, public over all, ISIC rev. 4 sections',
+      },
     ),
     byIsic: table.jobs.byIsic.SUR,
     payShare: estimatedBy(method.payShareByGroup),

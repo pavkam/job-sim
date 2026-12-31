@@ -1,17 +1,15 @@
 /** The state's books: taxes, what it pays, interest and debt. Today's rules, the standard implementation. */
+import type { Benefits } from './benefitsNow';
 import { byMoneys, type ByMoney } from './claims';
 import { againstGdp } from './debt';
 import type { Book } from './book';
 import type { PeopleNow, Wanted, Work } from './month';
-import { paidBefore } from './paidBefore';
 import { sumOf } from './numbers';
 import type { Rules } from './rules';
 import type { Start } from './start';
 import type { Theft } from './theft';
 import type { StateDebt } from './stateDebt';
 import type { TaxesAtWork } from './taxation';
-
-const GROUPS = 8;
 
 export interface StateSetup {
   /** For experiments only: what the state no longer buys in a month, a share of GDP at the start a year. */
@@ -27,11 +25,10 @@ export interface StateSetup {
   /** What the state owed at the start by the money it is written in, dollars, and what a debt in each weighs this month. */
   readonly owes?: ByMoney;
   readonly weigh?: () => ByMoney;
-  /** What one person on benefits gets, by group, and on basic support, dollars a year. */
-  readonly benefitPay: readonly number[];
-  readonly supportPay: number;
-  readonly benefitPayBefore: number;
-  readonly support0: number;
+  /** By which part the tax on profits is higher in a month than at the start (higherBy). */
+  readonly profitTaxHigher: (month: number) => number;
+  /** What it pays people, as those who get it read it too. */
+  readonly benefits: Benefits;
   readonly healthPerIll: number;
   readonly policing: number;
   readonly theft: Theft;
@@ -66,7 +63,7 @@ export function beginState(e: Rules, setup: StateSetup): State {
 
   function step(
     month: number,
-    { without, taxOnPay }: Work,
+    { without, taxOnPay, taxOnPayHigher }: Work,
     {
       wantedSpending,
       bySales,
@@ -103,6 +100,7 @@ export function beginState(e: Rules, setup: StateSetup): State {
       setup.taxes.onImports(imports - instead) - setup.taxes.onImports(imports);
     book.add('taxOnPay', month, {
       pay: setup.taxes.onPay(taxOnPay),
+      changed: taxOnPayHigher,
     });
     book.add('taxOnSpending', month, {
       spending:
@@ -112,11 +110,13 @@ export function beginState(e: Rules, setup: StateSetup): State {
       abroad: -customs * lostAbroad * setup.start.exports,
       instead: customsInstead,
     });
+    const onProfits = setup.taxes.onProfits(
+      setup.profits0 > 0 ? book.change('profits', month) / setup.profits0 : 0,
+    );
     book.add('taxOnProfits', month, {
-      profits: setup.taxes.onProfits(
-        setup.profits0 > 0 ? book.change('profits', month) / setup.profits0 : 0,
-      ),
+      profits: onProfits,
       policy: now.levy,
+      changed: setup.profitTaxHigher(month) * (book.series.taxOnProfits.baseline + onProfits),
     });
     const interest = setup.debt.interest(setup.bankMoved());
     const { byHolder, onReserves } = interest;
@@ -151,28 +151,8 @@ export function beginState(e: Rules, setup: StateSetup): State {
       interest: taxOnInterest,
       rents: rentsTax,
     });
-    let benefits = 0;
-    for (let g = 0; g < GROUPS; g++) {
-      benefits += now.onBenefits[g]! * setup.benefitPay[g]!;
-    }
-    book.add('welfareCost', month, {
-      benefits,
-      support: sumOf(now.onSupport) * setup.supportPay + now.supportInLonger,
-      pensions: now.leftForGood.onPension.reduce(
-        (sum, count, g) => sum + count * now.leftForGood.pensionPay[g]!,
-        0,
-      ),
-      disability: now.leftForGood.onDisability.reduce(
-        (sum, count, g) => sum + count * now.leftForGood.disabilityPay[g]!,
-        0,
-      ),
-      before: paidBefore(now.before, {
-        onBenefits: setup.start.onBenefits,
-        benefitPay: setup.benefitPayBefore,
-        onSupport: setup.support0,
-        supportPay: setup.supportPay,
-      }),
-    });
+    const paid = setup.benefits.now(month, now);
+    book.add('welfareCost', month, { ...paid.more, changed: 0 - paid.less });
     book.add('healthCost', month, { ill: sumOf(now.away.ill) * setup.healthPerIll });
     book.add('policingCost', month, {
       crime:

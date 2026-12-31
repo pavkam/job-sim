@@ -92,6 +92,7 @@ export const albania = countryModel({
     bornAbroadByGroup: estimatedBy(method.migrantsByGroup),
     withoutCitizenshipByGroup: estimatedBy(method.migrantsByGroup),
     ageWithoutCitizenship: estimatedBy(method.noncitizenAge),
+    fullTimeHours: estimatedBy(method.fullTimeHoursByBands),
     agreementsCover: by.work.agreementsCover.ilostatAgreements.of(0.511, 2018),
     workplaces: by.work.workplaces.eurostatCompanySize.of(
       { large: 0.5182, middle: 0.275, small: 0.2068 },
@@ -113,6 +114,7 @@ export const albania = countryModel({
       estimatedBy(method.occupationSplitOwn, method.detailPublishedNurses, method.detailSplitUs),
     ),
     pay: estimatedBy(method.payByOccupationUsSpread, method.healthPayRelation),
+    hours: withRest(table.jobs.hours.ALB, estimatedBy(method.hoursOfGroup)),
     byIsco: by.jobs.byIsco.of(
       {
         '1': 53_836,
@@ -126,6 +128,7 @@ export const albania = countryModel({
       },
       2025,
     ),
+    stateByIsic: table.jobs.stateByIsic.ALB,
     byIsic: table.jobs.byIsic.ALB,
     payShare: estimatedBy(method.payShareByGroup),
     gdpShare: estimatedBy(method.gdpShareByGroup),

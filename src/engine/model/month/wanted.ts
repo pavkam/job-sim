@@ -43,6 +43,8 @@ export interface Wanted {
   readonly byPrices: number;
   /** What households buy less because their debts weigh more where prices fell, part of wantedSpending, dollars a year. */
   readonly byDebts: number;
+  /** What those who get money from the state spend more because it pays them more, part of wantedSpending, dollars a year. */
+  readonly byBenefits: number;
   /**
    * What households spend less than at the start, by who: the 8 groups, owners and everyone (see BUYERS). Adds up to
    * wantedSpending. Sales of each kind of business follow it, because each buyer cuts other things first.

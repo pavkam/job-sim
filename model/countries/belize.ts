@@ -111,6 +111,7 @@ export const belize = countryModel({
     withoutCitizenshipByGroup: estimatedBy(method.migrantsFill),
     ageWithoutCitizenship: estimatedBy(method.noncitizenAge),
     lowestPay: estimatedBy(method.minimumToMiddle),
+    fullTimeHours: estimatedBy(method.fullTimeHoursByBands),
     agreementsCover: by.work.agreementsCover.ilostatAgreements.of(0.091, 2012, {
       at: 'ILR_CBCT_NOC_RT_A (FX:3509), 2012',
     }),
@@ -132,6 +133,7 @@ export const belize = countryModel({
       ),
     ),
     pay: estimatedBy(method.payByOccupationUsSpread, method.healthPayRelation),
+    hours: estimatedBy(method.hoursOfGroup),
     byIsco: by.jobs.byIsco.of(
       {
         '1': 7224,
@@ -145,6 +147,7 @@ export const belize = countryModel({
       },
       2025,
     ),
+    stateByIsic: table.jobs.stateByIsic.BLZ,
     byIsic: table.jobs.byIsic.BLZ,
     payShare: estimatedBy(method.payShareByGroup),
     gdpShare: estimatedBy(method.gdpShareByGroup),

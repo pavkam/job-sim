@@ -115,6 +115,7 @@ export const georgia = countryModel({
     withoutCitizenshipByGroup: estimatedBy(method.migrantsByGroup),
     ageWithoutCitizenship: estimatedBy(method.noncitizenAge),
     lowestPay: estimatedBy(method.minimumToMiddle),
+    fullTimeHours: estimatedBy(method.fullTimeHoursByBands),
     agreementsCover: by.work.agreementsCover.ilostatAgreements.of(0.144, 2020, {
       at: 'ILR_CBCT_NOC_RT_A (FI:16049), 2020',
     }),
@@ -138,6 +139,7 @@ export const georgia = countryModel({
       method.detailSplitUs,
     ),
     pay: estimatedBy(method.payByOccupationUsSpread, method.healthPayRelation),
+    hours: withRest(table.jobs.hours.GEO, estimatedBy(method.hoursOfGroup)),
     byIsco: by.jobs.byIsco.of(
       {
         '1': 88_608,
@@ -151,6 +153,25 @@ export const georgia = countryModel({
       },
       2025,
     ),
+    informalByIsco: by.jobs.informalByIsco.of(
+      {
+        '0': 0.0876,
+        '1': 0.2554,
+        '2': 0.3949,
+        '3': 0.3026,
+        '4': 0.2433,
+        '5': 0.4074,
+        '6': 0.4874,
+        '7': 0.564,
+        '8': 0.4985,
+        '9': 0.6735,
+      },
+      2025,
+      {
+        at: 'EES_TEES_SEX_IFL_OCU_NB_A, GEO, BA:13950, both sexes, informal over all, ISCO-08 major groups',
+      },
+    ),
+    stateByIsic: table.jobs.stateByIsic.GEO,
     byIsic: table.jobs.byIsic.GEO,
     payShare: estimatedBy(method.payShareByGroup),
     gdpShare: estimatedBy(method.gdpShareByGroup),

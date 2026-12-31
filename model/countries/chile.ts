@@ -100,6 +100,7 @@ export const chile = countryModel({
     withoutCitizenshipByGroup: estimatedBy(method.migrantsByGroup),
     ageWithoutCitizenship: estimatedBy(method.noncitizenAge),
     lowestPay: by.work.lowestPay.oecdMinimumWage.of(0.695, 2024),
+    fullTimeHours: estimatedBy(method.fullTimeHoursByBands),
     agreementsCover: by.work.agreementsCover.oecdAgreements.of(0.193, 2024),
     workplaces: by.work.workplaces.iloWorkplaceSize.of(
       { large: 0.4412, middle: 0.1446, small: 0.4142 },
@@ -128,6 +129,7 @@ export const chile = countryModel({
       by.jobs.pay.of({ doctors: 3.27, nurses: 1.55 }, 2023),
       estimatedBy(method.payByOccupationUsSpread),
     ),
+    hours: withRest(table.jobs.hours.CHL, estimatedBy(method.hoursOfGroup)),
     byIsco: by.jobs.byIsco.of(
       {
         '1': 457_584,
@@ -141,6 +143,24 @@ export const chile = countryModel({
       },
       2025,
     ),
+    informalByIsco: by.jobs.informalByIsco.of(
+      {
+        '1': 0.0461,
+        '2': 0.105,
+        '3': 0.0861,
+        '4': 0.0778,
+        '5': 0.2178,
+        '6': 0.3103,
+        '7': 0.1533,
+        '8': 0.1454,
+        '9': 0.2851,
+      },
+      2025,
+      {
+        at: 'EES_TEES_SEX_IFL_OCU_NB_A, CHL, BA:460, both sexes, informal over all, ISCO-08 major groups',
+      },
+    ),
+    stateByIsic: table.jobs.stateByIsic.CHL,
     byIsic: table.jobs.byIsic.CHL,
     payShare: estimatedBy(method.payShareByGroup),
     gdpShare: estimatedBy(method.gdpShareByGroup),
@@ -634,6 +654,8 @@ export const chile = countryModel({
     becomesShortOfMoney: estimatedBy(method.becomesShortElsewhere),
     mortgagesUnpaid: estimatedBy(method.mortgageNplFromBankNpl),
     eatOutCheaply: estimatedBy(method.eatingOutCheapFill),
+    owns: estimatedBy(method.wealthLargeHomes),
+    holds: estimatedBy(method.wealthLargeHomes),
     rent: estimatedBy(method.actualRentTotal),
     rentByIncome: estimatedBy(method.actualRentFilled),
     homes: table.households.homes.CHL,

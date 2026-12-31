@@ -101,6 +101,9 @@ export const iceland = countryModel({
     tiedToTheirJob: estimatedBy(method.jobTiedStay),
     ageWithoutCitizenship: estimatedBy(method.noncitizenAge),
     lowestPay: by.work.lowestPay.eurostatMinimumWageNotes.of(0, 2026),
+    fullTimeHours: by.work.fullTimeHours.of(1.119, 2025, {
+      at: 'lfsa_ewhuis, IS, 2025, employees, all occupations: full-time 41.3 over all 36.9 hours',
+    }),
     agreementsCover: by.work.agreementsCover.oecdAgreements.of(0.9, 2025),
     workplaces: by.work.workplaces.eurostatCompanySize.of(
       { large: 0.4275, middle: 0.241, small: 0.3316 },
@@ -136,6 +139,7 @@ export const iceland = countryModel({
       ),
       estimatedBy(method.payByOccupationUsSpread),
     ),
+    hours: withRest(table.jobs.hours.ISL, estimatedBy(method.hoursOfGroup, method.hoursFill)),
     trainingByLaw: joined(
       by.jobs.trainingByLaw.euRegulatedProfessions.of(
         { elec_trades: 0, teachers: 4, lawyers: 3, primary_teach: 4 },
@@ -783,6 +787,8 @@ export const iceland = countryModel({
     becomesShortOfMoney: estimatedBy(method.becomesShortElsewhere),
     mortgagesUnpaid: by.households.mortgagesUnpaid.of(0.009, 2026),
     eatOutCheaply: estimatedBy(method.eatingOutCheapFill),
+    owns: estimatedBy(method.wealthLargeHomes),
+    holds: estimatedBy(method.wealthLargeHomes),
     rent: by.households.rent.oecdRentsPaid.of(0.0585, 2025, {
       at: 'Actual rentals for housing (CP041, COICOP 1999), over final consumption of households and those that serve them (P3, S1M), current prices, 2025',
     }),

@@ -106,6 +106,9 @@ export const norway = countryModel({
     ),
     ageWithoutCitizenship: estimatedBy(method.noncitizenAge),
     lowestPay: by.work.lowestPay.eurostatMinimumWageNotes.of(0, 2026),
+    fullTimeHours: by.work.fullTimeHours.of(1.154, 2025, {
+      at: 'lfsa_ewhuis, NO, 2025, employees, all occupations: full-time 39.7 over all 34.4 hours',
+    }),
     agreementsCover: by.work.agreementsCover.oecdAgreements.of(0.72, 2023),
     workplaces: by.work.workplaces.eurostatCompanySize.of(
       { large: 0.5192, middle: 0.2486, small: 0.2323 },
@@ -137,6 +140,7 @@ export const norway = countryModel({
       }),
       estimatedBy(method.payByOccupationUsSpread),
     ),
+    hours: withRest(table.jobs.hours.NOR, estimatedBy(method.hoursOfGroup)),
     trainingByLaw: joined(
       by.jobs.trainingByLaw.euRegulatedProfessions.of(
         { elec_trades: 0, teachers: 3, lawyers: 4, primary_teach: 3 },
@@ -651,6 +655,7 @@ export const norway = countryModel({
       ),
       method.bankLoansCompaniesEcb,
     ),
+    bankLoansWithMovingRate: estimatedBy(method.loansFollowNordic),
     loanRate: by.companies.loanRate.wbLendingRate.of(0.0588, 2025),
     cash: by.companies.cash.oecdFinBs.of(0.2255, 2025),
     profitsOwnedAbroad: by.companies.profitsOwnedAbroad.of(0.0894, 2023, {
@@ -735,6 +740,7 @@ export const norway = countryModel({
       at: 'IMF Global Debt Database GDD, F3T4_S14_POGDP_PT (household loans and debt securities, % of GDP): all household debt 0.88616 of GDP, times one minus the share of home loans',
       note: 'Loans for homes are 83.9% of loans to households from banks and other lenders at home, secured on a home (Statistics Norway, table 08101), 2025-12',
     }),
+    loansWithMovingRate: estimatedBy(method.loansFollowNordic),
     shortOfMoney: estimatedBy(method.shortOfMoneyLink),
     shortOfMoneyOweHomeLoans: estimatedBy(method.shortOfMoneyLoans),
     shortOfMoneyOweOtherLoans: estimatedBy(method.shortOfMoneyLoans),
@@ -746,8 +752,8 @@ export const norway = countryModel({
     mortgagesUnpaid: by.households.mortgagesUnpaid.of(0.003, 2026),
     eatOutCheaply: estimatedBy(method.eatingOutCheapFill),
     debtService: by.households.debtService.of(0.208, 2026),
-    owns: by.households.owns.of(2.763, 2022),
-    holds: by.households.holds.of(
+    owns: by.households.owns.eurostatHouseholdBalanceSheets.of(2.763, 2022),
+    holds: by.households.holds.eurostatHouseholdBalanceSheets.of(
       {
         bonds: 0.0010468,
         business_unlisted: 0.10307,

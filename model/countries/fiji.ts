@@ -101,6 +101,7 @@ export const fiji = countryModel({
     withoutCitizenshipByGroup: estimatedBy(method.migrantsByGroup),
     ageWithoutCitizenship: estimatedBy(method.noncitizenAge),
     lowestPay: estimatedBy(method.minimumToMiddle),
+    fullTimeHours: estimatedBy(method.fullTimeHoursByBands),
     workplaces: by.work.workplaces.iloWorkplaceSize.of(
       { large: 0.2122, middle: 0.3507, small: 0.437 },
       2024,
@@ -120,6 +121,7 @@ export const fiji = countryModel({
       method.detailSplitUs,
     ),
     pay: estimatedBy(method.payByOccupationUsSpread, method.healthPayRelation),
+    hours: withRest(table.jobs.hours.FJI, estimatedBy(method.hoursOfGroup, method.hoursFill)),
     byIsco: by.jobs.byIsco.of(
       {
         '1': 18_845,
@@ -133,6 +135,24 @@ export const fiji = countryModel({
       },
       2025,
     ),
+    informalByIsco: by.jobs.informalByIsco.of(
+      {
+        '1': 0.179,
+        '2': 0.1024,
+        '3': 0.1056,
+        '4': 0.0951,
+        '5': 0.1718,
+        '6': 0.4864,
+        '7': 0.2182,
+        '8': 0.2357,
+        '9': 0.3799,
+      },
+      2024,
+      {
+        at: 'EES_TEES_SEX_IFL_OCU_NB_A, FJI, BA:1135, both sexes, informal over all, ISCO-08 major groups',
+      },
+    ),
+    stateByIsic: table.jobs.stateByIsic.FJI,
     byIsic: table.jobs.byIsic.FJI,
     payShare: estimatedBy(method.payShareByGroup),
     gdpShare: estimatedBy(method.gdpShareByGroup),

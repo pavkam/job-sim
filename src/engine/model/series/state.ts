@@ -13,6 +13,11 @@ export const STATE_CAUSES = {
       from: 'labourIncome',
       effects: ['tax_elasticity'],
     },
+    {
+      id: 'changed',
+      up: 'The state raises the tax on pay',
+      down: 'The state lowers the tax on pay',
+    },
   ],
   taxOnSpending: [
     {
@@ -55,6 +60,11 @@ export const STATE_CAUSES = {
       down: 'The rise in profits is taxed',
       only: true,
       effects: ['policy_profit_share', 'profit_tax_collected', 'policy_budget'],
+    },
+    {
+      id: 'changed',
+      up: 'The state raises the tax on profits',
+      down: 'The state lowers the tax on profits',
     },
   ],
   otherStateIncome: [
@@ -168,6 +178,11 @@ export const STATE_CAUSES = {
       down: 'People who were out of work before find new jobs',
       only: true,
       from: 'jobsCreated',
+    },
+    {
+      id: 'changed',
+      up: 'The state raises what it pays people',
+      down: 'The state cuts what it pays people',
     },
   ],
   healthCost: [

@@ -118,6 +118,7 @@ export const mozambique = countryModel({
     withoutCitizenshipByGroup: estimatedBy(method.migrantsFill),
     ageWithoutCitizenship: estimatedBy(method.noncitizenAge),
     lowestPay: estimatedBy(method.minimumToMiddle),
+    fullTimeHours: estimatedBy(method.fullTimeHoursByBands),
     payWhereTheyCameFrom: estimatedBy(method.migrantsHome),
     workWhereTheyCameFrom: estimatedBy(method.migrantsHome),
   },
@@ -130,6 +131,7 @@ export const mozambique = countryModel({
       method.detailSplitUs,
     ),
     pay: estimatedBy(method.payByOccupationUsSpread, method.healthPayRelation),
+    hours: withRest(table.jobs.hours.MOZ, estimatedBy(method.hoursOfGroup)),
     byIsco: by.jobs.byIsco.of(
       {
         '1': 51_813,
@@ -143,6 +145,25 @@ export const mozambique = countryModel({
       },
       2025,
     ),
+    informalByIsco: by.jobs.informalByIsco.of(
+      {
+        '0': 0.8858,
+        '1': 0.6575,
+        '2': 0.8645,
+        '3': 0.676,
+        '4': 0.6227,
+        '5': 0.6566,
+        '6': 0.724,
+        '7': 0.663,
+        '8': 0.6184,
+        '9': 0.8139,
+      },
+      2015,
+      {
+        at: 'EES_TEES_SEX_IFL_OCU_NB_A, MOZ, BB:8363, both sexes, informal over all, ISCO-08 major groups',
+      },
+    ),
+    stateByIsic: table.jobs.stateByIsic.MOZ,
     byIsic: table.jobs.byIsic.MOZ,
     payShare: estimatedBy(method.payShareByGroup),
     gdpShare: estimatedBy(method.gdpShareByGroup),

@@ -107,6 +107,7 @@ export const kuwait = countryModel({
     withoutCitizenshipByGroup: estimatedBy(method.migrantsFill),
     tiedToTheirJob: estimatedBy(method.jobTiedStay),
     mustLeaveWithin: estimatedBy(method.mustLeave),
+    fullTimeHours: estimatedBy(method.hoursFill),
     payWhereTheyCameFrom: estimatedBy(method.migrantsHome),
     workWhereTheyCameFrom: estimatedBy(method.migrantsHome),
   },
@@ -127,6 +128,7 @@ export const kuwait = countryModel({
       ),
     ),
     pay: estimatedBy(method.payByOccupationUsSpread, method.healthPayRelation),
+    hours: estimatedBy(method.hoursFill),
     byIsco: by.jobs.byIsco.of(
       {
         '1': 145_058,

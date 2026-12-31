@@ -131,6 +131,11 @@ describe('the data rules', () => {
     expect(at(again, 0.1176)).toBe(0.129);
     expect(at(again, 0.1291)).toBeUndefined();
     expect(at({ ...again, difference_pct: '9.7' }, 0.1176)).toBeUndefined();
+    // The same of a number read again, also where the source gives it in percent.
+    const reread = { ...again, check: 'source_reread' };
+    expect(at(reread, 0.1176)).toBe(0.129);
+    expect(at({ ...reread, second_value: '12.9' }, 0.129)).toBeUndefined();
+    expect(at({ ...reread, second_value: '12.9' }, 0.1176)).toBeCloseTo(0.129, 12);
     // Nobody publishes a second number, whatever ours is.
     expect(at({ result: 'no_second_source', seen_value: '9' }, 7.5)).toBeUndefined();
   });

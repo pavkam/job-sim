@@ -111,6 +111,7 @@ export const kyrgyzstan = countryModel({
     bornAbroadByGroup: estimatedBy(method.migrantsFill),
     withoutCitizenshipByGroup: estimatedBy(method.migrantsFill),
     ageWithoutCitizenship: estimatedBy(method.noncitizenAge),
+    fullTimeHours: estimatedBy(method.fullTimeHoursByBands),
     workplaces: withRest(
       by.work.workplaces.iloWorkplaceSize.of({ large: 0.07116 }, 2023, {
         at: 'EMP_TEMP_SEX_ECO_EST_NB, BA:496, making, building, mines and power, and market services, 2023',
@@ -128,6 +129,7 @@ export const kyrgyzstan = countryModel({
       estimatedBy(method.occupationSplitOwn, method.detailPublishedNurses, method.detailSplitUs),
     ),
     pay: estimatedBy(method.payByOccupationUsSpread, method.healthPayRelation),
+    hours: withRest(table.jobs.hours.KGZ, estimatedBy(method.hoursOfGroup, method.hoursFill)),
     byIsco: by.jobs.byIsco.of(
       {
         '1': 67_671,
@@ -141,6 +143,24 @@ export const kyrgyzstan = countryModel({
       },
       2025,
     ),
+    informalByIsco: by.jobs.informalByIsco.of(
+      {
+        '1': 0.3676,
+        '2': 0.1372,
+        '3': 0.2753,
+        '4': 0.3415,
+        '5': 0.6894,
+        '6': 0.9673,
+        '7': 0.8766,
+        '8': 0.6696,
+        '9': 0.8157,
+      },
+      2023,
+      {
+        at: 'EES_TEES_SEX_IFL_OCU_NB_A, KGZ, BA:496, both sexes, informal over all, ISCO-08 major groups',
+      },
+    ),
+    stateByIsic: table.jobs.stateByIsic.KGZ,
     byIsic: table.jobs.byIsic.KGZ,
     payShare: estimatedBy(method.payShareByGroup),
     gdpShare: estimatedBy(method.gdpShareByGroup),

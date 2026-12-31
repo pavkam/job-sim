@@ -100,6 +100,9 @@ export const cyprus = countryModel({
     mustLeaveWithin: estimatedBy(method.mustLeaveEu),
     ageWithoutCitizenship: estimatedBy(method.noncitizenAge),
     lowestPay: estimatedBy(method.minimumToMiddle),
+    fullTimeHours: by.work.fullTimeHours.of(1.035, 2025, {
+      at: 'lfsa_ewhuis, CY, 2025, employees, all occupations: full-time 41.3 over all 39.9 hours',
+    }),
     agreementsCover: by.work.agreementsCover.ilostatAgreements.of(0.433, 2016, {
       at: 'ILR_CBCT_NOC_RT_A (XX:8251), 2016',
     }),
@@ -125,6 +128,7 @@ export const cyprus = countryModel({
       estimatedBy(method.occupationSplitOwn, method.detailPublishedNurses, method.detailSplitUs),
     ),
     pay: estimatedBy(method.payByOccupationUsSpread, method.healthPayRelation),
+    hours: withRest(table.jobs.hours.CYP, estimatedBy(method.hoursOfGroup)),
     trainingByLaw: joined(
       by.jobs.trainingByLaw.euRegulatedProfessions.of(
         { teachers: 3, lawyers: 4, primary_teach: 3 },
@@ -639,8 +643,8 @@ export const cyprus = countryModel({
     cannotPayAMonthOfBasics: by.households.cannotPayAMonthOfBasics.of(0.32, 2025),
     mortgagesUnpaid: by.households.mortgagesUnpaid.of(0.015, 2026),
     eatOutCheaply: estimatedBy(method.eatingOutCheapFill),
-    owns: by.households.owns.of(4.519, 2024),
-    holds: by.households.holds.of(
+    owns: by.households.owns.eurostatHouseholdBalanceSheets.of(4.519, 2024),
+    holds: by.households.holds.eurostatHouseholdBalanceSheets.of(
       {
         bonds: 0.013122,
         business_unlisted: 0.058065,

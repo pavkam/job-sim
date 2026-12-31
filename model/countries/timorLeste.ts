@@ -96,6 +96,7 @@ export const timorLeste = countryModel({
     withoutCitizenshipByGroup: estimatedBy(method.migrantsByGroup),
     ageWithoutCitizenship: estimatedBy(method.noncitizenAge),
     lowestPay: estimatedBy(method.minimumToMiddle),
+    fullTimeHours: estimatedBy(method.fullTimeHoursByBands),
     payWhereTheyCameFrom: estimatedBy(method.migrantsHome),
     workWhereTheyCameFrom: estimatedBy(method.migrantsHome),
   },
@@ -114,6 +115,7 @@ export const timorLeste = countryModel({
       ),
     ),
     pay: estimatedBy(method.payByOccupationUsSpread, method.healthPayRelation),
+    hours: withRest(table.jobs.hours.TLS, estimatedBy(method.hoursOfGroup, method.hoursFill)),
     byIsco: by.jobs.byIsco.of(
       {
         '1': 331,
@@ -127,6 +129,23 @@ export const timorLeste = countryModel({
       },
       2025,
     ),
+    informalByIsco: by.jobs.informalByIsco.of(
+      {
+        '1': 0.7296,
+        '2': 0.3862,
+        '3': 0.5069,
+        '5': 0.6791,
+        '6': 0.7662,
+        '7': 0.8704,
+        '8': 0.8038,
+        '9': 0.8117,
+      },
+      2021,
+      {
+        at: 'EES_TEES_SEX_IFL_OCU_NB_A, TLS, BA:3050, both sexes, informal over all, ISCO-08 major groups',
+      },
+    ),
+    stateByIsic: table.jobs.stateByIsic.TLS,
     byIsic: table.jobs.byIsic.TLS,
     payShare: estimatedBy(method.payShareByGroup),
     gdpShare: estimatedBy(method.gdpShareByGroup),

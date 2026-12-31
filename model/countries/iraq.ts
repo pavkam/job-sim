@@ -111,6 +111,7 @@ export const iraq = countryModel({
     bornAbroadByGroup: estimatedBy(method.migrantsByGroup),
     withoutCitizenshipByGroup: estimatedBy(method.migrantsByGroup),
     ageWithoutCitizenship: estimatedBy(method.noncitizenAge),
+    fullTimeHours: estimatedBy(method.fullTimeHoursByBands),
     payWhereTheyCameFrom: estimatedBy(method.migrantsHome),
     workWhereTheyCameFrom: estimatedBy(method.migrantsHome),
   },
@@ -121,6 +122,7 @@ export const iraq = countryModel({
       estimatedBy(method.occupationSplitOwn, method.detailPublishedNurses, method.detailSplitUs),
     ),
     pay: estimatedBy(method.payByOccupationUsSpread, method.healthPayRelation),
+    hours: withRest(table.jobs.hours.IRQ, estimatedBy(method.hoursOfGroup)),
     byIsco: by.jobs.byIsco.of(
       {
         '1': 93_937,
@@ -134,6 +136,25 @@ export const iraq = countryModel({
       },
       2025,
     ),
+    informalByIsco: by.jobs.informalByIsco.of(
+      {
+        '0': 0.1189,
+        '1': 0.4494,
+        '2': 0.2097,
+        '3': 0.43,
+        '4': 0.2886,
+        '5': 0.4881,
+        '6': 0.9486,
+        '7': 0.9691,
+        '8': 0.783,
+        '9': 0.818,
+      },
+      2021,
+      {
+        at: 'EES_TEES_SEX_IFL_OCU_NB_A, IRQ, BA:16073, both sexes, informal over all, ISCO-08 major groups',
+      },
+    ),
+    stateByIsic: table.jobs.stateByIsic.IRQ,
     byIsic: table.jobs.byIsic.IRQ,
     payShare: estimatedBy(method.payShareByGroup),
     gdpShare: estimatedBy(method.gdpShareByGroup),

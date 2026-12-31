@@ -97,6 +97,7 @@ export const botswana = countryModel({
     bornAbroadByGroup: estimatedBy(method.migrantsFill),
     withoutCitizenshipByGroup: estimatedBy(method.migrantsByGroup),
     ageWithoutCitizenship: estimatedBy(method.noncitizenAge),
+    fullTimeHours: estimatedBy(method.fullTimeHoursByBands),
     agreementsCover: by.work.agreementsCover.ilostatAgreements.of(0.345, 2020, {
       at: 'ILR_CBCT_NOC_RT_A (XX:16046), 2020',
     }),
@@ -112,6 +113,7 @@ export const botswana = countryModel({
       method.detailSplitUs,
     ),
     pay: estimatedBy(method.payByOccupationUsSpread, method.healthPayRelation),
+    hours: withRest(table.jobs.hours.BWA, estimatedBy(method.hoursFill, method.hoursOfGroup)),
     byIsco: by.jobs.byIsco.of(
       {
         '1': 51_641,
@@ -125,6 +127,23 @@ export const botswana = countryModel({
       },
       2025,
     ),
+    informalByIsco: by.jobs.informalByIsco.of(
+      {
+        '1': 0.6072,
+        '2': 0.2784,
+        '3': 0.4301,
+        '4': 0.6081,
+        '5': 0.7166,
+        '7': 0.722,
+        '8': 0.6722,
+        '9': 0.921,
+      },
+      2024,
+      {
+        at: 'EES_TEES_SEX_IFL_OCU_NB_A, BWA, BX:15710, both sexes, informal over all, ISCO-08 major groups',
+      },
+    ),
+    stateByIsic: table.jobs.stateByIsic.BWA,
     byIsic: table.jobs.byIsic.BWA,
     payShare: estimatedBy(method.payShareByGroup),
     gdpShare: estimatedBy(method.gdpShareByGroup),

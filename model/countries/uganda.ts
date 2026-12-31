@@ -116,6 +116,7 @@ export const uganda = countryModel({
     withoutCitizenshipByGroup: estimatedBy(method.migrantsByGroup),
     ageWithoutCitizenship: estimatedBy(method.noncitizenAge),
     lowestPay: estimatedBy(method.minimumToMiddle),
+    fullTimeHours: estimatedBy(method.fullTimeHoursByBands),
     agreementsCover: by.work.agreementsCover.ilostatAgreements.of(0.302, 2019, {
       at: 'ILR_CBCT_NOC_RT_A (XX:16060), 2019',
     }),
@@ -144,6 +145,7 @@ export const uganda = countryModel({
       ),
     ),
     pay: estimatedBy(method.payByOccupationUsSpread, method.healthPayRelation),
+    hours: withRest(table.jobs.hours.UGA, estimatedBy(method.hoursOfGroup)),
     byIsco: by.jobs.byIsco.of(
       {
         '1': 146_552,
@@ -156,6 +158,44 @@ export const uganda = countryModel({
         '96': 15_220_161,
       },
       2025,
+    ),
+    informalByIsco: by.jobs.informalByIsco.of(
+      {
+        '0': 0.2879,
+        '1': 0.3785,
+        '2': 0.3983,
+        '3': 0.5125,
+        '4': 0.4721,
+        '5': 0.7927,
+        '6': 0.9852,
+        '7': 0.9533,
+        '8': 0.8846,
+        '9': 0.9658,
+      },
+      2021,
+      {
+        at: 'EES_TEES_SEX_IFL_OCU_NB_A, UGA, BA:13047, both sexes, informal over all, ISCO-08 major groups',
+      },
+    ),
+    stateByIsic: by.jobs.stateByIsic.of(
+      {
+        B: 0,
+        C: 0,
+        H: 0,
+        I: 0,
+        K: 0,
+        L: 0,
+        N: 0.0864,
+        O: 0.9026,
+        P: 0.6144,
+        Q: 0.3704,
+        S: 0,
+        T: 0,
+      },
+      2021,
+      {
+        at: 'EMP_TEMP_SEX_ECO_INS_NB_A, UGA, BA:13047, both sexes, public over all, ISIC rev. 4 sections',
+      },
     ),
     byIsic: table.jobs.byIsic.UGA,
     payShare: estimatedBy(method.payShareByGroup),

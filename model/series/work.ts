@@ -175,6 +175,12 @@ export const findWorkInAMonth = measures(
   'Eurostat lfsi_long_q, wstatus=UNE_EMP, unit=PC_UNE, s_adj=SA, sex=T, mean of last 4 quarters (quarterly 30.3%)',
   { error: noneKnown, note: note.jobFindingRate3, method: method.jobFindingQuarterToMonth },
 );
+export const fullTimeHours = measures(
+  'ratio',
+  from.eurostatUsualHours,
+  'lfsa_ewhuis, AT, {year}, employees, all occupations: full-time 40.6 over all 34.8 hours',
+  { error: noneKnown, method: method.fullTimeHours },
+);
 export const worry = measures(
   'share',
   from.eurostatEiBscoM,

@@ -102,6 +102,9 @@ export const turkey = countryModel({
     withoutCitizenshipByGroup: estimatedBy(method.migrantsFill),
     ageWithoutCitizenship: estimatedBy(method.noncitizenAge),
     lowestPay: by.work.lowestPay.oecdMinimumWage.of(0.472, 2025),
+    fullTimeHours: by.work.fullTimeHours.of(1.051, 2025, {
+      at: 'lfsa_ewhuis, TR, 2025, employees, all occupations: full-time 47.2 over all 44.9 hours',
+    }),
     agreementsCover: by.work.agreementsCover.oecdAgreements.of(0.153, 2025),
     workplaces: by.work.workplaces.oecdCompanySize.of(
       { large: 0.4522, middle: 0.19, small: 0.3578 },
@@ -127,6 +130,7 @@ export const turkey = countryModel({
       by.jobs.pay.of({ doctors: 2.42, nurses: 0.96 }, 2023),
       estimatedBy(method.payByOccupationUsSpread),
     ),
+    hours: withRest(table.jobs.hours.TUR, estimatedBy(method.hoursOfGroup, method.hoursFill)),
     byIsco: by.jobs.byIsco.of(
       {
         '1': 1_929_758,
@@ -140,6 +144,24 @@ export const turkey = countryModel({
       },
       2025,
     ),
+    informalByIsco: by.jobs.informalByIsco.of(
+      {
+        '1': 0.0106,
+        '2': 0.0117,
+        '3': 0.0328,
+        '4': 0.0191,
+        '5': 0.212,
+        '6': 0.4991,
+        '7': 0.1671,
+        '8': 0.0806,
+        '9': 0.2279,
+      },
+      2025,
+      {
+        at: 'EES_TEES_SEX_IFL_OCU_NB_A, TUR, BA:622, both sexes, informal over all, ISCO-08 major groups',
+      },
+    ),
+    stateByIsic: table.jobs.stateByIsic.TUR,
     byIsic: table.jobs.byIsic.TUR,
     payShare: estimatedBy(method.payShareByGroup),
     gdpShare: estimatedBy(method.gdpShareByGroup),

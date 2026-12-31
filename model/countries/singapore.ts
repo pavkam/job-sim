@@ -6,6 +6,7 @@ import {
   joined,
   measured,
   months,
+  ofGdp,
   share,
   words,
   years,
@@ -165,6 +166,7 @@ export const singapore = countryModel({
     mustLeaveWithin: estimatedBy(method.mustLeave),
     ageWithoutCitizenship: estimatedBy(method.noncitizenAge),
     lowestPay: by.work.lowestPay.iloMinimumWageGuide.of(0, 2015),
+    fullTimeHours: estimatedBy(method.hoursFill),
     agreementsCover: by.work.agreementsCover.ilostatAgreements.of(0.181, 2012, {
       at: 'ILR_CBCT_NOC_RT_A (XX:8299), 2012',
     }),
@@ -178,6 +180,7 @@ export const singapore = countryModel({
       estimatedBy(method.occupationSplitOwn, method.detailPublishedNurses, method.detailSplitUs),
     ),
     pay: estimatedBy(method.payByOccupationUsSpread, method.healthPayRelation),
+    hours: estimatedBy(method.hoursFill),
     byIsco: by.jobs.byIsco.of(
       {
         '1': 609_333,
@@ -191,6 +194,7 @@ export const singapore = countryModel({
       },
       2025,
     ),
+    stateByIsic: table.jobs.stateByIsic.SGP,
     byIsic: table.jobs.byIsic.SGP,
     payShare: estimatedBy(method.payShareByGroup),
     gdpShare: estimatedBy(method.gdpShareByGroup),
@@ -648,6 +652,34 @@ export const singapore = countryModel({
     becomesShortOfMoney: estimatedBy(method.becomesShortElsewhere),
     mortgagesUnpaid: estimatedBy(method.mortgageNplFromBankNpl),
     eatOutCheaply: estimatedBy(method.eatingOutCheapFill),
+    owns: measured(
+      ofGdp(4.69),
+      from.singstatHouseholdSheet.at(
+        'Table M700981, end of 4Q 2025, over World Bank NY.GDP.MKTP.CN, 2025',
+        2025,
+        note.householdWealth,
+      ),
+      method.wealthLarge,
+    ),
+    holds: withRest(
+      measured(
+        share({
+          business_unlisted: 0.01199,
+          deposits: 0.1899,
+          equity_listed: 0.0996,
+          housing: 0.4288,
+          pensions: 0.2697,
+        }),
+        from.singstatHouseholdSheet.at('Table M700981, end of 4Q 2025', 2025, {
+          equity_listed:
+            'Investment funds are counted here although some hold bonds. The office counts bonds together with shares. So nothing stands under bonds, although people own some',
+          housing: 'Flats of the state housing board are in it',
+          rest: '',
+        }),
+        method.wealthLarge,
+      ),
+      estimatedBy(method.wealthLargeSplit),
+    ),
     publicHousing: measured(
       share(0.757),
       from.hdbKeystats2026.at(

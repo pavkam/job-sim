@@ -109,6 +109,7 @@ export const kazakhstan = countryModel({
     bornAbroadByGroup: estimatedBy(method.migrantsFill),
     withoutCitizenshipByGroup: estimatedBy(method.migrantsFill),
     ageWithoutCitizenship: estimatedBy(method.noncitizenAge),
+    fullTimeHours: estimatedBy(method.fullTimeHoursByBands),
     agreementsCover: by.work.agreementsCover.ilostatAgreements.of(0.747, 2012, {
       at: 'ILR_CBCT_NOC_RT_A (BA:632), 2012',
     }),
@@ -124,6 +125,7 @@ export const kazakhstan = countryModel({
       method.detailSplitUs,
     ),
     pay: estimatedBy(method.payByOccupationUsSpread, method.healthPayRelation),
+    hours: estimatedBy(method.hoursOfGroup),
     byIsco: by.jobs.byIsco.of(
       {
         '1': 519_108,

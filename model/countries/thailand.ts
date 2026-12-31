@@ -122,6 +122,7 @@ export const thailand = countryModel({
     withoutCitizenshipByGroup: estimatedBy(method.migrantsByGroup),
     ageWithoutCitizenship: estimatedBy(method.noncitizenAge),
     lowestPay: estimatedBy(method.minimumToMiddle),
+    fullTimeHours: estimatedBy(method.fullTimeHoursByBands),
     agreementsCover: by.work.agreementsCover.ilostatAgreements.of(0.011, 2020, {
       at: 'ILR_CBCT_NOC_RT_A (EB:1704), 2020',
     }),
@@ -135,6 +136,7 @@ export const thailand = countryModel({
       estimatedBy(method.occupationSplitOwn, method.detailPublishedNurses, method.detailSplitUs),
     ),
     pay: estimatedBy(method.payByOccupationUsSpread, method.healthPayRelation),
+    hours: withRest(table.jobs.hours.THA, estimatedBy(method.hoursOfGroup)),
     byIsco: by.jobs.byIsco.of(
       {
         '1': 1_337_637,
@@ -148,6 +150,25 @@ export const thailand = countryModel({
       },
       2025,
     ),
+    informalByIsco: by.jobs.informalByIsco.of(
+      {
+        '0': 0.9873,
+        '1': 0.4198,
+        '2': 0.5483,
+        '3': 0.2238,
+        '4': 0.2771,
+        '5': 0.4127,
+        '6': 0.8274,
+        '7': 0.44,
+        '8': 0.1673,
+        '9': 0.5997,
+      },
+      2024,
+      {
+        at: 'EES_TEES_SEX_IFL_OCU_NB_A, THA, BX:14100, both sexes, informal over all, ISCO-08 major groups',
+      },
+    ),
+    stateByIsic: table.jobs.stateByIsic.THA,
     byIsic: table.jobs.byIsic.THA,
     payShare: estimatedBy(method.payShareByGroup),
     gdpShare: estimatedBy(method.gdpShareByGroup),

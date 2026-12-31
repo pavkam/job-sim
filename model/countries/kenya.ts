@@ -113,6 +113,7 @@ export const kenya = countryModel({
     bornAbroadByGroup: estimatedBy(method.migrantsFill),
     withoutCitizenshipByGroup: estimatedBy(method.migrantsFill),
     ageWithoutCitizenship: estimatedBy(method.noncitizenAge),
+    fullTimeHours: estimatedBy(method.fullTimeHoursByBands),
     agreementsCover: by.work.agreementsCover.ilostatAgreements.of(0.097, 2019, {
       at: 'ILR_CBCT_NOC_RT_A (XX:16051), 2019',
     }),
@@ -139,6 +140,7 @@ export const kenya = countryModel({
       estimatedBy(method.occupationSplitOwn, method.detailPublishedNurses, method.detailSplitUs),
     ),
     pay: estimatedBy(method.payByOccupationUsSpread, method.healthPayRelation),
+    hours: withRest(table.jobs.hours.KEN, estimatedBy(method.hoursOfGroup, method.hoursFill)),
     byIsco: by.jobs.byIsco.of(
       {
         '1': 2_097_939,
@@ -152,6 +154,25 @@ export const kenya = countryModel({
       },
       2025,
     ),
+    informalByIsco: by.jobs.informalByIsco.of(
+      {
+        '0': 0.3473,
+        '1': 0.3036,
+        '2': 0.2707,
+        '3': 0.3864,
+        '4': 0.1274,
+        '5': 0.6514,
+        '6': 0.9236,
+        '7': 0.859,
+        '8': 0.6205,
+        '9': 0.8511,
+      },
+      2019,
+      {
+        at: 'EES_TEES_SEX_IFL_OCU_NB_A, KEN, BX:3465, both sexes, informal over all, ISCO-08 major groups',
+      },
+    ),
+    stateByIsic: table.jobs.stateByIsic.KEN,
     byIsic: table.jobs.byIsic.KEN,
     payShare: estimatedBy(method.payShareByGroup),
     gdpShare: estimatedBy(method.gdpShareByGroup),

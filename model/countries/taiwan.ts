@@ -99,11 +99,13 @@ export const taiwan = countryModel({
     bornAbroadByGroup: estimatedBy(method.migrantsFill),
     withoutCitizenshipByGroup: estimatedBy(method.migrantsFill),
     ageWithoutCitizenship: estimatedBy(method.noncitizenAge),
+    fullTimeHours: estimatedBy(method.hoursFill),
   },
 
   jobs: {
     workers: estimatedBy(method.occupationSplitCluster, method.detailSplitUs),
     pay: estimatedBy(method.payByOccupationUsSpread, method.healthPayRelation),
+    hours: estimatedBy(method.hoursFill),
     byIsco: by.jobs.byIsco.of(
       {
         '1': 385_588,
@@ -473,6 +475,36 @@ export const taiwan = countryModel({
     becomesShortOfMoney: estimatedBy(method.becomesShortElsewhere),
     mortgagesUnpaid: estimatedBy(method.taiwanFromPeers),
     eatOutCheaply: estimatedBy(method.eatingOutCheapFill),
+    owns: measured(
+      ofGdp(6.98),
+      from.dgbasNationalWealth.at(
+        'Statistics on national wealth, table 4, households, end of 2024, over DGBAS National Statistics Database A018102030, 2024',
+        2024,
+        'What people own abroad, 0.6 years of what the country makes, is published in one number and left out. Land counts at the value that the state sets, raised to market prices as far as the office does so. Farmland is in it. Before debts',
+      ),
+      method.wealthLarge,
+    ),
+    holds: measured(
+      share({
+        bonds: 0.003493,
+        business_unlisted: 0.06546,
+        deposits: 0.2605,
+        equity_listed: 0.1408,
+        housing: 0.3067,
+        pensions: 0.2231,
+      }),
+      from.dgbasNationalWealth.at(
+        'Statistics on national wealth, table 4, households, end of 2024',
+        2024,
+        {
+          equity_listed: 'Investment funds are counted here although some hold bonds',
+          housing:
+            'Land counts at the value that the state sets, raised to market prices as far as the office does so. Farmland is in it',
+          rest: '',
+        },
+      ),
+      method.wealthLarge,
+    ),
     rent: estimatedBy(method.actualRentTotal),
     rentByIncome: estimatedBy(method.actualRentFilled),
     homes: estimatedBy(method.tenantsFilled),

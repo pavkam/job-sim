@@ -116,6 +116,7 @@ export const barbados = countryModel({
     withoutCitizenshipByGroup: estimatedBy(method.migrantsByGroup),
     ageWithoutCitizenship: estimatedBy(method.noncitizenAge),
     lowestPay: estimatedBy(method.minimumToMiddle),
+    fullTimeHours: estimatedBy(method.hoursFill),
     payWhereTheyCameFrom: estimatedBy(method.migrantsHome),
     workWhereTheyCameFrom: estimatedBy(method.migrantsHome),
   },
@@ -132,6 +133,7 @@ export const barbados = countryModel({
       estimatedBy(method.occupationSplitOwn, method.detailPublishedNurses, method.detailSplitUs),
     ),
     pay: estimatedBy(method.payByOccupationUsSpread, method.healthPayRelation),
+    hours: estimatedBy(method.hoursFill),
     byIsco: by.jobs.byIsco.of(
       {
         '1': 15_437,
@@ -145,6 +147,24 @@ export const barbados = countryModel({
       },
       2025,
     ),
+    informalByIsco: by.jobs.informalByIsco.of(
+      {
+        '1': 0.2458,
+        '2': 0.5238,
+        '3': 0.488,
+        '4': 0.4791,
+        '5': 0.7484,
+        '6': 0.8653,
+        '7': 0.7471,
+        '8': 0.7935,
+        '9': 0.7881,
+      },
+      2016,
+      {
+        at: 'EES_TEES_SEX_IFL_OCU_NB_A, BRB, BB:15690, both sexes, informal over all, ISCO-08 major groups',
+      },
+    ),
+    stateByIsic: table.jobs.stateByIsic.BRB,
     byIsic: table.jobs.byIsic.BRB,
     payShare: estimatedBy(method.payShareByGroup),
     gdpShare: estimatedBy(method.gdpShareByGroup),

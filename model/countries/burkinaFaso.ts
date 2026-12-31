@@ -110,6 +110,7 @@ export const burkinaFaso = countryModel({
     withoutCitizenshipByGroup: estimatedBy(method.migrantsByGroup),
     ageWithoutCitizenship: estimatedBy(method.noncitizenAge),
     lowestPay: estimatedBy(method.minimumToMiddle),
+    fullTimeHours: estimatedBy(method.fullTimeHoursByBands),
     workplaces: by.work.workplaces.iloWorkplaceSize.of(
       { large: 0.009725, middle: 0.02862, small: 0.9617 },
       2023,
@@ -134,6 +135,7 @@ export const burkinaFaso = countryModel({
       estimatedBy(method.occupationSplitOwn, method.detailPublishedNurses, method.detailSplitUs),
     ),
     pay: estimatedBy(method.payByOccupationUsSpread, method.healthPayRelation),
+    hours: withRest(table.jobs.hours.BFA, estimatedBy(method.hoursOfGroup)),
     byIsco: by.jobs.byIsco.of(
       {
         '1': 172_780,
@@ -147,6 +149,25 @@ export const burkinaFaso = countryModel({
       },
       2025,
     ),
+    informalByIsco: by.jobs.informalByIsco.of(
+      {
+        '0': 0.412,
+        '1': 0.6518,
+        '2': 0.6233,
+        '3': 0.785,
+        '4': 0.7479,
+        '5': 0.8953,
+        '6': 1,
+        '7': 0.9735,
+        '8': 0.9105,
+        '9': 0.9591,
+      },
+      2025,
+      {
+        at: 'EES_TEES_SEX_IFL_OCU_NB_A, BFA, BA:904, both sexes, informal over all, ISCO-08 major groups',
+      },
+    ),
+    stateByIsic: table.jobs.stateByIsic.BFA,
     byIsic: table.jobs.byIsic.BFA,
     payShare: estimatedBy(method.payShareByGroup),
     gdpShare: estimatedBy(method.gdpShareByGroup),

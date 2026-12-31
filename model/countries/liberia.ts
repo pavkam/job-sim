@@ -102,6 +102,7 @@ export const liberia = countryModel({
     withoutCitizenshipByGroup: estimatedBy(method.migrantsByGroup),
     ageWithoutCitizenship: estimatedBy(method.noncitizenAge),
     lowestPay: estimatedBy(method.minimumToMiddle),
+    fullTimeHours: estimatedBy(method.fullTimeHoursByBands),
     workplaces: by.work.workplaces.iloWorkplaceSize.of(
       { large: 0.08846, middle: 0.06497, small: 0.8466 },
       2017,
@@ -137,6 +138,7 @@ export const liberia = countryModel({
       ),
     ),
     pay: estimatedBy(method.payByOccupationUsSpread, method.healthPayRelation),
+    hours: estimatedBy(method.hoursOfGroup, method.hoursFill),
     byIsco: by.jobs.byIsco.of(
       {
         '1': 74_933,
@@ -149,6 +151,30 @@ export const liberia = countryModel({
         '96': 679_196,
       },
       2025,
+    ),
+    informalByIsco: by.jobs.informalByIsco.of(
+      { '1': 0.5951, '2': 0.6283, '3': 0.592, '4': 0.4878, '5': 0.7107, '7': 0.9511, '9': 0.782 },
+      2017,
+      {
+        at: 'EES_TEES_SEX_IFL_OCU_NB_A, LBR, BA:16, both sexes, informal over all, ISCO-08 major groups',
+      },
+    ),
+    stateByIsic: by.jobs.stateByIsic.of(
+      {
+        A: 0.0631,
+        B: 0,
+        G: 0.0322,
+        H: 0.1423,
+        M: 0.488,
+        N: 0.3769,
+        O: 0.7255,
+        P: 0.4434,
+        Q: 0.5432,
+      },
+      2017,
+      {
+        at: 'EMP_TEMP_SEX_ECO_INS_NB_A, LBR, BA:16, both sexes, public over all, ISIC rev. 4 sections',
+      },
     ),
     byIsic: table.jobs.byIsic.LBR,
     payShare: estimatedBy(method.payShareByGroup),

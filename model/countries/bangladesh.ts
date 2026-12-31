@@ -99,6 +99,7 @@ export const bangladesh = countryModel({
     withoutCitizenshipByGroup: estimatedBy(method.migrantsFill),
     ageWithoutCitizenship: estimatedBy(method.noncitizenAge),
     lowestPay: estimatedBy(method.minimumToMiddle),
+    fullTimeHours: estimatedBy(method.fullTimeHoursByBands),
     agreementsCover: by.work.agreementsCover.ilostatAgreements.of(0.016, 2020, {
       at: 'ILR_CBCT_NOC_RT_A (XX:16045), 2020',
     }),
@@ -120,6 +121,7 @@ export const bangladesh = countryModel({
       estimatedBy(method.occupationSplitOwn, method.detailPublishedNurses, method.detailSplitUs),
     ),
     pay: estimatedBy(method.payByOccupationUsSpread, method.healthPayRelation),
+    hours: withRest(table.jobs.hours.BGD, estimatedBy(method.hoursOfGroup)),
     byIsco: by.jobs.byIsco.of(
       {
         '1': 946_108,
@@ -133,6 +135,25 @@ export const bangladesh = countryModel({
       },
       2025,
     ),
+    informalByIsco: by.jobs.informalByIsco.of(
+      {
+        '0': 0.1086,
+        '1': 0.7043,
+        '2': 0.6356,
+        '3': 0.7802,
+        '4': 0.5668,
+        '5': 0.8666,
+        '6': 0.9469,
+        '7': 0.9668,
+        '8': 0.973,
+        '9': 0.9774,
+      },
+      2024,
+      {
+        at: 'EES_TEES_SEX_IFL_OCU_NB_A, BGD, BA:673, both sexes, informal over all, ISCO-08 major groups',
+      },
+    ),
+    stateByIsic: table.jobs.stateByIsic.BGD,
     byIsic: table.jobs.byIsic.BGD,
     payShare: estimatedBy(method.payShareByGroup),
     gdpShare: estimatedBy(method.gdpShareByGroup),

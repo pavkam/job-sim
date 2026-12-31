@@ -120,6 +120,7 @@ export const usa = countryModel({
     ),
     ageWithoutCitizenship: estimatedBy(method.noncitizenAge),
     lowestPay: by.work.lowestPay.oecdMinimumWage.of(0.241, 2025),
+    fullTimeHours: estimatedBy(method.fullTimeHoursByBands),
     agreementsCover: by.work.agreementsCover.oecdAgreements.of(0.112, 2025),
     workplaces: measured(
       share({ large: 0.7438, middle: 0.1596, small: 0.09655 }),
@@ -182,6 +183,7 @@ export const usa = countryModel({
       estimatedBy(method.occupationSplitOwn),
     ),
     pay: withRest(table.jobs.pay.USA, estimatedBy(method.oewsArmed)),
+    hours: withRest(table.jobs.hours.USA, estimatedBy(method.hoursFill, method.hoursOfGroup)),
     trainingByLaw: withRest(
       measured(
         years({ care_personal: 0.0361 }),
@@ -207,6 +209,7 @@ export const usa = countryModel({
       },
       2025,
     ),
+    stateByIsic: table.jobs.stateByIsic.USA,
     byIsic: table.jobs.byIsic.USA,
     payShare: estimatedBy(method.payShareByGroup),
     gdpShare: estimatedBy(method.gdpShareByGroup),
@@ -717,6 +720,7 @@ export const usa = countryModel({
   companies: {
     debt: by.companies.debt.of(0.7377, 2024),
     bankLoans: estimatedBy(method.bankLoansCompaniesCredit),
+    bankLoansWithMovingRate: estimatedBy(method.companyLoansFollow),
     loanRate: by.companies.loanRate.wbLendingRate.of(0.0325, 2021),
     cash: by.companies.cash.oecdFinBs.of(0.1775, 2025),
     profitsOwnedAbroad: by.companies.profitsOwnedAbroad.of(0.042, 2023, {

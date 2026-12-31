@@ -104,6 +104,7 @@ export const namibia = countryModel({
     bornAbroadByGroup: estimatedBy(method.migrantsByGroup),
     withoutCitizenshipByGroup: estimatedBy(method.migrantsByGroup),
     ageWithoutCitizenship: estimatedBy(method.noncitizenAge),
+    fullTimeHours: estimatedBy(method.fullTimeHoursByBands),
     agreementsCover: by.work.agreementsCover.ilostatAgreements.of(0.409, 2020, {
       at: 'ILR_CBCT_NOC_RT_A (XX:16053), 2020',
     }),
@@ -132,6 +133,7 @@ export const namibia = countryModel({
       ),
     ),
     pay: estimatedBy(method.payByOccupationUsSpread, method.healthPayRelation),
+    hours: estimatedBy(method.hoursFill),
     byIsco: by.jobs.byIsco.of(
       {
         '1': 79_943,
@@ -145,6 +147,7 @@ export const namibia = countryModel({
       },
       2025,
     ),
+    stateByIsic: table.jobs.stateByIsic.NAM,
     byIsic: table.jobs.byIsic.NAM,
     payShare: estimatedBy(method.payShareByGroup),
     gdpShare: estimatedBy(method.gdpShareByGroup),

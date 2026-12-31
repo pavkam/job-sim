@@ -104,6 +104,7 @@ export const nepal = countryModel({
     withoutCitizenshipByGroup: estimatedBy(method.migrantsFill),
     ageWithoutCitizenship: estimatedBy(method.noncitizenAge),
     lowestPay: estimatedBy(method.minimumToMiddle),
+    fullTimeHours: estimatedBy(method.fullTimeHoursByBands),
     payWhereTheyCameFrom: estimatedBy(method.migrantsHome),
     workWhereTheyCameFrom: estimatedBy(method.migrantsHome),
   },
@@ -122,6 +123,7 @@ export const nepal = countryModel({
       ),
     ),
     pay: estimatedBy(method.payByOccupationUsSpread, method.healthPayRelation),
+    hours: withRest(table.jobs.hours.NPL, estimatedBy(method.hoursOfGroup)),
     byIsco: by.jobs.byIsco.of(
       {
         '1': 590_123,
@@ -135,6 +137,24 @@ export const nepal = countryModel({
       },
       2025,
     ),
+    informalByIsco: by.jobs.informalByIsco.of(
+      {
+        '1': 0.5568,
+        '2': 0.671,
+        '3': 0.6666,
+        '4': 0.6977,
+        '5': 0.888,
+        '6': 0.9204,
+        '7': 0.9683,
+        '8': 0.9054,
+        '9': 0.9711,
+      },
+      2022,
+      {
+        at: 'EES_TEES_SEX_IFL_OCU_NB_A, NPL, BB:7344, both sexes, informal over all, ISCO-08 major groups',
+      },
+    ),
+    stateByIsic: table.jobs.stateByIsic.NPL,
     byIsic: table.jobs.byIsic.NPL,
     payShare: estimatedBy(method.payShareByGroup),
     gdpShare: estimatedBy(method.gdpShareByGroup),

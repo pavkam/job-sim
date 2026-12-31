@@ -119,6 +119,7 @@ export const jordan = countryModel({
     withoutCitizenshipByGroup: estimatedBy(method.migrantsByGroup),
     ageWithoutCitizenship: estimatedBy(method.noncitizenAge),
     lowestPay: estimatedBy(method.minimumToMiddle),
+    fullTimeHours: estimatedBy(method.fullTimeHoursByBands),
     workplaces: by.work.workplaces.iloWorkplaceSize.of(
       { large: 0.1311, middle: 0.1042, small: 0.7647 },
       2019,
@@ -145,6 +146,7 @@ export const jordan = countryModel({
       ),
     ),
     pay: estimatedBy(method.payByOccupationUsSpread, method.healthPayRelation),
+    hours: withRest(table.jobs.hours.JOR, estimatedBy(method.hoursOfGroup, method.hoursFill)),
     byIsco: by.jobs.byIsco.of(
       {
         '1': 5633,
@@ -158,6 +160,23 @@ export const jordan = countryModel({
       },
       2025,
     ),
+    informalByIsco: by.jobs.informalByIsco.of(
+      {
+        '2': 0.05,
+        '3': 0.1155,
+        '4': 0.1314,
+        '5': 0.7084,
+        '6': 0.9715,
+        '7': 0.7621,
+        '8': 0.4471,
+        '9': 0.7349,
+      },
+      2025,
+      {
+        at: 'EES_TEES_SEX_IFL_OCU_NB_A, JOR, BA:682, both sexes, informal over all, ISCO-08 major groups',
+      },
+    ),
+    stateByIsic: table.jobs.stateByIsic.JOR,
     byIsic: table.jobs.byIsic.JOR,
     payShare: estimatedBy(method.payShareByGroup),
     gdpShare: estimatedBy(method.gdpShareByGroup),

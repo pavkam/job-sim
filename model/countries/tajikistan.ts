@@ -89,6 +89,7 @@ export const tajikistan = countryModel({
     bornAbroadByGroup: estimatedBy(method.migrantsFill),
     withoutCitizenshipByGroup: estimatedBy(method.migrantsByGroup),
     ageWithoutCitizenship: estimatedBy(method.noncitizenAge),
+    fullTimeHours: estimatedBy(method.fullTimeHoursByBands),
     payWhereTheyCameFrom: estimatedBy(method.migrantsHome),
     workWhereTheyCameFrom: estimatedBy(method.migrantsHome),
   },
@@ -107,6 +108,7 @@ export const tajikistan = countryModel({
       ),
     ),
     pay: estimatedBy(method.payByOccupationUsSpread, method.healthPayRelation),
+    hours: withRest(table.jobs.hours.TJK, estimatedBy(method.hoursOfGroup)),
     byIsco: by.jobs.byIsco.of(
       {
         '1': 102_098,
@@ -120,6 +122,14 @@ export const tajikistan = countryModel({
       },
       2025,
     ),
+    informalByIsco: by.jobs.informalByIsco.of(
+      { '2': 0.0582, '3': 0.2451, '5': 0.5235, '6': 0.4306, '7': 0.7633, '8': 0.3948, '9': 0.6332 },
+      2016,
+      {
+        at: 'EES_TEES_SEX_IFL_OCU_NB_A, TJK, BA:498, both sexes, informal over all, ISCO-08 major groups',
+      },
+    ),
+    stateByIsic: table.jobs.stateByIsic.TJK,
     byIsic: table.jobs.byIsic.TJK,
     payShare: estimatedBy(method.payShareByGroup),
     gdpShare: estimatedBy(method.gdpShareByGroup),

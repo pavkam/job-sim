@@ -115,6 +115,7 @@ export const benin = countryModel({
     withoutCitizenshipByGroup: estimatedBy(method.migrantsByGroup),
     ageWithoutCitizenship: estimatedBy(method.noncitizenAge),
     lowestPay: estimatedBy(method.minimumToMiddle),
+    fullTimeHours: estimatedBy(method.hoursFill),
     payWhereTheyCameFrom: estimatedBy(method.migrantsHome),
     workWhereTheyCameFrom: estimatedBy(method.migrantsHome),
   },
@@ -131,6 +132,7 @@ export const benin = countryModel({
       estimatedBy(method.occupationSplitOwn, method.detailPublishedNurses, method.detailSplitUs),
     ),
     pay: estimatedBy(method.payByOccupationUsSpread, method.healthPayRelation),
+    hours: estimatedBy(method.hoursFill),
     byIsco: by.jobs.byIsco.of(
       {
         '1': 43_480,
@@ -144,6 +146,24 @@ export const benin = countryModel({
       },
       2025,
     ),
+    informalByIsco: by.jobs.informalByIsco.of(
+      {
+        '1': 0.4888,
+        '2': 0.5422,
+        '3': 0.739,
+        '4': 0.4666,
+        '5': 0.9421,
+        '6': 1,
+        '7': 0.9768,
+        '8': 0.9077,
+        '9': 0.9383,
+      },
+      2022,
+      {
+        at: 'EES_TEES_SEX_IFL_OCU_NB_A, BEN, BB:426, both sexes, informal over all, ISCO-08 major groups',
+      },
+    ),
+    stateByIsic: table.jobs.stateByIsic.BEN,
     byIsic: table.jobs.byIsic.BEN,
     payShare: estimatedBy(method.payShareByGroup),
     gdpShare: estimatedBy(method.gdpShareByGroup),

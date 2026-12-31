@@ -95,6 +95,7 @@ export const jamaica = countryModel({
     withoutCitizenshipByGroup: estimatedBy(method.migrantsFill),
     ageWithoutCitizenship: estimatedBy(method.noncitizenAge),
     lowestPay: estimatedBy(method.minimumToMiddle),
+    fullTimeHours: estimatedBy(method.fullTimeHoursByBands),
     workplaces: withRest(
       by.work.workplaces.iloWorkplaceSize.of({ large: 0.2254 }, 2024, {
         at: 'EMP_TEMP_SEX_ECO_EST_NB, BA:65, making, building, mines and power, and market services, 2024',
@@ -118,6 +119,7 @@ export const jamaica = countryModel({
       estimatedBy(method.occupationSplitOwn, method.detailPublishedNurses, method.detailSplitUs),
     ),
     pay: estimatedBy(method.payByOccupationUsSpread, method.healthPayRelation),
+    hours: withRest(table.jobs.hours.JAM, estimatedBy(method.hoursOfGroup)),
     byIsco: by.jobs.byIsco.of(
       {
         '1': 98_507,
@@ -131,6 +133,24 @@ export const jamaica = countryModel({
       },
       2025,
     ),
+    informalByIsco: by.jobs.informalByIsco.of(
+      {
+        '1': 0.1232,
+        '2': 0.1092,
+        '3': 0.1892,
+        '4': 0.1889,
+        '5': 0.4034,
+        '6': 0.7375,
+        '7': 0.761,
+        '8': 0.5348,
+        '9': 0.6622,
+      },
+      2024,
+      {
+        at: 'EES_TEES_SEX_IFL_OCU_NB_A, JAM, BA:65, both sexes, informal over all, ISCO-08 major groups',
+      },
+    ),
+    stateByIsic: table.jobs.stateByIsic.JAM,
     byIsic: table.jobs.byIsic.JAM,
     payShare: estimatedBy(method.payShareByGroup),
     gdpShare: estimatedBy(method.gdpShareByGroup),

@@ -1,6 +1,6 @@
 # Who needs care, schools and doctors
 
-2026-12-31, a design. Nothing of it is in a run. Child care stands as a [function of its own](../../src/engine/model/needOfCare.ts) with its [equations](equations.md#need-of-child-care). Task 1268. It belongs with [prices by kind](price-by-kind.md), [pay by kind](pay-by-kind.md) and [closing](closing.md).
+2026-12-31. Child care is in a run [behind a switch](../../src/engine/model/careBought.ts), with its [equations and numbers](equations.md#need-of-child-care). The rest is a design. Task 1268. It belongs with [prices by kind](price-by-kind.md), [pay by kind](pay-by-kind.md) and [closing](closing.md).
 
 **In short.** Most of what people buy follows their income. Help for an old person who can't dress alone doesn't, nor does the lesson of a child. Three questions decide how much of it is bought: how many need it, whether somebody at home has the time, and who pays. The first is the same with and without a shock. So what a shock moves is the other two. For child care that gives a number without any choice of ours, and what the American states showed doesn't contradict it.
 

@@ -88,6 +88,7 @@ export const mauritania = countryModel({
     withoutCitizenshipByGroup: estimatedBy(method.migrantsFill),
     ageWithoutCitizenship: estimatedBy(method.noncitizenAge),
     lowestPay: estimatedBy(method.minimumToMiddle),
+    fullTimeHours: estimatedBy(method.fullTimeHoursByBands),
     workplaces: by.work.workplaces.iloWorkplaceSize.of(
       { large: 0.02921, middle: 0.04518, small: 0.9256 },
       2017,
@@ -114,6 +115,7 @@ export const mauritania = countryModel({
       ),
     ),
     pay: estimatedBy(method.payByOccupationUsSpread, method.healthPayRelation),
+    hours: estimatedBy(method.hoursFill),
     byIsco: by.jobs.byIsco.of(
       {
         '1': 27_890,
@@ -127,6 +129,7 @@ export const mauritania = countryModel({
       },
       2025,
     ),
+    stateByIsic: table.jobs.stateByIsic.MRT,
     byIsic: table.jobs.byIsic.MRT,
     payShare: estimatedBy(method.payShareByGroup),
     gdpShare: estimatedBy(method.gdpShareByGroup),

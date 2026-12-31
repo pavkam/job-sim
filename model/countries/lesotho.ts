@@ -97,6 +97,7 @@ export const lesotho = countryModel({
     withoutCitizenshipByGroup: estimatedBy(method.migrantsFill),
     ageWithoutCitizenship: estimatedBy(method.noncitizenAge),
     lowestPay: estimatedBy(method.minimumToMiddle),
+    fullTimeHours: estimatedBy(method.fullTimeHoursByBands),
     workplaces: by.work.workplaces.iloWorkplaceSize.of(
       { large: 0.09482, middle: 0.1939, small: 0.7113 },
       2024,
@@ -123,6 +124,7 @@ export const lesotho = countryModel({
       ),
     ),
     pay: estimatedBy(method.payByOccupationUsSpread, method.healthPayRelation),
+    hours: withRest(table.jobs.hours.LSO, estimatedBy(method.hoursFill, method.hoursOfGroup)),
     byIsco: by.jobs.byIsco.of(
       {
         '1': 13_141,
@@ -136,6 +138,23 @@ export const lesotho = countryModel({
       },
       2025,
     ),
+    informalByIsco: by.jobs.informalByIsco.of(
+      {
+        '1': 0.4871,
+        '2': 0.2937,
+        '3': 0.4728,
+        '4': 0.5916,
+        '5': 0.8001,
+        '7': 0.9158,
+        '8': 0.6695,
+        '9': 0.968,
+      },
+      2024,
+      {
+        at: 'EES_TEES_SEX_IFL_OCU_NB_A, LSO, BA:13, both sexes, informal over all, ISCO-08 major groups',
+      },
+    ),
+    stateByIsic: table.jobs.stateByIsic.LSO,
     byIsic: table.jobs.byIsic.LSO,
     payShare: estimatedBy(method.payShareByGroup),
     gdpShare: estimatedBy(method.gdpShareByGroup),

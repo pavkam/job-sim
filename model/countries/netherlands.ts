@@ -103,6 +103,9 @@ export const netherlands = countryModel({
     mustLeaveWithin: estimatedBy(method.mustLeaveEu),
     ageWithoutCitizenship: estimatedBy(method.noncitizenAge),
     lowestPay: by.work.lowestPay.oecdMinimumWage.of(0.483, 2025),
+    fullTimeHours: by.work.fullTimeHours.of(1.255, 2025, {
+      at: 'lfsa_ewhuis, NL, 2025, employees, all occupations: full-time 37.9 over all 30.2 hours',
+    }),
     agreementsCover: by.work.agreementsCover.oecdAgreements.of(0.725, 2024),
     workplaces: by.work.workplaces.eurostatCompanySize.of(
       { large: 0.5621, middle: 0.1553, small: 0.2826 },
@@ -129,6 +132,7 @@ export const netherlands = countryModel({
       by.jobs.pay.of({ doctors: 2.885, nurses: 1.23 }, 2024),
       estimatedBy(method.payByOccupationUsSpread),
     ),
+    hours: withRest(table.jobs.hours.NLD, estimatedBy(method.hoursOfGroup)),
     trainingByLaw: joined(
       by.jobs.trainingByLaw.euRegulatedProfessions.of(
         { teachers: 3, lawyers: 4, primary_teach: 4 },
@@ -768,8 +772,8 @@ export const netherlands = countryModel({
     mortgagesUnpaid: by.households.mortgagesUnpaid.of(0.009, 2026),
     eatOutCheaply: estimatedBy(method.eatingOutCheapFill),
     debtService: by.households.debtService.of(0.131, 2026),
-    owns: by.households.owns.of(5.595, 2025),
-    holds: by.households.holds.of(
+    owns: by.households.owns.eurostatHouseholdBalanceSheets.of(5.595, 2025),
+    holds: by.households.holds.eurostatHouseholdBalanceSheets.of(
       {
         bonds: 0.0011664,
         business_unlisted: 0.10117,

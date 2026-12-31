@@ -15,7 +15,8 @@ import type { PackedEffect } from '../files';
 import { readEffects, type Effects } from './effects';
 import { definitionOf, type CountryDefinition } from './define';
 import { jobsPerSalesOf } from './rules';
-import { runMonth, type Stages } from './month';
+import { runMonth, type Stages, type Work } from './month';
+import { sumOf } from './numbers';
 import { beginLabour } from './labour';
 import { prepare, type Start } from './start';
 import type { Pace } from '../pace';
@@ -142,7 +143,7 @@ export function beginRun(
     abroad,
     probe,
   });
-  const { months, e, employed } = setting;
+  const { months, e, employed, ownIncome } = setting;
   const perSales = jobsPerSalesOf(
     e,
     taxonomy.sectors.map(({ id }) => id),
@@ -161,8 +162,14 @@ export function beginRun(
   // Money runs before companies and the state, so it reads what they did the month before.
   const prices = beginPrices(setting, households, {
     made: {
-      savedPay: () => companies.production.savedPay(),
-      savedBy: () => companies.production.savedBy(),
+      savedPay: () =>
+        ownIncome
+          ? sumOf(ownIncome.forBuyers(companies.production.savedBy()))
+          : companies.production.savedPay(),
+      savedBy: () => {
+        const saved = companies.production.savedBy();
+        return ownIncome ? ownIncome.forBuyers(saved) : saved;
+      },
       gap: () => companies.production.gap(),
       unmade: () => companies.production.unmade(),
     },
@@ -182,6 +189,9 @@ export function beginRun(
   const companies = beginCompanies(setting, labour, prices, households);
   const books = beginStateBooks(setting, labour, households, prices);
   const now = peopleNow(labour, households, books);
+  let work: Work | undefined;
+  /** Of all pay at the start, what doesn't follow the customers of who earns it. */
+  const payOfEmployees = start.labourIncome - (ownIncome ? sumOf(ownIncome.start) : 0);
   const stages: Stages = {
     answer: labour.answer,
     loseJobs: labour.loseJobs,
@@ -190,7 +200,7 @@ export function beginRun(
     leaveOrWait: labour.leaveOrWait,
     closePeople: month => labour.ledger.close(month),
     movePay: labour.movePay,
-    countWork: labour.countWork,
+    countWork: month => (work = labour.countWork(month)),
     moveWorry: month => households.moveWorry(month, now),
     moveMoney: prices.moveMoney,
     moveHomes: homes.moveHomes,
@@ -198,7 +208,15 @@ export function beginRun(
     rescueBanks: homes.rescueBanks,
     moveSociety: (month, work) => households.moveSociety(month, work, now),
     askFor: (month, work, badLoans, money) => companies.askFor(month, work, badLoans, money, now),
-    makeAndSell: (month, wanted) => companies.makeAndSell(month, wanted, now),
+    makeAndSell: (month, wanted) => {
+      companies.makeAndSell(month, wanted, now);
+      ownIncome?.step({
+        sales: labour.sales,
+        left: labour.left,
+        saved: companies.production.savedBy(),
+        lowerPay: (work?.paySaved ?? 0) / payOfEmployees,
+      });
+    },
     keepTheBooks: (month, work, wanted) => books.keepTheBooks(month, work, wanted, now),
     effort: () => labour.effort,
   };

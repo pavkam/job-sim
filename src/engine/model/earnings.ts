@@ -94,6 +94,8 @@ export interface EarningsSetup {
   readonly afterTax: readonly number[];
   readonly benefitFloor: number;
   readonly supportPay: number;
+  /** The part of all benefits, pensions and support that the state still pays in a month. */
+  readonly benefitsPart: (month: number) => number;
   readonly statePay: number;
   readonly total: number;
   /** People who fell back on informal work, by group, and what all of them there earn a year. Labour's own arrays. */
@@ -193,11 +195,12 @@ export function beginEarnings(setup: EarningsSetup): Earnings {
       others.push({ count: hired, pay: setup.statePay * start.payPart * buysMore });
     }
     const { onPension, onDisability, pensionPay, disabilityPay } = now.leftForGood;
+    const still = setup.benefitsPart(month);
     const out = GROUP_IDS.flatMap((_, group) => [
-      { group, count: now.onBenefits[group]!, pay: afterTax[group]! * now.benefitRate },
-      { group, count: now.onLonger[group]!, pay: afterTax[group]! * setup.benefitFloor },
-      { group, count: onPension[group]!, pay: pensionPay[group]! },
-      { group, count: onDisability[group]!, pay: disabilityPay[group]! },
+      { group, count: now.onBenefits[group]!, pay: afterTax[group]! * now.benefitRate * still },
+      { group, count: now.onLonger[group]!, pay: afterTax[group]! * setup.benefitFloor * still },
+      { group, count: onPension[group]!, pay: pensionPay[group]! * still },
+      { group, count: onDisability[group]!, pay: disabilityPay[group]! * still },
     ]).filter(({ count }) => count > 0);
     const paid = sumOf(out.map(({ count }) => count));
     const onSupport = sumOf(now.onSupport);
@@ -213,7 +216,7 @@ export function beginEarnings(setup: EarningsSetup): Earnings {
       others,
       out: [
         ...out,
-        { count: onSupport, pay: setup.supportPay },
+        { count: onSupport, pay: setup.supportPay * still },
         { count: Math.max(0, nothing), pay: 0 },
       ],
       alike: now.levy / setup.total,

@@ -71,6 +71,15 @@ export const loansSetAnew = {
     at: 'MIR.M.SI.B.A2C, A2B and A2D.A.B.A.2250.EUR.N, the last twelve months, over the loans of 2026-Q3 that do not follow the bank',
     note: 'Loans signed during a year over the loans owed that don’t follow the bank, 35.8%, less 7.7% that only made what is owed larger. One month has a twelfth of the rest. Of those signed, 48.4% were for homes',
   }),
+  SWE: estimated(
+    share(0.725),
+    method.loansSetAnewDue,
+    from.scbLendingFixation.at(
+      'Table FM5001AterstRtebind, counterparty sector 10, remaining fixation period up to three months and 3 months up to 1 year, less original period up to three months, 2026M11',
+      2026,
+      'Of the 1,044 billion kronor whose rate was fixed for longer, 52.6% get a new one within a year',
+    ),
+  ),
   TUR: estimated(
     share(0.808),
     method.loansSetAnewDue,

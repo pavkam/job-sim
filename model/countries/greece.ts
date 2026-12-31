@@ -100,6 +100,9 @@ export const greece = countryModel({
     mustLeaveWithin: estimatedBy(method.mustLeaveEu),
     ageWithoutCitizenship: estimatedBy(method.noncitizenAge),
     lowestPay: by.work.lowestPay.oecdMinimumWage.of(0.501, 2025),
+    fullTimeHours: by.work.fullTimeHours.of(1.023, 2025, {
+      at: 'lfsa_ewhuis, EL, 2025, employees, all occupations: full-time 40 over all 39.1 hours',
+    }),
     agreementsCover: by.work.agreementsCover.oecdAgreements.of(0.247, 2024),
     workplaces: by.work.workplaces.eurostatCompanySize.of(
       { large: 0.3101, middle: 0.2492, small: 0.4407 },
@@ -131,6 +134,7 @@ export const greece = countryModel({
       }),
       estimatedBy(method.payByOccupationUsSpread),
     ),
+    hours: withRest(table.jobs.hours.GRC, estimatedBy(method.hoursOfGroup)),
     trainingByLaw: joined(
       by.jobs.trainingByLaw.euRegulatedProfessions.of(
         { elec_trades: 0, teachers: 3, lawyers: 3, primary_teach: 4 },
@@ -172,6 +176,7 @@ export const greece = countryModel({
       },
       2025,
     ),
+    stateByIsic: table.jobs.stateByIsic.GRC,
     byIsic: table.jobs.byIsic.GRC,
     payShare: estimatedBy(method.payShareByGroup),
     gdpShare: estimatedBy(method.gdpShareByGroup),
@@ -721,8 +726,10 @@ export const greece = countryModel({
     cannotPayAMonthOfBasics: by.households.cannotPayAMonthOfBasics.of(0.505, 2025),
     mortgagesUnpaid: by.households.mortgagesUnpaid.of(0.074, 2026),
     eatOutCheaply: estimatedBy(method.eatingOutCheapFill),
-    owns: by.households.owns.of(2.626, 2023, { note: note.householdWealth2 }),
-    holds: by.households.holds.of(
+    owns: by.households.owns.eurostatHouseholdBalanceSheets.of(2.626, 2023, {
+      note: note.householdWealth2,
+    }),
+    holds: by.households.holds.eurostatHouseholdBalanceSheets.of(
       {
         bonds: 0.015168,
         business_unlisted: 0.15922,

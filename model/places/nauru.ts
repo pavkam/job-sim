@@ -74,6 +74,31 @@ export const nauru = placeOnMap({
     workWhereTheyCameFrom: estimatedBy(method.migrantsHome),
   },
 
+  jobs: {
+    informalByIsco: by.jobs.informalByIsco.of({ '3': 0.2172, '5': 0.5401, '9': 0.4861 }, 2024, {
+      at: 'EES_TEES_SEX_IFL_OCU_NB_A, NRU, BB:14049, both sexes, informal over all, ISCO-08 major groups',
+    }),
+    stateByIsic: by.jobs.stateByIsic.of(
+      {
+        A: 0.4369,
+        B: 0.8361,
+        D: 0.8721,
+        H: 0.8,
+        I: 0.4333,
+        K: 0.7887,
+        N: 0.4099,
+        O: 0.9141,
+        P: 0.9305,
+        Q: 0.6577,
+        T: 0,
+      },
+      2013,
+      {
+        at: 'EMP_TEMP_SEX_ECO_INS_NB_A, NRU, BB:14049, both sexes, public over all, ISIC rev. 4 sections',
+      },
+    ),
+  },
+
   // Who loses a job, and who leaves work
 
   jobLoss: {

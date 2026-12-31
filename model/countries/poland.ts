@@ -101,6 +101,9 @@ export const poland = countryModel({
     mustLeaveWithin: estimatedBy(method.mustLeaveEu),
     ageWithoutCitizenship: estimatedBy(method.noncitizenAge),
     lowestPay: by.work.lowestPay.oecdMinimumWage.of(0.592, 2025),
+    fullTimeHours: by.work.fullTimeHours.of(1.028, 2025, {
+      at: 'lfsa_ewhuis, PL, 2025, employees, all occupations: full-time 40.4 over all 39.3 hours',
+    }),
     agreementsCover: by.work.agreementsCover.oecdAgreements.of(0.109, 2025),
     workplaces: by.work.workplaces.eurostatCompanySize.of(
       { large: 0.4672, middle: 0.1561, small: 0.3767 },
@@ -127,6 +130,7 @@ export const poland = countryModel({
       by.jobs.pay.of({ doctors: 2.65, nurses: 1.66 }, 2024),
       estimatedBy(method.payByOccupationUsSpread),
     ),
+    hours: withRest(table.jobs.hours.POL, estimatedBy(method.hoursOfGroup)),
     trainingByLaw: joined(
       by.jobs.trainingByLaw.euRegulatedProfessions.of(
         { elec_trades: 0, teachers: 3, lawyers: 4, primary_teach: 3 },
@@ -168,6 +172,7 @@ export const poland = countryModel({
       },
       2025,
     ),
+    stateByIsic: table.jobs.stateByIsic.POL,
     byIsic: table.jobs.byIsic.POL,
     payShare: estimatedBy(method.payShareByGroup),
     gdpShare: estimatedBy(method.gdpShareByGroup),
@@ -791,6 +796,7 @@ export const poland = countryModel({
       at: 'IMF Global Debt Database GDD, F3T4_S14_POGDP_PT (household loans and debt securities, % of GDP): all household debt 0.2289 of GDP, times one minus the share of home loans',
       note: 'Loans for homes are 60.9% of all that households owe on loans, to every lender (OECD table 7HH, F4B long-term over F4), 2025-Q4',
     }),
+    loansWithMovingRate: estimatedBy(method.loansFollowByYears),
     shortOfMoney: estimatedBy(method.shortOfMoneyLink),
     shortOfMoneyOweHomeLoans: estimatedBy(method.shortOfMoneyLoans),
     shortOfMoneyOweOtherLoans: estimatedBy(method.shortOfMoneyLoans),
@@ -801,8 +807,8 @@ export const poland = countryModel({
     cannotPayAMonthOfBasics: by.households.cannotPayAMonthOfBasics.of(0.225, 2025),
     mortgagesUnpaid: by.households.mortgagesUnpaid.of(0.012, 2026),
     eatOutCheaply: estimatedBy(method.eatingOutCheapFill),
-    owns: by.households.owns.of(1.676, 2023),
-    holds: by.households.holds.of(
+    owns: by.households.owns.eurostatHouseholdBalanceSheets.of(1.676, 2023),
+    holds: by.households.holds.eurostatHouseholdBalanceSheets.of(
       {
         bonds: 0.003664,
         business_unlisted: 0.081549,

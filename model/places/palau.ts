@@ -69,6 +69,16 @@ export const palau = placeOnMap({
     workWhereTheyCameFrom: estimatedBy(method.migrantsHome),
   },
 
+  jobs: {
+    stateByIsic: by.jobs.stateByIsic.of(
+      { C: 0, D: 0.6242, E: 0.5728, I: 0, N: 0.2911, O: 0.9264, P: 0.6862, Q: 0.7958, T: 0 },
+      2023,
+      {
+        at: 'EMP_TEMP_SEX_ECO_INS_NB_A, PLW, BB:14046, both sexes, public over all, ISIC rev. 4 sections',
+      },
+    ),
+  },
+
   // Who loses a job, and who leaves work
 
   jobLoss: {

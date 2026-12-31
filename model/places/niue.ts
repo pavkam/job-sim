@@ -43,6 +43,27 @@ export const niue = placeOnMap({
     workWhereTheyCameFrom: estimatedBy(method.migrantsHome),
   },
 
+  jobs: {
+    stateByIsic: by.jobs.stateByIsic.of(
+      {
+        A: 0.3875,
+        D: 0.9375,
+        H: 0.6957,
+        I: 0,
+        J: 0.6444,
+        M: 0.8571,
+        N: 0.3488,
+        O: 0.9259,
+        P: 0.95,
+        Q: 0.9,
+      },
+      2022,
+      {
+        at: 'EMP_TEMP_SEX_ECO_INS_NB_A, NIU, AA:1497, both sexes, public over all, ISIC rev. 4 sections',
+      },
+    ),
+  },
+
   // Who loses a job, and who leaves work
 
   leavingWork: {

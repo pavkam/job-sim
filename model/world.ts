@@ -291,10 +291,10 @@ export const wholeWorld: World = {
       ),
     ),
     forTheState: estimated(
-      share(0.123344),
+      share(0.123809),
       method.worldWeightedMean,
       from.workSurveys.at(
-        'mean of 180 countries weighted by employment (129 of them published, the rest our estimates)',
+        'mean of 180 countries weighted by employment (130 of them published, the rest our estimates)',
         2025,
         'The average of 180 countries, with 99.2% of the world’s people at work',
       ),

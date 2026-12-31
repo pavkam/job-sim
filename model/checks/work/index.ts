@@ -10,6 +10,7 @@ export { findWorkInAMonth } from './findWorkInAMonth';
 export { forTheState } from './forTheState';
 export { force } from './force';
 export { fromAbroad } from './fromAbroad';
+export { fullTimeHours } from './fullTimeHours';
 export { groups } from './groups';
 export { informal } from './informal';
 export { informalOutsideFarms } from './informalOutsideFarms';

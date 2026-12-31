@@ -105,6 +105,7 @@ export const colombia = countryModel({
     withoutCitizenshipByGroup: estimatedBy(method.migrantsByGroup),
     ageWithoutCitizenship: estimatedBy(method.noncitizenAge),
     lowestPay: by.work.lowestPay.oecdMinimumWage.of(0.905, 2025),
+    fullTimeHours: estimatedBy(method.fullTimeHoursByBands),
     agreementsCover: by.work.agreementsCover.oecdAgreements.of(0.157, 2016),
     workplaces: by.work.workplaces.iloWorkplaceSize.of(
       { large: 0.2541, middle: 0.1143, small: 0.6316 },
@@ -129,6 +130,7 @@ export const colombia = countryModel({
       }),
       estimatedBy(method.payByOccupationUsSpread, method.healthPayRelation),
     ),
+    hours: withRest(table.jobs.hours.COL, estimatedBy(method.hoursOfGroup)),
     byIsco: by.jobs.byIsco.of(
       {
         '1': 1_462_637,
@@ -142,6 +144,24 @@ export const colombia = countryModel({
       },
       2025,
     ),
+    informalByIsco: by.jobs.informalByIsco.of(
+      {
+        '1': 0.2099,
+        '2': 0.0475,
+        '3': 0.0903,
+        '4': 0.0996,
+        '5': 0.4289,
+        '6': 0.5437,
+        '7': 0.4158,
+        '8': 0.2521,
+        '9': 0.5921,
+      },
+      2025,
+      {
+        at: 'EES_TEES_SEX_IFL_OCU_NB_A, COL, BA:358, both sexes, informal over all, ISCO-08 major groups',
+      },
+    ),
+    stateByIsic: table.jobs.stateByIsic.COL,
     byIsic: table.jobs.byIsic.COL,
     payShare: estimatedBy(method.payShareByGroup),
     gdpShare: estimatedBy(method.gdpShareByGroup),
@@ -670,6 +690,8 @@ export const colombia = countryModel({
     becomesShortOfMoney: estimatedBy(method.becomesShortElsewhere),
     mortgagesUnpaid: estimatedBy(method.mortgageNplFromBankNpl),
     eatOutCheaply: estimatedBy(method.eatingOutCheapFill),
+    owns: estimatedBy(method.wealthLargeHomes),
+    holds: estimatedBy(method.wealthLargeHomes),
     rent: estimatedBy(method.actualRentTotal),
     rentByIncome: estimatedBy(method.actualRentFilled),
     homes: table.households.homes.COL,

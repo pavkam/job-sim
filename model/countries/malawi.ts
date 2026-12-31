@@ -118,6 +118,7 @@ export const malawi = countryModel({
     withoutCitizenshipByGroup: estimatedBy(method.migrantsByGroup),
     ageWithoutCitizenship: estimatedBy(method.noncitizenAge),
     lowestPay: estimatedBy(method.minimumToMiddle),
+    fullTimeHours: estimatedBy(method.fullTimeHoursByBands),
     agreementsCover: by.work.agreementsCover.ilostatAgreements.of(0.181, 2013, {
       at: 'ILR_CBCT_NOC_RT_A (BA:1448), 2013',
     }),
@@ -144,6 +145,7 @@ export const malawi = countryModel({
       estimatedBy(method.occupationSplitOwn, method.detailPublishedNurses, method.detailSplitUs),
     ),
     pay: estimatedBy(method.payByOccupationUsSpread, method.healthPayRelation),
+    hours: withRest(table.jobs.hours.MWI, estimatedBy(method.hoursOfGroup)),
     byIsco: by.jobs.byIsco.of(
       {
         '1': 1_081_221,
@@ -157,6 +159,25 @@ export const malawi = countryModel({
       },
       2025,
     ),
+    informalByIsco: by.jobs.informalByIsco.of(
+      {
+        '0': 0.3943,
+        '1': 0.7702,
+        '2': 0.4461,
+        '3': 0.4779,
+        '4': 0.5191,
+        '5': 0.8253,
+        '6': 0.9761,
+        '7': 0.9603,
+        '8': 0.8676,
+        '9': 0.9815,
+      },
+      2024,
+      {
+        at: 'EES_TEES_SEX_IFL_OCU_NB_A, MWI, BA:1448, both sexes, informal over all, ISCO-08 major groups',
+      },
+    ),
+    stateByIsic: table.jobs.stateByIsic.MWI,
     byIsic: table.jobs.byIsic.MWI,
     payShare: estimatedBy(method.payShareByGroup),
     gdpShare: estimatedBy(method.gdpShareByGroup),

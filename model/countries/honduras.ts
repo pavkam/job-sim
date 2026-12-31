@@ -99,6 +99,7 @@ export const honduras = countryModel({
     withoutCitizenshipByGroup: estimatedBy(method.migrantsFill),
     ageWithoutCitizenship: estimatedBy(method.noncitizenAge),
     lowestPay: estimatedBy(method.minimumToMiddle),
+    fullTimeHours: estimatedBy(method.fullTimeHoursByBands),
     agreementsCover: by.work.agreementsCover.ilostatAgreements.of(0.019, 2016, {
       at: 'ILR_CBCT_NOC_RT_A (BX:504), 2016',
     }),
@@ -126,6 +127,7 @@ export const honduras = countryModel({
       estimatedBy(method.occupationSplitOwn, method.detailPublishedNurses, method.detailSplitUs),
     ),
     pay: estimatedBy(method.payByOccupationUsSpread, method.healthPayRelation),
+    hours: withRest(table.jobs.hours.HND, estimatedBy(method.hoursOfGroup)),
     byIsco: by.jobs.byIsco.of(
       {
         '1': 92_274,
@@ -139,6 +141,23 @@ export const honduras = countryModel({
       },
       2025,
     ),
+    informalByIsco: by.jobs.informalByIsco.of(
+      {
+        '1': 0.3526,
+        '2': 0.3025,
+        '3': 0.4641,
+        '4': 0.3051,
+        '5': 0.629,
+        '7': 0.6936,
+        '8': 0.3637,
+        '9': 0.9149,
+      },
+      2017,
+      {
+        at: 'EES_TEES_SEX_IFL_OCU_NB_A, HND, BX:504, both sexes, informal over all, ISCO-08 major groups',
+      },
+    ),
+    stateByIsic: table.jobs.stateByIsic.HND,
     byIsic: table.jobs.byIsic.HND,
     payShare: estimatedBy(method.payShareByGroup),
     gdpShare: estimatedBy(method.gdpShareByGroup),

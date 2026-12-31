@@ -110,6 +110,7 @@ export const israel = countryModel({
     bornAbroadByGroup: estimatedBy(method.migrantsByGroup),
     withoutCitizenshipByGroup: estimatedBy(method.migrantsFill),
     lowestPay: by.work.lowestPay.oecdMinimumWage.of(0.507, 2025),
+    fullTimeHours: estimatedBy(method.fullTimeHoursByBands),
     agreementsCover: by.work.agreementsCover.oecdAgreements.of(0.435, 2025),
     workplaces: by.work.workplaces.oecdCompanySize.of(
       { large: 0.5407, middle: 0.2392, small: 0.2201 },
@@ -136,6 +137,7 @@ export const israel = countryModel({
       by.jobs.pay.of({ doctors: 2.11, nurses: 1.3 }, 2024),
       estimatedBy(method.payByOccupationUsSpread),
     ),
+    hours: withRest(table.jobs.hours.ISR, estimatedBy(method.hoursOfGroup, method.hoursFill)),
     byIsco: by.jobs.byIsco.of(
       {
         '1': 308_406,
@@ -149,6 +151,7 @@ export const israel = countryModel({
       },
       2025,
     ),
+    stateByIsic: table.jobs.stateByIsic.ISR,
     byIsic: table.jobs.byIsic.ISR,
     payShare: estimatedBy(method.payShareByGroup),
     gdpShare: estimatedBy(method.gdpShareByGroup),
@@ -767,6 +770,8 @@ export const israel = countryModel({
     becomesShortOfMoney: estimatedBy(method.becomesShortElsewhere),
     mortgagesUnpaid: estimatedBy(method.mortgageNplFromBankNpl),
     eatOutCheaply: estimatedBy(method.eatingOutCheapFill),
+    owns: estimatedBy(method.wealthLargeHomes),
+    holds: estimatedBy(method.wealthLargeHomes),
     rent: by.households.rent.oecdRentsPaid.of(0.052, 2025),
     rentByIncome: estimatedBy(method.actualRentFilled),
     homes: estimatedBy(method.tenantsFilled),

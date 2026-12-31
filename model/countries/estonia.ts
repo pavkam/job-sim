@@ -101,6 +101,9 @@ export const estonia = countryModel({
     mustLeaveWithin: estimatedBy(method.mustLeaveEu),
     ageWithoutCitizenship: estimatedBy(method.noncitizenAge),
     lowestPay: by.work.lowestPay.oecdMinimumWage.of(0.427, 2025),
+    fullTimeHours: by.work.fullTimeHours.of(1.067, 2025, {
+      at: 'lfsa_ewhuis, EE, 2025, employees, all occupations: full-time 40 over all 37.5 hours',
+    }),
     agreementsCover: by.work.agreementsCover.oecdAgreements.of(0.191, 2021),
     workplaces: by.work.workplaces.eurostatCompanySize.of(
       { large: 0.3731, middle: 0.216, small: 0.411 },
@@ -121,6 +124,7 @@ export const estonia = countryModel({
       by.jobs.pay.of({ doctors: 2.17, nurses: 1.17 }, 2024),
       estimatedBy(method.payByOccupationUsSpread),
     ),
+    hours: withRest(table.jobs.hours.EST, estimatedBy(method.hoursOfGroup)),
     trainingByLaw: joined(
       by.jobs.trainingByLaw.euRegulatedProfessions.of(
         { teachers: 4, lawyers: 4, primary_teach: 4 },
@@ -671,8 +675,8 @@ export const estonia = countryModel({
     cannotPayAMonthOfBasics: by.households.cannotPayAMonthOfBasics.of(0.36, 2025),
     mortgagesUnpaid: by.households.mortgagesUnpaid.of(0.007, 2026),
     eatOutCheaply: estimatedBy(method.eatingOutCheapFill),
-    owns: by.households.owns.of(2.582, 2023),
-    holds: by.households.holds.of(
+    owns: by.households.owns.eurostatHouseholdBalanceSheets.of(2.582, 2023),
+    holds: by.households.holds.eurostatHouseholdBalanceSheets.of(
       {
         bonds: 0.0018603,
         business_unlisted: 0.30673,

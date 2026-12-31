@@ -26,6 +26,15 @@ export interface TaxesAtWork {
   onInterest(change: number, pay: number): number;
 }
 
+/**
+ * By which part higher the state sets a tax in a month than at the start. Below 0 it is lower, and no tax gives more back than it took.
+ * What it brings is the tax by the rules of the start times this, and who pays it has as much less.
+ */
+export const higherBy =
+  (higher: ((month: number) => number) | undefined) =>
+  (month: number): number =>
+    Math.max(-1, higher?.(month) ?? 0);
+
 export type Taxation = (setup: TaxSetup) => TaxesAtWork;
 
 /** Taxes on pay, spending, imports, profits and homes, each taken from what it is named after. */

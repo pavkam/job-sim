@@ -21,7 +21,7 @@ What is set anew comes from what people signed in twelve months at a rate that s
 ## Where the sum fails
 `D24` can't be smaller than `D12` or more than twice as large if loans come due evenly. Where that happens in any of the four quarters we give no figure.
 - **Companies in twelve countries**, Italy, Ireland, Finland, Portugal and Greece among them. Loans made for one to two years are in the first count and not in the second. What is certain is only the most it can be, `D12` with the short loans: 90% in Italy, 83% in Ireland.
-- **People in Bulgaria, Croatia and Slovakia.** In Slovakia far more comes due in the second year than in the first.
+- **People in Bulgaria, Croatia and Slovakia.** In Slovakia far more comes due in the second year than in the first. These three and five more are filled another way, see [loans_by_years.md](loans_by_years.md).
 
 The same loans of one to two years push the figures of the other nine countries up for companies, by an amount we don't know.
 
@@ -103,8 +103,49 @@ Script: `scripts/data/running_loans_usa.mjs`.
 - **Second loans on a home** are in neither, and no part set anew was found for car and student loans. So `household_loans_set_anew` stays empty.
 - **The UK figure** is a single one, quoted. How many fixed rates end within a year wasn't found at a place that allows its use.
 
-**Looked for and not found:**
-- Companies in the US and the UK: no recent figure at an open place. The Bank of England writes only that much of their lending is at floating rates.
-- Japan: the central bank writes that floating rates account for the majority of housing loans, without a number.
-- China: no part of loans that follows the bank was found.
-- India: the site of the central bank refuses programs. A person can fetch it.
+## Companies in five more countries
+Script: `scripts/data/company_loans_follow.mjs`, for `company_loans_moving_rate`.
+
+| Country | Part | Where it comes from |
+| --- | --- | --- |
+| United States | 84% | $2,188 of $2,596 billion owed to large banks, March 2017 ([Federal Reserve](https://www.federalreserve.gov/econres/notes/feds-notes/potential-increase-in-corporate-debt-interest-rate-payments-from-changes-in-the-federal-funds-rate-20171115.htm)) |
+| United Kingdom | 84% | worked out from three average rates that the Bank of England publishes each month |
+| Korea | 71% | the central bank, as a newspaper quotes it, July 2026. A year before it was 61% |
+| Russia | 67% | "two thirds", the central bank writes |
+| Japan | 56% | bars of a chart of the Bank of Japan, March 2026: 63% at the largest banks, 54% at regional and 45% at cooperative banks |
+
+- **United Kingdom.** In October 2025 companies paid 5.91% on all loans, 6.06% on floating and 5.06% on fixed ones. So 85% must be floating. We take twelve months together: when both kinds cost nearly the same, a single month says little. The same sum for small companies gives 77%, and the Bank writes "over 80%" for them, without the loans of the pandemic.
+- **United States.** The figure is old and only from large banks. A newer one, of the end of 2021, is at the Federal Reserve Bank of St. Louis, whose site doesn't answer programs. In September 2026 67% of all bank loans except first loans on homes ended or got a new rate within a year (FDIC). That holds loans on offices and cars too.
+- **Japan.** An older chart of the same bank has 56% for fiscal 2023.
+- Fixed loans that run for less than a year should count too. Only the euro area tells them apart, so these five can be too low.
+
+## Sweden and Norway
+Script: `scripts/data/loans_follow_nordic.mjs`.
+
+| Fact | Sweden | Norway |
+| --- | --- | --- |
+| `household_loans_moving_rate` | 80% | 94% |
+| `household_loans_set_anew` | 73% | not found |
+| `company_loans_moving_rate` | 75% | 98% |
+| `company_loans_set_anew` | 51% | not found |
+
+- **Sweden** publishes all loans by how long their rate was fixed when it was agreed, and by how long it still is. Up to three months counts as following. Of the rest, 53% of what people owe and 41% of what companies owe get a new rate within a year. The table has these as the even yearly part, like Brazil's.
+- **Norway** publishes only average rates since 2015, so the part is worked out as for the United Kingdom.
+- **This tests the sum.** For 2014 Norway has the amounts too. For companies our sum gives 96.0%, and 96.5% was true. For people it gives 90.0%, and 93.1% was true, with credit lines, which the rates leave out.
+
+**Refused, so a person has to fetch it:**
+
+| Country | Who has it |
+| --- | --- |
+| China | People's Bank of China, monetary policy reports. Its robots.txt closes the site |
+| India | Reserve Bank of India, "Lending and deposit rates of scheduled commercial banks": floating loans by what they are tied to |
+| Canada | Bank of Canada, "Funds advanced and outstanding balances for new and existing lending" |
+| Australia | Reserve Bank of Australia, statistical tables on lending to business |
+| Denmark | Danmarks Nationalbank, StatBank tables DNPUDDK1 and DNRUDDK. The server didn’t answer twice when asked for its rules |
+
+**Read and not in it:** Mexico's report on financial stability of June 2026. **Looked for and not found:**
+- Switzerland: three tables of the National Bank’s data portal on loans to companies split them by size of company, industry and kind of loan, none by how long the rate is fixed. We didn’t see a list of all its tables.
+- Saudi Arabia: the central bank’s stability report of 2026 doesn’t say.
+- Indonesia: Bank Indonesia writes about how slowly rates on loans follow, not about how many follow.
+- Poland: the National Bank’s reports turn programs away, so a person has to look.
+- Japan, people: the central bank writes that floating rates account for the majority of housing loans, without a number.

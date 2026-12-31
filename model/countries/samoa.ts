@@ -101,6 +101,7 @@ export const samoa = countryModel({
     withoutCitizenshipByGroup: estimatedBy(method.migrantsByGroup),
     ageWithoutCitizenship: estimatedBy(method.noncitizenAge),
     lowestPay: estimatedBy(method.minimumToMiddle),
+    fullTimeHours: estimatedBy(method.fullTimeHoursByBands),
     workplaces: by.work.workplaces.iloWorkplaceSize.of(
       { large: 0.2537, middle: 0.2914, small: 0.4549 },
       2022,
@@ -127,9 +128,37 @@ export const samoa = countryModel({
       ),
     ),
     pay: estimatedBy(method.payByOccupationUsSpread, method.healthPayRelation),
+    hours: withRest(table.jobs.hours.WSM, estimatedBy(method.hoursOfGroup, method.hoursFill)),
     byIsco: by.jobs.byIsco.of(
       { '1': 2706, '2': 6826, '3': 3424, '4': 2189, '5': 9978, '7': 7109, '8': 3383, '96': 19_780 },
       2025,
+    ),
+    informalByIsco: by.jobs.informalByIsco.of(
+      { '1': 0.105, '2': 0.1038, '5': 0.1605, '6': 0.625, '7': 0.3799, '8': 0.246, '9': 0.3249 },
+      2022,
+      {
+        at: 'EES_TEES_SEX_IFL_OCU_NB_A, WSM, BA:1794, both sexes, informal over all, ISCO-08 major groups',
+      },
+    ),
+    stateByIsic: by.jobs.stateByIsic.of(
+      {
+        C: 0.0724,
+        D: 0.8958,
+        E: 0.8076,
+        H: 0.1937,
+        I: 0,
+        K: 0.4788,
+        O: 0.9432,
+        P: 0.7103,
+        Q: 0.7623,
+        S: 0,
+        T: 0,
+        U: 1,
+      },
+      2022,
+      {
+        at: 'EMP_TEMP_SEX_ECO_INS_NB_A, WSM, BA:1794, both sexes, public over all, ISIC rev. 4 sections',
+      },
     ),
     byIsic: table.jobs.byIsic.WSM,
     payShare: estimatedBy(method.payShareByGroup),

@@ -93,6 +93,7 @@ export const uruguay = countryModel({
     withoutCitizenshipByGroup: estimatedBy(method.migrantsFill),
     ageWithoutCitizenship: estimatedBy(method.noncitizenAge),
     lowestPay: estimatedBy(method.minimumToMiddle),
+    fullTimeHours: estimatedBy(method.fullTimeHoursByBands),
     agreementsCover: by.work.agreementsCover.ilostatAgreements.of(0.947, 2018, {
       at: 'ILR_CBCT_NOC_RT_A (BA:348), 2018',
     }),
@@ -115,6 +116,7 @@ export const uruguay = countryModel({
       method.detailSplitUs,
     ),
     pay: estimatedBy(method.payByOccupationUsSpread, method.healthPayRelation),
+    hours: withRest(table.jobs.hours.URY, estimatedBy(method.hoursOfGroup)),
     byIsco: by.jobs.byIsco.of(
       {
         '1': 47_690,
@@ -128,6 +130,24 @@ export const uruguay = countryModel({
       },
       2025,
     ),
+    informalByIsco: by.jobs.informalByIsco.of(
+      {
+        '1': 0.0063,
+        '2': 0.0132,
+        '3': 0.0306,
+        '4': 0.0145,
+        '5': 0.1367,
+        '6': 0.171,
+        '7': 0.112,
+        '8': 0.0616,
+        '9': 0.1974,
+      },
+      2025,
+      {
+        at: 'EES_TEES_SEX_IFL_OCU_NB_A, URY, BA:348, both sexes, informal over all, ISCO-08 major groups',
+      },
+    ),
+    stateByIsic: table.jobs.stateByIsic.URY,
     byIsic: table.jobs.byIsic.URY,
     payShare: estimatedBy(method.payShareByGroup),
     gdpShare: estimatedBy(method.gdpShareByGroup),

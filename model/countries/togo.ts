@@ -109,6 +109,7 @@ export const togo = countryModel({
     withoutCitizenshipByGroup: estimatedBy(method.migrantsByGroup),
     ageWithoutCitizenship: estimatedBy(method.noncitizenAge),
     lowestPay: estimatedBy(method.minimumToMiddle),
+    fullTimeHours: estimatedBy(method.hoursFill),
     agreementsCover: by.work.agreementsCover.ilostatAgreements.of(0.238, 2019, {
       at: 'ILR_CBCT_NOC_RT_A (XX:16058), 2019',
     }),
@@ -136,6 +137,7 @@ export const togo = countryModel({
       estimatedBy(method.occupationSplitOwn, method.detailPublishedNurses, method.detailSplitUs),
     ),
     pay: estimatedBy(method.payByOccupationUsSpread, method.healthPayRelation),
+    hours: estimatedBy(method.hoursFill),
     byIsco: by.jobs.byIsco.of(
       {
         '1': 34_382,
@@ -149,6 +151,14 @@ export const togo = countryModel({
       },
       2025,
     ),
+    informalByIsco: by.jobs.informalByIsco.of(
+      { '2': 0.6286, '3': 0.7556, '4': 0.5986, '5': 0.8903, '6': 0.98, '7': 0.9645, '9': 0.8824 },
+      2022,
+      {
+        at: 'EES_TEES_SEX_IFL_OCU_NB_A, TGO, BB:16196, both sexes, informal over all, ISCO-08 major groups',
+      },
+    ),
+    stateByIsic: table.jobs.stateByIsic.TGO,
     byIsic: table.jobs.byIsic.TGO,
     payShare: estimatedBy(method.payShareByGroup),
     gdpShare: estimatedBy(method.gdpShareByGroup),

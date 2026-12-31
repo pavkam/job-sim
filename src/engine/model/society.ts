@@ -33,6 +33,8 @@ export interface SocietySetup {
   /** Pay of each group, by month. */
   readonly groupPay: readonly Float64Array[];
   readonly afterTax: readonly number[];
+  /** The part of all benefits and support that the state still pays in a month. */
+  readonly benefitsPart: (month: number) => number;
   /** Pay after tax of the people the state hired. */
   readonly stateKept: number;
   readonly total: number;
@@ -218,6 +220,7 @@ export function beginSociety(at: SocietyStart, e: Rules, setup: SocietySetup): S
       pay: netPay,
       onBenefits: onAny,
       ...((now.paidOut > 0 || leftWithPay > 0) && { benefitPay: paidEach }),
+      benefitsPart: setup.benefitsPart(month),
       benefitsBefore: now.before.benefits,
       onSupport: now.before.support + sumOf(now.onSupport),
       noIncome:

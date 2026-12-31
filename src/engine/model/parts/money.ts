@@ -6,7 +6,7 @@ import { beginDealings } from '../dealings';
 import { beginKindPrices, budgetsOf } from '../kindPrices';
 import { beginMoney, PASSED_WITHIN } from '../money';
 import type { MoneyNow, Work } from '../month';
-import { clamp } from '../numbers';
+import { clamp, sumOf } from '../numbers';
 import type { Output } from '../output';
 import { beginPull, billedAtHome } from '../pull';
 import { WAYS } from '../pricePath';
@@ -46,6 +46,7 @@ export function beginPrices(
     usualRise,
     kept,
     alone,
+    ownIncome,
     book,
   } = setting;
 
@@ -137,7 +138,12 @@ export function beginPrices(
     pull,
     last: () => last,
     moveMoney: (month: number, work: Work): MoneyNow => {
-      last = currency.step(month, work, book);
+      // Where who works alone has to follow the price of the places, buyers gain on what those sell too.
+      const paySaved =
+        ownIncome?.buyers === 'one price'
+          ? (work.paySaved * start.labourIncome) / (start.labourIncome - sumOf(ownIncome.start))
+          : work.paySaved;
+      last = currency.step(month, ownIncome ? { ...work, paySaved } : work, book);
       kindPrices?.note(month, last.importsDearer);
       return last;
     },

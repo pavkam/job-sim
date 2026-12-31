@@ -101,6 +101,7 @@ export const brazil = countryModel({
     withoutCitizenshipByGroup: estimatedBy(method.migrantsFill),
     ageWithoutCitizenship: estimatedBy(method.noncitizenAge),
     lowestPay: estimatedBy(method.minimumToMiddle),
+    fullTimeHours: estimatedBy(method.fullTimeHoursByBands),
     agreementsCover: by.work.agreementsCover.ilostatAgreements.of(0.648, 2020, {
       at: 'ILR_CBCT_NOC_RT_A (BX:356), 2020',
     }),
@@ -129,6 +130,7 @@ export const brazil = countryModel({
       estimatedBy(method.occupationSplitOwn, method.detailPublishedNurses, method.detailSplitUs),
     ),
     pay: estimatedBy(method.payByOccupationUsSpread, method.healthPayRelation),
+    hours: withRest(table.jobs.hours.BRA, estimatedBy(method.hoursOfGroup)),
     trainingByLaw: joined(
       measured(
         years({ doctors: 6 }),
@@ -161,6 +163,24 @@ export const brazil = countryModel({
       },
       2025,
     ),
+    informalByIsco: by.jobs.informalByIsco.of(
+      {
+        '1': 0.0632,
+        '2': 0.0828,
+        '3': 0.1255,
+        '4': 0.1049,
+        '5': 0.2483,
+        '6': 0.5224,
+        '7': 0.24,
+        '8': 0.1655,
+        '9': 0.4386,
+      },
+      2025,
+      {
+        at: 'EES_TEES_SEX_IFL_OCU_NB_A, BRA, BX:6355, both sexes, informal over all, ISCO-08 major groups',
+      },
+    ),
+    stateByIsic: table.jobs.stateByIsic.BRA,
     byIsic: table.jobs.byIsic.BRA,
     payShare: estimatedBy(method.payShareByGroup),
     gdpShare: estimatedBy(method.gdpShareByGroup),

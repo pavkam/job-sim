@@ -98,6 +98,9 @@ export const hungary = countryModel({
     mustLeaveWithin: estimatedBy(method.mustLeaveEu),
     ageWithoutCitizenship: estimatedBy(method.noncitizenAge),
     lowestPay: by.work.lowestPay.oecdMinimumWage.of(0.476, 2025),
+    fullTimeHours: by.work.fullTimeHours.of(1.026, 2025, {
+      at: 'lfsa_ewhuis, HU, 2025, employees, all occupations: full-time 40.2 over all 39.2 hours',
+    }),
     agreementsCover: by.work.agreementsCover.oecdAgreements.of(0.148, 2023),
     workplaces: by.work.workplaces.eurostatCompanySize.of(
       { large: 0.4305, middle: 0.1786, small: 0.3909 },
@@ -126,6 +129,7 @@ export const hungary = countryModel({
       by.jobs.pay.of({ doctors: 3.885, nurses: 1.4 }, 2024),
       estimatedBy(method.payByOccupationUsSpread),
     ),
+    hours: withRest(table.jobs.hours.HUN, estimatedBy(method.hoursOfGroup)),
     trainingByLaw: joined(
       by.jobs.trainingByLaw.euRegulatedProfessions.of(
         { elec_trades: 0, teachers: 4, lawyers: 4, primary_teach: 4 },
@@ -734,6 +738,7 @@ export const hungary = countryModel({
       at: 'IMF Global Debt Database GDD, F3T4_S14_POGDP_PT (household loans and debt securities, % of GDP): all household debt 0.17005 of GDP, times one minus the share of home loans',
       note: 'Loans for homes are 43.4% of all that households owe on loans, to every lender (OECD table 7HH, F4B long-term over F4), 2025-Q4',
     }),
+    loansWithMovingRate: estimatedBy(method.loansFollowByYears),
     shortOfMoney: estimatedBy(method.shortOfMoneyLink),
     shortOfMoneyOweHomeLoans: estimatedBy(method.shortOfMoneyLoans),
     shortOfMoneyOweOtherLoans: estimatedBy(method.shortOfMoneyLoans),
@@ -744,8 +749,8 @@ export const hungary = countryModel({
     cannotPayAMonthOfBasics: by.households.cannotPayAMonthOfBasics.of(0.305, 2025),
     mortgagesUnpaid: by.households.mortgagesUnpaid.of(0.014, 2026),
     eatOutCheaply: estimatedBy(method.eatingOutCheapFill),
-    owns: by.households.owns.of(3.554, 2024),
-    holds: by.households.holds.of(
+    owns: by.households.owns.eurostatHouseholdBalanceSheets.of(3.554, 2024),
+    holds: by.households.holds.eurostatHouseholdBalanceSheets.of(
       {
         bonds: 0.05424,
         business_unlisted: 0.12956,

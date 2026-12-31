@@ -101,6 +101,7 @@ export const panama = countryModel({
     withoutCitizenshipByGroup: estimatedBy(method.migrantsByGroup),
     ageWithoutCitizenship: estimatedBy(method.noncitizenAge),
     lowestPay: estimatedBy(method.minimumToMiddle),
+    fullTimeHours: estimatedBy(method.fullTimeHoursByBands),
     agreementsCover: by.work.agreementsCover.ilostatAgreements.of(0.02, 2017, {
       at: 'ILR_CBCT_NOC_RT_A (EA:13415), 2017',
     }),
@@ -127,6 +128,7 @@ export const panama = countryModel({
       estimatedBy(method.occupationSplitOwn, method.detailPublishedNurses, method.detailSplitUs),
     ),
     pay: estimatedBy(method.payByOccupationUsSpread, method.healthPayRelation),
+    hours: withRest(table.jobs.hours.PAN, estimatedBy(method.hoursFill, method.hoursOfGroup)),
     byIsco: by.jobs.byIsco.of(
       {
         '1': 100_680,
@@ -140,6 +142,23 @@ export const panama = countryModel({
       },
       2025,
     ),
+    informalByIsco: by.jobs.informalByIsco.of(
+      {
+        '1': 0.149,
+        '2': 0.1249,
+        '3': 0.1285,
+        '4': 0.0968,
+        '5': 0.3308,
+        '7': 0.2919,
+        '8': 0.2328,
+        '9': 0.5901,
+      },
+      2025,
+      {
+        at: 'EES_TEES_SEX_IFL_OCU_NB_A, PAN, BA:511, both sexes, informal over all, ISCO-08 major groups',
+      },
+    ),
+    stateByIsic: table.jobs.stateByIsic.PAN,
     byIsic: table.jobs.byIsic.PAN,
     payShare: estimatedBy(method.payShareByGroup),
     gdpShare: estimatedBy(method.gdpShareByGroup),

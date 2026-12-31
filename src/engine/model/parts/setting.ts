@@ -14,9 +14,15 @@ import { Book } from '../book';
 import type { CountryDefinition } from '../define';
 import type { Effects } from '../effects';
 import { sumOf } from '../numbers';
+import { partPaid } from '../benefitsNow';
 import { beginOpenDoors } from '../openDoors';
-import { employedOf } from '../ownWork';
+import { beginCareInRun } from '../careBought';
+import { childCareLacks, childCareOf } from '../childCareOf';
+import { PASSED_WITHIN } from '../money';
+import { beginOwnIncome } from '../ownIncome';
+import { employedOf, splitOwnWork } from '../ownWork';
 import { readRules } from '../rules';
+import { higherBy } from '../taxation';
 import type { Abroad, Probe } from '../simulation';
 import type { Start } from '../start';
 import { beginOwnersSpending } from '../ownersSpending';
@@ -77,22 +83,61 @@ export function settingOf(given: Given) {
   const kept = start.gdp / (start.gdp + Math.max(0, start.imports));
   const missing = probe?.missing;
   /** Under the new rules only: who has an employer who could lay them off. */
-  const employed =
-    probe?.newRules?.ownWork &&
-    employedOf(
-      sectors.jobs,
-      taxonomy.sectors.map(({ id }, s) =>
+  const forThemselves = probe?.newRules?.ownWork
+    ? taxonomy.sectors.map(({ id }, s) =>
         GROUP_IDS.some((_, g) => sectors.jobs[s * GROUP_IDS.length + g]! > 0)
           ? fact('sector_self_employed_share', id)
           : 0,
-      ),
-      jobs0,
+      )
+    : undefined;
+  /** What who works alone earns at the start, by kind of business and by group. Nothing where nobody does. */
+  const ownWork = forThemselves?.some(part => part > 0)
+    ? splitOwnWork(sectors, gdp0, forThemselves)
+    : undefined;
+  const employed = forThemselves && employedOf(sectors.jobs, forThemselves, jobs0, ownWork);
+  if (probe?.newRules?.ownEarns && !probe.newRules.ownWork) {
+    throw new Error(
+      'Who can be laid off has no earnings of their own: turn on `ownWork` with `ownEarns`',
+    );
+  }
+  /** Under the new rules only: their earnings follow their customers and the price that they get. */
+  const ownIncome =
+    probe?.newRules?.ownEarns &&
+    ownWork &&
+    beginOwnIncome({
+      sectors,
+      ids: taxonomy.sectors.map(({ id }) => id),
+      gdp: gdp0,
+      split: ownWork,
+      buyers: probe.newRules.ownEarns,
+      passOn: effects.of('cost_price_pass_through'),
+      within: PASSED_WITHIN,
+    });
+  const ownPay =
+    ownWork &&
+    GROUP_IDS.map((_, g) =>
+      ownWork.reduce((sum, { ofPay }, s) => {
+        const at = s * GROUP_IDS.length + g;
+        return sum + sectors.jobs[at]! * sectors.pay[at]! * ofPay;
+      }, 0),
     );
   if (probe?.newRules?.closing && !employed) {
     throw new Error(
       'Only businesses with employees close by this rule: turn on `ownWork` with `closing`',
     );
   }
+  /** Under the new rules only, and where every fact is known: child care by who is at work. */
+  const careHere = probe?.newRules?.childCare && childCareOf(country);
+  const childCare =
+    careHere && probe.newRules?.childCare
+      ? beginCareInRun({
+          care: careHere,
+          staysHome: probe.newRules.childCare,
+          sector: taxonomy.sectors.findIndex(({ id }) => id === 'social_care'),
+          start,
+          months,
+        })
+      : undefined;
   /** Under the new rules only: the places of each kind of business, open and shut. */
   const doors =
     probe?.newRules?.closing && employed
@@ -102,6 +147,7 @@ export function settingOf(given: Given) {
           taxonomy,
           months,
           employed,
+          childCare,
           expectMonths: e.salesExpectedMonths,
           buildMonths: e.capitalGapMonths,
         })
@@ -118,6 +164,7 @@ export function settingOf(given: Given) {
       `${country.iso3} lacks what hiring goes by: ${hiringLacks(country).join(', ') || 'pay by occupation'}`,
     );
   }
+  const childCareMissing = probe?.newRules?.childCare ? childCareLacks(country) : undefined;
   const stateCut = (month: number): number => (probe?.stateCut ?? 0) - (missing?.state[month] ?? 0);
   const lasting = probe?.newRules?.lasting;
   /** Of a dollar that lasts, what people spend. Under the new rules only. */
@@ -175,14 +222,21 @@ export function settingOf(given: Given) {
     kept,
     missing,
     stateCut,
+    benefitsPart: partPaid(probe?.benefitsLower),
+    payTaxHigher: higherBy(probe?.taxesHigher?.pay),
+    profitTaxHigher: higherBy(probe?.taxesHigher?.profits),
     spentOfLasting,
     ownersSpending,
     loansHere,
     ownersHere,
     ofLasting: spentOfLasting?.workers,
     employed,
+    ownPay,
+    ownIncome,
     doors,
     hiring,
+    childCare,
+    childCareMissing,
     alone,
   };
 }

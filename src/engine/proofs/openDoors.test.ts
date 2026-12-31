@@ -6,14 +6,16 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { emptyScenario, type Country, type Run, type Scenario } from '../../contract';
+import { holds } from '../model/centralBank';
+import { definitionOf } from '../model/define';
 import { readEffects } from '../model/effects';
 import { beginOpenDoors } from '../model/openDoors';
 import { employedOf } from '../model/ownWork';
-import { simulate } from '../model/run';
+import { beginRun, simulate } from '../model/run';
 import type { NewRules } from '../model/simulation';
 import { prepare } from '../model/start';
 import { TAXONOMY } from '../taxonomy';
-import { byGroup, openProofs } from './cases';
+import { byGroup, NEW_RULES, openProofs } from './cases';
 
 const ROOT = join(import.meta.dirname, '../../..');
 const { library, heldAt } = openProofs(path =>
@@ -47,20 +49,22 @@ const furthest = (run: Run): number =>
     ),
   );
 
+const whole = TAXONOMY.sectors.map(() => 1);
+
 /** The places of the United States, and which part of each kind has an employer. */
-async function doorsHere() {
+async function doorsHere(alone = 0.1) {
   const country = await library.country('USA');
   const start = prepare(country, readEffects(await library.effects(), country), TAXONOMY);
   const employed = employedOf(
     start.sectors.jobs,
-    TAXONOMY.sectors.map(() => 0.1),
+    TAXONOMY.sectors.map(() => alone),
     start.jobs,
   );
   const doors = beginOpenDoors({
     country,
     start,
     taxonomy: TAXONOMY,
-    months: MONTHS,
+    months: 2 * MONTHS,
     employed,
     expectMonths: 6,
     buildMonths: 24,
@@ -81,7 +85,7 @@ describe('places that close and open in a whole run', () => {
     const { doors, employed } = await doorsHere();
     const sales = TAXONOMY.sectors.map(() => 0.9);
     for (let month = 1; month <= MONTHS; month++) {
-      doors.step(month, sales);
+      doors.step(month, sales, whole);
     }
     let looked = 0;
     TAXONOMY.sectors.forEach(({ id }, s) => {
@@ -101,7 +105,7 @@ describe('places that close and open in a whole run', () => {
     const { doors, employed } = await doorsHere();
     const nobody = TAXONOMY.sectors.map(() => 0);
     for (let month = 1; month <= 60; month++) {
-      doors.step(month, nobody);
+      doors.step(month, nobody, whole);
       TAXONOMY.sectors.forEach(({ id }, s) => {
         const { byDoors, bySales } = doors.jobsMoved(s, month) ?? { byDoors: 0, bySales: 0 };
         expect(byDoors + bySales, `${id}, month ${month}`).toBeGreaterThanOrEqual(
@@ -175,4 +179,86 @@ describe('places that close and open in a whole run', () => {
     expect(again.metrics).toEqual(first.metrics);
     expect(again.places).toEqual(first.places);
   });
+
+  it('OD9 where the shock takes places together with their customers, nobody else loses the job', async () => {
+    const { doors } = await doorsHere();
+    let most = 0;
+    for (let month = 1; month <= MONTHS; month++) {
+      // A tenth goes in five years, evenly, and stays gone. What is sold falls by as much.
+      const left = TAXONOMY.sectors.map(() => 1 - 0.1 * Math.min(1, month / 60));
+      doors.step(month, left, left);
+      TAXONOMY.sectors.forEach((_, s) => {
+        const moved = doors.jobsMoved(s, month);
+        most = Math.max(most, Math.abs(moved?.byDoors ?? 0), Math.abs(moved?.bySales ?? 0));
+      });
+    }
+    expect(most).toBeLessThan(1e-9);
+  });
+
+  it('OD10 where their customers stay, new places open in time and take people on', async () => {
+    const { doors } = await doorsHere();
+    const left = TAXONOMY.sectors.map(() => 0.9);
+    const shops = TAXONOMY.sectors.findIndex(({ id }) => id === 'retail');
+    for (let month = 1; month <= MONTHS; month++) {
+      doors.step(month, whole, left);
+    }
+    const open = doors.told(MONTHS).open.retail!;
+    // An employer has nine tenths of the work here, and all that went were places: a ninth of them. Some that were shut open at once.
+    expect(open[1]).toBeGreaterThan(1 - 0.1 / 0.9);
+    expect(open[1]).toBeLessThan(0.93);
+    expect(open[MONTHS]).toBeGreaterThan(0.97);
+    expect(doors.jobsMoved(shops, MONTHS)!.byDoors).toBeGreaterThan(0);
+  });
+
+  // The quarter is the one that H22 asks for (placesAndJobs.test.ts). In Brazil and India it holds for jobs and not yet for GDP.
+  it.each(['USA', 'DEU'])(
+    'OD11 lost places come back by themselves, with the rate held, as H22 asks: %s',
+    async where => {
+      const country = await library.country(where);
+      const quiet = emptyScenario(where, 2027, 2046);
+      const lost: Scenario = {
+        ...quiet,
+        outputKept: 0,
+        groups: byGroup(id => ({
+          ...quiet.groups[id],
+          lost: quiet.groups[id].lost.map((_, year) => (year < 2 ? 0.05 : 0)),
+        })),
+      };
+      const own = definitionOf(country);
+      const held = {
+        ...own,
+        money: { ...own.money, currency: { ...own.money.currency, bank: holds(0) } },
+      };
+      const effects = await library.effects();
+      for (const rules of [{}, ...NEW_RULES]) {
+        const probe = { newRules: { ...rules, ...CLOSING } };
+        const going = beginRun(country, lost, effects, TAXONOMY, undefined, probe, held);
+        for (let month = 1; month <= MONTHS; month++) {
+          going.step(month);
+        }
+        const { metrics } = going.finish();
+        for (const { values, baseline } of [metrics.employed, metrics.gdp]) {
+          const gaps = Array.from(values, value => 1 - value / baseline);
+          expect(Math.max(...gaps)).toBeGreaterThan(0.04);
+          expect(gaps.at(-1)! / Math.max(...gaps)).toBeLessThan(1 / 4);
+        }
+      }
+    },
+  );
+
+  // Theory: who works alone doesn't work longer, so every customer of a lost place looks for another place.
+  it.each([0.1, 0.8])(
+    'OD12 where all customers stay, all places are back in the end: %s work alone',
+    async alone => {
+      const { doors } = await doorsHere(alone);
+      const left = TAXONOMY.sectors.map(() => 0.9);
+      for (let month = 1; month <= 2 * MONTHS; month++) {
+        doors.step(month, whole, left);
+      }
+      for (const [id, open] of Object.entries(doors.told(2 * MONTHS).open)) {
+        expect(open[1], id).toBeLessThan(0.95);
+        expect(open.at(-1), id).toBeGreaterThan(0.99);
+      }
+    },
+  );
 });

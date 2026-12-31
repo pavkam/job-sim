@@ -89,9 +89,9 @@ The engine is plain TypeScript, runs in a Web Worker and gives the same result e
 
 ## The data
 
-About 326,000 numbers from the ILO, World Bank, OECD, IMF, Eurostat, the UN and others, as code in `model/`: one file for each country, and beside them the sources, the methods (how estimates were made), the checks (the second look at each number) and the effects (how strongly one thing pulls on another, with the studies). A number without a source doesn't compile. [How it is laid out](docs/engine/countries.md#countries-as-code).
+About 339,000 numbers from the ILO, World Bank, OECD, IMF, Eurostat, the UN and others, as code in `model/`: one file for each country, and beside them the sources, the methods (how estimates were made), the checks (the second look at each number) and the effects (how strongly one thing pulls on another, with the studies). A number without a source doesn't compile. [How it is laid out](docs/engine/countries.md#countries-as-code).
 
-**The data was collected and checked by AI agents, not by economists.** Of about 326,000 numbers, about 255,000 were checked by an agent that hadn't entered them, some of them only by total or range. The other 71,000, most of them estimates, still wait for that check, and the app says so at each one. For about 2,000 published numbers another source differs and we found no reason. The app shows both. If you find a mistake, please [tell us](https://github.com/pavkam/job-sim/issues/new/choose).
+**The data was collected and checked by AI agents, not by economists.** Of about 339,000 numbers, about 255,000 were checked by an agent that hadn't entered them, some of them only by total or range. The other 84,000, most of them estimates, still wait for that check, and the app says so at each one. For about 2,000 published numbers another source differs and we found no reason. The app shows both. If you find a mistake, please [tell us](https://github.com/pavkam/job-sim/issues/new/choose).
 
 **Refresh it**
 

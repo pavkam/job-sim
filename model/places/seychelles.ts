@@ -68,6 +68,26 @@ export const seychelles = placeOnMap({
     workWhereTheyCameFrom: estimatedBy(method.migrantsHome),
   },
 
+  jobs: {
+    informalByIsco: by.jobs.informalByIsco.of(
+      {
+        '1': 0.0229,
+        '2': 0.0224,
+        '3': 0.0197,
+        '5': 0.0379,
+        '6': 0.2074,
+        '7': 0.1067,
+        '8': 0.0522,
+        '9': 0.1013,
+      },
+      2025,
+      {
+        at: 'EES_TEES_SEX_IFL_OCU_NB_A, SYC, BA:2524, both sexes, informal over all, ISCO-08 major groups',
+      },
+    ),
+    stateByIsic: table.jobs.stateByIsic.SYC,
+  },
+
   // Who loses a job, and who leaves work
 
   jobLoss: {

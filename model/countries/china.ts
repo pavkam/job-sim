@@ -90,6 +90,7 @@ export const china = countryModel({
     withoutCitizenship: estimatedBy(method.migrantsFill),
     bornAbroadByGroup: estimatedBy(method.migrantsFill),
     withoutCitizenshipByGroup: estimatedBy(method.migrantsFill),
+    fullTimeHours: estimatedBy(method.hoursFill),
     agreementsCover: by.work.agreementsCover.ilostatAgreements.of(0.45, 2017, {
       at: 'ILR_CBCT_NOC_RT_A (FI:783), 2017',
     }),
@@ -111,6 +112,7 @@ export const china = countryModel({
       ),
     ),
     pay: estimatedBy(method.payByOccupationUsSpread, method.healthPayRelation),
+    hours: estimatedBy(method.hoursFill),
     trainingByLaw: measured(
       years({ nurses: 3 }),
       from.chnNurses2008.at(

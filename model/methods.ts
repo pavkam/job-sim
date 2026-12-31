@@ -265,6 +265,25 @@ export const companyDebtFill: Method = {
     ],
   },
 };
+export const companyLoansFollow: Method = {
+  id: 'm_company_loans_follow',
+  title: 'Which part of companies’ loans follows the bank’s rate, in three countries',
+  explanation:
+    'No table has this part in the same form for every country. So we take what each central bank has.\n\nUnited States\nLarge banks report every larger loan to the Federal Reserve. We divide what companies owe at a floating rate by all that they owe, and take the same part for smaller banks. The figure is from 2017, the newest that we found at an open place.\n\nUnited Kingdom\nThe Bank of England publishes what companies pay on average: on all loans, on those with a floating rate and on those with a fixed rate. The first is the mean of the other two, each counted by how much is owed. If all pay 5.9%, the floating ones 6.1% and the fixed ones 5.1%, then the floating ones are about 80%. We add up twelve months, since the rates are rounded.\n\nJapan\nThe Bank of Japan shows in a chart what the rate of loans is tied to, for three groups of banks. We measured the bars, add the loans tied to market rates and to the short-term prime rate, and count each group by how much it lends.\n\nFixed loans that run for less than a year would count too, but nobody says how many there are. So the true part can be higher.',
+  formula:
+    'USA = floating / all loans; UK = sum(rate on all - rate on fixed) / sum(rate on floating - rate on fixed) over 12 months; Japan = sum((market + short-term prime) x loans of the group) / sum(loans of the group)',
+  inputs: ['company_loans_moving_rate'],
+  maths: {
+    tex: String.raw`p = \dfrac{\sum_{m} (r_m - x_m)}{\sum_{m} (f_m - x_m)}`,
+    where: [
+      'p: part that follows, in the United Kingdom',
+      'm: each of twelve months',
+      'r: rate on all loans',
+      'f: rate on loans with a floating rate',
+      'x: rate on loans with a fixed rate',
+    ],
+  },
+};
 export const daysToMonths: Method = {
   id: 'm_days_to_months',
   title: 'Days of pay as months',
@@ -995,6 +1014,49 @@ export const wealthDeciles: Method = {
     ],
   },
 };
+export const wealthLarge: Method = {
+  id: 'm_wealth_large',
+  title: 'What households own, by kind, from the accounts of the country',
+  explanation:
+    'We add up six kinds of things that all households of a country own: listed shares with investment funds; other companies; homes with their land; bank deposits and cash; bonds; life insurance and pensions. Each is given as a part of the six together. What they own in all is the sum over what the country makes in the same year.\n\nWhat is left out\nDebts are not taken off. Cars and furniture, loans to others and unpaid bills are not in it.\n\nWhere it comes from\nThe national accounts that countries report to the OECD, or the statistics office of the country itself. All parts are of the end of the same year.',
+  formula: 'part = what is owned of this kind / all six kinds; in all = six kinds / GDP',
+  inputs: ['wealth_by_asset'],
+  maths: {
+    tex: String.raw`s_k = \frac{A_k}{\sum_j A_j}, \quad W = \frac{\sum_j A_j}{Y}`,
+    where: [
+      's_k: part of kind k; A_k: what households own of kind k at the end of the year; W: what they own in all, in years of GDP; Y: GDP of that year',
+    ],
+  },
+};
+export const wealthLargeHomes: Method = {
+  id: 'm_wealth_large_homes',
+  title: 'What households own, where the worth of homes is a guess',
+  explanation:
+    'Money, shares, bonds, insurance and pensions are published. What homes with their land are worth is not.\n\nOnly the houses are published\nWe add the land: the middle of similar countries says how much more a home is worth with it. Tried on the 28 countries that publish both, half are off by less than 37% and nine in ten by less than 57%. Ireland publishes only the land, and there we add the houses in the same way: half are off by less than 40%, nine in ten by less than 58%.\n\nNothing is published\nWe take the middle of similar countries, in years of what a country makes. Tried on 28 countries, half are off by less than 33% and nine in ten by less than 88%.\n\nWhat it touches\nAll parts move with this guess, because they are parts of the same whole. What people own in money, shares, bonds and pensions, in years of what the country makes, doesn’t: there the guess cancels out.',
+  formula:
+    'homes = GDP x middle of similar countries, or houses x middle of (houses and land / houses)',
+  inputs: ['wealth_by_asset'],
+  maths: {
+    tex: String.raw`A_{\mathrm{homes}} = h\, Y \quad \text{or} \quad A_{\mathrm{homes}} = l\, A_{\mathrm{houses}}`,
+    where: [
+      'A_homes: homes with their land; Y: GDP; h: the middle of homes over GDP in similar countries; A_houses: the houses without land; l: the middle of what both are worth over the houses',
+    ],
+  },
+};
+export const wealthLargeSplit: Method = {
+  id: 'm_wealth_large_split',
+  title: 'Shares of households, where listed and other ones stand together',
+  explanation:
+    'The accounts give one number for shares and don’t say which are listed on an exchange. We take 14% of them as listed, the middle of the countries that say. Where funds stand in the same number too, we take 33% as listed shares and funds.\n\nWhere bonds stand together with shares, we leave them there and write nothing under bonds.\n\nWhat it touches\nOnly how shares are split between the two kinds. Both together are published.',
+  formula: 'listed = shares x middle of the countries that say',
+  inputs: ['wealth_by_asset'],
+  maths: {
+    tex: String.raw`A_{\mathrm{listed}} = \lambda\, A_{\mathrm{shares}}`,
+    where: [
+      'A_listed: listed shares; A_shares: all shares of households; λ: the middle of countries that tell them apart',
+    ],
+  },
+};
 export const taxProgressivity: Method = {
   id: 'm_tax_progressivity',
   title: 'Who pays the income tax, where it is not measured',
@@ -1635,6 +1697,34 @@ export const foreignWorkerShareTha: Method = {
     where: ['f: share of foreign workers', 'M: documented migrant workers', 'L: the labour force'],
   },
 };
+export const fullTimeHours: Method = {
+  id: 'm_full_time_hours',
+  title: 'A full-time week against the average one',
+  explanation:
+    'The usual hours of employees who say that they work full time, over the usual hours of all employees. A minimum wage is held against full-time pay, and pay by kind of work is for everybody. This number leads from one to the other.',
+  formula: 'usual hours full time / usual hours of all employees',
+  inputs: ['full_time_hours'],
+  maths: {
+    tex: String.raw`F = \frac{h_F}{h}`,
+    where: [
+      'F: a full-time week against the average one; h_F: usual hours of employees who work full time; h: usual hours of all employees',
+    ],
+  },
+};
+export const fullTimeHoursByBands: Method = {
+  id: 'm_full_time_hours_by_bands',
+  title: 'A full-time week against the average one, from how many work how long',
+  explanation:
+    'The survey says how many employees worked 1 to 14 hours, 15 to 29 and so on. We take 35 hours and more as full time, the middle of each band as its hours (56 for 49 and more), and divide the full-time week by the average one.\n\nThe correction\nSomebody who works full time and took two days off looks like part time here, so the number comes out too high. In 36 European countries where people are also asked whether they work full time, it is 7% too high in the middle. We take that off everywhere, and never go below 1.',
+  formula: 'week of those with 35 hours and more / week of all x 0.937',
+  inputs: ['full_time_hours'],
+  maths: {
+    tex: String.raw`F = \max\left(1,\ k\, \frac{\sum_{b \ge 35} n_b\, h_b / \sum_{b \ge 35} n_b}{\sum_b n_b\, h_b / \sum_b n_b}\right)`,
+    where: [
+      'F: a full-time week against the average one; n_b: employees in band b of weekly hours; h_b: hours in the middle of the band; k: correction from the countries where both are known, 0.937',
+    ],
+  },
+};
 export const benefitInsuranceOnly: Method = {
   id: 'm_benefit_insurance_only',
   title: 'Unemployment insurance only, not means-tested support',
@@ -2023,6 +2113,48 @@ export const homesSold: Method = {
   maths: {
     tex: String.raw`s = \dfrac{V}{H}`,
     where: ['V: homes sold in the year', 'H: all homes'],
+  },
+};
+export const hoursFill: Method = {
+  id: 'm_hours_fill',
+  title: 'How long people work, where no survey was found',
+  explanation:
+    'This is a guess. We take the middle of the countries in the same region with the same income level. With fewer than four of them it is the middle of all with the same income level, and then of all.',
+  formula: 'middle of similar countries',
+  inputs: ['hours_by_occupation', 'full_time_hours'],
+  maths: {
+    tex: String.raw`q_o = \operatorname{median}_{c} q_{o,c}`,
+    where: [
+      'q_o: how long a week in occupation o is against the average; q_{o,c}: the same in a similar country c with a survey',
+    ],
+  },
+};
+export const hoursOfGroup: Method = {
+  id: 'm_hours_of_group',
+  title: 'How long people in an occupation work, by its group',
+  explanation:
+    "The survey doesn't show this occupation alone, or too few were asked. So it takes the hours of the group that it belongs to. Doctors and nurses get the hours of all health professionals, for example.",
+  formula: 'hours of employees in the group / hours of all employees',
+  inputs: ['hours_by_occupation'],
+  maths: {
+    tex: String.raw`q_o = \frac{h_G}{h}`,
+    where: [
+      'q_o: how long a week in occupation o is against the average; h_G: hours a week of employees in the group G that it belongs to; h: hours a week of all employees',
+    ],
+  },
+};
+export const hoursRatio: Method = {
+  id: 'm_hours_ratio',
+  title: 'How long people in an occupation work',
+  explanation:
+    "The hours that employees in this occupation worked in a week, over the hours of all employees of the country. 0.8 means a week that is a fifth shorter than the average.\n\nWhat it is for\nPay is published for a month. Somebody who works half the week earns half of it, and that isn't low pay for an hour. Pay for a month over this number is pay for an hour, against the average.\n\nWhat was left out\nThe newest survey since 2012 counts, and 2020 only where there is no other, because many places were closed. Values that the ILO calls unreliable are left out. So are Belarus and Algeria: their tables hold a tenth of the hours and numbers of people.\n\nLimits\nThese are the hours of one week, with the weeks of people on leave in it. Teachers look shorter than they are where the survey was taken in the holidays.",
+  formula: 'hours of employees in the occupation / hours of all employees',
+  inputs: ['hours_by_occupation'],
+  maths: {
+    tex: String.raw`q_o = \frac{h_o}{h}`,
+    where: [
+      'q_o: how long a week in occupation o is against the average; h_o: hours a week of its employees; h: hours a week of all employees',
+    ],
   },
 };
 export const homeSaleMonths: Method = {
@@ -4902,6 +5034,43 @@ export const loanRateFollows: Method = {
     ],
   },
 };
+export const loansFollowByYears: Method = {
+  id: 'm_loans_follow_by_years',
+  title:
+    'Which part of people’s loans follows the bank’s rate, from the home loans of twenty years',
+  explanation:
+    'Some countries don’t publish which part of the loans that people already have follows the central bank. They do publish it for new home loans, month by month. What people owe today was signed over many years, so we add those years up.\n\nThe sum\nWe take each month of the last twenty years. A loan is taken to be paid back evenly over that time, so an old month counts less than a new one. The average is the part that follows.\n\nHow far off it is\nWe wrote the test down before we calculated anything. In 19 countries the part is known from other tables. There our sum is 8 points off on average, and in nine of ten countries at most 19 points. The middle value of the other countries would be 31 points off. We give that range with each number, and less where another table sets a limit. It is more often too high than too low: in 13 countries of 19, and by 3 points on average over all.\n\nWhat it leaves out\nLoans for consumption aren’t in it. A rate that is fixed for some years and moves later counts as fixed, so the true part can be higher.',
+  formula:
+    'part = sum(share of new home loans that move x what is left of them) / sum(what is left); what is left = 1 - age in months / 240',
+  inputs: ['home_loans_moving_rate', 'household_loans_moving_rate'],
+  maths: {
+    tex: String.raw`p = \dfrac{\sum_{a} m_a \, (1 - a / 240)}{\sum_{a} (1 - a / 240)}`,
+    where: [
+      'p: part that follows',
+      'a: age of a loan in months',
+      'm: part of the home loans signed that month whose rate moves',
+    ],
+  },
+};
+export const loansFollowNordic: Method = {
+  id: 'm_loans_follow_nordic',
+  title: 'Which part of running loans follows the bank’s rate in Sweden and Norway',
+  explanation:
+    'A loan whose rate is fixed for three months at most counts as following the rate of the central bank.\n\nSweden\nThe statistics office publishes all loans by how long their rate was fixed when it was agreed. We divide the first group by all loans.\n\nNorway\nHere only average rates are published: on all loans, on those that float and on those with a fixed rate. The first lies between the other two, and where it lies says how much there is of each. We take the line that fits 24 months best, so that months in which both cost nearly the same count little.\n\nWe tested this on 2014, the last year for which Norway published the amounts too. For companies it gives 96%, and 97% was true. For people it gives 90%, and 93% was true, with credit lines, which the rates leave out.',
+  formula:
+    'Sweden = loans fixed for up to 3 months / all loans; Norway = sum((rate on all - fixed) x (floating - fixed)) / sum((floating - fixed)^2), over 24 months',
+  inputs: ['household_loans_moving_rate', 'company_loans_moving_rate'],
+  maths: {
+    tex: String.raw`p = \dfrac{\sum_{m} (r_m - x_m)(f_m - x_m)}{\sum_{m} (f_m - x_m)^2}`,
+    where: [
+      'p: part that follows, in Norway',
+      'm: each of 24 months',
+      'r: rate on all loans',
+      'f: rate on loans that float',
+      'x: rate on loans with a fixed rate',
+    ],
+  },
+};
 export const yieldFromQuarters: Method = {
   id: 'm_yield_from_quarters',
   title: 'Yearly bond yield from the quarters published',
@@ -5031,6 +5200,20 @@ export const inflationExpected: Method = {
       'π^e: inflation expected [inflation_expected]',
       'p_t: the IMF projection for year t, from 2026 to 2031',
       'n: the number of years projected',
+    ],
+  },
+};
+export const informalEmployees: Method = {
+  id: 'm_informal_employees',
+  title: 'Employees in informal jobs, by kind of work',
+  explanation:
+    'The employees in this kind of work whose job is informal, over all employees in it. The survey of each country counts both. The newest one since 2012 counts. Numbers that the ILO calls unreliable are left out.\n\nWhat informal means\nEach country decides. In 46 of 54 countries it is asked whether the employer pays into social insurance, often also whether there is a written contract, paid holidays and paid sick leave (ILO for the Statistical Commission of the UN, 2022).\n\nWhat it is for\nWhere the employer doesn’t register a job, nobody sees whether it pays the minimum by law. That is our reading, not a finding of the survey. So the minimum can lie above what such work pays on average.',
+  formula: 'informal employees / all employees in this kind of work',
+  inputs: ['informal_employees_by_isco'],
+  maths: {
+    tex: String.raw`i_k = \frac{E^{\mathrm{informal}}_k}{E_k}`,
+    where: [
+      'i_k: part of the employees in kind of work k whose job is informal; E_k: all employees in it',
     ],
   },
 };
@@ -5982,6 +6165,20 @@ export const stateDebtFloatingBrazil: Method = {
       'f: part that pays the rate of the day [state_debt_floating]',
       '\\Delta D: what one point less for twelve months takes off the debt',
       'D: the debt',
+    ],
+  },
+};
+export const stateEmploys: Method = {
+  id: 'm_state_employs',
+  title: 'Whom the state employs, by industry',
+  explanation:
+    'The people in this industry whose employer is the state, over all people at work in it. The survey of each country asks for both. The newest one since 2012 counts. Numbers that the ILO calls unreliable are left out.\n\nWho doesn’t say\nWhere the survey doesn’t know the employer, we count the person as not employed by the state. In Uganda that is more than three of four at work, but in public administration it is less than one in ten everywhere.\n\nWhat it is for\nThe state sets the pay of the people it employs. Where it only pays the bill, a company or a charity sets it.\n\nWhat was left out\nSurveys in which hardly anybody in public administration works for the state, or in which it employs more than 40% of the people in shops. There something was mixed up, and we take an older one. Austria is left out as a whole: the state pays most of the pay in its schools, and its survey has the state employ hardly anybody there.\n\nLimits\nPeople say themselves who employs them. A teacher at a church school that the state pays can be counted either way.',
+  formula: 'people employed by the state / all people at work in this industry',
+  inputs: ['state_employed_by_isic'],
+  maths: {
+    tex: String.raw`g_s = \frac{N^{\mathrm{state}}_s}{N_s}`,
+    where: [
+      'g_s: part of the people in industry s whom the state employs; N_s: all people at work in it',
     ],
   },
 };

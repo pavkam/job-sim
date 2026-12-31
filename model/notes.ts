@@ -1667,6 +1667,10 @@ export const payByOccupation71 =
   "The country's pay for the group trades (0.91 times the average) is kept; how far this occupation lies above or below its group is taken from the United States.";
 export const payByOccupation72 =
   "The country's pay for the group trades (0.96 times the average) is kept; how far this occupation lies above or below its group is taken from the United States.";
+export const hoursByOccupation =
+  'The survey has this only for the broad group, which stands in for all of its occupations';
+export const hoursByOccupation2 =
+  'The survey has this only for the group that this occupation belongs to';
 export const incomeSourceByGroup =
   "Sources of income of the income band whose level equals the group's pay (0.42 times the average). Band figures: estimated for this country.";
 export const incomeSourceByGroup2 =
@@ -2073,6 +2077,17 @@ export const budgetRuleLimit7 =
 export const budgetRuleLimit8 = 'To be met by 2035';
 export const mustLeaveMonths =
   'The least that EU law allows: three months without a job, six after two years with the permit. A country may allow longer; its own law was not read';
+export const householdWealth = 'Before debts';
+export const householdWealth2 =
+  'Homes without the land under them, which is not published, so the true number is higher';
+export const wealthByAsset =
+  'Dwellings and all land of households, including a little land that is not under homes';
+export const wealthByAsset2 =
+  'Dwellings only: the value of the land under them is not published for this country, so housing is understated';
+export const wealthByAsset3 =
+  'Investment fund shares are counted here although some funds hold bonds';
+export const wealthByAsset4 = 'Investment funds are counted here although some hold bonds';
+export const wealthByAsset5 = 'With all land of households, also a little that is not under homes';
 export const householdDebtServiceRatio =
   'Households: interest and principal paid as a share of income, quarter 2026-Q2';
 export const homeTenureByIncome =
@@ -2138,15 +2153,6 @@ export const shortTimePay = 'As the unemployment benefit';
 export const shortTimeCompanyContributions = 'The source names no contributions for these hours';
 export const householdLoansGrowth =
   'Loans of people from banks in the twelve months to 2026-10, with loans that banks have sold. What they wrote off doesn’t count as paid back';
-export const householdWealth = 'Before debts';
-export const householdWealth2 =
-  'Homes without the land under them, which is not published, so the true number is higher';
-export const wealthByAsset =
-  'Dwellings and all land of households, including a little land that is not under homes';
-export const wealthByAsset2 =
-  'Dwellings only: the value of the land under them is not published for this country, so housing is understated';
-export const wealthByAsset3 =
-  'Investment fund shares are counted here although some funds hold bonds';
 export const rentContractMonths = 'In the words of the OECD: "12 months".';
 export const rentContractMonths2 = 'In the words of the OECD: "3 years".';
 export const budgetRuleYears =

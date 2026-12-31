@@ -99,6 +99,9 @@ export const serbia = countryModel({
     bornAbroadByGroup: estimatedBy(method.migrantsByGroup),
     withoutCitizenshipByGroup: estimatedBy(method.migrantsByGroup),
     ageWithoutCitizenship: estimatedBy(method.noncitizenAge),
+    fullTimeHours: by.work.fullTimeHours.of(1.01, 2025, {
+      at: 'lfsa_ewhuis, RS, 2025, employees, all occupations: full-time 41.4 over all 41 hours',
+    }),
     agreementsCover: by.work.agreementsCover.ilostatAgreements.of(0.55, 2010, {
       at: 'ILR_CBCT_NOC_RT_A (XX:8280), 2010',
     }),
@@ -125,6 +128,7 @@ export const serbia = countryModel({
       ),
     ),
     pay: estimatedBy(method.payByOccupationUsSpread, method.healthPayRelation),
+    hours: withRest(table.jobs.hours.SRB, estimatedBy(method.hoursOfGroup)),
     byIsco: by.jobs.byIsco.of(
       {
         '1': 117_879,
@@ -138,6 +142,23 @@ export const serbia = countryModel({
       },
       2025,
     ),
+    informalByIsco: by.jobs.informalByIsco.of(
+      {
+        '2': 0.0044,
+        '3': 0.0156,
+        '4': 0.0075,
+        '5': 0.0471,
+        '6': 0.2092,
+        '7': 0.0612,
+        '8': 0.0223,
+        '9': 0.1927,
+      },
+      2025,
+      {
+        at: 'EES_TEES_SEX_IFL_OCU_NB_A, SRB, BA:467, both sexes, informal over all, ISCO-08 major groups',
+      },
+    ),
+    stateByIsic: table.jobs.stateByIsic.SRB,
     byIsic: table.jobs.byIsic.SRB,
     payShare: estimatedBy(method.payShareByGroup),
     gdpShare: estimatedBy(method.gdpShareByGroup),

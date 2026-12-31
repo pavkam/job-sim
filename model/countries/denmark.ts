@@ -98,6 +98,9 @@ export const denmark = countryModel({
     tiedToTheirJob: estimatedBy(method.jobTiedStay),
     ageWithoutCitizenship: estimatedBy(method.noncitizenAge),
     lowestPay: by.work.lowestPay.eurostatMinimumWageNotes.of(0, 2026),
+    fullTimeHours: by.work.fullTimeHours.of(1.159, 2025, {
+      at: 'lfsa_ewhuis, DK, 2025, employees, all occupations: full-time 38 over all 32.8 hours',
+    }),
     agreementsCover: by.work.agreementsCover.oecdAgreements.of(0.816, 2023),
     workplaces: by.work.workplaces.eurostatCompanySize.of(
       { large: 0.5783, middle: 0.2289, small: 0.1929 },
@@ -129,6 +132,7 @@ export const denmark = countryModel({
       }),
       estimatedBy(method.payByOccupationUsSpread),
     ),
+    hours: withRest(table.jobs.hours.DNK, estimatedBy(method.hoursOfGroup)),
     trainingByLaw: joined(
       by.jobs.trainingByLaw.euRegulatedProfessions.of(
         { elec_trades: 1, teachers: 3, lawyers: 4, primary_teach: 3 },
@@ -687,6 +691,7 @@ export const denmark = countryModel({
       at: 'IMF Global Debt Database GDD, F3T4_S14_POGDP_PT (household loans and debt securities, % of GDP): all household debt 0.85163 of GDP, times one minus the share of home loans',
       note: 'Loans for homes are 89.3% of all that households owe on loans, to every lender (OECD table 7HH, F4B long-term over F4), 2025-Q4',
     }),
+    loansWithMovingRate: estimatedBy(method.loansFollowByYears),
     shortOfMoney: estimatedBy(method.shortOfMoneyLink),
     shortOfMoneyOweHomeLoans: estimatedBy(method.shortOfMoneyLoans),
     shortOfMoneyOweOtherLoans: estimatedBy(method.shortOfMoneyLoans),
@@ -698,8 +703,10 @@ export const denmark = countryModel({
     mortgagesUnpaid: by.households.mortgagesUnpaid.of(0.013, 2026),
     eatOutCheaply: estimatedBy(method.eatingOutCheapFill),
     debtService: by.households.debtService.of(0.12, 2026),
-    owns: by.households.owns.of(4.621, 2025, { note: note.householdWealth2 }),
-    holds: by.households.holds.of(
+    owns: by.households.owns.eurostatHouseholdBalanceSheets.of(4.621, 2025, {
+      note: note.householdWealth2,
+    }),
+    holds: by.households.holds.eurostatHouseholdBalanceSheets.of(
       {
         bonds: 0.0057423,
         business_unlisted: 0.23993,

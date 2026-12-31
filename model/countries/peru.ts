@@ -103,6 +103,7 @@ export const peru = countryModel({
     withoutCitizenshipByGroup: estimatedBy(method.migrantsFill),
     ageWithoutCitizenship: estimatedBy(method.noncitizenAge),
     lowestPay: estimatedBy(method.minimumToMiddle),
+    fullTimeHours: estimatedBy(method.fullTimeHoursByBands),
     agreementsCover: by.work.agreementsCover.ilostatAgreements.of(0.026, 2020, {
       at: 'ILR_CBCT_NOC_RT_A (FX:379), 2020',
     }),
@@ -129,6 +130,7 @@ export const peru = countryModel({
       estimatedBy(method.occupationSplitOwn, method.detailPublishedNurses, method.detailSplitUs),
     ),
     pay: estimatedBy(method.payByOccupationUsSpread, method.healthPayRelation),
+    hours: withRest(table.jobs.hours.PER, estimatedBy(method.hoursOfGroup)),
     byIsco: by.jobs.byIsco.of(
       {
         '1': 123_263,
@@ -142,6 +144,24 @@ export const peru = countryModel({
       },
       2025,
     ),
+    informalByIsco: by.jobs.informalByIsco.of(
+      {
+        '1': 0.0613,
+        '2': 0.1621,
+        '3': 0.3287,
+        '4': 0.2877,
+        '5': 0.6446,
+        '6': 0.8569,
+        '7': 0.7145,
+        '8': 0.4659,
+        '9': 0.7779,
+      },
+      2025,
+      {
+        at: 'EES_TEES_SEX_IFL_OCU_NB_A, PER, BA:16208, both sexes, informal over all, ISCO-08 major groups',
+      },
+    ),
+    stateByIsic: table.jobs.stateByIsic.PER,
     byIsic: table.jobs.byIsic.PER,
     payShare: estimatedBy(method.payShareByGroup),
     gdpShare: estimatedBy(method.gdpShareByGroup),

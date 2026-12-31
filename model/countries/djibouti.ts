@@ -95,6 +95,7 @@ export const djibouti = countryModel({
     bornAbroadByGroup: estimatedBy(method.migrantsFill),
     withoutCitizenshipByGroup: estimatedBy(method.migrantsByGroup),
     ageWithoutCitizenship: estimatedBy(method.noncitizenAge),
+    fullTimeHours: estimatedBy(method.fullTimeHoursByBands),
     workplaces: by.work.workplaces.iloWorkplaceSize.of(
       { large: 0.2543, middle: 0.175, small: 0.5707 },
       2025,
@@ -122,6 +123,7 @@ export const djibouti = countryModel({
       ),
     ),
     pay: estimatedBy(method.payByOccupationUsSpread, method.healthPayRelation),
+    hours: estimatedBy(method.hoursFill),
     byIsco: by.jobs.byIsco.of(
       {
         '1': 11_083,
@@ -135,6 +137,23 @@ export const djibouti = countryModel({
       },
       2025,
     ),
+    informalByIsco: by.jobs.informalByIsco.of(
+      {
+        '0': 0.2603,
+        '1': 0.1922,
+        '2': 0.1759,
+        '3': 0.2996,
+        '4': 0.4526,
+        '5': 0.7273,
+        '7': 0.5817,
+        '9': 0.6304,
+      },
+      2017,
+      {
+        at: 'EES_TEES_SEX_IFL_OCU_NB_A, DJI, BX:15732, both sexes, informal over all, ISCO-08 major groups',
+      },
+    ),
+    stateByIsic: table.jobs.stateByIsic.DJI,
     byIsic: table.jobs.byIsic.DJI,
     payShare: estimatedBy(method.payShareByGroup),
     gdpShare: estimatedBy(method.gdpShareByGroup),

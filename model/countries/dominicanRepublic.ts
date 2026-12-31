@@ -103,6 +103,7 @@ export const dominicanRepublic = countryModel({
     withoutCitizenshipByGroup: estimatedBy(method.migrantsFill),
     ageWithoutCitizenship: estimatedBy(method.noncitizenAge),
     lowestPay: estimatedBy(method.minimumToMiddle),
+    fullTimeHours: estimatedBy(method.fullTimeHoursByBands),
     workplaces: by.work.workplaces.iloWorkplaceSize.of(
       { large: 0.2037, middle: 0.1488, small: 0.6475 },
       2025,
@@ -127,6 +128,7 @@ export const dominicanRepublic = countryModel({
       estimatedBy(method.occupationSplitOwn, method.detailPublishedNurses, method.detailSplitUs),
     ),
     pay: estimatedBy(method.payByOccupationUsSpread, method.healthPayRelation),
+    hours: withRest(table.jobs.hours.DOM, estimatedBy(method.hoursOfGroup)),
     byIsco: by.jobs.byIsco.of(
       {
         '1': 153_938,
@@ -140,6 +142,24 @@ export const dominicanRepublic = countryModel({
       },
       2025,
     ),
+    informalByIsco: by.jobs.informalByIsco.of(
+      {
+        '1': 0.0692,
+        '2': 0.0366,
+        '3': 0.105,
+        '4': 0.1511,
+        '5': 0.3308,
+        '6': 0.575,
+        '7': 0.3831,
+        '8': 0.2095,
+        '9': 0.518,
+      },
+      2025,
+      {
+        at: 'EES_TEES_SEX_IFL_OCU_NB_A, DOM, BA:13413, both sexes, informal over all, ISCO-08 major groups',
+      },
+    ),
+    stateByIsic: table.jobs.stateByIsic.DOM,
     byIsic: table.jobs.byIsic.DOM,
     payShare: estimatedBy(method.payShareByGroup),
     gdpShare: estimatedBy(method.gdpShareByGroup),

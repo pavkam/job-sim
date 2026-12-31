@@ -101,6 +101,7 @@ export const canada = countryModel({
     withoutCitizenshipByGroup: estimatedBy(method.migrantsByGroup),
     ageWithoutCitizenship: estimatedBy(method.noncitizenAge),
     lowestPay: by.work.lowestPay.oecdMinimumWage.of(0.492, 2025),
+    fullTimeHours: estimatedBy(method.fullTimeHoursByBands),
     agreementsCover: by.work.agreementsCover.oecdAgreements.of(0.306, 2025),
     workplaces: by.work.workplaces.oecdCompanySize.of(
       { large: 0.628, middle: 0.2329, small: 0.1391 },
@@ -130,6 +131,7 @@ export const canada = countryModel({
       }),
       estimatedBy(method.payByOccupationUsSpread, method.healthPayRelation),
     ),
+    hours: estimatedBy(method.hoursFill),
     byIsco: by.jobs.byIsco.of(
       {
         '1': 1_729_037,
@@ -880,6 +882,18 @@ export const canada = countryModel({
     mortgagesUnpaid: estimatedBy(method.mortgageNplFromBankNpl),
     eatOutCheaply: estimatedBy(method.eatingOutCheapFill),
     debtService: by.households.debtService.of(0.14, 2026),
+    owns: by.households.owns.oecdHouseholdAccounts.of(6.42, 2025),
+    holds: by.households.holds.oecdHouseholdAccounts.of(
+      {
+        bonds: 0.007767,
+        business_unlisted: 0.09193,
+        deposits: 0.1143,
+        equity_listed: 0.1988,
+        housing: 0.4321,
+        pensions: 0.1551,
+      },
+      2025,
+    ),
     rent: by.households.rent.oecdRentsPaid.of(0.0584, 2025, {
       at: 'Actual rentals for housing (CP041, COICOP 1999), over final consumption of households and those that serve them (P3, S1M), current prices, 2025',
     }),

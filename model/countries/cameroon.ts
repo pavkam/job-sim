@@ -101,6 +101,7 @@ export const cameroon = countryModel({
     withoutCitizenshipByGroup: estimatedBy(method.migrantsByGroup),
     ageWithoutCitizenship: estimatedBy(method.noncitizenAge),
     lowestPay: estimatedBy(method.minimumToMiddle),
+    fullTimeHours: estimatedBy(method.hoursFill),
     agreementsCover: by.work.agreementsCover.ilostatAgreements.of(0.165, 2016, {
       at: 'ILR_CBCT_NOC_RT_A (XX:16048), 2016',
     }),
@@ -124,6 +125,7 @@ export const cameroon = countryModel({
       ),
     ),
     pay: estimatedBy(method.payByOccupationUsSpread, method.healthPayRelation),
+    hours: estimatedBy(method.hoursFill),
     byIsco: by.jobs.byIsco.of(
       {
         '1': 2_042_626,
@@ -137,6 +139,24 @@ export const cameroon = countryModel({
       },
       2025,
     ),
+    informalByIsco: by.jobs.informalByIsco.of(
+      {
+        '1': 0.2749,
+        '2': 0.3452,
+        '3': 0.4263,
+        '4': 0.4455,
+        '5': 0.7227,
+        '6': 0.7889,
+        '7': 0.8245,
+        '8': 0.669,
+        '9': 0.8664,
+      },
+      2014,
+      {
+        at: 'EES_TEES_SEX_IFL_OCU_NB_A, CMR, BX:7419, both sexes, informal over all, ISCO-08 major groups',
+      },
+    ),
+    stateByIsic: table.jobs.stateByIsic.CMR,
     byIsic: table.jobs.byIsic.CMR,
     payShare: estimatedBy(method.payShareByGroup),
     gdpShare: estimatedBy(method.gdpShareByGroup),

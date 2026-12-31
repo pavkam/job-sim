@@ -116,6 +116,7 @@ export const coteDIvoire = countryModel({
     withoutCitizenshipByGroup: estimatedBy(method.migrantsByGroup),
     ageWithoutCitizenship: estimatedBy(method.noncitizenAge),
     lowestPay: estimatedBy(method.minimumToMiddle),
+    fullTimeHours: estimatedBy(method.fullTimeHoursByBands),
     workplaces: by.work.workplaces.iloWorkplaceSize.of(
       { large: 0.05038, middle: 0.06242, small: 0.8872 },
       2017,
@@ -140,6 +141,7 @@ export const coteDIvoire = countryModel({
       estimatedBy(method.occupationSplitOwn, method.detailPublishedNurses, method.detailSplitUs),
     ),
     pay: estimatedBy(method.payByOccupationUsSpread, method.healthPayRelation),
+    hours: withRest(table.jobs.hours.CIV, estimatedBy(method.hoursOfGroup, method.hoursFill)),
     byIsco: by.jobs.byIsco.of(
       {
         '1': 23_210,
@@ -152,6 +154,30 @@ export const coteDIvoire = countryModel({
         '96': 6_397_880,
       },
       2025,
+    ),
+    informalByIsco: by.jobs.informalByIsco.of(
+      {
+        '0': 0.191,
+        '2': 0.246,
+        '3': 0.1837,
+        '4': 0.5204,
+        '5': 0.9096,
+        '6': 0.9518,
+        '7': 0.9149,
+        '8': 0.7429,
+        '9': 0.8653,
+      },
+      2022,
+      {
+        at: 'EES_TEES_SEX_IFL_OCU_NB_A, CIV, BB:16197, both sexes, informal over all, ISCO-08 major groups',
+      },
+    ),
+    stateByIsic: by.jobs.stateByIsic.of(
+      { B: 0, C: 0, D: 0, G: 0, I: 0, K: 0, O: 0.629, P: 0.5501, Q: 0.3249, R: 0, T: 0 },
+      2022,
+      {
+        at: 'EMP_TEMP_SEX_ECO_INS_NB_A, CIV, BB:16197, both sexes, public over all, ISIC rev. 4 sections',
+      },
     ),
     byIsic: table.jobs.byIsic.CIV,
     payShare: estimatedBy(method.payShareByGroup),

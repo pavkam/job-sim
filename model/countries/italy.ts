@@ -103,6 +103,9 @@ export const italy = countryModel({
     mustLeaveWithin: estimatedBy(method.mustLeaveEu),
     ageWithoutCitizenship: estimatedBy(method.noncitizenAge),
     lowestPay: by.work.lowestPay.eurostatMinimumWageNotes.of(0, 2026),
+    fullTimeHours: by.work.fullTimeHours.of(1.072, 2025, {
+      at: 'lfsa_ewhuis, IT, 2025, employees, all occupations: full-time 38.9 over all 36.3 hours',
+    }),
     agreementsCover: by.work.agreementsCover.oecdAgreements.of(1, 2025),
     workplaces: by.work.workplaces.eurostatCompanySize.of(
       { large: 0.3996, middle: 0.201, small: 0.3994 },
@@ -136,6 +139,7 @@ export const italy = countryModel({
       }),
       estimatedBy(method.payByOccupationUsSpread),
     ),
+    hours: withRest(table.jobs.hours.ITA, estimatedBy(method.hoursOfGroup)),
     trainingByLaw: joined(
       by.jobs.trainingByLaw.euRegulatedProfessions.of(
         { elec_trades: 0, teachers: 4, lawyers: 4, primary_teach: 4 },
@@ -691,8 +695,8 @@ export const italy = countryModel({
     mortgagesUnpaid: by.households.mortgagesUnpaid.of(0.011, 2026),
     eatOutCheaply: estimatedBy(method.eatingOutCheapFill),
     debtService: by.households.debtService.of(0.043, 2026),
-    owns: by.households.owns.of(5.469, 2024),
-    holds: by.households.holds.of(
+    owns: by.households.owns.eurostatHouseholdBalanceSheets.of(5.469, 2024),
+    holds: by.households.holds.eurostatHouseholdBalanceSheets.of(
       {
         bonds: 0.041615,
         business_unlisted: 0.13269,

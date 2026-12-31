@@ -96,6 +96,9 @@ export const portugal = countryModel({
     mustLeaveWithin: estimatedBy(method.mustLeaveEu),
     ageWithoutCitizenship: estimatedBy(method.noncitizenAge),
     lowestPay: by.work.lowestPay.oecdMinimumWage.of(0.589, 2025),
+    fullTimeHours: by.work.fullTimeHours.of(1.033, 2025, {
+      at: 'lfsa_ewhuis, PT, 2025, employees, all occupations: full-time 40.4 over all 39.1 hours',
+    }),
     agreementsCover: by.work.agreementsCover.oecdAgreements.of(0.828, 2024),
     workplaces: by.work.workplaces.eurostatCompanySize.of(
       { large: 0.3865, middle: 0.1912, small: 0.4223 },
@@ -122,6 +125,7 @@ export const portugal = countryModel({
       by.jobs.pay.of({ doctors: 2.07, nurses: 0.94 }, 2024),
       estimatedBy(method.payByOccupationUsSpread),
     ),
+    hours: withRest(table.jobs.hours.PRT, estimatedBy(method.hoursOfGroup)),
     trainingByLaw: joined(
       by.jobs.trainingByLaw.euRegulatedProfessions.of(
         { teachers: 3, lawyers: 3, primary_teach: 3 },
@@ -657,8 +661,8 @@ export const portugal = countryModel({
     mortgagesUnpaid: by.households.mortgagesUnpaid.of(0.008, 2026),
     eatOutCheaply: estimatedBy(method.eatingOutCheapFill),
     debtService: by.households.debtService.of(0.061, 2026),
-    owns: by.households.owns.of(3.787, 2024),
-    holds: by.households.holds.of(
+    owns: by.households.owns.eurostatHouseholdBalanceSheets.of(3.787, 2024),
+    holds: by.households.holds.eurostatHouseholdBalanceSheets.of(
       {
         bonds: 0.0063869,
         business_unlisted: 0.16702,

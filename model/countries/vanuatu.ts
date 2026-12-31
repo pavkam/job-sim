@@ -109,6 +109,7 @@ export const vanuatu = countryModel({
     withoutCitizenshipByGroup: estimatedBy(method.migrantsByGroup),
     ageWithoutCitizenship: estimatedBy(method.noncitizenAge),
     lowestPay: estimatedBy(method.minimumToMiddle),
+    fullTimeHours: estimatedBy(method.fullTimeHoursByBands),
     workplaces: by.work.workplaces.iloWorkplaceSize.of(
       { large: 0.05994, middle: 0.1609, small: 0.7792 },
       2025,
@@ -132,6 +133,7 @@ export const vanuatu = countryModel({
       estimatedBy(method.occupationSplitOwn, method.detailPublishedNurses, method.detailSplitUs),
     ),
     pay: estimatedBy(method.payByOccupationUsSpread, method.healthPayRelation),
+    hours: withRest(table.jobs.hours.VUT, estimatedBy(method.hoursOfGroup)),
     byIsco: by.jobs.byIsco.of(
       {
         '1': 3174,
@@ -145,6 +147,14 @@ export const vanuatu = countryModel({
       },
       2025,
     ),
+    informalByIsco: by.jobs.informalByIsco.of(
+      { '2': 0.1367, '3': 0.1881, '5': 0.3752, '6': 0.6827, '7': 0.5353, '8': 0.3049, '9': 0.5136 },
+      2025,
+      {
+        at: 'EES_TEES_SEX_IFL_OCU_NB_A, VUT, BA:16938, both sexes, informal over all, ISCO-08 major groups',
+      },
+    ),
+    stateByIsic: table.jobs.stateByIsic.VUT,
     byIsic: table.jobs.byIsic.VUT,
     payShare: estimatedBy(method.payShareByGroup),
     gdpShare: estimatedBy(method.gdpShareByGroup),

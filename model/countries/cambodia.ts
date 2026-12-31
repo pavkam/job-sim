@@ -99,6 +99,7 @@ export const cambodia = countryModel({
     bornAbroadByGroup: estimatedBy(method.migrantsByGroup),
     withoutCitizenshipByGroup: estimatedBy(method.migrantsByGroup),
     ageWithoutCitizenship: estimatedBy(method.noncitizenAge),
+    fullTimeHours: estimatedBy(method.fullTimeHoursByBands),
     agreementsCover: by.work.agreementsCover.ilostatAgreements.of(0.013, 2020, {
       at: 'ILR_CBCT_NOC_RT_A (XX:16047), 2020',
     }),
@@ -125,6 +126,7 @@ export const cambodia = countryModel({
       estimatedBy(method.occupationSplitOwn, method.detailPublishedNurses, method.detailSplitUs),
     ),
     pay: estimatedBy(method.payByOccupationUsSpread, method.healthPayRelation),
+    hours: withRest(table.jobs.hours.KHM, estimatedBy(method.hoursOfGroup)),
     byIsco: by.jobs.byIsco.of(
       {
         '1': 149_438,
@@ -138,6 +140,25 @@ export const cambodia = countryModel({
       },
       2025,
     ),
+    informalByIsco: by.jobs.informalByIsco.of(
+      {
+        '0': 0.6643,
+        '1': 0.1519,
+        '2': 0.3099,
+        '3': 0.4265,
+        '4': 0.4544,
+        '5': 0.7586,
+        '6': 0.9333,
+        '7': 0.8986,
+        '8': 0.2808,
+        '9': 0.9141,
+      },
+      2025,
+      {
+        at: 'EES_TEES_SEX_IFL_OCU_NB_A, KHM, BA:1321, both sexes, informal over all, ISCO-08 major groups',
+      },
+    ),
+    stateByIsic: table.jobs.stateByIsic.KHM,
     byIsic: table.jobs.byIsic.KHM,
     payShare: estimatedBy(method.payShareByGroup),
     gdpShare: estimatedBy(method.gdpShareByGroup),

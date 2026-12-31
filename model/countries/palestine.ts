@@ -80,6 +80,7 @@ export const palestine = countryModel({
     bornAbroadByGroup: estimatedBy(method.migrantsByGroup),
     withoutCitizenshipByGroup: estimatedBy(method.migrantsByGroup),
     ageWithoutCitizenship: estimatedBy(method.noncitizenAge),
+    fullTimeHours: estimatedBy(method.fullTimeHoursByBands),
     workplaces: by.work.workplaces.iloWorkplaceSize.of(
       { large: 0.06239, middle: 0.1761, small: 0.7616 },
       2025,
@@ -103,6 +104,7 @@ export const palestine = countryModel({
       estimatedBy(method.occupationSplitOwn, method.detailPublishedNurses, method.detailSplitUs),
     ),
     pay: estimatedBy(method.payByOccupationUsSpread, method.healthPayRelation),
+    hours: withRest(table.jobs.hours.PSE, estimatedBy(method.hoursOfGroup)),
     byIsco: by.jobs.byIsco.of(
       {
         '1': 48_193,
@@ -116,6 +118,24 @@ export const palestine = countryModel({
       },
       2023,
     ),
+    informalByIsco: by.jobs.informalByIsco.of(
+      {
+        '1': 0.106,
+        '2': 0.2005,
+        '3': 0.1676,
+        '4': 0.4051,
+        '5': 0.7124,
+        '6': 0.8876,
+        '7': 0.6737,
+        '8': 0.5236,
+        '9': 0.6853,
+      },
+      2025,
+      {
+        at: 'EES_TEES_SEX_IFL_OCU_NB_A, PSE, BA:592, both sexes, informal over all, ISCO-08 major groups',
+      },
+    ),
+    stateByIsic: table.jobs.stateByIsic.PSE,
     byIsic: table.jobs.byIsic.PSE,
     payShare: estimatedBy(method.payShareByGroup),
     gdpShare: estimatedBy(method.gdpShareByGroup),

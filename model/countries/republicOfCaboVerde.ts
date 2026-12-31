@@ -102,6 +102,7 @@ export const republicOfCaboVerde = countryModel({
     withoutCitizenshipByGroup: estimatedBy(method.migrantsByGroup),
     ageWithoutCitizenship: estimatedBy(method.noncitizenAge),
     lowestPay: estimatedBy(method.minimumToMiddle),
+    fullTimeHours: estimatedBy(method.hoursFill),
     payWhereTheyCameFrom: estimatedBy(method.migrantsHome),
     workWhereTheyCameFrom: estimatedBy(method.migrantsHome),
   },
@@ -129,6 +130,7 @@ export const republicOfCaboVerde = countryModel({
       ),
     ),
     pay: estimatedBy(method.payByOccupationUsSpread, method.healthPayRelation),
+    hours: estimatedBy(method.hoursOfGroup),
     byIsco: by.jobs.byIsco.of(
       {
         '1': 6299,
@@ -141,6 +143,33 @@ export const republicOfCaboVerde = countryModel({
         '96': 59_814,
       },
       2025,
+    ),
+    informalByIsco: by.jobs.informalByIsco.of(
+      { '2': 0.1451, '3': 0.202, '4': 0.2355, '5': 0.4406, '7': 0.6721, '9': 0.6307 },
+      2015,
+      {
+        at: 'EES_TEES_SEX_IFL_OCU_NB_A, CPV, BA:7395, both sexes, informal over all, ISCO-08 major groups',
+      },
+    ),
+    stateByIsic: by.jobs.stateByIsic.of(
+      {
+        B: 0,
+        C: 0,
+        D: 0,
+        F: 0.1017,
+        G: 0,
+        H: 0.1741,
+        I: 0,
+        J: 0,
+        O: 0.9683,
+        P: 0.8714,
+        Q: 0.718,
+        T: 0,
+      },
+      2015,
+      {
+        at: 'EMP_TEMP_SEX_ECO_INS_NB_A, CPV, BA:7395, both sexes, public over all, ISIC rev. 4 sections',
+      },
     ),
     byIsic: table.jobs.byIsic.CPV,
     payShare: estimatedBy(method.payShareByGroup),

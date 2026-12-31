@@ -1,4 +1,4 @@
-/** Nobody lays off people who work for themselves, in whole runs of real countries. Equations: docs/model/equations.md, W14 to W18. */
+/** Nobody lays off people who work for themselves, in whole runs of real countries. Equations: docs/model/equations.md, W14 to W18, W22 and W23. */
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
@@ -16,7 +16,7 @@ import type { NewRules } from '../model/simulation';
 import { readEffects } from '../model/effects';
 import { prepare } from '../model/start';
 import { TAXONOMY } from '../taxonomy';
-import { aiStory, byGroup, openProofs } from './cases';
+import { aiStory, byGroup, openProofs, withBankHeld } from './cases';
 
 const ROOT = join(import.meta.dirname, '../../..');
 const { library, places, runOf } = openProofs(path =>
@@ -60,6 +60,19 @@ async function atStart(country: Country) {
 const lastOf = ({ metrics, months }: Run, id: 'jobsLostShock' | 'jobsLostKnockOn'): number =>
   metrics[id].values[months]!;
 const most = (values: ArrayLike<number>): number => Math.max(...Array.from(values, Math.abs));
+
+/** Every group loses 2% of its work in the first year and gets this part of it as new work in each of the next years. */
+const comingBack = (where: string, part: number): Scenario => {
+  const quiet = emptyScenario(where, 2027, 2036);
+  return {
+    ...quiet,
+    groups: byGroup(id => ({
+      ...quiet.groups[id],
+      lost: quiet.groups[id].lost.map((_, year) => (year === 0 ? 0.02 : 0)),
+      created: quiet.groups[id].created.map((_, year) => (year > 0 && year < 3 ? part : 0)),
+    })),
+  };
+};
 
 describe('who works for themselves is laid off by nobody', () => {
   // Identity: with an employer for everybody the rule has nothing to say.
@@ -127,6 +140,51 @@ describe('who works for themselves is laid off by nobody', () => {
       expect(fewest, where).toBeGreaterThanOrEqual(
         all(g => employed.forThemselves[g]!) - GROUP_IDS.length,
       );
+    }
+  });
+
+  // Both curves are drawn over the same work, so of both the part that has an employer is a place. A story that brings back as much work as it
+  // took leaves no country with more jobs than before.
+  it('W22 new jobs are a part of the employees, as lost ones are', async () => {
+    for (const where of [...COUNTRIES, 'BFA', 'MLI', 'NGA']) {
+      const country = withBankHeld(await library.country(where));
+      const { jobs0, employed } = await atStart(country);
+      const employees = GROUP_IDS.reduce((sum, _, g) => sum + jobs0[g]! * employed.ofGroup[g]!, 0);
+      const { metrics, months } = await runOf(comingBack(where, 0.01), country, RULES);
+      const made = metrics.jobsCreated.values[months]!;
+      expect(made, where).toBeLessThanOrEqual(0.02 * employees + GROUP_IDS.length);
+      expect(made, where).toBeGreaterThan(0.015 * employees);
+      expect(made, where).toBeLessThanOrEqual(
+        lastOf({ metrics, months } as Run, 'jobsLostShock') + GROUP_IDS.length,
+      );
+    }
+  });
+
+  // Accounting: a new job of a group makes what a lost one made. So it comes in the kinds of business that have the group's employees.
+  it('W23 a new job makes as much as a lost one, in every group', async () => {
+    const story = (where: string, id: string, which: 'lost' | 'created'): Scenario => {
+      const quiet = emptyScenario(where, 2027, 2028);
+      const drawn = quiet.groups[id as (typeof GROUP_IDS)[number]];
+      return {
+        ...quiet,
+        outputKept: 0,
+        groups: { ...quiet.groups, [id]: { ...drawn, [which]: [0.001, 0] } },
+      };
+    };
+    for (const where of ['IND', 'BRA', 'USA']) {
+      const country = withBankHeld(await library.country(where));
+      for (const id of GROUP_IDS) {
+        const each = async (which: 'lost' | 'created', jobs: 'jobsLostShock' | 'jobsCreated') => {
+          const { metrics } = await runOf(story(where, id, which), country, RULES);
+          const part = metrics.capacity.causes.find(one => one.id === which)!.values[12]!;
+          return Math.abs(part) / metrics[jobs].values[12]!;
+        };
+        const [gone, made] = [
+          await each('lost', 'jobsLostShock'),
+          await each('created', 'jobsCreated'),
+        ];
+        expect(made / gone, `${where} ${id}`).toBeCloseTo(1, 2);
+      }
     }
   });
 });

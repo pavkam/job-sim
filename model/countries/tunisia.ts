@@ -94,6 +94,7 @@ export const tunisia = countryModel({
     withoutCitizenshipByGroup: estimatedBy(method.migrantsFill),
     ageWithoutCitizenship: estimatedBy(method.noncitizenAge),
     lowestPay: estimatedBy(method.minimumToMiddle),
+    fullTimeHours: estimatedBy(method.fullTimeHoursByBands),
     agreementsCover: by.work.agreementsCover.ilostatAgreements.of(0.629, 2019, {
       at: 'ILR_CBCT_NOC_RT_A (FX:1724), 2019',
     }),
@@ -123,6 +124,7 @@ export const tunisia = countryModel({
       ),
     ),
     pay: estimatedBy(method.payByOccupationUsSpread, method.healthPayRelation),
+    hours: withRest(table.jobs.hours.TUN, estimatedBy(method.hoursOfGroup, method.hoursFill)),
     byIsco: by.jobs.byIsco.of(
       {
         '1': 141_463,
@@ -136,6 +138,24 @@ export const tunisia = countryModel({
       },
       2025,
     ),
+    informalByIsco: by.jobs.informalByIsco.of(
+      {
+        '1': 0.0282,
+        '2': 0.0735,
+        '3': 0.0971,
+        '4': 0.1054,
+        '5': 0.3082,
+        '6': 0.6787,
+        '7': 0.4799,
+        '8': 0.1636,
+        '9': 0.5525,
+      },
+      2019,
+      {
+        at: 'EES_TEES_SEX_IFL_OCU_NB_A, TUN, BA:743, both sexes, informal over all, ISCO-08 major groups',
+      },
+    ),
+    stateByIsic: table.jobs.stateByIsic.TUN,
     byIsic: table.jobs.byIsic.TUN,
     payShare: estimatedBy(method.payShareByGroup),
     gdpShare: estimatedBy(method.gdpShareByGroup),

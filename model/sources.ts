@@ -1263,6 +1263,15 @@ export const cbnEr2025 = source({
   read: '2026-12-29',
   licence: 'quoted for figures; central bank publication, source named',
 });
+export const cbrStability20261 = source({
+  id: 'cbr_stability_2026_1',
+  title:
+    'Financial stability review, fourth quarter of 2025 and first quarter of 2026 (in Russian)',
+  publisher: 'Bank of Russia',
+  url: 'https://www.cbr.ru/Collection/Collection/File/60978/4q_2025_1q_2026.pdf',
+  read: '2026-12-31',
+  licence: 'quoted for a single figure; the central bank keeps all rights',
+});
 export const cbnEr2024q4 = source({
   id: 'cbn_er_2024q4',
   title: 'Economic Report, fourth quarter of 2024',
@@ -1294,6 +1303,14 @@ export const mondaqNgaRedundancy = source({
   url: 'https://www.mondaq.com/nigeria/redundancylayoff/1154400/redundancy-a-synopsis-of-the-law-and-practice-in-nigeria',
   read: '2026-12-29',
   licence: 'quoted for facts; law firm article quoting the law, source named',
+});
+export const moneyTodayKorea2026 = source({
+  id: 'money_today_korea_2026',
+  title: 'Loans of companies in Korea, 31 August 2026',
+  publisher: 'Money Today',
+  url: 'https://www.mt.co.kr/en/living/2026/08/31/2026083114023347056',
+  read: '2026-12-31',
+  licence: 'quoted for a single figure of the Bank of Korea',
 });
 export const wbWdiNgaRemittances = source({
   id: 'wb_wdi_nga_remittances',
@@ -1354,6 +1371,15 @@ export const ilostatSdgInformal = source({
   publisher: 'International Labour Organization (ILOSTAT)',
   url: 'https://rplumber.ilo.org/data/indicator/?id=SDG_0831_SEX_ECO_RT_A',
   read: '2026-12-29',
+  licence: 'CC BY 4.0',
+});
+export const ilostatStateEmploys = source({
+  id: 'ilostat_state_employs',
+  title:
+    'People at work by industry and by public or private employer, from national labour force surveys',
+  publisher: 'International Labour Organization (ILOSTAT)',
+  url: 'https://ilostat.ilo.org/data/',
+  read: '2026-12-31',
   licence: 'CC BY 4.0',
 });
 export const ecbMrr = source({
@@ -1969,6 +1995,14 @@ export const dgbasNa = source({
   read: '2026-12-29',
   licence: 'Open Government Data License, version 1.0 (Taiwan): free to use with attribution',
 });
+export const dgbasNationalWealth = source({
+  id: 'dgbas_national_wealth',
+  title: 'Statistics on national wealth, balance sheets by sector, end of 2024',
+  publisher: 'Directorate-General of Budget, Accounting and Statistics, Taiwan',
+  url: 'https://www.stat.gov.tw/cp.aspx?n=2773',
+  read: '2026-12-31',
+  licence: 'Open Government Data License, version 1.0 (Taiwan): free to use with attribution',
+});
 export const mofTwTax = source({
   id: 'mof_tw_tax',
   title:
@@ -2222,6 +2256,14 @@ export const singstatGhs2025Hh = source({
   url: 'https://www.singstat.gov.sg/files/f4de6805-761b-422f-baf0-cf8ac892cd68.pdf',
   read: '2026-12-29',
   licence: 'quoted for figures; Singapore Open Data Licence',
+});
+export const singstatHouseholdSheet = source({
+  id: 'singstat_household_sheet',
+  title: 'Household sector balance sheet, end of period, quarterly',
+  publisher: 'Singapore Department of Statistics',
+  url: 'https://tablebuilder.singstat.gov.sg/table/TS/M700981',
+  read: '2026-12-31',
+  licence: 'Singapore Open Data Licence 1.0',
 });
 export const momForeignWorkforce = source({
   id: 'mom_foreign_workforce',
@@ -2523,6 +2565,14 @@ export const scbEicHhdebt2026 = source({
   url: 'https://www.scbeic.com/en/detail/file/product/10081/hhv4r0omku/Flash-household-debt-EN-20260423.pdf',
   read: '2026-12-29',
   licence: 'quoted for figures; the publisher keeps its rights',
+});
+export const scbLendingFixation = source({
+  id: 'scb_lending_fixation',
+  title: 'Lending divided by original and remaining fixed interest period',
+  publisher: 'Statistics Sweden (SCB)',
+  url: 'https://www.statistikdatabasen.scb.se/goto/en/ssd/FM5001AterstRtebind',
+  read: '2026-12-31',
+  licence: 'CC BY 4.0',
 });
 export const botMonetaryPolicy = source({
   id: 'bot_monetary_policy',
@@ -3121,6 +3171,15 @@ export const eurostatUseHomes = source({
   read: '2026-12-30',
   licence: 'CC BY 4.0',
 });
+export const eurostatUsualHours = source({
+  id: 'eurostat_usual_hours',
+  title:
+    'Average usual weekly hours in the main job by occupation, full time and part time, from the labour force survey',
+  publisher: 'Eurostat',
+  url: 'https://ec.europa.eu/eurostat/databrowser/view/lfsa_ewhuis/default/table',
+  read: '2026-12-31',
+  licence: 'Eurostat reuse policy: free with attribution',
+});
 export const ecbDwaHomes = source({
   id: 'ecb_dwa_homes',
   title: 'Distributional wealth accounts, housing wealth of households',
@@ -3257,6 +3316,14 @@ export const ssbLoans = source({
   publisher: 'Statistics Norway (SSB)',
   url: 'https://www.ssb.no/en/statbank/table/08101',
   read: '2026-12-30',
+  licence: 'CC BY 4.0',
+});
+export const ssbLoansByFixation = source({
+  id: 'ssb_loans_by_fixation',
+  title: 'Loans by borrower and fixed interest period (table 08115, closed after 2014)',
+  publisher: 'Statistics Norway (SSB)',
+  url: 'https://www.ssb.no/en/statbank/table/08115',
+  read: '2026-12-31',
   licence: 'CC BY 4.0',
 });
 export const bcbCreditQuoted = source({
@@ -3956,6 +4023,15 @@ export const oecdHm13 = source({
   read: '2026-12-30',
   licence: 'CC BY 4.0',
 });
+export const oecdHouseholdAccounts = source({
+  id: 'oecd_household_accounts',
+  title:
+    'Balance sheets of households in national accounts: money, shares, insurance, homes and land',
+  publisher: 'OECD',
+  url: 'https://data-explorer.oecd.org/',
+  read: '2026-12-31',
+  licence: 'OECD terms: free to use with attribution',
+});
 export const oecdPh61 = source({
   id: 'oecd_ph61',
   title: 'Affordable Housing Database, rental regulation',
@@ -4374,6 +4450,15 @@ export const sofazFigures = source({
   url: 'https://oilfund.az/en/report-and-statistics/recent-figures',
   read: '2026-12-30',
   licence: 'quoted for single figures; the fund keeps the copyright',
+});
+export const ssbLoanRates = source({
+  id: 'ssb_loan_rates',
+  title:
+    'Interest rates on running repayment loans, by type of loan, sector and fixed-rate period (table 10746)',
+  publisher: 'Statistics Norway (SSB)',
+  url: 'https://www.ssb.no/en/statbank/table/10746',
+  read: '2026-12-31',
+  licence: 'CC BY 4.0',
 });
 export const dipresAssets = source({
   id: 'dipres_assets',
@@ -5810,6 +5895,14 @@ export const ilostatInformal = source({
   publisher: 'International Labour Organization, ILOSTAT',
   url: 'https://ilostat.ilo.org/data/',
   read: '2026-12-29',
+  licence: 'CC BY 4.0',
+});
+export const ilostatInformalEmployees = source({
+  id: 'ilostat_informal_employees',
+  title: 'Employees by formal or informal job and occupation, from national labour force surveys',
+  publisher: 'International Labour Organization (ILOSTAT)',
+  url: 'https://ilostat.ilo.org/data/',
+  read: '2026-12-31',
   licence: 'CC BY 4.0',
 });
 export const laportaShleifer2014 = source({
@@ -7349,6 +7442,15 @@ export const ilostatForeignBorn = source({
   read: '2026-12-30',
   licence: 'CC BY 4.0',
 });
+export const ilostatHours = source({
+  id: 'ilostat_hours',
+  title:
+    'Hours that employees worked in a week, by occupation and by length of the week, from national labour force surveys',
+  publisher: 'International Labour Organization (ILOSTAT)',
+  url: 'https://ilostat.ilo.org/data/',
+  read: '2026-12-31',
+  licence: 'CC BY 4.0',
+});
 export const ilostatNoncitizen = source({
   id: 'ilostat_noncitizen',
   title: 'Employment by sex, occupation and citizenship (EMP_TEMP_SEX_OCU_CCT_NB_A)',
@@ -7557,6 +7659,15 @@ export const fedMpr202502 = source({
   licence:
     'Federal Reserve Board website: public information (https://www.federalreserve.gov/disclaimer.htm)',
 });
+export const fedNoteCompanyDebt2017 = source({
+  id: 'fed_note_company_debt_2017',
+  title:
+    'Potential increase in corporate debt interest rate payments from changes in the federal funds rate, FEDS Notes, 15 November 2017',
+  publisher: 'Board of Governors of the Federal Reserve System',
+  url: 'https://www.federalreserve.gov/econres/notes/feds-notes/potential-increase-in-corporate-debt-interest-rate-payments-from-changes-in-the-federal-funds-rate-20171115.htm',
+  read: '2026-12-31',
+  licence: 'Public domain (US government work)',
+});
 export const taylor1993 = source({
   id: 'taylor_1993',
   title:
@@ -7657,6 +7768,15 @@ export const wbUemNe = source({
   publisher: 'World Bank (World Development Indicators API)',
   url: 'https://api.worldbank.org/v2/country/GRC;ESP;JPN;USA/indicator/SL.UEM.TOTL.NE.ZS',
   read: '2026-12-29',
+  licence: 'CC BY 4.0',
+});
+export const wbUnidoFood = source({
+  id: 'wb_unido_food',
+  title:
+    'Food, beverages and tobacco (% of value added in manufacturing), from UNIDO’s International Yearbook of Industrial Statistics',
+  publisher: 'World Bank',
+  url: 'https://data.worldbank.org/indicator/NV.MNF.FBTO.ZS.UN',
+  read: '2026-12-31',
   licence: 'CC BY 4.0',
 });
 export const wbCpi = source({
@@ -7771,6 +7891,23 @@ export const boeApf2026q3 = source({
   url: 'https://www.bankofengland.co.uk/asset-purchase-facility/2026/2026-q3',
   read: '2026-12-29',
   licence: 'quoted for figures; official statistics, source named',
+});
+export const boeBankstatsG14 = source({
+  id: 'boe_bankstats_g14',
+  title: 'Bankstats, table G1.4: what banks pay and ask on average',
+  publisher: 'Bank of England, Bankstats',
+  url: 'https://www.bankofengland.co.uk/statistics/tables',
+  read: '2026-12-31',
+  licence: 'Open Government Licence v3.0',
+});
+export const boeOvergroundSmall2024 = source({
+  id: 'boe_overground_small_2024',
+  title:
+    'How are higher borrowing costs affecting debt-servicing pressures for small businesses? Bank Overground, 2024',
+  publisher: 'Bank of England',
+  url: 'https://www.bankofengland.co.uk/bank-overground/2024/how-are-higher-borrowing-costs-affecting-debt-servicing-pressures-for-small-businesses',
+  read: '2026-12-31',
+  licence: 'quoted for a single figure; the central bank keeps all rights',
 });
 export const dmoQr2026q3 = source({
   id: 'dmo_qr_2026q3',
@@ -7907,6 +8044,30 @@ export const boiWords = source({
   url: 'https://boi.org.il/en/communication-and-publications/press-releases/the-committee-declares-in-advance-a-plan-to-purchase-30-billion-over-2021/',
   read: '2026-12-30',
   licence: 'quoted for figures',
+});
+export const bojFsr202410 = source({
+  id: 'boj_fsr_2024_10',
+  title: 'Financial System Report, October 2024',
+  publisher: 'Bank of Japan',
+  url: 'https://www.boj.or.jp/en/research/brp/fsr/data/fsr241024a.pdf',
+  read: '2026-12-31',
+  licence: 'quoted for a single figure; the central bank keeps all rights',
+});
+export const bojFsr202610 = source({
+  id: 'boj_fsr_2026_10',
+  title: 'Financial System Report, October 2026',
+  publisher: 'Bank of Japan',
+  url: 'https://www.boj.or.jp/en/research/brp/fsr/data/fsr261023a.pdf',
+  read: '2026-12-31',
+  licence: 'quoted for a single figure; the central bank keeps all rights',
+});
+export const bojPrincipalFigures = source({
+  id: 'boj_principal_figures',
+  title: 'Principal figures of financial institutions, November 2026',
+  publisher: 'Bank of Japan',
+  url: 'https://www.boj.or.jp/en/statistics/dl/depo/kashi/kasi2611.pdf',
+  read: '2026-12-31',
+  licence: 'quoted for figures; the central bank keeps all rights',
 });
 export const bojWords = source({
   id: 'boj_words',

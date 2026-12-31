@@ -98,6 +98,7 @@ export const mexico = countryModel({
     withoutCitizenshipByGroup: estimatedBy(method.migrantsFill),
     ageWithoutCitizenship: estimatedBy(method.noncitizenAge),
     lowestPay: by.work.lowestPay.oecdMinimumWage.of(0.749, 2025),
+    fullTimeHours: estimatedBy(method.fullTimeHoursByBands),
     agreementsCover: by.work.agreementsCover.oecdAgreements.of(0.107, 2025),
     payWhereTheyCameFrom: estimatedBy(method.migrantsHome),
     workWhereTheyCameFrom: estimatedBy(method.migrantsHome),
@@ -118,6 +119,7 @@ export const mexico = countryModel({
       by.jobs.pay.of({ doctors: 2.825, nurses: 1.76 }, 2024),
       estimatedBy(method.payByOccupationUsSpread),
     ),
+    hours: withRest(table.jobs.hours.MEX, estimatedBy(method.hoursOfGroup)),
     byIsco: by.jobs.byIsco.of(
       {
         '1': 1_989_861,
@@ -131,6 +133,25 @@ export const mexico = countryModel({
       },
       2025,
     ),
+    informalByIsco: by.jobs.informalByIsco.of(
+      {
+        '0': 0.0343,
+        '1': 0.101,
+        '2': 0.165,
+        '3': 0.2298,
+        '4': 0.1802,
+        '5': 0.4939,
+        '6': 0.757,
+        '7': 0.5349,
+        '8': 0.2799,
+        '9': 0.7574,
+      },
+      2025,
+      {
+        at: 'EES_TEES_SEX_IFL_OCU_NB_A, MEX, BA:463, both sexes, informal over all, ISCO-08 major groups',
+      },
+    ),
+    stateByIsic: table.jobs.stateByIsic.MEX,
     byIsic: table.jobs.byIsic.MEX,
     payShare: estimatedBy(method.payShareByGroup),
     gdpShare: estimatedBy(method.gdpShareByGroup),

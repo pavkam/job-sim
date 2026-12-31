@@ -25,10 +25,11 @@ const change = (run: Run, id: 'employed' | 'gdp', month: number): number =>
   run.metrics[id].values[month]! / run.metrics[id].baseline - 1;
 
 describe.each(NEW_RULES)('places to work that are lost, the rate $rate', newRules => {
-  it('is there to be looked at: more than one job in twenty is gone after two years', async () => {
+  // In dollars, not in jobs: most people in India work alone, so no employer can let them go.
+  it('is there to be looked at: more than one dollar in twenty isn’t made after two years', async () => {
     for (const where of WHERE) {
       const run = await runOf(placesLost(where), undefined, newRules);
-      expect(change(run, 'employed', 24), where).toBeLessThan(-0.05);
+      expect(change(run, 'gdp', 24), where).toBeLessThan(-0.05);
     }
   });
 

@@ -13,7 +13,7 @@ import type { Setting } from './setting';
 export function beginStateBooks(
   setting: Setting,
   labour: Labour,
-  { benefitPay, benefitPayBefore, theft }: Households,
+  { benefits, theft }: Households,
   { dealings, last }: Prices,
 ) {
   const {
@@ -32,10 +32,12 @@ export function beginStateBooks(
     taxes,
     kept,
     stateCut,
+    profitTaxHigher,
+    childCare,
     book,
     probe,
   } = setting;
-  const { supportPay, support0, savedCost, statePay } = labour;
+  const { savedCost, statePay } = labour;
 
   const taxesAtWork = definition.taxation.rule({ brings: taxes, onPay: taxOnPay });
   const debtYears = factOf(country, 'debt_maturity')?.value ?? 1;
@@ -63,10 +65,7 @@ export function beginStateBooks(
     weigh: dealings.weigh,
     gdp0,
     profits0,
-    benefitPay,
-    supportPay,
-    benefitPayBefore,
-    support0,
+    benefits,
     healthPerIll,
     policing,
     theft,
@@ -74,7 +73,8 @@ export function beginStateBooks(
     bankMoved,
     expectedMoved,
     rateOnDebt: fact('interest_rate_debt'),
-    stateCut,
+    stateCut: month => stateCut(month) + (childCare?.stateKeeps(month) ?? 0),
+    profitTaxHigher,
     statePay,
     savedCost,
   });

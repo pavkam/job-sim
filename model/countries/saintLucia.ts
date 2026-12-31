@@ -116,6 +116,7 @@ export const saintLucia = countryModel({
     bornAbroadByGroup: estimatedBy(method.migrantsByGroup),
     withoutCitizenshipByGroup: estimatedBy(method.migrantsFill),
     ageWithoutCitizenship: estimatedBy(method.noncitizenAge),
+    fullTimeHours: estimatedBy(method.fullTimeHoursByBands),
     payWhereTheyCameFrom: estimatedBy(method.migrantsHome),
     workWhereTheyCameFrom: estimatedBy(method.migrantsHome),
   },
@@ -134,6 +135,7 @@ export const saintLucia = countryModel({
       ),
     ),
     pay: estimatedBy(method.payByOccupationUsSpread, method.healthPayRelation),
+    hours: estimatedBy(method.hoursOfGroup, method.hoursFill),
     byIsco: by.jobs.byIsco.of(
       {
         '1': 6558,
@@ -146,6 +148,33 @@ export const saintLucia = countryModel({
         '96': 19_803,
       },
       2025,
+    ),
+    informalByIsco: by.jobs.informalByIsco.of(
+      { '2': 0.0655, '3': 0.0684, '5': 0.1028, '7': 0.301, '8': 0.1134, '9': 0.2735 },
+      2025,
+      {
+        at: 'EES_TEES_SEX_IFL_OCU_NB_A, LCA, BA:1352, both sexes, informal over all, ISCO-08 major groups',
+      },
+    ),
+    stateByIsic: by.jobs.stateByIsic.of(
+      {
+        A: 0,
+        D: 0,
+        E: 0.6581,
+        F: 0,
+        H: 0.2193,
+        I: 0,
+        J: 0,
+        M: 0,
+        O: 0.9642,
+        P: 0.8068,
+        Q: 0.7163,
+        S: 0.1841,
+      },
+      2025,
+      {
+        at: 'EMP_TEMP_SEX_ECO_INS_NB_A, LCA, BA:1352, both sexes, public over all, ISIC rev. 4 sections',
+      },
     ),
     byIsic: table.jobs.byIsic.LCA,
     payShare: estimatedBy(method.payShareByGroup),

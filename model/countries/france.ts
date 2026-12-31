@@ -111,6 +111,9 @@ export const france = countryModel({
     mustLeaveWithin: estimatedBy(method.mustLeaveEu),
     ageWithoutCitizenship: estimatedBy(method.noncitizenAge),
     lowestPay: by.work.lowestPay.oecdMinimumWage.of(0.625, 2025),
+    fullTimeHours: by.work.fullTimeHours.of(1.075, 2025, {
+      at: 'lfsa_ewhuis, FR, 2025, employees, all occupations: full-time 38.8 over all 36.1 hours',
+    }),
     agreementsCover: by.work.agreementsCover.oecdAgreements.of(0.98, 2025),
     workplaces: by.work.workplaces.eurostatCompanySize.of(
       { large: 0.5839, middle: 0.149, small: 0.2671 },
@@ -136,6 +139,7 @@ export const france = countryModel({
       }),
       estimatedBy(method.payByOccupationUsSpread),
     ),
+    hours: withRest(table.jobs.hours.FRA, estimatedBy(method.hoursOfGroup)),
     trainingByLaw: joined(
       by.jobs.trainingByLaw.euRegulatedProfessions.of({ elec_trades: 0, lawyers: 3 }, 2026, {
         at: words(
@@ -167,6 +171,7 @@ export const france = countryModel({
       },
       2025,
     ),
+    stateByIsic: table.jobs.stateByIsic.FRA,
     byIsic: table.jobs.byIsic.FRA,
     payShare: estimatedBy(method.payShareByGroup),
     gdpShare: estimatedBy(method.gdpShareByGroup),
@@ -733,8 +738,8 @@ export const france = countryModel({
     mortgagesUnpaid: by.households.mortgagesUnpaid.of(0.018, 2026),
     eatOutCheaply: estimatedBy(method.eatingOutCheapFill),
     debtService: by.households.debtService.of(0.06, 2026),
-    owns: by.households.owns.of(5.489, 2025),
-    holds: by.households.holds.of(
+    owns: by.households.owns.eurostatHouseholdBalanceSheets.of(5.489, 2025),
+    holds: by.households.holds.eurostatHouseholdBalanceSheets.of(
       {
         bonds: 0.0035378,
         business_unlisted: 0.1003,

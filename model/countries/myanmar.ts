@@ -107,6 +107,7 @@ export const myanmar = countryModel({
     withoutCitizenshipByGroup: estimatedBy(method.migrantsFill),
     ageWithoutCitizenship: estimatedBy(method.noncitizenAge),
     lowestPay: estimatedBy(method.minimumToMiddle),
+    fullTimeHours: estimatedBy(method.fullTimeHoursByBands),
     workplaces: by.work.workplaces.iloWorkplaceSize.of(
       { large: 0.06723, middle: 0.1445, small: 0.7883 },
       2015,
@@ -132,6 +133,7 @@ export const myanmar = countryModel({
       ),
     ),
     pay: estimatedBy(method.payByOccupationUsSpread, method.healthPayRelation),
+    hours: withRest(table.jobs.hours.MMR, estimatedBy(method.hoursOfGroup)),
     byIsco: by.jobs.byIsco.of(
       {
         '1': 24_286,
@@ -145,6 +147,23 @@ export const myanmar = countryModel({
       },
       2025,
     ),
+    informalByIsco: by.jobs.informalByIsco.of(
+      {
+        '1': 0.6792,
+        '2': 0.2508,
+        '3': 0.5078,
+        '4': 0.5046,
+        '5': 0.9065,
+        '7': 0.9011,
+        '8': 0.8832,
+        '9': 0.9671,
+      },
+      2020,
+      {
+        at: 'EES_TEES_SEX_IFL_OCU_NB_A, MMR, BA:7009, both sexes, informal over all, ISCO-08 major groups',
+      },
+    ),
+    stateByIsic: table.jobs.stateByIsic.MMR,
     byIsic: table.jobs.byIsic.MMR,
     payShare: estimatedBy(method.payShareByGroup),
     gdpShare: estimatedBy(method.gdpShareByGroup),

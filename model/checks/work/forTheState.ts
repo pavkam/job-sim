@@ -68,7 +68,6 @@ export const forTheState: readonly Check[] = [
     MKD: [0.234031, 0, 501, 2025],
     MLI: [0.032398, 0, 219, 2024],
     MMR: [0.055665, 0, 7009, 2020],
-    MNE: [0.822574, 0, 14129, 2024],
     MNG: [0.20641, 0, 702, 2025],
     MUS: [0.193753, 0, 82, 2024],
     MWI: [0.047201, 0, 1448, 2024],
@@ -110,7 +109,7 @@ export const forTheState: readonly Check[] = [
   check('range', 'agrees', 'researcher-1', '2026-12-28', 'Every share lies between 0 and 1.')
     .own()
     .of({
-      'AFG AGO ALB ARE ARG ARM AUS AUT AZE BDI BEL BEN BFA BGD BGR BHR BHS BIH BLR BLZ BOL BRA BRB BRN BTN BWA CAN CHE CHL CHN CIV CMR COD COG COL COM CPV CRI CUB CYP CZE DEU DJI DNK DOM DZA ECU EGY ESP EST ETH FIN FJI FRA GAB GBR GEO GHA GIN GMB GNB GRC GTM GUM GUY HKG HND HRV HTI HUN IDN IND IRL IRN IRQ ISL ISR ITA JAM JOR JPN KAZ KEN KGZ KHM KOR KWT LAO LBN LBR LBY LCA LKA LSO LTU LUX LVA MAC MAR MDA MDG MDV MEX MKD MLI MLT MMR MNE MNG MOZ MRT MUS MWI MYS NAM NCL NER NGA NIC NLD NOR NPL NZL OMN PAK PAN PER PHL PNG POL PRI PRT PRY PSE PYF QAT ROU RUS RWA SAU SDN SEN SGP SLB SLE SLV SOM SRB STP SUR SVK SVN SWE SWZ TCD TGO THA TJK TKM TLS TON TTO TUN TUR TWN TZA UGA UKR URY USA UZB VCT VEN VNM VUT WSM YEM ZAF ZMB ZWE':
+      'AFG AGO ALB ARE ARG ARM AUS AUT AZE BDI BEL BEN BFA BGD BGR BHR BHS BIH BLR BLZ BOL BRA BRB BRN BWA CAN CHE CHL CHN CIV CMR COD COG COL COM CPV CRI CUB CYP CZE DEU DJI DNK DOM DZA ECU EGY ESP EST ETH FIN FJI FRA GAB GBR GEO GHA GIN GMB GNB GRC GTM GUM GUY HKG HND HRV HTI HUN IDN IRL IRN IRQ ISL ISR ITA JAM JOR JPN KAZ KEN KGZ KHM KOR KWT LAO LBN LBR LBY LCA LKA LSO LTU LUX LVA MAC MAR MDA MDG MDV MEX MKD MLI MLT MMR MNG MOZ MRT MUS MWI MYS NAM NCL NER NGA NIC NLD NOR NPL NZL OMN PAK PAN PER PHL POL PRI PRT PRY PSE PYF QAT ROU RUS RWA SAU SDN SEN SGP SLB SLE SLV SOM SRB STP SUR SVK SVN SWE SWZ TCD TGO THA TJK TKM TLS TON TTO TUN TUR TWN TZA UGA UKR URY USA VCT VEN VNM VUT WSM YEM ZAF ZMB ZWE':
         'whole',
     }),
   check(
@@ -156,13 +155,23 @@ export const forTheState: readonly Check[] = [
     TUN: [0.205857, 0, 16926, 2021],
   }),
   check(
+    'second_source',
+    'differs_open',
+    'researcher-2',
+    '2026-12-31',
+    'Pay of the state’s own staff over all pay (gov_10a_exp, nama_10_a64), so not people. But in education the state pays 82% of all pay, and the survey has it employ 7% of the people there. The survey misses most of the state’s staff, and we did not find out why',
+    from.eurostatCofog,
+  )
+    .own()
+    .with(['value', 'off', 'year'], { AUT: [0.2211, 163.3, 2024] }),
+  check(
     'recalculated',
     'agrees',
     'model-architect-1',
     '2026-12-29',
     '1 numbers worked out again from the words of the method and what it starts from, with a script of its own. All agree within half a percent or rounding.',
   ).of({
-    'AZE BEL BGR BHR BLR BTN CHN COG CYP CZE DEU DNK DZA EST FIN GUM HKG HRV HUN IND IRL ISL ITA KAZ KWT LBY LTU LUX LVA MAC MLT MYS NLD NOR NZL OMN PNG PRI PRT PYF QAT ROU RUS SAU SVN SWE TKM TWN UKR UZB VCT':
+    'AZE BEL BGR BHR BLR CHN COG CYP CZE DEU DNK DZA EST FIN GUM HKG HRV HUN IRL ISL ITA KAZ KWT LBY LTU LUX LVA MAC MLT MYS NLD NOR NZL OMN PRI PRT PYF QAT ROU RUS SAU SVN SWE TKM TWN UKR VCT':
       'whole',
   }),
   check(
@@ -195,6 +204,31 @@ export const forTheState: readonly Check[] = [
     SLE: [0.043166, 0, 15953, 2018],
     SLV: [0.089017, 0, 461, 2025],
   }),
+  check('range', 'agrees', 'researcher-1', '2026-12-28', 'Every share lies between 0 and 1.')
+    .own()
+    .with(['saw'], {
+      BTN: [0.099072],
+      IND: [0.099072],
+      MNE: [0.822574],
+      PNG: [0.099072],
+      UZB: [0.089529],
+    }),
+  check(
+    'recalculated',
+    'agrees',
+    'model-architect-1',
+    '2026-12-29',
+    '1 numbers worked out again from the words of the method and what it starts from, with a script of its own. All agree within half a percent or rounding.',
+  ).with(['saw'], { BTN: [0.099072], IND: [0.099072], PNG: [0.099072], UZB: [0.089529] }),
+  check(
+    'range',
+    'no_second_source',
+    'researcher-2',
+    '2026-12-31',
+    'The state employs {a}% in shops and {b}% in public administration in this survey, as it should be. No second source',
+  )
+    .own()
+    .with(['a', 'b'], { BTN: [4, 99], MNE: [2, 100] }),
   check(
     'source_reread',
     'agrees',
@@ -207,6 +241,23 @@ export const forTheState: readonly Check[] = [
     GIN: [0.033378, 0, 14067, 2014],
     MAR: [0.109118, 0, 1383, 2014],
   }),
+  check(
+    'range',
+    'no_second_source',
+    'researcher-2',
+    '2026-12-31',
+    'Worked out again from our own numbers after two of them were mended',
+  )
+    .own()
+    .of({ 'IND PNG UZB WLD': 'whole' }),
+  check(
+    'source_reread',
+    'agrees',
+    'reviewer-2',
+    '2026-12-29',
+    'Both counts read again in ILOSTAT, EMP_TEMP_SEX_AGE_INS_NB, survey BA:14129, 2024: public sector divided by all. Difference in percentage points.',
+    from.workSurveys,
+  ).with(['value', 'off', 'saw'], { MNE: [0.822574, 0, 0.822574] }),
   check(
     'recalculated',
     'agrees',

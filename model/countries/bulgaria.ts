@@ -97,6 +97,9 @@ export const bulgaria = countryModel({
     mustLeaveWithin: estimatedBy(method.mustLeaveEu),
     ageWithoutCitizenship: estimatedBy(method.noncitizenAge),
     lowestPay: by.work.lowestPay.oecdMinimumWage.of(0.532, 2025),
+    fullTimeHours: by.work.fullTimeHours.of(1.008, 2025, {
+      at: 'lfsa_ewhuis, BG, 2025, employees, all occupations: full-time 40.1 over all 39.8 hours',
+    }),
     agreementsCover: by.work.agreementsCover.ilostatAgreements.of(0.108, 2016, {
       at: 'ILR_CBCT_NOC_RT_A (FE:3510), 2016',
     }),
@@ -130,6 +133,7 @@ export const bulgaria = countryModel({
       }),
       estimatedBy(method.payByOccupationUsSpread),
     ),
+    hours: withRest(table.jobs.hours.BGR, estimatedBy(method.hoursOfGroup)),
     trainingByLaw: joined(
       by.jobs.trainingByLaw.euDirective200536.of({ doctors: 5, nurses: 3 }, 2026),
       by.jobs.trainingByLaw.euRegulatedProfessions.of({ lawyers: 4 }, 2026, {
@@ -638,6 +642,7 @@ export const bulgaria = countryModel({
       at: 'IMF Global Debt Database GDD, F3T4_S14_POGDP_PT (household loans and debt securities, % of GDP): all household debt 0.25898 of GDP, times one minus the share of home loans',
       note: 'Loans for homes are 59.6% of what banks lent to households at home (ECB BSI, A22 over A20, U6, 2250), 2026-11',
     }),
+    loansWithMovingRate: estimatedBy(method.loansFollowByYears),
     loansGrew: by.households.loansGrew.of(0.213, 2026, {
       at: 'BSI.M.BG.N.A.A20T.A.I.U2.2250.Z01.A, 2026-10',
     }),
@@ -651,8 +656,8 @@ export const bulgaria = countryModel({
     cannotPayAMonthOfBasics: by.households.cannotPayAMonthOfBasics.of(0.424, 2025),
     mortgagesUnpaid: by.households.mortgagesUnpaid.of(0.005, 2026),
     eatOutCheaply: estimatedBy(method.eatingOutCheapFill),
-    owns: by.households.owns.of(2.924, 2023),
-    holds: by.households.holds.of(
+    owns: by.households.owns.eurostatHouseholdBalanceSheets.of(2.924, 2023),
+    holds: by.households.holds.eurostatHouseholdBalanceSheets.of(
       {
         bonds: 0.0026031,
         business_unlisted: 0.14426,

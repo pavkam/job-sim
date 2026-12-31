@@ -98,6 +98,9 @@ export const croatia = countryModel({
     mustLeaveWithin: estimatedBy(method.mustLeaveEu),
     ageWithoutCitizenship: estimatedBy(method.noncitizenAge),
     lowestPay: by.work.lowestPay.oecdMinimumWage.of(0.539, 2025),
+    fullTimeHours: by.work.fullTimeHours.of(1.015, 2025, {
+      at: 'lfsa_ewhuis, HR, 2025, employees, all occupations: full-time 39.9 over all 39.3 hours',
+    }),
     agreementsCover: by.work.agreementsCover.ilostatAgreements.of(0.467, 2016, {
       at: 'ILR_CBCT_NOC_RT_A (EA:811), 2016',
     }),
@@ -128,6 +131,7 @@ export const croatia = countryModel({
       by.jobs.pay.of({ doctors: 2.205, nurses: 1.12 }, 2022),
       estimatedBy(method.payByOccupationUsSpread),
     ),
+    hours: withRest(table.jobs.hours.HRV, estimatedBy(method.hoursOfGroup)),
     trainingByLaw: joined(
       by.jobs.trainingByLaw.euRegulatedProfessions.of(
         { teachers: 4, lawyers: 4, primary_teach: 4 },
@@ -616,6 +620,7 @@ export const croatia = countryModel({
       at: 'IMF Global Debt Database GDD, F3T4_S14_POGDP_PT (household loans and debt securities, % of GDP): all household debt 0.303 of GDP, times one minus the share of home loans',
       note: 'Loans for homes are 50.6% of what banks lent to households at home (ECB BSI, A22 over A20, U6, 2250), 2026-11',
     }),
+    loansWithMovingRate: estimatedBy(method.loansFollowByYears),
     loansGrew: by.households.loansGrew.of(0.107, 2026, {
       at: 'BSI.M.HR.N.A.A20T.A.I.U2.2250.Z01.A, 2026-10',
     }),
@@ -629,8 +634,8 @@ export const croatia = countryModel({
     cannotPayAMonthOfBasics: by.households.cannotPayAMonthOfBasics.of(0.312, 2025),
     mortgagesUnpaid: by.households.mortgagesUnpaid.of(0.012, 2026),
     eatOutCheaply: estimatedBy(method.eatingOutCheapFill),
-    owns: by.households.owns.of(2.54, 2023),
-    holds: by.households.holds.of(
+    owns: by.households.owns.eurostatHouseholdBalanceSheets.of(2.54, 2023),
+    holds: by.households.holds.eurostatHouseholdBalanceSheets.of(
       {
         bonds: 0.014471,
         business_unlisted: 0.13611,

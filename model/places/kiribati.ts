@@ -61,6 +61,44 @@ export const kiribati = placeOnMap({
     workWhereTheyCameFrom: estimatedBy(method.migrantsHome),
   },
 
+  jobs: {
+    informalByIsco: by.jobs.informalByIsco.of(
+      {
+        '1': 0.1761,
+        '2': 0.2126,
+        '3': 0.1485,
+        '4': 0.2374,
+        '5': 0.4881,
+        '6': 0.812,
+        '7': 0.3752,
+        '8': 0.4697,
+        '9': 0.6105,
+      },
+      2023,
+      {
+        at: 'EES_TEES_SEX_IFL_OCU_NB_A, KIR, BB:15723, both sexes, informal over all, ISCO-08 major groups',
+      },
+    ),
+    stateByIsic: by.jobs.stateByIsic.of(
+      {
+        A: 0.0307,
+        F: 0.2167,
+        G: 0.0269,
+        H: 0.3627,
+        I: 0.056,
+        M: 0,
+        O: 0.9716,
+        P: 0.9537,
+        Q: 1,
+        S: 0.8508,
+      },
+      2023,
+      {
+        at: 'EMP_TEMP_SEX_ECO_INS_NB_A, KIR, BB:15723, both sexes, public over all, ISIC rev. 4 sections',
+      },
+    ),
+  },
+
   // Who loses a job, and who leaves work
 
   jobLoss: {

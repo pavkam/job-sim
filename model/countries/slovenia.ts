@@ -102,6 +102,9 @@ export const slovenia = countryModel({
     mustLeaveWithin: estimatedBy(method.mustLeaveEu),
     ageWithoutCitizenship: estimatedBy(method.noncitizenAge),
     lowestPay: by.work.lowestPay.oecdMinimumWage.of(0.585, 2025),
+    fullTimeHours: by.work.fullTimeHours.of(1.039, 2025, {
+      at: 'lfsa_ewhuis, SI, 2025, employees, all occupations: full-time 40.4 over all 38.9 hours',
+    }),
     agreementsCover: by.work.agreementsCover.oecdAgreements.of(0.656, 2025),
     workplaces: by.work.workplaces.eurostatCompanySize.of(
       { large: 0.4441, middle: 0.1854, small: 0.3705 },
@@ -128,6 +131,7 @@ export const slovenia = countryModel({
       by.jobs.pay.of({ doctors: 1.84, nurses: 1.14 }, 2024),
       estimatedBy(method.payByOccupationUsSpread),
     ),
+    hours: withRest(table.jobs.hours.SVN, estimatedBy(method.hoursOfGroup)),
     trainingByLaw: joined(
       by.jobs.trainingByLaw.euRegulatedProfessions.of(
         { teachers: 1, lawyers: 4, primary_teach: 4 },
@@ -702,8 +706,8 @@ export const slovenia = countryModel({
     cannotPayAMonthOfBasics: by.households.cannotPayAMonthOfBasics.of(0.239, 2025),
     mortgagesUnpaid: by.households.mortgagesUnpaid.of(0.009, 2026),
     eatOutCheaply: estimatedBy(method.eatingOutCheapFill),
-    owns: by.households.owns.of(3.625, 2024),
-    holds: by.households.holds.of(
+    owns: by.households.owns.eurostatHouseholdBalanceSheets.of(3.625, 2024),
+    holds: by.households.holds.eurostatHouseholdBalanceSheets.of(
       {
         bonds: 0.0028456,
         business_unlisted: 0.088779,

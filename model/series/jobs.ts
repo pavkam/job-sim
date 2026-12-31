@@ -29,6 +29,18 @@ export const byIsco = models(
     note: { '96': 'ILO publishes ISCO major groups 6 and 9 together.', rest: '' },
   },
 );
+export const informalByIsco = measures(
+  'share',
+  from.ilostatInformalEmployees,
+  'EES_TEES_SEX_IFL_OCU_NB_A, {code}, BA:15715, both sexes, informal over all, ISCO-08 major groups',
+  { error: noneKnown, method: method.informalEmployees },
+);
+export const stateByIsic = measures(
+  'share',
+  from.ilostatStateEmploys,
+  'EMP_TEMP_SEX_ECO_INS_NB_A, {code}, BA:15715, both sexes, public over all, ISIC rev. 4 sections',
+  { error: noneKnown, method: method.stateEmploys },
+);
 export const pay = measures(
   'ratio',
   from.oecdHealthRemun,

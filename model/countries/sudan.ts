@@ -79,6 +79,7 @@ export const sudan = countryModel({
     bornAbroadByGroup: estimatedBy(method.migrantsByGroup),
     withoutCitizenshipByGroup: estimatedBy(method.migrantsByGroup),
     ageWithoutCitizenship: estimatedBy(method.noncitizenAge),
+    fullTimeHours: estimatedBy(method.fullTimeHoursByBands),
     workplaces: by.work.workplaces.iloWorkplaceSize.of(
       { large: 0.03424, middle: 0.09164, small: 0.8741 },
       2022,
@@ -107,6 +108,7 @@ export const sudan = countryModel({
       ),
     ),
     pay: estimatedBy(method.payByOccupationUsSpread, method.healthPayRelation),
+    hours: withRest(table.jobs.hours.SDN, estimatedBy(method.hoursOfGroup)),
     byIsco: by.jobs.byIsco.of(
       {
         '1': 143_845,
@@ -120,6 +122,14 @@ export const sudan = countryModel({
       },
       2022,
     ),
+    informalByIsco: by.jobs.informalByIsco.of(
+      { '0': 0.8039, '2': 0.5781, '3': 0.6521, '5': 0.9333, '6': 0.9827, '8': 0.9379, '9': 0.979 },
+      2022,
+      {
+        at: 'EES_TEES_SEX_IFL_OCU_NB_A, SDN, BA:1603, both sexes, informal over all, ISCO-08 major groups',
+      },
+    ),
+    stateByIsic: table.jobs.stateByIsic.SDN,
     byIsic: table.jobs.byIsic.SDN,
     payShare: estimatedBy(method.payShareByGroup),
     gdpShare: estimatedBy(method.gdpShareByGroup),

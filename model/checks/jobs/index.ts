@@ -1,10 +1,13 @@
 export { byIsco } from './byIsco';
 export { byIsic } from './byIsic';
 export { gdpShare } from './gdpShare';
+export { hours } from './hours';
 export { incomeFrom } from './incomeFrom';
+export { informalByIsco } from './informalByIsco';
 export { investmentShare } from './investmentShare';
 export { pay } from './pay';
 export { payShare } from './payShare';
 export { spendingShare } from './spendingShare';
+export { stateByIsic } from './stateByIsic';
 export { trainingByLaw } from './trainingByLaw';
 export { workers } from './workers';

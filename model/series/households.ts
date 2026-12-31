@@ -171,6 +171,61 @@ export const otherDebt = models(
     method: method.householdSplit,
   },
 );
+export const owns = {
+  oecdHouseholdAccounts: measures(
+    'of GDP',
+    from.oecdHouseholdAccounts,
+    'DSD_NASEC20@DF_T720R_A, {code}, S1M, assets, end of {year}; homes: DSD_NASEC10@DF_TABLE9B, over World Bank NY.GDP.MKTP.CN, {year}',
+    { error: noneKnown, note: note.householdWealth, method: method.wealthLarge },
+  ),
+  eurostatHouseholdBalanceSheets: measures(
+    'of GDP',
+    from.eurostatHouseholdBalanceSheets,
+    'nasa_10_f_bs and nama_10_nfa_bs, S14_S15, the six kinds of wealth_by_asset, over nama_10_gdp B1GQ, CP_MNAC, {year}',
+    { error: noneKnown, note: note.householdWealth, method: method.householdWealth },
+  ),
+};
+export const holds = {
+  oecdHouseholdAccounts: measures(
+    'share',
+    from.oecdHouseholdAccounts,
+    'DSD_NASEC20@DF_T720R_A, {code}, S1M, assets, end of {year}; homes: DSD_NASEC10@DF_TABLE9B',
+    {
+      error: noneKnown,
+      note: {
+        equity_listed: 'Investment funds are counted here although some hold bonds',
+        housing: 'With all land of households, also a little that is not under homes',
+        rest: '',
+      },
+      method: method.wealthLarge,
+    },
+  ),
+  eurostatHouseholdBalanceSheets: measures(
+    'share',
+    from.eurostatHouseholdBalanceSheets,
+    {
+      bonds: 'nasa_10_f_bs S14_S15 ASS NCO: F3 debt securities, {year}',
+      business_unlisted:
+        'nasa_10_f_bs S14_S15 ASS NCO: F512 unlisted shares + F519 other equity, {year}',
+      deposits: 'nasa_10_f_bs S14_S15 ASS NCO: F2 currency and deposits, {year}',
+      equity_listed:
+        'nasa_10_f_bs S14_S15 ASS NCO: F511 listed shares + F52 investment fund shares, {year}',
+      housing: 'nama_10_nfa_bs S14_S15: N111N dwellings + N211N land, {year}',
+      pensions:
+        'nasa_10_f_bs S14_S15 ASS NCO: F62 life insurance + F63_F64_F65 pension entitlements and claims, {year}',
+    },
+    {
+      error: noneKnown,
+      note: {
+        equity_listed: 'Investment fund shares are counted here although some funds hold bonds',
+        housing:
+          'Dwellings and all land of households, including a little land that is not under homes',
+        rest: '',
+      },
+      method: method.wealthByAsset,
+    },
+  ),
+};
 export const debtService = measures('share', from.bisDsr, 'WS_DSR; borrowers H; {year}-Q2', {
   error: noneKnown,
   note: 'Households: interest and principal paid as a share of income, quarter {year}-Q2',
@@ -202,37 +257,6 @@ export const loansGrew = measures(
   {
     error: noneKnown,
     note: 'Loans of people from banks in the twelve months to {year}-10, with loans that banks have sold. What they wrote off doesn’t count as paid back',
-  },
-);
-export const owns = measures(
-  'of GDP',
-  from.eurostatHouseholdBalanceSheets,
-  'nasa_10_f_bs and nama_10_nfa_bs, S14_S15, the six kinds of wealth_by_asset, over nama_10_gdp B1GQ, CP_MNAC, {year}',
-  { error: noneKnown, note: note.householdWealth, method: method.householdWealth },
-);
-export const holds = measures(
-  'share',
-  from.eurostatHouseholdBalanceSheets,
-  {
-    bonds: 'nasa_10_f_bs S14_S15 ASS NCO: F3 debt securities, {year}',
-    business_unlisted:
-      'nasa_10_f_bs S14_S15 ASS NCO: F512 unlisted shares + F519 other equity, {year}',
-    deposits: 'nasa_10_f_bs S14_S15 ASS NCO: F2 currency and deposits, {year}',
-    equity_listed:
-      'nasa_10_f_bs S14_S15 ASS NCO: F511 listed shares + F52 investment fund shares, {year}',
-    housing: 'nama_10_nfa_bs S14_S15: N111N dwellings + N211N land, {year}',
-    pensions:
-      'nasa_10_f_bs S14_S15 ASS NCO: F62 life insurance + F63_F64_F65 pension entitlements and claims, {year}',
-  },
-  {
-    error: noneKnown,
-    note: {
-      equity_listed: 'Investment fund shares are counted here although some funds hold bonds',
-      housing:
-        'Dwellings and all land of households, including a little land that is not under homes',
-      rest: '',
-    },
-    method: method.wealthByAsset,
   },
 );
 export const rentByIncome = measures(

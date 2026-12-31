@@ -179,12 +179,12 @@ On main or on the way: rent and goods bought by kind, pay by kind, how long leas
 
 ## Read from the facts of a country
 
-[closingOf.ts](../../src/engine/model/closingOf.ts) makes a place of each kind of business out of a country's accounts. A place belongs to a business **with employees**. Who works alone follows [another rule](equations.md#work-and-pay), so they are taken out on both sides: what they earn is no staff cost of a place, and what they add, which is just that, is no sale of one. The state's offices and banks are left out: a budget closes the first, and a bank closes when its own money is gone.
+[closingOf.ts](../../src/engine/model/closingOf.ts) makes a place of each kind of business out of a country's accounts. A place belongs to a business **with employees**. Who works alone follows [another rule](equations.md#work-and-pay), so they are taken out on both sides: what they earn is no staff cost of a place, and what they sell is no sale of one. The accounts don't say how many of the machines and buildings are theirs. We take as many for each dollar of pay as places have (judgement). The other end, none at all, moves what a place costs by so little that no number of the two tables below changed by more than 0.1 points. A whole run can't be followed to that end yet: what goes unmade with a job would then have to follow what places sell and not what they pay. The state's offices and banks are left out: a budget closes the first, and a bank closes when its own money is gone.
 
 Tried on 31 December 2026 in 180 countries, with the closings, reasons, reserves, rent and interest of others lent where a country has none:
 
-- **3,692 of 3,889 pairs of country and kind are accepted.** None is refused because of leases, reserves or closings.
-- **197 are refused by their accounts.** In 180 those who work alone earn all that the kind adds, by the way our start fills in pay. In 17 employees get more than the kind adds.
+- **4,571 of 4,594 pairs of country and kind are accepted.** In 84 more a fact is missing.
+- **23 are refused by their accounts**: what a place costs in goods and staff alone takes all that it sells, or so much that even with the luckiest spread more would close than do. Most are in the Bahamas, Brunei, Lesotho and Mozambique.
 - **A test it wasn't made for:** what a new place costs follows from the rule alone. In the middle that is twice the capital that a kind has by its accounts, from 0.5 in education to 5.6 in insurance. About two is what accounting expects: the accounts count capital after wear, which for things of all ages is about half of what they cost new, and a new place buys everything new. A stricter test compares with capital before wear, where a country publishes it.
 - **By country it is still thin.** Goods, staff and what owners ask come from each country. The rest is mostly borrowed from the United States and Canada, and no poor country is among those who count closings.
 - **CF1**: the staff of all places is paid what the accounts say. **CF2**: no kind with all facts is refused, but where its accounts leave places nothing. **CF3**: a missing fact is named, and the rule isn't used there. In [closingOf.test.ts](../../src/engine/proofs/closingOf.test.ts).
@@ -212,17 +212,32 @@ Behind the switch, [openDoors.ts](../../src/engine/model/openDoors.ts). For ever
 
 | | Cut, 2 years | Cut, 10 years | Machines, 2 years | Machines, 10 years |
 | --- | --- | --- | --- | --- |
-| United States | −0.30, −0.76 | −0.10, −0.10 | −7.8, −9.6 | −15.6, −18.7 |
-| Germany | −0.39, −0.95 | −0.25, −0.38 | −7.3, −8.1 | −16.2, −17.5 |
-| Spain | −0.42, −1.01 | −0.33, −0.53 | −7.0, −7.7 | −15.8, −16.8 |
-| Poland | −0.21, −0.43 | −0.11, −0.06 | −6.2, −6.7 | −13.8, −15.3 |
-| Turkey | −0.37, −0.83 | −0.13, −0.23 | −5.4, −6.0 | −6.5, −6.1 |
-| Brazil | −0.27, −0.71 | −0.09, −0.10 | −5.4, −6.5 | −6.4, −6.4 |
-| Mexico | −0.07, −0.17 | −0.02, −0.04 | −2.7, −3.1 | −0.5, −0.5 |
-| Indonesia | −0.27, −0.71 | −0.08, −0.10 | −3.5, −4.2 | −3.3, −3.6 |
-| India | −0.06, −0.14 | −0.01, −0.02 | −1.3, −1.5 | −0.2, −0.3 |
-| Ethiopia | −0.03, −0.07 | 0.00, −0.01 | −0.4, −0.5 | −0.1, −0.1 |
+| United States | −0.30, −0.77 | −0.10, −0.09 | −7.8, −9.7 | −15.6, −18.8 |
+| Germany | −0.39, −0.96 | −0.25, −0.37 | −7.3, −8.1 | −16.2, −17.6 |
+| Spain | −0.42, −1.03 | −0.33, −0.51 | −7.0, −7.7 | −15.9, −16.9 |
+| Poland | −0.21, −0.43 | −0.11, −0.06 | −6.2, −6.7 | −13.8, −15.4 |
+| Turkey | −0.37, −0.84 | −0.13, −0.23 | −5.4, −6.1 | −6.5, −6.4 |
+| Brazil | −0.27, −0.74 | −0.09, −0.04 | −5.4, −6.6 | −6.4, −6.6 |
+| Mexico | −0.07, −0.17 | −0.02, −0.05 | −2.8, −3.1 | −0.4, −0.5 |
+| Indonesia | −0.28, −0.76 | −0.08, −0.07 | −3.5, −4.3 | −3.3, −3.7 |
+| India | −0.06, −0.15 | −0.01, −0.02 | −1.3, −1.6 | −0.2, −0.3 |
+| Ethiopia | −0.03, −0.08 | 0.00, −0.01 | −0.4, −0.5 | −0.1, −0.1 |
 
-**Places that the shock takes are not told to the doors yet.** Where a shock takes places and what was made there, as a flood does, the rule still counts all places of the start. It sees fewer customers for each and closes more, while the places that are left are sold out. With 5% of all places lost in each of two years, 7.1% of American jobs are gone after 20 years with closing and 5.8% without. Both should come back as new places open. Two links are missing: the lost places have to leave the count, and what new places can make has to come back into what the country can make (H22, tasks 1209 and 1044).
+**Where the shock takes places with what they made, as a flood does,** they are out of the count at once. Their customers look for others. Who works alone doesn't work longer for them, so they go to the places that are left, which let nobody go, and new ones open. What those make up to the loss is normal again and no boom, so the bank doesn't fight it. 5% of all places lost in each of two years, jobs and GDP in % without closing and with it, the rate of the bank held at the start, so that nothing here is its doing:
+
+| | Jobs, 3 years | Jobs, 10 years | GDP, 3 years | GDP, 10 years |
+| --- | --- | --- | --- | --- |
+| United States | −10.4, −5.3 | −7.7, −0.5 | −10.7, −7.5 | −9.4, −1.1 |
+| Germany | −9.6, −3.9 | −8.2, −0.8 | −9.7, −5.3 | −9.3, −1.1 |
+| Spain | −9.5, −4.1 | −8.3, −0.6 | −9.2, −4.9 | −8.6, −0.7 |
+| Poland | −7.7, −2.8 | −6.3, −0.6 | −9.1, −4.3 | −8.8, −1.0 |
+| Turkey | −6.5, −2.9 | −3.1, −0.2 | −8.3, −4.5 | −7.6, −1.0 |
+| Brazil | −6.6, −4.2 | −3.3, −0.5 | −8.4, −6.2 | −6.9, −1.0 |
+| Mexico | −2.1, −1.1 | −0.2, −0.2 | −8.5, −5.7 | −7.7, −0.8 |
+| Indonesia | −4.2, −3.3 | −1.5, −0.6 | −9.2, −7.8 | −6.6, −2.6 |
+| India | −1.2, −0.8 | −0.1, −0.1 | −6.8, −5.5 | −5.6, −2.3 |
+| Ethiopia | −0.2, −0.1 | 0.0, 0.0 | −6.2, −3.9 | −5.7, −1.5 |
+
+Jobs come back in all ten. In the United States and Germany less than a quarter of the worst gap is left after 20 years, in jobs and in GDP, whatever other new rules are on (OD11). In Brazil, India, Indonesia and Ethiopia about a third of the gap in GDP stays, and more where the bank answers it, since goods stay short there and it raises its rate. One cause is known: the run counts those who are hired alike in all kinds that need their occupation, and not where they were hired (task 1404).
 
 **Too few places run out of money.** The rule means interest and repayment by debts. The fact we have, `company_cost_interest`, is interest alone.

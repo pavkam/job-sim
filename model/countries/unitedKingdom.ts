@@ -101,6 +101,9 @@ export const unitedKingdom = countryModel({
     mustLeaveWithin: estimatedBy(method.mustLeave),
     ageWithoutCitizenship: estimatedBy(method.noncitizenAge),
     lowestPay: by.work.lowestPay.oecdMinimumWage.of(0.619, 2025),
+    fullTimeHours: by.work.fullTimeHours.of(1.151, 2019, {
+      at: 'lfsa_ewhuis, UK, 2019, employees, all occupations: full-time 42 over all 36.5 hours',
+    }),
     agreementsCover: by.work.agreementsCover.oecdAgreements.of(0.399, 2025),
     workplaces: by.work.workplaces.oecdCompanySize.of(
       { large: 0.6204, middle: 0.1863, small: 0.1933 },
@@ -135,6 +138,7 @@ export const unitedKingdom = countryModel({
       ),
       estimatedBy(method.payByOccupationUsSpread),
     ),
+    hours: withRest(table.jobs.hours.GBR, estimatedBy(method.hoursOfGroup)),
     byIsco: by.jobs.byIsco.of(
       {
         '1': 5_569_271,
@@ -148,6 +152,7 @@ export const unitedKingdom = countryModel({
       },
       2025,
     ),
+    stateByIsic: table.jobs.stateByIsic.GBR,
     byIsic: table.jobs.byIsic.GBR,
     payShare: estimatedBy(method.payShareByGroup),
     gdpShare: estimatedBy(method.gdpShareByGroup),
@@ -585,6 +590,7 @@ export const unitedKingdom = countryModel({
     bankLoans: by.companies.bankLoans.of(0.2049, 2021, {
       at: 'ECB BSI.M.GB.N.A.A20.A.1.U6.2240.Z01.E, loans to companies by banks, December 2021, the last month reported, at 0.84028 pounds a euro (ECB EXR.D.GBP.EUR.SP00.A, 31 December 2021), over GDP (World Bank NY.GDP.MKTP.CN)',
     }),
+    bankLoansWithMovingRate: estimatedBy(method.companyLoansFollow),
     loanRate: estimatedBy(method.banksFill),
     cash: by.companies.cash.oecdFinBs.of(0.2624, 2025),
     profitsOwnedAbroad: by.companies.profitsOwnedAbroad.of(0.1336, 2023, {
@@ -778,6 +784,18 @@ export const unitedKingdom = countryModel({
       method.eatingOutCheap,
     ),
     debtService: by.households.debtService.of(0.088, 2026),
+    owns: by.households.owns.oecdHouseholdAccounts.of(4.47, 2024),
+    holds: by.households.holds.oecdHouseholdAccounts.of(
+      {
+        bonds: 0.001614,
+        business_unlisted: 0.04202,
+        deposits: 0.1728,
+        equity_listed: 0.04423,
+        housing: 0.5057,
+        pensions: 0.2336,
+      },
+      2024,
+    ),
     rent: by.households.rent.oecdRentsPaid.of(0.0601, 2025, {
       at: 'Actual rentals for housing (CP041, COICOP 1999), over final consumption of households and those that serve them (P3, S1M), current prices, 2025',
     }),

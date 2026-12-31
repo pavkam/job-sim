@@ -1,5 +1,7 @@
 /** A run from the outside: what it is given by other countries and by proofs, and what it hands out month by month. */
+import type { Buyers } from './ownEarnings';
 import type { Run } from '../../contract';
+import type { StaysHome } from './careBought';
 import type { Currency } from './currency';
 import type { Earnings } from './earnings';
 import type { BankAbroad, MoneyTold } from './money';
@@ -105,9 +107,14 @@ export interface NewRules {
   /**
    * What a drawn loss of jobs means for people who work for themselves (ownWork.ts). Machines take over that part of the work of a
    * group: who has an employer loses the place, who works for themselves keeps it. Fewer customers cost only employees their place too.
-   * That those who keep the work earn less is a rule of its own, still to come.
+   * That those who keep the work earn less is a rule of its own, `ownEarns`.
    */
   readonly ownWork?: 'nobody lays them off';
+  /**
+   * What people earn who work for themselves: what their customers bring at the price that they get (ownIncome.ts), and no longer what the
+   * pay of employees does. No fact says how readily buyers change to a cheaper place, so there are two ends. Only with `ownWork`.
+   */
+  readonly ownEarns?: Buyers;
   /**
    * How jobs follow what is sold: a part of the staff stays as long as the doors are open, and places close as a whole when their lease
    * or their money ends (openDoors.ts). Only with `ownWork`, since who works alone has no such place.
@@ -118,6 +125,11 @@ export interface NewRules {
    * customers bring as few people as fewer customers cost, and the rest of them wait for good. Not together with `closing` yet.
    */
   readonly hiring?: 'where customers wait';
+  /**
+   * How many places in child care are wanted: a child needs one while all its parents work (careBought.ts). No fact says how many children
+   * stay at home with a parent who lost the job, so there are two ends. Only where a country has every fact, which the run tells.
+   */
+  readonly childCare?: StaysHome;
 }
 
 /** For proofs and tests only, never for the app: moves something that nobody draws in a scenario. */
@@ -127,6 +139,16 @@ export interface Probe {
   readonly pricesTimes?: number;
   /** The state buys this share of GDP at the start a year less, from month 1, for experiments with a cut of demand alone. */
   readonly stateCut?: number;
+  /**
+   * By which part the state pays everybody less who gets money from it, by month: pensions, benefits and support. Below 0 it pays more.
+   * For proofs, until the state decides it itself (stateAnswers.ts).
+   */
+  readonly benefitsLower?: (month: number) => number;
+  /** By which part the state sets its taxes higher, by who pays them and by month. Below 0 they are lower. For proofs, as benefitsLower. */
+  readonly taxesHigher?: {
+    readonly pay?: (month: number) => number;
+    readonly profits?: (month: number) => number;
+  };
   /**
    * What others buy more or less of than at the start, by month, as a share of GDP at the start: below 0 is less. For real crises, where
    * it is known from the accounts. What is given here is not worked out by the model: what is sold abroad doesn't answer to prices, and

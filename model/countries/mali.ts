@@ -101,6 +101,7 @@ export const mali = countryModel({
     withoutCitizenshipByGroup: estimatedBy(method.migrantsByGroup),
     ageWithoutCitizenship: estimatedBy(method.noncitizenAge),
     lowestPay: estimatedBy(method.minimumToMiddle),
+    fullTimeHours: estimatedBy(method.fullTimeHoursByBands),
     workplaces: by.work.workplaces.iloWorkplaceSize.of(
       { large: 0.008508, middle: 0.02541, small: 0.9661 },
       2024,
@@ -125,6 +126,7 @@ export const mali = countryModel({
       estimatedBy(method.occupationSplitOwn, method.detailPublishedNurses, method.detailSplitUs),
     ),
     pay: estimatedBy(method.payByOccupationUsSpread, method.healthPayRelation),
+    hours: estimatedBy(method.hoursOfGroup),
     byIsco: by.jobs.byIsco.of(
       {
         '1': 13_179,
@@ -138,6 +140,14 @@ export const mali = countryModel({
       },
       2025,
     ),
+    informalByIsco: by.jobs.informalByIsco.of(
+      { '0': 0.7051, '2': 0.8444, '3': 0.9042, '4': 0.9097, '5': 0.9649, '9': 0.9509 },
+      2024,
+      {
+        at: 'EES_TEES_SEX_IFL_OCU_NB_A, MLI, BA:219, both sexes, informal over all, ISCO-08 major groups',
+      },
+    ),
+    stateByIsic: table.jobs.stateByIsic.MLI,
     byIsic: table.jobs.byIsic.MLI,
     payShare: estimatedBy(method.payShareByGroup),
     gdpShare: estimatedBy(method.gdpShareByGroup),

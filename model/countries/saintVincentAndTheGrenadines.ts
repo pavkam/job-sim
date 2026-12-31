@@ -99,6 +99,7 @@ export const saintVincentAndTheGrenadines = countryModel({
     withoutCitizenship: estimatedBy(method.migrantsFill),
     bornAbroadByGroup: estimatedBy(method.migrantsFill),
     withoutCitizenshipByGroup: estimatedBy(method.migrantsFill),
+    fullTimeHours: estimatedBy(method.hoursFill),
     payWhereTheyCameFrom: estimatedBy(method.migrantsHome),
     workWhereTheyCameFrom: estimatedBy(method.migrantsHome),
   },
@@ -119,6 +120,7 @@ export const saintVincentAndTheGrenadines = countryModel({
       ),
     ),
     pay: estimatedBy(method.payByOccupationUsSpread, method.healthPayRelation),
+    hours: estimatedBy(method.hoursFill),
     byIsco: by.jobs.byIsco.of(
       { '1': 3004, '2': 6274, '3': 2602, '4': 4218, '5': 6688, '7': 5198, '8': 2974, '96': 12_004 },
       2025,

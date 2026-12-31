@@ -227,6 +227,32 @@ export interface RunOwners {
   readonly missing: readonly IndicatorId[];
 }
 
+/**
+ * What work earns, by who earns it: US dollars a year before tax, in prices of the start. The three add up to `metrics.labourIncome` in
+ * every month. They have no causes of their own yet.
+ */
+export interface RunOwnWork {
+  /** People who work for themselves from the start on. Nobody can lay them off, so they are as many in every month. */
+  readonly people: number;
+  /** What these people earn, all together. */
+  readonly earned: Series;
+  /** What people with an employer earn, those in jobs from the state included. */
+  readonly employees: Series;
+  /** What people earn who lost their job and took informal work. */
+  readonly fellBack: Series;
+}
+
+/** Child care by who is at work: a child needs a place while all its parents work. */
+export interface RunChildCare {
+  /** Places that are paid for, and children who are at home with a parent instead, by month, parts of the places at the start. */
+  readonly places?: Float64Array;
+  readonly atHome?: Float64Array;
+  /** Centres that are open, against the start, where the run follows places that close as a whole. */
+  readonly open?: Float64Array | undefined;
+  /** The facts that the country lacks for it, as indicator and category. Then there is nothing by month. */
+  readonly missing: readonly string[];
+}
+
 /** Why the places of a kind of business aren't followed in a run. */
 export interface NoPlaces {
   /**
@@ -267,6 +293,10 @@ export interface Run {
   readonly interestMoved?: RunInterest;
   /** What people spend who aren't short of money because the rate moved. Absent in a run of today's rules. */
   readonly ownersMoved?: RunOwners;
+  /** What people earn who work for themselves. Absent in a run of today's rules, and where nobody does. */
+  readonly ownWork?: RunOwnWork;
+  /** Places in child care that families and the state pay for. Absent in a run of today's rules. */
+  readonly childCare?: RunChildCare;
   /** Places that closed or opened. Absent in a run of today's rules. */
   readonly places?: RunPlaces;
   /** What tenants pay, where it is known who rents. */

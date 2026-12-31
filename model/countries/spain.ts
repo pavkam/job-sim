@@ -104,6 +104,9 @@ export const spain = countryModel({
     mustLeaveWithin: estimatedBy(method.mustLeaveEu),
     ageWithoutCitizenship: estimatedBy(method.noncitizenAge),
     lowestPay: by.work.lowestPay.oecdMinimumWage.of(0.553, 2025),
+    fullTimeHours: by.work.fullTimeHours.of(1.074, 2025, {
+      at: 'lfsa_ewhuis, ES, 2025, employees, all occupations: full-time 39.2 over all 36.5 hours',
+    }),
     agreementsCover: by.work.agreementsCover.oecdAgreements.of(0.924, 2025),
     workplaces: by.work.workplaces.eurostatCompanySize.of(
       { large: 0.4936, middle: 0.192, small: 0.3145 },
@@ -130,6 +133,7 @@ export const spain = countryModel({
       by.jobs.pay.of({ doctors: 2.525, nurses: 1.34 }, 2024),
       estimatedBy(method.payByOccupationUsSpread),
     ),
+    hours: withRest(table.jobs.hours.ESP, estimatedBy(method.hoursOfGroup)),
     trainingByLaw: joined(
       by.jobs.trainingByLaw.euRegulatedProfessions.of(
         { teachers: 3, lawyers: 4, primary_teach: 3 },
@@ -735,8 +739,8 @@ export const spain = countryModel({
     mortgagesUnpaid: by.households.mortgagesUnpaid.of(0.018, 2026),
     eatOutCheaply: estimatedBy(method.eatingOutCheapFill),
     debtService: by.households.debtService.of(0.05, 2026),
-    owns: by.households.owns.of(5.999, 2024),
-    holds: by.households.holds.of(
+    owns: by.households.owns.eurostatHouseholdBalanceSheets.of(5.999, 2024),
+    holds: by.households.holds.eurostatHouseholdBalanceSheets.of(
       {
         bonds: 0.0042047,
         business_unlisted: 0.083132,

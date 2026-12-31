@@ -19,6 +19,22 @@ export const JOBS = [
     what: 'Workers by occupation code of the international classification ISCO-08',
   },
   {
+    id: 'informal_employees_by_isco',
+    unit: 'share',
+    by: 'isco08',
+    topic: 'labour',
+    need: 'app',
+    what: 'Share of the employees in this kind of work whose job is informal. Not read yet',
+  },
+  {
+    id: 'state_employed_by_isic',
+    unit: 'share',
+    by: 'isic4',
+    topic: 'labour',
+    need: 'app',
+    what: 'Share of the people at work in this industry whom the state employs. Not read yet',
+  },
+  {
     id: 'employment_by_isic_section',
     unit: 'people',
     by: 'isic4',
@@ -65,6 +81,14 @@ export const JOBS = [
     topic: 'labour',
     need: 'app',
     what: 'Average pay in this occupation divided by average pay of all workers',
+  },
+  {
+    id: 'hours_by_occupation',
+    unit: 'ratio',
+    by: 'occupation',
+    topic: 'labour',
+    need: 'app',
+    what: 'Hours that employees in this occupation work in a week, over the hours of all employees. Not read yet',
   },
   {
     id: 'income_source_by_group',

@@ -112,6 +112,7 @@ export const ghana = countryModel({
     ),
     ageWithoutCitizenship: estimatedBy(method.noncitizenAge),
     lowestPay: estimatedBy(method.minimumToMiddle),
+    fullTimeHours: estimatedBy(method.fullTimeHoursByBands),
     agreementsCover: by.work.agreementsCover.ilostatAgreements.of(0.384, 2020, {
       at: 'ILR_CBCT_NOC_RT_A (EA:13414), 2020',
     }),
@@ -141,6 +142,7 @@ export const ghana = countryModel({
       ),
     ),
     pay: estimatedBy(method.payByOccupationUsSpread, method.healthPayRelation),
+    hours: withRest(table.jobs.hours.GHA, estimatedBy(method.hoursOfGroup, method.hoursFill)),
     byIsco: by.jobs.byIsco.of(
       {
         '1': 291_713,
@@ -154,6 +156,24 @@ export const ghana = countryModel({
       },
       2025,
     ),
+    informalByIsco: by.jobs.informalByIsco.of(
+      {
+        '1': 0.223,
+        '2': 0.2783,
+        '3': 0.3314,
+        '4': 0.5777,
+        '5': 0.7064,
+        '6': 0.8465,
+        '7': 0.8757,
+        '8': 0.7642,
+        '9': 0.7985,
+      },
+      2025,
+      {
+        at: 'EES_TEES_SEX_IFL_OCU_NB_A, GHA, BA:1163, both sexes, informal over all, ISCO-08 major groups',
+      },
+    ),
+    stateByIsic: table.jobs.stateByIsic.GHA,
     byIsic: table.jobs.byIsic.GHA,
     payShare: estimatedBy(method.payShareByGroup),
     gdpShare: estimatedBy(method.gdpShareByGroup),

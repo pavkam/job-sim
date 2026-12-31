@@ -97,6 +97,7 @@ export const argentina = countryModel({
     bornAbroadByGroup: estimatedBy(method.migrantsByGroup),
     withoutCitizenshipByGroup: estimatedBy(method.migrantsFill),
     ageWithoutCitizenship: estimatedBy(method.noncitizenAge),
+    fullTimeHours: estimatedBy(method.fullTimeHoursByBands),
     agreementsCover: by.work.agreementsCover.ilostatAgreements.of(0.494, 2018, {
       at: 'ILR_CBCT_NOC_RT_A (FX:8237), 2018',
     }),
@@ -119,6 +120,7 @@ export const argentina = countryModel({
       method.detailSplitUs,
     ),
     pay: estimatedBy(method.payByOccupationUsSpread, method.healthPayRelation),
+    hours: withRest(table.jobs.hours.ARG, estimatedBy(method.hoursOfGroup)),
     byIsco: by.jobs.byIsco.of(
       {
         '1': 958_973,
@@ -132,6 +134,24 @@ export const argentina = countryModel({
       },
       2025,
     ),
+    informalByIsco: by.jobs.informalByIsco.of(
+      {
+        '1': 0.0425,
+        '2': 0.1398,
+        '3': 0.2288,
+        '4': 0.1508,
+        '5': 0.4645,
+        '6': 0.5489,
+        '7': 0.4832,
+        '8': 0.4275,
+        '9': 0.5731,
+      },
+      2025,
+      {
+        at: 'EES_TEES_SEX_IFL_OCU_NB_A, ARG, BA:150, both sexes, informal over all, ISCO-08 major groups',
+      },
+    ),
+    stateByIsic: table.jobs.stateByIsic.ARG,
     byIsic: table.jobs.byIsic.ARG,
     payShare: estimatedBy(method.payShareByGroup),
     gdpShare: estimatedBy(method.gdpShareByGroup),

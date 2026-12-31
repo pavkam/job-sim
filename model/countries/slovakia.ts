@@ -100,6 +100,9 @@ export const slovakia = countryModel({
     mustLeaveWithin: estimatedBy(method.mustLeaveEu),
     ageWithoutCitizenship: estimatedBy(method.noncitizenAge),
     lowestPay: by.work.lowestPay.oecdMinimumWage.of(0.515, 2025),
+    fullTimeHours: by.work.fullTimeHours.of(1.023, 2025, {
+      at: 'lfsa_ewhuis, SK, 2025, employees, all occupations: full-time 39.7 over all 38.8 hours',
+    }),
     agreementsCover: by.work.agreementsCover.oecdAgreements.of(0.28, 2024),
     workplaces: by.work.workplaces.eurostatCompanySize.of(
       { large: 0.4025, middle: 0.1336, small: 0.4639 },
@@ -133,6 +136,7 @@ export const slovakia = countryModel({
       }),
       estimatedBy(method.payByOccupationUsSpread),
     ),
+    hours: withRest(table.jobs.hours.SVK, estimatedBy(method.hoursOfGroup)),
     trainingByLaw: joined(
       by.jobs.trainingByLaw.euRegulatedProfessions.of(
         { elec_trades: 0, teachers: 4, lawyers: 4, primary_teach: 4 },
@@ -174,6 +178,7 @@ export const slovakia = countryModel({
       },
       2025,
     ),
+    stateByIsic: table.jobs.stateByIsic.SVK,
     byIsic: table.jobs.byIsic.SVK,
     payShare: estimatedBy(method.payShareByGroup),
     gdpShare: estimatedBy(method.gdpShareByGroup),
@@ -678,6 +683,7 @@ export const slovakia = countryModel({
       at: 'IMF Global Debt Database GDD, F3T4_S14_POGDP_PT (household loans and debt securities, % of GDP): all household debt 0.43399 of GDP, times one minus the share of home loans',
       note: 'Loans for homes are 75.4% of what banks lent to households at home (ECB BSI, A22 over A20, U6, 2250), 2026-11',
     }),
+    loansWithMovingRate: estimatedBy(method.loansFollowByYears),
     loansGrew: by.households.loansGrew.of(0.0825, 2026, {
       at: 'BSI.M.SK.N.A.A20T.A.I.U2.2250.Z01.A, 2026-10',
     }),
@@ -691,8 +697,8 @@ export const slovakia = countryModel({
     cannotPayAMonthOfBasics: by.households.cannotPayAMonthOfBasics.of(0.26, 2025),
     mortgagesUnpaid: by.households.mortgagesUnpaid.of(0.012, 2026),
     eatOutCheaply: estimatedBy(method.eatingOutCheapFill),
-    owns: by.households.owns.of(2.602, 2025),
-    holds: by.households.holds.of(
+    owns: by.households.owns.eurostatHouseholdBalanceSheets.of(2.602, 2025),
+    holds: by.households.holds.eurostatHouseholdBalanceSheets.of(
       {
         bonds: 0.014636,
         business_unlisted: 0.028737,

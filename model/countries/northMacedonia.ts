@@ -133,6 +133,9 @@ export const northMacedonia = countryModel({
     bornAbroadByGroup: estimatedBy(method.migrantsByGroup),
     withoutCitizenshipByGroup: estimatedBy(method.migrantsByGroup),
     ageWithoutCitizenship: estimatedBy(method.noncitizenAge),
+    fullTimeHours: by.work.fullTimeHours.of(1.005, 2025, {
+      at: 'lfsa_ewhuis, MK, 2025, employees, all occupations: full-time 40.7 over all 40.5 hours',
+    }),
     agreementsCover: by.work.agreementsCover.ilostatAgreements.of(0.49, 2013, {
       at: 'ILR_CBCT_NOC_RT_A (FX:3520), 2013',
     }),
@@ -151,6 +154,7 @@ export const northMacedonia = countryModel({
       estimatedBy(method.occupationSplitOwn, method.detailPublishedNurses, method.detailSplitUs),
     ),
     pay: estimatedBy(method.payByOccupationUsSpread, method.healthPayRelation),
+    hours: withRest(table.jobs.hours.MKD, estimatedBy(method.hoursOfGroup)),
     byIsco: by.jobs.byIsco.of(
       {
         '1': 16_895,
@@ -164,6 +168,14 @@ export const northMacedonia = countryModel({
       },
       2025,
     ),
+    informalByIsco: by.jobs.informalByIsco.of(
+      { '2': 0.0198, '3': 0.0259, '4': 0.023, '5': 0.0514, '7': 0.1849, '8': 0.0252, '9': 0.1323 },
+      2025,
+      {
+        at: 'EES_TEES_SEX_IFL_OCU_NB_A, MKD, BA:501, both sexes, informal over all, ISCO-08 major groups',
+      },
+    ),
+    stateByIsic: table.jobs.stateByIsic.MKD,
     byIsic: table.jobs.byIsic.MKD,
     payShare: estimatedBy(method.payShareByGroup),
     gdpShare: estimatedBy(method.gdpShareByGroup),

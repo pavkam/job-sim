@@ -105,6 +105,9 @@ export const luxembourg = countryModel({
     mustLeaveWithin: estimatedBy(method.mustLeaveEu),
     ageWithoutCitizenship: estimatedBy(method.noncitizenAge),
     lowestPay: by.work.lowestPay.oecdMinimumWage.of(0.564, 2025),
+    fullTimeHours: by.work.fullTimeHours.of(1.071, 2025, {
+      at: 'lfsa_ewhuis, LU, 2025, employees, all occupations: full-time 40.5 over all 37.8 hours',
+    }),
     agreementsCover: by.work.agreementsCover.oecdAgreements.of(0.573, 2022),
     workplaces: by.work.workplaces.eurostatCompanySize.of(
       { large: 0.6189, middle: 0.2179, small: 0.1631 },
@@ -142,6 +145,7 @@ export const luxembourg = countryModel({
       ),
       estimatedBy(method.payByOccupationUsSpread),
     ),
+    hours: withRest(table.jobs.hours.LUX, estimatedBy(method.hoursOfGroup, method.hoursFill)),
     trainingByLaw: joined(
       by.jobs.trainingByLaw.euRegulatedProfessions.of(
         { elec_trades: 0, teachers: 3, lawyers: 4, primary_teach: 3 },
@@ -923,8 +927,8 @@ export const luxembourg = countryModel({
     cannotPayAMonthOfBasics: by.households.cannotPayAMonthOfBasics.of(0.218, 2025),
     mortgagesUnpaid: by.households.mortgagesUnpaid.of(0.016, 2026),
     eatOutCheaply: estimatedBy(method.eatingOutCheapFill),
-    owns: by.households.owns.of(3.75, 2023),
-    holds: by.households.holds.of(
+    owns: by.households.owns.eurostatHouseholdBalanceSheets.of(3.75, 2023),
+    holds: by.households.holds.eurostatHouseholdBalanceSheets.of(
       {
         bonds: 0.014375,
         business_unlisted: 0.077173,

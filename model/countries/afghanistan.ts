@@ -78,6 +78,7 @@ export const afghanistan = countryModel({
     bornAbroadByGroup: estimatedBy(method.migrantsFill),
     withoutCitizenshipByGroup: estimatedBy(method.migrantsFill),
     ageWithoutCitizenship: estimatedBy(method.noncitizenAge),
+    fullTimeHours: estimatedBy(method.fullTimeHoursByBands),
     workplaces: by.work.workplaces.iloWorkplaceSize.of(
       { large: 0.02239, middle: 0.07016, small: 0.9074 },
       2021,
@@ -92,6 +93,7 @@ export const afghanistan = countryModel({
       estimatedBy(method.occupationSplitOwn, method.detailPublishedNurses, method.detailSplitUs),
     ),
     pay: estimatedBy(method.payByOccupationUsSpread, method.healthPayRelation),
+    hours: withRest(table.jobs.hours.AFG, estimatedBy(method.hoursOfGroup)),
     byIsco: by.jobs.byIsco.of(
       {
         '1': 149_403,
@@ -103,6 +105,14 @@ export const afghanistan = countryModel({
         '8': 415_885,
         '96': 5_279_230,
       },
+      2021,
+    ),
+    informalByIsco: by.jobs.informalByIsco.of(
+      { '0': 0.1935, '1': 0.4154, '2': 0.4633, '3': 0.5102, '5': 0.8915, '6': 0.9835, '9': 0.9627 },
+      2021,
+    ),
+    stateByIsic: by.jobs.stateByIsic.of(
+      { A: 0, B: 0, C: 0, F: 0.0206, G: 0, O: 0.7129, P: 0.8549, Q: 0.5748, S: 0 },
       2021,
     ),
     byIsic: table.jobs.byIsic.AFG,

@@ -104,6 +104,7 @@ export const philippines = countryModel({
     withoutCitizenshipByGroup: estimatedBy(method.migrantsFill),
     ageWithoutCitizenship: estimatedBy(method.noncitizenAge),
     lowestPay: estimatedBy(method.minimumToMiddle),
+    fullTimeHours: estimatedBy(method.fullTimeHoursByBands),
     agreementsCover: by.work.agreementsCover.ilostatAgreements.of(0.014, 2018, {
       at: 'ILR_CBCT_NOC_RT_A (DA:528), 2018',
     }),
@@ -125,6 +126,7 @@ export const philippines = countryModel({
       ),
     ),
     pay: estimatedBy(method.payByOccupationUsSpread, method.healthPayRelation),
+    hours: withRest(table.jobs.hours.PHL, estimatedBy(method.hoursOfGroup)),
     byIsco: by.jobs.byIsco.of(
       {
         '1': 1_791_373,
@@ -138,6 +140,7 @@ export const philippines = countryModel({
       },
       2025,
     ),
+    stateByIsic: table.jobs.stateByIsic.PHL,
     byIsic: table.jobs.byIsic.PHL,
     payShare: estimatedBy(method.payShareByGroup),
     gdpShare: estimatedBy(method.gdpShareByGroup),

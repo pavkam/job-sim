@@ -101,6 +101,7 @@ export const mauritius = countryModel({
     withoutCitizenshipByGroup: estimatedBy(method.migrantsByGroup),
     ageWithoutCitizenship: estimatedBy(method.noncitizenAge),
     lowestPay: estimatedBy(method.minimumToMiddle),
+    fullTimeHours: estimatedBy(method.fullTimeHoursByBands),
     agreementsCover: by.work.agreementsCover.ilostatAgreements.of(0.4, 2018, {
       at: 'ILR_CBCT_NOC_RT_A (FX:792), 2018',
     }),
@@ -122,6 +123,7 @@ export const mauritius = countryModel({
       ),
     ),
     pay: estimatedBy(method.payByOccupationUsSpread, method.healthPayRelation),
+    hours: withRest(table.jobs.hours.MUS, estimatedBy(method.hoursOfGroup, method.hoursFill)),
     byIsco: by.jobs.byIsco.of(
       {
         '1': 28_442,
@@ -135,6 +137,24 @@ export const mauritius = countryModel({
       },
       2025,
     ),
+    informalByIsco: by.jobs.informalByIsco.of(
+      {
+        '1': 0.0586,
+        '2': 0.06,
+        '3': 0.0564,
+        '4': 0.0472,
+        '5': 0.1612,
+        '6': 0.3769,
+        '7': 0.3687,
+        '8': 0.1375,
+        '9': 0.2912,
+      },
+      2024,
+      {
+        at: 'EES_TEES_SEX_IFL_OCU_NB_A, MUS, BA:82, both sexes, informal over all, ISCO-08 major groups',
+      },
+    ),
+    stateByIsic: table.jobs.stateByIsic.MUS,
     byIsic: table.jobs.byIsic.MUS,
     payShare: estimatedBy(method.payShareByGroup),
     gdpShare: estimatedBy(method.gdpShareByGroup),

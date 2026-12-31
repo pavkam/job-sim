@@ -99,6 +99,7 @@ export const costaRica = countryModel({
     withoutCitizenshipByGroup: estimatedBy(method.migrantsFill),
     ageWithoutCitizenship: estimatedBy(method.noncitizenAge),
     lowestPay: by.work.lowestPay.oecdMinimumWage.of(0.847, 2025),
+    fullTimeHours: estimatedBy(method.fullTimeHoursByBands),
     agreementsCover: by.work.agreementsCover.oecdAgreements.of(0.104, 2025),
     workplaces: by.work.workplaces.iloWorkplaceSize.of(
       { large: 0.4297, middle: 0.1356, small: 0.4347 },
@@ -126,6 +127,7 @@ export const costaRica = countryModel({
       by.jobs.pay.of({ doctors: 2.085, nurses: 1.69 }, 2023),
       estimatedBy(method.payByOccupationUsSpread),
     ),
+    hours: withRest(table.jobs.hours.CRI, estimatedBy(method.hoursOfGroup, method.hoursFill)),
     byIsco: by.jobs.byIsco.of(
       {
         '1': 33_564,
@@ -139,6 +141,23 @@ export const costaRica = countryModel({
       },
       2025,
     ),
+    informalByIsco: by.jobs.informalByIsco.of(
+      {
+        '2': 0.0156,
+        '3': 0.0588,
+        '4': 0.0435,
+        '5': 0.2493,
+        '6': 0.3437,
+        '7': 0.2302,
+        '8': 0.2956,
+        '9': 0.4208,
+      },
+      2025,
+      {
+        at: 'EES_TEES_SEX_IFL_OCU_NB_A, CRI, BA:12883, both sexes, informal over all, ISCO-08 major groups',
+      },
+    ),
+    stateByIsic: table.jobs.stateByIsic.CRI,
     byIsic: table.jobs.byIsic.CRI,
     payShare: estimatedBy(method.payShareByGroup),
     gdpShare: estimatedBy(method.gdpShareByGroup),

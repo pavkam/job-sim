@@ -99,6 +99,7 @@ export const moldova = countryModel({
     withoutCitizenshipByGroup: estimatedBy(method.migrantsByGroup),
     ageWithoutCitizenship: estimatedBy(method.noncitizenAge),
     lowestPay: estimatedBy(method.minimumToMiddle),
+    fullTimeHours: estimatedBy(method.fullTimeHoursByBands),
     agreementsCover: by.work.agreementsCover.ilostatAgreements.of(0.43, 2020, {
       at: 'ILR_CBCT_NOC_RT_A (FI:638), 2020',
     }),
@@ -128,6 +129,7 @@ export const moldova = countryModel({
       ),
     ),
     pay: estimatedBy(method.payByOccupationUsSpread, method.healthPayRelation),
+    hours: estimatedBy(method.hoursOfGroup, method.hoursFill),
     byIsco: by.jobs.byIsco.of(
       {
         '1': 85_843,
@@ -141,6 +143,14 @@ export const moldova = countryModel({
       },
       2025,
     ),
+    informalByIsco: by.jobs.informalByIsco.of(
+      { '5': 0.0443, '6': 0.4301, '7': 0.0589, '8': 0.0172, '9': 0.1835 },
+      2025,
+      {
+        at: 'EES_TEES_SEX_IFL_OCU_NB_A, MDA, BA:571, both sexes, informal over all, ISCO-08 major groups',
+      },
+    ),
+    stateByIsic: table.jobs.stateByIsic.MDA,
     byIsic: table.jobs.byIsic.MDA,
     payShare: estimatedBy(method.payShareByGroup),
     gdpShare: estimatedBy(method.gdpShareByGroup),

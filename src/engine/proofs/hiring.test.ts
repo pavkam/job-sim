@@ -4,7 +4,12 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { emptyScenario, type Run, type Scenario } from '../../contract';
+import { emptyScenario, factOf, type Run, type Scenario } from '../../contract';
+import { readEffects } from '../model/effects';
+import { sumOf } from '../model/numbers';
+import { employedOf } from '../model/ownWork';
+import { prepare } from '../model/start';
+import { TAXONOMY } from '../taxonomy';
 import { byGroup, NEW_RULES, openProofs, withBankHeld } from './cases';
 
 const ROOT = join(import.meta.dirname, '../../..');
@@ -24,6 +29,20 @@ function machines(where: string, kept: number): Scenario {
       lost: quiet.groups[id].lost.map((_, year) => (year < 3 ? 0.02 : 0)),
     })),
   };
+}
+/** Of all who work at the start, the part with an employer. */
+async function employedIn(where: string): Promise<number> {
+  const country = await library.country(where);
+  const { jobs, sectors } = prepare(
+    country,
+    readEffects(await library.effects(), country),
+    TAXONOMY,
+  );
+  const alone = TAXONOMY.sectors.map(
+    ({ id }) => factOf(country, 'sector_self_employed_share', id)?.value ?? 0,
+  );
+  const { forThemselves } = employedOf(sectors.jobs, alone, jobs);
+  return 1 - sumOf(forThemselves) / sumOf(jobs);
 }
 /** Goods that people and companies ask for and nobody makes, a share of GDP at the start. */
 const waiting = ({ metrics: { consumption, investment, gdp } }: Run, month: number): number =>
@@ -55,8 +74,10 @@ describe.each(NEW_RULES)('hiring where customers wait, the rate $rate', others =
   });
 
   // The lead, 31 December 2026: what somebody draws is what the shock takes, not how many jobs are gone in the end.
+  // It is work that somebody draws. Who works alone keeps the place and earns less, so jobs go as far as an employer can end them.
   it('HI2 what is drawn as lost stays lost as it was drawn, whatever is hired since, and new jobs stand beside it', async () => {
     for (const where of WHERE) {
+      const withEmployer = await employedIn(where);
       for (const kept of [0, 0.5, 1]) {
         const {
           metrics: { employed, jobsLostShock },
@@ -64,7 +85,7 @@ describe.each(NEW_RULES)('hiring where customers wait, the rate $rate', others =
         const parts = new Map(employed.causes.map(({ id, values }) => [id, values]));
         for (let month = 1; month <= 240; month++) {
           const seen = `${where}, ${kept} kept, month ${month}`;
-          const drawn = (0.02 * Math.min(month, 36)) / 12;
+          const drawn = (0.02 * withEmployer * Math.min(month, 36)) / 12;
           expect(jobsLostShock.values[month]! / employed.baseline, seen).toBeCloseTo(drawn, 6);
           expect(-parts.get('shock')![month]! / employed.baseline, seen).toBeCloseTo(drawn, 6);
         }
@@ -90,10 +111,9 @@ describe.each(NEW_RULES)('hiring where customers wait, the rate $rate', others =
   });
 
   // Theory: a bank that sees the gap as it is (R10) helps by less as the gap closes, so it doesn't push jobs up and down by turns.
-  // The same tenth of a percent as in HI5. Two countries miss it, each once (F34). In the United States the bank also answers last year's
-  // prices: by far where the rate stays low, by a hair where it comes back. In Indonesia a rate that stays low brings building early that is
-  // missing later. When that is solved, `.fails` goes.
-  const comesBack = others.rate === 'comes back';
+  // The same tenth of a percent as in HI5. The United States miss it (F34): there the bank also answers last year's
+  // prices. When that is solved, `.fails` goes. Indonesia passes, but stands on an edge: it missed this at one end or the other before the
+  // facts on what households own came together with who works for themselves.
   const stay = async (where: string): Promise<void> => {
     const {
       metrics: { employed },
@@ -105,9 +125,9 @@ describe.each(NEW_RULES)('hiring where customers wait, the rate $rate', others =
       expect(most - now, `${where}, month ${month}`).toBeLessThan(0.001);
     }
   };
-  it.each(['BRA', 'IND'])('HI7 with a bank that answers, jobs that came back stay, %s', stay);
-  it.fails('HI7 with a bank that answers, jobs that came back stay, USA', () => stay('USA'));
-  (comesBack ? it : it.fails)('HI7 with a bank that answers, jobs that came back stay, IDN', () =>
-    stay('IDN'),
+  it.each(['BRA', 'IND', 'IDN'])(
+    'HI7 with a bank that answers, jobs that came back stay, %s',
+    stay,
   );
+  it.fails('HI7 with a bank that answers, jobs that came back stay, USA', () => stay('USA'));
 });

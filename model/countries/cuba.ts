@@ -110,6 +110,7 @@ export const cuba = countryModel({
     withoutCitizenship: estimatedBy(method.migrantsFill),
     bornAbroadByGroup: estimatedBy(method.migrantsFill),
     withoutCitizenshipByGroup: estimatedBy(method.migrantsFill),
+    fullTimeHours: estimatedBy(method.hoursFill),
     agreementsCover: by.work.agreementsCover.ilostatAgreements.of(0.768, 2018, {
       at: 'ILR_CBCT_NOC_RT_A (FI:797), 2018',
     }),
@@ -125,6 +126,7 @@ export const cuba = countryModel({
       method.detailSplitUs,
     ),
     pay: estimatedBy(method.payByOccupationUsSpread, method.healthPayRelation),
+    hours: estimatedBy(method.hoursFill),
     byIsco: by.jobs.byIsco.of(
       {
         '1': 278_466,

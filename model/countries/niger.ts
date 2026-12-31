@@ -117,6 +117,7 @@ export const niger = countryModel({
     withoutCitizenshipByGroup: estimatedBy(method.migrantsByGroup),
     ageWithoutCitizenship: estimatedBy(method.noncitizenAge),
     lowestPay: estimatedBy(method.minimumToMiddle),
+    fullTimeHours: estimatedBy(method.fullTimeHoursByBands),
     workplaces: by.work.workplaces.iloWorkplaceSize.of(
       { large: 0.005478, middle: 0.01739, small: 0.9771 },
       2017,
@@ -141,6 +142,7 @@ export const niger = countryModel({
       estimatedBy(method.occupationSplitOwn, method.detailPublishedNurses, method.detailSplitUs),
     ),
     pay: estimatedBy(method.payByOccupationUsSpread, method.healthPayRelation),
+    hours: withRest(table.jobs.hours.NER, estimatedBy(method.hoursOfGroup)),
     byIsco: by.jobs.byIsco.of(
       {
         '1': 11_866,
@@ -153,6 +155,20 @@ export const niger = countryModel({
         '96': 9_041_460,
       },
       2025,
+    ),
+    informalByIsco: by.jobs.informalByIsco.of(
+      { '0': 0.3507, '2': 0.4775, '3': 0.5689, '4': 0.4611, '5': 0.9535, '6': 1, '9': 0.9723 },
+      2022,
+      {
+        at: 'EES_TEES_SEX_IFL_OCU_NB_A, NER, BB:13367, both sexes, informal over all, ISCO-08 major groups',
+      },
+    ),
+    stateByIsic: by.jobs.stateByIsic.of(
+      { B: 0, C: 0, D: 0, F: 0, I: 0, L: 0, O: 0.8869, P: 0.6742, Q: 0.515, S: 0.0231, T: 0 },
+      2022,
+      {
+        at: 'EMP_TEMP_SEX_ECO_INS_NB_A, NER, BB:13367, both sexes, public over all, ISIC rev. 4 sections',
+      },
     ),
     byIsic: table.jobs.byIsic.NER,
     payShare: estimatedBy(method.payShareByGroup),
