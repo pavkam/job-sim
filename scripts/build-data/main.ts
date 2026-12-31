@@ -71,8 +71,10 @@ async function build(): Promise<void> {
   const places = new Set(facts.map(({ cells }) => cells.iso3));
   const run = placesThatRun(facts);
   const { all, compared, roughly } = coverage.others;
+  const byNobodyElse = all - compared - roughly;
   const words = [
-    `${facts.length} facts. Somebody else compared or worked out ${compared} again, and looked at total or range of ${roughly} more. ${all - compared - roughly} to go`,
+    `${facts.length} facts. Somebody else compared or worked out ${compared} again, and looked at total or range of ${roughly} more`,
+    `${byNobodyElse} numbers were only checked by the one who entered them`,
     `${aged.old.length} measured numbers that the engine reads are more than ${OLD_YEARS} years old`,
     `${effects.length} effects`,
     `${episodes.length} records of real episodes, all with a check`,

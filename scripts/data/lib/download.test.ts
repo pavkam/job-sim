@@ -1,6 +1,9 @@
-import { readdirSync, readFileSync } from 'node:fs';
+import { spawn } from 'node:child_process';
+import { mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
 import { expect, test } from 'vitest';
-import { originalOf, split, verdict } from './download.mjs';
+import { limited, load, MAX, noRoom, originalOf, split, stops, verdict } from './download.mjs';
 import { closedBy, fits, pause } from './robots.mjs';
 
 /** The rules that the door was built for: a site that opens single files below a closed folder, and one that closes its PDFs. */
@@ -78,10 +81,61 @@ test('the arguments of curl: an address in a header is not the one to read, and 
   expect(split(['-sSL', '-e', 'https://a.org/page', '-H', 'Accept: x', '-o', 'f', 'https://a.org/file'])).toEqual({
     url: 'https://a.org/file',
     follow: true,
+    max: MAX,
     rest: ['-sS', '-e', 'https://a.org/page', '-H', 'Accept: x', '-o', 'f'],
   });
   expect(split(['-s', '-m', '9', 'https://a.org']).follow).toBe(false);
   expect(() => split(['https://a.org', 'https://b.org'])).toThrow(/One address/);
+});
+
+/** A site of its own process, since curl holds this one up: /sized says how large it is, /unsized doesn't. Both have 2 MB. */
+const SITE = `require('node:http').createServer((ask, answer) => {
+  if (ask.url === '/sized') answer.setHeader('content-length', 2e6);
+  for (let k = 0; k < 20; k++) answer.write(Buffer.alloc(1e5));
+  answer.end();
+}).listen(0, '127.0.0.1', function () { console.log(this.address().port); });`;
+
+test('a file over the limit is stopped, with a size named or not, and the one from before stays', async () => {
+  const site = spawn(process.execPath, ['-e', SITE]);
+  const folder = mkdtempSync(join(tmpdir(), 'door-test-'));
+  try {
+    const port = await new Promise((done) => site.stdout.once('data', (said) => done(String(said).trim())));
+    const file = join(folder, 'table.csv');
+    for (const path of ['/sized', '/unsized']) {
+      const url = 'http://127.0.0.1:' + String(port) + path;
+      writeFileSync(file, 'from before');
+      expect(() => load(url, ['-sS', '-o', file], 1), path).toThrow('Larger than 1 MB');
+      expect(readdirSync(folder)).toEqual(['table.csv']);
+      expect(readFileSync(file, 'utf8')).toBe('from before');
+      expect(() => load(url, ['-sS'], 1), path).toThrow('Larger than 1 MB');
+      load(url, ['-sS', '-o', file], 3);
+      expect(readFileSync(file)).toHaveLength(2e6);
+      expect(readdirSync(folder)).toEqual(['table.csv']);
+    }
+  } finally {
+    site.kill();
+    rmSync(folder, { recursive: true });
+  }
+});
+
+test('an old curl, which runs over the limit where no size is named, is not used', () => {
+  expect(['curl 8.4.0 (x)', 'curl 8.23.0 (x)', 'curl 9.0.1 (x)'].map(stops)).toEqual([true, true, true]);
+  expect(['curl 7.88.1 (x)', 'curl 8.3.0 (x)', ''].map(stops)).toEqual([false, false, false]);
+});
+
+test('fetchOpen stops at the same limit', async () => {
+  const large = () => new Response(new Uint8Array(2e6));
+  await expect(limited(large(), 1).arrayBuffer()).rejects.toThrow('Larger than 1 MB');
+  expect((await limited(large(), 3).arrayBuffer()).byteLength).toBe(2e6);
+  expect(() => limited(new Response('x', { headers: { 'content-length': '2000000' } }), 1)).toThrow('Larger than 1 MB');
+  expect(limited(new Response(null, { status: 204 })).status).toBe(204);
+});
+
+test('10 GB stay free, and a larger limit has to be a number', () => {
+  expect(noRoom(10.2e9, 100)).toBeNull();
+  expect(noRoom(10.05e9, 100)).toMatch(/would be left/);
+  expect(split(['--max', '400', '-s', 'https://a.org'])).toEqual({ url: 'https://a.org', follow: false, max: 400, rest: ['-s'] });
+  expect(() => split(['--max', 'https://a.org/x', 'https://a.org'])).toThrow(/number/);
 });
 
 test('no script downloads by itself', () => {

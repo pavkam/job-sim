@@ -916,6 +916,13 @@ export const usa = countryModel({
     employerStartMoney: estimatedBy(method.startMoney),
     peoplePerPlace: table.companies.peoplePerPlace.USA,
     jobsInSmallPlaces: table.companies.jobsInSmallPlaces.USA,
+    withoutProfit: table.companies.withoutProfit.USA,
+    costGoods: table.companies.costGoods.USA,
+    costPay: table.companies.costPay.USA,
+    costRent: table.companies.costRent.USA,
+    costInterest: table.companies.costInterest.USA,
+    costWear: table.companies.costWear.USA,
+    profitLeft: table.companies.profitLeft.USA,
   },
 
   farms: {

@@ -1,6 +1,6 @@
 /**
  * What owners spend of a change in profits. Each dollar after tax is theirs, paid out or kept, but for what a company puts into more
- * places and machines than before: that is spent already, on those. Of a change that lasts they spend one part, of one that may pass
+ * places and machines than before: that is spent already, on those. What it puts into fewer makes good for profit that is lost. Of a change that lasts they spend one part, of one that may pass
  * nothing. Equations: docs/model/equations.md, "What lasts in an income". Design: docs/model/workplaces.md, rule 2.
  */
 import { beginLastingIncome } from './lastingIncome';
@@ -41,9 +41,17 @@ export interface OwnersSpend {
   readonly profitsAbroad: number;
 }
 
-/** What companies keep of more profit to build more than before. The rest of what they build is lent to them. */
-const keptToBuild = ({ afterTax, invested }: ProfitsNow): number =>
-  Math.max(0, Math.min(afterTax, invested));
+/**
+ * What companies keep of more profit to build more than before. The rest of what they build is lent to them. The way down is its mirror,
+ * below 0: what they no longer build first makes good for the profit that their owners lose, and the rest pays back loans. Who lent it
+ * then has money in place of a loan and is no richer. So nobody has more because a company builds less.
+ */
+export const keptToBuild = ({ afterTax, invested }: Omit<ProfitsNow, 'fromAbroad'>): number => {
+  if (Math.sign(afterTax) !== Math.sign(invested)) {
+    return 0;
+  }
+  return Math.abs(afterTax) < Math.abs(invested) ? afterTax : invested;
+};
 
 export function beginOwnersSpending({
   learnMonths,

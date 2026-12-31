@@ -9052,3 +9052,12 @@ export const iloWorkplaceSize = source({
   read: '2026-12-30',
   licence: 'CC BY 4.0',
 });
+export const irsCorporations = source({
+  id: 'irs_corporations',
+  title: 'Corporation Income Tax Returns, Complete Report (Publication 16), returns by branch',
+  publisher: 'U.S. Internal Revenue Service, Statistics of Income',
+  url: 'https://www.irs.gov/statistics/soi-tax-stats-corporation-income-tax-returns-complete-report-publication-16',
+  read: '2026-12-30',
+  licence:
+    'Not subject to copyright, may be freely copied, credit requested (irs.gov, Use of content)',
+});

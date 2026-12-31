@@ -278,6 +278,13 @@ export const SECTIONS = {
     employerStartMoney: 'employer_start_money',
     peoplePerPlace: 'people_per_place',
     jobsInSmallPlaces: 'jobs_in_small_places',
+    withoutProfit: 'companies_without_profit',
+    costGoods: 'company_cost_goods',
+    costPay: 'company_cost_pay',
+    costRent: 'company_cost_rent',
+    costInterest: 'company_cost_interest',
+    costWear: 'company_cost_wear',
+    profitLeft: 'company_profit_left',
   },
   banks: {
     paysSavers: 'bank_savings_rate',

@@ -3,10 +3,12 @@
 // In a script: curl([...]) takes the arguments of curl, fetchOpen(url) works like fetch.
 // By hand: node scripts/data/lib/download.mjs --rules URL   shows the rules and the verdict, and downloads nothing
 //          node scripts/data/lib/download.mjs URL FILE      downloads
+// It stops at 100 MB, also where the site names no size, and leaves no part behind. A larger file needs its limit in MB, which the lead
+// allows: --max 400 URL FILE by hand, curl(['--max', '400', ...]) or fetchOpen(url, { max: 400 }) in a script.
 import { execFileSync } from 'node:child_process';
-import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, renameSync, rmSync, statfsSync, statSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
-import { join } from 'node:path';
+import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { closedBy, pause } from './robots.mjs';
 
@@ -15,6 +17,11 @@ const ROOT = fileURLToPath(new URL('../../../', import.meta.url));
 const STORE = join(ROOT, 'data/raw/robots/');
 const DAY = 24 * 3600 * 1000;
 const HOPS = 10;
+/** Megabytes that a download may have unless it names more. */
+export const MAX = 100;
+/** Gigabytes that stay free on a disk. */
+const FREE = 10;
+const MB = 1e6;
 
 /** Sites that turned programs away when we came, whatever their robots.txt says. Not to be read through a copy elsewhere either. */
 const REFUSE = new Set(['www.oecd.org', 'lovdata.no', 'www.coe.int', 'oui.doleta.gov', 'laws-lois.justice.gc.ca', 'www.canada.ca', 'www.cbpp.org']);
@@ -126,17 +133,97 @@ function turn(url) {
   return mine - now;
 }
 
-/** Options of curl that are followed by a value. */
-const VALUED = /^(-[AeHmoXdwbcuK]|--(max-time|retry|retry-delay|connect-timeout|data|data-binary|header|output|user-agent|referer|request|max-filesize))$/;
+const tooLarge = (max) => 'Larger than ' + max + ' MB, so it was stopped and nothing is kept. Look for a smaller part of it, or ask the lead for a larger limit: --max';
 
-/** Splits the arguments of curl into the address, whether to follow redirects, and all others. */
+/** Why nothing of this size may be written to a disk with so many bytes free, or null when it may. */
+export function noRoom(free, max) {
+  const left = (free - max * MB) / 1e9;
+  return left < FREE ? 'Only ' + left.toFixed(1) + ' GB would be left on this disk, and ' + FREE + ' GB stay free. Make room first.' : null;
+}
+function checkRoom(folder, max) {
+  const { bavail, bsize } = statfsSync(folder);
+  const why = noRoom(bavail * bsize, max);
+  if (why) {
+    throw new Error(why);
+  }
+}
+
+/** Whether this curl stops at a limit where the site names no size: from 8.4 on. */
+export function stops(version) {
+  const [, major, minor] = /^curl (\d+)\.(\d+)/.exec(version) ?? [];
+  return Number(major) > 8 || (Number(major) === 8 && Number(minor) >= 4);
+}
+let fits = false;
+function checkCurl() {
+  fits ||= stops(execFileSync('curl', ['--version'], { encoding: 'utf8' }));
+  if (!fits) {
+    throw new Error('This curl is older than 8.4 and would not stop at the limit. Download on a computer with a newer one.');
+  }
+}
+
+/** Where the arguments of curl name the file to write, or 0 when they name none. */
+function placeOf(args) {
+  const at = args.findIndex((a) => a === '-o' || a === '--output') + 1;
+  return args[at] === '/dev/null' ? 0 : at;
+}
+
+/** Runs curl for one open address. A file is there whole or not at all. */
+export function load(url, args, max = MAX, options = {}) {
+  const at = placeOf(args);
+  const file = at ? args[at] : null;
+  const part = file + '.part';
+  checkCurl();
+  try {
+    const out = execFileSync('curl', [...args.map((a, i) => (file && i === at ? part : a)), '--max-filesize', String(max * MB), url], options);
+    if (file && existsSync(part)) {
+      renameSync(part, file);
+    }
+    return out;
+  } catch (error) {
+    throw error.status === 63 ? new Error(tooLarge(max) + '\n  ' + url) : error;
+  } finally {
+    if (file) {
+      rmSync(part, { force: true });
+    }
+  }
+}
+
+/** The same answer, whose body stops at the limit. */
+export function limited(answer, max = MAX) {
+  if (Number(answer.headers.get('content-length')) > max * MB) {
+    answer.body?.cancel();
+    throw new Error(tooLarge(max));
+  }
+  if (!answer.body) {
+    return answer;
+  }
+  let size = 0;
+  const count = new TransformStream({
+    transform(piece, to) {
+      size += piece.byteLength;
+      if (size > max * MB) {
+        throw new Error(tooLarge(max));
+      }
+      to.enqueue(piece);
+    },
+  });
+  return new Response(answer.body.pipeThrough(count), answer);
+}
+
+/** Options of curl that are followed by a value. */
+const VALUED = /^(-[AeHmoXdwbcuK]|--(max-time|retry|retry-delay|connect-timeout|data|data-binary|header|output|user-agent|referer|request))$/;
+
+/** Splits the arguments of curl into the address, whether to follow redirects, how many megabytes it may have, and all others. */
 export function split(args) {
   const rest = [];
   const urls = [];
   let follow = false;
+  let max = MAX;
   for (let i = 0; i < args.length; i++) {
     const a = String(args[i]);
-    if (VALUED.test(a)) {
+    if (a === '--max') {
+      max = Number(args[++i]);
+    } else if (VALUED.test(a)) {
       rest.push(a, String(args[++i]));
     } else if (a === '--location') {
       follow = true;
@@ -155,15 +242,22 @@ export function split(args) {
   if (urls.length !== 1) {
     throw new Error('One address at a time, not ' + urls.length);
   }
-  return { url: urls[0], follow, rest };
+  if (!(max > 0)) {
+    throw new Error('--max needs a number of megabytes');
+  }
+  return { url: urls[0], follow, max, rest };
 }
 
 const next = (from, to) => new URL(to, from).href;
 
 /** Runs curl with these arguments once the address is known to be open. Gives back what curl prints. */
 export function curl(args, options = {}) {
-  const { follow, rest, ...first } = split(args);
+  const { follow, max, rest, ...first } = split(args);
   let { url } = first;
+  const at = placeOf(rest);
+  if (at) {
+    checkRoom(dirname(rest[at]), max);
+  }
   const dir = mkdtempSync(join(tmpdir(), 'door-'));
   try {
     for (let hop = 0; hop < HOPS; hop++) {
@@ -171,7 +265,7 @@ export function curl(args, options = {}) {
       sleep(turn(url));
       const head = join(dir, 'head');
       const agent = rest.includes('-A') ? [] : ['-A', UA];
-      const out = execFileSync('curl', [...rest, ...agent, '-D', head, url], options);
+      const out = load(url, [...rest, ...agent, '-D', head], max, options);
       // The last answer counts: curl may have tried again.
       const answer = readFileSync(head, 'utf8').trim().split(/\r?\n\r?\n/).pop();
       const to = /^HTTP\S* 30[12378]/.test(answer) && /^location:\s*(\S+)/im.exec(answer)?.[1];
@@ -187,7 +281,8 @@ export function curl(args, options = {}) {
 }
 
 /** Like fetch, through the same door. */
-export async function fetchOpen(address, init = {}) {
+export async function fetchOpen(address, { max = MAX, ...init } = {}) {
+  checkRoom(ROOT, max);
   let url = String(address);
   for (let hop = 0; hop < HOPS; hop++) {
     check(url);
@@ -195,7 +290,7 @@ export async function fetchOpen(address, init = {}) {
     const answer = await fetch(url, { ...init, headers: { 'User-Agent': UA, ...init.headers }, redirect: 'manual' });
     const to = answer.headers.get('location');
     if (answer.status < 300 || answer.status > 399 || !to) {
-      return answer;
+      return limited(answer, max);
     }
     url = next(url, to);
   }
@@ -203,7 +298,9 @@ export async function fetchOpen(address, init = {}) {
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
-  const [a, b] = process.argv.slice(2);
+  const words = process.argv.slice(2);
+  const larger = words[0] === '--max' ? words.splice(0, 2) : [];
+  const [a, b] = words;
   if (a === '--rules' && b) {
     for (const url of [b, originalOf(b)].filter(Boolean)) {
       const rules = rulesOf(url);
@@ -212,13 +309,13 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
     }
   } else if (a && b) {
     try {
-      curl(['-sS', '-L', '--fail', '-m', '300', '-o', b, a]);
+      curl([...larger, '-sS', '-L', '--fail', '-m', '300', '-o', b, a]);
       console.log(statSync(b).size + ' bytes in ' + b);
     } catch (error) {
       console.error(error.message);
       process.exitCode = 1;
     }
   } else {
-    console.log('node scripts/data/lib/download.mjs --rules URL\nnode scripts/data/lib/download.mjs URL FILE');
+    console.log('node scripts/data/lib/download.mjs --rules URL\nnode scripts/data/lib/download.mjs [--max MB] URL FILE');
   }
 }

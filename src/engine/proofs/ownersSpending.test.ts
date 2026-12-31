@@ -7,13 +7,18 @@ import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { emptyScenario } from '../../contract';
 import { beginLastingIncome } from '../model/lastingIncome';
-import { beginOwnersSpending, type OwnersSetup, type ProfitsNow } from '../model/ownersSpending';
+import {
+  beginOwnersSpending,
+  keptToBuild,
+  type OwnersSetup,
+  type ProfitsNow,
+} from '../model/ownersSpending';
 import { paidOutToOwners } from '../model/paidOutToOwners';
 import { random } from '../random';
 import { aiStory, NEW_RULES, openProofs } from './cases';
 
 const ROOT = join(import.meta.dirname, '../../..');
-const { library, runOf } = openProofs(path =>
+const { heldAt, library, runOf } = openProofs(path =>
   Promise.resolve(JSON.parse(readFileSync(join(ROOT, 'public/data', path), 'utf8')) as unknown),
 );
 
@@ -56,12 +61,69 @@ describe('what owners have and spend of profits', () => {
       const owners = beginOwnersSpending(setup);
       for (const now of path) {
         owners.step(now);
-        const kept = Math.max(0, Math.min(now.afterTax, now.invested));
+        const [low, high] = [now.afterTax, now.invested].sort((a, b) => a - b);
+        const kept = Math.max(0, low!) + Math.min(0, high!);
         const whole = (1 - setup.abroad) * now.afterTax + now.fromAbroad;
         expect(Math.abs(owners.have() + (1 - setup.abroad) * kept - whole), seen).toBeLessThan(
           1e-9,
         );
       }
+    }
+  });
+
+  // Accounting: a company that builds less is a company that builds more, seen backwards.
+  it('OS8 the way down is the mirror of the way up', () => {
+    for (const { path, seen } of cases) {
+      for (const { afterTax, invested } of path) {
+        const up = keptToBuild({ afterTax, invested });
+        const down = keptToBuild({ afterTax: -afterTax, invested: -invested });
+        expect(up + down, seen).toBe(0);
+      }
+    }
+  });
+
+  // Accounting: profit goes to owners or into places, and places are paid for by profit or by loans. Loans come last, up and down.
+  it('OS9 every dollar has one place: loans move only once the profit is used up, or made good', () => {
+    for (const { setup, path, seen } of cases) {
+      const owners = beginOwnersSpending({ ...setup, abroad: 0 });
+      for (const { afterTax, invested } of path) {
+        owners.step({ afterTax, invested, fromAbroad: 0 });
+        const kept = keptToBuild({ afterTax, invested });
+        const lent = invested - kept;
+        expect(Math.abs(owners.have() + kept - afterTax), seen).toBeLessThan(1e-9);
+        // Money borrowed for places and profit paid out in the same month, or paid back and lost: never where both move one way.
+        if (afterTax * invested > 0) {
+          expect(Math.abs(owners.have() * lent), seen).toBe(0);
+          expect(lent * invested, seen).toBeGreaterThanOrEqual(0);
+        }
+      }
+    }
+  });
+
+  // Theory: selling off places is no income.
+  it('OS10 when profit falls, owners have no more than before and lose no more than the profit that is lost', () => {
+    for (const { setup, path, seen } of cases) {
+      const owners = beginOwnersSpending({ ...setup, abroad: 0 });
+      for (const { afterTax, invested } of path.filter(now => now.afterTax < 0)) {
+        owners.step({ afterTax, invested, fromAbroad: 0 });
+        expect(owners.have(), seen).toBeLessThanOrEqual(0);
+        expect(owners.have(), seen).toBeGreaterThanOrEqual(afterTax);
+      }
+    }
+  });
+
+  // Theory: taxes, imports and what is saved take a part of each dollar out, so a cut that lasts comes to rest, also where the bank stands still.
+  it('OS11 in a run, a lasting cut comes to rest where the bank holds its rate', async () => {
+    const country = await library.country('USA');
+    for (const rules of NEW_RULES) {
+      const [cut, none] = await Promise.all(
+        [0.01, 0].map(stateCut => heldAt(country, 0, rules, 20, stateCut)),
+      );
+      const lost = (years: number): number =>
+        (none!.metrics.gdp.values[12 * years]! - cut!.metrics.gdp.values[12 * years]!) /
+        none!.metrics.gdp.baseline;
+      expect(lost(5), rules.lasting).toBeGreaterThan(0.01);
+      expect(Math.abs(lost(20) - lost(15)), rules.lasting).toBeLessThan(lost(5) / 10);
     }
   });
 

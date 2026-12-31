@@ -6,18 +6,22 @@
 
 ## What the records say
 
-| Kind | No profit, 2023 | No profit, 2022 | Rent, of sales | Interest, of sales | Wear of machines and buildings, of sales |
-| --- | --- | --- | --- | --- | --- |
-| **All** | **38%** | **38%** | 1.7% | 4.6% | 3.0% |
-| Hotels | 48% | 45% | 10.5% | 5.5% | 5.0% |
-| Software, media, telecoms | 45% | 46% | 2.0% | 3.6% | 6.1% |
-| Shops and car trade | 39% | 38% | 1.8% | 0.7% | 1.9% |
-| Restaurants and bars | 38% | 42% | 6.5% | 1.2% | 2.6% |
-| Schools, child care not included | 37% | 39% | 5.8% | 1.2% | 2.1% |
-| Hairdressers, repairs, clubs | 35% | 34% | 5.6% | 1.2% | 2.5% |
-| Building | 30% | 31% | 1.6% | 0.5% | 1.7% |
-| Doctors and dentists | 27% | 29% | 2.6% | 0.8% | 0.8% |
-| Law and accounting | 27% | 26% | 3.1% | 0.8% | 0.9% |
+Of 100 of sales in 2023, companies paid for:
+
+| Kind | No profit | Goods | Pay, owner's too | Rent | Interest | Wear | Left |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| **All** | **38%** | 60.7 | 13.2 | 1.7 | 4.6 | 3.0 | 11.1 |
+| Hotels | 48% | 13.0 | 28.2 | 10.5 | 5.5 | 5.0 | 9.6 |
+| Software, media, telecoms | 45% | 20.5 | 23.7 | 2.0 | 3.6 | 6.1 | 19.4 |
+| Shops and car trade | 39% | 71.8 | 10.3 | 1.8 | 0.7 | 1.9 | 4.6 |
+| Restaurants and bars | 38% | 40.9 | 23.6 | 6.5 | 1.2 | 2.6 | 6.5 |
+| Schools, not child care | 37% | 16.5 | 31.9 | 5.8 | 1.2 | 2.1 | 7.8 |
+| Hairdressers, repairs, clubs | 35% | 37.7 | 21.3 | 5.6 | 1.2 | 2.5 | 7.0 |
+| Building | 30% | 71.8 | 8.6 | 1.6 | 0.5 | 1.7 | 6.5 |
+| Doctors and dentists | 27% | 36.6 | 26.7 | 2.6 | 0.8 | 0.8 | 6.0 |
+| Law and accounting | 27% | 4.3 | 48.5 | 3.1 | 0.8 | 0.9 | 15.2 |
+
+The rest are other costs. What is left also holds income beside the sales, such as interest, so a row can add up to more than 100. Large companies weigh more in the costs, while each company counts once in the first column. The model has 26 kinds, banks without their costs, since they live from interest and not from sales.
 
 Source: tax returns of 7 million companies, a sample made up to the whole ([IRS](https://www.irs.gov/statistics/soi-tax-stats-corporation-income-tax-returns-complete-report-publication-16), tables 5.1 and 5.2), put into our kinds by us.
 
@@ -41,12 +45,16 @@ Researchers at Japan's Ministry of Finance followed all companies that file a ta
 - **By kind it looks as in the USA:** from 2014 to 2019 restaurants and hotels 45 to 47%, shops 43 to 45%, building 30 to 33% (Table 24, PDF p. 38).
 - **How strongly two years hang together:** 0.5 on a scale from 0, all luck, to 1, always the same. That is our sum, and it takes profits to be spread like a bell curve.
 
+## How sure is the rent?
+
+Not very. The national accounts say what each kind buys from real estate. Set against that, the rent in the tax returns is within 15% for only 3 of 24 kinds: building, wholesale and logistics. For restaurants the two are near, 6.5 and 7.9. For hotels they are far apart, 10.5 and 1.3. For hairdressers and repairs it is the other way round, 5.6 and 13.7. The accounts count all owners and also the fees of agents, but no rented machines. That doesn't explain gaps this large, and we don't know what does.
+
 ## What it means for the rule
 
 1. **Count what is left after debts and wear.** With the invented costs of the trial, 3% lose money before debts, 22% after them, and 38% after wear of 3% of sales. So the 3% isn't refuted by the 38%.
 2. **But one lasting difference isn't enough.** With it, nearly all who lose money this year would lose it again. In Japan it is 58%. So the rule needs luck that passes beside the lasting one.
 3. **Three tests, held apart:** the share that loses money by kind, the 58%, and how much more often those close who lose money.
-4. **Rent weighs very differently.** Hotels pay 10.5% of sales, restaurants 6.5%, shops 1.8%. The same loss of customers hurts a restaurant more than a shop.
+4. **Rent weighs very differently.** Of 100 of sales restaurants pay 6 to 8, shops about 2. The same loss of customers hurts a restaurant more. For hotels the sources disagree too much to say.
 
 ## What the numbers can't say
 

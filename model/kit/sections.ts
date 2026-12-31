@@ -531,6 +531,20 @@ export interface Companies {
   readonly peoplePerPlace?: Known<'people', Partial<By<Industry>>>;
   /** Of the employees of this kind, the share who work in a place with fewer than 20. Not read yet. */
   readonly jobsInSmallPlaces?: Known<'share', Partial<By<Industry>>>;
+  /** The share of companies of this kind that end a year with a loss or with nothing. Not read yet. */
+  readonly withoutProfit?: Known<'share', Partial<By<Industry>>>;
+  /** What companies of this kind pay for the goods they sell or use up, as a part of their sales. Not read yet. */
+  readonly costGoods?: Known<'share', Partial<By<Industry>>>;
+  /** What companies of this kind pay their people, owners on the payroll included, as a part of their sales. Not read yet. */
+  readonly costPay?: Known<'share', Partial<By<Industry>>>;
+  /** What companies of this kind pay in rent, as a part of their sales. Not read yet. */
+  readonly costRent?: Known<'share', Partial<By<Industry>>>;
+  /** What companies of this kind pay in interest, as a part of their sales. Not read yet. */
+  readonly costInterest?: Known<'share', Partial<By<Industry>>>;
+  /** What machines and buildings of this kind lose in worth in a year, as a part of the sales. Not read yet. */
+  readonly costWear?: Known<'share', Partial<By<Industry>>>;
+  /** What companies of this kind have left after all costs, as a part of their sales. Not read yet. */
+  readonly profitLeft?: Known<'share', Partial<By<Industry>>>;
 }
 
 export interface Banks {

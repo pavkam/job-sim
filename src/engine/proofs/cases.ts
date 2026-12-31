@@ -83,12 +83,16 @@ export function openProofs(load: Load) {
         newRules && { newRules },
       );
     },
-    /** The country at rest under the new rules, with a bank that holds its rate this far from the start. */
+    /**
+     * The country at rest under the new rules, with a bank that holds its rate this far from the start. Or not at rest: the state buys
+     * `stateCut` less, as a share of GDP, for good.
+     */
     heldAt: async (
       country: Country,
       above: number,
       newRules: NewRules,
       years = 6,
+      stateCut = 0,
     ): Promise<Run> => {
       const own = definitionOf(country);
       const currency = { ...own.money.currency, bank: holds(above) };
@@ -98,7 +102,7 @@ export function openProofs(load: Load) {
         await (effects ??= library.effects()),
         TAXONOMY,
         undefined,
-        { alone: true, newRules },
+        { alone: true, newRules, stateCut },
         { ...own, money: { ...own.money, currency } },
       );
       for (let month = 1; month <= years * 12; month++) {

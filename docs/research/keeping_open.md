@@ -55,9 +55,13 @@ What follows if a tenth of the children leave, one or two from each room, by our
 
 So 10% fewer children don't mean 10% fewer carers. First nobody goes, then in some centres everybody.
 
+**And the lease?** The report of the city doesn't say what part is rent. In England rent or mortgage is 9% of the costs of private centres and staff 74% ([Department for Education](https://explore-education-statistics.service.gov.uk/data-catalogue/data-set/a97d1f9b-46d0-42b5-8800-6d2ba2caee4a), 2025; 9% and 72% in 2024). If the centre above paid 9% too, that is $128,000 a year. If it shuts while the lease still runs and has to pay it to the end, it saves only about $12,500 of the $141,000 that it loses in a year. So it goes on until the lease ends or the money is gone. That is our sum, with costs from one country and a share from another.
+
+**Not all centres are alike.** In England a quarter of private centres took in less than 1.02 for each 1 of costs in 2024, and a quarter more than 1.38. Around 8% made a clear loss, with less than 0.8 ([survey of providers](https://dera.ioe.ac.uk/id/eprint/41489/1/Providers__finances_Evidence_from_the_2024_Survey_of_Childcare_and_Early_Years_Providers.pdf), PDF pp. 20 to 22). So the same loss of children closes some and leaves others with a profit. The survey warns that answers for a week or a month stretch both ends.
+
 ## What the numbers can't say
 
-- **Rent isn't in the example.** The report has it inside other costs and doesn't say how much. So we can't show yet what a lease of some years does to such a centre.
+- **What a lease costs who leaves early** we know only as the whole rent to its end. Many landlords let go for less or find somebody new, and a company that is bankrupt stops paying. Nobody counts how often.
 - **Cash by kind is from one country,** from companies at one place with under 500 employees. Answers were steps, not amounts, and one in seven didn't know. The sample was drawn in 2020, so those that closed before 2022 are missing, probably the ones with the least cash.
 - **Cash isn't all.** Owners also put in their own money, borrow, or pay the landlord late.
-- **Shares that lose money in a normal year** are still missing. In Germany 12% of small and medium companies did in 2020, a year of the pandemic ([KfW](https://www.kfw.de/PDF/Download-Center/Konzernthemen/Research/PDF-Dokumente-Fokus-Volkswirtschaft/Fokus-2022/Fokus-Nr.-393-Juli-2022-Geschaeftsaufgaben.pdf), p. 5).
+- **How many lose money in a normal year** has [a page of its own](losing_money.md).

@@ -5714,3 +5714,35 @@ export const worldWeightedMean: Method = {
     where: ['x_W: the world figure', 'x_i: the value of country i', 'w_i: its weight'],
   },
 };
+export const companiesWithoutProfit: Method = {
+  id: 'm_companies_without_profit',
+  title: 'How many companies have no profit',
+  explanation:
+    'The tax office of the United States counts the tax returns of all companies, and those that show a profit. The rest had a loss or came out at nothing.\n\nThis is profit for the tax: after interest, after wear of machines as the law allows it, and after the pay of owners who are on the payroll. Companies that hardly do business are in it. Partnerships and people who work for themselves are not.',
+  formula: '1 - returns with a profit / all returns',
+  inputs: [],
+  maths: {
+    tex: String.raw`l = 1 - \dfrac{G}{N}`,
+    where: [
+      'l: share without a profit [companies_without_profit]',
+      'G: returns with a profit',
+      'N: all returns',
+    ],
+  },
+};
+export const companyCosts: Method = {
+  id: 'm_company_costs',
+  title: 'What companies pay for goods, people, rooms, loans and wear',
+  explanation:
+    'Each cost is divided by the sales of all companies of a kind, from their tax returns. Large companies weigh more than small ones.\n\nThe cost of goods holds what a shop buys to sell again. In a factory or a building company it also holds a part of the pay, so pay alone looks too small there. Who owns the building pays no rent. What is missing to the whole are other costs, such as insurance, taxes and services.\n\nWhat is left also holds income beside the sales, such as interest or the gain from a building sold. So all parts together can be more than the sales. Banks are left out, since they live from interest and not from sales.',
+  formula: 'cost / sales of the companies',
+  inputs: [],
+  maths: {
+    tex: String.raw`c = \dfrac{K}{Y}`,
+    where: [
+      'c: part of sales that goes to this cost [company_cost_rent]',
+      'K: what the companies of a kind pay for it',
+      'Y: their sales',
+    ],
+  },
+};

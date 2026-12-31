@@ -124,12 +124,13 @@ describe.each(NEW_RULES)('the new rules, the rate $rate', newRules => {
           .filter(({ id }) => causes.includes(id))
           .reduce((sum, { values }) => sum + values[m]!, 0);
       // What a company builds with it keeps first (docs/model/workplaces.md, rule 2), so that is no income of owners. In Brazil, where
-      // the rate stays low, companies build more by 2.5% of GDP. Read from what is invested in the run, never from the owners' rule.
+      // the rate stays low, companies build more by 2.5% of GDP. What they build less makes good for lost profit first. Read from what is invested in the run, never from the owners' rule.
       const keptToBuild = (m: number): number => {
         const more = run.metrics.investment.causes
           .filter(({ id }) => id !== 'homes')
           .reduce((sum, { values }) => sum + values[m]!, 0);
-        return Math.max(0, Math.min(leftForOwners(run, m), more));
+        const [low, high] = [leftForOwners(run, m), more].sort((a, b) => a - b);
+        return Math.max(0, low!) + Math.min(0, high!);
       };
       const side = (moved: (m: number) => number, spent: (m: number) => number): Side[] => {
         let lasting = 0;
