@@ -388,23 +388,19 @@ export const vanuatu = countryModel({
     ),
     countryOwnsAbroadIn: estimatedBy(method.currencySharesFilled),
     countryOwesAbroadIn: estimatedBy(method.currencySharesFilled),
-    agreements: by.abroad.agreements.wtoRta.of(
-      { rta_98: 1994, rta_582: 2005, rta_683: 2022 },
-      2026,
-      {
-        at: words(
-          'Export of all agreements, sheet 1, RTA ID ',
-          { rta_98: '98,', rta_582: '582,', rta_683: '683,' },
-          ' columns Current signatories, Type and Entry into Force',
-        ),
-        note: {
-          rta_98: 'Melanesian Spearhead Group (MSG): lower customs on some goods.',
-          rta_582: 'Pacific Island Countries Trade Agreement (PICTA): free trade in goods.',
-          rta_683:
-            'Pacific Agreement on Closer Economic Relations Plus (PACER Plus): free trade in goods.',
-        },
+    agreements: by.abroad.agreements.wtoRta.of({ msg: 1994, pacer_plus: 2022, picta: 2005 }, 2026, {
+      at: words(
+        'Export of all agreements, sheet 1, RTA ID ',
+        { msg: '98,', pacer_plus: '683,', picta: '582,' },
+        ' columns Current signatories, Type and Entry into Force',
+      ),
+      note: {
+        msg: 'Melanesian Spearhead Group (MSG): lower customs on some goods.',
+        pacer_plus:
+          'Pacific Agreement on Closer Economic Relations Plus (PACER Plus): free trade in goods.',
+        picta: 'Pacific Island Countries Trade Agreement (PICTA): free trade in goods.',
       },
-    ),
+    }),
   },
 
   links: {
@@ -637,6 +633,8 @@ export const vanuatu = countryModel({
     shortOfMoneyOweOtherLoans: estimatedBy(method.shortOfMoneyLoans),
     shortOfMoneyIncome: estimatedBy(method.shortOfMoneyLoans),
     shortOfMoneySpending: estimatedBy(method.shortOfMoneyLoans),
+    shortOfMoneyOwns: estimatedBy(method.shortOfMoneyLoans),
+    becomesShortOfMoney: estimatedBy(method.becomesShortElsewhere),
     mortgagesUnpaid: estimatedBy(method.mortgageNplFromBankNpl),
     eatOutCheaply: estimatedBy(method.eatingOutCheapFill),
     rent: estimatedBy(method.actualRentTotal),

@@ -282,7 +282,6 @@ export function curl(args, options = {}) {
 
 /** Like fetch, through the same door. */
 export async function fetchOpen(address, { max = MAX, ...init } = {}) {
-  checkRoom(ROOT, max);
   let url = String(address);
   for (let hop = 0; hop < HOPS; hop++) {
     check(url);

@@ -505,7 +505,7 @@ export const stateBuys: readonly Check[] = [
     'differs_explained',
     'reviewer-1',
     '2026-12-29',
-    'Our figure was replaced by un_sna_main_aggregates ({a}); the World Bank figure read again is {b}. Reason, tested: the replacement was made because the UN parts add up to GDP and the World Bank series does not (see the fact note and economy_review_sna.csv).',
+    'Our figure was replaced by un_sna_main_aggregates ({a}); the World Bank figure read again is {b}. Reason, tested: the replacement was made because the UN parts add up to GDP and the World Bank series does not (see the note at the number).',
     from.worldBank,
   ).with(['value', 'off', 'a', 'b'], {
     GMB: [5.735123, 146, 0.1411, 0.05735],

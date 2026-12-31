@@ -415,19 +415,18 @@ export const algeria = countryModel({
     countryOwnsAbroadIn: estimatedBy(method.currencySharesFilled),
     countryOwesAbroadIn: estimatedBy(method.currencySharesFilled),
     agreements: by.abroad.agreements.wtoRta.of(
-      { rta_18: 2005, rta_146: 1989, rta_1086: 2019 },
+      { afcfta: 2019, eu_algeria: 2005, gstp: 1989 },
       2026,
       {
         at: words(
           'Export of all agreements, sheet 1, RTA ID ',
-          { rta_18: '18,', rta_146: '146,', rta_1086: '1086,' },
+          { afcfta: '1086,', eu_algeria: '18,', gstp: '146,' },
           ' columns Current signatories, Type and Entry into Force',
         ),
         note: {
-          rta_18: 'EU - Algeria: free trade in goods.',
-          rta_146:
-            'Global System of Trade Preferences among Developing Countries (GSTP): lower customs on some goods.',
-          rta_1086: 'African Continental Free Trade Area (AfCFTA): free trade in goods.',
+          afcfta: 'African Continental Free Trade Area (AfCFTA): free trade in goods.',
+          eu_algeria: 'EU - Algeria: free trade in goods.',
+          gstp: 'Global System of Trade Preferences among Developing Countries (GSTP): lower customs on some goods.',
         },
       },
     ),
@@ -648,6 +647,8 @@ export const algeria = countryModel({
     shortOfMoneyOweOtherLoans: estimatedBy(method.shortOfMoneyLoans),
     shortOfMoneyIncome: estimatedBy(method.shortOfMoneyLoans),
     shortOfMoneySpending: estimatedBy(method.shortOfMoneyLoans),
+    shortOfMoneyOwns: estimatedBy(method.shortOfMoneyLoans),
+    becomesShortOfMoney: estimatedBy(method.becomesShortElsewhere),
     mortgagesUnpaid: estimatedBy(method.mortgageNplFromBankNpl),
     eatOutCheaply: estimatedBy(method.eatingOutCheapFill),
     rent: estimatedBy(method.actualRentTotal),

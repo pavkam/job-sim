@@ -11,7 +11,7 @@ export const britishIndianOceanTerritory = placeOnMap({
   // Trade, and what is owned abroad
 
   abroad: {
-    agreements: by.abroad.agreements.wtoRta.of({ rta_148: 1971 }, 2026, {
+    agreements: by.abroad.agreements.wtoRta.of({ eu_oct: 1971 }, 2026, {
       at: 'Export of all agreements, sheet 1, RTA ID 148, columns Current signatories, Type and Entry into Force',
       note: note.inTradeAgreement83,
     }),
@@ -32,5 +32,6 @@ export const britishIndianOceanTerritory = placeOnMap({
     shortOfMoneyOweOtherLoans: estimatedBy(method.shortOfMoneyLoans),
     shortOfMoneyIncome: estimatedBy(method.shortOfMoneyLoans),
     shortOfMoneySpending: estimatedBy(method.shortOfMoneyLoans),
+    shortOfMoneyOwns: estimatedBy(method.shortOfMoneyLoans),
   },
 });

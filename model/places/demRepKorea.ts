@@ -59,7 +59,7 @@ export const demRepKorea = placeOnMap({
   // Trade, and what is owned abroad
 
   abroad: {
-    agreements: by.abroad.agreements.wtoRta.of({ rta_146: 1989 }, 2026, {
+    agreements: by.abroad.agreements.wtoRta.of({ gstp: 1989 }, 2026, {
       at: 'Export of all agreements, sheet 1, RTA ID 146, columns Current signatories, Type and Entry into Force',
       note: note.inTradeAgreement104,
     }),
@@ -131,6 +131,7 @@ export const demRepKorea = placeOnMap({
     shortOfMoneyOweOtherLoans: estimatedBy(method.shortOfMoneyLoans),
     shortOfMoneyIncome: estimatedBy(method.shortOfMoneyLoans),
     shortOfMoneySpending: estimatedBy(method.shortOfMoneyLoans),
+    shortOfMoneyOwns: estimatedBy(method.shortOfMoneyLoans),
     electricity: by.households.electricity.of(0.614, 2024),
   },
 });

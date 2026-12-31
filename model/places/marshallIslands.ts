@@ -239,19 +239,19 @@ export const marshallIslands = placeOnMap({
     ),
     householdsBuy: by.economy.householdsBuy.unSnaMainAggregates.of(0.592746, 2024, {
       at: 'UNdata, National Accounts Estimates of Main Aggregates, GDP by type of expenditure, US dollars: share of GDP, year 2024',
-      note: 'Taken from the UN because its parts add up to GDP and the World Bank series does not (found by the review, data/checks/economy_review_sna.csv)',
+      note: 'Taken from the UN because its parts add up to GDP and the World Bank series does not (found by the review)',
     }),
     investment: by.economy.investment.unSnaMainAggregates.of(0.204508, 2024, {
       at: 'UNdata, National Accounts Estimates of Main Aggregates, GDP by type of expenditure, US dollars: share of GDP, year 2024',
-      note: 'Taken from the UN because its parts add up to GDP and the World Bank series does not (found by the review, data/checks/economy_review_sna.csv)',
+      note: 'Taken from the UN because its parts add up to GDP and the World Bank series does not (found by the review)',
     }),
     stateBuys: by.economy.stateBuys.unSnaMainAggregates.of(0.47966, 2024, {
       at: 'UNdata, National Accounts Estimates of Main Aggregates, GDP by type of expenditure, US dollars: share of GDP, year 2024',
-      note: 'Taken from the UN because its parts add up to GDP and the World Bank series does not (found by the review, data/checks/economy_review_sna.csv)',
+      note: 'Taken from the UN because its parts add up to GDP and the World Bank series does not (found by the review)',
     }),
     exports: by.economy.exports.unSnaMainAggregates.of(0.376125, 2024, {
       at: 'UNdata, National Accounts Estimates of Main Aggregates, GDP by type of expenditure, US dollars: share of GDP, year 2024',
-      note: 'Taken from the UN because its parts add up to GDP and the World Bank series does not (found by the review, data/checks/economy_review_sna.csv)',
+      note: 'Taken from the UN because its parts add up to GDP and the World Bank series does not (found by the review)',
     }),
     imports: by.economy.imports.unSnaMainAggregates.of(0.710829, 2024, {
       at: 'UNdata, National Accounts Estimates of Main Aggregates, GDP by type of expenditure, US dollars: share of GDP, year 2024',
@@ -392,6 +392,8 @@ export const marshallIslands = placeOnMap({
     shortOfMoneyOweOtherLoans: estimatedBy(method.shortOfMoneyLoans),
     shortOfMoneyIncome: estimatedBy(method.shortOfMoneyLoans),
     shortOfMoneySpending: estimatedBy(method.shortOfMoneyLoans),
+    shortOfMoneyOwns: estimatedBy(method.shortOfMoneyLoans),
+    becomesShortOfMoney: estimatedBy(method.becomesShortElsewhere),
     povertyLine: by.households.povertyLine.of(3050, 2025, {
       at: 'PIP pip endpoint, year 2025, fill_gaps, column spl: 7.117 international dollars of 2021 a day',
       note: '7.12 a day in international dollars of 2021. The newest survey is of 2019, and the World Bank carries it on to 2025. What one person lives on, after taxes and help from the state; pay is before tax, and one pay often feeds a family.',

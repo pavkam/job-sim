@@ -90,6 +90,7 @@ Office pay falls by 2.9% in the first year and 4.1% by the second. Average pay f
 ## What it leaves out
 
 - Prices that move pay. Where a country's money is modelled, prices move (see [Money](money.md)), but pay doesn't follow them: it stays in money of the start, which is what it buys at the start.
+- Who can do which work. Doctors and carers are one group here. [Pay for each kind of work](pay-by-kind.md) is the design that would replace this page.
 - Minimum wages, unions and contracts that stop pay from falling. The twelve months of $T_P$ stand in for all of them.
 - Differences by age and training: the wage curve is stronger for young people and graduates (Brücker and Jahn, 2008), but there are no reliable numbers by group yet.
 - Nobody at work changes the kind of work to earn more. People at work move up the ladder in reality.

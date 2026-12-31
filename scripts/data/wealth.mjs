@@ -5,6 +5,7 @@
 //    and nama_10_nfa_bs (dwellings N111N and land N211N of S14_S15), national currency, newest year with both.
 //  wealth_by_asset, USA: Federal Reserve Distributional Financial Accounts (dfa-networth-levels-detail.csv), newest quarter, all households.
 //  equity_share_by_band, USA: Survey of Consumer Finances 2022 summary extract (SCFP2022.csv): HEQUITY by tenth of usual income (NORMINC), weighted by WGT.
+//  household_wealth, both: the six kinds together over GDP of the same year. Run wealth_more.mjs after it, which checks the American one.
 // Second sources: the SCF 2022 for the US asset mix; the Federal Reserve Bulletin of October 2023, box 2, for share ownership.
 import { mkdirSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
@@ -14,7 +15,8 @@ import { existsSync, readFileSync, save, writeFileSync } from './lib/tables.mjs'
 
 const UA = 'Mozilla/5.0 (compatible; open-data-research/1.0)';
 const RAW = 'data/raw/wealth';
-const today = new Date().toISOString().slice(0, 10);
+/** The day the files were fetched. It changes when they are fetched again, not when this runs again. */
+const today = '2026-12-30';
 const ME = 'researcher-1';
 mkdirSync(RAW, { recursive: true });
 
@@ -30,6 +32,8 @@ const F_ITEMS = ['F2', 'F3', 'F511', 'F512', 'F519', 'F52', 'F62', 'F63_F64_F65'
 const N_ITEMS = ['N111N', 'N211N'];
 const fPath = fetchTo('eurostat_f_bs.json', ES + 'nasa_10_f_bs?sector=S14_S15&finpos=ASS&unit=MIO_NAC&co_nco=NCO&sinceTimePeriod=2015' + F_ITEMS.map((i) => '&na_item=' + i).join(''));
 const nPath = fetchTo('eurostat_nfa_bs.json', ES + 'nama_10_nfa_bs?sector=S14_S15&unit=CP_MNAC&sinceTimePeriod=2015' + N_ITEMS.map((i) => '&asset10=' + i).join(''));
+const gPath = fetchTo('eurostat_gdp.json', ES + 'nama_10_gdp?unit=CP_MNAC&na_item=B1GQ&sinceTimePeriod=2015');
+const usGdpPath = fetchTo('wb_gdp_usa.json', 'https://api.worldbank.org/v2/country/USA/indicator/NY.GDP.MKTP.CN?format=json&per_page=100&date=2020:2025');
 const cPath = fetchTo('wb_countries.json', 'https://api.worldbank.org/v2/country?format=json&per_page=400');
 const dfaZip = fetchTo('dfa.zip', 'https://www.federalreserve.gov/releases/z1/dataviz/download/zips/dfa.zip');
 const scfZip = fetchTo('scfp2022excel.zip', 'https://www.federalreserve.gov/econres/files/scfp2022excel.zip');
@@ -64,6 +68,8 @@ function readStat(path, itemDim) {
 }
 const fin = readStat(fPath, 'na_item');
 const nfa = readStat(nPath, 'asset10');
+/** What a country makes in a year, in the same money as its balance sheets. */
+const made = readStat(gPath, 'na_item');
 
 const ASSETS = ['equity_listed', 'business_unlisted', 'housing', 'deposits', 'bonds', 'pensions'];
 const facts = [];
@@ -83,6 +89,16 @@ function addMix(iso3, year, parts, source_id, locatorOf, notes) {
   }
   check(iso3, 'wealth_by_asset', '', 'total', Math.abs(sum - 1) < 0.001 ? 'agrees' : 'differs_open', 'The six shares add up to ' + sum.toFixed(4));
   return parts;
+}
+
+/** All six kinds together, in years of what the country makes. */
+function addLevel(iso3, year, parts, gdp, source_id, locator, note) {
+  const value = ASSETS.reduce((s, a) => s + parts[a], 0) / gdp;
+  facts.push({ iso3, indicator: 'household_wealth', category: '', value: Number(value.toPrecision(4)), unit: 'share_of_gdp', year, source_id, locator, quality: 'measured', method_id: 'm_household_wealth', note });
+  // The American number is checked against the OECD in wealth_more.mjs, which reads it
+  if (iso3 !== 'USA') {
+    check(iso3, 'household_wealth', '', 'range', 'no_second_source', 'The OECD publishes the same balance sheets from the same offices, so it is no second source');
+  }
 }
 
 // 1. Europe
@@ -113,7 +129,7 @@ for (const [geo, items] of [...fin].sort()) {
     equity_listed: 'Investment fund shares are counted here although some funds hold bonds',
     housing: land === undefined ? 'Dwellings only: the value of the land under them is not published for this country, so housing is understated' : 'Dwellings and all land of households, including a little land that is not under homes',
   };
-  addMix(iso3, y, {
+  const parts = addMix(iso3, y, {
     equity_listed: f('F511') + f('F52'),
     business_unlisted: f('F512') + f('F519'),
     housing: n.get('N111N').get(y) + (land ?? 0),
@@ -121,6 +137,7 @@ for (const [geo, items] of [...fin].sort()) {
     bonds: f('F3'),
     pensions: f('F62') + f('F63_F64_F65'),
   }, 'eurostat_household_balance_sheets', (a) => ES_LOC[a] + ', ' + y, notes);
+  addLevel(iso3, y, parts, made.get(geo).get('B1GQ').get(y), 'eurostat_household_balance_sheets', 'nasa_10_f_bs and nama_10_nfa_bs, S14_S15, the six kinds of wealth_by_asset, over nama_10_gdp B1GQ, CP_MNAC, ' + y, land === undefined ? 'Homes without the land under them, which is not published, so the true number is higher' : 'Before debts');
   for (const a of ASSETS) {
     check(iso3, 'wealth_by_asset', a, 'second_source', 'no_second_source', 'Not compared yet: the ECB Household Finance and Consumption Survey is a second source but its tables were not opened', { second_source_id: '' });
   }
@@ -151,6 +168,10 @@ addMix('USA', Number(lastQ.slice(0, 4)), usParts, 'fed_dfa', (a) => 'DFA dfa-net
   business_unlisted: 'Equity in businesses that are not corporations (the Financial Accounts item for noncorporate business)',
   pensions: 'Includes the promises of defined-benefit pensions, which the household survey does not count',
 });
+
+const usGdp = JSON.parse(readFileSync(usGdpPath, 'utf8'))[1].find((r) => r.value !== null);
+const yearEnd = usGdp.date + ':Q4';
+addLevel('USA', Number(usGdp.date), Object.fromEntries(ASSETS.map((a) => [a, dfaSum(yearEnd, DFA[a])])), usGdp.value / 1e6, 'fed_dfa', 'DFA dfa-networth-levels-detail.csv, ' + yearEnd + ', the six kinds of wealth_by_asset, over World Bank NY.GDP.MKTP.CN, ' + usGdp.date, 'Before debts. With the promises of pensions');
 
 // 3. SCF 2022: second source for the US mix, and share ownership by tenth of usual income
 const scfLines = readFileSync(RAW + '/SCFP2022.csv', 'utf8').split(/\r?\n/).filter(Boolean);
@@ -222,6 +243,14 @@ const FACT_COLS = ['iso3', 'indicator', 'category', 'value', 'unit', 'year', 'so
 const CHECK_COLS = ['iso3', 'indicator', 'category', 'check', 'second_source_id', 'second_value', 'difference_pct', 'result', 'checked_by', 'checked_on', 'note'];
 writeFileSync('data/facts/wealth.csv', toCsv(FACT_COLS, facts));
 writeFileSync('data/checks/wealth.csv', toCsv(CHECK_COLS, checks));
+const NAMED = { methods: ['method_id', 'title', 'explanation', 'formula', 'inputs'], formulas: ['method_id', 'formula_tex', 'where', 'numbers_tex', 'values'] };
+writeFileSync('data/methods/wealth.csv', toCsv(NAMED.methods, [{
+  method_id: 'm_household_wealth', title: 'What all households own, against what the country makes in a year',
+  explanation: 'We add up what households own: homes with their land, shares, other companies, money in the bank and cash, bonds, life insurance and pensions. Debts are not taken off. Cars and furniture are left out. We divide this by the GDP of the same year, in the same money. A 4 means that households own as much as the country makes in four years.',
+  formula: 'wealth = value of the six kinds at the end of the year / GDP of that year', inputs: 'wealth_by_asset',
+}]));
+writeFileSync('data/formulas/wealth.csv', toCsv(NAMED.formulas, [{ method_id: 'm_household_wealth', formula_tex: String.raw`w = \frac{\sum_k A_k}{Y}`, where: 'w: what households own, in years of GDP [household_wealth] | A_k: what they own of one kind, before debts | Y: GDP of the same year', numbers_tex: '', values: '' }]));
+console.log(facts.filter((f) => f.indicator === 'household_wealth').map((f) => f.iso3 + ' ' + f.year + ' ' + f.value).join(', '));
 console.log(facts.length + ' facts; Europe without a full year: ' + skipped.join(' ') + '; US quarter ' + lastQ);
 console.log('US mix ' + ASSETS.map((a) => a + ' ' + (us22[a] / usAll).toFixed(3) + '/' + (scfTot[a] / scfAll).toFixed(3)).join(', '));
 console.log('equity by tenth ' + share.map((s) => s.toFixed(3)).join(' ') + '; groups ' + JSON.stringify(ours) + ' all ' + allShare.toFixed(3));

@@ -73,7 +73,7 @@ export const greenland = placeOnMap({
     food: by.abroad.food.of(0.1574, 2018, {
       note: 'Exports of food 21.1% of GDP, imports 5.4%. Positive: the country loses when the price falls.',
     }),
-    agreements: by.abroad.agreements.wtoRta.of({ rta_148: 1971 }, 2026, {
+    agreements: by.abroad.agreements.wtoRta.of({ eu_oct: 1971 }, 2026, {
       at: 'Export of all agreements, sheet 1, RTA ID 148, columns Current signatories, Type and Entry into Force',
       note: note.inTradeAgreement83,
     }),
@@ -196,6 +196,8 @@ export const greenland = placeOnMap({
     shortOfMoneyOweOtherLoans: estimatedBy(method.shortOfMoneyLoans),
     shortOfMoneyIncome: estimatedBy(method.shortOfMoneyLoans),
     shortOfMoneySpending: estimatedBy(method.shortOfMoneyLoans),
+    shortOfMoneyOwns: estimatedBy(method.shortOfMoneyLoans),
+    becomesShortOfMoney: estimatedBy(method.becomesShortElsewhere),
     online: by.households.online.of(0.6948, 2017),
     electricity: by.households.electricity.of(1, 2024),
   },

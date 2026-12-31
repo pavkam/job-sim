@@ -317,23 +317,18 @@ export const sudan = countryModel({
       { other: 0.4567, EUR: 0.06242, USD: 0.4809 },
       2025,
     ),
-    agreements: by.abroad.agreements.wtoRta.of(
-      { rta_16: 1998, rta_121: 1994, rta_146: 1989 },
-      2026,
-      {
-        at: words(
-          'Export of all agreements, sheet 1, RTA ID ',
-          { rta_16: '16,', rta_121: '121,', rta_146: '146,' },
-          ' columns Current signatories, Type and Entry into Force',
-        ),
-        note: {
-          rta_16: 'Pan-Arab Free Trade Area (PAFTA): free trade in goods.',
-          rta_121: 'Common Market for Eastern and Southern Africa (COMESA): a customs union.',
-          rta_146:
-            'Global System of Trade Preferences among Developing Countries (GSTP): lower customs on some goods.',
-        },
+    agreements: by.abroad.agreements.wtoRta.of({ comesa: 1994, gstp: 1989, pafta: 1998 }, 2026, {
+      at: words(
+        'Export of all agreements, sheet 1, RTA ID ',
+        { comesa: '121,', gstp: '146,', pafta: '16,' },
+        ' columns Current signatories, Type and Entry into Force',
+      ),
+      note: {
+        comesa: 'Common Market for Eastern and Southern Africa (COMESA): a customs union.',
+        gstp: 'Global System of Trade Preferences among Developing Countries (GSTP): lower customs on some goods.',
+        pafta: 'Pan-Arab Free Trade Area (PAFTA): free trade in goods.',
       },
-    ),
+    }),
   },
 
   links: {
@@ -527,6 +522,8 @@ export const sudan = countryModel({
     shortOfMoneyOweOtherLoans: estimatedBy(method.shortOfMoneyLoans),
     shortOfMoneyIncome: estimatedBy(method.shortOfMoneyLoans),
     shortOfMoneySpending: estimatedBy(method.shortOfMoneyLoans),
+    shortOfMoneyOwns: estimatedBy(method.shortOfMoneyLoans),
+    becomesShortOfMoney: estimatedBy(method.becomesShortElsewhere),
     mortgagesUnpaid: estimatedBy(method.gapMedianPeers),
     eatOutCheaply: estimatedBy(method.eatingOutCheapFill),
     rent: estimatedBy(method.actualRentTotal),

@@ -8,6 +8,8 @@
 | Turkey, 2025, guess | 84% (74 to 90) | 9% (6 to 15) | 1% (0 to 1) | 3% (2 to 5) | 2% (1 to 3) | 1% (1 to 2) |
 | Mexico, 2025 | 65% | 8% | 0% | 11% | 1% | 16% |
 
+What they own in all, before debts, in years of GDP (`household_wealth`): Brazil 3.4 as a guess (2.5 to 5.0), Turkey 2.6 as a guess (1.6 to 4.1), Mexico 3.0.
+
 ## How
 - Deposits, bonds, shares, funds and pensions are from the balance sheets of households at the OECD. They are published for all three.
 - **Homes with land** are published for Mexico. For Brazil and Turkey the OECD has no figure. We take the middle of 28 countries that have one: 2.2 years of what a country makes.

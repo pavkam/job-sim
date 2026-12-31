@@ -290,15 +290,15 @@ export const chad = countryModel({
       { other: 0.3385, EUR: 0.09094, USD: 0.5705 },
       2025,
     ),
-    agreements: by.abroad.agreements.wtoRta.of({ rta_95: 1999, rta_1086: 2019 }, 2026, {
+    agreements: by.abroad.agreements.wtoRta.of({ afcfta: 2019, cemac: 1999 }, 2026, {
       at: words(
         'Export of all agreements, sheet 1, RTA ID ',
-        { rta_95: '95,', rta_1086: '1086,' },
+        { afcfta: '1086,', cemac: '95,' },
         ' columns Current signatories, Type and Entry into Force',
       ),
       note: {
-        rta_95: 'Economic and Monetary Community of Central Africa (CEMAC): a customs union.',
-        rta_1086: 'African Continental Free Trade Area (AfCFTA): free trade in goods.',
+        afcfta: 'African Continental Free Trade Area (AfCFTA): free trade in goods.',
+        cemac: 'Economic and Monetary Community of Central Africa (CEMAC): a customs union.',
       },
     }),
   },
@@ -496,6 +496,8 @@ export const chad = countryModel({
     shortOfMoneyOweOtherLoans: estimatedBy(method.shortOfMoneyLoans),
     shortOfMoneyIncome: estimatedBy(method.shortOfMoneyLoans),
     shortOfMoneySpending: estimatedBy(method.shortOfMoneyLoans),
+    shortOfMoneyOwns: estimatedBy(method.shortOfMoneyLoans),
+    becomesShortOfMoney: estimatedBy(method.becomesShortElsewhere),
     mortgagesUnpaid: estimatedBy(method.mortgageNplFromBankNpl),
     eatOutCheaply: estimatedBy(method.eatingOutCheapFill),
     rent: estimatedBy(method.actualRentTotal),

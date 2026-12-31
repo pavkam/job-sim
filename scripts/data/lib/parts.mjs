@@ -619,6 +619,7 @@ export const PARTS = {
         'short_of_money_owe_other_loans',
         'short_of_money_part_of_income',
         'short_of_money_part_of_spending',
+        'short_of_money_part_of_wealth',
       ],
     },
     economy_slump_scar: { indicator: ['capital_output_ratio', 'depreciation_rate'] },
@@ -943,10 +944,17 @@ export const PARTS = {
       'indicator source_id': [
         'wealth_by_asset|eurostat_household_balance_sheets',
         'wealth_by_asset|fed_dfa',
+        'household_wealth|eurostat_household_balance_sheets',
+        'household_wealth|fed_dfa',
       ],
       indicator: ['equity_share_by_band'],
     },
-    wealth_more: { 'indicator source_id': ['wealth_by_asset|oecd_household_sheets'] },
+    wealth_more: {
+      'indicator source_id': [
+        'wealth_by_asset|oecd_household_sheets',
+        'household_wealth|oecd_household_sheets',
+      ],
+    },
     world: {
       'indicator method_id': [
         'average_pay|taiwan_from_peers',

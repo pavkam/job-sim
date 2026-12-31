@@ -262,6 +262,10 @@ export interface Households {
   readonly shortOfMoneyIncome?: Known<'share'>;
   /** Part of all spending of households that is done by those short of money. */
   readonly shortOfMoneySpending?: Known<'share'>;
+  /** Part of all that households own, before debts, that belongs to those short of money. */
+  readonly shortOfMoneyOwns?: Known<'share'>;
+  /** Of households that are not short of money, how many are short a year later. */
+  readonly becomesShortOfMoney?: Known<'share'>;
   /** People whose household could not pay a bill of about a month at the poverty line from its own money. */
   readonly cannotPayAMonthOfBasics?: Known<'share'>;
   /** Share of mortgages in serious arrears. */
@@ -270,6 +274,8 @@ export interface Households {
   readonly eatOutCheaply: Known<'share', By<Tenth>>;
   /** Share of household income paid each year in interest and principal on debt. */
   readonly debtService?: Known<'share'>;
+  /** What all households own, before debts. */
+  readonly owns?: Known<'of GDP'>;
   /** Share of what households own, before debts, held in this kind of asset. */
   readonly holds?: Known<'share', Partial<By<Asset>>>;
   /** Share of households in this band that own shares, directly or through funds and pensions. */

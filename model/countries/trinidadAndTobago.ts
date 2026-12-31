@@ -413,20 +413,24 @@ export const trinidadAndTobago = countryModel({
     countryOwnsAbroadIn: estimatedBy(method.currencySharesFilled),
     countryOwesAbroadIn: estimatedBy(method.currencySharesFilled),
     agreements: by.abroad.agreements.wtoRta.of(
-      { rta_141: 1973, rta_146: 1989, rta_605: 2008, rta_1097: 2021 },
+      { caricom: 1973, eu_cariforum_states: 2008, gstp: 1989, uk_cariforum_states: 2021 },
       2026,
       {
         at: words(
           'Export of all agreements, sheet 1, RTA ID ',
-          { rta_141: '141,', rta_146: '146,', rta_605: '605,', rta_1097: '1097,' },
+          {
+            caricom: '141,',
+            eu_cariforum_states: '605,',
+            gstp: '146,',
+            uk_cariforum_states: '1097,',
+          },
           ' columns Current signatories, Type and Entry into Force',
         ),
         note: {
-          rta_141: 'Caribbean Community and Common Market (CARICOM): a customs union.',
-          rta_146:
-            'Global System of Trade Preferences among Developing Countries (GSTP): lower customs on some goods.',
-          rta_605: 'EU - CARIFORUM States: free trade in goods.',
-          rta_1097: 'United Kingdom - CARIFORUM States: free trade in goods.',
+          caricom: 'Caribbean Community and Common Market (CARICOM): a customs union.',
+          eu_cariforum_states: 'EU - CARIFORUM States: free trade in goods.',
+          gstp: 'Global System of Trade Preferences among Developing Countries (GSTP): lower customs on some goods.',
+          uk_cariforum_states: 'United Kingdom - CARIFORUM States: free trade in goods.',
         },
       },
     ),
@@ -653,6 +657,8 @@ export const trinidadAndTobago = countryModel({
     shortOfMoneyOweOtherLoans: estimatedBy(method.shortOfMoneyLoans),
     shortOfMoneyIncome: estimatedBy(method.shortOfMoneyLoans),
     shortOfMoneySpending: estimatedBy(method.shortOfMoneyLoans),
+    shortOfMoneyOwns: estimatedBy(method.shortOfMoneyLoans),
+    becomesShortOfMoney: estimatedBy(method.becomesShortElsewhere),
     mortgagesUnpaid: estimatedBy(method.mortgageNplFromBankNpl),
     eatOutCheaply: estimatedBy(method.eatingOutCheapFill),
     rent: estimatedBy(method.actualRentTotal),

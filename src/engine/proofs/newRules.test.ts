@@ -137,6 +137,8 @@ describe.each(NEW_RULES)('the new rules, the rate $rate', newRules => {
         return Array.from({ length: run.months }, (_, k) => {
           const now = moved(k + 1) / gdp;
           lasting += (now - lasting) / learn;
+          // No more is lost or gained for good than is there now (LI5).
+          lasting = Math.max(Math.min(0, now), Math.min(Math.max(0, now), lasting));
           return { moved: now, lasting, spent: spent(k + 1) / gdp };
         });
       };

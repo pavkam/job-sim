@@ -348,7 +348,7 @@ export const barbados = countryModel({
     countryOwnsAbroad: by.abroad.countryOwnsAbroad.wbReserves.of({ reserves: 0.1949 }, 2025),
     rateOfOtherBanks: estimatedBy(method.policyRateAbroad),
     agreements: by.abroad.agreements.wtoRta.of(
-      { rta_141: 1973, rta_605: 2008, rta_1097: 2021 },
+      { caricom: 1973, eu_cariforum_states: 2008, uk_cariforum_states: 2021 },
       2026,
     ),
   },
@@ -574,6 +574,8 @@ export const barbados = countryModel({
     shortOfMoneyOweOtherLoans: estimatedBy(method.shortOfMoneyLoans),
     shortOfMoneyIncome: estimatedBy(method.shortOfMoneyLoans),
     shortOfMoneySpending: estimatedBy(method.shortOfMoneyLoans),
+    shortOfMoneyOwns: estimatedBy(method.shortOfMoneyLoans),
+    becomesShortOfMoney: estimatedBy(method.becomesShortElsewhere),
     mortgagesUnpaid: estimatedBy(method.mortgageNplFromBankNpl),
     eatOutCheaply: estimatedBy(method.eatingOutCheapFill),
     rent: estimatedBy(method.actualRentTotal),

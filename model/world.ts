@@ -1481,6 +1481,20 @@ export const wholeWorld: World = {
         'A guess. Between 51% and 62% if the share of households is right',
       ),
     ),
+    shortOfMoneyOwns: estimated(
+      share(0.327),
+      method.shortOfMoneyLoans,
+      from.wbGdpPersonPpp.at(
+        'households_short_of_money of WLD (64%), less the gap for what households own in the United States and Mexico',
+        2025,
+        'A guess. Between 22% and 45% if the share of households is right',
+      ),
+    ),
+    becomesShortOfMoney: estimated(
+      share(0.131),
+      method.becomesShortElsewhere,
+      from.fedScfPanel2009.at('The United States, 2007 to 2009', 2009, note.becomesShortOfMoney),
+    ),
     mortgagesUnpaid: estimated(
       share(0.0268779),
       method.worldWeightedMean,

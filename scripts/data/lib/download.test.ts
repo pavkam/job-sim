@@ -3,7 +3,7 @@ import { mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'n
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { expect, test } from 'vitest';
-import { limited, load, MAX, noRoom, originalOf, split, stops, verdict } from './download.mjs';
+import { fetchOpen, limited, load, MAX, noRoom, originalOf, split, stops, verdict } from './download.mjs';
 import { closedBy, fits, pause } from './robots.mjs';
 
 /** The rules that the door was built for: a site that opens single files below a closed folder, and one that closes its PDFs. */
@@ -88,8 +88,9 @@ test('the arguments of curl: an address in a header is not the one to read, and 
   expect(() => split(['https://a.org', 'https://b.org'])).toThrow(/One address/);
 });
 
-/** A site of its own process, since curl holds this one up: /sized says how large it is, /unsized doesn't. Both have 2 MB. */
+/** A site of its own process, since curl holds this one up: /sized says how large it is, /unsized doesn't. Both have 2 MB. It has no rules. */
 const SITE = `require('node:http').createServer((ask, answer) => {
+  if (ask.url === '/robots.txt') return answer.writeHead(404).end();
   if (ask.url === '/sized') answer.setHeader('content-length', 2e6);
   for (let k = 0; k < 20; k++) answer.write(Buffer.alloc(1e5));
   answer.end();
@@ -108,12 +109,15 @@ test('a file over the limit is stopped, with a size named or not, and the one fr
       expect(readdirSync(folder)).toEqual(['table.csv']);
       expect(readFileSync(file, 'utf8')).toBe('from before');
       expect(() => load(url, ['-sS'], 1), path).toThrow('Larger than 1 MB');
+      await expect(fetchOpen(url, { max: 1 }).then((answer) => answer.arrayBuffer()), path).rejects.toThrow('Larger than 1 MB');
+      expect((await (await fetchOpen(url, { max: 3 })).arrayBuffer()).byteLength).toBe(2e6);
       load(url, ['-sS', '-o', file], 3);
       expect(readFileSync(file)).toHaveLength(2e6);
       expect(readdirSync(folder)).toEqual(['table.csv']);
     }
   } finally {
     site.kill();
+    readdirSync('data/raw/robots').filter((f) => f.startsWith('127.0.0.1_')).forEach((f) => rmSync(join('data/raw/robots', f)));
     rmSync(folder, { recursive: true });
   }
 });

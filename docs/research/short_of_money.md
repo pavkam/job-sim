@@ -8,20 +8,36 @@ When the interest on running loans rises, who has something put aside can go on 
 ## What was found
 Two surveys publish their answers household by household, free to use. We counted ourselves:
 
-| | Households short of money | Their part of home loans | Of other loans | Of income | Of spending |
-| --- | --- | --- | --- | --- | --- |
-| United States, 2025 | 44% | 28% | 42% | 24% | 32% |
-| United States, 2022 | 41% | 24% | 38% | 21% | not asked |
-| Mexico, 2019 | 85% | 79% | 76% | 83% | not asked |
+| | Households short of money | Their part of home loans | Of other loans | Of income | Of spending | Of what all own |
+| --- | --- | --- | --- | --- | --- | --- |
+| United States, 2025 | 44% | 28% | 42% | 24% | 32% | 10% |
+| United States, 2022 | 41% | 24% | 38% | 21% | not asked | 10% |
+| Mexico, 2019 | 85% | 79% | 76% | 83% | not asked | 71% |
 
 - **They aren't only the poorest.** In the United States in 2025, 71% of the lowest tenth by income are short of money, 45 to 47% in the middle and 11% of the top tenth. In Mexico it is 76% even of the top tenth.
 - **Spending** in the United States is with rent and what is paid on home loans. Without homes it is 29%. For Mexico we take the middle between their part of income and of households, 84%, marked as a guess.
+
+- **What they own** is before debts: money, homes, land, businesses and pension savings, without cars and furniture.
+
+## Who becomes short of money
+The American central bank asked the same 3,857 families in 2007 and again in 2009. We counted by the same line. Script: `scripts/data/becomes_short.mjs`, fact `becomes_short_of_money`.
+
+| | After two years | In one year, worked out |
+| --- | --- | --- |
+| Not short, then short | 22.8% (20.9 to 24.8) | 13.1% (12 to 23) |
+| Short, then no longer | 22.6% (20.5 to 24.9) | 13.0% |
+
+- **Just as many go each way**, so the part that is short hardly moved: 46% to 48%. A rule that knows only the way in would make everybody short in the end.
+- **From two years to one** we take the same chance in both years. If nobody came back in between it would be 12%, and if all who move do so at once 23%.
+- **Held against others:** with two weeks of income as the line we get 17.3% in two years. Kaplan, Violante and Weidner have 18.4% from the same survey (working paper 20073, table 4).
+- **Rather high for calm times.** These were years of crisis, and some of it is noise near the line. Of families with over two months put aside, 15.5% were short two years later.
+- **All other countries get the American number, as a marked guess.** We found no other survey with free answers that asks the same families twice.
 
 ## How the other countries were filled
 - **27 more countries of the OECD.** The OECD counts who has less than three months at the poverty line. In the United States in 2022 that was 46%, against 41% for a month of one's own income. The others get the same distance.
 - **Europe outside it, and Turkey.** Eurostat asks who could pay an unexpected bill of about a month at the poverty line. We add the usual distance of the countries that have both. Half are off by less than 7 points, nine in ten by less than 22.
 - **All others:** by income per person. Half are off by less than 7 points, nine in ten by less than 30. It was tried mostly on rich countries.
-- **Their part of loans, income and spending:** the middle of the two distances in the table above, with the two as the range. We draw no line by how rich a country is: two countries make no rule.
+- **Their part of loans, income, spending and wealth:** the middle of the two distances in the table above, with the two as the range. We draw no line by how rich a country is: two countries make no rule.
 - **The link to the OECD's number uses the American survey of 2022**, because the OECD's number is of 2022 too.
 
 Each guess has its range in its note. The Eurostat number stands beside it as a record of its own, `cannot_pay_a_month_of_basics`.

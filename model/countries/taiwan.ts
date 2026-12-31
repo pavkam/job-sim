@@ -292,17 +292,32 @@ export const taiwan = countryModel({
     rateOfOtherBanks: estimatedBy(method.policyRateAbroad),
     sellsMachines: estimatedBy(method.machineExportSplit),
     agreements: by.abroad.agreements.wtoRta.of(
-      { rta_424: 2006, rta_425: 2004, rta_874: 2013, rta_890: 2014 },
+      {
+        guatemala_taiwan: 2006,
+        new_zealand_taiwan: 2013,
+        panama_taiwan: 2004,
+        singapore_taiwan: 2014,
+      },
       2026,
       {
         at: words(
           'Export of all agreements, sheet 1, RTA ID ',
-          { rta_424: '424,', rta_425: '425,', rta_874: '874,', rta_890: '890,' },
+          {
+            guatemala_taiwan: '424,',
+            new_zealand_taiwan: '874,',
+            panama_taiwan: '425,',
+            singapore_taiwan: '890,',
+          },
           ' columns Current signatories, Type and Entry into Force',
         ),
         note: words(
           '',
-          { rta_424: 'Guatemala', rta_425: 'Panama', rta_874: 'New Zealand', rta_890: 'Singapore' },
+          {
+            guatemala_taiwan: 'Guatemala',
+            new_zealand_taiwan: 'New Zealand',
+            panama_taiwan: 'Panama',
+            singapore_taiwan: 'Singapore',
+          },
           ' - Chinese Taipei: free trade in goods.',
         ),
       },
@@ -454,6 +469,8 @@ export const taiwan = countryModel({
     shortOfMoneyOweOtherLoans: estimatedBy(method.shortOfMoneyLoans),
     shortOfMoneyIncome: estimatedBy(method.shortOfMoneyLoans),
     shortOfMoneySpending: estimatedBy(method.shortOfMoneyLoans),
+    shortOfMoneyOwns: estimatedBy(method.shortOfMoneyLoans),
+    becomesShortOfMoney: estimatedBy(method.becomesShortElsewhere),
     mortgagesUnpaid: estimatedBy(method.taiwanFromPeers),
     eatOutCheaply: estimatedBy(method.eatingOutCheapFill),
     rent: estimatedBy(method.actualRentTotal),

@@ -10,13 +10,13 @@ export const agreements: readonly Check[] = [
   )
     .own()
     .of({
-      'ABW AIA BMU CYM GRL IOT NCL PYF SPM TCA WLF': 'rta_148',
+      'ABW AIA BMU CYM GRL IOT NCL PYF SPM TCA WLF': 'eu_oct',
       'AFG CAF COK CPV ETH GAB GMB GNQ HTI IRQ KIR LBR LBY MAC MDG MSR NIU SLE TCD TJK TON TUV':
         every(2),
       'AGO ATG BDI BEN BFA BHS BLZ BRB BTN COD COG DMA DZA GIN GNB GRD IRN JAM KNA LCA MDV MLI MWI NER NGA NPL RWA SDN SEN SUR SYR TGO UGA VCT VEN VUT ZMB':
         every(3),
       'ALB BGD BHR CIV CMR DOM GHA KEN MNE OMN PNG SLB SYC TKM UZB': every(5),
-      AND: 'rta_109',
+      AND: 'eu_andorra',
       'ARE ARM BRA EGY GTM KGZ MDA NIC PHL': every(11),
       'ARG ECU HKG KHM LAO MUS PRY': every(9),
       AUS: every(19),
@@ -32,9 +32,9 @@ export const agreements: readonly Check[] = [
       CHL: every(32),
       'CHN IND': every(22),
       'COL CRI': every(15),
-      'DJI ESH MRT STP': 'rta_1086',
-      ERI: 'rta_121',
-      'FSM NRU': 'rta_582',
+      'DJI ESH MRT STP': 'afcfta',
+      ERI: 'comesa',
+      'FSM NRU': 'picta',
       GBR: every(40),
       'GEO THA USA': every(14),
       'HND KAZ SLV': every(12),
@@ -43,12 +43,12 @@ export const agreements: readonly Check[] = [
       'JPN PAN': every(18),
       'KOR MEX': every(23),
       'LIE NOR': every(37),
-      MNG: 'rta_835',
+      MNG: 'japan_mongolia',
       PER: every(24),
-      PRK: 'rta_146',
+      PRK: 'gstp',
       'SGP TUR': every(28),
-      SMR: 'rta_386',
+      SMR: 'eu_san_marino',
       UKR: every(21),
-      YEM: 'rta_16',
+      YEM: 'pafta',
     }),
 ];

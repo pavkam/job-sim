@@ -217,7 +217,7 @@ export const latvia = countryModel({
       from.eurostatEdp.at(
         'Eurostat gov_10dd_edpt1 B9, general government (S13), percent of GDP, 2025',
         2025,
-        'Taken from Eurostat because it holds the value notified by the country, where the IMF figure for this year is an estimate (found by the review, data/checks/economy_review_eurostat_gov.csv)',
+        'Taken from Eurostat because it holds the value notified by the country, where the IMF figure for this year is an estimate (found by the review)',
       ),
     ),
     debt: by.state.debt.imfOutlook.of(0.46887489, 2025),
@@ -629,9 +629,12 @@ export const latvia = countryModel({
     shortOfMoneyOweOtherLoans: estimatedBy(method.shortOfMoneyLoans),
     shortOfMoneyIncome: estimatedBy(method.shortOfMoneyLoans),
     shortOfMoneySpending: estimatedBy(method.shortOfMoneyLoans),
+    shortOfMoneyOwns: estimatedBy(method.shortOfMoneyLoans),
+    becomesShortOfMoney: estimatedBy(method.becomesShortElsewhere),
     cannotPayAMonthOfBasics: by.households.cannotPayAMonthOfBasics.of(0.437, 2025),
     mortgagesUnpaid: by.households.mortgagesUnpaid.of(0.004, 2026),
     eatOutCheaply: estimatedBy(method.eatingOutCheapFill),
+    owns: by.households.owns.of(1.705, 2023, { note: note.householdWealth2 }),
     holds: by.households.holds.of(
       {
         bonds: 0.0060333,

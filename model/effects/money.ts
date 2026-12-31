@@ -220,13 +220,13 @@ export const money: readonly Effect[] = [
     default: -0.006,
     low: -0.003,
     high: -0.015,
-    unit: 'share of GDP per point of real rate held',
+    unit: 'share of GDP per point of real rate',
     lagMonths: 18,
     appliesTo: 'WLD',
     locator:
-      "ECB Economic Bulletin 3/2023 box: rates up 350 bp from July 2022 to March 2023 lowered GDP growth by 'around 2 percentage points on average over the period 2022-25'; Iacoviello and Navarro, JIMF 95, p. 239 (US GDP about -0.7% after two years per 100 bp); Ramey 2016, table 3.1 p. 102 (from -0.7% at 8 quarters to -2.2% at 18 months); Peersman and Smets, ECB WP 91: 'The effect on output reaches a peak after 3 to 5 quarters'",
+      "Lowest output after a rise of one point that fades. Iacoviello and Navarro, JIMF 95, p. 239: US GDP about -0.7% after two years. Peersman and Smets, ECB WP 91, graph 1, read by eye: -0.15% for 0.30 points in the euro area and -0.19% for 0.45 points in the US, after 2 to 5 quarters. Ramey 2016, table 1, p. 99: -0.6% (Faust and others; Bernanke and others), -0.7% (Christiano and others; Boivin and others after 1984), -1.3% to -1.8% in others, and p. 101: in the longer sample 'the effects are less than half'",
     confidence: 'medium',
-    note: "Per point is ours, from the ECB box. The model reaches it after 18 months of a rate held a point higher: money.ts calibrates its push to that, with the model's own spending and jobs in between.",
+    note: "For a rate that goes up by a point as a surprise and comes down again. Half of the results we read lie between -0.4% and -0.7%, and ours is among them. The others are larger, but for one that finds no fall. The low end is half of the best known one, as in its longer sample. The high end isn't the highest: four studies in Ramey's table find 2% to 5%. A rate that STAYS up costs more: in three models of the ECB (Economic Bulletin 3/2023, box 6) output is about 5 to 8% lower after four years with short rates about 2.7 points higher on average, which is not in this range. The model reaches this size with a surprise that fades: money.ts calibrates its push to that, with the model's own spending and jobs in between.",
     sources: [from.ecbEb20233, from.iacovielloNavarro2019, from.ramey2016, from.peersmanSmets2001],
   }),
   effect({

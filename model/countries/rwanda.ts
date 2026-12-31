@@ -400,22 +400,18 @@ export const rwanda = countryModel({
     ),
     countryOwnsAbroadIn: estimatedBy(method.currencySharesFilled),
     countryOwesAbroadIn: estimatedBy(method.currencySharesFilled),
-    agreements: by.abroad.agreements.wtoRta.of(
-      { rta_94: 2007, rta_121: 1994, rta_1086: 2019 },
-      2026,
-      {
-        at: words(
-          'Export of all agreements, sheet 1, RTA ID ',
-          { rta_94: '94,', rta_121: '121,', rta_1086: '1086,' },
-          ' columns Current signatories, Type and Entry into Force',
-        ),
-        note: {
-          rta_94: 'East African Community (EAC): a customs union.',
-          rta_121: 'Common Market for Eastern and Southern Africa (COMESA): a customs union.',
-          rta_1086: 'African Continental Free Trade Area (AfCFTA): free trade in goods.',
-        },
+    agreements: by.abroad.agreements.wtoRta.of({ afcfta: 2019, comesa: 1994, eac: 2007 }, 2026, {
+      at: words(
+        'Export of all agreements, sheet 1, RTA ID ',
+        { afcfta: '1086,', comesa: '121,', eac: '94,' },
+        ' columns Current signatories, Type and Entry into Force',
+      ),
+      note: {
+        afcfta: 'African Continental Free Trade Area (AfCFTA): free trade in goods.',
+        comesa: 'Common Market for Eastern and Southern Africa (COMESA): a customs union.',
+        eac: 'East African Community (EAC): a customs union.',
       },
-    ),
+    }),
   },
 
   links: {
@@ -624,6 +620,8 @@ export const rwanda = countryModel({
     shortOfMoneyOweOtherLoans: estimatedBy(method.shortOfMoneyLoans),
     shortOfMoneyIncome: estimatedBy(method.shortOfMoneyLoans),
     shortOfMoneySpending: estimatedBy(method.shortOfMoneyLoans),
+    shortOfMoneyOwns: estimatedBy(method.shortOfMoneyLoans),
+    becomesShortOfMoney: estimatedBy(method.becomesShortElsewhere),
     mortgagesUnpaid: estimatedBy(method.mortgageNplFromBankNpl),
     eatOutCheaply: estimatedBy(method.eatingOutCheapFill),
     rent: estimatedBy(method.actualRentTotal),

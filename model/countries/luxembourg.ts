@@ -890,9 +890,12 @@ export const luxembourg = countryModel({
     shortOfMoneyOweOtherLoans: estimatedBy(method.shortOfMoneyLoans),
     shortOfMoneyIncome: estimatedBy(method.shortOfMoneyLoans),
     shortOfMoneySpending: estimatedBy(method.shortOfMoneyLoans),
+    shortOfMoneyOwns: estimatedBy(method.shortOfMoneyLoans),
+    becomesShortOfMoney: estimatedBy(method.becomesShortElsewhere),
     cannotPayAMonthOfBasics: by.households.cannotPayAMonthOfBasics.of(0.218, 2025),
     mortgagesUnpaid: by.households.mortgagesUnpaid.of(0.016, 2026),
     eatOutCheaply: estimatedBy(method.eatingOutCheapFill),
+    owns: by.households.owns.of(3.75, 2023),
     holds: by.households.holds.of(
       {
         bonds: 0.014375,

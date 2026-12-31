@@ -321,7 +321,7 @@ export const yemen = countryModel({
         ),
       },
     ),
-    agreements: by.abroad.agreements.wtoRta.of({ rta_16: 1998 }, 2026, {
+    agreements: by.abroad.agreements.wtoRta.of({ pafta: 1998 }, 2026, {
       at: 'Export of all agreements, sheet 1, RTA ID 16, columns Current signatories, Type and Entry into Force',
       note: note.inTradeAgreement115,
     }),
@@ -520,6 +520,8 @@ export const yemen = countryModel({
     shortOfMoneyOweOtherLoans: estimatedBy(method.shortOfMoneyLoans),
     shortOfMoneyIncome: estimatedBy(method.shortOfMoneyLoans),
     shortOfMoneySpending: estimatedBy(method.shortOfMoneyLoans),
+    shortOfMoneyOwns: estimatedBy(method.shortOfMoneyLoans),
+    becomesShortOfMoney: estimatedBy(method.becomesShortElsewhere),
     mortgagesUnpaid: estimatedBy(method.gapMedianPeers),
     eatOutCheaply: estimatedBy(method.eatingOutCheapFill),
     rent: estimatedBy(method.actualRentTotal),

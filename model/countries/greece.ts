@@ -685,9 +685,12 @@ export const greece = countryModel({
     shortOfMoneyOweOtherLoans: estimatedBy(method.shortOfMoneyLoans),
     shortOfMoneyIncome: estimatedBy(method.shortOfMoneyLoans),
     shortOfMoneySpending: estimatedBy(method.shortOfMoneyLoans),
+    shortOfMoneyOwns: estimatedBy(method.shortOfMoneyLoans),
+    becomesShortOfMoney: estimatedBy(method.becomesShortElsewhere),
     cannotPayAMonthOfBasics: by.households.cannotPayAMonthOfBasics.of(0.505, 2025),
     mortgagesUnpaid: by.households.mortgagesUnpaid.of(0.074, 2026),
     eatOutCheaply: estimatedBy(method.eatingOutCheapFill),
+    owns: by.households.owns.of(2.626, 2023, { note: note.householdWealth2 }),
     holds: by.households.holds.of(
       {
         bonds: 0.015168,

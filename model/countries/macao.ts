@@ -335,15 +335,15 @@ export const macao = countryModel({
       2025,
     ),
     rateOfOtherBanks: estimatedBy(method.policyRateAbroad),
-    agreements: by.abroad.agreements.wtoRta.of({ rta_56: 2003, rta_1029: 2017 }, 2026, {
+    agreements: by.abroad.agreements.wtoRta.of({ china_macao: 2003, hong_kong_macao: 2017 }, 2026, {
       at: words(
         'Export of all agreements, sheet 1, RTA ID ',
-        { rta_56: '56,', rta_1029: '1029,' },
+        { china_macao: '56,', hong_kong_macao: '1029,' },
         ' columns Current signatories, Type and Entry into Force',
       ),
       note: words(
         '',
-        { rta_56: 'China', rta_1029: 'Hong Kong, China' },
+        { china_macao: 'China', hong_kong_macao: 'Hong Kong, China' },
         ' - Macao, China: free trade in goods.',
       ),
     }),
@@ -477,6 +477,8 @@ export const macao = countryModel({
     shortOfMoneyOweOtherLoans: estimatedBy(method.shortOfMoneyLoans),
     shortOfMoneyIncome: estimatedBy(method.shortOfMoneyLoans),
     shortOfMoneySpending: estimatedBy(method.shortOfMoneyLoans),
+    shortOfMoneyOwns: estimatedBy(method.shortOfMoneyLoans),
+    becomesShortOfMoney: estimatedBy(method.becomesShortElsewhere),
     mortgagesUnpaid: estimatedBy(method.mortgageNplFromBankNpl),
     eatOutCheaply: estimatedBy(method.eatingOutCheapFill),
     rent: estimatedBy(method.actualRentTotal),

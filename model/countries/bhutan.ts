@@ -360,19 +360,18 @@ export const bhutan = countryModel({
     countryOwnsAbroadIn: estimatedBy(method.currencySharesFilled),
     countryOwesAbroadIn: estimatedBy(method.currencySharesFilled),
     agreements: by.abroad.agreements.wtoRta.of(
-      { rta_124: 1995, rta_188: 2006, rta_562: 2006 },
+      { india_bhutan: 2006, safta: 2006, sapta: 1995 },
       2026,
       {
         at: words(
           'Export of all agreements, sheet 1, RTA ID ',
-          { rta_124: '124,', rta_188: '188,', rta_562: '562,' },
+          { india_bhutan: '562,', safta: '188,', sapta: '124,' },
           ' columns Current signatories, Type and Entry into Force',
         ),
         note: {
-          rta_124:
-            'South Asian Preferential Trade Arrangement (SAPTA): lower customs on some goods.',
-          rta_188: 'South Asian Free Trade Agreement (SAFTA): free trade in goods.',
-          rta_562: 'India - Bhutan: lower customs on some goods.',
+          india_bhutan: 'India - Bhutan: lower customs on some goods.',
+          safta: 'South Asian Free Trade Agreement (SAFTA): free trade in goods.',
+          sapta: 'South Asian Preferential Trade Arrangement (SAPTA): lower customs on some goods.',
         },
       },
     ),
@@ -584,6 +583,8 @@ export const bhutan = countryModel({
     shortOfMoneyOweOtherLoans: estimatedBy(method.shortOfMoneyLoans),
     shortOfMoneyIncome: estimatedBy(method.shortOfMoneyLoans),
     shortOfMoneySpending: estimatedBy(method.shortOfMoneyLoans),
+    shortOfMoneyOwns: estimatedBy(method.shortOfMoneyLoans),
+    becomesShortOfMoney: estimatedBy(method.becomesShortElsewhere),
     mortgagesUnpaid: estimatedBy(method.mortgageNplFromBankNpl),
     eatOutCheaply: estimatedBy(method.eatingOutCheapFill),
     rent: estimatedBy(method.actualRentTotal),

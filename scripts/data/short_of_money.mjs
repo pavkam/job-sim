@@ -9,7 +9,8 @@ import { donors, median } from './lib/fill.mjs';
 
 const RAW = 'data/raw/short_of_money';
 const OUT = 'economy_short_of_money.csv';
-const today = new Date().toISOString().slice(0, 10);
+/** The day the files were fetched. It changes when they are fetched again, not when this runs again. */
+const today = '2026-12-30';
 mkdirSync(RAW, { recursive: true });
 const load = (name, url) => {
   curl(['-sSL', '--fail', '-m', '300', '-o', RAW + '/' + name, url]);
@@ -45,9 +46,9 @@ const scale = (share) => {
 
 // 1. Two surveys, household by household
 const sum = (row, keys) => keys.reduce((a, key) => a + Number(row[key] || 0), 0);
-const survey = (rows, { weight, income, money, home, all, spending }) => {
-  const total = { households: 0, home: 0, other: 0, income: 0, spending: 0 };
-  const short = { households: 0, home: 0, other: 0, income: 0, spending: 0 };
+const survey = (rows, { weight, income, money, home, all, spending, owned = [] }) => {
+  const total = { households: 0, home: 0, other: 0, income: 0, spending: 0, wealth: 0 };
+  const short = { households: 0, home: 0, other: 0, income: 0, spending: 0, wealth: 0 };
   for (const row of rows) {
     const w = sum(row, [weight]);
     const h = sum(row, home);
@@ -58,15 +59,17 @@ const survey = (rows, { weight, income, money, home, all, spending }) => {
       t.other += w * o;
       t.income += w * sum(row, [income]);
       t.spending += w * (spending?.(row) ?? 0);
+      t.wealth += w * sum(row, [...money, ...owned]);
     }
   }
-  return { rows: rows.length, households: short.households / total.households, home: short.home / total.home, other: short.other / total.other, income: short.income / total.income, spending: spending && short.spending / total.spending };
+  return { rows: rows.length, households: short.households / total.households, home: short.home / total.home, other: short.other / total.other, income: short.income / total.income, spending: spending && short.spending / total.spending, wealth: short.wealth / total.wealth };
 };
 const FED = 'https://www.federalreserve.gov/econres/files/';
-const american = { weight: 'WGT', income: 'INCOME', money: ['LIQ', 'CDS', 'SAVBND', 'STOCKS', 'BOND', 'NMMF'], home: ['MRTHEL', 'RESDBT'], all: ['DEBT'] };
+const american = { weight: 'WGT', income: 'INCOME', money: ['LIQ', 'CDS', 'SAVBND', 'STOCKS', 'BOND', 'NMMF'], home: ['MRTHEL', 'RESDBT'], all: ['DEBT'], owned: ['RETQLIQ', 'CASHLI', 'OTHMA', 'HOUSES', 'ORESRE', 'NNRESRE', 'BUS'] };
 /** What is spent in a year without homes and without paying back loans, asked for the first time in 2025, and by the month what a home costs. */
 const goods = (row) => sum(row, ['TOTSPENDNH']);
 const americans = unpack(load('scfp2025excel.zip', FED + 'scfp2025excel.zip'), 'SCFP2025.csv');
+const MEXICAN = ['V_AFORE', 'V_SEGVID', 'VAL_VPAL', 'VAL_VSEC', 'VAL_NGCIO', 'VAL_BPROD'];
 const direct = new Map([
   ['USA', {
     ...survey(americans, { ...american, spending: (row) => goods(row) + 12 * sum(row, ['RENT', 'MORTPAY']) }),
@@ -76,7 +79,7 @@ const direct = new Map([
   }],
   ['MEX', {
     ...survey(unpack(load('enfih_2019.zip', 'https://www.inegi.org.mx/contenidos/programas/enfih/2019/datosabiertos/conjunto_de_datos_enfih_2019_csv.zip'), 'conjunto_de_datos_tconcentradora_enfih_2019/conjunto_de_datos/conjunto_de_datos_tconcentradora_enfih_2019.csv'), {
-      weight: 'FAC_HOG', income: 'ING_TOTAL', money: ['V_CTACHQS', 'V_NOMPEN', 'V_CTAGOB', 'V_PRVINVR', 'V_OTROAF'], home: ['MTO_HIPOT'], all: ['MTO_HIPOT', 'MTO_NOHIPO'],
+      weight: 'FAC_HOG', income: 'ING_TOTAL', money: ['V_CTACHQS', 'V_NOMPEN', 'V_CTAGOB', 'V_PRVINVR', 'V_OTROAF'], home: ['MTO_HIPOT'], all: ['MTO_HIPOT', 'MTO_NOHIPO'], owned: MEXICAN,
     }),
     year: 2019,
     source_id: 'inegi_enfih',
@@ -153,7 +156,7 @@ const gaps = (kind) => [...direct.values()].map((x) => scale(x.households) - sca
 const mexico = direct.get('MEX');
 mexico.spending = (mexico.income + mexico.households) / 2;
 mexico.guessed = 'spending';
-const gap = { home: gaps('home'), other: gaps('other'), income: gaps('income'), spending: gaps('spending') };
+const gap = { home: gaps('home'), other: gaps('other'), income: gaps('income'), spending: gaps('spending'), wealth: gaps('wealth') };
 
 const facts = [];
 const checks = [];
@@ -210,7 +213,7 @@ for (const iso3 of places.filter((c) => !shares.has(c))) {
 }
 for (const iso3 of places) {
   const s = shares.get(iso3);
-  for (const [kind, indicator, words] of [['home', 'short_of_money_owe_home_loans', 'home loans'], ['other', 'short_of_money_owe_other_loans', 'other loans'], ['income', 'short_of_money_part_of_income', 'income'], ['spending', 'short_of_money_part_of_spending', 'spending']]) {
+  for (const [kind, indicator, words] of [['home', 'short_of_money_owe_home_loans', 'home loans'], ['other', 'short_of_money_owe_other_loans', 'other loans'], ['income', 'short_of_money_part_of_income', 'income'], ['spending', 'short_of_money_part_of_spending', 'spending'], ['wealth', 'short_of_money_part_of_wealth', 'what households own']]) {
     if (direct.has(iso3)) {
       const x = direct.get(iso3);
       if (x.guessed === kind) {
@@ -220,6 +223,10 @@ for (const iso3 of places) {
       if (kind === 'spending') {
         const homeless = survey(americans, { ...american, spending: goods }).spending;
         add(iso3, indicator, x[kind], x.year, x.source_id, x.where + '; TOTSPENDNH + 12 x (RENT + MORTPAY)', 'measured', 'm_short_of_money', 'Counted by us, with rent and what is paid on home loans. Without homes it is ' + percent(homeless), { note: 'No second source read' });
+        continue;
+      }
+      if (kind === 'wealth') {
+        add(iso3, indicator, x[kind], x.year, x.source_id, x.where + '; owned: these and ' + (iso3 === 'USA' ? american.owned : MEXICAN).join(' + '), 'measured', 'm_short_of_money', 'Counted by us, before debts, without cars and furniture. They are ' + percent(x.households) + ' of households', { note: 'No second source read' });
         continue;
       }
       add(iso3, indicator, x[kind], x.year, x.source_id, x.where, 'measured', 'm_short_of_money', 'Counted by us. They are ' + percent(x.households) + ' of households', { note: 'No second source read' });
@@ -252,19 +259,23 @@ table('methods', ['method_id', 'title', 'explanation', 'formula', 'inputs'], [
 
 For the United States we add up income and spending in the same way.
 
+What they own is all of the money above, savings for a pension, homes, land and businesses. Debts are not taken off, and cars and furniture are left out.
+
 One answer in that survey is a warning, and a test for our engine. Asked what they would do with money that comes once and unexpectedly, those short of money would spend ${windfall(true)} of it, the others ${windfall(false)}. Theory says that who is short spends nearly all. No number of ours is made from this.
 
-The poverty line would be another measure. Fewer people have less than a month at the poverty line. In the United States in 2022 they owed only about 12 to 14% of home loans. That is the least it can be, because who lacks a month at the poverty line nearly always lacks a month of their own income too.`, formula: 'share = weight of households with money < income / 12, over the weight of all; the same with what they owe, get and spend', inputs: 'households_short_of_money|short_of_money_owe_home_loans|short_of_money_owe_other_loans|short_of_money_part_of_income|short_of_money_part_of_spending' },
+The poverty line would be another measure. Fewer people have less than a month at the poverty line. In the United States in 2022 they owed only about 12 to 14% of home loans. That is the least it can be, because who lacks a month at the poverty line nearly always lacks a month of their own income too.`, formula: 'share = weight of households with money < income / 12, over the weight of all; the same with what they owe, get, spend and own', inputs: 'households_short_of_money|short_of_money_owe_home_loans|short_of_money_owe_other_loans|short_of_money_part_of_income|short_of_money_part_of_spending|short_of_money_part_of_wealth' },
   { method_id: 'm_short_of_money_link', title: 'Who is short of money, from what is published', explanation: `The OECD counts people with less than three months at the poverty line in cash, deposits, shares and bonds. In the United States in 2022 ${percent(oecd.get('USA').value)} were below that and ${percent(us.households)} below a month of their own income. We take the same distance for the other countries of the OECD. One country to learn this from is thin, so the range is wide: from those who can't pay a month of basics up to the number of the OECD itself.
 
 Where only Eurostat has asked, who can't pay a month of basics from their own money, we add the usual distance between the two. Tried on ${billTried.count} countries as if we didn't know them, half are off by less than ${(billTried.half * 100).toFixed(0)} points and nine in ten by less than ${(billTried.most * 100).toFixed(0)}.
 
 Elsewhere we go by income per person: the poorer a country, the more people are short of money. Tried on ${incomeTried.count} countries, half are off by less than ${(incomeTried.half * 100).toFixed(0)} points and nine in ten by less than ${(incomeTried.most * 100).toFixed(0)}. Nearly all of these are rich countries, so for poor ones it is a rough guess.`, formula: 'scale(share) = scale(published share) + usual distance, on the scale of the normal curve', inputs: 'households_short_of_money|cannot_pay_a_month_of_basics' },
-  { method_id: 'm_short_of_money_loans', title: 'Which part of loans, income and spending is theirs', explanation: `People who are short of money owe a bit less than their share of households. In the United States they are ${percent(usNow.households)} of households and owe ${percent(usNow.home)} of home loans and ${percent(usNow.other)} of other loans. In Mexico they are ${percent(direct.get('MEX').households)} and owe ${percent(direct.get('MEX').home)} and ${percent(direct.get('MEX').other)}. For other countries we take the middle of the two distances, and the two themselves as the range. We found no other country that publishes it.
+  { method_id: 'm_short_of_money_loans', title: 'Which part of loans, income, spending and wealth is theirs', explanation: `People who are short of money owe a bit less than their share of households. In the United States they are ${percent(usNow.households)} of households and owe ${percent(usNow.home)} of home loans and ${percent(usNow.other)} of other loans. In Mexico they are ${percent(direct.get('MEX').households)} and owe ${percent(direct.get('MEX').home)} and ${percent(direct.get('MEX').other)}. For other countries we take the middle of the two distances, and the two themselves as the range. We found no other country that publishes it.
 
-They also earn and spend less than their share: ${percent(usNow.income)} of income and ${percent(usNow.spending)} of spending in the United States, and ${percent(mexico.income)} of income in Mexico, where nearly everyone is short of money. The survey of Mexico has no spending. Who is short of money puts less aside, so we take the middle between their part of income and of households. The other countries are again between the two.`, formula: 'scale(their part) = scale(share of households) - distance, on the scale of the normal curve', inputs: 'households_short_of_money|short_of_money_owe_home_loans|short_of_money_owe_other_loans|short_of_money_part_of_income|short_of_money_part_of_spending' },
+They also earn and spend less than their share: ${percent(usNow.income)} of income and ${percent(usNow.spending)} of spending in the United States, and ${percent(mexico.income)} of income in Mexico, where nearly everyone is short of money. The survey of Mexico has no spending. Who is short of money puts less aside, so we take the middle between their part of income and of households. The other countries are again between the two.
+
+They own the least of all: ${percent(usNow.wealth)} of what American households have, before debts, and ${percent(mexico.wealth)} in Mexico. The two are far apart, so for other countries the range is wide.`, formula: 'scale(their part) = scale(share of households) - distance, on the scale of the normal curve', inputs: 'households_short_of_money|short_of_money_owe_home_loans|short_of_money_owe_other_loans|short_of_money_part_of_income|short_of_money_part_of_spending|short_of_money_part_of_wealth' },
 ]);
-const show = (c) => c + ' ' + ['households_short_of_money', 'short_of_money_owe_home_loans', 'short_of_money_owe_other_loans', 'short_of_money_part_of_income', 'short_of_money_part_of_spending', 'cannot_pay_a_month_of_basics'].map((i) => { const f = facts.find((x) => x.iso3 === c && x.indicator === i); return f ? percent(f.value) + (i === SHORT ? ' (' + f.note.replace('A guess. ', '') + ')' : '') : '-'; }).join(' / ');
-console.log('link', link.toFixed(3), 'gaps home', g(gap.home), 'other', g(gap.other), 'income', g(gap.income), 'spending', g(gap.spending), 'tried', billTried, incomeTried);
+const show = (c) => c + ' ' + ['households_short_of_money', 'short_of_money_owe_home_loans', 'short_of_money_owe_other_loans', 'short_of_money_part_of_income', 'short_of_money_part_of_spending', 'short_of_money_part_of_wealth', 'cannot_pay_a_month_of_basics'].map((i) => { const f = facts.find((x) => x.iso3 === c && x.indicator === i); return f ? percent(f.value) + (i === SHORT ? ' (' + f.note.replace('A guess. ', '') + ')' : '') : '-'; }).join(' / ');
+console.log('link', link.toFixed(3), 'gaps home', g(gap.home), 'other', g(gap.other), 'income', g(gap.income), 'spending', g(gap.spending), 'wealth', g(gap.wealth), 'tried', billTried, incomeTried);
 console.log(['USA', 'MEX', 'DEU', 'FRA', 'GBR', 'ITA', 'ESP', 'NLD', 'HRV', 'JPN', 'CAN', 'AUS', 'BRA', 'TUR', 'IND', 'CHN', 'ZAF', 'NGA', 'ROU', 'SWE', 'CHE', 'WLD'].map(show).join('\n'));
 await save();

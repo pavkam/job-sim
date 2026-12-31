@@ -58,20 +58,21 @@ export function beginOwnersSpending({
   ofLasting,
   abroad,
 }: OwnersSetup): OwnersSpending {
-  const spends = { lasting: ofLasting, passing: 0 };
-  const here = beginLastingIncome(learnMonths, spends);
-  const elsewhere = beginLastingIncome(learnMonths, spends);
+  // One person's income, wherever it comes from: a gain abroad makes good for a loss here before anything counts as lost for good.
+  const all = beginLastingIncome(learnMonths, { lasting: ofLasting, passing: 0 });
   let have = 0;
   return {
     have: () => have,
     step(now) {
       const theirs = now.afterTax - keptToBuild(now);
       have = (1 - abroad) * theirs + now.fromAbroad;
-      const owners = here.step(theirs);
+      const spent = all.step(have);
+      const ofEach = have === 0 ? 0 : spent / have;
+      const owners = ofEach * theirs;
       return {
         owners,
         ownersAbroad: -abroad * owners,
-        profitsAbroad: elsewhere.step(now.fromAbroad),
+        profitsAbroad: ofEach * now.fromAbroad,
       };
     },
   };

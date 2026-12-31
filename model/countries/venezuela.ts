@@ -309,19 +309,18 @@ export const venezuela = countryModel({
     ),
     rateOfOtherBanks: estimatedBy(method.policyRateAbroad),
     agreements: by.abroad.agreements.wtoRta.of(
-      { rta_135: 1981, rta_146: 1989, rta_1175: 2020 },
+      { gstp: 1989, laia: 1981, turkey_venezuela: 2020 },
       2026,
       {
         at: words(
           'Export of all agreements, sheet 1, RTA ID ',
-          { rta_135: '135,', rta_146: '146,', rta_1175: '1175,' },
+          { gstp: '146,', laia: '135,', turkey_venezuela: '1175,' },
           ' columns Current signatories, Type and Entry into Force',
         ),
         note: {
-          rta_135: 'Latin American Integration Association (LAIA): lower customs on some goods.',
-          rta_146:
-            'Global System of Trade Preferences among Developing Countries (GSTP): lower customs on some goods.',
-          rta_1175: 'Türkiye - Venezuela, Bolivarian Republic of: free trade in goods.',
+          gstp: 'Global System of Trade Preferences among Developing Countries (GSTP): lower customs on some goods.',
+          laia: 'Latin American Integration Association (LAIA): lower customs on some goods.',
+          turkey_venezuela: 'Türkiye - Venezuela, Bolivarian Republic of: free trade in goods.',
         },
       },
     ),
@@ -550,6 +549,8 @@ export const venezuela = countryModel({
     shortOfMoneyOweOtherLoans: estimatedBy(method.shortOfMoneyLoans),
     shortOfMoneyIncome: estimatedBy(method.shortOfMoneyLoans),
     shortOfMoneySpending: estimatedBy(method.shortOfMoneyLoans),
+    shortOfMoneyOwns: estimatedBy(method.shortOfMoneyLoans),
+    becomesShortOfMoney: estimatedBy(method.becomesShortElsewhere),
     mortgagesUnpaid: estimatedBy(method.gapMedianPeers),
     eatOutCheaply: estimatedBy(method.eatingOutCheapFill),
     rent: estimatedBy(method.actualRentTotal),

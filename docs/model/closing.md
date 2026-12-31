@@ -37,7 +37,16 @@ The sum is over what each can sell, not over the number of places. Otherwise the
 
 **3. Open.** New places come as in [rule 1](workplaces.md#rule-1-a-place-is-built-when-it-is-needed-and-pays), at its pace, until a new one expects just what it costs to set up. At the start as many open as close, which sets that cost. When pay, rent or interest rise more than prices, fewer places can live from the same customers. This replaces the line $p \ge c$ there, which knows only an average place.
 
-**4. Luck changes.** Each year a part $\delta$ of the places draws a new $z$.
+**4. Two kinds of luck.** What a place sells differs for two reasons, and $z = a + e$:
+
+- **$a$, how good it is:** its place, its owner, its name. It lasts. Each year a part $\delta$ of the places draws a new one.
+- **$e$, the year it has:** a road is dug up, a large customer leaves. The next year has its own.
+
+$a$ is the part $\lambda$ of all differences. Two years of one place hang together by $\lambda\,(1-\delta)$. In Japan that is 0.5 ([what was read](../research/losing_money.md)), so with $\delta = 0.2$ $\lambda$ is 0.62. It is the one number here that is taken from there.
+
+Who decides by what: **the doors** shut by this year's sales, $a + e$. **The lease** is renewed by what the place earns on average over good and bad years, so by $a$ alone. **The money** goes in the bad years, so it is counted over $e$.
+
+*The function knows only $a$ so far, as if $\lambda$ were 1. The second kind is the next step.*
 
 **5. Jobs.** $J = \varphi\, n_{\text{open}} + (1-\varphi)\,S$, less the work that machines took over. The four fitted lines `jobs_per_output_*` go. How soon the second part is let go stays with 967.
 
@@ -79,7 +88,17 @@ Places open, % against the start. With $v$ 0.20, $s$ 0.55, $r$ 0.15, $d$ 0.04, l
 - **It comes back slowly.** Half a year after the customers are back, two thirds of the shut places are still missing: their leases or their money ended.
 - **$\delta$ matters little.** From 0.1 to 0.3 the first two years move by less than a point.
 - **Debts fail with the places.** In a normal year 7% of them, from 5 to 12% over the range of $R$, with 30% fewer customers 48%. The first number is the test against bad loans.
-- **Two tests held apart, one open and one failed.** *How many lose money:* in the United States 38 of 100 companies had no profit in 2022 by their tax records, after interest and wear, and 7 or 8 of 100 close in a year. In the trial 3% lose money before their debts, 22% after them, and 38% if wear takes another 3% of sales. The costs of the trial are invented, and so are those 3%, so this stays open until each kind is asked with its own costs. *How long it lasts:* in Japan 38% of companies made a loss in a year too, but only 58% of those did so again in the next, and 25% of the others (all companies that file a tax return, 2014 to 2019, the finance ministry's Public Policy Review 22-1, Table 41, read by research). Here a fifth of the places draw new luck in a year, and about 89% would. **The rule fails that one: luck lasts far too long.** Whether one kind of luck that changes faster is enough, or a second kind is needed that passes within the year, these numbers can't say. It matters less than it sounds: with 10% fewer customers 7.3% of the places are gone after a year at a fifth, and 6.8% at seven tenths.
+- **Two tests held apart, one open and one failed.** *How many lose money:* in the United States 38 of 100 companies had no profit in 2022 by their tax records, after interest and wear, and 7 or 8 of 100 close in a year. In the trial 3% lose money before their debts, 22% after them, and 38% if wear takes another 3% of sales. The costs of the trial are invented, and so are those 3%, so this stays open until each kind is asked with its own costs. *How long it lasts:* in Japan 38% of companies made a loss in a year too, but only 58% of those did so again in the next. With one kind of luck, a fifth of it new each year, about 87% would. **The rule fails that one**, and it needs two kinds.
+- **Why two, and not one that changes faster.** [A trial](../../scripts/docs/luck_trial.mjs) counts seven years of one place as the tax return does, where old losses are set off against new profits first, for nine years (our assumption). The last two columns are a test: nothing was set by them.
+
+  | | Lose again a year later | Never without a profit in 7 years | Always |
+  | --- | --- | --- | --- |
+  | One kind, a fifth new each year | 87% | 31% | 35% |
+  | One kind, 68% new each year | 58% | 7% | 26% |
+  | Two kinds, $\delta$ 0.1 to 0.3 | 59 to 60% | 17 to 12% | 34 to 32% |
+  | **Japan** | **58%** | **14%** | **37%** |
+
+  With one kind of luck so fast, the number of places that close hardly changes: with 10% fewer customers 6.8% are gone after a year and not 7.3%. What two kinds change isn't known yet.
 - **The sum over a whole kind of business is smooth.** A town with one child care centre sees the jump. The engine has no towns, so the app shows that as a worked example and gives closed places as a number.
 
 ## Who works for themselves

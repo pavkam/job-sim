@@ -337,21 +337,21 @@ export const lebanon = countryModel({
       2025,
     ),
     agreements: by.abroad.agreements.wtoRta.of(
-      { rta_15: 2007, rta_16: 1998, rta_63: 2003, rta_1108: 2021 },
+      { efta_lebanon: 2007, eu_lebanon: 2003, pafta: 1998, uk_lebanon: 2021 },
       2026,
       {
         at: words(
           'Export of all agreements, sheet 1, RTA ID ',
-          { rta_15: '15,', rta_16: '16,', rta_63: '63,', rta_1108: '1108,' },
+          { efta_lebanon: '15,', eu_lebanon: '63,', pafta: '16,', uk_lebanon: '1108,' },
           ' columns Current signatories, Type and Entry into Force',
         ),
         note: words(
           '',
           {
-            rta_15: 'EFTA - Lebanon:',
-            rta_16: 'Pan-Arab Free Trade Area (PAFTA):',
-            rta_63: 'EU - Lebanon:',
-            rta_1108: 'United Kingdom - Lebanon:',
+            efta_lebanon: 'EFTA - Lebanon:',
+            eu_lebanon: 'EU - Lebanon:',
+            pafta: 'Pan-Arab Free Trade Area (PAFTA):',
+            uk_lebanon: 'United Kingdom - Lebanon:',
           },
           ' free trade in goods.',
         ),
@@ -598,6 +598,8 @@ export const lebanon = countryModel({
     shortOfMoneyOweOtherLoans: estimatedBy(method.shortOfMoneyLoans),
     shortOfMoneyIncome: estimatedBy(method.shortOfMoneyLoans),
     shortOfMoneySpending: estimatedBy(method.shortOfMoneyLoans),
+    shortOfMoneyOwns: estimatedBy(method.shortOfMoneyLoans),
+    becomesShortOfMoney: estimatedBy(method.becomesShortElsewhere),
     mortgagesUnpaid: estimatedBy(method.mortgageNplFromBankNpl),
     eatOutCheaply: estimatedBy(method.eatingOutCheapFill),
     rent: estimatedBy(method.actualRentTotal),

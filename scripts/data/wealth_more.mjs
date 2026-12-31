@@ -8,7 +8,8 @@ import { donors, median } from './lib/fill.mjs';
 
 const RAW = 'data/raw/wealth_more';
 const OUT = 'wealth_more.csv';
-const today = new Date().toISOString().slice(0, 10);
+/** The day the files were fetched. It changes when they are fetched again, not when this runs again. */
+const today = '2026-12-30';
 mkdirSync(RAW, { recursive: true });
 const load = (name, url) => {
   curl(['-sSL', '--fail', '-m', '300', '-o', RAW + '/' + name, url]);
@@ -72,11 +73,16 @@ const GUESSED = new Set(['BRA', 'TUR']);
 const facts = [];
 const checks = [];
 const mixes = new Map();
+const levels = new Map();
 const NAMES = { F511: 'equity_listed', F512: 'business_unlisted', N1: 'housing', F2: 'deposits', F3: 'bonds', F6: 'pensions' };
-const mixOf = (x, home) => {
+const partsOf = (x, home) => {
   const onList = x.F511 ?? x.F51 * listed;
-  const parts = { F511: onList + x.F52, F512: x.F51 - onList, N1: home, F2: x.F2, F3: x.F3, F6: x.pensions };
-  const all = Object.values(parts).reduce((a, b) => a + b, 0);
+  return { F511: onList + x.F52, F512: x.F51 - onList, N1: home, F2: x.F2, F3: x.F3, F6: x.pensions };
+};
+const allOf = (x, home) => Object.values(partsOf(x, home)).reduce((a, b) => a + b, 0);
+const mixOf = (x, home) => {
+  const parts = partsOf(x, home);
+  const all = allOf(x, home);
   return Object.fromEntries(Object.entries(parts).map(([k, v]) => [NAMES[k], v / all]));
 };
 for (const [iso3, x] of [...sheets].sort(([a], [b]) => (a < b ? -1 : 1))) {
@@ -90,10 +96,19 @@ for (const [iso3, x] of [...sheets].sort(([a], [b]) => (a < b ? -1 : 1))) {
   const ratio = counted ? undefined : median(from.d.map((d) => d.v));
   const mix = mixOf(x, counted ? own.N111N + own.N211N : ratio * gdp);
   mixes.set(iso3, mix);
+  const level = allOf(x, counted ? own.N111N + own.N211N : ratio * gdp) / gdp;
+  levels.set(iso3, level);
   if (covered.has(iso3) || !(counted || GUESSED.has(iso3))) {
     continue;
   }
   const [few, many] = counted ? [] : [mixOf(x, LOW * gdp), mixOf(x, HIGH * gdp)];
+  facts.push({
+    iso3, indicator: 'household_wealth', category: '', value: Number(level.toPrecision(3)), unit: 'share_of_gdp', year: x.year, source_id: 'oecd_household_sheets',
+    locator: 'DSD_NASEC20@' + x.flow + ', ' + iso3 + ', S1M, assets, ' + x.time + ', with homes as in wealth_by_asset, over World Bank NY.GDP.MKTP.CN, ' + x.year,
+    quality: counted ? 'measured' : 'estimated', method_id: counted ? 'm_household_wealth' : 'm_wealth_more_guess',
+    note: counted ? 'Before debts' : 'A guess, because the OECD has no figure for what homes there are worth. Between ' + [LOW, HIGH].map((v) => (allOf(x, v * gdp) / gdp).toFixed(1)).join(' and '),
+  });
+  checks.push({ iso3, indicator: 'household_wealth', category: '', check: 'range', result: 'no_second_source', checked_by: 'researcher-1', checked_on: today, note: 'No second publisher read' });
   for (const [category, value] of Object.entries(mix)) {
     const shares = ['equity_listed', 'business_unlisted'].includes(category);
     const split = shares && x.F511 === undefined;
@@ -123,17 +138,24 @@ table('methods', ['method_id', 'title', 'explanation', 'formula', 'inputs'], [
   { method_id: 'm_wealth_more', title: 'What households own by kind, outside the European Union', explanation: 'We add up six kinds of things that all households of a country own, and give each as a part of the six together. Listed shares with investment funds; other companies; homes with their land; bank deposits and cash; bonds; life insurance and pensions. Debts are not taken off. Everything is from the balance sheets that countries report to the OECD, of the same year.', formula: 'part = what is owned of this kind / all six kinds', inputs: 'wealth_by_asset' },
   { method_id: 'm_wealth_more_guess', title: 'What households own by kind, where the worth of homes is a guess', explanation: `Money, bonds, shares and pensions are published. For what homes and their land are worth the OECD has no figure. We take it from similar countries, as years of what a country makes. Tried on ${worth.size} countries as if we didn't know them, half are off by less than ${percent(median(off))} and nine in ten by less than ${percent(off[Math.floor(off.length * 0.9)])}.
 
-The range in each note is for homes worth ${LOW.toFixed(1)} and ${HIGH.toFixed(1)} years of what a country makes. Eight in ten countries lie between the two. All other parts move with it, because they are parts of the same whole.
+The range in each note is for homes worth ${LOW.toFixed(1)} and ${HIGH.toFixed(1)} years of what a country makes. Eight in ten countries lie between the two. All other parts move with it, because they are parts of the same whole. What households own in all, in years of GDP, rests on the same guess.
 
 Where a country gives only all shares together, we take ${percent(listed)} of them as listed, the middle of the countries that say.`, formula: 'homes = GDP x median(homes / GDP of similar countries); part = what is owned of this kind / all six kinds', inputs: 'wealth_by_asset' },
+]);
+const known = new Map(readTable('data/facts/wealth.csv').filter((r) => r.indicator === 'household_wealth').map((r) => [r.iso3, Number(r.value)]));
+console.log('level here / there', [...levels].filter(([c]) => known.has(c) && homes.get(c + '|' + sheets.get(c).year)?.N211N > 0).map(([c, v]) => c + ' ' + v.toFixed(2) + '/' + known.get(c).toFixed(2)).join(' '), 'new', ...facts.filter((f) => f.indicator === 'household_wealth').map((f) => f.iso3 + ' ' + f.year + ' ' + f.value + ' ' + f.note + ';'));
+const here = levels.get('USA');
+const fed = known.get('USA');
+writeTable('data/checks/household_wealth_usa.csv', ['iso3', 'indicator', 'category', 'check', 'second_source_id', 'second_value', 'second_year', 'difference_pct', 'result', 'checked_by', 'checked_on', 'note'], [
+  { iso3: 'USA', indicator: 'household_wealth', category: '', check: 'second_source', second_source_id: 'oecd_household_sheets', second_value: here.toFixed(2), second_year: sheets.get('USA').year, difference_pct: ((here / fed - 1) * 100).toFixed(1), result: Math.abs(here / fed - 1) <= 0.05 ? 'agrees' : 'differs_open', checked_by: 'researcher-1', checked_on: today, note: 'The same six kinds from the balance sheets at the OECD, which count churches, clubs and charities with households. That alone may not explain the difference' },
 ]);
 const gaps = [...covered].filter(([c]) => mixes.has(c) && homes.get(c + '|' + sheets.get(c).year)?.N211N > 0).map(([c, m]) => [c, Math.max(...Object.keys(m).map((k) => Math.abs(m[k] - mixes.get(c)[k])))]).sort((a, b) => b[1] - a[1]);
 console.log({ sheets: sheets.size, homes: worth.size, listed, LOW, HIGH, half: median(off), most: off[Math.floor(off.length * 0.9)], againstEurostat: gaps.length, worst: gaps.slice(0, 5), mid: median(gaps.map(([, g]) => g)) });
 for (const c of new Set(facts.map((f) => f.iso3))) {
-  const l = facts.filter((f) => f.iso3 === c);
+  const l = facts.filter((f) => f.iso3 === c && f.category);
   console.log(c, l[0].year, l[0].quality, l[2].locator.split('; homes: ')[1].slice(0, 40), l.map((f) => f.category + ' ' + percent(f.value)).join(' '));
 }
-console.log(facts.filter((f) => ['BRA', 'TUR'].includes(f.iso3)).map((f) => f.iso3 + ' ' + f.category + ' ' + f.note).join('\n'));
+console.log(facts.filter((f) => ['BRA', 'TUR'].includes(f.iso3) && f.category).map((f) => f.iso3 + ' ' + f.category + ' ' + f.note).join('\n'));
 if (process.env.SHOW) {
   for (const c of process.env.SHOW.split(',')) {
     console.log(c, JSON.stringify(sheets.get(c)), JSON.stringify(homes.get(c + '|' + sheets.get(c)?.year)), JSON.stringify(covered.get(c)), JSON.stringify(mixes.get(c)));

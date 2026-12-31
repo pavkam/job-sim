@@ -354,23 +354,18 @@ export const iran = countryModel({
       { other: 0.04705, EUR: 0.4968, USD: 0.4561 },
       2025,
     ),
-    agreements: by.abroad.agreements.wtoRta.of(
-      { rta_128: 1992, rta_146: 1989, rta_1316: 2025 },
-      2026,
-      {
-        at: words(
-          'Export of all agreements, sheet 1, RTA ID ',
-          { rta_128: '128,', rta_146: '146,', rta_1316: '1316,' },
-          ' columns Current signatories, Type and Entry into Force',
-        ),
-        note: {
-          rta_128: 'Economic Cooperation Organization (ECO): lower customs on some goods.',
-          rta_146:
-            'Global System of Trade Preferences among Developing Countries (GSTP): lower customs on some goods.',
-          rta_1316: 'EAEU - Iran: free trade in goods.',
-        },
+    agreements: by.abroad.agreements.wtoRta.of({ eaeu_iran: 2025, eco: 1992, gstp: 1989 }, 2026, {
+      at: words(
+        'Export of all agreements, sheet 1, RTA ID ',
+        { eaeu_iran: '1316,', eco: '128,', gstp: '146,' },
+        ' columns Current signatories, Type and Entry into Force',
+      ),
+      note: {
+        eaeu_iran: 'EAEU - Iran: free trade in goods.',
+        eco: 'Economic Cooperation Organization (ECO): lower customs on some goods.',
+        gstp: 'Global System of Trade Preferences among Developing Countries (GSTP): lower customs on some goods.',
       },
-    ),
+    }),
   },
 
   links: {
@@ -594,6 +589,8 @@ export const iran = countryModel({
     shortOfMoneyOweOtherLoans: estimatedBy(method.shortOfMoneyLoans),
     shortOfMoneyIncome: estimatedBy(method.shortOfMoneyLoans),
     shortOfMoneySpending: estimatedBy(method.shortOfMoneyLoans),
+    shortOfMoneyOwns: estimatedBy(method.shortOfMoneyLoans),
+    becomesShortOfMoney: estimatedBy(method.becomesShortElsewhere),
     mortgagesUnpaid: estimatedBy(method.gapMedianPeers),
     eatOutCheaply: estimatedBy(method.eatingOutCheapFill),
     rent: estimatedBy(method.actualRentTotal),

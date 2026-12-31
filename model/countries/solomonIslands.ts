@@ -386,21 +386,33 @@ export const solomonIslands = countryModel({
     countryOwnsAbroadIn: estimatedBy(method.currencySharesFilled),
     countryOwesAbroadIn: estimatedBy(method.currencySharesFilled),
     agreements: by.abroad.agreements.wtoRta.of(
-      { rta_98: 1994, rta_582: 2003, rta_683: 2020, rta_759: 2020, rta_1111: 2021 },
+      {
+        eu_pacific_states: 2020,
+        msg: 1994,
+        pacer_plus: 2020,
+        picta: 2003,
+        uk_pacific_states: 2021,
+      },
       2026,
       {
         at: words(
           'Export of all agreements, sheet 1, RTA ID ',
-          { rta_98: '98,', rta_582: '582,', rta_683: '683,', rta_759: '759,', rta_1111: '1111,' },
+          {
+            eu_pacific_states: '759,',
+            msg: '98,',
+            pacer_plus: '683,',
+            picta: '582,',
+            uk_pacific_states: '1111,',
+          },
           ' columns Current signatories, Type and Entry into Force',
         ),
         note: {
-          rta_98: 'Melanesian Spearhead Group (MSG): lower customs on some goods.',
-          rta_582: 'Pacific Island Countries Trade Agreement (PICTA): free trade in goods.',
-          rta_683:
+          eu_pacific_states: 'EU - Pacific States: free trade in goods.',
+          msg: 'Melanesian Spearhead Group (MSG): lower customs on some goods.',
+          pacer_plus:
             'Pacific Agreement on Closer Economic Relations Plus (PACER Plus): free trade in goods.',
-          rta_759: 'EU - Pacific States: free trade in goods.',
-          rta_1111: 'United Kingdom - Pacific States: free trade in goods.',
+          picta: 'Pacific Island Countries Trade Agreement (PICTA): free trade in goods.',
+          uk_pacific_states: 'United Kingdom - Pacific States: free trade in goods.',
         },
       },
     ),
@@ -600,6 +612,8 @@ export const solomonIslands = countryModel({
     shortOfMoneyOweOtherLoans: estimatedBy(method.shortOfMoneyLoans),
     shortOfMoneyIncome: estimatedBy(method.shortOfMoneyLoans),
     shortOfMoneySpending: estimatedBy(method.shortOfMoneyLoans),
+    shortOfMoneyOwns: estimatedBy(method.shortOfMoneyLoans),
+    becomesShortOfMoney: estimatedBy(method.becomesShortElsewhere),
     mortgagesUnpaid: estimatedBy(method.mortgageNplFromBankNpl),
     eatOutCheaply: estimatedBy(method.eatingOutCheapFill),
     rent: estimatedBy(method.actualRentTotal),

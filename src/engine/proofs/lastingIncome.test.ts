@@ -17,6 +17,8 @@ interface Drawn {
   readonly owners: SpendsOf;
   /** Dollars a year that went from pay to profits by month. It never falls. */
   readonly moved: readonly number[];
+  /** An income against the start by month, up and down, sometimes back where it was. */
+  readonly any: readonly number[];
 }
 const cases: readonly Drawn[] = (() => {
   const draw = random(SEED);
@@ -31,7 +33,13 @@ const cases: readonly Drawn[] = (() => {
     const owners = { lasting: own, passing: between(0, Math.min(own, passing)) };
     let sum = 0;
     const moved = Array.from({ length: MONTHS }, () => (sum += draw() < 0.3 ? between(0, 5) : 0));
-    return { seen: `seed ${SEED}, case ${k}`, learn, workers, owners, moved };
+    let now = 0;
+    const any = Array.from({ length: MONTHS }, () => {
+      const drawn = draw();
+      now = drawn < 0.1 ? between(-100, 100) : drawn < 0.15 ? 0 : now;
+      return now;
+    });
+    return { seen: `seed ${SEED}, case ${k}`, learn, workers, owners, moved, any };
   });
 })();
 
@@ -65,16 +73,36 @@ describe('what lasts in an income', () => {
   });
 
   // Theory: with one pace, and owners who spend no more of a dollar than workers, what moves from pay to profits lowers what both spend
-  // together, as long as it goes that way. When it comes back, owners go on for a while as if it had lasted, so it isn't claimed then.
-  it('LI3 what goes from pay to profits never raises what both spend', () => {
-    for (const { learn, workers, owners, moved, seen } of cases) {
-      const [pay, profits] = [
-        beginLastingIncome(learn, workers),
-        beginLastingIncome(learn, owners),
-      ];
-      moved.forEach((x, m) => {
-        const both = pay.step(-x) + profits.step(x);
-        expect(both, `${seen}, month ${m}`).toBeLessThanOrEqual(1e-9 * Math.max(1, x));
+  // together for as long as it is there, and what moves to pay raises it.
+  it('LI3 what goes from pay to profits never raises what both spend, also when a part of it comes back', () => {
+    for (const { learn, workers, owners, moved, any, seen } of cases) {
+      for (const path of [moved, any]) {
+        const [pay, profits] = [
+          beginLastingIncome(learn, workers),
+          beginLastingIncome(learn, owners),
+        ];
+        path.forEach((x, m) => {
+          const both = pay.step(-x) + profits.step(x);
+          expect(both * Math.sign(x), `${seen}, month ${m}`).toBeLessThanOrEqual(
+            1e-9 * Math.max(1, Math.abs(x)),
+          );
+        });
+      }
+    }
+  });
+
+  // Identity: nobody can have lost more for good than is missing now. Who has their income back lost nothing.
+  it('LI5 no more is taken for lasting than is there now, and what is over is over', () => {
+    for (const { learn, workers, any, seen } of cases) {
+      const one = beginLastingIncome(learn, workers);
+      any.forEach((x, m) => {
+        const spent = one.step(x);
+        const name = `${seen}, month ${m}`;
+        expect(Math.abs(one.lasting()), name).toBeLessThanOrEqual(Math.abs(x));
+        expect(one.lasting() * x, name).toBeGreaterThanOrEqual(0);
+        if (x === 0) {
+          expect(Math.abs(spent), name).toBe(0);
+        }
       });
     }
   });

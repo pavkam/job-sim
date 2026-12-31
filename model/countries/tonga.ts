@@ -374,17 +374,17 @@ export const tonga = countryModel({
     stateDebtAbroadIn: by.abroad.stateDebtAbroadIn.of({ other: 0.6086, EUR: 0, USD: 0.3914 }, 2025),
     countryOwnsAbroadIn: estimatedBy(method.currencySharesFilled),
     countryOwesAbroadIn: estimatedBy(method.currencySharesFilled),
-    agreements: by.abroad.agreements.wtoRta.of({ rta_582: 2003, rta_683: 2020 }, 2026, {
+    agreements: by.abroad.agreements.wtoRta.of({ pacer_plus: 2020, picta: 2003 }, 2026, {
       at: words(
         'Export of all agreements, sheet 1, RTA ID ',
-        { rta_582: '582,', rta_683: '683,' },
+        { pacer_plus: '683,', picta: '582,' },
         ' columns Current signatories, Type and Entry into Force',
       ),
       note: words(
         'Pacific ',
         {
-          rta_582: 'Island Countries Trade Agreement (PICTA):',
-          rta_683: 'Agreement on Closer Economic Relations Plus (PACER Plus):',
+          pacer_plus: 'Agreement on Closer Economic Relations Plus (PACER Plus):',
+          picta: 'Island Countries Trade Agreement (PICTA):',
         },
         ' free trade in goods.',
       ),
@@ -592,6 +592,8 @@ export const tonga = countryModel({
     shortOfMoneyOweOtherLoans: estimatedBy(method.shortOfMoneyLoans),
     shortOfMoneyIncome: estimatedBy(method.shortOfMoneyLoans),
     shortOfMoneySpending: estimatedBy(method.shortOfMoneyLoans),
+    shortOfMoneyOwns: estimatedBy(method.shortOfMoneyLoans),
+    becomesShortOfMoney: estimatedBy(method.becomesShortElsewhere),
     mortgagesUnpaid: estimatedBy(method.mortgageNplFromBankNpl),
     eatOutCheaply: estimatedBy(method.eatingOutCheapFill),
     rent: estimatedBy(method.actualRentTotal),

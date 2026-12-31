@@ -228,7 +228,7 @@ export const nauru = placeOnMap({
     }),
     countryOwnsAbroadIn: estimatedBy(method.currencySharesFilled),
     countryOwesAbroadIn: estimatedBy(method.currencySharesFilled),
-    agreements: by.abroad.agreements.wtoRta.of({ rta_582: 2003 }, 2026, {
+    agreements: by.abroad.agreements.wtoRta.of({ picta: 2003 }, 2026, {
       at: 'Export of all agreements, sheet 1, RTA ID 582, columns Current signatories, Type and Entry into Force',
       note: note.inTradeAgreement114,
     }),
@@ -406,6 +406,8 @@ export const nauru = placeOnMap({
     shortOfMoneyOweOtherLoans: estimatedBy(method.shortOfMoneyLoans),
     shortOfMoneyIncome: estimatedBy(method.shortOfMoneyLoans),
     shortOfMoneySpending: estimatedBy(method.shortOfMoneyLoans),
+    shortOfMoneyOwns: estimatedBy(method.shortOfMoneyLoans),
+    becomesShortOfMoney: estimatedBy(method.becomesShortElsewhere),
     povertyLine: by.households.povertyLine.of(1905, 2025, {
       at: 'PIP pip endpoint, year 2025, fill_gaps, column spl: 4.936 international dollars of 2021 a day',
       note: '4.94 a day in international dollars of 2021. The newest survey is of 2012, and the World Bank carries it on to 2025. What one person lives on, after taxes and help from the state; pay is before tax, and one pay often feeds a family.',

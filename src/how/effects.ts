@@ -911,7 +911,7 @@ const SAID: Readonly<Record<string, Said>> = {
   qe_points: [points, 'Buying bonds can stand in for at most # of cuts below that floor.'],
   rate_on_gdp: [
     value => percent(Math.abs(value)),
-    'An interest rate one point higher after inflation holds GDP # lower after a year and a half.',
+    'When the interest rate goes up by a point as a surprise and comes down again, GDP is # lower at its lowest.',
   ],
   wealth_effect_housing: [
     signedDollars,

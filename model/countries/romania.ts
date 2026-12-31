@@ -805,9 +805,12 @@ export const romania = countryModel({
     shortOfMoneyOweOtherLoans: estimatedBy(method.shortOfMoneyLoans),
     shortOfMoneyIncome: estimatedBy(method.shortOfMoneyLoans),
     shortOfMoneySpending: estimatedBy(method.shortOfMoneyLoans),
+    shortOfMoneyOwns: estimatedBy(method.shortOfMoneyLoans),
+    becomesShortOfMoney: estimatedBy(method.becomesShortElsewhere),
     cannotPayAMonthOfBasics: by.households.cannotPayAMonthOfBasics.of(0.378, 2025),
     mortgagesUnpaid: by.households.mortgagesUnpaid.of(0.017, 2026),
     eatOutCheaply: estimatedBy(method.eatingOutCheapFill),
+    owns: by.households.owns.of(0.9359, 2023, { note: note.householdWealth2 }),
     holds: by.households.holds.of(
       {
         bonds: 0.016348,

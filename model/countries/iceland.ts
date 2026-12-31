@@ -747,6 +747,8 @@ export const iceland = countryModel({
     shortOfMoneyOweOtherLoans: estimatedBy(method.shortOfMoneyLoans),
     shortOfMoneyIncome: estimatedBy(method.shortOfMoneyLoans),
     shortOfMoneySpending: estimatedBy(method.shortOfMoneyLoans),
+    shortOfMoneyOwns: estimatedBy(method.shortOfMoneyLoans),
+    becomesShortOfMoney: estimatedBy(method.becomesShortElsewhere),
     mortgagesUnpaid: by.households.mortgagesUnpaid.of(0.009, 2026),
     eatOutCheaply: estimatedBy(method.eatingOutCheapFill),
     rent: by.households.rent.oecdRentsPaid.of(0.0585, 2025, {

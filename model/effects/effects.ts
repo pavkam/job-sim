@@ -540,7 +540,7 @@ export const effects: readonly Effect[] = [
     locator:
       'Kroft, Lange & Notowidigdo abstract: callback likelihood falls with spell length, most of the fall in the first eight months, and more so when the local market is tight',
     confidence: 'low',
-    note: 'Direction and timing only; no rate found yet. The base monthly job-finding rate is data/facts/society.csv job_finding_rate.',
+    note: 'Direction and timing only; no rate found yet. The base monthly job-finding rate is the indicator job_finding_rate.',
     sources: [from.kroft2013, from.bertheau2023],
   }),
   effect({

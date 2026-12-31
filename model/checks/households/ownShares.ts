@@ -2,14 +2,14 @@ import { check, every, type Check } from '../../kit/check';
 import * as from from '../../sources';
 
 export const ownShares: readonly Check[] = [
-  check('range', 'agrees', 'researcher-1', '2026-12-29', 'A share between 0 and 1')
+  check('range', 'agrees', 'researcher-1', '2026-12-30', 'A share between 0 and 1')
     .own()
     .of({ USA: every(10) }),
   check(
     'second_source',
     'agrees',
     'researcher-1',
-    '2026-12-29',
+    '2026-12-30',
     'Federal Reserve Bulletin Oct 2023 box 2 gives 0.34 for the bottom half of usual income; our tenths together give 0.341. All families: bulletin 0.58, ours 0.580',
     from.fedBulletin2023,
   )
@@ -27,7 +27,7 @@ export const ownShares: readonly Check[] = [
     'second_source',
     'agrees',
     'researcher-1',
-    '2026-12-29',
+    '2026-12-30',
     'Federal Reserve Bulletin Oct 2023 box 2 gives 0.78 for the 50th to 90th percentile of usual income; our tenths together give 0.786. All families: bulletin 0.58, ours 0.580',
     from.fedBulletin2023,
   )
@@ -39,7 +39,7 @@ export const ownShares: readonly Check[] = [
     'second_source',
     'agrees',
     'researcher-1',
-    '2026-12-29',
+    '2026-12-30',
     'Federal Reserve Bulletin Oct 2023 box 2 gives 0.95 for the top tenth of usual income; our tenths together give 0.949. All families: bulletin 0.58, ours 0.580',
     from.fedBulletin2023,
   )

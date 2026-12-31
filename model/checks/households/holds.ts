@@ -2,13 +2,13 @@ import { check, every, type Check } from '../../kit/check';
 import * as from from '../../sources';
 
 export const holds: readonly Check[] = [
-  check('total', 'agrees', 'researcher-1', '2026-12-29', 'The six shares add up to 1.0000')
+  check('total', 'agrees', 'researcher-1', '2026-12-30', 'The six shares add up to 1.0000')
     .own()
     .of({
       'AUT BEL BGR CYP CZE DEU DNK ESP EST FIN FRA GRC HRV HUN ITA LTU LUX LVA MLT NLD NOR POL PRT ROU SVK SVN SWE USA':
         'whole',
     }),
-  check('range', 'agrees', 'researcher-1', '2026-12-29', 'A share between 0 and 1')
+  check('range', 'agrees', 'researcher-1', '2026-12-30', 'A share between 0 and 1')
     .own()
     .of({
       'AUT BEL BGR CYP CZE DEU DNK ESP EST FIN FRA GRC HRV HUN ITA LTU LUX LVA MLT NLD NOR POL PRT ROU SVK SVN SWE USA':
@@ -18,7 +18,7 @@ export const holds: readonly Check[] = [
     'second_source',
     'no_second_source',
     'researcher-1',
-    '2026-12-29',
+    '2026-12-30',
     'Not compared yet: the ECB Household Finance and Consumption Survey is a second source but its tables were not opened',
   )
     .own()
@@ -39,7 +39,7 @@ export const holds: readonly Check[] = [
     'second_source',
     'differs_open',
     'researcher-1',
-    '2026-12-29',
+    '2026-12-30',
     'SCF 2022 (BOND + SAVBND, weighted) against the DFA of 2026:Q3: The survey and the accounts value this asset differently; not traced further',
     from.fedScf2022,
   )
@@ -49,7 +49,7 @@ export const holds: readonly Check[] = [
     'second_source',
     'differs_explained',
     'researcher-1',
-    '2026-12-29',
+    '2026-12-30',
     'SCF 2022 (BUS + NNRESRE, weighted) against the DFA of 2026:Q3: The survey values businesses as their owners do; the Financial Accounts use a different estimate of noncorporate equity',
     from.fedScf2022,
   )
@@ -59,7 +59,7 @@ export const holds: readonly Check[] = [
     'second_source',
     'differs_open',
     'researcher-1',
-    '2026-12-29',
+    '2026-12-30',
     'SCF 2022 (LIQ + CDS, weighted) against the DFA of 2026:Q3: The survey and the accounts value this asset differently; not traced further',
     from.fedScf2022,
   )
@@ -69,7 +69,7 @@ export const holds: readonly Check[] = [
     'second_source',
     'agrees',
     'researcher-1',
-    '2026-12-29',
+    '2026-12-30',
     'SCF 2022 (STOCKS + NMMF + OTHMA, weighted) against the DFA of 2026:Q3: within 20%',
     from.fedScf2022,
   )
@@ -79,7 +79,7 @@ export const holds: readonly Check[] = [
     'second_source',
     'agrees',
     'researcher-1',
-    '2026-12-29',
+    '2026-12-30',
     'SCF 2022 (HOUSES + ORESRE, weighted) against the DFA of 2026:Q3: within 20%',
     from.fedScf2022,
   )
@@ -89,7 +89,7 @@ export const holds: readonly Check[] = [
     'second_source',
     'differs_explained',
     'researcher-1',
-    '2026-12-29',
+    '2026-12-30',
     'SCF 2022 (RETQLIQ + CASHLI, weighted) against the DFA of 2026:Q3: The survey leaves out defined-benefit pension promises, which the Financial Accounts count',
     from.fedScf2022,
   )

@@ -348,15 +348,15 @@ export const haiti = countryModel({
     rateOfOtherBanks: estimatedBy(method.policyRateAbroad),
     stateDebtAbroadIn: by.abroad.stateDebtAbroadIn.of({ other: 0.1491, EUR: 0, USD: 0.8509 }, 2025),
     countryOwesAbroadIn: estimatedBy(method.currencySharesFilled),
-    agreements: by.abroad.agreements.wtoRta.of({ rta_141: 2002, rta_1097: 2021 }, 2026, {
+    agreements: by.abroad.agreements.wtoRta.of({ caricom: 2002, uk_cariforum_states: 2021 }, 2026, {
       at: words(
         'Export of all agreements, sheet 1, RTA ID ',
-        { rta_141: '141,', rta_1097: '1097,' },
+        { caricom: '141,', uk_cariforum_states: '1097,' },
         ' columns Current signatories, Type and Entry into Force',
       ),
       note: {
-        rta_141: 'Caribbean Community and Common Market (CARICOM): a customs union.',
-        rta_1097: 'United Kingdom - CARIFORUM States: free trade in goods.',
+        caricom: 'Caribbean Community and Common Market (CARICOM): a customs union.',
+        uk_cariforum_states: 'United Kingdom - CARIFORUM States: free trade in goods.',
       },
     }),
   },
@@ -560,6 +560,8 @@ export const haiti = countryModel({
     shortOfMoneyOweOtherLoans: estimatedBy(method.shortOfMoneyLoans),
     shortOfMoneyIncome: estimatedBy(method.shortOfMoneyLoans),
     shortOfMoneySpending: estimatedBy(method.shortOfMoneyLoans),
+    shortOfMoneyOwns: estimatedBy(method.shortOfMoneyLoans),
+    becomesShortOfMoney: estimatedBy(method.becomesShortElsewhere),
     mortgagesUnpaid: estimatedBy(method.gapMedianPeers),
     eatOutCheaply: estimatedBy(method.eatingOutCheapFill),
     rent: estimatedBy(method.actualRentTotal),

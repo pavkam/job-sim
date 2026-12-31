@@ -339,7 +339,7 @@ export const mauritania = countryModel({
       { other: 0.4225, EUR: 0.02848, USD: 0.5491 },
       2025,
     ),
-    agreements: by.abroad.agreements.wtoRta.of({ rta_1086: 2019 }, 2026, {
+    agreements: by.abroad.agreements.wtoRta.of({ afcfta: 2019 }, 2026, {
       at: 'Export of all agreements, sheet 1, RTA ID 1086, columns Current signatories, Type and Entry into Force',
       note: note.inTradeAgreement8,
     }),
@@ -571,6 +571,8 @@ export const mauritania = countryModel({
     shortOfMoneyOweOtherLoans: estimatedBy(method.shortOfMoneyLoans),
     shortOfMoneyIncome: estimatedBy(method.shortOfMoneyLoans),
     shortOfMoneySpending: estimatedBy(method.shortOfMoneyLoans),
+    shortOfMoneyOwns: estimatedBy(method.shortOfMoneyLoans),
+    becomesShortOfMoney: estimatedBy(method.becomesShortElsewhere),
     mortgagesUnpaid: estimatedBy(method.gapMedianPeers),
     eatOutCheaply: estimatedBy(method.eatingOutCheapFill),
     rent: estimatedBy(method.actualRentTotal),

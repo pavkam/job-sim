@@ -372,20 +372,19 @@ export const bolivia = countryModel({
     countryOwnsAbroadIn: estimatedBy(method.currencySharesFilled),
     countryOwesAbroadIn: estimatedBy(method.currencySharesFilled),
     agreements: by.abroad.agreements.wtoRta.of(
-      { rta_127: 1988, rta_135: 1981, rta_146: 1989, rta_773: 2010 },
+      { andean_community: 1988, gstp: 1989, laia: 1981, mexico_bolivia: 2010 },
       2026,
       {
         at: words(
           'Export of all agreements, sheet 1, RTA ID ',
-          { rta_127: '127,', rta_135: '135,', rta_146: '146,', rta_773: '773,' },
+          { andean_community: '127,', gstp: '146,', laia: '135,', mexico_bolivia: '773,' },
           ' columns Current signatories, Type and Entry into Force',
         ),
         note: {
-          rta_127: 'Andean Community (CAN): a customs union.',
-          rta_135: 'Latin American Integration Association (LAIA): lower customs on some goods.',
-          rta_146:
-            'Global System of Trade Preferences among Developing Countries (GSTP): lower customs on some goods.',
-          rta_773: 'Mexico - Bolivia, Plurinational State of: lower customs on some goods.',
+          andean_community: 'Andean Community (CAN): a customs union.',
+          gstp: 'Global System of Trade Preferences among Developing Countries (GSTP): lower customs on some goods.',
+          laia: 'Latin American Integration Association (LAIA): lower customs on some goods.',
+          mexico_bolivia: 'Mexico - Bolivia, Plurinational State of: lower customs on some goods.',
         },
       },
     ),
@@ -624,6 +623,8 @@ export const bolivia = countryModel({
     shortOfMoneyOweOtherLoans: estimatedBy(method.shortOfMoneyLoans),
     shortOfMoneyIncome: estimatedBy(method.shortOfMoneyLoans),
     shortOfMoneySpending: estimatedBy(method.shortOfMoneyLoans),
+    shortOfMoneyOwns: estimatedBy(method.shortOfMoneyLoans),
+    becomesShortOfMoney: estimatedBy(method.becomesShortElsewhere),
     mortgagesUnpaid: estimatedBy(method.mortgageNplFromBankNpl),
     eatOutCheaply: estimatedBy(method.eatingOutCheapFill),
     rent: estimatedBy(method.actualRentTotal),

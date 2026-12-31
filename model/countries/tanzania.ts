@@ -379,20 +379,19 @@ export const tanzania = countryModel({
     countryOwnsAbroadIn: estimatedBy(method.currencySharesFilled),
     countryOwesAbroadIn: estimatedBy(method.currencySharesFilled),
     agreements: by.abroad.agreements.wtoRta.of(
-      { rta_45: 2000, rta_94: 2000, rta_146: 1989, rta_1086: 2019 },
+      { afcfta: 2019, eac: 2000, gstp: 1989, sadc: 2000 },
       2026,
       {
         at: words(
           'Export of all agreements, sheet 1, RTA ID ',
-          { rta_45: '45,', rta_94: '94,', rta_146: '146,', rta_1086: '1086,' },
+          { afcfta: '1086,', eac: '94,', gstp: '146,', sadc: '45,' },
           ' columns Current signatories, Type and Entry into Force',
         ),
         note: {
-          rta_45: 'Southern African Development Community (SADC): free trade in goods.',
-          rta_94: 'East African Community (EAC): a customs union.',
-          rta_146:
-            'Global System of Trade Preferences among Developing Countries (GSTP): lower customs on some goods.',
-          rta_1086: 'African Continental Free Trade Area (AfCFTA): free trade in goods.',
+          afcfta: 'African Continental Free Trade Area (AfCFTA): free trade in goods.',
+          eac: 'East African Community (EAC): a customs union.',
+          gstp: 'Global System of Trade Preferences among Developing Countries (GSTP): lower customs on some goods.',
+          sadc: 'Southern African Development Community (SADC): free trade in goods.',
         },
       },
     ),
@@ -611,6 +610,8 @@ export const tanzania = countryModel({
     shortOfMoneyOweOtherLoans: estimatedBy(method.shortOfMoneyLoans),
     shortOfMoneyIncome: estimatedBy(method.shortOfMoneyLoans),
     shortOfMoneySpending: estimatedBy(method.shortOfMoneyLoans),
+    shortOfMoneyOwns: estimatedBy(method.shortOfMoneyLoans),
+    becomesShortOfMoney: estimatedBy(method.becomesShortElsewhere),
     mortgagesUnpaid: estimatedBy(method.mortgageNplFromBankNpl),
     eatOutCheaply: estimatedBy(method.eatingOutCheapFill),
     rent: estimatedBy(method.actualRentTotal),

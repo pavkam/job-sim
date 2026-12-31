@@ -204,6 +204,12 @@ export const loansGrew = measures(
     note: 'Loans of people from banks in the twelve months to {year}-10, with loans that banks have sold. What they wrote off doesn’t count as paid back',
   },
 );
+export const owns = measures(
+  'of GDP',
+  from.eurostatHouseholdBalanceSheets,
+  'nasa_10_f_bs and nama_10_nfa_bs, S14_S15, the six kinds of wealth_by_asset, over nama_10_gdp B1GQ, CP_MNAC, {year}',
+  { error: noneKnown, note: note.householdWealth, method: method.householdWealth },
+);
 export const holds = measures(
   'share',
   from.eurostatHouseholdBalanceSheets,

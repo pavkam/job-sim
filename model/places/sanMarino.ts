@@ -187,7 +187,7 @@ export const sanMarino = placeOnMap({
     ),
     countryOwnsAbroadIn: estimatedBy(method.currencySharesFilled),
     countryOwesAbroadIn: estimatedBy(method.currencySharesFilled),
-    agreements: by.abroad.agreements.wtoRta.of({ rta_386: 2002 }, 2026, {
+    agreements: by.abroad.agreements.wtoRta.of({ eu_san_marino: 2002 }, 2026, {
       at: 'Export of all agreements, sheet 1, RTA ID 386, columns Current signatories, Type and Entry into Force',
       note: note.inTradeAgreement87,
     }),
@@ -348,6 +348,8 @@ export const sanMarino = placeOnMap({
     shortOfMoneyOweOtherLoans: estimatedBy(method.shortOfMoneyLoans),
     shortOfMoneyIncome: estimatedBy(method.shortOfMoneyLoans),
     shortOfMoneySpending: estimatedBy(method.shortOfMoneyLoans),
+    shortOfMoneyOwns: estimatedBy(method.shortOfMoneyLoans),
+    becomesShortOfMoney: estimatedBy(method.becomesShortElsewhere),
     mortgagesUnpaid: estimatedBy(method.mortgageNplFromBankNpl),
     online: by.households.online.of(0.9735, 2024),
     electricity: by.households.electricity.of(1, 2024),

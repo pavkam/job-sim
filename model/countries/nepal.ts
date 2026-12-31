@@ -378,19 +378,18 @@ export const nepal = countryModel({
     countryOwnsAbroadIn: estimatedBy(method.currencySharesFilled),
     countryOwesAbroadIn: estimatedBy(method.currencySharesFilled),
     agreements: by.abroad.agreements.wtoRta.of(
-      { rta_124: 1995, rta_188: 2006, rta_392: 2009 },
+      { india_nepal: 2009, safta: 2006, sapta: 1995 },
       2026,
       {
         at: words(
           'Export of all agreements, sheet 1, RTA ID ',
-          { rta_124: '124,', rta_188: '188,', rta_392: '392,' },
+          { india_nepal: '392,', safta: '188,', sapta: '124,' },
           ' columns Current signatories, Type and Entry into Force',
         ),
         note: {
-          rta_124:
-            'South Asian Preferential Trade Arrangement (SAPTA): lower customs on some goods.',
-          rta_188: 'South Asian Free Trade Agreement (SAFTA): free trade in goods.',
-          rta_392: 'India - Nepal: lower customs on some goods.',
+          india_nepal: 'India - Nepal: lower customs on some goods.',
+          safta: 'South Asian Free Trade Agreement (SAFTA): free trade in goods.',
+          sapta: 'South Asian Preferential Trade Arrangement (SAPTA): lower customs on some goods.',
         },
       },
     ),
@@ -603,6 +602,8 @@ export const nepal = countryModel({
     shortOfMoneyOweOtherLoans: estimatedBy(method.shortOfMoneyLoans),
     shortOfMoneyIncome: estimatedBy(method.shortOfMoneyLoans),
     shortOfMoneySpending: estimatedBy(method.shortOfMoneyLoans),
+    shortOfMoneyOwns: estimatedBy(method.shortOfMoneyLoans),
+    becomesShortOfMoney: estimatedBy(method.becomesShortElsewhere),
     mortgagesUnpaid: estimatedBy(method.mortgageNplFromBankNpl),
     eatOutCheaply: estimatedBy(method.eatingOutCheapFill),
     rent: estimatedBy(method.actualRentTotal),

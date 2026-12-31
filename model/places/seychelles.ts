@@ -281,20 +281,34 @@ export const seychelles = placeOnMap({
     countryOwnsAbroadIn: estimatedBy(method.currencySharesFilled),
     countryOwesAbroadIn: estimatedBy(method.currencySharesFilled),
     agreements: by.abroad.agreements.wtoRta.of(
-      { rta_45: 2015, rta_121: 2009, rta_469: 2012, rta_1086: 2019, rta_1101: 2021 },
+      {
+        afcfta: 2019,
+        comesa: 2009,
+        eu_eastern_and_southern_africa_states: 2012,
+        sadc: 2015,
+        uk_eastern_and_southern_africa_states: 2021,
+      },
       2026,
       {
         at: words(
           'Export of all agreements, sheet 1, RTA ID ',
-          { rta_45: '45,', rta_121: '121,', rta_469: '469,', rta_1086: '1086,', rta_1101: '1101,' },
+          {
+            afcfta: '1086,',
+            comesa: '121,',
+            eu_eastern_and_southern_africa_states: '469,',
+            sadc: '45,',
+            uk_eastern_and_southern_africa_states: '1101,',
+          },
           ' columns Current signatories, Type and Entry into Force',
         ),
         note: {
-          rta_45: 'Southern African Development Community (SADC): free trade in goods.',
-          rta_121: 'Common Market for Eastern and Southern Africa (COMESA): a customs union.',
-          rta_469: 'EU - Eastern and Southern Africa States: free trade in goods.',
-          rta_1086: 'African Continental Free Trade Area (AfCFTA): free trade in goods.',
-          rta_1101: 'United Kingdom - Eastern and Southern Africa States: free trade in goods.',
+          afcfta: 'African Continental Free Trade Area (AfCFTA): free trade in goods.',
+          comesa: 'Common Market for Eastern and Southern Africa (COMESA): a customs union.',
+          eu_eastern_and_southern_africa_states:
+            'EU - Eastern and Southern Africa States: free trade in goods.',
+          sadc: 'Southern African Development Community (SADC): free trade in goods.',
+          uk_eastern_and_southern_africa_states:
+            'United Kingdom - Eastern and Southern Africa States: free trade in goods.',
         },
       },
     ),
@@ -447,6 +461,8 @@ export const seychelles = placeOnMap({
     shortOfMoneyOweOtherLoans: estimatedBy(method.shortOfMoneyLoans),
     shortOfMoneyIncome: estimatedBy(method.shortOfMoneyLoans),
     shortOfMoneySpending: estimatedBy(method.shortOfMoneyLoans),
+    shortOfMoneyOwns: estimatedBy(method.shortOfMoneyLoans),
+    becomesShortOfMoney: estimatedBy(method.becomesShortElsewhere),
     mortgagesUnpaid: estimatedBy(method.mortgageNplFromBankNpl),
     rent: estimatedBy(method.actualRentTotal),
     rentByIncome: estimatedBy(method.actualRentFilled),

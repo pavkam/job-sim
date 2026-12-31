@@ -73,15 +73,15 @@ export const montserrat = placeOnMap({
   // Trade, and what is owned abroad
 
   abroad: {
-    agreements: by.abroad.agreements.wtoRta.of({ rta_141: 1974, rta_148: 1971 }, 2026, {
+    agreements: by.abroad.agreements.wtoRta.of({ caricom: 1974, eu_oct: 1971 }, 2026, {
       at: words(
         'Export of all agreements, sheet 1, RTA ID ',
-        { rta_141: '141,', rta_148: '148,' },
+        { caricom: '141,', eu_oct: '148,' },
         ' columns Current signatories, Type and Entry into Force',
       ),
       note: {
-        rta_141: 'Caribbean Community and Common Market (CARICOM): a customs union.',
-        rta_148: 'EU - Overseas Countries and Territories (OCT): free trade in goods.',
+        caricom: 'Caribbean Community and Common Market (CARICOM): a customs union.',
+        eu_oct: 'EU - Overseas Countries and Territories (OCT): free trade in goods.',
       },
     }),
   },
@@ -143,5 +143,6 @@ export const montserrat = placeOnMap({
     shortOfMoneyOweOtherLoans: estimatedBy(method.shortOfMoneyLoans),
     shortOfMoneyIncome: estimatedBy(method.shortOfMoneyLoans),
     shortOfMoneySpending: estimatedBy(method.shortOfMoneyLoans),
+    shortOfMoneyOwns: estimatedBy(method.shortOfMoneyLoans),
   },
 });

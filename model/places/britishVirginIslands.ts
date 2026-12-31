@@ -148,6 +148,7 @@ export const britishVirginIslands = placeOnMap({
     shortOfMoneyOweOtherLoans: estimatedBy(method.shortOfMoneyLoans),
     shortOfMoneyIncome: estimatedBy(method.shortOfMoneyLoans),
     shortOfMoneySpending: estimatedBy(method.shortOfMoneyLoans),
+    shortOfMoneyOwns: estimatedBy(method.shortOfMoneyLoans),
     online: by.households.online.of(0.777, 2017),
     electricity: by.households.electricity.of(1, 2024),
   },

@@ -25,6 +25,12 @@ Facts: `data/facts/wealth.csv` (178 rows), with first checks in `data/checks/wea
 - USA: Fed Distributional Financial Accounts, 2026:Q3. Listed shares and funds 34%, housing 26%, pensions 20%, deposits 10%, business equity 9%, bonds 3%.
 - **What this says:** a household in continental Europe owns mostly its home and its deposits. An American household owns far more listed shares, so a fall in share prices hits American owners much harder.
 
+**`household_wealth`, for the same countries.** The six kinds together, before debts, over GDP of the same year (method `m_household_wealth`). Households own as much as the country makes in 3.6 years in the middle of the 28, from 1.7 in Poland to 6.0 in Spain.
+
+- Austria, Denmark, Greece, Latvia and Romania are too low, since the land under homes isn't published. Romania's 0.9 is the clearest case.
+- United States: 5.9 from the Fed. The balance sheets at the OECD come to 6.6. They also count churches, clubs and charities, which may not explain it all. The check is open.
+- Brazil, Turkey and Mexico: see [wealth_more.md](wealth_more.md).
+
 **`equity_share_by_band`, US only.** This is the share of families in each tenth of usual income that own any shares, directly, in funds or in retirement accounts. It comes from the Survey of Consumer Finances 2022 (HEQUITY by NORMINC, weighted; method `m_equity_share_by_band`).
 
 | Income tenth | d1 | d2 | d3 | d4 | d5 | d6 | d7 | d8 | d9 | d10 |

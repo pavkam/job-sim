@@ -363,23 +363,18 @@ export const benin = countryModel({
     ),
     countryOwnsAbroadIn: estimatedBy(method.currencySharesFilled),
     countryOwesAbroadIn: estimatedBy(method.currencySharesFilled),
-    agreements: by.abroad.agreements.wtoRta.of(
-      { rta_36: 1995, rta_97: 2000, rta_146: 1989 },
-      2026,
-      {
-        at: words(
-          'Export of all agreements, sheet 1, RTA ID ',
-          { rta_36: '36,', rta_97: '97,', rta_146: '146,' },
-          ' columns Current signatories, Type and Entry into Force',
-        ),
-        note: {
-          rta_36: 'Economic Community of West African States (ECOWAS): a customs union.',
-          rta_97: 'West African Economic and Monetary Union (WAEMU): a customs union.',
-          rta_146:
-            'Global System of Trade Preferences among Developing Countries (GSTP): lower customs on some goods.',
-        },
+    agreements: by.abroad.agreements.wtoRta.of({ ecowas: 1995, gstp: 1989, waemu: 2000 }, 2026, {
+      at: words(
+        'Export of all agreements, sheet 1, RTA ID ',
+        { ecowas: '36,', gstp: '146,', waemu: '97,' },
+        ' columns Current signatories, Type and Entry into Force',
+      ),
+      note: {
+        ecowas: 'Economic Community of West African States (ECOWAS): a customs union.',
+        gstp: 'Global System of Trade Preferences among Developing Countries (GSTP): lower customs on some goods.',
+        waemu: 'West African Economic and Monetary Union (WAEMU): a customs union.',
       },
-    ),
+    }),
   },
 
   links: {
@@ -602,6 +597,8 @@ export const benin = countryModel({
     shortOfMoneyOweOtherLoans: estimatedBy(method.shortOfMoneyLoans),
     shortOfMoneyIncome: estimatedBy(method.shortOfMoneyLoans),
     shortOfMoneySpending: estimatedBy(method.shortOfMoneyLoans),
+    shortOfMoneyOwns: estimatedBy(method.shortOfMoneyLoans),
+    becomesShortOfMoney: estimatedBy(method.becomesShortElsewhere),
     mortgagesUnpaid: estimatedBy(method.gapMedianPeers),
     eatOutCheaply: estimatedBy(method.eatingOutCheapFill),
     rent: estimatedBy(method.actualRentTotal),

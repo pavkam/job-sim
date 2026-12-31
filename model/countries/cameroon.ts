@@ -372,21 +372,26 @@ export const cameroon = countryModel({
     countryOwnsAbroadIn: estimatedBy(method.currencySharesFilled),
     countryOwesAbroadIn: estimatedBy(method.currencySharesFilled),
     agreements: by.abroad.agreements.wtoRta.of(
-      { rta_95: 1999, rta_146: 1989, rta_680: 2014, rta_1086: 2019, rta_1121: 2021 },
+      { afcfta: 2019, cemac: 1999, eu_cameroon: 2014, gstp: 1989, uk_cameroon: 2021 },
       2026,
       {
         at: words(
           'Export of all agreements, sheet 1, RTA ID ',
-          { rta_95: '95,', rta_146: '146,', rta_680: '680,', rta_1086: '1086,', rta_1121: '1121,' },
+          {
+            afcfta: '1086,',
+            cemac: '95,',
+            eu_cameroon: '680,',
+            gstp: '146,',
+            uk_cameroon: '1121,',
+          },
           ' columns Current signatories, Type and Entry into Force',
         ),
         note: {
-          rta_95: 'Economic and Monetary Community of Central Africa (CEMAC): a customs union.',
-          rta_146:
-            'Global System of Trade Preferences among Developing Countries (GSTP): lower customs on some goods.',
-          rta_680: 'EU - Cameroon: free trade in goods.',
-          rta_1086: 'African Continental Free Trade Area (AfCFTA): free trade in goods.',
-          rta_1121: 'United Kingdom - Cameroon: free trade in goods.',
+          afcfta: 'African Continental Free Trade Area (AfCFTA): free trade in goods.',
+          cemac: 'Economic and Monetary Community of Central Africa (CEMAC): a customs union.',
+          eu_cameroon: 'EU - Cameroon: free trade in goods.',
+          gstp: 'Global System of Trade Preferences among Developing Countries (GSTP): lower customs on some goods.',
+          uk_cameroon: 'United Kingdom - Cameroon: free trade in goods.',
         },
       },
     ),
@@ -681,6 +686,8 @@ export const cameroon = countryModel({
     shortOfMoneyOweOtherLoans: estimatedBy(method.shortOfMoneyLoans),
     shortOfMoneyIncome: estimatedBy(method.shortOfMoneyLoans),
     shortOfMoneySpending: estimatedBy(method.shortOfMoneyLoans),
+    shortOfMoneyOwns: estimatedBy(method.shortOfMoneyLoans),
+    becomesShortOfMoney: estimatedBy(method.becomesShortElsewhere),
     mortgagesUnpaid: estimatedBy(method.mortgageNplFromBankNpl),
     eatOutCheaply: estimatedBy(method.eatingOutCheapFill),
     rent: estimatedBy(method.actualRentTotal),

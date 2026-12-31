@@ -11,6 +11,7 @@ import { spawnSync } from 'node:child_process';
 import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
+import { OPTIONAL, TABLES } from '../build-data/data.ts';
 import { readTable } from '../data/lib/csv.mjs';
 import { filesOf } from './files.mjs';
 import { load } from './load.mjs';
@@ -27,6 +28,14 @@ const BY_NAME = {
   ties: ['tie_id', 'effect_id', 'applies_to'],
   spans: ['effect_id', 'input'],
 };
+/** The cells of a row, by table. */
+export const COLUMNS = {
+  ...TABLES,
+  checks: [...TABLES.checks, ...OPTIONAL.checks],
+  episode_checks: [...TABLES.episode_checks, ...OPTIONAL.episode_checks],
+  effects: [...TABLES.effects, 'cohort'],
+  spans: ['effect_id', 'input', 'low', 'high', 'unit', 'source_ids', 'locator', 'note'],
+};
 const numberOf = ({ iso3, indicator, category = '', year }, ofPast) =>
   [iso3, indicator, category, ...(ofPast ? [year] : [])].join('/');
 /** The topic of an effect, from where it stands: a table called ai_cost is model/effects/aiCost.ts. */
@@ -35,14 +44,32 @@ const topicOf = at =>
 const text = cells =>
   Object.fromEntries(Object.entries(cells).map(([name, one]) => [name, String(one ?? '')]));
 
+/** A row with every cell of its table, empty where the script gave none. A cell that the table doesn't have is a slip of the pen. */
+function whole(name, cells) {
+  const strange = Object.keys(cells).filter(
+    cell => cell !== 'own' && !COLUMNS[name].includes(cell),
+  );
+  if (strange.length > 0) {
+    throw new Error(
+      `${name} have no cell called ${strange.join(', ')}, only ${COLUMNS[name].join(', ')}`,
+    );
+  }
+  return { ...Object.fromEntries(COLUMNS[name].map(cell => [cell, ''])), ...text(cells) };
+}
+
 /** The rows after a script has put its own in, by table. Stops at what breaks a rule. */
-export function rowsAfter(before, { by, mine, topic, ...given }) {
-  const unknown = Object.keys(given).filter(
+export function rowsAfter(before, { by, mine, topic, ...own }) {
+  const unknown = Object.keys(own).filter(
     name => !OF_NUMBERS.includes(name) && !(name in CHECKS) && !(name in BY_NAME),
   );
   if (unknown.length > 0) {
     throw new Error(`No records are called ${unknown.join(', ')}`);
   }
+  const given = Object.fromEntries(
+    Object.entries(own)
+      .filter(([, rows]) => rows)
+      .map(([name, rows]) => [name, rows.map(cells => whole(name, cells))]),
+  );
   const after = { ...before };
   const at = 'the rows to keep';
   for (const name of OF_NUMBERS.filter(one => given[one])) {

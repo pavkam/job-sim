@@ -760,7 +760,7 @@ export const fillMedian: Method = {
     'Where no figure exists for a country, we took the middle value (median) of the countries that have their own figure and are in the same ILO region and the same World Bank income level. If fewer than four such countries have a figure we used all countries of the same income level, then the same income level together with the levels next to it (low with lower-middle, lower-middle with low and upper-middle, upper-middle with both, high with upper-middle), and only then all countries. A country whose figure is itself filled this way is never used, nor is the world as a whole. For an even number of countries the median is the mean of the two middle values. Shares that must add up (the ten income bands, the sources of income) are scaled so that they do. A guessed total of taxes is never more than all the state takes in (its spending plus its balance), and the kinds of tax are scaled down with it. Where some parts of GDP are published and others guessed, the guessed parts are scaled so that household and government consumption, investment and exports less imports make 100%: the guessed parts are multiplied and guessed imports divided by the same number, so none becomes zero, and only while that number stays between 0.5 and 1.5; otherwise the medians stay as they are. This is a guess, not a measurement: it says what is typical for similar countries.',
   formula:
     'value = median(values of donor countries); donors = same region and income level, else same income level, else same and neighbouring income levels, else all; at least 4 at each step; filled countries and the world are never donors',
-  inputs: ['every indicator marked estimated with this method in data/facts/economy*.csv'],
+  inputs: ['every indicator marked estimated with this method'],
   maths: {
     tex: String.raw`x = \operatorname{median}_{j \in N} x_j`,
     where: [
@@ -2759,15 +2759,16 @@ export const shortOfMoney: Method = {
   id: 'm_short_of_money',
   title: 'Who is short of money, counted in a survey',
   explanation:
-    "A household is short of money when all it has in cash, in the bank, in shares and in bonds is less than one month of its own income before tax. Savings for a pension don't count, because one can't get at them at once. We count these households in the raw answers of a survey, each with its weight, and add up what they owe.\n\nFor the United States we add up income and spending in the same way.\n\nOne answer in that survey is a warning, and a test for our engine. Asked what they would do with money that comes once and unexpectedly, those short of money would spend 24% of it, the others 21%. Theory says that who is short spends nearly all. No number of ours is made from this.\n\nThe poverty line would be another measure. Fewer people have less than a month at the poverty line. In the United States in 2022 they owed only about 12 to 14% of home loans. That is the least it can be, because who lacks a month at the poverty line nearly always lacks a month of their own income too.",
+    "A household is short of money when all it has in cash, in the bank, in shares and in bonds is less than one month of its own income before tax. Savings for a pension don't count, because one can't get at them at once. We count these households in the raw answers of a survey, each with its weight, and add up what they owe.\n\nFor the United States we add up income and spending in the same way.\n\nWhat they own is all of the money above, savings for a pension, homes, land and businesses. Debts are not taken off, and cars and furniture are left out.\n\nOne answer in that survey is a warning, and a test for our engine. Asked what they would do with money that comes once and unexpectedly, those short of money would spend 24% of it, the others 21%. Theory says that who is short spends nearly all. No number of ours is made from this.\n\nThe poverty line would be another measure. Fewer people have less than a month at the poverty line. In the United States in 2022 they owed only about 12 to 14% of home loans. That is the least it can be, because who lacks a month at the poverty line nearly always lacks a month of their own income too.",
   formula:
-    'share = weight of households with money < income / 12, over the weight of all; the same with what they owe, get and spend',
+    'share = weight of households with money < income / 12, over the weight of all; the same with what they owe, get, spend and own',
   inputs: [
     'households_short_of_money',
     'short_of_money_owe_home_loans',
     'short_of_money_owe_other_loans',
     'short_of_money_part_of_income',
     'short_of_money_part_of_spending',
+    'short_of_money_part_of_wealth',
   ],
   maths: {
     tex: String.raw`s = \dfrac{\sum_i w_i \, [M_i < Y_i / 12]}{\sum_i w_i}`,
@@ -2799,9 +2800,9 @@ export const shortOfMoneyLink: Method = {
 };
 export const shortOfMoneyLoans: Method = {
   id: 'm_short_of_money_loans',
-  title: 'Which part of loans, income and spending is theirs',
+  title: 'Which part of loans, income, spending and wealth is theirs',
   explanation:
-    'People who are short of money owe a bit less than their share of households. In the United States they are 44% of households and owe 28% of home loans and 42% of other loans. In Mexico they are 85% and owe 79% and 76%. For other countries we take the middle of the two distances, and the two themselves as the range. We found no other country that publishes it.\n\nThey also earn and spend less than their share: 24% of income and 32% of spending in the United States, and 83% of income in Mexico, where nearly everyone is short of money. The survey of Mexico has no spending. Who is short of money puts less aside, so we take the middle between their part of income and of households. The other countries are again between the two.',
+    'People who are short of money owe a bit less than their share of households. In the United States they are 44% of households and owe 28% of home loans and 42% of other loans. In Mexico they are 85% and owe 79% and 76%. For other countries we take the middle of the two distances, and the two themselves as the range. We found no other country that publishes it.\n\nThey also earn and spend less than their share: 24% of income and 32% of spending in the United States, and 83% of income in Mexico, where nearly everyone is short of money. The survey of Mexico has no spending. Who is short of money puts less aside, so we take the middle between their part of income and of households. The other countries are again between the two.\n\nThey own the least of all: 10% of what American households have, before debts, and 71% in Mexico. The two are far apart, so for other countries the range is wide.',
   formula:
     'scale(their part) = scale(share of households) - distance, on the scale of the normal curve',
   inputs: [
@@ -2810,6 +2811,7 @@ export const shortOfMoneyLoans: Method = {
     'short_of_money_owe_other_loans',
     'short_of_money_part_of_income',
     'short_of_money_part_of_spending',
+    'short_of_money_part_of_wealth',
   ],
   maths: {
     tex: String.raw`\ell = \Phi(\Phi^{-1}(s) - g)`,
@@ -5633,7 +5635,7 @@ export const wealthMoreGuess: Method = {
   id: 'm_wealth_more_guess',
   title: 'What households own by kind, where the worth of homes is a guess',
   explanation:
-    "Money, bonds, shares and pensions are published. For what homes and their land are worth the OECD has no figure. We take it from similar countries, as years of what a country makes. Tried on 28 countries as if we didn't know them, half are off by less than 33% and nine in ten by less than 88%.\n\nThe range in each note is for homes worth 1.2 and 3.7 years of what a country makes. Eight in ten countries lie between the two. All other parts move with it, because they are parts of the same whole.\n\nWhere a country gives only all shares together, we take 14% of them as listed, the middle of the countries that say.",
+    "Money, bonds, shares and pensions are published. For what homes and their land are worth the OECD has no figure. We take it from similar countries, as years of what a country makes. Tried on 28 countries as if we didn't know them, half are off by less than 33% and nine in ten by less than 88%.\n\nThe range in each note is for homes worth 1.2 and 3.7 years of what a country makes. Eight in ten countries lie between the two. All other parts move with it, because they are parts of the same whole. What households own in all, in years of GDP, rests on the same guess.\n\nWhere a country gives only all shares together, we take 14% of them as listed, the middle of the countries that say.",
   formula:
     'homes = GDP x median(homes / GDP of similar countries); part = what is owned of this kind / all six kinds',
   inputs: ['wealth_by_asset'],
@@ -5743,6 +5745,53 @@ export const companyCosts: Method = {
       'c: part of sales that goes to this cost [company_cost_rent]',
       'K: what the companies of a kind pay for it',
       'Y: their sales',
+    ],
+  },
+};
+export const becomesShort: Method = {
+  id: 'm_becomes_short',
+  title: 'Who becomes short of money within a year, counted',
+  explanation:
+    'In 2007 the American central bank asked families what they own and earn, and in 2009 it went back to the same 3,857 families. We count who had more than a month of their own income in cash, in the bank, in shares and in bonds the first time and less than that the second time. It was 22.8% of them, 20.9% to 24.8% if we allow for the sample.\n\nJust as many went the other way: 22.6% of those short of money no longer were. So the part of all families that is short hardly moved, from 46% to 48%.\n\nFrom two years to one: we take the same chance in both years, whatever came before. This gives 13.1%. If nobody came back in between it would be 12%, and if everybody who moves does so at once 23%.\n\nSome of it is only noise near the line. Of families with over two months put aside, 15.5% were short two years later. And 2007 to 2009 were years of crisis.',
+  formula: 'in one year = in two years x (1 - root(1 - in - out)) / (in + out)',
+  inputs: ['households_short_of_money'],
+  maths: {
+    tex: String.raw`p = a\,\frac{1 - \sqrt{1 - a - b}}{a + b}`,
+    where: [
+      'p: become short within a year [becomes_short_of_money]',
+      'a: of those not short, were short two years later',
+      'b: of those short, no longer were two years later',
+    ],
+  },
+};
+export const becomesShortElsewhere: Method = {
+  id: 'm_becomes_short_elsewhere',
+  title: 'Who becomes short of money within a year, where nobody asked twice',
+  explanation:
+    'We found one country with free answers of the same families from two years, the United States. All others get its number, marked as a guess. Where work is less safe or help from the state is small, more people may become short.',
+  formula: 'share = share in the United States',
+  inputs: ['becomes_short_of_money'],
+  maths: {
+    tex: String.raw`p = p_{US}`,
+    where: [
+      'p: become short within a year [becomes_short_of_money]',
+      'p_{US}: the same in the United States',
+    ],
+  },
+};
+export const householdWealth: Method = {
+  id: 'm_household_wealth',
+  title: 'What all households own, against what the country makes in a year',
+  explanation:
+    'We add up what households own: homes with their land, shares, other companies, money in the bank and cash, bonds, life insurance and pensions. Debts are not taken off. Cars and furniture are left out. We divide this by the GDP of the same year, in the same money. A 4 means that households own as much as the country makes in four years.',
+  formula: 'wealth = value of the six kinds at the end of the year / GDP of that year',
+  inputs: ['wealth_by_asset'],
+  maths: {
+    tex: String.raw`w = \frac{\sum_k A_k}{Y}`,
+    where: [
+      'w: what households own, in years of GDP [household_wealth]',
+      'A_k: what they own of one kind, before debts',
+      'Y: GDP of the same year',
     ],
   },
 };

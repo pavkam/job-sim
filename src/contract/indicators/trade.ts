@@ -62,7 +62,7 @@ export const TRADE = [
   {
     id: 'in_trade_agreement',
     unit: 'calendar_year',
-    // The category is an agreement_id of data/taxonomy/trade_agreements.csv, which has its kind. Between two countries the deepest agreement that both are in counts: a customs union before free trade before a partial one.
+    // The category is an agreement of model/agreements.ts, which has its kind. Between two countries the deepest agreement that both are in counts: a customs union before free trade before a partial one.
     by: 'agreement',
     topic: 'economy',
     need: 'app',

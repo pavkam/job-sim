@@ -279,21 +279,21 @@ export const cuba = countryModel({
     ),
     rateOfOtherBanks: estimatedBy(method.policyRateAbroad),
     agreements: by.abroad.agreements.wtoRta.of(
-      { rta_135: 1999, rta_146: 1989, rta_659: 2001, rta_881: 2012 },
+      { el_salvador_cuba: 2012, gstp: 1989, laia: 1999, mexico_cuba: 2001 },
       2026,
       {
         at: words(
           'Export of all agreements, sheet 1, RTA ID ',
-          { rta_135: '135,', rta_146: '146,', rta_659: '659,', rta_881: '881,' },
+          { el_salvador_cuba: '881,', gstp: '146,', laia: '135,', mexico_cuba: '659,' },
           ' columns Current signatories, Type and Entry into Force',
         ),
         note: words(
           '',
           {
-            rta_135: 'Latin American Integration Association (LAIA):',
-            rta_146: 'Global System of Trade Preferences among Developing Countries (GSTP):',
-            rta_659: 'Mexico - Cuba:',
-            rta_881: 'El Salvador - Cuba:',
+            el_salvador_cuba: 'El Salvador - Cuba:',
+            gstp: 'Global System of Trade Preferences among Developing Countries (GSTP):',
+            laia: 'Latin American Integration Association (LAIA):',
+            mexico_cuba: 'Mexico - Cuba:',
           },
           ' lower customs on some goods.',
         ),
@@ -393,6 +393,8 @@ export const cuba = countryModel({
     shortOfMoneyOweOtherLoans: estimatedBy(method.shortOfMoneyLoans),
     shortOfMoneyIncome: estimatedBy(method.shortOfMoneyLoans),
     shortOfMoneySpending: estimatedBy(method.shortOfMoneyLoans),
+    shortOfMoneyOwns: estimatedBy(method.shortOfMoneyLoans),
+    becomesShortOfMoney: estimatedBy(method.becomesShortElsewhere),
     mortgagesUnpaid: estimatedBy(method.gapMedianPeers),
     eatOutCheaply: estimatedBy(method.eatingOutCheapFill),
     rent: estimatedBy(method.actualRentTotal),

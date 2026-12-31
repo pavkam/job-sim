@@ -365,15 +365,15 @@ export const theGambia = countryModel({
     ),
     countryOwnsAbroadIn: estimatedBy(method.currencySharesFilled),
     countryOwesAbroadIn: estimatedBy(method.currencySharesFilled),
-    agreements: by.abroad.agreements.wtoRta.of({ rta_36: 1995, rta_1086: 2019 }, 2026, {
+    agreements: by.abroad.agreements.wtoRta.of({ afcfta: 2019, ecowas: 1995 }, 2026, {
       at: words(
         'Export of all agreements, sheet 1, RTA ID ',
-        { rta_36: '36,', rta_1086: '1086,' },
+        { afcfta: '1086,', ecowas: '36,' },
         ' columns Current signatories, Type and Entry into Force',
       ),
       note: {
-        rta_36: 'Economic Community of West African States (ECOWAS): a customs union.',
-        rta_1086: 'African Continental Free Trade Area (AfCFTA): free trade in goods.',
+        afcfta: 'African Continental Free Trade Area (AfCFTA): free trade in goods.',
+        ecowas: 'Economic Community of West African States (ECOWAS): a customs union.',
       },
     }),
   },
@@ -418,15 +418,15 @@ export const theGambia = countryModel({
     ),
     householdsBuy: by.economy.householdsBuy.unSnaMainAggregates.of(0.811093, 2024, {
       at: 'UNdata, National Accounts Estimates of Main Aggregates, GDP by type of expenditure, US dollars: share of GDP, year 2024',
-      note: 'Taken from the UN because its parts add up to GDP and the World Bank series does not (found by the review, data/checks/economy_review_sna.csv)',
+      note: 'Taken from the UN because its parts add up to GDP and the World Bank series does not (found by the review)',
     }),
     investment: by.economy.investment.unSnaMainAggregates.of(0.303812, 2024, {
       at: 'UNdata, National Accounts Estimates of Main Aggregates, GDP by type of expenditure, US dollars: share of GDP, year 2024',
-      note: 'Taken from the UN because its parts add up to GDP and the World Bank series does not (found by the review, data/checks/economy_review_sna.csv)',
+      note: 'Taken from the UN because its parts add up to GDP and the World Bank series does not (found by the review)',
     }),
     stateBuys: by.economy.stateBuys.unSnaMainAggregates.of(0.141068, 2024, {
       at: 'UNdata, National Accounts Estimates of Main Aggregates, GDP by type of expenditure, US dollars: share of GDP, year 2024',
-      note: 'Taken from the UN because its parts add up to GDP and the World Bank series does not (found by the review, data/checks/economy_review_sna.csv)',
+      note: 'Taken from the UN because its parts add up to GDP and the World Bank series does not (found by the review)',
     }),
     exports: by.economy.exports.worldBank.of(0.08250748378, 2025),
     imports: by.economy.imports.unSnaMainAggregates.of(0.339157, 2024, {
@@ -595,6 +595,8 @@ export const theGambia = countryModel({
     shortOfMoneyOweOtherLoans: estimatedBy(method.shortOfMoneyLoans),
     shortOfMoneyIncome: estimatedBy(method.shortOfMoneyLoans),
     shortOfMoneySpending: estimatedBy(method.shortOfMoneyLoans),
+    shortOfMoneyOwns: estimatedBy(method.shortOfMoneyLoans),
+    becomesShortOfMoney: estimatedBy(method.becomesShortElsewhere),
     mortgagesUnpaid: estimatedBy(method.mortgageNplFromBankNpl),
     eatOutCheaply: estimatedBy(method.eatingOutCheapFill),
     rent: estimatedBy(method.actualRentTotal),

@@ -349,19 +349,25 @@ export const comoros = countryModel({
       2025,
     ),
     agreements: by.abroad.agreements.wtoRta.of(
-      { rta_45: 2000, rta_121: 1994, rta_469: 2019, rta_1086: 2019 },
+      { afcfta: 2019, comesa: 1994, eu_eastern_and_southern_africa_states: 2019, sadc: 2000 },
       2026,
       {
         at: words(
           'Export of all agreements, sheet 1, RTA ID ',
-          { rta_45: '45,', rta_121: '121,', rta_469: '469,', rta_1086: '1086,' },
+          {
+            afcfta: '1086,',
+            comesa: '121,',
+            eu_eastern_and_southern_africa_states: '469,',
+            sadc: '45,',
+          },
           ' columns Current signatories, Type and Entry into Force',
         ),
         note: {
-          rta_45: 'Southern African Development Community (SADC): free trade in goods.',
-          rta_121: 'Common Market for Eastern and Southern Africa (COMESA): a customs union.',
-          rta_469: 'EU - Eastern and Southern Africa States: free trade in goods.',
-          rta_1086: 'African Continental Free Trade Area (AfCFTA): free trade in goods.',
+          afcfta: 'African Continental Free Trade Area (AfCFTA): free trade in goods.',
+          comesa: 'Common Market for Eastern and Southern Africa (COMESA): a customs union.',
+          eu_eastern_and_southern_africa_states:
+            'EU - Eastern and Southern Africa States: free trade in goods.',
+          sadc: 'Southern African Development Community (SADC): free trade in goods.',
         },
       },
     ),
@@ -555,6 +561,8 @@ export const comoros = countryModel({
     shortOfMoneyOweOtherLoans: estimatedBy(method.shortOfMoneyLoans),
     shortOfMoneyIncome: estimatedBy(method.shortOfMoneyLoans),
     shortOfMoneySpending: estimatedBy(method.shortOfMoneyLoans),
+    shortOfMoneyOwns: estimatedBy(method.shortOfMoneyLoans),
+    becomesShortOfMoney: estimatedBy(method.becomesShortElsewhere),
     mortgagesUnpaid: estimatedBy(method.mortgageNplFromBankNpl),
     eatOutCheaply: estimatedBy(method.eatingOutCheapFill),
     rent: estimatedBy(method.actualRentTotal),

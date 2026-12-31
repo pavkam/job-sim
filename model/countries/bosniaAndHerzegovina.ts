@@ -390,21 +390,31 @@ export const bosniaAndHerzegovina = countryModel({
     countryOwnsAbroadIn: estimatedBy(method.currencySharesFilled),
     countryOwesAbroadIn: estimatedBy(method.currencySharesFilled),
     agreements: by.abroad.agreements.wtoRta.of(
-      { rta_4: 2007, rta_564: 2008, rta_740: 2015, rta_1177: 2021 },
+      {
+        cefta: 2007,
+        efta_bosnia_and_herzegovina: 2015,
+        eu_bosnia_and_herzegovina: 2008,
+        turkey_bosnia_and_herzegovina: 2021,
+      },
       2026,
       {
         at: words(
           'Export of all agreements, sheet 1, RTA ID ',
-          { rta_4: '4,', rta_564: '564,', rta_740: '740,', rta_1177: '1177,' },
+          {
+            cefta: '4,',
+            efta_bosnia_and_herzegovina: '740,',
+            eu_bosnia_and_herzegovina: '564,',
+            turkey_bosnia_and_herzegovina: '1177,',
+          },
           ' columns Current signatories, Type and Entry into Force',
         ),
         note: words(
           '',
           {
-            rta_4: 'Central European Free Trade Agreement (CEFTA) 2006:',
-            rta_564: 'EU - Bosnia and Herzegovina:',
-            rta_740: 'EFTA - Bosnia and Herzegovina:',
-            rta_1177: 'Türkiye - Bosnia and Herzegovina:',
+            cefta: 'Central European Free Trade Agreement (CEFTA) 2006:',
+            efta_bosnia_and_herzegovina: 'EFTA - Bosnia and Herzegovina:',
+            eu_bosnia_and_herzegovina: 'EU - Bosnia and Herzegovina:',
+            turkey_bosnia_and_herzegovina: 'Türkiye - Bosnia and Herzegovina:',
           },
           ' free trade in goods.',
         ),
@@ -614,6 +624,8 @@ export const bosniaAndHerzegovina = countryModel({
     shortOfMoneyOweOtherLoans: estimatedBy(method.shortOfMoneyLoans),
     shortOfMoneyIncome: estimatedBy(method.shortOfMoneyLoans),
     shortOfMoneySpending: estimatedBy(method.shortOfMoneyLoans),
+    shortOfMoneyOwns: estimatedBy(method.shortOfMoneyLoans),
+    becomesShortOfMoney: estimatedBy(method.becomesShortElsewhere),
     mortgagesUnpaid: estimatedBy(method.mortgageNplFromBankNpl),
     eatOutCheaply: estimatedBy(method.eatingOutCheapFill),
     rent: by.households.rent.eurostatRentsPaid.of(0.0046, 2023),

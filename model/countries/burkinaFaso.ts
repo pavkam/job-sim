@@ -375,18 +375,18 @@ export const burkinaFaso = countryModel({
     countryOwnsAbroadIn: estimatedBy(method.currencySharesFilled),
     countryOwesAbroadIn: estimatedBy(method.currencySharesFilled),
     agreements: joined(
-      by.abroad.agreements.ecowasWithdrawal.of({ rta_36: 1995 }, 2026),
-      by.abroad.agreements.wtoRta.of({ rta_97: 2000, rta_1086: 2019 }, 2026, {
+      by.abroad.agreements.wtoRta.of({ afcfta: 2019, waemu: 2000 }, 2026, {
         at: words(
           'Export of all agreements, sheet 1, RTA ID ',
-          { rta_97: '97,', rta_1086: '1086,' },
+          { afcfta: '1086,', waemu: '97,' },
           ' columns Current signatories, Type and Entry into Force',
         ),
         note: {
-          rta_97: 'West African Economic and Monetary Union (WAEMU): a customs union.',
-          rta_1086: 'African Continental Free Trade Area (AfCFTA): free trade in goods.',
+          afcfta: 'African Continental Free Trade Area (AfCFTA): free trade in goods.',
+          waemu: 'West African Economic and Monetary Union (WAEMU): a customs union.',
         },
       }),
+      by.abroad.agreements.ecowasWithdrawal.of({ ecowas: 1995 }, 2026),
     ),
   },
 
@@ -608,6 +608,8 @@ export const burkinaFaso = countryModel({
     shortOfMoneyOweOtherLoans: estimatedBy(method.shortOfMoneyLoans),
     shortOfMoneyIncome: estimatedBy(method.shortOfMoneyLoans),
     shortOfMoneySpending: estimatedBy(method.shortOfMoneyLoans),
+    shortOfMoneyOwns: estimatedBy(method.shortOfMoneyLoans),
+    becomesShortOfMoney: estimatedBy(method.becomesShortElsewhere),
     mortgagesUnpaid: estimatedBy(method.gapMedianPeers),
     eatOutCheaply: estimatedBy(method.eatingOutCheapFill),
     rent: estimatedBy(method.actualRentTotal),

@@ -364,15 +364,15 @@ export const ethiopia = countryModel({
       { other: 0.09875, EUR: 0.08365, USD: 0.8176 },
       2025,
     ),
-    agreements: by.abroad.agreements.wtoRta.of({ rta_121: 1994, rta_1086: 2019 }, 2026, {
+    agreements: by.abroad.agreements.wtoRta.of({ afcfta: 2019, comesa: 1994 }, 2026, {
       at: words(
         'Export of all agreements, sheet 1, RTA ID ',
-        { rta_121: '121,', rta_1086: '1086,' },
+        { afcfta: '1086,', comesa: '121,' },
         ' columns Current signatories, Type and Entry into Force',
       ),
       note: {
-        rta_121: 'Common Market for Eastern and Southern Africa (COMESA): a customs union.',
-        rta_1086: 'African Continental Free Trade Area (AfCFTA): free trade in goods.',
+        afcfta: 'African Continental Free Trade Area (AfCFTA): free trade in goods.',
+        comesa: 'Common Market for Eastern and Southern Africa (COMESA): a customs union.',
       },
     }),
   },
@@ -561,6 +561,8 @@ export const ethiopia = countryModel({
     shortOfMoneyOweOtherLoans: estimatedBy(method.shortOfMoneyLoans),
     shortOfMoneyIncome: estimatedBy(method.shortOfMoneyLoans),
     shortOfMoneySpending: estimatedBy(method.shortOfMoneyLoans),
+    shortOfMoneyOwns: estimatedBy(method.shortOfMoneyLoans),
+    becomesShortOfMoney: estimatedBy(method.becomesShortElsewhere),
     mortgagesUnpaid: estimatedBy(method.mortgageNplFromBankNpl),
     eatOutCheaply: estimatedBy(method.eatingOutCheapFill),
     rent: estimatedBy(method.actualRentTotal),

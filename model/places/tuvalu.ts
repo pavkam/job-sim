@@ -198,17 +198,17 @@ export const tuvalu = placeOnMap({
     ),
     countryOwnsAbroadIn: estimatedBy(method.currencySharesFilled),
     countryOwesAbroadIn: estimatedBy(method.currencySharesFilled),
-    agreements: by.abroad.agreements.wtoRta.of({ rta_582: 2008, rta_683: 2022 }, 2026, {
+    agreements: by.abroad.agreements.wtoRta.of({ pacer_plus: 2022, picta: 2008 }, 2026, {
       at: words(
         'Export of all agreements, sheet 1, RTA ID ',
-        { rta_582: '582,', rta_683: '683,' },
+        { pacer_plus: '683,', picta: '582,' },
         ' columns Current signatories, Type and Entry into Force',
       ),
       note: words(
         'Pacific ',
         {
-          rta_582: 'Island Countries Trade Agreement (PICTA):',
-          rta_683: 'Agreement on Closer Economic Relations Plus (PACER Plus):',
+          pacer_plus: 'Agreement on Closer Economic Relations Plus (PACER Plus):',
+          picta: 'Island Countries Trade Agreement (PICTA):',
         },
         ' free trade in goods.',
       ),
@@ -394,6 +394,8 @@ export const tuvalu = placeOnMap({
     shortOfMoneyOweOtherLoans: estimatedBy(method.shortOfMoneyLoans),
     shortOfMoneyIncome: estimatedBy(method.shortOfMoneyLoans),
     shortOfMoneySpending: estimatedBy(method.shortOfMoneyLoans),
+    shortOfMoneyOwns: estimatedBy(method.shortOfMoneyLoans),
+    becomesShortOfMoney: estimatedBy(method.becomesShortElsewhere),
     povertyLine: by.households.povertyLine.of(2476, 2025, {
       at: 'PIP pip endpoint, year 2025, fill_gaps, column spl: 6.562 international dollars of 2021 a day',
       note: '6.56 a day in international dollars of 2021. The newest survey is of 2010, and the World Bank carries it on to 2025. What one person lives on, after taxes and help from the state; pay is before tax, and one pay often feeds a family.',

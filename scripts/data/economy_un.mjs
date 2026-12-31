@@ -27,7 +27,7 @@ const out = readFileSync('data/facts/economy.csv', 'utf8')
       return l;
     }
     n++;
-    return [c[0], c[1], '', +v.toPrecision(10), c[4], theirs.year ?? c[5], 'un_sna_main_aggregates', 'UNdata, National Accounts Estimates of Main Aggregates, GDP by type of expenditure, US dollars: share of GDP, year ' + (theirs.year ?? c[5]), 'measured', '', 'Taken from the UN because its parts add up to GDP and the World Bank series does not (found by the review, data/checks/economy_review_sna.csv)'].map(q).join(',');
+    return [c[0], c[1], '', +v.toPrecision(10), c[4], theirs.year ?? c[5], 'un_sna_main_aggregates', 'UNdata, National Accounts Estimates of Main Aggregates, GDP by type of expenditure, US dollars: share of GDP, year ' + (theirs.year ?? c[5]), 'measured', '', 'Taken from the UN because its parts add up to GDP and the World Bank series does not (found by the review)'].map(q).join(',');
   })
   .join('\n');
 writeFileSync('data/facts/economy.csv', out);

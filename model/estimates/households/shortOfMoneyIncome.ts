@@ -776,6 +776,14 @@ export const shortOfMoneyIncome = {
     at: 'households_short_of_money of GGY (32%), less the gap for income in the United States and Mexico',
     note: note.shortOfMoneyPartOfIncome3,
   }),
+  GIB: listWbGdpPersonPpp.of(0.219, 2024, {
+    at: 'households_short_of_money of GIB (32%), less the gap for income in the United States and Mexico',
+    note: note.shortOfMoneyPartOfIncome3,
+  }),
+  GLP: listWbGdpPersonPpp.of(0.564, 2024, {
+    at: 'households_short_of_money of GLP (68%), less the gap for income in the United States and Mexico',
+    note: note.shortOfMoneyPartOfIncome5,
+  }),
   GNQ: listWbGdpPersonPpp.of(0.652, 2025, {
     at: 'households_short_of_money of GNQ (76%), less the gap for income in the United States and Mexico',
     note: 'A guess. Between 56% and 74% if the share of households is right',
@@ -787,6 +795,10 @@ export const shortOfMoneyIncome = {
   GRL: listWbGdpPersonPpp.of(0.208, 2023, {
     at: 'households_short_of_money of GRL (31%), less the gap for income in the United States and Mexico',
     note: note.shortOfMoneyPartOfIncome2,
+  }),
+  GUF: listWbGdpPersonPpp.of(0.349, 2024, {
+    at: 'households_short_of_money of GUF (47%), less the gap for income in the United States and Mexico',
+    note: note.shortOfMoneyPartOfIncome4,
   }),
   HMD: listWbGdpPersonPpp.of(0.579, 2024, {
     at: 'households_short_of_money of HMD (70%), less the gap for income in the United States and Mexico',
@@ -833,6 +845,10 @@ export const shortOfMoneyIncome = {
     at: 'households_short_of_money of MSR (68%), less the gap for income in the United States and Mexico',
     note: note.shortOfMoneyPartOfIncome5,
   }),
+  MTQ: listWbGdpPersonPpp.of(0.349, 2024, {
+    at: 'households_short_of_money of MTQ (47%), less the gap for income in the United States and Mexico',
+    note: note.shortOfMoneyPartOfIncome4,
+  }),
   NFK: listWbGdpPersonPpp.of(0.189, 2024, {
     at: 'households_short_of_money of NFK (29%), less the gap for income in the United States and Mexico',
     note: note.shortOfMoneyPartOfIncome,
@@ -853,6 +869,10 @@ export const shortOfMoneyIncome = {
     note: 'A guess. Between 45% and 64% if the share of households is right',
   }),
   PRK: listWbGdpPersonPpp.of(0.97, 2024, { note: note.shortOfMoneyPartOfIncome8 }),
+  REU: listWbGdpPersonPpp.of(0.245, 2024, {
+    at: 'households_short_of_money of REU (35%), less the gap for income in the United States and Mexico',
+    note: 'A guess. Between 17% and 33% if the share of households is right',
+  }),
   SGS: listWbGdpPersonPpp.of(0.579, 2024, {
     at: 'households_short_of_money of SGS (70%), less the gap for income in the United States and Mexico',
   }),
@@ -884,6 +904,10 @@ export const shortOfMoneyIncome = {
   TCA: listWbGdpPersonPpp.of(0.379, 2025, {
     at: 'households_short_of_money of TCA (50%), less the gap for income in the United States and Mexico',
     note: 'A guess. Between 29% and 47% if the share of households is right',
+  }),
+  TKL: listWbGdpPersonPpp.of(0.868, 2024, {
+    at: 'households_short_of_money of TKL (92%), less the gap for income in the United States and Mexico',
+    note: 'A guess. Between 81% and 91% if the share of households is right',
   }),
   TUV: listWbGdpPersonPpp.of(0.84, 2025, {
     at: 'households_short_of_money of TUV (90%), less the gap for income in the United States and Mexico',

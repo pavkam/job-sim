@@ -428,22 +428,30 @@ export const shortOfMoneyOweHomeLoans3 =
 export const shortOfMoneyOweHomeLoans4 =
   'A guess. Between 19% and 25% if the share of households is right';
 export const shortOfMoneyOweHomeLoans5 =
-  'A guess. Between 53% and 60% if the share of households is right';
+  'A guess. Between 31% and 38% if the share of households is right';
 export const shortOfMoneyOweHomeLoans6 =
-  'A guess. Between 54% and 61% if the share of households is right';
+  'A guess. Between 53% and 60% if the share of households is right';
 export const shortOfMoneyOweHomeLoans7 =
-  'A guess. Between 96% and 98% if the share of households is right';
+  'A guess. Between 54% and 61% if the share of households is right';
 export const shortOfMoneyOweHomeLoans8 =
+  'A guess. Between 85% and 89% if the share of households is right';
+export const shortOfMoneyOweHomeLoans9 =
+  'A guess. Between 96% and 98% if the share of households is right';
+export const shortOfMoneyOweHomeLoans10 =
   'A guess. Between 97% and 98% if the share of households is right';
 export const shortOfMoneyOweOtherLoans =
   'A guess. Between 18% and 27% if the share of households is right';
 export const shortOfMoneyOweOtherLoans2 =
   'A guess. Between 21% and 30% if the share of households is right';
 export const shortOfMoneyOweOtherLoans3 =
-  'A guess. Between 57% and 68% if the share of households is right';
+  'A guess. Between 34% and 45% if the share of households is right';
 export const shortOfMoneyOweOtherLoans4 =
-  'A guess. Between 97% and 98% if the share of households is right';
+  'A guess. Between 56% and 66% if the share of households is right';
 export const shortOfMoneyOweOtherLoans5 =
+  'A guess. Between 57% and 68% if the share of households is right';
+export const shortOfMoneyOweOtherLoans6 =
+  'A guess. Between 97% and 98% if the share of households is right';
+export const shortOfMoneyOweOtherLoans7 =
   'A guess. Between 98% and 99% if the share of households is right';
 export const shortOfMoneyPartOfIncome =
   'A guess. Between 13% and 26% if the share of households is right';
@@ -468,13 +476,37 @@ export const shortOfMoneyPartOfSpending =
 export const shortOfMoneyPartOfSpending2 =
   'A guess. Between 22% and 31% if the share of households is right';
 export const shortOfMoneyPartOfSpending3 =
-  'A guess. Between 55% and 66% if the share of households is right';
+  'A guess. Between 35% and 46% if the share of households is right';
 export const shortOfMoneyPartOfSpending4 =
-  'A guess. Between 58% and 68% if the share of households is right';
+  'A guess. Between 55% and 66% if the share of households is right';
 export const shortOfMoneyPartOfSpending5 =
-  'A guess. Between 97% and 99% if the share of households is right';
+  'A guess. Between 56% and 67% if the share of households is right';
 export const shortOfMoneyPartOfSpending6 =
+  'A guess. Between 58% and 68% if the share of households is right';
+export const shortOfMoneyPartOfSpending7 =
+  'A guess. Between 87% and 92% if the share of households is right';
+export const shortOfMoneyPartOfSpending8 =
+  'A guess. Between 97% and 99% if the share of households is right';
+export const shortOfMoneyPartOfSpending9 =
   'A guess. Between 98% and 99% if the share of households is right';
+export const shortOfMoneyPartOfWealth =
+  'A guess. Between 11% and 30% if the share of households is right';
+export const shortOfMoneyPartOfWealth2 =
+  'A guess. Between 26% and 51% if the share of households is right';
+export const shortOfMoneyPartOfWealth3 =
+  'A guess. Between 27% and 52% if the share of households is right';
+export const shortOfMoneyPartOfWealth4 =
+  'A guess. Between 4% and 15% if the share of households is right';
+export const shortOfMoneyPartOfWealth5 =
+  'A guess. Between 5% and 16% if the share of households is right';
+export const shortOfMoneyPartOfWealth6 =
+  'A guess. Between 5% and 17% if the share of households is right';
+export const shortOfMoneyPartOfWealth7 =
+  'A guess. Between 6% and 18% if the share of households is right';
+export const shortOfMoneyPartOfWealth8 =
+  'A guess. Between 86% and 96% if the share of households is right';
+export const becomesShortOfMoney =
+  'A guess: the number of the United States. Between 12% and 23% there, and it may be further off here';
 export const homeTenureShare = 'Reduced rents are not told apart.';
 export const homeTenureShare2 = 'Share of households.';
 export const homeTenureShare3 =
@@ -507,7 +539,7 @@ export const exports =
 export const imports =
   'All five parts from the same table and year. Investment is gross fixed capital formation; the parts leave out changes in inventories, so they add up to 100.0% of GDP. The UN fills years a country has not reported with its own estimates; the table does not say which.';
 export const imports2 =
-  'Taken from the UN because its parts add up to GDP and the World Bank series does not (found by the review, data/checks/economy_review_sna.csv)';
+  'Taken from the UN because its parts add up to GDP and the World Bank series does not (found by the review)';
 export const trendGrowthReal = 'Middle of the last three years of the forecast: 1.6, 1.5, 1.5%';
 export const trendGrowthReal2 = 'Middle of the last three years of the forecast: 2.5, 2.5, 2.5%';
 export const trendGrowthReal3 = 'Middle of the last three years of the forecast: 3.0, 3.0, 3.0%';
@@ -2086,6 +2118,9 @@ export const shortTimePay = 'As the unemployment benefit';
 export const shortTimeCompanyContributions = 'The source names no contributions for these hours';
 export const householdLoansGrowth =
   'Loans of people from banks in the twelve months to 2026-10, with loans that banks have sold. What they wrote off doesn’t count as paid back';
+export const householdWealth = 'Before debts';
+export const householdWealth2 =
+  'Homes without the land under them, which is not published, so the true number is higher';
 export const wealthByAsset =
   'Dwellings and all land of households, including a little land that is not under homes';
 export const wealthByAsset2 =

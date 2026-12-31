@@ -222,7 +222,7 @@ export const andorra = placeOnMap({
     ),
     countryOwnsAbroadIn: estimatedBy(method.currencySharesFilled),
     countryOwesAbroadIn: estimatedBy(method.currencySharesFilled),
-    agreements: by.abroad.agreements.wtoRta.of({ rta_109: 1991 }, 2026, {
+    agreements: by.abroad.agreements.wtoRta.of({ eu_andorra: 1991 }, 2026, {
       at: 'Export of all agreements, sheet 1, RTA ID 109, columns Current signatories, Type and Entry into Force',
       note: note.inTradeAgreement54,
     }),
@@ -309,6 +309,8 @@ export const andorra = placeOnMap({
     shortOfMoneyOweOtherLoans: estimatedBy(method.shortOfMoneyLoans),
     shortOfMoneyIncome: estimatedBy(method.shortOfMoneyLoans),
     shortOfMoneySpending: estimatedBy(method.shortOfMoneyLoans),
+    shortOfMoneyOwns: estimatedBy(method.shortOfMoneyLoans),
+    becomesShortOfMoney: estimatedBy(method.becomesShortElsewhere),
     povertyLine: by.households.povertyLine.of(9962, 2025, {
       at: 'PIP pip endpoint, year 2025, fill_gaps, column spl: 32 international dollars of 2021 a day',
       note: '32.00 a day in international dollars of 2021. There is no household survey of this country: the World Bank predicts how its people live from GDP per person, child mortality, life expectancy and how many live in the countryside, so this is rough. What one person lives on, after taxes and help from the state; pay is before tax, and one pay often feeds a family.',

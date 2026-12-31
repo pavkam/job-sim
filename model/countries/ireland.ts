@@ -722,6 +722,8 @@ export const ireland = countryModel({
     shortOfMoneyOweOtherLoans: estimatedBy(method.shortOfMoneyLoans),
     shortOfMoneyIncome: estimatedBy(method.shortOfMoneyLoans),
     shortOfMoneySpending: estimatedBy(method.shortOfMoneyLoans),
+    shortOfMoneyOwns: estimatedBy(method.shortOfMoneyLoans),
+    becomesShortOfMoney: estimatedBy(method.becomesShortElsewhere),
     cannotPayAMonthOfBasics: by.households.cannotPayAMonthOfBasics.of(0.306, 2025),
     mortgagesUnpaid: by.households.mortgagesUnpaid.of(0.014, 2026),
     eatOutCheaply: estimatedBy(method.eatingOutCheapFill),

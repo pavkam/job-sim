@@ -358,21 +358,26 @@ export const samoa = countryModel({
     countryOwnsAbroadIn: estimatedBy(method.currencySharesFilled),
     countryOwesAbroadIn: estimatedBy(method.currencySharesFilled),
     agreements: by.abroad.agreements.wtoRta.of(
-      { rta_582: 2003, rta_683: 2020, rta_759: 2018, rta_1111: 2021 },
+      { eu_pacific_states: 2018, pacer_plus: 2020, picta: 2003, uk_pacific_states: 2021 },
       2026,
       {
         at: words(
           'Export of all agreements, sheet 1, RTA ID ',
-          { rta_582: '582,', rta_683: '683,', rta_759: '759,', rta_1111: '1111,' },
+          {
+            eu_pacific_states: '759,',
+            pacer_plus: '683,',
+            picta: '582,',
+            uk_pacific_states: '1111,',
+          },
           ' columns Current signatories, Type and Entry into Force',
         ),
         note: words(
           '',
           {
-            rta_582: 'Pacific Island Countries Trade Agreement (PICTA):',
-            rta_683: 'Pacific Agreement on Closer Economic Relations Plus (PACER Plus):',
-            rta_759: 'EU - Pacific States:',
-            rta_1111: 'United Kingdom - Pacific States:',
+            eu_pacific_states: 'EU - Pacific States:',
+            pacer_plus: 'Pacific Agreement on Closer Economic Relations Plus (PACER Plus):',
+            picta: 'Pacific Island Countries Trade Agreement (PICTA):',
+            uk_pacific_states: 'United Kingdom - Pacific States:',
           },
           ' free trade in goods.',
         ),
@@ -587,6 +592,8 @@ export const samoa = countryModel({
     shortOfMoneyOweOtherLoans: estimatedBy(method.shortOfMoneyLoans),
     shortOfMoneyIncome: estimatedBy(method.shortOfMoneyLoans),
     shortOfMoneySpending: estimatedBy(method.shortOfMoneyLoans),
+    shortOfMoneyOwns: estimatedBy(method.shortOfMoneyLoans),
+    becomesShortOfMoney: estimatedBy(method.becomesShortElsewhere),
     mortgagesUnpaid: estimatedBy(method.mortgageNplFromBankNpl),
     eatOutCheaply: estimatedBy(method.eatingOutCheapFill),
     rent: estimatedBy(method.actualRentTotal),

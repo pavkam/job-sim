@@ -319,16 +319,15 @@ export const libya = countryModel({
     ),
     pays: by.abroad.pays.of({ all: 0.04161, bonds: 0, direct: 0.04161, loans: 0, shares: 0 }, 2023),
     rateOfOtherBanks: estimatedBy(method.policyRateAbroad),
-    agreements: by.abroad.agreements.wtoRta.of({ rta_16: 1998, rta_146: 1989 }, 2026, {
+    agreements: by.abroad.agreements.wtoRta.of({ gstp: 1989, pafta: 1998 }, 2026, {
       at: words(
         'Export of all agreements, sheet 1, RTA ID ',
-        { rta_16: '16,', rta_146: '146,' },
+        { gstp: '146,', pafta: '16,' },
         ' columns Current signatories, Type and Entry into Force',
       ),
       note: {
-        rta_16: 'Pan-Arab Free Trade Area (PAFTA): free trade in goods.',
-        rta_146:
-          'Global System of Trade Preferences among Developing Countries (GSTP): lower customs on some goods.',
+        gstp: 'Global System of Trade Preferences among Developing Countries (GSTP): lower customs on some goods.',
+        pafta: 'Pan-Arab Free Trade Area (PAFTA): free trade in goods.',
       },
     }),
   },
@@ -385,16 +384,16 @@ export const libya = countryModel({
     ),
     householdsBuy: by.economy.householdsBuy.unSnaMainAggregates.of(0.370811, 2024, {
       at: 'UNdata, National Accounts Estimates of Main Aggregates, GDP by type of expenditure, US dollars: share of GDP, year 2024',
-      note: 'Taken from the UN because its parts add up to GDP and the World Bank series does not (found by the review, data/checks/economy_review_sna.csv)',
+      note: 'Taken from the UN because its parts add up to GDP and the World Bank series does not (found by the review)',
     }),
     investment: by.economy.investment.worldBank.of(0.1786440883, 2025),
     stateBuys: by.economy.stateBuys.unSnaMainAggregates.of(0.383254, 2024, {
       at: 'UNdata, National Accounts Estimates of Main Aggregates, GDP by type of expenditure, US dollars: share of GDP, year 2024',
-      note: 'Taken from the UN because its parts add up to GDP and the World Bank series does not (found by the review, data/checks/economy_review_sna.csv)',
+      note: 'Taken from the UN because its parts add up to GDP and the World Bank series does not (found by the review)',
     }),
     exports: by.economy.exports.unSnaMainAggregates.of(0.393271, 2024, {
       at: 'UNdata, National Accounts Estimates of Main Aggregates, GDP by type of expenditure, US dollars: share of GDP, year 2024',
-      note: 'Taken from the UN because its parts add up to GDP and the World Bank series does not (found by the review, data/checks/economy_review_sna.csv)',
+      note: 'Taken from the UN because its parts add up to GDP and the World Bank series does not (found by the review)',
     }),
     imports: by.economy.imports.unSnaMainAggregates.of(0.291667, 2024, {
       at: 'UNdata, National Accounts Estimates of Main Aggregates, GDP by type of expenditure, US dollars: share of GDP, year 2024',
@@ -470,6 +469,8 @@ export const libya = countryModel({
     shortOfMoneyOweOtherLoans: estimatedBy(method.shortOfMoneyLoans),
     shortOfMoneyIncome: estimatedBy(method.shortOfMoneyLoans),
     shortOfMoneySpending: estimatedBy(method.shortOfMoneyLoans),
+    shortOfMoneyOwns: estimatedBy(method.shortOfMoneyLoans),
+    becomesShortOfMoney: estimatedBy(method.becomesShortElsewhere),
     mortgagesUnpaid: estimatedBy(method.gapMedianPeers),
     eatOutCheaply: estimatedBy(method.eatingOutCheapFill),
     rent: estimatedBy(method.actualRentTotal),

@@ -220,17 +220,27 @@ export const palestine = countryModel({
     countryOwnsAbroad: by.abroad.countryOwnsAbroad.wbReserves.of({ reserves: 0.1063 }, 2025),
     rateOfOtherBanks: estimatedBy(method.policyRateAbroad),
     agreements: by.abroad.agreements.wtoRta.of(
-      { rta_34: 2005, rta_101: 1999, rta_111: 1997, rta_1112: 2021 },
+      { efta_palestine: 1999, eu_palestine: 1997, turkey_palestine: 2005, uk_palestine: 2021 },
       2026,
       {
         at: words(
           'Export of all agreements, sheet 1, RTA ID ',
-          { rta_34: '34,', rta_101: '101,', rta_111: '111,', rta_1112: '1112,' },
+          {
+            efta_palestine: '101,',
+            eu_palestine: '111,',
+            turkey_palestine: '34,',
+            uk_palestine: '1112,',
+          },
           ' columns Current signatories, Type and Entry into Force',
         ),
         note: words(
           '',
-          { rta_34: 'Türkiye', rta_101: 'EFTA', rta_111: 'EU', rta_1112: 'United Kingdom' },
+          {
+            efta_palestine: 'EFTA',
+            eu_palestine: 'EU',
+            turkey_palestine: 'Türkiye',
+            uk_palestine: 'United Kingdom',
+          },
           ' - Palestine: free trade in goods.',
         ),
       },
@@ -408,6 +418,8 @@ export const palestine = countryModel({
     shortOfMoneyOweOtherLoans: estimatedBy(method.shortOfMoneyLoans),
     shortOfMoneyIncome: estimatedBy(method.shortOfMoneyLoans),
     shortOfMoneySpending: estimatedBy(method.shortOfMoneyLoans),
+    shortOfMoneyOwns: estimatedBy(method.shortOfMoneyLoans),
+    becomesShortOfMoney: estimatedBy(method.becomesShortElsewhere),
     mortgagesUnpaid: estimatedBy(method.mortgageNplFromBankNpl),
     eatOutCheaply: estimatedBy(method.eatingOutCheapFill),
     rent: estimatedBy(method.actualRentTotal),

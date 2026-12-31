@@ -378,21 +378,34 @@ export const dominicanRepublic = countryModel({
     countryOwnsAbroadIn: estimatedBy(method.currencySharesFilled),
     countryOwesAbroadIn: estimatedBy(method.currencySharesFilled),
     agreements: by.abroad.agreements.wtoRta.of(
-      { rta_27: 2007, rta_385: 2003, rta_605: 2008, rta_764: 2001, rta_1097: 2021 },
+      {
+        cafta_dr: 2007,
+        dominican_republic_central_america: 2001,
+        eu_cariforum_states: 2008,
+        panama_dominican_republic: 2003,
+        uk_cariforum_states: 2021,
+      },
       2026,
       {
         at: words(
           'Export of all agreements, sheet 1, RTA ID ',
-          { rta_27: '27,', rta_385: '385,', rta_605: '605,', rta_764: '764,', rta_1097: '1097,' },
+          {
+            cafta_dr: '27,',
+            dominican_republic_central_america: '764,',
+            eu_cariforum_states: '605,',
+            panama_dominican_republic: '385,',
+            uk_cariforum_states: '1097,',
+          },
           ' columns Current signatories, Type and Entry into Force',
         ),
         note: {
-          rta_27:
+          cafta_dr:
             'Dominican Republic - Central America - United States Free Trade Agreement (CAFTA-DR): free trade in goods.',
-          rta_385: 'Panama - Dominican Republic: lower customs on some goods.',
-          rta_605: 'EU - CARIFORUM States: free trade in goods.',
-          rta_764: 'Dominican Republic - Central America: free trade in goods.',
-          rta_1097: 'United Kingdom - CARIFORUM States: free trade in goods.',
+          dominican_republic_central_america:
+            'Dominican Republic - Central America: free trade in goods.',
+          eu_cariforum_states: 'EU - CARIFORUM States: free trade in goods.',
+          panama_dominican_republic: 'Panama - Dominican Republic: lower customs on some goods.',
+          uk_cariforum_states: 'United Kingdom - CARIFORUM States: free trade in goods.',
         },
       },
     ),
@@ -622,6 +635,8 @@ export const dominicanRepublic = countryModel({
     shortOfMoneyOweOtherLoans: estimatedBy(method.shortOfMoneyLoans),
     shortOfMoneyIncome: estimatedBy(method.shortOfMoneyLoans),
     shortOfMoneySpending: estimatedBy(method.shortOfMoneyLoans),
+    shortOfMoneyOwns: estimatedBy(method.shortOfMoneyLoans),
+    becomesShortOfMoney: estimatedBy(method.becomesShortElsewhere),
     mortgagesUnpaid: estimatedBy(method.mortgageNplFromBankNpl),
     eatOutCheaply: estimatedBy(method.eatingOutCheapFill),
     rent: estimatedBy(method.actualRentTotal),

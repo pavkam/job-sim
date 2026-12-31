@@ -1065,6 +1065,24 @@ export const usa = countryModel({
       ),
       method.shortOfMoney,
     ),
+    shortOfMoneyOwns: measured(
+      share(0.0988),
+      from.fedScf2025.at(
+        'SCFP2025.csv, weight WGT, LIQ + CDS + SAVBND + STOCKS + BOND + NMMF below INCOME / 12; owned: these and RETQLIQ + CASHLI + OTHMA + HOUSES + ORESRE + NNRESRE + BUS',
+        2025,
+        'Counted by us, before debts, without cars and furniture. They are 44% of households',
+      ),
+      method.shortOfMoney,
+    ),
+    becomesShortOfMoney: measured(
+      share(0.131),
+      from.fedScfPanel2009.at(
+        'SCFP2009panel.xlsx, weight WGT09, LIQ + CDS + SAVBND + STOCKS + BOND + NMMF below INCOME / 12, in 2007 and in 2009',
+        2009,
+        '22.8% in two years, worked out for one. Between 12% and 23%. These were years of crisis, so rather high for calm ones',
+      ),
+      method.becomesShort,
+    ),
     mortgagesUnpaid: estimatedBy(method.mortgageNplFromBankNpl),
     eatOutCheaply: measured(
       share({
@@ -1097,6 +1115,15 @@ export const usa = countryModel({
       method.eatingOutCheap,
     ),
     debtService: by.households.debtService.of(0.081, 2026),
+    owns: measured(
+      ofGdp(5.899),
+      from.fedDfa.at(
+        'DFA dfa-networth-levels-detail.csv, 2025:Q4, the six kinds of wealth_by_asset, over World Bank NY.GDP.MKTP.CN, 2025',
+        2025,
+        'Before debts. With the promises of pensions',
+      ),
+      method.householdWealth,
+    ),
     holds: measured(
       share({
         bonds: 0.027774,

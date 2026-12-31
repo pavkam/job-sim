@@ -322,19 +322,18 @@ export const maldives = countryModel({
       2025,
     ),
     agreements: by.abroad.agreements.wtoRta.of(
-      { rta_124: 1995, rta_188: 2006, rta_990: 2025 },
+      { china_maldives: 2025, safta: 2006, sapta: 1995 },
       2026,
       {
         at: words(
           'Export of all agreements, sheet 1, RTA ID ',
-          { rta_124: '124,', rta_188: '188,', rta_990: '990,' },
+          { china_maldives: '990,', safta: '188,', sapta: '124,' },
           ' columns Current signatories, Type and Entry into Force',
         ),
         note: {
-          rta_124:
-            'South Asian Preferential Trade Arrangement (SAPTA): lower customs on some goods.',
-          rta_188: 'South Asian Free Trade Agreement (SAFTA): free trade in goods.',
-          rta_990: 'China - Maldives: free trade in goods.',
+          china_maldives: 'China - Maldives: free trade in goods.',
+          safta: 'South Asian Free Trade Agreement (SAFTA): free trade in goods.',
+          sapta: 'South Asian Preferential Trade Arrangement (SAPTA): lower customs on some goods.',
         },
       },
     ),
@@ -564,6 +563,8 @@ export const maldives = countryModel({
     shortOfMoneyOweOtherLoans: estimatedBy(method.shortOfMoneyLoans),
     shortOfMoneyIncome: estimatedBy(method.shortOfMoneyLoans),
     shortOfMoneySpending: estimatedBy(method.shortOfMoneyLoans),
+    shortOfMoneyOwns: estimatedBy(method.shortOfMoneyLoans),
+    becomesShortOfMoney: estimatedBy(method.becomesShortElsewhere),
     mortgagesUnpaid: estimatedBy(method.mortgageNplFromBankNpl),
     eatOutCheaply: estimatedBy(method.eatingOutCheapFill),
     rent: estimatedBy(method.actualRentTotal),

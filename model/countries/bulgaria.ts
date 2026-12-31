@@ -639,9 +639,12 @@ export const bulgaria = countryModel({
     shortOfMoneyOweOtherLoans: estimatedBy(method.shortOfMoneyLoans),
     shortOfMoneyIncome: estimatedBy(method.shortOfMoneyLoans),
     shortOfMoneySpending: estimatedBy(method.shortOfMoneyLoans),
+    shortOfMoneyOwns: estimatedBy(method.shortOfMoneyLoans),
+    becomesShortOfMoney: estimatedBy(method.becomesShortElsewhere),
     cannotPayAMonthOfBasics: by.households.cannotPayAMonthOfBasics.of(0.424, 2025),
     mortgagesUnpaid: by.households.mortgagesUnpaid.of(0.005, 2026),
     eatOutCheaply: estimatedBy(method.eatingOutCheapFill),
+    owns: by.households.owns.of(2.924, 2023),
     holds: by.households.holds.of(
       {
         bonds: 0.0026031,

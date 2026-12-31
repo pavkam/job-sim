@@ -84,7 +84,7 @@ So people and companies in Brazil would **get** less, not more, unless the state
 3. If all loans keep their rate for good, a cut reaches no running loan. If all move at once, it reaches all in that month.
 4. A cut that everybody expects to be gone next month moves investment by almost nothing.
 5. A bank that never moves, and prices that nobody expects to move, give the same run as without this rule. Where the bank never moves but prices fall, a loan costs more in what money buys, by the part that is borrowed times what the tax takes off, and companies build less.
-6. **Tests, never sources:** Brazil's cost of running loans month by month, 2016 to 2026, down and up. For the United States, the range of the studies behind `rate_on_gdp`, 0.3 to 1.5% of GDP per point.
+6. **Tests, never sources:** Brazil's cost of running loans month by month, 2016 to 2026, down and up. And studies of what a rate does to GDP, each with the path that the rate took there, known to everybody in the run. *The United States* ([Iacoviello and Navarro](https://www.matteoiacoviello.com/research_files/IACNAV.pdf), figure 4 of the working paper): 1.1 points up after 3 months, 0.85 after 6, 0.77 after 12, 0.2 after 24, −0.15 after 36, and GDP 0.7 to 0.8% lower after two years. *The euro area* ([ECB, Economic Bulletin 3/2023, box 6](https://www.ecb.europa.eu/press/economic-bulletin/focus/2023/html/ecb.ebbox202303_06~b2bdff5cda.en.html)): 0.9, 3.7, 3.4 and 2.8 points higher in four years, and output about 5% lower at the end in the most cautious model, about 8% in the mean of three. Read by eye from their figures. An earlier version held every rate against 0.3 to 1.5% of GDP per point. That mixed rates that fade with one that is held.
 
 ## What I expect
 

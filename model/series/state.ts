@@ -24,7 +24,7 @@ export const spends = {
     'Eurostat gov_10a_main TE, general government (S13), percent of GDP, {year}',
     {
       error: noneKnown,
-      note: 'Taken from Eurostat because it holds the value notified by the country, where the IMF figure for this year is an estimate (found by the review, data/checks/economy_review_eurostat_gov.csv)',
+      note: 'Taken from Eurostat because it holds the value notified by the country, where the IMF figure for this year is an estimate (found by the review)',
     },
   ),
 };
@@ -96,7 +96,7 @@ export const debt = {
     'Eurostat gov_10dd_edpt1 GD, general government (S13), percent of GDP, {year}',
     {
       error: noneKnown,
-      note: 'Taken from Eurostat because it holds the value notified by the country, where the IMF figure for this year is an estimate (found by the review, data/checks/economy_review_eurostat_gov.csv)',
+      note: 'Taken from Eurostat because it holds the value notified by the country, where the IMF figure for this year is an estimate (found by the review)',
     },
   ),
 };

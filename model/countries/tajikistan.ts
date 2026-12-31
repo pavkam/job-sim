@@ -379,22 +379,26 @@ export const tajikistan = countryModel({
     ),
     countryOwnsAbroadIn: estimatedBy(method.currencySharesFilled),
     countryOwesAbroadIn: estimatedBy(method.currencySharesFilled),
-    agreements: by.abroad.agreements.wtoRta.of({ rta_576: 2002, rta_762: 2015 }, 2026, {
-      at: words(
-        'Export of all agreements, sheet 1, RTA ID ',
-        { rta_576: '576,', rta_762: '762,' },
-        ' columns Current signatories, Type and Entry into Force',
-      ),
-      note: words(
-        '',
-        {
-          rta_576: 'Ukraine - Tajikistan:',
-          rta_762:
-            'Treaty on a Free Trade Area between members of the Commonwealth of Independent States (CIS):',
-        },
-        ' free trade in goods.',
-      ),
-    }),
+    agreements: by.abroad.agreements.wtoRta.of(
+      { cis_free_trade: 2015, ukraine_tajikistan: 2002 },
+      2026,
+      {
+        at: words(
+          'Export of all agreements, sheet 1, RTA ID ',
+          { cis_free_trade: '762,', ukraine_tajikistan: '576,' },
+          ' columns Current signatories, Type and Entry into Force',
+        ),
+        note: words(
+          '',
+          {
+            cis_free_trade:
+              'Treaty on a Free Trade Area between members of the Commonwealth of Independent States (CIS):',
+            ukraine_tajikistan: 'Ukraine - Tajikistan:',
+          },
+          ' free trade in goods.',
+        ),
+      },
+    ),
   },
 
   links: {
@@ -574,6 +578,8 @@ export const tajikistan = countryModel({
     shortOfMoneyOweOtherLoans: estimatedBy(method.shortOfMoneyLoans),
     shortOfMoneyIncome: estimatedBy(method.shortOfMoneyLoans),
     shortOfMoneySpending: estimatedBy(method.shortOfMoneyLoans),
+    shortOfMoneyOwns: estimatedBy(method.shortOfMoneyLoans),
+    becomesShortOfMoney: estimatedBy(method.becomesShortElsewhere),
     mortgagesUnpaid: estimatedBy(method.mortgageNplFromBankNpl),
     eatOutCheaply: estimatedBy(method.eatingOutCheapFill),
     rent: estimatedBy(method.actualRentTotal),

@@ -285,15 +285,15 @@ export const afghanistan = countryModel({
       { other: 0.2702, EUR: 0.01377, USD: 0.716 },
       2025,
     ),
-    agreements: by.abroad.agreements.wtoRta.of({ rta_188: 2011, rta_389: 2003 }, 2026, {
+    agreements: by.abroad.agreements.wtoRta.of({ india_afghanistan: 2003, safta: 2011 }, 2026, {
       at: words(
         'Export of all agreements, sheet 1, RTA ID ',
-        { rta_188: '188,', rta_389: '389,' },
+        { india_afghanistan: '389,', safta: '188,' },
         ' columns Current signatories, Type and Entry into Force',
       ),
       note: {
-        rta_188: 'South Asian Free Trade Agreement (SAFTA): free trade in goods.',
-        rta_389: 'India - Afghanistan: lower customs on some goods.',
+        india_afghanistan: 'India - Afghanistan: lower customs on some goods.',
+        safta: 'South Asian Free Trade Agreement (SAFTA): free trade in goods.',
       },
     }),
   },
@@ -437,6 +437,8 @@ export const afghanistan = countryModel({
     shortOfMoneyOweOtherLoans: estimatedBy(method.shortOfMoneyLoans),
     shortOfMoneyIncome: estimatedBy(method.shortOfMoneyLoans),
     shortOfMoneySpending: estimatedBy(method.shortOfMoneyLoans),
+    shortOfMoneyOwns: estimatedBy(method.shortOfMoneyLoans),
+    becomesShortOfMoney: estimatedBy(method.becomesShortElsewhere),
     mortgagesUnpaid: estimatedBy(method.mortgageNplFromBankNpl),
     eatOutCheaply: estimatedBy(method.eatingOutCheapFill),
     rent: estimatedBy(method.actualRentTotal),

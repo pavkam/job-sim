@@ -25,7 +25,7 @@ const out = readFileSync('data/facts/economy_imf.csv', 'utf8')
       return l;
     }
     n++;
-    return [c[0], c[1], '', +e.v.toPrecision(6), c[4], c[5], 'eurostat_edp', 'Eurostat ' + e.code + ', general government (S13), percent of GDP, ' + c[5], 'measured', '', 'Taken from Eurostat because it holds the value notified by the country, where the IMF figure for this year is an estimate (found by the review, data/checks/economy_review_eurostat_gov.csv)'].map(q).join(',');
+    return [c[0], c[1], '', +e.v.toPrecision(6), c[4], c[5], 'eurostat_edp', 'Eurostat ' + e.code + ', general government (S13), percent of GDP, ' + c[5], 'measured', '', 'Taken from Eurostat because it holds the value notified by the country, where the IMF figure for this year is an estimate (found by the review)'].map(q).join(',');
   })
   .join('\n');
 writeFileSync('data/facts/economy_imf.csv', out);

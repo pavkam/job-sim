@@ -472,7 +472,7 @@ export const imports: readonly Check[] = [
     'differs_explained',
     'reviewer-1',
     '2026-12-29',
-    'Our figure was replaced by un_sna_main_aggregates ({a}); the World Bank figure read again is {b}. Reason, tested: the replacement was made because the UN parts add up to GDP and the World Bank series does not (see the fact note and economy_review_sna.csv).',
+    'Our figure was replaced by un_sna_main_aggregates ({a}); the World Bank figure read again is {b}. Reason, tested: the replacement was made because the UN parts add up to GDP and the World Bank series does not (see the note at the number).',
     from.worldBank,
   ).with(['value', 'off', 'a', 'b'], {
     BMU: [23.740977, 9.8, 0.2606, 0.2374],

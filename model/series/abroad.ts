@@ -103,15 +103,15 @@ export const agreements = {
     from.wtoRta,
     words(
       'Export of all agreements, sheet 1, RTA ID ',
-      { rta_141: '141,', rta_605: '605,', rta_1097: '1097,' },
+      { caricom: '141,', eu_cariforum_states: '605,', uk_cariforum_states: '1097,' },
       ' columns Current signatories, Type and Entry into Force',
     ),
     {
       error: noneKnown,
       note: {
-        rta_141: 'Caribbean Community and Common Market (CARICOM): a customs union.',
-        rta_605: 'EU - CARIFORUM States: free trade in goods.',
-        rta_1097: 'United Kingdom - CARIFORUM States: free trade in goods.',
+        caricom: 'Caribbean Community and Common Market (CARICOM): a customs union.',
+        eu_cariforum_states: 'EU - CARIFORUM States: free trade in goods.',
+        uk_cariforum_states: 'United Kingdom - CARIFORUM States: free trade in goods.',
       },
     },
   ),

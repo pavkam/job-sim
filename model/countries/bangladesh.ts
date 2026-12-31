@@ -406,22 +406,20 @@ export const bangladesh = countryModel({
     countryOwnsAbroadIn: estimatedBy(method.currencySharesFilled),
     countryOwesAbroadIn: estimatedBy(method.currencySharesFilled),
     agreements: by.abroad.agreements.wtoRta.of(
-      { rta_124: 1995, rta_140: 1976, rta_146: 1989, rta_147: 1973, rta_188: 2006 },
+      { apta: 1976, gstp: 1989, ptn: 1973, safta: 2006, sapta: 1995 },
       2026,
       {
         at: words(
           'Export of all agreements, sheet 1, RTA ID ',
-          { rta_124: '124,', rta_140: '140,', rta_146: '146,', rta_147: '147,', rta_188: '188,' },
+          { apta: '140,', gstp: '146,', ptn: '147,', safta: '188,', sapta: '124,' },
           ' columns Current signatories, Type and Entry into Force',
         ),
         note: {
-          rta_124:
-            'South Asian Preferential Trade Arrangement (SAPTA): lower customs on some goods.',
-          rta_140: 'Asia Pacific Trade Agreement (APTA): lower customs on some goods.',
-          rta_146:
-            'Global System of Trade Preferences among Developing Countries (GSTP): lower customs on some goods.',
-          rta_147: 'Protocol on Trade Negotiations (PTN): lower customs on some goods.',
-          rta_188: 'South Asian Free Trade Agreement (SAFTA): free trade in goods.',
+          apta: 'Asia Pacific Trade Agreement (APTA): lower customs on some goods.',
+          gstp: 'Global System of Trade Preferences among Developing Countries (GSTP): lower customs on some goods.',
+          ptn: 'Protocol on Trade Negotiations (PTN): lower customs on some goods.',
+          safta: 'South Asian Free Trade Agreement (SAFTA): free trade in goods.',
+          sapta: 'South Asian Preferential Trade Arrangement (SAPTA): lower customs on some goods.',
         },
       },
     ),
@@ -611,6 +609,8 @@ export const bangladesh = countryModel({
     shortOfMoneyOweOtherLoans: estimatedBy(method.shortOfMoneyLoans),
     shortOfMoneyIncome: estimatedBy(method.shortOfMoneyLoans),
     shortOfMoneySpending: estimatedBy(method.shortOfMoneyLoans),
+    shortOfMoneyOwns: estimatedBy(method.shortOfMoneyLoans),
+    becomesShortOfMoney: estimatedBy(method.becomesShortElsewhere),
     mortgagesUnpaid: estimatedBy(method.mortgageNplFromBankNpl),
     eatOutCheaply: estimatedBy(method.eatingOutCheapFill),
     rent: estimatedBy(method.actualRentTotal),

@@ -402,21 +402,25 @@ export const madagascar = countryModel({
     ),
     countryOwnsAbroadIn: estimatedBy(method.currencySharesFilled),
     countryOwesAbroadIn: estimatedBy(method.currencySharesFilled),
-    agreements: by.abroad.agreements.wtoRta.of({ rta_45: 2007, rta_469: 2012 }, 2026, {
-      at: words(
-        'Export of all agreements, sheet 1, RTA ID ',
-        { rta_45: '45,', rta_469: '469,' },
-        ' columns Current signatories, Type and Entry into Force',
-      ),
-      note: words(
-        '',
-        {
-          rta_45: 'Southern African Development Community (SADC):',
-          rta_469: 'EU - Eastern and Southern Africa States:',
-        },
-        ' free trade in goods.',
-      ),
-    }),
+    agreements: by.abroad.agreements.wtoRta.of(
+      { eu_eastern_and_southern_africa_states: 2012, sadc: 2007 },
+      2026,
+      {
+        at: words(
+          'Export of all agreements, sheet 1, RTA ID ',
+          { eu_eastern_and_southern_africa_states: '469,', sadc: '45,' },
+          ' columns Current signatories, Type and Entry into Force',
+        ),
+        note: words(
+          '',
+          {
+            eu_eastern_and_southern_africa_states: 'EU - Eastern and Southern Africa States:',
+            sadc: 'Southern African Development Community (SADC):',
+          },
+          ' free trade in goods.',
+        ),
+      },
+    ),
   },
 
   links: {
@@ -623,6 +627,8 @@ export const madagascar = countryModel({
     shortOfMoneyOweOtherLoans: estimatedBy(method.shortOfMoneyLoans),
     shortOfMoneyIncome: estimatedBy(method.shortOfMoneyLoans),
     shortOfMoneySpending: estimatedBy(method.shortOfMoneyLoans),
+    shortOfMoneyOwns: estimatedBy(method.shortOfMoneyLoans),
+    becomesShortOfMoney: estimatedBy(method.becomesShortElsewhere),
     mortgagesUnpaid: estimatedBy(method.mortgageNplFromBankNpl),
     eatOutCheaply: estimatedBy(method.eatingOutCheapFill),
     rent: estimatedBy(method.actualRentTotal),

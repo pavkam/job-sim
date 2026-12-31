@@ -121,20 +121,20 @@ export const syria = placeOnMap({
       },
     ),
     agreements: by.abroad.agreements.wtoRta.of(
-      { rta_13: 2007, rta_16: 1998, rta_138: 1977 },
+      { eu_syria: 1977, pafta: 1998, turkey_syria: 2007 },
       2026,
       {
         at: words(
           'Export of all agreements, sheet 1, RTA ID ',
-          { rta_13: '13,', rta_16: '16,', rta_138: '138,' },
+          { eu_syria: '138,', pafta: '16,', turkey_syria: '13,' },
           ' columns Current signatories, Type and Entry into Force',
         ),
         note: words(
           '',
           {
-            rta_13: 'Türkiye - Syrian Arab Republic:',
-            rta_16: 'Pan-Arab Free Trade Area (PAFTA):',
-            rta_138: 'EU - Syrian Arab Republic:',
+            eu_syria: 'EU - Syrian Arab Republic:',
+            pafta: 'Pan-Arab Free Trade Area (PAFTA):',
+            turkey_syria: 'Türkiye - Syrian Arab Republic:',
           },
           ' free trade in goods.',
         ),
@@ -286,6 +286,8 @@ export const syria = placeOnMap({
     shortOfMoneyOweOtherLoans: estimatedBy(method.shortOfMoneyLoans),
     shortOfMoneyIncome: estimatedBy(method.shortOfMoneyLoans),
     shortOfMoneySpending: estimatedBy(method.shortOfMoneyLoans),
+    shortOfMoneyOwns: estimatedBy(method.shortOfMoneyLoans),
+    becomesShortOfMoney: estimatedBy(method.becomesShortElsewhere),
     online: by.households.online.of(0.3377, 2018),
     electricity: by.households.electricity.of(0.893, 2024),
   },

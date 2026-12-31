@@ -1,6 +1,6 @@
 import { countryModel } from '../kit/country';
 import { estimatedBy, withRest } from '../kit/estimate';
-import { joined, measured, share, words } from '../kit/number';
+import { joined, measured, ofGdp, share, words } from '../kit/number';
 import * as method from '../methods';
 import { floatingCurrency } from '../money/currency';
 import * as note from '../notes';
@@ -763,8 +763,27 @@ export const mexico = countryModel({
       method.shortOfMoney,
     ),
     shortOfMoneySpending: estimatedBy(method.shortOfMoneyLoans),
+    shortOfMoneyOwns: measured(
+      share(0.712),
+      from.inegiEnfih.at(
+        'ENFIH 2019, tconcentradora, weight FAC_HOG, V_CTACHQS + V_NOMPEN + V_CTAGOB + V_PRVINVR + V_OTROAF below ING_TOTAL / 12; owned: these and V_AFORE + V_SEGVID + VAL_VPAL + VAL_VSEC + VAL_NGCIO + VAL_BPROD',
+        2019,
+        'Counted by us, before debts, without cars and furniture. They are 85% of households',
+      ),
+      method.shortOfMoney,
+    ),
+    becomesShortOfMoney: estimatedBy(method.becomesShortElsewhere),
     mortgagesUnpaid: estimatedBy(method.mortgageNplFromBankNpl),
     eatOutCheaply: estimatedBy(method.eatingOutCheapFill),
+    owns: measured(
+      ofGdp(2.98),
+      from.oecdHouseholdSheets.at(
+        'DSD_NASEC20@DF_T710R_A, MEX, S1M, assets, 2025, with homes as in wealth_by_asset, over World Bank NY.GDP.MKTP.CN, 2025',
+        2025,
+        note.householdWealth,
+      ),
+      method.householdWealth,
+    ),
     holds: measured(
       share({
         bonds: 0.0001466,

@@ -195,6 +195,22 @@ export const HOUSEHOLDS = [
     what: 'Part of all spending of households that is done by those short of money',
   },
   {
+    id: 'short_of_money_part_of_wealth',
+    unit: 'share',
+    by: '',
+    topic: 'economy',
+    need: 'app',
+    what: 'Part of all that households own, before debts, that belongs to those short of money',
+  },
+  {
+    id: 'becomes_short_of_money',
+    unit: 'share',
+    by: '',
+    topic: 'economy',
+    need: 'app',
+    what: 'Of households that are not short of money, how many are short a year later',
+  },
+  {
     id: 'cannot_pay_a_month_of_basics',
     unit: 'share',
     by: '',
@@ -209,6 +225,14 @@ export const HOUSEHOLDS = [
     topic: 'economy',
     need: 'engine',
     what: 'Months a typical household can live on its savings',
+  },
+  {
+    id: 'household_wealth',
+    unit: 'share_of_gdp',
+    by: '',
+    topic: 'economy',
+    need: 'app',
+    what: 'What all households own, before debts, against GDP',
   },
   {
     id: 'wealth_by_asset',

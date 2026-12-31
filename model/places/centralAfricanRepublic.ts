@@ -191,15 +191,15 @@ export const centralAfricanRepublic = placeOnMap({
       { other: 0.3498, EUR: 0.05219, USD: 0.598 },
       2025,
     ),
-    agreements: by.abroad.agreements.wtoRta.of({ rta_95: 1999, rta_1086: 2019 }, 2026, {
+    agreements: by.abroad.agreements.wtoRta.of({ afcfta: 2019, cemac: 1999 }, 2026, {
       at: words(
         'Export of all agreements, sheet 1, RTA ID ',
-        { rta_95: '95,', rta_1086: '1086,' },
+        { afcfta: '1086,', cemac: '95,' },
         ' columns Current signatories, Type and Entry into Force',
       ),
       note: {
-        rta_95: 'Economic and Monetary Community of Central Africa (CEMAC): a customs union.',
-        rta_1086: 'African Continental Free Trade Area (AfCFTA): free trade in goods.',
+        afcfta: 'African Continental Free Trade Area (AfCFTA): free trade in goods.',
+        cemac: 'Economic and Monetary Community of Central Africa (CEMAC): a customs union.',
       },
     }),
   },
@@ -352,6 +352,8 @@ export const centralAfricanRepublic = placeOnMap({
     shortOfMoneyOweOtherLoans: estimatedBy(method.shortOfMoneyLoans),
     shortOfMoneyIncome: estimatedBy(method.shortOfMoneyLoans),
     shortOfMoneySpending: estimatedBy(method.shortOfMoneyLoans),
+    shortOfMoneyOwns: estimatedBy(method.shortOfMoneyLoans),
+    becomesShortOfMoney: estimatedBy(method.becomesShortElsewhere),
     mortgagesUnpaid: estimatedBy(method.mortgageNplFromBankNpl),
     povertyLine: by.households.povertyLine.of(579.4, 2025, {
       note: '3.00 a day in international dollars of 2021, the lowest line used anywhere. The newest survey is of 2021, and the World Bank carries it on to 2025. What one person lives on, after taxes and help from the state; pay is before tax, and one pay often feeds a family.',

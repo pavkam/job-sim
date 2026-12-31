@@ -221,7 +221,7 @@ export const ghana = countryModel({
     payIn: measured(
       share(0.148),
       from.gnaSsnit2025.at(
-        'Close to 2.1 million active members (contributed for at least a year), October 2025, over employment of 14187441 (ILO modelled, data/facts/labour.csv)',
+        'Close to 2.1 million active members (contributed for at least a year), October 2025, over employment of 14187441 (ILO modelled)',
         2025,
         'About 80% of the workforce is informal (same article). Most people who lose a job have no pension account to fall back on.',
       ),
@@ -453,27 +453,20 @@ export const ghana = countryModel({
     countryOwnsAbroadIn: estimatedBy(method.currencySharesFilled),
     countryOwesAbroadIn: estimatedBy(method.currencySharesFilled),
     agreements: by.abroad.agreements.wtoRta.of(
-      { rta_36: 1995, rta_146: 1989, rta_1002: 2016, rta_1086: 2019, rta_1123: 2021 },
+      { afcfta: 2019, ecowas: 1995, eu_ghana: 2016, gstp: 1989, uk_ghana: 2021 },
       2026,
       {
         at: words(
           'Export of all agreements, sheet 1, RTA ID ',
-          {
-            rta_36: '36,',
-            rta_146: '146,',
-            rta_1002: '1002,',
-            rta_1086: '1086,',
-            rta_1123: '1123,',
-          },
+          { afcfta: '1086,', ecowas: '36,', eu_ghana: '1002,', gstp: '146,', uk_ghana: '1123,' },
           ' columns Current signatories, Type and Entry into Force',
         ),
         note: {
-          rta_36: 'Economic Community of West African States (ECOWAS): a customs union.',
-          rta_146:
-            'Global System of Trade Preferences among Developing Countries (GSTP): lower customs on some goods.',
-          rta_1002: 'EU - Ghana: free trade in goods.',
-          rta_1086: 'African Continental Free Trade Area (AfCFTA): free trade in goods.',
-          rta_1123: 'United Kingdom - Ghana: free trade in goods.',
+          afcfta: 'African Continental Free Trade Area (AfCFTA): free trade in goods.',
+          ecowas: 'Economic Community of West African States (ECOWAS): a customs union.',
+          eu_ghana: 'EU - Ghana: free trade in goods.',
+          gstp: 'Global System of Trade Preferences among Developing Countries (GSTP): lower customs on some goods.',
+          uk_ghana: 'United Kingdom - Ghana: free trade in goods.',
         },
       },
     ),
@@ -709,6 +702,8 @@ export const ghana = countryModel({
     shortOfMoneyOweOtherLoans: estimatedBy(method.shortOfMoneyLoans),
     shortOfMoneyIncome: estimatedBy(method.shortOfMoneyLoans),
     shortOfMoneySpending: estimatedBy(method.shortOfMoneyLoans),
+    shortOfMoneyOwns: estimatedBy(method.shortOfMoneyLoans),
+    becomesShortOfMoney: estimatedBy(method.becomesShortElsewhere),
     mortgagesUnpaid: estimatedBy(method.mortgageNplFromBankNpl),
     eatOutCheaply: estimatedBy(method.eatingOutCheapFill),
     rentAdvance: measured(

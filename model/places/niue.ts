@@ -57,17 +57,17 @@ export const niue = placeOnMap({
   // Trade, and what is owned abroad
 
   abroad: {
-    agreements: by.abroad.agreements.wtoRta.of({ rta_582: 2003, rta_683: 2020 }, 2026, {
+    agreements: by.abroad.agreements.wtoRta.of({ pacer_plus: 2020, picta: 2003 }, 2026, {
       at: words(
         'Export of all agreements, sheet 1, RTA ID ',
-        { rta_582: '582,', rta_683: '683,' },
+        { pacer_plus: '683,', picta: '582,' },
         ' columns Current signatories, Type and Entry into Force',
       ),
       note: words(
         'Pacific ',
         {
-          rta_582: 'Island Countries Trade Agreement (PICTA):',
-          rta_683: 'Agreement on Closer Economic Relations Plus (PACER Plus):',
+          pacer_plus: 'Agreement on Closer Economic Relations Plus (PACER Plus):',
+          picta: 'Island Countries Trade Agreement (PICTA):',
         },
         ' free trade in goods.',
       ),
@@ -108,6 +108,7 @@ export const niue = placeOnMap({
     shortOfMoneyOweOtherLoans: estimatedBy(method.shortOfMoneyLoans),
     shortOfMoneyIncome: estimatedBy(method.shortOfMoneyLoans),
     shortOfMoneySpending: estimatedBy(method.shortOfMoneyLoans),
+    shortOfMoneyOwns: estimatedBy(method.shortOfMoneyLoans),
     rent: estimatedBy(method.actualRentTotal),
     rentByIncome: estimatedBy(method.actualRentFilled),
     homes: estimatedBy(method.tenantsFilled),

@@ -159,7 +159,7 @@ export const federatedStatesOfMicronesia = placeOnMap({
   // Trade, and what is owned abroad
 
   abroad: {
-    agreements: by.abroad.agreements.wtoRta.of({ rta_582: 2003 }, 2026, {
+    agreements: by.abroad.agreements.wtoRta.of({ picta: 2003 }, 2026, {
       at: 'Export of all agreements, sheet 1, RTA ID 582, columns Current signatories, Type and Entry into Force',
       note: note.inTradeAgreement114,
     }),
@@ -315,6 +315,8 @@ export const federatedStatesOfMicronesia = placeOnMap({
     shortOfMoneyOweOtherLoans: estimatedBy(method.shortOfMoneyLoans),
     shortOfMoneyIncome: estimatedBy(method.shortOfMoneyLoans),
     shortOfMoneySpending: estimatedBy(method.shortOfMoneyLoans),
+    shortOfMoneyOwns: estimatedBy(method.shortOfMoneyLoans),
+    becomesShortOfMoney: estimatedBy(method.becomesShortElsewhere),
     mortgagesUnpaid: estimatedBy(method.mortgageNplFromBankNpl),
     povertyLine: by.households.povertyLine.of(1565, 2025, {
       at: 'PIP pip endpoint, year 2025, fill_gaps, column spl: 3.736 international dollars of 2021 a day',

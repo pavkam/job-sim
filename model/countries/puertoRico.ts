@@ -233,13 +233,13 @@ export const puertoRico = countryModel({
     ),
     householdsBuy: by.economy.householdsBuy.unSnaMainAggregates.of(0.759895, 2024, {
       at: 'UNdata, National Accounts Estimates of Main Aggregates, GDP by type of expenditure, US dollars: share of GDP, year 2024',
-      note: 'Taken from the UN because its parts add up to GDP and the World Bank series does not (found by the review, data/checks/economy_review_sna.csv)',
+      note: 'Taken from the UN because its parts add up to GDP and the World Bank series does not (found by the review)',
     }),
     investment: by.economy.investment.worldBank.of(0.1389387851, 2025),
     stateBuys: by.economy.stateBuys.worldBank.of(0.07699324976, 2025),
     exports: by.economy.exports.unSnaMainAggregates.of(0.597403, 2024, {
       at: 'UNdata, National Accounts Estimates of Main Aggregates, GDP by type of expenditure, US dollars: share of GDP, year 2024',
-      note: 'Taken from the UN because its parts add up to GDP and the World Bank series does not (found by the review, data/checks/economy_review_sna.csv)',
+      note: 'Taken from the UN because its parts add up to GDP and the World Bank series does not (found by the review)',
     }),
     imports: by.economy.imports.unSnaMainAggregates.of(0.587188, 2024, {
       at: 'UNdata, National Accounts Estimates of Main Aggregates, GDP by type of expenditure, US dollars: share of GDP, year 2024',
@@ -317,6 +317,8 @@ export const puertoRico = countryModel({
     shortOfMoneyOweOtherLoans: estimatedBy(method.shortOfMoneyLoans),
     shortOfMoneyIncome: estimatedBy(method.shortOfMoneyLoans),
     shortOfMoneySpending: estimatedBy(method.shortOfMoneyLoans),
+    shortOfMoneyOwns: estimatedBy(method.shortOfMoneyLoans),
+    becomesShortOfMoney: estimatedBy(method.becomesShortElsewhere),
     mortgagesUnpaid: estimatedBy(method.gapMedianPeers),
     eatOutCheaply: estimatedBy(method.eatingOutCheapFill),
     rent: estimatedBy(method.actualRentTotal),

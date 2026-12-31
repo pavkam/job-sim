@@ -1,9 +1,10 @@
 // Which countries share a trade agreement on goods, of which kind and since when: in_trade_agreement, one row for each
-// agreement and member, and the list of agreements in data/taxonomy/trade_agreements.csv.
+// agreement and member, and the agreements themselves in model/agreements.ts.
 // From the World Trade Organization's list of regional agreements. Blocs are written out as their members, so between two
 // countries the deepest agreement counts: a customs union before free trade before a partial agreement.
 // RESUME=1 uses the saved downloads. Downloads are parsed, never executed.
 import { mkdirSync } from 'node:fs';
+import { agreementName, writeAgreements } from './lib/agreements.mjs';
 import { toCsv } from './lib/csv.mjs';
 import { readXlsx } from './lib/office.mjs';
 import { pdfText } from './lib/pdf.mjs';
@@ -159,7 +160,7 @@ const list = [];
 const facts = [];
 const sheet = 'Export of all agreements, sheet 1';
 const add = (a, members, source_id, locator, note) => {
-  list.push({ agreement_id: a.key, name: a.name, kind: a.kind, since: a.start, members: members.size, source_id });
+  list.push({ name: a.key, title: a.name, kind: a.kind, since: a.start, source: source_id, wto: a.wto });
   for (const [iso3, since] of [...members].toSorted()) {
     facts.push({ iso3, indicator: 'in_trade_agreement', category: a.key, value: since.slice(0, 4), unit: 'calendar_year', year: '2026', source_id, locator, quality: 'measured', method_id: '', note });
   }
@@ -172,9 +173,9 @@ for (const a of live.filter((x) => !x.joins)) {
   }
   const members = withJoined(a);
   if (members.size > 1) {
-    add({ key: 'rta_' + a.id, name: a.name, kind, start: a.start }, members, 'wto_rta', sheet + ', RTA ID ' + a.id + ', columns Current signatories, Type and Entry into Force', a.name + ': ' + KIND_WORDS[kind] + '.');
+    add({ key: agreementName(a.name), wto: a.id, name: a.name, kind, start: a.start }, members, 'wto_rta', sheet + ', RTA ID ' + a.id + ', columns Current signatories, Type and Entry into Force', a.name + ': ' + KIND_WORDS[kind] + '.');
     if (a.name.includes('(ECOWAS)')) {
-      for (const f of facts.filter((x) => x.category === 'rta_' + a.id && LEFT.has(x.iso3))) {
+      for (const f of facts.filter((x) => x.category === agreementName(a.name) && LEFT.has(x.iso3))) {
         f.source_id = 'ecowas_withdrawal';
         f.note += ' Left the community on 29 January 2025. The community told its members to go on treating goods from here by its trade scheme until something else is agreed, so the agreement still counts. The list of the World Trade Organization also still has it.';
       }
@@ -210,19 +211,19 @@ if (process.argv.includes('--show')) {
   console.log(list.length + ' agreements, ' + facts.length + ' rows, ' + new Set(facts.map((f) => f.iso3)).size + ' countries; joined but no parent: ' + orphans.join(' | '));
   for (const [i, a] of pick.entries()) {
     for (const b of pick.slice(i + 1)) {
-      const both = list.filter((l) => by.get(l.agreement_id)?.some((f) => f.iso3 === a) && by.get(l.agreement_id).some((f) => f.iso3 === b));
-      console.log(a, b, both.map((l) => l.name + ' [' + l.kind + ' ' + l.since.slice(0, 4) + ']').join('; ') || '-');
+      const both = list.filter((l) => by.get(l.name)?.some((f) => f.iso3 === a) && by.get(l.name).some((f) => f.iso3 === b));
+      console.log(a, b, both.map((l) => l.title + ' [' + l.kind + ' ' + l.since.slice(0, 4) + ']').join('; ') || '-');
     }
   }
   for (const n of ['EU Treaty', 'Southern Common Market (MERCOSUR)', 'Gulf Cooperation Council (GCC)', 'Eurasian Economic Union (EAEU)', 'East African Community (EAC)', 'Common Market for Eastern and Southern Africa (COMESA)', 'EFTA - MERCOSUR', 'Andean Community (CAN)', 'EU - CARIFORUM States']) {
-    const l = list.find((x) => x.name === n);
-    console.log(n + ': ' + (l ? by.get(l.agreement_id).map((f) => f.iso3 + ' ' + f.value).join(' ') : 'none'));
+    const l = list.find((x) => x.title === n);
+    console.log(n + ': ' + (l ? by.get(l.name).map((f) => f.iso3 + ' ' + f.value).join(' ') : 'none'));
   }
 }
 const HEAD = ['iso3', 'indicator', 'category', 'value', 'unit', 'year', 'source_id', 'locator', 'quality', 'method_id', 'note'];
 const CHECK = ['iso3', 'indicator', 'category', 'check', 'second_source_id', 'second_value', 'difference_pct', 'result', 'checked_by', 'checked_on', 'note'];
 const byMember = facts.toSorted((a, b) => (a.iso3 + a.category < b.iso3 + b.category ? -1 : 1));
-writeFileSync('data/taxonomy/trade_agreements.csv', toCsv(['agreement_id', 'name', 'kind', 'since', 'members', 'source_id'], list));
+await writeAgreements(list);
 writeFileSync('data/facts/trade_agreements.csv', toCsv(HEAD, byMember));
 writeFileSync('data/checks/trade_agreements.csv', toCsv(CHECK, byMember.map((f) => ({ iso3: f.iso3, indicator: f.indicator, category: f.category, check: 'range', second_source_id: '', second_value: '', difference_pct: '', result: 'no_second_source', checked_by: 'researcher-3', checked_on: READ, note: 'The year lies between 1948 and today, and the member is one of our countries. Only the World Trade Organization keeps such a list.' }))));
 writeFileSync('data/sources/trade_agreements.csv', toCsv(['source_id', 'title', 'publisher', 'url', 'accessed', 'licence'], [

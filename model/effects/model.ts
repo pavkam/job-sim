@@ -577,7 +577,7 @@ export const model: readonly Effect[] = [
     lagMonths: 0,
     appliesTo: 'USA',
     locator:
-      'abstract, as quoted in effects.csv, consumption_drop_benefits: 10 points higher replacement makes the fall 2.7% smaller',
+      'abstract, as quoted for the effect consumption_drop_benefits: 10 points higher replacement makes the fall 2.7% smaller',
     confidence: 'medium',
     note: 'Low and high are our judgement. Food spending only.',
     sources: [from.gruber1994],
@@ -594,7 +594,7 @@ export const model: readonly Effect[] = [
     lagMonths: 0,
     appliesTo: 'HIC|UMC',
     locator:
-      'abstract, as quoted in effects.csv, illness_after_job_loss: +1.4 percentage points is 1.5-fold, so the normal rate is 1.4 / 0.5 = 2.8',
+      'abstract, as quoted for the effect illness_after_job_loss: +1.4 percentage points is 1.5-fold, so the normal rate is 1.4 / 0.5 = 2.8',
     confidence: 'medium',
     note: 'Calculated from the ratio and the difference in the same abstract. Low and high are our judgement.',
     sources: [from.biroElek2020],
@@ -659,7 +659,7 @@ export const model: readonly Effect[] = [
     lagMonths: 0,
     appliesTo: 'USA',
     locator:
-      'abstracts, as quoted in effects.csv, mortgage_default_unemployment: over all borrowers a fall by 35% does as much as losing the job, but of defaults on homes worth less than the loan 70% are driven only by events such as job loss, 24% need both and 6% come from the lower price alone',
+      'abstracts, as quoted for the effect mortgage_default_unemployment: over all borrowers a fall by 35% does as much as losing the job, but of defaults on homes worth less than the loan 70% are driven only by events such as job loss, 24% need both and 6% come from the lower price alone',
     confidence: 'low',
     note: 'The two studies disagree. The default follows the first, the low end the second. Our reading of both.',
     sources: [from.gerardi2017, from.ganongNoel2020],
@@ -676,7 +676,7 @@ export const model: readonly Effect[] = [
     lagMonths: 0,
     appliesTo: 'WLD',
     locator:
-      'as quoted in effects.csv, mortgage_default_unemployment_recourse: in five European countries falling below the loan is a relatively small contributor; US borrowers who can walk away are 30% more likely to default, and 1 / 1.3 = 0.77',
+      'as quoted for the effect mortgage_default_unemployment_recourse: in five European countries falling below the loan is a relatively small contributor; US borrowers who can walk away are 30% more likely to default, and 1 / 1.3 = 0.77',
     confidence: 'low',
     note: 'Small is all the European study says in what we read, so 0.1 is our judgement. The high end is the comparison of US states. We treat every country but the United States as one where borrowers still owe the rest.',
     sources: [from.linnLyons2019, from.ghentKudlyak2011],
@@ -789,7 +789,7 @@ export const model: readonly Effect[] = [
     lagMonths: 0,
     appliesTo: 'WLD',
     locator:
-      'as quoted in effects.csv, almp_displacement: weak labour markets with unemployment of 11.0% against 8.2% in the others',
+      'as quoted for the effect almp_displacement: weak labour markets with unemployment of 11.0% against 8.2% in the others',
     confidence: 'low',
     note: 'Our reading: a straight line between the two kinds of market in France. The middle is the average of the two rates.',
     sources: [from.crepon2013],

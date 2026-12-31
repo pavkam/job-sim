@@ -143,7 +143,7 @@ const employment = (() => {
   return Number(line.split(',')[3]);
 })();
 fact('GHA', 'pension_active_share', '', ssnitMembers / employment, 'share', 2025,
-  'gna_ssnit_2025', `Close to 2.1 million active members (contributed for at least a year), October 2025, over employment of ${employment} (ILO modelled, data/facts/labour.csv)`, 'measured', 'm_pension_active_share',
+  'gna_ssnit_2025', `Close to 2.1 million active members (contributed for at least a year), October 2025, over employment of ${employment} (ILO modelled)`, 'measured', 'm_pension_active_share',
   'About 80% of the workforce is informal (same article). Most people who lose a job have no pension account to fall back on.');
 
 const exportsTotal = read('bog_ar_2025.pdf', /Export proceeds in 2025 increased to US\$([\d.]+) billion/);

@@ -9061,3 +9061,21 @@ export const irsCorporations = source({
   licence:
     'Not subject to copyright, may be freely copied, credit requested (irs.gov, Use of content)',
 });
+export const fedScfPanel2009 = source({
+  id: 'fed_scf_panel_2009',
+  title:
+    'Survey of Consumer Finances, the same families asked in 2007 and 2009, summary extract of the public data',
+  publisher: 'Board of Governors of the Federal Reserve System',
+  url: 'https://www.federalreserve.gov/econres/scf_2009p.htm',
+  read: '2026-12-31',
+  licence: 'Public domain (US government work)',
+});
+export const kvwWp2014 = source({
+  id: 'kvw_wp_2014',
+  title:
+    'The Wealthy Hand-to-Mouth. G. Kaplan, G. L. Violante and J. Weidner, working paper 20073, April 2014',
+  publisher: 'National Bureau of Economic Research',
+  url: 'https://www.nber.org/papers/w20073.pdf',
+  read: '2026-12-31',
+  licence: 'quoted for a finding; the authors keep all rights',
+});

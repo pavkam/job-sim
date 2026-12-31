@@ -141,7 +141,7 @@ export const eritrea = placeOnMap({
       { other: 0.1914, EUR: 0.05322, USD: 0.7554 },
       2025,
     ),
-    agreements: by.abroad.agreements.wtoRta.of({ rta_121: 1994 }, 2026, {
+    agreements: by.abroad.agreements.wtoRta.of({ comesa: 1994 }, 2026, {
       at: 'Export of all agreements, sheet 1, RTA ID 121, columns Current signatories, Type and Entry into Force',
       note: note.inTradeAgreement13,
     }),
@@ -216,6 +216,7 @@ export const eritrea = placeOnMap({
     shortOfMoneyOweOtherLoans: estimatedBy(method.shortOfMoneyLoans),
     shortOfMoneyIncome: estimatedBy(method.shortOfMoneyLoans),
     shortOfMoneySpending: estimatedBy(method.shortOfMoneyLoans),
+    shortOfMoneyOwns: estimatedBy(method.shortOfMoneyLoans),
     online: by.households.online.of(0.1435, 2020),
     electricity: by.households.electricity.of(0.553, 2024),
   },

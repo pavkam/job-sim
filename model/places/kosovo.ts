@@ -126,21 +126,21 @@ export const kosovo = placeOnMap({
       },
     ),
     agreements: by.abroad.agreements.wtoRta.of(
-      { rta_4: 2007, rta_930: 2019, rta_1056: 2026, rta_1107: 2021 },
+      { cefta: 2007, efta_kosovo: 2026, turkey_kosovo: 2019, uk_kosovo: 2021 },
       2026,
       {
         at: words(
           'Export of all agreements, sheet 1, RTA ID ',
-          { rta_4: '4,', rta_930: '930,', rta_1056: '1056,', rta_1107: '1107,' },
+          { cefta: '4,', efta_kosovo: '1056,', turkey_kosovo: '930,', uk_kosovo: '1107,' },
           ' columns Current signatories, Type and Entry into Force',
         ),
         note: words(
           '',
           {
-            rta_4: 'Central European Free Trade Agreement (CEFTA) 2006:',
-            rta_930: 'Türkiye - Kosovo:',
-            rta_1056: 'EFTA - Kosovo:',
-            rta_1107: 'United Kingdom - Kosovo:',
+            cefta: 'Central European Free Trade Agreement (CEFTA) 2006:',
+            efta_kosovo: 'EFTA - Kosovo:',
+            turkey_kosovo: 'Türkiye - Kosovo:',
+            uk_kosovo: 'United Kingdom - Kosovo:',
           },
           ' free trade in goods.',
         ),
@@ -253,6 +253,8 @@ export const kosovo = placeOnMap({
     shortOfMoneyOweOtherLoans: estimatedBy(method.shortOfMoneyLoans),
     shortOfMoneyIncome: estimatedBy(method.shortOfMoneyLoans),
     shortOfMoneySpending: estimatedBy(method.shortOfMoneyLoans),
+    shortOfMoneyOwns: estimatedBy(method.shortOfMoneyLoans),
+    becomesShortOfMoney: estimatedBy(method.becomesShortElsewhere),
     mortgagesUnpaid: estimatedBy(method.mortgageNplFromBankNpl),
     rent: by.households.rent.eurostatRentsPaid.of(0.0059, 2017),
     rentByIncome: by.households.rentByIncome.of(

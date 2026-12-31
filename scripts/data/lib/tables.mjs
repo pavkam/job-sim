@@ -4,8 +4,7 @@
  * A new script doesn't need this: scripts/world/records.mjs gives rows and takes them.
  */
 import * as fs from 'node:fs';
-import { OPTIONAL, TABLES } from '../../build-data/data.ts';
-import { keepEach, model } from '../../world/records.mjs';
+import { COLUMNS as CELLS, keepEach, model } from '../../world/records.mjs';
 import { partOf } from '../../world/whose.mjs';
 import { readTable as rowsIn, toCsv } from './csv.mjs';
 import { PARTS } from './parts.mjs';
@@ -14,13 +13,7 @@ const { rows } = await model();
 /** Tables that are other people's checks have no numbers of their own. */
 const written = new Map();
 const ID = /(?:^|\/)data\/(facts|episodes\/checks|episodes|checks|sources|methods|formulas|errors|effects|ties|spans)\/(\w+)\.csv$/;
-const COLUMNS = {
-  ...TABLES,
-  checks: [...TABLES.checks, ...OPTIONAL.checks],
-  'episodes/checks': [...TABLES.episode_checks, ...OPTIONAL.episode_checks],
-  effects: [...TABLES.effects, 'cohort'],
-  spans: ['effect_id', 'input', 'low', 'high', 'unit', 'source_ids', 'locator', 'note'],
-};
+const COLUMNS = { ...CELLS, 'episodes/checks': CELLS.episode_checks };
 const BY_NAME = ['sources', 'methods', 'formulas', 'errors', 'effects', 'ties', 'spans'];
 const topicOf = name => name.replace(/_(\w)/g, (_, one) => one.toUpperCase());
 const tableAt = path => {
@@ -88,7 +81,9 @@ export const writeTable = (path, header, own) => writeFileSync(path, toCsv(heade
 
 /** Puts everything that was written into model/, in one step. */
 export async function save() {
-  const tables = [...written].map(([path, table]) => ({ ...table, rows: rowsIn(path, undefined, () => table.text) }));
+  // A column that no table has was never read, so it goes as before.
+  const known = ({ kind }, cells) => Object.fromEntries(Object.entries(cells).filter(([cell]) => COLUMNS[kind].includes(cell)));
+  const tables = [...written].map(([path, table]) => ({ ...table, rows: rowsIn(path, undefined, () => table.text).map(cells => known(table, cells)) }));
   const of = kind => tables.filter(table => table.kind === kind);
   const parts = [];
   for (const kind of ['facts', 'episodes']) {

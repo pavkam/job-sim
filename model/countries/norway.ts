@@ -709,10 +709,13 @@ export const norway = countryModel({
     shortOfMoneyOweOtherLoans: estimatedBy(method.shortOfMoneyLoans),
     shortOfMoneyIncome: estimatedBy(method.shortOfMoneyLoans),
     shortOfMoneySpending: estimatedBy(method.shortOfMoneyLoans),
+    shortOfMoneyOwns: estimatedBy(method.shortOfMoneyLoans),
+    becomesShortOfMoney: estimatedBy(method.becomesShortElsewhere),
     cannotPayAMonthOfBasics: by.households.cannotPayAMonthOfBasics.of(0.227, 2025),
     mortgagesUnpaid: by.households.mortgagesUnpaid.of(0.003, 2026),
     eatOutCheaply: estimatedBy(method.eatingOutCheapFill),
     debtService: by.households.debtService.of(0.208, 2026),
+    owns: by.households.owns.of(2.763, 2022),
     holds: by.households.holds.of(
       {
         bonds: 0.0010468,

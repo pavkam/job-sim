@@ -56,6 +56,19 @@ describe('what a script of research puts into model/', () => {
     expect(changes.get(BRAZIL)).toContain('of(0.0611, ');
   });
 
+  it('takes a row whose empty cells were left out, and refuses a cell that no table has', async () => {
+    const at = { iso3: 'BRA', indicator: 'unemployment_rate', category: '' };
+    const look = { ...at, check: 'total', result: 'agrees', checked_by: 'someone' };
+    const own = (check: Cells) =>
+      rowsAfter(rows, { by: 'someone', mine, checks: [{ ...look, ...check }] });
+    const files = await changesOf(rows, own({ checked_on: '2026-12-31' }), tools, read);
+    expect(files.size).toBe(1);
+    expect([...files.values()].join()).not.toContain('undefined');
+    expect(() => own({ second_source: 'ilo' })).toThrow(
+      'checks have no cell called second_source,',
+    );
+  });
+
   it('stops where a person changed the same number', async () => {
     const byHand = (path: string) =>
       read(path)?.replace(/(by\.work\.unemployed\.of\()[\d.]+/, '$1' + '0.09');

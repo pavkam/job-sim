@@ -224,17 +224,17 @@ export const kiribati = placeOnMap({
     }),
     countryOwnsAbroadIn: estimatedBy(method.currencySharesFilled),
     countryOwesAbroadIn: estimatedBy(method.currencySharesFilled),
-    agreements: by.abroad.agreements.wtoRta.of({ rta_582: 2003, rta_683: 2020 }, 2026, {
+    agreements: by.abroad.agreements.wtoRta.of({ pacer_plus: 2020, picta: 2003 }, 2026, {
       at: words(
         'Export of all agreements, sheet 1, RTA ID ',
-        { rta_582: '582,', rta_683: '683,' },
+        { pacer_plus: '683,', picta: '582,' },
         ' columns Current signatories, Type and Entry into Force',
       ),
       note: words(
         'Pacific ',
         {
-          rta_582: 'Island Countries Trade Agreement (PICTA):',
-          rta_683: 'Agreement on Closer Economic Relations Plus (PACER Plus):',
+          pacer_plus: 'Agreement on Closer Economic Relations Plus (PACER Plus):',
+          picta: 'Island Countries Trade Agreement (PICTA):',
         },
         ' free trade in goods.',
       ),
@@ -286,7 +286,7 @@ export const kiribati = placeOnMap({
     investment: by.economy.investment.worldBank.of(0.2874142077, 2025),
     stateBuys: by.economy.stateBuys.unSnaMainAggregates.of(0.590433, 2024, {
       at: 'UNdata, National Accounts Estimates of Main Aggregates, GDP by type of expenditure, US dollars: share of GDP, year 2024',
-      note: 'Taken from the UN because its parts add up to GDP and the World Bank series does not (found by the review, data/checks/economy_review_sna.csv)',
+      note: 'Taken from the UN because its parts add up to GDP and the World Bank series does not (found by the review)',
     }),
     exports: by.economy.exports.worldBank.of(0.06739273557, 2025),
     imports: by.economy.imports.worldBank.of(0.9699059551, 2025),
@@ -428,6 +428,8 @@ export const kiribati = placeOnMap({
     shortOfMoneyOweOtherLoans: estimatedBy(method.shortOfMoneyLoans),
     shortOfMoneyIncome: estimatedBy(method.shortOfMoneyLoans),
     shortOfMoneySpending: estimatedBy(method.shortOfMoneyLoans),
+    shortOfMoneyOwns: estimatedBy(method.shortOfMoneyLoans),
+    becomesShortOfMoney: estimatedBy(method.becomesShortElsewhere),
     rent: estimatedBy(method.actualRentTotal),
     rentByIncome: estimatedBy(method.actualRentFilled),
     homes: estimatedBy(method.tenantsFilled),
