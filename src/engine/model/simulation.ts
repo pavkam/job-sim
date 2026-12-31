@@ -5,6 +5,7 @@ import type { StaysHome } from './careBought';
 import type { Currency } from './currency';
 import type { Earnings } from './earnings';
 import type { BankAbroad, MoneyTold } from './money';
+import type { Closes } from './parts/ends';
 import type { Away, TradeMoved } from './pull';
 import type { WorthNow, WorthTold } from './worth';
 
@@ -51,6 +52,8 @@ export interface Simulation {
   finish(until?: number): Run;
   /** What people earn, of the months that are done. Apart from the run, because it takes time that a world of countries doesn't have. */
   earn(run: Run): Run['earn'];
+  /** Who looks for work in each month, by their old group, and the places filled in it. Index 0 stays empty. */
+  market(): { readonly seeking: readonly Float64Array[]; readonly filled: readonly Float64Array[] };
   /** For proofs: who is counted there in a month. */
   earnKinds(run: Run, month: number): ReturnType<Earnings['kinds']>;
 }
@@ -130,6 +133,16 @@ export interface NewRules {
    * stay at home with a parent who lost the job, so there are two ends. Only where a country has every fact, which the run tells.
    */
   readonly childCare?: StaysHome;
+  /**
+   * Homes, offices and shops are there whoever works in property: only what its agents and managers do goes with their jobs
+   * (buildingsStandOf.ts). Without it, a home is gone with the job of who managed it.
+   */
+  readonly buildings?: 'stand without staff';
+  /**
+   * What the state does about money that it lacks or has over for good: it taxes and spends until its books close, by its law or within
+   * the years of parts/ends.ts (stateActs.ts). Without it, it borrows for ever. Only with `rate`, since it goes by what its loans will cost.
+   */
+  readonly state?: Closes;
 }
 
 /** For proofs and tests only, never for the app: moves something that nobody draws in a scenario. */

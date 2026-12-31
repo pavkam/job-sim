@@ -66,6 +66,20 @@ export function closingLacks(
   );
 }
 
+/** Of each kind of business, what belongs to people who work alone and what to places with staff. */
+export const splitHere = (
+  country: Country,
+  { sectors, gdp }: Pick<Start, 'sectors' | 'gdp'>,
+  taxonomy: Taxonomy,
+  ownCapital?: OwnCapital,
+) =>
+  splitOwnWork(
+    sectors,
+    gdp,
+    taxonomy.sectors.map(({ id }) => factOf(country, 'sector_self_employed_share', id)?.value ?? 0),
+    ownCapital,
+  );
+
 /**
  * For each kind of business what one place of it costs, as parts of what it sells. Undefined where the rule doesn't hold, or where a fact
  * is missing. Facts that contradict each other are passed on as they are: openPlacesOf refuses them.
@@ -78,12 +92,7 @@ export function closingOf(
 ): (PlaceKind | undefined)[] {
   const { smallestStaff, newLuck, lasts, buildMonths } = assumed;
   const lacks = closingLacks(country, taxonomy);
-  const split = splitOwnWork(
-    sectors,
-    gdp,
-    taxonomy.sectors.map(({ id }) => factOf(country, 'sector_self_employed_share', id)?.value ?? 0),
-    assumed.ownCapital,
-  );
+  const split = splitHere(country, { sectors, gdp }, taxonomy, assumed.ownCapital);
   return taxonomy.sectors.map(({ id }, s) => {
     if (NOT_BY_SALES.includes(id) || lacks[id] !== undefined || !(sectors.sales[s]! > 0)) {
       return undefined;

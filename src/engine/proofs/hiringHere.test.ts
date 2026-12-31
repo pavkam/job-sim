@@ -52,6 +52,34 @@ describe('hiring where customers wait, from the facts', () => {
     expect(known).toBeGreaterThan(100);
   });
 
+  // Accounting: who has a new job there serves customers as well. A company that hires for the same customers again pays two people for one
+  // sale. Here 5% more customers come for good.
+  it('HI8 nobody is hired for customers whom people in new jobs serve already', async () => {
+    const { start, here } = await hereOf('USA');
+    const { count, jobs } = start.sectors;
+    const wanted = (newJobs: number): number => {
+      const hiring = beginHiringNow({
+        here: { ...here!, pays: () => true },
+        ...{ count, jobs, kept: 1, expectMonths: 5, letGoMonths: 6, months: 120 },
+        jobsPerSales: () => 0.4,
+      });
+      const none = new Float64Array(GROUP_IDS.length);
+      for (let month = 1; month <= 120; month++) {
+        for (let s = 0; s < count; s++) {
+          hiring.took(s, { lost: 0, ofGroup: none, machineCost: 0, newJobs });
+        }
+        hiring.news(Array.from({ length: count }, () => 1.05));
+      }
+      return hiring.wants(0, 1) / start.jobs[0]!;
+    };
+    for (const newJobs of [0, 0.02, 0.05, 0.1]) {
+      expect(wanted(newJobs), `${newJobs} made by new jobs`).toBeCloseTo(
+        Math.max(0, 0.05 - newJobs),
+        9,
+      );
+    }
+  });
+
   // Identity.
   it('HI4 whom companies hire and let go adds up over the kinds of business to what the labour market counts', async () => {
     const { start, here } = await hereOf('USA');

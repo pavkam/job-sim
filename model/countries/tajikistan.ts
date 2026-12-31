@@ -89,6 +89,7 @@ export const tajikistan = countryModel({
     bornAbroadByGroup: estimatedBy(method.migrantsFill),
     withoutCitizenshipByGroup: estimatedBy(method.migrantsByGroup),
     ageWithoutCitizenship: estimatedBy(method.noncitizenAge),
+    lowestPay: estimatedBy(method.minimumFromAverage),
     fullTimeHours: estimatedBy(method.fullTimeHoursByBands),
     payWhereTheyCameFrom: estimatedBy(method.migrantsHome),
     workWhereTheyCameFrom: estimatedBy(method.migrantsHome),

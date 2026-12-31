@@ -86,9 +86,21 @@ export interface OpenPlacesNow {
     readonly other: number;
     readonly taken: number;
   };
+  /**
+   * Of those whose money is gone, the ones that had their doors open until then, against the open places at the start, and what they sold in
+   * a year. The others were shut, and their staff had left before.
+   */
+  readonly withStaff: { readonly places: number; readonly sold: number };
   readonly opened: number;
-  /** Part of all debts of this kind whose owner can't pay any more this month: of places that close, and of those a new owner runs on. */
-  readonly debtsFail: { readonly closed: number; readonly runOn: number };
+  /**
+   * Part of all debts of this kind at the start whose owner can't pay any more this month: of places that close, and of those a new owner
+   * runs on. `writtenDown` is what those can't bear, so what is gone of `runOn`.
+   */
+  readonly debtsFail: {
+    readonly closed: number;
+    readonly runOn: number;
+    readonly writtenDown: number;
+  };
   readonly books: PlaceBooks;
 }
 
@@ -339,12 +351,15 @@ interface Years {
   readonly sold: Float64Array;
 }
 
-/** Chances of a month to close for good, by reason, and to lose the business to a new owner who runs it on. */
+/** Chances of a month to close for good, by reason, and to have no money left for debts where staff and rent are paid. */
 interface Chances {
   readonly lease: Float64Array;
   readonly money: Float64Array;
   readonly other: number;
   readonly runOn: Float64Array;
+  /** The part of `money` whose doors are open, and what those sell in a year. */
+  readonly open: Float64Array;
+  readonly openSold: Float64Array;
   /** When the doors are open. */
   readonly door: Years;
 }
@@ -534,13 +549,20 @@ export function openPlacesOf(kind: PlaceKind, finer = 1): PlacesOf {
     const lease = new Float64Array(steps);
     const money = new Float64Array(steps);
     const runOn = new Float64Array(steps);
+    const open = new Float64Array(steps);
+    const openSold = new Float64Array(steps);
     for (let k = 0; k < steps; k++) {
-      const gone = lost(door, goneAtDoor, fine, k) + (1 - door.part[k]!) * whenShut;
+      const goneOpen = lost(door, goneAtDoor, fine, k);
+      const gone = goneOpen + (1 - door.part[k]!) * whenShut;
       runOn[k] = lost(fine, goneAtFine, paid, k);
       lease[k] = Math.min(leaseEnds * (1 - above(willPay, k)), 1 - other);
       money[k] = Math.min(gone, 1 - other - lease[k]!);
+      open[k] = gone > 0 ? (money[k]! * goneOpen) / gone : 0;
+      // They lie between the line where a place opens and the one where it pays its rent, and sell what is sold there on average.
+      const between = door.part[k]! - fine.part[k]!;
+      openSold[k] = between > 0 ? (open[k]! * each * (door.sold[k]! - fine.sold[k]!)) / between : 0;
     }
-    return { lease, money, other, runOn, door };
+    return { lease, money, other, runOn, open, openSold, door };
   }
 
   /** Places at rest, where a place of average luck sells `level` and all sell 1 together: as many open as close, luck by luck. */
@@ -616,10 +638,43 @@ export function openPlacesOf(kind: PlaceKind, finer = 1): PlacesOf {
     return 1 - sumOf(rest.places, yearsAbove(row, start.door + start.rent + more, 1, start).part);
   };
 
+  /**
+   * The loans of places that go on. Who pays all debts over good and bad years gets through a bad one: the place is worth more to its owner
+   * than what is missing, so the owner puts it in or the lender waits. Whose luck is too bad for that fails when the money is gone. The
+   * place is then sold for what it can bear, and owes no more than that until its luck changes. So it doesn't fail again and again.
+   */
+  function loansOf({ runOn }: Chances, expected: number, now: Terms) {
+    const withDebts = { ...now, rent: now.rent + now.debts };
+    const bridged = lineOf(row, paysOver(withDebts, row.year), expected, now);
+    const door = yearsAbove(row, now.door, expected, now);
+    const fails = runOn.map((gone, k) => (1 - above(bridged, k)) * gone);
+    const bears = runOn.map((_, k) => {
+      const earns = now.perSale * expected * door.sold[k]! - now.door * door.part[k]! - now.rent;
+      return now.debts > 0 ? Math.max(0, Math.min(1, earns / now.debts)) : 1;
+    });
+    return { fails, bears };
+  }
+  const stayOf = (chances: Chances, k: number): number =>
+    1 - chances.lease[k]! - chances.money[k]! - other;
+  const chances0 = chancesOf(row, 1, 1, start);
+  const loans0 = loansOf(chances0, 1, start);
+  /** Places at the start that owe only what they can bear: as many come as go. */
+  const light0 = rest.places.map((count, k) => {
+    const [stays, fails] = [stayOf(chances0, k) * (1 - luckMoves), loans0.fails[k]!];
+    return (count * fails * stays) / (1 - stays * (1 - fails));
+  });
+  /** What all of them owe, counted in what one owes that has all its debts. */
+  const debts0 = rest.places.reduce(
+    (sum, count, k) => sum + count - light0[k]! * (1 - loans0.bears[k]!),
+    0,
+  );
+
   const slope0 = (worthOfNew(1.001, start, overYears0) - newPlaceCosts) / 0.001;
 
   function begin(): PlacesRun {
     let places = rest.places;
+    /** Those of them that owe only what they can bear, after their loans failed. */
+    let light = light0;
     /** What each sold last month, where the search for this month begins. */
     const near = { now: 1, later: 1 };
     // Leases that nobody pays run on until they end, also in normal times.
@@ -654,6 +709,7 @@ export function openPlacesOf(kind: PlaceKind, finer = 1): PlacesOf {
         if (gone > 0) {
           // Good and bad ones alike.
           places = places.map(count => count * (1 - gone));
+          light = light.map(count => count * (1 - gone));
         }
         const { served, each } = openDoors(places, row, customers, now, near.now);
         const later = openDoors(places, row, expected, now, near.later);
@@ -676,6 +732,15 @@ export function openPlacesOf(kind: PlaceKind, finer = 1): PlacesOf {
             (kept * luckMoves + opened) * drawn[k]!,
         );
         leftBehind = leftBehind * (1 - leaseEnds) + money;
+        const { fails, bears } = loansOf(chances, later.each, now);
+        const debtsFail = { closed: 0, runOn: 0, writtenDown: 0 };
+        light = light.map((few, k) => {
+          const failed = (before[k]! - few) * fails[k]!;
+          debtsFail.closed += (chances.money[k]! * (before[k]! - few * (1 - bears[k]!))) / debts0;
+          debtsFail.runOn += failed / debts0;
+          debtsFail.writtenDown += (failed * (1 - bears[k]!)) / debts0;
+          return (few + failed) * stayOf(chances, k) * (1 - luckMoves);
+        });
 
         const open = sumOf(before, chances.door.part);
         const sold = each * served;
@@ -691,8 +756,12 @@ export function openPlacesOf(kind: PlaceKind, finer = 1): PlacesOf {
             other: (other * all) / open0,
             taken: taken / open0,
           },
+          withStaff: {
+            places: sumOf(before, chances.open) / open0,
+            sold: sumOf(before, chances.openSold),
+          },
           opened: opened / open0,
-          debtsFail: { closed: money, runOn: sumOf(before, chances.runOn) },
+          debtsFail,
           books: {
             sales: price * sold,
             followsSales: costs.followsSales * dearer.followsSales * sold,

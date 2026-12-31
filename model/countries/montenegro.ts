@@ -119,6 +119,7 @@ export const montenegro = countryModel({
     bornAbroadByGroup: estimatedBy(method.migrantsByGroup),
     withoutCitizenshipByGroup: estimatedBy(method.migrantsByGroup),
     ageWithoutCitizenship: estimatedBy(method.noncitizenAge),
+    lowestPay: estimatedBy(method.minimumFromAverage),
     fullTimeHours: by.work.fullTimeHours.of(1.007, 2025, {
       at: 'lfsa_ewhuis, ME, 2025, employees, all occupations: full-time 42.7 over all 42.4 hours',
     }),

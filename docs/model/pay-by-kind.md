@@ -1,6 +1,6 @@
 # Pay for each kind of work
 
-**A design, not built yet** (task 1266). It would replace the wage curve of [Pay](pay.md) behind the switch of the new rules. It rests on [what was read about care](../research/care_work.md) and on [supply and demand](../research/supply_demand.md). All runs here are [a trial](../../scripts/docs/pay_by_kind_trial.mjs) with the people by occupation of the United States. Everything else in it is **invented**, so it shows the shape, not a country.
+**A design (task 1266), read [beside a run](#beside-a-run) so far, and in no run yet.** It would replace the wage curve of [Pay](pay.md) behind the switch of the new rules. It rests on [what was read about care](../research/care_work.md) and on [supply and demand](../research/supply_demand.md). But for that section, all runs here are [a trial](../../scripts/docs/pay_by_kind_trial.mjs) with the people by occupation of the United States. Everything else in it is **invented**, so it shows the shape, not a country.
 
 ## In plain words
 
@@ -161,6 +161,24 @@ The order is right: what one can start soon falls, what needs training doesn't. 
 15. **PK15** In a normal year as many come to each kind as leave it, however much of it is closed.
 
 All of them hold for the [function alone](../../src/engine/model/payOfWork.ts), in up to 200 drawn markets. It isn't tied into a run. The [trial](../../scripts/docs/pay_by_kind_trial.mjs) was written apart from it and goes by last month's chances. The two are within 0.13 points of each other in twelve cases.
+
+## Beside a run
+
+The first step reads a run and changes nothing in it ([payBeside.ts](../../src/engine/model/payBeside.ts)): who looks for work each month by their old group, and which places are filled. The rule says what each kind of work then pays. The story is *AI stops improving* with all output kept, under today's rules, in a country alone. Care workers, guards and police are one kind here. In %, over all ends of what is open:
+
+| After 5 and 10 years | Jobs | New ones are paid | All are paid | New ones, if nobody changed their kind of work | Came in from other work, net, of those there at the start |
+| --- | --- | --- | --- | --- | --- |
+| United States | −3, −1 | −5 to −28, −6 to −34 | −2 to −25, −4 to −33 | −2 to −10, −1 to −5 | 13 to 19, 45 to 60 |
+| Germany | −3, −1 | −1 to −8, −2 to −11 | 0 to −7, 0 to −11 | 0 to −2, 0 | 6 to 8, 20 to 24 |
+| Brazil | −2, +1 | −1 to −7, −1 to −10 | 0 to −6, 0 to −10 | 0 to −1, 0 to +2 | 5 to 6, 21 to 23 |
+| India | 0, +4 | −2 to −18, −2 to −23 | 0 to −17, −1 to −23 | 0 to +2, 0 to +2 | 9 to 10, 31 to 35 |
+
+- **Few jobs go and pay falls, because others come in.** Without them it would fall by far less, or not at all.
+- **What a place earns above pay makes the band so wide.** If only the cost of hiring is shared, new carers in the United States lose 6 to 8% after ten years. If all that isn't pay is shared, 14 to 34%. The first is weaker than what studies find of pay and unemployment, the second stronger. So the ends stand on both sides of them, and we don't know where between.
+- **What the law closes:** no care worker needs more than two weeks of training by law in these four. Closed are doctors and nurses, in Germany teachers and electricians too. Of the work with a degree in care 31% is closed in the United States, 97% in Germany, 21% in Brazil and 17% in India. Over ten years more people leave that work than come in.
+- **In India most of this kind are guards and police**, 1.1 of 1.4 in a hundred at work. So its row says little of care.
+
+*What it can't say yet:* who employs whom, so the state sets no pay here and nothing is shown for teachers and nurses. Informal work isn't counted among what people have without this job, though in India and Brazil it is what they fall back on. The jobs of the run have answered today's wage curve already. And who changes work goes by this rule, not by the run's own.
 
 ## What is not here
 

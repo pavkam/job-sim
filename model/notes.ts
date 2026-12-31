@@ -1917,6 +1917,17 @@ export const machineExportShare =
   'FIGARO has it only in the rest of the world; split by the exports in the tables of the OECD';
 export const machineExportShare2 =
   'Its exports of software and computer services, computers and electronics, and machinery, over those of all countries';
+export const minimumWageToMiddlePay =
+  'Minimum wage over the pay of the middle employee, part-time ones among them';
+export const minimumWageToMiddlePay2 =
+  'Minimum wage over the pay of the middle employee, part-time ones among them. Above 1: more than half of all employees earn less than the minimum, so it does not hold for them';
+export const minimumWageToMiddlePay3 = 'Minimum wage over the pay of the middle full-time employee';
+export const minimumWageToMiddlePay4 =
+  'No legal minimum wage for the whole country. Agreements of unions and employers set the lowest pay';
+export const minimumWageToMiddlePay5 =
+  'No legal minimum wage in 2015. The ILO has no amount for it in later years either';
+export const minimumWageToMiddlePay6 =
+  'The minimum: one for the whole country. How middle pay stands to average pay is a guess itself';
 export const agreementCoverage =
   'Share of employees whose pay an agreement of unions and employers sets';
 export const cannotPayAMonthOfBasics =
@@ -2025,15 +2036,6 @@ export const budgetRuleState4 =
 export const budgetRuleState5 = 'It has rules on spending, balance. We have not read their numbers';
 export const budgetRuleState6 =
   'Its limits are in budget_rule_limit, budget_rule_years or spending_growth_limit';
-export const minimumWageToMiddlePay =
-  'Minimum wage over the pay of the middle employee, part-time ones among them';
-export const minimumWageToMiddlePay2 =
-  'Minimum wage over the pay of the middle employee, part-time ones among them. Above 1: more than half of all employees earn less than the minimum, so it does not hold for them';
-export const minimumWageToMiddlePay3 = 'Minimum wage over the pay of the middle full-time employee';
-export const minimumWageToMiddlePay4 =
-  'No legal minimum wage for the whole country. Agreements of unions and employers set the lowest pay';
-export const minimumWageToMiddlePay5 =
-  'No legal minimum wage in 2015. The ILO has no amount for it in later years either';
 export const policyRateAbroad =
   'This place is counted with the money of USA, so nobody on that money is in the mean.';
 export const policyRateAbroad2 =

@@ -88,7 +88,10 @@ export const leansAgainst =
         if (perShare > 0) {
           const closes = seen * (outputGap / perShare + at.felt);
           // Where all have work again it takes back its help. Above its usual rate it goes only where goods are short.
-          const needed = short > 0 ? closes : Math.min(0, closes);
+          // And no higher than what is short calls for, where more people than usual have work for other reasons as well: no jump when
+          // goods become short by a hair.
+          const most = short > 0 ? seen * (short / perShare + Math.max(0, at.felt)) : 0;
+          const needed = Math.min(most, closes);
           // Raising its rate in a boom costs a bank none of its word: only cuts wait for inflation.
           const pace = needed < at.forGap ? leans : 1;
           at.needed = needed;

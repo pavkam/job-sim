@@ -19,3 +19,10 @@ export function ofLastingDollar(end: OfLasting, spentOfIncome: number) {
   const workers = LESS_THAN_IN_STEP * spentOfIncome;
   return { workers, owners: workers * RICHEST_AGAINST_MIDDLE };
 }
+
+/**
+ * How soon a state closes its books when they don't close for good, where no law says it. Our judgement, a range and no middle: a budget
+ * of one year, or as long as the longest plan that a law allows (docs/research/state_saves.md).
+ */
+export type Closes = 'soon' | 'late';
+export const YEARS_TO_CLOSE: Readonly<Record<Closes, number>> = { soon: 1, late: 7 };

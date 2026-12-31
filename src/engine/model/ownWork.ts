@@ -69,7 +69,16 @@ export interface OwnSplit {
   readonly added: number;
   /** Of a dollar that they sell, what they pay whatever they sell: wear of their tools and what is asked for the money in them. */
   readonly standing: number;
+  /** The accounts can't be right for both sorts here, so everybody is taken to earn the same. */
+  readonly alike: boolean;
 }
+
+/**
+ * What one earns who works alone, against one with an employer in the same kind: outside these two the accounts are taken to contradict
+ * each other. Pay comes from one publisher and all income from work from another, and what lies between them falls on who works alone.
+ * Judgement: nobody stays alone for a twentieth of the pay next door, and nobody takes a job for a fifth of what one earns alone.
+ */
+const BELIEVED = { low: 0.05, high: 5 } as const;
 
 /**
  * Splits each kind of business into who works alone and places with a staff. Everything that reads one of the two reads it from here, so
@@ -101,13 +110,18 @@ export function splitOwnWork(
   return work.map((earned, s) => {
     const added = sales[s]! > 0 ? valueAdded[s]! / sales[s]! : 1;
     if (!(forThemselves[s]! > 0) || !(earned > 0) || !(valueAdded[s]! > 0)) {
-      return { ofPay: 0, ofSales: 0, added, standing: 0 };
+      return { ofPay: 0, ofSales: 0, added, standing: 0, alike: false };
     }
-    const ofPay = contradict ? Math.min(1, forThemselves[s]!) : Math.max(0, 1 - paid[s]! / earned);
+    const alone = Math.min(1, forThemselves[s]!);
+    const rest = Math.max(0, 1 - paid[s]! / earned);
+    // Where nobody has an employer there is nobody to compare with.
+    const against = alone < 1 && rest < 1 ? (rest * (1 - alone)) / ((1 - rest) * alone) : 1;
+    const alike = contradict || against < BELIEVED.low || against > BELIEVED.high;
+    const ofPay = alike ? alone : rest;
     // What work earns of what the kind adds. The rest goes to machines and buildings.
     const byWork = Math.min(1, earned / valueAdded[s]!);
     return capital === 'alike'
-      ? { ofPay, ofSales: ofPay, added, standing: added * (1 - byWork) }
-      : { ofPay, ofSales: ofPay * byWork, added, standing: 0 };
+      ? { ofPay, ofSales: ofPay, added, standing: added * (1 - byWork), alike }
+      : { ofPay, ofSales: ofPay * byWork, added, standing: 0, alike };
   });
 }

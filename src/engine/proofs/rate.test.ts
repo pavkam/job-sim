@@ -6,6 +6,10 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { emptyScenario, yearCount, type Run } from '../../contract';
+import { scenarioFor } from '../../curves/useScenario';
+import { readyIn } from '../../scenario/useBuilder';
+import { leansAgainst } from '../model/centralBank';
+import type { MoneyRules } from '../model/money';
 import type { NewRules } from '../model/simulation';
 import { gapSeen } from '../model/gapSeen';
 import { beginRun, simulate } from '../model/run';
@@ -28,7 +32,14 @@ const firstMove = (values: Float64Array, baseline: number): number =>
   values.findIndex(value => Math.abs(value - baseline) > 1e-12 * Math.max(1, Math.abs(baseline)));
 
 /** What a bank sees where companies don't hire for customers who wait. */
-const NOBODY_HIRES = { byHired: 0, byLetGo: 0, hires: false, idleCanMakeIt: true };
+const NOBODY_HIRES = { byHired: 0, byLetGo: 0, waiting: 0, hires: false, idleCanMakeIt: true };
+
+/** The table's own rules: both ends, with hiring. */
+const HIRING = NEW_RULES.map((rules): NewRules => ({
+  ...rules,
+  ownWork: 'nobody lays them off',
+  hiring: 'where customers wait',
+}));
 
 describe('the central bank', () => {
   // R1, the bank does nothing without a shock, is proved inside L1 (limits.test.ts), which runs every country once.
@@ -155,38 +166,142 @@ describe('the central bank', () => {
     expect(sees(0, 0.02, 0)).toBe(0);
   });
 
+  /** What a bank sees where companies hire. Without `waiting` all are one kind of business: it is sold out or has goods to spare. */
+  const whereTheyHire = (one: {
+    goods: number;
+    people: number;
+    byHired?: number;
+    byLetGo?: number;
+    perPerson?: number;
+    waiting?: number;
+  }) => {
+    const { goods, byHired = 0, byLetGo = 0, perPerson = 1 } = one;
+    const { waiting = Math.max(0, goods - byHired + byLetGo) } = one;
+    const { idleCanMakeIt } = NOBODY_HIRES;
+    return gapSeen({
+      ...{ goods, byHired, byLetGo, perPerson, waiting, idleCanMakeIt },
+      ...{ people: one.people, hires: true, unsure: 0.01 },
+    });
+  };
+
   // Theory: where companies hire for customers who wait, more demand brings idle people work on both sides of sold out. So the gap is one
   // sum, and it closes by what is asked for more. A bank that sees it close five times as fast goes too far, whatever its rule (F34).
-  it('R10 where companies hire, a dollar more asked for closes a dollar of the gap, sold out or not', () => {
-    const sees = (goods: number, people: number, byHired = 0, byLetGo = 0, perPerson = 1) =>
-      gapSeen({
-        ...NOBODY_HIRES,
-        hires: true,
-        ...{ goods, people, byHired, byLetGo, perPerson },
-        unsure: 0.01,
-      });
-    for (const idle of [0, 0.01, 0.03, 0.06]) {
+  it('R10 while people are idle, a dollar more asked for closes a dollar of the gap, sold out or not', () => {
+    for (const idle of [0.01, 0.03, 0.06]) {
       for (let goods = -0.06; goods < 0.08; goods += 0.001) {
         const where = `${goods} of goods, ${idle} idle`;
-        expect(sees(goods + 0.001, -idle).gap - sees(goods, -idle).gap, where).toBeCloseTo(
-          0.001,
-          12,
-        );
+        const now = whereTheyHire({ goods, people: -idle });
+        const more = whereTheyHire({ goods: goods + 0.001, people: -idle });
+        expect(more.gap - now.gap, where).toBeCloseTo(0.001, 12);
         // It holds back only where all who are idle together couldn't make it, as in R6.
-        expect(sees(goods, -idle).short, where).toBeCloseTo(Math.max(0, goods - idle), 12);
-        // Hiring for who waits moves nothing (R9). Nor does letting people go whose customers stay away: their goods are missing already.
+        expect(now.short, where).toBeCloseTo(Math.max(0, goods - idle), 12);
+        // Some kinds may be sold out while others have goods to spare: as long as people are idle only the sum counts.
+        const apart = whereTheyHire({ goods, people: -idle, waiting: Math.max(0, goods) + 0.02 });
+        expect(apart.gap, `${where}, some sold out`).toBeCloseTo(now.gap, 12);
         // One person makes as much as at the start, or more where machines do a part of the work or the doors are open anyway.
-        for (const each of [1, 1 / 0.94, 1 / 0.6]) {
-          const before = sees(goods, -idle, 0, 0, each).gap;
+        for (const perPerson of [1, 1 / 0.94, 1 / 0.6]) {
+          const before = whereTheyHire({ goods, people: -idle, perPerson }).gap;
           const some = 0.004;
-          const hired = sees(goods, some - idle, some * each, 0, each).gap;
-          const letGo = sees(goods, -idle - some, 0, some * each, each).gap;
-          expect(hired, `${where}, hired`).toBeCloseTo(before, 12);
-          expect(letGo, `${where}, let go`).toBeCloseTo(before, 12);
+          // Hiring for who waits moves nothing (R9). Nobody is hired for customers who aren't there.
+          if (goods >= some * perPerson) {
+            const byHired = some * perPerson;
+            const hired = whereTheyHire({ goods, people: some - idle, byHired, perPerson }).gap;
+            expect(hired, `${where}, hired`).toBeCloseTo(before, 12);
+          }
+          // Nor does letting people go whose customers stay away: their goods are missing already.
+          if (goods <= -some * perPerson) {
+            const byLetGo = some * perPerson;
+            const letGo = whereTheyHire({ goods, people: -idle - some, byLetGo, perPerson }).gap;
+            expect(letGo, `${where}, let go`).toBeCloseTo(before, 12);
+          }
         }
       }
     }
   });
+
+  // Theory: a low rate brings work to who is idle. Where as many as usual have work nobody is left to hire, so what one kind of business
+  // could make more is no slump, and each one hired beyond that comes from another employer, for more pay (R12). A bank that counts
+  // machines with nothing to do as a slump cuts to the bottom while everybody has work.
+  it('R12 with as many at work as usual, or more, the bank sees no slump, whatever stays unsold', () => {
+    for (const people of [0, 0.01, 0.05]) {
+      for (let goods = -0.12; goods < 0.08; goods += 0.01) {
+        for (const waiting of [0, 0.005, 0.03]) {
+          const where = `${goods} of goods, ${waiting} waiting, ${people} more at work`;
+          const seen = whereTheyHire({ goods, people, waiting: Math.max(goods, waiting) });
+          expect(seen.gap, where).toBeCloseTo(people + Math.max(goods, waiting), 12);
+          expect(seen.short, where).toBe(Math.max(0, goods));
+        }
+      }
+    }
+    // It gets there without a jump: with 10% of GDP unsold each step of a hundredth of a point moves it by at most the 10% over the band.
+    const step = 0.0001;
+    for (let idle = 0; idle < 0.03; idle += step) {
+      const sees = (out: number) => whereTheyHire({ goods: -0.1, people: -out }).gap;
+      expect(Math.abs(sees(idle + step) - sees(idle)), `${idle} idle`).toBeLessThanOrEqual(
+        step * (1 + 0.1 / 0.01) + 1e-12,
+      );
+    }
+  });
+
+  // Theory: a hair more or less asked for is no news. New jobs that no customer asked for leave the bank at its usual rate as long as nothing
+  // is short, so where goods become short by a hair it can't jump to the rate that all those people would call for (R7).
+  it('R12 where more than usual are at work, the rate doesn’t jump when goods become short', () => {
+    const rules = { onGdp: -0.005, onInflation: 1.5, smoothing: 0.9, fade: 0.03 };
+    const needs = (goods: number): number => {
+      const { gap: outputGap, short } = whereTheyHire({ goods, people: 0.03 });
+      const bank = leansAgainst(1)({ rules: rules as MoneyRules });
+      return bank.wish({ inflation: 0, outputGap, short, above: 0 }).needed;
+    };
+    const step = 0.0001;
+    for (let goods = -0.01; goods < 0.01; goods += step) {
+      expect(Math.abs(needs(goods + step) - needs(goods)), `${goods} of goods`).toBeLessThanOrEqual(
+        step / (-rules.onGdp * 100) + 1e-12,
+      );
+    }
+  });
+
+  // Theory: beyond what the usual number of people makes, more demand brings only dearer goods and dearer people. The state buys 3% of GDP
+  // more for good, nothing else happens.
+  it.each(HIRING)(
+    'R12 more asked for than the usual number at work can make raises the rate, the rate $rate',
+    async newRules => {
+      const effects = await library.effects();
+      for (const where of ['USA', 'BRA', 'TUR', 'IND']) {
+        const country = await library.country(where);
+        const rateOf = (stateCut: number): Float64Array =>
+          simulate(
+            country,
+            emptyScenario(where, 2027, 2036),
+            effects,
+            TAXONOMY,
+            undefined,
+            undefined,
+            { stateCut, newRules },
+          ).money!.policyRate!.values;
+        const [more, usual] = [rateOf(-0.03), rateOf(0)];
+        for (let month = 6; month <= 120; month++) {
+          expect(more[month]! - usual[month]!, `${where}, month ${month}`).toBeGreaterThan(0);
+        }
+      }
+    },
+  );
+
+  // Theory, as above, in a whole run: machines take a fifth of the work and make as much as before. The bank's low rate brings people back
+  // to work until as many have some as usual. Two tenths of a point are judgement: the bank works with a lag of a year and a half. Before,
+  // Brazil ended with 0.8% out of work, 5 points below its usual, at a rate of 0.1%.
+  it.each(HIRING)(
+    'R12 a low rate brings back the usual number of jobs and no more, the rate $rate',
+    async newRules => {
+      for (const where of ['BRA', 'TUR', 'EGY', 'COL', 'IDN']) {
+        const country = await library.country(where);
+        const { draft } = readyIn(country, TAXONOMY).find(({ id }) => id === 'stops')!;
+        const scenario = scenarioFor(where, { draft, outputKept: 1, benefits: 1 });
+        const { unemploymentRate: out } = (await runOf(scenario, undefined, newRules)).metrics;
+        const lowest = Math.min(...out.values) - out.baseline;
+        expect(lowest, `${where}: ${lowest} below the usual`).toBeGreaterThan(-0.002);
+      }
+    },
+  );
 
   // Theory: a slump that is over leaves the bank nothing to do (R8). It holds back what its own low rate asks for too much, so the help
   // goes. A bank that sees only what is made finds a place to rest at any rate (F31).
@@ -231,25 +346,46 @@ describe('the central bank', () => {
     },
   );
 
-  // Theory: nobody spends without end what a state pays without end. Where goods are short for good and the state never answers, the rate,
-  // its interest and what holders of its debt spend drive each other until the run breaks off (F35). When the state answers, `.fails` goes.
-  it.fails(
-    'Mexico ends its run with 5% of jobs and their output lost in each of ten years',
-    async () => {
-      const quiet = emptyScenario('MEX', 2027, 2046);
-      const { metrics } = await runOf(
-        {
-          ...quiet,
-          outputKept: 0,
-          groups: byGroup(id => ({
-            ...quiet.groups[id],
-            lost: quiet.groups[id].lost.map((_, year) => (year < 10 ? 0.05 : 0)),
-          })),
-        },
-        undefined,
-        NEW_RULES.find(({ rate }) => rate === 'stays'),
-      );
-      expect(metrics.consumption.values.findIndex(value => !Number.isFinite(value))).toBe(-1);
+  /** Mexico, where 5% of jobs and their output are lost in each of ten years, with a state that answers. */
+  const mexico = (state: NonNullable<NewRules['state']>, newRules: NewRules): Promise<Run> => {
+    const quiet = emptyScenario('MEX', 2027, 2046);
+    const groups = byGroup(id => ({
+      ...quiet.groups[id],
+      lost: quiet.groups[id].lost.map((_, year) => (year < 10 ? 0.05 : 0)),
+    }));
+    return runOf({ ...quiet, outputKept: 0, groups }, undefined, { ...newRules, state });
+  };
+  const answering = NEW_RULES.flatMap(rules => [
+    { name: `${rules.rate}, soon`, rules, state: 'soon' as const },
+    { name: `${rules.rate}, late`, rules, state: 'late' as const },
+  ]);
+
+  // Theory: a state that closes its books or says that it can't pays no interest without end that others spend. Without an answer this run
+  // broke off after 19 years (F35).
+  it.each(answering)(
+    'Mexico ends its run when half of all is lost for good, and says when its state can’t pay: $name',
+    async ({ rules, state }) => {
+      const run = await mexico(state, rules);
+      const { values } = run.metrics.consumption;
+      expect(values.findIndex(value => !Number.isFinite(value))).toBe(-1);
+      // Where the books don't close it says from when. Once missing goods have a price they may.
+      const { cannotPayFrom } = run.state!;
+      expect(cannotPayFrom === undefined || (cannotPayFrom > 0 && cannotPayFrom <= 240)).toBe(true);
+    },
+  );
+
+  // Theory: where half of all goods are missing for good, prices rise until people ask for no more than there is. So once no more is lost,
+  // after ten years, the bank has no reason to raise its rate from year to year. Here too little of everything has no price yet, so only the
+  // rate is left, and it hardly moves what people ask for (F35, second half): from 28% after ten years to 90% in the last month in which the
+  // state can pay, from 34 to 96% and from 33 to 47%. Later months are no result. With a rate that stays and a late answer the state can
+  // pay up to the end of year ten and no longer, so that case says nothing here. When prices follow what is missing, `.fails` goes.
+  it.fails.each(answering.filter(({ name }) => name !== 'stays, late'))(
+    'Mexico’s rate comes to rest once no more is lost: $name',
+    async one => {
+      const { money, state } = await mexico(one.state, one.rules);
+      const { values } = money!.policyRate!;
+      const last = (state?.cannotPayFrom ?? values.length) - 1;
+      expect(values[last]).toBeLessThanOrEqual(values[120]!);
     },
   );
 });

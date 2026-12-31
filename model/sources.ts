@@ -6002,6 +6002,14 @@ export const workSurveys = source({
   read: '2026-12-28',
   licence: 'CC BY 4.0 (ilo.org/rights-and-permissions)',
 });
+export const ilostatMinimumAndAverage = source({
+  id: 'ilostat_minimum_and_average',
+  title: 'Monthly minimum wage, and average monthly earnings of employees',
+  publisher: 'International Labour Organization (ILOSTAT)',
+  url: 'https://ilostat.ilo.org/data/',
+  read: '2026-12-31',
+  licence: 'CC BY 4.0',
+});
 export const ilostatRefAreaGroups = source({
   id: 'ilostat_ref_area_groups',
   title: 'ILOSTAT country table: World Bank income group and ILO region of each country',

@@ -4,37 +4,75 @@
  *
  * TABLE_OUT=<folder> npx vitest run --project logic src/engine/proofs/newRulesTable.test.ts
  * TABLE_COUNT: how many countries this time, 12 without it. TABLE_WHERE: only these, as "BRA USA". TABLE_KEPT: how much of the output
- * machines keep, 1 without it. TABLE_SETS: only these sets of rules, by name, as "today,comes back". TABLE_MOVES: spending_put_off, where
- * it isn't the default.
+ * machines keep, 1 without it. TABLE_SETS: only these sets of rules, by name, as "today;comes back". TABLE_MOVES: spending_put_off, where
+ * it isn't the default. TABLE_WORLD=1: all countries at once, so that what one buys less is missing in what the others sell. Then every
+ * set that isn't there yet runs whole, whatever TABLE_COUNT says, and TABLE_WHERE makes a world of these alone, to try it.
+ * TABLE_PAGE=1 writes docs/model/bench/new-rules.md from what is there, unless a run shows what can't be (tableChecks.ts).
  */
-import { appendFileSync, existsSync, mkdirSync, readFileSync } from 'node:fs';
+import { execSync } from 'node:child_process';
+import { appendFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import type { MetricId, Run } from '../../contract';
+import { factOf, type Country, type MetricId, type Run, type Scenario } from '../../contract';
 import { scenarioFor } from '../../curves/useScenario';
 import { readyIn } from '../../scenario/useBuilder';
+import { holds } from '../model/centralBank';
+import { definitionOf, type CountryDefinition } from '../model/define';
 import { hiringLacks } from '../model/hiringHere';
-import { simulate } from '../model/run';
-import type { NewRules } from '../model/simulation';
+import { beginRun, simulate } from '../model/run';
+import type { NewRules, Probe, Simulation } from '../model/simulation';
 import { TAXONOMY } from '../taxonomy';
+import { beginWorld } from '../world';
 import { NEW_RULES, openProofs } from './cases';
+import { cannotBe, moreThanAdded } from './tableChecks';
 
 const ROOT = join(import.meta.dirname, '../../..');
 const { library, places } = openProofs(path =>
   Promise.resolve(JSON.parse(readFileSync(join(ROOT, 'public/data', path), 'utf8')) as unknown),
 );
-const { TABLE_OUT, TABLE_COUNT, TABLE_WHERE, TABLE_KEPT, TABLE_SETS, TABLE_MOVES } = process.env;
+const {
+  TABLE_OUT,
+  TABLE_COUNT,
+  TABLE_WHERE,
+  TABLE_KEPT,
+  TABLE_SETS,
+  TABLE_MOVES,
+  TABLE_WORLD,
+  TABLE_PAGE,
+} = process.env;
 
 const ON: NewRules = { ownWork: 'nobody lays them off', hiring: 'where customers wait' };
 const [comesBack, stays] = NEW_RULES;
-const SETS: readonly (readonly [string, NewRules | undefined])[] = [
+/** Whose results ask for an explanation: what each part does is run for them too. */
+const EXPLAINED = ['USA', 'BRA', 'TUR'];
+/** Whose bank holds its rate at the start, whatever happens: 'every bank', or that of one country. */
+type Holds = string;
+const end = (
+  name: string,
+  rules: NewRules | undefined,
+  other: NewRules | undefined,
+): (readonly [string, NewRules, Holds?])[] => {
+  const on = { ...rules, ...ON };
+  return [
+    [name, on],
+    [`${name}, all of it`, { ...on, shortSpend: 'all of it' }],
+    [`${name}, spent as at the other`, { ...on, lasting: other?.lasting }],
+    [`${name}, nobody hired for who waits`, { ...on, hiring: undefined }],
+    [`${name}, no bank moves`, on, 'every bank'],
+    ...EXPLAINED.map(where => [`${name}, only ${where} holds`, on, where] as const),
+  ];
+};
+const SETS: readonly (readonly [string, NewRules | undefined, Holds?])[] = [
   ['today', undefined],
-  ['comes back', { ...comesBack, ...ON }],
-  ['stays', { ...stays, ...ON }],
-  ['comes back, all of it', { ...comesBack, ...ON, shortSpend: 'all of it' }],
-  ['stays, all of it', { ...stays, ...ON, shortSpend: 'all of it' }],
+  ...end('comes back', comesBack, stays),
+  ...end('stays', stays, comesBack),
 ];
-const WANTED = (TABLE_SETS ?? 'today,comes back,stays').split(',');
+/** The country's own definition, with a bank that holds its rate. Its money still moves. */
+const holding = (country: Country): CountryDefinition => {
+  const own = definitionOf(country);
+  return { ...own, money: { ...own.money, currency: { ...own.money.currency, bank: holds(0) } } };
+};
+const WANTED = (TABLE_SETS ?? 'today;comes back;stays').split(';');
 
 const LEVELS: readonly MetricId[] = [
   'gdp',
@@ -47,6 +85,15 @@ const LEVELS: readonly MetricId[] = [
   'interestCost',
 ];
 const SHARES: readonly MetricId[] = ['unemploymentRate', 'publicDebt'];
+
+/** The commit that last changed what a run gives, by its title, since landing gives it another number. */
+const engineNow = (): string =>
+  execSync(
+    'git log -1 --format=%s -- src/engine/model src/engine/world.ts src/engine/trade.ts data model',
+    { cwd: ROOT },
+  )
+    .toString()
+    .trim();
 
 /** At the end of each year. */
 function yearly(run: Run) {
@@ -74,6 +121,19 @@ function yearly(run: Run) {
     ...Object.fromEntries(
       SHARES.map(id => [id, of(m => metrics[id].values[m]! - metrics[id].baseline)]),
     ),
+    gdp0,
+    employed0: metrics.employed.baseline,
+    unemployed0: metrics.unemploymentRate.baseline,
+    canMake: (metrics.capacity.values[run.months]! - metrics.capacity.baseline) / gdp0,
+    // What the story does by itself to what can be made: less for work that nobody and no machine does, more for new jobs.
+    added:
+      metrics.capacity.causes
+        .filter(({ id }) => id === 'lost' || id === 'created')
+        .reduce((sum, { values }) => sum + values[run.months]!, 0) / gdp0,
+    lost: metrics.jobsLostShock.values[run.months]! / metrics.employed.baseline,
+    created: metrics.jobsCreated.values[run.months]! / metrics.employed.baseline,
+    // What others buy more or less from here than at the start, a share of GDP.
+    soldAbroad: of(m => metrics.gdp.causes.find(({ id }) => id === 'abroad')!.values[m]! / gdp0),
     knockOn: of(m => metrics.jobsLostKnockOn.values[m]! / metrics.employed.baseline),
     waiting: of(m => -waits.reduce((sum, values) => sum + (values?.[m] ?? 0), 0) / gdp0),
     ...(money && { prices: of(m => money.priceLevel.values[m]! - 1) }),
@@ -83,34 +143,117 @@ function yearly(run: Run) {
   };
 }
 
-/** What nobody knows here, so that a part of the rules is off. */
-const missingIn = (run: Run): string[] => [
-  ...(run.ownersMoved?.missing ?? []),
-  ...(run.interestMoved && !run.interestMoved.paid.households ? ['loans of households'] : []),
+/** The parts of the new rules that are off here, because nobody knows what they read. */
+const offIn = (country: Country, run: Run): string[] => [
+  ...(hiringLacks(country).length > 0 ? ['hiring'] : []),
+  ...(factOf(country, 'depreciation_rate') === undefined ? ['what capital costs'] : []),
+  ...(run.ownersMoved && run.ownersMoved.missing.length > 0 ? ['what owners spend'] : []),
+  ...(run.interestMoved && !run.interestMoved.paid.households ? ['loans of people'] : []),
   ...(run.interestMoved && !run.interestMoved.paid.companies ? ['loans of companies'] : []),
 ];
 
-describe.runIf(TABLE_OUT)('the table of the new rules', () => {
+type Yearly = ReturnType<typeof yearly> & Readonly<Record<MetricId, readonly number[]>>;
+type Line = { readonly where: string; readonly set: string; readonly engine: string } & (
+  { readonly broke: string } | ({ readonly off: readonly string[] } & Yearly)
+);
+const fileOf = (kept: number, moves?: string, world?: unknown): string =>
+  join(TABLE_OUT!, `${world ? 'world-' : ''}kept-${kept}${moves ? `-moves-${moves}` : ''}.jsonl`);
+const linesOf = (path: string): Line[] =>
+  (existsSync(path) ? readFileSync(path, 'utf8') : '')
+    .split('\n')
+    .filter(line => line !== '')
+    .map(line => JSON.parse(line) as Line);
+
+const storyOf = (country: Country, kept: number): Scenario => {
+  const { draft } = readyIn(country, TAXONOMY).find(({ id }) => id === 'stops')!;
+  return scenarioFor(country.iso3, { draft, outputKept: kept, benefits: 1 });
+};
+/** The set as it can be on in this country. */
+const probeOf = (country: Country, rules: NewRules | undefined): Probe | undefined => {
+  const { hiring, ...others } = rules ?? {};
+  const known = hiring && hiringLacks(country).length === 0;
+  return rules && { newRules: { ...others, ...(known && { hiring }) } };
+};
+const strengths = async (): Promise<Awaited<ReturnType<typeof library.effects>>> =>
+  (await library.effects()).map(effect =>
+    TABLE_MOVES && effect.id === 'spending_put_off'
+      ? { ...effect, default: Number(TABLE_MOVES) }
+      : effect,
+  );
+const setsWanted = (): typeof SETS => {
+  const sets = SETS.filter(([name]) => WANTED.includes(name));
+  expect(sets.length, 'every set that is asked for is known').toBe(WANTED.length);
+  return sets;
+};
+
+describe.runIf(TABLE_OUT && TABLE_WORLD && !TABLE_PAGE)('the table, all countries at once', () => {
+  it('runs the world by each set, and writes its countries at once', async () => {
+    mkdirSync(TABLE_OUT!, { recursive: true });
+    const kept = Number(TABLE_KEPT ?? 1);
+    const out = fileOf(kept, TABLE_MOVES, TABLE_WORLD);
+    const done = new Set(linesOf(out).map(({ set }) => set));
+    const effects = await strengths();
+    const engine = engineNow();
+    const among = TABLE_WHERE?.split(' ') ?? (await places());
+    const all = await Promise.all(among.map(where => library.country(where)));
+    const countries = all.filter(({ cannotRun }) => !cannotRun);
+    for (const [set, rules, bank] of setsWanted().filter(([name]) => !done.has(name))) {
+      let last = '';
+      const running: Simulation[] = [];
+      const world = beginWorld(storyOf(countries[0]!, kept), countries, (country, _, abroad) => {
+        const own = storyOf(country, kept);
+        const held = bank === 'every bank' || bank === country.iso3;
+        const one = beginRun(
+          country,
+          own,
+          effects,
+          TAXONOMY,
+          abroad,
+          probeOf(country, rules),
+          held ? holding(country) : undefined,
+        );
+        running.push(one);
+        return {
+          ...one,
+          step: month => {
+            last = `${country.iso3} in month ${month}`;
+            one.step(month);
+          },
+        };
+      });
+      const lines = (() => {
+        try {
+          for (let month = 1; month <= world.months; month++) {
+            world.step(month);
+          }
+          return countries.map((country, c) => {
+            const run = running[c]!.finish();
+            return { where: country.iso3, off: rules ? offIn(country, run) : [], ...yearly(run) };
+          });
+        } catch (error) {
+          return countries.map(({ iso3 }) => ({ where: iso3, broke: `${last}: ${String(error)}` }));
+        }
+      })();
+      // Where one bank holds, only its own country has something to say.
+      const told = lines.filter(({ where }) => !bank || bank === 'every bank' || where === bank);
+      appendFileSync(
+        out,
+        told.map(line => JSON.stringify({ set, engine, ...line }) + '\n').join(''),
+      );
+      process.stdout.write(`WORLD ${set}: ${lines.length} countries\n`);
+    }
+  }, 3_600_000);
+});
+
+describe.runIf(TABLE_OUT && !TABLE_WORLD && !TABLE_PAGE)('the table of the new rules', () => {
   it('runs the next countries, and writes each result at once', async () => {
     mkdirSync(TABLE_OUT!, { recursive: true });
     const kept = Number(TABLE_KEPT ?? 1);
-    const out = join(TABLE_OUT!, `kept-${kept}${TABLE_MOVES ? `-moves-${TABLE_MOVES}` : ''}.jsonl`);
-    const done = new Set(
-      (existsSync(out) ? readFileSync(out, 'utf8') : '')
-        .split('\n')
-        .filter(line => line !== '')
-        .map(line => {
-          const { where, set } = JSON.parse(line) as { where: string; set: string };
-          return `${where} ${set}`;
-        }),
-    );
-    const effects = (await library.effects()).map(effect =>
-      TABLE_MOVES && effect.id === 'spending_put_off'
-        ? { ...effect, default: Number(TABLE_MOVES) }
-        : effect,
-    );
-    const sets = SETS.filter(([name]) => WANTED.includes(name));
-    expect(sets.length, 'every set that is asked for is known').toBe(WANTED.length);
+    const out = fileOf(kept, TABLE_MOVES);
+    const done = new Set(linesOf(out).map(({ where, set }) => `${where} ${set}`));
+    const effects = await strengths();
+    const engine = engineNow();
+    const sets = setsWanted();
     const left = (TABLE_WHERE?.split(' ') ?? (await places())).filter(where =>
       sets.some(([set]) => !done.has(`${where} ${set}`)),
     );
@@ -119,16 +262,14 @@ describe.runIf(TABLE_OUT)('the table of the new rules', () => {
       if (country.cannotRun) {
         appendFileSync(
           out,
-          sets.map(([set]) => JSON.stringify({ where, set, broke: 'cannot run' }) + '\n').join(''),
+          sets
+            .map(([set]) => JSON.stringify({ where, set, engine, broke: 'cannot run' }) + '\n')
+            .join(''),
         );
         continue;
       }
-      const { draft } = readyIn(country, TAXONOMY).find(({ id }) => id === 'stops')!;
-      const scenario = scenarioFor(where, { draft, outputKept: kept, benefits: 1 });
-      const lacks = hiringLacks(country);
+      const scenario = storyOf(country, kept);
       for (const [set, rules] of sets.filter(([name]) => !done.has(`${where} ${name}`))) {
-        const { hiring, ...others } = rules ?? {};
-        const newRules = lacks.length > 0 ? others : { ...others, ...(hiring && { hiring }) };
         const told = (() => {
           try {
             const run = simulate(
@@ -138,16 +279,323 @@ describe.runIf(TABLE_OUT)('the table of the new rules', () => {
               TAXONOMY,
               undefined,
               undefined,
-              rules && { newRules },
+              probeOf(country, rules),
             );
-            return { off: [...(rules ? lacks : []), ...missingIn(run)], ...yearly(run) };
+            return { off: rules ? offIn(country, run) : [], ...yearly(run) };
           } catch (error) {
             return { broke: String(error) };
           }
         })();
-        appendFileSync(out, JSON.stringify({ where, set, ...told }) + '\n');
+        appendFileSync(out, JSON.stringify({ where, set, engine, ...told }) + '\n');
       }
     }
     process.stdout.write(`TABLE left ${Math.max(0, left.length - Number(TABLE_COUNT ?? 12))}\n`);
   }, 3_600_000);
+});
+
+const percent = (share: number): string =>
+  `${share > 0.0005 ? '+' : share < -0.0005 ? '−' : ''}${Math.abs(100 * share).toFixed(1)}`;
+/** Theory leaves two things open that pull apart, so the ends of what may be are among all four. */
+const CORNERS = [
+  ['rate comes back, all spend alike', 'comes back'],
+  ['rate comes back, the richest pile up', 'comes back, spent as at the other'],
+  ['rate stays, all spend alike', 'stays, spent as at the other'],
+  ['rate stays, the richest pile up', 'stays'],
+] as const;
+const middle = (values: readonly number[]): number =>
+  [...values].sort((a, b) => a - b)[Math.floor((values.length - 1) / 2)]!;
+
+describe.runIf(TABLE_OUT && TABLE_PAGE)('the page of the table', () => {
+  it('writes docs/model/bench/new-rules.md', async () => {
+    const names = new Map(
+      (await Promise.all((await places()).map(where => library.country(where)))).map(
+        ({ iso3, name }) => [iso3, name] as const,
+      ),
+    );
+    const kept = Number(TABLE_KEPT ?? 1);
+    const lines = linesOf(fileOf(kept, undefined, true));
+    const byThemselves = linesOf(fileOf(kept));
+    const alone = new Map(byThemselves.map(line => [`${line.where} ${line.set}`, line]));
+    const at = new Map(lines.map(line => [`${line.where} ${line.set}`, line]));
+    const wheres = [...new Set(lines.map(({ where }) => where))];
+    const offAt = (where: string): readonly string[] => {
+      const line = at.get(`${where} stays`);
+      return line && 'off' in line ? line.off : [];
+    };
+    const broken = lines.filter(line => 'broke' in line);
+    const row = (where: string, set: string, line = at.get(`${where} ${set}`)): string => {
+      if (!line || 'broke' in line) {
+        return `| ${names.get(where)} | ${set} | broke off | | | | | | | | |`;
+      }
+      const own = alone.get(`${where} ${set}`);
+      const [first, last] = [line.rate?.[0], line.rate?.at(-1)];
+      return `| ${names.get(where)} | ${set} | ${[4, 9, line.gdp.length - 1].map(k => percent(line.gdp[k]!)).join(' | ')} | ${own && 'gdp' in own ? percent(own.gdp.at(-1)!) : 'not run'} | ${percent(line.employed.at(-1)!)} | ${percent(line.unemploymentRate.at(-1)!)} | ${percent(line.publicDebt.at(-1)!)} | ${first === undefined ? 'none' : `${(100 * first).toFixed(1)} to ${(100 * last!).toFixed(1)}`} | ${line.monthsAtFloor ?? 0} |`;
+    };
+    const head = [
+      '| Country | Rules | GDP after 5 years | after 10 | after 19 | after 19, alone | Jobs after 19 | Out of work, points | State debt, points of GDP | Bank rate, after 1 year and at the end | Months at the floor |',
+      '| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |',
+    ];
+    const SHOWN = ['today', 'comes back', 'stays'];
+    const groupOf = (least: number, most: number): string[] =>
+      wheres
+        .filter(where => offAt(where).length >= least && offAt(where).length <= most)
+        .sort((a, b) => names.get(a)!.localeCompare(names.get(b)!));
+    const [all, some, few] = [groupOf(0, 0), groupOf(1, 2), groupOf(3, 9)];
+    const endOf = (of: readonly string[], set: string, id: MetricId): number[] =>
+      of.flatMap(where => {
+        const line = at.get(`${where} ${set}`);
+        return line && !('broke' in line) ? [line[id].at(-1)!] : [];
+      });
+    const others: readonly (readonly [string, readonly Line[], string])[] = [
+      ['who is short of money spends all of the interest that it saves', lines, ', all of it'],
+      ...['0.06', '0.8'].map(
+        moves =>
+          [
+            `people move spending to a later year by ${moves}, not 0.35`,
+            linesOf(fileOf(kept, moves, true)),
+            '',
+          ] as const,
+      ),
+    ];
+    const oddIn = (of: readonly Line[], more = ''): string[] =>
+      of.flatMap(line =>
+        'broke' in line
+          ? []
+          : cannotBe(line).map(what => `${names.get(line.where)}, ${line.set}${more}: ${what}`),
+      );
+    expect(oddIn([...lines, ...byThemselves]), "what can't be in a story of lost jobs").toEqual([]);
+    // The runs with another value are only shown for the first countries. What looks odd in any of them is named.
+    const odd = ['0.06', '0.8'].flatMap(moves =>
+      oddIn(linesOf(fileOf(kept, moves, true)), `, people move spending by ${moves}`),
+    );
+    /** All countries added up: what they make by its dollars, and people at work. */
+    const ofWorld = (
+      from: ReadonlyMap<string, Line>,
+      set: string,
+      k: number,
+      id: 'gdp' | 'employed',
+    ): number | undefined => {
+      let [change, start] = [0, 0];
+      for (const where of wheres) {
+        const line = from.get(`${where} ${set}`);
+        if (line && !('broke' in line)) {
+          const size = id === 'gdp' ? line.gdp0 : line.employed0;
+          change += line[id].at(k)! * size;
+          start += size;
+        }
+      }
+      return start > 0 ? change / start : undefined;
+    };
+    const shown = (value: number | undefined): string =>
+      value === undefined ? 'not run' : percent(value);
+    const doubts = CORNERS.flatMap(([name, set]) =>
+      wheres.flatMap(where => {
+        const line = at.get(`${where} ${set}`);
+        const what = !line || 'broke' in line ? undefined : moreThanAdded(line);
+        return what ? [`- ${names.get(where)}, ${name}: ${what}`] : [];
+      }),
+    );
+    /** GDP at the end in the four corners, the lowest and the highest in bold. */
+    const corners = (name: string, gdpOf: (set: string) => number | undefined): string => {
+      const values = CORNERS.map(([, set]) => gdpOf(set));
+      const known = values.filter(value => value !== undefined);
+      const [low, high] = [Math.min(...known), Math.max(...known)];
+      const cells = values.map(value =>
+        value === undefined
+          ? 'broke off'
+          : value === low || value === high
+            ? `**${percent(value)}**`
+            : percent(value),
+      );
+      return `| ${name} | ${cells.join(' | ')} |`;
+    };
+    const gdpAt = (where: string, set: string): number | undefined => {
+      const line = at.get(`${where} ${set}`);
+      return line && 'gdp' in line ? line.gdp.at(-1) : undefined;
+    };
+    /** One result taken apart: whether it can be made, and what the bank and those hired again do to it. */
+    const explained = (where: string, set: string): string => {
+      const line = at.get(`${where} ${set}`);
+      if (!line || 'broke' in line) {
+        return `| ${names.get(where)} | ${set} | broke off | | | | | | |`;
+      }
+      const gdpOf = (more: string): string => {
+        const one = at.get(`${where} ${set}, ${more}`);
+        return one && 'gdp' in one ? percent(one.gdp.at(-1)!) : 'not run';
+      };
+      const [gdp, jobs] = [line.gdp.at(-1)!, line.employed.at(-1)!];
+      return `| ${names.get(where)} | ${set} | ${percent(gdp)} | ${percent(line.added)} | ${percent(line.canMake - line.added)} | ${gdp <= line.canMake && jobs <= 0 ? 'yes' : 'NO'} | ${gdpOf('nobody hired for who waits')} | ${gdpOf('no bank moves')} | ${gdpOf(`only ${where} holds`)} |`;
+    };
+    const engines = [...new Set([...lines, ...byThemselves].map(({ engine }) => engine))];
+    expect(engines.length, 'all runs come from the same engine').toBe(1);
+    const met = (is: boolean): string => (is ? 'as expected' : '**not as expected**');
+    const alike = ['comes back', 'stays, spent as at the other'];
+    const piled = ['comes back, spent as at the other', 'stays'];
+    const each = (
+      where: string,
+      sets: readonly string[],
+      holds: (line: Yearly) => boolean,
+    ): string => {
+      const runs = sets.flatMap(set => {
+        const line = at.get(`${where} ${set}`);
+        return line && 'gdp' in line ? [line] : [];
+      });
+      return `${runs.map(line => percent(line.gdp.at(-1)!)).join(' and ')}, ${met(runs.length === sets.length && runs.every(holds))}`;
+    };
+    /** Fewer at work than at the start and more than by today's rules, GDP above the start and below what can be made. */
+    const between = (where: string) => (line: Yearly) => {
+      const today = at.get(`${where} today`);
+      return (
+        line.gdp.at(-1)! > 0 &&
+        line.gdp.at(-1)! < line.canMake &&
+        line.employed.at(-1)! < 0 &&
+        today !== undefined &&
+        'gdp' in today &&
+        line.employed.at(-1)! > today.employed.at(-1)!
+      );
+    };
+    const away = lines.flatMap(line =>
+      'awayAtEnd' in line && line.awayAtEnd ? [Math.abs(line.awayAtEnd.at(-1)!)] : [],
+    );
+    const page = [
+      '# Every country, today’s rules and the new ones',
+      '',
+      `Made by newRulesTable.test.ts on ${new Date().toISOString().slice(0, 10)}, with the engine as of "${engines[0]}". The story is "AI stops improving in 2027", ${kept === 1 ? 'and machines keep all the output' : `and machines keep ${100 * kept}% of the output`}. Each country has its own version of it, by the kinds of work that people do there. All go through it at once, so what one buys less is missing in what the others sell. "Alone" is the same country by itself, while everybody else goes on buying from it as before. All numbers are against the start, in %. No number of the engine was changed after seeing it, and none of it is a forecast.`,
+      '',
+      `**Only the first ${all.length} countries can be a result, and not all of them are.** For them every fact is known that the new rules read. But Brazil, Turkey and Sweden aren’t one yet, for the reasons below, and for the United States only the whole range is. For all others some parts of the rules are off, and what stands here is a preview. So the world as a whole is one too. A part that is off mostly means that the bank's rate does less.`,
+      '',
+      'What is missing for all of them:',
+      '',
+      '- The state doesn’t answer lost taxes yet. It borrows, whatever its law says.',
+      '- Child care that closes when fewer parents work isn’t in it.',
+      '- Hiring and the closing of whole places don’t run together yet. So nothing is said here about shocks that take output too.',
+      '- How the bank goes too far, and what its money is worth while it is at its floor, is still being looked at.',
+      '',
+      '"Comes back" and "stays" are two of four answers to what theory leaves open. In "comes back" people expect the bank’s rate to come back, and all spend a gain that lasts alike. In "stays" they expect it to stay, and the richest pile the gain up. The other two are in a table of their own below.',
+      '',
+      '## The world',
+      '',
+      '| Rules | GDP after 5 years | after 10 | after 19 | after 19, each alone | Jobs after 19 |',
+      '| --- | --- | --- | --- | --- | --- |',
+      ...SHOWN.map(
+        set =>
+          `| ${set} | ${[4, 9, -1].map(k => shown(ofWorld(at, set, k, 'gdp'))).join(' | ')} | ${shown(ofWorld(alone, set, -1, 'gdp'))} | ${shown(ofWorld(at, set, -1, 'employed'))} |`,
+      ),
+      '',
+      '### From the lowest to the highest',
+      '',
+      'Theory leaves two things open. What do people expect of the bank’s rate: that it comes back as jobs do, or that it stays? And who gets a gain that lasts, do all spend it alike, or do the richest pile it up? So there are four answers, the lowest and the highest in bold. This isn’t the whole range: how readily people move spending to a later year matters as much, see "What else theory leaves open". GDP after 19 years.',
+      '',
+      `| Country | ${CORNERS.map(([name]) => name).join(' | ')} |`,
+      `| --- | ${CORNERS.map(() => '---').join(' | ')} |`,
+      corners('**The world**', set => ofWorld(at, set, -1, 'gdp')),
+      ...all.map(where => corners(names.get(where)!, set => gdpAt(where, set))),
+      '',
+      '## Hard to believe',
+      '',
+      'Here GDP ends higher than what the story’s own new jobs add. It can: a bank that cuts its rate far gets more people hired. But look at these first, before you trust them.',
+      '',
+      ...(doubts.length > 0 ? doubts : ['None.']),
+      '',
+      ...(odd.length > 0
+        ? [
+            'In the runs with another value for how readily people move spending to a later year, a few countries have fewer people out of work than at the start. It can be, for a while, where buyers abroad spend earlier:',
+            '',
+            ...odd.map(what => `- ${what}`),
+            '',
+          ]
+        : []),
+      '## The three that go up, taken apart',
+      '',
+      'After 19 years. "Can be made": GDP is no higher than what the machines and the people at work can make, and no more people work than at the start.',
+      '',
+      '| Country | Rules | GDP | What the story’s new jobs can make | What people hired again can make | Can be made | GDP if nobody is hired for customers who wait | GDP if no bank moves its rate | GDP if only its own bank doesn’t |',
+      '| --- | --- | --- | --- | --- | --- | --- | --- | --- |',
+      ...EXPLAINED.flatMap(where => ['comes back', 'stays'].map(set => explained(where, set))),
+      '',
+      '- **United States.** The answers lie far apart, and that is the main thing to know about it. It hangs on what the owners of the machines do with a gain that lasts: spend it like everybody else, or pile it up. No fact says which, and the table above, from the lowest to the highest, shows what that alone does. Its bank matters as much: without its lower rate GDP ends below the start in both rows here.',
+      '- **Brazil and Turkey.** All of the rise comes from their banks, which begin with a high rate and have far to go. In theory a bank only closes the gap. A rate that stays that much lower for good has to follow from what people save and what machines bring, and lenders may ask more for the risk. Why the gap would stay open otherwise is an open question, so this is no result yet.',
+      '',
+      '## What was written down before the first run',
+      '',
+      'From [rate.md](../rate.md#what-i-expect) and [workplaces.md](../workplaces.md#what-i-expect). GDP after 19 years, first where people expect the bank’s rate to come back, then where they expect it to stay. The lines on what owners spend were written for a part of the rules, here all of them are on.',
+      '',
+      '| Expected | United States | Brazil |',
+      '| --- | --- | --- |',
+      `| Brazil's rate falls far, here from 13.5%, and its GDP ends clearly below +4.4 | | ${each('BRA', SHOWN.slice(1), line => line.gdp.at(-1)! < 0.044)} |`,
+      `| Where all spend a gain that lasts, GDP ends above the start and below what can be made. Fewer work than at the start, more than by today's rules | ${each('USA', alike, between('USA'))} | ${each('BRA', alike, between('BRA'))} |`,
+      `| Where owners spend little of it, GDP ends below the start | ${each('USA', piled, line => line.gdp.at(-1)! < 0)} | ${each('BRA', piled, line => line.gdp.at(-1)! < 0)} |`,
+      '',
+      `At the end of the years that people look ahead they expect the bank’s rate to stand at most ${(100 * Math.max(...away)).toFixed(1)} points from where it began, in every country.`,
+      '',
+      '## Known to be wrong',
+      '',
+      '- **Sweden.** Its money gains worth for 19 years, so it loses customers abroad. The model takes what idle people no longer buy abroad for a surplus that lasts. That is being mended.',
+      '',
+      '## All facts',
+      '',
+      ...head,
+      ...all.flatMap(where => SHOWN.map(set => row(where, set))),
+      '',
+      '### What else theory leaves open',
+      '',
+      'GDP after 19 years, comes back / stays.',
+      '',
+      `| Country | as above | ${others.map(([name]) => name).join(' | ')} |`,
+      `| --- | --- | ${others.map(() => '---').join(' | ')} |`,
+      ...all.map(where => {
+        const pair = (from: readonly Line[], more = ''): string =>
+          ['comes back', 'stays']
+            .map(set => from.find(line => line.where === where && line.set === set + more))
+            .map(line => (line && !('broke' in line) ? percent(line.gdp.at(-1)!) : 'not run'))
+            .join(' / ');
+        return `| ${names.get(where)} | ${pair(lines)} | ${others.map(([, from, more]) => pair(from, more)).join(' | ')} |`;
+      }),
+      '',
+      '## Preview: some parts off',
+      '',
+      ...some.map(where => `- ${names.get(where)}: ${offAt(where).join(', ')}`),
+      '',
+      ...head,
+      ...some.flatMap(where => SHOWN.map(set => row(where, set))),
+      '',
+      'GDP after 19 years, from the lowest to the highest:',
+      '',
+      `| Country | ${CORNERS.map(([name]) => name).join(' | ')} |`,
+      `| --- | ${CORNERS.map(() => '---').join(' | ')} |`,
+      ...some.map(where => corners(names.get(where)!, set => gdpAt(where, set))),
+      '',
+      '## Preview: most parts off',
+      '',
+      `${few.length} countries. Nobody has collected there what people own, how fast loans follow the bank, or both. Only the middle one and the ends are shown.`,
+      '',
+      '| After 19 years | Rules | Least | Middle | Most |',
+      '| --- | --- | --- | --- | --- |',
+      ...(
+        [
+          ['GDP', 'gdp'],
+          ['Jobs', 'employed'],
+          ['Out of work, points', 'unemploymentRate'],
+        ] as const
+      ).flatMap(([name, id]) =>
+        SHOWN.map(set => {
+          const values = endOf(few, set, id);
+          return values.length === 0
+            ? `| ${name} | ${set} | | | |`
+            : `| ${name} | ${set} | ${percent(Math.min(...values))} | ${percent(middle(values))} | ${percent(Math.max(...values))} |`;
+        }),
+      ),
+      '',
+      '## Runs that broke off',
+      '',
+      ...(broken.length > 0
+        ? broken.map(
+            line => `- ${names.get(line.where)}, ${line.set}: ${'broke' in line ? line.broke : ''}`,
+          )
+        : ['None.']),
+      '',
+    ].join('\n');
+    writeFileSync(join(ROOT, 'docs/model/bench/new-rules.md'), page);
+    expect(all.length).toBeGreaterThan(0);
+  });
 });

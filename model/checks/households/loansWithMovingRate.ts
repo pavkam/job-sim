@@ -38,6 +38,19 @@ export const loansWithMovingRate: readonly Check[] = [
     .own()
     .of({ BGR: 'whole' }),
   check(
+    'second_source',
+    'agrees',
+    'researcher-2',
+    '2026-12-31',
+    'Worked out again with each month counted by the money lent in it (MIR, new home loans, {a} months), where our sum counts all months the same. On 19 countries that publish the part this way is off by 8 points on average, like ours',
+    from.ecbMir,
+  ).with(['value', 'off', 'year', 'a'], {
+    BGR: [0.985, 0.5, 2026, 237],
+    CZE: [0.058, -3.9, 2026, 167],
+    DNK: [0.333, -7.5, 2026, 135],
+    SVK: [0.034, -43.3, 2026, 226],
+  }),
+  check(
     'total',
     'agrees',
     'researcher-1',
@@ -65,6 +78,18 @@ export const loansWithMovingRate: readonly Check[] = [
     .of({ HRV: 'whole' }),
   check(
     'second_source',
+    'differs_explained',
+    'researcher-2',
+    '2026-12-31',
+    'Worked out again with each month counted by the money lent in it (MIR, new home loans, {a} months), where our sum counts all months the same. On 19 countries that publish the part this way is off by 8 points on average, like ours',
+    from.ecbMir,
+  ).with(['value', 'off', 'year', 'a'], {
+    HRV: [0.13, -40.8, 2026, 179],
+    HUN: [0.125, -37.6, 2026, 173],
+    POL: [0.535, -16.3, 2026, 189],
+  }),
+  check(
+    'second_source',
     'agrees',
     'researcher-1',
     '2026-12-31',
@@ -73,6 +98,14 @@ export const loansWithMovingRate: readonly Check[] = [
   )
     .own()
     .with(['value', 'off', 'year', 'compared'], { NOR: [0.931, -3.4, 2014, 0.9] }),
+  check(
+    'second_source',
+    'differs_open',
+    'researcher-2',
+    '2026-12-31',
+    'Worked out again with each month counted by the money lent in it (MIR, new home loans, 195 months), where our sum counts all months the same. On 19 countries that publish the part this way is off by 8 points on average, like ours. Here the two are 20 points apart, more than the range of either',
+    from.ecbMir,
+  ).with(['value', 'off', 'year'], { ROU: [0.426, -32.4, 2026] }),
   check(
     'range',
     'agrees',

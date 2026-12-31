@@ -81,7 +81,7 @@ export interface Output {
    * isn't among them. `byHired` is what people make who were hired beyond the start because more was asked for: it is in neither.
    * `perPerson` is what one more person would make, 1 as one at the start. For the central bank under the new rules.
    */
-  unmade(): Pick<Goods, 'goods' | 'byHired' | 'byLetGo' | 'hires' | 'perPerson'>;
+  unmade(): Pick<Goods, 'goods' | 'byHired' | 'byLetGo' | 'waiting' | 'hires' | 'perPerson'>;
 }
 
 /**
@@ -123,7 +123,14 @@ export function beginOutput(setup: OutputSetup): Output {
     savedPay: 0,
     machines: 0,
     gap: 0,
-    unmade: { goods: 0, byHired: 0, byLetGo: 0, hires: setup.hiring !== undefined, perPerson: 1 },
+    unmade: {
+      goods: 0,
+      byHired: 0,
+      byLetGo: 0,
+      waiting: 0,
+      hires: setup.hiring !== undefined,
+      perPerson: 1,
+    },
   };
   const savedBy = new Float64Array(setup.sectors.count);
   /** For each kind of business, its place in setup.tiers, where it has tiers. */
@@ -230,11 +237,15 @@ export function beginOutput(setup: OutputSetup): Output {
         (training / setup.gdp0) * setup.sectors.byTraining[s]!;
       return { move, bought, instead };
     };
-    const care = setup.childCare?.step(month, {
-      atWork: (sumOf(now.atWork) + sumOf(now.hiredByState)) / atWork0,
-      sold: Math.max(0, 1 + askedOf(setup.childCare.sector).move),
-      state: Math.max(0, 1 + stateMove),
-    });
+    const inCare = setup.childCare && askedOf(setup.childCare.sector);
+    const care =
+      inCare &&
+      setup.childCare?.step(month, {
+        atWork: (sumOf(now.atWork) + sumOf(now.hiredByState)) / atWork0,
+        sold: Math.max(0, 1 + inCare.move),
+        byHouseholds: inCare.bought,
+        byState: stateMove,
+      });
     for (let s = 0; s < setup.sectors.count; s++) {
       const asked = askedOf(s);
       const { instead } = asked;
@@ -322,15 +333,18 @@ export function beginOutput(setup: OutputSetup): Output {
           lost: missing / work,
           ofGroup: goneOfGroup,
           machineCost: doneByMachines > 0 ? byMachinesHere / doneByMachines : 0,
+          newJobs: extra / work,
         });
       }
       const staffing = hiring?.staffing(s);
       at.perPerson = staffing?.makes(1) ?? 1;
       industries[s]!.make(setup.sales[s]!, at, outputKept, made);
       machinesMore += staffing ? (made.growth * byMachinesHere) / staffing.canMake : 0;
-      perPerson += setup.sectors.valueAdded[s]! * at.perPerson;
+      const { byPeople } = industries[s]!;
+      perPerson += setup.sectors.valueAdded[s]! * byPeople * at.perPerson;
       const { less, more, growth, undone } = made;
-      setup.left[s] = 1 - less;
+      // What is left of its places, for those who work there: a home that stands serves no customer of an agent.
+      setup.left[s] = 1 - less / byPeople;
       output[s] = made.output;
       demandGdp += setup.sectors.valueAdded[s]! * (setup.sales[s]! - 1);
       shortage += setup.sectors.valueAdded[s]! * (setup.sales[s]! - output[s]!);
@@ -348,7 +362,7 @@ export function beginOutput(setup: OutputSetup): Output {
       unmade += setup.sectors.valueAdded[s]! * (setup.sales[s]! - people);
       spare +=
         setup.sectors.valueAdded[s]! * Math.max(0, 1 - less + more + growth - undone - output[s]!);
-      const emptyHere = work > 0 ? (setup.sectors.valueAdded[s]! * empty) / work : 0;
+      const emptyHere = work > 0 ? (setup.sectors.valueAdded[s]! * byPeople * empty) / work : 0;
       inEmptyPlaces += emptyHere;
       byLetGo += emptyHere * at.perPerson;
       setup.sectorSales[s]![month] = output[s]!;
@@ -383,8 +397,9 @@ export function beginOutput(setup: OutputSetup): Output {
       goods: unmade,
       byHired: capacityGrown - capacityRebuilt,
       byLetGo,
+      waiting: shortage,
       hires: hiring !== undefined,
-      perPerson: hiring ? perPerson : 1,
+      perPerson: hiring || industries.some(({ byPeople }) => byPeople < 1) ? perPerson : 1,
     };
     state.savedPay = saved - machines;
     state.machines = machines;

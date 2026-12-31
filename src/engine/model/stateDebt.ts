@@ -30,6 +30,11 @@ export interface StateDebtSetup {
   /** What it pays on its debt at the start, a share a year, and the inflation that people expect. */
   readonly rate0: number;
   readonly inflation: number;
+  /**
+   * How fast GDP grows here without the shock, after prices, where the state answers what it owes. All figures of a run are against a country
+   * that grows as it did, so what was borrowed once weighs less against it each year. Without it, as if nothing ever grew.
+   */
+  readonly grows?: number | undefined;
   /** Mean years until a loan falls due. */
   readonly years: number;
   /** Who holds it at the start. Adds up to 1. */
@@ -75,6 +80,9 @@ export function beginStateDebt(setup: StateDebtSetup): StateDebt {
   const { heldBy, owed0, rate0 } = setup;
   /** The part of what is owed in money that a year of rising prices takes. */
   const wears = setup.inflation / (1 + setup.inflation);
+  /** The same with growth. What holders can spend goes by prices alone. */
+  const wearsAll =
+    setup.grows === undefined ? wears : 1 - 1 / ((1 + setup.inflation) * (1 + setup.grows));
   const due = 1 / Math.max(1, setup.years * 12);
   const others = 1 - heldBy.central_bank;
   const loans = HOLDERS.map(id => ({
@@ -109,13 +117,13 @@ export function beginStateDebt(setup: StateDebtSetup): StateDebt {
         taxed: owedToPeople() * rate0,
       };
     },
-    wornAway: () => sum(one => (one.owed - one.start) * wears) / 12,
+    wornAway: () => sum(one => (one.owed - one.start) * wearsAll) / 12,
     borrow({ borrows, weighsMore, expectedMoved }) {
       // Nobody pays a state to borrow from it: in money the rate of a new loan stays at zero or above.
       const byBank = Math.max(expectedMoved, -Math.max(0, rate0));
       for (const one of loans) {
         const before = one.owed;
-        one.owed = before * weighsMore - ((before - one.start) * wears) / 12;
+        one.owed = before * weighsMore - ((before - one.start) * wearsAll) / 12;
         const keeps = before > 0 ? one.owed / before : 1;
         one.byBank *= keeps;
         const fallsDue = Math.max(0, one.owed) * due;

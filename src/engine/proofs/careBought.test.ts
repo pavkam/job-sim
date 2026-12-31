@@ -9,7 +9,7 @@ import { readEffects } from '../model/effects';
 import { sumOf } from '../model/numbers';
 import { beginOpenDoors } from '../model/openDoors';
 import { employedOf, splitOwnWork } from '../model/ownWork';
-import { prepare } from '../model/start';
+import { prepare, type Start } from '../model/start';
 import { TAXONOMY } from '../taxonomy';
 import { byGroup, NEW_RULES, openProofs } from './cases';
 
@@ -42,6 +42,24 @@ async function here(staysHome: StaysHome) {
   const spent = care.sales / start.sectors.behind(first)[SECTOR]!;
   return { bought: beginCareBought(setup), start, care, spent };
 }
+/** The same start in a country where the state buys this part of social care, and households the rest. */
+const withState = (start: Start, part: number): Start => {
+  const of = (value: number) =>
+    start.sectors.sold.state.map((one, s) => (s === SECTOR ? value : one));
+  const whole = start.sectors.sold.state[SECTOR]! + start.sectors.sold.households[SECTOR]!;
+  const sold = {
+    ...start.sectors.sold,
+    state: of(whole * part),
+    households: of(whole * (1 - part)),
+  };
+  return { ...start, sectors: { ...start.sectors, sold } };
+};
+/** What social care sells less when a buyer buys this part less, suppliers included. */
+const lessBy = (start: Start, buyer: 'households' | 'state', part: number): number =>
+  part *
+  start.sectors.behind(start.sectors.sold[buyer].map((one, s) => (s === SECTOR ? one : 0)))[
+    SECTOR
+  ]!;
 
 describe('child care in a run', () => {
   it.each(ENDS)('ND10 where nothing happens nothing moves: %s', async childCare => {
@@ -59,26 +77,64 @@ describe('child care in a run', () => {
   it('ND11 what isn’t paid for places families spend on other things, and the state keeps its part', async () => {
     const { bought, care, spent } = await here('all stay home');
     for (const atWork of [0.99, 0.9, 0.5]) {
-      const now = bought({ atWork, sold: 1, state: 1 });
+      const now = bought({ atWork, sold: 1, byHouseholds: 0, byState: 0 });
       expect(now.places + now.atHome).toBeCloseTo(1, 12);
       expect(now.familiesMove / (spent * now.atHome * (1 - care.statePays))).toBeCloseTo(1, 9);
       expect(now.stateKeeps / (spent * now.atHome * care.statePays)).toBeCloseTo(1, 9);
     }
   });
 
-  // Accounting: families buy the same for a dollar as before, so with nobody at home and the state paying nothing it is today's rule.
-  it('ND12 where nobody stays at home and families pay all, the rule changes nothing', async () => {
+  // Accounting: only a child who stays at home moves money. Whoever pays for the places, without that social care sells what it does today.
+  it('ND12 where nobody stays at home social care sells as today, whoever pays and whoever buys less', async () => {
     const { start, care } = await here('none stays home');
-    const bought = beginCareBought({
-      care: { ...care, statePays: 0 },
-      staysHome: 'none stays home',
-      sector: SECTOR,
-      start,
-    });
-    const now = bought({ atWork: 0.8, sold: 0.93, state: 1 });
-    expect(now.sales).toBeCloseTo(0.93, 12);
-    expect(now.jobSales).toBeCloseTo(0.93, 12);
-    expect(sumOf(now.others.map(Math.abs))).toBeCloseTo(0, 12);
+    for (const statePays of [0, 0.4, 0.9]) {
+      for (const stateBuys of [0, 0.4, 0.9]) {
+        const mixed = withState(start, stateBuys);
+        const bought = beginCareBought({
+          care: { ...care, statePays },
+          staysHome: 'none stays home',
+          sector: SECTOR,
+          start: mixed,
+        });
+        for (const [households, state] of [
+          [0.07, 0],
+          [0, 0.1],
+          [0.07, 0.1],
+        ] as const) {
+          const byHouseholds = -lessBy(mixed, 'households', households);
+          const sold = 1 + byHouseholds - lessBy(mixed, 'state', state);
+          const now = bought({ atWork: 0.8, sold, byHouseholds, byState: -state });
+          expect(now.sales).toBeCloseTo(sold, 12);
+          expect(sumOf(now.others.map(Math.abs))).toBeCloseTo(0, 12);
+          expect(now.familiesMove).toBeCloseTo(0, 12);
+          expect(now.stateKeeps).toBeCloseTo(0, 12);
+        }
+      }
+    }
+  });
+
+  // Theory: what the state buys less is no reason for a family to pay for fewer places.
+  it('ND19 a cut by the state takes its own part of the places and nothing of what families buy', async () => {
+    const { start, care } = await here('all stay home');
+    for (const part of [0.2, 0.5]) {
+      const mixed = withState(start, part);
+      const bought = beginCareBought({
+        care: { ...care, statePays: part },
+        staysHome: 'all stay home',
+        sector: SECTOR,
+        start: mixed,
+      });
+      const now = bought({
+        atWork: 1,
+        sold: 1 - lessBy(mixed, 'state', 0.1),
+        byHouseholds: 0,
+        byState: -0.1,
+      });
+      // The rest that is bought by companies there isn't a hundredth of it.
+      expect((1 - now.places) / (0.1 * part)).toBeCloseTo(1, 1);
+      expect(now.familiesMove).toBeCloseTo(0, 12);
+      expect(now.atHome).toBe(0);
+    }
   });
 
   // Theory: a couple has two jobs to lose, so child care loses more than one for one.
@@ -102,10 +158,11 @@ describe('child care in a run', () => {
 
   // Consequence: a child needs one place, however much its parents have to spend. The rest of the money buys other things.
   it('ND16 never more places than at the start, and all of what families spend is spent', async () => {
-    const { bought, spent } = await here('none stays home');
-    const now = bought({ atWork: 1, sold: 1.2, state: 1 });
+    const { bought, spent, care, start } = await here('none stays home');
+    const byHouseholds = lessBy(start, 'households', 0.2);
+    const now = bought({ atWork: 1, sold: 1 + byHouseholds, byHouseholds, byState: 0 });
     expect(now.places).toBeCloseTo(1, 12);
-    expect(now.familiesMove / (spent * 0.2)).toBeCloseTo(1, 9);
+    expect(now.familiesMove / (spent * 0.2 * (1 - care.statePays))).toBeCloseTo(1, 9);
   });
 
   // Accounting: the same dollar in the budget and in what is bought.
@@ -166,7 +223,7 @@ describe('child care in a run', () => {
       buildMonths: 36,
     };
     let sold = 1;
-    const now = () => ({ sold, places: sold });
+    const now = () => ({ rest: sold, places: sold });
     const childCare = {
       ...beginCareInRun({ care, staysHome: 'all stay home', sector: SECTOR, start, months }),
       now,

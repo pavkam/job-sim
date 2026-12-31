@@ -22,6 +22,8 @@ export interface Goods {
   readonly hires: boolean;
   /** What one more person at work would make, 1 as much as one at the start: more where machines or open doors are there already. */
   readonly perPerson: number;
+  /** What is asked for and not made this month, by the kinds of business that are sold out, a share of GDP. Others may have goods to spare. */
+  readonly waiting: number;
   /** How far a bank can be wrong about the first, a share of GDP. */
   readonly unsure: number;
   /**
@@ -41,8 +43,8 @@ export interface GapSeen {
 /**
  * Where nobody could make what is asked for, cheaper money brings nobody work, only dearer goods, so then the bank raises. It knows only
  * roughly how near to sold out companies are. Within what it can't tell, the nearer they are, the less it cuts for people, so it goes
- * over from the one to the other and never jumps. Fewer people out of work than usual let it take back its help, and no more than that:
- * machines may make all that is asked for.
+ * over from the one to the other and never jumps. As many at work as usual, or more, let it take back its help, and no more than that:
+ * machines may make all that is asked for. Above its usual rate it goes for goods that are short, and for prices.
  */
 export function gapSeen({
   goods,
@@ -51,13 +53,21 @@ export function gapSeen({
   hires,
   people,
   perPerson,
+  waiting,
   unsure,
   idleCanMakeIt,
 }: Goods): GapSeen {
   if (hires && idleCanMakeIt) {
     // One sum: what is asked for against what all could make who can work. A dollar more of it closes a dollar of the gap, sold out or not.
-    const all = goods + Math.min(0, people * perPerson - byHired + byLetGo);
-    return { gap: all, short: Math.max(0, all) };
+    const work = people * perPerson;
+    const spare = Math.max(0, waiting - (goods - byHired + byLetGo));
+    // Spare goods are a slump only as long as somebody is out of work, and a bank can't tell nearer than `unsure` what those could make.
+    // Where as many as usual have work, what one kind of business has to spare brings no people to another that is sold out, and whoever is
+    // hired beyond the usual is taken from others for more pay.
+    const all = work + waiting - spare * Math.min(1, Math.max(0, -work / unsure));
+    // Short is what is asked for beyond what the usual number at work makes, as in the other branch. New jobs that nobody's customers asked
+    // for make no goods short: they raise pay, and the bank answers the prices that follow.
+    return { gap: all, short: Math.max(0, goods + Math.min(0, work - byHired + byLetGo)) };
   }
   // Who was out of work and is hired for a customer who waits is no longer idle, and nothing is shorter for it.
   const short = Math.max(

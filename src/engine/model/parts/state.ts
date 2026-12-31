@@ -34,6 +34,8 @@ export function beginStateBooks(
     stateCut,
     profitTaxHigher,
     childCare,
+    stateActs,
+    stateGrows,
     book,
     probe,
   } = setting;
@@ -46,6 +48,7 @@ export function beginStateBooks(
     rate0: fact('interest_rate_debt'),
     inflation: factOf(country, 'inflation_expected')?.value ?? 0,
     years: debtYears,
+    grows: stateGrows,
     heldBy: heldAtStart,
   });
   // Under the new rules lenders go by the path of the rate that everybody expects. Without them what the central bank does to its rate
@@ -89,6 +92,10 @@ export function beginStateBooks(
     keepTheBooks: (month: number, work: Work, wanted: Wanted, now: PeopleNow): void => {
       dealings.weighAgain(month, last());
       state.step(month, work, wanted, now, book);
+      stateActs?.learn(month, book, {
+        expectedMoved: years => rate()?.expectedMoved(years) ?? 0,
+        worn: 12 * stateDebt.wornAway(),
+      });
       dealings.trade(month, wanted.lostAbroad);
     },
   };

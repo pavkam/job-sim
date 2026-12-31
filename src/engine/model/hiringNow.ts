@@ -32,6 +32,8 @@ export interface Taken {
   readonly ofGroup: ArrayLike<number>;
   /** Of the pay of the work that machines do now, what they cost. */
   readonly machineCost: number;
+  /** What people in new jobs make there that weren't there at the start, a part of what was made then. */
+  readonly newJobs: number;
 }
 
 export type HiringNow = ReturnType<typeof beginHiringNow>;
@@ -48,6 +50,8 @@ export function beginHiringNow(setup: HiringSetup) {
     staffingOf({ lost: 0, kept, withDoors: 0 }),
   );
   const pays = staffing.map((one, s) => one !== undefined && here.pays(s, one, 0));
+  /** What people in new jobs make already. */
+  const newJobs = new Float64Array(count);
   /** Part of the jobs of each group that the shock left. */
   const left = new Float64Array(count * GROUPS).fill(1);
   const ofGroup = GROUP_IDS.map((_, g) => {
@@ -88,12 +92,13 @@ export function beginHiringNow(setup: HiringSetup) {
       for (let s = 0; s < count; s++) {
         const more = counted[s]! - 1;
         const now = staffing[s];
-        // Up to the start, places that went with what they made aren't filled again: those customers wait for new ones.
+        // Up to the start, places that went with what they made aren't filled again: those customers wait for new ones. Who has a new job
+        // serves customers too, and nobody is hired for those.
         wanted[s] =
           more > 0 && pays[s] && now
             ? (people[s]! *
                 left[s * GROUPS + g]! *
-                Math.max(0, counted[s]! - Math.max(1, now.canMake))) /
+                Math.max(0, counted[s]! - Math.max(1, now.canMake + newJobs[s]!))) /
               now.canMake
             : people[s]! * follow[s]! * more * perJob;
         all += wanted[s]!;
@@ -117,6 +122,7 @@ export function beginHiringNow(setup: HiringSetup) {
           ? staffingOf({ lost: Math.max(0, taken.lost), kept, withDoors: 0 })
           : undefined;
       staffing[sector] = now;
+      newJobs[sector] = taken.newJobs;
       pays[sector] = now !== undefined && here.pays(sector, now, taken.machineCost);
       for (let g = 0; g < GROUPS; g++) {
         left[sector * GROUPS + g] = Math.max(0, 1 - taken.ofGroup[g]!);

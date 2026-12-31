@@ -47,11 +47,14 @@ export function finishRun(
     sectors,
     employed,
     ownPay,
+    ownAlike,
     doors,
     book,
     groupPay,
     groupMarketPay,
+    stateActs,
   } = setting;
+  const cannotPay = stateActs?.cannotPayFrom() ?? Infinity;
   const { ledger, longOut, informalOut, informalPay, hiring, ownOut, fellBackOut } = labour;
   const { incomes, society, rents } = households;
   const { sectorSales, sectorJobSales, tiers, tierSales } = companies;
@@ -111,6 +114,7 @@ export function finishRun(
         cut(ownOut).map((own, m) => metrics.labourIncome.values[m]! - own - fellBackOut[m]!),
       ),
       fellBack: plain(cut(fellBackOut)),
+      alike: ownAlike,
     };
   const all = currency.finish?.();
   const kinds = all && kindPrices?.finish(all.priceLevel, all.costLevel);
@@ -166,6 +170,7 @@ export function finishRun(
       },
     }),
     ...(doors && { places: doors.told(until) }),
+    ...(stateActs && { state: cannotPay <= until ? { cannotPayFrom: cannotPay } : {} }),
     ...(setting.ownersHere && {
       ownersMoved: {
         spending: cut(setting.ownersHere.run.spending),

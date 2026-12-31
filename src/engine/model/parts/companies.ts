@@ -43,6 +43,7 @@ export function beginCompanies(
     kept,
     missing,
     stateCut,
+    stateActs,
     spentOfLasting,
     ownersSpending,
     loansHere,
@@ -50,6 +51,7 @@ export function beginCompanies(
     employed,
     doors,
     childCare,
+    byPeople,
     book,
   } = setting;
   const { shock, lostToSales, filled, filledPay, sales, jobSales, hiring, left, statePay } = labour;
@@ -87,6 +89,7 @@ export function beginCompanies(
     industries: industriesOf(
       taxonomy.sectors.map(({ id }) => id),
       definition.industries,
+      byPeople,
     ),
     gdp0,
     income,
@@ -145,7 +148,7 @@ export function beginCompanies(
       }),
       ownersSpending,
     }),
-    ...(probe?.benefitsLower && {
+    ...((probe?.benefitsLower ?? stateActs) && {
       byBenefits: beginBenefitsSpending({
         less: (month, now) => benefits.now(month, now).less,
         learnMonths: fact('slump_months'),

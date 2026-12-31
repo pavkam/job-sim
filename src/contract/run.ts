@@ -240,6 +240,8 @@ export interface RunOwnWork {
   readonly employees: Series;
   /** What people earn who lost their job and took informal work. */
   readonly fellBack: Series;
+  /** Kinds of business whose accounts contradict each other, so that everybody in them is taken to earn the same at the start. */
+  readonly alike: readonly string[];
 }
 
 /** Child care by who is at work: a child needs a place while all its parents work. */
@@ -263,12 +265,43 @@ export interface NoPlaces {
   readonly missing: readonly IndicatorId[];
 }
 
+/** Dollars of the month that nobody pays, and what they are in a month without a shock. */
+export interface UnpaidByMonth {
+  readonly values: Float64Array;
+  readonly normal: number;
+}
+
+/**
+ * What places can't pay when their money is gone: what was owed, before anything comes back from what they leave. All kinds that `open` names
+ * together. Wages for work already done aren't in it. A part whose facts the country lacks isn't there.
+ */
+export interface RunUnpaid {
+  /** To lenders, by places that close and by those that a new owner runs on. */
+  readonly closed?: UnpaidByMonth;
+  readonly runOn?: UnpaidByMonth;
+  /** Of `runOn`, what the place can't bear, so what its lenders write off. */
+  readonly writtenDown?: UnpaidByMonth;
+  /** Pay through the notice and on top of it that the law gives to staff. */
+  readonly staff?: UnpaidByMonth;
+  /** Rent on leases that nobody pays any more. */
+  readonly landlord: UnpaidByMonth;
+}
+
 /** Shops, workshops and offices that close or open as a whole, by kind of business. */
 export interface RunPlaces {
   /** Places with open doors against the start, by month: 0.9 is a tenth fewer. */
   readonly open: Readonly<Record<string, Float64Array>>;
   /** The kinds whose jobs still follow what is sold by one strength for all, and why. */
   readonly without: Readonly<Record<string, NoPlaces>>;
+  readonly unpaid: RunUnpaid;
+}
+
+export interface RunState {
+  /**
+   * The first month in which its books don't close, whatever it cuts and taxes: it can't pay its debt. What lenders do then has no
+   * rule yet, so later months aren't to be shown as a result. Absent while it can.
+   */
+  readonly cannotPayFrom?: number;
 }
 
 export interface Run {
@@ -299,6 +332,8 @@ export interface Run {
   readonly childCare?: RunChildCare;
   /** Places that closed or opened. Absent in a run of today's rules. */
   readonly places?: RunPlaces;
+  /** What a state that answers can't do. Absent in a run of today's rules, where it borrows for ever. */
+  readonly state?: RunState;
   /** What tenants pay, where it is known who rents. */
   readonly rents?: RunRents;
   /**

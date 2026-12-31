@@ -111,6 +111,7 @@ export const kyrgyzstan = countryModel({
     bornAbroadByGroup: estimatedBy(method.migrantsFill),
     withoutCitizenshipByGroup: estimatedBy(method.migrantsFill),
     ageWithoutCitizenship: estimatedBy(method.noncitizenAge),
+    lowestPay: estimatedBy(method.minimumFromAverage),
     fullTimeHours: estimatedBy(method.fullTimeHoursByBands),
     workplaces: withRest(
       by.work.workplaces.iloWorkplaceSize.of({ large: 0.07116 }, 2023, {

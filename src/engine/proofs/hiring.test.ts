@@ -111,9 +111,10 @@ describe.each(NEW_RULES)('hiring where customers wait, the rate $rate', others =
   });
 
   // Theory: a bank that sees the gap as it is (R10) helps by less as the gap closes, so it doesn't push jobs up and down by turns.
-  // The same tenth of a percent as in HI5. The United States miss it (F34): there the bank also answers last year's
+  // The same tenth of a percent as in HI5. The United States miss it where the rate stays low (F34): there the bank also answers last year's
   // prices. When that is solved, `.fails` goes. Indonesia passes, but stands on an edge: it missed this at one end or the other before the
   // facts on what households own came together with who works for themselves.
+  const comesBack = others.rate === 'comes back';
   const stay = async (where: string): Promise<void> => {
     const {
       metrics: { employed },
@@ -129,5 +130,7 @@ describe.each(NEW_RULES)('hiring where customers wait, the rate $rate', others =
     'HI7 with a bank that answers, jobs that came back stay, %s',
     stay,
   );
-  it.fails('HI7 with a bank that answers, jobs that came back stay, USA', () => stay('USA'));
+  (comesBack ? it : it.fails)('HI7 with a bank that answers, jobs that came back stay, USA', () =>
+    stay('USA'),
+  );
 });

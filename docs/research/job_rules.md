@@ -8,7 +8,7 @@ Facts for four rules of the engine. Written on 30 December 2026. Scripts: `job_e
 | `notice_months`: after 1, 5 and 10 years in the job | 187 countries | When pay stops: the company pays through the notice, and only then benefits begin |
 | `severance_months`: after 1, 5 and 10 years | 187 countries | What a layoff costs the company and what the worker takes along |
 | `job_tenure_years`: time in the job so far, on average | 34 countries | Which of the three numbers above holds |
-| `minimum_wage_to_middle_pay` | 124 countries, 14 of them 0 | The floor under pay in new contracts |
+| `minimum_wage_to_middle_pay` | 139 countries, 14 of them 0 | The floor under pay in new contracts |
 | `agreement_coverage`: employees whose pay is set by an agreement | 92 countries | Whose pay can change only when an agreement ends |
 
 A missing row means "not known", never 0. A 0 for the minimum wage means that we read that there is none.
@@ -19,7 +19,7 @@ A missing row means "not known", never 0. A 0 for the minimum wage means that we
 
 **Jobs with an end date.** In Europe Eurostat has them by occupation. Elsewhere the ILO has them by branch, and we add what occupations change within a branch, as seen in 13 European countries with both tables. Tested on those countries, each worked out from the others, the groups are 5.5 points off, against 6.1 when everybody is treated alike. That is a small gain, so the split by kind of work is weak outside Europe, while the share of all employees is measured. Europe's own pattern must not be used elsewhere: building work outside Europe leans far more on such jobs, and teaching far less.
 
-**Minimum wage.** OECD, over the pay of the middle full-time employee, for 33 countries. Elsewhere two ILO tables, which count part-time employees too, so the ratio comes out higher. Above 1 it means that more than half of all employees earn less than the law says. Eurostat names eight European countries without a legal minimum and the ILO six others, the latter as of 2015.
+**Minimum wage.** OECD, over the pay of the middle full-time employee, for 33 countries. Elsewhere two ILO tables, which count part-time employees too, so the ratio comes out higher. Above 1 it means that more than half of all employees earn less than the law says. Eurostat names eight European countries without a legal minimum and the ILO six others, the latter as of 2015. For 15 more it follows from average pay, see [hours_and_minimum.md](hours_and_minimum.md).
 
 **Agreements.** OECD for its members, else ILO.
 

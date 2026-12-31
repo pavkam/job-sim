@@ -98,6 +98,7 @@ export const nicaragua = countryModel({
     withoutCitizenship: estimatedBy(method.migrantsFill),
     bornAbroadByGroup: estimatedBy(method.migrantsFill),
     withoutCitizenshipByGroup: estimatedBy(method.migrantsFill),
+    lowestPay: estimatedBy(method.minimumFromAverage),
     fullTimeHours: estimatedBy(method.fullTimeHoursByBands),
     agreementsCover: by.work.agreementsCover.ilostatAgreements.of(0.067, 2020, {
       at: 'ILR_CBCT_NOC_RT_A (FX:169), 2020',

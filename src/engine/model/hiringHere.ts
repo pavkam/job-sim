@@ -28,6 +28,8 @@ export function hiringHere(
   { sectors, gdp }: Pick<Start, 'sectors' | 'gdp'>,
   occupations: readonly Occupation[],
   effects: Pick<Effects, 'of'>,
+  /** The part of what a kind makes that needs its people, by its place in the taxonomy. All of it where nothing is given. */
+  byPeople: (sector: number) => number = () => 1,
 ): HiringHere | undefined {
   const work = workHere(country, occupations);
   if (work === undefined || hiringLacks(country).length > 0) {
@@ -57,7 +59,7 @@ export function hiringHere(
       paid += here;
       cost += here * ofGroup[g]!;
     });
-    const added = sectors.valueAdded[s]! * gdp;
+    const added = sectors.valueAdded[s]! * byPeople(s) * gdp;
     return {
       ...usual,
       payShare: added > 0 ? paid / added : Infinity,

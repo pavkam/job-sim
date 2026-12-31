@@ -3,6 +3,30 @@ import * as from from '../../sources';
 
 export const lowestPay: readonly Check[] = [
   check(
+    'range',
+    'no_second_source',
+    'researcher-2',
+    '2026-12-31',
+    'The year before had {a}. No second source',
+  )
+    .own()
+    .with(['value', 'off', 'year', 'compared', 'a'], {
+      ALB: [0.603, 1.5, 2021, 0.594, '0.60'],
+      AZE: [0.5, -4.5, 2021, 0.523, '0.50'],
+      BIH: [0.497, 6.2, 2023, 0.468, '0.50'],
+      CHN: [0.424, -0.6, 2021, 0.427, 0.42],
+      KAZ: [0.246, 3, 2020, 0.238, 0.25],
+      KGZ: [0.158, 27.7, 2020, 0.124, 0.16],
+      MNE: [0.533, -29.1, 2019, 0.751, 0.53],
+      NIC: [0.665, 20, 2013, 0.554, 0.66],
+      QAT: [0.09, 3.5, 2020, 0.087, 0.09],
+      RUS: [0.298, 12.8, 2019, 0.264, '0.30'],
+      RWA: [0.095, 28, 2023, 0.074, '0.10'],
+      TJK: [0.599, 8, 2018, 0.555, '0.60'],
+      UZB: [0.372, 7.9, 2021, 0.345, 0.37],
+      ZMB: [0.715, 37.6, 2023, 0.52, 0.72],
+    }),
+  check(
     'source_reread',
     'no_second_source',
     'researcher-2',
@@ -137,4 +161,13 @@ export const lowestPay: readonly Check[] = [
   check('range', 'no_second_source', 'researcher-2', '2026-12-30', 'From 0 to 1').of({
     'CZE HUN ISR JPN KOR NZL POL ROU SVK': 'whole',
   }),
+  check(
+    'range',
+    'no_second_source',
+    'researcher-2',
+    '2026-12-31',
+    'One year only. No second source',
+  )
+    .own()
+    .of({ MKD: 'whole' }),
 ];

@@ -17,11 +17,14 @@ import { sumOf } from '../numbers';
 import { partPaid } from '../benefitsNow';
 import { beginOpenDoors } from '../openDoors';
 import { beginCareInRun } from '../careBought';
+import { buildingsLack, madeByPeople } from '../buildingsStandOf';
 import { childCareLacks, childCareOf } from '../childCareOf';
 import { PASSED_WITHIN } from '../money';
 import { beginOwnIncome } from '../ownIncome';
 import { employedOf, splitOwnWork } from '../ownWork';
 import { readRules } from '../rules';
+import { beginStateActs } from '../stateActs';
+import { stateAnswersLack, stateAnswersOf } from '../stateAnswersOf';
 import { higherBy } from '../taxation';
 import type { Abroad, Probe } from '../simulation';
 import type { Start } from '../start';
@@ -155,9 +158,24 @@ export function settingOf(given: Given) {
   if (probe?.newRules?.hiring && doors) {
     throw new Error('Hiring where customers wait does not know yet who comes with a new place');
   }
+  /** Under the new rules only: the part of what a kind of business makes that needs its people. */
+  const byPeople: ReadonlyMap<string, number> = probe?.newRules?.buildings
+    ? madeByPeople(country)
+    : new Map();
+  if (probe?.newRules?.buildings && byPeople.size === 0) {
+    throw new Error(
+      `${country.iso3} lacks what property makes by its people: ${buildingsLack(country).join(', ')}`,
+    );
+  }
   /** Under the new rules only: in which kinds of business one more person pays. */
   const hiring = probe?.newRules?.hiring
-    ? hiringHere(country, start, taxonomy.occupations, effects)
+    ? hiringHere(
+        country,
+        start,
+        taxonomy.occupations,
+        effects,
+        s => byPeople.get(taxonomy.sectors[s]!.id) ?? 1,
+      )
     : undefined;
   if (probe?.newRules?.hiring && !hiring) {
     throw new Error(
@@ -165,7 +183,37 @@ export function settingOf(given: Given) {
     );
   }
   const childCareMissing = probe?.newRules?.childCare ? childCareLacks(country) : undefined;
-  const stateCut = (month: number): number => (probe?.stateCut ?? 0) - (missing?.state[month] ?? 0);
+  const closes = probe?.newRules?.state;
+  const answers = closes && stateAnswersOf(country, closes);
+  if (closes && (!answers || !probe?.newRules?.rate)) {
+    throw new Error(
+      `${country.iso3} lacks what the state's answer goes by: ${stateAnswersLack(country).join(', ') || 'what lenders expect of the rate'}`,
+    );
+  }
+  /** Under the new rules only: a state that closes its books. */
+  const stateActs = answers
+    ? beginStateActs({
+        here: answers,
+        takes: { pay: atStart.taxOnPay, profits: start.taxes.profit },
+        spends: {
+          people: atStart.base.welfareCost,
+          // Of all it spends without interest, what it buys and what its staff earns. What it pays companies is no lever yet.
+          buys: Math.max(0, start.state),
+        },
+        years: factOf(country, 'debt_maturity')?.value ?? 1,
+      })
+    : undefined;
+  const cutOutside = (month: number): number =>
+    (probe?.stateCut ?? 0) - (missing?.state[month] ?? 0);
+  const stateCut = stateActs
+    ? (month: number): number => cutOutside(month) + stateActs.buysLess() / gdp0
+    : cutOutside;
+  /** What moves from outside and what the state does itself, together. */
+  const withAnswer = (
+    outside: ((month: number) => number) | undefined,
+    own: (() => number) | undefined,
+  ): ((month: number) => number) | undefined =>
+    own ? month => (outside?.(month) ?? 0) + own() : outside;
   const lasting = probe?.newRules?.lasting;
   /** Of a dollar that lasts, what people spend. Under the new rules only. */
   const spentOfLasting = lasting && ofLastingDollar(lasting, atStart.partSpent());
@@ -222,9 +270,12 @@ export function settingOf(given: Given) {
     kept,
     missing,
     stateCut,
-    benefitsPart: partPaid(probe?.benefitsLower),
-    payTaxHigher: higherBy(probe?.taxesHigher?.pay),
-    profitTaxHigher: higherBy(probe?.taxesHigher?.profits),
+    stateActs,
+    /** How fast the country grows without the shock, where the state goes by it. */
+    stateGrows: answers?.grows,
+    benefitsPart: partPaid(withAnswer(probe?.benefitsLower, stateActs?.benefitsLower)),
+    payTaxHigher: higherBy(withAnswer(probe?.taxesHigher?.pay, stateActs?.payTaxHigher)),
+    profitTaxHigher: higherBy(withAnswer(probe?.taxesHigher?.profits, stateActs?.profitTaxHigher)),
     spentOfLasting,
     ownersSpending,
     loansHere,
@@ -232,11 +283,14 @@ export function settingOf(given: Given) {
     ofLasting: spentOfLasting?.workers,
     employed,
     ownPay,
+    /** Kinds of business in which everybody is taken to earn the same, since their accounts contradict each other. */
+    ownAlike: taxonomy.sectors.flatMap(({ id }, s) => (ownWork?.[s]?.alike ? [id] : [])),
     ownIncome,
     doors,
     hiring,
     childCare,
     childCareMissing,
+    byPeople,
     alone,
   };
 }

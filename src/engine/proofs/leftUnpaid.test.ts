@@ -1,0 +1,178 @@
+/** Who loses what when a place closes. Rule and equations: docs/model/closing.md, LU1 to LU8. */
+import { describe, expect, it } from 'vitest';
+import { debtsByKind, lossesOf, monthsByLaw, unpaidOf, type OwedByKind } from '../model/leftUnpaid';
+import { beginOpenPlaces, type OpenPlacesNow, type PlaceKind } from '../model/openPlaces';
+import { random } from '../random';
+
+const SEED = 20261231;
+interface Drawn {
+  readonly seen: string;
+  readonly kind: PlaceKind;
+  readonly owed: OwedByKind;
+}
+/** Kinds of business by chance, and what their places owe, in billions of dollars. */
+function drawn(count: number): Drawn[] {
+  const draw = random(SEED);
+  const between = (low: number, high: number): number => low + draw() * (high - low);
+  return Array.from({ length: count }, (_, k) => {
+    const [followsSales, rent, left] = [between(0.1, 0.6), between(0.02, 0.2), between(0.05, 0.2)];
+    const closing = between(0.04, 0.15);
+    const kind: PlaceKind = {
+      costs: {
+        followsSales,
+        rent,
+        endsWithDoor: 1 - followsSales - rent - left,
+        debts: between(0, left),
+      },
+      leaseYears: between(1, 10),
+      reserves: between(0.05, 0.5),
+      closing,
+      otherReasons: closing * between(0, 0.7),
+      newLuck: between(0.1, 0.3),
+      lasts: between(0.5, 0.75),
+      buildMonths: between(6, 37),
+      asked: between(0.05, 0.15),
+    };
+    const sales = between(1, 1000) * 1e9;
+    const owed: OwedByKind = {
+      sales,
+      debts: sales * between(0, 2),
+      staffPay: sales * between(0.1, 0.6),
+      smallestStaff: between(0.15, 0.65),
+      lawMonths: between(0, 9),
+    };
+    return { seen: `seed ${SEED}, case ${k}: ${JSON.stringify({ kind, owed })}`, kind, owed };
+  });
+}
+/** Months of a kind whose customers are a part of those at the start. */
+function follow(kind: PlaceKind, months: number, customers: number): OpenPlacesNow[] {
+  const places = beginOpenPlaces(kind);
+  let expected = 1;
+  return Array.from({ length: months }, () => {
+    expected += (customers - expected) / 37;
+    const dearer = { followsSales: 1, endsWithDoor: 1, rent: 1, debts: 1 };
+    return places.step({ customers, expected, price: 1, dearer, setUp: 1 });
+  });
+}
+const FIRST = ['staff', 'lenders'] as const;
+
+describe('who loses what when a place closes', () => {
+  // Accounting: whatever isn't paid somebody loses, whoever is paid first.
+  it('LU1 what was owed is what the things bring and what staff, lenders and the landlord lose', () => {
+    for (const { kind, owed, seen } of drawn(40)) {
+      for (const now of follow(kind, 24, 0.7)) {
+        const unpaid = unpaidOf(owed, now);
+        for (const first of FIRST) {
+          const { things, lenders, staff, landlord } = lossesOf(unpaid, 0.4, first);
+          const all = unpaid.closed + unpaid.staff + unpaid.landlord;
+          expect((things + lenders + staff + landlord) / all, seen).toBeCloseTo(1, 12);
+          expect(Math.min(things, lenders, staff, landlord), seen).toBeGreaterThanOrEqual(0);
+          expect(lenders / unpaid.closed, seen).toBeCloseTo(0.4, 12);
+        }
+      }
+    }
+  });
+
+  // By the order: who comes later gets nothing while somebody before them lacks something.
+  it('LU2 whoever is paid later gets nothing as long as somebody before them loses', () => {
+    for (const { kind, owed, seen } of drawn(20)) {
+      const unpaid = unpaidOf(owed, follow(kind, 12, 0.8).at(-1)!);
+      expect(lossesOf(unpaid, 0.4, 'staff').staff, seen).toBe(0);
+      expect(lossesOf(unpaid, 0.4, 'lenders').staff, seen).toBe(unpaid.staff);
+      for (const first of FIRST) {
+        expect(lossesOf(unpaid, 0.4, first).landlord, seen).toBe(unpaid.landlord);
+      }
+    }
+  });
+
+  // Theory: at rest the same happens every month, so a country without a shock has no more unpaid than in any month.
+  it('LU3 without a shock each month leaves as much unpaid as the first', () => {
+    for (const { kind, owed, seen } of drawn(40)) {
+      const [first, ...later] = follow(kind, 60, 1).map(now => unpaidOf(owed, now));
+      for (const now of later) {
+        for (const who of ['closed', 'runOn', 'staff', 'landlord'] as const) {
+          expect(Math.abs(now[who] - first![who]), `${who}, ${seen}`).toBeLessThan(
+            1e-9 * owed.sales,
+          );
+        }
+      }
+    }
+  });
+
+  // Accounting: only who works in a place when its money ends is owed anything there. Who shut before has let them go before.
+  it('LU4 staff are owed for places that were open until their money was gone, and for no others', () => {
+    for (const { kind, seen } of drawn(40)) {
+      for (const customers of [1, 0.9, 0.5]) {
+        for (const { withStaff, closed } of follow(kind, 24, customers)) {
+          expect(withStaff.places, seen).toBeGreaterThanOrEqual(0);
+          expect(withStaff.places, seen).toBeLessThanOrEqual(closed.money * (1 + 1e-12));
+          // They were about to close, so none of them sold as much as places do on average.
+          expect(withStaff.sold, seen).toBeLessThanOrEqual(withStaff.places);
+        }
+      }
+      // With no customer at all every place is shut, so nobody is left who could lose the pay.
+      const { withStaff, closed } = follow(kind, 6, 0).at(-1)!;
+      expect(closed.money, seen).toBeGreaterThan(0);
+      expect(withStaff.places, seen).toBe(0);
+    }
+  });
+
+  // Theory: fewer customers, more places without money, in the first two years and after the first months.
+  it('LU5 the more customers stay away, the more lenders lose', () => {
+    for (const { kind, owed, seen } of drawn(40)) {
+      const lose = [1, 0.9, 0.7].map(customers =>
+        follow(kind, 24, customers)
+          .map(now => unpaidOf(owed, now))
+          .reduce((sum, { closed, runOn }) => sum + closed + runOn, 0),
+      );
+      expect(lose[1]!, seen).toBeGreaterThan(lose[0]!);
+      expect(lose[2]!, seen).toBeGreaterThan(lose[1]!);
+    }
+  });
+
+  it('LU6 where the law gives nothing in a layoff, staff lose nothing', () => {
+    for (const { kind, owed } of drawn(5)) {
+      const now = follow(kind, 12, 0.7).at(-1)!;
+      expect(unpaidOf({ ...owed, lawMonths: 0 }, now).staff).toBe(0);
+    }
+  });
+
+  it('LU7 what all kinds owe together is what companies owe', () => {
+    const draw = random(SEED);
+    const interest = Array.from({ length: 33 }, () => draw());
+    const debts = debtsByKind(5e12, interest);
+    expect(debts.reduce((sum, one) => sum + one, 0) / 5e12).toBeCloseTo(1, 12);
+    expect(debts[0]! / debts[1]!).toBeCloseTo(interest[0]! / interest[1]!, 12);
+  });
+
+  it('LU8 months by law go through what the law gives after 1, 5 and 10 years', () => {
+    const law = [1, 3, 8] as const;
+    expect([0, 1, 5, 10, 30].map(years => monthsByLaw(years, law))).toEqual([1, 1, 3, 8, 8]);
+    expect(monthsByLaw(3, law)).toBe(2);
+  });
+
+  // Theory: an owner bridges a bad year as long as the place is worth more than what is missing. Where places differ only by their years and
+  // the usual one pays all it owes, nobody who can pay staff and rent fails a loan.
+  it('LU14 who pays all debts over good and bad years fails no loan in a bad one', () => {
+    for (const { kind, owed, seen } of drawn(20)) {
+      const { followsSales, endsWithDoor, rent } = kind.costs;
+      const debts = 0.3 * (1 - followsSales - endsWithDoor - rent);
+      const only = { ...kind, costs: { ...kind.costs, debts }, lasts: 0.001, newLuck: 0.001 };
+      const { closed, runOn } = unpaidOf(owed, follow(only, 1, 1)[0]!);
+      expect(runOn, seen).toBeLessThan(0.001 * (closed + owed.debts / 12));
+    }
+  });
+
+  // Accounting: what a place can't bear is written off once. After that only a place that is new, or whose luck has changed, can fail a loan.
+  it('LU15 no loan fails again and again: at rest no more fail than places that open or change their luck', () => {
+    for (const { kind, owed, seen } of drawn(40)) {
+      const now = follow({ ...kind, newLuck: 0.02 }, 1, 1)[0]!;
+      const { runOn, writtenDown } = now.debtsFail;
+      expect(writtenDown, seen).toBeLessThanOrEqual(runOn);
+      // Some owe less than others, so a loan that fails is a slightly larger part of all debts than its place is of all places.
+      const come = (now.opened + (now.leased * 0.02) / 12) / now.leased;
+      expect(runOn, seen).toBeLessThan(come);
+      expect(unpaidOf(owed, now).runOn, seen).toBeCloseTo(owed.debts * runOn, 3);
+    }
+  });
+});

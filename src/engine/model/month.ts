@@ -24,7 +24,7 @@ export interface Stages {
   /** Jobs that end or open: drawn, after last month's sales, and because pay fell. */
   loseJobs(month: number): void;
   /** Who applies where. Returns the chance that someone else's place comes free. */
-  fillOpenings(): number;
+  fillOpenings(month: number): number;
   findWork(turnover: number): void;
   /** Benefits run out, people give up, fall ill, turn to crime or die early. */
   leaveOrWait(month: number): void;
@@ -55,7 +55,7 @@ export interface Stages {
 export function runMonth(month: number, stages: Stages): void {
   stages.answer(month);
   stages.loseJobs(month);
-  const turnover = stages.fillOpenings();
+  const turnover = stages.fillOpenings(month);
   stages.findWork(turnover * stages.effort());
   stages.leaveOrWait(month);
   stages.closePeople(month);

@@ -142,13 +142,21 @@ describe('what people earn who work for themselves, in a run', () => {
       const [one, theirs] = await Promise.all(
         BUYERS.map(buyers => runOf(machinesOn(where, 0.05), undefined, rules(buyers))),
       );
-      const { own, sectors, gdp } = await alone(where, 'one price');
-      const sold = Array.from(sectors.sales, sales => sales * gdp);
-      const gain = sumOf(own.forBuyers(sold)) / sumOf(sold) - 1;
+      const { own, sectors, split } = await alone(where, 'one price');
+      // Machines save the pay of employees, so places are weighed by it: builders in India pay few, as nine in ten of them work alone.
+      const saves = split.map(({ ofPay }, s) =>
+        GROUP_IDS.reduce((sum, _, g) => {
+          const at = s * GROUP_IDS.length + g;
+          return sum + sectors.jobs[at]! * sectors.pay[at]! * (1 - ofPay);
+        }, 0),
+      );
+      const gain = sumOf(own.forBuyers(saves)) / sumOf(saves) - 1;
       for (const month of [3, 12]) {
         const [more, less] = [one!, theirs!].map(({ money }) => 1 - money!.costLevel[month]!);
-        // Households don't buy from all kinds by what these sell, so at least half of it has to show.
-        expect(more! / less! - 1, `${where}, month ${month}`).toBeGreaterThan(gain / 2);
+        // Households don't buy from all kinds alike, so it isn't exact. Three tenths off either way is judgement.
+        const shows = (more! / less! - 1) / gain;
+        expect(shows, `${where}, month ${month}`).toBeGreaterThan(0.7);
+        expect(shows, `${where}, month ${month}`).toBeLessThan(1.3);
       }
       const country = await library.country(where);
       const [now, before] = [

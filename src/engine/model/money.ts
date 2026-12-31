@@ -388,6 +388,7 @@ function moving(
       goods: outputGap,
       byHired: 0,
       byLetGo: 0,
+      waiting: 0,
       hires: false,
       perPerson: 1,
     };

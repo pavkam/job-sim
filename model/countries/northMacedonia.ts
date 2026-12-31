@@ -133,6 +133,7 @@ export const northMacedonia = countryModel({
     bornAbroadByGroup: estimatedBy(method.migrantsByGroup),
     withoutCitizenshipByGroup: estimatedBy(method.migrantsByGroup),
     ageWithoutCitizenship: estimatedBy(method.noncitizenAge),
+    lowestPay: estimatedBy(method.minimumFromAverage),
     fullTimeHours: by.work.fullTimeHours.of(1.005, 2025, {
       at: 'lfsa_ewhuis, MK, 2025, employees, all occupations: full-time 40.7 over all 40.5 hours',
     }),

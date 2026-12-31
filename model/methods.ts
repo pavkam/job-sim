@@ -5153,6 +5153,20 @@ export const migrantsPermits: Method = {
     ],
   },
 };
+export const minimumFromAverage: Method = {
+  id: 'm_minimum_from_average',
+  title: 'The minimum wage against the pay in the middle, from average pay',
+  explanation:
+    'The ILO publishes the legal minimum for a month and average pay for a month, but not the pay of the employee in the middle. So we take average pay times the part that middle pay is of it in our own records.\n\nHow far off it can be\nTried on 29 countries where the OECD publishes the answer, half are off by less than 15% and nine in ten by less than 44%.\n\nWhat we left out\nMinimums in another money than average pay, for some branches or towns only, or without a word on whom they hold for. Ratios that changed by more than a half from one year to the next.',
+  formula: 'ratio = minimum wage / (average pay x middle pay over average pay)',
+  inputs: ['pay_median', 'minimum_wage_to_middle_pay'],
+  maths: {
+    tex: String.raw`r = \frac{M}{A\, \mu}`,
+    where: [
+      'r: minimum wage over middle pay; M: legal minimum for a month; A: average pay for a month; μ: middle pay over average pay',
+    ],
+  },
+};
 export const netMigrationRate: Method = {
   id: 'm_net_migration_rate',
   title: 'How many more people come than go, each year',

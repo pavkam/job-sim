@@ -55,10 +55,13 @@ Who decides by what: **the doors** shut by this year's sales, $a + e$. **The lea
 | It earns | What happens | Who loses |
 | --- | --- | --- |
 | more than its debts ask | it goes on | nobody |
-| less than its debts ask, but $b \ge 0$ | when its money is gone it can't pay. A new owner runs it, and the staff stay | the owner, and the lender a part |
+| less than its debts ask this year, but enough over good and bad years | the owner puts money in or the lender waits, since the place is worth more than what is missing | nobody |
+| less than its debts ask over good and bad years, but $b \ge 0$ | when its money is gone it can't pay. A new owner runs it, and the staff stay | the owner, and the lender what the place can't bear |
 | $b < 0$ | rule 2 | the owner, the lender, the landlord until somebody else rents, the staff their notice and what the law gives them, if money is left |
 
-The new owner owes as much as others of that kind do. That is an assumption: it keeps all places of a kind alike.
+The new owner owes what the place can bear, no more, until its luck changes. So a loan fails once, and what is written off is what the place doesn't earn. Who gets new luck borrows like the others again. That is an assumption.
+
+Staff and landlords don't wait like that: their money buys the next month. So a place below that line closes when its money is gone, however good its other years.
 
 So bad loans are a result. In 874 the spread is set so that today's bad loans come out. That number becomes a test.
 
@@ -87,7 +90,7 @@ Places open, % against the start. With $v$ 0.20, $s$ 0.55, $r$ 0.15, $d$ 0.04, l
 - **Each place goes in one step, and at first a country isn't in proportion either.** Three times the fall, 30% and not 10%, shuts far more than three times as many places in the first month: 9%, not next to none.
 - **It comes back slowly.** Half a year after the customers are back, two thirds of the shut places are still missing: their leases or their money ended.
 - **Which luck lasts matters little for how many close.** From $\delta$ 0.1 to 0.3 the first two years move by a tenth of a point. If all luck lasted, 7.3% would be gone after a year with 10% fewer customers, and not 6.7%.
-- **Debts fail with the places.** In a normal year 6% of them, from 5 to 8% over the range of $R$, with 30% fewer customers 48%. The first number is the test against bad loans.
+- **Debts fail with the places.** In a normal year 4% of them, whatever $R$ is in its range, four fifths of that where the place closes. With 30% fewer customers 35% in the first year, all where places close. Until 2026-12-31 the first number was 6%: one bad year failed the loan, and the same place failed month after month. The first number is the test against bad loans, see [below](#who-loses-what-nobody-pays).
 - **Who loses money, by kind: a test that nothing was set by.** [A trial](../../scripts/docs/losing_trial.mjs) takes the costs, the closings, their reasons and the cash of 22 kinds in the United States and asks how many should have no profit after interest and wear. The tax records say how many had none. Two things aren't known by kind, so both ends are run: how much staff a place can't do without, 14 or 63%, and whether the other costs follow sales or run on.
 
   | | If most costs follow sales | If most run on | Tax records |
@@ -143,7 +146,7 @@ CL1 to CL15, with drawn kinds of business, all but the sixth in [one file](../..
 5. A small shock twice as large does twice as much. Finer steps of luck change no answer by more than a fiftieth of the shock. The good and bad years need no steps: they are worked out exactly.
 6. A country twice as large has twice the places, each as large as before. This holds by the form: the function is given no size.
 7. Shut for a month and the customers back: the same places open again, less those whose lease or money ended.
-8. Every dollar has somebody who gets it, and unpaid rent somebody who loses it, until that lease ends. A normal month shows just the accounts that went in. After five years with no customer at all the places come back. *Not covered yet:* who loses the debts and the notice pay of a place that closes. The function says which part of the debts fail. How many dollars lenders lose and what the law gives the staff come with 874 and the tie-in, and need a proof there.
+8. Every dollar has somebody who gets it, and unpaid rent somebody who loses it, until that lease ends. A normal month shows just the accounts that went in. After five years with no customer at all the places come back. Who loses the debts and the notice pay of a place that closes is proved [below](#who-loses-what-nobody-pays).
 9. All costs and all prices twice as high: nothing changes.
 10. Dearer staff, rent or building: fewer places for the same customers, and cheaper ones more.
 11. Who earns staff and rent is never closed for debts.
@@ -157,6 +160,45 @@ Before the engine's function there was a simpler trial, written apart from it. W
 **How exact it is.** Places stand on 100 steps of luck, a hundredth of a spread wide where a lease isn't renewed any more, and wider further off. With steps of one width a shock of 1% was a third too large after two years, since a wide step mixed who leaves with who stays, month after month.
 
 **Where it stops.** Some facts can't be true together: with leases of 15 years and money for months, a quarter of the places can't close in a normal year. That is an error and not a guess. Of 300 kinds drawn well beyond what research found, fewer than 10 are refused, all where nearly half of the places would have to lose money in a normal year. Whoever ties this in checks every kind in every country.
+
+## Who loses what nobody pays
+
+A run tells, in dollars of the month, what places can't pay whose money is gone ([leftUnpaid.ts](../../src/engine/model/leftUnpaid.ts), `Run.places.unpaid`). Only the sums: they go nowhere yet. The bank's books get them with 874.
+
+| To | What | From which facts |
+| --- | --- | --- |
+| lenders | all that a closed place owes, and all that a place owes which a new owner runs on, with the part of it that the place can't bear and lenders write off | `company_debt`, shared out by the interest that each kind pays, so at one rate for all |
+| staff | pay through the notice and on top of it, for those who worked there when the money ended | `notice_months`, `severance_months` and how long people stay in a job, `job_tenure_years` |
+| the landlord | the rent of leases that still run | `company_cost_rent` |
+
+- **It is what was owed, not what is lost.** What the things of the place bring isn't taken off. Nobody has published by country what comes back, and who is paid first. So two orders are worked out side by side: staff first, or lenders first. The landlord comes last in both.
+- **Whose lease ends, or who stops for reasons of their own, pays everybody.** That is an assumption.
+- **Where a fact is missing that sum isn't there.** How long people stay in a job is known for 34 countries. It isn't asked for where the law gives everybody the same: in the United States nothing.
+- **Left out:** pay for work already done, places that the shock itself takes, people without a contract, whom no law reaches.
+
+**The test against bad loans fails.** In a normal year this much of what companies owe can't be paid:
+
+| | Closed places | Run on by a new owner | Together | Bad loans of banks |
+| --- | --- | --- | --- | --- |
+| United States | 2.9% | 1.7% | 4.6% | 1.0% |
+| Germany | 2.1% | 1.1% | 3.2% | 1.9% |
+| France | 3.3% | 1.7% | 4.9% | 2.1% |
+| United Kingdom | 3.7% | 1.6% | 5.3% | 0.9% |
+| Japan | 3.1% | 1.5% | 4.5% | 1.2% |
+| Brazil | 4.5% | 0.9% | 5.4% | 3.9% |
+| India | 3.3% | 1.0% | 4.3% | 2.1% |
+
+The two aren't the same thing. Bad loans are what stands in the books on one day, all borrowers together, and ours is what fails in a year. But up to six times as much isn't explained by that. What we think is missing: every place of a kind owes the same here for each dollar that it sells, and large companies probably owe most of it and close far less often. Research looks for closings and debts by size. Until then nothing here goes into the bank's books, and no number is set so that the two agree.
+
+**Proofs**, LU1 to LU8, LU14 and LU15 for [drawn kinds](../../src/engine/proofs/leftUnpaid.test.ts), LU9 to LU13 for [whole runs](../../src/engine/proofs/leftUnpaidHere.test.ts):
+
+- What was owed is what the things bring and what staff, lenders and the landlord lose (LU1). Whoever comes later gets nothing while somebody before them loses (LU2).
+- Without a shock every month leaves as much unpaid as the first (LU3), also in a whole run (LU9). With fewer customers lenders lose more (LU5), and where machines take work as well (LU10).
+- Only staff of a place that was open to the end are owed anything there (LU4), and nothing where the law gives nothing (LU6).
+- All kinds together owe what companies owe (LU7), and child care apart owes with the rest what the whole kind owes (LU11).
+- Months by law go through what the law gives after 1, 5 and 10 years (LU8). How long people stay counts only where that differs (LU13).
+- A sum whose fact is missing isn't told, and nothing else changes (LU12).
+- Who pays all debts over good and bad years fails no loan in a bad one (LU14). At rest no more loans fail than places open or change their luck (LU15).
 
 ## What I expect
 

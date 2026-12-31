@@ -1,6 +1,6 @@
 # What the state does with money it saves or lacks
 
-**A design.** Its rule stands alone in [stateAnswers.ts](../../src/engine/model/stateAnswers.ts) with [its proofs](../../src/engine/proofs/stateAnswers.test.ts), and no run uses it yet (task 877). The order in which a state pays for a loss (its fund, its lenders, itself), how much and how fast is in [state_saves.md](../research/state_saves.md). This page adds what the law says when interest falls, who gets the money, and Brazil's own rule.
+**A design.** Its rule stands alone in [stateAnswers.ts](../../src/engine/model/stateAnswers.ts) with [its proofs](../../src/engine/proofs/stateAnswers.test.ts), and a run uses it behind a switch, off in the app ([how it is tied in](equations.md#a-state-that-answers)). The order in which a state pays for a loss (its fund, its lenders, itself), how much and how fast is in [state_saves.md](../research/state_saves.md). This page adds what the law says when interest falls, who gets the money, and Brazil's own rule.
 
 ## First the law: does its limit count interest?
 
@@ -85,9 +85,8 @@ By law none of it comes back as spending or as lower taxes while the target bind
 6. Norway and Romania come out different, for the reasons on [the page of the rule](../research/state_saves.md).
 7. **Tests, never sources:** states saved 0.034 for each point of debt, and 0.57 of last year's saving carried over.
 
-**Where they stand.** The rule alone passes 1, 3, 4, 5 and the sums of 2, for a hundred drawn states each. With a loss $L$ that stays, learned over $l$ months and closed over $h$, and interest above growth of $r$ a year, a state ends up owing $L\,(l + h - 2) / (12 - (h - 1)\,r)$ more, and its books close. **Neither passed nor failed yet:**
+**Where they stand.** The rule alone passes 1, 3, 4, 5 and the sums of 2, for a hundred drawn states each. With a loss $L$ that stays, learned over $l$ months and closed over $h$, and interest above growth of $r$ a year, a state ends up owing $L\,(l + h - 2) / (12 - (h - 1)\,r)$ more, and its books close. That each dollar has a receiver, the second half of 2, holds in a run ([SM1, TX1, TX2](equations.md#when-the-state-changes-what-it-pays)), and there its debt comes to rest (SA2). **Neither passed nor failed yet:**
 
-- That each dollar has a receiver (the second half of 2). Only a run can show it.
 - 6 and 7. They need countries.
 - How far each state stands from its limits at the start. The rule takes it as given, and we know it for no country yet.
 
@@ -95,16 +94,16 @@ By law none of it comes back as spending or as lower taxes while the target bind
 
 - **The news of the month before.** The books of the state close last in a month, so it answers a month late.
 - **Interest net of the central bank:** what the state pays its own central bank comes back to it.
-- **Interest that lasts:** its debt times the move that lenders still expect once all loans of today have come due. With loans of $T$ years and an average move $m(T)$ over $T$ years, that is $2\,m(2T) - m(T)$. It is 0 where the rate is expected back by then.
+- **Interest that lasts:** of what the state saves or pays more today, the part that lenders still expect once all loans of today have come due. With loans of $T$ years and an average move $m(T)$ over $T$ years, that is $(2\,m(2T) - m(T)) / m(T)$, from 0 to 1. It is 0 where the rate is expected back by then. What loans that still run will save later isn't counted before it is there.
 - **Interest that growth doesn't cover:** added debt times the rate less `trend_growth_real`, less what prices wear away.
 - **What it pays more** holds benefits, care and police. Help that the user of the app chose counts too: somebody has to pay for it. A bank saved once is new debt.
 - **Its own answer stays out of the taxes it lost.** What its cuts do to jobs, and so to taxes, is real and stays in.
 
-Two things a run can't do yet: change benefits during a run, and change a tax during a run so that those who pay it have less to spend.
+One thing a run can't do yet: change a tax on what is sold, on imports or on homes, so that those who pay it have less to spend.
 
 ## What I expect
 
-No run exists. In "AI stops improving", with everything else as today, against a state that never answers:
+Written before any run. In "AI stops improving", with everything else as today, against a state that never answers:
 
 - **United States:** the state lacks far more than it saves, so it cuts and taxes. GDP ends lower, and the state's debt rises by much less than it does today (from 124 to 252% of GDP).
 - **With owners who [pile up money](workplaces.md#rule-2-every-dollar-of-profit-goes-to-somebody):** worse than without this rule. A state that closes its books is one borrower less for what they save, so GDP falls until they save less. With owners who spend it all this doesn't happen.

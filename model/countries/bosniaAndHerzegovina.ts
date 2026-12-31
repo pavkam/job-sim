@@ -102,6 +102,7 @@ export const bosniaAndHerzegovina = countryModel({
     bornAbroadByGroup: estimatedBy(method.migrantsByGroup),
     withoutCitizenshipByGroup: estimatedBy(method.migrantsByGroup),
     ageWithoutCitizenship: estimatedBy(method.noncitizenAge),
+    lowestPay: estimatedBy(method.minimumFromAverage),
     fullTimeHours: by.work.fullTimeHours.of(1.002, 2025, {
       at: 'lfsa_ewhuis, BA, 2025, employees, all occupations: full-time 41.6 over all 41.5 hours',
     }),

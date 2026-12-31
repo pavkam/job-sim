@@ -498,6 +498,11 @@ export function beginLabour(input: LabourInput) {
   const looking = zeros();
   const stillLooking = zeros();
   const applicants = zeros();
+  /** For who reads the run (payBeside.ts): who looks for work at the start of a month, by their old group, and the places filled in it. */
+  const market = {
+    seeking: GROUP_IDS.map(() => new Float64Array(months + 1)),
+    filled: GROUP_IDS.map(() => new Float64Array(months + 1)),
+  };
   const fromPool = zeros();
   const payOfNew = zeros();
   const vacancies = zeros();
@@ -676,7 +681,7 @@ export function beginLabour(input: LabourInput) {
   }
 
   /** Who applies where, and how many openings are filled from which side. Returns the chance that someone else's place comes free. */
-  function fillOpenings(): number {
+  function fillOpenings(month: number): number {
     applicants.fill(0);
     for (let g = 0; g < GROUPS; g++) {
       let count = 0;
@@ -703,6 +708,10 @@ export function beginLabour(input: LabourInput) {
       const back = Math.min(vacancies[h]!, looks);
       const rest = Math.max(0, looks + finding * beforeShock - back);
       const drawn = Math.min(open[h]!, rest);
+      market.seeking[h]![month] = looking[h]! + informal[h]! + beforeShock;
+      // What changes hands as in normal times comes on top of what is new.
+      market.filled[h]![month] =
+        back + drawn + (finding * unemployed0 * effort * jobs[h]!) / working0;
       const everyone = shocked + beforeShock;
       const partPool = everyone > 0 ? applicants[h]! / everyone : 0;
       const partInformal = everyone > 0 ? informal[h]! / everyone : 0;
@@ -1698,6 +1707,7 @@ export function beginLabour(input: LabourInput) {
     answer,
     loseJobs,
     fillOpenings,
+    market,
     findWork,
     leaveOrWait,
     movePay,

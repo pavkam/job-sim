@@ -49,6 +49,9 @@ We wrote the test and what counts as passed down before we calculated. In 19 cou
 - All 19 are on the right side of one half.
 - It is more often too high than too low. People who paid back or changed to a fixed rate early are still counted as they signed.
 
+## A second look
+Somebody who had not entered the numbers worked them out again, with each month counted by the money lent in it, where the sum above counts all months the same (`scripts/data/check_loans_by_years.mjs`). On the 19 known countries that is as good: 8 points off on average. For Bulgaria, Czechia, Denmark and Slovakia it gives the same within 3 points, for Croatia 13%, Hungary 13% and Poland 53%, all within the range. **Romania is open**: 43% instead of 63%, since much more was lent in the later years, when fewer loans had a rate that moves. The second sum may be too low: it counts loans in lei only, and hardly any were made before 2013.
+
 ## What failed, so we don't fill it that way
 Our usual way takes the middle value of similar countries. We tested it, and a second one with the five countries closest in income and in loans to GDP. The mean miss in points, leaving one country out:
 

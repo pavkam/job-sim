@@ -16,9 +16,11 @@ export type StaysHome = keyof typeof STAYS_HOME;
 export interface CareNews {
   /** People at work against the start. */
   readonly atWork: number;
-  /** What is sold in social care against the start as all other spending has it, and what the state pays for each child who comes. */
+  /** What is sold in social care against the start as all other spending has it. */
   readonly sold: number;
-  readonly state: number;
+  /** How far households buy more or less of it, a part of all its sales at the start, and the state of all that it buys. */
+  readonly byHouseholds: number;
+  readonly byState: number;
 }
 
 export interface CareBought {
@@ -33,6 +35,8 @@ export interface CareBought {
   /** Places in child care that are paid for, and children who stay at home with a parent, parts of the places at the start. */
   readonly places: number;
   readonly atHome: number;
+  /** What the rest of social care sells, against its start. */
+  readonly rest: number;
 }
 
 /** The rule in a run: a month at a time, and what it told. */
@@ -40,8 +44,8 @@ export interface CareInRun {
   readonly care: ChildCareHere;
   readonly sector: number;
   step(month: number, news: CareNews): CareBought;
-  /** Last month: what social care sold as all other spending has it, and the places in child care that were paid for. */
-  now(): { readonly sold: number; readonly places: number };
+  /** Last month: what the rest of social care sold, and the places in child care that were paid for, against the start. */
+  now(): { readonly rest: number; readonly places: number };
   /** What the state kept in a month that is done, a share of GDP at the start. */
   stateKeeps(month: number): number;
   told(until: number): { readonly places: Float64Array; readonly atHome: Float64Array };
@@ -54,14 +58,14 @@ export function beginCareInRun(
   const places = new Float64Array(setup.months + 1).fill(1);
   const atHome = new Float64Array(setup.months + 1);
   const kept = new Float64Array(setup.months + 1);
-  let last = { sold: 1, places: 1 };
+  let last = { rest: 1, places: 1 };
   return {
     care: setup.care,
     sector: setup.sector,
     now: () => last,
     step(month, news) {
       const now = bought(news);
-      last = { sold: news.sold, places: now.places };
+      last = { rest: now.rest, places: now.places };
       places[month] = now.places;
       atHome[month] = now.atHome;
       kept[month] = now.stateKeeps;
@@ -78,7 +82,7 @@ export function beginCareBought(setup: {
   /** The place of social care among the kinds of business. */
   readonly sector: number;
   readonly start: Pick<Start, 'byBuyer' | 'gdp'> & {
-    readonly sectors: Pick<Start['sectors'], 'sales' | 'behind'>;
+    readonly sectors: Pick<Start['sectors'], 'sales' | 'behind' | 'sold'>;
   };
 }): (news: CareNews) => CareBought {
   const { care, sector, start } = setup;
@@ -92,29 +96,43 @@ export function beginCareBought(setup: {
   const byCare = sectors.behind(
     Array.from(sectors.sales, (sales, s) => (s === sector ? 1 / sales : 0)),
   );
+  /** The part of all that social care sells which a buyer pays for, with what places there buy from each other for it. */
+  const partOf = (buyer: 'households' | 'state'): number =>
+    sectors.behind(Array.from(sectors.sold[buyer], (part, s) => (s === sector ? part : 0)))[
+      sector
+    ]!;
+  const byHouseholds0 = partOf('households');
+  // The state may pay for a place without buying it, by giving money to families. What it saves on what it buys doesn't touch that part.
+  const cuts = care.statePays > 0 ? Math.min(1, partOf('state') / care.statePays) : 0;
   /** What is spent on child care at the start, a share of GDP: what its sales come from. */
   const spent0 = care.sales / byCare[sector]!;
   // What families buy with a dollar otherwise: what everyone does, less all of it that is social care.
   const everyone = Array.from(start.byBuyer[EVERYONE]!, move => move * gdp);
   const toCare = everyone[sector]! / byCare[sector]!;
   const otherwise = everyone.map((move, s) => (move - toCare * byCare[s]!) / (1 - toCare));
-  return ({ atWork, sold, state }) => {
+  return ({ atWork, sold, byHouseholds, byState }) => {
+    const buy = Math.max(0, 1 + (byHouseholds0 > 0 ? byHouseholds / byHouseholds0 : 0));
+    const state = Math.max(0, 1 + cuts * byState);
     const { places, atHome, paid } = need({
       jobs: { men: atWork, women: atWork, parentAlone: atWork },
       state,
       // A child needs one place. Who has more to spend buys other things with it, and nobody who did without a place begins to pay for one.
-      buy: Math.min(1, sold),
+      buy: Math.min(1, buy),
     });
+    // What child care would sell by the same spending with every child in its place, and what is left for the rest of social care.
+    const usual = (1 - care.statePays) * buy + care.statePays * state;
+    const rest = Math.max(0, (sold - care.sales * usual) / (1 - care.sales));
     // All shares of GDP. What people spend in all stays what their income says, so what child care gets more they spend less elsewhere.
-    const more = spent0 * (places - sold);
+    const more = spent0 * (places - usual);
     const stateKeeps = spent0 * (care.statePays * state - paid.state);
     const familiesMove = -more - stateKeeps;
     const others = Float64Array.from(otherwise, (move, s) =>
       s === sector ? 0 : familiesMove * move + more * byCare[s]!,
     );
     return {
-      sales: (1 - care.sales) * sold + care.sales * places,
-      jobSales: (1 - care.jobs) * sold + care.jobs * places,
+      sales: (1 - care.sales) * rest + care.sales * places,
+      jobSales: (1 - care.jobs) * rest + care.jobs * places,
+      rest,
       others,
       stateKeeps,
       familiesMove,

@@ -237,6 +237,7 @@ export function beginRun(
     finish: (until = months) =>
       finishRun({ setting, labour, households, companies, prices, jobsPerSales }, until),
     earn: run => households.earnings.finish(run.occupations),
+    market: () => labour.market,
     earnKinds: (run, month) => households.earnings.kinds(run.occupations, month),
   };
 }

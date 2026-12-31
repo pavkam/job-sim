@@ -18,6 +18,11 @@ Of the 28 countries in which the minimum lies above a whole kind of work, 24 hav
 
 That employers of informal workers pay less than the minimum is our reading. The surveys don't say it.
 
+## 15 more countries with a minimum
+`minimum_wage_to_middle_pay` now has 139 countries. For Albania, Azerbaijan, Bosnia and Herzegovina, China, Kazakhstan, Kyrgyzstan, Montenegro, Nicaragua, North Macedonia, Qatar, Russia, Rwanda, Tajikistan, Uzbekistan and Zambia the ILO has the minimum and average pay, but not the pay in the middle. We take that from average pay and our own ratio of the two (script `scripts/data/minimum_from_average.mjs`). Tried on 29 countries whose answer the OECD publishes, half are off by less than 15%, nine in ten by less than 44%. So these are rough.
+
+From 4% of average pay in Rwanda and 8% in Kyrgyzstan and Qatar to 60% in Montenegro, the only one where it lies above single occupations (five, with pay of 2014). China has no single minimum, the ILO gives that of one region. Rwanda and Kyrgyzstan look odd but are what the ILO has: 2,600 francs a month in Rwanda, where average pay is about 40,000. For 48 countries nothing usable was found: no minimum or no average pay, other money, one branch only, a ratio that jumps from year to year, or no word on whom it holds for (Malaysia). Saudi Arabia’s is for its own citizens only.
+
 ## How it was checked
 - **Informal jobs:** informal and formal employees add up to all of them, and so do the groups, in every country. No second source was read.
 - **Against Eurostat**, which asks for usual hours, not for those of one week: 308 of 313 broad groups in Europe lie within 5% of the ILO, the middle gap is 0.8%. The other five are mostly farm workers, few of whom are employees.

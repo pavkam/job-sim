@@ -10,6 +10,7 @@ import { leftForOwners, lendingOf, wherePayGoes, type BoughtAtStart } from '../a
 import { holds } from '../model/centralBank';
 import { definitionOf } from '../model/define';
 import { beginRun } from '../model/run';
+import { stateAnswersLack } from '../model/stateAnswersOf';
 import { TAXONOMY } from '../taxonomy';
 import { aiStory, apart, NEW_RULES, openProofs, spentOfLasting, told } from './cases';
 
@@ -56,8 +57,17 @@ describe.each(NEW_RULES)('the new rules, the rate $rate', newRules => {
 
   // Identity: a rate that moves changes what the state pays, and somebody gets exactly that much more or less. H16 joins all books.
   it('H16, H17b what the state pays less in interest, its lenders get less, to the dollar', async () => {
-    for (const one of await drawCases(16, 1201)) {
-      const run = await runOf(one.scenario, undefined, newRules);
+    const answers = [undefined, 'soon', 'late'] as const;
+    let answered = 0;
+    for (const [one, state] of (await drawCases(16, 1201)).flatMap(drawn =>
+      answers.map(answer => [drawn, answer] as const),
+    )) {
+      // A state that lacks a fact for its answer can't be asked for one.
+      if (state && stateAnswersLack(await library.country(one.scenario.where)).length > 0) {
+        continue;
+      }
+      answered += Number(state !== undefined);
+      const run = await runOf(one.scenario, undefined, { ...newRules, ...(state && { state }) });
       const bought = await boughtIn(one.scenario.where);
       const gdp = run.metrics.gdp.baseline;
       const m = firstMonth(run, k => {
@@ -68,8 +78,9 @@ describe.each(NEW_RULES)('the new rules, the rate $rate', newRules => {
           apart(households + state + gone, abroad, gdp) < EXACT
         );
       });
-      expect(m, told(one, `month ${m}`)).toBe(-1);
+      expect(m, told(one, `state ${state}, month ${m}`)).toBe(-1);
     }
+    expect(answered).toBeGreaterThan(9);
   });
 
   // Theory: what the bank sees and what people expect of it reach the country through its rate alone. A bank that never moves gives the
@@ -151,7 +162,7 @@ describe.each(NEW_RULES)('the new rules, the rate $rate', newRules => {
         // What the same pay buys more isn't counted, neither as had nor as spent.
         people: side(
           m => change('taxOnPay', m) - change('labourIncome', m) - change('welfareCost', m),
-          m => -by(['jobless', 'pay'], m),
+          m => -by(['jobless', 'pay', 'benefits'], m),
         ),
       };
     };

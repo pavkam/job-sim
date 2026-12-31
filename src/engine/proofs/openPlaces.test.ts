@@ -253,6 +253,8 @@ describe('businesses that shut, close and open', () => {
         },
       }));
       let behind: number | undefined;
+      // Closings are counted against the places with open doors at the start, rent against all of them.
+      const all = follow(kind, 1, () => ({}))[0]!.leased;
       for (const [m, now] of follow(kind, 48, month => news[month - 1]!).entries()) {
         const { books } = now;
         const rentPaid = books.rentDue - books.rentLost;
@@ -262,7 +264,7 @@ describe('businesses that shut, close and open', () => {
         const leases = books.rentLost / news[m]!.dearer.rent;
         if (behind !== undefined) {
           const runOn = behind * (1 - 1 / (12 * kind.leaseYears));
-          const more = kind.costs.rent * now.debtsFail.closed;
+          const more = (kind.costs.rent * now.closed.money) / all;
           expect(off(leases, runOn + more), seen).toBeLessThan(1e-9);
         }
         behind = leases;

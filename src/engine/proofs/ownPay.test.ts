@@ -56,7 +56,11 @@ describe('what people earn who work for themselves', () => {
       const { sectors, gdp } = await startOf(country);
       const { ownWork, metrics } = await runOf(emptyScenario(where, 2027, 2027), country, RULES);
       const alone = aloneIn(country);
-      const inAccounts = total(sectors.paid);
+      // Where the accounts of a kind contradict each other they say nothing about its employees (OP7).
+      const { alike } = ownWork!;
+      const inAccounts = total(
+        sectors.paid.map((paid, s) => (alike.includes(TAXONOMY.sectors[s]!.id) ? 0 : paid)),
+      );
       // Where nobody works alone the accounts may leave more to work than they say employees get: that is theirs too.
       const atLeast = inAccounts * gdp * (1 - 1e-6);
       expect(ownWork!.employees.baseline, where).toBeGreaterThan(atLeast);
@@ -144,5 +148,33 @@ describe('what people earn who work for themselves', () => {
         expect(saved / lost, `${where} ${id}`).toBeCloseTo(1, 9);
       });
     }
+  });
+
+  // Judgement on the facts: pay comes from one publisher, all income from work from another. Whoever would earn next to nothing alone, or many
+  // times what the others do, is a sign that the two don't fit, and no fact about people.
+  it('OP7 nobody starts with a twentieth or five times of what the others in the same kind earn, and the run names where it asked for that', async () => {
+    let named = 0;
+    for (const where of await places()) {
+      const country = await library.country(where);
+      const { sectors, gdp } = await startOf(country);
+      const alone = aloneIn(country);
+      splitOwnWork(sectors, gdp, alone).forEach(({ ofPay, alike }, s) => {
+        const own = Math.min(1, alone[s]!);
+        named += alike ? 1 : 0;
+        if (alike) {
+          expect(ofPay, `${where} ${TAXONOMY.sectors[s]!.id}`).toBe(own);
+        } else if (ofPay > 0 && own < 1 && ofPay < 1) {
+          const against = (ofPay * (1 - own)) / ((1 - ofPay) * own);
+          expect(against, `${where} ${TAXONOMY.sectors[s]!.id}`).toBeGreaterThanOrEqual(0.05);
+          expect(against, `${where} ${TAXONOMY.sectors[s]!.id}`).toBeLessThanOrEqual(5);
+        }
+      });
+    }
+    expect(named).toBeGreaterThan(0);
+    const { ownWork } = await runOf(emptyScenario('IND', 2027, 2027), undefined, RULES);
+    expect(ownWork!.alike).toContain('construction');
+    expect(
+      (await runOf(emptyScenario('USA', 2027, 2027), undefined, RULES)).ownWork!.alike,
+    ).toEqual([]);
   });
 });
