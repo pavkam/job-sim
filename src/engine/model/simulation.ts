@@ -65,7 +65,7 @@ export interface Missing {
  * The set of new rules that waits for its table of all countries: the path of the rate that everybody expects, owners who spend, new
  * places, the bank's rate through what is owed, a state that answers (docs/model/map.md). One switch for all, never shown in the app.
  * Only the files that put the parts together (parts/, atStart.ts) read it and choose. What theory leaves open has two ends here, and no
- * middle. Each rule can be on alone, to see what it does by itself, but `investment` and `interest` need `rate`. What isn't named is today's rule. Switch and old rules go once the
+ * middle. Each rule can be on alone, to see what it does by itself, but `investment` and `interest` need `rate`, and `owners` needs both `rate` and `interest`. What isn't named is today's rule. Switch and old rules go once the
  * set is live.
  */
 export interface NewRules {
@@ -82,9 +82,14 @@ export interface NewRules {
   readonly investment?: 'by what capital costs';
   /**
    * How the bank's rate reaches what people spend: through the interest on loans that they already have (loansHere.ts). Only with
-   * `rate`, whose path it reads. What owners spend when the rate moves isn't in it: until that has its rule, they don't answer at all.
+   * `rate`, whose path it reads. What people spend who aren't short of money isn't in it: they answer by `owners`, and without that not at all.
    */
   readonly interest?: 'from who pays to who gets it';
+  /**
+   * What people spend who aren't short of money when the rate moves: by what they own and by what a later year costs them (ownersHere.ts).
+   * No fact says how many of the bonds that people own pay the rate of the day, so those are worth no more after a cut: none, or all. Only with `rate`, whose path it reads, and `interest`, which takes out the line that would move the same spending a second time.
+   */
+  readonly owners?: 'bonds run for years' | 'bonds pay the rate of the day';
   /** Who was on benefits before the shock and finds work no longer spends them (paidBefore.ts). */
   readonly endedBenefits?: 'not spent';
 }

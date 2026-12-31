@@ -15,6 +15,7 @@ import { costsTechnology } from '../../model/effects/costsTechnology';
 import { debtAbroad } from '../../model/effects/debtAbroad';
 import { debtService } from '../../model/effects/debtService';
 import { earlyExit } from '../../model/effects/earlyExit';
+import { economyCapitalCost } from '../../model/effects/economyCapitalCost';
 import { economyRents } from '../../model/effects/economyRents';
 import { effects } from '../../model/effects/effects';
 import { infantDeaths } from '../../model/effects/infantDeaths';
@@ -80,6 +81,7 @@ const sourced = [
   ...rateGap,
   ...debtAbroad,
   ...economyRents,
+  ...economyCapitalCost,
 ];
 export const EXAMPLE_EFFECTS: readonly PackedEffect[] = [
   ...sourced,

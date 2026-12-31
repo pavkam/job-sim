@@ -6,6 +6,8 @@
  * what was there at the start. Not tied into the run yet. The rule and its reasons: docs/model/closing.md.
  */
 
+import { areaBelow, belowAt, belowNear } from './bell.ts';
+
 /** What a place pays in a year for each dollar that an average one sells at the start. */
 export interface PlaceCosts {
   /** What follows customers: goods bought, and the staff above the smallest. */
@@ -27,8 +29,10 @@ export interface PlaceKind {
   readonly closing: number;
   /** The part of all places that closes in any year for reasons that have nothing to do with money. */
   readonly otherReasons: number;
-  /** Part of the places whose luck changes in a year. */
+  /** Part of the places whose lasting luck changes in a year. */
   readonly newLuck: number;
+  /** The part of all differences between places that lasts. The rest is the year that a place has. Above 0, up to 1. */
+  readonly lasts: number;
   /** Months in which most of a gap in places is closed. */
   readonly buildMonths: number;
   /** What those who pay for a new place want to earn on it, a share a year. */
@@ -76,13 +80,15 @@ export interface OpenPlacesNow {
 }
 
 export interface OpenPlaces {
-  /** How far places differ: the width of the logarithm of what they sell, so that as many close in a normal year as really do. */
+  /** How far places differ in a year: the width of the logarithm of what they sell, so that as many close in a normal year as really do. */
   readonly spread: number;
   /** Closings in a year at the start. */
   readonly closing: number;
-  /** Part of the places that loses money in a normal year, and what a new one costs, in years of sales of an average one. Both follow. */
+  /** Part of the places that loses money in a normal year, before its debts, and what a new one costs, in years of sales of an average one. Both follow. */
   readonly losing: number;
   readonly newPlaceCosts: number;
+  /** The same when `more` is paid as well, such as interest and wear, in a year for each dollar that an average place sells. */
+  losingAfter(more: number): number;
   /** Months in order. */
   step(news: PlacesNews): OpenPlacesNow;
 }
@@ -91,15 +97,20 @@ export interface OpenPlaces {
  * Steps of luck, how many of them lie below the line where a place just pays its staff and its rent, and how many spreads they reach.
  * Near that line steps are fine, further off wide. NARROW is the distance from it, in spreads, at which they begin to widen.
  */
-const STEPS = 100;
-const BELOW = 40;
+const STEPS = 50;
+const BELOW = 20;
 const REACH = 4.5;
 const NARROW = 0.01;
 const NO_CHANGE: PlaceCosts = { followsSales: 1, endsWithDoor: 1, rent: 1, debts: 1 };
 
 /** The sum over all steps of luck, each counted by `by`. */
-const sumBy = (places: Float64Array, by: (k: number) => number): number =>
-  places.reduce((sum, count, k) => sum + count * by(k), 0);
+function sumOf(places: Float64Array, by: Float64Array): number {
+  let sum = 0;
+  for (let k = 0; k < places.length; k++) {
+    sum += places[k]! * by[k]!;
+  }
+  return sum;
+}
 
 /** Where a rising function crosses zero between two ends, or the end that is nearest to it. */
 function crossing(f: (x: number) => number, from: number, to: number): number {
@@ -196,6 +207,35 @@ function crossingNear(f: (x: number) => number, last: number): number {
   return crossing(f, low, high);
 }
 
+/**
+ * The same with the slope of last month, which is mended on the way. Nothing where that doesn't settle in a few steps, as beside a step in
+ * the function.
+ */
+function settles(
+  f: (x: number) => number,
+  known: { readonly enough: number; slope: number },
+): number | undefined {
+  let x = known.enough;
+  let off = f(x);
+  for (let turn = 0; turn < 8; turn++) {
+    const step = -off / known.slope;
+    if (!(Math.abs(step) < 0.1 * x)) {
+      return undefined;
+    }
+    x += step;
+    if (Math.abs(step) < 1e-9 * x) {
+      return x;
+    }
+    const next = f(x);
+    const slope = (next - off) / step;
+    if (slope > 0 && Math.abs(step) > 1e-7 * x) {
+      known.slope = slope;
+    }
+    off = next;
+  }
+  return undefined;
+}
+
 /** The part of step k that lies above a line, see lineOf. */
 const above = (line: number, k: number): number => Math.max(0, Math.min(1, k + 1 - line));
 
@@ -216,7 +256,7 @@ const termsOf = (costs: PlaceCosts, price: number, dearer: PlaceCosts): Terms =>
 });
 
 /**
- * Places by their luck at the start. A lease isn't renewed below one line of luck, so there places are fewer at once. One step ends
+ * Places by their lasting luck at the start. A lease isn't renewed below one line of luck, so there places are fewer at once. One step ends
  * just there, and the steps beside it are fine: a wide step across the line would mix who leaves with who stays, month after month.
  */
 interface Row {
@@ -228,8 +268,13 @@ interface Row {
   /** For each step: what a place sells, and which part of new places draws it. */
   readonly sells: Float64Array;
   readonly drawn: Float64Array;
+  /** The logarithm of what a place sells, at the ends of the steps. */
+  readonly ends: Float64Array;
+  /** How far the years of one place differ, as the width of the logarithm of its sales, and what they make of its sales on average. */
+  readonly year: number;
+  readonly yearly: number;
 }
-function rowOf(spread: number, level: number, justPays: number, finer: number): Row {
+function rowOf(spread: number, level: number, justPays: number, finer: number, year: number): Row {
   const [steps, below] = [STEPS * finer, BELOW * finer];
   const edge = Math.max(0.5 - REACH, Math.min(REACH - 0.5, Math.log(justPays / level) / spread));
   const widens = [
@@ -238,17 +283,39 @@ function rowOf(spread: number, level: number, justPays: number, finer: number): 
   ] as const;
   const luckAt = (step: number): number =>
     edge + NARROW * Math.sinh((step - below) * widens[step < below ? 0 : 1]);
-  const ends = Float64Array.from({ length: steps + 1 }, (_, k) => luckAt(k));
-  const luck = Float64Array.from({ length: steps }, (_, k) => (ends[k]! + ends[k + 1]!) / 2);
-  const bell = luck.map((x, k) => (ends[k + 1]! - ends[k]!) * Math.exp((-x * x) / 2));
-  const all = bell.reduce((sum, one) => sum + one, 0);
+  const [sells, drawn] = [new Float64Array(steps), new Float64Array(steps)];
+  const ends = new Float64Array(steps + 1);
+  let from = luckAt(0);
+  let all = 0;
+  ends[0] = Math.log(level) + spread * from;
+  for (let k = 0; k < steps; k++) {
+    const to = luckAt(k + 1);
+    const luck = (from + to) / 2;
+    sells[k] = level * Math.exp(spread * luck);
+    drawn[k] = (to - from) * Math.exp((-luck * luck) / 2);
+    ends[k + 1] = Math.log(level) + spread * to;
+    all += drawn[k]!;
+    from = to;
+  }
+  for (let k = 0; k < steps; k++) {
+    drawn[k]! /= all;
+  }
   return {
     level,
     spread,
     stepAt: x => below + Math.asinh((x - edge) / NARROW) / widens[x < edge ? 0 : 1],
-    sells: luck.map(x => level * Math.exp(spread * x)),
-    drawn: bell.map(one => one / all),
+    sells,
+    drawn,
+    ends,
+    year,
+    yearly: Math.exp(year ** 2 / 2),
   };
+}
+
+/** For each step of luck: the part of its years above a line, and what a place sells in them if an average one sells 1. */
+interface Years {
+  readonly part: Float64Array;
+  readonly sold: Float64Array;
 }
 
 /** Chances of a month to close for good, by reason, and to lose the business to a new owner who runs it on. */
@@ -257,6 +324,8 @@ interface Chances {
   readonly money: Float64Array;
   readonly other: number;
   readonly runOn: Float64Array;
+  /** When the doors are open. */
+  readonly door: Years;
 }
 
 /**
@@ -264,10 +333,16 @@ interface Chances {
  * a normal year. Whoever ties this in checks every kind in every country. `finer` multiplies the steps of luck, to prove they are enough.
  */
 export function beginOpenPlaces(kind: PlaceKind, finer = 1): OpenPlaces {
+  if (!(kind.lasts > 0 && kind.lasts <= 1)) {
+    throw new Error(`The part of luck that lasts must be above 0 and at most 1, not ${kind.lasts}`);
+  }
   const steps = STEPS * finer;
   const luckMoves = kind.newLuck / 12;
   const leaseEnds = 1 / (12 * kind.leaseYears);
   const other = Math.min(kind.otherReasons, kind.closing) / 12;
+
+  // The two parts of the differences add up as squares do.
+  const [wideLasting, wideYear] = [Math.sqrt(kind.lasts), Math.sqrt(1 - kind.lasts)];
 
   /**
    * Where the luck lies at which what is left of the sales just pays `cost`, if an average place sells `each`. Counted in steps from
@@ -283,74 +358,173 @@ export function beginOpenPlaces(kind: PlaceKind, finer = 1): OpenPlaces {
   }
 
   /**
+   * For each step of luck, the part of the year in which a place brings more than `cost`, if an average one sells `each`: the part of
+   * its years that lie above the line. In `sold` each year counts by what is sold in it.
+   */
+  function yearsAbove(row: Row, cost: number, each: number, now: Terms): Years {
+    const { year, ends, sells, yearly } = row;
+    const part = new Float64Array(steps);
+    const sold = new Float64Array(steps);
+    const sales = now.perSale * each;
+    if (!(sales > 0)) {
+      return { part, sold };
+    }
+    if (!(year > 0) || !(cost > 0)) {
+      const line = cost > 0 ? lineOf(row, cost, each, now) : -Infinity;
+      for (let k = 0; k < steps; k++) {
+        part[k] = above(line, k);
+        sold[k] = part[k]! * sells[k]! * yearly;
+      }
+      return { part, sold };
+    }
+    const line = Math.log(cost / sales);
+    const from = (ends[0]! - line) / year;
+    let area = areaBelow(from);
+    let areaSold = areaBelow(from + year);
+    for (let k = 0; k < steps; k++) {
+      const to = (ends[k + 1]! - line) / year;
+      const next = areaBelow(to);
+      const nextSold = areaBelow(to + year);
+      const wide = year / (ends[k + 1]! - ends[k]!);
+      part[k] = (next - area) * wide;
+      sold[k] = (nextSold - areaSold) * wide * sells[k]! * yearly;
+      area = next;
+      areaSold = nextSold;
+    }
+    return { part, sold };
+  }
+
+  /**
+   * What sales have to leave in a usual year so that the place just pays its rent over good and bad years. In years too bad to open it
+   * pays the rent alone.
+   */
+  const paysOver = (now: Terms, year: number): number => {
+    const all = now.door + now.rent;
+    if (!(year > 0 && now.door > 0)) {
+      return all / Math.exp(year ** 2 / 2);
+    }
+    const left = (brings: number): number => {
+      const x = Math.log(brings / now.door) / year;
+      return (
+        brings * Math.exp(year ** 2 / 2) * belowAt(x + year) - now.door * belowAt(x) - now.rent
+      );
+    };
+    return crossing(left, now.rent / Math.exp(year ** 2 / 2), all);
+  };
+
+  /**
    * What an average place sells when customers go to those that are open, and what these could sell if each sold what it did at the
    * start. The least able shut first. The more one place sells, the more places are open, so there is one line and no other.
    */
-  function openDoors(places: Float64Array, row: Row, customers: number, now: Terms) {
-    const { sells } = row;
-    /** What step k and all better ones could sell. */
-    const from = new Float64Array(steps + 1);
-    for (let k = steps - 1; k >= 0; k--) {
-      from[k] = from[k + 1]! + places[k]! * sells[k]!;
-    }
-    const servedAbove = (line: number): number => {
-      const k = Math.floor(line);
-      if (k < 0 || k >= steps) {
-        return k < 0 ? from[0]! : 0;
-      }
-      return from[k + 1]! + (k + 1 - line) * (from[k]! - from[k + 1]!);
-    };
-    const servedAt = (each: number): number => servedAbove(lineOf(row, now.door, each, now));
-    if (from[0]! <= 0) {
-      return { served: 0, each: 0, line: 0 };
+  function openDoors(places: Float64Array, row: Row, customers: number, now: Terms, near: number) {
+    const { sells, yearly, year, ends } = row;
+    const servedAt = (each: number): number =>
+      sumOf(places, yearsAbove(row, now.door, each, now).sold);
+    const everybody = sumOf(places, sells) * yearly;
+    if (everybody <= 0) {
+      return { served: 0, each: 0 };
     }
     // Nobody sells less than if all were open.
-    const least = customers / from[0]!;
-    if (!(customers > 0 && now.perSale > 0) || servedAt(least) >= from[0]!) {
-      return { served: from[0]!, each: least, line: lineOf(row, now.door, least, now) };
+    const least = customers / everybody;
+    let each = year > 0 && now.door > 0 && least > 0 && now.perSale > 0 ? doorsNear() : undefined;
+    if (each === undefined && (!(least > 0 && now.perSale > 0) || servedAt(least) >= everybody)) {
+      return { served: everybody, each: least };
     }
-    let most = Math.max(1, least);
-    while (most * servedAt(most) < customers) {
-      most *= 2;
+    if (each === undefined) {
+      let most = Math.max(1, least);
+      while (most * servedAt(most) < customers) {
+        most *= 2;
+      }
+      each = crossing(one => (one * servedAt(one)) / customers - 1, least, most);
     }
-    const line = lineOf(
-      row,
-      now.door,
-      crossing(one => (one * servedAt(one)) / customers - 1, least, most),
-      now,
-    );
-    const served = servedAbove(line);
-    // The last digit, so that all sales add up to what customers buy.
-    return { served, each: customers / served, line };
+    // What is served times what each sells is what customers buy, to the last digit.
+    return { served: customers / each, each };
+
+    /** Newton's steps from last month's answer, with the slope from the bell curve itself. Nothing where they don't settle. */
+    function doorsNear(): number | undefined {
+      const line0 = Math.log(now.door / now.perSale);
+      let log = Math.log(Math.max(near, least));
+      for (let turn = 0; turn < 12; turn++) {
+        let served = 0;
+        let grows = 0;
+        const from = (ends[0]! - line0 + log) / year + year;
+        let [area, height] = [areaBelow(from), belowNear(from)];
+        for (let k = 0; k < steps; k++) {
+          const to = (ends[k + 1]! - line0 + log) / year + year;
+          const [nextArea, nextHeight] = [areaBelow(to), belowNear(to)];
+          const weight = (places[k]! * sells[k]!) / (ends[k + 1]! - ends[k]!);
+          served += weight * (nextArea - area);
+          grows += weight * (nextHeight - height);
+          area = nextArea;
+          height = nextHeight;
+        }
+        served *= yearly * year;
+        if (!(served > 0)) {
+          return undefined;
+        }
+        const step = (Math.log(customers / served) - log) / (1 + (grows * yearly) / served);
+        log += step;
+        // The next step would be this one squared, and a part of it as small as the table is coarse.
+        if (Math.abs(step) < 1e-8) {
+          return Math.exp(log);
+        }
+      }
+      return undefined;
+    }
   }
 
-  /** `each` is what an average place sells now, `expected` what it is expected to sell for good. Open is what lies above `line`. */
-  function chancesOf(row: Row, line: number, each: number, expected: number, now: Terms): Chances {
+  /**
+   * `each` is what an average place sells now, `expected` what it is expected to sell for good. The lease is renewed by what a place
+   * earns over good and bad years. Its money goes in the bad ones. `overYears` hangs on the costs alone, so one is enough for a month.
+   */
+  function chancesOf(
+    row: Row,
+    each: number,
+    expected: number,
+    now: Terms,
+    overYears = paysOver(now, row.year),
+  ): Chances {
+    const reserves = 12 * kind.reserves * (now.door + now.rent);
+    const pays = now.door + now.rent;
+    const owes = pays + now.debts;
+    const whenShut = Math.min(1, (now.rent + now.debts) / reserves);
+    const willPay = lineOf(row, overYears, expected, now);
+    const brings = now.perSale * each;
+    // Who loses more in a month than there is money closes in that month. Above that line it goes by what is missing.
+    const allGone = owes - reserves;
+    const [door, fine, paid] = [now.door, pays, owes].map(cost =>
+      yearsAbove(row, cost, each, now),
+    ) as [Years, Years, Years];
+    const [goneAtDoor, goneAtFine] = [now.door, pays].map(from =>
+      allGone > from
+        ? yearsAbove(row, Math.min(allGone, from === pays ? owes : pays), each, now)
+        : undefined,
+    );
+    /** From one line to the next: in that part of the year sales leave less than is owed. Below the line `all` no money is left. */
+    const lost = (from: Years, all: Years | undefined, to: Years, k: number): number => {
+      const first = all ?? from;
+      const missing =
+        owes * (first.part[k]! - to.part[k]!) - brings * (first.sold[k]! - to.sold[k]!);
+      return from.part[k]! - first.part[k]! + Math.max(0, missing) / reserves;
+    };
     const lease = new Float64Array(steps);
     const money = new Float64Array(steps);
     const runOn = new Float64Array(steps);
-    const reserves = 12 * kind.reserves * (now.door + now.rent);
-    const goes = (loss: number): number => Math.min(1, Math.max(0, loss) / reserves);
-    const pays = lineOf(row, now.door + now.rent, each, now);
-    const willPay = lineOf(row, now.door + now.rent, expected, now);
-    const whenShut = goes(now.rent + now.debts);
     for (let k = 0; k < steps; k++) {
-      const open = above(line, k);
-      const fine = Math.min(open, above(pays, k));
-      const short = goes(now.debts + now.door + now.rent - now.perSale * each * row.sells[k]!);
+      const gone = lost(door, goneAtDoor, fine, k) + (1 - door.part[k]!) * whenShut;
+      runOn[k] = lost(fine, goneAtFine, paid, k);
       lease[k] = Math.min(leaseEnds * (1 - above(willPay, k)), 1 - other);
-      money[k] = Math.min((open - fine) * short + (1 - open) * whenShut, 1 - other - lease[k]!);
-      runOn[k] = fine * short;
+      money[k] = Math.min(gone, 1 - other - lease[k]!);
     }
-    return { lease, money, other, runOn };
+    return { lease, money, other, runOn, door };
   }
 
   /** Places at rest, where a place of average luck sells `level` and all sell 1 together: as many open as close, luck by luck. */
   function atRest(start: Terms, spread: number, level: number) {
-    const justPays = (start.door + start.rent) / start.perSale;
-    const row = rowOf(spread, level, justPays, finer);
-    const line = lineOf(row, start.door, 1, start);
-    const chances = chancesOf(row, line, 1, 1, start);
+    const year = spread * wideYear;
+    const justPays = paysOver(start, year) / start.perSale;
+    const row = rowOf(spread * wideLasting, level, justPays, finer, year);
+    const chances = chancesOf(row, 1, 1, start);
     const raw = row.drawn.map(
       (drawn, k) =>
         drawn / (1 - (1 - luckMoves) * (1 - chances.lease[k]! - chances.money[k]! - other)),
@@ -360,11 +534,10 @@ export function beginOpenPlaces(kind: PlaceKind, finer = 1): OpenPlaces {
     return {
       row,
       places,
-      line,
-      open: sumBy(places, k => above(line, k)),
-      sold: sumBy(places, k => above(line, k) * row.sells[k]!),
-      closed: sumBy(places, k => chances.lease[k]! + chances.money[k]!) + other,
-      money: sumBy(places, k => chances.money[k]!),
+      open: sumOf(places, chances.door.part),
+      sold: sumOf(places, chances.door.sold),
+      closed: sumOf(places, chances.lease) + sumOf(places, chances.money) + other,
+      money: sumOf(places, chances.money),
     };
   }
   // Three things are known of a normal year: how many places close, that all sell 1 together, and what the open ones pay together to keep
@@ -392,19 +565,19 @@ export function beginOpenPlaces(kind: PlaceKind, finer = 1): OpenPlaces {
   }
   const { costs, start, rest } = normalYear(found);
   const { row } = rest;
-  const { sells, drawn } = row;
+  const { drawn } = row;
   const open0 = rest.open;
-  const newSells = sumBy(drawn, k => sells[k]!);
+  const newSells = sumOf(drawn, row.sells) * row.yearly;
 
   /** What a new place is worth to all who pay for it, if one sells `each` for good. It learns its luck once it is open. */
-  function worthOfNew(each: number, now: Terms): number {
-    const line = lineOf(row, now.door, each, now);
-    const chances = chancesOf(row, line, each, each, now);
+  function worthOfNew(each: number, now: Terms, overYears: number): number {
+    const chances = chancesOf(row, each, each, now, overYears);
     const later = 1 / (1 + kind.asked / 12);
     // The worth with each luck is a + b times the worth before the luck is known.
     let [a, b] = [0, 0];
     for (let k = 0; k < steps; k++) {
-      const earns = above(line, k) * (now.perSale * each * sells[k]! - now.door) - now.rent;
+      const { part, sold } = chances.door;
+      const earns = now.perSale * each * sold[k]! - now.door * part[k]! - now.rent;
       const stays = later * (1 - chances.lease[k]! - chances.money[k]! - other);
       const kept = 1 - stays * (1 - luckMoves);
       a += (drawn[k]! * later * (earns / 12)) / kept;
@@ -412,14 +585,26 @@ export function beginOpenPlaces(kind: PlaceKind, finer = 1): OpenPlaces {
     }
     return a / (1 - b);
   }
-  const newPlaceCosts = worthOfNew(1, start);
+  const overYears0 = paysOver(start, row.year);
+  const newPlaceCosts = worthOfNew(1, start, overYears0);
+
+  const losingAfter = (more: number): number => {
+    return 1 - sumOf(rest.places, yearsAbove(row, start.door + start.rent + more, 1, start).part);
+  };
 
   let places = rest.places;
+  /** What each sold last month, where the search for this month begins. */
+  const near = { now: 1, later: 1 };
   // Leases that nobody pays run on until they end, also in normal times.
   let leftBehind = rest.money / leaseEnds;
-  const known = { terms: start, setUp: 1, enough: 1 };
+  const known = {
+    terms: start,
+    setUp: 1,
+    enough: 1,
+    slope: (worthOfNew(1.001, start, overYears0) - newPlaceCosts) / 0.001,
+  };
   /** How much one place must sell so that a new one just earns what it costs. Kept while nothing about it moved. */
-  function enoughFor(now: Terms, setUp: number): number {
+  function enoughFor(now: Terms, setUp: number, overYears: number): number {
     const same =
       setUp === known.setUp &&
       now.perSale === known.terms.perSale &&
@@ -427,31 +612,33 @@ export function beginOpenPlaces(kind: PlaceKind, finer = 1): OpenPlaces {
       now.rent === known.terms.rent &&
       now.debts === known.terms.debts;
     if (!same) {
-      known.enough = crossingNear(
-        each => worthOfNew(each, now) - newPlaceCosts * setUp,
-        known.enough,
-      );
+      const more = (each: number): number =>
+        worthOfNew(each, now, overYears) - newPlaceCosts * setUp;
+      known.enough = settles(more, known) ?? crossingNear(more, known.enough);
       [known.terms, known.setUp] = [now, setUp];
     }
     return known.enough;
   }
 
   return {
-    spread: row.spread,
+    spread: row.spread / wideLasting,
     closing: rest.closed * 12,
-    losing: 1 - sumBy(rest.places, k => above(lineOf(row, start.door + start.rent, 1, start), k)),
+    losing: losingAfter(0),
+    losingAfter,
     newPlaceCosts,
     step({ customers, expected, price, dearer, setUp }) {
       const now = termsOf(costs, price, dearer);
-      const { line, served, each } = openDoors(places, row, customers, now);
-      const later = openDoors(places, row, expected, now);
-      const chances = chancesOf(row, line, each, later.each, now);
-      const enough = enoughFor(now, setUp);
+      const { served, each } = openDoors(places, row, customers, now, near.now);
+      const later = openDoors(places, row, expected, now, near.later);
+      [near.now, near.later] = [each, later.each];
+      const overYears = paysOver(now, row.year);
+      const chances = chancesOf(row, each, later.each, now, overYears);
+      const enough = enoughFor(now, setUp, overYears);
 
       const before = places;
-      const lease = sumBy(before, k => chances.lease[k]!);
-      const money = sumBy(before, k => chances.money[k]!);
-      const all = sumBy(before, () => 1);
+      const lease = sumOf(before, chances.lease);
+      const money = sumOf(before, chances.money);
+      const all = before.reduce((sum, one) => sum + one, 0);
       const kept = all - lease - money - other * all;
       // As many as close in normal times, and what closes the gap to as many as can live from the sales that are expected.
       const gap = (expected / enough - later.served) / newSells / kind.buildMonths;
@@ -463,8 +650,8 @@ export function beginOpenPlaces(kind: PlaceKind, finer = 1): OpenPlaces {
       );
       leftBehind = leftBehind * (1 - leaseEnds) + money;
 
-      const open = sumBy(before, k => above(line, k));
-      const sold = sumBy(before, k => above(line, k) * each * sells[k]!);
+      const open = sumOf(before, chances.door.part);
+      const sold = each * served;
       return {
         open: open / open0,
         leased: all / open0,
@@ -473,17 +660,14 @@ export function beginOpenPlaces(kind: PlaceKind, finer = 1): OpenPlaces {
         couldSell: served,
         closed: { lease: lease / open0, money: money / open0, other: (other * all) / open0 },
         opened: opened / open0,
-        debtsFail: { closed: money, runOn: sumBy(before, k => chances.runOn[k]!) },
+        debtsFail: { closed: money, runOn: sumOf(before, chances.runOn) },
         books: {
           sales: price * sold,
           followsSales: costs.followsSales * dearer.followsSales * sold,
           endsWithDoor: now.door * open,
           rentDue: now.rent * (all + leftBehind),
           rentLost: now.rent * leftBehind,
-          left: sumBy(
-            before,
-            k => above(line, k) * (now.perSale * each * sells[k]! - now.door) - now.rent,
-          ),
+          left: now.perSale * sold - now.door * open - now.rent * all,
         },
       };
     },

@@ -36,8 +36,6 @@ const USUAL = {
   /** Of people without work, how many look in other kinds in a normal year, and how strongly they turn to what is worth more. */
   elsewhere: 0.44,
   sharp: 5,
-  /** Those who could do work below their schooling begin to look there only when it is worth more. */
-  below: 0.03,
   /** Part of those at work whose pay is agreed anew each month. */
   renewed: 0,
 };
@@ -57,7 +55,7 @@ const canDo = (from, to) =>
 
 /** `lost`: the part of the jobs of each kind that goes over two years. */
 function trial(lost, given = {}) {
-  const { find, ends, asked, benefits, freeTime, above, elsewhere, sharp, below, renewed } = {
+  const { find, ends, asked, benefits, freeTime, above, elsewhere, sharp, renewed } = {
     ...USUAL,
     ...given,
   };
@@ -74,6 +72,11 @@ function trial(lost, given = {}) {
     row[k] = 1 - sum(row);
     return row;
   });
+  // Work below their schooling draws people only once it is worth more, by how many work there.
+  const lower = KINDS.map((_, k) => {
+    const all = sum(jobs0.filter((_one, h) => canDo(k, h)));
+    return jobs0.map((one, h) => (canDo(k, h) && !canDo(h, k) ? (elsewhere * one) / all : 0));
+  });
   const jobs = [...jobs0];
   const looking = jobs.map(one => (ends * one) / find);
   const chance = jobs.map(() => find);
@@ -86,8 +89,7 @@ function trial(lost, given = {}) {
     const looks = KINDS.map((_, k) => {
       const row = KINDS.map((_, h) => {
         const pull = Math.exp(sharp * (worth[h] - worth[k]));
-        const other = canDo(k, h) && elsewhere > 0 ? below * Math.max(0, pull - 1) : 0;
-        return usual[k][h] > 0 ? usual[k][h] * pull : other;
+        return usual[k][h] * pull + lower[k][h] * Math.max(0, pull - 1);
       });
       return row.map(one => one / sum(row));
     });

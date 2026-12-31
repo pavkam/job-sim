@@ -1,7 +1,7 @@
 /**
  * What owners spend of a change in profits. Each dollar after tax is theirs, paid out or kept, but for what a company puts into more
- * places and machines than before: that is spent already, on those. What it puts into fewer makes good for profit that is lost. Of a change that lasts they spend one part, of one that may pass
- * nothing. Equations: docs/model/equations.md, "What lasts in an income". Design: docs/model/workplaces.md, rule 2.
+ * places and machines than before: that is spent already, on those. What it no longer builds makes good for profit that is lost. Of a
+ * change that lasts they spend one part, of one that may pass nothing. Equations: docs/model/equations.md, "What lasts in an income". Design: docs/model/workplaces.md, rule 2.
  */
 import { beginLastingIncome } from './lastingIncome';
 

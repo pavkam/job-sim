@@ -694,6 +694,11 @@ export const israel = countryModel({
     borrowed: by.companies.borrowed.of(0.287, 2025),
     profitTax: by.companies.profitTax.of(0.23, 2025),
     newCapitalTax: by.companies.newCapitalTax.of(0.16629, 2025),
+    employersClose: table.companies.employersClose.ISR,
+    employersOpen: table.companies.employersOpen.ISR,
+    employersLeftAfter1: table.companies.employersLeftAfter1.ISR,
+    employersLeftAfter3: table.companies.employersLeftAfter3.ISR,
+    employersLeftAfter5: table.companies.employersLeftAfter5.ISR,
   },
 
   farms: {

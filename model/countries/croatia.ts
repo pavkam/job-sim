@@ -128,6 +128,13 @@ export const croatia = countryModel({
       by.jobs.pay.of({ doctors: 2.205, nurses: 1.12 }, 2022),
       estimatedBy(method.payByOccupationUsSpread),
     ),
+    trainingByLaw: joined(
+      by.jobs.trainingByLaw.euRegulatedProfessions.of(
+        { teachers: 4, lawyers: 4, primary_teach: 4 },
+        2026,
+      ),
+      by.jobs.trainingByLaw.euDirective200536.of({ doctors: 5, nurses: 3 }, 2026),
+    ),
     byIsco: by.jobs.byIsco.of(
       {
         '1': 113_506,

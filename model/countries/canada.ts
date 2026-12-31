@@ -561,6 +561,112 @@ export const canada = countryModel({
     profitTax: by.companies.profitTax.of(0.26, 2026),
     newCapitalTax: by.companies.newCapitalTax.of(0.1614, 2025),
     debtService: by.companies.debtService.of(0.561, 2026),
+    employersClose: measured(
+      share({
+        agri: 0.06876,
+        mining: 0.09313,
+        utilities: 0.07093,
+        construction: 0.08243,
+        info_comms: 0.08964,
+        real_estate: 0.1065,
+        admin_support: 0.08684,
+        education: 0.06491,
+        arts_sport: 0.06987,
+      }),
+      from.oecdBusinessDemography.at(
+        words(
+          'CAN, ',
+          {
+            agri: 'A, D_EMPL over ENTR,',
+            mining: 'B, D_EMPL over ENTR, 2017, 2018,',
+            utilities: 'D+E, D_EMPL over ENTR,',
+            construction: 'F, D_EMPL over ENTR, 2017, 2018,',
+            info_comms: 'J, D_EMPL over ENTR, 2017, 2018,',
+            real_estate: 'L, D_EMPL over ENTR, 2017, 2018,',
+            admin_support: 'N, D_EMPL over ENTR, 2017, 2018,',
+            education: 'P, D_EMPL over ENTR, 2017, 2018,',
+            arts_sport: 'R, D_EMPL over ENTR, 2017, 2018,',
+          },
+          ' 2019, 2022, 2023',
+        ),
+        2023,
+        words(
+          'Only those with employees: opening is the first employee, closing is the end of the last one, with or without the end of the business. Mean of ',
+          { 'agri utilities': '2019,', rest: '2017, 2018, 2019,' },
+          ' 2022, 2023, years without a slump',
+        ),
+      ),
+      method.businessTurnover,
+    ),
+    employersOpen: measured(
+      share({
+        agri: 0.06307,
+        mining: 0.06489,
+        utilities: 0.05663,
+        construction: 0.0813,
+        info_comms: 0.08166,
+        real_estate: 0.09913,
+        admin_support: 0.08131,
+        education: 0.06318,
+        arts_sport: 0.06582,
+      }),
+      from.oecdBusinessDemography.at(
+        words(
+          'CAN, ',
+          {
+            agri: 'A, B over ENTR,',
+            mining: 'B, B over ENTR, 2017, 2018,',
+            utilities: 'D+E, B over ENTR,',
+            construction: 'F, B over ENTR, 2017, 2018,',
+            info_comms: 'J, B over ENTR, 2017, 2018,',
+            real_estate: 'L, B over ENTR, 2017, 2018,',
+            admin_support: 'N, B over ENTR, 2017, 2018,',
+            education: 'P, B over ENTR, 2017, 2018,',
+            arts_sport: 'R, B over ENTR, 2017, 2018,',
+          },
+          ' 2019, 2022, 2023',
+        ),
+        2023,
+        words(
+          'Only those with employees: opening is the first employee, closing is the end of the last one, with or without the end of the business. Mean of ',
+          { 'agri utilities': '2019,', rest: '2017, 2018, 2019,' },
+          ' 2022, 2023, years without a slump',
+        ),
+      ),
+      method.businessTurnover,
+    ),
+    employersLeftAfter1: joined(
+      by.companies.employersLeftAfter1.of({ agri: 0.8103 }, 2016, {
+        note: 'Only those with employees: opening is the first employee, closing is the end of the last one, with or without the end of the business. Those that opened in 2015, counted in 2016',
+      }),
+      by.companies.employersLeftAfter1.of(
+        {
+          mining: 0.7593,
+          construction: 0.8022,
+          info_comms: 0.7273,
+          real_estate: 0.7689,
+          admin_support: 0.7892,
+          education: 0.8247,
+          arts_sport: 0.8195,
+        },
+        2019,
+        {
+          at: words(
+            'CAN, ',
+            {
+              mining: 'B,',
+              construction: 'F,',
+              info_comms: 'J,',
+              real_estate: 'L,',
+              admin_support: 'N,',
+              education: 'P,',
+              arts_sport: 'R,',
+            },
+            ' YS1 of 2019 over B of 2018',
+          ),
+        },
+      ),
+    ),
   },
 
   farms: {

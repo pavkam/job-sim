@@ -74,4 +74,12 @@ export const JOBS = [
     need: 'app',
     what: 'Where income comes from, by kind of work',
   },
+  {
+    id: 'training_years_by_law',
+    unit: 'years',
+    by: 'occupation',
+    topic: 'labour',
+    need: 'app',
+    what: 'Years of training for this work that the law asks for, at least. 0: closed by a certificate or an exam, and no length is known. No number: not known to be closed',
+  },
 ] as const satisfies readonly Indicator[];

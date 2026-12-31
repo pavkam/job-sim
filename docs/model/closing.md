@@ -46,7 +46,7 @@ $a$ is the part $\lambda$ of all differences. Two years of one place hang togeth
 
 Who decides by what: **the doors** shut by this year's sales, $a + e$. **The lease** is renewed by what the place earns on average over good and bad years, so by $a$ alone. **The money** goes in the bad years, so it is counted over $e$.
 
-*The function knows only $a$ so far, as if $\lambda$ were 1. The second kind is the next step.*
+[Single places](../../scripts/docs/single_places_trial.mjs), 30,000 of them with a year of their own each, give the same as the function within a third of a point over two years. The function itself is exact there: 101 years in steps give the same within 0.002 of the shock. In a normal year 7.5% of them close where the function says 8: who has a bad year is gone before it ends, and the function doesn't see that. If each month drew its own luck, 8% would close there too.
 
 **5. Jobs.** $J = \varphi\, n_{\text{open}} + (1-\varphi)\,S$, less the work that machines took over. The four fitted lines `jobs_per_output_*` go. How soon the second part is let go stays with 967.
 
@@ -66,29 +66,42 @@ So bad loans are a result. In 874 the spread is set so that today's bad loans co
 
 The width $\sigma$ of $z$ is the one at which as many places close for money in a normal year as really do. Then three things that nobody put in can be held against facts: how many places lose money in a normal year, what a new place costs to set up, and how many loans go bad.
 
-**It hangs on $a$, a little.** Why owners in the United States stopped was asked twice, and they could name several reasons. [Research's estimate](../research/closing_reasons.md) from that is that 45% of closures are for money, from 21 to 64%, with large differences by kind: two thirds in restaurants, a quarter in health and care. It isn't a measurement. In the trial $\sigma$ is then 0.10, from 0.08 to 0.12, and 10% fewer customers shut 0.1% of the places in the first month, from none to 0.3%. After a year the three are close: 6.8 to 7.6%.
+**It hangs on $a$, a little.** Why owners in the United States stopped was asked twice, and they could name several reasons. [Research's estimate](../research/closing_reasons.md) from that is that 45% of closures are for money, from 21 to 64%, with large differences by kind: two thirds in restaurants, a quarter in health and care. It isn't a measurement. In the trial $\sigma$ is then 0.08, from 0.07 to 0.09, and 10% fewer customers shut next to no place in the first month. After a year the three are close: 6.2 to 7%.
 
-**It hangs on $R$ in the first half year.** [Research takes](../research/keeping_open.md) about a month of all costs for an ordinary small company, from half a month to two. That is 0.11 of a year's $s + r$ in the trial, from 0.055 to 0.22. With 10% fewer customers 6.5% of the places are shut or gone after six months, from 4.7 to 8%. After two years it is 7.3 to 8.4%.
+**It hangs on $R$ in the first half year.** [Research takes](../research/keeping_open.md) about a month of all costs for an ordinary small company, from half a month to two. That is 0.11 of a year's $s + r$ in the trial, from 0.055 to 0.22. With 10% fewer customers 5.8% of the places are shut or gone after six months, from 4.3 to 6.9%. After two years it is 7 to 8.1%.
 
 ## What the trial shows
 
-Places open, % against the start. With $v$ 0.20, $s$ 0.55, $r$ 0.15, $d$ 0.04, leases of 5 years, $R$ 0.11, 8% closing a year and 45% of them for money, $\delta$ 0.2, news taken for lasting over 37 months. In a normal year 3% of the places then lose money before their debts, and a new one costs half a year of sales.
+Places open, % against the start. With $v$ 0.20, $s$ 0.55, $r$ 0.15, $d$ 0.04, leases of 5 years, $R$ 0.11, 8% closing a year and 45% of them for money, $\delta$ 0.2, $\lambda$ 0.62, news taken for lasting over 37 months. In a normal year 4% of the places then lose money before their debts, and a new one costs half a year of sales.
 
 | | 1 month | 6 months | 1 year | 2 years | 5 years | In the end |
 | --- | --- | --- | --- | --- | --- | --- |
 | No change | 0 | 0 | 0 | 0 | 0 | 0 |
-| 1% fewer customers | 0 | −0.5 | −0.6 | −0.8 | −1 | −1 |
-| 10% fewer | −0.1 | −6.5 | −7 | −8 | −9 | −10 |
-| 30% fewer | −10 | −24 | −25 | −26 | −28 | −30 |
-| 50% fewer | −34 | −42 | −43 | −45 | −48 | −50 |
-| 30% fewer for six months | −10 | −24 | −16 | −6 | −2 | 0 |
-| Staff 3% dearer, prices not | 0 | −2 | −2 | −2 | −2 | −2 |
+| 1% fewer customers | 0 | −0.4 | −0.5 | −0.7 | −0.9 | −1 |
+| 10% fewer | 0 | −6 | −7 | −8 | −9 | −10 |
+| 30% fewer | −9 | −23 | −24 | −25 | −28 | −30 |
+| 50% fewer | −33 | −41 | −43 | −44 | −47 | −50 |
+| 30% fewer for six months | −9 | −23 | −15 | −5 | −1 | 0 |
+| Staff 3% dearer, prices not | 0 | −1.5 | −2 | −2 | −2 | −2 |
 
-- **Each place goes in one step, and at first a country isn't in proportion either.** Three times the fall, 30% and not 10%, shuts far more than three times as many places in the first month: 10%, not 0.1%.
+- **Each place goes in one step, and at first a country isn't in proportion either.** Three times the fall, 30% and not 10%, shuts far more than three times as many places in the first month: 9%, not next to none.
 - **It comes back slowly.** Half a year after the customers are back, two thirds of the shut places are still missing: their leases or their money ended.
-- **$\delta$ matters little.** From 0.1 to 0.3 the first two years move by less than a point.
-- **Debts fail with the places.** In a normal year 7% of them, from 5 to 12% over the range of $R$, with 30% fewer customers 48%. The first number is the test against bad loans.
-- **Two tests held apart, one open and one failed.** *How many lose money:* in the United States 38 of 100 companies had no profit in 2022 by their tax records, after interest and wear, and 7 or 8 of 100 close in a year. In the trial 3% lose money before their debts, 22% after them, and 38% if wear takes another 3% of sales. The costs of the trial are invented, and so are those 3%, so this stays open until each kind is asked with its own costs. *How long it lasts:* in Japan 38% of companies made a loss in a year too, but only 58% of those did so again in the next. With one kind of luck, a fifth of it new each year, about 87% would. **The rule fails that one**, and it needs two kinds.
+- **Which luck lasts matters little for how many close.** From $\delta$ 0.1 to 0.3 the first two years move by a tenth of a point. If all luck lasted, 7.3% would be gone after a year with 10% fewer customers, and not 6.7%.
+- **Debts fail with the places.** In a normal year 6% of them, from 5 to 8% over the range of $R$, with 30% fewer customers 48%. The first number is the test against bad loans.
+- **Who loses money, by kind: a test that nothing was set by.** [A trial](../../scripts/docs/losing_trial.mjs) takes the costs, the closings, their reasons and the cash of 22 kinds in the United States and asks how many should have no profit after interest and wear. The tax records say how many had none. Two things aren't known by kind, so both ends are run: how much staff a place can't do without, 14 or 63%, and whether the other costs follow sales or run on.
+
+  | | If most costs follow sales | If most run on | Tax records |
+  | --- | --- | --- | --- |
+  | Mean of the 22 kinds | 38% | 27% | **38%** |
+  | Shops | 40% | 30% | **38%** |
+  | Restaurants | 33% | 25% | **38%** |
+  | Building | 34% | 23% | **30%** |
+  | Hotels | 36% | 27% | **48%** |
+  | Doctors | 16% | 11% | **27%** |
+  | Law and accounting | 14% | 11% | **27%** |
+
+  Between kinds the rule and the records go together by 0.6. 10 of 22 lie between the ends, 2 below and 10 above. Most of those above are work of people whose owner works along: doctors, lawyers, schools, hairdressers. Many owners there take the profit out as their own pay, so the tax return shows none. That would explain it, and we haven't checked it. **Neither passed nor failed:** in the mean the records sit at the upper of the two ends, 11 points above the other, and 12 of the 22 kinds lie outside both. The smallest staff by kind would narrow it.
+- **Who loses money again.** In Japan 38% of companies made a loss in a year too, and 58% of those did so again in the next. With one kind of luck, a fifth of it new each year, about 87% would. That is why there are two.
 - **Why two, and not one that changes faster.** [A trial](../../scripts/docs/luck_trial.mjs) counts seven years of one place as the tax return does, where old losses are set off against new profits first, for nine years (our assumption). The last two columns are a test: nothing was set by them.
 
   | | Lose again a year later | Never without a profit in 7 years | Always |
@@ -97,8 +110,6 @@ Places open, % against the start. With $v$ 0.20, $s$ 0.55, $r$ 0.15, $d$ 0.04, l
   | One kind, 68% new each year | 58% | 7% | 26% |
   | Two kinds, $\delta$ 0.1 to 0.3 | 59 to 60% | 17 to 12% | 34 to 32% |
   | **Japan** | **58%** | **14%** | **37%** |
-
-  With one kind of luck so fast, the number of places that close hardly changes: with 10% fewer customers 6.8% are gone after a year and not 7.3%. What two kinds change isn't known yet.
 - **The sum over a whole kind of business is smooth.** A town with one child care centre sees the jump. The engine has no towns, so the app shows that as a worked example and gives closed places as a number.
 
 ## Who works for themselves
@@ -123,19 +134,21 @@ Schools, public hospitals and offices close by a decision on a budget, not by th
 
 ## Proofs it passes
 
-CL1 to CL11, with drawn kinds of business, all but the sixth in [one file](../../src/engine/proofs/openPlaces.test.ts):
+CL1 to CL13, with drawn kinds of business, all but the sixth in [one file](../../src/engine/proofs/openPlaces.test.ts):
 
 1. Without a shock as many open as close and nothing moves, in 20 years. As many close as was measured.
 2. The sales of all open places add up to $S$.
 3. By shutting, what open places can sell never falls by more than customers did, in any month. Only leases and money that end take more.
 4. $S$ held for good: the number of open places goes to $S$ and rests there.
-5. A small shock twice as large does twice as much. Finer steps of luck change no answer by more than a fiftieth of the shock.
+5. A small shock twice as large does twice as much. Finer steps of luck change no answer by more than a fiftieth of the shock. The good and bad years need no steps: they are worked out exactly.
 6. A country twice as large has twice the places, each as large as before. This holds by the form: the function is given no size.
 7. Shut for a month and the customers back: the same places open again, less those whose lease or money ended.
 8. Every dollar has somebody who gets it, and unpaid rent somebody who loses it, until that lease ends. A normal month shows just the accounts that went in. After five years with no customer at all the places come back. *Not covered yet:* who loses the debts and the notice pay of a place that closes. The function says which part of the debts fail. How many dollars lenders lose and what the law gives the staff come with 874 and the tie-in, and need a proof there.
 9. All costs and all prices twice as high: nothing changes.
 10. Dearer staff, rent or building: fewer places for the same customers, and cheaper ones more.
 11. Who earns staff and rent is never closed for debts.
+12. Where nearly all luck lasts, the answer is that of one kind of luck.
+13. For the same closings, more places lose money in a normal year if more of their luck is that of the year.
 
 Before the engine's function there was a simpler trial, written apart from it. With the same numbers and no debts the two differ by half a point at most, over five years.
 
@@ -160,4 +173,4 @@ No run of this exists in the engine. Past crises then test it, and nothing is ch
 
 ## Facts it needs
 
-On main or on the way: rent and goods bought by kind, pay by kind, leases in 38 countries. Places closing and opening in a normal year, why they close ($a$, from `closings_for_money`) and how long their money lasts ($R$, from `cash_months`) are there by kind, from the United States, so for others they are estimates. The smallest staff $\varphi$ is our assumption: 0.4 of the staff, from 0.15 to 0.65 ([what was read](../research/keeping_open.md)). As tests: how many new ones are left after one and five years, and how many loans go bad. A number that no source gives is our assumption, with a range and marked: $\delta$ is 0.2, from 0.1 to 0.3.
+On main or on the way: rent and goods bought by kind, pay by kind, leases in 38 countries. Places closing and opening in a normal year, why they close ($a$, from `closings_for_money`) and how long their money lasts ($R$, from `cash_months`) are there by kind, from the United States, so for others they are estimates. The smallest staff $\varphi$ is our assumption: 0.4 of the staff, from 0.15 to 0.65 ([what was read](../research/keeping_open.md)). As tests: how many new ones are left after one and five years, and how many loans go bad. A number that no source gives is our assumption, with a range and marked: $\delta$ is 0.2, from 0.1 to 0.3. How far two years hang together, 0.5, is known from Japan only and is used for all.

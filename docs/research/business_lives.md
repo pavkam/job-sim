@@ -1,6 +1,6 @@
 # How long businesses live
 
-2026-12-30. How many businesses open and close in a normal year, and how many new ones are still there after one, three and five years. By kind of business, for 36 countries. The facts are in `economy_business_lives`, made by `scripts/data/business_lives.mjs`.
+2026-12-30. How many businesses open and close in a normal year, and how many new ones are still there after one, three and five years. By kind of business, for 41 countries. The scripts are `scripts/data/business_lives.mjs` and, for the five countries added on 2026-12-31, `scripts/data/business_lives_oecd.mjs`.
 
 **In short.** In the EU about 8 of 100 businesses close each year and 10 to 11 open. Of 100 new ones, 81 are there after a year, 57 after three and 45 after five. Software is no exception. Most that close are one person alone: those without employees close almost three times as often as those with. In a slump closures rise by one to three points, and in most countries fewer new ones open too.
 
@@ -21,6 +21,21 @@ Closing is of 2023, after one and three years of those that opened in 2021, afte
 - **Countries differ more than kinds.** After three years 78 of 100 are left in the Netherlands and 49 in France. Part of that may be what each country counts as a business, not how they do.
 - **Delivery is the shortest life:** of the couriers and post companies of 2014 in the EU, 35 of 100 were left after five years.
 - **Poor countries:** 14,000 small firms in 12 developing countries died at 8.3% a year over the first five years ([McKenzie and Paffhausen](https://documents1.worldbank.org/curated/en/215441510078083132/pdf/WPS8236.pdf), p. 5), much as in the EU. In their first year it is 26.6% (p. 16). It is higher in the richer ones of these countries (p. 5). There are no numbers by country and kind, so none is in our tables.
+
+### Outside Europe and the USA
+
+Of 100 companies **with staff**, how many close in a normal year:
+
+| | EU, middle country | USA | Brazil | Israel | New Zealand | Korea | Canada |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Restaurants and cafes | 9.0 | 8.3 | 16 | 14 | 14 | not told | not told |
+| Building | 7.3 | 7.2 | 20 | 12 | 11 | 7.9 | 8.2 |
+| Software, media, telephone | 7.7 | 9.7 | 11 | 9.8 | 12 | 9.6 | 9.0 |
+| Doctors and hospitals | 4.6 | 6.2 | 6.0 | 6.3 | 7.3 | not told | not told |
+
+- **Brazil, Israel and New Zealand lose more companies than Europe, in the same order:** restaurants and building most, health least. In Korea 19 of 100 restaurants closed a year (all businesses, 2012 to 2015).
+- **China, not in the tables.** Of the companies founded since 2000, 1.6% were gone in the first year, 6.3% in the second and 9.5% in the third, the worst ([People's Daily on the study of the business register, 2013](https://finance.people.com.cn/n/2013/0731/c1004-22386320.html)). The first year looks far better than anywhere else. A likely reason, our guess: a company that stops isn't struck off at once.
+- **India, not in the tables.** Of registered factories 3.1% close a year, against 9% in the USA, because the law makes closing slow and dear ([VoxDev](https://voxdev.org/topic/firms/why-closing-business-so-difficult-india-and-costs-staying-open)). So a low number needn't mean health.
 
 ## Which number the engine should take
 
@@ -56,7 +71,7 @@ An engine in which a slump only closes businesses would miss much of it. In the 
 
 ## How it was checked
 
-- 1,388 of our survival numbers can be held against the rate that Eurostat prints itself. All agree within a point.
+- 1,388 of our survival numbers can be held against the rate that Eurostat prints itself. All agree within a point. So do 561 numbers of the five countries from the OECD.
 - 5,299 numbers were held against the same office in other years. 3,952 are within a quarter, 873 within half, and **474 are further apart and marked open.** Many are small countries with few businesses. In France closures doubled after 2020, most likely by a new way of counting, which we couldn't confirm.
 - **There is no independent second source.** Each country has one office that counts. The second American one, of the Bureau of Labor Statistics, refuses programs. The numbers of the OECD for Europe look like Eurostat's own, so we didn't count them as a second look.
 
@@ -64,4 +79,4 @@ An engine in which a slump only closes businesses would miss much of it. In the 
 
 - **Left out:** farms and the state (not counted), fewer than 100 businesses, secret cells, and closures in Albania, where the register has almost none (0.4%). Car repair counts as retail, as in our other tables. Clubs and churches are missing in personal services.
 - **The United Kingdom and Switzerland** only have years up to 2019, and the United Kingdom has no survival.
-- **Japan, China, India, Brazil and the rest of the world are missing.** The OECD has some for Brazil, Canada, Colombia, Israel, Korea and others. That is the next piece. Nothing was filled in.
+- **Most of the world is missing.** The OECD has more, but it doesn't hold: Costa Rica reports ten times more survivors than had opened, Colombia breaks between 2017 and 2018, Mexico is filled in between two censuses, and Japan has one number for all businesses together. Nothing was filled in.

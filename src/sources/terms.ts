@@ -278,7 +278,7 @@ export const TERMS: readonly Terms[] = [
     licence: 'Public domain',
     asks: 'Work of the government of the United States belongs to everyone.',
     credit:
-      'U.S. Bureau of Labor Statistics, U.S. Bureau of Economic Analysis, U.S. Census Bureau, U.S. Department of Agriculture, U.S. Department of the Interior, and The World Factbook of the U.S. Central Intelligence Agency',
+      'U.S. Bureau of Labor Statistics, U.S. Bureau of Economic Analysis, U.S. Census Bureau, U.S. Centers for Medicare & Medicaid Services, U.S. Department of Agriculture, U.S. Department of the Interior, and The World Factbook of the U.S. Central Intelligence Agency',
     note: 'The CIA ended the World Factbook on 4 February 2026. We read its last edition, of January 2026, from a copy that was made of it every week.',
   },
 ];

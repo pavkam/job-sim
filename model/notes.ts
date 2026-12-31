@@ -2176,6 +2176,14 @@ export const peoplePerPlace2 =
   'Owners who work there count too. Places without any employee are among them, so the middle place is smaller. Only those that sell on the market: schools and care run by the state are mostly missing';
 export const farmFamilyOutputShare =
   'Farms of one person and of people together, by legal form, without companies. A family that made its farm a company is not in it';
+export const trainingYearsByLaw =
+  'A few countries close only some work of electricians, such as signing off a new installation';
+export const trainingYearsByLaw2 =
+  'Basic training. A family doctor needs three more years (Article 28), other specialists more';
+export const trainingYearsByLaw3 =
+  'Teachers of the early years are listed apart. Nine countries let them begin with less';
+export const trainingYearsByLaw4 =
+  'The shorter of the two ways in. Teachers at universities are not in the list';
 export const stockMarketCapShareGdp = 'Newest year published is 2018';
 export const foreignLiabilitiesShareGdp =
   'A financial centre: much of this belongs to companies and funds that only pass money through.';

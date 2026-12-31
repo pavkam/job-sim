@@ -86,3 +86,22 @@ for (const [story, prices] of Object.entries(STORIES)) {
     console.log(`  readiness ${ready}: ${moves.join(', ')}`);
   }
 }
+
+/** What all households buy of one kind, against before. */
+const allBuy = (kind, prices, ready) =>
+  households.reduce((sum, household) => {
+    const k = household.kinds.findIndex(one => one.kind === kind);
+    return k < 0 ? sum : sum + household.weight * household.kinds[k].part * buys(household, prices, ready)[k];
+  }, 0) / total(kind);
+console.log('How much dearer a kind gets when a part of it is missing and nothing comes from abroad');
+for (const [kind, missing] of [['energy', 0.02], ['food_home', 0.05], ['eat_out', 0.05], ['care', 0.05]]) {
+  const dearer = [0.06, 0.35, 0.8].map(ready => {
+    let [low, high] = [1, 1000];
+    for (let n = 0; n < 60; n++) {
+      const middle = Math.sqrt(low * high);
+      [low, high] = allBuy(kind, { [kind]: middle }, ready) > 1 - missing ? [middle, high] : [low, middle];
+    }
+    return `${(100 * (high - 1)).toFixed(0)}%`;
+  });
+  console.log(`  ${kind}, ${100 * missing}% less: ${dearer.join(', ')}`);
+}

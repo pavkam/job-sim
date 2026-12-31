@@ -1,7 +1,7 @@
 /**
  * What people spend who own something and aren't short of money, when the real rate that everybody expects moves. Two things move at
  * once: what they own is worth another sum, and they spend another part of it. Both follow from one plan that is paid for by what
- * they own, so this file hands out their spending with both in it, never with one of them alone. Not tied into the run yet. See
+ * they own, so this file hands out their spending with both in it, never with one of them alone. In a run: ownersHere.ts. See
  * docs/model/rate.md, part 4.
  *
  * To be kept when it is tied in: what a move of the rate brings or takes in interest (runningLoans.ts) may reach spending only through
@@ -30,6 +30,12 @@ export interface OwnersSetup {
   readonly moves: number;
   /** Years that people look ahead. After them everybody takes the rate to be back at its start. */
   readonly ahead: number;
+  /**
+   * Part of those who aren't short of money that will be a year later. Once somebody is, what they spend hangs on their money of that
+   * month, so a rate of a later month no longer reaches back to today, even if they get out again: it counts only as far as nobody has
+   * been short until then. 0 where everybody is sure never to be.
+   */
+  readonly shortLater: number;
 }
 
 export interface OwnersNow {
@@ -40,7 +46,10 @@ export interface OwnersNow {
   readonly worth: readonly number[];
   /** What the owners spend against the start, 1 at the start. */
   readonly spending: number;
-  /** How far the rate still stands from its start when the years that people look ahead end. The further, the more hangs on them. */
+  /**
+   * How far the rate still stands from its start when the years that people look ahead end, as far as it still counts by then. The
+   * further, the more hangs on those years.
+   */
   readonly awayAtEnd: number;
   /** Owners would then ask for nothing or less, so what pays for good would be worth more without end if they looked further. */
   readonly withoutEnd: boolean;
@@ -84,11 +93,21 @@ export function beginOwnersSpend(setup: OwnersSetup): (now: ExpectedNow) => Owne
   const worth0 = owned.map(({ years }) => start.worthOf(years));
   const all0 = owned.reduce((sum, { amount0 }) => sum + amount0, 0);
 
+  const counts = Float64Array.from(
+    { length: months + 1 },
+    (_, month) => (1 - setup.shortLater) ** (month / MONTHS),
+  );
+
   return ({ rateMoved, inflationMoved }) => {
-    const added = (month: number): number => {
+    const sums = new Float64Array(months + 1);
+    let before = 0;
+    for (let month = 1; month <= months; month++) {
       const years = month / MONTHS;
-      return month === 0 ? 0 : (rateMoved(years) - inflationMoved(years)) * years;
-    };
+      const all = (rateMoved(years) - inflationMoved(years)) * years;
+      sums[month] = sums[month - 1]! + (all - before) * counts[month]!;
+      before = all;
+    }
+    const added = (month: number): number => sums[month]!;
     const plan = planOf(added);
     const worth = owned.map(({ years }, k) => plan.worthOf(years) / worth0[k]!);
     const all = owned.reduce((sum, { amount0 }, k) => sum + amount0 * worth[k]!, 0);

@@ -11,6 +11,7 @@ export { soldAbroad } from './soldAbroad';
 export { soldAsInvestment } from './soldAsInvestment';
 export { soldToHouseholds } from './soldToHouseholds';
 export { soldToTheState } from './soldToTheState';
+export { stateOrItsInsurancePays } from './stateOrItsInsurancePays';
 export { valueAdded } from './valueAdded';
 export { workForThemselves } from './workForThemselves';
 export { workers } from './workers';

@@ -520,6 +520,11 @@ export const newZealand = countryModel({
     }),
     profitTax: by.companies.profitTax.of(0.28, 2026),
     newCapitalTax: by.companies.newCapitalTax.of(0.28326, 2025),
+    employersClose: table.companies.employersClose.NZL,
+    employersOpen: table.companies.employersOpen.NZL,
+    employersLeftAfter1: table.companies.employersLeftAfter1.NZL,
+    employersLeftAfter3: table.companies.employersLeftAfter3.NZL,
+    employersLeftAfter5: table.companies.employersLeftAfter5.NZL,
   },
 
   farms: {

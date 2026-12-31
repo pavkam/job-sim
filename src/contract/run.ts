@@ -13,6 +13,7 @@
  */
 import { factOf, type Country, type Taxonomy } from './country';
 import type { GroupId } from './ids';
+import type { IndicatorId } from './indicators';
 import type { MetricId, WorldMetricId } from './metrics';
 import type { Scenario } from './scenario';
 
@@ -213,6 +214,19 @@ export interface RunInterest {
   readonly got: { readonly lenders: Float64Array };
 }
 
+/**
+ * What people who aren't short of money spend because the rate that everybody expects has moved, by month. What they don't spend they
+ * save. A run keeps no stock of what people own, so that saving stands nowhere.
+ */
+export interface RunOwners {
+  /** Dollars a year more than at the start, below 0 less. */
+  readonly spending: Float64Array;
+  /** How far the rate still stands from its start when the years end that people look ahead, a share a year. */
+  readonly awayAtEnd: Float64Array;
+  /** Facts that nobody has for this country. With one of them missing the rate moves nothing that these people spend. */
+  readonly missing: readonly IndicatorId[];
+}
+
 export interface Run {
   readonly scenario: Scenario;
   readonly months: number;
@@ -233,6 +247,8 @@ export interface Run {
   readonly giniAll?: Series;
   /** Interest on running loans, from who pays it to who gets it. Absent in a run of today's rules. */
   readonly interestMoved?: RunInterest;
+  /** What people spend who aren't short of money because the rate moved. Absent in a run of today's rules. */
+  readonly ownersMoved?: RunOwners;
   /** What tenants pay, where it is known who rents. */
   readonly rents?: RunRents;
   /**

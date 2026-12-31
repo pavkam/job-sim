@@ -20,6 +20,7 @@ import type { Start } from '../start';
 import { beginOwnersSpending } from '../ownersSpending';
 import { ofLastingDollar } from './ends';
 import { beginLoansHere } from '../loansHere';
+import { beginOwnersHere } from '../ownersHere';
 
 export interface Given {
   readonly country: Country;
@@ -95,6 +96,17 @@ export function settingOf(given: Given) {
         spentByShort: effects.ofBand('mpc_by_band', BAND_IDS[0]),
       })
     : undefined;
+  /** Under the new rules only: people who aren't short of money. */
+  const bonds = probe?.newRules?.owners;
+  const ownersHere = bonds
+    ? beginOwnersHere({
+        country,
+        months,
+        consumption0: start.consumption,
+        moves: effects.of('spending_put_off'),
+        bonds,
+      })
+    : undefined;
   const alone = probe?.alone ?? (probe?.stateCut !== undefined || missing !== undefined);
 
   return {
@@ -121,6 +133,7 @@ export function settingOf(given: Given) {
     spentOfLasting,
     ownersSpending,
     loansHere,
+    ownersHere,
     ofLasting: spentOfLasting?.workers,
     alone,
   };

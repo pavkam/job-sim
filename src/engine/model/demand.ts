@@ -5,6 +5,7 @@ import type { Book } from './book';
 import { beginCapital } from './capital';
 import type { CapitalPerPlace } from './capitalPerPlace';
 import type { LoansHere } from './loansHere';
+import type { OwnersHere } from './ownersHere';
 import {
   BUYERS,
   EVERYONE,
@@ -64,6 +65,8 @@ export interface DemandSetup {
    * people spend through this alone. Without it, by what money.ts adds.
    */
   readonly byLoans?: LoansHere['spend'];
+  /** What people spend more this month who aren't short of money, because the rate moved, dollars a year. Without it they don't answer. */
+  readonly byOwning?: OwnersHere['spend'];
 }
 
 export interface Demand {
@@ -170,7 +173,14 @@ export function beginDemand(e: Rules, setup: DemandSetup): Demand {
     byBuyer[OWNERS] =
       byOwners + byOwnersAbroad + byProfitsAbroad + byInterest - now.rent.landlordsCut;
     // The rate comes last, so that the sum of today's terms keeps its order.
-    const byRate = setup.byLoans?.(month, money) ?? money.spendingPush;
+    const byLoans = setup.byLoans?.(month, money) ?? money.spendingPush;
+    let byRate = byLoans;
+    if (setup.byOwning) {
+      const byOwning = setup.byOwning(month, money);
+      byRate += byOwning;
+      // Who isn't short of money isn't the same as who owns companies, but a run has no buyer that is nearer.
+      byBuyer[OWNERS] += byOwning;
+    }
     const byWorry = -sumOf(now.savedOutOfWorry);
     // Pay that buys more is spent as pay is.
     const byPrices = byWorkers?.byPrices ?? pricesGainKept * perPay;
@@ -193,7 +203,7 @@ export function beginDemand(e: Rules, setup: DemandSetup): Demand {
       byPrices +
       byDebts;
     byBuyer[EVERYONE] =
-      byWhere + byTheft + byHomes + now.rent.tenantsSpend + byPolicy + byRate + byPrices + byDebts;
+      byWhere + byTheft + byHomes + now.rent.tenantsSpend + byPolicy + byLoans + byPrices + byDebts;
     // Of what was asked for last month, all buyers got the same part. That part went into the capital.
     if (month > 1 && asked.all > 0) {
       const delivered = Math.max(0, setup.start.investment + book.change('investment', month - 1));

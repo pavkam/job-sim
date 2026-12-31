@@ -45,6 +45,7 @@ export function beginCompanies(
     spentOfLasting,
     ownersSpending,
     loansHere,
+    ownersHere,
     book,
   } = setting;
   const { shock, lostToSales, filled, filledPay, sales, jobSales, statePay } = labour;
@@ -52,6 +53,12 @@ export function beginCompanies(
   if ((probe?.newRules?.investment ?? loansHere) && !probe?.newRules?.rate) {
     throw new Error(
       'What capital and loans cost goes by the path of the rate: turn on `rate` with `investment` and `interest`',
+    );
+  }
+
+  if (ownersHere && !(probe?.newRules?.rate && loansHere)) {
+    throw new Error(
+      'What owners spend goes by the path of the rate, and without `interest` the old line would move the same spending: turn on `rate` and `interest` with `owners`',
     );
   }
 
@@ -128,6 +135,7 @@ export function beginCompanies(
       ownersSpending,
     }),
     ...(loansHere && { byLoans: loansHere.spend }),
+    ...(ownersHere && { byOwning: ownersHere.spend }),
     ...(probe?.newRules?.investment && {
       capitalPerPlace: (wear: number) =>
         capitalPerPlaceOf(country, effects, start.labourIncome / gdp0, wear),

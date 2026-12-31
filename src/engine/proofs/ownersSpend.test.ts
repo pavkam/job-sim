@@ -22,6 +22,7 @@ const CASES = Array.from({ length: 100 }, (_, n) => {
     asked: between(0.025, 0.12),
     moves: between(0.1, 0.8),
     ahead: AHEAD,
+    shortLater: 0,
   };
   return { name: `seed ${seed}`, setup, next, between };
 });
@@ -82,7 +83,7 @@ describe('what owners spend when the rate moves', () => {
       expect(spentBy(only(long, FOR_GOOD), now) / ((part * asked) / rate), name).toBeCloseTo(1, 2);
     }
     // The example of that page: from 4 to 3%.
-    const example: OwnersSetup = { owned: [], asked: 0.04, moves: 0.35, ahead: 900 };
+    const example: OwnersSetup = { owned: [], asked: 0.04, moves: 0.35, ahead: 900, shortLater: 0 };
     const now = expects(() => -0.01);
     expect(spentBy(only(example, AT_THE_BANK), now)).toBeCloseTo(1 - 0.16, 2);
     expect(spentBy(only(example, FOR_GOOD), now)).toBeCloseTo(1.12, 2);
@@ -182,6 +183,44 @@ describe('what owners spend when the rate moves', () => {
       const [near, far] = [40, 80].map(ahead => beginOwnersSpend({ ...setup, ahead })(now));
       expect(Math.abs(far!.spending - near!.spending), name).toBeLessThan(1e-4);
       expect(Math.abs(near!.awayAtEnd), name).toBeLessThan(1e-4);
+    }
+  });
+
+  // Identity: what they own is worth more by just what the same spending costs more. So being worth more is nothing to spend by itself.
+  it('OW16 who owns only what pays for good, and never moves spending, spends what they did', () => {
+    for (const { name, setup, between } of CASES) {
+      const [deep, fades] = [between(-0.05, 0.05), between(12, 90)];
+      const never = { ...only(setup, FOR_GOOD), moves: 0 };
+      const moved = spentBy(
+        never,
+        expects(month => deep * Math.exp(-month / fades)),
+      );
+      // What pays at the end of a month is bought at its beginning, so a month's part of the move is left over.
+      expect(Math.abs(moved - 1), name).toBeLessThan(Math.abs(deep) / 12 + 1e-9);
+    }
+  });
+
+  it('OW17 the likelier they are short of money later, the less a rate of later years moves them, and none at all where that is sure', () => {
+    for (const { name, setup, between } of CASES) {
+      const now = expects(month => (month < 60 ? 0 : between(-0.03, -0.01)));
+      const owners = only(setup, FOR_GOOD);
+      const [never, some, many, all] = [0, 0.1, 0.3, 1].map(
+        shortLater => spentBy({ ...owners, shortLater }, now) - 1,
+      );
+      expect(never!, name).toBeGreaterThan(some!);
+      expect(some!, name).toBeGreaterThan(many!);
+      expect(many!, name).toBeGreaterThan(0);
+      expect(all, name).toBe(0);
+    }
+  });
+
+  // Theory: nobody can count on a rate of a far year, since they may be short by then. So no cut takes the end off what things are worth.
+  it('OW18 where one in ten is short a year later, what they own has a worth after any cut, also one that stays', () => {
+    for (const { name, setup, between } of CASES) {
+      const now = expects(() => -between(0.05, 0.5));
+      const { withoutEnd, spending } = beginOwnersSpend({ ...setup, shortLater: 0.1 })(now);
+      expect(withoutEnd, name).toBe(false);
+      expect(spending, name).toBeLessThan(Infinity);
     }
   });
 });

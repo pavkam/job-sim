@@ -663,6 +663,8 @@ export interface Industries {
   readonly soldToHouseholds: Known<'share', By<Industry>>;
   /** Share of its sales that the state buys. */
   readonly soldToTheState?: Known<'share', By<Industry>>;
+  /** Share of all spending on this kind of business that the state pays, with its public insurance. Not read yet. */
+  readonly stateOrItsInsurancePays?: Known<'share', Partial<By<Industry>>>;
   /** Share of its sales that are bought as investment. */
   readonly soldAsInvestment?: Known<'share', By<Industry>>;
   /** Share of its sales that go abroad. */
@@ -688,6 +690,8 @@ export interface Jobs {
   readonly workers?: Known<'share', Partial<By<Occupation>>>;
   /** Average pay in this occupation divided by average pay of all workers. */
   readonly pay?: Known<'ratio', Partial<By<Occupation>>>;
+  /** Years of training for this work that the law asks for, at least. 0: closed by a certificate or an exam, and no length is known. No number: not known to be closed. Not read yet. */
+  readonly trainingByLaw?: Known<'years', Partial<By<Occupation>>>;
   /** Workers by occupation code of the international classification ISCO-08. */
   readonly byIsco?: Known<'people', By<IscoGroup>>;
   /** Workers by industry code of the international classification ISIC rev. 4. */

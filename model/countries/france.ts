@@ -136,6 +136,24 @@ export const france = countryModel({
       }),
       estimatedBy(method.payByOccupationUsSpread),
     ),
+    trainingByLaw: joined(
+      by.jobs.trainingByLaw.euRegulatedProfessions.of({ elec_trades: 0, lawyers: 3 }, 2026, {
+        at: words(
+          'Search by profession: ',
+          {
+            elec_trades: 'Electrician / Senior electrician / Specialised electrician;',
+            lawyers: 'Lawyer/Barrister/Solicitor;',
+          },
+          ' column Qualification level',
+        ),
+        note: {
+          elec_trades:
+            'A few countries close only some work of electricians, such as signing off a new installation',
+          lawyers: '',
+        },
+      }),
+      by.jobs.trainingByLaw.euDirective200536.of({ doctors: 5, nurses: 3 }, 2026),
+    ),
     byIsco: by.jobs.byIsco.of(
       {
         '1': 2_228_599,

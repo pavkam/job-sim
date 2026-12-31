@@ -1,0 +1,139 @@
+/** What people spend who aren't short of money when the rate moves, in whole runs of real countries. Equations: docs/model/equations.md. */
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { describe, expect, it } from 'vitest';
+import { emptyScenario, factOf, type Country, type IndicatorId, type Run } from '../../contract';
+import { ownersOf } from '../model/ownersHere';
+import type { NewRules } from '../model/simulation';
+import { aiStory, openProofs } from './cases';
+
+const ROOT = join(import.meta.dirname, '../../..');
+const { library, places, runOf, heldAt } = openProofs(path =>
+  Promise.resolve(JSON.parse(readFileSync(join(ROOT, 'public/data', path), 'utf8')) as unknown),
+);
+const WITHOUT: NewRules = { rate: 'comes back', interest: 'from who pays to who gets it' };
+const RULES: NewRules = { ...WITHOUT, owners: 'bonds run for years' };
+const COUNTRIES = ['BRA', 'TUR', 'USA', 'DEU', 'FIN', 'ESP'];
+const MOVES = 0.35;
+
+const spentByRate = ({ metrics: { consumption } }: Run, month: number): number =>
+  consumption.causes.find(({ id }) => id === 'rate')!.values[month]!;
+const without = (country: Country, missing: IndicatorId): Country => ({
+  ...country,
+  facts: Object.fromEntries(
+    Object.entries(country.facts).filter(([key]) => key.split(':')[0] !== missing),
+  ),
+});
+/** Every country with all the facts. */
+const known = async (): Promise<Country[]> => {
+  const all = await Promise.all((await places()).map(where => library.country(where)));
+  return all.filter(country => 'setup' in ownersOf(country, MOVES, 'bonds run for years'));
+};
+
+describe('what people spend who own something, in a run', () => {
+  it('OW10 while nothing happens nobody spends more or less, in every country with the facts', async () => {
+    const countries = await known();
+    expect(countries.length).toBeGreaterThan(20);
+    for (const country of countries) {
+      const run = await runOf(emptyScenario(country.iso3, 2027, 2029), country, RULES);
+      const gdp = run.metrics.gdp.baseline;
+      for (const more of run.ownersMoved!.spending) {
+        expect(Math.abs(more / gdp), country.iso3).toBeLessThan(1e-12);
+      }
+    }
+  });
+
+  // Accounting: what they spend is taken from an income that is the same that month, so the rest of it is saved.
+  it('OW11 in the first month that the rate moves, pay and benefits are as without the rule, and spending differs by just its dollars', async () => {
+    for (const where of COUNTRIES) {
+      const country = await library.country(where);
+      const [plain, ruled] = [
+        await heldAt(country, 0.01, WITHOUT, 1),
+        await heldAt(country, 0.01, RULES, 1),
+      ];
+      const month = ruled.ownersMoved!.spending.findIndex(more => more !== 0);
+      expect(month, where).toBeGreaterThan(0);
+      const gdp = plain.metrics.gdp.baseline;
+      for (const id of ['labourIncome', 'welfareCost'] as const) {
+        expect(ruled.metrics[id].values[month], `${where} ${id}`).toBe(
+          plain.metrics[id].values[month],
+        );
+      }
+      const more = spentByRate(ruled, month) - spentByRate(plain, month);
+      expect(more / gdp, where).toBeCloseTo(ruled.ownersMoved!.spending[month]! / gdp, 12);
+    }
+  });
+
+  it('OW12 where a fact is missing the rate moves nothing that owners spend, the run says which, and no old rule steps in', async () => {
+    const country = without(await library.country('BRA'), 'wealth_by_asset');
+    const [plain, ruled] = [
+      await heldAt(country, 0.01, WITHOUT, 2),
+      await heldAt(country, 0.01, RULES, 2),
+    ];
+    expect(ruled.ownersMoved!.missing).toEqual(['wealth_by_asset']);
+    expect(ruled.metrics.consumption.values).toEqual(plain.metrics.consumption.values);
+  });
+
+  // Theory: owners who ask for nothing for ever would pay any price. Nobody can believe in a rate that brings that about.
+  it('OW13 where the rate comes back what people own always has a worth, in every country, also when work goes for good', async () => {
+    for (const country of await known()) {
+      const run = await runOf(aiStory(country.iso3), country, RULES);
+      expect(run.ownersMoved!.missing, country.iso3).toEqual([]);
+    }
+  });
+
+  it('OW14 how far people look ahead, for their own life or that of their children too, moves GDP by less than 0.1%', async () => {
+    for (const where of COUNTRIES) {
+      const country = await library.country(where);
+      const years = factOf(country, 'years_left_at_middle_age')!;
+      const longer: Country = {
+        ...country,
+        facts: { ...country.facts, years_left_at_middle_age: { ...years, value: 2 * years.value } },
+      };
+      const [near, far] = [
+        await runOf(aiStory(where), country, RULES),
+        await runOf(aiStory(where), longer, RULES),
+      ];
+      const gdp = near.metrics.gdp.baseline;
+      const most = near.metrics.gdp.values.reduce(
+        (worst, value, m) => Math.max(worst, Math.abs(value - far.metrics.gdp.values[m]!)),
+        0,
+      );
+      expect(most / gdp, where).toBeLessThan(0.001);
+    }
+  });
+
+  it('OW15 without the path of the rate, or with the old line still on, the run stops', async () => {
+    const quiet = emptyScenario('USA', 2027, 2028);
+    await expect(
+      runOf(quiet, undefined, { rate: 'comes back', owners: 'bonds run for years' }),
+    ).rejects.toThrow('interest');
+    await expect(runOf(quiet, undefined, { owners: 'bonds run for years' })).rejects.toThrow(
+      'rate',
+    );
+  });
+
+  // Accounting: whatever somebody goes on spending is paid for by what they own and by what still comes in.
+  it('OW19 what owners have and what still comes in pay for just what they spend, and where they would own more than that the run stops', async () => {
+    for (const country of await known()) {
+      const owners = ownersOf(country, MOVES, 'bonds run for years');
+      if (!('setup' in owners)) {
+        throw new Error(`${country.iso3} lacks a fact`);
+      }
+      const { owned, asked } = owners.setup;
+      const spend = owners.part * factOf(country, 'household_consumption')!.value;
+      const paid = owned.reduce((sum, { amount0 }) => sum + amount0, 0) * asked;
+      expect(paid, country.iso3).toBeCloseTo(spend, 9);
+      expect(Math.min(...owned.map(({ amount0 }) => amount0)), country.iso3).toBeGreaterThanOrEqual(
+        0,
+      );
+    }
+    const country = await library.country('USA');
+    const wealth = factOf(country, 'household_wealth')!;
+    const richer = {
+      ...country,
+      facts: { ...country.facts, household_wealth: { ...wealth, value: 3 * wealth.value } },
+    };
+    expect(() => ownersOf(richer, MOVES, 'bonds run for years')).toThrow('USA');
+  });
+});

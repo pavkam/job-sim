@@ -54,7 +54,7 @@ $\beta$ isn't a number that we choose. It is what the pay of the start says. (Th
 
 Both go on the table. Neither needs `pay_adjust_months`.
 
-**5. Who looks where.** In a normal year as many go from one kind to another as come back (`downgrade_share`, 0.44 in the United States). When a kind becomes worth more than another, by its pay and by the chance to get in, more look there, by $e^{\theta\,(\text{worth}_h - \text{worth}_k)}$. $\theta$ is a number that theory leaves open. Between 2 and 10 it moves the pay of new carers by half a point in the trial.
+**5. Who looks where.** In a normal year as many go from one kind to another as come back (`downgrade_share`, 0.44 in the United States). When a kind becomes worth more than another, by its pay and by the chance to get in, more look there, by $e^{\theta\,(\text{worth}_h - \text{worth}_k)}$. $\theta$ is a number that theory leaves open. Between 2 and 10 it moves the pay of new carers by half a point in the trial, and that of simple work without training by two and a half. Below their schooling people look only once it is worth more than their own kind, then as readily as elsewhere, by how many work there. Where people look and what they find there is worked out in one go: by last month's chances a crowd would run into a full kind and back, for ever.
 
 **6. What stops pay.**
 
@@ -96,14 +96,14 @@ Studies find −0.07 to −0.2. So the last fails and the first is a little weak
 
 | | A place earns 5% above pay | 15% | 40% |
 | --- | --- | --- | --- |
-| New carers | −3.9 | −8.4 | −13.2 |
-| All carers, only new jobs at the new pay | −2.1 | −4.6 | −7.4 |
-| All carers, pay agreed anew once a year | −3.8 | −8.3 | −13.0 |
+| New carers | −3.9 | −8.4 | −13.1 |
+| All carers, only new jobs at the new pay | −2.1 | −4.6 | −7.3 |
+| All carers, pay agreed anew once a year | −3.8 | −8.2 | −12.9 |
 | New in shops and kitchens | −4.0 | −8.5 | −13.3 |
 | Nurses, teachers, doctors, police | 0 | 0 | 0 |
 
 - **Carers lose pay though no job of theirs is lost.** This is what the user expects. It comes from who can do the work, and nothing in the rule knows the word care.
-- **It is the crowd that does it.** If only shops, offices, factories and trades lose 15%, new carers are offered 12.4% less at a gain of 15%. If nobody could change their kind of work, nothing.
+- **It is the crowd that does it.** If only shops, offices, factories and trades lose 15%, new carers are offered 12.2% less at a gain of 15%. If nobody could change their kind of work, nothing.
 - **Closed kinds don't move at all.** That is too clean. Their own reasons aren't in the trial: the state's budget, fewer patients who can pay, nurses who take other work.
 
 ## Tests held apart
@@ -154,11 +154,15 @@ The order is right: what one can start soon falls, what needs training doesn't. 
 9. **PK9** Where the state sets all pay of a kind, the crowd doesn't move it.
 10. **PK10** What new workers get less is what their employers pay less, the same dollar.
 11. **PK11** Two kinds that are alike in everything move alike, and one kind cut in two gives the same as before.
+12. **PK12** After a slump nobody runs there and back from kind to kind, and what people find doesn't hang on what they believed before.
+13. **PK13** After a slump that ends pay moves less from decade to decade.
+
+All of them hold for the [function alone](../../src/engine/model/payOfWork.ts), in up to 200 drawn markets. It isn't tied into a run. The [trial](../../scripts/docs/pay_by_kind_trial.mjs) was written apart from it and goes by last month's chances. The two are within 0.13 points of each other in twelve cases.
 
 ## What is not here
 
 - **What cheaper work does to prices and buyers** is task 1267. Until then $y$ stays as it is after prices. When a kind of business has to sell cheaper, $y$ falls and pay with it.
 - **How many need care** is task 1268.
-- **People who leave the workforce** follow the engine's own rule. In the trial nobody leaves, so its pay falls a little too much.
+- **People who leave the workforce** follow the engine's own rule. In the trial nobody leaves, so its pay falls a little too much. The young who choose another kind of work, and the old who retire, aren't there either: without them pay takes decades to settle.
 - **People at work who look for something better** don't move until their job ends. In a slump that matters little, in a boom it does.
 - **Places in schools.** Who is trained comes only after years, and how many places there are isn't known yet.

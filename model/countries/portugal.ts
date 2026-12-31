@@ -122,6 +122,13 @@ export const portugal = countryModel({
       by.jobs.pay.of({ doctors: 2.07, nurses: 0.94 }, 2024),
       estimatedBy(method.payByOccupationUsSpread),
     ),
+    trainingByLaw: joined(
+      by.jobs.trainingByLaw.euRegulatedProfessions.of(
+        { teachers: 3, lawyers: 3, primary_teach: 3 },
+        2026,
+      ),
+      by.jobs.trainingByLaw.euDirective200536.of({ doctors: 5, nurses: 3 }, 2026),
+    ),
     byIsco: by.jobs.byIsco.of(
       {
         '1': 304_438,

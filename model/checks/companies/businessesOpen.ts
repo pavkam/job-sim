@@ -992,4 +992,13 @@ export const businessesOpen: readonly Check[] = [
         legal_account: [0.0931, 27.3, 2018, 2017, 2018],
       },
     }),
+  check(
+    'range',
+    'no_second_source',
+    'researcher-2',
+    '2026-12-31',
+    'Each country has one office that counts this',
+  )
+    .own()
+    .of({ KOR: every(23) }),
 ];

@@ -5,7 +5,7 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { emptyScenario } from '../../contract';
+import { emptyScenario, factOf, type IndicatorId } from '../../contract';
 import { beginLastingIncome } from '../model/lastingIncome';
 import {
   beginOwnersSpending,
@@ -15,7 +15,7 @@ import {
 } from '../model/ownersSpending';
 import { paidOutToOwners } from '../model/paidOutToOwners';
 import { random } from '../random';
-import { aiStory, NEW_RULES, openProofs } from './cases';
+import { aiStory, NEW_RULES, openProofs, spentOfLasting } from './cases';
 
 const ROOT = join(import.meta.dirname, '../../..');
 const { heldAt, library, runOf } = openProofs(path =>
@@ -124,6 +124,36 @@ describe('what owners have and spend of profits', () => {
         none!.metrics.gdp.baseline;
       expect(lost(5), rules.lasting).toBeGreaterThan(0.01);
       expect(Math.abs(lost(20) - lost(15)), rules.lasting).toBeLessThan(lost(5) / 10);
+    }
+  });
+
+  // Theory: each round of a cut takes less out than the one before, by what goes to taxes, what is saved and what is bought abroad.
+  // So the country's own accounts say how far it can go at most, whatever the run does in between.
+  it('OS12 with the bank held, a lasting cut never takes more than all its rounds together', async () => {
+    for (const where of ['USA', 'BRA', 'DEU']) {
+      const country = await library.country(where);
+      const of = (id: IndicatorId, ...category: string[]): number =>
+        factOf(country, id, ...category)!.value;
+      const bought = of('household_consumption') + of('investment') + of('government_consumption');
+      const abroad = (bought + of('exports') - 1) / bought;
+      const taxes = ['income', 'social', 'profit'].reduce(
+        (sum, id) => sum + of('tax_by_type', id),
+        0,
+      );
+      const builds = of('investment') - of('state_investment_share_gdp');
+      for (const rules of NEW_RULES) {
+        const [cut, none] = await Promise.all(
+          [0.01, 0].map(stateCut => heldAt(country, 0, rules, 20, stateCut)),
+        );
+        const spent = spentOfLasting(none!, country, rules.lasting!);
+        const again = Math.max(spent.workers, spent.owners) * (1 - taxes) + builds;
+        const most = 0.01 / (1 - (1 - abroad) * again);
+        const gdp = none!.metrics.gdp;
+        const lost = gdp.values.map(
+          (value, m) => (value - cut!.metrics.gdp.values[m]!) / gdp.baseline,
+        );
+        expect(Math.max(...lost), `${where}, ${rules.lasting}`).toBeLessThan(most);
+      }
     }
   });
 

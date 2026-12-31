@@ -1,5 +1,5 @@
 /** Businesses of this kind that close for good in a normal year, people who work alone included, as a year's share of all that were active in that year. Sold, merged or split up is not closed. */
-import { joined, noneKnown, words } from '../../kit/number';
+import { joined, measured, noneKnown, share, words } from '../../kit/number';
 import { measures } from '../../kit/series';
 import { row } from '../../kit/table';
 import * as method from '../../methods';
@@ -235,6 +235,29 @@ const columns9 = [
   'personal_household',
 ] as const;
 const columns10 = [
+  'mining',
+  'mfg_light',
+  'mfg_process',
+  'mfg_elec_veh',
+  'construction',
+  'wholesale',
+  'retail',
+  'transport',
+  'logistics',
+  'hotels',
+  'food_service',
+  'info_comms',
+  'banking',
+  'insurance',
+  'real_estate',
+  'admin_support',
+  'education',
+  'health',
+  'social_care',
+  'arts_sport',
+  'personal_household',
+] as const;
+const columns11 = [
   'mfg_food',
   'mfg_light',
   'mfg_metal',
@@ -258,7 +281,7 @@ const columns10 = [
   'arts_sport',
   'personal_household',
 ] as const;
-const columns11 = [
+const columns12 = [
   'mining',
   'mfg_food',
   'mfg_light',
@@ -284,7 +307,7 @@ const columns11 = [
   'arts_sport',
   'personal_household',
 ] as const;
-const columns12 = [
+const columns13 = [
   'mfg_food',
   'mfg_light',
   'mfg_process',
@@ -309,7 +332,7 @@ const columns12 = [
   'arts_sport',
   'personal_household',
 ] as const;
-const columns13 = [
+const columns14 = [
   'mfg_food',
   'mfg_light',
   'mfg_process',
@@ -1248,6 +1271,61 @@ export const businessesClose = {
       note: note.businessesClosing3,
     },
   ),
+  KOR: joined(
+    measured(
+      share(
+        row(columns10)([
+          0.1333, 0.09901, 0.07226, 0.08824, 0.07877, 0.117, 0.1586, 0.08013, 0.107, 0.1345, 0.1932,
+          0.1347, 0.1927, 0.2037, 0.1217, 0.1561, 0.1698, 0.05138, 0.2247, 0.1958, 0.1284,
+        ]),
+      ),
+      from.oecdBusinessDemography.at(
+        words(
+          'KOR, ',
+          {
+            mining: 'B,',
+            mfg_light: 'C13_14+C15+C16+C17_18+C31_32,',
+            mfg_process: 'C19+C20+C21+C22+C23,',
+            mfg_elec_veh: 'C26+C27+C29_30,',
+            construction: 'F,',
+            wholesale: 'G46,',
+            retail: 'G45+G47,',
+            transport: 'H49+H50+H51,',
+            logistics: 'H52+H53,',
+            hotels: 'I55,',
+            food_service: 'I56,',
+            info_comms: 'J,',
+            banking: 'K64+K66,',
+            insurance: 'K65,',
+            real_estate: 'L,',
+            admin_support: 'N,',
+            education: 'P,',
+            health: 'Q86,',
+            social_care: 'Q87_88,',
+            arts_sport: 'R,',
+            personal_household: 'S95+S96,',
+          },
+          ' D over ENTR, 2012, 2013, 2014, 2015',
+        ),
+        2015,
+        'All businesses, people who work alone too. Mean of 2012, 2013, 2014, 2015, years without a slump',
+      ),
+      method.businessTurnover,
+    ),
+    measured(
+      share({ mfg_food: 0.1142, mfg_metal: 0.06783 }),
+      from.oecdBusinessDemography.at(
+        words(
+          'KOR, ',
+          { mfg_food: 'C10T12,', mfg_metal: 'C24_25+C28+C33,' },
+          ' D over ENTR, 2012, 2013, 2014',
+        ),
+        2014,
+        'All businesses, people who work alone too. Mean of 2012, 2013, 2014, years without a slump',
+      ),
+      method.businessTurnover,
+    ),
+  ),
   LTU: listEurostatBdSize.of(
     row(columns)([
       0.02852, 0.09634, 0.1128, 0.09365, 0.1065, 0.03837, 0.04314, 0.1612, 0.05187, 0.103, 0.2028,
@@ -1292,7 +1370,7 @@ export const businessesClose = {
   ),
   LUX: joined(
     listEurostatBdSize.of(
-      row(columns10)([
+      row(columns11)([
         0.04553, 0.06316, 0.03715, 0.03397, 0.06035, 0.06769, 0.08595, 0.05246, 0.07828, 0.04972,
         0.07889, 0.08281, 0.05348, 0.05917, 0.08095, 0.07775, 0.06871, 0.1012, 0.03335, 0.01667,
         0.09376, 0.08654,
@@ -1378,7 +1456,7 @@ export const businessesClose = {
   ),
   MKD: joined(
     listEurostatBdSize.of(
-      row(columns11)([
+      row(columns12)([
         0.07292, 0.06774, 0.06626, 0.05158, 0.05236, 0.03316, 0.05735, 0.06445, 0.06271, 0.06829,
         0.05451, 0.05855, 0.05817, 0.0975, 0.06042, 0.0374, 0.05237, 0.04429, 0.05644, 0.06402,
         0.04279, 0.03038, 0.07292, 0.07235,
@@ -1424,7 +1502,7 @@ export const businessesClose = {
     }),
   ),
   MLT: listEurostatBdSize.of(
-    row(columns12)([
+    row(columns13)([
       0.102, 0.1044, 0.07798, 0.08043, 0.05195, 0.0914, 0.08045, 0.08997, 0.111, 0.1826, 0.09764,
       0.1168, 0.1327, 0.08909, 0.11, 0.07369, 0.1292, 0.1388, 0.1175, 0.1527, 0.08968, 0.1274,
       0.09149,
@@ -1762,7 +1840,7 @@ export const businessesClose = {
     },
   ),
   SVN: listEurostatBdSize.of(
-    row(columns13)([
+    row(columns14)([
       0.0547, 0.0532, 0.04399, 0.0532, 0.0516, 0.03122, 0.06046, 0.0645, 0.06776, 0.0595, 0.1353,
       0.08035, 0.09417, 0.07905, 0.05374, 0.05831, 0.04688, 0.09126, 0.09968, 0.09912, 0.06901,
       0.146, 0.1161, 0.07233,

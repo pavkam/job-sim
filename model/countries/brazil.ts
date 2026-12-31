@@ -1,6 +1,6 @@
 import { countryModel } from '../kit/country';
 import { estimatedBy, withRest } from '../kit/estimate';
-import { joined, measured, months, ofGdp, share, words } from '../kit/number';
+import { joined, measured, months, ofGdp, share, words, years } from '../kit/number';
 import * as method from '../methods';
 import { floatingCurrency } from '../money/currency';
 import * as note from '../notes';
@@ -129,6 +129,25 @@ export const brazil = countryModel({
       estimatedBy(method.occupationSplitOwn, method.detailPublishedNurses, method.detailSplitUs),
     ),
     pay: estimatedBy(method.payByOccupationUsSpread, method.healthPayRelation),
+    trainingByLaw: joined(
+      measured(
+        years({ doctors: 6 }),
+        from.braMedicine2014.at(
+          'Article 2, single paragraph: 7,200 hours and at least six years',
+          2026,
+        ),
+        method.trainingByLaw,
+      ),
+      measured(
+        years({ nurses: 5 }),
+        from.braHealthCourses2009.at(
+          'Annex: nursing 4,000 hours; Article 2 III d: at least five years for 3,600 to 4,000 hours',
+          2026,
+          'Nurses with a degree. Technicians of nursing do much of the work and train for less',
+        ),
+        method.trainingByLaw,
+      ),
+    ),
     byIsco: by.jobs.byIsco.of(
       {
         '1': 3_757_137,
@@ -714,6 +733,9 @@ export const brazil = countryModel({
         'Farms are free of the limit',
       ),
     ),
+    employersClose: table.companies.employersClose.BRA,
+    employersOpen: table.companies.employersOpen.BRA,
+    employersLeftAfter1: table.companies.employersLeftAfter1.BRA,
   },
 
   farms: {

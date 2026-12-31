@@ -668,6 +668,14 @@ const SAID: Readonly<Record<string, Said>> = {
     percent,
     'For someone newly hired, the state pays # of what a worker costs the company in a year. We calculated that from a study in France.',
   ],
+  hiring_cost_trained: [
+    value => `${plain(value)} months`,
+    'To fill one job for somebody with a trade or a diploma costs a company about # of pay.',
+  ],
+  hiring_cost_simple: [
+    value => `${plain(value)} months`,
+    'To fill one job that is learned on the spot costs a company about # of pay. We estimated that from one survey.',
+  ],
   hiring_credit_jobs: [
     percent,
     'Of the hires that the state pays a part of, # are jobs that wouldn’t be there otherwise.',

@@ -71,39 +71,7 @@ const columns3 = [
   'personal_household',
 ] as const;
 const columns4 = [
-  'mfg_food',
-  'mfg_elec_veh',
-  'construction',
-  'wholesale',
-  'retail',
-  'transport',
-  'food_service',
-  'info_comms',
-  'banking',
-  'real_estate',
-  'legal_account',
-  'prof_other',
-  'admin_support',
-  'health',
-  'social_care',
-  'arts_sport',
-] as const;
-const columns5 = [
-  'construction',
-  'wholesale',
-  'retail',
-  'food_service',
-  'info_comms',
-  'banking',
-  'real_estate',
-  'legal_account',
-  'prof_other',
-  'admin_support',
-  'education',
-  'health',
-  'personal_household',
-] as const;
-const columns6 = [
+  'mining',
   'mfg_food',
   'mfg_light',
   'mfg_process',
@@ -125,7 +93,40 @@ const columns6 = [
   'admin_support',
   'education',
   'health',
+  'social_care',
   'arts_sport',
+] as const;
+const columns5 = [
+  'mfg_food',
+  'mfg_elec_veh',
+  'construction',
+  'wholesale',
+  'retail',
+  'transport',
+  'food_service',
+  'info_comms',
+  'banking',
+  'real_estate',
+  'legal_account',
+  'prof_other',
+  'admin_support',
+  'health',
+  'social_care',
+  'arts_sport',
+] as const;
+const columns6 = [
+  'construction',
+  'wholesale',
+  'retail',
+  'food_service',
+  'info_comms',
+  'banking',
+  'real_estate',
+  'legal_account',
+  'prof_other',
+  'admin_support',
+  'education',
+  'health',
   'personal_household',
 ] as const;
 const columns7 = [
@@ -150,14 +151,15 @@ const columns7 = [
   'admin_support',
   'education',
   'health',
-  'social_care',
   'arts_sport',
   'personal_household',
 ] as const;
 const columns8 = [
   'mfg_food',
   'mfg_light',
+  'mfg_process',
   'mfg_metal',
+  'mfg_elec_veh',
   'utilities',
   'construction',
   'wholesale',
@@ -179,6 +181,7 @@ const columns8 = [
   'personal_household',
 ] as const;
 const columns9 = [
+  'mfg_food',
   'mfg_light',
   'mfg_metal',
   'utilities',
@@ -202,9 +205,9 @@ const columns9 = [
   'personal_household',
 ] as const;
 const columns10 = [
-  'mfg_food',
   'mfg_light',
   'mfg_metal',
+  'utilities',
   'construction',
   'wholesale',
   'retail',
@@ -213,9 +216,13 @@ const columns10 = [
   'hotels',
   'food_service',
   'info_comms',
+  'banking',
   'real_estate',
+  'legal_account',
+  'prof_other',
   'admin_support',
   'education',
+  'health',
   'social_care',
   'arts_sport',
   'personal_household',
@@ -223,7 +230,6 @@ const columns10 = [
 const columns11 = [
   'mfg_food',
   'mfg_light',
-  'mfg_process',
   'mfg_metal',
   'construction',
   'wholesale',
@@ -234,16 +240,36 @@ const columns11 = [
   'food_service',
   'info_comms',
   'real_estate',
-  'legal_account',
-  'prof_other',
   'admin_support',
   'education',
-  'health',
+  'social_care',
   'arts_sport',
   'personal_household',
 ] as const;
 const columns12 = [
   'mfg_food',
+  'mfg_light',
+  'mfg_process',
+  'mfg_metal',
+  'construction',
+  'wholesale',
+  'retail',
+  'transport',
+  'logistics',
+  'hotels',
+  'food_service',
+  'info_comms',
+  'real_estate',
+  'legal_account',
+  'prof_other',
+  'admin_support',
+  'education',
+  'health',
+  'arts_sport',
+  'personal_household',
+] as const;
+const columns13 = [
+  'mfg_food',
   'mfg_metal',
   'utilities',
   'construction',
@@ -260,7 +286,7 @@ const columns12 = [
   'arts_sport',
   'personal_household',
 ] as const;
-const columns13 = [
+const columns14 = [
   'construction',
   'wholesale',
   'retail',
@@ -270,28 +296,47 @@ const columns13 = [
   'admin_support',
   'education',
   'health',
-  'arts_sport',
-  'personal_household',
-] as const;
-const columns14 = [
-  'mfg_light',
-  'mfg_metal',
-  'construction',
-  'wholesale',
-  'retail',
-  'transport',
-  'logistics',
-  'food_service',
-  'info_comms',
-  'real_estate',
-  'legal_account',
-  'prof_other',
-  'admin_support',
-  'education',
   'arts_sport',
   'personal_household',
 ] as const;
 const columns15 = [
+  'mfg_food',
+  'mfg_metal',
+  'construction',
+  'wholesale',
+  'retail',
+  'logistics',
+  'hotels',
+  'food_service',
+  'info_comms',
+  'real_estate',
+  'legal_account',
+  'prof_other',
+  'admin_support',
+  'education',
+  'health',
+  'social_care',
+  'arts_sport',
+] as const;
+const columns16 = [
+  'mfg_light',
+  'mfg_metal',
+  'construction',
+  'wholesale',
+  'retail',
+  'transport',
+  'logistics',
+  'food_service',
+  'info_comms',
+  'real_estate',
+  'legal_account',
+  'prof_other',
+  'admin_support',
+  'education',
+  'arts_sport',
+  'personal_household',
+] as const;
+const columns17 = [
   'mfg_light',
   'mfg_metal',
   'construction',
@@ -308,38 +353,60 @@ const columns15 = [
   'education',
   'health',
   'arts_sport',
-  'personal_household',
-] as const;
-const columns16 = [
-  'mfg_food',
-  'mfg_light',
-  'construction',
-  'wholesale',
-  'retail',
-  'transport',
-  'food_service',
-  'info_comms',
-  'legal_account',
-  'prof_other',
-  'admin_support',
-  'personal_household',
-] as const;
-const columns17 = [
-  'construction',
-  'wholesale',
-  'retail',
-  'transport',
-  'food_service',
-  'info_comms',
-  'banking',
-  'real_estate',
-  'prof_other',
-  'admin_support',
   'personal_household',
 ] as const;
 const columns18 = [
   'mfg_food',
   'mfg_light',
+  'construction',
+  'wholesale',
+  'retail',
+  'transport',
+  'food_service',
+  'info_comms',
+  'legal_account',
+  'prof_other',
+  'admin_support',
+  'personal_household',
+] as const;
+const columns19 = [
+  'construction',
+  'wholesale',
+  'retail',
+  'transport',
+  'food_service',
+  'info_comms',
+  'banking',
+  'real_estate',
+  'prof_other',
+  'admin_support',
+  'personal_household',
+] as const;
+const columns20 = [
+  'agri',
+  'mfg_metal',
+  'construction',
+  'wholesale',
+  'retail',
+  'transport',
+  'logistics',
+  'hotels',
+  'food_service',
+  'info_comms',
+  'banking',
+  'real_estate',
+  'legal_account',
+  'prof_other',
+  'admin_support',
+  'education',
+  'health',
+  'social_care',
+  'arts_sport',
+  'personal_household',
+] as const;
+const columns21 = [
+  'mfg_food',
+  'mfg_light',
   'mfg_process',
   'mfg_metal',
   'construction',
@@ -361,7 +428,7 @@ const columns18 = [
   'arts_sport',
   'personal_household',
 ] as const;
-const columns19 = [
+const columns22 = [
   'mfg_food',
   'mfg_light',
   'mfg_process',
@@ -386,7 +453,7 @@ const columns19 = [
   'arts_sport',
   'personal_household',
 ] as const;
-const columns20 = [
+const columns23 = [
   'mfg_food',
   'mfg_light',
   'mfg_process',
@@ -407,7 +474,7 @@ const columns20 = [
   'arts_sport',
   'personal_household',
 ] as const;
-const columns21 = [
+const columns24 = [
   'mfg_light',
   'mfg_metal',
   'construction',
@@ -424,7 +491,7 @@ const columns21 = [
   'education',
   'personal_household',
 ] as const;
-const columns22 = [
+const columns25 = [
   'mining',
   'mfg_food',
   'mfg_light',
@@ -451,7 +518,7 @@ const columns22 = [
   'arts_sport',
   'personal_household',
 ] as const;
-const columns23 = [
+const columns26 = [
   'mining',
   'mfg_food',
   'mfg_light',
@@ -518,6 +585,45 @@ const listEurostatBd9fhSzClR2 = measures(
   'share',
   from.eurostatBd9fhSzClR2,
   'bd_9fh_sz_cl_r2, C24_C25 + C28 + C33, BE, opened 2018, counted {year}',
+  {
+    error: noneKnown,
+    note: 'Only those with employees: opening is the first employee, closing is the end of the last one, with or without the end of the business. Those that opened in 2018, counted in {year}',
+    method: method.businessSurvival,
+  },
+);
+const listOecdBusinessDemography = measures(
+  'share',
+  from.oecdBusinessDemography,
+  words(
+    '{code}, ',
+    {
+      mining: 'B,',
+      mfg_food: 'C10T12,',
+      mfg_light: 'C13_14+C15+C16+C17_18+C31_32,',
+      mfg_process: 'C19+C20+C21+C22+C23,',
+      mfg_metal: 'C24_25+C28+C33,',
+      mfg_elec_veh: 'C26+C27+C29_30,',
+      utilities: 'D+E,',
+      construction: 'F,',
+      wholesale: 'G46,',
+      retail: 'G45+G47,',
+      transport: 'H49+H50+H51,',
+      logistics: 'H52+H53,',
+      hotels: 'I55,',
+      food_service: 'I56,',
+      info_comms: 'J,',
+      banking: 'K64+K66,',
+      real_estate: 'L,',
+      legal_account: 'M69,',
+      prof_other: 'M70+M71+M72+M73+M74+M75,',
+      admin_support: 'N,',
+      education: 'P,',
+      health: 'Q86,',
+      social_care: 'Q87_88,',
+      arts_sport: 'R,',
+    },
+    ' YS1 of {year} over B of 2018',
+  ),
   {
     error: noneKnown,
     note: 'Only those with employees: opening is the first employee, closing is the end of the last one, with or without the end of the business. Those that opened in 2018, counted in {year}',
@@ -604,8 +710,16 @@ export const employersLeftAfter1 = {
       ),
     },
   ),
-  CHE: listEurostatBd9fhSzClR2.of(
+  BRA: listOecdBusinessDemography.of(
     row(columns4)([
+      0.7679, 0.7843, 0.7659, 0.8215, 0.7704, 0.8194, 0.7526, 0.6573, 0.7734, 0.7342, 0.7175,
+      0.7837, 0.7756, 0.7104, 0.7851, 0.7681, 0.7568, 0.7998, 0.7289, 0.7622, 0.804, 0.8617, 0.8257,
+      0.7496,
+    ]),
+    2019,
+  ),
+  CHE: listEurostatBd9fhSzClR2.of(
+    row(columns5)([
       0.8814, 0.875, 0.8663, 0.8269, 0.8703, 0.8333, 0.8345, 0.874, 0.8399, 0.8478, 0.875, 0.8778,
       0.8921, 0.9338, 0.9238, 0.8039,
     ]),
@@ -636,7 +750,7 @@ export const employersLeftAfter1 = {
     },
   ),
   CYP: listEurostatBdSalge1Size.of(
-    row(columns5)([
+    row(columns6)([
       0.9303, 0.8932, 0.9444, 0.9257, 0.917, 0.9581, 0.9139, 0.9695, 0.9317, 0.9231, 0.945, 0.9581,
       0.9561,
     ]),
@@ -664,7 +778,7 @@ export const employersLeftAfter1 = {
     },
   ),
   CZE: listEurostatBdSalge1Size.of(
-    row(columns6)([
+    row(columns7)([
       0.8527, 0.8534, 0.8579, 0.8847, 0.8333, 0.8432, 0.8606, 0.8577, 0.8627, 0.8349, 0.8512,
       0.8208, 0.8561, 0.8485, 0.7253, 0.8505, 0.8552, 0.8582, 0.8631, 0.8508, 0.9188, 0.7846,
       0.8699,
@@ -703,7 +817,7 @@ export const employersLeftAfter1 = {
     },
   ),
   DEU: listEurostatBdSalge1Size.of(
-    row(columns7)([
+    row(columns8)([
       0.8808, 0.875, 0.8876, 0.886, 0.8833, 0.8733, 0.8615, 0.8562, 0.8533, 0.8719, 0.8383, 0.8123,
       0.8506, 0.854, 0.813, 0.7672, 0.8691, 0.84, 0.8576, 0.8422, 0.8757, 0.9032, 0.8492, 0.8593,
     ]),
@@ -742,7 +856,7 @@ export const employersLeftAfter1 = {
     },
   ),
   DNK: listEurostatBdSalge1Size.of(
-    row(columns8)([
+    row(columns9)([
       0.844, 0.8216, 0.837, 0.8471, 0.8539, 0.8327, 0.7896, 0.8669, 0.7712, 0.8507, 0.8293, 0.8254,
       0.4534, 0.886, 0.8677, 0.8175, 0.831, 0.6721, 0.8998, 0.6491, 0.7881, 0.8142,
     ]),
@@ -779,7 +893,7 @@ export const employersLeftAfter1 = {
     },
   ),
   ESP: listEurostatBdSalge1Size.of(
-    row(columns7)([
+    row(columns8)([
       0.8295, 0.7895, 0.8466, 0.8448, 0.8913, 0.8615, 0.7577, 0.7991, 0.7535, 0.7576, 0.6977,
       0.8185, 0.7152, 0.817, 0.8529, 0.8177, 0.8305, 0.8071, 0.7564, 0.81, 0.8656, 0.8396, 0.7848,
       0.763,
@@ -858,7 +972,7 @@ export const employersLeftAfter1 = {
       at: 'bd_9fh_sz_cl_r2, C10-C12, FI, opened 2018, counted 2019',
     }),
     listEurostatBdSalge1Size.of(
-      row(columns9)([
+      row(columns10)([
         0.7005, 0.8311, 0.8636, 0.7669, 0.7247, 0.7886, 0.7762, 0.7368, 0.7121, 0.8274, 0.7515,
         0.7448, 0.7253, 0.6695, 0.6876, 0.7864, 0.7049, 0.696, 0.7857, 0.7232, 0.6618,
       ]),
@@ -895,7 +1009,7 @@ export const employersLeftAfter1 = {
     ),
   ),
   FRA: listEurostatBdSalge1Size.of(
-    row(columns7)([
+    row(columns8)([
       0.6756, 0.8413, 0.7539, 0.8301, 0.8366, 0.7806, 0.8606, 0.8044, 0.7692, 0.8352, 0.7855,
       0.6614, 0.6986, 0.8454, 0.6277, 0.7383, 0.9355, 0.8112, 0.8223, 0.8317, 0.9206, 0.8904, 0.796,
       0.8189,
@@ -937,7 +1051,7 @@ export const employersLeftAfter1 = {
   ),
   GRC: joined(
     listEurostatBdSalge1Size.of(
-      row(columns10)([
+      row(columns11)([
         0.9151, 0.9718, 0.9467, 0.9731, 0.9351, 0.9309, 0.9838, 0.9049, 0.9413, 0.8473, 0.9671,
         0.9948, 0.8977, 0.9744, 0.93, 0.7985, 0.9185,
       ]),
@@ -987,7 +1101,7 @@ export const employersLeftAfter1 = {
     ),
   ),
   HRV: listEurostatBdSalge1Size.of(
-    row(columns11)([
+    row(columns12)([
       0.865, 0.818, 0.8952, 0.875, 0.8572, 0.8614, 0.7742, 0.811, 0.7963, 0.8384, 0.8061, 0.8938,
       0.8595, 0.8011, 0.8843, 0.7558, 0.8047, 0.9595, 0.7353, 0.8049,
     ]),
@@ -1023,7 +1137,7 @@ export const employersLeftAfter1 = {
   ),
   HUN: joined(
     listEurostatBdSalge1Size.of(
-      row(columns6)([
+      row(columns7)([
         0.7248, 0.7827, 0.8245, 0.8116, 0.8704, 0.7778, 0.7573, 0.7944, 0.7787, 0.7927, 0.7718,
         0.689, 0.7839, 0.8469, 0.841, 0.5655, 0.8115, 0.8142, 0.7447, 0.8333, 0.8588, 0.7783,
         0.7017,
@@ -1067,7 +1181,7 @@ export const employersLeftAfter1 = {
     }),
   ),
   IRL: listEurostatBdSalge1Size.of(
-    row(columns12)([
+    row(columns13)([
       0.854, 0.8711, 0.9, 0.8446, 0.8299, 0.8477, 0.8261, 0.8911, 0.8529, 0.7769, 0.8497, 0.8702,
       0.9123, 0.7965, 0.862, 0.8682,
     ]),
@@ -1100,7 +1214,7 @@ export const employersLeftAfter1 = {
   ),
   ISL: joined(
     listEurostatBdSalge1Size.of(
-      row(columns13)([
+      row(columns14)([
         0.7515, 0.7179, 0.6766, 0.6992, 0.6959, 0.5982, 0.6943, 0.6129, 0.7429, 0.5783, 0.7405,
       ]),
       2022,
@@ -1132,8 +1246,40 @@ export const employersLeftAfter1 = {
       ),
     }),
   ),
+  ISR: listOecdBusinessDemography.of(
+    row(columns15)([
+      0.834, 0.8102, 0.8192, 0.8539, 0.8385, 0.7954, 0.8545, 0.822, 0.8642, 0.8402, 0.8442, 0.8581,
+      0.8132, 0.8536, 0.8954, 0.7893, 0.7912,
+    ]),
+    2019,
+    {
+      at: words(
+        'ISR, ',
+        {
+          mfg_food: 'C10T12,',
+          mfg_metal: 'C24_25+C28+C33,',
+          construction: 'F,',
+          wholesale: 'G46,',
+          retail: 'G45+G47,',
+          logistics: 'H52+H53,',
+          hotels: 'I55,',
+          food_service: 'I56,',
+          info_comms: 'J,',
+          real_estate: 'L,',
+          legal_account: 'M69,',
+          prof_other: 'M70+M71+M72+M73+M74+M75,',
+          admin_support: 'N,',
+          education: 'P,',
+          health: 'Q86,',
+          social_care: 'Q87_88,',
+          arts_sport: 'R,',
+        },
+        ' YS1 of 2019 over B of 2018',
+      ),
+    },
+  ),
   ITA: listEurostatBdSalge1Size.of(
-    row(columns7)([
+    row(columns8)([
       0.8491, 0.8886, 0.8947, 0.8712, 0.9026, 0.8804, 0.8292, 0.8571, 0.8165, 0.8578, 0.8728,
       0.8522, 0.8469, 0.8697, 0.8842, 0.8607, 0.8936, 0.8652, 0.8572, 0.9118, 0.9309, 0.9188,
       0.8402, 0.8733,
@@ -1174,7 +1320,7 @@ export const employersLeftAfter1 = {
   ),
   LTU: joined(
     listEurostatBdSalge1Size.of(
-      row(columns14)([
+      row(columns16)([
         0.9197, 0.9318, 0.8771, 0.8707, 0.8913, 0.9219, 0.8917, 0.8797, 0.8414, 0.7823, 0.8802,
         0.8319, 0.8774, 0.7746, 0.7444, 0.8558,
       ]),
@@ -1209,7 +1355,7 @@ export const employersLeftAfter1 = {
     }),
   ),
   LVA: listEurostatBdSalge1Size.of(
-    row(columns15)([
+    row(columns17)([
       0.9187, 0.9147, 0.8469, 0.9075, 0.8906, 0.8428, 0.8618, 0.824, 0.881, 0.9382, 0.937, 0.88,
       0.8532, 0.91, 0.9375, 0.8834, 0.8048,
     ]),
@@ -1242,7 +1388,7 @@ export const employersLeftAfter1 = {
   ),
   MKD: joined(
     listEurostatBdSalge1Size.of(
-      row(columns16)([
+      row(columns18)([
         0.7738, 0.8057, 0.8114, 0.6727, 0.8083, 0.8551, 0.7653, 0.7388, 0.6887, 0.7781, 0.8, 0.8548,
       ]),
       2022,
@@ -1273,7 +1419,7 @@ export const employersLeftAfter1 = {
   ),
   MLT: joined(
     listEurostatBdSalge1Size.of(
-      row(columns17)([
+      row(columns19)([
         0.8534, 0.8944, 0.7945, 0.7925, 0.7708, 0.7914, 0.764, 0.8533, 0.8274, 0.7933, 0.7183,
       ]),
       2022,
@@ -1306,7 +1452,7 @@ export const employersLeftAfter1 = {
     }),
   ),
   NLD: listEurostatBdSalge1Size.of(
-    row(columns7)([
+    row(columns8)([
       0.8732, 0.8364, 0.8879, 0.8434, 0.8678, 0.8092, 0.7786, 0.8143, 0.833, 0.8189, 0.7264, 0.902,
       0.8668, 0.8188, 0.8163, 0.825, 0.8124, 0.815, 0.8069, 0.8088, 0.8906, 0.8768, 0.8191, 0.8229,
     ]),
@@ -1345,7 +1491,7 @@ export const employersLeftAfter1 = {
     },
   ),
   NOR: listEurostatBdSalge1Size.of(
-    row(columns8)([
+    row(columns9)([
       0.7532, 0.6103, 0.6755, 0.8031, 0.7413, 0.7351, 0.7058, 0.7415, 0.6466, 0.6299, 0.7757,
       0.7373, 0.8381, 0.6503, 0.7426, 0.7418, 0.7362, 0.4433, 0.5236, 0.4344, 0.3835, 0.675,
     ]),
@@ -1389,12 +1535,53 @@ export const employersLeftAfter1 = {
       ),
     },
   ),
+  NZL: joined(
+    listOecdBusinessDemography.of(
+      row(columns20)([
+        0.7019, 0.7909, 0.745, 0.7778, 0.799, 0.7292, 0.7159, 0.8088, 0.8028, 0.7399, 0.78, 0.6855,
+        0.7565, 0.7591, 0.7203, 0.8161, 0.8271, 0.8214, 0.7843, 0.7755,
+      ]),
+      2019,
+      {
+        at: words(
+          'NZL, ',
+          {
+            agri: 'A,',
+            mfg_metal: 'C24_25+C28+C33,',
+            construction: 'F,',
+            wholesale: 'G46,',
+            retail: 'G45+G47,',
+            transport: 'H49+H50+H51,',
+            logistics: 'H52+H53,',
+            hotels: 'I55,',
+            food_service: 'I56,',
+            info_comms: 'J,',
+            banking: 'K64+K66,',
+            real_estate: 'L,',
+            legal_account: 'M69,',
+            prof_other: 'M70+M71+M72+M73+M74+M75,',
+            admin_support: 'N,',
+            education: 'P,',
+            health: 'Q86,',
+            social_care: 'Q87_88,',
+            arts_sport: 'R,',
+            personal_household: 'S95+S96,',
+          },
+          ' YS1 of 2019 over B of 2018',
+        ),
+      },
+    ),
+    listOecdBusinessDemography.of({ mfg_light: 0.6951 }, 2018, {
+      at: 'NZL, C13_14+C15+C16+C17_18+C31_32, YS1 of 2018 over B of 2017',
+      note: 'Only those with employees: opening is the first employee, closing is the end of the last one, with or without the end of the business. Those that opened in 2017, counted in 2018',
+    }),
+  ),
   POL: joined(
     listEurostatBd9fhSzClR2.of({ mining: 0.7716 }, 2019, {
       at: 'bd_9fh_sz_cl_r2, B, PL, opened 2018, counted 2019',
     }),
     listEurostatBdSalge1Size.of(
-      row(columns7)([
+      row(columns8)([
         0.8233, 0.8003, 0.8018, 0.823, 0.7835, 0.627, 0.7632, 0.7859, 0.7714, 0.8228, 0.788, 0.7792,
         0.7782, 0.6753, 0.715, 0.7482, 0.7641, 0.6936, 0.7304, 0.7393, 0.8166, 0.829, 0.7399,
         0.7845,
@@ -1435,7 +1622,7 @@ export const employersLeftAfter1 = {
     ),
   ),
   PRT: listEurostatBdSalge1Size.of(
-    row(columns18)([
+    row(columns21)([
       0.8997, 0.9129, 0.906, 0.9219, 0.9077, 0.8781, 0.8777, 0.9171, 0.7465, 0.8889, 0.8715, 0.9051,
       0.8869, 0.8821, 0.8591, 0.8932, 0.8665, 0.9261, 0.8965, 0.8926, 0.8985, 0.8698,
     ]),
@@ -1473,7 +1660,7 @@ export const employersLeftAfter1 = {
   ),
   ROU: joined(
     listEurostatBdSalge1Size.of(
-      row(columns19)([
+      row(columns22)([
         0.6715, 0.661, 0.6284, 0.6426, 0.582, 0.7325, 0.5492, 0.5834, 0.6951, 0.7105, 0.5438,
         0.6938, 0.5907, 0.5606, 0.4343, 0.4766, 0.5355, 0.6685, 0.6754, 0.6954, 0.8291, 0.5842,
         0.6248,
@@ -1517,7 +1704,7 @@ export const employersLeftAfter1 = {
   ),
   SVK: joined(
     listEurostatBdSalge1Size.of(
-      row(columns20)([
+      row(columns23)([
         0.8178, 0.8302, 0.8492, 0.8188, 0.8903, 0.8111, 0.7799, 0.8042, 0.828, 0.8561, 0.814,
         0.8339, 0.8372, 0.802, 0.8361, 0.8392, 0.852, 0.7935, 0.8267,
       ]),
@@ -1560,7 +1747,7 @@ export const employersLeftAfter1 = {
   ),
   SVN: joined(
     listEurostatBdSalge1Size.of(
-      row(columns21)([
+      row(columns24)([
         0.7817, 0.8449, 0.8503, 0.8123, 0.8163, 0.8532, 0.7453, 0.8196, 0.8199, 0.8359, 0.7041,
         0.7947, 0.7897, 0.8, 0.8045,
       ]),
@@ -1594,7 +1781,7 @@ export const employersLeftAfter1 = {
     }),
   ),
   SWE: listEurostatBdSalge1Size.of(
-    row(columns7)([
+    row(columns8)([
       0.7677, 0.8083, 0.6957, 0.8115, 0.7179, 0.7937, 0.8413, 0.7891, 0.7816, 0.8114, 0.7905, 0.836,
       0.8115, 0.8324, 0.6886, 0.8471, 0.8708, 0.8542, 0.796, 0.7961, 0.8752, 0.8333, 0.8462, 0.8144,
     ]),
@@ -1633,7 +1820,7 @@ export const employersLeftAfter1 = {
     },
   ),
   TUR: listEurostatBdSalge1Size.of(
-    row(columns22)([
+    row(columns25)([
       0.8157, 0.8172, 0.8505, 0.8499, 0.8613, 0.8675, 0.8571, 0.4318, 0.8318, 0.8283, 0.8236, 0.81,
       0.868, 0.795, 0.864, 0.9117, 0.8111, 0.8441, 0.8385, 0.8275, 0.9212, 0.8963, 0.9282, 0.8408,
       0.7842,
@@ -1675,7 +1862,7 @@ export const employersLeftAfter1 = {
   ),
   USA: measured(
     share(
-      row(columns23)([
+      row(columns26)([
         0.7718, 0.8083, 0.8171, 0.8685, 0.8697, 0.8459, 0.8194, 0.7544, 0.7995, 0.7919, 0.7514,
         0.8108, 0.8695, 0.795, 0.7493, 0.7957, 0.8007, 0.779, 0.81, 0.7608, 0.7469, 0.8253, 0.8571,
         0.8135, 0.7948, 0.7917,

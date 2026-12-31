@@ -969,6 +969,15 @@ export const businessesClose: readonly Check[] = [
     }),
   check(
     'range',
+    'no_second_source',
+    'researcher-2',
+    '2026-12-31',
+    'Each country has one office that counts this',
+  )
+    .own()
+    .of({ KOR: every(23) }),
+  check(
+    'range',
     'differs_open',
     'researcher-2',
     '2026-12-30',

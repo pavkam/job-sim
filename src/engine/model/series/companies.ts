@@ -234,6 +234,8 @@ export const COMPANIES_EVIDENCE: readonly string[] = [
   'investment_response',
   'investment_response_long',
   'investment_response_wait',
+  // Read under the new rules only (NewRules in simulation.ts). Leaves this list when they go live, and a test asks for it then.
+  'machines_replace_people',
   // How builders lost businesses and the state in real slumps. Businesses build by the model's investment, and the state keeps its
   // budget, so its cuts wait for a rule that cuts it.
   'construction_cut_business',

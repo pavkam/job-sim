@@ -139,6 +139,24 @@ export const germany = countryModel({
       ),
       estimatedBy(method.payByOccupationUsSpread),
     ),
+    trainingByLaw: joined(
+      by.jobs.trainingByLaw.euRegulatedProfessions.of({ elec_trades: 1, teachers: 4 }, 2026, {
+        at: words(
+          'Search by profession: ',
+          {
+            elec_trades: 'Electrician / Senior electrician / Specialised electrician;',
+            teachers: 'Primary school teacher; Secondary school teacher;',
+          },
+          ' column Qualification level',
+        ),
+        note: {
+          elec_trades:
+            'A few countries close only some work of electricians, such as signing off a new installation',
+          teachers: 'The shorter of the two ways in. Teachers at universities are not in the list',
+        },
+      }),
+      by.jobs.trainingByLaw.euDirective200536.of({ doctors: 5, nurses: 3 }, 2026),
+    ),
     byIsco: by.jobs.byIsco.of(
       {
         '1': 1_897_322,

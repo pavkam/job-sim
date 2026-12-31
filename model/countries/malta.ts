@@ -120,6 +120,23 @@ export const malta = countryModel({
       ),
     ),
     pay: estimatedBy(method.payByOccupationUsSpread, method.healthPayRelation),
+    trainingByLaw: joined(
+      by.jobs.trainingByLaw.euRegulatedProfessions.of({ teachers: 3, lawyers: 3 }, 2026, {
+        at: words(
+          'Search by profession: ',
+          {
+            teachers: 'Primary school teacher; Secondary school teacher;',
+            lawyers: 'Lawyer/Barrister/Solicitor;',
+          },
+          ' column Qualification level',
+        ),
+        note: {
+          teachers: 'The shorter of the two ways in. Teachers at universities are not in the list',
+          lawyers: '',
+        },
+      }),
+      by.jobs.trainingByLaw.euDirective200536.of({ doctors: 5, nurses: 3 }, 2026),
+    ),
     byIsco: by.jobs.byIsco.of(
       {
         '1': 34_521,

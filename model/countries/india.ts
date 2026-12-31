@@ -111,6 +111,25 @@ export const india = countryModel({
       estimatedBy(method.occupationSplitOwn, method.detailPublishedNurses, method.detailSplitUs),
     ),
     pay: estimatedBy(method.payByOccupationUsSpread, method.healthPayRelation),
+    trainingByLaw: joined(
+      measured(
+        years({ doctors: 5.5 }),
+        from.indMedicineFaq.at(
+          'Question 6: four and a half years, then one year of internship',
+          2026,
+        ),
+        method.trainingByLaw,
+      ),
+      measured(
+        years({ nurses: 3 }),
+        from.indNursingFaq.at(
+          'PDF page 3: the diploma takes three years since 2015',
+          2026,
+          'General nursing and midwifery, the shorter way in. A degree takes longer',
+        ),
+        method.trainingByLaw,
+      ),
+    ),
     byIsco: by.jobs.byIsco.of(
       {
         '1': 16_736_989,

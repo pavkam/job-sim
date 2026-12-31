@@ -5828,3 +5828,45 @@ export const stateDebtFloatingBrazil: Method = {
     ],
   },
 };
+export const trainingByLaw: Method = {
+  id: 'm_training_by_law',
+  title: 'How long the law makes somebody train before they may do this work',
+  explanation:
+    'In some work nobody may begin without a diploma or a licence that the law names. This number says how many years of training for the work itself that takes, at least.\n\nFor doctors and nurses one law of the European Union says how long. For other work in Europe each country has its own law and reports to the Commission which of six levels it asks for. We take the years at which that level begins: 1 for a shorter diploma after secondary school, 3 or 4 for a longer one. Where a country has several ways in, we take the shortest. Outside Europe we read the law of each country.\n\nA 0 means that the work is closed by a certificate or an exam, and the list does not say how long that takes. Where there is no number, the country did not list the work. It may still be closed under another name.',
+  formula: 'years = the years at which the lowest level that the law accepts begins',
+  inputs: [],
+  maths: {
+    tex: String.raw`Y = \min_{w} b(l_w)`,
+    where: [
+      'Y: years of training at least; w: each way in that the law accepts; l: the level of that way; b: the years at which a level begins',
+    ],
+  },
+};
+export const trainingStandIn: Method = {
+  id: 'm_training_stand_in',
+  title: 'Years of training where we could not read the law of the country',
+  explanation:
+    'Doctors and nurses need a licence there, too, but we could not open one list for the whole country. So a law that we could read stands in: the law of one large state, or the common law of the European Union. It is a guess for all the others.',
+  formula: 'years = the years that the law standing in asks for',
+  inputs: [],
+  maths: {
+    tex: String.raw`Y = Y_s`,
+    where: [
+      'Y: years of training at least; s: the state or the group of countries whose law stands in',
+    ],
+  },
+};
+export const statePaysWithInsurance: Method = {
+  id: 'm_state_pays_with_insurance',
+  title: 'What the state pays of health and care, its insurance included',
+  explanation:
+    'Tables of who buys what count care as bought by households, even when a public insurance pays the bill. Here we count who pays.\n\nWe add up what Medicare, Medicaid, the insurance for children, the army, the office for veterans and smaller programmes of the state pay, and divide it by all that is spent. What people pay themselves, private insurance, employers and gifts are not the state.',
+  formula: 'share = what all public programmes pay / all that is spent',
+  inputs: [],
+  maths: {
+    tex: String.raw`s = \frac{\sum_p P_p}{E}`,
+    where: [
+      's: part that the state pays; P: what each public programme pays; E: all that is spent',
+    ],
+  },
+};

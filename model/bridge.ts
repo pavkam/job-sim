@@ -346,6 +346,7 @@ export const SECTIONS = {
     buysFrom: 'sector_inputs',
     soldToHouseholds: 'sector_household_share',
     soldToTheState: 'sector_state_share',
+    stateOrItsInsurancePays: 'state_pays_with_insurance',
     soldAsInvestment: 'sector_investment_share',
     soldAbroad: 'sector_export_share',
     groups: 'group_by_sector',
@@ -359,6 +360,7 @@ export const SECTIONS = {
   jobs: {
     workers: 'employment_by_occupation',
     pay: 'pay_by_occupation',
+    trainingByLaw: 'training_years_by_law',
     byIsco: 'employment_by_isco',
     byIsic: 'employment_by_isic_section',
     payShare: 'pay_share_by_group',

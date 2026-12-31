@@ -151,6 +151,16 @@ export const employersLeftAfter5 = measures(
     method: method.businessSurvival,
   },
 );
+export const employersLeftAfter1 = measures(
+  'share',
+  from.oecdBusinessDemography,
+  '{code}, A, YS1 of {year} over B of 2015',
+  {
+    error: noneKnown,
+    note: 'Only those with employees: opening is the first employee, closing is the end of the last one, with or without the end of the business. Those that opened in 2018, counted in {year}',
+    method: method.businessSurvival,
+  },
+);
 export const businessesLeftAfter5 = measures(
   'share',
   from.eurostatBd9bdSzClR2,

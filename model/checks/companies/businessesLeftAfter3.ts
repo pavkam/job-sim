@@ -744,4 +744,24 @@ export const businessesLeftAfter3: readonly Check[] = [
       POL: { hotels: [0.3145, 62.9, 2019] },
       SWE: { mfg_metal: [0.8088, -50.5, 2019], logistics: [0.7927, -52.7, 2019] },
     }),
+  check(
+    'range',
+    'agrees',
+    'researcher-2',
+    '2026-12-31',
+    'The same office for those that opened in 2011, counted in 2014. Not an independent source',
+    from.oecdBusinessDemography,
+  )
+    .own()
+    .with(['value', 'off', 'year'], {
+      KOR: {
+        mining: [0.364, 3.85, 2014],
+        construction: [0.402, 4.98, 2014],
+        info_comms: [0.421, -4.04, 2014],
+        real_estate: [0.487, -2.05, 2014],
+        admin_support: [0.332, 7.83, 2014],
+        education: [0.378, 2.12, 2014],
+        arts_sport: [0.313, -5.43, 2014],
+      },
+    }),
 ];

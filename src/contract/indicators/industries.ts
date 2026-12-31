@@ -154,4 +154,12 @@ export const INDUSTRIES = [
     need: 'app',
     what: 'What the state gets of all that mines and wells make, through taxes, fees, its own share and its companies',
   },
+  {
+    id: 'state_pays_with_insurance',
+    unit: 'share',
+    by: 'sector',
+    topic: 'economy',
+    need: 'app',
+    what: 'Share of all spending on this kind of business that the state pays, with its public insurance',
+  },
 ] as const satisfies readonly Indicator[];

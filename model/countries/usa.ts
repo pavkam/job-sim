@@ -182,6 +182,18 @@ export const usa = countryModel({
       estimatedBy(method.occupationSplitOwn),
     ),
     pay: withRest(table.jobs.pay.USA, estimatedBy(method.oewsArmed)),
+    trainingByLaw: withRest(
+      measured(
+        years({ care_personal: 0.0361 }),
+        from.usaAides.at(
+          '42 CFR 484.80 (b): at least 75 hours. The same for aides in nursing homes, 42 CFR 483.152 (a)',
+          2026,
+          'Aides of agencies and nursing homes that Medicare or Medicaid pays: 75 hours, about two weeks. Families may hire anybody. Some states ask for more. Child care has its own rules',
+        ),
+        method.trainingByLaw,
+      ),
+      estimatedBy(method.trainingStandIn),
+    ),
     byIsco: by.jobs.byIsco.of(
       {
         '1': 19_867_047,
@@ -649,6 +661,28 @@ export const usa = countryModel({
     buysFrom: table.industries.buysFrom.USA,
     soldToHouseholds: table.industries.soldToHouseholds.USA,
     soldToTheState: table.industries.soldToTheState.USA,
+    stateOrItsInsurancePays: measured(
+      share({ health: 0.467, social_care: 0.708 }),
+      from.cmsHealthAccounts.at(
+        words(
+          'Table by type of service and source of funds: ',
+          {
+            health:
+              'Hospital; Physician and Clinical; Dental Services; Other Professional Services; Home Health',
+            social_care:
+              'Nursing Care Facilities and Continuing Care Retirement Communities; Other Health, Residential, and Personal',
+          },
+          ' Care',
+        ),
+        2024,
+        {
+          health: 'Medicines and devices that people buy in shops are left out',
+          social_care:
+            'Care homes, homes for people with disabilities and care at home paid by Medicaid. Child care and social work are not in these accounts, and families pay most of child care themselves',
+        },
+      ),
+      method.statePaysWithInsurance,
+    ),
     soldAsInvestment: table.industries.soldAsInvestment.USA,
     soldAbroad: table.industries.soldAbroad.USA,
     groups: estimatedBy(method.groupBySector),

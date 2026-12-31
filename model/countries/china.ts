@@ -111,6 +111,15 @@ export const china = countryModel({
       ),
     ),
     pay: estimatedBy(method.payByOccupationUsSpread, method.healthPayRelation),
+    trainingByLaw: measured(
+      years({ nurses: 3 }),
+      from.chnNurses2008.at(
+        'Article 7 (2): a full-time course of three years or more',
+        2026,
+        'The course may begin after middle school',
+      ),
+      method.trainingByLaw,
+    ),
     byIsco: by.jobs.byIsco.of(
       {
         '1': 14_663_365,

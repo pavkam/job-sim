@@ -7,6 +7,8 @@ import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { emptyScenario, yearCount, type Run } from '../../contract';
 import type { NewRules } from '../model/simulation';
+import { simulate } from '../model/run';
+import { TAXONOMY } from '../taxonomy';
 import { byGroup, NEW_RULES, openProofs, told } from './cases';
 
 const ROOT = join(import.meta.dirname, '../../..');
@@ -108,12 +110,17 @@ async function takesNoneBack(newRules?: NewRules): Promise<void> {
   const effects = await library.effects();
   const of = (id: string): number => effects.find(effect => effect.id === id)!.default;
   const needs = 1 / (-of('rate_on_gdp') * 100);
-  /** By country, the months in which it has to hold: a small shock alone leaves few of them where new machines close the gap. */
+  /**
+   * By country, the months in which it has to hold: a small shock alone leaves few of them where new machines close the gap. And lost
+   * jobs alone leave few in Brazil, whose bank has 14 points to cut, so the state also buys less for good, by the same shares of GDP.
+   */
   const seen = { USA: 0, JPN: 0, BRA: 0 };
   const cases = (['USA', 'JPN', 'BRA'] as const).flatMap(where =>
-    [0.02, 0.04, 0.06].map(lost => ({ where, lost })),
+    (['jobs', 'the state buys'] as const).flatMap(less =>
+      [0.02, 0.04, 0.06].map(lost => ({ where, less, lost })),
+    ),
   );
-  for (const { where, lost } of cases) {
+  for (const { where, less, lost } of cases) {
     const quiet = emptyScenario(where, 2027, 2046);
     const shock = Array.from({ length: yearCount(quiet) }, (_, k) => (k < 8 ? lost : 0));
     const scenario = {
@@ -121,7 +128,13 @@ async function takesNoneBack(newRules?: NewRules): Promise<void> {
       outputKept: 1,
       groups: byGroup(id => ({ ...quiet.groups[id], lost: shock })),
     };
-    const { money, metrics } = await runOf(scenario, undefined, newRules);
+    const { money, metrics } =
+      less === 'jobs'
+        ? await runOf(scenario, undefined, newRules)
+        : simulate(await library.country(where), quiet, effects, TAXONOMY, undefined, undefined, {
+            stateCut: lost,
+            ...(newRules && { newRules }),
+          });
     const help = money!.policyRate!.causes.find(({ id }) => id === 'sales')!.values;
     const { gdp, capacity, unemploymentRate: out } = metrics;
     const part = (id: string, m: number): number =>
@@ -152,7 +165,7 @@ async function takesNoneBack(newRules?: NewRules): Promise<void> {
     const first = back[0] ?? 0;
     expect(
       back.length,
-      `${where}, ${lost} a year: takes back help in ${back.length} of ${idle.length} months, first in month ${first}: ${help[first - 1]} -> ${help[first]}, people ${people(first)}, unmade ${unmade(first)}`,
+      `${where}, ${less} ${lost} less: takes back help in ${back.length} of ${idle.length} months, first in month ${first}: ${help[first - 1]} -> ${help[first]}, people ${people(first)}, unmade ${unmade(first)}`,
     ).toBe(0);
   }
   for (const [where, months] of Object.entries(seen)) {

@@ -54,6 +54,16 @@ export const liechtenstein = placeOnMap({
     workWhereTheyCameFrom: estimatedBy(method.migrantsHome),
   },
 
+  jobs: {
+    trainingByLaw: joined(
+      by.jobs.trainingByLaw.euRegulatedProfessions.of(
+        { teachers: 1, lawyers: 3, primary_teach: 1 },
+        2026,
+      ),
+      by.jobs.trainingByLaw.euDirective200536.of({ doctors: 5, nurses: 3 }, 2026),
+    ),
+  },
+
   // Who loses a job, and who leaves work
 
   jobLoss: {

@@ -9129,3 +9129,124 @@ export const bcbFiscal202611 = source({
   read: '2026-12-31',
   licence: 'quoted for a single figure; the central bank keeps all rights',
 });
+export const oecdBusinessDemography = source({
+  id: 'oecd_business_demography',
+  title: 'Business demography indicators by kind of business',
+  publisher: 'OECD',
+  url: 'https://data-explorer.oecd.org/vis?df[ds]=dsDisseminateFinalDMZ&df[id]=DSD_SDBSBD_ISIC4%40DF_BD_API&df[ag]=OECD.SDD.TPS',
+  read: '2026-12-31',
+  licence: 'OECD terms: free to use with attribution',
+});
+export const euDirective200536 = source({
+  id: 'eu_directive_2005_36',
+  title: 'Directive 2005/36/EC on the recognition of professional qualifications',
+  publisher: 'European Union, read at legislation.gov.uk',
+  url: 'https://www.legislation.gov.uk/eudr/2005/36/title/III/chapter/III',
+  read: '2026-12-31',
+  licence: 'quoted for single figures from a law or an official report',
+});
+export const euRegulatedProfessions = source({
+  id: 'eu_regulated_professions',
+  title: 'Regulated professions database',
+  publisher: 'European Commission',
+  url: 'https://ec.europa.eu/growth/tools-databases/regprof/index.cfm?action=homepage',
+  read: '2026-12-31',
+  licence: 'European Commission reuse policy: CC BY 4.0, source named',
+});
+export const braMedicine2014 = source({
+  id: 'bra_medicine_2014',
+  title: 'Resolution 3 of 20 June 2014: national rules for courses in medicine',
+  publisher: 'National Council of Education, Brazil',
+  url: 'https://www.gov.br/mec/pt-br/cne/2014/rces003_14.pdf',
+  read: '2026-12-31',
+  licence: 'quoted for single figures from a law or an official report',
+});
+export const braHealthCourses2009 = source({
+  id: 'bra_health_courses_2009',
+  title: 'Resolution 4 of 6 April 2009: least hours and years of courses in health',
+  publisher: 'National Council of Education, Brazil',
+  url: 'https://www.gov.br/mec/pt-br/cne/pdf/resolucoes-do-cne/ces/2009/rces004_09.pdf',
+  read: '2026-12-31',
+  licence: 'quoted for single figures from a law or an official report',
+});
+export const chnNurses2008 = source({
+  id: 'chn_nurses_2008',
+  title: 'Regulations on Nurses, State Council Decree 517',
+  publisher: 'State Council of China',
+  url: 'https://www.gov.cn/zwgk/2008-02/04/content_882178.htm',
+  read: '2026-12-31',
+  licence: 'quoted for single figures from a law or an official report',
+});
+export const indMedicineFaq = source({
+  id: 'ind_medicine_faq',
+  title: 'Questions and answers on the course in medicine, 2023',
+  publisher: 'National Medical Commission, India',
+  url: 'https://nmc.org.in/whats-new/download/546',
+  read: '2026-12-31',
+  licence: 'quoted for single figures from a law or an official report',
+});
+export const indNursingFaq = source({
+  id: 'ind_nursing_faq',
+  title: 'Questions and answers on courses in nursing',
+  publisher: 'Indian Nursing Council',
+  url: 'https://www.indiannursingcouncil.org/uploads/pdf/1776332073108329228369e0ad299177d.pdf',
+  read: '2026-12-31',
+  licence: 'quoted for single figures from a law or an official report',
+});
+export const usaAides = source({
+  id: 'usa_aides',
+  title: 'Code of Federal Regulations, title 42, section 484.80: Home health aide services',
+  publisher: 'U.S. Government Publishing Office',
+  url: 'https://www.ecfr.gov/current/title-42/chapter-IV/subchapter-G/part-484/subpart-C/section-484.80',
+  read: '2026-12-31',
+  licence: 'Public domain (US government work)',
+});
+export const usaCaliforniaNurses = source({
+  id: 'usa_california_nurses',
+  title: 'California Code of Regulations, title 16, section 1426: Required curriculum',
+  publisher: 'State of California, read at the Legal Information Institute',
+  url: 'https://www.law.cornell.edu/regulations/california/16-CCR-1426',
+  read: '2026-12-31',
+  licence: 'quoted for single figures from a law or an official report',
+});
+export const cmsHealthAccounts = source({
+  id: 'cms_health_accounts',
+  title: 'National health expenditures by type of service and source of funds, 1960 to 2025',
+  publisher: 'U.S. Centers for Medicare & Medicaid Services',
+  url: 'https://www.cms.gov/data-research/statistics-trends-and-reports/national-health-expenditure-data/historical',
+  read: '2026-12-31',
+  licence: 'Public domain (the agency calls its site "a public domain web site")',
+});
+export const macpacSpending = source({
+  id: 'macpac_spending',
+  title: 'National health expenditures by type and payer, 2024',
+  publisher: 'Medicaid and CHIP Payment and Access Commission',
+  url: 'https://www.macpac.gov/publication/national-health-expenditures-by-type-and-payer/',
+  read: '2026-12-31',
+  licence: 'quoted for figures',
+});
+export const aepli2024 = source({
+  id: 'aepli_2024',
+  title:
+    'The Impact of Hiring Costs for Skilled Workers on Apprenticeship Training: A Comparative Study',
+  publisher: 'IZA Institute of Labor Economics',
+  url: 'https://docs.iza.org/dp16919.pdf',
+  read: '2026-12-31',
+  licence: 'quoted for findings',
+});
+export const blatter2012 = source({
+  id: 'blatter_2012',
+  title: 'The costs of hiring skilled workers',
+  publisher: 'European Economic Review',
+  url: 'https://econpapers.repec.org/article/eeeeecrev/v_3a56_3ay_3a2012_3ai_3a1_3ap_3a20-35.htm',
+  read: '2026-12-31',
+  licence: 'quoted for findings from the abstract',
+});
+export const dube2010 = source({
+  id: 'dube_2010',
+  title: 'Employee Replacement Costs',
+  publisher: 'Institute for Research on Labor and Employment, University of California, Berkeley',
+  url: 'https://escholarship.org/content/qt7kc29981/qt7kc29981.pdf',
+  read: '2026-12-31',
+  licence: 'quoted for findings',
+});

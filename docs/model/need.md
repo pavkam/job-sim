@@ -1,6 +1,6 @@
 # Who needs care, schools and doctors
 
-2026-12-31, a design. Nothing of it is in a run. Task 1268. It belongs with [prices by kind](price-by-kind.md), [pay by kind](pay-by-kind.md) and [closing](closing.md).
+2026-12-31, a design. Nothing of it is in a run. Child care stands as a [function of its own](../../src/engine/model/needOfCare.ts) with its [equations](equations.md#need-of-child-care). Task 1268. It belongs with [prices by kind](price-by-kind.md), [pay by kind](pay-by-kind.md) and [closing](closing.md).
 
 **In short.** Most of what people buy follows their income. Help for an old person who can't dress alone doesn't, nor does the lesson of a child. Three questions decide how much of it is bought: how many need it, whether somebody at home has the time, and who pays. The first is the same with and without a shock. So what a shock moves is the other two. For child care that gives a number without any choice of ours, and what the American states showed doesn't contradict it.
 
@@ -15,7 +15,7 @@ $$
 - **$N_i$, how many need it**: children below school age, pupils, people of high age, against the same month without the shock. That is 1, as long as the engine moves nobody to another country and no birth is put off. *So age by itself loses and brings no job here.* A country that gets older needs more carers each year, but it would without the shock too.
 - **$h_i$, for how many of them somebody at home now has the time.** It follows from who lost work.
 - **$\omega$, how many of those then do it at home.** Two ends: 0 and 1.
-- **$\sigma_i$, what the state pays** (`sector_state_share`). $g$ is what it spends on it against the start, from [the answers of the state](state-answers.md): its budget and not the income of families.
+- **$\sigma_i$, what the state pays** (`sector_state_share`). $g$ is what it pays for each of those who come, against the start, from [the answers of the state](state-answers.md): its budget and not the income of families.
 - **$x_i$, what families buy**, from [prices by kind](price-by-kind.md). Of what somebody needs and pays alone, less is given up than of other things. How much less we don't know by country. So that has two ends as well: as any other purchase, and not at all as long as there is money for it.
 
 ## Child care
@@ -64,8 +64,11 @@ So elder care loses the fewest jobs where the state goes on paying, and [new car
 4. **ND4.** For each 1% of small job losses between 1 and 2% fewer places are wanted, for any mix of families, if all those parents stay with the child. Consequence.
 5. **ND5.** Twice the shock takes less than twice the places: a child whose parents both lost their job is counted once. Theory.
 6. **ND6.** What families no longer pay for child care, they have for other things. Identity.
-7. **ND7.** Where the state pays all and keeps its budget, lower incomes move nothing but $h_i$.
+7. **ND7.** Where the state pays all and goes on paying for each child, lower incomes move nothing but $h_i$.
 8. **ND8.** All jobs come back: so do all children, less the places that closed.
+9. **ND9.** More jobs than at the start never ask for more places than there are children.
+
+They hold for child care as a function alone. The last half of ND8 needs [closing](closing.md) in the same run.
 
 ## What is left out
 

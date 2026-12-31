@@ -46,3 +46,49 @@ export const pay = measures(
     method: method.healthPayOecd,
   },
 );
+export const trainingByLaw = {
+  euRegulatedProfessions: measures(
+    'years',
+    from.euRegulatedProfessions,
+    words(
+      'Search by profession: ',
+      {
+        teachers: 'Primary school teacher; Secondary school teacher;',
+        lawyers: 'Lawyer/Barrister/Solicitor;',
+        primary_teach: 'Primary school teacher;',
+      },
+      ' column Qualification level',
+    ),
+    {
+      error: noneKnown,
+      note: {
+        teachers: 'The shorter of the two ways in. Teachers at universities are not in the list',
+        lawyers: '',
+        primary_teach:
+          'Teachers of the early years are listed apart. Nine countries let them begin with less',
+      },
+      method: method.trainingByLaw,
+    },
+  ),
+  euDirective200536: measures(
+    'years',
+    from.euDirective200536,
+    words(
+      'Article ',
+      {
+        doctors: '24: at least five years and 5,500',
+        nurses: '31: at least three years and 4,600',
+      },
+      ' hours',
+    ),
+    {
+      error: noneKnown,
+      note: {
+        doctors:
+          'Basic training. A family doctor needs three more years (Article 28), other specialists more',
+        nurses: '',
+      },
+      method: method.trainingByLaw,
+    },
+  ),
+};

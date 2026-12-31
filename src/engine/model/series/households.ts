@@ -215,6 +215,8 @@ export const HOUSEHOLDS_EVIDENCE: readonly string[] = [
   ]),
   // How many put off large purchases when they worry. The run counts it in money, by precautionary_saving_rise.
   'large_purchases_per_worry',
+  // Read under the new rules only (NewRules in simulation.ts). Leaves this list when they go live, and a test asks for it then.
+  'spending_put_off',
   // What worry foretells, and what people save by the unemployment they expect. The run counts saving by how much unemployment rose.
   'expected_unemployment_per_worry',
   'precautionary_saving',

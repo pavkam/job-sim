@@ -129,6 +129,13 @@ export const netherlands = countryModel({
       by.jobs.pay.of({ doctors: 2.885, nurses: 1.23 }, 2024),
       estimatedBy(method.payByOccupationUsSpread),
     ),
+    trainingByLaw: joined(
+      by.jobs.trainingByLaw.euRegulatedProfessions.of(
+        { teachers: 3, lawyers: 4, primary_teach: 4 },
+        2026,
+      ),
+      by.jobs.trainingByLaw.euDirective200536.of({ doctors: 5, nurses: 3 }, 2026),
+    ),
     byIsco: by.jobs.byIsco.of(
       {
         '1': 615_975,

@@ -130,6 +130,13 @@ export const spain = countryModel({
       by.jobs.pay.of({ doctors: 2.525, nurses: 1.34 }, 2024),
       estimatedBy(method.payByOccupationUsSpread),
     ),
+    trainingByLaw: joined(
+      by.jobs.trainingByLaw.euRegulatedProfessions.of(
+        { teachers: 3, lawyers: 4, primary_teach: 3 },
+        2026,
+      ),
+      by.jobs.trainingByLaw.euDirective200536.of({ doctors: 5, nurses: 3 }, 2026),
+    ),
     byIsco: by.jobs.byIsco.of(
       {
         '1': 916_578,

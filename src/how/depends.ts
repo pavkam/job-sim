@@ -195,6 +195,8 @@ export const DEPENDS_ON: Readonly<Record<string, string>> = {
   almp_employment_medium: 'How much training helps after one year',
   almp_employment_long: 'How much training helps after two years',
   policy_hiring_credit: 'How much cheaper a new hire gets',
+  hiring_cost_trained: 'What hiring somebody trained costs',
+  hiring_cost_simple: 'What hiring for simple work costs',
   hiring_credit_jobs: 'How many more jobs cheaper hiring brings',
   hiring_credit_lasting: 'How much less cheaper hiring does if it stays',
   hiring_credit_anyway: 'How many hires would have come without the money',

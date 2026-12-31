@@ -131,6 +131,13 @@ export function finishRun(
         got: { lenders: cut(setting.loansHere.interest.got.lenders) },
       },
     }),
+    ...(setting.ownersHere && {
+      ownersMoved: {
+        spending: cut(setting.ownersHere.run.spending),
+        awayAtEnd: cut(setting.ownersHere.run.awayAtEnd),
+        missing: setting.ownersHere.run.missing,
+      },
+    }),
     ...(rents && {
       rents: {
         fifths: rents.fifths.map(cut),

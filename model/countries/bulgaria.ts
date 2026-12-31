@@ -130,6 +130,13 @@ export const bulgaria = countryModel({
       }),
       estimatedBy(method.payByOccupationUsSpread),
     ),
+    trainingByLaw: joined(
+      by.jobs.trainingByLaw.euDirective200536.of({ doctors: 5, nurses: 3 }, 2026),
+      by.jobs.trainingByLaw.euRegulatedProfessions.of({ lawyers: 4 }, 2026, {
+        at: 'Search by profession: Lawyer/Barrister/Solicitor; column Qualification level',
+        note: '',
+      }),
+    ),
     byIsco: by.jobs.byIsco.of(
       {
         '1': 242_478,

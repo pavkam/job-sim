@@ -15,6 +15,7 @@ const USUAL = {
   closing: 0.08,
   otherReasons: 0.044,
   newLuck: 0.2,
+  lasts: 0.625,
   buildMonths: 11,
   asked: 0.1,
 };
@@ -24,8 +25,9 @@ const KINDS = {
   '64% of the closures are for money': { otherReasons: 0.0288 },
   'money for half as long': { reserves: 0.055 },
   'money for twice as long': { reserves: 0.22 },
-  'luck lasts ten years': { newLuck: 0.1 },
-  'luck lasts three years': { newLuck: 0.3 },
+  'luck lasts ten years': { newLuck: 0.1, lasts: 0.56 },
+  'luck lasts three years': { newLuck: 0.3, lasts: 0.71 },
+  'all luck lasts': { lasts: 1 },
 };
 const SAME = { followsSales: 1, endsWithDoor: 1, rent: 1, debts: 1 };
 const STORIES = {

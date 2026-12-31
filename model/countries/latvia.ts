@@ -125,6 +125,23 @@ export const latvia = countryModel({
       by.jobs.pay.of({ doctors: 1.89, nurses: 1.19 }, 2022),
       estimatedBy(method.payByOccupationUsSpread),
     ),
+    trainingByLaw: joined(
+      by.jobs.trainingByLaw.euRegulatedProfessions.of({ teachers: 4, lawyers: 4 }, 2026, {
+        at: words(
+          'Search by profession: ',
+          {
+            teachers: 'Primary school teacher; Secondary school teacher;',
+            lawyers: 'Lawyer/Barrister/Solicitor;',
+          },
+          ' column Qualification level',
+        ),
+        note: {
+          teachers: 'The shorter of the two ways in. Teachers at universities are not in the list',
+          lawyers: '',
+        },
+      }),
+      by.jobs.trainingByLaw.euDirective200536.of({ doctors: 5, nurses: 3 }, 2026),
+    ),
     byIsco: by.jobs.byIsco.of(
       {
         '1': 91_745,

@@ -1,8 +1,8 @@
 # A price for each kind of business that buyers see
 
-2026-12-31, a design. Nothing of it is in a run. Task 1267. It belongs with [closing](closing.md), [pay by kind](pay-by-kind.md) and [prices](money.md#prices).
+2026-12-31, a design. Nothing of it is in a run. It stands as [functions of their own](../../src/engine/model/buysByPrice.ts) with their [equations](equations.md#prices-by-kind). Task 1267. It belongs with [closing](closing.md), [pay by kind](pay-by-kind.md) and [prices](money.md#prices).
 
-**In short.** The engine already works out what each thing costs to make. But only the average of all prices moves what people buy. So when carers earn less, care gets cheaper and nobody buys more of it. Here buyers see each price. It takes no new number: what people cut first when they have less is also what they give up first when it gets dearer. The first is measured for each kind of purchase, and what links the two is a number that the engine has already.
+**In short.** The engine already works out what each thing costs to make. But only the average of all prices moves what people buy. So when carers earn less, care gets cheaper and nobody buys more of it. Here buyers see each price. What people cut first when they have less is also what they give up first when it gets dearer. The first is measured for each kind of purchase, and what links the two is a number that the engine has already. One point is new and open: how much dearer things get where places close ([two ends](#how-a-cost-reaches-the-price)).
 
 ## The rule for households
 
@@ -34,11 +34,63 @@ with $M$ the money against the start too.
 
 ## The price
 
-**1. While there is room, the price follows costs.** A seller whose buyers all answer alike adds the same part to what one more costs, in good times and bad. So with fewer customers the price stays and places close ([closing](closing.md)). What it costs is today's sum through all suppliers, now for each kind of purchase and not for four lines.
+**1. While there is room, the price is what one more customer costs, and a margin.**
+
+$$
+p_i = v_i\,k_i + (1 - v_i)\,P\,\Big(\frac{n_i^0}{n_i}\Big)^{\kappa}
+$$
+
+$v_i$ is the part of a dollar of sales that follows customers, $k_i$ what that costs now, $P$ the average of all prices, and $n_i$ the open places ([closing](closing.md)), all against the start. What it costs is today's sum through all suppliers, now for each kind of purchase and not for four lines. See [how a cost reaches the price](#how-a-cost-reaches-the-price) for why the rest isn't in it, and for $\kappa$.
 
 **2. Where no more can be made, the price rises until buyers want just what there is.** Today what is short is shared out among all, at the old price. With the new rule nobody is sent away. What buyers pay more is profit of those who sell it, and that makes new places pay.
 
+**This end can run away.** What people hardly give up gets very dear when a little is missing. By [the budgets of the United States](../../scripts/docs/price_by_kind_trial.mjs), if 2% of the energy is missing, its price rises by 21% at $\varepsilon$ 0.8, 49% at 0.35 and 183% at 0.06. With 5% less food at home it is 18, 36 and 89%, with 5% less eating out 5, 10 and 32%. No country has that for long with goods that come from abroad as well. So for what can be traded the price stops at the one of the world, and the rule holds in full only for what has to be made on the spot. *Until trade by kind is in the same step, no upper end of a shortage is shown.*
+
 **3. Below cost.** A seller with an empty shop may sell below full cost for a while, as long as the running costs come in. How often they do depends on how many sellers there are close by, and we don't know that. So it has two ends: *never*, and *as far as running costs*, $v + s$ of the closing rule. The slope that today lowers all prices alike when goods stay unsold (`phillips_slope`) stays for the whole and isn't counted twice: at the second end it goes.
+
+### How a cost reaches the price
+
+**What follows each customer goes in at once, dollar for dollar.** Food for one more meal, the hours of one more carer.
+
+**Rent and the smallest staff don't.** One more customer costs none of either, so nobody gains by asking for more because the rent went up: the customers would go next door. They decide how many places can live. Dearer rent closes places, and only then can the price move. Today's sum passes on every cost at once. Together with closing that would count it twice, and it would undo closing: if the rent were in the price, no place would ever close because of it.
+
+**How much fewer places raise the price has two ends, both from theory:**
+
+- **$\kappa = 0$, all rivals are alike**, and there are many. One less changes nothing for the others' prices.
+- **$\kappa = 1$, people go to the nearest.** With half as many places the next one is twice as far, so each can ask for twice the margin. That fits a child care centre or a village shop better than a software company.
+
+[The trial](../../scripts/docs/fixed_costs_trial.mjs), one kind of business with invented numbers, customers as given. After 1, 2 and 50 years, %:
+
+| | If all costs went straight into the price | Price, $\kappa = 0$ | Places | Price, $\kappa = 1$ | Places |
+| --- | --- | --- | --- | --- | --- |
+| What follows customers 10% dearer | 2 | 2, 2, 2 | 0, 0, 0 | 2, 2, 2 | 0, 0, 0 |
+| Smallest staff 10% cheaper | −5.5 | 0, 0, 0 | 7, 8, 8 | −3, −3, −3 | 4, 4, 4 |
+| Rent 20% dearer | 3 | 0, 0, 0 | −4, −4, −4 | 2, 2, 2 | −2, −2, −2 |
+| 10% fewer customers | 0 | 0, 0, 0 | −7, −8, −10 | 3, 3, 4 | −3, −4, −5 |
+
+- **Where people go to the nearest, about half of a lasting cost reaches the price, and half as many places close.** That comes out. Nobody put in the half.
+- **So lower pay makes care less cheap than today's sum says.** The part of the staff that every place needs opens more places instead, and those need staff again.
+- **Fewer customers can make a thing dearer.** It sounds wrong and is the same rule: the places that are left have fewer rivals. Whether prices do that in a slump is a test held apart (below).
+
+**Buyers answer that price, and it goes round.** Fewer customers, fewer places, a higher price, fewer customers. At $\kappa = 1$ a small loss of places grows by $1/(1 - \tfrac12 e\,(1-v))$, with $e = \varepsilon\,\eta$ the answer of the buyers. For the same business and 10% fewer customers in the end, %:
+
+| Buyers take less for each 1% dearer | Price | Places | Customers |
+| --- | --- | --- | --- |
+| 0 (customers as given) | 4 | −5 | −10 |
+| 0.35% | 5 | −6 | −12 |
+| 0.8% | 7 | −8 | −14 |
+| 1.25%, the most that its margin allows | 9 | −10 | −19 |
+| 2.4% | no end | all close | all gone |
+
+### What the margin says about buyers
+
+**The last row can't be true, and the accounts say so.** Each seller's own customers answer at least as strongly as all buyers together. If they answered by more than $1/(1-v)$, even a seller without any rival would earn more by asking less. Then the price of the start wouldn't be what it is. So
+
+$$
+\varepsilon\,\eta_i \le \frac{1}{1 - v_i}
+$$
+
+and within that the round at most doubles a small loss. [By the American accounts](../../scripts/docs/margin_limit_trial.mjs) $\varepsilon$ up to 0.8 fits all seven purchases tried where most costs follow sales. Where most costs run on it fits all but travel, where 0.59 is the most. Restaurants with service then allow 0.93, care 0.85. Whoever ties this in cuts $\varepsilon$ there and says so.
 
 ## What the trial shows
 
@@ -58,7 +110,7 @@ with $M$ the money against the start too.
 
 ## What the visitor sees
 
-One sentence where a price moved a lot: "Care got 8% cheaper, because more people look for work in it. People buy 1 to 12% more of it." A band, no line, as for pay.
+One sentence where a price moved a lot: "Care got 8% cheaper, because more people look for work in it. People buy 1 to 12% more of it." A band, no line, as for pay. How much cheaper it gets has two ends as well, by how many places there are and how alike they are, so the band covers both.
 
 ## Proofs to write first
 
@@ -69,21 +121,27 @@ One sentence where a price moved a lot: "Care got 8% cheaper, because more peopl
 5. **PB5.** Care that gets cheaper moves food as much as food that gets cheaper moves care, dollar for dollar and paid back. Theory: it holds for everybody who takes the best they can afford.
 6. **PB6.** No other basket that costs the same is better for that household. Tried by moving a dollar between any two kinds.
 7. **PB7.** Where goods are short, buyers want just what is made, and each dollar paid more is in the profits of who sold it. Identity.
-8. **PB8.** With room to spare, fewer customers move no price at the first end. At the second no place sells below $v + s$.
+8. **PB8.** With room to spare and $\kappa = 0$, fewer customers move no price while nobody sells below cost. Where they do, no place sells below $v + s$.
 9. **PB9.** Splitting a kind into two equal ones changes nothing.
 10. **PB10.** Without a shock no price moves, and with the switch off the run is today's to the last bit.
+11. **PB11.** Rent and the smallest staff move no price in a month in which no place shuts, closes or opens.
+12. **PB12.** In the end, with $\kappa = 1$ and customers as given, places go by the square root of customers over fixed costs. With $\kappa = 0$ they go by customers over fixed costs. Consequence.
+13. **PB13.** No answer of buyers is stronger than the margin allows, and within that a small loss of places at most doubles.
+
+For the functions alone PB11 and the second half of PB7 are open: whether each dollar paid more is in the books of who sold it shows only in a run.
 
 ## Tests held apart
 
 - **Care that gets 10% dearer.** People buy 4% less of care at home in one French district, and 1.4% less in the Netherlands, 2.6% after a year ([what was read](../research/care_work.md)). The rule says 1.1, **5.4** and 11.7% less. So both studies lie between the ends, and both nearer to the lower one: the middle is too ready. *One reason it can be:* old people in need of help have less choice than the average buyer of care, and the rule doesn't know need yet (1268).
 - **Food at home against restaurants in a slump.** Restaurants cost mostly pay, food mostly what is traded in the world. The rule expects restaurants to lose more customers and not to get cheaper.
+- **Towns with fewer rivals.** With half as many places on the same ground, the margin is twice as high at $\kappa = 1$ and the same at 0. Prices in small and large towns say where between the two a kind of business lies.
 - **How people answer to prices, kind by kind**, from studies. The rule says $\varepsilon\,\eta_i$: twice as much for eating out as for everyday goods, hardly anything for energy.
 
-The last two are neither passed nor failed: the numbers aren't there yet (research has the task).
+The last three are neither passed nor failed: the numbers aren't there yet.
 
 ## What is left out
 
 - **Cheap and dear of the same kind.** People go from the restaurant to the snack bar when they have less ([tiers](spending.md)). By price they don't, here.
 - **Time.** People answer at once. In life it takes months, most of all for energy.
 - **World prices** of food, oil and metals (878, 926).
-- **Fixed costs in the price.** When only rent or the smallest staff gets cheaper, theory lets new places open and leaves the price. Today's sum passes it on like any other cost. This has to be settled with closing before it is built.
+- **Choice.** Where places close, people also lose the one they liked best. Only the price counts here.

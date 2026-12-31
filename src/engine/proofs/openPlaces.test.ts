@@ -46,6 +46,7 @@ function drawn(count: number, far = false): Drawn[] {
       closing,
       otherReasons: closing * between(0, far ? 0.85 : 0.7),
       newLuck: far ? between(0.05, 0.5) : between(0.1, 0.3),
+      lasts: far ? between(0.3, 1) : between(0.5, 0.75),
       buildMonths: between(6, 37),
       asked: between(0.05, 0.15),
     };
@@ -187,6 +188,13 @@ describe('businesses that shut, close and open', () => {
     }
   });
 
+  it('refuses luck that lasts less than nothing or more than all', () => {
+    const { kind } = drawn(1)[0]!;
+    for (const lasts of [-0.1, 0, 1.1, NaN]) {
+      expect(() => beginOpenPlaces({ ...kind, lasts })).toThrow('luck');
+    }
+  });
+
   it('CL7 when customers come back after a month, the shut places open again, less those that closed', () => {
     for (const { kind, seen, draw } of drawn(60)) {
       const customers = 0.4 + 0.5 * draw();
@@ -292,6 +300,25 @@ describe('businesses that shut, close and open', () => {
       }
       const dear = follow(kind, 1200, () => ({ setUp: 1.2 })).at(-1)!;
       expect(dear.open, seen).toBeLessThan(1);
+    }
+  });
+
+  // Accounting: the two kinds of luck are parts of one difference, so where hardly anything is the year's, it is as if nothing were.
+  it('CL12 where nearly all luck lasts, the answer is that of one kind of luck', () => {
+    for (const { kind, seen } of drawn(30)) {
+      const less = (): Partial<PlacesNews> => ({ customers: 0.85 });
+      const [one, nearly] = [1, 1 - 1e-7].map(lasts => follow({ ...kind, lasts }, 60, less));
+      one!.forEach((now, m) => {
+        expect(off(now.open, nearly![m]!.open), `${seen}, month ${m + 1}`).toBeLessThan(1e-3);
+      });
+    }
+  });
+
+  // Theory: what passes can't be a reason to give up a lease for good. The more of the difference is the year's, the fewer leases end.
+  it('CL13 the more of the luck is the year, the more places lose money in a normal year for the same closings', () => {
+    for (const { kind, seen } of drawn(30)) {
+      const [some, most] = [0.5, 0.9].map(lasts => beginOpenPlaces({ ...kind, lasts }));
+      expect(some!.losing, seen).toBeGreaterThan(most!.losing);
     }
   });
 
