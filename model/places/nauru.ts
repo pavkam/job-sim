@@ -255,7 +255,7 @@ export const nauru = placeOnMap({
     countryOwesAbroadIn: estimatedBy(method.currencySharesFilled),
     agreements: by.abroad.agreements.wtoRta.of({ picta: 2003 }, 2026, {
       at: 'Export of all agreements, sheet 1, RTA ID 582, columns Current signatories, Type and Entry into Force',
-      note: note.inTradeAgreement114,
+      note: note.inTradeAgreement117,
     }),
   },
 

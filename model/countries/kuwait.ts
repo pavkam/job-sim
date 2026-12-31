@@ -487,7 +487,7 @@ export const kuwait = countryModel({
   industries: {
     valueAdded: withRest(
       by.industries.valueAdded.unAmaBranches.of({ agri: 0.0043444, construction: 0.029532 }, 2024),
-      estimatedBy(method.sectorUn),
+      estimatedBy(method.sectorUn, method.foodFactories),
     ),
     paysEmployees: estimatedBy(method.fillMedian),
     workForThemselves: estimatedBy(method.fillMedian),
@@ -524,6 +524,8 @@ export const kuwait = countryModel({
     borrowed: estimatedBy(method.fillMedian),
     profitTax: by.companies.profitTax.of(0.15, 2026),
     newCapitalTax: estimatedBy(method.newCapitalTaxFill),
+    employersCloseBySize: estimatedBy(method.largeClosingElsewhere),
+    staffInClosingBySize: estimatedBy(method.largeClosingElsewhere),
   },
 
   farms: {

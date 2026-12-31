@@ -312,7 +312,7 @@ export const marshallIslands = placeOnMap({
           ),
         },
       ),
-      estimatedBy(method.sectorAccounts),
+      estimatedBy(method.sectorAccounts, method.foodFactories),
     ),
     workForThemselves: withRest(
       table.industries.workForThemselves.MHL,

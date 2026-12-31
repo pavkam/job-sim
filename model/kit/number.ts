@@ -100,6 +100,8 @@ export interface Part {
   readonly value: unknown;
   /** What the publisher says about how far off it may be, and where. */
   readonly error?: PublishedError;
+  /** Only for an estimate: what we think possible. */
+  readonly range?: OwnRange;
 }
 
 /** The source gives no error. That isn't an error of 0: everything worked out from this number says so. */
@@ -119,6 +121,18 @@ export type Errors<V> = V extends number ? Spread : { readonly [K in keyof V]?: 
 export interface PublishedError {
   readonly said: unknown;
   readonly from: Place;
+}
+/** For a table, one for each cell that has one. */
+export type Ends<V> = V extends number
+  ? { readonly low: number; readonly high: number }
+  : { readonly [K in keyof V]?: Ends<V[K]> };
+/**
+ * Between which two ends we think an estimate of ours lies, and where the two come from. Nobody measured it, so it is no error:
+ * `error()` of what is worked out from the number still says that none is stated.
+ */
+export interface OwnRange {
+  readonly ends: unknown;
+  readonly why: string;
 }
 const STANDARD_ERRORS = { 0.9: 1.6449, 0.95: 1.96, 0.99: 2.5758 } as const;
 
@@ -241,8 +255,9 @@ class Known<U extends Unit, V = number> implements Sealed {
     if (before !== undefined) {
       return before;
     }
-    const parts = this.parts.flatMap(({ value, from, error, ...rest }) => {
+    const parts = this.parts.flatMap(({ value, from, error, range, ...rest }) => {
       const said = (error?.said as Readonly<Record<string, unknown>> | undefined)?.[name];
+      const ends = (range?.ends as Readonly<Record<string, unknown>> | undefined)?.[name];
       const own = (value as Readonly<Record<string, unknown>>)[name];
       const { at, note } = from;
       const place = {
@@ -258,6 +273,7 @@ class Known<U extends Unit, V = number> implements Sealed {
               from: place,
               value: own,
               ...(error !== undefined && said !== undefined && { error: { ...error, said } }),
+              ...(range !== undefined && ends !== undefined && { range: { ...range, ends } }),
             },
           ];
     });
@@ -288,6 +304,27 @@ class Known<U extends Unit, V = number> implements Sealed {
       value: this.value,
       parts,
       said: typeof this.value === 'number' ? saidIn(parts) : notStated,
+      ...(this.what !== undefined && { what: this.what }),
+    });
+  }
+
+  /** Between which two ends we think an estimate of ours lies, and where they come from. For a table, by cell. */
+  between(ends: Ends<V>, why: string): Known<U, V> {
+    const [part, ...others] = this.parts;
+    if (part === undefined || others.length > 0 || part.range !== undefined) {
+      throw new Error('Give each estimate its range once, before it is joined or used');
+    }
+    if (part.quality !== 'estimated') {
+      throw new Error(
+        'A published number has the error that its publisher states: say it with within',
+      );
+    }
+    checkedAll(this.value, ends);
+    return make({
+      unit: this.unit,
+      value: this.value,
+      parts: [{ ...part, range: { ends, why: worded(why, 'A range of ours') } }],
+      said: notStated,
       ...(this.what !== undefined && { what: this.what }),
     });
   }
@@ -510,9 +547,11 @@ export function withWords(known: Sealed, change: (words: string) => string): Sea
       at: reworded(at, change),
       ...(note !== undefined && { note: reworded(note, change) }),
     };
+    const range = part.range && { ...part.range, why: change(part.range.why) };
     const same =
+      range?.why === part.range?.why &&
       JSON.stringify(words) === JSON.stringify({ at, ...(note !== undefined && { note }) });
-    return same ? part : { ...part, from: { ...part.from, ...words } };
+    return same ? part : { ...part, from: { ...part.from, ...words }, ...(range && { range }) };
   });
   return parts.every((part, k) => part === known.parts[k])
     ? known

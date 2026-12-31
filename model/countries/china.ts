@@ -544,6 +544,7 @@ export const china = countryModel({
   companies: {
     debt: by.companies.debt.of(1.4419, 2024),
     bankLoans: estimatedBy(method.bankLoansCompaniesCredit),
+    bankLoansOfSmall: by.companies.bankLoansOfSmall.of(0.5366, 2024),
     loanRate: by.companies.loanRate.wbLendingRate.of(0.0435, 2024),
     cash: estimatedBy(method.banksFill),
     profitsOwnedAbroad: estimatedBy(method.profitOwnedAbroadIncome),
@@ -580,6 +581,8 @@ export const china = countryModel({
         2018,
       ),
     ),
+    employersCloseBySize: estimatedBy(method.largeClosingElsewhere),
+    staffInClosingBySize: estimatedBy(method.largeClosingElsewhere),
   },
 
   farms: {

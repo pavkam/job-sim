@@ -59,7 +59,7 @@ export const bolivia = countryModel({
     }),
     findWorkInAMonth: estimatedBy(method.jobFindingFromLongTerm),
     takePart: by.work.takePart.of(0.7935, 2025),
-    forTheState: by.work.forTheState.of(0.084253, 2025, {
+    forTheState: by.work.forTheState.workSurveys.of(0.084253, 2025, {
       at: 'EMP_TEMP_SEX_AGE_INS_NB_A; sex=SEX_T; survey BA:74',
     }),
     selfEmployed: by.work.selfEmployed.of(0.662001, 2025),
@@ -518,7 +518,7 @@ export const bolivia = countryModel({
           ),
         },
       ),
-      estimatedBy(method.sectorAccounts),
+      estimatedBy(method.foodFactories, method.sectorAccounts),
     ),
     paysEmployees: withRest(
       by.industries.paysEmployees.of(
@@ -583,6 +583,8 @@ export const bolivia = countryModel({
     borrowed: estimatedBy(method.fillMedian),
     profitTax: estimatedBy(method.fillMedian),
     newCapitalTax: by.companies.newCapitalTax.of(0.47889, 2025),
+    employersCloseBySize: estimatedBy(method.largeClosingElsewhere),
+    staffInClosingBySize: estimatedBy(method.largeClosingElsewhere),
   },
 
   farms: {

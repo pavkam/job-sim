@@ -72,7 +72,7 @@ export const coteDIvoire = countryModel({
     }),
     findWorkInAMonth: estimatedBy(method.jobFindingFromLongTerm),
     takePart: by.work.takePart.of(0.66011, 2025),
-    forTheState: by.work.forTheState.of(0.034387, 2022, {
+    forTheState: by.work.forTheState.workSurveys.of(0.034387, 2022, {
       at: 'EMP_TEMP_SEX_AGE_INS_NB_A; sex=SEX_T; survey BB:16197',
     }),
     selfEmployed: by.work.selfEmployed.of(0.707541, 2025),
@@ -457,29 +457,21 @@ export const coteDIvoire = countryModel({
     ),
     countryOwnsAbroadIn: estimatedBy(method.currencySharesFilled),
     countryOwesAbroadIn: estimatedBy(method.currencySharesFilled),
-    agreements: by.abroad.agreements.wtoRta.of(
-      { afcfta: 2019, ecowas: 1995, eu_cote_d_ivoire: 2016, uk_cote_d_ivoire: 2021, waemu: 2000 },
-      2026,
-      {
+    agreements: joined(
+      by.abroad.agreements.wtoRta.of({ afcfta: 2019, ecowas: 1995, waemu: 2000 }, 2026, {
         at: words(
           'Export of all agreements, sheet 1, RTA ID ',
-          {
-            afcfta: '1086,',
-            ecowas: '36,',
-            eu_cote_d_ivoire: '623,',
-            uk_cote_d_ivoire: '1100,',
-            waemu: '97,',
-          },
+          { afcfta: '1086,', ecowas: '36,', waemu: '97,' },
           ' columns Current signatories, Type and Entry into Force',
         ),
         note: {
           afcfta: 'African Continental Free Trade Area (AfCFTA): free trade in goods.',
           ecowas: 'Economic Community of West African States (ECOWAS): a customs union.',
-          eu_cote_d_ivoire: "EU - Côte d'Ivoire: free trade in goods.",
-          uk_cote_d_ivoire: "United Kingdom - Côte d'Ivoire: free trade in goods.",
           waemu: 'West African Economic and Monetary Union (WAEMU): a customs union.',
         },
-      },
+      }),
+      by.abroad.agreements.ecTradeAgreements.of({ eu_cote_d_ivoire: 2016 }, 2026),
+      by.abroad.agreements.ukPreferentialTariffs.of({ uk_cote_d_ivoire: 2021 }, 2026),
     ),
   },
 
@@ -593,6 +585,8 @@ export const coteDIvoire = countryModel({
     borrowed: estimatedBy(method.fillMedian),
     profitTax: by.companies.profitTax.of(0.25, 2026),
     newCapitalTax: estimatedBy(method.newCapitalTaxFill),
+    employersCloseBySize: estimatedBy(method.largeClosingElsewhere),
+    staffInClosingBySize: estimatedBy(method.largeClosingElsewhere),
   },
 
   farms: {

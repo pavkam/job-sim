@@ -231,6 +231,7 @@ function recordOf(
   return {
     ...fact,
     ...(packed?.error && { error: errorOf(packed.error, library) }),
+    ...(packed?.range && { range: packed.range }),
     iso3: country.iso3,
     key,
     indicator: id,

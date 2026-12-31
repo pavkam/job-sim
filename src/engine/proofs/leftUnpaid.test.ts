@@ -117,16 +117,15 @@ describe('who loses what when a place closes', () => {
     }
   });
 
-  // Theory: fewer customers, more places without money, in the first two years and after the first months.
-  it('LU5 the more customers stay away, the more lenders lose', () => {
-    for (const { kind, owed, seen } of drawn(40)) {
-      const lose = [1, 0.9, 0.7].map(customers =>
-        follow(kind, 24, customers)
-          .map(now => unpaidOf(owed, now))
-          .reduce((sum, { closed, runOn }) => sum + closed + runOn, 0),
+  // Theory: fewer customers, more places without money. What all lenders lose together can be less for a while: nobody opens for customers who
+  // are gone, and who hasn't opened can't fail. Loans of places that stood at the start aren't told apart here.
+  it('LU5 the more customers stay away, the more places close because their money is gone', () => {
+    for (const { kind, seen } of drawn(40)) {
+      const [usual, tenth, third] = [1, 0.9, 0.7].map(customers =>
+        follow(kind, 24, customers).reduce((sum, { closed }) => sum + closed.money, 0),
       );
-      expect(lose[1]!, seen).toBeGreaterThan(lose[0]!);
-      expect(lose[2]!, seen).toBeGreaterThan(lose[1]!);
+      expect(tenth!, seen).toBeGreaterThan(usual!);
+      expect(third!, seen).toBeGreaterThan(tenth!);
     }
   });
 

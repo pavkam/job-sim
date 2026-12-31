@@ -55,7 +55,7 @@ export const mauritius = countryModel({
     }),
     findWorkInAMonth: estimatedBy(method.jobFindingFromLongTerm),
     takePart: by.work.takePart.of(0.58223, 2025),
-    forTheState: by.work.forTheState.of(0.193753, 2024, {
+    forTheState: by.work.forTheState.workSurveys.of(0.193753, 2024, {
       at: 'EMP_TEMP_SEX_AGE_INS_NB_A; sex=SEX_T; survey BA:82',
     }),
     selfEmployed: by.work.selfEmployed.of(0.202118, 2025),
@@ -446,49 +446,55 @@ export const mauritius = countryModel({
     ),
     countryOwnsAbroadIn: estimatedBy(method.currencySharesFilled),
     countryOwesAbroadIn: estimatedBy(method.currencySharesFilled),
-    agreements: by.abroad.agreements.wtoRta.of(
-      {
-        afcfta: 2019,
-        china_mauritius: 2021,
-        comesa: 1994,
-        eu_eastern_and_southern_africa_states: 2012,
-        india_mauritius: 2021,
-        mauritius_pakistan: 2007,
-        sadc: 2000,
-        turkey_mauritius: 2013,
-        uk_eastern_and_southern_africa_states: 2021,
-      },
-      2026,
-      {
-        at: words(
-          'Export of all agreements, sheet 1, RTA ID ',
-          {
-            afcfta: '1086,',
-            china_mauritius: '1034,',
-            comesa: '121,',
-            eu_eastern_and_southern_africa_states: '469,',
-            india_mauritius: '517,',
-            mauritius_pakistan: '638,',
-            sadc: '45,',
-            turkey_mauritius: '806,',
-            uk_eastern_and_southern_africa_states: '1101,',
-          },
-          ' columns Current signatories, Type and Entry into Force',
-        ),
-        note: {
-          afcfta: 'African Continental Free Trade Area (AfCFTA): free trade in goods.',
-          china_mauritius: 'China - Mauritius: free trade in goods.',
-          comesa: 'Common Market for Eastern and Southern Africa (COMESA): a customs union.',
-          eu_eastern_and_southern_africa_states:
-            'EU - Eastern and Southern Africa States: free trade in goods.',
-          india_mauritius: 'India - Mauritius: free trade in goods.',
-          mauritius_pakistan: 'Mauritius - Pakistan: lower customs on some goods.',
-          sadc: 'Southern African Development Community (SADC): free trade in goods.',
-          turkey_mauritius: 'Türkiye - Mauritius: free trade in goods.',
-          uk_eastern_and_southern_africa_states:
-            'United Kingdom - Eastern and Southern Africa States: free trade in goods.',
+    agreements: joined(
+      by.abroad.agreements.wtoRta.of(
+        {
+          afcfta: 2019,
+          china_mauritius: 2021,
+          comesa: 1994,
+          india_mauritius: 2021,
+          mauritius_pakistan: 2007,
+          sadc: 2000,
+          turkey_mauritius: 2013,
         },
-      },
+        2026,
+        {
+          at: words(
+            'Export of all agreements, sheet 1, RTA ID ',
+            {
+              afcfta: '1086,',
+              china_mauritius: '1034,',
+              comesa: '121,',
+              india_mauritius: '517,',
+              mauritius_pakistan: '638,',
+              sadc: '45,',
+              turkey_mauritius: '806,',
+            },
+            ' columns Current signatories, Type and Entry into Force',
+          ),
+          note: {
+            afcfta: 'African Continental Free Trade Area (AfCFTA): free trade in goods.',
+            china_mauritius: 'China - Mauritius: free trade in goods.',
+            comesa: 'Common Market for Eastern and Southern Africa (COMESA): a customs union.',
+            india_mauritius: 'India - Mauritius: free trade in goods.',
+            mauritius_pakistan: 'Mauritius - Pakistan: lower customs on some goods.',
+            sadc: 'Southern African Development Community (SADC): free trade in goods.',
+            turkey_mauritius: 'Türkiye - Mauritius: free trade in goods.',
+          },
+        },
+      ),
+      by.abroad.agreements.ecTradeAgreements.of(
+        { eu_eastern_and_southern_africa_states: 2012 },
+        2026,
+        { note: note.inTradeAgreement65 },
+      ),
+      by.abroad.agreements.ukPreferentialTariffs.of(
+        { uk_eastern_and_southern_africa_states: 2021 },
+        2026,
+        {
+          note: 'United Kingdom - Eastern and Southern Africa States: free trade in goods. Lower customs that began on 1 January 2021 are in the law since the evening before.',
+        },
+      ),
     ),
   },
 
@@ -575,7 +581,7 @@ export const mauritius = countryModel({
           ),
         },
       ),
-      estimatedBy(method.sectorAccounts),
+      estimatedBy(method.foodFactories, method.sectorAccounts),
     ),
     paysEmployees: withRest(
       by.industries.paysEmployees.of(
@@ -631,6 +637,8 @@ export const mauritius = countryModel({
     borrowed: estimatedBy(method.fillMedian),
     profitTax: by.companies.profitTax.of(0.15, 2026),
     newCapitalTax: by.companies.newCapitalTax.of(-0.54906, 2025),
+    employersCloseBySize: estimatedBy(method.largeClosingElsewhere),
+    staffInClosingBySize: estimatedBy(method.largeClosingElsewhere),
   },
 
   farms: {

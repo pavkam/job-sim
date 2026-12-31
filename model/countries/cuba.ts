@@ -60,7 +60,7 @@ export const cuba = countryModel({
     outForAYear: estimatedBy(method.fillClusterMedian),
     findWorkInAMonth: estimatedBy(method.jobFindingFromLongTerm),
     takePart: by.work.takePart.of(0.5177, 2025),
-    forTheState: by.work.forTheState.of(0.776496, 2012, {
+    forTheState: by.work.forTheState.workSurveys.of(0.776496, 2012, {
       at: 'EMP_TEMP_SEX_AGE_INS_NB_A; sex=SEX_T; survey AA:1034',
     }),
     selfEmployed: by.work.selfEmployed.of(0.27747, 2025),
@@ -372,6 +372,8 @@ export const cuba = countryModel({
     borrowed: estimatedBy(method.fillMedian),
     profitTax: estimatedBy(method.fillMedian),
     newCapitalTax: estimatedBy(method.newCapitalTaxFill),
+    employersCloseBySize: estimatedBy(method.largeClosingElsewhere),
+    staffInClosingBySize: estimatedBy(method.largeClosingElsewhere),
   },
 
   farms: {

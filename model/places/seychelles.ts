@@ -300,37 +300,31 @@ export const seychelles = placeOnMap({
     ),
     countryOwnsAbroadIn: estimatedBy(method.currencySharesFilled),
     countryOwesAbroadIn: estimatedBy(method.currencySharesFilled),
-    agreements: by.abroad.agreements.wtoRta.of(
-      {
-        afcfta: 2019,
-        comesa: 2009,
-        eu_eastern_and_southern_africa_states: 2012,
-        sadc: 2015,
-        uk_eastern_and_southern_africa_states: 2021,
-      },
-      2026,
-      {
+    agreements: joined(
+      by.abroad.agreements.wtoRta.of({ afcfta: 2019, comesa: 2009, sadc: 2015 }, 2026, {
         at: words(
           'Export of all agreements, sheet 1, RTA ID ',
-          {
-            afcfta: '1086,',
-            comesa: '121,',
-            eu_eastern_and_southern_africa_states: '469,',
-            sadc: '45,',
-            uk_eastern_and_southern_africa_states: '1101,',
-          },
+          { afcfta: '1086,', comesa: '121,', sadc: '45,' },
           ' columns Current signatories, Type and Entry into Force',
         ),
         note: {
           afcfta: 'African Continental Free Trade Area (AfCFTA): free trade in goods.',
           comesa: 'Common Market for Eastern and Southern Africa (COMESA): a customs union.',
-          eu_eastern_and_southern_africa_states:
-            'EU - Eastern and Southern Africa States: free trade in goods.',
           sadc: 'Southern African Development Community (SADC): free trade in goods.',
-          uk_eastern_and_southern_africa_states:
-            'United Kingdom - Eastern and Southern Africa States: free trade in goods.',
         },
-      },
+      }),
+      by.abroad.agreements.ecTradeAgreements.of(
+        { eu_eastern_and_southern_africa_states: 2012 },
+        2026,
+        { note: note.inTradeAgreement65 },
+      ),
+      by.abroad.agreements.ukPreferentialTariffs.of(
+        { uk_eastern_and_southern_africa_states: 2021 },
+        2026,
+        {
+          note: 'United Kingdom - Eastern and Southern Africa States: free trade in goods. Lower customs that began on 1 January 2021 are in the law since the evening before.',
+        },
+      ),
     ),
   },
 

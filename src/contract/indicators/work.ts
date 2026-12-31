@@ -43,6 +43,14 @@ export const WORK = [
     what: 'Chance that someone out of work finds a job within a month',
   },
   {
+    id: 'place_empty_months',
+    unit: 'months',
+    by: '',
+    topic: 'labour',
+    need: 'app',
+    what: 'Months that a place stays empty until somebody starts there',
+  },
+  {
     id: 'participation_rate',
     unit: 'share',
     by: '',

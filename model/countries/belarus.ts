@@ -513,7 +513,7 @@ export const belarus = countryModel({
           ),
         },
       ),
-      estimatedBy(method.sectorAccounts),
+      estimatedBy(method.foodFactories, method.sectorAccounts),
     ),
     paysEmployees: withRest(
       by.industries.paysEmployees.of(
@@ -547,6 +547,7 @@ export const belarus = countryModel({
   companies: {
     debt: estimatedBy(method.companyDebtFill),
     bankLoans: estimatedBy(method.bankLoansCompaniesCredit),
+    bankLoansOfSmall: by.companies.bankLoansOfSmall.of(0.3057, 2020),
     loanRate: by.companies.loanRate.wbLendingRate.of(0.1095, 2025),
     cash: estimatedBy(method.banksFill),
     profitsOwnedAbroad: by.companies.profitsOwnedAbroad.of(0.0769, 2023, {
@@ -565,6 +566,8 @@ export const belarus = countryModel({
     borrowed: estimatedBy(method.fillMedian),
     profitTax: estimatedBy(method.fillMedian),
     newCapitalTax: estimatedBy(method.newCapitalTaxFill),
+    employersCloseBySize: estimatedBy(method.largeClosingElsewhere),
+    staffInClosingBySize: estimatedBy(method.largeClosingElsewhere),
   },
 
   farms: {

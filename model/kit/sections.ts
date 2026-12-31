@@ -32,6 +32,7 @@ import type {
   FarmWorker,
   HouseholdKind,
   Sex,
+  CompanySize,
   WorkplaceSize,
   Answer,
   BenefitMonth,
@@ -87,6 +88,8 @@ export interface Work {
   readonly outForAYear?: Known<'share'>;
   /** Chance that someone out of work finds a job within a month. */
   readonly findWorkInAMonth: Known<'share'>;
+  /** Months that a place stays empty until somebody starts there. */
+  readonly placeStaysEmpty?: Known<'months'>;
   /** Workforce as a share of people aged 15 and over. */
   readonly takePart?: Known<'share'>;
   /** Share of workers employed by the state. */
@@ -459,6 +462,8 @@ export interface Companies {
   readonly bankLoansRateByLaw?: Known<'share'>;
   /** Part of the loans of companies, at a rate that stays and that no law sets, which gets a new rate within a year. */
   readonly bankFreeLoansSetAnew?: Known<'share'>;
+  /** Part of what companies owe to banks that small and medium-sized ones owe. Each country says for itself what that is. Not read yet. */
+  readonly bankLoansOfSmall?: Known<'share'>;
   /** What companies pay a year on new bank loans. */
   readonly loanRate: Known<'share'>;
   /** Cash and deposits of companies outside finance, as a share of GDP. */
@@ -511,6 +516,10 @@ export interface Companies {
   readonly businessesLeftAfter5?: Known<'share', Partial<By<Industry>>>;
   /** Businesses with employees of this kind that close or let the last employee go in a normal year, as a year's share of all that were active in that year. Sold, merged or split up is not closed. Not read yet. */
   readonly employersClose?: Known<'share', Partial<By<Industry>>>;
+  /** Companies with employees that close in a normal year, by size of staff, as a share of all of that size. Not read yet. */
+  readonly employersCloseBySize?: Known<'share', Partial<By<CompanySize>>>;
+  /** Of the staff of all companies of this size, the part that works in one that closes in a normal year. Not read yet. */
+  readonly staffInClosingBySize?: Known<'share', Partial<By<CompanySize>>>;
   /** Businesses of this kind that take on their first employee in a normal year, as a year's share of all that were active in that year. Not read yet. */
   readonly employersOpen?: Known<'share', Partial<By<Industry>>>;
   /** Of businesses of this kind with a first employee, those that still have one a year later. Not read yet. */
@@ -671,6 +680,16 @@ export interface Industries {
   readonly paysEmployees: Known<'ratio', By<Industry>>;
   /** Of the people in it, those who work for themselves. */
   readonly workForThemselves: Known<'share', By<Industry>>;
+  /** Months that a place in it stays empty until somebody starts there. */
+  readonly placeStaysEmpty?: Known<'months', Partial<By<Industry>>>;
+  /** Of the people in it, those in large companies: 250 people or more, in the United States 500. Not read yet. */
+  readonly peopleInLarge?: Known<'share', Partial<By<Industry>>>;
+  /** Of all its sales, those of companies with 250 people or more. Not read yet. */
+  readonly salesOfLarge?: Known<'share', Partial<By<Industry>>>;
+  /** Of the places of companies with 500 people or more, those that shut for good in a normal year. Not read yet. */
+  readonly placesOfLargeClose?: Known<'share', Partial<By<Industry>>>;
+  /** Of the people in places of companies with 500 people or more, those in one that shuts for good in a normal year. Not read yet. */
+  readonly peopleInClosingLargePlaces?: Known<'share', Partial<By<Industry>>>;
   /** Share of all workers in this kind of business. */
   readonly workers?: Known<'share', By<Industry>>;
   /** Bought from the second sector for each dollar the first one sells. */

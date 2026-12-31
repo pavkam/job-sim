@@ -61,7 +61,7 @@ export const madagascar = countryModel({
     }),
     findWorkInAMonth: estimatedBy(method.jobFindingFromLongTerm),
     takePart: by.work.takePart.of(0.75347, 2025),
-    forTheState: by.work.forTheState.of(0.032518, 2022, {
+    forTheState: by.work.forTheState.workSurveys.of(0.032518, 2022, {
       at: 'EMP_TEMP_SEX_AGE_INS_NB_A; sex=SEX_T; survey BX:220',
     }),
     selfEmployed: by.work.selfEmployed.of(0.880256, 2025),
@@ -442,24 +442,21 @@ export const madagascar = countryModel({
     ),
     countryOwnsAbroadIn: estimatedBy(method.currencySharesFilled),
     countryOwesAbroadIn: estimatedBy(method.currencySharesFilled),
-    agreements: by.abroad.agreements.wtoRta.of(
-      { eu_eastern_and_southern_africa_states: 2012, sadc: 2007 },
-      2026,
-      {
-        at: words(
-          'Export of all agreements, sheet 1, RTA ID ',
-          { eu_eastern_and_southern_africa_states: '469,', sadc: '45,' },
-          ' columns Current signatories, Type and Entry into Force',
-        ),
-        note: words(
-          '',
-          {
-            eu_eastern_and_southern_africa_states: 'EU - Eastern and Southern Africa States:',
-            sadc: 'Southern African Development Community (SADC):',
-          },
-          ' free trade in goods.',
-        ),
-      },
+    agreements: joined(
+      by.abroad.agreements.ecTradeAgreements.of(
+        { eu_eastern_and_southern_africa_states: 2012 },
+        2026,
+        { note: note.inTradeAgreement65 },
+      ),
+      by.abroad.agreements.wtoRta.of({ sadc: 2007 }, 2026, {
+        at: 'Export of all agreements, sheet 1, RTA ID 45, columns Current signatories, Type and Entry into Force',
+        note: note.inTradeAgreement123,
+      }),
+      by.abroad.agreements.ukPreferentialTariffs.of(
+        { uk_eastern_and_southern_africa_states: 2024 },
+        2026,
+        { note: 'United Kingdom - Eastern and Southern Africa States: free trade in goods.' },
+      ),
     ),
   },
 
@@ -536,7 +533,7 @@ export const madagascar = countryModel({
   industries: {
     valueAdded: withRest(
       by.industries.valueAdded.unAmaBranches.of({ agri: 0.22458, construction: 0.061732 }, 2024),
-      estimatedBy(method.sectorUn),
+      estimatedBy(method.sectorUn, method.foodFactories),
     ),
     paysEmployees: estimatedBy(method.fillMedian),
     workForThemselves: withRest(
@@ -575,6 +572,8 @@ export const madagascar = countryModel({
     borrowed: estimatedBy(method.fillMedian),
     profitTax: estimatedBy(method.fillMedian),
     newCapitalTax: estimatedBy(method.newCapitalTaxFill),
+    employersCloseBySize: estimatedBy(method.largeClosingElsewhere),
+    staffInClosingBySize: estimatedBy(method.largeClosingElsewhere),
   },
 
   farms: {

@@ -78,14 +78,24 @@ function most(area) {
   return quarters.length === 0 ? undefined : { quarters, share: mean(quarters.map(q => (ending.get(q) + anew.get(q) + short.get(q)) / owed.get(q))) };
 }
 
+/** What came out when somebody else worked it out, with each month counted by the money lent in it. */
+const again = new Map((await records('checks')).filter(({ indicator, check, checked_by: by, second_value: second }) => indicator === FACT && by !== ME && check === 'second_source' && second !== '').map(({ iso3, second_value: second }) => [iso3, Number(second)]));
 const filled = [];
+const errors = [];
 const checks = [];
 for (const [area, iso3] of Object.entries(EUROPE).filter(([, one]) => signed[one] && !known.has(one)).sort()) {
   const value = byYears(iso3);
   const months = [...signed[iso3].keys()].sort();
   const limit = most(area);
-  const [low, high] = [Math.max(0, value - usual), Math.min(1, limit?.share ?? 1, value + usual)];
-  filled.push({ iso3, indicator: FACT, category: '', value: value.toFixed(2), unit: 'share', year: newest.slice(0, 4), source_id: 'ecb_rai_moving', locator: `RAI.M.${area}.SVLHPHH.EUR and U1.MIR.Z, ${months.length} months from ${months[0]} to ${months.at(-1)}`, quality: 'estimated', method_id: METHOD, note: `From the new home loans of twenty years. The true part is most likely between ${percent(low)} and ${percent(high)}` });
+  const other = again.get(iso3) ?? value;
+  const [low, high] = [Math.max(0, Math.min(value - usual, other)), Math.max(other, Math.min(1, limit?.share ?? 1, value + usual))];
+  const why = [
+    `In nine of ten countries where the part is known our sum is at most ${points(usual)} points off`,
+    ...(limit && limit.share < value + usual ? ['The upper end is what ends or gets a new rate within 12 months in another table: it can’t be more'] : []),
+    ...(other < value - usual ? [`The lower end is what comes out when each month counts by the money lent in it, ${percent(other)}`] : []),
+  ];
+  errors.push({ iso3, indicator: FACT, category: '', low: low.toFixed(2), high: high.toFixed(2), covers: '', source_id: '', locator: why.join('. ') });
+  filled.push({ iso3, indicator: FACT, category: '', value: value.toFixed(2), unit: 'share', year: newest.slice(0, 4), source_id: 'ecb_rai_moving', locator: `RAI.M.${area}.SVLHPHH.EUR and U1.MIR.Z, ${months.length} months from ${months[0]} to ${months.at(-1)}`, quality: 'estimated', method_id: METHOD, note: 'From the new home loans of twenty years' });
   checks.push({ iso3, indicator: FACT, category: '', checked_by: ME, checked_on: FETCHED, check: 'range', ...(limit === undefined
     ? { result: 'no_second_source', note: `The sum was tested on ${tested.length} countries, not on this one` }
     : { result: limit.share + 0.005 >= value ? 'agrees' : 'differs_open', note: `It can’t be more than what ends or gets a new rate within 12 months, ${percent(limit.share)} (BSI.Q.${area}.N.A.A20.KF and KKF, with loans made for up to a year, ${limit.quarters.length} quarters to ${limit.quarters.at(-1)})` }) });
@@ -94,6 +104,7 @@ await keep({
   by: ME,
   mine: ({ indicator, method_id }) => indicator === FACT && method_id === METHOD,
   facts: filled,
+  errors,
   checks,
   sources: [],
   methods: [
@@ -110,4 +121,4 @@ await keep({
 console.log(tested.map((iso3, k) => `${iso3} ${percent(byYears(iso3))} known ${percent(known.get(iso3))} (${points(misses[k])})`).join(', '));
 console.log('limits of known ones', Object.entries(EUROPE).filter(([, c]) => known.has(c)).map(([a, c]) => { const l = most(a); return l && `${c} ${percent(known.get(c))} of ${percent(l.share)}`; }).filter(Boolean).join(', '));
 console.log(`${tested.length} countries, off by ${points(size(misses))}, the guess by ${points(size(guesses))}, nine in ten within ${points(usual)}, right side of half: ${sides}`);
-filled.forEach(({ iso3, value, note }, k) => console.log(iso3, value, note, '|', checks[k].note, checks[k].result));
+filled.forEach(({ iso3, value }, k) => console.log(iso3, value, errors[k].low, errors[k].high, errors[k].locator, '|', checks[k].note, checks[k].result));

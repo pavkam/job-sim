@@ -15,6 +15,7 @@ import { compare } from '../world/records.mjs';
 
 /** What each reads and what it makes. Those that follow from each other stand in the order in which they have to run. */
 export const DERIVED = {
+  economy_shared_again: { reads: 'employment_by_sector sector_value_added', makes: 'sector_value_added' },
   labour_gdp_groups: {
     reads: 'employment employment_by_group pay_by_group gdp sector_value_added employment_by_sector group_by_sector',
     makes: 'pay_share_by_group gdp_share_by_group',

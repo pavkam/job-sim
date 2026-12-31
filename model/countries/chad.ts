@@ -60,7 +60,7 @@ export const chad = countryModel({
     }),
     findWorkInAMonth: estimatedBy(method.jobFindingFromLongTerm),
     takePart: by.work.takePart.of(0.52816, 2025),
-    forTheState: by.work.forTheState.of(0.036375, 2022, {
+    forTheState: by.work.forTheState.workSurveys.of(0.036375, 2022, {
       at: 'EMP_TEMP_SEX_AGE_INS_NB_A; sex=SEX_T; survey BB:15712',
     }),
     selfEmployed: by.work.selfEmployed.of(0.882039, 2025),
@@ -414,6 +414,8 @@ export const chad = countryModel({
     borrowed: estimatedBy(method.fillMedian),
     profitTax: estimatedBy(method.fillMedian),
     newCapitalTax: estimatedBy(method.newCapitalTaxFill),
+    employersCloseBySize: estimatedBy(method.largeClosingElsewhere),
+    staffInClosingBySize: estimatedBy(method.largeClosingElsewhere),
   },
 
   farms: {

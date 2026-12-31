@@ -25,6 +25,10 @@ tester.run('bare-numbers', bareNumbers, {
     "import * as by from '../series'; const tenths = by.work.payOfTenths.of({ d1: 0.4, d2: 0.6 }, 2025);",
     "import { guesses } from '../../kit/series'; const list = guesses('share', worldBank, 'A.CODE', more); const a = list.of(row(TENTHS)([0.4, 0.6]), 2025);",
     "import { models } from '../../kit/series'; const list = models('share', worldBank, 'A.CODE'); export const births = { BRA: list.of(0.012, 2024) };",
+    "const a = estimated(share(0.4), method.fill, here).between({ low: 0.3, high: 0.6 }, 'As far off as others');",
+    "const a = assumption(years(2), { low: 1, high: 3 }, 'How long').between({ low: 0.5, high: 4 }, 'Nobody knows');",
+    "import { guesses } from '../../kit/series'; const list = guesses('share', worldBank, 'A.CODE', more); const a = list.of(0.4, 2025, { at: 'B' }).between({ low: 0.3, high: 0.6 }, note.far);",
+    "const a = estimated(share({ d1: 0.4 }), method.fill, here).between({ low: { d1: 0.3 }, high: { d1: 0.6 } }, 'As far off as others');",
     'const first = all[0]; const next = k + 1;',
     "import { check } from '../../kit/check'; const a = [check('range', 'agrees', who, day, 'Fits').with(['value', 'off'], { BRA: { d1: [0.31, -2.4] }, IND: [0.2, null] })];",
     "import { check, every } from '../../kit/check'; const a = check('range', 'agrees', who, day, 'Fits').own().of({ 'BRA IND': every(10) });",
@@ -57,6 +61,28 @@ tester.run('bare-numbers', bareNumbers, {
     says(
       "import * as by from '../series'; const a = by.work.averagePay.of(0.5 + 0.2, 2025);",
       'bare',
+      'bare',
+    ),
+    // A range of ours says why it reaches so far, beside a number that has a source or a reason itself.
+    says(
+      'const a = estimated(share(0.4), method.fill, here).between({ low: 0.3, high: 0.6 });',
+      'bare',
+      'bare',
+    ),
+    says(
+      "const a = estimated(share(0.4), method.fill, here).between({ low: 0.3, high: 0.6 }, ' ');",
+      'bare',
+      'bare',
+    ),
+    says("const a = anything.between({ low: 0.3, high: 0.6 }, 'Far off');", 'bare', 'bare'),
+    says("const a = list.of(0.4, 2025).between({ low: 0, high: 1 }, 'Far off');", 'bare', 'bare'),
+    says(
+      "const a = estimated(share(0.4), method.fill, here).between({ low: 0.6 * 0.5, high: 1 }, 'Far off');",
+      'bare',
+      'bare',
+    ),
+    says(
+      "const a = estimated(share(0.4), method.fill, here).between({ low: 0, high: 1 }, 'Far off', 7);",
       'bare',
     ),
     // A check knows who looked and when. Only its lines and the count of what it covers may be plain numbers.

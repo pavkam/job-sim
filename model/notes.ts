@@ -689,93 +689,143 @@ export const inTradeAgreement48 = 'EFTA - Singapore: free trade in goods.';
 export const inTradeAgreement49 = 'EFTA - Tunisia: free trade in goods.';
 export const inTradeAgreement50 = 'EFTA - Türkiye: free trade in goods.';
 export const inTradeAgreement51 = 'EFTA - Ukraine: free trade in goods.';
-export const inTradeAgreement52 = 'EU - Albania: free trade in goods.';
-export const inTradeAgreement53 = 'EU - Algeria: free trade in goods.';
-export const inTradeAgreement54 = 'EU - Andorra: a customs union.';
-export const inTradeAgreement55 = 'EU - Bosnia and Herzegovina: free trade in goods.';
+export const inTradeAgreement52 =
+  'EU - Albania: free trade in goods. A member of the union is in it since it joined the union, or since the agreement began.';
+export const inTradeAgreement53 =
+  'EU - Algeria: free trade in goods. A member of the union is in it since it joined the union, or since the agreement began.';
+export const inTradeAgreement54 =
+  'EU - Andorra: a customs union. A member of the union is in it since it joined the union, or since the agreement began.';
+export const inTradeAgreement55 =
+  'EU - Bosnia and Herzegovina: free trade in goods. A member of the union is in it since it joined the union, or since the agreement began.';
 export const inTradeAgreement56 = 'EU - CARIFORUM States: free trade in goods.';
-export const inTradeAgreement57 = 'EU - Cameroon: free trade in goods.';
-export const inTradeAgreement58 = 'EU - Canada: free trade in goods.';
-export const inTradeAgreement59 = 'EU - Central America: free trade in goods.';
-export const inTradeAgreement60 = 'EU - Chile: free trade in goods.';
-export const inTradeAgreement61 = 'EU - Colombia, Ecuador and Peru: free trade in goods.';
-export const inTradeAgreement62 = "EU - Côte d'Ivoire: free trade in goods.";
-export const inTradeAgreement63 = 'EU - Eastern and Southern Africa States: free trade in goods.';
-export const inTradeAgreement64 = 'EU - Egypt: free trade in goods.';
-export const inTradeAgreement65 = 'EU - Faroe Islands: free trade in goods.';
-export const inTradeAgreement66 = 'EU - Georgia: free trade in goods.';
-export const inTradeAgreement67 = 'EU - Ghana: free trade in goods.';
-export const inTradeAgreement68 = 'EU - Iceland: free trade in goods.';
-export const inTradeAgreement69 = 'EU - Israel: free trade in goods.';
-export const inTradeAgreement70 = 'EU - Japan: free trade in goods.';
-export const inTradeAgreement71 = 'EU - Jordan: free trade in goods.';
-export const inTradeAgreement72 = 'EU - Kenya: free trade in goods.';
-export const inTradeAgreement73 = 'EU - Korea, Republic of: free trade in goods.';
-export const inTradeAgreement74 = 'EU - Lebanon: free trade in goods.';
+export const inTradeAgreement57 =
+  'EU - CARIFORUM States: free trade in goods. A member of the union is in it since it joined the union, or since the agreement began.';
+export const inTradeAgreement58 =
+  'EU - Cameroon: free trade in goods. A member of the union is in it since it joined the union, or since the agreement began.';
+export const inTradeAgreement59 =
+  'EU - Canada: free trade in goods. A member of the union is in it since it joined the union, or since the agreement began.';
+export const inTradeAgreement60 = 'EU - Central America: free trade in goods.';
+export const inTradeAgreement61 =
+  'EU - Central America: free trade in goods. A member of the union is in it since it joined the union, or since the agreement began.';
+export const inTradeAgreement62 =
+  'EU - Chile: free trade in goods. A member of the union is in it since it joined the union, or since the agreement began.';
+export const inTradeAgreement63 =
+  'EU - Colombia, Ecuador and Peru: free trade in goods. A member of the union is in it since it joined the union, or since the agreement began.';
+export const inTradeAgreement64 =
+  "EU - Côte d'Ivoire: free trade in goods. A member of the union is in it since it joined the union, or since the agreement began.";
+export const inTradeAgreement65 = 'EU - Eastern and Southern Africa States: free trade in goods.';
+export const inTradeAgreement66 =
+  'EU - Eastern and Southern Africa States: free trade in goods. A member of the union is in it since it joined the union, or since the agreement began.';
+export const inTradeAgreement67 =
+  'EU - Egypt: free trade in goods. A member of the union is in it since it joined the union, or since the agreement began.';
+export const inTradeAgreement68 =
+  'EU - Faroe Islands: free trade in goods. A member of the union is in it since it joined the union, or since the agreement began.';
+export const inTradeAgreement69 =
+  'EU - Georgia: free trade in goods. A member of the union is in it since it joined the union, or since the agreement began.';
+export const inTradeAgreement70 =
+  'EU - Ghana: free trade in goods. A member of the union is in it since it joined the union, or since the agreement began.';
+export const inTradeAgreement71 =
+  'EU - Israel: free trade in goods. A member of the union is in it since it joined the union, or since the agreement began.';
+export const inTradeAgreement72 =
+  'EU - Japan: free trade in goods. A member of the union is in it since it joined the union, or since the agreement began.';
+export const inTradeAgreement73 =
+  'EU - Jordan: free trade in goods. A member of the union is in it since it joined the union, or since the agreement began.';
+export const inTradeAgreement74 =
+  'EU - Kenya: free trade in goods. A member of the union is in it since it joined the union, or since the agreement began.';
 export const inTradeAgreement75 =
+  'EU - Korea: free trade in goods. A member of the union is in it since it joined the union, or since the agreement began.';
+export const inTradeAgreement76 =
+  'EU - Kosovo: free trade in goods. A member of the union is in it since it joined the union, or since the agreement began.';
+export const inTradeAgreement77 =
+  'EU - Lebanon: free trade in goods. A member of the union is in it since it joined the union, or since the agreement began.';
+export const inTradeAgreement78 =
   'EU - MERCOSUR: free trade in goods. Applied for the time being, until every member state has agreed. Most customs fall in steps over years, so little has changed yet. Not yet in the list of the World Trade Organization.';
-export const inTradeAgreement76 = 'EU - Mexico: free trade in goods.';
-export const inTradeAgreement77 = 'EU - Moldova, Republic of: free trade in goods.';
-export const inTradeAgreement78 = 'EU - Montenegro: free trade in goods.';
-export const inTradeAgreement79 = 'EU - Morocco: free trade in goods.';
-export const inTradeAgreement80 = 'EU - New Zealand: free trade in goods.';
-export const inTradeAgreement81 = 'EU - North Macedonia: free trade in goods.';
-export const inTradeAgreement82 = 'EU - Norway: free trade in goods.';
+export const inTradeAgreement79 =
+  'EU - Mexico: free trade in goods. A member of the union is in it since it joined the union, or since the agreement began.';
+export const inTradeAgreement80 =
+  'EU - Moldova: free trade in goods. A member of the union is in it since it joined the union, or since the agreement began.';
+export const inTradeAgreement81 =
+  'EU - Montenegro: free trade in goods. A member of the union is in it since it joined the union, or since the agreement began.';
+export const inTradeAgreement82 =
+  'EU - Morocco: free trade in goods. A member of the union is in it since it joined the union, or since the agreement began.';
 export const inTradeAgreement83 =
+  'EU - New Zealand: free trade in goods. A member of the union is in it since it joined the union, or since the agreement began.';
+export const inTradeAgreement84 =
+  'EU - North Macedonia: free trade in goods. A member of the union is in it since it joined the union, or since the agreement began.';
+export const inTradeAgreement85 =
   'EU - Overseas Countries and Territories (OCT): free trade in goods.';
-export const inTradeAgreement84 = 'EU - Pacific States: free trade in goods.';
-export const inTradeAgreement85 = 'EU - Palestine: free trade in goods.';
-export const inTradeAgreement86 = 'EU - SADC: free trade in goods.';
-export const inTradeAgreement87 = 'EU - San Marino: a customs union.';
-export const inTradeAgreement88 = 'EU - Serbia: free trade in goods.';
-export const inTradeAgreement89 = 'EU - Singapore: free trade in goods.';
-export const inTradeAgreement90 = 'EU - South Africa: free trade in goods.';
-export const inTradeAgreement91 = 'EU - Switzerland - Liechtenstein: free trade in goods.';
-export const inTradeAgreement92 = 'EU - Syrian Arab Republic: free trade in goods.';
-export const inTradeAgreement93 = 'EU - Tunisia: free trade in goods.';
-export const inTradeAgreement94 = 'EU - Türkiye: a customs union.';
-export const inTradeAgreement95 = 'EU - Ukraine: free trade in goods.';
-export const inTradeAgreement96 = 'EU - United Kingdom: free trade in goods.';
-export const inTradeAgreement97 = 'EU - Viet Nam: free trade in goods.';
-export const inTradeAgreement98 = 'EU Treaty: a customs union.';
-export const inTradeAgreement99 = 'East African Community (EAC): a customs union.';
-export const inTradeAgreement100 =
-  'Economic Community of West African States (ECOWAS): a customs union.';
+export const inTradeAgreement86 =
+  'EU - Overseas Countries and Territories (OCT): free trade in goods. A member of the union is in it since it joined the union, or since the agreement began.';
+export const inTradeAgreement87 =
+  'EU - Pacific States: free trade in goods. A member of the union is in it since it joined the union, or since the agreement began.';
+export const inTradeAgreement88 =
+  'EU - Palestine: free trade in goods. A member of the union is in it since it joined the union, or since the agreement began.';
+export const inTradeAgreement89 = 'EU - SADC: free trade in goods.';
+export const inTradeAgreement90 =
+  'EU - SADC: free trade in goods. A member of the union is in it since it joined the union, or since the agreement began.';
+export const inTradeAgreement91 =
+  'EU - San Marino: a customs union. A member of the union is in it since it joined the union, or since the agreement began.';
+export const inTradeAgreement92 =
+  'EU - Serbia: free trade in goods. A member of the union is in it since it joined the union, or since the agreement began.';
+export const inTradeAgreement93 =
+  'EU - Singapore: free trade in goods. A member of the union is in it since it joined the union, or since the agreement began.';
+export const inTradeAgreement94 =
+  'EU - Switzerland: free trade in goods. A member of the union is in it since it joined the union, or since the agreement began.';
+export const inTradeAgreement95 =
+  'EU - Tunisia: free trade in goods. A member of the union is in it since it joined the union, or since the agreement began.';
+export const inTradeAgreement96 =
+  'EU - Türkiye: a customs union. A member of the union is in it since it joined the union, or since the agreement began.';
+export const inTradeAgreement97 =
+  'EU - Ukraine: free trade in goods. A member of the union is in it since it joined the union, or since the agreement began.';
+export const inTradeAgreement98 =
+  'EU - United Kingdom: free trade in goods. A member of the union is in it since it joined the union, or since the agreement began.';
+export const inTradeAgreement99 =
+  'EU - Vietnam: free trade in goods. A member of the union is in it since it joined the union, or since the agreement began.';
+export const inTradeAgreement100 = 'East African Community (EAC): a customs union.';
 export const inTradeAgreement101 =
+  'Economic Community of West African States (ECOWAS): a customs union.';
+export const inTradeAgreement102 =
   'Economic and Monetary Community of Central Africa (CEMAC): a customs union.';
-export const inTradeAgreement102 = 'Eurasian Economic Union (EAEU): a customs union.';
-export const inTradeAgreement103 = 'GCC - Singapore: free trade in goods.';
+export const inTradeAgreement103 = 'Eurasian Economic Union (EAEU): a customs union.';
 export const inTradeAgreement104 =
-  'Global System of Trade Preferences among Developing Countries (GSTP): lower customs on some goods.';
-export const inTradeAgreement105 = 'Gulf Cooperation Council (GCC): a customs union.';
-export const inTradeAgreement106 = 'Korea, Republic of - Central America: free trade in goods.';
+  'European Economic Area: free trade in goods. A member of the union is in it since it joined the union, or since the agreement began.';
+export const inTradeAgreement105 = 'European Union: a customs union.';
+export const inTradeAgreement106 = 'GCC - Singapore: free trade in goods.';
 export const inTradeAgreement107 =
+  'Global System of Trade Preferences among Developing Countries (GSTP): lower customs on some goods.';
+export const inTradeAgreement108 = 'Gulf Cooperation Council (GCC): a customs union.';
+export const inTradeAgreement109 = 'Korea, Republic of - Central America: free trade in goods.';
+export const inTradeAgreement110 =
   'Latin American Integration Association (LAIA): lower customs on some goods.';
-export const inTradeAgreement108 = 'MERCOSUR - Egypt: free trade in goods.';
-export const inTradeAgreement109 = 'MERCOSUR - India: lower customs on some goods.';
-export const inTradeAgreement110 = 'MERCOSUR - Israel: free trade in goods.';
-export const inTradeAgreement111 = 'MERCOSUR - SACU: lower customs on some goods.';
-export const inTradeAgreement112 = 'Mexico - Central America: free trade in goods.';
-export const inTradeAgreement113 =
-  'Pacific Agreement on Closer Economic Relations Plus (PACER Plus): free trade in goods.';
-export const inTradeAgreement114 =
-  'Pacific Island Countries Trade Agreement (PICTA): free trade in goods.';
-export const inTradeAgreement115 = 'Pan-Arab Free Trade Area (PAFTA): free trade in goods.';
+export const inTradeAgreement111 = 'MERCOSUR - Egypt: free trade in goods.';
+export const inTradeAgreement112 = 'MERCOSUR - India: lower customs on some goods.';
+export const inTradeAgreement113 = 'MERCOSUR - Israel: free trade in goods.';
+export const inTradeAgreement114 = 'MERCOSUR - SACU: lower customs on some goods.';
+export const inTradeAgreement115 = 'Mexico - Central America: free trade in goods.';
 export const inTradeAgreement116 =
+  'Pacific Agreement on Closer Economic Relations Plus (PACER Plus): free trade in goods.';
+export const inTradeAgreement117 =
+  'Pacific Island Countries Trade Agreement (PICTA): free trade in goods.';
+export const inTradeAgreement118 = 'Pan-Arab Free Trade Area (PAFTA): free trade in goods.';
+export const inTradeAgreement119 =
   'Protocol on Trade Negotiations (PTN): lower customs on some goods.';
-export const inTradeAgreement117 = 'South Asian Free Trade Agreement (SAFTA): free trade in goods.';
-export const inTradeAgreement118 =
-  'South Asian Preferential Trade Arrangement (SAPTA): lower customs on some goods.';
-export const inTradeAgreement119 = 'Southern African Customs Union (SACU): a customs union.';
-export const inTradeAgreement120 =
-  'Southern African Development Community (SADC): free trade in goods.';
+export const inTradeAgreement120 = 'South Asian Free Trade Agreement (SAFTA): free trade in goods.';
 export const inTradeAgreement121 =
+  'South Asian Preferential Trade Arrangement (SAPTA): lower customs on some goods.';
+export const inTradeAgreement122 = 'Southern African Customs Union (SACU): a customs union.';
+export const inTradeAgreement123 =
+  'Southern African Development Community (SADC): free trade in goods.';
+export const inTradeAgreement124 =
   'Treaty on a Free Trade Area between members of the Commonwealth of Independent States (CIS): free trade in goods.';
-export const inTradeAgreement122 = 'United Kingdom - CARIFORUM States: free trade in goods.';
-export const inTradeAgreement123 = 'United Kingdom - Central America: free trade in goods.';
-export const inTradeAgreement124 = 'United Kingdom - Pacific States: free trade in goods.';
-export const inTradeAgreement125 = 'United Kingdom - SACU and Mozambique: free trade in goods.';
+export const inTradeAgreement125 =
+  'United Kingdom - CARIFORUM States: free trade in goods. Lower customs that began on 1 January 2021 are in the law since the evening before.';
 export const inTradeAgreement126 =
+  'United Kingdom - Central America: free trade in goods. Lower customs that began on 1 January 2021 are in the law since the evening before.';
+export const inTradeAgreement127 =
+  'United Kingdom - Pacific States: free trade in goods. Lower customs that began on 1 January 2021 are in the law since the evening before.';
+export const inTradeAgreement128 =
+  'United Kingdom - SACU and Mozambique: free trade in goods. Lower customs that began on 1 January 2021 are in the law since the evening before.';
+export const inTradeAgreement129 =
   'West African Economic and Monetary Union (WAEMU): a customs union.';
 export const homicideRate =
   'No published figure for this country. Estimated from similar countries (Sub-Saharan Africa, low income).';
@@ -870,6 +920,8 @@ export const publicSectorShare =
 export const publicSectorShare2 =
   'No published value for this country since 2012; median of countries with the same income level.';
 export const publicSectorShare3 =
+  'People who work in the government sector of the national accounts. Companies that the state owns are not in it. In the surveys of other countries they probably are, so this is rather too low beside them';
+export const publicSectorShare4 =
   'Public sector employment divided by total employment, national labour-force survey.';
 export const employmentByGroup =
   "Major groups from the ILO model; split inside them from this country's own survey of 2021.";
@@ -1227,6 +1279,12 @@ export const profitReceivedAbroad =
 export const profitReceivedAbroad2 = 'The IMF has no income from abroad for this place.';
 export const profitReceivedAbroad3 =
   'The IMF has no split of the income this country receives from abroad.';
+export const employersClosingBySize =
+  'Companies with employees. Closing is the end of the last employee, with or without the end of the company. Sold or merged is not closed. Mean of 2022, 2023';
+export const employersClosingBySize2 = 'No country but the United States publishes this';
+export const staffInClosingBySize = 'No country but the United States publishes this';
+export const staffInClosingBySize2 =
+  'The staff of the companies that close, over the staff of all in this class. A class with much larger and much smaller companies closes more of the smaller ones, so this is below the share of companies. Mean of 2022, 2023';
 export const companyCash =
   'Cash and deposits that companies outside finance hold, at home and abroad';
 export const companyCash2 = 'Not published for this country';
@@ -1465,8 +1523,16 @@ export const sectorSelfEmployedShare2 = 'Published only for a wider group: G';
 export const sectorSelfEmployedShare3 = 'Published only for a wider group: H';
 export const sectorSelfEmployedShare4 = 'Published only for a wider group: I';
 export const sectorSelfEmployedShare5 = 'Published only for a wider group: K';
-export const sectorSelfEmployedShare6 = 'Published only for a wider group: M';
-export const sectorSelfEmployedShare7 = 'Published only for a wider group: Q';
+export const sectorSelfEmployedShare6 =
+  'Published only for a wider group: K. So few are in one of the two that the survey leaves the number out. It is the total less the others';
+export const sectorSelfEmployedShare7 = 'Published only for a wider group: M';
+export const sectorSelfEmployedShare8 =
+  'Published only for a wider group: M. So few are in one of the two that the survey leaves the number out. It is the total less the others';
+export const sectorSelfEmployedShare9 = 'Published only for a wider group: Q';
+export const sectorSelfEmployedShare10 =
+  'Published only for a wider group: Q. So few are in one of the two that the survey leaves the number out. It is the total less the others';
+export const sectorSelfEmployedShare11 =
+  'So few are in one of the two that the survey leaves the number out. It is the total less the others';
 export const sectorHouseholdShare =
   'No input-output table for this country. The countries that publish one are mostly European and rich: shares of farms, small shops and services selling to households are probably higher in poorer countries';
 export const sectorHouseholdShare2 =
@@ -1973,6 +2039,12 @@ export const sectorPayShare10 = 'Published only for a wider group: M69_M70';
 export const sectorPayShare11 = 'Published only for a wider group: M69_M70 M71 M72 M73 M74_M75';
 export const sectorPayShare12 = 'Published only for a wider group: Q';
 export const sectorPayShare13 = 'Published only for a wider group: R+S+T';
+export const staffInLargeCompanies = 'Companies with 250 people or more';
+export const staffInLargeCompanies2 =
+  'Companies with 250 people or more. Clubs, unions and home help are not in the survey';
+export const salesOfLargeCompanies = 'Companies with 250 people or more';
+export const salesOfLargeCompanies2 =
+  'Companies with 250 people or more. Clubs, unions and home help are not in the survey';
 export const sectorStateShare =
   'FIGARO gives this kind of business together with another; both get the figure of the group. Non-profits serving households count with the state, as sector_household_share counts only what households pay themselves.';
 export const sectorStateShare2 =
@@ -2054,6 +2126,8 @@ export const farmWorkersByStatus4 =
 export const farmWorkersByStatus5 =
   'The newer survey of 2025 has too many people without a clear status, or is of another kind';
 export const benefitSteps = 'Holds to month 60, the last in the table';
+export const smallCompanyLoans =
+  'Each country says for itself what a small or medium-sized company is, some by staff or sales, some by the size of the loan. So countries can’t be held against each other';
 export const infantMortalityGirls =
   'Girls who die before their first birthday, of girls born alive. UN estimates (IGME) that the World Bank republishes';
 export const infantMortalityBoys =
@@ -2144,6 +2218,7 @@ export const bankLoansTo =
   'What banks in this country, also branches of foreign banks, lent to or keep with anyone there.';
 export const moneyHeldDown =
   'The euro. In 2011 the European Central Bank bought euros for yen, for 700 million euros. Its rate was near zero from 2013 to 2022';
+export const stateEmployedByIsic = 'From the national accounts';
 export const jobTiedStayShare =
   'All, by the rule of the law. Investors and holders of long permits, who may stay, are few and not counted here';
 export const jobTiedStayShare2 =
@@ -2153,6 +2228,7 @@ export const jobTiedStayShare3 =
 export const jobTenureYears = 'Years that employees have been with their employer, on average';
 export const shortTimePay = 'As the unemployment benefit';
 export const shortTimeCompanyContributions = 'The source names no contributions for these hours';
+export const householdLoansMovingRate = 'From the new home loans of twenty years';
 export const householdLoansGrowth =
   'Loans of people from banks in the twelve months to 2026-10, with loans that banks have sold. What they wrote off doesn’t count as paid back';
 export const rentContractMonths = 'In the words of the OECD: "12 months".';

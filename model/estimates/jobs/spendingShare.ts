@@ -225,14 +225,14 @@ export const spendingShare = {
     2025,
   ),
   COD: list.of(
-    row(GROUPS)([0.415328, 0.039798, 0.048333, 0.176491, 0.121981, 0.0117, 0.098357, 0.088011]),
+    row(GROUPS)([0.415328, 0.039798, 0.048332, 0.176491, 0.121981, 0.0117, 0.098358, 0.088011]),
     2025,
     {
       note: words(
         'Share of all household spending made by workers of this group, assuming they spend like households of equal ',
         {
           farming:
-            "income. Lifted from 17.7% to 41.5%, what the poorest 73% of people spend in the country's own spending survey.",
+            "income. Lifted from 19.6% to 41.5%, what the poorest 73% of people spend in the country's own spending survey.",
           rest: 'income.',
         },
       ),

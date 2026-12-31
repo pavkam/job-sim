@@ -1,6 +1,6 @@
 import { countryModel } from '../kit/country';
 import { estimatedBy, withRest } from '../kit/estimate';
-import { calendarYear, joined, measured, ratio, share, words, years } from '../kit/number';
+import { calendarYear, joined, measured, months, ratio, share, words, years } from '../kit/number';
 import * as method from '../methods';
 import { floatingCurrency } from '../money/currency';
 import * as note from '../notes';
@@ -49,8 +49,17 @@ export const japan = countryModel({
       note: note.longTermUnemployedShare7,
     }),
     findWorkInAMonth: estimatedBy(method.jobFindingFromLongTerm),
+    placeStaysEmpty: measured(
+      months(1.95),
+      from.mhlwEmploymentTrends.at(
+        'Reports of each year, all industries: places not filled at the end of June (half-year report) over a twelfth of the people who started in the year (yearly report), 2017 to 2024',
+        2024,
+        '1.55 months in 2021, the shortest year, and 2.38 in 2024, the longest. Workplaces with five or more regular employees.',
+      ),
+      method.placesOverStarts,
+    ),
     takePart: by.work.takePart.of(0.63291, 2025),
-    forTheState: by.work.forTheState.of(0.078385, 2023, {
+    forTheState: by.work.forTheState.workSurveys.of(0.078385, 2023, {
       at: 'EMP_TEMP_SEX_AGE_INS_NB_A; sex=SEX_T; survey BA:259',
     }),
     selfEmployed: by.work.selfEmployed.of(0.090104, 2025),
@@ -541,7 +550,7 @@ export const japan = countryModel({
           ),
         },
       ),
-      estimatedBy(method.sectorAccounts),
+      estimatedBy(method.sectorAccounts, method.foodFactories),
     ),
     paysEmployees: withRest(
       measured(
@@ -581,6 +590,15 @@ export const japan = countryModel({
       table.industries.workForThemselves.JPN,
       estimatedBy(method.kindPayGroup),
     ),
+    placeStaysEmpty: measured(
+      months({ health: 2.15, social_care: 2.15 }),
+      from.mhlwEmploymentTrends.at(
+        'Reports of each year, health and care together: places not filled at the end of June (half-year report) over a twelfth of the people who started in the year (yearly report), 2021 to 2024',
+        2024,
+        '1.3 months in 2021, the shortest year, and 2.79 in 2024, the longest. Workplaces with five or more regular employees. Published for health and care together.',
+      ),
+      method.placesOverStarts,
+    ),
     workers: estimatedBy(method.sectorSplitOwn, method.jobsJapanSplit),
     buysFrom: table.industries.buysFrom.JPN,
     soldToHouseholds: table.industries.soldToHouseholds.JPN,
@@ -598,6 +616,7 @@ export const japan = countryModel({
     debt: by.companies.debt.of(1.1632, 2024),
     bankLoans: estimatedBy(method.bankLoansCompaniesCredit),
     bankLoansWithMovingRate: estimatedBy(method.companyLoansFollow),
+    bankLoansOfSmall: by.companies.bankLoansOfSmall.of(0.6734, 2025),
     loanRate: by.companies.loanRate.wbLendingRate.of(0.0099, 2017),
     cash: by.companies.cash.oecdFinBs.of(0.5791, 2025),
     profitsOwnedAbroad: by.companies.profitsOwnedAbroad.of(0.0369, 2023, {
@@ -649,6 +668,8 @@ export const japan = countryModel({
         'Small companies up to their whole profit',
       ),
     ),
+    employersCloseBySize: estimatedBy(method.largeClosingElsewhere),
+    staffInClosingBySize: estimatedBy(method.largeClosingElsewhere),
   },
 
   farms: {

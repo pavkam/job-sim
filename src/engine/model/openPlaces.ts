@@ -723,8 +723,11 @@ export function openPlacesOf(kind: PlaceKind, finer = 1): PlacesOf {
         const money = sumOf(before, chances.money);
         const all = before.reduce((sum, one) => sum + one, 0);
         const kept = all - lease - money - other * all;
-        // As many as close in normal times, and what closes the gap to as many as can live from the sales that are expected.
-        const gap = (expected / enough - later.served) / newSells / kind.buildMonths;
+        // As many as close in normal times, and what closes the gap to as many as can live from the customers that newcomers count on. Who
+        // may wait with opening loses nothing by it, so they count nobody who isn't there yet, and nobody who isn't expected to stay.
+        const [counted, serves] =
+          customers < expected ? [customers, served] : [expected, later.served];
+        const gap = (counted / enough - serves) / newSells / kind.buildMonths;
         const opened = Math.max(0, rest.closed * all + gap);
         places = before.map(
           (count, k) =>

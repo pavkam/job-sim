@@ -85,22 +85,56 @@ const isOfList = (call, scope) => {
     owner.type === 'Identifier' && owner.name === 'by' && isFrom('by', scope, /^(\.\.\/)+series$/)
   );
 };
-/** The value or the year in `of`, given as it is: a number, or a table of numbers. What is worked out there has no trace. */
-const isGivenToList = (node, scope) => {
+/**
+ * The call of this method that a number is given to as it is, alone or in a table of numbers, with the argument it stands in. What is worked
+ * out there has no trace.
+ */
+const givenTo = (node, method) => {
   for (let [inner, outer] = [node, node.parent]; outer; [inner, outer] = [outer, outer.parent]) {
-    if (outer.type === 'CallExpression' && isMethod(outer, 'of')) {
-      const position = outer.arguments.indexOf(inner);
-      return (position === 0 || (position === 1 && inner === node)) && isOfList(outer, scope);
+    if (outer.type === 'CallExpression' && isMethod(outer, method)) {
+      return { call: outer, position: outer.arguments.indexOf(inner), alone: inner === node };
     }
     const passes =
       ['ObjectExpression', 'Property', 'ArrayExpression'].includes(outer.type) ||
       (outer.type === 'UnaryExpression' && outer.operator === '-') ||
       (outer.type === 'CallExpression' && SHAPES.has(nameOf(outer)));
     if (!passes) {
-      return false;
+      return undefined;
     }
   }
-  return false;
+  return undefined;
+};
+/** The value or the year in `of`. */
+const isGivenToList = (node, scope) => {
+  const given = givenTo(node, 'of');
+  return (
+    given !== undefined &&
+    (given.position === 0 || (given.position === 1 && given.alone)) &&
+    isOfList(given.call, scope)
+  );
+};
+/** Whether this is a number with its source or its reason: made by one of the makers or by a list, also with more said about it. */
+const isTraced = (node, scope) => {
+  let call = node;
+  while (
+    call.type === 'CallExpression' &&
+    ['annotate', 'within', 'between'].some(method => isMethod(call, method))
+  ) {
+    call = call.callee.object;
+  }
+  return call.type === 'CallExpression' && (MAKERS.has(nameOf(call)) || isOfList(call, scope));
+};
+/** The words of a reason, or a name that stands for them. */
+const isReason = node =>
+  node !== undefined && !(node.type === 'Literal' && String(node.value ?? '').trim() === '');
+/** The ends of a range of ours, `estimated(…).between({ low, high }, reason)`. Without the reason nobody knows where they come from. */
+const isGivenToRange = (node, scope) => {
+  const given = givenTo(node, 'between');
+  return (
+    given?.position === 0 &&
+    isReason(given.call.arguments[1]) &&
+    isTraced(given.call.callee.object, scope)
+  );
 };
 const KIT_CHECK = /^(\.\.\/)+kit\/check$/;
 /** Whether this is `check(…)` of kit/check, also as `check(…).own()`. It names who looked, when, and the second source. */
@@ -206,7 +240,8 @@ const bareNumbers = {
         return;
       }
       const scope = context.sourceCode.getScope(node);
-      if ([isGivenToList, isGivenToCheck, isGivenToStudy].some(given => given(node, scope))) {
+      const ways = [isGivenToList, isGivenToRange, isGivenToCheck, isGivenToStudy];
+      if (ways.some(given => given(node, scope))) {
         return;
       }
       for (const [call, position] of callsAround(node)) {

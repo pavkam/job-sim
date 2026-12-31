@@ -177,7 +177,17 @@ describe('the data rules', () => {
     };
     const problemsWith = (changes: Record<string, string>, own: Record<string, string> = {}) =>
       findProblems(
-        dataWith({ facts: rows({ ...fact, ...own }), errors: rows({ ...error, ...changes }) }),
+        dataWith({
+          facts: rows({ ...fact, ...own }),
+          errors: rows({ ...error, ...changes }),
+          methods: rows({
+            method_id: 'm',
+            title: 'Ours',
+            explanation: 'So',
+            formula: 'a',
+            inputs: '',
+          }),
+        }),
       ).join();
     expect(problemsWith({})).toBe('');
     expect(problemsWith({ low: '6' })).toContain('low and high must stand around the number');
@@ -185,7 +195,15 @@ describe('the data rules', () => {
     expect(problemsWith({ covers: '0.8' })).toContain('covers must be one of 0.9, 0.95, 0.99');
     expect(problemsWith({ locator: '' })).toContain('needs its source and its place');
     expect(problemsWith({ source_id: 'x' })).toContain('needs its source and its place');
-    expect(problemsWith({ iso3: 'DEF' })).toContain("isn't a published number");
+    expect(problemsWith({ iso3: 'DEF' })).toContain("isn't in model/");
+    // What a publisher states never stands beside an estimate, nor ours beside a published number.
+    const guess = { quality: 'estimated', method_id: 'm' };
+    const ours = { covers: '', source_id: '', locator: 'where it went furthest wrong' };
+    expect(problemsWith({}, guess)).toContain('has no covers and no source');
+    expect(problemsWith(ours)).toContain('covers must be one of');
+    expect(problemsWith(ours, guess)).toBe('');
+    expect(problemsWith({ ...ours, low: '6' }, guess)).toContain('must stand around the number');
+    expect(problemsWith({ ...ours, locator: '' }, guess)).toContain('where its two ends come from');
     const twice = findProblems(dataWith({ facts: rows(fact), errors: rows(error, error) }));
     expect(twice.join()).toContain('the error of ABC/gdp/ is there twice');
   });

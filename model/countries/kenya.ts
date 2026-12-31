@@ -72,7 +72,7 @@ export const kenya = countryModel({
     }),
     findWorkInAMonth: estimatedBy(method.jobFindingFromLongTerm),
     takePart: by.work.takePart.of(0.67969, 2025),
-    forTheState: by.work.forTheState.of(0.103364, 2021, {
+    forTheState: by.work.forTheState.workSurveys.of(0.103364, 2021, {
       at: 'EMP_TEMP_SEX_AGE_INS_NB_A; sex=SEX_T; survey BX:3465',
     }),
     selfEmployed: by.work.selfEmployed.of(0.643447, 2025),
@@ -439,23 +439,23 @@ export const kenya = countryModel({
     ),
     countryOwnsAbroadIn: estimatedBy(method.currencySharesFilled),
     countryOwesAbroadIn: estimatedBy(method.currencySharesFilled),
-    agreements: by.abroad.agreements.wtoRta.of(
-      { afcfta: 2019, comesa: 1994, eac: 2000, eu_kenya: 2024, uk_kenya: 2021 },
-      2026,
-      {
+    agreements: joined(
+      by.abroad.agreements.wtoRta.of({ afcfta: 2019, comesa: 1994, eac: 2000 }, 2026, {
         at: words(
           'Export of all agreements, sheet 1, RTA ID ',
-          { afcfta: '1086,', comesa: '121,', eac: '94,', eu_kenya: '1220,', uk_kenya: '1134,' },
+          { afcfta: '1086,', comesa: '121,', eac: '94,' },
           ' columns Current signatories, Type and Entry into Force',
         ),
         note: {
           afcfta: 'African Continental Free Trade Area (AfCFTA): free trade in goods.',
           comesa: 'Common Market for Eastern and Southern Africa (COMESA): a customs union.',
           eac: 'East African Community (EAC): a customs union.',
-          eu_kenya: 'EU - Kenya: free trade in goods.',
-          uk_kenya: 'United Kingdom - Kenya: free trade in goods.',
         },
-      },
+      }),
+      by.abroad.agreements.ecTradeAgreements.of({ eu_kenya: 2024 }, 2026, {
+        at: 'Table "Agreements in place"; policy.trade.ec.europa.eu/eu-trade-relationships-country-and-region/countries-and-regions/east-african-community-eac_en, "entered into force on 1 July 2024"',
+      }),
+      by.abroad.agreements.ukPreferentialTariffs.of({ uk_kenya: 2021 }, 2026),
     ),
   },
 
@@ -583,6 +583,8 @@ export const kenya = countryModel({
     borrowed: estimatedBy(method.fillMedian),
     profitTax: by.companies.profitTax.of(0.3, 2026),
     newCapitalTax: by.companies.newCapitalTax.of(0.15954, 2025),
+    employersCloseBySize: estimatedBy(method.largeClosingElsewhere),
+    staffInClosingBySize: estimatedBy(method.largeClosingElsewhere),
   },
 
   farms: {

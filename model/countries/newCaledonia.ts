@@ -53,7 +53,7 @@ export const newCaledonia = countryModel({
     }),
     findWorkInAMonth: estimatedBy(method.jobFindingFromLongTerm),
     takePart: by.work.takePart.of(0.58981, 2025),
-    forTheState: by.work.forTheState.of(0.267714, 2024, {
+    forTheState: by.work.forTheState.workSurveys.of(0.267714, 2024, {
       at: 'EMP_TEMP_SEX_AGE_INS_NB_A; sex=SEX_T; survey BA:15961',
     }),
     selfEmployed: by.work.selfEmployed.of(0.179344, 2025),
@@ -266,10 +266,7 @@ export const newCaledonia = countryModel({
       },
     ),
     rateOfOtherBanks: estimatedBy(method.policyRateAbroad),
-    agreements: by.abroad.agreements.wtoRta.of({ eu_oct: 1971 }, 2026, {
-      at: 'Export of all agreements, sheet 1, RTA ID 148, columns Current signatories, Type and Entry into Force',
-      note: note.inTradeAgreement83,
-    }),
+    agreements: by.abroad.agreements.ecOverseasTerritories.of({ eu_oct: 2021 }, 2026),
   },
 
   links: {
@@ -344,6 +341,8 @@ export const newCaledonia = countryModel({
     borrowed: estimatedBy(method.fillMedian),
     profitTax: estimatedBy(method.fillMedian),
     newCapitalTax: estimatedBy(method.newCapitalTaxFill),
+    employersCloseBySize: estimatedBy(method.largeClosingElsewhere),
+    staffInClosingBySize: estimatedBy(method.largeClosingElsewhere),
   },
 
   farms: {

@@ -26,6 +26,7 @@ const workers = sharesOf('employment_by_group');
 const places = sharesOf('group_by_sector');
 const makes = sharesOf('gdp_share_by_group');
 const adds = sharesOf('sector_value_added');
+const jobs = sharesOf('employment_by_sector');
 
 const POOR =
   'Most people work on farms that add little, so the few with another trade or a profession make many times their share.';
@@ -62,7 +63,7 @@ const FAR_APART: Readonly<
   RWA: { groups: ['knowledge', 'executive'], why: POOR },
   SLE: { groups: ['executive'], why: POOR },
   UGA: { groups: ['knowledge', 'executive'], why: POOR },
-  COD: { groups: ['factory', 'trades'], why: `${HELD} ${MINES}` },
+  COD: { groups: ['factory', 'trades', 'office'], why: `${POOR} ${HELD} ${MINES}` },
   PNG: { groups: ['factory'], why: MINES },
   BOL: {
     groups: ['executive'],
@@ -129,6 +130,43 @@ describe('common sense', () => {
       }).map(group => `${iso3} ${group}`),
     );
     expect(odd).toEqual([]);
+  });
+
+  /** Countries where these kinds of business together have less than `least` of all of them, or of `among`. */
+  const tooFew = (
+    shares: Shares,
+    kinds: readonly string[],
+    least: number,
+    among?: readonly string[],
+  ) =>
+    [...shares].flatMap(([iso3, here]) => {
+      const sum = (ids: Iterable<string>) =>
+        [...ids].reduce((all, id) => all + (here.get(id) ?? 0), 0);
+      return sum(kinds) < least * sum(among ?? here.keys()) ? [iso3] : [];
+    });
+
+  // The survey of DR Congo of 2012 had one worker in 150 in shops, since the codes of its traders were wrong.
+  test('at least three in a hundred people work in shops and wholesale', () => {
+    expect(jobs.size).toBeGreaterThan(170);
+    expect(tooFew(jobs, ['retail', 'wholesale'], 0.03)).toEqual([]);
+  });
+
+  test('food factories add at least three hundredths of what all factories add', () => {
+    const factories = ['mfg_food', 'mfg_light', 'mfg_process', 'mfg_metal', 'mfg_elec_veh'];
+    expect(tooFew(adds, ['mfg_food'], 0.03, factories)).toEqual([]);
+  });
+
+  // Surveys leave out numbers that stand on few people. Read as nobody, one share in six was exactly 0, property in Ireland too.
+  test('hardly any kind of business has nobody who works alone, and none has nobody else', () => {
+    const counted = facts.filter(
+      ({ cells }) =>
+        cells.indicator === 'sector_self_employed_share' && cells.quality === 'measured',
+    );
+    const share = (value: number) =>
+      counted.filter(({ cells }) => Number(cells.value) === value).length / counted.length;
+    expect(counted.length).toBeGreaterThan(2000);
+    expect(share(0)).toBeLessThan(0.1);
+    expect(share(1)).toBe(0);
   });
 
   test('farmers never make more of GDP than farming adds', () => {

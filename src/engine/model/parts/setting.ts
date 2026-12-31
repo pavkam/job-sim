@@ -31,6 +31,8 @@ import type { Start } from '../start';
 import { beginOwnersSpending } from '../ownersSpending';
 import { ofLastingDollar } from './ends';
 import { hiringHere, hiringLacks } from '../hiringHere';
+import { beginGroupPay } from '../groupPay';
+import { payOfWorkLacks } from '../payOfWorkOf';
 import { beginLoansHere } from '../loansHere';
 import { beginOwnersHere } from '../ownersHere';
 
@@ -182,6 +184,25 @@ export function settingOf(given: Given) {
       `${country.iso3} lacks what hiring goes by: ${hiringLacks(country).join(', ') || 'pay by occupation'}`,
     );
   }
+  /** Under the new rules only: what each kind of work pays, and who does it now, as far as the shock is drawn. */
+  const payOfWork = probe?.newRules?.payOfWork
+    ? beginGroupPay({
+        country,
+        scenario,
+        taxonomy,
+        start,
+        effects,
+        usualRise,
+        end: probe.newRules.payOfWork,
+        months,
+        employed: employed?.ofGroup,
+      })
+    : undefined;
+  if (probe?.newRules?.payOfWork && !payOfWork) {
+    throw new Error(
+      `${country.iso3} lacks what pay by kind of work goes by: ${payOfWorkLacks(country, taxonomy.occupations).join(', ') || 'pay by occupation'}`,
+    );
+  }
   const childCareMissing = probe?.newRules?.childCare ? childCareLacks(country) : undefined;
   const closes = probe?.newRules?.state;
   const answers = closes && stateAnswersOf(country, closes);
@@ -288,6 +309,7 @@ export function settingOf(given: Given) {
     ownIncome,
     doors,
     hiring,
+    payOfWork,
     childCare,
     childCareMissing,
     byPeople,

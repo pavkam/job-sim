@@ -72,7 +72,7 @@ export const uganda = countryModel({
     }),
     findWorkInAMonth: estimatedBy(method.jobFindingFromLongTerm),
     takePart: by.work.takePart.of(0.78845, 2025),
-    forTheState: by.work.forTheState.of(0.033784, 2021, {
+    forTheState: by.work.forTheState.workSurveys.of(0.033784, 2021, {
       at: 'EMP_TEMP_SEX_AGE_INS_NB_A; sex=SEX_T; survey BA:13047',
     }),
     selfEmployed: by.work.selfEmployed.of(0.795465, 2025),
@@ -600,6 +600,8 @@ export const uganda = countryModel({
     borrowed: estimatedBy(method.fillMedian),
     profitTax: estimatedBy(method.fillMedian),
     newCapitalTax: estimatedBy(method.newCapitalTaxFill),
+    employersCloseBySize: estimatedBy(method.largeClosingElsewhere),
+    staffInClosingBySize: estimatedBy(method.largeClosingElsewhere),
   },
 
   farms: {

@@ -5,7 +5,7 @@ The engine used to work out pay by kind of business from the average pay of its 
 
 ## What we use now
 - **Pay of employees over what the business adds.** First the national accounts at Eurostat, then the supply and use tables of the OECD, which tell more kinds apart, then the accounts that countries report to the United Nations. Of 5,992 numbers, 1,728 are published for just that kind of business and 1,148 for a wider group, for example hotels together with restaurants. The other 3,116 are the middle one of similar countries and marked as a guess.
-- **People who work for themselves**, as a share of all in that kind: labour force surveys at the ILO, else the middle one of similar countries.
+- **People who work for themselves**, as a share of all in that kind: labour force surveys at the ILO, else the middle one of similar countries. The ILO leaves a number out where few people gave that answer. We read that as nobody until 31 December 2026. Now it is the total less the others, and 725 shares changed by more than 2 points. A survey in which over a tenth have no known status counts only where there is no other.
 - **Their income.** All income from work is a figure of its own (ILO), and it holds the income of those who work for themselves. What it has beyond the pay of employees goes to them: alike for the same occupation, but never more than their business adds.
 
 ## How it was checked
@@ -18,3 +18,13 @@ The engine used to work out pay by kind of business from the average pay of its 
 - **Kinds without people.** In about 40 countries the survey behind our table of jobs doesn't tell some kinds apart, so nobody works in them there: wholesale, insurance and law firms in Japan, for example. They pay nobody in the engine and earn too much. That table has to be mended.
 - **Poor countries.** In Nigeria the accounts give very little pay to employees while the ILO puts all income from work at 75% of GDP. Nearly all of it then goes to those who work for themselves, and many kinds of business earn nothing beyond that. Both figures can't be exact.
 - **Hotels and restaurants** share one figure in most of Europe, and so do factories in most poor countries.
+
+## A second look
+
+By somebody who did not enter the numbers: `scripts/data/check_kind_shares.mjs`. Of 5,973 published numbers, capital among them, 5,135 were looked at.
+
+- **An empty cell was taken for nobody, and is no longer.** The ILO leaves out numbers of few people, but they are in its total. In 386 of 3,291 numbers for people who work for themselves this made more than 2 points of difference. They were mended, and worked out again by somebody else: all 3,276 agree with the ILO's tables now. In property in Ireland we had nobody, now it is 32%, as in the national accounts.
+- **In government nobody can work for themselves.** In 17 countries the surveys have more than 5% there, the most in Burkina Faso (54%) and Timor-Leste (39%). They are open.
+- Beside the national accounts, 360 of 493 numbers for people who work for themselves agree within 5 points, in 35 countries. They are furthest apart in property (11 points on average) and farming (8), and we did not find out why.
+- **Pay holds**: 948 of 975 are within 5 points of the OECD's table by industry. So does capital: 851 of 869 are within 5%, Italy, Hungary and the Netherlands have the rest. Both come from the same statistical offices, so this checks our reading more than the truth.
+- 838 numbers have no second table yet: pay in countries that report only to the United Nations, and capital in Cyprus, Malta and Norway.

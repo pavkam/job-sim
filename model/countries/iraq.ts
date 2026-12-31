@@ -51,7 +51,7 @@ export const iraq = countryModel({
     }),
     findWorkInAMonth: estimatedBy(method.jobFindingFromLongTerm),
     takePart: by.work.takePart.of(0.41641, 2025),
-    forTheState: by.work.forTheState.of(0.374334, 2021, {
+    forTheState: by.work.forTheState.workSurveys.of(0.374334, 2021, {
       at: 'EMP_TEMP_SEX_AGE_INS_NB_A; sex=SEX_T; survey BA:16073',
     }),
     selfEmployed: by.work.selfEmployed.of(0.318403, 2025),
@@ -451,7 +451,7 @@ export const iraq = countryModel({
   industries: {
     valueAdded: withRest(
       by.industries.valueAdded.unAmaBranches.of({ agri: 0.033699, construction: 0.070356 }, 2024),
-      estimatedBy(method.sectorUn),
+      estimatedBy(method.sectorUn, method.foodFactories),
     ),
     paysEmployees: estimatedBy(method.fillMedian),
     workForThemselves: withRest(
@@ -488,6 +488,8 @@ export const iraq = countryModel({
     borrowed: estimatedBy(method.fillMedian),
     profitTax: estimatedBy(method.fillMedian),
     newCapitalTax: estimatedBy(method.newCapitalTaxFill),
+    employersCloseBySize: estimatedBy(method.largeClosingElsewhere),
+    staffInClosingBySize: estimatedBy(method.largeClosingElsewhere),
   },
 
   farms: {

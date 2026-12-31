@@ -1,0 +1,62 @@
+// Value added in countries whose workers were counted anew where they work, after a published sum had been shared out by those who live there.
+// Luxembourg: half of its workers come from abroad every day. Each sum is shared again by the workers of today times what one of them adds
+// elsewhere, as economy_sectors_un.mjs does. Every published sum stays as it is. See docs/research/few_people.md.
+// Mining and utilities stay: what the ground earns tells them apart, not their workers.
+// Run after economy_food_factories.mjs: node scripts/data/economy_shared_again.mjs. A second run finds nothing to do.
+import { keep, records } from '../world/records.mjs';
+import { middleOf, tells } from './lib/per-worker.mjs';
+
+const ME = 'researcher-1';
+const DONE_ON = '2026-12-31';
+const SHARED = new Set(['m_sector_accounts', 'm_sector_un']);
+const FACTORIES = 'm_food_factories';
+const FOOD = 'mfg_food';
+const COUNTED = new Set(['m_jobs_workplace_split', 'm_congo_workers']);
+
+const all = await records('facts');
+const added = all.filter(({ indicator, category }) => indicator === 'sector_value_added' && category);
+const jobs = new Map();
+const counted = new Set();
+for (const { iso3, category, value, method_id: method } of all.filter(({ indicator }) => indicator === 'employment_by_sector')) {
+  (jobs.get(iso3) ?? jobs.set(iso3, new Map()).get(iso3)).set(category, Number(value));
+  if (COUNTED.has(method)) {
+    counted.add(iso3);
+  }
+}
+/** What a worker adds in this kind of business, in the middle of the countries that publish it. */
+const worker = kind => {
+  const rows = added.filter(row => row.category === kind && ['eurostat_nama', 'oecd_nasu'].includes(row.source_id) && tells(row));
+  return middleOf(rows, iso3 => jobs.get(iso3)?.get(kind)).worker;
+};
+
+const sums = new Map();
+for (const row of added.filter(({ iso3, method_id: method, category }) => counted.has(iso3) && (SHARED.has(method) || (method === FACTORIES && category !== FOOD)))) {
+  const key = `${row.iso3}|${row.method_id === FACTORIES ? FACTORIES : row.locator}`;
+  (sums.get(key) ?? sums.set(key, []).get(key)).push(row);
+}
+const facts = [];
+const checks = [];
+for (const rows of [...sums.values()].filter(rows => rows.length > 1 && !rows.some(({ category }) => category === 'mining'))) {
+  const [{ iso3 }] = rows;
+  const people = rows.map(({ category }) => jobs.get(iso3).get(category));
+  if (people.some(one => !(one > 0))) {
+    throw new Error(`${iso3}: no workers in ${rows.map(({ category }) => category).join(', ')}`);
+  }
+  const sum = rows.reduce((total, { value }) => total + Number(value), 0);
+  const weights = rows.map(({ category }, k) => people[k] * worker(category));
+  const whole = weights.reduce((a, b) => a + b, 0);
+  rows.forEach((row, k) => {
+    const value = (sum * weights[k]) / whole;
+    if (Math.abs(value / Number(row.value) - 1) < 0.001) {
+      return;
+    }
+    console.log(`${iso3} ${row.category} ${(100 * row.value).toFixed(2)} -> ${(100 * value).toFixed(2)}% of GDP`);
+    facts.push({ ...row, value: String(Number(value.toPrecision(5))), note: row.note.replace(/ Nobody counted the workers.*$/s, '') });
+    checks.push({ iso3, indicator: 'sector_value_added', category: row.category, check: 'total', result: 'agrees', checked_by: ME, checked_on: DONE_ON, note: `The ${rows.length} kinds of business of this sum still add up to ${(100 * sum).toFixed(2)}% of GDP. Shared again by the workers as they are counted now` });
+  });
+}
+const touched = new Set(facts.map(({ iso3, category }) => `${iso3}|${category}`));
+if (facts.length > 0) {
+  await keep({ by: ME, mine: ({ iso3, indicator, category }) => indicator === 'sector_value_added' && touched.has(`${iso3}|${category}`), facts, checks });
+}
+console.log(`${facts.length} numbers in ${new Set(facts.map(({ iso3 }) => iso3)).size} countries`);

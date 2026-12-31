@@ -23,6 +23,7 @@ export { payOfGroups } from './payOfGroups';
 export { payOfTenths } from './payOfTenths';
 export { paySpreadWithin } from './paySpreadWithin';
 export { payWhereTheyCameFrom } from './payWhereTheyCameFrom';
+export { placeStaysEmpty } from './placeStaysEmpty';
 export { readyForAi } from './readyForAi';
 export { selfEmployed } from './selfEmployed';
 export { takePart } from './takePart';

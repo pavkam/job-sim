@@ -65,7 +65,7 @@ export const togo = countryModel({
     }),
     findWorkInAMonth: estimatedBy(method.jobFindingFromLongTerm),
     takePart: by.work.takePart.of(0.70201, 2025),
-    forTheState: by.work.forTheState.of(0.036474, 2022, {
+    forTheState: by.work.forTheState.workSurveys.of(0.036474, 2022, {
       at: 'EMP_TEMP_SEX_AGE_INS_NB_A; sex=SEX_T; survey BB:16196',
     }),
     selfEmployed: by.work.selfEmployed.of(0.765284, 2025),
@@ -426,7 +426,7 @@ export const togo = countryModel({
         },
         2019,
       ),
-      estimatedBy(method.sectorAccounts),
+      estimatedBy(method.foodFactories, method.sectorAccounts),
     ),
     paysEmployees: estimatedBy(method.fillMedian),
     workForThemselves: withRest(
@@ -461,6 +461,8 @@ export const togo = countryModel({
     borrowed: estimatedBy(method.fillMedian),
     profitTax: by.companies.profitTax.of(0.27, 2026),
     newCapitalTax: estimatedBy(method.newCapitalTaxFill),
+    employersCloseBySize: estimatedBy(method.largeClosingElsewhere),
+    staffInClosingBySize: estimatedBy(method.largeClosingElsewhere),
   },
 
   farms: {

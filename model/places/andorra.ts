@@ -222,9 +222,8 @@ export const andorra = placeOnMap({
     ),
     countryOwnsAbroadIn: estimatedBy(method.currencySharesFilled),
     countryOwesAbroadIn: estimatedBy(method.currencySharesFilled),
-    agreements: by.abroad.agreements.wtoRta.of({ eu_andorra: 1991 }, 2026, {
-      at: 'Export of all agreements, sheet 1, RTA ID 109, columns Current signatories, Type and Entry into Force',
-      note: note.inTradeAgreement54,
+    agreements: by.abroad.agreements.ecTradeAgreements.of({ eu_andorra: 1991 }, 2026, {
+      note: 'EU - Andorra: a customs union.',
     }),
   },
 

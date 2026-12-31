@@ -344,9 +344,14 @@ export const saintVincentAndTheGrenadines = countryModel({
     ),
     countryOwnsAbroadIn: estimatedBy(method.currencySharesFilled),
     countryOwesAbroadIn: estimatedBy(method.currencySharesFilled),
-    agreements: by.abroad.agreements.wtoRta.of(
-      { caricom: 1974, eu_cariforum_states: 2008, uk_cariforum_states: 2021 },
-      2026,
+    agreements: joined(
+      by.abroad.agreements.wtoRta.of({ caricom: 1974 }, 2026),
+      by.abroad.agreements.ecTradeAgreements.of({ eu_cariforum_states: 2008 }, 2026, {
+        note: note.inTradeAgreement56,
+      }),
+      by.abroad.agreements.ukPreferentialTariffs.of({ uk_cariforum_states: 2021 }, 2026, {
+        note: note.inTradeAgreement125,
+      }),
     ),
   },
 
@@ -458,6 +463,8 @@ export const saintVincentAndTheGrenadines = countryModel({
     borrowed: estimatedBy(method.fillMedian),
     profitTax: by.companies.profitTax.of(0.28, 2026),
     newCapitalTax: estimatedBy(method.newCapitalTaxFill),
+    employersCloseBySize: estimatedBy(method.largeClosingElsewhere),
+    staffInClosingBySize: estimatedBy(method.largeClosingElsewhere),
   },
 
   farms: {

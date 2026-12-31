@@ -64,8 +64,12 @@ export const switzerland = countryModel({
     findWorkInAMonth: by.work.findWorkInAMonth.of(0.1142, 2026, {
       at: 'Eurostat lfsi_long_q, wstatus=UNE_EMP, unit=PC_UNE, s_adj=SA, sex=T, mean of last 4 quarters (quarterly 30.5%)',
     }),
+    placeStaysEmpty: by.work.placeStaysEmpty.of(1.17, 2026, {
+      at: 'jvs_q_r21, JOBVAC, NACE B-T, NSA, over lfsi_sta_q, THS, Y15-74, NSA, divided by 3; mean of 47 quarters, 2015 to 2026',
+      note: '0.701 months in 2015, the shortest year, and 1.73 in 2022, the longest. Open places in all kinds of business but farms.',
+    }),
     takePart: by.work.takePart.of(0.66741, 2025),
-    forTheState: by.work.forTheState.of(0.164353, 2025, {
+    forTheState: by.work.forTheState.workSurveys.of(0.164353, 2025, {
       at: 'EMP_TEMP_SEX_AGE_INS_NB_A; sex=SEX_T; survey BA:253',
     }),
     selfEmployed: by.work.selfEmployed.of(0.16594, 2025),
@@ -626,6 +630,37 @@ export const switzerland = countryModel({
     ),
     paysEmployees: withRest(table.industries.paysEmployees.CHE, estimatedBy(method.kindPayGroup)),
     workForThemselves: table.industries.workForThemselves.CHE,
+    peopleInLarge: table.industries.peopleInLarge.CHE,
+    salesOfLarge: joined(
+      by.industries.salesOfLarge.of({ mfg_metal: 0.3816 }, 2022, {
+        at: 'sbs_sc_ovw, CH, NETTUR_MEUR, C24 C25 C28 C33, GE250 over TOTAL, 2022',
+      }),
+      by.industries.salesOfLarge.of(
+        {
+          wholesale: 0.2911,
+          retail: 0.4437,
+          real_estate: 0.09503,
+          legal_account: 0.2997,
+          education: 0.2383,
+          social_care: 0.31,
+        },
+        2024,
+        {
+          at: words(
+            'sbs_sc_ovw, CH, NETTUR_MEUR, ',
+            {
+              wholesale: 'G46,',
+              retail: 'G45 G47,',
+              real_estate: 'L68,',
+              legal_account: 'M69,',
+              education: 'P85,',
+              social_care: 'Q87 Q88,',
+            },
+            ' GE250 over TOTAL, 2024',
+          ),
+        },
+      ),
+    ),
     workers: estimatedBy(method.sectorSplitOwn),
     buysFrom: table.industries.buysFrom.CHE,
     soldToHouseholds: table.industries.soldToHouseholds.CHE,
@@ -642,6 +677,7 @@ export const switzerland = countryModel({
   companies: {
     debt: by.companies.debt.of(1.3628, 2024),
     bankLoans: estimatedBy(method.bankLoansCompaniesCredit),
+    bankLoansOfSmall: by.companies.bankLoansOfSmall.of(0.7796, 2025),
     loanRate: by.companies.loanRate.wbLendingRate.of(0.0282, 2025),
     cash: by.companies.cash.oecdFinBs.of(0.4243, 2025),
     profitsOwnedAbroad: by.companies.profitsOwnedAbroad.of(0.5877, 2023, {
@@ -675,6 +711,8 @@ export const switzerland = countryModel({
     businessesLeftAfter3: table.companies.businessesLeftAfter3.CHE,
     businessesLeftAfter5: table.companies.businessesLeftAfter5.CHE,
     employersClose: table.companies.employersClose.CHE,
+    employersCloseBySize: estimatedBy(method.largeClosingElsewhere),
+    staffInClosingBySize: estimatedBy(method.largeClosingElsewhere),
     employersOpen: table.companies.employersOpen.CHE,
     employersLeftAfter1: table.companies.employersLeftAfter1.CHE,
     employersLeftAfter3: table.companies.employersLeftAfter3.CHE,

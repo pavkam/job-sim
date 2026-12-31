@@ -55,7 +55,7 @@ export const moldova = countryModel({
     }),
     findWorkInAMonth: estimatedBy(method.jobFindingFromLongTerm),
     takePart: by.work.takePart.of(0.71571, 2025),
-    forTheState: by.work.forTheState.of(0.168754, 2025, {
+    forTheState: by.work.forTheState.workSurveys.of(0.168754, 2025, {
       at: 'EMP_TEMP_SEX_AGE_INS_NB_A; sex=SEX_T; survey BA:571',
     }),
     selfEmployed: by.work.selfEmployed.of(0.590409, 2025),
@@ -411,58 +411,60 @@ export const moldova = countryModel({
     ),
     countryOwnsAbroadIn: estimatedBy(method.currencySharesFilled),
     countryOwesAbroadIn: estimatedBy(method.currencySharesFilled),
-    agreements: by.abroad.agreements.wtoRta.of(
-      {
-        armenia_moldova: 1995,
-        cefta: 2007,
-        cis_free_trade: 2012,
-        efta_moldova: 2024,
-        eu_moldova: 2014,
-        guam: 2003,
-        kyrgyzstan_moldova: 1996,
-        moldova_azerbaijan: 1996,
-        turkey_moldova: 2016,
-        uk_moldova: 2021,
-        ukraine_moldova: 2005,
-      },
-      2026,
-      {
-        at: words(
-          'Export of all agreements, sheet 1, RTA ID ',
-          {
-            armenia_moldova: '49,',
-            cefta: '4,',
-            cis_free_trade: '762,',
-            efta_moldova: '1154,',
-            eu_moldova: '850,',
-            guam: '620,',
-            kyrgyzstan_moldova: '102,',
-            moldova_azerbaijan: '1339,',
-            turkey_moldova: '931,',
-            uk_moldova: '1125,',
-            ukraine_moldova: '574,',
-          },
-          ' columns Current signatories, Type and Entry into Force',
-        ),
-        note: words(
-          '',
-          {
-            armenia_moldova: 'Armenia - Moldova, Republic of:',
-            cefta: 'Central European Free Trade Agreement (CEFTA) 2006:',
-            cis_free_trade:
-              'Treaty on a Free Trade Area between members of the Commonwealth of Independent States (CIS):',
-            efta_moldova: 'EFTA - Moldova, Republic of:',
-            eu_moldova: 'EU - Moldova, Republic of:',
-            guam: 'GUAM:',
-            kyrgyzstan_moldova: 'Kyrgyz Republic - Moldova, Republic of:',
-            moldova_azerbaijan: 'Moldova, Republic of - Azerbaijan:',
-            turkey_moldova: 'Türkiye - Moldova, Republic of:',
-            uk_moldova: 'United Kingdom - Moldova, Republic of:',
-            ukraine_moldova: 'Ukraine - Moldova, Republic of:',
-          },
-          ' free trade in goods.',
-        ),
-      },
+    agreements: joined(
+      by.abroad.agreements.wtoRta.of(
+        {
+          armenia_moldova: 1995,
+          cefta: 2007,
+          cis_free_trade: 2012,
+          efta_moldova: 2024,
+          guam: 2003,
+          kyrgyzstan_moldova: 1996,
+          moldova_azerbaijan: 1996,
+          turkey_moldova: 2016,
+          ukraine_moldova: 2005,
+        },
+        2026,
+        {
+          at: words(
+            'Export of all agreements, sheet 1, RTA ID ',
+            {
+              armenia_moldova: '49,',
+              cefta: '4,',
+              cis_free_trade: '762,',
+              efta_moldova: '1154,',
+              guam: '620,',
+              kyrgyzstan_moldova: '102,',
+              moldova_azerbaijan: '1339,',
+              turkey_moldova: '931,',
+              ukraine_moldova: '574,',
+            },
+            ' columns Current signatories, Type and Entry into Force',
+          ),
+          note: words(
+            '',
+            {
+              armenia_moldova: 'Armenia - Moldova, Republic of:',
+              cefta: 'Central European Free Trade Agreement (CEFTA) 2006:',
+              cis_free_trade:
+                'Treaty on a Free Trade Area between members of the Commonwealth of Independent States (CIS):',
+              efta_moldova: 'EFTA - Moldova, Republic of:',
+              guam: 'GUAM:',
+              kyrgyzstan_moldova: 'Kyrgyz Republic - Moldova, Republic of:',
+              moldova_azerbaijan: 'Moldova, Republic of - Azerbaijan:',
+              turkey_moldova: 'Türkiye - Moldova, Republic of:',
+              ukraine_moldova: 'Ukraine - Moldova, Republic of:',
+            },
+            ' free trade in goods.',
+          ),
+        },
+      ),
+      by.abroad.agreements.ecTradeAgreements.of({ eu_moldova: 2014 }, 2026, {
+        at: 'Table "Agreements in place"; policy.trade.ec.europa.eu/eu-trade-relationships-country-and-region/countries-and-regions/moldova_en, "Since the Agreement\'s provisional application since September 2014"',
+      }),
+      by.abroad.agreements.ukPreferentialTariffs.of({ uk_moldova: 2021 }, 2026, {
+        note: 'United Kingdom - Moldova, Republic of: free trade in goods. Lower customs that began on 1 January 2021 are in the law since the evening before.',
+      }),
     ),
   },
 
@@ -554,7 +556,7 @@ export const moldova = countryModel({
         },
         2025,
       ),
-      estimatedBy(method.sectorAccounts),
+      estimatedBy(method.foodFactories, method.sectorAccounts),
     ),
     paysEmployees: withRest(
       by.industries.paysEmployees.of(
@@ -575,40 +577,55 @@ export const moldova = countryModel({
       estimatedBy(method.kindPayGroup),
     ),
     workForThemselves: withRest(
-      by.industries.workForThemselves.of(
-        {
-          agri: 0.9222,
-          mining: 0,
-          utilities: 0,
-          construction: 0.4257,
-          info_comms: 0.05697,
-          real_estate: 0,
-          admin_support: 0,
-          public_admin: 0,
-          education: 0.0101,
-          arts_sport: 0.06444,
-          personal_household: 0.3368,
-        },
-        2025,
-        {
-          at: words(
-            'EMP_TEMP_SEX_STE_ECO_NB_A; sex=SEX_T; STE_AGGREGATE_SLF over SLF and EES, ISIC rev. 4 ',
-            {
-              agri: 'A,',
-              mining: 'B,',
-              utilities: 'D E,',
-              construction: 'F,',
-              info_comms: 'J,',
-              real_estate: 'L,',
-              admin_support: 'N,',
-              public_admin: 'O U,',
-              education: 'P,',
-              arts_sport: 'R,',
-              personal_household: 'S T,',
-            },
-            ' 2025',
-          ),
-        },
+      joined(
+        by.industries.workForThemselves.ilostatStatusKind.of(
+          {
+            agri: 0.9222,
+            construction: 0.4257,
+            info_comms: 0.05697,
+            education: 0.0101,
+            arts_sport: 0.06444,
+          },
+          2025,
+          {
+            at: words(
+              'EMP_TEMP_SEX_STE_ECO_NB_A; sex=SEX_T; STE_AGGREGATE_SLF over SLF and EES, ISIC rev. 4 ',
+              {
+                agri: 'A,',
+                construction: 'F,',
+                info_comms: 'J,',
+                education: 'P,',
+                arts_sport: 'R,',
+              },
+              ' 2025',
+            ),
+          },
+        ),
+        by.industries.workForThemselves.ilostatStatusKindStatusByRest.of(
+          {
+            mining: 0,
+            utilities: 0.001562,
+            real_estate: 0.03624,
+            admin_support: 0.01542,
+            public_admin: 0,
+            personal_household: 0.3368,
+          },
+          2025,
+          {
+            at: words(
+              'EMP_TEMP_SEX_STE_ECO_NB_A; sex=SEX_T; STE_AGGREGATE_SLF over SLF and EES, ISIC rev. 4 ',
+              {
+                mining: 'B,',
+                utilities: 'D E,',
+                real_estate: 'L,',
+                admin_support: 'N,',
+                public_admin: 'O U,',
+                personal_household: 'S T,',
+              },
+              ' 2025',
+            ),
+          },
+        ),
       ),
       estimatedBy(method.kindPayGroup),
     ),
@@ -642,6 +659,8 @@ export const moldova = countryModel({
     borrowed: estimatedBy(method.fillMedian),
     profitTax: by.companies.profitTax.of(0.12, 2026),
     newCapitalTax: estimatedBy(method.newCapitalTaxFill),
+    employersCloseBySize: estimatedBy(method.largeClosingElsewhere),
+    staffInClosingBySize: estimatedBy(method.largeClosingElsewhere),
   },
 
   farms: {

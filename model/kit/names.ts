@@ -598,12 +598,12 @@ export const AGREEMENTS = [
   'eu_faroe_islands',
   'eu_georgia',
   'eu_ghana',
-  'eu_iceland',
   'eu_israel',
   'eu_japan',
   'eu_jordan',
   'eu_kenya',
   'eu_korea',
+  'eu_kosovo',
   'eu_lebanon',
   'eu_mexico',
   'eu_moldova',
@@ -611,21 +611,19 @@ export const AGREEMENTS = [
   'eu_morocco',
   'eu_new_zealand',
   'eu_north_macedonia',
-  'eu_norway',
   'eu_pacific_states',
   'eu_palestine',
   'eu_sadc',
   'eu_san_marino',
   'eu_serbia',
   'eu_singapore',
-  'eu_south_africa',
-  'eu_switzerland_liechtenstein',
-  'eu_syria',
+  'eu_switzerland',
   'eu_tunisia',
   'eu_turkey',
   'eu_uk',
   'eu_ukraine',
   'eu_vietnam',
+  'european_economic_area',
   'european_union',
   'cis',
   'georgia_azerbaijan',
@@ -940,6 +938,8 @@ export const SEXES = ['men', 'women'] as const;
 export type Sex = (typeof SEXES)[number];
 export const WORKPLACE_SIZES = ['large', 'middle', 'small'] as const;
 export type WorkplaceSize = (typeof WORKPLACE_SIZES)[number];
+export const COMPANY_SIZES = ['500_plus', '1_4', '5_9', '10_plus', 'all', 'under_500'] as const;
+export type CompanySize = (typeof COMPANY_SIZES)[number];
 export const ANSWERS = ['unread', 'number', 'no', 'yes', 'no_number'] as const;
 export type Answer = (typeof ANSWERS)[number];
 export const BENEFIT_MONTHS = [
@@ -1048,6 +1048,7 @@ export type AnyName =
   | HouseholdKind
   | Sex
   | WorkplaceSize
+  | CompanySize
   | Answer
   | BenefitMonth
   | Borrower

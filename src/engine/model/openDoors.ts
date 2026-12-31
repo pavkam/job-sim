@@ -7,6 +7,7 @@
 import type { Country, NoPlaces, RunPlaces, RunUnpaid, Taxonomy } from '../../contract';
 import type { CareInRun } from './careBought';
 import { closingLacks, closingOf, NOT_BY_SALES, splitHere, type ClosingAssumed } from './closingOf';
+import { customersOfPlaces } from './customersOfPlaces';
 import { clamp } from './numbers';
 import { unpaidOf, type OwedByKind, type Unpaid } from './leftUnpaid';
 import { owedHere, type OwedHere } from './leftUnpaidHere';
@@ -194,24 +195,20 @@ export function beginOpenDoors(setup: OpenDoorsSetup): OpenDoors {
     const spared = new Float64Array(months + 1).fill(1);
     const open = new Float64Array(months + 1).fill(1);
     const sold = new Float64Array(months + 1).fill(1);
-    /** Customers for each place that the shock left, against the start: as they are expected to stay. */
-    let expected = 1;
+    /** All customers of these places as they are expected to stay, against the start. How many share them everybody sees at once. */
+    let believed = 1;
     let leased0 = 0;
     let leased = 1;
     return {
       open,
       step(month: number, sales: number, left: number): void {
-        // Who works alone has no place that could be taken, so all that went came from the others. Nor do they work longer than at the
-        // start, so all customers beyond that go to the places.
-        const here = sellHere > 0 ? Math.max(0, 1 - (1 - left) / sellHere) : 1;
-        const alone = left > 0 ? Math.min(1, sales / left) : 1;
-        const customers = sellHere > 0 ? Math.max(0, sales - (1 - sellHere) * alone) / sellHere : 1;
+        const { here, customers } = customersOfPlaces({ sales, left, sellHere });
         const each = here > 0 ? customers / here : 1;
-        expected += (each - expected) / expectMonths;
+        believed += (customers - believed) / expectMonths;
         const now = run.step({
           ...steady,
           customers: each * here,
-          expected: expected * here,
+          expected: here > 0 ? believed : 0,
           gone: clamp((spared[month - 1]! - here) / leased, 0, 1),
         });
         leased0 ||= now.leased + now.closed.taken;

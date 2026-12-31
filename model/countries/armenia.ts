@@ -70,7 +70,7 @@ export const armenia = countryModel({
     }),
     findWorkInAMonth: estimatedBy(method.jobFindingFromLongTerm),
     takePart: by.work.takePart.of(0.59832, 2025),
-    forTheState: by.work.forTheState.of(0.189149, 2023, {
+    forTheState: by.work.forTheState.workSurveys.of(0.189149, 2023, {
       at: 'EMP_TEMP_SEX_AGE_INS_NB_A; sex=SEX_T; survey BB:173',
     }),
     selfEmployed: by.work.selfEmployed.of(0.338071, 2025),
@@ -567,7 +567,7 @@ export const armenia = countryModel({
         },
         2025,
       ),
-      estimatedBy(method.sectorAccounts),
+      estimatedBy(method.foodFactories, method.sectorAccounts),
     ),
     paysEmployees: withRest(
       by.industries.paysEmployees.of(
@@ -622,6 +622,8 @@ export const armenia = countryModel({
     borrowed: estimatedBy(method.fillMedian),
     profitTax: by.companies.profitTax.of(0.18, 2026),
     newCapitalTax: by.companies.newCapitalTax.of(0.18609, 2025),
+    employersCloseBySize: estimatedBy(method.largeClosingElsewhere),
+    staffInClosingBySize: estimatedBy(method.largeClosingElsewhere),
   },
 
   farms: {

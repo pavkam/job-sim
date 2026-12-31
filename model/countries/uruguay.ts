@@ -51,7 +51,7 @@ export const uruguay = countryModel({
     }),
     findWorkInAMonth: estimatedBy(method.jobFindingFromLongTerm),
     takePart: by.work.takePart.of(0.65041, 2025),
-    forTheState: by.work.forTheState.of(0.154263, 2025, {
+    forTheState: by.work.forTheState.workSurveys.of(0.154263, 2025, {
       at: 'EMP_TEMP_SEX_AGE_INS_NB_A; sex=SEX_T; survey BA:348',
     }),
     selfEmployed: by.work.selfEmployed.of(0.284406, 2025),
@@ -554,7 +554,7 @@ export const uruguay = countryModel({
         },
         2024,
       ),
-      estimatedBy(method.sectorAccounts),
+      estimatedBy(method.foodFactories, method.sectorAccounts),
     ),
     paysEmployees: estimatedBy(method.fillMedian),
     workForThemselves: table.industries.workForThemselves.URY,
@@ -588,6 +588,8 @@ export const uruguay = countryModel({
     borrowed: estimatedBy(method.fillMedian),
     profitTax: by.companies.profitTax.of(0.25, 2026),
     newCapitalTax: by.companies.newCapitalTax.of(0.26607, 2025),
+    employersCloseBySize: estimatedBy(method.largeClosingElsewhere),
+    staffInClosingBySize: estimatedBy(method.largeClosingElsewhere),
   },
 
   farms: {

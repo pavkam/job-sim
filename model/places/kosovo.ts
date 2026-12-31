@@ -125,26 +125,29 @@ export const kosovo = placeOnMap({
         ),
       },
     ),
-    agreements: by.abroad.agreements.wtoRta.of(
-      { cefta: 2007, efta_kosovo: 2026, turkey_kosovo: 2019, uk_kosovo: 2021 },
-      2026,
-      {
-        at: words(
-          'Export of all agreements, sheet 1, RTA ID ',
-          { cefta: '4,', efta_kosovo: '1056,', turkey_kosovo: '930,', uk_kosovo: '1107,' },
-          ' columns Current signatories, Type and Entry into Force',
-        ),
-        note: words(
-          '',
-          {
-            cefta: 'Central European Free Trade Agreement (CEFTA) 2006:',
-            efta_kosovo: 'EFTA - Kosovo:',
-            turkey_kosovo: 'Türkiye - Kosovo:',
-            uk_kosovo: 'United Kingdom - Kosovo:',
-          },
-          ' free trade in goods.',
-        ),
-      },
+    agreements: joined(
+      by.abroad.agreements.wtoRta.of(
+        { cefta: 2007, efta_kosovo: 2026, turkey_kosovo: 2019 },
+        2026,
+        {
+          at: words(
+            'Export of all agreements, sheet 1, RTA ID ',
+            { cefta: '4,', efta_kosovo: '1056,', turkey_kosovo: '930,' },
+            ' columns Current signatories, Type and Entry into Force',
+          ),
+          note: words(
+            '',
+            {
+              cefta: 'Central European Free Trade Agreement (CEFTA) 2006:',
+              efta_kosovo: 'EFTA - Kosovo:',
+              turkey_kosovo: 'Türkiye - Kosovo:',
+            },
+            ' free trade in goods.',
+          ),
+        },
+      ),
+      by.abroad.agreements.ecTradeAgreements.of({ eu_kosovo: 2016 }, 2026),
+      by.abroad.agreements.ukPreferentialTariffs.of({ uk_kosovo: 2021 }, 2026),
     ),
   },
 
@@ -187,7 +190,7 @@ export const kosovo = placeOnMap({
   industries: {
     valueAdded: withRest(
       by.industries.valueAdded.unAmaBranches.of({ agri: 0.069144, construction: 0.077287 }, 2024),
-      estimatedBy(method.sectorUn),
+      estimatedBy(method.sectorUn, method.foodFactories),
     ),
   },
 

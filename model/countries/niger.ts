@@ -73,7 +73,7 @@ export const niger = countryModel({
     }),
     findWorkInAMonth: estimatedBy(method.jobFindingFromLongTerm),
     takePart: by.work.takePart.of(0.79367, 2025),
-    forTheState: by.work.forTheState.of(0.017857, 2022, {
+    forTheState: by.work.forTheState.workSurveys.of(0.017857, 2022, {
       at: 'EMP_TEMP_SEX_AGE_INS_NB_A; sex=SEX_T; survey BB:13367',
     }),
     selfEmployed: by.work.selfEmployed.of(0.89148, 2025),
@@ -492,7 +492,7 @@ export const niger = countryModel({
           ),
         },
       ),
-      estimatedBy(method.sectorAccounts),
+      estimatedBy(method.foodFactories, method.sectorAccounts),
     ),
     paysEmployees: withRest(
       by.industries.paysEmployees.of(
@@ -562,6 +562,8 @@ export const niger = countryModel({
     borrowed: estimatedBy(method.fillMedian),
     profitTax: estimatedBy(method.fillMedian),
     newCapitalTax: estimatedBy(method.newCapitalTaxFill),
+    employersCloseBySize: estimatedBy(method.largeClosingElsewhere),
+    staffInClosingBySize: estimatedBy(method.largeClosingElsewhere),
   },
 
   farms: {

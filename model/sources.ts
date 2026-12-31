@@ -749,6 +749,15 @@ export const worldBankTrade = source({
   read: '2026-12-29',
   licence: 'CC BY 4.0',
 });
+export const wbWdiUnidoFood = source({
+  id: 'wb_wdi_unido_food',
+  title:
+    'World Development Indicators: food, beverages and tobacco (% of value added in manufacturing), NV.MNF.FBTO.ZS.UN, from UNIDO, International Yearbook of Industrial Statistics',
+  publisher: 'World Bank',
+  url: 'https://data.worldbank.org/indicator/NV.MNF.FBTO.ZS.UN',
+  read: '2026-12-31',
+  licence: 'CC BY 4.0',
+});
 export const wbWdiRents = source({
   id: 'wb_wdi_rents',
   title:
@@ -1246,6 +1255,15 @@ export const nairametricsTrade2025 = source({
   url: 'https://nairametrics.com/2026/03/14/nigeria-recorded-n17-78-trillion-trade-surplus-in-2025-but-ran-its-largest-deficit-with-china/',
   read: '2026-12-29',
   licence: 'quoted for figures; news report of official statistics, source named',
+});
+export const nber16265 = source({
+  id: 'nber_16265',
+  title:
+    'The Establishment-Level Behavior of Vacancies and Hiring. S. J. Davis, R. J. Faberman and J. Haltiwanger, working paper 16265',
+  publisher: 'National Bureau of Economic Research',
+  url: 'https://www.nber.org/papers/w16265.pdf',
+  read: '2026-12-31',
+  licence: 'quoted for findings; the authors keep all rights',
 });
 export const thisdayTradeQ42025 = source({
   id: 'thisday_trade_q4_2025',
@@ -1850,6 +1868,14 @@ export const oecdTaxes = source({
   read: '2026-12-29',
   licence: 'OECD terms: free to use with attribution',
 });
+export const oecdSmeScoreboard = source({
+  id: 'oecd_sme_scoreboard',
+  title: 'Financing SMEs and Entrepreneurs: An OECD Scoreboard (data table)',
+  publisher: 'OECD',
+  url: 'https://data-explorer.oecd.org/',
+  read: '2026-12-31',
+  licence: 'OECD terms: free to use with attribution',
+});
 export const oecdDna = source({
   id: 'oecd_dna',
   title:
@@ -1986,6 +2012,15 @@ export const oecdSocx = source({
   read: '2026-12-29',
   licence: 'OECD terms: free to use with attribution',
 });
+export const oecdStatePay = source({
+  id: 'oecd_state_pay',
+  title:
+    'National accounts: what the state pays its staff by purpose, and pay and people at work by industry',
+  publisher: 'OECD',
+  url: 'https://data-explorer.oecd.org/',
+  read: '2026-12-31',
+  licence: 'OECD terms: free to use with attribution',
+});
 export const dgbasNa = source({
   id: 'dgbas_na',
   title:
@@ -2094,6 +2129,14 @@ export const oecdEffectiveTax = source({
   url: 'https://data-explorer.oecd.org/',
   read: '2026-12-30',
   licence: 'OECD terms: free reuse with the source named',
+});
+export const oecdEo117Long = source({
+  id: 'oecd_eo117_long',
+  title: 'Economic Outlook 117, long-term scenarios (DF_EO_LTB), scenario BAU1',
+  publisher: 'OECD',
+  url: 'https://data-explorer.oecd.org/vis?df[ds]=dsDisseminateFinalDMZ&df[id]=DSD_EO_LTB%40DF_EO_LTB&df[ag]=OECD.ECO.MAD',
+  read: '2026-12-31',
+  licence: 'OECD terms and conditions',
 });
 export const oecdProfitTaxLaw = source({
   id: 'oecd_profit_tax_law',
@@ -2264,6 +2307,14 @@ export const singstatHouseholdSheet = source({
   url: 'https://tablebuilder.singstat.gov.sg/table/TS/M700981',
   read: '2026-12-31',
   licence: 'Singapore Open Data Licence 1.0',
+});
+export const skillsForCare2026 = source({
+  id: 'skills_for_care_2026',
+  title: 'The size and structure of the adult social care sector and workforce in England, 2025/26',
+  publisher: 'Skills for Care',
+  url: 'https://www.skillsforcare.org.uk/Adult-Social-Care-Workforce-Data/workforceintelligence/resources/Reports/National/The-size-and-structure-of-the-adult-social-care-sector-and-workforce-in-England-2026.pdf',
+  read: '2026-12-31',
+  licence: 'quoted for the rates of seven years; no terms found',
 });
 export const momForeignWorkforce = source({
   id: 'mom_foreign_workforce',
@@ -2615,6 +2666,23 @@ export const nyfedHhdc2025q4 = source({
   read: '2026-12-29',
   licence: 'quoted for figures; the publisher keeps its rights',
 });
+export const nzTradeAgreements = source({
+  id: 'nz_trade_agreements',
+  title: 'Free trade agreements in force, a page for each',
+  publisher: 'New Zealand Ministry of Foreign Affairs and Trade',
+  url: 'https://www.mfat.govt.nz/en/trade/free-trade-agreements/free-trade-agreements-in-force',
+  read: '2026-12-31',
+  licence: 'CC BY 4.0',
+});
+export const oecdAccountsByIndustry = source({
+  id: 'oecd_accounts_by_industry',
+  title:
+    'National accounts by industry: value added, pay, people at work and fixed assets (tables 6, 7 and 9A)',
+  publisher: 'OECD',
+  url: 'https://data-explorer.oecd.org/',
+  read: '2026-12-31',
+  licence: 'OECD terms: free to use with attribution',
+});
 export const nelpUi2025 = source({
   id: 'nelp_ui_2025',
   title:
@@ -2720,6 +2788,15 @@ export const destatisPd26042 = source({
   publisher: 'Statistisches Bundesamt (Destatis)',
   url: 'https://www.destatis.de/DE/Presse/Pressemitteilungen/2026/02/PD26_042_51.html',
   read: '2026-12-29',
+  licence: 'quoted for figures; official German texts and statistics, source named',
+});
+export const destatisStateStaff = source({
+  id: 'destatis_state_staff',
+  title:
+    'Öffentlicher Dienst 2024: Mehr Beschäftigte für Bildung und Kinderbetreuung, Pressemitteilung 212 vom 17. Juni 2025',
+  publisher: 'Statistisches Bundesamt (Destatis)',
+  url: 'https://www.destatis.de/DE/Presse/Pressemitteilungen/2025/06/PD25_212_741.html',
+  read: '2026-12-31',
   licence: 'quoted for figures; official German texts and statistics, source named',
 });
 export const bmfSchuldenbremse2025 = source({
@@ -3774,6 +3851,14 @@ export const usaMiningRevenue = source({
   read: '2026-12-30',
   licence: 'Public domain',
 });
+export const usaTradeAgreements = source({
+  id: 'usa_trade_agreements',
+  title: 'Free Trade Agreements, a page for each',
+  publisher: 'United States International Trade Administration',
+  url: 'https://www.trade.gov/free-trade-agreements',
+  read: '2026-12-31',
+  licence: 'Public domain: a work of the federal government of the United States',
+});
 export const tassMinfin2025 = source({
   id: 'tass_minfin_2025',
   title: 'Oil and gas revenues of the Russian budget in 2025, as the Ministry of Finance gave them',
@@ -3849,6 +3934,14 @@ export const eurostatSbsPlaces = source({
   publisher: 'Eurostat',
   url: 'https://ec.europa.eu/eurostat/databrowser/view/sbs_r_nuts2021/default/table',
   read: '2026-12-30',
+  licence: 'Eurostat reuse policy: free with attribution',
+});
+export const eurostatSbsSize = source({
+  id: 'eurostat_sbs_size',
+  title: 'Enterprise statistics by size class and NACE Rev. 2 activity (sbs_sc_ovw)',
+  publisher: 'Eurostat',
+  url: 'https://ec.europa.eu/eurostat/databrowser/view/sbs_sc_ovw/default/table',
+  read: '2026-12-31',
   licence: 'Eurostat reuse policy: free with attribution',
 });
 export const censusCbp = source({
@@ -4377,6 +4470,46 @@ export const inegiEnfih = source({
   licence:
     'Términos de Libre Uso de la Información del INEGI: free reuse, also for money, with the source named',
 });
+export const insCmrAccounts2024 = source({
+  id: 'ins_cmr_accounts_2024',
+  title: 'Les Comptes Nationaux de 2024',
+  publisher: 'Institut National de la Statistique, Cameroun',
+  url: 'https://ins-cameroun.cm/wp-content/uploads/2025/09/Comptes_Nationaux_2024_Final_FR.pdf',
+  read: '2026-12-31',
+  licence: 'quoted for two sums',
+});
+export const insRdcEcvm2024 = source({
+  id: 'ins_rdc_ecvm_2024',
+  title: 'Enquête sur les conditions de vie des ménages (ECVM 2024), rapport final, December 2025',
+  publisher: 'Institut National de la Statistique, DR Congo',
+  url: 'https://www.undp.org/sites/g/files/zskgke326/files/2026-02/undp-cd-rapport_final_ecvm_rdc_2024_1.pdf',
+  read: '2026-12-31',
+  licence: 'quoted for eleven national figures; the report states no terms',
+});
+export const insdBfaAccounts2022 = source({
+  id: 'insd_bfa_accounts_2022',
+  title: 'Comptes nationaux annuels 2022, base 2022, principaux résultats',
+  publisher: 'Institut National de la Statistique et de la Démographie, Burkina Faso',
+  url: 'https://www.insd.bf/sites/default/files/2026-06/CNA_2022NewBasePrincipaux%20resultats.pdf',
+  read: '2026-12-31',
+  licence: 'quoted for two sums',
+});
+export const instatMdgTbe61 = source({
+  id: 'instat_mdg_tbe61',
+  title: 'Tableau de bord économique 61, January 2026',
+  publisher: 'Institut National de la Statistique, Madagascar',
+  url: 'https://instat.mg/documents/upload/main/INSTAT_TBE61_02-2026.pdf',
+  read: '2026-12-31',
+  licence: 'quoted for two sums',
+});
+export const instatMli2024q4 = source({
+  id: 'instat_mli_2024q4',
+  title: 'PIB du 4ème trimestre de 2024',
+  publisher: 'Institut National de la Statistique, Mali',
+  url: 'https://www.instat-mali.org/laravel-filemanager/files/shares/pub/pibmali4t24_pub.pdf',
+  read: '2026-12-31',
+  licence: 'quoted for two sums',
+});
 export const eurostatSilcBill = source({
   id: 'eurostat_silc_bill',
   title: 'Inability to face unexpected financial expenses',
@@ -4771,6 +4904,14 @@ export const nijkampPoot2005 = source({
   url: 'https://doi.org/10.1111/j.0950-0804.2005.00254.x',
   read: '2026-12-28',
   licence: 'copyright of the publisher; abstract cited',
+});
+export const nisrGdp2026q1 = source({
+  id: 'nisr_gdp_2026q1',
+  title: 'GDP National Accounts, first quarter of 2026, with tables',
+  publisher: 'National Institute of Statistics of Rwanda',
+  url: 'https://statistics.gov.rw/sites/default/files/documents/2026-06/GDP%20Q1%202026%20with%20tables.pdf',
+  read: '2026-12-31',
+  licence: 'quoted for two sums',
 });
 export const gruber1994 = source({
   id: 'gruber_1994',
@@ -6231,6 +6372,15 @@ export const metrTimeHorizons = source({
   read: '2026-12-29',
   licence: 'quoted for findings',
 });
+export const mhlwEmploymentTrends = source({
+  id: 'mhlw_employment_trends',
+  title:
+    'Survey on Employment Trends, reports of each half-year and year, 2017 to 2024 (in Japanese)',
+  publisher: 'Ministry of Health, Labour and Welfare, Japan',
+  url: 'https://www.mhlw.go.jp/toukei/list/9-23-1.html',
+  read: '2026-12-31',
+  licence: 'quoted for figures',
+});
 export const metrTimeHorizon11 = source({
   id: 'metr_time_horizon_11',
   title: 'Time Horizon 1.1',
@@ -6454,6 +6604,14 @@ export const statJapanFies = source({
   read: '2026-12-30',
   licence: 'quoted for figures, under the Government of Japan Standard Terms of Use',
 });
+export const statcanClassOfWorker = source({
+  id: 'statcan_class_of_worker',
+  title: 'Employment by class of worker and industry, annual (table 14-10-0027-01)',
+  publisher: 'Statistics Canada',
+  url: 'https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1410002701',
+  read: '2026-12-31',
+  licence: 'Statistics Canada Open Licence: free to use, adapt and pass on, source named',
+});
 export const ibgePof = source({
   id: 'ibge_pof',
   title:
@@ -6479,6 +6637,15 @@ export const eurostatNfaIndustry = source({
   url: 'https://ec.europa.eu/eurostat/databrowser/view/nama_10_nfa_st/default/table',
   read: '2026-12-30',
   licence: 'Eurostat reuse policy: free with attribution',
+});
+export const eurostatOpenPlaces = source({
+  id: 'eurostat_open_places',
+  title:
+    'Job vacancy statistics by NACE Rev. 2.1 activity (jvs_q_r21) and recent job starters (lfsi_sta_q), quarterly',
+  publisher: 'Eurostat',
+  url: 'https://ec.europa.eu/eurostat/databrowser/view/jvs_q_r21/default/table',
+  read: '2026-12-31',
+  licence: 'Eurostat copyright notice and free re-use of data',
 });
 export const oecdFixedAssets = source({
   id: 'oecd_fixed_assets',
@@ -6635,6 +6802,14 @@ export const oecdPayDeciles = source({
   read: '2026-12-30',
   licence: 'CC BY 4.0',
 });
+export const oecdPeopleBySector = source({
+  id: 'oecd_people_by_sector',
+  title: 'National accounts: people at work by sector, among them the government',
+  publisher: 'OECD',
+  url: 'https://data-explorer.oecd.org/',
+  read: '2026-12-31',
+  licence: 'OECD terms: free to use with attribution',
+});
 export const wbPipLine = source({
   id: 'wb_pip_line',
   title: 'Poverty and Inequality Platform: societal poverty line and rate, 2025',
@@ -6743,6 +6918,15 @@ export const ecShortTime = source({
   url: 'https://ec.europa.eu/economy_finance/publications/occasional_paper/2010/pdf/ocp64_en.pdf',
   read: '2026-12-30',
   licence: 'quoted for figures',
+});
+export const ecTradeAgreements = source({
+  id: 'ec_trade_agreements',
+  title:
+    'Negotiations and agreements: the trade agreements of the European Union that are in place',
+  publisher: 'European Commission',
+  url: 'https://policy.trade.ec.europa.eu/eu-trade-relationships-country-and-region/negotiations-and-agreements_en',
+  read: '2026-12-31',
+  licence: 'CC BY 4.0',
 });
 export const lawDeuLength = source({
   id: 'law_deu_length',
@@ -7959,6 +8143,14 @@ export const tenreyroThwaites2016 = source({
   read: '2026-12-29',
   licence: "Author's accepted version: free to read",
 });
+export const texasCareHomes2019 = source({
+  id: 'texas_care_homes_2019',
+  title: 'Long Term Care Nurse Staffing Study 2019: recruitment and retention, table 2',
+  publisher: 'Texas Department of State Health Services',
+  url: 'https://www.dshs.texas.gov/sites/default/files/chs/cnws/LTCNSS/2019/2019-LTCNSS-Recruitment-and-Retention.pdf',
+  read: '2026-12-31',
+  licence: 'quoted for two figures; no terms found',
+});
 export const engenLaubachReifschneider2015 = source({
   id: 'engen_laubach_reifschneider_2015',
   title:
@@ -8826,6 +9018,14 @@ export const andersenCebi2020 = source({
   read: '2026-12-29',
   licence: 'quoted for figures; the authors keep all rights',
 });
+export const ansdAccounts2024 = source({
+  id: 'ansd_accounts_2024',
+  title: 'Note d’analyse des comptes nationaux, June 2026',
+  publisher: 'Agence nationale de la Statistique et de la Démographie, Sénégal',
+  url: 'https://www.ansd.sn/sites/default/files/2026-07/Note-analyse_CN-SEMI_VF_30_06_2026.pdf',
+  read: '2026-12-31',
+  licence: 'quoted for two sums',
+});
 export const kolsrudIza2015 = source({
   id: 'kolsrud_iza_2015',
   title:
@@ -9143,6 +9343,23 @@ export const ukPreferenceUse = source({
   read: '2026-12-30',
   licence: 'quoted for a single figure; Open Government Licence',
 });
+export const ukPreferentialTariffs = source({
+  id: 'uk_preferential_tariffs',
+  title:
+    'The Customs Tariff (Preferential Trade Arrangements) (EU Exit) Regulations 2020, No. 1457, schedules',
+  publisher: 'Government of the United Kingdom',
+  url: 'https://www.legislation.gov.uk/uksi/2020/1457/schedules',
+  read: '2026-12-31',
+  licence: 'Open Government Licence v3.0',
+});
+export const ukTradeAgreements = source({
+  id: 'uk_trade_agreements',
+  title: 'UK trade agreements in effect',
+  publisher: 'Government of the United Kingdom',
+  url: 'https://www.gov.uk/guidance/uk-trade-agreements-in-effect',
+  read: '2026-12-31',
+  licence: 'Open Government Licence v3.0',
+});
 export const ecMercosurInterim = source({
   id: 'ec_mercosur_interim',
   title: 'Provisional application of the EU-Mercosur agreement',
@@ -9150,6 +9367,14 @@ export const ecMercosurInterim = source({
   url: 'https://policy.trade.ec.europa.eu/eu-trade-relationships-country-and-region/countries-and-regions/mercosur/eu-mercosur-agreement/factsheet-provisional-application-eu-mercosur-agreement-how-export-agricultural-goods_en',
   read: '2026-12-30',
   licence: 'quoted for a single date; free to reuse with the source named',
+});
+export const ecOverseasTerritories = source({
+  id: 'ec_overseas_territories',
+  title: 'Overseas Countries and Territories',
+  publisher: 'European Commission',
+  url: 'https://international-partnerships.ec.europa.eu/countries/overseas-countries-and-territories_en',
+  read: '2026-12-31',
+  licence: 'CC BY 4.0',
 });
 export const usafactsCustoms = source({
   id: 'usafacts_customs',
@@ -9397,6 +9622,14 @@ export const euDirective200536 = source({
   read: '2026-12-31',
   licence: 'quoted for single figures from a law or an official report',
 });
+export const euMembers = source({
+  id: 'eu_members',
+  title: 'History of enlargement: from 6 to 27 members',
+  publisher: 'European Commission',
+  url: 'https://neighbourhood-enlargement.ec.europa.eu/enlargement-policy/6-27-members_en',
+  read: '2026-12-31',
+  licence: 'CC BY 4.0',
+});
 export const euRegulatedProfessions = source({
   id: 'eu_regulated_professions',
   title: 'Regulated professions database',
@@ -9460,6 +9693,14 @@ export const usaCaliforniaNurses = source({
   url: 'https://www.law.cornell.edu/regulations/california/16-CCR-1426',
   read: '2026-12-31',
   licence: 'quoted for single figures from a law or an official report',
+});
+export const usaCustomsAgreements = source({
+  id: 'usa_customs_agreements',
+  title: 'U.S. Comprehensive Free Trade Agreements and Other Trade Agreements, a page for each',
+  publisher: 'United States Customs and Border Protection',
+  url: 'https://www.cbp.gov/trade/priority-issues/trade-agreements/free-trade-agreements',
+  read: '2026-12-31',
+  licence: 'Public domain: a work of the federal government of the United States',
 });
 export const cmsHealthAccounts = source({
   id: 'cms_health_accounts',
@@ -9552,6 +9793,15 @@ export const statcanLeases = source({
   url: 'https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=3310081701',
   read: '2026-12-31',
   licence: 'Statistics Canada Open Licence: free to use, adapt and pass on, source named',
+});
+export const statcanOpenPlaces = source({
+  id: 'statcan_open_places',
+  title:
+    'Job vacancies by industry sector, monthly (14-10-0372) and job tenure by industry, monthly (14-10-0054)',
+  publisher: 'Statistics Canada',
+  url: 'https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1410037201',
+  read: '2026-12-31',
+  licence: 'Statistics Canada Open Licence',
 });
 export const statcanDaysWithoutSales = source({
   id: 'statcan_days_without_sales',

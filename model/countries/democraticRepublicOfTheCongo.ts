@@ -64,7 +64,7 @@ export const democraticRepublicOfTheCongo = countryModel({
     }),
     findWorkInAMonth: estimatedBy(method.jobFindingFromLongTerm),
     takePart: by.work.takePart.of(0.62984, 2025),
-    forTheState: by.work.forTheState.of(0.076934, 2020, {
+    forTheState: by.work.forTheState.workSurveys.of(0.076934, 2020, {
       at: 'EMP_TEMP_SEX_AGE_INS_NB_A; sex=SEX_T; survey BB:7091',
     }),
     selfEmployed: by.work.selfEmployed.of(0.852104, 2025),
@@ -470,11 +470,11 @@ export const democraticRepublicOfTheCongo = countryModel({
   industries: {
     valueAdded: withRest(
       by.industries.valueAdded.unAmaBranches.of({ agri: 0.10172, construction: 0.051285 }, 2024),
-      estimatedBy(method.sectorUn),
+      estimatedBy(method.sectorUn, method.foodFactories),
     ),
     paysEmployees: estimatedBy(method.fillMedian),
     workForThemselves: estimatedBy(method.fillMedian),
-    workers: estimatedBy(method.sectorSplitCluster),
+    workers: estimatedBy(method.congoWorkers),
     soldToHouseholds: estimatedBy(method.fillMedian),
     soldAbroad: table.industries.soldAbroad.COD,
     groups: estimatedBy(method.groupBySector, method.groupBySectorCluster),
@@ -509,6 +509,8 @@ export const democraticRepublicOfTheCongo = countryModel({
     borrowed: estimatedBy(method.fillMedian),
     profitTax: by.companies.profitTax.of(0.3, 2026),
     newCapitalTax: by.companies.newCapitalTax.of(0.19773, 2025),
+    employersCloseBySize: estimatedBy(method.largeClosingElsewhere),
+    staffInClosingBySize: estimatedBy(method.largeClosingElsewhere),
   },
 
   farms: {

@@ -54,8 +54,12 @@ export const portugal = countryModel({
     findWorkInAMonth: by.work.findWorkInAMonth.of(0.1, 2026, {
       at: 'Eurostat lfsi_long_q, wstatus=UNE_EMP, unit=PC_UNE, s_adj=SA, sex=T, mean of last 4 quarters (quarterly 27.1%)',
     }),
+    placeStaysEmpty: by.work.placeStaysEmpty.of(0.502, 2025, {
+      at: 'jvs_q_r21, JOBVAC, NACE A-T, NSA, over lfsi_sta_q, THS, Y15-74, NSA, divided by 3; mean of 45 quarters, 2015 to 2025',
+      note: '0.255 months in 2015, the shortest year, and 0.776 in 2025, the longest. Open places in all kinds of business.',
+    }),
     takePart: by.work.takePart.of(0.58681, 2025),
-    forTheState: estimatedBy(method.fillClusterMedian),
+    forTheState: by.work.forTheState.oecdPeopleBySector.of(0.1484, 2025),
     selfEmployed: by.work.selfEmployed.of(0.151988, 2025),
     informal: by.work.informal.of(0.02328, 2025, {
       at: 'EMP_NIFL_SEX_RT_A; sex=SEX_T; survey BB:201',
@@ -146,6 +150,7 @@ export const portugal = countryModel({
       },
       2025,
     ),
+    stateByIsic: estimatedBy(method.stateEmploysAccounts),
     byIsic: table.jobs.byIsic.PRT,
     payShare: estimatedBy(method.payShareByGroup),
     gdpShare: estimatedBy(method.gdpShareByGroup),
@@ -522,6 +527,8 @@ export const portugal = countryModel({
     ),
     paysEmployees: withRest(table.industries.paysEmployees.PRT, estimatedBy(method.kindPayGroup)),
     workForThemselves: table.industries.workForThemselves.PRT,
+    peopleInLarge: table.industries.peopleInLarge.PRT,
+    salesOfLarge: table.industries.salesOfLarge.PRT,
     workers: estimatedBy(method.sectorSplitOwn),
     buysFrom: table.industries.buysFrom.PRT,
     soldToHouseholds: table.industries.soldToHouseholds.PRT,
@@ -543,6 +550,7 @@ export const portugal = countryModel({
     bankLoans: by.companies.bankLoans.of(0.2451, 2025, {
       at: 'ECB BSI.M.PT.N.A.A20.A.1.U2.2240.Z01.E, loans to companies by banks, December 2025, over GDP (Eurostat nama_10_gdp, B1GQ, CP_MEUR)',
     }),
+    bankLoansOfSmall: by.companies.bankLoansOfSmall.of(0.7914, 2025),
     loanRate: by.companies.loanRate.ecbMirCompanies.of(0.0394, 2025, {
       at: 'ECB MIR.M.PT.B.A2I.AM.R.A.2240.EUR.N, cost of borrowing for corporations, new business, mean of 12 months of 2025',
     }),
@@ -576,6 +584,20 @@ export const portugal = countryModel({
     businessesLeftAfter3: table.companies.businessesLeftAfter3.PRT,
     businessesLeftAfter5: table.companies.businessesLeftAfter5.PRT,
     employersClose: table.companies.employersClose.PRT,
+    employersCloseBySize: withRest(
+      by.companies.employersCloseBySize.of(
+        { '1_4': 0.09069, '5_9': 0.02273, '10_plus': 0.01734, all: 0.07095 },
+        2023,
+      ),
+      estimatedBy(method.largeClosingElsewhere),
+    ),
+    staffInClosingBySize: withRest(
+      by.companies.staffInClosingBySize.of(
+        { '1_4': 0.07017, '5_9': 0.02229, '10_plus': 0.01223, all: 0.0222 },
+        2023,
+      ),
+      estimatedBy(method.largeClosingElsewhere),
+    ),
     employersOpen: table.companies.employersOpen.PRT,
     employersLeftAfter1: table.companies.employersLeftAfter1.PRT,
     employersLeftAfter3: table.companies.employersLeftAfter3.PRT,

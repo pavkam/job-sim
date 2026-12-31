@@ -1,4 +1,4 @@
-import { check, type Check } from '../../kit/check';
+import { check, every, type Check } from '../../kit/check';
 import * as from from '../../sources';
 
 export const workers: readonly Check[] = [
@@ -127,7 +127,6 @@ export const workers: readonly Check[] = [
       },
       CIV: [1, 0.0002],
       CMR: [1, 0.0001],
-      COD: [1, 0],
       COG: [1, 0.0001],
       COL: [1, 0],
       COM: [1, 0.0002],
@@ -987,6 +986,15 @@ export const workers: readonly Check[] = [
       },
     }),
   check(
+    'total',
+    'agrees',
+    'researcher-1',
+    '2026-12-31',
+    'The ten branches add up to 100.0%. The printed report of the survey of 2012 has 64.9% in farming, fishing and forestry, 7.3% in industry, 11.5% in trade and 16.3% in services.',
+  )
+    .own()
+    .of({ COD: every(28) }),
+  check(
     'range',
     'no_second_source',
     'researcher-1',
@@ -1151,7 +1159,7 @@ export const workers: readonly Check[] = [
     .with(['off'], { WLD: [0.000102] }),
   check('total', 'agrees', 'researcher-1', '2026-12-31', 'sector shares add up to 1')
     .own()
-    .with(['off'], { WLD: [0.000102] }),
+    .with(['off'], { WLD: [0.000008] }),
   check(
     'range',
     'no_second_source',
@@ -1204,19 +1212,19 @@ export const workers: readonly Check[] = [
       WLD: {
         agri: [0.000367, 0.851675],
         mining: [0.000163, 0.080798],
-        mfg_food: [0.000118, 0.073567],
+        mfg_food: [0.002543, 0.073567],
         mfg_light: [0.002872, 0.143503],
         mfg_process: [0, 0.046132],
         mfg_metal: [0.00055, 0.071645],
         mfg_elec_veh: [0, 0.10493],
         utilities: [0.000345, 0.058221],
         construction: [0.011619, 0.311806],
-        wholesale: [0, 0.130235],
-        retail: [0.006714, 0.329755],
-        transport: [0.012414, 0.115779],
+        wholesale: [0.000599, 0.130235],
+        retail: [0.033287, 0.329755],
+        transport: [0.012414, 0.099668],
         logistics: [0, 0.051143],
         hotels: [0, 0.102497],
-        food_service: [0, 0.152188],
+        food_service: [0.000959, 0.152188],
         info_comms: [0.000954, 0.074134],
         banking: [0.000648, 0.096126],
         insurance: [0, 0.012696],

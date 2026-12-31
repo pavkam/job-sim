@@ -47,12 +47,20 @@ export const selfEmployed = models(
   'EMP_2EMP_SEX_STE_NB_A; sex=SEX_T; STE_AGGREGATE_SLF / STE_AGGREGATE_TOTAL',
   { error: noneKnown, note: note.selfEmployedShare },
 );
-export const forTheState = measures(
-  'share',
-  from.workSurveys,
-  'EMP_TEMP_SEX_AGE_INS_NB_A; sex=SEX_T; survey BA:15715',
-  { error: noneKnown, note: note.publicSectorShare3 },
-);
+export const forTheState = {
+  workSurveys: measures(
+    'share',
+    from.workSurveys,
+    'EMP_TEMP_SEX_AGE_INS_NB_A; sex=SEX_T; survey BA:15715',
+    { error: noneKnown, note: note.publicSectorShare4 },
+  ),
+  oecdPeopleBySector: measures(
+    'share',
+    from.oecdPeopleBySector,
+    'DF_TABLE3_EMP_SECTOR, {code}, EMP, persons, S13 over all at work, {year}',
+    { error: noneKnown, note: note.publicSectorShare3 },
+  ),
+};
 export const payOfTenths = models(
   'share',
   from.iloLabourIncomeTenths,
@@ -174,6 +182,16 @@ export const findWorkInAMonth = measures(
   from.eurostatLfsiLongQ,
   'Eurostat lfsi_long_q, wstatus=UNE_EMP, unit=PC_UNE, s_adj=SA, sex=T, mean of last 4 quarters (quarterly 30.3%)',
   { error: noneKnown, note: note.jobFindingRate3, method: method.jobFindingQuarterToMonth },
+);
+export const placeStaysEmpty = measures(
+  'months',
+  from.eurostatOpenPlaces,
+  'jvs_q_r21, JOBVAC, NACE A-T, NSA, over lfsi_sta_q, THS, Y15-74, NSA, divided by 3; mean of 47 quarters, 2015 to {year}',
+  {
+    error: noneKnown,
+    note: '1.19 months in 2015, the shortest year, and 3.42 in 2022, the longest. Open places in all kinds of business but farms.',
+    method: method.placesOverStarts,
+  },
 );
 export const fullTimeHours = measures(
   'ratio',

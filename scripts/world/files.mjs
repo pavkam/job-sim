@@ -140,6 +140,7 @@ export function filesOf(given, tools, tell = () => {}) {
     household_kind: 'HouseholdKind',
     sex: 'Sex',
     size: 'WorkplaceSize',
+    company_size: 'CompanySize',
     answer: 'Answer',
     month: 'BenefitMonth',
     borrower: 'Borrower',
@@ -361,7 +362,7 @@ ${Object.entries(methods)
     const shared = common[`${indicator}~${told}`];
     return shared === undefined ? textCode(told) : `note.${shared}`;
   };
-  /** The published error of a part, one for each cell that has one. */
+  /** The error of a part as its publisher states it, or the range that we give to an estimate: one for each cell that has one. */
   const errorOf = own => {
     const found = own.flatMap(cell => {
       const error = errors[[cell.iso3, cell.indicator, cell.category].join('~')];
@@ -381,12 +382,15 @@ ${Object.entries(methods)
         `${first.iso3} ${first.indicator}: errors from several places, or in a table of two axes, have no form here yet`,
       );
     }
-    const said = ({ low, high, covers }) => `{ low: ${low}, high: ${high}, covers: ${covers} }`;
+    const said = ({ low, high, covers }) =>
+      `{ low: ${low}, high: ${high}${covers === '' ? '' : `, covers: ${covers}`} }`;
     const all =
       first.category === ''
         ? said(found[0][1])
         : `{ ${found.map(([cell, one]) => `${key(cell.category)}: ${said(one)}`).join(', ')} }`;
-    return `.within(${all}, from.${sourceName[source]}.at(${q(locator)}, ${first.year}))`;
+    return source === ''
+      ? `.between(${all}, ${q(locator)})`
+      : `.within(${all}, from.${sourceName[source]}.at(${q(locator)}, ${first.year}))`;
   };
 
   /** Tables with more numbers than this stand in model/tables/, one file for each. */
@@ -706,7 +710,7 @@ ${Object.entries(methods)
       const how = part.method ? `method.${part.method}` : '';
       const is = `${part.unit[0]}(${value})`;
       return part.quality === 'estimated'
-        ? `estimated(${is}, ${how}, ${place})`
+        ? `estimated(${is}, ${how}, ${place})${part.error}`
         : `${part.quality}(${is}, ${place}${how ? `, ${how}` : ''})${part.error}`;
     }
     const here = [

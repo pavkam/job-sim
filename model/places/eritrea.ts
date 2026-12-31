@@ -194,7 +194,7 @@ export const eritrea = placeOnMap({
   industries: {
     valueAdded: withRest(
       by.industries.valueAdded.unAmaBranches.of({ agri: 0.17268, construction: 0.15725 }, 2024),
-      estimatedBy(method.sectorUn),
+      estimatedBy(method.sectorUn, method.foodFactories),
     ),
     soldAbroad: estimatedBy(method.miningExportShare),
   },

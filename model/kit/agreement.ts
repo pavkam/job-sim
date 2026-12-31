@@ -8,7 +8,7 @@ export interface TradeAgreement {
    * country keeps its own customs towards others. A partial agreement lowers customs on some goods.
    */
   readonly kind: 'customs union' | 'free trade' | 'partial';
-  /** The day it began. Who joined later says so. */
+  /** The day it began, or the year where the source has no more. Who joined later says so. */
   readonly since: string;
   readonly from: Source;
   /** Its number in the list of the World Trade Organization, where it stands there. */

@@ -1,6 +1,6 @@
 # Pay for each kind of work
 
-**A design (task 1266), read [beside a run](#beside-a-run) so far, and in no run yet.** It would replace the wage curve of [Pay](pay.md) behind the switch of the new rules. It rests on [what was read about care](../research/care_work.md) and on [supply and demand](../research/supply_demand.md). But for that section, all runs here are [a trial](../../scripts/docs/pay_by_kind_trial.mjs) with the people by occupation of the United States. Everything else in it is **invented**, so it shows the shape, not a country.
+**A design (task 1266). It stands [behind the switch](#in-a-run) of the new rules, off in the app.** It would replace the wage curve of [Pay](pay.md) behind the switch of the new rules. It rests on [what was read about care](../research/care_work.md) and on [supply and demand](../research/supply_demand.md). But for that section, all runs here are [a trial](../../scripts/docs/pay_by_kind_trial.mjs) with the people by occupation of the United States. Everything else in it is **invented**, so it shows the shape, not a country.
 
 ## In plain words
 
@@ -88,7 +88,13 @@ It lies between 0 and $-(1-b-z)$, and the facts of the country say where. Today 
 
 Studies find −0.07 to −0.2. So the last fails and the first is a little weak.
 
-**What a place earns above pay is the open point, and it has two ends.** If the business can't use its machines and rooms for anything else, their whole cost is part of what is shared: that is the high end, up to all that isn't pay, 67% at a labour share of 60%. If it can let or sell them at once, only the profit after the cost of capital and the cost of hiring is shared: the low end. Both follow from facts of the country. Every table shows both and no line between them.
+**What a place earns above pay hangs on how long it stays empty.** Machines and rooms are paid for. When somebody leaves they stand idle, but only until somebody new comes, just as who leaves is without work only until they find some. So what both sides share is what a filled place earns above what it brings its owner empty:
+
+$$
+y - 1 = \frac{(r+s)\,(n + c/d)}{r + s + 1/d}
+$$
+
+$n$ is all that a place earns and doesn't pay out, $c$ the cost of filling it, both as a part of a month's pay, and $d$ the months that it stays empty. Filled at once, only the cost of hiring is left to share. If nobody ever came, it would be all that isn't pay, 67% at a labour share of 60%. Until 2026-12-31 we ran those two as the ends. The second is no real place: with $d$ from one to three months a place earns 5 to 7% above pay in shops in the United States, not 64%. $d$ is a fact, open places over hires in a month, and research has been asked for it.
 
 ## What the trial shows
 
@@ -117,7 +123,16 @@ The [American states from 2007 to 2011](../research/care_work.md#our-own-look-at
 | Shops, restaurants | 0.5 (0.1 to 0.9 and 0.8) | 0.6 / 1.2 / 1.9 |
 | Hospitals, homes for the old | 0.1 (−0.3 to 0.6) | 0 |
 
-The order is right: what one can start soon falls, what needs training doesn't. The size is **neither passed nor failed** before a run with the country's own facts. If the gain is 15% or more, shops, restaurants and child care fall too much. Nothing is tuned to these records. That jobs in care at home grew by 25% is no test of this rule: it needs [need by age](#what-is-not-here).
+The order is right: what one can start soon falls, what needs training doesn't. The size is **neither passed nor failed** before a run with the country's own facts. If the gain is 15% or more, shops, restaurants and child care fall too much. Nothing is tuned to these records.
+
+**With the facts of the United States**, when 7% of all jobs outside care go within two years (month 48), by how long a place stays empty:
+
+| Work | Records | At once | 1 month | 3 months | For ever |
+| --- | --- | --- | --- | --- | --- |
+| Care workers | 1.0 (0.1 to 2.0), child care 0.5 (0.1 to 0.8) | 0.50 to 0.61 | 0.55 to 0.66 | 0.63 to 0.77 | 1.6 to 3.2 |
+| Shops, restaurants, trained on more than the spot | 0.5 (0.1 to 0.9 and 0.8) | 0.53 to 0.67 | 0.60 to 0.76 | 0.71 to 0.94 | 1.7 to 3.7 |
+
+"For ever" fails. We saw that first and then found why in theory, so this slump is no untouched test of that point any more. What is left of the test: once $d$ is known from its own source, the numbers have to lie in the ranges. That jobs in care at home grew by 25% is no test of this rule: it needs [need by age](#what-is-not-here).
 
 ## What changes in the engine
 
@@ -166,19 +181,41 @@ All of them hold for the [function alone](../../src/engine/model/payOfWork.ts), 
 
 The first step reads a run and changes nothing in it ([payBeside.ts](../../src/engine/model/payBeside.ts)): who looks for work each month by their old group, and which places are filled. The rule says what each kind of work then pays. The story is *AI stops improving* with all output kept, under today's rules, in a country alone. Care workers, guards and police are one kind here. In %, over all ends of what is open:
 
-| After 5 and 10 years | Jobs | New ones are paid | All are paid | New ones, if nobody changed their kind of work | Came in from other work, net, of those there at the start |
-| --- | --- | --- | --- | --- | --- |
-| United States | −3, −1 | −5 to −28, −6 to −34 | −2 to −25, −4 to −33 | −2 to −10, −1 to −5 | 13 to 19, 45 to 60 |
-| Germany | −3, −1 | −1 to −8, −2 to −11 | 0 to −7, 0 to −11 | 0 to −2, 0 | 6 to 8, 20 to 24 |
-| Brazil | −2, +1 | −1 to −7, −1 to −10 | 0 to −6, 0 to −10 | 0 to −1, 0 to +2 | 5 to 6, 21 to 23 |
-| India | 0, +4 | −2 to −18, −2 to −23 | 0 to −17, −1 to −23 | 0 to +2, 0 to +2 | 9 to 10, 31 to 35 |
+| After 5 and 10 years | Jobs | New ones are paid, a place filled at once | Empty for 1 month | 3 months | All are paid, 0 to 3 months | Came in from other work, net, of those there at the start |
+| --- | --- | --- | --- | --- | --- | --- |
+| United States | −3, −1 | −5 to −6, −6 to −8 | −5 to −6, −6 to −9 | −6 to −7, −7 to −10 | −2 to −6, −4 to −10 | 13 to 19, 45 to 60 |
+| Germany | −3, −1 | −1, −2 | −1, −2 | −1 to −2, −2 to −3 | 0 to −1, 0 to −2 | 6 to 8, 20 to 24 |
+| Brazil | −2, +1 | −1, −1 to −2 | −1, −1 to −2 | −1, −1 to −2 | 0 to −1, 0 to −2 | 5 to 6, 21 to 23 |
+| India | 0, +4 | −2, −2 to −3 | −2, −3 | −2 to −3, −3 to −4 | 0 to −2, −1 to −3 | 9 to 10, 31 to 35 |
 
-- **Few jobs go and pay falls, because others come in.** Without them it would fall by far less, or not at all.
-- **What a place earns above pay makes the band so wide.** If only the cost of hiring is shared, new carers in the United States lose 6 to 8% after ten years. If all that isn't pay is shared, 14 to 34%. The first is weaker than what studies find of pay and unemployment, the second stronger. So the ends stand on both sides of them, and we don't know where between.
+- **Few jobs go and pay falls, because others come in.** If nobody changed their kind of work and places filled at once, new carers in the United States would be paid 2% less after five years and 1% less after ten, in Germany nothing.
+- **In the United States it is most.** Jobs change hands three times as often there as in Germany, and many more are out of work than before.
 - **What the law closes:** no care worker needs more than two weeks of training by law in these four. Closed are doctors and nurses, in Germany teachers and electricians too. Of the work with a degree in care 31% is closed in the United States, 97% in Germany, 21% in Brazil and 17% in India. Over ten years more people leave that work than come in.
 - **In India most of this kind are guards and police**, 1.1 of 1.4 in a hundred at work. So its row says little of care.
 
 *What it can't say yet:* who employs whom, so the state sets no pay here and nothing is shown for teachers and nurses. Informal work isn't counted among what people have without this job, though in India and Brazil it is what they fall back on. The jobs of the run have answered today's wage curve already. And who changes work goes by this rule, not by the run's own.
+
+## In a run
+
+With `payOfWork` in the switch the kinds of work set the pay of the eight groups, month by month ([groupPay.ts](../../src/engine/model/groupPay.ts)), and the wage curve and `pay_adjust_months` are out. A group is paid what its kinds are, each by who works there now. The rest of the run is as before: what somebody is paid less their employer keeps, and how many companies hire because pay fell still follows `labour_demand_elasticity` until [companies choose their best mix](workplaces.md). The same story. Care here is the whole group of work, with nurses, doctors, teachers, police and care workers together, so the row says nothing of nurses alone. Its pay after 5, 10 and 15 years, and people out of work after 10, in %:
+
+| | Pay in care, today's curve | By kind of work, moving least | Moving most | Out of work, today's curve | By kind of work |
+| --- | --- | --- | --- | --- | --- |
+| United States | −10, −14, −16 | −3, −8, −11 | −9, −14, −16 | 15.9 | 15.9 to 17.2 |
+| Germany | −10, −14, −15 | −1, −3, −4 | −3, −6, −8 | 15.8 | 17.2 to 17.7 |
+| Brazil | −8, −12, −14 | −2, −6, −9 | −4, −8, −11 | 12.0 | 12.7 to 12.9 |
+| India | −11, −15, −16 | −6, −12, −14 | −9, −14, −15 | 5.7 | 5.8 to 5.9 |
+
+*Moving least:* a place stays empty for 0.8 months, a pay stands until a new job begins, free time is worth two thirds of what a job pays beyond benefits, people turn by 2. *Moving most:* a place stays empty for three months, all pay is agreed anew each year, free time is worth nothing, people turn by 10. How long a place stays empty is a fact by now (task 1554), about 0.8 months in the United States and 2.3 in Germany, and the engine will read it. It matters little: from 0.8 to 3 months pay in care falls by at most 1.3 points more.
+- **One curve for all countries gave Germany the pay cuts of the United States.** By its own facts pay there falls by a tenth to a half of that: 0.4% of jobs end in a month, in the United States 1.1%, and who has none gets 46% of their pay, there 14%. So more people stay out of work, and profits rise by less.
+- **33 of 180 countries can use it.** The others lack a fact, most often which work their law closes.
+
+**One table says who moves where**, and both the run and the rule go by it. Whoever takes a place in another kind of work belongs there from then on. So who looks for work in a kind is who belonged there at the start and came in since, less who works there. Before, the rule moved people whom the run left where they were, twice as many out of farming in the United States as work there. That changed who pressed on care, but hardly how many: how many look for work was always the run's. So when it was mended pay in care fell by up to half a point more in three of the four countries, and by up to 1.2 points more in India.
+
+**Two things are open, so it stays off:**
+
+1. **How large the loss of a laid-off person is.** `lasting_pay_loss` is what they lose with their place in normal times, and a slump comes on top through what new jobs pay. That counts nothing twice. But it was measured over years with slumps in them, so a part of one may sit in the number.
+2. **With own work on, too few seem to be hired.** People who work alone count as at work, and nobody hires them. So pay that changes with a new job moves too slowly where many work alone, as in India.
 
 ## What is not here
 

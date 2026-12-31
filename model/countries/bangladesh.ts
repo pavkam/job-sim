@@ -55,7 +55,7 @@ export const bangladesh = countryModel({
     }),
     findWorkInAMonth: estimatedBy(method.jobFindingFromLongTerm),
     takePart: by.work.takePart.of(0.58522, 2025),
-    forTheState: by.work.forTheState.of(0.040054, 2024, {
+    forTheState: by.work.forTheState.workSurveys.of(0.040054, 2024, {
       at: 'EMP_TEMP_SEX_AGE_INS_NB_A; sex=SEX_T; survey BA:673',
     }),
     selfEmployed: by.work.selfEmployed.of(0.620112, 2025),
@@ -537,6 +537,8 @@ export const bangladesh = countryModel({
     borrowed: estimatedBy(method.fillMedian),
     profitTax: estimatedBy(method.fillMedian),
     newCapitalTax: estimatedBy(method.newCapitalTaxFill),
+    employersCloseBySize: estimatedBy(method.largeClosingElsewhere),
+    staffInClosingBySize: estimatedBy(method.largeClosingElsewhere),
   },
 
   farms: {

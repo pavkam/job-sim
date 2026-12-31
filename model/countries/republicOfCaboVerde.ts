@@ -56,7 +56,7 @@ export const republicOfCaboVerde = countryModel({
     }),
     findWorkInAMonth: estimatedBy(method.jobFindingFromLongTerm),
     takePart: by.work.takePart.of(0.56139, 2025),
-    forTheState: by.work.forTheState.of(0.231474, 2015, {
+    forTheState: by.work.forTheState.workSurveys.of(0.231474, 2015, {
       at: 'EMP_TEMP_SEX_AGE_INS_NB_A; sex=SEX_T; survey BA:7395',
     }),
     selfEmployed: by.work.selfEmployed.of(0.398124, 2025),
@@ -509,43 +509,55 @@ export const republicOfCaboVerde = countryModel({
   },
 
   industries: {
-    valueAdded: withRest(table.industries.valueAdded.CPV, estimatedBy(method.sectorSplit)),
+    valueAdded: withRest(
+      table.industries.valueAdded.CPV,
+      estimatedBy(method.foodFactories, method.sectorSplit),
+    ),
     paysEmployees: withRest(table.industries.paysEmployees.CPV, estimatedBy(method.kindPayGroup)),
     workForThemselves: withRest(
-      by.industries.workForThemselves.of(
-        {
-          agri: 0.8089,
-          mining: 1,
-          utilities: 0,
-          construction: 0.1236,
-          info_comms: 0,
-          real_estate: 0,
-          admin_support: 0,
-          public_admin: 0,
-          education: 0,
-          arts_sport: 1,
-          personal_household: 0.6833,
-        },
-        2015,
-        {
-          at: words(
-            'EMP_TEMP_SEX_STE_ECO_NB_A; sex=SEX_T; STE_AGGREGATE_SLF over SLF and EES, ISIC rev. 4 ',
-            {
-              agri: 'A,',
-              mining: 'B,',
-              utilities: 'D E,',
-              construction: 'F,',
-              info_comms: 'J,',
-              real_estate: 'L,',
-              admin_support: 'N,',
-              public_admin: 'O U,',
-              education: 'P,',
-              arts_sport: 'R,',
-              personal_household: 'S T,',
-            },
-            ' 2015',
-          ),
-        },
+      joined(
+        by.industries.workForThemselves.ilostatStatusKind.of(
+          { agri: 0.8089, construction: 0.1236 },
+          2015,
+          {
+            at: words(
+              'EMP_TEMP_SEX_STE_ECO_NB_A; sex=SEX_T; STE_AGGREGATE_SLF over SLF and EES, ISIC rev. 4 ',
+              { agri: 'A,', construction: 'F,' },
+              ' 2015',
+            ),
+          },
+        ),
+        by.industries.workForThemselves.ilostatStatusKindStatusByRest.of(
+          {
+            mining: 0.9294,
+            utilities: 0.1662,
+            info_comms: 0.1234,
+            real_estate: 0.5011,
+            admin_support: 0,
+            public_admin: 0.02503,
+            education: 0.005665,
+            arts_sport: 0.7436,
+            personal_household: 0.6801,
+          },
+          2015,
+          {
+            at: words(
+              'EMP_TEMP_SEX_STE_ECO_NB_A; sex=SEX_T; STE_AGGREGATE_SLF over SLF and EES, ISIC rev. 4 ',
+              {
+                mining: 'B,',
+                utilities: 'D E,',
+                info_comms: 'J,',
+                real_estate: 'L,',
+                admin_support: 'N,',
+                public_admin: 'O U,',
+                education: 'P,',
+                arts_sport: 'R,',
+                personal_household: 'S T,',
+              },
+              ' 2015',
+            ),
+          },
+        ),
       ),
       estimatedBy(method.kindPayGroup),
     ),
@@ -581,6 +593,8 @@ export const republicOfCaboVerde = countryModel({
     borrowed: estimatedBy(method.fillMedian),
     profitTax: by.companies.profitTax.of(0.204, 2026),
     newCapitalTax: estimatedBy(method.newCapitalTaxFill),
+    employersCloseBySize: estimatedBy(method.largeClosingElsewhere),
+    staffInClosingBySize: estimatedBy(method.largeClosingElsewhere),
   },
 
   farms: {

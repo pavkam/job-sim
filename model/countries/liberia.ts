@@ -58,7 +58,7 @@ export const liberia = countryModel({
     }),
     findWorkInAMonth: estimatedBy(method.jobFindingFromLongTerm),
     takePart: by.work.takePart.of(0.45782, 2025),
-    forTheState: by.work.forTheState.of(0.403044, 2017, {
+    forTheState: by.work.forTheState.workSurveys.of(0.403044, 2017, {
       at: 'EMP_TEMP_SEX_AGE_INS_NB_A; sex=SEX_T; survey BA:16',
     }),
     selfEmployed: by.work.selfEmployed.of(0.836937, 2025),
@@ -517,6 +517,8 @@ export const liberia = countryModel({
     borrowed: estimatedBy(method.fillMedian),
     profitTax: by.companies.profitTax.of(0.25, 2026),
     newCapitalTax: by.companies.newCapitalTax.of(0.75528, 2025),
+    employersCloseBySize: estimatedBy(method.largeClosingElsewhere),
+    staffInClosingBySize: estimatedBy(method.largeClosingElsewhere),
   },
 
   farms: {

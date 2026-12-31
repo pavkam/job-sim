@@ -6,9 +6,18 @@
 import { GROUP_IDS } from '../../contract';
 import type { HiringHere } from './hiringHere';
 import { beginStaffByKind } from './staffByKind';
-import { staffingOf, type Staffing } from './staffing';
+import { customersOfPlaces } from './customersOfPlaces';
+import { staffingOf, waitingFor, type Staffing } from './staffing';
 
 const GROUPS = GROUP_IDS.length;
+
+export interface PlacesOfKind {
+  /** Of their staff, the part that is there as long as the doors are open. A place comes and goes with it, so it isn't hired here. */
+  readonly withDoors: number;
+  /** Of all people in the kind, those who work in a place of an employer, and what such places sold of all that the kind sold. */
+  readonly staffed: number;
+  readonly sellHere: number;
+}
 
 export interface HiringSetup {
   readonly here: HiringHere;
@@ -20,6 +29,8 @@ export interface HiringSetup {
   /** Months until news about sales has reached what companies expect, and until most of whom they don't need are let go. */
   readonly expectMonths: number;
   readonly letGoMonths: number;
+  /** Undefined for a kind whose places aren't counted one by one (openDoors.ts). */
+  readonly places?: ((sector: number) => PlacesOfKind | undefined) | undefined;
   /** How many jobs follow 1% less sales (jobsPerSalesOf in rules.ts). */
   readonly jobsPerSales: (sector: number, monthsDown: number) => number;
   readonly months: number;
@@ -40,14 +51,20 @@ export type HiringNow = ReturnType<typeof beginHiringNow>;
 
 export function beginHiringNow(setup: HiringSetup) {
   const { here, count, jobs, kept, expectMonths, letGoMonths, jobsPerSales, months } = setup;
+  const places = Array.from({ length: count }, (_, s) => setup.places?.(s));
+  /** Of the jobs that places had, the part that the shock took. All that it took came from them. */
+  const lostThere = (s: number, lost: number): number =>
+    places[s] ? (lost < places[s].staffed ? lost / places[s].staffed : 1) : lost;
   /** Customers that companies expect to stay, and those they count on: no more than are there now. Against the start. */
   const believed = new Float64Array(count).fill(1);
   const counted = new Float64Array(count).fill(1);
+  /** Where places are counted, `counted` is how full each one that the shock left is. What is made for the kind fills it by so much. */
+  const served = new Float64Array(count).fill(1);
   const monthsDown = new Float64Array(count);
   const follow = new Float64Array(count);
   /** Undefined where the shock left nobody. */
-  const staffing: (Staffing | undefined)[] = Array.from({ length: count }, () =>
-    staffingOf({ lost: 0, kept, withDoors: 0 }),
+  const staffing: (Staffing | undefined)[] = places.map(kind =>
+    staffingOf({ lost: 0, kept, withDoors: kind?.withDoors ?? 0 }),
   );
   const pays = staffing.map((one, s) => one !== undefined && here.pays(s, one, 0));
   /** What people in new jobs make already. */
@@ -68,39 +85,68 @@ export function beginHiringNow(setup: HiringSetup) {
   /** By kind and month, how many more of them are there than if each kind had its share of all. */
   const uneven = Array.from({ length: count }, () => new Float64Array(months + 1));
 
+  /** How many more people the places of a kind would like to have, a part of all who worked in the kind. `leftHere` with who works alone. */
+  function ofPlace(s: number, kind: PlacesOfKind, now: Staffing, leftHere: number): number {
+    const staffLeft = Math.max(0, leftHere - (1 - kind.staffed));
+    const made = {
+      counted: counted[s]! * now.canMake,
+      newJobs: newJobs[s]! * served[s]! * now.canMake,
+    };
+    const waiting = pays[s] ? waitingFor(now, { ...made, places: true }) : 0;
+    // Fewer customers than those who are left can serve cost as many people as more would bring.
+    const missing = Math.max(0, now.canMake - made.counted);
+    return (staffLeft * (1 - kind.withDoors) * (waiting - missing)) / now.canMake;
+  }
+
   return {
     staff,
     uneven,
     staffing: (sector: number): Staffing | undefined => staffing[sector],
-    /** Months in order. What was asked of each kind last month, against the start. */
-    news(sales: ArrayLike<number>): void {
+    /** Months in order. What was asked of each kind last month and what the shock left of it, against the start. */
+    news(sales: ArrayLike<number>, leftOfKind: ArrayLike<number>): void {
       for (let s = 0; s < count; s++) {
-        believed[s]! += (sales[s]! - believed[s]!) / expectMonths;
+        const kind = places[s];
+        const there =
+          kind && customersOfPlaces({ sales: sales[s]!, left: leftOfKind[s]!, ...kind });
+        const asked = there ? there.customers : sales[s]!;
+        believed[s]! += (asked - believed[s]!) / expectMonths;
         // Who hires counts on what lasts, who lets go sees who stays away now.
-        counted[s] = Math.min(sales[s]!, believed[s]!);
+        const lasts = Math.min(asked, believed[s]!);
+        // How many share the customers of places everybody sees at once, so what counts is how full each of them is.
+        if (there) {
+          counted[s] = there.here > 0 ? lasts / there.here : 1;
+          served[s] = there.here > 0 ? 1 / (kind.sellHere * there.here) : 0;
+          continue;
+        }
+        counted[s] = lasts;
         monthsDown[s] = counted[s]! < 1 ? monthsDown[s]! + 1 : 0;
         follow[s] = jobsPerSales(s, monthsDown[s]!);
       }
     },
     /**
      * How many more people of a group all kinds would like to have than with the customers of the start. `perJob` is the part of those who
-     * can be laid off that is left, for today's rule. It holds where customers are fewer, and where one more person doesn't pay.
+     * can be laid off that is left, for today's rule. It holds where customers are fewer, and where one more person doesn't pay. Where places
+     * are counted, more and fewer customers go by one rule, and where nobody more pays the customers wait.
      */
     wants(g: number, perJob: number): number {
       const { people, wanted } = ofGroup[g]!;
       let all = 0;
       for (let s = 0; s < count; s++) {
-        const more = counted[s]! - 1;
         const now = staffing[s];
-        // Up to the start, places that went with what they made aren't filled again: those customers wait for new ones. Who has a new job
-        // serves customers too, and nobody is hired for those.
-        wanted[s] =
-          more > 0 && pays[s] && now
-            ? (people[s]! *
-                left[s * GROUPS + g]! *
-                Math.max(0, counted[s]! - Math.max(1, now.canMake + newJobs[s]!))) /
-              now.canMake
-            : people[s]! * follow[s]! * more * perJob;
+        const kind = places[s];
+        if (kind) {
+          wanted[s] = now ? people[s]! * ofPlace(s, kind, now, left[s * GROUPS + g]!) : 0;
+        } else {
+          const more = counted[s]! - 1;
+          const waiting =
+            now && pays[s]
+              ? waitingFor(now, { counted: counted[s]!, newJobs: newJobs[s]!, places: false })
+              : 0;
+          wanted[s] =
+            more > 0 && pays[s] && now
+              ? (people[s]! * left[s * GROUPS + g]! * waiting) / now.canMake
+              : people[s]! * follow[s]! * more * perJob;
+        }
         all += wanted[s]!;
       }
       return all;
@@ -117,10 +163,9 @@ export function beginHiringNow(setup: HiringSetup) {
     },
     /** What the shock took by the end of this month. */
     took(sector: number, taken: Taken): void {
-      const now =
-        taken.lost < 1
-          ? staffingOf({ lost: Math.max(0, taken.lost), kept, withDoors: 0 })
-          : undefined;
+      const lost = lostThere(sector, Math.max(0, taken.lost));
+      const withDoors = places[sector]?.withDoors ?? 0;
+      const now = lost < 1 ? staffingOf({ lost, kept, withDoors }) : undefined;
       staffing[sector] = now;
       newJobs[sector] = taken.newJobs;
       pays[sector] = now !== undefined && here.pays(sector, now, taken.machineCost);

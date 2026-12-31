@@ -2,9 +2,12 @@
 // agreement and member, and the agreements themselves in model/agreements.ts.
 // From the World Trade Organization's list of regional agreements. Blocs are written out as their members, so between two
 // countries the deepest agreement counts: a customs union before free trade before a partial agreement.
+// The agreements of the European Union and the United Kingdom come from their own open lists, by trade_agreements_eu.mjs and
+// trade_agreements_uk.mjs, those of the USA and New Zealand mostly from their pages, by trade_agreements_usa_nz.mjs. They are left alone here. The World Trade
+// Organization reserves all rights to its list, so nothing new is taken from it: don't run this without its leave.
 // RESUME=1 uses the saved downloads. Downloads are parsed, never executed.
 import { mkdirSync } from 'node:fs';
-import { agreementName, writeAgreements } from './lib/agreements.mjs';
+import { agreementName, isOfTheUk, isOfTheUnion, isOfUsaOrNz, knownAgreements, writeAgreements } from './lib/agreements.mjs';
 import { toCsv } from './lib/csv.mjs';
 import { readXlsx } from './lib/office.mjs';
 import { pdfText } from './lib/pdf.mjs';
@@ -223,8 +226,10 @@ if (process.argv.includes('--show')) {
 }
 const HEAD = ['iso3', 'indicator', 'category', 'value', 'unit', 'year', 'source_id', 'locator', 'quality', 'method_id', 'note'];
 const CHECK = ['iso3', 'indicator', 'category', 'check', 'second_source_id', 'second_value', 'difference_pct', 'result', 'checked_by', 'checked_on', 'note'];
-const byMember = facts.toSorted((a, b) => (a.iso3 + a.category < b.iso3 + b.category ? -1 : 1));
-await writeAgreements(list);
+/** Agreements that come from an open source. */
+const isOpen = (name) => isOfTheUnion(name) || isOfTheUk(name) || isOfUsaOrNz(name);
+const byMember = facts.filter((f) => !isOpen(f.category)).toSorted((a, b) => (a.iso3 + a.category < b.iso3 + b.category ? -1 : 1));
+await writeAgreements([...list.filter(({ name }) => !isOpen(name)), ...knownAgreements().filter(({ name }) => isOpen(name))]);
 writeFileSync('data/facts/trade_agreements.csv', toCsv(HEAD, byMember));
 writeFileSync('data/checks/trade_agreements.csv', toCsv(CHECK, byMember.map((f) => ({ iso3: f.iso3, indicator: f.indicator, category: f.category, check: 'range', second_source_id: '', second_value: '', difference_pct: '', result: 'no_second_source', checked_by: 'researcher-3', checked_on: READ, note: 'The year lies between 1948 and today, and the member is one of our countries. Only the World Trade Organization keeps such a list.' }))));
 writeFileSync('data/sources/trade_agreements.csv', toCsv(['source_id', 'title', 'publisher', 'url', 'accessed', 'licence'], [

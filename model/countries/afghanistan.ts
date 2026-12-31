@@ -47,7 +47,7 @@ export const afghanistan = countryModel({
     outForAYear: by.work.outForAYear.of(0.274983, 2021, { note: note.longTermUnemployedShare6 }),
     findWorkInAMonth: estimatedBy(method.jobFindingFromLongTerm),
     takePart: by.work.takePart.of(0.41516, 2021),
-    forTheState: by.work.forTheState.of(0.083708, 2021),
+    forTheState: by.work.forTheState.workSurveys.of(0.083708, 2021),
     selfEmployed: by.work.selfEmployed.of(0.865913, 2021),
     informal: by.work.informal.of(0.86135, 2021),
     informalOutsideFarms: by.work.informalOutsideFarms.of(0.73732, 2021),
@@ -420,6 +420,8 @@ export const afghanistan = countryModel({
     borrowed: estimatedBy(method.fillMedian),
     profitTax: estimatedBy(method.fillMedian),
     newCapitalTax: estimatedBy(method.newCapitalTaxFill),
+    employersCloseBySize: estimatedBy(method.largeClosingElsewhere),
+    staffInClosingBySize: estimatedBy(method.largeClosingElsewhere),
   },
 
   farms: {

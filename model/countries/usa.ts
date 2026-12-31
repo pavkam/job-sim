@@ -1,6 +1,16 @@
 import { countryModel } from '../kit/country';
 import { estimatedBy, withRest } from '../kit/estimate';
-import { calendarYear, joined, measured, months, ofGdp, share, words, years } from '../kit/number';
+import {
+  calendarYear,
+  joined,
+  measured,
+  modelled,
+  months,
+  ofGdp,
+  share,
+  words,
+  years,
+} from '../kit/number';
 import * as method from '../methods';
 import * as note from '../notes';
 import * as by from '../series';
@@ -68,8 +78,17 @@ export const usa = countryModel({
       ),
       method.jobFindingUsCps,
     ),
+    placeStaysEmpty: modelled(
+      months(0.769),
+      from.nber16265.at(
+        'Table 3, Nonfarm Employment: 20 working days, 2001 to 2006, over 26 in a month',
+        2006,
+        'The same table 1 gives it another way: 2.5% of places open and 3.4% of the staff hired in a month make 0.75 months. By month from 2001 to 2011 it went from 14 to 25 working days, 0.54 to 0.96 months. The figures are from 2001 to 2006. Newer ones exist that we couldn’t read by program.',
+      ),
+      method.placeEmptyDays,
+    ),
     takePart: by.work.takePart.of(0.61631, 2025),
-    forTheState: by.work.forTheState.of(0.134199, 2025, {
+    forTheState: by.work.forTheState.workSurveys.of(0.134199, 2025, {
       at: 'EMP_TEMP_SEX_AGE_INS_NB_A; sex=SEX_T; survey BA:453',
     }),
     selfEmployed: by.work.selfEmployed.of(0.06046, 2025),
@@ -660,6 +679,18 @@ export const usa = countryModel({
     valueAdded: table.industries.valueAdded.USA,
     paysEmployees: table.industries.paysEmployees.USA,
     workForThemselves: table.industries.workForThemselves.USA,
+    placeStaysEmpty: modelled(
+      months({ education: 1.36, health: 1.36, social_care: 1.36 }),
+      from.nber16265.at(
+        'Table 3, Health & Education: 35.4 working days, 2001 to 2006, over 26 in a month',
+        2006,
+        'Published for health, care and education together. The figures are from 2001 to 2006. Newer ones exist that we couldn’t read by program.',
+      ),
+      method.placeEmptyDays,
+    ),
+    peopleInLarge: table.industries.peopleInLarge.USA,
+    placesOfLargeClose: table.industries.placesOfLargeClose.USA,
+    peopleInClosingLargePlaces: table.industries.peopleInClosingLargePlaces.USA,
     workers: estimatedBy(method.sectorSplitOwn),
     buysFrom: table.industries.buysFrom.USA,
     soldToHouseholds: table.industries.soldToHouseholds.USA,
@@ -721,6 +752,7 @@ export const usa = countryModel({
     debt: by.companies.debt.of(0.7377, 2024),
     bankLoans: estimatedBy(method.bankLoansCompaniesCredit),
     bankLoansWithMovingRate: estimatedBy(method.companyLoansFollow),
+    bankLoansOfSmall: by.companies.bankLoansOfSmall.of(0.2034, 2021),
     loanRate: by.companies.loanRate.wbLendingRate.of(0.0325, 2021),
     cash: by.companies.cash.oecdFinBs.of(0.1775, 2025),
     profitsOwnedAbroad: by.companies.profitsOwnedAbroad.of(0.042, 2023, {
@@ -761,6 +793,60 @@ export const usa = countryModel({
       from.companyLossesUsa.at('"80 percent of the excess"', 2026, 'For losses since 2018'),
     ),
     employersClose: table.companies.employersClose.USA,
+    employersCloseBySize: measured(
+      share({
+        '1_4': 0.09702,
+        '5_9': 0.04747,
+        '10_plus': 0.03654,
+        '500_plus': 0.005843,
+        all: 0.07401,
+        under_500: 0.07426,
+      }),
+      from.censusBds.at(
+        words(
+          'bds2023_ifz, bds2023_ifzc, firmdeath_firms, ',
+          {
+            '1_4': '1 4,',
+            '5_9': '5 9,',
+            '10_plus': '10 plus,',
+            '500_plus': '500 plus,',
+            all: 'all,',
+            under_500: 'under 500,',
+          },
+          ' 2017, 2018, 2019, 2022, 2023',
+        ),
+        2023,
+        'Companies with employees. Closing is the end of all its places. Sold or merged is not closed. By size at the start of the year. Mean of the years to March 2017, 2018, 2019, 2022, 2023',
+      ),
+      method.closingBySize,
+    ),
+    staffInClosingBySize: measured(
+      share({
+        '1_4': 0.0758,
+        '5_9': 0.04576,
+        '10_plus': 0.013,
+        '500_plus': 0.002103,
+        all: 0.01826,
+        under_500: 0.03557,
+      }),
+      from.censusBds.at(
+        words(
+          'bds2023_ifz, bds2023_ifzc, firmdeath_emp, ',
+          {
+            '1_4': '1 4,',
+            '5_9': '5 9,',
+            '10_plus': '10 plus,',
+            '500_plus': '500 plus,',
+            all: 'all,',
+            under_500: 'under 500,',
+          },
+          ' 2017, 2018, 2019, 2022, 2023',
+        ),
+        2023,
+        'The staff of the companies that close, over the staff of all in this class. A class with much larger and much smaller companies closes more of the smaller ones, so this is below the share of companies. By size at the start of the year. Mean of the years to March 2017, 2018, 2019, 2022, 2023',
+      ),
+      method.closingBySize,
+    ),
     employersOpen: table.companies.employersOpen.USA,
     employersLeftAfter1: table.companies.employersLeftAfter1.USA,
     employersLeftAfter3: table.companies.employersLeftAfter3.USA,

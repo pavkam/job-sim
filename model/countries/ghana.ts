@@ -58,7 +58,7 @@ export const ghana = countryModel({
     }),
     findWorkInAMonth: estimatedBy(method.jobFindingFromLongTerm),
     takePart: by.work.takePart.of(0.64755, 2025),
-    forTheState: by.work.forTheState.of(0.050411, 2025, {
+    forTheState: by.work.forTheState.workSurveys.of(0.050411, 2025, {
       at: 'EMP_TEMP_SEX_AGE_INS_NB_A; sex=SEX_T; survey BA:1163',
     }),
     selfEmployed: by.work.selfEmployed.of(0.717904, 2025),
@@ -472,23 +472,21 @@ export const ghana = countryModel({
     ),
     countryOwnsAbroadIn: estimatedBy(method.currencySharesFilled),
     countryOwesAbroadIn: estimatedBy(method.currencySharesFilled),
-    agreements: by.abroad.agreements.wtoRta.of(
-      { afcfta: 2019, ecowas: 1995, eu_ghana: 2016, gstp: 1989, uk_ghana: 2021 },
-      2026,
-      {
+    agreements: joined(
+      by.abroad.agreements.wtoRta.of({ afcfta: 2019, ecowas: 1995, gstp: 1989 }, 2026, {
         at: words(
           'Export of all agreements, sheet 1, RTA ID ',
-          { afcfta: '1086,', ecowas: '36,', eu_ghana: '1002,', gstp: '146,', uk_ghana: '1123,' },
+          { afcfta: '1086,', ecowas: '36,', gstp: '146,' },
           ' columns Current signatories, Type and Entry into Force',
         ),
         note: {
           afcfta: 'African Continental Free Trade Area (AfCFTA): free trade in goods.',
           ecowas: 'Economic Community of West African States (ECOWAS): a customs union.',
-          eu_ghana: 'EU - Ghana: free trade in goods.',
           gstp: 'Global System of Trade Preferences among Developing Countries (GSTP): lower customs on some goods.',
-          uk_ghana: 'United Kingdom - Ghana: free trade in goods.',
         },
-      },
+      }),
+      by.abroad.agreements.ecTradeAgreements.of({ eu_ghana: 2016 }, 2026),
+      by.abroad.agreements.ukPreferentialTariffs.of({ uk_ghana: 2021 }, 2026),
     ),
   },
 
@@ -578,7 +576,7 @@ export const ghana = countryModel({
           ),
         },
       ),
-      estimatedBy(method.sectorAccounts),
+      estimatedBy(method.foodFactories, method.sectorAccounts),
     ),
     paysEmployees: estimatedBy(method.fillMedian),
     workForThemselves: withRest(
@@ -618,6 +616,8 @@ export const ghana = countryModel({
     borrowed: estimatedBy(method.fillMedian),
     profitTax: estimatedBy(method.fillMedian),
     newCapitalTax: estimatedBy(method.newCapitalTaxFill),
+    employersCloseBySize: estimatedBy(method.largeClosingElsewhere),
+    staffInClosingBySize: estimatedBy(method.largeClosingElsewhere),
   },
 
   farms: {

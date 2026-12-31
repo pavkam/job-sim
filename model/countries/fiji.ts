@@ -55,7 +55,7 @@ export const fiji = countryModel({
     }),
     findWorkInAMonth: estimatedBy(method.jobFindingFromLongTerm),
     takePart: by.work.takePart.of(0.54844, 2025),
-    forTheState: by.work.forTheState.of(0.166224, 2024, {
+    forTheState: by.work.forTheState.workSurveys.of(0.166224, 2024, {
       at: 'EMP_TEMP_SEX_AGE_INS_NB_A; sex=SEX_T; survey BA:1135',
     }),
     selfEmployed: by.work.selfEmployed.of(0.398625, 2025),
@@ -386,22 +386,25 @@ export const fiji = countryModel({
     ),
     countryOwnsAbroadIn: estimatedBy(method.currencySharesFilled),
     countryOwesAbroadIn: estimatedBy(method.currencySharesFilled),
-    agreements: by.abroad.agreements.wtoRta.of(
-      { eu_pacific_states: 2014, msg: 1994, picta: 2003, uk_pacific_states: 2021 },
-      2026,
-      {
+    agreements: joined(
+      by.abroad.agreements.ecTradeAgreements.of({ eu_pacific_states: 2014 }, 2026, {
+        at: 'Table "Agreements in place"; policy.trade.ec.europa.eu/eu-trade-relationships-country-and-region/countries-and-regions/pacific_en, "the entry into force of the agreement with Papua New Guinea in 2009"',
+        note: 'EU - Pacific States: free trade in goods.',
+      }),
+      by.abroad.agreements.wtoRta.of({ msg: 1994, picta: 2003 }, 2026, {
         at: words(
           'Export of all agreements, sheet 1, RTA ID ',
-          { eu_pacific_states: '759,', msg: '98,', picta: '582,', uk_pacific_states: '1111,' },
+          { msg: '98,', picta: '582,' },
           ' columns Current signatories, Type and Entry into Force',
         ),
         note: {
-          eu_pacific_states: 'EU - Pacific States: free trade in goods.',
           msg: 'Melanesian Spearhead Group (MSG): lower customs on some goods.',
           picta: 'Pacific Island Countries Trade Agreement (PICTA): free trade in goods.',
-          uk_pacific_states: 'United Kingdom - Pacific States: free trade in goods.',
         },
-      },
+      }),
+      by.abroad.agreements.ukPreferentialTariffs.of({ uk_pacific_states: 2021 }, 2026, {
+        note: note.inTradeAgreement127,
+      }),
     ),
   },
 
@@ -485,7 +488,7 @@ export const fiji = countryModel({
         },
         2024,
       ),
-      estimatedBy(method.sectorAccounts),
+      estimatedBy(method.foodFactories, method.sectorAccounts),
     ),
     paysEmployees: estimatedBy(method.fillMedian),
     workForThemselves: withRest(
@@ -522,6 +525,8 @@ export const fiji = countryModel({
     borrowed: estimatedBy(method.fillMedian),
     profitTax: by.companies.profitTax.of(0.25, 2026),
     newCapitalTax: estimatedBy(method.newCapitalTaxFill),
+    employersCloseBySize: estimatedBy(method.largeClosingElsewhere),
+    staffInClosingBySize: estimatedBy(method.largeClosingElsewhere),
   },
 
   farms: {

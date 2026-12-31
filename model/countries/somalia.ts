@@ -50,7 +50,7 @@ export const somalia = countryModel({
     }),
     findWorkInAMonth: estimatedBy(method.jobFindingFromLongTerm),
     takePart: by.work.takePart.of(0.32369, 2025),
-    forTheState: by.work.forTheState.of(0.106518, 2022, {
+    forTheState: by.work.forTheState.workSurveys.of(0.106518, 2022, {
       at: 'EMP_TEMP_SEX_AGE_INS_NB_A; sex=SEX_T; survey BB:16925',
     }),
     selfEmployed: by.work.selfEmployed.of(0.52716, 2025),
@@ -402,6 +402,8 @@ export const somalia = countryModel({
     borrowed: estimatedBy(method.fillMedian),
     profitTax: estimatedBy(method.fillMedian),
     newCapitalTax: estimatedBy(method.newCapitalTaxFill),
+    employersCloseBySize: estimatedBy(method.largeClosingElsewhere),
+    staffInClosingBySize: estimatedBy(method.largeClosingElsewhere),
   },
 
   farms: {

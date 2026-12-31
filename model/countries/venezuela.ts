@@ -55,7 +55,7 @@ export const venezuela = countryModel({
     }),
     findWorkInAMonth: estimatedBy(method.jobFindingFromLongTerm),
     takePart: by.work.takePart.of(0.59927, 2025),
-    forTheState: by.work.forTheState.of(0.213606, 2017, {
+    forTheState: by.work.forTheState.workSurveys.of(0.213606, 2017, {
       at: 'EMP_TEMP_SEX_AGE_INS_NB_A; sex=SEX_T; survey BA:382',
     }),
     selfEmployed: by.work.selfEmployed.of(0.455668, 2025),
@@ -489,6 +489,8 @@ export const venezuela = countryModel({
     borrowed: estimatedBy(method.fillMedian),
     profitTax: estimatedBy(method.fillMedian),
     newCapitalTax: estimatedBy(method.newCapitalTaxFill),
+    employersCloseBySize: estimatedBy(method.largeClosingElsewhere),
+    staffInClosingBySize: estimatedBy(method.largeClosingElsewhere),
   },
 
   farms: {

@@ -53,7 +53,7 @@ export const theGambia = countryModel({
     }),
     findWorkInAMonth: estimatedBy(method.jobFindingFromLongTerm),
     takePart: by.work.takePart.of(0.52182, 2025),
-    forTheState: by.work.forTheState.of(0.089053, 2025, {
+    forTheState: by.work.forTheState.workSurveys.of(0.089053, 2025, {
       at: 'EMP_TEMP_SEX_AGE_INS_NB_A; sex=SEX_T; survey BA:7014',
     }),
     selfEmployed: by.work.selfEmployed.of(0.658163, 2025),
@@ -522,6 +522,8 @@ export const theGambia = countryModel({
     borrowed: estimatedBy(method.fillMedian),
     profitTax: estimatedBy(method.fillMedian),
     newCapitalTax: estimatedBy(method.newCapitalTaxFill),
+    employersCloseBySize: estimatedBy(method.largeClosingElsewhere),
+    staffInClosingBySize: estimatedBy(method.largeClosingElsewhere),
   },
 
   farms: {

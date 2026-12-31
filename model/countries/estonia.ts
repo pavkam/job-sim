@@ -53,8 +53,12 @@ export const estonia = countryModel({
     findWorkInAMonth: by.work.findWorkInAMonth.of(0.1034, 2026, {
       at: 'Eurostat lfsi_long_q, wstatus=UNE_EMP, unit=PC_UNE, s_adj=SA, sex=T, mean of last 4 quarters (quarterly 27.9%)',
     }),
+    placeStaysEmpty: by.work.placeStaysEmpty.of(0.912, 2025, {
+      at: 'jvs_q_r21, JOBVAC, NACE A-T, NSA, over lfsi_sta_q, THS, Y15-74, NSA, divided by 3; mean of 44 quarters, 2015 to 2025',
+      note: '0.82 months in 2025, the shortest year, and 1.06 in 2023, the longest. Open places in all kinds of business.',
+    }),
     takePart: by.work.takePart.of(0.65384, 2025),
-    forTheState: estimatedBy(method.fillClusterMedian),
+    forTheState: by.work.forTheState.oecdPeopleBySector.of(0.2348, 2025),
     selfEmployed: by.work.selfEmployed.of(0.12025, 2025),
     informal: by.work.informal.of(0.06104, 2025, {
       at: 'EMP_NIFL_SEX_RT_A; sex=SEX_T; survey BB:44',
@@ -145,6 +149,7 @@ export const estonia = countryModel({
       },
       2025,
     ),
+    stateByIsic: estimatedBy(method.stateEmploysAccounts),
     byIsic: table.jobs.byIsic.EST,
     payShare: estimatedBy(method.payShareByGroup),
     gdpShare: estimatedBy(method.gdpShareByGroup),
@@ -516,16 +521,13 @@ export const estonia = countryModel({
     paysEmployees: withRest(table.industries.paysEmployees.EST, estimatedBy(method.kindPayGroup)),
     workForThemselves: withRest(
       joined(
-        by.industries.workForThemselves.of(
+        by.industries.workForThemselves.ilostatStatusKind.of(
           {
             agri: 0.2706,
-            utilities: 0,
             construction: 0.2517,
             info_comms: 0.1339,
             real_estate: 0.2446,
             admin_support: 0.102,
-            public_admin: 0,
-            education: 0,
             arts_sport: 0.1836,
             personal_household: 0.3448,
           },
@@ -535,13 +537,10 @@ export const estonia = countryModel({
               'EMP_TEMP_SEX_STE_ECO_NB_A; sex=SEX_T; STE_AGGREGATE_SLF over SLF and EES, ISIC rev. 4 ',
               {
                 agri: 'A,',
-                utilities: 'D E,',
                 construction: 'F,',
                 info_comms: 'J,',
                 real_estate: 'L,',
                 admin_support: 'N,',
-                public_admin: 'O,',
-                education: 'P,',
                 arts_sport: 'R,',
                 personal_household: 'S,',
               },
@@ -549,11 +548,90 @@ export const estonia = countryModel({
             ),
           },
         ),
-        by.industries.workForThemselves.of({ mining: 0 }, 2024, {
-          at: 'EMP_TEMP_SEX_STE_ECO_NB_A; sex=SEX_T; STE_AGGREGATE_SLF over SLF and EES, ISIC rev. 4 B, 2024',
-        }),
+        by.industries.workForThemselves.ilostatStatusKindStatusByRest.of({ mining: 0.04941 }, 2024),
+        by.industries.workForThemselves.ilostatStatusKindStatusByRest.of(
+          { utilities: 0.0107, public_admin: 0.001075, education: 0.02273 },
+          2025,
+          {
+            at: words(
+              'EMP_TEMP_SEX_STE_ECO_NB_A; sex=SEX_T; STE_AGGREGATE_SLF over SLF and EES, ISIC rev. 4 ',
+              { utilities: 'D E,', public_admin: 'O,', education: 'P,' },
+              ' 2025',
+            ),
+          },
+        ),
       ),
       estimatedBy(method.kindPayGroup),
+    ),
+    peopleInLarge: by.industries.peopleInLarge.of(
+      {
+        mining: 0.2317,
+        wholesale: 0.04531,
+        retail: 0.3572,
+        banking: 0.4943,
+        insurance: 0.2901,
+        real_estate: 0,
+        legal_account: 0,
+        education: 0,
+        personal_household: 0,
+      },
+      2024,
+      {
+        at: words(
+          'sbs_sc_ovw, EE, EMP_NR, ',
+          {
+            mining: 'B05 B06 B07 B08 B09,',
+            wholesale: 'G46,',
+            retail: 'G45 G47,',
+            banking: 'K64 K66,',
+            insurance: 'K65,',
+            real_estate: 'L68,',
+            legal_account: 'M69,',
+            education: 'P85,',
+            personal_household: 'S95 S96,',
+          },
+          ' GE250 over TOTAL, 2024',
+        ),
+        note: words('Companies with 250 people or ', {
+          personal_household: 'more. Clubs, unions and home help are not in the survey',
+          rest: 'more',
+        }),
+      },
+    ),
+    salesOfLarge: by.industries.salesOfLarge.of(
+      {
+        mining: 0.2303,
+        wholesale: 0.0461,
+        retail: 0.3638,
+        banking: 0.5362,
+        insurance: 0.0513,
+        real_estate: 0,
+        legal_account: 0,
+        education: 0,
+        personal_household: 0,
+      },
+      2024,
+      {
+        at: words(
+          'sbs_sc_ovw, EE, NETTUR_MEUR, ',
+          {
+            mining: 'B05 B06 B07 B08 B09,',
+            wholesale: 'G46,',
+            retail: 'G45 G47,',
+            banking: 'K64 K66,',
+            insurance: 'K65,',
+            real_estate: 'L68,',
+            legal_account: 'M69,',
+            education: 'P85,',
+            personal_household: 'S95 S96,',
+          },
+          ' GE250 over TOTAL, 2024',
+        ),
+        note: words('Companies with 250 people or ', {
+          personal_household: 'more. Clubs, unions and home help are not in the survey',
+          rest: 'more',
+        }),
+      },
     ),
     workers: estimatedBy(method.sectorSplitOwn),
     buysFrom: table.industries.buysFrom.EST,
@@ -576,6 +654,7 @@ export const estonia = countryModel({
     bankLoans: by.companies.bankLoans.of(0.2937, 2025, {
       at: 'ECB BSI.M.EE.N.A.A20.A.1.U2.2240.Z01.E, loans to companies by banks, December 2025, over GDP (Eurostat nama_10_gdp, B1GQ, CP_MEUR)',
     }),
+    bankLoansOfSmall: by.companies.bankLoansOfSmall.of(0.1829, 2025),
     loanRate: by.companies.loanRate.ecbMirCompanies.of(0.0493, 2025, {
       at: 'ECB MIR.M.EE.B.A2I.AM.R.A.2240.EUR.N, cost of borrowing for corporations, new business, mean of 12 months of 2025',
     }),
@@ -607,6 +686,20 @@ export const estonia = countryModel({
     businessesLeftAfter3: table.companies.businessesLeftAfter3.EST,
     businessesLeftAfter5: table.companies.businessesLeftAfter5.EST,
     employersClose: table.companies.employersClose.EST,
+    employersCloseBySize: withRest(
+      by.companies.employersCloseBySize.of(
+        { '1_4': 0.08026, '5_9': 0.01388, '10_plus': 0.01347, all: 0.0692 },
+        2023,
+      ),
+      estimatedBy(method.largeClosingElsewhere),
+    ),
+    staffInClosingBySize: withRest(
+      by.companies.staffInClosingBySize.of(
+        { '1_4': 0.07495, '5_9': 0.01366, '10_plus': 0.005155, all: 0.02178 },
+        2023,
+      ),
+      estimatedBy(method.largeClosingElsewhere),
+    ),
     employersOpen: table.companies.employersOpen.EST,
     employersLeftAfter1: table.companies.employersLeftAfter1.EST,
     employersLeftAfter3: table.companies.employersLeftAfter3.EST,

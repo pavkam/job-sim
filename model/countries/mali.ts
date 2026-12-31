@@ -57,7 +57,7 @@ export const mali = countryModel({
     }),
     findWorkInAMonth: estimatedBy(method.jobFindingFromLongTerm),
     takePart: by.work.takePart.of(0.63017, 2025),
-    forTheState: by.work.forTheState.of(0.032398, 2024, {
+    forTheState: by.work.forTheState.workSurveys.of(0.032398, 2024, {
       at: 'EMP_TEMP_SEX_AGE_INS_NB_A; sex=SEX_T; survey BA:219',
     }),
     selfEmployed: by.work.selfEmployed.of(0.779418, 2025),
@@ -493,7 +493,7 @@ export const mali = countryModel({
           ),
         },
       ),
-      estimatedBy(method.sectorAccounts),
+      estimatedBy(method.foodFactories, method.sectorAccounts),
     ),
     paysEmployees: estimatedBy(method.fillMedian),
     workForThemselves: withRest(
@@ -530,6 +530,8 @@ export const mali = countryModel({
     borrowed: estimatedBy(method.fillMedian),
     profitTax: estimatedBy(method.fillMedian),
     newCapitalTax: estimatedBy(method.newCapitalTaxFill),
+    employersCloseBySize: estimatedBy(method.largeClosingElsewhere),
+    staffInClosingBySize: estimatedBy(method.largeClosingElsewhere),
   },
 
   farms: {

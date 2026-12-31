@@ -53,7 +53,7 @@ export const republicOfKorea = countryModel({
     }),
     findWorkInAMonth: estimatedBy(method.jobFindingFromLongTerm),
     takePart: by.work.takePart.of(0.64558, 2025),
-    forTheState: by.work.forTheState.of(0.107689, 2019, {
+    forTheState: by.work.forTheState.workSurveys.of(0.107689, 2019, {
       at: 'EMP_TEMP_SEX_AGE_INS_NB_A; sex=SEX_T; survey BB:14110',
     }),
     selfEmployed: by.work.selfEmployed.of(0.224071, 2025),
@@ -577,7 +577,7 @@ export const republicOfKorea = countryModel({
           ),
         },
       ),
-      estimatedBy(method.sectorAccounts),
+      estimatedBy(method.sectorAccounts, method.foodFactories),
     ),
     paysEmployees: withRest(
       joined(
@@ -650,6 +650,7 @@ export const republicOfKorea = countryModel({
         'A newspaper quotes the central bank, whose own tables need a key. A year before it was 60.8%. Fixed loans that run for less than a year aren’t counted, so by our measure it is at least this much',
       ),
     ),
+    bankLoansOfSmall: by.companies.bankLoansOfSmall.of(0.7804, 2025),
     loanRate: by.companies.loanRate.wbLendingRate.of(0.0419, 2025),
     cash: by.companies.cash.oecdFinBs.of(0.3799, 2025),
     profitsOwnedAbroad: by.companies.profitsOwnedAbroad.of(0.0362, 2023, {
@@ -808,6 +809,8 @@ export const republicOfKorea = countryModel({
       ),
       method.businessTurnover,
     ),
+    employersCloseBySize: estimatedBy(method.largeClosingElsewhere),
+    staffInClosingBySize: estimatedBy(method.largeClosingElsewhere),
     employersOpen: measured(
       share({
         mining: 0.08133,

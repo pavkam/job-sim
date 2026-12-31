@@ -55,7 +55,7 @@ export const honduras = countryModel({
     }),
     findWorkInAMonth: estimatedBy(method.jobFindingFromLongTerm),
     takePart: by.work.takePart.of(0.5816, 2025),
-    forTheState: by.work.forTheState.of(0.064906, 2025, {
+    forTheState: by.work.forTheState.workSurveys.of(0.064906, 2025, {
       at: 'EMP_TEMP_SEX_AGE_INS_NB_A; sex=SEX_T; survey BX:504',
     }),
     selfEmployed: by.work.selfEmployed.of(0.447401, 2025),
@@ -414,59 +414,58 @@ export const honduras = countryModel({
     ),
     countryOwnsAbroadIn: estimatedBy(method.currencySharesFilled),
     countryOwesAbroadIn: estimatedBy(method.currencySharesFilled),
-    agreements: by.abroad.agreements.wtoRta.of(
-      {
-        cacm: 1962,
-        cafta_dr: 2006,
-        canada_honduras: 2014,
-        chile_honduras: 2008,
-        colombia_northern_triangle: 2010,
-        dominican_republic_central_america: 2001,
-        eu_central_america: 2013,
-        korea_central_america: 2019,
-        mexico_central_america: 2013,
-        panama_honduras: 2009,
-        peru_honduras: 2017,
-        uk_central_america: 2021,
-      },
-      2026,
-      {
-        at: words(
-          'Export of all agreements, sheet 1, RTA ID ',
-          {
-            cacm: '151,',
-            cafta_dr: '27,',
-            canada_honduras: '911,',
-            chile_honduras: '511,',
-            colombia_northern_triangle: '755,',
-            dominican_republic_central_america: '764,',
-            eu_central_america: '676,',
-            korea_central_america: '901,',
-            mexico_central_america: '863,',
-            panama_honduras: '416,',
-            peru_honduras: '749,',
-            uk_central_america: '1098,',
-          },
-          ' columns Current signatories, Type and Entry into Force',
-        ),
-        note: {
-          cacm: 'Central American Common Market (CACM): a customs union.',
-          cafta_dr:
-            'Dominican Republic - Central America - United States Free Trade Agreement (CAFTA-DR): free trade in goods.',
-          canada_honduras: 'Canada - Honduras: free trade in goods.',
-          chile_honduras: 'Chile - Honduras (Chile - Central America): free trade in goods.',
-          colombia_northern_triangle:
-            'Colombia - Northern Triangle (El Salvador, Guatemala, Honduras): free trade in goods.',
-          dominican_republic_central_america:
-            'Dominican Republic - Central America: free trade in goods.',
-          eu_central_america: 'EU - Central America: free trade in goods.',
-          korea_central_america: 'Korea, Republic of - Central America: free trade in goods.',
-          mexico_central_america: 'Mexico - Central America: free trade in goods.',
-          panama_honduras: 'Panama - Honduras (Panama - Central America): free trade in goods.',
-          peru_honduras: 'Peru - Honduras: free trade in goods.',
-          uk_central_america: 'United Kingdom - Central America: free trade in goods.',
+    agreements: joined(
+      by.abroad.agreements.wtoRta.of(
+        {
+          cacm: 1962,
+          canada_honduras: 2014,
+          chile_honduras: 2008,
+          colombia_northern_triangle: 2010,
+          dominican_republic_central_america: 2001,
+          korea_central_america: 2019,
+          mexico_central_america: 2013,
+          panama_honduras: 2009,
+          peru_honduras: 2017,
         },
-      },
+        2026,
+        {
+          at: words(
+            'Export of all agreements, sheet 1, RTA ID ',
+            {
+              cacm: '151,',
+              canada_honduras: '911,',
+              chile_honduras: '511,',
+              colombia_northern_triangle: '755,',
+              dominican_republic_central_america: '764,',
+              korea_central_america: '901,',
+              mexico_central_america: '863,',
+              panama_honduras: '416,',
+              peru_honduras: '749,',
+            },
+            ' columns Current signatories, Type and Entry into Force',
+          ),
+          note: {
+            cacm: 'Central American Common Market (CACM): a customs union.',
+            canada_honduras: 'Canada - Honduras: free trade in goods.',
+            chile_honduras: 'Chile - Honduras (Chile - Central America): free trade in goods.',
+            colombia_northern_triangle:
+              'Colombia - Northern Triangle (El Salvador, Guatemala, Honduras): free trade in goods.',
+            dominican_republic_central_america:
+              'Dominican Republic - Central America: free trade in goods.',
+            korea_central_america: 'Korea, Republic of - Central America: free trade in goods.',
+            mexico_central_america: 'Mexico - Central America: free trade in goods.',
+            panama_honduras: 'Panama - Honduras (Panama - Central America): free trade in goods.',
+            peru_honduras: 'Peru - Honduras: free trade in goods.',
+          },
+        },
+      ),
+      by.abroad.agreements.usaTradeAgreements.of({ cafta_dr: 2006 }, 2026),
+      by.abroad.agreements.ecTradeAgreements.of({ eu_central_america: 2013 }, 2026, {
+        note: note.inTradeAgreement60,
+      }),
+      by.abroad.agreements.ukPreferentialTariffs.of({ uk_central_america: 2021 }, 2026, {
+        note: note.inTradeAgreement126,
+      }),
     ),
   },
 
@@ -612,6 +611,8 @@ export const honduras = countryModel({
     borrowed: estimatedBy(method.fillMedian),
     profitTax: by.companies.profitTax.of(0.25, 2026),
     newCapitalTax: by.companies.newCapitalTax.of(0.26607, 2025),
+    employersCloseBySize: estimatedBy(method.largeClosingElsewhere),
+    staffInClosingBySize: estimatedBy(method.largeClosingElsewhere),
   },
 
   farms: {

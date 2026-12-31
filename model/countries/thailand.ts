@@ -67,7 +67,7 @@ export const thailand = countryModel({
     takePart: by.work.takePart.of(0.66281, 2025, {
       at: 'EAP_2WAP_SEX_AGE_RT_A; sex=SEX_T; classif1=AGE_YTHADULT_YGE15',
     }),
-    forTheState: by.work.forTheState.of(0.092735, 2025, {
+    forTheState: by.work.forTheState.workSurveys.of(0.092735, 2025, {
       at: 'EMP_TEMP_SEX_AGE_INS_NB_A; sex=SEX_T; survey BA:741',
     }),
     selfEmployed: by.work.selfEmployed.of(0.50444, 2025),
@@ -559,6 +559,9 @@ export const thailand = countryModel({
   companies: {
     debt: by.companies.debt.of(0.913, 2023),
     bankLoans: estimatedBy(method.bankLoansCompaniesCredit),
+    bankLoansOfSmall: by.companies.bankLoansOfSmall.of(0.1927, 2025, {
+      note: 'Each country says for itself what a small or medium-sized company is, some by staff or sales, some by the size of the loan. So countries can’t be held against each other. Counted in another way since 2024',
+    }),
     loanRate: by.companies.loanRate.wbLendingRate.of(0.0499, 2025),
     cash: estimatedBy(method.banksFill),
     profitsOwnedAbroad: by.companies.profitsOwnedAbroad.of(0.0961, 2023, {
@@ -579,6 +582,8 @@ export const thailand = countryModel({
     borrowed: estimatedBy(method.fillMedian),
     profitTax: by.companies.profitTax.of(0.2, 2026),
     newCapitalTax: by.companies.newCapitalTax.of(0.12057, 2025),
+    employersCloseBySize: estimatedBy(method.largeClosingElsewhere),
+    staffInClosingBySize: estimatedBy(method.largeClosingElsewhere),
   },
 
   farms: {

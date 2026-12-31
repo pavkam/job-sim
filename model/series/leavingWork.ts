@@ -7,13 +7,13 @@ import * as from from '../sources';
 export const pensionReaches = measures(
   'share',
   from.iloSiq,
-  'ILOSTAT SDG_0131_SEX_SOC_RT_A, classif1=SOC_CONTIG_PENSION, sex=SEX_T, undefined',
+  'ILOSTAT SDG_0131_SEX_SOC_RT_A, classif1=SOC_CONTIG_PENSION, sex=SEX_T, Social Security Inquiry Database',
   { error: noneKnown, note: note.pensionCoverage },
 );
 export const disabilityReaches = measures(
   'share',
   from.iloSiq,
-  'ILOSTAT SDG_0131_SEX_SOC_RT_A, classif1=SOC_CONTIG_DISAB, sex=SEX_T, undefined',
+  'ILOSTAT SDG_0131_SEX_SOC_RT_A, classif1=SOC_CONTIG_DISAB, sex=SEX_T, Social Security Inquiry Database',
   { error: noneKnown, note: note.disabilityCoverage2 },
 );
 export const pensionAge = models(

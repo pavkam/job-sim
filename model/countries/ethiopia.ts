@@ -64,7 +64,7 @@ export const ethiopia = countryModel({
     }),
     findWorkInAMonth: estimatedBy(method.jobFindingFromLongTerm),
     takePart: by.work.takePart.of(0.67232, 2025),
-    forTheState: by.work.forTheState.of(0.06557, 2021, {
+    forTheState: by.work.forTheState.workSurveys.of(0.06557, 2021, {
       at: 'EMP_TEMP_SEX_AGE_INS_NB_A; sex=SEX_T; survey BA:1126',
     }),
     selfEmployed: by.work.selfEmployed.of(0.839898, 2025),
@@ -451,7 +451,7 @@ export const ethiopia = countryModel({
   industries: {
     valueAdded: withRest(
       by.industries.valueAdded.unAmaBranches.of({ agri: 0.3487, construction: 0.20046 }, 2024),
-      estimatedBy(method.sectorUn),
+      estimatedBy(method.sectorUn, method.foodFactories),
     ),
     paysEmployees: estimatedBy(method.fillMedian),
     workForThemselves: withRest(
@@ -489,6 +489,8 @@ export const ethiopia = countryModel({
     borrowed: estimatedBy(method.fillMedian),
     profitTax: estimatedBy(method.fillMedian),
     newCapitalTax: estimatedBy(method.newCapitalTaxFill),
+    employersCloseBySize: estimatedBy(method.largeClosingElsewhere),
+    staffInClosingBySize: estimatedBy(method.largeClosingElsewhere),
   },
 
   farms: {

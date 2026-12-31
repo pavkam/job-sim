@@ -22,14 +22,9 @@ import {
 import { beyondLimits, beyondReal } from './model/beyond';
 import { debtOfAll } from './model/debt';
 import { beyondSpans } from './model/spans';
-import type { BankAbroad } from './model/money';
 import type { Abroad, Simulation } from './model/simulation';
-import { linkBanks } from './banks';
-import { linkOwners } from './owners';
+import { linkCountries } from './links';
 import type { Pace } from './pace';
-import { linkMoneys } from './moneys';
-import { NOTHING_MOVED, sumOfWorth, type WorthNow } from './model/worth';
-import { linkPrices, linkTrade } from './trade';
 
 /** What one country goes through in a world run. */
 export function scenarioIn(scenario: Scenario, iso3: string): Scenario {
@@ -116,54 +111,12 @@ export function beginWorld(
   const allPeople = countries.reduce((sum, country) => sum + weightOf(country, 'workforce'), 0);
   const allGdp = countries.reduce((sum, country) => sum + weightOf(country, 'gdp'), 0);
 
-  const moneys = {
-    dollar: new Float64Array(all + 1).fill(1),
-    euro: new Float64Array(all + 1).fill(1),
-  };
-  const abroad: {
-    exportsLost: Float64Array;
-    exportsInSlump: Float64Array;
-    profitsReceived: Float64Array;
-    moved: { exports: Float64Array; replaced: Float64Array };
-    worth: WorthNow[];
-    moneys: typeof moneys;
-    bank?: BankAbroad;
-  }[] = countries.map(() => ({
-    moneys,
-    exportsLost: new Float64Array(all + 1),
-    exportsInSlump: new Float64Array(all + 1),
-    profitsReceived: new Float64Array(all + 1),
-    moved: { exports: new Float64Array(all + 1), replaced: new Float64Array(all + 1) },
-    worth: Array.from({ length: all + 1 }, () => NOTHING_MOVED),
-  }));
-  const running = countries.map((country, c) =>
-    begin(country, scenarioIn(scenario, country.iso3), abroad[c]!),
+  const links = linkCountries(countries, all, (country, given) =>
+    begin(country, scenarioIn(scenario, country.iso3), given),
   );
-  const traders = countries.map((country, c) => ({
-    country,
-    exports: running[c]!.exports,
-    imports: running[c]!.imports,
-  }));
-  const passOn = linkTrade(traders);
-  const byPrices = linkPrices(traders);
-  const passProfits = linkOwners(countries);
-  const currencies = running.map(({ currency }) => currency);
-  /** A country whose own money it is, so that its worth can be read there. */
-  const homeOf = (money: string): number =>
-    currencies.findIndex(({ code, follows }) => code === money && follows === undefined);
-  const homes = { dollar: homeOf('USD'), euro: homeOf('EUR') };
-  const passWorth = linkMoneys(
-    currencies,
-    traders.map(({ exports, imports }) => exports + imports),
-  );
-  const banks = linkBanks(currencies, all);
-  banks.heard.forEach((bank, c) => {
-    if (bank !== undefined) {
-      abroad[c]!.bank = bank;
-    }
-  });
+  const { running, abroad } = links;
   const step = (month: number): void => {
-    running.forEach(one => one.step(month));
+    links.step(month);
     if (month % 6 === 0) {
       report({
         part: (MONTHS_PART * month) / (all + 1),
@@ -171,32 +124,6 @@ export function beginWorld(
         done: month,
         of: all,
       });
-    }
-    if (month < all) {
-      const lost = passOn(running.map(one => one.importsLost()));
-      lost.forEach((share, c) => (abroad[c]!.exportsLost[month + 1] = share));
-      const inSlump = passOn(running.map(one => one.importsInSlump()));
-      inSlump.forEach((share, c) => (abroad[c]!.exportsInSlump[month + 1] = share));
-      const moves = byPrices(running.map(one => one.away()));
-      running.forEach((_, c) => {
-        abroad[c]!.moved.exports[month + 1] = moves.exports[c]!;
-        abroad[c]!.moved.replaced[month + 1] = moves.replaced[c]!;
-      });
-      const received = passProfits(running.map(one => one.profitsSent()));
-      received.forEach((value, c) => (abroad[c]!.profitsReceived[month + 1] = value));
-      passWorth(running.map(one => one.worthTold())).forEach(
-        (worth, c) => (abroad[c]!.worth[month + 1] = worth),
-      );
-      for (const money of ['dollar', 'euro'] as const) {
-        const worth = abroad[homes[money]]?.worth[month + 1];
-        if (worth !== undefined) {
-          moneys[money][month + 1] = Math.exp(sumOfWorth(worth));
-        }
-      }
-      banks.pass(
-        running.map(one => one.moneyTold()),
-        month + 1,
-      );
     }
   };
 

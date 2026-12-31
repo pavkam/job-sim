@@ -55,8 +55,11 @@ export const netherlands = countryModel({
     findWorkInAMonth: by.work.findWorkInAMonth.of(0.1389, 2026, {
       at: 'Eurostat lfsi_long_q, wstatus=UNE_EMP, unit=PC_UNE, s_adj=SA, sex=T, mean of last 4 quarters (quarterly 36.2%)',
     }),
+    placeStaysEmpty: by.work.placeStaysEmpty.of(1.88, 2026, {
+      note: '1.06 months in 2015, the shortest year, and 2.34 in 2024, the longest. Open places in all kinds of business.',
+    }),
     takePart: by.work.takePart.of(0.68023, 2025),
-    forTheState: estimatedBy(method.fillClusterMedian),
+    forTheState: by.work.forTheState.oecdPeopleBySector.of(0.1282, 2025),
     selfEmployed: by.work.selfEmployed.of(0.160173, 2025),
     informal: by.work.informal.of(0.0505, 2025, {
       at: 'EMP_NIFL_SEX_RT_A; sex=SEX_T; survey BB:3060',
@@ -153,6 +156,7 @@ export const netherlands = countryModel({
       },
       2025,
     ),
+    stateByIsic: estimatedBy(method.stateEmploysAccounts),
     byIsic: table.jobs.byIsic.NLD,
     payShare: estimatedBy(method.payShareByGroup),
     gdpShare: estimatedBy(method.gdpShareByGroup),
@@ -550,43 +554,52 @@ export const netherlands = countryModel({
     ),
     paysEmployees: withRest(table.industries.paysEmployees.NLD, estimatedBy(method.kindPayGroup)),
     workForThemselves: withRest(
-      by.industries.workForThemselves.of(
-        {
-          agri: 0.4846,
-          mining: 0,
-          utilities: 0.04168,
-          construction: 0.3203,
-          info_comms: 0.2241,
-          real_estate: 0.1883,
-          admin_support: 0.1875,
-          public_admin: 0.01225,
-          education: 0.1117,
-          arts_sport: 0.4002,
-          personal_household: 0.3664,
-        },
-        2025,
-        {
-          at: words(
-            'EMP_TEMP_SEX_STE_ECO_NB_A; sex=SEX_T; STE_AGGREGATE_SLF over SLF and EES, ISIC rev. 4 ',
-            {
-              agri: 'A,',
-              mining: 'B,',
-              utilities: 'D E,',
-              construction: 'F,',
-              info_comms: 'J,',
-              real_estate: 'L,',
-              admin_support: 'N,',
-              public_admin: 'O U,',
-              education: 'P,',
-              arts_sport: 'R,',
-              personal_household: 'S T,',
-            },
-            ' 2025',
-          ),
-        },
+      joined(
+        by.industries.workForThemselves.ilostatStatusKind.of(
+          {
+            agri: 0.4846,
+            utilities: 0.04168,
+            construction: 0.3203,
+            info_comms: 0.2241,
+            real_estate: 0.1883,
+            admin_support: 0.1875,
+            education: 0.1117,
+            arts_sport: 0.4002,
+          },
+          2025,
+          {
+            at: words(
+              'EMP_TEMP_SEX_STE_ECO_NB_A; sex=SEX_T; STE_AGGREGATE_SLF over SLF and EES, ISIC rev. 4 ',
+              {
+                agri: 'A,',
+                utilities: 'D E,',
+                construction: 'F,',
+                info_comms: 'J,',
+                real_estate: 'L,',
+                admin_support: 'N,',
+                education: 'P,',
+                arts_sport: 'R,',
+              },
+              ' 2025',
+            ),
+          },
+        ),
+        by.industries.workForThemselves.ilostatStatusKindStatusByRest.of(
+          { mining: 0.07588, public_admin: 0.01225, personal_household: 0.3701 },
+          2025,
+          {
+            at: words(
+              'EMP_TEMP_SEX_STE_ECO_NB_A; sex=SEX_T; STE_AGGREGATE_SLF over SLF and EES, ISIC rev. 4 ',
+              { mining: 'B,', public_admin: 'O U,', personal_household: 'S T,' },
+              ' 2025',
+            ),
+          },
+        ),
       ),
       estimatedBy(method.kindPayGroup),
     ),
+    peopleInLarge: table.industries.peopleInLarge.NLD,
+    salesOfLarge: table.industries.salesOfLarge.NLD,
     workers: estimatedBy(method.sectorSplitOwn),
     buysFrom: table.industries.buysFrom.NLD,
     soldToHouseholds: table.industries.soldToHouseholds.NLD,
@@ -610,6 +623,7 @@ export const netherlands = countryModel({
       at: 'ECB BSI.M.NL.N.A.A20.A.1.U2.2240.Z01.E, loans to companies by banks, December 2025, over GDP (Eurostat nama_10_gdp, B1GQ, CP_MEUR)',
     }),
     bankLoansWithMovingRate: estimatedBy(method.loansMovingRate),
+    bankLoansOfSmall: by.companies.bankLoansOfSmall.of(0.2854, 2025),
     loanRate: by.companies.loanRate.ecbMirCompanies.of(0.0318, 2025, {
       at: 'ECB MIR.M.NL.B.A2I.AM.R.A.2240.EUR.N, cost of borrowing for corporations, new business, mean of 12 months of 2025',
     }),
@@ -661,6 +675,20 @@ export const netherlands = countryModel({
     businessesLeftAfter3: table.companies.businessesLeftAfter3.NLD,
     businessesLeftAfter5: table.companies.businessesLeftAfter5.NLD,
     employersClose: table.companies.employersClose.NLD,
+    employersCloseBySize: withRest(
+      by.companies.employersCloseBySize.of(
+        { '1_4': 0.1341, '5_9': 0.02837, '10_plus': 0.006648, all: 0.08116 },
+        2023,
+      ),
+      estimatedBy(method.largeClosingElsewhere),
+    ),
+    staffInClosingBySize: withRest(
+      by.companies.staffInClosingBySize.of(
+        { '1_4': 0.09764, '5_9': 0.02719, '10_plus': 0.001977, all: 0.0085 },
+        2023,
+      ),
+      estimatedBy(method.largeClosingElsewhere),
+    ),
     employersOpen: table.companies.employersOpen.NLD,
     employersLeftAfter1: table.companies.employersLeftAfter1.NLD,
     employersLeftAfter3: table.companies.employersLeftAfter3.NLD,

@@ -1,6 +1,6 @@
 import { countryModel } from '../kit/country';
 import { estimatedBy, withRest } from '../kit/estimate';
-import { joined, measured, ofGdp, share, words, years } from '../kit/number';
+import { joined, measured, months, ofGdp, share, words, years } from '../kit/number';
 import * as method from '../methods';
 import { floatingCurrency } from '../money/currency';
 import * as note from '../notes';
@@ -61,8 +61,17 @@ export const canada = countryModel({
       note: note.longTermUnemployedShare7,
     }),
     findWorkInAMonth: estimatedBy(method.jobFindingFromLongTerm),
+    placeStaysEmpty: measured(
+      months(1.59),
+      from.statcanOpenPlaces.at(
+        'All industries: table 14-10-0372, series v1212389466, over a third of table 14-10-0054, series v2085318; mean of 133 months, 2015 to 2026',
+        2026,
+        '1.04 months in 2016, the shortest year, and 2.38 in 2022, the longest.',
+      ),
+      method.placesOverStarts,
+    ),
     takePart: by.work.takePart.of(0.64382, 2025),
-    forTheState: by.work.forTheState.of(0.216314, 2025, {
+    forTheState: by.work.forTheState.workSurveys.of(0.216314, 2025, {
       at: 'EMP_TEMP_SEX_AGE_INS_NB_A; sex=SEX_T; survey BA:147',
     }),
     selfEmployed: by.work.selfEmployed.of(0.129089, 2025),
@@ -144,6 +153,26 @@ export const canada = countryModel({
         '96': 1_656_933,
       },
       2025,
+    ),
+    stateByIsic: measured(
+      share({ C: 0.0008, F: 0.0105, I: 0.0024, O: 0.9966, P: 0.8496, Q: 0.466 }),
+      from.statcanClassOfWorker.at(
+        words(
+          '14-10-0027-01, Canada, 2025, ',
+          {
+            C: 'Manufacturing [31-33],',
+            F: 'Construction [23],',
+            I: 'Accommodation and food services [72],',
+            O: 'Public administration [91],',
+            P: 'Educational services [61],',
+            Q: 'Health care and social assistance [62],',
+          },
+          ' public sector employees over all employed',
+        ),
+        2025,
+        'By the American list of industries, NAICS, which is close to ISIC here',
+      ),
+      method.stateEmploys,
     ),
     byIsic: table.jobs.byIsic.CAN,
     payShare: estimatedBy(method.payShareByGroup),
@@ -520,6 +549,7 @@ export const canada = countryModel({
     valueAdded: table.industries.valueAdded.CAN,
     paysEmployees: table.industries.paysEmployees.CAN,
     workForThemselves: estimatedBy(method.fillMedian),
+    placeStaysEmpty: table.industries.placeStaysEmpty.CAN,
     workers: estimatedBy(method.sectorSplitCluster, method.timSplit),
     buysFrom: table.industries.buysFrom.CAN,
     soldToHouseholds: table.industries.soldToHouseholds.CAN,
@@ -536,6 +566,7 @@ export const canada = countryModel({
   companies: {
     debt: by.companies.debt.of(1.1803, 2024),
     bankLoans: estimatedBy(method.bankLoansCompaniesPart),
+    bankLoansOfSmall: by.companies.bankLoansOfSmall.of(0.0965, 2025),
     loanRate: by.companies.loanRate.wbLendingRate.of(0.027, 2017),
     cash: by.companies.cash.oecdFinBs.of(0.2978, 2025),
     profitsOwnedAbroad: by.companies.profitsOwnedAbroad.of(0.0792, 2023, {
@@ -600,6 +631,8 @@ export const canada = countryModel({
       ),
       method.businessTurnover,
     ),
+    employersCloseBySize: estimatedBy(method.largeClosingElsewhere),
+    staffInClosingBySize: estimatedBy(method.largeClosingElsewhere),
     employersOpen: measured(
       share({
         agri: 0.06307,

@@ -57,7 +57,7 @@ export const bosniaAndHerzegovina = countryModel({
       at: 'Eurostat lfsi_long_q, wstatus=UNE_EMP, unit=PC_UNE, s_adj=SA, sex=T, mean of last 2 quarters (quarterly 4%)',
     }),
     takePart: by.work.takePart.of(0.49717, 2025),
-    forTheState: by.work.forTheState.of(0.25959, 2025, {
+    forTheState: by.work.forTheState.workSurveys.of(0.25959, 2025, {
       at: 'EMP_TEMP_SEX_AGE_INS_NB_A; sex=SEX_T; survey BA:493',
     }),
     selfEmployed: by.work.selfEmployed.of(0.207397, 2025),
@@ -411,36 +411,32 @@ export const bosniaAndHerzegovina = countryModel({
     ),
     countryOwnsAbroadIn: estimatedBy(method.currencySharesFilled),
     countryOwesAbroadIn: estimatedBy(method.currencySharesFilled),
-    agreements: by.abroad.agreements.wtoRta.of(
-      {
-        cefta: 2007,
-        efta_bosnia_and_herzegovina: 2015,
-        eu_bosnia_and_herzegovina: 2008,
-        turkey_bosnia_and_herzegovina: 2021,
-      },
-      2026,
-      {
-        at: words(
-          'Export of all agreements, sheet 1, RTA ID ',
-          {
-            cefta: '4,',
-            efta_bosnia_and_herzegovina: '740,',
-            eu_bosnia_and_herzegovina: '564,',
-            turkey_bosnia_and_herzegovina: '1177,',
-          },
-          ' columns Current signatories, Type and Entry into Force',
-        ),
-        note: words(
-          '',
-          {
-            cefta: 'Central European Free Trade Agreement (CEFTA) 2006:',
-            efta_bosnia_and_herzegovina: 'EFTA - Bosnia and Herzegovina:',
-            eu_bosnia_and_herzegovina: 'EU - Bosnia and Herzegovina:',
-            turkey_bosnia_and_herzegovina: 'Türkiye - Bosnia and Herzegovina:',
-          },
-          ' free trade in goods.',
-        ),
-      },
+    agreements: joined(
+      by.abroad.agreements.wtoRta.of(
+        { cefta: 2007, efta_bosnia_and_herzegovina: 2015, turkey_bosnia_and_herzegovina: 2021 },
+        2026,
+        {
+          at: words(
+            'Export of all agreements, sheet 1, RTA ID ',
+            {
+              cefta: '4,',
+              efta_bosnia_and_herzegovina: '740,',
+              turkey_bosnia_and_herzegovina: '1177,',
+            },
+            ' columns Current signatories, Type and Entry into Force',
+          ),
+          note: words(
+            '',
+            {
+              cefta: 'Central European Free Trade Agreement (CEFTA) 2006:',
+              efta_bosnia_and_herzegovina: 'EFTA - Bosnia and Herzegovina:',
+              turkey_bosnia_and_herzegovina: 'Türkiye - Bosnia and Herzegovina:',
+            },
+            ' free trade in goods.',
+          ),
+        },
+      ),
+      by.abroad.agreements.ecTradeAgreements.of({ eu_bosnia_and_herzegovina: 2015 }, 2026),
     ),
   },
 
@@ -532,10 +528,94 @@ export const bosniaAndHerzegovina = countryModel({
           ),
         },
       ),
-      estimatedBy(method.sectorAccounts),
+      estimatedBy(method.foodFactories, method.sectorAccounts),
     ),
     paysEmployees: withRest(table.industries.paysEmployees.BIH, estimatedBy(method.kindPayGroup)),
     workForThemselves: table.industries.workForThemselves.BIH,
+    peopleInLarge: joined(
+      by.industries.peopleInLarge.of(
+        {
+          mining: 0.7737,
+          hotels: 0,
+          food_service: 0,
+          real_estate: 0,
+          legal_account: 0,
+          admin_support: 0.4306,
+          education: 0,
+          social_care: 0,
+          arts_sport: 0.4633,
+          personal_household: 0,
+        },
+        2024,
+        {
+          at: words(
+            'sbs_sc_ovw, BA, EMP_NR, ',
+            {
+              mining: 'B05 B06 B07 B08 B09,',
+              hotels: 'I55,',
+              food_service: 'I56,',
+              real_estate: 'L68,',
+              legal_account: 'M69,',
+              admin_support: 'N77 N78 N79 N80 N81 N82,',
+              education: 'P85,',
+              social_care: 'Q87 Q88,',
+              arts_sport: 'R90 R91 R92 R93,',
+              personal_household: 'S95 S96,',
+            },
+            ' GE250 over TOTAL, 2024',
+          ),
+          note: words('Companies with 250 people or ', {
+            personal_household: 'more. Clubs, unions and home help are not in the survey',
+            rest: 'more',
+          }),
+        },
+      ),
+      by.industries.peopleInLarge.of({ logistics: 0.6431 }, 2023, {
+        at: 'sbs_sc_ovw, BA, EMP_NR, H52 H53, GE250 over TOTAL, 2023',
+      }),
+    ),
+    salesOfLarge: joined(
+      by.industries.salesOfLarge.of(
+        {
+          mining: 0.6367,
+          hotels: 0,
+          food_service: 0,
+          real_estate: 0,
+          legal_account: 0,
+          admin_support: 0.2964,
+          education: 0,
+          social_care: 0,
+          arts_sport: 0.3446,
+          personal_household: 0,
+        },
+        2024,
+        {
+          at: words(
+            'sbs_sc_ovw, BA, NETTUR_MEUR, ',
+            {
+              mining: 'B05 B06 B07 B08 B09,',
+              hotels: 'I55,',
+              food_service: 'I56,',
+              real_estate: 'L68,',
+              legal_account: 'M69,',
+              admin_support: 'N77 N78 N79 N80 N81 N82,',
+              education: 'P85,',
+              social_care: 'Q87 Q88,',
+              arts_sport: 'R90 R91 R92 R93,',
+              personal_household: 'S95 S96,',
+            },
+            ' GE250 over TOTAL, 2024',
+          ),
+          note: words('Companies with 250 people or ', {
+            personal_household: 'more. Clubs, unions and home help are not in the survey',
+            rest: 'more',
+          }),
+        },
+      ),
+      by.industries.salesOfLarge.of({ logistics: 0.4027 }, 2023, {
+        at: 'sbs_sc_ovw, BA, NETTUR_MEUR, H52 H53, GE250 over TOTAL, 2023',
+      }),
+    ),
     workers: estimatedBy(method.sectorSplitOwn),
     soldToHouseholds: estimatedBy(method.fillMedian),
     soldAbroad: estimatedBy(method.fillMedian),
@@ -572,6 +652,8 @@ export const bosniaAndHerzegovina = countryModel({
     businessesClose: table.companies.businessesClose.BIH,
     businessesOpen: table.companies.businessesOpen.BIH,
     businessesLeftAfter1: table.companies.businessesLeftAfter1.BIH,
+    employersCloseBySize: estimatedBy(method.largeClosingElsewhere),
+    staffInClosingBySize: estimatedBy(method.largeClosingElsewhere),
   },
 
   farms: {

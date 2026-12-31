@@ -51,7 +51,7 @@ export const kingdomOfESwatini = countryModel({
     }),
     findWorkInAMonth: estimatedBy(method.jobFindingFromLongTerm),
     takePart: by.work.takePart.of(0.51961, 2025),
-    forTheState: by.work.forTheState.of(0.226529, 2025, {
+    forTheState: by.work.forTheState.workSurveys.of(0.226529, 2025, {
       at: 'EMP_TEMP_SEX_AGE_INS_NB_A; sex=SEX_T; survey BA:1672',
     }),
     selfEmployed: by.work.selfEmployed.of(0.300043, 2025),
@@ -418,44 +418,46 @@ export const kingdomOfESwatini = countryModel({
     ),
     countryOwnsAbroadIn: estimatedBy(method.currencySharesFilled),
     countryOwesAbroadIn: estimatedBy(method.currencySharesFilled),
-    agreements: by.abroad.agreements.wtoRta.of(
-      {
-        afcfta: 2019,
-        comesa: 1994,
-        efta_sacu: 2008,
-        eu_sadc: 2016,
-        mercosur_sacu: 2016,
-        sacu: 2004,
-        sadc: 2000,
-        uk_sacu_and_mozambique: 2021,
-      },
-      2026,
-      {
-        at: words(
-          'Export of all agreements, sheet 1, RTA ID ',
-          {
-            afcfta: '1086,',
-            comesa: '121,',
-            efta_sacu: '621,',
-            eu_sadc: '897,',
-            mercosur_sacu: '752,',
-            sacu: '7,',
-            sadc: '45,',
-            uk_sacu_and_mozambique: '1114,',
-          },
-          ' columns Current signatories, Type and Entry into Force',
-        ),
-        note: {
-          afcfta: 'African Continental Free Trade Area (AfCFTA): free trade in goods.',
-          comesa: 'Common Market for Eastern and Southern Africa (COMESA): a customs union.',
-          efta_sacu: 'EFTA - SACU: free trade in goods.',
-          eu_sadc: 'EU - SADC: free trade in goods.',
-          mercosur_sacu: 'MERCOSUR - SACU: lower customs on some goods.',
-          sacu: 'Southern African Customs Union (SACU): a customs union.',
-          sadc: 'Southern African Development Community (SADC): free trade in goods.',
-          uk_sacu_and_mozambique: 'United Kingdom - SACU and Mozambique: free trade in goods.',
+    agreements: joined(
+      by.abroad.agreements.wtoRta.of(
+        {
+          afcfta: 2019,
+          comesa: 1994,
+          efta_sacu: 2008,
+          mercosur_sacu: 2016,
+          sacu: 2004,
+          sadc: 2000,
         },
-      },
+        2026,
+        {
+          at: words(
+            'Export of all agreements, sheet 1, RTA ID ',
+            {
+              afcfta: '1086,',
+              comesa: '121,',
+              efta_sacu: '621,',
+              mercosur_sacu: '752,',
+              sacu: '7,',
+              sadc: '45,',
+            },
+            ' columns Current signatories, Type and Entry into Force',
+          ),
+          note: {
+            afcfta: 'African Continental Free Trade Area (AfCFTA): free trade in goods.',
+            comesa: 'Common Market for Eastern and Southern Africa (COMESA): a customs union.',
+            efta_sacu: 'EFTA - SACU: free trade in goods.',
+            mercosur_sacu: 'MERCOSUR - SACU: lower customs on some goods.',
+            sacu: 'Southern African Customs Union (SACU): a customs union.',
+            sadc: 'Southern African Development Community (SADC): free trade in goods.',
+          },
+        },
+      ),
+      by.abroad.agreements.ecTradeAgreements.of({ eu_sadc: 2016 }, 2026, {
+        note: note.inTradeAgreement89,
+      }),
+      by.abroad.agreements.ukPreferentialTariffs.of({ uk_sacu_and_mozambique: 2021 }, 2026, {
+        note: note.inTradeAgreement128,
+      }),
     ),
   },
 
@@ -534,7 +536,7 @@ export const kingdomOfESwatini = countryModel({
         },
         2024,
       ),
-      estimatedBy(method.sectorAccounts),
+      estimatedBy(method.foodFactories, method.sectorAccounts),
     ),
     paysEmployees: withRest(
       by.industries.paysEmployees.of({ mining: 0.1659, construction: 0.1902 }, 2024, {
@@ -582,6 +584,8 @@ export const kingdomOfESwatini = countryModel({
     borrowed: estimatedBy(method.fillMedian),
     profitTax: by.companies.profitTax.of(0.25, 2026),
     newCapitalTax: by.companies.newCapitalTax.of(0.21369, 2025),
+    employersCloseBySize: estimatedBy(method.largeClosingElsewhere),
+    staffInClosingBySize: estimatedBy(method.largeClosingElsewhere),
   },
 
   farms: {

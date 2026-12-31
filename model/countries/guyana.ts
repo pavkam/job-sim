@@ -56,7 +56,7 @@ export const guyana = countryModel({
     }),
     findWorkInAMonth: estimatedBy(method.jobFindingFromLongTerm),
     takePart: by.work.takePart.of(0.54455, 2025),
-    forTheState: by.work.forTheState.of(0.262585, 2024, {
+    forTheState: by.work.forTheState.workSurveys.of(0.262585, 2024, {
       at: 'EMP_TEMP_SEX_AGE_INS_NB_A; sex=SEX_T; survey BA:1214',
     }),
     selfEmployed: by.work.selfEmployed.of(0.273192, 2025),
@@ -410,27 +410,24 @@ export const guyana = countryModel({
     ),
     countryOwnsAbroadIn: estimatedBy(method.currencySharesFilled),
     countryOwesAbroadIn: estimatedBy(method.currencySharesFilled),
-    agreements: by.abroad.agreements.wtoRta.of(
-      { caricom: 1973, eu_cariforum_states: 2008, gstp: 1989, uk_cariforum_states: 2021 },
-      2026,
-      {
+    agreements: joined(
+      by.abroad.agreements.wtoRta.of({ caricom: 1973, gstp: 1989 }, 2026, {
         at: words(
           'Export of all agreements, sheet 1, RTA ID ',
-          {
-            caricom: '141,',
-            eu_cariforum_states: '605,',
-            gstp: '146,',
-            uk_cariforum_states: '1097,',
-          },
+          { caricom: '141,', gstp: '146,' },
           ' columns Current signatories, Type and Entry into Force',
         ),
         note: {
           caricom: 'Caribbean Community and Common Market (CARICOM): a customs union.',
-          eu_cariforum_states: 'EU - CARIFORUM States: free trade in goods.',
           gstp: 'Global System of Trade Preferences among Developing Countries (GSTP): lower customs on some goods.',
-          uk_cariforum_states: 'United Kingdom - CARIFORUM States: free trade in goods.',
         },
-      },
+      }),
+      by.abroad.agreements.ecTradeAgreements.of({ eu_cariforum_states: 2008 }, 2026, {
+        note: note.inTradeAgreement56,
+      }),
+      by.abroad.agreements.ukPreferentialTariffs.of({ uk_cariforum_states: 2021 }, 2026, {
+        note: note.inTradeAgreement125,
+      }),
     ),
   },
 
@@ -548,6 +545,8 @@ export const guyana = countryModel({
     borrowed: estimatedBy(method.fillMedian),
     profitTax: estimatedBy(method.fillMedian),
     newCapitalTax: estimatedBy(method.newCapitalTaxFill),
+    employersCloseBySize: estimatedBy(method.largeClosingElsewhere),
+    staffInClosingBySize: estimatedBy(method.largeClosingElsewhere),
   },
 
   farms: {

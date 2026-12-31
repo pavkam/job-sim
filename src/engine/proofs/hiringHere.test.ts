@@ -24,6 +24,8 @@ const hereOf = async (where: string) => {
   return { country, start, here: hiringHere(country, start, TAXONOMY.occupations, effects) };
 };
 
+const whole = TAXONOMY.sectors.map(() => 1);
+
 describe('hiring where customers wait, from the facts', () => {
   // Accounting: where pay takes all that a kind adds, one more person brings nothing.
   it('HI3 no kind hires for customers where pay takes all that it adds, and where a fact is missing nobody guesses', async () => {
@@ -68,7 +70,10 @@ describe('hiring where customers wait, from the facts', () => {
         for (let s = 0; s < count; s++) {
           hiring.took(s, { lost: 0, ofGroup: none, machineCost: 0, newJobs });
         }
-        hiring.news(Array.from({ length: count }, () => 1.05));
+        hiring.news(
+          Array.from({ length: count }, () => 1.05),
+          whole,
+        );
       }
       return hiring.wants(0, 1) / start.jobs[0]!;
     };
@@ -95,7 +100,10 @@ describe('hiring where customers wait, from the facts', () => {
       months: 60,
     });
     for (let month = 1; month <= 60; month++) {
-      hiring.news(Array.from({ length: count }, (_, s) => 1 + 0.03 * Math.sin(month / 9 + s)));
+      hiring.news(
+        Array.from({ length: count }, (_, s) => 1 + 0.03 * Math.sin(month / 9 + s)),
+        whole,
+      );
       GROUP_IDS.forEach((id, g) => {
         // Only half of those whom they want are found.
         const all = hiring.wants(g, 1) / 2;

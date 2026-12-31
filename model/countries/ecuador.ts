@@ -59,7 +59,7 @@ export const ecuador = countryModel({
     }),
     findWorkInAMonth: estimatedBy(method.jobFindingFromLongTerm),
     takePart: by.work.takePart.of(0.66148, 2025),
-    forTheState: by.work.forTheState.of(0.068416, 2025, {
+    forTheState: by.work.forTheState.workSurveys.of(0.068416, 2025, {
       at: 'EMP_TEMP_SEX_AGE_INS_NB_A; sex=SEX_T; survey BA:19',
     }),
     selfEmployed: by.work.selfEmployed.of(0.500454, 2025),
@@ -385,48 +385,50 @@ export const ecuador = countryModel({
     ),
     countryOwnsAbroadIn: estimatedBy(method.currencySharesFilled),
     countryOwesAbroadIn: estimatedBy(method.currencySharesFilled),
-    agreements: by.abroad.agreements.wtoRta.of(
-      {
-        andean_community: 1988,
-        china_ecuador: 2024,
-        ecuador_mexico: 1983,
-        efta_ecuador: 2020,
-        el_salvador_ecuador: 2017,
-        eu_colombia_ecuador_and_peru: 2017,
-        gstp: 1989,
-        laia: 1981,
-        uk_colombia_ecuador_and_peru: 2021,
-      },
-      2026,
-      {
-        at: words(
-          'Export of all agreements, sheet 1, RTA ID ',
-          {
-            andean_community: '127,',
-            china_ecuador: '1213,',
-            ecuador_mexico: '775,',
-            efta_ecuador: '971,',
-            el_salvador_ecuador: '1048,',
-            eu_colombia_ecuador_and_peru: '692,',
-            gstp: '146,',
-            laia: '135,',
-            uk_colombia_ecuador_and_peru: '1096,',
-          },
-          ' columns Current signatories, Type and Entry into Force',
-        ),
-        note: {
-          andean_community: 'Andean Community (CAN): a customs union.',
-          china_ecuador: 'China - Ecuador: free trade in goods.',
-          ecuador_mexico: 'Ecuador - Mexico: lower customs on some goods.',
-          efta_ecuador: 'EFTA - Ecuador: free trade in goods.',
-          el_salvador_ecuador: 'El Salvador - Ecuador: lower customs on some goods.',
-          eu_colombia_ecuador_and_peru: 'EU - Colombia, Ecuador and Peru: free trade in goods.',
-          gstp: 'Global System of Trade Preferences among Developing Countries (GSTP): lower customs on some goods.',
-          laia: 'Latin American Integration Association (LAIA): lower customs on some goods.',
-          uk_colombia_ecuador_and_peru:
-            'United Kingdom - Colombia, Ecuador and Peru: free trade in goods.',
+    agreements: joined(
+      by.abroad.agreements.wtoRta.of(
+        {
+          andean_community: 1988,
+          china_ecuador: 2024,
+          ecuador_mexico: 1983,
+          efta_ecuador: 2020,
+          el_salvador_ecuador: 2017,
+          gstp: 1989,
+          laia: 1981,
         },
-      },
+        2026,
+        {
+          at: words(
+            'Export of all agreements, sheet 1, RTA ID ',
+            {
+              andean_community: '127,',
+              china_ecuador: '1213,',
+              ecuador_mexico: '775,',
+              efta_ecuador: '971,',
+              el_salvador_ecuador: '1048,',
+              gstp: '146,',
+              laia: '135,',
+            },
+            ' columns Current signatories, Type and Entry into Force',
+          ),
+          note: {
+            andean_community: 'Andean Community (CAN): a customs union.',
+            china_ecuador: 'China - Ecuador: free trade in goods.',
+            ecuador_mexico: 'Ecuador - Mexico: lower customs on some goods.',
+            efta_ecuador: 'EFTA - Ecuador: free trade in goods.',
+            el_salvador_ecuador: 'El Salvador - Ecuador: lower customs on some goods.',
+            gstp: 'Global System of Trade Preferences among Developing Countries (GSTP): lower customs on some goods.',
+            laia: 'Latin American Integration Association (LAIA): lower customs on some goods.',
+          },
+        },
+      ),
+      by.abroad.agreements.ecTradeAgreements.of({ eu_colombia_ecuador_and_peru: 2017 }, 2026, {
+        at: 'Table "Agreements in place"; policy.trade.ec.europa.eu/eu-trade-relationships-country-and-region/countries-and-regions/andean-community_en, "has been provisionally applied since 1 January 2017"',
+        note: 'EU - Colombia, Ecuador and Peru: free trade in goods.',
+      }),
+      by.abroad.agreements.ukPreferentialTariffs.of({ uk_colombia_ecuador_and_peru: 2021 }, 2026, {
+        note: 'United Kingdom - Colombia, Ecuador and Peru: free trade in goods. Lower customs that began on 1 January 2021 are in the law since the evening before.',
+      }),
     ),
   },
 
@@ -535,7 +537,7 @@ export const ecuador = countryModel({
           ),
         },
       ),
-      estimatedBy(method.sectorAccounts),
+      estimatedBy(method.foodFactories, method.sectorAccounts),
     ),
     paysEmployees: withRest(
       by.industries.paysEmployees.of(
@@ -600,6 +602,8 @@ export const ecuador = countryModel({
     borrowed: estimatedBy(method.fillMedian),
     profitTax: estimatedBy(method.fillMedian),
     newCapitalTax: by.companies.newCapitalTax.of(0.18597, 2025),
+    employersCloseBySize: estimatedBy(method.largeClosingElsewhere),
+    staffInClosingBySize: estimatedBy(method.largeClosingElsewhere),
   },
 
   farms: {

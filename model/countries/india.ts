@@ -613,7 +613,7 @@ export const india = countryModel({
           },
         ),
       ),
-      estimatedBy(method.sectorSplit),
+      estimatedBy(method.foodFactories, method.sectorSplit),
     ),
     paysEmployees: withRest(table.industries.paysEmployees.IND, estimatedBy(method.kindPayGroup)),
     workForThemselves: table.industries.workForThemselves.IND,
@@ -666,6 +666,8 @@ export const india = countryModel({
     borrowed: estimatedBy(method.fillMedian),
     profitTax: by.companies.profitTax.of(0.2517, 2026),
     newCapitalTax: by.companies.newCapitalTax.of(0.23238, 2025),
+    employersCloseBySize: estimatedBy(method.largeClosingElsewhere),
+    staffInClosingBySize: estimatedBy(method.largeClosingElsewhere),
   },
 
   farms: {

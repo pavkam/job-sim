@@ -54,7 +54,7 @@ export const senegal = countryModel({
     }),
     findWorkInAMonth: estimatedBy(method.jobFindingFromLongTerm),
     takePart: by.work.takePart.of(0.44297, 2025),
-    forTheState: by.work.forTheState.of(0.074564, 2025, {
+    forTheState: by.work.forTheState.workSurveys.of(0.074564, 2025, {
       at: 'EMP_TEMP_SEX_AGE_INS_NB_A; sex=SEX_T; survey BA:13368',
     }),
     selfEmployed: by.work.selfEmployed.of(0.643835, 2025),
@@ -478,7 +478,10 @@ export const senegal = countryModel({
   },
 
   industries: {
-    valueAdded: withRest(table.industries.valueAdded.SEN, estimatedBy(method.sectorSplit)),
+    valueAdded: withRest(
+      table.industries.valueAdded.SEN,
+      estimatedBy(method.foodFactories, method.sectorSplit),
+    ),
     paysEmployees: withRest(table.industries.paysEmployees.SEN, estimatedBy(method.kindPayGroup)),
     workForThemselves: withRest(
       table.industries.workForThemselves.SEN,
@@ -514,6 +517,8 @@ export const senegal = countryModel({
     borrowed: estimatedBy(method.fillMedian),
     profitTax: by.companies.profitTax.of(0.3, 2026),
     newCapitalTax: by.companies.newCapitalTax.of(0.29916, 2025),
+    employersCloseBySize: estimatedBy(method.largeClosingElsewhere),
+    staffInClosingBySize: estimatedBy(method.largeClosingElsewhere),
   },
 
   farms: {

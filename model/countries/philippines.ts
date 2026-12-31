@@ -67,7 +67,7 @@ export const philippines = countryModel({
     }),
     findWorkInAMonth: estimatedBy(method.jobFindingFromLongTerm),
     takePart: by.work.takePart.of(0.60305, 2025),
-    forTheState: by.work.forTheState.of(0.094131, 2025, {
+    forTheState: by.work.forTheState.workSurveys.of(0.094131, 2025, {
       at: 'EMP_TEMP_SEX_AGE_INS_NB_A; sex=SEX_T; survey BA:629',
     }),
     selfEmployed: by.work.selfEmployed.of(0.360759, 2025),
@@ -673,6 +673,8 @@ export const philippines = countryModel({
         'The reform of 2021 writes section 34 anew and leaves the part on losses as it was',
       ),
     ),
+    employersCloseBySize: estimatedBy(method.largeClosingElsewhere),
+    staffInClosingBySize: estimatedBy(method.largeClosingElsewhere),
   },
 
   farms: {

@@ -15,6 +15,8 @@ import {
 import type { Book } from './book';
 import { takes } from './choice';
 import { informalBooks } from './informal';
+import type { GroupPay } from './groupPay';
+import type { WhereNow } from './kindPayNow';
 import type { HiringHere } from './hiringHere';
 import { beginHiringNow } from './hiringNow';
 import { Ledger } from './ledger';
@@ -83,6 +85,8 @@ export interface LabourInput {
   readonly payTaxHigher: (month: number) => number;
   /** In which kinds of business one more person pays. Without it more customers bring as few people as fewer customers cost. */
   readonly hiring?: HiringHere | undefined;
+  /** What each group is paid by its kinds of work. Without it one curve says so for all, by how many are out of work. */
+  readonly payOfWork?: GroupPay | undefined;
 }
 
 export function beginLabour(input: LabourInput) {
@@ -498,10 +502,20 @@ export function beginLabour(input: LabourInput) {
   const looking = zeros();
   const stillLooking = zeros();
   const applicants = zeros();
-  /** For who reads the run (payBeside.ts): who looks for work at the start of a month, by their old group, and the places filled in it. */
+  /** Who looks where: as in normal times, and with pay by kind of work as that rule says, month by month. */
+  let where: readonly (readonly number[])[] = start.looks;
+  /** Of what changes hands as in normal times, how much more or less than on average there is for each who looks there. */
+  const turnsOver = zeros().fill(1);
+  const byMonth = (): Float64Array[] => GROUP_IDS.map(() => new Float64Array(months + 1));
+  /**
+   * For who reads the run (payBeside.ts): who looks for work at the start of a month, by their old group, and the places filled in it. Then who
+   * came into a group from the pool of others, less who left it: as the run moved them, and as pay by kind of work counted on.
+   */
   const market = {
-    seeking: GROUP_IDS.map(() => new Float64Array(months + 1)),
-    filled: GROUP_IDS.map(() => new Float64Array(months + 1)),
+    seeking: byMonth(),
+    filled: byMonth(),
+    cameIn: byMonth(),
+    cameInByPay: byMonth(),
   };
   const fromPool = zeros();
   const payOfNew = zeros();
@@ -510,6 +524,8 @@ export function beginLabour(input: LabourInput) {
   const returningPart = zeros();
   const drawnPart = zeros();
   const pushedOut = zeros();
+  /** Of those who were to go from a group to new work this month, the part that did. */
+  const wentFrom = zeros();
   const hired = Array.from({ length: GROUPS }, zeros);
   const spendingLost = zeros();
   const onBenefits = zeros();
@@ -622,7 +638,7 @@ export function beginLabour(input: LabourInput) {
       followSales[s] = input.jobsPerSales(s, monthsDown[s]!);
     }
     doors?.step(month, jobSales, left);
-    hiring?.news(jobSales);
+    hiring?.news(jobSales, left);
     for (let g = 0; g < GROUPS; g++) {
       let demand = 0;
       /** Of the jobs that places with closed doors took along, less those of new places. */
@@ -680,6 +696,58 @@ export function beginLabour(input: LabourInput) {
     }
   }
 
+  /** What changes hands in a group as in normal times. */
+  const usualTurnover = (h: number): number =>
+    (finding * unemployed0 * effort * jobs[h]!) / working0;
+
+  /** Places filled in a group when so many look there: those that came back, and those that are new. */
+  function takenUp(h: number, applying: number, beforeShock: number) {
+    const looks = finding * (effort * fit * applying + informal[h]!);
+    const back = Math.min(vacancies[h]!, looks);
+    const rest = Math.max(0, looks + finding * beforeShock - back);
+    return { back, drawn: Math.min(open[h]!, rest) };
+  }
+
+  /** Where people look goes by what work pays, and pay by who looks. Both are settled before anybody is hired. */
+  function meetPay(rule: GroupPay, month: number, stillBefore: number): readonly number[] {
+    const applying = (pool: WhereNow['pool'], h: number): number =>
+      pool.reduce((sum, row, g) => sum + looking[g]! * row[h]!, 0);
+    const met = rule.meet(month, {
+      pool: Array.from(looking),
+      atHome: Array.from(informal),
+      before: stillBefore,
+      filled: ({ pool, before: calm }) => {
+        const taken = GROUP_IDS.map((_, h) => {
+          const here = applying(pool, h);
+          const { back, drawn } = takenUp(h, here, calm[h]!);
+          const usual = usualTurnover(h);
+          // As fillOpenings and findWork share them out: what came back goes to who lost work, what is usual to nobody with informal work.
+          const each = (of: number, among: number): number => (among > 0 ? of / among : 0);
+          const toAll = each(drawn, here + informal[h]! + calm[h]!) + each(usual, here + calm[h]!);
+          return {
+            all: back + drawn + usual,
+            pool: here * (each(back, here + informal[h]!) + toAll),
+            before: calm[h]! * toAll,
+          };
+        });
+        return {
+          all: taken.map(one => one.all),
+          pool: taken.map(one => one.pool),
+          before: taken.map(one => one.before),
+        };
+      },
+      jobs,
+    });
+    where = met.pool;
+    const all = sumOf(looking) + stillBefore;
+    const working = sumOf(jobs);
+    for (let h = 0; h < GROUPS; h++) {
+      const there = applying(where, h) + met.before[h]!;
+      turnsOver[h] = there > 0 && working > 0 ? (jobs[h]! / working) * (all / there) : 0;
+    }
+    return met.before;
+  }
+
   /** Who applies where, and how many openings are filled from which side. Returns the chance that someone else's place comes free. */
   function fillOpenings(month: number): number {
     applicants.fill(0);
@@ -689,29 +757,28 @@ export function beginLabour(input: LabourInput) {
         count += covered[d]! + others[d]!;
       }
       looking[g] = count;
+    }
+    const stillBefore = allBefore();
+    const calm = input.payOfWork && meetPay(input.payOfWork, month, stillBefore);
+    for (let g = 0; g < GROUPS; g++) {
       for (let h = 0; h < GROUPS; h++) {
-        applicants[h]! += count * start.looks[g]![h]!;
+        applicants[h]! += looking[g]! * where[g]![h]!;
       }
     }
     const allLooking = sumOf(looking);
-    const stillBefore = allBefore();
     // In normal times as many people leave jobs as find them. Those out of work share these openings.
     const turnover =
       allLooking + stillBefore > 0
         ? (finding * unemployed0 * (sumOf(jobs) / working0)) / (allLooking + stillBefore)
         : 0;
     for (let h = 0; h < GROUPS; h++) {
-      const beforeShock = (stillBefore * jobs0[h]!) / working0;
+      const beforeShock = calm ? calm[h]! : (stillBefore * jobs0[h]!) / working0;
       // Who took informal work would rather have one of these jobs, in their own group.
       const shocked = applicants[h]! + informal[h]!;
-      const looks = finding * (effort * fit * applicants[h]! + informal[h]!);
-      const back = Math.min(vacancies[h]!, looks);
-      const rest = Math.max(0, looks + finding * beforeShock - back);
-      const drawn = Math.min(open[h]!, rest);
+      const { back, drawn } = takenUp(h, applicants[h]!, beforeShock);
       market.seeking[h]![month] = looking[h]! + informal[h]! + beforeShock;
       // What changes hands as in normal times comes on top of what is new.
-      market.filled[h]![month] =
-        back + drawn + (finding * unemployed0 * effort * jobs[h]!) / working0;
+      market.filled[h]![month] = back + drawn + usualTurnover(h);
       const everyone = shocked + beforeShock;
       const partPool = everyone > 0 ? applicants[h]! / everyone : 0;
       const partInformal = everyone > 0 ? informal[h]! / everyone : 0;
@@ -735,8 +802,9 @@ export function beginLabour(input: LabourInput) {
   }
 
   /** People find work, or trade places with someone in normal turnover. */
-  function findWork(turnover: number): void {
+  function findWork(month: number, turnover: number): void {
     pushedOut.fill(0);
+    wentFrom.fill(1);
     for (let g = 0; g < GROUPS; g++) {
       if (looking[g]! <= 0) {
         continue;
@@ -744,12 +812,16 @@ export function beginLabour(input: LabourInput) {
       const row = hired[g]!;
       let wanted = 0;
       for (let h = 0; h < GROUPS; h++) {
-        const look = looking[g]! * start.looks[g]![h]!;
+        const look = looking[g]! * where[g]![h]!;
         row[h] = applicants[h]! > 0 ? (fromPool[h]! * look) / applicants[h]! : 0;
         wanted += row[h]!;
       }
-      const cross = looking[g]! * turnover * (1 - start.looks[g]![g]!);
-      const own = looking[g]! * turnover * start.looks[g]![g]!;
+      const cross = input.payOfWork
+        ? looking[g]! *
+          turnover *
+          where[g]!.reduce((sum, part, h) => (h === g ? sum : sum + part * turnsOver[h]!), 0)
+        : looking[g]! * turnover * (1 - where[g]![g]!);
+      const own = looking[g]! * turnover * where[g]![g]! * turnsOver[g]!;
       let weight = 0;
       for (let d = 0; d < BINS; d++) {
         weight += (covered[g * BINS + d]! + others[g * BINS + d]!) * chance[d]!;
@@ -784,13 +856,18 @@ export function beginLabour(input: LabourInput) {
       ledger.add(GROUP_IDS[g]!, 'benefits', backOnBenefits);
 
       const fits = wanted + cross > 0 ? gone / (wanted + cross) : 0;
+      wentFrom[g] = fits;
       const onPay = gone > 0 ? goneOnBenefits / gone : 0;
       for (let h = 0; h < GROUPS; h++) {
         const found = row[h]! * fits;
-        const swapped = h === g ? 0 : looking[g]! * turnover * start.looks[g]![h]! * fits;
+        const swapped = h === g ? 0 : looking[g]! * turnover * where[g]![h]! * turnsOver[h]! * fits;
         ledger.add('benefits', GROUP_IDS[h]!, (found + swapped) * onPay);
         ledger.add('noIncome', GROUP_IDS[h]!, (found + swapped) * (1 - onPay));
         pushedOut[h]! += swapped;
+        if (h !== g) {
+          market.cameIn[h]![month]! += found + swapped;
+          market.cameIn[g]![month]! -= found + swapped;
+        }
         const drawn = found * drawnPart[h]!;
         takeNewJobs(h, drawn, payOfNew[h]!);
         const usual = found - drawn;
@@ -800,6 +877,9 @@ export function beginLabour(input: LabourInput) {
     for (let h = 0; h < GROUPS; h++) {
       putOut(h, pushedOut[h]!);
     }
+    input.payOfWork?.settle(Array.from(wentFrom)).forEach((came, h) => {
+      market.cameInByPay[h]![month] = came;
+    });
   }
 
   /** How many more people look for a job than in normal times. */
@@ -1361,7 +1441,18 @@ export function beginLabour(input: LabourInput) {
     return (rate / rate0) ** e.wageCurve;
   }
 
-  function movePay(): void {
+  function movePay(month: number): void {
+    if (input.payOfWork) {
+      const now = input.payOfWork.pay(month, jobs);
+      let [all, paid] = [0, 0];
+      for (let h = 0; h < GROUPS; h++) {
+        wage[h] = now[h]!;
+        all += payMass[h]!;
+        paid += payMass[h]! * now[h]!;
+      }
+      wageOverall = all > 0 ? paid / all : 1;
+      return;
+    }
     const seekingAll = sumOf(applicants) + e.informalLooking * sumOf(informal) + allBefore();
     wageOverall += payStep(
       wageOverall,

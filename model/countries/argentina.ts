@@ -54,7 +54,7 @@ export const argentina = countryModel({
     }),
     findWorkInAMonth: estimatedBy(method.jobFindingFromLongTerm),
     takePart: by.work.takePart.of(0.62222, 2025),
-    forTheState: by.work.forTheState.of(0.158383, 2025, {
+    forTheState: by.work.forTheState.workSurveys.of(0.158383, 2025, {
       at: 'EMP_TEMP_SEX_AGE_INS_NB_A; sex=SEX_T; survey BA:150',
     }),
     selfEmployed: by.work.selfEmployed.of(0.278593, 2025),
@@ -584,6 +584,7 @@ export const argentina = countryModel({
   companies: {
     debt: by.companies.debt.of(0.1862, 2024),
     bankLoans: estimatedBy(method.bankLoansCompaniesCredit),
+    bankLoansOfSmall: by.companies.bankLoansOfSmall.of(0.4367, 2025),
     loanRate: by.companies.loanRate.wbLendingRate.of(0.4602, 2025, {
       note: note.lendingRateCompanies2,
     }),
@@ -609,6 +610,8 @@ export const argentina = countryModel({
     borrowed: estimatedBy(method.fillMedian),
     profitTax: by.companies.profitTax.of(0.35, 2026),
     newCapitalTax: by.companies.newCapitalTax.of(0.26688, 2025),
+    employersCloseBySize: estimatedBy(method.largeClosingElsewhere),
+    staffInClosingBySize: estimatedBy(method.largeClosingElsewhere),
     leaseYears: estimatedBy(method.leaseByLaw),
   },
 

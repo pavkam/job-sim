@@ -54,8 +54,12 @@ export const germany = countryModel({
     findWorkInAMonth: by.work.findWorkInAMonth.of(0.0931, 2026, {
       at: 'Eurostat lfsi_long_q, wstatus=UNE_EMP, unit=PC_UNE, s_adj=SA, sex=T, mean of last 4 quarters (quarterly 25.4%)',
     }),
+    placeStaysEmpty: by.work.placeStaysEmpty.of(2.28, 2026, {
+      at: 'jvs_q_r21, JOBVAC, NACE A-T, NSA, over lfsi_sta_q, THS, Y15-74, NSA, divided by 3; mean of 43 quarters, 2015 to 2026',
+      note: '1.85 months in 2015, the shortest year, and 2.88 in 2022, the longest. Open places in all kinds of business.',
+    }),
     takePart: by.work.takePart.of(0.61139, 2025),
-    forTheState: estimatedBy(method.fillClusterMedian),
+    forTheState: by.work.forTheState.oecdPeopleBySector.of(0.1222, 2025),
     selfEmployed: by.work.selfEmployed.of(0.084456, 2025),
     informal: by.work.informal.of(0.03949, 2022, {
       at: 'EMP_NIFL_SEX_RT_A; sex=SEX_T; survey BB:5863',
@@ -174,6 +178,7 @@ export const germany = countryModel({
       },
       2025,
     ),
+    stateByIsic: estimatedBy(method.stateEmploysAccounts),
     byIsic: table.jobs.byIsic.DEU,
     payShare: estimatedBy(method.payShareByGroup),
     gdpShare: estimatedBy(method.gdpShareByGroup),
@@ -643,43 +648,50 @@ export const germany = countryModel({
     ),
     paysEmployees: withRest(table.industries.paysEmployees.DEU, estimatedBy(method.kindPayGroup)),
     workForThemselves: withRest(
-      by.industries.workForThemselves.of(
-        {
-          agri: 0.4034,
-          mining: 0,
-          utilities: 0,
-          construction: 0.147,
-          info_comms: 0.09628,
-          real_estate: 0.1955,
-          admin_support: 0.1044,
-          public_admin: 0,
-          education: 0.05651,
-          arts_sport: 0.2464,
-          personal_household: 0.1867,
-        },
-        2025,
-        {
-          at: words(
-            'EMP_TEMP_SEX_STE_ECO_NB_A; sex=SEX_T; STE_AGGREGATE_SLF over SLF and EES, ISIC rev. 4 ',
-            {
-              agri: 'A,',
-              mining: 'B,',
-              utilities: 'D E,',
-              construction: 'F,',
-              info_comms: 'J,',
-              real_estate: 'L,',
-              admin_support: 'N,',
-              public_admin: 'O,',
-              education: 'P,',
-              arts_sport: 'R,',
-              personal_household: 'S T,',
-            },
-            ' 2025',
-          ),
-        },
+      joined(
+        by.industries.workForThemselves.ilostatStatusKind.of(
+          {
+            agri: 0.4034,
+            construction: 0.147,
+            info_comms: 0.09628,
+            real_estate: 0.1955,
+            admin_support: 0.1044,
+            education: 0.05651,
+            arts_sport: 0.2464,
+          },
+          2025,
+          {
+            at: words(
+              'EMP_TEMP_SEX_STE_ECO_NB_A; sex=SEX_T; STE_AGGREGATE_SLF over SLF and EES, ISIC rev. 4 ',
+              {
+                agri: 'A,',
+                construction: 'F,',
+                info_comms: 'J,',
+                real_estate: 'L,',
+                admin_support: 'N,',
+                education: 'P,',
+                arts_sport: 'R,',
+              },
+              ' 2025',
+            ),
+          },
+        ),
+        by.industries.workForThemselves.ilostatStatusKindStatusByRest.of(
+          { mining: 0.0281, utilities: 0.01669, public_admin: 0, personal_household: 0.1915 },
+          2025,
+          {
+            at: words(
+              'EMP_TEMP_SEX_STE_ECO_NB_A; sex=SEX_T; STE_AGGREGATE_SLF over SLF and EES, ISIC rev. 4 ',
+              { mining: 'B,', utilities: 'D E,', public_admin: 'O,', personal_household: 'S T,' },
+              ' 2025',
+            ),
+          },
+        ),
       ),
       estimatedBy(method.kindPayGroup),
     ),
+    peopleInLarge: table.industries.peopleInLarge.DEU,
+    salesOfLarge: table.industries.salesOfLarge.DEU,
     workers: estimatedBy(method.sectorSplitOwn),
     buysFrom: table.industries.buysFrom.DEU,
     soldToHouseholds: table.industries.soldToHouseholds.DEU,
@@ -703,6 +715,7 @@ export const germany = countryModel({
       at: 'ECB BSI.M.DE.N.A.A20.A.1.U2.2240.Z01.E, loans to companies by banks, December 2025, over GDP (Eurostat nama_10_gdp, B1GQ, CP_MEUR)',
     }),
     bankLoansWithMovingRate: estimatedBy(method.loansMovingRate),
+    bankLoansOfSmall: by.companies.bankLoansOfSmall.of(0.7005, 2025),
     loanRate: by.companies.loanRate.ecbMirCompanies.of(0.0385, 2025, {
       at: 'ECB MIR.M.DE.B.A2I.AM.R.A.2240.EUR.N, cost of borrowing for corporations, new business, mean of 12 months of 2025',
     }),
@@ -748,6 +761,20 @@ export const germany = countryModel({
     businessesLeftAfter3: table.companies.businessesLeftAfter3.DEU,
     businessesLeftAfter5: table.companies.businessesLeftAfter5.DEU,
     employersClose: table.companies.employersClose.DEU,
+    employersCloseBySize: withRest(
+      by.companies.employersCloseBySize.of(
+        { '1_4': 0.08911, '5_9': 0.01283, '10_plus': 0.004727, all: 0.05851 },
+        2023,
+      ),
+      estimatedBy(method.largeClosingElsewhere),
+    ),
+    staffInClosingBySize: withRest(
+      by.companies.staffInClosingBySize.of(
+        { '1_4': 0.06309, '5_9': 0.01244, '10_plus': 0.001263, all: 0.008094 },
+        2023,
+      ),
+      estimatedBy(method.largeClosingElsewhere),
+    ),
     employersOpen: table.companies.employersOpen.DEU,
     employersLeftAfter1: table.companies.employersLeftAfter1.DEU,
     employersLeftAfter3: table.companies.employersLeftAfter3.DEU,

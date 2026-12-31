@@ -55,8 +55,12 @@ export const ireland = countryModel({
     findWorkInAMonth: by.work.findWorkInAMonth.of(0.1251, 2026, {
       at: 'Eurostat lfsi_long_q, wstatus=UNE_EMP, unit=PC_UNE, s_adj=SA, sex=T, mean of last 4 quarters (quarterly 33%)',
     }),
+    placeStaysEmpty: by.work.placeStaysEmpty.of(0.629, 2026, {
+      at: 'jvs_q_r21, JOBVAC, NACE B-T, NSA, over lfsi_sta_q, THS, Y15-74, NSA, divided by 3; mean of 47 quarters, 2015 to 2026',
+      note: '0.523 months in 2018, the shortest year, and 0.769 in 2026, the longest. Open places in all kinds of business but farms.',
+    }),
     takePart: by.work.takePart.of(0.65482, 2025),
-    forTheState: estimatedBy(method.fillClusterMedian),
+    forTheState: by.work.forTheState.oecdPeopleBySector.of(0.2054, 2025),
     selfEmployed: by.work.selfEmployed.of(0.136779, 2025),
     informal: by.work.informal.of(0.03419, 2025, {
       at: 'EMP_NIFL_SEX_RT_A; sex=SEX_T; survey BB:3073',
@@ -181,6 +185,7 @@ export const ireland = countryModel({
       },
       2025,
     ),
+    stateByIsic: estimatedBy(method.stateEmploysAccounts),
     byIsic: table.jobs.byIsic.IRL,
     payShare: estimatedBy(method.payShareByGroup),
     gdpShare: estimatedBy(method.gdpShareByGroup),
@@ -550,20 +555,17 @@ export const ireland = countryModel({
           ),
         },
       ),
-      estimatedBy(method.sectorAccounts),
+      estimatedBy(method.sectorAccounts, method.foodFactories),
     ),
     paysEmployees: withRest(table.industries.paysEmployees.IRL, estimatedBy(method.kindPayGroup)),
     workForThemselves: withRest(
       joined(
-        by.industries.workForThemselves.of(
+        by.industries.workForThemselves.ilostatStatusKind.of(
           {
             agri: 0.719,
-            utilities: 0,
             construction: 0.2994,
             info_comms: 0.1007,
-            real_estate: 0,
             admin_support: 0.1413,
-            public_admin: 0,
             education: 0.04085,
             arts_sport: 0.2535,
             personal_household: 0.3335,
@@ -574,12 +576,9 @@ export const ireland = countryModel({
               'EMP_TEMP_SEX_STE_ECO_NB_A; sex=SEX_T; STE_AGGREGATE_SLF over SLF and EES, ISIC rev. 4 ',
               {
                 agri: 'A,',
-                utilities: 'D E,',
                 construction: 'F,',
                 info_comms: 'J,',
-                real_estate: 'L,',
                 admin_support: 'N,',
-                public_admin: 'O,',
                 education: 'P,',
                 arts_sport: 'R,',
                 personal_household: 'S,',
@@ -588,12 +587,23 @@ export const ireland = countryModel({
             ),
           },
         ),
-        by.industries.workForThemselves.of({ mining: 0 }, 2024, {
-          at: 'EMP_TEMP_SEX_STE_ECO_NB_A; sex=SEX_T; STE_AGGREGATE_SLF over SLF and EES, ISIC rev. 4 B, 2024',
-        }),
+        by.industries.workForThemselves.ilostatStatusKindStatusByRest.of({ mining: 0.02863 }, 2024),
+        by.industries.workForThemselves.ilostatStatusKindStatusByRest.of(
+          { utilities: 0.05052, real_estate: 0.3225, public_admin: 0.01122 },
+          2025,
+          {
+            at: words(
+              'EMP_TEMP_SEX_STE_ECO_NB_A; sex=SEX_T; STE_AGGREGATE_SLF over SLF and EES, ISIC rev. 4 ',
+              { utilities: 'D E,', real_estate: 'L,', public_admin: 'O,' },
+              ' 2025',
+            ),
+          },
+        ),
       ),
       estimatedBy(method.kindPayGroup),
     ),
+    peopleInLarge: table.industries.peopleInLarge.IRL,
+    salesOfLarge: table.industries.salesOfLarge.IRL,
     workers: estimatedBy(method.sectorSplitOwn),
     buysFrom: table.industries.buysFrom.IRL,
     soldToHouseholds: table.industries.soldToHouseholds.IRL,
@@ -615,6 +625,7 @@ export const ireland = countryModel({
     bankLoans: by.companies.bankLoans.of(0.095, 2025, {
       at: 'ECB BSI.M.IE.N.A.A20.A.1.U2.2240.Z01.E, loans to companies by banks, December 2025, over GDP (Eurostat nama_10_gdp, B1GQ, CP_MEUR)',
     }),
+    bankLoansOfSmall: by.companies.bankLoansOfSmall.of(0.4484, 2025),
     loanRate: by.companies.loanRate.ecbMirCompanies.of(0.048, 2025, {
       at: 'ECB MIR.M.IE.B.A2I.AM.R.A.2240.EUR.N, cost of borrowing for corporations, new business, mean of 12 months of 2025',
     }),
@@ -648,6 +659,20 @@ export const ireland = countryModel({
     businessesLeftAfter1: table.companies.businessesLeftAfter1.IRL,
     businessesLeftAfter3: table.companies.businessesLeftAfter3.IRL,
     employersClose: table.companies.employersClose.IRL,
+    employersCloseBySize: withRest(
+      by.companies.employersCloseBySize.of(
+        { '1_4': 0.1048, '5_9': 0.02744, '10_plus': 0.01159, all: 0.08376 },
+        2023,
+      ),
+      estimatedBy(method.largeClosingElsewhere),
+    ),
+    staffInClosingBySize: withRest(
+      by.companies.staffInClosingBySize.of(
+        { '1_4': 0.09361, '5_9': 0.02734, '10_plus': 0.004464, all: 0.01821 },
+        2023,
+      ),
+      estimatedBy(method.largeClosingElsewhere),
+    ),
     employersOpen: table.companies.employersOpen.IRL,
     employersLeftAfter1: table.companies.employersLeftAfter1.IRL,
     employersLeftAfter3: table.companies.employersLeftAfter3.IRL,

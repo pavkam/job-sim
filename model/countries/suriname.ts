@@ -58,7 +58,7 @@ export const suriname = countryModel({
     }),
     findWorkInAMonth: estimatedBy(method.jobFindingFromLongTerm),
     takePart: by.work.takePart.of(0.5485, 2025),
-    forTheState: by.work.forTheState.of(0.273146, 2022, {
+    forTheState: by.work.forTheState.workSurveys.of(0.273146, 2022, {
       at: 'EMP_TEMP_SEX_AGE_INS_NB_A; sex=SEX_T; survey BB:15691',
     }),
     selfEmployed: by.work.selfEmployed.of(0.230908, 2025),
@@ -449,9 +449,14 @@ export const suriname = countryModel({
     ),
     countryOwnsAbroadIn: estimatedBy(method.currencySharesFilled),
     countryOwesAbroadIn: estimatedBy(method.currencySharesFilled),
-    agreements: by.abroad.agreements.wtoRta.of(
-      { caricom: 1995, eu_cariforum_states: 2008, uk_cariforum_states: 2021 },
-      2026,
+    agreements: joined(
+      by.abroad.agreements.wtoRta.of({ caricom: 1995 }, 2026),
+      by.abroad.agreements.ecTradeAgreements.of({ eu_cariforum_states: 2008 }, 2026, {
+        note: note.inTradeAgreement56,
+      }),
+      by.abroad.agreements.ukPreferentialTariffs.of({ uk_cariforum_states: 2021 }, 2026, {
+        note: note.inTradeAgreement125,
+      }),
     ),
   },
 
@@ -582,6 +587,8 @@ export const suriname = countryModel({
     borrowed: estimatedBy(method.fillMedian),
     profitTax: estimatedBy(method.fillMedian),
     newCapitalTax: estimatedBy(method.newCapitalTaxFill),
+    employersCloseBySize: estimatedBy(method.largeClosingElsewhere),
+    staffInClosingBySize: estimatedBy(method.largeClosingElsewhere),
   },
 
   farms: {

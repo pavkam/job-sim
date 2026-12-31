@@ -69,7 +69,7 @@ export const angola = countryModel({
     }),
     findWorkInAMonth: estimatedBy(method.jobFindingFromLongTerm),
     takePart: by.work.takePart.of(0.75117, 2025),
-    forTheState: by.work.forTheState.of(0.07473, 2025, {
+    forTheState: by.work.forTheState.workSurveys.of(0.07473, 2025, {
       at: 'EMP_TEMP_SEX_AGE_INS_NB_A; sex=SEX_T; survey BA:13951',
     }),
     selfEmployed: by.work.selfEmployed.of(0.730173, 2025),
@@ -544,6 +544,8 @@ export const angola = countryModel({
     borrowed: estimatedBy(method.fillMedian),
     profitTax: by.companies.profitTax.of(0.25, 2026),
     newCapitalTax: by.companies.newCapitalTax.of(0.21618, 2025),
+    employersCloseBySize: estimatedBy(method.largeClosingElsewhere),
+    staffInClosingBySize: estimatedBy(method.largeClosingElsewhere),
   },
 
   farms: {

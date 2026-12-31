@@ -1,6 +1,6 @@
 /** Who is wanted for more customers, what they make, and when hiring pays (../model/staffing.ts). Equations: docs/model/equations.md. */
 import { describe, expect, it } from 'vitest';
-import { hiringPays, jobsEnd, staffingOf } from '../model/staffing';
+import { hiringPays, jobsEnd, staffingOf, waitingFor } from '../model/staffing';
 import { random } from '../random';
 
 const SEED = 1404;
@@ -59,6 +59,44 @@ describe('who is wanted for more customers, and what they make', () => {
     for (const { place, seen } of CASES) {
       const gone = place.lost * (1 - place.kept);
       expect(off(staffingOf(place).canMake, 1 - gone), seen).toBeLessThan(1e-12);
+    }
+  });
+});
+
+describe('which customers wait for somebody to be hired', () => {
+  // Accounting: where places are counted, whoever is left and whoever is hired make together just what is asked for.
+  it('ST7 where places are counted, those who are left and those who are hired serve every customer', () => {
+    for (const { place, customers, seen } of CASES) {
+      const staffing = staffingOf(place);
+      const counted = 1 + customers;
+      const waiting = waitingFor(staffing, { counted, newJobs: 0, places: true });
+      const made = staffing.canMake + staffing.makes(staffing.wants(waiting));
+      expect(off(made, counted), seen).toBeLessThan(1e-12);
+    }
+  });
+
+  // Identity: the rule for places says how many more people what they sell brings (openDoors.ts). Where the output went with the jobs both
+  // have to say the same, or a run with both would count some customers twice or not at all.
+  it('ST8 where nothing is kept, as many are wanted as by the rule for places that close', () => {
+    for (const { place, customers, seen } of CASES) {
+      const left = 1 - place.lost;
+      const staffing = staffingOf({ ...place, kept: 0 });
+      const waiting = waitingFor(staffing, { counted: left + customers, newJobs: 0, places: true });
+      const byPlaces = left * (1 - place.withDoors) * ((left + customers) / left - 1);
+      expect(off(staffing.wants(waiting), byPlaces), seen).toBeLessThan(1e-12);
+    }
+  });
+
+  // Accounting: a customer is served once. And up to the start they wait for a new place where places aren't counted.
+  it('ST9 nobody waits whom people in new jobs serve, nor for a place that nobody counts', () => {
+    for (const { place, customers, seen } of CASES) {
+      const staffing = staffingOf(place);
+      const { canMake } = staffing;
+      const all = { counted: canMake + customers, newJobs: customers, places: true };
+      expect(waitingFor(staffing, all), seen).toBeLessThan(1e-12);
+      expect(waitingFor(staffing, { counted: 1, newJobs: 0, places: false }), seen).toBe(0);
+      const beyond = waitingFor(staffing, { counted: 1 + customers, newJobs: 0, places: false });
+      expect(off(beyond, customers), seen).toBeLessThan(1e-12);
     }
   });
 });

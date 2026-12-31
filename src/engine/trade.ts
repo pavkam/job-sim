@@ -53,17 +53,48 @@ function whoBuys(traders: readonly Trader[]): { sold: Float64Array[]; bought: nu
   return { sold, bought };
 }
 
-export function linkTrade(traders: readonly Trader[]): PassOn {
+/**
+ * Only the first `runs` traders say what they no longer buy. Of the others each does as those do on average, by what they import, the
+ * seller left out: no country is its own customer.
+ */
+export function linkTrade(
+  traders: readonly Trader[],
+  runs = traders.length,
+): PassOn & { readonly known: readonly number[] } {
   const { sold, bought } = whoBuys(traders);
-  return importsLost => {
-    const perDollar = traders.map(({ imports }, buyer) =>
-      bought[buyer]! > 0 ? (importsLost[buyer]! * Math.max(0, imports)) / bought[buyer]! : 0,
+  const told = traders.slice(0, runs);
+  const buys = told.map(({ imports }) => Math.max(0, imports));
+  const all = buys.reduce((a, b) => a + b, 0);
+  /** What each seller sells to those who don't say, in dollars that they import. */
+  const toOthers = told.map((_, seller) =>
+    traders.reduce(
+      (sum, { imports }, buyer) =>
+        buyer >= runs && bought[buyer]! > 0
+          ? sum + (sold[seller]![buyer]! * Math.max(0, imports)) / bought[buyer]!
+          : sum,
+      0,
+    ),
+  );
+  const passOn: PassOn = importsLost => {
+    const perDollar = buys.map((imports, buyer) =>
+      bought[buyer]! > 0 ? (importsLost[buyer]! * imports) / bought[buyer]! : 0,
     );
-    return traders.map(({ exports }, seller) => {
-      const lost = sold[seller]!.reduce((sum, value, buyer) => sum + value * perDollar[buyer]!, 0);
+    const allLost = buys.reduce((sum, imports, buyer) => sum + imports * importsLost[buyer]!, 0);
+    return told.map(({ exports }, seller) => {
+      let lost = perDollar.reduce((sum, one, buyer) => sum + sold[seller]![buyer]! * one, 0);
+      const without = all - buys[seller]!;
+      if (runs < traders.length && without > 0) {
+        lost += (toOthers[seller]! * (allLost - buys[seller]! * importsLost[seller]!)) / without;
+      }
       return exports > 0 ? lost / exports : 0;
     });
   };
+  /** Of what each seller sells, the part that goes to buyers who say themselves what they no longer buy. */
+  const known = told.map((_, seller) => {
+    const all = sold[seller]!.reduce((a, b) => a + b, 0);
+    return all > 0 ? sold[seller]!.slice(0, runs).reduce((a, b) => a + b, 0) / all : 1;
+  });
+  return Object.assign(passOn, { known });
 }
 
 /** What prices do to the trade of each country, as shares of its exports and of its imports at the start. */

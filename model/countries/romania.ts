@@ -50,8 +50,11 @@ export const romania = countryModel({
     findWorkInAMonth: by.work.findWorkInAMonth.of(0.047, 2026, {
       at: 'Eurostat lfsi_long_q, wstatus=UNE_EMP, unit=PC_UNE, s_adj=SA, sex=T, mean of last 4 quarters (quarterly 13.4%)',
     }),
+    placeStaysEmpty: by.work.placeStaysEmpty.of(1.12, 2026, {
+      note: '0.799 months in 2024, the shortest year, and 1.64 in 2016, the longest. Open places in all kinds of business.',
+    }),
     takePart: by.work.takePart.of(0.51608, 2025),
-    forTheState: estimatedBy(method.fillClusterMedian),
+    forTheState: by.work.forTheState.oecdPeopleBySector.of(0.1796, 2025),
     selfEmployed: by.work.selfEmployed.of(0.130683, 2025),
     informal: by.work.informal.of(0.03161, 2025, {
       at: 'EMP_NIFL_SEX_RT_A; sex=SEX_T; survey BB:439',
@@ -143,6 +146,7 @@ export const romania = countryModel({
       },
       2025,
     ),
+    stateByIsic: estimatedBy(method.stateEmploysAccounts),
     byIsic: table.jobs.byIsic.ROU,
     payShare: estimatedBy(method.payShareByGroup),
     gdpShare: estimatedBy(method.gdpShareByGroup),
@@ -662,43 +666,52 @@ export const romania = countryModel({
     ),
     paysEmployees: table.industries.paysEmployees.ROU,
     workForThemselves: withRest(
-      by.industries.workForThemselves.of(
-        {
-          agri: 0.733,
-          mining: 0,
-          utilities: 0.037,
-          construction: 0.1629,
-          info_comms: 0,
-          real_estate: 0,
-          admin_support: 0,
-          public_admin: 0,
-          education: 0,
-          arts_sport: 0.1845,
-          personal_household: 0.3137,
-        },
-        2025,
-        {
-          at: words(
-            'EMP_TEMP_SEX_STE_ECO_NB_A; sex=SEX_T; STE_AGGREGATE_SLF over SLF and EES, ISIC rev. 4 ',
-            {
-              agri: 'A,',
-              mining: 'B,',
-              utilities: 'D E,',
-              construction: 'F,',
-              info_comms: 'J,',
-              real_estate: 'L,',
-              admin_support: 'N,',
-              public_admin: 'O,',
-              education: 'P,',
-              arts_sport: 'R,',
-              personal_household: 'S T,',
-            },
-            ' 2025',
-          ),
-        },
+      joined(
+        by.industries.workForThemselves.ilostatStatusKind.of(
+          { agri: 0.733, construction: 0.1629, arts_sport: 0.1845 },
+          2025,
+          {
+            at: words(
+              'EMP_TEMP_SEX_STE_ECO_NB_A; sex=SEX_T; STE_AGGREGATE_SLF over SLF and EES, ISIC rev. 4 ',
+              { agri: 'A,', construction: 'F,', arts_sport: 'R,' },
+              ' 2025',
+            ),
+          },
+        ),
+        by.industries.workForThemselves.ilostatStatusKindStatusByRest.of(
+          {
+            mining: 0.01003,
+            utilities: 0.04144,
+            info_comms: 0.0193,
+            real_estate: 0.0647,
+            admin_support: 0.02823,
+            public_admin: 0,
+            education: 0.008688,
+            personal_household: 0.3048,
+          },
+          2025,
+          {
+            at: words(
+              'EMP_TEMP_SEX_STE_ECO_NB_A; sex=SEX_T; STE_AGGREGATE_SLF over SLF and EES, ISIC rev. 4 ',
+              {
+                mining: 'B,',
+                utilities: 'D E,',
+                info_comms: 'J,',
+                real_estate: 'L,',
+                admin_support: 'N,',
+                public_admin: 'O,',
+                education: 'P,',
+                personal_household: 'S T,',
+              },
+              ' 2025',
+            ),
+          },
+        ),
       ),
       estimatedBy(method.kindPayGroup),
     ),
+    peopleInLarge: table.industries.peopleInLarge.ROU,
+    salesOfLarge: table.industries.salesOfLarge.ROU,
     workers: estimatedBy(method.sectorSplitOwn),
     buysFrom: table.industries.buysFrom.ROU,
     soldToHouseholds: table.industries.soldToHouseholds.ROU,
@@ -762,6 +775,20 @@ export const romania = countryModel({
     businessesLeftAfter3: table.companies.businessesLeftAfter3.ROU,
     businessesLeftAfter5: table.companies.businessesLeftAfter5.ROU,
     employersClose: table.companies.employersClose.ROU,
+    employersCloseBySize: withRest(
+      by.companies.employersCloseBySize.of(
+        { '1_4': 0.05507, '5_9': 0.008932, '10_plus': 0.005484, all: 0.04527 },
+        2023,
+      ),
+      estimatedBy(method.largeClosingElsewhere),
+    ),
+    staffInClosingBySize: withRest(
+      by.companies.staffInClosingBySize.of(
+        { '1_4': 0.04137, '5_9': 0.008681, '10_plus': 0.003683, all: 0.0102 },
+        2023,
+      ),
+      estimatedBy(method.largeClosingElsewhere),
+    ),
     employersOpen: table.companies.employersOpen.ROU,
     employersLeftAfter1: table.companies.employersLeftAfter1.ROU,
     employersLeftAfter3: table.companies.employersLeftAfter3.ROU,

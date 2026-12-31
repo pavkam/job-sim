@@ -92,12 +92,10 @@ function account(name, query) {
 }
 const byState = account('austria_state', 'gov_10a_exp/A.MIO_EUR.S13.GF09+TOTAL.D1.AT');
 const byAll = account('austria_all', 'nama_10_a64/A.CP_MEUR.P85+TOTAL.D1.AT');
-const [ofSchools, ofAll] = [byState('cofog99', 'GF09') / byAll('nace_r2', 'P85'), byState('cofog99', 'TOTAL') / byAll('nace_r2', 'TOTAL')];
+const ofSchools = byState('cofog99', 'GF09') / byAll('nace_r2', 'P85');
 if (!(ofSchools > 0.5)) {
   throw new Error('The accounts no longer say that Austria’s survey is wrong');
 }
-const said = Number(recorded.get('AUT').value);
-checks.push({ iso3: 'AUT', indicator: ALL, category: '', check: 'second_source', result: 'differs_open', second_source_id: 'eurostat_cofog', second_value: ofAll.toFixed(4), second_year: YEAR, compared_value: '', difference_pct: (100 * (ofAll / said - 1)).toFixed(1), checked_by: WHO, checked_on: READ, note: 'Pay of the state’s own staff over all pay (gov_10a_exp, nama_10_a64), so not people. But in education the state pays ' + (100 * ofSchools).toFixed(0) + '% of all pay, and the survey has it employ 7% of the people there. The survey misses most of the state’s staff, and we did not find out why' });
 /** Where the state's part of all work is mended too, and why. */
 const MENDED = {
   MNE: 'The surveys of 2022 to 2024 have the state as the employer of more than 80% of all at work, also in shops. That can’t be, so this is the last one before',
@@ -112,7 +110,8 @@ for (const [iso3, note] of Object.entries(MENDED)) {
 // The guesses that take the middle of similar countries, and the world, which is the average of all. They follow when one of those changes.
 const places = new Map(readTable('data/taxonomy/countries.csv').map((row) => [row.iso3, row]));
 const parts = new Map([...recorded, ...facts.filter((f) => f.indicator === ALL).map((f) => [f.iso3, f])]);
-const measured = [...parts.values()].filter((f) => f.quality === 'measured' && places.has(f.iso3));
+/** The government sector of the national accounts mostly leaves out companies of the state, so it says less than a survey and is no model for others. */
+const measured = [...parts.values()].filter((f) => f.quality === 'measured' && f.source_id !== 'oecd_people_by_sector' && places.has(f.iso3));
 const follow = (f, value, locator) => {
   if (Math.abs(value - Number(f.value)) > 2e-6) {
     const now = { ...f, value: value.toFixed(6), locator };
@@ -138,5 +137,5 @@ const sources = [{ source_id: 'ilostat_state_employs', title: 'People at work by
 const methods = [{ method_id: 'm_state_employs', title: 'Whom the state employs, by industry', explanation: 'The people in this industry whose employer is the state, over all people at work in it. The survey of each country asks for both. The newest one since 2012 counts. Numbers that the ILO calls unreliable are left out.\n\nWho doesn’t say\nWhere the survey doesn’t know the employer, we count the person as not employed by the state. In Uganda that is more than three of four at work, but in public administration it is less than one in ten everywhere.\n\nWhat it is for\nThe state sets the pay of the people it employs. Where it only pays the bill, a company or a charity sets it.\n\nWhat was left out\nSurveys in which hardly anybody in public administration works for the state, or in which it employs more than ' + 100 * SHOPS + '% of the people in shops. There something was mixed up, and we take an older one. Austria is left out as a whole: the state pays most of the pay in its schools, and its survey has the state employ hardly anybody there.\n\nLimits\nPeople say themselves who employs them. A teacher at a church school that the state pays can be counted either way.', formula: 'people employed by the state / all people at work in this industry', inputs: INDICATOR }];
 const formulas = [{ method_id: 'm_state_employs', formula_tex: 'g_s = \\frac{N^{\\mathrm{state}}_s}{N_s}', where: 'g_s: part of the people in industry s whom the state employs; N_s: all people at work in it', numbers_tex: '', values: '' }];
 if (process.env.DRY !== '1') {
-  await keep({ by: WHO, mine: (row) => row.indicator === INDICATOR || (row.indicator === ALL && facts.some((f) => f.indicator === ALL && f.iso3 === row.iso3)), facts, checks, sources, methods, formulas });
+  await keep({ by: WHO, mine: (row) => (row.indicator === INDICATOR && chosen.has(row.iso3)) || (row.indicator === ALL && facts.some((f) => f.indicator === ALL && f.iso3 === row.iso3)), facts, checks, sources, methods, formulas });
 }

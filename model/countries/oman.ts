@@ -426,23 +426,27 @@ export const oman = countryModel({
     rateOfOtherBanks: estimatedBy(method.policyRateAbroad),
     countryOwnsAbroadIn: estimatedBy(method.currencySharesFilled),
     countryOwesAbroadIn: estimatedBy(method.currencySharesFilled),
-    agreements: by.abroad.agreements.wtoRta.of(
-      { efta_gcc: 2014, gcc_singapore: 2013, gcc: 2003, pafta: 1998, usa_oman: 2009 },
-      2026,
-      {
-        at: words(
-          'Export of all agreements, sheet 1, RTA ID ',
-          { efta_gcc: '462,', gcc_singapore: '921,', gcc: '17,', pafta: '16,', usa_oman: '182,' },
-          ' columns Current signatories, Type and Entry into Force',
-        ),
-        note: {
-          efta_gcc: 'EFTA - GCC: free trade in goods.',
-          gcc_singapore: 'GCC - Singapore: free trade in goods.',
-          gcc: 'Gulf Cooperation Council (GCC): a customs union.',
-          pafta: 'Pan-Arab Free Trade Area (PAFTA): free trade in goods.',
-          usa_oman: 'United States - Oman: free trade in goods.',
+    agreements: joined(
+      by.abroad.agreements.wtoRta.of(
+        { efta_gcc: 2014, gcc_singapore: 2013, gcc: 2003, pafta: 1998 },
+        2026,
+        {
+          at: words(
+            'Export of all agreements, sheet 1, RTA ID ',
+            { efta_gcc: '462,', gcc_singapore: '921,', gcc: '17,', pafta: '16,' },
+            ' columns Current signatories, Type and Entry into Force',
+          ),
+          note: {
+            efta_gcc: 'EFTA - GCC: free trade in goods.',
+            gcc_singapore: 'GCC - Singapore: free trade in goods.',
+            gcc: 'Gulf Cooperation Council (GCC): a customs union.',
+            pafta: 'Pan-Arab Free Trade Area (PAFTA): free trade in goods.',
+          },
         },
-      },
+      ),
+      by.abroad.agreements.usaCustomsAgreements.of({ usa_oman: 2009 }, 2026, {
+        at: 'www.cbp.gov/trade/free-trade-agreements/oman, "went into effect on January 1, 2009"',
+      }),
     ),
   },
 
@@ -533,7 +537,7 @@ export const oman = countryModel({
   industries: {
     valueAdded: withRest(
       by.industries.valueAdded.unAmaBranches.of({ agri: 0.025327, construction: 0.065077 }, 2024),
-      estimatedBy(method.sectorUn),
+      estimatedBy(method.sectorUn, method.foodFactories),
     ),
     paysEmployees: withRest(
       by.industries.paysEmployees.of(
@@ -601,6 +605,8 @@ export const oman = countryModel({
     borrowed: estimatedBy(method.fillMedian),
     profitTax: by.companies.profitTax.of(0.15, 2026),
     newCapitalTax: estimatedBy(method.newCapitalTaxFill),
+    employersCloseBySize: estimatedBy(method.largeClosingElsewhere),
+    staffInClosingBySize: estimatedBy(method.largeClosingElsewhere),
   },
 
   farms: {

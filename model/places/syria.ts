@@ -120,26 +120,21 @@ export const syria = placeOnMap({
         ),
       },
     ),
-    agreements: by.abroad.agreements.wtoRta.of(
-      { eu_syria: 1977, pafta: 1998, turkey_syria: 2007 },
-      2026,
-      {
-        at: words(
-          'Export of all agreements, sheet 1, RTA ID ',
-          { eu_syria: '138,', pafta: '16,', turkey_syria: '13,' },
-          ' columns Current signatories, Type and Entry into Force',
-        ),
-        note: words(
-          '',
-          {
-            eu_syria: 'EU - Syrian Arab Republic:',
-            pafta: 'Pan-Arab Free Trade Area (PAFTA):',
-            turkey_syria: 'Türkiye - Syrian Arab Republic:',
-          },
-          ' free trade in goods.',
-        ),
-      },
-    ),
+    agreements: by.abroad.agreements.wtoRta.of({ pafta: 1998, turkey_syria: 2007 }, 2026, {
+      at: words(
+        'Export of all agreements, sheet 1, RTA ID ',
+        { pafta: '16,', turkey_syria: '13,' },
+        ' columns Current signatories, Type and Entry into Force',
+      ),
+      note: words(
+        '',
+        {
+          pafta: 'Pan-Arab Free Trade Area (PAFTA):',
+          turkey_syria: 'Türkiye - Syrian Arab Republic:',
+        },
+        ' free trade in goods.',
+      ),
+    }),
   },
 
   links: {

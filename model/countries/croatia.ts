@@ -54,8 +54,14 @@ export const croatia = countryModel({
     findWorkInAMonth: by.work.findWorkInAMonth.of(0.0763, 2026, {
       at: 'Eurostat lfsi_long_q, wstatus=UNE_EMP, unit=PC_UNE, s_adj=SA, sex=T, mean of last 4 quarters (quarterly 21.2%)',
     }),
+    placeStaysEmpty: by.work.placeStaysEmpty.of(1.11, 2026, {
+      note: '0.733 months in 2015, the shortest year, and 1.48 in 2025, the longest. Open places in all kinds of business. They come from the list of the employment office, where a filled place may stay, so this may be too long.',
+    }),
     takePart: by.work.takePart.of(0.53152, 2025),
-    forTheState: estimatedBy(method.fillClusterMedian),
+    forTheState: by.work.forTheState.oecdPeopleBySector.of(0.2925, 2025, {
+      at: 'DF_TABLE3_EMP_SECTOR, HRV, EMP, persons, S13 with S11001 and S12001 over all at work, 2025',
+      note: 'People who work in the government sector of the national accounts and in companies that the state owns',
+    }),
     selfEmployed: by.work.selfEmployed.of(0.130636, 2025),
     informal: by.work.informal.of(0.14816, 2025, {
       at: 'EMP_NIFL_SEX_RT_A; sex=SEX_T; survey BB:5862',
@@ -152,6 +158,7 @@ export const croatia = countryModel({
       },
       2025,
     ),
+    stateByIsic: estimatedBy(method.stateEmploysAccounts),
     byIsic: table.jobs.byIsic.HRV,
     payShare: estimatedBy(method.payShareByGroup),
     gdpShare: estimatedBy(method.gdpShareByGroup),
@@ -492,24 +499,36 @@ export const croatia = countryModel({
     ),
     paysEmployees: table.industries.paysEmployees.HRV,
     workForThemselves: withRest(
-      by.industries.workForThemselves.of(
-        {
-          agri: 0.5568,
-          mining: 0,
-          utilities: 0,
-          construction: 0.2321,
-          info_comms: 0.1254,
-          real_estate: 0.2845,
-          admin_support: 0.2079,
-          public_admin: 0,
-          education: 0.01719,
-          arts_sport: 0.1287,
-          personal_household: 0.3721,
-        },
-        2025,
+      joined(
+        by.industries.workForThemselves.ilostatStatusKind.of(
+          {
+            agri: 0.5568,
+            construction: 0.2321,
+            info_comms: 0.1254,
+            real_estate: 0.2845,
+            admin_support: 0.2079,
+            education: 0.01719,
+            arts_sport: 0.1287,
+            personal_household: 0.3721,
+          },
+          2025,
+        ),
+        by.industries.workForThemselves.ilostatStatusKindStatusByRest.of(
+          { mining: 0, utilities: 0.0175, public_admin: 0 },
+          2025,
+          {
+            at: words(
+              'EMP_TEMP_SEX_STE_ECO_NB_A; sex=SEX_T; STE_AGGREGATE_SLF over SLF and EES, ISIC rev. 4 ',
+              { mining: 'B,', utilities: 'D E,', public_admin: 'O,' },
+              ' 2025',
+            ),
+          },
+        ),
       ),
       estimatedBy(method.kindPayGroup),
     ),
+    peopleInLarge: table.industries.peopleInLarge.HRV,
+    salesOfLarge: table.industries.salesOfLarge.HRV,
     workers: estimatedBy(method.sectorSplitOwn),
     buysFrom: table.industries.buysFrom.HRV,
     soldToHouseholds: table.industries.soldToHouseholds.HRV,
@@ -531,6 +550,7 @@ export const croatia = countryModel({
     bankLoans: by.companies.bankLoans.of(0.1885, 2025, {
       at: 'ECB BSI.M.HR.N.A.A20.A.1.U2.2240.Z01.E, loans to companies by banks, December 2025, over GDP (Eurostat nama_10_gdp, B1GQ, CP_MEUR)',
     }),
+    bankLoansOfSmall: by.companies.bankLoansOfSmall.of(0.5886, 2025),
     loanRate: by.companies.loanRate.ecbMirCompanies.of(0.0366, 2025, {
       at: 'ECB MIR.M.HR.B.A2I.AM.R.A.2240.EUR.N, cost of borrowing for corporations, new business, mean of 12 months of 2025',
     }),
@@ -565,6 +585,20 @@ export const croatia = countryModel({
     businessesLeftAfter3: table.companies.businessesLeftAfter3.HRV,
     businessesLeftAfter5: table.companies.businessesLeftAfter5.HRV,
     employersClose: table.companies.employersClose.HRV,
+    employersCloseBySize: withRest(
+      by.companies.employersCloseBySize.of(
+        { '1_4': 0.09056, '5_9': 0.01529, '10_plus': 0.007624, all: 0.0722 },
+        2023,
+      ),
+      estimatedBy(method.largeClosingElsewhere),
+    ),
+    staffInClosingBySize: withRest(
+      by.companies.staffInClosingBySize.of(
+        { '1_4': 0.06556, '5_9': 0.01517, '10_plus': 0.003224, all: 0.01601 },
+        2023,
+      ),
+      estimatedBy(method.largeClosingElsewhere),
+    ),
     employersOpen: table.companies.employersOpen.HRV,
     employersLeftAfter1: table.companies.employersLeftAfter1.HRV,
     employersLeftAfter3: table.companies.employersLeftAfter3.HRV,

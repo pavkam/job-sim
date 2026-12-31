@@ -55,7 +55,7 @@ export const israel = countryModel({
     }),
     findWorkInAMonth: estimatedBy(method.jobFindingFromLongTerm),
     takePart: by.work.takePart.of(0.62999, 2025),
-    forTheState: by.work.forTheState.of(0.304115, 2023, {
+    forTheState: by.work.forTheState.workSurveys.of(0.304115, 2023, {
       at: 'EMP_TEMP_SEX_AGE_INS_NB_A; sex=SEX_T; survey BA:706',
     }),
     selfEmployed: by.work.selfEmployed.of(0.126861, 2025),
@@ -631,7 +631,7 @@ export const israel = countryModel({
           ),
         },
       ),
-      estimatedBy(method.sectorAccounts),
+      estimatedBy(method.sectorAccounts, method.foodFactories),
     ),
     paysEmployees: withRest(
       by.industries.paysEmployees.of(
@@ -677,6 +677,7 @@ export const israel = countryModel({
   companies: {
     debt: by.companies.debt.of(0.695, 2024),
     bankLoans: estimatedBy(method.bankLoansCompaniesCredit),
+    bankLoansOfSmall: by.companies.bankLoansOfSmall.of(0.4244, 2025),
     loanRate: by.companies.loanRate.wbLendingRate.of(0.0296, 2022),
     cash: by.companies.cash.oecdFinBs.of(0.4261, 2025),
     profitsOwnedAbroad: by.companies.profitsOwnedAbroad.of(0.0542, 2023, {
@@ -698,6 +699,8 @@ export const israel = countryModel({
     profitTax: by.companies.profitTax.of(0.23, 2025),
     newCapitalTax: by.companies.newCapitalTax.of(0.16629, 2025),
     employersClose: table.companies.employersClose.ISR,
+    employersCloseBySize: estimatedBy(method.largeClosingElsewhere),
+    staffInClosingBySize: estimatedBy(method.largeClosingElsewhere),
     employersOpen: table.companies.employersOpen.ISR,
     employersLeftAfter1: table.companies.employersLeftAfter1.ISR,
     employersLeftAfter3: table.companies.employersLeftAfter3.ISR,

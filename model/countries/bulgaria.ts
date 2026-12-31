@@ -53,6 +53,9 @@ export const bulgaria = countryModel({
     findWorkInAMonth: by.work.findWorkInAMonth.of(0.0416, 2026, {
       at: 'Eurostat lfsi_long_q, wstatus=UNE_EMP, unit=PC_UNE, s_adj=SA, sex=T, mean of last 4 quarters (quarterly 12%)',
     }),
+    placeStaysEmpty: by.work.placeStaysEmpty.of(0.914, 2026, {
+      note: '0.603 months in 2015, the shortest year, and 1.16 in 2025, the longest. Open places in all kinds of business.',
+    }),
     takePart: by.work.takePart.of(0.56546, 2025),
     forTheState: estimatedBy(method.fillClusterMedian),
     selfEmployed: by.work.selfEmployed.of(0.130865, 2025),
@@ -154,6 +157,7 @@ export const bulgaria = countryModel({
       },
       2025,
     ),
+    stateByIsic: estimatedBy(method.stateEmploysAccounts),
     byIsic: table.jobs.byIsic.BGR,
     payShare: estimatedBy(method.payShareByGroup),
     gdpShare: estimatedBy(method.gdpShareByGroup),
@@ -524,24 +528,50 @@ export const bulgaria = countryModel({
     valueAdded: table.industries.valueAdded.BGR,
     paysEmployees: table.industries.paysEmployees.BGR,
     workForThemselves: withRest(
-      by.industries.workForThemselves.of(
-        {
-          agri: 0.3507,
-          mining: 0,
-          utilities: 0,
-          construction: 0.1524,
-          info_comms: 0.08208,
-          real_estate: 0.3764,
-          admin_support: 0.06996,
-          public_admin: 0,
-          education: 0,
-          arts_sport: 0.2048,
-          personal_household: 0.4357,
-        },
-        2025,
+      joined(
+        by.industries.workForThemselves.ilostatStatusKind.of(
+          {
+            agri: 0.3507,
+            construction: 0.1524,
+            info_comms: 0.08208,
+            real_estate: 0.3764,
+            admin_support: 0.06996,
+            arts_sport: 0.2048,
+            personal_household: 0.4357,
+          },
+          2025,
+          {
+            at: words(
+              'EMP_TEMP_SEX_STE_ECO_NB_A; sex=SEX_T; STE_AGGREGATE_SLF over SLF and EES, ISIC rev. 4 ',
+              {
+                agri: 'A,',
+                construction: 'F,',
+                info_comms: 'J,',
+                real_estate: 'L,',
+                admin_support: 'N,',
+                arts_sport: 'R,',
+                personal_household: 'S,',
+              },
+              ' 2025',
+            ),
+          },
+        ),
+        by.industries.workForThemselves.ilostatStatusKindStatusByRest.of(
+          { mining: 0.005108, utilities: 0.009533, public_admin: 0, education: 0.01135 },
+          2025,
+          {
+            at: words(
+              'EMP_TEMP_SEX_STE_ECO_NB_A; sex=SEX_T; STE_AGGREGATE_SLF over SLF and EES, ISIC rev. 4 ',
+              { mining: 'B,', utilities: 'D E,', public_admin: 'O,', education: 'P,' },
+              ' 2025',
+            ),
+          },
+        ),
       ),
       estimatedBy(method.kindPayGroup),
     ),
+    peopleInLarge: table.industries.peopleInLarge.BGR,
+    salesOfLarge: table.industries.salesOfLarge.BGR,
     workers: estimatedBy(method.sectorSplitOwn),
     buysFrom: table.industries.buysFrom.BGR,
     soldToHouseholds: table.industries.soldToHouseholds.BGR,
@@ -590,6 +620,20 @@ export const bulgaria = countryModel({
     businessesLeftAfter3: table.companies.businessesLeftAfter3.BGR,
     businessesLeftAfter5: table.companies.businessesLeftAfter5.BGR,
     employersClose: table.companies.employersClose.BGR,
+    employersCloseBySize: withRest(
+      by.companies.employersCloseBySize.of(
+        { '1_4': 0.08405, '5_9': 0.02463, '10_plus': 0.01127, all: 0.06486 },
+        2023,
+      ),
+      estimatedBy(method.largeClosingElsewhere),
+    ),
+    staffInClosingBySize: withRest(
+      by.companies.staffInClosingBySize.of(
+        { '1_4': 0.06777, '5_9': 0.02375, '10_plus': 0.005532, all: 0.01763 },
+        2023,
+      ),
+      estimatedBy(method.largeClosingElsewhere),
+    ),
     employersOpen: table.companies.employersOpen.BGR,
     employersLeftAfter1: table.companies.employersLeftAfter1.BGR,
     employersLeftAfter3: table.companies.employersLeftAfter3.BGR,

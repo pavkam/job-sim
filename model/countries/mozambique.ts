@@ -59,7 +59,7 @@ export const mozambique = countryModel({
     }),
     findWorkInAMonth: estimatedBy(method.jobFindingFromLongTerm),
     takePart: by.work.takePart.of(0.79015, 2025),
-    forTheState: by.work.forTheState.of(0.045643, 2022, {
+    forTheState: by.work.forTheState.workSurveys.of(0.045643, 2022, {
       at: 'EMP_TEMP_SEX_AGE_INS_NB_A; sex=SEX_T; survey BB:8363',
     }),
     selfEmployed: by.work.selfEmployed.of(0.850452, 2025),
@@ -402,38 +402,30 @@ export const mozambique = countryModel({
     ),
     countryOwnsAbroadIn: estimatedBy(method.currencySharesFilled),
     countryOwesAbroadIn: estimatedBy(method.currencySharesFilled),
-    agreements: by.abroad.agreements.wtoRta.of(
-      {
-        afcfta: 2019,
-        eu_sadc: 2018,
-        gstp: 1989,
-        mozambique_indonesia: 2022,
-        sadc: 2000,
-        uk_sacu_and_mozambique: 2021,
-      },
-      2026,
-      {
-        at: words(
-          'Export of all agreements, sheet 1, RTA ID ',
-          {
-            afcfta: '1086,',
-            eu_sadc: '897,',
-            gstp: '146,',
-            mozambique_indonesia: '1151,',
-            sadc: '45,',
-            uk_sacu_and_mozambique: '1114,',
+    agreements: joined(
+      by.abroad.agreements.wtoRta.of(
+        { afcfta: 2019, gstp: 1989, mozambique_indonesia: 2022, sadc: 2000 },
+        2026,
+        {
+          at: words(
+            'Export of all agreements, sheet 1, RTA ID ',
+            { afcfta: '1086,', gstp: '146,', mozambique_indonesia: '1151,', sadc: '45,' },
+            ' columns Current signatories, Type and Entry into Force',
+          ),
+          note: {
+            afcfta: 'African Continental Free Trade Area (AfCFTA): free trade in goods.',
+            gstp: 'Global System of Trade Preferences among Developing Countries (GSTP): lower customs on some goods.',
+            mozambique_indonesia: 'Mozambique - Indonesia: free trade in goods.',
+            sadc: 'Southern African Development Community (SADC): free trade in goods.',
           },
-          ' columns Current signatories, Type and Entry into Force',
-        ),
-        note: {
-          afcfta: 'African Continental Free Trade Area (AfCFTA): free trade in goods.',
-          eu_sadc: 'EU - SADC: free trade in goods.',
-          gstp: 'Global System of Trade Preferences among Developing Countries (GSTP): lower customs on some goods.',
-          mozambique_indonesia: 'Mozambique - Indonesia: free trade in goods.',
-          sadc: 'Southern African Development Community (SADC): free trade in goods.',
-          uk_sacu_and_mozambique: 'United Kingdom - SACU and Mozambique: free trade in goods.',
         },
-      },
+      ),
+      by.abroad.agreements.ecTradeAgreements.of({ eu_sadc: 2018 }, 2026, {
+        note: note.inTradeAgreement89,
+      }),
+      by.abroad.agreements.ukPreferentialTariffs.of({ uk_sacu_and_mozambique: 2021 }, 2026, {
+        note: note.inTradeAgreement128,
+      }),
     ),
   },
 
@@ -591,6 +583,8 @@ export const mozambique = countryModel({
     borrowed: estimatedBy(method.fillMedian),
     profitTax: estimatedBy(method.fillMedian),
     newCapitalTax: estimatedBy(method.newCapitalTaxFill),
+    employersCloseBySize: estimatedBy(method.largeClosingElsewhere),
+    staffInClosingBySize: estimatedBy(method.largeClosingElsewhere),
   },
 
   farms: {

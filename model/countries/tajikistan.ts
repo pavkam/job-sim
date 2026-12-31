@@ -48,7 +48,7 @@ export const tajikistan = countryModel({
     outForAYear: estimatedBy(method.fillClusterMedian),
     findWorkInAMonth: estimatedBy(method.jobFindingFromLongTerm),
     takePart: by.work.takePart.of(0.39665, 2025),
-    forTheState: by.work.forTheState.of(0.220766, 2016, {
+    forTheState: by.work.forTheState.workSurveys.of(0.220766, 2016, {
       at: 'EMP_TEMP_SEX_AGE_INS_NB_A; sex=SEX_T; survey BA:498',
     }),
     selfEmployed: by.work.selfEmployed.of(0.28683, 2025),
@@ -519,6 +519,8 @@ export const tajikistan = countryModel({
     borrowed: estimatedBy(method.fillMedian),
     profitTax: estimatedBy(method.fillMedian),
     newCapitalTax: estimatedBy(method.newCapitalTaxFill),
+    employersCloseBySize: estimatedBy(method.largeClosingElsewhere),
+    staffInClosingBySize: estimatedBy(method.largeClosingElsewhere),
   },
 
   farms: {

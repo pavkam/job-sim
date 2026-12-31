@@ -156,10 +156,6 @@ export const bermuda = placeOnMap({
     ),
     countryOwnsAbroadIn: estimatedBy(method.currencySharesFilled),
     countryOwesAbroadIn: estimatedBy(method.currencySharesFilled),
-    agreements: by.abroad.agreements.wtoRta.of({ eu_oct: 1971 }, 2026, {
-      at: 'Export of all agreements, sheet 1, RTA ID 148, columns Current signatories, Type and Entry into Force',
-      note: note.inTradeAgreement83,
-    }),
   },
 
   links: {
@@ -227,7 +223,7 @@ export const bermuda = placeOnMap({
           ),
         },
       ),
-      estimatedBy(method.sectorAccounts),
+      estimatedBy(method.sectorAccounts, method.foodFactories),
     ),
     paysEmployees: withRest(
       by.industries.paysEmployees.of(

@@ -61,7 +61,7 @@ export const yemen = countryModel({
     outForAYear: estimatedBy(method.fillClusterMedian),
     findWorkInAMonth: estimatedBy(method.jobFindingFromLongTerm),
     takePart: by.work.takePart.of(0.33187, 2025),
-    forTheState: by.work.forTheState.of(0.193871, 2014, {
+    forTheState: by.work.forTheState.workSurveys.of(0.193871, 2014, {
       at: 'EMP_TEMP_SEX_AGE_INS_NB_A; sex=SEX_T; survey BA:13360',
     }),
     selfEmployed: by.work.selfEmployed.of(0.545147, 2025),
@@ -325,7 +325,7 @@ export const yemen = countryModel({
     ),
     agreements: by.abroad.agreements.wtoRta.of({ pafta: 1998 }, 2026, {
       at: 'Export of all agreements, sheet 1, RTA ID 16, columns Current signatories, Type and Entry into Force',
-      note: note.inTradeAgreement115,
+      note: note.inTradeAgreement118,
     }),
   },
 
@@ -409,7 +409,7 @@ export const yemen = countryModel({
   industries: {
     valueAdded: withRest(
       by.industries.valueAdded.unAmaBranches.of({ agri: 0.2047, construction: 0.042843 }, 2024),
-      estimatedBy(method.sectorUn),
+      estimatedBy(method.sectorUn, method.foodFactories),
     ),
     paysEmployees: estimatedBy(method.fillMedian),
     workForThemselves: estimatedBy(method.fillMedian),
@@ -443,6 +443,8 @@ export const yemen = countryModel({
     borrowed: estimatedBy(method.fillMedian),
     profitTax: estimatedBy(method.fillMedian),
     newCapitalTax: estimatedBy(method.newCapitalTaxFill),
+    employersCloseBySize: estimatedBy(method.largeClosingElsewhere),
+    staffInClosingBySize: estimatedBy(method.largeClosingElsewhere),
   },
 
   farms: {

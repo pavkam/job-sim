@@ -48,7 +48,7 @@ export const maldives = countryModel({
     }),
     findWorkInAMonth: estimatedBy(method.jobFindingFromLongTerm),
     takePart: by.work.takePart.of(0.71728, 2025),
-    forTheState: by.work.forTheState.of(0.345769, 2025, {
+    forTheState: by.work.forTheState.workSurveys.of(0.345769, 2025, {
       at: 'EMP_TEMP_SEX_AGE_INS_NB_A; sex=SEX_T; survey BA:17293',
     }),
     selfEmployed: by.work.selfEmployed.of(0.206804, 2025),
@@ -488,6 +488,8 @@ export const maldives = countryModel({
     borrowed: estimatedBy(method.fillMedian),
     profitTax: by.companies.profitTax.of(0.15, 2026),
     newCapitalTax: estimatedBy(method.newCapitalTaxFill),
+    employersCloseBySize: estimatedBy(method.largeClosingElsewhere),
+    staffInClosingBySize: estimatedBy(method.largeClosingElsewhere),
   },
 
   farms: {

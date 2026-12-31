@@ -2,6 +2,7 @@
 import { estimated, noneKnown, share } from '../../kit/number';
 import { guesses } from '../../kit/series';
 import * as method from '../../methods';
+import * as note from '../../notes';
 import * as from from '../../sources';
 import type { ByCountry } from '../../kit/estimate';
 
@@ -19,11 +20,7 @@ const listEcbRaiMoving = guesses(
   'share',
   from.ecbRaiMoving,
   'RAI.M.BG.SVLHPHH.EUR and U1.MIR.Z, 237 months from 2007-01 to {year}-10',
-  {
-    error: noneKnown,
-    note: 'From the new home loans of twenty years. The true part is most likely between 79% and 98%',
-    method: method.loansFollowByYears,
-  },
+  { error: noneKnown, note: note.householdLoansMovingRate, method: method.loansFollowByYears },
 );
 
 export const loansWithMovingRate = {
@@ -32,23 +29,32 @@ export const loansWithMovingRate = {
     at: 'BSI.Q.BE.N.A.A20.KF, KKF, HL and HHL.1.U2.2250.EUR.E, with loans made for up to a year (F) and all loans (A), 2025-Q4 to 2026-Q3',
     note: 'Loans of people from banks, mean of four quarters, from 4.3% to 4.8%',
   }),
-  BGR: listEcbRaiMoving.of(0.98, 2026),
+  BGR: listEcbRaiMoving
+    .of(0.98, 2026)
+    .between(
+      { low: 0.79, high: 0.98 },
+      'In nine of ten countries where the part is known our sum is at most 19 points off. The upper end is what ends or gets a new rate within 12 months in another table: it can’t be more',
+    ),
   CYP: listEcbBsiResets.of(0.722, 2026, {
     at: 'BSI.Q.CY.N.A.A20.KF, KKF, HL and HHL.1.U2.2250.EUR.E, with loans made for up to a year (F) and all loans (A), 2025-Q4 to 2026-Q3',
     note: 'Loans of people from banks, mean of four quarters, from 67.9% to 75.9%',
   }),
-  CZE: listEcbRaiMoving.of(0.06, 2026, {
-    at: 'RAI.M.CZ.SVLHPHH.EUR and U1.MIR.Z, 188 months from 2004-02 to 2026-09',
-    note: 'From the new home loans of twenty years. The true part is most likely between 0% and 25%',
-  }),
+  CZE: listEcbRaiMoving
+    .of(0.06, 2026, { at: 'RAI.M.CZ.SVLHPHH.EUR and U1.MIR.Z, 188 months from 2004-02 to 2026-09' })
+    .between(
+      { low: 0, high: 0.25 },
+      'In nine of ten countries where the part is known our sum is at most 19 points off',
+    ),
   DEU: listEcbBsiResets.of(0.054, 2026, {
     at: 'BSI.Q.DE.N.A.A20.KF, KKF, HL and HHL.1.U2.2250.EUR.E, with loans made for up to a year (F) and all loans (A), 2025-Q4 to 2026-Q3',
     note: 'Loans of people from banks, mean of four quarters, from 5.3% to 5.6%',
   }),
-  DNK: listEcbRaiMoving.of(0.36, 2026, {
-    at: 'RAI.M.DK.SVLHPHH.EUR and U1.MIR.Z, 181 months from 2003-01 to 2026-07',
-    note: 'From the new home loans of twenty years. The true part is most likely between 17% and 54%',
-  }),
+  DNK: listEcbRaiMoving
+    .of(0.36, 2026, { at: 'RAI.M.DK.SVLHPHH.EUR and U1.MIR.Z, 181 months from 2003-01 to 2026-07' })
+    .between(
+      { low: 0.17, high: 0.54 },
+      'In nine of ten countries where the part is known our sum is at most 19 points off',
+    ),
   ESP: listEcbBsiResets.of(0.468, 2026, {
     at: 'BSI.Q.ES.N.A.A20.KF, KKF, HL and HHL.1.U2.2250.EUR.E, with loans made for up to a year (F) and all loans (A), 2025-Q4 to 2026-Q3',
     note: 'Loans of people from banks, mean of four quarters, from 43.9% to 50.1%',
@@ -69,14 +75,18 @@ export const loansWithMovingRate = {
     at: 'BSI.Q.GR.N.A.A20.KF, KKF, HL and HHL.1.U2.2250.EUR.E, with loans made for up to a year (F) and all loans (A), 2025-Q4 to 2026-Q3',
     note: 'Loans of people from banks, mean of four quarters, from 64.2% to 71.2%',
   }),
-  HRV: listEcbRaiMoving.of(0.22, 2026, {
-    at: 'RAI.M.HR.SVLHPHH.EUR and U1.MIR.Z, 179 months from 2011-12 to 2026-10',
-    note: 'From the new home loans of twenty years. The true part is most likely between 4% and 41%',
-  }),
-  HUN: listEcbRaiMoving.of(0.2, 2026, {
-    at: 'RAI.M.HU.SVLHPHH.EUR and U1.MIR.Z, 257 months from 2003-01 to 2026-10',
-    note: 'From the new home loans of twenty years. The true part is most likely between 2% and 39%',
-  }),
+  HRV: listEcbRaiMoving
+    .of(0.22, 2026, { at: 'RAI.M.HR.SVLHPHH.EUR and U1.MIR.Z, 179 months from 2011-12 to 2026-10' })
+    .between(
+      { low: 0.04, high: 0.41 },
+      'In nine of ten countries where the part is known our sum is at most 19 points off',
+    ),
+  HUN: listEcbRaiMoving
+    .of(0.2, 2026, { at: 'RAI.M.HU.SVLHPHH.EUR and U1.MIR.Z, 257 months from 2003-01 to 2026-10' })
+    .between(
+      { low: 0.02, high: 0.39 },
+      'In nine of ten countries where the part is known our sum is at most 19 points off',
+    ),
   IRL: listEcbBsiResets.of(0.263, 2026, {
     at: 'BSI.Q.IE.N.A.A20.KF, KKF, HL and HHL.1.U2.2250.EUR.E, with loans made for up to a year (F) and all loans (A), 2025-Q4 to 2026-Q3',
     note: 'Loans of people from banks, mean of four quarters, from 24.7% to 27.9%',
@@ -114,22 +124,28 @@ export const loansWithMovingRate = {
       'Calculated from average rates. People also have credit lines, which nearly all float and aren’t in it, so the true part is a little higher',
     ),
   ),
-  POL: listEcbRaiMoving.of(0.64, 2026, {
-    at: 'RAI.M.PL.SVLHPHH.EUR and U1.MIR.Z, 215 months from 2005-01 to 2026-10',
-    note: 'From the new home loans of twenty years. The true part is most likely between 46% and 83%',
-  }),
+  POL: listEcbRaiMoving
+    .of(0.64, 2026, { at: 'RAI.M.PL.SVLHPHH.EUR and U1.MIR.Z, 215 months from 2005-01 to 2026-10' })
+    .between(
+      { low: 0.46, high: 0.83 },
+      'In nine of ten countries where the part is known our sum is at most 19 points off',
+    ),
   PRT: listEcbBsiResets.of(0.551, 2026, {
     at: 'BSI.Q.PT.N.A.A20.KF, KKF, HL and HHL.1.U2.2250.EUR.E, with loans made for up to a year (F) and all loans (A), 2025-Q4 to 2026-Q3',
     note: 'Loans of people from banks, mean of four quarters, from 53.0% to 57.6%',
   }),
-  ROU: listEcbRaiMoving.of(0.63, 2026, {
-    at: 'RAI.M.RO.SVLHPHH.EUR and U1.MIR.Z, 195 months from 2007-02 to 2026-10',
-    note: 'From the new home loans of twenty years. The true part is most likely between 45% and 82%',
-  }),
-  SVK: listEcbRaiMoving.of(0.06, 2026, {
-    at: 'RAI.M.SK.SVLHPHH.EUR and U1.MIR.Z, 274 months from 2004-01 to 2026-10',
-    note: 'From the new home loans of twenty years. The true part is most likely between 0% and 14%',
-  }),
+  ROU: listEcbRaiMoving
+    .of(0.63, 2026, { at: 'RAI.M.RO.SVLHPHH.EUR and U1.MIR.Z, 195 months from 2007-02 to 2026-10' })
+    .between(
+      { low: 0.43, high: 0.82 },
+      'In nine of ten countries where the part is known our sum is at most 19 points off. The lower end is what comes out when each month counts by the money lent in it, 43%',
+    ),
+  SVK: listEcbRaiMoving
+    .of(0.06, 2026, { at: 'RAI.M.SK.SVLHPHH.EUR and U1.MIR.Z, 274 months from 2004-01 to 2026-10' })
+    .between(
+      { low: 0, high: 0.14 },
+      'In nine of ten countries where the part is known our sum is at most 19 points off. The upper end is what ends or gets a new rate within 12 months in another table: it can’t be more',
+    ),
   SVN: listEcbBsiResets.of(0.187, 2026, {
     at: 'BSI.Q.SI.N.A.A20.KF, KKF, HL and HHL.1.U2.2250.EUR.E, with loans made for up to a year (F) and all loans (A), 2025-Q4 to 2026-Q3',
     note: 'Loans of people from banks, mean of four quarters, from 17.3% to 20.2%',

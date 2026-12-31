@@ -86,7 +86,7 @@ export const singapore = countryModel({
     }),
     findWorkInAMonth: estimatedBy(method.jobFindingFromLongTerm),
     takePart: by.work.takePart.of(0.67872, 2025),
-    forTheState: by.work.forTheState.of(0.094696, 2025, {
+    forTheState: by.work.forTheState.workSurveys.of(0.094696, 2025, {
       at: 'EMP_TEMP_SEX_AGE_INS_NB_A; sex=SEX_T; survey BA:5873',
     }),
     selfEmployed: by.work.selfEmployed.of(0.11777, 2025),
@@ -613,6 +613,8 @@ export const singapore = countryModel({
     borrowed: estimatedBy(method.fillMedian),
     profitTax: by.companies.profitTax.of(0.17, 2026),
     newCapitalTax: by.companies.newCapitalTax.of(0.13149, 2025),
+    employersCloseBySize: estimatedBy(method.largeClosingElsewhere),
+    staffInClosingBySize: estimatedBy(method.largeClosingElsewhere),
   },
 
   farms: {

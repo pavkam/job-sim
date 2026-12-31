@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { cannotBe, moreThanAdded, type Told } from './tableChecks';
+import { cannotBe, fewerOutOfWork, moreThanAdded, type Told } from './tableChecks';
 
 const FINE: Told = {
   gdp: [-0.01, -0.02, -0.01],
@@ -20,6 +20,14 @@ describe('what cannot be in a story of lost jobs', () => {
     expect(cannotBe({ ...FINE, unemploymentRate: [0.01, -0.02, -0.02] })).toEqual([
       'fewer out of work than at the start at the end of 2 years',
     ]);
+  });
+
+  it('takes fewer people out of work for no fault where the bank of another country sets the rate', () => {
+    const boom = { ...FINE, unemploymentRate: [0.01, -0.02, -0.02] };
+    expect(cannotBe(boom, true)).toEqual([]);
+    expect(fewerOutOfWork(boom)).toBe('fewer out of work than at the start at the end of 2 years');
+    const nobodyLeft = { ...boom, unemploymentRate: [0, -0.02, -0.045] };
+    expect(cannotBe(nobodyLeft, true)).toEqual(['only 0.5% out of work, 5.0% at the start']);
   });
 
   it('finds a country where nobody is left to hire, unless it began that way', () => {

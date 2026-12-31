@@ -187,9 +187,8 @@ export const sanMarino = placeOnMap({
     ),
     countryOwnsAbroadIn: estimatedBy(method.currencySharesFilled),
     countryOwesAbroadIn: estimatedBy(method.currencySharesFilled),
-    agreements: by.abroad.agreements.wtoRta.of({ eu_san_marino: 2002 }, 2026, {
-      at: 'Export of all agreements, sheet 1, RTA ID 386, columns Current signatories, Type and Entry into Force',
-      note: note.inTradeAgreement87,
+    agreements: by.abroad.agreements.ecTradeAgreements.of({ eu_san_marino: 1991 }, 2026, {
+      note: 'EU - San Marino: a customs union.',
     }),
   },
 

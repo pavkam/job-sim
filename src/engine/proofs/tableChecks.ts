@@ -23,13 +23,26 @@ const NOBODY_LEFT = 0.01;
 
 const inPercent = (share: number): string => (100 * share).toFixed(1);
 
-/** One line for each thing that can't be. */
-export function cannotBe(told: Told): string[] {
+/** In how many years fewer people are out of work at the end than at the start, where it is two or more. */
+export function fewerOutOfWork({
+  unemploymentRate,
+}: Pick<Told, 'unemploymentRate'>): string | undefined {
+  const years = unemploymentRate.filter(change => change < -SHOWN).length;
+  return years >= 2
+    ? `fewer out of work than at the start at the end of ${years} years`
+    : undefined;
+}
+
+/**
+ * One line for each thing that can't be. `rateFromAbroad`: another country's bank sets the rate here, by who is idle there. Then nobody
+ * takes a boom back, and fewer may be out of work than at the start. Elsewhere the bank does that.
+ */
+export function cannotBe(told: Told, rateFromAbroad = false): string[] {
   const { unemploymentRate, unemployed0, lost, created } = told;
-  const fewer = unemploymentRate.filter(change => change < -SHOWN).length;
+  const fewer = rateFromAbroad ? undefined : fewerOutOfWork(told);
   const least = unemployed0 + Math.min(...unemploymentRate);
   return [
-    ...(fewer >= 2 ? [`fewer out of work than at the start at the end of ${fewer} years`] : []),
+    ...(fewer ? [fewer] : []),
     ...(unemployed0 >= NOBODY_LEFT && least < NOBODY_LEFT
       ? [`only ${inPercent(least)}% out of work, ${inPercent(unemployed0)}% at the start`]
       : []),

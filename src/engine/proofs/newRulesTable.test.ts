@@ -4,7 +4,7 @@
  *
  * TABLE_OUT=<folder> npx vitest run --project logic src/engine/proofs/newRulesTable.test.ts
  * TABLE_COUNT: how many countries this time, 12 without it. TABLE_WHERE: only these, as "BRA USA". TABLE_KEPT: how much of the output
- * machines keep, 1 without it. TABLE_SETS: only these sets of rules, by name, as "today;comes back". TABLE_MOVES: spending_put_off, where
+ * machines keep, 1 without it. TABLE_SETS: only these sets of rules, by name, as "today;comes back", or "every". TABLE_MOVES: spending_put_off, where
  * it isn't the default. TABLE_WORLD=1: all countries at once, so that what one buys less is missing in what the others sell. Then every
  * set that isn't there yet runs whole, whatever TABLE_COUNT says, and TABLE_WHERE makes a world of these alone, to try it.
  * TABLE_PAGE=1 writes docs/model/bench/new-rules.md from what is there, unless a run shows what can't be (tableChecks.ts).
@@ -20,11 +20,12 @@ import { holds } from '../model/centralBank';
 import { definitionOf, type CountryDefinition } from '../model/define';
 import { hiringLacks } from '../model/hiringHere';
 import { beginRun, simulate } from '../model/run';
-import type { NewRules, Probe, Simulation } from '../model/simulation';
+import type { Abroad, NewRules, Probe, Simulation } from '../model/simulation';
+import { NOTHING_MOVED } from '../model/worth';
 import { TAXONOMY } from '../taxonomy';
 import { beginWorld } from '../world';
 import { NEW_RULES, openProofs } from './cases';
-import { cannotBe, moreThanAdded } from './tableChecks';
+import { cannotBe, fewerOutOfWork, moreThanAdded } from './tableChecks';
 
 const ROOT = join(import.meta.dirname, '../../..');
 const { library, places } = openProofs(path =>
@@ -43,26 +44,35 @@ const {
 
 const ON: NewRules = { ownWork: 'nobody lays them off', hiring: 'where customers wait' };
 const [comesBack, stays] = NEW_RULES;
-/** Whose results ask for an explanation: what each part does is run for them too. */
+/** Taken apart on the page: for them it is run too what happens when only their own bank holds. The page names others that ask for it. */
 const EXPLAINED = ['USA', 'BRA', 'TUR'];
-/** Whose bank holds its rate at the start, whatever happens: 'every bank', or that of one country. */
-type Holds = string;
+/** What else is held still in the world of a set, whatever happens. */
+interface Held {
+  /** Whose bank keeps its rate of the start: 'every bank', or that of one country. */
+  readonly bank?: string;
+  /** Whose money is worth as much as at the start. */
+  readonly money?: string;
+}
 const end = (
   name: string,
   rules: NewRules | undefined,
   other: NewRules | undefined,
-): (readonly [string, NewRules, Holds?])[] => {
+): (readonly [string, NewRules, Held?])[] => {
   const on = { ...rules, ...ON };
   return [
     [name, on],
     [`${name}, all of it`, { ...on, shortSpend: 'all of it' }],
     [`${name}, spent as at the other`, { ...on, lasting: other?.lasting }],
     [`${name}, nobody hired for who waits`, { ...on, hiring: undefined }],
-    [`${name}, no bank moves`, on, 'every bank'],
-    ...EXPLAINED.map(where => [`${name}, only ${where} holds`, on, where] as const),
+    [`${name}, no bank moves`, on, { bank: 'every bank' }],
+    ...EXPLAINED.flatMap(where => [
+      [`${name}, only ${where} holds`, on, { bank: where }] as const,
+      [`${name}, money of ${where} still`, on, { money: where }] as const,
+      [`${name}, only ${where} holds, its money still`, on, { bank: where, money: where }] as const,
+    ]),
   ];
 };
-const SETS: readonly (readonly [string, NewRules | undefined, Holds?])[] = [
+const SETS: readonly (readonly [string, NewRules | undefined, Held?])[] = [
   ['today', undefined],
   ...end('comes back', comesBack, stays),
   ...end('stays', stays, comesBack),
@@ -72,7 +82,13 @@ const holding = (country: Country): CountryDefinition => {
   const own = definitionOf(country);
   return { ...own, money: { ...own.money, currency: { ...own.money.currency, bank: holds(0) } } };
 };
-const WANTED = (TABLE_SETS ?? 'today;comes back;stays').split(';');
+/** The same from abroad, but its money doesn't gain or lose worth. What others tell it later still arrives. */
+const withMoneyStill = (abroad: Abroad): Abroad =>
+  Object.create(abroad, { worth: { value: abroad.worth?.map(() => NOTHING_MOVED) } }) as Abroad;
+const WANTED =
+  TABLE_SETS === 'every'
+    ? SETS.map(([name]) => name)
+    : (TABLE_SETS ?? 'today;comes back;stays').split(';');
 
 const LEVELS: readonly MetricId[] = [
   'gdp',
@@ -136,7 +152,10 @@ function yearly(run: Run) {
     soldAbroad: of(m => metrics.gdp.causes.find(({ id }) => id === 'abroad')!.values[m]! / gdp0),
     knockOn: of(m => metrics.jobsLostKnockOn.values[m]! / metrics.employed.baseline),
     waiting: of(m => -waits.reduce((sum, values) => sum + (values?.[m] ?? 0), 0) / gdp0),
-    ...(money && { prices: of(m => money.priceLevel.values[m]! - 1) }),
+    ...(money && {
+      prices: of(m => money.priceLevel.values[m]! - 1),
+      worth: of(m => money.worth[m]! - 1),
+    }),
     ...(rate && { rate: of(m => rate.values[m]!) }),
     ...(floor && { monthsAtFloor: floor.filter(held => held > 1e-9).length }),
     ...(ownersMoved && { awayAtEnd: of(m => ownersMoved.awayAtEnd[m]!) }),
@@ -197,7 +216,9 @@ describe.runIf(TABLE_OUT && TABLE_WORLD && !TABLE_PAGE)('the table, all countrie
     const among = TABLE_WHERE?.split(' ') ?? (await places());
     const all = await Promise.all(among.map(where => library.country(where)));
     const countries = all.filter(({ cannotRun }) => !cannotRun);
-    for (const [set, rules, bank] of setsWanted().filter(([name]) => !done.has(name))) {
+    for (const [set, rules, { bank, money } = {}] of setsWanted().filter(
+      ([name]) => !done.has(name),
+    )) {
       let last = '';
       const running: Simulation[] = [];
       const world = beginWorld(storyOf(countries[0]!, kept), countries, (country, _, abroad) => {
@@ -208,7 +229,7 @@ describe.runIf(TABLE_OUT && TABLE_WORLD && !TABLE_PAGE)('the table, all countrie
           own,
           effects,
           TAXONOMY,
-          abroad,
+          money === country.iso3 ? withMoneyStill(abroad) : abroad,
           probeOf(country, rules),
           held ? holding(country) : undefined,
         );
@@ -234,8 +255,9 @@ describe.runIf(TABLE_OUT && TABLE_WORLD && !TABLE_PAGE)('the table, all countrie
           return countries.map(({ iso3 }) => ({ where: iso3, broke: `${last}: ${String(error)}` }));
         }
       })();
-      // Where one bank holds, only its own country has something to say.
-      const told = lines.filter(({ where }) => !bank || bank === 'every bank' || where === bank);
+      // Where something is held in one country, only that one has something to say.
+      const only = money ?? (bank === 'every bank' ? undefined : bank);
+      const told = lines.filter(({ where }) => only === undefined || where === only);
       appendFileSync(
         out,
         told.map(line => JSON.stringify({ set, engine, ...line }) + '\n').join(''),
@@ -307,10 +329,13 @@ const middle = (values: readonly number[]): number =>
 
 describe.runIf(TABLE_OUT && TABLE_PAGE)('the page of the table', () => {
   it('writes docs/model/bench/new-rules.md', async () => {
-    const names = new Map(
-      (await Promise.all((await places()).map(where => library.country(where)))).map(
-        ({ iso3, name }) => [iso3, name] as const,
-      ),
+    const countries = await Promise.all((await places()).map(where => library.country(where)));
+    const names = new Map(countries.map(({ iso3, name }) => [iso3, name] as const));
+    /** Whose rate the bank of another country sets, by who is idle there. */
+    const rateFromAbroad = new Set(
+      countries
+        .filter(country => definitionOf(country).money.currency.follows !== undefined)
+        .map(({ iso3 }) => iso3),
     );
     const kept = Number(TABLE_KEPT ?? 1);
     const lines = linesOf(fileOf(kept, undefined, true));
@@ -357,17 +382,35 @@ describe.runIf(TABLE_OUT && TABLE_PAGE)('the page of the table', () => {
           ] as const,
       ),
     ];
-    const oddIn = (of: readonly Line[], more = ''): string[] =>
-      of.flatMap(line =>
-        'broke' in line
-          ? []
-          : cannotBe(line).map(what => `${names.get(line.where)}, ${line.set}${more}: ${what}`),
+    /** All runs that the page rests on, and what is different in them. */
+    const everyRun: readonly (readonly [readonly Line[], string])[] = [
+      [lines, ''],
+      [byThemselves, ', alone'],
+      ...['0.06', '0.8'].map(
+        moves =>
+          [linesOf(fileOf(kept, moves, true)), `, people move spending by ${moves}`] as const,
+      ),
+    ];
+    const named = (
+      whatOf: (line: { readonly where: string } & Yearly) => readonly string[],
+      runs = everyRun,
+    ): string[] =>
+      runs.flatMap(([of, more]) =>
+        of.flatMap(line =>
+          'broke' in line
+            ? []
+            : whatOf(line).map(what => `${names.get(line.where)}, ${line.set}${more}: ${what}`),
+        ),
       );
-    expect(oddIn([...lines, ...byThemselves]), "what can't be in a story of lost jobs").toEqual([]);
-    // The runs with another value are only shown for the first countries. What looks odd in any of them is named.
-    const odd = ['0.06', '0.8'].flatMap(moves =>
-      oddIn(linesOf(fileOf(kept, moves, true)), `, people move spending by ${moves}`),
-    );
+    const wrongIn = (runs: typeof everyRun): string[] =>
+      named(line => cannotBe(line, rateFromAbroad.has(line.where)), runs);
+    // What the page rests on has to be free of it. In the runs with another value it is named as the fault that it is.
+    expect(wrongIn(everyRun.slice(0, 2)), "what can't be in a story of lost jobs").toEqual([]);
+    const faults = wrongIn(everyRun.slice(2));
+    const broughtIn = named(line => {
+      const fewer = fewerOutOfWork(line);
+      return fewer && rateFromAbroad.has(line.where) ? [fewer] : [];
+    });
     /** All countries added up: what they make by its dollars, and people at work. */
     const ofWorld = (
       from: ReadonlyMap<string, Line>,
@@ -395,6 +438,15 @@ describe.runIf(TABLE_OUT && TABLE_PAGE)('the page of the table', () => {
         return what ? [`- ${names.get(where)}, ${name}: ${what}`] : [];
       }),
     );
+    const notApart = all
+      .filter(where => !EXPLAINED.includes(where))
+      .filter(where =>
+        CORNERS.some(([, set]) => {
+          const line = at.get(`${where} ${set}`);
+          return line && 'gdp' in line && moreThanAdded(line);
+        }),
+      )
+      .map(where => names.get(where)!);
     /** GDP at the end in the four corners, the lowest and the highest in bold. */
     const corners = (name: string, gdpOf: (set: string) => number | undefined): string => {
       const values = CORNERS.map(([, set]) => gdpOf(set));
@@ -417,15 +469,43 @@ describe.runIf(TABLE_OUT && TABLE_PAGE)('the page of the table', () => {
     const explained = (where: string, set: string): string => {
       const line = at.get(`${where} ${set}`);
       if (!line || 'broke' in line) {
-        return `| ${names.get(where)} | ${set} | broke off | | | | | | |`;
+        return `| ${names.get(where)} | ${set} | broke off | | | | | | | | |`;
       }
-      const gdpOf = (more: string): string => {
-        const one = at.get(`${where} ${set}, ${more}`);
-        return one && 'gdp' in one ? percent(one.gdp.at(-1)!) : 'not run';
-      };
+      const withWorth = (one: Line | undefined): string =>
+        one && 'gdp' in one
+          ? `${percent(one.gdp.at(-1)!)} (${one.worth ? percent(one.worth.at(-1)!) : 'not told'})`
+          : 'not run';
+      const gdpOf = (more: string): string => withWorth(at.get(`${where} ${set}, ${more}`));
       const [gdp, jobs] = [line.gdp.at(-1)!, line.employed.at(-1)!];
-      return `| ${names.get(where)} | ${set} | ${percent(gdp)} | ${percent(line.added)} | ${percent(line.canMake - line.added)} | ${gdp <= line.canMake && jobs <= 0 ? 'yes' : 'NO'} | ${gdpOf('nobody hired for who waits')} | ${gdpOf('no bank moves')} | ${gdpOf(`only ${where} holds`)} |`;
+      return `| ${names.get(where)} | ${set} | ${withWorth(line)} | ${percent(line.added)} | ${percent(line.canMake - line.added)} | ${gdp <= line.canMake && jobs <= 0 ? 'yes' : 'NO'} | ${gdpOf('nobody hired for who waits')} | ${gdpOf('no bank moves')} | ${gdpOf(`only ${where} holds`)} | ${gdpOf(`money of ${where} still`)} | ${gdpOf(`only ${where} holds, its money still`)} |`;
     };
+    /** What of a country's result hangs on its money, in words: where people expect the rate to come back. */
+    const moneyIn = (where: string): string => {
+      const [line, still] = ['comes back', `comes back, money of ${where} still`].map(set =>
+        at.get(`${where} ${set}`),
+      );
+      if (!line || !still || 'broke' in line || 'broke' in still || !line.worth) {
+        return `${names.get(where)}: not run.`;
+      }
+      const worth = line.worth.at(-1)!;
+      return `${names.get(where)} ends at ${percent(line.gdp.at(-1)!)}, and at ${percent(still.gdp.at(-1)!)} if its money keeps its worth. It ${worth < 0 ? 'loses' : 'gains'} ${(100 * Math.abs(worth)).toFixed(0)}% of it.`;
+    };
+    /** Who ends lower by the new rules than by today's, though they give people more to spend, and whether their money is worth more then. */
+    const lower = wheres.flatMap(where => {
+      const today = at.get(`${where} today`);
+      const runs = SHOWN.slice(1).flatMap(set => {
+        const line = at.get(`${where} ${set}`);
+        return line &&
+          'gdp' in line &&
+          today &&
+          'gdp' in today &&
+          line.gdp.at(-1)! < today.gdp.at(-1)! - 0.01
+          ? [line.worth && today.worth ? line.worth.at(-1)! > today.worth.at(-1)! : false]
+          : [];
+      });
+      return runs.length > 0 ? [{ where, dearer: runs.every(Boolean) }] : [];
+    });
+    const lowerShown = lower.filter(({ where }) => offAt(where).length <= 2);
     const engines = [...new Set([...lines, ...byThemselves].map(({ engine }) => engine))];
     expect(engines.length, 'all runs come from the same engine').toBe(1);
     const met = (is: boolean): string => (is ? 'as expected' : '**not as expected**');
@@ -454,6 +534,7 @@ describe.runIf(TABLE_OUT && TABLE_PAGE)('the page of the table', () => {
         line.employed.at(-1)! > today.employed.at(-1)!
       );
     };
+    /** What the rate still counts for in what owners decide when the years end that they look ahead. It counts less the later it is. */
     const away = lines.flatMap(line =>
       'awayAtEnd' in line && line.awayAtEnd ? [Math.abs(line.awayAtEnd.at(-1)!)] : [],
     );
@@ -462,13 +543,16 @@ describe.runIf(TABLE_OUT && TABLE_PAGE)('the page of the table', () => {
       '',
       `Made by newRulesTable.test.ts on ${new Date().toISOString().slice(0, 10)}, with the engine as of "${engines[0]}". The story is "AI stops improving in 2027", ${kept === 1 ? 'and machines keep all the output' : `and machines keep ${100 * kept}% of the output`}. Each country has its own version of it, by the kinds of work that people do there. All go through it at once, so what one buys less is missing in what the others sell. "Alone" is the same country by itself, while everybody else goes on buying from it as before. All numbers are against the start, in %. No number of the engine was changed after seeing it, and none of it is a forecast.`,
       '',
-      `**Only the first ${all.length} countries can be a result, and not all of them are.** For them every fact is known that the new rules read. But Brazil, Turkey and Sweden aren’t one yet, for the reasons below, and for the United States only the whole range is. For all others some parts of the rules are off, and what stands here is a preview. So the world as a whole is one too. A part that is off mostly means that the bank's rate does less.`,
+      `**Only the first ${all.length} countries can be a result, once the wrong numbers named below are mended, and not all of them.** For them every fact is known that the new rules read. But Brazil, Turkey and Sweden aren’t one yet, for the reasons below, and for the United States only the whole range is. For all others some parts of the rules are off, and what stands here is a preview. So the world as a whole is one too. A part that is off mostly means that the bank's rate does less.`,
       '',
       'What is missing for all of them:',
       '',
       '- The state doesn’t answer lost taxes yet. It borrows, whatever its law says.',
       '- Child care that closes when fewer parents work isn’t in it.',
       '- Hiring and the closing of whole places don’t run together yet. So nothing is said here about shocks that take output too.',
+      '- 386 of 3,291 numbers on how many work for themselves, by kind of business, are wrong, in 117 countries and other places: an empty cell of a survey was read as nobody. The new rules read them. They are being mended, and then all of this runs again.',
+      '- The bank reckons with what past studies say that its rate does to GDP, the same for every country, and not with what it does in this engine.',
+      '- Homes, offices and shops still count as gone with the jobs of those who manage them. The rule that lets them stand isn’t in this set yet.',
       '- How the bank goes too far, and what its money is worth while it is at its floor, is still being looked at.',
       '',
       '"Comes back" and "stays" are two of four answers to what theory leaves open. In "comes back" people expect the bank’s rate to come back, and all spend a gain that lasts alike. In "stays" they expect it to stay, and the richest pile the gain up. The other two are in a table of their own below.',
@@ -497,24 +581,28 @@ describe.runIf(TABLE_OUT && TABLE_PAGE)('the page of the table', () => {
       '',
       ...(doubts.length > 0 ? doubts : ['None.']),
       '',
-      ...(odd.length > 0
+      ...(broughtIn.length > 0
         ? [
-            'In the runs with another value for how readily people move spending to a later year, a few countries have fewer people out of work than at the start. It can be, for a while, where buyers abroad spend earlier:',
+            'In a few runs fewer people are out of work than at the start. In all of these countries the bank of another country sets the rate, by who is idle there and not here. So when it cuts, more is bought here too, and nobody takes that back. We gave Cambodia and Nicaragua a bank of their own as a test, in a world of 26 countries. It cut later, and nobody fewer was out of work than at the start.',
             '',
-            ...odd.map(what => `- ${what}`),
+            ...broughtIn.map(what => `- ${what}`),
             '',
           ]
         : []),
-      '## The three that go up, taken apart',
+      `## ${EXPLAINED.length} countries taken apart`,
       '',
-      'After 19 years. "Can be made": GDP is no higher than what the machines and the people at work can make, and no more people work than at the start.',
+      'After 19 years. "Can be made": GDP is no higher than what the machines and the people at work can make, and no more people work than at the start. In brackets is what the country’s money is worth against all others by then, in % against the start. Where a bank holds its rate its money moves too. The last two columns keep the money still, so what lies between them is what the rate does by itself.',
       '',
-      '| Country | Rules | GDP | What the story’s new jobs can make | What people hired again can make | Can be made | GDP if nobody is hired for customers who wait | GDP if no bank moves its rate | GDP if only its own bank doesn’t |',
-      '| --- | --- | --- | --- | --- | --- | --- | --- | --- |',
+      '| Country | Rules | GDP | What the story’s new jobs can make | What people hired again can make | Can be made | GDP if nobody is hired for customers who wait | GDP if no bank moves its rate | GDP if only its own bank doesn’t | GDP if its bank moves and its money keeps its worth | GDP if its bank doesn’t and its money keeps its worth |',
+      '| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |',
       ...EXPLAINED.flatMap(where => ['comes back', 'stays'].map(set => explained(where, set))),
       '',
-      '- **United States.** The answers lie far apart, and that is the main thing to know about it. It hangs on what the owners of the machines do with a gain that lasts: spend it like everybody else, or pile it up. No fact says which, and the table above, from the lowest to the highest, shows what that alone does. Its bank matters as much: without its lower rate GDP ends below the start in both rows here.',
-      '- **Brazil and Turkey.** All of the rise comes from their banks, which begin with a high rate and have far to go. In theory a bank only closes the gap. A rate that stays that much lower for good has to follow from what people save and what machines bring, and lenders may ask more for the risk. Why the gap would stay open otherwise is an open question, so this is no result yet.',
+      ...(notApart.length > 0
+        ? [`Not taken apart yet, though they are hard to believe too: ${notApart.join(', ')}.`, '']
+        : []),
+      '- **United States.** The answers lie far apart, and that is the main thing to know about it. It hangs on what the owners of the machines do with a gain that lasts: spend it like everybody else, or pile it up. No fact says which, and the table above, from the lowest to the highest, shows what that alone does.',
+      `- **How much of it is the money.** ${EXPLAINED.map(moneyIn).join(' ')}`,
+      '- **Brazil and Turkey.** Their banks begin with a high rate and have far to go. In theory a bank only closes the gap. A rate that stays that much lower for good has to follow from what people save and what machines bring, and lenders may ask more for the risk. Why the gap would stay open otherwise is an open question. So is whether their money can lose that much and never win it back. So this is no result yet.',
       '',
       '## What was written down before the first run',
       '',
@@ -526,11 +614,20 @@ describe.runIf(TABLE_OUT && TABLE_PAGE)('the page of the table', () => {
       `| Where all spend a gain that lasts, GDP ends above the start and below what can be made. Fewer work than at the start, more than by today's rules | ${each('USA', alike, between('USA'))} | ${each('BRA', alike, between('BRA'))} |`,
       `| Where owners spend little of it, GDP ends below the start | ${each('USA', piled, line => line.gdp.at(-1)! < 0)} | ${each('BRA', piled, line => line.gdp.at(-1)! < 0)} |`,
       '',
-      `At the end of the years that people look ahead they expect the bank’s rate to stand at most ${(100 * Math.max(...away)).toFixed(1)} points from where it began, in every country.`,
+      `How far the bank’s rate is still from where it began when the years end that people look ahead counts for little in what owners decide: at most ${(100 * Math.max(...away)).toFixed(1)} points a year. That is because it counts less the later it comes, not because the rate is back.`,
       '',
       '## Known to be wrong',
       '',
+      ...faults.map(
+        what =>
+          `- **${what}.** Its own bank should have kept that from happening. It leaves its rate low for too long and then has to turn round, so jobs swing. This is only in the runs with another value for how readily people move spending, but the fault can be behind smaller swings elsewhere.`,
+      ),
       '- **Sweden.** Its money gains worth for 19 years, so it loses customers abroad. The model takes what idle people no longer buy abroad for a surplus that lasts. That is being mended.',
+      ...(lower.length > 0
+        ? [
+            `- **${lower.length} countries end at least a point lower than by today’s rules**, in at least one of the two answers${lowerShown.length > 0 ? `, among them ${lowerShown.map(({ where }) => names.get(where)).join(', ')}` : ''}. In ${lower.filter(({ dearer }) => dearer).length} of them their money is worth more by then than by today’s rules, as in Sweden. So it is probably the same fault. Nobody has tested that yet.`,
+          ]
+        : []),
       '',
       '## All facts',
       '',

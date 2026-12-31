@@ -500,6 +500,56 @@ export const ukraine = countryModel({
       estimatedBy(method.kindPayGroup),
     ),
     workForThemselves: table.industries.workForThemselves.UKR,
+    peopleInLarge: by.industries.peopleInLarge.of(
+      {
+        mfg_elec_veh: 0.6813,
+        construction: 0.139,
+        hotels: 0.1094,
+        food_service: 0.09609,
+        real_estate: 0.08211,
+        legal_account: 0.04851,
+      },
+      2024,
+      {
+        at: words(
+          'sbs_sc_ovw, UA, EMP_NR, ',
+          {
+            mfg_elec_veh: 'C26 C27 C29 C30,',
+            construction: 'F41 F42 F43,',
+            hotels: 'I55,',
+            food_service: 'I56,',
+            real_estate: 'L68,',
+            legal_account: 'M69,',
+          },
+          ' GE250 over TOTAL, 2024',
+        ),
+      },
+    ),
+    salesOfLarge: by.industries.salesOfLarge.of(
+      {
+        mfg_elec_veh: 0.6127,
+        construction: 0.1954,
+        hotels: 0.1654,
+        food_service: 0.5676,
+        real_estate: 0.08977,
+        legal_account: 0.1304,
+      },
+      2024,
+      {
+        at: words(
+          'sbs_sc_ovw, UA, NETTUR_MEUR, ',
+          {
+            mfg_elec_veh: 'C26 C27 C29 C30,',
+            construction: 'F41 F42 F43,',
+            hotels: 'I55,',
+            food_service: 'I56,',
+            real_estate: 'L68,',
+            legal_account: 'M69,',
+          },
+          ' GE250 over TOTAL, 2024',
+        ),
+      },
+    ),
     workers: estimatedBy(method.sectorSplitOwn),
     soldToHouseholds: estimatedBy(method.fillMedian),
     soldAbroad: table.industries.soldAbroad.UKR,
@@ -513,6 +563,7 @@ export const ukraine = countryModel({
   companies: {
     debt: by.companies.debt.of(0.4108, 2023),
     bankLoans: estimatedBy(method.bankLoansCompaniesCredit),
+    bankLoansOfSmall: by.companies.bankLoansOfSmall.of(0.5533, 2025),
     loanRate: by.companies.loanRate.wbLendingRate.of(0.197, 2025),
     cash: estimatedBy(method.banksFill),
     profitsOwnedAbroad: by.companies.profitsOwnedAbroad.of(0.0715, 2023, {
@@ -533,6 +584,8 @@ export const ukraine = countryModel({
     borrowed: estimatedBy(method.fillMedian),
     profitTax: by.companies.profitTax.of(0.18, 2026),
     newCapitalTax: by.companies.newCapitalTax.of(0.11235, 2025),
+    employersCloseBySize: estimatedBy(method.largeClosingElsewhere),
+    staffInClosingBySize: estimatedBy(method.largeClosingElsewhere),
   },
 
   farms: {

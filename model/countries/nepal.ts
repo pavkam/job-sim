@@ -62,7 +62,7 @@ export const nepal = countryModel({
     }),
     findWorkInAMonth: estimatedBy(method.jobFindingFromLongTerm),
     takePart: by.work.takePart.of(0.41421, 2025),
-    forTheState: by.work.forTheState.of(0.119415, 2022, {
+    forTheState: by.work.forTheState.workSurveys.of(0.119415, 2022, {
       at: 'EMP_TEMP_SEX_AGE_INS_NB_A; sex=SEX_T; survey BB:7344',
     }),
     selfEmployed: by.work.selfEmployed.of(0.77458, 2025),
@@ -487,7 +487,7 @@ export const nepal = countryModel({
         },
         2025,
       ),
-      estimatedBy(method.sectorAccounts),
+      estimatedBy(method.foodFactories, method.sectorAccounts),
     ),
     paysEmployees: estimatedBy(method.fillMedian),
     workForThemselves: withRest(
@@ -526,6 +526,8 @@ export const nepal = countryModel({
     borrowed: estimatedBy(method.fillMedian),
     profitTax: estimatedBy(method.fillMedian),
     newCapitalTax: estimatedBy(method.newCapitalTaxFill),
+    employersCloseBySize: estimatedBy(method.largeClosingElsewhere),
+    staffInClosingBySize: estimatedBy(method.largeClosingElsewhere),
   },
 
   farms: {

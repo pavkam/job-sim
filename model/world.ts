@@ -291,10 +291,10 @@ export const wholeWorld: World = {
       ),
     ),
     forTheState: estimated(
-      share(0.123809),
+      share(0.121913),
       method.worldWeightedMean,
       from.workSurveys.at(
-        'mean of 180 countries weighted by employment (130 of them published, the rest our estimates)',
+        'mean of 180 countries weighted by employment (148 of them published, the rest our estimates)',
         2025,
         'The average of 180 countries, with 99.2% of the world’s people at work',
       ),
@@ -983,9 +983,9 @@ export const wholeWorld: World = {
     paysEmployees: estimated(
       ratio(
         row(INDUSTRIES)([
-          0.1637, 0.1682, 0.3962, 0.4012, 0.3439, 0.4581, 0.4491, 0.3104, 0.5502, 0.4736, 0.4513,
-          0.4252, 0.5673, 0.4969, 0.5754, 0.4883, 0.4494, 0.3915, 0.05277, 0.5559, 0.6445, 0.5944,
-          0.7591, 0.8338, 0.7581, 0.8703, 0.5421, 0.6405,
+          0.1637, 0.1682, 0.402, 0.3995, 0.343, 0.4572, 0.4487, 0.3104, 0.5502, 0.4741, 0.4509,
+          0.4253, 0.5671, 0.4973, 0.5757, 0.4883, 0.4493, 0.3918, 0.05277, 0.556, 0.6447, 0.5944,
+          0.7591, 0.8338, 0.7581, 0.8705, 0.5423, 0.6405,
         ]),
       ),
       method.kindPayWorld,
@@ -1006,9 +1006,9 @@ export const wholeWorld: World = {
     workForThemselves: estimated(
       share(
         row(INDUSTRIES)([
-          0.8675, 0.2104, 0.3939, 0.4162, 0.1956, 0.2587, 0.1011, 0.1035, 0.3604, 0.3537, 0.5844,
-          0.4853, 0.1378, 0.1165, 0.4526, 0.1211, 0.0733, 0.06468, 0.3314, 0.2731, 0.2591, 0.1639,
-          0.008942, 0.05378, 0.08816, 0.05611, 0.2611, 0.3879,
+          0.8679, 0.2227, 0.3973, 0.417, 0.1979, 0.26, 0.114, 0.1076, 0.3608, 0.3559, 0.5873,
+          0.4878, 0.138, 0.1233, 0.4543, 0.125, 0.07575, 0.07161, 0.3322, 0.2827, 0.2629, 0.1661,
+          0.008522, 0.05383, 0.08933, 0.06115, 0.2614, 0.3877,
         ]),
       ),
       method.kindPayWorld,
@@ -1024,10 +1024,10 @@ export const wholeWorld: World = {
     workers: estimated(
       share(
         row(INDUSTRIES)([
-          0.255517, 0.0061242, 0.021037, 0.0463496, 0.0205721, 0.0238474, 0.0201359, 0.00960637,
-          0.0861392, 0.0216309, 0.121463, 0.0385047, 0.0137621, 0.00554627, 0.0359188, 0.0150105,
-          0.0135749, 0.00247111, 0.00599464, 0.00694821, 0.0144951, 0.0242904, 0.044585, 0.0503813,
-          0.031304, 0.0115284, 0.00873062, 0.0445323,
+          0.254819, 0.00624898, 0.0212115, 0.0464195, 0.0206067, 0.023887, 0.020127, 0.00959509,
+          0.0862998, 0.0217609, 0.122696, 0.0376857, 0.0136589, 0.00547131, 0.0360339, 0.0148228,
+          0.0135995, 0.00244941, 0.00600954, 0.00696808, 0.0142258, 0.0241694, 0.0445876, 0.0507982,
+          0.031424, 0.0115383, 0.00833237, 0.0445538,
         ]),
       ),
       method.worldWeightedMean,
@@ -1043,7 +1043,33 @@ export const wholeWorld: World = {
           ' of them published, the rest our estimates)',
         ),
         2026,
-        'The average of 180 countries, with 99.2% of the world’s people at work',
+        words('The average of 180 countries, with 99.2% of the world’s people at ', {
+          mining:
+            'work. Before 2026-12-31 it was 0.0061242, the mean of 180 countries weighted by employment',
+          mfg_food:
+            'work. Before 2026-12-31 it was 0.021037, the mean of 180 countries weighted by employment',
+          wholesale:
+            'work. Before 2026-12-31 it was 0.0216309, the mean of 180 countries weighted by employment',
+          retail:
+            'work. Before 2026-12-31 it was 0.121463, the mean of 180 countries weighted by employment',
+          transport:
+            'work. Before 2026-12-31 it was 0.0385047, the mean of 180 countries weighted by employment',
+          logistics:
+            'work. Before 2026-12-31 it was 0.0137621, the mean of 180 countries weighted by employment',
+          hotels:
+            'work. Before 2026-12-31 it was 0.00554627, the mean of 180 countries weighted by employment',
+          info_comms:
+            'work. Before 2026-12-31 it was 0.0150105, the mean of 180 countries weighted by employment',
+          insurance:
+            'work. Before 2026-12-31 it was 0.00247111, the mean of 180 countries weighted by employment',
+          prof_other:
+            'work. Before 2026-12-31 it was 0.0144951, the mean of 180 countries weighted by employment',
+          education:
+            'work. Before 2026-12-31 it was 0.0503813, the mean of 180 countries weighted by employment',
+          arts_sport:
+            'work. Before 2026-12-31 it was 0.00873062, the mean of 180 countries weighted by employment',
+          rest: 'work',
+        }),
       ),
     ),
     buysFrom: worldSupply,

@@ -59,7 +59,7 @@ export const comoros = countryModel({
     }),
     findWorkInAMonth: estimatedBy(method.jobFindingFromLongTerm),
     takePart: by.work.takePart.of(0.54852, 2025),
-    forTheState: by.work.forTheState.of(0.169435, 2021, {
+    forTheState: by.work.forTheState.workSurveys.of(0.169435, 2021, {
       at: 'EMP_TEMP_SEX_AGE_INS_NB_A; sex=SEX_T; survey BA:14125',
     }),
     selfEmployed: by.work.selfEmployed.of(0.573906, 2025),
@@ -358,28 +358,24 @@ export const comoros = countryModel({
       { other: 0.5368, EUR: 0.04978, USD: 0.4134 },
       2025,
     ),
-    agreements: by.abroad.agreements.wtoRta.of(
-      { afcfta: 2019, comesa: 1994, eu_eastern_and_southern_africa_states: 2019, sadc: 2000 },
-      2026,
-      {
+    agreements: joined(
+      by.abroad.agreements.wtoRta.of({ afcfta: 2019, comesa: 1994, sadc: 2000 }, 2026, {
         at: words(
           'Export of all agreements, sheet 1, RTA ID ',
-          {
-            afcfta: '1086,',
-            comesa: '121,',
-            eu_eastern_and_southern_africa_states: '469,',
-            sadc: '45,',
-          },
+          { afcfta: '1086,', comesa: '121,', sadc: '45,' },
           ' columns Current signatories, Type and Entry into Force',
         ),
         note: {
           afcfta: 'African Continental Free Trade Area (AfCFTA): free trade in goods.',
           comesa: 'Common Market for Eastern and Southern Africa (COMESA): a customs union.',
-          eu_eastern_and_southern_africa_states:
-            'EU - Eastern and Southern Africa States: free trade in goods.',
           sadc: 'Southern African Development Community (SADC): free trade in goods.',
         },
-      },
+      }),
+      by.abroad.agreements.ecTradeAgreements.of(
+        { eu_eastern_and_southern_africa_states: 2019 },
+        2026,
+        { note: note.inTradeAgreement65 },
+      ),
     ),
   },
 
@@ -479,6 +475,8 @@ export const comoros = countryModel({
     borrowed: estimatedBy(method.fillMedian),
     profitTax: estimatedBy(method.fillMedian),
     newCapitalTax: estimatedBy(method.newCapitalTaxFill),
+    employersCloseBySize: estimatedBy(method.largeClosingElsewhere),
+    staffInClosingBySize: estimatedBy(method.largeClosingElsewhere),
   },
 
   farms: {

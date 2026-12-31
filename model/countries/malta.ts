@@ -49,6 +49,10 @@ export const malta = countryModel({
       at: 'UNE_TUNE_SEX_AGE_DUR_NB_A; sex=SEX_T; DUR_AGGREGATE_MGE12 / the sum of all durations given; survey BA:341',
     }),
     findWorkInAMonth: estimatedBy(method.jobFindingFromLongTerm),
+    placeStaysEmpty: by.work.placeStaysEmpty.of(2.33, 2026, {
+      at: 'jvs_q_r21, JOBVAC, NACE B-T, NSA, over lfsi_sta_q, THS, Y15-74, NSA, divided by 3; mean of 39 quarters, 2017 to 2026',
+      note: '1.3 months in 2017, the shortest year, and 3.69 in 2025, the longest. Open places in all kinds of business but farms.',
+    }),
     takePart: by.work.takePart.of(0.65455, 2025),
     forTheState: estimatedBy(method.fillClusterMedian),
     selfEmployed: by.work.selfEmployed.of(0.137506, 2025),
@@ -509,20 +513,18 @@ export const malta = countryModel({
         },
         2025,
       ),
-      estimatedBy(method.sectorAccounts),
+      estimatedBy(method.foodFactories, method.sectorAccounts),
     ),
     paysEmployees: withRest(table.industries.paysEmployees.MLT, estimatedBy(method.kindPayGroup)),
     workForThemselves: withRest(
       joined(
-        by.industries.workForThemselves.of(
+        by.industries.workForThemselves.ilostatStatusKind.of(
           {
             agri: 0.5729,
-            utilities: 0,
             construction: 0.29,
             info_comms: 0.09485,
             real_estate: 0.3937,
             admin_support: 0.09192,
-            public_admin: 0,
             education: 0.05595,
             arts_sport: 0.08649,
             personal_household: 0.5152,
@@ -533,12 +535,10 @@ export const malta = countryModel({
               'EMP_TEMP_SEX_STE_ECO_NB_A; sex=SEX_T; STE_AGGREGATE_SLF over SLF and EES, ISIC rev. 4 ',
               {
                 agri: 'A,',
-                utilities: 'D E,',
                 construction: 'F,',
                 info_comms: 'J,',
                 real_estate: 'L,',
                 admin_support: 'N,',
-                public_admin: 'O U,',
                 education: 'P,',
                 arts_sport: 'R,',
                 personal_household: 'S T,',
@@ -547,11 +547,64 @@ export const malta = countryModel({
             ),
           },
         ),
-        by.industries.workForThemselves.of({ mining: 0 }, 2020, {
-          at: 'EMP_TEMP_SEX_STE_ECO_NB_A; sex=SEX_T; STE_AGGREGATE_SLF over SLF and EES, ISIC rev. 4 B, 2020',
-        }),
+        by.industries.workForThemselves.ilostatStatusKindStatusByRest.of({ mining: 0.431 }, 2020),
+        by.industries.workForThemselves.ilostatStatusKindStatusByRest.of(
+          { utilities: 0.0497, public_admin: 0.01588 },
+          2025,
+          {
+            at: words(
+              'EMP_TEMP_SEX_STE_ECO_NB_A; sex=SEX_T; STE_AGGREGATE_SLF over SLF and EES, ISIC rev. 4 ',
+              { utilities: 'D E,', public_admin: 'O U,' },
+              ' 2025',
+            ),
+          },
+        ),
       ),
       estimatedBy(method.kindPayGroup),
+    ),
+    peopleInLarge: table.industries.peopleInLarge.MLT,
+    salesOfLarge: joined(
+      by.industries.salesOfLarge.of(
+        { mfg_metal: 0.1425, wholesale: 0.02644, retail: 0.1704 },
+        2022,
+        {
+          at: words(
+            'sbs_sc_ovw, MT, NETTUR_MEUR, ',
+            { mfg_metal: 'C24 C25 C28 C33,', wholesale: 'G46,', retail: 'G45 G47,' },
+            ' GE250 over TOTAL, 2022',
+          ),
+        },
+      ),
+      by.industries.salesOfLarge.of(
+        {
+          hotels: 0.3574,
+          food_service: 0.1168,
+          insurance: 0,
+          admin_support: 0.1749,
+          personal_household: 0,
+        },
+        2024,
+        {
+          at: words(
+            'sbs_sc_ovw, MT, NETTUR_MEUR, ',
+            {
+              hotels: 'I55,',
+              food_service: 'I56,',
+              insurance: 'K65,',
+              admin_support: 'N77 N78 N79 N80 N81 N82,',
+              personal_household: 'S95 S96,',
+            },
+            ' GE250 over TOTAL, 2024',
+          ),
+          note: words('Companies with 250 people or ', {
+            personal_household: 'more. Clubs, unions and home help are not in the survey',
+            rest: 'more',
+          }),
+        },
+      ),
+      by.industries.salesOfLarge.of({ arts_sport: 0.4623 }, 2023, {
+        at: 'sbs_sc_ovw, MT, NETTUR_MEUR, R90 R91 R92 R93, GE250 over TOTAL, 2023',
+      }),
     ),
     workers: estimatedBy(method.sectorSplitOwn),
     soldToHouseholds: withRest(
@@ -645,6 +698,20 @@ export const malta = countryModel({
       },
     ),
     employersClose: table.companies.employersClose.MLT,
+    employersCloseBySize: withRest(
+      by.companies.employersCloseBySize.of(
+        { '1_4': 0.07757, '5_9': 0.02239, '10_plus': 0.009433, all: 0.05732 },
+        2023,
+      ),
+      estimatedBy(method.largeClosingElsewhere),
+    ),
+    staffInClosingBySize: withRest(
+      by.companies.staffInClosingBySize.of(
+        { '1_4': 0.07015, '5_9': 0.02197, '10_plus': 0.004481, all: 0.01488 },
+        2023,
+      ),
+      estimatedBy(method.largeClosingElsewhere),
+    ),
     employersOpen: table.companies.employersOpen.MLT,
     employersLeftAfter1: table.companies.employersLeftAfter1.MLT,
     employersLeftAfter3: by.companies.employersLeftAfter3.of(

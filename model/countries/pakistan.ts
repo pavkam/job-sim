@@ -59,7 +59,7 @@ export const pakistan = countryModel({
     }),
     findWorkInAMonth: estimatedBy(method.jobFindingFromLongTerm),
     takePart: by.work.takePart.of(0.55019, 2025),
-    forTheState: by.work.forTheState.of(0.068784, 2025, {
+    forTheState: by.work.forTheState.workSurveys.of(0.068784, 2025, {
       at: 'EMP_TEMP_SEX_AGE_INS_NB_A; sex=SEX_T; survey BA:538',
     }),
     selfEmployed: by.work.selfEmployed.of(0.566387, 2025),
@@ -608,6 +608,8 @@ export const pakistan = countryModel({
     borrowed: estimatedBy(method.fillMedian),
     profitTax: by.companies.profitTax.of(0.29, 2026),
     newCapitalTax: estimatedBy(method.newCapitalTaxFill),
+    employersCloseBySize: estimatedBy(method.largeClosingElsewhere),
+    staffInClosingBySize: estimatedBy(method.largeClosingElsewhere),
   },
 
   farms: {

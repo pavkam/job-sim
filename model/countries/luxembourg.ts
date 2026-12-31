@@ -57,8 +57,12 @@ export const luxembourg = countryModel({
     findWorkInAMonth: by.work.findWorkInAMonth.of(0.0837, 2026, {
       at: 'Eurostat lfsi_long_q, wstatus=UNE_EMP, unit=PC_UNE, s_adj=SA, sex=T, mean of last 4 quarters (quarterly 23.1%)',
     }),
+    placeStaysEmpty: by.work.placeStaysEmpty.of(1.98, 2026, {
+      at: 'jvs_q_r21, JOBVAC, NACE A-T, NSA, over lfsi_sta_q, THS, Y15-74, NSA, divided by 3; mean of 46 quarters, 2015 to 2026',
+      note: '1.41 months in 2015, the shortest year, and 2.82 in 2022, the longest. Open places in all kinds of business. They come from the list of the employment office, where a filled place may stay, so this may be too long.',
+    }),
     takePart: by.work.takePart.of(0.6094, 2025),
-    forTheState: estimatedBy(method.fillClusterMedian),
+    forTheState: by.work.forTheState.oecdPeopleBySector.of(0.1569, 2025),
     selfEmployed: by.work.selfEmployed.of(0.103173, 2025),
     informal: by.work.informal.of(0.04435, 2025, {
       at: 'EMP_NIFL_SEX_RT_A; sex=SEX_T; survey BB:6341',
@@ -187,6 +191,7 @@ export const luxembourg = countryModel({
       },
       2025,
     ),
+    stateByIsic: estimatedBy(method.stateEmploysAccounts),
     byIsic: table.jobs.byIsic.LUX,
     payShare: estimatedBy(method.payShareByGroup),
     gdpShare: estimatedBy(method.gdpShareByGroup),
@@ -575,36 +580,33 @@ export const luxembourg = countryModel({
           ),
         },
       ),
-      estimatedBy(method.sectorAccounts),
+      estimatedBy(method.sectorAccounts, method.foodFactories),
     ),
     paysEmployees: withRest(table.industries.paysEmployees.LUX, estimatedBy(method.kindPayGroup)),
     workForThemselves: withRest(
       joined(
-        by.industries.workForThemselves.of(
-          {
-            agri: 0.7326,
-            utilities: 0,
-            real_estate: 0.3741,
-            arts_sport: 0.2269,
-            personal_household: 0.2782,
-          },
+        by.industries.workForThemselves.ilostatStatusKind.of(
+          { agri: 0.7326, real_estate: 0.3741, arts_sport: 0.2269, personal_household: 0.2782 },
           2024,
           {
             at: words(
               'EMP_TEMP_SEX_STE_ECO_NB_A; sex=SEX_T; STE_AGGREGATE_SLF over SLF and EES, ISIC rev. 4 ',
-              {
-                agri: 'A,',
-                utilities: 'D E,',
-                real_estate: 'L,',
-                arts_sport: 'R,',
-                personal_household: 'S T,',
-              },
+              { agri: 'A,', real_estate: 'L,', arts_sport: 'R,', personal_household: 'S T,' },
               ' 2024',
             ),
           },
         ),
-        by.industries.workForThemselves.of(
-          { construction: 0, info_comms: 0, admin_support: 0, public_admin: 0, education: 0 },
+        by.industries.workForThemselves.ilostatStatusKindStatusByRest.of({ utilities: 0 }, 2024, {
+          at: 'EMP_TEMP_SEX_STE_ECO_NB_A; sex=SEX_T; STE_AGGREGATE_SLF over SLF and EES, ISIC rev. 4 D E, 2024',
+        }),
+        by.industries.workForThemselves.ilostatStatusKindStatusByRest.of(
+          {
+            construction: 0.08154,
+            info_comms: 0.1758,
+            admin_support: 0.1319,
+            public_admin: 0.01371,
+            education: 0.04909,
+          },
           2025,
           {
             at: words(
@@ -622,6 +624,64 @@ export const luxembourg = countryModel({
         ),
       ),
       estimatedBy(method.fillMedian, method.kindPayGroup),
+    ),
+    peopleInLarge: by.industries.peopleInLarge.of(
+      {
+        mining: 0,
+        construction: 0.1859,
+        food_service: 0.2694,
+        real_estate: 0,
+        social_care: 0.6243,
+        personal_household: 0,
+      },
+      2024,
+      {
+        at: words(
+          'sbs_sc_ovw, LU, EMP_NR, ',
+          {
+            mining: 'B05 B06 B07 B08 B09,',
+            construction: 'F41 F42 F43,',
+            food_service: 'I56,',
+            real_estate: 'L68,',
+            social_care: 'Q87 Q88,',
+            personal_household: 'S95 S96,',
+          },
+          ' GE250 over TOTAL, 2024',
+        ),
+        note: words('Companies with 250 people or ', {
+          personal_household: 'more. Clubs, unions and home help are not in the survey',
+          rest: 'more',
+        }),
+      },
+    ),
+    salesOfLarge: by.industries.salesOfLarge.of(
+      {
+        mining: 0,
+        construction: 0.1919,
+        food_service: 0.2343,
+        real_estate: 0,
+        social_care: 0.6771,
+        personal_household: 0,
+      },
+      2024,
+      {
+        at: words(
+          'sbs_sc_ovw, LU, NETTUR_MEUR, ',
+          {
+            mining: 'B05 B06 B07 B08 B09,',
+            construction: 'F41 F42 F43,',
+            food_service: 'I56,',
+            real_estate: 'L68,',
+            social_care: 'Q87 Q88,',
+            personal_household: 'S95 S96,',
+          },
+          ' GE250 over TOTAL, 2024',
+        ),
+        note: words('Companies with 250 people or ', {
+          personal_household: 'more. Clubs, unions and home help are not in the survey',
+          rest: 'more',
+        }),
+      },
     ),
     workers: withRest(table.industries.workers.LUX, estimatedBy(method.jobsWorkplaceSplit)),
     soldToHouseholds: table.industries.soldToHouseholds.LUX,
@@ -646,6 +706,7 @@ export const luxembourg = countryModel({
       at: 'ECB BSI.M.LU.N.A.A20.A.1.U2.2240.Z01.E, loans to companies by banks, December 2025, over GDP (Eurostat nama_10_gdp, B1GQ, CP_MEUR)',
     }),
     bankLoansWithMovingRate: estimatedBy(method.loansMovingRate),
+    bankLoansOfSmall: by.companies.bankLoansOfSmall.of(0.379, 2025),
     loanRate: by.companies.loanRate.ecbMirCompanies.of(0.0329, 2025, {
       at: 'ECB MIR.M.LU.B.A2I.AM.R.A.2240.EUR.N, cost of borrowing for corporations, new business, mean of 12 months of 2025',
     }),
@@ -791,6 +852,20 @@ export const luxembourg = countryModel({
       },
     ),
     employersClose: table.companies.employersClose.LUX,
+    employersCloseBySize: withRest(
+      by.companies.employersCloseBySize.of(
+        { '1_4': 0.1162, '5_9': 0.0137, '10_plus': 0.003088, all: 0.07422 },
+        2023,
+      ),
+      estimatedBy(method.largeClosingElsewhere),
+    ),
+    staffInClosingBySize: withRest(
+      by.companies.staffInClosingBySize.of(
+        { '1_4': 0.06869, '5_9': 0.01251, '10_plus': 0.000878, all: 0.007494 },
+        2023,
+      ),
+      estimatedBy(method.largeClosingElsewhere),
+    ),
     employersOpen: table.companies.employersOpen.LUX,
     employersLeftAfter1: measured(
       share({

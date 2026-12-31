@@ -2,7 +2,7 @@
 Script: `scripts/data/loans_follow_by_years.mjs`. What is published is in [running_loans.md](running_loans.md).
 
 ## What we have
-`household_loans_moving_rate` for eight more countries of Europe, all estimated. The range is what the test below found, less where another table sets a limit.
+`household_loans_moving_rate` for eight more countries of Europe, all estimated. The range is what the test below found, less where another table sets a limit, and wider where a second look gave a lower number. It stands beside the number in the app.
 
 | Country | Part that follows | Most likely between | Limit from another table |
 | --- | --- | --- | --- |
@@ -12,7 +12,7 @@ Script: `scripts/data/loans_follow_by_years.mjs`. What is published is in [runni
 | Denmark | 36% | 17 and 54% | |
 | Hungary | 20% | 2 and 39% | |
 | Poland | 64% | 46 and 83% | |
-| Romania | 63% | 45 and 82% | |
+| Romania | 63% | 43 and 82% | |
 | Slovakia | 6% | 0 and 14% | 14% |
 
 ## How

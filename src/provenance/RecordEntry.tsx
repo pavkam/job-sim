@@ -27,12 +27,12 @@ const LONG = 60;
 
 /** One record: what it says, how good it is, where it stands and whether a second look agreed. */
 export function RecordEntry({ record, name }: Props) {
-  const { label, value, quality, source, method, year, locator, note, error } = record;
+  const { label, value, quality, source, method, year, locator, note, error, range } = record;
   const lines = checkLines(record);
   const check = mainCheck(lines);
   const said = sentence(note);
   const kind = kindWords(record);
-  const range = rangeWords(record);
+  const howFar = rangeWords(record);
   return (
     <li className={styles.entry}>
       <p className={styles.top}>
@@ -61,7 +61,7 @@ export function RecordEntry({ record, name }: Props) {
         <CheckSign sign={check.sign} />
         <span>{check.brief}</span>
       </p>
-      {range && <p className={styles.range}>{range}</p>}
+      {howFar && <p className={styles.range}>{howFar}</p>}
       <details className={styles.more}>
         <summary>Exact place and checks</summary>
         <div className={styles.inside}>
@@ -84,6 +84,11 @@ export function RecordEntry({ record, name }: Props) {
                   </>
                 )}
                 {error.locator}
+              </Property>
+            )}
+            {range && (
+              <Property icon="note" name="Why this range" long={range.why.length > LONG}>
+                {sentence(range.why)}
               </Property>
             )}
             <Property icon="year" name="Year">

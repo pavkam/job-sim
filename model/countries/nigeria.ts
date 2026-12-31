@@ -68,7 +68,7 @@ export const nigeria = countryModel({
     }),
     findWorkInAMonth: estimatedBy(method.jobFindingFromLongTerm),
     takePart: by.work.takePart.of(0.816, 2025),
-    forTheState: by.work.forTheState.of(0.035826, 2025, {
+    forTheState: by.work.forTheState.workSurveys.of(0.035826, 2025, {
       at: 'EMP_TEMP_SEX_AGE_INS_NB_A; sex=SEX_T; survey BA:8313',
     }),
     selfEmployed: by.work.selfEmployed.of(0.861806, 2025),
@@ -647,6 +647,8 @@ export const nigeria = countryModel({
     borrowed: estimatedBy(method.fillMedian),
     profitTax: by.companies.profitTax.of(0.3, 2026),
     newCapitalTax: by.companies.newCapitalTax.of(0.11802, 2025),
+    employersCloseBySize: estimatedBy(method.largeClosingElsewhere),
+    staffInClosingBySize: estimatedBy(method.largeClosingElsewhere),
   },
 
   farms: {

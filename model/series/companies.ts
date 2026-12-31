@@ -94,6 +94,12 @@ export const pricePerProfit = measures(
     note: 'Median of the trailing price-to-earnings ratios of 50 listed companies; a median of companies, not the price of the whole market over its profits',
   },
 );
+export const bankLoansOfSmall = measures(
+  'share',
+  from.oecdSmeScoreboard,
+  'DF_SMEE_SCOREBOARD, {code}, LOAN, SME, OUTSTANDING, PT_LOAN_OUT, {year}',
+  { error: noneKnown, note: note.smallCompanyLoans },
+);
 export const borrowed = measures(
   'share',
   from.oecdCompanySheets,
@@ -123,6 +129,34 @@ export const bankLoans = measures(
   from.ecbBsiCompanies,
   'ECB BSI.M.AT.N.A.A20.A.1.U2.2240.Z01.E, loans to companies by banks, December {year}, over GDP (Eurostat nama_10_gdp, B1GQ, CP_MEUR)',
   { error: noneKnown, note: note.bankLoansCompanies3, method: method.bankLoansCompaniesEcb },
+);
+export const employersCloseBySize = measures(
+  'share',
+  from.eurostatBdSalge1Size,
+  words(
+    'bd_salge1_size, {code}, B-S_X_O_S94, ',
+    { '1_4': '1-4,', '5_9': '5-9,', '10_plus': 'GE10,', all: 'TOTAL,' },
+    ' 2022, {year}',
+  ),
+  {
+    error: noneKnown,
+    note: 'Companies with employees. Closing is the end of the last employee, with or without the end of the company. Sold or merged is not closed. Mean of 2022, {year}',
+    method: method.closingBySize,
+  },
+);
+export const staffInClosingBySize = measures(
+  'share',
+  from.eurostatBdSalge1Size,
+  words(
+    'bd_salge1_size, {code}, B-S_X_O_S94, ',
+    { '1_4': '1-4,', '5_9': '5-9,', '10_plus': 'GE10,', all: 'TOTAL,' },
+    ' 2022, {year}',
+  ),
+  {
+    error: noneKnown,
+    note: 'The staff of the companies that close, over the staff of all in this class. A class with much larger and much smaller companies closes more of the smaller ones, so this is below the share of companies. Mean of 2022, {year}',
+    method: method.closingBySize,
+  },
 );
 export const employersLeftAfter5 = measures(
   'share',

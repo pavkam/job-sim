@@ -54,7 +54,7 @@ export const chile = countryModel({
     }),
     findWorkInAMonth: estimatedBy(method.jobFindingFromLongTerm),
     takePart: by.work.takePart.of(0.6264, 2025),
-    forTheState: by.work.forTheState.of(0.096063, 2025, {
+    forTheState: by.work.forTheState.workSurveys.of(0.096063, 2025, {
       at: 'EMP_TEMP_SEX_AGE_INS_NB_A; sex=SEX_T; survey BA:460',
     }),
     selfEmployed: by.work.selfEmployed.of(0.238631, 2025),
@@ -558,6 +558,7 @@ export const chile = countryModel({
   companies: {
     debt: by.companies.debt.of(0.9421, 2024),
     bankLoans: estimatedBy(method.bankLoansCompaniesCredit),
+    bankLoansOfSmall: by.companies.bankLoansOfSmall.of(0.2, 2025),
     loanRate: by.companies.loanRate.wbLendingRate.of(0.0418, 2018),
     cash: by.companies.cash.oecdFinBs.of(0.1493, 2025),
     profitsOwnedAbroad: by.companies.profitsOwnedAbroad.of(0.1289, 2023, {
@@ -581,6 +582,8 @@ export const chile = countryModel({
     }),
     profitTax: by.companies.profitTax.of(0.27, 2026),
     newCapitalTax: by.companies.newCapitalTax.of(0.04509, 2025),
+    employersCloseBySize: estimatedBy(method.largeClosingElsewhere),
+    staffInClosingBySize: estimatedBy(method.largeClosingElsewhere),
   },
 
   farms: {

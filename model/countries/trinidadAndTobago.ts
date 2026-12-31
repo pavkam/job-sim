@@ -57,7 +57,7 @@ export const trinidadAndTobago = countryModel({
     outForAYear: estimatedBy(method.fillClusterMedian),
     findWorkInAMonth: estimatedBy(method.jobFindingFromLongTerm),
     takePart: by.work.takePart.of(0.53715, 2025),
-    forTheState: by.work.forTheState.of(0.233816, 2024, {
+    forTheState: by.work.forTheState.workSurveys.of(0.233816, 2024, {
       at: 'EMP_TEMP_SEX_AGE_INS_NB_A; sex=SEX_T; survey BA:549',
     }),
     selfEmployed: by.work.selfEmployed.of(0.248555, 2025),
@@ -414,27 +414,24 @@ export const trinidadAndTobago = countryModel({
     rateOfOtherBanks: estimatedBy(method.policyRateAbroad),
     countryOwnsAbroadIn: estimatedBy(method.currencySharesFilled),
     countryOwesAbroadIn: estimatedBy(method.currencySharesFilled),
-    agreements: by.abroad.agreements.wtoRta.of(
-      { caricom: 1973, eu_cariforum_states: 2008, gstp: 1989, uk_cariforum_states: 2021 },
-      2026,
-      {
+    agreements: joined(
+      by.abroad.agreements.wtoRta.of({ caricom: 1973, gstp: 1989 }, 2026, {
         at: words(
           'Export of all agreements, sheet 1, RTA ID ',
-          {
-            caricom: '141,',
-            eu_cariforum_states: '605,',
-            gstp: '146,',
-            uk_cariforum_states: '1097,',
-          },
+          { caricom: '141,', gstp: '146,' },
           ' columns Current signatories, Type and Entry into Force',
         ),
         note: {
           caricom: 'Caribbean Community and Common Market (CARICOM): a customs union.',
-          eu_cariforum_states: 'EU - CARIFORUM States: free trade in goods.',
           gstp: 'Global System of Trade Preferences among Developing Countries (GSTP): lower customs on some goods.',
-          uk_cariforum_states: 'United Kingdom - CARIFORUM States: free trade in goods.',
         },
-      },
+      }),
+      by.abroad.agreements.ecTradeAgreements.of({ eu_cariforum_states: 2008 }, 2026, {
+        note: note.inTradeAgreement56,
+      }),
+      by.abroad.agreements.ukPreferentialTariffs.of({ uk_cariforum_states: 2021 }, 2026, {
+        note: note.inTradeAgreement125,
+      }),
     ),
   },
 
@@ -530,36 +527,43 @@ export const trinidadAndTobago = countryModel({
     ),
     paysEmployees: estimatedBy(method.fillMedian),
     workForThemselves: withRest(
-      by.industries.workForThemselves.of(
-        {
-          agri: 0.6322,
-          mining: 0,
-          utilities: 0.01533,
-          construction: 0.3178,
-          info_comms: 0.1578,
-          public_admin: 0,
-          education: 0.05724,
-          arts_sport: 0.269,
-          personal_household: 0.7044,
-        },
-        2024,
-        {
-          at: words(
-            'EMP_TEMP_SEX_STE_ECO_NB_A; sex=SEX_T; STE_AGGREGATE_SLF over SLF and EES, ISIC rev. 4 ',
-            {
-              agri: 'A,',
-              mining: 'B,',
-              utilities: 'D E,',
-              construction: 'F,',
-              info_comms: 'J,',
-              public_admin: 'O U,',
-              education: 'P,',
-              arts_sport: 'R,',
-              personal_household: 'S,',
-            },
-            ' 2024',
-          ),
-        },
+      joined(
+        by.industries.workForThemselves.ilostatStatusKind.of(
+          {
+            agri: 0.6322,
+            construction: 0.3178,
+            info_comms: 0.1578,
+            education: 0.05724,
+            arts_sport: 0.269,
+            personal_household: 0.7044,
+          },
+          2024,
+          {
+            at: words(
+              'EMP_TEMP_SEX_STE_ECO_NB_A; sex=SEX_T; STE_AGGREGATE_SLF over SLF and EES, ISIC rev. 4 ',
+              {
+                agri: 'A,',
+                construction: 'F,',
+                info_comms: 'J,',
+                education: 'P,',
+                arts_sport: 'R,',
+                personal_household: 'S,',
+              },
+              ' 2024',
+            ),
+          },
+        ),
+        by.industries.workForThemselves.ilostatStatusKindStatusByRest.of(
+          { mining: 0.03283, utilities: 0.01533, public_admin: 0.001683 },
+          2024,
+          {
+            at: words(
+              'EMP_TEMP_SEX_STE_ECO_NB_A; sex=SEX_T; STE_AGGREGATE_SLF over SLF and EES, ISIC rev. 4 ',
+              { mining: 'B,', utilities: 'D E,', public_admin: 'O U,' },
+              ' 2024',
+            ),
+          },
+        ),
       ),
       estimatedBy(method.kindPayGroup, method.fillMedian),
     ),
@@ -596,6 +600,8 @@ export const trinidadAndTobago = countryModel({
     borrowed: estimatedBy(method.fillMedian),
     profitTax: by.companies.profitTax.of(0.3, 2026),
     newCapitalTax: estimatedBy(method.newCapitalTaxFill),
+    employersCloseBySize: estimatedBy(method.largeClosingElsewhere),
+    staffInClosingBySize: estimatedBy(method.largeClosingElsewhere),
   },
 
   farms: {

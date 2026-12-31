@@ -82,10 +82,6 @@ export const turksAndCaicosIslands = placeOnMap({
     travellersSpend: by.abroad.travellersSpend.of(0.00316397, 2018),
     sentHome: by.abroad.sentHome.of(0.00569258, 2018),
     sentAway: by.abroad.sentAway.of(0.0982444, 2018),
-    agreements: by.abroad.agreements.wtoRta.of({ eu_oct: 1971 }, 2026, {
-      at: 'Export of all agreements, sheet 1, RTA ID 148, columns Current signatories, Type and Entry into Force',
-      note: note.inTradeAgreement83,
-    }),
   },
 
   links: {

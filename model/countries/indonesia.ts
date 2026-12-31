@@ -58,7 +58,7 @@ export const indonesia = countryModel({
     }),
     findWorkInAMonth: estimatedBy(method.jobFindingFromLongTerm),
     takePart: by.work.takePart.of(0.6748, 2025),
-    forTheState: by.work.forTheState.of(0.095209, 2024, {
+    forTheState: by.work.forTheState.workSurveys.of(0.095209, 2024, {
       at: 'EMP_TEMP_SEX_AGE_INS_NB_A; sex=SEX_T; survey BA:510',
     }),
     selfEmployed: by.work.selfEmployed.of(0.535048, 2025),
@@ -586,7 +586,7 @@ export const indonesia = countryModel({
           ),
         },
       ),
-      estimatedBy(method.sectorAccounts),
+      estimatedBy(method.foodFactories, method.sectorAccounts),
     ),
     paysEmployees: estimatedBy(method.fillMedian),
     workForThemselves: table.industries.workForThemselves.IDN,
@@ -606,6 +606,7 @@ export const indonesia = countryModel({
   companies: {
     debt: by.companies.debt.of(0.22, 2024),
     bankLoans: estimatedBy(method.bankLoansCompaniesCredit),
+    bankLoansOfSmall: by.companies.bankLoansOfSmall.of(0.1749, 2025),
     loanRate: by.companies.loanRate.wbLendingRate.of(0.085, 2025),
     cash: estimatedBy(method.banksFill),
     profitsOwnedAbroad: by.companies.profitsOwnedAbroad.of(0.051, 2023, {
@@ -629,6 +630,8 @@ export const indonesia = countryModel({
     borrowed: by.companies.borrowed.of(0.318, 2023),
     profitTax: by.companies.profitTax.of(0.22, 2026),
     newCapitalTax: by.companies.newCapitalTax.of(0.2442, 2025),
+    employersCloseBySize: estimatedBy(method.largeClosingElsewhere),
+    staffInClosingBySize: estimatedBy(method.largeClosingElsewhere),
   },
 
   farms: {

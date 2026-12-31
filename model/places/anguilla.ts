@@ -1,7 +1,6 @@
 import { placeOnMap } from '../kit/country';
 import { estimatedBy, withRest } from '../kit/estimate';
 import * as method from '../methods';
-import * as note from '../notes';
 import * as by from '../series';
 import * as table from '../tables';
 
@@ -63,13 +62,6 @@ export const anguilla = placeOnMap({
   },
 
   // Trade, and what is owned abroad
-
-  abroad: {
-    agreements: by.abroad.agreements.wtoRta.of({ eu_oct: 1971 }, 2026, {
-      at: 'Export of all agreements, sheet 1, RTA ID 148, columns Current signatories, Type and Entry into Force',
-      note: note.inTradeAgreement83,
-    }),
-  },
 
   links: {
     ownsCompaniesIn: table.links.ownsCompaniesIn.AIA,

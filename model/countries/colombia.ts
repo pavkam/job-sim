@@ -59,7 +59,7 @@ export const colombia = countryModel({
     }),
     findWorkInAMonth: estimatedBy(method.jobFindingFromLongTerm),
     takePart: by.work.takePart.of(0.65172, 2025),
-    forTheState: by.work.forTheState.of(0.036655, 2025, {
+    forTheState: by.work.forTheState.workSurveys.of(0.036655, 2025, {
       at: 'EMP_TEMP_SEX_AGE_INS_NB_A; sex=SEX_T; survey BA:358',
     }),
     selfEmployed: by.work.selfEmployed.of(0.455734, 2025),
@@ -590,7 +590,10 @@ export const colombia = countryModel({
   },
 
   industries: {
-    valueAdded: withRest(table.industries.valueAdded.COL, estimatedBy(method.sectorSplit)),
+    valueAdded: withRest(
+      table.industries.valueAdded.COL,
+      estimatedBy(method.foodFactories, method.sectorSplit),
+    ),
     paysEmployees: withRest(table.industries.paysEmployees.COL, estimatedBy(method.kindPayGroup)),
     workForThemselves: table.industries.workForThemselves.COL,
     workers: estimatedBy(method.sectorSplitOwn),
@@ -606,6 +609,7 @@ export const colombia = countryModel({
   companies: {
     debt: by.companies.debt.of(0.2919, 2024),
     bankLoans: estimatedBy(method.bankLoansCompaniesCredit),
+    bankLoansOfSmall: by.companies.bankLoansOfSmall.of(0.2298, 2025),
     loanRate: by.companies.loanRate.wbLendingRate.of(0.1431, 2025),
     cash: by.companies.cash.oecdFinBs.of(0.0927, 2025),
     profitsOwnedAbroad: by.companies.profitsOwnedAbroad.of(0.0653, 2023, {
@@ -626,6 +630,8 @@ export const colombia = countryModel({
     borrowed: by.companies.borrowed.of(0.22, 2024),
     profitTax: by.companies.profitTax.of(0.35, 2025),
     newCapitalTax: by.companies.newCapitalTax.of(0.32592, 2025),
+    employersCloseBySize: estimatedBy(method.largeClosingElsewhere),
+    staffInClosingBySize: estimatedBy(method.largeClosingElsewhere),
   },
 
   farms: {

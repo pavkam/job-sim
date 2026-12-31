@@ -46,6 +46,24 @@ export function staffingOf({ lost, kept, withDoors }: StaffingSetup): Staffing {
   };
 }
 
+export interface Customers {
+  /** What companies count on, a part of what was asked for at the start. */
+  readonly counted: number;
+  /** What people in new jobs make already, a part of what was made at the start. Nobody is hired for whom they serve. */
+  readonly newJobs: number;
+  /** Whether the places of this kind are counted one by one. */
+  readonly places: boolean;
+}
+
+/**
+ * Customers that wait for somebody to be hired. Where places are counted, those that the shock left get fuller, so all customers count beyond
+ * what is still made. Where they aren't, places went with what they made, and up to the start their customers wait for new ones.
+ */
+export const waitingFor = (
+  { canMake }: Pick<Staffing, 'canMake'>,
+  { counted, newJobs, places }: Customers,
+): number => Math.max(0, counted - Math.max(places ? 0 : 1, canMake + newJobs));
+
 /** Accounting: with as many people out of work from month to month, as many jobs end in a month as are found. A part of all jobs. */
 export const jobsEnd = (finding: number, unemployed: number): number =>
   (finding * unemployed) / (1 - unemployed);

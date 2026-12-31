@@ -51,8 +51,11 @@ export const latvia = countryModel({
     findWorkInAMonth: by.work.findWorkInAMonth.of(0.0943, 2026, {
       at: 'Eurostat lfsi_long_q, wstatus=UNE_EMP, unit=PC_UNE, s_adj=SA, sex=T, mean of last 4 quarters (quarterly 25.7%)',
     }),
+    placeStaysEmpty: by.work.placeStaysEmpty.of(1.73, 2026, {
+      note: '0.958 months in 2015, the shortest year, and 2.32 in 2022, the longest. Open places in all kinds of business.',
+    }),
     takePart: by.work.takePart.of(0.61282, 2025),
-    forTheState: estimatedBy(method.fillClusterMedian),
+    forTheState: by.work.forTheState.oecdPeopleBySector.of(0.2331, 2025),
     selfEmployed: by.work.selfEmployed.of(0.14515, 2025),
     informal: by.work.informal.of(0.08906, 2025, {
       at: 'EMP_NIFL_SEX_RT_A; sex=SEX_T; survey BB:3074',
@@ -159,6 +162,7 @@ export const latvia = countryModel({
       },
       2025,
     ),
+    stateByIsic: estimatedBy(method.stateEmploysAccounts),
     byIsic: table.jobs.byIsic.LVA,
     payShare: estimatedBy(method.payShareByGroup),
     gdpShare: estimatedBy(method.gdpShareByGroup),
@@ -521,23 +525,63 @@ export const latvia = countryModel({
     ),
     paysEmployees: withRest(table.industries.paysEmployees.LVA, estimatedBy(method.kindPayGroup)),
     workForThemselves: withRest(
-      by.industries.workForThemselves.of(
-        {
-          agri: 0.4594,
-          mining: 0,
-          utilities: 0,
-          construction: 0.1886,
-          info_comms: 0.1269,
-          real_estate: 0.2287,
-          admin_support: 0.1085,
-          public_admin: 0,
-          education: 0.03309,
-          arts_sport: 0.228,
-          personal_household: 0.6518,
-        },
-        2025,
+      joined(
+        by.industries.workForThemselves.ilostatStatusKind.of(
+          {
+            agri: 0.4594,
+            construction: 0.1886,
+            info_comms: 0.1269,
+            real_estate: 0.2287,
+            admin_support: 0.1085,
+            education: 0.03309,
+            arts_sport: 0.228,
+            personal_household: 0.6518,
+          },
+          2025,
+        ),
+        by.industries.workForThemselves.ilostatStatusKindStatusByRest.of(
+          { mining: 0.04041, utilities: 0.03272, public_admin: 0.002636 },
+          2025,
+          {
+            at: words(
+              'EMP_TEMP_SEX_STE_ECO_NB_A; sex=SEX_T; STE_AGGREGATE_SLF over SLF and EES, ISIC rev. 4 ',
+              { mining: 'B,', utilities: 'D E,', public_admin: 'O,' },
+              ' 2025',
+            ),
+          },
+        ),
       ),
       estimatedBy(method.kindPayGroup),
+    ),
+    peopleInLarge: table.industries.peopleInLarge.LVA,
+    salesOfLarge: by.industries.salesOfLarge.of(
+      {
+        wholesale: 0.1176,
+        retail: 0.4708,
+        hotels: 0.2352,
+        food_service: 0.2466,
+        arts_sport: 0.1746,
+        personal_household: 0,
+      },
+      2024,
+      {
+        at: words(
+          'sbs_sc_ovw, LV, NETTUR_MEUR, ',
+          {
+            wholesale: 'G46,',
+            retail: 'G45 G47,',
+            hotels: 'I55,',
+            food_service: 'I56,',
+            arts_sport: 'R90 R91 R92 R93,',
+            personal_household: 'S95 S96,',
+          },
+          ' GE250 over TOTAL, 2024',
+        ),
+        note: words('Companies with 250 people or ', {
+          personal_household: 'more. Clubs, unions and home help are not in the survey',
+          rest: 'more',
+        }),
+      },
     ),
     workers: estimatedBy(method.sectorSplitOwn),
     buysFrom: table.industries.buysFrom.LVA,
@@ -560,6 +604,9 @@ export const latvia = countryModel({
     debt: by.companies.debt.of(0.4893, 2024),
     bankLoans: by.companies.bankLoans.of(0.1664, 2025, {
       at: 'ECB BSI.M.LV.N.A.A20.A.1.U2.2240.Z01.E, loans to companies by banks, December 2025, over GDP (Eurostat nama_10_gdp, B1GQ, CP_MEUR)',
+    }),
+    bankLoansOfSmall: by.companies.bankLoansOfSmall.of(0.8518, 2025, {
+      note: 'Each country says for itself what a small or medium-sized company is, some by staff or sales, some by the size of the loan. So countries can’t be held against each other. Counted in another way since 2018',
     }),
     loanRate: by.companies.loanRate.ecbMirCompanies.of(0.0491, 2025, {
       at: 'ECB MIR.M.LV.B.A2I.AM.R.A.2240.EUR.N, cost of borrowing for corporations, new business, mean of 12 months of 2025',
@@ -590,6 +637,20 @@ export const latvia = countryModel({
     businessesLeftAfter3: table.companies.businessesLeftAfter3.LVA,
     businessesLeftAfter5: table.companies.businessesLeftAfter5.LVA,
     employersClose: table.companies.employersClose.LVA,
+    employersCloseBySize: withRest(
+      by.companies.employersCloseBySize.of(
+        { '1_4': 0.0483, '5_9': 0.01138, '10_plus': 0.005305, all: 0.03842 },
+        2023,
+      ),
+      estimatedBy(method.largeClosingElsewhere),
+    ),
+    staffInClosingBySize: withRest(
+      by.companies.staffInClosingBySize.of(
+        { '1_4': 0.04122, '5_9': 0.01361, '10_plus': 0.002359, all: 0.009957 },
+        2023,
+      ),
+      estimatedBy(method.largeClosingElsewhere),
+    ),
     employersOpen: table.companies.employersOpen.LVA,
     employersLeftAfter1: table.companies.employersLeftAfter1.LVA,
     employersLeftAfter3: table.companies.employersLeftAfter3.LVA,

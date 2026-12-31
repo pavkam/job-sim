@@ -1,6 +1,6 @@
 /**
- * What people here have to spend in a year, and what part of it they do spend. The rest is what keeps their wealth in step with their
- * income in a growing economy. Equations: docs/model/equations.md, "What lasts in an income".
+ * What people here have to spend in a year, and what part of it they do spend. The rest they save.
+ * Equations: docs/model/equations.md, "What lasts in an income".
  */
 
 /** All in dollars a year, at the start. */

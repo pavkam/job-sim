@@ -59,7 +59,7 @@ export const iran = countryModel({
     }),
     findWorkInAMonth: estimatedBy(method.jobFindingFromLongTerm),
     takePart: by.work.takePart.of(0.41111, 2025),
-    forTheState: by.work.forTheState.of(0.14218, 2024, {
+    forTheState: by.work.forTheState.workSurveys.of(0.14218, 2024, {
       at: 'EMP_TEMP_SEX_AGE_INS_NB_A; sex=SEX_T; survey BA:675',
     }),
     selfEmployed: by.work.selfEmployed.of(0.432009, 2025),
@@ -450,7 +450,7 @@ export const iran = countryModel({
         },
         2024,
       ),
-      estimatedBy(method.sectorAccounts),
+      estimatedBy(method.foodFactories, method.sectorAccounts),
     ),
     paysEmployees: withRest(
       by.industries.paysEmployees.of(
@@ -500,6 +500,8 @@ export const iran = countryModel({
     borrowed: estimatedBy(method.fillMedian),
     profitTax: estimatedBy(method.fillMedian),
     newCapitalTax: estimatedBy(method.newCapitalTaxFill),
+    employersCloseBySize: estimatedBy(method.largeClosingElsewhere),
+    staffInClosingBySize: estimatedBy(method.largeClosingElsewhere),
   },
 
   farms: {

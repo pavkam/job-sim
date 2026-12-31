@@ -60,7 +60,7 @@ export const australia = countryModel({
     }),
     findWorkInAMonth: estimatedBy(method.jobFindingFromLongTerm),
     takePart: by.work.takePart.of(0.6649, 2025),
-    forTheState: by.work.forTheState.of(0.289225, 2021, {
+    forTheState: by.work.forTheState.workSurveys.of(0.289225, 2021, {
       at: 'EMP_TEMP_SEX_AGE_INS_NB_A; sex=SEX_T; survey BB:15747',
     }),
     selfEmployed: by.work.selfEmployed.of(0.150603, 2025),
@@ -150,6 +150,7 @@ export const australia = countryModel({
       },
       2025,
     ),
+    stateByIsic: estimatedBy(method.stateEmploysAccounts),
     byIsic: table.jobs.byIsic.AUS,
     payShare: estimatedBy(method.payShareByGroup),
     gdpShare: estimatedBy(method.gdpShareByGroup),
@@ -458,7 +459,10 @@ export const australia = countryModel({
   },
 
   industries: {
-    valueAdded: withRest(table.industries.valueAdded.AUS, estimatedBy(method.sectorSplit)),
+    valueAdded: withRest(
+      table.industries.valueAdded.AUS,
+      estimatedBy(method.foodFactories, method.sectorSplit),
+    ),
     paysEmployees: withRest(table.industries.paysEmployees.AUS, estimatedBy(method.kindPayGroup)),
     workForThemselves: table.industries.workForThemselves.AUS,
     workers: estimatedBy(method.sectorSplitOwn),
@@ -477,6 +481,9 @@ export const australia = countryModel({
   companies: {
     debt: by.companies.debt.of(0.6084, 2024),
     bankLoans: estimatedBy(method.bankLoansCompaniesCredit),
+    bankLoansOfSmall: by.companies.bankLoansOfSmall.of(0.5138, 2025, {
+      note: 'Each country says for itself what a small or medium-sized company is, some by staff or sales, some by the size of the loan. So countries can’t be held against each other. Counted in another way since 2024',
+    }),
     loanRate: by.companies.loanRate.wbLendingRate.of(0.051, 2019),
     cash: estimatedBy(method.banksFill),
     profitsOwnedAbroad: by.companies.profitsOwnedAbroad.of(0.1183, 2023, {
@@ -501,6 +508,8 @@ export const australia = countryModel({
     profitTax: by.companies.profitTax.of(0.3, 2026),
     newCapitalTax: by.companies.newCapitalTax.of(0.2856, 2025),
     debtService: by.companies.debtService.of(0.41, 2026),
+    employersCloseBySize: estimatedBy(method.largeClosingElsewhere),
+    staffInClosingBySize: estimatedBy(method.largeClosingElsewhere),
   },
 
   farms: {

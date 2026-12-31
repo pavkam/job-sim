@@ -31,11 +31,11 @@ The sum is over what each can sell, not over the number of places. Otherwise the
 
 **2. Close for good**, by whichever comes first:
 
-- **The lease ends** and $b < 0$ at the sales that are *expected* ([what lasts](equations.md#what-lasts-in-an-income), the path that builders read too). Of leases of $T$ years, $1/(12\,T)$ end in a month.
+- **The lease ends** and $b < 0$ at the sales that are *expected*: of all customers together it is learned over time whether they stay. How many places share them everybody sees at once ([what lasts](equations.md#what-lasts-in-an-income), the path that builders read too). Of leases of $T$ years, $1/(12\,T)$ end in a month.
 - **The money is gone.** Debts are paid from the same money. Who has $b < 0$ and loses $d - b$ a year, or $r + d$ while shut, and has reserves for $R$ years of $s + r$, closes at the rate $(d - b)/(12\,R\,(s + r))$ a month.
 - **For reasons of their own**, such as an owner who retires: the part $a$ a year, the same in good and bad times. It stays out of the spread.
 
-**3. Open.** New places come as in [rule 1](workplaces.md#rule-1-a-place-is-built-when-it-is-needed-and-pays), at its pace, until a new one expects just what it costs to set up. At the start as many open as close, which sets that cost. When pay, rent or interest rise more than prices, fewer places can live from the same customers. This replaces the line $p \ge c$ there, which knows only an average place.
+**3. Open.** New places come as in [rule 1](workplaces.md#rule-1-a-place-is-built-when-it-is-needed-and-pays), at its pace, until a new one expects just what it costs to set up. Who opens counts no more customers than are there this month, and no more than are expected to stay: they may wait, and lose nothing by it. Who is open goes on by the expected ones alone, since closing costs something to undo. At the start as many open as close, which sets that cost. When pay, rent or interest rise more than prices, fewer places can live from the same customers. This replaces the line $p \ge c$ there, which knows only an average place.
 
 **4. Two kinds of luck.** What a place sells differs for two reasons, and $z = a + e$:
 
@@ -69,9 +69,9 @@ So bad loans are a result. In 874 the spread is set so that today's bad loans co
 
 The width $\sigma$ of $z$ is the one at which as many places close for money in a normal year as really do. Then three things that nobody put in can be held against facts: how many places lose money in a normal year, what a new place costs to set up, and how many loans go bad.
 
-**It hangs on $a$, a little.** Why owners in the United States stopped was asked twice, and they could name several reasons. [Research's estimate](../research/closing_reasons.md) from that is that 45% of closures are for money, from 21 to 64%, with large differences by kind: two thirds in restaurants, a quarter in health and care. It isn't a measurement. In the trial $\sigma$ is then 0.08, from 0.07 to 0.09, and 10% fewer customers shut next to no place in the first month. After a year the three are close: 6.2 to 7%.
+**It hangs on $a$, a little.** Why owners in the United States stopped was asked twice, and they could name several reasons. [Research's estimate](../research/closing_reasons.md) from that is that 45% of closures are for money, from 21 to 64%, with large differences by kind: two thirds in restaurants, a quarter in health and care. It isn't a measurement. In the trial $\sigma$ is then 0.08, from 0.07 to 0.09, and 10% fewer customers shut next to no place in the first month. After a year the three are close: 9.2 to 9.6%.
 
-**It hangs on $R$ in the first half year.** [Research takes](../research/keeping_open.md) about a month of all costs for an ordinary small company, from half a month to two. That is 0.11 of a year's $s + r$ in the trial, from 0.055 to 0.22. With 10% fewer customers 5.8% of the places are shut or gone after six months, from 4.3 to 6.9%. After two years it is 7 to 8.1%.
+**It hangs on $R$ in the first half year.** [Research takes](../research/keeping_open.md) about a month of all costs for an ordinary small company, from half a month to two. That is 0.11 of a year's $s + r$ in the trial, from 0.055 to 0.22. With 10% fewer customers 7.9% of the places are shut or gone after six months, from 6.7 to 8.8%. After two years it is 9.8 to 10.1%.
 
 ## What the trial shows
 
@@ -80,17 +80,18 @@ Places open, % against the start. With $v$ 0.20, $s$ 0.55, $r$ 0.15, $d$ 0.04, l
 | | 1 month | 6 months | 1 year | 2 years | 5 years | In the end |
 | --- | --- | --- | --- | --- | --- | --- |
 | No change | 0 | 0 | 0 | 0 | 0 | 0 |
-| 1% fewer customers | 0 | −0.4 | −0.5 | −0.7 | −0.9 | −1 |
-| 10% fewer | 0 | −6 | −7 | −8 | −9 | −10 |
-| 30% fewer | −9 | −23 | −24 | −25 | −28 | −30 |
-| 50% fewer | −33 | −41 | −43 | −44 | −47 | −50 |
-| 30% fewer for six months | −9 | −23 | −15 | −5 | −1 | 0 |
-| Staff 3% dearer, prices not | 0 | −1.5 | −2 | −2 | −2 | −2 |
+| 1% fewer customers | 0 | −0.6 | −0.9 | −1.0 | −1.0 | −1.0 |
+| 10% fewer | 0 | −7.9 | −9.5 | −10.0 | −10.0 | −10.0 |
+| 30% fewer | −9.5 | −27.3 | −29.5 | −30.1 | −30.1 | −30.0 |
+| 50% fewer | −32.7 | −46.5 | −49.5 | −50.2 | −50.1 | −50.0 |
+| 30% fewer for six months | −9.5 | −27.3 | −18.1 | −6.1 | −0.7 | 0 |
+| Staff 3% dearer, prices not | 0 | −1.5 | −2.0 | −2.2 | −2.2 | −2.2 |
 
-- **Each place goes in one step, and at first a country isn't in proportion either.** Three times the fall, 30% and not 10%, shuts far more than three times as many places in the first month: 9%, not next to none.
+- **Few open while customers are away.** Until 2026-12-31 newcomers opened for customers who had gone and might come back. So with 10% fewer customers 6.7% of the places were missing after a year, now it is 9.5%. The end is the same.
+- **Each place goes in one step, and at first a country isn't in proportion either.** Three times the fall, 30% and not 10%, shuts far more than three times as many places in the first month: 9.5%, not next to none.
 - **It comes back slowly.** Half a year after the customers are back, two thirds of the shut places are still missing: their leases or their money ended.
-- **Which luck lasts matters little for how many close.** From $\delta$ 0.1 to 0.3 the first two years move by a tenth of a point. If all luck lasted, 7.3% would be gone after a year with 10% fewer customers, and not 6.7%.
-- **Debts fail with the places.** In a normal year 4% of them, whatever $R$ is in its range, four fifths of that where the place closes. With 30% fewer customers 35% in the first year, all where places close. Until 2026-12-31 the first number was 6%: one bad year failed the loan, and the same place failed month after month. The first number is the test against bad loans, see [below](#who-loses-what-nobody-pays).
+- **Which luck lasts matters little for how many close.** From $\delta$ 0.1 to 0.3 the first two years move by a tenth of a point. If all luck lasted, 9.9% would be gone after a year with 10% fewer customers, and not 9.5%.
+- **Debts fail with the places.** In a normal year 4% of them, whatever $R$ is in its range, four fifths of that where the place closes. With 30% fewer customers 29% in the first year, all where places close. Until 2026-12-31 the first number was 6%: one bad year failed the loan, and the same place failed month after month. The first number is the test against bad loans, see [below](#who-loses-what-nobody-pays).
 - **Who loses money, by kind: a test that nothing was set by.** [A trial](../../scripts/docs/losing_trial.mjs) takes the costs, the closings, their reasons and the cash of 22 kinds in the United States and asks how many should have no profit after interest and wear. The tax records say how many had none. Two things aren't known by kind, so both ends are run: how much staff a place can't do without, 14 or 63%, and whether the other costs follow sales or run on.
 
   | | If most costs follow sales | If most run on | Tax records |
@@ -188,17 +189,69 @@ A run tells, in dollars of the month, what places can't pay whose money is gone 
 | Brazil | 4.5% | 0.9% | 5.4% | 3.9% |
 | India | 3.3% | 1.0% | 4.3% | 2.1% |
 
-The two aren't the same thing. Bad loans are what stands in the books on one day, all borrowers together, and ours is what fails in a year. But up to six times as much isn't explained by that. What we think is missing: every place of a kind owes the same here for each dollar that it sells, and large companies probably owe most of it and close far less often. Research looks for closings and debts by size. Until then nothing here goes into the bank's books, and no number is set so that the two agree.
+The two aren't the same thing. Bad loans are what stands in the books on one day, all borrowers together, and ours is what fails in a year. But up to six times as much isn't explained by that. What we think is missing: every place of a kind owes the same here for each dollar that it sells, and large companies probably owe most of it and close far less often. The [next part](#small-and-large-companies) takes the two apart. Until it is in a run nothing here goes into the bank's books, and no number is set so that the two agree.
 
 **Proofs**, LU1 to LU8, LU14 and LU15 for [drawn kinds](../../src/engine/proofs/leftUnpaid.test.ts), LU9 to LU13 for [whole runs](../../src/engine/proofs/leftUnpaidHere.test.ts):
 
 - What was owed is what the things bring and what staff, lenders and the landlord lose (LU1). Whoever comes later gets nothing while somebody before them loses (LU2).
-- Without a shock every month leaves as much unpaid as the first (LU3), also in a whole run (LU9). With fewer customers lenders lose more (LU5), and where machines take work as well (LU10).
+- Without a shock every month leaves as much unpaid as the first (LU3), also in a whole run (LU9). With fewer customers more places close because their money is gone (LU5), and where machines take work lenders lose more (LU10). LU5 asked before that lenders always lose more with fewer customers, and was reworded after a run had failed it. In 3 of 40 drawn kinds they lose less in two years with 10% fewer customers: nobody opens for customers who are gone, and who hasn't opened can't fail. Whether the loans of places that stood at the start always fail more isn't checked.
 - Only staff of a place that was open to the end are owed anything there (LU4), and nothing where the law gives nothing (LU6).
 - All kinds together owe what companies owe (LU7), and child care apart owes with the rest what the whole kind owes (LU11).
 - Months by law go through what the law gives after 1, 5 and 10 years (LU8). How long people stay counts only where that differs (LU13).
 - A sum whose fact is missing isn't told, and nothing else changes (LU12).
 - Who pays all debts over good and bad years fails no loan in a bad one (LU14). At rest no more loans fail than places open or change their luck (LU15).
+
+### Small and large companies
+
+**A function with proofs, not in a run yet** ([debtsBySize.ts](../../src/engine/model/debtsBySize.ts)). Small companies close often and owe little. Large ones hardly ever close and owe most ([what was found](../research/company_sizes.md)). So each kind of business is taken as two: both sell to the same customers and go through the same rule, each with its own debts for a dollar sold and its own closings.
+
+**A company that closes and a place that closes are two facts.** A chain shuts a shop and lives on. So this says only whose debts fail. Which doors shut, and whose jobs go with them, stays as it is. How often places of large companies shut is asked for.
+
+With $\sigma$ the part of sales that small companies make, $\beta$ the part of the debts that they owe and $d$ what the kind pays in interest for each dollar sold:
+
+$$
+d_{\text{small}} = \frac{\beta}{\sigma}\,d, \qquad d_{\text{large}} = \frac{1-\beta}{1-\sigma}\,d, \qquad \sigma = \frac{c - c_{\text{large}}}{c_{\text{small}} - c_{\text{large}}}
+$$
+
+$c$ is the part of staff that works in a company that closes in a year, for all, small and large ones. That is accounting: all staff in closing companies is that of the small and that of the large ones.
+
+| | What we take | Why, and how sure |
+| --- | --- | --- |
+| $\sigma$ | 0.48, from the United States, for every country and kind | the only country that tells the three apart. Staff stands in for sales. By kind and country it is asked for |
+| $\beta$, one end | small companies owe their part of the bank loans, and large ones all the rest | bonds are mostly of large ones |
+| $\beta$, other end | they owe the same part of all debts | nobody has counted the rest by size |
+| closings of large ones | 0.2% a year, and 0.6% | American staff and American companies, 500 people or more. A guess elsewhere |
+| why large ones close | for money as often as the kind, and always | nobody has asked them |
+| cash for bad times | as many months of all costs in both sizes, interest among them | the fact is one for all companies of a country |
+
+**These ends were written down before any country was worked out.** What companies can't pay in a normal year, in % of what they owe, the least and the most of the eight ways to put them together:
+
+| | One size, as before | Two sizes | Bad loans of banks |
+| --- | --- | --- | --- |
+| United States | 4.6 | 1.8 to 3.4 | 1.0 |
+| Germany | 3.2 | 1.3 to 3.3 | 1.9 |
+| France | 4.9 | 1.7 to 3.0 | 2.1 |
+| United Kingdom | 5.3 | 1.9 to 3.2 | 0.9 |
+| Japan | 4.5 | 1.5 to 4.3 | 1.2 |
+| Italy | 3.8 | 1.3 to 2.4 | 2.5 |
+| Spain | 4.3 | 1.4 to 2.5 | 2.6 |
+| Poland | 6.2 | 1.4 to 4.7 | 1.6 |
+| Turkey | 6.0 | 1.5 to 2.6 | 1.7 |
+| Brazil | 5.4 | 1.2 to 3.0 | 3.9 |
+| Mexico | 4.2 | 1.2 to 2.4 | 2.2 |
+| Indonesia | 3.7 | 0.9 to 1.6 | 1.9 |
+| South Korea | 4.6 | 2.4 to 5.2 | 0.3 |
+
+- **Size carries much of the gap, not all of it.** Bad loans lie inside the band in five of thirteen countries, below it in four and above it in four. They aren't the same thing: they stand in the books on one day and hold the loans of people too.
+- **It isn't closings any more, it is debts that are too large.** In the United States debts in closed places fall from 2.9% to between 0.2 and 1.0%. Most of what is left are large companies that go on with a new owner, because they owe more for each dollar sold.
+- **Who owes the bonds matters most.** In Germany, Japan, Poland and South Korea small companies owe most of the bank loans. If they owed as much of everything else, two sizes would change little there, or make it worse.
+- **India and Ethiopia have no number** for what small companies owe, and none is filled in. Nor does the engine take the American closings for others by itself: they have to stand in the records first, marked as an estimate.
+
+**Proofs**, DS1 to DS8 in [debtsBySize.test.ts](../../src/engine/proofs/debtsBySize.test.ts):
+
+- What the two sell, owe, pay their staff and pay in interest is that of the kind (DS1). Where both close as often and owe as much for each dollar, the same debts fail as without sizes, also in a slump (DS2). Accounting and identity.
+- The less often large companies close, the less is owed by places that close (DS3). The more they owe, the more of them get a new owner (DS4). Theory.
+- Who owes nothing fails nothing (DS5). The part of staff in small companies gives back how much staff works in closing ones (DS6). A kind of one size alone is one kind (DS7). Both hold cash for as many months of all that they pay (DS8). Accounting.
 
 ## What I expect
 
@@ -233,18 +286,18 @@ Tried on 31 December 2026 in 180 countries, with the closings, reasons, reserves
 
 ## In a run
 
-Behind the switch, [openDoors.ts](../../src/engine/model/openDoors.ts). For every country, since a kind of business without a number of its own borrows the one of [the world's row](../research/closing_everywhere.md), marked as an estimate. The state and banks have rules of their own, and 23 of 4,594 kinds in 180 countries have accounts that leave a place nothing, none of them in the ten countries below. They follow today's rule, and the run names them. The equation and the proofs OD1 to OD8 are [here](equations.md#places-that-shut-close-and-open).
+Behind the switch, [openDoors.ts](../../src/engine/model/openDoors.ts). Which customers go to places and which to people who work alone says [customersOfPlaces.ts](../../src/engine/model/customersOfPlaces.ts). For every country, since a kind of business without a number of its own borrows the one of [the world's row](../research/closing_everywhere.md), marked as an estimate. The state and banks have rules of their own, and 23 of 4,594 kinds in 180 countries have accounts that leave a place nothing, none of them in the ten countries below. They follow today's rule, and the run names them. The equation and the proofs OD1 to OD8 are [here](equations.md#places-that-shut-close-and-open).
 
 **In the United States** the state buys 1% of GDP less for good. Jobs in %, after so many years. In all rows nobody lays off who works for themselves, and no other new rule is on:
 
 | | 1 | 2 | 5 | 10 |
 | --- | --- | --- | --- | --- |
 | Today's rule | −0.29 | −0.30 | −0.12 | −0.10 |
-| Closing | −0.67 | −0.76 | −0.06 | −0.10 |
-| Closing, smallest staff 0.15 of all | −0.77 | −0.87 | −0.06 | −0.09 |
-| Closing, smallest staff 0.65 of all | −0.61 | −0.68 | −0.06 | −0.09 |
+| Closing | −0.69 | −0.79 | −0.06 | −0.08 |
+| Closing, smallest staff 0.15 of all | −0.78 | −0.89 | −0.07 | −0.08 |
+| Closing, smallest staff 0.65 of all | −0.65 | −0.71 | −0.06 | −0.07 |
 | Today's rule, the rate of the bank held | −0.30 | −0.38 | −0.45 | −0.34 |
-| Closing, the rate held | −0.70 | −1.07 | −1.17 | −0.80 |
+| Closing, the rate held | −0.73 | −1.12 | −1.20 | −0.80 |
 
 - **About twice as many jobs go in the first two years.** What was [expected before](#what-i-expect) holds in part: jobs come back later than sales. But a shallow slump doesn't cost few jobs at first.
 - **That jobs are back after five years is the bank's doing.** A deeper hole makes it cut more, and its help comes late. With the rate held they stay away.
@@ -254,32 +307,34 @@ Behind the switch, [openDoors.ts](../../src/engine/model/openDoors.ts). For ever
 
 | | Cut, 2 years | Cut, 10 years | Machines, 2 years | Machines, 10 years |
 | --- | --- | --- | --- | --- |
-| United States | −0.30, −0.77 | −0.10, −0.09 | −7.8, −9.7 | −15.6, −18.8 |
-| Germany | −0.39, −0.96 | −0.25, −0.37 | −7.3, −8.1 | −16.2, −17.6 |
-| Spain | −0.42, −1.03 | −0.33, −0.51 | −7.0, −7.7 | −15.9, −16.9 |
-| Poland | −0.21, −0.43 | −0.11, −0.06 | −6.2, −6.7 | −13.8, −15.4 |
-| Turkey | −0.37, −0.84 | −0.13, −0.23 | −5.4, −6.1 | −6.5, −6.4 |
-| Brazil | −0.27, −0.74 | −0.09, −0.04 | −5.4, −6.6 | −6.4, −6.6 |
-| Mexico | −0.07, −0.17 | −0.02, −0.05 | −2.8, −3.1 | −0.4, −0.5 |
-| Indonesia | −0.28, −0.76 | −0.08, −0.07 | −3.5, −4.3 | −3.3, −3.7 |
-| India | −0.06, −0.15 | −0.01, −0.02 | −1.3, −1.6 | −0.2, −0.3 |
+| United States | −0.30, −0.79 | −0.10, −0.08 | −7.6, −9.1 | −14.8, −17.4 |
+| Germany | −0.40, −0.99 | −0.25, −0.37 | −7.3, −8.2 | −14.8, −14.0 |
+| Spain | −0.42, −1.05 | −0.33, −0.51 | −7.1, −7.9 | −15.0, −14.2 |
+| Poland | −0.21, −0.44 | −0.11, −0.06 | −6.0, −6.4 | −12.5, −12.8 |
+| Turkey | −0.37, −0.86 | −0.13, −0.23 | −5.4, −6.1 | −6.5, −6.6 |
+| Brazil | −0.27, −0.75 | −0.09, −0.04 | −5.3, −6.4 | −6.4, −6.6 |
+| Mexico | −0.07, −0.18 | −0.02, −0.05 | −2.7, −3.0 | −0.4, −0.7 |
+| Indonesia | −0.28, −0.78 | −0.08, −0.07 | −3.4, −4.2 | −3.2, −3.3 |
+| India | −0.06, −0.15 | −0.01, −0.02 | −1.3, −1.5 | −0.2, −0.4 |
 | Ethiopia | −0.03, −0.08 | 0.00, −0.01 | −0.4, −0.5 | −0.1, −0.1 |
+
+Measured again on 2026-12-31. That newcomers count only customers who are there moved no number of the table by more than 0.1 points. Under machines more moved, up to 3.6 points after ten years, and that came before with other changes to the engine and its facts, which we haven't taken apart.
 
 **Where the shock takes places with what they made, as a flood does,** they are out of the count at once. Their customers look for others. Who works alone doesn't work longer for them, so they go to the places that are left, which let nobody go, and new ones open. What those make up to the loss is normal again and no boom, so the bank doesn't fight it. 5% of all places lost in each of two years, jobs and GDP in % without closing and with it, the rate of the bank held at the start, so that nothing here is its doing:
 
 | | Jobs, 3 years | Jobs, 10 years | GDP, 3 years | GDP, 10 years |
 | --- | --- | --- | --- | --- |
-| United States | −10.4, −5.3 | −7.7, −0.5 | −10.7, −7.5 | −9.4, −1.1 |
-| Germany | −9.6, −3.9 | −8.2, −0.8 | −9.7, −5.3 | −9.3, −1.1 |
-| Spain | −9.5, −4.1 | −8.3, −0.6 | −9.2, −4.9 | −8.6, −0.7 |
-| Poland | −7.7, −2.8 | −6.3, −0.6 | −9.1, −4.3 | −8.8, −1.0 |
-| Turkey | −6.5, −2.9 | −3.1, −0.2 | −8.3, −4.5 | −7.6, −1.0 |
-| Brazil | −6.6, −4.2 | −3.3, −0.5 | −8.4, −6.2 | −6.9, −1.0 |
-| Mexico | −2.1, −1.1 | −0.2, −0.2 | −8.5, −5.7 | −7.7, −0.8 |
+| United States | −10.4, −5.2 | −7.7, −0.5 | −10.7, −7.3 | −9.4, −1.1 |
+| Germany | −9.6, −3.8 | −8.2, −0.8 | −9.7, −5.1 | −9.3, −1.1 |
+| Spain | −9.5, −3.9 | −8.3, −0.6 | −9.1, −4.7 | −8.6, −0.7 |
+| Poland | −7.7, −2.8 | −6.3, −0.6 | −9.1, −4.2 | −8.8, −1.0 |
+| Turkey | −6.5, −2.8 | −3.1, −0.3 | −8.3, −4.4 | −7.6, −1.0 |
+| Brazil | −6.6, −4.1 | −3.3, −0.5 | −8.4, −6.1 | −6.9, −1.1 |
+| Mexico | −2.1, −1.0 | −0.2, −0.2 | −8.5, −5.5 | −7.7, −0.8 |
 | Indonesia | −4.2, −3.3 | −1.5, −0.6 | −9.2, −7.8 | −6.6, −2.6 |
-| India | −1.2, −0.8 | −0.1, −0.1 | −6.8, −5.5 | −5.6, −2.3 |
-| Ethiopia | −0.2, −0.1 | 0.0, 0.0 | −6.2, −3.9 | −5.7, −1.5 |
+| India | −1.1, −0.8 | −0.1, −0.1 | −6.5, −5.1 | −5.2, −1.9 |
+| Ethiopia | −0.2, −0.1 | 0.0, 0.0 | −4.9, −2.9 | −4.4, −1.2 |
 
-Jobs come back in all ten. In the United States and Germany less than a quarter of the worst gap is left after 20 years, in jobs and in GDP, whatever other new rules are on (OD11). In Brazil, India, Indonesia and Ethiopia about a third of the gap in GDP stays, and more where the bank answers it, since goods stay short there and it raises its rate. One cause is known: the run counts those who are hired alike in all kinds that need their occupation, and not where they were hired (task 1404).
+Jobs come back in all ten. In the United States and Germany less than a quarter of the worst gap is left after 20 years, in jobs and in GDP, whatever other new rules are on (OD11). In Brazil, India, Indonesia and Ethiopia 32 to 38% of the gap in GDP stays, and more where the bank answers it, since goods stay short there and it raises its rate. One cause is known: the run counts those who are hired alike in all kinds that need their occupation, and not where they were hired (task 1404).
 
 **Too few places run out of money.** The rule means interest and repayment by debts. The fact we have, `company_cost_interest`, is interest alone.

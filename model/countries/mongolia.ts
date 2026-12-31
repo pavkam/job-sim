@@ -55,7 +55,7 @@ export const mongolia = countryModel({
     }),
     findWorkInAMonth: estimatedBy(method.jobFindingFromLongTerm),
     takePart: by.work.takePart.of(0.61433, 2025),
-    forTheState: by.work.forTheState.of(0.20641, 2025, {
+    forTheState: by.work.forTheState.workSurveys.of(0.20641, 2025, {
       at: 'EMP_TEMP_SEX_AGE_INS_NB_A; sex=SEX_T; survey BA:702',
     }),
     selfEmployed: by.work.selfEmployed.of(0.390306, 2025),
@@ -560,7 +560,7 @@ export const mongolia = countryModel({
           ),
         },
       ),
-      estimatedBy(method.sectorAccounts),
+      estimatedBy(method.foodFactories, method.sectorAccounts),
     ),
     paysEmployees: withRest(
       by.industries.paysEmployees.of(
@@ -617,6 +617,8 @@ export const mongolia = countryModel({
     borrowed: estimatedBy(method.fillMedian),
     profitTax: by.companies.profitTax.of(0.25, 2026),
     newCapitalTax: estimatedBy(method.newCapitalTaxFill),
+    employersCloseBySize: estimatedBy(method.largeClosingElsewhere),
+    staffInClosingBySize: estimatedBy(method.largeClosingElsewhere),
   },
 
   farms: {

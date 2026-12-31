@@ -88,6 +88,14 @@ function placeRows(
           locator: own.error.from.at as string,
         }),
       );
+    } else if (own.range) {
+      const { low, high, why } = own.range;
+      errors!.push(
+        new Said(where, {
+          ...{ iso3, indicator, category },
+          ...{ low: textOf(low), high: textOf(high), covers: '', source_id: '', locator: why },
+        }),
+      );
     }
   }
   const all: Readonly<Record<string, Readonly<Record<string, readonly Check[]>>>> = checks;

@@ -230,9 +230,14 @@ export const antiguaAndBarbuda = placeOnMap({
     ),
     countryOwnsAbroadIn: estimatedBy(method.currencySharesFilled),
     countryOwesAbroadIn: estimatedBy(method.currencySharesFilled),
-    agreements: by.abroad.agreements.wtoRta.of(
-      { caricom: 1974, eu_cariforum_states: 2008, uk_cariforum_states: 2021 },
-      2026,
+    agreements: joined(
+      by.abroad.agreements.wtoRta.of({ caricom: 1974 }, 2026),
+      by.abroad.agreements.ecTradeAgreements.of({ eu_cariforum_states: 2008 }, 2026, {
+        note: note.inTradeAgreement56,
+      }),
+      by.abroad.agreements.ukPreferentialTariffs.of({ uk_cariforum_states: 2021 }, 2026, {
+        note: note.inTradeAgreement125,
+      }),
     ),
   },
 

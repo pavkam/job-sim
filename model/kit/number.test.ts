@@ -8,11 +8,13 @@ import { india } from '../countries/india';
 import { saudiArabia } from '../countries/saudiArabia';
 import { usa } from '../countries/usa';
 import { povertyIn } from '../figures/poverty';
+import * as method from '../methods';
 import * as from from '../sources';
 import {
   assumption,
   definition,
   dollarsAYear,
+  estimated,
   joined,
   measured,
   monthsAYear,
@@ -204,6 +206,33 @@ describe('numbers that know where they come from', () => {
     expect(() => one.within(0.01, there).within(0.02, there)).toThrow(/once/);
     expect(() => one.minus(one).within(0.01, there)).toThrow(/published number/);
     expect(() => one.within(0.01, from.teamModel.at('We think so', 2025))).toThrow(/is ours/);
+  });
+
+  it('a range of ours stays with its estimate, says why, and never counts as an error that somebody measured', () => {
+    const { fillMedian } = method;
+    const ours = from.teamModel.at('{country}', 2025);
+    const guess = estimated(share({ d1: 0.4, d2: 0.5 }), fillMedian, ours).between(
+      { d1: { low: 0.2, high: 0.7 } },
+      'The furthest that this went wrong where the number is known',
+    );
+    const cell = joined(guess, measured(share({ d3: 0.1 }), here)).cell('d1');
+    expect(cell.parts[0]!.range).toEqual({
+      ends: { low: 0.2, high: 0.7 },
+      why: 'The furthest that this went wrong where the number is known',
+    });
+    expect(guess.cell('d2').parts[0]!.range).toBeUndefined();
+    expect(cell.error().notStated).toEqual([cell]);
+
+    const one = estimated(share(0.4), fillMedian, ours);
+    const why = 'We think so';
+    expect(() => one.between({ low: 0.5, high: 0.6 }, why)).toThrow(/around the value/);
+    expect(() => one.between({ low: 0.3, high: 0.6 }, ' ')).toThrow();
+    expect(() =>
+      one.between({ low: 0.3, high: 0.6 }, why).between({ low: 0.3, high: 0.6 }, why),
+    ).toThrow(/once/);
+    expect(() => measured(share(0.4), here).between({ low: 0.3, high: 0.6 }, why)).toThrow(
+      /its publisher states/,
+    );
   });
 
   it('a cell of a table is the same number each time it is asked for', () => {

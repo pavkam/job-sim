@@ -58,7 +58,7 @@ export const saoTomeAndPrincipe = countryModel({
     }),
     findWorkInAMonth: estimatedBy(method.jobFindingFromLongTerm),
     takePart: by.work.takePart.of(0.31247, 2025),
-    forTheState: by.work.forTheState.of(0.186533, 2017, {
+    forTheState: by.work.forTheState.workSurveys.of(0.186533, 2017, {
       at: 'EMP_TEMP_SEX_AGE_INS_NB_A; sex=SEX_T; survey BB:16233',
     }),
     selfEmployed: by.work.selfEmployed.of(0.54458, 2025),
@@ -458,36 +458,45 @@ export const saoTomeAndPrincipe = countryModel({
     valueAdded: withRest(table.industries.valueAdded.STP, estimatedBy(method.tivaSplit)),
     paysEmployees: estimatedBy(method.fillMedian),
     workForThemselves: withRest(
-      by.industries.workForThemselves.of(
-        {
-          agri: 0.7931,
-          mining: 0.5799,
-          utilities: 0.26,
-          construction: 0.5701,
-          info_comms: 0.2391,
-          admin_support: 0,
-          public_admin: 0,
-          education: 0.0479,
-          personal_household: 0.5287,
-        },
-        2017,
-        {
-          at: words(
-            'EMP_TEMP_SEX_STE_ECO_NB_A; sex=SEX_T; STE_AGGREGATE_SLF over SLF and EES, ISIC rev. 4 ',
-            {
-              agri: 'A,',
-              mining: 'B,',
-              utilities: 'D E,',
-              construction: 'F,',
-              info_comms: 'J,',
-              admin_support: 'N,',
-              public_admin: 'O,',
-              education: 'P,',
-              personal_household: 'S,',
-            },
-            ' 2017',
-          ),
-        },
+      joined(
+        by.industries.workForThemselves.ilostatStatusKind.of(
+          {
+            agri: 0.7931,
+            mining: 0.5799,
+            utilities: 0.26,
+            construction: 0.5701,
+            info_comms: 0.2391,
+            education: 0.0479,
+            personal_household: 0.5287,
+          },
+          2017,
+          {
+            at: words(
+              'EMP_TEMP_SEX_STE_ECO_NB_A; sex=SEX_T; STE_AGGREGATE_SLF over SLF and EES, ISIC rev. 4 ',
+              {
+                agri: 'A,',
+                mining: 'B,',
+                utilities: 'D E,',
+                construction: 'F,',
+                info_comms: 'J,',
+                education: 'P,',
+                personal_household: 'S,',
+              },
+              ' 2017',
+            ),
+          },
+        ),
+        by.industries.workForThemselves.ilostatStatusKindStatusByRest.of(
+          { admin_support: 0.05871, public_admin: 0.03351 },
+          2017,
+          {
+            at: words(
+              'EMP_TEMP_SEX_STE_ECO_NB_A; sex=SEX_T; STE_AGGREGATE_SLF over SLF and EES, ISIC rev. 4 ',
+              { admin_support: 'N,', public_admin: 'O,' },
+              ' 2017',
+            ),
+          },
+        ),
       ),
       estimatedBy(method.fillMedian, method.kindPayGroup),
     ),
@@ -521,6 +530,8 @@ export const saoTomeAndPrincipe = countryModel({
     borrowed: estimatedBy(method.fillMedian),
     profitTax: estimatedBy(method.fillMedian),
     newCapitalTax: estimatedBy(method.newCapitalTaxFill),
+    employersCloseBySize: estimatedBy(method.largeClosingElsewhere),
+    staffInClosingBySize: estimatedBy(method.largeClosingElsewhere),
   },
 
   farms: {

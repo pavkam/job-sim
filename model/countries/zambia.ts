@@ -56,7 +56,7 @@ export const zambia = countryModel({
     }),
     findWorkInAMonth: estimatedBy(method.jobFindingFromLongTerm),
     takePart: by.work.takePart.of(0.64197, 2025),
-    forTheState: by.work.forTheState.of(0.084596, 2024, {
+    forTheState: by.work.forTheState.workSurveys.of(0.084596, 2024, {
       at: 'EMP_TEMP_SEX_AGE_INS_NB_A; sex=SEX_T; survey BA:2212',
     }),
     selfEmployed: by.work.selfEmployed.of(0.722833, 2025),
@@ -502,7 +502,7 @@ export const zambia = countryModel({
         },
         2023,
       ),
-      estimatedBy(method.sectorAccounts),
+      estimatedBy(method.foodFactories, method.sectorAccounts),
     ),
     paysEmployees: estimatedBy(method.fillMedian),
     workForThemselves: withRest(
@@ -542,6 +542,8 @@ export const zambia = countryModel({
     borrowed: estimatedBy(method.fillMedian),
     profitTax: by.companies.profitTax.of(0.3, 2026),
     newCapitalTax: by.companies.newCapitalTax.of(1.58298, 2025),
+    employersCloseBySize: estimatedBy(method.largeClosingElsewhere),
+    staffInClosingBySize: estimatedBy(method.largeClosingElsewhere),
   },
 
   farms: {

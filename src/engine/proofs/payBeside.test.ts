@@ -4,9 +4,9 @@ import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { emptyScenario, type GroupId, type Iso3, type Scenario } from '../../contract';
 import { readEffects, type Effects } from '../model/effects';
-import { payBeside, type PayEnd } from '../model/payBeside';
+import type { PayEnd } from '../model/kindPayNow';
+import { payBeside } from '../model/payBeside';
 import { AGREED } from '../model/payOfWork';
-import { SHARED } from '../model/payOfWorkOf';
 import { beginRun } from '../model/run';
 import { prepare } from '../model/start';
 import { TAXONOMY } from '../taxonomy';
@@ -16,9 +16,9 @@ const ROOT = join(import.meta.dirname, '../../..');
 const { library } = openProofs(path =>
   Promise.resolve(JSON.parse(readFileSync(join(ROOT, 'public/data', path), 'utf8')) as unknown),
 );
-const ENDS: readonly PayEnd[] = SHARED.flatMap(shared =>
+const ENDS: readonly PayEnd[] = [0, Infinity].flatMap(empty =>
   AGREED.flatMap(agreed =>
-    [0, 2 / 3].flatMap(freeTime => [2, 10].map(turn => ({ shared, agreed, freeTime, turn }))),
+    [0, 2 / 3].flatMap(freeTime => [2, 10].map(turn => ({ empty, agreed, freeTime, turn }))),
   ),
 );
 const MONTHS = 60;

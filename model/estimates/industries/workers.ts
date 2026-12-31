@@ -649,23 +649,35 @@ export const workers = {
   COD: estimated(
     share(
       row(INDUSTRIES)([
-        0.592181, 0.015802, 0.000118, 0.016236, 0.001689, 0.001266, 0.001037, 0.004484, 0.017302, 0,
-        0.006714, 0.115779, 0.014651, 0.008076, 0, 0.02207, 0.002127, 0.002344, 0.000919, 0,
-        0.031649, 0.032067, 0.026828, 0.020941, 0.007972, 0.000627, 0.042224, 0.014897,
+        0.524, 0.028, 0.01718, 0.023064, 0.0050704, 0.0051373, 0.00016684, 0.0033811, 0.033,
+        0.012705, 0.12729, 0.03572, 0.004562, 0.0007476, 0.011252, 0.0037176, 0.0045274, 0.00022246,
+        0.0023757, 0.001943, 0.0053187, 0.02024, 0.027082, 0.061696, 0.019706, 0.0015975, 0.0032909,
+        0.017,
       ]),
     ),
-    method.sectorSplitCluster,
-    from.workSurveys.at(
-      'EMP_TEMP_SEX_EC2_NB_A (survey BA:3051, 2012) for the split inside ISIC sections; EMP_2EMP_SEX_ECO_NB_A for the sections',
-      2012,
+    method.congoWorkers,
+    from.insRdcEcvm2024.at(
       words(
-        'Sections split with medians of similar countries: section H: median of 14 surveyed countries (income+region); section Q: median of 14 surveyed countries (income+region). The survey of 2012 counts 3.0 million people in warehouses and nobody in road transport, a coding fault, so its split of transport is not ',
+        'Final report, December 2025, table 6-3, page 45, row RDC: ',
         {
-          'wholesale food_service legal_account':
-            'used. Zero here means too few people in the survey to count, not that nobody works in this kind of business.',
-          rest: 'used.',
+          agri: 'farming, and livestock, forestry and fishing, 52.4%',
+          mining: 'mining, 2.8%',
+          'mfg_food mfg_light mfg_process mfg_metal mfg_elec_veh utilities': 'other industry, 5.4%',
+          construction: 'building, 3.3%',
+          'wholesale retail': 'trade, 14%',
+          'transport logistics info_comms': 'transport and telecoms, 4.4%',
+          'hotels food_service': 'restaurants and hotels, 1.2%',
+          'education health social_care': 'education and health, 8.3%',
+          personal_household: 'personal services, 1.7%',
+          rest: 'other services, 6.5%',
         },
+        ' of all who work',
       ),
+      2024,
+      words('', {
+        'agri mining construction personal_household': 'The survey names this branch by itself.',
+        rest: 'Inside the branch it is shared out as in the middle of 14 similar countries.',
+      }),
     ),
   ),
   COG: listIloModel.of(

@@ -8,15 +8,36 @@ import type { KindOfWork, PaySetup } from './payOfWork';
 import { jobsEnd } from './staffing';
 import type { Start } from './start';
 
+export interface Place {
+  /** All that a filled place earns and doesn't pay out, a part of pay. */
+  readonly notPay: number;
+  /** What it costs to fill it, in months of pay, and how many months it stays empty in normal times. */
+  readonly hiring: number;
+  readonly empty: number;
+}
+
 /**
- * What a filled place earns above pay has two ends, and no line between them. Either only what it cost to find somebody is shared, since
- * machines and rooms could be let or sold at once. Or all that isn't pay is, since they are of no use without people.
+ * What a filled place earns above what it would bring its owner empty, a part of pay a month: that is what both sides share. Machines and
+ * rooms are paid for and stand idle, but only until somebody new comes, as somebody without work is without it only until they find some.
+ * Filled at once, only the cost of finding somebody is left. Never filled again, all that isn't pay.
  */
-export const SHARED = ['only the cost of hiring', 'all that is not pay'] as const;
-export type Shared = (typeof SHARED)[number];
+export function abovePay(
+  { notPay, hiring, empty }: Place,
+  { asked, ends }: { readonly asked: number; readonly ends: number },
+): number {
+  const lasts = asked + ends;
+  // Nobody opens a place that doesn't bring back what filling it costs, over the time that it stays filled.
+  const least = hiring * lasts;
+  const brings = Math.max(least, notPay);
+  if (empty === Infinity) {
+    return brings;
+  }
+  return (lasts * (brings * empty + hiring)) / (lasts * empty + 1);
+}
 
 export interface PayGiven {
-  readonly shared: Shared;
+  /** Months that a place stays empty in normal times. From 0, when somebody new is there at once, to Infinity, when nobody ever comes. */
+  readonly empty: number;
   /** Months of pay that it costs to fill a place, for work that is learned on the spot and for all other work. */
   readonly hiring: { readonly simple: number; readonly trained: number };
   /**
@@ -122,7 +143,7 @@ export function payOfWorkHere(
   country: Country,
   start: Start,
   occupations: readonly Occupation[],
-  { shared, hiring, freeTime }: PayGiven,
+  { empty, hiring, freeTime }: PayGiven,
 ): PayHere | undefined {
   const work = workHere(country, occupations);
   if (work === undefined || payOfWorkLacks(country, occupations).length > 0) {
@@ -139,12 +160,14 @@ export function payOfWorkHere(
   return {
     work,
     kinds: work.map(({ kind, pay }) => {
-      // Nobody opens a place that doesn't bring back what filling it costs, over the time that it stays filled.
-      const cost = (kind.schooling === 1 ? hiring.simple : hiring.trained) * (asked + ends);
-      const above =
-        shared === 'only the cost of hiring'
-          ? cost
-          : Math.max(cost, most[GROUP_IDS.indexOf(kind.group)]!);
+      const above = abovePay(
+        {
+          notPay: most[GROUP_IDS.indexOf(kind.group)]!,
+          hiring: kind.schooling === 1 ? hiring.simple : hiring.trained,
+          empty,
+        },
+        { asked, ends },
+      );
       return {
         above,
         ...(least > 0 && { minimum: { part: least / pay, spread: of('pay_spread_within') } }),

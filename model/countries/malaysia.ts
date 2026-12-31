@@ -515,6 +515,9 @@ export const malaysia = countryModel({
   companies: {
     debt: by.companies.debt.of(0.8755, 2024),
     bankLoans: estimatedBy(method.bankLoansCompaniesCredit),
+    bankLoansOfSmall: by.companies.bankLoansOfSmall.of(0.5164, 2025, {
+      note: 'Each country says for itself what a small or medium-sized company is, some by staff or sales, some by the size of the loan. So countries can’t be held against each other. Counted in another way since 2022',
+    }),
     loanRate: by.companies.loanRate.wbLendingRate.of(0.0482, 2025),
     cash: estimatedBy(method.banksFill),
     profitsOwnedAbroad: by.companies.profitsOwnedAbroad.of(0.1029, 2023, {
@@ -535,6 +538,8 @@ export const malaysia = countryModel({
     borrowed: estimatedBy(method.fillMedian),
     profitTax: by.companies.profitTax.of(0.24, 2026),
     newCapitalTax: by.companies.newCapitalTax.of(0.26526, 2025),
+    employersCloseBySize: estimatedBy(method.largeClosingElsewhere),
+    staffInClosingBySize: estimatedBy(method.largeClosingElsewhere),
   },
 
   farms: {

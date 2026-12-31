@@ -56,7 +56,7 @@ export const albania = countryModel({
     }),
     findWorkInAMonth: estimatedBy(method.jobFindingFromLongTerm),
     takePart: by.work.takePart.of(0.62626, 2025),
-    forTheState: by.work.forTheState.of(0.151333, 2024, {
+    forTheState: by.work.forTheState.workSurveys.of(0.151333, 2024, {
       at: 'EMP_TEMP_SEX_AGE_INS_NB_A; sex=SEX_T; survey BA:480',
     }),
     selfEmployed: by.work.selfEmployed.of(0.54295, 2025),
@@ -422,33 +422,29 @@ export const albania = countryModel({
       { other: 0.06426, EUR: 0.2931, own: 0.6088, USD: 0.03382 },
       2025,
     ),
-    agreements: by.abroad.agreements.wtoRta.of(
-      { cefta: 2007, efta_albania: 2010, eu_albania: 2006, turkey_albania: 2008, uk_albania: 2021 },
-      2026,
-      {
-        at: words(
-          'Export of all agreements, sheet 1, RTA ID ',
-          {
-            cefta: '4,',
-            efta_albania: '600,',
-            eu_albania: '12,',
-            turkey_albania: '560,',
-            uk_albania: '1118,',
-          },
-          ' columns Current signatories, Type and Entry into Force',
-        ),
-        note: words(
-          '',
-          {
-            cefta: 'Central European Free Trade Agreement (CEFTA) 2006:',
-            efta_albania: 'EFTA - Albania:',
-            eu_albania: 'EU - Albania:',
-            turkey_albania: 'Türkiye - Albania:',
-            uk_albania: 'United Kingdom - Albania:',
-          },
-          ' free trade in goods.',
-        ),
-      },
+    agreements: joined(
+      by.abroad.agreements.wtoRta.of(
+        { cefta: 2007, efta_albania: 2010, turkey_albania: 2008 },
+        2026,
+        {
+          at: words(
+            'Export of all agreements, sheet 1, RTA ID ',
+            { cefta: '4,', efta_albania: '600,', turkey_albania: '560,' },
+            ' columns Current signatories, Type and Entry into Force',
+          ),
+          note: words(
+            '',
+            {
+              cefta: 'Central European Free Trade Agreement (CEFTA) 2006:',
+              efta_albania: 'EFTA - Albania:',
+              turkey_albania: 'Türkiye - Albania:',
+            },
+            ' free trade in goods.',
+          ),
+        },
+      ),
+      by.abroad.agreements.ecTradeAgreements.of({ eu_albania: 2009 }, 2026),
+      by.abroad.agreements.ukPreferentialTariffs.of({ uk_albania: 2021 }, 2026),
     ),
   },
 
@@ -533,6 +529,40 @@ export const albania = countryModel({
       table.industries.workForThemselves.ALB,
       estimatedBy(method.kindPayGroup),
     ),
+    peopleInLarge: joined(
+      by.industries.peopleInLarge.of(
+        { wholesale: 0.08083, retail: 0.06643, education: 0.1441, health: 0.1849 },
+        2023,
+      ),
+      by.industries.peopleInLarge.of({ social_care: 0, personal_household: 0 }, 2022, {
+        at: words(
+          'sbs_sc_ovw, AL, EMP_NR, ',
+          { social_care: 'Q87 Q88,', personal_household: 'S95 S96,' },
+          ' GE250 over TOTAL, 2022',
+        ),
+        note: words('Companies with 250 people or ', {
+          social_care: 'more',
+          personal_household: 'more. Clubs, unions and home help are not in the survey',
+        }),
+      }),
+    ),
+    salesOfLarge: joined(
+      by.industries.salesOfLarge.of(
+        { wholesale: 0.07815, retail: 0.1678, education: 0.2084, health: 0.2601 },
+        2023,
+      ),
+      by.industries.salesOfLarge.of({ social_care: 0, personal_household: 0 }, 2022, {
+        at: words(
+          'sbs_sc_ovw, AL, NETTUR_MEUR, ',
+          { social_care: 'Q87 Q88,', personal_household: 'S95 S96,' },
+          ' GE250 over TOTAL, 2022',
+        ),
+        note: words('Companies with 250 people or ', {
+          social_care: 'more',
+          personal_household: 'more. Clubs, unions and home help are not in the survey',
+        }),
+      }),
+    ),
     workers: estimatedBy(method.sectorSplitOwn),
     buysFrom: table.industries.buysFrom.ALB,
     soldToHouseholds: table.industries.soldToHouseholds.ALB,
@@ -571,6 +601,8 @@ export const albania = countryModel({
     profitTax: by.companies.profitTax.of(0.15, 2026),
     newCapitalTax: by.companies.newCapitalTax.of(0.15549, 2025),
     businessesOpen: table.companies.businessesOpen.ALB,
+    employersCloseBySize: estimatedBy(method.largeClosingElsewhere),
+    staffInClosingBySize: estimatedBy(method.largeClosingElsewhere),
   },
 
   farms: {

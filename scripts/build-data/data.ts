@@ -85,7 +85,10 @@ export const TABLES = {
     'checked_on',
     'note',
   ],
-  /** What publishers say themselves about how far off a fact may be: the ends, and how much of all cases lies between them. */
+  /**
+   * What publishers say themselves about how far off a fact may be: the ends, and how much of all cases lies between them. Beside an
+   * estimate it is what we think: `covers` and `source_id` are empty, and `locator` says where the two ends come from.
+   */
   errors: ['iso3', 'indicator', 'category', 'low', 'high', 'covers', 'source_id', 'locator'],
   effects: [
     'effect_id',

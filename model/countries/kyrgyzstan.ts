@@ -55,7 +55,7 @@ export const kyrgyzstan = countryModel({
     }),
     findWorkInAMonth: estimatedBy(method.jobFindingFromLongTerm),
     takePart: by.work.takePart.of(0.57935, 2025),
-    forTheState: by.work.forTheState.of(0.193384, 2023, {
+    forTheState: by.work.forTheState.workSurveys.of(0.193384, 2023, {
       at: 'EMP_TEMP_SEX_AGE_INS_NB_A; sex=SEX_T; survey BA:496',
     }),
     selfEmployed: by.work.selfEmployed.of(0.30388, 2025),
@@ -581,7 +581,7 @@ export const kyrgyzstan = countryModel({
         },
         2025,
       ),
-      estimatedBy(method.sectorAccounts),
+      estimatedBy(method.foodFactories, method.sectorAccounts),
     ),
     paysEmployees: withRest(
       by.industries.paysEmployees.of(
@@ -635,6 +635,8 @@ export const kyrgyzstan = countryModel({
     borrowed: estimatedBy(method.fillMedian),
     profitTax: estimatedBy(method.fillMedian),
     newCapitalTax: estimatedBy(method.newCapitalTaxFill),
+    employersCloseBySize: estimatedBy(method.largeClosingElsewhere),
+    staffInClosingBySize: estimatedBy(method.largeClosingElsewhere),
   },
 
   farms: {

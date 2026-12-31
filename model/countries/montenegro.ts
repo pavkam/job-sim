@@ -399,39 +399,34 @@ export const montenegro = countryModel({
     ),
     countryOwnsAbroadIn: estimatedBy(method.currencySharesFilled),
     countryOwesAbroadIn: estimatedBy(method.currencySharesFilled),
-    agreements: by.abroad.agreements.wtoRta.of(
-      {
-        cefta: 2007,
-        efta_montenegro: 2012,
-        eu_montenegro: 2008,
-        turkey_montenegro: 2010,
-        ukraine_montenegro: 2013,
-      },
-      2026,
-      {
-        at: words(
-          'Export of all agreements, sheet 1, RTA ID ',
-          {
-            cefta: '4,',
-            efta_montenegro: '765,',
-            eu_montenegro: '154,',
-            turkey_montenegro: '708,',
-            ukraine_montenegro: '868,',
-          },
-          ' columns Current signatories, Type and Entry into Force',
-        ),
-        note: words(
-          '',
-          {
-            cefta: 'Central European Free Trade Agreement (CEFTA) 2006:',
-            efta_montenegro: 'EFTA - Montenegro:',
-            eu_montenegro: 'EU - Montenegro:',
-            turkey_montenegro: 'Türkiye - Montenegro:',
-            ukraine_montenegro: 'Ukraine - Montenegro:',
-          },
-          ' free trade in goods.',
-        ),
-      },
+    agreements: joined(
+      by.abroad.agreements.wtoRta.of(
+        { cefta: 2007, efta_montenegro: 2012, turkey_montenegro: 2010, ukraine_montenegro: 2013 },
+        2026,
+        {
+          at: words(
+            'Export of all agreements, sheet 1, RTA ID ',
+            {
+              cefta: '4,',
+              efta_montenegro: '765,',
+              turkey_montenegro: '708,',
+              ukraine_montenegro: '868,',
+            },
+            ' columns Current signatories, Type and Entry into Force',
+          ),
+          note: words(
+            '',
+            {
+              cefta: 'Central European Free Trade Agreement (CEFTA) 2006:',
+              efta_montenegro: 'EFTA - Montenegro:',
+              turkey_montenegro: 'Türkiye - Montenegro:',
+              ukraine_montenegro: 'Ukraine - Montenegro:',
+            },
+            ' free trade in goods.',
+          ),
+        },
+      ),
+      by.abroad.agreements.ecTradeAgreements.of({ eu_montenegro: 2010 }, 2026),
     ),
   },
 
@@ -494,7 +489,7 @@ export const montenegro = countryModel({
           ),
         },
       ),
-      estimatedBy(method.sectorAccounts),
+      estimatedBy(method.sectorAccounts, method.foodFactories),
     ),
     paysEmployees: withRest(
       measured(
@@ -535,40 +530,31 @@ export const montenegro = countryModel({
       estimatedBy(method.kindPayGroup),
     ),
     workForThemselves: withRest(
-      by.industries.workForThemselves.of(
-        {
-          agri: 0.8903,
-          mining: 0,
-          utilities: 0.01538,
-          construction: 0.36,
-          info_comms: 0.0501,
-          real_estate: 0.378,
-          admin_support: 0.1526,
-          public_admin: 0,
-          education: 0.01815,
-          arts_sport: 0.0464,
-          personal_household: 0.4422,
-        },
-        2025,
-        {
-          at: words(
-            'EMP_TEMP_SEX_STE_ECO_NB_A; sex=SEX_T; STE_AGGREGATE_SLF over SLF and EES, ISIC rev. 4 ',
-            {
-              agri: 'A,',
-              mining: 'B,',
-              utilities: 'D E,',
-              construction: 'F,',
-              info_comms: 'J,',
-              real_estate: 'L,',
-              admin_support: 'N,',
-              public_admin: 'O U,',
-              education: 'P,',
-              arts_sport: 'R,',
-              personal_household: 'S,',
-            },
-            ' 2025',
-          ),
-        },
+      joined(
+        by.industries.workForThemselves.ilostatStatusKind.of(
+          {
+            agri: 0.8903,
+            construction: 0.36,
+            info_comms: 0.0501,
+            real_estate: 0.378,
+            admin_support: 0.1526,
+            education: 0.01815,
+            arts_sport: 0.0464,
+            personal_household: 0.4422,
+          },
+          2025,
+        ),
+        by.industries.workForThemselves.ilostatStatusKindStatusByRest.of(
+          { mining: 0, utilities: 0.01538, public_admin: 0 },
+          2025,
+          {
+            at: words(
+              'EMP_TEMP_SEX_STE_ECO_NB_A; sex=SEX_T; STE_AGGREGATE_SLF over SLF and EES, ISIC rev. 4 ',
+              { mining: 'B,', utilities: 'D E,', public_admin: 'O U,' },
+              ' 2025',
+            ),
+          },
+        ),
       ),
       estimatedBy(method.kindPayGroup),
     ),
@@ -609,6 +595,8 @@ export const montenegro = countryModel({
     borrowed: estimatedBy(method.fillMedian),
     profitTax: by.companies.profitTax.of(0.15, 2026),
     newCapitalTax: estimatedBy(method.newCapitalTaxFill),
+    employersCloseBySize: estimatedBy(method.largeClosingElsewhere),
+    staffInClosingBySize: estimatedBy(method.largeClosingElsewhere),
   },
 
   farms: {

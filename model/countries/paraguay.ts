@@ -59,7 +59,7 @@ export const paraguay = countryModel({
     }),
     findWorkInAMonth: estimatedBy(method.jobFindingFromLongTerm),
     takePart: by.work.takePart.of(0.72808, 2025),
-    forTheState: by.work.forTheState.of(0.1012, 2025, {
+    forTheState: by.work.forTheState.workSurveys.of(0.1012, 2025, {
       at: 'EMP_TEMP_SEX_AGE_INS_NB_A; sex=SEX_T; survey BX:14043',
     }),
     selfEmployed: by.work.selfEmployed.of(0.394112, 2025),
@@ -515,7 +515,7 @@ export const paraguay = countryModel({
           ),
         },
       ),
-      estimatedBy(method.sectorAccounts),
+      estimatedBy(method.sectorAccounts, method.foodFactories),
     ),
     paysEmployees: withRest(
       by.industries.paysEmployees.of(
@@ -568,6 +568,8 @@ export const paraguay = countryModel({
     borrowed: estimatedBy(method.fillMedian),
     profitTax: by.companies.profitTax.of(0.1, 2026),
     newCapitalTax: by.companies.newCapitalTax.of(0.06999, 2025),
+    employersCloseBySize: estimatedBy(method.largeClosingElsewhere),
+    staffInClosingBySize: estimatedBy(method.largeClosingElsewhere),
   },
 
   farms: {

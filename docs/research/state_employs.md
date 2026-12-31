@@ -31,8 +31,7 @@ that saves money cuts the pay of teachers itself, but reaches most carers only t
 - **Montenegro was wrong.** Its surveys of 2022 to 2024 have the state as the employer of 82% of everybody, and of more than 80% of the people in
   shops. We took the one before, of 2020: 31%.
 - Four guesses follow from the two: India and Papua New Guinea (9.9% to 10.2%), Uzbekistan (9.0% to 9.4%) and the world (12.3% to 12.4%).
-- **Austria was wrong too and is left out.** Its survey has the state employ 7% of the people in education. By the national accounts the state
-  pays 82% of all pay there. Its part of all work, 8.4%, is from the same survey and is marked as open: the state pays 22% of all pay.
+- **Austria was wrong too.** Its survey has the state employ 7% of the people in education, but the state pays 82% of all pay there. We don't use it.
 - For the other countries there is no second source. In the five that we could hold against the accounts of the EU (France, Poland, Slovakia,
   Switzerland, Greece), the state's part of the pay in education is 3 to 16 points above its part of the people. In health the two are up to 30 points apart.
 
@@ -43,7 +42,23 @@ that saves money cuts the pay of teachers itself, but reaches most carers only t
 - People say themselves who employs them. A teacher at a church school that the state pays can be counted either way.
 - Where the survey doesn't know the employer, the person counts as not employed by the state. In education and health that is more than 5% of the
   people in ten countries, the most in Equatorial Guinea (14% and 26%) and Uganda (19% in health).
-- **62 countries that can be simulated have nothing**, among them Germany, Italy, Spain, the Netherlands, Sweden, Canada, Australia, China, India,
-  Russia and South Africa. The ILO has no such table for them, or only for all work together. Nothing was filled in. The next place to look is
-  what each government pays its own staff for schools and hospitals, against all pay in that industry. For education that comes close, for health
-  it is rough.
+- The countries that have neither a survey nor the accounts below still have nothing, among them China, India, Russia and South Africa.
+
+## Countries without a survey
+
+Script: `scripts/data/state_employs_accounts.mjs`.
+
+- **Canada** has its own survey: the state employs 85% of the people in education and 47% in health and social care.
+- **24 more countries, among them Germany and Italy, have an estimate for education and for health and social care**: what the state pays its own
+  staff there, over all pay in the industry, times the employees among all at work. Education is 66% in Germany and 85% in Italy, health and
+  care 12% and 52%.
+- **It is rough.** In 13 countries that have a survey too, it is off by 12 points on average in education and by 13 in health and care. The
+  middle value of the others would be off by 17 and 22. Each number carries its range, 18 points either way in education and 25 in health and care.
+- In education it is mostly too high (9 points on average). In health and care, where it says little, as in Germany, the Netherlands and Belgium,
+  it is rather too low: in four of six such countries the survey said more.
+- **A check by the sum**: public administration and our two parts together come to 101% of the government's staff in Germany, 106% in Italy, and
+  67 to 110% in all 26 countries where it can be done. Above 105% the numbers are marked as open.
+- **The state's part of all work was a guess of 22% in 18 countries and is now counted**, from the national accounts: 12% in Germany,
+  14% in Italy, 27% in Denmark, 29% in Sweden, and 17% in Austria. The German statistical office says just under 12%. Companies that the state
+  owns are missing except in Croatia and Slovenia, so beside a survey these are rather low: Slovakia has 20% by the accounts and 30% by its survey.
+  So they don't count when we guess for other countries. Without Austria's survey those guesses rose a little, from 22% to 23% in Norway.

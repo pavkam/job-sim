@@ -54,6 +54,10 @@ export const cyprus = countryModel({
     findWorkInAMonth: by.work.findWorkInAMonth.of(0.0802, 2026, {
       at: 'Eurostat lfsi_long_q, wstatus=UNE_EMP, unit=PC_UNE, s_adj=SA, sex=T, mean of last 4 quarters (quarterly 22.2%)',
     }),
+    placeStaysEmpty: by.work.placeStaysEmpty.of(1.29, 2026, {
+      at: 'jvs_q_r21, JOBVAC, NACE B-T, NSA, over lfsi_sta_q, THS, Y15-74, NSA, divided by 3; mean of 47 quarters, 2015 to 2026',
+      note: '0.444 months in 2015, the shortest year, and 2.39 in 2026, the longest. Open places in all kinds of business but farms.',
+    }),
     takePart: by.work.takePart.of(0.67392, 2025),
     forTheState: estimatedBy(method.fillClusterMedian),
     selfEmployed: by.work.selfEmployed.of(0.098011, 2025),
@@ -486,6 +490,90 @@ export const cyprus = countryModel({
       table.industries.workForThemselves.CYP,
       estimatedBy(method.kindPayGroup),
     ),
+    peopleInLarge: joined(
+      by.industries.peopleInLarge.of(
+        {
+          mfg_light: 0,
+          hotels: 0.3814,
+          food_service: 0.1599,
+          banking: 0.355,
+          insurance: 0,
+          real_estate: 0,
+          legal_account: 0.2003,
+          education: 0.1736,
+          social_care: 0,
+          personal_household: 0,
+        },
+        2024,
+        {
+          at: words(
+            'sbs_sc_ovw, CY, EMP_NR, ',
+            {
+              mfg_light: 'C13 C14 C15 C16 C17 C18 C31 C32,',
+              hotels: 'I55,',
+              food_service: 'I56,',
+              banking: 'K64 K66,',
+              insurance: 'K65,',
+              real_estate: 'L68,',
+              legal_account: 'M69,',
+              education: 'P85,',
+              social_care: 'Q87 Q88,',
+              personal_household: 'S95 S96,',
+            },
+            ' GE250 over TOTAL, 2024',
+          ),
+          note: words('Companies with 250 people or ', {
+            personal_household: 'more. Clubs, unions and home help are not in the survey',
+            rest: 'more',
+          }),
+        },
+      ),
+      by.industries.peopleInLarge.of({ health: 0.1384 }, 2023, {
+        at: 'sbs_sc_ovw, CY, EMP_NR, Q86, GE250 over TOTAL, 2023',
+      }),
+    ),
+    salesOfLarge: joined(
+      by.industries.salesOfLarge.of(
+        {
+          mfg_light: 0,
+          hotels: 0.4025,
+          food_service: 0.164,
+          banking: 0.2539,
+          insurance: 0,
+          real_estate: 0,
+          legal_account: 0.1998,
+          education: 0.2256,
+          social_care: 0,
+          personal_household: 0,
+        },
+        2024,
+        {
+          at: words(
+            'sbs_sc_ovw, CY, NETTUR_MEUR, ',
+            {
+              mfg_light: 'C13 C14 C15 C16 C17 C18 C31 C32,',
+              hotels: 'I55,',
+              food_service: 'I56,',
+              banking: 'K64 K66,',
+              insurance: 'K65,',
+              real_estate: 'L68,',
+              legal_account: 'M69,',
+              education: 'P85,',
+              social_care: 'Q87 Q88,',
+              personal_household: 'S95 S96,',
+            },
+            ' GE250 over TOTAL, 2024',
+          ),
+          note: words('Companies with 250 people or ', {
+            personal_household: 'more. Clubs, unions and home help are not in the survey',
+            rest: 'more',
+          }),
+        },
+      ),
+      by.industries.salesOfLarge.of({ health: 0.1896 }, 2023, {
+        at: 'sbs_sc_ovw, CY, NETTUR_MEUR, Q86, GE250 over TOTAL, 2023',
+      }),
+    ),
     workers: estimatedBy(method.sectorSplitOwn),
     buysFrom: table.industries.buysFrom.CYP,
     soldToHouseholds: table.industries.soldToHouseholds.CYP,
@@ -540,6 +628,20 @@ export const cyprus = countryModel({
     businessesLeftAfter3: table.companies.businessesLeftAfter3.CYP,
     businessesLeftAfter5: table.companies.businessesLeftAfter5.CYP,
     employersClose: table.companies.employersClose.CYP,
+    employersCloseBySize: withRest(
+      by.companies.employersCloseBySize.of(
+        { '1_4': 0.03932, '5_9': 0.003627, '10_plus': 0.001283, all: 0.031 },
+        2023,
+      ),
+      estimatedBy(method.largeClosingElsewhere),
+    ),
+    staffInClosingBySize: withRest(
+      by.companies.staffInClosingBySize.of(
+        { '1_4': 0.01919, '5_9': 0.003414, '10_plus': 0.0004859, all: 0.004985 },
+        2023,
+      ),
+      estimatedBy(method.largeClosingElsewhere),
+    ),
     employersOpen: table.companies.employersOpen.CYP,
     employersLeftAfter1: table.companies.employersLeftAfter1.CYP,
     employersLeftAfter3: table.companies.employersLeftAfter3.CYP,

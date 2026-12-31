@@ -114,6 +114,14 @@ export interface PublishedRange {
   readonly locator: string;
 }
 
+/** Between which two ends we think an estimate of ours lies, in the unit of the number. Never to be shown as a publisher's. */
+export interface OwnRange {
+  readonly low: number;
+  readonly high: number;
+  /** Where the two ends come from. */
+  readonly why: string;
+}
+
 /** The full record behind a Fact. */
 export interface FactRecord extends Fact {
   readonly iso3: Iso3;
@@ -130,6 +138,8 @@ export interface FactRecord extends Fact {
   readonly note: string;
   /** Only where the publisher states it. Where the range has a source of its own, that is given too. */
   readonly error?: PublishedRange & { readonly source?: SourceRecord };
+  /** Only for an estimate, where we say how far off it may be. */
+  readonly range?: OwnRange;
 }
 
 export type Confidence = 'high' | 'medium' | 'low';

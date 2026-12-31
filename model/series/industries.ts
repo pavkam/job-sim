@@ -50,6 +50,26 @@ export const buildsFor = measures(
   ),
   { error: noneKnown, note: note.constructionShareByBuyer4, method: method.constructionShare },
 );
+export const peopleInLarge = measures(
+  'share',
+  from.eurostatSbsSize,
+  words(
+    'sbs_sc_ovw, AL, EMP_NR, ',
+    { wholesale: 'G46,', retail: 'G45 G47,', education: 'P85,', health: 'Q86,' },
+    ' GE250 over TOTAL, {year}',
+  ),
+  { error: noneKnown, note: note.staffInLargeCompanies, method: method.largeCompanies },
+);
+export const salesOfLarge = measures(
+  'share',
+  from.eurostatSbsSize,
+  words(
+    'sbs_sc_ovw, AL, NETTUR_MEUR, ',
+    { wholesale: 'G46,', retail: 'G45 G47,', education: 'P85,', health: 'Q86,' },
+    ' GE250 over TOTAL, {year}',
+  ),
+  { error: noneKnown, note: note.salesOfLargeCompanies, method: method.largeCompanies },
+);
 export const paysEmployees = measures(
   'ratio',
   from.undataPay,
@@ -71,25 +91,30 @@ export const paysEmployees = measures(
   ),
   { error: noneKnown },
 );
-export const workForThemselves = measures(
-  'share',
-  from.ilostatStatusKind,
-  words(
-    'EMP_TEMP_SEX_STE_ECO_NB_A; sex=SEX_T; STE_AGGREGATE_SLF over SLF and EES, ISIC rev. 4 ',
-    {
-      agri: 'A,',
-      mining: 'B,',
-      utilities: 'D E,',
-      construction: 'F,',
-      info_comms: 'J,',
-      real_estate: 'L,',
-      admin_support: 'N,',
-      public_admin: 'O,',
-      education: 'P,',
-      arts_sport: 'R,',
-      personal_household: 'S,',
-    },
-    ' {year}',
+export const workForThemselves = {
+  ilostatStatusKind: measures(
+    'share',
+    from.ilostatStatusKind,
+    words(
+      'EMP_TEMP_SEX_STE_ECO_NB_A; sex=SEX_T; STE_AGGREGATE_SLF over SLF and EES, ISIC rev. 4 ',
+      {
+        agri: 'A,',
+        construction: 'F,',
+        info_comms: 'J,',
+        real_estate: 'L,',
+        admin_support: 'N,',
+        education: 'P,',
+        arts_sport: 'R,',
+        personal_household: 'S,',
+      },
+      ' {year}',
+    ),
+    { error: noneKnown },
   ),
-  { error: noneKnown },
-);
+  ilostatStatusKindStatusByRest: measures(
+    'share',
+    from.ilostatStatusKind,
+    'EMP_TEMP_SEX_STE_ECO_NB_A; sex=SEX_T; STE_AGGREGATE_SLF over SLF and EES, ISIC rev. 4 B, {year}',
+    { error: noneKnown, note: note.sectorSelfEmployedShare11, method: method.statusByRest },
+  ),
+};

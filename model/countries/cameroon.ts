@@ -59,7 +59,7 @@ export const cameroon = countryModel({
     }),
     findWorkInAMonth: estimatedBy(method.jobFindingFromLongTerm),
     takePart: by.work.takePart.of(0.65238, 2025),
-    forTheState: by.work.forTheState.of(0.06371, 2014, {
+    forTheState: by.work.forTheState.workSurveys.of(0.06371, 2014, {
       at: 'EMP_TEMP_SEX_AGE_INS_NB_A; sex=SEX_T; survey BX:7419',
     }),
     selfEmployed: by.work.selfEmployed.of(0.694107, 2025),
@@ -391,29 +391,21 @@ export const cameroon = countryModel({
     sellsMachines: estimatedBy(method.machineExportSplit),
     countryOwnsAbroadIn: estimatedBy(method.currencySharesFilled),
     countryOwesAbroadIn: estimatedBy(method.currencySharesFilled),
-    agreements: by.abroad.agreements.wtoRta.of(
-      { afcfta: 2019, cemac: 1999, eu_cameroon: 2014, gstp: 1989, uk_cameroon: 2021 },
-      2026,
-      {
+    agreements: joined(
+      by.abroad.agreements.wtoRta.of({ afcfta: 2019, cemac: 1999, gstp: 1989 }, 2026, {
         at: words(
           'Export of all agreements, sheet 1, RTA ID ',
-          {
-            afcfta: '1086,',
-            cemac: '95,',
-            eu_cameroon: '680,',
-            gstp: '146,',
-            uk_cameroon: '1121,',
-          },
+          { afcfta: '1086,', cemac: '95,', gstp: '146,' },
           ' columns Current signatories, Type and Entry into Force',
         ),
         note: {
           afcfta: 'African Continental Free Trade Area (AfCFTA): free trade in goods.',
           cemac: 'Economic and Monetary Community of Central Africa (CEMAC): a customs union.',
-          eu_cameroon: 'EU - Cameroon: free trade in goods.',
           gstp: 'Global System of Trade Preferences among Developing Countries (GSTP): lower customs on some goods.',
-          uk_cameroon: 'United Kingdom - Cameroon: free trade in goods.',
         },
-      },
+      }),
+      by.abroad.agreements.ecTradeAgreements.of({ eu_cameroon: 2014 }, 2026),
+      by.abroad.agreements.ukPreferentialTariffs.of({ uk_cameroon: 2021 }, 2026),
     ),
   },
 
@@ -507,7 +499,7 @@ export const cameroon = countryModel({
           },
         ),
       ),
-      estimatedBy(method.sectorSplit),
+      estimatedBy(method.foodFactories, method.sectorSplit),
     ),
     paysEmployees: withRest(
       measured(
@@ -550,36 +542,45 @@ export const cameroon = countryModel({
       estimatedBy(method.kindPayGroup),
     ),
     workForThemselves: withRest(
-      by.industries.workForThemselves.of(
-        {
-          agri: 0.9406,
-          mining: 0.5556,
-          utilities: 0,
-          construction: 0.2557,
-          info_comms: 0.2725,
-          real_estate: 0.3991,
-          public_admin: 0.01749,
-          education: 0.04214,
-          personal_household: 0.5128,
-        },
-        2021,
-        {
-          at: words(
-            'EMP_TEMP_SEX_STE_ECO_NB_A; sex=SEX_T; STE_AGGREGATE_SLF over SLF and EES, ISIC rev. 4 ',
-            {
-              agri: 'A,',
-              mining: 'B,',
-              utilities: 'D E,',
-              construction: 'F,',
-              info_comms: 'J,',
-              real_estate: 'L,',
-              public_admin: 'O U,',
-              education: 'P,',
-              personal_household: 'S,',
-            },
-            ' 2021',
-          ),
-        },
+      joined(
+        by.industries.workForThemselves.ilostatStatusKind.of(
+          {
+            agri: 0.9406,
+            mining: 0.5556,
+            construction: 0.2557,
+            info_comms: 0.2725,
+            real_estate: 0.3991,
+            education: 0.04214,
+            personal_household: 0.5128,
+          },
+          2021,
+          {
+            at: words(
+              'EMP_TEMP_SEX_STE_ECO_NB_A; sex=SEX_T; STE_AGGREGATE_SLF over SLF and EES, ISIC rev. 4 ',
+              {
+                agri: 'A,',
+                mining: 'B,',
+                construction: 'F,',
+                info_comms: 'J,',
+                real_estate: 'L,',
+                education: 'P,',
+                personal_household: 'S,',
+              },
+              ' 2021',
+            ),
+          },
+        ),
+        by.industries.workForThemselves.ilostatStatusKindStatusByRest.of(
+          { utilities: 0.124, public_admin: 0.01749 },
+          2021,
+          {
+            at: words(
+              'EMP_TEMP_SEX_STE_ECO_NB_A; sex=SEX_T; STE_AGGREGATE_SLF over SLF and EES, ISIC rev. 4 ',
+              { utilities: 'D E,', public_admin: 'O U,' },
+              ' 2021',
+            ),
+          },
+        ),
       ),
       estimatedBy(method.kindPayGroup, method.fillMedian),
     ),
@@ -613,6 +614,8 @@ export const cameroon = countryModel({
     borrowed: estimatedBy(method.fillMedian),
     profitTax: by.companies.profitTax.of(0.33, 2026),
     newCapitalTax: by.companies.newCapitalTax.of(1.84596, 2025),
+    employersCloseBySize: estimatedBy(method.largeClosingElsewhere),
+    staffInClosingBySize: estimatedBy(method.largeClosingElsewhere),
   },
 
   farms: {

@@ -230,27 +230,28 @@ export function beginHiring(
   looks: (worth: readonly number[]) => FromTo,
   usual: FromTo,
 ): (now: {
-  /** Open places by kind, and people without work by their old kind. */
-  readonly open: readonly number[];
+  /** Open places by kind, or how many are filled when people look like this. */
+  readonly open: readonly number[] | ((parts: FromTo) => readonly number[]);
+  /** People without work by their old kind, and those who look in no other. */
   readonly looking: readonly number[];
+  readonly atHome?: readonly number[] | undefined;
   readonly news?: Omit<PayNews, 'finds'>;
 }) => Hiring {
   const without0 = pay.offered({ finds: usual }).without;
   let without = without0;
   const kept: Kept = {};
-  return ({ open, looking, news = {} }) => {
+  return ({ open, looking, atHome, news = {} }) => {
     const lookingAt = (believed: readonly number[]) => {
       const parts = looks(believed.map((one, k) => one / without0[k]!));
-      const seek = open.map(() => 0);
+      const places = typeof open === 'function' ? open(parts) : open;
+      const seek = places.map((_, h) => atHome?.[h] ?? 0);
       parts.forEach((row, k) => {
         const people = looking[k]!;
         for (let h = 0; h < row.length; h++) {
           seek[h]! += people * row[h]!;
         }
       });
-      const chance = open.map((places, h) =>
-        places > 0 ? places / Math.max(seek[h]!, places) : 0,
-      );
+      const chance = places.map((all, h) => (all > 0 ? all / Math.max(seek[h]!, all) : 0));
       return { parts, seek, chance };
     };
     without = meet(

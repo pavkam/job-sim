@@ -559,7 +559,7 @@ export const uzbekistan = countryModel({
         },
         2025,
       ),
-      estimatedBy(method.sectorAccounts),
+      estimatedBy(method.foodFactories, method.sectorAccounts),
     ),
     paysEmployees: withRest(
       by.industries.paysEmployees.of(
@@ -580,40 +580,47 @@ export const uzbekistan = countryModel({
       estimatedBy(method.kindPayGroup),
     ),
     workForThemselves: withRest(
-      by.industries.workForThemselves.of(
-        {
-          agri: 0.7778,
-          mining: 0.02715,
-          utilities: 0.8154,
-          construction: 0.0594,
-          info_comms: 0.3033,
-          real_estate: 0,
-          admin_support: 0.2159,
-          public_admin: 0.006598,
-          education: 0.009721,
-          arts_sport: 0.1924,
-          personal_household: 0.601,
-        },
-        2020,
-        {
-          at: words(
-            'EMP_TEMP_SEX_STE_ECO_NB_A; sex=SEX_T; STE_AGGREGATE_SLF over SLF and EES, ISIC rev. 4 ',
-            {
-              agri: 'A,',
-              mining: 'B,',
-              utilities: 'D E,',
-              construction: 'F,',
-              info_comms: 'J,',
-              real_estate: 'L,',
-              admin_support: 'N,',
-              public_admin: 'O,',
-              education: 'P,',
-              arts_sport: 'R,',
-              personal_household: 'S T,',
-            },
-            ' 2020',
-          ),
-        },
+      joined(
+        by.industries.workForThemselves.ilostatStatusKind.of(
+          {
+            agri: 0.7778,
+            mining: 0.02715,
+            utilities: 0.8154,
+            construction: 0.0594,
+            info_comms: 0.3033,
+            admin_support: 0.2159,
+            public_admin: 0.006598,
+            education: 0.009721,
+            arts_sport: 0.1924,
+            personal_household: 0.601,
+          },
+          2020,
+          {
+            at: words(
+              'EMP_TEMP_SEX_STE_ECO_NB_A; sex=SEX_T; STE_AGGREGATE_SLF over SLF and EES, ISIC rev. 4 ',
+              {
+                agri: 'A,',
+                mining: 'B,',
+                utilities: 'D E,',
+                construction: 'F,',
+                info_comms: 'J,',
+                admin_support: 'N,',
+                public_admin: 'O,',
+                education: 'P,',
+                arts_sport: 'R,',
+                personal_household: 'S T,',
+              },
+              ' 2020',
+            ),
+          },
+        ),
+        by.industries.workForThemselves.ilostatStatusKindStatusByRest.of(
+          { real_estate: 0.06292 },
+          2020,
+          {
+            at: 'EMP_TEMP_SEX_STE_ECO_NB_A; sex=SEX_T; STE_AGGREGATE_SLF over SLF and EES, ISIC rev. 4 L, 2020',
+          },
+        ),
       ),
       estimatedBy(method.kindPayGroup),
     ),
@@ -648,6 +655,8 @@ export const uzbekistan = countryModel({
     borrowed: estimatedBy(method.fillMedian),
     profitTax: by.companies.profitTax.of(0.15, 2026),
     newCapitalTax: estimatedBy(method.newCapitalTaxFill),
+    employersCloseBySize: estimatedBy(method.largeClosingElsewhere),
+    staffInClosingBySize: estimatedBy(method.largeClosingElsewhere),
   },
 
   farms: {

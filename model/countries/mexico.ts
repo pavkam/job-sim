@@ -54,7 +54,7 @@ export const mexico = countryModel({
     }),
     findWorkInAMonth: estimatedBy(method.jobFindingFromLongTerm),
     takePart: by.work.takePart.of(0.61849, 2025),
-    forTheState: by.work.forTheState.of(0.096349, 2025, {
+    forTheState: by.work.forTheState.workSurveys.of(0.096349, 2025, {
       at: 'EMP_TEMP_SEX_AGE_INS_NB_A; sex=SEX_T; survey BA:463',
     }),
     selfEmployed: by.work.selfEmployed.of(0.309772, 2025),
@@ -583,7 +583,7 @@ export const mexico = countryModel({
           ),
         },
       ),
-      estimatedBy(method.sectorAccounts),
+      estimatedBy(method.sectorAccounts, method.foodFactories),
     ),
     paysEmployees: withRest(
       by.industries.paysEmployees.of(
@@ -620,6 +620,9 @@ export const mexico = countryModel({
   companies: {
     debt: by.companies.debt.of(0.2233, 2024),
     bankLoans: estimatedBy(method.bankLoansCompaniesCredit),
+    bankLoansOfSmall: by.companies.bankLoansOfSmall.of(0.1299, 2025, {
+      note: 'Each country says for itself what a small or medium-sized company is, some by staff or sales, some by the size of the loan. So countries can’t be held against each other. Counted in another way since 2022',
+    }),
     loanRate: by.companies.loanRate.wbLendingRate.of(0.0879, 2025),
     cash: by.companies.cash.oecdFinBs.of(0.1064, 2025),
     profitsOwnedAbroad: by.companies.profitsOwnedAbroad.of(0.0295, 2023, {
@@ -643,6 +646,8 @@ export const mexico = countryModel({
     borrowed: by.companies.borrowed.of(0.307, 2025),
     profitTax: by.companies.profitTax.of(0.3, 2026),
     newCapitalTax: by.companies.newCapitalTax.of(0.20292, 2025),
+    employersCloseBySize: estimatedBy(method.largeClosingElsewhere),
+    staffInClosingBySize: estimatedBy(method.largeClosingElsewhere),
   },
 
   farms: {

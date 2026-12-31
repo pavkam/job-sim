@@ -317,11 +317,7 @@ export function findProblems(data: Data): string[] {
     checkCheck(row);
   }
 
-  const values = new Map(
-    facts.flatMap(row =>
-      row.cells.quality === 'estimated' ? [] : [[factId(row), Number(row.cells.value)] as const],
-    ),
-  );
+  const numbers = new Map(facts.map(row => [factId(row), row.cells]));
   const withError = new Set<string>();
   for (const row of data.tables.errors) {
     if (withError.has(factId(row))) {
@@ -329,16 +325,27 @@ export function findProblems(data: Data): string[] {
     }
     withError.add(factId(row));
     const { low, high, covers = '', source_id: from = '', locator = '' } = row.cells;
-    const value = values.get(factId(row));
-    if (value === undefined) {
-      say(row, `an error of ${factId(row)}, which isn't a published number in model/`);
+    const number = numbers.get(factId(row));
+    const value = Number(number?.value);
+    if (number === undefined) {
+      say(row, `an error of ${factId(row)}, which isn't in model/`);
     } else if (
       !(isNumber(low) && isNumber(high)) ||
       !(Number(low) < Number(high) && Number(low) <= value && value <= Number(high))
     ) {
       say(row, `low and high must stand around the number, which is ${value}`);
     }
-    if (!COVERS.includes(Number(covers))) {
+    if (number?.quality === 'estimated') {
+      // Ours may never look like a publisher's.
+      if (covers !== '' || from !== '') {
+        say(row, 'a range of ours beside an estimate has no covers and no source');
+      }
+      if (locator === '') {
+        say(row, 'a range of ours needs a locator that says where its two ends come from');
+      }
+      continue;
+    }
+    if (covers === '' || !COVERS.includes(Number(covers))) {
       say(row, `covers must be one of ${COVERS.join(', ')}`);
     }
     if (!sourceIds.has(from) || locator === '') {

@@ -367,51 +367,54 @@ export const hongKong = countryModel({
     sellsMachines: estimatedBy(method.machineExportSplit),
     countryOwnsAbroadIn: estimatedBy(method.currencySharesFilled),
     countryOwesAbroadIn: estimatedBy(method.currencySharesFilled),
-    agreements: by.abroad.agreements.wtoRta.of(
-      {
-        asean_hong_kong: 2019,
-        china_hong_kong: 2003,
-        efta_hong_kong: 2012,
-        hong_kong_australia: 2020,
-        hong_kong_chile: 2014,
-        hong_kong_georgia: 2019,
-        hong_kong_macao: 2017,
-        hong_kong_new_zealand: 2011,
-        hong_kong_peru: 2026,
-      },
-      2026,
-      {
-        at: words(
-          'Export of all agreements, sheet 1, RTA ID ',
-          {
-            asean_hong_kong: '994,',
-            china_hong_kong: '57,',
-            efta_hong_kong: '689,',
-            hong_kong_australia: '1030,',
-            hong_kong_chile: '746,',
-            hong_kong_georgia: '992,',
-            hong_kong_macao: '1029,',
-            hong_kong_new_zealand: '488,',
-            hong_kong_peru: '1216,',
-          },
-          ' columns Current signatories, Type and Entry into Force',
-        ),
-        note: words(
-          '',
-          {
-            asean_hong_kong: 'ASEAN - Hong Kong, China:',
-            china_hong_kong: 'China - Hong Kong, China:',
-            efta_hong_kong: 'EFTA - Hong Kong, China:',
-            hong_kong_australia: 'Hong Kong, China - Australia:',
-            hong_kong_chile: 'Hong Kong, China - Chile:',
-            hong_kong_georgia: 'Hong Kong, China - Georgia:',
-            hong_kong_macao: 'Hong Kong, China - Macao, China:',
-            hong_kong_new_zealand: 'Hong Kong, China - New Zealand:',
-            hong_kong_peru: 'Hong Kong, China - Peru:',
-          },
-          ' free trade in goods.',
-        ),
-      },
+    agreements: joined(
+      by.abroad.agreements.wtoRta.of(
+        {
+          asean_hong_kong: 2019,
+          china_hong_kong: 2003,
+          efta_hong_kong: 2012,
+          hong_kong_australia: 2020,
+          hong_kong_chile: 2014,
+          hong_kong_georgia: 2019,
+          hong_kong_macao: 2017,
+          hong_kong_peru: 2026,
+        },
+        2026,
+        {
+          at: words(
+            'Export of all agreements, sheet 1, RTA ID ',
+            {
+              asean_hong_kong: '994,',
+              china_hong_kong: '57,',
+              efta_hong_kong: '689,',
+              hong_kong_australia: '1030,',
+              hong_kong_chile: '746,',
+              hong_kong_georgia: '992,',
+              hong_kong_macao: '1029,',
+              hong_kong_peru: '1216,',
+            },
+            ' columns Current signatories, Type and Entry into Force',
+          ),
+          note: words(
+            '',
+            {
+              asean_hong_kong: 'ASEAN - Hong Kong, China:',
+              china_hong_kong: 'China - Hong Kong, China:',
+              efta_hong_kong: 'EFTA - Hong Kong, China:',
+              hong_kong_australia: 'Hong Kong, China - Australia:',
+              hong_kong_chile: 'Hong Kong, China - Chile:',
+              hong_kong_georgia: 'Hong Kong, China - Georgia:',
+              hong_kong_macao: 'Hong Kong, China - Macao, China:',
+              hong_kong_peru: 'Hong Kong, China - Peru:',
+            },
+            ' free trade in goods.',
+          ),
+        },
+      ),
+      by.abroad.agreements.nzTradeAgreements.of({ hong_kong_new_zealand: 2011 }, 2026, {
+        at: 'www.mfat.govt.nz/en/trade/free-trade-agreements/free-trade-agreements-in-force/nz-hong-kong-china-closer-economic-partnership/overview, "entered into force on 1 January 2011"',
+        note: 'Hong Kong, China - New Zealand: free trade in goods.',
+      }),
     ),
   },
 
@@ -537,6 +540,8 @@ export const hongKong = countryModel({
     borrowed: estimatedBy(method.fillMedian),
     profitTax: by.companies.profitTax.of(0.165, 2026),
     newCapitalTax: by.companies.newCapitalTax.of(0.0201, 2025),
+    employersCloseBySize: estimatedBy(method.largeClosingElsewhere),
+    staffInClosingBySize: estimatedBy(method.largeClosingElsewhere),
   },
 
   // Households and homes

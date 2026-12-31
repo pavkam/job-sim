@@ -56,7 +56,7 @@ export const italy = countryModel({
       at: 'Eurostat lfsi_long_q, wstatus=UNE_EMP, unit=PC_UNE, s_adj=SA, sex=T, mean of last 4 quarters (quarterly 8.5%)',
     }),
     takePart: by.work.takePart.of(0.49423, 2025),
-    forTheState: estimatedBy(method.fillClusterMedian),
+    forTheState: by.work.forTheState.oecdPeopleBySector.of(0.1355, 2025),
     selfEmployed: by.work.selfEmployed.of(0.214735, 2025),
     informal: by.work.informal.of(0.08353, 2025, {
       at: 'EMP_NIFL_SEX_RT_A; sex=SEX_T; survey BB:3069',
@@ -181,6 +181,7 @@ export const italy = countryModel({
       },
       2025,
     ),
+    stateByIsic: estimatedBy(method.stateEmploysAccounts),
     byIsic: table.jobs.byIsic.ITA,
     payShare: estimatedBy(method.payShareByGroup),
     gdpShare: estimatedBy(method.gdpShareByGroup),
@@ -539,6 +540,8 @@ export const italy = countryModel({
     ),
     paysEmployees: withRest(table.industries.paysEmployees.ITA, estimatedBy(method.kindPayGroup)),
     workForThemselves: table.industries.workForThemselves.ITA,
+    peopleInLarge: table.industries.peopleInLarge.ITA,
+    salesOfLarge: table.industries.salesOfLarge.ITA,
     workers: estimatedBy(method.sectorSplitOwn),
     buysFrom: table.industries.buysFrom.ITA,
     soldToHouseholds: table.industries.soldToHouseholds.ITA,
@@ -561,6 +564,7 @@ export const italy = countryModel({
     bankLoans: by.companies.bankLoans.of(0.2738, 2025, {
       at: 'ECB BSI.M.IT.N.A.A20.A.1.U2.2240.Z01.E, loans to companies by banks, December 2025, over GDP (Eurostat nama_10_gdp, B1GQ, CP_MEUR)',
     }),
+    bankLoansOfSmall: by.companies.bankLoansOfSmall.of(0.148, 2025),
     loanRate: by.companies.loanRate.ecbMirCompanies.of(0.0377, 2025, {
       at: 'ECB MIR.M.IT.B.A2I.AM.R.A.2240.EUR.N, cost of borrowing for corporations, new business, mean of 12 months of 2025',
     }),
@@ -609,6 +613,20 @@ export const italy = countryModel({
     businessesLeftAfter3: table.companies.businessesLeftAfter3.ITA,
     businessesLeftAfter5: table.companies.businessesLeftAfter5.ITA,
     employersClose: table.companies.employersClose.ITA,
+    employersCloseBySize: withRest(
+      by.companies.employersCloseBySize.of(
+        { '1_4': 0.09409, '5_9': 0.01595, '10_plus': 0.0108, all: 0.07188 },
+        2023,
+      ),
+      estimatedBy(method.largeClosingElsewhere),
+    ),
+    staffInClosingBySize: withRest(
+      by.companies.staffInClosingBySize.of(
+        { '1_4': 0.05851, '5_9': 0.01519, '10_plus': 0.006809, all: 0.01822 },
+        2023,
+      ),
+      estimatedBy(method.largeClosingElsewhere),
+    ),
     employersOpen: table.companies.employersOpen.ITA,
     employersLeftAfter1: table.companies.employersLeftAfter1.ITA,
     employersLeftAfter3: table.companies.employersLeftAfter3.ITA,

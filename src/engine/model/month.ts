@@ -25,12 +25,12 @@ export interface Stages {
   loseJobs(month: number): void;
   /** Who applies where. Returns the chance that someone else's place comes free. */
   fillOpenings(month: number): number;
-  findWork(turnover: number): void;
+  findWork(month: number, turnover: number): void;
   /** Benefits run out, people give up, fall ill, turn to crime or die early. */
   leaveOrWait(month: number): void;
   /** Closes the month of the ledger of people. */
   closePeople(month: number): void;
-  movePay(): void;
+  movePay(month: number): void;
   countWork(month: number): Work;
   /** How much people fear for their jobs, and what follows from it for those who have one. */
   moveWorry(month: number): void;
@@ -56,10 +56,10 @@ export function runMonth(month: number, stages: Stages): void {
   stages.answer(month);
   stages.loseJobs(month);
   const turnover = stages.fillOpenings(month);
-  stages.findWork(turnover * stages.effort());
+  stages.findWork(month, turnover * stages.effort());
   stages.leaveOrWait(month);
   stages.closePeople(month);
-  stages.movePay();
+  stages.movePay(month);
   const work = stages.countWork(month);
   stages.moveWorry(month);
   const money = stages.moveMoney(month, work);

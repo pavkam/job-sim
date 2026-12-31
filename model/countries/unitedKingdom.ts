@@ -1,6 +1,6 @@
 import { countryModel } from '../kit/country';
 import { estimatedBy, withRest } from '../kit/estimate';
-import { joined, measured, months, share, words } from '../kit/number';
+import { joined, measured, modelled, months, share, words } from '../kit/number';
 import * as method from '../methods';
 import { floatingCurrency } from '../money/currency';
 import * as note from '../notes';
@@ -54,7 +54,7 @@ export const unitedKingdom = countryModel({
     }),
     findWorkInAMonth: estimatedBy(method.jobFindingFromLongTerm),
     takePart: by.work.takePart.of(0.62252, 2025),
-    forTheState: by.work.forTheState.of(0.239384, 2025, {
+    forTheState: by.work.forTheState.workSurveys.of(0.239384, 2025, {
       at: 'EMP_TEMP_SEX_AGE_INS_NB_A; sex=SEX_T; survey BA:666',
     }),
     selfEmployed: by.work.selfEmployed.of(0.132187, 2025),
@@ -557,6 +557,15 @@ export const unitedKingdom = countryModel({
     ),
     paysEmployees: withRest(table.industries.paysEmployees.GBR, estimatedBy(method.kindPayGroup)),
     workForThemselves: table.industries.workForThemselves.GBR,
+    placeStaysEmpty: modelled(
+      months({ social_care: 3.25 }),
+      from.skillsForCare2026.at(
+        'Chart 3, vacancy rate, and chart 6, starter rate, 2019/20 to 2025/26: empty / filled places over a twelfth of the starters of a year, mean of seven years',
+        2025,
+        'England only. 2.45 months in the shortest year and 4.34 in the longest, 2021/22. In the last year 3. Starters are those of private and charity employers, empty places those of all.',
+      ),
+      method.placesOverStarts,
+    ),
     workers: estimatedBy(method.sectorSplitOwn),
     buysFrom: table.industries.buysFrom.GBR,
     soldToHouseholds: table.industries.soldToHouseholds.GBR,
@@ -591,6 +600,7 @@ export const unitedKingdom = countryModel({
       at: 'ECB BSI.M.GB.N.A.A20.A.1.U6.2240.Z01.E, loans to companies by banks, December 2021, the last month reported, at 0.84028 pounds a euro (ECB EXR.D.GBP.EUR.SP00.A, 31 December 2021), over GDP (World Bank NY.GDP.MKTP.CN)',
     }),
     bankLoansWithMovingRate: estimatedBy(method.companyLoansFollow),
+    bankLoansOfSmall: by.companies.bankLoansOfSmall.of(0.348, 2025),
     loanRate: estimatedBy(method.banksFill),
     cash: by.companies.cash.oecdFinBs.of(0.2624, 2025),
     profitsOwnedAbroad: by.companies.profitsOwnedAbroad.of(0.1336, 2023, {
@@ -627,6 +637,8 @@ export const unitedKingdom = countryModel({
     businessesClose: table.companies.businessesClose.GBR,
     businessesOpen: table.companies.businessesOpen.GBR,
     employersClose: table.companies.employersClose.GBR,
+    employersCloseBySize: estimatedBy(method.largeClosingElsewhere),
+    staffInClosingBySize: estimatedBy(method.largeClosingElsewhere),
     employersOpen: table.companies.employersOpen.GBR,
   },
 

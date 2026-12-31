@@ -52,7 +52,7 @@ export const palestine = countryModel({
     }),
     findWorkInAMonth: estimatedBy(method.jobFindingFromLongTerm),
     takePart: by.work.takePart.of(0.4339, 2023),
-    forTheState: by.work.forTheState.of(0.19622, 2025, {
+    forTheState: by.work.forTheState.workSurveys.of(0.19622, 2025, {
       at: 'EMP_TEMP_SEX_AGE_INS_NB_A; sex=SEX_T; survey BA:592',
     }),
     selfEmployed: by.work.selfEmployed.of(0.338158, 2023),
@@ -239,31 +239,21 @@ export const palestine = countryModel({
     boughtAtWorldPrice: estimatedBy(method.worldPriceShareFill),
     countryOwnsAbroad: by.abroad.countryOwnsAbroad.wbReserves.of({ reserves: 0.1063 }, 2025),
     rateOfOtherBanks: estimatedBy(method.policyRateAbroad),
-    agreements: by.abroad.agreements.wtoRta.of(
-      { efta_palestine: 1999, eu_palestine: 1997, turkey_palestine: 2005, uk_palestine: 2021 },
-      2026,
-      {
+    agreements: joined(
+      by.abroad.agreements.wtoRta.of({ efta_palestine: 1999, turkey_palestine: 2005 }, 2026, {
         at: words(
           'Export of all agreements, sheet 1, RTA ID ',
-          {
-            efta_palestine: '101,',
-            eu_palestine: '111,',
-            turkey_palestine: '34,',
-            uk_palestine: '1112,',
-          },
+          { efta_palestine: '101,', turkey_palestine: '34,' },
           ' columns Current signatories, Type and Entry into Force',
         ),
         note: words(
           '',
-          {
-            efta_palestine: 'EFTA',
-            eu_palestine: 'EU',
-            turkey_palestine: 'Türkiye',
-            uk_palestine: 'United Kingdom',
-          },
+          { efta_palestine: 'EFTA', turkey_palestine: 'Türkiye' },
           ' - Palestine: free trade in goods.',
         ),
-      },
+      }),
+      by.abroad.agreements.ecTradeAgreements.of({ eu_palestine: 1997 }, 2026),
+      by.abroad.agreements.ukPreferentialTariffs.of({ uk_palestine: 2021 }, 2026),
     ),
   },
 
@@ -307,7 +297,7 @@ export const palestine = countryModel({
         },
         2024,
       ),
-      estimatedBy(method.sectorAccounts),
+      estimatedBy(method.foodFactories, method.sectorAccounts),
     ),
     paysEmployees: estimatedBy(method.fillMedian),
     workForThemselves: withRest(
@@ -346,6 +336,8 @@ export const palestine = countryModel({
     borrowed: estimatedBy(method.fillMedian),
     profitTax: estimatedBy(method.fillMedian),
     newCapitalTax: estimatedBy(method.newCapitalTaxFill),
+    employersCloseBySize: estimatedBy(method.largeClosingElsewhere),
+    staffInClosingBySize: estimatedBy(method.largeClosingElsewhere),
   },
 
   farms: {

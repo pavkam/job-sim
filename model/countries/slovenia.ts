@@ -54,8 +54,14 @@ export const slovenia = countryModel({
     findWorkInAMonth: by.work.findWorkInAMonth.of(0.0917, 2026, {
       at: 'Eurostat lfsi_long_q, wstatus=UNE_EMP, unit=PC_UNE, s_adj=SA, sex=T, mean of last 4 quarters (quarterly 25.1%)',
     }),
+    placeStaysEmpty: by.work.placeStaysEmpty.of(1.7, 2026, {
+      note: '0.752 months in 2015, the shortest year, and 2.47 in 2022, the longest. Open places in all kinds of business.',
+    }),
     takePart: by.work.takePart.of(0.57707, 2025),
-    forTheState: estimatedBy(method.fillClusterMedian),
+    forTheState: by.work.forTheState.oecdPeopleBySector.of(0.2312, 2025, {
+      at: 'DF_TABLE3_EMP_SECTOR, SVN, EMP, persons, S13 with S11001 and S12001 over all at work, 2025',
+      note: 'People who work in the government sector of the national accounts and in companies that the state owns',
+    }),
     selfEmployed: by.work.selfEmployed.of(0.137943, 2025),
     informal: by.work.informal.of(0.03345, 2025, {
       at: 'EMP_NIFL_SEX_RT_A; sex=SEX_T; survey BB:445',
@@ -152,6 +158,7 @@ export const slovenia = countryModel({
       },
       2025,
     ),
+    stateByIsic: estimatedBy(method.stateEmploysAccounts),
     byIsic: table.jobs.byIsic.SVN,
     payShare: estimatedBy(method.payShareByGroup),
     gdpShare: estimatedBy(method.gdpShareByGroup),
@@ -523,24 +530,50 @@ export const slovenia = countryModel({
     ),
     paysEmployees: withRest(table.industries.paysEmployees.SVN, estimatedBy(method.kindPayGroup)),
     workForThemselves: withRest(
-      by.industries.workForThemselves.of(
-        {
-          agri: 0.8302,
-          mining: 0,
-          utilities: 0,
-          construction: 0.2255,
-          info_comms: 0.1762,
-          real_estate: 0,
-          admin_support: 0.1484,
-          public_admin: 0,
-          education: 0.04902,
-          arts_sport: 0.271,
-          personal_household: 0.3082,
-        },
-        2025,
+      joined(
+        by.industries.workForThemselves.ilostatStatusKind.of(
+          {
+            agri: 0.8302,
+            construction: 0.2255,
+            info_comms: 0.1762,
+            admin_support: 0.1484,
+            education: 0.04902,
+            arts_sport: 0.271,
+            personal_household: 0.3082,
+          },
+          2025,
+          {
+            at: words(
+              'EMP_TEMP_SEX_STE_ECO_NB_A; sex=SEX_T; STE_AGGREGATE_SLF over SLF and EES, ISIC rev. 4 ',
+              {
+                agri: 'A,',
+                construction: 'F,',
+                info_comms: 'J,',
+                admin_support: 'N,',
+                education: 'P,',
+                arts_sport: 'R,',
+                personal_household: 'S,',
+              },
+              ' 2025',
+            ),
+          },
+        ),
+        by.industries.workForThemselves.ilostatStatusKindStatusByRest.of(
+          { mining: 0.02681, utilities: 0.0183, real_estate: 0.178, public_admin: 0.004084 },
+          2025,
+          {
+            at: words(
+              'EMP_TEMP_SEX_STE_ECO_NB_A; sex=SEX_T; STE_AGGREGATE_SLF over SLF and EES, ISIC rev. 4 ',
+              { mining: 'B,', utilities: 'D E,', real_estate: 'L,', public_admin: 'O,' },
+              ' 2025',
+            ),
+          },
+        ),
       ),
       estimatedBy(method.kindPayGroup),
     ),
+    peopleInLarge: table.industries.peopleInLarge.SVN,
+    salesOfLarge: table.industries.salesOfLarge.SVN,
     workers: estimatedBy(method.sectorSplitOwn),
     buysFrom: table.industries.buysFrom.SVN,
     soldToHouseholds: table.industries.soldToHouseholds.SVN,
@@ -562,6 +595,7 @@ export const slovenia = countryModel({
     bankLoans: by.companies.bankLoans.of(0.1631, 2025, {
       at: 'ECB BSI.M.SI.N.A.A20.A.1.U2.2240.Z01.E, loans to companies by banks, December 2025, over GDP (Eurostat nama_10_gdp, B1GQ, CP_MEUR)',
     }),
+    bankLoansOfSmall: by.companies.bankLoansOfSmall.of(0.5313, 2025),
     loanRate: by.companies.loanRate.ecbMirCompanies.of(0.0394, 2025, {
       at: 'ECB MIR.M.SI.B.A2I.AM.R.A.2240.EUR.N, cost of borrowing for corporations, new business, mean of 12 months of 2025',
     }),
@@ -594,6 +628,20 @@ export const slovenia = countryModel({
     businessesLeftAfter3: table.companies.businessesLeftAfter3.SVN,
     businessesLeftAfter5: table.companies.businessesLeftAfter5.SVN,
     employersClose: table.companies.employersClose.SVN,
+    employersCloseBySize: withRest(
+      by.companies.employersCloseBySize.of(
+        { '1_4': 0.1038, '5_9': 0.01006, '10_plus': 0.004447, all: 0.08023 },
+        2023,
+      ),
+      estimatedBy(method.largeClosingElsewhere),
+    ),
+    staffInClosingBySize: withRest(
+      by.companies.staffInClosingBySize.of(
+        { '1_4': 0.06604, '5_9': 0.01, '10_plus': 0.002084, all: 0.01318 },
+        2023,
+      ),
+      estimatedBy(method.largeClosingElsewhere),
+    ),
     employersOpen: table.companies.employersOpen.SVN,
     employersLeftAfter1: table.companies.employersLeftAfter1.SVN,
     employersLeftAfter3: table.companies.employersLeftAfter3.SVN,

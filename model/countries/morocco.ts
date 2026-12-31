@@ -55,7 +55,7 @@ export const morocco = countryModel({
     }),
     findWorkInAMonth: estimatedBy(method.jobFindingFromLongTerm),
     takePart: by.work.takePart.of(0.43994, 2025),
-    forTheState: by.work.forTheState.of(0.109118, 2014, {
+    forTheState: by.work.forTheState.workSurveys.of(0.109118, 2014, {
       at: 'EMP_TEMP_SEX_AGE_INS_NB_A; sex=SEX_T; survey AA:1383',
     }),
     selfEmployed: by.work.selfEmployed.of(0.415401, 2025),
@@ -402,50 +402,48 @@ export const morocco = countryModel({
     ),
     countryOwnsAbroadIn: estimatedBy(method.currencySharesFilled),
     countryOwesAbroadIn: estimatedBy(method.currencySharesFilled),
-    agreements: by.abroad.agreements.wtoRta.of(
-      {
-        afcfta: 2019,
-        agadir_agreement: 2007,
-        efta_morocco: 1999,
-        eu_morocco: 2000,
-        gstp: 1989,
-        morocco_emirates: 2003,
-        pafta: 1998,
-        turkey_morocco: 2006,
-        uk_morocco: 2021,
-        usa_morocco: 2006,
-      },
-      2026,
-      {
-        at: words(
-          'Export of all agreements, sheet 1, RTA ID ',
-          {
-            afcfta: '1086,',
-            agadir_agreement: '583,',
-            efta_morocco: '96,',
-            eu_morocco: '92,',
-            gstp: '146,',
-            morocco_emirates: '665,',
-            pafta: '16,',
-            turkey_morocco: '29,',
-            uk_morocco: '1110,',
-            usa_morocco: '30,',
-          },
-          ' columns Current signatories, Type and Entry into Force',
-        ),
-        note: {
-          afcfta: 'African Continental Free Trade Area (AfCFTA): free trade in goods.',
-          agadir_agreement: 'Agadir Agreement: free trade in goods.',
-          efta_morocco: 'EFTA - Morocco: free trade in goods.',
-          eu_morocco: 'EU - Morocco: free trade in goods.',
-          gstp: 'Global System of Trade Preferences among Developing Countries (GSTP): lower customs on some goods.',
-          morocco_emirates: 'Morocco - United Arab Emirates: free trade in goods.',
-          pafta: 'Pan-Arab Free Trade Area (PAFTA): free trade in goods.',
-          turkey_morocco: 'Türkiye - Morocco: free trade in goods.',
-          uk_morocco: 'United Kingdom - Morocco: free trade in goods.',
-          usa_morocco: 'United States - Morocco: free trade in goods.',
+    agreements: joined(
+      by.abroad.agreements.wtoRta.of(
+        {
+          afcfta: 2019,
+          agadir_agreement: 2007,
+          efta_morocco: 1999,
+          gstp: 1989,
+          morocco_emirates: 2003,
+          pafta: 1998,
+          turkey_morocco: 2006,
         },
-      },
+        2026,
+        {
+          at: words(
+            'Export of all agreements, sheet 1, RTA ID ',
+            {
+              afcfta: '1086,',
+              agadir_agreement: '583,',
+              efta_morocco: '96,',
+              gstp: '146,',
+              morocco_emirates: '665,',
+              pafta: '16,',
+              turkey_morocco: '29,',
+            },
+            ' columns Current signatories, Type and Entry into Force',
+          ),
+          note: {
+            afcfta: 'African Continental Free Trade Area (AfCFTA): free trade in goods.',
+            agadir_agreement: 'Agadir Agreement: free trade in goods.',
+            efta_morocco: 'EFTA - Morocco: free trade in goods.',
+            gstp: 'Global System of Trade Preferences among Developing Countries (GSTP): lower customs on some goods.',
+            morocco_emirates: 'Morocco - United Arab Emirates: free trade in goods.',
+            pafta: 'Pan-Arab Free Trade Area (PAFTA): free trade in goods.',
+            turkey_morocco: 'Türkiye - Morocco: free trade in goods.',
+          },
+        },
+      ),
+      by.abroad.agreements.ecTradeAgreements.of({ eu_morocco: 2000 }, 2026),
+      by.abroad.agreements.ukPreferentialTariffs.of({ uk_morocco: 2021 }, 2026),
+      by.abroad.agreements.usaCustomsAgreements.of({ usa_morocco: 2006 }, 2026, {
+        at: 'www.cbp.gov/trade/free-trade-agreements/morocco, "went into effect on January 1, 2006"',
+      }),
     ),
   },
 
@@ -535,6 +533,8 @@ export const morocco = countryModel({
     borrowed: estimatedBy(method.fillMedian),
     profitTax: by.companies.profitTax.of(0.35, 2026),
     newCapitalTax: estimatedBy(method.newCapitalTaxFill),
+    employersCloseBySize: estimatedBy(method.largeClosingElsewhere),
+    staffInClosingBySize: estimatedBy(method.largeClosingElsewhere),
   },
 
   farms: {

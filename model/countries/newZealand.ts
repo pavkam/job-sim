@@ -483,7 +483,10 @@ export const newZealand = countryModel({
   },
 
   industries: {
-    valueAdded: withRest(table.industries.valueAdded.NZL, estimatedBy(method.sectorSplit)),
+    valueAdded: withRest(
+      table.industries.valueAdded.NZL,
+      estimatedBy(method.foodFactories, method.sectorSplit),
+    ),
     paysEmployees: withRest(table.industries.paysEmployees.NZL, estimatedBy(method.kindPayGroup)),
     workForThemselves: estimatedBy(method.fillMedian),
     workers: estimatedBy(method.sectorSplitCluster, method.timSplit),
@@ -499,6 +502,9 @@ export const newZealand = countryModel({
   companies: {
     debt: by.companies.debt.of(0.6979, 2024),
     bankLoans: estimatedBy(method.bankLoansCompaniesCredit),
+    bankLoansOfSmall: by.companies.bankLoansOfSmall.of(0.613, 2025, {
+      note: 'Each country says for itself what a small or medium-sized company is, some by staff or sales, some by the size of the loan. So countries can’t be held against each other. Counted in another way since 2016',
+    }),
     loanRate: by.companies.loanRate.wbLendingRate.of(0.0476, 2017),
     cash: by.companies.cash.oecdFinBs.of(0.1666, 2024),
     profitsOwnedAbroad: by.companies.profitsOwnedAbroad.of(0.0714, 2023, {
@@ -523,6 +529,8 @@ export const newZealand = countryModel({
     profitTax: by.companies.profitTax.of(0.28, 2026),
     newCapitalTax: by.companies.newCapitalTax.of(0.28326, 2025),
     employersClose: table.companies.employersClose.NZL,
+    employersCloseBySize: estimatedBy(method.largeClosingElsewhere),
+    staffInClosingBySize: estimatedBy(method.largeClosingElsewhere),
     employersOpen: table.companies.employersOpen.NZL,
     employersLeftAfter1: table.companies.employersLeftAfter1.NZL,
     employersLeftAfter3: table.companies.employersLeftAfter3.NZL,

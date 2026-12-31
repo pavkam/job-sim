@@ -58,7 +58,7 @@ export const vietnam = countryModel({
     }),
     findWorkInAMonth: estimatedBy(method.jobFindingFromLongTerm),
     takePart: by.work.takePart.of(0.73022, 2025),
-    forTheState: by.work.forTheState.of(0.07794, 2024, {
+    forTheState: by.work.forTheState.workSurveys.of(0.07794, 2024, {
       at: 'EMP_TEMP_SEX_AGE_INS_NB_A; sex=SEX_T; survey BA:1788',
     }),
     selfEmployed: by.work.selfEmployed.of(0.499249, 2025),
@@ -487,7 +487,7 @@ export const vietnam = countryModel({
           ),
         },
       ),
-      estimatedBy(method.sectorAccounts),
+      estimatedBy(method.foodFactories, method.sectorAccounts),
     ),
     paysEmployees: estimatedBy(method.fillMedian),
     workForThemselves: table.industries.workForThemselves.VNM,
@@ -522,6 +522,8 @@ export const vietnam = countryModel({
     borrowed: estimatedBy(method.fillMedian),
     profitTax: by.companies.profitTax.of(0.2, 2026),
     newCapitalTax: by.companies.newCapitalTax.of(0.09459, 2025),
+    employersCloseBySize: estimatedBy(method.largeClosingElsewhere),
+    staffInClosingBySize: estimatedBy(method.largeClosingElsewhere),
   },
 
   farms: {

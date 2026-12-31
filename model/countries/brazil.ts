@@ -57,7 +57,7 @@ export const brazil = countryModel({
     }),
     findWorkInAMonth: estimatedBy(method.jobFindingFromLongTerm),
     takePart: by.work.takePart.of(0.63359, 2025),
-    forTheState: by.work.forTheState.of(0.124799, 2025, {
+    forTheState: by.work.forTheState.workSurveys.of(0.124799, 2025, {
       at: 'EMP_TEMP_SEX_AGE_INS_NB_A; sex=SEX_T; survey BX:6355',
     }),
     selfEmployed: by.work.selfEmployed.of(0.305516, 2025),
@@ -711,6 +711,7 @@ export const brazil = countryModel({
     bankLoansSetAnew: estimatedBy(method.loansSetAnewDue),
     bankLoansRateByLaw: estimatedBy(method.loansRateByLaw),
     bankFreeLoansSetAnew: estimatedBy(method.loansSetAnewDue),
+    bankLoansOfSmall: by.companies.bankLoansOfSmall.of(0.4709, 2025),
     loanRate: by.companies.loanRate.wbLendingRate.of(0.4533, 2025, {
       note: note.lendingRateCompanies2,
     }),
@@ -756,6 +757,8 @@ export const brazil = countryModel({
       ),
     ),
     employersClose: table.companies.employersClose.BRA,
+    employersCloseBySize: estimatedBy(method.largeClosingElsewhere),
+    staffInClosingBySize: estimatedBy(method.largeClosingElsewhere),
     employersOpen: table.companies.employersOpen.BRA,
     employersLeftAfter1: table.companies.employersLeftAfter1.BRA,
   },

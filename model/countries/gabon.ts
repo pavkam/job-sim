@@ -57,7 +57,7 @@ export const gabon = countryModel({
     }),
     findWorkInAMonth: estimatedBy(method.jobFindingFromLongTerm),
     takePart: by.work.takePart.of(0.50648, 2025),
-    forTheState: by.work.forTheState.of(0.21029, 2024, {
+    forTheState: by.work.forTheState.workSurveys.of(0.21029, 2024, {
       at: 'EMP_TEMP_SEX_AGE_INS_NB_A; sex=SEX_T; survey BA:583',
     }),
     selfEmployed: by.work.selfEmployed.of(0.434575, 2025),
@@ -452,6 +452,8 @@ export const gabon = countryModel({
     borrowed: estimatedBy(method.fillMedian),
     profitTax: by.companies.profitTax.of(0.3, 2026),
     newCapitalTax: estimatedBy(method.newCapitalTaxFill),
+    employersCloseBySize: estimatedBy(method.largeClosingElsewhere),
+    staffInClosingBySize: estimatedBy(method.largeClosingElsewhere),
   },
 
   farms: {

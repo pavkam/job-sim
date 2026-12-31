@@ -52,7 +52,7 @@ export const timorLeste = countryModel({
     }),
     findWorkInAMonth: estimatedBy(method.jobFindingFromLongTerm),
     takePart: by.work.takePart.of(0.35068, 2025),
-    forTheState: by.work.forTheState.of(0.327425, 2021, {
+    forTheState: by.work.forTheState.workSurveys.of(0.327425, 2021, {
       at: 'EMP_TEMP_SEX_AGE_INS_NB_A; sex=SEX_T; survey BA:3050',
     }),
     selfEmployed: by.work.selfEmployed.of(0.574845, 2025),
@@ -540,6 +540,8 @@ export const timorLeste = countryModel({
     borrowed: estimatedBy(method.fillMedian),
     profitTax: estimatedBy(method.fillMedian),
     newCapitalTax: estimatedBy(method.newCapitalTaxFill),
+    employersCloseBySize: estimatedBy(method.largeClosingElsewhere),
+    staffInClosingBySize: estimatedBy(method.largeClosingElsewhere),
   },
 
   farms: {

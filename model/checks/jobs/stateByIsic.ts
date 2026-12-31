@@ -1,4 +1,4 @@
-import { check, type Check } from '../../kit/check';
+import { check, every, type Check } from '../../kit/check';
 
 export const stateByIsic: readonly Check[] = [
   check(
@@ -167,6 +167,89 @@ export const stateByIsic: readonly Check[] = [
     }),
   check(
     'range',
+    'no_second_source',
+    'researcher-2',
+    '2026-12-31',
+    'The way was tried on 13 countries with a survey, not on this one',
+  )
+    .own()
+    .of({
+      'AUS AUT BEL BGR CZE DEU DNK ESP EST FIN HRV HUN IRL ISL ITA LTU LUX LVA NLD NOR PRT ROU SVN SWE':
+        'P',
+    }),
+  check(
+    'range',
+    'no_second_source',
+    'researcher-2',
+    '2026-12-31',
+    'By health alone {a}%, with all staff for social protection {b}%. We take the middle. Tried on 13 countries with a survey, not on this one',
+  )
+    .own()
+    .with(['a', 'b'], {
+      AUS: { Q: [41, 52] },
+      AUT: { Q: [48, 56] },
+      BEL: { Q: [6, 21] },
+      BGR: { Q: [35, 62] },
+      CZE: { Q: [52, 65] },
+      DEU: { Q: [6, 19] },
+      DNK: { Q: [50, 93] },
+      ESP: { Q: [52, 62] },
+      EST: { Q: [56, 70] },
+      FIN: { Q: [36, 72] },
+      HRV: { Q: [84, 95] },
+      HUN: { Q: [58, 77] },
+      IRL: { Q: [54, 69] },
+      ISL: { Q: [65, 99] },
+      ITA: { Q: [49, 55] },
+      LTU: { Q: [58, 74] },
+      LUX: { Q: [24, 39] },
+      LVA: { Q: [53, 70] },
+      NLD: { Q: [3, 17] },
+      NOR: { Q: [42, 83] },
+      PRT: { Q: [56, 60] },
+      ROU: { Q: [57, 78] },
+      SVN: { Q: [61, 75] },
+      SWE: { Q: [38, 81] },
+    }),
+  check(
+    'total',
+    'agrees',
+    'researcher-2',
+    '2026-12-31',
+    'Public administration as a whole, and our parts of education and of health and care, together are {a}% of the people whom the accounts count in the government sector. The rest works elsewhere, such as on roads and in culture',
+  )
+    .own()
+    .with(['off', 'a'], {
+      AUT: { P: [1, 101], Q: [1, 101] },
+      BEL: { P: [-1, 99], Q: [-1, 99] },
+      CZE: { P: [-8.1, 92], Q: [-8.1, 92] },
+      DEU: { P: [0.8, 101], Q: [0.8, 101] },
+      DNK: { P: [-14.8, 85], Q: [-14.8, 85] },
+      ESP: { P: [4.8, 105], Q: [4.8, 105] },
+      EST: { P: [-16.6, 83], Q: [-16.6, 83] },
+      FIN: { P: [-18.4, 82], Q: [-18.4, 82] },
+      HRV: { P: [-13.3, 87], Q: [-13.3, 87] },
+      HUN: { P: [-13.7, 86], Q: [-13.7, 86] },
+      IRL: { P: [1.2, 101], Q: [1.2, 101] },
+      LTU: { P: [-10.2, 90], Q: [-10.2, 90] },
+      LUX: { P: [-6.9, 93], Q: [-6.9, 93] },
+      LVA: { P: [-14, 86], Q: [-14, 86] },
+      NLD: { P: [2.3, 102], Q: [2.3, 102] },
+      ROU: { P: [-32.8, 67], Q: [-32.8, 67] },
+      SVN: { P: [-7.9, 92], Q: [-7.9, 92] },
+      SWE: { P: [-18.3, 82], Q: [-18.3, 82] },
+    }),
+  check(
+    'second_source',
+    'no_second_source',
+    'researcher-2',
+    '2026-12-31',
+    'Only the table of Statistics Canada was read. For all work together it gives 21.6%, ours is 21.6%',
+  )
+    .own()
+    .of({ CAN: every(6) }),
+  check(
+    'range',
     'differs_open',
     'researcher-2',
     '2026-12-31',
@@ -174,4 +257,16 @@ export const stateByIsic: readonly Check[] = [
   )
     .own()
     .of({ DJI: 'whole' }),
+  check(
+    'total',
+    'differs_open',
+    'researcher-2',
+    '2026-12-31',
+    'Public administration as a whole, and our parts of education and of health and care, together are {a}% of the people whom the accounts count in the government sector. That is too many, so one of the parts is too high',
+  )
+    .own()
+    .with(['off', 'a'], {
+      ITA: { P: [5.9, 106], Q: [5.9, 106] },
+      PRT: { P: [8.5, 108], Q: [8.5, 108] },
+    }),
 ];

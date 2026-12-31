@@ -2,7 +2,7 @@
  * A country of the graph as the engine and the app read it: one flat list of facts, each with its year, its origin and its method.
  * Functions can't travel to the worker of the app, so the build ships these facts, and the engine makes the same objects from them.
  */
-import { detailOf, type Country as EngineCountry, type Fact } from '../src/contract';
+import { detailOf, type Country as EngineCountry, type Fact, type OwnRange } from '../src/contract';
 import { LENT, tableOf } from '../src/engine/data/library';
 import { CHECKED, SECTIONS, type Section } from './bridge';
 import * as checks from './checks';
@@ -31,8 +31,10 @@ export interface Packed {
   readonly at: string;
   readonly note: string;
   readonly method?: Method;
-  /** What the publisher says about how far off it may be. The app doesn't show it yet. */
+  /** What the publisher says about how far off it may be. */
   readonly error?: PublishedError;
+  /** Between which two ends we think an estimate of ours lies. */
+  readonly range?: OwnRange;
 }
 const LINKS = {
   sellsTo: 'exports_to',
@@ -43,6 +45,13 @@ const LINKS = {
   banksLendTo: 'bank_loans_to',
   paysCustomsTo: 'customs_rate_paid',
 } as const satisfies Record<keyof Outward, string>;
+
+/** What stands in a table under these names, if anything does. */
+const under = (table: unknown, names: readonly string[]): unknown =>
+  names.reduce<unknown>(
+    (all, name) => (all as Readonly<Record<string, unknown>> | undefined)?.[name],
+    table,
+  );
 
 /** Every number of a value, by the names of its cell. */
 function* cellsOf(value: unknown, names: readonly string[] = []): Generator<[string[], number]> {
@@ -64,12 +73,10 @@ export function factsOf(country: Country | OnlyOnMap | World): ReadonlyMap<strin
         `${country.code}: ${indicator} is an assumption or worked out, and the app can't show that yet`,
       );
     }
-    for (const { quality, from, method, value, error } of known.parts) {
+    for (const { quality, from, method, value, error, range } of known.parts) {
       for (const [names, one] of cellsOf(value)) {
-        const said = names.reduce<unknown>(
-          (all, name) => (all as Readonly<Record<string, unknown>> | undefined)?.[name],
-          error?.said,
-        );
+        const said = under(error?.said, names);
+        const ends = under(range?.ends, names) as Pick<OwnRange, 'low' | 'high'> | undefined;
         const key = names.length === 0 ? indicator : `${indicator}:${names.join('|')}`;
         if (facts.has(key)) {
           throw new Error(`${country.code} says ${key} twice`);
@@ -84,6 +91,7 @@ export function factsOf(country: Country | OnlyOnMap | World): ReadonlyMap<strin
           note: wordsAt(from.note, cell),
           ...(method && { method }),
           ...(error && said !== undefined && { error: { ...error, said } }),
+          ...(range && ends && { range: { low: ends.low, high: ends.high, why: range.why } }),
         });
       }
     }

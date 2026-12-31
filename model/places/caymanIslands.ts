@@ -97,10 +97,6 @@ export const caymanIslands = placeOnMap({
     countryOwnsAbroad: by.abroad.countryOwnsAbroad.wbReserves.of({ reserves: 0.03332 }, 2025),
     countryOwnsAbroadIn: estimatedBy(method.currencySharesFilled),
     countryOwesAbroadIn: estimatedBy(method.currencySharesFilled),
-    agreements: by.abroad.agreements.wtoRta.of({ eu_oct: 1971 }, 2026, {
-      at: 'Export of all agreements, sheet 1, RTA ID 148, columns Current signatories, Type and Entry into Force',
-      note: note.inTradeAgreement83,
-    }),
   },
 
   links: {

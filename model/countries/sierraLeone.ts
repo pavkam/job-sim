@@ -51,7 +51,7 @@ export const sierraLeone = countryModel({
     }),
     findWorkInAMonth: estimatedBy(method.jobFindingFromLongTerm),
     takePart: by.work.takePart.of(0.65583, 2025),
-    forTheState: by.work.forTheState.of(0.043166, 2018, {
+    forTheState: by.work.forTheState.workSurveys.of(0.043166, 2018, {
       at: 'EMP_TEMP_SEX_AGE_INS_NB_A; sex=SEX_T; survey BX:15953',
     }),
     selfEmployed: by.work.selfEmployed.of(0.870343, 2025),
@@ -526,6 +526,8 @@ export const sierraLeone = countryModel({
     borrowed: estimatedBy(method.fillMedian),
     profitTax: by.companies.profitTax.of(0.25, 2026),
     newCapitalTax: estimatedBy(method.newCapitalTaxFill),
+    employersCloseBySize: estimatedBy(method.largeClosingElsewhere),
+    staffInClosingBySize: estimatedBy(method.largeClosingElsewhere),
   },
 
   farms: {

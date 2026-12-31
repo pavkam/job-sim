@@ -5,5 +5,6 @@ export { investmentShare } from './investmentShare';
 export { pay } from './pay';
 export { payShare } from './payShare';
 export { spendingShare } from './spendingShare';
+export { stateByIsic } from './stateByIsic';
 export { trainingByLaw } from './trainingByLaw';
 export { workers } from './workers';

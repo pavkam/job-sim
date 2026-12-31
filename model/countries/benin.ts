@@ -69,7 +69,7 @@ export const benin = countryModel({
     outForAYear: estimatedBy(method.fillClusterMedian),
     findWorkInAMonth: estimatedBy(method.jobFindingFromLongTerm),
     takePart: by.work.takePart.of(0.75787, 2025),
-    forTheState: by.work.forTheState.of(0.023414, 2022, {
+    forTheState: by.work.forTheState.workSurveys.of(0.023414, 2022, {
       at: 'EMP_TEMP_SEX_AGE_INS_NB_A; sex=SEX_T; survey BB:426',
     }),
     selfEmployed: by.work.selfEmployed.of(0.798023, 2025),
@@ -524,6 +524,8 @@ export const benin = countryModel({
     borrowed: estimatedBy(method.fillMedian),
     profitTax: by.companies.profitTax.of(0.3, 2026),
     newCapitalTax: by.companies.newCapitalTax.of(0.24276, 2025),
+    employersCloseBySize: estimatedBy(method.largeClosingElsewhere),
+    staffInClosingBySize: estimatedBy(method.largeClosingElsewhere),
   },
 
   farms: {

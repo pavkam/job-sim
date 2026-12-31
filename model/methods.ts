@@ -284,6 +284,23 @@ export const companyLoansFollow: Method = {
     ],
   },
 };
+export const congoWorkers: Method = {
+  id: 'm_congo_workers',
+  title: 'Who works where in DR Congo',
+  explanation:
+    'The coded answers of the labour survey of 2012 can’t be right: they have almost nobody in trade and three million people in warehouses. The printed report of the same survey has 11.5% in trade.\n\nWhat we do now\nThe statistics office asked again in 2024 and 2025 and gives the size of eleven branches. We take those. Inside a branch, such as shops and wholesale in trade, we share people out as in the middle of similar countries.\n\nHow good it is\nWe wrote the test down first. In 15 poor countries with a full survey, this way misses a kind of business by 0.25% of all workers in the middle, and the middle of all countries by 0.34%.\n\nWhat it can’t say\nOnly the main job counts. Which kinds of factories people work in is the weakest part. Which of our kinds belong to a branch is our reading of its name.',
+  formula:
+    'part of a kind = part of its branch in the survey x its middle part of that branch in similar countries',
+  inputs: ['employment_by_sector'],
+  maths: {
+    tex: String.raw`a_k = A_b \, \dfrac{m_k}{\sum_{j \in b} m_j}`,
+    where: [
+      'a_k: part of all workers in this kind of business',
+      'A_b: part of its branch in the survey',
+      'm_k: its part of the branch in the middle of similar countries',
+    ],
+  },
+};
 export const daysToMonths: Method = {
   id: 'm_days_to_months',
   title: 'Days of pay as months',
@@ -580,6 +597,23 @@ export const stateTaxCoverage: Method = {
       'B: government balance',
       'T_k: taxes of kind k',
       "σ_k: kind k's share of taxes",
+    ],
+  },
+};
+export const statusByRest: Method = {
+  id: 'm_status_by_rest',
+  title: 'Few people in one status: the total less the others',
+  explanation:
+    'Surveys leave a number out where only few people gave that answer. It doesn’t mean that there are none. The International Labour Organization also publishes how many people work in the kind of business altogether. We take from it those whose status is published, and what is left belongs to the one that is missing.\n\nWhat it can’t say\nThe number stands on few people who were asked, so it can be some points off.',
+  formula: 'work for themselves = all - employees - status not known',
+  inputs: ['sector_self_employed_share'],
+  maths: {
+    tex: String.raw`s = \dfrac{N - E - X}{N - X}`,
+    where: [
+      's: part who work for themselves',
+      'N: all who work in the kind of business',
+      'E: employees',
+      'X: people whose status is not known',
     ],
   },
 };
@@ -1668,6 +1702,24 @@ export const childCareLent: Method = {
     where: ['x: the figure of any other country', 'x_USA: the figure of the United States'],
   },
 };
+export const closingBySize: Method = {
+  id: 'm_closing_by_size',
+  title: 'How often companies of each size close',
+  explanation:
+    'For each class of size: the companies that closed in the year over all that were there, and the staff of those that closed over all staff. We take the mean of years without a slump.\n\nWhy both\nMost companies are tiny, and tiny ones close most often. So the share of companies that close says little about how many jobs or debts go with them. The share of staff counts a company by its size.\n\nLimits\nIn Europe the top class is 10 people or more. Only the United States show companies with 500 or more apart. A large company can stop paying its debts and still stay open.',
+  formula:
+    'closing = mean over years (closed / all there); staff = mean over years (staff of the closed / all staff)',
+  inputs: ['employers_closing_by_size', 'staff_in_closing_by_size'],
+  maths: {
+    tex: String.raw`c_g = \frac{1}{T}\sum_t \frac{D_{g,t}}{N_{g,t}}`,
+    where: [
+      'c_g: part that closes in a year in class g',
+      'D: companies that closed, or their staff',
+      'N: all companies there, or their staff',
+      'T: number of years',
+    ],
+  },
+};
 export const privateCreditShareGdp: Method = {
   id: 'm_private_credit_share_gdp',
   title: 'Bank loans to companies and people as a share of GDP',
@@ -2513,6 +2565,34 @@ export const peoplePerPlace: Method = {
     ],
   },
 };
+export const placeEmptyDays: Method = {
+  id: 'm_place_empty_days',
+  title: 'How long a place stays empty, from what employers told',
+  explanation:
+    'A study followed what American employers told the statistics office from 2001 to 2006: how many places were open at the end of a month and how many people they hired in it. From both it worked out how many working days a place stays open, also counting places that open and are filled within the same month.\n\nWe divide by 26 working days in a month, as the study counts them.',
+  formula: 'months = working days / 26',
+  inputs: [],
+  maths: {
+    tex: String.raw`T = \dfrac{d}{26}`,
+    where: ['T: months that a place stays empty', 'd: working days that a place stays open'],
+  },
+};
+export const placesOverStarts: Method = {
+  id: 'm_places_over_starts',
+  title: 'How long a place stays empty, from open places and new people',
+  explanation:
+    'If 100 places are open at any moment and 50 people start in a month, a place stays empty for two months on average. So we divide the open places by the people who start in a month.\n\nEurope\nThe statistics offices ask employers how many places are open, and people whether they started their job in the last three months. A third of those are the people of one month. We take the mean of every quarter since 2015, good years and bad ones.\n\nCanada and Japan\nIn Canada both are counted every month, also by kind of business. In Japan one survey of workplaces asks for both, the open places at the end of June and the new people of the year.\n\nElder care in England\nIts own survey gives the part of places that are empty and the part of the staff who started within a year. We take the mean of seven years.\n\nWhat it can’t say\nSome people start and leave again before they are asked. That makes the time too long. Some places are filled without ever being open, and some employers don’t tell of every open place. That makes it too short. Countries ask employers in different ways, so small differences between them mean little.',
+  formula: 'months = open places / (people who started in the last 3 months / 3)',
+  inputs: [],
+  maths: {
+    tex: String.raw`T = \dfrac{V}{S_3 / 3}`,
+    where: [
+      'T: months that a place stays empty',
+      'V: places open at one moment',
+      'S_3: people who started in the last three months',
+    ],
+  },
+};
 export const jobsInSmallPlaces: Method = {
   id: 'm_jobs_in_small_places',
   title: 'Who works in a small place',
@@ -3351,6 +3431,25 @@ export const fiscalReaction: Method = {
       'D: debt ratio',
       'D_0: debt ratio at the start [debt_ratio_start]',
       'p̂: primary balance gap',
+    ],
+  },
+};
+export const foodFactories: Method = {
+  id: 'm_food_factories',
+  title: 'How much of what factories add comes from food',
+  explanation:
+    'For many countries only all of manufacturing is published. We used to share it out by how many people work in each kind of factory, times what one of them adds elsewhere. Where many people sew or build furniture at home that gave too little to food.\n\nWhat we do now\nIf the country’s own accounts name food, drink and tobacco, we take their part. If not, we take the part that UNIDO publishes, the mean of its last three years since 2010. All of manufacturing stays as it was, and the other four kinds share the rest as before.\n\nHow good it is\nWe wrote the test down first. In five poor countries with accounts of their own and a figure of UNIDO, UNIDO was 5 points off on average and our old way 29. In eight middle-income countries it was 3.5 against 4.6 points.\n\nWhat it can’t say\nUNIDO often counts only larger factories, so small bakeries, mills and tailors may be missing. We don’t use it where its part for food more than doubles or halves within the three years, or is smaller than in any country that publishes its own. Where neither the country nor UNIDO has a figure, the old way stays, and in poor countries it is likely too low for food.',
+  formula:
+    'food = manufacturing x part of food; others = (manufacturing - food) x their old parts among the four',
+  inputs: ['sector_value_added', 'employment_by_sector'],
+  maths: {
+    tex: String.raw`V_f = \varphi \, V_m \qquad V_k = (1 - \varphi) \, V_m \dfrac{w_k}{\sum_{j \neq f} w_j}`,
+    where: [
+      'V_f: what food, drink and tobacco add',
+      'V_m: what all factories add',
+      'φ: part of food',
+      'V_k: what another kind adds',
+      'w_k: its size when shared out by workers',
     ],
   },
 };
@@ -4615,6 +4714,55 @@ export const kindPayWorld: Method = {
       'o: share of its people who work for themselves',
       'n: its people',
       'c: country',
+    ],
+  },
+};
+export const largeClosingElsewhere: Method = {
+  id: 'm_large_closing_elsewhere',
+  title: 'How often large companies close where nobody counts it',
+  explanation:
+    'Only the United States publish how often companies with 500 people or more close. For all other countries we take the American rate, but never more than what companies with 10 people or more have in the country itself, since larger ones close less often.\n\nHow sure this is\nNot sure at all. Laws on bankruptcy, help from the state and the size of the country all matter, and we have nothing to test it with. So the range goes from none to the rate of companies with 10 people or more.',
+  formula:
+    'rate = the lower of the American rate and the rate of companies with 10 people or more here',
+  inputs: ['employers_closing_by_size', 'staff_in_closing_by_size'],
+  maths: {
+    tex: String.raw`c = \min(c^{\mathrm{USA}}_{500+},\; c_{10+})`,
+    where: [
+      'c: part of large companies that closes in a year',
+      'c^USA_500+: the same in the United States, 500 people or more',
+      'c_10+: companies with 10 people or more in the country itself',
+    ],
+  },
+};
+export const largeCompanies: Method = {
+  id: 'm_large_companies',
+  title: 'How much of a kind of business large companies are',
+  explanation:
+    'The people, or the sales, of large companies over those of all companies of this kind.\n\nWhat is large\nIn Europe a company with 250 people or more. The American table has no such line, so there it is 500 or more. By the European line the American part would be larger.\n\nWhat is missing\nWhere a few companies could be recognised, countries keep the number back. Then we show none. Farms and public administration aren’t in these surveys.',
+  formula: 'part = people in large companies / people in all companies',
+  inputs: ['staff_in_large_companies', 'sales_of_large_companies'],
+  maths: {
+    tex: String.raw`g_s = \frac{N^{\mathrm{large}}_s}{N_s}`,
+    where: [
+      'g_s: part of large companies in kind of business s',
+      'N: people at work, or sales, of large companies and of all',
+    ],
+  },
+};
+export const largePlacesClosing: Method = {
+  id: 'm_large_places_closing',
+  title: 'How often places of large companies shut',
+  explanation:
+    'A place is one shop, one factory or one office. We count those of companies with 500 people or more that were there at the start of the year and shut for good within it, and the people who worked in them. We take the mean of years without a slump, to March 2017, 2018, 2019, 2022 and 2023.\n\nWhy it matters\nLarge companies seldom close, but they shut places all the time and go on. The people there lose their job, and the company still pays its debts.\n\nWhat it leaves out\nA place that another company takes over goes on, so it isn’t counted.',
+  formula: 'shutting = mean over years (places that shut / places at the start)',
+  inputs: ['large_company_places_closing', 'staff_in_closing_large_places'],
+  maths: {
+    tex: String.raw`c_s = \frac{1}{T}\sum_t \frac{X_{s,t}}{P_{s,t}}`,
+    where: [
+      'c_s: part that shuts in a year in kind of business s',
+      'X: places that shut, or the people in them',
+      'P: places at the start of the year, or the people in them',
+      'T: number of years',
     ],
   },
 };
@@ -6193,6 +6341,24 @@ export const stateEmploys: Method = {
     tex: String.raw`g_s = \frac{N^{\mathrm{state}}_s}{N_s}`,
     where: [
       'g_s: part of the people in industry s whom the state employs; N_s: all people at work in it',
+    ],
+  },
+};
+export const stateEmploysAccounts: Method = {
+  id: 'm_state_employs_accounts',
+  title: 'Whom the state employs in schools, hospitals and care, from what it pays them',
+  explanation:
+    'Some countries have no survey that says who employs teachers and nurses. The national accounts say what the state pays its own staff for education, for health and for social protection, and what everybody in these industries is paid. The one over the other is the state’s part of the pay. Part of the people there work for themselves and get no pay, so we take only the part who are employees.\n\nHealth and social care\nStaff for social protection also sits in offices that pay out pensions. So we work it out without them and with all of them, and take the middle.\n\nHow far off it is\nTried on 13 countries that have a survey. Education is off by 12 points on average, and in nine of ten by at most 18. The middle value of the other countries would be off by 17. Health and care is off by 13 points on average, and in nine of ten by at most 25. The middle value of the other countries would be off by 22. That is better than a plain guess, but still rough, so we give the range with each number.\n\nWhy the two differ\nWhere the state pays the teachers of a church school, the accounts often count the school as the state. People who work there may say that the church employs them.',
+  formula:
+    'part = pay of the state’s staff / all pay in the industry x employees / all people at work in it',
+  inputs: ['state_employed_by_isic'],
+  maths: {
+    tex: String.raw`g_s = \frac{W^{\mathrm{state}}_s}{W_s} \cdot \frac{E_s}{N_s}`,
+    where: [
+      'g_s: part of the people in industry s whom the state employs',
+      'W: pay, of the state’s own staff and of all',
+      'E_s: employees',
+      'N_s: all people at work',
     ],
   },
 };

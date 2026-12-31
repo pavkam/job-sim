@@ -42,3 +42,4 @@ Household share of sales in percent, WIOD 2014 → FIGARO 2024, and the median g
 ## What it cannot say
 - 2024 is the newest year Eurostat disseminates. It may be revised.
 - For non-EU countries FIGARO estimates many cells from national supply and use tables that are older than 2024.
+- Hotels and restaurants are one industry in FIGARO, and so are law firms and consulting. We split each by the number of divisions, so the two get the same or half each. Somebody who did not enter them worked all 2,756 of these numbers out again (`scripts/data/check_figaro_split.mjs`), and all agree. That shows that we did what we say. It doesn't show that the two are alike.

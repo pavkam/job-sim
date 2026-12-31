@@ -102,6 +102,14 @@ test('a range of the publisher stands with the number, as finely as it takes to 
   expect(screen.queryByText(/The publisher is/)).toBeNull();
 });
 
+test('a range of ours is never said to be a publisher’s, and says where its ends come from', () => {
+  const range = { low: 0.79, high: 0.98, why: 'The largest miss where the number is known' };
+  render(<RecordEntry record={{ ...record([]), value: 0.9, quality: 'estimated', range }} />);
+  expect(screen.getByText('We think that it lies between 79% and 98%.')).toBeDefined();
+  expect(screen.getByText(/The largest miss where the number is known/)).toBeDefined();
+  expect(screen.queryByText(/publisher is/)).toBeNull();
+});
+
 test('a range of somebody else than the publisher of the number says whose it is', () => {
   const who = { ...bank, id: 'who', title: 'Observatory', publisher: 'World Health Organization' };
   const error = {

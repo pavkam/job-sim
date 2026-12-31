@@ -64,7 +64,7 @@ export const lebanon = countryModel({
     }),
     findWorkInAMonth: estimatedBy(method.jobFindingFromLongTerm),
     takePart: by.work.takePart.of(0.48845, 2023),
-    forTheState: by.work.forTheState.of(0.140672, 2019, {
+    forTheState: by.work.forTheState.workSurveys.of(0.140672, 2019, {
       at: 'EMP_TEMP_SEX_AGE_INS_NB_A; sex=SEX_T; survey BA:14074',
     }),
     selfEmployed: by.work.selfEmployed.of(0.298051, 2023),
@@ -356,26 +356,21 @@ export const lebanon = countryModel({
       { other: 0.02221, EUR: 0.004761, USD: 0.973 },
       2025,
     ),
-    agreements: by.abroad.agreements.wtoRta.of(
-      { efta_lebanon: 2007, eu_lebanon: 2003, pafta: 1998, uk_lebanon: 2021 },
-      2026,
-      {
+    agreements: joined(
+      by.abroad.agreements.wtoRta.of({ efta_lebanon: 2007, pafta: 1998 }, 2026, {
         at: words(
           'Export of all agreements, sheet 1, RTA ID ',
-          { efta_lebanon: '15,', eu_lebanon: '63,', pafta: '16,', uk_lebanon: '1108,' },
+          { efta_lebanon: '15,', pafta: '16,' },
           ' columns Current signatories, Type and Entry into Force',
         ),
         note: words(
           '',
-          {
-            efta_lebanon: 'EFTA - Lebanon:',
-            eu_lebanon: 'EU - Lebanon:',
-            pafta: 'Pan-Arab Free Trade Area (PAFTA):',
-            uk_lebanon: 'United Kingdom - Lebanon:',
-          },
+          { efta_lebanon: 'EFTA - Lebanon:', pafta: 'Pan-Arab Free Trade Area (PAFTA):' },
           ' free trade in goods.',
         ),
-      },
+      }),
+      by.abroad.agreements.ecTradeAgreements.of({ eu_lebanon: 2006 }, 2026),
+      by.abroad.agreements.ukPreferentialTariffs.of({ uk_lebanon: 2021 }, 2026),
     ),
   },
 
@@ -486,7 +481,7 @@ export const lebanon = countryModel({
         },
         2020,
       ),
-      estimatedBy(method.sectorAccounts),
+      estimatedBy(method.foodFactories, method.sectorAccounts),
     ),
     paysEmployees: estimatedBy(method.fillMedian),
     workForThemselves: withRest(
@@ -526,6 +521,8 @@ export const lebanon = countryModel({
     borrowed: estimatedBy(method.fillMedian),
     profitTax: estimatedBy(method.fillMedian),
     newCapitalTax: estimatedBy(method.newCapitalTaxFill),
+    employersCloseBySize: estimatedBy(method.largeClosingElsewhere),
+    staffInClosingBySize: estimatedBy(method.largeClosingElsewhere),
   },
 
   farms: {

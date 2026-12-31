@@ -68,7 +68,7 @@ export const burkinaFaso = countryModel({
     }),
     findWorkInAMonth: estimatedBy(method.jobFindingFromLongTerm),
     takePart: by.work.takePart.of(0.69007, 2025),
-    forTheState: by.work.forTheState.of(0.038704, 2025, {
+    forTheState: by.work.forTheState.workSurveys.of(0.038704, 2025, {
       at: 'EMP_TEMP_SEX_AGE_INS_NB_A; sex=SEX_T; survey BA:904',
     }),
     selfEmployed: by.work.selfEmployed.of(0.829383, 2025),
@@ -482,7 +482,7 @@ export const burkinaFaso = countryModel({
         },
         2025,
       ),
-      estimatedBy(method.sectorAccounts),
+      estimatedBy(method.foodFactories, method.sectorAccounts),
     ),
     paysEmployees: withRest(
       by.industries.paysEmployees.of(
@@ -536,6 +536,8 @@ export const burkinaFaso = countryModel({
     borrowed: estimatedBy(method.fillMedian),
     profitTax: by.companies.profitTax.of(0.275, 2026),
     newCapitalTax: estimatedBy(method.newCapitalTaxFill),
+    employersCloseBySize: estimatedBy(method.largeClosingElsewhere),
+    staffInClosingBySize: estimatedBy(method.largeClosingElsewhere),
   },
 
   farms: {

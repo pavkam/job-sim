@@ -1,6 +1,6 @@
 import { placeOnMap } from '../kit/country';
 import { estimatedBy, withRest } from '../kit/estimate';
-import { joined, words } from '../kit/number';
+import { joined } from '../kit/number';
 import * as method from '../methods';
 import * as by from '../series';
 
@@ -73,17 +73,7 @@ export const montserrat = placeOnMap({
   // Trade, and what is owned abroad
 
   abroad: {
-    agreements: by.abroad.agreements.wtoRta.of({ caricom: 1974, eu_oct: 1971 }, 2026, {
-      at: words(
-        'Export of all agreements, sheet 1, RTA ID ',
-        { caricom: '141,', eu_oct: '148,' },
-        ' columns Current signatories, Type and Entry into Force',
-      ),
-      note: {
-        caricom: 'Caribbean Community and Common Market (CARICOM): a customs union.',
-        eu_oct: 'EU - Overseas Countries and Territories (OCT): free trade in goods.',
-      },
-    }),
+    agreements: by.abroad.agreements.wtoRta.of({ caricom: 1974 }, 2026),
   },
 
   links: {

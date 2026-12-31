@@ -59,7 +59,7 @@ export const dominicanRepublic = countryModel({
     }),
     findWorkInAMonth: estimatedBy(method.jobFindingFromLongTerm),
     takePart: by.work.takePart.of(0.68138, 2025),
-    forTheState: by.work.forTheState.of(0.142258, 2025, {
+    forTheState: by.work.forTheState.workSurveys.of(0.142258, 2025, {
       at: 'EMP_TEMP_SEX_AGE_INS_NB_A; sex=SEX_T; survey BA:13413',
     }),
     selfEmployed: by.work.selfEmployed.of(0.407625, 2025),
@@ -397,37 +397,32 @@ export const dominicanRepublic = countryModel({
     ),
     countryOwnsAbroadIn: estimatedBy(method.currencySharesFilled),
     countryOwesAbroadIn: estimatedBy(method.currencySharesFilled),
-    agreements: by.abroad.agreements.wtoRta.of(
-      {
-        cafta_dr: 2007,
-        dominican_republic_central_america: 2001,
-        eu_cariforum_states: 2008,
-        panama_dominican_republic: 2003,
-        uk_cariforum_states: 2021,
-      },
-      2026,
-      {
-        at: words(
-          'Export of all agreements, sheet 1, RTA ID ',
-          {
-            cafta_dr: '27,',
-            dominican_republic_central_america: '764,',
-            eu_cariforum_states: '605,',
-            panama_dominican_republic: '385,',
-            uk_cariforum_states: '1097,',
+    agreements: joined(
+      by.abroad.agreements.usaTradeAgreements.of({ cafta_dr: 2007 }, 2026, {
+        note: note.inTradeAgreement15,
+      }),
+      by.abroad.agreements.wtoRta.of(
+        { dominican_republic_central_america: 2001, panama_dominican_republic: 2003 },
+        2026,
+        {
+          at: words(
+            'Export of all agreements, sheet 1, RTA ID ',
+            { dominican_republic_central_america: '764,', panama_dominican_republic: '385,' },
+            ' columns Current signatories, Type and Entry into Force',
+          ),
+          note: {
+            dominican_republic_central_america:
+              'Dominican Republic - Central America: free trade in goods.',
+            panama_dominican_republic: 'Panama - Dominican Republic: lower customs on some goods.',
           },
-          ' columns Current signatories, Type and Entry into Force',
-        ),
-        note: {
-          cafta_dr:
-            'Dominican Republic - Central America - United States Free Trade Agreement (CAFTA-DR): free trade in goods.',
-          dominican_republic_central_america:
-            'Dominican Republic - Central America: free trade in goods.',
-          eu_cariforum_states: 'EU - CARIFORUM States: free trade in goods.',
-          panama_dominican_republic: 'Panama - Dominican Republic: lower customs on some goods.',
-          uk_cariforum_states: 'United Kingdom - CARIFORUM States: free trade in goods.',
         },
-      },
+      ),
+      by.abroad.agreements.ecTradeAgreements.of({ eu_cariforum_states: 2008 }, 2026, {
+        note: note.inTradeAgreement56,
+      }),
+      by.abroad.agreements.ukPreferentialTariffs.of({ uk_cariforum_states: 2021 }, 2026, {
+        note: note.inTradeAgreement125,
+      }),
     ),
   },
 
@@ -595,6 +590,8 @@ export const dominicanRepublic = countryModel({
     borrowed: estimatedBy(method.fillMedian),
     profitTax: by.companies.profitTax.of(0.27, 2026),
     newCapitalTax: by.companies.newCapitalTax.of(0.24153, 2025),
+    employersCloseBySize: estimatedBy(method.largeClosingElsewhere),
+    staffInClosingBySize: estimatedBy(method.largeClosingElsewhere),
   },
 
   farms: {

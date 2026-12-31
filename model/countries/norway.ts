@@ -51,6 +51,9 @@ export const norway = countryModel({
     findWorkInAMonth: by.work.findWorkInAMonth.of(0.1147, 2026, {
       at: 'Eurostat lfsi_long_q, wstatus=UNE_EMP, unit=PC_UNE, s_adj=SA, sex=T, mean of last 4 quarters (quarterly 30.6%)',
     }),
+    placeStaysEmpty: by.work.placeStaysEmpty.of(1.83, 2026, {
+      note: '1.41 months in 2025, the shortest year, and 2.41 in 2023, the longest. Open places in all kinds of business.',
+    }),
     takePart: by.work.takePart.of(0.65409, 2025),
     forTheState: estimatedBy(method.fillClusterMedian),
     selfEmployed: by.work.selfEmployed.of(0.055555, 2025),
@@ -182,6 +185,7 @@ export const norway = countryModel({
       },
       2025,
     ),
+    stateByIsic: estimatedBy(method.stateEmploysAccounts),
     byIsic: table.jobs.byIsic.NOR,
     payShare: estimatedBy(method.payShareByGroup),
     gdpShare: estimatedBy(method.gdpShareByGroup),
@@ -606,28 +610,64 @@ export const norway = countryModel({
   industries: {
     valueAdded: withRest(
       table.industries.valueAdded.NOR,
-      estimatedBy(method.sectorSplit, method.lawFirms),
+      estimatedBy(method.foodFactories, method.sectorSplit, method.lawFirms),
     ),
     paysEmployees: withRest(table.industries.paysEmployees.NOR, estimatedBy(method.kindPayGroup)),
     workForThemselves: withRest(
-      by.industries.workForThemselves.of(
-        {
-          agri: 0.4358,
-          mining: 0,
-          utilities: 0,
-          construction: 0.06907,
-          info_comms: 0.0435,
-          real_estate: 0,
-          admin_support: 0.05785,
-          public_admin: 0,
-          education: 0,
-          arts_sport: 0.182,
-          personal_household: 0.1876,
-        },
-        2025,
+      joined(
+        by.industries.workForThemselves.ilostatStatusKind.of(
+          {
+            agri: 0.4358,
+            construction: 0.06907,
+            info_comms: 0.0435,
+            admin_support: 0.05785,
+            arts_sport: 0.182,
+            personal_household: 0.1876,
+          },
+          2025,
+          {
+            at: words(
+              'EMP_TEMP_SEX_STE_ECO_NB_A; sex=SEX_T; STE_AGGREGATE_SLF over SLF and EES, ISIC rev. 4 ',
+              {
+                agri: 'A,',
+                construction: 'F,',
+                info_comms: 'J,',
+                admin_support: 'N,',
+                arts_sport: 'R,',
+                personal_household: 'S,',
+              },
+              ' 2025',
+            ),
+          },
+        ),
+        by.industries.workForThemselves.ilostatStatusKindStatusByRest.of(
+          {
+            mining: 0.001476,
+            utilities: 0.007927,
+            real_estate: 0.07142,
+            public_admin: 0.00102,
+            education: 0.02013,
+          },
+          2025,
+          {
+            at: words(
+              'EMP_TEMP_SEX_STE_ECO_NB_A; sex=SEX_T; STE_AGGREGATE_SLF over SLF and EES, ISIC rev. 4 ',
+              {
+                mining: 'B,',
+                utilities: 'D E,',
+                real_estate: 'L,',
+                public_admin: 'O,',
+                education: 'P,',
+              },
+              ' 2025',
+            ),
+          },
+        ),
       ),
       estimatedBy(method.kindPayGroup),
     ),
+    peopleInLarge: table.industries.peopleInLarge.NOR,
+    salesOfLarge: table.industries.salesOfLarge.NOR,
     workers: estimatedBy(method.sectorSplitOwn),
     buysFrom: table.industries.buysFrom.NOR,
     soldToHouseholds: table.industries.soldToHouseholds.NOR,
@@ -656,6 +696,9 @@ export const norway = countryModel({
       method.bankLoansCompaniesEcb,
     ),
     bankLoansWithMovingRate: estimatedBy(method.loansFollowNordic),
+    bankLoansOfSmall: by.companies.bankLoansOfSmall.of(0.3941, 2025, {
+      note: 'Each country says for itself what a small or medium-sized company is, some by staff or sales, some by the size of the loan. So countries can’t be held against each other. Provisional',
+    }),
     loanRate: by.companies.loanRate.wbLendingRate.of(0.0588, 2025),
     cash: by.companies.cash.oecdFinBs.of(0.2255, 2025),
     profitsOwnedAbroad: by.companies.profitsOwnedAbroad.of(0.0894, 2023, {
@@ -688,6 +731,20 @@ export const norway = countryModel({
     businessesLeftAfter3: table.companies.businessesLeftAfter3.NOR,
     businessesLeftAfter5: table.companies.businessesLeftAfter5.NOR,
     employersClose: table.companies.employersClose.NOR,
+    employersCloseBySize: withRest(
+      by.companies.employersCloseBySize.of(
+        { '1_4': 0.1459, '5_9': 0.05553, '10_plus': 0.03485, all: 0.1069 },
+        2023,
+      ),
+      estimatedBy(method.largeClosingElsewhere),
+    ),
+    staffInClosingBySize: withRest(
+      by.companies.staffInClosingBySize.of(
+        { '1_4': 0.1266, '5_9': 0.05487, '10_plus': 0.02333, all: 0.03679 },
+        2023,
+      ),
+      estimatedBy(method.largeClosingElsewhere),
+    ),
     employersOpen: table.companies.employersOpen.NOR,
     employersLeftAfter1: table.companies.employersLeftAfter1.NOR,
     employersLeftAfter3: table.companies.employersLeftAfter3.NOR,

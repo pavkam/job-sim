@@ -30,13 +30,15 @@ Looked up on 2026-12-29 and 2026-12-30. This is a guide, not legal advice. If yo
 | Studies of rents (Davis and Ortalo-Magne; Albouy, Ehrlich and Liu; Louie, Mondragon and Wieland; Adams and others) | The authors and publishers keep all rights | We quote single findings |
 | German Civil Code (rules on rents) | Law texts are free of copyright under [section 5 of the German Copyright Act](https://www.gesetze-im-internet.de/urhg/__5.html) | |
 | Reserve Bank of India | Free to reproduce accurately with the source named, by its [copyright policy](https://www.rbi.org.in/Scripts/Disclaimer.aspx) | Material of others inside its pages is excluded |
-| World Trade Organization (list of trade agreements, one study) | All rights reserved, its [terms](https://ttd.wto.org/en/terms-of-use) for data allow no commercial use without asking | We take facts from the list: names, members, kinds and dates |
+| World Trade Organization (list of trade agreements other than those of the European Union, the United Kingdom, the USA and New Zealand, one study) | All rights reserved, its [terms](https://ttd.wto.org/en/terms-of-use) for data allow no commercial use without asking | We take facts from the list: names, members, kinds and dates |
 | World Bank, World Integrated Trade Solution (customs) | The averages come from UNCTAD TRAINS, whose [terms](https://wits.worldbank.org/data/public/UNCTAD_TermsofUseandDisclaimer.pdf) say users may not pass on the data or parts of it in other dissemination tools without written permission | We took them out, and the shares of imports that came with them. Nothing of it is here |
+| United States Customs and Border Protection, United States International Trade Administration (trade agreements) | Works of the federal government are free of copyright in the USA, by [USA.gov](https://www.usa.gov/government-copyright) | |
+| New Zealand Ministry of Foreign Affairs and Trade (trade agreements) | [CC BY 4.0](https://www.mfat.govt.nz/en/copyright), attribution to the Crown | |
 | USAFacts (American customs by country) | CC BY-SA 4.0, attribution and share alike | The numbers are from the US Census Bureau, whose work is in the public domain |
 | ECOWAS Commission, UK Department for Business and Trade | Quoted for single figures and rules | |
 | Central Bank of the Republic of China (Taiwan) | All rights reserved | One figure is quoted: the public debt owed abroad |
 | German Economic Institute (kinds of lease); Central Bank of West African States, Central Bank of the United Arab Emirates, Central Bank of Bahrain, Financial Afrik (rates of central banks) | Copyright stays with them | We quote single figures |
-| UK Ministry of Housing, Communities and Local Government (English Housing Survey) | [Open Government Licence v3.0](https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/) | |
+| UK Ministry of Housing, Communities and Local Government (English Housing Survey), Government of the United Kingdom (its trade agreements and the law on lower customs) | [Open Government Licence v3.0](https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/) | |
 | United Kingdom Debt Management Office (who holds its government bonds) | No terms were found on its site. The figures are those of the Office for National Statistics | We quote single figures |
 | Ministry of Finance of Russia (size of the fund) | CC BY 4.0 | We quote one figure |
 | US Treasury, US Department of Health and Human Services | Public domain, as works of the US government | |

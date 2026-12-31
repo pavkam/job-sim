@@ -55,8 +55,11 @@ export const sweden = countryModel({
     findWorkInAMonth: by.work.findWorkInAMonth.of(0.0935, 2026, {
       at: 'Eurostat lfsi_long_q, wstatus=UNE_EMP, unit=PC_UNE, s_adj=SA, sex=T, mean of last 4 quarters (quarterly 25.5%)',
     }),
+    placeStaysEmpty: by.work.placeStaysEmpty.of(1.12, 2026, {
+      note: '0.651 months in 2015, the shortest year, and 1.58 in 2023, the longest. Open places in all kinds of business.',
+    }),
     takePart: by.work.takePart.of(0.666, 2025),
-    forTheState: estimatedBy(method.fillClusterMedian),
+    forTheState: by.work.forTheState.oecdPeopleBySector.of(0.2888, 2025),
     selfEmployed: by.work.selfEmployed.of(0.100764, 2025),
     informal: by.work.informal.of(0.03227, 2025, {
       at: 'EMP_NIFL_SEX_RT_A; sex=SEX_T; survey BB:3063',
@@ -153,6 +156,7 @@ export const sweden = countryModel({
       },
       2025,
     ),
+    stateByIsic: estimatedBy(method.stateEmploysAccounts),
     byIsic: table.jobs.byIsic.SWE,
     payShare: estimatedBy(method.payShareByGroup),
     gdpShare: estimatedBy(method.gdpShareByGroup),
@@ -552,24 +556,36 @@ export const sweden = countryModel({
     ),
     paysEmployees: withRest(table.industries.paysEmployees.SWE, estimatedBy(method.kindPayGroup)),
     workForThemselves: withRest(
-      by.industries.workForThemselves.of(
-        {
-          agri: 0.6151,
-          mining: 0,
-          utilities: 0,
-          construction: 0.2136,
-          info_comms: 0.1151,
-          real_estate: 0.1263,
-          admin_support: 0.087,
-          public_admin: 0,
-          education: 0.01892,
-          arts_sport: 0.2051,
-          personal_household: 0.232,
-        },
-        2025,
+      joined(
+        by.industries.workForThemselves.ilostatStatusKind.of(
+          {
+            agri: 0.6151,
+            construction: 0.2136,
+            info_comms: 0.1151,
+            real_estate: 0.1263,
+            admin_support: 0.087,
+            education: 0.01892,
+            arts_sport: 0.2051,
+            personal_household: 0.232,
+          },
+          2025,
+        ),
+        by.industries.workForThemselves.ilostatStatusKindStatusByRest.of(
+          { mining: 0, utilities: 0.002801, public_admin: 0 },
+          2025,
+          {
+            at: words(
+              'EMP_TEMP_SEX_STE_ECO_NB_A; sex=SEX_T; STE_AGGREGATE_SLF over SLF and EES, ISIC rev. 4 ',
+              { mining: 'B,', utilities: 'D E,', public_admin: 'O,' },
+              ' 2025',
+            ),
+          },
+        ),
       ),
       estimatedBy(method.kindPayGroup),
     ),
+    peopleInLarge: table.industries.peopleInLarge.SWE,
+    salesOfLarge: table.industries.salesOfLarge.SWE,
     workers: estimatedBy(method.sectorSplitOwn),
     buysFrom: table.industries.buysFrom.SWE,
     soldToHouseholds: table.industries.soldToHouseholds.SWE,
@@ -594,6 +610,9 @@ export const sweden = countryModel({
     }),
     bankLoansWithMovingRate: estimatedBy(method.loansFollowNordic),
     bankLoansSetAnew: estimatedBy(method.loansSetAnewDue),
+    bankLoansOfSmall: by.companies.bankLoansOfSmall.of(0.2806, 2024, {
+      note: 'Each country says for itself what a small or medium-sized company is, some by staff or sales, some by the size of the loan. So countries can’t be held against each other. Counted in another way since 2022',
+    }),
     loanRate: estimatedBy(method.banksFill),
     cash: by.companies.cash.eurostatFinAccounts.of(0.2849, 2024),
     profitsOwnedAbroad: by.companies.profitsOwnedAbroad.of(0.1351, 2023, {
@@ -640,6 +659,20 @@ export const sweden = countryModel({
     businessesLeftAfter3: table.companies.businessesLeftAfter3.SWE,
     businessesLeftAfter5: table.companies.businessesLeftAfter5.SWE,
     employersClose: table.companies.employersClose.SWE,
+    employersCloseBySize: withRest(
+      by.companies.employersCloseBySize.of(
+        { '1_4': 0.1153, '5_9': 0.02698, '10_plus': 0.0144, all: 0.0928 },
+        2023,
+      ),
+      estimatedBy(method.largeClosingElsewhere),
+    ),
+    staffInClosingBySize: withRest(
+      by.companies.staffInClosingBySize.of(
+        { '1_4': 0.1019, '5_9': 0.02653, '10_plus': 0.004537, all: 0.01753 },
+        2023,
+      ),
+      estimatedBy(method.largeClosingElsewhere),
+    ),
     employersOpen: table.companies.employersOpen.SWE,
     employersLeftAfter1: table.companies.employersLeftAfter1.SWE,
     employersLeftAfter3: table.companies.employersLeftAfter3.SWE,

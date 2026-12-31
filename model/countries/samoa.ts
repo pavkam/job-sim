@@ -55,7 +55,7 @@ export const samoa = countryModel({
     }),
     findWorkInAMonth: estimatedBy(method.jobFindingFromLongTerm),
     takePart: by.work.takePart.of(0.42836, 2025),
-    forTheState: by.work.forTheState.of(0.191249, 2022, {
+    forTheState: by.work.forTheState.workSurveys.of(0.191249, 2022, {
       at: 'EMP_TEMP_SEX_AGE_INS_NB_A; sex=SEX_T; survey BA:1794',
     }),
     selfEmployed: by.work.selfEmployed.of(0.440996, 2025),
@@ -386,31 +386,29 @@ export const samoa = countryModel({
     ),
     countryOwnsAbroadIn: estimatedBy(method.currencySharesFilled),
     countryOwesAbroadIn: estimatedBy(method.currencySharesFilled),
-    agreements: by.abroad.agreements.wtoRta.of(
-      { eu_pacific_states: 2018, pacer_plus: 2020, picta: 2003, uk_pacific_states: 2021 },
-      2026,
-      {
+    agreements: joined(
+      by.abroad.agreements.ecTradeAgreements.of({ eu_pacific_states: 2018 }, 2026, {
+        at: 'Table "Agreements in place"; policy.trade.ec.europa.eu/eu-trade-relationships-country-and-region/countries-and-regions/pacific_en, "the entry into force of the agreement with Papua New Guinea in 2009"',
+        note: 'EU - Pacific States: free trade in goods.',
+      }),
+      by.abroad.agreements.wtoRta.of({ pacer_plus: 2020, picta: 2003 }, 2026, {
         at: words(
           'Export of all agreements, sheet 1, RTA ID ',
-          {
-            eu_pacific_states: '759,',
-            pacer_plus: '683,',
-            picta: '582,',
-            uk_pacific_states: '1111,',
-          },
+          { pacer_plus: '683,', picta: '582,' },
           ' columns Current signatories, Type and Entry into Force',
         ),
         note: words(
-          '',
+          'Pacific ',
           {
-            eu_pacific_states: 'EU - Pacific States:',
-            pacer_plus: 'Pacific Agreement on Closer Economic Relations Plus (PACER Plus):',
-            picta: 'Pacific Island Countries Trade Agreement (PICTA):',
-            uk_pacific_states: 'United Kingdom - Pacific States:',
+            pacer_plus: 'Agreement on Closer Economic Relations Plus (PACER Plus):',
+            picta: 'Island Countries Trade Agreement (PICTA):',
           },
           ' free trade in goods.',
         ),
-      },
+      }),
+      by.abroad.agreements.ukPreferentialTariffs.of({ uk_pacific_states: 2021 }, 2026, {
+        note: note.inTradeAgreement127,
+      }),
     ),
   },
 
@@ -524,6 +522,8 @@ export const samoa = countryModel({
     borrowed: estimatedBy(method.fillMedian),
     profitTax: by.companies.profitTax.of(0.27, 2026),
     newCapitalTax: estimatedBy(method.newCapitalTaxFill),
+    employersCloseBySize: estimatedBy(method.largeClosingElsewhere),
+    staffInClosingBySize: estimatedBy(method.largeClosingElsewhere),
   },
 
   farms: {

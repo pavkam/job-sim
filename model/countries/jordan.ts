@@ -75,7 +75,7 @@ export const jordan = countryModel({
     }),
     findWorkInAMonth: estimatedBy(method.jobFindingFromLongTerm),
     takePart: by.work.takePart.of(0.40692, 2025),
-    forTheState: by.work.forTheState.of(0.21833, 2025, {
+    forTheState: by.work.forTheState.workSurveys.of(0.21833, 2025, {
       at: 'EMP_TEMP_SEX_AGE_INS_NB_A; sex=SEX_T; survey BA:682',
     }),
     selfEmployed: by.work.selfEmployed.of(0.11709, 2025),
@@ -435,48 +435,46 @@ export const jordan = countryModel({
     ),
     countryOwnsAbroadIn: estimatedBy(method.currencySharesFilled),
     countryOwesAbroadIn: estimatedBy(method.currencySharesFilled),
-    agreements: by.abroad.agreements.wtoRta.of(
-      {
-        agadir_agreement: 2007,
-        canada_jordan: 2012,
-        efta_jordan: 2002,
-        eu_jordan: 2002,
-        jordan_singapore: 2005,
-        pafta: 1998,
-        uk_jordan: 2021,
-        usa_jordan: 2001,
-      },
-      2026,
-      {
-        at: words(
-          'Export of all agreements, sheet 1, RTA ID ',
-          {
-            agadir_agreement: '583,',
-            canada_jordan: '568,',
-            efta_jordan: '75,',
-            eu_jordan: '68,',
-            jordan_singapore: '23,',
-            pafta: '16,',
-            uk_jordan: '1106,',
-            usa_jordan: '71,',
-          },
-          ' columns Current signatories, Type and Entry into Force',
-        ),
-        note: words(
-          '',
-          {
-            agadir_agreement: 'Agadir Agreement:',
-            canada_jordan: 'Canada - Jordan:',
-            efta_jordan: 'EFTA - Jordan:',
-            eu_jordan: 'EU - Jordan:',
-            jordan_singapore: 'Jordan - Singapore:',
-            pafta: 'Pan-Arab Free Trade Area (PAFTA):',
-            uk_jordan: 'United Kingdom - Jordan:',
-            usa_jordan: 'United States - Jordan:',
-          },
-          ' free trade in goods.',
-        ),
-      },
+    agreements: joined(
+      by.abroad.agreements.wtoRta.of(
+        {
+          agadir_agreement: 2007,
+          canada_jordan: 2012,
+          efta_jordan: 2002,
+          jordan_singapore: 2005,
+          pafta: 1998,
+        },
+        2026,
+        {
+          at: words(
+            'Export of all agreements, sheet 1, RTA ID ',
+            {
+              agadir_agreement: '583,',
+              canada_jordan: '568,',
+              efta_jordan: '75,',
+              jordan_singapore: '23,',
+              pafta: '16,',
+            },
+            ' columns Current signatories, Type and Entry into Force',
+          ),
+          note: words(
+            '',
+            {
+              agadir_agreement: 'Agadir Agreement:',
+              canada_jordan: 'Canada - Jordan:',
+              efta_jordan: 'EFTA - Jordan:',
+              jordan_singapore: 'Jordan - Singapore:',
+              pafta: 'Pan-Arab Free Trade Area (PAFTA):',
+            },
+            ' free trade in goods.',
+          ),
+        },
+      ),
+      by.abroad.agreements.ecTradeAgreements.of({ eu_jordan: 2002 }, 2026),
+      by.abroad.agreements.ukPreferentialTariffs.of({ uk_jordan: 2021 }, 2026),
+      by.abroad.agreements.usaCustomsAgreements.of({ usa_jordan: 2001 }, 2026, {
+        at: 'www.cbp.gov/trade/free-trade-agreements/Jordan, "went into effect on December 17, 2001"',
+      }),
     ),
   },
 
@@ -630,6 +628,8 @@ export const jordan = countryModel({
     borrowed: estimatedBy(method.fillMedian),
     profitTax: by.companies.profitTax.of(0.2, 2026),
     newCapitalTax: estimatedBy(method.newCapitalTaxFill),
+    employersCloseBySize: estimatedBy(method.largeClosingElsewhere),
+    staffInClosingBySize: estimatedBy(method.largeClosingElsewhere),
   },
 
   farms: {

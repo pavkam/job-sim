@@ -2,7 +2,6 @@ import { placeOnMap } from '../kit/country';
 import { estimatedBy } from '../kit/estimate';
 import { joined } from '../kit/number';
 import * as method from '../methods';
-import * as note from '../notes';
 import * as by from '../series';
 
 export const saintPierreAndMiquelon = placeOnMap({
@@ -42,10 +41,7 @@ export const saintPierreAndMiquelon = placeOnMap({
   // Trade, and what is owned abroad
 
   abroad: {
-    agreements: by.abroad.agreements.wtoRta.of({ eu_oct: 1971 }, 2026, {
-      at: 'Export of all agreements, sheet 1, RTA ID 148, columns Current signatories, Type and Entry into Force',
-      note: note.inTradeAgreement83,
-    }),
+    agreements: by.abroad.agreements.ecOverseasTerritories.of({ eu_oct: 2021 }, 2026),
   },
 
   links: {

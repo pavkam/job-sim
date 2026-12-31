@@ -193,6 +193,14 @@ const SIZE_NAMES: Readonly<Record<string, string>> = {
   middle: '10 to 49 people',
   large: '50 people or more',
 };
+const COMPANY_SIZE_NAMES: Readonly<Record<string, string>> = {
+  all: 'All sizes',
+  '1_4': '1 to 4 people',
+  '5_9': '5 to 9 people',
+  '10_plus': '10 people or more',
+  under_500: 'Fewer than 500 people',
+  '500_plus': '500 people or more',
+};
 const BORROWER_NAMES: Readonly<Record<string, string>> = {
   households: 'Loans to people',
   companies: 'Loans to companies',
@@ -267,6 +275,8 @@ export const PART_NAMES: Readonly<Partial<Record<string, Readonly<Record<string,
   money_held_down_years: EDGE_NAMES,
   foreign_owned_in_currency: MONEY_NAMES,
   people_by_workplace_size: SIZE_NAMES,
+  employers_closing_by_size: COMPANY_SIZE_NAMES,
+  staff_in_closing_by_size: COMPANY_SIZE_NAMES,
   benefit_steps: MONTH_NAMES,
   notice_months: TENURE_NAMES,
   severance_months: TENURE_NAMES,

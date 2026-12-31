@@ -58,7 +58,7 @@ export const sriLanka = countryModel({
     }),
     findWorkInAMonth: estimatedBy(method.jobFindingFromLongTerm),
     takePart: by.work.takePart.of(0.49072, 2025),
-    forTheState: by.work.forTheState.of(0.152163, 2025, {
+    forTheState: by.work.forTheState.workSurveys.of(0.152163, 2025, {
       at: 'EMP_TEMP_SEX_AGE_INS_NB_A; sex=SEX_T; survey BA:1359',
     }),
     selfEmployed: by.work.selfEmployed.of(0.409452, 2025),
@@ -527,7 +527,7 @@ export const sriLanka = countryModel({
         },
         2025,
       ),
-      estimatedBy(method.sectorAccounts),
+      estimatedBy(method.foodFactories, method.sectorAccounts),
     ),
     paysEmployees: withRest(
       by.industries.paysEmployees.of(
@@ -584,6 +584,8 @@ export const sriLanka = countryModel({
     borrowed: estimatedBy(method.fillMedian),
     profitTax: by.companies.profitTax.of(0.3, 2026),
     newCapitalTax: estimatedBy(method.newCapitalTaxFill),
+    employersCloseBySize: estimatedBy(method.largeClosingElsewhere),
+    staffInClosingBySize: estimatedBy(method.largeClosingElsewhere),
   },
 
   farms: {

@@ -290,6 +290,7 @@ export const PARTS = {
         'office_vacancy|world_weighted_mean',
       ],
     },
+    economy_food_factories: { 'indicator method_id': ['sector_value_added|m_food_factories'] },
     economy_filled: {
       'indicator source_id': [
         'bad_loans|ours_fill',
@@ -874,6 +875,7 @@ export const PARTS = {
     },
     labour_poverty_line: { indicator: ['below_poverty_line', 'poverty_line'] },
     labour_robots: { indicator: ['robot_exposure'] },
+    labour_congo: { 'indicator method_id': ['employment_by_sector|m_congo_workers'] },
     labour_japan: { 'indicator method_id': ['employment_by_sector|m_jobs_japan_split'] },
     labour_sectors_workplace: {
       'indicator source_id': [

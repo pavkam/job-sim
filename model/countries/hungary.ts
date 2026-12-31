@@ -54,8 +54,11 @@ export const hungary = countryModel({
     findWorkInAMonth: by.work.findWorkInAMonth.of(0.0809, 2026, {
       at: 'Eurostat lfsi_long_q, wstatus=UNE_EMP, unit=PC_UNE, s_adj=SA, sex=T, mean of last 4 quarters (quarterly 22.4%)',
     }),
+    placeStaysEmpty: by.work.placeStaysEmpty.of(1.45, 2026, {
+      note: '0.855 months in 2015, the shortest year, and 1.85 in 2022, the longest. Open places in all kinds of business.',
+    }),
     takePart: by.work.takePart.of(0.60959, 2025),
-    forTheState: estimatedBy(method.fillClusterMedian),
+    forTheState: by.work.forTheState.oecdPeopleBySector.of(0.1917, 2025),
     selfEmployed: by.work.selfEmployed.of(0.124126, 2025),
     informal: by.work.informal.of(0.00857, 2020, {
       at: 'EMP_NIFL_SEX_RT_A; sex=SEX_T; survey BB:3062',
@@ -171,6 +174,7 @@ export const hungary = countryModel({
       },
       2025,
     ),
+    stateByIsic: estimatedBy(method.stateEmploysAccounts),
     byIsic: table.jobs.byIsic.HUN,
     payShare: estimatedBy(method.payShareByGroup),
     gdpShare: estimatedBy(method.gdpShareByGroup),
@@ -592,43 +596,52 @@ export const hungary = countryModel({
     ),
     paysEmployees: table.industries.paysEmployees.HUN,
     workForThemselves: withRest(
-      by.industries.workForThemselves.of(
-        {
-          agri: 0.3762,
-          mining: 0,
-          utilities: 0,
-          construction: 0.2567,
-          info_comms: 0.1345,
-          real_estate: 0.3383,
-          admin_support: 0.1576,
-          public_admin: 0.007035,
-          education: 0.0483,
-          arts_sport: 0.1915,
-          personal_household: 0.4606,
-        },
-        2025,
-        {
-          at: words(
-            'EMP_TEMP_SEX_STE_ECO_NB_A; sex=SEX_T; STE_AGGREGATE_SLF over SLF and EES, ISIC rev. 4 ',
-            {
-              agri: 'A,',
-              mining: 'B,',
-              utilities: 'D E,',
-              construction: 'F,',
-              info_comms: 'J,',
-              real_estate: 'L,',
-              admin_support: 'N,',
-              public_admin: 'O,',
-              education: 'P,',
-              arts_sport: 'R,',
-              personal_household: 'S T,',
-            },
-            ' 2025',
-          ),
-        },
+      joined(
+        by.industries.workForThemselves.ilostatStatusKind.of(
+          {
+            agri: 0.3762,
+            construction: 0.2567,
+            info_comms: 0.1345,
+            real_estate: 0.3383,
+            admin_support: 0.1576,
+            public_admin: 0.007035,
+            education: 0.0483,
+            arts_sport: 0.1915,
+          },
+          2025,
+          {
+            at: words(
+              'EMP_TEMP_SEX_STE_ECO_NB_A; sex=SEX_T; STE_AGGREGATE_SLF over SLF and EES, ISIC rev. 4 ',
+              {
+                agri: 'A,',
+                construction: 'F,',
+                info_comms: 'J,',
+                real_estate: 'L,',
+                admin_support: 'N,',
+                public_admin: 'O,',
+                education: 'P,',
+                arts_sport: 'R,',
+              },
+              ' 2025',
+            ),
+          },
+        ),
+        by.industries.workForThemselves.ilostatStatusKindStatusByRest.of(
+          { mining: 0.02899, utilities: 0.00805, personal_household: 0.4626 },
+          2025,
+          {
+            at: words(
+              'EMP_TEMP_SEX_STE_ECO_NB_A; sex=SEX_T; STE_AGGREGATE_SLF over SLF and EES, ISIC rev. 4 ',
+              { mining: 'B,', utilities: 'D E,', personal_household: 'S T,' },
+              ' 2025',
+            ),
+          },
+        ),
       ),
       estimatedBy(method.kindPayGroup),
     ),
+    peopleInLarge: table.industries.peopleInLarge.HUN,
+    salesOfLarge: table.industries.salesOfLarge.HUN,
     workers: estimatedBy(method.sectorSplitOwn),
     buysFrom: table.industries.buysFrom.HUN,
     soldToHouseholds: table.industries.soldToHouseholds.HUN,
@@ -651,6 +664,7 @@ export const hungary = countryModel({
     bankLoans: by.companies.bankLoans.of(0.1606, 2025, {
       at: 'ECB BSI.M.HU.N.A.A20.A.1.U6.2240.Z01.E, loans to companies by banks, December 2025, over GDP (Eurostat nama_10_gdp, B1GQ, CP_MEUR)',
     }),
+    bankLoansOfSmall: by.companies.bankLoansOfSmall.of(0.5271, 2025),
     loanRate: by.companies.loanRate.wbLendingRate.of(0.0801, 2025),
     cash: by.companies.cash.eurostatFinAccounts.of(0.2662, 2024),
     profitsOwnedAbroad: by.companies.profitsOwnedAbroad.of(0.2347, 2023, {
@@ -683,6 +697,20 @@ export const hungary = countryModel({
     businessesLeftAfter3: table.companies.businessesLeftAfter3.HUN,
     businessesLeftAfter5: table.companies.businessesLeftAfter5.HUN,
     employersClose: table.companies.employersClose.HUN,
+    employersCloseBySize: withRest(
+      by.companies.employersCloseBySize.of(
+        { '1_4': 0.1376, '5_9': 0.02353, '10_plus': 0.0255, all: 0.1084 },
+        2023,
+      ),
+      estimatedBy(method.largeClosingElsewhere),
+    ),
+    staffInClosingBySize: withRest(
+      by.companies.staffInClosingBySize.of(
+        { '1_4': 0.1109, '5_9': 0.0237, '10_plus': 0.03186, all: 0.04497 },
+        2023,
+      ),
+      estimatedBy(method.largeClosingElsewhere),
+    ),
     employersOpen: table.companies.employersOpen.HUN,
     employersLeftAfter1: table.companies.employersLeftAfter1.HUN,
     employersLeftAfter3: table.companies.employersLeftAfter3.HUN,

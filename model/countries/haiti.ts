@@ -52,7 +52,7 @@ export const haiti = countryModel({
     outForAYear: estimatedBy(method.fillClusterMedian),
     findWorkInAMonth: estimatedBy(method.jobFindingFromLongTerm),
     takePart: by.work.takePart.of(0.64198, 2025),
-    forTheState: by.work.forTheState.of(0.048622, 2012, {
+    forTheState: by.work.forTheState.workSurveys.of(0.048622, 2012, {
       at: 'EMP_TEMP_SEX_AGE_INS_NB_A; sex=SEX_T; survey BB:7725',
     }),
     selfEmployed: by.work.selfEmployed.of(0.766979, 2025),
@@ -351,17 +351,7 @@ export const haiti = countryModel({
     rateOfOtherBanks: estimatedBy(method.policyRateAbroad),
     stateDebtAbroadIn: by.abroad.stateDebtAbroadIn.of({ other: 0.1491, EUR: 0, USD: 0.8509 }, 2025),
     countryOwesAbroadIn: estimatedBy(method.currencySharesFilled),
-    agreements: by.abroad.agreements.wtoRta.of({ caricom: 2002, uk_cariforum_states: 2021 }, 2026, {
-      at: words(
-        'Export of all agreements, sheet 1, RTA ID ',
-        { caricom: '141,', uk_cariforum_states: '1097,' },
-        ' columns Current signatories, Type and Entry into Force',
-      ),
-      note: {
-        caricom: 'Caribbean Community and Common Market (CARICOM): a customs union.',
-        uk_cariforum_states: 'United Kingdom - CARIFORUM States: free trade in goods.',
-      },
-    }),
+    agreements: by.abroad.agreements.wtoRta.of({ caricom: 2002 }, 2026),
   },
 
   links: {
@@ -468,6 +458,8 @@ export const haiti = countryModel({
     borrowed: estimatedBy(method.fillMedian),
     profitTax: by.companies.profitTax.of(0.3, 2026),
     newCapitalTax: estimatedBy(method.newCapitalTaxFill),
+    employersCloseBySize: estimatedBy(method.largeClosingElsewhere),
+    staffInClosingBySize: estimatedBy(method.largeClosingElsewhere),
   },
 
   farms: {

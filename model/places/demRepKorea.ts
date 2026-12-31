@@ -61,7 +61,7 @@ export const demRepKorea = placeOnMap({
   abroad: {
     agreements: by.abroad.agreements.wtoRta.of({ gstp: 1989 }, 2026, {
       at: 'Export of all agreements, sheet 1, RTA ID 146, columns Current signatories, Type and Entry into Force',
-      note: note.inTradeAgreement104,
+      note: note.inTradeAgreement107,
     }),
   },
 

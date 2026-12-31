@@ -201,7 +201,7 @@ const T1 = must(tat, 'Tatsiramos', 'in countries with institutional provisions f
 const T2 = must(tat, 'Tatsiramos', 'displaced workers in Italy and the U.K. are less likely to retire compared to the non-displaced');
 
 // ---- (4) what the state pays them: who gets a pension or a disability benefit (ILO), and how much of pay a pension replaces (OECD)
-const sdg = fetchTo('https://rplumber.ilo.org/data/indicator/?id=SDG_0131_SEX_SOC_RT_A&type=code&format=.csv&timefrom=2010', 'ilo_SDG_0131_SEX_SOC_RT_A.csv');
+const sdg = fetchTo('https://rplumber.ilo.org/data/indicator/?id=SDG_0131_SEX_SOC_RT_A&type=both&format=.csv&timefrom=2010', 'ilo_SDG_0131_SEX_SOC_RT_A.csv');
 const [sh, ...sl] = readFileSync(sdg, 'utf8').split('\n');
 const scols = parseLine(sh);
 const cover = {};
@@ -220,7 +220,7 @@ for (const line of sl.filter(Boolean)) {
   }
 }
 for (const c of Object.values(cover).sort((a, b) => (a.iso + a.ind).localeCompare(b.iso + b.ind))) {
-  facts.push([c.iso, c.ind, '', r4(c.v), 'share', c.year, 'ilo_siq', 'ILOSTAT SDG_0131_SEX_SOC_RT_A, classif1=' + (c.ind === 'pension_coverage' ? 'SOC_CONTIG_PENSION' : 'SOC_CONTIG_DISAB') + ', sex=SEX_T, ' + c.src, c.modelled ? 'modelled' : 'measured', '',
+  facts.push([c.iso, c.ind, '', r4(c.v), 'share', c.year, 'ilo_siq', 'ILOSTAT SDG_0131_SEX_SOC_RT_A, classif1=' + (c.ind === 'pension_coverage' ? 'SOC_CONTIG_PENSION' : 'SOC_CONTIG_DISAB') + ', sex=SEX_T, ' + c.src.replace(/^.* - /, ''), c.modelled ? 'modelled' : 'measured', '',
     c.ind === 'pension_coverage' ? 'Share of people above the pension age who receive an old-age pension' : 'Share of people with severe disabilities who receive a disability benefit']);
   checks.push([c.iso, c.ind, '', 'range', '', '', '', c.v >= 0 && c.v <= 1 ? 'agrees' : 'differs_open', WHO, READ, 'A share between 0 and 1. No second source: the ILO collects the national figures (SDG 1.3.1)']);
 }

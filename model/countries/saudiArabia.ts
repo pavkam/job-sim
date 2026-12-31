@@ -593,7 +593,7 @@ export const saudiArabia = countryModel({
           },
         ),
       ),
-      estimatedBy(method.sectorUn, method.sectorSplit),
+      estimatedBy(method.sectorUn, method.foodFactories, method.sectorSplit),
     ),
     paysEmployees: estimatedBy(method.fillMedian),
     workForThemselves: estimatedBy(method.fillMedian),
@@ -635,6 +635,8 @@ export const saudiArabia = countryModel({
     borrowed: estimatedBy(method.fillMedian),
     profitTax: by.companies.profitTax.of(0.2, 2026),
     newCapitalTax: by.companies.newCapitalTax.of(0.25899, 2025),
+    employersCloseBySize: estimatedBy(method.largeClosingElsewhere),
+    staffInClosingBySize: estimatedBy(method.largeClosingElsewhere),
   },
 
   farms: {

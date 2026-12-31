@@ -191,27 +191,50 @@ for (const [level, path] of Object.entries(surveys)) {
   const at = Object.fromEntries(head.map((h, i) => [h, i]));
   for (const line of lines.slice(1)) {
     const c = line.split(',');
-    const item = { STE_AGGREGATE_SLF: 'SLF', STE_AGGREGATE_EES: 'EES' }[c[at.classif1]];
+    const item = { STE_AGGREGATE_SLF: 'SLF', STE_AGGREGATE_EES: 'EES', STE_AGGREGATE_X: 'X', STE_AGGREGATE_TOTAL: 'ALL' }[c[at.classif1]];
     const code = /^(?:EC2|ECO)_ISIC4_([A-Z]\d*|TOTAL)$/.exec(c[at.classif2] ?? '')?.[1];
     if (item && code && isIso.has(c[at.ref_area]) && c[at.obs_value] !== '') {
       put(people[level], c[at.ref_area], Number(c[at.time]), item, code === 'TOTAL' ? '_T' : code, Number(c[at.obs_value]));
     }
   }
 }
+/**
+ * Who works for themselves and who works at all, by code. A cell that is missing holds few people, not nobody: the ILO leaves it out. How
+ * many follows from the total less the others. A code without a total, or with neither of the two, says nothing.
+ */
+function byStatus({ EES = new Map(), SLF = new Map(), X = new Map(), ALL = new Map() }) {
+  const [own, all, fromTotal] = [new Map(), new Map(), new Set()];
+  for (const code of new Set([...EES.keys(), ...SLF.keys()])) {
+    const rest = ALL.has(code) ? ALL.get(code) - (X.get(code) ?? 0) : undefined;
+    const alone = SLF.get(code) ?? (rest === undefined ? undefined : Math.max(0, rest - EES.get(code)));
+    const staff = EES.get(code) ?? (rest === undefined ? undefined : Math.max(0, rest - SLF.get(code)));
+    if (alone === undefined || staff === undefined) {
+      continue;
+    }
+    own.set(code, alone);
+    all.set(code, alone + staff);
+    if (!SLF.has(code) || !EES.has(code)) {
+      fromTotal.add(code);
+    }
+  }
+  return { own, all, fromTotal };
+}
+/** Most people whose status isn't known that a survey may have, or it counts only where there is no other. */
+const UNCLEAR = 0.1;
+/** The surveys of a country in the order in which they are asked: divisions before sections, the newest first, the unclear ones last. */
+function surveysOf(iso) {
+  const all = ['fine', 'broad'].flatMap((level) => [...(people[level].get(iso) ?? [])].sort(([a], [b]) => b - a).map(([year, items]) => ({ level, year, items })));
+  // A survey without a single employee, or without anybody who works alone, didn't publish them.
+  const usable = all.filter(({ items }) => items.EES?.has('_T') && items.SLF?.has('_T'));
+  const isUnclear = ({ items }) => (items.X?.get('_T') ?? 0) > UNCLEAR * (items.ALL?.get('_T') ?? Infinity);
+  return [...usable.filter((one) => !isUnclear(one)), ...usable.filter(isUnclear)];
+}
 function selfEmployed(iso, kind) {
-  for (const level of ['fine', 'broad']) {
-    for (const year of [...(people[level].get(iso)?.keys() ?? [])].sort((a, b) => b - a)) {
-      const { EES } = people[level].get(iso).get(year);
-      const SLF = people[level].get(iso).get(year).SLF ?? new Map();
-      if (!EES) {
-        continue;
-      }
-      // Nobody listed as working for themselves in a kind with employees means that the survey found none.
-      const all = new Map([...new Set([...EES.keys(), ...SLF.keys()])].map((c) => [c, (EES.get(c) ?? 0) + (SLF.get(c) ?? 0)]));
-      const found = ratio(kind, new Map([...all.keys()].map((c) => [c, SLF.get(c) ?? 0])), all);
-      if (found) {
-        return { ...found, year, level };
-      }
+  for (const { level, year, items } of surveysOf(iso)) {
+    const { own, all, fromTotal } = byStatus(items);
+    const found = ratio(kind, own, all);
+    if (found) {
+      return { ...found, year, level, rest: found.codes.some((code) => fromTotal.has(code)) };
     }
   }
   return undefined;
@@ -244,6 +267,7 @@ const out = { facts: [], checks: [] };
 const r4 = (v) => Number(v.toPrecision(4));
 const PAY = 'sector_pay_share';
 const OWN = 'sector_self_employed_share';
+const BY_REST = 'm_status_by_rest';
 const check = (iso3, indicator, category, kind, result, note, second) =>
   out.checks.push({
     iso3, indicator, category, check: kind, result, note, checked_by: ME, checked_on: today,
@@ -292,7 +316,7 @@ for (const iso of places) {
     if (own) {
       tally.survey++;
       direct[OWN].get(kind.id).set(iso, own.value);
-      record(iso, OWN, kind.id, own.value, own.year, 'ilostat_status_kind', (own.level === 'fine' ? 'EMP_TEMP_SEX_STE_EC2_NB_A' : 'EMP_TEMP_SEX_STE_ECO_NB_A') + '; sex=SEX_T; STE_AGGREGATE_SLF over SLF and EES, ISIC rev. 4 ' + own.codes.join(' ') + ', ' + own.year, own.exact ? 'measured' : 'estimated', own.exact ? '' : 'm_kind_pay_group', own.exact ? '' : 'Published only for a wider group: ' + own.codes.join(' '));
+      record(iso, OWN, kind.id, own.value, own.year, 'ilostat_status_kind', (own.level === 'fine' ? 'EMP_TEMP_SEX_STE_EC2_NB_A' : 'EMP_TEMP_SEX_STE_ECO_NB_A') + '; sex=SEX_T; STE_AGGREGATE_SLF over SLF and EES, ISIC rev. 4 ' + own.codes.join(' ') + ', ' + own.year, own.exact ? 'measured' : 'estimated', own.exact ? (own.rest ? BY_REST : '') : 'm_kind_pay_group', [own.exact ? '' : 'Published only for a wider group: ' + own.codes.join(' '), own.rest ? 'So few are in one of the two that the survey leaves the number out. It is the total less the others' : ''].filter(Boolean).join('. '));
       check(iso, OWN, kind.id, 'second_source', 'no_second_source', 'Only the ILO publishes this for so many countries');
     }
   }
@@ -342,7 +366,11 @@ writeTable('data/sources/' + NAME + '.csv', ['source_id', 'title', 'publisher', 
 ]);
 writeTable('data/methods/' + NAME + '.csv', ['method_id', 'title', 'explanation', 'formula', 'inputs'], [
   { method_id: 'm_kind_pay_group', title: 'Kinds of business that are published only together', explanation: 'Some accounts and surveys publish several of our kinds of business as one, for example hotels together with restaurants, or all factories. Then each of them gets the figure of the group. How they differ inside the group is not known from this source.', formula: 'share of the kind = share of the group', inputs: PAY + '|' + OWN },
+  { method_id: BY_REST, title: 'Few people in one status: the total less the others', explanation: 'Surveys leave a number out where only few people gave that answer. It doesn’t mean that there are none. The International Labour Organization also publishes how many people work in the kind of business altogether. We take from it those whose status is published, and what is left belongs to the one that is missing.\n\nWhat it can’t say\nThe number stands on few people who were asked, so it can be some points off.', formula: 'work for themselves = all - employees - status not known', inputs: OWN },
   { method_id: 'm_kind_pay_world', title: 'The world: all countries together', explanation: 'For pay we add up what this kind of business pays in every country and divide by all that it adds. For people who work for themselves we add up the people and divide by all who work in this kind of business. Countries with a guess count with their guess.', formula: 'pay = sum(share x value added) / sum(value added); people = sum(share x workers) / sum(workers)', inputs: PAY + '|' + OWN + '|sector_value_added|employment_by_sector|gdp|workforce' },
+]);
+writeTable('data/formulas/' + NAME + '.csv', ['method_id', 'formula_tex', 'where', 'numbers_tex', 'values'], [
+  { method_id: BY_REST, formula_tex: String.raw`s = \dfrac{N - E - X}{N - X}`, where: 's: part who work for themselves | N: all who work in the kind of business | E: employees | X: people whose status is not known', numbers_tex: '', values: '' },
 ]);
 const worst = compared.toSorted((a, b) => b.off - a.off);
 console.log(places.length, 'places', JSON.stringify(tally), '| second reading', compared.length, 'within 5 points', compared.filter((c) => c.off <= 0.05).length, 'worst', worst.slice(0, 8).map((w) => [w.iso, w.kind, w.source, w.off.toFixed(2)].join(' ')).join('; '));

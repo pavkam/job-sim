@@ -2,7 +2,6 @@ import { placeOnMap } from '../kit/country';
 import { estimatedBy, withRest } from '../kit/estimate';
 import { joined, words } from '../kit/number';
 import * as method from '../methods';
-import * as note from '../notes';
 import * as by from '../series';
 import * as table from '../tables';
 
@@ -73,10 +72,7 @@ export const greenland = placeOnMap({
     food: by.abroad.food.of(0.1574, 2018, {
       note: 'Exports of food 21.1% of GDP, imports 5.4%. Positive: the country loses when the price falls.',
     }),
-    agreements: by.abroad.agreements.wtoRta.of({ eu_oct: 1971 }, 2026, {
-      at: 'Export of all agreements, sheet 1, RTA ID 148, columns Current signatories, Type and Entry into Force',
-      note: note.inTradeAgreement83,
-    }),
+    agreements: by.abroad.agreements.ecOverseasTerritories.of({ eu_oct: 2021 }, 2026),
   },
 
   links: {

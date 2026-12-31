@@ -92,15 +92,27 @@ export function rowsAfter(before, { by, mine, topic, ...own }) {
       throw new Error('Say which rows are yours: mine: row => …');
     }
     const ofPast = name === 'episodes';
+    // How far off a number may be belongs to whoever is answerable for the number, so `mine` sees the cells of the number as well.
+    const seenIn = facts => {
+      if (name !== 'errors') {
+        return cells => cells;
+      }
+      const numbers = new Map(facts.map(({ cells }) => [numberOf(cells), cells]));
+      return cells => {
+        const number = numbers.get(numberOf(cells)) ?? {};
+        return { ...number, ...cells, source_id: cells.source_id || number.source_id };
+      };
+    };
+    const [was, is] = [seenIn(before.facts), seenIn(after.facts)];
     const [own, others] = [[], []];
-    before[name].forEach(row => (mine(row.cells) ? own : others).push(row));
+    before[name].forEach(row => (mine(was(row.cells)) ? own : others).push(row));
     const there = new Map(others.map(({ cells }) => [numberOf(cells, ofPast), cells]));
     const rows = given[name].map(cells => ({ at, cells: text(cells) }));
     const seen = new Set();
     for (const { cells } of rows) {
       const id = numberOf(cells, ofPast);
       const other = there.get(id);
-      if (!mine(cells)) {
+      if (!mine(is(cells))) {
         throw new Error(`${id} isn't one of the rows that you say are yours`);
       }
       if (seen.has(id)) {
@@ -116,6 +128,16 @@ export function rowsAfter(before, { by, mine, topic, ...own }) {
       seen.add(id);
     }
     after[name] = [...others, ...rows];
+  }
+  if (given.facts) {
+    // What was said about a number that is gone goes with it, and so does our own range where a published number took the place of ours.
+    const quality = new Map(after.facts.map(({ cells }) => [numberOf(cells), cells.quality]));
+    const old = new Set(before.errors);
+    after.errors = after.errors.filter(row => {
+      const now = quality.get(numberOf(row.cells));
+      const fits = now !== undefined && (now === 'estimated') === (row.cells.covers === '');
+      return fits || !old.has(row);
+    });
   }
   for (const [name, table] of Object.entries(CHECKS)) {
     const ofPast = name === 'episode_checks';

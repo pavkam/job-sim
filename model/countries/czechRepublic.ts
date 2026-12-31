@@ -55,8 +55,11 @@ export const czechRepublic = countryModel({
     findWorkInAMonth: by.work.findWorkInAMonth.of(0.0787, 2026, {
       at: 'Eurostat lfsi_long_q, wstatus=UNE_EMP, unit=PC_UNE, s_adj=SA, sex=T, mean of last 4 quarters (quarterly 21.8%)',
     }),
+    placeStaysEmpty: by.work.placeStaysEmpty.of(4.33, 2026, {
+      note: '1.96 months in 2015, the shortest year, and 7.09 in 2020, the longest. Open places in all kinds of business. They come from the list of the employment office, where a filled place may stay, so this may be too long.',
+    }),
     takePart: by.work.takePart.of(0.61018, 2025),
-    forTheState: estimatedBy(method.fillClusterMedian),
+    forTheState: by.work.forTheState.oecdPeopleBySector.of(0.1758, 2025),
     selfEmployed: by.work.selfEmployed.of(0.157123, 2025),
     informal: by.work.informal.of(0.03342, 2025, {
       at: 'EMP_NIFL_SEX_RT_A; sex=SEX_T; survey BB:301',
@@ -147,6 +150,7 @@ export const czechRepublic = countryModel({
       },
       2025,
     ),
+    stateByIsic: estimatedBy(method.stateEmploysAccounts),
     byIsic: table.jobs.byIsic.CZE,
     payShare: estimatedBy(method.payShareByGroup),
     gdpShare: estimatedBy(method.gdpShareByGroup),
@@ -575,6 +579,44 @@ export const czechRepublic = countryModel({
     ),
     paysEmployees: table.industries.paysEmployees.CZE,
     workForThemselves: table.industries.workForThemselves.CZE,
+    peopleInLarge: table.industries.peopleInLarge.CZE,
+    salesOfLarge: by.industries.salesOfLarge.of(
+      {
+        mfg_metal: 0.4353,
+        mfg_elec_veh: 0.8913,
+        construction: 0.186,
+        wholesale: 0.1784,
+        retail: 0.435,
+        hotels: 0.1081,
+        food_service: 0.1521,
+        banking: 0.4502,
+        insurance: 0.6819,
+        real_estate: 0.01312,
+        legal_account: 0.167,
+        admin_support: 0.324,
+      },
+      2024,
+      {
+        at: words(
+          'sbs_sc_ovw, CZ, NETTUR_MEUR, ',
+          {
+            mfg_metal: 'C24 C25 C28 C33,',
+            mfg_elec_veh: 'C26 C27 C29 C30,',
+            construction: 'F41 F42 F43,',
+            wholesale: 'G46,',
+            retail: 'G45 G47,',
+            hotels: 'I55,',
+            food_service: 'I56,',
+            banking: 'K64 K66,',
+            insurance: 'K65,',
+            real_estate: 'L68,',
+            legal_account: 'M69,',
+            admin_support: 'N77 N78 N79 N80 N81 N82,',
+          },
+          ' GE250 over TOTAL, 2024',
+        ),
+      },
+    ),
     workers: estimatedBy(method.sectorSplitOwn),
     buysFrom: table.industries.buysFrom.CZE,
     soldToHouseholds: withRest(
@@ -599,6 +641,7 @@ export const czechRepublic = countryModel({
     bankLoans: by.companies.bankLoans.of(0.1788, 2025, {
       at: 'ECB BSI.M.CZ.N.A.A20.A.1.U6.2240.Z01.E, loans to companies by banks, December 2025, over GDP (Eurostat nama_10_gdp, B1GQ, CP_MEUR)',
     }),
+    bankLoansOfSmall: by.companies.bankLoansOfSmall.of(0.6619, 2025),
     loanRate: by.companies.loanRate.wbLendingRate.of(0.0467, 2025),
     cash: by.companies.cash.eurostatFinAccounts.of(0.2473, 2024),
     profitsOwnedAbroad: by.companies.profitsOwnedAbroad.of(0.1514, 2023, {
@@ -629,6 +672,20 @@ export const czechRepublic = countryModel({
     businessesLeftAfter3: table.companies.businessesLeftAfter3.CZE,
     businessesLeftAfter5: table.companies.businessesLeftAfter5.CZE,
     employersClose: table.companies.employersClose.CZE,
+    employersCloseBySize: withRest(
+      by.companies.employersCloseBySize.of(
+        { '1_4': 0.1293, '5_9': 0.01183, '10_plus': 0.004913, all: 0.0926 },
+        2023,
+      ),
+      estimatedBy(method.largeClosingElsewhere),
+    ),
+    staffInClosingBySize: withRest(
+      by.companies.staffInClosingBySize.of(
+        { '1_4': 0.07695, '5_9': 0.01131, '10_plus': 0.00204, all: 0.01265 },
+        2023,
+      ),
+      estimatedBy(method.largeClosingElsewhere),
+    ),
     employersOpen: table.companies.employersOpen.CZE,
     employersLeftAfter1: table.companies.employersLeftAfter1.CZE,
     employersLeftAfter3: table.companies.employersLeftAfter3.CZE,

@@ -55,8 +55,12 @@ export const turkey = countryModel({
     findWorkInAMonth: by.work.findWorkInAMonth.of(0.1198, 2026, {
       at: 'Eurostat lfsi_long_q, wstatus=UNE_EMP, unit=PC_UNE, s_adj=SA, sex=T, mean of last 4 quarters (quarterly 31.8%)',
     }),
+    placeStaysEmpty: by.work.placeStaysEmpty.of(0.155, 2026, {
+      at: 'jvs_q_r21, JOBVAC, NACE B-T, NSA, over lfsi_sta_q, THS, Y15-74, NSA, divided by 3; mean of 8 quarters, 2024 to 2026',
+      note: '0.101 months in 2024, the shortest year, and 0.19 in 2026, the longest. Open places in all kinds of business but farms.',
+    }),
     takePart: by.work.takePart.of(0.53818, 2025),
-    forTheState: by.work.forTheState.of(0.158309, 2025, {
+    forTheState: by.work.forTheState.workSurveys.of(0.158309, 2025, {
       at: 'EMP_TEMP_SEX_AGE_INS_NB_A; sex=SEX_T; survey BA:622',
     }),
     selfEmployed: by.work.selfEmployed.of(0.281895, 2025),
@@ -643,6 +647,7 @@ export const turkey = countryModel({
     bankLoans: estimatedBy(method.bankLoansCompaniesCredit),
     bankLoansWithMovingRate: estimatedBy(method.loansMovingRateRule),
     bankLoansSetAnew: estimatedBy(method.loansSetAnewDue),
+    bankLoansOfSmall: by.companies.bankLoansOfSmall.of(0.357, 2025),
     loanRate: estimatedBy(method.banksFill),
     cash: by.companies.cash.oecdFinBs.of(0.1334, 2025),
     profitsOwnedAbroad: by.companies.profitsOwnedAbroad.of(0.0066, 2023, {
@@ -690,6 +695,20 @@ export const turkey = countryModel({
     businessesLeftAfter3: table.companies.businessesLeftAfter3.TUR,
     businessesLeftAfter5: table.companies.businessesLeftAfter5.TUR,
     employersClose: table.companies.employersClose.TUR,
+    employersCloseBySize: withRest(
+      by.companies.employersCloseBySize.of(
+        { '1_4': 0.1418, '5_9': 0.02958, '10_plus': 0.01939, all: 0.1157 },
+        2023,
+      ),
+      estimatedBy(method.largeClosingElsewhere),
+    ),
+    staffInClosingBySize: withRest(
+      by.companies.staffInClosingBySize.of(
+        { '1_4': 0.1185, '5_9': 0.02974, '10_plus': 0.01092, all: 0.03562 },
+        2023,
+      ),
+      estimatedBy(method.largeClosingElsewhere),
+    ),
     employersOpen: table.companies.employersOpen.TUR,
     employersLeftAfter1: table.companies.employersLeftAfter1.TUR,
     employersLeftAfter3: table.companies.employersLeftAfter3.TUR,

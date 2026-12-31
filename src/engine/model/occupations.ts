@@ -27,6 +27,48 @@ function leftByDrawing(
   return left;
 }
 
+/** How the people of one group are spread over its occupations in a month: places in the list of occupations, and the weight of each. */
+export interface InGroup {
+  readonly list: readonly number[];
+  readonly weightAt: (k: number, m: number) => number;
+  /** Whether the weights of two months may differ. */
+  readonly moves: (m: number, before: number) => boolean;
+}
+
+/** The spread by month, before anybody is counted. It hangs on what is drawn alone, so a month that runs can ask for its own. */
+export function spreadInGroups(
+  country: Country,
+  { occupations }: Taxonomy,
+  scenario: Scenario,
+  entries: number,
+  /** By group, the part that has an employer. Without it everybody can be laid off. */
+  employed?: ArrayLike<number>,
+): InGroup[] {
+  const weights = occupations.map(
+    ({ id }) => factOf(country, 'employment_by_occupation', id)?.value ?? 0,
+  );
+  return GROUP_IDS.map((group, g) => {
+    const list = occupations.flatMap((one, k) =>
+      one.group === group && one.parent === undefined ? [k] : [],
+    );
+    const left = leftByDrawing(scenario, group, entries, employed?.[g] ?? 1);
+    const powers = powersOf(country, occupations, weights, list);
+    const given = givenWeights(scenario, occupations, weights, list);
+    const byExposure = given === undefined && scenario.lossesWithin === 'exposure';
+    const moves = byExposure || given !== undefined;
+    return {
+      list,
+      weightAt: (k, m) =>
+        given !== undefined
+          ? weights[k]! * Math.max(0, 1 - (1 - left[m]!) * given(k))
+          : byExposure
+            ? weights[k]! * left[m]! ** powers(k)
+            : weights[k]!,
+      moves: (m, before) => moves && left[m] !== left[before],
+    };
+  });
+}
+
 /**
  * Splits the people working in each group over its occupations. Evenly, every occupation keeps its share of the group. By exposure,
  * what the drawn losses leave of an occupation is what they leave of the group, to the power of its exposure divided by the
@@ -37,12 +79,13 @@ function leftByDrawing(
  */
 export function splitOccupations(
   country: Country,
-  { occupations }: Taxonomy,
+  taxonomy: Taxonomy,
   people: readonly Float64Array[],
   scenario: Scenario,
   /** By group, the part that has an employer. Without it everybody can be laid off. */
   employed?: ArrayLike<number>,
 ): OccupationSeries[] {
+  const { occupations } = taxonomy;
   const entries = people[0]!.length;
   const series = occupations.map(({ id }) => ({ id, people: new Float64Array(entries) }));
   const weights = occupations.map(
@@ -51,24 +94,11 @@ export function splitOccupations(
   const inside = occupations.map(({ id }) =>
     occupations.flatMap(({ parent }, k) => (parent === id ? [k] : [])),
   );
-  GROUP_IDS.forEach((group, g) => {
-    const list = occupations.flatMap((one, k) =>
-      one.group === group && one.parent === undefined ? [k] : [],
-    );
-    const left = leftByDrawing(scenario, group, entries, employed?.[g] ?? 1);
-    const powers = powersOf(country, occupations, weights, list);
-    const given = givenWeights(scenario, occupations, weights, list);
-    const byExposure = given === undefined && scenario.lossesWithin === 'exposure';
-    const moves = byExposure || given !== undefined;
-    const weightAt = (k: number, m: number): number =>
-      given !== undefined
-        ? weights[k]! * Math.max(0, 1 - (1 - left[m]!) * given(k))
-        : byExposure
-          ? weights[k]! * left[m]! ** powers(k)
-          : weights[k]!;
+  const spread = spreadInGroups(country, taxonomy, scenario, entries, employed);
+  spread.forEach(({ list, weightAt, moves }, g) => {
     for (let m = 0; m < entries; m++) {
       const count = people[g]![m]!;
-      const same = m > 0 && count === people[g]![m - 1]! && (!moves || left[m] === left[m - 1]);
+      const same = m > 0 && count === people[g]![m - 1]! && !moves(m, m - 1);
       if (same) {
         list.forEach(k => (series[k]!.people[m] = series[k]!.people[m - 1]!));
       } else {

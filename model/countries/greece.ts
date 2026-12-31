@@ -54,8 +54,12 @@ export const greece = countryModel({
     findWorkInAMonth: by.work.findWorkInAMonth.of(0.0436, 2026, {
       at: 'Eurostat lfsi_long_q, wstatus=UNE_EMP, unit=PC_UNE, s_adj=SA, sex=T, mean of last 4 quarters (quarterly 12.5%)',
     }),
+    placeStaysEmpty: by.work.placeStaysEmpty.of(0.745, 2026, {
+      at: 'jvs_q_r21, JOBVAC, NACE B-T, NSA, over lfsi_sta_q, THS, Y15-74, NSA, divided by 3; mean of 47 quarters, 2015 to 2026',
+      note: '0.278 months in 2020, the shortest year, and 1.82 in 2026, the longest. Open places in all kinds of business but farms.',
+    }),
     takePart: by.work.takePart.of(0.5245, 2025),
-    forTheState: by.work.forTheState.of(0.222439, 2020, {
+    forTheState: by.work.forTheState.workSurveys.of(0.222439, 2020, {
       at: 'EMP_TEMP_SEX_AGE_INS_NB_A; sex=SEX_T; survey BA:317',
     }),
     selfEmployed: by.work.selfEmployed.of(0.27844, 2025),
@@ -605,6 +609,8 @@ export const greece = countryModel({
     ),
     paysEmployees: withRest(table.industries.paysEmployees.GRC, estimatedBy(method.kindPayGroup)),
     workForThemselves: table.industries.workForThemselves.GRC,
+    peopleInLarge: table.industries.peopleInLarge.GRC,
+    salesOfLarge: table.industries.salesOfLarge.GRC,
     workers: estimatedBy(method.sectorSplitOwn),
     buysFrom: table.industries.buysFrom.GRC,
     soldToHouseholds: table.industries.soldToHouseholds.GRC,
@@ -626,6 +632,7 @@ export const greece = countryModel({
     bankLoans: by.companies.bankLoans.of(0.3278, 2025, {
       at: 'ECB BSI.M.GR.N.A.A20.A.1.U2.2240.Z01.E, loans to companies by banks, December 2025, over GDP (Eurostat nama_10_gdp, B1GQ, CP_MEUR)',
     }),
+    bankLoansOfSmall: by.companies.bankLoansOfSmall.of(0.4389, 2021),
     loanRate: by.companies.loanRate.ecbMirCompanies.of(0.0417, 2025, {
       at: 'ECB MIR.M.GR.B.A2I.AM.R.A.2240.EUR.N, cost of borrowing for corporations, new business, mean of 12 months of 2025',
     }),
@@ -657,6 +664,20 @@ export const greece = countryModel({
     businessesLeftAfter1: table.companies.businessesLeftAfter1.GRC,
     businessesLeftAfter3: table.companies.businessesLeftAfter3.GRC,
     employersClose: table.companies.employersClose.GRC,
+    employersCloseBySize: withRest(
+      by.companies.employersCloseBySize.of(
+        { '1_4': 0.02134, '5_9': 0.01088, '10_plus': 0.005229, all: 0.01781 },
+        2023,
+      ),
+      estimatedBy(method.largeClosingElsewhere),
+    ),
+    staffInClosingBySize: withRest(
+      by.companies.staffInClosingBySize.of(
+        { '1_4': 0.01911, '5_9': 0.01089, '10_plus': 0.002773, all: 0.007679 },
+        2023,
+      ),
+      estimatedBy(method.largeClosingElsewhere),
+    ),
     employersOpen: table.companies.employersOpen.GRC,
     employersLeftAfter1: table.companies.employersLeftAfter1.GRC,
     employersLeftAfter3: table.companies.employersLeftAfter3.GRC,

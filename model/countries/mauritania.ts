@@ -48,7 +48,7 @@ export const mauritania = countryModel({
     outForAYear: estimatedBy(method.fillClusterMedian),
     findWorkInAMonth: estimatedBy(method.jobFindingFromLongTerm),
     takePart: by.work.takePart.of(0.40629, 2025),
-    forTheState: by.work.forTheState.of(0.099063, 2019, {
+    forTheState: by.work.forTheState.workSurveys.of(0.099063, 2019, {
       at: 'EMP_TEMP_SEX_AGE_INS_NB_A; sex=SEX_T; survey BB:16077',
     }),
     selfEmployed: by.work.selfEmployed.of(0.576885, 2025),
@@ -479,6 +479,8 @@ export const mauritania = countryModel({
     borrowed: estimatedBy(method.fillMedian),
     profitTax: by.companies.profitTax.of(0.25, 2026),
     newCapitalTax: estimatedBy(method.newCapitalTaxFill),
+    employersCloseBySize: estimatedBy(method.largeClosingElsewhere),
+    staffInClosingBySize: estimatedBy(method.largeClosingElsewhere),
   },
 
   farms: {

@@ -100,15 +100,19 @@ function packCheck(check: Row, record: Row): PackedCheck {
   };
 }
 
-function packError(error: Row | undefined, record: Row): Pick<PackedRecord, 'error'> {
+function packError(error: Row | undefined, record: Row): Pick<PackedRecord, 'error' | 'range'> {
   if (error === undefined) {
     return {};
+  }
+  const [low, high] = [Number(text(error.cells, 'low')), Number(text(error.cells, 'high'))];
+  if (text(error.cells, 'covers') === '') {
+    return { range: { low, high, why: text(error.cells, 'locator') } };
   }
   const source = text(error.cells, 'source_id');
   return {
     error: {
-      low: Number(text(error.cells, 'low')),
-      high: Number(text(error.cells, 'high')),
+      low,
+      high,
       covers: Number(text(error.cells, 'covers')) as PublishedRange['covers'],
       locator: text(error.cells, 'locator'),
       ...(source !== text(record.cells, 'source_id') && { source }),

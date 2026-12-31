@@ -61,7 +61,7 @@ export const burundi = countryModel({
     }),
     findWorkInAMonth: estimatedBy(method.jobFindingFromLongTerm),
     takePart: by.work.takePart.of(0.78188, 2025),
-    forTheState: by.work.forTheState.of(0.029473, 2020, {
+    forTheState: by.work.forTheState.workSurveys.of(0.029473, 2020, {
       at: 'EMP_TEMP_SEX_AGE_INS_NB_A; sex=SEX_T; survey BB:7040',
     }),
     selfEmployed: by.work.selfEmployed.of(0.840613, 2025),
@@ -438,7 +438,7 @@ export const burundi = countryModel({
   industries: {
     valueAdded: withRest(
       by.industries.valueAdded.unAmaBranches.of({ agri: 0.32128, construction: 0.033406 }, 2024),
-      estimatedBy(method.sectorUn),
+      estimatedBy(method.sectorUn, method.foodFactories),
     ),
     paysEmployees: estimatedBy(method.fillMedian),
     workForThemselves: withRest(
@@ -475,6 +475,8 @@ export const burundi = countryModel({
     borrowed: estimatedBy(method.fillMedian),
     profitTax: estimatedBy(method.fillMedian),
     newCapitalTax: estimatedBy(method.newCapitalTaxFill),
+    employersCloseBySize: estimatedBy(method.largeClosingElsewhere),
+    staffInClosingBySize: estimatedBy(method.largeClosingElsewhere),
   },
 
   farms: {

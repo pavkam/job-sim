@@ -55,8 +55,11 @@ export const poland = countryModel({
     findWorkInAMonth: by.work.findWorkInAMonth.of(0.0569, 2026, {
       at: 'Eurostat lfsi_long_q, wstatus=UNE_EMP, unit=PC_UNE, s_adj=SA, sex=T, mean of last 4 quarters (quarterly 16.1%)',
     }),
+    placeStaysEmpty: by.work.placeStaysEmpty.of(0.77, 2026, {
+      note: '0.429 months in 2015, the shortest year, and 1.04 in 2022, the longest. Open places in all kinds of business.',
+    }),
     takePart: by.work.takePart.of(0.58832, 2025),
-    forTheState: by.work.forTheState.of(0.242776, 2025, {
+    forTheState: by.work.forTheState.workSurveys.of(0.242776, 2025, {
       at: 'EMP_TEMP_SEX_AGE_INS_NB_A; sex=SEX_T; survey BA:432',
     }),
     selfEmployed: by.work.selfEmployed.of(0.235998, 2025),
@@ -637,43 +640,52 @@ export const poland = countryModel({
     ),
     paysEmployees: withRest(table.industries.paysEmployees.POL, estimatedBy(method.kindPayGroup)),
     workForThemselves: withRest(
-      by.industries.workForThemselves.of(
-        {
-          agri: 0.8821,
-          mining: 0.007633,
-          utilities: 0.04514,
-          construction: 0.3143,
-          info_comms: 0.3067,
-          real_estate: 0.2469,
-          admin_support: 0.1498,
-          public_admin: 0,
-          education: 0.05201,
-          arts_sport: 0.1983,
-          personal_household: 0.3181,
-        },
-        2025,
-        {
-          at: words(
-            'EMP_TEMP_SEX_STE_ECO_NB_A; sex=SEX_T; STE_AGGREGATE_SLF over SLF and EES, ISIC rev. 4 ',
-            {
-              agri: 'A,',
-              mining: 'B,',
-              utilities: 'D E,',
-              construction: 'F,',
-              info_comms: 'J,',
-              real_estate: 'L,',
-              admin_support: 'N,',
-              public_admin: 'O U,',
-              education: 'P,',
-              arts_sport: 'R,',
-              personal_household: 'S T,',
-            },
-            ' 2025',
-          ),
-        },
+      joined(
+        by.industries.workForThemselves.ilostatStatusKind.of(
+          {
+            agri: 0.8821,
+            mining: 0.007633,
+            utilities: 0.04514,
+            construction: 0.3143,
+            info_comms: 0.3067,
+            real_estate: 0.2469,
+            admin_support: 0.1498,
+            education: 0.05201,
+            arts_sport: 0.1983,
+            personal_household: 0.3181,
+          },
+          2025,
+          {
+            at: words(
+              'EMP_TEMP_SEX_STE_ECO_NB_A; sex=SEX_T; STE_AGGREGATE_SLF over SLF and EES, ISIC rev. 4 ',
+              {
+                agri: 'A,',
+                mining: 'B,',
+                utilities: 'D E,',
+                construction: 'F,',
+                info_comms: 'J,',
+                real_estate: 'L,',
+                admin_support: 'N,',
+                education: 'P,',
+                arts_sport: 'R,',
+                personal_household: 'S T,',
+              },
+              ' 2025',
+            ),
+          },
+        ),
+        by.industries.workForThemselves.ilostatStatusKindStatusByRest.of(
+          { public_admin: 0 },
+          2025,
+          {
+            at: 'EMP_TEMP_SEX_STE_ECO_NB_A; sex=SEX_T; STE_AGGREGATE_SLF over SLF and EES, ISIC rev. 4 O U, 2025',
+          },
+        ),
       ),
       estimatedBy(method.kindPayGroup),
     ),
+    peopleInLarge: table.industries.peopleInLarge.POL,
+    salesOfLarge: table.industries.salesOfLarge.POL,
     workers: estimatedBy(method.sectorSplitOwn),
     soldToHouseholds: withRest(
       table.industries.soldToHouseholds.POL,
@@ -699,6 +711,7 @@ export const poland = countryModel({
     bankLoans: by.companies.bankLoans.of(0.1136, 2025, {
       at: 'ECB BSI.M.PL.N.A.A20.A.1.U6.2240.Z01.E, loans to companies by banks, December 2025, over GDP (Eurostat nama_10_gdp, B1GQ, CP_MEUR)',
     }),
+    bankLoansOfSmall: by.companies.bankLoansOfSmall.of(0.6358, 2025),
     loanRate: estimatedBy(method.banksFill),
     cash: by.companies.cash.eurostatFinAccounts.of(0.1572, 2024),
     profitsOwnedAbroad: by.companies.profitsOwnedAbroad.of(0.0815, 2023, {
@@ -746,6 +759,20 @@ export const poland = countryModel({
     businessesLeftAfter3: table.companies.businessesLeftAfter3.POL,
     businessesLeftAfter5: table.companies.businessesLeftAfter5.POL,
     employersClose: table.companies.employersClose.POL,
+    employersCloseBySize: withRest(
+      by.companies.employersCloseBySize.of(
+        { '1_4': 0.1639, '5_9': 0.03312, '10_plus': 0.02255, all: 0.1267 },
+        2023,
+      ),
+      estimatedBy(method.largeClosingElsewhere),
+    ),
+    staffInClosingBySize: withRest(
+      by.companies.staffInClosingBySize.of(
+        { '1_4': 0.1305, '5_9': 0.03158, '10_plus': 0.01613, all: 0.03543 },
+        2023,
+      ),
+      estimatedBy(method.largeClosingElsewhere),
+    ),
     employersOpen: table.companies.employersOpen.POL,
     employersLeftAfter1: table.companies.employersLeftAfter1.POL,
     employersLeftAfter3: table.companies.employersLeftAfter3.POL,

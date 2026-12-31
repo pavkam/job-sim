@@ -55,7 +55,7 @@ export const bruneiDarussalam = countryModel({
     }),
     findWorkInAMonth: estimatedBy(method.jobFindingFromLongTerm),
     takePart: by.work.takePart.of(0.64233, 2025),
-    forTheState: by.work.forTheState.of(0.301069, 2025, {
+    forTheState: by.work.forTheState.workSurveys.of(0.301069, 2025, {
       at: 'EMP_TEMP_SEX_AGE_INS_NB_A; sex=SEX_T; survey BA:8230',
     }),
     selfEmployed: by.work.selfEmployed.of(0.084261, 2025),
@@ -340,54 +340,66 @@ export const bruneiDarussalam = countryModel({
     countryOwnsAbroad: by.abroad.countryOwnsAbroad.wbReserves.of({ reserves: 0.366 }, 2025),
     rateOfOtherBanks: estimatedBy(method.policyRateAbroad),
     sellsMachines: estimatedBy(method.machineExportSplit),
-    agreements: by.abroad.agreements.wtoRta.of(
-      {
-        afta: 2010,
-        asean_australia_new_zealand: 2010,
-        asean_china: 2010,
-        asean_hong_kong: 2020,
-        asean_india: 2010,
-        asean_japan: 2009,
-        asean_korea: 2010,
-        brunei_japan: 2008,
-        cptpp: 2023,
-        trans_pacific_p4: 2006,
-      },
-      2026,
-      {
-        at: words(
-          'Export of all agreements, sheet 1, RTA ID ',
-          {
-            afta: '1170,',
-            asean_australia_new_zealand: '437,',
-            asean_china: '42,',
-            asean_hong_kong: '994,',
-            asean_india: '438,',
-            asean_japan: '176,',
-            asean_korea: '169,',
-            brunei_japan: '567,',
-            cptpp: '640,',
-            trans_pacific_p4: '9,',
-          },
-          ' columns Current signatories, Type and Entry into Force',
-        ),
+    agreements: joined(
+      by.abroad.agreements.wtoRta.of(
+        {
+          afta: 2010,
+          asean_australia_new_zealand: 2010,
+          asean_china: 2010,
+          asean_hong_kong: 2020,
+          asean_india: 2010,
+          asean_japan: 2009,
+          asean_korea: 2010,
+          brunei_japan: 2008,
+        },
+        2026,
+        {
+          at: words(
+            'Export of all agreements, sheet 1, RTA ID ',
+            {
+              afta: '1170,',
+              asean_australia_new_zealand: '437,',
+              asean_china: '42,',
+              asean_hong_kong: '994,',
+              asean_india: '438,',
+              asean_japan: '176,',
+              asean_korea: '169,',
+              brunei_japan: '567,',
+            },
+            ' columns Current signatories, Type and Entry into Force',
+          ),
+          note: words(
+            '',
+            {
+              afta: 'ASEAN Free Trade Area (AFTA):',
+              asean_australia_new_zealand: 'ASEAN - Australia - New Zealand:',
+              asean_china: 'ASEAN - China:',
+              asean_hong_kong: 'ASEAN - Hong Kong, China:',
+              asean_india: 'ASEAN - India:',
+              asean_japan: 'ASEAN - Japan:',
+              asean_korea: 'ASEAN - Korea, Republic of:',
+              brunei_japan: 'Brunei Darussalam - Japan:',
+            },
+            ' free trade in goods.',
+          ),
+        },
+      ),
+      by.abroad.agreements.nzTradeAgreements.of({ cptpp: 2023, trans_pacific_p4: 2006 }, 2026, {
+        at: {
+          cptpp:
+            'www.mfat.govt.nz/en/trade/free-trade-agreements/free-trade-agreements-in-force/cptpp/information-for-exporters, "The agreement is in force for all Members"',
+          trans_pacific_p4:
+            'www.mfat.govt.nz/en/trade/free-trade-agreements/free-trade-agreements-in-force/trans-pacific-strategic-economic-partnership-p4, "came into force for all countries in 2006"',
+        },
         note: words(
           '',
           {
-            afta: 'ASEAN Free Trade Area (AFTA):',
-            asean_australia_new_zealand: 'ASEAN - Australia - New Zealand:',
-            asean_china: 'ASEAN - China:',
-            asean_hong_kong: 'ASEAN - Hong Kong, China:',
-            asean_india: 'ASEAN - India:',
-            asean_japan: 'ASEAN - Japan:',
-            asean_korea: 'ASEAN - Korea, Republic of:',
-            brunei_japan: 'Brunei Darussalam - Japan:',
             cptpp: 'Comprehensive and Progressive Agreement for Trans-Pacific Partnership (CPTPP):',
             trans_pacific_p4: 'Trans-Pacific Strategic Economic Partnership:',
           },
           ' free trade in goods.',
         ),
-      },
+      }),
     ),
   },
 
@@ -558,6 +570,8 @@ export const bruneiDarussalam = countryModel({
     borrowed: estimatedBy(method.fillMedian),
     profitTax: by.companies.profitTax.of(0.185, 2026),
     newCapitalTax: estimatedBy(method.newCapitalTaxFill),
+    employersCloseBySize: estimatedBy(method.largeClosingElsewhere),
+    staffInClosingBySize: estimatedBy(method.largeClosingElsewhere),
   },
 
   farms: {

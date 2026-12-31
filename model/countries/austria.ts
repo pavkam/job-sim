@@ -52,10 +52,11 @@ export const austria = countryModel({
       note: note.longTermUnemployedShare5,
     }),
     findWorkInAMonth: by.work.findWorkInAMonth.of(0.1135, 2026),
-    takePart: by.work.takePart.of(0.60758, 2025),
-    forTheState: by.work.forTheState.of(0.083951, 2025, {
-      at: 'EMP_TEMP_SEX_AGE_INS_NB_A; sex=SEX_T; survey BA:103',
+    placeStaysEmpty: by.work.placeStaysEmpty.of(2.21, 2026, {
+      at: 'jvs_q_r21, JOBVAC, NACE B-T, NSA, over lfsi_sta_q, THS, Y15-74, NSA, divided by 3; mean of 47 quarters, 2015 to 2026',
     }),
+    takePart: by.work.takePart.of(0.60758, 2025),
+    forTheState: by.work.forTheState.oecdPeopleBySector.of(0.173, 2025),
     selfEmployed: by.work.selfEmployed.of(0.154595, 2025),
     informal: by.work.informal.of(0.05495, 2025, {
       at: 'EMP_NIFL_SEX_RT_A; sex=SEX_T; survey BB:275',
@@ -147,6 +148,7 @@ export const austria = countryModel({
       },
       2025,
     ),
+    stateByIsic: estimatedBy(method.stateEmploysAccounts),
     byIsic: table.jobs.byIsic.AUT,
     payShare: estimatedBy(method.payShareByGroup),
     gdpShare: estimatedBy(method.gdpShareByGroup),
@@ -481,6 +483,8 @@ export const austria = countryModel({
     ),
     paysEmployees: withRest(table.industries.paysEmployees.AUT, estimatedBy(method.kindPayGroup)),
     workForThemselves: table.industries.workForThemselves.AUT,
+    peopleInLarge: table.industries.peopleInLarge.AUT,
+    salesOfLarge: table.industries.salesOfLarge.AUT,
     workers: estimatedBy(method.sectorSplitOwn),
     buysFrom: table.industries.buysFrom.AUT,
     soldToHouseholds: table.industries.soldToHouseholds.AUT,
@@ -501,6 +505,7 @@ export const austria = countryModel({
     debt: by.companies.debt.of(0.89, 2024),
     bankLoans: by.companies.bankLoans.of(0.4682, 2025),
     bankLoansWithMovingRate: estimatedBy(method.loansMovingRate),
+    bankLoansOfSmall: by.companies.bankLoansOfSmall.of(0.4566, 2025),
     loanRate: by.companies.loanRate.ecbMirCompanies.of(0.0367, 2025),
     cash: by.companies.cash.eurostatFinAccounts.of(0.2193, 2024),
     profitsOwnedAbroad: by.companies.profitsOwnedAbroad.of(0.1173, 2023, {
@@ -529,6 +534,20 @@ export const austria = countryModel({
     businessesLeftAfter3: table.companies.businessesLeftAfter3.AUT,
     businessesLeftAfter5: table.companies.businessesLeftAfter5.AUT,
     employersClose: table.companies.employersClose.AUT,
+    employersCloseBySize: withRest(
+      by.companies.employersCloseBySize.of(
+        { '1_4': 0.112, '5_9': 0.01774, '10_plus': 0.005848, all: 0.07839 },
+        2023,
+      ),
+      estimatedBy(method.largeClosingElsewhere),
+    ),
+    staffInClosingBySize: withRest(
+      by.companies.staffInClosingBySize.of(
+        { '1_4': 0.07635, '5_9': 0.01689, '10_plus': 0.001855, all: 0.01316 },
+        2023,
+      ),
+      estimatedBy(method.largeClosingElsewhere),
+    ),
     employersOpen: table.companies.employersOpen.AUT,
     employersLeftAfter1: table.companies.employersLeftAfter1.AUT,
     employersLeftAfter3: table.companies.employersLeftAfter3.AUT,

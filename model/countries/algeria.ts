@@ -416,21 +416,19 @@ export const algeria = countryModel({
     stateDebtAbroadIn: by.abroad.stateDebtAbroadIn.of({ other: 0.8652, EUR: 0.1348, USD: 0 }, 2025),
     countryOwnsAbroadIn: estimatedBy(method.currencySharesFilled),
     countryOwesAbroadIn: estimatedBy(method.currencySharesFilled),
-    agreements: by.abroad.agreements.wtoRta.of(
-      { afcfta: 2019, eu_algeria: 2005, gstp: 1989 },
-      2026,
-      {
+    agreements: joined(
+      by.abroad.agreements.wtoRta.of({ afcfta: 2019, gstp: 1989 }, 2026, {
         at: words(
           'Export of all agreements, sheet 1, RTA ID ',
-          { afcfta: '1086,', eu_algeria: '18,', gstp: '146,' },
+          { afcfta: '1086,', gstp: '146,' },
           ' columns Current signatories, Type and Entry into Force',
         ),
         note: {
           afcfta: 'African Continental Free Trade Area (AfCFTA): free trade in goods.',
-          eu_algeria: 'EU - Algeria: free trade in goods.',
           gstp: 'Global System of Trade Preferences among Developing Countries (GSTP): lower customs on some goods.',
         },
-      },
+      }),
+      by.abroad.agreements.ecTradeAgreements.of({ eu_algeria: 2005 }, 2026),
     ),
   },
 
@@ -500,7 +498,7 @@ export const algeria = countryModel({
   industries: {
     valueAdded: withRest(
       by.industries.valueAdded.unAmaBranches.of({ agri: 0.13584, construction: 0.1332 }, 2024),
-      estimatedBy(method.sectorUn),
+      estimatedBy(method.sectorUn, method.foodFactories),
     ),
     paysEmployees: withRest(
       by.industries.paysEmployees.of(
@@ -559,6 +557,8 @@ export const algeria = countryModel({
     borrowed: estimatedBy(method.fillMedian),
     profitTax: estimatedBy(method.fillMedian),
     newCapitalTax: estimatedBy(method.newCapitalTaxFill),
+    employersCloseBySize: estimatedBy(method.largeClosingElsewhere),
+    staffInClosingBySize: estimatedBy(method.largeClosingElsewhere),
   },
 
   farms: {

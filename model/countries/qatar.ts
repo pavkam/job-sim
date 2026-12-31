@@ -462,7 +462,7 @@ export const qatar = countryModel({
           ),
         },
       ),
-      estimatedBy(method.sectorAccounts),
+      estimatedBy(method.foodFactories, method.sectorAccounts),
     ),
     paysEmployees: withRest(
       by.industries.paysEmployees.of(
@@ -499,40 +499,55 @@ export const qatar = countryModel({
       estimatedBy(method.kindPayGroup),
     ),
     workForThemselves: withRest(
-      by.industries.workForThemselves.of(
-        {
-          agri: 0,
-          mining: 0,
-          utilities: 0,
-          construction: 0.002932,
-          info_comms: 0.005539,
-          real_estate: 0.009159,
-          admin_support: 0.002272,
-          public_admin: 0,
-          education: 0.006595,
-          arts_sport: 0.01365,
-          personal_household: 0,
-        },
-        2024,
-        {
-          at: words(
-            'EMP_TEMP_SEX_STE_ECO_NB_A; sex=SEX_T; STE_AGGREGATE_SLF over SLF and EES, ISIC rev. 4 ',
-            {
-              agri: 'A,',
-              mining: 'B,',
-              utilities: 'D E,',
-              construction: 'F,',
-              info_comms: 'J,',
-              real_estate: 'L,',
-              admin_support: 'N,',
-              public_admin: 'O U,',
-              education: 'P,',
-              arts_sport: 'R,',
-              personal_household: 'S T,',
-            },
-            ' 2024',
-          ),
-        },
+      joined(
+        by.industries.workForThemselves.ilostatStatusKindStatusByRest.of(
+          {
+            agri: 0.004512,
+            mining: 0,
+            utilities: 0,
+            public_admin: 0,
+            personal_household: 0.0001714,
+          },
+          2024,
+          {
+            at: words(
+              'EMP_TEMP_SEX_STE_ECO_NB_A; sex=SEX_T; STE_AGGREGATE_SLF over SLF and EES, ISIC rev. 4 ',
+              {
+                agri: 'A,',
+                mining: 'B,',
+                utilities: 'D E,',
+                public_admin: 'O U,',
+                personal_household: 'S T,',
+              },
+              ' 2024',
+            ),
+          },
+        ),
+        by.industries.workForThemselves.ilostatStatusKind.of(
+          {
+            construction: 0.002932,
+            info_comms: 0.005539,
+            real_estate: 0.009159,
+            admin_support: 0.002272,
+            education: 0.006595,
+            arts_sport: 0.01365,
+          },
+          2024,
+          {
+            at: words(
+              'EMP_TEMP_SEX_STE_ECO_NB_A; sex=SEX_T; STE_AGGREGATE_SLF over SLF and EES, ISIC rev. 4 ',
+              {
+                construction: 'F,',
+                info_comms: 'J,',
+                real_estate: 'L,',
+                admin_support: 'N,',
+                education: 'P,',
+                arts_sport: 'R,',
+              },
+              ' 2024',
+            ),
+          },
+        ),
       ),
       estimatedBy(method.kindPayGroup),
     ),
@@ -567,6 +582,8 @@ export const qatar = countryModel({
     borrowed: estimatedBy(method.fillMedian),
     profitTax: by.companies.profitTax.of(0.1, 2026),
     newCapitalTax: by.companies.newCapitalTax.of(0.04461, 2025),
+    employersCloseBySize: estimatedBy(method.largeClosingElsewhere),
+    staffInClosingBySize: estimatedBy(method.largeClosingElsewhere),
   },
 
   // Households and homes

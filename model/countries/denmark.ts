@@ -52,7 +52,7 @@ export const denmark = countryModel({
       at: 'Eurostat lfsi_long_q, wstatus=UNE_EMP, unit=PC_UNE, s_adj=SA, sex=T, mean of last 4 quarters (quarterly 39.4%)',
     }),
     takePart: by.work.takePart.of(0.65159, 2025),
-    forTheState: estimatedBy(method.fillClusterMedian),
+    forTheState: by.work.forTheState.oecdPeopleBySector.of(0.2724, 2025),
     selfEmployed: by.work.selfEmployed.of(0.073188, 2025),
     informal: by.work.informal.of(0.02217, 2025, {
       at: 'EMP_NIFL_SEX_RT_A; sex=SEX_T; survey BB:3070',
@@ -174,6 +174,7 @@ export const denmark = countryModel({
       },
       2025,
     ),
+    stateByIsic: estimatedBy(method.stateEmploysAccounts),
     byIsic: table.jobs.byIsic.DNK,
     payShare: estimatedBy(method.payShareByGroup),
     gdpShare: estimatedBy(method.gdpShareByGroup),
@@ -550,43 +551,36 @@ export const denmark = countryModel({
     ),
     paysEmployees: table.industries.paysEmployees.DNK,
     workForThemselves: withRest(
-      by.industries.workForThemselves.of(
-        {
-          agri: 0.3826,
-          mining: 0,
-          utilities: 0,
-          construction: 0.1492,
-          info_comms: 0.09796,
-          real_estate: 0.08801,
-          admin_support: 0.1179,
-          public_admin: 0,
-          education: 0.02432,
-          arts_sport: 0.09684,
-          personal_household: 0.1738,
-        },
-        2025,
-        {
-          at: words(
-            'EMP_TEMP_SEX_STE_ECO_NB_A; sex=SEX_T; STE_AGGREGATE_SLF over SLF and EES, ISIC rev. 4 ',
-            {
-              agri: 'A,',
-              mining: 'B,',
-              utilities: 'D E,',
-              construction: 'F,',
-              info_comms: 'J,',
-              real_estate: 'L,',
-              admin_support: 'N,',
-              public_admin: 'O U,',
-              education: 'P,',
-              arts_sport: 'R,',
-              personal_household: 'S,',
-            },
-            ' 2025',
-          ),
-        },
+      joined(
+        by.industries.workForThemselves.ilostatStatusKind.of(
+          {
+            agri: 0.3826,
+            construction: 0.1492,
+            info_comms: 0.09796,
+            real_estate: 0.08801,
+            admin_support: 0.1179,
+            education: 0.02432,
+            arts_sport: 0.09684,
+            personal_household: 0.1738,
+          },
+          2025,
+        ),
+        by.industries.workForThemselves.ilostatStatusKindStatusByRest.of(
+          { mining: 0, utilities: 0.008231, public_admin: 0.006102 },
+          2025,
+          {
+            at: words(
+              'EMP_TEMP_SEX_STE_ECO_NB_A; sex=SEX_T; STE_AGGREGATE_SLF over SLF and EES, ISIC rev. 4 ',
+              { mining: 'B,', utilities: 'D E,', public_admin: 'O U,' },
+              ' 2025',
+            ),
+          },
+        ),
       ),
       estimatedBy(method.kindPayGroup),
     ),
+    peopleInLarge: table.industries.peopleInLarge.DNK,
+    salesOfLarge: table.industries.salesOfLarge.DNK,
     workers: estimatedBy(method.sectorSplitOwn),
     buysFrom: table.industries.buysFrom.DNK,
     soldToHouseholds: table.industries.soldToHouseholds.DNK,
@@ -639,6 +633,20 @@ export const denmark = countryModel({
     businessesLeftAfter3: table.companies.businessesLeftAfter3.DNK,
     businessesLeftAfter5: table.companies.businessesLeftAfter5.DNK,
     employersClose: table.companies.employersClose.DNK,
+    employersCloseBySize: withRest(
+      by.companies.employersCloseBySize.of(
+        { '1_4': 0.09808, '5_9': 0.01956, '10_plus': 0.009433, all: 0.06507 },
+        2023,
+      ),
+      estimatedBy(method.largeClosingElsewhere),
+    ),
+    staffInClosingBySize: withRest(
+      by.companies.staffInClosingBySize.of(
+        { '1_4': 0.07915, '5_9': 0.01894, '10_plus': 0.004547, all: 0.01197 },
+        2023,
+      ),
+      estimatedBy(method.largeClosingElsewhere),
+    ),
     employersOpen: table.companies.employersOpen.DNK,
     employersLeftAfter1: table.companies.employersLeftAfter1.DNK,
     employersLeftAfter3: table.companies.employersLeftAfter3.DNK,

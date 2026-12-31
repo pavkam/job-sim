@@ -126,6 +126,33 @@ describe('what a script of research puts into model/', () => {
     await expect(kept(changed(), byHand)).rejects.toThrow('Nothing was written');
   });
 
+  it('keeps a range of ours beside its estimate, and takes it away with it', async () => {
+    const ofMethod = (row: Cells) =>
+      row.indicator === 'child_care_paid_by_state' && row.method_id === 'm_child_care_europe';
+    const facts = rows.facts!.map(({ cells }) => cells).filter(ofMethod);
+    const germany = facts.find(({ iso3 }) => iso3 === 'DEU')!;
+    const range = {
+      ...{ iso3: 'DEU', indicator: germany.indicator!, category: '' },
+      ...{ low: '0.5', high: '0.9', locator: 'With and without the money for preschool' },
+    };
+    const own = { by: 'someone', mine: ofMethod };
+    const after = rowsAfter(rows, { ...own, facts, errors: [range] });
+    const files = await changesOf(rows, after, tools, read);
+    expect([...files.values()].join()).toContain(
+      ".between({ low: 0.5, high: 0.9 }, 'With and without the money for preschool')",
+    );
+    const isOurs = ({ cells }: Row) => cells.covers === '' && ofMethod({ ...germany, ...cells });
+    expect(after.errors!.filter(isOurs)).toHaveLength(1);
+    // The numbers given again without a word about the range leave it alone.
+    expect(rowsAfter(after, { ...own, facts }).errors!.filter(isOurs)).toHaveLength(1);
+    const without = facts.filter(({ iso3 }) => iso3 !== 'DEU');
+    expect(rowsAfter(after, { ...own, facts: without }).errors!.filter(isOurs)).toEqual([]);
+    const published = facts.map(cells =>
+      cells === germany ? { ...cells, quality: 'measured' } : cells,
+    );
+    expect(rowsAfter(after, { ...own, facts: published }).errors!.filter(isOurs)).toEqual([]);
+  });
+
   it('takes a number away with its checks', async () => {
     const changes = await kept(rates.filter(({ iso3 }) => iso3 !== 'BRA'));
     expect([...changes.keys()].sort()).toEqual(['model/checks/work/unemployed.ts', BRAZIL]);

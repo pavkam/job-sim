@@ -4,6 +4,7 @@ import type { Run } from '../../contract';
 import type { StaysHome } from './careBought';
 import type { Currency } from './currency';
 import type { Earnings } from './earnings';
+import type { PayEnd } from './kindPayNow';
 import type { BankAbroad, MoneyTold } from './money';
 import type { Closes } from './parts/ends';
 import type { Away, TradeMoved } from './pull';
@@ -52,8 +53,13 @@ export interface Simulation {
   finish(until?: number): Run;
   /** What people earn, of the months that are done. Apart from the run, because it takes time that a world of countries doesn't have. */
   earn(run: Run): Run['earn'];
-  /** Who looks for work in each month, by their old group, and the places filled in it. Index 0 stays empty. */
-  market(): { readonly seeking: readonly Float64Array[]; readonly filled: readonly Float64Array[] };
+  /**
+   * By group and month, index 0 stays empty: who looks for work, by their old group, and the places filled. Then who came into a group from
+   * the pool of others, less who left it: as the run moved them, and as pay by kind of work counted on.
+   */
+  market(): Readonly<
+    Record<'seeking' | 'filled' | 'cameIn' | 'cameInByPay', readonly Float64Array[]>
+  >;
   /** For proofs: who is counted there in a month. */
   earnKinds(run: Run, month: number): ReturnType<Earnings['kinds']>;
 }
@@ -128,6 +134,11 @@ export interface NewRules {
    * customers bring as few people as fewer customers cost, and the rest of them wait for good. Not together with `closing` yet.
    */
   readonly hiring?: 'where customers wait';
+  /**
+   * What each kind of work pays: what a new job there is worth to who takes it and to who offers it, and who else looks for it
+   * (kindPayNow.ts), in place of one curve for all by how many are out of work. The ends of what theory leaves open come from outside.
+   */
+  readonly payOfWork?: PayEnd;
   /**
    * How many places in child care are wanted: a child needs one while all its parents work (careBought.ts). No fact says how many children
    * stay at home with a parent who lost the job, so there are two ends. Only where a country has every fact, which the run tells.

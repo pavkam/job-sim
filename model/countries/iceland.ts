@@ -55,6 +55,10 @@ export const iceland = countryModel({
     findWorkInAMonth: by.work.findWorkInAMonth.of(0.1398, 2026, {
       at: 'Eurostat lfsi_long_q, wstatus=UNE_EMP, unit=PC_UNE, s_adj=SA, sex=T, mean of last 4 quarters (quarterly 36.3%)',
     }),
+    placeStaysEmpty: by.work.placeStaysEmpty.of(1.49, 2026, {
+      at: 'jvs_q_r21, JOBVAC, NACE A-T, NSA, over lfsi_sta_q, THS, Y15-74, NSA, divided by 3; mean of 30 quarters, 2019 to 2026',
+      note: '0.896 months in 2020, the shortest year, and 2.05 in 2022, the longest. Open places in all kinds of business.',
+    }),
     takePart: by.work.takePart.of(0.77005, 2025),
     forTheState: estimatedBy(method.fillClusterMedian),
     selfEmployed: by.work.selfEmployed.of(0.159866, 2025),
@@ -181,6 +185,7 @@ export const iceland = countryModel({
       },
       2025,
     ),
+    stateByIsic: estimatedBy(method.stateEmploysAccounts),
     byIsic: table.jobs.byIsic.ISL,
     payShare: estimatedBy(method.payShareByGroup),
     gdpShare: estimatedBy(method.gdpShareByGroup),
@@ -611,45 +616,36 @@ export const iceland = countryModel({
     paysEmployees: withRest(table.industries.paysEmployees.ISL, estimatedBy(method.kindPayGroup)),
     workForThemselves: withRest(
       joined(
-        by.industries.workForThemselves.of(
+        by.industries.workForThemselves.ilostatStatusKind.of(
           {
             agri: 0.3984,
-            utilities: 0,
             construction: 0.2873,
             info_comms: 0.1328,
             real_estate: 0.3777,
             admin_support: 0.1676,
-            public_admin: 0,
             education: 0.02296,
             arts_sport: 0.181,
             personal_household: 0.2114,
           },
           2025,
+        ),
+        by.industries.workForThemselves.ilostatStatusKindStatusByRest.of({ mining: 0 }, 2021),
+        by.industries.workForThemselves.ilostatStatusKindStatusByRest.of(
+          { utilities: 0.03078, public_admin: 0.01227 },
+          2025,
           {
             at: words(
               'EMP_TEMP_SEX_STE_ECO_NB_A; sex=SEX_T; STE_AGGREGATE_SLF over SLF and EES, ISIC rev. 4 ',
-              {
-                agri: 'A,',
-                utilities: 'D E,',
-                construction: 'F,',
-                info_comms: 'J,',
-                real_estate: 'L,',
-                admin_support: 'N,',
-                public_admin: 'O,',
-                education: 'P,',
-                arts_sport: 'R,',
-                personal_household: 'S,',
-              },
+              { utilities: 'D E,', public_admin: 'O,' },
               ' 2025',
             ),
           },
         ),
-        by.industries.workForThemselves.of({ mining: 0 }, 2021, {
-          at: 'EMP_TEMP_SEX_STE_ECO_NB_A; sex=SEX_T; STE_AGGREGATE_SLF over SLF and EES, ISIC rev. 4 B, 2021',
-        }),
       ),
       estimatedBy(method.kindPayGroup),
     ),
+    peopleInLarge: table.industries.peopleInLarge.ISL,
+    salesOfLarge: table.industries.salesOfLarge.ISL,
     workers: estimatedBy(method.sectorSplitOwn),
     soldToHouseholds: estimatedBy(method.fillMedian),
     childCareByState: estimatedBy(method.childCareEurope),
@@ -710,6 +706,20 @@ export const iceland = countryModel({
       2019,
     ),
     employersClose: table.companies.employersClose.ISL,
+    employersCloseBySize: withRest(
+      by.companies.employersCloseBySize.of(
+        { '1_4': 0.1478, '5_9': 0.01988, '10_plus': 0.01084, all: 0.1236 },
+        2023,
+      ),
+      estimatedBy(method.largeClosingElsewhere),
+    ),
+    staffInClosingBySize: withRest(
+      by.companies.staffInClosingBySize.of(
+        { '1_4': 0.1183, '5_9': 0.01887, '10_plus': 0.004185, all: 0.02663 },
+        2023,
+      ),
+      estimatedBy(method.largeClosingElsewhere),
+    ),
     employersOpen: table.companies.employersOpen.ISL,
     employersLeftAfter1: table.companies.employersLeftAfter1.ISL,
     employersLeftAfter3: table.companies.employersLeftAfter3.ISL,

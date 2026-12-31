@@ -72,8 +72,11 @@ export const northMacedonia = countryModel({
     findWorkInAMonth: by.work.findWorkInAMonth.of(0.0229, 2026, {
       at: 'Eurostat lfsi_long_q, wstatus=UNE_EMP, unit=PC_UNE, s_adj=SA, sex=T, mean of last 4 quarters (quarterly 6.7%)',
     }),
+    placeStaysEmpty: by.work.placeStaysEmpty.of(1.18, 2026, {
+      note: '0.728 months in 2016, the shortest year, and 2.32 in 2026, the longest. Open places in all kinds of business.',
+    }),
     takePart: by.work.takePart.of(0.5193, 2025),
-    forTheState: by.work.forTheState.of(0.234031, 2025, {
+    forTheState: by.work.forTheState.workSurveys.of(0.234031, 2025, {
       at: 'EMP_TEMP_SEX_AGE_INS_NB_A; sex=SEX_T; survey BA:501',
     }),
     selfEmployed: by.work.selfEmployed.of(0.180717, 2025),
@@ -421,42 +424,40 @@ export const northMacedonia = countryModel({
     ),
     countryOwnsAbroadIn: estimatedBy(method.currencySharesFilled),
     countryOwesAbroadIn: estimatedBy(method.currencySharesFilled),
-    agreements: by.abroad.agreements.wtoRta.of(
-      {
-        cefta: 2007,
-        efta_north_macedonia: 2002,
-        eu_north_macedonia: 2001,
-        turkey_north_macedonia: 2000,
-        uk_north_macedonia: 2021,
-        ukraine_north_macedonia: 2001,
-      },
-      2026,
-      {
-        at: words(
-          'Export of all agreements, sheet 1, RTA ID ',
-          {
-            cefta: '4,',
-            efta_north_macedonia: '88,',
-            eu_north_macedonia: '77,',
-            turkey_north_macedonia: '89,',
-            uk_north_macedonia: '1126,',
-            ukraine_north_macedonia: '573,',
-          },
-          ' columns Current signatories, Type and Entry into Force',
-        ),
-        note: words(
-          '',
-          {
-            cefta: 'Central European Free Trade Agreement (CEFTA) 2006:',
-            efta_north_macedonia: 'EFTA - North Macedonia:',
-            eu_north_macedonia: 'EU - North Macedonia:',
-            turkey_north_macedonia: 'Türkiye - North Macedonia:',
-            uk_north_macedonia: 'United Kingdom - North Macedonia:',
-            ukraine_north_macedonia: 'Ukraine - North Macedonia:',
-          },
-          ' free trade in goods.',
-        ),
-      },
+    agreements: joined(
+      by.abroad.agreements.wtoRta.of(
+        {
+          cefta: 2007,
+          efta_north_macedonia: 2002,
+          turkey_north_macedonia: 2000,
+          ukraine_north_macedonia: 2001,
+        },
+        2026,
+        {
+          at: words(
+            'Export of all agreements, sheet 1, RTA ID ',
+            {
+              cefta: '4,',
+              efta_north_macedonia: '88,',
+              turkey_north_macedonia: '89,',
+              ukraine_north_macedonia: '573,',
+            },
+            ' columns Current signatories, Type and Entry into Force',
+          ),
+          note: words(
+            '',
+            {
+              cefta: 'Central European Free Trade Agreement (CEFTA) 2006:',
+              efta_north_macedonia: 'EFTA - North Macedonia:',
+              turkey_north_macedonia: 'Türkiye - North Macedonia:',
+              ukraine_north_macedonia: 'Ukraine - North Macedonia:',
+            },
+            ' free trade in goods.',
+          ),
+        },
+      ),
+      by.abroad.agreements.ecTradeAgreements.of({ eu_north_macedonia: 2004 }, 2026),
+      by.abroad.agreements.ukPreferentialTariffs.of({ uk_north_macedonia: 2021 }, 2026),
     ),
   },
 
@@ -605,6 +606,8 @@ export const northMacedonia = countryModel({
       table.industries.workForThemselves.MKD,
       estimatedBy(method.kindPayGroup),
     ),
+    peopleInLarge: table.industries.peopleInLarge.MKD,
+    salesOfLarge: table.industries.salesOfLarge.MKD,
     workers: estimatedBy(method.sectorSplitOwn),
     buysFrom: table.industries.buysFrom.MKD,
     soldToHouseholds: table.industries.soldToHouseholds.MKD,
@@ -652,6 +655,20 @@ export const northMacedonia = countryModel({
     businessesLeftAfter3: table.companies.businessesLeftAfter3.MKD,
     businessesLeftAfter5: table.companies.businessesLeftAfter5.MKD,
     employersClose: table.companies.employersClose.MKD,
+    employersCloseBySize: withRest(
+      by.companies.employersCloseBySize.of(
+        { '1_4': 0.06799, '5_9': 0.01329, '10_plus': 0.008369, all: 0.05667 },
+        2023,
+      ),
+      estimatedBy(method.largeClosingElsewhere),
+    ),
+    staffInClosingBySize: withRest(
+      by.companies.staffInClosingBySize.of(
+        { '1_4': 0.05225, '5_9': 0.01292, '10_plus': 0.004463, all: 0.01623 },
+        2023,
+      ),
+      estimatedBy(method.largeClosingElsewhere),
+    ),
     employersOpen: table.companies.employersOpen.MKD,
     employersLeftAfter1: table.companies.employersLeftAfter1.MKD,
     employersLeftAfter3: by.companies.employersLeftAfter3.of(

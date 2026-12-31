@@ -66,6 +66,7 @@ const columns5 = [
   'mfg_elec_veh',
   'transport',
   'prof_other',
+  'social_care',
 ] as const;
 const columns6 = [
   'mfg_food',
@@ -116,6 +117,15 @@ const columns10 = [
   'mfg_process',
   'mfg_metal',
   'mfg_elec_veh',
+  'transport',
+  'prof_other',
+] as const;
+const columns11 = [
+  'mfg_food',
+  'mfg_light',
+  'mfg_process',
+  'mfg_metal',
+  'mfg_elec_veh',
   'wholesale',
   'retail',
   'transport',
@@ -127,7 +137,7 @@ const columns10 = [
   'health',
   'social_care',
 ] as const;
-const columns11 = [
+const columns12 = [
   'mfg_food',
   'mfg_light',
   'mfg_process',
@@ -139,25 +149,12 @@ const columns11 = [
   'prof_other',
   'social_care',
 ] as const;
-const columns12 = [
-  'mfg_food',
-  'mfg_light',
-  'mfg_process',
-  'mfg_metal',
-  'mfg_elec_veh',
-  'logistics',
-  'banking',
-  'insurance',
-  'prof_other',
-  'social_care',
-] as const;
 const columns13 = [
   'mfg_food',
   'mfg_light',
   'mfg_process',
   'mfg_metal',
   'mfg_elec_veh',
-  'transport',
   'logistics',
   'banking',
   'insurance',
@@ -170,8 +167,12 @@ const columns14 = [
   'mfg_process',
   'mfg_metal',
   'mfg_elec_veh',
+  'transport',
   'logistics',
+  'banking',
+  'insurance',
   'prof_other',
+  'social_care',
 ] as const;
 const columns15 = [
   'mfg_process',
@@ -418,11 +419,24 @@ const columns38 = [
   'mfg_process',
   'mfg_metal',
   'mfg_elec_veh',
+  'wholesale',
+  'transport',
   'logistics',
+  'banking',
   'prof_other',
   'social_care',
 ] as const;
 const columns39 = [
+  'mfg_food',
+  'mfg_light',
+  'mfg_process',
+  'mfg_metal',
+  'mfg_elec_veh',
+  'logistics',
+  'prof_other',
+  'social_care',
+] as const;
+const columns40 = [
   'mfg_food',
   'mfg_light',
   'mfg_process',
@@ -475,18 +489,18 @@ const listOurFill = guesses(
 
 const europeAndCentralAsiaUpperMiddleIncome = listOurFill.of(
   row(INDUSTRIES)([
-    0.8671, 0, 0.07129, 0.1117, 0.07992, 0.1237, 0.03274, 0.005382, 0.2624, 0.09959, 0.2019, 0.1225,
-    0.04818, 0.08127, 0.08979, 0.06292, 0.008838, 0, 0.1571, 0.2838, 0.1886, 0.07631, 0, 0.01815,
-    0.02521, 0, 0.08204, 0.3834,
+    0.8723, 0.01406, 0.07129, 0.1117, 0.07992, 0.1275, 0.03398, 0.01912, 0.2624, 0.09959, 0.2019,
+    0.1225, 0.04757, 0.09263, 0.1418, 0.09094, 0.006113, 0, 0.1235, 0.2283, 0.1711, 0.08939, 0,
+    0.01815, 0.02521, 0.01525, 0.07902, 0.3829,
   ]),
   2026,
   { at: 'Median of 11 countries: Europe and Central Asia, Upper-middle income' },
 );
 const highIncome = listOurFill.of(
   row(INDUSTRIES)([
-    0.4619, 0, 0.07007, 0.0829, 0.06243, 0.07007, 0.05673, 0.002834, 0.2305, 0.107, 0.128, 0.1227,
-    0.08623, 0.09325, 0.1281, 0.1084, 0.03795, 0.01175, 0.2446, 0.2499, 0.2491, 0.1198, 0, 0.03823,
-    0.06405, 0.05302, 0.205, 0.3165,
+    0.4619, 0.02711, 0.07007, 0.08425, 0.06452, 0.07501, 0.05811, 0.02824, 0.2305, 0.1134, 0.128,
+    0.1277, 0.08922, 0.1072, 0.1338, 0.117, 0.04751, 0.03848, 0.2515, 0.2499, 0.2491, 0.1245,
+    0.002865, 0.04085, 0.06405, 0.07101, 0.205, 0.3165,
   ]),
   2026,
   {
@@ -504,9 +518,9 @@ const highIncome = listOurFill.of(
 );
 const americasHighIncome = listOurFill.of(
   row(INDUSTRIES)([
-    0.4619, 0.05603, 0.2153, 0.282, 0.1651, 0.3392, 0.1657, 0.01533, 0.3336, 0.119, 0.3372, 0.3781,
-    0.1712, 0.05314, 0.3606, 0.1578, 0.03115, 0, 0.1197, 0.2659, 0.3313, 0.1947, 0.004796, 0.03435,
-    0.06275, 0.08572, 0.2672, 0.3837,
+    0.4619, 0.05778, 0.2153, 0.282, 0.1651, 0.3432, 0.1657, 0.03455, 0.3344, 0.119, 0.3372, 0.379,
+    0.1712, 0.05314, 0.3606, 0.1578, 0.03247, 0.03678, 0.2084, 0.2659, 0.3313, 0.2018, 0.004796,
+    0.03435, 0.06275, 0.1125, 0.269, 0.3837,
   ]),
   2026,
   {
@@ -519,9 +533,9 @@ const americasHighIncome = listOurFill.of(
 );
 const asiaAndThePacificUpperMiddleIncome = listOurFill.of(
   row(INDUSTRIES)([
-    0.779, 0.04864, 0.2797, 0.3377, 0.1805, 0.3039, 0.1463, 0.03976, 0.1423, 0.2914, 0.5689, 0.4794,
-    0.09401, 0.1057, 0.3268, 0.06053, 0.04134, 0, 0.3726, 0.1396, 0.2241, 0.1473, 0, 0.02886,
-    0.0301, 0, 0.2357, 0.3059,
+    0.779, 0.05124, 0.2797, 0.3377, 0.1835, 0.3039, 0.1722, 0.04498, 0.1423, 0.2914, 0.5689, 0.4857,
+    0.09401, 0.1172, 0.3268, 0.0701, 0.04134, 0.02439, 0.3726, 0.1549, 0.249, 0.1473, 0.0007404,
+    0.02886, 0.03602, 0.07475, 0.2508, 0.3055,
   ]),
   2026,
   {
@@ -534,9 +548,9 @@ const asiaAndThePacificUpperMiddleIncome = listOurFill.of(
 );
 const africaLowerMiddleIncome = listOurFill.of(
   row(INDUSTRIES)([
-    0.8874, 0.4432, 0.6041, 0.6165, 0.5665, 0.507, 0.6041, 0.2337, 0.408, 0.6891, 0.834, 0.3824,
-    0.3744, 0.01926, 0.6388, 0.2007, 0.1577, 0, 0.3891, 0, 0.2938, 0.09311, 0, 0.04646, 0.09406, 0,
-    0.3774, 0.4932,
+    0.8869, 0.4432, 0.6041, 0.6165, 0.5665, 0.5262, 0.6041, 0.2337, 0.408, 0.6891, 0.834, 0.3824,
+    0.3744, 0.07882, 0.6388, 0.228, 0.1668, 0, 0.3891, 0.09448, 0.3119, 0.09889, 0.01749, 0.04646,
+    0.09406, 0.1512, 0.3774, 0.4932,
   ]),
   2026,
   {
@@ -554,9 +568,9 @@ const africaLowerMiddleIncome = listOurFill.of(
 );
 const americasUpperMiddleIncome = listOurFill.of(
   row(INDUSTRIES)([
-    0.558, 0.06946, 0.3377, 0.4074, 0.1356, 0.3617, 0.102, 0.08639, 0.235, 0.2093, 0.5015, 0.4648,
-    0.328, 0.02288, 0.4475, 0.1836, 0.04205, 0.03261, 0.2954, 0.4344, 0.3917, 0.1542, 0.001678,
-    0.03728, 0.1565, 0.06617, 0.305, 0.3508,
+    0.558, 0.08359, 0.3378, 0.4074, 0.1356, 0.3617, 0.1148, 0.1083, 0.2378, 0.2093, 0.5015, 0.4654,
+    0.328, 0.05463, 0.4475, 0.1836, 0.05571, 0.06664, 0.2954, 0.4344, 0.398, 0.1559, 0.00422,
+    0.04486, 0.1565, 0.07763, 0.305, 0.3508,
   ]),
   2026,
   {
@@ -573,8 +587,9 @@ const americasUpperMiddleIncome = listOurFill.of(
 );
 const africaUpperMiddleIncome = listOurFill.of(
   row(INDUSTRIES)([
-    0.8089, 0.2281, 0.4743, 0.4743, 0.4743, 0.4743, 0.4743, 0, 0.433, 0.164, 0.6235, 0.3464, 0.2653,
-    0, 0.4414, 0, 0, 0, 0, 0, 0.2446, 0.06565, 0, 0.02533, 0.07947, 0.05756, 0.09682, 0.2784,
+    0.8089, 0.2281, 0.4743, 0.4743, 0.4743, 0.4743, 0.4743, 0.1104, 0.4336, 0.164, 0.6235, 0.3464,
+    0.2653, 0.05353, 0.4414, 0.1006, 0.03909, 0.01724, 0.2542, 0.1638, 0.2446, 0.06565, 0.004089,
+    0.02533, 0.07947, 0.08052, 0.09483, 0.2823,
   ]),
   2026,
   {
@@ -587,17 +602,17 @@ const africaUpperMiddleIncome = listOurFill.of(
 );
 const asiaAndThePacificHighIncome = listOurFill.of(
   row(INDUSTRIES)([
-    0.4571, 0, 0.07348, 0.1017, 0.06795, 0.09601, 0.05086, 0, 0.08286, 0.07638, 0.1533, 0.1667,
-    0.07277, 0.03581, 0.1311, 0.0819, 0.005876, 0.005876, 0.2368, 0.164, 0.1353, 0.06453, 0,
-    0.04138, 0.05199, 0.02479, 0.1213, 0.1858,
+    0.4582, 0.01227, 0.07499, 0.1032, 0.06946, 0.1125, 0.063, 0.02013, 0.115, 0.123, 0.1533, 0.1667,
+    0.09838, 0.05513, 0.1357, 0.0819, 0.05524, 0.01363, 0.2368, 0.1766, 0.1692, 0.091, 0.006109,
+    0.04138, 0.05199, 0.06254, 0.1213, 0.1858,
   ]),
   2026,
 );
 const lowerMiddleIncome = listOurFill.of(
   row(INDUSTRIES)([
-    0.8517, 0.2352, 0.5265, 0.5162, 0.4698, 0.4911, 0.4332, 0.1481, 0.3217, 0.6208, 0.8113, 0.5069,
-    0.2437, 0.1058, 0.6388, 0.1201, 0.0812, 0, 0.4753, 0.1414, 0.2938, 0.129, 0.004059, 0.04277,
-    0.1225, 0.05671, 0.3532, 0.4086,
+    0.8591, 0.2359, 0.5742, 0.5162, 0.4698, 0.5028, 0.4471, 0.1802, 0.3278, 0.6185, 0.8113, 0.5079,
+    0.2822, 0.1523, 0.6248, 0.1772, 0.09129, 0.004946, 0.3891, 0.1613, 0.3119, 0.1474, 0.008045,
+    0.04214, 0.1225, 0.1157, 0.3532, 0.3753,
   ]),
   2026,
   {
@@ -615,9 +630,9 @@ const lowerMiddleIncome = listOurFill.of(
 );
 const asiaAndThePacificLowerMiddleIncome = listOurFill.of(
   row(INDUSTRIES)([
-    0.8591, 0.1109, 0.4562, 0.4937, 0.4299, 0.4837, 0.2146, 0.06077, 0.1059, 0.623, 0.8175, 0.5351,
-    0.1655, 0.1645, 0.6836, 0.09407, 0.0812, 0, 0.6105, 0.3388, 0.2856, 0.153, 0.002376, 0.05059,
-    0.1274, 0.06818, 0.356, 0.4086,
+    0.8773, 0.1535, 0.5101, 0.4937, 0.4299, 0.5133, 0.219, 0.1331, 0.1059, 0.6185, 0.8175, 0.5351,
+    0.1655, 0.2276, 0.6435, 0.1772, 0.09129, 0, 0.4246, 0.2405, 0.2881, 0.1562, 0.00522, 0.02693,
+    0.1274, 0.08047, 0.356, 0.3319,
   ]),
   2026,
   {
@@ -647,7 +662,7 @@ export const workForThemselves = {
         }),
       },
     ),
-    listOurFill.of({ utilities: 0.2738, legal_account: 0, prof_other: 0.2841 }, 2026, {
+    listOurFill.of({ utilities: 0.2683, legal_account: 0.109, prof_other: 0.2667 }, 2026, {
       at: words('Median of ', { utilities: '16', rest: '17' }, ' countries: Low income'),
     }),
     listIlostatStatusKind.of({ banking: 0.414, insurance: 0.414 }, 2017, {
@@ -716,7 +731,7 @@ export const workForThemselves = {
         }),
       },
     ),
-    listOurFill.of({ real_estate: 0.5661 }, 2026, {
+    listOurFill.of({ real_estate: 0.5137 }, 2026, {
       at: 'Median of 14 countries: Africa, Low income',
     }),
   ),
@@ -745,17 +760,18 @@ export const workForThemselves = {
     },
   ),
   BFA: listIlostatStatusKind.of(
-    row(columns5)([0.7958, 0.7958, 0.7958, 0.7958, 0.7958, 0.327, 0.1742]),
+    row(columns5)([0.7958, 0.7958, 0.7958, 0.7958, 0.7958, 0.327, 0.1742, 0.2353]),
     2023,
     {
       at: words(
         'EMP_TEMP_SEX_STE_ECO_NB_A; sex=SEX_T; STE_AGGREGATE_SLF over SLF and EES, ISIC rev. 4 ',
-        { transport: 'H,', prof_other: 'M,', rest: 'C,' },
+        { transport: 'H,', prof_other: 'M,', social_care: 'Q,', rest: 'C,' },
         ' 2023',
       ),
       note: words('Published only for a wider group: ', {
         transport: 'H',
         prof_other: 'M',
+        social_care: 'Q',
         rest: 'C',
       }),
     },
@@ -787,8 +803,8 @@ export const workForThemselves = {
   BLZ: joined(
     listIlostatStatusKind.of(
       row(columns7)([
-        0.4457, 0.4457, 0.4457, 0.4457, 0.4457, 0.4664, 0.4664, 0.1777, 0.1777, 0, 0, 0.2408,
-        0.2408,
+        0.4457, 0.4457, 0.4457, 0.4457, 0.4457, 0.4664, 0.4664, 0.1777, 0.1777, 0.02868, 0.02868,
+        0.2408, 0.2408,
       ]),
       2019,
       {
@@ -806,14 +822,15 @@ export const workForThemselves = {
         note: words('Published only for a wider group: ', {
           'wholesale retail': 'G',
           'transport logistics': 'H',
-          'banking insurance': 'K',
+          'banking insurance':
+            'K. So few are in one of the two that the survey leaves the number out. It is the total less the others',
           'health social_care': 'Q',
           rest: 'C',
         }),
       },
     ),
     listOurFill.of(
-      row(columns8)([0.08639, 0.02288, 0.4475, 0.1836, 0.4344, 0.3917, 0.03728, 0.305, 0.3508]),
+      row(columns8)([0.1083, 0.05463, 0.4475, 0.1836, 0.4344, 0.398, 0.04486, 0.305, 0.3508]),
       2026,
       { at: 'Median of 13 countries: Americas, Upper-middle income' },
     ),
@@ -849,7 +866,7 @@ export const workForThemselves = {
     },
   ),
   BTN: listIlostatStatusKind.of(
-    row(columns5)([0.4562, 0.4562, 0.4562, 0.4562, 0.4562, 0.6947, 0.1101]),
+    row(columns10)([0.4562, 0.4562, 0.4562, 0.4562, 0.4562, 0.6947, 0.1101]),
     2025,
     {
       at: words(
@@ -865,7 +882,7 @@ export const workForThemselves = {
     },
   ),
   BWA: listIlostatStatusKind.of(
-    row(columns5)([0.3947, 0.3947, 0.3947, 0.3947, 0.3947, 0.3464, 0.2446]),
+    row(columns10)([0.3947, 0.3947, 0.3947, 0.3947, 0.3947, 0.3464, 0.2446]),
     2024,
     {
       at: words(
@@ -913,12 +930,12 @@ export const workForThemselves = {
     ),
     listIlostatStatusKind.of({ prof_other: 0.293 }, 2019, {
       at: 'EMP_TEMP_SEX_STE_ECO_NB_A; sex=SEX_T; STE_AGGREGATE_SLF over SLF and EES, ISIC rev. 4 M, 2019',
-      note: note.sectorSelfEmployedShare6,
+      note: note.sectorSelfEmployedShare7,
     }),
   ),
   CMR: joined(
     listIlostatStatusKind.of(
-      row(columns10)([
+      row(columns11)([
         0.6414, 0.6414, 0.6414, 0.6414, 0.6414, 0.7651, 0.7651, 0.5254, 0.5254, 0.7376, 0.7376,
         0.07965, 0.07965, 0.1617, 0.1617,
       ]),
@@ -947,7 +964,7 @@ export const workForThemselves = {
       },
     ),
     listOurFill.of(
-      { legal_account: 0, prof_other: 0.2938, admin_support: 0.09311, arts_sport: 0.3774 },
+      { legal_account: 0.09448, prof_other: 0.3119, admin_support: 0.09889, arts_sport: 0.3774 },
       2026,
       {
         at: words(
@@ -960,9 +977,9 @@ export const workForThemselves = {
   ),
   COD: listOurFill.of(
     row(INDUSTRIES)([
-      0.932, 0.5881, 0.6534, 0.6724, 0.6724, 0.6444, 0.6444, 0.2738, 0.3389, 0.7462, 0.8657, 0.4299,
-      0.251, 0.1048, 0.7715, 0.1549, 0.01211, 0, 0.5661, 0, 0.2841, 0.04951, 0, 0.05041, 0.1398,
-      0.0962, 0.3402, 0.5374,
+      0.932, 0.5881, 0.6534, 0.6724, 0.6724, 0.6444, 0.6444, 0.2683, 0.3389, 0.7462, 0.8729, 0.4422,
+      0.3212, 0.2005, 0.7715, 0.1875, 0.1053, 0.0107, 0.5137, 0.109, 0.2667, 0.07216, 0.0245,
+      0.05041, 0.1398, 0.1032, 0.3418, 0.5086,
     ]),
     2026,
     {
@@ -976,7 +993,7 @@ export const workForThemselves = {
   COG: africaLowerMiddleIncome,
   COM: joined(
     listIlostatStatusKind.of(
-      row(columns11)([0.8421, 0.8421, 0.8421, 0.8421, 0.8421, 0.2629, 0.5123, 0, 0, 0.1512]),
+      row(columns12)([0.8421, 0.8421, 0.8421, 0.8421, 0.8421, 0.2629, 0.5123, 0, 0, 0.1512]),
       2021,
       {
         at: words(
@@ -993,22 +1010,37 @@ export const workForThemselves = {
         note: words('Published only for a wider group: ', {
           logistics: 'H',
           food_service: 'I',
-          'legal_account prof_other': 'M',
+          'legal_account prof_other':
+            'M. So few are in one of the two that the survey leaves the number out. It is the total less the others',
           social_care: 'Q',
           rest: 'C',
         }),
       },
     ),
-    listOurFill.of({ admin_support: 0.09311 }, 2026, {
+    listOurFill.of({ admin_support: 0.09889 }, 2026, {
       at: 'Median of 19 countries: Africa, Lower-middle income',
     }),
   ),
   CPV: listIlostatStatusKind.of(
     row(columns3)([
-      0.4743, 0.4743, 0.4743, 0.4743, 0.4743, 0.6235, 0.6235, 0.2653, 0.2653, 0.05353, 0.05353, 0,
-      0, 0, 0, 0, 0,
+      0.4743, 0.4743, 0.4743, 0.4743, 0.4743, 0.6235, 0.6235, 0.2653, 0.2653, 0.05353, 0.05353,
+      0.06506, 0.06506, 0.1648, 0.1648, 0, 0,
     ]),
     2015,
+    {
+      note: words('Published only for a wider group: ', {
+        'wholesale retail': 'G',
+        'transport logistics': 'H',
+        'hotels food_service': 'I',
+        'banking insurance':
+          'K. So few are in one of the two that the survey leaves the number out. It is the total less the others',
+        'legal_account prof_other':
+          'M. So few are in one of the two that the survey leaves the number out. It is the total less the others',
+        'health social_care':
+          'Q. So few are in one of the two that the survey leaves the number out. It is the total less the others',
+        rest: 'C',
+      }),
+    },
   ),
   CUB: americasUpperMiddleIncome,
   CYP: listIlostatStatusKind.of({ mfg_food: 0.09642, mfg_process: 0.09642 }, 2025, {
@@ -1023,7 +1055,7 @@ export const workForThemselves = {
     2025,
   ),
   DJI: listIlostatStatusKind.of(
-    row(columns12)([0.4262, 0.4262, 0.4262, 0.4262, 0.4262, 0.1485, 0, 0, 0, 0]),
+    row(columns13)([0.4262, 0.4262, 0.4262, 0.4262, 0.4262, 0.1485, 0.08908, 0.08908, 0.006791, 0]),
     2025,
     {
       at: words(
@@ -1039,9 +1071,12 @@ export const workForThemselves = {
       ),
       note: words('Published only for a wider group: ', {
         logistics: 'H',
-        'banking insurance': 'K',
-        prof_other: 'M',
-        social_care: 'Q',
+        'banking insurance':
+          'K. So few are in one of the two that the survey leaves the number out. It is the total less the others',
+        prof_other:
+          'M. So few are in one of the two that the survey leaves the number out. It is the total less the others',
+        social_care:
+          'Q. So few are in one of the two that the survey leaves the number out. It is the total less the others',
         rest: 'C',
       }),
     },
@@ -1064,9 +1099,22 @@ export const workForThemselves = {
   EST: listIlostatStatusKind.of(
     row(columns3)([
       0.05485, 0.05485, 0.05485, 0.05485, 0.05485, 0.093, 0.093, 0.1401, 0.1401, 0.06512, 0.06512,
-      0, 0, 0.2864, 0.2864, 0, 0,
+      0.0417, 0.0417, 0.2864, 0.2864, 0.03072, 0.03072,
     ]),
     2025,
+    {
+      note: words('Published only for a wider group: ', {
+        'wholesale retail': 'G',
+        'transport logistics': 'H',
+        'hotels food_service': 'I',
+        'banking insurance':
+          'K. So few are in one of the two that the survey leaves the number out. It is the total less the others',
+        'legal_account prof_other': 'M',
+        'health social_care':
+          'Q. So few are in one of the two that the survey leaves the number out. It is the total less the others',
+        rest: 'C',
+      }),
+    },
   ),
   ETH: listIlostatStatusKind.of({ mfg_process: 0.674, transport: 0.5724 }, 2021, {
     at: words(
@@ -1102,7 +1150,9 @@ export const workForThemselves = {
     },
   ),
   GAB: listIlostatStatusKind.of(
-    row(columns13)([0.5161, 0.5161, 0.5161, 0.5161, 0.5161, 0.3047, 0.3047, 0, 0, 0.2551, 0.08052]),
+    row(columns14)([
+      0.5161, 0.5161, 0.5161, 0.5161, 0.5161, 0.3047, 0.3047, 0.08558, 0.08558, 0.2551, 0.08052,
+    ]),
     2024,
     {
       at: words(
@@ -1118,7 +1168,8 @@ export const workForThemselves = {
       ),
       note: words('Published only for a wider group: ', {
         'transport logistics': 'H',
-        'banking insurance': 'K',
+        'banking insurance':
+          'K. So few are in one of the two that the survey leaves the number out. It is the total less the others',
         prof_other: 'M',
         social_care: 'Q',
         rest: 'C',
@@ -1153,17 +1204,29 @@ export const workForThemselves = {
     },
   ),
   GNB: listIlostatStatusKind.of(
-    row(columns14)([0.7791, 0.7791, 0.7791, 0.7791, 0.7791, 0.233, 0]),
+    row(columns14)([
+      0.7791, 0.7791, 0.7791, 0.7791, 0.7791, 0.233, 0.233, 0.08731, 0.08731, 0.09811, 0.08326,
+    ]),
     2022,
     {
       at: words(
         'EMP_TEMP_SEX_STE_ECO_NB_A; sex=SEX_T; STE_AGGREGATE_SLF over SLF and EES, ISIC rev. 4 ',
-        { logistics: 'H,', prof_other: 'M,', rest: 'C,' },
+        {
+          'transport logistics': 'H,',
+          'banking insurance': 'K,',
+          prof_other: 'M,',
+          social_care: 'Q,',
+          rest: 'C,',
+        },
         ' 2022',
       ),
       note: words('Published only for a wider group: ', {
-        logistics: 'H',
-        prof_other: 'M',
+        'transport logistics': 'H',
+        'banking insurance':
+          'K. So few are in one of the two that the survey leaves the number out. It is the total less the others',
+        prof_other:
+          'M. So few are in one of the two that the survey leaves the number out. It is the total less the others',
+        social_care: 'Q',
         rest: 'C',
       }),
     },
@@ -1192,25 +1255,42 @@ export const workForThemselves = {
     },
   ),
   HKG: asiaAndThePacificHighIncome,
-  HND: listIlostatStatusKind.of(row(columns15)([0.3952, 0.3952, 0.3952, 0.3036, 0, 0.4505]), 2025, {
-    at: words(
-      'EMP_TEMP_SEX_STE_ECO_NB_A; sex=SEX_T; STE_AGGREGATE_SLF over SLF and EES, ISIC rev. 4 ',
-      { transport: 'H,', banking: 'K,', prof_other: 'M,', rest: 'C,' },
-      ' 2025',
-    ),
-    note: words('Published only for a wider group: ', {
-      transport: 'H',
-      banking: 'K',
-      prof_other: 'M',
-      rest: 'C',
-    }),
-  }),
+  HND: listIlostatStatusKind.of(
+    row(columns15)([0.3952, 0.3952, 0.3952, 0.3036, 0.01286, 0.4505]),
+    2025,
+    {
+      at: words(
+        'EMP_TEMP_SEX_STE_ECO_NB_A; sex=SEX_T; STE_AGGREGATE_SLF over SLF and EES, ISIC rev. 4 ',
+        { transport: 'H,', banking: 'K,', prof_other: 'M,', rest: 'C,' },
+        ' 2025',
+      ),
+      note: words('Published only for a wider group: ', {
+        transport: 'H',
+        banking:
+          'K. So few are in one of the two that the survey leaves the number out. It is the total less the others',
+        prof_other: 'M',
+        rest: 'C',
+      }),
+    },
+  ),
   HRV: listIlostatStatusKind.of(
     row(columns3)([
-      0.08425, 0.08425, 0.08425, 0.08425, 0.08425, 0.096, 0.096, 0.1227, 0.1227, 0.1915, 0.1915, 0,
-      0, 0.2758, 0.2758, 0.03908, 0.03908,
+      0.08425, 0.08425, 0.08425, 0.08425, 0.08425, 0.096, 0.096, 0.1227, 0.1227, 0.1915, 0.1915,
+      0.01151, 0.01151, 0.2758, 0.2758, 0.03908, 0.03908,
     ]),
     2025,
+    {
+      note: words('Published only for a wider group: ', {
+        'wholesale retail': 'G',
+        'transport logistics': 'H',
+        'hotels food_service': 'I',
+        'banking insurance':
+          'K. So few are in one of the two that the survey leaves the number out. It is the total less the others',
+        'legal_account prof_other': 'M',
+        'health social_care': 'Q',
+        rest: 'C',
+      }),
+    },
   ),
   HTI: lowerMiddleIncome,
   HUN: listIlostatStatusKind.of(
@@ -1252,9 +1332,21 @@ export const workForThemselves = {
   ISL: listIlostatStatusKind.of(
     row(columns3)([
       0.07501, 0.07501, 0.07501, 0.07501, 0.07501, 0.08646, 0.08646, 0.1396, 0.1396, 0.1149, 0.1149,
-      0, 0, 0.2482, 0.2482, 0.08266, 0.08266,
+      0.04478, 0.04478, 0.2482, 0.2482, 0.08266, 0.08266,
     ]),
     2025,
+    {
+      note: words('Published only for a wider group: ', {
+        'wholesale retail': 'G',
+        'transport logistics': 'H',
+        'hotels food_service': 'I',
+        'banking insurance':
+          'K. So few are in one of the two that the survey leaves the number out. It is the total less the others',
+        'legal_account prof_other': 'M',
+        'health social_care': 'Q',
+        rest: 'C',
+      }),
+    },
   ),
   JAM: listIlostatStatusKind.of(
     { mfg_food: 0.3589, mfg_elec_veh: 0.3589, prof_other: 0.3226 },
@@ -1312,15 +1404,19 @@ export const workForThemselves = {
     note: note.sectorSelfEmployedShare3,
   }),
   KHM: listIlostatStatusKind.of(
-    { mfg_process: 0.09757, mfg_metal: 0.09757, prof_other: 0.09073 },
-    2025,
+    { mfg_process: 0.1612, mfg_metal: 0.1612, prof_other: 0.04244, social_care: 0.1301 },
+    2023,
     {
       at: words(
         'EMP_TEMP_SEX_STE_ECO_NB_A; sex=SEX_T; STE_AGGREGATE_SLF over SLF and EES, ISIC rev. 4 ',
-        { prof_other: 'M,', rest: 'C,' },
-        ' 2025',
+        { prof_other: 'M,', social_care: 'Q,', rest: 'C,' },
+        ' 2023',
       ),
-      note: words('Published only for a wider group: ', { prof_other: 'M', rest: 'C' }),
+      note: words('Published only for a wider group: ', {
+        prof_other: 'M',
+        social_care: 'Q',
+        rest: 'C',
+      }),
     },
   ),
   KOR: listIlostatStatusKind.of({ mfg_food: 0.103 }, 2025, {
@@ -1329,13 +1425,13 @@ export const workForThemselves = {
   }),
   KWT: highIncome,
   LAO: listIlostatStatusKind.of(
-    { mfg_process: 0.6162, mfg_metal: 0.6162, social_care: 0.09637 },
-    2022,
+    { mfg_process: 0.6172, mfg_metal: 0.6172, social_care: 0.08047 },
+    2017,
     {
       at: words(
         'EMP_TEMP_SEX_STE_ECO_NB_A; sex=SEX_T; STE_AGGREGATE_SLF over SLF and EES, ISIC rev. 4 ',
         { social_care: 'Q,', rest: 'C,' },
-        ' 2022',
+        ' 2017',
       ),
       note: words('Published only for a wider group: ', { social_care: 'Q', rest: 'C' }),
     },
@@ -1354,7 +1450,7 @@ export const workForThemselves = {
   ),
   LBR: joined(
     listIlostatStatusKind.of(
-      row(columns13)([
+      row(columns14)([
         0.6416, 0.6416, 0.6416, 0.6416, 0.6416, 0.624, 0.624, 0.3679, 0.3679, 0.2645, 0.1736,
       ]),
       2017,
@@ -1379,7 +1475,7 @@ export const workForThemselves = {
         }),
       },
     ),
-    listOurFill.of({ utilities: 0.2738, real_estate: 0.5661 }, 2026, {
+    listOurFill.of({ utilities: 0.2683, real_estate: 0.5137 }, 2026, {
       at: words(
         'Median of ',
         { real_estate: '14', utilities: '16' },
@@ -1389,7 +1485,9 @@ export const workForThemselves = {
   ),
   LBY: africaUpperMiddleIncome,
   LCA: listIlostatStatusKind.of(
-    row(columns17)([0.3817, 0.3817, 0.3817, 0.3817, 0.3817, 0.4333, 0.4333, 0, 0.3855, 0.05678]),
+    row(columns17)([
+      0.3817, 0.3817, 0.3817, 0.3817, 0.3817, 0.4333, 0.4333, 0.01832, 0.3855, 0.05678,
+    ]),
     2025,
     {
       at: words(
@@ -1405,7 +1503,8 @@ export const workForThemselves = {
       ),
       note: words('Published only for a wider group: ', {
         'transport logistics': 'H',
-        banking: 'K',
+        banking:
+          'K. So few are in one of the two that the survey leaves the number out. It is the total less the others',
         prof_other: 'M',
         social_care: 'Q',
         rest: 'C',
@@ -1432,34 +1531,91 @@ export const workForThemselves = {
   LTU: listIlostatStatusKind.of(
     row(columns3)([
       0.05822, 0.05822, 0.05822, 0.05822, 0.05822, 0.08617, 0.08617, 0.08068, 0.08068, 0.1074,
-      0.1074, 0, 0, 0.1805, 0.1805, 0.04002, 0.04002,
+      0.1074, 0.0336, 0.0336, 0.1805, 0.1805, 0.04002, 0.04002,
     ]),
     2025,
+    {
+      note: words('Published only for a wider group: ', {
+        'wholesale retail': 'G',
+        'transport logistics': 'H',
+        'hotels food_service': 'I',
+        'banking insurance':
+          'K. So few are in one of the two that the survey leaves the number out. It is the total less the others',
+        'legal_account prof_other': 'M',
+        'health social_care': 'Q',
+        rest: 'C',
+      }),
+    },
   ),
   LUX: joined(
-    listOurFill.of({ mining: 0 }, 2026, {
+    listOurFill.of({ mining: 0.02836 }, 2026, {
       at: 'Median of 32 countries: Europe and Central Asia, High income',
     }),
     listIlostatStatusKind.of(
-      row(columns3)([0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0.1603, 0.1603]),
+      row(columns3)([
+        0.05717, 0.05717, 0.05717, 0.05717, 0.05717, 0.09196, 0.09196, 0.01711, 0.01711, 0.1339,
+        0.1339, 0.0324, 0.0324, 0.1592, 0.1592, 0.1603, 0.1603,
+      ]),
       2025,
+      {
+        note: words('Published only for a wider group: ', {
+          'wholesale retail':
+            'G. So few are in one of the two that the survey leaves the number out. It is the total less the others',
+          'transport logistics':
+            'H. So few are in one of the two that the survey leaves the number out. It is the total less the others',
+          'hotels food_service':
+            'I. So few are in one of the two that the survey leaves the number out. It is the total less the others',
+          'banking insurance':
+            'K. So few are in one of the two that the survey leaves the number out. It is the total less the others',
+          'legal_account prof_other':
+            'M. So few are in one of the two that the survey leaves the number out. It is the total less the others',
+          'health social_care': 'Q',
+          rest: 'C. So few are in one of the two that the survey leaves the number out. It is the total less the others',
+        }),
+      },
     ),
   ),
   LVA: listIlostatStatusKind.of(
     row(columns3)([
       0.08165, 0.08165, 0.08165, 0.08165, 0.08165, 0.1134, 0.1134, 0.08016, 0.08016, 0.1107, 0.1107,
-      0, 0, 0.3005, 0.3005, 0.08007, 0.08007,
+      0.07858, 0.07858, 0.3005, 0.3005, 0.08007, 0.08007,
     ]),
     2025,
+    {
+      note: words('Published only for a wider group: ', {
+        'wholesale retail': 'G',
+        'transport logistics': 'H',
+        'hotels food_service': 'I',
+        'banking insurance':
+          'K. So few are in one of the two that the survey leaves the number out. It is the total less the others',
+        'legal_account prof_other': 'M',
+        'health social_care': 'Q',
+        rest: 'C',
+      }),
+    },
   ),
   MAC: asiaAndThePacificHighIncome,
   MAR: africaLowerMiddleIncome,
   MDA: listIlostatStatusKind.of(
     row(columns3)([
-      0.03398, 0.03398, 0.03398, 0.03398, 0.03398, 0.07333, 0.07333, 0.04818, 0.04818, 0, 0, 0, 0,
-      0.09116, 0.09116, 0, 0,
+      0.03398, 0.03398, 0.03398, 0.03398, 0.03398, 0.07333, 0.07333, 0.04818, 0.04818, 0.003393,
+      0.003393, 0, 0, 0.09116, 0.09116, 0.001574, 0.001574,
     ]),
     2025,
+    {
+      note: words('Published only for a wider group: ', {
+        'wholesale retail': 'G',
+        'transport logistics': 'H',
+        'hotels food_service':
+          'I. So few are in one of the two that the survey leaves the number out. It is the total less the others',
+        'banking insurance':
+          'K. So few are in one of the two that the survey leaves the number out. It is the total less the others',
+        'legal_account prof_other': 'M',
+        'health social_care':
+          'Q. So few are in one of the two that the survey leaves the number out. It is the total less the others',
+        rest: 'C',
+      }),
+    },
   ),
   MDG: listIlostatStatusKind.of(
     row(columns19)([0.6444, 0.6444, 0.6444, 0.6444, 0.1646, 0.2409]),
@@ -1532,6 +1688,18 @@ export const workForThemselves = {
       0.2838, 0.2838, 0.02426, 0.02426,
     ]),
     2025,
+    {
+      note: words('Published only for a wider group: ', {
+        'wholesale retail': 'G',
+        'transport logistics': 'H',
+        'hotels food_service': 'I',
+        'banking insurance':
+          'K. So few are in one of the two that the survey leaves the number out. It is the total less the others',
+        'legal_account prof_other': 'M',
+        'health social_care': 'Q',
+        rest: 'C',
+      }),
+    },
   ),
   MNG: listIlostatStatusKind.of(
     { mfg_elec_veh: 0.3005, transport: 0.3858, social_care: 0.04509 },
@@ -1602,7 +1770,7 @@ export const workForThemselves = {
     },
   ),
   MWI: listIlostatStatusKind.of(
-    row(columns5)([0.6339, 0.6339, 0.6339, 0.6339, 0.6339, 0.4422, 0.2667]),
+    row(columns10)([0.6339, 0.6339, 0.6339, 0.6339, 0.6339, 0.4422, 0.2667]),
     2024,
     {
       at: words(
@@ -1627,7 +1795,7 @@ export const workForThemselves = {
     },
   ),
   NCL: listIlostatStatusKind.of(
-    row(columns5)([0.151, 0.151, 0.151, 0.151, 0.151, 0.2862, 0.3754]),
+    row(columns10)([0.151, 0.151, 0.151, 0.151, 0.151, 0.2862, 0.3754]),
     2020,
     {
       at: words(
@@ -1644,7 +1812,7 @@ export const workForThemselves = {
   ),
   NER: joined(
     listIlostatStatusKind.of(
-      row(columns23)([0.9275, 0.9275, 0.9275, 0.9275, 0.9275, 0.3838, 0.9321, 0, 0.2469]),
+      row(columns23)([0.9275, 0.9275, 0.9275, 0.9275, 0.9275, 0.3838, 0.9321, 0.04513, 0.2469]),
       2022,
       {
         at: words(
@@ -1655,7 +1823,8 @@ export const workForThemselves = {
         note: words('Published only for a wider group: ', {
           transport: 'H',
           hotels: 'I',
-          insurance: 'K',
+          insurance:
+            'K. So few are in one of the two that the survey leaves the number out. It is the total less the others',
           social_care: 'Q',
           rest: 'C',
         }),
@@ -1663,7 +1832,7 @@ export const workForThemselves = {
     ),
     listIlostatStatusKind.of({ prof_other: 0.2987 }, 2017, {
       at: 'EMP_TEMP_SEX_STE_ECO_NB_A; sex=SEX_T; STE_AGGREGATE_SLF over SLF and EES, ISIC rev. 4 M, 2017',
-      note: note.sectorSelfEmployedShare6,
+      note: note.sectorSelfEmployedShare7,
     }),
   ),
   NGA: listIlostatStatusKind.of({ insurance: 0.6203 }, 2025, {
@@ -1680,9 +1849,23 @@ export const workForThemselves = {
   ),
   NOR: listIlostatStatusKind.of(
     row(columns3)([
-      0, 0, 0, 0, 0, 0.01807, 0.01807, 0.07162, 0.07162, 0, 0, 0, 0, 0.1026, 0.1026, 0.0308, 0.0308,
+      0.01837, 0.01837, 0.01837, 0.01837, 0.01837, 0.01807, 0.01807, 0.07162, 0.07162, 0.02389,
+      0.02389, 0.02138, 0.02138, 0.1026, 0.1026, 0.0308, 0.0308,
     ]),
     2025,
+    {
+      note: words('Published only for a wider group: ', {
+        'wholesale retail': 'G',
+        'transport logistics': 'H',
+        'hotels food_service':
+          'I. So few are in one of the two that the survey leaves the number out. It is the total less the others',
+        'banking insurance':
+          'K. So few are in one of the two that the survey leaves the number out. It is the total less the others',
+        'legal_account prof_other': 'M',
+        'health social_care': 'Q',
+        rest: 'C. So few are in one of the two that the survey leaves the number out. It is the total less the others',
+      }),
+    },
   ),
   NPL: listIlostatStatusKind.of(
     {
@@ -1745,17 +1928,41 @@ export const workForThemselves = {
   PYF: asiaAndThePacificHighIncome,
   QAT: listIlostatStatusKind.of(
     row(columns3)([
-      0.002423, 0.002423, 0.002423, 0.002423, 0.002423, 0.01078, 0.01078, 0.003103, 0.003103, 0, 0,
-      0.00524, 0.00524, 0.01946, 0.01946, 0.004966, 0.004966,
+      0.002423, 0.002423, 0.002423, 0.002423, 0.002423, 0.01078, 0.01078, 0.003103, 0.003103,
+      0.002405, 0.002405, 0.00524, 0.00524, 0.01946, 0.01946, 0.004966, 0.004966,
     ]),
     2024,
+    {
+      note: words('Published only for a wider group: ', {
+        'wholesale retail': 'G',
+        'transport logistics': 'H',
+        'hotels food_service':
+          'I. So few are in one of the two that the survey leaves the number out. It is the total less the others',
+        'banking insurance': 'K',
+        'legal_account prof_other': 'M',
+        'health social_care': 'Q',
+        rest: 'C',
+      }),
+    },
   ),
   ROU: listIlostatStatusKind.of(
     row(columns3)([
       0.02138, 0.02138, 0.02138, 0.02138, 0.02138, 0.0528, 0.0528, 0.09298, 0.09298, 0.03583,
-      0.03583, 0, 0, 0.1614, 0.1614, 0.03014, 0.03014,
+      0.03583, 0.01335, 0.01335, 0.1614, 0.1614, 0.03014, 0.03014,
     ]),
     2025,
+    {
+      note: words('Published only for a wider group: ', {
+        'wholesale retail': 'G',
+        'transport logistics': 'H',
+        'hotels food_service': 'I',
+        'banking insurance':
+          'K. So few are in one of the two that the survey leaves the number out. It is the total less the others',
+        'legal_account prof_other': 'M',
+        'health social_care': 'Q',
+        rest: 'C',
+      }),
+    },
   ),
   RUS: listIlostatStatusKind.of(
     row(columns3)([
@@ -1765,17 +1972,19 @@ export const workForThemselves = {
     2025,
   ),
   RWA: listIlostatStatusKind.of(
-    { mfg_food: 0.5258, mfg_process: 0.5258, mfg_metal: 0.5258, mfg_elec_veh: 0.5258 },
-    2025,
+    { mfg_food: 0.5375, mfg_process: 0.5375, mfg_metal: 0.5375, mfg_elec_veh: 0.5375 },
+    2024,
     {
-      at: 'EMP_TEMP_SEX_STE_ECO_NB_A; sex=SEX_T; STE_AGGREGATE_SLF over SLF and EES, ISIC rev. 4 C, 2025',
+      at: 'EMP_TEMP_SEX_STE_ECO_NB_A; sex=SEX_T; STE_AGGREGATE_SLF over SLF and EES, ISIC rev. 4 C, 2024',
       note: note.sectorSelfEmployedShare,
     },
   ),
   SAU: highIncome,
   SDN: joined(
     listIlostatStatusKind.of(
-      row(columns24)([0.3317, 0.3317, 0.3317, 0.3317, 0.3317, 0.251, 0.251, 0, 0.1143, 0]),
+      row(columns24)([
+        0.3317, 0.3317, 0.3317, 0.3317, 0.3317, 0.251, 0.251, 0.0107, 0.1143, 0.07259,
+      ]),
       2022,
       {
         at: words(
@@ -1791,14 +2000,16 @@ export const workForThemselves = {
         ),
         note: words('Published only for a wider group: ', {
           'transport logistics': 'H',
-          insurance: 'K',
+          insurance:
+            'K. So few are in one of the two that the survey leaves the number out. It is the total less the others',
           prof_other: 'M',
-          social_care: 'Q',
+          social_care:
+            'Q. So few are in one of the two that the survey leaves the number out. It is the total less the others',
           rest: 'C',
         }),
       },
     ),
-    listOurFill.of({ arts_sport: 0.3402 }, 2026, {
+    listOurFill.of({ arts_sport: 0.3418 }, 2026, {
       at: 'Median of 16 countries: Africa, Low income',
     }),
   ),
@@ -1825,7 +2036,7 @@ export const workForThemselves = {
   SLB: asiaAndThePacificLowerMiddleIncome,
   SLE: joined(
     listIlostatStatusKind.of(
-      row(columns25)([0.7832, 0.7832, 0.7832, 0.7832, 0.7832, 0.5298, 0.5298, 0, 0.297]),
+      row(columns25)([0.7832, 0.7832, 0.7832, 0.7832, 0.7832, 0.5298, 0.5298, 0.04154, 0.297]),
       2018,
       {
         at: words(
@@ -1835,13 +2046,14 @@ export const workForThemselves = {
         ),
         note: words('Published only for a wider group: ', {
           'transport logistics': 'H',
-          banking: 'K',
+          banking:
+            'K. So few are in one of the two that the survey leaves the number out. It is the total less the others',
           prof_other: 'M',
           rest: 'C',
         }),
       },
     ),
-    listOurFill.of({ real_estate: 0.5661 }, 2026, {
+    listOurFill.of({ real_estate: 0.5137 }, 2026, {
       at: 'Median of 14 countries: Africa, Low income',
     }),
   ),
@@ -1850,24 +2062,25 @@ export const workForThemselves = {
     note: note.sectorSelfEmployedShare,
   }),
   SOM: listIlostatStatusKind.of(
-    row(columns26)([0.3982, 0.3982, 0.3982, 0.3982, 0.4299, 0.4299, 0.221, 0.221, 0.2841]),
-    2022,
+    row(columns26)([0.495, 0.495, 0.495, 0.495, 0.501, 0.501, 0.1983, 0.1983, 0.138]),
+    2019,
     {
       at: words(
         'EMP_TEMP_SEX_STE_ECO_NB_A; sex=SEX_T; STE_AGGREGATE_SLF over SLF and EES, ISIC rev. 4 ',
         { 'transport logistics': 'H,', 'banking insurance': 'K,', prof_other: 'M,', rest: 'C,' },
-        ' 2022',
+        ' 2019',
       ),
       note: words('Published only for a wider group: ', {
         'transport logistics': 'H',
-        'banking insurance': 'K',
+        'banking insurance':
+          'K. So few are in one of the two that the survey leaves the number out. It is the total less the others',
         prof_other: 'M',
         rest: 'C',
       }),
     },
   ),
   STP: joined(
-    listOurFill.of(row(columns27)([0.6041, 0.6165, 0.5665, 0.507, 0.6041, 0.3891, 0.3774]), 2026, {
+    listOurFill.of(row(columns27)([0.6041, 0.6165, 0.5665, 0.5262, 0.6041, 0.3891, 0.3774]), 2026, {
       at: words(
         'Median of ',
         { arts_sport: '19', rest: '20' },
@@ -1876,7 +2089,7 @@ export const workForThemselves = {
     }),
     listIlostatStatusKind.of(
       row(columns28)([
-        0.7177, 0.7177, 0.4586, 0.4586, 0.3835, 0.3835, 0, 0, 0, 0, 0.07904, 0.07904,
+        0.7177, 0.7177, 0.4586, 0.4586, 0.3835, 0.3835, 0.05282, 0.05282, 0, 0, 0.07904, 0.07904,
       ]),
       2017,
       {
@@ -1895,8 +2108,10 @@ export const workForThemselves = {
         note: words('Published only for a wider group: ', {
           'transport logistics': 'H',
           'hotels food_service': 'I',
-          'banking insurance': 'K',
-          'legal_account prof_other': 'M',
+          'banking insurance':
+            'K. So few are in one of the two that the survey leaves the number out. It is the total less the others',
+          'legal_account prof_other':
+            'M. So few are in one of the two that the survey leaves the number out. It is the total less the others',
           'health social_care': 'Q',
           rest: 'G',
         }),
@@ -1912,13 +2127,17 @@ export const workForThemselves = {
       ),
       note: words('Published only for a wider group: ', { 'transport logistics': 'H', rest: 'C' }),
     }),
-    listIlostatStatusKind.of({ insurance: 0, prof_other: 0.1325 }, 2016, {
+    listIlostatStatusKind.of({ insurance: 0.03405, prof_other: 0.1325 }, 2016, {
       at: words(
         'EMP_TEMP_SEX_STE_ECO_NB_A; sex=SEX_T; STE_AGGREGATE_SLF over SLF and EES, ISIC rev. 4 ',
         { insurance: 'K,', prof_other: 'M,' },
         ' 2016',
       ),
-      note: words('Published only for a wider group: ', { insurance: 'K', prof_other: 'M' }),
+      note: words('Published only for a wider group: ', {
+        insurance:
+          'K. So few are in one of the two that the survey leaves the number out. It is the total less the others',
+        prof_other: 'M',
+      }),
     }),
     listOurFill.of({ real_estate: 0.2954 }, 2026, {
       at: 'Median of 13 countries: Americas, Upper-middle income',
@@ -1931,9 +2150,21 @@ export const workForThemselves = {
   SVN: listIlostatStatusKind.of(
     row(columns3)([
       0.06516, 0.06516, 0.06516, 0.06516, 0.06516, 0.1178, 0.1178, 0.1173, 0.1173, 0.1117, 0.1117,
-      0, 0, 0.3071, 0.3071, 0.03896, 0.03896,
+      0.03848, 0.03848, 0.3071, 0.3071, 0.03896, 0.03896,
     ]),
     2025,
+    {
+      note: words('Published only for a wider group: ', {
+        'wholesale retail': 'G',
+        'transport logistics': 'H',
+        'hotels food_service': 'I',
+        'banking insurance':
+          'K. So few are in one of the two that the survey leaves the number out. It is the total less the others',
+        'legal_account prof_other': 'M',
+        'health social_care': 'Q',
+        rest: 'C',
+      }),
+    },
   ),
   SWE: listIlostatStatusKind.of(
     row(columns3)([
@@ -1960,7 +2191,7 @@ export const workForThemselves = {
   ),
   TCD: listIlostatStatusKind.of(
     row(columns31)([
-      0.9085, 0.9085, 0.9085, 0.9085, 0.9085, 0.6052, 0.6052, 0.6385, 0, 0.3223, 0.2292,
+      0.9085, 0.9085, 0.9085, 0.9085, 0.9085, 0.6052, 0.6052, 0.6385, 0.08625, 0.3223, 0.2292,
     ]),
     2022,
     {
@@ -1979,7 +2210,8 @@ export const workForThemselves = {
       note: words('Published only for a wider group: ', {
         'transport logistics': 'H',
         hotels: 'I',
-        insurance: 'K',
+        insurance:
+          'K. So few are in one of the two that the survey leaves the number out. It is the total less the others',
         prof_other: 'M',
         social_care: 'Q',
         rest: 'C',
@@ -1987,7 +2219,7 @@ export const workForThemselves = {
     },
   ),
   TGO: listIlostatStatusKind.of(
-    row(columns32)([0.7797, 0.7797, 0.7797, 0.7797, 0.7797, 0, 0.2353]),
+    row(columns32)([0.7797, 0.7797, 0.7797, 0.7797, 0.7797, 0.04045, 0.2353]),
     2022,
     {
       at: words(
@@ -1996,7 +2228,8 @@ export const workForThemselves = {
         ' 2022',
       ),
       note: words('Published only for a wider group: ', {
-        insurance: 'K',
+        insurance:
+          'K. So few are in one of the two that the survey leaves the number out. It is the total less the others',
         prof_other: 'M',
         rest: 'C',
       }),
@@ -2004,7 +2237,7 @@ export const workForThemselves = {
   ),
   TJK: joined(
     listIlostatStatusKind.of(
-      row(columns13)([
+      row(columns14)([
         0.2764, 0.2764, 0.2764, 0.2764, 0.2764, 0.4842, 0.4842, 0.08611, 0.08611, 0.1715, 0.05671,
       ]),
       2016,
@@ -2029,7 +2262,7 @@ export const workForThemselves = {
         }),
       },
     ),
-    listOurFill.of({ real_estate: 0.4753 }, 2026, {
+    listOurFill.of({ real_estate: 0.3891 }, 2026, {
       at: 'Median of 36 countries: Lower-middle income',
     }),
   ),
@@ -2047,7 +2280,7 @@ export const workForThemselves = {
         note: words('Published only for a wider group: ', { transport: 'H', rest: 'C' }),
       },
     ),
-    listOurFill.of({ real_estate: 0.6105 }, 2026, {
+    listOurFill.of({ real_estate: 0.4246 }, 2026, {
       at: 'Median of 10 countries: Asia and the Pacific, Lower-middle income',
     }),
   ),
@@ -2076,7 +2309,8 @@ export const workForThemselves = {
   TTO: joined(
     listIlostatStatusKind.of(
       row(columns35)([
-        0.1651, 0.1651, 0.1651, 0.1651, 0.1651, 0.2468, 0.2468, 0.406, 0.406, 0.3596, 0.3596, 0, 0,
+        0.1651, 0.1651, 0.1651, 0.1651, 0.1651, 0.2468, 0.2468, 0.406, 0.406, 0.3596, 0.3596,
+        0.02863, 0.02863,
       ]),
       2024,
       {
@@ -2095,12 +2329,13 @@ export const workForThemselves = {
           'wholesale retail': 'G',
           'transport logistics': 'H',
           'hotels food_service': 'I',
-          'banking insurance': 'K',
+          'banking insurance':
+            'K. So few are in one of the two that the survey leaves the number out. It is the total less the others',
           rest: 'C',
         }),
       },
     ),
-    listOurFill.of(row(columns36)([0.1197, 0.2659, 0.3313, 0.1947, 0.06275, 0.08572]), 2026, {
+    listOurFill.of(row(columns36)([0.2084, 0.2659, 0.3313, 0.2018, 0.06275, 0.1125]), 2026, {
       at: 'Median of 8 countries: Americas, High income',
     }),
   ),
@@ -2143,17 +2378,38 @@ export const workForThemselves = {
   ),
   VCT: americasUpperMiddleIncome,
   VEN: lowerMiddleIncome,
-  VUT: listIlostatStatusKind.of({ mfg_process: 0.7663, prof_other: 0.2337 }, 2025, {
-    at: words(
-      'EMP_TEMP_SEX_STE_ECO_NB_A; sex=SEX_T; STE_AGGREGATE_SLF over SLF and EES, ISIC rev. 4 ',
-      { mfg_process: 'C,', prof_other: 'M,' },
-      ' 2025',
-    ),
-    note: words('Published only for a wider group: ', { mfg_process: 'C', prof_other: 'M' }),
-  }),
+  VUT: listIlostatStatusKind.of(
+    row(columns38)([
+      0.5777, 0.5777, 0.5777, 0.5777, 0.5777, 0.5703, 0.3256, 0.3256, 0.09406, 0.2633, 0.1194,
+    ]),
+    2019,
+    {
+      at: words(
+        'EMP_TEMP_SEX_STE_ECO_NB_A; sex=SEX_T; STE_AGGREGATE_SLF over SLF and EES, ISIC rev. 4 ',
+        {
+          wholesale: 'G,',
+          'transport logistics': 'H,',
+          banking: 'K,',
+          prof_other: 'M,',
+          social_care: 'Q,',
+          rest: 'C,',
+        },
+        ' 2019',
+      ),
+      note: words('Published only for a wider group: ', {
+        wholesale: 'G',
+        'transport logistics': 'H',
+        banking:
+          'K. So few are in one of the two that the survey leaves the number out. It is the total less the others',
+        prof_other: 'M',
+        social_care: 'Q',
+        rest: 'C',
+      }),
+    },
+  ),
   WSM: joined(
     listIlostatStatusKind.of(
-      row(columns38)([0.4337, 0.4337, 0.4337, 0.4337, 0.4337, 0.4043, 0.1238, 0]),
+      row(columns39)([0.4337, 0.4337, 0.4337, 0.4337, 0.4337, 0.4043, 0.1238, 0.05522]),
       2022,
       {
         at: words(
@@ -2164,7 +2420,8 @@ export const workForThemselves = {
         note: words('Published only for a wider group: ', {
           logistics: 'H',
           prof_other: 'M',
-          social_care: 'Q',
+          social_care:
+            'Q. So few are in one of the two that the survey leaves the number out. It is the total less the others',
           rest: 'C',
         }),
       },
@@ -2175,9 +2432,9 @@ export const workForThemselves = {
   ),
   YEM: listOurFill.of(
     row(INDUSTRIES)([
-      0.9348, 0.5836, 0.6906, 0.7001, 0.6732, 0.6584, 0.6584, 0.2738, 0.3587, 0.7191, 0.8762, 0.436,
-      0.2995, 0.1606, 0.7643, 0.162, 0.05257, 0, 0.6047, 0, 0.2841, 0.04655, 0.009138, 0.0424,
-      0.1381, 0.1334, 0.3424, 0.5399,
+      0.9348, 0.5836, 0.6906, 0.7001, 0.6732, 0.6584, 0.6584, 0.2683, 0.3587, 0.7186, 0.8798,
+      0.4716, 0.3346, 0.2084, 0.7643, 0.2175, 0.1107, 0.02792, 0.5274, 0.109, 0.2667, 0.07712,
+      0.02622, 0.0424, 0.1381, 0.1369, 0.3424, 0.5244,
     ]),
     2026,
     {
@@ -2217,7 +2474,7 @@ export const workForThemselves = {
     note: note.sectorSelfEmployedShare3,
   }),
   GNQ: listIlostatStatusKind.of(
-    row(columns12)([0.487, 0.487, 0.487, 0.487, 0.487, 0.3266, 0, 0, 0.4206, 0.08108]),
+    row(columns13)([0.487, 0.487, 0.487, 0.487, 0.487, 0.3266, 0, 0, 0.4206, 0.08108]),
     2023,
     {
       at: words(
@@ -2233,7 +2490,8 @@ export const workForThemselves = {
       ),
       note: words('Published only for a wider group: ', {
         logistics: 'H',
-        'banking insurance': 'K',
+        'banking insurance':
+          'K. So few are in one of the two that the survey leaves the number out. It is the total less the others',
         prof_other: 'M',
         social_care: 'Q',
         rest: 'C',
@@ -2241,7 +2499,7 @@ export const workForThemselves = {
     },
   ),
   GRD: listIlostatStatusKind.of(
-    row(columns6)([0.3637, 0.3637, 0.3637, 0.3637, 0.3637, 0, 0.1656]),
+    row(columns6)([0.3637, 0.3637, 0.3637, 0.3637, 0.3637, 0.05903, 0.1656]),
     2023,
     {
       at: words(
@@ -2250,7 +2508,8 @@ export const workForThemselves = {
         ' 2023',
       ),
       note: words('Published only for a wider group: ', {
-        banking: 'K',
+        banking:
+          'K. So few are in one of the two that the survey leaves the number out. It is the total less the others',
         prof_other: 'M',
         rest: 'C',
       }),
@@ -2287,16 +2546,24 @@ export const workForThemselves = {
     },
   ),
   NRU: joined(
-    listIlostatStatusKind.of(row(columns9)([0, 0, 0, 0, 0, 0]), 2021, {
-      at: words(
-        'EMP_TEMP_SEX_STE_ECO_NB_A; sex=SEX_T; STE_AGGREGATE_SLF over SLF and EES, ISIC rev. 4 ',
-        { prof_other: 'M,', rest: 'C,' },
-        ' 2021',
-      ),
-      note: words('Published only for a wider group: ', { prof_other: 'M', rest: 'C' }),
-    }),
     listIlostatStatusKind.of(
-      { retail: 0.2165, transport: 0, logistics: 0, insurance: 0, social_care: 0 },
+      row(columns9)([0.06452, 0.06452, 0.06452, 0.06452, 0.06452, 0.1905]),
+      2021,
+      {
+        at: words(
+          'EMP_TEMP_SEX_STE_ECO_NB_A; sex=SEX_T; STE_AGGREGATE_SLF over SLF and EES, ISIC rev. 4 ',
+          { prof_other: 'M,', rest: 'C,' },
+          ' 2021',
+        ),
+        note: words(
+          'Published only for a wider group: ',
+          { prof_other: 'M.', rest: 'C.' },
+          ' So few are in one of the two that the survey leaves the number out. It is the total less the others',
+        ),
+      },
+    ),
+    listIlostatStatusKind.of(
+      { retail: 0.2165, transport: 0.1538, logistics: 0.1538, insurance: 0, social_care: 0 },
       2024,
       {
         at: words(
@@ -2306,21 +2573,31 @@ export const workForThemselves = {
         ),
         note: words('Published only for a wider group: ', {
           retail: 'G',
-          insurance: 'K',
-          social_care: 'Q',
-          rest: 'H',
+          insurance:
+            'K. So few are in one of the two that the survey leaves the number out. It is the total less the others',
+          social_care:
+            'Q. So few are in one of the two that the survey leaves the number out. It is the total less the others',
+          rest: 'H. So few are in one of the two that the survey leaves the number out. It is the total less the others',
         }),
       },
     ),
   ),
-  PLW: listIlostatStatusKind.of(row(columns9)([0.1419, 0.1419, 0.1419, 0.1419, 0.1419, 0]), 2023, {
-    at: words(
-      'EMP_TEMP_SEX_STE_ECO_NB_A; sex=SEX_T; STE_AGGREGATE_SLF over SLF and EES, ISIC rev. 4 ',
-      { prof_other: 'M,', rest: 'C,' },
-      ' 2023',
-    ),
-    note: words('Published only for a wider group: ', { prof_other: 'M', rest: 'C' }),
-  }),
+  PLW: listIlostatStatusKind.of(
+    row(columns9)([0.1419, 0.1419, 0.1419, 0.1419, 0.1419, 0.0622]),
+    2023,
+    {
+      at: words(
+        'EMP_TEMP_SEX_STE_ECO_NB_A; sex=SEX_T; STE_AGGREGATE_SLF over SLF and EES, ISIC rev. 4 ',
+        { prof_other: 'M,', rest: 'C,' },
+        ' 2023',
+      ),
+      note: words('Published only for a wider group: ', {
+        prof_other:
+          'M. So few are in one of the two that the survey leaves the number out. It is the total less the others',
+        rest: 'C',
+      }),
+    },
+  ),
   SYC: listIlostatStatusKind.of(
     {
       mfg_light: 0.2379,
@@ -2340,7 +2617,7 @@ export const workForThemselves = {
     },
   ),
   TUV: listIlostatStatusKind.of(
-    row(columns39)([0.2259, 0.2259, 0.2259, 0.2259, 0.2259, 0.0885, 0, 0.07368]),
+    row(columns40)([0.2259, 0.2259, 0.2259, 0.2259, 0.2259, 0.0885, 0.02439, 0.07368]),
     2022,
     {
       at: words(
@@ -2350,7 +2627,8 @@ export const workForThemselves = {
       ),
       note: words('Published only for a wider group: ', {
         transport: 'H',
-        insurance: 'K',
+        insurance:
+          'K. So few are in one of the two that the survey leaves the number out. It is the total less the others',
         prof_other: 'M',
         rest: 'C',
       }),

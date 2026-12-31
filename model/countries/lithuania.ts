@@ -51,8 +51,11 @@ export const lithuania = countryModel({
       at: 'UNE_TUNE_SEX_AGE_DUR_NB_A; sex=SEX_T; DUR_AGGREGATE_MGE12 / the sum of all durations given; survey BA:2245',
     }),
     findWorkInAMonth: by.work.findWorkInAMonth.of(0.1135, 2026),
+    placeStaysEmpty: by.work.placeStaysEmpty.of(1.19, 2026, {
+      note: '0.606 months in 2016, the shortest year, and 1.99 in 2025, the longest. Open places in all kinds of business.',
+    }),
     takePart: by.work.takePart.of(0.63058, 2025),
-    forTheState: estimatedBy(method.fillClusterMedian),
+    forTheState: by.work.forTheState.oecdPeopleBySector.of(0.2229, 2025),
     selfEmployed: by.work.selfEmployed.of(0.112008, 2025),
     informal: by.work.informal.of(0.04493, 2025, {
       at: 'EMP_NIFL_SEX_RT_A; sex=SEX_T; survey BB:3065',
@@ -145,6 +148,7 @@ export const lithuania = countryModel({
       },
       2025,
     ),
+    stateByIsic: estimatedBy(method.stateEmploysAccounts),
     byIsic: table.jobs.byIsic.LTU,
     payShare: estimatedBy(method.payShareByGroup),
     gdpShare: estimatedBy(method.gdpShareByGroup),
@@ -511,27 +515,39 @@ export const lithuania = countryModel({
   },
 
   industries: {
-    valueAdded: withRest(table.industries.valueAdded.LTU, estimatedBy(method.sectorSplit)),
+    valueAdded: withRest(table.industries.valueAdded.LTU, estimatedBy(method.foodFactories)),
     paysEmployees: withRest(table.industries.paysEmployees.LTU, estimatedBy(method.kindPayGroup)),
     workForThemselves: withRest(
-      by.industries.workForThemselves.of(
-        {
-          agri: 0.4207,
-          mining: 0,
-          utilities: 0,
-          construction: 0.1927,
-          info_comms: 0.117,
-          real_estate: 0.2048,
-          admin_support: 0.08953,
-          public_admin: 0,
-          education: 0.03344,
-          arts_sport: 0.1395,
-          personal_household: 0.6708,
-        },
-        2025,
+      joined(
+        by.industries.workForThemselves.ilostatStatusKind.of(
+          {
+            agri: 0.4207,
+            construction: 0.1927,
+            info_comms: 0.117,
+            real_estate: 0.2048,
+            admin_support: 0.08953,
+            education: 0.03344,
+            arts_sport: 0.1395,
+            personal_household: 0.6708,
+          },
+          2025,
+        ),
+        by.industries.workForThemselves.ilostatStatusKindStatusByRest.of(
+          { mining: 0, utilities: 0.002275, public_admin: 0 },
+          2025,
+          {
+            at: words(
+              'EMP_TEMP_SEX_STE_ECO_NB_A; sex=SEX_T; STE_AGGREGATE_SLF over SLF and EES, ISIC rev. 4 ',
+              { mining: 'B,', utilities: 'D E,', public_admin: 'O,' },
+              ' 2025',
+            ),
+          },
+        ),
       ),
       estimatedBy(method.kindPayGroup),
     ),
+    peopleInLarge: table.industries.peopleInLarge.LTU,
+    salesOfLarge: table.industries.salesOfLarge.LTU,
     workers: estimatedBy(method.sectorSplitOwn),
     buysFrom: table.industries.buysFrom.LTU,
     soldToHouseholds: withRest(
@@ -557,6 +573,7 @@ export const lithuania = countryModel({
     bankLoans: by.companies.bankLoans.of(0.1708, 2025, {
       at: 'ECB BSI.M.LT.N.A.A20.A.1.U2.2240.Z01.E, loans to companies by banks, December 2025, over GDP (Eurostat nama_10_gdp, B1GQ, CP_MEUR)',
     }),
+    bankLoansOfSmall: by.companies.bankLoansOfSmall.of(0.5112, 2025),
     loanRate: by.companies.loanRate.ecbMirCompanies.of(0.0476, 2025, {
       at: 'ECB MIR.M.LT.B.A2I.AM.R.A.2240.EUR.N, cost of borrowing for corporations, new business, mean of 12 months of 2025',
     }),
@@ -588,6 +605,20 @@ export const lithuania = countryModel({
     businessesLeftAfter3: table.companies.businessesLeftAfter3.LTU,
     businessesLeftAfter5: table.companies.businessesLeftAfter5.LTU,
     employersClose: table.companies.employersClose.LTU,
+    employersCloseBySize: withRest(
+      by.companies.employersCloseBySize.of(
+        { '1_4': 0.08742, '5_9': 0.01994, '10_plus': 0.01269, all: 0.06312 },
+        2023,
+      ),
+      estimatedBy(method.largeClosingElsewhere),
+    ),
+    staffInClosingBySize: withRest(
+      by.companies.staffInClosingBySize.of(
+        { '1_4': 0.07214, '5_9': 0.0193, '10_plus': 0.00699, all: 0.01591 },
+        2023,
+      ),
+      estimatedBy(method.largeClosingElsewhere),
+    ),
     employersOpen: table.companies.employersOpen.LTU,
     employersLeftAfter1: table.companies.employersLeftAfter1.LTU,
     employersLeftAfter3: table.companies.employersLeftAfter3.LTU,

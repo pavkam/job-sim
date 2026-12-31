@@ -59,7 +59,7 @@ export const peru = countryModel({
     }),
     findWorkInAMonth: estimatedBy(method.jobFindingFromLongTerm),
     takePart: by.work.takePart.of(0.72283, 2025),
-    forTheState: by.work.forTheState.of(0.091102, 2025, {
+    forTheState: by.work.forTheState.workSurveys.of(0.091102, 2025, {
       at: 'EMP_TEMP_SEX_AGE_INS_NB_A; sex=SEX_T; survey BA:16208',
     }),
     selfEmployed: by.work.selfEmployed.of(0.504545, 2025),
@@ -518,6 +518,7 @@ export const peru = countryModel({
   companies: {
     debt: by.companies.debt.of(0.3708, 2023),
     bankLoans: estimatedBy(method.bankLoansCompaniesCredit),
+    bankLoansOfSmall: by.companies.bankLoansOfSmall.of(0.3556, 2025),
     loanRate: by.companies.loanRate.wbLendingRate.of(0.126, 2022),
     cash: estimatedBy(method.banksFill),
     profitsOwnedAbroad: by.companies.profitsOwnedAbroad.of(0.1074, 2023, {
@@ -538,6 +539,8 @@ export const peru = countryModel({
     borrowed: estimatedBy(method.fillMedian),
     profitTax: by.companies.profitTax.of(0.295, 2026),
     newCapitalTax: by.companies.newCapitalTax.of(0.38679, 2025),
+    employersCloseBySize: estimatedBy(method.largeClosingElsewhere),
+    staffInClosingBySize: estimatedBy(method.largeClosingElsewhere),
   },
 
   farms: {

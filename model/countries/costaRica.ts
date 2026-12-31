@@ -55,7 +55,7 @@ export const costaRica = countryModel({
     }),
     findWorkInAMonth: estimatedBy(method.jobFindingFromLongTerm),
     takePart: by.work.takePart.of(0.58025, 2025),
-    forTheState: by.work.forTheState.of(0.147987, 2025, {
+    forTheState: by.work.forTheState.workSurveys.of(0.147987, 2025, {
       at: 'EMP_TEMP_SEX_AGE_INS_NB_A; sex=SEX_T; survey BA:12883',
     }),
     selfEmployed: by.work.selfEmployed.of(0.266767, 2025),
@@ -552,7 +552,10 @@ export const costaRica = countryModel({
   },
 
   industries: {
-    valueAdded: withRest(table.industries.valueAdded.CRI, estimatedBy(method.sectorSplit)),
+    valueAdded: withRest(
+      table.industries.valueAdded.CRI,
+      estimatedBy(method.foodFactories, method.sectorSplit),
+    ),
     paysEmployees: withRest(table.industries.paysEmployees.CRI, estimatedBy(method.kindPayGroup)),
     workForThemselves: table.industries.workForThemselves.CRI,
     workers: estimatedBy(method.sectorSplitOwn),
@@ -568,6 +571,7 @@ export const costaRica = countryModel({
   companies: {
     debt: by.companies.debt.of(0.2883, 2024),
     bankLoans: estimatedBy(method.bankLoansCompaniesCredit),
+    bankLoansOfSmall: by.companies.bankLoansOfSmall.of(0.1246, 2025),
     loanRate: by.companies.loanRate.wbLendingRate.of(0.0688, 2025),
     cash: estimatedBy(method.banksFill),
     profitsOwnedAbroad: by.companies.profitsOwnedAbroad.of(0.138, 2023, {
@@ -586,6 +590,8 @@ export const costaRica = countryModel({
     borrowed: estimatedBy(method.fillMedian),
     profitTax: by.companies.profitTax.of(0.3, 2026),
     newCapitalTax: by.companies.newCapitalTax.of(0.26121, 2025),
+    employersCloseBySize: estimatedBy(method.largeClosingElsewhere),
+    staffInClosingBySize: estimatedBy(method.largeClosingElsewhere),
   },
 
   farms: {

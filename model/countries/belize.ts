@@ -72,7 +72,7 @@ export const belize = countryModel({
     }),
     findWorkInAMonth: estimatedBy(method.jobFindingFromLongTerm),
     takePart: by.work.takePart.of(0.591, 2025),
-    forTheState: by.work.forTheState.of(0.131523, 2025, {
+    forTheState: by.work.forTheState.workSurveys.of(0.131523, 2025, {
       at: 'EMP_TEMP_SEX_AGE_INS_NB_A; sex=SEX_T; survey BA:934',
     }),
     selfEmployed: by.work.selfEmployed.of(0.358779, 2025),
@@ -354,9 +354,14 @@ export const belize = countryModel({
       { other: 0.02105, EUR: 0.001253, USD: 0.9777 },
       2025,
     ),
-    agreements: by.abroad.agreements.wtoRta.of(
-      { caricom: 1974, eu_cariforum_states: 2008, uk_cariforum_states: 2021 },
-      2026,
+    agreements: joined(
+      by.abroad.agreements.wtoRta.of({ caricom: 1974 }, 2026),
+      by.abroad.agreements.ecTradeAgreements.of({ eu_cariforum_states: 2008 }, 2026, {
+        note: note.inTradeAgreement56,
+      }),
+      by.abroad.agreements.ukPreferentialTariffs.of({ uk_cariforum_states: 2021 }, 2026, {
+        note: note.inTradeAgreement125,
+      }),
     ),
   },
 
@@ -428,30 +433,31 @@ export const belize = countryModel({
     ),
     paysEmployees: estimatedBy(method.fillMedian),
     workForThemselves: withRest(
-      by.industries.workForThemselves.of(
-        {
-          agri: 0.5578,
-          mining: 0,
-          construction: 0.4598,
-          real_estate: 0.2219,
-          admin_support: 0.3696,
-          public_admin: 0.01019,
-        },
-        2019,
-        {
-          at: words(
-            'EMP_TEMP_SEX_STE_ECO_NB_A; sex=SEX_T; STE_AGGREGATE_SLF over SLF and EES, ISIC rev. 4 ',
-            {
-              agri: 'A,',
-              mining: 'B,',
-              construction: 'F,',
-              real_estate: 'L,',
-              admin_support: 'N,',
-              public_admin: 'O,',
-            },
-            ' 2019',
-          ),
-        },
+      joined(
+        by.industries.workForThemselves.ilostatStatusKind.of(
+          {
+            agri: 0.5578,
+            construction: 0.4598,
+            real_estate: 0.2219,
+            admin_support: 0.3696,
+            public_admin: 0.01019,
+          },
+          2019,
+          {
+            at: words(
+              'EMP_TEMP_SEX_STE_ECO_NB_A; sex=SEX_T; STE_AGGREGATE_SLF over SLF and EES, ISIC rev. 4 ',
+              {
+                agri: 'A,',
+                construction: 'F,',
+                real_estate: 'L,',
+                admin_support: 'N,',
+                public_admin: 'O,',
+              },
+              ' 2019',
+            ),
+          },
+        ),
+        by.industries.workForThemselves.ilostatStatusKindStatusByRest.of({ mining: 0.05469 }, 2019),
       ),
       estimatedBy(method.kindPayGroup, method.fillMedian),
     ),
@@ -485,6 +491,8 @@ export const belize = countryModel({
     borrowed: estimatedBy(method.fillMedian),
     profitTax: by.companies.profitTax.of(0, 2026),
     newCapitalTax: estimatedBy(method.newCapitalTaxFill),
+    employersCloseBySize: estimatedBy(method.largeClosingElsewhere),
+    staffInClosingBySize: estimatedBy(method.largeClosingElsewhere),
   },
 
   farms: {
