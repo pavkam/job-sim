@@ -85,7 +85,6 @@ export const unitedStatesVirginIslands = placeOnMap({
   companies: {
     safeReturn: estimatedBy(method.safeReturn),
     lendersAskForRisk: estimatedBy(method.lendersAskRisk),
-    newCapitalTax: estimatedBy(method.newCapitalTaxFill),
   },
 
   // Households and homes

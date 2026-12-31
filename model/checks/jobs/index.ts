@@ -5,6 +5,7 @@ export { hours } from './hours';
 export { incomeFrom } from './incomeFrom';
 export { informalByIsco } from './informalByIsco';
 export { investmentShare } from './investmentShare';
+export { openByLaw } from './openByLaw';
 export { pay } from './pay';
 export { payShare } from './payShare';
 export { spendingShare } from './spendingShare';

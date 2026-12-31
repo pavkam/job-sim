@@ -1,6 +1,6 @@
 import { countryModel } from '../kit/country';
 import { estimatedBy, withRest } from '../kit/estimate';
-import { joined, words } from '../kit/number';
+import { joined, measured, share, words } from '../kit/number';
 import * as method from '../methods';
 import { basketCurrency } from '../money/currency';
 import * as note from '../notes';
@@ -296,6 +296,24 @@ export const morocco = countryModel({
     inflationThisYear: by.money.inflationThisYear.of(0.00902, 2026, {
       note: 'From December to December: 2.1%',
     }),
+    aim: measured(
+      share({ promise: 1 }),
+      from.bkamRegime.at(
+        '“la parité du dirham est déterminée à l’intérieur d’une bande de fluctuation de +/- 5%”',
+        2026,
+        'Held within a band around a mix of 60% euro and 40% dollar. Morocco has widened the band twice, on the way to a rate that moves more',
+      ),
+      method.moneyAim,
+    ),
+    mixWeights: measured(
+      share({ EUR: 0.6, USD: 0.4 }),
+      from.bkamRegime.at(
+        '“composé de l’euro (EUR) et du dollar américain (USD) à hauteur respectivement de 60% et 40%”',
+        2026,
+        'The dirham may move by 5% to either side of this mix',
+      ),
+      method.currencyMix,
+    ),
   },
 
   banks: {
@@ -477,7 +495,7 @@ export const morocco = countryModel({
   companies: {
     debt: by.companies.debt.of(0.3583, 2024),
     bankLoans: estimatedBy(method.bankLoansCompaniesCredit),
-    loanRate: estimatedBy(method.banksFill),
+    loanRate: estimatedBy(method.loanRateUsualGap),
     cash: estimatedBy(method.banksFill),
     profitsOwnedAbroad: by.companies.profitsOwnedAbroad.of(0.0217, 2023, {
       at: 'IMF BOP, debit: D_F5_D4S (direct investment income on equity, with reinvested earnings) + P_F5_D4S (portfolio equity income), 2021, 2022, 2023, 0.0128 of GDP (World Bank NY.GDP.MKTP.CD); over GDP times one minus the labour share (0.5904 of GDP)',

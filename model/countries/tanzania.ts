@@ -273,6 +273,13 @@ export const tanzania = countryModel({
   currency: floatingCurrency({
     name: 'Tanzanian shilling',
     bank: {
+      rate: measured(
+        share(0.0625),
+        from.botReport202610.at(
+          '“met on 7th October 2026 and decided to maintain Central Bank Rate (CBR) at 6.25 percent”',
+          2026,
+        ),
+      ),
       target: measured(
         share(0.04),
         from.cbTargetTza.at(

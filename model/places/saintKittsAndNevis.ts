@@ -135,6 +135,7 @@ export const saintKittsAndNevis = placeOnMap({
     }),
     loansFollowTheRate: estimatedBy(method.loanRateFollows),
     inflationThisYear: by.money.inflationThisYear.of(0.03627, 2026),
+    aim: by.money.aim.eccbPeg.of({ promise: 1 }, 2017),
   },
 
   banks: {

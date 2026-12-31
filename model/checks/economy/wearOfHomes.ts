@@ -6,7 +6,7 @@ export const wearOfHomes: readonly Check[] = [
     'range',
     'agrees',
     'researcher-1',
-    '2026-12-30',
+    '2026-12-31',
     'Between 0.5% and 8% of the stock a year; filled by the median of other countries, so no second source',
   )
     .own()
@@ -179,7 +179,7 @@ export const wearOfHomes: readonly Check[] = [
     'range',
     'agrees',
     'researcher-1',
-    '2026-12-30',
+    '2026-12-31',
     'Between 0.5% and 8% of the stock a year; no second source for this country',
   )
     .own()

@@ -112,11 +112,6 @@ export const isleOfMan = placeOnMap({
   // Households and homes
 
   households: {
-    shortOfMoneyOweHomeLoans: estimatedBy(method.shortOfMoneyLoans),
-    shortOfMoneyOweOtherLoans: estimatedBy(method.shortOfMoneyLoans),
-    shortOfMoneyIncome: estimatedBy(method.shortOfMoneyLoans),
-    shortOfMoneySpending: estimatedBy(method.shortOfMoneyLoans),
-    shortOfMoneyOwns: estimatedBy(method.shortOfMoneyLoans),
     electricity: by.households.electricity.of(1, 2024),
   },
 

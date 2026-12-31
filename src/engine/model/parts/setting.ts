@@ -35,6 +35,7 @@ import { beginOwnHere } from '../ownHere';
 import { wantsLack, wantsToOwn } from '../wantsToOwn';
 import { ofLastingDollar } from './ends';
 import { hiringHere, hiringLacks } from '../hiringHere';
+import { beginStateStaff, madeByState } from '../stateStaff';
 import { beginGroupPay } from '../groupPay';
 import { payOfWorkLacks } from '../payOfWorkOf';
 import { beginLoansHere } from '../loansHere';
@@ -190,7 +191,10 @@ export function settingOf(given: Given) {
       `${country.iso3} lacks what hiring goes by: ${hiringLacks(country).join(', ') || 'pay by occupation'}`,
     );
   }
-  const ownLeaves = probe?.newRules?.ownLeaves !== undefined;
+  /** Whom the state employs goes with what it buys. */
+  const stateStaff = beginStateStaff(() => madeByState(country, taxonomy, sectors), months);
+  const leaves = probe?.newRules?.ownLeaves;
+  const ownLeaves = leaves !== undefined;
   if (ownLeaves && !(probe?.newRules?.payOfWork && ownIncome)) {
     throw new Error(
       'Who works alone leaves by what a job and their own work are worth: turn on `payOfWork` and `ownEarns` with `ownLeaves`',
@@ -221,6 +225,7 @@ export function settingOf(given: Given) {
           ownIncome &&
           employed && {
             own: {
+              turn: leaves.turn,
               people: ownIncome.people,
               earned: GROUP_IDS.map((_, g) => {
                 const people = ownIncome.people[g]!;
@@ -246,6 +251,7 @@ export function settingOf(given: Given) {
     startingHere({
       country,
       ids: taxonomy.sectors.map(({ id }) => id),
+      occupations: taxonomy.occupations,
       sectors,
       ownIncome,
       asked: payOfWork.kinds.asked,
@@ -257,6 +263,7 @@ export function settingOf(given: Given) {
       `${country.iso3} lacks what starting for oneself goes by: ${startingLacks(
         country,
         taxonomy.sectors.map(({ id }) => id),
+        starts.noChoice,
       ).join(', ')}`,
     );
   }
@@ -396,6 +403,7 @@ export function settingOf(given: Given) {
     ownIncome,
     doors,
     hiring,
+    stateStaff,
     payOfWork,
     ownLeaves,
     starting,

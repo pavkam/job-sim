@@ -147,6 +147,15 @@ export const mexico = countryModel({
         method.trainingByLaw,
       ),
     ),
+    openByLaw: measured(
+      share({ health_carers: 1 }),
+      from.mexCareNorm.at(
+        'NOM-031-SSA3-2012, section 6.4, PDF page 7: homes train their staff, “preferably once a year”',
+        2012,
+        'The norm for the whole country asks for no diploma of carers. The states may have rules of their own, which we have not read',
+      ),
+      method.openByLaw,
+    ),
     byIsco: by.jobs.byIsco.of(
       {
         '1': 1_989_861,
@@ -351,6 +360,15 @@ export const mexico = countryModel({
     }),
     loansFollowTheRate: estimatedBy(method.loanRateFollows),
     inflationThisYear: by.money.inflationThisYear.of(0.03844, 2026),
+    aim: measured(
+      share({ market: 1 }),
+      from.banxicoSpeech.at(
+        '“a free-floating exchange rate regime was adopted”',
+        2025,
+        'Since the 1990s',
+      ),
+      method.moneyAim,
+    ),
   },
 
   banks: {

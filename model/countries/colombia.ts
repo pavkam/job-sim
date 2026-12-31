@@ -350,6 +350,15 @@ export const colombia = countryModel({
     inflationThisYear: by.money.inflationThisYear.of(0.05998, 2026, {
       note: 'From December to December: 6.7%',
     }),
+    aim: measured(
+      share({ calm: 1 }),
+      from.banrepFx.at(
+        '“is not intended to set or target a specific exchange rate level”',
+        2026,
+        'It may also buy to build up its reserves, and act when the rate does not go with how the economy does',
+      ),
+      method.moneyAim,
+    ),
   },
 
   banks: {

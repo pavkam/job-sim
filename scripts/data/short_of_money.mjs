@@ -1,11 +1,12 @@
 // Who is short of money: households with less in cash, deposits, shares and bonds than a month of their own income, and which part
 // of all loans to households they owe. See docs/research/short_of_money.md.
-// Run: node scripts/data/short_of_money.mjs. Writes data/{facts,checks,sources,methods}/economy_short_of_money.csv.
+// Run: node scripts/data/short_of_money.mjs (RESUME=1 reuses data/raw/short_of_money). Writes data/{facts,checks,sources,methods}/economy_short_of_money.csv.
 import { execFileSync } from 'node:child_process';
 import { mkdirSync } from 'node:fs';
-import { readFileSync, readTable, save, writeTable } from './lib/tables.mjs';
+import { existsSync, readFileSync, readTable, save, writeTable } from './lib/tables.mjs';
 import { curl } from './lib/download.mjs';
 import { donors, median } from './lib/fill.mjs';
+import { records } from '../world/records.mjs';
 
 const RAW = 'data/raw/short_of_money';
 const OUT = 'economy_short_of_money.csv';
@@ -13,7 +14,9 @@ const OUT = 'economy_short_of_money.csv';
 const today = '2026-12-30';
 mkdirSync(RAW, { recursive: true });
 const load = (name, url) => {
-  curl(['-sSL', '--fail', '-m', '300', '-o', RAW + '/' + name, url]);
+  if (!(process.env.RESUME === '1' && existsSync(RAW + '/' + name))) {
+    curl(['-sSL', '--fail', '-m', '300', '-o', RAW + '/' + name, url]);
+  }
   return RAW + '/' + name;
 };
 const unpack = (zip, name) => {
@@ -205,13 +208,15 @@ for (const iso3 of places) {
   }
 }
 const filled = new Map([...shares].map(([c, x]) => [c, x.value]));
-for (const iso3 of places.filter((c) => !shares.has(c))) {
+/** The others are only on the map. What similar countries are like isn't known of them, and neither is what follows from it. */
+const simulated = new Set((await records('facts')).filter((r) => r.indicator === 'employment').map((r) => r.iso3));
+for (const iso3 of places.filter((c) => !shares.has(c) && simulated.has(c))) {
   const { d, label } = donors(iso3, filled, meta);
   const value = median(d.map((x) => x.v));
   add(iso3, SHORT, value, 2024, 'wb_gdp_person_ppp', 'Median of ' + d.length + ' countries: ' + label, 'estimated', 'm_fill_median', 'Nobody publishes income per person or savings for this place', { note: 'No source has it' });
   shares.set(iso3, { value, year: 2024, source_id: 'wb_gdp_person_ppp' });
 }
-for (const iso3 of places) {
+for (const iso3 of places.filter((c) => shares.has(c))) {
   const s = shares.get(iso3);
   for (const [kind, indicator, words] of [['home', 'short_of_money_owe_home_loans', 'home loans'], ['other', 'short_of_money_owe_other_loans', 'other loans'], ['income', 'short_of_money_part_of_income', 'income'], ['spending', 'short_of_money_part_of_spending', 'spending'], ['wealth', 'short_of_money_part_of_wealth', 'what households own']]) {
     if (direct.has(iso3)) {

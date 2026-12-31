@@ -126,6 +126,31 @@ describe('starting for want of a job, by group and kind of business', () => {
     }
   });
 
+  // Theory: who likes it most works alone already. A part of the idle have no choice and come whatever they like.
+  it('ST11 fewer come the more people differ, and between the two are those who have no choice', () => {
+    const [idle, some] = [same.map(() => 4000), same.map(() => 0.4)];
+    let apartNow = 0;
+    for (const { setup, kinds, shared, seen } of EACH) {
+      const comes = (spread: number, must?: readonly number[]): number[] => {
+        const alone = same.map(() => 0.1);
+        const starting = beginStarting(setup, shared, kinds, 'in dollars', { spread, alone });
+        return Array.from({ length: 60 }, (_, m) =>
+          sumOf(starting.month({ ...slump(m + 1, 300), idle, ...(must && { must }) }).came),
+        );
+      };
+      const [alike, near, far, must] = [comes(0), comes(0.3), comes(1), comes(1, some)];
+      alike.forEach((all, m) => {
+        const where = `${seen}, month ${m + 1}`;
+        expect(near[m]!, where).toBeLessThanOrEqual(all + 1e-3);
+        expect(far[m]!, where).toBeLessThanOrEqual(near[m]! + 1e-3);
+        expect(must[m]!, where).toBeLessThanOrEqual(all + 1e-3);
+        expect(must[m]!, where).toBeGreaterThanOrEqual(far[m]! - 1e-3);
+      });
+      apartNow += Number(must.at(-1)! > 2 * far.at(-1)!);
+    }
+    expect(apartNow).toBeGreaterThan(EACH.length / 2);
+  });
+
   it('ST5 where newcomers share everybody’s customers there is room for more, and each earns more', () => {
     for (const { setup, kinds, seen } of CASES) {
       const [few, many] = SHARED.map(shared => {

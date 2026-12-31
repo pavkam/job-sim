@@ -12,32 +12,28 @@ import { beginRun } from '../model/run';
 import type { NewRules } from '../model/simulation';
 import type { StartingEnd } from '../model/startingOwnOf';
 import { TAXONOMY } from '../taxonomy';
-import { aiStory, apart, NEW_RULES, openProofs } from './cases';
+import { aiStory, apart, LEAVES_ENDS, NEW_RULES, openProofs, PAY_ENDS } from './cases';
 
 const ROOT = join(import.meta.dirname, '../../..');
 const { runOf, library } = openProofs(path =>
   Promise.resolve(JSON.parse(readFileSync(join(ROOT, 'public/data', path), 'utf8')) as unknown),
 );
-const PAY = [
-  { empty: 0.8, agreed: 'with a new job', freeTime: 2 / 3, turn: 2 },
-  { empty: 3, agreed: 'every year', freeTime: 0, turn: 10 },
-] as const;
 const STARTING: StartingEnd = {
   ...{ differ: 0.4, finds: 1 / 24, stops: 0.0025 },
-  ...{ could: 'as jobs are found', shared: 'everybody' },
+  ...{ could: 'as jobs are found', shared: 'everybody', spread: 1, noChoice: 'as surveyed' },
 };
 /** Both ends of the new rules with places and hiring, each as it is, with people who leave and with people who begin. */
 const RULES = NEW_RULES.map((rules, k) => {
   const off: NewRules = {
     ...rules,
-    payOfWork: PAY[k]!,
+    payOfWork: PAY_ENDS[k]!,
     closing: 'whole places',
     hiring: 'where customers wait',
     uncounted: 'take staff back',
   };
   return {
     off,
-    leave: { ...off, ownLeaves: 'for what is worth more' } satisfies NewRules,
+    leave: { ...off, ownLeaves: LEAVES_ENDS[k]! } satisfies NewRules,
     begin: { ...off, starting: STARTING } satisfies NewRules,
   };
 });
@@ -139,9 +135,11 @@ describe('who leaves own work or begins it, where places close and companies hir
 
   // Theory: a dollar spent with a newcomer isn't spent in a place. In the first years, before what they earn has gone round.
   it('MP4 where newcomers share everybody’s customers, places close and have fewer people', async () => {
+    // It takes a crowd to see it, so everybody without a job likes it as much as those who work alone.
+    const starting = { ...STARTING, spread: 0 };
     for (const { off, begin } of RULES) {
       const [on, none] = [
-        await runOf(aiStory('USA'), undefined, begin),
+        await runOf(aiStory('USA'), undefined, { ...begin, starting }),
         await runOf(aiStory('USA'), undefined, off),
       ];
       expect(placesOpen(on, 36)).toBeLessThan(placesOpen(none, 36) - 0.005);

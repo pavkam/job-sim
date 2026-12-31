@@ -7,6 +7,7 @@ import type { Currency } from './currency';
 import type { Earnings } from './earnings';
 import type { LOSS_COUNTED } from './holdsMoney';
 import type { PayEnd } from './kindPayNow';
+import type { OwnLeavesEnd } from './ownLeaves';
 import type { BankAbroad, MoneyTold } from './money';
 import type { StartingEnd } from './startingOwnOf';
 import type { Closes } from './parts/ends';
@@ -64,7 +65,9 @@ export interface Simulation {
    * By group and month, index 0 stays empty: who looks for work, by their old group, and the places filled. Then who came into a group from
    * the pool of others, less who left it: as the run moved them, and as pay by kind of work counted on.
    * Then what is left of what each earns who works alone, and the part of them that is still there. Last who is out of work, those of normal
-   * times too, and who starts for want of a job this month, below 0 where more give up.
+   * times too, and who starts for want of a job this month, below 0 where more give up. And those out of work since the shock by what they
+   * live on: unemployment benefits, support or neither, and who of the last can't wait for a job. `begun` are all who started for want of one
+   * and are still there, `needed` those of them who had no choice. `usual` holds the same of those out of work as in normal times, all groups together.
    */
   market(): Readonly<
     Record<
@@ -75,9 +78,16 @@ export interface Simulation {
       | 'ownEach'
       | 'ownStill'
       | 'outOfWork'
-      | 'started',
+      | 'started'
+      | 'benefits'
+      | 'support'
+      | 'neither'
+      | 'cantWait'
+      | 'begun'
+      | 'needed',
       readonly Float64Array[]
-    >
+    > &
+      Record<'usual', Readonly<Record<'paid' | 'neither', Float64Array>>>
   >;
   /** For proofs: who sells what in a kind of business, as companies last saw it. Undefined where nobody can leave own work or begin it. */
   whoSells(sector: number): WhoSells | undefined;
@@ -106,6 +116,11 @@ export interface NewRules {
    * more of the second the longer the gap is there.
    */
   readonly rate?: 'comes back' | 'stays' | 'is learned';
+  /**
+   * Which imports come back with the work of people here: all that they would buy abroad if everybody made what they can, and not only for
+   * the goods that stay unsold next to a machine (lasting-shortage.md, question 2). Only with `bankCounts` and `hiring`.
+   */
+  readonly importsReturn?: 'at usual output';
   /**
    * Whom the bank counts as idle: all of them, and not only those for whom machines stand ready. It takes companies that hire for whoever
    * waits, so only with `hiring`: without it the bank sees everybody one month and nobody the next (F38). The second is for proofs of one
@@ -188,7 +203,7 @@ export interface NewRules {
    * (ownLeaves.ts). This is the end at which the most of them leave, and without it nobody does. Farmers stay until it is known how much of
    * a harvest households make. Only with `payOfWork` and `ownEarns`, which say what a job and what their own work is worth.
    */
-  readonly ownLeaves?: 'for what is worth more';
+  readonly ownLeaves?: OwnLeavesEnd;
   /**
    * People without a job start for themselves as long as a try is worth what it costs, and give up once it brings less than what they have
    * without it (startingOwn.ts). More of them share the same customers. It takes the place of the way into informal work. Only with `payOfWork`

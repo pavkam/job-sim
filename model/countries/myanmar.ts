@@ -291,6 +291,24 @@ export const myanmar = countryModel({
     inflationThisYear: by.money.inflationThisYear.of(0.2, 2026, {
       note: 'From December to December: 20.0%',
     }),
+    lawfulAim: measured(
+      share({ prices_first: 1 }),
+      from.myanmarBankLaw.at(
+        '“The aim of the Central Bank shall be to preserve and maintain the domestic price stability”',
+        2013,
+        'Section 5. Section 6 adds the economic policy of the government as a further aim',
+      ),
+      method.bankLaws,
+    ),
+    decidedBy: measured(
+      share({ bank: 1 }),
+      from.myanmarBankLaw.at(
+        '“the Central Bank shall have autonomy and may exercise all the powers conferred upon”',
+        2013,
+        'Section 7, by the law of 2013. We have not read what holds today',
+      ),
+      method.bankLaws,
+    ),
   },
 
   banks: {
@@ -459,7 +477,7 @@ export const myanmar = countryModel({
   companies: {
     debt: by.companies.debt.of(0.2625, 2020),
     bankLoans: estimatedBy(method.bankLoansCompaniesCredit),
-    loanRate: by.companies.loanRate.wbLendingRate.of(0.1483, 2020),
+    loanRate: estimatedBy(method.loanRateUsualGap),
     cash: estimatedBy(method.banksFill),
     profitsOwnedAbroad: estimatedBy(method.profitOwnedAbroadFill),
     profitsFromAbroad: estimatedBy(method.profitReceivedAbroadFill),

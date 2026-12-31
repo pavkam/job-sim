@@ -281,6 +281,24 @@ export const solomonIslands = countryModel({
     inflationThisYear: by.money.inflationThisYear.of(0.05149, 2026, {
       note: 'From December to December: 6.1%',
     }),
+    lawfulAim: measured(
+      share({ prices: 1 }),
+      from.solomonStance2026.at(
+        '“its key mandate of maintaining price stability”',
+        2026,
+        'In the words of the governor. We have not read its law',
+      ),
+      method.bankLaws,
+    ),
+    bankMoves: measured(
+      share({ rate: 1 }),
+      from.solomonStance2026.at(
+        '“the policy rate will serve as the Bank’s primary monetary policy”',
+        2026,
+        'New in 2026. It began at 1.5%',
+      ),
+      method.bankLaws,
+    ),
   },
 
   banks: {
@@ -481,7 +499,7 @@ export const solomonIslands = countryModel({
   companies: {
     debt: by.companies.debt.of(0.1069, 2024),
     bankLoans: estimatedBy(method.bankLoansCompaniesCredit),
-    loanRate: by.companies.loanRate.wbLendingRate.of(0.0518, 2021),
+    loanRate: estimatedBy(method.loanRateUsualGap),
     cash: estimatedBy(method.banksFill),
     profitsOwnedAbroad: by.companies.profitsOwnedAbroad.of(0.0363, 2023, {
       at: 'IMF BOP, debit: D_F5_D4S (direct investment income on equity, with reinvested earnings) + P_F5_D4S (portfolio equity income), 2021, 2022, 2023, 0.0193 of GDP (World Bank NY.GDP.MKTP.CD); over GDP times one minus the labour share (0.5307 of GDP)',

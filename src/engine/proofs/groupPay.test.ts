@@ -29,7 +29,7 @@ const { runOf, library } = openProofs(path =>
 /** What moves pay least and most. How long a place stays empty is a fact still asked for (task 1554), so a few months stand in for it. */
 const ENDS: readonly PayEnd[] = [
   { empty: 0, agreed: 'with a new job', freeTime: 2 / 3, turn: 2 },
-  { empty: 3, agreed: 'every year', freeTime: 0, turn: 10 },
+  { empty: 3, agreed: 'every year', freeTime: 0, turn: 9 },
 ];
 const PLACES = ['USA', 'DEU', 'BRA', 'IND'];
 const losing = (iso3: Iso3, groups: readonly GroupId[], years: number, to: number): Scenario => {

@@ -426,85 +426,31 @@ export const shortOfMoneyOweHomeLoans2 =
 export const shortOfMoneyOweHomeLoans3 =
   'A guess. Between 18% and 23% if the share of households is right';
 export const shortOfMoneyOweHomeLoans4 =
-  'A guess. Between 19% and 25% if the share of households is right';
-export const shortOfMoneyOweHomeLoans5 =
-  'A guess. Between 31% and 38% if the share of households is right';
-export const shortOfMoneyOweHomeLoans6 =
-  'A guess. Between 53% and 60% if the share of households is right';
-export const shortOfMoneyOweHomeLoans7 =
-  'A guess. Between 54% and 61% if the share of households is right';
-export const shortOfMoneyOweHomeLoans8 =
-  'A guess. Between 85% and 89% if the share of households is right';
-export const shortOfMoneyOweHomeLoans9 =
-  'A guess. Between 96% and 98% if the share of households is right';
-export const shortOfMoneyOweHomeLoans10 =
   'A guess. Between 97% and 98% if the share of households is right';
 export const shortOfMoneyOweOtherLoans =
   'A guess. Between 18% and 27% if the share of households is right';
 export const shortOfMoneyOweOtherLoans2 =
-  'A guess. Between 21% and 30% if the share of households is right';
-export const shortOfMoneyOweOtherLoans3 =
-  'A guess. Between 34% and 45% if the share of households is right';
-export const shortOfMoneyOweOtherLoans4 =
-  'A guess. Between 56% and 66% if the share of households is right';
-export const shortOfMoneyOweOtherLoans5 =
-  'A guess. Between 57% and 68% if the share of households is right';
-export const shortOfMoneyOweOtherLoans6 =
-  'A guess. Between 97% and 98% if the share of households is right';
-export const shortOfMoneyOweOtherLoans7 =
   'A guess. Between 98% and 99% if the share of households is right';
 export const shortOfMoneyPartOfIncome =
   'A guess. Between 13% and 26% if the share of households is right';
 export const shortOfMoneyPartOfIncome2 =
   'A guess. Between 14% and 28% if the share of households is right';
 export const shortOfMoneyPartOfIncome3 =
-  'A guess. Between 15% and 30% if the share of households is right';
-export const shortOfMoneyPartOfIncome4 =
-  'A guess. Between 26% and 44% if the share of households is right';
-export const shortOfMoneyPartOfIncome5 =
-  'A guess. Between 47% and 66% if the share of households is right';
-export const shortOfMoneyPartOfIncome6 =
-  'A guess. Between 48% and 67% if the share of households is right';
-export const shortOfMoneyPartOfIncome7 =
   'A guess. Between 90% and 96% if the share of households is right';
-export const shortOfMoneyPartOfIncome8 =
-  'A guess. Between 95% and 98% if the share of households is right';
-export const shortOfMoneyPartOfIncome9 =
+export const shortOfMoneyPartOfIncome4 =
   'A guess. Between 96% and 99% if the share of households is right';
 export const shortOfMoneyPartOfSpending =
   'A guess. Between 19% and 27% if the share of households is right';
 export const shortOfMoneyPartOfSpending2 =
-  'A guess. Between 22% and 31% if the share of households is right';
-export const shortOfMoneyPartOfSpending3 =
-  'A guess. Between 35% and 46% if the share of households is right';
-export const shortOfMoneyPartOfSpending4 =
   'A guess. Between 55% and 66% if the share of households is right';
-export const shortOfMoneyPartOfSpending5 =
-  'A guess. Between 56% and 67% if the share of households is right';
-export const shortOfMoneyPartOfSpending6 =
-  'A guess. Between 58% and 68% if the share of households is right';
-export const shortOfMoneyPartOfSpending7 =
-  'A guess. Between 87% and 92% if the share of households is right';
-export const shortOfMoneyPartOfSpending8 =
-  'A guess. Between 97% and 99% if the share of households is right';
-export const shortOfMoneyPartOfSpending9 =
+export const shortOfMoneyPartOfSpending3 =
   'A guess. Between 98% and 99% if the share of households is right';
 export const shortOfMoneyPartOfWealth =
-  'A guess. Between 11% and 30% if the share of households is right';
-export const shortOfMoneyPartOfWealth2 =
-  'A guess. Between 26% and 51% if the share of households is right';
-export const shortOfMoneyPartOfWealth3 =
-  'A guess. Between 27% and 52% if the share of households is right';
-export const shortOfMoneyPartOfWealth4 =
   'A guess. Between 4% and 15% if the share of households is right';
-export const shortOfMoneyPartOfWealth5 =
+export const shortOfMoneyPartOfWealth2 =
   'A guess. Between 5% and 16% if the share of households is right';
-export const shortOfMoneyPartOfWealth6 =
+export const shortOfMoneyPartOfWealth3 =
   'A guess. Between 5% and 17% if the share of households is right';
-export const shortOfMoneyPartOfWealth7 =
-  'A guess. Between 6% and 18% if the share of households is right';
-export const shortOfMoneyPartOfWealth8 =
-  'A guess. Between 86% and 96% if the share of households is right';
 export const becomesShortOfMoney =
   'A guess: the number of the United States. Between 12% and 23% there, and it may be further off here';
 export const homeTenureShare = 'Reduced rents are not told apart.';
@@ -556,12 +502,15 @@ export const depreciationRate =
 export const wearWithoutHomes = 'Nobody publishes it for this place';
 export const slumpMonths =
   'Months until a country makes as much again as before a slump, on average over its own past';
-export const lendingRateCompanies = 'Not published for this country';
-export const lendingRateCompanies2 =
-  'The mean rate on new loans as the central bank reports it, with loans to households and overdrafts: far above what most companies pay where consumer credit is dear, as in Brazil';
+export const lendingRateCompanies = 'No published rate was found';
+export const lendingRateCompanies2 = 'Not published for this country';
 export const lendingRateCompanies3 =
-  'The rate banks ask of private borrowers, usually the best ones, as each central bank reports it: a floor for what most companies pay';
+  'The last published rate is 6.3%, of 2021, for the whole union with one money';
 export const lendingRateCompanies4 =
+  'The mean rate on new loans as the central bank reports it, with loans to households and overdrafts: far above what most companies pay where consumer credit is dear, as in Brazil';
+export const lendingRateCompanies5 =
+  'The rate banks ask of private borrowers, usually the best ones, as each central bank reports it: a floor for what most companies pay';
+export const lendingRateCompanies6 =
   'What companies pay a year on new bank loans in euro, all sizes and terms';
 export const bankLoansCompanies = 'Not published for this country';
 export const bankLoansCompanies2 =
@@ -2020,6 +1969,11 @@ export const policyRateAbroad =
   'This place is counted with the money of USA, so nobody on that money is in the mean.';
 export const policyRateAbroad2 =
   'This place is counted with the money of the euro area, so nobody on that money is in the mean.';
+export const moneyAim =
+  'Held by the agreements of the countries with France, whose treasury guarantees that the francs can be changed into euros without limit';
+export const moneyAim2 =
+  'One bank for all countries of the Eastern Caribbean dollar. We have not read their agreement, which may say the same';
+export const moneyAim3 = 'We have not read its law, which may say the same';
 export const foreignAssetsShareGdp =
   'A financial centre: much of this belongs to companies and funds that only pass money through.';
 export const foreignAssetsShareGdp2 =

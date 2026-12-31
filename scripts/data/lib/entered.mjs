@@ -17,9 +17,9 @@ export const ENTERED = {
       'economy_taiwan',
     ],
     'researcher-1': [
-      'economy_bank_savings', 'economy_capital_cost', 'economy_capital_cost_fill', 'economy_empty_offices',
+      'company_loan_gap', 'economy_bank_savings', 'economy_capital_cost', 'economy_capital_cost_fill', 'economy_empty_offices',
       'economy_food_factories', 'economy_foreign_money_single', 'economy_household_debt',
-      'economy_owners_ask', 'economy_running_loans', 'economy_running_loans_brazil',
+      'economy_money_aims', 'economy_owners_ask', 'economy_running_loans', 'economy_running_loans_brazil',
       'economy_running_loans_turkey', 'economy_running_loans_usa', 'economy_short_of_money',
       'economy_wear_without_homes', 'flows', 'labour', 'labour_ai_countries', 'labour_banks',
       'labour_building', 'labour_buys', 'labour_capital', 'labour_congo', 'labour_contract_length',

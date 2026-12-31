@@ -1,6 +1,6 @@
 import { countryModel } from '../kit/country';
 import { estimatedBy, withRest } from '../kit/estimate';
-import { joined, words } from '../kit/number';
+import { joined, measured, share, words } from '../kit/number';
 import * as method from '../methods';
 import { peggedCurrency } from '../money/currency';
 import * as note from '../notes';
@@ -290,6 +290,15 @@ export const fiji = countryModel({
     inflationThisYear: by.money.inflationThisYear.of(0.042, 2026, {
       note: note.inflationThisYear9,
     }),
+    aim: measured(
+      share({ promise: 1 }),
+      from.rbfBasket.at(
+        '“The Fiji dollar is pegged to a weighted basket of currencies of Fiji’s main trading partners”',
+        2026,
+        'Held against a mix of five currencies',
+      ),
+      method.moneyAim,
+    ),
   },
 
   banks: {

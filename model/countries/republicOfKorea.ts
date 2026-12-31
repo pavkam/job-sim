@@ -384,6 +384,14 @@ export const republicOfKorea = countryModel({
     inflationThisYear: by.money.inflationThisYear.of(0.02726, 2026, {
       note: note.inflationThisYear,
     }),
+    aim: measured(
+      share({ calm: 1 }),
+      from.bokSpeech.at(
+        '“foreign exchange intervention is aimed not at targeting a specific level, but at controlling the speed of depreciation”',
+        2025,
+      ),
+      method.moneyAim,
+    ),
     heldDown: by.money.heldDown.imfInterventionsMoneyHeldDown.of({ no: 1 }, 2021),
   },
 

@@ -383,6 +383,15 @@ export const switzerland = countryModel({
         'A definition of price stability, below 2%. The bank does not call it a target',
       ),
     ),
+    aim: measured(
+      share({ level: 1 }),
+      from.snbSpeech2024.at(
+        '“primarily by setting the SNB policy rate as well as by intervening in the foreign exchange market if necessary”',
+        2024,
+        'It bought foreign money from 2009 to 2021 so that prices would not fall. The purchases stand in its own books, and its result swings with them',
+      ),
+      method.moneyAim,
+    ),
     heldDown: measured(
       share({ yes: 1 }),
       from.snbWords.at(

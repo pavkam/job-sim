@@ -378,6 +378,12 @@ for (const [indicator, source] of [
   }
 }
 
+// Where the rate of loans is old or missing, today's central bank rate leads to a nearer one: company_loan_gap.mjs answers for those
+const nearer = new Set(readFileSync('data/facts/company_loan_gap.csv', 'utf8').split('\n').slice(1).map((line) => line.split(',')[0]));
+for (const list of [facts, checks]) {
+  list.splice(0, list.length, ...list.filter((row) => row.split(',')[1] !== 'lending_rate_companies' || !nearer.has(row.split(',')[0])));
+}
+
 // Every record gets a check: a range for its kind, and a second source where one exists (above)
 const RANGE = {
   lending_rate_companies: [0, 0.6, 'Between 0 and 60% a year'],

@@ -1,6 +1,6 @@
 import { countryModel } from '../kit/country';
 import { estimatedBy, withRest } from '../kit/estimate';
-import { joined, words } from '../kit/number';
+import { joined, measured, share, words } from '../kit/number';
 import * as method from '../methods';
 import { peggedCurrency } from '../money/currency';
 import * as note from '../notes';
@@ -309,6 +309,15 @@ export const barbados = countryModel({
     inflationThisYear: by.money.inflationThisYear.of(0.02567, 2026, {
       note: 'From December to December: 3.7%',
     }),
+    aim: measured(
+      share({ promise: 1 }),
+      from.cbbarbadosPeg.at(
+        '“it’s one US dollar equals two Barbados dollars, every day”',
+        2021,
+        note.moneyAim3,
+      ),
+      method.moneyAim,
+    ),
   },
 
   banks: {
@@ -489,7 +498,7 @@ export const barbados = countryModel({
   companies: {
     debt: estimatedBy(method.companyDebtFill),
     bankLoans: estimatedBy(method.bankLoansCompaniesCredit),
-    loanRate: by.companies.loanRate.wbLendingRate.of(0.0805, 2022),
+    loanRate: estimatedBy(method.loanRateUsualGap),
     cash: estimatedBy(method.banksFill),
     profitsOwnedAbroad: estimatedBy(method.profitOwnedAbroadFill),
     profitsFromAbroad: estimatedBy(method.profitReceivedAbroadFill),

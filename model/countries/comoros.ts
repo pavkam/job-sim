@@ -270,6 +270,10 @@ export const comoros = countryModel({
     inflationThisYear: by.money.inflationThisYear.of(0.0395, 2026, {
       note: 'From December to December: 7.4%',
     }),
+    aim: by.money.aim.bdfFrancs.of({ law: 1 }, 2026, {
+      at: '“1 euro = 491.968 Comorian francs (KMF)”',
+      note: 'Held by an agreement with France, whose treasury guarantees that the francs can be changed into euros without limit',
+    }),
   },
 
   banks: {
@@ -434,7 +438,7 @@ export const comoros = countryModel({
   companies: {
     debt: estimatedBy(method.companyDebtFill),
     bankLoans: estimatedBy(method.bankLoansCompaniesCredit),
-    loanRate: by.companies.loanRate.wbLendingRate.of(0.0803, 2022),
+    loanRate: estimatedBy(method.loanRateUsualGap),
     cash: estimatedBy(method.banksFill),
     profitsOwnedAbroad: by.companies.profitsOwnedAbroad.of(0.0039, 2023, {
       at: 'IMF BOP, debit: D_F5_D4S (direct investment income on equity, with reinvested earnings) + P_F5_D4S (portfolio equity income), 2021, 2022, 2023, 0.0022 of GDP (World Bank NY.GDP.MKTP.CD); over GDP times one minus the labour share (0.5767 of GDP)',

@@ -1,6 +1,6 @@
 import { countryModel } from '../kit/country';
 import { estimatedBy, withRest } from '../kit/estimate';
-import { joined, words } from '../kit/number';
+import { joined, measured, share, words } from '../kit/number';
 import * as method from '../methods';
 import { stillCurrency } from '../money/currency';
 import * as note from '../notes';
@@ -265,6 +265,24 @@ export const belarus = countryModel({
     inflationThisYear: by.money.inflationThisYear.of(0.05091, 2026, {
       note: 'From December to December: 5.2%',
     }),
+    priceGoal: measured(
+      share(0.07),
+      from.belarusGoals2026.at(
+        '“consumer price growth - not more than 7%”',
+        2026,
+        'An upper end, set by decree of the president for 2026',
+      ),
+      method.bankLaws,
+    ),
+    lawfulAim: measured(
+      share({ prices: 1 }),
+      from.belarusBank.at(
+        '“Main objectives to maintain price stability”',
+        2026,
+        'On the page of the president. We have not read its law',
+      ),
+      method.bankLaws,
+    ),
   },
 
   banks: {

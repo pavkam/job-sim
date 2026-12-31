@@ -563,6 +563,15 @@ export const oilShareRevenueNga: Method = {
     ],
   },
 };
+export const openByLaw: Method = {
+  id: 'm_open_by_law',
+  title: 'Work that anybody may begin',
+  explanation:
+    'Some work asks for a diploma before somebody may begin it, other work does not. We write a 1 where we read the rules of a country and they let people begin without one, also if the employer has to train them afterwards.\n\nWhat to keep in mind\nWhere there is no number, either the law closes the work or nobody has looked yet. Employers may still ask for more than the law does.',
+  formula: '1 = the rules let people begin without a diploma or a licence',
+  inputs: [],
+  maths: { tex: String.raw`o = 1`, where: ['o: the work is open to anybody'] },
+};
 export const goodsExportShareNga: Method = {
   id: 'm_goods_export_share_nga',
   title: 'Crude oil as a share of all goods Nigeria sold abroad',
@@ -1437,6 +1446,86 @@ export const newCapitalTaxFill: Method = {
       'τ: rate on profits in the law [profit_tax_rate]',
       'p: part of the tax that is left after what may be taken off',
       'c: countries that have both numbers',
+    ],
+  },
+};
+export const noChoiceAfter: Method = {
+  id: 'm_no_choice_after',
+  title: 'Who would have nothing to live on after a job goes, counted',
+  explanation:
+    "The American Census Bureau asks the same people about their work, what the others at home earn and what the home has at the bank. We take everybody of 18 to 64 who has work and ask: if the pay stopped today, who would live where nobody else earns, with less money than the home needs for so many months?\n\nWhat a home needs\nThe official line of poverty for a home of that size. That is little. With twice as much, more have nothing left, and that is the high end of the range.\n\nWhat it leaves out\nBenefits come on top: who gets them starts to count when they end. Debts aren't taken off, nor help from family elsewhere added. About a quarter of the amounts at the bank is filled in by the Census Bureau, since not everybody answers. Which level of schooling an occupation asks for is our reading of its title.\n\nHaving nothing to live on doesn't mean that somebody starts a business. It says who can't wait for a good job.",
+  formula:
+    'share = people where nobody else earns and money < months x need / all people with work of that level',
+  inputs: ['nobody_else_earns'],
+  maths: {
+    tex: String.raw`p_m = \frac{N(a = 0,\; b < m\,c)}{N}`,
+    where: [
+      'p_m: have nothing to live on after m months [no_choice_after_1_month]',
+      'N: people with work of that level',
+      'a: others at home who earn',
+      'b: money at the bank',
+      'c: what the home needs in a month',
+    ],
+  },
+};
+export const noChoiceAfterGermany: Method = {
+  id: 'm_no_choice_after_germany',
+  title: 'Who would have nothing to live on after a job goes, moved from the United States',
+  explanation:
+    'An American survey asks the same people what they have at the bank and who else at home earns. We found none for this country that we may read. So we begin with the American count and change the two things that we know here.\n\nMoney\nThe OECD counts in both countries who has less within reach than three or six months at the line of poverty: 34.5% and 46.8% here, 46.3% and 57.3% in the United States. We move the American shares by this step on a bell curve, so that no share goes below 0 or above all. One month takes the step of three, one and two years that of six.\n\nHomes\nThen we count how many live where nobody else earns here, in place of there.\n\nWhat it borrows\nThat the same people are alone and short of money as often as in the United States, and that the four levels of work are as far apart. Both may differ here. Benefits come on top: who gets them starts to count when they end.',
+  formula: 'share = nobody else earns here x N(N^-1(share there / nobody else earns there) + step)',
+  inputs: [
+    'nobody_else_earns',
+    'no_choice_after_1_month',
+    'no_choice_after_3_months',
+    'no_choice_after_6_months',
+    'no_choice_after_12_months',
+    'no_choice_after_24_months',
+  ],
+  maths: {
+    tex: String.raw`p = q\,\Phi\!\left(\Phi^{-1}\!\left(\frac{p_{US}}{q_{US}}\right) + s\right)`,
+    where: [
+      'p: have nothing to live on after so many months [no_choice_after_1_month]',
+      'q: live where nobody else earns [nobody_else_earns]',
+      'p_{US}: the same as p in the United States',
+      'q_{US}: the same as q in the United States',
+      's: how much less often people here are short of money, a step on the bell curve',
+    ],
+  },
+};
+export const nobodyElseEarns: Method = {
+  id: 'm_nobody_else_earns',
+  title: 'Who lives where nobody else earns, counted',
+  explanation:
+    "The American Census Bureau asks everybody in a home what they earn each month. We count, of people of 18 to 64 who have work, how many live where nobody else had pay in that month: they live alone, with children, or with others who don't earn.\n\nWho shares a flat with somebody who earns doesn't count here, also if the two share nothing.",
+  formula: 'share = people where nobody else earns / all people with work of that level',
+  inputs: [],
+  maths: {
+    tex: String.raw`q = \frac{N(a = 0)}{N}`,
+    where: [
+      'q: live where nobody else earns [nobody_else_earns]',
+      'N: people with work of that level',
+      'a: others at home who earn',
+    ],
+  },
+};
+export const nobodyElseEarnsGermany: Method = {
+  id: 'm_nobody_else_earns_germany',
+  title: 'Who lives where nobody else earns, from the homes of a country',
+  explanation:
+    "Eurostat counts who lives with whom and who of them works. Whoever lives alone has nobody else who earns. In couples of which only one works, that is one of the two.\n\nFor homes of several adults who are no couple, such as grown children with a parent, the table doesn't say how many earn. We take them as homes of three. The low end takes none of them as the only one who earns, the high end as many as possible.\n\nBy the schooling that the work asks for there is no such table. In the United States the four levels hardly differ, so we take that small difference from there.",
+  formula: 'share = (alone + couples with one who earns + part of other homes) / all who work',
+  inputs: ['nobody_else_earns'],
+  maths: {
+    tex: String.raw`q = \frac{A + \tfrac{1}{2} C + H}{N} \cdot \frac{q_{US,l}}{q_{US}}`,
+    where: [
+      'q: live where nobody else earns [nobody_else_earns]',
+      'A: live alone',
+      'C: people in couples of which one works',
+      'H: the only one who earns in other homes',
+      'N: all who work',
+      'q_{US,l}: the same in the United States, at this level of work',
+      'q_{US}: the same in the United States, all levels',
     ],
   },
 };
@@ -2672,7 +2761,7 @@ export const policyRateAbroad: Method = {
   id: 'm_policy_rate_abroad',
   title: 'What the other central banks ask',
   explanation:
-    'The mean of the rates that all other central banks set. A money counts for more if the countries that pay with it buy and sell more abroad.\n\nWho counts as one\nCountries that share a money, use the money of another or hold theirs to it count with the bank that sets its rate. So all of the euro area is one, and Saudi Arabia counts with the US dollar. The own money of a place is left out with everybody on it.\n\nWhat it leaves out\nPlaces whose rate we don’t know. They make up 5.1% of all trade.',
+    'The mean of the rates that all other central banks set. A money counts for more if the countries that pay with it buy and sell more abroad.\n\nWho counts as one\nCountries that share a money, use the money of another or hold theirs to it count with the bank that sets its rate. So all of the euro area is one, and Saudi Arabia counts with the US dollar. The own money of a place is left out with everybody on it.\n\nWhat it leaves out\nPlaces whose rate we don’t know. They make up 4.9% of all trade.',
   formula:
     'mean = sum(rate of each other money * trade of the countries on it) / sum(trade of the countries on it)',
   inputs: ['policy_rate', 'monetary_regime', 'anchor_currency', 'exports', 'imports', 'gdp'],
@@ -3224,6 +3313,24 @@ export const monetaryRegimeTaiwan: Method = {
     'The IMF sorts the money policy of its members into kinds, and Taiwan is not a member. Its central bank sets its own policy rate: in December 2026 it raised it by 0.125 points, and it says it does so to keep prices and the financial system stable and, within that, to help the economy grow. That is the kind the IMF calls a central bank that sets its own rate, so we give Taiwan that kind. It has no published inflation target.',
   formula: '',
   inputs: ['policy_rate'],
+};
+export const moneyAim: Method = {
+  id: 'm_money_aim',
+  title: 'What a central bank says about its exchange rate',
+  explanation:
+    'We read the page, the speech or the report in which the central bank itself says what it does about its exchange rate, and keep the sentence. Each country gets one of six kinds.\n\nThe six kinds\nHeld at a rate by a law or a treaty. Held at a rate by a promise of the bank. Steered without a promised rate. Set by the market, but the bank may move it when it is too high or too low. Set by the market, and the bank only calms wild days. Set by the market, and the page names no reason to step in.\n\nWhat to keep in mind\nThis is what the banks say. What their money really did is a number of its own. A bank can change its mind, and some pages are years old: the year beside the number is that of the page. Many countries are missing, since we found no such page or its site does not let programs in.',
+  formula: '1 = the kind that the bank’s own words fit',
+  inputs: [],
+  maths: { tex: String.raw`a_k = 1`, where: ['a_k: the bank’s words fit kind k'] },
+};
+export const moneyByLaw: Method = {
+  id: 'm_money_by_law',
+  title: 'Whose money a place uses, where the IMF’s table has no line for it',
+  explanation:
+    'The IMF’s yearly table covers its members. For four places outside it we read what the central bank or the office concerned writes, and keep the sentence. Puerto Rico and Guam use the US dollar. The franc of the French Pacific is held to the euro.\n\nWhat to keep in mind\nFor Cuba we found no such text. Palestine uses the shekel, which isn’t entered yet.',
+  formula: '1 = the kind of money that the text names',
+  inputs: [],
+  maths: { tex: String.raw`r_k = 1`, where: ['r_k: the place has money of kind k'] },
 };
 export const wearWithoutHomes: Method = {
   id: 'm_wear_without_homes',
@@ -3927,6 +4034,15 @@ export const averagePayFromCostRatio: Method = {
       'm: median of survey earnings over labour cost in accepted countries',
     ],
   },
+};
+export const bankLaws: Method = {
+  id: 'm_bank_laws',
+  title: 'What the law tells a central bank',
+  explanation:
+    'For central banks that have neither a target for prices nor a fixed exchange rate we read the law, or what the bank or the government itself writes. We keep the sentence and sort it.\n\nThe answers\nThe aim: steady prices, steady prices first and then the economy, several aims side by side, or the worth of the money. Who has the last word: the bank, or a government that has to agree. What it moves: an interest rate, the amount of money and loans, or both. Where a government or parliament names how much prices should rise, that number is kept too, also where it is only an upper end. A number that the bank itself names as its target is kept apart from it.\n\nWhat to keep in mind\nA law says what should be, not what is done. Steady banks and payments are not counted as an aim, since every central bank looks after them. Where the text says nothing, there is no answer. The year is that of the text.',
+  formula: '1 = the answer that the text gives',
+  inputs: [],
+  maths: { tex: String.raw`a_k = 1`, where: ['a_k: the text gives answer k'] },
 };
 export const groupBySector: Method = {
   id: 'm_group_by_sector',
@@ -4724,6 +4840,15 @@ export const crisisKinds: Method = {
     ],
   },
 };
+export const currencyMix: Method = {
+  id: 'm_currency_mix',
+  title: 'Which currencies a mix is made of',
+  explanation:
+    'Some central banks hold their money to a mix of currencies and not to a single one. We read what the bank itself writes about the mix and take over its weights.\n\nWhat to keep in mind\nWe know the weights only of Morocco and Botswana. Other banks name the currencies without weights, or keep them secret.',
+  formula: 'weight = part of the currency in the mix, as the bank states it',
+  inputs: [],
+  maths: { tex: String.raw`\sum_k w_k = 1`, where: ['w_k: part of currency k in the mix'] },
+};
 export const kindPayGroup: Method = {
   id: 'm_kind_pay_group',
   title: 'Kinds of business that are published only together',
@@ -5221,6 +5346,39 @@ export const loanRateFollows: Method = {
       'f: points that loans follow [loan_rate_follows]',
       'Δl_t: change of the rate on loans over 12 months [loan_rate]',
       "Δb_t: change of the central bank's rate over the same months [policy_rate]",
+    ],
+  },
+};
+export const loanRateOwnGap: Method = {
+  id: 'm_loan_rate_own_gap',
+  title: 'What companies pay for a loan, from the country’s own gap',
+  explanation:
+    'The published rate is some years old, and the central bank has moved since. Banks ask for more than the central bank does, and that gap changes less than the rates. So we take the gap of the year of the old rate and add it to the central bank’s rate of today.\n\nHow far off it can be\nWe tried it on 81 pairs of years, 5 years apart, where both rates are known: half were off by less than 0.9 percentage points and nine in ten by less than 4.5. The old rate left as it is was off by 1.5 points in the middle.',
+  formula: 'rate = central bank rate now + (loan rate then − central bank rate then)',
+  inputs: ['policy_rate'],
+  maths: {
+    tex: String.raw`r = p + (r_0 - p_0)`,
+    where: [
+      'r: what companies pay for a loan [lending_rate_companies]',
+      'p: the central bank’s rate now [policy_rate]',
+      'r_0: the last published loan rate',
+      'p_0: the central bank’s rate in that year',
+    ],
+  },
+};
+export const loanRateUsualGap: Method = {
+  id: 'm_loan_rate_usual_gap',
+  title: 'What companies pay for a loan, from the usual gap',
+  explanation:
+    'No recent rate is published, or no central bank rate of that year could be read. So we take the central bank’s rate of today and add the middle gap between both rates in countries with the same income level. In poorer countries banks ask for more on top.\n\nHow far off it can be\nWe tried it on 98 countries whose rate is known: half were off by less than 1.1 percentage points and nine in ten by less than 5.5. The middle rate of the income level, which we used before, was off by 2.1 points in the middle.',
+  formula: 'rate = central bank rate now + middle gap of countries with the same income level',
+  inputs: ['policy_rate', 'lending_rate_companies'],
+  maths: {
+    tex: String.raw`r = p + \operatorname{median}_c (r_c - p_c)`,
+    where: [
+      'r: what companies pay for a loan [lending_rate_companies]',
+      'p: the central bank’s rate now [policy_rate]',
+      'r_c, p_c: both rates in a country c with the same income level',
     ],
   },
 };
@@ -6438,6 +6596,22 @@ export const stateEmploysAccounts: Method = {
     ],
   },
 };
+export const stateHealthStudy: Method = {
+  id: 'm_state_health_study',
+  title: 'Whom the state employs in health in India, by kind of work',
+  explanation:
+    'A study of the survey of 2017 and 2018 says how many doctors, nurses and others work in India, and which part of each works in private practices and hospitals. We take what is left as employed by the state, and add up the kinds of work.\n\nWhat to keep in mind\nThe survey is old. Cleaners, clerks and others without a health profession are missing, and so are carers.',
+  formula: 'share = sum over kinds of work (people x (1 - private share)) / all people',
+  inputs: [],
+  maths: {
+    tex: String.raw`g = \frac{\sum_k N_k\,(1 - p_k)}{\sum_k N_k}`,
+    where: [
+      'g: part of the people in health whom the state employs',
+      'N_k: people in kind of work k',
+      'p_k: part of them in private employment',
+    ],
+  },
+};
 export const trainingByLaw: Method = {
   id: 'm_training_by_law',
   title: 'How long the law makes somebody train before they may do this work',
@@ -6477,6 +6651,24 @@ export const statePaysWithInsurance: Method = {
     tex: String.raw`s = \frac{\sum_p P_p}{E}`,
     where: [
       's: part that the state pays; P: what each public programme pays; E: all that is spent',
+    ],
+  },
+};
+export const stateStaffEnds: Method = {
+  id: 'm_state_staff_ends',
+  title: 'Whom the state employs in schools and hospitals, between two ends',
+  explanation:
+    'No survey of this country says who employs its teachers and nurses. Its own statistics count the staff of schools or hospitals by who owns them. But they leave people out: tutors, courses, some kinds of schools.\n\nThe two ends\nThe low end takes everybody who wasn’t counted for private: the state’s staff over all people at work in the industry. The high end takes them to be split like those who were counted: the state’s staff over the counted staff. We take the middle of the two, and show both as the range.\n\nHow good it is\nIt is our estimate, and we have nothing to test it with. The two ends lie far apart, so read the range and not only the middle. In China the census of 2023 found fewer people in education than we divide by. With its number the state would employ 68%, close to our middle of 67%.',
+  formula:
+    'share = (state staff / everybody at work in the industry + state staff / counted staff) / 2',
+  inputs: ['employment_by_isic_section'],
+  maths: {
+    tex: String.raw`g = \tfrac{1}{2}\left(\frac{S}{E} + \frac{S}{C}\right)`,
+    where: [
+      'g: part of the people in the industry whom the state employs',
+      'S: the state’s staff',
+      'E: everybody at work in the industry',
+      'C: the staff that was counted',
     ],
   },
 };

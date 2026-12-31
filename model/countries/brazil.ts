@@ -668,7 +668,7 @@ export const brazil = countryModel({
     bankFreeLoansSetAnew: estimatedBy(method.loansSetAnewDue),
     bankLoansOfSmall: by.companies.bankLoansOfSmall.of(0.4709, 2025),
     loanRate: by.companies.loanRate.wbLendingRate.of(0.4533, 2025, {
-      note: note.lendingRateCompanies2,
+      note: note.lendingRateCompanies4,
     }),
     cash: estimatedBy(method.banksFill),
     profitsOwnedAbroad: by.companies.profitsOwnedAbroad.of(0.0865, 2023, {

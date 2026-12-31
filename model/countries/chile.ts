@@ -581,7 +581,7 @@ export const chile = countryModel({
     debt: by.companies.debt.of(0.9421, 2024),
     bankLoans: estimatedBy(method.bankLoansCompaniesCredit),
     bankLoansOfSmall: by.companies.bankLoansOfSmall.of(0.2, 2025),
-    loanRate: by.companies.loanRate.wbLendingRate.of(0.0418, 2018),
+    loanRate: estimatedBy(method.loanRateOwnGap),
     cash: by.companies.cash.oecdFinBs.of(0.1493, 2025),
     profitsOwnedAbroad: by.companies.profitsOwnedAbroad.of(0.1289, 2023, {
       at: 'IMF BOP, debit: D_F5_D4S (direct investment income on equity, with reinvested earnings) + P_F5_D4S (portfolio equity income), 2021, 2022, 2023, 0.0621 of GDP (World Bank NY.GDP.MKTP.CD); over GDP times one minus the labour share (0.4817 of GDP)',

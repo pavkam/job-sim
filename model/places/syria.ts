@@ -183,7 +183,6 @@ export const syria = placeOnMap({
     safeReturn: estimatedBy(method.safeReturn),
     ownersAskForRisk: by.companies.ownersAskForRisk.of(0.198, 2026),
     lendersAskForRisk: estimatedBy(method.lendersAskRisk),
-    newCapitalTax: estimatedBy(method.newCapitalTaxFill),
   },
 
   farms: {

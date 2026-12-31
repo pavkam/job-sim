@@ -171,6 +171,7 @@ export const equatorialGuinea = placeOnMap({
     inflationThisYear: by.money.inflationThisYear.of(0.03304, 2026, {
       note: note.inflationThisYear2,
     }),
+    aim: by.money.aim.bdfFrancs.of({ law: 1 }, 2026),
   },
 
   banks: {
@@ -257,7 +258,6 @@ export const equatorialGuinea = placeOnMap({
     bankLoans: estimatedBy(method.bankLoansCompaniesCredit),
     safeReturn: estimatedBy(method.safeReturn),
     lendersAskForRisk: estimatedBy(method.lendersAskRisk),
-    newCapitalTax: estimatedBy(method.newCapitalTaxFill),
   },
 
   farms: {

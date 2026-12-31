@@ -464,6 +464,22 @@ export const employersOpen: readonly Check[] = [
       },
     }),
   check(
+    'recalculated',
+    'agrees',
+    'researcher-1',
+    '2026-12-31',
+    'Read anew at Eurostat and worked out again, with a script of its own',
+  ).of({
+    'AUT BEL BGR CZE EST HRV LTU LVA POL PRT ROU SVK TUR': every(25),
+    CHE: 'mfg_food mfg_metal construction wholesale retail transport logistics hotels food_service info_comms banking insurance real_estate legal_account admin_support education health social_care arts_sport personal_household',
+    CYP: 'mfg_food mfg_light mfg_process mfg_metal utilities construction wholesale retail logistics hotels food_service info_comms banking real_estate legal_account prof_other admin_support education health social_care arts_sport personal_household',
+    'DEU DNK ESP FRA GBR ITA NLD NOR SWE': every(26),
+    FIN: 'mining mfg_food mfg_light mfg_metal mfg_elec_veh utilities construction wholesale retail transport logistics hotels food_service info_comms banking real_estate legal_account prof_other admin_support education health social_care arts_sport personal_household',
+    'GRC IRL MKD SVN': every(24),
+    HUN: 'mining mfg_food mfg_light mfg_process mfg_metal mfg_elec_veh utilities construction wholesale retail logistics hotels food_service info_comms banking real_estate legal_account prof_other admin_support education health social_care arts_sport personal_household',
+    'ISL LUX MLT': every(22),
+  }),
+  check(
     'range',
     'differs_explained',
     'researcher-2',
@@ -680,6 +696,26 @@ export const employersOpen: readonly Check[] = [
     }),
   check(
     'range',
+    'differs_open',
+    'researcher-1',
+    '2026-12-31',
+    'The middle of {a} other countries is {b}%, more than 4 times apart. So the register may count in another way',
+  ).with(['a', 'b'], {
+    BEL: {
+      mfg_light: [31, 6.8],
+      mfg_process: [29, '5.0'],
+      hotels: [32, 8.5],
+      real_estate: [32, 11.3],
+    },
+    CHE: { hotels: [32, 8.5], food_service: [32, 10.9] },
+    CYP: { mfg_process: [29, '5.0'], mfg_elec_veh: [26, '6.0'] },
+    GBR: { mining: [25, 4.4], insurance: [12, 3.5] },
+    HUN: { banking: [32, 8.8] },
+    SVK: { health: [32, 7.6] },
+    SWE: { insurance: [12, 3.5] },
+  }),
+  check(
+    'range',
     'no_second_source',
     'researcher-2',
     '2026-12-30',
@@ -820,6 +856,13 @@ export const employersOpen: readonly Check[] = [
     .own()
     .of({ CAN: 'utilities', ISR: 'mfg_elec_veh utilities prof_other' }),
   check(
+    'recalculated',
+    'agrees',
+    'researcher-1',
+    '2026-12-31',
+    'Read anew at Eurostat and worked out again. A branch is kept secret, so it is section M less all its other branches',
+  ).of({ CHE: 'prof_other' }),
+  check(
     'range',
     'differs_open',
     'researcher-2',
@@ -883,6 +926,20 @@ export const employersOpen: readonly Check[] = [
       SVN: { health: [0.04854, 60.3, 2019] },
       SWE: { mfg_metal: [0.04465, 56.2, 2019] },
     }),
+  check(
+    'recalculated',
+    'agrees',
+    'researcher-1',
+    '2026-12-31',
+    'Read anew at Eurostat and worked out again. A branch is kept secret, so it is section C less all its other branches',
+  ).of({ CYP: 'mfg_elec_veh', FIN: 'mfg_process' }),
+  check(
+    'recalculated',
+    'agrees',
+    'researcher-1',
+    '2026-12-31',
+    'Read anew at Eurostat and worked out again. A branch is kept secret, so it is section H less all its other branches',
+  ).of({ 'CYP HUN': 'transport' }),
   check(
     'range',
     'differs_explained',

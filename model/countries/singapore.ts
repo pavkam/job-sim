@@ -403,6 +403,15 @@ export const singapore = countryModel({
     inflationThisYear: by.money.inflationThisYear.of(0.02317, 2026, {
       note: 'From December to December: 2.6%',
     }),
+    aim: measured(
+      share({ steered: 1 }),
+      from.masFramework.at(
+        '“centred on managing the Singapore dollar against a basket of currencies along a typically appreciating path or crawl within a policy band”',
+        2026,
+        'It calls this its only form of monetary policy',
+      ),
+      method.moneyAim,
+    ),
   },
 
   banks: {

@@ -38,6 +38,12 @@ const WAYS = NEW_RULES.flatMap(rules =>
       rules: { ...rules, wants, ...(state && { state }) } satisfies NewRules,
     })),
   ),
+).concat(
+  // Only where companies hire do they know that orders end, and with them who earns on those (comesOnce.ts).
+  NEW_RULES.map(rules => ({
+    name: `companies hire for customers, the rate ${rules.rate}`,
+    rules: { ...rules, hiring: 'where customers wait', wants: 'as surveys say' } satisfies NewRules,
+  })),
 );
 /** 2% of all jobs go in each of three years, and all that they made is still made. */
 const losing = (where: string): Scenario => {

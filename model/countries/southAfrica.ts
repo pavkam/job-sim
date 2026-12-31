@@ -152,6 +152,7 @@ export const southAfrica = countryModel({
       },
       2025,
     ),
+    stateByIsic: estimatedBy(method.stateStaffEnds),
     byIsic: table.jobs.byIsic.ZAF,
     payShare: estimatedBy(method.payShareByGroup),
     gdpShare: estimatedBy(method.gdpShareByGroup),

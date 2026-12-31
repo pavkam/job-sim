@@ -113,4 +113,4 @@ Most of it is profit, and in Ireland and Singapore households spend little of th
 | Mexico, as now | −6.5 | −13.8 / −12.2 |
 | Mexico, makers paid | +9.4 | +1.3 / +3.2 |
 
-Why isn't known yet.
+These numbers caught a boom and a crash of the whole world, which was a fault of that rule: [what comes once](lasting-shortage.md#what-comes-once). Slower waves are left, most of all in India and Mexico, and their cause is named there.

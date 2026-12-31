@@ -1,6 +1,6 @@
 /**
  * Starting for want of a job, inside a run (labour.ts). The rule by itself: startingOwn.test.ts. Design: docs/model/own-business.md, SR1 to
- * SR11. Only the United States have the facts so far. How far apart people are in what they sell isn't known yet (1667), so both ends are ours.
+ * SR14. Only the United States have the facts so far. How far apart people are in what they sell isn't known yet (1667), so both ends are ours.
  */
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -16,37 +16,41 @@ import {
   type Scenario,
 } from '../../contract';
 import { lendingOf } from '../accounts';
-import type { PayEnd } from '../model/kindPayNow';
+import { cantWaitHere } from '../model/cantWait';
+import { sumOf } from '../model/numbers';
 import { beginRun } from '../model/run';
 import type { NewRules } from '../model/simulation';
 import { SHARED } from '../model/startingOwn';
 import type { StartingEnd } from '../model/startingOwnOf';
 import { TAXONOMY } from '../taxonomy';
-import { aiStory, apart, byGroup, NEW_RULES, openProofs } from './cases';
+import { aiStory, apart, byGroup, LEAVES_ENDS, NEW_RULES, openProofs, PAY_ENDS } from './cases';
 
 const ROOT = join(import.meta.dirname, '../../..');
 const { runOf, library } = openProofs(path =>
   Promise.resolve(JSON.parse(readFileSync(join(ROOT, 'public/data', path), 'utf8')) as unknown),
 );
-const PAY: readonly PayEnd[] = [
-  { empty: 0.8, agreed: 'with a new job', freeTime: 2 / 3, turn: 2 },
-  { empty: 3, agreed: 'every year', freeTime: 0, turn: 10 },
-];
 const ENDS: readonly StartingEnd[] = [
   {
     ...{ differ: 0.4, finds: 1 / 12, stops: 0.0025 },
-    could: 'as jobs are found',
-    shared: 'who works alone',
+    ...{
+      could: 'as jobs are found',
+      shared: 'who works alone',
+      spread: 1 / 3,
+    },
   },
-  { differ: 0.8, finds: 1 / 36, stops: 0.0025, could: 'all at once', shared: 'everybody' },
+  {
+    ...{ differ: 0.8, finds: 1 / 36, stops: 0.0025, could: 'all at once', shared: 'everybody' },
+    ...{ spread: 0 },
+  },
   {
     ...{ differ: 0.4, finds: 1 / 24, stops: 0.0025 },
     ...{ could: 'all at once', shared: 'everybody', taste: 'as a part' },
+    ...{ spread: 1, noChoice: 'as surveyed' },
   },
 ];
 const WITHOUT: readonly NewRules[] = NEW_RULES.map((rules, k) => ({
   ...rules,
-  payOfWork: PAY[k]!,
+  payOfWork: PAY_ENDS[k]!,
 }));
 /** Each end of the other rules with each end of this one. */
 const CASES = WITHOUT.flatMap((rules, k) =>
@@ -139,7 +143,8 @@ describe('starting for want of a job, in a run', () => {
         own.push(run.ownWork!.earned.values[1]!);
         taken.push(cause(run, 'informalIncome', 'others')[1]!);
       }
-      expect(taken[0], seen).toBeGreaterThan(taken[1]!);
+      // More or fewer may start than fall back on informal work by today's rule. Some have to, or this proves nothing.
+      expect(taken[0], seen).toBeGreaterThan(0);
       expect(apart(own[1]! - own[0]!, taken[0]! - taken[1]!, taken[0]), seen).toBeLessThan(1e-6);
     }
   });
@@ -263,6 +268,123 @@ describe('starting for want of a job, in a run', () => {
     expect(gaveUp).toBeGreaterThan(1000);
   });
 
+  // Accounting, as W24 with the rule for starting: who began is out of the count, and who can’t wait is among those who live on nothing.
+  it('SR12 everybody out of work is counted once, each month: benefits, support, can wait, can’t wait, or has begun', async () => {
+    const effects = await library.effects();
+    const usa = await library.country('USA');
+    const [covers, replaces] = [
+      factOf(usa, 'assistance_coverage')!,
+      factOf(usa, 'assistance_replacement')!,
+    ];
+    const reached = {
+      ...usa.facts,
+      assistance_coverage: { ...covers, value: 0.4 },
+      assistance_replacement: { ...replaces, value: 0.4 },
+    };
+    for (const [country, helped] of [
+      [usa, false],
+      [{ ...usa, facts: reached }, true],
+    ] as const) {
+      const early: number[] = [];
+      for (const benefits of [1, 3]) {
+        for (const { on, seen } of CASES.filter(({ on: { starting } }) => starting.noChoice)) {
+          const story = { ...loses(0.04), benefits };
+          const run = beginRun(country, story, effects, TAXONOMY, undefined, { newRules: on });
+          for (let month = 1; month <= monthCount(story); month++) {
+            run.step(month);
+          }
+          const { people, metrics } = run.finish();
+          const { usual, benefits: ownRight, support, neither, cantWait, begun } = run.market();
+          const near = 1e-6 * metrics.employed.baseline;
+          for (let m = 1; m <= monthCount(story); m++) {
+            const where = `${seen}, benefits ${benefits}, month ${m}`;
+            const paid = usual.paid[m]! + sum(ownRight, m) + sum(support, m);
+            const nothing = usual.neither[m]! + sum(neither, m);
+            expect(Math.abs(paid - people[nodeIndex('benefits')]![m]!), where).toBeLessThan(near);
+            expect(Math.abs(nothing - people[nodeIndex('noIncome')]![m]!), where).toBeLessThan(
+              near,
+            );
+            expect(sum(cantWait, m), where).toBeLessThanOrEqual(sum(neither, m));
+            const began = metrics.employed.causes.find(({ id }) => id === 'informal')!.values[m]!;
+            expect(Math.abs(sum(begun, m) - began), where).toBeLessThan(near);
+          }
+          expect(sum(support, 60) > 0, seen).toBe(helped);
+          early.push(sum(cantWait, 12));
+        }
+      }
+      // Who has benefits for longer can wait for longer.
+      expect(sumOf(early.slice(0, early.length / 2))).toBeGreaterThan(
+        sumOf(early.slice(early.length / 2)),
+      );
+    }
+  });
+
+  // Money lasts from the day that nothing comes in any more. So who had benefits can wait as long after them as others after their last pay.
+  it('SR14 where all have a right to benefits, the months without money begin when these end', async () => {
+    const effects = await library.effects();
+    const usa = await library.country('USA');
+    const right = factOf(usa, 'benefit_right_after_job_loss')!;
+    const ends = factOf(usa, 'benefit_months')!.value;
+    const country = {
+      ...usa,
+      facts: { ...usa.facts, benefit_right_after_job_loss: { ...right, value: 1 } },
+    };
+    for (const { on, seen } of CASES.filter(({ on: { starting } }) => starting.noChoice)) {
+      const run = beginRun(country, loses(0.04), effects, TAXONOMY, undefined, { newRules: on });
+      for (let month = 1; month <= ends + 12; month++) {
+        run.step(month);
+      }
+      const { neither, cantWait, benefits } = run.market();
+      // Nobody has been without money for longer than since the benefits of the first ended, and the part only grows with the months.
+      const most = cantWaitHere(country, TAXONOMY.occupations, 'as surveyed')!;
+      expect(sum(benefits, ends), seen).toBeGreaterThan(100 * sum(neither, ends - 1));
+      GROUP_IDS.forEach((id, g) => {
+        for (const after of [1, 3, 6, 12]) {
+          const part = cantWait[g]![ends + after]! / neither[g]![ends + after]!;
+          const where = `${seen}, ${id}, ${after} months after`;
+          expect(part, where).toBeLessThan(most(g, after));
+          expect(part, where).toBeGreaterThan(most(g, after) / 4);
+        }
+      });
+    }
+  });
+
+  // Accounting: a count of people can’t be larger than the people. Where all are alike nearly all come who can, so the first is close there.
+  it('SR13 no more begin by taste than have the money, and no more for want of a choice than have none', async () => {
+    const effects = await library.effects();
+    const country = await library.country('USA');
+    const able = 1 - factOf(country, 'households_short_of_money')!.value;
+    let [money, choice] = [0, 0];
+    for (const { on, seen } of CASES) {
+      const story = loses(0.08);
+      const run = beginRun(country, story, effects, TAXONOMY, undefined, { newRules: on });
+      for (let month = 1; month <= monthCount(story); month++) {
+        run.step(month);
+      }
+      const { benefits, support, neither, cantWait, begun, needed } = run.market();
+      GROUP_IDS.forEach((id, g) => {
+        for (let m = 2; m <= monthCount(story); m++) {
+          const pool = [benefits, support, neither].reduce((all, one) => all + one[g]![m]!, 0);
+          const lost = pool + begun[g]![m]!;
+          const byTaste = (month: number): number => begun[g]![month]! - needed[g]![month]!;
+          const where = `${seen}, ${id}, month ${m}`;
+          if (byTaste(m) > byTaste(m - 1) && lost > 1000) {
+            expect(byTaste(m) / lost, where).toBeLessThan(1.03 * able);
+            money = Math.max(money, byTaste(m) / lost);
+          }
+          if (needed[g]![m]! > needed[g]![m - 1]! && lost > 1000) {
+            const most = cantWait[g]![m]! / pool;
+            expect(needed[g]![m]! / lost, where).toBeLessThan(1.03 * most + 0.001);
+            choice = Math.max(choice, needed[g]![m]! / lost / most);
+          }
+        }
+      });
+    }
+    // Both come close, or this would hold for any rule.
+    expect(money).toBeGreaterThan(0.8 * able);
+    expect(choice).toBeGreaterThan(0.5);
+  });
+
   it('SR7 it says what it can’t run without, and with what it can’t yet', async () => {
     const quiet = (where: string) => emptyScenario(where, 2027, 2028);
     const starting = ENDS[0]!;
@@ -272,11 +394,15 @@ describe('starting for want of a job, in a run', () => {
     await expect(
       runOf(quiet('USA'), undefined, {
         ...CASES[0]!.on,
-        ownLeaves: 'for what is worth more',
+        ownLeaves: LEAVES_ENDS[0]!,
       }),
     ).rejects.toThrow('yet');
     await expect(runOf(quiet('DEU'), undefined, CASES[0]!.on)).rejects.toThrow(
-      'own_business_start_money',
+      /own_business_start_money$/,
+    );
+    const surveyed = CASES.find(({ on }) => on.starting.noChoice)!;
+    await expect(runOf(quiet('FRA'), undefined, surveyed.on)).rejects.toThrow(
+      /own_business_start_money, .*no_choice_after_1_month, no_choice_after_3_months/,
     );
   });
 

@@ -1,6 +1,6 @@
 import { countryModel } from '../kit/country';
 import { estimatedBy, withRest } from '../kit/estimate';
-import { joined, words } from '../kit/number';
+import { joined, measured, share, words } from '../kit/number';
 import * as method from '../methods';
 import { peggedCurrency } from '../money/currency';
 import * as note from '../notes';
@@ -307,6 +307,15 @@ export const bosniaAndHerzegovina = countryModel({
     inflationThisYear: by.money.inflationThisYear.of(0.05026, 2026, {
       note: note.inflationThisYear5,
     }),
+    aim: measured(
+      share({ promise: 1 }),
+      from.cbbhBoard.at(
+        '“As KM is tied to the “peg” currency, euro, the purchase of KM is carried out at the fixed exchange rate”',
+        2026,
+        'At 1.95583 marks to the euro. The page also speaks of its law, which we have not read',
+      ),
+      method.moneyAim,
+    ),
   },
 
   banks: {

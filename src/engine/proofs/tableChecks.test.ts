@@ -8,10 +8,12 @@ import {
   byCountry,
   cannotBe,
   gaveUp,
+  lastMoves,
   moreAtWork,
   moreThanAdded,
   overheats,
   runsAway,
+  stillMoving,
   type Told,
 } from './tableChecks';
 
@@ -138,6 +140,19 @@ describe('what cannot be in a story of lost jobs', () => {
       'GDP ends at 8.0% against the start, machines and people can make 5.0%',
     ]);
     expect(cannotBe({ ...FINE, canMake: -0.05 })).toHaveLength(1);
+  });
+
+  it('tells a number that stays from one caught on the way or in a swing', () => {
+    const years = Array.from({ length: 19 }, (_, year) => year);
+    expect(stillMoving(years.map(() => 0.08))).toBe(false);
+    expect(stillMoving(years.map(year => 0.002 * year))).toBe(false);
+    expect(stillMoving(years.map(year => 0.005 * year))).toBe(true);
+    expect(stillMoving(years.map(year => 0.02 * Math.sin((2 * Math.PI * year) / 5)))).toBe(true);
+    // One that falls only in its last years, after a long climb.
+    const crash = years.map(year => (year < 15 ? 0.01 * year : 0.14 - 0.03 * (year - 14)));
+    expect(stillMoving(crash)).toBe(true);
+    expect(lastMoves(crash).last).toBeCloseTo(-0.11, 12);
+    expect(lastMoves(crash).before).toBeCloseTo(0.05, 12);
   });
 
   it('finds a story that opens more jobs than it takes', () => {

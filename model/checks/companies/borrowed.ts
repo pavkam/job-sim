@@ -6,7 +6,7 @@ export const borrowed: readonly Check[] = [
     'range',
     'no_second_source',
     'researcher-1',
-    '2026-12-30',
+    '2026-12-31',
     'We guessed 42 known countries in the same way, each as if it weren’t known. Half of the guesses were off by less than 5 points, nine in ten by less than 14',
   )
     .own()

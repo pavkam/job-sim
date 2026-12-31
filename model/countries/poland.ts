@@ -713,7 +713,7 @@ export const poland = countryModel({
       at: 'ECB BSI.M.PL.N.A.A20.A.1.U6.2240.Z01.E, loans to companies by banks, December 2025, over GDP (Eurostat nama_10_gdp, B1GQ, CP_MEUR)',
     }),
     bankLoansOfSmall: by.companies.bankLoansOfSmall.of(0.6358, 2025),
-    loanRate: estimatedBy(method.banksFill),
+    loanRate: estimatedBy(method.loanRateUsualGap),
     cash: by.companies.cash.eurostatFinAccounts.of(0.1572, 2024),
     profitsOwnedAbroad: by.companies.profitsOwnedAbroad.of(0.0815, 2023, {
       at: 'IMF BOP, debit: D_F5_D4S (direct investment income on equity, with reinvested earnings) + P_F5_D4S (portfolio equity income), 2021, 2022, 2023, 0.0411 of GDP (World Bank NY.GDP.MKTP.CD); over GDP times one minus the labour share (0.5041 of GDP)',

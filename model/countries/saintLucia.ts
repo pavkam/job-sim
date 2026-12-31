@@ -308,6 +308,7 @@ export const saintLucia = countryModel({
     inflationThisYear: by.money.inflationThisYear.of(0.02898, 2026, {
       note: note.inflationThisYear4,
     }),
+    aim: by.money.aim.eccbPeg.of({ promise: 1 }, 2017),
   },
 
   banks: {

@@ -301,7 +301,6 @@ export const palau = placeOnMap({
     profitsFromAbroad: estimatedBy(method.profitReceivedAbroadIncome),
     safeReturn: estimatedBy(method.safeReturn),
     lendersAskForRisk: estimatedBy(method.lendersAskRisk),
-    newCapitalTax: estimatedBy(method.newCapitalTaxFill),
   },
 
   farms: {

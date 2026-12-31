@@ -6,7 +6,7 @@ export const capitalForRisk: readonly Check[] = [
     'range',
     'agrees',
     'researcher-1',
-    '2026-12-30',
+    '2026-12-31',
     'At least the 8% that the Basel rules ask for, at most 60%; filled by the median of other countries, so no second source',
   )
     .own()
@@ -74,7 +74,7 @@ export const capitalForRisk: readonly Check[] = [
     'range',
     'agrees',
     'researcher-1',
-    '2026-12-30',
+    '2026-12-31',
     'At least the 8% that the Basel rules ask for, at most 60%; no second source for this country',
   )
     .own()
@@ -232,7 +232,7 @@ export const capitalForRisk: readonly Check[] = [
     'range',
     'differs_open',
     'researcher-1',
-    '2026-12-30',
+    '2026-12-31',
     'At least the 8% that the Basel rules ask for, at most 60%; no second source for this country',
   )
     .own()

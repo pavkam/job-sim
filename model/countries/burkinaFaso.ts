@@ -299,6 +299,7 @@ export const burkinaFaso = countryModel({
     inflationThisYear: by.money.inflationThisYear.of(0.021, 2026, {
       note: 'From December to December: 3.7%',
     }),
+    aim: by.money.aim.bdfFrancs.of({ law: 1 }, 2026),
   },
 
   banks: {
@@ -505,7 +506,7 @@ export const burkinaFaso = countryModel({
   companies: {
     debt: estimatedBy(method.companyDebtFill),
     bankLoans: estimatedBy(method.bankLoansCompaniesCredit),
-    loanRate: by.companies.loanRate.wbLendingRate.of(0.0625, 2021),
+    loanRate: estimatedBy(method.loanRateOwnGap),
     cash: estimatedBy(method.banksFill),
     profitsOwnedAbroad: by.companies.profitsOwnedAbroad.of(0.0779, 2023, {
       at: 'IMF BOP, debit: D_F5_D4S (direct investment income on equity, with reinvested earnings) + P_F5_D4S (portfolio equity income), 2021, 2022, 2023, 0.044 of GDP (World Bank NY.GDP.MKTP.CD); over GDP times one minus the labour share (0.5653 of GDP)',

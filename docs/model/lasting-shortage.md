@@ -150,6 +150,57 @@ $$
 
 **What I expect.** In the first years people spend *less* of a new dollar than today, 79 cents of pay and 55 to 71 of profit in the United States before growth, and later more. So a shortage starts deeper and then closes by itself where the state goes on buying, but slowly: $1/k$ is 30 years, so after 18 years it isn't over. Where states close their books it doesn't close. Moving pay to profit does little in most countries, more in the United States. If a run shows something else, the rule or my reasoning is wrong, and the page will say which.
 
+### What comes once
+
+**The world boomed and crashed with this rule, and it was a fault of the rule.** With the rate expected to stay and profit going as surveys say, GDP of the whole world rose for 15 years and then fell within four. So a number after 19 years caught a phase of a swing and no level. The smallest world that does it is the United States, Germany and Japan. India and Mexico aren't needed for it.
+
+It takes two things together. Companies build for what they expect to sell, and owners spent the profit on what was built as if it stayed. So building brought customers and customers brought building, until the rates of all banks were at zero. Take away either and it is calm. With the banks held still it is worse. Tighter credit isn't the cause, and neither is how much of what they own people spend, at 1 or at 5 cents.
+
+**An order that closes a gap comes once.** Companies know that and build nothing for such customers ([investment](companies.md#investment)). Who works or owns there can't believe the opposite about the same dollar. So nobody takes it for lasting. It is theirs, and what they don't spend they own.
+
+$$
+o = I - u, \qquad o_{\text{pay}} = (1 - t_w)\,o \sum_s \mu_s\,\alpha_s, \qquad o_{\text{profit}} = (1 - t_\pi)\,o \sum_s \mu_s\,(1 - \alpha_s)
+$$
+
+$I$ is what companies got delivered more than at the start, $u$ what the capital that they added needs each year to stay as it is, $\mu_s$ what kind of business $s$ adds here to a dollar of investment, its suppliers with it, $\alpha_s$ the part of that which is pay, and $t$ the part that the state takes at the start. Machines from abroad are in none of it. Of $o_{\text{profit}}$ owners spend nothing at once, of $o_{\text{pay}}$ workers spend what they spend of any dollar that may pass. No new number is needed. The code is [comesOnce.ts](../../src/engine/model/comesOnce.ts).
+
+**Written down before the first run**, and what came:
+
+1. *A country that settles ends the same with and without it, since at rest nothing is built beyond $u$.* Yes: with the bank still and a twentieth of the shock, for each 1 of the whole shock the United States end at +1.8 and +1.8, Germany at +0.7 and +0.6, Japan at −1.4 and −1.5, India at −4.2 and −4.1. Brazil settles in neither (CO3 for the rule alone).
+2. *The book closes as before.* Yes, also where companies hire (OH2).
+3. *Down as up.* Yes (CO1).
+4. *What comes once lies between nothing and what was built beyond $u$.* Yes, in every country (CO1).
+5. *A tiny shock gives the same path as a full one, scaled, while no bank is at zero.* Not tested: banks reach zero early, and with every bank still the paths run into the limit of what people can make.
+
+GDP of the United States, Germany and Japan alone in a world, in %, over 40 years. "All of it" is a trial beside it: every dollar built beyond $u$ counts as profit that comes once.
+
+| | Profit by surveys: highest, then lowest after it | At the end | Profit by who owns: highest, then lowest after it | At the end |
+| --- | --- | --- | --- | --- |
+| Before | +22.1, then −4.6 | +26.9 | +21.4, then −5.0 | +25.6 |
+| **What comes once isn't planned on** | +21.7, then +15.7 | +17.0 | +18.2, then +10.3 | +12.3 |
+| All of it | +20.9, then +18.1 | +18.1 | +15.6, then +13.0 | +13.0 |
+
+**In a world of the 40 largest economies**, over 40 years:
+
+| | Before: highest, then lowest after it | With the rule |
+| --- | --- | --- |
+| United States, profit by surveys | +22.9, then −1.3 | +19.6, then +13.3 |
+| Japan, profit by surveys | +22.3, then −1.3 | +17.8, then +12.0 |
+| All 40, profit by who owns | +7.5, then +5.2 | +7.3, then +6.1 |
+| All 40, rate comes back, profit by surveys | +9.8, then +6.4 | +8.8, then +7.2 |
+
+So the crash of the whole world was one of profit by surveys with a rate that stays. With profit by who owns, small worlds crash and the large one only dips.
+
+**A second cause stays.** The crash is gone and slower waves are left. They come from what workers who are short of money spend at once of their pay on such orders: if they spent nothing of it, the three countries above would rise to +22.5 and then only sink slowly to +17.6, and with every bank still they would come to rest. That they spend it is right. Likely the mistake is with companies: they leave out orders that end, but not the customers who only come because somebody earns on those orders, and they build for them. Whether that is it is still to be tested, by taking those customers out too. CO4 is the proof of what should hold, and it fails: with every bank still these three don't come to rest within 40 years. It is a wave of the kind that the page on companies [names as a known miss](companies.md#investment).
+
+**India and Mexico.** As a world of two they go up to +5 and in year 33 down to −14. If companies there don't build for what they sell, nothing of that is left. What stays is slow: from +2 in year 14 to −3 in year 40, with both rates at zero. Mexico's state owes 60% of GDP less by then and India's 26%, so people own less and spend less to get it back. That is what the rule says, in runs where the state answers nothing. If only what workers spend at once of their pay on orders is left out, the fall is smaller but stays, from +6 in year 18 to −7 in year 40. All of them count imports [at usual output](#question-2-what-brings-a-money-back). With today's count for imports and without this rule about orders the fall is −32.
+
+**India by itself goes up and down for ever for another reason: its bank.** It does so without this whole rule too, between 0 and +7, while its rate goes from 0 to 6% and back in eight or nine years. Without this rule and with the rate held still it comes to rest. If companies don't build for what they sell it doesn't. That its bank goes too far is still open.
+
+**The facts aren't the reason, but India's are weak.** What people in Mexico own is published. For India the homes are a guess, and they are six tenths of all that people own there ([what was read](../research/wealth_large.md)). The three countries that turn have published numbers.
+
+**What is weak here.** The split into pay and profit is that of the start. While a company fills an order with people who have time to spare, nobody earns more pay on it, so workers then learn a loss that they never had, and owners a gain. Homes that are built to close a gap still count as if they went on. And what owners spend is split by reason in the parts of what they plan with: if these nearly cancel out, the parts could get large while their sum stays right.
+
 ### What came
 
 *The rule is in the engine, switched off* ([ownHere.ts](../../src/engine/model/ownHere.ts)). Of the limits, 1 and 2 are proven in runs of six countries, at both ends of the bank's rate and of who gets the profit, with a state that answers what it owes and without (OH1 to OH4), limit 1 against the same run without the rule, 3 for all 48 countries, 4 to 7 in the smallest economy, beside the engine (`ownBook.test.ts`). **4 to 7 are neither passed nor failed yet in a run.**
@@ -182,7 +233,7 @@ The second column is a trial, no repair. It takes the leak away, but leaves the 
 
 **Not explained yet:** in the United States the rule lowers GDP in both columns, and people own less in both, 27% of GDP less with the leak and 7% without. Its state isn't the reason: it owes more than without the rule, not less, after 18 years 9.5% of GDP more than at the start against 22.7% less.
 
-**Since then the makers are paid**, behind a switch of its own ([what came](machines-abroad.md#what-came)). GDP is higher in most countries, but in India and Mexico the rule still lowers it by 6 to 10% after 18 years, and in the United States by 13 to 15%. So the leak was a fault of its own and not the reason. **Until the reason is known the rule stays out of the app.** In Germany and Japan the rule raises GDP there, but for Japan with profit by surveys, where it changes nothing.
+**Since then the makers are paid**, behind a switch of its own ([what came](machines-abroad.md#what-came)). GDP is higher in most countries, but in India and Mexico the rule still lowers it by 6 to 10% after 18 years, and in the United States by 13 to 15%. So the leak was a fault of its own and not the reason. The reason [is known now](#what-comes-once): those runs caught a boom and a crash of the whole world, so none of the numbers after 18 years on this part of the page is a level. **Until a table of all countries has been run again the rule stays out of the app.** In Germany and Japan the rule raises GDP there, but for Japan with profit by surveys, where it changes nothing.
 
 **A second sum that isn't zero.** What states pay to lenders abroad for their debt moves in every country and arrives in none. After 18 years states pay 0.5% of the world's GDP a year less than at the start, under today's rules 0.8% more. [Who owns what](claims.md) asks for both to be passed on, in its point 6.
 
@@ -207,11 +258,63 @@ What follows:
 
 **A first rule for these imports failed.** It counted all that idle people would make. Taiwan's money ends 12% dearer with it, not 21%, and Sweden's 2, not 10. But if the state buys 3% of GDP less for good, everybody in Mexico and Thailand is back at work, and the rule still waits for their imports after 19 years. Behind that stands something else: GDP there stays 3.6 and 1.8% lower with as many at work as before. Fewer customers make people sell less, not lose work, and the bank sees no gap. That is a finding of its own (F37).
 
+### Where trade ends
+
+**In the engine behind a switch, `importsReturn`, and off.** The measure is in [usualOutput.ts](../../src/engine/model/usualOutput.ts), its proofs in [usualOutput.test.ts](../../src/engine/proofs/usualOutput.test.ts).
+
+**The question.** Trade counts what a country buys abroad less for good. What it buys less because of a slump comes back. So the rule has to know how much of the missing output is a slump. Today it takes the goods that stay unsold next to a machine, and that is too little in three ways:
+
+- **Machines wore out** while customers stayed away. They can be bought again.
+- **Who is out of work beyond that** would make more than at the start, since machines do a part of the old work.
+- **Who fell back on informal work** isn't out of work in any count. In Thailand that is 8 of 100 workers after 18 years, in Korea 7.
+
+**The rule.** What counts is how far GDP is from what all people would make in normal times, each as much as they can:
+
+$$
+s = q + N + \min\big(0,\; a\,(n - f) - h + l\big),
+$$
+
+$q$, $a$, $n$, $h$ and $l$ as in R10 of [the equations](equations.md): what is asked for against what people make in normal times, what one more person makes, who is at work beyond the usual, whom companies hired for more customers and whom they let go. $f$ are those who fell back on informal work, and $N$ what companies sell less to them. What $N$ buys is made, only not by a company, so it isn't missing. The imports that come back are $-s$ times what a dollar made here buys abroad, the part that was in the engine before.
+
+A bank leaves out two of these. It cuts for the idle, and no rate brings customers to people who have work. Trade asks another question, so it counts them.
+
+**No new number.** All of it is told by the run.
+
+**What it does.** The world together stays nearly where it was. Countries whose money rose because they looked poor for good fall far less:
+
+| GDP after 18 years, % against no AI | owners spend it, before | with the rule | and the bank sells its money | owners keep it, before | with the rule | and the bank sells its money |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Thailand | −26 | −9 | −5 | −27 | −17 | −15 |
+| Taiwan | −20 | −3 | 6 | −22 | −12 | −4 |
+| Japan | −13 | 1 | 4 | −15 | −7 | −5 |
+| Switzerland | −9 | 0 | 6 | −20 | −10 | −5 |
+| Sweden | −8 | 4 | 8 | −14 | −4 | −1 |
+| Korea | 21 | 11 | 12 | −1 | −1 | 2 |
+| Mexico | 12 | 12 | 12 | 12 | 2 | 0 |
+| India | 1 | −1 | 3 | 4 | −2 | −4 |
+| Poland | 6 | 4 | 8 | −2 | −3 | 0 |
+| Germany | 12 | 12 | 14 | 1 | 1 | 4 |
+| United Kingdom | 17 | 20 | 16 | 5 | 6 | 5 |
+| United States | 26 | 26 | 26 | 6 | 7 | 8 |
+| Brazil | 14 | 14 | 14 | 15 | 15 | 15 |
+| Türkiye | 16 | 16 | 16 | 17 | 17 | 17 |
+| World | 11.3 | 11.2 | 11.3 | 1.3 | 1.0 | 0.9 |
+
+"Before" lets the money rise at a bank that is at zero, as the first column with the rule does. Mexico and India lose at the end where owners keep what they gain. Our reading, not tested apart: the rule by itself makes their own money cheaper, but a money is a price against others. Once those of Japan and Thailand rise less, theirs falls less.
+
+**Where it fails.** Limit 1 says that no import waits for the end of a slump once as many have work as usual. If the state buys 3% of GDP less for good, everybody is back at work after 19 years, and the rule still counts output as missing: 1.6% of GDP in Mexico and 0.8 in Thailand, 0.5 in Korea and Brazil, 0.3 in Japan and the United Kingdom. In the United States and Sweden it is at most 0.2. The measure is right that people could make that much more. They have too few customers: where customers leave, only about half of the people who are too many are let go, also after 19 years, while kinds of business that grow hire one for one. The half comes from studies of the first five years (`jobs_per_output_years`), and the engine keeps it for good. The state's own staff was kept by the same rule until it was mended ([work](work.md)), and with it the United States and Sweden missed 0.9 and 0.8%. In Mexico and Thailand something else is at work too: counting places one by one ([closing](closing.md)) hardly helps there. The bank looks for people out of work, finds none and does nothing, so the run never brings these customers back (F37). Until that is solved, a money counts on imports that don't come. It is an expected failure in the proofs, one for each country, and it keeps the rule out of the app.
+
+**What it doesn't say.** Trade here goes by the goods of the start: who gets richer buys more of the same abroad. So a country whose usual output grows less than that of others gets a dearer money. In life, who makes more also makes new things and sells these abroad, and then a country that grows can keep its money where it was. The engine's trade itself knows no new goods, and a money that counted on them would wait for customers who never come here. It is open for both together.
+
+Machines that wore out can be bought again, but the rule names nobody who pays for them, and many come from abroad.
+
+Who gave up looking for work isn't counted, though some of them would come back. After 18 years at the upper end the workforce is 2% smaller in Sweden, Switzerland and Germany, 1% in the United States and 0.3% in Thailand, those who retired early among them. The proof that people in informal work are counted right looks at the first month only.
+
 ## Limits, written before any code
 
-1. Where as many have work as usual, no import counts as missing for a slump.
-2. What counts as missing is never more than the idle would make, times the part of a dollar that is spent abroad.
-3. After a cut of demand that lasts, with everybody back at work, the money ends no dearer than at the start, before what prices do.
+1. Where as many have work as usual, no import counts as missing for a slump. **It fails with the second rule**, see [where trade ends](#where-trade-ends).
+2. What counts as missing is never more than what the idle would make, times the part of a dollar that is spent abroad. **Changed on 31 December, after a look at what is missing in Thailand:** what those at work could make on top counts too.
+3. After a cut of demand that lasts, with everybody back at work, the money ends no dearer than at the start, before what prices do. It holds with the second rule in Mexico, Sweden, Thailand and the United States.
 4. Two countries with the same room, the same shock and the same facts see no move.
 5. The part from interest is the sum over the path, and it shrinks as the end comes nearer.
 6. Each rule has a switch of its own, and off means the same to the last bit.

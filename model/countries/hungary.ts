@@ -366,6 +366,15 @@ export const hungary = countryModel({
     inflationThisYear: by.money.inflationThisYear.of(0.0185, 2026, {
       note: 'From December to December: 2.3%',
     }),
+    aim: measured(
+      share({ market: 1 }),
+      from.mnbRegime.at(
+        '“the forint exchange rate has been floating freely”',
+        2026,
+        'Since February 2008. The government chooses how the rate is made, together with the bank',
+      ),
+      method.moneyAim,
+    ),
   },
 
   banks: {

@@ -261,6 +261,35 @@ export const usa = countryModel({
       ),
     ),
     benefitSteps: by.jobLoss.benefitSteps.of({ m1: 0.38, m7: 0 }, 2025),
+    noChoiceAfterMonth: estimatedBy(method.noChoiceAfter),
+    noChoiceAfterThreeMonths: estimatedBy(method.noChoiceAfter),
+    noChoiceAfterHalfAYear: estimatedBy(method.noChoiceAfter),
+    noChoiceAfterAYear: estimatedBy(method.noChoiceAfter),
+    noChoiceAfterTwoYears: estimatedBy(method.noChoiceAfter),
+    nobodyElseEarns: measured(
+      share({ level1: 0.321, level2: 0.319, level3: 0.313, level4: 0.315 }),
+      from.censusSipp2024.at(
+        'pu2024.csv and pu2023.csv, weight WPFINWGT, TPEARN of the others at home, TJB1_OCC by level',
+        2023,
+        words(
+          'Counted from ',
+          { level1: '2,844', level2: '10,668', level3: '3,717', level4: '9,456' },
+          ' people, about 2022 and 2023',
+        ),
+      ),
+      method.nobodyElseEarns,
+    ).within(
+      {
+        level1: { low: 0.299, high: 0.343, covers: 0.95 },
+        level2: { low: 0.307, high: 0.332, covers: 0.95 },
+        level3: { low: 0.296, high: 0.331, covers: 0.95 },
+        level4: { low: 0.303, high: 0.328, covers: 0.95 },
+      },
+      from.censusSipp2024.at(
+        'From GVARSTR and GHLFSAM, as the guide of the survey for 2024 says on page 157',
+        2023,
+      ),
+    ),
     notice: by.jobLoss.notice.of({ y1: 0, y5: 0, y10: 0 }, 2019, {
       at: words(
         'Panel 2003-2019, EW2020, United States New York City, Notice period for redundancy dismissal, ',
@@ -754,7 +783,7 @@ export const usa = countryModel({
     bankLoans: estimatedBy(method.bankLoansCompaniesCredit),
     bankLoansWithMovingRate: estimatedBy(method.companyLoansFollow),
     bankLoansOfSmall: by.companies.bankLoansOfSmall.of(0.2034, 2021),
-    loanRate: by.companies.loanRate.wbLendingRate.of(0.0325, 2021),
+    loanRate: estimatedBy(method.loanRateOwnGap),
     cash: by.companies.cash.oecdFinBs.of(0.1775, 2025),
     profitsOwnedAbroad: by.companies.profitsOwnedAbroad.of(0.042, 2023, {
       at: 'IMF BOP, debit: D_F5_D4S (direct investment income on equity, with reinvested earnings) + P_F5_D4S (portfolio equity income), 2021, 2022, 2023, 0.0186 of GDP (World Bank NY.GDP.MKTP.CD); over GDP times one minus the labour share (0.4419 of GDP)',

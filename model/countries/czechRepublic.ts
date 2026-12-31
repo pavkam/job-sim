@@ -357,6 +357,15 @@ export const czechRepublic = countryModel({
     inflationThisYear: by.money.inflationThisYear.of(0.02059, 2026, {
       note: 'From December to December: 2.6%',
     }),
+    aim: measured(
+      share({ level: 1 }),
+      from.cnbCommitment.at(
+        '“decided to use the exchange rate as a monetary policy instrument”',
+        2026,
+        'It did so from 2013 to 2017, when its own rate was near zero. Today it lets the koruna float',
+      ),
+      method.moneyAim,
+    ),
     heldDown: measured(
       share({ yes: 1 }),
       from.cnbWords.at(

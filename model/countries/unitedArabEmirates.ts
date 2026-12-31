@@ -284,6 +284,15 @@ export const unitedArabEmirates = countryModel({
     inflationThisYear: by.money.inflationThisYear.of(0.045, 2026, {
       note: 'From December to December: 4.5%',
     }),
+    aim: measured(
+      share({ promise: 1 }),
+      from.cbuaeFramework.at(
+        '“the overriding monetary policy objective of maintaining the UAE Dirham peg to the US Dollar”',
+        2026,
+        note.moneyAim3,
+      ),
+      method.moneyAim,
+    ),
   },
 
   banks: {
@@ -484,7 +493,7 @@ export const unitedArabEmirates = countryModel({
   companies: {
     debt: by.companies.debt.of(0.7623, 2024),
     bankLoans: estimatedBy(method.bankLoansCompaniesCredit),
-    loanRate: estimatedBy(method.banksFill),
+    loanRate: estimatedBy(method.loanRateUsualGap),
     cash: estimatedBy(method.banksFill),
     profitsOwnedAbroad: estimatedBy(method.profitOwnedAbroadFill),
     profitsFromAbroad: estimatedBy(method.profitReceivedAbroadFill),

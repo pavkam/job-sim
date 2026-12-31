@@ -336,7 +336,6 @@ export const nauru = placeOnMap({
     }),
     safeReturn: estimatedBy(method.safeReturn),
     lendersAskForRisk: estimatedBy(method.lendersAskRisk),
-    newCapitalTax: estimatedBy(method.newCapitalTaxFill),
   },
 
   farms: {

@@ -27,5 +27,13 @@ fi
 if touched model data/taxonomy scripts/data; then
   node scripts/data/stale.mjs --since main || { echo "Numbers that follow from yours are out of date, see above. Run the scripts it names, then npm run data."; exit 1; }
 fi
+# Scripts that work numbers out read their tables by name. A number that no table holds is never handed to them. 15 seconds.
+if touched model scripts/data; then
+  npx vitest run --project logic scripts/data/stale.test.ts -t "outside the tables" || { echo "Give these numbers a table in scripts/data/lib/parts.mjs, and its enterer in entered.mjs. Then run the scripts that read them."; exit 1; }
+fi
+# The first months of a world are handed on before its last. They must be the same as in the finished run. 15 seconds.
+if touched src/engine; then
+  npx vitest run --project logic src/engine/parts.test.ts || { echo "The months of a world that are handed on early went wrong, see above."; exit 1; }
+fi
 # The pages say every effect, indicator and method in plain words. What they lack turns the whole check red. A few seconds.
 npx vitest run --project logic src/how src/provenance src/sources || { echo "Something new has no plain words yet, see above: src/how/effects.ts, src/how/depends.ts, or for a source src/sources/terms.ts."; exit 1; }

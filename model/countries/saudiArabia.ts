@@ -321,6 +321,15 @@ export const saudiArabia = countryModel({
     inflationThisYear: by.money.inflationThisYear.of(0.01913, 2026, {
       note: 'From December to December: 1.9%',
     }),
+    aim: measured(
+      share({ promise: 1 }),
+      from.samaPeg.at(
+        '“committed to maintaining the exchange rate at the official rate of 3.75 riyals to the dollar”',
+        2020,
+        note.moneyAim3,
+      ),
+      method.moneyAim,
+    ),
   },
 
   banks: {
@@ -597,7 +606,7 @@ export const saudiArabia = countryModel({
   companies: {
     debt: by.companies.debt.of(0.4603, 2024),
     bankLoans: estimatedBy(method.bankLoansCompaniesCredit),
-    loanRate: estimatedBy(method.banksFill),
+    loanRate: estimatedBy(method.loanRateUsualGap),
     cash: estimatedBy(method.banksFill),
     profitsOwnedAbroad: estimatedBy(method.profitOwnedAbroadIncome),
     profitsFromAbroad: estimatedBy(method.profitReceivedAbroadIncome),

@@ -166,3 +166,24 @@ export function runsAway({
     ...rises('the bank’s rate', rate ?? [], FAST.rate),
   ];
 }
+
+/** Points of GDP: what counts as still on the move in five years, and as up and down again within ten. A choice of ours for the page. */
+const MOVES = 0.02;
+const TURNS = 0.01;
+/** By how much a path moved in its last five years, and in the five before. */
+export const lastMoves = (gdp: readonly number[]): { last: number; before: number } => ({
+  last: gdp.at(-1)! - gdp.at(-6)!,
+  before: gdp.at(-6)! - gdp.at(-11)!,
+});
+/**
+ * Whether the last number of a path is no place where it stays: it still moves, or it went up and down within ten years. A path that is about
+ * to turn can't be told from one that has settled, so that this finds nothing doesn't make a number a level.
+ */
+export function stillMoving(gdp: readonly number[]): boolean {
+  let [low, high, up, down] = [Infinity, -Infinity, 0, 0];
+  for (const one of gdp.slice(-11)) {
+    [low, high] = [Math.min(low, one), Math.max(high, one)];
+    [up, down] = [Math.max(up, one - low), Math.max(down, high - one)];
+  }
+  return Math.abs(lastMoves(gdp).last) >= MOVES || Math.min(up, down) >= TURNS;
+}

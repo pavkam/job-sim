@@ -29,6 +29,10 @@ import type {
   Measure,
   Agreement,
   Arrangement,
+  MoneyAim,
+  LawfulAim,
+  Decider,
+  Lever,
   FarmWorker,
   HouseholdKind,
   Sex,
@@ -36,6 +40,7 @@ import type {
   WorkplaceSize,
   Answer,
   BenefitMonth,
+  Schooling,
   Borrower,
   Anchor,
   RuleLevel,
@@ -179,6 +184,18 @@ export interface JobLoss {
   readonly supportIncomeCap?: Known<'dollars a year'>;
   /** Unemployment benefits as a share of earlier pay, from each month in which that share changes. */
   readonly benefitSteps?: Known<'share', Partial<By<BenefitMonth>>>;
+  /** Of people at work, how many would have nothing to live on one month after their pay stopped. */
+  readonly noChoiceAfterMonth?: Known<'share', Partial<By<Schooling>>>;
+  /** Of people at work, how many would have nothing to live on three months after their pay stopped. */
+  readonly noChoiceAfterThreeMonths?: Known<'share', Partial<By<Schooling>>>;
+  /** Of people at work, how many would have nothing to live on half a year after their pay stopped. */
+  readonly noChoiceAfterHalfAYear?: Known<'share', Partial<By<Schooling>>>;
+  /** Of people at work, how many would have nothing to live on a year after their pay stopped. */
+  readonly noChoiceAfterAYear?: Known<'share', Partial<By<Schooling>>>;
+  /** Of people at work, how many would have nothing to live on two years after their pay stopped. */
+  readonly noChoiceAfterTwoYears?: Known<'share', Partial<By<Schooling>>>;
+  /** Of people at work, how many live where nobody else earns. */
+  readonly nobodyElseEarns?: Known<'share', Partial<By<Schooling>>>;
   /** Months between being told and the end of the job in a layoff, as the law asks. */
   readonly notice?: Known<'months', Partial<By<Tenure>>>;
   /** Months of pay that the law gives a worker in a layoff. */
@@ -859,6 +876,20 @@ export interface Money {
   readonly inflationThisYear?: Known<'share'>;
   /** Since which year the central bank has stated an aim for inflation. For the tests with past crises. */
   readonly targetSince?: Known<'calendar year'>;
+  /** What the central bank says that it does about the exchange rate, or what a law or treaty makes it do: 1 for its kind. */
+  readonly aim?: Known<'share', Partial<By<MoneyAim>>>;
+  /** Which part each currency has in the mix that the central bank holds its money to, as the bank publishes it. */
+  readonly mixWeights?: Known<'share', Partial<By<CurrencyCode>>>;
+  /** The rise in prices that a government names in its yearly plan where the central bank has no target of its own. */
+  readonly priceGoal?: Known<'share'>;
+  /** The rise in prices that the central bank itself says it aims for, where the IMF lists it as a bank without a target. */
+  readonly ownTarget?: Known<'share'>;
+  /** What the law or the central bank itself names as its aim: 1 for its kind. */
+  readonly lawfulAim?: Known<'share', Partial<By<LawfulAim>>>;
+  /** Who has the last word on what the central bank does, by its law: 1 for the answer. */
+  readonly decidedBy?: Known<'share', Partial<By<Decider>>>;
+  /** What the central bank moves to reach its aim: 1 for the answer. */
+  readonly bankMoves?: Known<'share', Partial<By<Lever>>>;
   /** Whether the central bank kept its money from rising by buying foreign money while its own rate was near zero: 1 for the answer. No answer means that we could not tell. */
   readonly heldDown?: Known<'share', Partial<By<Answer>>>;
   /** From which year to which year it did so. */

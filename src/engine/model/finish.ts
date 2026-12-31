@@ -12,6 +12,7 @@ import { beyondLimits, beyondReal } from './beyond';
 import { sumOf } from './numbers';
 import { splitOccupations } from './occupations';
 import type { jobsPerSalesOf } from './rules';
+import { alsoGone } from './stateStaff';
 import { beyondSpans } from './spans';
 import { tierSeries } from './tiers';
 import type { Labour } from './labour';
@@ -53,6 +54,7 @@ export function finishRun(
     groupPay,
     groupMarketPay,
     stateActs,
+    stateStaff,
   } = setting;
   const cannotPay = stateActs?.cannotPayFrom() ?? Infinity;
   const { ledger, longOut, informalOut, informalPay, hiring, ownOut, fellBackOut } = labour;
@@ -98,7 +100,8 @@ export function finishRun(
       const places = doors?.jobsMoved(s, m);
       const moved = places
         ? places.byDoors + places.bySales
-        : jobsPerSales(s, monthsDown[s]) * (values[m]! - 1);
+        : jobsPerSales(s, monthsDown[s]) * (values[m]! - 1) -
+          alsoGone(jobsPerSales(s, monthsDown[s]), stateStaff.less(s, m));
       return Math.max(0, there) * Math.max(0, 1 + moved);
     });
     shareOut(weights, metrics.employed.values[m]!).forEach(

@@ -5,7 +5,7 @@ export const cash: readonly Check[] = [
     'range',
     'agrees',
     'researcher-1',
-    '2026-12-30',
+    '2026-12-31',
     'Between 2% and 150% of GDP; filled by the median of other countries, so no second source',
   )
     .own()
@@ -163,7 +163,7 @@ export const cash: readonly Check[] = [
     'range',
     'agrees',
     'researcher-1',
-    '2026-12-30',
+    '2026-12-31',
     'Between 2% and 150% of GDP; no second source for this country',
   )
     .own()

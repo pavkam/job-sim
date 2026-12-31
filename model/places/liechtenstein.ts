@@ -271,11 +271,6 @@ export const liechtenstein = placeOnMap({
   // Households and homes
 
   households: {
-    shortOfMoneyOweHomeLoans: estimatedBy(method.shortOfMoneyLoans),
-    shortOfMoneyOweOtherLoans: estimatedBy(method.shortOfMoneyLoans),
-    shortOfMoneyIncome: estimatedBy(method.shortOfMoneyLoans),
-    shortOfMoneySpending: estimatedBy(method.shortOfMoneyLoans),
-    shortOfMoneyOwns: estimatedBy(method.shortOfMoneyLoans),
     mortgagesUnpaid: by.households.mortgagesUnpaid.of(0.006, 2026),
     rent: estimatedBy(method.actualRentTotal),
     rentByIncome: estimatedBy(method.actualRentFilled),

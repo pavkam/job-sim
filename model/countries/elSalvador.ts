@@ -534,7 +534,7 @@ export const elSalvador = countryModel({
   companies: {
     debt: by.companies.debt.of(0.2782, 2024),
     bankLoans: estimatedBy(method.bankLoansCompaniesCredit),
-    loanRate: estimatedBy(method.banksFill),
+    loanRate: estimatedBy(method.loanRateUsualGap),
     cash: estimatedBy(method.banksFill),
     profitsOwnedAbroad: by.companies.profitsOwnedAbroad.of(0.0818, 2023, {
       at: 'IMF BOP, debit: D_F5_D4S (direct investment income on equity, with reinvested earnings) + P_F5_D4S (portfolio equity income), 2021, 2022, 2023, 0.0403 of GDP (World Bank NY.GDP.MKTP.CD); over GDP times one minus the labour share (0.4925 of GDP)',

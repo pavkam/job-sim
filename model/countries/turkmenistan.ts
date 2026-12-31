@@ -370,7 +370,7 @@ export const turkmenistan = countryModel({
   companies: {
     debt: estimatedBy(method.companyDebtFill),
     bankLoans: estimatedBy(method.banksFill),
-    loanRate: estimatedBy(method.banksFill),
+    loanRate: estimatedBy(method.loanRateUsualGap),
     cash: estimatedBy(method.banksFill),
     profitsOwnedAbroad: estimatedBy(method.profitOwnedAbroadFill),
     profitsFromAbroad: estimatedBy(method.profitReceivedAbroadFill),

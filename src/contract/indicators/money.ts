@@ -53,6 +53,15 @@ export const MONEY = [
     what: 'Whose money the money of this country follows, 1 for that currency',
   },
   {
+    id: 'basket_weight',
+    unit: 'share',
+    // ISO 4217 code, XDR for the special drawing rights of the IMF. Only where the bank itself publishes the weights.
+    by: 'currency',
+    topic: 'economy',
+    need: 'app',
+    what: 'Which part each currency has in the mix that the central bank holds its money to, as the bank publishes it. Not read by the engine yet',
+  },
+  {
     id: 'inflation_target',
     unit: 'share',
     by: '',
@@ -77,6 +86,57 @@ export const MONEY = [
     topic: 'economy',
     need: 'app',
     what: 'How freely the exchange rate moves, by what it really did: 1 for its kind',
+  },
+  {
+    id: 'money_aim',
+    unit: 'share',
+    // What a bank says, not what its money did: that is currency_arrangement.
+    by: 'aim',
+    topic: 'economy',
+    need: 'app',
+    what: 'What the central bank says that it does about the exchange rate, or what a law or treaty makes it do: 1 for its kind. No answer means that we have not read it. Not read by the engine yet',
+  },
+  {
+    id: 'price_goal',
+    unit: 'share',
+    // Nobody has to believe it. A bank that is bound to an aim for prices has inflation_target.
+    by: '',
+    topic: 'economy',
+    need: 'app',
+    what: "The rise in prices that a government names in its yearly plan where the central bank has no target of its own. It isn't what people expect. Not read by the engine yet",
+  },
+  {
+    id: 'bank_price_target',
+    unit: 'share',
+    // Its own word, where the list of the IMF files it as a bank without a target. Those with one have inflation_target.
+    by: '',
+    topic: 'economy',
+    need: 'app',
+    what: 'The rise in prices that the central bank itself says it aims for, where the IMF lists it as a bank without a target. Of a range we take the middle. Not read by the engine yet',
+  },
+  {
+    id: 'bank_aim_by_law',
+    unit: 'share',
+    by: 'lawful',
+    topic: 'economy',
+    need: 'app',
+    what: 'What the law or the central bank itself names as its aim: 1 for its kind. No answer means that we have not read it. Not read by the engine yet',
+  },
+  {
+    id: 'bank_decided_by',
+    unit: 'share',
+    by: 'decider',
+    topic: 'economy',
+    need: 'app',
+    what: 'Who has the last word on what the central bank does, by its law: 1 for the answer. Not read by the engine yet',
+  },
+  {
+    id: 'bank_moves',
+    unit: 'share',
+    by: 'lever',
+    topic: 'economy',
+    need: 'app',
+    what: 'What the central bank moves to reach its aim, by its law or its own words: 1 for the answer. Not read by the engine yet',
   },
   {
     id: 'money_held_down',

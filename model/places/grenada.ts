@@ -201,6 +201,7 @@ export const grenada = placeOnMap({
     inflationThisYear: by.money.inflationThisYear.of(0.01741, 2026, {
       note: 'From December to December: 2.0%',
     }),
+    aim: by.money.aim.eccbPeg.of({ promise: 1 }, 2017),
   },
 
   banks: {

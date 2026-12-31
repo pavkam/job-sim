@@ -336,6 +336,13 @@ export const uganda = countryModel({
   currency: floatingCurrency({
     name: 'Ugandan shilling',
     bank: {
+      rate: measured(
+        share(0.12),
+        from.bouStatement202611.at(
+          '“at its meeting held on 9 November 2026, maintained the Central Bank Rate (CBR) at 12 percent”',
+          2026,
+        ),
+      ),
       target: measured(
         share(0.05),
         from.cbTargetUga.at(

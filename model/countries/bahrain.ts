@@ -303,6 +303,15 @@ export const bahrain = countryModel({
     inflationThisYear: by.money.inflationThisYear.of(0.022, 2026, {
       note: 'From December to December: 2.2%',
     }),
+    aim: measured(
+      share({ promise: 1 }),
+      from.cbbPolicy.at(
+        '“Bahrain maintains an exchange rate peg at 0.376 Bahraini dinars to the US dollar”',
+        2026,
+        note.moneyAim3,
+      ),
+      method.moneyAim,
+    ),
   },
 
   banks: {
@@ -540,7 +549,7 @@ export const bahrain = countryModel({
   companies: {
     debt: estimatedBy(method.companyDebtFill),
     bankLoans: estimatedBy(method.banksFill),
-    loanRate: by.companies.loanRate.wbLendingRate.of(0.0516, 2015),
+    loanRate: estimatedBy(method.loanRateUsualGap),
     cash: estimatedBy(method.banksFill),
     profitsOwnedAbroad: by.companies.profitsOwnedAbroad.of(0.136, 2023, {
       at: 'IMF BOP, debit: D_F5_D4S (direct investment income on equity, with reinvested earnings) + P_F5_D4S (portfolio equity income), 2021, 2022, 2023, 0.0986 of GDP (World Bank NY.GDP.MKTP.CD); over GDP times one minus the labour share (0.7252 of GDP)',

@@ -316,6 +316,24 @@ export const vietnam = countryModel({
     inflationThisYear: by.money.inflationThisYear.of(0.04721, 2026, {
       note: 'From December to December: 5.3%',
     }),
+    priceGoal: measured(
+      share(0.045),
+      from.vietnamPlan2026.at(
+        '“Tốc độ tăng chỉ số giá tiêu dùng (CPI) bình quân khoảng 4,5%”',
+        2026,
+        'About 4.5% on average over 2026, set by the parliament beside growth of at least 10%',
+      ),
+      method.bankLaws,
+    ),
+    lawfulAim: measured(
+      share({ prices: 1 }),
+      from.vietnamPolicy.at(
+        '“the goal of maintaining the stability of the national currency value, which is denoted by the inflation rate”',
+        2025,
+        'The law speaks of the worth of the money and measures it by the rise in prices',
+      ),
+      method.bankLaws,
+    ),
   },
 
   banks: {

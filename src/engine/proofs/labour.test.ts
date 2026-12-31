@@ -10,8 +10,10 @@ import {
   emptyScenario,
   factOf,
   GROUP_IDS,
+  monthCount,
   nodeIndex,
   POLICIES,
+  presetYears,
   WORLD,
   type NodeId,
   type PolicyId,
@@ -23,11 +25,11 @@ import { readEffects } from '../model/effects';
 import { Ledger } from '../model/ledger';
 import { sumOf } from '../model/numbers';
 import type { PayTax } from '../model/payTax';
-import { simulate } from '../model/run';
+import { beginRun, simulate } from '../model/run';
 import { prepare } from '../model/start';
 import { random } from '../random';
 import { TAXONOMY } from '../taxonomy';
-import { byGroup, openProofs, told, withBankHeld, type Case } from './cases';
+import { aiStory, byGroup, openProofs, told, withBankHeld, type Case } from './cases';
 
 const ROOT = join(import.meta.dirname, '../../..');
 const load = (path: string): Promise<unknown> =>
@@ -319,6 +321,69 @@ describe('taxes on pay', () => {
   // (tax_elasticity). tau never falls with y and takes at most the highest rate r of one more dollar, so for people and pay at or
   // below the start a group's tax lost lies between nothing and r times its labour income lost. Without steps the tax against its
   // start lies between people times pay and people times pay to the power eta (W8).
+  // The run counts these people twice, and neither count knows of the other: by how long each is out of work, and in the books of who
+  // went where, which the app draws.
+  // The books move whole people. A route is never off by more than half a person, so a place is off by at most half for each route that
+  // leads to it or away, however large the country is.
+  it('W24 everybody out of work is counted once by what they live on, and the books say the same, whatever the state does', async () => {
+    const effects = await library.effects();
+    const closes = vi.spyOn(Ledger.prototype, 'close');
+    const holds = async (iso3: string, policy: PolicyId | undefined, base: Scenario) => {
+      const country = await library.country(iso3);
+      const story: Scenario = { ...base, policy };
+      closes.mockClear();
+      const run = beginRun(country, story, effects, TAXONOMY);
+      for (let month = 1; month <= monthCount(story); month++) {
+        run.step(month);
+      }
+      const { people, flows } = run.finish();
+      const { usual, benefits, support, neither } = run.market();
+      const [nearBenefits, nearNoIncome] = (['benefits', 'noIncome'] as const).map(
+        id => 0.5 * flows.filter(({ from, to }) => [from, to].includes(nodeIndex(id))).length,
+      );
+      const all = (of: readonly Float64Array[], month: number): number =>
+        sumOf(of.map(one => one[month]!));
+      const seen = `${iso3}, ${policy ?? 'no answer'}`;
+      for (let m = 1; m <= monthCount(story); m++) {
+        const where = `${seen}, month ${m}`;
+        const paid = usual.paid[m]! + all(benefits, m) + all(support, m);
+        const none = usual.neither[m]! + all(neither, m);
+        expect(Math.abs(paid - people[nodeIndex('benefits')]![m]!), where).toBeLessThan(
+          nearBenefits!,
+        );
+        expect(Math.abs(none - people[nodeIndex('noIncome')]![m]!), where).toBeLessThan(
+          nearNoIncome!,
+        );
+      }
+      // Who should have gone from an empty place waits, also for a job, and the people at work are counted in these books.
+      const books = closes.mock.contexts as Ledger[];
+      expect(books.length, seen).toBeGreaterThan(0);
+      new Set(books).forEach(book => expect(book.waiting(), seen).toBeLessThan(3));
+    };
+    for (const iso3 of ['DEU', 'JPN', 'SWE', 'USA', 'ZAF']) {
+      for (const policy of [undefined, ...POLICIES.map(({ id }) => id)]) {
+        await holds(iso3, policy, aiStory(iso3));
+      }
+    }
+    // Where jobs come back, hardly anybody is left on benefits.
+    for (const iso3 of ['KOR', 'MDA', 'THA']) {
+      const quiet = emptyScenario(iso3, 2027, 2040);
+      const back: Scenario = {
+        ...quiet,
+        groups: byGroup(id => ({
+          ...quiet.groups[id],
+          lost: presetYears('steady', quiet, 2027, 2031, 0.02),
+          created: presetYears('steady', quiet, 2029, 2040, 0.01),
+          pay: quiet.groups[id].pay.map(() => 0.6),
+        })),
+      };
+      for (const policy of [undefined, 'benefits'] as const) {
+        await holds(iso3, policy, back);
+      }
+    }
+    closes.mockRestore();
+  });
+
   it('W8 a group that loses people and pay pays less tax, by no more than the highest rate of what it lost', async () => {
     const draw = random(1602);
     let known = 0;

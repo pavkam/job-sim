@@ -32,8 +32,10 @@ import {
   byCountry,
   cannotBe,
   gaveUp,
+  lastMoves,
   moreThanAdded,
   overheats,
+  stillMoving,
   runsAway,
   type BankHere,
   type Found,
@@ -61,6 +63,16 @@ const ON: NewRules = {
   machines: 'paid to makers',
 };
 const [comesBack, stays] = NEW_RULES;
+/** The sets of which the page tells how far they still move. */
+const MOVED = [
+  'today',
+  ...['comes back', 'stays'].flatMap(name => [
+    name,
+    `${name}, spent as at the other`,
+    `${name}, people save up to what they want to own, profit as in surveys`,
+    `${name}, people save up to what they want to own, profit to who owns`,
+  ]),
+];
 /** Taken apart on the page: for them it is run too what happens when only their own bank holds. The page names others that ask for it. */
 const EXPLAINED = ['USA', 'BRA', 'TUR'];
 /**
@@ -406,13 +418,18 @@ describe.runIf(TABLE_OUT && TABLE_PAGE)('the page of the table', () => {
       return line && 'off' in line ? line.off : [];
     };
     const broken = lines.filter(line => 'broke' in line);
+    const shown = (value: number | undefined): string =>
+      value === undefined ? 'not run' : percent(value);
+    /** The end of a path, with a mark where that is no place where it stays. */
+    const ended = (path: readonly number[] | undefined): string =>
+      `${shown(path?.at(-1))}${path && stillMoving(path) ? ' ↕' : ''}`;
     const row = (where: string, set: string, line = at.get(`${where} ${set}`)): string => {
       if (!line || 'broke' in line) {
         return `| ${names.get(where)} | ${set} | broke off | | | | | | | | |`;
       }
       const own = alone.get(`${where} ${set}`);
       const [first, last] = [line.rate?.[0], line.rate?.at(-1)];
-      return `| ${names.get(where)} | ${set} | ${[4, 9, line.gdp.length - 1].map(k => percent(line.gdp[k]!)).join(' | ')} | ${own && 'gdp' in own ? percent(own.gdp.at(-1)!) : 'not run'} | ${percent(line.employed.at(-1)!)} | ${percent(line.unemploymentRate.at(-1)!)} | ${percent(line.publicDebt.at(-1)!)} | ${first === undefined ? 'none' : `${(100 * first).toFixed(1)} to ${(100 * last!).toFixed(1)}`} | ${line.monthsAtFloor ?? 0} |`;
+      return `| ${names.get(where)} | ${set} | ${[4, 9].map(k => percent(line.gdp[k]!)).join(' | ')} | ${ended(line.gdp)} | ${own && 'gdp' in own ? ended(own.gdp) : 'not run'} | ${percent(line.employed.at(-1)!)} | ${percent(line.unemploymentRate.at(-1)!)} | ${percent(line.publicDebt.at(-1)!)} | ${first === undefined ? 'none' : `${(100 * first).toFixed(1)} to ${(100 * last!).toFixed(1)}`} | ${line.monthsAtFloor ?? 0} |`;
     };
     const head = [
       '| Country | Rules | GDP after 5 years | after 10 | after 19 | after 19, alone | Jobs after 19 | Out of work, points | State debt, points of GDP | Bank rate, after 1 year and at the end | Months at the floor |',
@@ -522,8 +539,24 @@ describe.runIf(TABLE_OUT && TABLE_PAGE)('the page of the table', () => {
       }
       return start > 0 ? change / start : undefined;
     };
-    const shown = (value: number | undefined): string =>
-      value === undefined ? 'not run' : percent(value);
+    const gdpPath = (where: string, set: string): readonly number[] | undefined => {
+      const line = at.get(`${where} ${set}`);
+      return line && 'gdp' in line ? line.gdp : undefined;
+    };
+    const worldPath = (set: string): readonly number[] | undefined => {
+      const years = gdpPath(wheres[0]!, 'today')?.length ?? 0;
+      const path = Array.from({ length: years }, (_, k) => ofWorld(at, set, k, 'gdp'));
+      return years > 0 && path.every(one => one !== undefined) ? path : undefined;
+    };
+    const MOVING =
+      '↕ This number isn’t where GDP ends: it moved by 2 points or more in the last five years, or went both up and down by 1 or more in the last ten. A number without the mark can still turn later.';
+    const movesOf = (set: string): string => {
+      const path = worldPath(set);
+      const { last, before } = path ? lastMoves(path) : {};
+      const ran = wheres.filter(where => gdpPath(where, set)).length;
+      const moving = wheres.filter(where => stillMoving(gdpPath(where, set) ?? [])).length;
+      return `| ${set} | ${shown(before)} | ${shown(last)} | ${ran > 0 ? `${moving} of ${ran}` : 'not run'} |`;
+    };
     /** Whose debt or rate rises ever faster in this set. */
     const awayIn = (set: string): (readonly [string, readonly string[]])[] =>
       wheres.flatMap(where => {
@@ -559,10 +592,10 @@ describe.runIf(TABLE_OUT && TABLE_PAGE)('the page of the table', () => {
       return [
         `| Country | ${['all rules', ...EACH.map(([more]) => more), 'nobody hired for who waits'].join(' | ')} |`,
         `| --- | ${sets.map(() => '---').join(' | ')} |`,
-        `| **The world** | ${sets.map(set => shown(ofWorld(at, set, -1, 'gdp'))).join(' | ')} |`,
+        `| **The world** | ${sets.map(set => ended(worldPath(set))).join(' | ')} |`,
         ...all.map(
           where =>
-            `| ${marked(where)} | ${sets.map(set => shown(gdpAt(where, set))).join(' | ')} |`,
+            `| ${marked(where)} | ${sets.map(set => ended(gdpPath(where, set))).join(' | ')} |`,
         ),
       ];
     };
@@ -570,7 +603,7 @@ describe.runIf(TABLE_OUT && TABLE_PAGE)('the page of the table', () => {
     const gdpAnd = (where: string, set: string, other: 'publicDebt' | 'employed'): string => {
       const line = at.get(`${where} ${set}`);
       return line && 'gdp' in line
-        ? `${percent(line.gdp.at(-1)!)} (${percent(line[other].at(-1)!)})`
+        ? `${ended(line.gdp)} (${percent(line[other].at(-1)!)})`
         : 'not run';
     };
     const doubts = byCountry(
@@ -615,17 +648,21 @@ describe.runIf(TABLE_OUT && TABLE_PAGE)('the page of the table', () => {
       )
       .map(where => names.get(where)!);
     /** GDP at the end in the four corners, the lowest and the highest in bold. */
-    const corners = (name: string, gdpOf: (set: string) => number | undefined): string => {
-      const values = CORNERS.map(([, set]) => gdpOf(set));
-      const known = values.filter(value => value !== undefined);
+    const corners = (
+      name: string,
+      pathOf: (set: string) => readonly number[] | undefined,
+    ): string => {
+      const paths = CORNERS.map(([, set]) => pathOf(set));
+      const known = paths.flatMap(path => path?.at(-1) ?? []);
       const [low, high] = [Math.min(...known), Math.max(...known)];
-      const cells = values.map(value =>
-        value === undefined
+      const cells = paths.map(path => {
+        const value = path?.at(-1);
+        return value === undefined
           ? 'broke off'
           : value === low || value === high
-            ? `**${percent(value)}**`
-            : percent(value),
-      );
+            ? `**${ended(path)}**`
+            : ended(path);
+      });
       return `| ${name} | ${cells.join(' | ')} |`;
     };
     const gdpAt = (where: string, set: string): number | undefined => {
@@ -640,7 +677,7 @@ describe.runIf(TABLE_OUT && TABLE_PAGE)('the page of the table', () => {
       }
       const withWorth = (one: Line | undefined): string =>
         one && 'gdp' in one
-          ? `${percent(one.gdp.at(-1)!)} (${one.worth ? percent(one.worth.at(-1)!) : 'not told'})`
+          ? `${ended(one.gdp)} (${one.worth ? percent(one.worth.at(-1)!) : 'not told'})`
           : 'not run';
       const gdpOf = (more: string): string => withWorth(at.get(`${where} ${set}, ${more}`));
       const [gdp, jobs] = [line.gdp.at(-1)!, line.employed.at(-1)!];
@@ -759,7 +796,7 @@ describe.runIf(TABLE_OUT && TABLE_PAGE)('the page of the table', () => {
       '| --- | --- | --- | --- | --- | --- |',
       ...SHOWN.map(
         set =>
-          `| ${set} | ${[4, 9, -1].map(k => shown(ofWorld(at, set, k, 'gdp'))).join(' | ')} | ${shown(ofWorld(alone, set, -1, 'gdp'))} | ${shown(ofWorld(at, set, -1, 'employed'))} |`,
+          `| ${set} | ${[4, 9].map(k => shown(ofWorld(at, set, k, 'gdp'))).join(' | ')} | ${ended(worldPath(set))} | ${shown(ofWorld(alone, set, -1, 'gdp'))} | ${shown(ofWorld(at, set, -1, 'employed'))} |`,
       ),
       '',
       ...['comes back', 'stays'].flatMap(set => {
@@ -784,16 +821,30 @@ describe.runIf(TABLE_OUT && TABLE_PAGE)('the page of the table', () => {
         1,
       )}% is in countries that are named below as "not a result yet", because more people work there than at the start, some of them the same. All of them are counted in the rows above.`,
       '',
+      '### What still moves after 19 years',
+      '',
+      'A number after 19 years is where GDP ends only if it has stopped moving by then. How far the world’s GDP moved, in points, and in how many countries it still moves by the measure of ↕, which marks such a number in every table of this page:',
+      '',
+      '| Rules | World, years 9 to 14 | World, years 14 to 19 | Countries still moving |',
+      '| --- | --- | --- | --- |',
+      ...MOVED.map(movesOf),
+      '',
+      MOVING,
+      '',
+      '**No number in the two columns "people save up to what they want to own" is a level.** In these runs owners live on the profit from building orders as if those went on for ever. With profit as in surveys and a rate that stays, the whole world booms on it and then crashes within these 19 years. The cause of the crash is mended ([what comes once](../lasting-shortage.md#what-comes-once)), slower waves stay, and the next run brings new numbers.',
+      '',
       '### From the lowest to the highest',
       '',
       'Theory leaves two things open. What do people expect of the bank’s rate: that it comes back as jobs do, or that it stays? And who gets a gain that lasts, do all spend it alike, or do the richest pile it up? So there are four answers, the lowest and the highest in bold. This isn’t the whole range: how readily people move spending to a later year matters as much, see "What else theory leaves open". GDP after 19 years.',
       '',
       `| Country | ${CORNERS.map(([name]) => name).join(' | ')} |`,
       `| --- | ${CORNERS.map(() => '---').join(' | ')} |`,
-      corners('**The world**', set => ofWorld(at, set, -1, 'gdp')),
-      ...all.map(where => corners(marked(where), set => gdpAt(where, set))),
+      corners('**The world**', worldPath),
+      ...all.map(where => corners(marked(where), set => gdpPath(where, set))),
       '',
       MARK,
+      '',
+      MOVING,
       '',
       '## What each rule does by itself',
       '',
@@ -809,13 +860,15 @@ describe.runIf(TABLE_OUT && TABLE_PAGE)('the page of the table', () => {
       '',
       MARK,
       '',
+      MOVING,
+      '',
       '## When whole places close',
       '',
       'Above, one strength for all kinds of business says how many jobs follow what is sold. Here places close when their lease or their money ends and new ones open where customers are, and part of the staff is there as long as the doors are open. GDP after 19 years, and jobs in brackets.',
       '',
       `| Country | ${PLACE_SETS.join(' | ')} |`,
       `| --- | ${PLACE_SETS.map(() => '---').join(' | ')} |`,
-      `| **The world** | ${PLACE_SETS.map(set => `${shown(ofWorld(at, set, -1, 'gdp'))} (${shown(ofWorld(at, set, -1, 'employed'))})`).join(' | ')} |`,
+      `| **The world** | ${PLACE_SETS.map(set => `${ended(worldPath(set))} (${shown(ofWorld(at, set, -1, 'employed'))})`).join(' | ')} |`,
       ...all.map(
         where =>
           `| ${names.get(where)} | ${PLACE_SETS.map(set => gdpAnd(where, set, 'employed')).join(' | ')} |`,
@@ -972,7 +1025,7 @@ describe.runIf(TABLE_OUT && TABLE_PAGE)('the page of the table', () => {
         const pair = (from: readonly Line[], more = ''): string =>
           ['comes back', 'stays']
             .map(set => from.find(line => line.where === where && line.set === set + more))
-            .map(line => (line && !('broke' in line) ? percent(line.gdp.at(-1)!) : 'not run'))
+            .map(line => (line && !('broke' in line) ? ended(line.gdp) : 'not run'))
             .join(' / ');
         return `| ${names.get(where)} | ${pair(lines)} | ${others.map(([, from, more]) => pair(from, more)).join(' | ')} |`;
       }),
@@ -988,7 +1041,7 @@ describe.runIf(TABLE_OUT && TABLE_PAGE)('the page of the table', () => {
       '',
       `| Country | ${CORNERS.map(([name]) => name).join(' | ')} |`,
       `| --- | ${CORNERS.map(() => '---').join(' | ')} |`,
-      ...some.map(where => corners(names.get(where)!, set => gdpAt(where, set))),
+      ...some.map(where => corners(names.get(where)!, set => gdpPath(where, set))),
       '',
       '## Preview: most parts off',
       '',

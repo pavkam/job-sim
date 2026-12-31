@@ -60,6 +60,16 @@ export const staffInClosingBySize: readonly Check[] = [
       },
     }),
   check(
+    'recalculated',
+    'agrees',
+    'researcher-1',
+    '2026-12-31',
+    'Read anew at Eurostat and worked out again, with a script of its own',
+  ).of({
+    'AUT BEL BGR CYP CZE DEU DNK ESP EST FIN FRA GRC HRV HUN IRL ISL ITA LTU LUX LVA MKD MLT NLD NOR POL PRT ROU SVK SVN SWE TUR':
+      '1_4 5_9 10_plus all',
+  }),
+  check(
     'range',
     'differs_open',
     'researcher-2',

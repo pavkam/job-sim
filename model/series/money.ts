@@ -33,6 +33,20 @@ export const targetSince = measures(
   '"{country} ... Euro since {year}"',
   { error: noneKnown, note: note.inflationTargetSince },
 );
+export const aim = {
+  bdfFrancs: measures(
+    'share',
+    from.bdfFrancs,
+    '“pegged at 1 euro = 655.957 CFA francs (XAF/XOF)”',
+    { error: noneKnown, note: note.moneyAim, method: method.moneyAim },
+  ),
+  eccbPeg: measures(
+    'share',
+    from.eccbPeg,
+    '“pegged to the US Dollar at a fixed rate of EC$2.70 to US$1.00”',
+    { error: noneKnown, note: note.moneyAim2, method: method.moneyAim },
+  ),
+};
 export const heldDown = {
   imfInterventions: measures(
     'share',

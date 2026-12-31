@@ -262,6 +262,15 @@ export const taiwan = countryModel({
     inflationThisYear: by.money.inflationThisYear.of(0.02014, 2026, {
       note: 'From December to December: 1.8%',
     }),
+    aim: measured(
+      share({ calm: 1 }),
+      from.cbcReport2025.at(
+        '“adopts a managed float exchange rate regime to contain sharp exchange rate fluctuations”',
+        2025,
+        'It calls this leaning against the wind',
+      ),
+      method.moneyAim,
+    ),
   },
 
   banks: {
@@ -404,7 +413,7 @@ export const taiwan = countryModel({
   companies: {
     debt: estimatedBy(method.companyDebtFill),
     bankLoans: estimatedBy(method.banksFill),
-    loanRate: estimatedBy(method.banksFill),
+    loanRate: estimatedBy(method.loanRateUsualGap),
     cash: estimatedBy(method.banksFill),
     profitsOwnedAbroad: estimatedBy(method.profitOwnedAbroadFill),
     profitsFromAbroad: estimatedBy(method.profitReceivedAbroadFill),

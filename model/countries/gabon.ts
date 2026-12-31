@@ -279,6 +279,7 @@ export const gabon = countryModel({
     inflationThisYear: by.money.inflationThisYear.of(0.00825, 2026, {
       note: 'From December to December: 1.3%',
     }),
+    aim: by.money.aim.bdfFrancs.of({ law: 1 }, 2026),
   },
 
   banks: {
@@ -426,7 +427,7 @@ export const gabon = countryModel({
   companies: {
     debt: estimatedBy(method.companyDebtFill),
     bankLoans: estimatedBy(method.banksFill),
-    loanRate: estimatedBy(method.banksFill),
+    loanRate: estimatedBy(method.loanRateUsualGap),
     cash: estimatedBy(method.banksFill),
     profitsOwnedAbroad: estimatedBy(method.profitOwnedAbroadFill),
     profitsFromAbroad: estimatedBy(method.profitReceivedAbroadFill),

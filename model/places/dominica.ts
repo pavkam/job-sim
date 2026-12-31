@@ -160,6 +160,7 @@ export const dominica = placeOnMap({
     inflationThisYear: by.money.inflationThisYear.of(0.027, 2026, {
       note: 'From December to December: 3.1%',
     }),
+    aim: by.money.aim.eccbPeg.of({ promise: 1 }, 2017),
   },
 
   banks: {

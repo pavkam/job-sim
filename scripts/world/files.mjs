@@ -136,6 +136,10 @@ export function filesOf(given, tools, tell = () => {}) {
     measure: 'Measure',
     agreement: 'Agreement',
     arrangement: 'Arrangement',
+    aim: 'MoneyAim',
+    lawful: 'LawfulAim',
+    decider: 'Decider',
+    lever: 'Lever',
     status: 'FarmWorker',
     household_kind: 'HouseholdKind',
     sex: 'Sex',
@@ -143,6 +147,7 @@ export function filesOf(given, tools, tell = () => {}) {
     company_size: 'CompanySize',
     answer: 'Answer',
     month: 'BenefitMonth',
+    schooling: 'Schooling',
     borrower: 'Borrower',
     anchor: 'Anchor',
     level: 'RuleLevel',
@@ -917,6 +922,7 @@ ${body.join('\n')}
     EUR: 'euro',
     INR: 'rupee',
     ZAR: 'rand',
+    ILS: 'shekel',
     AUD: 'australianDollar',
     CHF: 'swissFranc',
     HKD: 'hongKongDollar',
@@ -926,6 +932,7 @@ ${body.join('\n')}
     USA: 'dollar',
     IND: 'rupee',
     ZAF: 'rand',
+    ISR: 'shekel',
     AUS: 'australianDollar',
     CHE: 'swissFranc',
     HKG: 'hongKongDollar',
@@ -975,6 +982,11 @@ ${body.join('\n')}
       used.add(to);
     }
     if (kind === 'dollarised') {
+      if (!to) {
+        throw new Error(
+          `${iso} pays with ${anchor}, and model/money has no such money. Give it a file there and name it in ISSUED and OWNERS`,
+        );
+      }
       return `foreignMoney(${to}, ${seen}${price ? `, ${placeCode(price)}` : ''})`;
     }
     const name = `name: ${q(moneyName(iso))}`;

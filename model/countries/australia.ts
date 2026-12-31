@@ -514,7 +514,7 @@ export const australia = countryModel({
     bankLoansOfSmall: by.companies.bankLoansOfSmall.of(0.5138, 2025, {
       note: 'Each country says for itself what a small or medium-sized company is, some by staff or sales, some by the size of the loan. So countries can’t be held against each other. Counted in another way since 2024',
     }),
-    loanRate: by.companies.loanRate.wbLendingRate.of(0.051, 2019),
+    loanRate: estimatedBy(method.loanRateOwnGap),
     cash: estimatedBy(method.banksFill),
     profitsOwnedAbroad: by.companies.profitsOwnedAbroad.of(0.1183, 2023, {
       at: 'IMF BOP, debit: D_F5_D4S (direct investment income on equity, with reinvested earnings) + P_F5_D4S (portfolio equity income), 2021, 2022, 2023, 0.0493 of GDP (World Bank NY.GDP.MKTP.CD); over GDP times one minus the labour share (0.4168 of GDP)',

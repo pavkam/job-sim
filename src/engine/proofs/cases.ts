@@ -27,6 +27,8 @@ import { openLibrary, type Load } from '../data/library';
 import type { PackedEffect, PackedKind } from '../files';
 import { holds } from '../model/centralBank';
 import { definitionOf } from '../model/define';
+import type { PayEnd } from '../model/kindPayNow';
+import type { OwnLeavesEnd } from '../model/ownLeaves';
 import { ofLastingDollar } from '../model/parts/ends';
 import { beginRun, simulate } from '../model/run';
 import type { NewRules } from '../model/simulation';
@@ -143,6 +145,14 @@ export const NEW_RULES: readonly NewRules[] = [
     ownEarns: 'own customers',
   },
 ];
+
+/** Both ends of what theory and the facts leave open in the pay by kind of work. People turn between two kinds of work by 4, at least by 2 and at most by 9. */
+export const PAY_ENDS: readonly PayEnd[] = [
+  { empty: 0.8, agreed: 'with a new job', freeTime: 2 / 3, turn: 2 },
+  { empty: 3, agreed: 'every year', freeTime: 0, turn: 9 },
+];
+/** The same for leaving one's own work for a job: people turn by 2, at least by 1 and at most by 6. Little sure. */
+export const LEAVES_ENDS: readonly OwnLeavesEnd[] = [{ turn: 1 }, { turn: 6 }];
 
 /** Of a dollar a year that lasts, what workers and owners here spend, from the books of a run at its start and the facts. */
 export function spentOfLasting(run: Run, country: Country, end: NonNullable<NewRules['lasting']>) {

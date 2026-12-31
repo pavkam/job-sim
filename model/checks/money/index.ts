@@ -1,10 +1,17 @@
+export { aim } from './aim';
 export { arrangement } from './arrangement';
+export { bankMoves } from './bankMoves';
 export { bankSteers } from './bankSteers';
+export { decidedBy } from './decidedBy';
 export { heldDown } from './heldDown';
 export { heldDownBought } from './heldDownBought';
 export { heldDownIn } from './heldDownIn';
 export { inflationThisYear } from './inflationThisYear';
+export { lawfulAim } from './lawfulAim';
 export { loansFollowTheRate } from './loansFollowTheRate';
+export { mixWeights } from './mixWeights';
+export { ownTarget } from './ownTarget';
+export { priceGoal } from './priceGoal';
 export { reservesIn } from './reservesIn';
 export { steeredAgainst } from './steeredAgainst';
 export { targetSince } from './targetSince';

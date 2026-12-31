@@ -12,6 +12,7 @@ import type { Currency } from './currency';
 import type { Effects } from './effects';
 import { gapAhead } from './gapAhead';
 import { gapSeen } from './gapSeen';
+import { againstUsual } from './usualOutput';
 import type { MoneyNow, Work } from './month';
 import type { Output } from './output';
 import { inWhatItBuys, type ExpectPrices } from './pricePath';
@@ -52,6 +53,8 @@ export interface MoneyTold {
   readonly outputGap: number;
   /** What companies made against what they could make. */
   readonly unsold: number;
+  /** What is asked for against what all here would make, each as much as they can (usualOutput.ts). Absent where nobody hires for customers. */
+  readonly fromUsual?: number;
   /** What is asked for beyond what can be made, as its bank sees it. */
   readonly short: number;
   /** Inflation above what people expect, 0 where that isn't known. */
@@ -407,6 +410,7 @@ function moving(
       hires: false,
       perPerson: 1,
       fuller: 0,
+      informal: 0,
     };
     const { gap: forBank, short } = gapSeen({
       ...wantedOfPeople,
@@ -414,6 +418,15 @@ function moving(
       unsure: e.gapUnsure,
       idleCanMakeIt: setup.unmade !== undefined,
     });
+    const fromUsual = wantedOfPeople.hires
+      ? againstUsual(
+          { ...wantedOfPeople, people },
+          {
+            people: book.part('employed', 'informal', month) / book.series.employed.baseline,
+            sells: wantedOfPeople.informal,
+          },
+        )
+      : undefined;
     // Expectations hold most of a change in inflation at the target, and follow the rest within about a year.
     at.expected += ((1 - e.anchoring) * at.inflation - at.expected) / 12;
     // Companies that make the same with fewer people pass a part of the pay they save on to their buyers, over some years. Where more
@@ -638,6 +651,7 @@ function moving(
       inflation: pricesForBank,
       outputGap: forBank,
       unsold: outputGap,
+      ...(fromUsual !== undefined && { fromUsual }),
       short,
       above,
       felt,

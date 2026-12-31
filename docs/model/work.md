@@ -44,6 +44,26 @@ If customers come back, these jobs come back too, but never the jobs drawn as lo
 
 **Why.** Firms keep their people at first and cut later. The strengths come from 360 yearly and 216 five-year changes of six kinds of business in six European countries from 2007 to 2016, and agree with what was found for the United States: 0.54 for the whole economy, 0.39 for local shops and services. They are measured on output, not on sales. Germany in 2009, with short-time work, lies far below, and Spain's building far above. `jobs_adjust_months` (6) is our judgement. In the [ranges](ranges.md) the four strengths are drawn together, because they come from the same regression.
 
+**Whom the state employs.** What the state makes itself is counted by what it costs. So if it spends a dollar less on its own schools, those who work there earn a dollar less, and their jobs go one for one. With $o_s$ what the state makes itself of all that kind $s$ sells and $c$ the part of its buying that it cuts, a fall of sales $f_s$ costs
+
+$$
+c\,o_s + \varepsilon_s\,(f_s - c\,o_s)
+$$
+
+of the jobs, with $\varepsilon_s$ as above. If it buys more, $c$ is below 0 and the same sum holds. $o_s$ is 1 for its offices, police and army, and the part of the people whom it employs (`state_employed_by_isic`) in schools and in health and care, never more than what it buys there. What it buys from others is in what those sell, so it isn't counted twice. If others buy more of a kind while the state buys less, the kind still loses jobs: its new customers bring only half as many. Under the [rule for hiring](equations.md#hiring-where-customers-wait) people change places within the kind instead. In 37 countries, China, India, Russia and South Africa among them, nobody has told us whom the state employs in schools and health. There this staff is still kept like a company's. In code: [`stateStaff.ts`](../../src/engine/model/stateStaff.ts).
+
+**Before and after.** Until 2026-12-31 half of this staff stayed for good, and the profits of companies paid for them, which is wrong by any book. In the app's own stories the state buys as much as before, so none of them moved. In five real crises, given what customers, builders and the state bought less, it moved:
+
+| Change in %, before, now and in life | GDP | Jobs | Pay | Profits |
+| --- | --- | --- | --- | --- |
+| Greece 2008–13 | −15.5, −16.3, −27.0 | −6.8, −9.4, −23.6 | −11.1, −14.9, −24.8 | −21.0, −18.0, −29.0 |
+| Spain 2007–13 | −5.2, −5.4, −7.7 | −2.3, −2.7, −16.4 | −4.0, −4.5, −10.4 | −7.2, −6.8, −3.9 |
+| Brazil 2014–16 | −1.8, −1.9, −6.7 | −0.4, −0.7, −2.3 | −0.6, −1.3, −4.2 | −3.3, −2.7, −8.4 |
+| United States 2007–09 | −2.0, −2.0, −2.5 | −0.5, −0.4, −3.6 | −0.7, −0.5, −4.0 | −4.5, −4.6, −3.2 |
+| Germany 2008–09 | −5.5, −5.5, −5.6 | −0.9, −0.9, −0.3 | −1.2, −1.1, −1.4 | −12.9, −12.9, −10.8 |
+
+The typical miss over the 20 numbers goes from 5.1 to 4.9 points. Profits in Greece and Brazil and jobs and pay in the United States are further off than before. In the [score of the crises](bench/crises.md) nothing moves, since there the lost jobs are given and not what the state buys.
+
 **Because pay rose again.** Lower pay opens jobs (see [Pay](pay.md)). If pay rises again, companies want fewer people by the same rule. First go those hired only while pay was low. After that nobody is laid off: companies don't replace those who leave, until as many people are out of work as before the shock, never more. So new jobs alone harm nobody.
 
 ## Benefits, support or nothing

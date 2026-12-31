@@ -280,6 +280,15 @@ export const kuwait = countryModel({
     inflationThisYear: by.money.inflationThisYear.of(0.02226, 2026, {
       note: 'From December to December: 2.3%',
     }),
+    aim: measured(
+      share({ law: 1 }),
+      from.cbkExchange.at(
+        '“147/2007, the KD exchange rate was repegged to an undisclosed weighted basket of international currencies”',
+        2026,
+        'Held by a decree of 2007 against a mix of currencies that the bank does not publish',
+      ),
+      method.moneyAim,
+    ),
   },
 
   banks: {

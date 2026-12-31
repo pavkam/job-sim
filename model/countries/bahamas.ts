@@ -1,6 +1,6 @@
 import { countryModel } from '../kit/country';
 import { estimatedBy, withRest } from '../kit/estimate';
-import { joined, words } from '../kit/number';
+import { joined, measured, share, words } from '../kit/number';
 import * as method from '../methods';
 import { peggedCurrency } from '../money/currency';
 import * as note from '../notes';
@@ -290,6 +290,15 @@ export const bahamas = countryModel({
     inflationThisYear: by.money.inflationThisYear.of(0.03754, 2026, {
       note: 'From December to December: 5.2%',
     }),
+    aim: measured(
+      share({ promise: 1 }),
+      from.bahamasPeg.at(
+        '“we have a commitment to maintain a fixed exchange rate, at one to one against the US dollar”',
+        2018,
+        note.moneyAim3,
+      ),
+      method.moneyAim,
+    ),
   },
 
   banks: {

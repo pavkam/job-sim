@@ -266,6 +266,7 @@ export const mali = countryModel({
     inflationThisYear: by.money.inflationThisYear.of(0.03, 2026, {
       note: 'From December to December: 2.2%',
     }),
+    aim: by.money.aim.bdfFrancs.of({ law: 1 }, 2026),
   },
 
   banks: {
@@ -499,7 +500,7 @@ export const mali = countryModel({
   companies: {
     debt: estimatedBy(method.companyDebtFill),
     bankLoans: estimatedBy(method.bankLoansCompaniesCredit),
-    loanRate: by.companies.loanRate.wbLendingRate.of(0.053, 2016),
+    loanRate: estimatedBy(method.loanRateOwnGap),
     cash: estimatedBy(method.banksFill),
     profitsOwnedAbroad: by.companies.profitsOwnedAbroad.of(0.0534, 2023, {
       at: 'IMF BOP, debit: D_F5_D4S (direct investment income on equity, with reinvested earnings) + P_F5_D4S (portfolio equity income), 2021, 2022, 2023, 0.0333 of GDP (World Bank NY.GDP.MKTP.CD); over GDP times one minus the labour share (0.623 of GDP)',

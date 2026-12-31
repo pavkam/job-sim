@@ -414,6 +414,24 @@ export const nigeria = countryModel({
     inflationThisYear: by.money.inflationThisYear.of(0.15574, 2026, {
       note: 'From December to December: 15.4%',
     }),
+    lawfulAim: measured(
+      share({ several: 1 }),
+      from.nigeriaBankLaw.at(
+        '“ensure monetary and price stability”',
+        2007,
+        'Section 2 names it first of five aims. Another one is to safeguard the worth of the money abroad',
+      ),
+      method.bankLaws,
+    ),
+    decidedBy: measured(
+      share({ bank: 1 }),
+      from.nigeriaBankLaw.at(
+        '“The MPC shall have responsibility within the Bank for formulating monetary and credit policy”',
+        2007,
+        'Section 12. Three of the twelve members are named by the president',
+      ),
+      method.bankLaws,
+    ),
   },
 
   banks: {

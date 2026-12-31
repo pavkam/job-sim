@@ -317,6 +317,24 @@ export const botswana = countryModel({
     inflationThisYear: by.money.inflationThisYear.of(0.07185, 2026, {
       note: 'From December to December: 10.5%',
     }),
+    aim: measured(
+      share({ steered: 1 }),
+      from.bobCrawl.at(
+        '“The crawling band exchange rate regime is implemented through continuous and gradual adjustment (crawling)”',
+        2026,
+        'The authorities set anew each year how fast it moves',
+      ),
+      method.moneyAim,
+    ),
+    mixWeights: measured(
+      share({ XDR: 0.5, ZAR: 0.5 }),
+      from.bobReview202608.at(
+        '“the currency basket weights (50:50 South African rand and IMF Special Drawing Rights)”',
+        2026,
+        'The special drawing rights of the IMF are a mix themselves. The pula loses 2.76% a year against this mix, by plan',
+      ),
+      method.currencyMix,
+    ),
   },
 
   banks: {

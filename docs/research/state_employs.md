@@ -42,7 +42,8 @@ that saves money cuts the pay of teachers itself, but reaches most carers only t
 - People say themselves who employs them. A teacher at a church school that the state pays can be counted either way.
 - Where the survey doesn't know the employer, the person counts as not employed by the state. In education and health that is more than 5% of the
   people in ten countries, the most in Equatorial Guinea (14% and 26%) and Uganda (19% in health).
-- The countries that have neither a survey nor the accounts below still have nothing, among them China, India, Russia and South Africa.
+- 33 more countries still lack a number for education, for health or for both, among them Ukraine, Saudi Arabia and Taiwan. Russia and South
+  Africa have none for health.
 
 ## Countries without a survey
 
@@ -62,3 +63,27 @@ Script: `scripts/data/state_employs_accounts.mjs`.
   14% in Italy, 27% in Denmark, 29% in Sweden, and 17% in Austria. The German statistical office says just under 12%. Companies that the state
   owns are missing except in Croatia and Slovenia, so beside a survey these are rather low: Slovakia has 20% by the accounts and 30% by its survey.
   So they don't count when we guess for other countries. Without Austria's survey those guesses rose a little, from 22% to 23% in Norway.
+
+## China, India, Russia and South Africa
+
+Script: `scripts/data/state_employs_own.mjs`. They have neither a survey that says it nor accounts by purpose, but their own statistics count the
+staff of schools by who owns them. Tutors, courses and some schools are missing there. So we take the middle of two ends: the state's staff over
+everybody at work in the industry, and over the staff that was counted.
+
+| | Education | Health and social care |
+| --- | --- | --- |
+| China | 67% (55 to 79) | 55% (41 to 70) |
+| India | 38% (27 to 50) | 35% (14 to 50) |
+| Russia | 80% (62 to 97) | none |
+| South Africa | 63% (38 to 89) | none |
+
+- **Nothing tests it.** China's census of 2023 found fewer people in education than we divide by in the low end. With its number the state would
+  employ 68%. That isn't a second source, since the state's staff is the same in both.
+- **China's health is the roughest.** Private hospitals that aren't companies are counted with those of the state. We took off as many people as go
+  with their beds.
+- **India's health comes from a study** of the survey of 2017 and 2018: 35% of the doctors work for the state and about half of the nurses. It
+  contradicts itself on traditional healers. If all of them work for the state, it is 47%.
+- Russia's statistical office refuses programs, so its table on health is for a person to fetch.
+
+**Two ways that we dropped**, tried where a survey has the answer. The state's part of all spending on health is off by 23 points on average, the
+middle of similar countries by 17. The part of pupils in public schools is off by 15 points in education, similar countries by 14.

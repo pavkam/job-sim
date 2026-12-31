@@ -24,7 +24,7 @@ What is missing for all of them:
 | Rules | GDP after 5 years | after 10 | after 19 | after 19, each alone | Jobs after 19 |
 | --- | --- | --- | --- | --- | --- |
 | today | −5.9 | −8.4 | −7.9 | −6.8 | −5.1 |
-| comes back | +0.3 | +3.3 | +8.4 | −1.1 | −2.1 |
+| comes back | +0.3 | +3.3 | +8.4 ↕ | −1.1 | −2.1 |
 | stays | +0.4 | −0.3 | +1.4 | −2.8 | −2.8 |
 
 In "comes back" the state’s debt or the bank’s rate rises ever faster in 8 countries with 0.5% of the world’s GDP. They are counted in the row, but their numbers say when the story stops and not where they end.
@@ -33,30 +33,52 @@ In "stays" the state’s debt or the bank’s rate rises ever faster in 9 countr
 
 Of the world’s GDP, 21% is in countries where no bank answers. And 4.4% is in countries that are named below as "not a result yet", because more people work there than at the start, some of them the same. All of them are counted in the rows above.
 
+### What still moves after 19 years
+
+A number after 19 years is where GDP ends only if it has stopped moving by then. How far the world’s GDP moved, in points, and in how many countries it still moves by the measure of ↕, which marks such a number in every table of this page:
+
+| Rules | World, years 9 to 14 | World, years 14 to 19 | Countries still moving |
+| --- | --- | --- | --- |
+| today | +0.4 | 0.0 | 23 of 180 |
+| comes back | +3.5 | +2.3 | 88 of 180 |
+| comes back, spent as at the other | +1.0 | +0.7 | 9 of 180 |
+| comes back, people save up to what they want to own, profit as in surveys | +4.3 | +1.9 | 80 of 180 |
+| comes back, people save up to what they want to own, profit to who owns | +3.2 | +1.7 | 72 of 180 |
+| stays | +1.2 | +0.8 | 11 of 180 |
+| stays, spent as at the other | +4.7 | +2.3 | 101 of 180 |
+| stays, people save up to what they want to own, profit as in surveys | +3.5 | −9.9 | 142 of 180 |
+| stays, people save up to what they want to own, profit to who owns | +1.4 | +1.6 | 44 of 180 |
+
+↕ This number isn’t where GDP ends: it moved by 2 points or more in the last five years, or went both up and down by 1 or more in the last ten. A number without the mark can still turn later.
+
+**No number in the two columns "people save up to what they want to own" is a level.** In these runs owners live on the profit from building orders as if those went on for ever. With profit as in surveys and a rate that stays, the whole world booms on it and then crashes within these 19 years. The cause of the crash is mended ([what comes once](../lasting-shortage.md#what-comes-once)), slower waves stay, and the next run brings new numbers.
+
 ### From the lowest to the highest
 
 Theory leaves two things open. What do people expect of the bank’s rate: that it comes back as jobs do, or that it stays? And who gets a gain that lasts, do all spend it alike, or do the richest pile it up? So there are four answers, the lowest and the highest in bold. This isn’t the whole range: how readily people move spending to a later year matters as much, see "What else theory leaves open". GDP after 19 years.
 
 | Country | rate comes back, all spend alike | rate comes back, the richest pile up | rate stays, all spend alike | rate stays, the richest pile up |
 | --- | --- | --- | --- | --- |
-| **The world** | +8.4 | **0.0** | **+12.0** | +1.4 |
-| Austria | +8.4 | **+0.9** | **+11.0** | +2.1 |
-| Belgium | +5.5 | **−1.8** | **+8.1** | −0.6 |
-| Brazil \* | +13.3 | **+13.5** | **+13.2** | +13.4 |
+| **The world** | +8.4 ↕ | **0.0** | **+12.0 ↕** | +1.4 |
+| Austria | +8.4 ↕ | **+0.9** | **+11.0 ↕** | +2.1 |
+| Belgium | +5.5 | **−1.8** | **+8.1 ↕** | −0.6 |
+| Brazil \* | +13.3 ↕ | **+13.5 ↕** | **+13.2 ↕** | +13.4 ↕ |
 | Cyprus | +0.8 | **−3.5** | **+3.4** | −2.3 |
-| France | +6.0 | **−1.5** | **+8.0** | −0.6 |
-| Germany | +10.8 | **+1.8** | **+13.2** | +2.9 |
-| Luxembourg | +5.8 | **−0.7** | **+9.3** | +1.0 |
-| Malta | +3.1 | **−2.7** | **+6.5** | −1.2 |
-| Netherlands | +5.3 | **−0.9** | **+7.8** | +0.2 |
-| Norway | +7.8 | **+2.1** | **+11.5** | +3.9 |
-| Spain | +5.6 | **−1.3** | **+7.6** | −0.5 |
+| France | +6.0 | **−1.5** | **+8.0 ↕** | −0.6 |
+| Germany | +10.8 ↕ | **+1.8** | **+13.2 ↕** | +2.9 |
+| Luxembourg | +5.8 ↕ | **−0.7** | **+9.3 ↕** | +1.0 |
+| Malta | +3.1 ↕ | **−2.7** | **+6.5 ↕** | −1.2 |
+| Netherlands | +5.3 ↕ | **−0.9** | **+7.8 ↕** | +0.2 |
+| Norway | +7.8 | **+2.1** | **+11.5 ↕** | +3.9 |
+| Spain | +5.6 ↕ | **−1.3** | **+7.6 ↕** | −0.5 |
 | Sweden | +2.4 | **−5.0** | **+5.4** | −4.3 |
-| Turkey \* | **+15.0** | +15.0 | **+14.9** | +15.0 |
-| United Kingdom | +9.8 | **+2.4** | **+11.7** | +3.2 |
-| United States \* | +19.5 | **+2.9** | **+26.4** | +4.8 |
+| Turkey \* | **+15.0 ↕** | +15.0 ↕ | **+14.9 ↕** | +15.0 ↕ |
+| United Kingdom | +9.8 ↕ | **+2.4** | **+11.7 ↕** | +3.2 |
+| United States \* | +19.5 ↕ | **+2.9** | **+26.4 ↕** | +4.8 |
 
 \* In at least one of the four answers GDP ends higher than what the story’s own new jobs add. Why there is so much more isn’t explained yet.
+
+↕ This number isn’t where GDP ends: it moved by 2 points or more in the last five years, or went both up and down by 1 or more in the last ten. A number without the mark can still turn later.
 
 ## What each rule does by itself
 
@@ -66,45 +88,47 @@ Where the rate comes back:
 
 | Country | all rules | makers of machines not paid | people learn that a rate stays | people save up to what they want to own, profit as in surveys | people save up to what they want to own, profit to who owns | nobody hired for who waits |
 | --- | --- | --- | --- | --- | --- | --- |
-| **The world** | +8.4 | −0.5 | +12.0 | +9.0 | +5.7 | +3.4 |
-| Austria | +8.4 | −3.3 | +11.5 | +12.3 | +9.8 | +5.6 |
-| Belgium | +5.5 | −3.2 | +8.6 | +8.2 | +5.6 | +3.5 |
-| Brazil \* | +13.3 | +12.9 | +13.3 | +12.8 | +12.9 | +4.9 |
-| Cyprus | +0.8 | −11.2 | +3.4 | 0.0 | −2.0 | −0.8 |
-| France | +6.0 | −1.6 | +8.4 | +9.3 | +6.6 | +3.9 |
-| Germany | +10.8 | −0.1 | +13.7 | +14.6 | +11.5 | +8.1 |
-| Luxembourg | +5.8 | −10.7 | +9.4 | +6.4 | +3.7 | +3.3 |
-| Malta | +3.1 | −8.9 | +6.7 | +2.9 | +0.4 | +0.9 |
-| Netherlands | +5.3 | −4.7 | +8.0 | +7.7 | +5.0 | +3.5 |
-| Norway | +7.8 | −0.9 | +11.7 | +13.4 | +11.3 | +6.0 |
-| Spain | +5.6 | −2.1 | +8.0 | +9.0 | +6.0 | +3.4 |
-| Sweden | +2.4 | −10.9 | +5.7 | +10.5 | +7.1 | +0.9 |
-| Turkey \* | +15.0 | +14.7 | +15.1 | +14.5 | +14.5 | +5.1 |
-| United Kingdom | +9.8 | 0.0 | +12.0 | +13.4 | +11.2 | +8.0 |
-| United States \* | +19.5 | +10.9 | +26.5 | +15.6 | +9.2 | +10.0 |
+| **The world** | +8.4 ↕ | −0.5 | +12.0 ↕ | +9.0 | +5.7 | +3.4 |
+| Austria | +8.4 ↕ | −3.3 | +11.5 ↕ | +12.3 | +9.8 | +5.6 |
+| Belgium | +5.5 | −3.2 | +8.6 ↕ | +8.2 | +5.6 | +3.5 |
+| Brazil \* | +13.3 ↕ | +12.9 ↕ | +13.3 ↕ | +12.8 ↕ | +12.9 ↕ | +4.9 |
+| Cyprus | +0.8 | −11.2 | +3.4 ↕ | 0.0 | −2.0 | −0.8 |
+| France | +6.0 | −1.6 | +8.4 ↕ | +9.3 | +6.6 | +3.9 |
+| Germany | +10.8 ↕ | −0.1 | +13.7 ↕ | +14.6 | +11.5 | +8.1 |
+| Luxembourg | +5.8 ↕ | −10.7 | +9.4 ↕ | +6.4 ↕ | +3.7 | +3.3 |
+| Malta | +3.1 ↕ | −8.9 | +6.7 ↕ | +2.9 | +0.4 | +0.9 |
+| Netherlands | +5.3 ↕ | −4.7 | +8.0 ↕ | +7.7 ↕ | +5.0 | +3.5 |
+| Norway | +7.8 | −0.9 | +11.7 ↕ | +13.4 | +11.3 | +6.0 |
+| Spain | +5.6 ↕ | −2.1 | +8.0 ↕ | +9.0 ↕ | +6.0 ↕ | +3.4 |
+| Sweden | +2.4 | −10.9 | +5.7 ↕ | +10.5 ↕ | +7.1 ↕ | +0.9 |
+| Turkey \* | +15.0 ↕ | +14.7 ↕ | +15.1 ↕ | +14.5 ↕ | +14.5 ↕ | +5.1 |
+| United Kingdom | +9.8 ↕ | 0.0 | +12.0 ↕ | +13.4 ↕ | +11.2 ↕ | +8.0 |
+| United States \* | +19.5 ↕ | +10.9 ↕ | +26.5 ↕ | +15.6 | +9.2 ↕ | +10.0 |
 
 Where the rate stays:
 
 | Country | all rules | makers of machines not paid | people learn that a rate stays | people save up to what they want to own, profit as in surveys | people save up to what they want to own, profit to who owns | nobody hired for who waits |
 | --- | --- | --- | --- | --- | --- | --- |
-| **The world** | +1.4 | −3.4 | +1.5 | +1.2 | +6.5 | +0.6 |
-| Austria | +2.1 | −5.8 | +2.1 | +6.2 | +10.8 | +2.0 |
-| Belgium | −0.6 | −5.5 | −0.6 | +4.5 | +6.5 | −0.5 |
-| Brazil \* | +13.4 | +12.9 | +13.4 | +12.2 | +12.8 | +4.5 |
-| Cyprus | −2.3 | −11.2 | −2.2 | −2.4 | −0.8 | −2.2 |
-| France | −0.6 | −4.7 | −0.6 | +6.0 | +7.2 | −0.4 |
-| Germany | +2.9 | −3.8 | +2.9 | +9.5 | +12.4 | +3.1 |
-| Luxembourg | +1.0 | −11.6 | +1.0 | +3.2 | +5.3 | +0.8 |
-| Malta | −1.2 | −9.5 | −1.2 | +0.5 | +1.9 | −1.3 |
-| Netherlands | +0.2 | −6.3 | +0.2 | +4.8 | +6.2 | +0.3 |
-| Norway | +3.9 | −1.6 | +3.9 | +10.4 | +13.4 | +4.0 |
-| Spain | −0.5 | −4.4 | −0.5 | +4.6 | +6.6 | −0.3 |
-| Sweden | −4.3 | −10.5 | −4.3 | +4.4 | +8.3 | −4.2 |
-| Turkey \* | +15.0 | +14.7 | +15.0 | +13.1 | +14.5 | +5.1 |
-| United Kingdom | +3.2 | −2.7 | +3.3 | +10.2 | +12.0 | +3.7 |
-| United States \* | +4.8 | −0.5 | +4.8 | +1.4 | +11.2 | +5.2 |
+| **The world** | +1.4 | −3.4 | +1.5 | +1.2 ↕ | +6.5 | +0.6 |
+| Austria | +2.1 | −5.8 | +2.1 | +6.2 ↕ | +10.8 | +2.0 |
+| Belgium | −0.6 | −5.5 | −0.6 | +4.5 ↕ | +6.5 | −0.5 |
+| Brazil \* | +13.4 ↕ | +12.9 ↕ | +13.4 ↕ | +12.2 ↕ | +12.8 ↕ | +4.5 |
+| Cyprus | −2.3 | −11.2 | −2.2 | −2.4 ↕ | −0.8 | −2.2 |
+| France | −0.6 | −4.7 | −0.6 | +6.0 ↕ | +7.2 | −0.4 |
+| Germany | +2.9 | −3.8 | +2.9 | +9.5 ↕ | +12.4 | +3.1 |
+| Luxembourg | +1.0 | −11.6 | +1.0 | +3.2 ↕ | +5.3 | +0.8 |
+| Malta | −1.2 | −9.5 | −1.2 | +0.5 ↕ | +1.9 | −1.3 |
+| Netherlands | +0.2 | −6.3 | +0.2 | +4.8 ↕ | +6.2 | +0.3 |
+| Norway | +3.9 | −1.6 | +3.9 | +10.4 ↕ | +13.4 | +4.0 |
+| Spain | −0.5 | −4.4 | −0.5 | +4.6 ↕ | +6.6 | −0.3 |
+| Sweden | −4.3 | −10.5 | −4.3 | +4.4 ↕ | +8.3 | −4.2 |
+| Turkey \* | +15.0 ↕ | +14.7 ↕ | +15.0 ↕ | +13.1 | +14.5 ↕ | +5.1 |
+| United Kingdom | +3.2 | −2.7 | +3.3 | +10.2 ↕ | +12.0 ↕ | +3.7 |
+| United States \* | +4.8 | −0.5 | +4.8 | +1.4 ↕ | +11.2 ↕ | +5.2 |
 
 \* In at least one of the four answers GDP ends higher than what the story’s own new jobs add. Why there is so much more isn’t explained yet.
+
+↕ This number isn’t where GDP ends: it moved by 2 points or more in the last five years, or went both up and down by 1 or more in the last ten. A number without the mark can still turn later.
 
 ## When whole places close
 
@@ -112,22 +136,22 @@ Above, one strength for all kinds of business says how many jobs follow what is 
 
 | Country | comes back | comes back, places close too | stays | stays, places close too |
 | --- | --- | --- | --- | --- |
-| **The world** | +8.4 (−2.1) | +8.5 (−2.2) | +1.4 (−2.8) | +1.2 (−2.9) |
-| Austria | +8.4 (−8.6) | +8.6 (−8.8) | +2.1 (−11.6) | +2.1 (−11.6) |
+| **The world** | +8.4 ↕ (−2.1) | +8.5 ↕ (−2.2) | +1.4 (−2.8) | +1.2 (−2.9) |
+| Austria | +8.4 ↕ (−8.6) | +8.6 ↕ (−8.8) | +2.1 (−11.6) | +2.1 (−11.6) |
 | Belgium | +5.5 (−11.0) | +5.7 (−11.1) | −0.6 (−12.6) | −0.6 (−12.7) |
-| Brazil | +13.3 (−0.7) | +14.0 (−0.6) | +13.4 (−0.8) | +14.1 (−0.7) |
+| Brazil | +13.3 ↕ (−0.7) | +14.0 ↕ (−0.6) | +13.4 ↕ (−0.8) | +14.1 ↕ (−0.7) |
 | Cyprus | +0.8 (−12.4) | +0.8 (−12.8) | −2.3 (−12.6) | −2.3 (−12.9) |
 | France | +6.0 (−10.7) | +6.1 (−10.8) | −0.6 (−12.8) | −0.6 (−12.9) |
-| Germany | +10.8 (−9.5) | +11.0 (−9.4) | +2.9 (−12.7) | +2.9 (−12.8) |
-| Luxembourg | +5.8 (−15.3) | +5.9 (−15.3) | +1.0 (−15.5) | +0.9 (−15.5) |
-| Malta | +3.1 (−11.1) | +3.2 (−11.3) | −1.2 (−11.3) | −1.3 (−11.5) |
-| Netherlands | +5.3 (−11.4) | +5.4 (−11.4) | +0.2 (−12.2) | +0.2 (−12.2) |
+| Germany | +10.8 ↕ (−9.5) | +11.0 ↕ (−9.4) | +2.9 (−12.7) | +2.9 (−12.8) |
+| Luxembourg | +5.8 ↕ (−15.3) | +5.9 ↕ (−15.3) | +1.0 (−15.5) | +0.9 (−15.5) |
+| Malta | +3.1 ↕ (−11.1) | +3.2 ↕ (−11.3) | −1.2 (−11.3) | −1.3 (−11.5) |
+| Netherlands | +5.3 ↕ (−11.4) | +5.4 ↕ (−11.4) | +0.2 (−12.2) | +0.2 (−12.2) |
 | Norway | +7.8 (−10.4) | +7.9 (−10.3) | +3.9 (−12.2) | +3.9 (−12.3) |
-| Spain | +5.6 (−9.3) | +5.8 (−9.2) | −0.5 (−11.3) | −0.5 (−11.3) |
+| Spain | +5.6 ↕ (−9.3) | +5.8 ↕ (−9.2) | −0.5 (−11.3) | −0.5 (−11.3) |
 | Sweden | +2.4 (−13.2) | +2.5 (−13.2) | −4.3 (−13.8) | −4.3 (−13.9) |
-| Turkey | +15.0 (−0.7) | +16.3 (−0.7) | +15.0 (−0.7) | +16.0 (−0.7) |
-| United Kingdom | +9.8 (−6.4) | +9.9 (−6.5) | +3.2 (−8.0) | +3.3 (−8.0) |
-| United States | +19.5 (−3.8) | +19.9 (−3.4) | +4.8 (−10.3) | +4.8 (−10.4) |
+| Turkey | +15.0 ↕ (−0.7) | +16.3 ↕ (−0.7) | +15.0 ↕ (−0.7) | +16.0 ↕ (−0.7) |
+| United Kingdom | +9.8 ↕ (−6.4) | +9.9 ↕ (−6.5) | +3.2 (−8.0) | +3.3 (−8.0) |
+| United States | +19.5 ↕ (−3.8) | +19.9 ↕ (−3.4) | +4.8 (−10.3) | +4.8 (−10.4) |
 
 ## What the state does about lost taxes
 
@@ -138,20 +162,20 @@ In the tables above the state borrows for ever. Here it closes its books by its 
 | Country | comes back | comes back, books closed within 1 year | comes back, books closed within 7 years | stays | stays, books closed within 1 year | stays, books closed within 7 years |
 | --- | --- | --- | --- | --- | --- | --- |
 | **The world** | +8.4 | +2.7 | +4.4 | +1.4 | +0.6 | +0.9 |
-| Austria | +8.4 (+33.3) | +1.6 (+18.6) | +3.2 (+22.1) | +2.1 (+57.6) | −1.4 (+32.1) | −1.0 (+36.2) |
+| Austria | +8.4 ↕ (+33.3) | +1.6 (+18.6) | +3.2 (+22.1) | +2.1 (+57.6) | −1.4 (+32.1) | −1.0 (+36.2) |
 | Belgium | +5.5 (+40.2) | −2.2 (+21.9) | −0.4 (+25.9) | −0.6 (+57.1) | −3.7 (+32.0) | −3.3 (+35.4) |
-| Brazil | +13.3 (−80.4) | +13.7 (−69.6) | +13.5 (−71.3) | +13.4 (−76.1) | +13.6 (−65.2) | +13.5 (−67.1) |
+| Brazil | +13.3 ↕ (−80.4) | +13.7 ↕ (−69.6) | +13.5 ↕ (−71.3) | +13.4 ↕ (−76.1) | +13.6 ↕ (−65.2) | +13.5 ↕ (−67.1) |
 | Cyprus | +0.8 (+22.9) | −3.2 (+12.0) | −2.4 (+12.7) | −2.3 (+24.7) | −3.6 (+14.4) | −3.4 (+14.6) |
 | France | +6.0 (+44.8) | −3.0 (+25.3) | −1.0 (+29.9) | −0.6 (+73.4) | −4.6 (+43.0) | −4.1 (+47.0) |
-| Germany | +10.8 (+33.1) | +3.5 (+16.8) | +5.1 (+20.3) | +2.9 (+64.1) | −1.1 (+32.3) | −0.6 (+37.7) |
-| Luxembourg | +5.8 (+73.0) | −0.3 (+34.2) | +1.1 (+40.0) | +1.0 (+78.1) | −1.6 (+35.7) | −1.1 (+42.1) |
-| Malta | +3.1 (+42.2) | −2.6 (+13.3) | −1.3 (+17.3) | −1.2 (+45.1) | −3.3 (+18.7) | −2.9 (+21.2) |
-| Netherlands | +5.3 (+62.9) | −1.6 (+32.7) | −0.1 (+38.0) | +0.2 (+71.9) | −3.2 (+38.8) | −2.8 (+44.0) |
-| Spain | +5.6 (+18.7) | −0.1 (+16.7) | +1.1 (+15.6) | −0.5 (+36.3) | −2.5 (+27.5) | −2.4 (+26.7) |
+| Germany | +10.8 ↕ (+33.1) | +3.5 (+16.8) | +5.1 (+20.3) | +2.9 (+64.1) | −1.1 (+32.3) | −0.6 (+37.7) |
+| Luxembourg | +5.8 ↕ (+73.0) | −0.3 (+34.2) | +1.1 (+40.0) | +1.0 (+78.1) | −1.6 (+35.7) | −1.1 (+42.1) |
+| Malta | +3.1 ↕ (+42.2) | −2.6 (+13.3) | −1.3 (+17.3) | −1.2 (+45.1) | −3.3 (+18.7) | −2.9 (+21.2) |
+| Netherlands | +5.3 ↕ (+62.9) | −1.6 (+32.7) | −0.1 (+38.0) | +0.2 (+71.9) | −3.2 (+38.8) | −2.8 (+44.0) |
+| Spain | +5.6 ↕ (+18.7) | −0.1 (+16.7) | +1.1 (+15.6) | −0.5 (+36.3) | −2.5 (+27.5) | −2.4 (+26.7) |
 | Sweden | +2.4 (+44.1) | −4.0 (+24.9) | −3.0 (+27.3) | −4.3 (+64.3) | −8.9 (+34.6) | −8.2 (+39.7) |
-| Turkey | +15.0 (−10.3) | +15.1 (−10.2) | +15.1 (−9.8) | +15.0 (−11.5) | +15.2 (−4.0) | +15.1 (−7.5) |
-| United Kingdom | +9.8 (+16.4) | +1.8 (−3.6) | +4.8 (+6.0) | +3.2 (+32.3) | +2.1 (+21.4) | +2.5 (+25.3) |
-| United States | +19.5 (−32.3) | +12.0 (−29.7) | +14.2 (−29.7) | +4.8 (+17.9) | +5.9 (+14.5) | +5.3 (+14.4) |
+| Turkey | +15.0 ↕ (−10.3) | +15.1 ↕ (−10.2) | +15.1 ↕ (−9.8) | +15.0 ↕ (−11.5) | +15.2 ↕ (−4.0) | +15.1 ↕ (−7.5) |
+| United Kingdom | +9.8 ↕ (+16.4) | +1.8 (−3.6) | +4.8 (+6.0) | +3.2 (+32.3) | +2.1 (+21.4) | +2.5 (+25.3) |
+| United States | +19.5 ↕ (−32.3) | +12.0 ↕ (−29.7) | +14.2 ↕ (−29.7) | +4.8 (+17.9) | +5.9 ↕ (+14.5) | +5.3 (+14.4) |
 
 ### Where debt or the rate runs away
 
@@ -274,12 +298,12 @@ After 19 years. "Can be made": GDP is no higher than what the machines and the p
 
 | Country | Rules | GDP | What the story’s new jobs can make | What people hired again can make | Can be made | GDP if nobody is hired for customers who wait | GDP if no bank moves its rate | GDP if only its own bank doesn’t | GDP if its bank moves and its money keeps its worth | GDP if its bank doesn’t and its money keeps its worth |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| United States | comes back | +19.5 (−13.8) | +13.7 | +10.5 | yes | +10.0 (−6.5) | +13.2 (−8.2) | +5.6 (+6.7) | +15.2 (0.0) | +11.5 (0.0) |
+| United States | comes back | +19.5 ↕ (−13.8) | +13.7 | +10.5 | yes | +10.0 (−6.5) | +13.2 ↕ (−8.2) | +5.6 ↕ (+6.7) | +15.2 (0.0) | +11.5 ↕ (0.0) |
 | United States | stays | +4.8 (−3.8) | +13.7 | +0.3 | yes | +5.2 (−4.8) | −2.2 (−0.6) | −6.0 (+11.4) | +3.9 (0.0) | −1.7 (0.0) |
-| Brazil | comes back | +13.3 (−18.8) | +8.3 | +8.8 | yes | +4.9 (−12.0) | +0.5 (−4.2) | −5.3 (+16.8) | +8.7 (0.0) | +1.7 (0.0) |
-| Brazil | stays | +13.4 (−24.4) | +8.3 | +9.0 | yes | +4.5 (−14.6) | −1.8 (−7.4) | −5.8 (+7.6) | +5.5 (0.0) | −3.3 (0.0) |
-| Turkey | comes back | +15.0 (−21.4) | +8.6 | +10.3 | yes | +5.1 (−10.2) | −0.8 (−4.1) | −12.6 (+22.5) | +11.0 (0.0) | +0.9 (0.0) |
-| Turkey | stays | +15.0 (−25.0) | +8.6 | +10.2 | yes | +5.1 (−11.8) | −2.5 (−7.0) | −10.2 (+11.5) | +12.0 (0.0) | −4.9 (0.0) |
+| Brazil | comes back | +13.3 ↕ (−18.8) | +8.3 | +8.8 | yes | +4.9 (−12.0) | +0.5 ↕ (−4.2) | −5.3 ↕ (+16.8) | +8.7 (0.0) | +1.7 ↕ (0.0) |
+| Brazil | stays | +13.4 ↕ (−24.4) | +8.3 | +9.0 | yes | +4.5 (−14.6) | −1.8 (−7.4) | −5.8 (+7.6) | +5.5 ↕ (0.0) | −3.3 (0.0) |
+| Turkey | comes back | +15.0 ↕ (−21.4) | +8.6 | +10.3 | yes | +5.1 (−10.2) | −0.8 ↕ (−4.1) | −12.6 (+22.5) | +11.0 ↕ (0.0) | +0.9 ↕ (0.0) |
+| Turkey | stays | +15.0 ↕ (−25.0) | +8.6 | +10.2 | yes | +5.1 (−11.8) | −2.5 (−7.0) | −10.2 (+11.5) | +12.0 ↕ (0.0) | −4.9 (0.0) |
 
 ### Who makes what can be made
 
@@ -322,14 +346,14 @@ How far the bank’s rate is still from where it began when the years end that p
 | Country | Rules | GDP after 5 years | after 10 | after 19 | after 19, alone | Jobs after 19 | Out of work, points | State debt, points of GDP | Bank rate, after 1 year and at the end | Months at the floor |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | Austria | today | −5.6 | −8.9 | −8.1 | −6.3 | −14.7 | +12.3 | +147.9 | 2.1 to 0.0 | 205 |
-| Austria | comes back | +1.0 | +3.5 | +8.4 | −2.7 | −8.6 | +7.0 | +33.3 | 1.9 to 0.0 | 203 |
+| Austria | comes back | +1.0 | +3.5 | +8.4 ↕ | −2.7 | −8.6 | +7.0 | +33.3 | 1.9 to 0.0 | 203 |
 | Austria | stays | +1.4 | +0.2 | +2.1 | −3.4 | −11.6 | +9.6 | +57.6 | 1.9 to 0.0 | 201 |
 | Belgium | today | −5.4 | −9.4 | −9.2 | −6.8 | −16.2 | +13.5 | +163.8 | 2.1 to 0.0 | 205 |
 | Belgium | comes back | +0.3 | +1.7 | +5.5 | −3.5 | −11.0 | +8.9 | +40.2 | 1.9 to 0.0 | 203 |
 | Belgium | stays | +0.7 | −1.4 | −0.6 | −3.7 | −12.6 | +10.3 | +57.1 | 1.9 to 0.0 | 201 |
-| Brazil | today | −2.2 | −2.9 | −3.5 | −4.9 | −6.9 | +5.4 | +86.6 | 13.5 to 7.7 | 0 |
-| Brazil | comes back | +0.2 | +5.3 | +13.3 | +12.8 | −0.7 | 0.0 | −80.4 | 13.5 to 3.4 | 0 |
-| Brazil | stays | +0.6 | +5.6 | +13.4 | +12.8 | −0.8 | +0.1 | −76.1 | 13.5 to 4.2 | 0 |
+| Brazil | today | −2.2 | −2.9 | −3.5 ↕ | −4.9 | −6.9 | +5.4 | +86.6 | 13.5 to 7.7 | 0 |
+| Brazil | comes back | +0.2 | +5.3 | +13.3 ↕ | +12.8 ↕ | −0.7 | 0.0 | −80.4 | 13.5 to 3.4 | 0 |
+| Brazil | stays | +0.6 | +5.6 | +13.4 ↕ | +12.8 ↕ | −0.8 | +0.1 | −76.1 | 13.5 to 4.2 | 0 |
 | Cyprus | today | −6.9 | −12.7 | −13.7 | −10.0 | −16.4 | +14.0 | +69.8 | 2.1 to 0.0 | 205 |
 | Cyprus | comes back | −0.9 | −1.8 | +0.8 | −8.5 | −12.4 | +10.4 | +22.9 | 1.9 to 0.0 | 203 |
 | Cyprus | stays | +0.2 | −2.6 | −2.3 | −7.6 | −12.6 | +10.6 | +24.7 | 1.9 to 0.0 | 201 |
@@ -337,34 +361,34 @@ How far the bank’s rate is still from where it began when the years end that p
 | France | comes back | +0.5 | +2.1 | +6.0 | −0.7 | −10.7 | +8.5 | +44.8 | 1.9 to 0.0 | 203 |
 | France | stays | +0.3 | −1.4 | −0.6 | −2.9 | −12.8 | +10.4 | +73.4 | 1.9 to 0.0 | 201 |
 | Germany | today | −5.2 | −8.0 | −7.1 | −5.9 | −15.2 | +13.0 | +142.1 | 2.1 to 0.0 | 205 |
-| Germany | comes back | +1.7 | +5.7 | +10.8 | +0.5 | −9.5 | +7.8 | +33.1 | 1.9 to 0.0 | 203 |
+| Germany | comes back | +1.7 | +5.7 | +10.8 ↕ | +0.5 | −9.5 | +7.8 | +33.1 | 1.9 to 0.0 | 203 |
 | Germany | stays | +1.3 | +1.2 | +2.9 | −2.0 | −12.7 | +10.7 | +64.1 | 1.9 to 0.0 | 201 |
 | Luxembourg | today | −7.7 | −13.6 | −14.3 | −8.7 | −20.0 | +16.8 | +176.9 | 2.1 to 0.0 | 205 |
-| Luxembourg | comes back | −0.4 | +1.2 | +5.8 | −7.5 | −15.3 | +12.6 | +73.0 | 1.9 to 0.0 | 203 |
+| Luxembourg | comes back | −0.4 | +1.2 | +5.8 ↕ | −7.5 | −15.3 | +12.6 | +73.0 | 1.9 to 0.0 | 203 |
 | Luxembourg | stays | +0.6 | −0.6 | +1.0 | −7.2 | −15.5 | +12.9 | +78.1 | 1.9 to 0.0 | 201 |
 | Malta | today | −6.2 | −11.3 | −11.6 | −5.9 | −15.4 | +13.3 | +124.3 | 2.1 to 0.0 | 205 |
-| Malta | comes back | −0.7 | −0.6 | +3.1 | −5.2 | −11.1 | +9.5 | +42.2 | 1.9 to 0.0 | 203 |
+| Malta | comes back | −0.7 | −0.6 | +3.1 ↕ | −5.2 | −11.1 | +9.5 | +42.2 | 1.9 to 0.0 | 203 |
 | Malta | stays | +0.2 | −1.9 | −1.2 | −4.9 | −11.3 | +9.6 | +45.1 | 1.9 to 0.0 | 201 |
 | Netherlands | today | −6.1 | −9.9 | −9.7 | −7.1 | −16.0 | +13.6 | +160.9 | 2.1 to 0.0 | 205 |
-| Netherlands | comes back | −0.3 | +1.1 | +5.3 | −4.7 | −11.4 | +9.5 | +62.9 | 1.9 to 0.0 | 203 |
+| Netherlands | comes back | −0.3 | +1.1 | +5.3 ↕ | −4.7 | −11.4 | +9.5 | +62.9 | 1.9 to 0.0 | 203 |
 | Netherlands | stays | +0.2 | −1.2 | +0.2 | −4.4 | −12.2 | +10.2 | +71.9 | 1.9 to 0.0 | 201 |
 | Norway | today | −3.7 | −7.3 | −7.7 | −6.3 | −14.8 | +12.5 | +102.7 | 4.1 to 0.3 | 199 |
 | Norway | comes back | +2.1 | +4.1 | +7.8 | −1.8 | −10.4 | +8.5 | +10.8 | 3.8 to 0.3 | 190 |
 | Norway | stays | +3.9 | +2.5 | +3.9 | −2.0 | −12.2 | +10.1 | +24.1 | 3.8 to 0.3 | 176 |
 | Spain | today | −4.6 | −8.0 | −6.9 | −5.8 | −14.1 | +11.1 | +116.6 | 2.1 to 0.0 | 205 |
-| Spain | comes back | +0.3 | +0.9 | +5.6 | −1.4 | −9.3 | +7.0 | +18.7 | 1.9 to 0.0 | 203 |
+| Spain | comes back | +0.3 | +0.9 | +5.6 ↕ | −1.4 | −9.3 | +7.0 | +18.7 | 1.9 to 0.0 | 203 |
 | Spain | stays | +0.8 | −1.7 | −0.5 | −2.6 | −11.3 | +8.7 | +36.3 | 1.9 to 0.0 | 201 |
-| Sweden | today | −7.6 | −11.7 | −10.9 | −6.6 | −17.4 | +14.1 | +119.7 | 1.4 to 0.7 | 213 |
+| Sweden | today | −7.6 | −11.7 | −10.9 | −6.6 ↕ | −17.4 | +14.1 | +119.7 | 1.4 to 0.7 | 213 |
 | Sweden | comes back | −1.0 | −0.3 | +2.4 | −14.2 | −13.2 | +10.5 | +44.1 | 1.2 to 0.7 | 213 |
 | Sweden | stays | −1.3 | −4.0 | −4.3 | −13.4 | −13.8 | +11.0 | +64.3 | 1.2 to 0.7 | 212 |
-| Turkey | today | −3.9 | −4.3 | −4.4 | −5.3 | −5.6 | +4.2 | +36.3 | 36.0 to 30.4 | 0 |
-| Turkey | comes back | −0.5 | +6.6 | +15.0 | +14.7 | −0.7 | +0.1 | −10.3 | 36.0 to 24.6 | 0 |
-| Turkey | stays | +0.4 | +6.8 | +15.0 | +14.7 | −0.7 | +0.1 | −11.5 | 36.0 to 26.8 | 0 |
+| Turkey | today | −3.9 | −4.3 | −4.4 ↕ | −5.3 | −5.6 | +4.2 | +36.3 | 36.0 to 30.4 | 0 |
+| Turkey | comes back | −0.5 | +6.6 | +15.0 ↕ | +14.7 ↕ | −0.7 | +0.1 | −10.3 | 36.0 to 24.6 | 0 |
+| Turkey | stays | +0.4 | +6.8 | +15.0 ↕ | +14.7 ↕ | −0.7 | +0.1 | −11.5 | 36.0 to 26.8 | 0 |
 | United Kingdom | today | −3.6 | −5.5 | −5.0 | −5.5 | −9.7 | +7.8 | +113.7 | 3.4 to 0.0 | 202 |
-| United Kingdom | comes back | +1.0 | +3.6 | +9.8 | −2.3 | −6.4 | +5.0 | +16.4 | 3.1 to 0.0 | 198 |
+| United Kingdom | comes back | +1.0 | +3.6 | +9.8 ↕ | −2.3 | −6.4 | +5.0 | +16.4 | 3.1 to 0.0 | 198 |
 | United Kingdom | stays | +1.6 | +0.9 | +3.2 | −3.6 | −8.0 | +6.4 | +32.3 | 3.1 to 0.0 | 193 |
 | United States | today | −6.8 | −8.8 | −7.4 | −7.0 | −12.8 | +10.7 | +135.4 | 2.9 to 0.2 | 207 |
-| United States | comes back | +3.4 | +10.9 | +19.5 | +3.7 | −3.8 | +2.6 | −32.3 | 2.6 to 0.2 | 206 |
+| United States | comes back | +3.4 | +10.9 | +19.5 ↕ | +3.7 | −3.8 | +2.6 | −32.3 | 2.6 to 0.2 | 206 |
 | United States | stays | +2.6 | +1.9 | +4.8 | −2.2 | −10.3 | +8.4 | +17.9 | 2.7 to 0.2 | 200 |
 
 ### What else theory leaves open
@@ -373,21 +397,21 @@ GDP after 19 years, comes back / stays.
 
 | Country | as above | who is short of money spends all of the interest that it saves | people move spending to a later year by 0.06, not 0.35 | people move spending to a later year by 0.8, not 0.35 |
 | --- | --- | --- | --- | --- |
-| Austria | +8.4 / +2.1 | +8.5 / +2.2 | +5.4 / −0.3 | +12.9 / +7.0 |
-| Belgium | +5.5 / −0.6 | +5.7 / −0.5 | +2.3 / −3.0 | +10.2 / +4.3 |
-| Brazil | +13.3 / +13.4 | +13.2 / +13.3 | +13.9 / +11.5 | +12.7 / +12.7 |
-| Cyprus | +0.8 / −2.3 | +1.0 / −2.1 | −2.3 / −4.3 | +5.2 / +2.3 |
-| France | +6.0 / −0.6 | +6.1 / −0.5 | +2.9 / −2.8 | +10.3 / +3.7 |
-| Germany | +10.8 / +2.9 | +11.0 / +3.0 | +7.6 / +0.4 | +15.5 / +7.7 |
-| Luxembourg | +5.8 / +1.0 | +6.0 / +1.1 | +2.3 / −1.4 | +10.7 / +6.3 |
-| Malta | +3.1 / −1.2 | +3.3 / −1.1 | −0.4 / −3.7 | +8.3 / +4.3 |
-| Netherlands | +5.3 / +0.2 | +5.4 / +0.2 | +1.9 / −2.2 | +10.3 / +5.1 |
-| Norway | +7.8 / +3.9 | +8.0 / +4.1 | +4.3 / +0.5 | +13.3 / +11.2 |
-| Spain | +5.6 / −0.5 | +5.8 / −0.4 | +1.9 / −2.8 | +10.7 / +4.1 |
+| Austria | +8.4 ↕ / +2.1 | +8.5 ↕ / +2.2 | +5.4 / −0.3 | +12.9 ↕ / +7.0 |
+| Belgium | +5.5 / −0.6 | +5.7 / −0.5 | +2.3 / −3.0 | +10.2 ↕ / +4.3 ↕ |
+| Brazil | +13.3 ↕ / +13.4 ↕ | +13.2 ↕ / +13.3 ↕ | +13.9 ↕ / +11.5 ↕ | +12.7 ↕ / +12.7 ↕ |
+| Cyprus | +0.8 / −2.3 | +1.0 / −2.1 | −2.3 / −4.3 | +5.2 / +2.3 ↕ |
+| France | +6.0 / −0.6 | +6.1 / −0.5 | +2.9 / −2.8 | +10.3 ↕ / +3.7 ↕ |
+| Germany | +10.8 ↕ / +2.9 | +11.0 ↕ / +3.0 | +7.6 / +0.4 | +15.5 ↕ / +7.7 |
+| Luxembourg | +5.8 ↕ / +1.0 | +6.0 ↕ / +1.1 | +2.3 / −1.4 | +10.7 ↕ / +6.3 ↕ |
+| Malta | +3.1 ↕ / −1.2 | +3.3 ↕ / −1.1 | −0.4 / −3.7 | +8.3 ↕ / +4.3 ↕ |
+| Netherlands | +5.3 ↕ / +0.2 | +5.4 ↕ / +0.2 | +1.9 / −2.2 | +10.3 ↕ / +5.1 ↕ |
+| Norway | +7.8 / +3.9 | +8.0 / +4.1 | +4.3 / +0.5 | +13.3 ↕ / +11.2 ↕ |
+| Spain | +5.6 ↕ / −0.5 | +5.8 ↕ / −0.4 | +1.9 / −2.8 | +10.7 ↕ / +4.1 ↕ |
 | Sweden | +2.4 / −4.3 | +2.6 / −4.2 | −0.6 / −4.8 | +7.5 / −2.1 |
-| Turkey | +15.0 / +15.0 | +15.0 / +14.9 | +15.3 / +15.0 | +14.8 / +14.6 |
-| United Kingdom | +9.8 / +3.2 | +9.8 / +3.3 | +4.6 / −0.9 | +16.6 / +10.5 |
-| United States | +19.5 / +4.8 | +19.8 / +5.1 | +14.3 / −0.1 | +25.3 / +16.5 |
+| Turkey | +15.0 ↕ / +15.0 ↕ | +15.0 ↕ / +14.9 ↕ | +15.3 ↕ / +15.0 ↕ | +14.8 ↕ / +14.6 ↕ |
+| United Kingdom | +9.8 ↕ / +3.2 | +9.8 ↕ / +3.3 | +4.6 ↕ / −0.9 | +16.6 ↕ / +10.5 ↕ |
+| United States | +19.5 ↕ / +4.8 | +19.8 ↕ / +5.1 | +14.3 ↕ / −0.1 | +25.3 ↕ / +16.5 ↕ |
 
 ## Preview: some parts off
 
@@ -427,77 +451,77 @@ GDP after 19 years, comes back / stays.
 
 | Country | Rules | GDP after 5 years | after 10 | after 19 | after 19, alone | Jobs after 19 | Out of work, points | State debt, points of GDP | Bank rate, after 1 year and at the end | Months at the floor |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| Australia | today | −4.9 | −5.7 | −5.2 | −6.0 | −13.7 | +11.5 | +83.0 | 4.1 to 0.2 | 177 |
-| Australia | comes back | +1.3 | +5.3 | +11.7 | −1.6 | −8.0 | +6.5 | +2.6 | 3.8 to 0.0 | 199 |
+| Australia | today | −4.9 | −5.7 | −5.2 ↕ | −6.0 | −13.7 | +11.5 | +83.0 | 4.1 to 0.2 | 177 |
+| Australia | comes back | +1.3 | +5.3 | +11.7 ↕ | −1.6 | −8.0 | +6.5 | +2.6 | 3.8 to 0.0 | 199 |
 | Australia | stays | +6.1 | +5.4 | +10.0 | −0.6 | −9.7 | +7.9 | +2.6 | 3.9 to 0.0 | 173 |
 | Bulgaria | today | −4.5 | −9.2 | −9.7 | −7.6 | −14.5 | +12.3 | +61.4 | 2.1 to 0.0 | 205 |
-| Bulgaria | comes back | +0.6 | −0.2 | +3.6 | −4.6 | −9.8 | +8.1 | +17.1 | 1.9 to 0.0 | 203 |
+| Bulgaria | comes back | +0.6 | −0.2 | +3.6 ↕ | −4.6 | −9.8 | +8.1 | +17.1 | 1.9 to 0.0 | 203 |
 | Bulgaria | stays | +1.3 | −1.6 | −1.1 | −4.9 | −10.7 | +8.9 | +22.8 | 1.9 to 0.0 | 201 |
 | Canada | today | −6.5 | −10.7 | −11.3 | −10.1 | −13.8 | +11.3 | +134.2 | 1.9 to 0.0 | 207 |
-| Canada | comes back | −0.8 | +0.6 | +6.4 | −10.9 | −7.8 | +6.1 | +26.2 | 1.7 to 0.0 | 205 |
+| Canada | comes back | −0.8 | +0.6 | +6.4 ↕ | −10.9 | −7.8 | +6.1 | +26.2 | 1.7 to 0.0 | 205 |
 | Canada | stays | −0.8 | −2.8 | −0.9 | −9.3 | −9.9 | +7.9 | +49.4 | 1.7 to 0.0 | 203 |
 | Chile | today | −4.6 | −8.6 | −7.7 | −7.0 | −6.2 | +4.5 | +32.7 | 4.2 to 0.0 | 187 |
-| Chile | comes back | +0.1 | +0.4 | +5.8 | −4.7 | −3.4 | +2.3 | −10.9 | 4.2 to 0.0 | 181 |
+| Chile | comes back | +0.1 | +0.4 | +5.8 ↕ | −4.7 | −3.4 | +2.3 | −10.9 | 4.2 to 0.0 | 181 |
 | Chile | stays | +1.1 | +0.6 | +3.5 | −3.8 | −3.8 | +2.6 | −9.6 | 4.1 to 0.0 | 163 |
-| Colombia | today | −2.3 | −2.4 | −3.1 | −3.8 | −4.2 | +3.0 | +20.3 | 12.2 to 4.0 | 0 |
-| Colombia | comes back | −0.5 | +3.3 | +9.9 | +7.0 | −0.3 | −0.2 | −20.0 | 12.2 to 3.1 | 0 |
-| Colombia | stays | 0.0 | +3.4 | +9.3 | +8.6 | −0.6 | 0.0 | −24.1 | 12.2 to 5.1 | 0 |
+| Colombia | today | −2.3 | −2.4 | −3.1 ↕ | −3.8 | −4.2 | +3.0 | +20.3 | 12.2 to 4.0 | 0 |
+| Colombia | comes back | −0.5 | +3.3 | +9.9 ↕ | +7.0 | −0.3 | −0.2 | −20.0 | 12.2 to 3.1 | 0 |
+| Colombia | stays | 0.0 | +3.4 | +9.3 ↕ | +8.6 ↕ | −0.6 | 0.0 | −24.1 | 12.2 to 5.1 | 0 |
 | Croatia | today | −5.8 | −10.2 | −9.8 | −8.1 | −12.3 | +10.1 | +104.3 | 2.1 to 0.0 | 205 |
 | Croatia | comes back | −1.4 | −3.2 | 0.0 | −5.8 | −9.4 | +7.7 | +33.0 | 1.9 to 0.0 | 203 |
 | Croatia | stays | −0.8 | −4.7 | −4.3 | −6.5 | −9.6 | +7.8 | +43.3 | 1.9 to 0.0 | 201 |
 | Czech Republic | today | −5.1 | −9.8 | −9.7 | −9.7 | −13.8 | +11.8 | +112.1 | 3.6 to 0.7 | 200 |
-| Czech Republic | comes back | +0.9 | +2.4 | +7.7 | −4.2 | −7.1 | +5.8 | +5.5 | 3.5 to 0.7 | 194 |
+| Czech Republic | comes back | +0.9 | +2.4 | +7.7 ↕ | −4.2 | −7.1 | +5.8 | +5.5 | 3.5 to 0.7 | 194 |
 | Czech Republic | stays | +1.7 | −0.2 | +1.9 | −4.5 | −9.7 | +8.1 | +19.6 | 3.5 to 0.7 | 184 |
 | Denmark | today | −6.4 | −9.8 | −8.7 | −6.5 | −16.0 | +13.2 | +135.0 | 1.8 to 0.0 | 206 |
-| Denmark | comes back | −0.2 | +1.9 | +6.9 | −4.2 | −11.7 | +9.5 | +48.2 | 1.6 to 0.0 | 204 |
+| Denmark | comes back | −0.2 | +1.9 | +6.9 ↕ | −4.2 | −11.7 | +9.5 | +48.2 | 1.6 to 0.0 | 204 |
 | Denmark | stays | 0.0 | −1.1 | +0.5 | −5.3 | −13.3 | +10.9 | +66.2 | 1.6 to 0.0 | 203 |
 | Estonia | today | −7.7 | −12.6 | −12.3 | −9.4 | −14.8 | +12.1 | +128.2 | 2.1 to 0.0 | 205 |
-| Estonia | comes back | −1.1 | +0.1 | +5.6 | −7.5 | −9.1 | +7.2 | +39.3 | 1.9 to 0.0 | 203 |
+| Estonia | comes back | −1.1 | +0.1 | +5.6 ↕ | −7.5 | −9.1 | +7.2 | +39.3 | 1.9 to 0.0 | 203 |
 | Estonia | stays | −0.5 | −2.0 | +0.2 | −7.7 | −11.1 | +8.9 | +54.2 | 1.9 to 0.0 | 201 |
 | Finland | today | −5.1 | −7.8 | −6.7 | −5.1 | −15.4 | +12.3 | +133.7 | 2.1 to 0.0 | 205 |
-| Finland | comes back | +1.1 | +4.0 | +10.2 | −0.2 | −8.2 | +6.2 | +20.9 | 1.9 to 0.0 | 203 |
+| Finland | comes back | +1.1 | +4.0 | +10.2 ↕ | −0.2 | −8.2 | +6.2 | +20.9 | 1.9 to 0.0 | 203 |
 | Finland | stays | +1.6 | +1.3 | +4.3 | −1.4 | −11.7 | +9.2 | +43.9 | 1.9 to 0.0 | 201 |
 | Greece | today | −3.3 | −7.5 | −7.9 | −6.7 | −15.1 | +12.2 | +114.2 | 2.1 to 0.0 | 205 |
-| Greece | comes back | −0.3 | −1.3 | +2.3 | −2.3 | −9.5 | +7.5 | +9.5 | 1.9 to 0.0 | 203 |
+| Greece | comes back | −0.3 | −1.3 | +2.3 ↕ | −2.3 | −9.5 | +7.5 | +9.5 | 1.9 to 0.0 | 203 |
 | Greece | stays | +0.1 | −2.8 | −2.9 | −3.8 | −10.6 | +8.4 | +24.1 | 1.9 to 0.0 | 201 |
-| Hungary | today | −3.2 | −5.9 | −10.1 | −9.3 | −14.4 | +12.1 | +119.7 | 5.2 to 0.1 | 162 |
-| Hungary | comes back | +0.8 | +3.3 | +8.1 | −0.6 | −7.0 | +5.5 | −25.0 | 5.2 to 0.0 | 164 |
+| Hungary | today | −3.2 | −5.9 | −10.1 | −9.3 ↕ | −14.4 | +12.1 | +119.7 | 5.2 to 0.1 | 162 |
+| Hungary | comes back | +0.8 | +3.3 | +8.1 ↕ | −0.6 | −7.0 | +5.5 | −25.0 | 5.2 to 0.0 | 164 |
 | Hungary | stays | +1.3 | +4.7 | +6.9 | +0.3 | −8.0 | +6.4 | −17.5 | 5.1 to 0.0 | 145 |
 | Iceland | today | −3.2 | −6.3 | −10.5 | −8.6 | −14.5 | +12.2 | +141.0 | 7.5 to 3.6 | 77 |
-| Iceland | comes back | +3.1 | +8.5 | +14.6 | +4.7 | −4.4 | +3.2 | −15.0 | 7.3 to 0.0 | 164 |
+| Iceland | comes back | +3.1 | +8.5 | +14.6 ↕ | +4.7 | −4.4 | +3.2 | −15.0 | 7.3 to 0.0 | 164 |
 | Iceland | stays | +4.0 | +8.9 | +12.2 | +3.8 | −5.9 | +4.5 | −16.6 | 7.3 to 0.0 | 144 |
 | India | today | −5.2 | −6.1 | −6.4 | −5.5 | −1.4 | +0.7 | +42.6 | 5.1 to 0.0 | 157 |
 | India | comes back | −2.8 | +0.1 | +0.8 | −2.5 | −0.4 | +0.2 | −4.9 | 5.2 to 0.0 | 143 |
 | India | stays | −2.0 | +0.3 | +0.7 | −0.9 | −0.5 | +0.2 | −18.0 | 5.2 to 0.0 | 117 |
-| Indonesia | today | −5.5 | −7.1 | −6.0 | −6.6 | −4.4 | +3.4 | +26.0 | 5.7 to 0.0 | 171 |
+| Indonesia | today | −5.5 | −7.1 | −6.0 ↕ | −6.6 ↕ | −4.4 | +3.4 | +26.0 | 5.7 to 0.0 | 171 |
 | Indonesia | comes back | −0.7 | +3.3 | +8.1 | −1.9 | −0.4 | 0.0 | −21.9 | 5.8 to 0.0 | 154 |
 | Indonesia | stays | −0.1 | +3.3 | +8.2 | −0.1 | −0.4 | +0.1 | −22.1 | 5.8 to 0.4 | 0 |
 | Ireland | today | −6.2 | −10.2 | −9.7 | −4.8 | −15.6 | +13.2 | +75.0 | 2.1 to 0.0 | 205 |
-| Ireland | comes back | +2.6 | +7.7 | +16.0 | −4.3 | −9.3 | +7.5 | +11.1 | 1.9 to 0.0 | 203 |
+| Ireland | comes back | +2.6 | +7.7 | +16.0 ↕ | −4.3 | −9.3 | +7.5 | +11.1 | 1.9 to 0.0 | 203 |
 | Ireland | stays | +3.5 | +5.1 | +9.6 | −4.2 | −11.6 | +9.6 | +21.4 | 1.9 to 0.0 | 201 |
 | Israel | today | −6.2 | −10.0 | −8.7 | −9.9 | −14.0 | +12.0 | +141.2 | 2.6 to 0.0 | 205 |
-| Israel | comes back | +1.2 | +3.4 | +7.9 | −3.9 | −8.9 | +7.5 | +21.5 | 2.4 to 0.0 | 202 |
+| Israel | comes back | +1.2 | +3.4 | +7.9 ↕ | −3.9 | −8.9 | +7.5 | +21.5 | 2.4 to 0.0 | 202 |
 | Israel | stays | +0.9 | −0.3 | +1.2 | −5.2 | −10.9 | +9.2 | +39.6 | 2.4 to 0.0 | 199 |
 | Italy | today | −4.6 | −8.3 | −7.3 | −6.3 | −15.0 | +12.4 | +140.2 | 2.1 to 0.0 | 205 |
-| Italy | comes back | +1.2 | +1.8 | +8.6 | −0.4 | −6.7 | +5.2 | −1.8 | 1.9 to 0.0 | 203 |
+| Italy | comes back | +1.2 | +1.8 | +8.6 ↕ | −0.4 | −6.7 | +5.2 | −1.8 | 1.9 to 0.0 | 203 |
 | Italy | stays | +1.5 | −0.6 | +1.6 | −2.2 | −10.3 | +8.4 | +18.3 | 1.9 to 0.0 | 201 |
-| Japan | today | −6.9 | −8.6 | −12.7 | −8.7 | −17.2 | +15.1 | +176.1 | 0.4 to 0.0 | 214 |
+| Japan | today | −6.9 | −8.6 | −12.7 | −8.7 ↕ | −17.2 | +15.1 | +176.1 | 0.4 to 0.0 | 214 |
 | Japan | comes back | +0.1 | +4.7 | +9.0 | −1.9 | −10.7 | +9.2 | +29.5 | 0.2 to 0.0 | 215 |
 | Japan | stays | −0.9 | −0.7 | −1.0 | −4.3 | −12.3 | +10.7 | +74.0 | 0.2 to 0.0 | 215 |
 | Latvia | today | −5.6 | −10.9 | −11.7 | −9.4 | −14.0 | +11.4 | +117.3 | 2.1 to 0.0 | 205 |
 | Latvia | comes back | −1.0 | −2.5 | +0.4 | −6.6 | −10.0 | +7.9 | +38.7 | 1.9 to 0.0 | 203 |
 | Latvia | stays | −0.5 | −3.7 | −3.7 | −6.8 | −10.6 | +8.5 | +45.1 | 1.9 to 0.0 | 201 |
 | Lithuania | today | −5.7 | −10.3 | −10.3 | −7.8 | −15.0 | +12.3 | +99.3 | 2.1 to 0.0 | 205 |
-| Lithuania | comes back | −1.5 | −2.6 | +0.9 | −6.5 | −11.9 | +9.6 | +45.6 | 1.9 to 0.0 | 203 |
+| Lithuania | comes back | −1.5 | −2.6 | +0.9 ↕ | −6.5 | −11.9 | +9.6 | +45.6 | 1.9 to 0.0 | 203 |
 | Lithuania | stays | −1.0 | −4.1 | −3.8 | −6.9 | −12.2 | +9.8 | +54.4 | 1.9 to 0.0 | 201 |
 | Mexico | today | −4.4 | −4.1 | −5.6 | −5.0 | −1.3 | +0.5 | +52.0 | 6.0 to 1.6 | 0 |
-| Mexico | comes back | −2.1 | −0.1 | +2.6 | −1.9 | −0.9 | +0.3 | −8.7 | 6.1 to 0.1 | 158 |
+| Mexico | comes back | −2.1 | −0.1 | +2.6 ↕ | −1.9 | −0.9 | +0.3 | −8.7 | 6.1 to 0.1 | 158 |
 | Mexico | stays | −1.9 | −0.5 | −1.2 | −0.8 | −0.9 | +0.3 | −12.6 | 6.1 to 0.1 | 148 |
 | New Zealand | today | −6.5 | −7.7 | −6.4 | −6.4 | −14.5 | +12.2 | +108.2 | 2.0 to 0.0 | 209 |
-| New Zealand | comes back | −1.3 | +2.2 | +9.5 | −6.0 | −8.4 | +6.8 | +20.3 | 1.7 to 0.0 | 208 |
+| New Zealand | comes back | −1.3 | +2.2 | +9.5 ↕ | −6.0 | −8.4 | +6.8 | +20.3 | 1.7 to 0.0 | 208 |
 | New Zealand | stays | −0.8 | −0.5 | +3.7 | −6.6 | −11.6 | +9.6 | +37.3 | 1.7 to 0.0 | 206 |
-| Poland | today | −4.1 | −8.1 | −9.4 | −6.9 | −13.4 | +11.4 | +116.5 | 3.5 to 1.4 | 201 |
-| Poland | comes back | 0.0 | +0.9 | +6.6 | −10.7 | −8.2 | +6.8 | +22.4 | 3.3 to 1.4 | 198 |
+| Poland | today | −4.1 | −8.1 | −9.4 | −6.9 ↕ | −13.4 | +11.4 | +116.5 | 3.5 to 1.4 | 201 |
+| Poland | comes back | 0.0 | +0.9 | +6.6 ↕ | −10.7 ↕ | −8.2 | +6.8 | +22.4 | 3.3 to 1.4 | 198 |
 | Poland | stays | +0.2 | −1.4 | +0.8 | −9.7 | −9.8 | +8.3 | +37.4 | 3.3 to 1.4 | 192 |
 | Portugal | today | −4.1 | −8.0 | −8.1 | −6.9 | −14.8 | +12.3 | +130.7 | 2.1 to 0.0 | 205 |
 | Portugal | comes back | +0.3 | +0.8 | +4.4 | −3.3 | −10.8 | +8.7 | +28.4 | 1.9 to 0.0 | 203 |
@@ -505,64 +529,64 @@ GDP after 19 years, comes back / stays.
 | Republic of Korea | today | −9.8 | −11.8 | −8.8 | −7.0 | −3.5 | +2.7 | +100.5 | 2.5 to 0.0 | 205 |
 | Republic of Korea | comes back | +1.4 | +4.6 | +8.7 | −7.5 | −2.0 | +1.4 | +7.7 | 2.4 to 0.0 | 202 |
 | Republic of Korea | stays | +2.5 | −0.7 | −1.0 | −6.5 | −2.3 | +1.7 | +20.7 | 2.5 to 0.0 | 193 |
-| Romania | today | −2.7 | −6.1 | −4.2 | −6.1 | −11.6 | +9.4 | +67.8 | 6.3 to 2.0 | 188 |
-| Romania | comes back | +1.2 | +1.9 | +6.6 | −2.0 | −7.7 | +6.0 | −5.5 | 6.2 to 2.0 | 174 |
-| Romania | stays | +1.9 | +1.8 | +2.7 | −2.6 | −9.2 | +7.4 | +3.7 | 6.2 to 2.0 | 159 |
-| Russian Federation | today | −2.8 | −4.0 | −5.6 | −5.6 | −8.0 | +6.4 | +51.5 | 13.7 to 7.2 | 0 |
-| Russian Federation | comes back | +0.4 | +9.2 | +20.8 | +12.6 | −1.9 | +1.0 | −18.1 | 13.6 to 1.0 | 0 |
-| Russian Federation | stays | +1.4 | +9.2 | +19.7 | +11.3 | −2.4 | +1.4 | −15.9 | 13.6 to 0.0 | 10 |
+| Romania | today | −2.7 | −6.1 | −4.2 ↕ | −6.1 ↕ | −11.6 | +9.4 | +67.8 | 6.3 to 2.0 | 188 |
+| Romania | comes back | +1.2 | +1.9 | +6.6 ↕ | −2.0 | −7.7 | +6.0 | −5.5 | 6.2 to 2.0 | 174 |
+| Romania | stays | +1.9 | +1.8 | +2.7 ↕ | −2.6 | −9.2 | +7.4 | +3.7 | 6.2 to 2.0 | 159 |
+| Russian Federation | today | −2.8 | −4.0 | −5.6 ↕ | −5.6 | −8.0 | +6.4 | +51.5 | 13.7 to 7.2 | 0 |
+| Russian Federation | comes back | +0.4 | +9.2 | +20.8 ↕ | +12.6 ↕ | −1.9 | +1.0 | −18.1 | 13.6 to 1.0 | 0 |
+| Russian Federation | stays | +1.4 | +9.2 | +19.7 ↕ | +11.3 ↕ | −2.4 | +1.4 | −15.9 | 13.6 to 0.0 | 10 |
 | Singapore | today | −8.4 | −10.7 | −10.8 | −7.1 | −14.2 | +12.2 | +83.5 | none | 0 |
-| Singapore | comes back | +1.3 | +7.8 | +14.7 | −6.0 | −9.2 | +7.6 | −11.9 | none | 0 |
+| Singapore | comes back | +1.3 | +7.8 | +14.7 ↕ | −6.0 | −9.2 | +7.6 | −11.9 | none | 0 |
 | Singapore | stays | +1.8 | +4.7 | +8.3 | −5.7 | −10.6 | +8.9 | +7.9 | none | 0 |
 | Slovakia | today | −5.3 | −10.2 | −10.8 | −8.0 | −15.6 | +13.1 | +115.5 | 2.1 to 0.0 | 205 |
-| Slovakia | comes back | +0.7 | +1.5 | +5.6 | −5.5 | −8.9 | +7.1 | +14.1 | 1.9 to 0.0 | 203 |
+| Slovakia | comes back | +0.7 | +1.5 | +5.6 ↕ | −5.5 | −8.9 | +7.1 | +14.1 | 1.9 to 0.0 | 203 |
 | Slovakia | stays | +1.2 | −0.9 | −0.2 | −5.7 | −11.5 | +9.5 | +31.5 | 1.9 to 0.0 | 201 |
 | Slovenia | today | −5.7 | −10.3 | −10.5 | −8.0 | −14.2 | +12.1 | +136.0 | 2.1 to 0.0 | 205 |
-| Slovenia | comes back | −0.5 | −0.2 | +4.4 | −5.3 | −9.5 | +7.9 | +38.7 | 1.9 to 0.0 | 203 |
+| Slovenia | comes back | −0.5 | −0.2 | +4.4 ↕ | −5.3 | −9.5 | +7.9 | +38.7 | 1.9 to 0.0 | 203 |
 | Slovenia | stays | −0.1 | −2.2 | −1.2 | −6.0 | −10.8 | +9.1 | +55.2 | 1.9 to 0.0 | 201 |
-| Switzerland | today | −7.2 | −10.0 | −12.1 | −12.3 | −17.7 | +15.1 | +157.0 | 0.0 to 0.0 | 228 |
-| Switzerland | comes back | −0.9 | +3.1 | +9.7 | −7.0 | −10.2 | +8.4 | +63.4 | 0.0 to 0.0 | 228 |
+| Switzerland | today | −7.2 | −10.0 | −12.1 | −12.3 ↕ | −17.7 | +15.1 | +157.0 | 0.0 to 0.0 | 228 |
+| Switzerland | comes back | −0.9 | +3.1 | +9.7 ↕ | −7.0 | −10.2 | +8.4 | +63.4 | 0.0 to 0.0 | 228 |
 | Switzerland | stays | −0.8 | +0.2 | +2.8 | −6.4 | −12.9 | +10.8 | +81.9 | 0.0 to 0.0 | 228 |
-| Taiwan | today | −10.8 | −15.5 | −12.8 | −10.2 | −15.2 | +13.0 | +77.0 | 1.4 to 0.1 | 210 |
-| Taiwan | comes back | −2.6 | −3.2 | +0.5 | −19.9 | −10.5 | +8.9 | +20.4 | 1.3 to 0.1 | 209 |
+| Taiwan | today | −10.8 | −15.5 | −12.8 | −10.2 ↕ | −15.2 | +13.0 | +77.0 | 1.4 to 0.1 | 210 |
+| Taiwan | comes back | −2.6 | −3.2 | +0.5 | −19.9 ↕ | −10.5 | +8.9 | +20.4 | 1.3 to 0.1 | 209 |
 | Taiwan | stays | −2.3 | −6.6 | −8.5 | −15.7 | −12.1 | +10.3 | +36.9 | 1.3 to 0.1 | 209 |
 
 GDP after 19 years, from the lowest to the highest:
 
 | Country | rate comes back, all spend alike | rate comes back, the richest pile up | rate stays, all spend alike | rate stays, the richest pile up |
 | --- | --- | --- | --- | --- |
-| Australia | +11.7 | **+4.8** | **+17.6** | +10.0 |
-| Bulgaria | +3.6 | **−2.0** | **+5.8** | −1.1 |
-| Canada | +6.4 | **−1.6** | **+10.2** | −0.9 |
-| Chile | +5.8 | **+1.9** | **+9.4** | +3.5 |
-| Colombia | **+9.9** | **+8.0** | +9.4 | +9.3 |
-| Croatia | 0.0 | **−4.9** | **+1.9** | −4.3 |
-| Czech Republic | +7.7 | **+1.3** | **+10.8** | +1.9 |
-| Denmark | +6.9 | **−0.6** | **+9.7** | +0.5 |
-| Estonia | +5.6 | **−0.6** | **+8.0** | +0.2 |
-| Finland | +10.2 | **+3.6** | **+12.4** | +4.3 |
-| Greece | +2.3 | **−3.5** | **+4.0** | −2.9 |
-| Hungary | +8.1 | **+4.8** | **+11.6** | +6.9 |
-| Iceland | +14.6 | **+9.9** | **+18.1** | +12.2 |
-| India | +0.8 | **−2.5** | **+1.1** | +0.7 |
+| Australia | +11.7 ↕ | **+4.8** | **+17.6 ↕** | +10.0 |
+| Bulgaria | +3.6 ↕ | **−2.0** | **+5.8 ↕** | −1.1 |
+| Canada | +6.4 ↕ | **−1.6** | **+10.2 ↕** | −0.9 |
+| Chile | +5.8 ↕ | **+1.9** | **+9.4 ↕** | +3.5 |
+| Colombia | **+9.9 ↕** | **+8.0** | +9.4 ↕ | +9.3 ↕ |
+| Croatia | 0.0 | **−4.9** | **+1.9 ↕** | −4.3 |
+| Czech Republic | +7.7 ↕ | **+1.3** | **+10.8 ↕** | +1.9 |
+| Denmark | +6.9 ↕ | **−0.6** | **+9.7 ↕** | +0.5 |
+| Estonia | +5.6 ↕ | **−0.6** | **+8.0 ↕** | +0.2 |
+| Finland | +10.2 ↕ | **+3.6** | **+12.4 ↕** | +4.3 |
+| Greece | +2.3 ↕ | **−3.5** | **+4.0 ↕** | −2.9 |
+| Hungary | +8.1 ↕ | **+4.8** | **+11.6 ↕** | +6.9 |
+| Iceland | +14.6 ↕ | **+9.9** | **+18.1 ↕** | +12.2 |
+| India | +0.8 | **−2.5** | **+1.1 ↕** | +0.7 |
 | Indonesia | +8.1 | **+4.9** | +8.0 | **+8.2** |
-| Ireland | +16.0 | **+8.4** | **+19.7** | +9.6 |
-| Israel | +7.9 | **−0.1** | **+10.9** | +1.2 |
-| Italy | +8.6 | **+1.2** | **+10.1** | +1.6 |
+| Ireland | +16.0 ↕ | **+8.4** | **+19.7 ↕** | +9.6 |
+| Israel | +7.9 ↕ | **−0.1** | **+10.9 ↕** | +1.2 |
+| Italy | +8.6 ↕ | **+1.2** | **+10.1 ↕** | +1.6 |
 | Japan | +9.0 | **−1.4** | **+10.9** | −1.0 |
 | Latvia | +0.4 | **−4.5** | **+2.3** | −3.7 |
-| Lithuania | +0.9 | **−4.5** | **+3.1** | −3.8 |
-| Mexico | +2.6 | **−3.1** | **+7.9** | −1.2 |
-| New Zealand | +9.5 | **+2.9** | **+11.4** | +3.7 |
-| Poland | +6.6 | **+0.2** | **+8.1** | +0.8 |
-| Portugal | +4.4 | **−2.4** | **+6.5** | −1.6 |
+| Lithuania | +0.9 ↕ | **−4.5** | **+3.1 ↕** | −3.8 |
+| Mexico | +2.6 ↕ | **−3.1** | **+7.9 ↕** | −1.2 |
+| New Zealand | +9.5 ↕ | **+2.9** | **+11.4 ↕** | +3.7 |
+| Poland | +6.6 ↕ | **+0.2** | **+8.1 ↕** | +0.8 |
+| Portugal | +4.4 | **−2.4** | **+6.5 ↕** | −1.6 |
 | Republic of Korea | +8.7 | **−4.3** | **+13.1** | −1.0 |
-| Romania | +6.6 | **+2.0** | **+8.7** | +2.7 |
-| Russian Federation | **+20.8** | **+15.8** | +20.4 | +19.7 |
-| Singapore | +14.7 | **+6.9** | **+18.0** | +8.3 |
-| Slovakia | +5.6 | **−1.3** | **+8.1** | −0.2 |
-| Slovenia | +4.4 | **−2.0** | **+6.4** | −1.2 |
-| Switzerland | +9.7 | **+1.7** | **+13.5** | +2.8 |
+| Romania | +6.6 ↕ | **+2.0 ↕** | **+8.7 ↕** | +2.7 ↕ |
+| Russian Federation | **+20.8 ↕** | **+15.8** | +20.4 ↕ | +19.7 ↕ |
+| Singapore | +14.7 ↕ | **+6.9** | **+18.0 ↕** | +8.3 |
+| Slovakia | +5.6 ↕ | **−1.3** | **+8.1 ↕** | −0.2 |
+| Slovenia | +4.4 ↕ | **−2.0** | **+6.4 ↕** | −1.2 |
+| Switzerland | +9.7 ↕ | **+1.7** | **+13.5 ↕** | +2.8 |
 | Taiwan | +0.5 | −8.2 | **+3.3** | **−8.5** |
 
 ## Preview: most parts off

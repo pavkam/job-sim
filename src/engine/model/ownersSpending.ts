@@ -33,6 +33,8 @@ export interface ProfitsNow {
   readonly invested: number;
   /** What the capital that was added needs each year to stay as it is. Read only with `ownWhatIsBuilt`. */
   readonly upkeep?: number;
+  /** Of `afterTax`, what comes with orders that end (comesOnce.ts). It is theirs, but nobody takes it for lasting. */
+  readonly once?: number;
   /** What owners here get from companies abroad. */
   readonly fromAbroad: number;
 }
@@ -74,9 +76,11 @@ export function beginOwnersSpending({
     step(now) {
       const theirs = now.afterTax - (ownWhatIsBuilt ? (now.upkeep ?? 0) : keptToBuild(now));
       have = (1 - abroad) * theirs + now.fromAbroad;
-      const spent = all.step(have);
-      const ofEach = have === 0 ? 0 : spent / have;
-      const owners = ofEach * theirs;
+      const goesOn = theirs - (now.once ?? 0);
+      const planned = (1 - abroad) * goesOn + now.fromAbroad;
+      const spent = all.step(planned);
+      const ofEach = planned === 0 ? 0 : spent / planned;
+      const owners = ofEach * goesOn;
       return {
         owners,
         ownersAbroad: -abroad * owners,

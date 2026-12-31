@@ -326,6 +326,15 @@ export const oman = countryModel({
     inflationThisYear: by.money.inflationThisYear.of(0.032, 2026, {
       note: note.inflationThisYear2,
     }),
+    aim: measured(
+      share({ promise: 1 }),
+      from.cboPeg.at(
+        '“the fixed peg has remained unchanged at USD 2.6008 per RO”',
+        2026,
+        note.moneyAim3,
+      ),
+      method.moneyAim,
+    ),
   },
 
   banks: {
@@ -566,7 +575,7 @@ export const oman = countryModel({
   companies: {
     debt: estimatedBy(method.companyDebtFill),
     bankLoans: estimatedBy(method.bankLoansCompaniesCredit),
-    loanRate: by.companies.loanRate.wbLendingRate.of(0.055, 2021),
+    loanRate: estimatedBy(method.loanRateUsualGap),
     cash: estimatedBy(method.banksFill),
     profitsOwnedAbroad: by.companies.profitsOwnedAbroad.of(0.0579, 2023, {
       at: 'IMF BOP, debit: D_F5_D4S (direct investment income on equity, with reinvested earnings) + P_F5_D4S (portfolio equity income), 2021, 2022, 2023, 0.04 of GDP (World Bank NY.GDP.MKTP.CD); over GDP times one minus the labour share (0.6914 of GDP)',

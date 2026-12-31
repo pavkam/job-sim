@@ -275,6 +275,7 @@ export const togo = countryModel({
     inflationThisYear: by.money.inflationThisYear.of(0.0106, 2026, {
       note: 'From December to December: 1.4%',
     }),
+    aim: by.money.aim.bdfFrancs.of({ law: 1 }, 2026),
   },
 
   banks: {
@@ -434,7 +435,7 @@ export const togo = countryModel({
   companies: {
     debt: estimatedBy(method.companyDebtFill),
     bankLoans: estimatedBy(method.bankLoansCompaniesCredit),
-    loanRate: by.companies.loanRate.wbLendingRate.of(0.053, 2016),
+    loanRate: estimatedBy(method.loanRateOwnGap),
     cash: estimatedBy(method.banksFill),
     profitsOwnedAbroad: estimatedBy(method.profitOwnedAbroadFill),
     profitsFromAbroad: estimatedBy(method.profitReceivedAbroadFill),

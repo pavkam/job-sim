@@ -225,10 +225,9 @@ export const federatedStatesOfMicronesia = placeOnMap({
   companies: {
     debt: estimatedBy(method.companyDebtFill),
     bankLoans: estimatedBy(method.bankLoansCompaniesCredit),
-    loanRate: by.companies.loanRate.wbLendingRate.of(0.1262, 2021),
+    loanRate: estimatedBy(method.loanRateUsualGap),
     safeReturn: estimatedBy(method.safeReturn),
     lendersAskForRisk: estimatedBy(method.lendersAskRisk),
-    newCapitalTax: estimatedBy(method.newCapitalTaxFill),
   },
 
   farms: {

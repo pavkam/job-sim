@@ -20,7 +20,7 @@ function drawn(count: number) {
       looking: without + (1 - without) * between(0.3, 0.98),
       ends: between(0.002, 0.02),
       asked: between(0.0005, 0.005),
-      turn: between(2, 10),
+      turn: between(1, 6),
     };
     const quiet: OwnLeavesNews = { earns: 1, pays: 1, looking: setup.looking, without, left: 0 };
     return { seen: `seed ${SEED}, case ${k}: ${JSON.stringify({ setup, quiet })}`, setup, quiet };

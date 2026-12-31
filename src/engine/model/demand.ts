@@ -18,6 +18,7 @@ import {
 import { sumOf } from './numbers';
 import type { WorkersSpending } from './workersSpending';
 import type { OwnHere } from './ownHere';
+import type { ComesOnce } from './comesOnce';
 import type { OwnersSpending } from './ownersSpending';
 import type { Rules } from './rules';
 import type { Start } from './start';
@@ -74,6 +75,8 @@ export interface DemandSetup {
   readonly byOwning?: OwnersHere['spend'];
   /** What people own against what they want to own (ownBook.ts). Without it nobody counts what was put aside. */
   readonly ownHere?: Pick<OwnHere, 'spend' | 'upkeep'> | undefined;
+  /** What people here earn on orders that end. Without it they take it for lasting. */
+  readonly comesOnce?: ComesOnce | undefined;
 }
 
 export interface Demand {
@@ -147,10 +150,14 @@ export function beginDemand(e: Rules, setup: DemandSetup): Demand {
     const extraWork = Math.max(0, atUsualPay - stillAtWork);
     const perPay = sumOf(setup.start.mpc) / GROUPS;
     const benefitsBefore = setup.paidBefore?.(now);
+    // What companies got last month beyond what the capital that they added needs to stay as it is.
+    const upkeep = setup.ownHere?.upkeep() ?? 0;
+    const once = setup.comesOnce?.(investedMore - upkeep);
     const byWorkers = setup.workersSpending?.({
       shortBy,
       byWhere: extraWork - moved + (benefitsBefore ?? 0),
       byPrices: pricesGainKept,
+      ...(once && { once: once.pay }),
     });
     const movedPay = -(moved - extraWork) * perPay;
     const byWhere =
@@ -173,8 +180,9 @@ export function beginDemand(e: Rules, setup: DemandSetup): Demand {
         book.change('taxOnProfits', month - 1) -
         book.change('taxOnSpending', month - 1),
       invested: investedMore,
-      upkeep: setup.ownHere?.upkeep() ?? 0,
+      upkeep,
       fromAbroad,
+      ...(once && { once: once.profit }),
     });
     const byOwners = byThem?.owners ?? now.payoutMoved * perDollar;
     const byOwnersAbroad = byThem?.ownersAbroad ?? -setup.ownedAbroad * byOwners;

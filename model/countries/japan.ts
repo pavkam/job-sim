@@ -177,6 +177,15 @@ export const japan = countryModel({
         method.trainingByLaw,
       ),
     ),
+    openByLaw: measured(
+      share({ health_carers: 1 }),
+      from.jpnCareCourse.at(
+        'Page 2: “無資格でも介護施設で働くことはできます”, people can work in care homes also without a qualification',
+        2024,
+        'A basic course on dementia follows within a year. Who washes and dresses people at their own home first takes a course of 130 hours, less than a month',
+      ),
+      method.openByLaw,
+    ),
     byIsco: by.jobs.byIsco.of(
       {
         '1': 1_234_400,
@@ -379,6 +388,15 @@ export const japan = countryModel({
         2012,
         '1% as a goal since February 2012, 2% as a target since January 2013',
       ),
+    ),
+    aim: measured(
+      share({ calm: 1 }),
+      from.bojIntervention.at(
+        '“Foreign exchange intervention is intended to contain excessive fluctuations in foreign exchange rates and to stabilize them”',
+        2026,
+        'The finance minister decides, and it is done with a fund of the state. The bank only carries it out. So a loss is the state’s',
+      ),
+      method.moneyAim,
     ),
     heldDown: measured(
       share({ yes: 1 }),
@@ -674,7 +692,7 @@ export const japan = countryModel({
     bankLoans: estimatedBy(method.bankLoansCompaniesCredit),
     bankLoansWithMovingRate: estimatedBy(method.companyLoansFollow),
     bankLoansOfSmall: by.companies.bankLoansOfSmall.of(0.6734, 2025),
-    loanRate: by.companies.loanRate.wbLendingRate.of(0.0099, 2017),
+    loanRate: estimatedBy(method.loanRateOwnGap),
     cash: by.companies.cash.oecdFinBs.of(0.5791, 2025),
     profitsOwnedAbroad: by.companies.profitsOwnedAbroad.of(0.0369, 2023, {
       at: 'IMF BOP, debit: D_F5_D4S (direct investment income on equity, with reinvested earnings) + P_F5_D4S (portfolio equity income), 2021, 2022, 2023, 0.0168 of GDP (World Bank NY.GDP.MKTP.CD); over GDP times one minus the labour share (0.4559 of GDP)',

@@ -550,7 +550,7 @@ export const madagascar = countryModel({
     debt: estimatedBy(method.companyDebtFill),
     bankLoans: estimatedBy(method.bankLoansCompaniesCredit),
     loanRate: by.companies.loanRate.wbLendingRate.of(0.6, 2025, {
-      note: note.lendingRateCompanies2,
+      note: note.lendingRateCompanies4,
     }),
     cash: estimatedBy(method.banksFill),
     profitsOwnedAbroad: by.companies.profitsOwnedAbroad.of(0.0296, 2023, {

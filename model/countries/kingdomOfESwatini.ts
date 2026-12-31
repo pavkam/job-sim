@@ -1,6 +1,6 @@
 import { countryModel } from '../kit/country';
 import { estimatedBy, withRest } from '../kit/estimate';
-import { joined, words } from '../kit/number';
+import { joined, measured, share, words } from '../kit/number';
 import * as method from '../methods';
 import { peggedCurrency } from '../money/currency';
 import * as note from '../notes';
@@ -286,6 +286,14 @@ export const kingdomOfESwatini = countryModel({
     inflationThisYear: by.money.inflationThisYear.of(0.02878, 2026, {
       note: note.inflationThisYear6,
     }),
+    aim: measured(
+      share({ promise: 1 }),
+      from.eswatiniGoal.at(
+        '“the intermediate goal for monetary policy in Eswatini is to maintain the fixed exchange rate with the South African Rand”',
+        2024,
+      ),
+      method.moneyAim,
+    ),
   },
 
   banks: {

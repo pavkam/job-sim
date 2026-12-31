@@ -470,6 +470,30 @@ export const employersLeftAfter3: readonly Check[] = [
       },
     }),
   check(
+    'recalculated',
+    'agrees',
+    'researcher-1',
+    '2026-12-31',
+    'Read anew at Eurostat and worked out again, with a script of its own',
+  ).of({
+    'AUT SVK': every(21),
+    'BEL LTU SVN': every(18),
+    'BGR FIN IRL NOR PRT': every(22),
+    CHE: 'mfg_food mfg_light mfg_metal construction wholesale retail logistics food_service info_comms real_estate legal_account admin_support education health arts_sport personal_household',
+    CYP: every(13),
+    CZE: every(23),
+    'DEU DNK ESP FRA ITA NLD ROU SWE': every(24),
+    'EST HRV': every(20),
+    GRC: 'mfg_food mfg_light mfg_metal construction wholesale retail logistics hotels food_service info_comms real_estate legal_account prof_other admin_support education health social_care arts_sport personal_household',
+    HUN: 'mfg_food mfg_light mfg_metal mfg_elec_veh utilities construction wholesale retail transport logistics hotels food_service info_comms banking real_estate legal_account prof_other admin_support education health social_care arts_sport personal_household',
+    ISL: every(15),
+    LUX: every(8),
+    LVA: 'mfg_food mfg_light mfg_metal utilities construction wholesale retail transport logistics hotels food_service info_comms banking real_estate legal_account prof_other admin_support education health arts_sport personal_household',
+    MKD: every(12),
+    MLT: every(11),
+    'POL TUR': every(25),
+  }),
+  check(
     'range',
     'no_second_source',
     'researcher-2',
@@ -678,6 +702,27 @@ export const employersLeftAfter3: readonly Check[] = [
       TUR: { construction: [0.4819, -51.4, 2019] },
     }),
   check(
+    'recalculated',
+    'agrees',
+    'researcher-1',
+    '2026-12-31',
+    'Read anew at Eurostat and worked out again. A branch is kept secret, so it is section H less all its other branches',
+  ).of({ 'CHE GRC': 'transport' }),
+  check(
+    'recalculated',
+    'agrees',
+    'researcher-1',
+    '2026-12-31',
+    'Read anew at Eurostat and worked out again. A branch is kept secret, so it is section M less all its other branches',
+  ).of({ CHE: 'prof_other' }),
+  check(
+    'recalculated',
+    'agrees',
+    'researcher-1',
+    '2026-12-31',
+    'Read anew at Eurostat and worked out again. A branch is kept secret, so it is section C less all its other branches',
+  ).of({ 'HUN LVA': 'mfg_process' }),
+  check(
     'range',
     'agrees',
     'researcher-2',
@@ -746,6 +791,13 @@ export const employersLeftAfter3: readonly Check[] = [
   )
     .own()
     .of({ KOR: 'mining', NZL: 'mfg_light transport' }),
+  check(
+    'range',
+    'differs_open',
+    'researcher-1',
+    '2026-12-31',
+    'The middle of 17 other countries is 61.4%, more than 4 times apart. So the register may count in another way',
+  ).of({ LVA: 'utilities' }),
   check(
     'range',
     'agrees',

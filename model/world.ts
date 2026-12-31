@@ -1383,7 +1383,7 @@ export const wholeWorld: World = {
       from.wbLendingRate.at(
         'median of the 155 measured countries in this file',
         2025,
-        note.lendingRateCompanies,
+        note.lendingRateCompanies2,
       ),
     ),
     cash: estimated(

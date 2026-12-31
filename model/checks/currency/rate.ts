@@ -76,6 +76,15 @@ export const rate: readonly Check[] = [
       KGZ: [0.09, 33.33, 2024, 2024, 11],
     }),
   check(
+    'range',
+    'no_second_source',
+    'researcher-1',
+    '2026-12-31',
+    'Between -1% and 100% a year. No second source read yet',
+  )
+    .own()
+    .of({ 'GUM NCL PRI PYF': 'whole' }),
+  check(
     'second_source',
     'agrees',
     'researcher-3',
@@ -88,4 +97,13 @@ export const rate: readonly Check[] = [
   check('range', 'agrees', 'researcher-3', '2026-12-30', 'Between 0 and 10%.')
     .own()
     .of({ TWN: 'whole' }),
+  check(
+    'range',
+    'no_second_source',
+    'researcher-1',
+    '2026-12-31',
+    'Between -1% and 100% a year. The bank itself is the only source that we have read',
+  )
+    .own()
+    .of({ 'TZA UGA URY': 'whole' }),
 ];

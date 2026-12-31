@@ -34,6 +34,15 @@ export const kind: readonly Check[] = [
     from.imfAr2026,
   ).with(['value'], { BGR: [NaN] }),
   check(
+    'second_source',
+    'no_second_source',
+    'researcher-1',
+    '2026-12-31',
+    'The IMF’s table has no line for it',
+  )
+    .own()
+    .of({ 'GUM PRI': 'dollarised.USD.none', 'NCL PYF': 'peg.EUR.none' }),
+  check(
     'source_reread',
     'no_second_source',
     'researcher-3',

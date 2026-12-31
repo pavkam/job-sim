@@ -443,6 +443,14 @@ export const norway = countryModel({
     inflationThisYear: by.money.inflationThisYear.of(0.032, 2026, {
       note: 'From December to December: 3.1%',
     }),
+    aim: measured(
+      share({ market: 1 }),
+      from.norgesSpeech.at(
+        '“A floating krone exchange rate is what enables us to some extent to choose our own path”',
+        2023,
+      ),
+      method.moneyAim,
+    ),
   },
 
   banks: {

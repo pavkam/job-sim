@@ -235,6 +235,12 @@ export const germany = countryModel({
       ),
       note: { m1: '', m13: 'Holds to month 60, the last in the table' },
     }),
+    noChoiceAfterMonth: estimatedBy(method.noChoiceAfterGermany),
+    noChoiceAfterThreeMonths: estimatedBy(method.noChoiceAfterGermany),
+    noChoiceAfterHalfAYear: estimatedBy(method.noChoiceAfterGermany),
+    noChoiceAfterAYear: estimatedBy(method.noChoiceAfterGermany),
+    noChoiceAfterTwoYears: estimatedBy(method.noChoiceAfterGermany),
+    nobodyElseEarns: estimatedBy(method.nobodyElseEarnsGermany),
     notice: by.jobLoss.notice.of({ y1: 0.923, y5: 2, y10: 4 }, 2019, {
       at: words(
         'Panel 2003-2019, EW2020, Germany, Notice period for redundancy dismissal, ',

@@ -2,6 +2,7 @@
 import { BAND_IDS, factOf, GROUP_IDS } from '../../../contract';
 import { capitalPerPlaceOf } from '../capitalPerPlace';
 import { beginBenefitsSpending } from '../benefitsNow';
+import { comesOnceOf } from '../comesOnce';
 import { beginDemand } from '../demand';
 import { industriesOf } from '../industries';
 import type { Labour } from '../labour';
@@ -40,6 +41,7 @@ export function beginCompanies(
     working0,
     e,
     ownedAbroad,
+    profits0,
     kept,
     missing,
     stateCut,
@@ -51,6 +53,7 @@ export function beginCompanies(
     ownersHere,
     employed,
     doors,
+    stateStaff,
     childCare,
     byPeople,
     book,
@@ -116,6 +119,7 @@ export function beginCompanies(
     tierSales,
     jobSales,
     hiring,
+    stateStaff,
     left,
     newJobs,
     placesOpen: doors !== undefined,
@@ -170,6 +174,18 @@ export function beginCompanies(
       }),
     }),
     ownHere,
+    // Who owns what is built saves up for it. Without that book, what a company keeps to build is no income of its owners at all.
+    ...(ownHere &&
+      hiring && {
+        comesOnce: comesOnceOf({
+          sectors,
+          gdp: gdp0,
+          takes: {
+            pay: start.taxOnPay,
+            profit: profits0 > 0 ? start.taxes.profit / profits0 : 0,
+          },
+        }),
+      }),
     ...(loansHere && { byLoans: loansHere.spend }),
     ...(ownersHere && { byOwning: ownersHere.spend }),
     ...(probe?.newRules?.investment && {

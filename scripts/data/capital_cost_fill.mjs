@@ -3,10 +3,13 @@
 // data/{facts,checks,methods}/economy_capital_cost_fill.csv.
 import { readTable, save, writeTable } from './lib/tables.mjs';
 import { donors, median } from './lib/fill.mjs';
+import { records } from '../world/records.mjs';
 
 const OUT = 'economy_capital_cost_fill.csv';
 const today = new Date().toISOString().slice(0, 10);
 const places = readTable('data/taxonomy/countries.csv');
+/** The others are only on the map. What similar countries are like isn't known of them, and neither is what follows from it. */
+const simulated = new Set((await records('facts')).filter((r) => r.indicator === 'employment').map((r) => r.iso3));
 const meta = new Map(places.map((c) => [c.iso3, { region: c.region, income: c.income_level }]));
 const known = (indicator) => new Map(readTable('data/facts/economy_capital_cost.csv').filter((r) => r.indicator === indicator).map((r) => [r.iso3, Number(r.value)]));
 const [borrowed, law, tax] = ['company_capital_borrowed', 'profit_tax_rate', 'new_capital_tax'].map(known);
@@ -39,8 +42,8 @@ const add = (iso3, indicator, value, unit, source_id, locator, method_id, note) 
   const { half, most, n } = misses[indicator];
   checks.push({ iso3, indicator, category: '', check: 'range', result: 'no_second_source', checked_by: 'researcher-1', checked_on: today, note: 'We guessed ' + n + ' known countries in the same way, each as if it weren’t known. Half of the guesses were off by less than ' + points(half) + ' points, nine in ten by less than ' + points(most) });
 };
-for (const { iso3 } of places) {
-  if (!borrowed.has(iso3)) {
+for (const { iso3 } of places.filter((c) => simulated.has(c.iso3) || law.has(c.iso3))) {
+  if (!borrowed.has(iso3) && simulated.has(iso3)) {
     const { value, label } = typical(iso3, borrowed);
     add(iso3, 'company_capital_borrowed', value, 'share', 'oecd_company_sheets', label, 'm_fill_median', 'No balance sheet of companies is published for this country');
   }

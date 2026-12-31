@@ -242,6 +242,7 @@ export const saintVincentAndTheGrenadines = countryModel({
     inflationThisYear: by.money.inflationThisYear.of(0.02705, 2026, {
       note: 'From December to December: 5.0%',
     }),
+    aim: by.money.aim.eccbPeg.of({ promise: 1 }, 2017),
   },
 
   banks: {

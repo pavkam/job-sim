@@ -2,13 +2,14 @@ import { countryModel } from '../kit/country';
 import { estimatedBy } from '../kit/estimate';
 import { joined, measured, ofGdp, words } from '../kit/number';
 import * as method from '../methods';
-import { stillCurrency } from '../money/currency';
+import { foreignMoney } from '../money/currency';
 import * as note from '../notes';
 import * as by from '../series';
 import * as from from '../sources';
 import * as table from '../tables';
 import { normalTaxation } from '../taxation/normal';
 import { worldSupply } from '../work/supply';
+import { dollar } from '../money/dollar';
 
 export const guam = countryModel({
   name: 'Guam',
@@ -199,7 +200,14 @@ export const guam = countryModel({
 
   // Money and banks
 
-  currency: stillCurrency({ name: 'US dollar', bank: {} }),
+  currency: foreignMoney(
+    dollar,
+    from.sffedDistrict.at(
+      '“plus American Samoa, Guam, and the Commonwealth of the Northern Mariana Islands”',
+      2026,
+      'It belongs to the United States and to a district of the Federal Reserve, so the dollar is its money and the rate is that of the Federal Reserve',
+    ),
+  ),
 
   banks: {
     capital: estimatedBy(method.banksFill),

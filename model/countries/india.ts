@@ -162,6 +162,7 @@ export const india = countryModel({
         at: 'EES_TEES_SEX_IFL_OCU_NB_A, IND, BA:14121, both sexes, informal over all, ISCO-08 major groups',
       },
     ),
+    stateByIsic: estimatedBy(method.stateStaffEnds, method.stateHealthStudy),
     byIsic: table.jobs.byIsic.IND,
     payShare: estimatedBy(method.payShareByGroup),
     gdpShare: estimatedBy(method.gdpShareByGroup),
@@ -641,7 +642,7 @@ export const india = countryModel({
   companies: {
     debt: by.companies.debt.of(0.4978, 2024),
     bankLoans: estimatedBy(method.bankLoansCompaniesCredit),
-    loanRate: by.companies.loanRate.wbLendingRate.of(0.0857, 2022),
+    loanRate: estimatedBy(method.loanRateOwnGap),
     cash: estimatedBy(method.banksFill),
     profitsOwnedAbroad: by.companies.profitsOwnedAbroad.of(0.0364, 2023, {
       at: 'IMF BOP, debit: D_F5_D4S (direct investment income on equity, with reinvested earnings) + P_F5_D4S (portfolio equity income), 2021, 2022, 2023, 0.0139 of GDP (World Bank NY.GDP.MKTP.CD); over GDP times one minus the labour share (0.3818 of GDP)',

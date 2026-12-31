@@ -179,7 +179,6 @@ export const sintMaarten = placeOnMap({
       at: 'Damodaran, Country Default Spreads and Risk Premiums, January 5, 2026, column Equity Risk Premium, row St. Maarten',
     }),
     lendersAskForRisk: estimatedBy(method.lendersAskRisk),
-    newCapitalTax: estimatedBy(method.newCapitalTaxFill),
   },
 
   // Households and homes

@@ -251,6 +251,15 @@ export const hongKong = countryModel({
     inflationThisYear: by.money.inflationThisYear.of(0.019, 2026, {
       note: 'From December to December: 1.5%',
     }),
+    aim: measured(
+      share({ promise: 1 }),
+      from.hkmaLink.at(
+        '“the HKMA commits to sell Hong Kong dollars upon request by banks at the strong-side CU of HK$7.75 per US dollar, and to buy Hong Kong dollars upon request by banks at the weak-side CU of HK$7.85 per US dollar”',
+        2026,
+        'Without a limit on how much. We have not read its law, which may say the same',
+      ),
+      method.moneyAim,
+    ),
   },
 
   banks: {

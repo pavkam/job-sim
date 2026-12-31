@@ -10,13 +10,13 @@ export const loanRate = {
     'share',
     from.wbLendingRate,
     'World Bank WDI FR.INR.LEND, lending interest rate (%), {year}',
-    { error: noneKnown, note: note.lendingRateCompanies3 },
+    { error: noneKnown, note: note.lendingRateCompanies5 },
   ),
   ecbMirCompanies: measures(
     'share',
     from.ecbMirCompanies,
     'ECB MIR.M.AT.B.A2I.AM.R.A.2240.EUR.N, cost of borrowing for corporations, new business, mean of 12 months of {year}',
-    { error: noneKnown, note: note.lendingRateCompanies4, method: method.lendingRateMean },
+    { error: noneKnown, note: note.lendingRateCompanies6, method: method.lendingRateMean },
   ),
 };
 export const debt = measures(

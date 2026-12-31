@@ -303,6 +303,15 @@ export const mozambique = countryModel({
     inflationThisYear: by.money.inflationThisYear.of(0.05617, 2026, {
       note: 'From December to December: 8.0%',
     }),
+    lawfulAim: measured(
+      share({ worth: 1 }),
+      from.mozambiqueBankLaw.at(
+        '“The main objective of the Bank shall be to preserve the value of the national currency”',
+        1992,
+        'Article 3, from the law of 1992. We have not checked whether it has changed since',
+      ),
+      method.bankLaws,
+    ),
   },
 
   banks: {

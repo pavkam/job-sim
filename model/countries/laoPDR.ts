@@ -326,6 +326,15 @@ export const laoPDR = countryModel({
     inflationThisYear: by.money.inflationThisYear.of(0.09209, 2026, {
       note: 'From December to December: 12.7%',
     }),
+    priceGoal: measured(
+      share(0.07),
+      from.laosGoal2026.at(
+        '“the National Assembly’s target of keeping average inflation below 7 percent in 2026”',
+        2026,
+        'An upper end, set by the parliament for the average of 2026',
+      ),
+      method.bankLaws,
+    ),
   },
 
   banks: {
@@ -525,7 +534,7 @@ export const laoPDR = countryModel({
   companies: {
     debt: estimatedBy(method.companyDebtFill),
     bankLoans: estimatedBy(method.banksFill),
-    loanRate: estimatedBy(method.banksFill),
+    loanRate: estimatedBy(method.loanRateUsualGap),
     cash: estimatedBy(method.banksFill),
     profitsOwnedAbroad: by.companies.profitsOwnedAbroad.of(0.0388, 2023, {
       at: 'IMF BOP, debit: D_F5_D4S (direct investment income on equity, with reinvested earnings) + P_F5_D4S (portfolio equity income), 2021, 2022, 2023, 0.0199 of GDP (World Bank NY.GDP.MKTP.CD); over GDP times one minus the labour share (0.513 of GDP)',

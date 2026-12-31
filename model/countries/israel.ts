@@ -2,13 +2,13 @@ import { countryModel } from '../kit/country';
 import { estimatedBy, withRest } from '../kit/estimate';
 import { calendarYear, joined, measured, share, words } from '../kit/number';
 import * as method from '../methods';
-import { floatingCurrency } from '../money/currency';
 import * as note from '../notes';
 import * as by from '../series';
 import * as from from '../sources';
 import * as table from '../tables';
 import { normalTaxation } from '../taxation/normal';
 import { worldSupply } from '../work/supply';
+import { shekel } from '../money/shekel';
 
 export const israel = countryModel({
   name: 'Israel',
@@ -324,28 +324,7 @@ export const israel = countryModel({
 
   // Money and banks
 
-  currency: floatingCurrency({
-    name: 'Israeli new shekel',
-    bank: {
-      rate: by.currency.rate.policyRates.of(0.0325, 2026, {
-        at: 'BIS WS_CBPOL, monthly, end of period, 2026-11, IL Israel',
-      }),
-      target: measured(
-        share(0.02),
-        from.cbTargetIsr.at(
-          'Central bank page: "The current target is between 1 percent and 3 percent a year"',
-          2026,
-          'Range 1% to 3%. CPI. In effect since 2003, set by the Government. No centre stated.',
-        ),
-        method.targetMidpoint,
-      ),
-    },
-    seen: from.imfAr2026.at(
-      'Appendix II.9, pp. 19-23: Israel, row "Floating", column "Inflation-targeting framework"',
-      2026,
-      note.monetaryRegime,
-    ),
-  }),
+  currency: shekel,
 
   money: {
     arrangement: by.money.arrangement.of({ floating: 1 }, 2026),
@@ -353,6 +332,15 @@ export const israel = countryModel({
     inflationThisYear: by.money.inflationThisYear.of(0.01804, 2026, {
       note: 'From December to December: 1.8%',
     }),
+    aim: measured(
+      share({ level: 1 }),
+      from.boiFx.at(
+        '“in order to moderate the negative impact of an appreciation of the shekel on inflation and economic activity”',
+        2026,
+        'The bank buys by itself',
+      ),
+      method.moneyAim,
+    ),
     heldDown: measured(
       share({ yes: 1 }),
       from.boiWords.at(
@@ -684,7 +672,7 @@ export const israel = countryModel({
     debt: by.companies.debt.of(0.695, 2024),
     bankLoans: estimatedBy(method.bankLoansCompaniesCredit),
     bankLoansOfSmall: by.companies.bankLoansOfSmall.of(0.4244, 2025),
-    loanRate: by.companies.loanRate.wbLendingRate.of(0.0296, 2022),
+    loanRate: estimatedBy(method.loanRateOwnGap),
     cash: by.companies.cash.oecdFinBs.of(0.4261, 2025),
     profitsOwnedAbroad: by.companies.profitsOwnedAbroad.of(0.0542, 2023, {
       at: 'IMF BOP, debit: D_F5_D4S (direct investment income on equity, with reinvested earnings) + P_F5_D4S (portfolio equity income), 2021, 2022, 2023, 0.0274 of GDP (World Bank NY.GDP.MKTP.CD); over GDP times one minus the labour share (0.5056 of GDP)',

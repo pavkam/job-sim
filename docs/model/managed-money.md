@@ -1,0 +1,95 @@
+# Banks without a goal for prices
+
+**A design, no code yet** (task 1776). 40 countries have a central bank that neither aims at a rise in prices nor ties its money to another. They make 19% of what the world makes, China alone 16.5%. Today their rate stands still whatever happens. Facts: [managed_money.md](../research/managed_money.md).
+
+## Which of three things such a bank does
+
+1. **It says itself that it aims at prices**, names a number and publishes a rate. Then it is a bank with a goal, whatever the IMF files it under, and the [rule for those](money.md#the-central-banks-rule) is its rule.
+2. **It holds its money close to another, and money may cross the border.** Then the rate isn't its own. Were it lower than the other bank's, everybody would take their money there until the reserves are gone. Its rate moves as the other bank's does, like that of a [peg](exchange-rates.md#tied-to-the-dollar).
+3. **It plans how much money there is.** Then the rate isn't a free choice either. It is what makes people want to hold just that much. This rule is new.
+
+## The rate that goes with a planned amount of money
+
+**How much money people hold.** Money on hand earns nothing, or less than the rest. Fetching it costs time. Who spends $Y$ in goods a year and fetches it in equal parts holds on average
+
+$$
+\frac{M}{P} = \sqrt{\frac{b\,Y}{2\,i}}
+$$
+
+with $b$ what one trip costs in goods and $i$ the rate that the money would earn elsewhere (Baumol 1952, Tobin 1956). A trip costs time, so $b$ moves with real pay $W$. Whose payments come by chance and not by plan keeps a reserve instead (Miller and Orr 1966), and the more, the more the payments jump about, which goes with $Y$:
+
+$$
+\frac{M}{P} \propto \sqrt[3]{\frac{b\,Y^2}{i}}
+$$
+
+**What follows for the rate.** Let $P, Y, W$ be prices, output and real pay against the path without the shock, 1 where nothing happened, and $\mu$ the money there is against that path. The money that people want is the money there is only if
+
+$$
+\frac{i}{i_0} = \frac{P^2\,Y\,W}{\mu^2} \quad\text{(payments by plan)}, \qquad \frac{i}{i_0} = \frac{P^3\,Y^2\,W}{\mu^3} \quad\text{(payments by chance)}
+$$
+
+The powers 2 and 3 say how people behave. They come from two theories and not from old data, and the run shows how much hangs on them. We take the first, and hold the second against it.
+
+## The plan, over many years
+
+How the plan is made matters far more than the powers. A plan is made anew every year, for the output that is expected and for the rise in prices that the government or the bank names. Two ends:
+
+- **The plan never follows.** $\mu = 1$. More output finds no more money, so either prices fall or the rate rises, for all 18 years. $P^2 Y W$ is GDP in money times pay in money: if people earn and spend as much money as before, this bank does nothing, also when AI makes goods cheaper.
+- **The plan follows what is made, and holds on to prices.** Each January it adds the money that last year's change of output and pay calls for at an unchanged rate, and none for prices that left their goal:
+
+$$
+\mu_t^2 = (Y\,W)_{\text{at the last plan}} \quad\Rightarrow\quad \frac{i}{i_0} = P^2 \cdot \frac{Y\,W}{(Y\,W)_{\text{at the last plan}}}
+$$
+
+  So it answers prices for as long as they are off, and output only within the year. In a slump that lasts, it takes the lower output for normal and helps only by as much as prices fell.
+
+Either way the rate moves in proportion to where it stands. If GDP falls by 10% and prices by 5% with pay unchanged, it falls within the first year by 19% of itself (31% with payments by chance): in China from 3% to 2.4, in Nigeria from 27% to 21.9. It never gets to zero, so no floor holds anything back.
+
+## What the money is worth, and who pays for that
+
+Today the money of all 40 floats with trade and debts, while the rate stands still. For those that hold it close to another (`currency_arrangement` stabilised, crawling or a peg) that is wrong: their money goes with that other one, and prices and pay at home follow as for [everybody tied to it](exchange-rates.md#tied-to-the-dollar).
+
+Whoever holds the worth of its money and also sets a rate of its own has to buy or sell for it. If its rate is above the other one, money comes in: the bank pays its own rate on what it issues and gets the other rate on what it buys, and the difference is its loss, so the state's. If its rate is below, money goes out until the reserves are gone. So:
+
+| | money may cross the border | it may not |
+| --- | --- | --- |
+| money held close to another | the other bank's rate, with nothing left to decide | its own rule, and the bank pays the difference on what it buys |
+| money that floats | its own rule, and the money moves with the rate | its own rule, and the money moves with trade alone |
+
+How open a border is by law, no fact says that we may take. What did cross it, we have: loans, bonds and shares owned abroad and owed to people abroad. So a country that holds its money close gets both columns as two ends, and beside them stands how much could leave against the reserves there are.
+
+## China
+
+China holds its money close to the dollar, steers by an amount and a rate, and the government approves both. What people abroad could take out (loans, bonds and shares) is 19% of GDP, and so are the reserves. Its law closes the border for much of the rest, which research has to read first. If that holds, the other bank's rate is no end for China, and it gets the right column with two rules of its own:
+
+1. the planned amount, with the plan that follows what is made, since the government's plan names both growth and a rise in prices of about 2%,
+2. a bank that answers prices and work, as those with a goal do.
+
+## Who has no rate
+
+15 of the 40, among them Venezuela and Sudan: $i/i_0$ is known and $i_0$ isn't. They stay as they are, and the page of the country says so. Whoever says it watches several signs gets the second rule of China, as far as its law names prices and work.
+
+## Proofs, written before any code
+
+Of the rule by itself, which is algebra and only guards the code:
+
+1. At the rate of the rule, people want the money there is, for drawn $P, Y, W, \mu$ and both powers.
+2. Nothing happens, and the rate is the same to the last bit. Off means the same.
+3. A plan that never follows, and as much GDP and pay in money as before: no move, however much cheaper goods get.
+
+In whole runs, which is where it can fail:
+
+4. China and Nigeria alone and in the world come to rest, with both plans.
+5. With a plan that holds on to prices, prices end nearer to their goal than with a rate that stands still.
+6. The rate doesn't turn round from month to month (R14).
+7. A bank that takes its rate from another moves only with that one. Money held close to the dollar moves with the dollar.
+8. What a bank loses by holding its money, the state gets less, and somebody abroad or at home gets it.
+9. **Test, never a source:** what the rates of such banks did in 2008 to 2010 and 2020, once research has them.
+
+## What it leaves out
+
+- **The theory is about cash and money on call. Most plans are about more than that**, savings at the bank among them. These earn interest, so holding them costs only what is missing to the best rate. If banks must keep a fixed part idle, that is a fixed part of $i$ and drops out of $i/i_0$. Whether it is one, we haven't looked.
+- A government in a slump may plan more money than last year's output calls for. Then the rate falls further than both plans say.
+- People get used to another rate only slowly. Until they do, the rate would have to move more than this.
+- Limits on lending that a bank sets by order, as China's does.
+- The three papers (Baumol 1952, Tobin 1956, Miller and Orr 1966) are named from memory. Research opens them before anything here counts as sourced.

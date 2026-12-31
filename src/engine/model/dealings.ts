@@ -199,9 +199,18 @@ export function beginDealings({
       : Math.min(0, Math.max(-ours.holds, -sumOfWorth(now)));
     return settled(sumOfWorth(worthNow), held < 0 ? { ...now, held } : now, ours.askedLess);
   };
+  const allMakeWhatTheyCan = probe?.newRules?.importsReturn === 'at usual output';
+  if (allMakeWhatTheyCan && !(probe?.newRules?.hiring && probe.newRules.bankCounts)) {
+    throw new Error(
+      'What all could make is known only where companies hire: turn on `hiring` and `bankCounts` with `importsReturn`',
+    );
+  }
   // Of each dollar that people and companies ask for, the part that isn't kept is bought abroad.
-  const importsInSlump = (): number =>
-    start.imports > 0 && kept > 0 ? (-told().unsold * gdp0 * (1 - kept)) / kept / start.imports : 0;
+  const importsInSlump = (): number => {
+    const { unsold, fromUsual } = told();
+    const missing = -(allMakeWhatTheyCan ? (fromUsual ?? unsold) : unsold);
+    return start.imports > 0 && kept > 0 ? (missing * gdp0 * (1 - kept)) / kept / start.imports : 0;
+  };
   const trade = (month: number, lostAbroad: number, machinesPaid: number): void => {
     const exportsLost =
       missing && start.exports > 0

@@ -11,7 +11,13 @@ export interface OwnLeavesSetup {
   /** The chance that a job ends, and the return that people ask for, both a month. */
   readonly ends: number;
   readonly asked: number;
-  /** How strongly people turn to what is worth more, as in payOfWork.ts: the more alike they are, the more turn at once. */
+  /** How strongly people turn from own work to a job that is worth more: the more alike they are, the more turn at once. */
+  readonly turn: number;
+}
+
+/** What theory leaves open here, one end of it. */
+export interface OwnLeavesEnd {
+  /** How strongly people turn from own work to a job that is worth more, and not how strongly they turn between two kinds of work. */
   readonly turn: number;
 }
 

@@ -12,25 +12,23 @@ import {
   type Scenario,
 } from '../../contract';
 import { lendingOf } from '../accounts';
-import type { PayEnd } from '../model/kindPayNow';
 import { beginRun } from '../model/run';
 import type { NewRules } from '../model/simulation';
 import { TAXONOMY } from '../taxonomy';
-import { aiStory, apart, byGroup, NEW_RULES, openProofs } from './cases';
+import { aiStory, apart, byGroup, LEAVES_ENDS, NEW_RULES, openProofs, PAY_ENDS } from './cases';
 
 const ROOT = join(import.meta.dirname, '../../..');
 const { runOf, library } = openProofs(path =>
   Promise.resolve(JSON.parse(readFileSync(join(ROOT, 'public/data', path), 'utf8')) as unknown),
 );
-const PAY: readonly PayEnd[] = [
-  { empty: 0.8, agreed: 'with a new job', freeTime: 2 / 3, turn: 2 },
-  { empty: 3, agreed: 'every year', freeTime: 0, turn: 10 },
-];
 /** Both ends of the new rules, each with one end of the pay by kind of work. */
-const STAY: readonly NewRules[] = NEW_RULES.map((rules, k) => ({ ...rules, payOfWork: PAY[k]! }));
-const LEAVE: readonly NewRules[] = STAY.map(rules => ({
+const STAY: readonly NewRules[] = NEW_RULES.map((rules, k) => ({
   ...rules,
-  ownLeaves: 'for what is worth more',
+  payOfWork: PAY_ENDS[k]!,
+}));
+const LEAVE: readonly NewRules[] = STAY.map((rules, k) => ({
+  ...rules,
+  ownLeaves: LEAVES_ENDS[k]!,
 }));
 const PLACES = ['USA', 'DEU', 'ITA', 'POL', 'BRA', 'IND'];
 /** Each year new jobs open for 2% of all at work, and none are lost. */
@@ -157,9 +155,28 @@ describe('people who work alone may leave, in a run', () => {
     expect(seen).toBeGreaterThan(3);
   });
 
+  // Identity: how people choose between two kinds of work says nothing of how they choose between their own work and a job.
+  it('LV7 who leaves goes by their own number, not by the one between kinds of work', async () => {
+    for (const where of ['USA', 'BRA', 'IND']) {
+      const [few, many] = [
+        [9, 1],
+        [2, 6],
+      ].map(([kinds, own]) => ({
+        ...STAY[0]!,
+        payOfWork: { ...PAY_ENDS[0]!, turn: kinds! },
+        ownLeaves: { turn: own! },
+      }));
+      const [fewLeft, manyLeft] = [
+        await runOf(opens(where), undefined, few),
+        await runOf(opens(where), undefined, many),
+      ].map(run => 1 - stillAt(run, run.months));
+      expect(manyLeft!, where).toBeGreaterThan(2 * fewLeft!);
+    }
+  });
+
   it('LV5 it says what it can’t run without', async () => {
     const quiet = emptyScenario('USA', 2027, 2028);
-    const without = { ...NEW_RULES[0]!, ownLeaves: 'for what is worth more' } as const;
+    const without = { ...NEW_RULES[0]!, ownLeaves: LEAVES_ENDS[0]! };
     await expect(runOf(quiet, undefined, without)).rejects.toThrow('payOfWork');
   });
 });

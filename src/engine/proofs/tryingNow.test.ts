@@ -114,6 +114,19 @@ describe('starting for oneself, month by month', () => {
     }
   });
 
+  it('TN7 what a month would bring is what it brings, and asking moves nothing', () => {
+    for (const { setup, now, seen } of CASES) {
+      const [asked, plain] = [beginTryingNow(setup, now), beginTryingNow(setup, now)];
+      for (let month = 1; month <= 60; month++) {
+        const then = { ...now, without: now.without * (1 - 0.004 * month) };
+        const would = asked.wouldBe(then, 1e9);
+        asked.wouldBe({ ...then, without: then.without * 1.3 }, 1e9);
+        expect(asked.month(then, 1e9), seen).toEqual(would);
+        expect(plain.month(then, 1e9), seen).toEqual(would);
+      }
+    }
+  });
+
   it('TN6 twice all money, the same people', () => {
     const twice = ({ cost, without, customers }: TryingNow): TryingNow => ({
       cost: 2 * cost,

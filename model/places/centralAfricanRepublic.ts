@@ -158,6 +158,7 @@ export const centralAfricanRepublic = placeOnMap({
     inflationThisYear: by.money.inflationThisYear.of(0.035, 2026, {
       note: note.inflationThisYear7,
     }),
+    aim: by.money.aim.bdfFrancs.of({ law: 1 }, 2026),
   },
 
   banks: {
@@ -256,7 +257,6 @@ export const centralAfricanRepublic = placeOnMap({
     bankLoans: estimatedBy(method.bankLoansCompaniesCredit),
     safeReturn: estimatedBy(method.safeReturn),
     lendersAskForRisk: estimatedBy(method.lendersAskRisk),
-    newCapitalTax: estimatedBy(method.newCapitalTaxFill),
   },
 
   farms: {

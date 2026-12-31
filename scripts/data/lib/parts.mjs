@@ -464,6 +464,17 @@ export const PARTS = {
       'indicator source_id': ['monetary_regime|ecb_bulgaria_euro', 'monetary_regime|imf_ar_2026'],
       indicator: ['union_gdp_weight'],
     },
+    economy_money_aims: {
+      'indicator source_id': [
+        'monetary_regime|ieom_60_years',
+        'monetary_regime|nyfed_puerto_rico',
+        'monetary_regime|sffed_district',
+        'policy_rate|bcu_statements',
+        'policy_rate|bot_report_2026_10',
+        'policy_rate|bou_statement_2026_11',
+        'policy_rate|ieom_rates',
+      ],
+    },
     economy_money_held_down: {
       indicator: ['money_held_down', 'money_held_down_bought', 'money_held_down_years'],
     },
@@ -774,6 +785,12 @@ export const PARTS = {
       ],
     },
     labour_ai_countries: { indicator: ['ai_preparedness'] },
+    company_loan_gap: {
+      'indicator method_id': [
+        'lending_rate_companies|m_loan_rate_own_gap',
+        'lending_rate_companies|m_loan_rate_usual_gap',
+      ],
+    },
     labour_banks: {
       indicator: [
         'bank_capital_to_assets',
@@ -782,7 +799,11 @@ export const PARTS = {
         'company_cash',
         'dwellings_stock',
         'dwellings_wear',
-        'lending_rate_companies',
+      ],
+      'indicator method_id': [
+        'lending_rate_companies|',
+        'lending_rate_companies|m_banks_fill',
+        'lending_rate_companies|m_lending_rate_mean',
       ],
     },
     labour_building: { indicator: ['construction_share_by_buyer'] },

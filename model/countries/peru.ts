@@ -531,7 +531,7 @@ export const peru = countryModel({
     debt: by.companies.debt.of(0.3708, 2023),
     bankLoans: estimatedBy(method.bankLoansCompaniesCredit),
     bankLoansOfSmall: by.companies.bankLoansOfSmall.of(0.3556, 2025),
-    loanRate: by.companies.loanRate.wbLendingRate.of(0.126, 2022),
+    loanRate: estimatedBy(method.loanRateOwnGap),
     cash: estimatedBy(method.banksFill),
     profitsOwnedAbroad: by.companies.profitsOwnedAbroad.of(0.1074, 2023, {
       at: 'IMF BOP, debit: D_F5_D4S (direct investment income on equity, with reinvested earnings) + P_F5_D4S (portfolio equity income), 2021, 2022, 2023, 0.0606 of GDP (World Bank NY.GDP.MKTP.CD); over GDP times one minus the labour share (0.5638 of GDP)',

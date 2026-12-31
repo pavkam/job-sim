@@ -107,7 +107,7 @@ They overlap, so they don't add up. Six of them bring the United States below 13
 | The state gets richer for good and changes nothing | Only for a while. What its answer does is open until those runs are mended |
 | People lose interest for 17 years and don't notice | **No.** They spend more than they have |
 
-**What follows.** People need a book of what they own: what they had, and what came in less what they spent. Then each loss counts once. [That rule](lasting-shortage.md) is there behind the switch, and with it the United States end at +15.6 or +9.2, by who gets the profit. It does more than count lost interest, so not all of the difference is that. It can't go live yet: it lowers India and Mexico for a reason that nobody has found.
+**What follows.** People need a book of what they own: what they had, and what came in less what they spent. Then each loss counts once. [That rule](lasting-shortage.md) is there behind the switch, and with it the United States end at +15.6 or +9.2, by who gets the profit. It does more than count lost interest, so not all of the difference is that. It can't go live yet: it let the world boom and crash. [The crash is mended](lasting-shortage.md#what-comes-once), slower waves stay, and it isn't run for all countries yet, so neither number is a level.
 
 **What isn't the answer:** that people learn that the rate stays. They are surprised less then, but the United States end higher, at +26.5.
 

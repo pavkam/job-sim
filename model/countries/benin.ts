@@ -274,6 +274,7 @@ export const benin = countryModel({
       at: 'Appendix II.9, pp. 19-23: Benin, row "Conventional peg", column "Exchange rate anchor, euro", WAEMU',
     }),
     inflationThisYear: by.money.inflationThisYear.of(0.00788, 2026),
+    aim: by.money.aim.bdfFrancs.of({ law: 1 }, 2026),
   },
 
   banks: {
@@ -495,7 +496,7 @@ export const benin = countryModel({
   companies: {
     debt: estimatedBy(method.companyDebtFill),
     bankLoans: estimatedBy(method.bankLoansCompaniesCredit),
-    loanRate: by.companies.loanRate.wbLendingRate.of(0.0625, 2021),
+    loanRate: estimatedBy(method.loanRateOwnGap),
     cash: estimatedBy(method.banksFill),
     profitsOwnedAbroad: by.companies.profitsOwnedAbroad.of(0.0091, 2023, {
       at: 'IMF BOP, debit: D_F5_D4S (direct investment income on equity, with reinvested earnings) + P_F5_D4S (portfolio equity income), 2021, 2022, 2023, 0.0055 of GDP (World Bank NY.GDP.MKTP.CD); over GDP times one minus the labour share (0.6005 of GDP)',

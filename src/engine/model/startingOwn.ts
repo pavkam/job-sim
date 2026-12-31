@@ -4,6 +4,7 @@
  * the switch `starting`. Design: docs/model/own-business.md, "The tie-in".
  */
 import { sumOf } from './numbers';
+import { beginTastes, type Tastes } from './tastes';
 import { beginTrying, type TryingSetup } from './trying';
 import { beginTryingNow } from './tryingNow';
 
@@ -32,12 +33,18 @@ export interface StartingMonth {
   readonly earned: ArrayLike<number>;
   /** By group, how many could start this month because they have no job. */
   readonly could: ArrayLike<number>;
+  /** By group, all who have no job because of the shock. Only read where people differ in how they like it. Without it those who could. */
+  readonly idle?: ArrayLike<number>;
+  /** By group, the part of them that has no choice: nothing to live on but what they start. None without it. */
+  readonly must?: ArrayLike<number>;
 }
 
 export interface StartingNow {
   /** By group: how many have come more than there were at the start, and how many fewer are there. */
   readonly came: Float64Array;
   readonly left: Float64Array;
+  /** Of those who came, the ones who had no choice. */
+  readonly needed: Float64Array;
   /** What those who came earn, by group, and what it takes from those who were there and from places, dollars a year. */
   readonly earn: Float64Array;
   readonly fromOthers: Float64Array;
@@ -50,6 +57,9 @@ export interface StartingNow {
 const SEEN = 1e-10;
 /** What all who work alone in a kind earn together is never taken for less than this part of the start. */
 const LEAST = 1e-3;
+
+/** So many times as many as can start: the search for who comes keeps to who can by itself, and this is only an end to it. */
+const FAR_MORE = 100;
 
 /** What a month is worth without the business where a try is worth just what it costs, and those who are there earn `earns`. */
 export function worthWithout(
@@ -73,13 +83,18 @@ export function worthWithout(
 export const TASTES = ['in dollars', 'as a part'] as const;
 export type Taste = (typeof TASTES)[number];
 
+/** Everybody without a job likes to be their own master as much as those who are. */
+export const ALIKE: Tastes = { spread: 0, alone: [] };
+
 export function beginStarting(
   setup: TryingSetup,
   shared: Shared,
   all: readonly StartingKind[],
   taste: Taste = 'in dollars',
+  tastes: Tastes = ALIKE,
 ) {
   const groups = all[0]?.people.length ?? 0;
+  const likes = beginTastes(tastes);
   const zeros = (): Float64Array => new Float64Array(groups);
   const inGroup = zeros().map((_, g) => all.reduce((sum, { people }) => sum + people[g]!, 0));
   const kinds = all.map(kind => {
@@ -102,22 +117,27 @@ export function beginStarting(
       average,
       trying: beginTryingNow(setup, now),
       came: zeros(),
+      /** Of them, those who had no choice. */
+      cameMust: zeros(),
       there: 0,
+      less: 0,
     };
   });
   return {
     /** Ends a month. */
-    month({ looking, looking0, earned, could }: StartingMonth): StartingNow {
-      const [came, left, earn, fromOthers] = [zeros(), zeros(), zeros(), zeros()];
+    month({ looking, looking0, earned, could, idle = could, must }: StartingMonth): StartingNow {
+      const [came, left, needed] = [zeros(), zeros(), zeros()];
+      const [earn, fromOthers] = [zeros(), zeros()];
       const fromPlacesIn = new Float64Array(kinds.length);
       kinds.forEach((kind, s) => {
         if (!kind) {
           return;
         }
         const { people, job, count, trying, sellers } = kind;
-        let [moved, had] = [0, 0];
+        let [moved, had, pays] = [0, 0, 0];
         for (let g = 0; g < groups; g++) {
           const pay = (people[g]! / count) * job[g]!;
+          pays += pay;
           had += pay * looking0[g]!;
           moved += Math.abs(looking[g]!) > SEEN ? pay * looking[g]! : 0;
         }
@@ -134,10 +154,29 @@ export function beginStarting(
         // something better goes. A try is worth next to nothing already, so it needs no number below that.
         const all0 = Math.max(LEAST, earned[s]!);
         const customers = kind.now.customers * all0;
-        const free = trying.month(
-          { ...kind.now, without, customers },
-          trying.quiet.starts + sumOf(from),
+        const most0 = trying.quiet.starts + sumOf(from);
+        // Who likes it most works alone already. So the more have come, the less the next one likes it, and the more a month without it is
+        // worth to them. All are taken to go by what it is worth to the last one who came. Who has no choice comes first, likes or not.
+        const lookHere = zeros().map((_, g) =>
+          inGroup[g]! > 0 ? (idle[g]! * people[g]!) / inGroup[g]! : 0,
         );
+        const mustNow = lookHere.map((one, g) => one * (must?.[g] ?? 0));
+        const wanting = {
+          must: { idle: mustNow, came: kind.cameMust },
+          choose: {
+            idle: lookHere.map((one, g) => one - mustNow[g]!),
+            came: kind.came.map((one, g) => one - kind.cameMust[g]!),
+          },
+          could: lookHere.map((one, g) => (one > 0 ? from[g]! / one : 0)),
+        };
+        const at = (less: number) => ({ ...kind.now, without: without + less * pays, customers });
+        const less = likes.lessOf(
+          wanting,
+          by => trying.wouldBe(at(by), FAR_MORE * most0).there,
+          kind.less,
+        );
+        kind.less = less;
+        const free = trying.month(at(less), most0);
         // Fewer give up too, and who doesn't look for work isn't among those without a job. So all who are there more come from these.
         const before = Math.max(0, kind.there);
         const most = before + sumOf(from);
@@ -156,10 +195,25 @@ export function beginStarting(
         };
         const there = Math.max(0, now.there);
         if (there > before && sumOf(from) > 0) {
-          const each = (there - before) / sumOf(from);
-          kind.came = kind.came.map((one, g) => one + from[g]! * each);
+          // From each group as many as want to. Where all are alike, as many as could.
+          const [byNeed, byTaste] = [zeros(), zeros()];
+          for (let g = 0; g < groups; g++) {
+            const now = likes.comes(wanting, g, less);
+            byNeed[g] = now.must;
+            byTaste[g] = Math.max(0, now.choose);
+          }
+          const willing = sumOf(byNeed) + sumOf(byTaste);
+          const apart = !likes.alike && willing > 0;
+          const each = (there - before) / (apart ? willing : sumOf(from));
+          kind.came = kind.came.map(
+            (one, g) => one + each * (apart ? byNeed[g]! + byTaste[g]! : from[g]!),
+          );
+          if (apart) {
+            kind.cameMust = kind.cameMust.map((one, g) => one + each * byNeed[g]!);
+          }
         } else if (before > 0) {
           kind.came = kind.came.map(one => (one * there) / before);
+          kind.cameMust = kind.cameMust.map(one => (one * there) / before);
         }
         kind.there = now.there;
         const all = sumOf(kind.came);
@@ -169,12 +223,21 @@ export function beginStarting(
         fromPlacesIn[s] = sold - lose;
         for (let g = 0; g < groups; g++) {
           came[g]! += kind.came[g]!;
+          needed[g]! += kind.cameMust[g]!;
           left[g]! += (Math.max(0, -now.there) * people[g]!) / count;
           earn[g]! += all > 0 ? (sold * kind.came[g]!) / all : 0;
           fromOthers[g]! += (lose * people[g]!) / count;
         }
       });
-      return { came, left, earn, fromOthers, fromPlaces: sumOf(fromPlacesIn), fromPlacesIn };
+      return {
+        came,
+        left,
+        needed,
+        earn,
+        fromOthers,
+        fromPlaces: sumOf(fromPlacesIn),
+        fromPlacesIn,
+      };
     },
     /** By group, the part of those who came that is still there after some found a job, fell ill or died. */
     keep(part: ArrayLike<number>): void {
@@ -182,6 +245,7 @@ export function beginStarting(
         const before = kind ? sumOf(kind.came) : 0;
         if (kind && before > 0) {
           kind.came = kind.came.map((one, g) => one * part[g]!);
+          kind.cameMust = kind.cameMust.map((one, g) => one * part[g]!);
           const kept = sumOf(kind.came) / before;
           kind.there *= kept;
           kind.trying.keep(kept);

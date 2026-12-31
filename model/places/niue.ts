@@ -94,7 +94,6 @@ export const niue = placeOnMap({
   companies: {
     safeReturn: estimatedBy(method.safeReturn),
     lendersAskForRisk: estimatedBy(method.lendersAskRisk),
-    newCapitalTax: estimatedBy(method.newCapitalTaxFill),
   },
 
   farms: {
@@ -107,11 +106,6 @@ export const niue = placeOnMap({
   // Households and homes
 
   households: {
-    shortOfMoneyOweHomeLoans: estimatedBy(method.shortOfMoneyLoans),
-    shortOfMoneyOweOtherLoans: estimatedBy(method.shortOfMoneyLoans),
-    shortOfMoneyIncome: estimatedBy(method.shortOfMoneyLoans),
-    shortOfMoneySpending: estimatedBy(method.shortOfMoneyLoans),
-    shortOfMoneyOwns: estimatedBy(method.shortOfMoneyLoans),
     rent: estimatedBy(method.actualRentTotal),
     rentByIncome: estimatedBy(method.actualRentFilled),
     homes: estimatedBy(method.tenantsFilled),

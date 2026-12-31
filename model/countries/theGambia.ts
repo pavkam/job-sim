@@ -1,6 +1,6 @@
 import { countryModel } from '../kit/country';
 import { estimatedBy, withRest } from '../kit/estimate';
-import { joined, words } from '../kit/number';
+import { joined, measured, share, words } from '../kit/number';
 import * as method from '../methods';
 import { stillCurrency } from '../money/currency';
 import * as note from '../notes';
@@ -282,6 +282,24 @@ export const theGambia = countryModel({
     inflationThisYear: by.money.inflationThisYear.of(0.07002, 2026, {
       note: 'From December to December: 6.0%',
     }),
+    ownTarget: measured(
+      share(0.05),
+      from.gambiaStatement202608.at(
+        '“inflation remained above the Central Bank’s implicit target of 5.0 percent”',
+        2026,
+        'The bank itself calls this target implicit, so it binds itself less than others do',
+      ),
+      method.bankLaws,
+    ),
+    lawfulAim: measured(
+      share({ several: 1 }),
+      from.gambiaMandate.at(
+        '“Achieve and maintain price stability. Promote and maintain the stability of the currency of The Gambia”',
+        2026,
+        'By its law of 2018, in the words of the bank',
+      ),
+      method.bankLaws,
+    ),
   },
 
   banks: {

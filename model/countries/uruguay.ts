@@ -287,6 +287,13 @@ export const uruguay = countryModel({
   currency: floatingCurrency({
     name: 'Uruguayan peso',
     bank: {
+      rate: measured(
+        share(0.0625),
+        from.bcuStatements.at(
+          '“23 de diciembre de 2026 El BCU incrementa la Tasa de Política Monetaria a 6,25%”',
+          2026,
+        ),
+      ),
       target: measured(
         share(0.045),
         from.cbTargetUry.at(

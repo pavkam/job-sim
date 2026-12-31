@@ -31,6 +31,7 @@ import type { Employed } from './ownWork';
 import type { Rules } from './rules';
 import { payStep } from './pay';
 import type { Start } from './start';
+import { alsoGone, type StateStaff } from './stateStaff';
 
 const GROUPS = GROUP_IDS.length;
 /** Months out of work are counted up to this many. Whoever is out longer stays in the last bin. */
@@ -65,6 +66,8 @@ export interface LabourInput {
   readonly groupMarketPay: readonly Float64Array[];
   /** How many jobs follow 1% less sales of a kind of business, by how long they have been down (jobsPerSalesOf in rules.ts). */
   readonly jobsPerSales: (sector: number, monthsDown: number) => number;
+  /** What the state's own staff makes less since it buys less (stateStaff.ts). */
+  readonly stateStaff: StateStaff;
   /**
    * How much more the same pay buys because companies sell for less what they make with fewer people, a share, as of last month.
    * Pay holds in money terms, so it buys this much more; the profits of companies are less by as much. Without it nothing changes.
@@ -119,6 +122,9 @@ export function beginLabour(input: LabourInput) {
   const { starting } = input;
   /** What those who started for want of a job are and earn this month, and what they take from others. */
   let started: StartingNow | undefined;
+  /** Of those who started and are still there, the ones who had no choice. */
+  const neededOf = (g: number): number =>
+    started && started.came[g]! > 0 ? (started.needed[g]! * informal[g]!) / started.came[g]! : 0;
   const startedEarn = (g: number): number =>
     started && started.came[g]! > 0 ? started.earn[g]! / started.came[g]! : 0;
   const finding = clamp(fact('job_finding_rate'), 0.005, 0.95);
@@ -384,6 +390,7 @@ export function beginLabour(input: LabourInput) {
       expectMonths: e.salesExpectedMonths,
       letGoMonths: e.jobsMonths,
       jobsPerSales: input.jobsPerSales,
+      stateStaff: input.stateStaff,
       places: doors && (s => doors.placesOf(s)),
       refills: doors && (s => doors.refills(s)),
       months,
@@ -430,6 +437,27 @@ export function beginLabour(input: LabourInput) {
         ledger.add(GROUP_IDS[g]!, 'noIncome', count * (1 - reached));
       }
     }
+  }
+
+  /**
+   * Everybody of a group who is out of work since the shock, each counted once by what they live on now. Of those who live on neither some
+   * can't wait for a job, by the months since it went, or since their benefits ended.
+   */
+  function outOfWorkBy(g: number) {
+    const by = { benefits: 0, support: 0, neither: 0, cantWait: 0 };
+    const without = (count: number, months: number): void => {
+      const neither = count * (1 - reached);
+      by.support += count * reached;
+      by.neither += neither;
+      by.cantWait += neither * (starting?.noChoice?.(g, months) ?? 0);
+    };
+    for (let d = 0; d < BINS; d++) {
+      const had = covered[g * BINS + d]!;
+      by.benefits += had * paid[d]!;
+      without(had * (1 - paid[d]!), d - benefitMonths);
+      without(others[g * BINS + d]!, d);
+    }
+    return by;
   }
 
   /** Puts people who lost their job on benefits or on nothing. */
@@ -588,7 +616,18 @@ export function beginLabour(input: LabourInput) {
     ownStill: byMonth(),
     outOfWork: byMonth(),
     started: byMonth(),
+    /** Everybody out of work since the shock by what they live on: unemployment benefits, support, or neither. */
+    benefits: byMonth(),
+    support: byMonth(),
+    neither: byMonth(),
+    /** Of these, who can't wait for a job. */
+    cantWait: byMonth(),
+    /** Everybody who began for want of a job and is still there, and those of them who had no choice. */
+    begun: byMonth(),
+    needed: byMonth(),
   };
+  /** The same of those out of work as in normal times, all groups together. */
+  const usual = { paid: new Float64Array(months + 1), neither: new Float64Array(months + 1) };
   /** For proofs: what a kind sold when companies last looked, who left own work there or began it, and what the rules for places made of it. */
   let whoSells: ((sector: number) => WhoSells) | undefined;
   const fromPool = zeros();
@@ -749,7 +788,10 @@ export function beginLabour(input: LabourInput) {
       for (let s = 0; s < sectors.count; s++) {
         const places = doors?.jobsMoved(s, month);
         const here = sectors.jobs[s * GROUPS + g]!;
-        demand += places ? here * places.bySales : here * followSales[s]! * (soldEach(s) - 1);
+        demand += places
+          ? here * places.bySales
+          : here * followSales[s]! * (soldEach(s) - 1) -
+            here * alsoGone(followSales[s]!, input.stateStaff.less(s));
         withDoors += places ? here * places.byDoors : 0;
         byDoors.all[s] = places ? here * places.byDoors : 0;
         byDoors.opened[s] = places ? here * places.byNewDoors : 0;
@@ -1053,7 +1095,7 @@ export function beginLabour(input: LabourInput) {
    * The chance in a month that someone out of work starts for themselves, by group, so that as many are there as the rule finds room for.
    * Who gives up looks for a job again. The rule first hears how many found a job, fell ill or died since a month ago.
    */
-  function startOwn(month: number, { rule, could }: StartingHere) {
+  function startOwn(month: number, { rule, able, could, noChoice }: StartingHere) {
     if (started) {
       const { came } = started;
       rule.keep(came.map((one, g) => (one > 0 ? informal[g]! / one : 1)));
@@ -1070,11 +1112,24 @@ export function beginLabour(input: LabourInput) {
     }
     const all = sumOf(pools);
     const beyond = all > 0 ? clamp(lookingMore() / all, 0, 1) : 0;
+    // All who lost their job, with those who started since. Who has the money for it goes by what they like, and who lacks it can't however
+    // long they wait. Who has no choice comes without asking for either. Of both, those who haven't started yet are left.
+    const lost = pools.map((pool, g) => pool * beyond + informal[g]!);
+    const needed = lost.map((_, g) => neededOf(g));
+    const must = lost.map((all, g) =>
+      pools[g]! > 0 ? Math.max(0, (all * outOfWorkBy(g).cantWait) / pools[g]! - needed[g]!) : 0,
+    );
+    const choose = lost.map((all, g) => Math.max(0, able * all - (informal[g]! - needed[g]!)));
+    const idle = must.map((one, g) => Math.min(pools[g]! * beyond, one + choose[g]!));
     started = rule.month({
       looking: input.payOfWork!.kinds.looking,
       looking0: input.payOfWork!.kinds.looking0,
       earned: input.ownIncome!.together,
-      could: pools.map(pool => pool * beyond * could),
+      could: idle.map(one => one * could),
+      idle,
+      ...(noChoice && {
+        must: must.map((one, g) => (idle[g]! > 0 ? Math.min(1, one / idle[g]!) : 0)),
+      }),
     });
     return GROUP_IDS.map((id, g) => {
       const more = started!.came[g]! - informal[g]!;
@@ -1301,8 +1356,11 @@ export function beginLabour(input: LabourInput) {
       away.leftWorkforce[g]! -= retiredOld;
       away.ill[g]! -= disabledOld;
       others[g * BINS]! += retiredOld + disabledOld;
-      ledger.add('leftWorkforce', 'noIncome', retiredOld);
-      ledger.add('ill', 'noIncome', disabledOld);
+      // Support reaches them as it does everybody without benefits.
+      ledger.add('leftWorkforce', 'benefits', retiredOld * reached);
+      ledger.add('leftWorkforce', 'noIncome', retiredOld * (1 - reached));
+      ledger.add('ill', 'benefits', disabledOld * reached);
+      ledger.add('ill', 'noIncome', disabledOld * (1 - reached));
       const freed = away.crime[g]! / e.crimeMonths;
       away.leftWorkforce[g]! -= backOnPay + backOnNothing;
       away.ill[g]! -= recovered;
@@ -1833,11 +1891,20 @@ export function beginLabour(input: LabourInput) {
     GROUP_IDS.forEach((_, h) => {
       market.ownEach[h]![month] = input.ownIncome?.now(h) ?? 1;
       market.ownStill[h]![month] = stillOwn[h]!;
+      const by = outOfWorkBy(h);
+      market.benefits[h]![month] = by.benefits;
+      market.support[h]![month] = by.support;
+      market.neither[h]![month] = by.neither;
+      market.cantWait[h]![month] = by.cantWait;
+      market.begun[h]![month] = starting ? informal[h]! : 0;
+      market.needed[h]![month] = neededOf(h);
       market.outOfWork[h]![month] =
         (allBefore() * jobs0[h]!) / working0 +
         sumOf(covered.subarray(h * BINS, (h + 1) * BINS)) +
         sumOf(others.subarray(h * BINS, (h + 1) * BINS));
     });
+    usual.paid[month] = before.benefits + before.support;
+    usual.neither[month] = before.noIncome;
     const stateIncome = sumOf(hiredByState) * statePay;
     labourIncome += stateIncome;
     jobsPart += stateIncome;
@@ -2020,7 +2087,7 @@ export function beginLabour(input: LabourInput) {
     answer,
     loseJobs,
     fillOpenings,
-    market,
+    market: { ...market, usual },
     whoSells: (sector: number): WhoSells | undefined => whoSells?.(sector),
     findWork,
     leaveOrWait,

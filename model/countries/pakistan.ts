@@ -550,7 +550,7 @@ export const pakistan = countryModel({
   companies: {
     debt: by.companies.debt.of(0.1648, 2024),
     bankLoans: estimatedBy(method.bankLoansCompaniesCredit),
-    loanRate: by.companies.loanRate.wbLendingRate.of(0.0867, 2021),
+    loanRate: estimatedBy(method.loanRateUsualGap),
     cash: estimatedBy(method.banksFill),
     profitsOwnedAbroad: by.companies.profitsOwnedAbroad.of(0.0136, 2023, {
       at: 'IMF BOP, debit: D_F5_D4S (direct investment income on equity, with reinvested earnings) + P_F5_D4S (portfolio equity income), 2021, 2022, 2023, 0.0068 of GDP (World Bank NY.GDP.MKTP.CD); over GDP times one minus the labour share (0.5017 of GDP)',

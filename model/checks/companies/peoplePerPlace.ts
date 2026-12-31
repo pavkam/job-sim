@@ -727,6 +727,19 @@ export const peoplePerPlace: readonly Check[] = [
       },
     }),
   check(
+    'recalculated',
+    'agrees',
+    'researcher-1',
+    '2026-12-31',
+    'Read anew at Eurostat and worked out again, with a script of its own',
+  ).of({
+    'AUT BEL BGR DEU DNK ESP EST FIN FRA GRC HRV HUN ISL ITA LVA MKD MLT NLD ROU SRB SVN SWE':
+      every(24),
+    'CYP NOR POL SVK': every(23),
+    'CZE IRL LTU PRT': every(22),
+    LUX: every(15),
+  }),
+  check(
     'range',
     'differs_open',
     'researcher-2',
@@ -775,6 +788,19 @@ export const peoplePerPlace: readonly Check[] = [
       SRB: every(24),
       SVN: 'mfg_food mfg_process mfg_elec_veh transport',
     }),
+  check(
+    'range',
+    'differs_open',
+    'researcher-1',
+    '2026-12-31',
+    '{a} the year before: a few large companies moved, or the survey changed',
+  ).with(['a'], {
+    CYP: { logistics: [7.69], social_care: [1.67], arts_sport: ['2.60'] },
+    GRC: { education: [6.27] },
+    IRL: { real_estate: [2.14] },
+    LVA: { logistics: [5.34] },
+    MKD: { mining: [15.3], health: [3.47] },
+  }),
   check(
     'range',
     'agrees',

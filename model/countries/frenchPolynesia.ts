@@ -1,13 +1,15 @@
 import { countryModel } from '../kit/country';
 import { estimatedBy, withRest } from '../kit/estimate';
-import { joined, words } from '../kit/number';
+import { joined, measured, share, words } from '../kit/number';
 import * as method from '../methods';
-import { stillCurrency } from '../money/currency';
+import { peggedCurrency } from '../money/currency';
 import * as note from '../notes';
 import * as by from '../series';
+import * as from from '../sources';
 import * as table from '../tables';
 import { normalTaxation } from '../taxation/normal';
 import { worldSupply } from '../work/supply';
+import { euro } from '../money/euro';
 
 export const frenchPolynesia = countryModel({
   name: 'French Polynesia',
@@ -173,7 +175,25 @@ export const frenchPolynesia = countryModel({
 
   // Money and banks
 
-  currency: stillCurrency({ name: 'CFP franc', bank: {} }),
+  currency: peggedCurrency({
+    name: 'CFP franc',
+    to: euro,
+    bank: {
+      rate: measured(
+        share(0.0275),
+        from.ieomRates.at(
+          '“2,75 % Taux de la facilité de dépôt”',
+          2026,
+          'What the French institute for the Pacific pays banks on money left overnight, since 24 December 2026',
+        ),
+      ),
+    },
+    seen: from.ieom60Years.at(
+      '“Backed by its fixed peg to the euro”',
+      2026,
+      'The French institute for the Pacific issues this franc for New Caledonia, French Polynesia and Wallis and Futuna',
+    ),
+  }),
 
   banks: {
     capital: estimatedBy(method.banksFill),

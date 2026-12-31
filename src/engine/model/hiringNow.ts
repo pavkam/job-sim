@@ -10,6 +10,7 @@ import { clamp } from './numbers';
 import { customersOfPlaces } from './customersOfPlaces';
 import type { OwnIncome } from './ownIncome';
 import { staffingOf, waitingFor, type Staffing } from './staffing';
+import { alsoGone, type StateStaff } from './stateStaff';
 
 const GROUPS = GROUP_IDS.length;
 
@@ -49,6 +50,8 @@ export interface HiringSetup {
   readonly refills?: ((sector: number) => Refills | undefined) | undefined;
   /** How many jobs follow 1% less sales (jobsPerSalesOf in rules.ts). */
   readonly jobsPerSales: (sector: number, monthsDown: number) => number;
+  /** What the state's own staff makes less since it buys less (stateStaff.ts). */
+  readonly stateStaff?: StateStaff | undefined;
   readonly months: number;
 }
 
@@ -128,6 +131,10 @@ export function beginHiringNow(setup: HiringSetup) {
     return (staffLeft * (1 - kind.withDoors) * (waiting - missing)) / now.canMake;
   }
 
+  /** What the state's own staff makes less. Where others buy more at the same time, people change places within the kind. */
+  const ofState = (s: number, more: number): number =>
+    Math.min(setup.stateStaff?.less(s) ?? 0, Math.max(0, -more));
+
   return {
     staff,
     serving,
@@ -203,7 +210,8 @@ export function beginHiringNow(setup: HiringSetup) {
           wanted[s] =
             more > 0 && pays[s] && now
               ? (people[s]! * left[s * GROUPS + g]! * waiting) / now.canMake
-              : people[s]! * follow[s]! * more * perJob;
+              : people[s]! * follow[s]! * more * perJob -
+                people[s]! * alsoGone(follow[s]!, ofState(s, more)) * perJob;
         }
         all += wanted[s]!;
         if (doors) {

@@ -1,6 +1,6 @@
 import { countryModel } from '../kit/country';
 import { estimatedBy, withRest } from '../kit/estimate';
-import { joined, words } from '../kit/number';
+import { joined, measured, share, words } from '../kit/number';
 import * as method from '../methods';
 import { peggedCurrency } from '../money/currency';
 import * as note from '../notes';
@@ -289,6 +289,15 @@ export const nepal = countryModel({
     inflationThisYear: by.money.inflationThisYear.of(0.03102, 2026, {
       note: 'From December to December: 5.1%',
     }),
+    aim: measured(
+      share({ promise: 1 }),
+      from.nrbFramework.at(
+        '“The intermediate target, the pegged exchange rate, also effectively anchors the belief of the public”',
+        2026,
+        'Held against the Indian rupee',
+      ),
+      method.moneyAim,
+    ),
   },
 
   banks: {
@@ -491,7 +500,7 @@ export const nepal = countryModel({
   companies: {
     debt: by.companies.debt.of(0.5798, 2024),
     bankLoans: estimatedBy(method.bankLoansCompaniesCredit),
-    loanRate: estimatedBy(method.banksFill),
+    loanRate: estimatedBy(method.loanRateUsualGap),
     cash: estimatedBy(method.banksFill),
     profitsOwnedAbroad: by.companies.profitsOwnedAbroad.of(0.0062, 2023, {
       at: 'IMF BOP, debit: D_F5_D4S (direct investment income on equity, with reinvested earnings) + P_F5_D4S (portfolio equity income), 2021, 2022, 2023, 0.0032 of GDP (World Bank NY.GDP.MKTP.CD); over GDP times one minus the labour share (0.5106 of GDP)',

@@ -169,6 +169,23 @@ describe('common sense', () => {
     expect(share(1)).toBe(0);
   });
 
+  /** Published rates of 2025. The World Bank's number is what banks ask of customers that they trust, and it isn't defined alike everywhere. */
+  const LENT_BELOW = {
+    BGD: 'Loans at 8.6% in 2025, the central bank’s rate at 9.5%.',
+    BLZ: 'Loans at 8.5% in 2025, the central bank’s rate at 11%.',
+    BOL: 'Loans at 10.2% in 2025. The central bank’s rate of 14% is of November 2026.',
+    MDA: 'Loans at 8.99% in 2025. The central bank’s rate of 9% is of October 2026.',
+    NGA: 'Loans at 18.4% in 2025, the central bank’s rate at 27%.',
+  };
+  // Türkiye's companies borrowed at 9% when its central bank asked 36%: the middle of similar countries knows nothing of a high rate.
+  test('companies never pay less for a loan than banks pay the central bank', () => {
+    const central = sharesOf('policy_rate');
+    const loans = [...sharesOf('lending_rate_companies')].filter(([iso3]) => central.has(iso3));
+    const below = loans.filter(([iso3, rate]) => rate.get('')! < central.get(iso3)!.get('')!);
+    expect(loans.length).toBeGreaterThan(150);
+    expect(below.map(([iso3]) => iso3).sort()).toEqual(Object.keys(LENT_BELOW));
+  });
+
   test('farmers never make more of GDP than farming adds', () => {
     const over = [...makes].filter(([iso3, shares]) => {
       const all = [...(adds.get(iso3)?.values() ?? [])].reduce((a, b) => a + b, 0);

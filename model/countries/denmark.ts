@@ -371,6 +371,15 @@ export const denmark = countryModel({
     inflationThisYear: by.money.inflationThisYear.of(0.0175, 2026, {
       note: 'From December to December: 2.5%',
     }),
+    aim: measured(
+      share({ promise: 1 }),
+      from.dnbFixed.at(
+        '“enables Danmarks Nationalbank to keep the krone exchange rate fixed against the euro”',
+        2026,
+        'It buys and sells kroner and moves its own rate to keep it there',
+      ),
+      method.moneyAim,
+    ),
   },
 
   banks: {
@@ -604,7 +613,7 @@ export const denmark = countryModel({
     bankLoans: by.companies.bankLoans.of(0.524, 2025, {
       at: 'ECB BSI.M.DK.N.A.A20.A.1.U6.2240.Z01.E, loans to companies by banks, December 2025, over GDP (Eurostat nama_10_gdp, B1GQ, CP_MEUR)',
     }),
-    loanRate: estimatedBy(method.banksFill),
+    loanRate: estimatedBy(method.loanRateUsualGap),
     cash: by.companies.cash.eurostatFinAccounts.of(0.2333, 2024),
     profitsOwnedAbroad: by.companies.profitsOwnedAbroad.of(0.0976, 2023, {
       at: 'IMF BOP, debit: D_F5_D4S (direct investment income on equity, with reinvested earnings) + P_F5_D4S (portfolio equity income), 2021, 2022, 2023, 0.0428 of GDP (World Bank NY.GDP.MKTP.CD); over GDP times one minus the labour share (0.4383 of GDP)',

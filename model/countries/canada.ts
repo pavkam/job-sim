@@ -575,7 +575,7 @@ export const canada = countryModel({
     debt: by.companies.debt.of(1.1803, 2024),
     bankLoans: estimatedBy(method.bankLoansCompaniesPart),
     bankLoansOfSmall: by.companies.bankLoansOfSmall.of(0.0965, 2025),
-    loanRate: by.companies.loanRate.wbLendingRate.of(0.027, 2017),
+    loanRate: estimatedBy(method.loanRateOwnGap),
     cash: by.companies.cash.oecdFinBs.of(0.2978, 2025),
     profitsOwnedAbroad: by.companies.profitsOwnedAbroad.of(0.0792, 2023, {
       at: 'IMF BOP, debit: D_F5_D4S (direct investment income on equity, with reinvested earnings) + P_F5_D4S (portfolio equity income), 2021, 2022, 2023, 0.0327 of GDP (World Bank NY.GDP.MKTP.CD); over GDP times one minus the labour share (0.413 of GDP)',

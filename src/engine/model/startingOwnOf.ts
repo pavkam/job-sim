@@ -2,7 +2,8 @@
  * Starting for want of a job in a country, from its own facts: what a start costs by kind of business, what people earn there and what jobs
  * pay. startingOwn.ts holds the rule, labour.ts moves the people. Design: docs/model/own-business.md, "The tie-in".
  */
-import { factOf, GROUP_IDS, type Country } from '../../contract';
+import { factOf, GROUP_IDS, type Country, type Occupation } from '../../contract';
+import { cantWaitHere, cantWaitLacks, type CantWait, type WhoCantWait } from './cantWait';
 import { sumOf } from './numbers';
 import type { OwnIncome } from './ownIncome';
 import type { SectorStart } from './start';
@@ -20,36 +21,51 @@ export interface StartingEnd {
   readonly shared: Shared;
   /** What it is worth to be one's own master, as jobs get worse. In dollars without it. */
   readonly taste?: Taste;
+  /** How far apart people are in what it is worth to them to be their own master, a part of what a job pays. 0 where all are alike. */
+  readonly spread: number;
+  /** Who can't wait for a job comes whatever they like: whom neither benefits nor support reach (cantWait.ts). Without it all go by what they like. */
+  readonly noChoice?: WhoCantWait;
 }
 
 export interface StartingHere {
+  /** Absent where all go by what they like. */
+  readonly noChoice?: CantWait | undefined;
   readonly rule: Starting;
-  /** Of those without a job, the part that has the thought and the money in a month. */
+  /** Of those who lost their job, the part that has the money for a start. Who lacks it this month lacks it next month too. */
+  readonly able: number;
+  /** Of them, the part that has the thought in a month. */
   readonly could: number;
 }
 
 /** What a country lacks for it. */
-export const startingLacks = (country: Country, ids: readonly string[]): readonly string[] => [
+export const startingLacks = (
+  country: Country,
+  ids: readonly string[],
+  who?: WhoCantWait,
+): readonly string[] => [
   ...(ids.some(id => factOf(country, 'own_business_start_money', id))
     ? []
     : ['own_business_start_money']),
   ...(factOf(country, 'households_short_of_money') ? [] : ['households_short_of_money']),
+  ...(who ? cantWaitLacks(country, who) : []),
 ];
 
 /** Undefined where the country lacks a fact for it. Nobody starts in a kind of business for which nobody knows what a start costs. */
 export function startingHere(setup: {
   readonly country: Country;
   readonly ids: readonly string[];
-  readonly sectors: Pick<SectorStart, 'pay'>;
+  readonly occupations: readonly Occupation[];
+  readonly sectors: Pick<SectorStart, 'pay' | 'jobs'>;
   readonly ownIncome: OwnIncome;
   /** The return that people ask for, a share a month, and the chance a month to find a job in normal times. */
   readonly asked: number;
   readonly finding: number;
   readonly end: StartingEnd;
 }): StartingHere | undefined {
-  const { country, ids, sectors, ownIncome, asked, finding, end } = setup;
+  const { country, ids, occupations, sectors, ownIncome, asked, finding, end } = setup;
   const short = factOf(country, 'households_short_of_money')?.value;
-  if (short === undefined || startingLacks(country, ids).length > 0) {
+  const noChoice = end.noChoice && cantWaitHere(country, occupations, end.noChoice);
+  if (short === undefined || startingLacks(country, ids, end.noChoice).length > 0) {
     return undefined;
   }
   const nobody = GROUP_IDS.map(() => 0);
@@ -64,9 +80,18 @@ export function startingHere(setup: {
       places: kind && kind.sells > 0 ? (1 - kind.sells) / kind.sells : 0,
     };
   });
-  const { differ, finds, stops } = end;
+  const { differ, finds, stops, spread } = end;
+  const alone = GROUP_IDS.map((_, g) => {
+    const all = sumOf(ids.map((_id, s) => sectors.jobs[s * GROUP_IDS.length + g]!));
+    return all > 0 ? sumOf(kinds.map(({ people }) => people[g]!)) / all : 0;
+  });
   return {
-    rule: beginStarting({ differ, finds, stops, asked }, end.shared, kinds, end.taste),
-    could: (1 - short) * (end.could === 'all at once' ? 1 : finding),
+    rule: beginStarting({ differ, finds, stops, asked }, end.shared, kinds, end.taste, {
+      spread,
+      alone,
+    }),
+    able: 1 - short,
+    could: end.could === 'all at once' ? 1 : finding,
+    noChoice,
   };
 }

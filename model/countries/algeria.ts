@@ -308,6 +308,15 @@ export const algeria = countryModel({
     inflationThisYear: by.money.inflationThisYear.of(0.06177, 2026, {
       note: note.inflationThisYear8,
     }),
+    lawfulAim: measured(
+      share({ prices: 1 }),
+      from.algeriaMission.at(
+        '“a pour mission de veiller à la stabilité des prix en tant qu’objectif de la politique monétaire”',
+        2026,
+        'In the words of the bank. We have not read its law',
+      ),
+      method.bankLaws,
+    ),
   },
 
   banks: {

@@ -614,7 +614,7 @@ export const sweden = countryModel({
     bankLoansOfSmall: by.companies.bankLoansOfSmall.of(0.2806, 2024, {
       note: 'Each country says for itself what a small or medium-sized company is, some by staff or sales, some by the size of the loan. So countries can’t be held against each other. Counted in another way since 2022',
     }),
-    loanRate: estimatedBy(method.banksFill),
+    loanRate: estimatedBy(method.loanRateUsualGap),
     cash: by.companies.cash.eurostatFinAccounts.of(0.2849, 2024),
     profitsOwnedAbroad: by.companies.profitsOwnedAbroad.of(0.1351, 2023, {
       at: 'IMF BOP, debit: D_F5_D4S (direct investment income on equity, with reinvested earnings) + P_F5_D4S (portfolio equity income), 2021, 2022, 2023, 0.0626 of GDP (World Bank NY.GDP.MKTP.CD); over GDP times one minus the labour share (0.4631 of GDP)',

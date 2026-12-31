@@ -234,6 +234,7 @@ export const republicOfTheCongo = countryModel({
     inflationThisYear: by.money.inflationThisYear.of(0.04, 2026, {
       note: 'From December to December: 4.3%',
     }),
+    aim: by.money.aim.bdfFrancs.of({ law: 1 }, 2026),
   },
 
   banks: {
@@ -375,7 +376,7 @@ export const republicOfTheCongo = countryModel({
   companies: {
     debt: by.companies.debt.of(0.0981, 2023),
     bankLoans: estimatedBy(method.bankLoansCompaniesCredit),
-    loanRate: estimatedBy(method.banksFill),
+    loanRate: estimatedBy(method.loanRateUsualGap),
     cash: estimatedBy(method.banksFill),
     profitsOwnedAbroad: estimatedBy(method.profitOwnedAbroadFill),
     profitsFromAbroad: estimatedBy(method.profitReceivedAbroadFill),

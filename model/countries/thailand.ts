@@ -336,6 +336,15 @@ export const thailand = countryModel({
     inflationThisYear: by.money.inflationThisYear.of(0.02127, 2026, {
       note: note.inflationThisYear5,
     }),
+    aim: measured(
+      share({ calm: 1 }),
+      from.botFx.at(
+        '“the BOT may intervene in the foreign exchange market when the baht experiences excessive volatility”',
+        2026,
+        'It names no rate that it aims at',
+      ),
+      method.moneyAim,
+    ),
     heldDown: by.money.heldDown.imfInterventionsMoneyHeldDown.of({ no: 1 }, 2022, {
       note: 'Its rate was near zero from 2020-05 to 2022-07. It bought -0.3% of GDP a year',
     }),

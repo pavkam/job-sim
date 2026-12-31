@@ -479,6 +479,14 @@ export const taiwanPayByOccupation = source({
   read: '2026-12-31',
   licence: 'Open Government Data License, version 1.0 (Taiwan): free to use with attribution',
 });
+export const tajikistanGoal = source({
+  id: 'tajikistan_goal',
+  title: 'Objective of monetary policy',
+  publisher: 'National Bank of Tajikistan',
+  url: 'https://nbt.tj/en/monetary_policy/maksad.php',
+  read: '2026-12-31',
+  licence: 'quoted for single findings, single sentences of an official text',
+});
 export const gbrCharter = source({
   id: 'gbr_charter',
   title: 'Charter for Budget Responsibility, February 2026',
@@ -486,6 +494,14 @@ export const gbrCharter = source({
   url: 'https://assets.publishing.service.gov.uk/media/699c2194d2b9c6ec5b6fbb7d/260220_-_Updated_Charter_-_February_2026.pdf',
   read: '2026-12-30',
   licence: 'quoted for single figures from a law or an official report',
+});
+export const gbrEarlyYears = source({
+  id: 'gbr_early_years',
+  title: 'Early years qualification requirements and standards, July 2026',
+  publisher: 'Department for Education, United Kingdom',
+  url: 'https://assets.publishing.service.gov.uk/media/6a4bc9cbc5aa1b17abab40b5/Early_years_qualification_requirements_and_standards_document_July26.pdf',
+  read: '2026-12-31',
+  licence: 'quoted for single findings from a law or an official text',
 });
 export const gbrMedicalAct = source({
   id: 'gbr_medical_act',
@@ -592,6 +608,14 @@ export const eccb2026 = source({
   url: 'https://cdn.eccb-centralbank.org/documents/2026-09-02-17-49-15-New-ECCU-EFR-June-2026-Antigua-and-Barbuda-2.PDF',
   read: '2026-12-30',
   licence: 'quoted for single figures from a law or an official report',
+});
+export const eccbPeg = source({
+  id: 'eccb_peg',
+  title: 'The ECCB observes 41st year of EC dollar peg to US dollar',
+  publisher: 'Eastern Caribbean Central Bank',
+  url: 'https://www.eccb-centralbank.org/news/the-eccb-observes-41st-year-of-ec-dollar-peg-to-us-dollar',
+  read: '2026-12-31',
+  licence: 'quoted for single findings, one sentence of an official text',
 });
 export const usaDebtLimit = source({
   id: 'usa_debt_limit',
@@ -1231,6 +1255,15 @@ export const hrsdEos = source({
   read: '2026-12-29',
   licence: 'quoted for figures; official Saudi texts, source named',
 });
+export const hseEducation2025 = source({
+  id: 'hse_education_2025',
+  title:
+    'Indicators of Education in the Russian Federation 2025 (in Russian), tables 8.1.1, 8.2.1, 8.3.1 and 8.4.1',
+  publisher: 'HSE University, Institute for Statistical Studies and Economics of Knowledge',
+  url: 'https://issek.hse.ru/mirror/pubs/share/1023576805.pdf',
+  read: '2026-12-31',
+  licence: 'quoted for a few national figures; reprint is allowed with a reference',
+});
 export const sauSil2024 = source({
   id: 'sau_sil_2024',
   title: 'Social Insurance Law of 2024 with its decree, English translation',
@@ -1246,6 +1279,14 @@ export const samaFsr2026 = source({
   url: 'https://sama.gov.sa/en-US/Publications/FinanceReports/Financial%20Stability%20Report/Financial_Stability_Report_2026_EN.pdf',
   read: '2026-12-29',
   licence: 'quoted for figures; central bank publication, source named',
+});
+export const samaPeg = source({
+  id: 'sama_peg',
+  title: 'SAMA affirms commitment to exchange rate policy',
+  publisher: 'Saudi Central Bank',
+  url: 'https://sama.gov.sa/en-US/MediaCenter/News/Pages/news-557.aspx',
+  read: '2026-12-31',
+  licence: 'quoted for single findings, one sentence of an official text',
 });
 export const mofQ32026 = source({
   id: 'mof_q3_2026',
@@ -1288,6 +1329,14 @@ export const ngaTeacherStandards = source({
   read: '2026-12-31',
   licence: 'quoted for single figures from a law or an official report',
 });
+export const nigeriaBankLaw = source({
+  id: 'nigeria_bank_law',
+  title: 'Central Bank of Nigeria Act, 2007',
+  publisher: 'Central Bank of Nigeria',
+  url: 'https://www.cbn.gov.ng/out/publications/bsd/2007/cbnact.pdf',
+  read: '2026-12-31',
+  licence: 'quoted for single findings, single sentences of an official text',
+});
 export const nbsGhsW5 = source({
   id: 'nbs_ghs_w5',
   title: 'General Household Survey, panel wave 5 (2023/2024), survey report',
@@ -1304,6 +1353,15 @@ export const nbsLfs2024q2 = source({
   read: '2026-12-29',
   licence: 'quoted for figures; official Nigerian statistics, source named',
 });
+export const nbsYearbookSchools = source({
+  id: 'nbs_yearbook_schools',
+  title:
+    'China Statistical Yearbook 2025, tables 21-1 and 21-3: schools and their staff in 2024, all and non-government',
+  publisher: 'National Bureau of Statistics of China',
+  url: 'https://www.stats.gov.cn/sj/ndsj/2025/indexeh.htm',
+  read: '2026-12-31',
+  licence: 'quoted for a few national figures; the publisher keeps all rights',
+});
 export const lagosTenancy2011 = source({
   id: 'lagos_tenancy_2011',
   title: 'The new chaotic tenancy laws of Lagos State (on the Lagos State Tenancy Law 2011)',
@@ -1311,6 +1369,14 @@ export const lagosTenancy2011 = source({
   url: 'https://s3.amazonaws.com/documents.jdsupra.com/1e0873ca-430e-4db2-b136-92543387c681.pdf',
   read: '2026-12-29',
   licence: 'quoted for facts; law firm article quoting the law, source named',
+});
+export const laosGoal2026 = source({
+  id: 'laos_goal_2026',
+  title: 'Bank of the Lao PDR: five measures to keep inflation below 7 percent, July 2026',
+  publisher: 'Lao News Agency',
+  url: 'https://kpl.gov.la/detail.aspx?id=102019',
+  read: '2026-12-31',
+  licence: 'quoted for single findings, single sentences of an official text',
 });
 export const nairametricsTrade2025 = source({
   id: 'nairametrics_trade_2025',
@@ -1345,6 +1411,14 @@ export const cbnEr2025 = source({
   url: 'https://www.cbn.gov.ng/Out/2026/RSD/Fourth%20Quarter%20Economic%20Report%202025.pdf',
   read: '2026-12-29',
   licence: 'quoted for figures; central bank publication, source named',
+});
+export const cboPeg = source({
+  id: 'cbo_peg',
+  title: 'The fixed peg of the RO to the US dollar',
+  publisher: 'Central Bank of Oman',
+  url: 'https://cbo.gov.om/Pages/FixedPeg.aspx',
+  read: '2026-12-31',
+  licence: 'quoted for single findings, one sentence of an official text',
 });
 export const cbrStability20261 = source({
   id: 'cbr_stability_2026_1',
@@ -2270,6 +2344,15 @@ export const censusSbps = source({
   read: '2026-12-30',
   licence: 'Public domain (US government)',
 });
+export const censusSipp2024 = source({
+  id: 'census_sipp_2024',
+  title:
+    'Survey of Income and Program Participation, public use files of 2023 and 2024, about the years 2022 and 2023',
+  publisher: 'U.S. Census Bureau',
+  url: 'https://www.census.gov/programs-surveys/sipp/data/datasets/2024-data/2024.html',
+  read: '2026-12-31',
+  licence: 'Public domain (US government work)',
+});
 export const jpmcBufferDays = source({
   id: 'jpmc_buffer_days',
   title: 'Cash is King: Flows, Balances, and Buffer Days, 2016, PDF p. 17',
@@ -2277,6 +2360,14 @@ export const jpmcBufferDays = source({
   url: 'https://impact.jpmorganchase.com/content/dam/jpmc/jpmorgan-chase-and-co/documents/jpmc-institute-small-business-report.pdf',
   read: '2026-12-30',
   licence: 'All rights reserved. Single findings quoted, no table taken',
+});
+export const jpnCareCourse = source({
+  id: 'jpn_care_course',
+  title: 'The basic course on caring for people with dementia, in Japanese',
+  publisher: 'Ishikawa Labour Bureau, Ministry of Health, Labour and Welfare of Japan',
+  url: 'https://jsite.mhlw.go.jp/ishikawa-roudoukyoku/content/contents/001790771.pdf',
+  read: '2026-12-31',
+  licence: 'quoted for single findings from a law or an official text',
 });
 export const jpnNurseLaw = source({
   id: 'jpn_nurse_law',
@@ -2583,6 +2674,14 @@ export const bogAr2025 = source({
   read: '2026-12-29',
   licence: 'quoted for figures; Bank of Ghana',
 });
+export const boiFx = source({
+  id: 'boi_fx',
+  title: 'Activity in the foreign exchange market',
+  publisher: 'Bank of Israel',
+  url: 'https://boi.org.il/en/economic-roles/financial-markets/monetary-instruments/activity-in-the-foreign-exchange-market/',
+  read: '2026-12-31',
+  licence: 'quoted for single findings, one sentence of an official text',
+});
 export const eitiGhaAsm2020 = source({
   id: 'eiti_gha_asm_2020',
   title: 'Ghana EITI technical report on the artisanal and small-scale mining sector (2020)',
@@ -2730,6 +2829,22 @@ export const botMonetaryPolicy = source({
   read: '2026-12-29',
   licence: 'quoted for figures; the publisher keeps its rights',
 });
+export const botReport202610 = source({
+  id: 'bot_report_2026_10',
+  title: 'Monetary policy report, October 2026',
+  publisher: 'Bank of Tanzania',
+  url: 'https://www.bot.go.tz/Publications/Regular/Monetary%20policy%20report/en/2026101312511941.pdf',
+  read: '2026-12-31',
+  licence: 'quoted for a single finding, one sentence of an official text',
+});
+export const bouStatement202611 = source({
+  id: 'bou_statement_2026_11',
+  title: 'Monetary policy statement for November 2026',
+  publisher: 'Bank of Uganda',
+  url: 'https://bou.or.ug/uploads/MPS_November_2026_e6a59d9364.pdf',
+  read: '2026-12-31',
+  licence: 'quoted for a single finding, one sentence of an official text',
+});
 export const blsCpsAat11b2025 = source({
   id: 'bls_cps_aat11b_2025',
   title: 'Employed people by detailed occupation and age, 2025 annual averages (CPS table 11b)',
@@ -2762,6 +2877,14 @@ export const nyfedHhdc2025q4 = source({
   url: 'https://www.newyorkfed.org/medialibrary/interactives/householdcredit/data/pdf/hhdc_2025q4.pdf',
   read: '2026-12-29',
   licence: 'quoted for figures; the publisher keeps its rights',
+});
+export const nyfedPuertoRico = source({
+  id: 'nyfed_puerto_rico',
+  title: 'Our commitment to Puerto Rico',
+  publisher: 'Federal Reserve Bank of New York',
+  url: 'https://www.newyorkfed.org/regional/puertorico',
+  read: '2026-12-31',
+  licence: 'quoted for single findings, one sentence of an official text',
 });
 export const nzTradeAgreements = source({
   id: 'nz_trade_agreements',
@@ -3020,6 +3143,15 @@ export const twCbcExternalDebt = source({
   read: '2026-12-30',
   licence: 'quoted for a single figure; the publisher keeps all rights',
 });
+export const udise2024 = source({
+  id: 'udise_2024',
+  title:
+    'UDISE+ 2024-25, tables 4.2, 4.3 and 4.20: teachers and other staff of schools by management',
+  publisher: 'Ministry of Education, India',
+  url: 'https://dashboard.udiseplus.gov.in/report-new-v.6-demo2025/static/media/UDISE%2B2024_25_Booklet_existing.118ba29d4773e6372f72.pdf',
+  read: '2026-12-31',
+  licence: 'quoted for a few national figures; the publisher keeps all rights',
+});
 export const usFedZ1 = source({
   id: 'us_fed_z1',
   title: 'Financial Accounts of the United States, holders of Treasury and municipal securities',
@@ -3059,6 +3191,14 @@ export const cbuFsr2025 = source({
   url: 'https://cbu.uz/upload/medialibrary/f5f/iqjyfmdh69h9yaojzm1dd16q7dyxeh0q/Financial-Stability-Report-for-2025.pdf',
   read: '2026-12-30',
   licence: 'quoted for single figures; the central bank keeps all rights',
+});
+export const cbuaeFramework = source({
+  id: 'cbuae_framework',
+  title: 'About the framework',
+  publisher: 'Central Bank of the United Arab Emirates',
+  url: 'https://centralbank.ae/en/our-operations/monetary-policy-and-domestic-markets/about-the-framework/',
+  read: '2026-12-31',
+  licence: 'quoted for single findings, one sentence of an official text',
 });
 export const nbkBankLoans = source({
   id: 'nbk_bank_loans',
@@ -3215,6 +3355,14 @@ export const kwtDecree2026B = source({
   read: '2026-12-30',
   licence: 'quoted for single sentences; the publisher keeps the copyright',
 });
+export const kyrgyzReport2025 = source({
+  id: 'kyrgyz_report_2025',
+  title: 'Annual report for 2025',
+  publisher: 'National Bank of the Kyrgyz Republic',
+  url: 'https://www.nbkr.kg/DOC/30062026/000000000067469.pdf',
+  read: '2026-12-31',
+  licence: 'quoted for single findings, single sentences of an official text',
+});
 export const sofaz2025 = source({
   id: 'sofaz_2025',
   title: 'Revenue and expenditure statement for January to December 2025',
@@ -3248,6 +3396,14 @@ export const kazTransfers = source({
   url: 'https://kz.kursiv.media/en/2026-04-15/engk-yeri-the-transfer-trap-why-high-oil-prices-arent-saving-kazakhstans-wealth-fund/',
   read: '2026-12-30',
   licence: 'quoted for single sentences; the publisher keeps the copyright',
+});
+export const kenCarePolicy = source({
+  id: 'ken_care_policy',
+  title: 'National Care Policy, 2025',
+  publisher: 'State Department for Gender Affairs of Kenya, read at UN Women',
+  url: 'https://africa.unwomen.org/sites/default/files/2026-04/national_care_policy-_reviewed_master_final_version_0.pdf',
+  read: '2026-12-31',
+  licence: 'quoted for single findings from a law or an official text',
 });
 export const kenMedicalCollege = source({
   id: 'ken_medical_college',
@@ -3872,6 +4028,14 @@ export const cbTargetZmb = source({
   read: '2026-12-29',
   licence: 'quoted for a single figure; the central bank keeps all rights',
 });
+export const cbbPolicy = source({
+  id: 'cbb_policy',
+  title: 'Monetary policy',
+  publisher: 'Central Bank of Bahrain',
+  url: 'https://www.cbb.gov.bh/monetary-policy/',
+  read: '2026-12-31',
+  licence: 'quoted for single findings, one sentence of an official text',
+});
 export const ecbPage = source({
   id: 'cb_target_emu',
   title: 'Inflation target of the European Central Bank',
@@ -3946,6 +4110,14 @@ export const norwayPetroleumRevenue = source({
   url: 'https://www.norskpetroleum.no/en/economy/governments-revenues/',
   read: '2026-12-30',
   licence: 'quoted for figures',
+});
+export const nrbFramework = source({
+  id: 'nrb_framework',
+  title: 'Monetary policy framework and transmission channels',
+  publisher: 'Nepal Rastra Bank',
+  url: 'https://www.nrb.org.np/monetary-policy-framework-and-transmission-channels/',
+  read: '2026-12-31',
+  licence: 'quoted for single findings, one sentence of an official text',
 });
 export const dipresIfp2024q4 = source({
   id: 'dipres_ifp_2024q4',
@@ -4121,6 +4293,30 @@ export const cbbRate2026 = source({
   url: 'https://www.zawya.com/en/press-release/cbb-raises-overnight-deposit-interest-rate-by-25-basis-points-2901019',
   read: '2026-12-30',
   licence: 'quoted for a single figure; the publisher keeps all rights',
+});
+export const cbbarbadosPeg = source({
+  id: 'cbbarbados_peg',
+  title: 'The what, why, and how of maintaining Barbados’ exchange rate',
+  publisher: 'Central Bank of Barbados',
+  url: 'https://centralbank.org.bb/news/general-press-release/the-what-why-and-how-of-maintaining-barbados-exchange-rate',
+  read: '2026-12-31',
+  licence: 'quoted for single findings, one sentence of an official text',
+});
+export const cbbhBoard = source({
+  id: 'cbbh_board',
+  title: 'Statement on the currency board',
+  publisher: 'Central Bank of Bosnia and Herzegovina',
+  url: 'https://cbbh.ba/press/ShowNews/1385?lang=en',
+  read: '2026-12-31',
+  licence: 'quoted for single findings, one sentence of an official text',
+});
+export const cbcReport2025 = source({
+  id: 'cbc_report_2025',
+  title: 'Annual report 2025: foreign exchange management',
+  publisher: 'Central Bank of the Republic of China (Taiwan)',
+  url: 'https://www.cbc.gov.tw/dl-225846-905d3e594a524e47987afb5abb5bf0ee.html',
+  read: '2026-12-31',
+  licence: 'quoted for single findings, one sentence of an official text',
 });
 export const imfErAnchor = source({
   id: 'imf_er_anchor',
@@ -4331,6 +4527,14 @@ export const louie2025 = source({
   read: '2026-12-30',
   licence: 'quoted for findings; the authors keep all rights',
 });
+export const macaoLink = source({
+  id: 'macao_link',
+  title: 'Announcement of the Monetary Authority of Macao, 15 December 2022',
+  publisher: 'Government of Macao',
+  url: 'https://www.gov.mo/en/news/289146/',
+  read: '2026-12-31',
+  licence: 'quoted for single findings, one sentence of an official text',
+});
 export const adams2023 = source({
   id: 'adams_2023',
   title:
@@ -4472,6 +4676,14 @@ export const bcbScrData = source({
   licence:
     'Open Database License (ODbL) 1.0. For Brazil alone: no figure for another country is made from it',
 });
+export const bceaoNote2021 = source({
+  id: 'bceao_note_2021',
+  title: 'Information note no. 67, third quarter of 2021, in French',
+  publisher: 'Central Bank of West African States',
+  url: 'https://www.bceao.int/sites/default/files/2024-03/Note_d_information_n%C2%B067_septembre_2021.pdf',
+  read: '2026-12-31',
+  licence: 'quoted for a single figure; the publisher keeps all rights',
+});
 export const bcbCreditNote202610 = source({
   id: 'bcb_credit_note_2026_10',
   title: 'Note to the press on money and credit, 27 November 2026',
@@ -4488,6 +4700,14 @@ export const tcmbFsr20262 = source({
   read: '2026-12-30',
   licence:
     'quoted for single figures with the source named, as its terms allow; not for business use',
+});
+export const tcmbPolicy = source({
+  id: 'tcmb_policy',
+  title: 'Exchange rate policy',
+  publisher: 'Central Bank of the Republic of Türkiye',
+  url: 'https://tcmb.gov.tr/wps/wcm/connect/EN/TCMB+EN/Main+Menu/Core+Functions/Exchange+Rate+Policy',
+  read: '2026-12-31',
+  licence: 'quoted for single findings, one sentence of an official text',
 });
 export const turDecree32 = source({
   id: 'tur_decree_32',
@@ -4722,6 +4942,23 @@ export const nbkNationalFund = source({
   read: '2026-12-30',
   licence: 'quoted for single figures; no terms found on its site',
 });
+export const nbsCensus2023Services = source({
+  id: 'nbs_census_2023_services',
+  title:
+    'Communiqué of the Fifth National Economic Census (No. 5): education, health and social services',
+  publisher: 'National Bureau of Statistics of China',
+  url: 'https://www.stats.gov.cn/english/PressRelease/202412/t20241226_1957896.html',
+  read: '2026-12-31',
+  licence: 'quoted for a few national figures; the publisher keeps all rights',
+});
+export const nbsCensus2023Units = source({
+  id: 'nbs_census_2023_units',
+  title: 'Communiqué of the Fifth National Economic Census (No. 2): units and persons employed',
+  publisher: 'National Bureau of Statistics of China',
+  url: 'https://www.stats.gov.cn/english/PressRelease/202412/t20241226_1957902.html',
+  read: '2026-12-31',
+  licence: 'quoted for a few national figures; the publisher keeps all rights',
+});
 export const sofazFigures = source({
   id: 'sofaz_figures',
   title: 'Recent figures',
@@ -4729,6 +4966,14 @@ export const sofazFigures = source({
   url: 'https://oilfund.az/en/report-and-statistics/recent-figures',
   read: '2026-12-30',
   licence: 'quoted for single figures; the fund keeps the copyright',
+});
+export const solomonStance2026 = source({
+  id: 'solomon_stance_2026',
+  title: 'Speech of the governor of the Central Bank of Solomon Islands on monetary policy in 2026',
+  publisher: 'Bank for International Settlements',
+  url: 'https://www.bis.org/speeches/20260312-2026-monetary-policy-stance',
+  read: '2026-12-31',
+  licence: 'quoted for single findings, single sentences of an official text',
 });
 export const ssbLoanRates = source({
   id: 'ssb_loan_rates',
@@ -4756,6 +5001,22 @@ export const bobAr2025 = source({
   read: '2026-12-30',
   licence:
     'quoted for single figures; its site allows short extracts and non-commercial use with the source named',
+});
+export const bobCrawl = source({
+  id: 'bob_crawl',
+  title: 'Current exchange rate framework',
+  publisher: 'Bank of Botswana',
+  url: 'https://www.bankofbotswana.bw/content/current-exchange-rate-framework',
+  read: '2026-12-31',
+  licence: 'quoted for single findings, one sentence of an official text',
+});
+export const bobReview202608 = source({
+  id: 'bob_review_2026_08',
+  title: 'Press release on monetary policy, August 2026',
+  publisher: 'Bank of Botswana',
+  url: 'https://www.bankofbotswana.bw/sites/default/files/press-release-files/Press%20Release%20-%20Monetary%20Policy%20Committee%20Decision%20August%202026_1.pdf',
+  read: '2026-12-31',
+  licence: 'quoted for single findings, one sentence of an official text',
 });
 export const imfIip = source({
   id: 'imf_iip',
@@ -4831,6 +5092,14 @@ export const cbcTwRates = source({
   url: 'https://www.cbc.gov.tw/en/mp-2.html',
   read: '2026-12-30',
   licence: 'Open Government Data License, version 1.0 (Taiwan): free to use with attribution',
+});
+export const cbkExchange = source({
+  id: 'cbk_exchange',
+  title: 'Exchange rate policy',
+  publisher: 'Central Bank of Kuwait',
+  url: 'https://www.cbk.gov.kw/en/monetary-policy/exchange-rate-policy',
+  read: '2026-12-31',
+  licence: 'quoted for single findings, one sentence of an official text',
 });
 export const cbcTwPress = source({
   id: 'cbc_tw_press',
@@ -4962,6 +5231,15 @@ export const nordt2015 = source({
   read: '2026-12-28',
   licence: 'copyright of the publisher; abstract cited',
 });
+export const norgesSpeech = source({
+  id: 'norges_speech',
+  title:
+    'The role of the krone exchange rate under flexible inflation targeting, speech of 2 February 2023',
+  publisher: 'Norges Bank',
+  url: 'https://www.norges-bank.no/en/news-events/news/Speeches/2023/2023-02-02-bech-moen/',
+  read: '2026-12-31',
+  licence: 'quoted for single findings, one sentence of an official text',
+});
 export const ruhm2016 = source({
   id: 'ruhm_2016',
   title: 'Christopher J. Ruhm (2016). Health Effects of Economic Crises. Health Economics',
@@ -5032,6 +5310,14 @@ export const raphael2001 = source({
   url: 'https://doi.org/10.1086/320275',
   read: '2026-12-28',
   licence: 'copyright of the publisher; abstract cited',
+});
+export const rbfBasket = source({
+  id: 'rbf_basket',
+  title: 'The impact of exchange rate movements on trade',
+  publisher: 'Reserve Bank of Fiji',
+  url: 'https://www.rbf.gov.fj/the-impact-of-exchange-rate-movements-on-trade-2/',
+  read: '2026-12-31',
+  licence: 'quoted for single findings, one sentence of an official text',
 });
 export const blanchflowerOswald2005 = source({
   id: 'blanchflower_oswald_2005',
@@ -5229,6 +5515,14 @@ export const davisVonwachter2011 = source({
   read: '2026-12-29',
   licence: 'copyright of the publisher; full paper read (doi 10.1353/eca.2011.0016)',
 });
+export const dbeSchoolRealities2025 = source({
+  id: 'dbe_school_realities_2025',
+  title: 'School Realities February 2025, table 2',
+  publisher: 'Department of Basic Education, South Africa',
+  url: 'https://www.education.gov.za/Portals/0/Documents/Publications/2026/School%20Realities%20February%202025.pdf',
+  read: '2026-12-31',
+  licence: 'quoted for a few national figures; the publisher keeps all rights',
+});
 export const huckfeldt2022 = source({
   id: 'huckfeldt_2022',
   title:
@@ -5319,6 +5613,22 @@ export const vanDijk2015 = source({
   read: '2026-12-28',
   licence: 'copyright of the publisher; abstract cited',
 });
+export const vietnamPlan2026 = source({
+  id: 'vietnam_plan_2026',
+  title: 'Resolution 244/2025/QH15: plan for 2026 (in Vietnamese)',
+  publisher: 'National Assembly of Vietnam',
+  url: 'https://faolex.fao.org/docs/pdf/vie248714.pdf',
+  read: '2026-12-31',
+  licence: 'quoted for single findings, single sentences of an official text',
+});
+export const vietnamPolicy = source({
+  id: 'vietnam_policy',
+  title: 'Monetary policy',
+  publisher: 'State Bank of Vietnam',
+  url: 'https://sbv.gov.vn/en/monetary-policy',
+  read: '2026-12-31',
+  licence: 'quoted for single findings, single sentences of an official text',
+});
 export const lichter2014 = source({
   id: 'lichter_2014',
   title:
@@ -5381,6 +5691,14 @@ export const alganCahucZylberberg2002 = source({
   read: '2026-12-29',
   licence: 'abstract cited',
 });
+export const algeriaMission = source({
+  id: 'algeria_mission',
+  title: 'Rôles et missions (in French)',
+  publisher: 'Banque d’Algérie',
+  url: 'https://www.bank-of-algeria.dz/role-et-mission/',
+  read: '2026-12-31',
+  licence: 'quoted for single findings, single sentences of an official text',
+});
 export const muralidharan2023 = source({
   id: 'muralidharan_2023',
   title:
@@ -5389,6 +5707,14 @@ export const muralidharan2023 = source({
   url: 'https://doi.org/10.3982/ecta18181',
   read: '2026-12-29',
   licence: 'abstract cited',
+});
+export const myanmarBankLaw = source({
+  id: 'myanmar_bank_law',
+  title: 'Central Bank of Myanmar Law, 2013 (in English)',
+  publisher: 'Myanmar National Trade Portal',
+  url: 'https://myanmartradeportal.gov.mm/uploads/legals/2018/5/Central%20Bank%20of%20Myanmar%20Law%202013(eng).pdf',
+  read: '2026-12-31',
+  licence: 'quoted for single findings, single sentences of an official text',
 });
 export const cahucKramarzNevoux2021 = source({
   id: 'cahuc_kramarz_nevoux_2021',
@@ -5480,6 +5806,15 @@ export const gautier2018 = source({
   read: '2026-12-29',
   licence: 'abstract cited',
 });
+export const gbrCareStaffing = source({
+  id: 'gbr_care_staffing',
+  title:
+    'Health and Social Care Act 2008 (Regulated Activities) Regulations 2014: Regulation 18, staffing',
+  publisher: 'Care Quality Commission, England',
+  url: 'https://www.cqc.org.uk/guidance-providers/regulations-enforcement/regulation-18-staffing',
+  read: '2026-12-31',
+  licence: 'quoted for single findings from a law or an official text',
+});
 export const cahucCarcilloLebarbanchon2014 = source({
   id: 'cahuc_carcillo_lebarbanchon_2014',
   title:
@@ -5524,6 +5859,14 @@ export const saezSchoeferSeim2021 = source({
   url: 'https://www.nber.org/papers/w26391.pdf',
   read: '2026-12-29',
   licence: 'abstract and introduction read',
+});
+export const safeManaged = source({
+  id: 'safe_managed',
+  title: 'Statement of 6 August 2019',
+  publisher: 'State Administration of Foreign Exchange (China)',
+  url: 'https://www.safe.gov.cn/en/2019/0806/1542.html',
+  read: '2026-12-31',
+  licence: 'quoted for single findings, one sentence of an official text',
 });
 export const eurostatLfsEpisodes = source({
   id: 'eurostat_lfs_episodes',
@@ -5574,6 +5917,22 @@ export const beaNipaAnnual = source({
   url: 'https://apps.bea.gov/national/Release/TXT/NipaDataA.txt',
   read: '2026-12-29',
   licence: 'Public domain (US government)',
+});
+export const belarusBank = source({
+  id: 'belarus_bank',
+  title: 'National Bank of the Republic of Belarus',
+  publisher: 'President of the Republic of Belarus',
+  url: 'https://president.gov.by/en/statebodies/the-national-bank',
+  read: '2026-12-31',
+  licence: 'quoted for single findings, single sentences of an official text',
+});
+export const belarusGoals2026 = source({
+  id: 'belarus_goals_2026',
+  title: 'Decree 386 of 3 November 2025: targets of monetary policy for 2026',
+  publisher: 'President of the Republic of Belarus',
+  url: 'https://president.gov.by/en/documents/ukaz-no-386-ot-3-noabra-2025-g-1762243076',
+  read: '2026-12-31',
+  licence: 'quoted for single findings, single sentences of an official text',
 });
 export const oecdDurI = source({
   id: 'oecd_dur_i',
@@ -5655,6 +6014,14 @@ export const mospiPlfs2025 = source({
   url: 'https://mospi.gov.in/uploads/publications_reports/publications_reports1780040415321_0624fb13-fb47-40bc-b470-7c7e9635c3ef_PLFS_2025_F_REV_29052026.pdf',
   read: '2026-12-30',
   licence: 'quoted for figures',
+});
+export const mozambiqueBankLaw = source({
+  id: 'mozambique_bank_law',
+  title: 'Organic law of the bank (in English)',
+  publisher: 'Banco de Moçambique',
+  url: 'https://www.bancomoc.mz/media/fuqbhbzc/organic-law-of-the-banco-de-mo%C3%A7ambique.pdf',
+  read: '2026-12-31',
+  licence: 'quoted for single findings, single sentences of an official text',
 });
 export const eurostatFarmEmployees = source({
   id: 'eurostat_farm_employees',
@@ -5947,6 +6314,14 @@ export const marchand2012 = source({
   read: '2026-12-29',
   licence: 'copyright of the author; working paper read, short excerpts quoted as it allows',
 });
+export const masFramework = source({
+  id: 'mas_framework',
+  title: 'Monetary policy framework, questions and answers, section 2',
+  publisher: 'Monetary Authority of Singapore',
+  url: 'https://www.mas.gov.sg/monetary-policy/singapores-monetary-policy-framework/faqs/section-2',
+  read: '2026-12-31',
+  licence: 'quoted for single findings, one sentence of an official text',
+});
 export const kotsadamTolonen2016 = source({
   id: 'kotsadam_tolonen_2016',
   title:
@@ -5982,6 +6357,22 @@ export const bannock2005 = source({
   url: 'https://assets.publishing.service.gov.uk/media/57a08c9640f0b652dd00140e/C40PAPER5.pdf',
   read: '2026-12-29',
   licence: 'UK Open Government Licence (DFID research outputs)',
+});
+export const banrepFx = source({
+  id: 'banrep_fx',
+  title: 'Foreign exchange intervention',
+  publisher: 'Banco de la República (Colombia)',
+  url: 'https://www.banrep.gov.co/en/monetary-exchange-policies/foreign-exchange-intervention',
+  read: '2026-12-31',
+  licence: 'quoted for single findings, one sentence of an official text',
+});
+export const banxicoSpeech = source({
+  id: 'banxico_speech',
+  title: 'Speech of a deputy governor of Banco de México, 8 October 2025',
+  publisher: 'Bank for International Settlements',
+  url: 'https://www.bis.org/speeches/20251106-monetary-and-exchange-rate-regimes-mexico1925-2025',
+  read: '2026-12-31',
+  licence: 'quoted for single findings, one sentence of an official text',
 });
 export const fallonLucas2002 = source({
   id: 'fallon_lucas_2002',
@@ -6182,6 +6573,14 @@ export const boschMaloney2008 = source({
   read: '2026-12-29',
   licence: 'quoted for findings; the authors keep all rights',
 });
+export const botFx = source({
+  id: 'bot_fx',
+  title: 'Foreign exchange market',
+  publisher: 'Bank of Thailand',
+  url: 'https://www.bot.or.th/en/our-roles/financial-markets/Foreign-Exchange-Market.html',
+  read: '2026-12-31',
+  licence: 'quoted for single findings, one sentence of an official text',
+});
 export const indiaForum2022 = source({
   id: 'india_forum_2022',
   title:
@@ -6190,6 +6589,15 @@ export const indiaForum2022 = source({
   url: 'https://theindiaforum.in/sites/default/files/article_pdf/2022/01/07/954-1641533407.pdf',
   read: '2026-12-29',
   licence: 'quoted for findings; the authors keep all rights',
+});
+export const indiaHealthWorkers2021 = source({
+  id: 'india_health_workers_2021',
+  title:
+    'Size, composition and distribution of health workforce in India: why, and where to invest? Karan and others, 2021',
+  publisher: 'Human Resources for Health (BMC)',
+  url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC7983088',
+  read: '2026-12-31',
+  licence: 'quoted for findings; CC BY 4.0',
 });
 export const ilostatInformal = source({
   id: 'ilostat_informal',
@@ -6243,6 +6651,14 @@ export const badaouiStroblWalsh2007 = source({
   url: 'https://docs.iza.org/dp3151.pdf',
   read: '2026-12-30',
   licence: 'quoted for findings; the authors keep all rights',
+});
+export const bahamasPeg = source({
+  id: 'bahamas_peg',
+  title: 'Remarks of the governor of the Central Bank of The Bahamas, 20 November 2018',
+  publisher: 'Bank for International Settlements',
+  url: 'https://www.bis.org/review/r181121h.htm',
+  read: '2026-12-31',
+  licence: 'quoted for single findings, one sentence of an official text',
 });
 export const wbEmployingWorkers = source({
   id: 'wb_employing_workers',
@@ -6422,7 +6838,7 @@ export const ecbMirCompanies = source({
   title: 'MFI interest rate statistics (MIR): cost of borrowing for corporations',
   publisher: 'European Central Bank',
   url: 'https://data.ecb.europa.eu/data/datasets/MIR',
-  read: '2026-12-30',
+  read: '2026-12-31',
   licence: 'ECB reuse: free with the source named',
 });
 export const ecbBsiCompanies = source({
@@ -6430,7 +6846,7 @@ export const ecbBsiCompanies = source({
   title: 'Balance sheet items of banks (BSI): loans to non-financial corporations',
   publisher: 'European Central Bank',
   url: 'https://data.ecb.europa.eu/data/datasets/BSI',
-  read: '2026-12-30',
+  read: '2026-12-31',
   licence: 'ECB reuse: free with the source named',
 });
 export const wbLendingRate = source({
@@ -6438,7 +6854,7 @@ export const wbLendingRate = source({
   title: 'World Development Indicators: lending interest rate (%), FR.INR.LEND',
   publisher: 'World Bank',
   url: 'https://data.worldbank.org/indicator/FR.INR.LEND',
-  read: '2026-12-30',
+  read: '2026-12-31',
   licence: 'CC BY 4.0',
 });
 export const wbGfddCapital = source({
@@ -6447,7 +6863,7 @@ export const wbGfddCapital = source({
     'Global Financial Development Database: bank regulatory capital to risk-weighted assets (%), GFDD.SI.05',
   publisher: 'World Bank',
   url: 'https://api.worldbank.org/v2/indicator/GFDD.SI.05',
-  read: '2026-12-30',
+  read: '2026-12-31',
   licence: 'CC BY 4.0',
 });
 export const wbBankCapital = source({
@@ -6455,7 +6871,7 @@ export const wbBankCapital = source({
   title: 'World Development Indicators: bank capital to assets ratio (%), FB.BNK.CAPA.ZS',
   publisher: 'World Bank',
   url: 'https://data.worldbank.org/indicator/FB.BNK.CAPA.ZS',
-  read: '2026-12-30',
+  read: '2026-12-31',
   licence: 'CC BY 4.0',
 });
 export const oecdFinBs = source({
@@ -6464,7 +6880,7 @@ export const oecdFinBs = source({
     'Financial balance sheets by sector, non-consolidated (Table 720R), non-financial corporations',
   publisher: 'OECD',
   url: 'https://data-explorer.oecd.org/',
-  read: '2026-12-30',
+  read: '2026-12-31',
   licence: 'OECD terms: free reuse with the source named',
 });
 export const wbBankCredit = source({
@@ -6473,7 +6889,7 @@ export const wbBankCredit = source({
     'World Development Indicators: domestic credit to private sector by banks (% of GDP), FD.AST.PRVT.GD.ZS, from statistics of the IMF',
   publisher: 'World Bank',
   url: 'https://data.worldbank.org/indicator/FD.AST.PRVT.GD.ZS',
-  read: '2026-12-30',
+  read: '2026-12-31',
   licence: 'CC BY 4.0',
 });
 export const wbGdpLcu = source({
@@ -6481,7 +6897,7 @@ export const wbGdpLcu = source({
   title: 'World Development Indicators: GDP in current local currency, NY.GDP.MKTP.CN',
   publisher: 'World Bank',
   url: 'https://data.worldbank.org/indicator/NY.GDP.MKTP.CN',
-  read: '2026-12-30',
+  read: '2026-12-31',
   licence: 'CC BY 4.0',
 });
 export const eurostatFinAccounts = source({
@@ -6490,7 +6906,7 @@ export const eurostatFinAccounts = source({
     'Financial balance sheets of non-financial corporations (nasa_10_f_bs): currency and deposits (F2), loans (F4)',
   publisher: 'Eurostat',
   url: 'https://ec.europa.eu/eurostat/databrowser/view/nasa_10_f_bs/default/table',
-  read: '2026-12-30',
+  read: '2026-12-31',
   licence: 'Eurostat reuse policy: free with attribution',
 });
 export const eurostatNfaDwellings = source({
@@ -6499,7 +6915,7 @@ export const eurostatNfaDwellings = source({
     'Balance sheets for non-financial assets (nama_10_nfa_bs) and capital stocks by industry and asset (nama_10_nfa_st)',
   publisher: 'Eurostat',
   url: 'https://ec.europa.eu/eurostat/databrowser/view/nama_10_nfa_bs/default/table',
-  read: '2026-12-30',
+  read: '2026-12-31',
   licence: 'Eurostat reuse policy: free with attribution',
 });
 export const anthropicEconomicIndex2025 = source({
@@ -6533,6 +6949,15 @@ export const metrTimeHorizons = source({
   url: 'https://arxiv.org/abs/2503.14499',
   read: '2026-12-29',
   licence: 'quoted for findings',
+});
+export const mexCareNorm = source({
+  id: 'mex_care_norm',
+  title:
+    'Official norm NOM-031-SSA3-2012 for the care of adults and older people at risk, in Spanish',
+  publisher: 'Ministry of Health of Mexico',
+  url: 'https://platiica.economia.gob.mx/normalizacion/wp-content/uploads/sites/2/PDF_Normas_Publicas/031ssa32012.pdf',
+  read: '2026-12-31',
+  licence: 'quoted for single findings from a law or an official text',
 });
 export const mexNursingNorm = source({
   id: 'mex_nursing_norm',
@@ -6832,6 +7257,23 @@ export const idnTeacherLaw = source({
   read: '2026-12-31',
   licence: 'quoted for single figures from a law or an official report',
 });
+export const ieom60Years = source({
+  id: 'ieom_60_years',
+  title:
+    'Speech of the governor of the Banque de France on 60 years of the Institut d’émission d’outre-mer, December 2026',
+  publisher: 'Bank for International Settlements',
+  url: 'https://www.bis.org/speeches/20261217-60-years-ieom.pdf',
+  read: '2026-12-31',
+  licence: 'quoted for single findings, one sentence of an official text',
+});
+export const ieomRates = source({
+  id: 'ieom_rates',
+  title: 'Main rates since 24 December 2026 (in French)',
+  publisher: 'Institut d’émission d’outre-mer',
+  url: 'https://www.ieom.fr/',
+  read: '2026-12-31',
+  licence: 'quoted for single findings, one sentence of an official text',
+});
 export const eurostatNamaPe = source({
   id: 'eurostat_nama_pe',
   title: 'Population and employment, national accounts (nama_10_pe)',
@@ -7080,6 +7522,14 @@ export const escoOnetCrosswalk = source({
   read: '2026-12-29',
   licence: 'European Commission: free to reuse with attribution',
 });
+export const eswatiniGoal = source({
+  id: 'eswatini_goal',
+  title: 'Address of the governor of the Central Bank of Eswatini, 13 June 2024',
+  publisher: 'Bank for International Settlements',
+  url: 'https://www.bis.org/speeches/20240814-annual-monetary-policy-statement-address',
+  read: '2026-12-31',
+  licence: 'quoted for single findings, one sentence of an official text',
+});
 export const ethHealthExam = source({
   id: 'eth_health_exam',
   title: 'Directive 1124 of 2026 on the licensing exam of health professions',
@@ -7112,6 +7562,14 @@ export const ethTeacherProfile = source({
   url: 'https://education-profiles.org/node/1438',
   read: '2026-12-31',
   licence: 'quoted for a finding',
+});
+export const ethiopiaStatement202607 = source({
+  id: 'ethiopia_statement_2026_07',
+  title: 'Governor’s statement on monetary policy, July 2026',
+  publisher: 'National Bank of Ethiopia',
+  url: 'https://nbe.gov.et/wp-content/uploads/2026/07/Governors-Statement-MPC071326_English.pdf',
+  read: '2026-12-31',
+  licence: 'quoted for single findings, single sentences of an official text',
 });
 export const sartorSeamansThompson2026 = source({
   id: 'sartor_seamans_thompson_2026',
@@ -8158,6 +8616,22 @@ export const gagnon2010 = source({
   read: '2026-12-29',
   licence: 'Staff report: free to read',
 });
+export const gambiaMandate = source({
+  id: 'gambia_mandate',
+  title: 'About the bank',
+  publisher: 'Central Bank of The Gambia',
+  url: 'https://www.cbg.gm/about-cbg',
+  read: '2026-12-31',
+  licence: 'quoted for single findings, single sentences of an official text',
+});
+export const gambiaStatement202608 = source({
+  id: 'gambia_statement_2026_08',
+  title: 'Statement of the committee on monetary policy, August 2026',
+  publisher: 'Central Bank of The Gambia',
+  url: 'https://www.cbg.gm/downloads-file/7a57e5cf-9cba-11f1-8725-02e599c15748',
+  read: '2026-12-31',
+  licence: 'quoted for single findings, single sentences of an official text',
+});
 export const ecbEb20233 = source({
   id: 'ecb_eb_2023_3',
   title:
@@ -8361,6 +8835,14 @@ export const dmoQr2026q3 = source({
   read: '2026-12-29',
   licence: 'quoted for figures; official statistics, source named',
 });
+export const dnbFixed = source({
+  id: 'dnb_fixed',
+  title: 'Learn about inflation, interest rates and the fixed exchange rate policy',
+  publisher: 'Danmarks Nationalbank',
+  url: 'https://www.nationalbanken.dk/en/what-we-do/stable-prices-monetary-policy-and-the-danish-economy/learn-about-inflation-interest-rates-and-the-fixed-exchange-rate-policy',
+  read: '2026-12-31',
+  licence: 'quoted for single findings, one sentence of an official text',
+});
 export const ecbBls = source({
   id: 'ecb_bls',
   title: 'Euro area bank lending survey: credit standards for loans to households',
@@ -8481,6 +8963,14 @@ export const snbPurchases = source({
   read: '2026-12-30',
   licence: 'quoted for figures',
 });
+export const snbSpeech2024 = source({
+  id: 'snb_speech_2024',
+  title: 'Interest rates and foreign exchange interventions, speech of 9 April 2024',
+  publisher: 'Swiss National Bank',
+  url: 'https://www.snb.ch/en/publications/communication/speeches/2024/ref_20240409_msl',
+  read: '2026-12-31',
+  licence: 'quoted for single findings, one sentence of an official text',
+});
 export const cnbWords = source({
   id: 'cnb_words',
   title: 'What was the exchange rate commitment?',
@@ -8513,6 +9003,14 @@ export const bojFsr202610 = source({
   read: '2026-12-31',
   licence: 'quoted for a single figure; the central bank keeps all rights',
 });
+export const bojIntervention = source({
+  id: 'boj_intervention',
+  title: 'What is foreign exchange intervention?',
+  publisher: 'Bank of Japan',
+  url: 'https://www.boj.or.jp/en/about/education/oshiete/intl/g19.htm',
+  read: '2026-12-31',
+  licence: 'quoted for single findings, one sentence of an official text',
+});
 export const bojPrincipalFigures = source({
   id: 'boj_principal_figures',
   title: 'Principal figures of financial institutions, November 2026',
@@ -8528,6 +9026,22 @@ export const bojWords = source({
   url: 'https://www.boj.or.jp/en/mopo/diet/d_report/hanki10b.htm',
   read: '2026-12-30',
   licence: 'quoted for figures',
+});
+export const bokSpeech = source({
+  id: 'bok_speech',
+  title: 'Speech of the governor of the Bank of Korea, published on 9 January 2025',
+  publisher: 'Bank for International Settlements',
+  url: 'https://www.bis.org/review/r250109b.pdf',
+  read: '2026-12-31',
+  licence: 'quoted for single findings, one sentence of an official text',
+});
+export const boliviaBankLaw = source({
+  id: 'bolivia_bank_law',
+  title: 'Ley 1670 with its changes up to 2025 (in Spanish)',
+  publisher: 'Banco Central de Bolivia',
+  url: 'https://www.bcb.gob.bo/webdocs/normativa/Ley%201670%20BCB%202025_30_10_25.pdf',
+  read: '2026-12-31',
+  licence: 'quoted for single findings, single sentences of an official text',
 });
 export const mofOperations = source({
   id: 'mof_operations',
@@ -8808,6 +9322,14 @@ export const seatPriceMistral = source({
   read: '2026-12-30',
   licence: 'quoted for figures',
 });
+export const sffedDistrict = source({
+  id: 'sffed_district',
+  title: 'Our district',
+  publisher: 'Federal Reserve Bank of San Francisco',
+  url: 'https://www.frbsf.org/our-district/',
+  read: '2026-12-31',
+  licence: 'quoted for single findings, one sentence of an official text',
+});
 export const brynjolfsson2005Remarks = source({
   id: 'brynjolfsson_2005_remarks',
   title: 'Remarks in Measuring Capital in the New Economy. E. Brynjolfsson and others (2005)',
@@ -9075,6 +9597,30 @@ export const bcs2015 = source({
   read: '2026-12-29',
   licence: 'quoted for findings; the authors keep all rights',
 });
+export const bcuStatements = source({
+  id: 'bcu_statements',
+  title: 'Committees: statements on monetary policy (in Spanish)',
+  publisher: 'Banco Central del Uruguay',
+  url: 'https://www.bcu.gub.uy/Acerca-de-BCU/Paginas/Comites.aspx',
+  read: '2026-12-31',
+  licence: 'quoted for a single finding, one sentence of an official text',
+});
+export const bdcbFramework = source({
+  id: 'bdcb_framework',
+  title: 'Monetary policy framework',
+  publisher: 'Brunei Darussalam Central Bank',
+  url: 'https://www.bdcb.gov.bn/monetary-policy/monetary-policy-framework',
+  read: '2026-12-31',
+  licence: 'quoted for single findings, one sentence of an official text',
+});
+export const bdfFrancs = source({
+  id: 'bdf_francs',
+  title: 'Africa-France partnerships',
+  publisher: 'Banque de France',
+  url: 'https://www.banque-france.fr/en/banque-de-france/africa-france-partnerships',
+  read: '2026-12-31',
+  licence: 'quoted for single findings, one sentence of an official text',
+});
 export const furlanetto2021 = source({
   id: 'furlanetto_2021',
   title:
@@ -9226,6 +9772,14 @@ export const bkaPks2024T07 = source({
   read: '2026-12-30',
   licence: 'Data licence Germany, attribution, version 2.0 (dl-de/by-2-0), as GovData lists it',
 });
+export const bkamRegime = source({
+  id: 'bkam_regime',
+  title: 'Cadre stratégique: présentation (in French)',
+  publisher: 'Bank Al-Maghrib',
+  url: 'https://www.bkam.ma/fr/Politique-monetaire/Cadre-strategique/Presentation',
+  read: '2026-12-31',
+  licence: 'quoted for single findings, one sentence of an official text',
+});
 export const eurostatLfsiLongQ = source({
   id: 'eurostat_lfsi_long_q',
   title: 'Labour market transitions - quarterly data (lfsi_long_q)',
@@ -9233,6 +9787,15 @@ export const eurostatLfsiLongQ = source({
   url: 'https://ec.europa.eu/eurostat/databrowser/view/lfsi_long_q/default/table',
   read: '2026-12-29',
   licence: 'CC BY 4.0',
+});
+export const eurostatLfstHomes = source({
+  id: 'eurostat_lfst_homes',
+  title:
+    'Persons by household composition and labour status (lfst_hhindws) and by labour status within households (lfst_hhwhnpt), EU labour force survey',
+  publisher: 'Eurostat',
+  url: 'https://ec.europa.eu/eurostat/databrowser/view/lfst_hhindws/default/table',
+  read: '2026-12-31',
+  licence: 'Eurostat reuse policy: free reuse with attribution',
 });
 export const ciaFactbook2026 = source({
   id: 'cia_factbook_2026',
@@ -9278,6 +9841,14 @@ export const andersenCebi2020 = source({
   url: 'https://www.econ.ku.dk/cebi/publikationer/working-papers/CEBI_WP_12-20.rev.pdf',
   read: '2026-12-29',
   licence: 'quoted for figures; the authors keep all rights',
+});
+export const angolaBankLaw = source({
+  id: 'angola_bank_law',
+  title: 'Lei 24/21: law of the Banco Nacional de Angola (in Portuguese)',
+  publisher: 'Lex.ao',
+  url: 'https://lex.ao/docs/assembleia-nacional/2021/lei-n-o-24-21-de-18-de-outubro/',
+  read: '2026-12-31',
+  licence: 'quoted for single findings, single sentences of an official text',
 });
 export const ansdAccounts2024 = source({
   id: 'ansd_accounts_2024',
@@ -9502,6 +10073,30 @@ export const chenLiLiuMorgan2021 = source({
   read: '2026-12-29',
   licence: 'Author version in the Surrey repository',
 });
+export const chinaBankLaw = source({
+  id: 'china_bank_law',
+  title: 'Law on the People’s Bank of China (in English)',
+  publisher: 'National People’s Congress of China',
+  url: 'http://www.npc.gov.cn/zgrdw/englishnpc/Law/2007-12/12/content_1383712.htm',
+  read: '2026-12-31',
+  licence: 'quoted for single findings, single sentences of an official text',
+});
+export const chinaHealthBulletin2023 = source({
+  id: 'china_health_bulletin_2023',
+  title: 'Statistical bulletin on health in 2023 (in Chinese), table 1: institutions and beds',
+  publisher: 'National Health Commission of China',
+  url: 'https://www.gov.cn/lianbo/bumen/202408/P020240829729470466631.pdf',
+  read: '2026-12-31',
+  licence: 'quoted for a few national figures; the publisher keeps all rights',
+});
+export const chinaPlan2026 = source({
+  id: 'china_plan_2026',
+  title: 'Main targets for development in 2026',
+  publisher: 'State Council of China',
+  url: 'https://english.www.gov.cn/news/202603/13/content_WS69b4b144c6d00ca5f9a09dfd.html',
+  read: '2026-12-31',
+  licence: 'quoted for single findings, single sentences of an official text',
+});
 export const mohammed2019 = source({
   id: 'mohammed_2019',
   title:
@@ -9554,6 +10149,14 @@ export const mmaMsNov2026 = source({
   url: 'https://www.mma.gov.mv/documents/Monthly%20Statistics/2026/MS-Nov-2026.pdf',
   read: '2026-12-29',
   licence: 'quoted for figures; the publisher keeps its rights',
+});
+export const mnbRegime = source({
+  id: 'mnb_regime',
+  title: 'Exchange rate regime',
+  publisher: 'Magyar Nemzeti Bank',
+  url: 'https://mnb.hu/en/monetary-policy/monetary-policy-framework/exchange-rate-regime',
+  read: '2026-12-31',
+  licence: 'quoted for single findings, one sentence of an official text',
 });
 export const cbsAr2025 = source({
   id: 'cbs_ar2025',
@@ -9946,6 +10549,14 @@ export const cmsHealthAccounts = source({
   read: '2026-12-31',
   licence: 'Public domain (the agency calls its site "a public domain web site")',
 });
+export const cnbCommitment = source({
+  id: 'cnb_commitment',
+  title: 'What was the exchange rate commitment',
+  publisher: 'Czech National Bank',
+  url: 'https://www.cnb.cz/en/faq/What-was-the-exchange-rate-commitment',
+  read: '2026-12-31',
+  licence: 'quoted for single findings, one sentence of an official text',
+});
 export const macpacSpending = source({
   id: 'macpac_spending',
   title: 'National health expenditures by type and payer, 2024',
@@ -9994,6 +10605,14 @@ export const hkRvdOffices = source({
   url: 'http://www.rvd.gov.hk/datagovhk/Private_Offices-Vacancy.csv',
   read: '2026-12-30',
   licence: 'DATA.GOV.HK terms: free also for commercial use, with the source named',
+});
+export const hkmaLink = source({
+  id: 'hkma_link',
+  title: 'How does the LERS work?',
+  publisher: 'Hong Kong Monetary Authority',
+  url: 'https://www.hkma.gov.hk/eng/key-functions/money/linked-exchange-rate-system/how-does-the-lers-work/',
+  read: '2026-12-31',
+  licence: 'quoted for single findings, one sentence of an official text',
 });
 export const ecbGfsDebtDue = source({
   id: 'ecb_gfs_debt_due',
@@ -10087,4 +10706,12 @@ export const argCivilCode = source({
   url: 'https://servicios.infoleg.gob.ar/infolegInternet/anexos/235000-239999/235975/texact.htm',
   read: '2026-12-31',
   licence: 'quoted for single figures from a law or an official page',
+});
+export const argentinaBankLaw = source({
+  id: 'argentina_bank_law',
+  title: 'Carta orgánica: law of the central bank (in Spanish)',
+  publisher: 'Banco Central de la República Argentina',
+  url: 'https://www.bcra.gob.ar/carta-organica/',
+  read: '2026-12-31',
+  licence: 'quoted for single findings, single sentences of an official text',
 });

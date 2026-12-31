@@ -6,7 +6,7 @@ export const bankLoans: readonly Check[] = [
     'range',
     'agrees',
     'researcher-1',
-    '2026-12-30',
+    '2026-12-31',
     'Between nothing and twice GDP; worked out with the part of other countries, so no second source',
   )
     .own()
@@ -170,7 +170,7 @@ export const bankLoans: readonly Check[] = [
     'second_source',
     'differs_explained',
     'researcher-1',
-    '2026-12-30',
+    '2026-12-31',
     'All loans that companies owe (Eurostat nasa_10_f_bs, S11, F4, liabilities): also loans from other companies, from abroad and from finance other than banks',
     from.eurostatFinAccounts,
   )
@@ -204,7 +204,7 @@ export const bankLoans: readonly Check[] = [
       SVN: [0.365, -55.3, 2024],
       SWE: [1.4106, -67.2, 2024],
     }),
-  check('range', 'agrees', 'researcher-1', '2026-12-30', 'Between nothing and twice GDP').own().of({
+  check('range', 'agrees', 'researcher-1', '2026-12-31', 'Between nothing and twice GDP').own().of({
     'AUT BEL BGR CYP CZE DEU DNK ESP EST FIN FRA GRC HRV HUN IRL ITA LTU LUX LVA MLT NLD NOR POL PRT ROU SVK SVN SWE':
       'whole',
   }),
@@ -212,7 +212,7 @@ export const bankLoans: readonly Check[] = [
     'range',
     'agrees',
     'researcher-1',
-    '2026-12-30',
+    '2026-12-31',
     'Between nothing and twice GDP; filled by the median of other countries, so no second source',
   )
     .own()
@@ -247,7 +247,7 @@ export const bankLoans: readonly Check[] = [
     'range',
     'agrees',
     'researcher-1',
-    '2026-12-30',
+    '2026-12-31',
     'Between nothing and twice GDP; no second source for this country',
   )
     .own()
@@ -256,7 +256,7 @@ export const bankLoans: readonly Check[] = [
     'second_source',
     'differs_explained',
     'researcher-1',
-    '2026-12-30',
+    '2026-12-31',
     'All loans that companies owe (Eurostat nasa_10_f_bs, S11, F4, liabilities): also loans from other companies and from abroad',
     from.eurostatFinAccounts,
   )

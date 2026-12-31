@@ -285,6 +285,7 @@ export const cameroon = countryModel({
     inflationThisYear: by.money.inflationThisYear.of(0.034, 2026, {
       note: note.inflationThisYear6,
     }),
+    aim: by.money.aim.bdfFrancs.of({ law: 1 }, 2026),
   },
 
   banks: {
@@ -585,7 +586,7 @@ export const cameroon = countryModel({
   companies: {
     debt: by.companies.debt.of(0.0948, 2019),
     bankLoans: estimatedBy(method.banksFill),
-    loanRate: estimatedBy(method.banksFill),
+    loanRate: estimatedBy(method.loanRateUsualGap),
     cash: estimatedBy(method.banksFill),
     profitsOwnedAbroad: by.companies.profitsOwnedAbroad.of(0.0292, 2023, {
       at: 'IMF BOP, debit: D_F5_D4S (direct investment income on equity, with reinvested earnings) + P_F5_D4S (portfolio equity income), 2021, 2022, 2023, 0.0163 of GDP (World Bank NY.GDP.MKTP.CD); over GDP times one minus the labour share (0.5563 of GDP)',

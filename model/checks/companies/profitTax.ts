@@ -9,7 +9,7 @@ export const profitTax: readonly Check[] = [
     'range',
     'no_second_source',
     'researcher-1',
-    '2026-12-30',
+    '2026-12-31',
     'We guessed 145 known countries in the same way, each as if it weren’t known. Half of the guesses were off by less than 4 points, nine in ten by less than 15',
   )
     .own()

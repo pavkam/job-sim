@@ -169,6 +169,7 @@ export const antiguaAndBarbuda = placeOnMap({
     inflationThisYear: by.money.inflationThisYear.of(0.03623, 2026, {
       note: 'From December to December: 4.5%',
     }),
+    aim: by.money.aim.eccbPeg.of({ promise: 1 }, 2017),
   },
 
   banks: {

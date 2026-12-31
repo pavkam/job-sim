@@ -1,9 +1,10 @@
 /**
  * Starting for oneself, month by month, for one kind of business: how many more or fewer are there than in a quiet run, who doesn't know yet how
  * good they are and who does. Where nothing moves, each number here is exactly 0. trying.ts holds the rule and says where it ends.
- * People take this month for what lasts. Not in a run yet. Design: docs/model/own-business.md. Proofs: tryingNow.test.ts.
+ * People take this month for what lasts. Design: docs/model/own-business.md. Proofs: tryingNow.test.ts.
  */
 import { above, beginTrying, type TryingNow, type TryingSetup } from './trying';
+import { where } from './where';
 
 /** A month of it. All counts of people are more or fewer than in a quiet run. */
 export interface TryingMonth {
@@ -18,35 +19,6 @@ export interface TryingMonth {
 
 /** How finely people are told apart by how much they sell: steps of a twentieth of the spread, four spreads to each side. */
 const [STEPS, REACH] = [160, 4];
-
-/**
- * Where a falling `of` is `aim`, between `low` and `high`: along a line through both ends, and where the same end stays put twice it counts
- * half (the Illinois rule). In a dozen steps instead of sixty.
- */
-function where(of: (x: number) => number, aim: number, low: number, high: number): number {
-  let [atLow, atHigh] = [of(low) - aim, of(high) - aim];
-  let stayedPut = 0;
-  for (let i = 0; i < 100 && high - low > 1e-14 * high && atLow > atHigh; i++) {
-    const x = Number.isFinite(atLow)
-      ? (low * atHigh - high * atLow) / (atHigh - atLow)
-      : (low + high) / 2;
-    if (x <= low || x >= high) {
-      return x <= low ? low : high;
-    }
-    const at = of(x) - aim;
-    if (at === 0) {
-      return x;
-    }
-    if (at > 0) {
-      [low, atLow, atHigh] = [x, at, stayedPut > 0 ? atHigh / 2 : atHigh];
-      stayedPut = 1;
-    } else {
-      [high, atHigh, atLow] = [x, at, stayedPut < 0 ? atLow / 2 : atLow];
-      stayedPut = -1;
-    }
-  }
-  return high;
-}
 
 export function beginTryingNow(setup: TryingSetup, atStart: TryingNow) {
   const { differ, finds, stops } = setup;
@@ -127,58 +99,78 @@ export function beginTryingNow(setup: TryingSetup, atStart: TryingNow) {
       unsure *= part;
       know = know.map(one => one * part);
     },
+    /** What a month would bring. Nothing moves by asking. */
+    wouldBe: (now: TryingNow, most = Infinity): TryingMonth => plan(now, most).month,
     /** `most`: how many can start this month at the most, all of them, those of a quiet run too. */
     month(now: TryingNow, most = Infinity): TryingMonth {
-      if (!(now.customers > 0) || !Number.isFinite(now.without)) {
-        throw new Error(
-          `Nobody can share ${now.customers} dollars of customers, or compare it with ${now.without}`,
-        );
-      }
-      if (now.cost !== last.cost || now.without !== last.without) {
-        last = { cost: now.cost, without: now.without, average: trying.averageAt(now) };
-      }
-      const free = last.average;
-      const carried = stays * (1 - finds) * unsure;
-      /** So many more start than in a quiet run if an average seller is to earn this much. */
-      const startsAt = (average: number): number =>
-        now.customers / average -
-        (now.beside ?? 0) -
-        (atStart.customers / quiet.average - (atStart.beside ?? 0)) -
-        carried -
-        theySell(average, now.without);
-      const [fewest, all] = [-quietStarts, Math.max(0, most) - quietStarts];
-      let average = free;
-      let starts = startsAt(free);
-      const few = starts < fewest;
-      if (few || starts > all) {
-        // Nobody starts, or all who can: what each earns then follows from the customers and who is there.
-        starts = few ? fewest : all;
-        if (starts === Infinity) {
-          throw new Error('Everybody would start, and nobody said how many can');
-        }
-        // Where having no job is worth less than nothing, `free` can be 0.
-        let [low, high] = few || free > 0 ? [free, free] : [free, quiet.average];
-        while (startsAt(low) < starts) {
-          low /= 2;
-        }
-        while (startsAt(high) > starts) {
-          high *= 2;
-          if (!Number.isFinite(high)) {
-            throw new Error(`No price is high enough for only ${starts} more to start`);
-          }
-        }
-        average = where(startsAt, starts, low, high);
-      }
-      const sold = theySell(average, now.without);
-      goOnAt(average, now.without);
-      unsure = carried + starts;
-      return {
-        average,
-        starts,
-        unsure,
-        there: unsure + know.reduce((sum, one) => sum + one, 0),
-        sellers: unsure + sold,
-      };
+      const { month, carried } = plan(now, most);
+      goOnAt(month.average, now.without);
+      unsure = carried + month.starts;
+      return month;
     },
   };
+
+  function plan(
+    now: TryingNow,
+    most: number,
+  ): { readonly month: TryingMonth; readonly carried: number } {
+    if (!(now.customers > 0) || !Number.isFinite(now.without)) {
+      throw new Error(
+        `Nobody can share ${now.customers} dollars of customers, or compare it with ${now.without}`,
+      );
+    }
+    if (now.cost !== last.cost || now.without !== last.without) {
+      last = { cost: now.cost, without: now.without, average: trying.averageAt(now) };
+    }
+    const free = last.average;
+    const carried = stays * (1 - finds) * unsure;
+    /** So many more start than in a quiet run if an average seller is to earn this much. */
+    const startsAt = (average: number): number =>
+      now.customers / average -
+      (now.beside ?? 0) -
+      (atStart.customers / quiet.average - (atStart.beside ?? 0)) -
+      carried -
+      theySell(average, now.without);
+    const [fewest, all] = [-quietStarts, Math.max(0, most) - quietStarts];
+    let average = free;
+    let starts = startsAt(free);
+    const few = starts < fewest;
+    if (few || starts > all) {
+      // Nobody starts, or all who can: what each earns then follows from the customers and who is there.
+      starts = few ? fewest : all;
+      if (starts === Infinity) {
+        throw new Error('Everybody would start, and nobody said how many can');
+      }
+      // Where having no job is worth less than nothing, `free` can be 0.
+      let [low, high] = few || free > 0 ? [free, free] : [free, quiet.average];
+      while (startsAt(low) < starts) {
+        low /= 2;
+      }
+      while (startsAt(high) > starts) {
+        high *= 2;
+        if (!Number.isFinite(high)) {
+          throw new Error(`No price is high enough for only ${starts} more to start`);
+        }
+      }
+      average = where(startsAt, starts, low, high);
+    }
+    let whoKnow = 0;
+    let sold = 0;
+    for (let i = 0; i < STEPS; i++) {
+      const one = knowIn(i, goesOn(i, average, now.without));
+      whoKnow += one;
+      sold += one * kinds[i]!.sells;
+    }
+    const unsureNow = carried + starts;
+    return {
+      carried,
+      month: {
+        average,
+        starts,
+        unsure: unsureNow,
+        there: unsureNow + whoKnow,
+        sellers: unsureNow + sold,
+      },
+    };
+  }
 }

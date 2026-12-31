@@ -1,6 +1,6 @@
 import { countryModel } from '../kit/country';
 import { estimatedBy, withRest } from '../kit/estimate';
-import { joined, words } from '../kit/number';
+import { joined, measured, share, words } from '../kit/number';
 import * as method from '../methods';
 import { peggedCurrency } from '../money/currency';
 import * as note from '../notes';
@@ -258,6 +258,11 @@ export const macao = countryModel({
     inflationThisYear: by.money.inflationThisYear.of(0.01831, 2026, {
       note: 'From December to December: 1.8%',
     }),
+    aim: measured(
+      share({ promise: 1 }),
+      from.macaoLink.at('“As the pataca is linked to the Hong Kong dollar”', 2022, note.moneyAim3),
+      method.moneyAim,
+    ),
   },
 
   banks: {

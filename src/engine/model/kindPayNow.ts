@@ -23,7 +23,7 @@ export interface PayEnd {
   readonly empty: number;
   readonly agreed: Agreed;
   readonly freeTime: number;
-  /** How strongly people turn to work that is worth more. */
+  /** How strongly people turn from one kind of work to another that is worth more. */
   readonly turn: number;
 }
 
@@ -96,6 +96,8 @@ export interface KindPayNow {
 export interface OwnAtStart {
   readonly people: ArrayLike<number>;
   readonly earned: readonly number[];
+  /** How strongly they turn to a job that is worth more. */
+  readonly turn: number;
 }
 
 /** Undefined where the country lacks a fact for it. `jobs0`: people at work at the start who have an employer, by kind of work, and `staff` the part of all that they are. */
@@ -172,7 +174,7 @@ export function beginKindPay({
             looking: without0[k]!,
             ends: here.ends,
             asked: here.asked,
-            turn: end.turn,
+            turn: alone0.turn,
           })
         : undefined;
     });

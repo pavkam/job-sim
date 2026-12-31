@@ -309,7 +309,7 @@ export const aruba = placeOnMap({
   companies: {
     debt: estimatedBy(method.companyDebtFill),
     bankLoans: estimatedBy(method.bankLoansCompaniesCredit),
-    loanRate: by.companies.loanRate.wbLendingRate.of(0.058, 2023),
+    loanRate: estimatedBy(method.loanRateUsualGap),
     profitsFromAbroad: by.companies.profitsFromAbroad.of(0.0075, 2022, {
       at: 'IMF BOP, credit (CD_T): D_F5_D4S (direct investment income on equity, with reinvested earnings) + P_F5_D4S (portfolio equity income), 2021, 2022, over World Bank NY.GDP.MKTP.CD of the same years',
     }),

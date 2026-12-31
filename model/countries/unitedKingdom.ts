@@ -167,6 +167,26 @@ export const unitedKingdom = countryModel({
         method.trainingByLaw,
       ),
     ),
+    openByLaw: joined(
+      measured(
+        share({ child_carers: 1 }),
+        from.gbrEarlyYears.at(
+          'Paragraph 1.4, PDF page 6: who holds no recognised diploma “can only work as an unqualified member of staff in an early years setting”',
+          2026,
+          'England. A nursery needs some staff with a diploma beside them. Scotland, Wales and Northern Ireland have rules of their own, which we have not read',
+        ),
+        method.openByLaw,
+      ),
+      measured(
+        share({ health_carers: 1 }),
+        from.gbrCareStaffing.at(
+          'Regulation 18 (1) and (2)(a), with its guidance: the employer deploys competent staff and trains them after they begin',
+          2026,
+          'England. The other three countries keep registers of carers, which we have not read',
+        ),
+        method.openByLaw,
+      ),
+    ),
     byIsco: by.jobs.byIsco.of(
       {
         '1': 5_569_271,
@@ -629,7 +649,7 @@ export const unitedKingdom = countryModel({
     }),
     bankLoansWithMovingRate: estimatedBy(method.companyLoansFollow),
     bankLoansOfSmall: by.companies.bankLoansOfSmall.of(0.348, 2025),
-    loanRate: estimatedBy(method.banksFill),
+    loanRate: estimatedBy(method.loanRateUsualGap),
     cash: by.companies.cash.oecdFinBs.of(0.2624, 2025),
     profitsOwnedAbroad: by.companies.profitsOwnedAbroad.of(0.1336, 2023, {
       at: 'IMF BOP, debit: D_F5_D4S (direct investment income on equity, with reinvested earnings) + P_F5_D4S (portfolio equity income), 2021, 2022, 2023, 0.0565 of GDP (World Bank NY.GDP.MKTP.CD); over GDP times one minus the labour share (0.423 of GDP)',

@@ -419,9 +419,10 @@ export const CURRENCY_CODES = [
   'USD',
   'SGD',
   'INR',
+  'XDR',
+  'ZAR',
   'AUD',
   'CHF',
-  'ZAR',
   'HKD',
   'CNY',
   'GBP',
@@ -646,6 +647,14 @@ export const ARRANGEMENTS = [
   'band',
 ] as const;
 export type Arrangement = (typeof ARRANGEMENTS)[number];
+export const MONEY_AIMS = ['promise', 'law', 'steered', 'level', 'calm', 'market'] as const;
+export type MoneyAim = (typeof MONEY_AIMS)[number];
+export const LAWFUL_AIMS = ['prices', 'worth', 'several', 'prices_first'] as const;
+export type LawfulAim = (typeof LAWFUL_AIMS)[number];
+export const DECIDERS = ['government', 'bank'] as const;
+export type Decider = (typeof DECIDERS)[number];
+export const LEVERS = ['amount', 'both', 'rate'] as const;
+export type Lever = (typeof LEVERS)[number];
 export const FARM_WORKERS = ['alone', 'employees', 'employers', 'helping'] as const;
 export type FarmWorker = (typeof FARM_WORKERS)[number];
 export const HOUSEHOLD_KINDS = [
@@ -697,6 +706,8 @@ export const BENEFIT_MONTHS = [
   'm55',
 ] as const;
 export type BenefitMonth = (typeof BENEFIT_MONTHS)[number];
+export const SCHOOLINGS = ['level1', 'level2', 'level3', 'level4'] as const;
+export type Schooling = (typeof SCHOOLINGS)[number];
 export const BORROWERS = ['companies', 'households'] as const;
 export type Borrower = (typeof BORROWERS)[number];
 export const ANCHORS = ['other', 'USD', 'none', 'EUR', 'composite'] as const;
@@ -766,6 +777,10 @@ export type AnyName =
   | Measure
   | Agreement
   | Arrangement
+  | MoneyAim
+  | LawfulAim
+  | Decider
+  | Lever
   | FarmWorker
   | HouseholdKind
   | Sex
@@ -773,6 +788,7 @@ export type AnyName =
   | CompanySize
   | Answer
   | BenefitMonth
+  | Schooling
   | Borrower
   | Anchor
   | RuleLevel

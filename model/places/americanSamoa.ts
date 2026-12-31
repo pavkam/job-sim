@@ -118,17 +118,6 @@ export const americanSamoa = placeOnMap({
   companies: {
     safeReturn: estimatedBy(method.safeReturn),
     lendersAskForRisk: estimatedBy(method.lendersAskRisk),
-    newCapitalTax: estimatedBy(method.newCapitalTaxFill),
-  },
-
-  // Households and homes
-
-  households: {
-    shortOfMoneyOweHomeLoans: estimatedBy(method.shortOfMoneyLoans),
-    shortOfMoneyOweOtherLoans: estimatedBy(method.shortOfMoneyLoans),
-    shortOfMoneyIncome: estimatedBy(method.shortOfMoneyLoans),
-    shortOfMoneySpending: estimatedBy(method.shortOfMoneyLoans),
-    shortOfMoneyOwns: estimatedBy(method.shortOfMoneyLoans),
   },
 
   // Crime

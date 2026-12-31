@@ -2193,6 +2193,33 @@ export const brings: readonly Check[] = [
   check(
     'recalculated',
     'agrees',
+    'researcher-1',
+    '2026-12-31',
+    'Worked out again from the World Bank, {a}: the same',
+  ).with(['a'], {
+    AFG: { other: [2017], income: [2017], profit: [2017] },
+    AND: { other: [2024], income: [2024], profit: [2024] },
+    FSM: {
+      other: [2020],
+      consumption: [2020],
+      income: [2020],
+      profit: [2020],
+      property: [2020],
+      trade: [2020],
+    },
+    MMR: { other: [2019], income: [2019], profit: [2019] },
+    SMR: {
+      other: [2024],
+      consumption: [2024],
+      income: [2024],
+      profit: [2024],
+      property: [2024],
+      trade: [2024],
+    },
+  }),
+  check(
+    'recalculated',
+    'agrees',
     'developer-2',
     '2026-12-29',
     'Worked out again from the words of the method by someone who did not enter it. Read again at the OECD and added up by us',
@@ -5846,6 +5873,16 @@ export const brings: readonly Check[] = [
   check(
     'recalculated',
     'agrees',
+    'researcher-1',
+    '2026-12-31',
+    'Worked out again from similar countries: the same',
+  ).of({
+    'ARE KWT': 'other consumption income profit property trade',
+    'COM HTI LBY': 'other income profit',
+  }),
+  check(
+    'recalculated',
+    'agrees',
     'developer-2',
     '2026-12-29',
     '7 numbers worked out again from the words of the method by someone who did not enter them, largest difference {a}%. Read again at the OECD and added up by us',
@@ -7000,6 +7037,13 @@ export const brings: readonly Check[] = [
     },
   }),
   check(
+    'source_reread',
+    'agrees',
+    'researcher-1',
+    '2026-12-31',
+    'Worked out again from the OECD, 2024: the same',
+  ).of({ 'BWA ECU NRU PAK': every(7) }),
+  check(
     'recalculated',
     'agrees',
     'reviewer-2',
@@ -7082,6 +7126,13 @@ export const brings: readonly Check[] = [
     '2026-12-29',
     'Worked out again from the OECD file with the same rule and the same similar countries: the same number. Difference in percent.',
   ).with(['value', 'off'], { CUB: { consumption: [0.0613894, 0], trade: [0.00634546, 0] } }),
+  check(
+    'source_reread',
+    'agrees',
+    'researcher-1',
+    '2026-12-31',
+    'Worked out again from Eurostat, 2024: the same',
+  ).of({ CYP: every(7) }),
   check(
     'source_reread',
     'differs_open',
@@ -7170,6 +7221,13 @@ export const brings: readonly Check[] = [
   check(
     'recalculated',
     'agrees',
+    'researcher-1',
+    '2026-12-31',
+    'Worked out again from the OECD, 2015: the same',
+  ).of({ VEN: 'other income profit' }),
+  check(
+    'recalculated',
+    'agrees',
     'developer-2',
     '2026-12-29',
     '7 numbers worked out again from the words of the method by someone who did not enter them, largest difference 0.00%',
@@ -7192,4 +7250,11 @@ export const brings: readonly Check[] = [
   )
     .own()
     .of({ WLD: every(7) }),
+  check(
+    'recalculated',
+    'agrees',
+    'researcher-1',
+    '2026-12-31',
+    'The mean of 199 places by their GDP: the same',
+  ).of({ WLD: every(7) }),
 ];

@@ -284,6 +284,24 @@ export const tajikistan = countryModel({
     inflationThisYear: by.money.inflationThisYear.of(0.041, 2026, {
       note: 'From December to December: 4.7%',
     }),
+    ownTarget: measured(
+      share(0.05),
+      from.tajikistanGoal.at(
+        '“Inflation Target 5 % ± 2 p.p. (for 2026 )”',
+        2026,
+        'The bank calls its own way “inflation targeting”. Two points more or less are allowed',
+      ),
+      method.bankLaws,
+    ),
+    lawfulAim: measured(
+      share({ prices_first: 1 }),
+      from.tajikistanGoal.at(
+        '“the primary objective of the National Bank of Tajikistan is achieving and maintaining a stable level of domestic prices (inflation) in the long term”',
+        2026,
+        'Article 5 of its law, in the words of the bank. Further aims come after it',
+      ),
+      method.bankLaws,
+    ),
   },
 
   banks: {
@@ -482,7 +500,7 @@ export const tajikistan = countryModel({
   companies: {
     debt: by.companies.debt.of(0.0355, 2023),
     bankLoans: estimatedBy(method.bankLoansCompaniesCredit),
-    loanRate: by.companies.loanRate.wbLendingRate.of(0.2355, 2019),
+    loanRate: estimatedBy(method.loanRateUsualGap),
     cash: estimatedBy(method.banksFill),
     profitsOwnedAbroad: by.companies.profitsOwnedAbroad.of(0.015, 2023, {
       at: 'IMF BOP, debit: D_F5_D4S (direct investment income on equity, with reinvested earnings) + P_F5_D4S (portfolio equity income), 2021, 2022, 2023, 0.0121 of GDP (World Bank NY.GDP.MKTP.CD); over GDP times one minus the labour share (0.81 of GDP)',

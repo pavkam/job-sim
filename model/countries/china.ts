@@ -136,6 +136,7 @@ export const china = countryModel({
       },
       2025,
     ),
+    stateByIsic: estimatedBy(method.stateStaffEnds),
     byIsic: table.jobs.byIsic.CHN,
     payShare: estimatedBy(method.payShareByGroup),
     gdpShare: estimatedBy(method.gdpShareByGroup),
@@ -310,6 +311,51 @@ export const china = countryModel({
     inflationThisYear: by.money.inflationThisYear.of(0.01028, 2026, {
       note: 'From December to December: 1.3%',
     }),
+    aim: measured(
+      share({ steered: 1 }),
+      from.safeManaged.at(
+        '“keeping the RMB exchange rate basically stable at an equilibrium and adaptive level”',
+        2019,
+        'It calls this a managed floating rate, by the market and a mix of currencies',
+      ),
+      method.moneyAim,
+    ),
+    priceGoal: measured(
+      share(0.02),
+      from.chinaPlan2026.at(
+        '“CPI increase of around 2 percent”',
+        2026,
+        'One of the yearly targets of the government, beside growth of 4.5 to 5% and unemployment of about 5.5% in the cities',
+      ),
+      method.bankLaws,
+    ),
+    lawfulAim: measured(
+      share({ worth: 1 }),
+      from.chinaBankLaw.at(
+        '“The aim of monetary policies shall be to maintain the stability of the value of the currency and thereby promote economic growth”',
+        2003,
+        'Article 3. By the news agency Xinhua the parliament changed this law on 31 December 2026. The change holds from 1 April 2027, and we have not read its text',
+      ),
+      method.bankLaws,
+    ),
+    decidedBy: measured(
+      share({ government: 1 }),
+      from.chinaBankLaw.at(
+        '“shall report its decisions to the State Council for approval concerning the annual money supply, interest rate, foreign exchange rates”',
+        2003,
+        'Article 5. By the news agency Xinhua the parliament changed this law on 31 December 2026. The change holds from 1 April 2027, and we have not read its text',
+      ),
+      method.bankLaws,
+    ),
+    bankMoves: measured(
+      share({ both: 1 }),
+      from.chinaBankLaw.at(
+        '“shall report its decisions to the State Council for approval concerning the annual money supply, interest rate, foreign exchange rates”',
+        2003,
+        'Article 5 names the money supply beside the interest rate. By the news agency Xinhua the parliament changed this law on 31 December 2026. The change holds from 1 April 2027, and we have not read its text',
+      ),
+      method.bankLaws,
+    ),
   },
 
   banks: {

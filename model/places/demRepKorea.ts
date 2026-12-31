@@ -113,17 +113,11 @@ export const demRepKorea = placeOnMap({
       at: 'Damodaran, Country Default Spreads and Risk Premiums, January 5, 2026, column Equity Risk Premium, row Korea, D.P.R.',
     }),
     lendersAskForRisk: estimatedBy(method.lendersAskRisk),
-    newCapitalTax: estimatedBy(method.newCapitalTaxFill),
   },
 
   // Households and homes
 
   households: {
-    shortOfMoneyOweHomeLoans: estimatedBy(method.shortOfMoneyLoans),
-    shortOfMoneyOweOtherLoans: estimatedBy(method.shortOfMoneyLoans),
-    shortOfMoneyIncome: estimatedBy(method.shortOfMoneyLoans),
-    shortOfMoneySpending: estimatedBy(method.shortOfMoneyLoans),
-    shortOfMoneyOwns: estimatedBy(method.shortOfMoneyLoans),
     electricity: by.households.electricity.of(0.614, 2024),
   },
 });

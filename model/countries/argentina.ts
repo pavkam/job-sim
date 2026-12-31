@@ -335,6 +335,15 @@ export const argentina = countryModel({
     inflationThisYear: by.money.inflationThisYear.of(0.32497, 2026, {
       note: 'From December to December: 29.5%',
     }),
+    lawfulAim: measured(
+      share({ worth: 1 }),
+      from.argentinaBankLaw.at(
+        '“Es misión primaria y fundamental del Banco Central de la República Argentina preservar el valor de la moneda”',
+        2026,
+        'Article 3, new since 9 December 2026',
+      ),
+      method.bankLaws,
+    ),
   },
 
   banks: {
@@ -547,7 +556,7 @@ export const argentina = countryModel({
     bankLoans: estimatedBy(method.bankLoansCompaniesCredit),
     bankLoansOfSmall: by.companies.bankLoansOfSmall.of(0.4367, 2025),
     loanRate: by.companies.loanRate.wbLendingRate.of(0.4602, 2025, {
-      note: note.lendingRateCompanies2,
+      note: note.lendingRateCompanies4,
     }),
     cash: estimatedBy(method.banksFill),
     profitsOwnedAbroad: by.companies.profitsOwnedAbroad.of(0.0258, 2023, {

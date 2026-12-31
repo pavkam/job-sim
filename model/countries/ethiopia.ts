@@ -330,6 +330,24 @@ export const ethiopia = countryModel({
     inflationThisYear: by.money.inflationThisYear.of(0.11707, 2026, {
       note: 'From December to December: 13.9%',
     }),
+    lawfulAim: measured(
+      share({ prices: 1 }),
+      from.ethiopiaStatement202607.at(
+        '“The National Bank remains committed to its price stability mandate”',
+        2026,
+        'In the words of the bank. We have not read its law',
+      ),
+      method.bankLaws,
+    ),
+    bankMoves: measured(
+      share({ rate: 1 }),
+      from.ethiopiaStatement202607.at(
+        '“now has a fully functioning interest-rate-based framework at its disposal”',
+        2026,
+        'Since July 2026. Before that it put a cap on how much more banks may lend',
+      ),
+      method.bankLaws,
+    ),
   },
 
   banks: {
@@ -487,7 +505,7 @@ export const ethiopia = countryModel({
   companies: {
     debt: estimatedBy(method.companyDebtFill),
     bankLoans: estimatedBy(method.banksFill),
-    loanRate: estimatedBy(method.banksFill),
+    loanRate: estimatedBy(method.loanRateUsualGap),
     cash: estimatedBy(method.banksFill),
     profitsOwnedAbroad: estimatedBy(method.profitOwnedAbroadIncome),
     profitsFromAbroad: by.companies.profitsFromAbroad.of(0, 2023, {

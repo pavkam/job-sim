@@ -1,4 +1,4 @@
-import { check, type Check } from '../../kit/check';
+import { check, every, type Check } from '../../kit/check';
 
 export const informalByIsco: readonly Check[] = [
   check(
@@ -128,4 +128,57 @@ export const informalByIsco: readonly Check[] = [
       'AFG AGO ARE ARG ARM BEN BFA BGD BHS BIH BOL BRA BRB BRN BWA CHL CIV CMR COD COK COL COM CPV CRI DJI DOM ECU EGY ETH FJI GAB GEO GHA GMB GNB GNQ GRD GTM GUY HND IDN IND IRQ JAM JOR KEN KGZ KHM KIR LAO LBN LBR LCA LKA LSO MDA MDG MDV MEX MHL MKD MLI MMR MNG MOZ MUS MWI NER NGA NPL NRU PAK PAN PER PRY PSE RUS RWA SDN SEN SLE SLV SOM SRB SUR SWZ SYC TCD TGO THA TJK TLS TON TUN TUR TUV TZA UGA URY VNM VUT WLF WSM ZMB ZWE':
         'whole',
     }),
+  check(
+    'recalculated',
+    'agrees',
+    'researcher-1',
+    '2026-12-31',
+    'Read anew at the ILO and worked out again from the survey that the record names, with a script of its own',
+  ).of({
+    'AFG BHS COM GNB LBR MKD NER SDN SWZ TGO TJK TUV VUT WSM': every(7),
+    'AGO ARE BFA BGD ETH GEO IDN IRQ KEN KHM MDG MEX MOZ MWI SEN THA UGA VNM': every(10),
+    'ARG BEN BOL BRA BRB CHL CIV CMR COL DOM ECU EGY FJI GHA GNQ GTM GUY IND JAM KGZ KIR LAO LBN MDV MHL MUS NGA NPL PAK PER PRY PSE RUS RWA SLV SUR TUN TUR TZA URY':
+      every(9),
+    'ARM BIH BRN BWA COD CRI DJI GMB GRD HND JOR LKA LSO MMR MNG PAN SRB SYC TLS TON ZMB ZWE':
+      every(8),
+    'COK CPV LCA MLI SLE TCD': every(6),
+    'GAB MDA SOM': every(5),
+    'NRU WLF': every(3),
+  }),
+  check(
+    'range',
+    'differs_open',
+    'researcher-1',
+    '2026-12-31',
+    'The middle of the {a} other surveys of this country since 2012 is {b}%. So it may stand on few people, or something changed in the survey',
+  ).with(['a', 'b'], {
+    AGO: { '0': [5, 65], '1': [5, 64], '2': [5, 59], '3': [5, 59], '4': [5, 63] },
+    BIH: { '6': [9, 38] },
+    BOL: { '1': [11, 31] },
+    BRN: { '7': [8, 53] },
+    CIV: { '3': [3, 44], '4': [3, 34] },
+    COL: { '2': [12, 24], '3': [12, 28], '8': [12, 47] },
+    EGY: { '3': [7, 8], '8': [7, 41], '9': [7, 46] },
+    GEO: { '6': [5, 74] },
+    GMB: { '4': [4, 31] },
+    KGZ: { '1': [10, 15], '8': [10, 51] },
+    KHM: { '0': [2, 33], '1': [2, 62], '2': [2, 51], '3': [2, 71], '4': [2, 70], '8': [2, 93] },
+    MDV: { '2': [2, 22], '5': [2, 47], '7': [2, 58], '8': [2, 41], '9': [2, 41] },
+    MUS: {
+      '1': [9, 21],
+      '2': [11, 47],
+      '3': [11, 43],
+      '4': [9, 27],
+      '5': [11, 46],
+      '6': [11, 53],
+      '9': [11, 54],
+    },
+    PAK: { '1': [6, 10], '2': [6, 22], '3': [6, 28], '4': [6, 16] },
+    PSE: { '8': [11, 74] },
+    SYC: { '7': [3, 28] },
+    UGA: { '1': [2, 59] },
+    WSM: { '6': [2, 47] },
+    ZMB: { '5': [6, 64] },
+    ZWE: { '3': [6, 35], '7': [6, 72] },
+  }),
 ];

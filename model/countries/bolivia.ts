@@ -1,6 +1,6 @@
 import { countryModel } from '../kit/country';
 import { estimatedBy, withRest } from '../kit/estimate';
-import { joined, words } from '../kit/number';
+import { joined, measured, share, words } from '../kit/number';
 import * as method from '../methods';
 import { stillCurrency } from '../money/currency';
 import * as note from '../notes';
@@ -301,6 +301,24 @@ export const bolivia = countryModel({
     inflationThisYear: by.money.inflationThisYear.of(0.12698, 2026, {
       note: 'From December to December: 14.2%',
     }),
+    lawfulAim: measured(
+      share({ prices: 1 }),
+      from.boliviaBankLaw.at(
+        '“El objeto del BCB es procurar la estabilidad del poder adquisitivo interno de la moneda nacional”',
+        2025,
+        'Article 2: what the money buys at home. By article 4 the bank takes the policy of the government into account',
+      ),
+      method.bankLaws,
+    ),
+    bankMoves: measured(
+      share({ amount: 1 }),
+      from.boliviaBankLaw.at(
+        '“regulará la cantidad de dinero y el volumen del crédito de acuerdo con su programa monetario”',
+        2025,
+        'Article 6',
+      ),
+      method.bankLaws,
+    ),
   },
 
   banks: {

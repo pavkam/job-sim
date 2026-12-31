@@ -79,7 +79,6 @@ export const wallisAndFutunaIslands = placeOnMap({
   companies: {
     safeReturn: estimatedBy(method.safeReturn),
     lendersAskForRisk: estimatedBy(method.lendersAskRisk),
-    newCapitalTax: estimatedBy(method.newCapitalTaxFill),
   },
 
   farms: {
@@ -92,11 +91,6 @@ export const wallisAndFutunaIslands = placeOnMap({
   // Households and homes
 
   households: {
-    shortOfMoneyOweHomeLoans: estimatedBy(method.shortOfMoneyLoans),
-    shortOfMoneyOweOtherLoans: estimatedBy(method.shortOfMoneyLoans),
-    shortOfMoneyIncome: estimatedBy(method.shortOfMoneyLoans),
-    shortOfMoneySpending: estimatedBy(method.shortOfMoneyLoans),
-    shortOfMoneyOwns: estimatedBy(method.shortOfMoneyLoans),
     livesAs: by.households.livesAs.of(
       {
         alone: 0.02384,

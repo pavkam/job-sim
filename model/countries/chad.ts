@@ -269,6 +269,7 @@ export const chad = countryModel({
     inflationThisYear: by.money.inflationThisYear.of(-0.00682, 2026, {
       note: 'From December to December: 5.7%',
     }),
+    aim: by.money.aim.bdfFrancs.of({ law: 1 }, 2026),
   },
 
   banks: {
@@ -388,7 +389,7 @@ export const chad = countryModel({
   companies: {
     debt: by.companies.debt.of(0.052, 2021),
     bankLoans: estimatedBy(method.bankLoansCompaniesCredit),
-    loanRate: estimatedBy(method.banksFill),
+    loanRate: estimatedBy(method.loanRateUsualGap),
     cash: estimatedBy(method.banksFill),
     profitsOwnedAbroad: estimatedBy(method.profitOwnedAbroadFill),
     profitsFromAbroad: estimatedBy(method.profitReceivedAbroadFill),

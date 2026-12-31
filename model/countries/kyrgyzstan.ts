@@ -334,6 +334,24 @@ export const kyrgyzstan = countryModel({
     inflationThisYear: by.money.inflationThisYear.of(0.12662, 2026, {
       note: 'From December to December: 15.0%',
     }),
+    ownTarget: measured(
+      share(0.06),
+      from.kyrgyzReport2025.at(
+        '“The monetary policy target is defined as keeping the inflation rate within 5- 7 percent in the medium term”',
+        2025,
+        'The bank names a range of 5 to 7%. We write down its middle',
+      ),
+      method.bankLaws,
+    ),
+    lawfulAim: measured(
+      share({ prices: 1 }),
+      from.kyrgyzReport2025.at(
+        '“the main goal of the National Bank’s activity is to achieve and maintain price stability through appropriate monetary policy”',
+        2025,
+        'What its law says, in the words of the bank',
+      ),
+      method.bankLaws,
+    ),
   },
 
   banks: {

@@ -858,4 +858,11 @@ export const income: readonly Check[] = [
   )
     .own()
     .of({ WLD: 'whole' }),
+  check(
+    'recalculated',
+    'agrees',
+    'researcher-1',
+    '2026-12-31',
+    'The mean of 199 places by their GDP: the same',
+  ).of({ WLD: 'whole' }),
 ];

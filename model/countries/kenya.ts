@@ -174,6 +174,15 @@ export const kenya = countryModel({
         method.trainingByLaw,
       ),
     ),
+    openByLaw: measured(
+      share({ child_carers: 1 }),
+      from.kenCarePolicy.at(
+        'Section 2.4, PDF page 31: private child care “is not regulated by requirements such as mandatory registration, licensing”',
+        2025,
+        'For children under four, whom only private places and nannies care for. Teachers of kindergartens are another kind of work',
+      ),
+      method.openByLaw,
+    ),
     byIsco: by.jobs.byIsco.of(
       {
         '1': 2_097_939,

@@ -180,6 +180,29 @@ const MEASURE_NAMES: Readonly<Record<string, string>> = {
   buys: 'By what it buys there',
 };
 const LOSS_NAMES: Readonly<Record<string, string>> = { yes: 'After some years', no: 'Never' };
+const LAWFUL_NAMES: Readonly<Record<string, string>> = {
+  prices: 'Steady prices',
+  prices_first: 'Steady prices first, then what helps the economy',
+  several: 'Several aims side by side',
+  worth: 'The worth of the money',
+};
+const DECIDER_NAMES: Readonly<Record<string, string>> = {
+  bank: 'The central bank itself',
+  government: 'The government has to agree',
+};
+const LEVER_NAMES: Readonly<Record<string, string>> = {
+  rate: 'An interest rate',
+  amount: 'The amount of money and loans',
+  both: 'A rate and an amount',
+};
+const AIM_NAMES: Readonly<Record<string, string>> = {
+  law: 'Held at a rate by a law or a treaty',
+  promise: 'Held at a rate by a promise of its own',
+  steered: 'Steered, without a promised rate',
+  level: 'Set by the market, but the central bank may move it when it is too high or too low',
+  calm: 'Set by the market, the central bank only calms wild days',
+  market: 'Set by the market',
+};
 const HELD_NAMES: Readonly<Record<string, string>> = { yes: 'It did', no: 'It did not' };
 const EDGE_NAMES: Readonly<Record<string, string>> = { from: 'From', to: 'To' };
 const MONEY_NAMES: Readonly<Record<string, string>> = {
@@ -234,6 +257,13 @@ const FUND_OUT_NAMES: Readonly<Record<string, string>> = {
 const MONTH_NAMES: Readonly<Record<string, string>> = Object.fromEntries(
   Array.from({ length: 61 }, (_, i) => [`m${i + 1}`, `From month ${i + 1}`]),
 );
+/** By the level of schooling that the work asks for, as the list of occupations of the ILO has it. */
+const SCHOOLING_NAMES: Readonly<Record<string, string>> = {
+  level1: 'Simple work',
+  level2: 'Work that asks for some training',
+  level3: 'Work that asks for a diploma',
+  level4: 'Work that asks for a degree',
+};
 const TENURE_NAMES: Readonly<Record<string, string>> = {
   y1: 'After 1 year in the job',
   y5: 'After 5 years in the job',
@@ -266,6 +296,10 @@ export const PART_NAMES: Readonly<Partial<Record<string, Readonly<Record<string,
   swf_out_rule: FUND_OUT_NAMES,
   loans_in_foreign_currency_by_borrower: BORROWER_NAMES,
   foreign_owed_in_currency: MONEY_NAMES,
+  money_aim: AIM_NAMES,
+  bank_aim_by_law: LAWFUL_NAMES,
+  bank_decided_by: DECIDER_NAMES,
+  bank_moves: LEVER_NAMES,
   money_held_down: HELD_NAMES,
   company_loss_ends: LOSS_NAMES,
   farm_workers_by_status: FARM_WORKER_NAMES,
@@ -278,6 +312,12 @@ export const PART_NAMES: Readonly<Partial<Record<string, Readonly<Record<string,
   employers_closing_by_size: COMPANY_SIZE_NAMES,
   staff_in_closing_by_size: COMPANY_SIZE_NAMES,
   benefit_steps: MONTH_NAMES,
+  no_choice_after_1_month: SCHOOLING_NAMES,
+  no_choice_after_3_months: SCHOOLING_NAMES,
+  no_choice_after_6_months: SCHOOLING_NAMES,
+  no_choice_after_12_months: SCHOOLING_NAMES,
+  no_choice_after_24_months: SCHOOLING_NAMES,
+  nobody_else_earns: SCHOOLING_NAMES,
   notice_months: TENURE_NAMES,
   severance_months: TENURE_NAMES,
   population_by_age: {

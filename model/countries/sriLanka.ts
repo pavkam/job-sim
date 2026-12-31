@@ -528,7 +528,7 @@ export const sriLanka = countryModel({
   companies: {
     debt: by.companies.debt.of(0.4397, 2019),
     bankLoans: estimatedBy(method.banksFill),
-    loanRate: by.companies.loanRate.wbLendingRate.of(0.1124, 2019),
+    loanRate: estimatedBy(method.loanRateUsualGap),
     cash: estimatedBy(method.banksFill),
     profitsOwnedAbroad: by.companies.profitsOwnedAbroad.of(0.0122, 2023, {
       at: 'IMF BOP, debit: D_F5_D4S (direct investment income on equity, with reinvested earnings) + P_F5_D4S (portfolio equity income), 2021, 2022, 2023, 0.0088 of GDP (World Bank NY.GDP.MKTP.CD); over GDP times one minus the labour share (0.7185 of GDP)',

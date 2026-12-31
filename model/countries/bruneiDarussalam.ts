@@ -1,6 +1,6 @@
 import { countryModel } from '../kit/country';
 import { estimatedBy, withRest } from '../kit/estimate';
-import { joined, words } from '../kit/number';
+import { joined, measured, share, words } from '../kit/number';
 import * as method from '../methods';
 import { peggedCurrency } from '../money/currency';
 import * as note from '../notes';
@@ -291,6 +291,15 @@ export const bruneiDarussalam = countryModel({
     inflationThisYear: by.money.inflationThisYear.of(0.008, 2026, {
       note: 'From December to December: 0.8%',
     }),
+    aim: measured(
+      share({ promise: 1 }),
+      from.bdcbFramework.at(
+        '“the local currency is pegged to the Singapore dollar at par”',
+        2026,
+        note.moneyAim3,
+      ),
+      method.moneyAim,
+    ),
   },
 
   banks: {

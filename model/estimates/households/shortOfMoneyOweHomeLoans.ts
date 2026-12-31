@@ -10,7 +10,7 @@ const listWbGdpPersonPpp = guesses(
   'share',
   from.wbGdpPersonPpp,
   'households_short_of_money of {code} (99%), less the gap for home loans in the United States and Mexico',
-  { error: noneKnown, note: note.shortOfMoneyOweHomeLoans7, method: method.shortOfMoneyLoans },
+  { error: noneKnown, note: note.shortOfMoneyOweHomeLoans4, method: method.shortOfMoneyLoans },
 );
 const listEurostatSilcBill = guesses(
   'share',
@@ -29,12 +29,18 @@ const listOecdWealth = guesses(
   { error: noneKnown, note: note.shortOfMoneyOweHomeLoans2, method: method.shortOfMoneyLoans },
 );
 
-const shared = listWbGdpPersonPpp.of(0.982, 2025, {
+const shared = listWbGdpPersonPpp.of(0.97, 2024, {
+  note: 'A guess. Between 96% and 98% if the share of households is right',
+});
+const shared2 = listWbGdpPersonPpp.of(0.982, 2025, {
   note: 'A guess. Between 98% and 99% if the share of households is right',
+});
+const shared3 = listWbGdpPersonPpp.of(0.971, 2025, {
+  note: 'A guess. Between 96% and 98% if the share of households is right',
 });
 
 export const shortOfMoneyOweHomeLoans = {
-  AFG: listWbGdpPersonPpp.of(0.97, 2024, { note: note.shortOfMoneyOweHomeLoans9 }),
+  AFG: shared,
   AGO: listWbGdpPersonPpp.of(0.767, 2025, {
     at: 'households_short_of_money of AGO (85%), less the gap for home loans in the United States and Mexico',
     note: 'A guess. Between 74% and 79% if the share of households is right',
@@ -127,6 +133,7 @@ export const shortOfMoneyOweHomeLoans = {
   }),
   BWA: listWbGdpPersonPpp.of(0.577, 2025, {
     at: 'households_short_of_money of BWA (70%), less the gap for home loans in the United States and Mexico',
+    note: 'A guess. Between 54% and 61% if the share of households is right',
   }),
   CAN: listOecdWealth.of(0.201, 2023, { note: note.shortOfMoneyOweHomeLoans3 }),
   CHE: listEurostatSilcBill.of(0.161, 2024, {
@@ -149,7 +156,7 @@ export const shortOfMoneyOweHomeLoans = {
     at: 'households_short_of_money of CMR (93%), less the gap for home loans in the United States and Mexico',
     note: 'A guess. Between 86% and 89% if the share of households is right',
   }),
-  COD: listWbGdpPersonPpp.of(0.977, 2025, { note: note.shortOfMoneyOweHomeLoans10 }),
+  COD: listWbGdpPersonPpp.of(0.977, 2025),
   COG: listWbGdpPersonPpp.of(0.839, 2025, {
     at: 'households_short_of_money of COG (91%), less the gap for home loans in the United States and Mexico',
     note: 'A guess. Between 82% and 86% if the share of households is right',
@@ -172,7 +179,7 @@ export const shortOfMoneyOweHomeLoans = {
   }),
   CUB: listWbGdpPersonPpp.of(0.562, 2024, {
     at: 'households_short_of_money of CUB (68%), less the gap for home loans in the United States and Mexico',
-    note: note.shortOfMoneyOweHomeLoans6,
+    note: 'A guess. Between 53% and 60% if the share of households is right',
   }),
   CYP: listEurostatSilcBill.of(0.269, 2025, {
     at: 'households_short_of_money of CYP (38%), less the gap for home loans in the United States and Mexico',
@@ -221,7 +228,7 @@ export const shortOfMoneyOweHomeLoans = {
   }),
   FIN: listOecdWealth.of(0.22, 2019, {
     at: 'households_short_of_money of FIN (33%), less the gap for home loans in the United States and Mexico',
-    note: note.shortOfMoneyOweHomeLoans4,
+    note: 'A guess. Between 19% and 25% if the share of households is right',
   }),
   FJI: listWbGdpPersonPpp.of(0.647, 2025, {
     at: 'households_short_of_money of FJI (76%), less the gap for home loans in the United States and Mexico',
@@ -261,7 +268,7 @@ export const shortOfMoneyOweHomeLoans = {
   }),
   GRC: listOecdWealth.of(0.344, 2021, {
     at: 'households_short_of_money of GRC (47%), less the gap for home loans in the United States and Mexico',
-    note: note.shortOfMoneyOweHomeLoans5,
+    note: 'A guess. Between 31% and 38% if the share of households is right',
   }),
   GTM: listWbGdpPersonPpp.of(0.666, 2025, {
     at: 'households_short_of_money of GTM (77%), less the gap for home loans in the United States and Mexico',
@@ -371,7 +378,7 @@ export const shortOfMoneyOweHomeLoans = {
     at: 'households_short_of_money of LBN (82%), less the gap for home loans in the United States and Mexico',
     note: 'A guess. Between 70% and 76% if the share of households is right',
   }),
-  LBR: listWbGdpPersonPpp.of(0.976, 2025, { note: note.shortOfMoneyOweHomeLoans10 }),
+  LBR: listWbGdpPersonPpp.of(0.976, 2025),
   LBY: listWbGdpPersonPpp.of(0.631, 2025, {
     at: 'households_short_of_money of LBY (74%), less the gap for home loans in the United States and Mexico',
     note: 'A guess. Between 60% and 66% if the share of households is right',
@@ -390,7 +397,7 @@ export const shortOfMoneyOweHomeLoans = {
   }),
   LTU: listOecdWealth.of(0.565, 2021, {
     at: 'households_short_of_money of LTU (69%), less the gap for home loans in the United States and Mexico',
-    note: note.shortOfMoneyOweHomeLoans6,
+    note: 'A guess. Between 53% and 60% if the share of households is right',
   }),
   LUX: listOecdWealth.of(0.194, 2021, {
     at: 'households_short_of_money of LUX (29%), less the gap for home loans in the United States and Mexico',
@@ -411,7 +418,7 @@ export const shortOfMoneyOweHomeLoans = {
     at: 'households_short_of_money of MDA (71%), less the gap for home loans in the United States and Mexico',
     note: 'A guess. Between 55% and 62% if the share of households is right',
   }),
-  MDG: listWbGdpPersonPpp.of(0.976, 2025, { note: note.shortOfMoneyOweHomeLoans10 }),
+  MDG: listWbGdpPersonPpp.of(0.976, 2025),
   MDV: listWbGdpPersonPpp.of(0.48, 2025, {
     at: 'households_short_of_money of MDV (61%), less the gap for home loans in the United States and Mexico',
     note: 'A guess. Between 44% and 52% if the share of households is right',
@@ -430,7 +437,7 @@ export const shortOfMoneyOweHomeLoans = {
   }),
   MMR: listWbGdpPersonPpp.of(0.871, 2025, {
     at: 'households_short_of_money of MMR (93%), less the gap for home loans in the United States and Mexico',
-    note: note.shortOfMoneyOweHomeLoans8,
+    note: 'A guess. Between 85% and 89% if the share of households is right',
   }),
   MNE: listEurostatSilcBill.of(0.421, 2024, {
     at: 'households_short_of_money of MNE (55%), less the gap for home loans in the United States and Mexico',
@@ -438,8 +445,9 @@ export const shortOfMoneyOweHomeLoans = {
   }),
   MNG: listWbGdpPersonPpp.of(0.576, 2025, {
     at: 'households_short_of_money of MNG (70%), less the gap for home loans in the United States and Mexico',
+    note: 'A guess. Between 54% and 61% if the share of households is right',
   }),
-  MOZ: shared,
+  MOZ: shared2,
   MRT: listWbGdpPersonPpp.of(0.83, 2025, {
     at: 'households_short_of_money of MRT (90%), less the gap for home loans in the United States and Mexico',
     note: 'A guess. Between 81% and 85% if the share of households is right',
@@ -448,7 +456,7 @@ export const shortOfMoneyOweHomeLoans = {
     at: 'households_short_of_money of MUS (54%), less the gap for home loans in the United States and Mexico',
     note: 'A guess. Between 37% and 45% if the share of households is right',
   }),
-  MWI: listWbGdpPersonPpp.of(0.977, 2025, { note: note.shortOfMoneyOweHomeLoans10 }),
+  MWI: listWbGdpPersonPpp.of(0.977, 2025),
   MYS: listWbGdpPersonPpp.of(0.37, 2025, {
     at: 'households_short_of_money of MYS (50%), less the gap for home loans in the United States and Mexico',
     note: 'A guess. Between 34% and 40% if the share of households is right',
@@ -461,7 +469,7 @@ export const shortOfMoneyOweHomeLoans = {
     at: 'households_short_of_money of NCL (29%), less the gap for home loans in the United States and Mexico',
     note: note.shortOfMoneyOweHomeLoans,
   }),
-  NER: listWbGdpPersonPpp.of(0.971, 2025, { note: note.shortOfMoneyOweHomeLoans9 }),
+  NER: shared3,
   NGA: listWbGdpPersonPpp.of(0.783, 2025, {
     at: 'households_short_of_money of NGA (87%), less the gap for home loans in the United States and Mexico',
     note: 'A guess. Between 76% and 81% if the share of households is right',
@@ -480,7 +488,7 @@ export const shortOfMoneyOweHomeLoans = {
   }),
   NPL: listWbGdpPersonPpp.of(0.867, 2025, {
     at: 'households_short_of_money of NPL (92%), less the gap for home loans in the United States and Mexico',
-    note: note.shortOfMoneyOweHomeLoans8,
+    note: 'A guess. Between 85% and 89% if the share of households is right',
   }),
   NZL: listOecdWealth.of(0.325, 2018, {
     at: 'households_short_of_money of NZL (45%), less the gap for home loans in the United States and Mexico',
@@ -552,12 +560,12 @@ export const shortOfMoneyOweHomeLoans = {
   }),
   SAU: listWbGdpPersonPpp.of(0.221, 2025, {
     at: 'households_short_of_money of SAU (33%), less the gap for home loans in the United States and Mexico',
-    note: note.shortOfMoneyOweHomeLoans4,
+    note: 'A guess. Between 19% and 25% if the share of households is right',
   }),
-  SDN: listWbGdpPersonPpp.of(0.971, 2025, { note: note.shortOfMoneyOweHomeLoans9 }),
+  SDN: shared3,
   SEN: listWbGdpPersonPpp.of(0.867, 2025, {
     at: 'households_short_of_money of SEN (92%), less the gap for home loans in the United States and Mexico',
-    note: note.shortOfMoneyOweHomeLoans8,
+    note: 'A guess. Between 85% and 89% if the share of households is right',
   }),
   SGP: listWbGdpPersonPpp.of(0.0853, 2025, {
     at: 'households_short_of_money of SGP (15%), less the gap for home loans in the United States and Mexico',
@@ -575,7 +583,7 @@ export const shortOfMoneyOweHomeLoans = {
     at: 'households_short_of_money of SLV (79%), less the gap for home loans in the United States and Mexico',
     note: 'A guess. Between 65% and 72% if the share of households is right',
   }),
-  SOM: shared,
+  SOM: shared2,
   SRB: listEurostatSilcBill.of(0.307, 2025),
   STP: listWbGdpPersonPpp.of(0.861, 2025, {
     at: 'households_short_of_money of STP (92%), less the gap for home loans in the United States and Mexico',
@@ -615,7 +623,7 @@ export const shortOfMoneyOweHomeLoans = {
   }),
   TJK: listWbGdpPersonPpp.of(0.874, 2025, {
     at: 'households_short_of_money of TJK (93%), less the gap for home loans in the United States and Mexico',
-    note: note.shortOfMoneyOweHomeLoans8,
+    note: 'A guess. Between 85% and 89% if the share of households is right',
   }),
   TKM: listWbGdpPersonPpp.of(0.551, 2025, {
     at: 'households_short_of_money of TKM (67%), less the gap for home loans in the United States and Mexico',
@@ -685,7 +693,7 @@ export const shortOfMoneyOweHomeLoans = {
     at: 'households_short_of_money of WSM (87%), less the gap for home loans in the United States and Mexico',
     note: 'A guess. Between 76% and 81% if the share of households is right',
   }),
-  YEM: listWbGdpPersonPpp.of(0.97, 2024, { note: note.shortOfMoneyOweHomeLoans9 }),
+  YEM: shared,
   ZAF: listWbGdpPersonPpp.of(0.643, 2025, {
     at: 'households_short_of_money of ZAF (75%), less the gap for home loans in the United States and Mexico',
     note: 'A guess. Between 61% and 68% if the share of households is right',
@@ -702,40 +710,19 @@ export const shortOfMoneyOweHomeLoans = {
     at: 'households_short_of_money of ABW (42%), less the gap for home loans in the United States and Mexico',
     note: 'A guess. Between 27% and 33% if the share of households is right',
   }),
-  AIA: listWbGdpPersonPpp.of(0.562, 2024, {
-    at: 'households_short_of_money of AIA (68%), less the gap for home loans in the United States and Mexico',
-    note: note.shortOfMoneyOweHomeLoans6,
-  }),
-  ALA: listWbGdpPersonPpp.of(0.576, 2024, {
-    at: 'households_short_of_money of ALA (70%), less the gap for home loans in the United States and Mexico',
-  }),
   AND: listWbGdpPersonPpp.of(0.205, 2025, {
     at: 'households_short_of_money of AND (31%), less the gap for home loans in the United States and Mexico',
     note: note.shortOfMoneyOweHomeLoans3,
-  }),
-  ASM: listWbGdpPersonPpp.of(0.188, 2024, {
-    at: 'households_short_of_money of ASM (29%), less the gap for home loans in the United States and Mexico',
-    note: note.shortOfMoneyOweHomeLoans,
-  }),
-  ATF: listWbGdpPersonPpp.of(0.576, 2024, {
-    at: 'households_short_of_money of ATF (70%), less the gap for home loans in the United States and Mexico',
   }),
   ATG: listWbGdpPersonPpp.of(0.421, 2025, {
     at: 'households_short_of_money of ATG (55%), less the gap for home loans in the United States and Mexico',
     note: 'A guess. Between 39% and 46% if the share of households is right',
   }),
-  BLM: listWbGdpPersonPpp.of(0.576, 2024, {
-    at: 'households_short_of_money of BLM (70%), less the gap for home loans in the United States and Mexico',
-  }),
   BMU: listWbGdpPersonPpp.of(0.124, 2025, {
     at: 'households_short_of_money of BMU (20%), less the gap for home loans in the United States and Mexico',
     note: 'A guess. Between 11% and 14% if the share of households is right',
   }),
-  CAF: listWbGdpPersonPpp.of(0.974, 2025, { note: note.shortOfMoneyOweHomeLoans10 }),
-  COK: listWbGdpPersonPpp.of(0.629, 2024, {
-    at: 'households_short_of_money of COK (74%), less the gap for home loans in the United States and Mexico',
-    note: 'A guess. Between 59% and 66% if the share of households is right',
-  }),
+  CAF: listWbGdpPersonPpp.of(0.974, 2025),
   CUW: listWbGdpPersonPpp.of(0.418, 2025, {
     at: 'households_short_of_money of CUW (55%), less the gap for home loans in the United States and Mexico',
     note: 'A guess. Between 38% and 45% if the share of households is right',
@@ -748,15 +735,6 @@ export const shortOfMoneyOweHomeLoans = {
     at: 'households_short_of_money of DMA (67%), less the gap for home loans in the United States and Mexico',
     note: 'A guess. Between 51% and 58% if the share of households is right',
   }),
-  ERI: listWbGdpPersonPpp.of(0.971, 2024, { note: note.shortOfMoneyOweHomeLoans9 }),
-  ESH: listWbGdpPersonPpp.of(0.834, 2024, {
-    at: 'households_short_of_money of ESH (90%), less the gap for home loans in the United States and Mexico',
-    note: 'A guess. Between 81% and 86% if the share of households is right',
-  }),
-  FLK: listWbGdpPersonPpp.of(0.347, 2024, {
-    at: 'households_short_of_money of FLK (47%), less the gap for home loans in the United States and Mexico',
-    note: note.shortOfMoneyOweHomeLoans5,
-  }),
   FRO: listWbGdpPersonPpp.of(0.189, 2025, {
     at: 'households_short_of_money of FRO (29%), less the gap for home loans in the United States and Mexico',
     note: 'A guess. Between 17% and 21% if the share of households is right',
@@ -765,47 +743,17 @@ export const shortOfMoneyOweHomeLoans = {
     at: 'households_short_of_money of FSM (95%), less the gap for home loans in the United States and Mexico',
     note: 'A guess. Between 89% and 92% if the share of households is right',
   }),
-  GGY: listWbGdpPersonPpp.of(0.217, 2024, {
-    at: 'households_short_of_money of GGY (32%), less the gap for home loans in the United States and Mexico',
-    note: note.shortOfMoneyOweHomeLoans4,
-  }),
-  GIB: listWbGdpPersonPpp.of(0.217, 2024, {
-    at: 'households_short_of_money of GIB (32%), less the gap for home loans in the United States and Mexico',
-    note: note.shortOfMoneyOweHomeLoans4,
-  }),
-  GLP: listWbGdpPersonPpp.of(0.562, 2024, {
-    at: 'households_short_of_money of GLP (68%), less the gap for home loans in the United States and Mexico',
-    note: note.shortOfMoneyOweHomeLoans6,
-  }),
   GNQ: listWbGdpPersonPpp.of(0.65, 2025, {
     at: 'households_short_of_money of GNQ (76%), less the gap for home loans in the United States and Mexico',
     note: 'A guess. Between 62% and 68% if the share of households is right',
   }),
   GRD: listWbGdpPersonPpp.of(0.562, 2025, {
     at: 'households_short_of_money of GRD (68%), less the gap for home loans in the United States and Mexico',
-    note: note.shortOfMoneyOweHomeLoans6,
+    note: 'A guess. Between 53% and 60% if the share of households is right',
   }),
   GRL: listWbGdpPersonPpp.of(0.206, 2023, {
     at: 'households_short_of_money of GRL (31%), less the gap for home loans in the United States and Mexico',
     note: note.shortOfMoneyOweHomeLoans3,
-  }),
-  GUF: listWbGdpPersonPpp.of(0.347, 2024, {
-    at: 'households_short_of_money of GUF (47%), less the gap for home loans in the United States and Mexico',
-    note: note.shortOfMoneyOweHomeLoans5,
-  }),
-  HMD: listWbGdpPersonPpp.of(0.576, 2024, {
-    at: 'households_short_of_money of HMD (70%), less the gap for home loans in the United States and Mexico',
-  }),
-  IMN: listWbGdpPersonPpp.of(0.217, 2024, {
-    at: 'households_short_of_money of IMN (32%), less the gap for home loans in the United States and Mexico',
-    note: note.shortOfMoneyOweHomeLoans4,
-  }),
-  IOT: listWbGdpPersonPpp.of(0.576, 2024, {
-    at: 'households_short_of_money of IOT (70%), less the gap for home loans in the United States and Mexico',
-  }),
-  JEY: listWbGdpPersonPpp.of(0.217, 2024, {
-    at: 'households_short_of_money of JEY (32%), less the gap for home loans in the United States and Mexico',
-    note: note.shortOfMoneyOweHomeLoans4,
   }),
   KIR: listWbGdpPersonPpp.of(0.928, 2025, {
     at: 'households_short_of_money of KIR (96%), less the gap for home loans in the United States and Mexico',
@@ -815,73 +763,22 @@ export const shortOfMoneyOweHomeLoans = {
     at: 'households_short_of_money of KNA (53%), less the gap for home loans in the United States and Mexico',
     note: 'A guess. Between 37% and 44% if the share of households is right',
   }),
-  LIE: listWbGdpPersonPpp.of(0.217, 2024, {
-    at: 'households_short_of_money of LIE (32%), less the gap for home loans in the United States and Mexico',
-    note: note.shortOfMoneyOweHomeLoans4,
-  }),
-  MAF: listWbGdpPersonPpp.of(0.576, 2024, {
-    at: 'households_short_of_money of MAF (70%), less the gap for home loans in the United States and Mexico',
-  }),
-  MCO: listWbGdpPersonPpp.of(0.217, 2024, {
-    at: 'households_short_of_money of MCO (32%), less the gap for home loans in the United States and Mexico',
-    note: note.shortOfMoneyOweHomeLoans4,
-  }),
   MHL: listWbGdpPersonPpp.of(0.799, 2025, {
     at: 'households_short_of_money of MHL (88%), less the gap for home loans in the United States and Mexico',
     note: 'A guess. Between 77% and 82% if the share of households is right',
-  }),
-  MNP: listWbGdpPersonPpp.of(0.188, 2024, {
-    at: 'households_short_of_money of MNP (29%), less the gap for home loans in the United States and Mexico',
-    note: note.shortOfMoneyOweHomeLoans,
-  }),
-  MSR: listWbGdpPersonPpp.of(0.562, 2024, {
-    at: 'households_short_of_money of MSR (68%), less the gap for home loans in the United States and Mexico',
-    note: note.shortOfMoneyOweHomeLoans6,
-  }),
-  MTQ: listWbGdpPersonPpp.of(0.347, 2024, {
-    at: 'households_short_of_money of MTQ (47%), less the gap for home loans in the United States and Mexico',
-    note: note.shortOfMoneyOweHomeLoans5,
-  }),
-  NFK: listWbGdpPersonPpp.of(0.188, 2024, {
-    at: 'households_short_of_money of NFK (29%), less the gap for home loans in the United States and Mexico',
-    note: note.shortOfMoneyOweHomeLoans,
-  }),
-  NIU: listWbGdpPersonPpp.of(0.188, 2024, {
-    at: 'households_short_of_money of NIU (29%), less the gap for home loans in the United States and Mexico',
-    note: note.shortOfMoneyOweHomeLoans,
   }),
   NRU: listWbGdpPersonPpp.of(0.685, 2025, {
     at: 'households_short_of_money of NRU (79%), less the gap for home loans in the United States and Mexico',
     note: 'A guess. Between 65% and 72% if the share of households is right',
   }),
-  PCN: listWbGdpPersonPpp.of(0.576, 2024, {
-    at: 'households_short_of_money of PCN (70%), less the gap for home loans in the United States and Mexico',
-  }),
   PLW: listWbGdpPersonPpp.of(0.546, 2025, {
     at: 'households_short_of_money of PLW (67%), less the gap for home loans in the United States and Mexico',
     note: 'A guess. Between 51% and 58% if the share of households is right',
-  }),
-  PRK: listWbGdpPersonPpp.of(0.97, 2024, { note: note.shortOfMoneyOweHomeLoans9 }),
-  REU: listWbGdpPersonPpp.of(0.243, 2024, {
-    at: 'households_short_of_money of REU (35%), less the gap for home loans in the United States and Mexico',
-    note: 'A guess. Between 22% and 27% if the share of households is right',
-  }),
-  SGS: listWbGdpPersonPpp.of(0.576, 2024, {
-    at: 'households_short_of_money of SGS (70%), less the gap for home loans in the United States and Mexico',
-  }),
-  SHN: listWbGdpPersonPpp.of(0.834, 2024, {
-    at: 'households_short_of_money of SHN (90%), less the gap for home loans in the United States and Mexico',
-    note: 'A guess. Between 81% and 86% if the share of households is right',
   }),
   SMR: listWbGdpPersonPpp.of(0.207, 2023, {
     at: 'households_short_of_money of SMR (31%), less the gap for home loans in the United States and Mexico',
     note: note.shortOfMoneyOweHomeLoans3,
   }),
-  SPM: listWbGdpPersonPpp.of(0.347, 2024, {
-    at: 'households_short_of_money of SPM (47%), less the gap for home loans in the United States and Mexico',
-    note: note.shortOfMoneyOweHomeLoans5,
-  }),
-  SSD: listWbGdpPersonPpp.of(0.971, 2024, { note: note.shortOfMoneyOweHomeLoans9 }),
   SXM: listWbGdpPersonPpp.of(0.286, 2025, {
     at: 'households_short_of_money of SXM (40%), less the gap for home loans in the United States and Mexico',
     note: 'A guess. Between 26% and 32% if the share of households is right',
@@ -898,28 +795,13 @@ export const shortOfMoneyOweHomeLoans = {
     at: 'households_short_of_money of TCA (50%), less the gap for home loans in the United States and Mexico',
     note: 'A guess. Between 34% and 41% if the share of households is right',
   }),
-  TKL: listWbGdpPersonPpp.of(0.867, 2024, {
-    at: 'households_short_of_money of TKL (92%), less the gap for home loans in the United States and Mexico',
-    note: note.shortOfMoneyOweHomeLoans8,
-  }),
   TUV: listWbGdpPersonPpp.of(0.839, 2025, {
     at: 'households_short_of_money of TUV (90%), less the gap for home loans in the United States and Mexico',
     note: 'A guess. Between 82% and 86% if the share of households is right',
   }),
-  VAT: listWbGdpPersonPpp.of(0.576, 2024, {
-    at: 'households_short_of_money of VAT (70%), less the gap for home loans in the United States and Mexico',
-  }),
-  VGB: listWbGdpPersonPpp.of(0.347, 2024, {
-    at: 'households_short_of_money of VGB (47%), less the gap for home loans in the United States and Mexico',
-    note: note.shortOfMoneyOweHomeLoans5,
-  }),
   VIR: listWbGdpPersonPpp.of(0.319, 2022, {
     at: 'households_short_of_money of VIR (44%), less the gap for home loans in the United States and Mexico',
     note: 'A guess. Between 29% and 35% if the share of households is right',
-  }),
-  WLF: listWbGdpPersonPpp.of(0.188, 2024, {
-    at: 'households_short_of_money of WLF (29%), less the gap for home loans in the United States and Mexico',
-    note: note.shortOfMoneyOweHomeLoans,
   }),
   XKX: listWbGdpPersonPpp.of(0.599, 2025, {
     at: 'households_short_of_money of XKX (72%), less the gap for home loans in the United States and Mexico',

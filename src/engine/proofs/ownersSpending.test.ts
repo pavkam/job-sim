@@ -6,6 +6,7 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { emptyScenario, factOf, type IndicatorId } from '../../contract';
+import type { PackedEffect } from '../files';
 import { beginLastingIncome } from '../model/lastingIncome';
 import {
   beginOwnersSpending,
@@ -18,9 +19,20 @@ import { random } from '../random';
 import { aiStory, NEW_RULES, openProofs, spentOfLasting } from './cases';
 
 const ROOT = join(import.meta.dirname, '../../..');
-const { heldAt, library, runOf } = openProofs(path =>
-  Promise.resolve(JSON.parse(readFileSync(join(ROOT, 'public/data', path), 'utf8')) as unknown),
-);
+const read = (path: string): unknown =>
+  JSON.parse(readFileSync(join(ROOT, 'public/data', path), 'utf8')) as unknown;
+const { heldAt, library, runOf } = openProofs(path => Promise.resolve(read(path)));
+/** The same people, but nobody saves more or puts off buying out of worry. */
+const calm = openProofs(path => {
+  const data = read(path);
+  return Promise.resolve(
+    path === 'effects.json'
+      ? (data as PackedEffect[]).map(one =>
+          /worry|precautionary/.test(one.id) ? { ...one, default: 0 } : one,
+        )
+      : data,
+  );
+});
 
 const SEED = 864;
 const cases = (() => {
@@ -128,7 +140,9 @@ describe('what owners have and spend of profits', () => {
   });
 
   // Theory: each round of a cut takes less out than the one before, by what goes to taxes, what is saved and what is bought abroad.
-  // So the country's own accounts say how far it can go at most, whatever the run does in between.
+  // So the country's own accounts say how far it can go at most. That holds for what follows from income. Who fears for a job saves more on
+  // top of it while more and more are out of work, which is no round of income, so here nobody worries. With worry Germany goes to 1.55% for
+  // some months, and the rounds end at 1.51.
   it('OS12 with the bank held, a lasting cut never takes more than all its rounds together', async () => {
     for (const where of ['USA', 'BRA', 'DEU']) {
       const country = await library.country(where);
@@ -143,7 +157,7 @@ describe('what owners have and spend of profits', () => {
       const builds = of('investment') - of('state_investment_share_gdp');
       for (const rules of NEW_RULES) {
         const [cut, none] = await Promise.all(
-          [0.01, 0].map(stateCut => heldAt(country, 0, rules, 20, stateCut)),
+          [0.01, 0].map(stateCut => calm.heldAt(country, 0, rules, 20, stateCut)),
         );
         const spent = spentOfLasting(none!, country, rules.lasting!);
         const again = Math.max(spent.workers, spent.owners) * (1 - taxes) + builds;

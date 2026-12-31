@@ -10,6 +10,7 @@ import { sumOf } from './numbers';
 import type { Employed } from './ownWork';
 import type { Start } from './start';
 import { beyondNormal } from './staffing';
+import type { StateStaff } from './stateStaff';
 import { basicPartOf, splitTiers, type Tier, type TierSales } from './tiers';
 
 const GROUPS = 8;
@@ -51,6 +52,8 @@ export interface OutputSetup {
   readonly sectorJobSales: readonly Float64Array[];
   /** Under the rule for hiring: where those are whom companies hired or let go. Told here what the shock took of each kind. */
   readonly hiring?: HiringNow | undefined;
+  /** Told here how much less the state buys. */
+  readonly stateStaff: StateStaff;
   readonly outputKept: number;
   /** By kind of business and month: the share of its jobs at the start that went, where a real crisis tells it (Probe.lostFrom). */
   readonly lostFrom?: readonly ArrayLike<number>[] | undefined;
@@ -88,7 +91,10 @@ export interface Output {
   unmade(): Pick<
     Goods,
     'goods' | 'byHired' | 'byLetGo' | 'waiting' | 'hires' | 'perPerson' | 'fuller'
-  >;
+  > & {
+    /** What companies sell less because buyers go to people who fell back on informal work, a share of GDP. */
+    readonly informal: number;
+  };
 }
 
 /**
@@ -138,6 +144,7 @@ export function beginOutput(setup: OutputSetup): Output {
       hires: setup.hiring !== undefined,
       perPerson: 1,
       fuller: 0,
+      informal: 0,
     },
   };
   const savedBy = new Float64Array(setup.sectors.count);
@@ -197,6 +204,7 @@ export function beginOutput(setup: OutputSetup): Output {
     // Per dollar a year of what the state buys at the start, in the mix of what it buys.
     const stateCut = setup.stateCut(month);
     const stateMove = setup.sectors.stateBuys > 0 ? -stateCut / setup.sectors.stateBuys : 0;
+    setup.stateStaff.cut(month, -stateMove);
     const training = setup.buysTraining ? now.paidOut : 0;
     let capacityLost = 0;
     let capacityAdded = 0;
@@ -430,6 +438,7 @@ export function beginOutput(setup: OutputSetup): Output {
       hires: hiring !== undefined,
       perPerson: hiring || industries.some(({ byPeople }) => byPeople < 1) ? perPerson : 1,
       fuller,
+      informal: wanted.informalNet / setup.gdp0,
     };
     state.savedPay = saved - machines;
     state.machines = machines;

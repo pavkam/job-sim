@@ -417,6 +417,15 @@ export const turkey = countryModel({
     inflationThisYear: by.money.inflationThisYear.of(0.31185, 2026, {
       note: 'From December to December: 29.9%',
     }),
+    aim: measured(
+      share({ market: 1 }),
+      from.tcmbPolicy.at(
+        '“the CBRT does not set any nominal or real exchange rate target”',
+        2026,
+        'The government and the bank choose together how the rate is made',
+      ),
+      method.moneyAim,
+    ),
   },
 
   banks: {
@@ -686,7 +695,7 @@ export const turkey = countryModel({
     bankLoansWithMovingRate: estimatedBy(method.loansMovingRateRule),
     bankLoansSetAnew: estimatedBy(method.loansSetAnewDue),
     bankLoansOfSmall: by.companies.bankLoansOfSmall.of(0.357, 2025),
-    loanRate: estimatedBy(method.banksFill),
+    loanRate: estimatedBy(method.loanRateUsualGap),
     cash: by.companies.cash.oecdFinBs.of(0.1334, 2025),
     profitsOwnedAbroad: by.companies.profitsOwnedAbroad.of(0.0066, 2023, {
       at: 'IMF BOP, debit: D_F5_D4S (direct investment income on equity, with reinvested earnings) + P_F5_D4S (portfolio equity income), 2021, 2022, 2023, 0.0039 of GDP (World Bank NY.GDP.MKTP.CD); over GDP times one minus the labour share (0.5887 of GDP)',
