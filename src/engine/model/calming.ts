@@ -61,6 +61,8 @@ export function calmingOf(country: Country, from: number): Calming | undefined {
   return {
     inflation,
     above: month => inflation(month) - ahead(month),
-    usualRate: month => Math.min(0, sees(month) - sees(0)),
+    // Today's rate was set with today's prices in it. How much of a height still to come is in it already nobody knows, so prices come
+    // down only from a height that was there. That is the careful end: a bank that looks far ahead may have a part of a bump in its rate.
+    usualRate: month => Math.min(0, sees(month) - Math.min(sees(0), inflation(0))),
   };
 }

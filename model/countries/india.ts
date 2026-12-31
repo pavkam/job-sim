@@ -98,6 +98,7 @@ export const india = countryModel({
     fullTimeHours: estimatedBy(method.fullTimeHoursByBands),
     payWhereTheyCameFrom: estimatedBy(method.migrantsHome),
     workWhereTheyCameFrom: estimatedBy(method.migrantsHome),
+    yearsInTheJob: estimatedBy(method.fillMedian),
   },
 
   jobs: {
@@ -196,6 +197,9 @@ export const india = countryModel({
         2025,
       ),
     ),
+    noChoiceAfterMonth: estimatedBy(method.noChoiceAfterFindex),
+    noChoiceAfterThreeMonths: estimatedBy(method.noChoiceAfterFindex),
+    nobodyElseEarns: estimatedBy(method.nobodyElseEarnsIlo),
     notice: by.jobLoss.notice.of({ y1: 1, y5: 1, y10: 1 }, 2019, {
       at: words(
         'Panel 2003-2019, EW2020, India Mumbai, Notice period for redundancy dismissal, ',

@@ -119,6 +119,7 @@ export const bahrain = countryModel({
     fullTimeHours: estimatedBy(method.hoursFill),
     payWhereTheyCameFrom: estimatedBy(method.migrantsHome),
     workWhereTheyCameFrom: estimatedBy(method.migrantsHome),
+    yearsInTheJob: estimatedBy(method.fillMedian),
   },
 
   jobs: {
@@ -151,6 +152,7 @@ export const bahrain = countryModel({
       },
       2025,
     ),
+    stateByIsic: estimatedBy(method.fillMedian),
     byIsic: table.jobs.byIsic.BHR,
     payShare: estimatedBy(method.payShareByGroup),
     gdpShare: estimatedBy(method.gdpShareByGroup),

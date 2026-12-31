@@ -113,6 +113,7 @@ export const newZealand = countryModel({
     agreementsCover: by.work.agreementsCover.oecdAgreements.of(0.189, 2025),
     payWhereTheyCameFrom: estimatedBy(method.migrantsHome),
     workWhereTheyCameFrom: estimatedBy(method.migrantsHome),
+    yearsInTheJob: estimatedBy(method.tenureBands),
   },
 
   jobs: {
@@ -153,6 +154,7 @@ export const newZealand = countryModel({
       },
       2025,
     ),
+    stateByIsic: estimatedBy(method.stateStaffAll),
     byIsic: table.jobs.byIsic.NZL,
     payShare: estimatedBy(method.payShareByGroup),
     gdpShare: estimatedBy(method.gdpShareByGroup),

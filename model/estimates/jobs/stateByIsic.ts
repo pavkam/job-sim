@@ -6,7 +6,7 @@ import * as note from '../../notes';
 import * as from from '../../sources';
 import type { ByCountry } from '../../kit/estimate';
 
-const list = guesses(
+const listOecdStatePay = guesses(
   'share',
   from.oecdStatePay,
   words(
@@ -19,9 +19,80 @@ const list = guesses(
   ),
   { error: noneKnown, note: note.stateEmployedByIsic, method: method.stateEmploysAccounts },
 );
+const listIlostatStateEmploys = guesses(
+  'share',
+  from.ilostatStateEmploys,
+  'Median of 54 countries: High income',
+  { error: noneKnown, note: note.stateEmployedByIsic2, method: method.fillMedian },
+);
+
+const europeAndCentralAsiaUpperMiddleIncome = listIlostatStateEmploys
+  .of({ P: 0.8749, Q: 0.6864 }, 2025, {
+    at: 'Median of 10 countries: Europe and Central Asia, Upper-middle income',
+  })
+  .between(
+    { P: { low: 0.68, high: 1 }, Q: { low: 0.43, high: 0.95 } },
+    'In eight of ten countries whose number is known, this way comes that close to it',
+  );
+const highIncome = listIlostatStateEmploys
+  .of({ P: 0.785, Q: 0.53 }, 2025)
+  .between(
+    { P: { low: 0.59, high: 0.98 }, Q: { low: 0.27, high: 0.79 } },
+    'In eight of ten countries whose number is known, this way comes that close to it',
+  );
+const europeAndCentralAsiaHighIncome = listIlostatStateEmploys
+  .of({ P: 0.81, Q: 0.58 }, 2025, {
+    at: words(
+      'Median of ',
+      { Q: '30', P: '31' },
+      ' countries: Europe and Central Asia, High income',
+    ),
+  })
+  .between(
+    { P: { low: 0.62, high: 1 }, Q: { low: 0.32, high: 0.84 } },
+    'In eight of ten countries whose number is known, this way comes that close to it',
+  );
+const africaUpperMiddleIncome = listIlostatStateEmploys
+  .of({ P: 0.6605, Q: 0.6593 }, 2025, {
+    at: words('Median of ', { Q: '5', P: '6' }, ' countries: Africa, Upper-middle income'),
+  })
+  .between(
+    { P: { low: 0.47, high: 0.85 }, Q: { low: 0.4, high: 0.92 } },
+    'In eight of ten countries whose number is known, this way comes that close to it',
+  );
+const asiaAndThePacificHighIncome = listIlostatStateEmploys
+  .of({ P: 0.6478, Q: 0.35 }, 2025, {
+    at: words('Median of ', { P: '12', Q: '13' }, ' countries: Asia and the Pacific, High income'),
+  })
+  .between(
+    { P: { low: 0.45, high: 0.84 }, Q: { low: 0.09, high: 0.61 } },
+    'In eight of ten countries whose number is known, this way comes that close to it',
+  );
+const lowerMiddleIncome = listIlostatStateEmploys
+  .of({ P: 0.7067, Q: 0.5655 }, 2025, {
+    at: words('Median of ', { Q: '42', P: '43' }, ' countries: Lower-middle income'),
+  })
+  .between(
+    { P: { low: 0.51, high: 0.9 }, Q: { low: 0.3, high: 0.83 } },
+    'In eight of ten countries whose number is known, this way comes that close to it',
+  );
+const americasHighIncome = listIlostatStateEmploys
+  .of({ P: 0.7019, Q: 0.4566 }, 2025, { at: 'Median of 9 countries: Americas, High income' })
+  .between(
+    { P: { low: 0.51, high: 0.9 }, Q: { low: 0.2, high: 0.72 } },
+    'In eight of ten countries whose number is known, this way comes that close to it',
+  );
+const americasUpperMiddleIncome = listIlostatStateEmploys
+  .of({ P: 0.6593, Q: 0.4859 }, 2025, {
+    at: 'Median of 14 countries: Americas, Upper-middle income',
+  })
+  .between(
+    { P: { low: 0.47, high: 0.85 }, Q: { low: 0.22, high: 0.75 } },
+    'In eight of ten countries whose number is known, this way comes that close to it',
+  );
 
 export const stateByIsic = {
-  AUS: list
+  AUS: listOecdStatePay
     .of({ P: 0.63, Q: 0.46 }, 2024, {
       note: 'From the national accounts. People who work for themselves are not taken off, since nobody publishes how many they are',
     })
@@ -29,13 +100,14 @@ export const stateByIsic = {
       { P: { low: 0.45, high: 0.81 }, Q: { low: 0.22, high: 0.71 } },
       'In nine of ten countries that have a survey too, this way comes that close to it',
     ),
-  AUT: list
+  AUT: listOecdStatePay
     .of({ P: 0.78, Q: 0.52 }, 2025)
     .between(
       { P: { low: 0.59, high: 0.96 }, Q: { low: 0.27, high: 0.77 } },
       'In nine of ten countries that have a survey too, this way comes that close to it',
     ),
-  BEL: list
+  AZE: europeAndCentralAsiaUpperMiddleIncome,
+  BEL: listOecdStatePay
     .of({ P: 0.88, Q: 0.13 }, 2024, {
       note: words('From the national ', {
         P: 'accounts',
@@ -46,12 +118,14 @@ export const stateByIsic = {
       { P: { low: 0.7, high: 1 }, Q: { low: 0, high: 0.38 } },
       'In nine of ten countries that have a survey too, this way comes that close to it',
     ),
-  BGR: list
+  BGR: listOecdStatePay
     .of({ P: 0.93, Q: 0.49 }, 2024)
     .between(
       { P: { low: 0.75, high: 1 }, Q: { low: 0.24, high: 0.73 } },
       'In nine of ten countries that have a survey too, this way comes that close to it',
     ),
+  BHR: highIncome,
+  BLR: europeAndCentralAsiaUpperMiddleIncome,
   CHN: joined(
     estimated(
       share({ P: 0.67 }),
@@ -78,13 +152,28 @@ export const stateByIsic = {
       'The state’s staff over everybody at work in the industry, and over the staff that was counted',
     ),
   ),
-  CZE: list
+  COD: listIlostatStateEmploys
+    .of({ P: 0.7195, Q: 0.6005 }, 2025, { at: 'Median of 17 countries: Africa, Low income' })
+    .between(
+      { P: { low: 0.53, high: 0.91 }, Q: { low: 0.34, high: 0.86 } },
+      'In eight of ten countries whose number is known, this way comes that close to it',
+    ),
+  COG: listIlostatStateEmploys
+    .of({ P: 0.6742, Q: 0.5623 }, 2025, {
+      at: 'Median of 23 countries: Africa, Lower-middle income',
+    })
+    .between(
+      { P: { low: 0.48, high: 0.87 }, Q: { low: 0.3, high: 0.82 } },
+      'In eight of ten countries whose number is known, this way comes that close to it',
+    ),
+  CYP: europeAndCentralAsiaHighIncome,
+  CZE: listOecdStatePay
     .of({ P: 0.85, Q: 0.58 }, 2024)
     .between(
       { P: { low: 0.67, high: 1 }, Q: { low: 0.34, high: 0.83 } },
       'In nine of ten countries that have a survey too, this way comes that close to it',
     ),
-  DEU: list
+  DEU: listOecdStatePay
     .of({ P: 0.66, Q: 0.12 }, 2024, {
       note: words('From the national ', {
         P: 'accounts',
@@ -95,37 +184,51 @@ export const stateByIsic = {
       { P: { low: 0.48, high: 0.84 }, Q: { low: 0, high: 0.37 } },
       'In nine of ten countries that have a survey too, this way comes that close to it',
     ),
-  DNK: list
+  DNK: listOecdStatePay
     .of({ P: 0.71, Q: 0.72 }, 2024)
     .between(
       { P: { low: 0.53, high: 0.9 }, Q: { low: 0.47, high: 0.96 } },
       'In nine of ten countries that have a survey too, this way comes that close to it',
     ),
-  ESP: list
+  DZA: africaUpperMiddleIncome,
+  ESP: listOecdStatePay
     .of({ P: 0.62, Q: 0.57 }, 2024)
     .between(
       { P: { low: 0.44, high: 0.81 }, Q: { low: 0.33, high: 0.82 } },
       'In nine of ten countries that have a survey too, this way comes that close to it',
     ),
-  EST: list
+  EST: listOecdStatePay
     .of({ P: 0.91, Q: 0.63 }, 2024)
     .between(
       { P: { low: 0.73, high: 1 }, Q: { low: 0.38, high: 0.88 } },
       'In nine of ten countries that have a survey too, this way comes that close to it',
     ),
-  FIN: list
+  FIN: listOecdStatePay
     .of({ P: 0.81, Q: 0.54 }, 2024)
     .between(
       { P: { low: 0.62, high: 0.99 }, Q: { low: 0.3, high: 0.79 } },
       'In nine of ten countries that have a survey too, this way comes that close to it',
     ),
-  HRV: list
+  GUM: asiaAndThePacificHighIncome,
+  HKG: estimated(
+    share({ Q: 0.35 }),
+    method.stateStaffEnds,
+    from.hkHospitalAuthorityPlan.at(
+      'Annual Plan 2024-25, manpower estimates: more than 91,000 full-time equivalents; and 36.9% of the doctors at the Hospital Authority, 4.8% in the government (Health Manpower Survey 2023)',
+      2024,
+      'The staff of the Department of Health is missing in the low end. The Hospital Authority is a public body that the government pays for',
+    ),
+  ).between(
+    { Q: { low: 0.27, high: 0.42 } },
+    'Low: the staff of the public hospitals over everybody at work in the industry. High: the part of the doctors who work for these hospitals or the government',
+  ),
+  HRV: listOecdStatePay
     .of({ P: 0.82, Q: 0.89 }, 2024)
     .between(
       { P: { low: 0.64, high: 1 }, Q: { low: 0.65, high: 1 } },
       'In nine of ten countries that have a survey too, this way comes that close to it',
     ),
-  HUN: list
+  HUN: listOecdStatePay
     .of({ P: 0.73, Q: 0.67 }, 2024)
     .between(
       { P: { low: 0.54, high: 0.91 }, Q: { low: 0.43, high: 0.92 } },
@@ -157,43 +260,87 @@ export const stateByIsic = {
       'Low: nobody else in the industry works for the state. High: the part among nurses, the highest of all kinds',
     ),
   ),
-  IRL: list
+  IRL: listOecdStatePay
     .of({ P: 0.82, Q: 0.62 }, 2024)
     .between(
       { P: { low: 0.64, high: 1 }, Q: { low: 0.37, high: 0.86 } },
       'In nine of ten countries that have a survey too, this way comes that close to it',
     ),
-  ISL: list
+  ISL: listOecdStatePay
     .of({ P: 0.87, Q: 0.82 }, 2024)
     .between(
       { P: { low: 0.69, high: 1 }, Q: { low: 0.57, high: 1 } },
       'In nine of ten countries that have a survey too, this way comes that close to it',
     ),
-  ITA: list
+  ITA: listOecdStatePay
     .of({ P: 0.85, Q: 0.52 }, 2024)
     .between(
       { P: { low: 0.66, high: 1 }, Q: { low: 0.27, high: 0.77 } },
       'In nine of ten countries that have a survey too, this way comes that close to it',
     ),
-  LTU: list
+  KAZ: joined(
+    estimated(
+      share({ P: 0.75 }),
+      method.stateStaffByWork,
+      from.kazstatEducationQ42025.at(
+        'Part of the services made by organisations that the state owns: 75.3%, 73.9% (first and fourth quarter of 2025)',
+        2025,
+        'It says who makes the services, not who employs the people',
+      ),
+    ).between(
+      { P: { low: 0.57, high: 0.93 } },
+      'As far as our estimate from what the state pays its staff is off in eight of ten countries that have a survey too',
+    ),
+    estimated(
+      share({ Q: 0.59 }),
+      method.stateStaffByWork,
+      from.kazstatHealthQ32026.at(
+        'Part of the services made by organisations that the state owns: 60.9%, 58.4%, 57.9% (first, second and third quarter of 2026)',
+        2026,
+        'It says who makes the services, not who employs the people',
+      ),
+    ).between(
+      { Q: { low: 0.34, high: 0.84 } },
+      'As far as our estimate from what the state pays its staff is off in eight of ten countries that have a survey too',
+    ),
+  ),
+  KWT: highIncome,
+  LBY: africaUpperMiddleIncome,
+  LTU: listOecdStatePay
     .of({ P: 0.88, Q: 0.66 }, 2024)
     .between(
       { P: { low: 0.7, high: 1 }, Q: { low: 0.41, high: 0.9 } },
       'In nine of ten countries that have a survey too, this way comes that close to it',
     ),
-  LUX: list
+  LUX: listOecdStatePay
     .of({ P: 0.83, Q: 0.32 }, 2025)
     .between(
       { P: { low: 0.65, high: 1 }, Q: { low: 0.07, high: 0.56 } },
       'In nine of ten countries that have a survey too, this way comes that close to it',
     ),
-  LVA: list
+  LVA: listOecdStatePay
     .of({ P: 0.95, Q: 0.61 }, 2024)
     .between(
       { P: { low: 0.76, high: 1 }, Q: { low: 0.37, high: 0.86 } },
       'In nine of ten countries that have a survey too, this way comes that close to it',
     ),
-  NLD: list
+  MAC: listIlostatStateEmploys
+    .of({ Q: 0.35 }, 2025, { at: 'Median of 13 countries: Asia and the Pacific, High income' })
+    .between(
+      { Q: { low: 0.09, high: 0.61 } },
+      'In eight of ten countries whose number is known, this way comes that close to it',
+    ),
+  MLT: europeAndCentralAsiaHighIncome,
+  MYS: listIlostatStateEmploys
+    .of({ P: 0.7954, Q: 0.6703 }, 2025, {
+      at: 'Median of 16 countries: Asia and the Pacific, Upper-middle income',
+    })
+    .between(
+      { P: { low: 0.6, high: 0.99 }, Q: { low: 0.41, high: 0.93 } },
+      'In eight of ten countries whose number is known, this way comes that close to it',
+    ),
+  NIC: lowerMiddleIncome,
+  NLD: listOecdStatePay
     .of({ P: 0.78, Q: 0.1 }, 2024, {
       note: words('From the national ', {
         P: 'accounts',
@@ -204,58 +351,161 @@ export const stateByIsic = {
       { P: { low: 0.59, high: 0.96 }, Q: { low: 0, high: 0.35 } },
       'In nine of ten countries that have a survey too, this way comes that close to it',
     ),
-  NOR: list
+  NOR: listOecdStatePay
     .of({ P: 0.81, Q: 0.62 }, 2024)
     .between(
       { P: { low: 0.63, high: 1 }, Q: { low: 0.38, high: 0.87 } },
       'In nine of ten countries that have a survey too, this way comes that close to it',
     ),
-  PRT: list
+  NZL: estimated(
+    share({ P: 0.62, Q: 0.3 }),
+    method.stateStaffAll,
+    from.nzWorkforceBySector.at(
+      words(
+        '2025, All, ',
+        { P: 'Education Sector: 152100', Q: 'Health Sector: 100500' },
+        ' employees',
+      ),
+      2025,
+      'Schools, universities and polytechnics of the state, or its health service',
+    ),
+  ).between(
+    { P: { low: 0.56, high: 0.66 }, Q: { low: 0.27, high: 0.31 } },
+    'What we think possible. Lower: the state’s staff is counted by job, and people with two jobs count once among those at work. Higher: some of those at work may name another industry',
+  ),
+  OMN: highIncome,
+  PNG: listIlostatStateEmploys
+    .of({ P: 0.8299, Q: 0.5214 }, 2025, {
+      at: 'Median of 12 countries: Asia and the Pacific, Lower-middle income',
+    })
+    .between(
+      { P: { low: 0.64, high: 1 }, Q: { low: 0.26, high: 0.78 } },
+      'In eight of ten countries whose number is known, this way comes that close to it',
+    ),
+  PRI: americasHighIncome,
+  PRT: listOecdStatePay
     .of({ P: 0.74, Q: 0.58 }, 2024)
     .between(
       { P: { low: 0.56, high: 0.92 }, Q: { low: 0.33, high: 0.83 } },
       'In nine of ten countries that have a survey too, this way comes that close to it',
     ),
-  ROU: list
+  PRY: americasUpperMiddleIncome,
+  PYF: asiaAndThePacificHighIncome,
+  QAT: highIncome,
+  ROU: listOecdStatePay
     .of({ P: 0.95, Q: 0.67 }, 2024)
     .between(
       { P: { low: 0.77, high: 1 }, Q: { low: 0.43, high: 0.92 } },
       'In nine of ten countries that have a survey too, this way comes that close to it',
     ),
-  RUS: estimated(
-    share({ P: 0.8 }),
-    method.stateStaffEnds,
-    from.hseEducation2025.at(
-      'Tables 8.2.1, 8.3.1 and 8.4.1, all staff of schools, vocational schools and universities, start of the school year 2023/24: state and municipal over all. Table 8.1.1, 1427.6 thousand in nurseries',
-      2023,
-      'Nurseries aren’t split by owner in the source. We count them like the other schools, and only in the low end',
+  RUS: joined(
+    estimated(
+      share({ P: 0.8 }),
+      method.stateStaffEnds,
+      from.hseEducation2025.at(
+        'Tables 8.2.1, 8.3.1 and 8.4.1, all staff of schools, vocational schools and universities, start of the school year 2023/24: state and municipal over all. Table 8.1.1, 1427.6 thousand in nurseries',
+        2023,
+        'Nurseries aren’t split by owner in the source. We count them like the other schools, and only in the low end',
+      ),
+    ).between(
+      { P: { low: 0.62, high: 0.97 } },
+      'The state’s staff over everybody at work in the industry, and over the staff that was counted',
     ),
-  ).between(
-    { P: { low: 0.62, high: 0.97 } },
-    'The state’s staff over everybody at work in the industry, and over the staff that was counted',
+    listIlostatStateEmploys
+      .of({ Q: 0.58 }, 2025, { at: 'Median of 30 countries: Europe and Central Asia, High income' })
+      .between(
+        { Q: { low: 0.32, high: 0.84 } },
+        'In eight of ten countries whose number is known, this way comes that close to it',
+      ),
   ),
-  SVN: list
+  SAU: highIncome,
+  SVN: listOecdStatePay
     .of({ P: 0.79, Q: 0.68 }, 2024)
     .between(
       { P: { low: 0.61, high: 0.97 }, Q: { low: 0.44, high: 0.93 } },
       'In nine of ten countries that have a survey too, this way comes that close to it',
     ),
-  SWE: list
+  SWE: listOecdStatePay
     .of({ P: 0.79, Q: 0.6 }, 2024)
     .between(
       { P: { low: 0.6, high: 0.97 }, Q: { low: 0.35, high: 0.84 } },
       'In nine of ten countries that have a survey too, this way comes that close to it',
     ),
-  ZAF: estimated(
-    share({ P: 0.63 }),
-    method.stateStaffEnds,
-    from.dbeSchoolRealities2025.at(
-      'Table 2, educators in public schools, 411203 of 459906',
-      2025,
-      'Only teachers are counted, no other staff and no universities, so the low end is too low. Some teachers of public schools are paid by the school’s own board and not by the state',
+  TKM: europeAndCentralAsiaUpperMiddleIncome,
+  TTO: americasHighIncome,
+  TWN: joined(
+    estimated(
+      share({ P: 0.57 }),
+      method.stateStaffEnds,
+      from.taiwanEducation2024.at(
+        'Table B1-1, school year 2023/24: 219,802 of 303,963 full-time teachers and 43,148 of 79,123 other staff in public schools',
+        2023,
+        'Cram schools, of which Taiwan has many, are not in the count',
+      ),
+    ).between(
+      { P: { low: 0.44, high: 0.69 } },
+      'The state’s staff over everybody at work in the industry, and over the staff that was counted',
     ),
-  ).between(
-    { P: { low: 0.38, high: 0.89 } },
-    'The state’s staff over everybody at work in the industry, and over the staff that was counted',
+    estimated(
+      share({ Q: 0.19 }),
+      method.stateStaffEnds,
+      from.taiwanHealth2023.at(
+        'Table 30, end of 2023: 65,232 of 286,823 health professionals in public hospitals and clinics',
+        2023,
+        'Clerks, cleaners and carers in homes are not in the count',
+      ),
+    ).between(
+      { Q: { low: 0.15, high: 0.23 } },
+      'The state’s staff over everybody at work in the industry, and over the staff that was counted',
+    ),
+  ),
+  UKR: europeAndCentralAsiaUpperMiddleIncome,
+  UZB: joined(
+    estimated(
+      share({ P: 0.75 }),
+      method.stateStaffEnds,
+      from.uzstatTeachers.at(
+        'School year 2025/26: 596,729 teachers, of whom 11,296 women and 4,784 men in non-state schools',
+        2025,
+        'Only teachers of schools are counted. Most nurseries are run by families, and nobody says how many people work in them',
+      ),
+    ).between(
+      { P: { low: 0.54, high: 0.97 } },
+      'The state’s staff over everybody at work in the industry, and over the staff that was counted',
+    ),
+    listIlostatStateEmploys
+      .of({ Q: 0.5655 }, 2025, { at: 'Median of 42 countries: Lower-middle income' })
+      .between(
+        { Q: { low: 0.3, high: 0.83 } },
+        'In eight of ten countries whose number is known, this way comes that close to it',
+      ),
+  ),
+  VCT: americasUpperMiddleIncome,
+  VEN: lowerMiddleIncome,
+  YEM: listIlostatStateEmploys
+    .of({ P: 0.7276, Q: 0.5927 }, 2025, { at: 'Median of 18 countries: Low income' })
+    .between(
+      { P: { low: 0.53, high: 0.92 }, Q: { low: 0.33, high: 0.85 } },
+      'In eight of ten countries whose number is known, this way comes that close to it',
+    ),
+  ZAF: joined(
+    estimated(
+      share({ P: 0.63 }),
+      method.stateStaffEnds,
+      from.dbeSchoolRealities2025.at(
+        'Table 2, educators in public schools, 411203 of 459906',
+        2025,
+        'Only teachers are counted, no other staff and no universities, so the low end is too low. Some teachers of public schools are paid by the school’s own board and not by the state',
+      ),
+    ).between(
+      { P: { low: 0.38, high: 0.89 } },
+      'The state’s staff over everybody at work in the industry, and over the staff that was counted',
+    ),
+    listIlostatStateEmploys
+      .of({ Q: 0.6593 }, 2025, { at: 'Median of 5 countries: Africa, Upper-middle income' })
+      .between(
+        { Q: { low: 0.4, high: 0.92 } },
+        'In eight of ten countries whose number is known, this way comes that close to it',
+      ),
   ),
 } satisfies ByCountry;

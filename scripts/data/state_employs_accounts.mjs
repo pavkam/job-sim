@@ -36,7 +36,7 @@ const pct = (x) => (100 * x).toFixed(0) + '%';
 
 const known = await records('facts');
 const mineByKind = (f) => f.indicator === BY_KIND && (f.source_id === 'statcan_class_of_worker' || f.method_id === METHOD);
-const survey = new Map(known.filter((f) => f.indicator === BY_KIND && !mineByKind(f)).map((f) => [f.iso3 + f.category, Number(f.value)]));
+const survey = new Map(known.filter((f) => f.indicator === BY_KIND && f.quality !== 'estimated' && !mineByKind(f)).map((f) => [f.iso3 + f.category, Number(f.value)]));
 const whole = new Map(known.filter((f) => f.indicator === ALL).map((f) => [f.iso3, f]));
 const surveyed = new Set([...survey.keys()].map((key) => key.slice(0, 3)));
 const facts = [];

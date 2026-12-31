@@ -102,6 +102,7 @@ export const mexico = countryModel({
     agreementsCover: by.work.agreementsCover.oecdAgreements.of(0.107, 2025),
     payWhereTheyCameFrom: estimatedBy(method.migrantsHome),
     workWhereTheyCameFrom: estimatedBy(method.migrantsHome),
+    yearsInTheJob: estimatedBy(method.tenureBands),
   },
 
   jobs: {

@@ -72,6 +72,7 @@ export const ukraine = countryModel({
     ),
     payWhereTheyCameFrom: estimatedBy(method.migrantsHome),
     workWhereTheyCameFrom: estimatedBy(method.migrantsHome),
+    yearsInTheJob: estimatedBy(method.fillMedian),
   },
 
   jobs: {
@@ -98,6 +99,7 @@ export const ukraine = countryModel({
       },
       2021,
     ),
+    stateByIsic: estimatedBy(method.fillMedian),
     byIsic: table.jobs.byIsic.UKR,
     payShare: estimatedBy(method.payShareByGroup),
     gdpShare: estimatedBy(method.gdpShareByGroup),

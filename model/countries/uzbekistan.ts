@@ -120,6 +120,7 @@ export const uzbekistan = countryModel({
     fullTimeHours: estimatedBy(method.hoursFill),
     payWhereTheyCameFrom: estimatedBy(method.migrantsHome),
     workWhereTheyCameFrom: estimatedBy(method.migrantsHome),
+    yearsInTheJob: estimatedBy(method.fillMedian),
   },
 
   jobs: {
@@ -150,6 +151,7 @@ export const uzbekistan = countryModel({
       },
       2025,
     ),
+    stateByIsic: estimatedBy(method.stateStaffEnds, method.fillMedian),
     byIsic: table.jobs.byIsic.UZB,
     payShare: estimatedBy(method.payShareByGroup),
     gdpShare: estimatedBy(method.gdpShareByGroup),

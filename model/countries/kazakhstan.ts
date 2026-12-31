@@ -116,6 +116,7 @@ export const kazakhstan = countryModel({
     }),
     payWhereTheyCameFrom: estimatedBy(method.migrantsHome),
     workWhereTheyCameFrom: estimatedBy(method.migrantsHome),
+    yearsInTheJob: estimatedBy(method.fillMedian),
   },
 
   jobs: {
@@ -140,6 +141,7 @@ export const kazakhstan = countryModel({
       },
       2025,
     ),
+    stateByIsic: estimatedBy(method.stateStaffByWork),
     byIsic: table.jobs.byIsic.KAZ,
     payShare: estimatedBy(method.payShareByGroup),
     gdpShare: estimatedBy(method.gdpShareByGroup),

@@ -102,6 +102,7 @@ export const saintVincentAndTheGrenadines = countryModel({
     fullTimeHours: estimatedBy(method.hoursFill),
     payWhereTheyCameFrom: estimatedBy(method.migrantsHome),
     workWhereTheyCameFrom: estimatedBy(method.migrantsHome),
+    yearsInTheJob: estimatedBy(method.fillMedian),
   },
 
   jobs: {
@@ -125,6 +126,7 @@ export const saintVincentAndTheGrenadines = countryModel({
       { '1': 3004, '2': 6274, '3': 2602, '4': 4218, '5': 6688, '7': 5198, '8': 2974, '96': 12_004 },
       2025,
     ),
+    stateByIsic: estimatedBy(method.fillMedian),
     byIsic: table.jobs.byIsic.VCT,
     payShare: estimatedBy(method.payShareByGroup),
     gdpShare: estimatedBy(method.gdpShareByGroup),

@@ -11,7 +11,7 @@ import { readyIn } from '../../scenario/useBuilder';
 import { leansAgainst } from '../model/centralBank';
 import type { MoneyRules } from '../model/money';
 import type { NewRules } from '../model/simulation';
-import { gapSeen } from '../model/gapSeen';
+import { gapSeen, withFellBack } from '../model/gapSeen';
 import { beginRun, simulate } from '../model/run';
 import { TAXONOMY } from '../taxonomy';
 import { aiStory, byGroup, NEW_RULES, openProofs, told } from './cases';
@@ -187,6 +187,25 @@ describe('the central bank', () => {
       ...{ people: one.people, hires: true, unsure: 0.01 },
     });
   };
+
+  // Accounting: who lost a job and sells something on the street makes what the street buys, and companies sell that much less. They are as
+  // idle as before to a company that hires, so a bank that counts them sees the same gap (F37).
+  it('R15 whether people out of work do informal work or none, the bank sees the same gap', () => {
+    for (const idle of [0.01, 0.03, 0.06]) {
+      for (let goods = -0.06; goods < 0.08; goods += 0.01) {
+        for (const [people, sells] of [
+          [0.004, 0.001],
+          [0.01, 0.01],
+        ] as const) {
+          const none = whereTheyHire({ goods, people: -idle });
+          const some = { goods: goods - sells, people: people - idle };
+          const seen = whereTheyHire(withFellBack(some, { people, sells }));
+          expect(seen.gap, `${goods} of goods, ${idle} idle`).toBeCloseTo(none.gap, 12);
+          expect(seen.short).toBeCloseTo(none.short, 12);
+        }
+      }
+    }
+  });
 
   // Theory: where companies hire for customers who wait, more demand brings idle people work on both sides of sold out. So the gap is one
   // sum, and it closes by what is asked for more. A bank that sees it close five times as fast goes too far, whatever its rule (F34).

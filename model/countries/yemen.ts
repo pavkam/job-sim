@@ -102,6 +102,7 @@ export const yemen = countryModel({
     fullTimeHours: estimatedBy(method.fullTimeHoursByBands),
     payWhereTheyCameFrom: estimatedBy(method.migrantsHome),
     workWhereTheyCameFrom: estimatedBy(method.migrantsHome),
+    yearsInTheJob: estimatedBy(method.fillMedian),
   },
 
   jobs: {
@@ -134,6 +135,7 @@ export const yemen = countryModel({
       },
       2025,
     ),
+    stateByIsic: estimatedBy(method.fillMedian),
     byIsic: table.jobs.byIsic.YEM,
     payShare: estimatedBy(method.payShareByGroup),
     gdpShare: estimatedBy(method.gdpShareByGroup),

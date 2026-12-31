@@ -3,7 +3,7 @@ import type { Buyers } from './ownEarnings';
 import type { Run } from '../../contract';
 import type { StaysHome } from './careBought';
 import type { WhoSells } from './customersOfPlaces';
-import type { Currency } from './currency';
+import type { Currency, PlanEnd } from './currency';
 import type { Earnings } from './earnings';
 import type { LOSS_COUNTED } from './holdsMoney';
 import type { PayEnd } from './kindPayNow';
@@ -117,6 +117,11 @@ export interface NewRules {
    */
   readonly rate?: 'comes back' | 'stays' | 'is learned';
   /**
+   * What the rate does where the bank plans how much money there is: it is the one at which people want to hold just that much
+   * (moneyPlan.ts). Without it the rate stands still. Only where the money floats, no other country changes.
+   */
+  readonly plans?: PlanEnd;
+  /**
    * Which imports come back with the work of people here: all that they would buy abroad if everybody made what they can, and not only for
    * the goods that stay unsold next to a machine (lasting-shortage.md, question 2). Only with `bankCounts` and `hiring`.
    */
@@ -127,6 +132,11 @@ export interface NewRules {
    * rule at a time, never for the app.
    */
   readonly bankCounts?: 'all idle' | 'all idle, though nobody hires them';
+  /**
+   * Whether the bank counts those as idle who lost their job and live from informal work: they would take a job, and what they sell is made
+   * already. Without it a country in which they are many never gets its customers back (F37). Only with `bankCounts` and `hiring`.
+   */
+  readonly bankSees?: 'informal work too';
   /**
    * Which prices the bank answers: those that people expect to go on rising or falling, and not all of last year's. Once its rate works
    * the gap is closed, and what cheaper goods or a gap did to prices before is over by then.
@@ -177,6 +187,12 @@ export interface NewRules {
    * or their money ends (openDoors.ts). Only with `ownWork`, since who works alone has no such place.
    */
   readonly closing?: 'whole places';
+  /**
+   * Whom companies let go when customers stay away: who leaves by themselves, whose contract runs out, then who was told, after the notice of
+   * the law (letting.ts). In the end all for whom there is no work, where studies of five years kept half of them for good. Only with
+   * `closing`, which knows who holds an open door, and with `hiring`: else half of those who go would never be hired back.
+   */
+  readonly letting?: 'by the law';
   /**
    * A kind of business hires one for one while customers wait, people are free and one more of them pays (hiringNow.ts). Without it, more
    * customers bring as few people as fewer customers cost, and the rest of them wait for good.

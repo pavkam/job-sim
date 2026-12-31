@@ -22,6 +22,30 @@ export interface HiringHere {
   pays(sector: number, staffing: Staffing, machineCost: number): boolean;
 }
 
+/** What it costs to fill a job of each group, in months of its pay. Undefined where nobody knows who does what work. */
+export function costToFill(
+  country: Country,
+  occupations: readonly Occupation[],
+  effects: Pick<Effects, 'of'>,
+): readonly number[] | undefined {
+  const [simple, trained] = [effects.of('hiring_cost_simple'), effects.of('hiring_cost_trained')];
+  // In months of pay, so the kinds of work in a group count by what they are paid.
+  const work = workHere(country, occupations);
+  return (
+    work &&
+    GROUP_IDS.map(id => {
+      const inside = work.filter(({ kind }) => kind.group === id);
+      const paid = inside.reduce((sum, { people, pay }) => sum + people * pay, 0);
+      const cost = inside.reduce(
+        (sum, { kind, people, pay }) =>
+          sum + people * pay * (kind.schooling === 1 ? simple : trained),
+        0,
+      );
+      return paid > 0 ? cost / paid : trained;
+    })
+  );
+}
+
 /** Undefined where a fact is missing: then nobody can say what hiring brings. */
 export function hiringHere(
   country: Country,
@@ -31,23 +55,12 @@ export function hiringHere(
   /** The part of what a kind makes that needs its people, by its place in the taxonomy. All of it where nothing is given. */
   byPeople: (sector: number) => number = () => 1,
 ): HiringHere | undefined {
-  const work = workHere(country, occupations);
-  if (work === undefined || hiringLacks(country).length > 0) {
+  const ofGroup = costToFill(country, occupations, effects);
+  if (ofGroup === undefined || hiringLacks(country).length > 0) {
     return undefined;
   }
   const of = (id: (typeof NEEDED)[number]): number => factOf(country, id)!.value;
-  const [simple, trained] = [effects.of('hiring_cost_simple'), effects.of('hiring_cost_trained')];
-  // In months of pay, so the kinds of work in a group count by what they are paid.
-  const ofGroup = GROUP_IDS.map(id => {
-    const inside = work.filter(({ kind }) => kind.group === id);
-    const paid = inside.reduce((sum, { people, pay }) => sum + people * pay, 0);
-    const cost = inside.reduce(
-      (sum, { kind, people, pay }) =>
-        sum + people * pay * (kind.schooling === 1 ? simple : trained),
-      0,
-    );
-    return paid > 0 ? cost / paid : trained;
-  });
+  const trained = effects.of('hiring_cost_trained');
   const usual = {
     asked: of('safe_return') / 12,
     ends: jobsEnd(of('job_finding_rate'), of('unemployment_rate')),

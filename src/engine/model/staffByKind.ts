@@ -12,6 +12,8 @@ export interface StaffNews {
   readonly wanted: ArrayLike<number>;
   /** How many more or fewer all kinds together have at the end of this month. */
   readonly all: number;
+  /** Where the law says who goes (letting.ts): by kind, how many were to go this month, and how many of all did. */
+  readonly gone?: { readonly from: Float64Array; readonly all: number };
 }
 
 /**
@@ -33,13 +35,28 @@ export function beginStaffByKind(
       parts.forEach((part, s) => (has[s]! += (more * part) / all));
     }
   };
-  return ({ wanted, all }) => {
+  /** So many more whom no kind wished for, or fewer, by who is there. */
+  const touchAll = (unasked: number): void => {
+    if (unasked !== 0) {
+      has.forEach((now, s) => (there[s] = Math.max(0, people[s]! + now)));
+      add(unasked, there);
+    }
+  };
+  return ({ wanted, all, gone }) => {
     has.forEach((now, s) => {
       short[s] = Math.max(0, wanted[s]! - now);
       over[s] = Math.max(0, now - wanted[s]!);
     });
     const [allShort, allOver] = [sumOf(short), sumOf(over)];
     const more = all - sumOf(has);
+    if (gone) {
+      add(-gone.all, gone.from);
+      const come = more + gone.all;
+      const found = Math.min(Math.max(0, come), allShort);
+      add(found, short);
+      touchAll(come - found);
+      return has;
+    }
     // Kinds with too many let a part of them go each month: more where all kinds together lost more than that, and fewer where too few are
     // wanted elsewhere, since who finds no other kind and isn't out of work hasn't left.
     const leave = Math.min(Math.max(allOver / letGoMonths, -more), Math.max(0, allShort - more));
@@ -48,10 +65,7 @@ export function beginStaffByKind(
     add(Math.min(come, allShort), short);
     // What no kind wished for, as when the state hires people away, touches all kinds alike, by who is there.
     const unasked = Math.max(0, come - allShort) - Math.max(0, leave - allOver);
-    if (unasked !== 0) {
-      has.forEach((now, s) => (there[s] = Math.max(0, people[s]! + now)));
-      add(unasked, there);
-    }
+    touchAll(unasked);
     return has;
   };
 }

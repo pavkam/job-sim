@@ -141,6 +141,7 @@ export function beginCompanies(
     stateCut,
     childCare,
   });
+  const takesOfProfit = profits0 > 0 ? start.taxes.profit / profits0 : 0;
   const demand = beginDemand(e, {
     start,
     gdp0,
@@ -174,6 +175,7 @@ export function beginCompanies(
       }),
     }),
     ownHere,
+    takesOfProfit,
     // Who owns what is built saves up for it. Without that book, what a company keeps to build is no income of its owners at all.
     ...(ownHere &&
       hiring && {
@@ -182,7 +184,7 @@ export function beginCompanies(
           gdp: gdp0,
           takes: {
             pay: start.taxOnPay,
-            profit: profits0 > 0 ? start.taxes.profit / profits0 : 0,
+            profit: takesOfProfit,
           },
         }),
       }),

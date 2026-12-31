@@ -185,7 +185,7 @@ export function beginDealings({
       return NOTHING_MOVED;
     }
     const ours = alone ? worthTold() : againstOthers(worthTold());
-    const now = worthOf([ours], moneyKind === 'target');
+    const now = worthOf([ours], moneyKind === 'target' || currency.answersRate === true);
     const { sells } = ours;
     const held = sells
       ? -Math.max(

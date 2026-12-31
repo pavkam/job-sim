@@ -122,6 +122,7 @@ export const azerbaijan = countryModel({
     fullTimeHours: estimatedBy(method.hoursFill),
     payWhereTheyCameFrom: estimatedBy(method.migrantsHome),
     workWhereTheyCameFrom: estimatedBy(method.migrantsHome),
+    yearsInTheJob: estimatedBy(method.fillMedian),
   },
 
   jobs: {
@@ -154,6 +155,7 @@ export const azerbaijan = countryModel({
       },
       2025,
     ),
+    stateByIsic: estimatedBy(method.fillMedian),
     byIsic: table.jobs.byIsic.AZE,
     payShare: estimatedBy(method.payShareByGroup),
     gdpShare: estimatedBy(method.gdpShareByGroup),

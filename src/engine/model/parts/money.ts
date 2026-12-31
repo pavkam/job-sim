@@ -93,6 +93,11 @@ export function beginPrices(
       'A bank that counts all idle people cuts and raises by turns if nobody hires them: turn on `hiring` with `bankCounts`',
     );
   }
+  if (probe?.newRules?.bankSees && !(probe.newRules.bankCounts && probe.newRules.hiring)) {
+    throw new Error(
+      'Who fell back on informal work comes back only where companies hire: turn on `hiring` and `bankCounts` with `bankSees`',
+    );
+  }
   const currency = beginMoney(definition.money.currency, {
     abroad: () => abroad?.bank,
     effects,
@@ -130,6 +135,7 @@ export function beginPrices(
     }),
     ...(byThePath && { tradeMonths: effects.lag('trade_price_years') }),
     ...(probe?.newRules?.bankCounts && { unmade: () => made.unmade() }),
+    seesInformal: probe?.newRules?.bankSees !== undefined,
     looksAhead: probe?.newRules?.bankPrices !== undefined,
     ...(probe?.pricesTimes !== undefined && { pricesTimes: probe.pricesTimes }),
   });

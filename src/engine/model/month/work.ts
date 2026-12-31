@@ -12,6 +12,13 @@ export interface Work {
   readonly taxOnPay: number;
   /** What they pay on top because the state raised that tax. It is in payGap, shortBy and pricesGainKept already. */
   readonly taxOnPayHigher: number;
+  /**
+   * What companies paid who was let go this month, and what those have of it after tax. It is in labourIncome and in no month's pay. Neither
+   * side takes it for lasting.
+   */
+  readonly severance?: { readonly paid: number; readonly kept: number };
+  /** What the state pays by law for hours without work, before tax. The rest of what those people get is in labourIncome. */
+  readonly forShorterHours?: number;
   /** What people cut because they are paid less, after tax. */
   readonly payGap: number;
   /** The same by group, the parts of payGap. Labour's own array, read only. */

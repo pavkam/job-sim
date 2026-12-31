@@ -21,3 +21,4 @@ export { withoutCitizenship } from './withoutCitizenship';
 export { withoutCitizenshipByGroup } from './withoutCitizenshipByGroup';
 export { workWhereTheyCameFrom } from './workWhereTheyCameFrom';
 export { workplaces } from './workplaces';
+export { yearsInTheJob } from './yearsInTheJob';

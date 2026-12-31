@@ -6,8 +6,9 @@
 import { GROUP_IDS } from '../../contract';
 import type { HiringHere } from './hiringHere';
 import { beginStaffByKind } from './staffByKind';
-import { clamp } from './numbers';
+import { clamp, sumOf } from './numbers';
 import { customersOfPlaces } from './customersOfPlaces';
+import { lettingBy, type LettingLaw } from './letting';
 import type { OwnIncome } from './ownIncome';
 import { staffingOf, waitingFor, type Staffing } from './staffing';
 import { alsoGone, type StateStaff } from './stateStaff';
@@ -50,6 +51,17 @@ export interface HiringSetup {
   readonly refills?: ((sector: number) => Refills | undefined) | undefined;
   /** How many jobs follow 1% less sales (jobsPerSalesOf in rules.ts). */
   readonly jobsPerSales: (sector: number, monthsDown: number) => number;
+  /**
+   * By what law each group is let go (letting.ts). In the end as many go as there is no work for. Without it half of them stay for good, and
+   * all leave at `letGoMonths`.
+   */
+  readonly letting?:
+    | {
+        readonly laws: readonly LettingLaw[];
+        /** Of all people in a kind, those with an employer. Nobody lets go who works alone. */
+        readonly employed: ArrayLike<number>;
+      }
+    | undefined;
   /** What the state's own staff makes less since it buys less (stateStaff.ts). */
   readonly stateStaff?: StateStaff | undefined;
   readonly months: number;
@@ -64,6 +76,18 @@ export interface Taken {
   readonly machineCost: number;
   /** What people in new jobs make there that weren't there at the start, a part of what was made then. */
   readonly newJobs: number;
+}
+
+/**
+ * `severance` goes to those who leave now, `byMachines` to those whose work a machine took last month: both in months of pay. `onHours`: who
+ * stays on shorter hours by the law.
+ */
+export interface Letting {
+  readonly leave: number;
+  readonly looked: number;
+  readonly severance: number;
+  readonly byMachines: number;
+  readonly onHours: number;
 }
 
 export type HiringNow = ReturnType<typeof beginHiringNow>;
@@ -98,6 +122,7 @@ export function beginHiringNow(setup: HiringSetup) {
   /** Part of the jobs of each group that the shock left. */
   const left = new Float64Array(count * GROUPS).fill(1);
   const ofGroup = GROUP_IDS.map((_, g) => {
+    const law = setup.letting && lettingBy(setup.letting.laws[g]!);
     const people = Float64Array.from({ length: count }, (_none, s) => jobs[s * GROUPS + g]!);
     return {
       people,
@@ -109,6 +134,15 @@ export function beginHiringNow(setup: HiringSetup) {
       /** Of `newDoors`, whom nobody found. */
       missing: new Float64Array(count),
       step: beginStaffByKind(people, letGoMonths),
+      /** One cell for each kind of business: who has been told to go. */
+      cells: law && Array.from({ length: count }, () => law()),
+      /** Whom the open doors needed last month, and who is to leave each kind in this one. */
+      doorsBefore: new Float64Array(count),
+      leaves: new Float64Array(count),
+      /** Employees whom the machines had left last month. */
+      staffBefore: people.map(
+        (one, s) => one * (places[s]?.staffed ?? setup.letting?.employed[s] ?? 1),
+      ),
     };
   });
   /** People whom companies hired (above 0) or let go because of their customers, by kind and group. */
@@ -178,7 +212,7 @@ export function beginHiringNow(setup: HiringSetup) {
         }
         counted[s] = lasts;
         monthsDown[s] = counted[s]! < 1 ? monthsDown[s]! + 1 : 0;
-        follow[s] = jobsPerSales(s, monthsDown[s]!);
+        follow[s] = setup.letting?.employed[s] ?? jobsPerSales(s, monthsDown[s]!);
       }
     },
     /**
@@ -222,10 +256,49 @@ export function beginHiringNow(setup: HiringSetup) {
       }
       return all;
     },
-    /** Once a month, when everybody has been found: `all` more people of the group are there because of customers. */
-    settle(month: number, g: number, all: number): void {
+    /**
+     * Where the law says who goes, after `wants`: how many of a group leave their kind this month, how many others are looked for, and what
+     * the companies pay those who leave, in months of their pay. Two sums, since one kind may let people go while another looks for some.
+     * `pushed`: jobs of the group that companies drop because the state hires, shared by who is there. Who goes with a closing door goes at
+     * once, all others by the law.
+     */
+    lets(g: number, pushed: number): Letting {
+      const { people, all, wanted, withDoors, cells, doorsBefore, staffBefore, leaves } =
+        ofGroup[g]!;
+      let [looked, severance, byMachines, onHours] = [0, 0, 0, 0];
+      for (let s = 0; s < count; s++) {
+        wanted[s]! -= all > 0 ? (pushed * people[s]!) / all : 0;
+        const now = staff[s * GROUPS + g]!;
+        const staffLeft =
+          people[s]! *
+          (places[s]?.staffed ?? setup.letting!.employed[s]!) *
+          (1 - lostThere(s, 1 - left[s * GROUPS + g]!));
+        const there = Math.max(0, staffLeft + now);
+        const machines = Math.max(0, staffBefore[s]! - staffLeft);
+        staffBefore[s] = staffLeft;
+        const over = Math.min(there, Math.max(0, now - wanted[s]!));
+        const atOnce = Math.min(over, Math.max(0, doorsBefore[s]! - withDoors[s]!));
+        const gone = cells![s]!.step(there - atOnce, over - atOnce, machines);
+        doorsBefore[s] = withDoors[s]!;
+        leaves[s] = atOnce + gone.people;
+        severance += gone.severance;
+        byMachines += gone.byMachines;
+        onHours += gone.onHours;
+        looked += Math.max(0, wanted[s]! - now);
+      }
+      return { leave: sumOf(leaves), looked, severance, byMachines, onHours };
+    },
+    /**
+     * Once a month, when everybody has been found: `all` more people of the group are there because of customers. `gone`: how many really left
+     * of those whom `lets` named. Who comes back from shorter hours goes where people are looked for, as anybody new.
+     */
+    settle(month: number, g: number, all: number, gone?: number): void {
       const group = ofGroup[g]!;
-      const has = group.step({ wanted: group.wanted, all });
+      const has = group.step({
+        wanted: group.wanted,
+        all,
+        ...(gone !== undefined && { gone: { from: group.leaves, all: gone } }),
+      });
       for (let s = 0; s < count; s++) {
         staff[s * GROUPS + g] = has[s]!;
         // One more person serves more customers in a place that is open than in a new one that needs somebody for the door as well. So those

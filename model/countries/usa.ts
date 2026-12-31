@@ -152,6 +152,15 @@ export const usa = countryModel({
     ),
     payWhereTheyCameFrom: estimatedBy(method.migrantsHome),
     workWhereTheyCameFrom: estimatedBy(method.migrantsHome),
+    yearsInTheJob: measured(
+      years(6.91),
+      from.censusCpsTenure2024.at(
+        'jan24pub.csv, PTST1TN weighted with PWTENWGT, PEIO1COW 1 to 5, 35439 employees',
+        2024,
+        'Half of them have been there for 4.0 years or less. Times above 31 years count as 31',
+      ),
+      method.tenureCounted,
+    ),
   },
 
   jobs: {

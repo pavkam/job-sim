@@ -1,6 +1,8 @@
 # Whom a company lets go when customers stay away
 
-A design, no code yet (F37, the half of the companies). Today half of the people whom a company has too many stay for good (`jobs_per_output_years`, a line through 216 changes over five years in six countries). Nobody pays them for anything, so profits carry them. This page asks what theory puts in its place. The studies then become a test.
+The rule for who is let go and when (F37, the half of the companies). In code behind `letting`, off. Today half of the people whom a company has too many stay for good (`jobs_per_output_years`, a line through 216 changes over five years in six countries). Nobody pays them for anything, so profits carry them. This page asks what theory puts in its place. The studies then become a test.
+
+**What it still has to do.** Where [places are counted one by one](closing.md) and companies hire, idle people go in the end already, since places that nobody needs shut. With that and a bank that counts people in informal work, F37 is solved in ten countries (UO7). So this page is about the way there: how fast people go, who is paid what, and what the law on shorter hours holds back.
 
 ## Does it pay to wait?
 
@@ -51,6 +53,109 @@ For a kind of business in each month, all counted against the start and never mo
 Out go five numbers: `jobs_per_output_first_year`, its three later values and `jobs_adjust_months`. No new one comes in.
 
 **Only together with hiring.** A trial set only the end, all idle people gone after five years, in the app's own story in ten countries. By today's rules Brazil, India and Japan begin to swing, since people are let go one for one and only half are hired back. With hiring none does. Against hiring alone GDP at the end moves by less than a point, and unemployment at the end is higher by 2.4 to 2.6 points in Sweden and by up to 1 elsewhere. After five years China makes 1.1 to 1.2 points less.
+
+**In a run**, behind `letting`, off, and only with `closing` and `hiring`. The rule stands in [letting.ts](../../src/engine/model/letting.ts), the facts in [lettingOf.ts](../../src/engine/model/lettingOf.ts), and [hiringNow.ts](../../src/engine/model/hiringNow.ts) keeps one cell for each kind of business and group:
+
+- a group is told two numbers, how many go and how many are looked for, since a shop may let people go while a hospital looks for some. Before, only the difference counted;
+- who goes with a door that shuts goes at once, all others by the law;
+- if fewer can go than were told, the kinds hear it, and who stayed is still in the kind that wanted them to go;
+- who comes back from shorter hours goes where people are looked for, ahead of anybody new;
+- companies pay the severance in the month in which somebody goes for lack of customers, and a month later where a machine took the work;
+- who is kept by [the law on shorter hours](#shorter-hours) keeps the job. They get what the law gives. The company pays its part to them and its contributions to the state, and the state pays the rest, as a benefit (SH8).
+
+**Severance.** It counts as pay in the month in which somebody goes, and average pay leaves it out, since nobody worked for it. Profits fall by as much, and the tax on profits with them (LG10). It is taxed as pay, which is an assumption: in some countries a part is free. Neither side takes it for lasting: who gets it spends as much of it as of any money that comes once, and owners don't save for years because of it. So it moves money and not the end (LG11, with four times the severance of the law).
+
+In a small slump it is little. The newest go first, and they have been there for the shortest time. If 3% are too many, a German company pays a tenth of a month's pay for each who goes, a British or Swedish one nothing (LG12). If 30% are too many, it is about three quarters of a month in Germany, nine tenths in Spain and one month in Korea.
+
+**Where a machine takes the job** the law asks the same. But a company that brings in machines slowly pays nobody: enough people leave by themselves, and it doesn't refill their places (LG13). In Germany about 0.7% of them leave in a normal month. In the app's own story of 19 years next to nothing is paid there and nothing at all in Spain, Korea and Brazil. If 10% of all jobs go within one year, German companies pay 0.03% of a year's pay for it, spread over ten years nothing (LG14). So severance is part of the books, and no reason why an economy goes another way.
+
+That hangs on two assumptions. The newest go first, which is the least a company can pay. If everybody of a group were hit alike, however long in the job, it would be some months' pay for each who goes, and still nothing where machines come slowly. And who leaves by themselves is taken to do just the work that a machine can do next.
+
+Whom a state's answer keeps on shorter hours gets nothing for going (LG15). If that money ends and the job with it, severance would be owed then: it isn't paid yet.
+
+## Shorter hours
+
+Many countries let a company cut hours in a slump while the state pays a part. The job stays. The rule stands in [letting.ts](../../src/engine/model/letting.ts), behind the same switch as the rest (SH1–SH9).
+
+A company with somebody who has nothing to do has two ways. It lets them go, for notice $a$ and severance $v$, and pays $h$ to fill the job when customers return. Or it keeps them on shorter hours and pays $q$, its own part of each hour without work, with contributions. It doesn't know when customers return and expects it at the same rate $1/D$ in each month, whatever has passed, with $D$ the length of slumps in its own country (`slump_months`). The law pays for $M$ months. If customers are back by then, the company has saved $a + v + h$. If not, it pays them then instead of now. So it keeps somebody if
+
+$$
+q\,D\,\bigl(1-(1-\tfrac1D)^{M}\bigr) + (1-\tfrac1D)^{M}\,(a+v+h) < a+v+h \quad\Longleftrightarrow\quad q\,D < a+v+h .
+$$
+
+How long the law pays falls out (SH7). It says for how long a company keeps somebody and not whether. The question is that of waiting above, with $q$ in place of the whole pay. $h$ is what it costs to fill a job, by whether the work is learned on the spot or needs a trade or a diploma, as in the rule for hiring.
+
+What follows, with today's laws and before any run:
+
+| | $q\,D$, months of pay | Who is kept: work learned on the spot | with a trade or a diploma |
+| --- | --- | --- | --- |
+| Belgium, Denmark, Finland, Iceland, Ireland, Luxembourg, Canada, Brazil, Türkiye, United States | 0 | all | all |
+| Switzerland | 1.2 | all | all |
+| Norway | 1.9 | after two years in the job | all |
+| Austria | 1.9 | nobody | all |
+| Italy | 2.2 | nobody | all |
+| Korea | 3.8 | after two years | all |
+| France | 4.3 | after six and a half years | all |
+| Germany | 6.2 | after six years | after three years |
+| Sweden, India | 7.2, 7.5 | nobody | after six years |
+| Liechtenstein | 7.4 | nobody | nobody |
+| Spain, Greece, Portugal, Japan | 9 to 30 | nobody | nobody |
+
+- **The newest go first** where that is cheaper, and the rest stay on shorter hours.
+- **Contracts that run out and people who leave by themselves** come before both. The law doesn't reach them.
+- **Only for lack of customers.** Whose work a machine took doesn't come back to it, and who works alone has no employer. Laws say so too, in words that differ. That it holds everywhere is our judgement.
+- **For good is for good.** If customers stay away, the law only puts off the notice. When it ends, the company tells them to go as it would have done at first. In the end as many go as without it (SH2). A company doesn't get a second time for the same people. Whether it may ask again in a later slump, and after how long, differs and isn't in the facts, so here it may.
+- **Whom the visitor's answer "share the work" keeps isn't kept by the law as well**: one person, one payment.
+
+**In a run it hardly matters in a small slump.** The state buys less for good, jobs against the start after 6 months, without the law on shorter hours and with it:
+
+| | 3% of GDP less | 10% less |
+| --- | --- | --- |
+| Germany | -2.9%, -2.9% | -9.9%, -9.5% |
+| Spain | -3.1%, -3.1% | -10.6%, -10.6% |
+| Sweden | -1.9%, -1.9% | -7.5%, -7.5% |
+| Korea | -1.8%, -1.7% | -6.3%, -4.3% |
+| Brazil | -2.0%, -1.9% | -6.8%, -5.0% |
+
+In a small one enough people leave by themselves or were hired so shortly before that letting them go costs next to nothing. In a deep one Korea and Brazil keep two points more for half a year. After a year the difference is gone, and the end is the same (SH9). Germany's law today leaves the company to pay the contributions, so it lets the newest go. In 2009 the state paid half of them for up to 18 months, which makes $q\,D$ about a third of today's. That run is a test still to come.
+
+**What we expect to miss.** In ten countries, the United States among them, shorter hours cost a company nothing by our facts, and by the rule all whom the law reaches are kept. Forms, waiting and not knowing the law keep companies from asking for it, and we have read no number for that. If far too many are kept, the miss stands here, and no number is put in to make it fit.
+
+## Still to come
+
+Not in it yet:
+
+- a company knows it from the day of the notice on, so it should count from then in what it decides, not only when it pays;
+- who has it can wait longer: whoever can't wait for a better job should begin to count so many months later as it covers;
+- who goes because the money of a place ran out gets nothing from the company. Some states pay it then: left out.
+
+**Open.** Where a place shuts for lack of customers, and not of money, the law asks for notice as well. Here everybody goes at once.
+
+**In the app's own story** ("AI stops improving in 2027") it hardly shows. The story happens everywhere at once here, in the 24 largest economies and Sweden, and GDP and jobs are against the start, after 5 years and in the end. The two ends are what theory leaves open in the other rules.
+
+| | Today's rules | New rules for companies, half stay | People go by the law |
+| --- | --- | --- | --- |
+| All 25, GDP | -6.5%, -8.0% | +0.6%, +4.7% or -1.9%, -3.8% | +0.4%, +4.7% or -2.2%, -3.9% |
+| Germany, jobs | -9.8%, -16.0% | -7.5%, -12.8% or -8.7%, -14.1% | -7.5%, -12.8% or -9.0%, -14.1% |
+| United States, jobs | -10.3%, -12.8% | -3.5%, -1.4% or -6.3%, -10.6% | -3.4%, -1.4% or -6.5%, -10.6% |
+| Sweden, jobs | -11.2%, -17.3% | -9.9%, -15.4% or -11.9%, -16.7% | -10.6%, -15.4% or -13.0%, -16.7% |
+
+Sweden moves most, by up to 1.1% of its jobs after five years, and Japan by 1.0%. In the end no one of the ten countries that we looked at moves by more than 0.3% of GDP. In this story most jobs go with machines, slowly, and few for want of customers.
+
+The law changes how fast people go and not how many in the end (LG8). The state buys 3% of GDP less for good, jobs against the start after 6 and 12 months, with the pace of the studies and by the law:
+
+| | 6 months, before | by the law | 12 months, before | by the law |
+| --- | --- | --- | --- | --- |
+| Germany | -1.6% | -2.9% | -2.6% | -3.4% |
+| Spain | -1.7% | -3.1% | -2.9% | -3.9% |
+| United Kingdom | -1.5% | -2.2% | -1.9% | -2.0% |
+| Sweden | -1.3% | -1.9% | -1.6% | -1.6% |
+| Korea | -1.1% | -1.8% | -1.3% | -1.2% |
+| Brazil | -1.1% | -2.0% | -1.6% | -1.9% |
+
+How long people have been in their job is counted or worked out for 43 countries and a rough guess for the others, China and India among them ([what was read](../research/job_rules.md)). A country that lacks a fact says so and can't run by this rule (LG9).
+
+**A test of the one shape that we assume**, that jobs end at about the same rate whatever their age. From the average of 6.9 years in the United States it follows that 13%, 22%, 16%, 25% and 24% of the people have been there for under 1, 1 to 2, 3 to 4, 5 to 9 and 10 years or more. Counted are 18%, 20%, 16%, 20% and 26%. So there are more newcomers than the rule takes, who cost next to nothing, and severance comes out a little too high. The parts are a test and go into nothing.
 
 ## Limits, written before any code
 

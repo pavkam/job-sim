@@ -75,6 +75,25 @@ The world hardly changes, but who gets what does. In the first three years littl
 
 **Why it hits those four.** Their banks stand near zero before the shock. Thailand's can cut by 1 point, that of the United States by 3.7 and Brazil's by 5. People learn that this stays, and lenders pay for all those years at once. Thailand sells less abroad, its prices fall, and falling prices make its money earn still more. After 10 years interest alone makes the baht dearer by 28, where today's rule has 4.
 
+**Why Sweden and Japan fall so far, looked at once more** (task 1893). The app's own story "AI stops improving in 2027", the 24 largest economies and Sweden in one world, all new rules together at the upper end of what owners spend. GDP in % after 10 years, and at the end after 19:
+
+| | Sweden | Japan |
+| --- | --- | --- |
+| All new rules | −15.8, −7.6 | −14.4, −2.9 |
+| without the money by the path | −0.9, +0.8 | +1.2, +4.5 |
+| people always expect the rate to come back | −4.1, −2.8 | −0.5, +1.0 |
+| without the bank counting all idle people | −3.0, −2.3 | −2.8, −4.1 |
+| a bump in prices that is still to come takes no room from the bank | −8.8, −4.2 | −14.9, −3.0 |
+| that, and banks sell their money while it pays | +0.1, +1.1 | −22.4, −4.6 |
+
+- **It is the money.** From about the fifth year most banks have no room left. What a money loses by it is all the room it had: Sweden's 1.3 points and 1.2 by bonds, over the 8.5 years that trade needs, make 21. The dollar loses more, since it had more room. That is why the krona and the yen get dearer.
+- **More than the money itself does.** After prices the krona and the yen are about 12% dearer than without this rule. By the engine's trade that costs Japan about 3% of GDP and Sweden 5. The rest comes at home: prices fall faster, by 1.7 instead of 0.9% a year in Japan, no rate can follow them, and companies invest less.
+- **That the gap between two banks stays for years unless something happens is what lenders say too.** The dollar's bank pays 2.6 points more than the yen's and 1.9 more than the krona's. On loans to the state for ten years it is 2.7 and 1.8. So this part of the rule isn't at fault. (The yields are of 2025, the rates of 2026.)
+- **One part is a fault, and it is in the app today.** Sweden's rate is 2.0%, but the engine lets its bank cut by only 1.3 points. It takes it that the usual rate comes down as prices calm down, and counts from the 18th month. In Sweden the IMF expects prices to rise by 1.1% in 2026, 2.7% in 2028 and 2% after that. So nothing calms down there, prices only pass a bump. The same takes room from the banks of Poland and Czechia. Without it Sweden loses about half as much.
+- **Selling its own money helps Sweden and not Japan.** Japan sells too little abroad for it to pay by our rule, and what the others sell lifts the yen. The rule counts only what the country sells more. Who earns that spends a part of it at home, and that is a gain too. A trial with half as much gain again leaves Japan at −14.2 after ten years, so that doesn't settle it.
+
+**Still open:** lenders pay for years in which the money comes down again, and people here should then expect what they buy abroad to get dearer. The path of prices doesn't know that yet. And whether real moneys did as the rule says: the krona, the yen and others from 2008 to 2016 are to be the test, held apart, with what the rule expects written down before anybody looks.
+
 **What is missing: a bank can always keep its own money from rising.** (The table below was run with the bonds as they were at first too.) It makes that money itself, so at a rate of zero it can sell as much of it as anybody wants. Here it can only where it did so before, and no more a year than it bought then. That is a line through old data and not theory. Thailand, Sweden and Korea are down as never having done it, for Taiwan nobody knows. As a trial, each bank at its floor sold as much as it took:
 
 | GDP in %, by the path | spend the whole | sold without a limit | pile up | sold without a limit |

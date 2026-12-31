@@ -209,5 +209,5 @@ export const yearsInTheJob = measures(
   'years',
   from.oecdJobTenure,
   'DSD_TENURE@DF_TENURE_AVE, {code}, TENURE_EMP_DEP, all ages, both sexes, {year}',
-  { error: noneKnown, note: note.jobTenureYears },
+  { error: noneKnown, note: note.jobTenureYears3 },
 );

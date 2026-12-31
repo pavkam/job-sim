@@ -70,6 +70,15 @@ export const wbReserves = source({
   read: '2026-12-30',
   licence: 'CC BY 4.0',
 });
+export const wbStepHouseholds = source({
+  id: 'wb_step_households',
+  title:
+    'STEP Skills Measurement, household surveys 2012 and 2013: number of months in current job, average of each survey',
+  publisher: 'World Bank, Microdata Library',
+  url: 'https://microdata.worldbank.org/collections/step',
+  read: '2026-12-31',
+  licence: 'quoted for four averages; the answers themselves may not be passed on',
+});
 export const wbQeds = source({
   id: 'wb_qeds',
   title: 'Quarterly External Debt Statistics SDDS: short-term debt, all sectors',
@@ -462,6 +471,24 @@ export const sweFramework = source({
   url: 'https://www.government.se/contentassets/afd79a1ff8954c78b7681f6a8fa6c8e1/the-fiscal-policy-framework-skr.-20252676.pdf',
   read: '2026-12-30',
   licence: 'quoted for single figures from a law or an official report',
+});
+export const taiwanEducation2024 = source({
+  id: 'taiwan_education_2024',
+  title:
+    'Education Statistics 2024, table B1-1: schools, full-time teachers and staff, by public and private',
+  publisher: 'Ministry of Education, Taiwan',
+  url: 'https://stats.moe.gov.tw/files/ebook/Education_Statistics/113/113edu.pdf',
+  read: '2026-12-31',
+  licence: 'quoted for a few national figures; the publisher keeps all rights',
+});
+export const taiwanHealth2023 = source({
+  id: 'taiwan_health_2023',
+  title:
+    'Report of Medical Care Institution Utilization 2023, table 30: health professionals in hospitals and clinics by ownership',
+  publisher: 'Ministry of Health and Welfare, Taiwan',
+  url: 'https://www.mohw.gov.tw/dl-92573-ae75aae6-abc2-4277-ae3f-07670a395bb8.html',
+  read: '2026-12-31',
+  licence: 'quoted for a few national figures; the publisher keeps all rights',
 });
 export const taiwanIncomeMainJob = source({
   id: 'taiwan_income_main_job',
@@ -2894,6 +2921,15 @@ export const nzTradeAgreements = source({
   read: '2026-12-31',
   licence: 'CC BY 4.0',
 });
+export const nzWorkforceBySector = source({
+  id: 'nz_workforce_by_sector',
+  title:
+    'Workforce data: New Zealand workforce by sector, from the business demography of Stats NZ (file of the September quarter 2026)',
+  publisher: 'Public Service Commission, New Zealand',
+  url: 'https://www.publicservice.govt.nz/assets/Census/Workforce-Data-CSV-files-2026/September-Quarterly/NZ-Workforce-by-sector.csv',
+  read: '2026-12-31',
+  licence: 'quoted for a few national figures; the publisher keeps all rights',
+});
 export const oecdAccountsByIndustry = source({
   id: 'oecd_accounts_by_industry',
   title:
@@ -3396,6 +3432,46 @@ export const kazTransfers = source({
   url: 'https://kz.kursiv.media/en/2026-04-15/engk-yeri-the-transfer-trap-why-high-oil-prices-arent-saving-kazakhstans-wealth-fund/',
   read: '2026-12-30',
   licence: 'quoted for single sentences; the publisher keeps the copyright',
+});
+export const kazstatEducationQ12025 = source({
+  id: 'kazstat_education_q1_2025',
+  title: 'Services of organisations of education, first quarter of 2025 (in Russian)',
+  publisher: 'Bureau of National Statistics of Kazakhstan',
+  url: 'https://stat.gov.kz/ru/industries/social-statistics/stat-edu-science-inno/publications/386469/',
+  read: '2026-12-31',
+  licence: 'quoted for a few national figures; the publisher keeps all rights',
+});
+export const kazstatEducationQ42025 = source({
+  id: 'kazstat_education_q4_2025',
+  title: 'Services of organisations of education, fourth quarter of 2025 (in Russian)',
+  publisher: 'Bureau of National Statistics of Kazakhstan',
+  url: 'https://stat.gov.kz/ru/industries/social-statistics/stat-edu-science-inno/publications/281238/',
+  read: '2026-12-31',
+  licence: 'quoted for a few national figures; the publisher keeps all rights',
+});
+export const kazstatHealthQ12026 = source({
+  id: 'kazstat_health_q1_2026',
+  title: 'Services in health and social care, first quarter of 2026 (in Russian)',
+  publisher: 'Bureau of National Statistics of Kazakhstan',
+  url: 'https://stat.gov.kz/ru/industries/social-statistics/stat-medicine/publications/490367/',
+  read: '2026-12-31',
+  licence: 'quoted for a few national figures; the publisher keeps all rights',
+});
+export const kazstatHealthQ22026 = source({
+  id: 'kazstat_health_q2_2026',
+  title: 'Services in health and social care, second quarter of 2026 (in Russian)',
+  publisher: 'Bureau of National Statistics of Kazakhstan',
+  url: 'https://stat.gov.kz/ru/industries/social-statistics/stat-medicine/publications/513256/',
+  read: '2026-12-31',
+  licence: 'quoted for a few national figures; the publisher keeps all rights',
+});
+export const kazstatHealthQ32026 = source({
+  id: 'kazstat_health_q3_2026',
+  title: 'Services in health and social care, third quarter of 2026 (in Russian)',
+  publisher: 'Bureau of National Statistics of Kazakhstan',
+  url: 'https://stat.gov.kz/ru/industries/social-statistics/stat-medicine/publications/521888/',
+  read: '2026-12-31',
+  licence: 'quoted for a few national figures; the publisher keeps all rights',
 });
 export const kenCarePolicy = source({
   id: 'ken_care_policy',
@@ -6984,6 +7060,14 @@ export const mhlwEmploymentTrends = source({
   read: '2026-12-31',
   licence: 'quoted for figures',
 });
+export const mhlwWageStructure2025 = source({
+  id: 'mhlw_wage_structure_2025',
+  title: 'Basic Survey on Wage Structure 2025, summary (in Japanese), tables 1 and 10',
+  publisher: 'Ministry of Health, Labour and Welfare, Japan',
+  url: 'https://www.mhlw.go.jp/toukei/itiran/roudou/chingin/kouzou/z2025/dl/14.pdf',
+  read: '2026-12-31',
+  licence: 'quoted for two national figures; the ministry keeps all rights',
+});
 export const metrTimeHorizon11 = source({
   id: 'metr_time_horizon_11',
   title: 'Time Horizon 1.1',
@@ -7970,6 +8054,15 @@ export const censusCesWp2625 = source({
   read: '2026-12-29',
   licence: 'quoted for findings',
 });
+export const censusCpsTenure2024 = source({
+  id: 'census_cps_tenure_2024',
+  title:
+    'Current Population Survey, January 2024: supplement on displaced workers, employee tenure and occupational mobility, public use file',
+  publisher: 'U.S. Census Bureau',
+  url: 'https://www2.census.gov/programs-surveys/cps/datasets/2024/supp/',
+  read: '2026-12-31',
+  licence: 'Public domain (US government work)',
+});
 export const censusBtosAi2026 = source({
   id: 'census_btos_ai_2026',
   title:
@@ -8525,6 +8618,22 @@ export const hhns2022 = source({
   read: '2026-12-29',
   licence: 'Working paper: free to read',
 });
+export const hkDoctors2023 = source({
+  id: 'hk_doctors_2023',
+  title: 'Health Manpower Survey 2023: key findings on doctors',
+  publisher: 'Department of Health, Hong Kong',
+  url: 'https://www.dh.gov.hk/english/statistics/statistics_hms/files/2023/dr/keyfinding_dr23.pdf',
+  read: '2026-12-31',
+  licence: 'quoted for a few national figures; the publisher keeps all rights',
+});
+export const hkHospitalAuthorityPlan = source({
+  id: 'hk_hospital_authority_plan',
+  title: 'Annual Plan 2024-25, manpower estimates',
+  publisher: 'Hospital Authority, Hong Kong',
+  url: 'https://www.ha.org.hk/haho/ho/ap/AP2425Eng.pdf',
+  read: '2026-12-31',
+  licence: 'quoted for a few national figures; the publisher keeps all rights',
+});
 export const imfWeo2013C3 = source({
   id: 'imf_weo_2013_c3',
   title:
@@ -8785,6 +8894,30 @@ export const ustDebtToPenny = source({
   url: 'https://fiscaldata.treasury.gov/datasets/debt-to-the-penny/debt-to-the-penny',
   read: '2026-12-29',
   licence: 'quoted for figures; official statistics, source named',
+});
+export const uzstatTeachers = source({
+  id: 'uzstat_teachers',
+  title: 'Number of teachers in educational institutions, total (code 2.04.02.0021)',
+  publisher: 'National Statistics Committee of Uzbekistan',
+  url: 'https://siat.stat.uz/data/724/?lang=en',
+  read: '2026-12-31',
+  licence: 'quoted for a few national figures; the publisher keeps all rights',
+});
+export const uzstatTeachersPrivateMen = source({
+  id: 'uzstat_teachers_private_men',
+  title: 'Number of teachers in non-state educational institutions, men (code 2.04.02.0113)',
+  publisher: 'National Statistics Committee of Uzbekistan',
+  url: 'https://siat.stat.uz/data/2740/?lang=en',
+  read: '2026-12-31',
+  licence: 'quoted for a few national figures; the publisher keeps all rights',
+});
+export const uzstatTeachersPrivateWomen = source({
+  id: 'uzstat_teachers_private_women',
+  title: 'Number of teachers of non-state educational institutions, women (code 2.04.02.0112)',
+  publisher: 'National Statistics Committee of Uzbekistan',
+  url: 'https://siat.stat.uz/data/2741/?lang=en',
+  read: '2026-12-31',
+  licence: 'quoted for a few national figures; the publisher keeps all rights',
 });
 export const ecbPsppPepp = source({
   id: 'ecb_pspp_pepp',
@@ -10053,6 +10186,14 @@ export const oecdTemporary = source({
   publisher: 'OECD',
   url: 'https://data-explorer.oecd.org/vis?df[ds]=dsDisseminateFinalDMZ&df[id]=DSD_TEMP%40DF_TEMP_I&df[ag]=OECD.ELS.SAE',
   read: '2026-12-30',
+  licence: 'OECD terms and conditions',
+});
+export const oecdTenureBands = source({
+  id: 'oecd_tenure_bands',
+  title: 'Employment by job tenure intervals: people by how long they have been in their job',
+  publisher: 'OECD',
+  url: 'https://data-explorer.oecd.org/vis?df[ds]=dsDisseminateFinalDMZ&df[id]=DSD_TENURE%40DF_TENURE_DIS&df[ag]=OECD.ELS.SAE',
+  read: '2026-12-31',
   licence: 'OECD terms and conditions',
 });
 export const imfBopTravel = source({

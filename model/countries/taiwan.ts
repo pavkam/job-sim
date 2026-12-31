@@ -100,6 +100,7 @@ export const taiwan = countryModel({
     withoutCitizenshipByGroup: estimatedBy(method.migrantsFill),
     ageWithoutCitizenship: estimatedBy(method.noncitizenAge),
     fullTimeHours: estimatedBy(method.hoursFill),
+    yearsInTheJob: estimatedBy(method.fillMedian),
   },
 
   jobs: {
@@ -119,6 +120,7 @@ export const taiwan = countryModel({
       },
       2025,
     ),
+    stateByIsic: estimatedBy(method.stateStaffEnds),
     byIsic: table.jobs.byIsic.TWN,
     payShare: estimatedBy(method.payShareByGroup),
     gdpShare: estimatedBy(method.gdpShareByGroup),

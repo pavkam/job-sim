@@ -83,6 +83,25 @@ describe('what owners have and spend of profits', () => {
     }
   });
 
+  // Theory: who sees that a gain or a loss comes only once plans as if it weren't there. That holds whatever the company builds with its profit,
+  // so what is built is taken off the same amount on both sides.
+  it('OS13 what comes once changes nothing in what owners take for lasting', () => {
+    const draw = random(SEED + 13);
+    for (const { setup, path, seen } of cases) {
+      for (const ownWhatIsBuilt of [false, true]) {
+        const [told, without] = [0, 1].map(() => beginOwnersSpending({ ...setup, ownWhatIsBuilt }));
+        for (const now of path) {
+          const once = -40 + 80 * draw();
+          const upkeep = 5 * draw();
+          const a = told!.step({ ...now, upkeep, afterTax: now.afterTax + once, once });
+          const b = without!.step({ ...now, upkeep });
+          expect(Math.abs(a.owners - b.owners), seen).toBeLessThan(1e-9);
+          expect(Math.abs(a.profitsAbroad - b.profitsAbroad), seen).toBeLessThan(1e-9);
+        }
+      }
+    }
+  });
+
   // Accounting: a company that builds less is a company that builds more, seen backwards.
   it('OS8 the way down is the mirror of the way up', () => {
     for (const { path, seen } of cases) {

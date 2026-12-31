@@ -38,6 +38,20 @@ export interface Goods {
   readonly idleCanMakeIt: boolean;
 }
 
+/** Those who lost their job and live from informal work now. */
+export interface FellBack {
+  /** A share of all at work at the start. */
+  readonly people: number;
+  /** What companies sell less because buyers go to them, a share of GDP. It is made all the same, so GDP counts it. */
+  readonly sells: number;
+}
+
+/** The same country with them counted as idle, and with what they sell counted as made. Who goes from no work to informal work changes neither. */
+export const withFellBack = <T extends Pick<Goods, 'goods' | 'people'>>(
+  now: T,
+  { people, sells }: FellBack,
+): T => ({ ...now, goods: now.goods + sells, people: now.people - people });
+
 export interface GapSeen {
   /** What the bank answers: below 0 it helps, above 0 it holds back. */
   readonly gap: number;

@@ -20,6 +20,7 @@ import type { WhereNow } from './kindPayNow';
 import type { HiringHere } from './hiringHere';
 import { beginHiringNow } from './hiringNow';
 import { Ledger } from './ledger';
+import type { LettingLaw } from './letting';
 import type { Work } from './month';
 import { clamp, sumOf } from './numbers';
 import type { WhoSells } from './customersOfPlaces';
@@ -91,6 +92,8 @@ export interface LabourInput {
   readonly payTaxHigher: (month: number) => number;
   /** In which kinds of business one more person pays. Without it more customers bring as few people as fewer customers cost. */
   readonly hiring?: HiringHere | undefined;
+  /** By what law companies let each group go (letting.ts). Only with `hiring`. */
+  readonly letting?: readonly LettingLaw[] | undefined;
   /** What each group is paid by its kinds of work. Without it one curve says so for all, by how many are out of work. */
   readonly payOfWork?: GroupPay | undefined;
   /** Who works alone may leave for a job, or give up. Only with `payOfWork` and `ownIncome`. */
@@ -98,6 +101,9 @@ export interface LabourInput {
   /** Who starts for themselves for want of a job, in place of the way into informal work. Only with `payOfWork` and `ownIncome`. */
   readonly starting?: StartingHere | undefined;
 }
+
+/** Where no law pays for hours without work. */
+const NO_HOURS = { gets: 1, toPerson: 1, companyPays: 1 };
 
 export function beginLabour(input: LabourInput) {
   const {
@@ -348,6 +354,15 @@ export function beginLabour(input: LabourInput) {
     opened: new Float64Array(sectors.count),
   };
   const lostLastMonth = zeros();
+  /** Whom companies let go this month because of their customers, by group. Counted only where the law says who goes. */
+  const letGo = zeros();
+  /** What companies pay those of a group who are let go this month, US dollars a year. */
+  const severance = zeros();
+  /** Who has a job and no work and is on shorter hours by the law, by group. They are in `jobs`. Whom an answer keeps so is in `onHours`. */
+  const hoursByLaw = zeros();
+  /** Of the jobs that machines took this month and last month, the part whose people are really gone, by group. */
+  const went = zeros().fill(1);
+  const wentBefore = zeros().fill(1);
   /** People who took informal work after losing their job. They are at work, but no company hired them. */
   const informal = zeros();
   /** What all of them together earn a year, by group, at prices as they are. */
@@ -389,6 +404,8 @@ export function beginLabour(input: LabourInput) {
       kept: scenario.outputKept,
       expectMonths: e.salesExpectedMonths,
       letGoMonths: e.jobsMonths,
+      ...(input.letting &&
+        employed && { letting: { laws: input.letting, employed: employed.ofKind } }),
       jobsPerSales: input.jobsPerSales,
       stateStaff: input.stateStaff,
       places: doors && (s => doors.placesOf(s)),
@@ -748,7 +765,10 @@ export function beginLabour(input: LabourInput) {
       endSaved(g, month);
       const drawn = (lost[g]![year]! / 12) * jobs0[g]!;
       const saved = saveJobs('drawn', g, drawn, month);
-      const ended = saved + endJobs(g, drawn - saved, month);
+      const out = endJobs(g, drawn - saved, month);
+      const ended = saved + out;
+      wentBefore[g] = went[g]!;
+      went[g] = ended > 0 ? out / ended : 1;
       // Where too few people are left, the places that wait for customers to return are given up for good.
       const givenUp = clamp(drawn - ended, 0, Math.max(0, lostToSales[g]!));
       lostToSales[g]! -= givenUp;
@@ -819,11 +839,28 @@ export function beginLabour(input: LabourInput) {
       closedDoors[g] = gone;
       goneWithDoors[g] = Math.max(gone, still);
       // Where customers return, those on shorter hours work as before, ahead of anyone new.
-      const gap = tooMany < 0 ? tooMany + takeBack(g, -tooMany) : tooMany;
+      const lets = input.letting && hiring?.lets(g, forState);
+      const gap = lets
+        ? takeBack(g, lets.looked) - lets.looked
+        : tooMany < 0
+          ? tooMany + takeBack(g, -tooMany)
+          : tooMany;
       const cheaperGap =
         (-e.hiring * Math.log(wage[g]!) * withEmployer(g, remaining) - gainedByPay[g]!) /
         e.payMonths;
       vacancies[g] = 0;
+      if (lets) {
+        const kept = saveJobs('sales', g, lets.leave, month);
+        const gone = endJobs(g, lets.leave - kept, month);
+        letGo[g] = kept + gone;
+        // Months of pay, paid in this one month: at yearly rates, as all money here, that many times a year of pay.
+        const really = lets.leave > 0 ? gone / lets.leave : 0;
+        // The kinds hear a month later whose work machines took. Who stayed on shorter hours gets nothing for going.
+        severance[g] =
+          (lets.severance * really + lets.byMachines * wentBefore[g]!) * income[g]! * wage[g]!;
+        lostToSales[g]! += letGo[g]!;
+        hoursByLaw[g] = lets.onHours;
+      }
       if (gap > 0) {
         const saved = saveJobs('sales', g, gap, month);
         lostToSales[g]! += saved + endJobs(g, gap - saved, month);
@@ -1728,7 +1765,7 @@ export function beginLabour(input: LabourInput) {
   /** Puts work and pay in figures. */
   function countWork(month: number): Work {
     for (let g = 0; g < GROUPS; g++) {
-      hiring?.settle(month, g, -lostToSales[g]!);
+      hiring?.settle(month, g, -lostToSales[g]!, input.letting && letGo[g]!);
     }
     const employed = GROUP_IDS.reduce((sum, id) => sum + ledger.count(id), 0);
     const seeking = ledger.count('benefits') + ledger.count('noIncome');
@@ -1803,6 +1840,8 @@ export function beginLabour(input: LabourInput) {
     let paidByState = 0;
     let taxed = 0;
     let taxedByState = 0;
+    /** Of the pay for hours without work that the law pays for: what companies no longer pay, what they owe the state, and what it pays. */
+    let [companiesSave, companiesOwe, byLaw] = [0, 0, 0];
     const higher = input.payTaxHigher(month);
     let taxedHigher = 0;
     const groupPricesFell = input.pricesFell?.() ?? 0;
@@ -1837,7 +1876,16 @@ export function beginLabour(input: LabourInput) {
       ownShort += informalUsual - ownInformal / kept0[h]!;
       // As pay before tax too, and without what those there before lose: that comes off the rest of the group.
       informalEarned[h] = ownInformal / kept0[h]!;
-      const earned = now + asPay;
+      // For an hour without work the company pays its part, the state tops it up to what the law gives, and the rest is missing.
+      const { gets, toPerson, companyPays } = input.letting?.[h]?.hours ?? NO_HOURS;
+      const idle = Math.min(hoursByLaw[h]!, jobs[h]!) * income[h]! * wage[h]!;
+      const missing = idle * (1 - gets);
+      const taxMissing = now > 0 ? (missing * owed) / now : 0;
+      companiesSave += idle * (1 - companyPays);
+      companiesOwe += idle * (companyPays - toPerson);
+      byLaw += idle * Math.max(0, gets - toPerson);
+      taxed -= taxMissing;
+      const earned = now + asPay - missing;
       // Only employees come and go. Where they earn more than who works alone, more pay goes with their jobs, and nobody's pay fell.
       const mix = (jobs[h]! - jobs0[h]!) * (employeePay[h]! - income[h]!);
       jobsPart += (jobs[h]! - jobs0[h]!) * income[h]! + mix;
@@ -1853,7 +1901,7 @@ export function beginLabour(input: LabourInput) {
       paidByState += savedPay;
       taxedByState += savedOwed;
       const higherInStateJobs = higher * hiredByState[h]! * (statePay - stateKept);
-      const higherHere = higher * (owed + savedOwed) + higherInStateJobs;
+      const higherHere = higher * (owed - taxMissing + savedOwed) + higherInStateJobs;
       taxedHigher += higherHere;
       const all = jobs[h]! + informal[h]! + onHours[h]! + hiredByState[h]!;
       // What everyone here would have after tax at usual pay, less what they have. Each part is nothing at the start.
@@ -1865,6 +1913,7 @@ export function beginLabour(input: LabourInput) {
         othersLose +
         (onHours[h]! * afterTax[h]! - (savedPay - savedOwed)) +
         hiredByState[h]! * (afterTax[h]! - stateKept) +
+        (missing - taxMissing) +
         higherHere;
       const has = all * afterTax[h]! - hiredByState[h]! * stateKept + higherInStateJobs - short;
       const gap = short * start.mpc[h]!;
@@ -1905,6 +1954,8 @@ export function beginLabour(input: LabourInput) {
     });
     usual.paid[month] = before.benefits + before.support;
     usual.neither[month] = before.noIncome;
+    labourIncome -= companiesSave;
+    taxed += companiesOwe;
     const stateIncome = sumOf(hiredByState) * statePay;
     labourIncome += stateIncome;
     jobsPart += stateIncome;
@@ -1923,13 +1974,17 @@ export function beginLabour(input: LabourInput) {
             fromOthers: takenFrom,
             fromCompanies: earnedInformally - takenFrom,
           };
+    // What companies pay who is let go. It is pay in this month and no month's work, so average pay leaves it out. Taxed as the usual pay
+    // of the group is: our assumption, since some countries leave a part of it free.
+    const paidToLeave = sumOf(severance);
+    const taxedToLeave = severance.reduce((sum, paid, g) => sum + paid * (1 - kept0[g]!), 0);
     book.add('informalIncome', month, {
       others: paidByBuyers.fromOthers,
       companies: paidByBuyers.fromCompanies,
     });
     book.add('labourIncome', month, {
       jobs: jobsPart,
-      pay: crowdPart + newPart,
+      pay: crowdPart + newPart + paidToLeave - companiesSave,
       informal: paidByBuyers.fromCompanies,
       prices: pricesGain,
     });
@@ -1942,7 +1997,13 @@ export function beginLabour(input: LabourInput) {
     const paidNow = sumOf(atWork) + sumOf(hiredByState);
     const average =
       paidNow > 0
-        ? (labourIncome - paidByBuyers.fromCompanies + informalAsPay + paidByState) / paidNow
+        ? (labourIncome -
+            companiesOwe -
+            paidByBuyers.fromCompanies +
+            informalAsPay +
+            paidByState +
+            byLaw) /
+          paidNow
         : 0;
     const crowdEach = paidNow > 0 ? (crowdPart / paidNow) * start.payPart : 0;
     // The rest of it is where people compete: out of work, many end up looking for low-paid work, few for well-paid work.
@@ -1972,9 +2033,13 @@ export function beginLabour(input: LabourInput) {
     return {
       without,
       incomeLost,
-      labourIncome: labourIncome + pricesGain,
-      taxOnPay: taxed + taxedMore + taxedByState,
-      taxOnPayHigher: taxedHigher + higher * taxedMore,
+      labourIncome: labourIncome + pricesGain + paidToLeave,
+      taxOnPay: taxed + taxedMore + taxedByState + taxedToLeave,
+      taxOnPayHigher: taxedHigher + higher * (taxedMore + taxedToLeave),
+      ...(paidToLeave > 0 && {
+        severance: { paid: paidToLeave, kept: paidToLeave - (1 + higher) * taxedToLeave },
+      }),
+      ...(byLaw > 0 && { forShorterHours: byLaw }),
       payGap,
       payGapBy,
       shortBy,
@@ -2013,6 +2078,7 @@ export function beginLabour(input: LabourInput) {
         leftForGood.onDisability[g]! * disabilityRate;
       const missing =
         onHours[g]! * (1 - Math.min(1, savedCost(g) / income[g]!)) +
+        hoursByLaw[g]! * (1 - (input.letting?.[g]?.hours ?? NO_HOURS).gets) +
         hiredByState[g]! * (1 - Math.min(1, statePay / income[g]!));
       pays += fromState * still - missing;
     }

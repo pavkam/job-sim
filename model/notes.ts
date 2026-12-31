@@ -866,6 +866,9 @@ export const severanceMonths3 =
   'Severance pay in a layoff after one year in the job, as the law had it in 2019';
 export const severanceMonths4 =
   'Severance pay in a layoff after ten years in the job, as the law had it in 2019';
+export const jobTenureYears = 'Employees';
+export const jobTenureYears2 = 'We found nobody who publishes it for this country';
+export const jobTenureYears3 = 'Years that employees have been with their employer, on average';
 export const temporaryMonths =
   'Months that a job with an end date lasts, from its first day to its last';
 export const shortTimeMonths = 'We haven’t read the law there';
@@ -2081,13 +2084,14 @@ export const bankLoansTo =
 export const moneyHeldDown =
   'The euro. In 2011 the European Central Bank bought euros for yen, for 700 million euros. Its rate was near zero from 2013 to 2022';
 export const stateEmployedByIsic = 'From the national accounts';
+export const stateEmployedByIsic2 =
+  'No survey, no accounts and no count of this country says it, or its site refuses programs';
 export const jobTiedStayShare =
   'All, by the rule of the law. Investors and holders of long permits, who may stay, are few and not counted here';
 export const jobTiedStayShare2 =
   'More permits than the survey finds workers: the share is at most all, and the survey misses people';
 export const jobTiedStayShare3 =
   'The others are mostly from the EU or have settled and may stay without a job';
-export const jobTenureYears = 'Years that employees have been with their employer, on average';
 export const shortTimePay = 'As the unemployment benefit';
 export const shortTimeCompanyContributions = 'The source names no contributions for these hours';
 export const householdLoansMovingRate = 'From the new home loans of twenty years';

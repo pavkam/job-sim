@@ -170,19 +170,19 @@ In [cantWait.test.ts](../../src/engine/proofs/cantWait.test.ts), [tastes.test.ts
 | --- | --- | --- | --- |
 | **Least**, today's way into informal work | 0.5 / 2.5 / 5.1 / 8.9 | 20.9 / 17.0 / 14.1 | −8.5 / −2.0 / −1.0 |
 | by taste | 0.0 / 0.0 / 0.0 / 0.0 | 22.2 / 19.8 / 18.8 | −8.7 / −2.4 / −1.6 |
-| by taste, with people three times as alike | 0.1 / 0.1 / 0.1 / 0.0 | 22.2 / 19.7 / 18.8 | −8.7 / −2.4 / −1.6 |
-| **by taste, and who has no choice** | 1.1 / 3.3 / 4.6 / 3.6 | 20.6 / 17.4 / 16.9 | −8.4 / −1.7 / −1.2 |
-| the same, with people three times as alike | 1.1 / 3.3 / 4.4 / 3.3 | 20.6 / 17.5 / 17.1 | −8.4 / −1.7 / −1.2 |
+| by taste, with people three times as alike | 0.1 / 0.1 / 0.1 / 0.0 | 22.2 / 19.7 / 18.8 | −8.6 / −2.4 / −1.6 |
+| **by taste, and who has no choice** | 1.1 / 3.3 / 4.6 / 3.7 | 20.6 / 17.4 / 16.9 | −8.4 / −1.7 / −1.2 |
+| the same, with people three times as alike | 1.1 / 3.3 / 4.4 / 3.4 | 20.6 / 17.5 / 17.0 | −8.4 / −1.7 / −1.2 |
 | the same, but only customers of others who work alone | 0.6 / 0.4 / 0.5 / 0.3 | 22.0 / 19.5 / 18.7 | −8.6 / −2.4 / −1.6 |
-| no choice for all in whose home nobody else earns | 2.0 / 4.8 / 6.1 / 5.2 | 19.9 / 16.6 / 16.1 | −8.6 / −1.6 / −1.2 |
+| no choice for all in whose home nobody else earns | 2.0 / 4.8 / 6.1 / 5.3 | 19.9 / 16.6 / 16.1 | −8.6 / −1.6 / −1.1 |
 | everybody alike who has the money | 5.0 / 7.9 / 8.6 / 7.5 | 18.6 / 15.4 / 15.0 | −9.0 / −1.5 / −1.2 |
 | **Most**, today's way into informal work | 0.5 / 2.2 / 4.7 / 8.4 | 19.4 / 16.0 / 13.5 | −8.7 / −3.1 / −1.5 |
-| by taste | 0.1 / 0.3 / 0.4 / 0.4 | 20.4 / 18.3 / 17.7 | −8.9 / −3.4 / −2.0 |
-| by taste, with people three times as alike | 0.2 / 1.3 / 1.6 / 1.8 | 19.9 / 17.7 / 17.1 | −8.8 / −3.2 / −1.7 |
+| by taste | 0.1 / 0.3 / 0.3 / 0.1 | 20.4 / 18.4 / 17.9 | −8.9 / −3.4 / −2.0 |
+| by taste, with people three times as alike | 0.2 / 1.3 / 1.6 / 1.5 | 19.9 / 17.7 / 17.2 | −8.8 / −3.2 / −1.8 |
 | **by taste, and who has no choice** | 1.1 / 4.4 / 5.1 / 4.9 | 18.3 / 15.9 / 15.5 | −8.6 / −2.6 / −1.2 |
-| the same, with people three times as alike | 1.2 / 5.3 / 6.2 / 6.1 | 17.8 / 15.3 / 14.9 | −8.5 / −2.4 / −1.0 |
-| the same, but only customers of others who work alone | 1.0 / 3.6 / 4.4 / 4.2 | 18.5 / 16.1 / 15.7 | −8.7 / −3.2 / −1.9 |
-| no choice for all in whose home nobody else earns | 2.0 / 6.8 / 7.3 / 7.0 | 17.1 / 14.8 / 14.4 | −8.5 / −2.2 / −0.9 |
+| the same, with people three times as alike | 1.2 / 5.3 / 6.2 / 6.1 | 17.8 / 15.3 / 14.9 | −8.5 / −2.4 / −1.1 |
+| the same, but only customers of others who work alone | 1.0 / 3.6 / 4.4 / 4.2 | 18.5 / 16.1 / 15.6 | −8.7 / −3.2 / −1.9 |
+| no choice for all in whose home nobody else earns | 2.0 / 6.8 / 7.3 / 7.0 | 17.1 / 14.8 / 14.4 | −8.5 / −2.3 / −1.0 |
 | everybody alike who has the money | 5.0 / 14.2 / 14.5 / 14.4 | 13.5 / 11.1 / 10.8 | −8.1 / −1.3 / −0.3 |
 
 - **A few million, and it hangs on who has no choice.** By taste hardly anybody starts for want of a job. With those who have no choice it is 4 to 5 million after 20 years, 3 to 6 over how far apart people are. If all count in whose home nobody else earns it is 5 to 7. If one in five of the others at home loses work too, 42 of 100 have no choice, and a trial with that gave 6 to 9. No run does that by itself. Before, this table went up to 27 million.
@@ -199,7 +199,7 @@ The same, but places close as a whole and companies hire where customers wait. T
 | | Started and still there, millions, after 2 / 5 / 10 / 20 years | Out of work, %, after 5 / 10 / 20 years | GDP against the start, %, after 5 / 10 / 20 years | Places open after 5 / 10 / 20 years |
 | --- | --- | --- | --- | --- |
 | **Least**, today's way into informal work | 0.5 / 2.6 / 4.3 / 5.3 | 21.3 / 14.8 / 9.4 | −6.5 / +2.4 / +7.3 | 0.97 / 1.02 / 1.12 |
-| by taste | 0.0 / 0.1 / 0.0 / 0.0 | 22.7 / 17.0 / 11.5 | −6.7 / +2.2 / +7.7 | 0.97 / 1.02 / 1.13 |
+| by taste | 0.0 / 0.1 / 0.0 / 0.0 | 22.7 / 17.0 / 11.5 | −6.7 / +2.1 / +7.7 | 0.97 / 1.02 / 1.13 |
 | by taste, with people three times as alike | 0.1 / 0.2 / 0.0 / 0.0 | 22.6 / 17.0 / 11.5 | −6.7 / +2.1 / +7.7 | 0.97 / 1.02 / 1.13 |
 | **by taste, and who has no choice** | 1.1 / 4.8 / 2.7 / 0.9 | 20.5 / 15.8 / 11.1 | −6.3 / +2.3 / +7.7 | 0.96 / 1.02 / 1.13 |
 | the same, with people three times as alike | 1.2 / 4.8 / 2.5 / 0.8 | 20.4 / 15.9 / 11.2 | −6.3 / +2.3 / +7.7 | 0.96 / 1.02 / 1.13 |
@@ -207,18 +207,18 @@ The same, but places close as a whole and companies hire where customers wait. T
 | no choice for all in whose home nobody else earns | 2.1 / 7.2 / 3.9 / 1.2 | 19.4 / 15.4 / 11.0 | −6.3 / +2.2 / +7.7 | 0.96 / 1.01 / 1.13 |
 | everybody alike who has the money | 5.4 / 11.6 / 6.6 / 1.2 | 18.0 / 14.6 / 11.0 | −6.7 / +2.0 / +7.7 | 0.95 / 1.00 / 1.13 |
 | **Most**, today's way into informal work | 0.4 / 2.3 / 4.8 / 7.7 | 21.0 / 16.9 / 12.9 | −8.9 / −3.3 / +0.1 | 0.96 / 0.96 / 1.02 |
-| by taste | 0.1 / 0.4 / 0.4 / 0.4 | 22.0 / 19.3 / 16.7 | −9.0 / −3.5 / −0.1 | 0.96 / 0.96 / 1.02 |
-| by taste, with people three times as alike | 0.2 / 1.6 / 1.8 / 1.5 | 21.5 / 18.7 / 16.2 | −8.9 / −3.4 / 0.0 | 0.95 / 0.96 / 1.02 |
+| by taste | 0.1 / 0.4 / 0.4 / 0.1 | 22.0 / 19.3 / 16.8 | −9.0 / −3.6 / −0.1 | 0.96 / 0.96 / 1.02 |
+| by taste, with people three times as alike | 0.2 / 1.6 / 1.7 / 1.3 | 21.5 / 18.7 / 16.3 | −8.9 / −3.5 / −0.1 | 0.95 / 0.96 / 1.02 |
 | **by taste, and who has no choice** | 1.0 / 5.0 / 5.7 / 4.6 | 20.0 / 17.0 / 15.0 | −8.8 / −3.1 / +0.1 | 0.95 / 0.95 / 1.01 |
 | the same, with people three times as alike | 1.2 / 6.2 / 7.1 / 5.7 | 19.4 / 16.3 / 14.5 | −8.8 / −3.0 / +0.2 | 0.95 / 0.95 / 1.01 |
-| the same, but only customers of others who work alone | 1.0 / 4.0 / 4.5 / 3.7 | 20.0 / 16.9 / 14.7 | −8.8 / −3.2 / 0.0 | 0.96 / 0.97 / 1.03 |
-| no choice for all in whose home nobody else earns | 1.9 / 7.7 / 8.1 / 6.7 | 18.7 / 15.9 / 14.1 | −8.7 / −2.8 / +0.3 | 0.95 / 0.95 / 1.01 |
-| everybody alike who has the money | 5.3 / 16.7 / 16.4 / 14.4 | 14.8 / 12.1 / 10.8 | −8.5 / −2.1 / +0.6 | 0.93 / 0.94 / 1.00 |
+| the same, but only customers of others who work alone | 1.0 / 4.0 / 4.5 / 3.8 | 20.0 / 16.9 / 14.7 | −8.8 / −3.2 / 0.0 | 0.96 / 0.97 / 1.03 |
+| no choice for all in whose home nobody else earns | 1.9 / 7.8 / 8.1 / 6.7 | 18.7 / 15.9 / 14.1 | −8.7 / −2.8 / +0.3 | 0.95 / 0.95 / 1.01 |
+| everybody alike who has the money | 5.3 / 16.7 / 16.5 / 14.4 | 14.8 / 12.1 / 10.8 | −8.5 / −2.1 / +0.6 | 0.93 / 0.94 / 1.00 |
 
 - **Where companies hire, starting is a bridge.** At "least" 4.8 million who had no choice work for themselves after five years, and 0.9 after twenty: the others have gone back to jobs.
 - **So few newcomers close hardly any place.** With a crowd it would be 1 to 3 in 100 more.
 
-**What is weak.** All who are there are judged by how little the last one who came likes it, also those who worked alone before and like it most. So where newcomers come some of these go, and the count of who came is too low by as many: up to 0.4 of 5 million in the United States in the tenth year, and hardly any after twenty. The spread is from men in the United States, and nobody looked at it a second time. Somebody without a job may like own work more or less than somebody with one. A run with the switch on takes three to five seconds instead of one, since each month and kind looks for how far down the line people come.
+**What is weak.** All who came are judged by how little the last one of them likes it. Those who worked alone before go by their own worth, since they like it most (CH6). Until 31 December 2026 they were judged by the last one too: with that by taste 0.4 million were there after twenty years at the upper end, and now 0.1. The spread is from men in the United States, and nobody looked at it a second time. Somebody without a job may like own work more or less than somebody with one. A run with the switch on takes three to five seconds instead of one, since each month and kind looks for how far down the line people come.
 
 ## Limits, written before the code
 

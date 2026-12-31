@@ -1468,6 +1468,23 @@ export const noChoiceAfter: Method = {
     ],
   },
 };
+export const noChoiceAfterFindex: Method = {
+  id: 'm_no_choice_after_findex',
+  title: 'Who would have nothing to live on after a job goes, from what people say',
+  explanation:
+    "The World Bank asked people how long their home could pay its expenses if its main income went: less than two weeks, about one month, about two, or more. We take the answers of those who work or look for work. After one month those with less than two weeks have nothing left, and half of those with about one month. After three months all have nothing left who said two months or less.\n\nThen we count only those with nobody else who earns. They are short of money more often than others. How much more, and how far simple work and work with a degree are apart, we take from the American count, as a step on a bell curve.\n\nWhat to keep in mind\nPeople counted loans, things to sell and help from family as well. In the American and German numbers only their own money counts. So these numbers can't be laid beside those. After more than three months we have nothing, since nobody was asked.",
+  formula: 'share = nobody else earns x N(N^-1(part short of money) + step)',
+  inputs: ['nobody_else_earns', 'no_choice_after_1_month', 'no_choice_after_3_months'],
+  maths: {
+    tex: String.raw`p = q\,\Phi\!\left(\Phi^{-1}(m) + s\right)`,
+    where: [
+      'p: have nothing to live on after so many months [no_choice_after_1_month]',
+      'q: live where nobody else earns [nobody_else_earns]',
+      'm: part of the people whose money is gone by then, by their own word',
+      's: how much more often people of this level of work with nobody else who earns are short, from the United States',
+    ],
+  },
+};
 export const noChoiceAfterGermany: Method = {
   id: 'm_no_choice_after_germany',
   title: 'Who would have nothing to live on after a job goes, moved from the United States',
@@ -1524,6 +1541,24 @@ export const nobodyElseEarnsGermany: Method = {
       'C: people in couples of which one works',
       'H: the only one who earns in other homes',
       'N: all who work',
+      'q_{US,l}: the same in the United States, at this level of work',
+      'q_{US}: the same in the United States, all levels',
+    ],
+  },
+};
+export const nobodyElseEarnsIlo: Method = {
+  id: 'm_nobody_else_earns_ilo',
+  title: 'Who lives where nobody else earns, from the kinds of homes',
+  explanation:
+    'The ILO counts how many people of 25 to 54 live alone, as a couple, with children or in a wider home, and how many women and men in each of these work. From this we guess how many live with somebody else who works.\n\nThe guess takes it that one has nothing to do with the other. But those who work often live with others who work. Where we can count, in the United States and roughly in Germany, too many come out as the only one who earns. So we take off as much as there, about a twelfth.\n\nBy the schooling that the work asks for there is no such table. In the United States the four levels hardly differ, so we take that small difference from there.',
+  formula: 'share = (1 - other earner) x mended by the United States and Germany',
+  inputs: ['other_earner_share', 'nobody_else_earns'],
+  maths: {
+    tex: String.raw`q = (1 - o)\,k\,\frac{q_{US,l}}{q_{US}}`,
+    where: [
+      'q: live where nobody else earns [nobody_else_earns]',
+      'o: live with somebody else who works [other_earner_share]',
+      'k: the count over the guess, average of the United States and Germany',
       'q_{US,l}: the same in the United States, at this level of work',
       'q_{US}: the same in the United States, all levels',
     ],
@@ -2856,6 +2891,38 @@ export const tenantsMovedFilled: Method = {
   maths: {
     tex: String.raw`m = \tilde{m}`,
     where: ['\\tilde{m}: middle value of the countries that are known'],
+  },
+};
+export const tenureBands: Method = {
+  id: 'm_tenure_bands',
+  title: 'Years in the job, from how many have been there how long',
+  explanation:
+    'For this country the OECD says how many people have been in their job for less than a year, for 1 to 2, 3 to 4 and 5 to 9 years, and for 10 years or more, but no average. We multiply each part with the years that people in it usually have, the middle value of 34 countries that publish both.\n\nHow good it is\nTried on those 34 countries, each as if it weren’t known, it is off by 5% on average and by at most 9% in nine of ten.',
+  formula: 'years = sum over lengths of time (part of the people x usual years in it)',
+  inputs: [],
+  maths: {
+    tex: String.raw`T = \sum_k n_k\, t_k`,
+    where: [
+      'T: years in the job so far, on average',
+      'n_k: part of the people in length of time k',
+      't_k: their usual years',
+    ],
+  },
+};
+export const tenureCounted: Method = {
+  id: 'm_tenure_counted',
+  title: 'Years in the job, counted person by person',
+  explanation:
+    'The Census Bureau asked people in January 2024 how long they have worked for their employer. We take the average of all employees who answered. Each answer counts for as many people as it stands for in the survey.\n\nWhat to keep in mind\nIt is the time so far, not how long the job will last. Few people with a very long time pull the average up: half of all have been there for much less.',
+  formula: 'years = sum over employees (weight x years so far) / sum of weights',
+  inputs: [],
+  maths: {
+    tex: String.raw`T = \frac{\sum_i w_i\, t_i}{\sum_i w_i}`,
+    where: [
+      'T: years in the job so far, on average',
+      't_i: years of person i',
+      'w_i: how many people the answer stands for',
+    ],
   },
 };
 export const rentRuleFilled: Method = {
@@ -6651,6 +6718,40 @@ export const statePaysWithInsurance: Method = {
     tex: String.raw`s = \frac{\sum_p P_p}{E}`,
     where: [
       's: part that the state pays; P: what each public programme pays; E: all that is spent',
+    ],
+  },
+};
+export const stateStaffAll: Method = {
+  id: 'm_state_staff_all',
+  title: 'Whom the state employs, its staff over everybody at work',
+  explanation:
+    'The country counts all people whom the state employs in its schools, or in its health service. We divide them by all people at work in the industry.\n\nWhat to keep in mind\nThe state’s staff is counted by job. Those at work are people, and somebody with two jobs is one of them. So the number is rather too high.',
+  formula: 'share = state staff / everybody at work in the industry',
+  inputs: ['employment_by_isic_section'],
+  maths: {
+    tex: String.raw`g = \frac{S}{E}`,
+    where: [
+      'g: part of the people in the industry whom the state employs',
+      'S: the state’s staff',
+      'E: everybody at work in the industry',
+    ],
+  },
+};
+export const stateStaffByWork: Method = {
+  id: 'm_state_staff_by_work',
+  title: 'Whom the state employs, from who makes the services',
+  explanation:
+    'The country says which part of all services of schools, or of hospitals and care, is made by organisations that the state owns. We take the same part of the people at work.\n\nHow good it is\nWe can’t test it for this country. In others we tried a like way, by what the state pays its staff. There it was off by 12 to 13 points on average, and that sets the range.',
+  formula:
+    'share = mean over the quarters (services made by the state’s organisations / all services)',
+  inputs: [],
+  maths: {
+    tex: String.raw`g = \frac{1}{n} \sum_q \frac{Y^s_q}{Y_q}`,
+    where: [
+      'g: part of the people in the industry whom the state employs',
+      'Y^s_q: services made by the state’s organisations in quarter q',
+      'Y_q: all services',
+      'n: quarters',
     ],
   },
 };

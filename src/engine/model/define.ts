@@ -126,12 +126,27 @@ const decidedBy = (bank: string | undefined, used: string | undefined): Decides 
 });
 
 /**
+ * Nobody knows how the bank decides, but a fact may say that it plans how much money there is. Only where no fact ties the money to another
+ * and the bank names no goal for prices: what those two do is another rule (docs/model/managed-money.md).
+ */
+const withPlan = (country: Country, currency: Currency): Currency => {
+  const rate = factOf(country, 'policy_rate')?.value;
+  return currency.kind === 'none' &&
+    rate !== undefined &&
+    factOf(country, 'policy_steers', 'money') &&
+    factOf(country, 'managed_against', 'none') &&
+    !factOf(country, 'bank_price_target')
+    ? { ...currency, plans: { rate } }
+    : currency;
+};
+
+/**
  * The money of a country, from its monetary_regime fact (regime|anchor|union, docs/MONEY.md section 4). Where a fact that the kind
  * needs is missing, prices and the rate stand still, the model as it was. A union whose bank holds a peg (the two CFA francs, the
  * Eastern Caribbean dollar) gets its rate from outside, as a peg does.
  */
 function moneyOf(country: Country): CountryDefinition['money'] {
-  const still = { currency: stillMoney, why: STANDARD };
+  const still = { currency: withPlan(country, stillMoney), why: STANDARD };
   const key = Object.keys(country.facts).find(one => one.startsWith(`${MONEY_FACT}:`));
   if (key === undefined) {
     return still;
@@ -192,7 +207,7 @@ export const withOwnRules = (
   own: { readonly currency: Currency; readonly taxation: Taxation; readonly why: Why },
 ): CountryDefinition => ({
   ...fromFacts(country),
-  money: { currency: own.currency, why: own.why },
+  money: { currency: withPlan(country, own.currency), why: own.why },
   taxation: { rule: own.taxation, why: own.why },
 });
 

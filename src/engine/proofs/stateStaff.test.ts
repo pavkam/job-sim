@@ -71,10 +71,10 @@ describe('whom the state employs', () => {
 
   // Nothing is filled in the engine: where the fact is missing for schools or for health and care, these keep the rule for companies, and the
   // country is named here. Research fills them, so there may only be fewer.
-  it('SP3 for at most 35 countries nobody knows whom the state employs in schools or health', async () => {
+  it('SP3 for at most 3 countries nobody knows whom the state employs in schools or health', async () => {
     const all = (await library.all()).filter(country => !country.cannotRun);
     const lack = all.filter(country => stateStaffLacks(country).length > 0);
-    expect(lack.length, lack.map(({ iso3 }) => iso3).join(' ')).toBeLessThanOrEqual(35);
+    expect(lack.length, lack.map(({ iso3 }) => iso3).join(' ')).toBeLessThanOrEqual(3);
     const sectionOf: Readonly<Record<string, string>> = {
       education: 'P',
       health: 'Q',

@@ -11,7 +11,7 @@ import { CLOSE_WITHIN, FELT_WITHIN, type BankRule } from './centralBank';
 import type { Currency } from './currency';
 import type { Effects } from './effects';
 import { gapAhead } from './gapAhead';
-import { gapSeen } from './gapSeen';
+import { gapSeen, withFellBack } from './gapSeen';
 import { againstUsual } from './usualOutput';
 import type { MoneyNow, Work } from './month';
 import type { Output } from './output';
@@ -137,6 +137,8 @@ export interface MoneySetup {
    * `gap`, forgets who is idle once machines have worn out, and never sees a shortage that its own low rate brings.
    */
   readonly unmade?: Output['unmade'];
+  /** Whether the bank counts those as idle who fell back on informal work. Only with `unmade`. */
+  readonly seesInformal?: boolean;
   /**
    * Whether the bank answers how prices will move when its rate works: by then the gap is closed, so what is left is what people expect.
    * Without it, it answers how they moved in the last month, a part of which it has ended already.
@@ -412,21 +414,18 @@ function moving(
       fuller: 0,
       informal: 0,
     };
+    // Only where a rule asks for it.
+    const fellBack = () => ({
+      people: book.part('employed', 'informal', month) / book.series.employed.baseline,
+      sells: wantedOfPeople.informal,
+    });
+    const asSeen = { ...wantedOfPeople, people };
     const { gap: forBank, short } = gapSeen({
-      ...wantedOfPeople,
-      people,
+      ...(setup.seesInformal ? withFellBack(asSeen, fellBack()) : asSeen),
       unsure: e.gapUnsure,
       idleCanMakeIt: setup.unmade !== undefined,
     });
-    const fromUsual = wantedOfPeople.hires
-      ? againstUsual(
-          { ...wantedOfPeople, people },
-          {
-            people: book.part('employed', 'informal', month) / book.series.employed.baseline,
-            sells: wantedOfPeople.informal,
-          },
-        )
-      : undefined;
+    const fromUsual = wantedOfPeople.hires ? againstUsual(asSeen, fellBack()) : undefined;
     // Expectations hold most of a change in inflation at the target, and follow the rest within about a year.
     at.expected += ((1 - e.anchoring) * at.inflation - at.expected) / 12;
     // Companies that make the same with fewer people pass a part of the pay they save on to their buyers, over some years. Where more
@@ -480,6 +479,7 @@ function moving(
     /** The rise of everything but rent. */
     const inflation = at.expected + pushed + follows + byPay + costs + imports;
     const before = at.priceLevel;
+    const allBefore = before * at.withRents;
     at.priceLevel *= (1 + inflation) ** (1 / 12);
     // What people and the bank see holds the rents too. Those of this month come after prices, so it is last month's.
     const withRents = Math.max(0.01, 1 - (setup.savedOnRent?.() ?? 0));
@@ -509,7 +509,24 @@ function moving(
     const above = setup.calming === undefined ? 0 : setup.calming.above(month) + at.inflation;
     const seen =
       together === undefined
-        ? { inflation: pricesForBank, outputGap: forBank, short, above }
+        ? {
+            inflation: pricesForBank,
+            outputGap: forBank,
+            short,
+            above,
+            levels: () => ({
+              prices: allBefore,
+              output: 1 + (month > 1 ? book.change('gdp', month - 1) / gdp0 : 0),
+              // Pay for the same work: where mostly low-paid jobs go, the average rises and nobody's hour costs more.
+              realPay:
+                1 +
+                (month > 1
+                  ? (book.change('averagePay', month - 1) -
+                      book.part('averagePay', 'mix', month - 1)) /
+                    book.series.averagePay.baseline
+                  : 0),
+            }),
+          }
         : {
             weight: together.weight,
             inflation: together.inflation[month]!,

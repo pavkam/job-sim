@@ -77,6 +77,8 @@ export interface DemandSetup {
   readonly ownHere?: Pick<OwnHere, 'spend' | 'upkeep'> | undefined;
   /** What people here earn on orders that end. Without it they take it for lasting. */
   readonly comesOnce?: ComesOnce | undefined;
+  /** The part of profits that the state takes at the start. Read only with severance. */
+  readonly takesOfProfit?: number;
 }
 
 export interface Demand {
@@ -126,6 +128,8 @@ export function beginDemand(e: Rules, setup: DemandSetup): Demand {
   const asked = { capital: invested, atUsualRate: invested, all: setup.start.investment };
   /** What companies got delivered last month for their capital, beyond the start, US dollars a year. */
   let investedMore = 0;
+  /** What companies paid last month who was let go, US dollars a year. */
+  let paidToLeave = 0;
 
   function askFor(
     month: number,
@@ -138,6 +142,7 @@ export function beginDemand(e: Rules, setup: DemandSetup): Demand {
       pricesGainKept,
       informalNet,
       informalNetIn,
+      severance,
     }: Work,
     badLoans: number,
     money: MoneyNow,
@@ -153,17 +158,18 @@ export function beginDemand(e: Rules, setup: DemandSetup): Demand {
     // What companies got last month beyond what the capital that they added needs to stay as it is.
     const upkeep = setup.ownHere?.upkeep() ?? 0;
     const once = setup.comesOnce?.(investedMore - upkeep);
+    const severanceKept = severance?.kept ?? 0;
     const byWorkers = setup.workersSpending?.({
       shortBy,
-      byWhere: extraWork - moved + (benefitsBefore ?? 0),
+      byWhere: extraWork - moved + (benefitsBefore ?? 0) + severanceKept,
       byPrices: pricesGainKept,
-      ...(once && { once: once.pay }),
+      ...((once ?? severance) && { once: (once?.pay ?? 0) + severanceKept }),
     });
-    const movedPay = -(moved - extraWork) * perPay;
+    const movedPay = -(moved - extraWork - severanceKept) * perPay;
     const byWhere =
       byWorkers?.byWhere ??
       (benefitsBefore === undefined ? movedPay : movedPay + benefitsBefore * perPay);
-    const fromPay = -(payGap + (moved - extraWork) * perPay);
+    const fromPay = -(payGap + (moved - extraWork - severanceKept) * perPay);
     const byPay = byWorkers
       ? sumOf(byWorkers.byGroup) + byWorkers.byWhere
       : benefitsBefore === undefined
@@ -182,8 +188,12 @@ export function beginDemand(e: Rules, setup: DemandSetup): Demand {
       invested: investedMore,
       upkeep,
       fromAbroad,
-      ...(once && { once: once.profit }),
+      // Profits are those of last month, and so is what companies paid who had to go.
+      ...((once ?? paidToLeave > 0) && {
+        once: (once?.profit ?? 0) - paidToLeave * (1 - (setup.takesOfProfit ?? 0)),
+      }),
     });
+    paidToLeave = severance?.paid ?? 0;
     const byOwners = byThem?.owners ?? now.payoutMoved * perDollar;
     const byOwnersAbroad = byThem?.ownersAbroad ?? -setup.ownedAbroad * byOwners;
     const byProfitsAbroad = byThem?.profitsAbroad ?? fromAbroad * perDollar;

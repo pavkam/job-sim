@@ -19,7 +19,7 @@ Who decides what, who pays whom, how sure we are, and in which order the open wo
 | buy a home | a line on people without work, swing 2.6 | buyer to seller | wrong | 987, with 882, 973, 974, 976 |
 | **Companies**: make | what is asked, up to their people and machines (M1, N1); faults F18 and F19 | sales become pay and profit (C7) | proven | |
 | let people go when sales fall | a line on sales, swing 3.2; a rule from the cost of letting go is built but makes the USA and Brazil swing for 30 years | | wrong | 1044 with 967 |
-| pay notice and severance, also for jobs that machines take | nothing | should be companies to people | missing | 967 |
+| pay notice and severance, also for jobs that machines take | [the law of their country](letting-go.md), switched off: notice is worked and paid, severance comes once (LG6–LG15) | companies to people, out of their profits | built, off | 1799 |
 | keep people on shorter hours, as the law of many countries offers | only as an answer that the visitor picks | the state and companies to people | missing | 967 |
 | work for oneself | loses the job like an employee, where the place would be kept and earn less | buyers to them | missing | 967 |
 | hire when pay falls, and set pay | jobs per point of pay; the wage curve (W1, P2, X12). [Designed anew](pay-by-kind.md), by kind of work | companies to people | assumed | |

@@ -4,6 +4,7 @@
  */
 import type { MoneyRegime, RunMoney } from '../../contract';
 import { follows, leansAgainst, type BankRule } from './centralBank';
+import { plansMoney, type Holding, type Plan } from './moneyPlan';
 
 /** What the run says about who sets the rate. */
 export type Decides = Pick<RunMoney, 'decidedBy' | 'members'>;
@@ -23,6 +24,10 @@ export interface Currency {
   readonly follows?: string;
   /** Where several countries share it, this one's part of their GDP. */
   readonly weight?: number;
+  /** Its bank plans how much money there is and lets it float, and this is its rate today. Read only by `byItsPlan`. */
+  readonly plans?: { readonly rate: number };
+  /** Whether lenders move it by its rate, for a kind that doesn't say so. */
+  readonly answersRate?: boolean;
 }
 
 /** A currency of one country, whose bank decides for that country alone. */
@@ -71,6 +76,23 @@ export const followingCurrency = (
  * companies can't sell and what it costs to make it, as everywhere.
  */
 export const stillMoney: Currency = { kind: 'none', bank: follows, decides: {} };
+
+/** What theory leaves open about a bank that plans how much money there is (docs/model/managed-money.md). */
+export interface PlanEnd {
+  readonly plan: Plan;
+  readonly holding: Holding;
+}
+/** The same money, with the rate that goes with the plan of its bank. Any other stays as it is. */
+export const byItsPlan = (currency: Currency, end: PlanEnd | undefined): Currency =>
+  end === undefined || currency.plans === undefined
+    ? currency
+    : {
+        ...currency,
+        rate: currency.plans.rate,
+        bank: plansMoney(currency.plans.rate, end.holding, end.plan),
+        decides: { decidedBy: 'the country’s own central bank' },
+        answersRate: true,
+      };
 
 /** What people here pay with, where it is known by a code: a debt or a bill in it is one in their own money. */
 export const ownCode = ({ code, paysIn }: Currency): string | undefined => paysIn ?? code;

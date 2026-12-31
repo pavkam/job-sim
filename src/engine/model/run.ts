@@ -13,6 +13,7 @@ import {
 } from '../../contract';
 import type { PackedEffect } from '../files';
 import { readEffects, type Effects } from './effects';
+import { byItsPlan } from './currency';
 import { definitionOf, type CountryDefinition } from './define';
 import { jobsPerSalesOf } from './rules';
 import { runMonth, type Stages, type Work } from './month';
@@ -126,13 +127,15 @@ export function beginRun(
   abroad?: Abroad,
   probe?: Probe,
   // How this economy is put together: the standard rules, but where the country's facts or its own definition say otherwise.
-  definition: CountryDefinition = definitionOf(country),
+  given: CountryDefinition = definitionOf(country),
 ): Simulation {
   if (country.cannotRun) {
     throw new Error(
       `Nobody has counted the people at work in ${country.name}, so nothing can be simulated`,
     );
   }
+  const currency = byItsPlan(given.money.currency, probe?.newRules?.plans);
+  const definition = { ...given, money: { ...given.money, currency } };
   const { effects, start } = preparedFor(country, records, taxonomy);
   const setting = settingOf({
     country,
@@ -231,7 +234,7 @@ export function beginRun(
     exports: start.exports,
     imports: Math.max(0, start.imports),
     step,
-    currency: definition.money.currency,
+    currency,
     moneyTold: () => prices.currency.told(),
     worthTold: prices.dealings.worthTold,
     worthNow: prices.dealings.worthNow,

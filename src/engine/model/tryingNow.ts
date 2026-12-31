@@ -55,65 +55,87 @@ export function beginTryingNow(setup: TryingSetup, atStart: TryingNow) {
 
   /** What an average seller earns where starting is just worth it. It takes a search, so it is kept until cost or jobs change. */
   let last = { cost: atStart.cost, without: atStart.without, average: quiet.average };
-  let unsure = 0;
-  let know = new Float64Array(STEPS);
-  /** The part of each step, from its best down, where somebody is. Who passed the line once goes only when it rises further. */
-  let filled = Float64Array.from(stayed);
+  /**
+   * Some of those who are there. `always` is how many of them there are in a quiet run. All else is counted from that: how many more or fewer
+   * don't know yet, and how many know, by step.
+   */
+  const some = (always: { readonly unsure: number; readonly know: readonly number[] }) => ({
+    always,
+    unsure: 0,
+    know: new Float64Array(STEPS),
+    /** The part of each step, from its best down, where somebody is. Who passed the line once goes only when it rises further. */
+    filled: Float64Array.from(stayed),
+  });
+  type Some = ReturnType<typeof some>;
+  /** Those of a quiet run with the ones who follow them, and those who came on top. The first like it best, so each go by their own worth. */
+  const those = some({ unsure: quietUnsure, know: quietKnow });
+  const others = some({ unsure: 0, know: quietKnow.map(() => 0) });
   /** Of those of a step who know, how many are still there more than in a quiet run, if an average seller earns this much. */
-  function knowIn(i: number, on: number): number {
+  function knowIn({ always, unsure, know, filled }: Some, i: number, on: number): number {
     const was = filled[i]!;
     const keeps = on < was ? on / was : 1;
     const learn = stays * finds * kinds[i]!.part;
     return (
       keeps * stays * know[i]! +
-      (keeps - 1) * stays * quietKnow[i]! +
+      (keeps - 1) * stays * always.know[i]! +
       on * learn * unsure +
-      (on - stayed[i]!) * learn * quietUnsure
+      (on - stayed[i]!) * learn * always.unsure
     );
   }
+  const worthTo = (one: Some, now: TryingNow): number =>
+    one === those ? (now.toThose ?? now.without) : now.without;
+  /** Of a step, all who know. */
+  const allIn = (i: number, average: number, now: TryingNow): number =>
+    knowIn(those, i, goesOn(i, average, worthTo(those, now))) +
+    knowIn(others, i, goesOn(i, average, worthTo(others, now)));
   /** What they sell together, in average sellers. */
-  function theySell(average: number, without: number): number {
+  function theySell(average: number, now: TryingNow): number {
     let sellers = 0;
     for (let i = 0; i < STEPS; i++) {
-      sellers += knowIn(i, goesOn(i, average, without)) * kinds[i]!.sells;
+      sellers += allIn(i, average, now) * kinds[i]!.sells;
     }
     return sellers;
   }
   /** Ends their month: who gave up is gone, and up to where each step is filled. */
-  function goOnAt(average: number, without: number): void {
+  function goOnAt(one: Some, average: number, without: number): void {
+    const { always, unsure, know, filled } = one;
     const [next, reach] = [new Float64Array(STEPS), new Float64Array(STEPS)];
     for (let i = 0; i < STEPS; i++) {
       const [on, was] = [goesOn(i, average, without), filled[i]!];
-      next[i] = knowIn(i, on);
-      const old = (on < was ? on / was : 1) * stays * (quietKnow[i]! + know[i]!);
-      const came = on * stays * finds * kinds[i]!.part * (quietUnsure + unsure);
+      next[i] = knowIn(one, i, on);
+      const old = (on < was ? on / was : 1) * stays * (always.know[i]! + know[i]!);
+      const came = on * stays * finds * kinds[i]!.part * (always.unsure + unsure);
       reach[i] = on <= was || old + came <= 0 ? on : (old * was + came * on) / (old + came);
     }
-    [know, filled] = [next, reach];
+    [one.know, one.filled] = [next, reach];
   }
 
   return {
     quiet: { starts: quietStarts, average: quiet.average, sellers: quietStarts * sellersPerStart },
     /** Of those who are there more than in a quiet run, so many stay: the others found a job, fell ill or died. Alike, however good they are. */
     keep(part: number): void {
-      unsure *= part;
-      know = know.map(one => one * part);
+      for (const one of [those, others]) {
+        one.unsure *= part;
+        one.know = one.know.map(all => all * part);
+      }
     },
     /** What a month would bring. Nothing moves by asking. */
     wouldBe: (now: TryingNow, most = Infinity): TryingMonth => plan(now, most).month,
     /** `most`: how many can start this month at the most, all of them, those of a quiet run too. */
     month(now: TryingNow, most = Infinity): TryingMonth {
-      const { month, carried } = plan(now, most);
-      goOnAt(month.average, now.without);
-      unsure = carried + month.starts;
+      const { month } = plan(now, most);
+      for (const one of [those, others]) {
+        goOnAt(one, month.average, worthTo(one, now));
+        one.unsure *= stays * (1 - finds);
+      }
+      // Where fewer start than in a quiet run, those are missing who would have followed.
+      those.unsure += Math.min(0, month.starts);
+      others.unsure += Math.max(0, month.starts);
       return month;
     },
   };
 
-  function plan(
-    now: TryingNow,
-    most: number,
-  ): { readonly month: TryingMonth; readonly carried: number } {
+  function plan(now: TryingNow, most: number): { readonly month: TryingMonth } {
     if (!(now.customers > 0) || !Number.isFinite(now.without)) {
       throw new Error(
         `Nobody can share ${now.customers} dollars of customers, or compare it with ${now.without}`,
@@ -123,14 +145,14 @@ export function beginTryingNow(setup: TryingSetup, atStart: TryingNow) {
       last = { cost: now.cost, without: now.without, average: trying.averageAt(now) };
     }
     const free = last.average;
-    const carried = stays * (1 - finds) * unsure;
+    const carried = stays * (1 - finds) * (those.unsure + others.unsure);
     /** So many more start than in a quiet run if an average seller is to earn this much. */
     const startsAt = (average: number): number =>
       now.customers / average -
       (now.beside ?? 0) -
       (atStart.customers / quiet.average - (atStart.beside ?? 0)) -
       carried -
-      theySell(average, now.without);
+      theySell(average, now);
     const [fewest, all] = [-quietStarts, Math.max(0, most) - quietStarts];
     let average = free;
     let starts = startsAt(free);
@@ -157,13 +179,12 @@ export function beginTryingNow(setup: TryingSetup, atStart: TryingNow) {
     let whoKnow = 0;
     let sold = 0;
     for (let i = 0; i < STEPS; i++) {
-      const one = knowIn(i, goesOn(i, average, now.without));
+      const one = allIn(i, average, now);
       whoKnow += one;
       sold += one * kinds[i]!.sells;
     }
     const unsureNow = carried + starts;
     return {
-      carried,
       month: {
         average,
         starts,

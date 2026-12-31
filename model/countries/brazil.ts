@@ -228,6 +228,9 @@ export const brazil = countryModel({
       ),
       estimatedBy(method.benefitLaws),
     ),
+    noChoiceAfterMonth: estimatedBy(method.noChoiceAfterFindex),
+    noChoiceAfterThreeMonths: estimatedBy(method.noChoiceAfterFindex),
+    nobodyElseEarns: estimatedBy(method.nobodyElseEarnsIlo),
     notice: by.jobLoss.notice.of({ y1: 1.088, y5: 1.484, y10: 1.978 }, 2019, {
       at: words(
         'Panel 2003-2019, EW2020, Brazil São Paulo, Notice period for redundancy dismissal, ',

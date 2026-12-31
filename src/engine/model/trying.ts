@@ -22,6 +22,8 @@ export interface TryingNow {
   readonly cost: number;
   /** What a month is worth without it, a job or looking for one, less what it is worth to be one's own master. */
   readonly without: number;
+  /** The same for those who would be there anyway, where they like it more than who comes on top. Read month by month only (tryingNow.ts). */
+  readonly toThose?: number;
   /** What all customers bring in a month, after goods bought. */
   readonly customers: number;
   /** What others can sell to the same customers, places with a staff, in average sellers. Nobody else without it. */

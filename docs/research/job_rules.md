@@ -7,7 +7,7 @@ Facts for four rules of the engine. Written on 30 December 2026. Scripts: `job_e
 | `temporary_share_by_group`: of all workers of a kind of work, how many have a job with an end date (`temporary_share`: of all employees) | 145 countries, 140 by kind of work | Who goes first: these jobs end without notice and without severance pay |
 | `notice_months`: after 1, 5 and 10 years in the job | 187 countries | When pay stops: the company pays through the notice, and only then benefits begin |
 | `severance_months`: after 1, 5 and 10 years | 187 countries | What a layoff costs the company and what the worker takes along |
-| `job_tenure_years`: time in the job so far, on average | 34 countries | Which of the three numbers above holds |
+| `job_tenure_years`: time in the job so far, on average | 180 countries, 137 of them guessed from similar ones | Which of the three numbers above holds |
 | `minimum_wage_to_middle_pay` | 139 countries, 14 of them 0 | The floor under pay in new contracts |
 | `agreement_coverage`: employees whose pay is set by an agreement | 92 countries | Whose pay can change only when an agreement ends |
 
@@ -22,6 +22,14 @@ A missing row means "not known", never 0. A 0 for the minimum wage means that we
 **Minimum wage.** OECD, over the pay of the middle full-time employee, for 33 countries. Elsewhere two ILO tables, which count part-time employees too, so the ratio comes out higher. Above 1 it means that more than half of all employees earn less than the law says. Eurostat names eight European countries without a legal minimum and the ILO six others, the latter as of 2015. For 15 more it follows from average pay, see [hours_and_minimum.md](hours_and_minimum.md).
 
 **Agreements.** OECD for its members, else ILO.
+
+**Time in the job.** The OECD publishes the average for 34 countries. The script `time_in_job.mjs` adds the others:
+
+- **United States: 6.9 years**, counted from 35,439 employees in the Census Bureau's survey of January 2024. Half of them have been there for 4 years or less. By how long: under 1 year 18.3%, 1 to 2 years 19.6%, 3 to 4 years 16.2%, 5 to 9 years 19.8%, 10 years and more 26.2%. In each of these they have on average 0.42, 1.65, 3.41, 6.44 and 17.87 years. We took everybody whose main job is for a government, a company or a charity and who told how long (`PTST1TN`), each with the weight of the supplement (`PWTENWGT`), and put 1 to 2 years down as from 1 to under 3, and so on. The file counts everything above 31 years as 31.
+- **Eight more**, such as Japan (11.1), Mexico (7.5) and Colombia (4.5): the OECD says how many people have been there for how long, and we multiply with the usual years in each length of time. Tried on the 34, this is off by 5% on average. Japan's number is for everybody at work. Its ministry has 12.7 years for ordinary employees and 6.5 for those with short hours.
+- **All others, China and India among them, are the middle of similar countries: 6.4 years for both.** This is a rough guess. Tried on the 43 known countries it is off by 20% on average, and by up to 40% in nine of ten. Hardly any of the known countries is poor. The World Bank has averages for towns in four of the guessed ones: 4.5 years in Kenya, 7.3 in Ghana, 9.5 in Vietnam and 10.5 in Sri Lanka. The last two lie above our range.
+
+We also tried to work it out from how fast people without work find a job. In a steady economy that gives the longest it can be. In Spain, Canada and Costa Rica the true number is longer, and elsewhere it came out two to six times too high, so we don't use it.
 
 **Before past crises.** To test the engine, `data/episodes/labour_letting_go.csv` has the rules of the year before: Greece and Germany 2008, Spain and the United States 2007, Brazil 2014, Saudi Arabia 2016. Two things were very different then. In Spain 31.6% of the employees had a job with an end date, in Greece 11.6% and in Germany 14.8% (Eurostat, 15 to 64 years; today's shares count people up to 74). And in Greece the survey has 5.5 months of severance pay for 2008, the same after one, five and ten years, against 2, 3 and 6 months in 2019. We show it as it stands. Thailand 1997 has nothing, the survey begins in 2003.
 

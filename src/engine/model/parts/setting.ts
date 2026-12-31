@@ -34,7 +34,8 @@ import { spentAtFirst } from '../ownBook';
 import { beginOwnHere } from '../ownHere';
 import { wantsLack, wantsToOwn } from '../wantsToOwn';
 import { ofLastingDollar } from './ends';
-import { hiringHere, hiringLacks } from '../hiringHere';
+import { costToFill, hiringHere, hiringLacks } from '../hiringHere';
+import { lettingLacks, lettingOf } from '../lettingOf';
 import { beginStateStaff, madeByState } from '../stateStaff';
 import { beginGroupPay } from '../groupPay';
 import { payOfWorkLacks } from '../payOfWorkOf';
@@ -191,6 +192,20 @@ export function settingOf(given: Given) {
       `${country.iso3} lacks what hiring goes by: ${hiringLacks(country).join(', ') || 'pay by occupation'}`,
     );
   }
+  if (probe?.newRules?.letting && !(hiring && doors)) {
+    throw new Error(
+      'Who is let go hangs on open doors and on who is hired back: turn on `closing` and `hiring` with `letting`',
+    );
+  }
+  /** Under the new rules only: by what law companies let each group go. */
+  const toFill = probe?.newRules?.letting && costToFill(country, taxonomy.occupations, effects);
+  const lettingBy = toFill && lettingOf(country, id => toFill[GROUP_IDS.indexOf(id)]!);
+  if (probe?.newRules?.letting && !lettingBy) {
+    throw new Error(
+      `${country.iso3} lacks what letting people go hangs on: ${lettingLacks(country).join(', ')}`,
+    );
+  }
+  const letting = lettingBy ? GROUP_IDS.map(lettingBy) : undefined;
   /** Whom the state employs goes with what it buys. */
   const stateStaff = beginStateStaff(() => madeByState(country, taxonomy, sectors), months);
   const leaves = probe?.newRules?.ownLeaves;
@@ -403,6 +418,7 @@ export function settingOf(given: Given) {
     ownIncome,
     doors,
     hiring,
+    letting,
     stateStaff,
     payOfWork,
     ownLeaves,

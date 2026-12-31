@@ -53,7 +53,7 @@ export function linkMoneys(currencies: readonly Currency[], trade: readonly numb
   return told => {
     const worth = new Map(
       [...members].map(([at, who]) => {
-        const { kind } = currencies[at]!;
+        const { kind, answersRate = kind !== 'none' } = currencies[at]!;
         return [
           at,
           // Held to several moneys at once, or to one that nobody names: it goes with the average.
@@ -62,7 +62,7 @@ export function linkMoneys(currencies: readonly Currency[], trade: readonly numb
             : worthOf(
                 who.map(k => told[k]!),
                 // Where nothing is known of how the bank decides, or the state steers the value, lenders don't move it.
-                kind !== 'none',
+                answersRate,
               ),
         ] as const;
       }),

@@ -104,6 +104,7 @@ export const japan = countryModel({
     ),
     payWhereTheyCameFrom: estimatedBy(method.migrantsHome),
     workWhereTheyCameFrom: estimatedBy(method.migrantsHome),
+    yearsInTheJob: estimatedBy(method.tenureBands),
   },
 
   jobs: {

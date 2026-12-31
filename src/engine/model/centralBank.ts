@@ -3,6 +3,7 @@
  * another country, so what happens at home doesn't move it. See docs/model/money.md.
  */
 import type { MoneyRules } from './money';
+import type { PlanSees } from './moneyPlan';
 
 /** What a bank looks at in a month, each a share. */
 export interface BankSees {
@@ -16,6 +17,8 @@ export interface BankSees {
   readonly weight?: number;
   /** Inflation above what people expect for the years ahead, 0 where nobody knows. */
   readonly above: number;
+  /** Last month's prices, output and pay against the start, for a bank that plans how much money there is. Worked out only when asked. */
+  readonly levels?: () => PlanSees;
 }
 
 /** What a bank adds to its starting rate, and why. */

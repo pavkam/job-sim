@@ -26,6 +26,25 @@ it('gives no more room to a bank whose prices will rise faster, and says nothing
   expect(calmingOf(exampleCountry('TUR', {}), 2026)).toBeUndefined();
 });
 
+it('takes no room from a bank for a height that prices have yet to reach', () => {
+  // Up in the second and third year, and down to where they were.
+  const bump = calmingOf(path([0.01, 0.02, 0.027, 0.01, 0.01, 0.01]), 2026)!;
+  // The same, and in the end prices rise more slowly than today.
+  const lower = calmingOf(path([0.02, 0.02, 0.035, 0.01, 0.01, 0.01]), 2026)!;
+  for (const month of [0, 12, 24, 60, 120]) {
+    expect(bump.usualRate(month)).toBeCloseTo(0, 12);
+  }
+  expect(lower.usualRate(120)).toBeCloseTo(0.01 - 0.02, 12);
+  // Where prices only calm down, the height they come from is the one that the bank sees, 18 months ahead.
+  const falls = [0.3, 0.2, 0.1, 0.05, 0.05, 0.05];
+  const calms = calmingOf(path(falls), 2026)!;
+  for (const month of [0, 6, 12, 24, 60]) {
+    expect(calms.usualRate(month)).toBe(
+      Math.min(0, calms.inflation(month + 18) - calms.inflation(18)),
+    );
+  }
+});
+
 it('goes by last year in a run of the past, which begins before the published path', () => {
   const country = exampleCountry('BRA', {
     inflation: 0.09,

@@ -135,6 +135,7 @@ export const angola = countryModel({
         at: 'EMP_TEMP_SEX_ECO_EST_NB, BA:13951, making, building, mines and power, and market services, 2025',
       },
     ),
+    yearsInTheJob: estimatedBy(method.fillMedian),
   },
 
   jobs: {

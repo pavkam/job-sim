@@ -5,6 +5,23 @@ import * as from from '../../sources';
 import type { ByCountry } from '../../kit/estimate';
 
 export const noChoiceAfterThreeMonths = {
+  BRA: estimated(
+    share({ level1: 0.281, level2: 0.249, level3: 0.2, level4: 0.15 }),
+    method.noChoiceAfterFindex,
+    from.wbFindex.at(
+      'fin24ba.12, fin24bb.12, fin24bc.12 and fin24bd.12, 2024: 10.3%, 24.4%, 16.4%, 43.4%',
+      2024,
+      'People’s own word. It counts loans and help from family too, so money at the bank alone would last less',
+    ),
+  ).between(
+    {
+      level1: { low: 0.244, high: 0.348 },
+      level2: { low: 0.216, high: 0.33 },
+      level3: { low: 0.174, high: 0.294 },
+      level4: { low: 0.13, high: 0.252 },
+    },
+    'Both ends of who else earns and of what people said: for one month, whether "about one month" is over by then. For three, whether half of those with "more than two months" are',
+  ),
   DEU: estimated(
     share({ level1: 0.198, level2: 0.155, level3: 0.105, level4: 0.0643 }),
     method.noChoiceAfterGermany,
@@ -25,6 +42,23 @@ export const noChoiceAfterThreeMonths = {
       level4: { low: 0.0515, high: 0.144 },
     },
     'Both ends of the American number, of who else earns here, and of the four years of savings that the OECD has for Germany, all at once',
+  ),
+  IND: estimated(
+    share({ level1: 0.357, level2: 0.339, level3: 0.304, level4: 0.262 }),
+    method.noChoiceAfterFindex,
+    from.wbFindex.at(
+      'fin24ba.12, fin24bb.12, fin24bc.12 and fin24bd.12, 2024: 26.8%, 33.4%, 17.4%, 21.6%',
+      2024,
+      'People’s own word. It counts loans and help from family too, so money at the bank alone would last less',
+    ),
+  ).between(
+    {
+      level1: { low: 0.228, high: 0.401 },
+      level2: { low: 0.216, high: 0.391 },
+      level3: { low: 0.194, high: 0.366 },
+      level4: { low: 0.167, high: 0.338 },
+    },
+    'Both ends of who else earns and of what people said: for one month, whether "about one month" is over by then. For three, whether half of those with "more than two months" are',
   ),
   USA: estimated(
     share({ level1: 0.22, level2: 0.182, level3: 0.133, level4: 0.0888 }),

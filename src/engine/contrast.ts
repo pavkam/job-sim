@@ -161,6 +161,10 @@ export const FACTS: Readonly<Record<ContrastCause, readonly IndicatorId[]>> = {
     'trend_growth_prices',
     'money_held_down',
     'money_held_down_bought',
+    // What a bank steers of which nobody knows how it decides.
+    'policy_steers',
+    'managed_against',
+    'bank_price_target',
   ],
 };
 

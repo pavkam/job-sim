@@ -113,14 +113,23 @@ describe('imports at usual output', () => {
 
   // Theory: once as many have work as usual, nothing is left of a slump and no import should wait for its end.
   const UO6 = 'UO6 with as many at work as usual, no import waits for the end of a slump: %s';
-  const nothingWaits = async (iso3: string): Promise<void> => {
-    const end = (await where(iso3, 0.03, NOW)).at(-1)!;
+  const nothingWaits = async (iso3: string, rules = NOW): Promise<void> => {
+    const end = (await where(iso3, 0.03, rules)).at(-1)!;
     expect(end.missing).toBeLessThan(0.002);
   };
-  it.each(['USA', 'SWE', 'POL'])(UO6, nothingWaits);
+  it.each(['USA', 'SWE', 'POL'])(UO6, iso3 => nothingWaits(iso3));
   // F37: companies keep half of the people they have too many, for good. Nobody is out of work, so nothing brings customers back, and a money
   // counts on imports that don't come.
-  it.fails.each(['THA', 'MEX', 'JPN', 'GBR', 'KOR', 'BRA'])(UO6, nothingWaits);
+  it.fails.each(['THA', 'MEX', 'JPN', 'GBR', 'KOR', 'BRA'])(UO6, iso3 => nothingWaits(iso3));
+  // Both reasons for it taken away: places that nobody needs shut with everybody in them, and the bank counts those as idle who lost their job
+  // and live from informal work. India (0.9%) and Nigeria still miss more, why isn't known.
+  it.each(['THA', 'MEX', 'JPN', 'GBR', 'KOR', 'BRA', 'USA', 'SWE', 'POL', 'TUR'])(
+    'UO7 nothing waits where places shut and the bank sees who does informal work: %s',
+    iso3 => nothingWaits(iso3, { ...NOW, closing: 'whole places', bankSees: 'informal work too' }),
+  );
+  it.fails.each(['IND', 'NGA'])('UO7 the same in %s', iso3 =>
+    nothingWaits(iso3, { ...NOW, closing: 'whole places', bankSees: 'informal work too' }),
+  );
 
   // Accounting, in a whole run: the first people who do informal work for want of a job change what is missing by what they change of GDP.
   // Nobody gives up looking here, or those out of work would become fewer in another way. Only the first month: later, where goods are

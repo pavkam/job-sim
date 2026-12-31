@@ -1,6 +1,28 @@
 import { check, type Check } from '../../kit/check';
+import * as from from '../../sources';
 
 export const yearsInTheJob: readonly Check[] = [
+  check(
+    'range',
+    'no_second_source',
+    'researcher-1',
+    '2026-12-31',
+    'We guessed 43 known countries in the same way, each as if it weren’t known. The guesses were off by 20% on average. Hardly any of the known countries is poor',
+  )
+    .own()
+    .of({
+      'AFG AGO ALB ARE ARG ARM AZE BDI BEN BFA BGD BHR BHS BIH BLR BLZ BOL BRB BRN BTN BWA CHN CIV CMR COD COG COM CPV CUB DJI DOM DZA ECU EGY ETH FJI GAB GEO GIN GMB GNB GTM GUM GUY HKG HND HTI IDN IND IRN IRQ ISR JAM JOR KAZ KGZ KHM KWT LAO LBN LBR LBY LCA LSO MAC MAR MDA MDG MDV MKD MLI MMR MNE MNG MOZ MRT MUS MWI MYS NAM NCL NER NGA NIC NPL OMN PAK PAN PER PHL PNG PRI PRY PSE PYF QAT RUS RWA SAU SDN SEN SGP SLB SLE SLV SOM SRB STP SUR SWZ TCD TGO THA TJK TKM TLS TON TTO TUN TWN TZA UGA UKR URY UZB VCT VEN VUT WSM YEM ZAF ZMB ZWE':
+        'whole',
+    }),
+  check(
+    'range',
+    'no_second_source',
+    'researcher-1',
+    '2026-12-31',
+    'This way was tried on 34 countries, not on this one',
+  )
+    .own()
+    .of({ 'AUS CAN CHL COL CRI MEX NZL': 'whole' }),
   check(
     'range',
     'no_second_source',
@@ -47,4 +69,50 @@ export const yearsInTheJob: readonly Check[] = [
   check('range', 'no_second_source', 'researcher-2', '2026-12-30', 'One year only')
     .own()
     .of({ GBR: 'whole' }),
+  check(
+    'second_source',
+    'differs_explained',
+    'researcher-1',
+    '2026-12-31',
+    'Catalog {a}, variable V{b}: {c} months, the plain average of {d} answers. It asks people in towns only, and also those with a business of their own, who tend to stay longer',
+    from.wbStepHouseholds,
+  )
+    .own()
+    .with(['value', 'off', 'year', 'compared', 'a', 'b', 'c', 'd'], {
+      GHA: [7.28, 14, 2013, 6.39, 2015, 5153, 87.4, 2181],
+      KEN: [4.53, -29.1, 2013, 6.39, 2226, 2466, 54.39, 2419],
+    }),
+  check(
+    'second_source',
+    'differs_explained',
+    'researcher-1',
+    '2026-12-31',
+    'The ministry’s survey has 12.7 years for ordinary employees and 6.5 for those with short hours, in companies with ten employees or more',
+    from.mhlwWageStructure2025,
+  )
+    .own()
+    .with(['value', 'off', 'year', 'compared'], { JPN: [12.7, 14.3, 2025, 11.11] }),
+  check(
+    'second_source',
+    'differs_open',
+    'researcher-1',
+    '2026-12-31',
+    'Catalog {a}, variable V{b}: {c} months, the plain average of {d} answers. It asks people in towns only, and also those with a business of their own, who tend to stay longer. That alone need not explain so much: our guess may be too low',
+    from.wbStepHouseholds,
+  )
+    .own()
+    .with(['value', 'off', 'year', 'compared', 'a', 'b', 'c', 'd'], {
+      LKA: [10.46, 63.7, 2012, 6.39, 2017, 7615, 125.54, 1657],
+      VNM: [9.5, 48.7, 2012, 6.39, 2018, 2403, 114.03, 2385],
+    }),
+  check(
+    'second_source',
+    'differs_explained',
+    'researcher-1',
+    '2026-12-31',
+    'Worked out from the OECD’s lengths of time, with the usual years in each of other countries. The OECD counts more people under one year. Both rest on the same survey',
+    from.oecdTenureBands,
+  )
+    .own()
+    .with(['value', 'off', 'year', 'compared'], { USA: [7.53, 9, 2024, 6.91] }),
 ];

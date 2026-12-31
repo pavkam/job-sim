@@ -5111,6 +5111,20 @@ export const incomeFrom: readonly Check[] = [
   check(
     'recalculated',
     'agrees',
+    'researcher-1',
+    '2026-12-31',
+    'Worked out again from the words of the method, to the same number',
+  ).of({
+    'AFG AGO ALB ARG ARM AZE BDI BEN BFA BGD BIH BLR BLZ BOL BRA BTN BWA CHN CIV CMR COD COG COL COM CPV CUB DJI DOM DZA ECU EGY ETH FJI GAB GEO GHA GIN GMB GNB GTM HND HTI IDN IND IRN IRQ JAM JOR KAZ KEN KGZ KHM LAO LBN LBR LBY LCA LKA LSO MAR MDA MDG MDV MKD MLI MMR MNE MNG MOZ MRT MUS MWI MYS NAM NER NGA NIC NPL PAK PER PHL PNG PRY PSE RWA SDN SEN SLB SLE SLV SOM SRB STP SUR SWZ TCD TGO THA TJK TKM TLS TON TUN TUR TZA UGA UKR UZB VCT VEN VNM VUT WSM YEM ZAF ZMB ZWE':
+      'd1.benefits d1.capital d1.self_employment d1.wages d2.benefits d2.capital d2.self_employment d2.wages d3.benefits d3.capital d3.wages d4.benefits d4.capital d4.wages d5.benefits d5.self_employment d6.benefits d6.self_employment d7.benefits d7.capital d7.self_employment d7.wages d8.benefits d8.capital d8.self_employment d8.wages d9.benefits d9.capital d9.self_employment d9.wages d10.benefits d10.capital d10.self_employment d10.wages',
+    'ARE BHR BHS BRB BRN CHL GUM GUY HKG JPN KWT MAC NCL OMN PAN PRI PYF QAT SAU SGP TTO TWN URY':
+      'd1.benefits d1.capital d1.self_employment d1.wages d2.benefits d2.capital d2.self_employment d2.wages d3.benefits d3.capital d3.self_employment d3.wages d4.benefits d4.capital d4.self_employment d4.wages d5.benefits d5.self_employment d5.wages d6.benefits d6.self_employment d6.wages d7.benefits d7.capital d7.self_employment d8.benefits d8.capital d8.self_employment d9.benefits d9.capital d9.self_employment d9.wages d10.benefits d10.capital d10.self_employment d10.wages',
+    'AUT BGR CHE CYP DEU DNK ESP EST FIN GRC HRV HUN ISL ISR LTU LUX LVA MLT NOR POL ROU RUS SVK':
+      every(40),
+  }),
+  check(
+    'recalculated',
+    'agrees',
     'developer-2',
     '2026-12-29',
     '40 numbers worked out again from the words of the method by someone who did not enter them, largest difference 0.00%',

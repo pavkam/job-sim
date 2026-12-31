@@ -4264,6 +4264,16 @@ export const payTaxes: readonly Check[] = [
   check(
     'recalculated',
     'agrees',
+    'researcher-1',
+    '2026-12-31',
+    'Worked out again from the words of the method, to the same number',
+  ).of({
+    'AFG AGO ALB ARE ARG ARM AUT AZE BDI BEN BFA BGD BGR BHR BHS BIH BLR BLZ BOL BRA BRB BRN BTN BWA CAF CHE CHL CHN CIV CMR COD COG COL COM CPV CUB CYP DEU DJI DNK DOM DZA ECU EGY ESP EST ETH FIN FJI FSM GAB GEO GHA GIN GMB GNB GNQ GRC GRD GTM GUM GUY HKG HND HRV HTI HUN IDN IND IRN IRQ ISL ISR JAM JOR JPN KAZ KEN KGZ KHM KIR KWT LAO LBN LBR LBY LCA LKA LSO LTU LUX LVA MAC MAR MDA MDG MDV MHL MKD MLI MLT MMR MNE MNG MOZ MRT MUS MWI MYS NAM NCL NER NGA NIC NOR NPL NRU OMN PAK PAN PER PHL PNG POL PRI PRY PSE PYF QAT ROU RUS RWA SAU SDN SEN SGP SLB SLE SLV SOM SRB SSD STP SUR SVK SWZ SYC SYR TCD TGO THA TJK TKM TLS TON TTO TUN TUR TUV TWN TZA UGA UKR URY USA UZB VCT VEN VNM VUT WSM XKX YEM ZAF ZMB ZWE':
+      every(10),
+  }),
+  check(
+    'recalculated',
+    'agrees',
     'developer-2',
     '2026-12-29',
     '10 numbers worked out again from the words of the method by someone who did not enter them, largest difference 0.00%. Read again at the OECD: the amounts of the fifth in national currency',

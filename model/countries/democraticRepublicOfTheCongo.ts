@@ -111,6 +111,7 @@ export const democraticRepublicOfTheCongo = countryModel({
     fullTimeHours: estimatedBy(method.fullTimeHoursByBands),
     payWhereTheyCameFrom: estimatedBy(method.migrantsHome),
     workWhereTheyCameFrom: estimatedBy(method.migrantsHome),
+    yearsInTheJob: estimatedBy(method.fillMedian),
   },
 
   jobs: {
@@ -155,6 +156,7 @@ export const democraticRepublicOfTheCongo = countryModel({
         at: 'EES_TEES_SEX_IFL_OCU_NB_A, COD, BB:7091, both sexes, informal over all, ISCO-08 major groups',
       },
     ),
+    stateByIsic: estimatedBy(method.fillMedian),
     byIsic: table.jobs.byIsic.COD,
     payShare: estimatedBy(method.payShareByGroup),
     gdpShare: estimatedBy(method.gdpShareByGroup),

@@ -74,9 +74,12 @@ export function beginOwnersSpending({
   return {
     have: () => have,
     step(now) {
-      const theirs = now.afterTax - (ownWhatIsBuilt ? (now.upkeep ?? 0) : keptToBuild(now));
+      const theirsOf = (afterTax: number): number =>
+        afterTax - (ownWhatIsBuilt ? (now.upkeep ?? 0) : keptToBuild({ ...now, afterTax }));
+      const theirs = theirsOf(now.afterTax);
       have = (1 - abroad) * theirs + now.fromAbroad;
-      const goesOn = theirs - (now.once ?? 0);
+      // What comes once may be what the company builds with, so it is left out before that is taken off.
+      const goesOn = theirsOf(now.afterTax - (now.once ?? 0));
       const planned = (1 - abroad) * goesOn + now.fromAbroad;
       const spent = all.step(planned);
       const ofEach = planned === 0 ? 0 : spent / planned;

@@ -25,7 +25,17 @@ export interface From {
   readonly must: Come;
   /** By group, the part of those without a job who have the thought and the money this month. */
   readonly could: ArrayLike<number>;
+  /** Who has a job. Nobody of them without it. */
+  readonly held?: Held | undefined;
 }
+/** Who has a job, on the same line. A job is worth more than looking for one, so they are further down it. */
+export interface Held extends Come {
+  readonly could: ArrayLike<number>;
+  /** How much more a month without the business is worth to them than to who has no job, a part of what a job pays. */
+  readonly further: number;
+}
+
+const anyOf = (held: Held | undefined): number => (held ? sumOf(held.idle) + sumOf(held.came) : 0);
 
 /** Right to a hundred thousandth of itself, far closer than anybody knows how people differ. */
 const NEAR = 1e-5;
@@ -64,9 +74,16 @@ export function beginTastes({ spread, alone }: Tastes) {
     return spread > 0 ? 1 - belowAt(line - less / spread) / belowAt(line) : 1;
   }
   /** Who comes this month in a group, if it is worth `less` to the last one: without a choice, and because they like it enough. Below 0 who goes. */
-  function comes({ choose, must, could }: From, g: number, less: number) {
-    const like = (choose.idle[g]! + choose.came[g]!) * part(g, less) - choose.came[g]!;
-    return { must: could[g]! * must.idle[g]!, choose: like > 0 ? could[g]! * like : like };
+  function comes({ choose, must, could, held }: From, g: number, less: number) {
+    const like = (from: Come, by: number, able: number): number => {
+      const more = (from.idle[g]! + from.came[g]!) * part(g, by) - from.came[g]!;
+      return more > 0 ? able * more : more;
+    };
+    return {
+      must: could[g]! * must.idle[g]!,
+      choose: like(choose, less, could[g]!),
+      held: held ? like(held, less - held.further, held.could[g]!) : 0,
+    };
   }
   /** How many are there then, all groups together. */
   function wouldCome(from: From, less: number): number {
@@ -74,6 +91,9 @@ export function beginTastes({ spread, alone }: Tastes) {
     for (let g = 0; g < from.could.length; g++) {
       const now = comes(from, g, less);
       sum += from.must.came[g]! + from.choose.came[g]! + now.must + now.choose;
+      if (from.held) {
+        sum += from.held.came[g]! + now.held;
+      }
     }
     return sum;
   }
@@ -91,7 +111,7 @@ export function beginTastes({ spread, alone }: Tastes) {
       const over = (less: number): number => there(less) - wouldCome(from, less);
       if (
         !(spread > 0) ||
-        !(sumOf(from.choose.idle) + sumOf(from.choose.came) > 0) ||
+        !(sumOf(from.choose.idle) + sumOf(from.choose.came) + anyOf(from.held) > 0) ||
         !(over(0) > 0)
       ) {
         return 0;

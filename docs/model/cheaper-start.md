@@ -67,6 +67,35 @@ How much of the work before the first sale is left, from all of it to a tenth. H
 8. Without a shock, and with less work before the first sale, some start. Places that sell to the same customers sell less by as much.
 9. The lives in the EU and the United States are held against it and choose nothing.
 
+## What is there so far
+
+The cost of a start, in [startCost.ts](../../src/engine/model/startCost.ts), read by [startingOwn.ts](../../src/engine/model/startingOwn.ts). No country gives $T$ yet, so it is 0 and every run is as before. Proofs, in [startCost.test.ts](../../src/engine/proofs/startCost.test.ts) with drawn cases:
+
+- **CH1. As long as it takes the work that it took nobody starts, to the last bit.** Identity.
+- **CH2. A month of work saved is as good as its worth in money.** Identity. So the first two rows of the table above differ only by how much is saved.
+- **CH3. Less work: more start, each earns less, fewer last, and the number there grows less than the starts.** Theory, limits 2 and 8. For limit 8 only so far as people without a job.
+- **CH4. The smaller the part of work in what a start costs, the fewer come once it is saved.** Theory, limit 5.
+- **CH5. When jobs get worse more come where a start costs work than where it costs as much money**, if there are enough people who can. Theory.
+- **CH6. Where only starting gets cheaper, never are fewer there than before**, however slowly others think of it. Theory: who comes brings each seller's takings down to where a start is just worth it, never up, and who works alone already likes it better than all who come. It showed that the rule for starting had judged the first by the taste of the last.
+
+- **CH7. Nobody leaves a job for it as long as nothing changes, to the last bit.** Identity, limit 1.
+- **CH8. Once a start takes less work people leave their job for it**, as readily as those come who have none, as long as a job is worth as much more than looking for one as before. Theory, limits 7 and 8.
+- **CH9. The less there is to find for who looks for a job, the more readily those come, and who has a job comes last.** If jobs are worth less by as much, they are side by side again. Theory, limit 7.
+- **CH10. Where all like it alike everybody would leave at once**, so the rule says that it can't tell.
+
+People with a job need no second search. One threshold holds for all, and they are further from it by as much as their job is worth more than looking for one ([tastes.ts](../../src/engine/model/tastes.ts), `held`).
+
+**Open before a run: the count is net.** It says how many more are there, and not how many came and how many of those who were there gave up because each earns less. Limit 6 needs both, since the first leave a place and the others look for one.
+
+**What customers spend more** ([cheaperStart.ts](../../src/engine/model/cheaperStart.ts)): a kind gets as much more as the part of its start that is saved, times how much more customers would spend if starting cost nothing. All kinds together pay for it, each by the same part. How much more is a control for "what if", and no finding.
+
+- **CH11. Nothing moves where a start takes the work that it took, or where nobody spends more**, to the last bit. Identity, limit 1.
+- **CH12. All kinds together sell as much as before**, and none less than nothing. Accounting, limit 4.
+- **CH13. The larger the part of work in what a start costs, the more customers come. Kinds that save nothing lose the same part each.** Theory, limit 5.
+- **CH14. Where customers spend more, more are there, who each earn and last as if nobody had.** Theory of free entry, limit 3.
+
+Next: both counts, then a run.
+
 ## What is missing
 
 - **$T$ by kind of business**: how many months from the idea to the first sale. To be asked from research. Until then one month to a year, marked.

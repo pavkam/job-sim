@@ -6,6 +6,15 @@ export const nobodyElseEarns: readonly Check[] = [
     'no_second_source',
     'researcher-2',
     '2026-12-31',
+    'The same guess comes to 34.6% in the United States, where the count gives 31.9%',
+  )
+    .own()
+    .of({ 'BRA IND': every(4) }),
+  check(
+    'range',
+    'no_second_source',
+    'researcher-2',
+    '2026-12-31',
     'Couples of which one or both work add up to all people in couples who work',
   )
     .own()

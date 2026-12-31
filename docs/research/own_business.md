@@ -34,7 +34,7 @@
 
 In a trial apart from the engine, with invented numbers, twice as many people try and customers spend the same. In the end there are about 15% more businesses, not twice as many. Closings rise from 9 to 14 or 15 of 100 a year, and after a year 53 to 56 of 100 are left and not 66. If customers spend 30% more, 12 of 100 close. This shows the direction. It is no forecast.
 
-**The open number is what customers do.** If software costs half and people spend as much as before, they buy twice as much. If they spend more, there is room for more sellers. For the use of AI models themselves one seller finds that a price 1% lower brought 5.4% more use early in 2026 and 1.2% more at the end ([OpenRouter](https://openrouter.ai/blog/insights/is-jevons-paradox-holding), a vendor). For software we found nothing measured.
+**The open number is what customers do.** If software costs half and people spend as much as before, they buy twice as much. If they spend more, there is room for more sellers. For the use of AI models themselves one seller finds that a price 1% lower brought 5.4% more use early in 2026 and 1.2% more at the end ([OpenRouter](https://openrouter.ai/blog/insights/is-jevons-paradox-holding), a vendor). For software nobody has measured it ([first sale](first_sale.md)).
 
 ## What we propose
 

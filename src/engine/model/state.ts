@@ -63,7 +63,7 @@ export function beginState(e: Rules, setup: StateSetup): State {
 
   function step(
     month: number,
-    { without, taxOnPay, taxOnPayHigher }: Work,
+    { without, taxOnPay, taxOnPayHigher, forShorterHours }: Work,
     {
       wantedSpending,
       bySales,
@@ -152,7 +152,12 @@ export function beginState(e: Rules, setup: StateSetup): State {
       rents: rentsTax,
     });
     const paid = setup.benefits.now(month, now);
-    book.add('welfareCost', month, { ...paid.more, changed: 0 - paid.less });
+    book.add('welfareCost', month, {
+      ...paid.more,
+      // By law it is a benefit for the hours without work.
+      ...(forShorterHours && { benefits: paid.more.benefits + forShorterHours }),
+      changed: 0 - paid.less,
+    });
     book.add('healthCost', month, { ill: sumOf(now.away.ill) * setup.healthPerIll });
     book.add('policingCost', month, {
       crime:
