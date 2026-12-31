@@ -46,6 +46,8 @@ export interface DemandSetup {
   readonly stateItself: number;
   /** What the state invests a year, buildings and machines, as a share of GDP. */
   readonly stateInvests: number;
+  /** Companies know that orders for machines and buildings end once the gap is closed. Without it they build for such customers too. */
+  readonly ordersEnd?: boolean | undefined;
   /**
    * How much capital goes into a place that is built this month, against the start, by the part of it that is replaced in a year. With
    * it the bank's rate moves what companies invest through this alone. Without it, by what money.ts adds.
@@ -102,6 +104,10 @@ export function beginDemand(e: Rules, setup: DemandSetup): Demand {
     invested: invested / gdp,
     expectMonths: e.salesExpectedMonths,
     gapMonths: e.capitalGapMonths,
+    soldToBuilders:
+      setup.ordersEnd && allInvested > 0
+        ? sectors.byInvestment.map(part => (part * invested) / allInvested)
+        : undefined,
   });
   const perPlace = setup.capitalPerPlace?.(capital.replaced);
   const made = new Float64Array(sectors.count);

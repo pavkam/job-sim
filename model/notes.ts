@@ -888,12 +888,12 @@ export const employmentByGroup8 =
 export const employmentByGroup9 =
   'major 2: median of 8 surveyed countries (income+region). major 3: median of 8 surveyed countries (income+region). major 5: median of 8 surveyed countries (income+region). major 7: median of 8 surveyed countries (income+region). major 8: median of 8 surveyed countries (income+region). major 96: farming = 0.972 x agriculture employment (median of 8, income+region); rest split services/trades by median';
 export const payByGroup = 'Half of the lenders lie between 0.58 and 0.70';
-export const payByGroup2 = 'Half of the lenders lie between 0.59 and 0.73';
-export const payByGroup3 = 'Half of the lenders lie between 0.72 and 0.83';
-export const payByGroup4 = 'Half of the lenders lie between 0.78 and 0.91';
+export const payByGroup2 = 'Half of the lenders lie between 0.60 and 0.73';
+export const payByGroup3 = 'Half of the lenders lie between 0.71 and 0.83';
+export const payByGroup4 = 'Half of the lenders lie between 0.78 and 0.92';
 export const payByGroup5 = 'Half of the lenders lie between 0.80 and 0.94';
-export const payByGroup6 = 'Half of the lenders lie between 1.02 and 1.15';
-export const payByGroup7 = 'Half of the lenders lie between 1.16 and 1.27';
+export const payByGroup6 = 'Half of the lenders lie between 1.03 and 1.15';
+export const payByGroup7 = 'Half of the lenders lie between 1.16 and 1.30';
 export const payByGroup8 = 'Half of the lenders lie between 1.63 and 2.11';
 export const payByGroup9 =
   "No usable earnings by occupation for this country: median of surveyed countries with the same income level and region, rescaled to this country's mix of groups.";
@@ -1536,9 +1536,9 @@ export const payByOccupation6 =
 export const payByOccupation7 =
   "The country's pay for the group care (1.10 times the average) is kept; how far this occupation lies above or below its group is taken from the United States.";
 export const payByOccupation8 =
-  "The country's pay for the group care (1.13 times the average) is kept; how far this occupation lies above or below its group is taken from the United States.";
+  "The country's pay for the group care (1.12 times the average) is kept; how far this occupation lies above or below its group is taken from the United States.";
 export const payByOccupation9 =
-  "The country's pay for the group care (1.16 times the average) is kept; how far this occupation lies above or below its group is taken from the United States.";
+  "The country's pay for the group care (1.13 times the average) is kept; how far this occupation lies above or below its group is taken from the United States.";
 export const payByOccupation10 =
   "The country's pay for the group care (1.30 times the average) is kept; how far this occupation lies above or below its group is taken from the United States.";
 export const payByOccupation11 =
@@ -1546,118 +1546,124 @@ export const payByOccupation11 =
 export const payByOccupation12 =
   "The country's pay for the group factory (0.74 times the average) is kept; how far this occupation lies above or below its group is taken from the United States.";
 export const payByOccupation13 =
-  "The country's pay for the group factory (0.81 times the average) is kept; how far this occupation lies above or below its group is taken from the United States.";
+  "The country's pay for the group factory (0.78 times the average) is kept; how far this occupation lies above or below its group is taken from the United States.";
 export const payByOccupation14 =
-  "The country's pay for the group factory (0.82 times the average) is kept; how far this occupation lies above or below its group is taken from the United States.";
+  "The country's pay for the group factory (0.81 times the average) is kept; how far this occupation lies above or below its group is taken from the United States.";
 export const payByOccupation15 =
-  "The country's pay for the group factory (0.85 times the average) is kept; how far this occupation lies above or below its group is taken from the United States.";
+  "The country's pay for the group factory (0.82 times the average) is kept; how far this occupation lies above or below its group is taken from the United States.";
 export const payByOccupation16 =
-  "The country's pay for the group factory (0.88 times the average) is kept; how far this occupation lies above or below its group is taken from the United States.";
+  "The country's pay for the group factory (0.85 times the average) is kept; how far this occupation lies above or below its group is taken from the United States.";
 export const payByOccupation17 =
-  "The country's pay for the group factory (0.89 times the average) is kept; how far this occupation lies above or below its group is taken from the United States.";
+  "The country's pay for the group factory (0.88 times the average) is kept; how far this occupation lies above or below its group is taken from the United States.";
 export const payByOccupation18 =
-  "The country's pay for the group factory (0.91 times the average) is kept; how far this occupation lies above or below its group is taken from the United States.";
+  "The country's pay for the group factory (0.89 times the average) is kept; how far this occupation lies above or below its group is taken from the United States.";
 export const payByOccupation19 =
-  "The country's pay for the group factory (0.93 times the average) is kept; how far this occupation lies above or below its group is taken from the United States.";
+  "The country's pay for the group factory (0.91 times the average) is kept; how far this occupation lies above or below its group is taken from the United States.";
 export const payByOccupation20 =
-  "The country's pay for the group factory (0.95 times the average) is kept; how far this occupation lies above or below its group is taken from the United States.";
+  "The country's pay for the group factory (0.93 times the average) is kept; how far this occupation lies above or below its group is taken from the United States.";
 export const payByOccupation21 =
-  "The country's pay for the group factory (0.98 times the average) is kept; how far this occupation lies above or below its group is taken from the United States.";
+  "The country's pay for the group factory (0.95 times the average) is kept; how far this occupation lies above or below its group is taken from the United States.";
 export const payByOccupation22 =
-  "The country's pay for the group factory (1.02 times the average) is kept; how far this occupation lies above or below its group is taken from the United States.";
+  "The country's pay for the group factory (0.98 times the average) is kept; how far this occupation lies above or below its group is taken from the United States.";
 export const payByOccupation23 =
-  "The country's pay for the group factory (1.16 times the average) is kept; how far this occupation lies above or below its group is taken from the United States.";
+  "The country's pay for the group factory (1.02 times the average) is kept; how far this occupation lies above or below its group is taken from the United States.";
 export const payByOccupation24 =
-  "The country's pay for the group farming (0.59 times the average) is kept; how far this occupation lies above or below its group is taken from the United States.";
+  "The country's pay for the group factory (1.16 times the average) is kept; how far this occupation lies above or below its group is taken from the United States.";
 export const payByOccupation25 =
-  "The country's pay for the group farming (0.62 times the average) is kept; how far this occupation lies above or below its group is taken from the United States.";
+  "The country's pay for the group farming (0.59 times the average) is kept; how far this occupation lies above or below its group is taken from the United States.";
 export const payByOccupation26 =
-  "The country's pay for the group farming (0.64 times the average) is kept; how far this occupation lies above or below its group is taken from the United States.";
+  "The country's pay for the group farming (0.62 times the average) is kept; how far this occupation lies above or below its group is taken from the United States.";
 export const payByOccupation27 =
-  "The country's pay for the group farming (0.65 times the average) is kept; how far this occupation lies above or below its group is taken from the United States.";
+  "The country's pay for the group farming (0.64 times the average) is kept; how far this occupation lies above or below its group is taken from the United States.";
 export const payByOccupation28 =
-  "The country's pay for the group farming (0.66 times the average) is kept; how far this occupation lies above or below its group is taken from the United States.";
+  "The country's pay for the group farming (0.65 times the average) is kept; how far this occupation lies above or below its group is taken from the United States.";
 export const payByOccupation29 =
-  "The country's pay for the group farming (0.68 times the average) is kept; how far this occupation lies above or below its group is taken from the United States.";
+  "The country's pay for the group farming (0.66 times the average) is kept; how far this occupation lies above or below its group is taken from the United States.";
 export const payByOccupation30 =
-  "The country's pay for the group farming (0.69 times the average) is kept; how far this occupation lies above or below its group is taken from the United States.";
+  "The country's pay for the group farming (0.68 times the average) is kept; how far this occupation lies above or below its group is taken from the United States.";
 export const payByOccupation31 =
-  "The country's pay for the group farming (0.70 times the average) is kept; how far this occupation lies above or below its group is taken from the United States.";
+  "The country's pay for the group farming (0.69 times the average) is kept; how far this occupation lies above or below its group is taken from the United States.";
 export const payByOccupation32 =
-  "The country's pay for the group farming (0.71 times the average) is kept; how far this occupation lies above or below its group is taken from the United States.";
+  "The country's pay for the group farming (0.70 times the average) is kept; how far this occupation lies above or below its group is taken from the United States.";
 export const payByOccupation33 =
-  "The country's pay for the group farming (0.73 times the average) is kept; how far this occupation lies above or below its group is taken from the United States.";
+  "The country's pay for the group farming (0.71 times the average) is kept; how far this occupation lies above or below its group is taken from the United States.";
 export const payByOccupation34 =
-  "The country's pay for the group farming (0.74 times the average) is kept; how far this occupation lies above or below its group is taken from the United States.";
+  "The country's pay for the group farming (0.73 times the average) is kept; how far this occupation lies above or below its group is taken from the United States.";
 export const payByOccupation35 =
-  "The country's pay for the group farming (0.75 times the average) is kept; how far this occupation lies above or below its group is taken from the United States.";
+  "The country's pay for the group farming (0.74 times the average) is kept; how far this occupation lies above or below its group is taken from the United States.";
 export const payByOccupation36 =
-  "The country's pay for the group farming (0.77 times the average) is kept; how far this occupation lies above or below its group is taken from the United States.";
+  "The country's pay for the group farming (0.75 times the average) is kept; how far this occupation lies above or below its group is taken from the United States.";
 export const payByOccupation37 =
-  "The country's pay for the group farming (0.78 times the average) is kept; how far this occupation lies above or below its group is taken from the United States.";
+  "The country's pay for the group farming (0.77 times the average) is kept; how far this occupation lies above or below its group is taken from the United States.";
 export const payByOccupation38 =
-  "The country's pay for the group farming (1.00 times the average) is kept; how far this occupation lies above or below its group is taken from the United States.";
+  "The country's pay for the group farming (0.78 times the average) is kept; how far this occupation lies above or below its group is taken from the United States.";
 export const payByOccupation39 =
-  "The country's pay for the group knowledge (1.16 times the average) is kept; how far this occupation lies above or below its group is taken from the United States.";
+  "The country's pay for the group farming (1.00 times the average) is kept; how far this occupation lies above or below its group is taken from the United States.";
 export const payByOccupation40 =
-  "The country's pay for the group knowledge (1.17 times the average) is kept; how far this occupation lies above or below its group is taken from the United States.";
+  "The country's pay for the group knowledge (1.16 times the average) is kept; how far this occupation lies above or below its group is taken from the United States.";
 export const payByOccupation41 =
-  "The country's pay for the group knowledge (1.18 times the average) is kept; how far this occupation lies above or below its group is taken from the United States.";
+  "The country's pay for the group knowledge (1.17 times the average) is kept; how far this occupation lies above or below its group is taken from the United States.";
 export const payByOccupation42 =
-  "The country's pay for the group knowledge (1.23 times the average) is kept; how far this occupation lies above or below its group is taken from the United States.";
+  "The country's pay for the group knowledge (1.18 times the average) is kept; how far this occupation lies above or below its group is taken from the United States.";
 export const payByOccupation43 =
-  "The country's pay for the group office (0.84 times the average) is kept; how far this occupation lies above or below its group is taken from the United States.";
+  "The country's pay for the group knowledge (1.23 times the average) is kept; how far this occupation lies above or below its group is taken from the United States.";
 export const payByOccupation44 =
-  "The country's pay for the group office (0.85 times the average) is kept; how far this occupation lies above or below its group is taken from the United States.";
+  "The country's pay for the group office (0.84 times the average) is kept; how far this occupation lies above or below its group is taken from the United States.";
 export const payByOccupation45 =
-  "The country's pay for the group office (0.87 times the average) is kept; how far this occupation lies above or below its group is taken from the United States.";
+  "The country's pay for the group office (0.85 times the average) is kept; how far this occupation lies above or below its group is taken from the United States.";
 export const payByOccupation46 =
-  "The country's pay for the group office (0.90 times the average) is kept; how far this occupation lies above or below its group is taken from the United States.";
+  "The country's pay for the group office (0.87 times the average) is kept; how far this occupation lies above or below its group is taken from the United States.";
 export const payByOccupation47 =
   "The country's pay for the group office (0.96 times the average) is kept; how far this occupation lies above or below its group is taken from the United States.";
 export const payByOccupation48 =
   "The country's pay for the group office (1.17 times the average) is kept; how far this occupation lies above or below its group is taken from the United States.";
 export const payByOccupation49 =
-  "The country's pay for the group services (0.64 times the average) is kept; how far this occupation lies above or below its group is taken from the United States.";
+  "The country's pay for the group services (0.63 times the average) is kept; how far this occupation lies above or below its group is taken from the United States.";
 export const payByOccupation50 =
-  "The country's pay for the group services (0.65 times the average) is kept; how far this occupation lies above or below its group is taken from the United States.";
+  "The country's pay for the group services (0.64 times the average) is kept; how far this occupation lies above or below its group is taken from the United States.";
 export const payByOccupation51 =
-  "The country's pay for the group services (0.66 times the average) is kept; how far this occupation lies above or below its group is taken from the United States.";
+  "The country's pay for the group services (0.65 times the average) is kept; how far this occupation lies above or below its group is taken from the United States.";
 export const payByOccupation52 =
-  "The country's pay for the group services (0.68 times the average) is kept; how far this occupation lies above or below its group is taken from the United States.";
+  "The country's pay for the group services (0.66 times the average) is kept; how far this occupation lies above or below its group is taken from the United States.";
 export const payByOccupation53 =
-  "The country's pay for the group services (0.70 times the average) is kept; how far this occupation lies above or below its group is taken from the United States.";
+  "The country's pay for the group services (0.68 times the average) is kept; how far this occupation lies above or below its group is taken from the United States.";
 export const payByOccupation54 =
-  "The country's pay for the group services (0.74 times the average) is kept; how far this occupation lies above or below its group is taken from the United States.";
+  "The country's pay for the group services (0.69 times the average) is kept; how far this occupation lies above or below its group is taken from the United States.";
 export const payByOccupation55 =
-  "The country's pay for the group services (0.76 times the average) is kept; how far this occupation lies above or below its group is taken from the United States.";
+  "The country's pay for the group services (0.70 times the average) is kept; how far this occupation lies above or below its group is taken from the United States.";
 export const payByOccupation56 =
-  "The country's pay for the group services (0.81 times the average) is kept; how far this occupation lies above or below its group is taken from the United States.";
+  "The country's pay for the group services (0.74 times the average) is kept; how far this occupation lies above or below its group is taken from the United States.";
 export const payByOccupation57 =
-  "The country's pay for the group services (0.87 times the average) is kept; how far this occupation lies above or below its group is taken from the United States.";
+  "The country's pay for the group services (0.76 times the average) is kept; how far this occupation lies above or below its group is taken from the United States.";
 export const payByOccupation58 =
-  "The country's pay for the group trades (0.69 times the average) is kept; how far this occupation lies above or below its group is taken from the United States.";
+  "The country's pay for the group services (0.81 times the average) is kept; how far this occupation lies above or below its group is taken from the United States.";
 export const payByOccupation59 =
-  "The country's pay for the group trades (0.72 times the average) is kept; how far this occupation lies above or below its group is taken from the United States.";
+  "The country's pay for the group services (0.87 times the average) is kept; how far this occupation lies above or below its group is taken from the United States.";
 export const payByOccupation60 =
-  "The country's pay for the group trades (0.73 times the average) is kept; how far this occupation lies above or below its group is taken from the United States.";
+  "The country's pay for the group trades (0.69 times the average) is kept; how far this occupation lies above or below its group is taken from the United States.";
 export const payByOccupation61 =
-  "The country's pay for the group trades (0.75 times the average) is kept; how far this occupation lies above or below its group is taken from the United States.";
+  "The country's pay for the group trades (0.72 times the average) is kept; how far this occupation lies above or below its group is taken from the United States.";
 export const payByOccupation62 =
-  "The country's pay for the group trades (0.76 times the average) is kept; how far this occupation lies above or below its group is taken from the United States.";
+  "The country's pay for the group trades (0.73 times the average) is kept; how far this occupation lies above or below its group is taken from the United States.";
 export const payByOccupation63 =
-  "The country's pay for the group trades (0.78 times the average) is kept; how far this occupation lies above or below its group is taken from the United States.";
+  "The country's pay for the group trades (0.75 times the average) is kept; how far this occupation lies above or below its group is taken from the United States.";
 export const payByOccupation64 =
-  "The country's pay for the group trades (0.80 times the average) is kept; how far this occupation lies above or below its group is taken from the United States.";
+  "The country's pay for the group trades (0.76 times the average) is kept; how far this occupation lies above or below its group is taken from the United States.";
 export const payByOccupation65 =
-  "The country's pay for the group trades (0.82 times the average) is kept; how far this occupation lies above or below its group is taken from the United States.";
+  "The country's pay for the group trades (0.78 times the average) is kept; how far this occupation lies above or below its group is taken from the United States.";
 export const payByOccupation66 =
-  "The country's pay for the group trades (0.84 times the average) is kept; how far this occupation lies above or below its group is taken from the United States.";
+  "The country's pay for the group trades (0.80 times the average) is kept; how far this occupation lies above or below its group is taken from the United States.";
 export const payByOccupation67 =
-  "The country's pay for the group trades (0.85 times the average) is kept; how far this occupation lies above or below its group is taken from the United States.";
+  "The country's pay for the group trades (0.82 times the average) is kept; how far this occupation lies above or below its group is taken from the United States.";
 export const payByOccupation68 =
-  "The country's pay for the group trades (0.91 times the average) is kept; how far this occupation lies above or below its group is taken from the United States.";
+  "The country's pay for the group trades (0.83 times the average) is kept; how far this occupation lies above or below its group is taken from the United States.";
 export const payByOccupation69 =
+  "The country's pay for the group trades (0.84 times the average) is kept; how far this occupation lies above or below its group is taken from the United States.";
+export const payByOccupation70 =
+  "The country's pay for the group trades (0.85 times the average) is kept; how far this occupation lies above or below its group is taken from the United States.";
+export const payByOccupation71 =
+  "The country's pay for the group trades (0.91 times the average) is kept; how far this occupation lies above or below its group is taken from the United States.";
+export const payByOccupation72 =
   "The country's pay for the group trades (0.96 times the average) is kept; how far this occupation lies above or below its group is taken from the United States.";
 export const incomeSourceByGroup =
   "Sources of income of the income band whose level equals the group's pay (0.42 times the average). Band figures: estimated for this country.";
@@ -1810,56 +1816,50 @@ export const incomeSourceByGroup74 =
 export const incomeSourceByGroup75 =
   "Sources of income of the income band whose level equals the group's pay (1.31 times the average). Band figures: estimated for this country.";
 export const incomeSourceByGroup76 =
-  "Sources of income of the income band whose level equals the group's pay (1.33 times the average). Band figures: estimated for this country.";
-export const incomeSourceByGroup77 =
   "Sources of income of the income band whose level equals the group's pay (1.34 times the average). Band figures: estimated for this country.";
-export const incomeSourceByGroup78 =
+export const incomeSourceByGroup77 =
   "Sources of income of the income band whose level equals the group's pay (1.35 times the average). Band figures: estimated for this country.";
-export const incomeSourceByGroup79 =
+export const incomeSourceByGroup78 =
   "Sources of income of the income band whose level equals the group's pay (1.36 times the average). Band figures: estimated for this country.";
-export const incomeSourceByGroup80 =
+export const incomeSourceByGroup79 =
   "Sources of income of the income band whose level equals the group's pay (1.38 times the average). Band figures: estimated for this country.";
-export const incomeSourceByGroup81 =
+export const incomeSourceByGroup80 =
   "Sources of income of the income band whose level equals the group's pay (1.39 times the average). Band figures: estimated for this country.";
-export const incomeSourceByGroup82 =
+export const incomeSourceByGroup81 =
   "Sources of income of the income band whose level equals the group's pay (1.40 times the average). Band figures: estimated for this country.";
-export const incomeSourceByGroup83 =
+export const incomeSourceByGroup82 =
   "Sources of income of the income band whose level equals the group's pay (1.42 times the average). Band figures: estimated for this country.";
-export const incomeSourceByGroup84 =
+export const incomeSourceByGroup83 =
   "Sources of income of the income band whose level equals the group's pay (1.45 times the average). Band figures: estimated for this country.";
-export const incomeSourceByGroup85 =
+export const incomeSourceByGroup84 =
   "Sources of income of the income band whose level equals the group's pay (1.46 times the average). Band figures: estimated for this country.";
-export const incomeSourceByGroup86 =
+export const incomeSourceByGroup85 =
   "Sources of income of the income band whose level equals the group's pay (1.47 times the average). Band figures: estimated for this country.";
-export const incomeSourceByGroup87 =
+export const incomeSourceByGroup86 =
   "Sources of income of the income band whose level equals the group's pay (1.48 times the average). Band figures: estimated for this country.";
-export const incomeSourceByGroup88 =
+export const incomeSourceByGroup87 =
   "Sources of income of the income band whose level equals the group's pay (1.49 times the average). Band figures: estimated for this country.";
-export const incomeSourceByGroup89 =
+export const incomeSourceByGroup88 =
   "Sources of income of the income band whose level equals the group's pay (1.50 times the average). Band figures: estimated for this country.";
-export const incomeSourceByGroup90 =
+export const incomeSourceByGroup89 =
   "Sources of income of the income band whose level equals the group's pay (1.51 times the average). Band figures: estimated for this country.";
-export const incomeSourceByGroup91 =
+export const incomeSourceByGroup90 =
   "Sources of income of the income band whose level equals the group's pay (1.53 times the average). Band figures: estimated for this country.";
-export const incomeSourceByGroup92 =
+export const incomeSourceByGroup91 =
   "Sources of income of the income band whose level equals the group's pay (1.65 times the average). Band figures: estimated for this country.";
-export const incomeSourceByGroup93 =
+export const incomeSourceByGroup92 =
   "Sources of income of the income band whose level equals the group's pay (1.66 times the average). Band figures: estimated for this country.";
-export const incomeSourceByGroup94 =
+export const incomeSourceByGroup93 =
   "Sources of income of the income band whose level equals the group's pay (1.67 times the average). Band figures: estimated for this country.";
-export const incomeSourceByGroup95 =
+export const incomeSourceByGroup94 =
   "Sources of income of the income band whose level equals the group's pay (1.73 times the average). Band figures: estimated for this country.";
-export const incomeSourceByGroup96 =
+export const incomeSourceByGroup95 =
   "Sources of income of the income band whose level equals the group's pay (1.74 times the average). Band figures: estimated for this country.";
-export const incomeSourceByGroup97 =
-  "Sources of income of the income band whose level equals the group's pay (1.75 times the average). Band figures: estimated for this country.";
-export const incomeSourceByGroup98 =
+export const incomeSourceByGroup96 =
   "Sources of income of the income band whose level equals the group's pay (1.81 times the average). Band figures: estimated for this country.";
-export const incomeSourceByGroup99 =
+export const incomeSourceByGroup97 =
   "Sources of income of the income band whose level equals the group's pay (1.85 times the average). Band figures: estimated for this country.";
-export const incomeSourceByGroup100 =
-  "Sources of income of the income band whose level equals the group's pay (1.97 times the average). Band figures: estimated for this country.";
-export const incomeSourceByGroup101 =
+export const incomeSourceByGroup98 =
   "Sources of income of the income band whose level equals the group's pay (2.36 times the average). Band figures: estimated for this country.";
 export const spendingRatioByBand =
   'No survey by income band read for a low income country; the upper-middle income median stands in';

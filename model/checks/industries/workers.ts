@@ -987,6 +987,33 @@ export const workers: readonly Check[] = [
       },
     }),
   check(
+    'range',
+    'no_second_source',
+    'researcher-1',
+    '2026-12-31',
+    '31.1% of the branch works in wholesale. In 42 rich countries with a survey that counts both, eight of ten have 15% to 34%',
+  )
+    .own()
+    .of({ JPN: 'wholesale retail' }),
+  check(
+    'range',
+    'no_second_source',
+    'researcher-1',
+    '2026-12-31',
+    '34.5% of the branch works in insurance. In 41 rich countries with a survey that counts both, eight of ten have 12% to 27%, so Japan is outside of that',
+  )
+    .own()
+    .of({ JPN: 'banking insurance' }),
+  check(
+    'range',
+    'no_second_source',
+    'researcher-1',
+    '2026-12-31',
+    '14.2% of the branch works in law and accounting. In 42 rich countries with a survey that counts both, eight of ten have 18% to 50%, so Japan is outside of that',
+  )
+    .own()
+    .of({ JPN: 'legal_account prof_other' }),
+  check(
     'total',
     'agrees',
     'researcher-3',
@@ -1121,7 +1148,7 @@ export const workers: readonly Check[] = [
   ).with(['off'], { WLD: [0] }),
   check('total', 'agrees', 'researcher-3', '2026-12-30', 'sector shares add up to 1')
     .own()
-    .with(['off'], { WLD: [0.000044] }),
+    .with(['off'], { WLD: [0.000102] }),
   check(
     'range',
     'no_second_source',

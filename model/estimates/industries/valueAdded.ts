@@ -251,16 +251,6 @@ const columns14 = [
   'mfg_elec_veh',
   'hotels',
   'food_service',
-  'legal_account',
-  'prof_other',
-] as const;
-const columns15 = [
-  'transport',
-  'logistics',
-  'hotels',
-  'food_service',
-  'legal_account',
-  'prof_other',
 ] as const;
 const listUndataAccounts = guesses(
   'of GDP',
@@ -304,15 +294,48 @@ const listOecdSupplyUse = guesses(
   'OECD DF_USEVA_T1600 (supply-and-use tables), B1G at basic prices, activities A03 A02 A01 B C23 C26 C17 C18 C29 C20 C22 C21 C33 C30 C27 C28 C24 C19 C25 C16 C31_32 C13T15 C10T12 D E36 E37T39 F G47 G45 G46 H52 H50 H51 H49 H53 I J58 J61 J59_60 J62_63 K66 K65 K64 L68B L68A M72 M73 M71 M74_75 M69_70 N79 N78 N77 N80T82 O P Q86 Q87_88 R93 R90T92 S94 S95 S96 T U, over GDP from DF_TABLE1_OUTPUT',
   { error: noneKnown, note: note.sectorValueAdded3, method: method.sectorSplit },
 );
+const listOecdSupplyUseLawFirms = guesses(
+  'of GDP',
+  from.oecdSupplyUse,
+  'OECD DF_USEVA_T1600 (supply-and-use tables), B1G at basic prices, activities A03 A02 A01 B C23 C26 C17 C18 C29 C20 C22 C21 C33 C30 C27 C28 C24 C19 C25 C16 C31_32 C13T15 C10T12 D E36 E37T39 F G47 G45 G46 H52 H50 H51 H49 H53 I J58 J61 J59_60 J62_63 K66 K65 K64 L68B L68A M72 M73 M71 M74_75 M69_70 N79 N78 N77 N80T82 O P Q86 Q87_88 R93 R90T92 S94 S95 S96 T U, over GDP from DF_TABLE1_OUTPUT',
+  {
+    error: noneKnown,
+    note: words(
+      'Law and accounting, head offices and consulting together are 1.6168% of GDP. Law and accounting get 49.3% of that, their part of the value added of the two in the business statistics in ',
+      {
+        legal_account: '2023',
+        prof_other:
+          '2023. The rest of it is here, with engineers, researchers, advertising and others',
+      },
+    ),
+    method: method.lawFirms,
+  },
+);
 const listEurostatNama = guesses(
+  'of GDP',
+  from.eurostatNama,
+  'Eurostat nama_10_a64 (B1G, current prices) over nama_10_gdp (B1GQ): NACE I',
+  { error: noneKnown, note: note.sectorValueAdded, method: method.sectorSplit },
+);
+const listEurostatNamaLawFirms = guesses(
   'of GDP',
   from.eurostatNama,
   words('Eurostat nama_10_a64 (B1G, current prices) over nama_10_gdp (B1GQ): NACE ', {
     legal_account: 'M69_M70',
     prof_other: 'M71 + M72 + M73 + M74_M75 + part of M69_M70',
-    rest: 'I',
   }),
-  { error: noneKnown, note: note.sectorValueAdded, method: method.sectorSplit },
+  {
+    error: noneKnown,
+    note: words(
+      'Law and accounting, head offices and consulting together are 2.6958% of GDP. Law and accounting get 63.0% of that, their part of the value added of the two in the business statistics in ',
+      {
+        legal_account: '2024',
+        prof_other:
+          '2024. The rest of it is here, with engineers, researchers, advertising and others',
+      },
+    ),
+    method: method.lawFirms,
+  },
 );
 const listUnAmaBranches = guesses(
   'of GDP',
@@ -439,9 +462,9 @@ export const valueAdded = {
       ),
     },
   ),
-  ALB: listOecdSupplyUse.of(
-    { hotels: 0.011396, food_service: 0.038217, legal_account: 0.013041, prof_other: 0.018053 },
-    2024,
+  ALB: joined(
+    listOecdSupplyUse.of({ hotels: 0.011396, food_service: 0.038217 }, 2024),
+    listOecdSupplyUseLawFirms.of({ legal_account: 0.0079708, prof_other: 0.023123 }, 2024),
   ),
   ARE: listUndataAccounts.of(
     row(columns)([
@@ -520,9 +543,9 @@ export const valueAdded = {
       at: 'OECD DF_USEVA_T1600 (supply-and-use tables), B1G at basic prices, activities A03 A02 A01 B07 B05 B06 B08 B09 C D E36 E37T39 F42 F43 F41 G46 G45 G47 H49 H50 H53 H51 H52 I55 I56 J63 J62 J60 J58 J59 J61 K65 K64 K66 L68B L68A M N O P Q86 Q87_88 R S, over GDP from DF_TABLE1_OUTPUT',
     },
   ),
-  AUT: listEurostatNama.of(
-    { hotels: 0.013738, food_service: 0.02591, legal_account: 0.0066152, prof_other: 0.04465 },
-    2025,
+  AUT: joined(
+    listEurostatNama.of({ hotels: 0.013738, food_service: 0.02591 }, 2025),
+    listEurostatNamaLawFirms.of({ legal_account: 0.016975, prof_other: 0.03429 }, 2025),
   ),
   AZE: listUnAmaBranches.of(
     row(columns5)([
@@ -553,9 +576,18 @@ export const valueAdded = {
       }),
     },
   ),
-  BEL: listEurostatNama.of(
-    { hotels: 0.0028294, food_service: 0.015532, legal_account: 0.01796, prof_other: 0.077519 },
-    2024,
+  BEL: joined(
+    listEurostatNama.of({ hotels: 0.0028294, food_service: 0.015532 }, 2024),
+    listEurostatNamaLawFirms.of({ legal_account: 0.024038, prof_other: 0.071441 }, 2024, {
+      note: words(
+        'Law and accounting, head offices and consulting together are 7.2946% of GDP. Law and accounting get 33.0% of that, their part of the value added of the two in the business statistics in ',
+        {
+          legal_account: '2024',
+          prof_other:
+            '2024. The rest of it is here, with engineers, researchers, advertising and others',
+        },
+      ),
+    }),
   ),
   BEN: listUndataAccounts.of(
     row(columns3)([
@@ -1132,17 +1164,44 @@ export const valueAdded = {
       }),
     },
   ),
-  CYP: listEurostatNama.of(
-    { hotels: 0.023477, food_service: 0.033641, legal_account: 0.023369, prof_other: 0.043935 },
-    2024,
+  CYP: joined(
+    listEurostatNama.of({ hotels: 0.023477, food_service: 0.033641 }, 2024),
+    listEurostatNamaLawFirms.of({ legal_account: 0.028191, prof_other: 0.039113 }, 2024, {
+      note: words(
+        'Law and accounting, head offices and consulting together are 4.7790% of GDP. Law and accounting get 59.0% of that, their part of the value added of the two in the business statistics in ',
+        {
+          legal_account: '2024',
+          prof_other:
+            '2024. The rest of it is here, with engineers, researchers, advertising and others',
+        },
+      ),
+    }),
   ),
-  CZE: listEurostatNama.of(
-    { hotels: 0.0045731, food_service: 0.012903, legal_account: 0.005053, prof_other: 0.043484 },
-    2025,
+  CZE: joined(
+    listEurostatNama.of({ hotels: 0.0045731, food_service: 0.012903 }, 2025),
+    listEurostatNamaLawFirms.of({ legal_account: 0.0093026, prof_other: 0.039234 }, 2025, {
+      note: words(
+        'Law and accounting, head offices and consulting together are 1.5782% of GDP. Law and accounting get 58.9% of that, their part of the value added of the two in the business statistics in ',
+        {
+          legal_account: '2024',
+          prof_other:
+            '2024. The rest of it is here, with engineers, researchers, advertising and others',
+        },
+      ),
+    }),
   ),
-  DEU: listEurostatNama.of(
-    { hotels: 0.003612, food_service: 0.012407, legal_account: 0.0088936, prof_other: 0.054106 },
-    2024,
+  DEU: joined(
+    listEurostatNama.of({ hotels: 0.003612, food_service: 0.012407 }, 2024),
+    listEurostatNamaLawFirms.of({ legal_account: 0.017892, prof_other: 0.045108 }, 2024, {
+      note: words(
+        'Law and accounting, head offices and consulting together are 3.1086% of GDP. Law and accounting get 57.6% of that, their part of the value added of the two in the business statistics in ',
+        {
+          legal_account: '2024',
+          prof_other:
+            '2024. The rest of it is here, with engineers, researchers, advertising and others',
+        },
+      ),
+    }),
   ),
   DJI: listUnAmaBranches.of(
     row(columns5)([
@@ -1165,9 +1224,18 @@ export const valueAdded = {
       }),
     },
   ),
-  DNK: listEurostatNama.of(
-    { hotels: 0.002657, food_service: 0.011224, legal_account: 0.0047856, prof_other: 0.057397 },
-    2025,
+  DNK: joined(
+    listEurostatNama.of({ hotels: 0.002657, food_service: 0.011224 }, 2025),
+    listEurostatNamaLawFirms.of({ legal_account: 0.011332, prof_other: 0.050851 }, 2025, {
+      note: words(
+        'Law and accounting, head offices and consulting together are 2.3719% of GDP. Law and accounting get 47.8% of that, their part of the value added of the two in the business statistics in ',
+        {
+          legal_account: '2024',
+          prof_other:
+            '2024. The rest of it is here, with engineers, researchers, advertising and others',
+        },
+      ),
+    }),
   ),
   DOM: listUndataAccounts.of(
     row(columns)([
@@ -1273,13 +1341,31 @@ export const valueAdded = {
     ]),
     2022,
   ),
-  ESP: listEurostatNama.of(
-    { hotels: 0.01544, food_service: 0.044161, legal_account: 0.0069857, prof_other: 0.043045 },
-    2024,
+  ESP: joined(
+    listEurostatNama.of({ hotels: 0.01544, food_service: 0.044161 }, 2024),
+    listEurostatNamaLawFirms.of({ legal_account: 0.01272, prof_other: 0.037311 }, 2024, {
+      note: words(
+        'Law and accounting, head offices and consulting together are 2.3651% of GDP. Law and accounting get 53.8% of that, their part of the value added of the two in the business statistics in ',
+        {
+          legal_account: '2024',
+          prof_other:
+            '2024. The rest of it is here, with engineers, researchers, advertising and others',
+        },
+      ),
+    }),
   ),
-  EST: listEurostatNama.of(
-    { hotels: 0.0039616, food_service: 0.012566, legal_account: 0.0067597, prof_other: 0.049088 },
-    2025,
+  EST: joined(
+    listEurostatNama.of({ hotels: 0.0039616, food_service: 0.012566 }, 2025),
+    listEurostatNamaLawFirms.of({ legal_account: 0.011489, prof_other: 0.044359 }, 2025, {
+      note: words(
+        'Law and accounting, head offices and consulting together are 2.4824% of GDP. Law and accounting get 46.3% of that, their part of the value added of the two in the business statistics in ',
+        {
+          legal_account: '2024',
+          prof_other:
+            '2024. The rest of it is here, with engineers, researchers, advertising and others',
+        },
+      ),
+    }),
   ),
   ETH: listUnAmaBranches.of(
     row(columns5)([
@@ -1303,9 +1389,18 @@ export const valueAdded = {
       }),
     },
   ),
-  FIN: listEurostatNama.of(
-    { hotels: 0.0024201, food_service: 0.012975, legal_account: 0.0032614, prof_other: 0.043801 },
-    2025,
+  FIN: joined(
+    listEurostatNama.of({ hotels: 0.0024201, food_service: 0.012975 }, 2025),
+    listEurostatNamaLawFirms.of({ legal_account: 0.0097572, prof_other: 0.037305 }, 2025, {
+      note: words(
+        'Law and accounting, head offices and consulting together are 1.7986% of GDP. Law and accounting get 54.2% of that, their part of the value added of the two in the business statistics in ',
+        {
+          legal_account: '2024',
+          prof_other:
+            '2024. The rest of it is here, with engineers, researchers, advertising and others',
+        },
+      ),
+    }),
   ),
   FJI: listUndataAccounts.of(
     row(columns3)([
@@ -1331,9 +1426,18 @@ export const valueAdded = {
       ),
     },
   ),
-  FRA: listEurostatNama.of(
-    { hotels: 0.0052225, food_service: 0.01819, legal_account: 0.0076087, prof_other: 0.06733 },
-    2024,
+  FRA: joined(
+    listEurostatNama.of({ hotels: 0.0052225, food_service: 0.01819 }, 2024),
+    listEurostatNamaLawFirms.of({ legal_account: 0.020072, prof_other: 0.054867 }, 2024, {
+      note: words(
+        'Law and accounting, head offices and consulting together are 3.5833% of GDP. Law and accounting get 56.0% of that, their part of the value added of the two in the business statistics in ',
+        {
+          legal_account: '2024',
+          prof_other:
+            '2024. The rest of it is here, with engineers, researchers, advertising and others',
+        },
+      ),
+    }),
   ),
   GAB: listUnAmaBranches.of(
     row(columns5)([
@@ -1356,19 +1460,37 @@ export const valueAdded = {
       }),
     },
   ),
-  GBR: listOecdSupplyUse.of(
-    { hotels: 0.005005, food_service: 0.020303, legal_account: 0.025383, prof_other: 0.052813 },
-    2024,
-    {
+  GBR: joined(
+    listOecdSupplyUse.of({ hotels: 0.005005, food_service: 0.020303 }, 2024, {
       at: 'OECD DF_USEVA_T1600 (supply-and-use tables), B1G at basic prices, activities A02 A03 A01 B C27 C23 C17 C30 C26 C33 C16 C29 C21 C25 C19 C22 C24 C20 C18 C28 C31_32 C10T12 C13T15 D E36 E37T39 F G46 G47 G45 H53 H49 H52 H51 H50 I J58 J61 J59_60 J62_63 K65 K64 K66 L68B L68A M71 M72 M73 M69_70 M74_75 N77 N78 N79 N80T82 O P Q86 Q87_88 R93 R90T92 S96 S94 S95 T U, over GDP from DF_TABLE1_OUTPUT',
-    },
+    }),
+    listOecdSupplyUseLawFirms.of({ legal_account: 0.020067, prof_other: 0.058129 }, 2024, {
+      at: 'OECD DF_USEVA_T1600 (supply-and-use tables), B1G at basic prices, activities A02 A03 A01 B C27 C23 C17 C30 C26 C33 C16 C29 C21 C25 C19 C22 C24 C20 C18 C28 C31_32 C10T12 C13T15 D E36 E37T39 F G46 G47 G45 H53 H49 H52 H51 H50 I J58 J61 J59_60 J62_63 K65 K64 K66 L68B L68A M71 M72 M73 M69_70 M74_75 N77 N78 N79 N80T82 O P Q86 Q87_88 R93 R90T92 S96 S94 S95 T U, over GDP from DF_TABLE1_OUTPUT',
+      note: words(
+        'Law and accounting, head offices and consulting together are 4.0365% of GDP. Law and accounting get 49.7% of that, their part of the people at work in the two in ',
+        {
+          legal_account: '2025',
+          prof_other:
+            '2025. The rest of it is here, with engineers, researchers, advertising and others',
+        },
+      ),
+    }),
   ),
-  GEO: listOecdSupplyUse.of(
-    { hotels: 0.011417, food_service: 0.021856, legal_account: 0.0044762, prof_other: 0.015416 },
-    2023,
-    {
+  GEO: joined(
+    listOecdSupplyUse.of({ hotels: 0.011417, food_service: 0.021856 }, 2023, {
       at: 'OECD DF_USEVA_T1600 (supply-and-use tables), B1G at basic prices, activities A01 A03 A02 B C27 C25 C19 C23 C28 C33 C26 C17 C16 C22 C20 C29 C21 C24 C18 C30 C31_32 C10T12 C13T15 D E36 E37T39 F G47 G45 G46 H50 H52 H49 H51 H53 I J61 J58 J62_63 J59_60 K65 K66 K64 L M73 M71 M72 M69_70 M74_75 N78 N79 N77 N80T82 O P Q86 Q87_88 R93 R90T92 S94 S95 S96 T, over GDP from DF_TABLE1_OUTPUT',
-    },
+    }),
+    listOecdSupplyUseLawFirms.of({ legal_account: 0.005414, prof_other: 0.014478 }, 2023, {
+      at: 'OECD DF_USEVA_T1600 (supply-and-use tables), B1G at basic prices, activities A01 A03 A02 B C27 C25 C19 C23 C28 C33 C26 C17 C16 C22 C20 C29 C21 C24 C18 C30 C31_32 C10T12 C13T15 D E36 E37T39 F G47 G45 G46 H50 H52 H49 H51 H53 I J61 J58 J62_63 J59_60 K65 K66 K64 L M73 M71 M72 M69_70 M74_75 N78 N79 N77 N80T82 O P Q86 Q87_88 R93 R90T92 S94 S95 S96 T, over GDP from DF_TABLE1_OUTPUT',
+      note: words(
+        'Law and accounting, head offices and consulting together are 0.61804% of GDP. Law and accounting get 87.6% of that, their part of the people at work in the two in ',
+        {
+          legal_account: '2025',
+          prof_other:
+            '2025. The rest of it is here, with engineers, researchers, advertising and others',
+        },
+      ),
+    }),
   ),
   GHA: listUndataAccounts.of(
     row(columns)([
@@ -1479,9 +1601,18 @@ export const valueAdded = {
       }),
     },
   ),
-  GRC: listEurostatNama.of(
-    { hotels: 0.018932, food_service: 0.048847, legal_account: 0.0068555, prof_other: 0.031103 },
-    2025,
+  GRC: joined(
+    listEurostatNama.of({ hotels: 0.018932, food_service: 0.048847 }, 2025),
+    listEurostatNamaLawFirms.of({ legal_account: 0.0081172, prof_other: 0.029841 }, 2025, {
+      note: words(
+        'Law and accounting, head offices and consulting together are 1.7723% of GDP. Law and accounting get 45.8% of that, their part of the value added of the two in the business statistics in ',
+        {
+          legal_account: '2024',
+          prof_other:
+            '2024. The rest of it is here, with engineers, researchers, advertising and others',
+        },
+      ),
+    }),
   ),
   GTM: listUndataAccounts.of(
     row(columns3)([
@@ -1589,9 +1720,18 @@ export const valueAdded = {
       }),
     },
   ),
-  HRV: listEurostatNama.of(
-    { hotels: 0.018371, food_service: 0.041465, legal_account: 0.0047925, prof_other: 0.040344 },
-    2025,
+  HRV: joined(
+    listEurostatNama.of({ hotels: 0.018371, food_service: 0.041465 }, 2025),
+    listEurostatNamaLawFirms.of({ legal_account: 0.009828, prof_other: 0.035308 }, 2025, {
+      note: words(
+        'Law and accounting, head offices and consulting together are 1.5927% of GDP. Law and accounting get 61.7% of that, their part of the value added of the two in the business statistics in ',
+        {
+          legal_account: '2024',
+          prof_other:
+            '2024. The rest of it is here, with engineers, researchers, advertising and others',
+        },
+      ),
+    }),
   ),
   HTI: listUndataAccounts.of(
     row(columns3)([
@@ -1617,9 +1757,18 @@ export const valueAdded = {
       ),
     },
   ),
-  HUN: listEurostatNama.of(
-    { hotels: 0.0046032, food_service: 0.016264, legal_account: 0.0080876, prof_other: 0.0461 },
-    2025,
+  HUN: joined(
+    listEurostatNama.of({ hotels: 0.0046032, food_service: 0.016264 }, 2025),
+    listEurostatNamaLawFirms.of({ legal_account: 0.012683, prof_other: 0.041505 }, 2025, {
+      note: words(
+        'Law and accounting, head offices and consulting together are 2.4631% of GDP. Law and accounting get 51.5% of that, their part of the value added of the two in the business statistics in ',
+        {
+          legal_account: '2024',
+          prof_other:
+            '2024. The rest of it is here, with engineers, researchers, advertising and others',
+        },
+      ),
+    }),
   ),
   IDN: listUndataAccounts.of(
     row(columns)([
@@ -1753,9 +1902,18 @@ export const valueAdded = {
       }),
     },
   ),
-  ISL: listEurostatNama.of(
-    { hotels: 0.011372, food_service: 0.023642, legal_account: 0.0028431, prof_other: 0.035122 },
-    2025,
+  ISL: joined(
+    listEurostatNama.of({ hotels: 0.011372, food_service: 0.023642 }, 2025),
+    listEurostatNamaLawFirms.of({ legal_account: 0.010201, prof_other: 0.027764 }, 2025, {
+      note: words(
+        'Law and accounting, head offices and consulting together are 1.4403% of GDP. Law and accounting get 70.8% of that, their part of the value added of the two in the business statistics in ',
+        {
+          legal_account: '2024',
+          prof_other:
+            '2024. The rest of it is here, with engineers, researchers, advertising and others',
+        },
+      ),
+    }),
   ),
   ISR: listUndataAccounts.of(
     row(columns13)([
@@ -1795,9 +1953,18 @@ export const valueAdded = {
       ),
     },
   ),
-  ITA: listEurostatNama.of(
-    { hotels: 0.0071707, food_service: 0.028255, legal_account: 0.012177, prof_other: 0.052233 },
-    2024,
+  ITA: joined(
+    listEurostatNama.of({ hotels: 0.0071707, food_service: 0.028255 }, 2024),
+    listEurostatNamaLawFirms.of({ legal_account: 0.018918, prof_other: 0.045492 }, 2024, {
+      note: words(
+        'Law and accounting, head offices and consulting together are 3.2055% of GDP. Law and accounting get 59.0% of that, their part of the value added of the two in the business statistics in ',
+        {
+          legal_account: '2024',
+          prof_other:
+            '2024. The rest of it is here, with engineers, researchers, advertising and others',
+        },
+      ),
+    }),
   ),
   JAM: listUndataAccounts.of(
     row(columns3)([
@@ -1832,8 +1999,8 @@ export const valueAdded = {
   ),
   JPN: listUndataAccounts.of(
     row(columns8)([
-      0.00053807, 0.02705, 0.021301, 0.046907, 0.048196, 0.04472, 0.026226, 0.050703, 0.080158,
-      0.02888, 0.012647, 0.0052331, 0.016549, 0.037556, 0.006245, 0.010318, 0.033739, 0.047502,
+      0.00053807, 0.02705, 0.021301, 0.046907, 0.048196, 0.04472, 0.026226, 0.073763, 0.056098,
+      0.029336, 0.012847, 0.0053157, 0.01681, 0.03164, 0.012161, 0.010318, 0.033739, 0.047502,
       0.048304, 0.028893, 0.047347, 0.02757, 0.020747, 0.023327,
     ]),
     2024,
@@ -2224,9 +2391,18 @@ export const valueAdded = {
       }),
     },
   ),
-  LVA: listEurostatNama.of(
-    { hotels: 0.0026547, food_service: 0.014636, legal_account: 0.0053225, prof_other: 0.037202 },
-    2024,
+  LVA: joined(
+    listEurostatNama.of({ hotels: 0.0026547, food_service: 0.014636 }, 2024),
+    listEurostatNamaLawFirms.of({ legal_account: 0.010578, prof_other: 0.031947 }, 2024, {
+      note: words(
+        'Law and accounting, head offices and consulting together are 1.8048% of GDP. Law and accounting get 58.6% of that, their part of the value added of the two in the business statistics in ',
+        {
+          legal_account: '2024',
+          prof_other:
+            '2024. The rest of it is here, with engineers, researchers, advertising and others',
+        },
+      ),
+    }),
   ),
   MAC: listUnAmaBranches.of(
     row(columns5)([
@@ -2377,12 +2553,21 @@ export const valueAdded = {
       }),
     },
   ),
-  MKD: listOecdSupplyUse.of(
-    { hotels: 0.0036859, food_service: 0.014076, legal_account: 0.010241, prof_other: 0.016969 },
-    2023,
-    {
+  MKD: joined(
+    listOecdSupplyUse.of({ hotels: 0.0036859, food_service: 0.014076 }, 2023, {
       at: 'OECD DF_USEVA_T1600 (supply-and-use tables), B1G at basic prices, activities A02 A01 A03 B C19 C22 C24 C30 C25 C29 C20 C17 C26 C28 C33 C21 C16 C23 C27 C18 C31_32 C10T12 C13T15 D E36 E37T39 F G45 G47 G46 H50 H49 H51 H53 H52 I J61 J58 J59_60 J62_63 K66 K64 K65 L68A L68B M71 M72 M73 M69_70 M74_75 N79 N77 N78 N80T82 O P Q86 Q87_88 R93 R90T92 S96 S95 S94 T U, over GDP from DF_TABLE1_OUTPUT',
-    },
+    }),
+    listOecdSupplyUseLawFirms.of({ legal_account: 0.0092345, prof_other: 0.017976 }, 2023, {
+      at: 'OECD DF_USEVA_T1600 (supply-and-use tables), B1G at basic prices, activities A02 A01 A03 B C19 C22 C24 C30 C25 C29 C20 C17 C26 C28 C33 C21 C16 C23 C27 C18 C31_32 C10T12 C13T15 D E36 E37T39 F G45 G47 G46 H50 H49 H51 H53 H52 I J61 J58 J59_60 J62_63 K66 K64 K65 L68A L68B M71 M72 M73 M69_70 M74_75 N79 N77 N78 N80T82 O P Q86 Q87_88 R93 R90T92 S96 S95 S94 T U, over GDP from DF_TABLE1_OUTPUT',
+      note: words(
+        'Law and accounting, head offices and consulting together are 1.2359% of GDP. Law and accounting get 74.7% of that, their part of the value added of the two in the business statistics in ',
+        {
+          legal_account: '2024',
+          prof_other:
+            '2024. The rest of it is here, with engineers, researchers, advertising and others',
+        },
+      ),
+    }),
   ),
   MLI: listUndataAccounts.of(
     row(columns)([
@@ -2802,18 +2987,38 @@ export const valueAdded = {
       }),
     },
   ),
-  NLD: listEurostatNama.of(
-    { hotels: 0.0035862, food_service: 0.014132, legal_account: 0.012224, prof_other: 0.06981 },
-    2025,
+  NLD: joined(
+    listEurostatNama.of({ hotels: 0.0035862, food_service: 0.014132 }, 2025),
+    listEurostatNamaLawFirms.of({ legal_account: 0.018685, prof_other: 0.063349 }, 2025, {
+      note: words(
+        'Law and accounting, head offices and consulting together are 5.3824% of GDP. Law and accounting get 34.7% of that, their part of the value added of the two in the business statistics in ',
+        {
+          legal_account: '2024',
+          prof_other:
+            '2024. The rest of it is here, with engineers, researchers, advertising and others',
+        },
+      ),
+    }),
   ),
-  NOR: listOecdSupplyUse.of(
-    row(columns14)([
-      0.014224, 0.0053902, 0.0053758, 0.022204, 0.0092149, 0.0029316, 0.0091439, 0.009739, 0.029935,
-    ]),
-    2023,
-    {
+  NOR: joined(
+    listOecdSupplyUse.of(
+      row(columns14)([0.014224, 0.0053902, 0.0053758, 0.022204, 0.0092149, 0.0029316, 0.0091439]),
+      2023,
+      {
+        at: 'OECD DF_USEVA_T1600 (supply-and-use tables), B1G at basic prices, activities A03 A02 A01 B C D E36 E37T39 F G45 G47 G46 H51 H49 H50 H53 H52 I J61 J58 J59_60 J62_63 K65 K64 K66 L68A L68B M72 M73 M71 M74_75 M69_70 N79 N77 N78 N80T82 O P Q86 Q87_88 R93 R90T92 S94 S96 S95 T U, over GDP from DF_TABLE1_OUTPUT',
+      },
+    ),
+    listOecdSupplyUseLawFirms.of({ legal_account: 0.007716, prof_other: 0.031958 }, 2023, {
       at: 'OECD DF_USEVA_T1600 (supply-and-use tables), B1G at basic prices, activities A03 A02 A01 B C D E36 E37T39 F G45 G47 G46 H51 H49 H50 H53 H52 I J61 J58 J59_60 J62_63 K65 K64 K66 L68A L68B M72 M73 M71 M74_75 M69_70 N79 N77 N78 N80T82 O P Q86 Q87_88 R93 R90T92 S94 S96 S95 T U, over GDP from DF_TABLE1_OUTPUT',
-    },
+      note: words(
+        'Law and accounting, head offices and consulting together are 1.3754% of GDP. Law and accounting get 56.1% of that, their part of the value added of the two in the business statistics in ',
+        {
+          legal_account: '2024',
+          prof_other:
+            '2024. The rest of it is here, with engineers, researchers, advertising and others',
+        },
+      ),
+    }),
   ),
   NPL: listUndataAccounts.of(
     row(columns3)([
@@ -2967,12 +3172,25 @@ export const valueAdded = {
       ),
     },
   ),
-  POL: listOecdSupplyUse.of(
-    row(columns15)([0.039137, 0.018997, 0.0037415, 0.010567, 0.018622, 0.028053]),
-    2022,
-    {
+  POL: joined(
+    listOecdSupplyUse.of(
+      { transport: 0.039137, logistics: 0.018997, hotels: 0.0037415, food_service: 0.010567 },
+      2022,
+      {
+        at: 'OECD DF_USEVA_T1600 (supply-and-use tables), B1G at basic prices, activities A01 A03 A02 B C28 C26 C33 C23 C24 C19 C18 C30 C25 C17 C21 C22 C29 C27 C20 C16 C31_32 C13T15 C10T12 D E36 E37T39 F G47 G45 G46 H I J58 J61 J62_63 J59_60 K65 K66 K64 L68B L68A M73 M72 M71 M74_75 M69_70 N77 N79 N78 N80T82 O P Q86 Q87_88 R93 R90T92 S95 S94 S96 T, over GDP from DF_TABLE1_OUTPUT',
+      },
+    ),
+    listOecdSupplyUseLawFirms.of({ legal_account: 0.013361, prof_other: 0.033314 }, 2022, {
       at: 'OECD DF_USEVA_T1600 (supply-and-use tables), B1G at basic prices, activities A01 A03 A02 B C28 C26 C33 C23 C24 C19 C18 C30 C25 C17 C21 C22 C29 C27 C20 C16 C31_32 C13T15 C10T12 D E36 E37T39 F G47 G45 G46 H I J58 J61 J62_63 J59_60 K65 K66 K64 L68B L68A M73 M72 M71 M74_75 M69_70 N77 N79 N78 N80T82 O P Q86 Q87_88 R93 R90T92 S95 S94 S96 T, over GDP from DF_TABLE1_OUTPUT',
-    },
+      note: words(
+        'Law and accounting, head offices and consulting together are 2.3705% of GDP. Law and accounting get 56.4% of that, their part of the value added of the two in the business statistics in ',
+        {
+          legal_account: '2024',
+          prof_other:
+            '2024. The rest of it is here, with engineers, researchers, advertising and others',
+        },
+      ),
+    }),
   ),
   PRI: listUnAmaBranches.of(
     row(columns5)([
@@ -2995,9 +3213,18 @@ export const valueAdded = {
       }),
     },
   ),
-  PRT: listEurostatNama.of(
-    { hotels: 0.015203, food_service: 0.039532, legal_account: 0.0098083, prof_other: 0.035707 },
-    2024,
+  PRT: joined(
+    listEurostatNama.of({ hotels: 0.015203, food_service: 0.039532 }, 2024),
+    listEurostatNamaLawFirms.of({ legal_account: 0.0091944, prof_other: 0.036321 }, 2024, {
+      note: words(
+        'Law and accounting, head offices and consulting together are 2.3601% of GDP. Law and accounting get 39.0% of that, their part of the value added of the two in the business statistics in ',
+        {
+          legal_account: '2024',
+          prof_other:
+            '2024. The rest of it is here, with engineers, researchers, advertising and others',
+        },
+      ),
+    }),
   ),
   PRY: listUndataAccounts.of(
     row(columns8)([
@@ -3123,9 +3350,18 @@ export const valueAdded = {
       ),
     },
   ),
-  ROU: listEurostatNama.of(
-    { hotels: 0.0029059, food_service: 0.011231, legal_account: 0.010953, prof_other: 0.039099 },
-    2025,
+  ROU: joined(
+    listEurostatNama.of({ hotels: 0.0029059, food_service: 0.011231 }, 2025),
+    listEurostatNamaLawFirms.of({ legal_account: 0.0062541, prof_other: 0.043798 }, 2025, {
+      note: words(
+        'Law and accounting, head offices and consulting together are 2.1267% of GDP. Law and accounting get 29.4% of that, their part of the value added of the two in the business statistics in ',
+        {
+          legal_account: '2024',
+          prof_other:
+            '2024. The rest of it is here, with engineers, researchers, advertising and others',
+        },
+      ),
+    }),
   ),
   RUS: joined(
     listUnAmaBranches.of({ mining: 0.076103, utilities: 0.034827 }, 2024, {
@@ -3356,12 +3592,21 @@ export const valueAdded = {
       }),
     },
   ),
-  SRB: listOecdSupplyUse.of(
-    { hotels: 0.0026313, food_service: 0.010714, legal_account: 0.01562, prof_other: 0.032273 },
-    2022,
-    {
+  SRB: joined(
+    listOecdSupplyUse.of({ hotels: 0.0026313, food_service: 0.010714 }, 2022, {
       at: 'OECD DF_USEVA_T1600 (supply-and-use tables), B1G at basic prices, activities A03 A02 A01 B C17 C28 C29 C18 C26 C33 C16 C21 C23 C25 C19 C30 C27 C20 C24 C22 C31_32 C13T15 C10T12 D E36 E37T39 F G46 G47 G45 H53 H51 H50 H49 H52 I J61 J58 J59_60 J62_63 K65 K64 K66 L68B L68A M73 M71 M72 M69_70 M74_75 N79 N78 N77 N80T82 O P Q86 Q87_88 R93 R90T92 S94 S96 S95 T, over GDP from DF_TABLE1_OUTPUT',
-    },
+    }),
+    listOecdSupplyUseLawFirms.of({ legal_account: 0.0086548, prof_other: 0.039238 }, 2022, {
+      at: 'OECD DF_USEVA_T1600 (supply-and-use tables), B1G at basic prices, activities A03 A02 A01 B C17 C28 C29 C18 C26 C33 C16 C21 C23 C25 C19 C30 C27 C20 C24 C22 C31_32 C13T15 C10T12 D E36 E37T39 F G46 G47 G45 H53 H51 H50 H49 H52 I J61 J58 J59_60 J62_63 K65 K64 K66 L68B L68A M73 M71 M72 M69_70 M74_75 N79 N78 N77 N80T82 O P Q86 Q87_88 R93 R90T92 S94 S96 S95 T, over GDP from DF_TABLE1_OUTPUT',
+      note: words(
+        'Law and accounting, head offices and consulting together are 2.0856% of GDP. Law and accounting get 41.5% of that, their part of the value added of the two in the business statistics in ',
+        {
+          legal_account: '2024',
+          prof_other:
+            '2024. The rest of it is here, with engineers, researchers, advertising and others',
+        },
+      ),
+    }),
   ),
   STP: listOecdTiva2026.of(
     row(columns6)([
@@ -3409,20 +3654,47 @@ export const valueAdded = {
       ),
     },
   ),
-  SVK: listEurostatNama.of(
-    { hotels: 0.0070117, food_service: 0.016346, legal_account: 0.012379, prof_other: 0.040366 },
-    2025,
+  SVK: joined(
+    listEurostatNama.of({ hotels: 0.0070117, food_service: 0.016346 }, 2025),
+    listEurostatNamaLawFirms.of({ legal_account: 0.011266, prof_other: 0.041479 }, 2025, {
+      note: words(
+        'Law and accounting, head offices and consulting together are 2.7788% of GDP. Law and accounting get 40.5% of that, their part of the value added of the two in the business statistics in ',
+        {
+          legal_account: '2024',
+          prof_other:
+            '2024. The rest of it is here, with engineers, researchers, advertising and others',
+        },
+      ),
+    }),
   ),
-  SVN: listEurostatNama.of(
-    { hotels: 0.0071152, food_service: 0.015965, legal_account: 0.0036434, prof_other: 0.060337 },
-    2025,
+  SVN: joined(
+    listEurostatNama.of({ hotels: 0.0071152, food_service: 0.015965 }, 2025),
+    listEurostatNamaLawFirms.of({ legal_account: 0.0079598, prof_other: 0.056021 }, 2025, {
+      note: words(
+        'Law and accounting, head offices and consulting together are 2.0707% of GDP. Law and accounting get 38.4% of that, their part of the value added of the two in the business statistics in ',
+        {
+          legal_account: '2024',
+          prof_other:
+            '2024. The rest of it is here, with engineers, researchers, advertising and others',
+        },
+      ),
+    }),
   ),
-  SWE: listOecdSupplyUse.of(
-    { hotels: 0.0037007, food_service: 0.011556, legal_account: 0.014806, prof_other: 0.058587 },
-    2023,
-    {
+  SWE: joined(
+    listOecdSupplyUse.of({ hotels: 0.0037007, food_service: 0.011556 }, 2023, {
       at: 'OECD DF_USEVA_T1600 (supply-and-use tables), B1G at basic prices, activities A02 A01 A03 B C18 C27 C16 C19 C25 C23 C20 C24 C30 C21 C33 C29 C22 C26 C28 C17 C31_32 C10T12 C13T15 D E36 E37T39 F G47 G46 G45 H53 H49 H52 H50 H51 I J58 J61 J59_60 J62_63 K64 K65 K66 L68B L68A M73 M72 M71 M74_75 M69_70 N78 N79 N77 N80T82 O P Q86 Q87_88 R93 R90T92 S96 S95 S94 T U, over GDP from DF_TABLE1_OUTPUT',
-    },
+    }),
+    listOecdSupplyUseLawFirms.of({ legal_account: 0.012797, prof_other: 0.060596 }, 2023, {
+      at: 'OECD DF_USEVA_T1600 (supply-and-use tables), B1G at basic prices, activities A02 A01 A03 B C18 C27 C16 C19 C25 C23 C20 C24 C30 C21 C33 C29 C22 C26 C28 C17 C31_32 C10T12 C13T15 D E36 E37T39 F G47 G46 G45 H53 H49 H52 H50 H51 I J58 J61 J59_60 J62_63 K64 K65 K66 L68B L68A M73 M72 M71 M74_75 M69_70 N78 N79 N77 N80T82 O P Q86 Q87_88 R93 R90T92 S96 S95 S94 T U, over GDP from DF_TABLE1_OUTPUT',
+      note: words(
+        'Law and accounting, head offices and consulting together are 2.8531% of GDP. Law and accounting get 44.9% of that, their part of the value added of the two in the business statistics in ',
+        {
+          legal_account: '2024',
+          prof_other:
+            '2024. The rest of it is here, with engineers, researchers, advertising and others',
+        },
+      ),
+    }),
   ),
   SWZ: listUndataAccounts.of(
     row(columns3)([
@@ -3639,12 +3911,21 @@ export const valueAdded = {
     ]),
     2022,
   ),
-  TUR: listOecdSupplyUse.of(
-    { hotels: 0.0079597, food_service: 0.027001, legal_account: 0.0078161, prof_other: 0.013058 },
-    2023,
-    {
+  TUR: joined(
+    listOecdSupplyUse.of({ hotels: 0.0079597, food_service: 0.027001 }, 2023, {
       at: 'OECD DF_USEVA_T1600 (supply-and-use tables), B1G at basic prices, activities A02 A03 A01 B C25 C24 C26 C19 C22 C28 C30 C18 C33 C23 C17 C27 C21 C29 C16 C20 C31_32 C10T12 C13T15 D E36 E37T39 F G47 G46 G45 H51 H53 H50 H52 H49 I J61 J58 J59_60 J62_63 K64 K66 K65 L68B L68A M73 M71 M72 M69_70 M74_75 N78 N79 N77 N80T82 O P Q86 Q87_88 R93 R90T92 S95 S96 S94 T, over GDP from DF_TABLE1_OUTPUT',
-    },
+    }),
+    listOecdSupplyUseLawFirms.of({ legal_account: 0.00655, prof_other: 0.014324 }, 2023, {
+      at: 'OECD DF_USEVA_T1600 (supply-and-use tables), B1G at basic prices, activities A02 A03 A01 B C25 C24 C26 C19 C22 C28 C30 C18 C33 C23 C17 C27 C21 C29 C16 C20 C31_32 C10T12 C13T15 D E36 E37T39 F G47 G46 G45 H51 H53 H50 H52 H49 I J61 J58 J59_60 J62_63 K64 K66 K65 L68B L68A M73 M71 M72 M69_70 M74_75 N78 N79 N77 N80T82 O P Q86 Q87_88 R93 R90T92 S95 S96 S94 T, over GDP from DF_TABLE1_OUTPUT',
+      note: words(
+        'Law and accounting, head offices and consulting together are 0.97213% of GDP. Law and accounting get 67.4% of that, their part of the people at work in the two in ',
+        {
+          legal_account: '2025',
+          prof_other:
+            '2025. The rest of it is here, with engineers, researchers, advertising and others',
+        },
+      ),
+    }),
   ),
   TWN: listOecdTiva2026.of(
     row(columns6)([

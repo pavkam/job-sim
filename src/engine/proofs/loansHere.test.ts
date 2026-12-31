@@ -92,6 +92,22 @@ describe('interest on running loans in a run', () => {
     }
   });
 
+  // The end that theory leaves: who has nothing put aside and pays a dollar less has a dollar more to spend.
+  it('RL17 at the other end they spend all that they pay less, and still nobody else does', async () => {
+    for (const where of COUNTRIES) {
+      const country = await library.country(where);
+      const run = await heldAt(country, -POINT, { ...RULES, shortSpend: 'all of it' });
+      const owedBy = (
+        ['short_of_money_owe_home_loans', 'short_of_money_owe_other_loans'] as const
+      ).map(id => factOf(country, id)!.value);
+      for (let month = 1; month <= run.months; month++) {
+        const part = -spentByRate(run, month) / run.interestMoved!.paid.households![month]!;
+        expect(part, `${where} month ${month}`).toBeGreaterThanOrEqual(Math.min(...owedBy) - 1e-12);
+        expect(part, `${where} month ${month}`).toBeLessThanOrEqual(Math.max(...owedBy) + 1e-12);
+      }
+    }
+  });
+
   it('RL10 where nobody knows which loans follow the bank, the rate moves no spending, and no old rule steps in', async () => {
     const country = without(
       await library.country('BRA'),
@@ -108,7 +124,12 @@ describe('interest on running loans in a run', () => {
   it('RL11 where nobody knows how fast the others get a new rate, only loans that follow the bank count, which is less', async () => {
     const country = await library.country('BRA');
     const all = await heldAt(country, POINT, RULES);
-    const less = await heldAt(without(country, 'household_loans_set_anew'), POINT, RULES);
+    const nobodyKnows = without(
+      country,
+      'household_loans_set_anew',
+      'other_household_loans_free_set_anew',
+    );
+    const less = await heldAt(nobodyKnows, POINT, RULES);
     for (let month = 1; month <= all.months; month++) {
       const [few, many] = [less, all].map(run => run.interestMoved!.paid.households![month]!);
       expect(few, `month ${month}`).toBeGreaterThan(0);
@@ -162,6 +183,19 @@ describe('interest on running loans in a run', () => {
         expect(least, `${who} month ${month}`).toBeLessThan(most!);
       }
     }
+  });
+
+  // Accounting: an average over all loans that don't follow the bank also holds those by law, which stay for many years.
+  it('RL16 where it is known how soon loans that are free of the law get a new rate, theirs is taken and not the average', async () => {
+    const brazil = await library.country('BRA');
+    const facts = ['other_household_loans_free_set_anew', 'company_loans_free_set_anew'] as const;
+    const yearsOf = (country: Country): number[] =>
+      loansOf(country, 1).map(({ kind }) => kind.years);
+    const [homes, ...others] = yearsOf(brazil);
+    expect(others).toEqual(facts.map(id => 1 / factOf(brazil, id)!.value));
+    const [homesBefore, ...before] = yearsOf(without(brazil, ...facts));
+    expect(homes).toBe(homesBefore);
+    others.forEach((years, k) => expect(years).toBeLessThan(before[k]!));
   });
 
   // The bank here sets no rate in the money of others, now or when such a loan is renewed.

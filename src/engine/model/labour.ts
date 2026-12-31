@@ -15,6 +15,8 @@ import {
 import type { Book } from './book';
 import { takes } from './choice';
 import { informalBooks } from './informal';
+import type { HiringHere } from './hiringHere';
+import { beginHiringNow } from './hiringNow';
 import { Ledger } from './ledger';
 import type { Work } from './month';
 import { clamp, sumOf } from './numbers';
@@ -70,6 +72,8 @@ export interface LabourInput {
   readonly employed?: Employed | undefined;
   /** Places that close as a whole. Without it, or for a kind that it doesn't know, jobs follow sales by `jobsPerSales`. */
   readonly doors?: OpenDoors | undefined;
+  /** In which kinds of business one more person pays. Without it more customers bring as few people as fewer customers cost. */
+  readonly hiring?: HiringHere | undefined;
 }
 
 export function beginLabour(input: LabourInput) {
@@ -304,6 +308,18 @@ export function beginLabour(input: LabourInput) {
   );
 
   const { employed, doors } = input;
+  const hiring =
+    input.hiring &&
+    beginHiringNow({
+      here: input.hiring,
+      count: sectors.count,
+      jobs: sectors.jobs,
+      kept: scenario.outputKept,
+      expectMonths: e.salesExpectedMonths,
+      letGoMonths: e.jobsMonths,
+      jobsPerSales: input.jobsPerSales,
+      months,
+    });
   const lost = GROUP_IDS.map((id, g) => {
     const drawn = effectiveShares(scenario, id, 'lost');
     return employed ? drawn.map(share => share * employed.ofGroup[g]!) : drawn;
@@ -558,6 +574,7 @@ export function beginLabour(input: LabourInput) {
       followSales[s] = input.jobsPerSales(s, monthsDown[s]!);
     }
     doors?.step(month, jobSales);
+    hiring?.news(jobSales);
     for (let g = 0; g < GROUPS; g++) {
       let demand = 0;
       /** Of the jobs that places with closed doors took along, less those of new places. */
@@ -584,8 +601,10 @@ export function beginLabour(input: LabourInput) {
       const found = Math.max(0, lostLastMonth[g]! - lostToSales[g]!);
       const still = Math.max(closedDoors[g]!, goneWithDoors[g]! - found);
       const gone = -withDoors * perJob;
-      const tooMany =
-        gone - still + (forState - demand * perJob - (lostToSales[g]! - still)) / e.jobsMonths;
+      const more = hiring ? hiring.wants(g, perJob) : demand * perJob;
+      const off = forState - more - (lostToSales[g]! - still);
+      // Whom they don't need they keep for a while. Once hiring pays, waiting saves nothing: it goes as fast as people are found.
+      const tooMany = gone - still + off / (hiring && off < 0 ? 1 : e.jobsMonths);
       closedDoors[g] = gone;
       goneWithDoors[g] = Math.max(gone, still);
       // Where customers return, those on shorter hours work as before, ahead of anyone new.
@@ -1305,6 +1324,9 @@ export function beginLabour(input: LabourInput) {
 
   /** Puts work and pay in figures. */
   function countWork(month: number): Work {
+    for (let g = 0; g < GROUPS; g++) {
+      hiring?.settle(month, g, -lostToSales[g]!);
+    }
     const employed = GROUP_IDS.reduce((sum, id) => sum + ledger.count(id), 0);
     const seeking = ledger.count('benefits') + ledger.count('noIncome');
     const stillSaved = (from: readonly Float64Array[]): number =>
@@ -1575,6 +1597,7 @@ export function beginLabour(input: LabourInput) {
     filledPay,
     sales,
     jobSales,
+    hiring,
     ledger,
     savedCost,
     stillLooking,

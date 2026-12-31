@@ -1,15 +1,14 @@
 /**
- * Whole runs with the new rules on: who is hired where customers wait and people are out of work. The rule isn't in a run yet, so what
- * fails today is marked with its finding. Rule and equations: docs/model/equations.md, "Hiring where customers wait".
+ * Whole runs with the new rules on: who is hired where customers wait and people are out of work. Rule and equations: docs/model/equations.md, "Hiring where customers wait".
  */
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { emptyScenario, type Run, type Scenario } from '../../contract';
-import { byGroup, NEW_RULES, openProofs } from './cases';
+import { byGroup, NEW_RULES, openProofs, withBankHeld } from './cases';
 
 const ROOT = join(import.meta.dirname, '../../..');
-const { runOf } = openProofs(path =>
+const { library, runOf } = openProofs(path =>
   Promise.resolve(JSON.parse(readFileSync(join(ROOT, 'public/data', path), 'utf8')) as unknown),
 );
 const WHERE = ['USA', 'DEU', 'BRA'] as const;
@@ -38,23 +37,22 @@ const idle = ({ metrics: { unemploymentRate: rate } }: Run, month: number): numb
 /** The last five years of a run. */
 const atTheEnd = (run: Run): number[] => Array.from({ length: 60 }, (_, k) => run.months - 59 + k);
 
-describe.each(NEW_RULES)('hiring where customers wait, the rate $rate', newRules => {
+// On top of all other new rules. It isn't among them yet, since it doesn't run together with closing.
+describe.each(NEW_RULES)('hiring where customers wait, the rate $rate', others => {
+  const newRules = { ...others, hiring: 'where customers wait' } as const;
   // Theory: one more person brings a company what customers pay for the work, and costs it the pay and the hiring. While customers wait
   // and somebody is free, that pays. So in the end one of the two runs out. Who hires looks some months ahead, twenty years are enough.
-  // A fifth of a percent is room for what still moves then. Finding F33: today 0.36 people come for each one who is asked for, and the
-  // rest of the customers wait for good.
-  it.fails(
-    'HI1 where all output is kept, in the end no customers wait while people are out of work',
-    async () => {
-      for (const where of WHERE) {
-        const run = await runOf(machines(where, 1), undefined, newRules);
-        for (const month of atTheEnd(run)) {
-          const both = Math.min(waiting(run, month), idle(run, month));
-          expect(both, `${where}, month ${month}`).toBeLessThan(0.002);
-        }
+  // A fifth of a percent is room for what still moves then. Without this rule 0.36 people come for each one who is asked for,
+  // and the rest of the customers wait for good (F33).
+  it('HI1 where all output is kept, in the end no customers wait while people are out of work', async () => {
+    for (const where of WHERE) {
+      const run = await runOf(machines(where, 1), undefined, newRules);
+      for (const month of atTheEnd(run)) {
+        const both = Math.min(waiting(run, month), idle(run, month));
+        expect(both, `${where}, month ${month}`).toBeLessThan(0.002);
       }
-    },
-  );
+    }
+  });
 
   // The lead, 31 December 2026: what somebody draws is what the shock takes, not how many jobs are gone in the end.
   it('HI2 what is drawn as lost stays lost as it was drawn, whatever is hired since, and new jobs stand beside it', async () => {
@@ -73,4 +71,43 @@ describe.each(NEW_RULES)('hiring where customers wait, the rate $rate', newRules
       }
     }
   });
+
+  // Theory: once the shock is over nothing is left that could push jobs down again. Companies build for customers who stay, and orders for
+  // machines don't. The rate is held, so that nothing else moves them (with a bank that answers: HI7). A tenth of a percent of all jobs is judgement.
+  it('HI5 with the rate held, a shock that is over leaves no swing: jobs that come back stay', async () => {
+    for (const where of ['USA', 'BRA', 'IDN', 'IND']) {
+      const country = withBankHeld(await library.country(where));
+      const {
+        metrics: { employed },
+      } = await runOf(machines(where, 1), country, newRules);
+      let most = -Infinity;
+      for (let month = 48; month <= 240; month++) {
+        const now = employed.values[month]! / employed.baseline;
+        most = Math.max(most, now);
+        expect(most - now, `${where}, month ${month}`).toBeLessThan(0.001);
+      }
+    }
+  });
+
+  // Theory: a bank that sees the gap as it is (R10) helps by less as the gap closes, so it doesn't push jobs up and down by turns.
+  // The same tenth of a percent as in HI5. Two countries miss it, each once (F34). In the United States the bank also answers last year's
+  // prices: by far where the rate stays low, by a hair where it comes back. In Indonesia a rate that stays low brings building early that is
+  // missing later. When that is solved, `.fails` goes.
+  const comesBack = others.rate === 'comes back';
+  const stay = async (where: string): Promise<void> => {
+    const {
+      metrics: { employed },
+    } = await runOf(machines(where, 1), undefined, newRules);
+    let most = -Infinity;
+    for (let month = 48; month <= 240; month++) {
+      const now = employed.values[month]! / employed.baseline;
+      most = Math.max(most, now);
+      expect(most - now, `${where}, month ${month}`).toBeLessThan(0.001);
+    }
+  };
+  it.each(['BRA', 'IND'])('HI7 with a bank that answers, jobs that came back stay, %s', stay);
+  it.fails('HI7 with a bank that answers, jobs that came back stay, USA', () => stay('USA'));
+  (comesBack ? it : it.fails)('HI7 with a bank that answers, jobs that came back stay, IDN', () =>
+    stay('IDN'),
+  );
 });

@@ -473,7 +473,10 @@ export const cyprus = countryModel({
   },
 
   industries: {
-    valueAdded: withRest(table.industries.valueAdded.CYP, estimatedBy(method.sectorSplit)),
+    valueAdded: withRest(
+      table.industries.valueAdded.CYP,
+      estimatedBy(method.sectorSplit, method.lawFirms),
+    ),
     paysEmployees: withRest(table.industries.paysEmployees.CYP, estimatedBy(method.kindPayGroup)),
     workForThemselves: withRest(
       table.industries.workForThemselves.CYP,

@@ -27,9 +27,11 @@ const CASES = (() => {
       passed: between(0, 1),
     };
     const byMachines = priceByMachines(machines);
+    const [gone, placesGone] = [between(0, 0.3), between(0, 0.3)];
     const news: OwnNews = {
       customers: between(0.5, 1.2),
-      gone: between(0, 0.3),
+      gone,
+      left: 1 - kind.part * gone - (1 - kind.part) * placesGone,
       price: between(0.95, 1.1) + byMachines,
       byMachines,
       goods: between(0.9, 1.15),
@@ -74,6 +76,27 @@ describe.each(BUYERS)('what people earn who work alone, buyers: %s', buyers => {
       expect(Math.min(sells, places), seen).toBeGreaterThanOrEqual(0);
       const none = beginOwnEarnings({ ...kind, part: 0 }, buyers)(news);
       expect(none.places, seen).toBe(news.customers);
+    }
+  });
+
+  // Accounting: who is gone with their customers leaves everybody else with what they had.
+  it('OE10 where something takes work and places together with their customers, all who are left sell what they did', () => {
+    for (const { kind, news, seen } of CASES) {
+      const [gone, left] = [news.gone!, news.left!];
+      const now = beginOwnEarnings(kind, buyers)({ ...QUIET, gone, left, customers: left });
+      const placesLeft = (left - kind.part * (1 - gone)) / (1 - kind.part);
+      expect(off(now.sells, 1 - gone), seen).toBeLessThan(1e-12);
+      expect(off(now.places, placesLeft), seen).toBeLessThan(1e-11);
+    }
+  });
+
+  // Theory: nobody works longer than before, so only new places can serve the customers of the lost ones.
+  it('OE11 where something takes places and all customers stay, the places have as many as at the start, and who works alone too', () => {
+    for (const { kind, seen } of CASES) {
+      const left = 1 - 0.3 * (1 - kind.part);
+      const now = beginOwnEarnings(kind, buyers)({ ...QUIET, left });
+      expect(now.sells, seen).toBe(1);
+      expect(off(now.places, 1), seen).toBeLessThan(1e-11);
     }
   });
 

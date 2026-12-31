@@ -76,7 +76,13 @@ export const readFile = async (path, ...how) =>
 export const writeFile = async (path, text, ...how) =>
   tableAt(path) ? writeFileSync(path, text) : fs.promises.writeFile(path, text, ...how);
 export const readdir = async (path, ...how) => readdirSync(path, ...how);
-export const readTable = (path, wanted) => rowsIn(path, wanted, readFileSync);
+export const readTable = (path, wanted) => {
+  const table = tableAt(path);
+  // Straight from the records, without a text in between, which takes most of the time and the memory.
+  return table && !wanted && !written.has(String(path))
+    ? rowsAt(table).map(cells => Object.fromEntries(COLUMNS[table.kind].map(cell => [cell, String(cells[cell] ?? '')])))
+    : rowsIn(path, wanted, readFileSync);
+};
 export const writeTable = (path, header, own) => writeFileSync(path, toCsv(header, own));
 
 /** Puts everything that was written into model/, in one step. */

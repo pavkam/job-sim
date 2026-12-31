@@ -20,6 +20,12 @@ export interface CapitalSetup {
   readonly expectMonths: number;
   /** Months until most of a gap between the capital there is and the capital that is needed has been closed. */
   readonly gapMonths: number;
+  /**
+   * By kind of business, how much more it sells, against its start, when companies invest twice as much as at the start. With it nobody
+   * builds for orders that end: what closes a gap in capital is asked for once, and only what replaces wear comes again each year.
+   * Without it companies take such orders for customers who stay.
+   */
+  readonly soldToBuilders?: ArrayLike<number> | undefined;
 }
 
 export interface Capital {
@@ -69,6 +75,8 @@ export function beginCapital(setup: CapitalSetup): Capital {
   const perGap = replaced > 0 ? 12 / setup.gapMonths / replaced : 0;
   const news = 1 / setup.expectMonths;
   let total = 1;
+  /** What was invested last month beyond what replaces wear, against all that companies invested at the start. */
+  let passes = 0;
 
   return {
     stock,
@@ -78,7 +86,8 @@ export function beginCapital(setup: CapitalSetup): Capital {
       // Counted from 1, so that nothing moves by a rounding where sales stand still.
       total = 1;
       for (let s = 0; s < count; s++) {
-        expected[s]! += (sales[s]! - expected[s]!) * news;
+        const lasting = sales[s]! - passes * (setup.soldToBuilders?.[s] ?? 0);
+        expected[s]! += (lasting - expected[s]!) * news;
         // What wears out is replaced, and the gap to what the expected sales need is closed bit by bit.
         wanted[s] = Math.max(0, stock[s]! + (expected[s]! - stock[s]!) * perGap);
         wantedUsual[s] = Math.max(0, usual[s]! + (expected[s]! - usual[s]!) * perGap);
@@ -88,6 +97,7 @@ export function beginCapital(setup: CapitalSetup): Capital {
       return total;
     },
     build(invested, withoutRate = invested) {
+      passes = invested - share.reduce((sum, own, s) => sum + own * stock[s]!, 0);
       for (let s = 0; s < count; s++) {
         // Where nobody wants to invest, what is invested all the same goes to all alike.
         const own = total > 0 ? (wanted[s]! * invested) / total : invested;

@@ -19,6 +19,18 @@ export interface Given {
 export function placeOf(id: string, ids: readonly string[]): number;
 export function rowsAfter(before: Rows, given: Given): Rows;
 export function outdated(before: Rows, after: Rows): string[];
+export const compare: { on: boolean; found: OtherNumber[] };
+interface OtherNumber {
+  readonly id: string;
+  readonly was: number;
+  /** What the script makes of the records of today, missing where it makes none. */
+  readonly is: number | undefined;
+}
+export function otherNumbers(
+  before: Rows,
+  own: { readonly mine: (row: Cells) => boolean; readonly facts: readonly Cells[] },
+  apart?: number,
+): OtherNumber[];
 export function listed(
   given: Given,
   places: ReadonlySet<string>,

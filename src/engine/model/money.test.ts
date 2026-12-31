@@ -113,6 +113,27 @@ describe('money', () => {
     expect(parts).toBeCloseTo(run.priceLevel.values[120]! - 1, 10);
   });
 
+  // Theory: goods that get cheaper once push prices down for a while, and not any more once the rate works. What is left by then is the
+  // part that people take for lasting, 1 - anchoring of it. So a bank that looks ahead moves by no more than that part (R11).
+  it('R11 a bank that looks ahead answers prices that fall once only as far as people expect it to go on', () => {
+    const lowest = (looksAhead: boolean): number => {
+      const money = begin(CURRENCIES.target, {
+        ...setup,
+        savedPay: () => 10,
+        looksAhead,
+        months: 120,
+      });
+      for (let m = 1; m <= 120; m++) {
+        money.step(m, NOBODY_INFORMAL, bookWith(0));
+      }
+      return Math.min(...money.finish!().policyRate!.values) - 0.04;
+    };
+    const [today, ahead] = [lowest(false), lowest(true)];
+    expect(today).toBeLessThan(-0.001);
+    expect(ahead).toBeLessThan(0);
+    expect(ahead / today).toBeLessThanOrEqual((1 - RULES.inflation_anchoring!) * 1.0001);
+  });
+
   it('keeps everything where it started for a money without a bank, and needs the effects for any other', () => {
     const money = beginMoney({ kind: 'none', decides: {} }, {});
     const first = money.step(1, NOBODY_INFORMAL, {} as Book);

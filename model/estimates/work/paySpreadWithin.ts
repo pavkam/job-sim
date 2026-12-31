@@ -28,7 +28,7 @@ const listIloLabourIncomeTenths = guesses(
 const listIloLabourIncomeTenthsPaySpreadFill = guesses(
   'ratio',
   from.iloLabourIncomeTenths,
-  'median of 50 countries: High income',
+  'median of 49 countries: High income',
   {
     error: noneKnown,
     note: 'The differences between occupations alone give a Gini index of 0.455, against 0.210 for all pay. Our pay by occupation is too far apart here, so the spread within could not be worked out.',
@@ -38,18 +38,13 @@ const listIloLabourIncomeTenthsPaySpreadFill = guesses(
 const listIloPaySpreadPaySpreadFill = guesses(
   'ratio',
   from.iloPaySpread,
-  'median of 50 countries: High income',
+  'median of 49 countries: High income',
   {
     error: noneKnown,
     note: 'The differences between occupations alone give a Gini index of 0.158, against 0.213 for all pay. Our pay by occupation is too far apart here, so the spread within could not be worked out.',
     method: method.paySpreadFill,
   },
 );
-const listOecdPayDeciles = guesses('ratio', from.oecdPayDeciles, 'DEC_I; D9_5; both sexes', {
-  error: noneKnown,
-  note: 'Gini index of pay to be met: 0.388 (from the median). Differences between occupations alone give 0.248.',
-  method: method.paySpreadWithin,
-});
 
 export const paySpreadWithin = {
   AFG: listIloPaySpread.of(0.5953, 2020),
@@ -69,11 +64,11 @@ export const paySpreadWithin = {
     at: 'EAR_EMTG_SEX_NB_A; SEX_T; survey BB:173',
     note: 'Gini index of pay to be met: 0.308 (published). Differences between occupations alone give 0.139.',
   }),
-  AUS: listIloPaySpread.of(0.5314, 2021, {
+  AUS: listIloPaySpread.of(0.5305, 2021, {
     at: 'EAR_EMTG_SEX_NB_A; SEX_T; survey BB:15747',
-    note: 'Gini index of pay to be met: 0.364 (published). Differences between occupations alone give 0.228.',
+    note: 'Gini index of pay to be met: 0.364 (published). Differences between occupations alone give 0.229.',
   }),
-  AUT: listIloPaySpread.of(0.4461, 2025, {
+  AUT: listIloPaySpread.of(0.4459, 2025, {
     at: 'EAR_EMTG_SEX_NB_A; SEX_T; survey BB:275',
     note: 'Gini index of pay to be met: 0.314 (published). Differences between occupations alone give 0.199.',
   }),
@@ -130,11 +125,11 @@ export const paySpreadWithin = {
     at: 'EAR_EMTG_SEX_NB_A; SEX_T; survey BX:6355',
     note: 'Gini index of pay to be met: 0.442 (published). Differences between occupations alone give 0.271.',
   }),
-  BRB: listIloPaySpread.of(0.4846, 2016, {
+  BRB: listIloPaySpread.of(0.4844, 2016, {
     at: 'EAR_EMTG_SEX_NB_A; SEX_T; survey BB:15690',
     note: 'Gini index of pay to be met: 0.364 (published). Differences between occupations alone give 0.256.',
   }),
-  BRN: listIloPaySpread.of(0.6142, 2014, {
+  BRN: listIloPaySpread.of(0.614, 2014, {
     at: 'EAR_EMTG_SEX_NB_A; SEX_T; survey BA:8230',
     note: 'Gini index of pay to be met: 0.495 (published). Differences between occupations alone give 0.386.',
   }),
@@ -197,7 +192,7 @@ export const paySpreadWithin = {
   CUB: listIloLabourIncomeTenths.of(0.6366, 2025, {
     note: 'Gini index of pay to be met: 0.420 (from the median). Differences between occupations alone give 0.252.',
   }),
-  CYP: listIloPaySpread.of(0.5108, 2025, {
+  CYP: listIloPaySpread.of(0.5107, 2025, {
     at: 'EAR_EMTG_SEX_NB_A; SEX_T; survey BB:459',
     note: 'Gini index of pay to be met: 0.366 (published). Differences between occupations alone give 0.243.',
   }),
@@ -288,12 +283,12 @@ export const paySpreadWithin = {
     at: 'EAR_EMTG_SEX_NB_A; SEX_T; survey BA:660',
     note: 'Gini index of pay to be met: 0.392 (published). Differences between occupations alone give 0.191.',
   }),
-  GUM: listIloLabourIncomeTenths.of(0.4368, 2025, {
-    note: 'Gini index of pay to be met: 0.317 (from the median). Differences between occupations alone give 0.209.',
+  GUM: listIloLabourIncomeTenths.of(0.4355, 2025, {
+    note: 'Gini index of pay to be met: 0.317 (from the median). Differences between occupations alone give 0.210.',
   }),
-  GUY: listIloPaySpread.of(0.4827, 2024, {
+  GUY: listIloPaySpread.of(0.4826, 2024, {
     at: 'EAR_EMTG_SEX_NB_A; SEX_T; survey BA:1214',
-    note: 'Gini index of pay to be met: 0.304 (published). Differences between occupations alone give 0.147.',
+    note: 'Gini index of pay to be met: 0.304 (published). Differences between occupations alone give 0.148.',
   }),
   HKG: listIloLabourIncomeTenthsPaySpreadFill.of(0.4715, 2025, {
     note: 'The differences between occupations alone give a Gini index of 0.309, against 0.309 for all pay. Our pay by occupation is too far apart here, so the spread within could not be worked out.',
@@ -335,7 +330,15 @@ export const paySpreadWithin = {
     at: 'EAR_EMTG_SEX_NB_A; SEX_T; survey BB:3061',
     note: 'Gini index of pay to be met: 0.312 (published). Differences between occupations alone give 0.195.',
   }),
-  ISR: listOecdPayDeciles.of(0.563, 2023),
+  ISR: estimated(
+    ratio(0.563),
+    method.paySpreadWithin,
+    from.oecdPayDeciles.at(
+      'DEC_I; D9_5; both sexes',
+      2023,
+      'Gini index of pay to be met: 0.388 (from the median). Differences between occupations alone give 0.248.',
+    ),
+  ),
   ITA: listIloPaySpread.of(0.4252, 2025, {
     at: 'EAR_EMTG_SEX_NB_A; SEX_T; survey BB:3069',
     note: 'Gini index of pay to be met: 0.322 (published). Differences between occupations alone give 0.215.',
@@ -348,9 +351,15 @@ export const paySpreadWithin = {
     at: 'EAR_EMTG_SEX_NB_A; SEX_T; survey BA:682',
     note: 'Gini index of pay to be met: 0.212 (published). Differences between occupations alone give 0.132.',
   }),
-  JPN: listOecdPayDeciles.of(0.2899, 2025, {
-    note: 'Gini index of pay to be met: 0.249 (from the median). Differences between occupations alone give 0.188.',
-  }),
+  JPN: estimated(
+    ratio(0.4715),
+    method.paySpreadFill,
+    from.oecdPayDeciles.at(
+      'median of 49 countries: High income',
+      2025,
+      'The differences between occupations alone give a Gini index of 0.245, against 0.249 for all pay. Our pay by occupation is too far apart here, so the spread within could not be worked out.',
+    ),
+  ),
   KAZ: listIloLabourIncomeTenths.of(0.5096, 2025, {
     note: 'Gini index of pay to be met: 0.351 (from the median). Differences between occupations alone give 0.216.',
   }),
@@ -365,9 +374,15 @@ export const paySpreadWithin = {
     at: 'EAR_EMTG_SEX_NB_A; SEX_T; survey BA:1321',
     note: 'Gini index of pay to be met: 0.303 (published). Differences between occupations alone give 0.117.',
   }),
-  KOR: listOecdPayDeciles.of(0.5095, 2025, {
-    note: 'Gini index of pay to be met: 0.340 (from the median). Differences between occupations alone give 0.196.',
-  }),
+  KOR: estimated(
+    ratio(0.5095),
+    method.paySpreadWithin,
+    from.oecdPayDeciles.at(
+      'DEC_I; D9_5; both sexes',
+      2025,
+      'Gini index of pay to be met: 0.340 (from the median). Differences between occupations alone give 0.196.',
+    ),
+  ),
   KWT: listIloLabourIncomeTenthsPaySpreadFill.of(0.4715, 2025, {
     note: 'The differences between occupations alone give a Gini index of 0.437, against 0.246 for all pay. Our pay by occupation is too far apart here, so the spread within could not be worked out.',
   }),
@@ -410,8 +425,8 @@ export const paySpreadWithin = {
     at: 'EAR_EMTG_SEX_NB_A; SEX_T; survey BB:3074',
     note: 'Gini index of pay to be met: 0.348 (published). Differences between occupations alone give 0.217.',
   }),
-  MAC: listIloLabourIncomeTenths.of(0.327, 2025, {
-    note: 'Gini index of pay to be met: 0.276 (from the median). Differences between occupations alone give 0.206.',
+  MAC: listIloLabourIncomeTenths.of(0.3253, 2025, {
+    note: 'Gini index of pay to be met: 0.276 (from the median). Differences between occupations alone give 0.207.',
   }),
   MAR: listIloLabourIncomeTenths.of(1.046, 2025, {
     note: 'Gini index of pay to be met: 0.565 (from the median). Differences between occupations alone give 0.185.',
@@ -439,7 +454,7 @@ export const paySpreadWithin = {
     at: 'EAR_EMTG_SEX_NB_A; SEX_T; survey BA:219',
     note: 'Gini index of pay to be met: 0.500 (published). Differences between occupations alone give 0.213.',
   }),
-  MLT: listIloPaySpread.of(0.3899, 2021, {
+  MLT: listIloPaySpread.of(0.3898, 2021, {
     at: 'EAR_EMTG_SEX_NB_A; SEX_T; survey BB:342',
     note: 'Gini index of pay to be met: 0.306 (published). Differences between occupations alone give 0.222.',
   }),
@@ -477,9 +492,9 @@ export const paySpreadWithin = {
     at: 'EAR_EMTG_SEX_NB_A; SEX_T; survey BA:1468',
     note: 'Gini index of pay to be met: 0.641 (published). Differences between occupations alone give 0.243.',
   }),
-  NCL: listIloPaySpread.of(0.5466, 2017, {
+  NCL: listIloPaySpread.of(0.5458, 2017, {
     at: 'EAR_EMTG_SEX_NB_A; SEX_T; survey BA:15961',
-    note: 'Gini index of pay to be met: 0.361 (published). Differences between occupations alone give 0.211.',
+    note: 'Gini index of pay to be met: 0.361 (published). Differences between occupations alone give 0.212.',
   }),
   NER: listIloPaySpread.of(0.8046, 2022, {
     at: 'EAR_EMTG_SEX_NB_A; SEX_T; survey BB:13367',
@@ -509,9 +524,9 @@ export const paySpreadWithin = {
     ratio(0.4715),
     method.paySpreadFill,
     from.oecdPayDeciles.at(
-      'median of 50 countries: High income',
+      'median of 49 countries: High income',
       2025,
-      'The differences between occupations alone give a Gini index of 0.232, against 0.256 for all pay. Our pay by occupation is too far apart here, so the spread within could not be worked out.',
+      'The differences between occupations alone give a Gini index of 0.233, against 0.256 for all pay. Our pay by occupation is too far apart here, so the spread within could not be worked out.',
     ),
   ),
   OMN: listIloLabourIncomeTenthsPaySpreadFill.of(0.4715, 2025, {
@@ -521,7 +536,7 @@ export const paySpreadWithin = {
     at: 'EAR_EMTG_SEX_NB_A; SEX_T; survey BA:538',
     note: 'Gini index of pay to be met: 0.230 (published). Differences between occupations alone give 0.101.',
   }),
-  PAN: listIloPaySpread.of(0.585, 2025, {
+  PAN: listIloPaySpread.of(0.5848, 2025, {
     at: 'EAR_EMTG_SEX_NB_A; SEX_T; survey BA:511',
     note: 'Gini index of pay to be met: 0.395 (published). Differences between occupations alone give 0.242.',
   }),
@@ -540,9 +555,9 @@ export const paySpreadWithin = {
     at: 'EAR_EMTG_SEX_NB_A; SEX_T; survey BB:13355',
     note: 'Gini index of pay to be met: 0.258 (published). Differences between occupations alone give 0.180.',
   }),
-  PRI: listIloPaySpread.of(0.7482, 2020, {
+  PRI: listIloPaySpread.of(0.748, 2020, {
     at: 'EAR_EMTG_SEX_NB_A; SEX_T; survey AA:1553',
-    note: 'Gini index of pay to be met: 0.456 (published). Differences between occupations alone give 0.230.',
+    note: 'Gini index of pay to be met: 0.456 (published). Differences between occupations alone give 0.231.',
   }),
   PRT: listIloPaySpreadPaySpreadFill.of(0.4715, 2025, {
     note: 'The differences between occupations alone give a Gini index of 0.195, against 0.237 for all pay. Our pay by occupation is too far apart here, so the spread within could not be worked out.',
@@ -555,17 +570,17 @@ export const paySpreadWithin = {
     at: 'EAR_EMTG_SEX_NB_A; SEX_T; survey BA:592',
     note: 'Gini index of pay to be met: 0.300 (published). Differences between occupations alone give 0.143.',
   }),
-  PYF: listIloLabourIncomeTenths.of(0.54, 2025, {
-    note: 'Gini index of pay to be met: 0.358 (from the median). Differences between occupations alone give 0.210.',
+  PYF: listIloLabourIncomeTenths.of(0.539, 2025, {
+    note: 'Gini index of pay to be met: 0.358 (from the median). Differences between occupations alone give 0.211.',
   }),
   QAT: listIloLabourIncomeTenthsPaySpreadFill.of(0.4715, 2025, {
     note: 'The differences between occupations alone give a Gini index of 0.456, against 0.154 for all pay. Our pay by occupation is too far apart here, so the spread within could not be worked out.',
   }),
-  ROU: listIloPaySpread.of(0.2467, 2025, {
+  ROU: listIloPaySpread.of(0.2463, 2025, {
     at: 'EAR_EMTG_SEX_NB_A; SEX_T; survey BB:439',
     note: 'Gini index of pay to be met: 0.206 (published). Differences between occupations alone give 0.151.',
   }),
-  RUS: listIloLabourIncomeTenths.of(0.4608, 2025, {
+  RUS: listIloLabourIncomeTenths.of(0.4607, 2025, {
     note: 'Gini index of pay to be met: 0.316 (from the median). Differences between occupations alone give 0.189.',
   }),
   RWA: listIloPaySpread.of(0.8194, 2024, {
@@ -668,8 +683,8 @@ export const paySpreadWithin = {
     at: 'EAR_EMTG_SEX_NB_A; SEX_T; survey BA:622',
     note: 'Gini index of pay to be met: 0.336 (published). Differences between occupations alone give 0.206.',
   }),
-  TWN: listIloLabourIncomeTenths.of(0.4708, 2025, {
-    note: 'Gini index of pay to be met: 0.322 (from the median). Differences between occupations alone give 0.194.',
+  TWN: listIloLabourIncomeTenths.of(0.4197, 2025, {
+    note: 'Gini index of pay to be met: 0.322 (from the median). Differences between occupations alone give 0.227.',
   }),
   TZA: listIloPaySpread.of(0.8548, 2025, {
     at: 'EAR_EMTG_SEX_NB_A; SEX_T; survey BA:1743',
@@ -679,9 +694,9 @@ export const paySpreadWithin = {
     at: 'EAR_EMTG_SEX_NB_A; SEX_T; survey BA:13047',
     note: 'Gini index of pay to be met: 0.660 (published). Differences between occupations alone give 0.345.',
   }),
-  URY: listIloPaySpread.of(0.5283, 2024, {
+  URY: listIloPaySpread.of(0.5281, 2024, {
     at: 'EAR_EMTG_SEX_NB_A; SEX_T; survey BA:16753',
-    note: 'Gini index of pay to be met: 0.368 (published). Differences between occupations alone give 0.230.',
+    note: 'Gini index of pay to be met: 0.368 (published). Differences between occupations alone give 0.231.',
   }),
   USA: listIloPaySpread.of(0.6683, 2025, {
     at: 'EAR_EMTG_SEX_NB_A; SEX_T; survey BA:453',

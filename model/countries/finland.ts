@@ -549,7 +549,10 @@ export const finland = countryModel({
   },
 
   industries: {
-    valueAdded: withRest(table.industries.valueAdded.FIN, estimatedBy(method.sectorSplit)),
+    valueAdded: withRest(
+      table.industries.valueAdded.FIN,
+      estimatedBy(method.sectorSplit, method.lawFirms),
+    ),
     paysEmployees: withRest(table.industries.paysEmployees.FIN, estimatedBy(method.kindPayGroup)),
     workForThemselves: withRest(
       by.industries.workForThemselves.of(

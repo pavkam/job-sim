@@ -120,7 +120,7 @@ export const payWhereTheyCameFrom = {
   }),
   CHE: list.of({ buys: 49_530, money: 33_960 }, 2024, {
     at: 'Weighted by migrant_origin, 45 countries of birth',
-    note: 'Known by country of birth: 86%. Most come from Germany, 16%. For 3% we filled the numbers of the country of birth.',
+    note: 'Known by country of birth: 85%. Most come from Germany, 16%. For 3% we filled the numbers of the country of birth.',
   }),
   CHL: list.of({ buys: 12_410, money: 6241 }, 2024, {
     at: 'Weighted by migrant_origin, 22 countries of birth',
@@ -149,9 +149,9 @@ export const payWhereTheyCameFrom = {
     at: 'Weighted by migrant_origin, 13 countries of birth',
     note: 'Known by country of birth: 98%. Most come from Venezuela, 96%.',
   }),
-  COM: list.of({ buys: 4736, money: 3037 }, 2024, {
-    at: 'Weighted by migrant_origin, 4 countries of birth',
-    note: 'Known by country of birth: 82%. Most come from Madagascar, 93%.',
+  COM: list.of({ buys: 7873, money: 5202 }, 2024, {
+    at: 'Weighted by migrant_origin, 5 countries of birth',
+    note: 'Known by country of birth: 89%. Most come from Madagascar, 86%. For 8% we filled the numbers of the country of birth.',
   }),
   CPV: list.of({ buys: 18_360, money: 11_200 }, 2024, {
     at: 'Weighted by migrant_origin, 22 countries of birth',
@@ -369,9 +369,9 @@ export const payWhereTheyCameFrom = {
     at: 'Weighted by migrant_origin, 50 countries of birth',
     note: 'Known by country of birth: 98%. Most come from Palestine, 37%. For 6% we filled the numbers of the country of birth.',
   }),
-  LCA: list.of({ buys: 53_730, money: 30_690 }, 2024, {
-    at: 'Weighted by migrant_origin, 35 countries of birth',
-    note: 'Known by country of birth: 86%. Most come from Guyana, 30%. For 13% we filled the numbers of the country of birth.',
+  LCA: list.of({ buys: 53_200, money: 30_660 }, 2024, {
+    at: 'Weighted by migrant_origin, 38 countries of birth',
+    note: 'Known by country of birth: 91%. Most come from Guyana, 28%. For 18% we filled the numbers of the country of birth.',
   }),
   LKA: list.of({ buys: 33_730, money: 20_720 }, 2024, {
     at: 'Weighted by migrant_origin, 43 countries of birth',
@@ -421,8 +421,8 @@ export const payWhereTheyCameFrom = {
     at: 'Weighted by migrant_origin, 12 countries of birth',
     note: 'Known by country of birth: 99%. Most come from Albania, 46%.',
   }),
-  MLI: list.of({ buys: 8849, money: 4216 }, 2024, {
-    at: 'Weighted by migrant_origin, 50 countries of birth',
+  MLI: list.of({ buys: 8867, money: 4222 }, 2024, {
+    at: 'Weighted by migrant_origin, 51 countries of birth',
     note: "Known by country of birth: 95%. Most come from Côte d'Ivoire, 42%. For 2% we filled the numbers of the country of birth.",
   }),
   MLT: list.of({ buys: 46_490, money: 37_110 }, 2024, {
@@ -698,9 +698,9 @@ export const payWhereTheyCameFrom = {
     at: 'Weighted by migrant_origin, 9 countries of birth',
     note: 'Known by country of birth: 73%. Most come from Australia, 28%. For 11% we filled the numbers of the country of birth.',
   }),
-  WSM: list.of({ buys: 40_370, money: 33_840 }, 2024, {
-    at: 'Weighted by migrant_origin, 20 countries of birth',
-    note: 'Known by country of birth: 88%. Most come from American Samoa, 37%. For 39% we filled the numbers of the country of birth.',
+  WSM: list.of({ buys: 39_590, money: 33_100 }, 2024, {
+    at: 'Weighted by migrant_origin, 21 countries of birth',
+    note: 'Known by country of birth: 91%. Most come from American Samoa, 36%. For 41% we filled the numbers of the country of birth.',
   }),
   YEM: list.of({ buys: 3950, money: 1497 }, 2024, {
     at: 'Weighted by migrant_origin, 9 countries of birth',
@@ -734,9 +734,9 @@ export const payWhereTheyCameFrom = {
     at: 'Weighted by migrant_origin, 9 countries of birth',
     note: 'Known by country of birth: 97%. Most come from Samoa, 69%.',
   }),
-  ATG: list.of({ buys: 43_370, money: 23_210 }, 2024, {
-    at: 'Weighted by migrant_origin, 32 countries of birth',
-    note: 'Known by country of birth: 97%. Most come from Guyana, 24%. For 28% we filled the numbers of the country of birth.',
+  ATG: list.of({ buys: 43_290, money: 23_160 }, 2024, {
+    at: 'Weighted by migrant_origin, 33 countries of birth',
+    note: 'Known by country of birth: 98%. Most come from Guyana, 24%. For 28% we filled the numbers of the country of birth.',
   }),
   BMU: list.of({ buys: 49_180, money: 41_180 }, 2024, {
     at: 'Weighted by migrant_origin, 27 countries of birth',
@@ -750,17 +750,17 @@ export const payWhereTheyCameFrom = {
     at: 'Weighted by migrant_origin, 10 countries of birth',
     note: 'Known by country of birth: 83%. Most come from New Zealand, 66%. For 4% we filled the numbers of the country of birth.',
   }),
-  CUW: list.of({ buys: 30_590, money: 21_480 }, 2024, {
-    at: 'Weighted by migrant_origin, 30 countries of birth',
-    note: 'Known by country of birth: 92%. Most come from Venezuela, 31%. For 5% we filled the numbers of the country of birth.',
+  CUW: list.of({ buys: 30_560, money: 21_450 }, 2024, {
+    at: 'Weighted by migrant_origin, 31 countries of birth',
+    note: 'Known by country of birth: 93%. Most come from Venezuela, 31%. For 5% we filled the numbers of the country of birth.',
   }),
   CYM: list.of({ buys: 28_140, money: 22_130 }, 2024, {
     at: 'Weighted by migrant_origin, 39 countries of birth',
     note: 'Known by country of birth: 99%. Most come from Jamaica, 40%. For 3% we filled the numbers of the country of birth.',
   }),
-  DMA: list.of({ buys: 27_640, money: 21_600 }, 2024, {
-    at: 'Weighted by migrant_origin, 29 countries of birth',
-    note: 'Known by country of birth: 77%. Most come from Haiti, 40%. For 13% we filled the numbers of the country of birth.',
+  DMA: list.of({ buys: 28_040, money: 21_770 }, 2024, {
+    at: 'Weighted by migrant_origin, 32 countries of birth',
+    note: 'Known by country of birth: 80%. Most come from Haiti, 38%. For 16% we filled the numbers of the country of birth.',
   }),
   ERI: list.of({ buys: 5563, money: 3129 }, 2024, {
     at: 'Weighted by migrant_origin, 21 countries of birth',
@@ -853,9 +853,9 @@ export const payWhereTheyCameFrom = {
     at: 'Weighted by migrant_origin, 11 countries of birth',
     note: 'Known by country of birth: 100%. Most come from Sudan, 67%. For 1% we filled the numbers of the country of birth.',
   }),
-  SXM: list.of({ buys: 28_580, money: 16_070 }, 2024, {
-    at: 'Weighted by migrant_origin, 29 countries of birth',
-    note: 'Known by country of birth: 83%. Most come from Dominican Republic, 16%. For 35% we filled the numbers of the country of birth.',
+  SXM: list.of({ buys: 27_590, money: 15_330 }, 2024, {
+    at: 'Weighted by migrant_origin, 31 countries of birth',
+    note: 'Known by country of birth: 91%. Most come from Dominican Republic, 14%. For 41% we filled the numbers of the country of birth.',
   }),
   SYC: list.of({ buys: 16_550, money: 7025 }, 2024, {
     at: 'Weighted by migrant_origin, 26 countries of birth',

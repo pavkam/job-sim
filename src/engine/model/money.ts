@@ -12,6 +12,7 @@ import type { Currency } from './currency';
 import type { Effects } from './effects';
 import { gapSeen } from './gapSeen';
 import type { MoneyNow, Work } from './month';
+import type { Output } from './output';
 import { inWhatItBuys, type ExpectPrices } from './pricePath';
 import type { ExpectRate, RatePath } from './ratePath';
 
@@ -121,7 +122,12 @@ export interface MoneySetup {
    * it is given, the bank goes by it: machines can be bought, and a low rate is what gets them bought. Without it the bank goes by
    * `gap`, forgets who is idle once machines have worn out, and never sees a shortage that its own low rate brings.
    */
-  readonly unmade?: () => number;
+  readonly unmade?: Output['unmade'];
+  /**
+   * Whether the bank answers how prices will move when its rate works: by then the gap is closed, so what is left is what people expect.
+   * Without it, it answers how they moved in the last month, a part of which it has ended already.
+   */
+  readonly looksAhead?: boolean;
   /**
    * By how much of its price a dollar of what households buy costs less to make than at the start, before companies keep a part:
    * because fewer people make it, and because pay is lower by `paySaved` dollars a year in all. Without it, by the size of GDP.
@@ -378,8 +384,15 @@ function moving(
     // Two gaps. A company asks less for goods that it could really make and can't sell. A bank looks at people (gapSeen.ts).
     const outputGap = month > 1 ? (setup.gap?.() ?? 0) : 0;
     const people = -gap / (1 - (setup.unemployment0 ?? 0));
+    const wantedOfPeople = (month > 1 ? setup.unmade?.() : undefined) ?? {
+      goods: outputGap,
+      byHired: 0,
+      byLetGo: 0,
+      hires: false,
+      perPerson: 1,
+    };
     const { gap: forBank, short } = gapSeen({
-      goods: month > 1 ? (setup.unmade?.() ?? outputGap) : 0,
+      ...wantedOfPeople,
       people,
       unsure: e.gapUnsure,
       idleCanMakeIt: setup.unmade !== undefined,
@@ -460,12 +473,13 @@ function moving(
     }
     const { together, anchor } = setup.abroad?.() ?? {};
     rate0 = known ?? anchor?.rate ?? 0;
+    const pricesForBank = setup.looksAhead ? at.expected : at.inflation;
     // A bank of several countries looks at all of them. Each country has a copy of that bank, and all copies see the same, so they
     // set one rate.
     const above = setup.calming === undefined ? 0 : setup.calming.above(month) + at.inflation;
     const seen =
       together === undefined
-        ? { inflation: at.inflation, outputGap: forBank, short, above }
+        ? { inflation: pricesForBank, outputGap: forBank, short, above }
         : {
             weight: together.weight,
             inflation: together.inflation[month]!,
@@ -565,7 +579,7 @@ function moving(
           rate0 -
           (Math.max(others, lowest) - Math.min(Math.max(0, lowest - others), e.bonds));
     told = {
-      inflation: at.inflation,
+      inflation: pricesForBank,
       outputGap: forBank,
       unsold: outputGap,
       short,

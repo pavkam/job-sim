@@ -8,19 +8,27 @@ export interface KindPay {
   readonly employees: ArrayLike<number>;
   /** What those who work in it for themselves would earn at the average pay of their occupations, a share of GDP. */
   readonly ownWork: ArrayLike<number>;
+  /**
+   * What the machines and buildings of each kind cost a year, a share of GDP: what wears out, and what those who paid for them ask.
+   * Without it they ask for nothing.
+   */
+  readonly capital?: ArrayLike<number>;
   /** All income from work, a share of GDP: of employees, and of those who work for themselves. */
   readonly all: number;
 }
 
 const STEPS = 60;
+/** Nobody asks for more than this many times the usual pay of an occupation. What is still missing then goes to all kinds alike. */
+const MOST_TIMES = 2 ** 20;
 
 /**
  * Pay by kind of business, a share of GDP, adding up to all income from work. Employees get what the accounts say. The rest is earned
  * by those who work for themselves: in every kind the same multiple of what others of their occupation earn on average, as they could do
- * that work elsewhere, but never more than the kind adds.
+ * that work elsewhere. Where what is left after the pay of employees can't pay both them and the machines and buildings in full, both get
+ * the same part of what they ask.
  * Where the accounts already hold more pay than all income from work, all kinds pay less in the same proportion.
  */
-export function payOfKinds({ added, employees, ownWork, all }: KindPay): Float64Array {
+export function payOfKinds({ added, employees, ownWork, capital, all }: KindPay): Float64Array {
   const paid = Float64Array.from(added, (value, s) => value * employees[s]!);
   const rest = all - sumOf(paid);
   if (rest <= 0) {
@@ -29,7 +37,12 @@ export function payOfKinds({ added, employees, ownWork, all }: KindPay): Float64
   }
   const alike = paid.map((_, s) => Math.max(0, ownWork[s]!));
   const room = paid.map((value, s) => Math.max(0, added[s]! - value));
-  const earned = (times: number) => alike.map((value, s) => Math.min(room[s]!, value * times));
+  const earned = (times: number) =>
+    alike.map((value, s) => {
+      const asked = value * times;
+      const both = asked + (capital?.[s] ?? 0);
+      return both > room[s]! ? (room[s]! * asked) / both : asked;
+    });
   const most = sumOf(room.filter((_, s) => alike[s]! > 0));
   let own: Float64Array;
   if (most <= rest) {
@@ -42,7 +55,7 @@ export function payOfKinds({ added, employees, ownWork, all }: KindPay): Float64
     }
   } else {
     let [low, high] = [0, 1];
-    while (sumOf(earned(high)) < rest) {
+    while (high < MOST_TIMES && sumOf(earned(high)) < rest) {
       high *= 2;
     }
     for (let k = 0; k < STEPS; k++) {

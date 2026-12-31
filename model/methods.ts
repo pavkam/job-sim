@@ -1550,11 +1550,12 @@ export const childCare: Method = {
   id: 'm_child_care',
   title: 'How much of social care is child care, and how much of it the state pays',
   explanation:
-    'Our kind of business "social care" holds care homes, help for old and disabled people, and child care together. They live by different rules: who needs a place for a child depends on whether the parents work.\n\nPeople\nWe take the employees that businesses report for child care, and those of all social care. To both we add the businesses without employees, each as one person. Many people look after children at home and work for themselves.\n\nSales\nThe same with what these businesses take in.\n\nWho pays\nThe OECD publishes what the state spends on child care, apart from preschool, as a part of GDP. We turn it into dollars and divide by all child care that is sold in the same year.\n\nPreschool classes in schools belong to education and are left out.',
+    'Our kind of business "social care" holds care homes, help for old and disabled people, and child care together. They live by different rules: who needs a place for a child depends on whether the parents work.\n\nPeople\nWe take the employees that businesses report for child care, and those of all social care. To both we add the businesses without employees, each as one person. Many people look after children at home and work for themselves. Their part of all who look after children is a figure of its own: who works alone can’t be let go, but earns less.\n\nSales\nThe same with what these businesses take in.\n\nWho pays\nThe OECD publishes what the state spends on child care, apart from preschool, as a part of GDP. We turn it into dollars and divide by all child care that is sold in the same year.\n\nPreschool classes in schools belong to education and are left out.',
   formula:
-    'part of people = child care (employees + alone) / social care (employees + alone); paid by state = spending on child care of GDP x GDP / child care sold',
+    'part of people = child care (employees + alone) / social care (employees + alone); part alone = child care alone / child care (employees + alone); paid by state = spending on child care of GDP x GDP / child care sold',
   inputs: [
     'child_care_part_of_care_jobs',
+    'child_care_part_alone',
     'child_care_part_of_care_sales',
     'child_care_paid_by_state',
   ],
@@ -1575,12 +1576,12 @@ export const childCareLent: Method = {
   id: 'm_child_care_lent',
   title: 'Child care in countries where we have no figure of our own',
   explanation:
-    'So far we worked these figures out for the United States alone. Every other country borrows them until it has its own.\n\nThis can be far off. A first look at figures of Eurostat says that the state pays about four fifths of child care in the European Union, though preschool may be in that.',
+    'So far we worked these figures out for the United States alone. Every other country borrows them until it has its own.\n\nThis can be far off, as poor and rich countries look after children in different ways.\n\nWhat the state pays is not borrowed. A first look at figures of Eurostat says that it pays about four fifths of child care in the European Union, though preschool may be in that. In the United States it is about a quarter.',
   formula: 'value = value of the United States',
   inputs: [
     'child_care_part_of_care_jobs',
+    'child_care_part_alone',
     'child_care_part_of_care_sales',
-    'child_care_paid_by_state',
   ],
   maths: {
     tex: String.raw`x = x_{\text{USA}}`,
@@ -2375,6 +2376,23 @@ export const jobsInSmallPlaces: Method = {
       's: share who work in small places [jobs_in_small_places]',
       'E_{<20}: employees in places with fewer than 20',
       'E: all employees of this kind',
+    ],
+  },
+};
+export const jobsJapanSplit: Method = {
+  id: 'm_jobs_japan_split',
+  title: 'Workers in wholesale, insurance and law firms in Japan',
+  explanation:
+    'Japan’s labour survey reaches us through the ILO with all of trade counted as shops, all of finance as banks, and nobody in law and accounting firms.\n\nJapan’s census of businesses counts the people in every place of work in 2021 and tells these kinds apart. We keep the size of trade, of finance and of professional services from the ILO, and split each with the census.\n\nThe census sorts businesses by a list of its own. We moved what the international list has elsewhere: wholesale and repair of cars go with shops, and insurance agents go with finance.',
+  formula:
+    'share of a kind = share of the branch (ILO) * people in the kind / people in the branch (census)',
+  inputs: ['employment_by_sector'],
+  maths: {
+    tex: String.raw`s_k = S \cdot \dfrac{p_k}{\sum_j p_j}`,
+    where: [
+      's_k: share of all workers who are in this kind of business',
+      'S: share of all workers who are in its branch',
+      'p: people that the census counts in a kind',
     ],
   },
 };
@@ -3558,17 +3576,45 @@ export const payByGroupGulf: Method = {
     ],
   },
 };
+export const payByGroupJapan: Method = {
+  id: 'm_pay_by_group_japan',
+  title: 'Pay by kind of work in Japan',
+  explanation:
+    'The Ministry of Health, Labour and Welfare asks companies what they pay in 144 jobs. We place each job in one of our occupations. That is our judgement.\n\nPay for a year\nFull-time staff: twelve months of regular pay with overtime, and the yearly bonus. Part-time staff: pay for an hour, by hours a day, by days a month, by twelve, and the bonus. Both count by how many they are.\n\nThe ratio\nEach kind of work is the average of its occupations, weighed by how many work in each. We divide it by the same average of everybody, so 1 means average pay.\n\nLimits\nCompanies with fewer than 10 workers are not in it, and neither are public servants, such as most teachers of state schools and the police. Part-time staff counts in full, so a kind of work with many of them, such as shops and restaurants, looks poorly paid for a year.',
+  formula: 'average over occupations of pay for a year / the same for everybody',
+  inputs: ['employment_by_occupation', 'employment_by_group'],
+  maths: {
+    tex: String.raw`r_g = \frac{\sum_{o \in g} n_o\, w_o / \sum_{o \in g} n_o}{\bar w}`,
+    where: [
+      'r_g: pay of kind of work g, as a ratio to the average; w_o: average pay for a year in occupation o; n_o: share of all workers in occupation o; w̄: the same average for everybody',
+    ],
+  },
+};
 export const payByGroupRich: Method = {
   id: 'm_pay_by_group_rich',
   title: 'Pay by kind of work in rich countries of Asia and the Pacific without a figure',
   explanation:
-    "This is a guess. No survey was found that says what each kind of work earns here. We take the middle of all rich countries that have one, and scale it so that everybody together earns the average.\n\nWhy not the neighbours\nThe rich neighbours with figures are Brunei, Hong Kong and Singapore. Many who do simple work there come from abroad and earn little, so builders would earn less than half of the average. That doesn't fit Australia or Japan.\n\nHow good it is\nKorea has its own survey. This rule would have said 0.80 of the average for trades, and the survey says 0.79. For managers it would have been far too low: about 1.9 against 3.0.",
+    "This is a guess. No survey was found that says what each kind of work earns here. We take the middle of all rich countries that have one, and scale it so that everybody together earns the average.\n\nWhy not the neighbours\nThe rich neighbours with figures are Brunei, Hong Kong and Singapore. Many who do simple work there come from abroad and earn little, so builders would earn less than half of the average. That doesn't fit Australia or Japan.\n\nHow good it is\nJapan, Korea and Taiwan have surveys of their own, so we can test it. For trades the rule would have said 0.84, 0.80 and 0.80 of the average, and the surveys say 0.83, 0.79 and 0.71. For shops and restaurants in Japan it would have said 0.71 and the survey says 0.49, since most who work there are part-time. For managers in Korea it would have said about 1.9 and the survey says 3.0.",
   formula: 'middle of rich countries / sum over groups of share of workers x middle',
   inputs: ['pay_by_group', 'employment_by_group'],
   maths: {
     tex: String.raw`r_g = \frac{m_g}{\sum_h e_h\, m_h}`,
     where: [
       'r_g: pay of kind of work g, as a ratio to the average; m_g: the middle of all rich countries with a survey; e_h: share of workers in kind h',
+    ],
+  },
+};
+export const payByGroupTaiwan: Method = {
+  id: 'm_pay_by_group_taiwan',
+  title: 'Pay by kind of work in Taiwan',
+  explanation:
+    'The Ministry of Labor takes the pay of a whole year from tax records, with bonuses and without overtime, for seven large groups of occupations. Craft and machine workers are one group there. We average them for each kind of work, weighed by how many work in each occupation, and divide by the same average of everybody.\n\nFarm work\nIt is not in that survey. We take what farm workers earn against craft workers from the survey of households of May 2023.\n\nLimits\nOnly full-time staff in industry and services. Farms, offices of the state and public schools up to universities are not in it.',
+  formula: 'average over occupations of pay for a year / the same for everybody',
+  inputs: ['employment_by_occupation', 'employment_by_group'],
+  maths: {
+    tex: String.raw`r_g = \frac{\sum_{o \in g} n_o\, w_o / \sum_{o \in g} n_o}{\bar w}`,
+    where: [
+      'r_g: pay of kind of work g, as a ratio to the average; w_o: average pay for a year in occupation o; n_o: share of all workers in occupation o; w̄: the same average for everybody',
     ],
   },
 };
@@ -4419,6 +4465,25 @@ export const kindPayWorld: Method = {
       'o: share of its people who work for themselves',
       'n: its people',
       'c: country',
+    ],
+  },
+};
+export const lawFirms: Method = {
+  id: 'm_law_firms',
+  title: 'Law and accounting firms, and head offices with consultants',
+  explanation:
+    'National accounts publish law and accounting together with head offices and consulting. They are two kinds of business here.\n\nThe size of both together stays as published. Eurostat’s business statistics say how much each of the two adds, and we share the sum by that. Where a country is not in them, we share it by how many people work in each, from its labour survey.\n\nEngineers, researchers and advertising are in the same kind of business as consultants, but not in that sum. They have figures of their own, which we add.',
+  formula:
+    'law and accounting = published sum / GDP * value added of law and accounting / value added of the two (business statistics)',
+  inputs: ['sector_value_added'],
+  maths: {
+    tex: String.raw`v = \dfrac{A}{Y} \cdot \dfrac{a_{69}}{a_{69} + a_{70}}`,
+    where: [
+      'v: what law and accounting firms add, of GDP',
+      'A: published value added of both together',
+      'Y: GDP',
+      'a_69: law and accounting in the business statistics',
+      'a_70: head offices and consulting there',
     ],
   },
 };

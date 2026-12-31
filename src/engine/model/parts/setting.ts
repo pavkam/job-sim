@@ -21,6 +21,7 @@ import type { Abroad, Probe } from '../simulation';
 import type { Start } from '../start';
 import { beginOwnersSpending } from '../ownersSpending';
 import { ofLastingDollar } from './ends';
+import { hiringHere, hiringLacks } from '../hiringHere';
 import { beginLoansHere } from '../loansHere';
 import { beginOwnersHere } from '../ownersHere';
 
@@ -105,6 +106,18 @@ export function settingOf(given: Given) {
           buildMonths: e.capitalGapMonths,
         })
       : undefined;
+  if (probe?.newRules?.hiring && doors) {
+    throw new Error('Hiring where customers wait does not know yet who comes with a new place');
+  }
+  /** Under the new rules only: in which kinds of business one more person pays. */
+  const hiring = probe?.newRules?.hiring
+    ? hiringHere(country, start, taxonomy.occupations, effects)
+    : undefined;
+  if (probe?.newRules?.hiring && !hiring) {
+    throw new Error(
+      `${country.iso3} lacks what hiring goes by: ${hiringLacks(country).join(', ') || 'pay by occupation'}`,
+    );
+  }
   const stateCut = (month: number): number => (probe?.stateCut ?? 0) - (missing?.state[month] ?? 0);
   const lasting = probe?.newRules?.lasting;
   /** Of a dollar that lasts, what people spend. Under the new rules only. */
@@ -125,7 +138,7 @@ export function settingOf(given: Given) {
         months,
         gdp0,
         usualRise,
-        spentByShort: effects.ofBand('mpc_by_band', BAND_IDS[0]),
+        spentByShort: probe.newRules.shortSpend ? 1 : effects.ofBand('mpc_by_band', BAND_IDS[0]),
       })
     : undefined;
   /** Under the new rules only: people who aren't short of money. */
@@ -169,6 +182,7 @@ export function settingOf(given: Given) {
     ofLasting: spentOfLasting?.workers,
     employed,
     doors,
+    hiring,
     alone,
   };
 }

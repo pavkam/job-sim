@@ -492,7 +492,10 @@ export const georgia = countryModel({
   },
 
   industries: {
-    valueAdded: withRest(table.industries.valueAdded.GEO, estimatedBy(method.sectorSplit)),
+    valueAdded: withRest(
+      table.industries.valueAdded.GEO,
+      estimatedBy(method.sectorSplit, method.lawFirms),
+    ),
     paysEmployees: withRest(table.industries.paysEmployees.GEO, estimatedBy(method.kindPayGroup)),
     workForThemselves: table.industries.workForThemselves.GEO,
     workers: estimatedBy(method.sectorSplitOwn),

@@ -41,16 +41,47 @@ export const payOfGroups: readonly Check[] = [
     'Only this survey was read',
   )
     .own()
-    .of({ 'ARE KOR': 'whole' }),
+    .of({ 'ARE JPN KOR': 'whole' }),
   check(
     'second_source',
     'no_second_source',
     'researcher-2',
     '2026-12-31',
-    'Lent from other countries. The statistics office of this one was not read yet',
+    'Lent from other countries. The office of this one could not be read by a program, or was not read yet',
   )
     .own()
-    .of({ 'AUS BHR GUM JPN KWT MAC NCL NZL OMN PYF TWN': 'whole' }),
+    .of({ 'AUS BHR GUM KWT MAC NCL NZL OMN PYF': 'whole' }),
+  check(
+    'second_source',
+    'differs_explained',
+    'researcher-2',
+    '2026-12-31',
+    'A survey of households asks for regular pay without bonuses. It has part-timers, farms and the state, and one number for craft, machine and simple work',
+    from.taiwanIncomeMainJob,
+  )
+    .own()
+    .with(['value', 'off', 'year'], {
+      TWN: {
+        farming: [0.7825, 7.6, 2023],
+        factory: [0.8382, 7.6, 2023],
+        trades: [0.8382, 18.4, 2023],
+        services: [0.7983, 15.5, 2023],
+        knowledge: [1.2302, -11.5, 2023],
+        care: [1.1126, -8.6, 2023],
+      },
+    }),
+  check(
+    'second_source',
+    'agrees',
+    'researcher-2',
+    '2026-12-31',
+    'A survey of households asks for regular pay without bonuses. It has part-timers, farms and the state, and one number for craft, machine and simple work',
+    from.taiwanIncomeMainJob,
+  )
+    .own()
+    .with(['value', 'off', 'year'], {
+      TWN: { office: [0.8272, 1.7, 2023], executive: [1.9204, 1.1, 2023] },
+    }),
   check(
     'second_source',
     'agrees',

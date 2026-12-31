@@ -56,7 +56,7 @@ export const taiwan = countryModel({
     averagePay: estimatedBy(method.taiwanFromPeers),
     readyForAi: estimatedBy(method.aiPreparednessFill),
     groups: estimatedBy(method.groupSplitCluster),
-    payOfGroups: estimatedBy(method.payByGroupRich),
+    payOfGroups: estimatedBy(method.payByGroupTaiwan),
     payMedian: estimatedBy(method.payFromTenths),
     bestPaidTenthFrom: estimatedBy(method.payFromTenths),
     paySpreadWithin: estimatedBy(method.paySpreadWithin),

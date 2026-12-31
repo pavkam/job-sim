@@ -463,6 +463,22 @@ export const sweFramework = source({
   read: '2026-12-30',
   licence: 'quoted for single figures from a law or an official report',
 });
+export const taiwanIncomeMainJob = source({
+  id: 'taiwan_income_main_job',
+  title: 'Income of employees from their main job, May 2023 (in Chinese)',
+  publisher: 'Directorate-General of Budget, Accounting and Statistics, Taiwan',
+  url: 'https://statdb.mol.gov.tw/html/woman/113/113genst10.pdf',
+  read: '2026-12-31',
+  licence: 'Open Government Data License, version 1.0 (Taiwan): free to use with attribution',
+});
+export const taiwanPayByOccupation = source({
+  id: 'taiwan_pay_by_occupation',
+  title: 'Survey of pay by occupation, July 2025 (in Chinese)',
+  publisher: 'Ministry of Labor, Taiwan',
+  url: 'https://www.mol.gov.tw/1607/1632/1633/90814/post',
+  read: '2026-12-31',
+  licence: 'Open Government Data License, version 1.0 (Taiwan): free to use with attribution',
+});
 export const gbrCharter = source({
   id: 'gbr_charter',
   title: 'Charter for Budget Responsibility, February 2026',
@@ -3921,6 +3937,15 @@ export const eurostatRentsPaid = source({
   publisher: 'Eurostat',
   url: 'https://ec.europa.eu/eurostat/databrowser/view/nama_10_co3_p3/default/table',
   read: '2026-12-30',
+  licence: 'Eurostat reuse policy: free with attribution',
+});
+export const eurostatSbsActivity = source({
+  id: 'eurostat_sbs_activity',
+  title:
+    'Structural business statistics: enterprises by detailed activity (sbs_ovw_act), value added',
+  publisher: 'Eurostat',
+  url: 'https://ec.europa.eu/eurostat/databrowser/view/sbs_ovw_act/default/table',
+  read: '2026-12-31',
   licence: 'Eurostat reuse policy: free with attribution',
 });
 export const oecdHm13 = source({
@@ -8651,6 +8676,24 @@ export const jaimovichRebeloWong2018 = source({
   url: 'https://www.kellogg.northwestern.edu/faculty/rebelo/htm/Trading.pdf',
   read: '2026-12-29',
   licence: 'quoted for figures; the authors keep all rights',
+});
+export const japanEconomicCensus2021 = source({
+  id: 'japan_economic_census_2021',
+  title:
+    '2021 Economic Census for Business Activity, Tabulation Across Industries, Table 9-2: persons engaged by industry groups',
+  publisher: 'Statistics Bureau of Japan and Ministry of Economy, Trade and Industry',
+  url: 'https://www.e-stat.go.jp/en/stat-search/file-download?statInfId=000040067886&fileKind=0',
+  read: '2026-12-31',
+  licence:
+    'CC BY 4.0 (the terms of e-Stat are compatible with it, and its numerical data may be used freely)',
+});
+export const japanWageStructure = source({
+  id: 'japan_wage_structure',
+  title: 'Basic Survey on Wage Structure 2024, pay by small occupation group (in Japanese)',
+  publisher: 'Ministry of Health, Labour and Welfare, Japan (e-Stat)',
+  url: 'https://www.e-stat.go.jp/stat-search/files?toukei=00450091&tstat=000001011429',
+  read: '2026-12-31',
+  licence: 'e-Stat terms of use, compatible with CC BY 4.0; changed by us',
 });
 export const oecdTaxSteps = source({
   id: 'oecd_tax_steps',

@@ -583,7 +583,10 @@ export const northMacedonia = countryModel({
   },
 
   industries: {
-    valueAdded: withRest(table.industries.valueAdded.MKD, estimatedBy(method.sectorSplit)),
+    valueAdded: withRest(
+      table.industries.valueAdded.MKD,
+      estimatedBy(method.sectorSplit, method.lawFirms),
+    ),
     paysEmployees: withRest(table.industries.paysEmployees.MKD, estimatedBy(method.kindPayGroup)),
     workForThemselves: withRest(
       table.industries.workForThemselves.MKD,

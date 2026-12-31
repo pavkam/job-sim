@@ -546,7 +546,10 @@ export const unitedKingdom = countryModel({
   },
 
   industries: {
-    valueAdded: withRest(table.industries.valueAdded.GBR, estimatedBy(method.sectorSplit)),
+    valueAdded: withRest(
+      table.industries.valueAdded.GBR,
+      estimatedBy(method.sectorSplit, method.lawFirms),
+    ),
     paysEmployees: withRest(table.industries.paysEmployees.GBR, estimatedBy(method.kindPayGroup)),
     workForThemselves: table.industries.workForThemselves.GBR,
     workers: estimatedBy(method.sectorSplitOwn),

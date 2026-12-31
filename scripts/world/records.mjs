@@ -304,6 +304,25 @@ function merged(path, before, now, after) {
   }
 }
 
+/** While `on`, no script writes anything. What each would have made of the records of today is `found` instead. */
+export const compare = { on: false, found: [] };
+
+/**
+ * The numbers of a script that would be another one now, or gone, by more than `apart` of what they are. One that is only new says
+ * nothing about the old ones: some places have no estimates on purpose, since nobody can simulate them.
+ */
+export function otherNumbers(before, { mine, facts }, apart = 0.005) {
+  const now = new Map(facts.map(cells => [numberOf(cells), Number(cells.value)]));
+  return before.facts
+    .filter(({ cells }) => mine(cells))
+    .flatMap(({ cells }) => {
+      const [id, was] = [numberOf(cells), Number(cells.value)];
+      const is = now.get(id);
+      const isSame = is !== undefined && Math.abs(is - was) <= apart * Math.abs(was) + 1e-6;
+      return isSame ? [] : [{ id, was, is }];
+    });
+}
+
 /** What becomes of each file, undefined where it goes. `read` gives a file as it is now. Nothing is written yet. */
 export async function changesOf(before, after, tools, read) {
   const [old, made] = [filesOf(before, tools), filesOf(after, tools)];
@@ -489,6 +508,12 @@ export function rowsTaken(before, changes, isOwn) {
 /** The same for several parts, one after the other, written at once. */
 export async function keepEach(parts) {
   const { rows } = await model();
+  if (compare.on) {
+    compare.found.push(
+      ...parts.filter(({ facts }) => facts).flatMap(part => otherNumbers(rows, part)),
+    );
+    return;
+  }
   const places = new Set(readTable('data/taxonomy/countries.csv').map(({ iso3 }) => iso3));
   let after = rows;
   for (const given of parts) {

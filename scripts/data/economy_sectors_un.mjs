@@ -50,7 +50,7 @@ const full = new Set(va.filter((r) => FULL.has(r.source_id)).map((r) => r.iso3))
 
 // What a worker adds in each kind of business against the average of the country, from accounts that tell the kinds apart.
 const jobs = new Map();
-for (const f of ['labour_more', 'economy_sectors_tiva']) {
+for (const f of ['labour_more', 'labour_japan', 'economy_sectors_tiva']) {
   for (const r of readTable('data/facts/' + f + '.csv').filter((x) => x.indicator === 'employment_by_sector')) {
     (jobs.get(r.iso3) ?? jobs.set(r.iso3, {}).get(r.iso3))[r.category] = Number(r.value);
   }

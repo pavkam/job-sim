@@ -6,6 +6,7 @@ import {
   changedIn,
   changesOf,
   listed,
+  otherNumbers,
   outdated,
   placeOf,
   rowsAfter,
@@ -46,6 +47,17 @@ describe('what a script of research puts into model/', () => {
     const after = rowsAfter(rows, { by: 'someone', mine, facts: changed() });
     expect(outdated(rows, after)[0]).toContain('looked at the old number');
     expect(outdated(rows, rows)).toEqual([]);
+  });
+
+  it('tells which numbers a script would change, without writing: not one that is only rounded, and not one that is only new', () => {
+    expect(otherNumbers(rows, { mine, facts: rates })).toEqual([]);
+    const [other] = otherNumbers(rows, { mine, facts: changed() });
+    expect(other).toMatchObject({ id: 'BRA/unemployment_rate/', is: 0.0611 });
+    const rounded = rates.map(cells => ({ ...cells, value: String(Number(cells.value) * 1.001) }));
+    expect(otherNumbers(rows, { mine, facts: rounded })).toEqual([]);
+    expect(otherNumbers(rows, { mine, facts: rates.slice(1) })).toHaveLength(1);
+    const isOther = (row: Cells) => row.iso3 !== rates[0]!.iso3 && mine(row);
+    expect(otherNumbers(rows, { mine: isOther, facts: rates })).toEqual([]);
   });
 
   it('keeps the old value at a check whose number changes, until somebody looks again', () => {

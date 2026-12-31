@@ -21,6 +21,9 @@ What we know is missing or weak, on 2026-12-29 at commit e60327d. Nothing here s
 7. Japan and DR Congo: 0% of workers in wholesale, because the survey doesn't tell it from shops. Fill the split from similar countries.
 8. Yemen: World Bank and IMF differ by a factor of 2 in GDP. South Sudan: imports of 225% of GDP (2015) can't be right. Venezuela: a labour share of 9.7%. DR Congo and Laos: GDP by group is rough. Don't use these as examples.
 9. Pay by occupation is measured for the United States, and for doctors and nurses in 38 countries. Elsewhere it is spread as in the United States. The United Kingdom, Canada and Australia publish their own.
+   **Pay by kind of work of Australia and New Zealand is lent from other rich countries**, although both publish it. A person can fetch it:
+   - Australia: Australian Bureau of Statistics, [Employee Earnings and Hours, Australia](https://www.abs.gov.au/statistics/labour/earnings-and-working-conditions/employee-earnings-and-hours-australia/latest-release), May 2025, the table of weekly earnings by occupation. The site refuses programs, so we couldn't read what it allows. Look at its copyright page first.
+   - New Zealand: Stats NZ, "Earnings from main wage and salary job by occupation (ANZSCO), sex, age group, and ethnic group", June quarter 2026, in [Aotearoa Data Explorer](https://explore.data.stats.govt.nz). Its service for programs needs an account. Its content is CC BY 4.0, so it may be passed on with the source named.
 10. The tax share of the richest tenth is rather too low, because the OECD publishes only fifths.
 11. How it works says 100% of the numbers were worked out again, and right below that 1% are checked only by their total. Both come from the build; the second counts only readings that agree. Mend in `scripts/build-data/coverage.ts`.
 12. The dev server notices new data only once. Restart it after changing data.

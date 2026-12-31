@@ -191,18 +191,18 @@ Tried on 31 December 2026 in 180 countries, with the closings, reasons, reserves
 
 ## In a run
 
-Behind the switch, [openDoors.ts](../../src/engine/model/openDoors.ts). For every country, since a kind of business without a number of its own borrows the one of [the world's row](../research/closing_everywhere.md), marked as an estimate. The state and banks have rules of their own, and some kinds have accounts that leave a place nothing: food service in Brazil, construction in India, shops in Indonesia, social care in the United States. They follow today's rule, and the run names them. The equation and the proofs OD1 to OD8 are [here](equations.md#places-that-shut-close-and-open).
+Behind the switch, [openDoors.ts](../../src/engine/model/openDoors.ts). For every country, since a kind of business without a number of its own borrows the one of [the world's row](../research/closing_everywhere.md), marked as an estimate. The state and banks have rules of their own, and 23 of 4,594 kinds in 180 countries have accounts that leave a place nothing, none of them in the ten countries below. They follow today's rule, and the run names them. The equation and the proofs OD1 to OD8 are [here](equations.md#places-that-shut-close-and-open).
 
 **In the United States** the state buys 1% of GDP less for good. Jobs in %, after so many years. In all rows nobody lays off who works for themselves, and no other new rule is on:
 
 | | 1 | 2 | 5 | 10 |
 | --- | --- | --- | --- | --- |
 | Today's rule | −0.29 | −0.30 | −0.12 | −0.10 |
-| Closing | −0.65 | −0.73 | −0.06 | −0.13 |
-| Closing, smallest staff 0.15 of all | −0.74 | −0.82 | −0.06 | −0.13 |
-| Closing, smallest staff 0.65 of all | −0.59 | −0.65 | −0.06 | −0.12 |
+| Closing | −0.67 | −0.76 | −0.06 | −0.10 |
+| Closing, smallest staff 0.15 of all | −0.77 | −0.87 | −0.06 | −0.09 |
+| Closing, smallest staff 0.65 of all | −0.61 | −0.68 | −0.06 | −0.09 |
 | Today's rule, the rate of the bank held | −0.30 | −0.38 | −0.45 | −0.34 |
-| Closing, the rate held | −0.68 | −1.01 | −1.09 | −0.76 |
+| Closing, the rate held | −0.70 | −1.07 | −1.17 | −0.80 |
 
 - **About twice as many jobs go in the first two years.** What was [expected before](#what-i-expect) holds in part: jobs come back later than sales. But a shallow slump doesn't cost few jobs at first.
 - **That jobs are back after five years is the bank's doing.** A deeper hole makes it cut more, and its help comes late. With the rate held they stay away.
@@ -212,15 +212,15 @@ Behind the switch, [openDoors.ts](../../src/engine/model/openDoors.ts). For ever
 
 | | Cut, 2 years | Cut, 10 years | Machines, 2 years | Machines, 10 years |
 | --- | --- | --- | --- | --- |
-| United States | −0.30, −0.73 | −0.10, −0.13 | −7.8, −9.4 | −15.6, −18.5 |
+| United States | −0.30, −0.76 | −0.10, −0.10 | −7.8, −9.6 | −15.6, −18.7 |
 | Germany | −0.39, −0.95 | −0.25, −0.38 | −7.3, −8.1 | −16.2, −17.5 |
-| Spain | −0.42, −0.94 | −0.33, −0.49 | −7.0, −7.7 | −15.8, −16.8 |
-| Poland | −0.21, −0.41 | −0.11, −0.06 | −6.2, −6.7 | −13.8, −15.3 |
+| Spain | −0.42, −1.01 | −0.33, −0.53 | −7.0, −7.7 | −15.8, −16.8 |
+| Poland | −0.21, −0.43 | −0.11, −0.06 | −6.2, −6.7 | −13.8, −15.3 |
 | Turkey | −0.37, −0.83 | −0.13, −0.23 | −5.4, −6.0 | −6.5, −6.1 |
-| Brazil | −0.27, −0.61 | −0.09, −0.09 | −5.4, −6.2 | −6.4, −6.3 |
+| Brazil | −0.27, −0.71 | −0.09, −0.10 | −5.4, −6.5 | −6.4, −6.4 |
 | Mexico | −0.07, −0.17 | −0.02, −0.04 | −2.7, −3.1 | −0.5, −0.5 |
-| Indonesia | −0.27, −0.59 | −0.08, −0.10 | −3.5, −3.9 | −3.3, −3.5 |
-| India | −0.06, −0.11 | −0.01, −0.02 | −1.3, −1.4 | −0.2, −0.3 |
+| Indonesia | −0.27, −0.71 | −0.08, −0.10 | −3.5, −4.2 | −3.3, −3.6 |
+| India | −0.06, −0.14 | −0.01, −0.02 | −1.3, −1.5 | −0.2, −0.3 |
 | Ethiopia | −0.03, −0.07 | 0.00, −0.01 | −0.4, −0.5 | −0.1, −0.1 |
 
 **Places that the shock takes are not told to the doors yet.** Where a shock takes places and what was made there, as a flood does, the rule still counts all places of the start. It sees fewer customers for each and closes more, while the places that are left are sold out. With 5% of all places lost in each of two years, 7.1% of American jobs are gone after 20 years with closing and 5.8% without. Both should come back as new places open. Two links are missing: the lost places have to leave the count, and what new places can make has to come back into what the country can make (H22, tasks 1209 and 1044).

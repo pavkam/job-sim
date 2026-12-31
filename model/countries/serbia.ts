@@ -471,7 +471,10 @@ export const serbia = countryModel({
   },
 
   industries: {
-    valueAdded: withRest(table.industries.valueAdded.SRB, estimatedBy(method.sectorSplit)),
+    valueAdded: withRest(
+      table.industries.valueAdded.SRB,
+      estimatedBy(method.sectorSplit, method.lawFirms),
+    ),
     paysEmployees: withRest(table.industries.paysEmployees.SRB, estimatedBy(method.kindPayGroup)),
     workForThemselves: table.industries.workForThemselves.SRB,
     workers: estimatedBy(method.sectorSplitOwn),

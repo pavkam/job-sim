@@ -540,7 +540,10 @@ export const denmark = countryModel({
   },
 
   industries: {
-    valueAdded: withRest(table.industries.valueAdded.DNK, estimatedBy(method.sectorSplit)),
+    valueAdded: withRest(
+      table.industries.valueAdded.DNK,
+      estimatedBy(method.sectorSplit, method.lawFirms),
+    ),
     paysEmployees: table.industries.paysEmployees.DNK,
     workForThemselves: withRest(
       by.industries.workForThemselves.of(

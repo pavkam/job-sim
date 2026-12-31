@@ -10,6 +10,8 @@ export interface SectorWork {
   missing: number;
   extra: number;
   grown: number;
+  /** What one person hired for customers makes, 1 as one at the start: more where machines come along. */
+  perPerson: number;
   /** Share less that each person gets done, out of worry about their job. */
   lessDone: number;
 }
@@ -31,14 +33,14 @@ export interface Industry {
 
 /** A job stands for all that is made there, not only for its pay: machines and buildings make nothing without people. */
 const standard: Industry = {
-  make(sales, { work, missing, extra, grown, lessDone }, outputKept, made) {
+  make(sales, { work, missing, extra, grown, perPerson, lessDone }, outputKept, made) {
     const perPay = work > 0 ? 1 / work : 0;
     made.less = (1 - outputKept) * perPay * missing;
     made.more = perPay * extra;
-    made.growth = perPay * grown;
+    made.growth = perPay * grown * perPerson;
     const possible = Math.max(0, 1 - made.less + made.more + made.growth);
     // Only what people make: machines that took over a job don't worry.
-    made.undone = lessDone * Math.max(0, 1 - perPay * missing + made.more + made.growth);
+    made.undone = lessDone * Math.max(0, 1 - perPay * missing + made.more + perPay * grown);
     made.output = Math.min(sales, possible - made.undone);
   },
 };

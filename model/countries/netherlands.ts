@@ -540,7 +540,10 @@ export const netherlands = countryModel({
   },
 
   industries: {
-    valueAdded: withRest(table.industries.valueAdded.NLD, estimatedBy(method.sectorSplit)),
+    valueAdded: withRest(
+      table.industries.valueAdded.NLD,
+      estimatedBy(method.sectorSplit, method.lawFirms),
+    ),
     paysEmployees: withRest(table.industries.paysEmployees.NLD, estimatedBy(method.kindPayGroup)),
     workForThemselves: withRest(
       by.industries.workForThemselves.of(

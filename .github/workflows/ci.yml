@@ -15,7 +15,9 @@ concurrency:
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
-  check:
+  # Three jobs side by side. One after the other they took more than twenty minutes.
+  style:
+    name: Types, lint and format
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
@@ -27,10 +29,44 @@ jobs:
       - run: npm ci
       - name: Check every record and build the data
         run: npm run data
-      - name: Types, lint, format and tests
-        run: npm run check
-      - name: Build the app
-        run: npm run build
+      - run: npm run types
+      - run: npm run lint
+      - run: npm run format:check
+
+  tests:
+    name: Tests, part ${{ matrix.part }} of 4
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      # All parts run to their end, so that one look shows everything that fails.
+      fail-fast: false
+      matrix:
+        part: [1, 2, 3, 4]
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - name: Check every record and build the data
+        run: npm run data
+      - run: npx vitest run --shard=${{ matrix.part }}/4
+
+  build:
+    name: Build the app
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - name: Check every record and build the data
+        run: npm run data
+      - run: npm run build
         env:
           SITE_URL: https://pavkam.dev/job-sim
       - name: Keep the build for the website
@@ -42,7 +78,7 @@ jobs:
   deploy:
     name: Deploy to pavkam.dev/job-sim
     if: github.ref == 'refs/heads/main'
-    needs: check
+    needs: [style, tests, build]
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:

@@ -4,10 +4,24 @@
  */
 
 export interface Goods {
-  /** What is asked for or made, against what people make in normal times, a share of GDP: below 0 goods stay unmade, above 0 they are short. */
+  /**
+   * What is asked for or made, against what people make in normal times, a share of GDP: below 0 goods stay unmade, above 0 they are short.
+   * What people make who were hired for more customers than at the start is left out: that is the boom, or the way out of a shortage.
+   */
   readonly goods: number;
+  /** What those people make, a share of GDP. */
+  readonly byHired: number;
   /** People at work beyond the usual, a share of all who look for work: below 0 they are idle. */
   readonly people: number;
+  /**
+   * What those would make whom companies let go because customers stay away, a share of GDP. They are idle, and the goods they don't make
+   * are in `goods` already.
+   */
+  readonly byLetGo: number;
+  /** Companies hire one for one while customers wait (hiringNow.ts), so what more is asked for brings idle people work. */
+  readonly hires: boolean;
+  /** What one more person at work would make, 1 as much as one at the start: more where machines or open doors are there already. */
+  readonly perPerson: number;
   /** How far a bank can be wrong about the first, a share of GDP. */
   readonly unsure: number;
   /**
@@ -30,8 +44,26 @@ export interface GapSeen {
  * over from the one to the other and never jumps. Fewer people out of work than usual let it take back its help, and no more than that:
  * machines may make all that is asked for.
  */
-export function gapSeen({ goods, people, unsure, idleCanMakeIt }: Goods): GapSeen {
-  const short = Math.max(0, idleCanMakeIt ? goods + Math.min(0, people) : goods);
+export function gapSeen({
+  goods,
+  byHired,
+  byLetGo,
+  hires,
+  people,
+  perPerson,
+  unsure,
+  idleCanMakeIt,
+}: Goods): GapSeen {
+  if (hires && idleCanMakeIt) {
+    // One sum: what is asked for against what all could make who can work. A dollar more of it closes a dollar of the gap, sold out or not.
+    const all = goods + Math.min(0, people * perPerson - byHired + byLetGo);
+    return { gap: all, short: Math.max(0, all) };
+  }
+  // Who was out of work and is hired for a customer who waits is no longer idle, and nothing is shorter for it.
+  const short = Math.max(
+    0,
+    idleCanMakeIt ? goods + Math.min(0, people * perPerson - byHired) : goods,
+  );
   if (short > 0) {
     return { gap: short, short };
   }

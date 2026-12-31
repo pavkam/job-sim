@@ -520,7 +520,10 @@ export const albania = countryModel({
   },
 
   industries: {
-    valueAdded: withRest(table.industries.valueAdded.ALB, estimatedBy(method.sectorSplit)),
+    valueAdded: withRest(
+      table.industries.valueAdded.ALB,
+      estimatedBy(method.sectorSplit, method.lawFirms),
+    ),
     paysEmployees: withRest(table.industries.paysEmployees.ALB, estimatedBy(method.kindPayGroup)),
     workForThemselves: withRest(
       table.industries.workForThemselves.ALB,

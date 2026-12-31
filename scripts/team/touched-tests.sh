@@ -11,6 +11,10 @@ if touched src/engine src/contract src/scenario data/taxonomy model; then
   npx vitest run --project logic src/engine/model src/engine/proofs src/scenario src/lessons model \
     --exclude '**/lessons/claims.test.ts' --exclude '**/engine/contrast.test.ts' --exclude '**/more-work.test.ts' --exclude '**/model/mistakes.test.ts' || { echo "A test of the engine fails, see above. If the new number is right, mend the test in the same landing."; exit 1; }
 fi
+# The short half of the comparison of two countries: a fact that a run reads newly must be in one of its groups. Ten seconds.
+if touched src/engine src/contract model/effects; then
+  npx vitest run --project logic src/engine/contrast.test.ts -t "in exactly one group" || { echo "Put the new fact into a group of FACTS, see above."; exit 1; }
+fi
 # A new effect must be known to the range of a run. About 75 seconds.
 if touched model/effects src/engine/range.ts; then
   npx vitest run --project logic src/engine/range.test.ts || { echo "The range of a run does not know a new effect, see above."; exit 1; }
@@ -18,6 +22,10 @@ fi
 # The pages of the model may only name effects and indicators that exist. A page alone turned a published version red once.
 if touched docs; then
   npx vitest run --project logic src/engine/model/run.test.ts -t "the evidence" || { echo "A page of the model names something that does not exist, see above."; exit 1; }
+fi
+# What was worked out from other numbers has to follow from them. Only the scripts whose numbers this landing changes, 15 seconds each.
+if touched model data/taxonomy scripts/data; then
+  node scripts/data/stale.mjs --since main || { echo "Numbers that follow from yours are out of date, see above. Run the scripts it names, then npm run data."; exit 1; }
 fi
 # The pages say every effect, indicator and method in plain words. What they lack turns the whole check red. A few seconds.
 npx vitest run --project logic src/how src/provenance src/sources || { echo "Something new has no plain words yet, see above: src/how/effects.ts, src/how/depends.ts, or for a source src/sources/terms.ts."; exit 1; }

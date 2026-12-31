@@ -16,6 +16,7 @@ Read on 29 December 2026. The app is public, free, carries no advertising, and i
 | WIOD, GGDC | https://www.rug.nl/ggdc/valuechain/wiod/ | CC BY 4.0 | no | WIOD | to be indicated |
 | UNdata | https://data.un.org/Host.aspx?Content=UNdataUse | "may be copied freely, duplicated and further distributed provided that UN data is cited as the reference" | no | UNdata | not addressed |
 | EBA | https://www.eba.europa.eu/find-out-about-us/legal-notice | reproduction authorised, source acknowledged; not the logo | no | EBA | not addressed |
+| Japan, e-Stat | https://www.e-stat.go.jp/en/terms-of-use | Compatible with CC BY 4.0; numerical data is not subject to copyright and "may be used freely" | no | source and that it was edited | allowed |
 | Taiwan DGBAS | https://eng.dgbas.gov.tw/cp.aspx?n=2287 | Open Government Data License 1.0: reproduce, adapt, compile, derivative works | no | attribution required | allowed |
 | Federal Reserve Board | https://www.federalreserve.gov/disclaimer.htm | public domain unless marked; "Please cite to the Board" | no | the Board | allowed |
 | Hong Kong (DATA.GOV.HK) | https://data.gov.hk/en/terms-and-conditions | browse, download, distribute, reproduce, for commercial purposes too, free of charge | the user indemnifies the government against claims that arise from the use | the source, the government and the office, and that the rights are theirs | not addressed |

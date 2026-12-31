@@ -22,6 +22,22 @@ describe('pay by kind of business', () => {
     expect(pay[3]).toBeCloseTo(0.04, 9);
   });
 
+  it('gives own work and machines the same part of what they ask where the rest pays only a part', () => {
+    const capital = [0.02, 0, 0.05, 0.1];
+    const ownWork = [0.05, 0, 0.5, 0];
+    const pay = payOfKinds({ added, employees, ownWork, capital, all: 0.4 });
+    expect(sumOf(pay)).toBeCloseTo(0.4, 12);
+    // The first kind has room for both, so those who work alone there earn all that they ask, a multiple of 0.05.
+    const times = (pay[0]! - 0.1) / 0.05;
+    expect(0.05 * times + 0.02).toBeLessThan(0.1);
+    // The third has 0.08 left for both.
+    const own = pay[2]! - 0.02;
+    expect(own / (0.5 * times)).toBeCloseTo((0.08 - own) / 0.05, 9);
+    // Nobody works alone in the others.
+    expect(pay[1]).toBeCloseTo(0.18, 9);
+    expect(pay[3]).toBeCloseTo(0.04, 9);
+  });
+
   it('keeps the proportions of the accounts where they hold more pay than all income from work', () => {
     const pay = payOfKinds({ added, employees, ownWork: [1, 1, 1, 1], all: 0.17 });
     expect(sumOf(pay)).toBeCloseTo(0.17, 12);

@@ -25,7 +25,7 @@ export function readXlsx(path, sheetName = 'xl/worksheets/sheet1.xml') {
   const files = unzip(readFileSync(path));
   const shared = [];
   if (files.has('xl/sharedStrings.xml')) {
-    for (const m of files.get('xl/sharedStrings.xml')().toString('utf8').matchAll(/<si>([\s\S]*?)<\/si>/g)) { shared.push(unesc([...m[1].matchAll(/<t[^>]*>([\s\S]*?)<\/t>/g)].map((t) => t[1]).join(''))); }
+    for (const m of files.get('xl/sharedStrings.xml')().toString('utf8').matchAll(/<si>([\s\S]*?)<\/si>/g)) { shared.push(unesc([...m[1].replace(/<rPh [\s\S]*?<\/rPh>/g, '').matchAll(/<t[^>]*>([\s\S]*?)<\/t>/g)].map((t) => t[1]).join(''))); }
   }
   const xml = files.get(sheetName)().toString('utf8'); const rows = [];
   for (const rm of xml.matchAll(/<row [^>]*>([\s\S]*?)<\/row>/g)) {

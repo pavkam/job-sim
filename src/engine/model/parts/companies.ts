@@ -49,7 +49,7 @@ export function beginCompanies(
     employed,
     book,
   } = setting;
-  const { shock, lostToSales, filled, filledPay, sales, jobSales, statePay } = labour;
+  const { shock, lostToSales, filled, filledPay, sales, jobSales, hiring, statePay } = labour;
   const { supportPay, support0 } = labour;
   if ((probe?.newRules?.investment ?? loansHere) && !probe?.newRules?.rate) {
     throw new Error(
@@ -97,6 +97,7 @@ export function beginCompanies(
     tiers,
     tierSales,
     jobSales,
+    hiring,
     sectorJobSales,
     outputKept: scenario.outputKept,
     lostFrom: probe?.lostFrom,
@@ -128,6 +129,8 @@ export function beginCompanies(
     capitalToGdp: fact('business_capital_to_gdp'),
     stateInvests: fact('state_investment_share_gdp'),
     stateItself: taxonomy.sectors.findIndex(({ id }) => id === 'public_admin'),
+    // Only with hiring, since jobs then follow those orders too, and all of it swings together.
+    ordersEnd: hiring !== undefined,
     ...(spentOfLasting && {
       workersSpending: beginWorkersSpending({
         learnMonths: fact('slump_months'),

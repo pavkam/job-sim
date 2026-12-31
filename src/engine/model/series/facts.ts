@@ -71,6 +71,13 @@ export const TRADE: readonly IndicatorId[] = [
   'sector_value_added',
   'sector_pay_share',
   'sector_self_employed_share',
+  // What the machines and buildings of each kind cost a year, which has to be left when work is paid.
+  'capital_per_value_added',
+  'business_capital_to_gdp',
+  'safe_return',
+  'owners_ask_for_risk',
+  'lenders_ask_for_risk',
+  'company_capital_borrowed',
   'sector_household_share',
   'sector_export_share',
   'sector_inputs',

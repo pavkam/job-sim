@@ -97,6 +97,12 @@ export const FACTS: Readonly<Record<ContrastCause, readonly IndicatorId[]>> = {
     'capital_per_value_added',
     'business_capital_to_gdp',
     'state_investment_share_gdp',
+    // What a dollar of machines and buildings costs a year: its wear, and what owners and lenders ask for the money in it.
+    'depreciation_rate',
+    'safe_return',
+    'owners_ask_for_risk',
+    'lenders_ask_for_risk',
+    'company_capital_borrowed',
   ],
   spending: [
     'household_consumption',

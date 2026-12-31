@@ -512,7 +512,10 @@ export const portugal = countryModel({
   },
 
   industries: {
-    valueAdded: withRest(table.industries.valueAdded.PRT, estimatedBy(method.sectorSplit)),
+    valueAdded: withRest(
+      table.industries.valueAdded.PRT,
+      estimatedBy(method.sectorSplit, method.lawFirms),
+    ),
     paysEmployees: withRest(table.industries.paysEmployees.PRT, estimatedBy(method.kindPayGroup)),
     workForThemselves: table.industries.workForThemselves.PRT,
     workers: estimatedBy(method.sectorSplitOwn),

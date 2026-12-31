@@ -50,7 +50,7 @@ export function finishRun(
     groupPay,
     groupMarketPay,
   } = setting;
-  const { ledger, longOut, informalOut, informalPay } = labour;
+  const { ledger, longOut, informalOut, informalPay, hiring } = labour;
   const { incomes, society, rents } = households;
   const { sectorSales, sectorJobSales, tiers, tierSales } = companies;
   const { currency, kindPrices } = prices;
@@ -86,6 +86,9 @@ export function finishRun(
             there += here * (1 - employed.losesMore(s, g)) * (1 - people[g]![m]! / jobs0[g]!);
           }
         }
+      }
+      if (hiring) {
+        return Math.max(0, there + hiring.uneven[s]![m]!);
       }
       const places = doors?.jobsMoved(s, m);
       const moved = places

@@ -633,7 +633,10 @@ export const germany = countryModel({
   },
 
   industries: {
-    valueAdded: withRest(table.industries.valueAdded.DEU, estimatedBy(method.sectorSplit)),
+    valueAdded: withRest(
+      table.industries.valueAdded.DEU,
+      estimatedBy(method.sectorSplit, method.lawFirms),
+    ),
     paysEmployees: withRest(table.industries.paysEmployees.DEU, estimatedBy(method.kindPayGroup)),
     workForThemselves: withRest(
       by.industries.workForThemselves.of(

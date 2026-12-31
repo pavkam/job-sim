@@ -355,6 +355,7 @@ export const SECTIONS = {
     soldToTheState: 'sector_state_share',
     stateOrItsInsurancePays: 'state_pays_with_insurance',
     childCareJobs: 'child_care_part_of_care_jobs',
+    childCareAlone: 'child_care_part_alone',
     childCareSales: 'child_care_part_of_care_sales',
     childCareByState: 'child_care_paid_by_state',
     soldAsInvestment: 'sector_investment_share',

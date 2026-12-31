@@ -564,7 +564,10 @@ export const slovakia = countryModel({
   },
 
   industries: {
-    valueAdded: withRest(table.industries.valueAdded.SVK, estimatedBy(method.sectorSplit)),
+    valueAdded: withRest(
+      table.industries.valueAdded.SVK,
+      estimatedBy(method.sectorSplit, method.lawFirms),
+    ),
     paysEmployees: table.industries.paysEmployees.SVK,
     workForThemselves: withRest(
       table.industries.workForThemselves.SVK,

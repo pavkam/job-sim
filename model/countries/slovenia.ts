@@ -513,7 +513,10 @@ export const slovenia = countryModel({
   },
 
   industries: {
-    valueAdded: withRest(table.industries.valueAdded.SVN, estimatedBy(method.sectorSplit)),
+    valueAdded: withRest(
+      table.industries.valueAdded.SVN,
+      estimatedBy(method.sectorSplit, method.lawFirms),
+    ),
     paysEmployees: withRest(table.industries.paysEmployees.SVN, estimatedBy(method.kindPayGroup)),
     workForThemselves: withRest(
       by.industries.workForThemselves.of(

@@ -15,7 +15,7 @@ $$
 - **$N_i$, how many need it**: children below school age, pupils, people of high age, against the same month without the shock. That is 1, as long as the engine moves nobody to another country and no birth is put off. *So age by itself loses and brings no job here.* A country that gets older needs more carers each year, but it would without the shock too.
 - **$h_i$, for how many of them somebody at home now has the time.** It follows from who lost work.
 - **$\omega$, how many of those then do it at home.** Two ends: 0 and 1.
-- **$\sigma_i$, what the state pays** (`sector_state_share`). $g$ is what it pays for each of those who come, against the start, from [the answers of the state](state-answers.md): its budget and not the income of families.
+- **$\sigma_i$, what the state pays**, with its public insurance (for child care `child_care_paid_by_state`). $g$ is what it pays for each of those who come, against the start, from [the answers of the state](state-answers.md): its budget and not the income of families.
 - **$x_i$, what families buy**, from [prices by kind](price-by-kind.md). Of what somebody needs and pays alone, less is given up than of other things. How much less we don't know by country. So that has two ends as well: as any other purchase, and not at all as long as there is money for it.
 
 ## Child care
@@ -79,7 +79,8 @@ They hold for child care as a function alone. The last half of ND8 needs [closin
 
 ## Facts it needs
 
-- How much of care homes and social work is child care and how much is care for the old. The branch is one in our tables.
+- How much of care homes and social work is child care and how much is care for the old, outside the United States. The branch is one in our tables. There child care has 20% of the people and 12% of the sales ([what was found](../research/child_care.md)). No other country has figures of its own, so the rule can be turned on only there. The first two could be lent to others, marked as a guess. Who pays can't: it differs too much from country to country.
 - What public insurance pays for care in the United States.
-- How much of child care the state pays, by country.
+- How much of child care the state pays, outside the United States. There it is 23%, or 41% with Head Start, so a run needs both ends. In the European Union it may be four fifths.
+- How many of those who look after children work alone, outside the United States. There it is 34%, against 11% in all of social care. They have no place that could close, and nobody lays them off.
 - People of 80 and more: the tables end at 65.

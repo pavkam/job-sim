@@ -102,4 +102,26 @@ describe('the capital of businesses', () => {
     expect(capital.stock[0]).toBeLessThan(1);
     expect(capital.want([1, 1])).toBeGreaterThan(1);
   });
+
+  // Theory: a gap in machines is closed once, and only wear comes again each year. HI6 in docs/model/equations.md.
+  it('HI6 is never built beyond the customers who stay, where companies know that orders for machines end', () => {
+    // 5% more customers for good, and on top of them those who build: 0.3 and 0.1 for each time as much is invested as at the start.
+    const soldToBuilders = [0.3, 0.1];
+    const highest = (own: CapitalSetup): number => {
+      const capital = beginCapital(own);
+      const share = [0.8 / 2, 1.2 / 2];
+      let most = 1;
+      let passes = 0;
+      for (let month = 0; month < 600; month++) {
+        const invested = capital.want(soldToBuilders.map(part => 1.05 + part * passes));
+        passes = invested - share.reduce((sum, part, s) => sum + part * capital.stock[s]!, 0);
+        capital.build(invested);
+        most = Math.max(most, ...capital.stock);
+      }
+      expect(capital.stock[0]).toBeCloseTo(1.05, 3);
+      return most;
+    };
+    expect(highest({ ...setup, soldToBuilders })).toBeLessThan(1.05 + 1e-9);
+    expect(highest(setup)).toBeGreaterThan(1.055);
+  });
 });

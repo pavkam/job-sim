@@ -74,6 +74,11 @@ export interface NewRules {
   /** Whom the bank counts as idle: all of them, and not only those for whom machines stand ready. */
   readonly bankCounts?: 'all idle';
   /**
+   * Which prices the bank answers: those that people expect to go on rising or falling, and not all of last year's. Once its rate works
+   * the gap is closed, and what cheaper goods or a gap did to prices before is over by then.
+   */
+  readonly bankPrices?: 'those to come';
+  /**
    * What people do with a dollar that lasts: as with all their income today, workers and owners alike, or less of it, and the richest
    * least (parts/ends.ts). Until they take it for lasting, workers go by what is measured for a passing one, and owners save it.
    */
@@ -85,6 +90,11 @@ export interface NewRules {
    * `rate`, whose path it reads. What people spend who aren't short of money isn't in it: they answer by `owners`, and without that not at all.
    */
   readonly interest?: 'from who pays to who gets it';
+  /**
+   * What people who are short of money do with a dollar less of interest: spend all of it. Without it, as much as the poorest tenth spends
+   * of a dollar that comes once. The two are the ends of what they may do. Only with `interest`.
+   */
+  readonly shortSpend?: 'all of it';
   /**
    * What people spend who aren't short of money when the rate moves: by what they own and by what a later year costs them (ownersHere.ts).
    * No fact says how many of the bonds that people own pay the rate of the day, so those are worth no more after a cut: none, or all. Only with `rate`, whose path it reads, and `interest`, which takes out the line that would move the same spending a second time.
@@ -103,6 +113,11 @@ export interface NewRules {
    * or their money ends (openDoors.ts). Only with `ownWork`, since who works alone has no such place.
    */
   readonly closing?: 'whole places';
+  /**
+   * A kind of business hires one for one while customers wait, people are free and one more of them pays (hiringNow.ts). Without it, more
+   * customers bring as few people as fewer customers cost, and the rest of them wait for good. Not together with `closing` yet.
+   */
+  readonly hiring?: 'where customers wait';
 }
 
 /** For proofs and tests only, never for the app: moves something that nobody draws in a scenario. */

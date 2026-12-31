@@ -600,7 +600,10 @@ export const iceland = countryModel({
   },
 
   industries: {
-    valueAdded: withRest(table.industries.valueAdded.ISL, estimatedBy(method.sectorSplit)),
+    valueAdded: withRest(
+      table.industries.valueAdded.ISL,
+      estimatedBy(method.sectorSplit, method.lawFirms),
+    ),
     paysEmployees: withRest(table.industries.paysEmployees.ISL, estimatedBy(method.kindPayGroup)),
     workForThemselves: withRest(
       joined(

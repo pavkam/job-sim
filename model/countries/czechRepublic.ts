@@ -565,7 +565,10 @@ export const czechRepublic = countryModel({
   },
 
   industries: {
-    valueAdded: withRest(table.industries.valueAdded.CZE, estimatedBy(method.sectorSplit)),
+    valueAdded: withRest(
+      table.industries.valueAdded.CZE,
+      estimatedBy(method.sectorSplit, method.lawFirms),
+    ),
     paysEmployees: table.industries.paysEmployees.CZE,
     workForThemselves: table.industries.workForThemselves.CZE,
     workers: estimatedBy(method.sectorSplitOwn),

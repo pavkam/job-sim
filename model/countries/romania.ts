@@ -652,7 +652,10 @@ export const romania = countryModel({
   },
 
   industries: {
-    valueAdded: withRest(table.industries.valueAdded.ROU, estimatedBy(method.sectorSplit)),
+    valueAdded: withRest(
+      table.industries.valueAdded.ROU,
+      estimatedBy(method.sectorSplit, method.lawFirms),
+    ),
     paysEmployees: table.industries.paysEmployees.ROU,
     workForThemselves: withRest(
       by.industries.workForThemselves.of(

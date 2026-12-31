@@ -626,7 +626,10 @@ export const poland = countryModel({
   },
 
   industries: {
-    valueAdded: withRest(table.industries.valueAdded.POL, estimatedBy(method.sectorSplit)),
+    valueAdded: withRest(
+      table.industries.valueAdded.POL,
+      estimatedBy(method.sectorSplit, method.lawFirms),
+    ),
     paysEmployees: withRest(table.industries.paysEmployees.POL, estimatedBy(method.kindPayGroup)),
     workForThemselves: withRest(
       by.industries.workForThemselves.of(

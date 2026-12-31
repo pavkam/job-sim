@@ -12,13 +12,4 @@ export const childCareByState: readonly Check[] = [
   )
     .own()
     .with(['value', 'off', 'compared'], { USA: [62.6, -2.8, 60.9] }),
-  check(
-    'range',
-    'no_second_source',
-    'researcher-1',
-    '2026-12-31',
-    'The figure of one country. Others can be far from it',
-  )
-    .own()
-    .of({ WLD: 'whole' }),
 ];

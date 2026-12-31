@@ -8,6 +8,7 @@ import { mkdirSync } from 'node:fs';
 import { readAma } from './lib/ama.mjs';
 import { donors as fillDonors, median } from './lib/fill.mjs';
 import { curl } from './lib/download.mjs';
+import { lawNote, lawPart } from './lib/law-firms.mjs';
 import { existsSync, readFileSync, save, writeFileSync } from './lib/tables.mjs';
 
 const UA = 'Mozilla/5.0 (compatible; open-data-research/1.0)';
@@ -231,10 +232,14 @@ for (const [g, iso] of Object.entries(EUGEO)) {
     };
     shares.hotels = (i * part(i, 'hotels', 'food_service')) / (gdp ?? 1);
     shares.food_service = (i - i * part(i, 'hotels', 'food_service')) / (gdp ?? 1);
-    shares.legal_account = (m * part(m, 'legal_account', 'prof_other')) / (gdp ?? 1);
-    shares.prof_other = (shares.prof_other ?? 0) + (m - m * part(m, 'legal_account', 'prof_other')) / (gdp ?? 1);
+    // The sum holds divisions 69 and 70 only, and our second kind of business has five more: their people have no say in this.
+    // Without an answer the two are no number, and the script stops where it would write them.
+    const law = lawPart(iso) ?? { part: NaN };
+    shares.legal_account = (m * law.part) / (gdp ?? 1);
+    shares.prof_other = (shares.prof_other ?? 0) + (m * (1 - law.part)) / (gdp ?? 1);
+    const lawSum = m / (gdp ?? 1);
     ['hotels', 'food_service', 'legal_account', 'prof_other'].forEach((s) => split.add(s));
-    eu.set(iso, { y: Number(y), shares, split });
+    eu.set(iso, { y: Number(y), shares, split, law, lawSum });
     break;
   }
 }
@@ -337,11 +342,22 @@ for (const k of [...use.keys()].sort().reverse()) {
   const gdp = gdpOf.get(k) ?? 1;
   const shares = {};
   const part = {}; // sector -> true when some of it was split
+  let law; // how law and accounting share a sum with head offices, and that sum
+  let lawSum = 0;
   for (const s of Object.keys(SECTOR_DIVS)) {
     shares[s] = 0;
   }
   for (const x of chosen) {
     const v = (acts.get(x.a) ?? 0) / gdp;
+    if (x.d.join() === '69,70') {
+      law = lawPart(iso) ?? { part: NaN };
+      lawSum = v;
+      shares.legal_account += v * law.part;
+      shares.prof_other += v * (1 - law.part);
+      part.legal_account = true;
+      part.prof_other = true;
+      continue;
+    }
     const over = Object.entries(SECTOR_DIVS).map(([s, ds]) => [s, ds.filter((d) => x.d.includes(d))]).filter(([, o]) => o.length > 0);
     if (over.length === 1 && over[0] && over[0][1].length === x.d.length) {
       shares[over[0][0]] = (shares[over[0][0]] ?? 0) + v;
@@ -354,7 +370,7 @@ for (const k of [...use.keys()].sort().reverse()) {
       });
     }
   }
-  sut.set(iso, { y: Number(ys), shares, part, codes: chosen.map((x) => x.a).join(' ') });
+  sut.set(iso, { y: Number(ys), shares, part, law, lawSum, codes: chosen.map((x) => x.a).join(' ') });
 }
 
 const CODES_FOR_ZERO = Object.fromEntries(Object.keys(NACE).concat(['hotels', 'food_service', 'legal_account', 'wholesale', 'retail']).map((s) => [s, 1]));
@@ -368,7 +384,11 @@ for (const iso of [...keep].sort()) {
   if (e) {
     for (const [s, v] of Object.entries(e.shares)) {
       const est = e.split.has(s);
-      facts.push([iso, 'sector_value_added', s, +v.toPrecision(5), 'share_of_gdp', e.y, 'eurostat_nama', 'Eurostat nama_10_a64 (B1G, current prices) over nama_10_gdp (B1GQ): NACE ' + ({ hotels: ['I'], food_service: ['I'], legal_account: ['M69_M70'] }[s] ?? NACE[s] ?? []).join(' + ') + (s === 'prof_other' ? ' + part of M69_M70' : ''), est ? 'estimated' : 'measured', est ? 'm_sector_split' : '', est ? 'Eurostat publishes this kind of business together with another (hotels with restaurants, law with head offices and consulting): the group is split by employment' : (s === 'real_estate' ? IMPUTED : '')].map(q).join(','));
+      const law = ['legal_account', 'prof_other'].includes(s) ? e.law : undefined;
+      if (law && Number.isNaN(law.part)) {
+        throw new Error(iso + ': nobody tells law and accounting from head offices');
+      }
+      facts.push([iso, 'sector_value_added', s, +v.toPrecision(5), 'share_of_gdp', e.y, 'eurostat_nama', 'Eurostat nama_10_a64 (B1G, current prices) over nama_10_gdp (B1GQ): NACE ' + ({ hotels: ['I'], food_service: ['I'], legal_account: ['M69_M70'] }[s] ?? NACE[s] ?? []).join(' + ') + (s === 'prof_other' ? ' + part of M69_M70' : ''), est ? 'estimated' : 'measured', law ? 'm_law_firms' : est ? 'm_sector_split' : '', law ? lawNote(s, e.lawSum, law) : est ? 'Eurostat publishes this kind of business together with another (hotels with restaurants): the group is split by employment' : (s === 'real_estate' ? IMPUTED : '')].map(q).join(','));
       chk(iso, s, 'range', v >= 0 && v < 0.6 ? 'agrees' : 'differs_open', 'Between 0 and 60% of GDP');
       chk(iso, s, 'second_source', 'no_second_source', 'Only one publisher series was used');
     }
@@ -383,7 +403,11 @@ for (const iso of [...keep].sort()) {
   if (u) {
     for (const [s, v] of Object.entries(u.shares)) {
       const est = u.part[s] === true;
-      facts.push([iso, 'sector_value_added', s, +v.toPrecision(5), 'share_of_gdp', u.y, 'oecd_nasu', 'OECD DF_USEVA_T1600 (supply-and-use tables), B1G at basic prices, activities ' + u.codes + ', over GDP from DF_TABLE1_OUTPUT', est ? 'estimated' : 'measured', est ? 'm_sector_split' : '', est ? 'The OECD publishes a group that holds this and another kind of business: the group is split by employment' : (s === 'real_estate' ? IMPUTED : '')].map(q).join(','));
+      const law = ['legal_account', 'prof_other'].includes(s) ? u.law : undefined;
+      if (law && Number.isNaN(law.part)) {
+        throw new Error(iso + ': nobody tells law and accounting from head offices');
+      }
+      facts.push([iso, 'sector_value_added', s, +v.toPrecision(5), 'share_of_gdp', u.y, 'oecd_nasu', 'OECD DF_USEVA_T1600 (supply-and-use tables), B1G at basic prices, activities ' + u.codes + ', over GDP from DF_TABLE1_OUTPUT', est ? 'estimated' : 'measured', law ? 'm_law_firms' : est ? 'm_sector_split' : '', law ? lawNote(s, u.lawSum, law) : est ? 'The OECD publishes a group that holds this and another kind of business: the group is split by employment' : (s === 'real_estate' ? IMPUTED : '')].map(q).join(','));
       chk(iso, s, 'range', v >= 0 && v < 0.6 ? 'agrees' : 'differs_open', 'Between 0 and 60% of GDP');
       chk(iso, s, 'second_source', 'no_second_source', 'Only one publisher series was used');
     }

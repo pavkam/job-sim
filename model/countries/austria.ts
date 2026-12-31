@@ -473,7 +473,10 @@ export const austria = countryModel({
   },
 
   industries: {
-    valueAdded: withRest(table.industries.valueAdded.AUT, estimatedBy(method.sectorSplit)),
+    valueAdded: withRest(
+      table.industries.valueAdded.AUT,
+      estimatedBy(method.sectorSplit, method.lawFirms),
+    ),
     paysEmployees: withRest(table.industries.paysEmployees.AUT, estimatedBy(method.kindPayGroup)),
     workForThemselves: table.industries.workForThemselves.AUT,
     workers: estimatedBy(method.sectorSplitOwn),

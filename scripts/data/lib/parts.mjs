@@ -755,7 +755,9 @@ export const PARTS = {
         'pay_by_group|m_pay_by_group',
         'pay_by_group|m_pay_by_group_cluster',
         'pay_by_group|m_pay_by_group_gulf',
+        'pay_by_group|m_pay_by_group_japan',
         'pay_by_group|m_pay_by_group_rich',
+        'pay_by_group|m_pay_by_group_taiwan',
       ],
       'indicator source_id': [
         'employment_by_occupation|ilostat_lfs_isco2',
@@ -872,6 +874,7 @@ export const PARTS = {
     },
     labour_poverty_line: { indicator: ['below_poverty_line', 'poverty_line'] },
     labour_robots: { indicator: ['robot_exposure'] },
+    labour_japan: { 'indicator method_id': ['employment_by_sector|m_jobs_japan_split'] },
     labour_sectors_workplace: {
       'indicator source_id': [
         'employment_by_sector|eurostat_nama_emp',

@@ -87,7 +87,7 @@ for await (const line of lines(createReadStream(`${RAW}/NipaDataA.txt`))) {
 async function jobs(year) {
   const [paid, own] = [await employees(`cbp${year}us.zip`), await alone(`nes${year}.zip`)];
   const all = paid.map((count, k) => count + own[k].people);
-  return { paid, own, share: all[2] / (all[0] + all[1]) };
+  return { paid, own, share: all[2] / (all[0] + all[1]), alone: own[2].people / all[2], aloneInCare: (own[0].people + own[1].people) / (all[0] + all[1]) };
 }
 const now = await jobs(23);
 const before = await jobs(22);
@@ -120,6 +120,15 @@ const rows = [
     locator: `cbp23us, 6244 over 623 and 624, employees in March: ${now.paid[2]} of ${now.paid[0] + now.paid[1]}. With NS2300NONEMP (census_nonemployer), businesses without employees: ${now.own[2].people} of ${now.own[0].people + now.own[1].people}`,
     note: `Of employees alone it is ${percent(now.paid[2] / (now.paid[0] + now.paid[1]))}. A business without employees counts as one person, though for some it is a job on the side`,
     check: { check: 'range', result: 'no_second_source', note: `The year before it was ${percent(before.share)} by the same count. The labour statistics office has another count, but its site refuses programs` },
+  },
+  {
+    indicator: 'child_care_part_alone',
+    value: now.alone,
+    year: 2023,
+    source_id: 'census_nonemployer',
+    locator: `NS2300NONEMP, 6244, businesses without employees: ${now.own[2].people}, over these and the ${now.paid[2]} employees of 6244 in cbp23us (census_cbp)`,
+    note: `In all of social care it is ${percent(now.aloneInCare)}. Each such business counts as one person, though for some it is a job on the side`,
+    check: { check: 'range', result: 'no_second_source', note: `The year before it was ${percent(before.alone)} by the same count` },
   },
   {
     indicator: 'child_care_part_of_care_sales',
@@ -156,15 +165,19 @@ const rows = [
     },
   },
 ];
+/** What the state pays differs too much to be lent: a first look has it at about four fifths in the European Union. */
+const ONLY_HERE = 'child_care_paid_by_state';
 const facts = [];
 const checks = [];
 for (const { check, value, note, ...row } of rows) {
   const own = { category: '', unit: 'share', value: value.toPrecision(3) };
+  const look = { indicator: row.indicator, category: '', checked_by: ME, checked_on: FETCHED };
   facts.push({ iso3: 'USA', ...own, ...row, quality: 'estimated', method_id: 'm_child_care', note });
-  facts.push({ iso3: 'WLD', ...own, ...row, quality: 'estimated', method_id: 'm_child_care_lent', note: 'Lent from the United States, because no other country is worked out yet' });
-  const base = { indicator: row.indicator, category: '', checked_by: ME, checked_on: FETCHED };
-  checks.push({ iso3: 'USA', ...base, ...check });
-  checks.push({ iso3: 'WLD', ...base, check: 'range', result: 'no_second_source', note: 'The figure of one country. Others can be far from it' });
+  checks.push({ iso3: 'USA', ...look, ...check });
+  if (row.indicator !== ONLY_HERE) {
+    facts.push({ iso3: 'WLD', ...own, ...row, quality: 'estimated', method_id: 'm_child_care_lent', note: 'Lent from the United States, because no other country is worked out yet' });
+    checks.push({ iso3: 'WLD', ...look, check: 'range', result: 'no_second_source', note: 'The figure of one country. Others can be far from it' });
+  }
 }
 const indicators = rows.map(({ indicator }) => indicator);
 await keep({
@@ -181,17 +194,17 @@ await keep({
       method_id: 'm_child_care',
       title: 'How much of social care is child care, and how much of it the state pays',
       explanation:
-        'Our kind of business "social care" holds care homes, help for old and disabled people, and child care together. They live by different rules: who needs a place for a child depends on whether the parents work.\n\nPeople\nWe take the employees that businesses report for child care, and those of all social care. To both we add the businesses without employees, each as one person. Many people look after children at home and work for themselves.\n\nSales\nThe same with what these businesses take in.\n\nWho pays\nThe OECD publishes what the state spends on child care, apart from preschool, as a part of GDP. We turn it into dollars and divide by all child care that is sold in the same year.\n\nPreschool classes in schools belong to education and are left out.',
-      formula: 'part of people = child care (employees + alone) / social care (employees + alone); paid by state = spending on child care of GDP x GDP / child care sold',
+        'Our kind of business "social care" holds care homes, help for old and disabled people, and child care together. They live by different rules: who needs a place for a child depends on whether the parents work.\n\nPeople\nWe take the employees that businesses report for child care, and those of all social care. To both we add the businesses without employees, each as one person. Many people look after children at home and work for themselves. Their part of all who look after children is a figure of its own: who works alone can’t be let go, but earns less.\n\nSales\nThe same with what these businesses take in.\n\nWho pays\nThe OECD publishes what the state spends on child care, apart from preschool, as a part of GDP. We turn it into dollars and divide by all child care that is sold in the same year.\n\nPreschool classes in schools belong to education and are left out.',
+      formula: 'part of people = child care (employees + alone) / social care (employees + alone); part alone = child care alone / child care (employees + alone); paid by state = spending on child care of GDP x GDP / child care sold',
       inputs: indicators.join('|'),
     },
     {
       method_id: 'm_child_care_lent',
       title: 'Child care in countries where we have no figure of our own',
       explanation:
-        'So far we worked these figures out for the United States alone. Every other country borrows them until it has its own.\n\nThis can be far off. A first look at figures of Eurostat says that the state pays about four fifths of child care in the European Union, though preschool may be in that.',
+        'So far we worked these figures out for the United States alone. Every other country borrows them until it has its own.\n\nThis can be far off, as poor and rich countries look after children in different ways.\n\nWhat the state pays is not borrowed. A first look at figures of Eurostat says that it pays about four fifths of child care in the European Union, though preschool may be in that. In the United States it is about a quarter.',
       formula: 'value = value of the United States',
-      inputs: indicators.join('|'),
+      inputs: indicators.filter(one => one !== ONLY_HERE).join('|'),
     },
   ],
   formulas: [

@@ -72,7 +72,6 @@ export const paySpreadWithin: readonly Check[] = [
     GBR: [0.4745, 0.8, 2025],
     GHA: [1.007, 7.7, 2024],
     GTM: [0.696, 10.7, 2025],
-    GUY: [0.5668, 17.4, 2024],
     HND: [0.6156, -11.5, 2025],
     IDN: [0.7043, 3.9, 2024],
     IND: [0.613, -10.4, 2025],
@@ -108,7 +107,7 @@ export const paySpreadWithin: readonly Check[] = [
     '2026-12-30',
     'The spread within occupations is not published for this country.',
   ).of({
-    'ALB AZE BDI BEL BEN BGR BLR CAN CHN CMR CPV CUB CZE DEU DJI DNK DZA ESP EST FIN GAB GEO GIN GNB HRV HTI HUN IRL IRN IRQ ISL ISR KAZ KGZ LBY LCA LTU LUX LVA MAR MKD MNE MRT MYS NAM NER NIC NLD NOR PNG POL RUS SLB SOM SRB STP SUR SVK SVN SWE TCD TGO TJK TKM UZB VCT VEN YEM ZAF':
+    'ALB AZE BDI BEL BEN BGR BLR CAN CHN CMR CPV CUB CZE DEU DJI DNK DZA ESP EST FIN GAB GEO GIN GNB HRV HTI HUN IRL IRN IRQ ISL ISR KAZ KGZ LBY LCA LTU LUX LVA MAR MKD MNE MRT MYS NAM NER NIC NLD NOR PNG POL SLB SOM SRB STP SUR SVK SVN SWE TCD TGO TJK TKM UZB VCT VEN YEM ZAF':
       'whole',
   }),
   check(
@@ -120,7 +119,7 @@ export const paySpreadWithin: readonly Check[] = [
   )
     .own()
     .of({
-      'ARE AUS AUT BHR BRB CYP GUM HKG JPN KOR KWT MAC MLT NCL NZL OMN PYF QAT ROU SAU SGP TTO TWN':
+      'ARE AUS AUT BHR BRB CYP GUM HKG JPN KOR KWT MAC MLT NCL NZL OMN PYF QAT ROU RUS SAU SGP TTO TWN':
         'whole',
     }),
   check(
@@ -136,8 +135,9 @@ export const paySpreadWithin: readonly Check[] = [
       BHR: [0.532, 0.223],
       GRC: [0.309, 0.213],
       HKG: [0.396, 0.309],
+      JPN: [0.355, 0.249],
       KWT: [0.505, 0.246],
-      NZL: [0.343, 0.256],
+      NZL: [0.344, 0.256],
       OMN: [0.498, 0.264],
       PRT: [0.323, 0.237],
       QAT: [0.524, 0.154],
@@ -155,9 +155,10 @@ export const paySpreadWithin: readonly Check[] = [
   )
     .own()
     .with(['value', 'off', 'year'], {
-      BRN: [0.6943, 13, 2014],
+      BRN: [0.6943, 13.1, 2014],
       GRC: [0.378, -19.8, 2020],
-      PAN: [0.57, -2.6, 2025],
+      GUY: [0.5668, 17.5, 2024],
+      PAN: [0.57, -2.5, 2025],
       PRI: [0.7084, -5.3, 2020],
       PRT: [0.3993, -15.3, 2025],
       URY: [0.5397, 2.2, 2024],

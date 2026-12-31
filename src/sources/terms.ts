@@ -196,7 +196,18 @@ export const TERMS: readonly Terms[] = [
     url: 'https://eng.dgbas.gov.tw/cp.aspx?n=2287',
     asks: `${ANY_USE} The licence lets anyone copy, adapt and build on the data, forever and free of charge.`,
     credit:
-      'Directorate-General of Budget, Accounting and Statistics, Ministry of Finance, and Central Bank of the Republic of China, Taiwan',
+      'Directorate-General of Budget, Accounting and Statistics, Ministry of Labor, Ministry of Finance, and Central Bank of the Republic of China, Taiwan',
+  },
+  {
+    id: 'japan',
+    name: 'Statistics of Japan (e-Stat)',
+    publisher: /^Statistics Bureau of Japan and Ministry of Economy|, Japan \(e-Stat\)$/,
+    licence: 'Terms of use of e-Stat, compatible with CC BY 4.0',
+    url: 'https://www.e-stat.go.jp/en/terms-of-use',
+    asks: `${ANY_USE} They say that numbers alone are not under copyright and may be used freely. Changes have to be said, and nobody may take the result for one of the Government of Japan.`,
+    credit:
+      'Created by editing the 2021 Economic Census for Business Activity (Ministry of Internal Affairs and Communications, Ministry of Economy, Trade and Industry) and the Basic Survey on Wage Structure 2024 (Ministry of Health, Labour and Welfare), https://www.e-stat.go.jp/',
+    changed: CHANGED,
   },
   {
     id: 'singapore',

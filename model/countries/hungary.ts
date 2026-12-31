@@ -582,7 +582,10 @@ export const hungary = countryModel({
   },
 
   industries: {
-    valueAdded: withRest(table.industries.valueAdded.HUN, estimatedBy(method.sectorSplit)),
+    valueAdded: withRest(
+      table.industries.valueAdded.HUN,
+      estimatedBy(method.sectorSplit, method.lawFirms),
+    ),
     paysEmployees: table.industries.paysEmployees.HUN,
     workForThemselves: withRest(
       by.industries.workForThemselves.of(

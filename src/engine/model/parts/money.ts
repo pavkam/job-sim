@@ -117,6 +117,7 @@ export function beginPrices(
       },
     }),
     ...(probe?.newRules?.bankCounts && { unmade: () => made.unmade() }),
+    looksAhead: probe?.newRules?.bankPrices !== undefined,
     ...(probe?.pricesTimes !== undefined && { pricesTimes: probe.pricesTimes }),
   });
   const pull = beginPull(e, {

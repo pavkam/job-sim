@@ -597,7 +597,10 @@ export const turkey = countryModel({
   },
 
   industries: {
-    valueAdded: withRest(table.industries.valueAdded.TUR, estimatedBy(method.sectorSplit)),
+    valueAdded: withRest(
+      table.industries.valueAdded.TUR,
+      estimatedBy(method.sectorSplit, method.lawFirms),
+    ),
     paysEmployees: withRest(table.industries.paysEmployees.TUR, estimatedBy(method.kindPayGroup)),
     workForThemselves: table.industries.workForThemselves.TUR,
     workers: estimatedBy(method.sectorSplitOwn),

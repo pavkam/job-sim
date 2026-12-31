@@ -9,9 +9,10 @@ import {
   type Taxonomy,
 } from '../../contract';
 import { RENT, SPENDING_KINDS } from '../spendingKinds';
+import { askedAtStart } from './capitalCost';
 import type { Effects } from './effects';
 import { payOfKinds, payOfWorkers } from './kindPay';
-import { clamp } from './numbers';
+import { clamp, sumOf } from './numbers';
 import { payTaxOf, type PayTax } from './payTax';
 
 /** Everything about a country that stays the same during a run. Money is a yearly rate in dollars. */
@@ -540,6 +541,7 @@ function prepareSectors(
                 income.reduce((sum, own, g) => sum + own * jobs[s * GROUPS + g]!, 0)) /
               gdp,
           ),
+          capital: costOfCapital(ids, valueAdded, maybe),
           all: ofGroup.reduce((a, b) => a + b, 0),
         }),
         ofGroup,
@@ -680,4 +682,39 @@ function jobsBySector(
     }
   }
   return table;
+}
+
+/**
+ * What the machines and buildings of each kind of business cost a year, a share of GDP: what wears out, and what owners and lenders ask.
+ * Capital by kind is scaled to all that companies have. Nothing where a country lacks the facts. A few small countries publish no wear,
+ * and there it counts as none, as in atStart.ts.
+ */
+function costOfCapital(
+  ids: readonly string[],
+  valueAdded: Float64Array,
+  maybe: (indicator: IndicatorId, ...category: string[]) => number | undefined,
+): Float64Array {
+  const capital = valueAdded.map(
+    (value, s) => value * (maybe('capital_per_value_added', ids[s]!) ?? 0),
+  );
+  const all = sumOf(capital);
+  const [safeReturn, ownersForRisk, lendersForRisk, borrowed] = [
+    maybe('safe_return'),
+    maybe('owners_ask_for_risk'),
+    maybe('lenders_ask_for_risk'),
+    maybe('company_capital_borrowed'),
+  ];
+  if (
+    !(all > 0) ||
+    safeReturn === undefined ||
+    ownersForRisk === undefined ||
+    lendersForRisk === undefined ||
+    borrowed === undefined
+  ) {
+    return new Float64Array(ids.length);
+  }
+  const asked = askedAtStart({ safeReturn, ownersForRisk, lendersForRisk, borrowed });
+  const aYear = (maybe('depreciation_rate') ?? 0) + asked;
+  const scale = (maybe('business_capital_to_gdp') ?? all) / all;
+  return capital.map(value => value * scale * aYear);
 }

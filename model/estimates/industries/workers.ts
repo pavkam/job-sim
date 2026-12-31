@@ -41,6 +41,38 @@ const columns2 = [
   'logistics',
 ] as const;
 const columns3 = [
+  'agri',
+  'mining',
+  'mfg_food',
+  'mfg_light',
+  'mfg_process',
+  'mfg_metal',
+  'mfg_elec_veh',
+  'utilities',
+  'construction',
+  'transport',
+  'logistics',
+  'hotels',
+  'food_service',
+  'info_comms',
+  'real_estate',
+  'admin_support',
+  'public_admin',
+  'education',
+  'health',
+  'social_care',
+  'arts_sport',
+  'personal_household',
+] as const;
+const columns4 = [
+  'wholesale',
+  'retail',
+  'banking',
+  'insurance',
+  'legal_account',
+  'prof_other',
+] as const;
+const columns5 = [
   'mfg_food',
   'mfg_light',
   'mfg_process',
@@ -53,7 +85,7 @@ const columns3 = [
   'hotels',
   'food_service',
 ] as const;
-const columns4 = [
+const columns6 = [
   'agri',
   'mining',
   'mfg_food',
@@ -1242,24 +1274,50 @@ export const workers = {
       at: 'EMP_TEMP_SEX_EC2_NB_A (survey BA:682, 2025) for the split inside ISIC sections; EMP_2EMP_SEX_ECO_NB_A for the sections',
     },
   ),
-  JPN: listWorkSurveys.of(
-    row(INDUSTRIES)([
-      0.027856, 0.000258, 0.023372, 0.026601, 0.026935, 0.04228, 0.034693, 0.004956, 0.071205, 0,
-      0.139095, 0.03549, 0.012366, 0.007839, 0.045637, 0.051947, 0.020178, 0, 0.014729, 0, 0.020972,
-      0.048589, 0.064944, 0.060184, 0.080101, 0.082397, 0.021333, 0.036043,
-    ]),
-    2023,
-    {
-      at: 'EMP_TEMP_SEX_EC2_NB_A (survey BA:259, 2023) for the split inside ISIC sections; EMP_2EMP_SEX_ECO_NB_A for the sections',
-      note: words(
-        'ILO modelled employment by ISIC section, split into kinds of business with the survey of this ',
+  JPN: joined(
+    listWorkSurveys.of(
+      row(columns3)([
+        0.027856, 0.000258, 0.023372, 0.026601, 0.026935, 0.04228, 0.034693, 0.004956, 0.071205,
+        0.03549, 0.012366, 0.007839, 0.045637, 0.051947, 0.014729, 0.048589, 0.064944, 0.060184,
+        0.080101, 0.082397, 0.021333, 0.036043,
+      ]),
+      2023,
+      {
+        at: 'EMP_TEMP_SEX_EC2_NB_A (survey BA:259, 2023) for the split inside ISIC sections; EMP_2EMP_SEX_ECO_NB_A for the sections',
+      },
+    ),
+    estimated(
+      share(row(columns4)([0.043263, 0.095832, 0.013213, 0.006965, 0.002986, 0.017986])),
+      method.jobsJapanSplit,
+      from.japanEconomicCensus2021.at(
+        words(
+          'Table 9-2, Japan, persons engaged, total: ',
+          {
+            'banking insurance':
+              '671 life insurance, 672 non-life insurance and 673 mutual aid, over J finance and insurance: 515921 of 1494577. The size of ISIC section K:',
+            'legal_account prof_other':
+              '721 lawyers and patent attorneys, 72J notaries and judicial scriveners, 723 administrative scriveners and 724 accountants, over L research, professional and technical services: 315816 of 2218223. The size of ISIC section M:',
+            rest: 'I1 wholesale without 542 motor vehicles, over I wholesale and retail with 89 automobile maintenance: 3680231 of 11832319. The size of ISIC section G:',
+          },
+          ' EMP_2EMP_SEX_ECO_NB_A (ilostat_modelled_2026nov)',
+        ),
+        2021,
         {
-          'wholesale insurance legal_account':
-            'country. Zero here means too few people in the survey to count, not that nobody works in this kind of business.',
-          rest: 'country.',
+          wholesale:
+            '31.1% of the branch. The labour survey as the ILO has it doesn’t tell wholesale apart',
+          retail:
+            '68.9% of the branch. The labour survey as the ILO has it doesn’t tell wholesale apart',
+          banking:
+            '65.5% of the branch. The labour survey as the ILO has it doesn’t tell insurance apart',
+          insurance:
+            '34.5% of the branch. The labour survey as the ILO has it doesn’t tell insurance apart',
+          legal_account:
+            '14.2% of the branch. The labour survey as the ILO has it doesn’t tell law and accounting firms apart',
+          prof_other:
+            '85.8% of the branch. The labour survey as the ILO has it doesn’t tell law and accounting firms apart',
         },
       ),
-    },
+    ),
   ),
   KAZ: joined(
     listIloModel.of(
@@ -1458,7 +1516,7 @@ export const workers = {
   ),
   LUX: estimated(
     share(
-      row(columns3)([
+      row(columns5)([
         0.007685, 0.004395, 0.018339, 0.026911, 0.004557, 0.031739, 0.072051, 0.05669, 0.004258,
         0.013032, 0.033891,
       ]),
@@ -2172,7 +2230,7 @@ export const workers = {
   ),
   SGP: estimated(
     share(
-      row(columns4)([
+      row(columns6)([
         0.000367, 0.000228, 0.012661, 0.016827, 0.019437, 0.027962, 0.043203, 0.005842, 0.074279,
         0.035221, 0.035977, 0.029558, 0.00822, 0.057606, 0.050779, 0.007833, 0.010471, 0.058926,
         0.04348, 0.041886, 0.033473, 0.016544, 0.010221, 0.097806,

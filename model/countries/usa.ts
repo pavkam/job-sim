@@ -684,6 +684,7 @@ export const usa = countryModel({
       method.statePaysWithInsurance,
     ),
     childCareJobs: estimatedBy(method.childCare),
+    childCareAlone: estimatedBy(method.childCare),
     childCareSales: estimatedBy(method.childCare),
     childCareByState: estimatedBy(method.childCare),
     soldAsInvestment: table.industries.soldAsInvestment.USA,

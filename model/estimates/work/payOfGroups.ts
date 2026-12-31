@@ -17,18 +17,18 @@ const listIlostatEarnings = guesses(
 const listIlostatEarningsOccupation = guesses(
   'ratio',
   from.ilostatEarningsOccupation,
-  'EAR_EMTA_SEX_OCU_NB_A, middle of 49 rich countries with a survey of their own',
+  'EAR_EMTA_SEX_OCU_NB_A, middle of 51 rich countries with a survey of their own',
   {
     error: noneKnown,
     note: words('Half of the lenders lie between ', {
-      farming: '0.59 and 0.73',
-      factory: '0.78 and 0.91',
-      trades: '0.72 and 0.83',
+      farming: '0.60 and 0.73',
+      factory: '0.78 and 0.92',
+      trades: '0.71 and 0.83',
       services: '0.58 and 0.70',
       office: '0.80 and 0.94',
-      knowledge: '1.16 and 1.27',
+      knowledge: '1.16 and 1.30',
       executive: '1.63 and 2.11',
-      care: '1.02 and 1.15',
+      care: '1.03 and 1.15',
     }),
     method: method.payByGroupRich,
   },
@@ -96,7 +96,7 @@ export const payOfGroups = {
     { at: 'EAR_EMTA_SEX_OCU_CUR_NB_A; ISCO-08 major groups; CUR_TYPE_LCU; survey BA:867, 2017' },
   ),
   AUS: listIlostatEarningsOccupation.of(
-    row(GROUPS)([0.653535, 0.817138, 0.7237, 0.612265, 1.043258, 0.805864, 1.135405, 1.68731]),
+    row(GROUPS)([0.654255, 0.815662, 0.722392, 0.611159, 1.041374, 0.804409, 1.137049, 1.691243]),
     2025,
   ),
   AUT: listIlostatEarnings.of(
@@ -374,7 +374,7 @@ export const payOfGroups = {
     { at: 'EAR_EMTA_SEX_OCU_CUR_NB_A; ISCO-08 major groups; CUR_TYPE_LCU; survey BA:660, 2025' },
   ),
   GUM: listIlostatEarningsOccupation.of(
-    row(GROUPS)([0.70166, 0.87731, 0.776991, 0.65735, 1.120081, 0.865206, 1.219013, 1.811559]),
+    row(GROUPS)([0.702651, 0.875998, 0.775829, 0.656367, 1.118406, 0.863912, 1.221158, 1.816346]),
     2025,
   ),
   GUY: listIlostatEarnings.of(
@@ -454,9 +454,29 @@ export const payOfGroups = {
     2025,
     { at: 'EAR_EMTA_SEX_OCU_CUR_NB_A; ISCO-08 major groups; CUR_TYPE_LCU; survey BA:682, 2025' },
   ),
-  JPN: listIlostatEarningsOccupation.of(
-    row(GROUPS)([0.763015, 0.954025, 0.844933, 0.714831, 1.218024, 0.940862, 1.325607, 1.969967]),
-    2025,
+  JPN: estimated(
+    ratio(
+      row(GROUPS)([0.768462, 1.074651, 0.826645, 0.487029, 1.050318, 1.130048, 1.384799, 2.394721]),
+    ),
+    method.payByGroupJapan,
+    from.japanWageStructure.at(
+      'Table 1 by small occupation group, full-time (statInfId 000040247854) and part-time (000040247973), all firms from 10 workers',
+      2024,
+      words(
+        '',
+        {
+          farming: '26%',
+          factory: '13%',
+          trades: '25%',
+          services: '69%',
+          office: '19%',
+          knowledge: '6%',
+          executive: '1%',
+          care: '31%',
+        },
+        ' of the workers in this kind of work are part-time',
+      ),
+    ),
   ),
   KAZ: listIlostatEarnings.of(
     row(GROUPS)([0.715176, 1.260565, 0.858636, 0.652151, 1.081336, 1.015812, 1.145009, 2.328855]),
@@ -541,7 +561,7 @@ export const payOfGroups = {
     { at: 'EAR_EMTA_SEX_OCU_CUR_NB_A; ISCO-08 major groups; CUR_TYPE_LCU; survey BB:3074, 2025' },
   ),
   MAC: listIlostatEarningsOccupation.of(
-    row(GROUPS)([0.705253, 0.881803, 0.78097, 0.660716, 1.125817, 0.869637, 1.225256, 1.820836]),
+    row(GROUPS)([0.706287, 0.880531, 0.779844, 0.659764, 1.124194, 0.868383, 1.227478, 1.825746]),
     2025,
   ),
   MAR: listIlostatEarningsPayByGroupCluster.of(
@@ -633,7 +653,7 @@ export const payOfGroups = {
     2025,
   ),
   NCL: listIlostatEarningsOccupation.of(
-    row(GROUPS)([0.678863, 0.848807, 0.751747, 0.635993, 1.08369, 0.837096, 1.179408, 1.752703]),
+    row(GROUPS)([0.679606, 0.847268, 0.750384, 0.634841, 1.081726, 0.835579, 1.181108, 1.756777]),
     2025,
   ),
   NER: listIlostatEarnings.of(
@@ -666,7 +686,7 @@ export const payOfGroups = {
     { at: 'EAR_EMTA_SEX_OCU_CUR_NB_A; ISCO-08 major groups; CUR_TYPE_LCU; survey BA:1510, 2017' },
   ),
   NZL: listIlostatEarningsOccupation.of(
-    row(GROUPS)([0.622862, 0.778787, 0.689734, 0.583529, 0.994295, 0.768042, 1.082117, 1.608119]),
+    row(GROUPS)([0.623254, 0.777014, 0.688164, 0.582201, 0.992031, 0.766294, 1.083173, 1.611107]),
     2025,
   ),
   OMN: listIlostatEarningsOccupationPayByGroupGulf.of(
@@ -723,7 +743,7 @@ export const payOfGroups = {
     { at: 'EAR_EMTA_SEX_OCU_CUR_NB_A; ISCO-08 major groups; CUR_TYPE_LCU; survey BA:592, 2025' },
   ),
   PYF: listIlostatEarningsOccupation.of(
-    row(GROUPS)([0.708785, 0.88622, 0.784882, 0.664026, 1.131456, 0.873993, 1.231393, 1.829957]),
+    row(GROUPS)([0.709744, 0.884841, 0.78366, 0.662993, 1.129696, 0.872633, 1.233485, 1.834682]),
     2025,
   ),
   QAT: listIlostatEarnings.of(
@@ -868,9 +888,20 @@ export const payOfGroups = {
     2025,
     { at: 'EAR_EMTA_SEX_OCU_CUR_NB_A; ISCO-08 major groups; CUR_TYPE_LCU; survey BA:622, 2025' },
   ),
-  TWN: listIlostatEarningsOccupation.of(
-    row(GROUPS)([0.726106, 0.907877, 0.804062, 0.680253, 1.159107, 0.895351, 1.261485, 1.874677]),
-    2025,
+  TWN: estimated(
+    ratio(
+      row(GROUPS)([0.727174, 0.77891, 0.707953, 0.69115, 1.216809, 0.813528, 1.389491, 1.899675]),
+    ),
+    method.payByGroupTaiwan,
+    from.taiwanPayByOccupation.at(
+      'Table 3, yearly pay of full-time employees in 2024, industry and services',
+      2024,
+      {
+        farming:
+          'Farm work is not in this survey. It stands to craft work as in the survey of households, May 2023',
+        rest: 'Full-time staff only',
+      },
+    ),
   ),
   TZA: listIlostatEarnings.of(
     row(GROUPS)([0.937019, 1.035833, 1.067162, 0.837294, 1.08776, 1.400058, 2.815873, 4.516936]),

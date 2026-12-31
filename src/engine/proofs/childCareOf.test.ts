@@ -3,7 +3,7 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { factOf, type Country } from '../../contract';
-import { childCareLacks, familiesOf } from '../model/childCareOf';
+import { childCareLacks, childCareOf, familiesOf } from '../model/childCareOf';
 import { beginChildCare } from '../model/needOfCare';
 import { openProofs } from './cases';
 
@@ -18,11 +18,30 @@ const countries = async (): Promise<readonly Country[]> =>
 describe('child care from the facts of a country', () => {
   it('is set up for every country that has the facts, and only there', async () => {
     const all = await countries();
-    const ready = all.filter(country => familiesOf(country) !== undefined);
+    const ready = all.filter(country => childCareOf(country) !== undefined);
     expect(ready.map(({ iso3 }) => iso3)).toEqual(
       all.filter(country => childCareLacks(country).length === 0).map(({ iso3 }) => iso3),
     );
-    expect(ready.length).toBeGreaterThan(100);
+    expect(all.filter(country => familiesOf(country) !== undefined).length).toBeGreaterThan(100);
+    expect(ready.map(({ iso3 }) => iso3)).toContain('USA');
+  });
+
+  // Accounting: child care is a part of social care, and the state pays a part of it.
+  it('is a part of social care, never all of it', async () => {
+    for (const country of await countries()) {
+      const care = childCareOf(country);
+      if (care === undefined) {
+        continue;
+      }
+      for (const part of [care.jobs, care.sales]) {
+        expect(part, country.iso3).toBeGreaterThan(0);
+        expect(part, country.iso3).toBeLessThan(1);
+      }
+      for (const part of [care.alone, care.statePays]) {
+        expect(part, country.iso3).toBeGreaterThanOrEqual(0);
+        expect(part, country.iso3).toBeLessThanOrEqual(1);
+      }
+    }
   });
 
   // Consequence of the rule, with no number of ours: a couple has two jobs to lose, a parent alone one.

@@ -171,6 +171,14 @@ export const INDUSTRIES = [
     what: 'Of all who work in social care, the part who look after children',
   },
   {
+    id: 'child_care_part_alone',
+    unit: 'share',
+    by: '',
+    topic: 'economy',
+    need: 'app',
+    what: 'Of all who look after children for pay, the part who work alone, for themselves and without employees',
+  },
+  {
     id: 'child_care_part_of_care_sales',
     unit: 'share',
     by: '',

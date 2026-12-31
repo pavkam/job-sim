@@ -35,11 +35,13 @@ Doctors and nurses (World Bank WDI density times population, from WHO and OECD; 
 Until 2026-12-31 nine rich places in Asia and the Pacific took the middle of Brunei, Hong Kong and Singapore. There many who do simple work come from abroad and earn little. So trades earned 0.39 of the average in Australia. Bahrain, Kuwait, Oman and the Emirates took all rich countries, which is wrong the other way round. Now (`scripts/data/pay_of_rich_countries.mjs`):
 
 - **Korea** has its own survey (ILO, 2022). The old rule left it out, since it doesn't show technicians apart from professionals. **The Emirates** have one of 2009.
-- **Japan, Australia, New Zealand, Taiwan, Macao, New Caledonia, French Polynesia and Guam** take the middle of all rich countries with a survey.
+- **Japan** has a survey of companies by its Ministry of Health, Labour and Welfare (2024), with pay in 144 jobs for full-time and part-time staff. We placed each job in one of our occupations.
+- **Taiwan** has one by its Ministry of Labor (pay of the whole year 2024, full-time staff, seven groups of occupations).
+- **Australia, New Zealand, Macao, New Caledonia, French Polynesia and Guam** take the middle of all rich countries with a survey.
 - **Bahrain, Kuwait and Oman** take the middle of Qatar, Saudi Arabia and the Emirates, where trades earn 0.34 to 0.41 of the average.
 
 **How good the loan is:** Korea can tell. For trades it would have said 0.80 of the average, and the survey says 0.79. For managers it would have said about 1.9, and the survey says 3.0.
 
-**What it changes:** a tenth of all service jobs goes in one year, with 80% of output kept. After five years GDP is lower by 0.69% in Japan (0.38% before), 0.24% in Australia (0.15%), 0.15% in Korea (0.09%) and 1.18% in Oman (1.56%). People at work move by 0.3 points or less.
+**What it changes:** a tenth of all service jobs goes in one year, with 80% of output kept. After five years GDP is lower by 0.24% in Australia (0.15% before), 0.15% in Korea (0.09%) and 1.18% in Oman (1.56%). In Japan the loan from other rich countries gave 0.70%, and its own survey gives 0.38%, since a worker in shops and restaurants there earns 0.49 of the average and not 0.71: most of them work part-time. With a tenth of office jobs it is 0.96% instead of 0.80%. Taiwan moves by 0.1 points or less. People at work move by 0.3 points or less.
 
-**What is weak:** the loans are guesses. The statistics offices of Japan, Australia, New Zealand and Taiwan were not read yet.
+**What is weak:** the loans are guesses. Australia publishes its own figures, but its office refuses programs, and New Zealand's table needs an account: a person can fetch both (docs/LATER.md). In Japan companies with fewer than 10 workers and public servants aren't in the survey. Which of our occupations each of the 144 jobs belongs to is our judgement, and nobody else has looked at it yet. Taiwan's survey of households (May 2023, pay for a month without bonuses) gives trades 0.84 instead of 0.71, since it has one number for craft, machine and simple work.

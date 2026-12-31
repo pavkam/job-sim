@@ -550,7 +550,10 @@ export const spain = countryModel({
   },
 
   industries: {
-    valueAdded: withRest(table.industries.valueAdded.ESP, estimatedBy(method.sectorSplit)),
+    valueAdded: withRest(
+      table.industries.valueAdded.ESP,
+      estimatedBy(method.sectorSplit, method.lawFirms),
+    ),
     paysEmployees: withRest(table.industries.paysEmployees.ESP, estimatedBy(method.kindPayGroup)),
     workForThemselves: withRest(
       by.industries.workForThemselves.of(

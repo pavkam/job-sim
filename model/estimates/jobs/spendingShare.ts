@@ -17,22 +17,12 @@ const list = guesses(
 
 export const spendingShare = {
   AFG: list.of(
-    row(GROUPS)([0.402199, 0.083501, 0.218048, 0.155132, 0.062958, 0.002885, 0.035904, 0.039373]),
+    row(GROUPS)([0.426, 0.080176, 0.209367, 0.148956, 0.060451, 0.002771, 0.034475, 0.037805]),
     2025,
   ),
   AGO: list.of(
-    row(GROUPS)([0.15585, 0.058067, 0.108518, 0.309578, 0.178569, 0.016548, 0.136947, 0.035924]),
+    row(GROUPS)([0.270108, 0.050208, 0.093829, 0.267675, 0.154399, 0.014308, 0.118411, 0.031061]),
     2025,
-    {
-      note: words(
-        'Share of all household spending made by workers of this group, assuming they spend like households of equal ',
-        {
-          farming:
-            "income. Lifted from 11.5% to 15.6%, what the poorest 47% of people spend in the country's own spending survey.",
-          rest: 'income.',
-        },
-      ),
-    },
   ),
   ALB: list.of(
     row(GROUPS)([0.193508, 0.078018, 0.128163, 0.161718, 0.159085, 0.024183, 0.162979, 0.092345]),
@@ -57,21 +47,21 @@ export const spendingShare = {
     2025,
   ),
   ARM: list.of(
-    row(GROUPS)([0.136895, 0.091173, 0.141873, 0.162971, 0.133132, 0.034633, 0.186915, 0.112408]),
+    row(GROUPS)([0.136895, 0.091173, 0.141872, 0.162971, 0.133132, 0.034633, 0.186915, 0.112408]),
     2025,
     {
       note: words(
         'Share of all household spending made by workers of this group, assuming they spend like households of equal ',
         {
           farming:
-            "income. Lifted from 8.3% to 13.7%, what the poorest 26% of people spend in the country's own spending survey.",
+            "income. Lifted from 8.7% to 13.7%, what the poorest 26% of people spend in the country's own spending survey.",
           rest: 'income.',
         },
       ),
     },
   ),
   AUS: list.of(
-    row(GROUPS)([0.018565, 0.051871, 0.107721, 0.093031, 0.202586, 0.075642, 0.290879, 0.159706]),
+    row(GROUPS)([0.018587, 0.051781, 0.107604, 0.092869, 0.202236, 0.075511, 0.291322, 0.16009]),
     2025,
   ),
   AUT: list.of(
@@ -79,28 +69,28 @@ export const spendingShare = {
     2025,
   ),
   AZE: list.of(
-    row(GROUPS)([0.198555, 0.063183, 0.132666, 0.136426, 0.140291, 0.05557, 0.244694, 0.028616]),
+    row(GROUPS)([0.198555, 0.063183, 0.132666, 0.136426, 0.140292, 0.05557, 0.244693, 0.028616]),
     2025,
     {
       note: words(
         'Share of all household spending made by workers of this group, assuming they spend like households of equal ',
         {
           farming:
-            "income. Lifted from 7.2% to 19.9%, what the poorest 33% of people spend in the country's own spending survey.",
+            "income. Lifted from 7.0% to 19.9%, what the poorest 33% of people spend in the country's own spending survey.",
           rest: 'income.',
         },
       ),
     },
   ),
   BDI: list.of(
-    row(GROUPS)([0.626503, 0.03149, 0.070693, 0.104389, 0.099911, 0.01071, 0.036759, 0.019546]),
+    row(GROUPS)([0.626503, 0.031489, 0.070692, 0.104389, 0.099911, 0.01071, 0.036758, 0.019547]),
     2025,
     {
       note: words(
         'Share of all household spending made by workers of this group, assuming they spend like households of equal ',
         {
           farming:
-            "income. Lifted from 47.7% to 62.7%, what the poorest 85% of people spend in the country's own spending survey.",
+            "income. Lifted from 46.5% to 62.7%, what the poorest 85% of people spend in the country's own spending survey.",
           rest: 'income.',
         },
       ),
@@ -111,11 +101,11 @@ export const spendingShare = {
     2025,
   ),
   BEN: list.of(
-    row(GROUPS)([0.255376, 0.135963, 0.104496, 0.31584, 0.076016, 0.027872, 0.039787, 0.04465]),
+    row(GROUPS)([0.286272, 0.130322, 0.10016, 0.302735, 0.072862, 0.026716, 0.038136, 0.042797]),
     2025,
   ),
   BFA: list.of(
-    row(GROUPS)([0.274323, 0.091621, 0.09531, 0.253786, 0.106611, 0.016195, 0.114926, 0.047229]),
+    row(GROUPS)([0.279883, 0.090919, 0.094579, 0.251841, 0.105794, 0.016071, 0.114045, 0.046867]),
     2025,
   ),
   BGD: list.of(
@@ -141,23 +131,33 @@ export const spendingShare = {
     2025,
   ),
   BHS: list.of(
-    row(GROUPS)([0.015506, 0.039867, 0.178606, 0.258464, 0.15694, 0.093116, 0.168463, 0.089038]),
+    row(GROUPS)([0.016239, 0.039838, 0.178473, 0.258271, 0.156823, 0.093047, 0.168337, 0.088972]),
     2025,
   ),
   BIH: list.of(
-    row(GROUPS)([0.047505, 0.143486, 0.197752, 0.177142, 0.140952, 0.070712, 0.191956, 0.030496]),
+    row(GROUPS)([0.047017, 0.14356, 0.197853, 0.177233, 0.141024, 0.070748, 0.192054, 0.030512]),
     2025,
+    {
+      note: words(
+        'Share of all household spending made by workers of this group, assuming they spend like households of equal ',
+        {
+          farming:
+            "income. Lifted from 4.7% to 4.7%, what the poorest 13% of people spend in the country's own spending survey.",
+          rest: 'income.',
+        },
+      ),
+    },
   ),
   BLR: list.of(
     row(GROUPS)([0.026366, 0.109116, 0.171459, 0.084692, 0.172155, 0.028085, 0.255704, 0.152423]),
     2025,
   ),
   BLZ: list.of(
-    row(GROUPS)([0.07974, 0.061506, 0.128028, 0.165256, 0.172682, 0.063122, 0.201457, 0.128209]),
+    row(GROUPS)([0.076434, 0.061727, 0.128488, 0.16585, 0.173302, 0.063349, 0.202181, 0.128669]),
     2025,
   ),
   BOL: list.of(
-    row(GROUPS)([0.097811, 0.168809, 0.21101, 0.237607, 0.117361, 0.034787, 0.105254, 0.027361]),
+    row(GROUPS)([0.10126, 0.168165, 0.210203, 0.236699, 0.116913, 0.034654, 0.104851, 0.027256]),
     2025,
   ),
   BRA: list.of(
@@ -173,28 +173,28 @@ export const spendingShare = {
     2025,
   ),
   BTN: list.of(
-    row(GROUPS)([0.237826, 0.046428, 0.135921, 0.071681, 0.126048, 0.027624, 0.144984, 0.20949]),
+    row(GROUPS)([0.237826, 0.046427, 0.135921, 0.071681, 0.126047, 0.027624, 0.144984, 0.20949]),
     2025,
     {
       note: words(
         'Share of all household spending made by workers of this group, assuming they spend like households of equal ',
         {
           farming:
-            "income. Lifted from 13.8% to 23.8%, what the poorest 42% of people spend in the country's own spending survey.",
+            "income. Lifted from 15.7% to 23.8%, what the poorest 42% of people spend in the country's own spending survey.",
           rest: 'income.',
         },
       ),
     },
   ),
   BWA: list.of(
-    row(GROUPS)([0.048659, 0.044373, 0.084845, 0.097788, 0.25707, 0.030602, 0.251599, 0.185065]),
+    row(GROUPS)([0.048659, 0.044373, 0.084845, 0.097788, 0.25707, 0.030602, 0.251598, 0.185065]),
     2025,
     {
       note: words(
         'Share of all household spending made by workers of this group, assuming they spend like households of equal ',
         {
           farming:
-            "income. Lifted from 2.1% to 4.9%, what the poorest 24% of people spend in the country's own spending survey.",
+            "income. Lifted from 2.2% to 4.9%, what the poorest 24% of people spend in the country's own spending survey.",
           rest: 'income.',
         },
       ),
@@ -205,7 +205,7 @@ export const spendingShare = {
     2025,
   ),
   CHE: list.of(
-    row(GROUPS)([0.009018, 0.058071, 0.079571, 0.088824, 0.183021, 0.115533, 0.353197, 0.112766]),
+    row(GROUPS)([0.009305, 0.058054, 0.079548, 0.088797, 0.182969, 0.1155, 0.353094, 0.112733]),
     2025,
   ),
   CHL: list.of(
@@ -225,21 +225,21 @@ export const spendingShare = {
     2025,
   ),
   COD: list.of(
-    row(GROUPS)([0.415328, 0.039798, 0.048332, 0.176491, 0.121981, 0.0117, 0.098357, 0.088012]),
+    row(GROUPS)([0.415328, 0.039798, 0.048333, 0.176491, 0.121981, 0.0117, 0.098357, 0.088011]),
     2025,
     {
       note: words(
         'Share of all household spending made by workers of this group, assuming they spend like households of equal ',
         {
           farming:
-            "income. Lifted from 14.3% to 41.5%, what the poorest 73% of people spend in the country's own spending survey.",
+            "income. Lifted from 17.7% to 41.5%, what the poorest 73% of people spend in the country's own spending survey.",
           rest: 'income.',
         },
       ),
     },
   ),
   COG: list.of(
-    row(GROUPS)([0.098408, 0.09775, 0.076766, 0.309704, 0.181293, 0.050599, 0.183242, 0.002238]),
+    row(GROUPS)([0.101813, 0.097381, 0.076476, 0.308534, 0.180608, 0.050408, 0.18255, 0.002229]),
     2025,
   ),
   COL: list.of(
@@ -247,7 +247,7 @@ export const spendingShare = {
     2025,
   ),
   COM: list.of(
-    row(GROUPS)([0.359609, 0.041861, 0.107098, 0.225002, 0.092934, 0.101987, 0.052813, 0.018696]),
+    row(GROUPS)([0.368024, 0.041311, 0.10569, 0.222045, 0.091713, 0.100647, 0.052119, 0.01845]),
     2025,
   ),
   CPV: list.of(
@@ -259,7 +259,7 @@ export const spendingShare = {
     2025,
   ),
   CUB: list.of(
-    row(GROUPS)([0.012558, 0.061547, 0.09084, 0.119399, 0.204731, 0.063395, 0.312423, 0.135106]),
+    row(GROUPS)([0.031431, 0.060371, 0.089104, 0.117117, 0.200818, 0.062183, 0.306452, 0.132523]),
     2025,
   ),
   CYP: list.of(
@@ -275,7 +275,7 @@ export const spendingShare = {
     2025,
   ),
   DJI: list.of(
-    row(GROUPS)([0.025531, 0.05489, 0.053142, 0.201328, 0.234251, 0.133266, 0.209108, 0.088484]),
+    row(GROUPS)([0.025469, 0.054894, 0.053146, 0.201341, 0.234266, 0.133275, 0.209121, 0.08849]),
     2025,
   ),
   DNK: list.of(
@@ -283,7 +283,7 @@ export const spendingShare = {
     2025,
   ),
   DOM: list.of(
-    row(GROUPS)([0.044995, 0.085595, 0.174228, 0.245442, 0.151314, 0.076039, 0.146776, 0.075611]),
+    row(GROUPS)([0.046362, 0.085473, 0.173978, 0.24509, 0.151098, 0.07593, 0.146566, 0.075502]),
     2025,
   ),
   DZA: list.of(
@@ -291,7 +291,7 @@ export const spendingShare = {
     2025,
   ),
   ECU: list.of(
-    row(GROUPS)([0.119154, 0.089726, 0.181804, 0.265385, 0.132114, 0.04299, 0.140647, 0.028179]),
+    row(GROUPS)([0.121975, 0.089439, 0.181222, 0.264535, 0.13169, 0.042852, 0.140197, 0.028089]),
     2025,
   ),
   EGY: list.of(
@@ -307,7 +307,7 @@ export const spendingShare = {
     2025,
   ),
   ETH: list.of(
-    row(GROUPS)([0.451549, 0.04613, 0.129688, 0.183931, 0.068307, 0.012696, 0.084827, 0.022872]),
+    row(GROUPS)([0.485901, 0.043241, 0.121565, 0.17241, 0.064029, 0.011901, 0.079514, 0.02144]),
     2025,
   ),
   FIN: list.of(
@@ -315,7 +315,7 @@ export const spendingShare = {
     2025,
   ),
   FJI: list.of(
-    row(GROUPS)([0.158436, 0.047263, 0.154872, 0.199651, 0.099663, 0.070631, 0.171902, 0.097583]),
+    row(GROUPS)([0.150634, 0.047701, 0.156308, 0.201502, 0.100587, 0.071286, 0.173495, 0.098487]),
     2025,
   ),
   FRA: list.of(
@@ -323,7 +323,7 @@ export const spendingShare = {
     2025,
   ),
   GAB: list.of(
-    row(GROUPS)([0.064789, 0.078647, 0.134479, 0.272398, 0.189776, 0.066459, 0.094257, 0.099196]),
+    row(GROUPS)([0.064457, 0.078675, 0.134526, 0.272495, 0.189843, 0.066482, 0.094291, 0.099231]),
     2025,
   ),
   GBR: list.of(
@@ -345,19 +345,19 @@ export const spendingShare = {
     },
   ),
   GHA: list.of(
-    row(GROUPS)([0.226004, 0.181433, 0.13852, 0.233448, 0.084235, 0.020854, 0.061377, 0.054129]),
+    row(GROUPS)([0.23581, 0.179135, 0.136765, 0.230491, 0.083167, 0.020589, 0.060599, 0.053444]),
     2025,
   ),
   GIN: list.of(
-    row(GROUPS)([0.264334, 0.066917, 0.069935, 0.481974, 0.067665, 0.015334, 0.024482, 0.00936]),
+    row(GROUPS)([0.272808, 0.066146, 0.06913, 0.476422, 0.066885, 0.015157, 0.0242, 0.009252]),
     2025,
   ),
   GMB: list.of(
-    row(GROUPS)([0.232786, 0.0741, 0.171495, 0.311232, 0.090158, 0.010423, 0.053709, 0.056097]),
+    row(GROUPS)([0.242008, 0.07321, 0.169434, 0.307491, 0.089074, 0.010298, 0.053063, 0.055423]),
     2025,
   ),
   GNB: list.of(
-    row(GROUPS)([0.518377, 0.055983, 0.077951, 0.194994, 0.091309, 0.028228, 0.022582, 0.010576]),
+    row(GROUPS)([0.581615, 0.048633, 0.067716, 0.169391, 0.07932, 0.024522, 0.019617, 0.009187]),
     2025,
   ),
   GRC: list.of(
@@ -365,15 +365,15 @@ export const spendingShare = {
     2025,
   ),
   GTM: list.of(
-    row(GROUPS)([0.114841, 0.150962, 0.158641, 0.264152, 0.124998, 0.065813, 0.104412, 0.016182]),
+    row(GROUPS)([0.118826, 0.150282, 0.157927, 0.262963, 0.124435, 0.065516, 0.103942, 0.016109]),
     2025,
   ),
   GUM: list.of(
-    row(GROUPS)([0.003029, 0.068522, 0.165332, 0.138005, 0.141411, 0.117026, 0.259868, 0.106807]),
+    row(GROUPS)([0.003033, 0.068449, 0.165147, 0.137836, 0.14122, 0.116901, 0.260346, 0.107069]),
     2025,
   ),
   GUY: list.of(
-    row(GROUPS)([0.081756, 0.095787, 0.273846, 0.184795, 0.15873, 0.067724, 0.094299, 0.043064]),
+    row(GROUPS)([0.088072, 0.095127, 0.271963, 0.183524, 0.157638, 0.067258, 0.09365, 0.042768]),
     2025,
   ),
   HKG: list.of(
@@ -381,7 +381,7 @@ export const spendingShare = {
     2025,
   ),
   HND: list.of(
-    row(GROUPS)([0.142264, 0.129855, 0.156961, 0.258486, 0.110836, 0.045307, 0.114312, 0.041979]),
+    row(GROUPS)([0.130117, 0.131694, 0.159183, 0.262147, 0.112406, 0.045949, 0.115932, 0.042573]),
     2025,
   ),
   HRV: list.of(
@@ -389,18 +389,8 @@ export const spendingShare = {
     2025,
   ),
   HTI: list.of(
-    row(GROUPS)([0.186315, 0.085264, 0.110699, 0.309448, 0.146855, 0.022022, 0.125423, 0.013974]),
+    row(GROUPS)([0.198124, 0.084027, 0.109093, 0.304958, 0.144723, 0.021702, 0.123603, 0.013771]),
     2025,
-    {
-      note: words(
-        'Share of all household spending made by workers of this group, assuming they spend like households of equal ',
-        {
-          farming:
-            "income. Lifted from 18.5% to 18.6%, what the poorest 44% of people spend in the country's own spending survey.",
-          rest: 'income.',
-        },
-      ),
-    },
   ),
   HUN: list.of(
     row(GROUPS)([0.025809, 0.130439, 0.132586, 0.10995, 0.14703, 0.06504, 0.32285, 0.066295]),
@@ -425,7 +415,7 @@ export const spendingShare = {
     },
   ),
   IRL: list.of(
-    row(GROUPS)([0.015037, 0.059974, 0.089274, 0.104303, 0.20119, 0.076898, 0.35376, 0.099564]),
+    row(GROUPS)([0.013216, 0.060086, 0.089438, 0.104495, 0.201562, 0.077041, 0.354415, 0.099748]),
     2025,
   ),
   IRN: list.of(
@@ -433,7 +423,7 @@ export const spendingShare = {
     2025,
   ),
   IRQ: list.of(
-    row(GROUPS)([0.035178, 0.055174, 0.264674, 0.134216, 0.286149, 0.019896, 0.185261, 0.019453]),
+    row(GROUPS)([0.038885, 0.054962, 0.263657, 0.1337, 0.28505, 0.019819, 0.18455, 0.019378]),
     2025,
   ),
   ISL: list.of(
@@ -449,7 +439,7 @@ export const spendingShare = {
     2025,
   ),
   JAM: list.of(
-    row(GROUPS)([0.098949, 0.041168, 0.108741, 0.151467, 0.155905, 0.087321, 0.171449, 0.185001]),
+    row(GROUPS)([0.086422, 0.04174, 0.110252, 0.153572, 0.158073, 0.088535, 0.173833, 0.187573]),
     2025,
   ),
   JOR: list.of(
@@ -457,7 +447,7 @@ export const spendingShare = {
     2025,
   ),
   JPN: list.of(
-    row(GROUPS)([0.007661, 0.121419, 0.100082, 0.174225, 0.147426, 0.212825, 0.209173, 0.02719]),
+    row(GROUPS)([0.007729, 0.124401, 0.099157, 0.165716, 0.129575, 0.230889, 0.209655, 0.032878]),
     2025,
   ),
   KAZ: list.of(
@@ -489,11 +479,11 @@ export const spendingShare = {
     },
   ),
   KGZ: list.of(
-    row(GROUPS)([0.083938, 0.098519, 0.263193, 0.164701, 0.177177, 0.024953, 0.135916, 0.051602]),
+    row(GROUPS)([0.080676, 0.09887, 0.26413, 0.165288, 0.177808, 0.025041, 0.1364, 0.051786]),
     2025,
   ),
   KHM: list.of(
-    row(GROUPS)([0.198112, 0.21604, 0.152185, 0.2263, 0.071858, 0.037925, 0.074564, 0.023016]),
+    row(GROUPS)([0.211933, 0.212316, 0.149562, 0.2224, 0.070619, 0.037272, 0.073279, 0.022619]),
     2025,
   ),
   KOR: list.of(
@@ -505,7 +495,7 @@ export const spendingShare = {
     2025,
   ),
   LAO: list.of(
-    row(GROUPS)([0.442411, 0.049813, 0.179538, 0.154626, 0.039303, 0.006611, 0.114295, 0.013402]),
+    row(GROUPS)([0.50439, 0.044276, 0.159581, 0.137438, 0.034935, 0.005877, 0.101591, 0.011912]),
     2025,
   ),
   LBN: list.of(
@@ -527,36 +517,36 @@ export const spendingShare = {
     },
   ),
   LBY: list.of(
-    row(GROUPS)([0.022496, 0.098234, 0.167526, 0.122202, 0.166214, 0.064412, 0.181862, 0.177054]),
+    row(GROUPS)([0.03823, 0.096653, 0.16483, 0.120235, 0.163539, 0.063375, 0.178934, 0.174204]),
     2025,
   ),
   LCA: list.of(
-    row(GROUPS)([0.018467, 0.069139, 0.114919, 0.220778, 0.151906, 0.073388, 0.181548, 0.169853]),
+    row(GROUPS)([0.017399, 0.069215, 0.115044, 0.221018, 0.152071, 0.073468, 0.181746, 0.170038]),
     2025,
   ),
   LKA: list.of(
-    row(GROUPS)([0.096832, 0.12482, 0.182283, 0.147168, 0.135669, 0.041529, 0.163976, 0.107723]),
+    row(GROUPS)([0.096832, 0.12482, 0.182283, 0.147168, 0.13567, 0.041529, 0.163975, 0.107723]),
     2025,
     {
       note: words(
         'Share of all household spending made by workers of this group, assuming they spend like households of equal ',
         {
           farming:
-            "income. Lifted from 9.1% to 9.7%, what the poorest 24% of people spend in the country's own spending survey.",
+            "income. Lifted from 8.9% to 9.7%, what the poorest 24% of people spend in the country's own spending survey.",
           rest: 'income.',
         },
       ),
     },
   ),
   LSO: list.of(
-    row(GROUPS)([0.167217, 0.138691, 0.126519, 0.206639, 0.174424, 0.015818, 0.114557, 0.056134]),
+    row(GROUPS)([0.167217, 0.13869, 0.126519, 0.206639, 0.174424, 0.015818, 0.114558, 0.056134]),
     2025,
     {
       note: words(
         'Share of all household spending made by workers of this group, assuming they spend like households of equal ',
         {
           farming:
-            "income. Lifted from 9.3% to 16.7%, what the poorest 45% of people spend in the country's own spending survey.",
+            "income. Lifted from 9.1% to 16.7%, what the poorest 45% of people spend in the country's own spending survey.",
           rest: 'income.',
         },
       ),
@@ -567,7 +557,7 @@ export const spendingShare = {
     2025,
   ),
   LUX: list.of(
-    row(GROUPS)([0.008187, 0.014468, 0.045742, 0.079285, 0.146805, 0.054578, 0.596263, 0.054672]),
+    row(GROUPS)([0.008038, 0.01447, 0.045749, 0.079298, 0.146826, 0.054586, 0.596352, 0.054681]),
     2025,
   ),
   LVA: list.of(
@@ -575,7 +565,7 @@ export const spendingShare = {
     2025,
   ),
   MAC: list.of(
-    row(GROUPS)([0.006116, 0.038228, 0.110585, 0.152327, 0.103905, 0.268862, 0.168197, 0.151781]),
+    row(GROUPS)([0.006125, 0.03819, 0.110474, 0.152154, 0.103774, 0.268596, 0.168521, 0.152167]),
     2025,
   ),
   MAR: list.of(
@@ -583,39 +573,49 @@ export const spendingShare = {
     2025,
   ),
   MDA: list.of(
-    row(GROUPS)([0.3394, 0.077055, 0.116834, 0.100281, 0.098461, 0.022748, 0.14431, 0.100912]),
+    row(GROUPS)([0.3394, 0.077055, 0.116833, 0.100281, 0.098461, 0.022748, 0.144311, 0.100911]),
     2025,
     {
       note: words(
         'Share of all household spending made by workers of this group, assuming they spend like households of equal ',
         {
           farming:
-            "income. Lifted from 11.2% to 33.9%, what the poorest 52% of people spend in the country's own spending survey.",
+            "income. Lifted from 10.8% to 33.9%, what the poorest 52% of people spend in the country's own spending survey.",
           rest: 'income.',
         },
       ),
     },
   ),
   MDG: list.of(
-    row(GROUPS)([0.436536, 0.021171, 0.161659, 0.196679, 0.078489, 0.045936, 0.036876, 0.022655]),
+    row(GROUPS)([0.436536, 0.021172, 0.161659, 0.196679, 0.078489, 0.045935, 0.036875, 0.022655]),
     2025,
     {
       note: words(
         'Share of all household spending made by workers of this group, assuming they spend like households of equal ',
         {
           farming:
-            "income. Lifted from 34.9% to 43.7%, what the poorest 70% of people spend in the country's own spending survey.",
+            "income. Lifted from 36.6% to 43.7%, what the poorest 70% of people spend in the country's own spending survey.",
           rest: 'income.',
         },
       ),
     },
   ),
   MDV: list.of(
-    row(GROUPS)([0.001761, 0.033259, 0.161757, 0.144631, 0.143441, 0.072602, 0.29233, 0.150218]),
+    row(GROUPS)([0.001561, 0.033266, 0.161788, 0.144661, 0.14347, 0.072616, 0.292389, 0.150249]),
     2025,
+    {
+      note: words(
+        'Share of all household spending made by workers of this group, assuming they spend like households of equal ',
+        {
+          farming:
+            "income. Lifted from 0.1% to 0.2%, what the poorest 0% of people spend in the country's own spending survey.",
+          rest: 'income.',
+        },
+      ),
+    },
   ),
   MEX: list.of(
-    row(GROUPS)([0.04248, 0.13383, 0.18395, 0.253776, 0.099385, 0.069612, 0.160601, 0.056367]),
+    row(GROUPS)([0.043361, 0.133707, 0.183781, 0.253542, 0.099293, 0.069548, 0.160453, 0.056315]),
     2025,
   ),
   MKD: list.of(
@@ -623,7 +623,7 @@ export const spendingShare = {
     2025,
   ),
   MLI: list.of(
-    row(GROUPS)([0.497486, 0.051617, 0.036799, 0.261353, 0.071226, 0.036949, 0.039668, 0.004901]),
+    row(GROUPS)([0.485112, 0.052888, 0.037705, 0.267788, 0.07298, 0.037859, 0.040645, 0.005022]),
     2025,
   ),
   MLT: list.of(
@@ -631,15 +631,25 @@ export const spendingShare = {
     2025,
   ),
   MMR: list.of(
-    row(GROUPS)([0.246549, 0.114015, 0.214296, 0.276615, 0.059481, 0.054276, 0.031884, 0.002883]),
+    row(GROUPS)([0.244793, 0.11428, 0.214796, 0.27726, 0.05962, 0.054403, 0.031958, 0.00289]),
     2025,
+    {
+      note: words(
+        'Share of all household spending made by workers of this group, assuming they spend like households of equal ',
+        {
+          farming:
+            "income. Lifted from 23.5% to 24.5%, what the poorest 43% of people spend in the country's own spending survey.",
+          rest: 'income.',
+        },
+      ),
+    },
   ),
   MNE: list.of(
     row(GROUPS)([0.028078, 0.05312, 0.121155, 0.164345, 0.136602, 0.090504, 0.304895, 0.1013]),
     2025,
   ),
   MNG: list.of(
-    row(GROUPS)([0.101618, 0.085962, 0.242006, 0.137713, 0.123029, 0.026148, 0.160337, 0.123186]),
+    row(GROUPS)([0.101618, 0.085962, 0.242006, 0.137713, 0.123029, 0.026149, 0.160337, 0.123186]),
     2025,
     {
       note: words(
@@ -653,11 +663,11 @@ export const spendingShare = {
     },
   ),
   MOZ: list.of(
-    row(GROUPS)([0.378727, 0.08127, 0.091458, 0.180887, 0.152893, 0.012706, 0.065966, 0.036092]),
+    row(GROUPS)([0.379448, 0.081176, 0.091352, 0.180678, 0.152715, 0.012692, 0.06589, 0.03605]),
     2025,
   ),
   MRT: list.of(
-    row(GROUPS)([0.199128, 0.103705, 0.148412, 0.211586, 0.105764, 0.082388, 0.089533, 0.059485]),
+    row(GROUPS)([0.216198, 0.101495, 0.145248, 0.207076, 0.10351, 0.080632, 0.087624, 0.058217]),
     2025,
   ),
   MUS: list.of(
@@ -683,33 +693,23 @@ export const spendingShare = {
     2025,
   ),
   NAM: list.of(
-    row(GROUPS)([0.072163, 0.067707, 0.111528, 0.172901, 0.159962, 0.060279, 0.181433, 0.174026]),
+    row(GROUPS)([0.072909, 0.067653, 0.111439, 0.172762, 0.159833, 0.060231, 0.181287, 0.173887]),
     2025,
   ),
   NCL: list.of(
-    row(GROUPS)([0.02214, 0.04752, 0.139579, 0.115482, 0.154202, 0.058735, 0.372768, 0.089572]),
+    row(GROUPS)([0.022163, 0.047456, 0.139381, 0.115306, 0.153943, 0.058656, 0.37333, 0.089765]),
     2025,
   ),
   NER: list.of(
-    row(GROUPS)([0.354188, 0.056099, 0.115938, 0.353, 0.062251, 0.02367, 0.025622, 0.009233]),
+    row(GROUPS)([0.357322, 0.055827, 0.115375, 0.351287, 0.061949, 0.023554, 0.025498, 0.009188]),
     2025,
-    {
-      note: words(
-        'Share of all household spending made by workers of this group, assuming they spend like households of equal ',
-        {
-          farming:
-            "income. Lifted from 33.6% to 35.4%, what the poorest 58% of people spend in the country's own spending survey.",
-          rest: 'income.',
-        },
-      ),
-    },
   ),
   NGA: list.of(
-    row(GROUPS)([0.238103, 0.153603, 0.115975, 0.355297, 0.063332, 0.011924, 0.047373, 0.014393]),
+    row(GROUPS)([0.274196, 0.146327, 0.110481, 0.338466, 0.060332, 0.011359, 0.045129, 0.013711]),
     2025,
   ),
   NIC: list.of(
-    row(GROUPS)([0.163913, 0.082295, 0.211211, 0.251469, 0.113078, 0.033879, 0.111504, 0.032652]),
+    row(GROUPS)([0.161801, 0.082503, 0.211745, 0.252104, 0.113363, 0.033965, 0.111785, 0.032735]),
     2025,
   ),
   NLD: list.of(
@@ -725,7 +725,7 @@ export const spendingShare = {
     2025,
   ),
   NZL: list.of(
-    row(GROUPS)([0.074728, 0.055071, 0.092819, 0.077168, 0.152979, 0.083246, 0.235631, 0.228359]),
+    row(GROUPS)([0.074749, 0.054927, 0.092694, 0.076967, 0.153032, 0.08314, 0.235783, 0.228707]),
     2025,
   ),
   OMN: list.of(
@@ -733,11 +733,11 @@ export const spendingShare = {
     2025,
   ),
   PAK: list.of(
-    row(GROUPS)([0.206186, 0.137146, 0.210467, 0.218363, 0.103469, 0.018347, 0.071593, 0.034429]),
+    row(GROUPS)([0.251886, 0.12925, 0.198351, 0.205792, 0.097512, 0.01729, 0.067471, 0.032447]),
     2025,
   ),
   PAN: list.of(
-    row(GROUPS)([0.041689, 0.087466, 0.191319, 0.149502, 0.244109, 0.063363, 0.152387, 0.070165]),
+    row(GROUPS)([0.044211, 0.087236, 0.190815, 0.149107, 0.243467, 0.063197, 0.151986, 0.069981]),
     2025,
   ),
   PER: list.of(
@@ -749,7 +749,7 @@ export const spendingShare = {
     2025,
   ),
   PNG: list.of(
-    row(GROUPS)([0.213931, 0.056464, 0.080372, 0.308736, 0.183719, 0.026397, 0.082376, 0.048005]),
+    row(GROUPS)([0.229513, 0.055345, 0.078779, 0.302616, 0.180077, 0.025874, 0.080743, 0.047053]),
     2025,
   ),
   POL: list.of(
@@ -773,11 +773,11 @@ export const spendingShare = {
     2025,
   ),
   PYF: list.of(
-    row(GROUPS)([0.028137, 0.06846, 0.168313, 0.138595, 0.146019, 0.074395, 0.288078, 0.088003]),
+    row(GROUPS)([0.028171, 0.068381, 0.168118, 0.138413, 0.145809, 0.07431, 0.288583, 0.088213]),
     2025,
   ),
   QAT: list.of(
-    row(GROUPS)([0.005348, 0.122095, 0.184958, 0.109895, 0.130441, 0.106482, 0.26469, 0.076092]),
+    row(GROUPS)([0.005834, 0.122036, 0.184866, 0.109841, 0.130377, 0.10643, 0.264561, 0.076055]),
     2025,
   ),
   ROU: list.of(
@@ -789,14 +789,14 @@ export const spendingShare = {
     2025,
   ),
   RWA: list.of(
-    row(GROUPS)([0.285606, 0.07589, 0.179792, 0.186645, 0.113707, 0.020808, 0.090984, 0.046568]),
+    row(GROUPS)([0.285606, 0.07589, 0.179792, 0.186645, 0.113707, 0.020808, 0.090983, 0.046568]),
     2025,
     {
       note: words(
         'Share of all household spending made by workers of this group, assuming they spend like households of equal ',
         {
           farming:
-            "income. Lifted from 22.1% to 28.6%, what the poorest 55% of people spend in the country's own spending survey.",
+            "income. Lifted from 23.3% to 28.6%, what the poorest 55% of people spend in the country's own spending survey.",
           rest: 'income.',
         },
       ),
@@ -807,7 +807,7 @@ export const spendingShare = {
     2025,
   ),
   SDN: list.of(
-    row(GROUPS)([0.25771, 0.05328, 0.191748, 0.401534, 0.060437, 0.003057, 0.025249, 0.006985]),
+    row(GROUPS)([0.230445, 0.055237, 0.198791, 0.416282, 0.062657, 0.003169, 0.026177, 0.007242]),
     2025,
   ),
   SEN: list.of(
@@ -819,15 +819,15 @@ export const spendingShare = {
     2025,
   ),
   SLB: list.of(
-    row(GROUPS)([0.302749, 0.046673, 0.080444, 0.252583, 0.156313, 0.023414, 0.108863, 0.028962]),
+    row(GROUPS)([0.325629, 0.045141, 0.077804, 0.244295, 0.151184, 0.022645, 0.10529, 0.028011]),
     2025,
   ),
   SLE: list.of(
-    row(GROUPS)([0.34975, 0.065151, 0.114814, 0.344137, 0.061343, 0.008638, 0.022874, 0.033293]),
+    row(GROUPS)([0.386389, 0.06148, 0.108344, 0.324746, 0.057887, 0.008151, 0.021586, 0.031417]),
     2025,
   ),
   SLV: list.of(
-    row(GROUPS)([0.049832, 0.120067, 0.16902, 0.294559, 0.124681, 0.075648, 0.129345, 0.036847]),
+    row(GROUPS)([0.048691, 0.120211, 0.169223, 0.294913, 0.124831, 0.075739, 0.1295, 0.036891]),
     2025,
   ),
   SOM: list.of(
@@ -859,25 +859,25 @@ export const spendingShare = {
     2025,
   ),
   SWZ: list.of(
-    row(GROUPS)([0.084954, 0.10535, 0.143106, 0.236348, 0.213619, 0.04503, 0.08395, 0.087644]),
+    row(GROUPS)([0.085965, 0.105233, 0.142948, 0.236087, 0.213383, 0.04498, 0.083857, 0.087547]),
     2025,
   ),
   TCD: list.of(
-    row(GROUPS)([0.386105, 0.056784, 0.090396, 0.299483, 0.075964, 0.037944, 0.040403, 0.012922]),
+    row(GROUPS)([0.386105, 0.056785, 0.090396, 0.299483, 0.075965, 0.037943, 0.040403, 0.012922]),
     2025,
     {
       note: words(
         'Share of all household spending made by workers of this group, assuming they spend like households of equal ',
         {
           farming:
-            "income. Lifted from 35.2% to 38.6%, what the poorest 65% of people spend in the country's own spending survey.",
+            "income. Lifted from 35.3% to 38.6%, what the poorest 65% of people spend in the country's own spending survey.",
           rest: 'income.',
         },
       ),
     },
   ),
   TGO: list.of(
-    row(GROUPS)([0.210477, 0.123795, 0.123778, 0.329165, 0.099043, 0.029842, 0.060453, 0.023447]),
+    row(GROUPS)([0.204825, 0.124681, 0.124664, 0.331521, 0.099752, 0.030056, 0.060886, 0.023615]),
     2025,
   ),
   THA: list.of(
@@ -895,33 +895,33 @@ export const spendingShare = {
     },
   ),
   TJK: list.of(
-    row(GROUPS)([0.07383, 0.057879, 0.342293, 0.120693, 0.159712, 0.013789, 0.14931, 0.082494]),
+    row(GROUPS)([0.073014, 0.05793, 0.342594, 0.1208, 0.159853, 0.013802, 0.149441, 0.082567]),
     2025,
   ),
   TKM: list.of(
-    row(GROUPS)([0.115566, 0.090467, 0.161726, 0.118177, 0.121825, 0.056573, 0.212964, 0.122701]),
+    row(GROUPS)([0.114769, 0.090549, 0.161871, 0.118284, 0.121935, 0.056624, 0.213156, 0.122812]),
     2025,
   ),
   TLS: list.of(
-    row(GROUPS)([0.22225, 0.038772, 0.111579, 0.252092, 0.21086, 0.006663, 0.15672, 0.001064]),
+    row(GROUPS)([0.22225, 0.038772, 0.111579, 0.252091, 0.21086, 0.006664, 0.15672, 0.001064]),
     2025,
     {
       note: words(
         'Share of all household spending made by workers of this group, assuming they spend like households of equal ',
         {
           farming:
-            "income. Lifted from 17.8% to 22.2%, what the poorest 39% of people spend in the country's own spending survey.",
+            "income. Lifted from 17.6% to 22.2%, what the poorest 39% of people spend in the country's own spending survey.",
           rest: 'income.',
         },
       ),
     },
   ),
   TON: list.of(
-    row(GROUPS)([0.270212, 0.183314, 0.142351, 0.120782, 0.081339, 0.029709, 0.111349, 0.060943]),
+    row(GROUPS)([0.260307, 0.185802, 0.144283, 0.122422, 0.082443, 0.030113, 0.11286, 0.061771]),
     2025,
   ),
   TTO: list.of(
-    row(GROUPS)([0.010213, 0.079019, 0.184626, 0.17453, 0.111574, 0.105347, 0.181922, 0.152768]),
+    row(GROUPS)([0.011404, 0.078924, 0.184404, 0.17432, 0.11144, 0.10522, 0.181704, 0.152584]),
     2025,
   ),
   TUN: list.of(
@@ -933,22 +933,22 @@ export const spendingShare = {
     2025,
   ),
   TWN: list.of(
-    row(GROUPS)([0.005275, 0.061776, 0.217825, 0.108122, 0.152921, 0.121815, 0.287729, 0.044538]),
+    row(GROUPS)([0.005443, 0.056779, 0.202439, 0.113104, 0.165541, 0.116542, 0.293633, 0.046517]),
     2025,
   ),
   TZA: list.of(
-    row(GROUPS)([0.339509, 0.029748, 0.161029, 0.189407, 0.17935, 0.007826, 0.072865, 0.020265]),
+    row(GROUPS)([0.347508, 0.029388, 0.159079, 0.187113, 0.177178, 0.007731, 0.071983, 0.02002]),
     2025,
   ),
   UGA: list.of(
-    row(GROUPS)([0.366445, 0.057849, 0.099275, 0.184402, 0.144621, 0.008598, 0.071123, 0.067688]),
+    row(GROUPS)([0.366445, 0.05785, 0.099275, 0.184401, 0.144621, 0.008599, 0.071122, 0.067688]),
     2025,
     {
       note: words(
         'Share of all household spending made by workers of this group, assuming they spend like households of equal ',
         {
           farming:
-            "income. Lifted from 29.1% to 36.6%, what the poorest 64% of people spend in the country's own spending survey.",
+            "income. Lifted from 30.1% to 36.6%, what the poorest 64% of people spend in the country's own spending survey.",
           rest: 'income.',
         },
       ),
@@ -967,27 +967,27 @@ export const spendingShare = {
     2025,
   ),
   UZB: list.of(
-    row(GROUPS)([0.150901, 0.116188, 0.194475, 0.115171, 0.134475, 0.077512, 0.112794, 0.098485]),
+    row(GROUPS)([0.160182, 0.114918, 0.192349, 0.113912, 0.133005, 0.076665, 0.111561, 0.097408]),
     2025,
   ),
   VCT: list.of(
-    row(GROUPS)([0.041098, 0.079915, 0.146005, 0.162698, 0.144104, 0.096142, 0.171482, 0.158556]),
+    row(GROUPS)([0.037423, 0.080221, 0.146565, 0.163322, 0.144656, 0.096511, 0.172139, 0.159163]),
     2025,
   ),
   VEN: list.of(
-    row(GROUPS)([0.044161, 0.097993, 0.246266, 0.2913, 0.111905, 0.071742, 0.065173, 0.071461]),
+    row(GROUPS)([0.046676, 0.097735, 0.245619, 0.290533, 0.11161, 0.071553, 0.065001, 0.071273]),
     2025,
   ),
   VNM: list.of(
-    row(GROUPS)([0.145556, 0.218736, 0.190671, 0.211929, 0.067598, 0.031855, 0.112231, 0.021423]),
+    row(GROUPS)([0.148476, 0.217989, 0.190019, 0.211205, 0.067367, 0.031746, 0.111848, 0.02135]),
     2025,
   ),
   VUT: list.of(
-    row(GROUPS)([0.344353, 0.068704, 0.12259, 0.199539, 0.103856, 0.016426, 0.095149, 0.049383]),
+    row(GROUPS)([0.333146, 0.069879, 0.124685, 0.202949, 0.105631, 0.016707, 0.096775, 0.050227]),
     2025,
   ),
   WSM: list.of(
-    row(GROUPS)([0.128496, 0.077669, 0.127555, 0.136721, 0.168957, 0.048618, 0.178985, 0.132999]),
+    row(GROUPS)([0.144594, 0.076234, 0.125199, 0.134196, 0.165836, 0.04772, 0.175679, 0.130542]),
     2025,
   ),
   YEM: list.of(
@@ -1013,14 +1013,14 @@ export const spendingShare = {
     },
   ),
   ZWE: list.of(
-    row(GROUPS)([0.224459, 0.091387, 0.098735, 0.182244, 0.175736, 0.026503, 0.088601, 0.112334]),
+    row(GROUPS)([0.224459, 0.091387, 0.098736, 0.182245, 0.175737, 0.026503, 0.088601, 0.112333]),
     2025,
     {
       note: words(
         'Share of all household spending made by workers of this group, assuming they spend like households of equal ',
         {
           farming:
-            "income. Lifted from 12.2% to 22.4%, what the poorest 57% of people spend in the country's own spending survey.",
+            "income. Lifted from 10.3% to 22.4%, what the poorest 57% of people spend in the country's own spending survey.",
           rest: 'income.',
         },
       ),

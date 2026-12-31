@@ -118,7 +118,7 @@ export const workWhereTheyCameFrom = {
   }),
   CHE: list.of(0.9368, 2024, {
     at: 'Weighted by migrant_origin, 45 countries of birth',
-    note: 'Known by country of birth: 86%. Most come from Germany, 16%. For 3% we filled the numbers of the country of birth.',
+    note: 'Known by country of birth: 85%. Most come from Germany, 16%. For 3% we filled the numbers of the country of birth.',
   }),
   CHL: list.of(0.9355, 2024, {
     at: 'Weighted by migrant_origin, 22 countries of birth',
@@ -147,9 +147,9 @@ export const workWhereTheyCameFrom = {
     at: 'Weighted by migrant_origin, 13 countries of birth',
     note: 'Known by country of birth: 98%. Most come from Venezuela, 96%.',
   }),
-  COM: list.of(0.9671, 2024, {
-    at: 'Weighted by migrant_origin, 4 countries of birth',
-    note: 'Known by country of birth: 82%. Most come from Madagascar, 93%.',
+  COM: list.of(0.9659, 2024, {
+    at: 'Weighted by migrant_origin, 5 countries of birth',
+    note: 'Known by country of birth: 89%. Most come from Madagascar, 86%. For 8% we filled the numbers of the country of birth.',
   }),
   CPV: list.of(0.956, 2024, {
     at: 'Weighted by migrant_origin, 22 countries of birth',
@@ -367,9 +367,9 @@ export const workWhereTheyCameFrom = {
     at: 'Weighted by migrant_origin, 50 countries of birth',
     note: 'Known by country of birth: 98%. Most come from Palestine, 37%. For 6% we filled the numbers of the country of birth.',
   }),
-  LCA: list.of(0.9408, 2024, {
-    at: 'Weighted by migrant_origin, 35 countries of birth',
-    note: 'Known by country of birth: 86%. Most come from Guyana, 30%. For 13% we filled the numbers of the country of birth.',
+  LCA: list.of(0.9413, 2024, {
+    at: 'Weighted by migrant_origin, 38 countries of birth',
+    note: 'Known by country of birth: 91%. Most come from Guyana, 28%. For 18% we filled the numbers of the country of birth.',
   }),
   LKA: list.of(0.9516, 2024, {
     at: 'Weighted by migrant_origin, 43 countries of birth',
@@ -420,7 +420,7 @@ export const workWhereTheyCameFrom = {
     note: 'Known by country of birth: 99%. Most come from Albania, 46%.',
   }),
   MLI: list.of(0.9524, 2024, {
-    at: 'Weighted by migrant_origin, 50 countries of birth',
+    at: 'Weighted by migrant_origin, 51 countries of birth',
     note: "Known by country of birth: 95%. Most come from Côte d'Ivoire, 42%. For 2% we filled the numbers of the country of birth.",
   }),
   MLT: list.of(0.9397, 2024, {
@@ -697,8 +697,8 @@ export const workWhereTheyCameFrom = {
     note: 'Known by country of birth: 73%. Most come from Australia, 28%. For 11% we filled the numbers of the country of birth.',
   }),
   WSM: list.of(0.9518, 2024, {
-    at: 'Weighted by migrant_origin, 20 countries of birth',
-    note: 'Known by country of birth: 88%. Most come from American Samoa, 37%. For 39% we filled the numbers of the country of birth.',
+    at: 'Weighted by migrant_origin, 21 countries of birth',
+    note: 'Known by country of birth: 91%. Most come from American Samoa, 36%. For 41% we filled the numbers of the country of birth.',
   }),
   YEM: list.of(0.8956, 2024, {
     at: 'Weighted by migrant_origin, 9 countries of birth',
@@ -733,8 +733,8 @@ export const workWhereTheyCameFrom = {
     note: 'Known by country of birth: 97%. Most come from Samoa, 69%.',
   }),
   ATG: list.of(0.9425, 2024, {
-    at: 'Weighted by migrant_origin, 32 countries of birth',
-    note: 'Known by country of birth: 97%. Most come from Guyana, 24%. For 28% we filled the numbers of the country of birth.',
+    at: 'Weighted by migrant_origin, 33 countries of birth',
+    note: 'Known by country of birth: 98%. Most come from Guyana, 24%. For 28% we filled the numbers of the country of birth.',
   }),
   BMU: list.of(0.9489, 2024, {
     at: 'Weighted by migrant_origin, 27 countries of birth',
@@ -748,17 +748,17 @@ export const workWhereTheyCameFrom = {
     at: 'Weighted by migrant_origin, 10 countries of birth',
     note: 'Known by country of birth: 83%. Most come from New Zealand, 66%. For 4% we filled the numbers of the country of birth.',
   }),
-  CUW: list.of(0.9411, 2024, {
-    at: 'Weighted by migrant_origin, 30 countries of birth',
-    note: 'Known by country of birth: 92%. Most come from Venezuela, 31%. For 5% we filled the numbers of the country of birth.',
+  CUW: list.of(0.9412, 2024, {
+    at: 'Weighted by migrant_origin, 31 countries of birth',
+    note: 'Known by country of birth: 93%. Most come from Venezuela, 31%. For 5% we filled the numbers of the country of birth.',
   }),
   CYM: list.of(0.9577, 2024, {
     at: 'Weighted by migrant_origin, 39 countries of birth',
     note: 'Known by country of birth: 99%. Most come from Jamaica, 40%. For 3% we filled the numbers of the country of birth.',
   }),
-  DMA: list.of(0.9085, 2024, {
-    at: 'Weighted by migrant_origin, 29 countries of birth',
-    note: 'Known by country of birth: 77%. Most come from Haiti, 40%. For 13% we filled the numbers of the country of birth.',
+  DMA: list.of(0.9097, 2024, {
+    at: 'Weighted by migrant_origin, 32 countries of birth',
+    note: 'Known by country of birth: 80%. Most come from Haiti, 38%. For 16% we filled the numbers of the country of birth.',
   }),
   ERI: list.of(0.9394, 2024, {
     at: 'Weighted by migrant_origin, 21 countries of birth',
@@ -851,9 +851,9 @@ export const workWhereTheyCameFrom = {
     at: 'Weighted by migrant_origin, 11 countries of birth',
     note: 'Known by country of birth: 100%. Most come from Sudan, 67%. For 1% we filled the numbers of the country of birth.',
   }),
-  SXM: list.of(0.9375, 2024, {
-    at: 'Weighted by migrant_origin, 29 countries of birth',
-    note: 'Known by country of birth: 83%. Most come from Dominican Republic, 16%. For 35% we filled the numbers of the country of birth.',
+  SXM: list.of(0.9382, 2024, {
+    at: 'Weighted by migrant_origin, 31 countries of birth',
+    note: 'Known by country of birth: 91%. Most come from Dominican Republic, 14%. For 41% we filled the numbers of the country of birth.',
   }),
   SYC: list.of(0.9504, 2024, {
     at: 'Weighted by migrant_origin, 26 countries of birth',

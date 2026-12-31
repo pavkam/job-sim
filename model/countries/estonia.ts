@@ -505,7 +505,10 @@ export const estonia = countryModel({
   },
 
   industries: {
-    valueAdded: withRest(table.industries.valueAdded.EST, estimatedBy(method.sectorSplit)),
+    valueAdded: withRest(
+      table.industries.valueAdded.EST,
+      estimatedBy(method.sectorSplit, method.lawFirms),
+    ),
     paysEmployees: withRest(table.industries.paysEmployees.EST, estimatedBy(method.kindPayGroup)),
     workForThemselves: withRest(
       joined(

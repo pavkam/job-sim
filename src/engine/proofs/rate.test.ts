@@ -27,6 +27,9 @@ async function floorOf(): Promise<number> {
 const firstMove = (values: Float64Array, baseline: number): number =>
   values.findIndex(value => Math.abs(value - baseline) > 1e-12 * Math.max(1, Math.abs(baseline)));
 
+/** What a bank sees where companies don't hire for customers who wait. */
+const NOBODY_HIRES = { byHired: 0, byLetGo: 0, hires: false, idleCanMakeIt: true };
+
 describe('the central bank', () => {
   // R1, the bank does nothing without a shock, is proved inside L1 (limits.test.ts), which runs every country once.
 
@@ -115,7 +118,7 @@ describe('the central bank', () => {
       Array.from({ length: Math.round((to - from) / step) + 1 }, (_, k) => from + k * step);
     for (const people of grid(-0.05, 0).filter((_, k) => k % 10 === 0)) {
       const sees = (goods: number, out = people) =>
-        gapSeen({ goods, people: out, unsure, idleCanMakeIt: true });
+        gapSeen({ ...NOBODY_HIRES, goods, people: out, perPerson: 1, unsure });
       for (const goods of grid(-0.06, 0.06)) {
         const now = sees(goods);
         const where = `${goods} of goods, ${people} of people`;
@@ -131,10 +134,67 @@ describe('the central bank', () => {
     }
   });
 
+  // Accounting: who was idle and is hired for a customer who waits makes what was short. There is one idle person less, and nothing is
+  // shorter for it (R9). Beyond the idle, each one hired is a boom.
+  it('R9 hiring idle people for customers who wait makes nothing shorter', () => {
+    const sees = (goods: number, people: number, byHired: number, perPerson = 1): number =>
+      gapSeen({ ...NOBODY_HIRES, goods, byHired, people, perPerson, unsure: 0.01 }).short;
+    for (const idle of [0, 0.01, 0.03]) {
+      for (const goods of [0, 0.01, 0.03, 0.05]) {
+        for (const hired of [0, 0.005, 0.01, 0.03].filter(some => some <= goods)) {
+          const where = `${goods} more asked for, ${idle} idle, ${hired} hired`;
+          // One person serves one customer, or more where the doors are open anyway.
+          for (const each of [1, 1 / 0.6]) {
+            const before = sees(goods, -idle, 0, each);
+            expect(sees(goods, hired - idle, hired * each, each), where).toBeCloseTo(before, 12);
+          }
+        }
+      }
+    }
+    // More at work because the state or lower pay hired them: nobody asks for more than is made.
+    expect(sees(0, 0.02, 0)).toBe(0);
+  });
+
+  // Theory: where companies hire for customers who wait, more demand brings idle people work on both sides of sold out. So the gap is one
+  // sum, and it closes by what is asked for more. A bank that sees it close five times as fast goes too far, whatever its rule (F34).
+  it('R10 where companies hire, a dollar more asked for closes a dollar of the gap, sold out or not', () => {
+    const sees = (goods: number, people: number, byHired = 0, byLetGo = 0, perPerson = 1) =>
+      gapSeen({
+        ...NOBODY_HIRES,
+        hires: true,
+        ...{ goods, people, byHired, byLetGo, perPerson },
+        unsure: 0.01,
+      });
+    for (const idle of [0, 0.01, 0.03, 0.06]) {
+      for (let goods = -0.06; goods < 0.08; goods += 0.001) {
+        const where = `${goods} of goods, ${idle} idle`;
+        expect(sees(goods + 0.001, -idle).gap - sees(goods, -idle).gap, where).toBeCloseTo(
+          0.001,
+          12,
+        );
+        // It holds back only where all who are idle together couldn't make it, as in R6.
+        expect(sees(goods, -idle).short, where).toBeCloseTo(Math.max(0, goods - idle), 12);
+        // Hiring for who waits moves nothing (R9). Nor does letting people go whose customers stay away: their goods are missing already.
+        // One person makes as much as at the start, or more where machines do a part of the work or the doors are open anyway.
+        for (const each of [1, 1 / 0.94, 1 / 0.6]) {
+          const before = sees(goods, -idle, 0, 0, each).gap;
+          const some = 0.004;
+          const hired = sees(goods, some - idle, some * each, 0, each).gap;
+          const letGo = sees(goods, -idle - some, 0, some * each, each).gap;
+          expect(hired, `${where}, hired`).toBeCloseTo(before, 12);
+          expect(letGo, `${where}, let go`).toBeCloseTo(before, 12);
+        }
+      }
+    }
+  });
+
   // Theory: a slump that is over leaves the bank nothing to do (R8). It holds back what its own low rate asks for too much, so the help
   // goes. A bank that sees only what is made finds a place to rest at any rate (F31).
-  it.each(NEW_RULES)(
-    'R8 a slump that is over leaves no lower rate, the rate $rate',
+  it.each([
+    ...NEW_RULES.map(rules => ({ ...rules, hiring: undefined })),
+    ...NEW_RULES.map(rules => ({ ...rules, hiring: 'where customers wait' as const })),
+  ])(
+    'R8 a slump that is over leaves no lower rate, the rate $rate, hiring $hiring',
     async newRules => {
       const effects = await library.effects();
       for (const where of ['USA', 'BRA'] as const) {
@@ -168,6 +228,28 @@ describe('the central bank', () => {
           most / 5,
         );
       }
+    },
+  );
+
+  // Theory: nobody spends without end what a state pays without end. Where goods are short for good and the state never answers, the rate,
+  // its interest and what holders of its debt spend drive each other until the run breaks off (F35). When the state answers, `.fails` goes.
+  it.fails(
+    'Mexico ends its run with 5% of jobs and their output lost in each of ten years',
+    async () => {
+      const quiet = emptyScenario('MEX', 2027, 2046);
+      const { metrics } = await runOf(
+        {
+          ...quiet,
+          outputKept: 0,
+          groups: byGroup(id => ({
+            ...quiet.groups[id],
+            lost: quiet.groups[id].lost.map((_, year) => (year < 10 ? 0.05 : 0)),
+          })),
+        },
+        undefined,
+        NEW_RULES.find(({ rate }) => rate === 'stays'),
+      );
+      expect(metrics.consumption.values.findIndex(value => !Number.isFinite(value))).toBe(-1);
     },
   );
 });

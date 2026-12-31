@@ -528,7 +528,10 @@ export const belgium = countryModel({
   },
 
   industries: {
-    valueAdded: withRest(table.industries.valueAdded.BEL, estimatedBy(method.sectorSplit)),
+    valueAdded: withRest(
+      table.industries.valueAdded.BEL,
+      estimatedBy(method.sectorSplit, method.lawFirms),
+    ),
     paysEmployees: withRest(table.industries.paysEmployees.BEL, estimatedBy(method.kindPayGroup)),
     workForThemselves: withRest(
       by.industries.workForThemselves.of(

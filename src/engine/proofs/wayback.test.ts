@@ -126,7 +126,11 @@ describe('the way back from a lasting fall of demand', () => {
     const effects = await library.effects();
     for (const where of [...OWN, ...BOUND, 'GBR', 'AUS']) {
       const country = await library.country(where);
-      const { sectors, income } = prepare(country, readEffects(effects, country), TAXONOMY);
+      const {
+        sectors,
+        income,
+        jobs: groupJobs,
+      } = prepare(country, readEffects(effects, country), TAXONOMY);
       const groups = income.length;
       /** What all places of a group make at the start, as a share of GDP: in each kind of business by their part of its pay. */
       const made = new Float64Array(groups);
@@ -137,10 +141,14 @@ describe('the way back from a lasting fall of demand', () => {
         const all = pay.reduce((sum, own) => sum + own, 0);
         pay.forEach((own, g) => (made[g]! += all > 0 ? (sectors.valueAdded[s]! * own) / all : 0));
       }
+      const least = Math.min(
+        ...Array.from(made, (value, g) => value / groupJobs[g]!).filter(Boolean),
+      );
       for (const stateCut of [0.01, 0.05]) {
         const { people, months, metrics } = (await lastingCut(where, { stateCut })).cut;
         const { baseline, values, causes } = metrics.capacity;
         const worry = causes.find(({ id }) => id === 'worry')!.values;
+        const cheaper = metrics.employed.causes.find(({ id }) => id === 'cheaper')!.values;
         for (let m = 1; m <= months; m++) {
           let [hired, empty, less] = [0, 0, 0];
           const moves = Array.from(made, (value, g) => {
@@ -155,7 +163,10 @@ describe('the way back from a lasting fall of demand', () => {
           const at = `${where}, ${100 * stateCut}% less, month ${m}`;
           expect(hired, at).toBeLessThanOrEqual(empty + 1);
           // Each person hired adds at most what the place makes above an average empty one. Those hired because pay fell add nothing.
-          const emptyPlace = empty > 0 ? less / empty : 0;
+          // They stand in some of the empty places without filling them with customers, so the people of a group hide those places.
+          // Nobody can see which, so they count as the places that make the least.
+          const hidden = Math.max(0, cheaper[m]!);
+          const emptyPlace = empty + hidden > 0 ? (less + hidden * least) / (empty + hidden) : 0;
           const byMoving = moves.reduce(
             (sum, { change, place }) => sum + Math.max(0, change) * Math.max(0, place - emptyPlace),
             0,

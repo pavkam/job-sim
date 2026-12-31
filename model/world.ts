@@ -990,8 +990,8 @@ export const wholeWorld: World = {
       share(
         row(INDUSTRIES)([
           0.255517, 0.0061242, 0.021037, 0.0463496, 0.0205721, 0.0238474, 0.0201359, 0.00960637,
-          0.0861392, 0.0208153, 0.122278, 0.0385047, 0.0137621, 0.00554627, 0.0359188, 0.0150105,
-          0.0137062, 0.00233982, 0.00599464, 0.00689192, 0.0145514, 0.0242904, 0.044585, 0.0503813,
+          0.0861392, 0.0216309, 0.121463, 0.0385047, 0.0137621, 0.00554627, 0.0359188, 0.0150105,
+          0.0135749, 0.00247111, 0.00599464, 0.00694821, 0.0144951, 0.0242904, 0.044585, 0.0503813,
           0.031304, 0.0115284, 0.00873062, 0.0445323,
         ]),
       ),
@@ -1044,21 +1044,21 @@ export const wholeWorld: World = {
         'Lent from the United States, because no other country is worked out yet',
       ),
     ),
+    childCareAlone: estimated(
+      share(0.338),
+      method.childCareLent,
+      from.censusNonemployer.at(
+        'NS2300NONEMP, 6244, businesses without employees: 533596, over these and the 1045052 employees of 6244 in cbp23us (census_cbp)',
+        2023,
+        'Lent from the United States, because no other country is worked out yet',
+      ),
+    ),
     childCareSales: estimated(
       share(0.118),
       method.childCareLent,
       from.censusSas2022.at(
         'Table 2, 6244 over 623 and 624, Revenue, All Establishments, 2022. With NS2200NONEMP (census_nonemployer) for businesses without employees',
         2022,
-        'Lent from the United States, because no other country is worked out yet',
-      ),
-    ),
-    childCareByState: estimated(
-      share(0.233),
-      method.childCareLent,
-      from.oecdFamilyPf31.at(
-        'Chart PF3.1.A, United States, Childcare: 0.0596% of GDP. GDP from bea_nipa_annual (A191RC). Child care sold from census_sas_2022 (6244, 2021) and NS2100NONEMP (census_nonemployer)',
-        2021,
         'Lent from the United States, because no other country is worked out yet',
       ),
     ),

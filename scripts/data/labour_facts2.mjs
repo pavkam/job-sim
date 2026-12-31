@@ -209,7 +209,7 @@ for (const r of facts) { if (r.indicator === 'employment_by_sector' && r.value =
 // Jobs by kind of business that economy_sectors_tiva.mjs (OECD trade tables) or labour_sectors_workplace.mjs (jobs where
 // people work, in Singapore and Luxembourg) write are left to them; the survey-based rows are kept in
 // data/raw/tiva/ilo_employment_by_sector.csv, because those scripts start from them.
-const covered = new Set(['data/facts/economy_sectors_tiva.csv', 'data/facts/labour_sectors_workplace.csv'].flatMap((f) => (existsSync(f) ? readCovered(f, 'utf8').split('\n') : [])).filter((l) => l.split(',')[1] === 'employment_by_sector').map((l) => l.split(',')[0] + '|' + l.split(',')[2]));
+const covered = new Set(['data/facts/economy_sectors_tiva.csv', 'data/facts/labour_sectors_workplace.csv', 'data/facts/labour_japan.csv'].flatMap((f) => (existsSync(f) ? readCovered(f, 'utf8').split('\n') : [])).filter((l) => l.split(',')[1] === 'employment_by_sector').map((l) => l.split(',')[0] + '|' + l.split(',')[2]));
 const isCovered = (r) => r.indicator === 'employment_by_sector' && covered.has(r.iso3 + '|' + r.category);
 writeFileSync('data/raw/tiva/ilo_employment_by_sector.csv', F_HEAD.join(',') + '\n' + facts.filter((r) => r.indicator === 'employment_by_sector').map((r) => F_HEAD.map((h) => quote(r[h])).join(',')).join('\n') + '\n');
 writeFileSync('data/facts/labour_more.csv', F_HEAD.join(',') + '\n' + facts.filter((r) => !isCovered(r)).map((r) => F_HEAD.map((h) => quote(r[h])).join(',')).join('\n') + '\n');

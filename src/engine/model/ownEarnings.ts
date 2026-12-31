@@ -27,6 +27,8 @@ export interface OwnNews {
   readonly customers: number;
   /** Of the work of who works alone, the part that something took with all that was made by it, as a flood does. */
   readonly gone?: number;
+  /** What such a thing left of the whole kind, places among it, against the start. Without it nothing took any place. */
+  readonly left?: number;
   /** What the places ask for a dollar of the start, and the part of that change which comes from machines. */
   readonly price: number;
   readonly byMachines: number;
@@ -65,8 +67,11 @@ export function beginOwnEarnings(
     );
   }
   return news => {
-    // Both sorts have the customers that they had. Nobody works longer than at the start, so who comes on top goes to the places.
-    const sells = Math.min(news.customers, 1 - (news.gone ?? 0));
+    // Customers whose place is gone look elsewhere, so what counts is how many come for each part that is left, alike for both sorts. Nobody
+    // works longer than at the start, so who comes on top goes to the places.
+    const gone = news.gone ?? 0;
+    const left = news.left ?? 1 - part * gone;
+    const sells = left > 0 ? (1 - gone) * Math.min(1, news.customers / left) : 0;
     const price = buyers === 'one price' ? news.price : news.price - news.byMachines;
     const books = {
       sales: price * sells,

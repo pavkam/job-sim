@@ -600,7 +600,10 @@ export const norway = countryModel({
   },
 
   industries: {
-    valueAdded: withRest(table.industries.valueAdded.NOR, estimatedBy(method.sectorSplit)),
+    valueAdded: withRest(
+      table.industries.valueAdded.NOR,
+      estimatedBy(method.sectorSplit, method.lawFirms),
+    ),
     paysEmployees: withRest(table.industries.paysEmployees.NOR, estimatedBy(method.kindPayGroup)),
     workForThemselves: withRest(
       by.industries.workForThemselves.of(

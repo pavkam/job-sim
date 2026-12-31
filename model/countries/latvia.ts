@@ -511,7 +511,10 @@ export const latvia = countryModel({
   },
 
   industries: {
-    valueAdded: withRest(table.industries.valueAdded.LVA, estimatedBy(method.sectorSplit)),
+    valueAdded: withRest(
+      table.industries.valueAdded.LVA,
+      estimatedBy(method.sectorSplit, method.lawFirms),
+    ),
     paysEmployees: withRest(table.industries.paysEmployees.LVA, estimatedBy(method.kindPayGroup)),
     workForThemselves: withRest(
       by.industries.workForThemselves.of(

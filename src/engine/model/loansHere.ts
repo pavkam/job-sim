@@ -68,6 +68,7 @@ export function loansOf(country: Country, gdp0: number): LoansOf[] {
     companies: clamp(known('company_loans_rate_by_law') ?? 0, 0, 1),
   };
   const ofPeople = known('household_loans_moving_rate');
+  // How much gets a new rate in a year. With loans by law in it the average is too slow for the rest, so theirs is taken where it is known.
   const anew = known('household_loans_set_anew');
   // A home loan whose rate the law sets doesn't follow the bank, so where nearly all are such, few are left that can.
   const ofHomes =
@@ -112,8 +113,22 @@ export function loansOf(country: Country, gdp0: number): LoansOf[] {
     known('home_loans_set_anew') ?? anew,
     known('short_of_money_owe_home_loans'),
   );
-  add('households', other, ofOther, byLaw.other, anew, known('short_of_money_owe_other_loans'));
-  add('companies', companies, ofCompanies, byLaw.companies, known('company_loans_set_anew'), 0);
+  add(
+    'households',
+    other,
+    ofOther,
+    byLaw.other,
+    known('other_household_loans_free_set_anew') ?? anew,
+    known('short_of_money_owe_other_loans'),
+  );
+  add(
+    'companies',
+    companies,
+    ofCompanies,
+    byLaw.companies,
+    known('company_loans_free_set_anew') ?? known('company_loans_set_anew'),
+    0,
+  );
   return loans;
 }
 

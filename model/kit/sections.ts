@@ -681,6 +681,8 @@ export interface Industries {
   readonly stateOrItsInsurancePays?: Known<'share', Partial<By<Industry>>>;
   /** Part of the people working in social care who look after children. Preschool in schools is education. */
   readonly childCareJobs?: Known<'share'>;
+  /** Part of those who look after children who work alone, for themselves and without employees. */
+  readonly childCareAlone?: Known<'share'>;
   /** Part of what social care sells that is child care. */
   readonly childCareSales?: Known<'share'>;
   /** Part of all that is paid for child care that the state pays. The rest comes from parents and others. */

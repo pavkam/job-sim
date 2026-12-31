@@ -594,7 +594,10 @@ export const greece = countryModel({
   },
 
   industries: {
-    valueAdded: withRest(table.industries.valueAdded.GRC, estimatedBy(method.sectorSplit)),
+    valueAdded: withRest(
+      table.industries.valueAdded.GRC,
+      estimatedBy(method.sectorSplit, method.lawFirms),
+    ),
     paysEmployees: withRest(table.industries.paysEmployees.GRC, estimatedBy(method.kindPayGroup)),
     workForThemselves: table.industries.workForThemselves.GRC,
     workers: estimatedBy(method.sectorSplitOwn),
