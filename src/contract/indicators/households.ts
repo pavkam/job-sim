@@ -155,6 +155,14 @@ export const HOUSEHOLDS = [
     what: 'Of all else that people owe in the money of the country, the part whose rate the law or a program of the state sets. No number means that none was found',
   },
   {
+    id: 'other_household_loans_free_set_anew',
+    unit: 'share',
+    by: '',
+    topic: 'economy',
+    need: 'app',
+    what: 'Of all else that people owe in the money of the country, at a rate that stays and that no law sets, the part that gets a new rate within a year',
+  },
+  {
     id: 'household_loans_growth',
     unit: 'share',
     by: '',

@@ -134,7 +134,7 @@ Schools, public hospitals and offices close by a decision on a budget, not by th
 
 ## Proofs it passes
 
-CL1 to CL13, with drawn kinds of business, all but the sixth in [one file](../../src/engine/proofs/openPlaces.test.ts):
+CL1 to CL15, with drawn kinds of business, all but the sixth in [one file](../../src/engine/proofs/openPlaces.test.ts):
 
 1. Without a shock as many open as close and nothing moves, in 20 years. As many close as was measured.
 2. The sales of all open places add up to $S$.
@@ -149,6 +149,8 @@ CL1 to CL13, with drawn kinds of business, all but the sixth in [one file](../..
 11. Who earns staff and rent is never closed for debts.
 12. Where nearly all luck lasts, the answer is that of one kind of luck.
 13. For the same closings, more places lose money in a normal year if more of their luck is that of the year.
+14. Where something takes a part of the places and their customers go with them, no other place closes.
+15. Where something takes a part of the places and customers stay, the others sell more, fewer of them close, and new ones open until all are back: nine tenths within three building times.
 
 Before the engine's function there was a simpler trial, written apart from it. With the same numbers and no debts the two differ by half a point at most, over five years.
 
@@ -173,4 +175,54 @@ No run of this exists in the engine. Past crises then test it, and nothing is ch
 
 ## Facts it needs
 
-On main or on the way: rent and goods bought by kind, pay by kind, leases in 38 countries. Places closing and opening in a normal year, why they close ($a$, from `closings_for_money`) and how long their money lasts ($R$, from `cash_months`) are there by kind, from the United States, so for others they are estimates. The smallest staff $\varphi$ is our assumption: 0.4 of the staff, from 0.15 to 0.65 ([what was read](../research/keeping_open.md)). As tests: how many new ones are left after one and five years, and how many loans go bad. A number that no source gives is our assumption, with a range and marked: $\delta$ is 0.2, from 0.1 to 0.3. How far two years hang together, 0.5, is known from Japan only and is used for all.
+On main or on the way: rent and goods bought by kind, pay by kind, how long leases run by kind (Canada, lent to the others). Places closing and opening in a normal year, why they close ($a$, from `closings_for_money`) and how long their money lasts ($R$, from `cash_months`) are there by kind, from the United States, so for others they are estimates. The smallest staff $\varphi$ is our assumption: 0.4 of the staff, from 0.15 to 0.65 ([what was read](../research/keeping_open.md)). As tests: how many new ones are left after one and five years, and how many loans go bad. A number that no source gives is our assumption, with a range and marked: $\delta$ is 0.2, from 0.1 to 0.3. How far two years hang together, 0.5, is known from Japan only and is used for all.
+
+## Read from the facts of a country
+
+[closingOf.ts](../../src/engine/model/closingOf.ts) makes a place of each kind of business out of a country's accounts. A place belongs to a business **with employees**. Who works alone follows [another rule](equations.md#work-and-pay), so they are taken out on both sides: what they earn is no staff cost of a place, and what they add, which is just that, is no sale of one. The state's offices and banks are left out: a budget closes the first, and a bank closes when its own money is gone.
+
+Tried on 31 December 2026 in 180 countries, with the closings, reasons, reserves, rent and interest of others lent where a country has none:
+
+- **3,692 of 3,889 pairs of country and kind are accepted.** None is refused because of leases, reserves or closings.
+- **197 are refused by their accounts.** In 180 those who work alone earn all that the kind adds, by the way our start fills in pay. In 17 employees get more than the kind adds.
+- **A test it wasn't made for:** what a new place costs follows from the rule alone. In the middle that is twice the capital that a kind has by its accounts, from 0.5 in education to 5.6 in insurance. About two is what accounting expects: the accounts count capital after wear, which for things of all ages is about half of what they cost new, and a new place buys everything new. A stricter test compares with capital before wear, where a country publishes it.
+- **By country it is still thin.** Goods, staff and what owners ask come from each country. The rest is mostly borrowed from the United States and Canada, and no poor country is among those who count closings.
+- **CF1**: the staff of all places is paid what the accounts say. **CF2**: no kind with all facts is refused, but where its accounts leave places nothing. **CF3**: a missing fact is named, and the rule isn't used there. In [closingOf.test.ts](../../src/engine/proofs/closingOf.test.ts).
+
+## In a run
+
+Behind the switch, [openDoors.ts](../../src/engine/model/openDoors.ts). For every country, since a kind of business without a number of its own borrows the one of [the world's row](../research/closing_everywhere.md), marked as an estimate. The state and banks have rules of their own, and some kinds have accounts that leave a place nothing: food service in Brazil, construction in India, shops in Indonesia, social care in the United States. They follow today's rule, and the run names them. The equation and the proofs OD1 to OD8 are [here](equations.md#places-that-shut-close-and-open).
+
+**In the United States** the state buys 1% of GDP less for good. Jobs in %, after so many years. In all rows nobody lays off who works for themselves, and no other new rule is on:
+
+| | 1 | 2 | 5 | 10 |
+| --- | --- | --- | --- | --- |
+| Today's rule | −0.29 | −0.30 | −0.12 | −0.10 |
+| Closing | −0.65 | −0.73 | −0.06 | −0.13 |
+| Closing, smallest staff 0.15 of all | −0.74 | −0.82 | −0.06 | −0.13 |
+| Closing, smallest staff 0.65 of all | −0.59 | −0.65 | −0.06 | −0.12 |
+| Today's rule, the rate of the bank held | −0.30 | −0.38 | −0.45 | −0.34 |
+| Closing, the rate held | −0.68 | −1.01 | −1.09 | −0.76 |
+
+- **About twice as many jobs go in the first two years.** What was [expected before](#what-i-expect) holds in part: jobs come back later than sales. But a shallow slump doesn't cost few jobs at first.
+- **That jobs are back after five years is the bank's doing.** A deeper hole makes it cut more, and its help comes late. With the rate held they stay away.
+- **The smallest staff, which we assume, matters little.** It moves the first two years by a tenth, and the end by nothing much.
+
+**In ten countries**, the same cut, and machines that take over 4% of the work in each of five years. Jobs in % without closing and with it, after two years and after ten:
+
+| | Cut, 2 years | Cut, 10 years | Machines, 2 years | Machines, 10 years |
+| --- | --- | --- | --- | --- |
+| United States | −0.30, −0.73 | −0.10, −0.13 | −7.8, −9.4 | −15.6, −18.5 |
+| Germany | −0.39, −0.95 | −0.25, −0.38 | −7.3, −8.1 | −16.2, −17.5 |
+| Spain | −0.42, −0.94 | −0.33, −0.49 | −7.0, −7.7 | −15.8, −16.8 |
+| Poland | −0.21, −0.41 | −0.11, −0.06 | −6.2, −6.7 | −13.8, −15.3 |
+| Turkey | −0.37, −0.83 | −0.13, −0.23 | −5.4, −6.0 | −6.5, −6.1 |
+| Brazil | −0.27, −0.61 | −0.09, −0.09 | −5.4, −6.2 | −6.4, −6.3 |
+| Mexico | −0.07, −0.17 | −0.02, −0.04 | −2.7, −3.1 | −0.5, −0.5 |
+| Indonesia | −0.27, −0.59 | −0.08, −0.10 | −3.5, −3.9 | −3.3, −3.5 |
+| India | −0.06, −0.11 | −0.01, −0.02 | −1.3, −1.4 | −0.2, −0.3 |
+| Ethiopia | −0.03, −0.07 | 0.00, −0.01 | −0.4, −0.5 | −0.1, −0.1 |
+
+**Places that the shock takes are not told to the doors yet.** Where a shock takes places and what was made there, as a flood does, the rule still counts all places of the start. It sees fewer customers for each and closes more, while the places that are left are sold out. With 5% of all places lost in each of two years, 7.1% of American jobs are gone after 20 years with closing and 5.8% without. Both should come back as new places open. Two links are missing: the lost places have to leave the count, and what new places can make has to come back into what the country can make (H22, tasks 1209 and 1044).
+
+**Too few places run out of money.** The rule means interest and repayment by debts. The fact we have, `company_cost_interest`, is interest alone.

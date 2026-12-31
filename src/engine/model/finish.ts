@@ -45,6 +45,7 @@ export function finishRun(
     jobs0,
     sectors,
     employed,
+    doors,
     book,
     groupPay,
     groupMarketPay,
@@ -86,9 +87,11 @@ export function finishRun(
           }
         }
       }
-      return (
-        Math.max(0, there) * Math.max(0, 1 + jobsPerSales(s, monthsDown[s]) * (values[m]! - 1))
-      );
+      const places = doors?.jobsMoved(s, m);
+      const moved = places
+        ? places.byDoors + places.bySales
+        : jobsPerSales(s, monthsDown[s]) * (values[m]! - 1);
+      return Math.max(0, there) * Math.max(0, 1 + moved);
     });
     shareOut(weights, metrics.employed.values[m]!).forEach(
       (count, s) => (inSectors[s]![m] = count),
@@ -139,6 +142,7 @@ export function finishRun(
         got: { lenders: cut(setting.loansHere.interest.got.lenders) },
       },
     }),
+    ...(doors && { places: doors.told(until) }),
     ...(setting.ownersHere && {
       ownersMoved: {
         spending: cut(setting.ownersHere.run.spending),

@@ -2566,6 +2566,14 @@ export const censusP60288 = source({
   read: '2026-12-29',
   licence: 'quoted for figures; US federal statistics are in the public domain',
 });
+export const censusSas2022 = source({
+  id: 'census_sas_2022',
+  title: 'Service Annual Survey 2022, Table 2: revenue by industry',
+  publisher: 'U.S. Census Bureau',
+  url: 'https://www2.census.gov/programs-surveys/sas/tables/time-series/sas-latest/Table2.xlsx',
+  read: '2026-12-31',
+  licence: 'Public domain (US government)',
+});
 export const blsDisp2026 = source({
   id: 'bls_disp_2026',
   title: 'Worker Displacement: 2023-2025 (news release of 27 August 2026)',
@@ -5177,6 +5185,14 @@ export const oecdEo1202 = source({
   url: 'https://sdmx.oecd.org/public/rest/data/OECD.ECO.MAD,DSD_EO@DF_EO,/',
   read: '2026-12-29',
   licence: 'OECD terms: free to use with attribution',
+});
+export const oecdFamilyPf31 = source({
+  id: 'oecd_family_pf31',
+  title: 'Family Database, PF3.1: public spending on childcare and early education',
+  publisher: 'OECD',
+  url: 'https://webfs.oecd.org/Els-com/Family_Database/PF3_1_Public_spending_on_childcare_and_early_education.xlsx',
+  read: '2026-12-31',
+  licence: 'CC BY 4.0',
 });
 export const oecdIdd = source({
   id: 'oecd_idd',

@@ -82,7 +82,8 @@ const membersOf = (a) => {
   const out = new Map();
   for (const name of a.now) {
     const own = a.dates.get(name);
-    const since = own?.from || a.start;
+    // Nobody is in an agreement before it exists. Guinea-Bissau joined its union in 1997, the customs union began in 2000.
+    const since = own?.from > a.start ? own.from : a.start;
     if (since > READ || (own?.to && own.to < READ)) {
       continue;
     }

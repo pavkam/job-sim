@@ -14,6 +14,7 @@ import { Book } from '../book';
 import type { CountryDefinition } from '../define';
 import type { Effects } from '../effects';
 import { sumOf } from '../numbers';
+import { beginOpenDoors } from '../openDoors';
 import { employedOf } from '../ownWork';
 import { readRules } from '../rules';
 import type { Abroad, Probe } from '../simulation';
@@ -86,6 +87,24 @@ export function settingOf(given: Given) {
       ),
       jobs0,
     );
+  if (probe?.newRules?.closing && !employed) {
+    throw new Error(
+      'Only businesses with employees close by this rule: turn on `ownWork` with `closing`',
+    );
+  }
+  /** Under the new rules only: the places of each kind of business, open and shut. */
+  const doors =
+    probe?.newRules?.closing && employed
+      ? beginOpenDoors({
+          country,
+          start,
+          taxonomy,
+          months,
+          employed,
+          expectMonths: e.salesExpectedMonths,
+          buildMonths: e.capitalGapMonths,
+        })
+      : undefined;
   const stateCut = (month: number): number => (probe?.stateCut ?? 0) - (missing?.state[month] ?? 0);
   const lasting = probe?.newRules?.lasting;
   /** Of a dollar that lasts, what people spend. Under the new rules only. */
@@ -149,6 +168,7 @@ export function settingOf(given: Given) {
     ownersHere,
     ofLasting: spentOfLasting?.workers,
     employed,
+    doors,
     alone,
   };
 }

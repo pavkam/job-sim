@@ -162,4 +162,28 @@ export const INDUSTRIES = [
     need: 'app',
     what: 'Share of all spending on this kind of business that the state pays, with its public insurance',
   },
+  {
+    id: 'child_care_part_of_care_jobs',
+    unit: 'share',
+    by: '',
+    topic: 'economy',
+    need: 'app',
+    what: 'Of all who work in social care, the part who look after children',
+  },
+  {
+    id: 'child_care_part_of_care_sales',
+    unit: 'share',
+    by: '',
+    topic: 'economy',
+    need: 'app',
+    what: 'Of all that social care sells, the part that is child care',
+  },
+  {
+    id: 'child_care_paid_by_state',
+    unit: 'share',
+    by: '',
+    topic: 'economy',
+    need: 'app',
+    what: 'Of all that is paid for child care, the part that the state pays. Preschool in schools is not in it',
+  },
 ] as const satisfies readonly Indicator[];

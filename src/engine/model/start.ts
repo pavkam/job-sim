@@ -70,6 +70,8 @@ export interface SectorStart {
    * the group does, and each kind pays what its own accounts say, as near as both can hold (kindPay.ts).
    */
   readonly pay: Float64Array;
+  /** What each kind of business pays its employees by the accounts, a share of GDP. The rest of `pay` is earned by who works alone. */
+  readonly paid: Float64Array;
   /** What households buy directly from each kind of business, as a share of its sales. */
   readonly household: Float64Array;
   /**
@@ -525,6 +527,7 @@ function prepareSectors(
   const hasPeople = (s: number) => jobs.subarray(s * GROUPS, (s + 1) * GROUPS).some(n => n > 0);
   const accounts = ids.map(id => maybe('sector_pay_share', id));
   // Without accounts every worker of a group earns the same everywhere.
+  const paid = valueAdded.map((value, s) => (hasPeople(s) ? value * (accounts[s] ?? 0) : 0));
   const pay = accounts.every(share => share !== undefined)
     ? payOfWorkers(
         jobs,
@@ -549,6 +552,7 @@ function prepareSectors(
     sales: Float64Array.from(sales),
     jobs,
     pay,
+    paid,
     household: Float64Array.from(direct, ({ c }) => c),
     passOn,
     behind,

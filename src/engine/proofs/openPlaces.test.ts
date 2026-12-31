@@ -366,4 +366,43 @@ describe('businesses that shut, close and open', () => {
       expect(now.closed.money, seen).toBeLessThan(1e-3);
     }
   });
+
+  // Accounting: what one place sells is all that it knows. Where places and their customers go together, the others notice nothing.
+  it('CL14 where a part of the places is taken and their customers go with them, no other place closes', () => {
+    for (const { kind, seen, draw } of drawn(60)) {
+      const gone = 0.02 + 0.5 * draw();
+      const left = 1 - gone;
+      const run = follow(kind, 120, month => ({
+        customers: left,
+        expected: left,
+        ...(month === 1 && { gone }),
+      }));
+      const usual = follow(kind, 1, () => ({}))[0]!.closed;
+      for (const [k, now] of run.entries()) {
+        const where = `${seen}, month ${k + 1}`;
+        expect(off(now.open, left), where).toBeLessThan(1e-9);
+        expect(off(now.eachSells, 1), where).toBeLessThan(1e-9);
+        expect(off(now.closed.lease, left * usual.lease), where).toBeLessThan(1e-9);
+        expect(off(now.closed.money, left * usual.money), where).toBeLessThan(1e-9);
+      }
+      // What was taken and what is left are all that there were.
+      expect(off(run[0]!.closed.taken * left, gone * run[0]!.leased), seen).toBeLessThan(1e-9);
+    }
+  });
+
+  // Theory: customers of a place that is gone go to the others, who sell more, so fewer of them close and a new one pays.
+  it('CL15 where a part of the places is taken and customers stay, fewer others close, and new places open until all are back', () => {
+    for (const { kind, seen, draw } of drawn(60)) {
+      const gone = 0.02 + 0.2 * draw();
+      const run = follow(kind, 480, month => ({ customers: 1, ...(month === 1 && { gone }) }));
+      const usual = follow(kind, 1, () => ({}))[0]!.closed;
+      const [first, later] = [run[0]!, run[Math.round(3 * kind.buildMonths)]!];
+      expect(first.eachSells, seen).toBeGreaterThan(1);
+      expect(first.closed.lease + first.closed.money, seen).toBeLessThan(
+        (1 - gone) * (usual.lease + usual.money),
+      );
+      expect(1 - later.open, seen).toBeLessThan(gone / 10);
+      expect(off(run.at(-1)!.open, 1), seen).toBeLessThan(gone / 100);
+    }
+  });
 });

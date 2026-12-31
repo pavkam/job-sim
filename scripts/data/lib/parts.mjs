@@ -283,6 +283,13 @@ export const PARTS = {
       ],
       indicator: ['pension_age'],
     },
+    economy_empty_offices: {
+      'indicator source_id': ['office_vacancy|hk_rvd_offices', 'office_vacancy|ura_release_2026_q3'],
+      'indicator method_id': [
+        'office_vacancy|taiwan_from_peers',
+        'office_vacancy|world_weighted_mean',
+      ],
+    },
     economy_filled: {
       'indicator source_id': [
         'bad_loans|ours_fill',
@@ -557,12 +564,14 @@ export const PARTS = {
     },
     economy_running_loans_brazil: {
       'indicator source_id': [
+        'company_loans_free_set_anew|bcb_scr_data',
         'company_loans_moving_rate|bcb_scr_data',
         'company_loans_rate_by_law|bcb_scr_data',
         'company_loans_set_anew|bcb_scr_data',
         'home_loans_rate_by_law|bcb_scr_data',
         'household_loans_moving_rate|bcb_scr_data',
         'household_loans_set_anew|bcb_scr_data',
+        'other_household_loans_free_set_anew|bcb_scr_data',
         'other_household_loans_rate_by_law|bcb_scr_data',
         'loans_in_foreign_currency_by_borrower|bcb_scr_data',
       ],
@@ -975,8 +984,6 @@ export const PARTS = {
         'mortgage_default_rate|world_weighted_mean',
         'office_loans|taiwan_from_peers',
         'office_loans|world_weighted_mean',
-        'office_vacancy|taiwan_from_peers',
-        'office_vacancy|world_weighted_mean',
         'pay_by_group|world_weighted_mean',
         'public_sector_share|world_weighted_mean',
         'savings_months|taiwan_from_peers',

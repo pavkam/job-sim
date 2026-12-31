@@ -3,6 +3,7 @@
  * Functions can't travel to the worker of the app, so the build ships these facts, and the engine makes the same objects from them.
  */
 import { detailOf, type Country as EngineCountry, type Fact } from '../src/contract';
+import { LENT, tableOf } from '../src/engine/data/library';
 import { CHECKED, SECTIONS, type Section } from './bridge';
 import * as checks from './checks';
 import { checksIn, WHOLE, type Check, type Look } from './kit/check';
@@ -20,6 +21,7 @@ import {
 import { detailPublishedLowered } from './methods';
 import { exposure } from './work/exposure';
 import { worldSupply } from './work/supply';
+import { wholeWorld } from './world';
 
 export interface Packed {
   readonly value: number;
@@ -156,6 +158,8 @@ export function checksOf(
 /** What comes from the survey that asks for income or for spending. */
 const SURVEYED = ['income_share_by_band', 'gini'];
 
+let ofTheWorld: ReadonlyMap<string, Packed> | undefined;
+
 /** The country as the engine takes it. */
 export function forEngine(country: Country): EngineCountry {
   const facts: Record<string, Fact> = {};
@@ -180,6 +184,13 @@ export function forEngine(country: Country): EngineCountry {
       for (const [names, one] of cellsOf(value)) {
         facts[`${indicator}:${names.join('|')}`] = { value: one, year: from.year, quality };
       }
+    }
+  }
+  // What few countries count is lent one by one, as the app does with its files.
+  ofTheWorld ??= factsOf(wholeWorld);
+  for (const [key, { value, year, quality }] of ofTheWorld) {
+    if (LENT.has(tableOf(key)) && !(key in facts)) {
+      facts[key] = { value, year, quality };
     }
   }
   return {

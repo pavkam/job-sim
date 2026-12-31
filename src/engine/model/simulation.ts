@@ -98,6 +98,11 @@ export interface NewRules {
    * That those who keep the work earn less is a rule of its own, still to come.
    */
   readonly ownWork?: 'nobody lays them off';
+  /**
+   * How jobs follow what is sold: a part of the staff stays as long as the doors are open, and places close as a whole when their lease
+   * or their money ends (openDoors.ts). Only with `ownWork`, since who works alone has no such place.
+   */
+  readonly closing?: 'whole places';
 }
 
 /** For proofs and tests only, never for the app: moves something that nobody draws in a scenario. */

@@ -2,7 +2,8 @@
 // Reads only the committed fact tables in data/facts; run it after the other scripts in scripts/data.
 import { readFileSync, readdirSync, save, writeFileSync } from './lib/tables.mjs';
 
-const today = new Date().toISOString().slice(0, 10);
+/** The day these were made. It changes when they are looked at again. */
+const today = '2026-12-30';
 const CHECKER = 'researcher-3';
 const OUT = 'world';
 
@@ -36,12 +37,12 @@ for (const name of readdirSync('data/facts').filter((n) => n.endsWith('.csv') &&
 }
 const one = (iso: string, ind: string): number | undefined => facts.find((f) => f.iso3 === iso && f.indicator === ind && f.category === '')?.value;
 
-// What each mean is weighted by.
+// What each mean is weighted by. Empty offices are made by empty_offices.mjs, for Taiwan and the world too.
 const WEIGHT: Record<string, 'employment' | 'population' | 'gdp'> = {
   average_pay: 'employment', pay_by_group: 'employment', benefit_months: 'employment', job_finding_rate: 'employment', long_term_unemployed_share: 'employment', informal_share: 'employment', public_sector_share: 'employment', employment_by_sector: 'employment',
-  savings_months: 'population', mortgage_default_rate: 'population', office_vacancy: 'gdp', office_loans: 'gdp', business_crime_cost: 'gdp', insured_theft_losses: 'gdp', theft_rate: 'population', working_age_death_rate: 'population', trust_in_government: 'population',
+  savings_months: 'population', mortgage_default_rate: 'population', office_loans: 'gdp', business_crime_cost: 'gdp', insured_theft_losses: 'gdp', theft_rate: 'population', working_age_death_rate: 'population', trust_in_government: 'population',
 };
-const TAIWAN = ['average_pay', 'savings_months', 'mortgage_default_rate', 'office_vacancy', 'office_loans', 'business_crime_cost', 'insured_theft_losses', 'theft_rate', 'working_age_death_rate', 'trust_in_government'];
+const TAIWAN = ['average_pay', 'savings_months', 'mortgage_default_rate', 'office_loans', 'business_crime_cost', 'insured_theft_losses', 'theft_rate', 'working_age_death_rate', 'trust_in_government'];
 const PEERS = ['KOR', 'JPN', 'SGP', 'HKG'];
 
 const out: Fact[] = [];
@@ -95,7 +96,7 @@ const header = 'iso3,indicator,category,value,unit,year,source_id,locator,qualit
 writeFileSync('data/facts/' + OUT + '.csv', [header, ...out.map((f) => [f.iso3, f.indicator, f.category, f.value, f.unit, f.year, f.source_id, f.locator, f.quality, f.method_id, f.note].map(q).join(','))].join('\n') + '\n');
 writeFileSync('data/checks/' + OUT + '.csv', ['iso3,indicator,category,check,second_source_id,second_value,difference_pct,result,checked_by,checked_on,note', ...checks.map((r) => r.map(q).join(','))].join('\n') + '\n');
 writeFileSync('data/methods/' + OUT + '.csv', ['method_id,title,explanation,formula,inputs',
-  ['taiwan_from_peers', 'Taiwan from similar economies', 'Where we found no free figure for Taiwan, we take the middle value of Korea, Japan, Singapore and Hong Kong, rich East Asian economies like it.', 'median(KOR, JPN, SGP, HKG)', TAIWAN.join('|')].map(q).join(','),
+  ['taiwan_from_peers', 'Taiwan from similar economies', 'Where we found no free figure for Taiwan, we take the middle value of Korea, Japan, Singapore and Hong Kong, rich East Asian economies like it.', 'median(KOR, JPN, SGP, HKG)', TAIWAN.toSpliced(3, 0, 'office_vacancy').join('|')].map(q).join(','),
   ['world_weighted_mean', 'The world from its countries', 'For the world as a whole we average the countries that have the number. Big countries count more: by people at work for job and pay figures, by population for crime, savings and trust, by output for money figures.', 'sum(weight x value) / sum(weight)', 'employment|workforce|population|gdp'].map(q).join(',')].join('\n') + '\n');
 console.log('facts', out.length, 'TWN', out.filter((f) => f.iso3 === 'TWN').length, 'WLD', out.filter((f) => f.iso3 === 'WLD').length, 'sector sum', round(sectorSum));
 await save();

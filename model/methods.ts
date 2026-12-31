@@ -1546,6 +1546,47 @@ export const cashTransferHouseholds: Method = {
     ],
   },
 };
+export const childCare: Method = {
+  id: 'm_child_care',
+  title: 'How much of social care is child care, and how much of it the state pays',
+  explanation:
+    'Our kind of business "social care" holds care homes, help for old and disabled people, and child care together. They live by different rules: who needs a place for a child depends on whether the parents work.\n\nPeople\nWe take the employees that businesses report for child care, and those of all social care. To both we add the businesses without employees, each as one person. Many people look after children at home and work for themselves.\n\nSales\nThe same with what these businesses take in.\n\nWho pays\nThe OECD publishes what the state spends on child care, apart from preschool, as a part of GDP. We turn it into dollars and divide by all child care that is sold in the same year.\n\nPreschool classes in schools belong to education and are left out.',
+  formula:
+    'part of people = child care (employees + alone) / social care (employees + alone); paid by state = spending on child care of GDP x GDP / child care sold',
+  inputs: [
+    'child_care_part_of_care_jobs',
+    'child_care_part_of_care_sales',
+    'child_care_paid_by_state',
+  ],
+  maths: {
+    tex: String.raw`c = \dfrac{e_c + a_c}{e_s + a_s}, \quad p = \dfrac{g \, Y}{S}`,
+    where: [
+      'c: part of social care that is child care',
+      'e: employees, or sales of businesses that have some',
+      'a: the same for businesses without employees',
+      'p: part that the state pays',
+      'g: public spending on child care, of GDP',
+      'Y: GDP',
+      'S: child care sold',
+    ],
+  },
+};
+export const childCareLent: Method = {
+  id: 'm_child_care_lent',
+  title: 'Child care in countries where we have no figure of our own',
+  explanation:
+    'So far we worked these figures out for the United States alone. Every other country borrows them until it has its own.\n\nThis can be far off. A first look at figures of Eurostat says that the state pays about four fifths of child care in the European Union, though preschool may be in that.',
+  formula: 'value = value of the United States',
+  inputs: [
+    'child_care_part_of_care_jobs',
+    'child_care_part_of_care_sales',
+    'child_care_paid_by_state',
+  ],
+  maths: {
+    tex: String.raw`x = x_{\text{USA}}`,
+    where: ['x: the figure of any other country', 'x_USA: the figure of the United States'],
+  },
+};
 export const privateCreditShareGdp: Method = {
   id: 'm_private_credit_share_gdp',
   title: 'Bank loans to companies and people as a share of GDP',
@@ -2602,7 +2643,12 @@ export const loansSetAnewDue: Method = {
     'A loan that is paid back is mostly replaced by a new one at the rate of the day. So what comes due tells how fast new rates reach what is owed. We calculate which part of today’s loans is left after a year, and then the equal part that has to get a new rate each month to leave just that. Twelve of these are the yearly part.\n\nWhere a register shows how much is due within a year, we take that. Where only the average time that is left is known, we take the loans to be repaid in equal parts. Such a loan has a third of its whole time left on average.\n\nThis is a guess of ours, since nobody publishes what is really lent again.',
   formula:
     'set anew = 12 x (1 - left^(1/12)); left = 1 - due within a year / owed, or (1 - 12 / (3 x months left))^2',
-  inputs: ['household_loans_set_anew', 'company_loans_set_anew'],
+  inputs: [
+    'household_loans_set_anew',
+    'company_loans_set_anew',
+    'other_household_loans_free_set_anew',
+    'company_loans_free_set_anew',
+  ],
   maths: {
     tex: String.raw`a = 12\,\bigl(1 - r^{1/12}\bigr), \quad r = 1 - \dfrac{D}{R} \ \text{or}\ \Bigl(1 - \dfrac{12}{3m}\Bigr)^{2}`,
     where: [

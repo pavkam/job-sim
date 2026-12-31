@@ -1035,6 +1035,33 @@ export const wholeWorld: World = {
         note.sectorHouseholdShare,
       ),
     ),
+    childCareJobs: estimated(
+      share(0.2),
+      method.childCareLent,
+      from.censusCbp.at(
+        'cbp23us, 6244 over 623 and 624, employees in March: 1045052 of 7021580. With NS2300NONEMP (census_nonemployer), businesses without employees: 533596 of 877106',
+        2023,
+        'Lent from the United States, because no other country is worked out yet',
+      ),
+    ),
+    childCareSales: estimated(
+      share(0.118),
+      method.childCareLent,
+      from.censusSas2022.at(
+        'Table 2, 6244 over 623 and 624, Revenue, All Establishments, 2022. With NS2200NONEMP (census_nonemployer) for businesses without employees',
+        2022,
+        'Lent from the United States, because no other country is worked out yet',
+      ),
+    ),
+    childCareByState: estimated(
+      share(0.233),
+      method.childCareLent,
+      from.oecdFamilyPf31.at(
+        'Chart PF3.1.A, United States, Childcare: 0.0596% of GDP. GDP from bea_nipa_annual (A191RC). Child care sold from census_sas_2022 (6244, 2021) and NS2100NONEMP (census_nonemployer)',
+        2021,
+        'Lent from the United States, because no other country is worked out yet',
+      ),
+    ),
     soldAbroad: estimated(
       share(
         row(INDUSTRIES)([

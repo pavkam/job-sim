@@ -74,6 +74,8 @@ The TR can be worked out from the law. T is 93% of the market rate for a month, 
 
 So however far the bank cuts, a home loan that is running gets cheaper by about 2 points at most. This table holds since July 2024. From 2018 until then b had eight steps by the yearly rate, in the same resolution.
 
+**What is left once these are taken out** (`other_household_loans_free_set_anew`, `company_loans_free_set_anew`). Loans by law run for long, so without them more falls due soon. Of what people owe at a rate that neither follows the bank nor is set by law, homes left out, 43.0% is due within a year (0.55 a year). Of what companies owe, 63.5% (0.97 a year). `household_loans_set_anew` and `company_loans_set_anew` still count all loans that don't follow the bank. Home loans have no such figure: 0.3% of them are free.
+
 **Other countries.** We looked for Brazil alone. For India and China we don’t know which part of running loans follows the bank, so the engine doesn’t calculate them there. Elsewhere a program loan with a fixed rate is in the fixed part already. Whether Turkey, Hungary, Poland, France or Germany have a large part whose rate moves by a rule of its own is still open.
 
 **Turkey** is put together from single figures in one report.

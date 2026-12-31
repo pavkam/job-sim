@@ -47,6 +47,11 @@ export interface PlacesNews {
   readonly price: number;
   readonly dearer: PlaceCosts;
   readonly setUp: number;
+  /**
+   * Part of the places with a lease that something else takes this month, whatever they sell: a flood, or a story in which places go with
+   * what they made. Their leases go with them. 0 where nothing is said.
+   */
+  readonly gone?: number;
 }
 
 /** What is paid and to whom, dollars a year for each dollar sold in a year at the start. */
@@ -71,8 +76,16 @@ export interface OpenPlacesNow {
   readonly enough: number;
   /** What the open places could sell if each sold what it did at the start. */
   readonly couldSell: number;
-  /** Places that close for good this month by reason, and those that open, against those at the start. */
-  readonly closed: { readonly lease: number; readonly money: number; readonly other: number };
+  /**
+   * Places that close for good this month by reason, and those that open, against those at the start. `taken` are those that the news
+   * of the month took: they are gone from its first day.
+   */
+  readonly closed: {
+    readonly lease: number;
+    readonly money: number;
+    readonly other: number;
+    readonly taken: number;
+  };
   readonly opened: number;
   /** Part of all debts of this kind whose owner can't pay any more this month: of places that close, and of those a new owner runs on. */
   readonly debtsFail: { readonly closed: number; readonly runOn: number };
@@ -635,8 +648,13 @@ export function openPlacesOf(kind: PlaceKind, finer = 1): PlacesOf {
     }
 
     return {
-      step({ customers, expected, price, dearer, setUp }) {
+      step({ customers, expected, price, dearer, setUp, gone = 0 }) {
         const now = termsOf(costs, price, dearer);
+        const taken = gone > 0 ? gone * places.reduce((sum, one) => sum + one, 0) : 0;
+        if (gone > 0) {
+          // Good and bad ones alike.
+          places = places.map(count => count * (1 - gone));
+        }
         const { served, each } = openDoors(places, row, customers, now, near.now);
         const later = openDoors(places, row, expected, now, near.later);
         [near.now, near.later] = [each, later.each];
@@ -667,7 +685,12 @@ export function openPlacesOf(kind: PlaceKind, finer = 1): PlacesOf {
           eachSells: each,
           enough,
           couldSell: served,
-          closed: { lease: lease / open0, money: money / open0, other: (other * all) / open0 },
+          closed: {
+            lease: lease / open0,
+            money: money / open0,
+            other: (other * all) / open0,
+            taken: taken / open0,
+          },
           opened: opened / open0,
           debtsFail: { closed: money, runOn: sumOf(before, chances.runOn) },
           books: {

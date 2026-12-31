@@ -227,6 +227,24 @@ export interface RunOwners {
   readonly missing: readonly IndicatorId[];
 }
 
+/** Why the places of a kind of business aren't followed in a run. */
+export interface NoPlaces {
+  /**
+   * `facts`: the country lacks some. `accounts`: its accounts leave a place nothing after staff, goods and rent, or can't all be true.
+   * `other`: they close by another rule, as offices of the state do by its budget.
+   */
+  readonly why: 'facts' | 'accounts' | 'other';
+  readonly missing: readonly IndicatorId[];
+}
+
+/** Shops, workshops and offices that close or open as a whole, by kind of business. */
+export interface RunPlaces {
+  /** Places with open doors against the start, by month: 0.9 is a tenth fewer. */
+  readonly open: Readonly<Record<string, Float64Array>>;
+  /** The kinds whose jobs still follow what is sold by one strength for all, and why. */
+  readonly without: Readonly<Record<string, NoPlaces>>;
+}
+
 export interface Run {
   readonly scenario: Scenario;
   readonly months: number;
@@ -249,6 +267,8 @@ export interface Run {
   readonly interestMoved?: RunInterest;
   /** What people spend who aren't short of money because the rate moved. Absent in a run of today's rules. */
   readonly ownersMoved?: RunOwners;
+  /** Places that closed or opened. Absent in a run of today's rules. */
+  readonly places?: RunPlaces;
   /** What tenants pay, where it is known who rents. */
   readonly rents?: RunRents;
   /**

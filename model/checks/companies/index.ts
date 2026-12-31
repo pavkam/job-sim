@@ -1,3 +1,4 @@
+export { bankFreeLoansSetAnew } from './bankFreeLoansSetAnew';
 export { bankLoans } from './bankLoans';
 export { bankLoansRateByLaw } from './bankLoansRateByLaw';
 export { bankLoansSetAnew } from './bankLoansSetAnew';

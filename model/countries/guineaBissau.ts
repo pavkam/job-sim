@@ -372,7 +372,7 @@ export const guineaBissau = countryModel({
     stateDebtAbroadIn: by.abroad.stateDebtAbroadIn.of({ other: 0.4001, EUR: 0, USD: 0.5999 }, 2025),
     countryOwnsAbroadIn: estimatedBy(method.currencySharesFilled),
     countryOwesAbroadIn: estimatedBy(method.currencySharesFilled),
-    agreements: by.abroad.agreements.wtoRta.of({ afcfta: 2019, ecowas: 1995, waemu: 1997 }, 2026, {
+    agreements: by.abroad.agreements.wtoRta.of({ afcfta: 2019, ecowas: 1995, waemu: 2000 }, 2026, {
       at: words(
         'Export of all agreements, sheet 1, RTA ID ',
         { afcfta: '1086,', ecowas: '36,', waemu: '97,' },

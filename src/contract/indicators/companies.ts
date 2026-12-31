@@ -59,6 +59,14 @@ export const COMPANIES = [
     what: 'Of what companies owe to banks in the money of the country, the part whose rate the law or a program of the state sets. No number means that none was found',
   },
   {
+    id: 'company_loans_free_set_anew',
+    unit: 'share',
+    by: '',
+    topic: 'economy',
+    need: 'app',
+    what: 'Of the loans of companies in the money of the country, at a rate that stays and that no law sets, the part that gets a new rate within a year',
+  },
+  {
     id: 'company_cash',
     unit: 'share_of_gdp',
     by: '',

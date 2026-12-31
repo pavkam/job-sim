@@ -94,7 +94,20 @@ export function openLibrary(load: Load): Library {
 /** Tables too large to repeat for every country. Who has none of its own uses the one of WORLD, which is marked as estimated. */
 const SHARED = ['sector_inputs', 'automation_exposure', 'robot_exposure'];
 
-/** What a country lacks of the shared tables, from the same kind of file of WORLD. */
+/**
+ * Numbers by kind of business that few countries count, for places that close (closingOf.ts). Each kind stands alone, so a country keeps
+ * those it has and borrows the others, one by one.
+ */
+export const LENT: ReadonlySet<string> = new Set([
+  'employers_closing',
+  'closings_for_money',
+  'cash_months',
+  'business_lease_years',
+  'company_cost_rent',
+  'company_cost_interest',
+]);
+
+/** What a country lacks of the shared tables and of the lent numbers, from the same kind of file of WORLD. */
 export function withShared<T>(
   own: Readonly<Record<FactKey, T>>,
   world: Readonly<Record<FactKey, T>>,
@@ -102,13 +115,11 @@ export function withShared<T>(
   const lacking = new Set(SHARED);
   for (const key in own) {
     lacking.delete(tableOf(key));
-    if (lacking.size === 0) {
-      return own;
-    }
   }
   let all: Record<FactKey, T> | undefined;
   for (const key in world) {
-    if (lacking.has(tableOf(key))) {
+    const table = tableOf(key);
+    if (lacking.has(table) || (LENT.has(table) && !(key in own))) {
       all ??= { ...own };
       all[key] = world[key]!;
     }
@@ -117,7 +128,7 @@ export function withShared<T>(
 }
 
 /** The part of a key before its category. Empty for a number that belongs to no table. */
-const tableOf = (key: FactKey): string => key.slice(0, Math.max(0, key.indexOf(':')));
+export const tableOf = (key: FactKey): string => key.slice(0, Math.max(0, key.indexOf(':')));
 
 /** No country has none of these. Where a publisher says 0 it has no figure, as the World Bank for Venezuela. */
 const NEVER_ZERO: ReadonlySet<FactKey> = new Set([

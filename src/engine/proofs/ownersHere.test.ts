@@ -194,4 +194,31 @@ describe('what people spend who own something, in a run', () => {
       }
     }
   });
+
+  // Law: whoever has such a loan pays the same for it whatever the bank does, so there is nothing to win or to lose.
+  it('OW21 a loan whose rate the law sets changes nothing in how they answer the bank', async () => {
+    for (const known0 of await known()) {
+      const country = withValues(known0, {
+        household_loans_moving_rate: 0,
+        home_loans_owed_moving_rate: 0,
+        home_loans_set_anew: 0.3,
+        household_loans_set_anew: 0.3,
+        home_loans_rate_by_law: 1,
+        short_of_money_owe_home_loans: 0,
+      });
+      const spends = [0, 0.4].map(mortgage_debt => {
+        const owners = ownersOf(
+          withValues(country, { mortgage_debt }),
+          MOVES,
+          'bonds run for years',
+        );
+        if (!('setup' in owners)) {
+          throw new Error(`${country.iso3} lacks a fact`);
+        }
+        const spendsWith = beginOwnersSpend(owners.setup);
+        return spendsWith({ rateMoved: () => -0.02, inflationMoved: () => 0 }).spending;
+      });
+      expect(spends[1], country.iso3).toBeCloseTo(spends[0]!, 12);
+    }
+  });
 });

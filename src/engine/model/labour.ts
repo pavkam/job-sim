@@ -18,6 +18,7 @@ import { informalBooks } from './informal';
 import { Ledger } from './ledger';
 import type { Work } from './month';
 import { clamp, sumOf } from './numbers';
+import type { OpenDoors } from './openDoors';
 import type { Employed } from './ownWork';
 import type { Rules } from './rules';
 import { payStep } from './pay';
@@ -67,6 +68,8 @@ export interface LabourInput {
   readonly ofLasting?: number | undefined;
   /** Who has an employer. Without it companies can lay off everybody at work. */
   readonly employed?: Employed | undefined;
+  /** Places that close as a whole. Without it, or for a kind that it doesn't know, jobs follow sales by `jobsPerSales`. */
+  readonly doors?: OpenDoors | undefined;
 }
 
 export function beginLabour(input: LabourInput) {
@@ -269,6 +272,13 @@ export function beginLabour(input: LabourInput) {
   };
   const shock = zeros();
   const lostToSales = zeros();
+  /**
+   * Of those, the ones that went with places whose doors closed, below 0 where more places opened. Where a place has opened again and
+   * hasn't found its people yet, they still count as gone: `closedDoors` is what it would be with everybody found.
+   */
+  const goneWithDoors = zeros();
+  const closedDoors = zeros();
+  const lostLastMonth = zeros();
   /** People who took informal work after losing their job. They are at work, but no company hired them. */
   const informal = zeros();
   /** What all of them together earn a year, by group, at prices as they are. */
@@ -293,7 +303,7 @@ export function beginLabour(input: LabourInput) {
     months,
   );
 
-  const { employed } = input;
+  const { employed, doors } = input;
   const lost = GROUP_IDS.map((id, g) => {
     const drawn = effectiveShares(scenario, id, 'lost');
     return employed ? drawn.map(share => share * employed.ofGroup[g]!) : drawn;
@@ -547,10 +557,16 @@ export function beginLabour(input: LabourInput) {
       monthsDown[s] = jobSales[s]! < 1 ? monthsDown[s]! + 1 : 0;
       followSales[s] = input.jobsPerSales(s, monthsDown[s]!);
     }
+    doors?.step(month, jobSales);
     for (let g = 0; g < GROUPS; g++) {
       let demand = 0;
+      /** Of the jobs that places with closed doors took along, less those of new places. */
+      let withDoors = 0;
       for (let s = 0; s < sectors.count; s++) {
-        demand += sectors.jobs[s * GROUPS + g]! * followSales[s]! * (jobSales[s]! - 1);
+        const places = doors?.jobsMoved(s, month);
+        const here = sectors.jobs[s * GROUPS + g]!;
+        demand += places ? here * places.bySales : here * followSales[s]! * (jobSales[s]! - 1);
+        withDoors += places ? here * places.byDoors : 0;
       }
       const remaining = Math.max(0, jobs[g]! + lostToSales[g]! - gainedByPay[g]! - placed[g]!);
       const withEmployer0 = withEmployer(g, jobs0[g]!);
@@ -564,7 +580,14 @@ export function beginLabour(input: LabourInput) {
         lostToSales[g]! += refilledLess;
       }
       const forState = pushedOutByState * part;
-      const tooMany = (forState - demand * perJob - lostToSales[g]!) / e.jobsMonths;
+      // A door that closes takes everybody in that month. What else follows sales is a decision, and takes its time.
+      const found = Math.max(0, lostLastMonth[g]! - lostToSales[g]!);
+      const still = Math.max(closedDoors[g]!, goneWithDoors[g]! - found);
+      const gone = -withDoors * perJob;
+      const tooMany =
+        gone - still + (forState - demand * perJob - (lostToSales[g]! - still)) / e.jobsMonths;
+      closedDoors[g] = gone;
+      goneWithDoors[g] = Math.max(gone, still);
       // Where customers return, those on shorter hours work as before, ahead of anyone new.
       const gap = tooMany < 0 ? tooMany + takeBack(g, -tooMany) : tooMany;
       const cheaperGap =
@@ -583,6 +606,7 @@ export function beginLabour(input: LabourInput) {
         shrink(g, -cheaperGap);
       }
       returning[g] = Math.max(0, -gap);
+      lostLastMonth[g] = lostToSales[g]!;
       const opened = (created[g]![year]! / 12) * jobs0[g]!;
       open[g]! += opened;
       openPay[g]! += opened * Math.max(0, scenario.groups[GROUP_IDS[g]!].pay[year] ?? 1);

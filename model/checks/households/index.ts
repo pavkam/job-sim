@@ -23,6 +23,7 @@ export { mostRentRise } from './mostRentRise';
 export { online } from './online';
 export { otherDebt } from './otherDebt';
 export { otherEarner } from './otherEarner';
+export { otherFreeLoansSetAnew } from './otherFreeLoansSetAnew';
 export { otherLoansRateByLaw } from './otherLoansRateByLaw';
 export { ownShares } from './ownShares';
 export { ownTheirHome } from './ownTheirHome';

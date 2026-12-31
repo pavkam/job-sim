@@ -23,7 +23,7 @@ export type OwnersOf =
 /**
  * What they owe on loans in home money, below 0: what is owned is told before debts, and whoever pays less on a loan has as much more as
  * the lender has less. Loans that follow the bank's rate are like money at the bank. The others are signed evenly over time, so half of
- * the years between two resets are still to run. Where nobody knows how fast those get a new rate, they are left in what pays for good.
+ * the years between two resets are still to run. Where nobody knows how fast those get a new rate, or where the law sets it, they are left in what pays for good.
  */
 const owedOf = (country: Country): Owned[] =>
   loansOf(country, 1).flatMap(({ kind, byShort }) => {
@@ -33,7 +33,7 @@ const owedOf = (country: Country): Owned[] =>
     const owed = kind.owed0 * (1 - byShort);
     return [
       { amount0: -owed * kind.follows, years: 0 },
-      { amount0: -owed * (1 - kind.follows), years: kind.years / 2 },
+      { amount0: -owed * (1 - kind.follows - kind.byLaw), years: kind.years / 2 },
     ];
   });
 

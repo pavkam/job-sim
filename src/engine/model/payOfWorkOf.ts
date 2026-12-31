@@ -5,6 +5,7 @@
 import { factOf, GROUP_IDS, type Country, type IndicatorId, type Occupation } from '../../contract';
 import { workHere, type WorkHere } from './kindsOfWork';
 import type { KindOfWork, PaySetup } from './payOfWork';
+import { jobsEnd } from './staffing';
 import type { Start } from './start';
 
 /**
@@ -129,9 +130,7 @@ export function payOfWorkHere(
   }
   const of = (id: (typeof NEEDED)[number]): number => factOf(country, id)!.value;
   const finding = of('job_finding_rate');
-  const out = of('unemployment_rate');
-  // Accounting: with as many out of work from month to month, as many jobs end as are found.
-  const ends = (finding * out) / (1 - out);
+  const ends = jobsEnd(finding, of('unemployment_rate'));
   const asked = of('safe_return') / 12;
   const covered = factOf(country, 'benefit_right_after_job_loss')?.value ?? of('benefit_coverage');
   const byLaw = withoutJob(of, covered);

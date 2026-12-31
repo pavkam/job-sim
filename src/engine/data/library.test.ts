@@ -16,6 +16,16 @@ it('lends the world tables of AI and robot exposure, which no country has of its
   expect(withShared({ gdp: 1 }, world)).toEqual({ gdp: 1, ...world });
 });
 
+it('lends how companies close kind by kind, and keeps what a country has', () => {
+  const world = { 'cash_months:retail': 1.2, 'cash_months:hotels': 0.9, 'people_per_place:retail': 5 };
+  expect(withShared({ 'cash_months:retail': 2 }, world)).toEqual({
+    'cash_months:retail': 2,
+    'cash_months:hotels': 0.9,
+  });
+  const own = { 'cash_months:retail': 2, 'cash_months:hotels': 1 };
+  expect(withShared(own, world)).toBe(own);
+});
+
 it('opens a place where nobody counted the working people with what is known, and invents nothing', async () => {
   const place = (iso3: string, facts: object) => ({
     iso3,

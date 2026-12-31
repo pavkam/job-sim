@@ -1,6 +1,9 @@
 export { buildsFor } from './buildsFor';
 export { buysFrom } from './buysFrom';
 export { capital } from './capital';
+export { childCareByState } from './childCareByState';
+export { childCareJobs } from './childCareJobs';
+export { childCareSales } from './childCareSales';
 export { groups } from './groups';
 export { householdsBuy } from './householdsBuy';
 export { householdsBuyAbroad } from './householdsBuyAbroad';

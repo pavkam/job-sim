@@ -12,6 +12,7 @@ export { mortgages } from './mortgages';
 export { mortgagesUnpaid } from './mortgagesUnpaid';
 export { otherDebt } from './otherDebt';
 export { otherEarner } from './otherEarner';
+export { otherFreeLoansSetAnew } from './otherFreeLoansSetAnew';
 export { otherLoansRateByLaw } from './otherLoansRateByLaw';
 export { owns } from './owns';
 export { payTaxes } from './payTaxes';

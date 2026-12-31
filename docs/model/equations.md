@@ -274,6 +274,30 @@ $$
 
 $k$ follows from the sum. Then the pay of one worker of a group in a kind is what the group earns on average, times one factor for the kind and one for the group, so that both the kinds and the groups add up. Checked in every country. Identity; that people who work for themselves earn alike in the same occupation is theory (they could do that work elsewhere), and the cap is accounting.
 
+### What people earn who work alone
+
+Not in a run yet (task 1326), a pure function ([ownEarnings.ts](../../src/engine/model/ownEarnings.ts)). For each dollar that they sold at the start in one kind of business, $v$ is left after goods bought, and $k$ is paid whatever they sell: wear of their tools and what is asked for the money in them. They sell $q$ at the price $p$, goods cost $m$ and what is paid in any case costs $h$, all against the start:
+
+$$
+e = \frac{p\,q - (1-v)\,m\,q - k\,h}{v - k}, \qquad q = \min(S,\ 1-g), \qquad S = a\,q + (1-a)\,S^{\text{places}}
+$$
+
+$e$ is what they earn against the start, $S$ what customers ask of the kind, $g$ the part of their work that is gone with what it made, and $a$ their part of what the kind sells. They keep the customers that they had and work no longer than at the start, so who comes on top goes to the places. Nothing is capped at 0. Who earns too little leaves, and that is a rule of its own (1327).
+
+**What machines of others do to them.** Places save $\lambda\,c\,(1-\gamma)$ of a dollar sold, with $\lambda$ what goes to their staff, $c$ the part of the work that machines took over and go on doing, and $\gamma$ what machines cost against the pay. The part $\theta$ of it has reached the price, $\Delta p = -\theta\,\lambda\,c\,(1-\gamma)$. Theory leaves open how readily buyers go from one to the other, so there are two ends: **one price**, where who works alone has to follow $\Delta p$, and **own customers**, where nobody changes and machines take nothing from them. An example: 5% of the work, machines at half the pay, 0.85 passed on, takes 2.1% of what they earn at the first end and nothing at the second. Who has an employer loses the place instead.
+
+**Who pays.** Buyers gain $\Delta p$ on all that the kind sells. On what places sell the companies pay it out of what they save. On the rest who works alone pays it. So a run may not count the saving of the companies on all sales and also leave the earnings as they were: then a part of the buyers' gain would have no payer.
+
+- **OE1. Where nothing happens they earn what they did.** Identity.
+- **OE2. Every dollar that buyers pay them has somebody who gets it. OE3. What they sell and what places sell is what customers ask for**, nobody counted twice, and where nobody works alone the places have all of it, to the last bit. Accounting.
+- **OE4. Twice all prices and costs, twice the earnings.** Identity.
+- **OE5. A tenth fewer customers take at least a tenth of what they earn**, and just that where $k = 0$. Consequence.
+- **OE6. What they earn less because the price fell is what their buyers pay less**, to the dollar. Accounting.
+- **OE7. Once all is passed on, they earn on the work that machines can do just what the machine costs, and no less on the rest**, where $\lambda = v - k$, so where capital in both sorts earns the same. Theory: nobody pays a person more for work than a machine that does it as well.
+- **OE8. Machines as dear as people take nothing from them. OE9. They never earn more at one price than with customers of their own.** Consequences.
+
+300 drawn kinds, in [ownEarnings.test.ts](../../src/engine/proofs/ownEarnings.test.ts). *Open:* how much of a harvest households make (1323), so farms wait. $k$ comes with 1367, until then it is 0 and they lose too little when customers stay away. That they could work longer hours to make up for a lower price is left out.
+
 ## Prices
 
 Cheaper goods and the price level ([Prices, the central bank and interest rates](money.md)). Proofs in [prices.test.ts](../../src/engine/proofs/prices.test.ts). Every amount in dollars is in prices of the start. With $W^{\text{mkt}}_{g,m}$ the pay the labour market sets, $W_{g,m}$ the pay shown, $c_m$ the price level from cheaper goods alone (`costLevel`, 1 at the start) and $Y^0$ GDP at the start:
@@ -760,7 +784,49 @@ $$
 - **A place also has its year.** All of this is written for one kind of luck. With two, $z = a + e$ with the widths $\sigma\sqrt{\lambda}$ and $\sigma\sqrt{1-\lambda}$, places are counted by $a$, and every sum over open places and every chance to lose the money is the mean over all years $e$, worked out exactly from the bell curve. The lease ends where $\overline{\max(0,\ (p-v)\,q^e e^{a+e} - s)} < r$, the mean over those years: in a year too bad to open a place pays its rent alone. $\lambda\,(1-\delta) = 0.5$, how far two years of a company hang together in Japan. Used for all countries, a marked estimate.
 - $\delta$, the part of the places whose lasting luck changes in a year, is judgement: 0.2, from 0.1 to 0.3. $T$, $R$, $a$, $v$, $s$, $r$, $d$ and the closings are facts or marked estimates of the country and the kind.
 
+**In a run.** Under [the new rules](#the-switch-of-the-new-rules), `closing` with `ownWork`, for every kind of business whose facts a country has ([openDoors.ts](../../src/engine/model/openDoors.ts)). The jobs of kind $s$ against the start are
+
+$$
+\frac{\Delta J_s}{J_s} = (1-o_s)\,\bigl(\varphi\,(n_s - 1) + (1-\varphi)\,(S_s - 1)\bigr),
+$$
+
+with $n_s$ the places with open doors, $S_s$ what is sold, $o_s$ who works for themselves and $\varphi$ = 0.4 the part of the staff that is there as long as the doors are open. It takes the place of today's strength with which jobs follow sales. The first part goes in the month in which the door closes, and a place that opens looks for its people at once. The rest is a decision and keeps the speed at which companies let go and hire. Prices, pay and rents count as at the start until prices by kind are in a run. Who loses the debts and the notice pay of a closed place isn't in it yet. Proofs in [openDoors.test.ts](../../src/engine/proofs/openDoors.test.ts):
+
+- **OD1. Where nothing happens nothing moves**, though places close and open every month. Identity, to a millionth.
+- **OD2. Where a tenth of the customers stay away for good, a tenth of the jobs with an employer go in the end**, to half a hundredth of it. Theory: with prices and costs as at the start a new place pays only if each sells what it did.
+- **OD3. Without any customer no more jobs go than there are with an employer.** Identity.
+- **OD4. A country without the facts follows today's rule**, to the last bit. **OD5.** `closing` without `ownWork` is refused.
+- **OD6. Customers who stay away for good cost more jobs than by today's rule**, after one, five, ten and twenty years, with the rate of the bank held and at both ends of what a lasting dollar does. Theory: jobs with an employer follow customers one to one in the end, today's strength is below that. For the United States.
+- **OD7. The run names every kind whose places it doesn't follow, and why** (`Run.places.without`): facts that the country lacks, accounts that leave a place nothing, or another rule, as for the state and for banks.
+- **OD8. A run doesn't hang on the runs before it**, though all runs of a country share its places at the start. Accounting.
+
 Proofs CL1 to CL13 are [listed on the page of the design](closing.md#proofs-it-passes). CL2, CL8 and CL9 are identities, the others follow from the averages.
+
+### Hiring where customers wait
+
+Not in a run yet (F33). A company takes on one more person where customers wait and somebody is free, if that pays before the customers are gone. With $w$ the pay of a job a month, $v$ what the job adds a month and $c$ what hiring costs in months of pay ([two effects](../../model/effects/hiringCosts.ts)), it has paid after
+
+$$
+n^* = \frac{c\,w}{v - w} = c\,\frac{\lambda}{1-\lambda}, \qquad \lambda = \frac{w}{v}
+$$
+
+months. Where pay is 0.6 of what a job adds that is 5.4 months for trained work (1.8 to 8.3) and one month for work that is learned on the spot (0.3 to 3). A job lasts $1/s$ months on average, and money costs $r$ a month. So:
+
+- **A kind of business hires for customers only if** $n^* < \frac{1}{r+s}$, which is $\lambda < \frac{1}{1 + c\,(r+s)}$. Theory: what the job brings in over its life has to pay for the hiring. $r$ is `safe_return` a month and $s = f\,\frac{u}{1-u}$, with $f$ the `job_finding_rate` and $u$ the `unemployment_rate`: in a normal year as many jobs end as are found. Where $r+s$ is 2.3% a month, as an example, the limit for $\lambda$ is 0.92 for trained and 0.98 for simple work. People who go straight from job to job aren't in $s$, so companies here hire a little too readily.
+- **What it hires for** is what customers are expected to ask for, less what its people can make. Companies expect a level and no path, so how far they look ahead changes nothing.
+- **People wanted and what they make go by one ratio, both ways.** For customers up by $x$ against the start a kind wants $(1-\phi)\,\frac{1-\ell}{L}\,x$ more people, and so many make just $x$. $\ell$ is the part of the work drawn as lost so far and $L$ stands below. $\phi$ is the part of the staff that a place needs with its doors open, however few come ([closing](closing.md)), and 0 where places aren't counted. The machines that took over a part of the work do that part for new customers too, as they are cheaper than people. They cost money there as well, and the company pays it. An accounting identity, but for the machines coming along, which is theory.
+- **The cost sets a threshold and no speed.** It is the same for each person, so waiting saves nothing once hiring pays. How fast it goes follows from two things that the engine has: how fast companies come to believe that sales will last (`sales_expected_months`), and how fast people who look are found (`job_finding_rate`).
+- **Downward nothing changes.** Companies keep people they don't need for a while, and today's strength says how many.
+- **Where the shock took places with what they made, nobody is hired into them.** Jobs come back with new places, by [the rule for closing](#places-that-shut-close-and-open), which has to be told what was taken ($g$ of the open places, CL14 and CL15).
+- **Both count against what the shock left**, not against the start: $L = 1 - \sum_m \ell_m\,(1-\kappa)$, with $\ell_m$ what is drawn as lost in a month and $\kappa$ the part of the output kept. A kind of business lets people go where customers fall below $L$, not below 1. Today's rule takes 1, so where output goes with the jobs the places that are left let people go though more is asked of them than they can make: with 2% lost in each of three years and none of the output kept, 0.9 to 1.8% of all jobs in the United States are lost as a result under today's rules and 1.8 to 3.1% under the new ones, while goods worth 1.7 to 3.4% and 0.9 to 2.2% of GDP wait (seen after 3, 5, 10 and 20 years, the third part of F33).
+- $\lambda$ is the pay share of the kind itself, 0.6 only an example. For one more person it is $\lambda\,(1-\phi)\,\frac{1-\ell}{L}$ and what the machines cost. Where that is above the limit, hiring for customers never pays by the accounts of the kind, and its customers wait. What such a kind does instead is open.
+- *Open:* whether those who are free can do the work that is short. Here all can, as in R6.
+
+Proofs in [hiring.test.ts](../../src/engine/proofs/hiring.test.ts), in the United States, Germany and Brazil, 2% of jobs drawn as lost in each of three years, at both ends of the new rules:
+
+- **HI1. Where all output is kept, in the end no customers wait while people are out of work**: over the last five of 20 years the smaller of the two is below 0.2% of GDP. Theory, but for the 0.2, which is judgement: room for what still moves. Asked with all output kept. With half of it kept today's run misses it too: in the United States 1 to 1.6% of GDP waits after 20 years while more people than that are out of work. No rule has been tried there yet. Open fault F33, marked `it.fails`. Today up to 0.9% of GDP wait in the United States with 2.8% out of work beyond the usual.
+- **HI2. What is drawn as lost stays lost as it was drawn, whatever is hired since.** New jobs stand beside it among the causes of all jobs. With 0, half and all of the output kept. Identity.
+- Where output goes with the jobs, H22 asks for them back.
 
 ### Pay for each kind of work
 
@@ -887,7 +953,7 @@ with $C_0$ what all households spend at the start and $s$ the part of it that is
 - **How much hangs on one number.** With $\varepsilon$ at 0.06 a cut moves next to nothing of what these people spend, with 0.8 a lot. The studies don't settle it, so every table shows both ends and the middle, and no single line. How much a year of a higher rate does hangs as much on how long people expect it to last, so a run is set against a study only with the path that the study had.
 - **Against two studies, each with the path of its own rate**, known to everybody from the first month ([the paths](../research/rate_surprises.md)). *The United States*, GDP after two years: 0.4% lower without this rule, 0.4 at $\varepsilon$ = 0.06, 0.5 at 0.35 and 0.7 at 0.8. The study has 0.7 to 0.8, so only the high end reaches it. *The euro area* misses by far at every $\varepsilon$ (F32). No number was changed for either.
 - **What they own holds the income to come.** What they spend at the start has to be paid for: it is worth their spending over $r$. What their wealth doesn't pay of that is pay and pensions to come, one more thing that pays for good. What people own is `household_wealth`, of it the part of those not short of money (one less `short_of_money_part_of_wealth`), by `wealth_by_asset`. That part is known for all kinds together and taken to be the same for each: in the United States it is 81% of homes and nearly all of cash, shares and bonds. Income to come is between 1.1 years of GDP in Mexico and 5.2 in Austria. Without it money at the bank would weigh far too much, and a cut would lower spending where it doesn't.
-- **What they owe is taken off.** What households own is told before debts, so their loans stand below 0 among what they own, and more is still to come by as much. It is the part of [the loans that are running](#loans-that-are-running) that those not short of money owe. What follows the bank's rate is like money at the bank, the other way round. The rest is signed evenly over time, so half of the years between two resets are still to run. Where nobody knows how fast those get a new rate, as in the United States and Finland, they are left out: the least that a cut brings. A cut of 1 point, half gone in 3 years, moves what these people spend by this much of GDP, without and with their loans, at $\varepsilon$ = 0.35: Finland 0.24 and 0.31%, Spain 0.22 and 0.27, Cyprus 0.17 and 0.24, the United States 0.30 and 0.32, Brazil 0.17 and 0.18.
+- **What they owe is taken off.** What households own is told before debts, so their loans stand below 0 among what they own, and more is still to come by as much. It is the part of [the loans that are running](#loans-that-are-running) that those not short of money owe. What follows the bank's rate is like money at the bank, the other way round. The rest is signed evenly over time, so half of the years between two resets are still to run. Where nobody knows how fast those get a new rate, as in the United States and Finland, they are left out: the least that a cut brings. Loans whose rate the law sets are left out for good, since a rate that never moves is neither won nor lost. A cut of 1 point, half gone in 3 years, moves what these people spend by this much of GDP, without and with their loans, at $\varepsilon$ = 0.35: Finland 0.24 and 0.31%, Spain 0.22 and 0.27, Cyprus 0.17 and 0.24, the United States 0.30 and 0.32, Brazil 0.17 and 0.18.
 - **What companies and the state owe isn't matched yet.** Their lenders are partly these same people, who lose interest here, while nobody gains what companies and the state pay less. If every claim had its other side here, the same cut would bring up to another 0.1% of GDP: 0.38 and not 0.32 in the United States, 0.34 and not 0.26 in Germany. What is owed abroad has its other side there, so the truth lies between. So a cut helps a little too little, and a rise hurts too little.
 - **Nobody counts on a far year in full.** Who isn't short of money today may be later, and from that month on spends what comes in. So the move of the rate in year $t$ counts by $(1-h)^t$, with $h$ the part of those not short who are a year later (`becomes_short_of_money`). Only the way in counts: the way out decides how many are short, and that is held still. Only the United States have it measured, 13% from 2007 to 2009, years of crisis (12 to 23%). Everywhere else that number is a marked guess.
 - **What they don't spend they save.** Saving is what is left of income. A run has no stock of what people own yet, so what is saved now isn't there to be spent later. A known gap.
@@ -907,6 +973,7 @@ with $C_0$ what all households spend at the start and $s$ the part of it that is
 - **OW15. Without the path of the rate, or with the old line still on, the run stops.**
 - **OW19. What owners have, less what they owe, and what still comes in pay for just what they spend**, in every country with the facts, and what still comes in is never below 0. Accounting. Where people would own more than their spending is worth, one of the facts is wrong and the run stops.
 - **OW20. A loan at the rate of the day and as much more in the bank change nothing that they spend**, however the rate moves. All countries with the facts, nine paths of the rate. Accounting: the interest paid is the interest got.
+- **OW21. A loan whose rate the law sets changes nothing in how they answer the bank.** All countries with the facts, as if they had home loans of 40% of GDP by law. Identity.
 
 Proofs in [ownersHere.test.ts](../../src/engine/proofs/ownersHere.test.ts).
 

@@ -256,6 +256,8 @@ export interface Households {
   readonly homeLoansRateByLaw?: Known<'share'>;
   /** The same for all else that people owe. */
   readonly otherLoansRateByLaw?: Known<'share'>;
+  /** Part of all else that people owe, at a rate that stays and that no law sets, which gets a new rate within a year. */
+  readonly otherFreeLoansSetAnew?: Known<'share'>;
   /** Households with less in cash, deposits, shares and bonds than a month of their own income. */
   readonly shortOfMoney?: Known<'share'>;
   /** Part of all home loans that these households owe. */
@@ -453,6 +455,8 @@ export interface Companies {
   readonly bankLoansSetAnew?: Known<'share'>;
   /** Part of the loans of companies whose rate the law or a program of the state sets. No number means that none was found. */
   readonly bankLoansRateByLaw?: Known<'share'>;
+  /** Part of the loans of companies, at a rate that stays and that no law sets, which gets a new rate within a year. */
+  readonly bankFreeLoansSetAnew?: Known<'share'>;
   /** What companies pay a year on new bank loans. */
   readonly loanRate: Known<'share'>;
   /** Cash and deposits of companies outside finance, as a share of GDP. */
@@ -675,6 +679,12 @@ export interface Industries {
   readonly soldToTheState?: Known<'share', By<Industry>>;
   /** Share of all spending on this kind of business that the state pays, with its public insurance. Not read yet. */
   readonly stateOrItsInsurancePays?: Known<'share', Partial<By<Industry>>>;
+  /** Part of the people working in social care who look after children. Preschool in schools is education. */
+  readonly childCareJobs?: Known<'share'>;
+  /** Part of what social care sells that is child care. */
+  readonly childCareSales?: Known<'share'>;
+  /** Part of all that is paid for child care that the state pays. The rest comes from parents and others. */
+  readonly childCareByState?: Known<'share'>;
   /** Share of its sales that are bought as investment. */
   readonly soldAsInvestment?: Known<'share', By<Industry>>;
   /** Share of its sales that go abroad. */
