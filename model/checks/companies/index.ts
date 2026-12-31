@@ -1,4 +1,5 @@
 export { bankLoans } from './bankLoans';
+export { bankLoansRateByLaw } from './bankLoansRateByLaw';
 export { bankLoansSetAnew } from './bankLoansSetAnew';
 export { bankLoansWithMovingRate } from './bankLoansWithMovingRate';
 export { borrowed } from './borrowed';
@@ -31,6 +32,8 @@ export { employersLeftAfter3 } from './employersLeftAfter3';
 export { employersLeftAfter5 } from './employersLeftAfter5';
 export { employersOpen } from './employersOpen';
 export { jobsInSmallPlaces } from './jobsInSmallPlaces';
+export { leaseYears } from './leaseYears';
+export { leaseYearsLeft } from './leaseYearsLeft';
 export { lendersAskForRisk } from './lendersAskForRisk';
 export { loanRate } from './loanRate';
 export { lossesCount } from './lossesCount';

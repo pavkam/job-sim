@@ -154,8 +154,10 @@ export function beginPayOfWork(setup: PaySetup): PayOfWork {
 export interface LooksSetup {
   /** People at work in each kind at the start. */
   readonly jobs: readonly number[];
-  /** Who can start where: by schooling and by law. Everybody can in their own kind. */
-  readonly canDo: readonly (readonly boolean[])[];
+  /** Level of schooling of each kind. People can start at their own level and below. */
+  readonly level: readonly number[];
+  /** The part of the people of each kind whose work anybody with the schooling can begin. The rest needs a licence or years of training. */
+  readonly open: readonly number[];
   /** Of those who look for work in a normal year, how many do so in another kind. As many come from there as go. */
   readonly elsewhere: number;
   /** How strongly people turn to what is worth more. */
@@ -167,22 +169,30 @@ export interface LooksSetup {
  * the start.
  */
 export function beginWhoLooksWhere(setup: LooksSetup): (worth: readonly number[]) => FromTo {
-  const { jobs, canDo, elsewhere, turn } = setup;
+  const { jobs, level, open, elsewhere, turn } = setup;
+  // Where people of a kind could go at all: the open part of all work at their level, and of all work at it or below.
+  const openWork = jobs.map((people, h) => people * open[h]!);
+  const alike = level.map(own => sum(openWork.filter((_, h) => level[h] === own)));
+  const reach = level.map(own => sum(openWork.filter((_, h) => level[h]! <= own)));
+  // As many come as go: who left the closed part of a kind could not be replaced from elsewhere.
   const usual = jobs.map((_, k) => {
-    const alike = jobs.map((people, h) => (canDo[k]![h]! && canDo[h]![k]! ? people : 0));
-    const all = sum(alike);
-    const row = alike.map((people, h) => (h === k || all <= 0 ? 0 : (elsewhere * people) / all));
+    const row = openWork.map((people, h) =>
+      h === k || level[h] !== level[k] || !(people > 0)
+        ? 0
+        : (elsewhere * open[k]! * people) / alike[k]!,
+    );
     row[k] = 1 - sum(row);
     return row;
   });
-  // Work below their schooling: in a normal year nobody goes there on balance. Once it is worth more than their own kind, people turn to
-  // it as readily as to any other work, by how many work there.
-  const below = jobs.map((_, k) => {
-    const all = sum(jobs.filter((__, h) => canDo[k]![h]!));
-    return jobs.map((people, h) =>
-      canDo[k]![h]! && !canDo[h]![k]! ? (elsewhere * people) / all : 0,
-    );
-  });
+  // All other ways: below their schooling, and out of closed work. In a normal year nobody takes them on balance. Once work there is worth
+  // more than their own kind, people turn to it as readily as to any other work, by how many work there.
+  const below = jobs.map((_, k) =>
+    openWork.map((people, h) =>
+      h === k || level[h]! > level[k]! || !(people > 0)
+        ? 0
+        : (elsewhere * (level[h] === level[k] ? 1 - open[k]! : 1) * people) / reach[k]!,
+    ),
+  );
   return worth => {
     const draws = worth.map(one => Math.exp(turn * (one - 1)));
     return usual.map((row, k) => {

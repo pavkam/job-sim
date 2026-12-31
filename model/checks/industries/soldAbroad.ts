@@ -119,9 +119,9 @@ export const soldAbroad: readonly Check[] = [
   )
     .own()
     .of({
-      'AFG BDI BEN BHS BIH BLZ BRB BTN BWA COM CUB DJI ETH FJI GEO GMB GNB GTM GUM HND HTI JAM LBN LCA LKA LSO MAC MDA MDG MDV MKD MNE MWI NIC NPL PRI PRY PSE PYF RWA SLE SLV SOM SRB SWZ TON UGA URY VCT VUT WLD WSM':
+      'AFG BDI BEN BHS BIH BLZ BRB BTN COM CUB DJI ETH FJI GEO GMB GNB GTM GUM HND HTI JAM LBN LCA LKA MAC MDA MDG MDV MKD MNE MWI NIC NPL PRI PRY PSE PYF RWA SLV SOM SWZ TON UGA URY VCT VUT WLD WSM':
         every(28),
-      'ALB ARM AZE BFA BHR BOL COG CPV DOM DZA ECU GAB GHA GIN GUY IRN IRQ KGZ KWT LBR LBY MLI MNG MOZ MRT NAM NCL NER OMN PAN PNG QAT SDN SLB SUR TCD TGO TJK TKM TLS TTO TZA UZB VEN YEM ZWE':
+      'ALB ARM AZE BFA BHR BOL BWA COG CPV DOM DZA ECU GAB GHA GIN GUY IRN IRQ KGZ KWT LBR LBY LSO MLI MNG MOZ MRT NAM NCL NER OMN PAN PNG QAT SDN SLB SLE SRB SUR TCD TGO TJK TKM TLS TTO TZA UZB VEN YEM ZWE':
         'agri mfg_food mfg_light mfg_process mfg_metal mfg_elec_veh utilities construction wholesale retail transport logistics hotels food_service info_comms banking insurance real_estate legal_account prof_other admin_support public_admin education health social_care arts_sport personal_household',
       SGP: 'mining',
     }),
@@ -267,6 +267,27 @@ export const soldAbroad: readonly Check[] = [
     '2026-12-30',
     'More is sold abroad than mining can make by its value added. Either that is too low, or gold and ore of neighbours pass through.',
   ).of({ 'ARM ECU ERI KGZ LAO MNG MOZ MRT NCL NGA SUR TGO UZB': 'mining' }),
+  check('range', 'agrees', 'researcher-1', '2026-12-31', 'Between 0 and 100%.')
+    .own()
+    .of({ 'BWA SLE SRB': 'mining' }),
+  check(
+    'second_source',
+    'no_second_source',
+    'researcher-1',
+    '2026-12-31',
+    'The OECD trade tables leave this country out.',
+  )
+    .own()
+    .of({ 'BWA LSO SLE SRB': 'mining' }),
+  check(
+    'range',
+    'differs_open',
+    'researcher-1',
+    '2026-12-31',
+    'More is sold abroad than mining can make by its value added. Either that is too low, or gold and ore of neighbours pass through.',
+  )
+    .own()
+    .of({ LSO: 'mining' }),
   check(
     'recalculated',
     'agrees',

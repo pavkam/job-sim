@@ -51,6 +51,14 @@ export const COMPANIES = [
     what: 'Of the loans that companies already have in the money of the country at a rate that stays, the part that gets a new rate within a year',
   },
   {
+    id: 'company_loans_rate_by_law',
+    unit: 'share',
+    by: '',
+    topic: 'economy',
+    need: 'app',
+    what: 'Of what companies owe to banks in the money of the country, the part whose rate the law or a program of the state sets. No number means that none was found',
+  },
+  {
     id: 'company_cash',
     unit: 'share_of_gdp',
     by: '',
@@ -329,6 +337,22 @@ export const COMPANIES = [
     topic: 'economy',
     need: 'app',
     what: 'How many months of all its costs the cash of the middle small company of this kind covers',
+  },
+  {
+    id: 'business_lease_years',
+    unit: 'years',
+    by: 'sector',
+    topic: 'economy',
+    need: 'app',
+    what: 'For how many years a business with staff of this kind is bound to its rooms when it signs a lease. Less than the whole lease where the law lets it leave sooner for free',
+  },
+  {
+    id: 'business_lease_left',
+    unit: 'years',
+    by: 'sector',
+    topic: 'economy',
+    need: 'app',
+    what: 'How many years are left on the lease of a business with staff of this kind, on average',
   },
   {
     id: 'own_business_small',

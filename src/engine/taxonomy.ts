@@ -5,12 +5,14 @@ import { parseCsv } from './csv';
 
 function readTaxonomy(): Taxonomy {
   return {
-    occupations: parseCsv(occupationsCsv).map(({ id = '', name = '', group = '', parent = '' }) => {
-      if (!isGroup(group)) {
-        throw new Error(`Occupation ${id} is in unknown group ${group}`);
-      }
-      return parent === '' ? { id, name, group } : { id, name, group, parent };
-    }),
+    occupations: parseCsv(occupationsCsv).map(
+      ({ id = '', name = '', group = '', isco08 = '', parent = '' }) => {
+        if (!isGroup(group)) {
+          throw new Error(`Occupation ${id} is in unknown group ${group}`);
+        }
+        return { id, name, group, isco08, ...(parent !== '' && { parent }) };
+      },
+    ),
     sectors: parseCsv(sectorsCsv).map(({ id = '', name = '' }) => ({ id, name })),
   };
 }

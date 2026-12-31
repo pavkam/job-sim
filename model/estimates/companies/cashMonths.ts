@@ -6,6 +6,35 @@ import * as from from '../../sources';
 import type { ByCountry } from '../../kit/estimate';
 
 const columns = [
+  'agri',
+  'mining',
+  'mfg_food',
+  'mfg_light',
+  'mfg_process',
+  'mfg_metal',
+  'mfg_elec_veh',
+  'utilities',
+  'construction',
+  'wholesale',
+  'retail',
+  'transport',
+  'logistics',
+  'hotels',
+  'food_service',
+  'info_comms',
+  'banking',
+  'insurance',
+  'real_estate',
+  'legal_account',
+  'prof_other',
+  'admin_support',
+  'education',
+  'health',
+  'social_care',
+  'arts_sport',
+  'personal_household',
+] as const;
+const columns2 = [
   'mining',
   'mfg_food',
   'mfg_light',
@@ -35,9 +64,58 @@ const columns = [
 ] as const;
 
 export const cashMonths = {
-  USA: estimated(
+  CAN: estimated(
     months(
       row(columns)([
+        1.56, 1.92, 1.36, 1.36, 1.36, 1.36, 1.36, 1.32, 1.18, 1.32, 0.869, 0.932, 0.932, 0.72, 0.72,
+        1.34, 1.15, 1.15, 1.32, 1.49, 1.49, 0.986, 1.02, 0.955, 0.955, 1.68, 1.01,
+      ]),
+    ),
+    method.cashMonthsCanada,
+    from.statcanDaysWithoutSales.at(
+      words('Table 33-10-0235-01, NAICS ', {
+        agri: '11',
+        mining: '21',
+        utilities: '22',
+        construction: '23',
+        wholesale: '41',
+        info_comms: '51',
+        'banking insurance': '52',
+        real_estate: '53',
+        'legal_account prof_other': '54',
+        admin_support: '56',
+        education: '61',
+        'health social_care': '62',
+        arts_sport: '71',
+        'hotels food_service': '72',
+        personal_household: '81',
+        retail: '44-45',
+        'transport logistics': '48-49',
+        rest: '31-33',
+      }),
+      2020,
+      words('Asked in the spring of 2020 about 1 February, before the pandemic. ', {
+        'agri mining': '48% did not know',
+        'mfg_food mfg_light mfg_process mfg_metal mfg_elec_veh':
+          '39% did not know. The survey has one number for the whole sector, which we use for each kind in it',
+        'utilities admin_support': '45% did not know',
+        construction: '42% did not know',
+        wholesale: '32% did not know',
+        'retail arts_sport personal_household': '36% did not know',
+        'hotels food_service':
+          '32% did not know. The survey has one number for the whole sector, which we use for each kind in it',
+        info_comms: '31% did not know',
+        real_estate: '39% did not know',
+        'legal_account prof_other':
+          '27% did not know. The survey has one number for the whole sector, which we use for each kind in it',
+        education: '37% did not know',
+        rest: '36% did not know. The survey has one number for the whole sector, which we use for each kind in it',
+      }),
+    ),
+  ),
+  USA: estimated(
+    months(
+      row(columns2)([
         1.44, 1.38, 1.16, 1.43, 1.48, 1.66, 1.41, 1.17, 1.52, 1.23, 0.948, 1.33, 1.87, 1.28, 2.24,
         3.37, 1.98, 2.47, 1.79, 1.79, 1.25, 2.13, 1.06, 1.95, 3.01, 0.987,
       ]),

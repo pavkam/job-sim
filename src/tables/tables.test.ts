@@ -11,9 +11,9 @@ import { articleOf, savedWords, tableNumber } from './text';
 
 const TAXONOMY: Taxonomy = {
   occupations: [
-    { id: 'clerks', name: 'Clerks', group: 'office' },
-    { id: 'tellers', name: 'Bank tellers', group: 'office', parent: 'clerks' },
-    { id: 'drivers', name: 'Drivers', group: 'trades' },
+    { id: 'clerks', name: 'Clerks', group: 'office', isco08: '41' },
+    { id: 'tellers', name: 'Bank tellers', group: 'office', isco08: '4211', parent: 'clerks' },
+    { id: 'drivers', name: 'Drivers', group: 'trades', isco08: '83' },
   ],
   sectors: [],
 };

@@ -5870,3 +5870,111 @@ export const statePaysWithInsurance: Method = {
     ],
   },
 };
+export const loansRateByLaw: Method = {
+  id: 'm_loans_rate_by_law',
+  title: 'Which part of running loans has a rate that the law or a program sets',
+  explanation:
+    'Some states decide what a loan may cost: loans for homes, for farms or from a state bank. Such a rate hardly moves when the central bank moves its own, or it moves by a rule of its own.\n\nThe register of Brazil marks every loan that is made for a purpose set by law or by a program. We add up those that aren’t tied to the rate of the central bank, and the home loans tied to the reference rate TR. We divide by all loans of that kind in the money of the country.\n\nThe TR follows from a formula (National Monetary Council, Resolution 4,624, article 6). From a market rate for a month, T, it takes (1 + T) / (a + b x T) - 1, and never less than zero. The law lists a and b for five ranges of T. So it is zero while the central bank’s rate is below about 8% a year, and about 2% a year when that rate is at 14 or 17%.',
+  formula:
+    'by law = loans for a set purpose that don’t follow the bank / all loans of that kind in home money',
+  inputs: [
+    'home_loans_rate_by_law',
+    'other_household_loans_rate_by_law',
+    'company_loans_rate_by_law',
+  ],
+  maths: {
+    tex: String.raw`f = \dfrac{S - V + H}{L}`,
+    where: [
+      'f: part whose rate the law or a program sets [home_loans_rate_by_law]',
+      'S: loans for a set purpose',
+      'V: of these, loans tied to the rate of the central bank',
+      'H: other home loans tied to the reference rate',
+      'L: all loans of that kind in home money',
+    ],
+  },
+};
+export const leaseByLaw: Method = {
+  id: 'm_lease_by_law',
+  title: 'When a tenant may leave, from the law',
+  explanation:
+    'Nobody was found who counts leases in this country, but its law says for how long a business is bound: the shortest lease it allows, the time that holds where the contract is silent, or the years after which a tenant may leave.\n\nThis is what the law asks for, not what is usual. Many leases will be longer, and in some countries a tenant may leave sooner at a price.',
+  formula: 'years = the years that the law names',
+  inputs: [],
+  maths: { tex: String.raw`T = T_{\mathrm{law}}`, where: ['T: years until a tenant may leave'] },
+};
+export const leaseOfSector: Method = {
+  id: 'm_lease_of_sector',
+  title: 'How long leases run in one kind of business, from the number of its sector',
+  explanation:
+    'Statistics Canada asked businesses with staff for how many months their lease was signed and when it ends. It prints the mean for whole sectors, such as all factories or hotels and restaurants together. We use that number for each kind of business in the sector.',
+  formula: 'years of the kind = years of its sector',
+  inputs: [],
+  maths: {
+    tex: String.raw`T_k = T_{s(k)}`,
+    where: ['T: years of a lease; k: kind of business; s(k): its sector'],
+  },
+};
+export const cashMonthsCanada: Method = {
+  id: 'm_cash_months_canada',
+  title: 'How long the middle company in Canada lasts without sales',
+  explanation:
+    'Companies were asked how many days they could have gone on if they had sold nothing from 1 February 2020. They picked a step, such as 31 to 60 days.\n\nWe leave out those who did not know, more than a third. Then we look for the step in which the middle company lies, and read its days off a line inside that step, with time on a scale of ratios.\n\nA company without sales can also cut some costs, so this is a little longer than the cash alone would last.',
+  formula: 'line inside the step in which half of the companies that knew are reached',
+  inputs: [],
+  maths: {
+    tex: String.raw`M = \frac{12}{365.25}\, a \left(\frac{b}{a}\right)^{\frac{1/2 - F_a}{F_b - F_a}}`,
+    where: [
+      'M: months of the middle company; a, b: first and last day of its step; F: share of companies that last no longer than that',
+    ],
+  },
+};
+export const lentLease: Method = {
+  id: 'm_lent_lease',
+  title: 'How long leases run where nobody counted',
+  explanation:
+    'We found one statistics office that asks businesses how long their lease runs, the one of Canada. It is lent to every country that has no number of its own, and it is a guess for all of them.\n\nWhy it may stand for others: a lease has to be long enough for a tenant to earn back what a kitchen or a shop front costs, and that is much the same everywhere. Why it may not: laws differ. Some let a tenant leave after a few months or years, others bind both sides for longer.',
+  formula: 'years = years in Canada',
+  inputs: ['business_lease_years', 'business_lease_left'],
+  maths: {
+    tex: String.raw`T_k = T_{k,\mathrm{Canada}}`,
+    where: ['T: years of a lease; k: kind of business'],
+  },
+};
+export const lentClosing: Method = {
+  id: 'm_lent_closing',
+  title: 'How many companies close in a normal year where nobody counted',
+  explanation:
+    'We take the country in the middle of all that count how many companies with staff close in a year. It is lent to every country that has no number of its own, and it is a guess for all of them.\n\nHow often companies close differs by about three times between countries that count, as much as between kinds of business. So the middle is the best single number, and not a good one. Nearly all of these countries are rich. Where most businesses are not registered, many more open and close than anybody sees.',
+  formula: 'share = median of the countries with a number',
+  inputs: ['employers_closing'],
+  maths: {
+    tex: String.raw`c_k = \operatorname{median}_i\, c_{k,i}`,
+    where: [
+      'c: share of companies that close in a year; k: kind of business; i: each country with a number',
+    ],
+  },
+};
+export const lentCash: Method = {
+  id: 'm_lent_cash',
+  title: 'How long the cash of a company lasts where nobody asked',
+  explanation:
+    'Two countries asked companies how long they could go on, the United States and Canada. We take the middle of the two. It is lent to every country that has no number of its own, and it is a guess for all of them.\n\nWhy it may stand for others: both asked in other words and in other years, and most answers lie between one month and two. Why it may not: both are rich and have banks that lend easily.',
+  formula: 'months = middle of the countries with a number',
+  inputs: ['cash_months'],
+  maths: {
+    tex: String.raw`M_k = \operatorname{median}_i\, M_{k,i}`,
+    where: ['M: months that the cash lasts; k: kind of business; i: each country with a number'],
+  },
+};
+export const lentAmerican: Method = {
+  id: 'm_lent_american',
+  title: 'The American number, lent to others',
+  explanation:
+    'Only the United States publish this for each kind of business, as far as we found. It is lent to every country that has no number of its own, and it is a guess for all of them.\n\nWhy it may stand for others: what a kind of business needs, such as rooms, machines and staff, is much the same everywhere, so kinds differ from each other in a similar way. Why it may not: rents, loans, taxes and habits differ, and nobody has measured by how much.\n\nFor hotels we take the middle of three American numbers, because their companies often rent from their own owners. For care homes we take the national accounts for rent, and clinics for interest. Where the United States have no reasons for a kind, we take the kind in the middle.',
+  formula: 'share = share in the United States',
+  inputs: ['closings_for_money', 'company_cost_rent', 'company_cost_interest'],
+  maths: {
+    tex: String.raw`x_k = x_{k,\mathrm{USA}}`,
+    where: ['x: the share; k: kind of business'],
+  },
+};

@@ -23,7 +23,9 @@ Jobs by industry didn't change. They come from the surveys.
 - *Nigeria*: the UN repeats the country's new accounts, 4% for mining in 2024. Customs of the world show oil and gas worth 21% of GDP sold abroad that year. So these accounts are too low, and the check stays open.
 - *Hong Kong* keeps the OECD's figures. Its own accounts have more for banks and insurers (26% against 18%), but only 3% for real estate, too little to hold the homes that people own. Open.
 
-**Who buys what is mined** (`scripts/data/economy_mining_exports.mjs`). For 55 places it is what trade records show for coal, crude oil, gas, ores, stone, gold and rough gems (BACI), over what mining sells. Tried on 18 countries that the OECD follows, this is 14 points off in the middle, against 19 by countries where the ground earns as much and 28 by income. Where the records show less than half of all exports (Iran, Venezuela and others), the likes stand in.
+**Who buys what is mined** (`scripts/data/economy_mining_exports.mjs`). For 58 places it is what trade records show for coal, crude oil, gas, ores, stone, gold and rough gems (BACI), over what mining sells. Tried on 18 countries that the OECD follows, this is 14 points off in the middle, against 19 by countries where the ground earns as much and 28 by income. Where the records show less than half of all exports (Iran, Venezuela and others), the likes stand in.
+
+It is done where oil, gas, coal and ores earn 1% of GDP or more, or where mining makes 2% of GDP or more. The second part is for diamonds, which the World Bank's figure of what the ground earns leaves out. Before it, four places had the middle value of similar countries: Botswana 35% (now 95%), Sierra Leone 23% (95%), Lesotho 19% (95%) and Serbia 24% (56%). In the first three, trade records show 1.2 to 1.7 times what mining sells by its value added, so they stand at the most, 95%.
 
 **What it can't say**
 - Kuwait, Iraq, Libya, Algeria and Azerbaijan report no complete set of sections, so their banks and homes are still a guess.

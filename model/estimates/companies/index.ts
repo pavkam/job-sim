@@ -1,4 +1,5 @@
 export { bankLoans } from './bankLoans';
+export { bankLoansRateByLaw } from './bankLoansRateByLaw';
 export { bankLoansSetAnew } from './bankLoansSetAnew';
 export { bankLoansWithMovingRate } from './bankLoansWithMovingRate';
 export { borrowed } from './borrowed';
@@ -14,6 +15,8 @@ export { closedSold } from './closedSold';
 export { closingsForMoney } from './closingsForMoney';
 export { debt } from './debt';
 export { employerStartMoney } from './employerStartMoney';
+export { leaseYears } from './leaseYears';
+export { leaseYearsLeft } from './leaseYearsLeft';
 export { lendersAskForRisk } from './lendersAskForRisk';
 export { loanRate } from './loanRate';
 export { lossesCount } from './lossesCount';

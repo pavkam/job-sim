@@ -1,4 +1,4 @@
-import { check, type Check } from '../../kit/check';
+import { check, every, type Check } from '../../kit/check';
 import * as from from '../../sources';
 
 export const closingsForMoney: readonly Check[] = [
@@ -39,4 +39,7 @@ export const closingsForMoney: readonly Check[] = [
         personal_household: [0.57, -11.9, 2012],
       },
     }),
+  check('second_source', 'no_second_source', 'researcher-2', '2026-12-31', 'Lent from one country')
+    .own()
+    .of({ WLD: every(27) }),
 ];

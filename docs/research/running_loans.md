@@ -50,6 +50,32 @@ The same loans of one to two years push the figures of the other nine countries 
 - All loans of people add up to 4.82 trillion reais, against 4.7 in the monthly note of the central bank. For companies it is 2.98 against 2.7. That gap is open. At ordinary banks alone 28% of what companies owe follows, so the part hardly depends on it.
 - The licence is the ODbL. These figures stand for Brazil alone and must not go into a median or any figure for another country.
 
+**Brazil's loans at a rate set by law or by a program** (`home_loans_rate_by_law`, `other_household_loans_rate_by_law`, `company_loans_rate_by_law`). The register marks loans for a set purpose. They are part of the loans that don't follow the bank.
+
+| | Part | How the rate is set |
+| --- | --- | --- |
+| Home loans | 99.7% | 96.1% pay the TR and a margin fixed in the contract |
+| All else that people owe | 16% | mostly farm loans. The National Monetary Council sets the rate for new ones each year, and it stays |
+| Companies | 28% | 17% pay a reference rate, 9% stay fixed. Loans of the development bank from its main fund made since 2018 pay the rise in prices and a fixed rate set when they are made ([Law 13,483](https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2017/lei/l13483.htm), article 2) |
+
+The TR can be worked out from the law. T is 93% of the market rate for a month, and TR = (1 + T) / (a + b × T) − 1, never below zero. The central bank published T = 1.1854% and TR = 0.1761% for 6 August 2025, and the formula gives the same.
+
+| T in a month | a | b |
+| --- | --- | --- |
+| 1.3134% or more | 1.005 | 0.48 |
+| from 0.9856% | 0.9986913 | 0.96034591 |
+| from 0.8462% | 1.005 | 0.32 |
+| from 0.7323% | 1.00010877 | 0.89838243 |
+| below | 1.005 | 0.23 |
+
+| The bank's rate in a year | 5% | 8% | 10% | 12% | 13.75% | 17% |
+| --- | --- | --- | --- | --- | --- | --- |
+| TR in a year | 0% | 0% | 0.8% | 1.2% | 2.05% | 2.15% |
+
+So however far the bank cuts, a home loan that is running gets cheaper by about 2 points at most. This table holds since July 2024. From 2018 until then b had eight steps by the yearly rate, in the same resolution.
+
+**Other countries.** We looked for Brazil alone. For India and China we don’t know which part of running loans follows the bank, so the engine doesn’t calculate them there. Elsewhere a program loan with a fixed rate is in the fixed part already. Whether Turkey, Hungary, Poland, France or Germany have a large part whose rate moves by a rule of its own is still open.
+
 **Turkey** is put together from single figures in one report.
 - People: cards and overdrafts are 64% of what they owe to banks and finance companies. A rule ties their highest rate to the bank's. Purchases by card that cost no interest are in it, and nobody publishes how many.
 - Companies: 53% of loans in lira don't have a fixed rate. The report gives this for people and companies together. Half of what companies owe to banks here is in foreign money, which doesn't follow the bank here. It is counted apart.

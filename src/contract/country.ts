@@ -44,6 +44,8 @@ export interface Occupation {
   readonly id: string;
   readonly name: string;
   readonly group: GroupId;
+  /** Its codes in the international list ISCO-08. Several are parted by a semicolon, as in 52;95, that of most of the people first. */
+  readonly isco08: string;
   /** Set on a detail, such as nurses. It is part of its parent and never added to it. */
   readonly parent?: string;
 }

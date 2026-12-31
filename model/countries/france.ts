@@ -619,6 +619,7 @@ export const france = countryModel({
     employersLeftAfter1: table.companies.employersLeftAfter1.FRA,
     employersLeftAfter3: table.companies.employersLeftAfter3.FRA,
     employersLeftAfter5: table.companies.employersLeftAfter5.FRA,
+    leaseYears: estimatedBy(method.leaseByLaw),
     peoplePerPlace: table.companies.peoplePerPlace.FRA,
   },
 

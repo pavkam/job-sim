@@ -9250,3 +9250,103 @@ export const dube2010 = source({
   read: '2026-12-31',
   licence: 'quoted for findings',
 });
+export const uraRelease2026Q3 = source({
+  id: 'ura_release_2026_q3',
+  title: 'Release of 3rd quarter 2026 real estate statistics',
+  publisher: 'Urban Redevelopment Authority of Singapore',
+  url: 'https://www.ura.gov.sg/Corporate/Media-Room/Media-Releases/pr26-73',
+  read: '2026-12-30',
+  licence: 'quoted for a single figure; the authority keeps all rights',
+});
+export const hkRvdOffices = source({
+  id: 'hk_rvd_offices',
+  title: 'Private offices: stock and vacancy at year end by grade',
+  publisher: 'Rating and Valuation Department of Hong Kong, DATA.GOV.HK',
+  url: 'http://www.rvd.gov.hk/datagovhk/Private_Offices-Vacancy.csv',
+  read: '2026-12-30',
+  licence: 'DATA.GOV.HK terms: free also for commercial use, with the source named',
+});
+export const ecbGfsDebtDue = source({
+  id: 'ecb_gfs_debt_due',
+  title:
+    'Government finance statistics: government debt with a year or less until it falls due, % of government debt',
+  publisher: 'European Central Bank',
+  url: 'https://data-api.ecb.europa.eu/service/data/GFS/A.N..W0.S13.S1.C.L.LE.GD.TS._Z.XDC_R_GD._T.F.V.N._T?startPeriod=2023&format=csvdata',
+  read: '2026-12-30',
+  licence: 'ECB statistics: free to reuse with attribution',
+});
+export const wbQpsdDue = source({
+  id: 'wb_qpsd_due',
+  title:
+    'Quarterly Public Sector Debt: general government, debt securities and loans by time until they fall due',
+  publisher: 'World Bank',
+  url: 'https://datacatalog.worldbank.org/search/dataset/0037906/quarterly-public-sector-debt',
+  read: '2026-12-30',
+  licence: 'CC BY 4.0',
+});
+export const oursLent = source({
+  id: 'ours_lent',
+  title: 'Numbers lent to countries that have none: the country in the middle of those that count',
+  publisher: 'If AI Works research team',
+  url: 'docs/research/closing_everywhere.md',
+  read: '2026-12-31',
+  licence: 'Own work',
+});
+export const statcanLeases = source({
+  id: 'statcan_leases',
+  title:
+    'Total lease length at time of signing and length remaining on lease, second quarter of 2024',
+  publisher: 'Statistics Canada',
+  url: 'https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=3310081701',
+  read: '2026-12-31',
+  licence: 'Statistics Canada Open Licence: free to use, adapt and pass on, source named',
+});
+export const statcanDaysWithoutSales = source({
+  id: 'statcan_days_without_sales',
+  title:
+    'Length of time businesses expect to be able to continue to operate without a source of revenue as of February 1, 2020',
+  publisher: 'Statistics Canada',
+  url: 'https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=3310023501',
+  read: '2026-12-31',
+  licence: 'Statistics Canada Open Licence: free to use, adapt and pass on, source named',
+});
+export const statcanServiceCosts = source({
+  id: 'statcan_service_costs',
+  title: 'Industry expenditures of accommodation, food and accounting services',
+  publisher: 'Statistics Canada',
+  url: 'https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=2110017201',
+  read: '2026-12-31',
+  licence: 'Statistics Canada Open Licence: free to use, adapt and pass on, source named',
+});
+export const fraLeasePage = source({
+  id: 'fra_lease_page',
+  title: 'Ending a commercial lease',
+  publisher: 'Government of France, Service Public Entreprendre',
+  url: 'https://entreprendre.service-public.gouv.fr/vosdroits/F31926',
+  read: '2026-12-31',
+  licence: 'quoted for single figures from a law or an official page',
+});
+export const nldLeasePage = source({
+  id: 'nld_lease_page',
+  title: 'Renting rooms for a business',
+  publisher: 'Government of the Netherlands, Ondernemersplein',
+  url: 'https://ondernemersplein.overheid.nl/bedrijfsruimte-huren/',
+  read: '2026-12-31',
+  licence: 'quoted for single figures from a law or an official page',
+});
+export const itaLeaseLaw = source({
+  id: 'ita_lease_law',
+  title: 'Law 392 of 27 July 1978 on leases of buildings in towns',
+  publisher: 'Republic of Italy, Normattiva',
+  url: 'https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:legge:1978-07-27;392~art27',
+  read: '2026-12-31',
+  licence: 'quoted for single figures from a law or an official page',
+});
+export const argCivilCode = source({
+  id: 'arg_civil_code',
+  title: 'Civil and Commercial Code of Argentina',
+  publisher: 'Government of Argentina, InfoLEG',
+  url: 'https://servicios.infoleg.gob.ar/infolegInternet/anexos/235000-239999/235975/texact.htm',
+  read: '2026-12-31',
+  licence: 'quoted for single figures from a law or an official page',
+});

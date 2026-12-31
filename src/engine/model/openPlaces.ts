@@ -79,7 +79,8 @@ export interface OpenPlacesNow {
   readonly books: PlaceBooks;
 }
 
-export interface OpenPlaces {
+/** One kind of business in one country at the start: worked out once, for as many runs as begin with it. */
+export interface PlacesOf {
   /** How far places differ in a year: the width of the logarithm of what they sell, so that as many close in a normal year as really do. */
   readonly spread: number;
   /** Closings in a year at the start. */
@@ -89,9 +90,16 @@ export interface OpenPlaces {
   readonly newPlaceCosts: number;
   /** The same when `more` is paid as well, such as interest and wear, in a year for each dollar that an average place sells. */
   losingAfter(more: number): number;
+  /** A run of its own, from the start. Runs know nothing of each other. */
+  begin(): PlacesRun;
+}
+
+export interface PlacesRun {
   /** Months in order. */
   step(news: PlacesNews): OpenPlacesNow;
 }
+
+export type OpenPlaces = PlacesOf & PlacesRun;
 
 /**
  * Steps of luck, how many of them lie below the line where a place just pays its staff and its rent, and how many spreads they reach.
@@ -328,11 +336,14 @@ interface Chances {
   readonly door: Years;
 }
 
+/** The facts of a kind can't all be true at once. Any other error is a fault in the code. */
+export class NoSuchPlaces extends Error {}
+
 /**
- * Throws where the facts can't all be true at once, as with leases of 15 years, money for months and a quarter of all places closing in
+ * Throws `NoSuchPlaces` where the facts can't all be true at once, as with leases of 15 years, money for months and a quarter of all places closing in
  * a normal year. Whoever ties this in checks every kind in every country. `finer` multiplies the steps of luck, to prove they are enough.
  */
-export function beginOpenPlaces(kind: PlaceKind, finer = 1): OpenPlaces {
+export function openPlacesOf(kind: PlaceKind, finer = 1): PlacesOf {
   if (!(kind.lasts > 0 && kind.lasts <= 1)) {
     throw new Error(`The part of luck that lasts must be above 0 and at most 1, not ${kind.lasts}`);
   }
@@ -559,8 +570,8 @@ export function beginOpenPlaces(kind: PlaceKind, finer = 1): OpenPlaces {
     .map(spread => solved(at => normalYear(at).off, [Math.log(spread), 0, 0]))
     .find(answer => answer !== undefined);
   if (!found) {
-    throw new Error(
-      `With these leases and reserves no spread of places closes ${kind.closing} of them in a normal year`,
+    throw new NoSuchPlaces(
+      `With these costs, leases and reserves no spread of places closes ${kind.closing} of them in a normal year`,
     );
   }
   const { costs, start, rest } = normalYear(found);
@@ -592,32 +603,84 @@ export function beginOpenPlaces(kind: PlaceKind, finer = 1): OpenPlaces {
     return 1 - sumOf(rest.places, yearsAbove(row, start.door + start.rent + more, 1, start).part);
   };
 
-  let places = rest.places;
-  /** What each sold last month, where the search for this month begins. */
-  const near = { now: 1, later: 1 };
-  // Leases that nobody pays run on until they end, also in normal times.
-  let leftBehind = rest.money / leaseEnds;
-  const known = {
-    terms: start,
-    setUp: 1,
-    enough: 1,
-    slope: (worthOfNew(1.001, start, overYears0) - newPlaceCosts) / 0.001,
-  };
-  /** How much one place must sell so that a new one just earns what it costs. Kept while nothing about it moved. */
-  function enoughFor(now: Terms, setUp: number, overYears: number): number {
-    const same =
-      setUp === known.setUp &&
-      now.perSale === known.terms.perSale &&
-      now.door === known.terms.door &&
-      now.rent === known.terms.rent &&
-      now.debts === known.terms.debts;
-    if (!same) {
-      const more = (each: number): number =>
-        worthOfNew(each, now, overYears) - newPlaceCosts * setUp;
-      known.enough = settles(more, known) ?? crossingNear(more, known.enough);
-      [known.terms, known.setUp] = [now, setUp];
+  const slope0 = (worthOfNew(1.001, start, overYears0) - newPlaceCosts) / 0.001;
+
+  function begin(): PlacesRun {
+    let places = rest.places;
+    /** What each sold last month, where the search for this month begins. */
+    const near = { now: 1, later: 1 };
+    // Leases that nobody pays run on until they end, also in normal times.
+    let leftBehind = rest.money / leaseEnds;
+    const known = {
+      terms: start,
+      setUp: 1,
+      enough: 1,
+      slope: slope0,
+    };
+    /** How much one place must sell so that a new one just earns what it costs. Kept while nothing about it moved. */
+    function enoughFor(now: Terms, setUp: number, overYears: number): number {
+      const same =
+        setUp === known.setUp &&
+        now.perSale === known.terms.perSale &&
+        now.door === known.terms.door &&
+        now.rent === known.terms.rent &&
+        now.debts === known.terms.debts;
+      if (!same) {
+        const more = (each: number): number =>
+          worthOfNew(each, now, overYears) - newPlaceCosts * setUp;
+        known.enough = settles(more, known) ?? crossingNear(more, known.enough);
+        [known.terms, known.setUp] = [now, setUp];
+      }
+      return known.enough;
     }
-    return known.enough;
+
+    return {
+      step({ customers, expected, price, dearer, setUp }) {
+        const now = termsOf(costs, price, dearer);
+        const { served, each } = openDoors(places, row, customers, now, near.now);
+        const later = openDoors(places, row, expected, now, near.later);
+        [near.now, near.later] = [each, later.each];
+        const overYears = paysOver(now, row.year);
+        const chances = chancesOf(row, each, later.each, now, overYears);
+        const enough = enoughFor(now, setUp, overYears);
+
+        const before = places;
+        const lease = sumOf(before, chances.lease);
+        const money = sumOf(before, chances.money);
+        const all = before.reduce((sum, one) => sum + one, 0);
+        const kept = all - lease - money - other * all;
+        // As many as close in normal times, and what closes the gap to as many as can live from the sales that are expected.
+        const gap = (expected / enough - later.served) / newSells / kind.buildMonths;
+        const opened = Math.max(0, rest.closed * all + gap);
+        places = before.map(
+          (count, k) =>
+            count * (1 - chances.lease[k]! - chances.money[k]! - other) * (1 - luckMoves) +
+            (kept * luckMoves + opened) * drawn[k]!,
+        );
+        leftBehind = leftBehind * (1 - leaseEnds) + money;
+
+        const open = sumOf(before, chances.door.part);
+        const sold = each * served;
+        return {
+          open: open / open0,
+          leased: all / open0,
+          eachSells: each,
+          enough,
+          couldSell: served,
+          closed: { lease: lease / open0, money: money / open0, other: (other * all) / open0 },
+          opened: opened / open0,
+          debtsFail: { closed: money, runOn: sumOf(before, chances.runOn) },
+          books: {
+            sales: price * sold,
+            followsSales: costs.followsSales * dearer.followsSales * sold,
+            endsWithDoor: now.door * open,
+            rentDue: now.rent * (all + leftBehind),
+            rentLost: now.rent * leftBehind,
+            left: now.perSale * sold - now.door * open - now.rent * all,
+          },
+        };
+      },
+    };
   }
 
   return {
@@ -626,50 +689,12 @@ export function beginOpenPlaces(kind: PlaceKind, finer = 1): OpenPlaces {
     losing: losingAfter(0),
     losingAfter,
     newPlaceCosts,
-    step({ customers, expected, price, dearer, setUp }) {
-      const now = termsOf(costs, price, dearer);
-      const { served, each } = openDoors(places, row, customers, now, near.now);
-      const later = openDoors(places, row, expected, now, near.later);
-      [near.now, near.later] = [each, later.each];
-      const overYears = paysOver(now, row.year);
-      const chances = chancesOf(row, each, later.each, now, overYears);
-      const enough = enoughFor(now, setUp, overYears);
-
-      const before = places;
-      const lease = sumOf(before, chances.lease);
-      const money = sumOf(before, chances.money);
-      const all = before.reduce((sum, one) => sum + one, 0);
-      const kept = all - lease - money - other * all;
-      // As many as close in normal times, and what closes the gap to as many as can live from the sales that are expected.
-      const gap = (expected / enough - later.served) / newSells / kind.buildMonths;
-      const opened = Math.max(0, rest.closed * all + gap);
-      places = before.map(
-        (count, k) =>
-          count * (1 - chances.lease[k]! - chances.money[k]! - other) * (1 - luckMoves) +
-          (kept * luckMoves + opened) * drawn[k]!,
-      );
-      leftBehind = leftBehind * (1 - leaseEnds) + money;
-
-      const open = sumOf(before, chances.door.part);
-      const sold = each * served;
-      return {
-        open: open / open0,
-        leased: all / open0,
-        eachSells: each,
-        enough,
-        couldSell: served,
-        closed: { lease: lease / open0, money: money / open0, other: (other * all) / open0 },
-        opened: opened / open0,
-        debtsFail: { closed: money, runOn: sumOf(before, chances.runOn) },
-        books: {
-          sales: price * sold,
-          followsSales: costs.followsSales * dearer.followsSales * sold,
-          endsWithDoor: now.door * open,
-          rentDue: now.rent * (all + leftBehind),
-          rentLost: now.rent * leftBehind,
-          left: now.perSale * sold - now.door * open - now.rent * all,
-        },
-      };
-    },
+    begin,
   };
+}
+
+/** The setup and one run from it, for whoever needs just one. */
+export function beginOpenPlaces(kind: PlaceKind, finer = 1): OpenPlaces {
+  const places = openPlacesOf(kind, finer);
+  return { ...places, ...places.begin() };
 }

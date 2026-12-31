@@ -5,6 +5,8 @@
 import { describe, expect, it } from 'vitest';
 import {
   beginOpenPlaces,
+  NoSuchPlaces,
+  openPlacesOf,
   type OpenPlacesNow,
   type PlaceKind,
   type PlacesNews,
@@ -73,8 +75,11 @@ const off = (a: number, b: number): number => Math.abs(a - b);
 const fits = (kind: PlaceKind): boolean => {
   try {
     return beginOpenPlaces(kind).spread > 0;
-  } catch {
-    return false;
+  } catch (error) {
+    if (error instanceof NoSuchPlaces) {
+      return false;
+    }
+    throw error;
   }
 };
 
@@ -122,6 +127,30 @@ describe('businesses that shut, close and open', () => {
         [works, fails] = fits(less(part)) ? [part, fails] : [works, part];
       }
       expect(beginOpenPlaces(less(works)).losing, seen).toBeGreaterThan(0.4);
+    }
+  });
+
+  // A country is set up once and run many times, so nothing of one run may stay for the next.
+  it('two runs from one setup, month by month in turns, give to the last bit what each gives alone', () => {
+    for (const { kind, seen, draw } of drawn(20)) {
+      const stories = [0, 1].map(() =>
+        Array.from({ length: 60 }, (): PlacesNews => {
+          const [customers, price] = [0.4 + 0.8 * draw(), 0.95 + 0.1 * draw()];
+          return { ...QUIET, customers, price, expected: 0.5 + 0.6 * draw(), setUp: price };
+        }),
+      );
+      const alone = stories.map(story => {
+        const places = beginOpenPlaces(kind);
+        return story.map(news => places.step(news));
+      });
+      const setup = openPlacesOf(kind);
+      const [first, second] = [setup.begin(), setup.begin()];
+      stories[0]!.forEach((news, m) => {
+        expect(first.step(news), seen).toEqual(alone[0]![m]);
+        expect(second.step(stories[1]![m]!), seen).toEqual(alone[1]![m]);
+      });
+      // Also a run that begins once others are over.
+      expect(setup.begin().step(stories[0]![0]!), seen).toEqual(alone[0]![0]);
     }
   });
 

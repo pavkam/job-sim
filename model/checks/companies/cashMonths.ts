@@ -2,6 +2,61 @@ import { check, type Check } from '../../kit/check';
 import * as from from '../../sources';
 
 export const cashMonths: readonly Check[] = [
+  check('second_source', 'no_second_source', 'researcher-2', '2026-12-31', 'No other survey found')
+    .own()
+    .of({ CAN: 'agri' }),
+  check(
+    'range',
+    'differs_explained',
+    'researcher-2',
+    '2026-12-31',
+    'The same kind in the United States, in 2022, where state aid was still in the bank. Another country, so not a proof',
+    from.censusSbps,
+  )
+    .own()
+    .with(['value', 'off', 'year'], {
+      CAN: {
+        mining: [1.44, 33, 2022],
+        retail: [1.23, -29, 2022],
+        logistics: [1.33, -30, 2022],
+        hotels: [1.87, -61, 2022],
+        food_service: [1.28, -44, 2022],
+        info_comms: [2.24, -40, 2022],
+        banking: [3.37, -66, 2022],
+        insurance: [1.98, -42, 2022],
+        real_estate: [2.47, -47, 2022],
+        education: [2.13, -52, 2022],
+        social_care: [1.95, -51, 2022],
+        arts_sport: [3.01, -44, 2022],
+      },
+    }),
+  check(
+    'range',
+    'agrees',
+    'researcher-2',
+    '2026-12-31',
+    'The same kind in the United States, in 2022, where state aid was still in the bank. Another country, so not a proof',
+    from.censusSbps,
+  )
+    .own()
+    .with(['value', 'off', 'year'], {
+      CAN: {
+        mfg_food: [1.38, -1.4, 2022],
+        mfg_light: [1.16, 17, 2022],
+        mfg_process: [1.43, -4.9, 2022],
+        mfg_metal: [1.48, -8.1, 2022],
+        mfg_elec_veh: [1.66, -18, 2022],
+        utilities: [1.41, -6.4, 2022],
+        construction: [1.17, 0.85, 2022],
+        wholesale: [1.52, -13, 2022],
+        transport: [0.948, -1.7, 2022],
+        legal_account: [1.79, -17, 2022],
+        prof_other: [1.79, -17, 2022],
+        admin_support: [1.25, -21, 2022],
+        health: [1.06, -9.9, 2022],
+        personal_household: [0.987, 2.3, 2022],
+      },
+    }),
   check(
     'second_source',
     'no_second_source',
@@ -76,4 +131,18 @@ export const cashMonths: readonly Check[] = [
   )
     .own()
     .with(['value', 'off', 'year'], { USA: { real_estate: [1.54, 60.1, 2015] } }),
+  check('second_source', 'no_second_source', 'researcher-2', '2026-12-31', 'Lent from one country')
+    .own()
+    .of({ WLD: 'agri' }),
+  check(
+    'second_source',
+    'no_second_source',
+    'researcher-2',
+    '2026-12-31',
+    'Both countries that we know are in it',
+  )
+    .own()
+    .of({
+      WLD: 'mining mfg_food mfg_light mfg_process mfg_metal mfg_elec_veh utilities construction wholesale retail transport logistics hotels food_service info_comms banking insurance real_estate legal_account prof_other admin_support education health social_care arts_sport personal_household',
+    }),
 ];

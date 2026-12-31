@@ -134,7 +134,7 @@ export const theftInsured = {
     from.bkaPks2024T07.at(
       'PKS 2024 Tabelle 07, Schadenssumme of keys 435*00 (burglary of homes) and ***100 (motor cars); over Eurostat GDP 2024 (4386940 m EUR)',
       2024,
-      'The value the police recorded as taken. Not all of it is insured and some cars are found again, so this is likely a high figure',
+      'The value the police recorded as taken. Not all of it is insured and some cars are found again. On the other hand, bicycles and things taken out of cars are often insured and not in it. So it may be too high or too low',
     ),
   ),
   DJI: listBkaPks2024T07.of(0.000098, 2024, { note: note.insuredTheftLosses11 }),

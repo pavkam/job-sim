@@ -91,6 +91,90 @@ const columns2 = [
   'arts_sport',
   'personal_household',
 ] as const;
+const columns3 = [
+  'agri',
+  'mining',
+  'mfg_food',
+  'mfg_light',
+  'mfg_process',
+  'mfg_metal',
+  'mfg_elec_veh',
+  'utilities',
+  'construction',
+  'wholesale',
+  'retail',
+  'transport',
+  'logistics',
+  'hotels',
+  'food_service',
+  'info_comms',
+  'banking',
+  'insurance',
+  'real_estate',
+  'legal_account',
+  'prof_other',
+  'admin_support',
+  'education',
+  'health',
+  'social_care',
+  'arts_sport',
+  'personal_household',
+] as const;
+const columns4 = [
+  'agri',
+  'mining',
+  'mfg_food',
+  'mfg_light',
+  'mfg_process',
+  'mfg_metal',
+  'mfg_elec_veh',
+  'utilities',
+  'construction',
+  'wholesale',
+  'retail',
+  'transport',
+  'logistics',
+  'hotels',
+  'food_service',
+  'info_comms',
+  'insurance',
+  'real_estate',
+  'legal_account',
+  'prof_other',
+  'admin_support',
+  'education',
+  'health',
+  'arts_sport',
+  'personal_household',
+] as const;
+const columns5 = [
+  'agri',
+  'mining',
+  'mfg_food',
+  'mfg_light',
+  'mfg_process',
+  'mfg_metal',
+  'mfg_elec_veh',
+  'utilities',
+  'construction',
+  'wholesale',
+  'retail',
+  'transport',
+  'logistics',
+  'hotels',
+  'food_service',
+  'info_comms',
+  'insurance',
+  'real_estate',
+  'legal_account',
+  'prof_other',
+  'admin_support',
+  'education',
+  'health',
+  'social_care',
+  'arts_sport',
+  'personal_household',
+] as const;
 
 export const wholeWorld: World = {
   name: 'World',
@@ -663,11 +747,11 @@ export const wholeWorld: World = {
       ),
     ),
     officesEmpty: estimated(
-      share(0.104729),
+      share(0.1055),
       method.worldWeightedMean,
       from.shillingVacancy1992.at(
-        'mean of 215 countries weighted by gdp (1 of them published, the rest our estimates)',
-        2025,
+        'mean of 180 countries weighted by gdp (3 of them published, the rest our estimates)',
+        2026,
         'The world as the weighted average of the countries in this project',
       ),
     ),
@@ -954,14 +1038,14 @@ export const wholeWorld: World = {
     soldAbroad: estimated(
       share(
         row(INDUSTRIES)([
-          0.13644, 0.26841, 0.24778, 0.31445, 0.34219, 0.39454, 0.38733, 0.013896, 0.0019147,
+          0.13644, 0.24441, 0.24778, 0.31445, 0.34219, 0.39454, 0.38733, 0.013896, 0.0019147,
           0.18262, 0.18262, 0.28617, 0.19119, 0.1396, 0.1396, 0.17702, 0.082368, 0.082368, 0.015217,
           0.19829, 0.19829, 0.19829, 0.0027519, 0.018244, 0.0056659, 0.0056659, 0.091648, 0.020706,
         ]),
       ),
       method.fillMedian,
       from.ourFill.at(
-        words('Median of ', { mining: '82', rest: '83' }, ' countries: all countries'),
+        words('Median of ', { mining: '77', rest: '83' }, ' countries: all countries'),
         2022,
         note.sectorExportShare,
       ),
@@ -1323,6 +1407,386 @@ export const wholeWorld: World = {
         '0.597 x 0.2400 / (1 - 0.2400); the first is the median of 93 countries',
         2025,
         note.newCapitalTax4,
+      ),
+    ),
+    employersClose: estimated(
+      share(
+        row(columns3)([
+          0.0945, 0.0563, 0.0618, 0.0642, 0.0475, 0.0496, 0.0506, 0.0586, 0.0794, 0.0656, 0.0766,
+          0.0787, 0.0796, 0.0641, 0.0929, 0.0861, 0.0786, 0.0365, 0.0883, 0.0629, 0.0817, 0.0877,
+          0.0806, 0.0602, 0.0617, 0.0877, 0.0855,
+        ]),
+      ),
+      method.lentClosing,
+      from.oursLent.at(
+        words('Middle of ', {
+          agri: '2 countries: CAN NZL',
+          mining:
+            '31 countries: AUT BGR BRA CAN CZE DEU DNK ESP EST FIN FRA GBR GRC HRV HUN IRL ITA KOR LTU LVA MKD NLD NOR NZL POL PRT ROU SVK SWE TUR USA',
+          mfg_food:
+            '36 countries: AUT BEL BGR BRA CHE CYP CZE DEU DNK ESP EST FIN FRA GBR GRC HRV HUN IRL ISL ISR ITA LTU LUX LVA MKD MLT NLD NOR POL PRT ROU SVK SVN SWE TUR USA',
+          mfg_light:
+            '34 countries: AUT BEL BGR BRA CYP CZE DEU DNK ESP EST FIN FRA GBR GRC HRV HUN IRL ISL ITA LTU LUX LVA MKD MLT NLD NOR POL PRT ROU SVK SVN SWE TUR USA',
+          mfg_process:
+            '32 countries: AUT BEL BGR BRA CYP CZE DEU DNK ESP EST FIN FRA GBR GRC HRV HUN ISL ITA LTU LVA MKD MLT NLD NOR POL PRT ROU SVK SVN SWE TUR USA',
+          mfg_elec_veh:
+            '31 countries: AUT BEL BGR BRA CYP CZE DEU DNK ESP EST FIN FRA GBR HRV HUN ISR ITA LTU LVA MKD NLD NOR NZL POL PRT ROU SVK SVN SWE TUR USA',
+          utilities:
+            '35 countries: AUT BEL BGR BRA CAN CYP CZE DEU DNK ESP EST FIN FRA GBR GRC HRV HUN IRL ISR ITA KOR LTU LVA MKD NLD NOR NZL POL PRT ROU SVK SVN SWE TUR USA',
+          'construction info_comms real_estate admin_support education arts_sport':
+            '39 countries: AUT BEL BGR BRA CAN CHE CYP CZE DEU DNK ESP EST FIN FRA GBR GRC HRV HUN IRL ISL ISR ITA KOR LTU LUX LVA MKD MLT NLD NOR NZL POL PRT ROU SVK SVN SWE TUR USA',
+          'transport banking':
+            '36 countries: AUT BEL BGR BRA CHE CYP CZE DEU DNK ESP EST FIN FRA GBR GRC HRV HUN IRL ISL ITA LTU LUX LVA MKD MLT NLD NOR NZL POL PRT ROU SVK SVN SWE TUR USA',
+          insurance: '15 countries: BEL BRA CHE DEU DNK ESP FRA GBR IRL ITA LUX NLD NOR SWE USA',
+          social_care:
+            '36 countries: AUT BEL BGR BRA CHE CYP CZE DEU DNK ESP EST FIN FRA GBR GRC HRV HUN IRL ISL ISR ITA LTU LUX LVA MLT NLD NOR NZL POL PRT ROU SVK SVN SWE TUR USA',
+          personal_household:
+            '35 countries: AUT BEL BGR CHE CYP CZE DEU DNK ESP EST FIN FRA GBR GRC HRV HUN IRL ISL ITA LTU LUX LVA MKD MLT NLD NOR NZL POL PRT ROU SVK SVN SWE TUR USA',
+          rest: '37 countries: AUT BEL BGR BRA CHE CYP CZE DEU DNK ESP EST FIN FRA GBR GRC HRV HUN IRL ISL ISR ITA LTU LUX LVA MKD MLT NLD NOR NZL POL PRT ROU SVK SVN SWE TUR USA',
+        }),
+        2023,
+        {
+          agri: 'Only CAN 0.0688 and NZL 0.12, so it is very weak. Both are rich',
+          mining:
+            'Eight in ten of these countries lie between 0.0204 and 0.0956. Nearly all of them are rich, and none is poor',
+          mfg_food:
+            'Eight in ten of these countries lie between 0.0306 and 0.092. Nearly all of them are rich, and none is poor',
+          mfg_light:
+            'Eight in ten of these countries lie between 0.0199 and 0.101. Nearly all of them are rich, and none is poor',
+          mfg_process:
+            'Eight in ten of these countries lie between 0.021 and 0.08. Nearly all of them are rich, and none is poor',
+          mfg_metal:
+            'Eight in ten of these countries lie between 0.0301 and 0.0887. Nearly all of them are rich, and none is poor',
+          mfg_elec_veh:
+            'Eight in ten of these countries lie between 0.0211 and 0.0825. Nearly all of them are rich, and none is poor',
+          utilities:
+            'Eight in ten of these countries lie between 0.0336 and 0.0938. Nearly all of them are rich, and none is poor',
+          construction:
+            'Eight in ten of these countries lie between 0.0467 and 0.144. Nearly all of them are rich, and none is poor',
+          wholesale:
+            'Eight in ten of these countries lie between 0.0337 and 0.0877. Nearly all of them are rich, and none is poor',
+          retail:
+            'Eight in ten of these countries lie between 0.0377 and 0.105. Nearly all of them are rich, and none is poor',
+          transport:
+            'Eight in ten of these countries lie between 0.0492 and 0.125. Nearly all of them are rich, and none is poor',
+          logistics:
+            'Eight in ten of these countries lie between 0.0496 and 0.129. Nearly all of them are rich, and none is poor',
+          hotels:
+            'Eight in ten of these countries lie between 0.0278 and 0.0903. Nearly all of them are rich, and none is poor',
+          food_service:
+            'Eight in ten of these countries lie between 0.0624 and 0.142. Nearly all of them are rich, and none is poor',
+          info_comms:
+            'Eight in ten of these countries lie between 0.0354 and 0.117. Nearly all of them are rich, and none is poor',
+          banking:
+            'Eight in ten of these countries lie between 0.0424 and 0.143. Nearly all of them are rich, and none is poor',
+          insurance:
+            'Eight in ten of these countries lie between 0.0165 and 0.0679. Nearly all of them are rich, and none is poor',
+          real_estate:
+            'Eight in ten of these countries lie between 0.0356 and 0.132. Nearly all of them are rich, and none is poor',
+          legal_account:
+            'Eight in ten of these countries lie between 0.0282 and 0.0958. Nearly all of them are rich, and none is poor',
+          prof_other:
+            'Eight in ten of these countries lie between 0.0384 and 0.132. Nearly all of them are rich, and none is poor',
+          admin_support:
+            'Eight in ten of these countries lie between 0.0469 and 0.134. Nearly all of them are rich, and none is poor',
+          education:
+            'Eight in ten of these countries lie between 0.0407 and 0.144. Nearly all of them are rich, and none is poor',
+          health:
+            'Eight in ten of these countries lie between 0.0196 and 0.0894. Nearly all of them are rich, and none is poor',
+          social_care:
+            'Eight in ten of these countries lie between 0.0277 and 0.115. Nearly all of them are rich, and none is poor',
+          arts_sport:
+            'Eight in ten of these countries lie between 0.0498 and 0.146. Nearly all of them are rich, and none is poor',
+          personal_household:
+            'Eight in ten of these countries lie between 0.0313 and 0.158. Nearly all of them are rich, and none is poor',
+        },
+      ),
+    ),
+    closingsForMoney: estimated(
+      share(
+        row(columns3)([
+          0.5, 0.5, 0.54, 0.54, 0.54, 0.54, 0.54, 0.5, 0.42, 0.45, 0.56, 0.5, 0.5, 0.67, 0.67, 0.62,
+          0.27, 0.27, 0.38, 0.35, 0.35, 0.46, 0.54, 0.28, 0.28, 0.57, 0.5,
+        ]),
+      ),
+      method.lentAmerican,
+      from.censusAbs2017.at(
+        words('The ', {
+          'agri mining utilities':
+            'kind in the middle of 24 in the United States, which has no number for this one',
+          rest: 'number of the United States',
+        }),
+        2017,
+        words(
+          '',
+          {
+            'agri mining utilities': 'One',
+            construction: 'In the United States it could be anything from 0.18 to 0.62. One',
+            wholesale: 'In the United States it could be anything from 0.23 to 0.63. One',
+            retail: 'In the United States it could be anything from 0.28 to 0.67. One',
+            'transport logistics':
+              'In the United States it could be anything from 0.28 to 0.65.. One',
+            'hotels food_service':
+              'In the United States it could be anything from 0.30 to 0.79.. One',
+            info_comms: 'In the United States it could be anything from 0.31 to 0.79. One',
+            'banking insurance':
+              'In the United States it could be anything from 0.10 to 0.53.. One',
+            real_estate: 'In the United States it could be anything from 0.15 to 0.63. One',
+            'legal_account prof_other':
+              'In the United States it could be anything from 0.17 to 0.63.. One',
+            admin_support: 'In the United States it could be anything from 0.24 to 0.68. One',
+            education: 'In the United States it could be anything from 0.24 to 0.74. One',
+            'health social_care':
+              'In the United States it could be anything from 0.13 to 0.51.. One',
+            arts_sport: 'In the United States it could be anything from 0.26 to 0.77. One',
+            personal_household: 'In the United States it could be anything from 0.24 to 0.63. One',
+            rest: 'In the United States it could be anything from 0.28 to 0.64.. One',
+          },
+          ' country speaks for all. In poorer countries a loss was named for 41 of 100 closings',
+        ),
+      ),
+    ),
+    cashMonths: estimated(
+      months(
+        row(columns3)([
+          1.56, 1.68, 1.37, 1.26, 1.4, 1.42, 1.51, 1.36, 1.17, 1.42, 1.05, 0.94, 1.13, 1.29, 1,
+          1.79, 2.26, 1.56, 1.9, 1.64, 1.64, 1.12, 1.57, 1.01, 1.45, 2.34, 0.998,
+        ]),
+      ),
+      method.lentCash,
+      from.oursLent.at(
+        {
+          agri: 'Canada (1.56, 2020), the only country with a number',
+          mining: 'Middle of the United States (1.44, 2022) and Canada (1.92, 2020)',
+          mfg_food: 'Middle of the United States (1.38, 2022) and Canada (1.36, 2020)',
+          mfg_light: 'Middle of the United States (1.16, 2022) and Canada (1.36, 2020)',
+          mfg_process: 'Middle of the United States (1.43, 2022) and Canada (1.36, 2020)',
+          mfg_metal: 'Middle of the United States (1.48, 2022) and Canada (1.36, 2020)',
+          mfg_elec_veh: 'Middle of the United States (1.66, 2022) and Canada (1.36, 2020)',
+          utilities: 'Middle of the United States (1.41, 2022) and Canada (1.32, 2020)',
+          construction: 'Middle of the United States (1.17, 2022) and Canada (1.18, 2020)',
+          wholesale: 'Middle of the United States (1.52, 2022) and Canada (1.32, 2020)',
+          retail: 'Middle of the United States (1.23, 2022) and Canada (0.869, 2020)',
+          transport: 'Middle of the United States (0.948, 2022) and Canada (0.932, 2020)',
+          logistics: 'Middle of the United States (1.33, 2022) and Canada (0.932, 2020)',
+          hotels: 'Middle of the United States (1.87, 2022) and Canada (0.72, 2020)',
+          food_service: 'Middle of the United States (1.28, 2022) and Canada (0.72, 2020)',
+          info_comms: 'Middle of the United States (2.24, 2022) and Canada (1.34, 2020)',
+          banking: 'Middle of the United States (3.37, 2022) and Canada (1.15, 2020)',
+          insurance: 'Middle of the United States (1.98, 2022) and Canada (1.15, 2020)',
+          real_estate: 'Middle of the United States (2.47, 2022) and Canada (1.32, 2020)',
+          admin_support: 'Middle of the United States (1.25, 2022) and Canada (0.986, 2020)',
+          education: 'Middle of the United States (2.13, 2022) and Canada (1.02, 2020)',
+          health: 'Middle of the United States (1.06, 2022) and Canada (0.955, 2020)',
+          social_care: 'Middle of the United States (1.95, 2022) and Canada (0.955, 2020)',
+          arts_sport: 'Middle of the United States (3.01, 2022) and Canada (1.68, 2020)',
+          personal_household: 'Middle of the United States (0.987, 2022) and Canada (1.01, 2020)',
+          rest: 'Middle of the United States (1.79, 2022) and Canada (1.49, 2020)',
+        },
+        2022,
+        words(
+          'Lent from ',
+          { agri: 'one rich country.', rest: 'two rich countries.' },
+          ' Where banks lend less, companies may need more cash or have less of it',
+        ),
+      ),
+    ),
+    leaseYears: estimated(
+      years(
+        row(columns3)([
+          2.9, 4.2, 4.2, 4.2, 4.2, 4.2, 4.2, 4.7, 3.7, 4.7, 5.7, 4.2, 4.2, 5, 5, 5.1, 6.1, 6.1, 5.1,
+          3.7, 3.7, 3.9, 4.7, 4.8, 4.8, 4.4, 5,
+        ]),
+      ),
+      method.lentLease,
+      from.statcanLeases.at(
+        words('Table 33-10-0817-01, Average length of lease, in years, ', {
+          agri: 'NAICS 11',
+          mining: 'NAICS 21',
+          'utilities education': 'all industries',
+          construction: 'NAICS 23',
+          wholesale: 'NAICS 41',
+          retail: 'NAICS 44-45',
+          'transport logistics': 'NAICS 48-49',
+          'hotels food_service': 'NAICS 72',
+          info_comms: 'NAICS 51',
+          'banking insurance': 'NAICS 52',
+          real_estate: 'NAICS 53',
+          'legal_account prof_other': 'NAICS 54',
+          admin_support: 'NAICS 56',
+          'health social_care': 'NAICS 62',
+          arts_sport: 'NAICS 71',
+          personal_household: 'NAICS 81',
+          rest: 'NAICS 31-33',
+        }),
+        2024,
+        words(
+          'Canada stands in. ',
+          {
+            agri: 'In Canada itself 71.1% of leases were signed for less than five years and 4.7%',
+            mining:
+              'In Canada itself 62.2% of leases were signed for less than five years and 8.8%',
+            'utilities education':
+              'It has no number for this kind, so we take all kinds together. In Canada itself 47.2% of leases were signed for less than five years and 13.6%',
+            construction:
+              'In Canada itself 59.2% of leases were signed for less than five years and 8.4%',
+            wholesale:
+              'In Canada itself 38.3% of leases were signed for less than five years and 10.3%',
+            retail:
+              'In Canada itself 37.7% of leases were signed for less than five years and 21.3%',
+            'transport logistics':
+              'In Canada itself 47.4% of leases were signed for less than five years and 8.1%',
+            'hotels food_service':
+              'In Canada itself 37.3% of leases were signed for less than five years and 16.5%',
+            info_comms:
+              'In Canada itself 45% of leases were signed for less than five years and 20.8%',
+            'banking insurance':
+              'In Canada itself 29% of leases were signed for less than five years and 24.8%',
+            real_estate:
+              'In Canada itself 43.9% of leases were signed for less than five years and 17.3%',
+            'legal_account prof_other':
+              'In Canada itself 59% of leases were signed for less than five years and 9.1%',
+            admin_support:
+              'In Canada itself 57.2% of leases were signed for less than five years and 9.7%',
+            'health social_care':
+              'In Canada itself 43.6% of leases were signed for less than five years and 15.5%',
+            arts_sport:
+              'In Canada itself 42.7% of leases were signed for less than five years and 10.4%',
+            personal_household:
+              'In Canada itself 52.3% of leases were signed for less than five years and 12.3%',
+            rest: 'In Canada itself 46% of leases were signed for less than five years and 7.3%',
+          },
+          ' for ten or more. For another country one to ten years at signing are possible, which is our own guess',
+        ),
+      ),
+    ),
+    leaseYearsLeft: estimated(
+      years(
+        row(columns3)([
+          1.5, 1.9, 2.4, 2.4, 2.4, 2.4, 2.4, 2.4, 1.9, 2.3, 2.6, 2.6, 2.6, 2.7, 2.7, 2.3, 3.5, 3.5,
+          3.2, 2.1, 2.1, 1.9, 2.4, 2.5, 2.5, 2.4, 2.8,
+        ]),
+      ),
+      method.lentLease,
+      from.statcanLeases.at(
+        words('Table 33-10-0817-01, Average length remaining on lease, in years, ', {
+          agri: 'NAICS 11',
+          mining: 'NAICS 21',
+          'utilities education': 'all industries',
+          construction: 'NAICS 23',
+          wholesale: 'NAICS 41',
+          retail: 'NAICS 44-45',
+          'transport logistics': 'NAICS 48-49',
+          'hotels food_service': 'NAICS 72',
+          info_comms: 'NAICS 51',
+          'banking insurance': 'NAICS 52',
+          real_estate: 'NAICS 53',
+          'legal_account prof_other': 'NAICS 54',
+          admin_support: 'NAICS 56',
+          'health social_care': 'NAICS 62',
+          arts_sport: 'NAICS 71',
+          personal_household: 'NAICS 81',
+          rest: 'NAICS 31-33',
+        }),
+        2024,
+        words(
+          'Canada stands in. ',
+          {
+            agri: 'In Canada itself 71.1% of leases were signed for less than five years and 4.7%',
+            mining:
+              'In Canada itself 62.2% of leases were signed for less than five years and 8.8%',
+            'utilities education':
+              'It has no number for this kind, so we take all kinds together. In Canada itself 47.2% of leases were signed for less than five years and 13.6%',
+            construction:
+              'In Canada itself 59.2% of leases were signed for less than five years and 8.4%',
+            wholesale:
+              'In Canada itself 38.3% of leases were signed for less than five years and 10.3%',
+            retail:
+              'In Canada itself 37.7% of leases were signed for less than five years and 21.3%',
+            'transport logistics':
+              'In Canada itself 47.4% of leases were signed for less than five years and 8.1%',
+            'hotels food_service':
+              'In Canada itself 37.3% of leases were signed for less than five years and 16.5%',
+            info_comms:
+              'In Canada itself 45% of leases were signed for less than five years and 20.8%',
+            'banking insurance':
+              'In Canada itself 29% of leases were signed for less than five years and 24.8%',
+            real_estate:
+              'In Canada itself 43.9% of leases were signed for less than five years and 17.3%',
+            'legal_account prof_other':
+              'In Canada itself 59% of leases were signed for less than five years and 9.1%',
+            admin_support:
+              'In Canada itself 57.2% of leases were signed for less than five years and 9.7%',
+            'health social_care':
+              'In Canada itself 43.6% of leases were signed for less than five years and 15.5%',
+            arts_sport:
+              'In Canada itself 42.7% of leases were signed for less than five years and 10.4%',
+            personal_household:
+              'In Canada itself 52.3% of leases were signed for less than five years and 12.3%',
+            rest: 'In Canada itself 46% of leases were signed for less than five years and 7.3%',
+          },
+          ' for ten or more. For another country half a year to five years is possible, which is our own guess',
+        ),
+      ),
+    ),
+    costRent: joined(
+      estimated(
+        share(
+          row(columns4)([
+            0.0545, 0.0117, 0.0116, 0.0166, 0.00768, 0.0117, 0.0064, 0.00868, 0.0161, 0.0085,
+            0.0191, 0.045, 0.0355, 0.0456, 0.0654, 0.0204, 0.00514, 0.0722, 0.0315, 0.0227, 0.0214,
+            0.0576, 0.026, 0.0584, 0.0599,
+          ]),
+        ),
+        method.lentAmerican,
+        from.irsCorporations.at(
+          {
+            hotels:
+              'Middle of three American numbers: companies 0.105, people who own a hotel alone 0.0456, national accounts 0.01349',
+            rest: 'The number of the United States',
+          },
+          2023,
+          {
+            hotels:
+              'Not the number of American companies: many of them rent the building from a company of the same owner, to pay less tax',
+            rest: 'One country speaks for all. Large companies weigh more, and small ones pay more of their sales',
+          },
+        ),
+      ),
+      estimated(
+        share({ social_care: 0.089 }),
+        method.lentAmerican,
+        from.oecdNasuUse.at(
+          'National accounts of the United States: what the kind buys from real estate, as a part of what it makes',
+          2023,
+          'The tax table puts care homes together with hospitals. The national accounts count fees of agents too, so it may be too high. For clinics it is 0.0694 there and 0.026 in the tax table',
+        ),
+      ),
+    ),
+    costInterest: estimated(
+      share(
+        row(columns5)([
+          0.0196, 0.0185, 0.0287, 0.0219, 0.0284, 0.0185, 0.0517, 0.0551, 0.00546, 0.00748, 0.00711,
+          0.0192, 0.0115, 0.0547, 0.0124, 0.0359, 0.0162, 0.19, 0.00817, 0.0157, 0.0198, 0.0116,
+          0.00763, 0.00763, 0.0165, 0.0137,
+        ]),
+      ),
+      method.lentAmerican,
+      from.irsCorporations.at(
+        words(
+          'The number of ',
+          { social_care: 'clinics and doctors in the', rest: 'the' },
+          ' United States',
+        ),
+        2023,
+        words(
+          '',
+          {
+            social_care: 'The tax table puts care homes together with hospitals. One',
+            rest: 'One',
+          },
+          ' country speaks for all. Where loans cost more, companies pay more on each, but they also borrow less',
+        ),
       ),
     ),
   },

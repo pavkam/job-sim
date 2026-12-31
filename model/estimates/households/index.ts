@@ -1,6 +1,7 @@
 export { becomesShortOfMoney } from './becomesShortOfMoney';
 export { eatOutCheaply } from './eatOutCheaply';
 export { holds } from './holds';
+export { homeLoansRateByLaw } from './homeLoansRateByLaw';
 export { homeLoansSetAnew } from './homeLoansSetAnew';
 export { homes } from './homes';
 export { income } from './income';
@@ -11,6 +12,7 @@ export { mortgages } from './mortgages';
 export { mortgagesUnpaid } from './mortgagesUnpaid';
 export { otherDebt } from './otherDebt';
 export { otherEarner } from './otherEarner';
+export { otherLoansRateByLaw } from './otherLoansRateByLaw';
 export { owns } from './owns';
 export { payTaxes } from './payTaxes';
 export { povertyLine } from './povertyLine';

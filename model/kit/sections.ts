@@ -252,6 +252,10 @@ export interface Households {
   readonly homeLoansWithMovingRate?: Known<'share'>;
   /** Part of the home loans with a rate that stays which gets a new rate within a year. */
   readonly homeLoansSetAnew?: Known<'share'>;
+  /** Part of all home loans owed whose rate the law or a program of the state sets. No number means that none was found. */
+  readonly homeLoansRateByLaw?: Known<'share'>;
+  /** The same for all else that people owe. */
+  readonly otherLoansRateByLaw?: Known<'share'>;
   /** Households with less in cash, deposits, shares and bonds than a month of their own income. */
   readonly shortOfMoney?: Known<'share'>;
   /** Part of all home loans that these households owe. */
@@ -447,6 +451,8 @@ export interface Companies {
   readonly bankLoansWithMovingRate?: Known<'share'>;
   /** Part of the loans of companies with a rate that stays which gets a new rate within a year. */
   readonly bankLoansSetAnew?: Known<'share'>;
+  /** Part of the loans of companies whose rate the law or a program of the state sets. No number means that none was found. */
+  readonly bankLoansRateByLaw?: Known<'share'>;
   /** What companies pay a year on new bank loans. */
   readonly loanRate: Known<'share'>;
   /** Cash and deposits of companies outside finance, as a share of GDP. */
@@ -527,6 +533,10 @@ export interface Companies {
   readonly cashOverQuarter?: Known<'share', Partial<By<Industry>>>;
   /** How many months of all its costs the cash of the middle small company of this kind covers. Not read yet. */
   readonly cashMonths?: Known<'months', Partial<By<Industry>>>;
+  /** For how many years a business with staff of this kind is bound to its rooms when it signs a lease. Less than the whole lease where the law lets it leave sooner for free. Not read yet. */
+  readonly leaseYears?: Known<'years', Partial<By<Industry>>>;
+  /** How many years are left on the lease of a business with staff of this kind, on average. Not read yet. */
+  readonly leaseYearsLeft?: Known<'years', Partial<By<Industry>>>;
   /** Of the businesses of this kind without employees, the share that takes in less than 25,000 dollars a year. Not read yet. */
   readonly ownBusinessSmall?: Known<'share', Partial<By<Industry>>>;
   /** What the middle business of this kind without employees takes in a year, before any costs. Not read yet. */

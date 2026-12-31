@@ -22,14 +22,14 @@ The group *care* is split into four, by [the occupations](../../data/taxonomy/oc
 The other seven groups stay on the screen. Inside, a group is cut in two where it holds work of two levels of schooling: shop assistants and cleaners, builders and labourers, managers of a restaurant and of a bank. Two things say who can move where:
 
 - **Schooling:** the four levels of the international list of occupations (ISCO-08). Down or level at once. Up only after the time that the training takes. The levels are coarse: by them a cleaner can't be a carer at once, though in life some can.
-- *Where it lives:* a kind of work is a group and a level, worked out from the first digit of the ISCO code of [the occupations](../../data/taxonomy/occupations.csv). Facts by occupation add up to it. What is published only by group is shared out by the people in it. That makes about 16 kinds in place of 8 groups, behind the switch only, and the time of a run is measured before anything is built on it (the architect's ruling).
-- **A closed door:** some work needs a licence, whatever else somebody has learned. An engineer has the schooling of a nurse and may not nurse. Which occupations are closed, and for how many years, has to be a fact. The levels don't say it.
+- *Where it lives:* a kind of work is a group and a level, worked out from the first digit of the ISCO code of [the occupations](../../data/taxonomy/occupations.csv). Facts by occupation add up to it. What is published only by group is shared out by the people in it. That makes [16 kinds](../../src/engine/model/kindsOfWork.ts) in place of 8 groups. Pay by occupation says only how the pay of a group is spread over its kinds, since it may come from another survey. They are used behind the switch only, and the time of a run is measured before anything is built on it (the architect's ruling).
+- **A closed door:** some work needs a licence, whatever else somebody has learned. An engineer has the schooling of a nurse and may not nurse. Which occupations are closed, and for how many years, has to be a fact. The levels don't say it. Hardly any kind is closed as a whole: in Germany 97% of the people in teaching, nursing and medicine are in closed work, in France 32%, because France doesn't list its teachers. So a kind has an *open part*, and who comes from elsewhere can only start there. No threshold is needed.
 
 ## The rule
 
 Everything is a share of the pay of that kind at the start, after prices. $k$ is a kind of work.
 
-**1. What people have without this job.** Benefits $b$ by the law of the country, and the worth of their time $z$. And the chance $f$ a month to find a job, with the pay $v$ that it brings. If a job ends with the chance $s$ a month and $r$ is the return people ask for a month, that is worth
+**1. What people have without this job.** Benefits $b$ by the law of the country, and the worth of their time $z$. $z$ is a part $\zeta$ of what a job pays beyond benefits, $z = \zeta\,(1-b)$: otherwise nobody would work where benefits are high, and they do. And the chance $f$ a month to find a job, with the pay $v$ that it brings. If a job ends with the chance $s$ a month and $r$ is the return people ask for a month, that is worth
 
 $$
 x_k = \frac{(b+z)(r+s) + f_k\,v_k}{r+s+f_k}
@@ -59,7 +59,7 @@ Both go on the table. Neither needs `pay_adjust_months`.
 **6. What stops pay.**
 
 - **The law's minimum** ends the bargain for those below it, not for the average. Where it lies above what a place earns, nobody is hired there, and [the place goes](workplaces.md). With pay spread as in `pay_spread_within` ($\sigma$), a mean $w$ and a minimum $F$, the average that is paid is $F\,\Phi(a) + w\,\Phi(\sigma - a)$ with $a = \ln(F/w)/\sigma + \sigma/2$.
-- **The state** sets the pay in the part of a kind that it employs or buys (`sector_state_share`, by where that kind works). There more hands don't lower pay. They fill empty places sooner. In the United States this fact misses care: the accounts count what public insurance pays as bought by households, so it says 0.1% where the state pays for much more. When the state must save, it does so by [its own rule](state-answers.md), with fewer places or lower pay.
+- **The state** sets the pay of the people that it employs. There more hands don't lower pay. They fill empty places sooner. Where it only pays the bill, as public insurance does in the United States, the company sets the pay of its carers. A crowd lowers it there too, and the company keeps the difference until the state lowers its price. When the state must save, it does so by [its own rule](state-answers.md), with fewer places or lower pay.
 - **Agreements** of unions and employers (`agreement_coverage`) are left out and named: we don't know how they answer.
 
 **Who pays whom.** What new workers get less stays with the business that hires them, the same dollar. What it does with it, a lower price or a higher profit, is for [the price of each kind of business](#what-is-not-here).
@@ -135,11 +135,12 @@ The order is right: what one can start soon falls, what needs training doesn't. 
 | Fact | Do we have it |
 | --- | --- |
 | People and pay by occupation, benefits, months of benefits, chance to find a job, minimum pay, spread of pay | yes |
-| The part of a kind whose pay the state sets | in the United States not for care (see above) |
+| The part of a kind that the state employs | only for all work together (`public_sector_share`), by kind it is asked for (1359) |
 | Profit after the cost of capital, by kind of business | [capital cost](../research/capital_cost.md), to be worked out by kind of work |
-| Which occupations are closed by law, and years of training | **no** |
-| Cost of hiring somebody, in months of pay | **no** |
-| What free time is worth to people out of work, $z$ | open, a behaviour number with a range. From 0 to 0.4 the slope goes from −0.12 to −0.09 |
+| Which occupations are closed by law, and years of training | [read](../research/closed_work.md) for 34 countries (`training_years_by_law`). A course of less than a month closes nothing. What nobody has listed counts as open, so the open part is the most that it can be: teachers in France and the United States |
+| Cost of hiring somebody, in months of pay | 3.6 for trained work, 0.7 for what is learned on the spot ([the two effects](../../model/effects/hiringCosts.ts)), both with [wide ranges](../research/closed_work.md) |
+| What free time is worth to people out of work, $\zeta$ | open, a behaviour number with a range. From 0 to two thirds the slope goes from −0.12 to −0.09 |
+| Hours by kind of work, and whom the minimum reaches | **no** (1360). The minimum is for a full week, pay by occupation for the hours people work. In 37 of the 117 countries with all other facts it lies above what a whole kind of work earns, so the rule [can't be set up](../../src/engine/model/payOfWorkOf.ts) there |
 
 ## Proofs it must pass
 
@@ -156,6 +157,8 @@ The order is right: what one can start soon falls, what needs training doesn't. 
 11. **PK11** Two kinds that are alike in everything move alike, and one kind cut in two gives the same as before.
 12. **PK12** After a slump nobody runs there and back from kind to kind, and what people find doesn't hang on what they believed before.
 13. **PK13** After a slump that ends pay moves less from decade to decade.
+14. **PK14** A kind that is open in part takes people as an open and a closed kind side by side do.
+15. **PK15** In a normal year as many come to each kind as leave it, however much of it is closed.
 
 All of them hold for the [function alone](../../src/engine/model/payOfWork.ts), in up to 200 drawn markets. It isn't tied into a run. The [trial](../../scripts/docs/pay_by_kind_trial.mjs) was written apart from it and goes by last month's chances. The two are within 0.13 points of each other in twelve cases.
 

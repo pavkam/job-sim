@@ -19,8 +19,6 @@ const MORE: Readonly<Record<string, string>> = {
  * what is usual elsewhere.
  */
 const ONLY: Readonly<Record<string, string>> = { 'sector_export_share mining': oecdTiva.id };
-/** A little out of date: five of the countries they were made from have trade records by now. */
-const OLD = new Set(['sector_export_share mining']);
 const FROM_OTHERS = new Set([fillMedian.id, highestOfSimilar.id]);
 /** A few were scaled a little afterwards, such as shares that have to add up to 1. */
 const NEAR = 0.02;
@@ -60,14 +58,10 @@ const off = [...kinds].flatMap(([kind, rows]) => {
       const again = median(d.map(({ v }) => v)) ?? NaN;
       return Math.abs(is - again) <= Math.max(ROUNDED, NEAR * Math.abs(is))
         ? []
-        : [{ kind, words: `${iso3!} ${kind}: ${is}, but ${again} from ${d.length} of ${label}` }];
+        : [`${iso3!} ${kind}: ${is}, but ${again} from ${d.length} of ${label}`];
     });
 });
 
 test('every filled gap is the median of the countries that it names', () => {
-  expect(off.filter(({ kind }) => !OLD.has(kind)).map(({ words }) => words)).toEqual([]);
-});
-
-test('what is listed as out of date still is', () => {
-  expect([...OLD].filter(kind => !off.some(one => one.kind === kind))).toEqual([]);
+  expect(off).toEqual([]);
 });

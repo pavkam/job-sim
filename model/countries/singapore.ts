@@ -406,7 +406,14 @@ export const singapore = countryModel({
     capitalForRisk: by.banks.capitalForRisk.of(0.1695, 2019),
     badLoans: by.banks.badLoans.of(0.01306422233, 2019),
     officeLoans: estimatedBy(method.officeLoansFromBankCredit),
-    officesEmpty: estimatedBy(method.officeVacancyNatural),
+    officesEmpty: measured(
+      share(0.1),
+      from.uraRelease2026Q3.at(
+        'Release of the 3rd quarter 2026, stock and vacancy of office space: 10.0% at the end of the quarter',
+        2026,
+        'All offices on the island. It was 11.0% three months before',
+      ),
+    ),
     countryOwesBanksAbroad: by.banks.countryOwesBanksAbroad.of(767_700_000_000, 2025, {
       at: 'WS_LBS_D_PUB, 2025-Q4, stocks, claims, loans and deposits (G), all reporting countries (5A), counterparty SG',
     }),

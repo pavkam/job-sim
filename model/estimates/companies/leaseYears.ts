@@ -1,0 +1,160 @@
+/** For how many years a business with staff of this kind is bound to its rooms when it signs a lease. Less than the whole lease where the law lets it leave sooner for free. */
+import { estimated, words, years } from '../../kit/number';
+import { row } from '../../kit/table';
+import * as method from '../../methods';
+import * as from from '../../sources';
+import type { ByCountry } from '../../kit/estimate';
+
+const columns = [
+  'mfg_food',
+  'mfg_light',
+  'mfg_process',
+  'mfg_metal',
+  'mfg_elec_veh',
+  'construction',
+  'wholesale',
+  'retail',
+  'transport',
+  'logistics',
+  'hotels',
+  'food_service',
+  'info_comms',
+  'banking',
+  'insurance',
+  'real_estate',
+  'legal_account',
+  'prof_other',
+  'admin_support',
+  'education',
+  'health',
+  'social_care',
+  'arts_sport',
+  'personal_household',
+] as const;
+const columns2 = [
+  'mfg_food',
+  'mfg_light',
+  'mfg_process',
+  'mfg_metal',
+  'mfg_elec_veh',
+  'transport',
+  'logistics',
+  'hotels',
+  'food_service',
+  'banking',
+  'insurance',
+  'legal_account',
+  'prof_other',
+  'health',
+  'social_care',
+] as const;
+const columns3 = [
+  'mfg_food',
+  'mfg_light',
+  'mfg_process',
+  'mfg_metal',
+  'mfg_elec_veh',
+  'construction',
+  'wholesale',
+  'retail',
+  'transport',
+  'logistics',
+  'hotels',
+  'food_service',
+  'info_comms',
+  'banking',
+  'insurance',
+  'real_estate',
+  'admin_support',
+  'arts_sport',
+  'personal_household',
+] as const;
+const columns4 = [
+  'mfg_food',
+  'mfg_light',
+  'mfg_process',
+  'mfg_metal',
+  'mfg_elec_veh',
+  'construction',
+  'wholesale',
+  'retail',
+  'transport',
+  'logistics',
+  'hotels',
+  'food_service',
+  'info_comms',
+  'banking',
+  'insurance',
+  'real_estate',
+  'legal_account',
+  'prof_other',
+  'admin_support',
+  'arts_sport',
+  'personal_household',
+] as const;
+
+export const leaseYears = {
+  ARG: estimated(
+    years(row(columns)([3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3])),
+    method.leaseByLaw,
+    from.argCivilCode.at(
+      'Civil and Commercial Code, articles 1198 and 1221',
+      2026,
+      'Holds where the contract names no other time. A tenant may leave at any time for a tenth of the rent that is still to come',
+    ),
+  ),
+  CAN: estimated(
+    years(row(columns2)([4.2, 4.2, 4.2, 4.2, 4.2, 4.2, 4.2, 5, 5, 6.1, 6.1, 3.7, 3.7, 4.8, 4.8])),
+    method.leaseOfSector,
+    from.statcanLeases.at(
+      words('Table 33-10-0817-01, Average length of lease, in years, NAICS ', {
+        'transport logistics': '48-49, letter of quality C',
+        'hotels food_service': '72, letter of quality B',
+        'banking insurance': '52, letter of quality B',
+        'legal_account prof_other': '54, letter of quality B',
+        'health social_care': '62, letter of quality B',
+        rest: '31-33, letter of quality B',
+      }),
+      2024,
+      words(
+        '',
+        {
+          'transport logistics': '47.4% of leases were signed for less than five years and 8.1%',
+          'hotels food_service': '37.3% of leases were signed for less than five years and 16.5%',
+          'banking insurance': '29% of leases were signed for less than five years and 24.8%',
+          'legal_account prof_other': '59% of leases were signed for less than five years and 9.1%',
+          'health social_care': '43.6% of leases were signed for less than five years and 15.5%',
+          rest: '46% of leases were signed for less than five years and 7.3%',
+        },
+        ' for ten or more. The survey has one number for the whole sector, which we use for each kind in it',
+      ),
+    ),
+  ),
+  FRA: estimated(
+    years(row(columns3)([3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3])),
+    method.leaseByLaw,
+    from.fraLeasePage.at(
+      'Locataire: the tenant may end the lease after 3, 6 or 9 years',
+      2026,
+      'A lease is signed for nine years, and the tenant may leave every three. Where both sides agree otherwise, as for some offices, it is longer',
+    ),
+  ),
+  ITA: estimated(
+    years(row(columns4)([6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 9, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6])),
+    method.leaseByLaw,
+    from.itaLeaseLaw.at(
+      'Law 392 of 1978, article 27',
+      2026,
+      'The shortest that the law allows. A tenant with serious reasons may leave at any time with six months of notice, and the contract may allow it without a reason',
+    ),
+  ),
+  NLD: estimated(
+    years({ retail: 5, hotels: 5, food_service: 5 }),
+    method.leaseByLaw,
+    from.nldLeasePage.at(
+      'Middenstandsbedrijfsruimte: the first period is 5 years, and neither side may end it before',
+      2026,
+      'Shops, restaurants and hotels. They may also agree on two years or less',
+    ),
+  ),
+} satisfies ByCountry;

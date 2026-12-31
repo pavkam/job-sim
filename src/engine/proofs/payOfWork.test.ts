@@ -26,7 +26,7 @@ interface World {
   readonly jobs: readonly number[];
   readonly kinds: readonly KindOfWork[];
   readonly level: readonly number[];
-  readonly closed: readonly boolean[];
+  readonly open: readonly number[];
   readonly find: number;
   readonly ends: number;
   readonly asked: number;
@@ -38,7 +38,7 @@ interface World {
   readonly draw: () => number;
 }
 
-/** Drawn markets for work. The first kind is open to all, the last is closed, and those between are as drawn. */
+/** Drawn markets for work. The first kind is open to all, the last is closed, and those between are open, closed or both in parts. */
 function drawn(count: number, change: Partial<World> = {}): World[] {
   const draw = random(SEED);
   const between = (low: number, high: number): number => low + draw() * (high - low);
@@ -50,7 +50,9 @@ function drawn(count: number, change: Partial<World> = {}): World[] {
       jobs: each.map(() => between(1, 20)),
       kinds: each.map(() => ({ above: between(0.03, 0.7), stateSets: 0 })),
       level: each.map(h => (h === 0 ? 1 : 1 + Math.floor(draw() * 4))),
-      closed: each.map(h => h === size - 1 || (h > 0 && draw() < 0.2)),
+      open: each.map(h =>
+        h === size - 1 ? 0 : h === 0 ? 1 : Math.min(1, Math.max(0, (draw() - 0.2) / 0.3)),
+      ),
       find: between(0.05, 0.45),
       ends: between(0.005, 0.04),
       asked: between(0.001, 0.01),
@@ -64,9 +66,6 @@ function drawn(count: number, change: Partial<World> = {}): World[] {
     };
   });
 }
-
-const canDo = ({ jobs, level, closed }: World): boolean[][] =>
-  jobs.map((_, k) => jobs.map((__, h) => k === h || (!closed[h]! && level[h]! <= level[k]!)));
 
 interface Month {
   readonly offered: readonly number[];
@@ -93,7 +92,7 @@ function market(
 ): Month[] {
   const { jobs: jobs0, kinds, find, ends } = world;
   const each = jobs0.map((_, k) => k);
-  const looks = beginWhoLooksWhere({ ...world, canDo: canDo(world) });
+  const looks = beginWhoLooksWhere(world);
   const usual = looks(each.map(() => 1));
   const setup: PaySetup = { ...world, finds: usual.map(row => row.map(part => part * find)) };
   const pay = beginPayOfWork(setup);
@@ -135,7 +134,7 @@ function market(
   });
 }
 /** A part of all jobs of every kind that isn't closed goes. */
-const crowd = ({ closed }: World, part: number): number[] => closed.map(shut => (shut ? 0 : part));
+const crowd = ({ open }: World, part: number): number[] => open.map(one => (one > 0 ? part : 0));
 
 describe('pay for each kind of work', () => {
   // Identity.
@@ -202,7 +201,7 @@ describe('pay for each kind of work', () => {
   it('PK12 what people find this month does not hang on what they believed before', () => {
     for (const world of drawn(200)) {
       const { jobs, ends, find, draw } = world;
-      const looks = beginWhoLooksWhere({ ...world, canDo: canDo(world) });
+      const looks = beginWhoLooksWhere(world);
       const usual = looks(jobs.map(() => 1)).map(row => row.map(part => part * find));
       const pay = beginPayOfWork({ ...world, finds: usual });
       const month = () => ({
@@ -223,11 +222,55 @@ describe('pay for each kind of work', () => {
     }
   });
 
+  // Identity: people look by how many work there. No work is closed in parts for one person, so a kind that is open in part is an open and
+  // a closed kind side by side.
+  it('PK14 a kind that is open in part takes and loses people as an open and a closed kind do together', () => {
+    for (const world of drawn(200)) {
+      const { jobs, open, level, draw } = world;
+      const worth = jobs.map(() => 0.8 + 0.4 * draw());
+      const part = open[1]!;
+      const cut = (all: readonly number[], first: number, second: number): number[] => [
+        all[0]!,
+        first,
+        ...all.slice(2),
+        second,
+      ];
+      const own = jobs[1]!;
+      const whole = beginWhoLooksWhere(world)(worth);
+      const apart = beginWhoLooksWhere({
+        ...world,
+        jobs: cut(jobs, part * own, (1 - part) * own),
+        level: cut(level, level[1]!, level[1]!),
+        open: cut(open, 1, 0),
+      })(cut(worth, worth[1]!, worth[1]!));
+      jobs.forEach((_, h) => {
+        if (h === 1) {
+          return;
+        }
+        // Nobody can come into the closed half, and as many into the open one as into both together.
+        expect(apart[h]!.at(-1), world.seen).toBe(0);
+        expect(off(apart[h]![1]!, whole[h]![1]!), world.seen).toBeLessThan(1e-12);
+      });
+    }
+  });
+
+  // Accounting: at the start as many leave each kind for others as come to it.
+  it('PK15 in a normal year as many come to each kind as leave it, however much of it is closed', () => {
+    for (const world of drawn(200)) {
+      const { jobs } = world;
+      const looks = beginWhoLooksWhere(world)(jobs.map(() => 1));
+      jobs.forEach((people, k) => {
+        const came = sum(jobs.map((others, h) => others * looks[h]![k]!));
+        expect(off(came, people), world.seen).toBeLessThan(1e-9);
+      });
+    }
+  });
+
   // Theory: who finds work less easily has less without the job, so asks for less.
   it('PK2 smaller chances to find work never raise what a new job is offered', () => {
     for (const world of drawn(100)) {
       const { draw } = world;
-      const looks = beginWhoLooksWhere({ ...world, canDo: canDo(world) })(world.jobs.map(() => 1));
+      const looks = beginWhoLooksWhere(world)(world.jobs.map(() => 1));
       const finds = looks.map(row => row.map(part => part * world.find));
       const pay = beginPayOfWork({ ...world, finds });
       const fewer = finds.map(row => row.map(one => one * (0.2 + 0.8 * draw())));
@@ -272,14 +315,14 @@ describe('pay for each kind of work', () => {
       const size = world.jobs.length;
       // Kind 1 loses jobs. Kind 0 is open to all, the last is closed, and nobody else can leave for it.
       const level = world.level.map((one, k) => (k === 1 ? 2 : one));
-      const closed = world.closed.map((one, k) => (k === 1 ? false : one));
+      const open = world.open.map((one, k) => (k === 1 ? 1 : one));
       const lost = world.jobs.map((_, k) => (k === 1 ? 0.3 : 0));
-      const last = market({ ...world, level, closed }, lost, 48).at(-1)!;
+      const last = market({ ...world, level, open }, lost, 48).at(-1)!;
       expect(last.offered[0], world.seen).toBeLessThan(1);
       expect(off(last.offered[size - 1]!, 1), world.seen).toBeLessThan(1e-9);
       expect(off(last.jobs[size - 1]! / world.jobs[size - 1]!, 1), world.seen).toBeLessThan(1e-9);
       // With nobody able to change, only the kind that lost jobs pays less.
-      const apart = { ...world, level, closed: world.closed.map(() => true) };
+      const apart = { ...world, level, open: world.open.map(() => 0) };
       market(apart, lost, 48)
         .at(-1)!
         .offered.forEach((pay, k) => {
@@ -389,7 +432,7 @@ describe('pay for each kind of work', () => {
         jobs: twice(world.jobs, one => one / 2),
         kinds: twice(world.kinds),
         level: twice(world.level),
-        closed: twice(world.closed),
+        open: twice(world.open),
       };
       const whole = market(world, crowd(world, 0.2), 60);
       const halves = market(cut, crowd(cut, 0.2), 60);

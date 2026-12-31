@@ -9,7 +9,8 @@ import { curl } from './lib/download.mjs';
 
 const RAW = 'data/raw/running_loans';
 const OUT = 'economy_running_loans_brazil.csv';
-const today = new Date().toISOString().slice(0, 10);
+/** The day the files were fetched. It changes when they are fetched again, not when this runs again. */
+const today = '2026-12-30';
 mkdirSync(RAW, { recursive: true });
 const percent = (v) => (v * 100).toFixed(1) + '%';
 const facts = [];
@@ -39,6 +40,11 @@ const ADVANCE = 'Adiantamento sobre contratos de câmbio';
 /** The part in foreign money of all loans of the banks (IMF, financial soundness indicators, 2025), loans abroad included. */
 const ALL_BANKS = 0.1203;
 const brazil = { PF: { owed: 0, abroad: 0, advance: 0, follow: 0, reference: 0, rest: 0, soon: 0, year: 0 }, PJ: { owed: 0, abroad: 0, advance: 0, follow: 0, reference: 0, rest: 0, soon: 0, year: 0 } };
+/** Lent for a purpose that the law or a program of the state sets, such as homes, farms or the state's development bank. */
+const SET_PURPOSE = 'Com destinação específica';
+const HOMES = 'Financiamentos imobiliários';
+/** Reais lent at home, and of them at a rate that the law or a program sets. */
+const lent = { homes: { owed: 0, byLaw: 0, fixed: 0, reference: 0 }, other: { owed: 0, byLaw: 0, fixed: 0, reference: 0 }, companies: { owed: 0, byLaw: 0, fixed: 0, reference: 0 } };
 let names;
 for await (const line of createInterface({ input: spawn('unzip', ['-p', zip, 'scrdata_' + MONTH + '.csv']).stdout })) {
   if (!names) {
@@ -53,14 +59,24 @@ for await (const line of createInterface({ input: spawn('unzip', ['-p', zip, 'sc
   const sum = brazil[cell('cliente')];
   const owed = amount(cell('carteira_ativa'));
   sum.owed += owed;
+  const forHomes = cell('modalidade').trim() === HOMES;
+  const kind = lent[cell('cliente') === 'PJ' ? 'companies' : forHomes ? 'homes' : 'other'];
   if (cell('indexador') === 'Flutuantes') {
     sum.follow += owed;
+    kind.owed += owed;
     continue;
   }
   if (TRADE.has(cell('modalidade').trim())) {
     sum.abroad += owed;
     sum.advance += cell('submodalidade').trim() === ADVANCE ? owed : 0;
     continue;
+  }
+  kind.owed += owed;
+  // Home loans of people outside the state's scheme are tied to the same reference rate.
+  if (cell('origem').trim() === SET_PURPOSE || (kind === lent.homes && cell('indexador') === 'Pós-fixado')) {
+    kind.byLaw += owed;
+    kind.fixed += cell('indexador') === 'Prefixado' ? owed : 0;
+    kind.reference += cell('indexador') === 'Pós-fixado' ? owed : 0;
   }
   if (cell('indexador') === 'Pós-fixado') {
     sum.reference += owed;
@@ -91,6 +107,16 @@ for (const [who, name, moving, anew, else_] of [
     note: 'It can’t be less than what is due within a year, ' + percent(b.year / b.rest) + ', and not more than four times what is due within 90 days, ' + percent(Math.min(1, (4 * b.soon) / b.rest)) + '. No other publisher has it',
   });
 }
+for (const [name, indicator, note] of [
+  ['homes', 'home_loans_rate_by_law', 'They pay the reference rate TR, which follows from a formula in the law, and a margin fixed in the contract. A few follow prices'],
+  ['other', 'other_household_loans_rate_by_law', 'Mostly loans to farmers, at a fixed rate that the National Monetary Council sets each year for new loans'],
+  ['companies', 'company_loans_rate_by_law', 'Loans of the state’s development bank, for farms, homes and exports. Those with a set purpose that follow the rate of the bank aren’t in it'],
+]) {
+  const { owed, byLaw, fixed, reference } = lent[name];
+  add('BRA', indicator, byLaw / owed, 'bcb_scr_data', 'scrdata_' + MONTH + '.csv, cliente ' + (name === 'companies' ? 'PJ' : 'PF') + (name === 'homes' ? ', modalidade ' + HOMES : ''), 'estimated', 'm_loans_rate_by_law', note + '. Of all these loans ' + percent(reference / owed) + ' pay such a reference rate and ' + percent(fixed / owed) + ' stay fixed until they are repaid', {
+    note: 'The register says for which purpose a loan is, not who set its rate. No other publisher has the part of what is owed',
+  });
+}
 const firms = brazil.PJ;
 add('BRA', 'loans_in_foreign_currency_by_borrower', firms.abroad / firms.owed, 'bcb_scr_data', 'scrdata_' + MONTH + '.csv, cliente PJ, modalidade Financiamentos à exportação and à importação, all but indexador Flutuantes, over all, carteira_ativa', 'estimated', 'm_loans_foreign_money_trade', 'The register doesn’t name the currency. We count loans for exports and imports that aren’t tied to a rate of Brazil', {
   check: 'second_source',
@@ -109,8 +135,12 @@ writeTable('data/sources/' + OUT, ['source_id', 'title', 'publisher', 'url', 'ac
 ]);
 writeTable('data/methods/' + OUT, ['method_id', 'title', 'explanation', 'formula', 'inputs'], [
   { method_id: 'm_loans_moving_rate_contract', title: 'Which part of running loans follows the bank’s rate, by contract', explanation: 'The central bank keeps a register of single loans, which says for each what its rate is tied to. We add up the loans that are tied to the rate of the central bank, or to the rate between banks for a day, which stays next to it. We divide them by all loans in the money of the country.\n\nLoans tied to another rate aren’t counted. Loans made for less than a year aren’t added either, unlike in the euro area: the register shows when a loan is due but not for how long it was made. They are in the part that gets a new rate soon.', formula: 'follow = loans tied to the bank’s rate / loans in home money', inputs: 'household_loans_moving_rate|company_loans_moving_rate' },
+  { method_id: 'm_loans_rate_by_law', title: 'Which part of running loans has a rate that the law or a program sets', explanation: 'Some states decide what a loan may cost: loans for homes, for farms or from a state bank. Such a rate hardly moves when the central bank moves its own, or it moves by a rule of its own.\n\nThe register of Brazil marks every loan that is made for a purpose set by law or by a program. We add up those that aren’t tied to the rate of the central bank, and the home loans tied to the reference rate TR. We divide by all loans of that kind in the money of the country.\n\nThe TR follows from a formula (National Monetary Council, Resolution 4,624, article 6). From a market rate for a month, T, it takes (1 + T) / (a + b x T) - 1, and never less than zero. The law lists a and b for five ranges of T. So it is zero while the central bank’s rate is below about 8% a year, and about 2% a year when that rate is at 14 or 17%.', formula: 'by law = loans for a set purpose that don’t follow the bank / all loans of that kind in home money', inputs: 'home_loans_rate_by_law|other_household_loans_rate_by_law|company_loans_rate_by_law' },
   { method_id: 'm_loans_foreign_money_trade', title: 'Loans of companies in foreign money, from a register that doesn’t name the currency', explanation: 'The register of Brazil says what a loan is for and what its rate is tied to, but not in which currency it is. Companies there borrow foreign money mostly to export or import. So we count loans for exports and imports, less those tied to the rate of the central bank or between banks at home, because these are in reais. We divide by all loans of companies.\n\nIt is a guess: some of these loans may be in reais, and some others in foreign money.', formula: 'in foreign money = loans for trade abroad not tied to a rate at home / all loans of companies', inputs: 'loans_in_foreign_currency_by_borrower' },
   { method_id: 'm_loans_set_anew_due', title: 'Which part of the other loans gets a new rate in a year, by when they are due', explanation: 'A loan that is paid back is mostly replaced by a new one at the rate of the day. So what comes due tells how fast new rates reach what is owed. We calculate which part of today’s loans is left after a year, and then the equal part that has to get a new rate each month to leave just that. Twelve of these are the yearly part.\n\nWhere a register shows how much is due within a year, we take that. Where only the average time that is left is known, we take the loans to be repaid in equal parts. Such a loan has a third of its whole time left on average.\n\nThis is a guess of ours, since nobody publishes what is really lent again.', formula: 'set anew = 12 x (1 - left^(1/12)); left = 1 - due within a year / owed, or (1 - 12 / (3 x months left))^2', inputs: 'household_loans_set_anew|company_loans_set_anew' },
+]);
+writeTable('data/formulas/' + OUT, ['method_id', 'formula_tex', 'where', 'numbers_tex', 'values'], [
+  { method_id: 'm_loans_rate_by_law', formula_tex: String.raw`f = \dfrac{S - V + H}{L}`, where: 'f: part whose rate the law or a program sets [home_loans_rate_by_law] | S: loans for a set purpose | V: of these, loans tied to the rate of the central bank | H: other home loans tied to the reference rate | L: all loans of that kind in home money', numbers_tex: '', values: '' },
 ]);
 for (const f of facts) {
   console.log(f.iso3, f.indicator, f.value, f.note);

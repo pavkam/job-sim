@@ -272,6 +272,28 @@ export const TERMS: readonly Terms[] = [
     note: 'We added up one month into four parts, for Brazil alone. The database itself isn’t in this app, and no figure for another country is made from it.',
   },
   {
+    id: 'hk',
+    name: 'Open data of the government of Hong Kong (DATA.GOV.HK)',
+    publisher: /, DATA\.GOV\.HK$/,
+    licence: 'DATA.GOV.HK Terms and Conditions of Use',
+    url: 'https://data.gov.hk/en/terms-and-conditions',
+    asks: 'Anyone may copy and pass on the data for free, also for commercial purposes, when the source is named and it is said that the data belong to the government and the office that gave them. Who uses them answers for claims that arise from that use.',
+    credit:
+      'Rating and Valuation Department of Hong Kong, by DATA.GOV.HK. The rights in the data are those of the government of Hong Kong and of that department.',
+    note: 'One figure: how many offices stand empty there.',
+  },
+  {
+    id: 'statcan',
+    name: 'Statistics Canada',
+    publisher: /^Statistics Canada$/,
+    licence: 'Statistics Canada Open Licence',
+    url: 'https://www.statcan.gc.ca/en/reference/licence',
+    asks: `${ANY_USE} Its name, logo and the symbols of the government may not be used to promote anything.`,
+    credit:
+      'Adapted from Statistics Canada, the name of the table, its date. This does not constitute an endorsement by Statistics Canada of this product.',
+    changed: CHANGED,
+  },
+  {
     id: 'us',
     name: 'Offices of the United States',
     publisher: /^U\.S\./,

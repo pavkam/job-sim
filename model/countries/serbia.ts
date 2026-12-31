@@ -478,7 +478,7 @@ export const serbia = countryModel({
     soldToHouseholds: estimatedBy(method.fillMedian),
     soldToTheState: table.industries.soldToTheState.SRB,
     soldAsInvestment: table.industries.soldAsInvestment.SRB,
-    soldAbroad: estimatedBy(method.fillMedian),
+    soldAbroad: estimatedBy(method.fillMedian, method.miningExportShare),
     groups: estimatedBy(method.groupBySector),
     buildsFor: withRest(
       by.industries.buildsFor.of({ business: 0.387, state: 0.357 }, 2023),

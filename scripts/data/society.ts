@@ -424,7 +424,8 @@ async function banksOfficesCrime(): Promise<void> {
   chk('USA', 'office_vacancy', 'second_source', 'differs_explained', 'Moody\'s national figure for Q2 2025, a quarter earlier and with its own count of buildings', 'credaily_moodys_2025', '0.206', String(Math.round(((0.225 - 0.206) / 0.206) * 1000) / 10));
   const normal = round((NATURAL_VACANCY.low + NATURAL_VACANCY.high) / 2, 4);
   for (const iso of countryInfo.keys()) {
-    if (iso === 'USA' || iso === 'WLD') { continue; }
+    // Singapore and Hong Kong have figures of their own (empty_offices.mjs).
+    if (['USA', 'WLD', 'SGP', 'HKG'].includes(iso)) { continue; }
     facts.push({ iso3: iso, indicator: 'office_vacancy', category: '', value: normal, unit: 'share', year: '1992', source_id: 'shilling_vacancy_1992', locator: 'Shilling, Sirmans and Corgel, Journal of Urban Economics 31, pp. 140-143: mean natural vacancy rates from 3.91% to 8.59%; we take the middle', quality: 'estimated', method_id: 'office_vacancy_natural', note: 'What is normal for a market at rest, from US cities in the 1980s. It says nothing about how many offices stand empty here today' });
     chk(iso, 'office_vacancy', 'range', 'agrees', 'inside the range of the study, 3.9% to 8.6%; no second source');
   }
@@ -438,7 +439,7 @@ async function banksOfficesCrime(): Promise<void> {
   const gdpWords = '; over Eurostat GDP 2024 (' + String(Math.round(deGdp)) + ' m EUR)';
   facts.push({ iso3: 'DEU', indicator: 'business_crime_cost', category: '', value: firms, unit: 'share_of_gdp', year: '2024', source_id: 'bka_pks_2024_t07', locator: 'PKS 2024 Tabelle 07, Schadenssumme of keys *10*00, *15*00, *25*00 and *45*00' + gdpWords, quality: 'estimated', method_id: 'business_crime_from_police', note: 'Only theft from business premises that the police recorded. Fraud and theft that nobody reports are not in it, so this is a low figure' });
   chk('DEU', 'business_crime_cost', 'source_reread', 'no_second_source', 'the four sums read again in the table');
-  facts.push({ iso3: 'DEU', indicator: 'insured_theft_losses', category: '', value: insured, unit: 'share_of_gdp', year: '2024', source_id: 'bka_pks_2024_t07', locator: 'PKS 2024 Tabelle 07, Schadenssumme of keys 435*00 (burglary of homes) and ***100 (motor cars)' + gdpWords, quality: 'estimated', method_id: 'insured_theft_from_police', note: 'The value the police recorded as taken. Not all of it is insured and some cars are found again, so this is likely a high figure' });
+  facts.push({ iso3: 'DEU', indicator: 'insured_theft_losses', category: '', value: insured, unit: 'share_of_gdp', year: '2024', source_id: 'bka_pks_2024_t07', locator: 'PKS 2024 Tabelle 07, Schadenssumme of keys 435*00 (burglary of homes) and ***100 (motor cars)' + gdpWords, quality: 'estimated', method_id: 'insured_theft_from_police', note: 'The value the police recorded as taken. Not all of it is insured and some cars are found again. On the other hand, bicycles and things taken out of cars are often insured and not in it. So it may be too high or too low' });
   chk('DEU', 'insured_theft_losses', 'source_reread', 'no_second_source', 'the two sums read again in the table');
   const theft = new Map(facts.filter((f) => f.indicator === 'theft_rate').map((f) => [f.iso3, f.value]));
   const deTheft = theft.get('DEU');

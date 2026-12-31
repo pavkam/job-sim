@@ -172,4 +172,39 @@ export const costRent: readonly Check[] = [
   )
     .own()
     .with(['value', 'off', 'year', 'compared'], { USA: { retail: [0.0951, -30.1, 2024, 0.0664] } }),
+  check('second_source', 'no_second_source', 'researcher-2', '2026-12-31', 'Lent from one country')
+    .own()
+    .of({
+      WLD: 'agri mining mfg_food mfg_light mfg_process mfg_metal mfg_elec_veh utilities construction wholesale retail transport logistics info_comms insurance real_estate prof_other admin_support education health social_care arts_sport personal_household',
+    }),
+  check(
+    'second_source',
+    'agrees',
+    'researcher-2',
+    '2026-12-31',
+    'Canada: rent of rooms and machines as a part of all running costs, not of sales. Accommodation services',
+    from.statcanServiceCosts,
+  )
+    .own()
+    .with(['value', 'off', 'year'], { WLD: { hotels: [0.039, 17, 2025] } }),
+  check(
+    'second_source',
+    'agrees',
+    'researcher-2',
+    '2026-12-31',
+    'Canada: rent of rooms and machines as a part of all running costs, not of sales. Food services and drinking places',
+    from.statcanServiceCosts,
+  )
+    .own()
+    .with(['value', 'off', 'year'], { WLD: { food_service: [0.081, -19, 2024] } }),
+  check(
+    'second_source',
+    'differs_explained',
+    'researcher-2',
+    '2026-12-31',
+    'Canada: rent of rooms and machines as a part of all running costs, not of sales. Accounting, tax preparation, bookkeeping and payroll services',
+    from.statcanServiceCosts,
+  )
+    .own()
+    .with(['value', 'off', 'year'], { WLD: { legal_account: [0.043, -27, 2025] } }),
 ];

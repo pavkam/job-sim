@@ -20,6 +20,23 @@ IMF Fiscal Monitor, April 2026, Tables A23 and A24: the average term to maturity
 
 What it can't say: only securities are counted, not loans. Low-income countries are not in the IMF tables. Their debt is mostly long concessional loans, so the median of richer neighbours probably makes it fall due too soon there. One year's average also hides how much falls due in each year.
 
+**Held against what falls due within a year** (`scripts/data/debt_due.mjs`). The model renews one part in that many years each year: with 7.1 years, 14% of Germany's debt. The ECB publishes for 22 countries which part of all state debt really falls due within a year (end of 2025), and the World Bank's Quarterly Public Sector Debt lets us work it out from securities and loans for 22 (last quarter with all parts). Of these 44 looks, 18 are within a quarter of our years and 26 are not.
+
+| Falls due within a year | By our years | ECB | World Bank |
+| --- | --- | --- | --- |
+| Portugal | 13% | 27% | |
+| Austria | 8% | 15% | |
+| Italy | 14% | 19% | 13% |
+| Germany | 14% | 18% | 16% |
+| Spain | 13% | 14% | |
+| Sweden | 27% | 28% | 31% |
+| Poland | 19% | 10% | |
+| Czechia | 31% | 12% | |
+| Brazil | 19% | | 26% |
+| Peru | 8% | | 2% |
+
+So a change of rates reaches Portugal's or Austria's budget faster in the first year than the model says, and Poland's or Czechia's more slowly. Two reasons are possible and we can't tell them apart: the IMF's years are of securities only, while states also owe loans and savings certificates, and an average doesn't say how the dates are spread. No number was changed for it. The part that falls due would be the better number for the first year where it is published. Of the countries whose years are our estimate, Rwanda, Honduras and Costa Rica have much less falling due than estimated (6%, 7% and 5% against 14%), Mauritius more (27% against 13%). Korea and Bangladesh are left out: the securities and loans they report are less than 60% of their public debt.
+
 ## How much of the debt pays the rate of the day (`state_debt_floating`)
 Made by `scripts/data/state_floating.mjs`. Four countries, each from its own debt office or central bank, 2026:
 

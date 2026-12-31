@@ -1,9 +1,10 @@
 import { countryModel } from '../kit/country';
 import { estimatedBy, withRest } from '../kit/estimate';
-import { joined, words } from '../kit/number';
+import { joined, measured, share, words } from '../kit/number';
 import * as method from '../methods';
 import * as note from '../notes';
 import * as by from '../series';
+import * as from from '../sources';
 import * as table from '../tables';
 import { normalTaxation } from '../taxation/normal';
 import { worldSupply } from '../work/supply';
@@ -257,7 +258,14 @@ export const hongKong = countryModel({
     capitalForRisk: by.banks.capitalForRisk.of(0.2069, 2020),
     badLoans: by.banks.badLoans.of(0.01555783653, 2025),
     officeLoans: estimatedBy(method.officeLoansFromBankCredit),
-    officesEmpty: estimatedBy(method.officeVacancyNatural),
+    officesEmpty: measured(
+      share(0.1761),
+      from.hkRvdOffices.at(
+        'Private offices, vacancy at year end by grade and stock at year end by grade, 2025: 2,385,700 of 13,545,400 square metres',
+        2025,
+        'Private offices of all grades',
+      ),
+    ),
     countryOwesBanksAbroad: by.banks.countryOwesBanksAbroad.of(750_700_000_000, 2025, {
       at: 'WS_LBS_D_PUB, 2025-Q4, stocks, claims, loans and deposits (G), all reporting countries (5A), counterparty HK',
     }),

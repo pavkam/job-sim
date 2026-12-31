@@ -1,6 +1,6 @@
 import { countryModel } from '../kit/country';
 import { estimatedBy, withRest } from '../kit/estimate';
-import { joined, measured, ofGdp, share, words } from '../kit/number';
+import { joined, measured, ofGdp, share, words, years } from '../kit/number';
 import * as method from '../methods';
 import { floatingCurrency } from '../money/currency';
 import * as note from '../notes';
@@ -666,6 +666,103 @@ export const canada = countryModel({
           ),
         },
       ),
+    ),
+    cashMonths: estimatedBy(method.cashMonthsCanada),
+    leaseYears: withRest(
+      measured(
+        years({
+          agri: 2.9,
+          mining: 4.2,
+          construction: 3.7,
+          wholesale: 4.7,
+          retail: 5.7,
+          info_comms: 5.1,
+          real_estate: 5.1,
+          admin_support: 3.9,
+          arts_sport: 4.4,
+          personal_household: 5,
+        }),
+        from.statcanLeases.at(
+          words('Table 33-10-0817-01, Average length of lease, in years, NAICS ', {
+            agri: '11, letter of quality C',
+            mining: '21, letter of quality C',
+            construction: '23, letter of quality C',
+            wholesale: '41, letter of quality B',
+            retail: '44-45, letter of quality B',
+            info_comms: '51, letter of quality C',
+            real_estate: '53, letter of quality C',
+            admin_support: '56, letter of quality B',
+            arts_sport: '71, letter of quality B',
+            personal_household: '81, letter of quality D',
+          }),
+          2024,
+          words(
+            '',
+            {
+              agri: '71.1% of leases were signed for less than five years and 4.7%',
+              mining: '62.2% of leases were signed for less than five years and 8.8%',
+              construction: '59.2% of leases were signed for less than five years and 8.4%',
+              wholesale: '38.3% of leases were signed for less than five years and 10.3%',
+              retail: '37.7% of leases were signed for less than five years and 21.3%',
+              info_comms: '45% of leases were signed for less than five years and 20.8%',
+              real_estate: '43.9% of leases were signed for less than five years and 17.3%',
+              admin_support: '57.2% of leases were signed for less than five years and 9.7%',
+              arts_sport: '42.7% of leases were signed for less than five years and 10.4%',
+              personal_household: '52.3% of leases were signed for less than five years and 12.3%',
+            },
+            ' for ten or more',
+          ),
+        ),
+      ),
+      estimatedBy(method.leaseOfSector),
+    ),
+    leaseYearsLeft: withRest(
+      measured(
+        years({
+          agri: 1.5,
+          mining: 1.9,
+          construction: 1.9,
+          wholesale: 2.3,
+          retail: 2.6,
+          info_comms: 2.3,
+          real_estate: 3.2,
+          admin_support: 1.9,
+          arts_sport: 2.4,
+          personal_household: 2.8,
+        }),
+        from.statcanLeases.at(
+          words('Table 33-10-0817-01, Average length remaining on lease, in years, NAICS ', {
+            agri: '11, letter of quality C',
+            mining: '21, letter of quality C',
+            construction: '23, letter of quality C',
+            wholesale: '41, letter of quality B',
+            retail: '44-45, letter of quality B',
+            info_comms: '51, letter of quality C',
+            real_estate: '53, letter of quality D',
+            admin_support: '56, letter of quality C',
+            arts_sport: '71, letter of quality C',
+            personal_household: '81, letter of quality D',
+          }),
+          2024,
+          words(
+            '',
+            {
+              agri: '71.1% of leases were signed for less than five years and 4.7%',
+              mining: '62.2% of leases were signed for less than five years and 8.8%',
+              construction: '59.2% of leases were signed for less than five years and 8.4%',
+              wholesale: '38.3% of leases were signed for less than five years and 10.3%',
+              retail: '37.7% of leases were signed for less than five years and 21.3%',
+              info_comms: '45% of leases were signed for less than five years and 20.8%',
+              real_estate: '43.9% of leases were signed for less than five years and 17.3%',
+              admin_support: '57.2% of leases were signed for less than five years and 9.7%',
+              arts_sport: '42.7% of leases were signed for less than five years and 10.4%',
+              personal_household: '52.3% of leases were signed for less than five years and 12.3%',
+            },
+            ' for ten or more',
+          ),
+        ),
+      ),
+      estimatedBy(method.leaseOfSector),
     ),
   },
 

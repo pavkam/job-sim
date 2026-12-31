@@ -13,18 +13,29 @@ export const officesEmpty: readonly Check[] = [
       'whole',
   }),
   check(
-    'recalculated',
+    'total',
     'agrees',
-    'developer-2',
-    '2026-12-29',
-    'Worked out again from the words of the method by someone who did not enter it',
-  ).with(['value', 'off'], { TWN: [0.093, 0], WLD: [0.127307, 0] }),
+    'researcher-1',
+    '2026-12-30',
+    'Empty over all offices gives the 17.6% that the same table prints',
+  )
+    .own()
+    .of({ HKG: 'whole' }),
   check(
     'range',
     'no_second_source',
-    'researcher-3',
+    'researcher-1',
     '2026-12-30',
-    'from 4 peers, between 0.0625 and 0.0625',
+    'We read no second source. The authority counts all offices itself',
+  )
+    .own()
+    .of({ SGP: 'whole' }),
+  check(
+    'range',
+    'no_second_source',
+    'researcher-1',
+    '2026-12-30',
+    'From 4 places, between 0.0625 and 0.1761',
   )
     .own()
     .of({ TWN: 'whole' }),
@@ -49,9 +60,9 @@ export const officesEmpty: readonly Check[] = [
   check(
     'range',
     'no_second_source',
-    'researcher-3',
+    'researcher-1',
     '2026-12-30',
-    'between the lowest (0.0625) and highest (0.225) country; no published world figure read',
+    'The same way of counting gave 0.1048 with the records from before, against 0.104729 in them',
   )
     .own()
     .of({ WLD: 'whole' }),

@@ -139,6 +139,22 @@ export const HOUSEHOLDS = [
     what: 'Of the home loans that people already have at a rate that stays, the part that gets a new rate within a year',
   },
   {
+    id: 'home_loans_rate_by_law',
+    unit: 'share',
+    by: '',
+    topic: 'economy',
+    need: 'app',
+    what: 'Of the home loans that people already have, the part whose rate the law or a program of the state sets. No number means that none was found',
+  },
+  {
+    id: 'other_household_loans_rate_by_law',
+    unit: 'share',
+    by: '',
+    topic: 'economy',
+    need: 'app',
+    what: 'Of all else that people owe in the money of the country, the part whose rate the law or a program of the state sets. No number means that none was found',
+  },
+  {
     id: 'household_loans_growth',
     unit: 'share',
     by: '',

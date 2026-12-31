@@ -558,9 +558,12 @@ export const PARTS = {
     economy_running_loans_brazil: {
       'indicator source_id': [
         'company_loans_moving_rate|bcb_scr_data',
+        'company_loans_rate_by_law|bcb_scr_data',
         'company_loans_set_anew|bcb_scr_data',
+        'home_loans_rate_by_law|bcb_scr_data',
         'household_loans_moving_rate|bcb_scr_data',
         'household_loans_set_anew|bcb_scr_data',
+        'other_household_loans_rate_by_law|bcb_scr_data',
         'loans_in_foreign_currency_by_borrower|bcb_scr_data',
       ],
     },

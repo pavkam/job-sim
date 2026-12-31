@@ -1142,4 +1142,13 @@ export const employersClose: readonly Check[] = [
         personal_household: [0.0519, 0.0661],
       },
     }),
+  check(
+    'second_source',
+    'no_second_source',
+    'researcher-2',
+    '2026-12-31',
+    'All countries that we know are in it',
+  )
+    .own()
+    .of({ WLD: every(27) }),
 ];

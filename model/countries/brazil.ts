@@ -689,6 +689,7 @@ export const brazil = countryModel({
     ),
     bankLoansWithMovingRate: estimatedBy(method.loansMovingRateContract),
     bankLoansSetAnew: estimatedBy(method.loansSetAnewDue),
+    bankLoansRateByLaw: estimatedBy(method.loansRateByLaw),
     loanRate: by.companies.loanRate.wbLendingRate.of(0.4533, 2025, {
       note: note.lendingRateCompanies2,
     }),
@@ -824,6 +825,8 @@ export const brazil = countryModel({
       method.loansMovingRateContract,
     ),
     loansSetAnew: estimatedBy(method.loansSetAnewDue),
+    homeLoansRateByLaw: estimatedBy(method.loansRateByLaw),
+    otherLoansRateByLaw: estimatedBy(method.loansRateByLaw),
     shortOfMoney: estimatedBy(method.shortOfMoneyLink),
     shortOfMoneyOweHomeLoans: estimatedBy(method.shortOfMoneyLoans),
     shortOfMoneyOweOtherLoans: estimatedBy(method.shortOfMoneyLoans),

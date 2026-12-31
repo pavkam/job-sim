@@ -40,7 +40,7 @@ const columns = [
 const listOurFill = guesses(
   'share',
   from.ourFill,
-  'Median of 18 countries: Low income or Lower-middle income',
+  'Median of 5 countries: Americas, Upper-middle income',
   { error: noneKnown, note: note.sectorExportShare, method: method.fillMedian },
 );
 const listCepiiBaci = guesses(
@@ -62,20 +62,29 @@ const listOurFillMiningExportShareFill = guesses(
 
 const lowIncome = listOurFill.of(
   row(INDUSTRIES)([
-    0.071347, 0.23313, 0.11913, 0.24629, 0.2383, 0.11987, 0.12546, 0.0059987, 0.00070672, 0.10512,
+    0.071347, 0.17807, 0.11913, 0.24629, 0.2383, 0.11987, 0.12546, 0.0059987, 0.00070672, 0.10512,
     0.10512, 0.14929, 0.12639, 0.1019, 0.1019, 0.12729, 0.079192, 0.079192, 0.024546, 0.19581,
     0.19581, 0.19581, 0.0013585, 0.011061, 0.0050539, 0.0050539, 0.12505, 0.013306,
   ]),
   2022,
+  {
+    at: words(
+      'Median of ',
+      { mining: '14', rest: '18' },
+      ' countries: Low income or Lower-middle income',
+    ),
+  },
 );
 const africaLowerMiddleIncome = listOurFill.of(
   row(INDUSTRIES)([
-    0.10607, 0.1854, 0.12864, 0.19474, 0.2777, 0.16321, 0.13012, 0.0055314, 0.00064326, 0.1289,
+    0.10607, 0.17074, 0.12864, 0.19474, 0.2777, 0.16321, 0.13012, 0.0055314, 0.00064326, 0.1289,
     0.1289, 0.14097, 0.093208, 0.14678, 0.14678, 0.13208, 0.082779, 0.082779, 0.025526, 0.15856,
     0.15856, 0.15856, 0.0026246, 0.0046222, 0.0087942, 0.0087942, 0.14213, 0.02058,
   ]),
   2022,
-  { at: 'Median of 11 countries: Africa, Lower-middle income' },
+  {
+    at: words('Median of ', { mining: '9', rest: '11' }, ' countries: Africa, Lower-middle income'),
+  },
 );
 const americasHighIncome = listOurFill.of(
   row(INDUSTRIES)([
@@ -102,20 +111,25 @@ const americasUpperMiddleIncome = listOurFill.of(
     0.062235, 0.062235, 0.0000047124, 0.0024997, 0.00094608, 0.00094608, 0.052358, 0.0050098,
   ]),
   2022,
-  { at: 'Median of 5 countries: Americas, Upper-middle income' },
 );
 const asiaAndThePacificLowerMiddleIncome = listOurFill.of(
   row(INDUSTRIES)([
-    0.031056, 0.16208, 0.10742, 0.30492, 0.13043, 0.058743, 0.097806, 0.0050687, 0.00071959,
+    0.031056, 0.19661, 0.10742, 0.30492, 0.13043, 0.058743, 0.097806, 0.0050687, 0.00071959,
     0.10512, 0.10512, 0.13672, 0.14973, 0.05277, 0.05277, 0.12297, 0.039905, 0.039905, 0.022445,
     0.36359, 0.36359, 0.36359, 0.00072106, 0.013047, 0.0047363, 0.0047363, 0.088033, 0.010457,
   ]),
   2022,
-  { at: 'Median of 6 countries: Asia and the Pacific, Lower-middle income' },
+  {
+    at: words(
+      'Median of ',
+      { mining: '4', rest: '6' },
+      ' countries: Asia and the Pacific, Lower-middle income',
+    ),
+  },
 );
 const asiaAndThePacificUpperMiddleIncome = listOurFill.of(
   row(INDUSTRIES)([
-    0.044596, 0.16034, 0.19529, 0.30806, 0.14854, 0.42048, 0.51729, 0.0020418, 0.000074513, 0.14429,
+    0.044596, 0.16033, 0.19529, 0.30806, 0.14854, 0.42048, 0.51729, 0.0020418, 0.000074513, 0.14429,
     0.14429, 0.21596, 0.15412, 0.046456, 0.046456, 0.1324, 0.045834, 0.045834, 0.028098, 0.48715,
     0.48715, 0.48715, 0.00015611, 0.0016473, 0.0071381, 0.0071381, 0.11447, 0.018324,
   ]),
@@ -139,12 +153,12 @@ const asiaAndThePacificHighIncome = listOurFill.of(
 );
 const lowerMiddleIncome = listOurFill.of(
   row(INDUSTRIES)([
-    0.080677, 0.1854, 0.11989, 0.24686, 0.20998, 0.11765, 0.13012, 0.0055314, 0.00064326, 0.11059,
+    0.080677, 0.17074, 0.11989, 0.24686, 0.20998, 0.11765, 0.13012, 0.0055314, 0.00064326, 0.11059,
     0.11059, 0.14097, 0.11163, 0.096119, 0.096119, 0.13208, 0.075605, 0.075605, 0.025526, 0.19334,
     0.19334, 0.19334, 0.00161, 0.010525, 0.0049881, 0.0049881, 0.10798, 0.010563,
   ]),
   2022,
-  { at: 'Median of 17 countries: Lower-middle income' },
+  { at: words('Median of ', { mining: '13', rest: '17' }, ' countries: Lower-middle income') },
 );
 
 export const soldAbroad = {
@@ -207,6 +221,7 @@ export const soldAbroad = {
         0.19581, 0.19581, 0.0013585, 0.011061, 0.0050539, 0.0050539, 0.12505, 0.013306,
       ]),
       2022,
+      { at: 'Median of 18 countries: Low income or Lower-middle income' },
     ),
     listCepiiBaci.of({ mining: 0.95 }, 2024, {
       at: 'BACI HS22, version 202601, 2024: HS 2501-2519, 2524-2530, 2601-2617, 2701-2703, 2709, 2711, 7108 and rough gems sold abroad, 35.5% of GDP; sales of mining: 29.3% of GDP',
@@ -247,14 +262,20 @@ export const soldAbroad = {
   ),
   BRB: americasHighIncome,
   BTN: asiaAndThePacificLowerMiddleIncome,
-  BWA: listOurFill.of(
-    row(INDUSTRIES)([
-      0.093499, 0.34877, 0.18901, 0.20811, 0.18662, 0.37476, 0.29386, 0.0044585, 0.00015438,
-      0.14045, 0.14045, 0.20702, 0.15601, 0.063368, 0.063368, 0.11351, 0.045834, 0.045834, 0.013371,
-      0.12125, 0.12125, 0.12125, 0.00015611, 0.0026578, 0.0024531, 0.0024531, 0.083231, 0.013217,
-    ]),
-    2022,
-    { at: 'Median of 18 countries: Upper-middle income' },
+  BWA: joined(
+    listOurFill.of(
+      row(columns)([
+        0.093499, 0.18901, 0.20811, 0.18662, 0.37476, 0.29386, 0.0044585, 0.00015438, 0.14045,
+        0.14045, 0.20702, 0.15601, 0.063368, 0.063368, 0.11351, 0.045834, 0.045834, 0.013371,
+        0.12125, 0.12125, 0.12125, 0.00015611, 0.0026578, 0.0024531, 0.0024531, 0.083231, 0.013217,
+      ]),
+      2022,
+      { at: 'Median of 18 countries: Upper-middle income' },
+    ),
+    listCepiiBaci.of({ mining: 0.95 }, 2024, {
+      at: 'BACI HS22, version 202601, 2024: HS 2501-2519, 2524-2530, 2601-2617, 2701-2703, 2709, 2711, 7108 and rough gems sold abroad, 15.3% of GDP; sales of mining: 12.5% of GDP',
+      note: 'Trade records show 1.22 times what mining sells here, so it stands at the most, 95%.',
+    }),
   ),
   COG: joined(
     listOurFill.of(
@@ -296,7 +317,6 @@ export const soldAbroad = {
         0.062235, 0.062235, 0.0000047124, 0.0024997, 0.00094608, 0.00094608, 0.052358, 0.0050098,
       ]),
       2022,
-      { at: 'Median of 5 countries: Americas, Upper-middle income' },
     ),
     listOurFillMiningExportShareFill.of({ mining: 0.117 }, 2024, {
       at: 'Median of CHN TUN VNM SEN THA ARG CIV IND, where the ground earns about as much as here, 1.4% of GDP',
@@ -325,7 +345,6 @@ export const soldAbroad = {
         0.062235, 0.062235, 0.0000047124, 0.0024997, 0.00094608, 0.00094608, 0.052358, 0.0050098,
       ]),
       2022,
-      { at: 'Median of 5 countries: Americas, Upper-middle income' },
     ),
     listCepiiBaci.of({ mining: 0.95 }, 2024, {
       at: 'BACI HS22, version 202601, 2024: HS 2501-2519, 2524-2530, 2601-2617, 2701-2703, 2709, 2711, 7108 and rough gems sold abroad, 14.8% of GDP; sales of mining: 9.5% of GDP',
@@ -469,6 +488,7 @@ export const soldAbroad = {
         0.19581, 0.19581, 0.0013585, 0.011061, 0.0050539, 0.0050539, 0.12505, 0.013306,
       ]),
       2022,
+      { at: 'Median of 18 countries: Low income or Lower-middle income' },
     ),
     listCepiiBaci.of({ mining: 0.95 }, 2024, {
       at: 'BACI HS22, version 202601, 2024: HS 2501-2519, 2524-2530, 2601-2617, 2701-2703, 2709, 2711, 7108 and rough gems sold abroad, 25.5% of GDP; sales of mining: 24.2% of GDP',
@@ -492,7 +512,21 @@ export const soldAbroad = {
   ),
   LCA: americasUpperMiddleIncome,
   LKA: asiaAndThePacificUpperMiddleIncome,
-  LSO: africaLowerMiddleIncome,
+  LSO: joined(
+    listOurFill.of(
+      row(columns)([
+        0.10607, 0.12864, 0.19474, 0.2777, 0.16321, 0.13012, 0.0055314, 0.00064326, 0.1289, 0.1289,
+        0.14097, 0.093208, 0.14678, 0.14678, 0.13208, 0.082779, 0.082779, 0.025526, 0.15856,
+        0.15856, 0.15856, 0.0026246, 0.0046222, 0.0087942, 0.0087942, 0.14213, 0.02058,
+      ]),
+      2022,
+      { at: 'Median of 11 countries: Africa, Lower-middle income' },
+    ),
+    listCepiiBaci.of({ mining: 0.95 }, 2024, {
+      at: 'BACI HS22, version 202601, 2024: HS 2501-2519, 2524-2530, 2601-2617, 2701-2703, 2709, 2711, 7108 and rough gems sold abroad, 14.2% of GDP; sales of mining: 8.5% of GDP',
+      note: 'Trade records show 1.67 times what mining sells here, so it stands at the most, 95%.',
+    }),
+  ),
   MAC: asiaAndThePacificHighIncome,
   MDA: europeAndCentralAsiaUpperMiddleIncome,
   MDG: lowIncome,
@@ -506,6 +540,7 @@ export const soldAbroad = {
         0.19581, 0.19581, 0.0013585, 0.011061, 0.0050539, 0.0050539, 0.12505, 0.013306,
       ]),
       2022,
+      { at: 'Median of 18 countries: Low income or Lower-middle income' },
     ),
     listOurFillMiningExportShareFill.of({ mining: 0.6693 }, 2024, {
       at: 'Median of AUS CHL RUS ZMB COD NOR PER KAZ, where the ground earns about as much as here, 9.7% of GDP',
@@ -536,6 +571,7 @@ export const soldAbroad = {
         0.19581, 0.19581, 0.0013585, 0.011061, 0.0050539, 0.0050539, 0.12505, 0.013306,
       ]),
       2022,
+      { at: 'Median of 18 countries: Low income or Lower-middle income' },
     ),
     listCepiiBaci.of({ mining: 0.95 }, 2024, {
       at: 'BACI HS22, version 202601, 2024: HS 2501-2519, 2524-2530, 2601-2617, 2701-2703, 2709, 2711, 7108 and rough gems sold abroad, 33.8% of GDP; sales of mining: 18.1% of GDP',
@@ -596,6 +632,7 @@ export const soldAbroad = {
         0.19581, 0.19581, 0.0013585, 0.011061, 0.0050539, 0.0050539, 0.12505, 0.013306,
       ]),
       2022,
+      { at: 'Median of 18 countries: Low income or Lower-middle income' },
     ),
     listCepiiBaci.of({ mining: 0.1712 }, 2024, {
       at: 'BACI HS22, version 202601, 2024: HS 2501-2519, 2524-2530, 2601-2617, 2701-2703, 2709, 2711, 7108 and rough gems sold abroad, 1.6% of GDP; sales of mining: 9.6% of GDP',
@@ -680,6 +717,7 @@ export const soldAbroad = {
         0.19581, 0.19581, 0.0013585, 0.011061, 0.0050539, 0.0050539, 0.12505, 0.013306,
       ]),
       2022,
+      { at: 'Median of 18 countries: Low income or Lower-middle income' },
     ),
     listCepiiBaci.of({ mining: 0.3157 }, 2024, {
       at: 'BACI HS22, version 202601, 2024: HS 2501-2519, 2524-2530, 2601-2617, 2701-2703, 2709, 2711, 7108 and rough gems sold abroad, 2.7% of GDP; sales of mining: 8.7% of GDP',
@@ -703,10 +741,37 @@ export const soldAbroad = {
       note: 'Trade records show 1.30 times what mining sells here, so it stands at the most, 95%.',
     }),
   ),
-  SLE: lowIncome,
+  SLE: joined(
+    listOurFill.of(
+      row(columns)([
+        0.071347, 0.11913, 0.24629, 0.2383, 0.11987, 0.12546, 0.0059987, 0.00070672, 0.10512,
+        0.10512, 0.14929, 0.12639, 0.1019, 0.1019, 0.12729, 0.079192, 0.079192, 0.024546, 0.19581,
+        0.19581, 0.19581, 0.0013585, 0.011061, 0.0050539, 0.0050539, 0.12505, 0.013306,
+      ]),
+      2022,
+      { at: 'Median of 18 countries: Low income or Lower-middle income' },
+    ),
+    listCepiiBaci.of({ mining: 0.95 }, 2024, {
+      at: 'BACI HS22, version 202601, 2024: HS 2501-2519, 2524-2530, 2601-2617, 2701-2703, 2709, 2711, 7108 and rough gems sold abroad, 17.7% of GDP; sales of mining: 12.7% of GDP',
+      note: 'Trade records show 1.40 times what mining sells here, so it stands at the most, 95%.',
+    }),
+  ),
   SLV: americasUpperMiddleIncome,
   SOM: lowIncome,
-  SRB: europeAndCentralAsiaUpperMiddleIncome,
+  SRB: joined(
+    listOurFill.of(
+      row(columns)([
+        0.088972, 0.29693, 0.19229, 0.28348, 0.33144, 0.29359, 0.011025, 0.0033326, 0.13962,
+        0.13962, 0.23888, 0.1805, 0.12592, 0.12592, 0.25416, 0.091317, 0.091317, 0.013484, 0.17268,
+        0.17268, 0.17268, 0.0020201, 0.0036988, 0.0029733, 0.0029733, 0.085074, 0.015062,
+      ]),
+      2022,
+      { at: 'Median of 4 countries: Europe and Central Asia, Upper-middle income' },
+    ),
+    listCepiiBaci.of({ mining: 0.5564 }, 2024, {
+      at: 'BACI HS22, version 202601, 2024: HS 2501-2519, 2524-2530, 2601-2617, 2701-2703, 2709, 2711, 7108 and rough gems sold abroad, 2.5% of GDP; sales of mining: 4.6% of GDP',
+    }),
+  ),
   SUR: joined(
     listOurFill.of(
       row(columns)([
@@ -715,7 +780,6 @@ export const soldAbroad = {
         0.062235, 0.062235, 0.0000047124, 0.0024997, 0.00094608, 0.00094608, 0.052358, 0.0050098,
       ]),
       2022,
-      { at: 'Median of 5 countries: Americas, Upper-middle income' },
     ),
     listCepiiBaci.of({ mining: 0.95 }, 2024, {
       at: 'BACI HS22, version 202601, 2024: HS 2501-2519, 2524-2530, 2601-2617, 2701-2703, 2709, 2711, 7108 and rough gems sold abroad, 30.1% of GDP; sales of mining: 6.8% of GDP',
@@ -731,6 +795,7 @@ export const soldAbroad = {
         0.19581, 0.19581, 0.0013585, 0.011061, 0.0050539, 0.0050539, 0.12505, 0.013306,
       ]),
       2022,
+      { at: 'Median of 18 countries: Low income or Lower-middle income' },
     ),
     listCepiiBaci.of({ mining: 0.654 }, 2024, {
       at: 'BACI HS22, version 202601, 2024: HS 2501-2519, 2524-2530, 2601-2617, 2701-2703, 2709, 2711, 7108 and rough gems sold abroad, 16.0% of GDP; sales of mining: 24.4% of GDP',
@@ -869,6 +934,7 @@ export const soldAbroad = {
         0.19581, 0.19581, 0.0013585, 0.011061, 0.0050539, 0.0050539, 0.12505, 0.013306,
       ]),
       2022,
+      { at: 'Median of 18 countries: Low income or Lower-middle income' },
     ),
     listCepiiBaci.of({ mining: 0.004707 }, 2024, {
       at: 'BACI HS22, version 202601, 2024: HS 2501-2519, 2524-2530, 2601-2617, 2701-2703, 2709, 2711, 7108 and rough gems sold abroad, 0.0% of GDP; sales of mining: 2.8% of GDP',

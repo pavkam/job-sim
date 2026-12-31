@@ -589,6 +589,7 @@ export const argentina = countryModel({
     borrowed: estimatedBy(method.fillMedian),
     profitTax: by.companies.profitTax.of(0.35, 2026),
     newCapitalTax: by.companies.newCapitalTax.of(0.26688, 2025),
+    leaseYears: estimatedBy(method.leaseByLaw),
   },
 
   farms: {
