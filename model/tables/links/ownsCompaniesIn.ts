@@ -9,63 +9,22 @@ import type { ByCountry } from '../../kit/estimate';
 const listImfDip = measures(
   'dollars',
   from.imfDip,
-  'IMF DIP, {cell}, reported, INWD_D_NETLA_FALL_ALL, counterpart {code}, {year}',
-  { error: noneKnown, note: '{code} does not report, so this is what {cell} reports.' },
-);
-const listImfDipCompaniesOther = measures(
-  'dollars',
-  from.imfDip,
   'IMF DIP, {code}, reported, OTWD_D_NETAL_FALL_ALL, world (G001) less the pairs named, {year}',
   { error: noneKnown, note: note.ownsCompaniesIn6, method: method.companiesOther },
 );
+const listImfDipMeasured = measures(
+  'dollars',
+  from.imfDip,
+  'IMF DIP, {cell}, reported, INWD_D_NETLA_FALL_ALL, counterpart {code}, {year}',
+  { error: noneKnown, note: '{code} does not report, so this is what {cell} reports.' },
+);
 
 export const ownsCompaniesIn = {
-  USA: joined(
-    listImfDip.of(
-      {
-        AUS: 190_400_000_000,
-        BEL: 55_040_000_000,
-        BHS: 45_040_000_000,
-        BMU: 196_800_000_000,
-        BRA: 90_220_000_000,
-        CAN: 488_100_000_000,
-        CHE: 235_200_000_000,
-        CHL: 38_390_000_000,
-        CHN: 120_500_000_000,
-        CYM: 351_000_000_000,
-        DEU: 239_300_000_000,
-        ESP: 33_240_000_000,
-        FRA: 124_800_000_000,
-        GBR: 1_115_000_000_000,
-        HKG: 103_700_000_000,
-        IND: 68_650_000_000,
-        IRL: 511_900_000_000,
-        ISR: 59_700_000_000,
-        ITA: 41_640_000_000,
-        JPN: 74_280_000_000,
-        KOR: 37_440_000_000,
-        LUX: 645_300_000_000,
-        MEX: 168_800_000_000,
-        NLD: 1_044_000_000_000,
-        SGP: 484_200_000_000,
-        SWE: 72_460_000_000,
-      },
-      2025,
-      {
-        at: 'IMF DIP, USA, reported, OTWD_D_NETAL_FALL_ALL, counterpart {cell}, 2025',
-        note: words('', {
-          'BEL BHS BMU CHE CYM HKG IRL LUX NLD SGP':
-            'Many companies there only pass the money on to other countries.',
-          rest: '',
-        }),
-      },
-    ),
-    listImfDipCompaniesOther.of({ other: 500_900_000_000 }, 2025, {
-      note: 'All pairs come to 7,135.8 billion dollars, and the total of direct investment abroad in the record by kind to 13,775.6 billion dollars (2025), a difference of -6,639.8 billion dollars. Two things make that total larger: it leaves in the loans that companies abroad gave to their owners here, which this table takes off, and some countries value companies there at market prices and here by the books, as the USA does.',
-    }),
-  ),
   ARE: joined(
-    listImfDip.of(
+    listImfDip.of({ other: 9_098_000_000 }, 2025, {
+      at: 'IMF DIP, reported by partners, INWD_D_NETLA_FALL_ALL, counterpart ARE, sum of 53 small pairs',
+    }),
+    listImfDipMeasured.of(
       {
         AUS: 3_567_000_000,
         AUT: 8_836_000_000,
@@ -152,17 +111,17 @@ export const ownsCompaniesIn = {
         }),
       },
     ),
-    listImfDip.of({ IRL: 920_500_000 }, 2024, {
+    listImfDipMeasured.of({ IRL: 920_500_000 }, 2024, {
       at: 'IMF DIP, IRL, reported, INWD_D_NETLA_FALL_ALL, counterpart ARE, 2024',
       note: 'ARE does not report, so this is what IRL reports. Many companies there only pass the money on to other countries.',
     }),
-    listImfDip.of({ SAU: 38_940_000_000, SWE: 764_300_000 }, 2023),
-    listImfDipCompaniesOther.of({ other: 9_098_000_000 }, 2025, {
-      at: 'IMF DIP, reported by partners, INWD_D_NETLA_FALL_ALL, counterpart ARE, sum of 53 small pairs',
-    }),
+    listImfDipMeasured.of({ SAU: 38_940_000_000, SWE: 764_300_000 }, 2023),
   ),
   AUS: joined(
-    listImfDip.of(
+    listImfDip.of({ other: 341_800_000_000 }, 2025, {
+      note: 'All pairs come to 814.9 billion dollars, and the total of direct investment abroad in the record by kind to 774.3 billion dollars (2025), a difference of 40.6 billion dollars. Two things make that total larger: it leaves in the loans that companies abroad gave to their owners here, which this table takes off, and some countries value companies there at market prices and here by the books, as the USA does.',
+    }),
+    listImfDipMeasured.of(
       {
         BEL: 2_668_000_000,
         BRA: 2_411_000_000,
@@ -189,12 +148,12 @@ export const ownsCompaniesIn = {
         }),
       },
     ),
-    listImfDipCompaniesOther.of({ other: 341_800_000_000 }, 2025, {
-      note: 'All pairs come to 814.9 billion dollars, and the total of direct investment abroad in the record by kind to 774.3 billion dollars (2025), a difference of 40.6 billion dollars. Two things make that total larger: it leaves in the loans that companies abroad gave to their owners here, which this table takes off, and some countries value companies there at market prices and here by the books, as the USA does.',
-    }),
   ),
   AUT: joined(
-    listImfDip.of(
+    listImfDip.of({ other: 31_760_000_000 }, 2025, {
+      note: 'All pairs come to 347.6 billion dollars, and the total of direct investment abroad in the record by kind to 442 billion dollars (2025), a difference of -94.4 billion dollars. Two things make that total larger: it leaves in the loans that companies abroad gave to their owners here, which this table takes off, and some countries value companies there at market prices and here by the books, as the USA does.',
+    }),
+    listImfDipMeasured.of(
       {
         ALB: 668_100_000,
         ARE: 13_890_000_000,
@@ -254,12 +213,10 @@ export const ownsCompaniesIn = {
         }),
       },
     ),
-    listImfDipCompaniesOther.of({ other: 31_760_000_000 }, 2025, {
-      note: 'All pairs come to 347.6 billion dollars, and the total of direct investment abroad in the record by kind to 442 billion dollars (2025), a difference of -94.4 billion dollars. Two things make that total larger: it leaves in the loans that companies abroad gave to their owners here, which this table takes off, and some countries value companies there at market prices and here by the books, as the USA does.',
-    }),
   ),
   AZE: joined(
-    listImfDip.of(
+    listImfDip.of({ other: 1_121_000_000 }, 2025),
+    listImfDipMeasured.of(
       {
         ARE: 1_945_000_000,
         AUS: 154_100_000,
@@ -297,10 +254,12 @@ export const ownsCompaniesIn = {
         }),
       },
     ),
-    listImfDipCompaniesOther.of({ other: 1_121_000_000 }, 2025),
   ),
   BEL: joined(
-    listImfDip.of(
+    listImfDip.of({ other: 24_140_000_000 }, 2025, {
+      note: 'All pairs come to 736.4 billion dollars, and the total of direct investment abroad in the record by kind to 1,042.5 billion dollars (2025), a difference of -306.1 billion dollars. Two things make that total larger: it leaves in the loans that companies abroad gave to their owners here, which this table takes off, and some countries value companies there at market prices and here by the books, as the USA does.',
+    }),
+    listImfDipMeasured.of(
       {
         ARE: 3_220_000_000,
         AUS: 2_141_000_000,
@@ -356,12 +315,12 @@ export const ownsCompaniesIn = {
         ),
       },
     ),
-    listImfDipCompaniesOther.of({ other: 24_140_000_000 }, 2025, {
-      note: 'All pairs come to 736.4 billion dollars, and the total of direct investment abroad in the record by kind to 1,042.5 billion dollars (2025), a difference of -306.1 billion dollars. Two things make that total larger: it leaves in the loans that companies abroad gave to their owners here, which this table takes off, and some countries value companies there at market prices and here by the books, as the USA does.',
-    }),
   ),
   BGR: joined(
-    listImfDip.of(
+    listImfDip.of({ other: 1_516_000_000 }, 2025, {
+      note: 'All pairs come to 6.3 billion dollars, and the total of direct investment abroad in the record by kind to 14.7 billion dollars (2025), a difference of -8.4 billion dollars. Two things make that total larger: it leaves in the loans that companies abroad gave to their owners here, which this table takes off, and some countries value companies there at market prices and here by the books, as the USA does.',
+    }),
+    listImfDipMeasured.of(
       {
         ARE: 225_000_000,
         DEU: 230_600_000,
@@ -388,12 +347,13 @@ export const ownsCompaniesIn = {
         }),
       },
     ),
-    listImfDipCompaniesOther.of({ other: 1_516_000_000 }, 2025, {
-      note: 'All pairs come to 6.3 billion dollars, and the total of direct investment abroad in the record by kind to 14.7 billion dollars (2025), a difference of -8.4 billion dollars. Two things make that total larger: it leaves in the loans that companies abroad gave to their owners here, which this table takes off, and some countries value companies there at market prices and here by the books, as the USA does.',
-    }),
   ),
   BHR: joined(
-    listImfDip.of(
+    listImfDip.of({ other: 176_900_000 }, 2025, {
+      at: 'IMF DIP, reported by partners, INWD_D_NETLA_FALL_ALL, counterpart BHR, sum of 60 small pairs',
+      note: 'All pairs come to 15.6 billion dollars, and the total of direct investment abroad in the record by kind to 23.4 billion dollars (2024), a difference of -7.8 billion dollars. Two things make that total larger: it leaves in the loans that companies abroad gave to their owners here, which this table takes off, and some countries value companies there at market prices and here by the books, as the USA does.',
+    }),
+    listImfDipMeasured.of(
       {
         AZE: 158_100_000,
         BEL: 79_900_000,
@@ -434,23 +394,22 @@ export const ownsCompaniesIn = {
         }),
       },
     ),
-    listImfDip.of({ GBR: 55_200_000 }, 2024, {
+    listImfDipMeasured.of({ GBR: 55_200_000 }, 2024, {
       at: 'IMF DIP, GBR, reported, INWD_D_NETLA_FALL_ALL, counterpart BHR, 2024',
       note: 'BHR does not report, so this is what GBR reports.',
     }),
-    listImfDip.of({ SAU: 9_851_000_000, SGP: 1_501_000_000 }, 2023, {
+    listImfDipMeasured.of({ SAU: 9_851_000_000, SGP: 1_501_000_000 }, 2023, {
       note: words('BHR does not report, so this is what ', {
         SAU: 'SAU reports.',
         SGP: 'SGP reports. Many companies there only pass the money on to other countries.',
       }),
     }),
-    listImfDipCompaniesOther.of({ other: 176_900_000 }, 2025, {
-      at: 'IMF DIP, reported by partners, INWD_D_NETLA_FALL_ALL, counterpart BHR, sum of 60 small pairs',
-      note: 'All pairs come to 15.6 billion dollars, and the total of direct investment abroad in the record by kind to 23.4 billion dollars (2024), a difference of -7.8 billion dollars. Two things make that total larger: it leaves in the loans that companies abroad gave to their owners here, which this table takes off, and some countries value companies there at market prices and here by the books, as the USA does.',
-    }),
   ),
   BHS: joined(
-    listImfDip.of(
+    listImfDip.of({ other: 99_040_000 }, 2025, {
+      at: 'IMF DIP, reported by partners, INWD_D_NETLA_FALL_ALL, counterpart BHS, sum of 41 small pairs',
+    }),
+    listImfDipMeasured.of(
       {
         ARG: 182_200_000,
         AZE: 76_530_000,
@@ -535,7 +494,7 @@ export const ownsCompaniesIn = {
         ),
       },
     ),
-    listImfDip.of({ LUX: 42_300_000_000, SAU: 19_850_000, TZA: 67_580_000 }, 2023, {
+    listImfDipMeasured.of({ LUX: 42_300_000_000, SAU: 19_850_000, TZA: 67_580_000 }, 2023, {
       note: words(
         'BHS does not report, so this is what ',
         {
@@ -546,12 +505,12 @@ export const ownsCompaniesIn = {
         ' Many of the owners there are companies that belong to people elsewhere.',
       ),
     }),
-    listImfDipCompaniesOther.of({ other: 99_040_000 }, 2025, {
-      at: 'IMF DIP, reported by partners, INWD_D_NETLA_FALL_ALL, counterpart BHS, sum of 41 small pairs',
-    }),
   ),
   BLZ: joined(
-    listImfDip.of(
+    listImfDip.of({ other: 12_190_000 }, 2025, {
+      at: 'IMF DIP, reported by partners, INWD_D_NETLA_FALL_ALL, counterpart BLZ, sum of 51 small pairs',
+    }),
+    listImfDipMeasured.of(
       {
         AZE: 12_440_000,
         BGR: 170_400_000,
@@ -608,17 +567,17 @@ export const ownsCompaniesIn = {
         }),
       },
     ),
-    listImfDip.of({ BHR: 4_590_000, ROU: 6_562_000, SAU: 4_360_000 }, 2023),
-    listImfDip.of({ CAN: 4_175_000 }, 2024, {
+    listImfDipMeasured.of({ BHR: 4_590_000, ROU: 6_562_000, SAU: 4_360_000 }, 2023),
+    listImfDipMeasured.of({ CAN: 4_175_000 }, 2024, {
       at: 'IMF DIP, CAN, reported, INWD_D_NETLA_FALL_ALL, counterpart BLZ, 2024',
       note: 'BLZ does not report, so this is what CAN reports.',
     }),
-    listImfDipCompaniesOther.of({ other: 12_190_000 }, 2025, {
-      at: 'IMF DIP, reported by partners, INWD_D_NETLA_FALL_ALL, counterpart BLZ, sum of 51 small pairs',
-    }),
   ),
   BRA: joined(
-    listImfDip.of(
+    listImfDip.of({ other: 18_730_000_000 }, 2025, {
+      note: 'All pairs come to 345.7 billion dollars, and the total of direct investment abroad in the record by kind to 562 billion dollars (2025), a difference of -216.3 billion dollars. Two things make that total larger: it leaves in the loans that companies abroad gave to their owners here, which this table takes off, and some countries value companies there at market prices and here by the books, as the USA does.',
+    }),
+    listImfDipMeasured.of(
       {
         ARG: 6_423_000_000,
         AUT: -3382000000,
@@ -647,12 +606,12 @@ export const ownsCompaniesIn = {
         }),
       },
     ),
-    listImfDipCompaniesOther.of({ other: 18_730_000_000 }, 2025, {
-      note: 'All pairs come to 345.7 billion dollars, and the total of direct investment abroad in the record by kind to 562 billion dollars (2025), a difference of -216.3 billion dollars. Two things make that total larger: it leaves in the loans that companies abroad gave to their owners here, which this table takes off, and some countries value companies there at market prices and here by the books, as the USA does.',
-    }),
   ),
   BRB: joined(
-    listImfDip.of(
+    listImfDip.of({ other: 2_643_000 }, 2025, {
+      at: 'IMF DIP, reported by partners, INWD_D_NETLA_FALL_ALL, counterpart BRB, sum of 42 small pairs',
+    }),
+    listImfDipMeasured.of(
       {
         ARG: 190_900_000,
         BGR: 31_260_000,
@@ -715,19 +674,23 @@ export const ownsCompaniesIn = {
         ),
       },
     ),
-    listImfDip.of({ BRA: 294_800_000, GBR: -579600000, IRL: 24_920_000, NOR: 10_750_000 }, 2024, {
-      note: words(
-        'BRB does not report, so this is what ',
-        {
-          BRA: 'BRA reports.',
-          GBR: 'GBR reports. Below zero: the companies there lent more to their owners than the stake is worth.',
-          IRL: 'IRL reports. Many companies there only pass the money on to other countries.',
-          NOR: 'NOR reports.',
-        },
-        ' Many of the owners there are companies that belong to people elsewhere.',
-      ),
-    }),
-    listImfDip.of({ LUX: 21_130_000_000, SAU: 29_850_000, TZA: 934_700_000 }, 2023, {
+    listImfDipMeasured.of(
+      { BRA: 294_800_000, GBR: -579600000, IRL: 24_920_000, NOR: 10_750_000 },
+      2024,
+      {
+        note: words(
+          'BRB does not report, so this is what ',
+          {
+            BRA: 'BRA reports.',
+            GBR: 'GBR reports. Below zero: the companies there lent more to their owners than the stake is worth.',
+            IRL: 'IRL reports. Many companies there only pass the money on to other countries.',
+            NOR: 'NOR reports.',
+          },
+          ' Many of the owners there are companies that belong to people elsewhere.',
+        ),
+      },
+    ),
+    listImfDipMeasured.of({ LUX: 21_130_000_000, SAU: 29_850_000, TZA: 934_700_000 }, 2023, {
       note: words(
         'BRB does not report, so this is what ',
         {
@@ -738,12 +701,12 @@ export const ownsCompaniesIn = {
         ' Many of the owners there are companies that belong to people elsewhere.',
       ),
     }),
-    listImfDipCompaniesOther.of({ other: 2_643_000 }, 2025, {
-      at: 'IMF DIP, reported by partners, INWD_D_NETLA_FALL_ALL, counterpart BRB, sum of 42 small pairs',
-    }),
   ),
   BWA: joined(
-    listImfDip.of(
+    listImfDip.of({ other: 102_000_000 }, 2025, {
+      note: 'All pairs come to 2.2 billion dollars, and the total of direct investment abroad in the record by kind to 0.8 billion dollars (2025), a difference of 1.4 billion dollars. Two things make that total larger: it leaves in the loans that companies abroad gave to their owners here, which this table takes off, and some countries value companies there at market prices and here by the books, as the USA does.',
+    }),
+    listImfDipMeasured.of(
       {
         CAN: 25_550_000,
         GBR: 821_000_000,
@@ -770,12 +733,12 @@ export const ownsCompaniesIn = {
         }),
       },
     ),
-    listImfDipCompaniesOther.of({ other: 102_000_000 }, 2025, {
-      note: 'All pairs come to 2.2 billion dollars, and the total of direct investment abroad in the record by kind to 0.8 billion dollars (2025), a difference of 1.4 billion dollars. Two things make that total larger: it leaves in the loans that companies abroad gave to their owners here, which this table takes off, and some countries value companies there at market prices and here by the books, as the USA does.',
-    }),
   ),
   CAN: joined(
-    listImfDip.of(
+    listImfDip.of({ other: 29_950_000_000 }, 2025, {
+      note: 'All pairs come to 1,770.8 billion dollars, and the total of direct investment abroad in the record by kind to 3,293.8 billion dollars (2025), a difference of -1,523 billion dollars. Two things make that total larger: it leaves in the loans that companies abroad gave to their owners here, which this table takes off, and some countries value companies there at market prices and here by the books, as the USA does.',
+    }),
+    listImfDipMeasured.of(
       {
         ARG: 3_148_000_000,
         AUS: 36_580_000_000,
@@ -831,12 +794,12 @@ export const ownsCompaniesIn = {
         }),
       },
     ),
-    listImfDipCompaniesOther.of({ other: 29_950_000_000 }, 2025, {
-      note: 'All pairs come to 1,770.8 billion dollars, and the total of direct investment abroad in the record by kind to 3,293.8 billion dollars (2025), a difference of -1,523 billion dollars. Two things make that total larger: it leaves in the loans that companies abroad gave to their owners here, which this table takes off, and some countries value companies there at market prices and here by the books, as the USA does.',
-    }),
   ),
   CHE: joined(
-    listImfDip.of(
+    listImfDip.of({ other: 161_500_000_000 }, 2025, {
+      note: 'All pairs come to 1,689.3 billion dollars, and the total of direct investment abroad in the record by kind to 2,302 billion dollars (2025), a difference of -612.7 billion dollars. Two things make that total larger: it leaves in the loans that companies abroad gave to their owners here, which this table takes off, and some countries value companies there at market prices and here by the books, as the USA does.',
+    }),
+    listImfDipMeasured.of(
       {
         ARE: 10_920_000_000,
         ARG: 4_349_000_000,
@@ -909,12 +872,12 @@ export const ownsCompaniesIn = {
         ),
       },
     ),
-    listImfDipCompaniesOther.of({ other: 161_500_000_000 }, 2025, {
-      note: 'All pairs come to 1,689.3 billion dollars, and the total of direct investment abroad in the record by kind to 2,302 billion dollars (2025), a difference of -612.7 billion dollars. Two things make that total larger: it leaves in the loans that companies abroad gave to their owners here, which this table takes off, and some countries value companies there at market prices and here by the books, as the USA does.',
-    }),
   ),
   CHL: joined(
-    listImfDip.of(
+    listImfDip.of({ other: 59_590_000_000 }, 2025, {
+      note: 'All pairs come to 151.2 billion dollars, and the total of direct investment abroad in the record by kind to 172.3 billion dollars (2025), a difference of -21 billion dollars. Two things make that total larger: it leaves in the loans that companies abroad gave to their owners here, which this table takes off, and some countries value companies there at market prices and here by the books, as the USA does.',
+    }),
+    listImfDipMeasured.of(
       {
         ARG: 4_592_000_000,
         BHS: 733_400_000,
@@ -944,12 +907,12 @@ export const ownsCompaniesIn = {
         }),
       },
     ),
-    listImfDipCompaniesOther.of({ other: 59_590_000_000 }, 2025, {
-      note: 'All pairs come to 151.2 billion dollars, and the total of direct investment abroad in the record by kind to 172.3 billion dollars (2025), a difference of -21 billion dollars. Two things make that total larger: it leaves in the loans that companies abroad gave to their owners here, which this table takes off, and some countries value companies there at market prices and here by the books, as the USA does.',
-    }),
   ),
   CHN: joined(
-    listImfDip.of(
+    listImfDip.of({ other: 311_700_000_000 }, 2025, {
+      note: 'All pairs come to 3,384.1 billion dollars, and the total of direct investment abroad in the record by kind to 3,554.5 billion dollars (2025), a difference of -170.4 billion dollars. Two things make that total larger: it leaves in the loans that companies abroad gave to their owners here, which this table takes off, and some countries value companies there at market prices and here by the books, as the USA does.',
+    }),
+    listImfDipMeasured.of(
       {
         AUS: 34_740_000_000,
         CYM: 239_900_000_000,
@@ -974,12 +937,12 @@ export const ownsCompaniesIn = {
         }),
       },
     ),
-    listImfDipCompaniesOther.of({ other: 311_700_000_000 }, 2025, {
-      note: 'All pairs come to 3,384.1 billion dollars, and the total of direct investment abroad in the record by kind to 3,554.5 billion dollars (2025), a difference of -170.4 billion dollars. Two things make that total larger: it leaves in the loans that companies abroad gave to their owners here, which this table takes off, and some countries value companies there at market prices and here by the books, as the USA does.',
-    }),
   ),
   CYP: joined(
-    listImfDip.of(
+    listImfDip.of({ other: 81_520_000_000 }, 2025, {
+      note: 'All pairs come to 395.4 billion dollars, and the total of direct investment abroad in the record by kind to 533.4 billion dollars (2025), a difference of -138 billion dollars. Two things make that total larger: it leaves in the loans that companies abroad gave to their owners here, which this table takes off, and some countries value companies there at market prices and here by the books, as the USA does.',
+    }),
+    listImfDipMeasured.of(
       {
         ARE: 18_540_000_000,
         AUS: 52_520_000,
@@ -1043,12 +1006,12 @@ export const ownsCompaniesIn = {
         ),
       },
     ),
-    listImfDipCompaniesOther.of({ other: 81_520_000_000 }, 2025, {
-      note: 'All pairs come to 395.4 billion dollars, and the total of direct investment abroad in the record by kind to 533.4 billion dollars (2025), a difference of -138 billion dollars. Two things make that total larger: it leaves in the loans that companies abroad gave to their owners here, which this table takes off, and some countries value companies there at market prices and here by the books, as the USA does.',
-    }),
   ),
   CZE: joined(
-    listImfDip.of(
+    listImfDip.of({ other: 3_306_000_000 }, 2025, {
+      note: 'All pairs come to 92.4 billion dollars, and the total of direct investment abroad in the record by kind to 138.2 billion dollars (2025), a difference of -45.8 billion dollars. Two things make that total larger: it leaves in the loans that companies abroad gave to their owners here, which this table takes off, and some countries value companies there at market prices and here by the books, as the USA does.',
+    }),
+    listImfDipMeasured.of(
       {
         AUS: 415_100_000,
         AUT: 1_156_000_000,
@@ -1086,12 +1049,12 @@ export const ownsCompaniesIn = {
         }),
       },
     ),
-    listImfDipCompaniesOther.of({ other: 3_306_000_000 }, 2025, {
-      note: 'All pairs come to 92.4 billion dollars, and the total of direct investment abroad in the record by kind to 138.2 billion dollars (2025), a difference of -45.8 billion dollars. Two things make that total larger: it leaves in the loans that companies abroad gave to their owners here, which this table takes off, and some countries value companies there at market prices and here by the books, as the USA does.',
-    }),
   ),
   DEU: joined(
-    listImfDip.of(
+    listImfDip.of({ other: 100_800_000_000 }, 2025, {
+      note: 'All pairs come to 2,486.9 billion dollars, and the total of direct investment abroad in the record by kind to 3,613.1 billion dollars (2025), a difference of -1,126.3 billion dollars. Two things make that total larger: it leaves in the loans that companies abroad gave to their owners here, which this table takes off, and some countries value companies there at market prices and here by the books, as the USA does.',
+    }),
+    listImfDipMeasured.of(
       {
         AUS: 19_910_000_000,
         AUT: 89_690_000_000,
@@ -1143,12 +1106,12 @@ export const ownsCompaniesIn = {
         }),
       },
     ),
-    listImfDipCompaniesOther.of({ other: 100_800_000_000 }, 2025, {
-      note: 'All pairs come to 2,486.9 billion dollars, and the total of direct investment abroad in the record by kind to 3,613.1 billion dollars (2025), a difference of -1,126.3 billion dollars. Two things make that total larger: it leaves in the loans that companies abroad gave to their owners here, which this table takes off, and some countries value companies there at market prices and here by the books, as the USA does.',
-    }),
   ),
   DNK: joined(
-    listImfDip.of(
+    listImfDip.of({ other: 5_967_000_000 }, 2025, {
+      note: 'All pairs come to 328.9 billion dollars, and the total of direct investment abroad in the record by kind to 481.3 billion dollars (2025), a difference of -152.5 billion dollars. Two things make that total larger: it leaves in the loans that companies abroad gave to their owners here, which this table takes off, and some countries value companies there at market prices and here by the books, as the USA does.',
+    }),
+    listImfDipMeasured.of(
       {
         ARE: 743_600_000,
         ARG: 1_470_000_000,
@@ -1216,12 +1179,12 @@ export const ownsCompaniesIn = {
         }),
       },
     ),
-    listImfDipCompaniesOther.of({ other: 5_967_000_000 }, 2025, {
-      note: 'All pairs come to 328.9 billion dollars, and the total of direct investment abroad in the record by kind to 481.3 billion dollars (2025), a difference of -152.5 billion dollars. Two things make that total larger: it leaves in the loans that companies abroad gave to their owners here, which this table takes off, and some countries value companies there at market prices and here by the books, as the USA does.',
-    }),
   ),
   ESP: joined(
-    listImfDip.of(
+    listImfDip.of({ other: 33_370_000_000 }, 2025, {
+      note: 'All pairs come to 907.4 billion dollars, and the total of direct investment abroad in the record by kind to 1,187.1 billion dollars (2025), a difference of -279.6 billion dollars. Two things make that total larger: it leaves in the loans that companies abroad gave to their owners here, which this table takes off, and some countries value companies there at market prices and here by the books, as the USA does.',
+    }),
+    listImfDipMeasured.of(
       {
         ARG: 22_200_000_000,
         AUS: 5_517_000_000,
@@ -1272,12 +1235,12 @@ export const ownsCompaniesIn = {
         }),
       },
     ),
-    listImfDipCompaniesOther.of({ other: 33_370_000_000 }, 2025, {
-      note: 'All pairs come to 907.4 billion dollars, and the total of direct investment abroad in the record by kind to 1,187.1 billion dollars (2025), a difference of -279.6 billion dollars. Two things make that total larger: it leaves in the loans that companies abroad gave to their owners here, which this table takes off, and some countries value companies there at market prices and here by the books, as the USA does.',
-    }),
   ),
   EST: joined(
-    listImfDip.of(
+    listImfDip.of({ other: 443_800_000 }, 2025, {
+      note: 'All pairs come to 18.5 billion dollars, and the total of direct investment abroad in the record by kind to 24.6 billion dollars (2025), a difference of -6.1 billion dollars. Two things make that total larger: it leaves in the loans that companies abroad gave to their owners here, which this table takes off, and some countries value companies there at market prices and here by the books, as the USA does.',
+    }),
+    listImfDipMeasured.of(
       {
         ALB: 96_860_000,
         BGR: 109_100_000,
@@ -1320,12 +1283,12 @@ export const ownsCompaniesIn = {
         }),
       },
     ),
-    listImfDipCompaniesOther.of({ other: 443_800_000 }, 2025, {
-      note: 'All pairs come to 18.5 billion dollars, and the total of direct investment abroad in the record by kind to 24.6 billion dollars (2025), a difference of -6.1 billion dollars. Two things make that total larger: it leaves in the loans that companies abroad gave to their owners here, which this table takes off, and some countries value companies there at market prices and here by the books, as the USA does.',
-    }),
   ),
   FIN: joined(
-    listImfDip.of(
+    listImfDip.of({ other: 3_282_000_000 }, 2025, {
+      note: 'All pairs come to 168.1 billion dollars, and the total of direct investment abroad in the record by kind to 229.8 billion dollars (2025), a difference of -61.7 billion dollars. Two things make that total larger: it leaves in the loans that companies abroad gave to their owners here, which this table takes off, and some countries value companies there at market prices and here by the books, as the USA does.',
+    }),
+    listImfDipMeasured.of(
       {
         AUS: 653_300_000,
         BEL: 1_318_000_000,
@@ -1370,12 +1333,12 @@ export const ownsCompaniesIn = {
         }),
       },
     ),
-    listImfDipCompaniesOther.of({ other: 3_282_000_000 }, 2025, {
-      note: 'All pairs come to 168.1 billion dollars, and the total of direct investment abroad in the record by kind to 229.8 billion dollars (2025), a difference of -61.7 billion dollars. Two things make that total larger: it leaves in the loans that companies abroad gave to their owners here, which this table takes off, and some countries value companies there at market prices and here by the books, as the USA does.',
-    }),
   ),
   FRA: joined(
-    listImfDip.of(
+    listImfDip.of({ other: 73_310_000_000 }, 2025, {
+      note: 'All pairs come to 1,786.3 billion dollars, and the total of direct investment abroad in the record by kind to 2,388.9 billion dollars (2025), a difference of -602.6 billion dollars. Two things make that total larger: it leaves in the loans that companies abroad gave to their owners here, which this table takes off, and some countries value companies there at market prices and here by the books, as the USA does.',
+    }),
+    listImfDipMeasured.of(
       {
         AGO: 5_874_000_000,
         ARE: 6_527_000_000,
@@ -1431,12 +1394,12 @@ export const ownsCompaniesIn = {
         }),
       },
     ),
-    listImfDipCompaniesOther.of({ other: 73_310_000_000 }, 2025, {
-      note: 'All pairs come to 1,786.3 billion dollars, and the total of direct investment abroad in the record by kind to 2,388.9 billion dollars (2025), a difference of -602.6 billion dollars. Two things make that total larger: it leaves in the loans that companies abroad gave to their owners here, which this table takes off, and some countries value companies there at market prices and here by the books, as the USA does.',
-    }),
   ),
   GBR: joined(
-    listImfDip.of(
+    listImfDip.of({ other: 161_500_000_000 }, 2025, {
+      note: 'All pairs come to 2,387.6 billion dollars, and the total of direct investment abroad in the record by kind to 2,877.9 billion dollars (2025), a difference of -490.4 billion dollars. Two things make that total larger: it leaves in the loans that companies abroad gave to their owners here, which this table takes off, and some countries value companies there at market prices and here by the books, as the USA does.',
+    }),
+    listImfDipMeasured.of(
       {
         ARE: 11_950_000_000,
         ARG: 6_015_000_000,
@@ -1489,12 +1452,12 @@ export const ownsCompaniesIn = {
         }),
       },
     ),
-    listImfDipCompaniesOther.of({ other: 161_500_000_000 }, 2025, {
-      note: 'All pairs come to 2,387.6 billion dollars, and the total of direct investment abroad in the record by kind to 2,877.9 billion dollars (2025), a difference of -490.4 billion dollars. Two things make that total larger: it leaves in the loans that companies abroad gave to their owners here, which this table takes off, and some countries value companies there at market prices and here by the books, as the USA does.',
-    }),
   ),
   GRC: joined(
-    listImfDip.of(
+    listImfDip.of({ other: 1_878_000_000 }, 2025, {
+      note: 'All pairs come to 31.7 billion dollars, and the total of direct investment abroad in the record by kind to 38.3 billion dollars (2025), a difference of -6.6 billion dollars. Two things make that total larger: it leaves in the loans that companies abroad gave to their owners here, which this table takes off, and some countries value companies there at market prices and here by the books, as the USA does.',
+    }),
+    listImfDipMeasured.of(
       {
         AUT: 557_000_000,
         BEL: 2_200_000_000,
@@ -1521,12 +1484,12 @@ export const ownsCompaniesIn = {
         }),
       },
     ),
-    listImfDipCompaniesOther.of({ other: 1_878_000_000 }, 2025, {
-      note: 'All pairs come to 31.7 billion dollars, and the total of direct investment abroad in the record by kind to 38.3 billion dollars (2025), a difference of -6.6 billion dollars. Two things make that total larger: it leaves in the loans that companies abroad gave to their owners here, which this table takes off, and some countries value companies there at market prices and here by the books, as the USA does.',
-    }),
   ),
   HKG: joined(
-    listImfDip.of(
+    listImfDip.of({ other: 37_500_000_000 }, 2025, {
+      note: 'All pairs come to 2,385.4 billion dollars, and the total of direct investment abroad in the record by kind to 2,681.5 billion dollars (2025), a difference of -296.1 billion dollars. Two things make that total larger: it leaves in the loans that companies abroad gave to their owners here, which this table takes off, and some countries value companies there at market prices and here by the books, as the USA does.',
+    }),
+    listImfDipMeasured.of(
       {
         AUS: 16_040_000_000,
         BMU: 55_330_000_000,
@@ -1563,12 +1526,12 @@ export const ownsCompaniesIn = {
         ),
       },
     ),
-    listImfDipCompaniesOther.of({ other: 37_500_000_000 }, 2025, {
-      note: 'All pairs come to 2,385.4 billion dollars, and the total of direct investment abroad in the record by kind to 2,681.5 billion dollars (2025), a difference of -296.1 billion dollars. Two things make that total larger: it leaves in the loans that companies abroad gave to their owners here, which this table takes off, and some countries value companies there at market prices and here by the books, as the USA does.',
-    }),
   ),
   HRV: joined(
-    listImfDip.of(
+    listImfDip.of({ other: 1_722_000_000 }, 2025, {
+      note: 'All pairs come to 12.5 billion dollars, and the total of direct investment abroad in the record by kind to 14.1 billion dollars (2025), a difference of -1.5 billion dollars. Two things make that total larger: it leaves in the loans that companies abroad gave to their owners here, which this table takes off, and some countries value companies there at market prices and here by the books, as the USA does.',
+    }),
+    listImfDipMeasured.of(
       {
         AUT: 106_300_000,
         BIH: 1_753_000_000,
@@ -1596,12 +1559,12 @@ export const ownsCompaniesIn = {
         }),
       },
     ),
-    listImfDipCompaniesOther.of({ other: 1_722_000_000 }, 2025, {
-      note: 'All pairs come to 12.5 billion dollars, and the total of direct investment abroad in the record by kind to 14.1 billion dollars (2025), a difference of -1.5 billion dollars. Two things make that total larger: it leaves in the loans that companies abroad gave to their owners here, which this table takes off, and some countries value companies there at market prices and here by the books, as the USA does.',
-    }),
   ),
   HUN: joined(
-    listImfDip.of(
+    listImfDip.of({ other: 1_472_000_000 }, 2025, {
+      note: 'All pairs come to 151.7 billion dollars, and the total of direct investment abroad in the record by kind to 281.2 billion dollars (2025), a difference of -129.6 billion dollars. Two things make that total larger: it leaves in the loans that companies abroad gave to their owners here, which this table takes off, and some countries value companies there at market prices and here by the books, as the USA does.',
+    }),
+    listImfDipMeasured.of(
       {
         ALB: 487_200_000,
         ARE: 41_650_000_000,
@@ -1653,12 +1616,12 @@ export const ownsCompaniesIn = {
         }),
       },
     ),
-    listImfDipCompaniesOther.of({ other: 1_472_000_000 }, 2025, {
-      note: 'All pairs come to 151.7 billion dollars, and the total of direct investment abroad in the record by kind to 281.2 billion dollars (2025), a difference of -129.6 billion dollars. Two things make that total larger: it leaves in the loans that companies abroad gave to their owners here, which this table takes off, and some countries value companies there at market prices and here by the books, as the USA does.',
-    }),
   ),
   IRL: joined(
-    listImfDip.of(
+    listImfDip.of({ other: 280_100_000_000 }, 2025, {
+      note: 'All pairs come to 1,479.4 billion dollars, and the total of direct investment abroad in the record by kind to 2,070.8 billion dollars (2025), a difference of -591.5 billion dollars. Two things make that total larger: it leaves in the loans that companies abroad gave to their owners here, which this table takes off, and some countries value companies there at market prices and here by the books, as the USA does.',
+    }),
+    listImfDipMeasured.of(
       {
         ARE: -6628000000,
         AUS: 4_713_000_000,
@@ -1708,12 +1671,12 @@ export const ownsCompaniesIn = {
         ),
       },
     ),
-    listImfDipCompaniesOther.of({ other: 280_100_000_000 }, 2025, {
-      note: 'All pairs come to 1,479.4 billion dollars, and the total of direct investment abroad in the record by kind to 2,070.8 billion dollars (2025), a difference of -591.5 billion dollars. Two things make that total larger: it leaves in the loans that companies abroad gave to their owners here, which this table takes off, and some countries value companies there at market prices and here by the books, as the USA does.',
-    }),
   ),
   ISR: joined(
-    listImfDip.of(
+    listImfDip.of({ other: 29_260_000_000 }, 2025, {
+      note: 'All pairs come to 122.9 billion dollars, and the total of direct investment abroad in the record by kind to 122.9 billion dollars (2025), a difference of -0 billion dollars. Two things make that total larger: it leaves in the loans that companies abroad gave to their owners here, which this table takes off, and some countries value companies there at market prices and here by the books, as the USA does.',
+    }),
+    listImfDipMeasured.of(
       {
         CAN: 3_331_000_000,
         DEU: 3_014_000_000,
@@ -1737,12 +1700,12 @@ export const ownsCompaniesIn = {
         }),
       },
     ),
-    listImfDipCompaniesOther.of({ other: 29_260_000_000 }, 2025, {
-      note: 'All pairs come to 122.9 billion dollars, and the total of direct investment abroad in the record by kind to 122.9 billion dollars (2025), a difference of -0 billion dollars. Two things make that total larger: it leaves in the loans that companies abroad gave to their owners here, which this table takes off, and some countries value companies there at market prices and here by the books, as the USA does.',
-    }),
   ),
   ITA: joined(
-    listImfDip.of(
+    listImfDip.of({ other: 56_570_000_000 }, 2025, {
+      note: 'All pairs come to 716.6 billion dollars, and the total of direct investment abroad in the record by kind to 953.6 billion dollars (2025), a difference of -237 billion dollars. Two things make that total larger: it leaves in the loans that companies abroad gave to their owners here, which this table takes off, and some countries value companies there at market prices and here by the books, as the USA does.',
+    }),
+    listImfDipMeasured.of(
       {
         ALB: 3_930_000_000,
         ARE: 13_590_000_000,
@@ -1796,12 +1759,12 @@ export const ownsCompaniesIn = {
         }),
       },
     ),
-    listImfDipCompaniesOther.of({ other: 56_570_000_000 }, 2025, {
-      note: 'All pairs come to 716.6 billion dollars, and the total of direct investment abroad in the record by kind to 953.6 billion dollars (2025), a difference of -237 billion dollars. Two things make that total larger: it leaves in the loans that companies abroad gave to their owners here, which this table takes off, and some countries value companies there at market prices and here by the books, as the USA does.',
-    }),
   ),
   JPN: joined(
-    listImfDip.of(
+    listImfDip.of({ other: 143_100_000_000 }, 2025, {
+      note: 'All pairs come to 2,303.1 billion dollars, and the total of direct investment abroad in the record by kind to 2,450.4 billion dollars (2025), a difference of -147.3 billion dollars. Two things make that total larger: it leaves in the loans that companies abroad gave to their owners here, which this table takes off, and some countries value companies there at market prices and here by the books, as the USA does.',
+    }),
+    listImfDipMeasured.of(
       {
         AUS: 111_200_000_000,
         BEL: 29_970_000_000,
@@ -1844,12 +1807,12 @@ export const ownsCompaniesIn = {
         }),
       },
     ),
-    listImfDipCompaniesOther.of({ other: 143_100_000_000 }, 2025, {
-      note: 'All pairs come to 2,303.1 billion dollars, and the total of direct investment abroad in the record by kind to 2,450.4 billion dollars (2025), a difference of -147.3 billion dollars. Two things make that total larger: it leaves in the loans that companies abroad gave to their owners here, which this table takes off, and some countries value companies there at market prices and here by the books, as the USA does.',
-    }),
   ),
   KAZ: joined(
-    listImfDip.of(
+    listImfDip.of({ other: 1_557_000_000 }, 2025, {
+      note: 'All pairs come to 18.5 billion dollars, and the total of direct investment abroad in the record by kind to 32.3 billion dollars (2025), a difference of -13.8 billion dollars. Two things make that total larger: it leaves in the loans that companies abroad gave to their owners here, which this table takes off, and some countries value companies there at market prices and here by the books, as the USA does.',
+    }),
+    listImfDipMeasured.of(
       {
         ARE: 1_188_000_000,
         BMU: -7120000000,
@@ -1875,12 +1838,12 @@ export const ownsCompaniesIn = {
         }),
       },
     ),
-    listImfDipCompaniesOther.of({ other: 1_557_000_000 }, 2025, {
-      note: 'All pairs come to 18.5 billion dollars, and the total of direct investment abroad in the record by kind to 32.3 billion dollars (2025), a difference of -13.8 billion dollars. Two things make that total larger: it leaves in the loans that companies abroad gave to their owners here, which this table takes off, and some countries value companies there at market prices and here by the books, as the USA does.',
-    }),
   ),
   KOR: joined(
-    listImfDip.of(
+    listImfDip.of({ other: 21_380_000_000 }, 2025, {
+      note: 'All pairs come to 789.8 billion dollars, and the total of direct investment abroad in the record by kind to 836.2 billion dollars (2025), a difference of -46.5 billion dollars. Two things make that total larger: it leaves in the loans that companies abroad gave to their owners here, which this table takes off, and some countries value companies there at market prices and here by the books, as the USA does.',
+    }),
+    listImfDipMeasured.of(
       {
         ARE: 2_221_000_000,
         AUS: 17_450_000_000,
@@ -1933,12 +1896,12 @@ export const ownsCompaniesIn = {
         }),
       },
     ),
-    listImfDipCompaniesOther.of({ other: 21_380_000_000 }, 2025, {
-      note: 'All pairs come to 789.8 billion dollars, and the total of direct investment abroad in the record by kind to 836.2 billion dollars (2025), a difference of -46.5 billion dollars. Two things make that total larger: it leaves in the loans that companies abroad gave to their owners here, which this table takes off, and some countries value companies there at market prices and here by the books, as the USA does.',
-    }),
   ),
   KWT: joined(
-    listImfDip.of(
+    listImfDip.of({ other: 8_933_000_000 }, 2025, {
+      note: 'All pairs come to 59.6 billion dollars, and the total of direct investment abroad in the record by kind to 60.9 billion dollars (2025), a difference of -1.3 billion dollars. Two things make that total larger: it leaves in the loans that companies abroad gave to their owners here, which this table takes off, and some countries value companies there at market prices and here by the books, as the USA does.',
+    }),
+    listImfDipMeasured.of(
       {
         ARE: 2_745_000_000,
         BHR: 19_250_000_000,
@@ -1972,12 +1935,13 @@ export const ownsCompaniesIn = {
         }),
       },
     ),
-    listImfDipCompaniesOther.of({ other: 8_933_000_000 }, 2025, {
-      note: 'All pairs come to 59.6 billion dollars, and the total of direct investment abroad in the record by kind to 60.9 billion dollars (2025), a difference of -1.3 billion dollars. Two things make that total larger: it leaves in the loans that companies abroad gave to their owners here, which this table takes off, and some countries value companies there at market prices and here by the books, as the USA does.',
-    }),
   ),
   LBR: joined(
-    listImfDip.of(
+    listImfDip.of({ other: 17_290_000 }, 2025, {
+      at: 'IMF DIP, reported by partners, INWD_D_NETLA_FALL_ALL, counterpart LBR, sum of 55 small pairs',
+      note: 'All pairs come to 16.5 billion dollars, and the total of direct investment abroad in the record by kind to 0.6 billion dollars (2025), a difference of 15.9 billion dollars. Two things make that total larger: it leaves in the loans that companies abroad gave to their owners here, which this table takes off, and some countries value companies there at market prices and here by the books, as the USA does.',
+    }),
+    listImfDipMeasured.of(
       {
         BGR: 15_890_000,
         CAN: 43_780_000,
@@ -2024,22 +1988,22 @@ export const ownsCompaniesIn = {
         }),
       },
     ),
-    listImfDip.of({ CYP: 24_660_000 }, 2023, {
+    listImfDipMeasured.of({ CYP: 24_660_000 }, 2023, {
       at: 'IMF DIP, CYP, reported, INWD_D_NETLA_FALL_ALL, counterpart LBR, 2023',
       note: 'LBR does not report, so this is what CYP reports. Many companies there only pass the money on to other countries.',
     }),
-    listImfDip.of({ GBR: 302_300_000, NOR: 6_344_000 }, 2024),
-    listImfDipCompaniesOther.of({ other: 17_290_000 }, 2025, {
-      at: 'IMF DIP, reported by partners, INWD_D_NETLA_FALL_ALL, counterpart LBR, sum of 55 small pairs',
-      note: 'All pairs come to 16.5 billion dollars, and the total of direct investment abroad in the record by kind to 0.6 billion dollars (2025), a difference of 15.9 billion dollars. Two things make that total larger: it leaves in the loans that companies abroad gave to their owners here, which this table takes off, and some countries value companies there at market prices and here by the books, as the USA does.',
-    }),
+    listImfDipMeasured.of({ GBR: 302_300_000, NOR: 6_344_000 }, 2024),
   ),
   LCA: joined(
-    listImfDip.of({ ABW: -11340000 }, 2024, {
+    listImfDip.of({ other: 2_653_000 }, 2025, {
+      at: 'IMF DIP, reported by partners, INWD_D_NETLA_FALL_ALL, counterpart LCA, sum of 63 small pairs',
+      note: 'All pairs come to 3.5 billion dollars, and the total of direct investment abroad in the record by kind to 0.7 billion dollars (2025), a difference of 2.8 billion dollars. Two things make that total larger: it leaves in the loans that companies abroad gave to their owners here, which this table takes off, and some countries value companies there at market prices and here by the books, as the USA does.',
+    }),
+    listImfDipMeasured.of({ ABW: -11340000 }, 2024, {
       at: 'IMF DIP, ABW, reported, INWD_D_NETLA_FALL_ALL, counterpart LCA, 2024',
       note: 'LCA does not report, so this is what ABW reports. Below zero: the companies there lent more to their owners than the stake is worth.',
     }),
-    listImfDip.of(
+    listImfDipMeasured.of(
       {
         AZE: 64_490_000,
         DOM: 3_600_000,
@@ -2070,17 +2034,16 @@ export const ownsCompaniesIn = {
         }),
       },
     ),
-    listImfDip.of({ LUX: 2_146_000_000 }, 2023, {
+    listImfDipMeasured.of({ LUX: 2_146_000_000 }, 2023, {
       at: 'IMF DIP, LUX, reported, INWD_D_NETLA_FALL_ALL, counterpart LCA, 2023',
       note: 'LCA does not report, so this is what LUX reports. Many companies there only pass the money on to other countries.',
     }),
-    listImfDipCompaniesOther.of({ other: 2_653_000 }, 2025, {
-      at: 'IMF DIP, reported by partners, INWD_D_NETLA_FALL_ALL, counterpart LCA, sum of 63 small pairs',
-      note: 'All pairs come to 3.5 billion dollars, and the total of direct investment abroad in the record by kind to 0.7 billion dollars (2025), a difference of 2.8 billion dollars. Two things make that total larger: it leaves in the loans that companies abroad gave to their owners here, which this table takes off, and some countries value companies there at market prices and here by the books, as the USA does.',
-    }),
   ),
   LTU: joined(
-    listImfDip.of(
+    listImfDip.of({ other: 781_200_000 }, 2025, {
+      note: 'All pairs come to 15.4 billion dollars, and the total of direct investment abroad in the record by kind to 20.6 billion dollars (2025), a difference of -5.2 billion dollars. Two things make that total larger: it leaves in the loans that companies abroad gave to their owners here, which this table takes off, and some countries value companies there at market prices and here by the books, as the USA does.',
+    }),
+    listImfDipMeasured.of(
       {
         BLR: 130_600_000,
         CYP: 211_700_000,
@@ -2110,12 +2073,12 @@ export const ownsCompaniesIn = {
         }),
       },
     ),
-    listImfDipCompaniesOther.of({ other: 781_200_000 }, 2025, {
-      note: 'All pairs come to 15.4 billion dollars, and the total of direct investment abroad in the record by kind to 20.6 billion dollars (2025), a difference of -5.2 billion dollars. Two things make that total larger: it leaves in the loans that companies abroad gave to their owners here, which this table takes off, and some countries value companies there at market prices and here by the books, as the USA does.',
-    }),
   ),
   LUX: joined(
-    listImfDip.of(
+    listImfDip.of({ other: 495_400_000_000 }, 2025, {
+      note: 'All pairs come to 4,854.1 billion dollars, and the total of direct investment abroad in the record by kind to 6,214.1 billion dollars (2025), a difference of -1,360 billion dollars. Two things make that total larger: it leaves in the loans that companies abroad gave to their owners here, which this table takes off, and some countries value companies there at market prices and here by the books, as the USA does.',
+    }),
+    listImfDipMeasured.of(
       {
         AGO: 589_600_000,
         ARE: 3_339_000_000,
@@ -2185,12 +2148,12 @@ export const ownsCompaniesIn = {
         ),
       },
     ),
-    listImfDipCompaniesOther.of({ other: 495_400_000_000 }, 2025, {
-      note: 'All pairs come to 4,854.1 billion dollars, and the total of direct investment abroad in the record by kind to 6,214.1 billion dollars (2025), a difference of -1,360 billion dollars. Two things make that total larger: it leaves in the loans that companies abroad gave to their owners here, which this table takes off, and some countries value companies there at market prices and here by the books, as the USA does.',
-    }),
   ),
   LVA: joined(
-    listImfDip.of(
+    listImfDip.of({ other: 900_100_000 }, 2025, {
+      note: 'All pairs come to 8 billion dollars, and the total of direct investment abroad in the record by kind to 10 billion dollars (2025), a difference of -1.9 billion dollars. Two things make that total larger: it leaves in the loans that companies abroad gave to their owners here, which this table takes off, and some countries value companies there at market prices and here by the books, as the USA does.',
+    }),
+    listImfDipMeasured.of(
       {
         BGR: 156_300_000,
         CYP: 166_900_000,
@@ -2220,12 +2183,12 @@ export const ownsCompaniesIn = {
         }),
       },
     ),
-    listImfDipCompaniesOther.of({ other: 900_100_000 }, 2025, {
-      note: 'All pairs come to 8 billion dollars, and the total of direct investment abroad in the record by kind to 10 billion dollars (2025), a difference of -1.9 billion dollars. Two things make that total larger: it leaves in the loans that companies abroad gave to their owners here, which this table takes off, and some countries value companies there at market prices and here by the books, as the USA does.',
-    }),
   ),
   MAR: joined(
-    listImfDip.of(
+    listImfDip.of({ other: 3_689_000_000 }, 2025, {
+      note: 'All pairs come to 12.3 billion dollars, and the total of direct investment abroad in the record by kind to 12.3 billion dollars (2025), a difference of 0 billion dollars. Two things make that total larger: it leaves in the loans that companies abroad gave to their owners here, which this table takes off, and some countries value companies there at market prices and here by the books, as the USA does.',
+    }),
+    listImfDipMeasured.of(
       {
         ARE: 547_500_000,
         BEL: 225_400_000,
@@ -2255,12 +2218,12 @@ export const ownsCompaniesIn = {
         }),
       },
     ),
-    listImfDipCompaniesOther.of({ other: 3_689_000_000 }, 2025, {
-      note: 'All pairs come to 12.3 billion dollars, and the total of direct investment abroad in the record by kind to 12.3 billion dollars (2025), a difference of 0 billion dollars. Two things make that total larger: it leaves in the loans that companies abroad gave to their owners here, which this table takes off, and some countries value companies there at market prices and here by the books, as the USA does.',
-    }),
   ),
   MLT: joined(
-    listImfDip.of(
+    listImfDip.of({ other: 38_510_000_000 }, 2025, {
+      note: 'All pairs come to 546.3 billion dollars, and the total of direct investment abroad in the record by kind to 684.9 billion dollars (2025), a difference of -138.6 billion dollars. Two things make that total larger: it leaves in the loans that companies abroad gave to their owners here, which this table takes off, and some countries value companies there at market prices and here by the books, as the USA does.',
+    }),
+    listImfDipMeasured.of(
       {
         ARE: 191_400_000,
         AZE: 501_600_000,
@@ -2307,12 +2270,13 @@ export const ownsCompaniesIn = {
         ),
       },
     ),
-    listImfDipCompaniesOther.of({ other: 38_510_000_000 }, 2025, {
-      note: 'All pairs come to 546.3 billion dollars, and the total of direct investment abroad in the record by kind to 684.9 billion dollars (2025), a difference of -138.6 billion dollars. Two things make that total larger: it leaves in the loans that companies abroad gave to their owners here, which this table takes off, and some countries value companies there at market prices and here by the books, as the USA does.',
-    }),
   ),
   MNE: joined(
-    listImfDip.of(
+    listImfDip.of({ other: 30_790_000 }, 2025, {
+      at: 'IMF DIP, reported by partners, INWD_D_NETLA_FALL_ALL, counterpart MNE, sum of 59 small pairs',
+      note: 'All pairs come to 0.2 billion dollars, and the total of direct investment abroad in the record by kind to 0.4 billion dollars (2025), a difference of -0.2 billion dollars. Two things make that total larger: it leaves in the loans that companies abroad gave to their owners here, which this table takes off, and some countries value companies there at market prices and here by the books, as the USA does.',
+    }),
+    listImfDipMeasured.of(
       {
         ALB: 10_060_000,
         AUT: -63330000,
@@ -2351,17 +2315,16 @@ export const ownsCompaniesIn = {
         }),
       },
     ),
-    listImfDip.of({ LUX: -123900000 }, 2023, {
+    listImfDipMeasured.of({ LUX: -123900000 }, 2023, {
       at: 'IMF DIP, LUX, reported, INWD_D_NETLA_FALL_ALL, counterpart MNE, 2023',
       note: 'MNE does not report, so this is what LUX reports. Below zero: the companies there lent more to their owners than the stake is worth. Many companies there only pass the money on to other countries.',
     }),
-    listImfDipCompaniesOther.of({ other: 30_790_000 }, 2025, {
-      at: 'IMF DIP, reported by partners, INWD_D_NETLA_FALL_ALL, counterpart MNE, sum of 59 small pairs',
-      note: 'All pairs come to 0.2 billion dollars, and the total of direct investment abroad in the record by kind to 0.4 billion dollars (2025), a difference of -0.2 billion dollars. Two things make that total larger: it leaves in the loans that companies abroad gave to their owners here, which this table takes off, and some countries value companies there at market prices and here by the books, as the USA does.',
-    }),
   ),
   MUS: joined(
-    listImfDip.of(
+    listImfDip.of({ other: 593_200_000 }, 2025, {
+      note: 'All pairs come to 348.8 billion dollars, and the total of direct investment abroad in the record by kind to 436.2 billion dollars (2024), a difference of -87.4 billion dollars. Two things make that total larger: it leaves in the loans that companies abroad gave to their owners here, which this table takes off, and some countries value companies there at market prices and here by the books, as the USA does.',
+    }),
+    listImfDipMeasured.of(
       {
         AGO: 961_000_000,
         ARE: 6_401_000_000,
@@ -2480,12 +2443,12 @@ export const ownsCompaniesIn = {
         ),
       },
     ),
-    listImfDipCompaniesOther.of({ other: 593_200_000 }, 2025, {
-      note: 'All pairs come to 348.8 billion dollars, and the total of direct investment abroad in the record by kind to 436.2 billion dollars (2024), a difference of -87.4 billion dollars. Two things make that total larger: it leaves in the loans that companies abroad gave to their owners here, which this table takes off, and some countries value companies there at market prices and here by the books, as the USA does.',
-    }),
   ),
   MYS: joined(
-    listImfDip.of(
+    listImfDip.of({ other: 25_630_000_000 }, 2025, {
+      note: 'All pairs come to 145.3 billion dollars, and the total of direct investment abroad in the record by kind to 191.9 billion dollars (2025), a difference of -46.6 billion dollars. Two things make that total larger: it leaves in the loans that companies abroad gave to their owners here, which this table takes off, and some countries value companies there at market prices and here by the books, as the USA does.',
+    }),
+    listImfDipMeasured.of(
       {
         ARE: 649_400_000,
         AUS: 950_700_000,
@@ -2518,12 +2481,12 @@ export const ownsCompaniesIn = {
         }),
       },
     ),
-    listImfDipCompaniesOther.of({ other: 25_630_000_000 }, 2025, {
-      note: 'All pairs come to 145.3 billion dollars, and the total of direct investment abroad in the record by kind to 191.9 billion dollars (2025), a difference of -46.6 billion dollars. Two things make that total larger: it leaves in the loans that companies abroad gave to their owners here, which this table takes off, and some countries value companies there at market prices and here by the books, as the USA does.',
-    }),
   ),
   NGA: joined(
-    listImfDip.of(
+    listImfDip.of({ other: 4_198_000_000 }, 2025, {
+      note: 'All pairs come to 18.5 billion dollars, and the total of direct investment abroad in the record by kind to 18.5 billion dollars (2025), a difference of -0.1 billion dollars. Two things make that total larger: it leaves in the loans that companies abroad gave to their owners here, which this table takes off, and some countries value companies there at market prices and here by the books, as the USA does.',
+    }),
+    listImfDipMeasured.of(
       {
         BMU: 1_290_000_000,
         CHN: 4_576_000_000,
@@ -2550,12 +2513,12 @@ export const ownsCompaniesIn = {
         }),
       },
     ),
-    listImfDipCompaniesOther.of({ other: 4_198_000_000 }, 2025, {
-      note: 'All pairs come to 18.5 billion dollars, and the total of direct investment abroad in the record by kind to 18.5 billion dollars (2025), a difference of -0.1 billion dollars. Two things make that total larger: it leaves in the loans that companies abroad gave to their owners here, which this table takes off, and some countries value companies there at market prices and here by the books, as the USA does.',
-    }),
   ),
   NLD: joined(
-    listImfDip.of(
+    listImfDip.of({ other: 29_660_000_000 }, 2025, {
+      note: 'All pairs come to 4,950.7 billion dollars, and the total of direct investment abroad in the record by kind to 6,861 billion dollars (2025), a difference of -1,910.3 billion dollars. Two things make that total larger: it leaves in the loans that companies abroad gave to their owners here, which this table takes off, and some countries value companies there at market prices and here by the books, as the USA does.',
+    }),
+    listImfDipMeasured.of(
       {
         AGO: 2_478_000_000,
         ALB: 1_735_000_000,
@@ -2664,12 +2627,12 @@ export const ownsCompaniesIn = {
         ),
       },
     ),
-    listImfDipCompaniesOther.of({ other: 29_660_000_000 }, 2025, {
-      note: 'All pairs come to 4,950.7 billion dollars, and the total of direct investment abroad in the record by kind to 6,861 billion dollars (2025), a difference of -1,910.3 billion dollars. Two things make that total larger: it leaves in the loans that companies abroad gave to their owners here, which this table takes off, and some countries value companies there at market prices and here by the books, as the USA does.',
-    }),
   ),
   NOR: joined(
-    listImfDip.of(
+    listImfDip.of({ other: 18_310_000_000 }, 2024, {
+      note: 'All pairs come to 231.5 billion dollars, and the total of direct investment abroad in the record by kind to 310.1 billion dollars (2025), a difference of -78.6 billion dollars. Two things make that total larger: it leaves in the loans that companies abroad gave to their owners here, which this table takes off, and some countries value companies there at market prices and here by the books, as the USA does.',
+    }),
+    listImfDipMeasured.of(
       {
         AGO: -621200000,
         AZE: -858900000,
@@ -2714,12 +2677,13 @@ export const ownsCompaniesIn = {
         }),
       },
     ),
-    listImfDipCompaniesOther.of({ other: 18_310_000_000 }, 2024, {
-      note: 'All pairs come to 231.5 billion dollars, and the total of direct investment abroad in the record by kind to 310.1 billion dollars (2025), a difference of -78.6 billion dollars. Two things make that total larger: it leaves in the loans that companies abroad gave to their owners here, which this table takes off, and some countries value companies there at market prices and here by the books, as the USA does.',
-    }),
   ),
   PAN: joined(
-    listImfDip.of(
+    listImfDip.of({ other: 484_000_000 }, 2025, {
+      at: 'IMF DIP, reported by partners, INWD_D_NETLA_FALL_ALL, counterpart PAN, sum of 56 small pairs',
+      note: 'All pairs come to 59.6 billion dollars, and the total of direct investment abroad in the record by kind to 8.6 billion dollars (2025), a difference of 51 billion dollars. Two things make that total larger: it leaves in the loans that companies abroad gave to their owners here, which this table takes off, and some countries value companies there at market prices and here by the books, as the USA does.',
+    }),
+    listImfDipMeasured.of(
       {
         ARG: 890_900_000,
         AZE: 206_300_000,
@@ -2802,7 +2766,7 @@ export const ownsCompaniesIn = {
         ),
       },
     ),
-    listImfDip.of({ LUX: 2_681_000_000, SAU: 805_500_000 }, 2023, {
+    listImfDipMeasured.of({ LUX: 2_681_000_000, SAU: 805_500_000 }, 2023, {
       note: words(
         'PAN does not report, so this is what ',
         {
@@ -2812,17 +2776,16 @@ export const ownsCompaniesIn = {
         ' Many of the owners there are companies that belong to people elsewhere.',
       ),
     }),
-    listImfDip.of({ NOR: -145500000 }, 2024, {
+    listImfDipMeasured.of({ NOR: -145500000 }, 2024, {
       at: 'IMF DIP, NOR, reported, INWD_D_NETLA_FALL_ALL, counterpart PAN, 2024',
       note: 'PAN does not report, so this is what NOR reports. Below zero: the companies there lent more to their owners than the stake is worth. Many of the owners there are companies that belong to people elsewhere.',
     }),
-    listImfDipCompaniesOther.of({ other: 484_000_000 }, 2025, {
-      at: 'IMF DIP, reported by partners, INWD_D_NETLA_FALL_ALL, counterpart PAN, sum of 56 small pairs',
-      note: 'All pairs come to 59.6 billion dollars, and the total of direct investment abroad in the record by kind to 8.6 billion dollars (2025), a difference of 51 billion dollars. Two things make that total larger: it leaves in the loans that companies abroad gave to their owners here, which this table takes off, and some countries value companies there at market prices and here by the books, as the USA does.',
-    }),
   ),
   POL: joined(
-    listImfDip.of(
+    listImfDip.of({ other: 10_860_000_000 }, 2025, {
+      note: 'All pairs come to 45.7 billion dollars, and the total of direct investment abroad in the record by kind to 130.5 billion dollars (2025), a difference of -84.7 billion dollars. Two things make that total larger: it leaves in the loans that companies abroad gave to their owners here, which this table takes off, and some countries value companies there at market prices and here by the books, as the USA does.',
+    }),
+    listImfDipMeasured.of(
       {
         CAN: 1_333_000_000,
         CHL: 1_285_000_000,
@@ -2850,12 +2813,12 @@ export const ownsCompaniesIn = {
         }),
       },
     ),
-    listImfDipCompaniesOther.of({ other: 10_860_000_000 }, 2025, {
-      note: 'All pairs come to 45.7 billion dollars, and the total of direct investment abroad in the record by kind to 130.5 billion dollars (2025), a difference of -84.7 billion dollars. Two things make that total larger: it leaves in the loans that companies abroad gave to their owners here, which this table takes off, and some countries value companies there at market prices and here by the books, as the USA does.',
-    }),
   ),
   PRT: joined(
-    listImfDip.of(
+    listImfDip.of({ other: 3_821_000_000 }, 2025, {
+      note: 'All pairs come to 91.4 billion dollars, and the total of direct investment abroad in the record by kind to 122.1 billion dollars (2025), a difference of -30.7 billion dollars. Two things make that total larger: it leaves in the loans that companies abroad gave to their owners here, which this table takes off, and some countries value companies there at market prices and here by the books, as the USA does.',
+    }),
+    listImfDipMeasured.of(
       {
         AGO: 3_363_000_000,
         AUS: 1_337_000_000,
@@ -2898,12 +2861,12 @@ export const ownsCompaniesIn = {
         }),
       },
     ),
-    listImfDipCompaniesOther.of({ other: 3_821_000_000 }, 2025, {
-      note: 'All pairs come to 91.4 billion dollars, and the total of direct investment abroad in the record by kind to 122.1 billion dollars (2025), a difference of -30.7 billion dollars. Two things make that total larger: it leaves in the loans that companies abroad gave to their owners here, which this table takes off, and some countries value companies there at market prices and here by the books, as the USA does.',
-    }),
   ),
   QAT: joined(
-    listImfDip.of(
+    listImfDip.of({ other: 1_238_000_000 }, 2025, {
+      at: 'IMF DIP, reported by partners, INWD_D_NETLA_FALL_ALL, counterpart QAT, sum of 64 small pairs',
+    }),
+    listImfDipMeasured.of(
       {
         ARG: 339_500_000,
         AUS: 358_100_000,
@@ -2952,18 +2915,19 @@ export const ownsCompaniesIn = {
         }),
       },
     ),
-    listImfDip.of({ LUX: 11_390_000_000, SAU: 2_846_000_000 }, 2023, {
+    listImfDipMeasured.of({ LUX: 11_390_000_000, SAU: 2_846_000_000 }, 2023, {
       note: words('QAT does not report, so this is what ', {
         LUX: 'LUX reports. Many companies there only pass the money on to other countries.',
         SAU: 'SAU reports.',
       }),
     }),
-    listImfDipCompaniesOther.of({ other: 1_238_000_000 }, 2025, {
-      at: 'IMF DIP, reported by partners, INWD_D_NETLA_FALL_ALL, counterpart QAT, sum of 64 small pairs',
-    }),
   ),
   RUS: joined(
-    listImfDip.of(
+    listImfDip.of({ other: 25_600_000_000 }, 2025, {
+      at: 'IMF DIP, reported by partners, INWD_D_NETLA_FALL_ALL, counterpart RUS, sum of 81 small pairs',
+      note: 'All pairs come to 185.3 billion dollars, and the total of direct investment abroad in the record by kind to 275.1 billion dollars (2025), a difference of -89.7 billion dollars. Two things make that total larger: it leaves in the loans that companies abroad gave to their owners here, which this table takes off, and some countries value companies there at market prices and here by the books, as the USA does.',
+    }),
+    listImfDipMeasured.of(
       {
         AUT: 15_840_000_000,
         AZE: 2_937_000_000,
@@ -2996,17 +2960,17 @@ export const ownsCompaniesIn = {
         }),
       },
     ),
-    listImfDip.of({ LUX: -6879000000 }, 2023, {
+    listImfDipMeasured.of({ LUX: -6879000000 }, 2023, {
       at: 'IMF DIP, LUX, reported, INWD_D_NETLA_FALL_ALL, counterpart RUS, 2023',
       note: 'RUS does not report, so this is what LUX reports. Below zero: the companies there lent more to their owners than the stake is worth. Many companies there only pass the money on to other countries.',
     }),
-    listImfDipCompaniesOther.of({ other: 25_600_000_000 }, 2025, {
-      at: 'IMF DIP, reported by partners, INWD_D_NETLA_FALL_ALL, counterpart RUS, sum of 81 small pairs',
-      note: 'All pairs come to 185.3 billion dollars, and the total of direct investment abroad in the record by kind to 275.1 billion dollars (2025), a difference of -89.7 billion dollars. Two things make that total larger: it leaves in the loans that companies abroad gave to their owners here, which this table takes off, and some countries value companies there at market prices and here by the books, as the USA does.',
-    }),
   ),
   SGP: joined(
-    listImfDip.of(
+    listImfDip.of({ other: 5_768_000_000 }, 2025, {
+      at: 'IMF DIP, reported by partners, INWD_D_NETLA_FALL_ALL, counterpart SGP, sum of 51 small pairs',
+      note: 'All pairs come to 1,182 billion dollars, and the total of direct investment abroad in the record by kind to 2,068.3 billion dollars (2025), a difference of -886.3 billion dollars. Two things make that total larger: it leaves in the loans that companies abroad gave to their owners here, which this table takes off, and some countries value companies there at market prices and here by the books, as the USA does.',
+    }),
+    listImfDipMeasured.of(
       {
         ARG: 911_700_000,
         AUS: 31_290_000_000,
@@ -3111,21 +3075,20 @@ export const ownsCompaniesIn = {
         ),
       },
     ),
-    listImfDip.of({ NOR: 757_400_000 }, 2024, {
+    listImfDipMeasured.of({ NOR: 757_400_000 }, 2024, {
       at: 'IMF DIP, NOR, reported, INWD_D_NETLA_FALL_ALL, counterpart SGP, 2024',
       note: 'SGP does not report, so this is what NOR reports. Many of the owners there are companies that belong to people elsewhere.',
     }),
-    listImfDip.of({ SAU: 956_600_000 }, 2023, {
+    listImfDipMeasured.of({ SAU: 956_600_000 }, 2023, {
       at: 'IMF DIP, SAU, reported, INWD_D_NETLA_FALL_ALL, counterpart SGP, 2023',
       note: 'SGP does not report, so this is what SAU reports. Many of the owners there are companies that belong to people elsewhere.',
     }),
-    listImfDipCompaniesOther.of({ other: 5_768_000_000 }, 2025, {
-      at: 'IMF DIP, reported by partners, INWD_D_NETLA_FALL_ALL, counterpart SGP, sum of 51 small pairs',
-      note: 'All pairs come to 1,182 billion dollars, and the total of direct investment abroad in the record by kind to 2,068.3 billion dollars (2025), a difference of -886.3 billion dollars. Two things make that total larger: it leaves in the loans that companies abroad gave to their owners here, which this table takes off, and some countries value companies there at market prices and here by the books, as the USA does.',
-    }),
   ),
   SRB: joined(
-    listImfDip.of(
+    listImfDip.of({ other: 920_400_000 }, 2025, {
+      note: 'All pairs come to 7.6 billion dollars, and the total of direct investment abroad in the record by kind to 7.7 billion dollars (2025), a difference of -0.2 billion dollars. Two things make that total larger: it leaves in the loans that companies abroad gave to their owners here, which this table takes off, and some countries value companies there at market prices and here by the books, as the USA does.',
+    }),
+    listImfDipMeasured.of(
       {
         AUT: 143_000_000,
         BGR: 187_500_000,
@@ -3153,12 +3116,12 @@ export const ownsCompaniesIn = {
         }),
       },
     ),
-    listImfDipCompaniesOther.of({ other: 920_400_000 }, 2025, {
-      note: 'All pairs come to 7.6 billion dollars, and the total of direct investment abroad in the record by kind to 7.7 billion dollars (2025), a difference of -0.2 billion dollars. Two things make that total larger: it leaves in the loans that companies abroad gave to their owners here, which this table takes off, and some countries value companies there at market prices and here by the books, as the USA does.',
-    }),
   ),
   SVN: joined(
-    listImfDip.of(
+    listImfDip.of({ other: 987_200_000 }, 2025, {
+      note: 'All pairs come to 13.2 billion dollars, and the total of direct investment abroad in the record by kind to 19.6 billion dollars (2025), a difference of -6.4 billion dollars. Two things make that total larger: it leaves in the loans that companies abroad gave to their owners here, which this table takes off, and some countries value companies there at market prices and here by the books, as the USA does.',
+    }),
+    listImfDipMeasured.of(
       {
         AUT: 176_700_000,
         BIH: 984_000_000,
@@ -3183,12 +3146,12 @@ export const ownsCompaniesIn = {
         note: { CHE: 'Many companies there only pass the money on to other countries.', rest: '' },
       },
     ),
-    listImfDipCompaniesOther.of({ other: 987_200_000 }, 2025, {
-      note: 'All pairs come to 13.2 billion dollars, and the total of direct investment abroad in the record by kind to 19.6 billion dollars (2025), a difference of -6.4 billion dollars. Two things make that total larger: it leaves in the loans that companies abroad gave to their owners here, which this table takes off, and some countries value companies there at market prices and here by the books, as the USA does.',
-    }),
   ),
   SWE: joined(
-    listImfDip.of(
+    listImfDip.of({ other: 19_400_000_000 }, 2025, {
+      note: 'All pairs come to 595.6 billion dollars, and the total of direct investment abroad in the record by kind to 786.8 billion dollars (2025), a difference of -191.2 billion dollars. Two things make that total larger: it leaves in the loans that companies abroad gave to their owners here, which this table takes off, and some countries value companies there at market prices and here by the books, as the USA does.',
+    }),
+    listImfDipMeasured.of(
       {
         ARG: 704_500_000,
         AUS: 6_864_000_000,
@@ -3250,12 +3213,12 @@ export const ownsCompaniesIn = {
         }),
       },
     ),
-    listImfDipCompaniesOther.of({ other: 19_400_000_000 }, 2025, {
-      note: 'All pairs come to 595.6 billion dollars, and the total of direct investment abroad in the record by kind to 786.8 billion dollars (2025), a difference of -191.2 billion dollars. Two things make that total larger: it leaves in the loans that companies abroad gave to their owners here, which this table takes off, and some countries value companies there at market prices and here by the books, as the USA does.',
-    }),
   ),
   TGO: joined(
-    listImfDip.of(
+    listImfDip.of({ other: 385_400 }, 2025, {
+      at: 'IMF DIP, reported by partners, INWD_D_NETLA_FALL_ALL, counterpart TGO, sum of 62 small pairs',
+    }),
+    listImfDipMeasured.of(
       {
         CIV: 928_300_000,
         FRA: 253_400_000,
@@ -3284,13 +3247,13 @@ export const ownsCompaniesIn = {
         }),
       },
     ),
-    listImfDip.of({ GNB: 30_580_000, TZA: 12_300_000 }, 2023),
-    listImfDipCompaniesOther.of({ other: 385_400 }, 2025, {
-      at: 'IMF DIP, reported by partners, INWD_D_NETLA_FALL_ALL, counterpart TGO, sum of 62 small pairs',
-    }),
+    listImfDipMeasured.of({ GNB: 30_580_000, TZA: 12_300_000 }, 2023),
   ),
   THA: joined(
-    listImfDip.of(
+    listImfDip.of({ other: 9_185_000_000 }, 2025, {
+      note: 'All pairs come to 215.6 billion dollars, and the total of direct investment abroad in the record by kind to 229.5 billion dollars (2025), a difference of -13.9 billion dollars. Two things make that total larger: it leaves in the loans that companies abroad gave to their owners here, which this table takes off, and some countries value companies there at market prices and here by the books, as the USA does.',
+    }),
+    listImfDipMeasured.of(
       {
         ARE: 715_300_000,
         AUS: 3_829_000_000,
@@ -3333,12 +3296,12 @@ export const ownsCompaniesIn = {
         }),
       },
     ),
-    listImfDipCompaniesOther.of({ other: 9_185_000_000 }, 2025, {
-      note: 'All pairs come to 215.6 billion dollars, and the total of direct investment abroad in the record by kind to 229.5 billion dollars (2025), a difference of -13.9 billion dollars. Two things make that total larger: it leaves in the loans that companies abroad gave to their owners here, which this table takes off, and some countries value companies there at market prices and here by the books, as the USA does.',
-    }),
   ),
   TWN: joined(
-    listImfDip.of(
+    listImfDip.of({ other: 3_767_000_000 }, 2025, {
+      at: 'IMF DIP, reported by partners, INWD_D_NETLA_FALL_ALL, counterpart TWN, sum of 68 small pairs',
+    }),
+    listImfDipMeasured.of(
       {
         AUS: 2_590_000_000,
         CAN: 4_441_000_000,
@@ -3383,12 +3346,13 @@ export const ownsCompaniesIn = {
         }),
       },
     ),
-    listImfDipCompaniesOther.of({ other: 3_767_000_000 }, 2025, {
-      at: 'IMF DIP, reported by partners, INWD_D_NETLA_FALL_ALL, counterpart TWN, sum of 68 small pairs',
-    }),
   ),
   URY: joined(
-    listImfDip.of(
+    listImfDip.of({ other: 405_300_000 }, 2025, {
+      at: 'IMF DIP, reported by partners, INWD_D_NETLA_FALL_ALL, counterpart URY, sum of 62 small pairs',
+      note: 'All pairs come to 32.2 billion dollars, and the total of direct investment abroad in the record by kind to 24.1 billion dollars (2025), a difference of 8 billion dollars. Two things make that total larger: it leaves in the loans that companies abroad gave to their owners here, which this table takes off, and some countries value companies there at market prices and here by the books, as the USA does.',
+    }),
+    listImfDipMeasured.of(
       {
         ARG: 7_512_000_000,
         BRA: 4_800_000_000,
@@ -3419,24 +3383,68 @@ export const ownsCompaniesIn = {
         }),
       },
     ),
-    listImfDip.of({ LUX: 1_173_000_000, SAU: 484_600_000, SGP: 158_900_000 }, 2023, {
+    listImfDipMeasured.of({ LUX: 1_173_000_000, SAU: 484_600_000, SGP: 158_900_000 }, 2023, {
       note: words('URY does not report, so this is what ', {
         LUX: 'LUX reports. Many companies there only pass the money on to other countries.',
         SAU: 'SAU reports.',
         SGP: 'SGP reports. Many companies there only pass the money on to other countries.',
       }),
     }),
-    listImfDipCompaniesOther.of({ other: 405_300_000 }, 2025, {
-      at: 'IMF DIP, reported by partners, INWD_D_NETLA_FALL_ALL, counterpart URY, sum of 62 small pairs',
-      note: 'All pairs come to 32.2 billion dollars, and the total of direct investment abroad in the record by kind to 24.1 billion dollars (2025), a difference of 8 billion dollars. Two things make that total larger: it leaves in the loans that companies abroad gave to their owners here, which this table takes off, and some countries value companies there at market prices and here by the books, as the USA does.',
+  ),
+  USA: joined(
+    listImfDip.of({ other: 500_900_000_000 }, 2025, {
+      note: 'All pairs come to 7,135.8 billion dollars, and the total of direct investment abroad in the record by kind to 13,775.6 billion dollars (2025), a difference of -6,639.8 billion dollars. Two things make that total larger: it leaves in the loans that companies abroad gave to their owners here, which this table takes off, and some countries value companies there at market prices and here by the books, as the USA does.',
     }),
+    listImfDipMeasured.of(
+      {
+        AUS: 190_400_000_000,
+        BEL: 55_040_000_000,
+        BHS: 45_040_000_000,
+        BMU: 196_800_000_000,
+        BRA: 90_220_000_000,
+        CAN: 488_100_000_000,
+        CHE: 235_200_000_000,
+        CHL: 38_390_000_000,
+        CHN: 120_500_000_000,
+        CYM: 351_000_000_000,
+        DEU: 239_300_000_000,
+        ESP: 33_240_000_000,
+        FRA: 124_800_000_000,
+        GBR: 1_115_000_000_000,
+        HKG: 103_700_000_000,
+        IND: 68_650_000_000,
+        IRL: 511_900_000_000,
+        ISR: 59_700_000_000,
+        ITA: 41_640_000_000,
+        JPN: 74_280_000_000,
+        KOR: 37_440_000_000,
+        LUX: 645_300_000_000,
+        MEX: 168_800_000_000,
+        NLD: 1_044_000_000_000,
+        SGP: 484_200_000_000,
+        SWE: 72_460_000_000,
+      },
+      2025,
+      {
+        at: 'IMF DIP, USA, reported, OTWD_D_NETAL_FALL_ALL, counterpart {cell}, 2025',
+        note: words('', {
+          'BEL BHS BMU CHE CYM HKG IRL LUX NLD SGP':
+            'Many companies there only pass the money on to other countries.',
+          rest: '',
+        }),
+      },
+    ),
   ),
   VCT: joined(
-    listImfDip.of({ ARM: 12_080_000 }, 2023, {
+    listImfDip.of({ other: 2_660_000 }, 2025, {
+      at: 'IMF DIP, reported by partners, INWD_D_NETLA_FALL_ALL, counterpart VCT, sum of 56 small pairs',
+      note: 'All pairs come to 2.8 billion dollars, and the total of direct investment abroad in the record by kind to 0.1 billion dollars (2025), a difference of 2.7 billion dollars. Two things make that total larger: it leaves in the loans that companies abroad gave to their owners here, which this table takes off, and some countries value companies there at market prices and here by the books, as the USA does.',
+    }),
+    listImfDipMeasured.of({ ARM: 12_080_000 }, 2023, {
       at: 'IMF DIP, ARM, reported, INWD_D_NETLA_FALL_ALL, counterpart VCT, 2023',
       note: 'VCT does not report, so this is what ARM reports.',
     }),
-    listImfDip.of(
+    listImfDipMeasured.of(
       {
         AZE: 2_922_000,
         BGR: 16_260_000,
@@ -3477,13 +3485,13 @@ export const ownsCompaniesIn = {
         }),
       },
     ),
-    listImfDipCompaniesOther.of({ other: 2_660_000 }, 2025, {
-      at: 'IMF DIP, reported by partners, INWD_D_NETLA_FALL_ALL, counterpart VCT, sum of 56 small pairs',
-      note: 'All pairs come to 2.8 billion dollars, and the total of direct investment abroad in the record by kind to 0.1 billion dollars (2025), a difference of 2.7 billion dollars. Two things make that total larger: it leaves in the loans that companies abroad gave to their owners here, which this table takes off, and some countries value companies there at market prices and here by the books, as the USA does.',
-    }),
   ),
   WSM: joined(
-    listImfDip.of(
+    listImfDip.of({ other: 146_300 }, 2025, {
+      at: 'IMF DIP, reported by partners, INWD_D_NETLA_FALL_ALL, counterpart WSM, sum of 52 small pairs',
+      note: 'All pairs come to 47.4 billion dollars, and the total of direct investment abroad in the record by kind to 0 billion dollars (2025), a difference of 47.4 billion dollars. Two things make that total larger: it leaves in the loans that companies abroad gave to their owners here, which this table takes off, and some countries value companies there at market prices and here by the books, as the USA does.',
+    }),
+    listImfDipMeasured.of(
       {
         BGD: 5_459_000,
         CHN: 42_760_000_000,
@@ -3518,17 +3526,16 @@ export const ownsCompaniesIn = {
         }),
       },
     ),
-    listImfDip.of({ LSO: -2856000 }, 2024, {
+    listImfDipMeasured.of({ LSO: -2856000 }, 2024, {
       at: 'IMF DIP, LSO, reported, INWD_D_NETLA_FALL_ALL, counterpart WSM, 2024',
       note: 'WSM does not report, so this is what LSO reports. Below zero: the companies there lent more to their owners than the stake is worth.',
     }),
-    listImfDipCompaniesOther.of({ other: 146_300 }, 2025, {
-      at: 'IMF DIP, reported by partners, INWD_D_NETLA_FALL_ALL, counterpart WSM, sum of 52 small pairs',
-      note: 'All pairs come to 47.4 billion dollars, and the total of direct investment abroad in the record by kind to 0 billion dollars (2025), a difference of 47.4 billion dollars. Two things make that total larger: it leaves in the loans that companies abroad gave to their owners here, which this table takes off, and some countries value companies there at market prices and here by the books, as the USA does.',
-    }),
   ),
   ZAF: joined(
-    listImfDip.of(
+    listImfDip.of({ other: 4_115_000_000 }, 2025, {
+      note: 'All pairs come to 179.5 billion dollars, and the total of direct investment abroad in the record by kind to 193.7 billion dollars (2025), a difference of -14.2 billion dollars. Two things make that total larger: it leaves in the loans that companies abroad gave to their owners here, which this table takes off, and some countries value companies there at market prices and here by the books, as the USA does.',
+    }),
+    listImfDipMeasured.of(
       {
         ARE: 3_898_000_000,
         AUS: 9_631_000_000,
@@ -3581,12 +3588,12 @@ export const ownsCompaniesIn = {
         }),
       },
     ),
-    listImfDipCompaniesOther.of({ other: 4_115_000_000 }, 2025, {
-      note: 'All pairs come to 179.5 billion dollars, and the total of direct investment abroad in the record by kind to 193.7 billion dollars (2025), a difference of -14.2 billion dollars. Two things make that total larger: it leaves in the loans that companies abroad gave to their owners here, which this table takes off, and some countries value companies there at market prices and here by the books, as the USA does.',
-    }),
   ),
   AIA: joined(
-    listImfDip.of(
+    listImfDip.of({ other: 3_283_000 }, 2025, {
+      at: 'IMF DIP, reported by partners, INWD_D_NETLA_FALL_ALL, counterpart AIA, sum of 58 small pairs',
+    }),
+    listImfDipMeasured.of(
       {
         AZE: 88_150_000,
         BRA: 21_820_000,
@@ -3617,16 +3624,17 @@ export const ownsCompaniesIn = {
         }),
       },
     ),
-    listImfDip.of({ LUX: 563_200_000 }, 2023, {
+    listImfDipMeasured.of({ LUX: 563_200_000 }, 2023, {
       at: 'IMF DIP, LUX, reported, INWD_D_NETLA_FALL_ALL, counterpart AIA, 2023',
       note: 'AIA does not report, so this is what LUX reports. Many companies there only pass the money on to other countries.',
     }),
-    listImfDipCompaniesOther.of({ other: 3_283_000 }, 2025, {
-      at: 'IMF DIP, reported by partners, INWD_D_NETLA_FALL_ALL, counterpart AIA, sum of 58 small pairs',
-    }),
   ),
   AND: joined(
-    listImfDip.of(
+    listImfDip.of({ other: 14_360_000 }, 2025, {
+      at: 'IMF DIP, reported by partners, INWD_D_NETLA_FALL_ALL, counterpart AND, sum of 57 small pairs',
+      note: 'All pairs come to 3.7 billion dollars, and the total of direct investment abroad in the record by kind to 2.7 billion dollars (2025), a difference of 1 billion dollars. Two things make that total larger: it leaves in the loans that companies abroad gave to their owners here, which this table takes off, and some countries value companies there at market prices and here by the books, as the USA does.',
+    }),
+    listImfDipMeasured.of(
       {
         AZE: 15_390_000,
         BEL: 47_000_000,
@@ -3667,18 +3675,18 @@ export const ownsCompaniesIn = {
         }),
       },
     ),
-    listImfDip.of({ FRA: 465_600_000, NOR: 14_800_000 }, 2024),
-    listImfDip.of({ LUX: 293_500_000 }, 2023, {
+    listImfDipMeasured.of({ FRA: 465_600_000, NOR: 14_800_000 }, 2024),
+    listImfDipMeasured.of({ LUX: 293_500_000 }, 2023, {
       at: 'IMF DIP, LUX, reported, INWD_D_NETLA_FALL_ALL, counterpart AND, 2023',
       note: 'AND does not report, so this is what LUX reports. Many companies there only pass the money on to other countries.',
     }),
-    listImfDipCompaniesOther.of({ other: 14_360_000 }, 2025, {
-      at: 'IMF DIP, reported by partners, INWD_D_NETLA_FALL_ALL, counterpart AND, sum of 57 small pairs',
-      note: 'All pairs come to 3.7 billion dollars, and the total of direct investment abroad in the record by kind to 2.7 billion dollars (2025), a difference of 1 billion dollars. Two things make that total larger: it leaves in the loans that companies abroad gave to their owners here, which this table takes off, and some countries value companies there at market prices and here by the books, as the USA does.',
-    }),
   ),
   BMU: joined(
-    listImfDip.of(
+    listImfDip.of({ other: 20_520_000 }, 2025, {
+      at: 'IMF DIP, reported by partners, INWD_D_NETLA_FALL_ALL, counterpart BMU, sum of 31 small pairs',
+      note: 'All pairs come to 707.9 billion dollars, and the total of direct investment abroad in the record by kind to 0.2 billion dollars (2025), a difference of 707.7 billion dollars. Two things make that total larger: it leaves in the loans that companies abroad gave to their owners here, which this table takes off, and some countries value companies there at market prices and here by the books, as the USA does.',
+    }),
+    listImfDipMeasured.of(
       {
         ARG: 1_802_000_000,
         AUS: 35_040_000_000,
@@ -3791,7 +3799,7 @@ export const ownsCompaniesIn = {
         ),
       },
     ),
-    listImfDip.of(
+    listImfDipMeasured.of(
       {
         BFA: 335_100_000,
         KWT: 729_500_000,
@@ -3816,7 +3824,7 @@ export const ownsCompaniesIn = {
         ),
       },
     ),
-    listImfDip.of({ CIV: -10140000, SAU: 3_106_000_000, TZA: 305_400_000 }, 2023, {
+    listImfDipMeasured.of({ CIV: -10140000, SAU: 3_106_000_000, TZA: 305_400_000 }, 2023, {
       note: words(
         'BMU does not report, so this is what ',
         {
@@ -3827,17 +3835,16 @@ export const ownsCompaniesIn = {
         ' Many of the owners there are companies that belong to people elsewhere.',
       ),
     }),
-    listImfDipCompaniesOther.of({ other: 20_520_000 }, 2025, {
-      at: 'IMF DIP, reported by partners, INWD_D_NETLA_FALL_ALL, counterpart BMU, sum of 31 small pairs',
-      note: 'All pairs come to 707.9 billion dollars, and the total of direct investment abroad in the record by kind to 0.2 billion dollars (2025), a difference of 707.7 billion dollars. Two things make that total larger: it leaves in the loans that companies abroad gave to their owners here, which this table takes off, and some countries value companies there at market prices and here by the books, as the USA does.',
-    }),
   ),
   CUW: joined(
-    listImfDip.of({ ABW: 1_275_000_000 }, 2024, {
+    listImfDip.of({ other: 5_131_000 }, 2025, {
+      at: 'IMF DIP, reported by partners, INWD_D_NETLA_FALL_ALL, counterpart CUW, sum of 43 small pairs',
+    }),
+    listImfDipMeasured.of({ ABW: 1_275_000_000 }, 2024, {
       at: 'IMF DIP, ABW, reported, INWD_D_NETLA_FALL_ALL, counterpart CUW, 2024',
       note: 'CUW does not report, so this is what ABW reports. Many of the owners there are companies that belong to people elsewhere.',
     }),
-    listImfDip.of(
+    listImfDipMeasured.of(
       {
         BRA: 242_300_000,
         CRI: 62_370_000,
@@ -3906,7 +3913,7 @@ export const ownsCompaniesIn = {
         ),
       },
     ),
-    listImfDip.of({ LUX: 531_500_000, MAC: 55_090_000 }, 2023, {
+    listImfDipMeasured.of({ LUX: 531_500_000, MAC: 55_090_000 }, 2023, {
       note: words(
         'CUW does not report, so this is what ',
         {
@@ -3916,12 +3923,12 @@ export const ownsCompaniesIn = {
         ' Many of the owners there are companies that belong to people elsewhere.',
       ),
     }),
-    listImfDipCompaniesOther.of({ other: 5_131_000 }, 2025, {
-      at: 'IMF DIP, reported by partners, INWD_D_NETLA_FALL_ALL, counterpart CUW, sum of 43 small pairs',
-    }),
   ),
   CYM: joined(
-    listImfDip.of(
+    listImfDip.of({ other: 14_290_000 }, 2025, {
+      at: 'IMF DIP, reported by partners, INWD_D_NETLA_FALL_ALL, counterpart CYM, sum of 24 small pairs',
+    }),
+    listImfDipMeasured.of(
       {
         ABW: 152_400_000,
         BFA: 111_700_000,
@@ -3946,7 +3953,7 @@ export const ownsCompaniesIn = {
         ),
       },
     ),
-    listImfDip.of(
+    listImfDipMeasured.of(
       {
         ARG: 801_000_000,
         AUS: 2_794_000_000,
@@ -4091,15 +4098,16 @@ export const ownsCompaniesIn = {
         ),
       },
     ),
-    listImfDip.of({ SAU: 3_163_000_000, TZA: 23_650_000 }, 2023, {
+    listImfDipMeasured.of({ SAU: 3_163_000_000, TZA: 23_650_000 }, 2023, {
       note: 'CYM does not report, so this is what {cell} reports. Many of the owners there are companies that belong to people elsewhere.',
-    }),
-    listImfDipCompaniesOther.of({ other: 14_290_000 }, 2025, {
-      at: 'IMF DIP, reported by partners, INWD_D_NETLA_FALL_ALL, counterpart CYM, sum of 24 small pairs',
     }),
   ),
   DMA: joined(
-    listImfDip.of(
+    listImfDip.of({ other: 2_027_000 }, 2025, {
+      at: 'IMF DIP, reported by partners, INWD_D_NETLA_FALL_ALL, counterpart DMA, sum of 54 small pairs',
+      note: 'All pairs come to 0.4 billion dollars, and the total of direct investment abroad in the record by kind to 0 billion dollars (2025), a difference of 0.4 billion dollars. Two things make that total larger: it leaves in the loans that companies abroad gave to their owners here, which this table takes off, and some countries value companies there at market prices and here by the books, as the USA does.',
+    }),
+    listImfDipMeasured.of(
       {
         BGR: 3_161_000,
         BLR: 920_900,
@@ -4142,17 +4150,16 @@ export const ownsCompaniesIn = {
         }),
       },
     ),
-    listImfDip.of({ SAU: 20_760_000 }, 2023, {
+    listImfDipMeasured.of({ SAU: 20_760_000 }, 2023, {
       at: 'IMF DIP, SAU, reported, INWD_D_NETLA_FALL_ALL, counterpart DMA, 2023',
       note: 'DMA does not report, so this is what SAU reports.',
     }),
-    listImfDipCompaniesOther.of({ other: 2_027_000 }, 2025, {
-      at: 'IMF DIP, reported by partners, INWD_D_NETLA_FALL_ALL, counterpart DMA, sum of 54 small pairs',
-      note: 'All pairs come to 0.4 billion dollars, and the total of direct investment abroad in the record by kind to 0 billion dollars (2025), a difference of 0.4 billion dollars. Two things make that total larger: it leaves in the loans that companies abroad gave to their owners here, which this table takes off, and some countries value companies there at market prices and here by the books, as the USA does.',
-    }),
   ),
   GGY: joined(
-    listImfDip.of(
+    listImfDip.of({ other: 602_200_000 }, 2025, {
+      at: 'IMF DIP, reported by partners, INWD_D_NETLA_FALL_ALL, counterpart GGY, sum of 62 small pairs',
+    }),
+    listImfDipMeasured.of(
       {
         AUS: 332_600_000,
         BHR: 310_200_000,
@@ -4195,10 +4202,10 @@ export const ownsCompaniesIn = {
         ),
       },
     ),
-    listImfDip.of({ FRA: 408_900_000, NOR: 1_181_000_000 }, 2024, {
+    listImfDipMeasured.of({ FRA: 408_900_000, NOR: 1_181_000_000 }, 2024, {
       note: 'GGY does not report, so this is what {cell} reports. Many of the owners there are companies that belong to people elsewhere.',
     }),
-    listImfDip.of({ LUX: 43_310_000_000, TZA: 194_100_000 }, 2023, {
+    listImfDipMeasured.of({ LUX: 43_310_000_000, TZA: 194_100_000 }, 2023, {
       note: words(
         'GGY does not report, so this is what ',
         {
@@ -4208,12 +4215,12 @@ export const ownsCompaniesIn = {
         ' Many of the owners there are companies that belong to people elsewhere.',
       ),
     }),
-    listImfDipCompaniesOther.of({ other: 602_200_000 }, 2025, {
-      at: 'IMF DIP, reported by partners, INWD_D_NETLA_FALL_ALL, counterpart GGY, sum of 62 small pairs',
-    }),
   ),
   IMN: joined(
-    listImfDip.of(
+    listImfDip.of({ other: 16_060_000 }, 2025, {
+      at: 'IMF DIP, reported by partners, INWD_D_NETLA_FALL_ALL, counterpart IMN, sum of 46 small pairs',
+    }),
+    listImfDipMeasured.of(
       {
         BGR: 44_630_000,
         BHR: 14_430_000,
@@ -4280,7 +4287,7 @@ export const ownsCompaniesIn = {
         ),
       },
     ),
-    listImfDip.of(
+    listImfDipMeasured.of(
       {
         BRA: 247_900_000,
         DEU: 147_000_000,
@@ -4303,7 +4310,7 @@ export const ownsCompaniesIn = {
         ),
       },
     ),
-    listImfDip.of({ CYP: 1_368_000_000, NOR: 96_830_000 }, 2024, {
+    listImfDipMeasured.of({ CYP: 1_368_000_000, NOR: 96_830_000 }, 2024, {
       note: words(
         'IMN does not report, so this is what ',
         {
@@ -4313,12 +4320,12 @@ export const ownsCompaniesIn = {
         ' Many of the owners there are companies that belong to people elsewhere.',
       ),
     }),
-    listImfDipCompaniesOther.of({ other: 16_060_000 }, 2025, {
-      at: 'IMF DIP, reported by partners, INWD_D_NETLA_FALL_ALL, counterpart IMN, sum of 46 small pairs',
-    }),
   ),
   JEY: joined(
-    listImfDip.of(
+    listImfDip.of({ other: 1_417_000_000 }, 2025, {
+      at: 'IMF DIP, reported by partners, INWD_D_NETLA_FALL_ALL, counterpart JEY, sum of 60 small pairs',
+    }),
+    listImfDipMeasured.of(
       {
         AUS: 7_399_000_000,
         BHR: 566_600_000,
@@ -4371,20 +4378,21 @@ export const ownsCompaniesIn = {
         ),
       },
     ),
-    listImfDip.of({ NOR: 1_660_000_000 }, 2024, {
+    listImfDipMeasured.of({ NOR: 1_660_000_000 }, 2024, {
       at: 'IMF DIP, NOR, reported, INWD_D_NETLA_FALL_ALL, counterpart JEY, 2024',
       note: 'JEY does not report, so this is what NOR reports. Many of the owners there are companies that belong to people elsewhere.',
     }),
-    listImfDip.of({ SAU: 533_200_000 }, 2023, {
+    listImfDipMeasured.of({ SAU: 533_200_000 }, 2023, {
       at: 'IMF DIP, SAU, reported, INWD_D_NETLA_FALL_ALL, counterpart JEY, 2023',
       note: 'JEY does not report, so this is what SAU reports. Many of the owners there are companies that belong to people elsewhere.',
     }),
-    listImfDipCompaniesOther.of({ other: 1_417_000_000 }, 2025, {
-      at: 'IMF DIP, reported by partners, INWD_D_NETLA_FALL_ALL, counterpart JEY, sum of 60 small pairs',
-    }),
   ),
   KNA: joined(
-    listImfDip.of(
+    listImfDip.of({ other: 4_492_000 }, 2025, {
+      at: 'IMF DIP, reported by partners, INWD_D_NETLA_FALL_ALL, counterpart KNA, sum of 46 small pairs',
+      note: 'All pairs come to 0.7 billion dollars, and the total of direct investment abroad in the record by kind to 0.1 billion dollars (2025), a difference of 0.6 billion dollars. Two things make that total larger: it leaves in the loans that companies abroad gave to their owners here, which this table takes off, and some countries value companies there at market prices and here by the books, as the USA does.',
+    }),
+    listImfDipMeasured.of(
       {
         AZE: 52_840_000,
         BGR: 1_575_000,
@@ -4439,23 +4447,22 @@ export const ownsCompaniesIn = {
         }),
       },
     ),
-    listImfDip.of({ BRA: 6_750_000 }, 2024, {
+    listImfDipMeasured.of({ BRA: 6_750_000 }, 2024, {
       at: 'IMF DIP, BRA, reported, INWD_D_NETLA_FALL_ALL, counterpart KNA, 2024',
       note: 'KNA does not report, so this is what BRA reports.',
     }),
-    listImfDip.of({ LUX: -7735000, SAU: 14_160_000 }, 2023, {
+    listImfDipMeasured.of({ LUX: -7735000, SAU: 14_160_000 }, 2023, {
       note: words('KNA does not report, so this is what ', {
         LUX: 'LUX reports. Below zero: the companies there lent more to their owners than the stake is worth. Many companies there only pass the money on to other countries.',
         SAU: 'SAU reports.',
       }),
     }),
-    listImfDipCompaniesOther.of({ other: 4_492_000 }, 2025, {
-      at: 'IMF DIP, reported by partners, INWD_D_NETLA_FALL_ALL, counterpart KNA, sum of 46 small pairs',
-      note: 'All pairs come to 0.7 billion dollars, and the total of direct investment abroad in the record by kind to 0.1 billion dollars (2025), a difference of 0.6 billion dollars. Two things make that total larger: it leaves in the loans that companies abroad gave to their owners here, which this table takes off, and some countries value companies there at market prices and here by the books, as the USA does.',
-    }),
   ),
   LIE: joined(
-    listImfDip.of(
+    listImfDip.of({ other: 35_610_000 }, 2025, {
+      at: 'IMF DIP, reported by partners, INWD_D_NETLA_FALL_ALL, counterpart LIE, sum of 34 small pairs',
+    }),
+    listImfDipMeasured.of(
       {
         AUT: 3_070_000_000,
         AZE: 32_460_000,
@@ -4554,23 +4561,23 @@ export const ownsCompaniesIn = {
         }),
       },
     ),
-    listImfDip.of({ LUX: 10_840_000_000, ROU: 179_700_000, SAU: 80_590_000 }, 2023, {
+    listImfDipMeasured.of({ LUX: 10_840_000_000, ROU: 179_700_000, SAU: 80_590_000 }, 2023, {
       note: words('LIE does not report, so this is what ', {
         LUX: 'LUX reports. Many companies there only pass the money on to other countries.',
         ROU: 'ROU reports.',
         SAU: 'SAU reports.',
       }),
     }),
-    listImfDip.of({ NOR: 83_880_000 }, 2024, {
+    listImfDipMeasured.of({ NOR: 83_880_000 }, 2024, {
       at: 'IMF DIP, NOR, reported, INWD_D_NETLA_FALL_ALL, counterpart LIE, 2024',
       note: 'LIE does not report, so this is what NOR reports.',
     }),
-    listImfDipCompaniesOther.of({ other: 35_610_000 }, 2025, {
-      at: 'IMF DIP, reported by partners, INWD_D_NETLA_FALL_ALL, counterpart LIE, sum of 34 small pairs',
-    }),
   ),
   MCO: joined(
-    listImfDip.of(
+    listImfDip.of({ other: 51_120_000 }, 2025, {
+      at: 'IMF DIP, reported by partners, INWD_D_NETLA_FALL_ALL, counterpart MCO, sum of 51 small pairs',
+    }),
+    listImfDipMeasured.of(
       {
         AUT: 46_300_000,
         AZE: 43_490_000,
@@ -4611,12 +4618,12 @@ export const ownsCompaniesIn = {
         }),
       },
     ),
-    listImfDipCompaniesOther.of({ other: 51_120_000 }, 2025, {
-      at: 'IMF DIP, reported by partners, INWD_D_NETLA_FALL_ALL, counterpart MCO, sum of 51 small pairs',
-    }),
   ),
   MHL: joined(
-    listImfDip.of(
+    listImfDip.of({ other: 361_600 }, 2025, {
+      at: 'IMF DIP, reported by partners, INWD_D_NETLA_FALL_ALL, counterpart MHL, sum of 35 small pairs',
+    }),
+    listImfDipMeasured.of(
       {
         ALB: 3_016_000,
         AZE: 133_500_000,
@@ -4693,20 +4700,21 @@ export const ownsCompaniesIn = {
         }),
       },
     ),
-    listImfDip.of({ NOR: 325_500_000 }, 2024, {
+    listImfDipMeasured.of({ NOR: 325_500_000 }, 2024, {
       at: 'IMF DIP, NOR, reported, INWD_D_NETLA_FALL_ALL, counterpart MHL, 2024',
       note: 'MHL does not report, so this is what NOR reports.',
     }),
-    listImfDip.of({ SAU: 10_390_000 }, 2023, {
+    listImfDipMeasured.of({ SAU: 10_390_000 }, 2023, {
       at: 'IMF DIP, SAU, reported, INWD_D_NETLA_FALL_ALL, counterpart MHL, 2023',
       note: 'MHL does not report, so this is what SAU reports.',
     }),
-    listImfDipCompaniesOther.of({ other: 361_600 }, 2025, {
-      at: 'IMF DIP, reported by partners, INWD_D_NETLA_FALL_ALL, counterpart MHL, sum of 35 small pairs',
-    }),
   ),
   SYC: joined(
-    listImfDip.of(
+    listImfDip.of({ other: 7_411_000 }, 2025, {
+      at: 'IMF DIP, reported by partners, INWD_D_NETLA_FALL_ALL, counterpart SYC, sum of 38 small pairs',
+      note: 'All pairs come to 8.6 billion dollars, and the total of direct investment abroad in the record by kind to 1.7 billion dollars (2025), a difference of 6.9 billion dollars. Two things make that total larger: it leaves in the loans that companies abroad gave to their owners here, which this table takes off, and some countries value companies there at market prices and here by the books, as the USA does.',
+    }),
+    listImfDipMeasured.of(
       {
         ALB: 3_463_000,
         AUT: 4_230_000,
@@ -4795,24 +4803,23 @@ export const ownsCompaniesIn = {
         }),
       },
     ),
-    listImfDip.of({ CAN: -4175000 }, 2024, {
+    listImfDipMeasured.of({ CAN: -4175000 }, 2024, {
       at: 'IMF DIP, CAN, reported, INWD_D_NETLA_FALL_ALL, counterpart SYC, 2024',
       note: 'SYC does not report, so this is what CAN reports. Below zero: the companies there lent more to their owners than the stake is worth.',
     }),
-    listImfDip.of({ FRA: 17_250_000, LUX: 24_530_000, SAU: 21_620_000 }, 2023, {
+    listImfDipMeasured.of({ FRA: 17_250_000, LUX: 24_530_000, SAU: 21_620_000 }, 2023, {
       note: words('SYC does not report, so this is what ', {
         FRA: 'FRA reports.',
         LUX: 'LUX reports. Many companies there only pass the money on to other countries.',
         SAU: 'SAU reports.',
       }),
     }),
-    listImfDipCompaniesOther.of({ other: 7_411_000 }, 2025, {
-      at: 'IMF DIP, reported by partners, INWD_D_NETLA_FALL_ALL, counterpart SYC, sum of 38 small pairs',
-      note: 'All pairs come to 8.6 billion dollars, and the total of direct investment abroad in the record by kind to 1.7 billion dollars (2025), a difference of 6.9 billion dollars. Two things make that total larger: it leaves in the loans that companies abroad gave to their owners here, which this table takes off, and some countries value companies there at market prices and here by the books, as the USA does.',
-    }),
   ),
   TCA: joined(
-    listImfDip.of(
+    listImfDip.of({ other: 1_136_000 }, 2025, {
+      at: 'IMF DIP, reported by partners, INWD_D_NETLA_FALL_ALL, counterpart TCA, sum of 57 small pairs',
+    }),
+    listImfDipMeasured.of(
       {
         BGR: 19_330_000,
         BHR: 3_804_000,
@@ -4845,20 +4852,20 @@ export const ownsCompaniesIn = {
         }),
       },
     ),
-    listImfDip.of({ FRA: -6263000 }, 2024, {
+    listImfDipMeasured.of({ FRA: -6263000 }, 2024, {
       at: 'IMF DIP, FRA, reported, INWD_D_NETLA_FALL_ALL, counterpart TCA, 2024',
       note: 'TCA does not report, so this is what FRA reports. Below zero: the companies there lent more to their owners than the stake is worth.',
     }),
-    listImfDip.of({ SAU: 2_058_000 }, 2023, {
+    listImfDipMeasured.of({ SAU: 2_058_000 }, 2023, {
       at: 'IMF DIP, SAU, reported, INWD_D_NETLA_FALL_ALL, counterpart TCA, 2023',
       note: 'TCA does not report, so this is what SAU reports.',
     }),
-    listImfDipCompaniesOther.of({ other: 1_136_000 }, 2025, {
-      at: 'IMF DIP, reported by partners, INWD_D_NETLA_FALL_ALL, counterpart TCA, sum of 57 small pairs',
-    }),
   ),
   VGB: joined(
-    listImfDip.of(
+    listImfDip.of({ other: 20_110_000_000 }, 2025, {
+      at: 'IMF DIP, reported by partners, INWD_D_NETLA_FALL_ALL, counterpart VGB, sum of 81 small pairs',
+    }),
+    listImfDipMeasured.of(
       {
         AUS: 20_490_000_000,
         BRA: 9_262_000_000,
@@ -4911,16 +4918,16 @@ export const ownsCompaniesIn = {
         ),
       },
     ),
-    listImfDipCompaniesOther.of({ other: 20_110_000_000 }, 2025, {
-      at: 'IMF DIP, reported by partners, INWD_D_NETLA_FALL_ALL, counterpart VGB, sum of 81 small pairs',
-    }),
   ),
   VIR: joined(
-    listImfDip.of({ ABW: 7_401_000 }, 2024, {
+    listImfDip.of({ other: 13_260_000 }, 2025, {
+      at: 'IMF DIP, reported by partners, INWD_D_NETLA_FALL_ALL, counterpart VIR, sum of 52 small pairs',
+    }),
+    listImfDipMeasured.of({ ABW: 7_401_000 }, 2024, {
       at: 'IMF DIP, ABW, reported, INWD_D_NETLA_FALL_ALL, counterpart VIR, 2024',
       note: 'VIR does not report, so this is what ABW reports.',
     }),
-    listImfDip.of(
+    listImfDipMeasured.of(
       {
         BHR: -7393000,
         BOL: 69_930_000,
@@ -4969,9 +4976,6 @@ export const ownsCompaniesIn = {
         }),
       },
     ),
-    listImfDip.of({ SAU: 64_610_000, TZA: 182_800_000 }, 2023),
-    listImfDipCompaniesOther.of({ other: 13_260_000 }, 2025, {
-      at: 'IMF DIP, reported by partners, INWD_D_NETLA_FALL_ALL, counterpart VIR, sum of 52 small pairs',
-    }),
+    listImfDipMeasured.of({ SAU: 64_610_000, TZA: 182_800_000 }, 2023),
   ),
 } satisfies ByCountry;

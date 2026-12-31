@@ -32,7 +32,7 @@ export const poland = countryModel({
     deathsOfWorkingAge: estimatedBy(method.workingAgeDeathsFromAdultMortality),
     suicides: by.population.suicides.of(13.67, 2021),
     beliefs: by.population.beliefs.of(
-      { christian: 0.707, unaffiliated: 0.069, other: 0.209 },
+      { other: 0.209, christian: 0.707, unaffiliated: 0.069 },
       2021,
       {
         at: 'The World Factbook, edition of January 2026, europe/pl, People and Society: Religions',
@@ -103,7 +103,7 @@ export const poland = countryModel({
     lowestPay: by.work.lowestPay.oecdMinimumWage.of(0.592, 2025),
     agreementsCover: by.work.agreementsCover.oecdAgreements.of(0.109, 2025),
     workplaces: by.work.workplaces.eurostatCompanySize.of(
-      { small: 0.3767, middle: 0.1561, large: 0.4672 },
+      { large: 0.4672, middle: 0.1561, small: 0.3767 },
       2024,
       { at: 'sbs_sc_ovw, EMP_NR, B-S_X_O_S94, PL, 2024' },
     ),
@@ -235,7 +235,7 @@ export const poland = countryModel({
       note: 'End of 2025. loans and deposits 44.6, bonds 0.0, shares 0.2 billion dollars. A fund that the country counts outside the state is not in it, nor are the reserves of the central bank.',
     }),
     stateOwesTo: by.state.stateOwesTo.eurostatGov10ddGgd.of(
-      { abroad: 0.346, central_bank: 0.04231, banks: 0.3866, funds: 0.129, others: 0.09615 },
+      { abroad: 0.346, banks: 0.3866, central_bank: 0.04231, funds: 0.129, others: 0.09615 },
       2025,
       {
         at: 'gov_10dd_ggd, GD, S13, TOTAL, MIO_NAC, PL, 2025, sector2 S2, S121, S122_S123, S124-S129 over S1_S2',
@@ -243,7 +243,7 @@ export const poland = countryModel({
     ),
     invests: by.state.invests.oecdGovernmentAccounts.of(0.05211, 2025),
     stateOwesIn: by.state.stateOwesIn.eurostatDebtCurrency.of(
-      { own: 0.7381, EUR: 0.23076, other: 0.03114 },
+      { other: 0.03114, EUR: 0.23076, own: 0.7381 },
       2025,
       {
         at: 'gov_10dd_dcur, S13, GD, PL, 2025, currency of issue NAC, FOR, EUR, USD',
@@ -255,39 +255,39 @@ export const poland = countryModel({
     ),
     budgetRule: by.state.budgetRule.euProtocol12.of({ number: 1 }, 2026),
     ruleLimits: joined(
-      by.state.ruleLimits.euProtocol12.of({ union: { debt: 0.6, deficit: 0.03 } }, 2026),
       by.state.ruleLimits.eu20241263.of(
-        { union: { debt_fall: 0.005, debt_fall_high: 0.01 } },
+        { union: { debt_fall_high: 0.01, debt_fall: 0.005 } },
         2026,
       ),
+      by.state.ruleLimits.euProtocol12.of({ union: { debt: 0.6, deficit: 0.03 } }, 2026),
       by.state.ruleLimits.eu20241264.of({ union: { deficit_cut: 0.005 } }, 2026),
     ),
-    ruleYears: by.state.ruleYears.of({ union: { plan: 4, plan_longest: 7 } }, 2026),
+    ruleYears: by.state.ruleYears.of({ union: { plan_longest: 7, plan: 4 } }, 2026),
   },
 
   taxation: normalTaxation.adjusted({
     brings: by.taxation.brings.oecdTaxes.of(
       {
-        income: 0.0511896,
-        social: 0.144114,
-        profit: 0.0243633,
-        consumption: 0.132354,
-        property: 0.0119765,
-        trade: 0.00185381,
         other: 0.00652149,
+        consumption: 0.132354,
+        income: 0.0511896,
+        profit: 0.0243633,
+        property: 0.0119765,
+        social: 0.144114,
+        trade: 0.00185381,
       },
       2025,
       {
         at: words(
           'OECD Global Revenue Statistics (DF_RSGLOBAL), sector S13, 2024, 36.43% of GDP; this kind is ',
           {
-            income: '13.7%',
-            social: '38.7%',
-            profit: '6.5%',
-            consumption: '35.5%',
-            property: '3.2%',
-            trade: '0.5%',
             other: '1.8%',
+            consumption: '35.5%',
+            income: '13.7%',
+            profit: '6.5%',
+            property: '3.2%',
+            social: '38.7%',
+            trade: '0.5%',
           },
           ' of the taxes, applied to tax_revenue',
         ),
@@ -385,61 +385,61 @@ export const poland = countryModel({
     sentHome: by.abroad.sentHome.of(0.00908682, 2025),
     sentAway: by.abroad.sentAway.of(0.00537564, 2025),
     exportsBilledIn: by.abroad.exportsBilledIn.of(
-      { USD: 0.1726, EUR: 0.6388, other: 0.1885 },
+      { other: 0.1885, EUR: 0.6388, USD: 0.1726 },
       2023,
       { note: note.exportsBilledIn7 },
     ),
     importsBilledIn: by.abroad.importsBilledIn.of(
-      { USD: 0.2921, EUR: 0.5469, other: 0.161 },
+      { other: 0.161, EUR: 0.5469, USD: 0.2921 },
       2023,
       {
         note: 'Trade in goods. The share of its own money is not reported and sits inside other. The Chinese yuan has 1%, inside other.',
       },
     ),
     soldAtWorldPrice: by.abroad.soldAtWorldPrice.of(
-      { fuel: 0.0206, metals: 0.0252, food: 0.1199 },
+      { food: 0.1199, fuel: 0.0206, metals: 0.0252 },
       2025,
     ),
     boughtAtWorldPrice: by.abroad.boughtAtWorldPrice.of(
-      { fuel: 0.0659, metals: 0.0275, food: 0.0833 },
+      { food: 0.0833, fuel: 0.0659, metals: 0.0275 },
       2025,
     ),
     countryOwnsAbroad: by.abroad.countryOwnsAbroad.imfIipKinds.of(
       {
         all: 0.64,
-        direct: 0.1253,
-        shares: 0.04005,
         bonds: 0.05059,
+        derivatives: 0.01882,
+        direct: 0.1253,
         loans: 0.1447,
         reserves: 0.2606,
-        derivatives: 0.01882,
+        shares: 0.04005,
       },
       2025,
     ),
     countryOwesAbroad: by.abroad.countryOwesAbroad.of(
       {
         all: 0.9507,
-        direct: 0.4852,
-        shares: 0.06364,
         bonds: 0.1495,
-        loans: 0.2421,
         derivatives: 0.01026,
+        direct: 0.4852,
+        loans: 0.2421,
+        shares: 0.06364,
       },
       2025,
     ),
     earns: by.abroad.earns.of(
       {
         all: 0.01474,
-        direct: 0.004356,
-        shares: 0.0006391,
         bonds: 0.00135,
+        direct: 0.004356,
         loans: 0.002022,
         reserves: 0.006373,
+        shares: 0.0006391,
       },
       2025,
     ),
     pays: by.abroad.pays.of(
-      { all: 0.05592, direct: 0.04161, shares: 0.002537, bonds: 0.005123, loans: 0.006651 },
+      { all: 0.05592, bonds: 0.005123, direct: 0.04161, loans: 0.006651, shares: 0.002537 },
       2025,
     ),
     rateOfOtherBanks: estimatedBy(method.policyRateAbroad),
@@ -447,12 +447,12 @@ export const poland = countryModel({
       at: 'naio_10_fcp_ii4; c_orig=PL; all c_dest but its own; ind_ava=J62_63+C26+C28; all ind_use; 2023',
     }),
     countryDebtAbroadIn: by.abroad.countryDebtAbroadIn.of(
-      { own: 0.3127, USD: 0.1037, EUR: 0.539, other: 0.04455 },
+      { other: 0.04455, EUR: 0.539, own: 0.3127, USD: 0.1037 },
       2025,
     ),
     countryOwnsAbroadIn: estimatedBy(method.currencySharesFilled),
     countryOwesAbroadIn: by.abroad.countryOwesAbroadIn.of(
-      { own: 0.6136, USD: 0.06672, EUR: 0.2937, other: 0.02592 },
+      { other: 0.02592, EUR: 0.2937, own: 0.6136, USD: 0.06672 },
       2025,
       {
         note: words(
@@ -467,14 +467,21 @@ export const poland = countryModel({
   links: {
     sellsTo: table.links.sellsTo.POL,
     holdsStateBondsOf: joined(
-      by.links.holdsStateBondsOf.imfHoldings.of({ AUT: 1_304_000_000, ROU: 1_430_000_000 }, 2025),
-      by.links.holdsStateBondsOf.imfHoldingsPairsFloor.of({ other: 2_923_000_000 }, 2025, {
+      by.links.holdsStateBondsOf.imfHoldings.of({ other: 2_923_000_000 }, 2025, {
         at: 'Sum of 176 smaller pairs of the same source',
         note: 'All partners each below 0.1% of the GDP of POL, 176 of them, added up.',
       }),
+      by.links.holdsStateBondsOf.imfHoldingsMeasured.of(
+        { AUT: 1_304_000_000, ROU: 1_430_000_000 },
+        2025,
+      ),
     ),
     holdsBondsOf: joined(
-      by.links.holdsBondsOf.imfHoldings.of(
+      by.links.holdsBondsOf.imfHoldings.of({ other: 4_192_000_000 }, 2025, {
+        at: 'Sum of 173 smaller pairs of the same source',
+        note: 'All partners each below 0.1% of the GDP of POL, 173 of them, added up.',
+      }),
+      by.links.holdsBondsOf.imfHoldingsMeasured.of(
         {
           AUT: 1_586_000_000,
           CZE: 1_486_000_000,
@@ -503,12 +510,12 @@ export const poland = countryModel({
           }),
         },
       ),
-      by.links.holdsBondsOf.imfHoldingsPairsFloor.of({ other: 4_192_000_000 }, 2025, {
-        at: 'Sum of 173 smaller pairs of the same source',
-        note: 'All partners each below 0.1% of the GDP of POL, 173 of them, added up.',
-      }),
     ),
     holdsSharesOf: joined(
+      by.links.holdsSharesOf.imfHoldings.of({ other: 6_218_000_000 }, 2025, {
+        at: 'Sum of 187 smaller pairs of the same source',
+        note: 'All partners each below 0.1% of the GDP of POL, 187 of them, added up.',
+      }),
       by.links.holdsSharesOf.imfHoldingsMeasured.of(
         {
           AUT: 1_236_000_000,
@@ -532,10 +539,6 @@ export const poland = countryModel({
           }),
         },
       ),
-      by.links.holdsSharesOf.imfHoldings.of({ other: 6_218_000_000 }, 2025, {
-        at: 'Sum of 187 smaller pairs of the same source',
-        note: 'All partners each below 0.1% of the GDP of POL, 187 of them, added up.',
-      }),
     ),
     ownsCompaniesIn: table.links.ownsCompaniesIn.POL,
   },
@@ -758,11 +761,11 @@ export const poland = countryModel({
     eatOutCheaply: estimatedBy(method.eatingOutCheapFill),
     holds: by.households.holds.of(
       {
-        equity_listed: 0.042737,
-        business_unlisted: 0.081549,
-        housing: 0.52643,
-        deposits: 0.28488,
         bonds: 0.003664,
+        business_unlisted: 0.081549,
+        deposits: 0.28488,
+        equity_listed: 0.042737,
+        housing: 0.52643,
         pensions: 0.060737,
       },
       2023,
@@ -786,8 +789,8 @@ export const poland = countryModel({
     livesAs: by.households.livesAs.of(
       {
         alone: 0.2005,
-        couple: 0.139,
         couple_children: 0.4315,
+        couple: 0.139,
         parent_alone: 0.1223,
         wider: 0.1068,
       },
@@ -797,8 +800,8 @@ export const poland = countryModel({
           'GED_TWAP_HHT_NB, BA:432, ',
           {
             alone: 'HHT_AGGREGATE_O,',
-            couple: 'HHT_AGGREGATE_C,',
             couple_children: 'HHT_AGGREGATE_K,',
+            couple: 'HHT_AGGREGATE_C,',
             parent_alone: 'HHT_AGGREGATE_L,',
             wider: 'HHT_AGGREGATE_E,',
           },
@@ -808,19 +811,19 @@ export const poland = countryModel({
     ),
     atWorkByHousehold: by.households.atWorkByHousehold.of(
       {
-        women: {
-          alone: 0.9149,
-          couple: 0.8686,
-          couple_children: 0.8293,
-          parent_alone: 0.8509,
-          wider: 0.7976,
-        },
         men: {
           alone: 0.9109,
-          couple: 0.9462,
           couple_children: 0.9597,
+          couple: 0.9462,
           parent_alone: 0.9665,
           wider: 0.8872,
+        },
+        women: {
+          alone: 0.9149,
+          couple_children: 0.8293,
+          couple: 0.8686,
+          parent_alone: 0.8509,
+          wider: 0.7976,
         },
       },
       2025,
@@ -828,16 +831,16 @@ export const poland = countryModel({
         at: words(
           'GED_PEPR_SEX_HHT_CHL_RT, BA:432, ',
           {
-            'women.alone': 'SEX_F, HHT_AGGREGATE_O,',
             'men.alone': 'SEX_M, HHT_AGGREGATE_O,',
-            'women.couple': 'SEX_F, HHT_AGGREGATE_C,',
-            'men.couple': 'SEX_M, HHT_AGGREGATE_C,',
-            'women.couple_children': 'SEX_F, HHT_AGGREGATE_K,',
             'men.couple_children': 'SEX_M, HHT_AGGREGATE_K,',
-            'women.parent_alone': 'SEX_F, HHT_AGGREGATE_L,',
+            'men.couple': 'SEX_M, HHT_AGGREGATE_C,',
             'men.parent_alone': 'SEX_M, HHT_AGGREGATE_L,',
-            'women.wider': 'SEX_F, HHT_AGGREGATE_E,',
             'men.wider': 'SEX_M, HHT_AGGREGATE_E,',
+            'women.alone': 'SEX_F, HHT_AGGREGATE_O,',
+            'women.couple_children': 'SEX_F, HHT_AGGREGATE_K,',
+            'women.couple': 'SEX_F, HHT_AGGREGATE_C,',
+            'women.parent_alone': 'SEX_F, HHT_AGGREGATE_L,',
+            'women.wider': 'SEX_F, HHT_AGGREGATE_E,',
           },
           ' 2025',
         ),
@@ -851,11 +854,11 @@ export const poland = countryModel({
   homes: {
     tenure: by.homes.tenure.oecdHm13.of(
       {
-        own_outright: 0.7409,
+        other: 0.08914,
         own_mortgage: 0.1066,
+        own_outright: 0.7409,
         rent_market: 0.05265,
         rent_reduced: 0.01078,
-        other: 0.08914,
       },
       2024,
     ),

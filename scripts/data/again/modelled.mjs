@@ -1,8 +1,8 @@
 // The ILO's modelled employment by kind of business and by occupation, read again from ILOSTAT and compared with ours.
 // Prints what differs. --write adds the rows that nobody else has read again to data/checks/again_model_ilo.csv.
-import { readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { facts, root, table } from './facts.mjs';
+import { readFileSync, readdirSync, writeFileSync, save } from '../lib/tables.mjs';
 
 const TABLES = {
   employment_by_isic_section: ['EMP_2EMP_SEX_ECO_NB_A', 'ECO_ISIC4_', 1000],
@@ -11,9 +11,8 @@ const TABLES = {
 };
 const seen = new Set(
   readdirSync(join(root, 'data/checks'))
-    .filter(name => name.endsWith('.csv') && name !== 'again_model_ilo.csv')
     .flatMap(name => table(`data/checks/${name}`))
-    .filter(row => ['recalculated', 'source_reread', 'second_source'].includes(row.check) && row.result !== 'no_second_source')
+    .filter(row => row.checked_by !== 'model-architect-1' && ['recalculated', 'source_reread', 'second_source'].includes(row.check) && row.result !== 'no_second_source')
     .map(row => [row.iso3, row.indicator, row.category].join('/')),
 );
 const rows = [];
@@ -47,3 +46,4 @@ console.log(rows.length, 'that nobody else has read again');
 if (process.argv[2] === '--write') {
   writeFileSync(join(root, 'data/checks/again_model_ilo.csv'), ['iso3,indicator,category,check,second_source_id,second_value,difference_pct,result,checked_by,checked_on,note', ...rows, ''].join('\n'));
 }
+await save();

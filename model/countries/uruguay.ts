@@ -31,7 +31,7 @@ export const uruguay = countryModel({
     }),
     deathsOfWorkingAge: estimatedBy(method.workingAgeDeathsFromAdultMortality),
     suicides: by.population.suicides.of(24.75, 2021),
-    beliefs: by.population.beliefs.of({ christian: 0.57, unaffiliated: 0.13, other: 0.3 }, 2023, {
+    beliefs: by.population.beliefs.of({ other: 0.3, christian: 0.57, unaffiliated: 0.13 }, 2023, {
       at: 'The World Factbook, edition of January 2026, south-america/uy, People and Society: Religions',
       note: "The Factbook lists: Roman Catholic 36.5%, Protestant 5% (Evangelical (non-specific) 4.6%, Adventist 0.2%, Protestant (non-specific) 0.3%), African American Cults/Umbanda 2.8%, Jehovah's Witness 0.6%, Church of Jesus Christ 0.2%, other 1%, Believer (not belonging to the church) 1.8%, agnostic 0.3%, atheist 1.3%, none 47.3%, unspecified 3.4%<br><br>Roman Catholic 42%, Protestant 15%, other 6%, agnostic 3%, atheist 10%, unspecified 24% (2023 est.). We add up the groups it names into seven.",
     }),
@@ -97,7 +97,7 @@ export const uruguay = countryModel({
       at: 'ILR_CBCT_NOC_RT_A (BA:348), 2018',
     }),
     workplaces: by.work.workplaces.iloWorkplaceSize.of(
-      { small: 0.5085, middle: 0.1791, large: 0.3124 },
+      { large: 0.3124, middle: 0.1791, small: 0.5085 },
       2024,
       {
         at: 'EMP_TEMP_SEX_ECO_EST_NB, BA:16753, making, building, mines and power, and market services, 2024',
@@ -114,7 +114,7 @@ export const uruguay = countryModel({
       method.detailPublishedNurses,
       method.detailSplitUs,
     ),
-    pay: estimatedBy(method.healthPayRelation, method.payByOccupationUsSpread),
+    pay: estimatedBy(method.payByOccupationUsSpread, method.healthPayRelation),
     byIsco: by.jobs.byIsco.of(
       {
         '1': 47_690,
@@ -210,18 +210,18 @@ export const uruguay = countryModel({
     fund: by.state.fund.usIcs2025Measured.of(0, 2025),
     assetsAbroad: by.state.assetsAbroad.of(0.0003385, 2025),
     stateOwesTo: by.state.stateOwesTo.imfMfs.of(
-      { abroad: 0.4063, central_bank: 0.1103, banks: 0.05548, funds: 0.3789, others: 0.04894 },
+      { abroad: 0.4063, banks: 0.05548, central_bank: 0.1103, funds: 0.3789, others: 0.04894 },
       2025,
     ),
     invests: by.state.invests.wbInvestmentByOwner.of(0.04563, 2015),
     stateOwesIn: by.state.stateOwesIn.wbPublicDebtCurrency.of(
-      { own: 0.59169, other: 0.40831 },
+      { other: 0.40831, own: 0.59169 },
       2026,
       {
         at: 'Quarterly Public Sector Debt, DP.DOD.DECN.CR.CG.CD and DP.DOD.DECF.CR.CG.CD, 2026Q2',
         note: words(
           '',
-          { own: 'Debt', other: 'All foreign money together: the source does not split it. Debt' },
+          { other: 'All foreign money together: the source does not split it. Debt', own: 'Debt' },
           ' of the central government only.',
         ),
       },
@@ -235,26 +235,26 @@ export const uruguay = countryModel({
   taxation: normalTaxation.adjusted({
     brings: by.taxation.brings.oecdTaxes.of(
       {
-        income: 0.0302993,
-        social: 0.0578056,
-        profit: 0.020627,
-        consumption: 0.0742797,
-        property: 0.0163107,
-        trade: 0.00885193,
         other: 0.00484044,
+        consumption: 0.0742797,
+        income: 0.0302993,
+        profit: 0.020627,
+        property: 0.0163107,
+        social: 0.0578056,
+        trade: 0.00885193,
       },
       2025,
       {
         at: words(
           'OECD Global Revenue Statistics (DF_RSGLOBAL), sector S13, 2024, 27.25% of GDP; this kind is ',
           {
-            income: '14.2%',
-            social: '27.1%',
-            profit: '9.7%',
-            consumption: '34.9%',
-            property: '7.7%',
-            trade: '4.2%',
             other: '2.3%',
+            consumption: '34.9%',
+            income: '14.2%',
+            profit: '9.7%',
+            property: '7.7%',
+            social: '27.1%',
+            trade: '4.2%',
           },
           ' of the taxes, applied to tax_revenue',
         ),
@@ -323,58 +323,58 @@ export const uruguay = countryModel({
     sentHome: by.abroad.sentHome.of(0.00175732, 2025),
     sentAway: by.abroad.sentAway.of(0.00155596, 2025),
     exportsBilledIn: by.abroad.exportsBilledIn.of(
-      { USD: 0.7297, EUR: 0.01209, own: 0.2011, other: 0.05712 },
+      { other: 0.05712, EUR: 0.01209, own: 0.2011, USD: 0.7297 },
       2023,
     ),
     importsBilledIn: by.abroad.importsBilledIn.of(
-      { USD: 0.486, EUR: 0.03203, own: 0.2324, other: 0.2496 },
+      { other: 0.2496, EUR: 0.03203, own: 0.2324, USD: 0.486 },
       2023,
       { note: note.importsBilledIn5 },
     ),
     soldAtWorldPrice: by.abroad.soldAtWorldPrice.of(
-      { fuel: 0.0032, metals: 0.0016, food: 0.2942 },
+      { food: 0.2942, fuel: 0.0032, metals: 0.0016 },
       2025,
     ),
     boughtAtWorldPrice: by.abroad.boughtAtWorldPrice.of(
-      { fuel: 0.0916, metals: 0.0093, food: 0.0984 },
+      { food: 0.0984, fuel: 0.0916, metals: 0.0093 },
       2025,
     ),
     countryOwnsAbroad: by.abroad.countryOwnsAbroad.imfIipKinds.of(
       {
         all: 0.9269,
-        direct: 0.2829,
-        shares: 0.0316,
         bonds: 0.2195,
+        derivatives: 0.001746,
+        direct: 0.2829,
         loans: 0.1692,
         reserves: 0.2219,
-        derivatives: 0.001746,
+        shares: 0.0316,
       },
       2025,
     ),
     countryOwesAbroad: by.abroad.countryOwesAbroad.of(
       {
         all: 1.139,
-        direct: 0.6644,
-        shares: 0.005413,
         bonds: 0.2414,
-        loans: 0.2276,
         derivatives: 0.00009959,
+        direct: 0.6644,
+        loans: 0.2276,
+        shares: 0.005413,
       },
       2025,
     ),
     earns: by.abroad.earns.of(
       {
         all: 0.02781,
-        direct: 0.009358,
-        shares: 0.00009486,
         bonds: 0.007098,
+        direct: 0.009358,
         loans: 0.004615,
         reserves: 0.006646,
+        shares: 0.00009486,
       },
       2025,
     ),
     pays: by.abroad.pays.of(
-      { all: 0.08583, direct: 0.06762, shares: 0.0001371, bonds: 0.01191, loans: 0.006157 },
+      { all: 0.08583, bonds: 0.01191, direct: 0.06762, loans: 0.006157, shares: 0.0001371 },
       2025,
     ),
     rateOfOtherBanks: estimatedBy(method.policyRateAbroad),
@@ -384,7 +384,6 @@ export const uruguay = countryModel({
       by.abroad.agreements.ecMercosurInterim.of({ eu_mercosur: 2026 }, 2026),
       by.abroad.agreements.wtoRta.of(
         {
-          rta_1022: 2026,
           rta_130: 1991,
           rta_135: 1981,
           rta_147: 1973,
@@ -393,13 +392,13 @@ export const uruguay = countryModel({
           rta_651: 2004,
           rta_722: 2017,
           rta_752: 2016,
+          rta_1022: 2026,
         },
         2026,
         {
           at: words(
             'Export of all agreements, sheet 1, RTA ID ',
             {
-              rta_1022: '1022,',
               rta_130: '130,',
               rta_135: '135,',
               rta_147: '147,',
@@ -408,11 +407,11 @@ export const uruguay = countryModel({
               rta_651: '651,',
               rta_722: '722,',
               rta_752: '752,',
+              rta_1022: '1022,',
             },
             ' columns Current signatories, Type and Entry into Force',
           ),
           note: {
-            rta_1022: 'EFTA - MERCOSUR: free trade in goods.',
             rta_130: 'Southern Common Market (MERCOSUR): a customs union.',
             rta_135: 'Latin American Integration Association (LAIA): lower customs on some goods.',
             rta_147: 'Protocol on Trade Negotiations (PTN): lower customs on some goods.',
@@ -421,6 +420,7 @@ export const uruguay = countryModel({
             rta_651: 'Mexico - Uruguay: free trade in goods.',
             rta_722: 'MERCOSUR - Egypt: free trade in goods.',
             rta_752: 'MERCOSUR - SACU: lower customs on some goods.',
+            rta_1022: 'EFTA - MERCOSUR: free trade in goods.',
           },
         },
       ),
@@ -434,6 +434,10 @@ export const uruguay = countryModel({
     }),
     holdsBondsOf: table.links.holdsBondsOf.URY,
     holdsSharesOf: joined(
+      by.links.holdsSharesOf.imfHoldings.of({ other: 93_960_000 }, 2024, {
+        at: 'Sum of 219 smaller pairs of the same source',
+        note: 'All partners each below 0.1% of the GDP of URY, 219 of them, added up.',
+      }),
       by.links.holdsSharesOf.imfHoldingsMeasured.of(
         {
           BMU: 97_800_000,
@@ -457,10 +461,6 @@ export const uruguay = countryModel({
           }),
         },
       ),
-      by.links.holdsSharesOf.imfHoldings.of({ other: 93_960_000 }, 2024, {
-        at: 'Sum of 219 smaller pairs of the same source',
-        note: 'All partners each below 0.1% of the GDP of URY, 219 of them, added up.',
-      }),
     ),
     ownsCompaniesIn: table.links.ownsCompaniesIn.URY,
   },
@@ -573,7 +573,7 @@ export const uruguay = countryModel({
   farms: {
     capitalPerWorker: estimatedBy(method.farmCapital),
     workers: by.farms.workers.of(
-      { employees: 0.5937, employers: 0.07376, alone: 0.2985, helping: 0.03404 },
+      { alone: 0.2985, employees: 0.5937, employers: 0.07376, helping: 0.03404 },
       2025,
       {
         at: 'EMP_TEMP_SEX_STE_ECO_NB, BA:348, ECO_AGGREGATE_AGR, 2025',
@@ -648,8 +648,8 @@ export const uruguay = countryModel({
     livesAs: by.households.livesAs.of(
       {
         alone: 0.06554,
-        couple: 0.1199,
         couple_children: 0.5338,
+        couple: 0.1199,
         parent_alone: 0.08593,
         wider: 0.1949,
       },
@@ -659,8 +659,8 @@ export const uruguay = countryModel({
           'GED_TWAP_HHT_NB, BA:16753, ',
           {
             alone: 'HHT_AGGREGATE_O,',
-            couple: 'HHT_AGGREGATE_C,',
             couple_children: 'HHT_AGGREGATE_K,',
+            couple: 'HHT_AGGREGATE_C,',
             parent_alone: 'HHT_AGGREGATE_L,',
             wider: 'HHT_AGGREGATE_E,',
           },
@@ -670,19 +670,19 @@ export const uruguay = countryModel({
     ),
     atWorkByHousehold: by.households.atWorkByHousehold.of(
       {
-        women: {
-          alone: 0.9096,
-          couple: 0.8325,
-          couple_children: 0.7614,
-          parent_alone: 0.8678,
-          wider: 0.7054,
-        },
         men: {
           alone: 0.9355,
-          couple: 0.9422,
           couple_children: 0.9537,
+          couple: 0.9422,
           parent_alone: 0.9184,
           wider: 0.8451,
+        },
+        women: {
+          alone: 0.9096,
+          couple_children: 0.7614,
+          couple: 0.8325,
+          parent_alone: 0.8678,
+          wider: 0.7054,
         },
       },
       2024,
@@ -690,16 +690,16 @@ export const uruguay = countryModel({
         at: words(
           'GED_PEPR_SEX_HHT_CHL_RT, BA:16753, ',
           {
-            'women.alone': 'SEX_F, HHT_AGGREGATE_O,',
             'men.alone': 'SEX_M, HHT_AGGREGATE_O,',
-            'women.couple': 'SEX_F, HHT_AGGREGATE_C,',
-            'men.couple': 'SEX_M, HHT_AGGREGATE_C,',
-            'women.couple_children': 'SEX_F, HHT_AGGREGATE_K,',
             'men.couple_children': 'SEX_M, HHT_AGGREGATE_K,',
-            'women.parent_alone': 'SEX_F, HHT_AGGREGATE_L,',
+            'men.couple': 'SEX_M, HHT_AGGREGATE_C,',
             'men.parent_alone': 'SEX_M, HHT_AGGREGATE_L,',
-            'women.wider': 'SEX_F, HHT_AGGREGATE_E,',
             'men.wider': 'SEX_M, HHT_AGGREGATE_E,',
+            'women.alone': 'SEX_F, HHT_AGGREGATE_O,',
+            'women.couple_children': 'SEX_F, HHT_AGGREGATE_K,',
+            'women.couple': 'SEX_F, HHT_AGGREGATE_C,',
+            'women.parent_alone': 'SEX_F, HHT_AGGREGATE_L,',
+            'women.wider': 'SEX_F, HHT_AGGREGATE_E,',
           },
           ' 2024',
         ),

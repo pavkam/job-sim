@@ -27,7 +27,7 @@ An effect is used in one place, so that nothing is counted twice:
 
 ## Our own rules
 
-They are rows in `data/effects/model.csv` with a low and a high like all others and confidence low, and the app marks them as ours. There are two kinds: rules that no study can give, such as how fast firms react or the weights of our resentment index, and judgements that wait for something better: a rule from theory with the country's own facts, or else a study. A sourced effect with the same ID replaces ours in the next build.
+They are rows in `model/effects/model.ts` with a low and a high like all others and confidence low, and the app marks them as ours. There are two kinds: rules that no study can give, such as how fast firms react or the weights of our resentment index, and judgements that wait for something better: a rule from theory with the country's own facts, or else a study. A sourced effect with the same ID replaces ours in the next build.
 
 A few choices are only in the code and have no range, because they shape the calculation more than they claim something about the world: the chance of a job falls evenly over the first 8 months, at most 20% of a group's people out of work fall ill or die in one month, those who come back from illness or prison look for work like someone who has been out for 12 months, offices empty over about 12 months, a change in the central bank's rate is felt in full after 6 months, and jobs move from their first-year to their five-year response to lost sales in a straight line between months 12 and 60. See [the decision](../decisions/our-own-rules.md).
 
@@ -66,4 +66,4 @@ The test measures GDP lost, bad loans and the chance of unrest.
 ## In the code
 
 - Effects as the engine reads them: [`readRules`](../../src/engine/model/rules.ts) and [`readEffects`](../../src/engine/model/effects.ts).
-- Our own rules: [model.csv](../../data/effects/model.csv).
+- Our own rules: [model.ts](../../model/effects/model.ts).

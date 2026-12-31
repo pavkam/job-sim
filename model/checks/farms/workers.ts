@@ -3,44 +3,19 @@ import * as from from '../../sources';
 
 export const workers: readonly Check[] = [
   check(
-    'second_source',
-    'differs_explained',
-    'researcher-2',
-    '2026-12-30',
-    'The ILO reads the same survey, but has the day labourers among those who work for themselves: its share of them and of employers, 70.2%, is what the survey has for them (51.3%) and for day labour (17.9%) together',
-    from.iloFarmStatus,
-  ).with(['value', 'off', 'year'], {
-    IND: { employees: [0.0149, -92.2, 2025], alone: [0.6695, 39.3, 2025] },
-  }),
-  check(
-    'second_source',
-    'agrees',
-    'researcher-2',
-    '2026-12-30',
-    'The ILO reads the same survey, but has the day labourers among those who work for themselves: its share of them and of employers, 70.2%, is what the survey has for them (51.3%) and for day labour (17.9%) together',
-    from.iloFarmStatus,
-  ).with(['value', 'off', 'year'], { IND: { helping: [0.2831, -4.37, 2025] } }),
-  check(
-    'range',
-    'no_second_source',
-    'researcher-2',
-    '2026-12-30',
-    "It is the ILO's own share, so the ILO can't check it",
-  ).of({ IND: 'employers' }),
-  check(
     'range',
     'no_second_source',
     'researcher-2',
     '2026-12-30',
     'The shares of the country add up to 1. We found no second table with this group',
   ).of({
-    'AFG ALB ARG ARM AUS BDI BEN BGD BLZ BOL BRA BRN CAN CHL CIV COD COL COM CPV CRI DOM EGY ETH FJI GBR GEO GIN GMB GNB GNQ GUY HND HTI IDN IRN IRQ JAM JOR JPN KEN KGZ KHM KIR KOR XKX LAO LBN LKA LSO MAR MDA MDG MDV MEX MLI MMR MOZ MRT MUS MWI NAM NIC NPL PAK PAN PER PHL PLW PRY PSE RUS RWA SDN SLB SLV SOM STP SUR SWZ SYC TCD TGO THA TJK TLS TTO TUN TUV URY UZB VEN VNM VUT WSM YEM ZAF ZMB ZWE':
+    'AFG ALB ARG ARM AUS BDI BEN BGD BLZ BOL BRA BRN CAN CHL CIV COD COL COM CPV CRI DOM EGY ETH FJI GBR GEO GIN GMB GNB GNQ GUY HND HTI IDN IRN IRQ JAM JOR JPN KEN KGZ KHM KIR KOR LAO LBN LKA LSO MAR MDA MDG MDV MEX MLI MMR MOZ MRT MUS MWI NAM NIC NPL PAK PAN PER PHL PLW PRY PSE RUS RWA SDN SLB SLV SOM STP SUR SWZ SYC TCD TGO THA TJK TLS TTO TUN TUV URY UZB VEN VNM VUT WSM XKX YEM ZAF ZMB ZWE':
       every(4),
     'AGO AUT BEL BFA BGR BIH CHE CMR CYP DEU DNK ECU ESP FIN FRA GHA GRC GTM HRV HUN IRL ITA LBR LTU LVA MKD MNG NGA NLD NOR PRT ROU SEN SLE SVN SWE TON TUR TZA UGA':
-      'employers alone helping',
+      'alone employers helping',
     'ARE BLR BRB MHL MSR NCL NRU SGP WLF': every(2),
     'ATG BTN COK DJI FSM GAB GRD ISR LCA LUX NIU PRI USA': every(3),
-    'BHS CZE ISL SVK': 'employers alone',
+    'BHS CZE ISL SVK': 'alone employers',
     'EST MLT': 'alone',
     'MNE NER SRB': 'alone helping',
   }),
@@ -127,6 +102,31 @@ export const workers: readonly Check[] = [
     MNG: { employees: [0.066, 79, 2018] },
     UGA: { employees: [0.079, 26.7, 2020] },
   }),
+  check(
+    'second_source',
+    'differs_explained',
+    'researcher-2',
+    '2026-12-30',
+    'The ILO reads the same survey, but has the day labourers among those who work for themselves: its share of them and of employers, 70.2%, is what the survey has for them (51.3%) and for day labour (17.9%) together',
+    from.iloFarmStatus,
+  ).with(['value', 'off', 'year'], {
+    IND: { alone: [0.6695, 39.3, 2025], employees: [0.0149, -92.2, 2025] },
+  }),
+  check(
+    'range',
+    'no_second_source',
+    'researcher-2',
+    '2026-12-30',
+    "It is the ILO's own share, so the ILO can't check it",
+  ).of({ IND: 'employers' }),
+  check(
+    'second_source',
+    'agrees',
+    'researcher-2',
+    '2026-12-30',
+    'The ILO reads the same survey, but has the day labourers among those who work for themselves: its share of them and of employers, 70.2%, is what the survey has for them (51.3%) and for day labour (17.9%) together',
+    from.iloFarmStatus,
+  ).with(['value', 'off', 'year'], { IND: { helping: [0.2831, -4.37, 2025] } }),
   check(
     'second_source',
     'differs_open',

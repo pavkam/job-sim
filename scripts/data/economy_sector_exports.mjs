@@ -3,10 +3,11 @@
 // law with consulting and business support), so they share one figure. Other countries get the median of similar ones (estimated).
 // Run: node scripts/data/economy_sector_exports.mjs after fetching data/raw/economy/tiva_world.csv (see the curl in the header of docs/research/economy.md).
 // Writes data/facts/economy_sector_exports.csv and data/checks/economy_sector_exports.csv.
-import { readFileSync, writeFileSync, existsSync, mkdirSync, rmSync } from 'node:fs';
+import { mkdirSync, rmSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
 import { donors, median } from './lib/fill.mjs';
 import { curl } from './lib/download.mjs';
+import { existsSync, readFileSync, save, writeFileSync } from './lib/tables.mjs';
 
 const UA = 'Mozilla/5.0 (compatible; open-data-research/1.0)';
 const today = new Date().toISOString().slice(0, 10);
@@ -125,3 +126,4 @@ const isLeft = (line) => mines.has(line.split(',', 3).join(','));
 writeFileSync('data/facts/economy_sector_exports.csv', 'iso3,indicator,category,value,unit,year,source_id,locator,quality,method_id,note\n' + facts.filter((l) => !isLeft(l)).join('\n') + '\n');
 writeFileSync('data/checks/economy_sector_exports.csv', 'iso3,indicator,category,check,second_source_id,second_value,difference_pct,result,checked_by,checked_on,note\n' + checks.filter((l) => !isLeft(l)).join('\n') + '\n');
 console.log('TiVA countries', isos.length, 'estimated countries', rest.length);
+await save();

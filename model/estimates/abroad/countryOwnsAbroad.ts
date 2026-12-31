@@ -16,20 +16,20 @@ export const countryOwnsAbroad = {
       ),
     ),
     estimated(
-      ofGdp({ shares: 6.915, bonds: 1.491 }),
+      ofGdp({ bonds: 1.491, shares: 6.915 }),
       method.foreignReckoned,
       from.imfBopIncome.at(
         words(
           'IMF BOP, KWT, CD_T, ',
-          { shares: 'P_F5_D4S,', bonds: 'P_F3_D41,' },
+          { bonds: 'P_F3_D41,', shares: 'P_F5_D4S,' },
           ' US dollars, 2025, over the middle return',
         ),
         2025,
         words(
           'Earned ',
           {
-            shares: '10.5% of GDP, at the middle return of 102 places, 1.5%. The published 7.1%',
             bonds: '4.3% of GDP, at the middle return of 115 places, 2.9%. The published 13.9%',
+            shares: '10.5% of GDP, at the middle return of 102 places, 1.5%. The published 7.1%',
           },
           ' leave out the Kuwait Investment Authority. The fund also stands in swf_assets_share_gdp: never add the two.',
         ),

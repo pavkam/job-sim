@@ -6,9 +6,10 @@
 //     (World Bank API, newest year since 2018), with no second table that we may use.
 // Usage: node scripts/data/infant_deaths.mjs. RESUME=1 reuses data/raw/mortality.
 import { execFileSync } from 'node:child_process';
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { mkdirSync } from 'node:fs';
 import { quote } from './lib/csv.mjs';
 import { curl } from './lib/download.mjs';
+import { existsSync, readFileSync, save, writeFileSync } from './lib/tables.mjs';
 
 const READ = '2026-12-30';
 const WHO = 'researcher-2';
@@ -143,3 +144,4 @@ for (const c of checks) {
   tally[c[1] + ' ' + c[7]] = (tally[c[1] + ' ' + c[7]] ?? 0) + 1;
 }
 console.log(JSON.stringify({ countries: ISO.length, facts: facts.length, tally }));
+await save();

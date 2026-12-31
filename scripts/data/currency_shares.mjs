@@ -1,9 +1,10 @@
 // Which money a country owes abroad in and which money it owns abroad in: its own, dollar, euro, other. One mix for each side.
 // The amounts by kind are the IMF's foreign positions; each kind gets the currencies of the best source there is (see the page docs/research/currency_shares.md).
 // Run: node scripts/data/currency_shares.mjs (RESUME=1 reuses the downloads in data/raw/currency_shares)
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
-import { parseLine, quote, readTable } from './lib/csv.mjs';
+import { mkdirSync } from 'node:fs';
+import { parseLine, quote } from './lib/csv.mjs';
 import { curl } from './lib/download.mjs';
+import { existsSync, readFileSync, readTable, save, writeFileSync } from './lib/tables.mjs';
 
 const READ = '2026-12-30';
 const WHO = 'researcher-2';
@@ -383,3 +384,4 @@ for (const f of facts) {
   count[f[1] + ' ' + f[2] + ' ' + f[8]] = (count[f[1] + ' ' + f[2] + ' ' + f[8]] ?? 0) + 1;
 }
 console.log(JSON.stringify({ count, skipped: skipped.length + ': ' + skipped.slice(0, 40).join(', '), ownFill, assetFill, foreignFill, own: Object.keys(ownShare).length, iipcc: [Object.keys(stock).filter((i) => iipcc(i, 'L_P')).join(' '), Object.keys(stock).filter((i) => iipcc(i, 'A_P')).join(' ')], quarter, reserveMix: reserveMix('BRA'), worldTrillions: Object.fromEntries(Object.entries(world).map(([s, m]) => [s, Object.fromEntries(KEYS.map((k) => [k, tn(m[k])]))])), check: checks.reduce((a, c) => ((a[c[7]] = (a[c[7]] ?? 0) + 1), a), {}) }, null, 1));
+await save();

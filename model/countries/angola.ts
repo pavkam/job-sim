@@ -32,7 +32,7 @@ export const angola = countryModel({
     deathsOfWorkingAge: estimatedBy(method.workingAgeDeathsFromAdultMortality),
     suicides: by.population.suicides.of(8.11, 2021),
     beliefs: by.population.beliefs.of(
-      { christian: 0.792, unaffiliated: 0.123, other: 0.086 },
+      { other: 0.086, christian: 0.792, unaffiliated: 0.123 },
       2014,
       {
         at: 'The World Factbook, edition of January 2026, africa/ao, People and Society: Religions',
@@ -41,17 +41,17 @@ export const angola = countryModel({
     ),
     cameFrom: by.population.cameFrom.of(
       {
-        COD: 0.1378,
-        GIN: 0.0276,
         CIV: 0.0193,
-        CPV: 0.014,
-        STP: 0.0104,
-        ZAF: 0.0096,
-        PRT: 0.0081,
-        TCD: 0.0029,
-        RWA: 0.0019,
+        COD: 0.1378,
         COG: 0.0016,
+        CPV: 0.014,
+        GIN: 0.0276,
         NAM: 0.0014,
+        PRT: 0.0081,
+        RWA: 0.0019,
+        STP: 0.0104,
+        TCD: 0.0029,
+        ZAF: 0.0096,
       },
       2024,
     ),
@@ -122,17 +122,13 @@ export const angola = countryModel({
         note: note.payShareByBand2,
       },
     ),
-    bornAbroad: by.work.bornAbroad.of(0.0124, 2025, {
-      at: 'ILOSTAT EMP_TEMP_SEX_OCU_CBR_NB_A, 2025, survey BA:13951, OCU_ISCO08_TOTAL, CBR_BIR_FOREIGN / CBR_BIR_TOTAL',
-    }),
-    withoutCitizenship: by.work.withoutCitizenship.of(0.0151, 2019, {
-      at: 'ILOSTAT EMP_TEMP_SEX_OCU_CCT_NB_A, 2019, survey BB:16199, OCU_ISCO08_TOTAL, CCT_CIT_NONCIT / CCT_CIT_TOTAL',
-    }),
+    bornAbroad: by.work.bornAbroad.of(0.0124, 2025),
+    withoutCitizenship: by.work.withoutCitizenship.of(0.0151, 2019),
     bornAbroadByGroup: estimatedBy(method.migrantsByGroup),
     withoutCitizenshipByGroup: estimatedBy(method.migrantsByGroup),
     ageWithoutCitizenship: estimatedBy(method.noncitizenAge),
     workplaces: by.work.workplaces.iloWorkplaceSize.of(
-      { small: 0.8805, middle: 0.1056, large: 0.01386 },
+      { large: 0.01386, middle: 0.1056, small: 0.8805 },
       2025,
       {
         at: 'EMP_TEMP_SEX_ECO_EST_NB, BA:13951, making, building, mines and power, and market services, 2025',
@@ -151,7 +147,7 @@ export const angola = countryModel({
       ),
       estimatedBy(method.occupationSplitOwn, method.detailPublishedNurses, method.detailSplitUs),
     ),
-    pay: estimatedBy(method.healthPayRelation, method.payByOccupationUsSpread),
+    pay: estimatedBy(method.payByOccupationUsSpread, method.healthPayRelation),
     byIsco: by.jobs.byIsco.of(
       {
         '1': 161_206,
@@ -220,9 +216,7 @@ export const angola = countryModel({
   // The state
 
   state: {
-    income: by.state.income.oecdTaxes.of(0.0684175, 2025, {
-      at: 'OECD Global Revenue Statistics (DF_RSGLOBAL), sector S13, 2024, 7.66% of GDP; over IMF WoRLD revenue G1 2024 (16.70% of GDP): 45.8% of the state income; times the state income of the WEO, 14.93% of GDP (2025)',
-    }),
+    income: by.state.income.oecdTaxes.of(0.0684175, 2025),
     spends: by.state.spends.imfOutlook.of(0.18984235, 2025),
     onWelfare: estimatedBy(method.fillMedian),
     onUnemployment: estimatedBy(method.unemploymentSpending),
@@ -250,30 +244,15 @@ export const angola = countryModel({
   taxation: normalTaxation.adjusted({
     brings: by.taxation.brings.oecdTaxes.of(
       {
-        income: 0.0104781,
-        social: 0,
-        profit: 0.0384787,
-        consumption: 0.0144002,
-        property: 0.000649914,
-        trade: 0.00419,
         other: 0.000220606,
+        consumption: 0.0144002,
+        income: 0.0104781,
+        profit: 0.0384787,
+        property: 0.000649914,
+        social: 0,
+        trade: 0.00419,
       },
       2025,
-      {
-        at: words(
-          'OECD Global Revenue Statistics (DF_RSGLOBAL), sector S13, 2024, 7.66% of GDP; this kind is ',
-          {
-            income: '15.3%',
-            social: '0.0%',
-            profit: '56.2%',
-            consumption: '21.0%',
-            property: '0.9%',
-            trade: '6.1%',
-            other: '0.3%',
-          },
-          ' of the taxes, applied to tax_revenue',
-        ),
-      },
     ),
   }),
 
@@ -338,57 +317,57 @@ export const angola = countryModel({
     sentHome: by.abroad.sentHome.of(0.000426486, 2025),
     sentAway: by.abroad.sentAway.of(0.0034601, 2025),
     exportsBilledIn: by.abroad.exportsBilledIn.of(
-      { USD: 0.9583, EUR: 0.002461, own: 0.001895, other: 0.03735 },
+      { other: 0.03735, EUR: 0.002461, own: 0.001895, USD: 0.9583 },
       2024,
     ),
     importsBilledIn: by.abroad.importsBilledIn.of(
-      { USD: 0.6439, EUR: 0.2942, other: 0.06185 },
+      { other: 0.06185, EUR: 0.2942, USD: 0.6439 },
       2024,
       { note: note.importsBilledIn6 },
     ),
     soldAtWorldPrice: by.abroad.soldAtWorldPrice.of(
-      { fuel: 0.9328, metals: 0.0486, food: 0.0046 },
+      { food: 0.0046, fuel: 0.9328, metals: 0.0486 },
       2025,
     ),
     boughtAtWorldPrice: by.abroad.boughtAtWorldPrice.of(
-      { fuel: 0.1284, metals: 0.0042, food: 0.1052 },
+      { food: 0.1052, fuel: 0.1284, metals: 0.0042 },
       2025,
     ),
     countryOwnsAbroad: by.abroad.countryOwnsAbroad.imfIipKinds.of(
       {
         all: 0.3893,
-        direct: 0.03874,
-        shares: 0.01374,
         bonds: 0.009244,
+        derivatives: 0.0002111,
+        direct: 0.03874,
         loans: 0.2144,
         reserves: 0.113,
-        derivatives: 0.0002111,
+        shares: 0.01374,
       },
       2025,
     ),
     countryOwesAbroad: by.abroad.countryOwesAbroad.of(
-      { all: 0.5084, direct: 0.09418, shares: 0, bonds: 0.06834, loans: 0.3459, derivatives: 0 },
+      { all: 0.5084, bonds: 0.06834, derivatives: 0, direct: 0.09418, loans: 0.3459, shares: 0 },
       2025,
     ),
     earns: by.abroad.earns.of(
       {
         all: 0.005263,
-        direct: 0.001374,
-        shares: 0,
         bonds: 0,
+        direct: 0.001374,
         loans: 0.0002012,
         reserves: 0.003688,
+        shares: 0,
       },
       2025,
     ),
     pays: by.abroad.pays.of(
-      { all: 0.04524, direct: 0.02118, shares: 0, bonds: 0.005803, loans: 0.01825 },
+      { all: 0.04524, bonds: 0.005803, direct: 0.02118, loans: 0.01825, shares: 0 },
       2025,
     ),
     rateOfOtherBanks: estimatedBy(method.policyRateAbroad),
     sellsMachines: estimatedBy(method.machineExportSplit),
     stateDebtAbroadIn: by.abroad.stateDebtAbroadIn.of(
-      { USD: 0.8332, EUR: 0.1229, other: 0.044 },
+      { other: 0.044, EUR: 0.1229, USD: 0.8332 },
       2025,
       {
         note: words(
@@ -404,18 +383,18 @@ export const angola = countryModel({
     countryOwnsAbroadIn: estimatedBy(method.currencySharesFilled),
     countryOwesAbroadIn: estimatedBy(method.currencySharesFilled),
     agreements: by.abroad.agreements.wtoRta.of(
-      { rta_1086: 2019, rta_121: 1994, rta_45: 2000 },
+      { rta_45: 2000, rta_121: 1994, rta_1086: 2019 },
       2026,
       {
         at: words(
           'Export of all agreements, sheet 1, RTA ID ',
-          { rta_1086: '1086,', rta_121: '121,', rta_45: '45,' },
+          { rta_45: '45,', rta_121: '121,', rta_1086: '1086,' },
           ' columns Current signatories, Type and Entry into Force',
         ),
         note: {
-          rta_1086: 'African Continental Free Trade Area (AfCFTA): free trade in goods.',
-          rta_121: 'Common Market for Eastern and Southern Africa (COMESA): a customs union.',
           rta_45: 'Southern African Development Community (SADC): free trade in goods.',
+          rta_121: 'Common Market for Eastern and Southern Africa (COMESA): a customs union.',
+          rta_1086: 'African Continental Free Trade Area (AfCFTA): free trade in goods.',
         },
       },
     ),
@@ -424,7 +403,11 @@ export const angola = countryModel({
   links: {
     sellsTo: estimatedBy(method.tradeScaled),
     ownsCompaniesIn: joined(
-      by.links.ownsCompaniesIn.imfDip.of(
+      by.links.ownsCompaniesIn.imfDip.of({ other: 409_200_000 }, 2025, {
+        at: 'IMF DIP, reported by partners, INWD_D_NETLA_FALL_ALL, counterpart AGO, sum of 72 small pairs',
+        note: 'All pairs come to 12.2 billion dollars, and the total of direct investment abroad in the record by kind to 4.7 billion dollars (2025), a difference of 7.5 billion dollars. Two things make that total larger: it leaves in the loans that companies abroad gave to their owners here, which this table takes off, and some countries value companies there at market prices and here by the books, as the USA does.',
+      }),
+      by.links.ownsCompaniesIn.imfDipMeasured.of(
         { HUN: 534_200_000, MUS: 981_000_000, NLD: 5_116_000_000, PRT: 5_168_000_000 },
         2025,
         {
@@ -436,10 +419,6 @@ export const angola = countryModel({
           }),
         },
       ),
-      by.links.ownsCompaniesIn.imfDipCompaniesOther.of({ other: 409_200_000 }, 2025, {
-        at: 'IMF DIP, reported by partners, INWD_D_NETLA_FALL_ALL, counterpart AGO, sum of 72 small pairs',
-        note: 'All pairs come to 12.2 billion dollars, and the total of direct investment abroad in the record by kind to 4.7 billion dollars (2025), a difference of 7.5 billion dollars. Two things make that total larger: it leaves in the loans that companies abroad gave to their owners here, which this table takes off, and some countries value companies there at market prices and here by the books, as the USA does.',
-      }),
     ),
   },
 
@@ -535,9 +514,7 @@ export const angola = countryModel({
     bankLoans: estimatedBy(method.bankLoansCompaniesCredit),
     loanRate: by.companies.loanRate.wbLendingRate.of(0.1937, 2025),
     cash: estimatedBy(method.banksFill),
-    profitsOwnedAbroad: by.companies.profitsOwnedAbroad.of(0.078, 2023, {
-      at: 'IMF BOP, debit: D_F5_D4S (direct investment income on equity, with reinvested earnings) + P_F5_D4S (portfolio equity income), 2021, 2022, 2023, 0.0437 of GDP (World Bank NY.GDP.MKTP.CD); over GDP times one minus the labour share (0.5603 of GDP)',
-    }),
+    profitsOwnedAbroad: by.companies.profitsOwnedAbroad.of(0.078, 2023),
     profitsFromAbroad: by.companies.profitsFromAbroad.of(0.0002, 2023),
     machinesFromAbroad: estimatedBy(method.machineImportFill),
     pricePerProfit: estimatedBy(method.fillMedian),
@@ -555,7 +532,7 @@ export const angola = countryModel({
   farms: {
     capitalPerWorker: estimatedBy(method.farmCapital),
     workers: by.farms.workers.of(
-      { employees: 0.02602, employers: 0.1756, alone: 0.4992, helping: 0.2992 },
+      { alone: 0.4992, employees: 0.02602, employers: 0.1756, helping: 0.2992 },
       2025,
       { at: 'EMP_TEMP_SEX_STE_ECO_NB, BA:13951, ECO_AGGREGATE_AGR, 2025' },
     ),
@@ -659,8 +636,8 @@ export const angola = countryModel({
     livesAs: by.households.livesAs.of(
       {
         alone: 0.07456,
-        couple: 0.03858,
         couple_children: 0.5407,
+        couple: 0.03858,
         parent_alone: 0.09994,
         wider: 0.2462,
       },
@@ -670,8 +647,8 @@ export const angola = countryModel({
           'GED_TWAP_HHT_NB, BA:13951, ',
           {
             alone: 'HHT_AGGREGATE_O,',
-            couple: 'HHT_AGGREGATE_C,',
             couple_children: 'HHT_AGGREGATE_K,',
+            couple: 'HHT_AGGREGATE_C,',
             parent_alone: 'HHT_AGGREGATE_L,',
             wider: 'HHT_AGGREGATE_E,',
           },
@@ -681,19 +658,19 @@ export const angola = countryModel({
     ),
     atWorkByHousehold: by.households.atWorkByHousehold.of(
       {
-        women: {
-          alone: 0.8853,
-          couple: 0.7456,
-          couple_children: 0.8022,
-          parent_alone: 0.8818,
-          wider: 0.7822,
-        },
         men: {
           alone: 0.8885,
-          couple: 0.9233,
           couple_children: 0.908,
+          couple: 0.9233,
           parent_alone: 0.8877,
           wider: 0.8028,
+        },
+        women: {
+          alone: 0.8853,
+          couple_children: 0.8022,
+          couple: 0.7456,
+          parent_alone: 0.8818,
+          wider: 0.7822,
         },
       },
       2025,
@@ -701,16 +678,16 @@ export const angola = countryModel({
         at: words(
           'GED_PEPR_SEX_HHT_CHL_RT, BA:13951, ',
           {
-            'women.alone': 'SEX_F, HHT_AGGREGATE_O,',
             'men.alone': 'SEX_M, HHT_AGGREGATE_O,',
-            'women.couple': 'SEX_F, HHT_AGGREGATE_C,',
-            'men.couple': 'SEX_M, HHT_AGGREGATE_C,',
-            'women.couple_children': 'SEX_F, HHT_AGGREGATE_K,',
             'men.couple_children': 'SEX_M, HHT_AGGREGATE_K,',
-            'women.parent_alone': 'SEX_F, HHT_AGGREGATE_L,',
+            'men.couple': 'SEX_M, HHT_AGGREGATE_C,',
             'men.parent_alone': 'SEX_M, HHT_AGGREGATE_L,',
-            'women.wider': 'SEX_F, HHT_AGGREGATE_E,',
             'men.wider': 'SEX_M, HHT_AGGREGATE_E,',
+            'women.alone': 'SEX_F, HHT_AGGREGATE_O,',
+            'women.couple_children': 'SEX_F, HHT_AGGREGATE_K,',
+            'women.couple': 'SEX_F, HHT_AGGREGATE_C,',
+            'women.parent_alone': 'SEX_F, HHT_AGGREGATE_L,',
+            'women.wider': 'SEX_F, HHT_AGGREGATE_E,',
           },
           ' 2025',
         ),

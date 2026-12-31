@@ -11,7 +11,7 @@ export const byIndustry: readonly Check[] = [
   )
     .own()
     .of({
-      'AFG AGO ALB ARE ARG ARM AUS AUT AZE BDI BEL BEN BFA BGD BGR BHR BHS BIH BLR BLZ BOL BRA BRB BRN BTN BWA CAN CHE CHL CHN CIV CMR COD COG COL COM CPV CRI CUB CYP CZE DEU DJI DNK DOM DZA ECU EGY ESP EST ETH FIN FJI FRA GAB GBR GEO GHA GIN GMB GNB GRC GTM GUM GUY HKG HND HRV HTI HUN IDN IND IRL IRN IRQ ISL ISR ITA JAM JOR JPN KAZ KEN KGZ KHM KOR KWT LAO LBN LBR LBY LCA LKA LSO LTU LUX LVA MAC MAR MDA MDG MDV MEX MKD MLI MLT MMR MNE MNG MOZ MRT MUS MWI MYS NAM NCL NER NGA NIC NLD NOR NPL NZL OMN PAK PAN PER PHL PNG POL PRI PRT PRY PSE PYF QAT ROU RUS RWA SAU SDN SEN SGP SLB SLE SLV SOM SRB STP SUR SVK SVN SWE SWZ TCD TGO THA TJK TKM TLS TON TTO TUN TUR TWN TZA UGA UKR URY USA UZB VCT VEN VNM VUT WSM XKX YEM ZAF ZMB ZWE WLD':
+      'AFG AGO ALB ARE ARG ARM AUS AUT AZE BDI BEL BEN BFA BGD BGR BHR BHS BIH BLR BLZ BOL BRA BRB BRN BTN BWA CAN CHE CHL CHN CIV CMR COD COG COL COM CPV CRI CUB CYP CZE DEU DJI DNK DOM DZA ECU EGY ESP EST ETH FIN FJI FRA GAB GBR GEO GHA GIN GMB GNB GRC GTM GUM GUY HKG HND HRV HTI HUN IDN IND IRL IRN IRQ ISL ISR ITA JAM JOR JPN KAZ KEN KGZ KHM KOR KWT LAO LBN LBR LBY LCA LKA LSO LTU LUX LVA MAC MAR MDA MDG MDV MEX MKD MLI MLT MMR MNE MNG MOZ MRT MUS MWI MYS NAM NCL NER NGA NIC NLD NOR NPL NZL OMN PAK PAN PER PHL PNG POL PRI PRT PRY PSE PYF QAT ROU RUS RWA SAU SDN SEN SGP SLB SLE SLV SOM SRB STP SUR SVK SVN SWE SWZ TCD TGO THA TJK TKM TLS TON TTO TUN TUR TWN TZA UGA UKR URY USA UZB VCT VEN VNM VUT WLD WSM XKX YEM ZAF ZMB ZWE':
         every(280),
     }),
   check(
@@ -35,13 +35,12 @@ export const byIndustry: readonly Check[] = [
     from.eurostatHbs,
   ).with(['value', 'off'], { DEU: { 'd1.food_service': [0.77, 0.76] } }),
   check(
-    'source_reread',
-    'agrees',
+    'second_source',
+    'no_second_source',
     'researcher-2',
     '2026-12-29',
-    'Same, fifth fifth (QU5)',
-    from.eurostatHbs,
-  ).with(['value', 'off'], { DEU: { 'd10.food_service': [1.096, -0.27] } }),
+    'The OECD distribution of household consumption by income fifth (DF_CONS_INC) has no Germany',
+  ).of({ DEU: 'd1.food_service' }),
   check(
     'source_reread',
     'agrees',
@@ -50,6 +49,14 @@ export const byIndustry: readonly Check[] = [
     'CP041 plus CP042, first fifth',
     from.eurostatHbs,
   ).with(['value', 'off'], { DEU: { 'd1.real_estate': [1.239, 0.73] } }),
+  check(
+    'source_reread',
+    'agrees',
+    'researcher-2',
+    '2026-12-29',
+    'Same, fifth fifth (QU5)',
+    from.eurostatHbs,
+  ).with(['value', 'off'], { DEU: { 'd10.food_service': [1.096, -0.27] } }),
   check(
     'source_reread',
     'agrees',
@@ -67,6 +74,13 @@ export const byIndustry: readonly Check[] = [
     from.blsCe2023,
   ).with(['value', 'off'], { USA: { 'd1.food_service': [0.865, 1.43] } }),
   check(
+    'second_source',
+    'no_second_source',
+    'researcher-2',
+    '2026-12-29',
+    'The OECD distribution of household consumption by income fifth (DF_CONS_INC) has values for the US only for social transfers in kind, not for spending by purpose',
+  ).of({ USA: 'd1.food_service' }),
+  check(
     'source_reread',
     'agrees',
     'researcher-2',
@@ -74,18 +88,4 @@ export const byIndustry: readonly Check[] = [
     'Same, highest tenth: 8,982 of 180,758. Off by 2.5% for the same reason',
     from.blsCe2023,
   ).with(['value', 'off'], { USA: { 'd10.food_service': [1.066, -2.47] } }),
-  check(
-    'second_source',
-    'no_second_source',
-    'researcher-2',
-    '2026-12-29',
-    'The OECD distribution of household consumption by income fifth (DF_CONS_INC) has no Germany',
-  ).of({ DEU: 'd1.food_service' }),
-  check(
-    'second_source',
-    'no_second_source',
-    'researcher-2',
-    '2026-12-29',
-    'The OECD distribution of household consumption by income fifth (DF_CONS_INC) has values for the US only for social transfers in kind, not for spending by purpose',
-  ).of({ USA: 'd1.food_service' }),
 ];

@@ -18,7 +18,7 @@ export const montserrat = placeOnMap({
       note: 'At the age of 50.6, if people of each age go on dying as often as now',
     }),
     beliefs: by.population.beliefs.of(
-      { christian: 0.838, muslim: 0.004, unaffiliated: 0.079, hindu: 0.012, other: 0.065 },
+      { other: 0.065, christian: 0.838, hindu: 0.012, muslim: 0.004, unaffiliated: 0.079 },
       2018,
       {
         at: 'The World Factbook, edition of January 2026, central-america-n-caribbean/mh, People and Society: Religions',
@@ -27,16 +27,16 @@ export const montserrat = placeOnMap({
     ),
     cameFrom: by.population.cameFrom.of(
       {
-        DMA: 0.2218,
-        GUY: 0.1769,
-        USA: 0.0877,
-        KNA: 0.0863,
         ATG: 0.0842,
-        GBR: 0.0756,
-        TTO: 0.0307,
         CAN: 0.0257,
-        VCT: 0.02,
+        DMA: 0.2218,
         DOM: 0.0164,
+        GBR: 0.0756,
+        GUY: 0.1769,
+        KNA: 0.0863,
+        TTO: 0.0307,
+        USA: 0.0877,
+        VCT: 0.02,
       },
       2024,
     ),
@@ -88,11 +88,11 @@ export const montserrat = placeOnMap({
 
   links: {
     ownsCompaniesIn: joined(
-      by.links.ownsCompaniesIn.imfDip.of({ MUS: 44_000_000, NLD: 114_000_000 }, 2025, {
-        note: 'MSR does not report, so this is what {cell} reports. Many companies there only pass the money on to other countries.',
-      }),
-      by.links.ownsCompaniesIn.imfDipCompaniesOther.of({ other: 124_900 }, 2025, {
+      by.links.ownsCompaniesIn.imfDip.of({ other: 124_900 }, 2025, {
         at: 'IMF DIP, reported by partners, INWD_D_NETLA_FALL_ALL, counterpart MSR, sum of 64 small pairs',
+      }),
+      by.links.ownsCompaniesIn.imfDipMeasured.of({ MUS: 44_000_000, NLD: 114_000_000 }, 2025, {
+        note: 'MSR does not report, so this is what {cell} reports. Many companies there only pass the money on to other countries.',
       }),
     ),
   },

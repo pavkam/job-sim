@@ -1,6 +1,6 @@
 // Closes the last gaps: Taiwan from similar economies, the world (WLD) as a weighted mean of the countries.
 // Reads only the committed fact tables in data/facts; run it after the other scripts in scripts/data.
-import { readdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { readFileSync, readdirSync, save, writeFileSync } from './lib/tables.mjs';
 
 const today = new Date().toISOString().slice(0, 10);
 const CHECKER = 'researcher-3';
@@ -98,3 +98,4 @@ writeFileSync('data/methods/' + OUT + '.csv', ['method_id,title,explanation,form
   ['taiwan_from_peers', 'Taiwan from similar economies', 'Where we found no free figure for Taiwan, we take the middle value of Korea, Japan, Singapore and Hong Kong, rich East Asian economies like it.', 'median(KOR, JPN, SGP, HKG)', TAIWAN.join('|')].map(q).join(','),
   ['world_weighted_mean', 'The world from its countries', 'For the world as a whole we average the countries that have the number. Big countries count more: by people at work for job and pay figures, by population for crime, savings and trust, by output for money figures.', 'sum(weight x value) / sum(weight)', 'employment|workforce|population|gdp'].map(q).join(',')].join('\n') + '\n');
 console.log('facts', out.length, 'TWN', out.filter((f) => f.iso3 === 'TWN').length, 'WLD', out.filter((f) => f.iso3 === 'WLD').length, 'sector sum', round(sectorSum));
+await save();

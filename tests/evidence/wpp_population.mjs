@@ -2,7 +2,7 @@
 // Adds a second_source row per population fact and lets it arbitrate the open differences between the World Bank and the IMF WEO in data/checks/economy_review.csv.
 // Usage: node tests/evidence/wpp_population.mjs data/raw/wpp/total.csv.gz
 import { execFileSync } from 'node:child_process';
-import { parseCsv, readCsv, writeCsv } from './lib.mjs';
+import { parseCsv, readCsv, save, writeCsv } from './lib.mjs';
 
 const text = execFileSync('gzip', ['-dc', process.argv[2]], { maxBuffer: 1 << 30 })
   .toString('utf8')
@@ -102,3 +102,4 @@ process.stdout.write(
 process.stdout.write(
   'IMF side: ' + sided.imf.join(' ') + '\nNeither: ' + sided.neither.join(' ') + '\n',
 );
+await save();

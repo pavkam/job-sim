@@ -1,6 +1,6 @@
 // Second reading of oecd_socx unemployment_spending for KOR, NZL, USA, CHL, CRI, from the locator:
 // DF_SOCX_AGG, public (ES10), all types of spending, programme TP71 unemployment, % of GDP, the record's year.
-import { download, readCsv, writeChecks, agrees, diffPct, TODAY } from './lib.mjs';
+import { agrees, diffPct, download, readCsv, save, TODAY, writeChecks } from './lib.mjs';
 
 const url = 'https://sdmx.oecd.org/public/rest/data/OECD.ELS.SPD,DSD_SOCX_AGG@DF_SOCX_AGG,/KOR+NZL+USA+CHL+CRI.......?startPeriod=2019&format=csvfilewithlabels';
 const raw = readCsv(download(url, 'socx_five.csv'));
@@ -24,3 +24,4 @@ const rows = facts.map((fact) => {
 });
 writeChecks('data/checks/again_dev3_oecd_socx.csv', rows);
 console.log(JSON.stringify(rows.map((r) => [r.iso3, r.result, r.second_value, r.note]), null, 1));
+await save();

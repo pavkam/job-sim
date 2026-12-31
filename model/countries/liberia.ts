@@ -36,7 +36,7 @@ export const liberia = countryModel({
     deathsOfWorkingAge: estimatedBy(method.workingAgeDeathsFromAdultMortality),
     suicides: by.population.suicides.of(5.97, 2021),
     beliefs: by.population.beliefs.of(
-      { christian: 0.849, muslim: 0.12, unaffiliated: 0.026, other: 0.006 },
+      { other: 0.006, christian: 0.849, muslim: 0.12, unaffiliated: 0.026 },
       2022,
       {
         at: 'The World Factbook, edition of January 2026, africa/li, People and Society: Religions',
@@ -103,7 +103,7 @@ export const liberia = countryModel({
     ageWithoutCitizenship: estimatedBy(method.noncitizenAge),
     lowestPay: estimatedBy(method.minimumToMiddle),
     workplaces: by.work.workplaces.iloWorkplaceSize.of(
-      { small: 0.8466, middle: 0.06497, large: 0.08846 },
+      { large: 0.08846, middle: 0.06497, small: 0.8466 },
       2017,
       {
         at: 'EMP_TEMP_SEX_ECO_EST_NB, BA:16, making, building, mines and power, and market services, 2017',
@@ -136,7 +136,7 @@ export const liberia = countryModel({
         method.detailSplitUs,
       ),
     ),
-    pay: estimatedBy(method.healthPayRelation, method.payByOccupationUsSpread),
+    pay: estimatedBy(method.payByOccupationUsSpread, method.healthPayRelation),
     byIsco: by.jobs.byIsco.of(
       {
         '1': 74_933,
@@ -231,26 +231,26 @@ export const liberia = countryModel({
   taxation: normalTaxation.adjusted({
     brings: by.taxation.brings.oecdTaxes.of(
       {
-        income: 0.0357316,
-        social: 0,
-        profit: 0.0119207,
-        consumption: 0.0445275,
-        property: 0.00109045,
-        trade: 0.0247316,
         other: 0.00947945,
+        consumption: 0.0445275,
+        income: 0.0357316,
+        profit: 0.0119207,
+        property: 0.00109045,
+        social: 0,
+        trade: 0.0247316,
       },
       2025,
       {
         at: words(
           'OECD Global Revenue Statistics (DF_RSGLOBAL), sector S1311, 2024, 11.85% of GDP; this kind is ',
           {
-            income: '28.0%',
-            social: '0.0%',
-            profit: '9.4%',
-            consumption: '34.9%',
-            property: '0.9%',
-            trade: '19.4%',
             other: '7.4%',
+            consumption: '34.9%',
+            income: '28.0%',
+            profit: '9.4%',
+            property: '0.9%',
+            social: '0.0%',
+            trade: '19.4%',
           },
           ' of the taxes, applied to tax_revenue',
         ),
@@ -319,60 +319,60 @@ export const liberia = countryModel({
     travellersSpend: by.abroad.travellersSpend.of(0.0014977, 2025),
     sentHome: by.abroad.sentHome.of(0.187784, 2025),
     sentAway: by.abroad.sentAway.of(0.0371119, 2025),
-    exportsBilledIn: by.abroad.exportsBilledIn.of({ USD: 1, EUR: 0, own: 0, other: 0 }, 2023),
-    importsBilledIn: by.abroad.importsBilledIn.of({ USD: 1, EUR: 0, own: 0, other: 0 }, 2023),
+    exportsBilledIn: by.abroad.exportsBilledIn.of({ other: 0, EUR: 0, own: 0, USD: 1 }, 2023),
+    importsBilledIn: by.abroad.importsBilledIn.of({ other: 0, EUR: 0, own: 0, USD: 1 }, 2023),
     soldAtWorldPrice: by.abroad.soldAtWorldPrice.of(
-      { fuel: 0.0218, metals: 0.1475, food: 0.1877 },
+      { food: 0.1877, fuel: 0.0218, metals: 0.1475 },
       2025,
       {
         at: words(
           'World Bank ',
-          { fuel: 'TX.VAL.FUEL.ZS.UN', metals: 'TX.VAL.MMTL.ZS.UN', food: 'TX.VAL.FOOD.ZS.UN' },
+          { food: 'TX.VAL.FOOD.ZS.UN', fuel: 'TX.VAL.FUEL.ZS.UN', metals: 'TX.VAL.MMTL.ZS.UN' },
           ' x TX.VAL.MRCH.CD.WT / BX.GSR.GNFS.CD, mean of 2022, 2023, 2025',
         ),
       },
     ),
     boughtAtWorldPrice: by.abroad.boughtAtWorldPrice.of(
-      { fuel: 0.226, metals: 0.0056, food: 0.1923 },
+      { food: 0.1923, fuel: 0.226, metals: 0.0056 },
       2025,
     ),
     countryOwnsAbroad: by.abroad.countryOwnsAbroad.imfIipKinds.of(
       {
         all: 0.3568,
-        direct: 0.1229,
-        shares: 0,
         bonds: 0,
+        derivatives: 0,
+        direct: 0.1229,
         loans: 0.1014,
         reserves: 0.1324,
-        derivatives: 0,
+        shares: 0,
       },
       2025,
     ),
     countryOwesAbroad: by.abroad.countryOwesAbroad.of(
-      { all: 1.86, direct: 1.346, shares: 0, bonds: 0, loans: 0.5135, derivatives: 0 },
+      { all: 1.86, bonds: 0, derivatives: 0, direct: 1.346, loans: 0.5135, shares: 0 },
       2025,
     ),
     earns: by.abroad.earns.of(
-      { all: 0.0001238, direct: 0.0001238, shares: 0, bonds: 0, loans: 0, reserves: 0 },
+      { all: 0.0001238, bonds: 0, direct: 0.0001238, loans: 0, reserves: 0, shares: 0 },
       2025,
     ),
-    pays: by.abroad.pays.of({ all: 0.07697, direct: 0.07697, shares: 0, bonds: 0, loans: 0 }, 2025),
+    pays: by.abroad.pays.of({ all: 0.07697, bonds: 0, direct: 0.07697, loans: 0, shares: 0 }, 2025),
     rateOfOtherBanks: estimatedBy(method.policyRateAbroad),
     stateDebtAbroadIn: by.abroad.stateDebtAbroadIn.of(
-      { USD: 0.7228, EUR: 0.03833, other: 0.2388 },
+      { other: 0.2388, EUR: 0.03833, USD: 0.7228 },
       2025,
     ),
     countryOwnsAbroadIn: estimatedBy(method.currencySharesFilled),
     countryOwesAbroadIn: estimatedBy(method.currencySharesFilled),
-    agreements: by.abroad.agreements.wtoRta.of({ rta_1086: 2019, rta_36: 1995 }, 2026, {
+    agreements: by.abroad.agreements.wtoRta.of({ rta_36: 1995, rta_1086: 2019 }, 2026, {
       at: words(
         'Export of all agreements, sheet 1, RTA ID ',
-        { rta_1086: '1086,', rta_36: '36,' },
+        { rta_36: '36,', rta_1086: '1086,' },
         ' columns Current signatories, Type and Entry into Force',
       ),
       note: {
-        rta_1086: 'African Continental Free Trade Area (AfCFTA): free trade in goods.',
         rta_36: 'Economic Community of West African States (ECOWAS): a customs union.',
+        rta_1086: 'African Continental Free Trade Area (AfCFTA): free trade in goods.',
       },
     }),
   },
@@ -463,7 +463,7 @@ export const liberia = countryModel({
     ),
     workers: estimatedBy(method.sectorSplitCluster),
     soldToHouseholds: estimatedBy(method.fillMedian),
-    soldAbroad: estimatedBy(method.miningExportShare, method.fillMedian),
+    soldAbroad: estimatedBy(method.fillMedian, method.miningExportShare),
     groups: estimatedBy(method.groupBySectorCluster),
     buildsFor: estimatedBy(method.constructionShareFill),
     capital: estimatedBy(method.capitalFill),
@@ -496,7 +496,7 @@ export const liberia = countryModel({
   farms: {
     capitalPerWorker: estimatedBy(method.farmCapital),
     workers: by.farms.workers.of(
-      { employees: 0.07439, employers: 0.34, alone: 0.451, helping: 0.1346 },
+      { alone: 0.451, employees: 0.07439, employers: 0.34, helping: 0.1346 },
       2017,
       { at: 'EMP_TEMP_SEX_STE_ECO_NB, BA:16, ECO_AGGREGATE_AGR, 2017' },
     ),
@@ -600,8 +600,8 @@ export const liberia = countryModel({
     livesAs: by.households.livesAs.of(
       {
         alone: 0.05519,
-        couple: 0.05517,
         couple_children: 0.499,
+        couple: 0.05517,
         parent_alone: 0.08406,
         wider: 0.3065,
       },
@@ -611,8 +611,8 @@ export const liberia = countryModel({
           'GED_TWAP_HHT_NB, BB:7322, ',
           {
             alone: 'HHT_AGGREGATE_O,',
-            couple: 'HHT_AGGREGATE_C,',
             couple_children: 'HHT_AGGREGATE_K,',
+            couple: 'HHT_AGGREGATE_C,',
             parent_alone: 'HHT_AGGREGATE_L,',
             wider: 'HHT_AGGREGATE_E,',
           },
@@ -622,19 +622,19 @@ export const liberia = countryModel({
     ),
     atWorkByHousehold: by.households.atWorkByHousehold.of(
       {
-        women: {
-          alone: 0.8183,
-          couple: 0.8466,
-          couple_children: 0.8205,
-          parent_alone: 0.8495,
-          wider: 0.8095,
-        },
         men: {
           alone: 0.9,
-          couple: 0.9053,
           couple_children: 0.9484,
+          couple: 0.9053,
           parent_alone: 0.9404,
           wider: 0.8474,
+        },
+        women: {
+          alone: 0.8183,
+          couple_children: 0.8205,
+          couple: 0.8466,
+          parent_alone: 0.8495,
+          wider: 0.8095,
         },
       },
       2016,
@@ -642,16 +642,16 @@ export const liberia = countryModel({
         at: words(
           'GED_PEPR_SEX_HHT_CHL_RT, BB:7322, ',
           {
-            'women.alone': 'SEX_F, HHT_AGGREGATE_O,',
             'men.alone': 'SEX_M, HHT_AGGREGATE_O,',
-            'women.couple': 'SEX_F, HHT_AGGREGATE_C,',
-            'men.couple': 'SEX_M, HHT_AGGREGATE_C,',
-            'women.couple_children': 'SEX_F, HHT_AGGREGATE_K,',
             'men.couple_children': 'SEX_M, HHT_AGGREGATE_K,',
-            'women.parent_alone': 'SEX_F, HHT_AGGREGATE_L,',
+            'men.couple': 'SEX_M, HHT_AGGREGATE_C,',
             'men.parent_alone': 'SEX_M, HHT_AGGREGATE_L,',
-            'women.wider': 'SEX_F, HHT_AGGREGATE_E,',
             'men.wider': 'SEX_M, HHT_AGGREGATE_E,',
+            'women.alone': 'SEX_F, HHT_AGGREGATE_O,',
+            'women.couple_children': 'SEX_F, HHT_AGGREGATE_K,',
+            'women.couple': 'SEX_F, HHT_AGGREGATE_C,',
+            'women.parent_alone': 'SEX_F, HHT_AGGREGATE_L,',
+            'women.wider': 'SEX_F, HHT_AGGREGATE_E,',
           },
           ' 2016',
         ),

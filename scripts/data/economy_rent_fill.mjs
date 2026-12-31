@@ -3,9 +3,10 @@
 // table 304). The rest is filled: tenants by fifth, rent as a share of spending, tenants who moved, the rule for running contracts.
 // RESUME=1 uses the saved download. It is parsed, never executed.
 import { execFileSync } from 'node:child_process';
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
-import { readTable, toCsv } from './lib/csv.mjs';
+import { mkdirSync } from 'node:fs';
+import { toCsv } from './lib/csv.mjs';
 import { curl } from './lib/download.mjs';
+import { existsSync, readFileSync, readTable, save, writeFileSync } from './lib/tables.mjs';
 
 const RAW = 'data/raw/undata';
 const READ = '2026-12-30';
@@ -189,3 +190,4 @@ console.log('open', checks.filter((c) => c.result === 'differs_open').map((c) =>
 const show = (c) => c + ' ' + FIFTHS.map((q) => pct(facts.find((f) => f.iso3 === c && f.indicator === 'actual_rent_share_by_income' && f.category === q)?.value ?? NaN)).join(' ');
 console.log(['IND', 'CHN', 'NGA', 'KEN', 'IDN', 'CHE', 'QAT', 'ZAF'].map(show).join('\n'));
 console.log('by the middle:', places.filter((c) => !census.has(c) && !total.has(c)).join(' '));
+await save();

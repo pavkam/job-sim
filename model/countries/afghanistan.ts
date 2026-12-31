@@ -31,8 +31,7 @@ export const afghanistan = countryModel({
     }),
     deathsOfWorkingAge: estimatedBy(method.workingAgeDeathsFromAdultMortality),
     suicides: by.population.suicides.of(3.6, 2021),
-    beliefs: by.population.beliefs.of({ muslim: 0.997, other: 0.0015 }, 2009, {
-      at: 'The World Factbook, edition of January 2026, south-asia/af, People and Society: Religions',
+    beliefs: by.population.beliefs.of({ other: 0.0015, muslim: 0.997 }, 2009, {
       note: 'The Factbook lists: Muslim 99.7% (Sunni 84.7 - 89.7%, Shia 10 - 15%), other <0.3% (2009 est.). We add up the groups it names into seven.',
     }),
     cameFrom: by.population.cameFrom.of({ PAK: 0.7113, TJK: 0.0307, UZB: 0.0015 }, 2024),
@@ -45,15 +44,10 @@ export const afghanistan = countryModel({
     force: by.work.force.of(9_314_926, 2021),
     employed: by.work.employed.of(8_194_040, 2021),
     unemployed: by.work.unemployed.of(0.120332, 2021),
-    outForAYear: by.work.outForAYear.of(0.274983, 2021, {
-      at: 'UNE_TUNE_SEX_AGE_DUR_NB_A; sex=SEX_T; DUR_AGGREGATE_MGE12 / the sum of all durations given; survey BA:15715',
-      note: note.longTermUnemployedShare6,
-    }),
+    outForAYear: by.work.outForAYear.of(0.274983, 2021, { note: note.longTermUnemployedShare6 }),
     findWorkInAMonth: estimatedBy(method.jobFindingFromLongTerm),
     takePart: by.work.takePart.of(0.41516, 2021),
-    forTheState: by.work.forTheState.of(0.083708, 2021, {
-      at: 'EMP_TEMP_SEX_AGE_INS_NB_A; sex=SEX_T; survey BA:15715',
-    }),
+    forTheState: by.work.forTheState.of(0.083708, 2021),
     selfEmployed: by.work.selfEmployed.of(0.865913, 2021),
     informal: by.work.informal.of(0.86135, 2021),
     informalOutsideFarms: by.work.informalOutsideFarms.of(0.73732, 2021),
@@ -61,9 +55,7 @@ export const afghanistan = countryModel({
     readyForAi: estimatedBy(method.aiPreparednessFill),
     groups: estimatedBy(method.groupSplitOwn),
     payOfGroups: estimatedBy(method.payByGroup),
-    payMedian: by.work.payMedian.of(0.7733, 2020, {
-      at: 'EAR_EMTM_SEX_NB_A / EAR_EMTA_SEX_NB_A; SEX_T; survey BA:15715',
-    }),
+    payMedian: by.work.payMedian.of(0.7733, 2020),
     bestPaidTenthFrom: estimatedBy(method.payTopTenth),
     paySpreadWithin: estimatedBy(method.paySpreadWithin),
     payOfTenths: by.work.payOfTenths.of(
@@ -87,7 +79,7 @@ export const afghanistan = countryModel({
     withoutCitizenshipByGroup: estimatedBy(method.migrantsFill),
     ageWithoutCitizenship: estimatedBy(method.noncitizenAge),
     workplaces: by.work.workplaces.iloWorkplaceSize.of(
-      { small: 0.9074, middle: 0.07016, large: 0.02239 },
+      { large: 0.02239, middle: 0.07016, small: 0.9074 },
       2021,
     ),
     payWhereTheyCameFrom: estimatedBy(method.migrantsHome),
@@ -99,7 +91,7 @@ export const afghanistan = countryModel({
       by.jobs.workers.of({ doctors: 0.001604 }, 2023),
       estimatedBy(method.occupationSplitOwn, method.detailPublishedNurses, method.detailSplitUs),
     ),
-    pay: estimatedBy(method.healthPayRelation, method.payByOccupationUsSpread),
+    pay: estimatedBy(method.payByOccupationUsSpread, method.healthPayRelation),
     byIsco: by.jobs.byIsco.of(
       {
         '1': 149_403,
@@ -183,13 +175,13 @@ export const afghanistan = countryModel({
   taxation: normalTaxation.adjusted({
     brings: by.taxation.brings.imfWorld.of(
       {
-        income: 0,
-        social: 0,
-        profit: 0,
-        consumption: 0.0326697,
-        property: 0,
-        trade: 0.0477162,
         other: 0.0372333,
+        consumption: 0.0326697,
+        income: 0,
+        profit: 0,
+        property: 0,
+        social: 0,
+        trade: 0.0477162,
       },
       2025,
       {
@@ -237,9 +229,7 @@ export const afghanistan = countryModel({
     badLoans: by.banks.badLoans.of(0.08886660184, 2018),
     officeLoans: estimatedBy(method.officeLoansFromBankCredit),
     officesEmpty: estimatedBy(method.officeVacancyNatural),
-    countryOwesBanksAbroad: by.banks.countryOwesBanksAbroad.of(11_660_000, 2025, {
-      at: 'WS_LBS_D_PUB, 2025-Q4, stocks, claims, loans and deposits (G), all reporting countries (5A), counterparty AF',
-    }),
+    countryOwesBanksAbroad: by.banks.countryOwesBanksAbroad.of(11_660_000, 2025),
     countryOwesAbroadWithinAYear: by.banks.countryOwesAbroadWithinAYear.wbIdsShort.of(0.0249, 2024),
   },
 
@@ -267,24 +257,24 @@ export const afghanistan = countryModel({
     exportsBilledIn: estimatedBy(method.billedFill),
     importsBilledIn: estimatedBy(method.billedFill),
     soldAtWorldPrice: by.abroad.soldAtWorldPrice.of(
-      { fuel: 0.0447, metals: 0.0081, food: 0.3895 },
+      { food: 0.3895, fuel: 0.0447, metals: 0.0081 },
       2019,
       {
         at: words(
           'World Bank ',
-          { fuel: 'TX.VAL.FUEL.ZS.UN', metals: 'TX.VAL.MMTL.ZS.UN', food: 'TX.VAL.FOOD.ZS.UN' },
+          { food: 'TX.VAL.FOOD.ZS.UN', fuel: 'TX.VAL.FUEL.ZS.UN', metals: 'TX.VAL.MMTL.ZS.UN' },
           ' x TX.VAL.MRCH.CD.WT / BX.GSR.GNFS.CD, mean of 2017, 2018, 2019',
         ),
         note: 'Old: the country has not reported its trade since 2019.',
       },
     ),
     boughtAtWorldPrice: by.abroad.boughtAtWorldPrice.of(
-      { fuel: 0.1451, metals: 0.018, food: 0.2966 },
+      { food: 0.2966, fuel: 0.1451, metals: 0.018 },
       2019,
       {
         at: words(
           'World Bank ',
-          { fuel: 'TM.VAL.FUEL.ZS.UN', metals: 'TM.VAL.MMTL.ZS.UN', food: 'TM.VAL.FOOD.ZS.UN' },
+          { food: 'TM.VAL.FOOD.ZS.UN', fuel: 'TM.VAL.FUEL.ZS.UN', metals: 'TM.VAL.MMTL.ZS.UN' },
           ' x TM.VAL.MRCH.CD.WT / BM.GSR.GNFS.CD, mean of 2017, 2018, 2019',
         ),
         note: 'Old: the country has not reported its trade since 2019.',
@@ -292,7 +282,7 @@ export const afghanistan = countryModel({
     ),
     rateOfOtherBanks: estimatedBy(method.policyRateAbroad),
     stateDebtAbroadIn: by.abroad.stateDebtAbroadIn.of(
-      { USD: 0.716, EUR: 0.01377, other: 0.2702 },
+      { other: 0.2702, EUR: 0.01377, USD: 0.716 },
       2025,
     ),
     agreements: by.abroad.agreements.wtoRta.of({ rta_188: 2011, rta_389: 2003 }, 2026, {
@@ -311,7 +301,10 @@ export const afghanistan = countryModel({
   links: {
     sellsTo: table.links.sellsTo.AFG,
     ownsCompaniesIn: joined(
-      by.links.ownsCompaniesIn.imfDip.of(
+      by.links.ownsCompaniesIn.imfDip.of({ other: 70_630_000 }, 2025, {
+        at: 'IMF DIP, reported by partners, INWD_D_NETLA_FALL_ALL, counterpart AFG, sum of 68 small pairs',
+      }),
+      by.links.ownsCompaniesIn.imfDipMeasured.of(
         { ITA: 432_200_000, NLD: 668_600_000, TUR: 101_000_000 },
         2025,
         {
@@ -322,12 +315,9 @@ export const afghanistan = countryModel({
           }),
         },
       ),
-      by.links.ownsCompaniesIn.imfDip.of({ SAU: 79_470_000 }, 2023, {
+      by.links.ownsCompaniesIn.imfDipMeasured.of({ SAU: 79_470_000 }, 2023, {
         at: 'IMF DIP, SAU, reported, INWD_D_NETLA_FALL_ALL, counterpart AFG, 2023',
         note: 'AFG does not report, so this is what SAU reports.',
-      }),
-      by.links.ownsCompaniesIn.imfDipCompaniesOther.of({ other: 70_630_000 }, 2025, {
-        at: 'IMF DIP, reported by partners, INWD_D_NETLA_FALL_ALL, counterpart AFG, sum of 68 small pairs',
       }),
     ),
   },
@@ -425,9 +415,8 @@ export const afghanistan = countryModel({
   farms: {
     capitalPerWorker: estimatedBy(method.farmCapital),
     workers: by.farms.workers.of(
-      { employees: 0.0316, employers: 0.02983, alone: 0.8697, helping: 0.06886 },
+      { alone: 0.8697, employees: 0.0316, employers: 0.02983, helping: 0.06886 },
       2021,
-      { at: 'EMP_TEMP_SEX_STE_ECO_NB, BA:15715, ECO_AGGREGATE_AGR, 2021' },
     ),
   },
 
@@ -458,62 +447,31 @@ export const afghanistan = countryModel({
     livesAs: by.households.livesAs.of(
       {
         alone: 0.0002703,
-        couple: 0.01236,
         couple_children: 0.5393,
+        couple: 0.01236,
         parent_alone: 0.004629,
         wider: 0.4434,
       },
       2020,
-      {
-        at: words(
-          'GED_TWAP_HHT_NB, BA:15715, ',
-          {
-            alone: 'HHT_AGGREGATE_O,',
-            couple: 'HHT_AGGREGATE_C,',
-            couple_children: 'HHT_AGGREGATE_K,',
-            parent_alone: 'HHT_AGGREGATE_L,',
-            wider: 'HHT_AGGREGATE_E,',
-          },
-          ' 2020',
-        ),
-      },
     ),
     atWorkByHousehold: by.households.atWorkByHousehold.of(
       {
-        women: {
-          alone: 0.3778,
-          couple: 0.1702,
-          couple_children: 0.1535,
-          parent_alone: 0.417,
-          wider: 0.1473,
-        },
         men: {
           alone: 0.4168,
-          couple: 0.6967,
           couple_children: 0.7808,
+          couple: 0.6967,
           parent_alone: 0.8652,
           wider: 0.732,
         },
+        women: {
+          alone: 0.3778,
+          couple_children: 0.1535,
+          couple: 0.1702,
+          parent_alone: 0.417,
+          wider: 0.1473,
+        },
       },
       2020,
-      {
-        at: words(
-          'GED_PEPR_SEX_HHT_CHL_RT, BA:15715, ',
-          {
-            'women.alone': 'SEX_F, HHT_AGGREGATE_O,',
-            'men.alone': 'SEX_M, HHT_AGGREGATE_O,',
-            'women.couple': 'SEX_F, HHT_AGGREGATE_C,',
-            'men.couple': 'SEX_M, HHT_AGGREGATE_C,',
-            'women.couple_children': 'SEX_F, HHT_AGGREGATE_K,',
-            'men.couple_children': 'SEX_M, HHT_AGGREGATE_K,',
-            'women.parent_alone': 'SEX_F, HHT_AGGREGATE_L,',
-            'men.parent_alone': 'SEX_M, HHT_AGGREGATE_L,',
-            'women.wider': 'SEX_F, HHT_AGGREGATE_E,',
-            'men.wider': 'SEX_M, HHT_AGGREGATE_E,',
-          },
-          ' 2020',
-        ),
-      },
     ),
     otherEarner: estimatedBy(method.otherEarner),
     online: by.households.online.of(0.1609, 2024),

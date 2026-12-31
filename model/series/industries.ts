@@ -5,19 +5,6 @@ import * as method from '../methods';
 import * as note from '../notes';
 import * as from from '../sources';
 
-export const buildsFor = measures(
-  'share',
-  from.eurostatNamaA64P5,
-  words(
-    'Eurostat nama_10_a64_p5, gross fixed capital formation, current prices, {year}: other buildings and structures (N112G) of ',
-    {
-      business: 'all industries less O, P and Q,',
-      state: 'public administration, education and health (O, P, Q),',
-    },
-    ' over N111G + N112G',
-  ),
-  { error: noneKnown, note: note.constructionShareByBuyer4, method: method.constructionShare },
-);
 export const valueAdded = {
   undataAccounts: measures(
     'of GDP',
@@ -50,6 +37,19 @@ export const valueAdded = {
     { error: noneKnown, note: note.sectorValueAdded4 },
   ),
 };
+export const buildsFor = measures(
+  'share',
+  from.eurostatNamaA64P5,
+  words(
+    'Eurostat nama_10_a64_p5, gross fixed capital formation, current prices, {year}: other buildings and structures (N112G) of ',
+    {
+      business: 'all industries less O, P and Q,',
+      state: 'public administration, education and health (O, P, Q),',
+    },
+    ' over N111G + N112G',
+  ),
+  { error: noneKnown, note: note.constructionShareByBuyer4, method: method.constructionShare },
+);
 export const paysEmployees = measures(
   'ratio',
   from.undataPay,

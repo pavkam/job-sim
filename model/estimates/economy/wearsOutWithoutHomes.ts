@@ -6,16 +6,6 @@ import * as note from '../../notes';
 import * as from from '../../sources';
 import type { ByCountry } from '../../kit/estimate';
 
-const listOecdWear = guesses(
-  'of GDP',
-  from.oecdWear,
-  'OECD DSD_NAMAIN10@DF_TABLE2, {code}, S1, P51C over B1GQ, XDC, V, {year}, less homes, the usual share of the total',
-  {
-    error: noneKnown,
-    note: 'Everything that wears out is 16.4% of GDP, homes 2.6%, a guess: 16.0% of the total, as in the middle of 28 countries that measure it',
-    method: method.wearWithoutHomes,
-  },
-);
 const listWbWear = guesses(
   'of GDP',
   from.wbWear,
@@ -23,6 +13,16 @@ const listWbWear = guesses(
   {
     error: noneKnown,
     note: 'Everything that wears out is 11.4% of GDP, homes 1.8%, a guess: 16.0% of the total, as in the middle of 28 countries that measure it',
+    method: method.wearWithoutHomes,
+  },
+);
+const listOecdWear = guesses(
+  'of GDP',
+  from.oecdWear,
+  'OECD DSD_NAMAIN10@DF_TABLE2, {code}, S1, P51C over B1GQ, XDC, V, {year}, less homes, the usual share of the total',
+  {
+    error: noneKnown,
+    note: 'Everything that wears out is 16.4% of GDP, homes 2.6%, a guess: 16.0% of the total, as in the middle of 28 countries that measure it',
     method: method.wearWithoutHomes,
   },
 );
@@ -63,7 +63,6 @@ const shared8 = listWbWear.of(0.153, 2021, {
 });
 
 export const wearsOutWithoutHomes = {
-  USA: listOecdWear.of(0.137, 2024),
   AFG: listWbWear.of(0.0702, 2021, {
     note: 'Everything that wears out is 8.4% of GDP, homes 1.3%, a guess: 16.0% of the total, as in the middle of 28 countries that measure it',
   }),
@@ -446,6 +445,7 @@ export const wearsOutWithoutHomes = {
   URY: listWbWear.of(0.0605, 2021, {
     note: 'Everything that wears out is 7.2% of GDP, homes 1.2%, a guess: 16.0% of the total, as in the middle of 28 countries that measure it',
   }),
+  USA: listOecdWear.of(0.137, 2024),
   UZB: listWbWear.of(0.119, 2021, {
     note: 'Everything that wears out is 14.2% of GDP, homes 2.3%, a guess: 16.0% of the total, as in the middle of 28 countries that measure it',
   }),

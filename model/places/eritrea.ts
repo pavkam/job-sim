@@ -89,19 +89,19 @@ export const eritrea = placeOnMap({
   taxation: {
     brings: by.taxation.brings.imfWorld.of(
       {
-        income: 0.0246797,
-        social: 2e-9,
-        profit: 0.0817028,
-        consumption: 0.0351747,
-        property: 0,
-        trade: 0.0110241,
         other: 0,
+        consumption: 0.0351747,
+        income: 0.0246797,
+        profit: 0.0817028,
+        property: 0,
+        social: 2e-9,
+        trade: 0.0110241,
       },
       2019,
       {
         at: words(
           'IMF WoRLD, sector S1311MIXED, 2019: taxes G11 + social contributions as revenue G1 less taxes G11, grants G13 and other revenue G14, 15.26% of GDP; this kind is ',
-          { income: '16.2%', profit: '53.5%', consumption: '23.1%', trade: '7.2%', rest: '0.0%' },
+          { consumption: '23.1%', income: '16.2%', profit: '53.5%', trade: '7.2%', rest: '0.0%' },
           ' of the taxes, applied to tax_revenue',
         ),
       },
@@ -138,7 +138,7 @@ export const eritrea = placeOnMap({
 
   abroad: {
     stateDebtAbroadIn: by.abroad.stateDebtAbroadIn.of(
-      { USD: 0.7554, EUR: 0.05322, other: 0.1914 },
+      { other: 0.1914, EUR: 0.05322, USD: 0.7554 },
       2025,
     ),
     agreements: by.abroad.agreements.wtoRta.of({ rta_121: 1994 }, 2026, {
@@ -150,16 +150,16 @@ export const eritrea = placeOnMap({
   links: {
     sellsTo: estimatedBy(method.tradeScaled),
     ownsCompaniesIn: joined(
-      by.links.ownsCompaniesIn.imfDip.of({ EST: 4_365_000 }, 2025, {
+      by.links.ownsCompaniesIn.imfDip.of({ other: 3_824_000 }, 2025, {
+        at: 'IMF DIP, reported by partners, INWD_D_NETLA_FALL_ALL, counterpart ERI, sum of 68 small pairs',
+      }),
+      by.links.ownsCompaniesIn.imfDipMeasured.of({ EST: 4_365_000 }, 2025, {
         at: 'IMF DIP, EST, reported, INWD_D_NETLA_FALL_ALL, counterpart ERI, 2025',
         note: 'ERI does not report, so this is what EST reports.',
       }),
-      by.links.ownsCompaniesIn.imfDip.of({ SAU: 2_438_000 }, 2023, {
+      by.links.ownsCompaniesIn.imfDipMeasured.of({ SAU: 2_438_000 }, 2023, {
         at: 'IMF DIP, SAU, reported, INWD_D_NETLA_FALL_ALL, counterpart ERI, 2023',
         note: 'ERI does not report, so this is what SAU reports.',
-      }),
-      by.links.ownsCompaniesIn.imfDipCompaniesOther.of({ other: 3_824_000 }, 2025, {
-        at: 'IMF DIP, reported by partners, INWD_D_NETLA_FALL_ALL, counterpart ERI, sum of 68 small pairs',
       }),
     ),
   },

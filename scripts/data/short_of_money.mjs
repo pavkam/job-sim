@@ -2,8 +2,8 @@
 // of all loans to households they owe. See docs/research/short_of_money.md.
 // Run: node scripts/data/short_of_money.mjs. Writes data/{facts,checks,sources,methods}/economy_short_of_money.csv.
 import { execFileSync } from 'node:child_process';
-import { mkdirSync, readFileSync } from 'node:fs';
-import { readTable, writeTable } from './lib/csv.mjs';
+import { mkdirSync } from 'node:fs';
+import { readFileSync, readTable, save, writeTable } from './lib/tables.mjs';
 import { curl } from './lib/download.mjs';
 import { donors, median } from './lib/fill.mjs';
 
@@ -267,3 +267,4 @@ They also earn and spend less than their share: ${percent(usNow.income)} of inco
 const show = (c) => c + ' ' + ['households_short_of_money', 'short_of_money_owe_home_loans', 'short_of_money_owe_other_loans', 'short_of_money_part_of_income', 'short_of_money_part_of_spending', 'cannot_pay_a_month_of_basics'].map((i) => { const f = facts.find((x) => x.iso3 === c && x.indicator === i); return f ? percent(f.value) + (i === SHORT ? ' (' + f.note.replace('A guess. ', '') + ')' : '') : '-'; }).join(' / ');
 console.log('link', link.toFixed(3), 'gaps home', g(gap.home), 'other', g(gap.other), 'income', g(gap.income), 'spending', g(gap.spending), 'tried', billTried, incomeTried);
 console.log(['USA', 'MEX', 'DEU', 'FRA', 'GBR', 'ITA', 'ESP', 'NLD', 'HRV', 'JPN', 'CAN', 'AUS', 'BRA', 'TUR', 'IND', 'CHN', 'ZAF', 'NGA', 'ROU', 'SWE', 'CHE', 'WLD'].map(show).join('\n'));
+await save();

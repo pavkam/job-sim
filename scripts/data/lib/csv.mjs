@@ -32,9 +32,24 @@ export function toCsv(header, rows) {
   return lines.join('\n') + '\n';
 }
 
+/** The text of each record. A cell in quotes may go on over several lines, as the explanation of a method does. */
+function recordsOf(text) {
+  const out = [];
+  let open = null;
+  for (const line of text.split(/\r?\n/)) {
+    const whole = open === null ? line : open + '\n' + line;
+    // Quotes come in pairs in a record that is complete.
+    const odd = line.includes('"') && (line.split('"').length - 1) % 2 === 1;
+    if (odd !== (open !== null)) { open = whole; }
+    else { open = null; if (whole.length > 0) { out.push(whole); } }
+  }
+  if (open !== null) { throw new Error('A quote is never closed: ' + open.slice(0, 200)); }
+  return out;
+}
+
 /** `wanted` may pass over lines before they are taken apart, which is what takes the time. */
-export function readTable(path, wanted = () => true) {
-  const lines = readFileSync(path, 'utf8').split(/\r?\n/).filter((l) => l.length > 0);
+export function readTable(path, wanted = () => true, read = readFileSync) {
+  const lines = recordsOf(read(path, 'utf8'));
   const header = parseLine(lines[0]);
   return lines.slice(1).filter((l) => wanted(l)).map((l) => {
     const cells = parseLine(l);

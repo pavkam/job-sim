@@ -35,7 +35,7 @@ export const morocco = countryModel({
     }),
     deathsOfWorkingAge: estimatedBy(method.workingAgeDeathsFromAdultMortality),
     suicides: by.population.suicides.of(2.91, 2021),
-    beliefs: by.population.beliefs.of({ muslim: 0.99, jewish: 0.03, other: 0.01 }, 2020, {
+    beliefs: by.population.beliefs.of({ other: 0.01, jewish: 0.03, muslim: 0.99 }, 2020, {
       at: 'The World Factbook, edition of January 2026, africa/mo, People and Society: Religions',
       note: "The Factbook lists: Muslim 99% (official; virtually all Sunni, <0.1% Shia), other 1% (includes Christian, Jewish, and Baha'i); note - Jewish about 3,000-3,500 (2020 est.). We add up the groups it names into seven.",
     }),
@@ -121,7 +121,7 @@ export const morocco = countryModel({
         method.detailSplitUs,
       ),
     ),
-    pay: estimatedBy(method.healthPayRelation, method.payByOccupationUsSpread),
+    pay: estimatedBy(method.payByOccupationUsSpread, method.healthPayRelation),
     byIsco: by.jobs.byIsco.of(
       {
         '1': 158_796,
@@ -213,7 +213,7 @@ export const morocco = countryModel({
     yearsUntilRepaid: by.state.yearsUntilRepaid.of(8.2, 2026),
     trusted: estimatedBy(method.gapMedianPeers),
     stateOwesTo: by.state.stateOwesTo.imfMfs.of(
-      { abroad: 0.2756, central_bank: 0.001172, banks: 0.3438, funds: 0.3795, others: 0 },
+      { abroad: 0.2756, banks: 0.3438, central_bank: 0.001172, funds: 0.3795, others: 0 },
       2025,
       {
         note: {
@@ -227,13 +227,13 @@ export const morocco = countryModel({
     ),
     invests: estimatedBy(method.fillMedian),
     stateOwesIn: by.state.stateOwesIn.wbPublicDebtCurrency.of(
-      { own: 0.72047, other: 0.27953 },
+      { other: 0.27953, own: 0.72047 },
       2026,
       {
         at: 'Quarterly Public Sector Debt, DP.DOD.DECN.CR.CG.CD and DP.DOD.DECF.CR.CG.CD, 2026Q2',
         note: words(
           '',
-          { own: 'Debt', other: 'All foreign money together: the source does not split it. Debt' },
+          { other: 'All foreign money together: the source does not split it. Debt', own: 'Debt' },
           ' of the central government only.',
         ),
       },
@@ -243,26 +243,26 @@ export const morocco = countryModel({
   taxation: normalTaxation.adjusted({
     brings: by.taxation.brings.oecdTaxes.of(
       {
-        income: 0.038024,
-        social: 0,
-        profit: 0.0479716,
-        consumption: 0.104147,
-        property: 0.0078963,
-        trade: 0.0105436,
         other: 0.00058481,
+        consumption: 0.104147,
+        income: 0.038024,
+        profit: 0.0479716,
+        property: 0.0078963,
+        social: 0,
+        trade: 0.0105436,
       },
       2025,
       {
         at: words(
           'OECD Global Revenue Statistics (DF_RSGLOBAL), sector S1311, 2024, 22.13% of GDP; this kind is ',
           {
-            income: '18.2%',
-            social: '0.0%',
-            profit: '22.9%',
-            consumption: '49.8%',
-            property: '3.8%',
-            trade: '5.0%',
             other: '0.3%',
+            consumption: '49.8%',
+            income: '18.2%',
+            profit: '22.9%',
+            property: '3.8%',
+            social: '0.0%',
+            trade: '5.0%',
           },
           ' of the taxes, applied to tax_revenue',
         ),
@@ -328,63 +328,63 @@ export const morocco = countryModel({
     sentHome: by.abroad.sentHome.of(0.0742316, 2025),
     sentAway: by.abroad.sentAway.of(0.00119662, 2025),
     exportsBilledIn: by.abroad.exportsBilledIn.of(
-      { USD: 0.2649, EUR: 0.578, own: 0.03274, other: 0.1243 },
+      { other: 0.1243, EUR: 0.578, own: 0.03274, USD: 0.2649 },
       2023,
     ),
     importsBilledIn: by.abroad.importsBilledIn.of(
-      { USD: 0.4409, EUR: 0.5289, own: 0.01835, other: 0.01189 },
+      { other: 0.01189, EUR: 0.5289, own: 0.01835, USD: 0.4409 },
       2023,
     ),
     soldAtWorldPrice: by.abroad.soldAtWorldPrice.of(
-      { fuel: 0.006, metals: 0.0251, food: 0.0962 },
+      { food: 0.0962, fuel: 0.006, metals: 0.0251 },
       2025,
     ),
     boughtAtWorldPrice: by.abroad.boughtAtWorldPrice.of(
-      { fuel: 0.1218, metals: 0.0537, food: 0.1121 },
+      { food: 0.1121, fuel: 0.1218, metals: 0.0537 },
       2025,
     ),
     countryOwnsAbroad: by.abroad.countryOwnsAbroad.imfIipKinds.of(
       {
         all: 0.4127,
-        direct: 0.06677,
-        shares: 0.006684,
         bonds: 0.008852,
+        derivatives: 0.0002386,
+        direct: 0.06677,
         loans: 0.06637,
         reserves: 0.2637,
-        derivatives: 0.0002386,
+        shares: 0.006684,
       },
       2025,
     ),
     countryOwesAbroad: by.abroad.countryOwesAbroad.of(
       {
         all: 0.8841,
-        direct: 0.4507,
-        shares: 0.0299,
         bonds: 0.08793,
-        loans: 0.3155,
         derivatives: 0.000127,
+        direct: 0.4507,
+        loans: 0.3155,
+        shares: 0.0299,
       },
       2025,
     ),
     earns: by.abroad.earns.of(
       {
         all: 0.00803,
-        direct: 0.004169,
-        shares: 0.000007221,
         bonds: 0.00006489,
+        direct: 0.004169,
         loans: 0.000005781,
         reserves: 0.003783,
+        shares: 0.000007221,
       },
       2025,
     ),
     pays: by.abroad.pays.of(
-      { all: 0.02296, direct: 0.01301, shares: 0, bonds: 0.003635, loans: 0.006315 },
+      { all: 0.02296, bonds: 0.003635, direct: 0.01301, loans: 0.006315, shares: 0 },
       2025,
     ),
     rateOfOtherBanks: estimatedBy(method.policyRateAbroad),
     sellsMachines: estimatedBy(method.machineExportSplit),
     stateDebtAbroadIn: by.abroad.stateDebtAbroadIn.of(
-      { USD: 0.4686, EUR: 0.3664, other: 0.165 },
+      { other: 0.165, EUR: 0.3664, USD: 0.4686 },
       2025,
       {
         note: words(
@@ -401,47 +401,47 @@ export const morocco = countryModel({
     countryOwesAbroadIn: estimatedBy(method.currencySharesFilled),
     agreements: by.abroad.agreements.wtoRta.of(
       {
-        rta_1086: 2019,
-        rta_1110: 2021,
-        rta_146: 1989,
         rta_16: 1998,
         rta_29: 2006,
         rta_30: 2006,
-        rta_583: 2007,
-        rta_665: 2003,
         rta_92: 2000,
         rta_96: 1999,
+        rta_146: 1989,
+        rta_583: 2007,
+        rta_665: 2003,
+        rta_1086: 2019,
+        rta_1110: 2021,
       },
       2026,
       {
         at: words(
           'Export of all agreements, sheet 1, RTA ID ',
           {
-            rta_1086: '1086,',
-            rta_1110: '1110,',
-            rta_146: '146,',
             rta_16: '16,',
             rta_29: '29,',
             rta_30: '30,',
-            rta_583: '583,',
-            rta_665: '665,',
             rta_92: '92,',
             rta_96: '96,',
+            rta_146: '146,',
+            rta_583: '583,',
+            rta_665: '665,',
+            rta_1086: '1086,',
+            rta_1110: '1110,',
           },
           ' columns Current signatories, Type and Entry into Force',
         ),
         note: {
-          rta_1086: 'African Continental Free Trade Area (AfCFTA): free trade in goods.',
-          rta_1110: 'United Kingdom - Morocco: free trade in goods.',
-          rta_146:
-            'Global System of Trade Preferences among Developing Countries (GSTP): lower customs on some goods.',
           rta_16: 'Pan-Arab Free Trade Area (PAFTA): free trade in goods.',
           rta_29: 'Türkiye - Morocco: free trade in goods.',
           rta_30: 'United States - Morocco: free trade in goods.',
-          rta_583: 'Agadir Agreement: free trade in goods.',
-          rta_665: 'Morocco - United Arab Emirates: free trade in goods.',
           rta_92: 'EU - Morocco: free trade in goods.',
           rta_96: 'EFTA - Morocco: free trade in goods.',
+          rta_146:
+            'Global System of Trade Preferences among Developing Countries (GSTP): lower customs on some goods.',
+          rta_583: 'Agadir Agreement: free trade in goods.',
+          rta_665: 'Morocco - United Arab Emirates: free trade in goods.',
+          rta_1086: 'African Continental Free Trade Area (AfCFTA): free trade in goods.',
+          rta_1110: 'United Kingdom - Morocco: free trade in goods.',
         },
       },
     ),
@@ -538,7 +538,7 @@ export const morocco = countryModel({
   farms: {
     capitalPerWorker: estimatedBy(method.farmCapital),
     workers: by.farms.workers.of(
-      { employees: 0.3125, employers: 0.03703, alone: 0.422, helping: 0.2285 },
+      { alone: 0.422, employees: 0.3125, employers: 0.03703, helping: 0.2285 },
       2014,
       {
         at: 'EMP_TEMP_SEX_STE_ECO_NB, AA:1383, ECO_AGGREGATE_AGR, 2014',
@@ -648,8 +648,8 @@ export const morocco = countryModel({
     livesAs: by.households.livesAs.of(
       {
         alone: 0.02449,
-        couple: 0.04073,
         couple_children: 0.5045,
+        couple: 0.04073,
         parent_alone: 0.02534,
         wider: 0.4049,
       },
@@ -659,8 +659,8 @@ export const morocco = countryModel({
           'GED_TWAP_HHT_NB, AA:1383, ',
           {
             alone: 'HHT_AGGREGATE_O,',
-            couple: 'HHT_AGGREGATE_C,',
             couple_children: 'HHT_AGGREGATE_K,',
+            couple: 'HHT_AGGREGATE_C,',
             parent_alone: 'HHT_AGGREGATE_L,',
             wider: 'HHT_AGGREGATE_E,',
           },
@@ -670,19 +670,19 @@ export const morocco = countryModel({
     ),
     atWorkByHousehold: by.households.atWorkByHousehold.of(
       {
-        women: {
-          alone: 0.6145,
-          couple: 0.2423,
-          couple_children: 0.1295,
-          parent_alone: 0.3593,
-          wider: 0.1756,
-        },
         men: {
           alone: 0.8661,
-          couple: 0.9269,
           couple_children: 0.9328,
+          couple: 0.9269,
           parent_alone: 0.8483,
           wider: 0.8309,
+        },
+        women: {
+          alone: 0.6145,
+          couple_children: 0.1295,
+          couple: 0.2423,
+          parent_alone: 0.3593,
+          wider: 0.1756,
         },
       },
       2014,
@@ -690,16 +690,16 @@ export const morocco = countryModel({
         at: words(
           'GED_PEPR_SEX_HHT_CHL_RT, AA:1383, ',
           {
-            'women.alone': 'SEX_F, HHT_AGGREGATE_O,',
             'men.alone': 'SEX_M, HHT_AGGREGATE_O,',
-            'women.couple': 'SEX_F, HHT_AGGREGATE_C,',
-            'men.couple': 'SEX_M, HHT_AGGREGATE_C,',
-            'women.couple_children': 'SEX_F, HHT_AGGREGATE_K,',
             'men.couple_children': 'SEX_M, HHT_AGGREGATE_K,',
-            'women.parent_alone': 'SEX_F, HHT_AGGREGATE_L,',
+            'men.couple': 'SEX_M, HHT_AGGREGATE_C,',
             'men.parent_alone': 'SEX_M, HHT_AGGREGATE_L,',
-            'women.wider': 'SEX_F, HHT_AGGREGATE_E,',
             'men.wider': 'SEX_M, HHT_AGGREGATE_E,',
+            'women.alone': 'SEX_F, HHT_AGGREGATE_O,',
+            'women.couple_children': 'SEX_F, HHT_AGGREGATE_K,',
+            'women.couple': 'SEX_F, HHT_AGGREGATE_C,',
+            'women.parent_alone': 'SEX_F, HHT_AGGREGATE_L,',
+            'women.wider': 'SEX_F, HHT_AGGREGATE_E,',
           },
           ' 2014',
         ),

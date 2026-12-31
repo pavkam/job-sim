@@ -4,9 +4,10 @@
 // Main source: World Bank WDI BX.TRF.PWKR.DT.GD.ZS (received, % of GDP) and BM.TRF.PWKR.CD.DT (paid, US dollars) over NY.GDP.MKTP.CD.
 // Second source: IMF balance of payments D752_S1W personal transfers + D1 compensation of employees, credit and debit, US dollars. The World Bank builds its series
 // from the same IMF data plus its own staff estimates, so the comparison shows where the World Bank estimated, not an independent count.
-import { mkdirSync, writeFileSync, readFileSync, existsSync } from 'node:fs';
+import { mkdirSync } from 'node:fs';
 import { toCsv, parseLine } from './lib/csv.mjs';
 import { curl } from './lib/download.mjs';
+import { existsSync, readFileSync, save, writeFileSync } from './lib/tables.mjs';
 
 const UA = 'Mozilla/5.0 (compatible; open-data-research/1.0)';
 const RAW = 'data/raw/flows';
@@ -227,3 +228,4 @@ writeFileSync('data/facts/flows.csv', toCsv(FACT_COLS, facts));
 writeFileSync('data/checks/flows.csv', toCsv(CHECK_COLS, checks));
 const n = (r) => checks.filter((c) => c.check === 'second_source' && c.result === r).length;
 console.log(facts.length + ' facts; second source ' + n('agrees') + ' agree, ' + n('differs_open') + ' differ, ' + n('no_second_source') + ' without');
+await save();

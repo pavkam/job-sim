@@ -6,9 +6,10 @@
 // IMF Data: "free access and free reuse", with the IMF named as the source (imf.org copyright and terms).
 // The IMF answers curl's own User-Agent, not a browser's. Usage: node scripts/data/debt_maturity.mjs. RESUME=1 reuses data/raw/maturity.
 import { execFileSync } from 'node:child_process';
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { mkdirSync } from 'node:fs';
 import { quote } from './lib/csv.mjs';
 import { curl } from './lib/download.mjs';
+import { existsSync, readFileSync, save, writeFileSync } from './lib/tables.mjs';
 
 const READ = '2026-12-30';
 const WHO = 'researcher-2';
@@ -140,3 +141,4 @@ for (const c of checks) {
   tally[c[3] + ' ' + c[7]] = (tally[c[3] + ' ' + c[7]] ?? 0) + 1;
 }
 console.log(JSON.stringify({ countries: facts.length, old: Object.keys(old).length, tally }));
+await save();

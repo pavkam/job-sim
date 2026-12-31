@@ -1,6 +1,6 @@
 /** How pay moves from one month to the next. */
 
-/** What it takes from data/effects: months until pay has followed, and the share of people whose pay is never cut in money terms. */
+/** What it takes from model/effects: months until pay has followed, and the share of people whose pay is never cut in money terms. */
 export interface PayRules {
   readonly payMonths: number;
   readonly neverCut: number;

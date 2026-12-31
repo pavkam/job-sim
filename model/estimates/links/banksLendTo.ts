@@ -7,6 +7,15 @@ import type { ByCountry } from '../../kit/estimate';
 export const banksLendTo = {
   DEU: joined(
     estimated(
+      dollars({ other: 160_100_000_000 }),
+      method.bankLoansOther,
+      from.bisLbs.at(
+        'WS_LBS_D_PUB, 2025-Q4, stocks, claims, loans and deposits (G), reporting DE, all countries (5J) less the pairs shown',
+        2025,
+        'All pairs come to 2,233.7 billion dollars. All loans and deposits abroad of the whole country, not only of banks, are 5,205.5 billion dollars in the record by kind (2025).',
+      ),
+    ),
+    estimated(
       dollars({
         AUS: 13_270_000_000,
         AUT: 44_100_000_000,
@@ -73,18 +82,10 @@ export const banksLendTo = {
         'What banks in this country, also branches of foreign banks, lent to or keep with anyone there. The pair is published only together with bonds, so we took the share of loans in the total.',
       ),
     ),
-    estimated(
-      dollars({ other: 160_100_000_000 }),
-      method.bankLoansOther,
-      from.bisLbs.at(
-        'WS_LBS_D_PUB, 2025-Q4, stocks, claims, loans and deposits (G), reporting DE, all countries (5J) less the pairs shown',
-        2025,
-        'All pairs come to 2,233.7 billion dollars. All loans and deposits abroad of the whole country, not only of banks, are 5,205.5 billion dollars in the record by kind (2025).',
-      ),
-    ),
   ),
   JPN: estimated(
     dollars({
+      other: 53_370_000_000,
       AUS: 18_910_000_000,
       BEL: 6_815_000_000,
       CAN: 14_730_000_000,
@@ -106,11 +107,12 @@ export const banksLendTo = {
       PAN: 6_168_000_000,
       SGP: 20_460_000_000,
       USA: 419_400_000_000,
-      other: 53_370_000_000,
     }),
     method.bankLoansRest,
     from.bisLbs.at(
       words('WS_LBS_D_PUB, 2025-Q4, stocks, claims, ', {
+        other:
+          'loans and deposits (G), reporting JP, all countries (5J) less the pairs shown; G of all lenders (5A) less G of the lenders that publish it, shared by A',
         AUS: 'all instruments (A) x G / A of all countries, all currencies, reporting JP, counterparty AU, all sectors, cross-border',
         BEL: 'all instruments (A) x G / A of all countries, all currencies, reporting JP, counterparty BE, all sectors, cross-border',
         CAN: 'all instruments (A) x G / A of all countries, all currencies, reporting JP, counterparty CA, all sectors, cross-border',
@@ -132,8 +134,6 @@ export const banksLendTo = {
         PAN: 'all instruments (A) x G / A of all countries, all currencies, reporting JP, counterparty PA, all sectors, cross-border',
         SGP: 'all instruments (A) x G / A of all countries, all currencies, reporting JP, counterparty SG, all sectors, cross-border',
         USA: 'all instruments (A) x G / A of all countries, all currencies, reporting JP, counterparty US, all sectors, cross-border',
-        other:
-          'loans and deposits (G), reporting JP, all countries (5J) less the pairs shown; G of all lenders (5A) less G of the lenders that publish it, shared by A',
       }),
       2025,
       {

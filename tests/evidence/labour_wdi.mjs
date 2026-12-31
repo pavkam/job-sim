@@ -1,6 +1,6 @@
 // Second-source check of labour facts against World Bank WDI (ILO modelled series republished by the Bank, read through Data360).
 // Independent fetch path and vintage; not an independent measurement. Writes data/checks/labour_review_wdi.csv
-import { readCsv, writeCsv, wdi, pool } from './lib.mjs';
+import { readCsv, save, writeCsv, wdi, pool } from './lib.mjs';
 const facts = readCsv('data/facts/labour.csv'),
   src = readCsv('data/facts/labour_source.csv');
 const f = (iso, ind) => facts.find(r => r.iso3 === iso && r.indicator === ind && !r.category);
@@ -191,3 +191,4 @@ rows.forEach(r => {
   tally[k] = (tally[k] || 0) + 1;
 });
 console.warn(tally);
+await save();

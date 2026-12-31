@@ -34,7 +34,7 @@ export interface Cause {
   readonly from?: MetricId;
   /** Whether it pushes the same way as the series it comes from has moved. Absent where that may differ. */
   readonly moves?: 'same' | 'opposite';
-  /** IDs of the records in data/effects that set its strength. */
+  /** IDs of the records in model/effects that set its strength. */
   readonly effects: readonly string[];
   readonly values: Float64Array;
 }
@@ -93,7 +93,7 @@ export type BeyondMeasure = 'fall' | 'rise' | 'change';
 
 /**
  * From entry `from` on, a figure of the run has moved further than in any real crisis on record: more than `limit`, the largest
- * move measured, in `measuredIn`. Read from data/episodes, never typed in.
+ * move measured, in `measuredIn`. Read from model/past, never typed in.
  */
 export interface BeyondLimit {
   readonly from: number;
@@ -120,15 +120,15 @@ export interface BeyondLimit {
  */
 export interface BeyondStudy {
   readonly from: number;
-  /** Its ID in data/effects. */
+  /** Its ID in model/effects. */
   readonly effect: string;
-  /** What the study saw, as in data/spans: 'unemployment_rate', 'unemployment_change_12m', … */
+  /** What the study saw, as in model/effects/spans.ts: 'unemployment_rate', 'unemployment_change_12m', … */
   readonly input: string;
   readonly low?: number;
   readonly high?: number;
   readonly value: number;
   readonly limit: number;
-  /** Where the study saw it, in the words of data/spans: "US unemployment over the years the study fits." */
+  /** Where the study saw it, in the words of model/effects/spans.ts: "US unemployment over the years the study fits." */
   readonly measuredIn: string;
 }
 

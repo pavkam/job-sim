@@ -8,36 +8,6 @@ import type { ByCountry } from '../../kit/estimate';
 const listImfHoldings = measures(
   'dollars',
   from.imfHoldings,
-  'IMF PIP (formerly CPIS), {code} on {cell}, debt securities, all issuers, end of {year}',
-  {
-    error: noneKnown,
-    note: words('Bonds of the state, banks and companies of ', {
-      AUS: 'AUS held by residents of {code} as portfolio (stakes under 10%), end of {year}.',
-      BMU: 'BMU held by residents of {code} as portfolio (stakes under 10%), end of {year}. Many of the companies and funds of BMU only pass the money on to other countries.',
-      BRA: 'BRA held by residents of {code} as portfolio (stakes under 10%), end of {year}.',
-      CAN: 'CAN held by residents of {code} as portfolio (stakes under 10%), end of {year}.',
-      CHE: 'CHE held by residents of {code} as portfolio (stakes under 10%), end of {year}. Many of the companies and funds of CHE only pass the money on to other countries.',
-      CYM: 'CYM held by residents of {code} as portfolio (stakes under 10%), end of {year}. Many of the companies and funds of CYM only pass the money on to other countries.',
-      DEU: 'DEU held by residents of {code} as portfolio (stakes under 10%), end of {year}.',
-      ESP: 'ESP held by residents of {code} as portfolio (stakes under 10%), end of {year}.',
-      FRA: 'FRA held by residents of {code} as portfolio (stakes under 10%), end of {year}.',
-      GBR: 'GBR held by residents of {code} as portfolio (stakes under 10%), end of {year}.',
-      IRL: 'IRL held by residents of {code} as portfolio (stakes under 10%), end of {year}. Many of the companies and funds of IRL only pass the money on to other countries.',
-      ITA: 'ITA held by residents of {code} as portfolio (stakes under 10%), end of {year}.',
-      JEY: 'JEY held by residents of {code} as portfolio (stakes under 10%), end of {year}. Many of the companies and funds of JEY only pass the money on to other countries.',
-      JPN: 'JPN held by residents of {code} as portfolio (stakes under 10%), end of {year}.',
-      LUX: 'LUX held by residents of {code} as portfolio (stakes under 10%), end of {year}. Many of the companies and funds of LUX only pass the money on to other countries.',
-      MEX: 'MEX held by residents of {code} as portfolio (stakes under 10%), end of {year}.',
-      NLD: 'NLD held by residents of {code} as portfolio (stakes under 10%), end of {year}. Many of the companies and funds of NLD only pass the money on to other countries.',
-      NOR: 'NOR held by residents of {code} as portfolio (stakes under 10%), end of {year}.',
-      SGP: 'SGP held by residents of {code} as portfolio (stakes under 10%), end of {year}. Many of the companies and funds of SGP only pass the money on to other countries.',
-      SWE: 'SWE held by residents of {code} as portfolio (stakes under 10%), end of {year}.',
-    }),
-  },
-);
-const listImfHoldingsPairsFloor = measures(
-  'dollars',
-  from.imfHoldings,
   'Sum of 193 smaller pairs of the same source',
   {
     error: noneKnown,
@@ -45,41 +15,42 @@ const listImfHoldingsPairsFloor = measures(
     method: method.pairsFloor,
   },
 );
+const listImfHoldingsMeasured = measures(
+  'dollars',
+  from.imfHoldings,
+  'IMF PIP (formerly CPIS), {code} on {cell}, debt securities, all issuers, end of {year}',
+  {
+    error: noneKnown,
+    note: words('Bonds of the state, banks and companies of ', {
+      AUS: 'AUS held by residents of {code} as portfolio (stakes under 10%), end of {year}.',
+      AUT: 'AUT held by residents of {code} as portfolio (stakes under 10%), end of {year}.',
+      BEL: 'BEL held by residents of {code} as portfolio (stakes under 10%), end of {year}. Many of the companies and funds of BEL only pass the money on to other countries.',
+      BRA: 'BRA held by residents of {code} as portfolio (stakes under 10%), end of {year}.',
+      DEU: 'DEU held by residents of {code} as portfolio (stakes under 10%), end of {year}.',
+      ESP: 'ESP held by residents of {code} as portfolio (stakes under 10%), end of {year}.',
+      FRA: 'FRA held by residents of {code} as portfolio (stakes under 10%), end of {year}.',
+      GBR: 'GBR held by residents of {code} as portfolio (stakes under 10%), end of {year}.',
+      GRC: 'GRC held by residents of {code} as portfolio (stakes under 10%), end of {year}.',
+      HUN: 'HUN held by residents of {code} as portfolio (stakes under 10%), end of {year}.',
+      IDN: 'IDN held by residents of {code} as portfolio (stakes under 10%), end of {year}.',
+      ITA: 'ITA held by residents of {code} as portfolio (stakes under 10%), end of {year}.',
+      LUX: 'LUX held by residents of {code} as portfolio (stakes under 10%), end of {year}. Many of the companies and funds of LUX only pass the money on to other countries.',
+      NLD: 'NLD held by residents of {code} as portfolio (stakes under 10%), end of {year}. Many of the companies and funds of NLD only pass the money on to other countries.',
+      ROU: 'ROU held by residents of {code} as portfolio (stakes under 10%), end of {year}.',
+      SVK: 'SVK held by residents of {code} as portfolio (stakes under 10%), end of {year}.',
+      TUR: 'TUR held by residents of {code} as portfolio (stakes under 10%), end of {year}.',
+      USA: 'USA held by residents of {code} as portfolio (stakes under 10%), end of {year}.',
+    }),
+  },
+);
 
 export const holdsBondsOf = {
-  USA: joined(
-    listImfHoldings.of(
-      {
-        AUS: 179_400_000_000,
-        BMU: 53_420_000_000,
-        BRA: 48_320_000_000,
-        CAN: 610_800_000_000,
-        CHE: 49_060_000_000,
-        CYM: 568_100_000_000,
-        DEU: 101_800_000_000,
-        ESP: 63_020_000_000,
-        FRA: 241_300_000_000,
-        GBR: 470_500_000_000,
-        IRL: 111_700_000_000,
-        ITA: 61_390_000_000,
-        JEY: 68_760_000_000,
-        JPN: 210_700_000_000,
-        LUX: 86_740_000_000,
-        MEX: 90_440_000_000,
-        NLD: 147_100_000_000,
-        NOR: 32_870_000_000,
-        SGP: 51_150_000_000,
-        SWE: 46_740_000_000,
-      },
-      2025,
-    ),
-    listImfHoldingsPairsFloor.of({ other: 508_000_000_000 }, 2025, {
-      at: 'Sum of 54 smaller pairs of the same source',
-      note: 'All partners each below 0.1% of the GDP of USA, 54 of them, added up.',
-    }),
-  ),
   ALB: joined(
-    listImfHoldings.of(
+    listImfHoldings.of({ other: 462_000_000 }, 2025, {
+      at: 'Sum of 44 smaller pairs of the same source',
+      note: 'All partners each below 0.1% of the GDP of ALB, 44 of them, added up.',
+    }),
+    listImfHoldingsMeasured.of(
       {
         AUS: 34_130_000,
         AUT: 211_700_000,
@@ -101,36 +72,14 @@ export const holdsBondsOf = {
         USA: 467_300_000,
       },
       2025,
-      {
-        note: words('Bonds of the state, banks and companies of ', {
-          AUS: 'AUS held by residents of ALB as portfolio (stakes under 10%), end of 2025.',
-          AUT: 'AUT held by residents of ALB as portfolio (stakes under 10%), end of 2025.',
-          BEL: 'BEL held by residents of ALB as portfolio (stakes under 10%), end of 2025. Many of the companies and funds of BEL only pass the money on to other countries.',
-          BRA: 'BRA held by residents of ALB as portfolio (stakes under 10%), end of 2025.',
-          DEU: 'DEU held by residents of ALB as portfolio (stakes under 10%), end of 2025.',
-          ESP: 'ESP held by residents of ALB as portfolio (stakes under 10%), end of 2025.',
-          FRA: 'FRA held by residents of ALB as portfolio (stakes under 10%), end of 2025.',
-          GBR: 'GBR held by residents of ALB as portfolio (stakes under 10%), end of 2025.',
-          GRC: 'GRC held by residents of ALB as portfolio (stakes under 10%), end of 2025.',
-          HUN: 'HUN held by residents of ALB as portfolio (stakes under 10%), end of 2025.',
-          IDN: 'IDN held by residents of ALB as portfolio (stakes under 10%), end of 2025.',
-          ITA: 'ITA held by residents of ALB as portfolio (stakes under 10%), end of 2025.',
-          LUX: 'LUX held by residents of ALB as portfolio (stakes under 10%), end of 2025. Many of the companies and funds of LUX only pass the money on to other countries.',
-          NLD: 'NLD held by residents of ALB as portfolio (stakes under 10%), end of 2025. Many of the companies and funds of NLD only pass the money on to other countries.',
-          ROU: 'ROU held by residents of ALB as portfolio (stakes under 10%), end of 2025.',
-          SVK: 'SVK held by residents of ALB as portfolio (stakes under 10%), end of 2025.',
-          TUR: 'TUR held by residents of ALB as portfolio (stakes under 10%), end of 2025.',
-          USA: 'USA held by residents of ALB as portfolio (stakes under 10%), end of 2025.',
-        }),
-      },
     ),
-    listImfHoldingsPairsFloor.of({ other: 462_000_000 }, 2025, {
-      at: 'Sum of 44 smaller pairs of the same source',
-      note: 'All partners each below 0.1% of the GDP of ALB, 44 of them, added up.',
-    }),
   ),
   AUS: joined(
-    listImfHoldings.of(
+    listImfHoldings.of({ other: 8_318_000_000 }, 2025, {
+      at: 'Sum of 28 smaller pairs of the same source',
+      note: 'All partners each below 0.1% of the GDP of AUS, 28 of them, added up.',
+    }),
+    listImfHoldingsMeasured.of(
       {
         CAN: 33_160_000_000,
         CHN: 6_453_000_000,
@@ -163,13 +112,10 @@ export const holdsBondsOf = {
         }),
       },
     ),
-    listImfHoldingsPairsFloor.of({ other: 8_318_000_000 }, 2025, {
-      at: 'Sum of 28 smaller pairs of the same source',
-      note: 'All partners each below 0.1% of the GDP of AUS, 28 of them, added up.',
-    }),
   ),
   AUT: joined(
-    listImfHoldings.of(
+    listImfHoldings.of({ other: 9_339_000_000 }, 2025),
+    listImfHoldingsMeasured.of(
       {
         AUS: 2_155_000_000,
         BEL: 8_751_000_000,
@@ -244,10 +190,13 @@ export const holdsBondsOf = {
         }),
       },
     ),
-    listImfHoldingsPairsFloor.of({ other: 9_339_000_000 }, 2025),
   ),
   BEL: joined(
-    listImfHoldings.of(
+    listImfHoldings.of({ other: 6_274_000_000 }, 2025, {
+      at: 'Sum of 198 smaller pairs of the same source',
+      note: 'All partners each below 0.1% of the GDP of BEL, 198 of them, added up.',
+    }),
+    listImfHoldingsMeasured.of(
       {
         AUS: 3_870_000_000,
         AUT: 12_800_000_000,
@@ -316,13 +265,13 @@ export const holdsBondsOf = {
         ),
       },
     ),
-    listImfHoldingsPairsFloor.of({ other: 6_274_000_000 }, 2025, {
-      at: 'Sum of 198 smaller pairs of the same source',
-      note: 'All partners each below 0.1% of the GDP of BEL, 198 of them, added up.',
-    }),
   ),
   BGR: joined(
-    listImfHoldings.of(
+    listImfHoldings.of({ other: 1_740_000_000 }, 2025, {
+      at: 'Sum of 203 smaller pairs of the same source',
+      note: 'All partners each below 0.1% of the GDP of BGR, 203 of them, added up.',
+    }),
+    listImfHoldingsMeasured.of(
       {
         AUT: 239_900_000,
         BEL: 597_700_000,
@@ -377,13 +326,13 @@ export const holdsBondsOf = {
         }),
       },
     ),
-    listImfHoldingsPairsFloor.of({ other: 1_740_000_000 }, 2025, {
-      at: 'Sum of 203 smaller pairs of the same source',
-      note: 'All partners each below 0.1% of the GDP of BGR, 203 of them, added up.',
-    }),
   ),
   BHR: joined(
-    listImfHoldings.of(
+    listImfHoldings.of({ other: 446_600_000 }, 2025, {
+      at: 'Sum of 24 smaller pairs of the same source',
+      note: 'All partners each below 0.1% of the GDP of BHR, 24 of them, added up.',
+    }),
+    listImfHoldingsMeasured.of(
       {
         ARE: 7_858_000_000,
         AUS: 245_900_000,
@@ -470,13 +419,13 @@ export const holdsBondsOf = {
         }),
       },
     ),
-    listImfHoldingsPairsFloor.of({ other: 446_600_000 }, 2025, {
-      at: 'Sum of 24 smaller pairs of the same source',
-      note: 'All partners each below 0.1% of the GDP of BHR, 24 of them, added up.',
-    }),
   ),
   BHS: joined(
-    listImfHoldings.of(
+    listImfHoldings.of({ other: 106_600_000 }, 2024, {
+      at: 'Sum of 207 smaller pairs of the same source',
+      note: 'All partners each below 0.1% of the GDP of BHS, 207 of them, added up.',
+    }),
+    listImfHoldingsMeasured.of(
       {
         ARG: 86_890_000,
         AUS: 108_000_000,
@@ -527,13 +476,13 @@ export const holdsBondsOf = {
         ),
       },
     ),
-    listImfHoldingsPairsFloor.of({ other: 106_600_000 }, 2024, {
-      at: 'Sum of 207 smaller pairs of the same source',
-      note: 'All partners each below 0.1% of the GDP of BHS, 207 of them, added up.',
-    }),
   ),
   CAN: joined(
-    listImfHoldings.of(
+    listImfHoldings.of({ other: 34_290_000_000 }, 2025, {
+      at: 'Sum of 86 smaller pairs of the same source',
+      note: 'All partners each below 0.1% of the GDP of CAN, 86 of them, added up.',
+    }),
+    listImfHoldingsMeasured.of(
       {
         AUS: 12_850_000_000,
         BRA: 5_806_000_000,
@@ -578,13 +527,13 @@ export const holdsBondsOf = {
         }),
       },
     ),
-    listImfHoldingsPairsFloor.of({ other: 34_290_000_000 }, 2025, {
-      at: 'Sum of 86 smaller pairs of the same source',
-      note: 'All partners each below 0.1% of the GDP of CAN, 86 of them, added up.',
-    }),
   ),
   CHE: joined(
-    listImfHoldings.of(
+    listImfHoldings.of({ other: 17_360_000_000 }, 2025, {
+      at: 'Sum of 167 smaller pairs of the same source',
+      note: 'All partners each below 0.1% of the GDP of CHE, 167 of them, added up.',
+    }),
+    listImfHoldingsMeasured.of(
       {
         ARE: 6_393_000_000,
         AUS: 22_610_000_000,
@@ -683,13 +632,13 @@ export const holdsBondsOf = {
         ),
       },
     ),
-    listImfHoldingsPairsFloor.of({ other: 17_360_000_000 }, 2025, {
-      at: 'Sum of 167 smaller pairs of the same source',
-      note: 'All partners each below 0.1% of the GDP of CHE, 167 of them, added up.',
-    }),
   ),
   CHL: joined(
-    listImfHoldings.of(
+    listImfHoldings.of({ other: 2_570_000_000 }, 2025, {
+      at: 'Sum of 213 smaller pairs of the same source',
+      note: 'All partners each below 0.1% of the GDP of CHL, 213 of them, added up.',
+    }),
+    listImfHoldingsMeasured.of(
       {
         BRA: 1_102_000_000,
         CAN: 371_900_000,
@@ -724,13 +673,13 @@ export const holdsBondsOf = {
         }),
       },
     ),
-    listImfHoldingsPairsFloor.of({ other: 2_570_000_000 }, 2025, {
-      at: 'Sum of 213 smaller pairs of the same source',
-      note: 'All partners each below 0.1% of the GDP of CHL, 213 of them, added up.',
-    }),
   ),
   CYP: joined(
-    listImfHoldings.of(
+    listImfHoldings.of({ other: 443_700_000 }, 2025, {
+      at: 'Sum of 176 smaller pairs of the same source',
+      note: 'All partners each below 0.1% of the GDP of CYP, 176 of them, added up.',
+    }),
+    listImfHoldingsMeasured.of(
       {
         ARE: 130_900_000,
         AUS: 473_500_000,
@@ -819,13 +768,13 @@ export const holdsBondsOf = {
         ),
       },
     ),
-    listImfHoldingsPairsFloor.of({ other: 443_700_000 }, 2025, {
-      at: 'Sum of 176 smaller pairs of the same source',
-      note: 'All partners each below 0.1% of the GDP of CYP, 176 of them, added up.',
-    }),
   ),
   CZE: joined(
-    listImfHoldings.of(
+    listImfHoldings.of({ other: 3_236_000_000 }, 2025, {
+      at: 'Sum of 210 smaller pairs of the same source',
+      note: 'All partners each below 0.1% of the GDP of CZE, 210 of them, added up.',
+    }),
+    listImfHoldingsMeasured.of(
       {
         AUT: 2_056_000_000,
         DEU: 1_654_000_000,
@@ -858,13 +807,13 @@ export const holdsBondsOf = {
         }),
       },
     ),
-    listImfHoldingsPairsFloor.of({ other: 3_236_000_000 }, 2025, {
-      at: 'Sum of 210 smaller pairs of the same source',
-      note: 'All partners each below 0.1% of the GDP of CZE, 210 of them, added up.',
-    }),
   ),
   DEU: joined(
-    listImfHoldings.of(
+    listImfHoldings.of({ other: 94_620_000_000 }, 2025, {
+      at: 'Sum of 192 smaller pairs of the same source',
+      note: 'All partners each below 0.1% of the GDP of DEU, 192 of them, added up.',
+    }),
+    listImfHoldingsMeasured.of(
       {
         AUS: 35_640_000_000,
         AUT: 109_900_000_000,
@@ -941,13 +890,13 @@ export const holdsBondsOf = {
         }),
       },
     ),
-    listImfHoldingsPairsFloor.of({ other: 94_620_000_000 }, 2025, {
-      at: 'Sum of 192 smaller pairs of the same source',
-      note: 'All partners each below 0.1% of the GDP of DEU, 192 of them, added up.',
-    }),
   ),
   DNK: joined(
-    listImfHoldings.of(
+    listImfHoldings.of({ other: 11_030_000_000 }, 2025, {
+      at: 'Sum of 182 smaller pairs of the same source',
+      note: 'All partners each below 0.1% of the GDP of DNK, 182 of them, added up.',
+    }),
+    listImfHoldingsMeasured.of(
       {
         ARG: 674_400_000,
         AUT: 3_071_000_000,
@@ -1028,13 +977,13 @@ export const holdsBondsOf = {
         }),
       },
     ),
-    listImfHoldingsPairsFloor.of({ other: 11_030_000_000 }, 2025, {
-      at: 'Sum of 182 smaller pairs of the same source',
-      note: 'All partners each below 0.1% of the GDP of DNK, 182 of them, added up.',
-    }),
   ),
   ESP: joined(
-    listImfHoldings.of(
+    listImfHoldings.of({ other: 14_890_000_000 }, 2025, {
+      at: 'Sum of 178 smaller pairs of the same source',
+      note: 'All partners each below 0.1% of the GDP of ESP, 178 of them, added up.',
+    }),
+    listImfHoldingsMeasured.of(
       {
         AUS: 4_681_000_000,
         AUT: 8_205_000_000,
@@ -1085,13 +1034,13 @@ export const holdsBondsOf = {
         }),
       },
     ),
-    listImfHoldingsPairsFloor.of({ other: 14_890_000_000 }, 2025, {
-      at: 'Sum of 178 smaller pairs of the same source',
-      note: 'All partners each below 0.1% of the GDP of ESP, 178 of them, added up.',
-    }),
   ),
   EST: joined(
-    listImfHoldings.of(
+    listImfHoldings.of({ other: 434_100_000 }, 2025, {
+      at: 'Sum of 201 smaller pairs of the same source',
+      note: 'All partners each below 0.1% of the GDP of EST, 201 of them, added up.',
+    }),
+    listImfHoldingsMeasured.of(
       {
         AUT: 174_700_000,
         BEL: 303_300_000,
@@ -1134,13 +1083,13 @@ export const holdsBondsOf = {
         }),
       },
     ),
-    listImfHoldingsPairsFloor.of({ other: 434_100_000 }, 2025, {
-      at: 'Sum of 201 smaller pairs of the same source',
-      note: 'All partners each below 0.1% of the GDP of EST, 201 of them, added up.',
-    }),
   ),
   FIN: joined(
-    listImfHoldings.of(
+    listImfHoldings.of({ other: 5_974_000_000 }, 2025, {
+      at: 'Sum of 84 smaller pairs of the same source',
+      note: 'All partners each below 0.1% of the GDP of FIN, 84 of them, added up.',
+    }),
+    listImfHoldingsMeasured.of(
       {
         AUS: 1_142_000_000,
         AUT: 5_918_000_000,
@@ -1197,13 +1146,13 @@ export const holdsBondsOf = {
         }),
       },
     ),
-    listImfHoldingsPairsFloor.of({ other: 5_974_000_000 }, 2025, {
-      at: 'Sum of 84 smaller pairs of the same source',
-      note: 'All partners each below 0.1% of the GDP of FIN, 84 of them, added up.',
-    }),
   ),
   FRA: joined(
-    listImfHoldings.of(
+    listImfHoldings.of({ other: 45_970_000_000 }, 2025, {
+      at: 'Sum of 111 smaller pairs of the same source',
+      note: 'All partners each below 0.1% of the GDP of FRA, 111 of them, added up.',
+    }),
+    listImfHoldingsMeasured.of(
       {
         AUS: 23_440_000_000,
         AUT: 38_290_000_000,
@@ -1268,13 +1217,13 @@ export const holdsBondsOf = {
         }),
       },
     ),
-    listImfHoldingsPairsFloor.of({ other: 45_970_000_000 }, 2025, {
-      at: 'Sum of 111 smaller pairs of the same source',
-      note: 'All partners each below 0.1% of the GDP of FRA, 111 of them, added up.',
-    }),
   ),
   GBR: joined(
-    listImfHoldings.of(
+    listImfHoldings.of({ other: 43_030_000_000 }, 2025, {
+      at: 'Sum of 180 smaller pairs of the same source',
+      note: 'All partners each below 0.1% of the GDP of GBR, 180 of them, added up.',
+    }),
+    listImfHoldingsMeasured.of(
       {
         ARE: 4_381_000_000,
         AUS: 42_200_000_000,
@@ -1355,13 +1304,13 @@ export const holdsBondsOf = {
         }),
       },
     ),
-    listImfHoldingsPairsFloor.of({ other: 43_030_000_000 }, 2025, {
-      at: 'Sum of 180 smaller pairs of the same source',
-      note: 'All partners each below 0.1% of the GDP of GBR, 180 of them, added up.',
-    }),
   ),
   GRC: joined(
-    listImfHoldings.of(
+    listImfHoldings.of({ other: 2_624_000_000 }, 2025, {
+      at: 'Sum of 62 smaller pairs of the same source',
+      note: 'All partners each below 0.1% of the GDP of GRC, 62 of them, added up.',
+    }),
+    listImfHoldingsMeasured.of(
       {
         AUT: 2_262_000_000,
         BEL: 2_303_000_000,
@@ -1408,13 +1357,13 @@ export const holdsBondsOf = {
         }),
       },
     ),
-    listImfHoldingsPairsFloor.of({ other: 2_624_000_000 }, 2025, {
-      at: 'Sum of 62 smaller pairs of the same source',
-      note: 'All partners each below 0.1% of the GDP of GRC, 62 of them, added up.',
-    }),
   ),
   HKG: joined(
-    listImfHoldings.of(
+    listImfHoldings.of({ other: 290_700_000 }, 2025, {
+      at: 'Sum of 1 smaller pairs of the same source',
+      note: 'All partners each below 0.1% of the GDP of HKG, 1 of them, added up.',
+    }),
+    listImfHoldingsMeasured.of(
       {
         ARE: 13_480_000_000,
         AUS: 72_090_000_000,
@@ -1465,13 +1414,13 @@ export const holdsBondsOf = {
         ),
       },
     ),
-    listImfHoldingsPairsFloor.of({ other: 290_700_000 }, 2025, {
-      at: 'Sum of 1 smaller pairs of the same source',
-      note: 'All partners each below 0.1% of the GDP of HKG, 1 of them, added up.',
-    }),
   ),
   HUN: joined(
-    listImfHoldings.of(
+    listImfHoldings.of({ other: 2_181_000_000 }, 2025, {
+      at: 'Sum of 212 smaller pairs of the same source',
+      note: 'All partners each below 0.1% of the GDP of HUN, 212 of them, added up.',
+    }),
+    listImfHoldingsMeasured.of(
       {
         AUT: 1_390_000_000,
         BEL: 296_800_000,
@@ -1508,13 +1457,13 @@ export const holdsBondsOf = {
         }),
       },
     ),
-    listImfHoldingsPairsFloor.of({ other: 2_181_000_000 }, 2025, {
-      at: 'Sum of 212 smaller pairs of the same source',
-      note: 'All partners each below 0.1% of the GDP of HUN, 212 of them, added up.',
-    }),
   ),
   IRL: joined(
-    listImfHoldings.of(
+    listImfHoldings.of({ other: 10_990_000_000 }, 2025, {
+      at: 'Sum of 144 smaller pairs of the same source',
+      note: 'All partners each below 0.1% of the GDP of IRL, 144 of them, added up.',
+    }),
+    listImfHoldingsMeasured.of(
       {
         AGO: 1_471_000_000,
         ARE: 10_880_000_000,
@@ -1679,13 +1628,13 @@ export const holdsBondsOf = {
         ),
       },
     ),
-    listImfHoldingsPairsFloor.of({ other: 10_990_000_000 }, 2025, {
-      at: 'Sum of 144 smaller pairs of the same source',
-      note: 'All partners each below 0.1% of the GDP of IRL, 144 of them, added up.',
-    }),
   ),
   ITA: joined(
-    listImfHoldings.of(
+    listImfHoldings.of({ other: 40_080_000_000 }, 2025, {
+      at: 'Sum of 196 smaller pairs of the same source',
+      note: 'All partners each below 0.1% of the GDP of ITA, 196 of them, added up.',
+    }),
+    listImfHoldingsMeasured.of(
       {
         AUS: 8_262_000_000,
         AUT: 25_120_000_000,
@@ -1754,13 +1703,13 @@ export const holdsBondsOf = {
         }),
       },
     ),
-    listImfHoldingsPairsFloor.of({ other: 40_080_000_000 }, 2025, {
-      at: 'Sum of 196 smaller pairs of the same source',
-      note: 'All partners each below 0.1% of the GDP of ITA, 196 of them, added up.',
-    }),
   ),
   JPN: joined(
-    listImfHoldings.of(
+    listImfHoldings.of({ other: 38_010_000_000 }, 2025, {
+      at: 'Sum of 195 smaller pairs of the same source',
+      note: 'All partners each below 0.1% of the GDP of JPN, 195 of them, added up.',
+    }),
+    listImfHoldingsMeasured.of(
       {
         AUS: 110_100_000_000,
         AUT: 8_970_000_000,
@@ -1825,13 +1774,10 @@ export const holdsBondsOf = {
         }),
       },
     ),
-    listImfHoldingsPairsFloor.of({ other: 38_010_000_000 }, 2025, {
-      at: 'Sum of 195 smaller pairs of the same source',
-      note: 'All partners each below 0.1% of the GDP of JPN, 195 of them, added up.',
-    }),
   ),
   KAZ: joined(
-    listImfHoldings.of(
+    listImfHoldings.of({ other: 3_978_000_000 }, 2025),
+    listImfHoldingsMeasured.of(
       {
         ARE: 887_500_000,
         AUS: 778_600_000,
@@ -1906,10 +1852,13 @@ export const holdsBondsOf = {
         }),
       },
     ),
-    listImfHoldingsPairsFloor.of({ other: 3_978_000_000 }, 2025),
   ),
   KOR: joined(
-    listImfHoldings.of(
+    listImfHoldings.of({ other: 12_430_000_000 }, 2025, {
+      at: 'Sum of 208 smaller pairs of the same source',
+      note: 'All partners each below 0.1% of the GDP of KOR, 208 of them, added up.',
+    }),
+    listImfHoldingsMeasured.of(
       {
         ARE: 2_293_000_000,
         AUS: 11_410_000_000,
@@ -1954,13 +1903,13 @@ export const holdsBondsOf = {
         }),
       },
     ),
-    listImfHoldingsPairsFloor.of({ other: 12_430_000_000 }, 2025, {
-      at: 'Sum of 208 smaller pairs of the same source',
-      note: 'All partners each below 0.1% of the GDP of KOR, 208 of them, added up.',
-    }),
   ),
   KWT: joined(
-    listImfHoldings.of(
+    listImfHoldings.of({ other: 813_600_000 }, 2025, {
+      at: 'Sum of 21 smaller pairs of the same source',
+      note: 'All partners each below 0.1% of the GDP of KWT, 21 of them, added up.',
+    }),
+    listImfHoldingsMeasured.of(
       {
         ARE: 4_919_000_000,
         BHR: 1_143_000_000,
@@ -1997,13 +1946,13 @@ export const holdsBondsOf = {
         }),
       },
     ),
-    listImfHoldingsPairsFloor.of({ other: 813_600_000 }, 2025, {
-      at: 'Sum of 21 smaller pairs of the same source',
-      note: 'All partners each below 0.1% of the GDP of KWT, 21 of them, added up.',
-    }),
   ),
   LTU: joined(
-    listImfHoldings.of(
+    listImfHoldings.of({ other: 572_600_000 }, 2025, {
+      at: 'Sum of 205 smaller pairs of the same source',
+      note: 'All partners each below 0.1% of the GDP of LTU, 205 of them, added up.',
+    }),
+    listImfHoldingsMeasured.of(
       {
         AUS: 98_980_000,
         AUT: 664_400_000,
@@ -2054,13 +2003,13 @@ export const holdsBondsOf = {
         }),
       },
     ),
-    listImfHoldingsPairsFloor.of({ other: 572_600_000 }, 2025, {
-      at: 'Sum of 205 smaller pairs of the same source',
-      note: 'All partners each below 0.1% of the GDP of LTU, 205 of them, added up.',
-    }),
   ),
   LUX: joined(
-    listImfHoldings.of(
+    listImfHoldings.of({ other: 907_300_000 }, 2025, {
+      at: 'Sum of 97 smaller pairs of the same source',
+      note: 'All partners each below 0.1% of the GDP of LUX, 97 of them, added up.',
+    }),
+    listImfHoldingsMeasured.of(
       {
         AGO: 1_507_000_000,
         ALB: 374_100_000,
@@ -2331,13 +2280,13 @@ export const holdsBondsOf = {
         ),
       },
     ),
-    listImfHoldingsPairsFloor.of({ other: 907_300_000 }, 2025, {
-      at: 'Sum of 97 smaller pairs of the same source',
-      note: 'All partners each below 0.1% of the GDP of LUX, 97 of them, added up.',
-    }),
   ),
   LVA: joined(
-    listImfHoldings.of(
+    listImfHoldings.of({ other: 472_400_000 }, 2025, {
+      at: 'Sum of 75 smaller pairs of the same source',
+      note: 'All partners each below 0.1% of the GDP of LVA, 75 of them, added up.',
+    }),
+    listImfHoldingsMeasured.of(
       {
         AUT: 85_780_000,
         BEL: 83_430_000,
@@ -2390,13 +2339,13 @@ export const holdsBondsOf = {
         }),
       },
     ),
-    listImfHoldingsPairsFloor.of({ other: 472_400_000 }, 2025, {
-      at: 'Sum of 75 smaller pairs of the same source',
-      note: 'All partners each below 0.1% of the GDP of LVA, 75 of them, added up.',
-    }),
   ),
   MAC: joined(
-    listImfHoldings.of(
+    listImfHoldings.of({ other: 326_900_000 }, 2025, {
+      at: 'Sum of 34 smaller pairs of the same source',
+      note: 'All partners each below 0.1% of the GDP of MAC, 34 of them, added up.',
+    }),
+    listImfHoldingsMeasured.of(
       {
         ARE: 1_936_000_000,
         AUS: 3_463_000_000,
@@ -2487,13 +2436,13 @@ export const holdsBondsOf = {
         }),
       },
     ),
-    listImfHoldingsPairsFloor.of({ other: 326_900_000 }, 2025, {
-      at: 'Sum of 34 smaller pairs of the same source',
-      note: 'All partners each below 0.1% of the GDP of MAC, 34 of them, added up.',
-    }),
   ),
   MLT: joined(
-    listImfHoldings.of(
+    listImfHoldings.of({ other: 32_190_000 }, 2025, {
+      at: 'Sum of 5 smaller pairs of the same source',
+      note: 'All partners each below 0.1% of the GDP of MLT, 5 of them, added up.',
+    }),
+    listImfHoldingsMeasured.of(
       {
         ARE: 72_900_000,
         AUS: 270_600_000,
@@ -2548,13 +2497,13 @@ export const holdsBondsOf = {
         ),
       },
     ),
-    listImfHoldingsPairsFloor.of({ other: 32_190_000 }, 2025, {
-      at: 'Sum of 5 smaller pairs of the same source',
-      note: 'All partners each below 0.1% of the GDP of MLT, 5 of them, added up.',
-    }),
   ),
   MUS: joined(
-    listImfHoldings.of(
+    listImfHoldings.of({ other: 240_300_000 }, 2025, {
+      at: 'Sum of 190 smaller pairs of the same source',
+      note: 'All partners each below 0.1% of the GDP of MUS, 190 of them, added up.',
+    }),
+    listImfHoldingsMeasured.of(
       {
         AGO: 177_000_000,
         ARE: 154_300_000,
@@ -2639,13 +2588,13 @@ export const holdsBondsOf = {
         ),
       },
     ),
-    listImfHoldingsPairsFloor.of({ other: 240_300_000 }, 2025, {
-      at: 'Sum of 190 smaller pairs of the same source',
-      note: 'All partners each below 0.1% of the GDP of MUS, 190 of them, added up.',
-    }),
   ),
   MYS: joined(
-    listImfHoldings.of(
+    listImfHoldings.of({ other: 3_818_000_000 }, 2025, {
+      at: 'Sum of 212 smaller pairs of the same source',
+      note: 'All partners each below 0.1% of the GDP of MYS, 212 of them, added up.',
+    }),
+    listImfHoldingsMeasured.of(
       {
         ARE: 1_718_000_000,
         AUS: 7_292_000_000,
@@ -2682,13 +2631,13 @@ export const holdsBondsOf = {
         }),
       },
     ),
-    listImfHoldingsPairsFloor.of({ other: 3_818_000_000 }, 2025, {
-      at: 'Sum of 212 smaller pairs of the same source',
-      note: 'All partners each below 0.1% of the GDP of MYS, 212 of them, added up.',
-    }),
   ),
   NLD: joined(
-    listImfHoldings.of(
+    listImfHoldings.of({ other: 24_260_000_000 }, 2025, {
+      at: 'Sum of 177 smaller pairs of the same source',
+      note: 'All partners each below 0.1% of the GDP of NLD, 177 of them, added up.',
+    }),
+    listImfHoldingsMeasured.of(
       {
         ARG: 1_525_000_000,
         AUS: 11_070_000_000,
@@ -2795,13 +2744,13 @@ export const holdsBondsOf = {
         ),
       },
     ),
-    listImfHoldingsPairsFloor.of({ other: 24_260_000_000 }, 2025, {
-      at: 'Sum of 177 smaller pairs of the same source',
-      note: 'All partners each below 0.1% of the GDP of NLD, 177 of them, added up.',
-    }),
   ),
   NOR: joined(
-    listImfHoldings.of(
+    listImfHoldings.of({ other: 4_552_000_000 }, 2024, {
+      at: 'Sum of 34 smaller pairs of the same source',
+      note: 'All partners each below 0.1% of the GDP of NOR, 34 of them, added up.',
+    }),
+    listImfHoldingsMeasured.of(
       {
         AUS: 13_640_000_000,
         AUT: 5_693_000_000,
@@ -2872,13 +2821,13 @@ export const holdsBondsOf = {
         }),
       },
     ),
-    listImfHoldingsPairsFloor.of({ other: 4_552_000_000 }, 2024, {
-      at: 'Sum of 34 smaller pairs of the same source',
-      note: 'All partners each below 0.1% of the GDP of NOR, 34 of them, added up.',
-    }),
   ),
   NZL: joined(
-    listImfHoldings.of(
+    listImfHoldings.of({ other: 617_800_000 }, 2025, {
+      at: 'Sum of 5 smaller pairs of the same source',
+      note: 'All partners each below 0.1% of the GDP of NZL, 5 of them, added up.',
+    }),
+    listImfHoldingsMeasured.of(
       {
         AUS: 9_075_000_000,
         CAN: 1_137_000_000,
@@ -2913,13 +2862,13 @@ export const holdsBondsOf = {
         }),
       },
     ),
-    listImfHoldingsPairsFloor.of({ other: 617_800_000 }, 2025, {
-      at: 'Sum of 5 smaller pairs of the same source',
-      note: 'All partners each below 0.1% of the GDP of NZL, 5 of them, added up.',
-    }),
   ),
   PAN: joined(
-    listImfHoldings.of(
+    listImfHoldings.of({ other: 815_700_000 }, 2025, {
+      at: 'Sum of 78 smaller pairs of the same source',
+      note: 'All partners each below 0.1% of the GDP of PAN, 78 of them, added up.',
+    }),
+    listImfHoldingsMeasured.of(
       {
         BRA: 158_600_000,
         CAN: 196_900_000,
@@ -2970,13 +2919,13 @@ export const holdsBondsOf = {
         ),
       },
     ),
-    listImfHoldingsPairsFloor.of({ other: 815_700_000 }, 2025, {
-      at: 'Sum of 78 smaller pairs of the same source',
-      note: 'All partners each below 0.1% of the GDP of PAN, 78 of them, added up.',
-    }),
   ),
   PRT: joined(
-    listImfHoldings.of(
+    listImfHoldings.of({ other: 4_152_000_000 }, 2025, {
+      at: 'Sum of 188 smaller pairs of the same source',
+      note: 'All partners each below 0.1% of the GDP of PRT, 188 of them, added up.',
+    }),
+    listImfHoldingsMeasured.of(
       {
         AUS: 595_700_000,
         AUT: 2_244_000_000,
@@ -3027,13 +2976,13 @@ export const holdsBondsOf = {
         }),
       },
     ),
-    listImfHoldingsPairsFloor.of({ other: 4_152_000_000 }, 2025, {
-      at: 'Sum of 188 smaller pairs of the same source',
-      note: 'All partners each below 0.1% of the GDP of PRT, 188 of them, added up.',
-    }),
   ),
   SGP: joined(
-    listImfHoldings.of(
+    listImfHoldings.of({ other: 1_524_000_000 }, 2025, {
+      at: 'Sum of 21 smaller pairs of the same source',
+      note: 'All partners each below 0.1% of the GDP of SGP, 21 of them, added up.',
+    }),
+    listImfHoldingsMeasured.of(
       {
         ARE: 3_886_000_000,
         AUS: 37_280_000_000,
@@ -3096,13 +3045,13 @@ export const holdsBondsOf = {
         ),
       },
     ),
-    listImfHoldingsPairsFloor.of({ other: 1_524_000_000 }, 2025, {
-      at: 'Sum of 21 smaller pairs of the same source',
-      note: 'All partners each below 0.1% of the GDP of SGP, 21 of them, added up.',
-    }),
   ),
   SVK: joined(
-    listImfHoldings.of(
+    listImfHoldings.of({ other: 995_600_000 }, 2025, {
+      at: 'Sum of 195 smaller pairs of the same source',
+      note: 'All partners each below 0.1% of the GDP of SVK, 195 of them, added up.',
+    }),
+    listImfHoldingsMeasured.of(
       {
         AUS: 772_900_000,
         AUT: 1_717_000_000,
@@ -3173,13 +3122,13 @@ export const holdsBondsOf = {
         }),
       },
     ),
-    listImfHoldingsPairsFloor.of({ other: 995_600_000 }, 2025, {
-      at: 'Sum of 195 smaller pairs of the same source',
-      note: 'All partners each below 0.1% of the GDP of SVK, 195 of them, added up.',
-    }),
   ),
   SVN: joined(
-    listImfHoldings.of(
+    listImfHoldings.of({ other: 837_700_000 }, 2025, {
+      at: 'Sum of 196 smaller pairs of the same source',
+      note: 'All partners each below 0.1% of the GDP of SVN, 196 of them, added up.',
+    }),
+    listImfHoldingsMeasured.of(
       {
         AUS: 201_600_000,
         AUT: 1_124_000_000,
@@ -3248,13 +3197,13 @@ export const holdsBondsOf = {
         }),
       },
     ),
-    listImfHoldingsPairsFloor.of({ other: 837_700_000 }, 2025, {
-      at: 'Sum of 196 smaller pairs of the same source',
-      note: 'All partners each below 0.1% of the GDP of SVN, 196 of them, added up.',
-    }),
   ),
   SWE: joined(
-    listImfHoldings.of(
+    listImfHoldings.of({ other: 5_764_000_000 }, 2025, {
+      at: 'Sum of 179 smaller pairs of the same source',
+      note: 'All partners each below 0.1% of the GDP of SWE, 179 of them, added up.',
+    }),
+    listImfHoldingsMeasured.of(
       {
         AUS: 1_355_000_000,
         BEL: 707_200_000,
@@ -3299,13 +3248,13 @@ export const holdsBondsOf = {
         }),
       },
     ),
-    listImfHoldingsPairsFloor.of({ other: 5_764_000_000 }, 2025, {
-      at: 'Sum of 179 smaller pairs of the same source',
-      note: 'All partners each below 0.1% of the GDP of SWE, 179 of them, added up.',
-    }),
   ),
   THA: joined(
-    listImfHoldings.of(
+    listImfHoldings.of({ other: 4_228_000_000 }, 2025, {
+      at: 'Sum of 50 smaller pairs of the same source',
+      note: 'All partners each below 0.1% of the GDP of THA, 50 of them, added up.',
+    }),
+    listImfHoldingsMeasured.of(
       {
         ARE: 745_000_000,
         AUS: 677_400_000,
@@ -3346,13 +3295,13 @@ export const holdsBondsOf = {
         }),
       },
     ),
-    listImfHoldingsPairsFloor.of({ other: 4_228_000_000 }, 2025, {
-      at: 'Sum of 50 smaller pairs of the same source',
-      note: 'All partners each below 0.1% of the GDP of THA, 50 of them, added up.',
-    }),
   ),
   URY: joined(
-    listImfHoldings.of(
+    listImfHoldings.of({ other: 306_900_000 }, 2024, {
+      at: 'Sum of 209 smaller pairs of the same source',
+      note: 'All partners each below 0.1% of the GDP of URY, 209 of them, added up.',
+    }),
+    listImfHoldingsMeasured.of(
       {
         ARG: 546_300_000,
         AUS: 452_100_000,
@@ -3395,13 +3344,68 @@ export const holdsBondsOf = {
         }),
       },
     ),
-    listImfHoldingsPairsFloor.of({ other: 306_900_000 }, 2024, {
-      at: 'Sum of 209 smaller pairs of the same source',
-      note: 'All partners each below 0.1% of the GDP of URY, 209 of them, added up.',
+  ),
+  USA: joined(
+    listImfHoldings.of({ other: 508_000_000_000 }, 2025, {
+      at: 'Sum of 54 smaller pairs of the same source',
+      note: 'All partners each below 0.1% of the GDP of USA, 54 of them, added up.',
     }),
+    listImfHoldingsMeasured.of(
+      {
+        AUS: 179_400_000_000,
+        BMU: 53_420_000_000,
+        BRA: 48_320_000_000,
+        CAN: 610_800_000_000,
+        CHE: 49_060_000_000,
+        CYM: 568_100_000_000,
+        DEU: 101_800_000_000,
+        ESP: 63_020_000_000,
+        FRA: 241_300_000_000,
+        GBR: 470_500_000_000,
+        IRL: 111_700_000_000,
+        ITA: 61_390_000_000,
+        JEY: 68_760_000_000,
+        JPN: 210_700_000_000,
+        LUX: 86_740_000_000,
+        MEX: 90_440_000_000,
+        NLD: 147_100_000_000,
+        NOR: 32_870_000_000,
+        SGP: 51_150_000_000,
+        SWE: 46_740_000_000,
+      },
+      2025,
+      {
+        note: words('Bonds of the state, banks and companies of ', {
+          AUS: 'AUS held by residents of USA as portfolio (stakes under 10%), end of 2025.',
+          BMU: 'BMU held by residents of USA as portfolio (stakes under 10%), end of 2025. Many of the companies and funds of BMU only pass the money on to other countries.',
+          BRA: 'BRA held by residents of USA as portfolio (stakes under 10%), end of 2025.',
+          CAN: 'CAN held by residents of USA as portfolio (stakes under 10%), end of 2025.',
+          CHE: 'CHE held by residents of USA as portfolio (stakes under 10%), end of 2025. Many of the companies and funds of CHE only pass the money on to other countries.',
+          CYM: 'CYM held by residents of USA as portfolio (stakes under 10%), end of 2025. Many of the companies and funds of CYM only pass the money on to other countries.',
+          DEU: 'DEU held by residents of USA as portfolio (stakes under 10%), end of 2025.',
+          ESP: 'ESP held by residents of USA as portfolio (stakes under 10%), end of 2025.',
+          FRA: 'FRA held by residents of USA as portfolio (stakes under 10%), end of 2025.',
+          GBR: 'GBR held by residents of USA as portfolio (stakes under 10%), end of 2025.',
+          IRL: 'IRL held by residents of USA as portfolio (stakes under 10%), end of 2025. Many of the companies and funds of IRL only pass the money on to other countries.',
+          ITA: 'ITA held by residents of USA as portfolio (stakes under 10%), end of 2025.',
+          JEY: 'JEY held by residents of USA as portfolio (stakes under 10%), end of 2025. Many of the companies and funds of JEY only pass the money on to other countries.',
+          JPN: 'JPN held by residents of USA as portfolio (stakes under 10%), end of 2025.',
+          LUX: 'LUX held by residents of USA as portfolio (stakes under 10%), end of 2025. Many of the companies and funds of LUX only pass the money on to other countries.',
+          MEX: 'MEX held by residents of USA as portfolio (stakes under 10%), end of 2025.',
+          NLD: 'NLD held by residents of USA as portfolio (stakes under 10%), end of 2025. Many of the companies and funds of NLD only pass the money on to other countries.',
+          NOR: 'NOR held by residents of USA as portfolio (stakes under 10%), end of 2025.',
+          SGP: 'SGP held by residents of USA as portfolio (stakes under 10%), end of 2025. Many of the companies and funds of SGP only pass the money on to other countries.',
+          SWE: 'SWE held by residents of USA as portfolio (stakes under 10%), end of 2025.',
+        }),
+      },
+    ),
   ),
   BMU: joined(
-    listImfHoldings.of(
+    listImfHoldings.of({ other: 61_350_000 }, 2025, {
+      at: 'Sum of 118 smaller pairs of the same source',
+      note: 'All partners each below 0.1% of the GDP of BMU, 118 of them, added up.',
+    }),
+    listImfHoldingsMeasured.of(
       {
         AGO: 77_880_000,
         ARE: 3_653_000_000,
@@ -3630,13 +3634,13 @@ export const holdsBondsOf = {
         ),
       },
     ),
-    listImfHoldingsPairsFloor.of({ other: 61_350_000 }, 2025, {
-      at: 'Sum of 118 smaller pairs of the same source',
-      note: 'All partners each below 0.1% of the GDP of BMU, 118 of them, added up.',
-    }),
   ),
   CYM: joined(
-    listImfHoldings.of(
+    listImfHoldings.of({ other: 100_000_000 }, 2025, {
+      at: 'Sum of 124 smaller pairs of the same source',
+      note: 'All partners each below 0.1% of the GDP of CYM, 124 of them, added up.',
+    }),
+    listImfHoldingsMeasured.of(
       {
         ABW: 22_550_000,
         AGO: 316_700_000,
@@ -3853,12 +3857,8 @@ export const holdsBondsOf = {
         ),
       },
     ),
-    listImfHoldingsPairsFloor.of({ other: 100_000_000 }, 2025, {
-      at: 'Sum of 124 smaller pairs of the same source',
-      note: 'All partners each below 0.1% of the GDP of CYM, 124 of them, added up.',
-    }),
   ),
-  GGY: listImfHoldings.of(
+  GGY: listImfHoldingsMeasured.of(
     {
       ABW: 0,
       AFG: 0,
@@ -4323,7 +4323,7 @@ export const holdsBondsOf = {
       ),
     },
   ),
-  JEY: listImfHoldings.of(
+  JEY: listImfHoldingsMeasured.of(
     {
       ABW: 0,
       AFG: 0,

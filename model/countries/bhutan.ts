@@ -32,12 +32,12 @@ export const bhutan = countryModel({
     }),
     deathsOfWorkingAge: estimatedBy(method.workingAgeDeathsFromAdultMortality),
     suicides: by.population.suicides.of(4.9, 2021),
-    beliefs: by.population.beliefs.of({ buddhist: 0.753, hindu: 0.221, other: 0.026 }, 2005, {
+    beliefs: by.population.beliefs.of({ other: 0.026, buddhist: 0.753, hindu: 0.221 }, 2005, {
       at: 'The World Factbook, edition of January 2026, south-asia/bt, People and Society: Religions',
       note: 'The Factbook lists: Lamaistic Buddhist 75.3%, Indian- and Nepali-influenced Hinduism 22.1%, other 2.6% (2005 est.). We add up the groups it names into seven.',
     }),
     cameFrom: by.population.cameFrom.of(
-      { IND: 0.8762, CHN: 0.0177, NPL: 0.014, USA: 0.0026, JPN: 0.0025, THA: 0.0011 },
+      { CHN: 0.0177, IND: 0.8762, JPN: 0.0025, NPL: 0.014, THA: 0.0011, USA: 0.0026 },
       2024,
     ),
     netMigration: by.population.netMigration.of(0.00043, 2024),
@@ -106,7 +106,7 @@ export const bhutan = countryModel({
       ),
       estimatedBy(method.occupationSplitOwn, method.detailPublishedNurses, method.detailSplitUs),
     ),
-    pay: estimatedBy(method.healthPayRelation, method.payByOccupationUsSpread),
+    pay: estimatedBy(method.payByOccupationUsSpread, method.healthPayRelation),
     byIsco: by.jobs.byIsco.of(
       {
         '1': 46_227,
@@ -196,26 +196,26 @@ export const bhutan = countryModel({
   taxation: normalTaxation.adjusted({
     brings: by.taxation.brings.oecdTaxes.of(
       {
-        income: 0.0166564,
-        social: 0,
-        profit: 0.0709218,
-        consumption: 0.0635055,
-        property: 0.00347146,
-        trade: 0.0087048,
         other: 0.000323214,
+        consumption: 0.0635055,
+        income: 0.0166564,
+        profit: 0.0709218,
+        property: 0.00347146,
+        social: 0,
+        trade: 0.0087048,
       },
       2025,
       {
         at: words(
           'OECD Global Revenue Statistics (DF_RSGLOBAL), sector S1311, 2024, 13.17% of GDP; this kind is ',
           {
-            income: '10.2%',
-            social: '0.0%',
-            profit: '43.4%',
-            consumption: '38.8%',
-            property: '2.1%',
-            trade: '5.3%',
             other: '0.2%',
+            consumption: '38.8%',
+            income: '10.2%',
+            profit: '43.4%',
+            property: '2.1%',
+            social: '0.0%',
+            trade: '5.3%',
           },
           ' of the taxes, applied to tax_revenue',
         ),
@@ -291,23 +291,23 @@ export const bhutan = countryModel({
     exportsBilledIn: estimatedBy(method.billedFill),
     importsBilledIn: estimatedBy(method.billedFill),
     soldAtWorldPrice: by.abroad.soldAtWorldPrice.of(
-      { fuel: 0, metals: 0.2004, food: 0.0806 },
+      { food: 0.0806, fuel: 0, metals: 0.2004 },
       2025,
       {
         at: words(
           'World Bank ',
-          { fuel: 'TX.VAL.FUEL.ZS.UN', metals: 'TX.VAL.MMTL.ZS.UN', food: 'TX.VAL.FOOD.ZS.UN' },
+          { food: 'TX.VAL.FOOD.ZS.UN', fuel: 'TX.VAL.FUEL.ZS.UN', metals: 'TX.VAL.MMTL.ZS.UN' },
           ' x TX.VAL.MRCH.CD.WT / BX.GSR.GNFS.CD, mean of 2022, 2023, 2025',
         ),
       },
     ),
     boughtAtWorldPrice: by.abroad.boughtAtWorldPrice.of(
-      { fuel: 0.143, metals: 0.0212, food: 0.1362 },
+      { food: 0.1362, fuel: 0.143, metals: 0.0212 },
       2025,
       {
         at: words(
           'World Bank ',
-          { fuel: 'TM.VAL.FUEL.ZS.UN', metals: 'TM.VAL.MMTL.ZS.UN', food: 'TM.VAL.FOOD.ZS.UN' },
+          { food: 'TM.VAL.FOOD.ZS.UN', fuel: 'TM.VAL.FUEL.ZS.UN', metals: 'TM.VAL.MMTL.ZS.UN' },
           ' x TM.VAL.MRCH.CD.WT / BM.GSR.GNFS.CD, mean of 2022, 2023, 2025',
         ),
       },
@@ -315,25 +315,25 @@ export const bhutan = countryModel({
     countryOwnsAbroad: by.abroad.countryOwnsAbroad.imfIipKinds.of(
       {
         all: 0.2428,
-        direct: 0,
-        shares: 0,
         bonds: 0,
+        derivatives: 0,
+        direct: 0,
         loans: 0.05319,
         reserves: 0.1896,
-        derivatives: 0,
+        shares: 0,
       },
       2023,
     ),
     countryOwesAbroad: by.abroad.countryOwesAbroad.of(
-      { all: 1.592, direct: 0.05048, shares: 0, bonds: 0, loans: 1.542, derivatives: 0 },
+      { all: 1.592, bonds: 0, derivatives: 0, direct: 0.05048, loans: 1.542, shares: 0 },
       2023,
     ),
     earns: by.abroad.earns.of(
-      { all: 0.01191, direct: 0, shares: 0, bonds: 0.00001569, loans: 0.01189, reserves: 0 },
+      { all: 0.01191, bonds: 0.00001569, direct: 0, loans: 0.01189, reserves: 0, shares: 0 },
       2023,
     ),
     pays: by.abroad.pays.of(
-      { all: 0.06173, direct: -0.0004302, shares: 0, bonds: 0, loans: 0.06216 },
+      { all: 0.06173, bonds: 0, direct: -0.0004302, loans: 0.06216, shares: 0 },
       2023,
       {
         note: {
@@ -344,7 +344,7 @@ export const bhutan = countryModel({
     ),
     rateOfOtherBanks: estimatedBy(method.policyRateAbroad),
     stateDebtAbroadIn: by.abroad.stateDebtAbroadIn.of(
-      { USD: 0.3067, EUR: 0.000463, other: 0.6928 },
+      { other: 0.6928, EUR: 0.000463, USD: 0.3067 },
       2025,
       {
         note: words(
@@ -497,7 +497,7 @@ export const bhutan = countryModel({
 
   farms: {
     capitalPerWorker: estimatedBy(method.farmCapital),
-    workers: by.farms.workers.of({ employees: 0.01522, alone: 0.4329, helping: 0.5519 }, 2025, {
+    workers: by.farms.workers.of({ alone: 0.4329, employees: 0.01522, helping: 0.5519 }, 2025, {
       at: 'EMP_TEMP_SEX_STE_ECO_NB, BA:625, ECO_AGGREGATE_AGR, 2025',
       note: note.farmWorkersByStatus2,
     }),
@@ -601,8 +601,8 @@ export const bhutan = countryModel({
     livesAs: by.households.livesAs.of(
       {
         alone: 0.04179,
-        couple: 0.09648,
         couple_children: 0.4275,
+        couple: 0.09648,
         parent_alone: 0.03194,
         wider: 0.4023,
       },
@@ -612,8 +612,8 @@ export const bhutan = countryModel({
           'GED_TWAP_HHT_NB, BA:625, ',
           {
             alone: 'HHT_AGGREGATE_O,',
-            couple: 'HHT_AGGREGATE_C,',
             couple_children: 'HHT_AGGREGATE_K,',
+            couple: 'HHT_AGGREGATE_C,',
             parent_alone: 'HHT_AGGREGATE_L,',
             wider: 'HHT_AGGREGATE_E,',
           },
@@ -623,19 +623,19 @@ export const bhutan = countryModel({
     ),
     atWorkByHousehold: by.households.atWorkByHousehold.of(
       {
-        women: {
-          alone: 0.9057,
-          couple: 0.6826,
-          couple_children: 0.5624,
-          parent_alone: 0.8322,
-          wider: 0.7326,
-        },
         men: {
           alone: 0.9793,
-          couple: 0.945,
           couple_children: 0.9626,
+          couple: 0.945,
           parent_alone: 0.928,
           wider: 0.8948,
+        },
+        women: {
+          alone: 0.9057,
+          couple_children: 0.5624,
+          couple: 0.6826,
+          parent_alone: 0.8322,
+          wider: 0.7326,
         },
       },
       2025,
@@ -643,16 +643,16 @@ export const bhutan = countryModel({
         at: words(
           'GED_PEPR_SEX_HHT_CHL_RT, BA:625, ',
           {
-            'women.alone': 'SEX_F, HHT_AGGREGATE_O,',
             'men.alone': 'SEX_M, HHT_AGGREGATE_O,',
-            'women.couple': 'SEX_F, HHT_AGGREGATE_C,',
-            'men.couple': 'SEX_M, HHT_AGGREGATE_C,',
-            'women.couple_children': 'SEX_F, HHT_AGGREGATE_K,',
             'men.couple_children': 'SEX_M, HHT_AGGREGATE_K,',
-            'women.parent_alone': 'SEX_F, HHT_AGGREGATE_L,',
+            'men.couple': 'SEX_M, HHT_AGGREGATE_C,',
             'men.parent_alone': 'SEX_M, HHT_AGGREGATE_L,',
-            'women.wider': 'SEX_F, HHT_AGGREGATE_E,',
             'men.wider': 'SEX_M, HHT_AGGREGATE_E,',
+            'women.alone': 'SEX_F, HHT_AGGREGATE_O,',
+            'women.couple_children': 'SEX_F, HHT_AGGREGATE_K,',
+            'women.couple': 'SEX_F, HHT_AGGREGATE_C,',
+            'women.parent_alone': 'SEX_F, HHT_AGGREGATE_L,',
+            'women.wider': 'SEX_F, HHT_AGGREGATE_E,',
           },
           ' 2025',
         ),

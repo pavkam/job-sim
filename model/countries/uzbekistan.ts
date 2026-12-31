@@ -35,21 +35,21 @@ export const uzbekistan = countryModel({
     }),
     deathsOfWorkingAge: estimatedBy(method.workingAgeDeathsFromAdultMortality),
     suicides: by.population.suicides.of(8.34, 2021),
-    beliefs: by.population.beliefs.of({ christian: 0.09, muslim: 0.88, other: 0.03 }, 2026, {
+    beliefs: by.population.beliefs.of({ other: 0.03, christian: 0.09, muslim: 0.88 }, 2026, {
       at: 'The World Factbook, edition of January 2026, central-asia/uz, People and Society: Religions',
       note: 'The Factbook lists: Muslim 88% (mostly Sunni), Eastern Orthodox 9%, other 3%. We add up the groups it names into seven. The Factbook gives no year for these shares; 2026 is the year of its last edition.',
     }),
     cameFrom: by.population.cameFrom.of(
       {
-        RUS: 0.7496,
-        UKR: 0.1064,
-        BLR: 0.0227,
-        AZE: 0.0174,
-        KAZ: 0.0113,
-        TJK: 0.0098,
-        DEU: 0.0074,
         ARM: 0.005,
+        AZE: 0.0174,
+        BLR: 0.0227,
+        DEU: 0.0074,
+        KAZ: 0.0113,
         KGZ: 0.0042,
+        RUS: 0.7496,
+        TJK: 0.0098,
+        UKR: 0.1064,
       },
       2024,
     ),
@@ -133,7 +133,7 @@ export const uzbekistan = countryModel({
         method.detailSplitUs,
       ),
     ),
-    pay: estimatedBy(method.healthPayRelation, method.payByOccupationUsSpread),
+    pay: estimatedBy(method.payByOccupationUsSpread, method.healthPayRelation),
     byIsco: by.jobs.byIsco.of(
       {
         '1': 508_496,
@@ -240,7 +240,7 @@ export const uzbekistan = countryModel({
     trusted: estimatedBy(method.gapMedianPeers),
     assetsAbroad: by.state.assetsAbroad.of(0.00003294, 2025),
     stateOwesTo: by.state.stateOwesTo.imfMfs.of(
-      { abroad: 0.8827, central_bank: 0, banks: 0.0937, funds: 0, others: 0.02358 },
+      { abroad: 0.8827, banks: 0.0937, central_bank: 0, funds: 0, others: 0.02358 },
       2025,
       {
         at: 'IMF MFS_CBS, MFS_ODC, MFS_OFC, UZB, 2025, claims on central (S1311MIXED) and on state and local government (S13M1), over WEO GGXWDG_NGDP x NGDP. Abroad: World Bank external debt statistics DT.DOD.DECT.CD.GG.AR.US over WEO debt, end of 2025',
@@ -260,26 +260,26 @@ export const uzbekistan = countryModel({
   taxation: normalTaxation.adjusted({
     brings: by.taxation.brings.imfWorld.of(
       {
-        income: 0.0254359,
-        social: 0.038298,
-        profit: 0.0373694,
-        consumption: 0.0614836,
-        property: 0.0114887,
-        trade: 0.00802891,
         other: 0.000876665,
+        consumption: 0.0614836,
+        income: 0.0254359,
+        profit: 0.0373694,
+        property: 0.0114887,
+        social: 0.038298,
+        trade: 0.00802891,
       },
       2025,
       {
         at: words(
           'IMF WoRLD, sector S13, 2024: taxes G11 + social security contributions G121, 17.19% of GDP; this kind is ',
           {
-            income: '13.9%',
-            social: '20.9%',
-            profit: '20.4%',
-            consumption: '33.6%',
-            property: '6.3%',
-            trade: '4.4%',
             other: '0.5%',
+            consumption: '33.6%',
+            income: '13.9%',
+            profit: '20.4%',
+            property: '6.3%',
+            social: '20.9%',
+            trade: '4.4%',
           },
           ' of the taxes, applied to tax_revenue',
         ),
@@ -369,64 +369,64 @@ export const uzbekistan = countryModel({
     sentHome: by.abroad.sentHome.of(0.129792, 2025),
     sentAway: by.abroad.sentAway.of(0.00687904, 2025),
     exportsBilledIn: by.abroad.exportsBilledIn.of(
-      { USD: 0.7834, EUR: 0.0515, own: 0.00274, other: 0.1624 },
+      { other: 0.1624, EUR: 0.0515, own: 0.00274, USD: 0.7834 },
       2023,
       { note: note.exportsBilledIn6 },
     ),
     importsBilledIn: by.abroad.importsBilledIn.of(
-      { USD: 0.7405, EUR: 0.1071, own: 0.001896, other: 0.1506 },
+      { other: 0.1506, EUR: 0.1071, own: 0.001896, USD: 0.7405 },
       2023,
       { note: 'Trade in goods. The Chinese yuan has 2%, inside other.' },
     ),
     soldAtWorldPrice: by.abroad.soldAtWorldPrice.of(
-      { fuel: 0.0396, metals: 0.0569, food: 0.083 },
+      { food: 0.083, fuel: 0.0396, metals: 0.0569 },
       2025,
     ),
     boughtAtWorldPrice: by.abroad.boughtAtWorldPrice.of(
-      { fuel: 0.0755, metals: 0.0186, food: 0.0998 },
+      { food: 0.0998, fuel: 0.0755, metals: 0.0186 },
       2025,
     ),
     countryOwnsAbroad: by.abroad.countryOwnsAbroad.imfIipKinds.of(
       {
         all: 0.8738,
-        direct: 0.00278,
-        shares: 0.00002351,
         bonds: 0,
+        derivatives: 0,
+        direct: 0.00278,
         loans: 0.4201,
         reserves: 0.4509,
-        derivatives: 0,
+        shares: 0.00002351,
       },
       2025,
     ),
     countryOwesAbroad: by.abroad.countryOwesAbroad.of(
       {
         all: 0.7362,
-        direct: 0.1685,
-        shares: 0.0009727,
         bonds: 0.0925,
-        loans: 0.4742,
         derivatives: 0,
+        direct: 0.1685,
+        loans: 0.4742,
+        shares: 0.0009727,
       },
       2025,
     ),
     earns: by.abroad.earns.of(
       {
         all: 0.00321,
-        direct: 0,
-        shares: 0.000009001,
         bonds: 0,
+        direct: 0,
         loans: 0.0005143,
         reserves: 0.002687,
+        shares: 0.000009001,
       },
       2025,
     ),
     pays: by.abroad.pays.of(
-      { all: 0.03839, direct: 0.01307, shares: 0.00002154, bonds: 0.00612, loans: 0.01918 },
+      { all: 0.03839, bonds: 0.00612, direct: 0.01307, loans: 0.01918, shares: 0.00002154 },
       2025,
     ),
     rateOfOtherBanks: estimatedBy(method.policyRateAbroad),
     stateDebtAbroadIn: by.abroad.stateDebtAbroadIn.of(
-      { USD: 0.7884, EUR: 0.1007, other: 0.1109 },
+      { other: 0.1109, EUR: 0.1007, USD: 0.7884 },
       2025,
       {
         note: words(
@@ -442,22 +442,22 @@ export const uzbekistan = countryModel({
     countryOwnsAbroadIn: estimatedBy(method.currencySharesFilled),
     countryOwesAbroadIn: estimatedBy(method.currencySharesFilled),
     agreements: by.abroad.agreements.wtoRta.of(
-      { rta_105: 1998, rta_1249: 1998, rta_578: 1996, rta_861: 1993, rta_99: 1994 },
+      { rta_99: 1994, rta_105: 1998, rta_578: 1996, rta_861: 1993, rta_1249: 1998 },
       2026,
       {
         at: words(
           'Export of all agreements, sheet 1, RTA ID ',
-          { rta_105: '105,', rta_1249: '1249,', rta_578: '578,', rta_861: '861,', rta_99: '99,' },
+          { rta_99: '99,', rta_105: '105,', rta_578: '578,', rta_861: '861,', rta_1249: '1249,' },
           ' columns Current signatories, Type and Entry into Force',
         ),
         note: words(
           '',
           {
+            rta_99: 'Commonwealth of Independent States (CIS):',
             rta_105: 'Kyrgyz Republic - Uzbekistan:',
-            rta_1249: 'Kazakhstan - Uzbekistan:',
             rta_578: 'Ukraine - Uzbekistan:',
             rta_861: 'Russian Federation - Uzbekistan:',
-            rta_99: 'Commonwealth of Independent States (CIS):',
+            rta_1249: 'Kazakhstan - Uzbekistan:',
           },
           ' free trade in goods.',
         ),
@@ -468,19 +468,19 @@ export const uzbekistan = countryModel({
   links: {
     sellsTo: table.links.sellsTo.UZB,
     ownsCompaniesIn: joined(
-      by.links.ownsCompaniesIn.imfDip.of({ CYP: -301500000 }, 2023, {
+      by.links.ownsCompaniesIn.imfDip.of({ other: 388_800_000 }, 2025, {
+        at: 'IMF DIP, reported by partners, INWD_D_NETLA_FALL_ALL, counterpart UZB, sum of 75 small pairs',
+        note: 'All pairs come to 0.1 billion dollars, and the total of direct investment abroad in the record by kind to 0.5 billion dollars (2025), a difference of -0.4 billion dollars. Two things make that total larger: it leaves in the loans that companies abroad gave to their owners here, which this table takes off, and some countries value companies there at market prices and here by the books, as the USA does.',
+      }),
+      by.links.ownsCompaniesIn.imfDipMeasured.of({ CYP: -301500000 }, 2023, {
         at: 'IMF DIP, CYP, reported, INWD_D_NETLA_FALL_ALL, counterpart UZB, 2023',
         note: 'UZB does not report, so this is what CYP reports. Below zero: the companies there lent more to their owners than the stake is worth. Many companies there only pass the money on to other countries.',
       }),
-      by.links.ownsCompaniesIn.imfDip.of({ FRA: 304_300_000, NLD: -299600000 }, 2025, {
+      by.links.ownsCompaniesIn.imfDipMeasured.of({ FRA: 304_300_000, NLD: -299600000 }, 2025, {
         note: words('UZB does not report, so this is what ', {
           FRA: 'FRA reports.',
           NLD: 'NLD reports. Below zero: the companies there lent more to their owners than the stake is worth. Many companies there only pass the money on to other countries.',
         }),
-      }),
-      by.links.ownsCompaniesIn.imfDipCompaniesOther.of({ other: 388_800_000 }, 2025, {
-        at: 'IMF DIP, reported by partners, INWD_D_NETLA_FALL_ALL, counterpart UZB, sum of 75 small pairs',
-        note: 'All pairs come to 0.1 billion dollars, and the total of direct investment abroad in the record by kind to 0.5 billion dollars (2025), a difference of -0.4 billion dollars. Two things make that total larger: it leaves in the loans that companies abroad gave to their owners here, which this table takes off, and some countries value companies there at market prices and here by the books, as the USA does.',
       }),
     ),
   },
@@ -604,7 +604,7 @@ export const uzbekistan = countryModel({
     ),
     workers: estimatedBy(method.sectorSplitCluster),
     soldToHouseholds: estimatedBy(method.fillMedian),
-    soldAbroad: estimatedBy(method.miningExportShare, method.fillMedian),
+    soldAbroad: estimatedBy(method.fillMedian, method.miningExportShare),
     groups: estimatedBy(method.groupBySectorCluster),
     buildsFor: estimatedBy(method.constructionShareFill),
     capital: estimatedBy(method.capitalFill),

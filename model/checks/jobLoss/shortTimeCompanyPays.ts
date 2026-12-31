@@ -11,7 +11,7 @@ export const shortTimeCompanyPays: readonly Check[] = [
   )
     .own()
     .of({
-      'DEU AUT BEL LIE CHE DNK FIN FRA GRC ISL IRL ITA LUX NOR ESP SWE TUR BRA JPN USA CAN IND KOR':
+      'AUT BEL BRA CAN CHE DEU DNK ESP FIN FRA GRC IND IRL ISL ITA JPN KOR LIE LUX NOR SWE TUR USA':
         'whole',
     }),
   check(

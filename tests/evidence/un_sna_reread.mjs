@@ -2,8 +2,8 @@
 // (https://unstats.un.org/unsd/snaama/downloads, file 2). The UN publishes it as an Excel file; we only parse it (never run it).
 // Usage: node tests/evidence/un_sna_reread.mjs data/raw/un_sna/f2.bin
 // Compares household_consumption, government_consumption, investment, exports, imports (shares of GDP) with the UN's own shares in the same year.
-import { readFileSync, writeFileSync } from 'node:fs';
-import { parseCsv, wdi, pool } from './lib.mjs';
+import { readFileSync, writeFileSync } from '../../scripts/data/lib/tables.mjs';
+import { parseCsv, save, wdi, pool } from './lib.mjs';
 import { loadUn } from './un_sna_lib.mjs';
 
 const { un, iso, unmatched } = loadUn(process.argv[2]);
@@ -209,3 +209,4 @@ process.stdout.write(
     .map(w => w.join(' '))
     .join('\n') + '\n',
 );
+await save();

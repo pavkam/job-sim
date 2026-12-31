@@ -31,7 +31,7 @@ export const algeria = countryModel({
     }),
     deathsOfWorkingAge: estimatedBy(method.workingAgeDeathsFromAdultMortality),
     suicides: by.population.suicides.of(2.18, 2021),
-    beliefs: by.population.beliefs.of({ muslim: 0.99, other: 0.005 }, 2012, {
+    beliefs: by.population.beliefs.of({ other: 0.005, muslim: 0.99 }, 2012, {
       at: 'The World Factbook, edition of January 2026, africa/ag, People and Society: Religions',
       note: 'The Factbook lists: Muslim (official; predominantly Sunni) 99%, other (includes Christian, Jewish, Ahmadi Muslim, Shia Muslim, Ibadi Muslim) <1% (2012 est.). We add up the groups it names into seven.',
     }),
@@ -116,7 +116,7 @@ export const algeria = countryModel({
         method.detailSplitUs,
       ),
     ),
-    pay: estimatedBy(method.healthPayRelation, method.payByOccupationUsSpread),
+    pay: estimatedBy(method.payByOccupationUsSpread, method.healthPayRelation),
     byIsco: by.jobs.byIsco.of(
       {
         '1': 308_413,
@@ -208,7 +208,7 @@ export const algeria = countryModel({
     trusted: estimatedBy(method.gapMedianPeers),
     fund: by.state.fund.usIcs2025Measured.of(0, 2025),
     stateOwesTo: by.state.stateOwesTo.imfMfs.of(
-      { abroad: 0.005883, central_bank: 0.4194, banks: 0.5372, funds: 0, others: 0.03754 },
+      { abroad: 0.005883, banks: 0.5372, central_bank: 0.4194, funds: 0, others: 0.03754 },
       2025,
       {
         at: 'IMF MFS_CBS, MFS_ODC, MFS_OFC, DZA, 2025, claims on central (S1311MIXED) and on state and local government (S13M1), over WEO GGXWDG_NGDP x NGDP. Abroad: World Bank external debt statistics DT.DOD.DECT.CD.GG.AR.US over WEO debt, end of 2025',
@@ -246,24 +246,24 @@ export const algeria = countryModel({
   taxation: normalTaxation.adjusted({
     brings: by.taxation.brings.imfWorld.of(
       {
-        income: 0.0318653,
-        social: 0,
-        profit: 0.0155432,
-        consumption: 0.0394037,
-        property: 0,
-        trade: 0.0116565,
         other: 0.00850593,
+        consumption: 0.0394037,
+        income: 0.0318653,
+        profit: 0.0155432,
+        property: 0,
+        social: 0,
+        trade: 0.0116565,
       },
       2025,
       {
         at: words(
           'IMF WoRLD, sector S1311MIXED, 2024: taxes G11 + social contributions as revenue G1 less taxes G11, grants G13 and other revenue G14, 9.35% of GDP; this kind is ',
           {
+            other: '8.0%',
+            consumption: '36.8%',
             income: '29.8%',
             profit: '14.5%',
-            consumption: '36.8%',
             trade: '10.9%',
-            other: '8.0%',
             rest: '0.0%',
           },
           ' of the taxes, applied to tax_revenue',
@@ -338,34 +338,34 @@ export const algeria = countryModel({
     travellersSpend: by.abroad.travellersSpend.of(0.00608382, 2025),
     sentHome: by.abroad.sentHome.of(0.00589093, 2025),
     sentAway: by.abroad.sentAway.of(0.000431132, 2025),
-    exportsBilledIn: by.abroad.exportsBilledIn.of({ USD: 0.99, EUR: 0.0058, other: 0.0042 }, 2004, {
+    exportsBilledIn: by.abroad.exportsBilledIn.of({ other: 0.0042, EUR: 0.0058, USD: 0.99 }, 2004, {
       note: 'Trade in goods. The newest figure there is, and old. The share of its own money is not reported and sits inside other.',
     }),
     importsBilledIn: by.abroad.importsBilledIn.of(
-      { USD: 0.4914, EUR: 0.4396, other: 0.069 },
+      { other: 0.069, EUR: 0.4396, USD: 0.4914 },
       2010,
       {
         note: 'Trade in goods. The newest figure there is, and old. The share of its own money is not reported and sits inside other.',
       },
     ),
     soldAtWorldPrice: by.abroad.soldAtWorldPrice.of(
-      { fuel: 0.8788, metals: 0.0027, food: 0.0082 },
+      { food: 0.0082, fuel: 0.8788, metals: 0.0027 },
       2024,
       {
         at: words(
           'World Bank ',
-          { fuel: 'TX.VAL.FUEL.ZS.UN', metals: 'TX.VAL.MMTL.ZS.UN', food: 'TX.VAL.FOOD.ZS.UN' },
+          { food: 'TX.VAL.FOOD.ZS.UN', fuel: 'TX.VAL.FUEL.ZS.UN', metals: 'TX.VAL.MMTL.ZS.UN' },
           ' x TX.VAL.MRCH.CD.WT / BX.GSR.GNFS.CD, mean of 2016, 2017, 2024',
         ),
       },
     ),
     boughtAtWorldPrice: by.abroad.boughtAtWorldPrice.of(
-      { fuel: 0.0228, metals: 0.0199, food: 0.1796 },
+      { food: 0.1796, fuel: 0.0228, metals: 0.0199 },
       2024,
       {
         at: words(
           'World Bank ',
-          { fuel: 'TM.VAL.FUEL.ZS.UN', metals: 'TM.VAL.MMTL.ZS.UN', food: 'TM.VAL.FOOD.ZS.UN' },
+          { food: 'TM.VAL.FOOD.ZS.UN', fuel: 'TM.VAL.FUEL.ZS.UN', metals: 'TM.VAL.MMTL.ZS.UN' },
           ' x TM.VAL.MRCH.CD.WT / BM.GSR.GNFS.CD, mean of 2016, 2017, 2024',
         ),
       },
@@ -411,23 +411,23 @@ export const algeria = countryModel({
       ),
     }),
     rateOfOtherBanks: estimatedBy(method.policyRateAbroad),
-    stateDebtAbroadIn: by.abroad.stateDebtAbroadIn.of({ USD: 0, EUR: 0.1348, other: 0.8652 }, 2025),
+    stateDebtAbroadIn: by.abroad.stateDebtAbroadIn.of({ other: 0.8652, EUR: 0.1348, USD: 0 }, 2025),
     countryOwnsAbroadIn: estimatedBy(method.currencySharesFilled),
     countryOwesAbroadIn: estimatedBy(method.currencySharesFilled),
     agreements: by.abroad.agreements.wtoRta.of(
-      { rta_1086: 2019, rta_146: 1989, rta_18: 2005 },
+      { rta_18: 2005, rta_146: 1989, rta_1086: 2019 },
       2026,
       {
         at: words(
           'Export of all agreements, sheet 1, RTA ID ',
-          { rta_1086: '1086,', rta_146: '146,', rta_18: '18,' },
+          { rta_18: '18,', rta_146: '146,', rta_1086: '1086,' },
           ' columns Current signatories, Type and Entry into Force',
         ),
         note: {
-          rta_1086: 'African Continental Free Trade Area (AfCFTA): free trade in goods.',
+          rta_18: 'EU - Algeria: free trade in goods.',
           rta_146:
             'Global System of Trade Preferences among Developing Countries (GSTP): lower customs on some goods.',
-          rta_18: 'EU - Algeria: free trade in goods.',
+          rta_1086: 'African Continental Free Trade Area (AfCFTA): free trade in goods.',
         },
       },
     ),
@@ -436,7 +436,10 @@ export const algeria = countryModel({
   links: {
     sellsTo: table.links.sellsTo.DZA,
     ownsCompaniesIn: joined(
-      by.links.ownsCompaniesIn.imfDip.of(
+      by.links.ownsCompaniesIn.imfDip.of({ other: 1_132_000_000 }, 2025, {
+        note: 'All pairs come to 2.7 billion dollars, and the total of direct investment abroad in the record by kind to 2.8 billion dollars (2025), a difference of -0.1 billion dollars. Two things make that total larger: it leaves in the loans that companies abroad gave to their owners here, which this table takes off, and some countries value companies there at market prices and here by the books, as the USA does.',
+      }),
+      by.links.ownsCompaniesIn.imfDipMeasured.of(
         { CHE: 303_800_000, ESP: 305_000_000, ITA: 999_200_000 },
         2025,
         {
@@ -447,9 +450,6 @@ export const algeria = countryModel({
           },
         },
       ),
-      by.links.ownsCompaniesIn.imfDipCompaniesOther.of({ other: 1_132_000_000 }, 2025, {
-        note: 'All pairs come to 2.7 billion dollars, and the total of direct investment abroad in the record by kind to 2.8 billion dollars (2025), a difference of -0.1 billion dollars. Two things make that total larger: it leaves in the loans that companies abroad gave to their owners here, which this table takes off, and some countries value companies there at market prices and here by the books, as the USA does.',
-      }),
     ),
   },
 
@@ -524,7 +524,7 @@ export const algeria = countryModel({
     workForThemselves: estimatedBy(method.fillMedian),
     workers: estimatedBy(method.sectorSplitCluster),
     soldToHouseholds: estimatedBy(method.fillMedian),
-    soldAbroad: estimatedBy(method.miningExportShare, method.fillMedian),
+    soldAbroad: estimatedBy(method.fillMedian, method.miningExportShare),
     groups: estimatedBy(method.groupBySectorCluster),
     buildsFor: estimatedBy(method.constructionShareFill),
     capital: estimatedBy(method.capitalFill),

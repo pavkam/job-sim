@@ -1,8 +1,9 @@
 // Builds data/facts/society.csv, data/sources/society.csv, data/methods/society.csv and data/checks/society.csv
 // from live public sources. Run: node scripts/data/society.ts
 // Raw downloads go to data/raw/society/ (not in Git). Downloads are parsed as JSON, never executed.
-import { mkdir, readFile, writeFile } from 'node:fs/promises';
+import { mkdir } from 'node:fs/promises';
 import { fetchOpen } from './lib/download.mjs';
+import { readFile, save, writeFile } from './lib/tables.mjs';
 
 const UA = 'Mozilla/5.0 (compatible; research-client/1.0)';
 const RAW = 'data/raw/society';
@@ -691,3 +692,4 @@ async function main(): Promise<void> {
 }
 
 await main();
+await save();

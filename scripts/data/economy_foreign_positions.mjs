@@ -4,9 +4,10 @@
 // (portfolio), loans (loans, deposits, trade credit: the IMF's "other investment"), reserves (of the central bank), and
 // derivatives, which earn no income in these statistics. The category all is the IMF's own total.
 // GDP in US dollars from the IMF's World Economic Outlook, else from the World Bank. RESUME=1 uses the saved downloads.
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
-import { readTable, toCsv } from './lib/csv.mjs';
+import { mkdirSync } from 'node:fs';
+import { toCsv } from './lib/csv.mjs';
 import { curl } from './lib/download.mjs';
+import { existsSync, readFileSync, readTable, save, writeFileSync } from './lib/tables.mjs';
 
 const RAW = 'data/raw/positions';
 const READ = '2026-12-30';
@@ -155,3 +156,4 @@ const show = (iso3) => iso3 + ' ' + Object.keys(SIDES).map((s) => (seen.get(iso3
 console.log(facts.length, 'facts,', new Set(facts.map((f) => f.iso3)).size, 'countries;', checks.filter((c) => c.category === 'all' && c.result !== 'agrees').length, 'totals of', checks.filter((c) => c.category === 'all').length, 'leave a rest');
 console.log(['USA', 'DEU', 'ROU', 'NOR', 'BRA', 'CHN', 'JPN', 'IRL', 'LUX', 'IND', 'NGA'].map(show).join(' | '));
 console.log('only one side or nothing', lost.map((c) => c + (seen.has(c + '|foreign_assets_share_gdp|all') ? ' positions' : seen.has(c + '|investment_income_paid_share_gdp|all') ? ' income' : '')).join(', '));
+await save();

@@ -30,7 +30,7 @@ export const japan = countryModel({
     }),
     deathsOfWorkingAge: estimatedBy(method.workingAgeDeathsFromAdultMortality),
     suicides: by.population.suicides.of(17.43, 2021),
-    beliefs: by.population.beliefs.of({ christian: 0.011, buddhist: 0.464, other: 0.526 }, 2021, {
+    beliefs: by.population.beliefs.of({ other: 0.526, buddhist: 0.464, christian: 0.011 }, 2021, {
       at: 'The World Factbook, edition of January 2026, east-n-southeast-asia/ja, People and Society: Religions',
       note: 'The Factbook lists: Shintoism 48.6%, Buddhism 46.4%, Christianity 1.1%, other 4% (2021 est.). We add up the groups it names into seven.',
     }),
@@ -89,7 +89,7 @@ export const japan = countryModel({
     lowestPay: by.work.lowestPay.oecdMinimumWage.of(0.464, 2025),
     agreementsCover: by.work.agreementsCover.oecdAgreements.of(0.151, 2024),
     workplaces: by.work.workplaces.oecdCompanySize.of(
-      { small: 0.1191, middle: 0.1908, large: 0.69 },
+      { large: 0.69, middle: 0.1908, small: 0.1191 },
       2021,
     ),
     payWhereTheyCameFrom: estimatedBy(method.migrantsHome),
@@ -112,7 +112,7 @@ export const japan = countryModel({
         at: 'OECD DF_REMUN, factor of average annual wage, employees: hospital nurses',
         note: note.payByOccupation3,
       }),
-      estimatedBy(method.healthPayRelation, method.payByOccupationUsSpread),
+      estimatedBy(method.payByOccupationUsSpread, method.healthPayRelation),
     ),
     byIsco: by.jobs.byIsco.of(
       {
@@ -218,7 +218,7 @@ export const japan = countryModel({
       note: 'End of 2025. loans and deposits 226.2, bonds 2.4, shares 0.5 billion dollars. A fund that the country counts outside the state is not in it, nor are the reserves of the central bank.',
     }),
     stateOwesTo: by.state.stateOwesTo.imfMfs.of(
-      { abroad: 0.1233, central_bank: 0.3366, banks: 0.1814, funds: 0.2145, others: 0.1442 },
+      { abroad: 0.1233, banks: 0.1814, central_bank: 0.3366, funds: 0.2145, others: 0.1442 },
       2025,
     ),
     invests: by.state.invests.oecdGovernmentAccounts.of(0.03791, 2024),
@@ -230,26 +230,26 @@ export const japan = countryModel({
   taxation: normalTaxation.adjusted({
     brings: by.taxation.brings.oecdTaxes.of(
       {
-        income: 0.056552,
-        social: 0.129134,
-        profit: 0.0497799,
-        consumption: 0.0668201,
-        property: 0.0262606,
-        trade: 0.00147492,
         other: 0.00080325,
+        consumption: 0.0668201,
+        income: 0.056552,
+        profit: 0.0497799,
+        property: 0.0262606,
+        social: 0.129134,
+        trade: 0.00147492,
       },
       2025,
       {
         at: words(
           'OECD Global Revenue Statistics (DF_RSGLOBAL), sector S13, 2024, 32.37% of GDP; this kind is ',
           {
-            income: '17.1%',
-            social: '39.0%',
-            profit: '15.0%',
-            consumption: '20.2%',
-            property: '7.9%',
-            trade: '0.4%',
             other: '0.2%',
+            consumption: '20.2%',
+            income: '17.1%',
+            profit: '15.0%',
+            property: '7.9%',
+            social: '39.0%',
+            trade: '0.4%',
           },
           ' of the taxes, applied to tax_revenue',
         ),
@@ -384,65 +384,65 @@ export const japan = countryModel({
     sentHome: by.abroad.sentHome.of(0.00106576, 2025),
     sentAway: by.abroad.sentAway.of(0.0016162, 2025),
     exportsBilledIn: by.abroad.exportsBilledIn.of(
-      { USD: 0.503, EUR: 0.071, own: 0.3475, other: 0.0785 },
+      { other: 0.0785, EUR: 0.071, own: 0.3475, USD: 0.503 },
       2023,
       { note: note.exportsBilledIn6 },
     ),
     importsBilledIn: by.abroad.importsBilledIn.of(
-      { USD: 0.6945, EUR: 0.033, own: 0.2355, other: 0.037 },
+      { other: 0.037, EUR: 0.033, own: 0.2355, USD: 0.6945 },
       2023,
       { note: 'Trade in goods. The Chinese yuan has 2%, inside other.' },
     ),
     soldAtWorldPrice: by.abroad.soldAtWorldPrice.of(
-      { fuel: 0.0111, metals: 0.0264, food: 0.0092 },
+      { food: 0.0092, fuel: 0.0111, metals: 0.0264 },
       2025,
     ),
     boughtAtWorldPrice: by.abroad.boughtAtWorldPrice.of(
-      { fuel: 0.1728, metals: 0.0538, food: 0.0734 },
+      { food: 0.0734, fuel: 0.1728, metals: 0.0538 },
       2025,
     ),
     countryOwnsAbroad: by.abroad.countryOwnsAbroad.imfIipKinds.of(
       {
         all: 2.594,
-        direct: 0.5525,
-        shares: 0.5763,
         bonds: 0.528,
+        derivatives: 0.09411,
+        direct: 0.5525,
         loans: 0.5363,
         reserves: 0.307,
-        derivatives: 0.09411,
+        shares: 0.5763,
       },
       2025,
     ),
     countryOwesAbroad: by.abroad.countryOwesAbroad.of(
       {
         all: 1.787,
-        direct: 0.08414,
-        shares: 0.5839,
         bonds: 0.3412,
-        loans: 0.6767,
         derivatives: 0.1012,
+        direct: 0.08414,
+        loans: 0.6767,
+        shares: 0.5839,
       },
       2025,
     ),
     earns: by.abroad.earns.of(
-      { all: 0.1024, direct: 0.04803, shares: 0.01125, bonds: 0.0292, loans: 0.01393 },
+      { all: 0.1024, bonds: 0.0292, direct: 0.04803, loans: 0.01393, shares: 0.01125 },
       2025,
       {
         at: words(
           'IMF BOP, JPN, CD_T, ',
           {
             all: '_T_F_D4P,',
-            direct: 'D_F_D4P,',
-            shares: 'P_F5_D4S,',
             bonds: 'P_F3_D41,',
+            direct: 'D_F_D4P,',
             loans: 'O_F_D4P,',
+            shares: 'P_F5_D4S,',
           },
           ' US dollars, 2025',
         ),
       },
     ),
     pays: by.abroad.pays.of(
-      { all: 0.03947, direct: 0.008601, shares: 0.01224, bonds: 0.006833, loans: 0.01179 },
+      { all: 0.03947, bonds: 0.006833, direct: 0.008601, loans: 0.01179, shares: 0.01224 },
       2025,
     ),
     rateOfOtherBanks: estimatedBy(method.policyRateAbroad),
@@ -450,12 +450,12 @@ export const japan = countryModel({
       at: 'naio_10_fcp_ii4; c_orig=JP; all c_dest but its own; ind_ava=J62_63+C26+C28; all ind_use; 2023',
     }),
     countryDebtAbroadIn: by.abroad.countryDebtAbroadIn.of(
-      { own: 0.4615, USD: 0.4467, EUR: 0.06671, other: 0.02509 },
+      { other: 0.02509, EUR: 0.06671, own: 0.4615, USD: 0.4467 },
       2025,
     ),
     countryOwnsAbroadIn: estimatedBy(method.currencySharesFilled),
     countryOwesAbroadIn: by.abroad.countryOwesAbroadIn.of(
-      { own: 0.6645, USD: 0.2783, EUR: 0.04156, other: 0.01563 },
+      { other: 0.01563, EUR: 0.04156, own: 0.6645, USD: 0.2783 },
       2025,
       {
         note: words(
@@ -650,7 +650,7 @@ export const japan = countryModel({
   farms: {
     capitalPerWorker: estimatedBy(method.farmCapital),
     workers: by.farms.workers.of(
-      { employees: 0.3291, employers: 0.08036, alone: 0.3471, helping: 0.2435 },
+      { alone: 0.3471, employees: 0.3291, employers: 0.08036, helping: 0.2435 },
       2023,
       { at: 'EMP_TEMP_SEX_STE_ECO_NB, BA:259, ECO_AGGREGATE_AGR, 2023' },
     ),

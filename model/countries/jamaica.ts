@@ -32,7 +32,7 @@ export const jamaica = countryModel({
     deathsOfWorkingAge: estimatedBy(method.workingAgeDeathsFromAdultMortality),
     suicides: by.population.suicides.of(1.69, 2021),
     beliefs: by.population.beliefs.of(
-      { christian: 0.689, unaffiliated: 0.213, other: 0.099 },
+      { other: 0.099, christian: 0.689, unaffiliated: 0.213 },
       2011,
       {
         at: 'The World Factbook, edition of January 2026, central-america-n-caribbean/jm, People and Society: Religions',
@@ -117,7 +117,7 @@ export const jamaica = countryModel({
       ),
       estimatedBy(method.occupationSplitOwn, method.detailPublishedNurses, method.detailSplitUs),
     ),
-    pay: estimatedBy(method.healthPayRelation, method.payByOccupationUsSpread),
+    pay: estimatedBy(method.payByOccupationUsSpread, method.healthPayRelation),
     byIsco: by.jobs.byIsco.of(
       {
         '1': 98_507,
@@ -205,7 +205,7 @@ export const jamaica = countryModel({
       at: 'section 6, Sovereign Wealth Funds, JAM: "Jamaica does not have a sovereign wealth fund or an asset management bureau."',
     }),
     stateOwesTo: by.state.stateOwesTo.imfMfs.of(
-      { abroad: 0.5271, central_bank: 0.09285, banks: 0.1159, funds: 0, others: 0.2641 },
+      { abroad: 0.5271, banks: 0.1159, central_bank: 0.09285, funds: 0, others: 0.2641 },
       2025,
       {
         at: 'IMF MFS_CBS, MFS_ODC, MFS_OFC, JAM, 2025, claims on central (S1311MIXED) and on state and local government (S13M1), over WEO GGXWDG_NGDP x NGDP. Abroad: World Bank external debt statistics DT.DOD.DECT.CD.GG.AR.US over WEO debt, end of 2025',
@@ -228,26 +228,26 @@ export const jamaica = countryModel({
   taxation: normalTaxation.adjusted({
     brings: by.taxation.brings.oecdTaxes.of(
       {
-        income: 0.0472993,
-        social: 0,
-        profit: 0.0311902,
-        consumption: 0.14024,
-        property: 0.00376093,
-        trade: 0.0208979,
         other: 0.0302585,
+        consumption: 0.14024,
+        income: 0.0472993,
+        profit: 0.0311902,
+        property: 0.00376093,
+        social: 0,
+        trade: 0.0208979,
       },
       2025,
       {
         at: words(
           'OECD Global Revenue Statistics (DF_RSGLOBAL), sector S1311, 2024, 28.35% of GDP; this kind is ',
           {
-            income: '17.3%',
-            social: '0.0%',
-            profit: '11.4%',
-            consumption: '51.2%',
-            property: '1.4%',
-            trade: '7.6%',
             other: '11.1%',
+            consumption: '51.2%',
+            income: '17.3%',
+            profit: '11.4%',
+            property: '1.4%',
+            social: '0.0%',
+            trade: '7.6%',
           },
           ' of the taxes, applied to tax_revenue',
         ),
@@ -338,27 +338,27 @@ export const jamaica = countryModel({
     exportsBilledIn: estimatedBy(method.billedFill),
     importsBilledIn: estimatedBy(method.billedFill),
     soldAtWorldPrice: by.abroad.soldAtWorldPrice.of(
-      { fuel: 0.0669, metals: 0.111, food: 0.0757 },
+      { food: 0.0757, fuel: 0.0669, metals: 0.111 },
       2025,
     ),
     boughtAtWorldPrice: by.abroad.boughtAtWorldPrice.of(
-      { fuel: 0.1948, metals: 0.0026, food: 0.1639 },
+      { food: 0.1639, fuel: 0.1948, metals: 0.0026 },
       2025,
     ),
     countryOwnsAbroad: by.abroad.countryOwnsAbroad.imfIipKinds.of(
       {
         all: 0.674,
-        direct: 0.05017,
-        shares: 0.02274,
         bonds: 0.1513,
+        derivatives: 0,
+        direct: 0.05017,
         loans: 0.1707,
         reserves: 0.279,
-        derivatives: 0,
+        shares: 0.02274,
       },
       2025,
     ),
     countryOwesAbroad: by.abroad.countryOwesAbroad.of(
-      { all: 1.671, direct: 0.8594, shares: 0.1829, bonds: 0.1514, loans: 0.4777, derivatives: 0 },
+      { all: 1.671, bonds: 0.1514, derivatives: 0, direct: 0.8594, loans: 0.4777, shares: 0.1829 },
       2025,
     ),
     earns: by.abroad.earns.of(
@@ -383,13 +383,13 @@ export const jamaica = countryModel({
     }),
     rateOfOtherBanks: estimatedBy(method.policyRateAbroad),
     stateDebtAbroadIn: by.abroad.stateDebtAbroadIn.of(
-      { USD: 0.9582, EUR: 0.00228, other: 0.03954 },
+      { other: 0.03954, EUR: 0.00228, USD: 0.9582 },
       2025,
     ),
     countryOwnsAbroadIn: estimatedBy(method.currencySharesFilled),
     countryOwesAbroadIn: estimatedBy(method.currencySharesFilled),
     agreements: by.abroad.agreements.wtoRta.of(
-      { rta_1097: 2021, rta_141: 1973, rta_605: 2008 },
+      { rta_141: 1973, rta_605: 2008, rta_1097: 2021 },
       2026,
     ),
   },
@@ -400,7 +400,11 @@ export const jamaica = countryModel({
       at: 'US Treasury TIC, table 3, column for_treas_pos, Jamaica, 2025-12: 2044 million dollars',
     }),
     ownsCompaniesIn: joined(
-      by.links.ownsCompaniesIn.imfDip.of(
+      by.links.ownsCompaniesIn.imfDip.of({ other: 16_210_000 }, 2025, {
+        at: 'IMF DIP, reported by partners, INWD_D_NETLA_FALL_ALL, counterpart JAM, sum of 58 small pairs',
+        note: 'All pairs come to 1.4 billion dollars, and the total of direct investment abroad in the record by kind to 1.1 billion dollars (2025), a difference of 0.3 billion dollars. Two things make that total larger: it leaves in the loans that companies abroad gave to their owners here, which this table takes off, and some countries value companies there at market prices and here by the books, as the USA does.',
+      }),
+      by.links.ownsCompaniesIn.imfDipMeasured.of(
         {
           CRI: 60_900_000,
           DOM: 62_500_000,
@@ -431,10 +435,6 @@ export const jamaica = countryModel({
           }),
         },
       ),
-      by.links.ownsCompaniesIn.imfDipCompaniesOther.of({ other: 16_210_000 }, 2025, {
-        at: 'IMF DIP, reported by partners, INWD_D_NETLA_FALL_ALL, counterpart JAM, sum of 58 small pairs',
-        note: 'All pairs come to 1.4 billion dollars, and the total of direct investment abroad in the record by kind to 1.1 billion dollars (2025), a difference of 0.3 billion dollars. Two things make that total larger: it leaves in the loans that companies abroad gave to their owners here, which this table takes off, and some countries value companies there at market prices and here by the books, as the USA does.',
-      }),
     ),
   },
 
@@ -567,7 +567,7 @@ export const jamaica = countryModel({
   farms: {
     capitalPerWorker: estimatedBy(method.farmCapital),
     workers: by.farms.workers.of(
-      { employees: 0.08433, employers: 0.07465, alone: 0.8237, helping: 0.01728 },
+      { alone: 0.8237, employees: 0.08433, employers: 0.07465, helping: 0.01728 },
       2024,
       {
         at: 'EMP_TEMP_SEX_STE_ECO_NB, BA:65, ECO_AGGREGATE_AGR, 2024',
@@ -674,8 +674,8 @@ export const jamaica = countryModel({
     livesAs: by.households.livesAs.of(
       {
         alone: 0.2359,
-        couple: 0.06567,
         couple_children: 0.2578,
+        couple: 0.06567,
         parent_alone: 0.1321,
         wider: 0.3085,
       },
@@ -685,8 +685,8 @@ export const jamaica = countryModel({
           'GED_TWAP_HHT_NB, BA:65, ',
           {
             alone: 'HHT_AGGREGATE_O,',
-            couple: 'HHT_AGGREGATE_C,',
             couple_children: 'HHT_AGGREGATE_K,',
+            couple: 'HHT_AGGREGATE_C,',
             parent_alone: 'HHT_AGGREGATE_L,',
             wider: 'HHT_AGGREGATE_E,',
           },
@@ -696,19 +696,19 @@ export const jamaica = countryModel({
     ),
     atWorkByHousehold: by.households.atWorkByHousehold.of(
       {
-        women: {
-          alone: 0.8559,
-          couple: 0.829,
-          couple_children: 0.7615,
-          parent_alone: 0.7977,
-          wider: 0.7486,
-        },
         men: {
           alone: 0.9179,
-          couple: 0.9529,
           couple_children: 0.9622,
+          couple: 0.9529,
           parent_alone: 0.9371,
           wider: 0.8722,
+        },
+        women: {
+          alone: 0.8559,
+          couple_children: 0.7615,
+          couple: 0.829,
+          parent_alone: 0.7977,
+          wider: 0.7486,
         },
       },
       2023,
@@ -716,16 +716,16 @@ export const jamaica = countryModel({
         at: words(
           'GED_PEPR_SEX_HHT_CHL_RT, BA:65, ',
           {
-            'women.alone': 'SEX_F, HHT_AGGREGATE_O,',
             'men.alone': 'SEX_M, HHT_AGGREGATE_O,',
-            'women.couple': 'SEX_F, HHT_AGGREGATE_C,',
-            'men.couple': 'SEX_M, HHT_AGGREGATE_C,',
-            'women.couple_children': 'SEX_F, HHT_AGGREGATE_K,',
             'men.couple_children': 'SEX_M, HHT_AGGREGATE_K,',
-            'women.parent_alone': 'SEX_F, HHT_AGGREGATE_L,',
+            'men.couple': 'SEX_M, HHT_AGGREGATE_C,',
             'men.parent_alone': 'SEX_M, HHT_AGGREGATE_L,',
-            'women.wider': 'SEX_F, HHT_AGGREGATE_E,',
             'men.wider': 'SEX_M, HHT_AGGREGATE_E,',
+            'women.alone': 'SEX_F, HHT_AGGREGATE_O,',
+            'women.couple_children': 'SEX_F, HHT_AGGREGATE_K,',
+            'women.couple': 'SEX_F, HHT_AGGREGATE_C,',
+            'women.parent_alone': 'SEX_F, HHT_AGGREGATE_L,',
+            'women.wider': 'SEX_F, HHT_AGGREGATE_E,',
           },
           ' 2023',
         ),

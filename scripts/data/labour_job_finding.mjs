@@ -1,7 +1,7 @@
 // Monthly chance of finding a job for the countries where Eurostat publishes none: fitted on the 35 published countries from the share of the unemployed out of work for a year or more.
 // Reads data/facts/society.csv (job_finding_rate, published) and data/facts/labour_more.csv (long_term_unemployed_share). Writes data/facts/labour_job_finding.csv and data/checks/labour_job_finding.csv.
-import { writeFileSync } from 'node:fs';
-import { readTable, quote } from './lib/csv.mjs';
+import { quote } from './lib/csv.mjs';
+import { readTable, save, writeFileSync } from './lib/tables.mjs';
 
 const pub = readTable('data/facts/society.csv').filter((r) => r.indicator === 'job_finding_rate');
 const ltuRows = readTable('data/facts/labour_more.csv').filter((r) => r.indicator === 'long_term_unemployed_share');
@@ -45,3 +45,4 @@ for (const [iso, c] of [...cs].sort()) {
 writeFileSync('data/facts/labour_job_finding.csv', FH.join(',') + '\n' + facts.map((r) => FH.map((h) => quote(r[h])).join(',')).join('\n') + '\n');
 writeFileSync('data/checks/labour_job_finding.csv', ['iso3', 'indicator', 'category', 'check', 'second_source_id', 'second_value', 'difference_pct', 'result', 'checked_by', 'checked_on', 'note'].join(',') + '\n' + checks.map((c) => c.map(quote).join(',')).join('\n') + '\n');
 console.warn('fit', f, 'leave-one-out mean abs error', loo.toFixed(4), 'facts', facts.length);
+await save();

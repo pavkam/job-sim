@@ -37,7 +37,7 @@ export const ecuador = countryModel({
     deathsOfWorkingAge: estimatedBy(method.workingAgeDeathsFromAdultMortality),
     suicides: by.population.suicides.of(7.56, 2021),
     beliefs: by.population.beliefs.of(
-      { christian: 0.886, unaffiliated: 0.082, other: 0.023 },
+      { other: 0.023, christian: 0.886, unaffiliated: 0.082 },
       2023,
       {
         at: 'The World Factbook, edition of January 2026, south-america/ec, People and Society: Religions',
@@ -104,7 +104,7 @@ export const ecuador = countryModel({
     ageWithoutCitizenship: estimatedBy(method.noncitizenAge),
     lowestPay: estimatedBy(method.minimumToMiddle),
     workplaces: by.work.workplaces.iloWorkplaceSize.of(
-      { small: 0.758, middle: 0.04334, large: 0.1986 },
+      { large: 0.1986, middle: 0.04334, small: 0.758 },
       2025,
       {
         at: 'EMP_TEMP_SEX_ECO_EST_NB, BA:19, making, building, mines and power, and market services, 2025',
@@ -126,7 +126,7 @@ export const ecuador = countryModel({
       ),
       estimatedBy(method.occupationSplitOwn, method.detailPublishedNurses, method.detailSplitUs),
     ),
-    pay: estimatedBy(method.healthPayRelation, method.payByOccupationUsSpread),
+    pay: estimatedBy(method.payByOccupationUsSpread, method.healthPayRelation),
     byIsco: by.jobs.byIsco.of(
       {
         '1': 87_108,
@@ -227,24 +227,24 @@ export const ecuador = countryModel({
   taxation: normalTaxation.adjusted({
     brings: by.taxation.brings.oecdTaxes.of(
       {
-        income: 0,
-        social: 0.0469943,
-        profit: 0,
-        consumption: 0.0951248,
-        property: 0.00356727,
-        trade: 0.00866181,
         other: 0.0553415,
+        consumption: 0.0951248,
+        income: 0,
+        profit: 0,
+        property: 0.00356727,
+        social: 0.0469943,
+        trade: 0.00866181,
       },
       2025,
       {
         at: words(
           'OECD Global Revenue Statistics (DF_RSGLOBAL), sector S13, 2024, 21.69% of GDP; this kind is ',
           {
-            social: '22.4%',
+            other: '26.4%',
             consumption: '45.4%',
             property: '1.7%',
+            social: '22.4%',
             trade: '4.1%',
-            other: '26.4%',
             rest: '0.0%',
           },
           ' of the taxes, applied to tax_revenue',
@@ -304,57 +304,57 @@ export const ecuador = countryModel({
     sentHome: by.abroad.sentHome.of(0.0593352, 2025),
     sentAway: by.abroad.sentAway.of(0.00343034, 2025),
     exportsBilledIn: by.abroad.exportsBilledIn.of(
-      { USD: 1, EUR: 0.000001893, other: 1.666e-7 },
+      { other: 1.666e-7, EUR: 0.000001893, USD: 1 },
       2023,
       { note: 'Trade in goods. Its own money is the US dollar.' },
     ),
     importsBilledIn: by.abroad.importsBilledIn.of(
-      { USD: 0.9495, EUR: 0.04219, other: 0.008283 },
+      { other: 0.008283, EUR: 0.04219, USD: 0.9495 },
       2023,
       { note: 'Trade in goods. Its own money is the US dollar.' },
     ),
     soldAtWorldPrice: by.abroad.soldAtWorldPrice.of(
-      { fuel: 0.2273, metals: 0.0672, food: 0.481 },
+      { food: 0.481, fuel: 0.2273, metals: 0.0672 },
       2025,
     ),
     boughtAtWorldPrice: by.abroad.boughtAtWorldPrice.of(
-      { fuel: 0.2046, metals: 0.0102, food: 0.1083 },
+      { food: 0.1083, fuel: 0.2046, metals: 0.0102 },
       2025,
     ),
     countryOwnsAbroad: by.abroad.countryOwnsAbroad.imfIipKinds.of(
       {
         all: 0.6242,
-        direct: 0,
-        shares: 0.023,
         bonds: 0.05838,
+        derivatives: 0,
+        direct: 0,
         loans: 0.4676,
         reserves: 0.07518,
-        derivatives: 0,
+        shares: 0.023,
       },
       2025,
     ),
     countryOwesAbroad: by.abroad.countryOwesAbroad.of(
       {
         all: 0.7467,
-        direct: 0.1888,
-        shares: 0.0008863,
         bonds: 0.1119,
-        loans: 0.445,
         derivatives: 0,
+        direct: 0.1888,
+        loans: 0.445,
+        shares: 0.0008863,
       },
       2025,
     ),
     earns: by.abroad.earns.of(
-      { all: 0.001976, direct: 0, shares: 0, bonds: 0, loans: 0.0003739, reserves: 0.001602 },
+      { all: 0.001976, bonds: 0, direct: 0, loans: 0.0003739, reserves: 0.001602, shares: 0 },
       2025,
     ),
     pays: by.abroad.pays.of(
-      { all: 0.03055, direct: 0.006049, shares: 0, bonds: 0.005685, loans: 0.01882 },
+      { all: 0.03055, bonds: 0.005685, direct: 0.006049, loans: 0.01882, shares: 0 },
       2025,
     ),
     rateOfOtherBanks: estimatedBy(method.policyRateAbroad),
     stateDebtAbroadIn: by.abroad.stateDebtAbroadIn.of(
-      { USD: 0.9816, EUR: 0.003732, other: 0.01466 },
+      { other: 0.01466, EUR: 0.003732, USD: 0.9816 },
       2025,
       {
         note: words(
@@ -367,37 +367,34 @@ export const ecuador = countryModel({
     countryOwesAbroadIn: estimatedBy(method.currencySharesFilled),
     agreements: by.abroad.agreements.wtoRta.of(
       {
-        rta_1048: 2017,
-        rta_1096: 2021,
-        rta_1213: 2024,
         rta_127: 1988,
         rta_135: 1981,
         rta_146: 1989,
         rta_692: 2017,
         rta_775: 1983,
         rta_971: 2020,
+        rta_1048: 2017,
+        rta_1096: 2021,
+        rta_1213: 2024,
       },
       2026,
       {
         at: words(
           'Export of all agreements, sheet 1, RTA ID ',
           {
-            rta_1048: '1048,',
-            rta_1096: '1096,',
-            rta_1213: '1213,',
             rta_127: '127,',
             rta_135: '135,',
             rta_146: '146,',
             rta_692: '692,',
             rta_775: '775,',
             rta_971: '971,',
+            rta_1048: '1048,',
+            rta_1096: '1096,',
+            rta_1213: '1213,',
           },
           ' columns Current signatories, Type and Entry into Force',
         ),
         note: {
-          rta_1048: 'El Salvador - Ecuador: lower customs on some goods.',
-          rta_1096: 'United Kingdom - Colombia, Ecuador and Peru: free trade in goods.',
-          rta_1213: 'China - Ecuador: free trade in goods.',
           rta_127: 'Andean Community (CAN): a customs union.',
           rta_135: 'Latin American Integration Association (LAIA): lower customs on some goods.',
           rta_146:
@@ -405,6 +402,9 @@ export const ecuador = countryModel({
           rta_692: 'EU - Colombia, Ecuador and Peru: free trade in goods.',
           rta_775: 'Ecuador - Mexico: lower customs on some goods.',
           rta_971: 'EFTA - Ecuador: free trade in goods.',
+          rta_1048: 'El Salvador - Ecuador: lower customs on some goods.',
+          rta_1096: 'United Kingdom - Colombia, Ecuador and Peru: free trade in goods.',
+          rta_1213: 'China - Ecuador: free trade in goods.',
         },
       },
     ),
@@ -416,7 +416,10 @@ export const ecuador = countryModel({
       at: 'US Treasury TIC, table 3, column for_treas_pos, Ecuador, 2025-12: 1358 million dollars',
     }),
     ownsCompaniesIn: joined(
-      by.links.ownsCompaniesIn.imfDip.of(
+      by.links.ownsCompaniesIn.imfDip.of({ other: 207_200_000 }, 2025, {
+        at: 'IMF DIP, reported by partners, INWD_D_NETLA_FALL_ALL, counterpart ECU, sum of 70 small pairs',
+      }),
+      by.links.ownsCompaniesIn.imfDipMeasured.of(
         {
           ESP: 403_000_000,
           GTM: 335_900_000,
@@ -435,9 +438,6 @@ export const ecuador = countryModel({
           }),
         },
       ),
-      by.links.ownsCompaniesIn.imfDipCompaniesOther.of({ other: 207_200_000 }, 2025, {
-        at: 'IMF DIP, reported by partners, INWD_D_NETLA_FALL_ALL, counterpart ECU, sum of 70 small pairs',
-      }),
     ),
   },
 
@@ -552,7 +552,7 @@ export const ecuador = countryModel({
     workForThemselves: table.industries.workForThemselves.ECU,
     workers: estimatedBy(method.sectorSplitOwn),
     soldToHouseholds: estimatedBy(method.fillMedian),
-    soldAbroad: estimatedBy(method.miningExportShare, method.fillMedian),
+    soldAbroad: estimatedBy(method.fillMedian, method.miningExportShare),
     groups: estimatedBy(method.groupBySector),
     buildsFor: estimatedBy(method.constructionShareFill),
     capital: estimatedBy(method.capitalFill),
@@ -585,7 +585,7 @@ export const ecuador = countryModel({
   farms: {
     capitalPerWorker: estimatedBy(method.farmCapital),
     workers: by.farms.workers.of(
-      { employees: 0.345, employers: 0.01698, alone: 0.3503, helping: 0.2878 },
+      { alone: 0.3503, employees: 0.345, employers: 0.01698, helping: 0.2878 },
       2025,
       { at: 'EMP_TEMP_SEX_STE_ECO_NB, BA:19, ECO_AGGREGATE_AGR, 2025' },
     ),
@@ -658,8 +658,8 @@ export const ecuador = countryModel({
     livesAs: by.households.livesAs.of(
       {
         alone: 0.03998,
-        couple: 0.04417,
         couple_children: 0.4351,
+        couple: 0.04417,
         parent_alone: 0.0889,
         wider: 0.3918,
       },
@@ -669,8 +669,8 @@ export const ecuador = countryModel({
           'GED_TWAP_HHT_NB, BA:19, ',
           {
             alone: 'HHT_AGGREGATE_O,',
-            couple: 'HHT_AGGREGATE_C,',
             couple_children: 'HHT_AGGREGATE_K,',
+            couple: 'HHT_AGGREGATE_C,',
             parent_alone: 'HHT_AGGREGATE_L,',
             wider: 'HHT_AGGREGATE_E,',
           },
@@ -680,19 +680,19 @@ export const ecuador = countryModel({
     ),
     atWorkByHousehold: by.households.atWorkByHousehold.of(
       {
-        women: {
-          alone: 0.8761,
-          couple: 0.6605,
-          couple_children: 0.5832,
-          parent_alone: 0.8011,
-          wider: 0.6056,
-        },
         men: {
           alone: 0.9515,
-          couple: 0.9732,
           couple_children: 0.9719,
+          couple: 0.9732,
           parent_alone: 0.9505,
           wider: 0.9345,
+        },
+        women: {
+          alone: 0.8761,
+          couple_children: 0.5832,
+          couple: 0.6605,
+          parent_alone: 0.8011,
+          wider: 0.6056,
         },
       },
       2025,
@@ -700,16 +700,16 @@ export const ecuador = countryModel({
         at: words(
           'GED_PEPR_SEX_HHT_CHL_RT, BA:19, ',
           {
-            'women.alone': 'SEX_F, HHT_AGGREGATE_O,',
             'men.alone': 'SEX_M, HHT_AGGREGATE_O,',
-            'women.couple': 'SEX_F, HHT_AGGREGATE_C,',
-            'men.couple': 'SEX_M, HHT_AGGREGATE_C,',
-            'women.couple_children': 'SEX_F, HHT_AGGREGATE_K,',
             'men.couple_children': 'SEX_M, HHT_AGGREGATE_K,',
-            'women.parent_alone': 'SEX_F, HHT_AGGREGATE_L,',
+            'men.couple': 'SEX_M, HHT_AGGREGATE_C,',
             'men.parent_alone': 'SEX_M, HHT_AGGREGATE_L,',
-            'women.wider': 'SEX_F, HHT_AGGREGATE_E,',
             'men.wider': 'SEX_M, HHT_AGGREGATE_E,',
+            'women.alone': 'SEX_F, HHT_AGGREGATE_O,',
+            'women.couple_children': 'SEX_F, HHT_AGGREGATE_K,',
+            'women.couple': 'SEX_F, HHT_AGGREGATE_C,',
+            'women.parent_alone': 'SEX_F, HHT_AGGREGATE_L,',
+            'women.wider': 'SEX_F, HHT_AGGREGATE_E,',
           },
           ' 2025',
         ),

@@ -23,8 +23,6 @@ const list = measures(
   'share',
   from.eurostatHbs,
   words('Eurostat hbs_str_t223, {year}, fifth ', {
-    'd1.eat_out d2.eat_out':
-      "1 of equivalised income: COICOP groups of the kind, per mille of the fifth's spending (CP111)",
     'd1.travel d2.travel':
       "1 of equivalised income: COICOP groups of the kind, per mille of the fifth's spending (CP096 + CP112 + CP073)",
     'd1.leisure d2.leisure':
@@ -43,10 +41,10 @@ const list = measures(
       "1 of equivalised income: COICOP groups of the kind, per mille of the fifth's spending (CP051 + CP052 + CP053 + CP071 + CP082 + CP091 + CP092 + CP123)",
     'd1.other d2.other':
       "1 of equivalised income: COICOP groups of the kind, per mille of the fifth's spending (the rest)",
+    'd1.eat_out d2.eat_out':
+      "1 of equivalised income: COICOP groups of the kind, per mille of the fifth's spending (CP111)",
     'd3.food_home d4.food_home':
       "2 of equivalised income: COICOP groups of the kind, per mille of the fifth's spending (CP011 + CP012)",
-    'd3.eat_out d4.eat_out':
-      "2 of equivalised income: COICOP groups of the kind, per mille of the fifth's spending (CP111)",
     'd3.travel d4.travel':
       "2 of equivalised income: COICOP groups of the kind, per mille of the fifth's spending (CP096 + CP112 + CP073)",
     'd3.leisure d4.leisure':
@@ -65,10 +63,10 @@ const list = measures(
       "2 of equivalised income: COICOP groups of the kind, per mille of the fifth's spending (CP051 + CP052 + CP053 + CP071 + CP082 + CP091 + CP092 + CP123)",
     'd3.other d4.other':
       "2 of equivalised income: COICOP groups of the kind, per mille of the fifth's spending (the rest)",
+    'd3.eat_out d4.eat_out':
+      "2 of equivalised income: COICOP groups of the kind, per mille of the fifth's spending (CP111)",
     'd5.food_home d6.food_home':
       "3 of equivalised income: COICOP groups of the kind, per mille of the fifth's spending (CP011 + CP012)",
-    'd5.eat_out d6.eat_out':
-      "3 of equivalised income: COICOP groups of the kind, per mille of the fifth's spending (CP111)",
     'd5.travel d6.travel':
       "3 of equivalised income: COICOP groups of the kind, per mille of the fifth's spending (CP096 + CP112 + CP073)",
     'd5.leisure d6.leisure':
@@ -87,10 +85,10 @@ const list = measures(
       "3 of equivalised income: COICOP groups of the kind, per mille of the fifth's spending (CP051 + CP052 + CP053 + CP071 + CP082 + CP091 + CP092 + CP123)",
     'd5.other d6.other':
       "3 of equivalised income: COICOP groups of the kind, per mille of the fifth's spending (the rest)",
+    'd5.eat_out d6.eat_out':
+      "3 of equivalised income: COICOP groups of the kind, per mille of the fifth's spending (CP111)",
     'd7.food_home d8.food_home':
       "4 of equivalised income: COICOP groups of the kind, per mille of the fifth's spending (CP011 + CP012)",
-    'd7.eat_out d8.eat_out':
-      "4 of equivalised income: COICOP groups of the kind, per mille of the fifth's spending (CP111)",
     'd7.travel d8.travel':
       "4 of equivalised income: COICOP groups of the kind, per mille of the fifth's spending (CP096 + CP112 + CP073)",
     'd7.leisure d8.leisure':
@@ -109,10 +107,10 @@ const list = measures(
       "4 of equivalised income: COICOP groups of the kind, per mille of the fifth's spending (CP051 + CP052 + CP053 + CP071 + CP082 + CP091 + CP092 + CP123)",
     'd7.other d8.other':
       "4 of equivalised income: COICOP groups of the kind, per mille of the fifth's spending (the rest)",
+    'd7.eat_out d8.eat_out':
+      "4 of equivalised income: COICOP groups of the kind, per mille of the fifth's spending (CP111)",
     'd9.food_home d10.food_home':
       "5 of equivalised income: COICOP groups of the kind, per mille of the fifth's spending (CP011 + CP012)",
-    'd9.eat_out d10.eat_out':
-      "5 of equivalised income: COICOP groups of the kind, per mille of the fifth's spending (CP111)",
     'd9.travel d10.travel':
       "5 of equivalised income: COICOP groups of the kind, per mille of the fifth's spending (CP096 + CP112 + CP073)",
     'd9.leisure d10.leisure':
@@ -131,143 +129,14 @@ const list = measures(
       "5 of equivalised income: COICOP groups of the kind, per mille of the fifth's spending (CP051 + CP052 + CP053 + CP071 + CP082 + CP091 + CP092 + CP123)",
     'd9.other d10.other':
       "5 of equivalised income: COICOP groups of the kind, per mille of the fifth's spending (the rest)",
+    'd9.eat_out d10.eat_out':
+      "5 of equivalised income: COICOP groups of the kind, per mille of the fifth's spending (CP111)",
     rest: "1 of equivalised income: COICOP groups of the kind, per mille of the fifth's spending (CP011 + CP012)",
   }),
   { error: noneKnown, note: note.spendingShareByBand, method: method.spendingShareByBand },
 );
 
 export const spending = {
-  USA: measured(
-    share(
-      grid(SPENDINGS)({
-        d1: [0.002, 0.115, 0.021, 0.005, 0.237, 0.051, 0.023, 0.1, 0.079, 0.317, 0.049],
-        d2: [0.002, 0.115, 0.021, 0.005, 0.237, 0.051, 0.023, 0.1, 0.079, 0.317, 0.049],
-        d3: [0.004, 0.104, 0.024, 0.008, 0.212, 0.049, 0.026, 0.09, 0.087, 0.343, 0.054],
-        d4: [0.004, 0.104, 0.024, 0.008, 0.212, 0.049, 0.026, 0.09, 0.087, 0.343, 0.054],
-        d5: [0.005, 0.1, 0.027, 0.01, 0.196, 0.041, 0.03, 0.09, 0.119, 0.327, 0.056],
-        d6: [0.005, 0.1, 0.027, 0.01, 0.196, 0.041, 0.03, 0.09, 0.119, 0.327, 0.056],
-        d7: [0.011, 0.094, 0.031, 0.013, 0.182, 0.036, 0.024, 0.093, 0.132, 0.321, 0.063],
-        d8: [0.011, 0.094, 0.031, 0.013, 0.182, 0.036, 0.024, 0.093, 0.132, 0.321, 0.063],
-        d9: [0.012, 0.078, 0.06, 0.023, 0.165, 0.028, 0.03, 0.086, 0.145, 0.307, 0.066],
-        d10: [0.012, 0.078, 0.06, 0.023, 0.165, 0.028, 0.03, 0.086, 0.145, 0.307, 0.066],
-      }),
-    ),
-    from.blsApiCe.at(
-      words(
-        'BLS CE 2023 annual means, series ',
-        {
-          'd1.eat_out d2.eat_out':
-            'CXU<item>LB0102M (fifth 1 of income before taxes): food away from home,',
-          'd1.travel d2.travel':
-            'CXU<item>LB0102M (fifth 1 of income before taxes): other lodging + public and other transportation,',
-          'd1.leisure d2.leisure':
-            'CXU<item>LB0102M (fifth 1 of income before taxes): fees and admissions,',
-          'd1.care d2.care':
-            'CXU<item>LB0102M (fifth 1 of income before taxes): household operations - other household expenses,',
-          'd1.rent d2.rent':
-            'CXU<item>LB0102M (fifth 1 of income before taxes): owned dwellings + rented dwellings - maintenance and repair services of owned homes - maintenance and repair commodities of owned homes,',
-          'd1.energy d2.energy':
-            'CXU<item>LB0102M (fifth 1 of income before taxes): natural gas + electricity + fuel oil and other fuels,',
-          'd1.home_repair d2.home_repair':
-            'CXU<item>LB0102M (fifth 1 of income before taxes): maintenance and repair services of owned homes + maintenance and repair commodities of owned homes,',
-          'd1.goods_everyday d2.goods_everyday':
-            'CXU<item>LB0102M (fifth 1 of income before taxes): apparel and services + housekeeping supplies + alcoholic beverages + tobacco + reading + drugs + medical supplies + pets, toys, hobbies and playground equipment,',
-          'd1.goods_durable d2.goods_durable':
-            'CXU<item>LB0102M (fifth 1 of income before taxes): vehicle purchases (net outlay) + household furnishings and equipment,',
-          'd1.other d2.other': 'CXU<item>LB0102M (fifth 1 of income before taxes): the rest,',
-          'd3.food_home d4.food_home':
-            'CXU<item>LB0103M (fifth 2 of income before taxes): food at home,',
-          'd3.eat_out d4.eat_out':
-            'CXU<item>LB0103M (fifth 2 of income before taxes): food away from home,',
-          'd3.travel d4.travel':
-            'CXU<item>LB0103M (fifth 2 of income before taxes): other lodging + public and other transportation,',
-          'd3.leisure d4.leisure':
-            'CXU<item>LB0103M (fifth 2 of income before taxes): fees and admissions,',
-          'd3.care d4.care':
-            'CXU<item>LB0103M (fifth 2 of income before taxes): household operations - other household expenses,',
-          'd3.rent d4.rent':
-            'CXU<item>LB0103M (fifth 2 of income before taxes): owned dwellings + rented dwellings - maintenance and repair services of owned homes - maintenance and repair commodities of owned homes,',
-          'd3.energy d4.energy':
-            'CXU<item>LB0103M (fifth 2 of income before taxes): natural gas + electricity + fuel oil and other fuels,',
-          'd3.home_repair d4.home_repair':
-            'CXU<item>LB0103M (fifth 2 of income before taxes): maintenance and repair services of owned homes + maintenance and repair commodities of owned homes,',
-          'd3.goods_everyday d4.goods_everyday':
-            'CXU<item>LB0103M (fifth 2 of income before taxes): apparel and services + housekeeping supplies + alcoholic beverages + tobacco + reading + drugs + medical supplies + pets, toys, hobbies and playground equipment,',
-          'd3.goods_durable d4.goods_durable':
-            'CXU<item>LB0103M (fifth 2 of income before taxes): vehicle purchases (net outlay) + household furnishings and equipment,',
-          'd3.other d4.other': 'CXU<item>LB0103M (fifth 2 of income before taxes): the rest,',
-          'd5.food_home d6.food_home':
-            'CXU<item>LB0104M (fifth 3 of income before taxes): food at home,',
-          'd5.eat_out d6.eat_out':
-            'CXU<item>LB0104M (fifth 3 of income before taxes): food away from home,',
-          'd5.travel d6.travel':
-            'CXU<item>LB0104M (fifth 3 of income before taxes): other lodging + public and other transportation,',
-          'd5.leisure d6.leisure':
-            'CXU<item>LB0104M (fifth 3 of income before taxes): fees and admissions,',
-          'd5.care d6.care':
-            'CXU<item>LB0104M (fifth 3 of income before taxes): household operations - other household expenses,',
-          'd5.rent d6.rent':
-            'CXU<item>LB0104M (fifth 3 of income before taxes): owned dwellings + rented dwellings - maintenance and repair services of owned homes - maintenance and repair commodities of owned homes,',
-          'd5.energy d6.energy':
-            'CXU<item>LB0104M (fifth 3 of income before taxes): natural gas + electricity + fuel oil and other fuels,',
-          'd5.home_repair d6.home_repair':
-            'CXU<item>LB0104M (fifth 3 of income before taxes): maintenance and repair services of owned homes + maintenance and repair commodities of owned homes,',
-          'd5.goods_everyday d6.goods_everyday':
-            'CXU<item>LB0104M (fifth 3 of income before taxes): apparel and services + housekeeping supplies + alcoholic beverages + tobacco + reading + drugs + medical supplies + pets, toys, hobbies and playground equipment,',
-          'd5.goods_durable d6.goods_durable':
-            'CXU<item>LB0104M (fifth 3 of income before taxes): vehicle purchases (net outlay) + household furnishings and equipment,',
-          'd5.other d6.other': 'CXU<item>LB0104M (fifth 3 of income before taxes): the rest,',
-          'd7.food_home d8.food_home':
-            'CXU<item>LB0105M (fifth 4 of income before taxes): food at home,',
-          'd7.eat_out d8.eat_out':
-            'CXU<item>LB0105M (fifth 4 of income before taxes): food away from home,',
-          'd7.travel d8.travel':
-            'CXU<item>LB0105M (fifth 4 of income before taxes): other lodging + public and other transportation,',
-          'd7.leisure d8.leisure':
-            'CXU<item>LB0105M (fifth 4 of income before taxes): fees and admissions,',
-          'd7.care d8.care':
-            'CXU<item>LB0105M (fifth 4 of income before taxes): household operations - other household expenses,',
-          'd7.rent d8.rent':
-            'CXU<item>LB0105M (fifth 4 of income before taxes): owned dwellings + rented dwellings - maintenance and repair services of owned homes - maintenance and repair commodities of owned homes,',
-          'd7.energy d8.energy':
-            'CXU<item>LB0105M (fifth 4 of income before taxes): natural gas + electricity + fuel oil and other fuels,',
-          'd7.home_repair d8.home_repair':
-            'CXU<item>LB0105M (fifth 4 of income before taxes): maintenance and repair services of owned homes + maintenance and repair commodities of owned homes,',
-          'd7.goods_everyday d8.goods_everyday':
-            'CXU<item>LB0105M (fifth 4 of income before taxes): apparel and services + housekeeping supplies + alcoholic beverages + tobacco + reading + drugs + medical supplies + pets, toys, hobbies and playground equipment,',
-          'd7.goods_durable d8.goods_durable':
-            'CXU<item>LB0105M (fifth 4 of income before taxes): vehicle purchases (net outlay) + household furnishings and equipment,',
-          'd7.other d8.other': 'CXU<item>LB0105M (fifth 4 of income before taxes): the rest,',
-          'd9.food_home d10.food_home':
-            'CXU<item>LB0106M (fifth 5 of income before taxes): food at home,',
-          'd9.eat_out d10.eat_out':
-            'CXU<item>LB0106M (fifth 5 of income before taxes): food away from home,',
-          'd9.travel d10.travel':
-            'CXU<item>LB0106M (fifth 5 of income before taxes): other lodging + public and other transportation,',
-          'd9.leisure d10.leisure':
-            'CXU<item>LB0106M (fifth 5 of income before taxes): fees and admissions,',
-          'd9.care d10.care':
-            'CXU<item>LB0106M (fifth 5 of income before taxes): household operations - other household expenses,',
-          'd9.rent d10.rent':
-            'CXU<item>LB0106M (fifth 5 of income before taxes): owned dwellings + rented dwellings - maintenance and repair services of owned homes - maintenance and repair commodities of owned homes,',
-          'd9.energy d10.energy':
-            'CXU<item>LB0106M (fifth 5 of income before taxes): natural gas + electricity + fuel oil and other fuels,',
-          'd9.home_repair d10.home_repair':
-            'CXU<item>LB0106M (fifth 5 of income before taxes): maintenance and repair services of owned homes + maintenance and repair commodities of owned homes,',
-          'd9.goods_everyday d10.goods_everyday':
-            'CXU<item>LB0106M (fifth 5 of income before taxes): apparel and services + housekeeping supplies + alcoholic beverages + tobacco + reading + drugs + medical supplies + pets, toys, hobbies and playground equipment,',
-          'd9.goods_durable d10.goods_durable':
-            'CXU<item>LB0106M (fifth 5 of income before taxes): vehicle purchases (net outlay) + household furnishings and equipment,',
-          'd9.other d10.other': 'CXU<item>LB0106M (fifth 5 of income before taxes): the rest,',
-          rest: 'CXU<item>LB0102M (fifth 1 of income before taxes): food at home,',
-        },
-        ' over average annual expenditures less personal insurance, pensions and cash contributions',
-      ),
-      2023,
-      note.spendingShareByBand,
-    ),
-    method.spendingShareByBand,
-  ),
   AUT: list.of(
     grid(SPENDINGS)({
       d1: [0.007, 0.141, 0.049, 0.02, 0.195, 0.055, 0.01, 0.131, 0.089, 0.25, 0.053],
@@ -527,7 +396,6 @@ export const spending = {
       words(
         'Japan Statistical Yearbook 2025, table 22-2 (Family Income and Expenditure Survey, two-or-more-person households, 2023), yearly income fifth ',
         {
-          'd1.eat_out d2.eat_out': 'I: meals outside the home,',
           'd1.travel d2.travel':
             'I: transportation and communication less private transport and communication (fares),',
           'd1.leisure d2.leisure':
@@ -539,8 +407,8 @@ export const spending = {
             'I: clothing and footwear, medicines, and culture and recreation less recreational services (this includes TVs, computers, toys and books),',
           'd1.goods_durable d2.goods_durable':
             'I: furniture and household utensils (cars are not shown apart from their running costs and stay in the rest),',
+          'd1.eat_out d2.eat_out': 'I: meals outside the home,',
           'd3.food_home d4.food_home': 'II: food less meals outside the home,',
-          'd3.eat_out d4.eat_out': 'II: meals outside the home,',
           'd3.travel d4.travel':
             'II: transportation and communication less private transport and communication (fares),',
           'd3.leisure d4.leisure':
@@ -552,8 +420,8 @@ export const spending = {
             'II: clothing and footwear, medicines, and culture and recreation less recreational services (this includes TVs, computers, toys and books),',
           'd3.goods_durable d4.goods_durable':
             'II: furniture and household utensils (cars are not shown apart from their running costs and stay in the rest),',
+          'd3.eat_out d4.eat_out': 'II: meals outside the home,',
           'd5.food_home d6.food_home': 'III: food less meals outside the home,',
-          'd5.eat_out d6.eat_out': 'III: meals outside the home,',
           'd5.travel d6.travel':
             'III: transportation and communication less private transport and communication (fares),',
           'd5.leisure d6.leisure':
@@ -565,8 +433,8 @@ export const spending = {
             'III: clothing and footwear, medicines, and culture and recreation less recreational services (this includes TVs, computers, toys and books),',
           'd5.goods_durable d6.goods_durable':
             'III: furniture and household utensils (cars are not shown apart from their running costs and stay in the rest),',
+          'd5.eat_out d6.eat_out': 'III: meals outside the home,',
           'd7.food_home d8.food_home': 'IV: food less meals outside the home,',
-          'd7.eat_out d8.eat_out': 'IV: meals outside the home,',
           'd7.travel d8.travel':
             'IV: transportation and communication less private transport and communication (fares),',
           'd7.leisure d8.leisure':
@@ -578,8 +446,8 @@ export const spending = {
             'IV: clothing and footwear, medicines, and culture and recreation less recreational services (this includes TVs, computers, toys and books),',
           'd7.goods_durable d8.goods_durable':
             'IV: furniture and household utensils (cars are not shown apart from their running costs and stay in the rest),',
+          'd7.eat_out d8.eat_out': 'IV: meals outside the home,',
           'd9.food_home d10.food_home': 'V: food less meals outside the home,',
-          'd9.eat_out d10.eat_out': 'V: meals outside the home,',
           'd9.travel d10.travel':
             'V: transportation and communication less private transport and communication (fares),',
           'd9.leisure d10.leisure':
@@ -591,6 +459,7 @@ export const spending = {
             'V: clothing and footwear, medicines, and culture and recreation less recreational services (this includes TVs, computers, toys and books),',
           'd9.goods_durable d10.goods_durable':
             'V: furniture and household utensils (cars are not shown apart from their running costs and stay in the rest),',
+          'd9.eat_out d10.eat_out': 'V: meals outside the home,',
           rest: 'I: food less meals outside the home,',
         },
         ' over consumption expenditures less money gifts and remittances',
@@ -839,6 +708,137 @@ export const spending = {
       d10: [0.004, 0.151, 0.045, 0.013, 0.145, 0.034, 0.011, 0.113, 0.201, 0.216, 0.067],
     }),
     2020,
+  ),
+  USA: measured(
+    share(
+      grid(SPENDINGS)({
+        d1: [0.002, 0.115, 0.021, 0.005, 0.237, 0.051, 0.023, 0.1, 0.079, 0.317, 0.049],
+        d2: [0.002, 0.115, 0.021, 0.005, 0.237, 0.051, 0.023, 0.1, 0.079, 0.317, 0.049],
+        d3: [0.004, 0.104, 0.024, 0.008, 0.212, 0.049, 0.026, 0.09, 0.087, 0.343, 0.054],
+        d4: [0.004, 0.104, 0.024, 0.008, 0.212, 0.049, 0.026, 0.09, 0.087, 0.343, 0.054],
+        d5: [0.005, 0.1, 0.027, 0.01, 0.196, 0.041, 0.03, 0.09, 0.119, 0.327, 0.056],
+        d6: [0.005, 0.1, 0.027, 0.01, 0.196, 0.041, 0.03, 0.09, 0.119, 0.327, 0.056],
+        d7: [0.011, 0.094, 0.031, 0.013, 0.182, 0.036, 0.024, 0.093, 0.132, 0.321, 0.063],
+        d8: [0.011, 0.094, 0.031, 0.013, 0.182, 0.036, 0.024, 0.093, 0.132, 0.321, 0.063],
+        d9: [0.012, 0.078, 0.06, 0.023, 0.165, 0.028, 0.03, 0.086, 0.145, 0.307, 0.066],
+        d10: [0.012, 0.078, 0.06, 0.023, 0.165, 0.028, 0.03, 0.086, 0.145, 0.307, 0.066],
+      }),
+    ),
+    from.blsApiCe.at(
+      words(
+        'BLS CE 2023 annual means, series ',
+        {
+          'd1.travel d2.travel':
+            'CXU<item>LB0102M (fifth 1 of income before taxes): other lodging + public and other transportation,',
+          'd1.leisure d2.leisure':
+            'CXU<item>LB0102M (fifth 1 of income before taxes): fees and admissions,',
+          'd1.care d2.care':
+            'CXU<item>LB0102M (fifth 1 of income before taxes): household operations - other household expenses,',
+          'd1.rent d2.rent':
+            'CXU<item>LB0102M (fifth 1 of income before taxes): owned dwellings + rented dwellings - maintenance and repair services of owned homes - maintenance and repair commodities of owned homes,',
+          'd1.energy d2.energy':
+            'CXU<item>LB0102M (fifth 1 of income before taxes): natural gas + electricity + fuel oil and other fuels,',
+          'd1.home_repair d2.home_repair':
+            'CXU<item>LB0102M (fifth 1 of income before taxes): maintenance and repair services of owned homes + maintenance and repair commodities of owned homes,',
+          'd1.goods_everyday d2.goods_everyday':
+            'CXU<item>LB0102M (fifth 1 of income before taxes): apparel and services + housekeeping supplies + alcoholic beverages + tobacco + reading + drugs + medical supplies + pets, toys, hobbies and playground equipment,',
+          'd1.goods_durable d2.goods_durable':
+            'CXU<item>LB0102M (fifth 1 of income before taxes): vehicle purchases (net outlay) + household furnishings and equipment,',
+          'd1.other d2.other': 'CXU<item>LB0102M (fifth 1 of income before taxes): the rest,',
+          'd1.eat_out d2.eat_out':
+            'CXU<item>LB0102M (fifth 1 of income before taxes): food away from home,',
+          'd3.food_home d4.food_home':
+            'CXU<item>LB0103M (fifth 2 of income before taxes): food at home,',
+          'd3.travel d4.travel':
+            'CXU<item>LB0103M (fifth 2 of income before taxes): other lodging + public and other transportation,',
+          'd3.leisure d4.leisure':
+            'CXU<item>LB0103M (fifth 2 of income before taxes): fees and admissions,',
+          'd3.care d4.care':
+            'CXU<item>LB0103M (fifth 2 of income before taxes): household operations - other household expenses,',
+          'd3.rent d4.rent':
+            'CXU<item>LB0103M (fifth 2 of income before taxes): owned dwellings + rented dwellings - maintenance and repair services of owned homes - maintenance and repair commodities of owned homes,',
+          'd3.energy d4.energy':
+            'CXU<item>LB0103M (fifth 2 of income before taxes): natural gas + electricity + fuel oil and other fuels,',
+          'd3.home_repair d4.home_repair':
+            'CXU<item>LB0103M (fifth 2 of income before taxes): maintenance and repair services of owned homes + maintenance and repair commodities of owned homes,',
+          'd3.goods_everyday d4.goods_everyday':
+            'CXU<item>LB0103M (fifth 2 of income before taxes): apparel and services + housekeeping supplies + alcoholic beverages + tobacco + reading + drugs + medical supplies + pets, toys, hobbies and playground equipment,',
+          'd3.goods_durable d4.goods_durable':
+            'CXU<item>LB0103M (fifth 2 of income before taxes): vehicle purchases (net outlay) + household furnishings and equipment,',
+          'd3.other d4.other': 'CXU<item>LB0103M (fifth 2 of income before taxes): the rest,',
+          'd3.eat_out d4.eat_out':
+            'CXU<item>LB0103M (fifth 2 of income before taxes): food away from home,',
+          'd5.food_home d6.food_home':
+            'CXU<item>LB0104M (fifth 3 of income before taxes): food at home,',
+          'd5.travel d6.travel':
+            'CXU<item>LB0104M (fifth 3 of income before taxes): other lodging + public and other transportation,',
+          'd5.leisure d6.leisure':
+            'CXU<item>LB0104M (fifth 3 of income before taxes): fees and admissions,',
+          'd5.care d6.care':
+            'CXU<item>LB0104M (fifth 3 of income before taxes): household operations - other household expenses,',
+          'd5.rent d6.rent':
+            'CXU<item>LB0104M (fifth 3 of income before taxes): owned dwellings + rented dwellings - maintenance and repair services of owned homes - maintenance and repair commodities of owned homes,',
+          'd5.energy d6.energy':
+            'CXU<item>LB0104M (fifth 3 of income before taxes): natural gas + electricity + fuel oil and other fuels,',
+          'd5.home_repair d6.home_repair':
+            'CXU<item>LB0104M (fifth 3 of income before taxes): maintenance and repair services of owned homes + maintenance and repair commodities of owned homes,',
+          'd5.goods_everyday d6.goods_everyday':
+            'CXU<item>LB0104M (fifth 3 of income before taxes): apparel and services + housekeeping supplies + alcoholic beverages + tobacco + reading + drugs + medical supplies + pets, toys, hobbies and playground equipment,',
+          'd5.goods_durable d6.goods_durable':
+            'CXU<item>LB0104M (fifth 3 of income before taxes): vehicle purchases (net outlay) + household furnishings and equipment,',
+          'd5.other d6.other': 'CXU<item>LB0104M (fifth 3 of income before taxes): the rest,',
+          'd5.eat_out d6.eat_out':
+            'CXU<item>LB0104M (fifth 3 of income before taxes): food away from home,',
+          'd7.food_home d8.food_home':
+            'CXU<item>LB0105M (fifth 4 of income before taxes): food at home,',
+          'd7.travel d8.travel':
+            'CXU<item>LB0105M (fifth 4 of income before taxes): other lodging + public and other transportation,',
+          'd7.leisure d8.leisure':
+            'CXU<item>LB0105M (fifth 4 of income before taxes): fees and admissions,',
+          'd7.care d8.care':
+            'CXU<item>LB0105M (fifth 4 of income before taxes): household operations - other household expenses,',
+          'd7.rent d8.rent':
+            'CXU<item>LB0105M (fifth 4 of income before taxes): owned dwellings + rented dwellings - maintenance and repair services of owned homes - maintenance and repair commodities of owned homes,',
+          'd7.energy d8.energy':
+            'CXU<item>LB0105M (fifth 4 of income before taxes): natural gas + electricity + fuel oil and other fuels,',
+          'd7.home_repair d8.home_repair':
+            'CXU<item>LB0105M (fifth 4 of income before taxes): maintenance and repair services of owned homes + maintenance and repair commodities of owned homes,',
+          'd7.goods_everyday d8.goods_everyday':
+            'CXU<item>LB0105M (fifth 4 of income before taxes): apparel and services + housekeeping supplies + alcoholic beverages + tobacco + reading + drugs + medical supplies + pets, toys, hobbies and playground equipment,',
+          'd7.goods_durable d8.goods_durable':
+            'CXU<item>LB0105M (fifth 4 of income before taxes): vehicle purchases (net outlay) + household furnishings and equipment,',
+          'd7.other d8.other': 'CXU<item>LB0105M (fifth 4 of income before taxes): the rest,',
+          'd7.eat_out d8.eat_out':
+            'CXU<item>LB0105M (fifth 4 of income before taxes): food away from home,',
+          'd9.food_home d10.food_home':
+            'CXU<item>LB0106M (fifth 5 of income before taxes): food at home,',
+          'd9.travel d10.travel':
+            'CXU<item>LB0106M (fifth 5 of income before taxes): other lodging + public and other transportation,',
+          'd9.leisure d10.leisure':
+            'CXU<item>LB0106M (fifth 5 of income before taxes): fees and admissions,',
+          'd9.care d10.care':
+            'CXU<item>LB0106M (fifth 5 of income before taxes): household operations - other household expenses,',
+          'd9.rent d10.rent':
+            'CXU<item>LB0106M (fifth 5 of income before taxes): owned dwellings + rented dwellings - maintenance and repair services of owned homes - maintenance and repair commodities of owned homes,',
+          'd9.energy d10.energy':
+            'CXU<item>LB0106M (fifth 5 of income before taxes): natural gas + electricity + fuel oil and other fuels,',
+          'd9.home_repair d10.home_repair':
+            'CXU<item>LB0106M (fifth 5 of income before taxes): maintenance and repair services of owned homes + maintenance and repair commodities of owned homes,',
+          'd9.goods_everyday d10.goods_everyday':
+            'CXU<item>LB0106M (fifth 5 of income before taxes): apparel and services + housekeeping supplies + alcoholic beverages + tobacco + reading + drugs + medical supplies + pets, toys, hobbies and playground equipment,',
+          'd9.goods_durable d10.goods_durable':
+            'CXU<item>LB0106M (fifth 5 of income before taxes): vehicle purchases (net outlay) + household furnishings and equipment,',
+          'd9.other d10.other': 'CXU<item>LB0106M (fifth 5 of income before taxes): the rest,',
+          'd9.eat_out d10.eat_out':
+            'CXU<item>LB0106M (fifth 5 of income before taxes): food away from home,',
+          rest: 'CXU<item>LB0102M (fifth 1 of income before taxes): food at home,',
+        },
+        ' over average annual expenditures less personal insurance, pensions and cash contributions',
+      ),
+      2023,
+      note.spendingShareByBand,
+    ),
+    method.spendingShareByBand,
   ),
   XKX: list.of(
     grid(SPENDINGS)({

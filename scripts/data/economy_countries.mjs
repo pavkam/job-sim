@@ -5,7 +5,7 @@
 // Run: node scripts/data/economy_countries.mjs   (needs pdftotext for the PDFs)
 // Downloads are data: they are parsed, never executed.
 import { execFileSync } from 'node:child_process';
-import { readFileSync, writeFileSync } from 'node:fs';
+import { readFileSync, save, writeFileSync } from './lib/tables.mjs';
 
 const RAW = 'data/raw/countries';
 const READ = '2026-12-29';
@@ -241,3 +241,4 @@ const keys = ['iso3', 'indicator', 'category', 'value', 'unit', 'year', 'source'
 const out = [columns.join(','), ...rows.map(r => keys.map(k => cell(r[k])).join(','))].join('\n') + '\n';
 writeFileSync('data/facts/economy_countries.csv', out);
 console.log(`${rows.length} facts, read ${READ}`);
+await save();

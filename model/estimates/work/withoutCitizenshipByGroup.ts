@@ -8,17 +8,17 @@ import * as note from '../../notes';
 import * as from from '../../sources';
 import type { ByCountry } from '../../kit/estimate';
 
-const listIlostatNoncitizen = guesses(
-  'share',
-  from.ilostatNoncitizen,
-  'ILOSTAT EMP_TEMP_SEX_OCU_CCT_NB_A, {year}, survey BA:453, ISCO-08 major groups weighted by EMP_TEMP_SEX_OC2_NB_A {year}',
-  { error: noneKnown, note: note.noncitizenShareByGroup2, method: method.migrantsByGroup },
-);
 const listOurFill = guesses(
   'share',
   from.ourFill,
   'UN migrant stock 0.3% of the population (SM.POP.TOTL.ZS 2024) x 0.47, the median ratio of workers to population in 25 countries (Lower-middle income); groups in the pattern of 6 countries: Asia and the Pacific, Lower-middle income',
   { error: noneKnown, note: note.noncitizenShareByGroup, method: method.migrantsFill },
+);
+const listIlostatNoncitizen = guesses(
+  'share',
+  from.ilostatNoncitizen,
+  'ILOSTAT EMP_TEMP_SEX_OCU_CCT_NB_A, {year}, survey BB:16199, ISCO-08 major groups weighted by EMP_TEMP_SEX_OC2_NB_A 2025',
+  { error: noneKnown, note: note.noncitizenShareByGroup2, method: method.migrantsByGroup },
 );
 const listEurostatPermits = guesses(
   'share',
@@ -33,10 +33,6 @@ const asiaAndThePacificLowerMiddleIncome = listOurFill.of(
 );
 
 export const withoutCitizenshipByGroup = {
-  USA: listIlostatNoncitizen.of(
-    row(GROUPS)([0.2366, 0.1591, 0.1786, 0.1144, 0.0696, 0.0493, 0.0644, 0.0557]),
-    2025,
-  ),
   AFG: listOurFill.of(
     row(GROUPS)([0.0003, 0.0008, 0.0006, 0.0008, 0.0007, 0.0005, 0.0007, 0.0006]),
     2025,
@@ -47,9 +43,6 @@ export const withoutCitizenshipByGroup = {
   AGO: listIlostatNoncitizen.of(
     row(GROUPS)([0.0046, 0.0316, 0.0248, 0.0208, 0.015, 0.0789, 0.0157, 0.0818]),
     2019,
-    {
-      at: 'ILOSTAT EMP_TEMP_SEX_OCU_CCT_NB_A, 2019, survey BB:16199, ISCO-08 major groups weighted by EMP_TEMP_SEX_OC2_NB_A 2025',
-    },
   ),
   ALB: listIlostatNoncitizen.of(
     row(GROUPS)([0.0013, 0.0044, 0.0047, 0.0067, 0.0046, 0.0144, 0.0034, 0.0034]),
@@ -1189,6 +1182,13 @@ export const withoutCitizenshipByGroup = {
     2025,
     {
       at: 'UN migrant stock 4.7% of the population (SM.POP.TOTL.ZS 2024) x 0.72, the median ratio of workers to population in 38 countries (High income); groups in the pattern of 7 countries: Americas, High income',
+    },
+  ),
+  USA: listIlostatNoncitizen.of(
+    row(GROUPS)([0.2366, 0.1591, 0.1786, 0.1144, 0.0696, 0.0493, 0.0644, 0.0557]),
+    2025,
+    {
+      at: 'ILOSTAT EMP_TEMP_SEX_OCU_CCT_NB_A, 2025, survey BA:453, ISCO-08 major groups weighted by EMP_TEMP_SEX_OC2_NB_A 2025',
     },
   ),
   UZB: listOurFill.of(

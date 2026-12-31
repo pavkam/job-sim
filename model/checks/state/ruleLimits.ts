@@ -13,13 +13,13 @@ export const ruleLimits: readonly Check[] = [
     .of({
       'ATG DMA GRD KNA LCA VCT': 'union.debt',
       'AUT BEL BGR CYP CZE DNK ESP EST FIN FRA GRC HRV HUN IRL ITA LTU LUX LVA MLT NLD POL PRT SVK SVN':
-        'union.debt_fall union.debt_fall_high union.deficit_cut',
+        'union.debt_fall_high union.debt_fall union.deficit_cut',
       'CAF CMR COG GAB GNQ IND TCD': every(2),
-      DEU: 'national.structural_deficit_regions union.debt_fall union.debt_fall_high union.deficit_cut',
+      DEU: 'national.structural_deficit_regions union.debt_fall_high union.debt_fall union.deficit_cut',
       KEN: 'national.debt',
       NGA: 'national.deficit',
-      ROU: 'national.freeze_pay national.freeze_social national.structural_deficit union.debt_fall union.debt_fall_high union.deficit_cut',
-      SWE: 'national.debt national.structural_deficit union.debt_fall union.debt_fall_high union.deficit_cut',
+      ROU: 'national.freeze_pay national.freeze_social national.structural_deficit union.debt_fall_high union.debt_fall union.deficit_cut',
+      SWE: 'national.debt national.structural_deficit union.debt_fall_high union.debt_fall union.deficit_cut',
     }),
   check(
     'second_source',

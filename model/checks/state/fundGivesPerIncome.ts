@@ -8,7 +8,7 @@ export const fundGivesPerIncome: readonly Check[] = [
     'researcher-3',
     '2026-12-30',
     'Read once, by one person.',
-  ).of({ 'NOR AZE GUY': 'whole' }),
+  ).of({ 'AZE GUY NOR': 'whole' }),
   check(
     'second_source',
     'differs_explained',

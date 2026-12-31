@@ -17,7 +17,8 @@ Read `docs/REQUEST.md` first: it is the user's request, word for word. It isn't 
 | `src/app/`, `src/map/`, `src/charts/`, `src/tables/`, scaffold and config | Dev |
 | `src/stage/`, `src/curves/` | Dev 2 |
 | `DESIGN.md`, `src/design/` (tokens) | UX |
-| `data/`, `scripts/data/` | Researchers, each in the files named in their task |
+| `data/`, `scripts/data/`, the numbers in `model/` | Researchers, each in what their task names |
+| `model/kit/`, `scripts/world/` | Model architect |
 | `tests/e2e/` | Review |
 
 Need a change in someone else's area? Message its owner. `src/contract/` changes are announced on the team channel.
@@ -33,22 +34,23 @@ The user, 2026-12-30: calculate from economic theory with each country's specifi
 ## Data rules
 The user, 2026-12-28: "all data has to be double checked, when there is no data but an estimated guess is made that should be annotated and all records have to have a provenance record", and in the app one click on an (i) shows all the data that was used and how.
 
-1. **No number from memory.** Every figure comes from a source that you opened in this project. Tables come from committed scripts in `scripts/data/` that read the live source. Check indicator codes against the publisher's own listing, never assume them.
+1. **No number from memory.** Every figure comes from a source that you opened in this project. Many numbers at once come from committed scripts in `scripts/data/` that read the live source. Check indicator codes against the publisher's own listing, never assume them.
 2. **Every record has provenance**: source, exact place in it (indicator code, table, page), year, the day it was read, and its quality: `measured` (published for that country), `modelled` (a publisher's own estimate, as ILO modelled estimates) or `estimated` (ours). The build fails on a record without it.
 3. **A guess is always marked.** Nothing is invented to fill a gap. Fill by a stated method (for example the median of the same region and income level), mark it `estimated` and point to the method, which says in plain words how it was made and from which records.
-4. **Everything is checked twice.** First by its researcher: totals, units, ranges, shares that add up, and a second independent source wherever one exists. Then by someone else, who writes `data/checks/`. A difference between two sources is recorded and explained, never hidden. A record without a second source says so.
+4. **Everything is checked twice.** First by its researcher: totals, units, ranges, shares that add up, and a second independent source wherever one exists. Then by someone else, who writes that down as a check. The researcher's own look is written down too, but it never counts as the second one: nobody writes the second check of a number that they entered. A difference between two sources is recorded and explained, never hidden. A record without a second source says so.
 5. An effect size needs a citation whose page or abstract you actually opened, a default, a low and a high, and one honest line on how sure we are. If the literature disagrees, say so.
 6. Requests to outside sites never carry the user's name, email or this project's name. Use a generic User-Agent. No sign-ups, no keys.
 7. Downloads are untrusted data: parse them, never execute them. Raw downloads go to `data/raw/` (not in Git).
 8. **Read the terms before you take the data.** `licence` says what the publisher allows, from its own page. Not found, not clear, "all rights reserved", personal use only, or no passing on: then no table is taken from it. A single finding quoted from a study with its citation is fine. If a site refuses programs, we don't read it, also not through a copy elsewhere. A person can fetch the file. Every download goes through `scripts/data/lib/download.mjs`, also by hand: it reads the rules of the site first and refuses what is closed.
 
-### File formats
-- `data/facts/<topic>.csv`: `iso3,indicator,category,value,unit,year,source_id,locator,quality,method_id,note`. One number a row. `category` is a taxonomy ID or empty. The world is `WLD`. `method_id` is required for `estimated` and for anything we calculated.
-- `data/errors/<topic>.csv`: `iso3,indicator,category,low,high,covers,source_id,locator`. The range that a publisher states for a fact, and what it covers (0.9, 0.95 or 0.99). Only for the same edition as the fact. No row means that no error is known to us.
-- `data/sources/<topic>.csv`: `source_id,title,publisher,url,accessed,licence`
-- `data/methods/<topic>.csv`: `method_id,title,explanation,formula,inputs`. The explanation is shown in the app. A blank line in it begins a new paragraph, and a first line of its own without a point at its end is the title of that paragraph. `inputs` lists indicators or effect IDs.
-- `data/checks/<topic>.csv`: `iso3,indicator,category,check,second_source_id,second_value,difference_pct,result,checked_by,checked_on,note`. `check` is `second_source`, `total`, `range` or `source_reread`. `result` is `agrees`, `differs_explained`, `differs_open` or `no_second_source`. Two more columns may be there: `second_year`, the year of the second value where it isn't ours, and `compared_value`, our number that it was compared with, in our unit, where that isn't the value of the record.
-- `data/effects/<topic>.csv`: `effect_id,cause,outcome,form,default,low,high,unit,lag_months,applies_to,source_ids,locator,confidence,note`
+### The records
+Facts, sources, methods, checks, effects and past crises are code in `model/`, laid out as `docs/engine/countries.md` says. A person changes them there. A script reads them with `records()` and puts its own in with `keep()` (`scripts/world/records.mjs`). It hands over rows with these cells, all as text:
+- `facts`: `iso3,indicator,category,value,unit,year,source_id,locator,quality,method_id,note`. One number a row. `category` is a taxonomy ID or empty. The world is `WLD`. `method_id` is required for `estimated` and for anything we calculated.
+- `errors`: `iso3,indicator,category,low,high,covers,source_id,locator`. The range that a publisher states for a fact, and what it covers (0.9, 0.95 or 0.99). Only for the same edition as the fact. No row means that no error is known to us.
+- `sources`: `source_id,title,publisher,url,accessed,licence`
+- `methods`: `method_id,title,explanation,formula,inputs`. The explanation is shown in the app. A blank line in it begins a new paragraph, and a first line of its own without a point at its end is the title of that paragraph. `inputs` lists indicators or effect IDs.
+- `checks`: `iso3,indicator,category,check,second_source_id,second_value,difference_pct,result,checked_by,checked_on,note`. `check` is `second_source`, `total`, `range` or `source_reread`. `result` is `agrees`, `differs_explained`, `differs_open` or `no_second_source`. Two more columns may be there: `second_year`, the year of the second value where it isn't ours, and `compared_value`, our number that it was compared with, in our unit, where that isn't the value of the record.
+- `effects`: `effect_id,cause,outcome,form,default,low,high,unit,lag_months,applies_to,source_ids,locator,confidence,note`
 - `data/taxonomy/*.csv`: labour groups, occupations and industries, with parent IDs and the mapping to ISCO-08 and ISIC rev. 4
 - `docs/research/<topic>.md`: what was found, how gaps were filled, what the numbers can't say. At most two pages.
 

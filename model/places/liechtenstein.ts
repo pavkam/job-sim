@@ -30,7 +30,7 @@ export const liechtenstein = placeOnMap({
     }),
     deathsOfWorkingAge: estimatedBy(method.workingAgeDeathsFromAdultMortality),
     beliefs: by.population.beliefs.of(
-      { christian: 0.832, muslim: 0.059, unaffiliated: 0.07, other: 0.041 },
+      { other: 0.041, christian: 0.832, muslim: 0.059, unaffiliated: 0.07 },
       2015,
       {
         at: 'The World Factbook, edition of January 2026, europe/ls, People and Society: Religions',
@@ -106,26 +106,26 @@ export const liechtenstein = placeOnMap({
   taxation: {
     brings: by.taxation.brings.oecdTaxes.of(
       {
-        income: 0.0616225,
-        social: 0.0822419,
-        profit: 0.0561611,
-        consumption: 0.0590033,
-        property: 0.00730466,
-        trade: 0.00553501,
         other: 0.00667982,
+        consumption: 0.0590033,
+        income: 0.0616225,
+        profit: 0.0561611,
+        property: 0.00730466,
+        social: 0.0822419,
+        trade: 0.00553501,
       },
       2025,
       {
         at: words(
           'OECD Global Revenue Statistics (DF_RSGLOBAL), sector S13, 2023, 21.33% of GDP; this kind is ',
           {
-            income: '22.1%',
-            social: '29.5%',
-            profit: '20.2%',
-            consumption: '21.2%',
-            property: '2.6%',
-            trade: '2.0%',
             other: '2.4%',
+            consumption: '21.2%',
+            income: '22.1%',
+            profit: '20.2%',
+            property: '2.6%',
+            social: '29.5%',
+            trade: '2.0%',
           },
           ' of the taxes, applied to tax_revenue',
         ),

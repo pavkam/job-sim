@@ -34,7 +34,7 @@ export const turkey = countryModel({
     }),
     deathsOfWorkingAge: estimatedBy(method.workingAgeDeathsFromAdultMortality),
     suicides: by.population.suicides.of(2.69, 2021),
-    beliefs: by.population.beliefs.of({ muslim: 0.998, other: 0.002 }, 2026, {
+    beliefs: by.population.beliefs.of({ other: 0.002, muslim: 0.998 }, 2026, {
       at: 'The World Factbook, edition of January 2026, middle-east/tu, People and Society: Religions',
       note: 'The Factbook lists: Muslim 99.8% (mostly Sunni), other 0.2% (mostly Christians and Jews). We add up the groups it names into seven. The Factbook gives no year for these shares; 2026 is the year of its last edition.',
     }),
@@ -104,7 +104,7 @@ export const turkey = countryModel({
     lowestPay: by.work.lowestPay.oecdMinimumWage.of(0.472, 2025),
     agreementsCover: by.work.agreementsCover.oecdAgreements.of(0.153, 2025),
     workplaces: by.work.workplaces.oecdCompanySize.of(
-      { small: 0.3578, middle: 0.19, large: 0.4522 },
+      { large: 0.4522, middle: 0.19, small: 0.3578 },
       2024,
     ),
     payWhereTheyCameFrom: estimatedBy(method.migrantsHome),
@@ -260,12 +260,12 @@ export const turkey = countryModel({
     rateOnNewDebt: estimatedBy(method.yieldTurNewBorrowing),
     trusted: estimatedBy(method.gapMedianPeers),
     stateOwesTo: by.state.stateOwesTo.imfMfs.of(
-      { abroad: 0.2448, central_bank: 0.03819, banks: 0.5588, funds: 0.1396, others: 0.01859 },
+      { abroad: 0.2448, banks: 0.5588, central_bank: 0.03819, funds: 0.1396, others: 0.01859 },
       2025,
     ),
     invests: estimatedBy(method.fillMedian),
     stateOwesIn: by.state.stateOwesIn.wbPublicDebtCurrency.of(
-      { own: 0.58852, other: 0.41148 },
+      { other: 0.41148, own: 0.58852 },
       2026,
     ),
   },
@@ -273,26 +273,26 @@ export const turkey = countryModel({
   taxation: normalTaxation.adjusted({
     brings: by.taxation.brings.oecdTaxes.of(
       {
-        income: 0.0360698,
-        social: 0.0714594,
-        profit: 0.0210189,
-        consumption: 0.101606,
-        property: 0.00716672,
-        trade: 0.00546104,
         other: 0.00274472,
+        consumption: 0.101606,
+        income: 0.0360698,
+        profit: 0.0210189,
+        property: 0.00716672,
+        social: 0.0714594,
+        trade: 0.00546104,
       },
       2025,
       {
         at: words(
           'OECD Global Revenue Statistics (DF_RSGLOBAL), sector S13, 2024, 23.28% of GDP; this kind is ',
           {
-            income: '14.7%',
-            social: '29.1%',
-            profit: '8.6%',
-            consumption: '41.4%',
-            property: '2.9%',
-            trade: '2.2%',
             other: '1.1%',
+            consumption: '41.4%',
+            income: '14.7%',
+            profit: '8.6%',
+            property: '2.9%',
+            social: '29.1%',
+            trade: '2.2%',
           },
           ' of the taxes, applied to tax_revenue',
         ),
@@ -403,64 +403,64 @@ export const turkey = countryModel({
     sentHome: by.abroad.sentHome.of(0.000474776, 2025),
     sentAway: by.abroad.sentAway.of(0.00127085, 2025),
     exportsBilledIn: by.abroad.exportsBilledIn.of(
-      { USD: 0.462, EUR: 0.4693, own: 0.03665, other: 0.03202 },
+      { other: 0.03202, EUR: 0.4693, own: 0.03665, USD: 0.462 },
       2024,
     ),
     importsBilledIn: by.abroad.importsBilledIn.of(
-      { USD: 0.5976, EUR: 0.3096, own: 0.0694, other: 0.02349 },
+      { other: 0.02349, EUR: 0.3096, own: 0.0694, USD: 0.5976 },
       2024,
       { note: note.importsBilledIn5 },
     ),
     soldAtWorldPrice: by.abroad.soldAtWorldPrice.of(
-      { fuel: 0.0422, metals: 0.0311, food: 0.0844 },
+      { food: 0.0844, fuel: 0.0422, metals: 0.0311 },
       2025,
     ),
     boughtAtWorldPrice: by.abroad.boughtAtWorldPrice.of(
-      { fuel: 0.0739, metals: 0.0639, food: 0.0611 },
+      { food: 0.0611, fuel: 0.0739, metals: 0.0639 },
       2025,
     ),
     countryOwnsAbroad: by.abroad.countryOwnsAbroad.imfIipKinds.of(
       {
         all: 0.2675,
-        direct: 0.04732,
-        shares: 0.002586,
         bonds: 0.001615,
+        derivatives: 0.001922,
+        direct: 0.04732,
         loans: 0.09924,
         reserves: 0.1148,
-        derivatives: 0.001922,
+        shares: 0.002586,
       },
       2025,
     ),
     countryOwesAbroad: by.abroad.countryOwesAbroad.of(
       {
         all: 0.4803,
-        direct: 0.138,
-        shares: 0.02539,
         bonds: 0.06351,
-        loans: 0.2512,
         derivatives: 0.002173,
+        direct: 0.138,
+        loans: 0.2512,
+        shares: 0.02539,
       },
       2025,
     ),
     earns: by.abroad.earns.of(
-      { all: 0.006702, direct: 0.001735, shares: 0, bonds: 0.0006039, loans: 0.004363 },
+      { all: 0.006702, bonds: 0.0006039, direct: 0.001735, loans: 0.004363, shares: 0 },
       2025,
       {
         at: words(
           'IMF BOP, TUR, CD_T, ',
           {
             all: '_T_F_D4P,',
-            direct: 'D_F_D4P,',
-            shares: 'P_F5_D4S,',
             bonds: 'P_F3_D41,',
+            direct: 'D_F_D4P,',
             loans: 'O_F_D4P,',
+            shares: 'P_F5_D4S,',
           },
           ' US dollars, 2025',
         ),
       },
     ),
     pays: by.abroad.pays.of(
-      { all: 0.02034, direct: 0.004911, shares: 0, bonds: 0.006093, loans: 0.009335 },
+      { all: 0.02034, bonds: 0.006093, direct: 0.004911, loans: 0.009335, shares: 0 },
       2025,
     ),
     rateOfOtherBanks: estimatedBy(method.policyRateAbroad),
@@ -468,16 +468,16 @@ export const turkey = countryModel({
       at: 'naio_10_fcp_ii4; c_orig=TR; all c_dest but its own; ind_ava=J62_63+C26+C28; all ind_use; 2023',
     }),
     countryDebtAbroadIn: by.abroad.countryDebtAbroadIn.of(
-      { own: 0.1164, USD: 0.4903, EUR: 0.2804, other: 0.1129 },
+      { other: 0.1129, EUR: 0.2804, own: 0.1164, USD: 0.4903 },
       2025,
     ),
     stateDebtAbroadIn: by.abroad.stateDebtAbroadIn.of(
-      { USD: 0.7645, EUR: 0.2173, other: 0.01819 },
+      { other: 0.01819, EUR: 0.2173, USD: 0.7645 },
       2025,
     ),
     countryOwnsAbroadIn: estimatedBy(method.currencySharesFilled),
     countryOwesAbroadIn: by.abroad.countryOwesAbroadIn.of(
-      { own: 0.3963, USD: 0.335, EUR: 0.1916, other: 0.07716 },
+      { other: 0.07716, EUR: 0.1916, own: 0.3963, USD: 0.335 },
       2025,
       {
         note: words(
@@ -492,26 +492,29 @@ export const turkey = countryModel({
   links: {
     sellsTo: table.links.sellsTo.TUR,
     holdsStateBondsOf: joined(
-      by.links.holdsStateBondsOf.usTicHolders.of({ USA: 14_000_000_000 }, 2025, {
-        at: 'US Treasury TIC, table 3, column for_treas_pos, Turkey, 2025-12: 14003 million dollars',
-      }),
-      by.links.holdsStateBondsOf.imfHoldingsPairsFloor.of({ other: 216_500_000 }, 2025, {
+      by.links.holdsStateBondsOf.imfHoldings.of({ other: 216_500_000 }, 2025, {
         at: 'Sum of 225 smaller pairs of the same source',
         note: 'All partners each below 0.1% of the GDP of TUR, 225 of them, added up.',
       }),
+      by.links.holdsStateBondsOf.usTicHolders.of({ USA: 14_000_000_000 }, 2025, {
+        at: 'US Treasury TIC, table 3, column for_treas_pos, Turkey, 2025-12: 14003 million dollars',
+      }),
     ),
-    holdsBondsOf: by.links.holdsBondsOf.imfHoldingsPairsFloor.of({ other: 2_584_000_000 }, 2025, {
+    holdsBondsOf: by.links.holdsBondsOf.imfHoldings.of({ other: 2_584_000_000 }, 2025, {
       at: 'Sum of 226 smaller pairs of the same source',
       note: 'All partners each below 0.1% of the GDP of TUR, 226 of them, added up.',
     }),
     holdsSharesOf: joined(
+      by.links.holdsSharesOf.imfHoldings.of({ other: 578_200_000 }, 2025),
       by.links.holdsSharesOf.imfHoldingsMeasured.of({ USA: 3_565_000_000 }, 2025, {
         at: 'IMF PIP (formerly CPIS), TUR on USA, equity and investment fund shares, all issuers, end of 2025',
       }),
-      by.links.holdsSharesOf.imfHoldings.of({ other: 578_200_000 }, 2025),
     ),
     ownsCompaniesIn: joined(
-      by.links.ownsCompaniesIn.imfDip.of(
+      by.links.ownsCompaniesIn.imfDip.of({ other: 17_830_000_000 }, 2025, {
+        note: 'All pairs come to 70.9 billion dollars, and the total of direct investment abroad in the record by kind to 75.8 billion dollars (2025), a difference of -5 billion dollars. Two things make that total larger: it leaves in the loans that companies abroad gave to their owners here, which this table takes off, and some countries value companies there at market prices and here by the books, as the USA does.',
+      }),
+      by.links.ownsCompaniesIn.imfDipMeasured.of(
         {
           AUT: 1_816_000_000,
           CHE: 1_741_000_000,
@@ -534,9 +537,6 @@ export const turkey = countryModel({
           }),
         },
       ),
-      by.links.ownsCompaniesIn.imfDipCompaniesOther.of({ other: 17_830_000_000 }, 2025, {
-        note: 'All pairs come to 70.9 billion dollars, and the total of direct investment abroad in the record by kind to 75.8 billion dollars (2025), a difference of -5 billion dollars. Two things make that total larger: it leaves in the loans that companies abroad gave to their owners here, which this table takes off, and some countries value companies there at market prices and here by the books, as the USA does.',
-      }),
     ),
     banksLendTo: by.links.banksLendTo.bisLbs.of({ other: 129_600_000_000 }, 2025, {
       at: 'WS_LBS_D_PUB, 2025-Q4, stocks, claims, loans and deposits (G), reporting TR, all countries (5J)',
@@ -665,7 +665,7 @@ export const turkey = countryModel({
   farms: {
     capitalPerWorker: estimatedBy(method.farmCapital),
     workers: by.farms.workers.of(
-      { employees: 0.1277, employers: 0.01325, alone: 0.4502, helping: 0.4089 },
+      { alone: 0.4502, employees: 0.1277, employers: 0.01325, helping: 0.4089 },
       2025,
       { at: 'EMP_TEMP_SEX_STE_ECO_NB, BA:622, ECO_AGGREGATE_AGR, 2025' },
     ),
@@ -748,8 +748,8 @@ export const turkey = countryModel({
     livesAs: by.households.livesAs.of(
       {
         alone: 0.0752,
-        couple: 0.1047,
         couple_children: 0.6259,
+        couple: 0.1047,
         parent_alone: 0.03097,
         wider: 0.1633,
       },
@@ -759,8 +759,8 @@ export const turkey = countryModel({
           'GED_TWAP_HHT_NB, BA:622, ',
           {
             alone: 'HHT_AGGREGATE_O,',
-            couple: 'HHT_AGGREGATE_C,',
             couple_children: 'HHT_AGGREGATE_K,',
+            couple: 'HHT_AGGREGATE_C,',
             parent_alone: 'HHT_AGGREGATE_L,',
             wider: 'HHT_AGGREGATE_E,',
           },
@@ -770,19 +770,19 @@ export const turkey = countryModel({
     ),
     atWorkByHousehold: by.households.atWorkByHousehold.of(
       {
-        women: {
-          alone: 0.6849,
-          couple: 0.5065,
-          couple_children: 0.3699,
-          parent_alone: 0.4683,
-          wider: 0.4435,
-        },
         men: {
           alone: 0.8418,
-          couple: 0.8668,
           couple_children: 0.8816,
+          couple: 0.8668,
           parent_alone: 0.7786,
           wider: 0.7939,
+        },
+        women: {
+          alone: 0.6849,
+          couple_children: 0.3699,
+          couple: 0.5065,
+          parent_alone: 0.4683,
+          wider: 0.4435,
         },
       },
       2025,
@@ -790,16 +790,16 @@ export const turkey = countryModel({
         at: words(
           'GED_PEPR_SEX_HHT_CHL_RT, BA:622, ',
           {
-            'women.alone': 'SEX_F, HHT_AGGREGATE_O,',
             'men.alone': 'SEX_M, HHT_AGGREGATE_O,',
-            'women.couple': 'SEX_F, HHT_AGGREGATE_C,',
-            'men.couple': 'SEX_M, HHT_AGGREGATE_C,',
-            'women.couple_children': 'SEX_F, HHT_AGGREGATE_K,',
             'men.couple_children': 'SEX_M, HHT_AGGREGATE_K,',
-            'women.parent_alone': 'SEX_F, HHT_AGGREGATE_L,',
+            'men.couple': 'SEX_M, HHT_AGGREGATE_C,',
             'men.parent_alone': 'SEX_M, HHT_AGGREGATE_L,',
-            'women.wider': 'SEX_F, HHT_AGGREGATE_E,',
             'men.wider': 'SEX_M, HHT_AGGREGATE_E,',
+            'women.alone': 'SEX_F, HHT_AGGREGATE_O,',
+            'women.couple_children': 'SEX_F, HHT_AGGREGATE_K,',
+            'women.couple': 'SEX_F, HHT_AGGREGATE_C,',
+            'women.parent_alone': 'SEX_F, HHT_AGGREGATE_L,',
+            'women.wider': 'SEX_F, HHT_AGGREGATE_E,',
           },
           ' 2025',
         ),
@@ -812,15 +812,15 @@ export const turkey = countryModel({
 
   homes: {
     tenure: by.homes.tenure.oecdHm13.of(
-      { own_outright: 0.5571, rent_market: 0.2885, other: 0.1544 },
+      { other: 0.1544, own_outright: 0.5571, rent_market: 0.2885 },
       2020,
       {
         at: 'HM1.3, sheet HM1.3.A1, Türkiye, 2020',
         note: {
+          other: 'Share of households.',
           own_outright: 'Share of households. Owners with a mortgage are in it too.',
           rent_market:
             'Share of households. Tenants who pay a reduced rent are in it too, as this country does not tell them apart.',
-          other: 'Share of households.',
         },
       },
     ),

@@ -3,7 +3,7 @@
 // with social assistance (YES), without housing benefits (NO), net replacement rate in % (NHIDU).
 // benefit_replacement = rate in month 2 (else 1); benefit_months by m_benefit_months: last month with a rate of at least
 // 90% of month 2. Read both ways: over the sampled months the method's text names, and over every month the OECD gives.
-import { download, readCsv, summarise, writeChecks, agrees } from './lib.mjs';
+import { agrees, download, readCsv, save, summarise, writeChecks } from './lib.mjs';
 
 const url =
   'https://sdmx.oecd.org/public/rest/data/OECD.ELS.JAI,DSD_TAXBEN_NRR@DF_NRR,1.0/.NHIDU.PT_INC_DISP_HH_BJL.S_C0.Y4_6.AW100._Z..YES..A?startPeriod=2015&format=csv';
@@ -61,3 +61,4 @@ const rows = summarise(items, { source: 'oecd_nrr', by: 'developer-3', what: 'DF
 writeChecks('data/checks/again_dev3_oecd_nrr.csv', rows);
 const off = rows.filter((r) => r.result !== 'agrees');
 console.log(JSON.stringify({ facts: facts.length, rows: rows.length, explained: off.filter((r) => r.result === 'differs_explained').length, open: off.filter((r) => r.result === 'differs_open').map((r) => r.iso3 + ' ' + r.indicator) }, null, 1));
+await save();

@@ -33,12 +33,12 @@ export const myanmar = countryModel({
     suicides: by.population.suicides.of(2.89, 2021),
     beliefs: by.population.beliefs.of(
       {
+        other: 0.01,
+        buddhist: 0.879,
         christian: 0.062,
+        hindu: 0.005,
         muslim: 0.043,
         unaffiliated: 0.001,
-        buddhist: 0.879,
-        hindu: 0.005,
-        other: 0.01,
       },
       2014,
       {
@@ -47,7 +47,7 @@ export const myanmar = countryModel({
       },
     ),
     cameFrom: by.population.cameFrom.of(
-      { CHN: 0.4592, IND: 0.3574, PAK: 0.0406, BGD: 0.0139 },
+      { BGD: 0.0139, CHN: 0.4592, IND: 0.3574, PAK: 0.0406 },
       2024,
     ),
     netMigration: by.population.netMigration.of(-0.00135, 2024),
@@ -108,7 +108,7 @@ export const myanmar = countryModel({
     ageWithoutCitizenship: estimatedBy(method.noncitizenAge),
     lowestPay: estimatedBy(method.minimumToMiddle),
     workplaces: by.work.workplaces.iloWorkplaceSize.of(
-      { small: 0.7883, middle: 0.1445, large: 0.06723 },
+      { large: 0.06723, middle: 0.1445, small: 0.7883 },
       2015,
       {
         at: 'EMP_TEMP_SEX_ECO_EST_NB, BA:7009, making, building, mines and power, and market services, 2015',
@@ -131,7 +131,7 @@ export const myanmar = countryModel({
         method.detailSplitUs,
       ),
     ),
-    pay: estimatedBy(method.healthPayRelation, method.payByOccupationUsSpread),
+    pay: estimatedBy(method.payByOccupationUsSpread, method.healthPayRelation),
     byIsco: by.jobs.byIsco.of(
       {
         '1': 24_286,
@@ -223,19 +223,19 @@ export const myanmar = countryModel({
   taxation: normalTaxation.adjusted({
     brings: by.taxation.brings.imfWorld.of(
       {
-        income: 0,
-        social: 0.00160739,
-        profit: 0,
-        consumption: 0.055519,
-        property: 0,
-        trade: 0.00543953,
         other: 0.0145711,
+        consumption: 0.055519,
+        income: 0,
+        profit: 0,
+        property: 0,
+        social: 0.00160739,
+        trade: 0.00543953,
       },
       2025,
       {
         at: words(
           'IMF WoRLD, sector S13, 2024: taxes G11 + social security contributions G121, 5.67% of GDP; this kind is ',
-          { social: '2.1%', consumption: '72.0%', trade: '7.1%', other: '18.9%', rest: '0.0%' },
+          { other: '18.9%', consumption: '72.0%', social: '2.1%', trade: '7.1%', rest: '0.0%' },
           ' of the taxes, applied to tax_revenue',
         ),
         note: {
@@ -319,24 +319,24 @@ export const myanmar = countryModel({
     exportsBilledIn: estimatedBy(method.billedFill),
     importsBilledIn: estimatedBy(method.billedFill),
     soldAtWorldPrice: by.abroad.soldAtWorldPrice.of(
-      { fuel: 0.2433, metals: 0.0492, food: 0.2789 },
+      { food: 0.2789, fuel: 0.2433, metals: 0.0492 },
       2019,
       {
         at: words(
           'World Bank ',
-          { fuel: 'TX.VAL.FUEL.ZS.UN', metals: 'TX.VAL.MMTL.ZS.UN', food: 'TX.VAL.FOOD.ZS.UN' },
+          { food: 'TX.VAL.FOOD.ZS.UN', fuel: 'TX.VAL.FUEL.ZS.UN', metals: 'TX.VAL.MMTL.ZS.UN' },
           ' x TX.VAL.MRCH.CD.WT / BX.GSR.GNFS.CD, mean of 2017, 2018, 2019',
         ),
         note: 'Old: the country has not reported its trade since 2019.',
       },
     ),
     boughtAtWorldPrice: by.abroad.boughtAtWorldPrice.of(
-      { fuel: 0.1964, metals: 0.0087, food: 0.1312 },
+      { food: 0.1312, fuel: 0.1964, metals: 0.0087 },
       2019,
       {
         at: words(
           'World Bank ',
-          { fuel: 'TM.VAL.FUEL.ZS.UN', metals: 'TM.VAL.MMTL.ZS.UN', food: 'TM.VAL.FOOD.ZS.UN' },
+          { food: 'TM.VAL.FOOD.ZS.UN', fuel: 'TM.VAL.FUEL.ZS.UN', metals: 'TM.VAL.MMTL.ZS.UN' },
           ' x TM.VAL.MRCH.CD.WT / BM.GSR.GNFS.CD, mean of 2017, 2018, 2019',
         ),
         note: 'Old: the country has not reported its trade since 2019.',
@@ -346,7 +346,7 @@ export const myanmar = countryModel({
     rateOfOtherBanks: estimatedBy(method.policyRateAbroad),
     sellsMachines: estimatedBy(method.machineExportSplit),
     stateDebtAbroadIn: by.abroad.stateDebtAbroadIn.of(
-      { USD: 0.2935, EUR: 0.1823, other: 0.5242 },
+      { other: 0.5242, EUR: 0.1823, USD: 0.2935 },
       2025,
       {
         note: words(
@@ -361,41 +361,41 @@ export const myanmar = countryModel({
     ),
     agreements: by.abroad.agreements.wtoRta.of(
       {
-        rta_1170: 2010,
+        rta_42: 2010,
         rta_146: 1989,
         rta_169: 2010,
         rta_176: 2010,
-        rta_42: 2010,
         rta_437: 2010,
         rta_438: 2010,
         rta_994: 2019,
+        rta_1170: 2010,
       },
       2026,
       {
         at: words(
           'Export of all agreements, sheet 1, RTA ID ',
           {
-            rta_1170: '1170,',
+            rta_42: '42,',
             rta_146: '146,',
             rta_169: '169,',
             rta_176: '176,',
-            rta_42: '42,',
             rta_437: '437,',
             rta_438: '438,',
             rta_994: '994,',
+            rta_1170: '1170,',
           },
           ' columns Current signatories, Type and Entry into Force',
         ),
         note: {
-          rta_1170: 'ASEAN Free Trade Area (AFTA): free trade in goods.',
+          rta_42: 'ASEAN - China: free trade in goods.',
           rta_146:
             'Global System of Trade Preferences among Developing Countries (GSTP): lower customs on some goods.',
           rta_169: 'ASEAN - Korea, Republic of: free trade in goods.',
           rta_176: 'ASEAN - Japan: free trade in goods.',
-          rta_42: 'ASEAN - China: free trade in goods.',
           rta_437: 'ASEAN - Australia - New Zealand: free trade in goods.',
           rta_438: 'ASEAN - India: free trade in goods.',
           rta_994: 'ASEAN - Hong Kong, China: free trade in goods.',
+          rta_1170: 'ASEAN Free Trade Area (AFTA): free trade in goods.',
         },
       },
     ),
@@ -404,14 +404,14 @@ export const myanmar = countryModel({
   links: {
     sellsTo: table.links.sellsTo.MMR,
     ownsCompaniesIn: joined(
-      by.links.ownsCompaniesIn.imfDip.of({ SGP: 530_600_000, THA: 134_500_000 }, 2025, {
+      by.links.ownsCompaniesIn.imfDip.of({ other: 33_490_000 }, 2025, {
+        at: 'IMF DIP, reported by partners, INWD_D_NETLA_FALL_ALL, counterpart MMR, sum of 65 small pairs',
+      }),
+      by.links.ownsCompaniesIn.imfDipMeasured.of({ SGP: 530_600_000, THA: 134_500_000 }, 2025, {
         note: words('MMR does not report, so this is what ', {
           SGP: 'SGP reports. Many companies there only pass the money on to other countries.',
           THA: 'THA reports.',
         }),
-      }),
-      by.links.ownsCompaniesIn.imfDipCompaniesOther.of({ other: 33_490_000 }, 2025, {
-        at: 'IMF DIP, reported by partners, INWD_D_NETLA_FALL_ALL, counterpart MMR, sum of 65 small pairs',
       }),
     ),
   },
@@ -510,7 +510,7 @@ export const myanmar = countryModel({
   farms: {
     capitalPerWorker: estimatedBy(method.farmCapital),
     workers: by.farms.workers.of(
-      { employees: 0.2259, employers: 0.06615, alone: 0.4054, helping: 0.3025 },
+      { alone: 0.4054, employees: 0.2259, employers: 0.06615, helping: 0.3025 },
       2020,
       { at: 'EMP_TEMP_SEX_STE_ECO_NB, BA:7009, ECO_AGGREGATE_AGR, 2020' },
     ),
@@ -614,8 +614,8 @@ export const myanmar = countryModel({
     livesAs: by.households.livesAs.of(
       {
         alone: 0.01382,
-        couple: 0.06436,
         couple_children: 0.4952,
+        couple: 0.06436,
         parent_alone: 0.03233,
         wider: 0.3943,
       },
@@ -625,8 +625,8 @@ export const myanmar = countryModel({
           'GED_TWAP_HHT_NB, BA:7009, ',
           {
             alone: 'HHT_AGGREGATE_O,',
-            couple: 'HHT_AGGREGATE_C,',
             couple_children: 'HHT_AGGREGATE_K,',
+            couple: 'HHT_AGGREGATE_C,',
             parent_alone: 'HHT_AGGREGATE_L,',
             wider: 'HHT_AGGREGATE_E,',
           },
@@ -636,19 +636,19 @@ export const myanmar = countryModel({
     ),
     atWorkByHousehold: by.households.atWorkByHousehold.of(
       {
-        women: {
-          alone: 0.9034,
-          couple: 0.4178,
-          couple_children: 0.4459,
-          parent_alone: 0.7896,
-          wider: 0.6069,
-        },
         men: {
           alone: 0.9433,
-          couple: 0.9838,
           couple_children: 0.9739,
+          couple: 0.9838,
           parent_alone: 0.9245,
           wider: 0.9509,
+        },
+        women: {
+          alone: 0.9034,
+          couple_children: 0.4459,
+          couple: 0.4178,
+          parent_alone: 0.7896,
+          wider: 0.6069,
         },
       },
       2020,
@@ -656,16 +656,16 @@ export const myanmar = countryModel({
         at: words(
           'GED_PEPR_SEX_HHT_CHL_RT, BA:7009, ',
           {
-            'women.alone': 'SEX_F, HHT_AGGREGATE_O,',
             'men.alone': 'SEX_M, HHT_AGGREGATE_O,',
-            'women.couple': 'SEX_F, HHT_AGGREGATE_C,',
-            'men.couple': 'SEX_M, HHT_AGGREGATE_C,',
-            'women.couple_children': 'SEX_F, HHT_AGGREGATE_K,',
             'men.couple_children': 'SEX_M, HHT_AGGREGATE_K,',
-            'women.parent_alone': 'SEX_F, HHT_AGGREGATE_L,',
+            'men.couple': 'SEX_M, HHT_AGGREGATE_C,',
             'men.parent_alone': 'SEX_M, HHT_AGGREGATE_L,',
-            'women.wider': 'SEX_F, HHT_AGGREGATE_E,',
             'men.wider': 'SEX_M, HHT_AGGREGATE_E,',
+            'women.alone': 'SEX_F, HHT_AGGREGATE_O,',
+            'women.couple_children': 'SEX_F, HHT_AGGREGATE_K,',
+            'women.couple': 'SEX_F, HHT_AGGREGATE_C,',
+            'women.parent_alone': 'SEX_F, HHT_AGGREGATE_L,',
+            'women.wider': 'SEX_F, HHT_AGGREGATE_E,',
           },
           ' 2020',
         ),

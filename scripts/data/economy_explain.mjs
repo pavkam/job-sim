@@ -1,7 +1,7 @@
 // Explains open differences of our own population checks with the UN World Population Prospects 2024 figures the review read (data/checks/economy_review_wpp.csv)
 // as a third source: where the UN agrees with the World Bank value within 3 percent, the IMF figure is the odd one out.
 // Writes data/checks/economy_explained.csv. Run: node scripts/data/economy_explain.mjs
-import { readFileSync, writeFileSync } from 'node:fs';
+import { readFileSync, save, writeFileSync } from './lib/tables.mjs';
 
 const today = new Date().toISOString().slice(0, 10);
 const q = (s) => (/[",\n]/.test(String(s)) ? '"' + String(s).replace(/"/g, '""') + '"' : String(s));
@@ -72,3 +72,4 @@ for (const c of rows('data/checks/economy_review_totals.csv')) {
 }
 writeFileSync('data/checks/economy_explained.csv', 'iso3,indicator,category,check,second_source_id,second_value,difference_pct,result,checked_by,checked_on,note\n' + out.join('\n') + '\n');
 console.log('rows', out.length, 'explained', out.filter((r) => r.includes('differs_explained')).length);
+await save();

@@ -1,5 +1,5 @@
 /**
- * Every indicator in data/facts, with its unit and category. The researchers deliver to this list and the build checks against it.
+ * Every indicator of model/, with its unit and category. The researchers deliver to this list and the build checks against it.
  * need 'engine': the model can't run a country without it, so gaps are filled by a stated method. 'app': used where it is known.
  * Each part of a country has a file of its own in indicators/. A new indicator goes there.
  */

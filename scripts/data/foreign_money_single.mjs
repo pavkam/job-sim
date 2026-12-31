@@ -1,7 +1,7 @@
 // Loans of companies in foreign money where only a single report of the central bank says it: Egypt, Kazakhstan and Uzbekistan.
 // Single figures typed in from pages that were opened, for these countries alone. It downloads nothing. See docs/research/bank_currency.md.
 // Run: node scripts/data/foreign_money_single.mjs. Writes data/{facts,checks,sources,methods}/economy_foreign_money_single.csv.
-import { writeTable } from './lib/csv.mjs';
+import { save, writeTable } from './lib/tables.mjs';
 
 const OUT = 'economy_foreign_money_single.csv';
 const today = new Date().toISOString().slice(0, 10);
@@ -55,3 +55,4 @@ writeTable('data/methods/' + OUT, ['method_id', 'title', 'explanation', 'formula
 for (const f of facts) {
   console.log(f.iso3, f.value, f.quality, f.note);
 }
+await save();

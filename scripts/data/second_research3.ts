@@ -1,8 +1,9 @@
 // Second sources for figures that someone else fetched: labour share against the Penn World Table,
 // suicide against Eurostat and the OECD, government health spending and household debt against Eurostat.
 // Writes data/checks/second_research3.csv and data/sources/second_research3.csv. Reads data/facts/*.csv.
-import { mkdir, readFile, readdir, writeFile } from 'node:fs/promises';
+import { mkdir } from 'node:fs/promises';
 import { fetchOpen } from './lib/download.mjs';
+import { readFile, readdir, save, writeFile } from './lib/tables.mjs';
 
 const UA = 'Mozilla/5.0 (compatible; open-data-research/1.0)';
 const RAW = 'data/raw/research3';
@@ -255,3 +256,4 @@ async function main(): Promise<void> {
   console.log(JSON.stringify(done), JSON.stringify(res));
 }
 await main();
+await save();

@@ -33,7 +33,7 @@ export const bruneiDarussalam = countryModel({
     deathsOfWorkingAge: estimatedBy(method.workingAgeDeathsFromAdultMortality),
     suicides: by.population.suicides.of(3.05, 2021),
     beliefs: by.population.beliefs.of(
-      { christian: 0.067, muslim: 0.821, buddhist: 0.063, other: 0.049 },
+      { other: 0.049, buddhist: 0.063, christian: 0.067, muslim: 0.821 },
       2021,
       {
         at: 'The World Factbook, edition of January 2026, east-n-southeast-asia/bx, People and Society: Religions',
@@ -133,7 +133,7 @@ export const bruneiDarussalam = countryModel({
       ),
       estimatedBy(method.occupationSplitOwn, method.detailPublishedNurses, method.detailSplitUs),
     ),
-    pay: estimatedBy(method.healthPayRelation, method.payByOccupationUsSpread),
+    pay: estimatedBy(method.payByOccupationUsSpread, method.healthPayRelation),
     byIsco: by.jobs.byIsco.of(
       {
         '1': 19_641,
@@ -220,24 +220,24 @@ export const bruneiDarussalam = countryModel({
     brings: withRest(
       by.taxation.brings.imfWorld.of(
         {
+          other: 0.000245084,
+          consumption: 0.000700411,
           income: 0,
           profit: 0.0463105,
-          consumption: 0.000700411,
           property: 0.000776708,
           trade: 0.00582071,
-          other: 0.000245084,
         },
         2025,
         {
           at: words(
             'IMF WoRLD, sector S1311MIXED, 2024: taxes G11 + social contributions estimated as 0% of taxes, the median of the countries in the same coverage that publish them, at most the revenue besides taxes, 6.07% of GDP; this kind is ',
             {
+              other: '0.5%',
+              consumption: '1.3%',
               income: '0.0%',
               profit: '85.9%',
-              consumption: '1.3%',
               property: '1.4%',
               trade: '10.8%',
-              other: '0.5%',
             },
             ' of the taxes, applied to tax_revenue',
           ),
@@ -302,20 +302,20 @@ export const bruneiDarussalam = countryModel({
     visitorsSpend: by.abroad.visitorsSpend.of(0.0107632, 2025),
     travellersSpend: by.abroad.travellersSpend.of(0.0373679, 2025),
     exportsBilledIn: by.abroad.exportsBilledIn.of(
-      { USD: 0.9893, EUR: 0.001895, own: 0.005611, other: 0.003222 },
+      { other: 0.003222, EUR: 0.001895, own: 0.005611, USD: 0.9893 },
       2023,
     ),
     importsBilledIn: by.abroad.importsBilledIn.of(
-      { USD: 0.7921, EUR: 0.01587, own: 0.0412, other: 0.1508 },
+      { other: 0.1508, EUR: 0.01587, own: 0.0412, USD: 0.7921 },
       2023,
       { note: note.importsBilledIn5 },
     ),
     soldAtWorldPrice: by.abroad.soldAtWorldPrice.of(
-      { fuel: 0.7363, metals: 0.0016, food: 0.0012 },
+      { food: 0.0012, fuel: 0.7363, metals: 0.0016 },
       2025,
     ),
     boughtAtWorldPrice: by.abroad.boughtAtWorldPrice.of(
-      { fuel: 0.5351, metals: 0.0026, food: 0.0679 },
+      { food: 0.0679, fuel: 0.5351, metals: 0.0026 },
       2025,
     ),
     countryOwnsAbroad: by.abroad.countryOwnsAbroad.wbReserves.of({ reserves: 0.366 }, 2025),
@@ -323,49 +323,49 @@ export const bruneiDarussalam = countryModel({
     sellsMachines: estimatedBy(method.machineExportSplit),
     agreements: by.abroad.agreements.wtoRta.of(
       {
-        rta_1170: 2010,
+        rta_9: 2006,
+        rta_42: 2010,
         rta_169: 2010,
         rta_176: 2009,
-        rta_42: 2010,
         rta_437: 2010,
         rta_438: 2010,
         rta_567: 2008,
         rta_640: 2023,
-        rta_9: 2006,
         rta_994: 2020,
+        rta_1170: 2010,
       },
       2026,
       {
         at: words(
           'Export of all agreements, sheet 1, RTA ID ',
           {
-            rta_1170: '1170,',
+            rta_9: '9,',
+            rta_42: '42,',
             rta_169: '169,',
             rta_176: '176,',
-            rta_42: '42,',
             rta_437: '437,',
             rta_438: '438,',
             rta_567: '567,',
             rta_640: '640,',
-            rta_9: '9,',
             rta_994: '994,',
+            rta_1170: '1170,',
           },
           ' columns Current signatories, Type and Entry into Force',
         ),
         note: words(
           '',
           {
-            rta_1170: 'ASEAN Free Trade Area (AFTA):',
+            rta_9: 'Trans-Pacific Strategic Economic Partnership:',
+            rta_42: 'ASEAN - China:',
             rta_169: 'ASEAN - Korea, Republic of:',
             rta_176: 'ASEAN - Japan:',
-            rta_42: 'ASEAN - China:',
             rta_437: 'ASEAN - Australia - New Zealand:',
             rta_438: 'ASEAN - India:',
             rta_567: 'Brunei Darussalam - Japan:',
             rta_640:
               'Comprehensive and Progressive Agreement for Trans-Pacific Partnership (CPTPP):',
-            rta_9: 'Trans-Pacific Strategic Economic Partnership:',
             rta_994: 'ASEAN - Hong Kong, China:',
+            rta_1170: 'ASEAN Free Trade Area (AFTA):',
           },
           ' free trade in goods.',
         ),
@@ -376,7 +376,10 @@ export const bruneiDarussalam = countryModel({
   links: {
     sellsTo: table.links.sellsTo.BRN,
     ownsCompaniesIn: joined(
-      by.links.ownsCompaniesIn.imfDip.of(
+      by.links.ownsCompaniesIn.imfDip.of({ other: 25_440_000 }, 2025, {
+        at: 'IMF DIP, reported by partners, INWD_D_NETLA_FALL_ALL, counterpart BRN, sum of 63 small pairs',
+      }),
+      by.links.ownsCompaniesIn.imfDipMeasured.of(
         {
           CHN: 1_477_000_000,
           IDN: 30_000_000,
@@ -405,9 +408,6 @@ export const bruneiDarussalam = countryModel({
           }),
         },
       ),
-      by.links.ownsCompaniesIn.imfDipCompaniesOther.of({ other: 25_440_000 }, 2025, {
-        at: 'IMF DIP, reported by partners, INWD_D_NETLA_FALL_ALL, counterpart BRN, sum of 63 small pairs',
-      }),
     ),
   },
 
@@ -545,7 +545,7 @@ export const bruneiDarussalam = countryModel({
   farms: {
     capitalPerWorker: estimatedBy(method.farmCapital),
     workers: by.farms.workers.of(
-      { employees: 0.2608, employers: 0.129, alone: 0.5864, helping: 0.0238 },
+      { alone: 0.5864, employees: 0.2608, employers: 0.129, helping: 0.0238 },
       2020,
       {
         at: 'EMP_TEMP_SEX_STE_ECO_NB, BA:8230, ECO_AGGREGATE_AGR, 2020',

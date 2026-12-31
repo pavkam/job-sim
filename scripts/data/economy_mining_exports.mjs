@@ -7,13 +7,14 @@
 // Only where oil, gas, coal and ores earn 1% of GDP or more. Run after economy_sector_exports.mjs and economy_sectors_un.mjs.
 // RESUME=1 uses the saved downloads. Downloads are parsed, never executed.
 import { execFileSync, spawn } from 'node:child_process';
-import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
+import { mkdirSync } from 'node:fs';
 import { createInterface } from 'node:readline';
 import { readAma } from './lib/ama.mjs';
-import { readTable, toCsv } from './lib/csv.mjs';
+import { toCsv } from './lib/csv.mjs';
 import { median } from './lib/fill.mjs';
 import { readRents } from './lib/rents.mjs';
 import { curl } from './lib/download.mjs';
+import { existsSync, readFileSync, readTable, readdirSync, save, writeFileSync } from './lib/tables.mjs';
 
 const CHK = { checked_by: 'researcher-3', checked_on: '2026-12-30' };
 const OLD = 'data/facts/economy_sector_exports.csv';
@@ -165,3 +166,4 @@ for (const name of readdirSync('data/checks').filter((f) => f !== 'economy_minin
 console.log(facts.length + ' places; tried on ' + much.length + ': ' + pct(off) + ' off (middle), by likes ' + pct(offLikes) + ', by income ' + pct(old));
 console.log(before.join(', '));
 console.log('test:', much.map((x) => x.c + ' ' + pct(guess(x.c).v) + '/' + pct(x.v)).join(', '));
+await save();

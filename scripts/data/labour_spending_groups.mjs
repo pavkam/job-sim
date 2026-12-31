@@ -1,8 +1,8 @@
 // What each labour group spends and invests (shares of the country total), estimated.
 // Consumption: the group's share of pay, tilted by how much of its income households at the group's pay level spend (consumption share / income share by band, income_share_by_band and consumption_share_by_band).
 // Investment: no publisher splits investment by worker group; we spread it like the group's share of GDP (gdp_share_by_group). Both are marked estimated.
-import { writeFileSync, readdirSync } from 'node:fs';
-import { readTable, quote } from './lib/csv.mjs';
+import { quote } from './lib/csv.mjs';
+import { readTable, readdirSync, save, writeFileSync } from './lib/tables.mjs';
 
 const F = readdirSync('data/facts').filter((f) => /^(labour|economy|society)/.test(f)).flatMap((f) => readTable('data/facts/' + f));
 const by = (ind) => F.filter((r) => r.indicator === ind);
@@ -37,3 +37,4 @@ writeFileSync('data/facts/labour_spending.csv', FH.join(',') + '\n' + facts.map(
 writeFileSync('data/checks/labour_spending.csv', ['iso3', 'indicator', 'category', 'check', 'second_source_id', 'second_value', 'difference_pct', 'result', 'checked_by', 'checked_on', 'note'].join(',') + '\n' + checks.map((c) => c.map(quote).join(',')).join('\n') + '\n');
 const u = (i, g) => facts.find((f) => f.iso3 === 'USA' && f.indicator === i && f.category === g)?.value;
 console.warn('countries', isos.length, 'facts', facts.length, 'USA consumption', GROUPS.map((g) => g + ' ' + u('consumption_share_by_group', g)).join(' '), '| pay', GROUPS.map((g) => (+pay.get('USA|' + g).value).toFixed(3)).join(' '));
+await save();

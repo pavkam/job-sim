@@ -33,7 +33,7 @@ export const guyana = countryModel({
     deathsOfWorkingAge: estimatedBy(method.workingAgeDeathsFromAdultMortality),
     suicides: by.population.suicides.of(24.78, 2021),
     beliefs: by.population.beliefs.of(
-      { christian: 0.64, muslim: 0.068, unaffiliated: 0.031, hindu: 0.248, other: 0.014 },
+      { other: 0.014, christian: 0.64, hindu: 0.248, muslim: 0.068, unaffiliated: 0.031 },
       2012,
       {
         at: 'The World Factbook, edition of January 2026, south-america/gy, People and Society: Religions',
@@ -99,7 +99,7 @@ export const guyana = countryModel({
     ageWithoutCitizenship: estimatedBy(method.noncitizenAge),
     lowestPay: estimatedBy(method.minimumToMiddle),
     workplaces: by.work.workplaces.iloWorkplaceSize.of(
-      { small: 0.5711, middle: 0.2388, large: 0.1901 },
+      { large: 0.1901, middle: 0.2388, small: 0.5711 },
       2024,
       {
         at: 'EMP_TEMP_SEX_ECO_EST_NB, BA:1214, making, building, mines and power, and market services, 2024',
@@ -114,7 +114,7 @@ export const guyana = countryModel({
       by.jobs.workers.of({ doctors: 0.003707 }, 2020),
       estimatedBy(method.occupationSplitOwn, method.detailPublishedNurses, method.detailSplitUs),
     ),
-    pay: estimatedBy(method.healthPayRelation, method.payByOccupationUsSpread),
+    pay: estimatedBy(method.payByOccupationUsSpread, method.healthPayRelation),
     byIsco: by.jobs.byIsco.of(
       {
         '1': 11_014,
@@ -239,26 +239,26 @@ export const guyana = countryModel({
   taxation: normalTaxation.adjusted({
     brings: by.taxation.brings.oecdTaxes.of(
       {
-        income: 0.0190483,
-        social: 0,
-        profit: 0.0380541,
-        consumption: 0.0311494,
-        property: 0.00203683,
-        trade: 0.00795338,
         other: 0.0010959,
+        consumption: 0.0311494,
+        income: 0.0190483,
+        profit: 0.0380541,
+        property: 0.00203683,
+        social: 0,
+        trade: 0.00795338,
       },
       2025,
       {
         at: words(
           'OECD Global Revenue Statistics (DF_RSGLOBAL), sector S1311, 2024, 8.43% of GDP; this kind is ',
           {
-            income: '19.2%',
-            social: '0.0%',
-            profit: '38.3%',
-            consumption: '31.4%',
-            property: '2.1%',
-            trade: '8.0%',
             other: '1.1%',
+            consumption: '31.4%',
+            income: '19.2%',
+            profit: '38.3%',
+            property: '2.1%',
+            social: '0.0%',
+            trade: '8.0%',
           },
           ' of the taxes, applied to tax_revenue',
         ),
@@ -324,27 +324,27 @@ export const guyana = countryModel({
     sentAway: by.abroad.sentAway.of(0.0107181, 2023),
     exportsBilledIn: estimatedBy(method.billedFill),
     importsBilledIn: by.abroad.importsBilledIn.of(
-      { USD: 0.8804, EUR: 0.005968, own: 0.1038, other: 0.00975 },
+      { other: 0.00975, EUR: 0.005968, own: 0.1038, USD: 0.8804 },
       2019,
     ),
     soldAtWorldPrice: by.abroad.soldAtWorldPrice.of(
-      { fuel: 0.7806, metals: 0.0133, food: 0.0516 },
+      { food: 0.0516, fuel: 0.7806, metals: 0.0133 },
       2023,
       {
         at: words(
           'World Bank ',
-          { fuel: 'TX.VAL.FUEL.ZS.UN', metals: 'TX.VAL.MMTL.ZS.UN', food: 'TX.VAL.FOOD.ZS.UN' },
+          { food: 'TX.VAL.FOOD.ZS.UN', fuel: 'TX.VAL.FUEL.ZS.UN', metals: 'TX.VAL.MMTL.ZS.UN' },
           ' x TX.VAL.MRCH.CD.WT / BX.GSR.GNFS.CD, mean of 2021, 2022, 2023',
         ),
       },
     ),
     boughtAtWorldPrice: by.abroad.boughtAtWorldPrice.of(
-      { fuel: 0.1424, metals: 0.006, food: 0.0623 },
+      { food: 0.0623, fuel: 0.1424, metals: 0.006 },
       2023,
       {
         at: words(
           'World Bank ',
-          { fuel: 'TM.VAL.FUEL.ZS.UN', metals: 'TM.VAL.MMTL.ZS.UN', food: 'TM.VAL.FOOD.ZS.UN' },
+          { food: 'TM.VAL.FOOD.ZS.UN', fuel: 'TM.VAL.FUEL.ZS.UN', metals: 'TM.VAL.MMTL.ZS.UN' },
           ' x TM.VAL.MRCH.CD.WT / BM.GSR.GNFS.CD, mean of 2021, 2022, 2023',
         ),
       },
@@ -352,17 +352,17 @@ export const guyana = countryModel({
     countryOwnsAbroad: by.abroad.countryOwnsAbroad.imfIipKinds.of(
       {
         all: 0.2427,
-        direct: 0.002697,
-        shares: 0,
         bonds: 0.03536,
+        derivatives: 0,
+        direct: 0.002697,
         loans: 0.1411,
         reserves: 0.06351,
-        derivatives: 0,
+        shares: 0,
       },
       2022,
     ),
     countryOwesAbroad: by.abroad.countryOwesAbroad.of(
-      { all: 1.108, direct: 0.6562, shares: 0, bonds: 0, loans: 0.452, derivatives: 0 },
+      { all: 1.108, bonds: 0, derivatives: 0, direct: 0.6562, loans: 0.452, shares: 0 },
       2022,
     ),
     earns: by.abroad.earns.of(
@@ -376,35 +376,35 @@ export const guyana = countryModel({
         ),
       },
     ),
-    pays: by.abroad.pays.of({ all: 0.09274, direct: 0.08967, bonds: 0, loans: 0.003069 }, 2022, {
+    pays: by.abroad.pays.of({ all: 0.09274, bonds: 0, direct: 0.08967, loans: 0.003069 }, 2022, {
       at: words(
         'IMF BOP, GUY, DB_T, ',
-        { all: '_T_F_D4P,', direct: 'D_F_D4P,', bonds: 'P_F3_D41,', loans: 'O_F_D4P,' },
+        { all: '_T_F_D4P,', bonds: 'P_F3_D41,', direct: 'D_F_D4P,', loans: 'O_F_D4P,' },
         ' US dollars, 2022',
       ),
     }),
     rateOfOtherBanks: estimatedBy(method.policyRateAbroad),
     stateDebtAbroadIn: by.abroad.stateDebtAbroadIn.of(
-      { USD: 0.728, EUR: 0.1385, other: 0.1335 },
+      { other: 0.1335, EUR: 0.1385, USD: 0.728 },
       2025,
     ),
     countryOwnsAbroadIn: estimatedBy(method.currencySharesFilled),
     countryOwesAbroadIn: estimatedBy(method.currencySharesFilled),
     agreements: by.abroad.agreements.wtoRta.of(
-      { rta_1097: 2021, rta_141: 1973, rta_146: 1989, rta_605: 2008 },
+      { rta_141: 1973, rta_146: 1989, rta_605: 2008, rta_1097: 2021 },
       2026,
       {
         at: words(
           'Export of all agreements, sheet 1, RTA ID ',
-          { rta_1097: '1097,', rta_141: '141,', rta_146: '146,', rta_605: '605,' },
+          { rta_141: '141,', rta_146: '146,', rta_605: '605,', rta_1097: '1097,' },
           ' columns Current signatories, Type and Entry into Force',
         ),
         note: {
-          rta_1097: 'United Kingdom - CARIFORUM States: free trade in goods.',
           rta_141: 'Caribbean Community and Common Market (CARICOM): a customs union.',
           rta_146:
             'Global System of Trade Preferences among Developing Countries (GSTP): lower customs on some goods.',
           rta_605: 'EU - CARIFORUM States: free trade in goods.',
+          rta_1097: 'United Kingdom - CARIFORUM States: free trade in goods.',
         },
       },
     ),
@@ -413,19 +413,19 @@ export const guyana = countryModel({
   links: {
     sellsTo: estimatedBy(method.tradeScaled),
     ownsCompaniesIn: joined(
-      by.links.ownsCompaniesIn.imfDip.of({ LUX: 1_939_000_000 }, 2023, {
+      by.links.ownsCompaniesIn.imfDip.of({ other: 13_090_000 }, 2025, {
+        at: 'IMF DIP, reported by partners, INWD_D_NETLA_FALL_ALL, counterpart GUY, sum of 67 small pairs',
+        note: 'All pairs come to 1.4 billion dollars, and the total of direct investment abroad in the record by kind to 0.1 billion dollars (2022), a difference of 1.3 billion dollars. Two things make that total larger: it leaves in the loans that companies abroad gave to their owners here, which this table takes off, and some countries value companies there at market prices and here by the books, as the USA does.',
+      }),
+      by.links.ownsCompaniesIn.imfDipMeasured.of({ LUX: 1_939_000_000 }, 2023, {
         at: 'IMF DIP, LUX, reported, INWD_D_NETLA_FALL_ALL, counterpart GUY, 2023',
         note: 'GUY does not report, so this is what LUX reports. Many companies there only pass the money on to other countries.',
       }),
-      by.links.ownsCompaniesIn.imfDip.of({ NLD: 165_700_000, USA: -706000000 }, 2025, {
+      by.links.ownsCompaniesIn.imfDipMeasured.of({ NLD: 165_700_000, USA: -706000000 }, 2025, {
         note: words('GUY does not report, so this is what ', {
           NLD: 'NLD reports. Many companies there only pass the money on to other countries.',
           USA: 'USA reports. Below zero: the companies there lent more to their owners than the stake is worth.',
         }),
-      }),
-      by.links.ownsCompaniesIn.imfDipCompaniesOther.of({ other: 13_090_000 }, 2025, {
-        at: 'IMF DIP, reported by partners, INWD_D_NETLA_FALL_ALL, counterpart GUY, sum of 67 small pairs',
-        note: 'All pairs come to 1.4 billion dollars, and the total of direct investment abroad in the record by kind to 0.1 billion dollars (2022), a difference of 1.3 billion dollars. Two things make that total larger: it leaves in the loans that companies abroad gave to their owners here, which this table takes off, and some countries value companies there at market prices and here by the books, as the USA does.',
       }),
     ),
   },
@@ -496,7 +496,7 @@ export const guyana = countryModel({
     ),
     workers: estimatedBy(method.sectorSplitOwn),
     soldToHouseholds: estimatedBy(method.fillMedian),
-    soldAbroad: estimatedBy(method.miningExportShare, method.fillMedian),
+    soldAbroad: estimatedBy(method.fillMedian, method.miningExportShare),
     groups: estimatedBy(method.groupBySector, method.groupBySectorCluster),
     buildsFor: estimatedBy(method.constructionShareFill),
     capital: estimatedBy(method.capitalFill),
@@ -529,7 +529,7 @@ export const guyana = countryModel({
   farms: {
     capitalPerWorker: estimatedBy(method.farmCapital),
     workers: by.farms.workers.of(
-      { employees: 0.3712, employers: 0.1978, alone: 0.3591, helping: 0.07181 },
+      { alone: 0.3591, employees: 0.3712, employers: 0.1978, helping: 0.07181 },
       2024,
       { at: 'EMP_TEMP_SEX_STE_ECO_NB, BA:1214, ECO_AGGREGATE_AGR, 2024' },
     ),
@@ -601,8 +601,8 @@ export const guyana = countryModel({
     livesAs: by.households.livesAs.of(
       {
         alone: 0.1721,
-        couple: 0.2273,
         couple_children: 0.2035,
+        couple: 0.2273,
         parent_alone: 0.06759,
         wider: 0.3295,
       },
@@ -612,8 +612,8 @@ export const guyana = countryModel({
           'GED_TWAP_HHT_NB, BA:1214, ',
           {
             alone: 'HHT_AGGREGATE_O,',
-            couple: 'HHT_AGGREGATE_C,',
             couple_children: 'HHT_AGGREGATE_K,',
+            couple: 'HHT_AGGREGATE_C,',
             parent_alone: 'HHT_AGGREGATE_L,',
             wider: 'HHT_AGGREGATE_E,',
           },
@@ -623,19 +623,19 @@ export const guyana = countryModel({
     ),
     atWorkByHousehold: by.households.atWorkByHousehold.of(
       {
-        women: {
-          alone: 0.6004,
-          couple: 0.4698,
-          couple_children: 0.4538,
-          parent_alone: 0.6647,
-          wider: 0.5508,
-        },
         men: {
           alone: 0.819,
-          couple: 0.8839,
           couple_children: 0.9074,
+          couple: 0.8839,
           parent_alone: 0.8958,
           wider: 0.7715,
+        },
+        women: {
+          alone: 0.6004,
+          couple_children: 0.4538,
+          couple: 0.4698,
+          parent_alone: 0.6647,
+          wider: 0.5508,
         },
       },
       2024,
@@ -643,16 +643,16 @@ export const guyana = countryModel({
         at: words(
           'GED_PEPR_SEX_HHT_CHL_RT, BA:1214, ',
           {
-            'women.alone': 'SEX_F, HHT_AGGREGATE_O,',
             'men.alone': 'SEX_M, HHT_AGGREGATE_O,',
-            'women.couple': 'SEX_F, HHT_AGGREGATE_C,',
-            'men.couple': 'SEX_M, HHT_AGGREGATE_C,',
-            'women.couple_children': 'SEX_F, HHT_AGGREGATE_K,',
             'men.couple_children': 'SEX_M, HHT_AGGREGATE_K,',
-            'women.parent_alone': 'SEX_F, HHT_AGGREGATE_L,',
+            'men.couple': 'SEX_M, HHT_AGGREGATE_C,',
             'men.parent_alone': 'SEX_M, HHT_AGGREGATE_L,',
-            'women.wider': 'SEX_F, HHT_AGGREGATE_E,',
             'men.wider': 'SEX_M, HHT_AGGREGATE_E,',
+            'women.alone': 'SEX_F, HHT_AGGREGATE_O,',
+            'women.couple_children': 'SEX_F, HHT_AGGREGATE_K,',
+            'women.couple': 'SEX_F, HHT_AGGREGATE_C,',
+            'women.parent_alone': 'SEX_F, HHT_AGGREGATE_L,',
+            'women.wider': 'SEX_F, HHT_AGGREGATE_E,',
           },
           ' 2024',
         ),

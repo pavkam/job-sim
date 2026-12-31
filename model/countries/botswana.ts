@@ -32,7 +32,7 @@ export const botswana = countryModel({
     deathsOfWorkingAge: estimatedBy(method.workingAgeDeathsFromAdultMortality),
     suicides: by.population.suicides.of(8.35, 2021),
     beliefs: by.population.beliefs.of(
-      { christian: 0.791, unaffiliated: 0.152, other: 0.058 },
+      { other: 0.058, christian: 0.791, unaffiliated: 0.152 },
       2011,
       {
         at: 'The World Factbook, edition of January 2026, africa/bc, People and Society: Religions',
@@ -111,7 +111,7 @@ export const botswana = countryModel({
       method.detailPublishedNurses,
       method.detailSplitUs,
     ),
-    pay: estimatedBy(method.healthPayRelation, method.payByOccupationUsSpread),
+    pay: estimatedBy(method.payByOccupationUsSpread, method.healthPayRelation),
     byIsco: by.jobs.byIsco.of(
       {
         '1': 51_641,
@@ -219,7 +219,7 @@ export const botswana = countryModel({
     ),
     assetsAbroad: by.state.assetsAbroad.of(0, 2025),
     stateOwesTo: by.state.stateOwesTo.imfMfs.of(
-      { abroad: 0.3336, central_bank: 0.03508, banks: 0.2465, funds: 0.261, others: 0.1238 },
+      { abroad: 0.3336, banks: 0.2465, central_bank: 0.03508, funds: 0.261, others: 0.1238 },
       2025,
       {
         at: 'IMF MFS_CBS, MFS_ODC, MFS_OFC, BWA, 2025, claims on central (S1311MIXED) and on state and local government (S13M1), over WEO GGXWDG_NGDP x NGDP. Abroad: World Bank external debt statistics DT.DOD.DECT.CD.GG.AR.US over WEO debt, end of 2025',
@@ -258,19 +258,19 @@ export const botswana = countryModel({
   taxation: normalTaxation.adjusted({
     brings: by.taxation.brings.oecdTaxes.of(
       {
-        income: 0,
-        social: 0,
-        profit: 0,
-        consumption: 0.0397842,
-        property: 0.000227967,
-        trade: 0.00000379955,
         other: 0.0945758,
+        consumption: 0.0397842,
+        income: 0,
+        profit: 0,
+        property: 0.000227967,
+        social: 0,
+        trade: 0.00000379955,
       },
       2025,
       {
         at: words(
           'OECD Global Revenue Statistics (DF_RSGLOBAL), sector S1311, 2024, 12.87% of GDP; this kind is ',
-          { consumption: '29.6%', property: '0.2%', other: '70.3%', rest: '0.0%' },
+          { other: '70.3%', consumption: '29.6%', property: '0.2%', rest: '0.0%' },
           ' of the taxes, applied to tax_revenue',
         ),
       },
@@ -333,31 +333,31 @@ export const botswana = countryModel({
     sentHome: by.abroad.sentHome.of(0.00827505, 2025),
     sentAway: by.abroad.sentAway.of(0.0118251, 2025),
     exportsBilledIn: by.abroad.exportsBilledIn.of(
-      { USD: 0.8972, EUR: 0.001517, own: 0.04379, other: 0.05753 },
+      { other: 0.05753, EUR: 0.001517, own: 0.04379, USD: 0.8972 },
       2023,
     ),
     importsBilledIn: by.abroad.importsBilledIn.of(
-      { USD: 0.3106, EUR: 0.02475, own: 0.0367, other: 0.628 },
+      { other: 0.628, EUR: 0.02475, own: 0.0367, USD: 0.3106 },
       2023,
     ),
     soldAtWorldPrice: by.abroad.soldAtWorldPrice.of(
-      { fuel: 0.0062, metals: 0.0972, food: 0.0174 },
+      { food: 0.0174, fuel: 0.0062, metals: 0.0972 },
       2024,
       {
         at: words(
           'World Bank ',
-          { fuel: 'TX.VAL.FUEL.ZS.UN', metals: 'TX.VAL.MMTL.ZS.UN', food: 'TX.VAL.FOOD.ZS.UN' },
+          { food: 'TX.VAL.FOOD.ZS.UN', fuel: 'TX.VAL.FUEL.ZS.UN', metals: 'TX.VAL.MMTL.ZS.UN' },
           ' x TX.VAL.MRCH.CD.WT / BX.GSR.GNFS.CD, mean of 2022, 2023, 2024',
         ),
       },
     ),
     boughtAtWorldPrice: by.abroad.boughtAtWorldPrice.of(
-      { fuel: 0.1671, metals: 0.0069, food: 0.1327 },
+      { food: 0.1327, fuel: 0.1671, metals: 0.0069 },
       2024,
       {
         at: words(
           'World Bank ',
-          { fuel: 'TM.VAL.FUEL.ZS.UN', metals: 'TM.VAL.MMTL.ZS.UN', food: 'TM.VAL.FOOD.ZS.UN' },
+          { food: 'TM.VAL.FOOD.ZS.UN', fuel: 'TM.VAL.FUEL.ZS.UN', metals: 'TM.VAL.MMTL.ZS.UN' },
           ' x TM.VAL.MRCH.CD.WT / BM.GSR.GNFS.CD, mean of 2022, 2023, 2024',
         ),
       },
@@ -365,51 +365,51 @@ export const botswana = countryModel({
     countryOwnsAbroad: by.abroad.countryOwnsAbroad.imfIipKinds.of(
       {
         all: 0.7632,
-        direct: 0.03773,
-        shares: 0.2694,
         bonds: 0.08233,
+        derivatives: 0.00002577,
+        direct: 0.03773,
         loans: 0.1913,
         reserves: 0.1824,
-        derivatives: 0.00002577,
+        shares: 0.2694,
       },
       2025,
     ),
     countryOwesAbroad: by.abroad.countryOwesAbroad.of(
       {
         all: 0.5605,
-        direct: 0.3429,
-        shares: 0.00241,
         bonds: 0.003361,
-        loans: 0.2118,
         derivatives: 0.00004779,
+        direct: 0.3429,
+        loans: 0.2118,
+        shares: 0.00241,
       },
       2025,
     ),
     earns: by.abroad.earns.of(
-      { all: 0.006916, direct: 0.001704, bonds: 0, reserves: 0.005212 },
+      { all: 0.006916, bonds: 0, direct: 0.001704, reserves: 0.005212 },
       2025,
       {
         at: words(
           'IMF BOP, BWA, CD_T, ',
-          { all: '_T_F_D4P,', direct: 'D_F_D4P,', bonds: 'P_F3_D41,', reserves: 'R_F_D4P,' },
+          { all: '_T_F_D4P,', bonds: 'P_F3_D41,', direct: 'D_F_D4P,', reserves: 'R_F_D4P,' },
           ' US dollars, 2025',
         ),
       },
     ),
     pays: by.abroad.pays.of(
-      { all: 0.02302, direct: 0.01804, bonds: 0.00001206, loans: 0.004959 },
+      { all: 0.02302, bonds: 0.00001206, direct: 0.01804, loans: 0.004959 },
       2025,
       {
         at: words(
           'IMF BOP, BWA, DB_T, ',
-          { all: '_T_F_D4P,', direct: 'D_F_D4P,', bonds: 'P_F3_D41,', loans: 'O_F_D4P,' },
+          { all: '_T_F_D4P,', bonds: 'P_F3_D41,', direct: 'D_F_D4P,', loans: 'O_F_D4P,' },
           ' US dollars, 2025',
         ),
       },
     ),
     rateOfOtherBanks: estimatedBy(method.policyRateAbroad),
     stateDebtAbroadIn: by.abroad.stateDebtAbroadIn.of(
-      { USD: 0.395, EUR: 0.00032, other: 0.6046 },
+      { other: 0.6046, EUR: 0.00032, USD: 0.395 },
       2025,
       {
         note: words(
@@ -426,37 +426,37 @@ export const botswana = countryModel({
     countryOwesAbroadIn: estimatedBy(method.currencySharesFilled),
     agreements: by.abroad.agreements.wtoRta.of(
       {
-        rta_1086: 2019,
-        rta_1114: 2021,
+        rta_7: 2004,
         rta_45: 2000,
         rta_621: 2008,
-        rta_7: 2004,
         rta_752: 2016,
         rta_897: 2016,
+        rta_1086: 2019,
+        rta_1114: 2021,
       },
       2026,
       {
         at: words(
           'Export of all agreements, sheet 1, RTA ID ',
           {
-            rta_1086: '1086,',
-            rta_1114: '1114,',
+            rta_7: '7,',
             rta_45: '45,',
             rta_621: '621,',
-            rta_7: '7,',
             rta_752: '752,',
             rta_897: '897,',
+            rta_1086: '1086,',
+            rta_1114: '1114,',
           },
           ' columns Current signatories, Type and Entry into Force',
         ),
         note: {
-          rta_1086: 'African Continental Free Trade Area (AfCFTA): free trade in goods.',
-          rta_1114: 'United Kingdom - SACU and Mozambique: free trade in goods.',
+          rta_7: 'Southern African Customs Union (SACU): a customs union.',
           rta_45: 'Southern African Development Community (SADC): free trade in goods.',
           rta_621: 'EFTA - SACU: free trade in goods.',
-          rta_7: 'Southern African Customs Union (SACU): a customs union.',
           rta_752: 'MERCOSUR - SACU: lower customs on some goods.',
           rta_897: 'EU - SADC: free trade in goods.',
+          rta_1086: 'African Continental Free Trade Area (AfCFTA): free trade in goods.',
+          rta_1114: 'United Kingdom - SACU and Mozambique: free trade in goods.',
         },
       },
     ),
@@ -466,17 +466,17 @@ export const botswana = countryModel({
     sellsTo: by.links.sellsTo.of(
       {
         ARE: 0.059426,
-        ZAF: 0.021973,
-        IND: 0.019591,
-        CHN: 0.019115,
         AUS: 0.016649,
         BEL: 0.0068154,
-        ZWE: 0.0061816,
-        NAM: 0.005003,
-        ZMB: 0.0019629,
         CAN: 0.0015151,
+        CHN: 0.019115,
+        IND: 0.019591,
         LSO: 0.000035637,
+        NAM: 0.005003,
         SWZ: 0.000034986,
+        ZAF: 0.021973,
+        ZMB: 0.0019629,
+        ZWE: 0.0061816,
       },
       2025,
     ),
@@ -707,8 +707,8 @@ export const botswana = countryModel({
     livesAs: by.households.livesAs.of(
       {
         alone: 0.1949,
-        couple: 0.06686,
         couple_children: 0.2195,
+        couple: 0.06686,
         parent_alone: 0.1137,
         wider: 0.4051,
       },
@@ -718,8 +718,8 @@ export const botswana = countryModel({
           'GED_TWAP_HHT_NB, BX:15710, ',
           {
             alone: 'HHT_AGGREGATE_O,',
-            couple: 'HHT_AGGREGATE_C,',
             couple_children: 'HHT_AGGREGATE_K,',
+            couple: 'HHT_AGGREGATE_C,',
             parent_alone: 'HHT_AGGREGATE_L,',
             wider: 'HHT_AGGREGATE_E,',
           },
@@ -729,19 +729,19 @@ export const botswana = countryModel({
     ),
     atWorkByHousehold: by.households.atWorkByHousehold.of(
       {
-        women: {
-          alone: 0.8575,
-          couple: 0.7222,
-          couple_children: 0.5663,
-          parent_alone: 0.8056,
-          wider: 0.5228,
-        },
         men: {
           alone: 0.9022,
-          couple: 0.7568,
           couple_children: 0.8708,
+          couple: 0.7568,
           parent_alone: 0.8867,
           wider: 0.4888,
+        },
+        women: {
+          alone: 0.8575,
+          couple_children: 0.5663,
+          couple: 0.7222,
+          parent_alone: 0.8056,
+          wider: 0.5228,
         },
       },
       2024,
@@ -749,16 +749,16 @@ export const botswana = countryModel({
         at: words(
           'GED_PEPR_SEX_HHT_CHL_RT, BX:15710, ',
           {
-            'women.alone': 'SEX_F, HHT_AGGREGATE_O,',
             'men.alone': 'SEX_M, HHT_AGGREGATE_O,',
-            'women.couple': 'SEX_F, HHT_AGGREGATE_C,',
-            'men.couple': 'SEX_M, HHT_AGGREGATE_C,',
-            'women.couple_children': 'SEX_F, HHT_AGGREGATE_K,',
             'men.couple_children': 'SEX_M, HHT_AGGREGATE_K,',
-            'women.parent_alone': 'SEX_F, HHT_AGGREGATE_L,',
+            'men.couple': 'SEX_M, HHT_AGGREGATE_C,',
             'men.parent_alone': 'SEX_M, HHT_AGGREGATE_L,',
-            'women.wider': 'SEX_F, HHT_AGGREGATE_E,',
             'men.wider': 'SEX_M, HHT_AGGREGATE_E,',
+            'women.alone': 'SEX_F, HHT_AGGREGATE_O,',
+            'women.couple_children': 'SEX_F, HHT_AGGREGATE_K,',
+            'women.couple': 'SEX_F, HHT_AGGREGATE_C,',
+            'women.parent_alone': 'SEX_F, HHT_AGGREGATE_L,',
+            'women.wider': 'SEX_F, HHT_AGGREGATE_E,',
           },
           ' 2024',
         ),

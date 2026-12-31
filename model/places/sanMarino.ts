@@ -31,15 +31,15 @@ export const sanMarino = placeOnMap({
     deathsOfWorkingAge: estimatedBy(method.workingAgeDeathsFromAdultMortality),
     cameFrom: by.population.cameFrom.of(
       {
-        ITA: 0.8565,
-        ROU: 0.0262,
-        ARG: 0.0163,
-        UKR: 0.0123,
         ALB: 0.007,
-        RUS: 0.0069,
-        POL: 0.0058,
-        FRA: 0.0055,
+        ARG: 0.0163,
         BRA: 0.0055,
+        FRA: 0.0055,
+        ITA: 0.8565,
+        POL: 0.0058,
+        ROU: 0.0262,
+        RUS: 0.0069,
+        UKR: 0.0123,
       },
       2024,
     ),
@@ -99,7 +99,7 @@ export const sanMarino = placeOnMap({
   taxation: {
     brings: withRest(
       by.taxation.brings.imfWorld.of(
-        { income: 0, profit: 0, consumption: 0, property: 0, trade: 0, other: 0.0939493 },
+        { other: 0.0939493, consumption: 0, income: 0, profit: 0, property: 0, trade: 0 },
         2025,
         {
           at: words(
@@ -150,39 +150,39 @@ export const sanMarino = placeOnMap({
     countryOwnsAbroad: by.abroad.countryOwnsAbroad.imfIipKinds.of(
       {
         all: 3.157,
-        direct: 0.4451,
-        shares: 0.6567,
         bonds: 1.119,
+        derivatives: 0.001062,
+        direct: 0.4451,
         loans: 0.5827,
         reserves: 0.3521,
-        derivatives: 0.001062,
+        shares: 0.6567,
       },
       2024,
     ),
     countryOwesAbroad: by.abroad.countryOwesAbroad.of(
       {
         all: 1.007,
-        direct: 0.3764,
-        shares: 0.02895,
         bonds: 0.1779,
-        loans: 0.4211,
         derivatives: 0.002701,
+        direct: 0.3764,
+        loans: 0.4211,
+        shares: 0.02895,
       },
       2024,
     ),
     earns: by.abroad.earns.of(
       {
         all: 0.07537,
-        direct: 0.02275,
-        shares: 0.003015,
         bonds: 0.02906,
+        direct: 0.02275,
         loans: 0.01195,
         reserves: 0.008596,
+        shares: 0.003015,
       },
       2024,
     ),
     pays: by.abroad.pays.of(
-      { all: 0.06346, direct: 0.033, shares: 0.0008781, bonds: 0.0154, loans: 0.01418 },
+      { all: 0.06346, bonds: 0.0154, direct: 0.033, loans: 0.01418, shares: 0.0008781 },
       2024,
     ),
     countryOwnsAbroadIn: estimatedBy(method.currencySharesFilled),
@@ -196,7 +196,11 @@ export const sanMarino = placeOnMap({
   links: {
     sellsTo: table.links.sellsTo.SMR,
     ownsCompaniesIn: joined(
-      by.links.ownsCompaniesIn.imfDip.of(
+      by.links.ownsCompaniesIn.imfDip.of({ other: 5_550_000 }, 2025, {
+        at: 'IMF DIP, reported by partners, INWD_D_NETLA_FALL_ALL, counterpart SMR, sum of 65 small pairs',
+        note: 'All pairs come to 0.8 billion dollars, and the total of direct investment abroad in the record by kind to 0.9 billion dollars (2024), a difference of -0.1 billion dollars. Two things make that total larger: it leaves in the loans that companies abroad gave to their owners here, which this table takes off, and some countries value companies there at market prices and here by the books, as the USA does.',
+      }),
+      by.links.ownsCompaniesIn.imfDipMeasured.of(
         {
           BEL: 2_350_000,
           BRA: 5_432_000,
@@ -221,10 +225,6 @@ export const sanMarino = placeOnMap({
           }),
         },
       ),
-      by.links.ownsCompaniesIn.imfDipCompaniesOther.of({ other: 5_550_000 }, 2025, {
-        at: 'IMF DIP, reported by partners, INWD_D_NETLA_FALL_ALL, counterpart SMR, sum of 65 small pairs',
-        note: 'All pairs come to 0.8 billion dollars, and the total of direct investment abroad in the record by kind to 0.9 billion dollars (2024), a difference of -0.1 billion dollars. Two things make that total larger: it leaves in the loans that companies abroad gave to their owners here, which this table takes off, and some countries value companies there at market prices and here by the books, as the USA does.',
-      }),
     ),
   },
 

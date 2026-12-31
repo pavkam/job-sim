@@ -29,7 +29,7 @@ export const southSudan = placeOnMap({
     deathsOfWorkingAge: estimatedBy(method.workingAgeDeathsFromAdultMortality),
     suicides: by.population.suicides.of(7.89, 2021),
     beliefs: by.population.beliefs.of(
-      { christian: 0.605, muslim: 0.062, unaffiliated: 0.005, other: 0.334 },
+      { other: 0.334, christian: 0.605, muslim: 0.062, unaffiliated: 0.005 },
       2020,
       {
         at: 'The World Factbook, edition of January 2026, africa/od, People and Society: Religions',
@@ -38,17 +38,17 @@ export const southSudan = placeOnMap({
     ),
     cameFrom: by.population.cameFrom.of(
       {
-        SDN: 0.6661,
-        UGA: 0.1712,
-        COD: 0.1065,
-        ETH: 0.0149,
-        KEN: 0.0111,
-        TCD: 0.006,
-        EGY: 0.006,
         CAF: 0.0053,
-        NGA: 0.0041,
+        COD: 0.1065,
+        EGY: 0.006,
         ERI: 0.0039,
+        ETH: 0.0149,
         IND: 0.0016,
+        KEN: 0.0111,
+        NGA: 0.0041,
+        SDN: 0.6661,
+        TCD: 0.006,
+        UGA: 0.1712,
       },
       2024,
     ),
@@ -112,19 +112,19 @@ export const southSudan = placeOnMap({
   taxation: {
     brings: by.taxation.brings.imfWorld.of(
       {
-        income: 0.022996,
-        social: 0,
-        profit: 0.00567514,
-        consumption: 0.0132241,
-        property: 0,
-        trade: 0.0025423,
         other: 0,
+        consumption: 0.0132241,
+        income: 0.022996,
+        profit: 0.00567514,
+        property: 0,
+        social: 0,
+        trade: 0.0025423,
       },
       2025,
       {
         at: words(
           'IMF WoRLD, sector S1311MIXED, 2024: taxes G11 + social contributions as revenue G1 less taxes G11, grants G13 and other revenue G14, 4.76% of GDP; this kind is ',
-          { income: '51.7%', profit: '12.8%', consumption: '29.8%', trade: '5.7%', rest: '0.0%' },
+          { consumption: '29.8%', income: '51.7%', profit: '12.8%', trade: '5.7%', rest: '0.0%' },
           ' of the taxes, applied to tax_revenue',
         ),
       },
@@ -181,16 +181,16 @@ export const southSudan = placeOnMap({
   links: {
     sellsTo: estimatedBy(method.tradeScaled),
     ownsCompaniesIn: joined(
-      by.links.ownsCompaniesIn.imfDip.of({ NOR: 13_480_000 }, 2024, {
+      by.links.ownsCompaniesIn.imfDip.of({ other: 176_900 }, 2025, {
+        at: 'IMF DIP, reported by partners, INWD_D_NETLA_FALL_ALL, counterpart SSD, sum of 68 small pairs',
+      }),
+      by.links.ownsCompaniesIn.imfDipMeasured.of({ NOR: 13_480_000 }, 2024, {
         at: 'IMF DIP, NOR, reported, INWD_D_NETLA_FALL_ALL, counterpart SSD, 2024',
         note: 'SSD does not report, so this is what NOR reports.',
       }),
-      by.links.ownsCompaniesIn.imfDip.of({ UGA: 8_263_000 }, 2025, {
+      by.links.ownsCompaniesIn.imfDipMeasured.of({ UGA: 8_263_000 }, 2025, {
         at: 'IMF DIP, UGA, reported, INWD_D_NETLA_FALL_ALL, counterpart SSD, 2025',
         note: 'SSD does not report, so this is what UGA reports.',
-      }),
-      by.links.ownsCompaniesIn.imfDipCompaniesOther.of({ other: 176_900 }, 2025, {
-        at: 'IMF DIP, reported by partners, INWD_D_NETLA_FALL_ALL, counterpart SSD, sum of 68 small pairs',
       }),
     ),
   },

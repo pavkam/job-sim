@@ -3,10 +3,11 @@
 //   home_upkeep_share: repairs that owners and people living in the homes pay for in a year.
 // OECD annual national accounts (balance sheets, household spending), OECD revenue statistics, Eurostat use tables, U.S. BEA housing sector.
 // RESUME=1 uses the saved downloads. Downloads are parsed, never executed.
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
-import { parseLine, readTable, toCsv } from './lib/csv.mjs';
+import { mkdirSync } from 'node:fs';
+import { parseLine, toCsv } from './lib/csv.mjs';
 import { donors, median } from './lib/fill.mjs';
 import { curl } from './lib/download.mjs';
+import { existsSync, readFileSync, readTable, save, writeFileSync } from './lib/tables.mjs';
 
 const RAW = 'data/raw/homes';
 const READ = '2026-12-30';
@@ -224,3 +225,4 @@ for (const i of ['home_land_share', 'home_rent_yield', 'home_tax_share', 'home_u
 }
 console.log('split', half, [...split].map(([k, v]) => k + ' ' + v.toFixed(2)).join(' '));
 console.log('open', checks.filter((c) => c.result === 'differs_open').map((c) => c.iso3 + ' ' + c.indicator).join(', '), '| explained', checks.filter((c) => c.result === 'differs_explained').map((c) => c.iso3 + ' ' + c.indicator + ' ' + c.difference_pct).join(', '));
+await save();

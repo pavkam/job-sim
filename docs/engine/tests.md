@@ -5,7 +5,7 @@
 A run depends only on the country's data, the effects, the scenario and its seed. The engine has one source of chance, a seeded generator (mulberry32), started from a hash (FNV-1a) of a text:
 
 - The months of unrest shown on screen are drawn from the country and the seed of the scenario.
-- The strengths in the 200 runs of a band are drawn from the country and the effect. Effects that are likely wrong together, the groups in `data/ties`, also share a draw of their group, so they are high or low together; each keeps its own range. Nothing else goes in, so the band doesn't flicker when you change a curve.
+- The strengths in the 200 runs of a band are drawn from the country and the effect. Effects that are likely wrong together, the groups in `model/effects/ties.ts`, also share a draw of their group, so they are high or low together; each keeps its own range. Nothing else goes in, so the band doesn't flicker when you change a curve.
 
 Nothing reads the clock or `Math.random`. A scenario with the same seed gives exactly the same run.
 

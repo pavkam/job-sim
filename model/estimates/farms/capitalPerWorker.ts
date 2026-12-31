@@ -14,7 +14,6 @@ const list = guesses(
 );
 
 export const capitalPerWorker = {
-  USA: list.of(354_300, 2023),
   AFG: list.of(1340, 2023),
   AGO: list.of(1035, 2023),
   ALB: list.of(12_520, 2023),
@@ -183,6 +182,7 @@ export const capitalPerWorker = {
     note: 'Machines, buildings, herds and planted trees, without the land. The FAO marks the figure for the capital as filled in by the FAO',
   }),
   URY: list.of(66_900, 2023),
+  USA: list.of(354_300, 2023),
   UZB: list.of(3984, 2023),
   VCT: list.of(9793, 2023),
   VNM: list.of(4288, 2023),

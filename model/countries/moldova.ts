@@ -32,7 +32,7 @@ export const moldova = countryModel({
     deathsOfWorkingAge: estimatedBy(method.workingAgeDeathsFromAdultMortality),
     suicides: by.population.suicides.of(14.14, 2021),
     beliefs: by.population.beliefs.of(
-      { christian: 0.927, unaffiliated: 0.0025, other: 0.07 },
+      { other: 0.07, christian: 0.927, unaffiliated: 0.0025 },
       2014,
       {
         at: 'The World Factbook, edition of January 2026, europe/md, People and Society: Religions',
@@ -103,7 +103,7 @@ export const moldova = countryModel({
       at: 'ILR_CBCT_NOC_RT_A (FI:638), 2020',
     }),
     workplaces: by.work.workplaces.iloWorkplaceSize.of(
-      { small: 0.315, middle: 0.3896, large: 0.2954 },
+      { large: 0.2954, middle: 0.3896, small: 0.315 },
       2025,
       {
         at: 'EMP_TEMP_SEX_ECO_EST_NB, BA:571, making, building, mines and power, and market services, 2025',
@@ -127,7 +127,7 @@ export const moldova = countryModel({
         method.detailSplitUs,
       ),
     ),
-    pay: estimatedBy(method.healthPayRelation, method.payByOccupationUsSpread),
+    pay: estimatedBy(method.payByOccupationUsSpread, method.healthPayRelation),
     byIsco: by.jobs.byIsco.of(
       {
         '1': 85_843,
@@ -220,12 +220,12 @@ export const moldova = countryModel({
     }),
     assetsAbroad: by.state.assetsAbroad.of(0.00001917, 2025),
     stateOwesTo: by.state.stateOwesTo.imfMfs.of(
-      { abroad: 0.5974, central_bank: 0.08986, banks: 0.1936, funds: 0.02384, others: 0.09527 },
+      { abroad: 0.5974, banks: 0.1936, central_bank: 0.08986, funds: 0.02384, others: 0.09527 },
       2025,
     ),
     invests: estimatedBy(method.fillMedian),
     stateOwesIn: by.state.stateOwesIn.wbPublicDebtCurrency.of(
-      { own: 0.40264, other: 0.59736 },
+      { other: 0.59736, own: 0.40264 },
       2026,
     ),
   },
@@ -233,26 +233,26 @@ export const moldova = countryModel({
   taxation: normalTaxation.adjusted({
     brings: by.taxation.brings.oecdTaxes.of(
       {
-        income: 0.0279129,
-        social: 0.108062,
-        profit: 0.0291849,
-        consumption: 0.152747,
-        property: 0.00269155,
-        trade: 0.00794231,
         other: 0,
+        consumption: 0.152747,
+        income: 0.0279129,
+        profit: 0.0291849,
+        property: 0.00269155,
+        social: 0.108062,
+        trade: 0.00794231,
       },
       2025,
       {
         at: words(
           'OECD Global Revenue Statistics (DF_RSGLOBAL), sector S13, 2024, 31.50% of GDP; this kind is ',
           {
-            income: '8.5%',
-            social: '32.9%',
-            profit: '8.9%',
-            consumption: '46.5%',
-            property: '0.8%',
-            trade: '2.4%',
             other: '0.0%',
+            consumption: '46.5%',
+            income: '8.5%',
+            profit: '8.9%',
+            property: '0.8%',
+            social: '32.9%',
+            trade: '2.4%',
           },
           ' of the taxes, applied to tax_revenue',
         ),
@@ -331,62 +331,62 @@ export const moldova = countryModel({
     sentHome: by.abroad.sentHome.of(0.0941619, 2025),
     sentAway: by.abroad.sentAway.of(0.0247528, 2025),
     exportsBilledIn: by.abroad.exportsBilledIn.of(
-      { USD: 0.45, EUR: 0.53, own: 0, other: 0.02 },
+      { other: 0.02, EUR: 0.53, own: 0, USD: 0.45 },
       2023,
     ),
     importsBilledIn: by.abroad.importsBilledIn.of(
-      { USD: 0.42, EUR: 0.53, own: 0.02, other: 0.03 },
+      { other: 0.03, EUR: 0.53, own: 0.02, USD: 0.42 },
       2023,
     ),
     soldAtWorldPrice: by.abroad.soldAtWorldPrice.of(
-      { fuel: 0.0122, metals: 0.0144, food: 0.3639 },
+      { food: 0.3639, fuel: 0.0122, metals: 0.0144 },
       2025,
     ),
     boughtAtWorldPrice: by.abroad.boughtAtWorldPrice.of(
-      { fuel: 0.1835, metals: 0.0065, food: 0.1302 },
+      { food: 0.1302, fuel: 0.1835, metals: 0.0065 },
       2025,
     ),
     countryOwnsAbroad: by.abroad.countryOwnsAbroad.imfIipKinds.of(
       {
         all: 0.4204,
-        direct: 0.03482,
-        shares: 0.001144,
         bonds: 0.005795,
+        derivatives: 0,
+        direct: 0.03482,
         loans: 0.08339,
         reserves: 0.2953,
-        derivatives: 0,
+        shares: 0.001144,
       },
       2025,
     ),
     countryOwesAbroad: by.abroad.countryOwesAbroad.of(
       {
         all: 0.7841,
-        direct: 0.3035,
-        shares: 0.001265,
         bonds: 0.00005191,
-        loans: 0.4793,
         derivatives: 0,
+        direct: 0.3035,
+        loans: 0.4793,
+        shares: 0.001265,
       },
       2025,
     ),
     earns: by.abroad.earns.of(
       {
         all: 0.009991,
-        direct: 0.0005015,
-        shares: 0.00007126,
         bonds: 0.0005671,
+        direct: 0.0005015,
         loans: 0.0009421,
         reserves: 0.007909,
+        shares: 0.00007126,
       },
       2025,
     ),
     pays: by.abroad.pays.of(
-      { all: 0.04693, direct: 0.03829, shares: 0.00008681, bonds: 0, loans: 0.008558 },
+      { all: 0.04693, bonds: 0, direct: 0.03829, loans: 0.008558, shares: 0.00008681 },
       2025,
     ),
     rateOfOtherBanks: estimatedBy(method.policyRateAbroad),
     stateDebtAbroadIn: by.abroad.stateDebtAbroadIn.of(
-      { USD: 0.3607, EUR: 0.5597, other: 0.07963 },
+      { other: 0.07963, EUR: 0.5597, USD: 0.3607 },
       2025,
       {
         note: words(
@@ -403,52 +403,52 @@ export const moldova = countryModel({
     countryOwesAbroadIn: estimatedBy(method.currencySharesFilled),
     agreements: by.abroad.agreements.wtoRta.of(
       {
-        rta_102: 1996,
-        rta_1125: 2021,
-        rta_1154: 2024,
-        rta_1339: 1996,
         rta_4: 2007,
         rta_49: 1995,
+        rta_102: 1996,
         rta_574: 2005,
         rta_620: 2003,
         rta_762: 2012,
         rta_850: 2014,
         rta_931: 2016,
+        rta_1125: 2021,
+        rta_1154: 2024,
+        rta_1339: 1996,
       },
       2026,
       {
         at: words(
           'Export of all agreements, sheet 1, RTA ID ',
           {
-            rta_102: '102,',
-            rta_1125: '1125,',
-            rta_1154: '1154,',
-            rta_1339: '1339,',
             rta_4: '4,',
             rta_49: '49,',
+            rta_102: '102,',
             rta_574: '574,',
             rta_620: '620,',
             rta_762: '762,',
             rta_850: '850,',
             rta_931: '931,',
+            rta_1125: '1125,',
+            rta_1154: '1154,',
+            rta_1339: '1339,',
           },
           ' columns Current signatories, Type and Entry into Force',
         ),
         note: words(
           '',
           {
-            rta_102: 'Kyrgyz Republic - Moldova, Republic of:',
-            rta_1125: 'United Kingdom - Moldova, Republic of:',
-            rta_1154: 'EFTA - Moldova, Republic of:',
-            rta_1339: 'Moldova, Republic of - Azerbaijan:',
             rta_4: 'Central European Free Trade Agreement (CEFTA) 2006:',
             rta_49: 'Armenia - Moldova, Republic of:',
+            rta_102: 'Kyrgyz Republic - Moldova, Republic of:',
             rta_574: 'Ukraine - Moldova, Republic of:',
             rta_620: 'GUAM:',
             rta_762:
               'Treaty on a Free Trade Area between members of the Commonwealth of Independent States (CIS):',
             rta_850: 'EU - Moldova, Republic of:',
             rta_931: 'Türkiye - Moldova, Republic of:',
+            rta_1125: 'United Kingdom - Moldova, Republic of:',
+            rta_1154: 'EFTA - Moldova, Republic of:',
+            rta_1339: 'Moldova, Republic of - Azerbaijan:',
           },
           ' free trade in goods.',
         ),
@@ -459,7 +459,11 @@ export const moldova = countryModel({
   links: {
     sellsTo: table.links.sellsTo.MDA,
     ownsCompaniesIn: joined(
-      by.links.ownsCompaniesIn.imfDip.of(
+      by.links.ownsCompaniesIn.imfDip.of({ other: 101_800_000 }, 2025, {
+        at: 'IMF DIP, reported by partners, INWD_D_NETLA_FALL_ALL, counterpart MDA, sum of 68 small pairs',
+        note: 'All pairs come to 0.5 billion dollars, and the total of direct investment abroad in the record by kind to 0.7 billion dollars (2025), a difference of -0.3 billion dollars. Two things make that total larger: it leaves in the loans that companies abroad gave to their owners here, which this table takes off, and some countries value companies there at market prices and here by the books, as the USA does.',
+      }),
+      by.links.ownsCompaniesIn.imfDipMeasured.of(
         {
           CYP: 41_140_000,
           CZE: 48_100_000,
@@ -480,10 +484,6 @@ export const moldova = countryModel({
           }),
         },
       ),
-      by.links.ownsCompaniesIn.imfDipCompaniesOther.of({ other: 101_800_000 }, 2025, {
-        at: 'IMF DIP, reported by partners, INWD_D_NETLA_FALL_ALL, counterpart MDA, sum of 68 small pairs',
-        note: 'All pairs come to 0.5 billion dollars, and the total of direct investment abroad in the record by kind to 0.7 billion dollars (2025), a difference of -0.3 billion dollars. Two things make that total larger: it leaves in the loans that companies abroad gave to their owners here, which this table takes off, and some countries value companies there at market prices and here by the books, as the USA does.',
-      }),
     ),
   },
 
@@ -636,7 +636,7 @@ export const moldova = countryModel({
 
   farms: {
     workers: by.farms.workers.of(
-      { employees: 0.07783, employers: 0.0003231, alone: 0.8987, helping: 0.02317 },
+      { alone: 0.8987, employees: 0.07783, employers: 0.0003231, helping: 0.02317 },
       2025,
       { at: 'EMP_TEMP_SEX_STE_ECO_NB, BA:571, ECO_AGGREGATE_AGR, 2025' },
     ),

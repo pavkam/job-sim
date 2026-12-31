@@ -18,7 +18,7 @@ export const saintHelena = placeOnMap({
       note: 'At the age of 57.1, if people of each age go on dying as often as now',
     }),
     beliefs: by.population.beliefs.of(
-      { christian: 0.784, unaffiliated: 0.09, other: 0.125 },
+      { other: 0.125, christian: 0.784, unaffiliated: 0.09 },
       2021,
       {
         at: 'The World Factbook, edition of January 2026, africa/sh, People and Society: Religions',
@@ -39,10 +39,13 @@ export const saintHelena = placeOnMap({
 
   links: {
     ownsCompaniesIn: joined(
-      by.links.ownsCompaniesIn.imfDip.of({ ITA: 507_600, SRB: 489_700, USA: 118_000_000 }, 2025),
-      by.links.ownsCompaniesIn.imfDipCompaniesOther.of({ other: 60_210 }, 2025, {
+      by.links.ownsCompaniesIn.imfDip.of({ other: 60_210 }, 2025, {
         at: 'IMF DIP, reported by partners, INWD_D_NETLA_FALL_ALL, counterpart SHN, sum of 65 small pairs',
       }),
+      by.links.ownsCompaniesIn.imfDipMeasured.of(
+        { ITA: 507_600, SRB: 489_700, USA: 118_000_000 },
+        2025,
+      ),
     ),
   },
 

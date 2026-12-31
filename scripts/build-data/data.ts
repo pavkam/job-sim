@@ -1,5 +1,5 @@
-/** Reads everything in data/ as it stands, without judging it. check.ts does that. */
-import { existsSync, readdirSync, readFileSync } from 'node:fs';
+/** The columns of each table of records, and the lists of data/taxonomy as they stand. check.ts judges them. */
+import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { parseCsv } from '../../src/engine/csv.ts';
 
@@ -55,7 +55,7 @@ export const TABLES = {
   ],
   sources: ['source_id', 'title', 'publisher', 'url', 'accessed', 'licence'],
   methods: ['method_id', 'title', 'explanation', 'formula', 'inputs'],
-  /** Each method's formula in TeX, see data/formulas/README.md. */
+  /** Each method's formula in TeX, see docs/engine/formulas.md. */
   formulas: ['method_id', 'formula_tex', 'where', 'numbers_tex', 'values'],
   checks: [
     'iso3',
@@ -117,13 +117,13 @@ export const TABLES = {
   ],
 } as const;
 export type TableId = keyof typeof TABLES;
-/** Columns that a file may leave out. */
+/** Columns that a row may leave out. */
 export const OPTIONAL: Readonly<Partial<Record<TableId, readonly string[]>>> = {
   checks: ['second_year', 'compared_value'],
   episode_checks: ['second_year', 'compared_value'],
 };
 /** Effects set by the model itself, see docs/MODEL.md. */
-const OWN_RULES = 'effects/model.csv';
+const OWN_RULES = 'effects/model.';
 
 export interface Data {
   readonly tables: Readonly<Record<TableId, readonly Row[]>>;
@@ -153,48 +153,16 @@ function readFile(
   return rows;
 }
 
-/** One table from all of its files. What is wrong with their columns is added to `problems`. */
-export function readTable(
-  root: string,
-  table: TableId,
-  problems: string[] = [],
-  folder: string = table,
-): Row[] {
-  if (!existsSync(join(root, folder))) {
-    return [];
-  }
-  return readdirSync(join(root, folder))
-    .filter(name => name.endsWith('.csv'))
-    .sort()
-    .flatMap(name => readFile(root, `${folder}/${name}`, TABLES[table], problems));
-}
-
-/** The old tables, which model/ was written from. Only the tests that hold the two to each other read them. */
-export function readTables(root: string): Data['tables'] {
-  const read = (table: TableId, folder?: string) => readTable(root, table, undefined, folder);
-  // A rule of ours gives way as soon as there is a sourced effect with the same ID.
-  const effects = read('effects');
+/** A rule of ours gives way as soon as a study gives an effect with the same ID. */
+export function inForce(effects: readonly Row[]): Row[] {
   const sourced = new Set(
     effects
       .filter(({ at, cells }) => !at.startsWith(OWN_RULES) && cells.form !== 'note')
       .map(({ cells }) => cells.effect_id),
   );
-  const kept = effects.filter(
+  return effects.filter(
     ({ at, cells }) => !at.startsWith(OWN_RULES) || !sourced.has(cells.effect_id),
   );
-
-  return {
-    facts: read('facts'),
-    episodes: read('episodes'),
-    sources: read('sources'),
-    methods: read('methods'),
-    formulas: read('formulas'),
-    checks: read('checks'),
-    episode_checks: read('episode_checks', 'episodes/checks'),
-    errors: read('errors'),
-    effects: kept,
-    ties: read('ties'),
-  };
 }
 
 /** The names of places, groups and kinds of work. */

@@ -31,7 +31,7 @@ export interface ModelLink {
   readonly from: BoxId;
   readonly to: BoxId;
   readonly path: string;
-  /** Effects from data/effects that carry it. Without any it is plain counting. */
+  /** Effects from model/effects that carry it. Without any it is plain counting. */
   readonly effects: readonly string[];
   /** What happens here where no effect says it. */
   readonly says: string;

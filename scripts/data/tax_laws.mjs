@@ -2,10 +2,11 @@
 // Run: node scripts/data/tax_laws.mjs (RESUME=1 reuses the downloads in data/raw/tax_laws)
 // To add a country: an entry in LAWS. tax and the contributions are functions of a year's pay before contributions, written as the law writes
 // them; breaks are the pays where their slope changes. The steps are the slopes between the breaks.
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { mkdirSync } from 'node:fs';
 import { quote } from './lib/csv.mjs';
 import { pdfText, quoteFrom } from './lib/pdf.mjs';
 import { curl } from './lib/download.mjs';
+import { existsSync, readFileSync, save, writeFileSync } from './lib/tables.mjs';
 
 const READ = '2026-12-30';
 const WHO = 'researcher-2';
@@ -130,3 +131,4 @@ writeFileSync('data/checks/economy_tax_laws.csv', csv([['iso3', 'indicator', 'ca
 writeFileSync('data/sources/tax_laws.csv', csv([['source_id', 'title', 'publisher', 'url', 'accessed', 'licence'], ...sources]));
 writeFileSync('data/methods/tax_laws.csv', csv([['method_id', 'title', 'explanation', 'formula', 'inputs'], ...methods]));
 console.log(facts.length + ' records');
+await save();

@@ -34,13 +34,13 @@ export const jordan = countryModel({
     suicides: by.population.suicides.of(0.6, 2021),
     beliefs: by.population.beliefs.of(
       {
-        christian: 0.021,
-        muslim: 0.971,
-        unaffiliated: 0.0005,
+        other: 0.001,
         buddhist: 0.004,
+        christian: 0.021,
         hindu: 0.001,
         jewish: 0.0005,
-        other: 0.001,
+        muslim: 0.971,
+        unaffiliated: 0.0005,
       },
       2020,
       {
@@ -50,14 +50,14 @@ export const jordan = countryModel({
     ),
     cameFrom: by.population.cameFrom.of(
       {
-        PSE: 0.4507,
-        SYR: 0.3018,
+        BGD: 0.005,
         EGY: 0.1454,
         IRQ: 0.0415,
-        YEM: 0.0074,
         LBY: 0.0055,
-        BGD: 0.005,
         PHL: 0.0043,
+        PSE: 0.4507,
+        SYR: 0.3018,
+        YEM: 0.0074,
       },
       2024,
     ),
@@ -120,7 +120,7 @@ export const jordan = countryModel({
     ageWithoutCitizenship: estimatedBy(method.noncitizenAge),
     lowestPay: estimatedBy(method.minimumToMiddle),
     workplaces: by.work.workplaces.iloWorkplaceSize.of(
-      { small: 0.7647, middle: 0.1042, large: 0.1311 },
+      { large: 0.1311, middle: 0.1042, small: 0.7647 },
       2019,
       {
         at: 'EMP_TEMP_SEX_ECO_EST_NB, BA:682, making, building, mines and power, and market services, 2019',
@@ -144,7 +144,7 @@ export const jordan = countryModel({
         method.detailSplitUs,
       ),
     ),
-    pay: estimatedBy(method.healthPayRelation, method.payByOccupationUsSpread),
+    pay: estimatedBy(method.payByOccupationUsSpread, method.healthPayRelation),
     byIsco: by.jobs.byIsco.of(
       {
         '1': 5633,
@@ -216,7 +216,7 @@ export const jordan = countryModel({
     yearsUntilRepaid: estimatedBy(method.fillMedian),
     trusted: estimatedBy(method.gapMedianPeers),
     stateOwesTo: by.state.stateOwesTo.imfMfs.of(
-      { abroad: 0.411, central_bank: 0.01402, banks: 0.4536, funds: 0, others: 0.1214 },
+      { abroad: 0.411, banks: 0.4536, central_bank: 0.01402, funds: 0, others: 0.1214 },
       2025,
       {
         at: 'IMF MFS_CBS, MFS_ODC, MFS_OFC, JOR, 2025, claims on central (S1311MIXED) and on state and local government (S13M1), over WEO GGXWDG_NGDP x NGDP. Abroad: World Bank external debt statistics DT.DOD.DECT.CD.GG.AR.US over WEO debt, end of 2025',
@@ -236,26 +236,26 @@ export const jordan = countryModel({
   taxation: normalTaxation.adjusted({
     brings: by.taxation.brings.imfWorld.of(
       {
-        income: 0.0114922,
-        social: 0.00014213,
-        profit: 0.0356687,
-        consumption: 0.122933,
-        property: 0.00316746,
-        trade: 0.00747776,
         other: 0.00503545,
+        consumption: 0.122933,
+        income: 0.0114922,
+        profit: 0.0356687,
+        property: 0.00316746,
+        social: 0.00014213,
+        trade: 0.00747776,
       },
       2025,
       {
         at: words(
           'IMF WoRLD, sector S1311MIXED, 2024: taxes G11 + social security contributions G121, 15.40% of GDP; this kind is ',
           {
-            income: '6.2%',
-            social: '0.1%',
-            profit: '19.2%',
-            consumption: '66.1%',
-            property: '1.7%',
-            trade: '4.0%',
             other: '2.7%',
+            consumption: '66.1%',
+            income: '6.2%',
+            profit: '19.2%',
+            property: '1.7%',
+            social: '0.1%',
+            trade: '4.0%',
           },
           ' of the taxes, applied to tax_revenue',
         ),
@@ -318,31 +318,31 @@ export const jordan = countryModel({
     sentHome: by.abroad.sentHome.of(0.0901429, 2025),
     sentAway: by.abroad.sentAway.of(0.0286649, 2025),
     exportsBilledIn: by.abroad.exportsBilledIn.of(
-      { USD: 0.8645, EUR: 0.01249, own: 0.03704, other: 0.08595 },
+      { other: 0.08595, EUR: 0.01249, own: 0.03704, USD: 0.8645 },
       2023,
     ),
     importsBilledIn: by.abroad.importsBilledIn.of(
-      { USD: 0.5008, EUR: 0.06071, own: 0.1331, other: 0.3054 },
+      { other: 0.3054, EUR: 0.06071, own: 0.1331, USD: 0.5008 },
       2023,
     ),
     soldAtWorldPrice: by.abroad.soldAtWorldPrice.of(
-      { fuel: 0.0036, metals: 0.0631, food: 0.0931 },
+      { food: 0.0931, fuel: 0.0036, metals: 0.0631 },
       2024,
       {
         at: words(
           'World Bank ',
-          { fuel: 'TX.VAL.FUEL.ZS.UN', metals: 'TX.VAL.MMTL.ZS.UN', food: 'TX.VAL.FOOD.ZS.UN' },
+          { food: 'TX.VAL.FOOD.ZS.UN', fuel: 'TX.VAL.FUEL.ZS.UN', metals: 'TX.VAL.MMTL.ZS.UN' },
           ' x TX.VAL.MRCH.CD.WT / BX.GSR.GNFS.CD, mean of 2022, 2023, 2024',
         ),
       },
     ),
     boughtAtWorldPrice: by.abroad.boughtAtWorldPrice.of(
-      { fuel: 0.1197, metals: 0.0198, food: 0.1885 },
+      { food: 0.1885, fuel: 0.1197, metals: 0.0198 },
       2024,
       {
         at: words(
           'World Bank ',
-          { fuel: 'TM.VAL.FUEL.ZS.UN', metals: 'TM.VAL.MMTL.ZS.UN', food: 'TM.VAL.FOOD.ZS.UN' },
+          { food: 'TM.VAL.FOOD.ZS.UN', fuel: 'TM.VAL.FUEL.ZS.UN', metals: 'TM.VAL.MMTL.ZS.UN' },
           ' x TM.VAL.MRCH.CD.WT / BM.GSR.GNFS.CD, mean of 2022, 2023, 2024',
         ),
       },
@@ -350,11 +350,11 @@ export const jordan = countryModel({
     countryOwnsAbroad: by.abroad.countryOwnsAbroad.imfIipKinds.of(
       {
         all: 0.8232,
-        direct: 0.1603,
-        shares: 0.003582,
         bonds: 0.02535,
+        direct: 0.1603,
         loans: 0.2054,
         reserves: 0.4285,
+        shares: 0.003582,
       },
       2025,
       {
@@ -362,23 +362,23 @@ export const jordan = countryModel({
           'IMF IIP, JOR, A_P, ',
           {
             all: 'IIP,',
-            direct: 'D,',
-            shares: 'P_F5_MV,',
             bonds: 'P_F3_MV,',
+            direct: 'D,',
             loans: 'O,',
             reserves: 'R,',
+            shares: 'P_F5_MV,',
           },
           ' US dollars, 2025',
         ),
       },
     ),
     countryOwesAbroad: by.abroad.countryOwesAbroad.of(
-      { all: 1.581, direct: 0.7456, shares: 0.09199, bonds: 0.1058, loans: 0.6376 },
+      { all: 1.581, bonds: 0.1058, direct: 0.7456, loans: 0.6376, shares: 0.09199 },
       2025,
       {
         at: words(
           'IMF IIP, JOR, L_P, ',
-          { all: 'IIP,', direct: 'D,', shares: 'P_F5_MV,', bonds: 'P_F3_MV,', loans: 'O,' },
+          { all: 'IIP,', bonds: 'P_F3_MV,', direct: 'D,', loans: 'O,', shares: 'P_F5_MV,' },
           ' US dollars, 2025',
         ),
       },
@@ -401,7 +401,7 @@ export const jordan = countryModel({
     rateOfOtherBanks: estimatedBy(method.policyRateAbroad),
     sellsMachines: estimatedBy(method.machineExportSplit),
     stateDebtAbroadIn: by.abroad.stateDebtAbroadIn.of(
-      { USD: 0.7592, EUR: 0.1524, other: 0.0884 },
+      { other: 0.0884, EUR: 0.1524, USD: 0.7592 },
       2025,
       {
         note: words(
@@ -418,42 +418,42 @@ export const jordan = countryModel({
     countryOwesAbroadIn: estimatedBy(method.currencySharesFilled),
     agreements: by.abroad.agreements.wtoRta.of(
       {
-        rta_1106: 2021,
         rta_16: 1998,
         rta_23: 2005,
-        rta_568: 2012,
-        rta_583: 2007,
         rta_68: 2002,
         rta_71: 2001,
         rta_75: 2002,
+        rta_568: 2012,
+        rta_583: 2007,
+        rta_1106: 2021,
       },
       2026,
       {
         at: words(
           'Export of all agreements, sheet 1, RTA ID ',
           {
-            rta_1106: '1106,',
             rta_16: '16,',
             rta_23: '23,',
-            rta_568: '568,',
-            rta_583: '583,',
             rta_68: '68,',
             rta_71: '71,',
             rta_75: '75,',
+            rta_568: '568,',
+            rta_583: '583,',
+            rta_1106: '1106,',
           },
           ' columns Current signatories, Type and Entry into Force',
         ),
         note: words(
           '',
           {
-            rta_1106: 'United Kingdom - Jordan:',
             rta_16: 'Pan-Arab Free Trade Area (PAFTA):',
             rta_23: 'Jordan - Singapore:',
-            rta_568: 'Canada - Jordan:',
-            rta_583: 'Agadir Agreement:',
             rta_68: 'EU - Jordan:',
             rta_71: 'United States - Jordan:',
             rta_75: 'EFTA - Jordan:',
+            rta_568: 'Canada - Jordan:',
+            rta_583: 'Agadir Agreement:',
+            rta_1106: 'United Kingdom - Jordan:',
           },
           ' free trade in goods.',
         ),
@@ -464,7 +464,11 @@ export const jordan = countryModel({
   links: {
     sellsTo: table.links.sellsTo.JOR,
     ownsCompaniesIn: joined(
-      by.links.ownsCompaniesIn.imfDip.of(
+      by.links.ownsCompaniesIn.imfDip.of({ other: 358_700_000 }, 2025, {
+        at: 'IMF DIP, reported by partners, INWD_D_NETLA_FALL_ALL, counterpart JOR, sum of 73 small pairs',
+        note: 'All pairs come to 8.8 billion dollars, and the total of direct investment abroad in the record by kind to 9.9 billion dollars (2025), a difference of -1.1 billion dollars. Two things make that total larger: it leaves in the loans that companies abroad gave to their owners here, which this table takes off, and some countries value companies there at market prices and here by the books, as the USA does.',
+      }),
+      by.links.ownsCompaniesIn.imfDipMeasured.of(
         {
           BHR: 247_200_000,
           CHN: 70_270_000,
@@ -487,17 +491,13 @@ export const jordan = countryModel({
           }),
         },
       ),
-      by.links.ownsCompaniesIn.imfDip.of({ GBR: 1_508_000_000 }, 2024, {
+      by.links.ownsCompaniesIn.imfDipMeasured.of({ GBR: 1_508_000_000 }, 2024, {
         at: 'IMF DIP, GBR, reported, INWD_D_NETLA_FALL_ALL, counterpart JOR, 2024',
         note: 'JOR does not report, so this is what GBR reports.',
       }),
-      by.links.ownsCompaniesIn.imfDip.of({ SAU: 6_743_000_000 }, 2023, {
+      by.links.ownsCompaniesIn.imfDipMeasured.of({ SAU: 6_743_000_000 }, 2023, {
         at: 'IMF DIP, SAU, reported, INWD_D_NETLA_FALL_ALL, counterpart JOR, 2023',
         note: 'JOR does not report, so this is what SAU reports.',
-      }),
-      by.links.ownsCompaniesIn.imfDipCompaniesOther.of({ other: 358_700_000 }, 2025, {
-        at: 'IMF DIP, reported by partners, INWD_D_NETLA_FALL_ALL, counterpart JOR, sum of 73 small pairs',
-        note: 'All pairs come to 8.8 billion dollars, and the total of direct investment abroad in the record by kind to 9.9 billion dollars (2025), a difference of -1.1 billion dollars. Two things make that total larger: it leaves in the loans that companies abroad gave to their owners here, which this table takes off, and some countries value companies there at market prices and here by the books, as the USA does.',
       }),
     ),
   },
@@ -616,7 +616,7 @@ export const jordan = countryModel({
   farms: {
     capitalPerWorker: estimatedBy(method.farmCapital),
     workers: by.farms.workers.of(
-      { employees: 0.8706, employers: 0.0269, alone: 0.09036, helping: 0.01211 },
+      { alone: 0.09036, employees: 0.8706, employers: 0.0269, helping: 0.01211 },
       2025,
       { at: 'EMP_TEMP_SEX_STE_ECO_NB, BA:682, ECO_AGGREGATE_AGR, 2025' },
     ),

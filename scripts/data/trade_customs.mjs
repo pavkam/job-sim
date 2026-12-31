@@ -1,9 +1,10 @@
 // What customs the United States takes on goods, by the country they come from: customs_rate_paid. Duties counted over the
 // worth of imports, by the Census Bureau, as USAFacts prints them. RESUME=1 uses the saved download. It is parsed, never executed.
 // Customs of other countries are not here: the tables we had may not be passed on (see data/LICENCES.md).
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
-import { readTable, toCsv } from './lib/csv.mjs';
+import { mkdirSync } from 'node:fs';
+import { toCsv } from './lib/csv.mjs';
 import { curl } from './lib/download.mjs';
+import { existsSync, readFileSync, readTable, save, writeFileSync } from './lib/tables.mjs';
 
 const RAW = 'data/raw/trade_customs';
 const READ = '2026-12-30';
@@ -44,3 +45,4 @@ writeFileSync('data/methods/trade_customs.csv', toCsv(['method_id', 'title', 'ex
   { method_id: 'm_customs_usa', title: 'American customs today', explanation: 'The United States raised its customs in 2025 and changed them several times since. Tables of rates are too old for that. So we take the customs that were counted at the border in one month and divide them by what the goods were worth.', formula: 'rate = customs counted in the month / worth of the goods', inputs: '' },
 ]));
 console.log(facts.length + ' rows; in the table but not ours: ' + [...usa.keys()].filter((p) => !places.has(p)).join(', '));
+await save();

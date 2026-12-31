@@ -30,7 +30,7 @@ export const latvia = countryModel({
     }),
     deathsOfWorkingAge: estimatedBy(method.workingAgeDeathsFromAdultMortality),
     suicides: by.population.suicides.of(15.21, 2021),
-    beliefs: by.population.beliefs.of({ christian: 0.764, other: 0.236 }, 2017, {
+    beliefs: by.population.beliefs.of({ other: 0.236, christian: 0.764 }, 2017, {
       at: 'The World Factbook, edition of January 2026, europe/lg, People and Society: Religions',
       note: 'The Factbook lists: Lutheran 36.2%, Roman Catholic 19.5%, Orthodox 19.1%, other Christian 1.6%, other 0.1%, unspecified/none 23.5% (2017 est.). We add up the groups it names into seven.',
     }),
@@ -101,7 +101,7 @@ export const latvia = countryModel({
     lowestPay: by.work.lowestPay.oecdMinimumWage.of(0.448, 2025),
     agreementsCover: by.work.agreementsCover.oecdAgreements.of(0.316, 2022),
     workplaces: by.work.workplaces.eurostatCompanySize.of(
-      { small: 0.3311, middle: 0.2371, large: 0.4318 },
+      { large: 0.4318, middle: 0.2371, small: 0.3311 },
       2024,
       { at: 'sbs_sc_ovw, EMP_NR, B-S_X_O_S94, LV, 2024' },
     ),
@@ -236,7 +236,7 @@ export const latvia = countryModel({
       note: 'End of 2025. loans and deposits 2.1, bonds 0.4, shares 0.1 billion dollars. A fund that the country counts outside the state is not in it, nor are the reserves of the central bank.',
     }),
     stateOwesTo: by.state.stateOwesTo.eurostatGov10ddGgd.of(
-      { abroad: 0.7426, central_bank: 0.1555, banks: 0.04349, funds: 0.02348, others: 0.03493 },
+      { abroad: 0.7426, banks: 0.04349, central_bank: 0.1555, funds: 0.02348, others: 0.03493 },
       2025,
       {
         at: 'gov_10dd_ggd, GD, S13, TOTAL, MIO_NAC, LV, 2025, sector2 S2, S121, S122_S123, S124-S129 over S1_S2',
@@ -248,39 +248,39 @@ export const latvia = countryModel({
     }),
     budgetRule: by.state.budgetRule.euProtocol12.of({ number: 1 }, 2026),
     ruleLimits: joined(
-      by.state.ruleLimits.euProtocol12.of({ union: { debt: 0.6, deficit: 0.03 } }, 2026),
       by.state.ruleLimits.eu20241263.of(
-        { union: { debt_fall: 0.005, debt_fall_high: 0.01 } },
+        { union: { debt_fall_high: 0.01, debt_fall: 0.005 } },
         2026,
       ),
+      by.state.ruleLimits.euProtocol12.of({ union: { debt: 0.6, deficit: 0.03 } }, 2026),
       by.state.ruleLimits.eu20241264.of({ union: { deficit_cut: 0.005 } }, 2026),
     ),
-    ruleYears: by.state.ruleYears.of({ union: { plan: 4, plan_longest: 7 } }, 2026),
+    ruleYears: by.state.ruleYears.of({ union: { plan_longest: 7, plan: 4 } }, 2026),
   },
 
   taxation: normalTaxation.adjusted({
     brings: by.taxation.brings.oecdTaxes.of(
       {
-        income: 0.0709607,
-        social: 0.109301,
-        profit: 0.0195606,
-        consumption: 0.139403,
-        property: 0.00734702,
-        trade: 0.00154935,
         other: 0.0000788244,
+        consumption: 0.139403,
+        income: 0.0709607,
+        profit: 0.0195606,
+        property: 0.00734702,
+        social: 0.109301,
+        trade: 0.00154935,
       },
       2025,
       {
         at: words(
           'OECD Global Revenue Statistics (DF_RSGLOBAL), sector S13, 2024, 34.64% of GDP; this kind is ',
           {
-            income: '20.4%',
-            social: '31.4%',
-            profit: '5.6%',
-            consumption: '40.0%',
-            property: '2.1%',
-            trade: '0.4%',
             other: '0.0%',
+            consumption: '40.0%',
+            income: '20.4%',
+            profit: '5.6%',
+            property: '2.1%',
+            social: '31.4%',
+            trade: '0.4%',
           },
           ' of the taxes, applied to tax_revenue',
         ),
@@ -374,59 +374,59 @@ export const latvia = countryModel({
     sentHome: by.abroad.sentHome.of(0.0292541, 2025),
     sentAway: by.abroad.sentAway.of(0.0136267, 2025),
     exportsBilledIn: by.abroad.exportsBilledIn.of(
-      { USD: 0.05854, EUR: 0.941, other: 0.0005014 },
+      { other: 0.0005014, EUR: 0.941, USD: 0.05854 },
       2023,
       { note: note.exportsBilledIn2 },
     ),
     importsBilledIn: by.abroad.importsBilledIn.of(
-      { USD: 0.06186, EUR: 0.9216, other: 0.01658 },
+      { other: 0.01658, EUR: 0.9216, USD: 0.06186 },
       2023,
       { note: note.importsBilledIn2 },
     ),
     soldAtWorldPrice: by.abroad.soldAtWorldPrice.of(
-      { fuel: 0.0586, metals: 0.0135, food: 0.1727 },
+      { food: 0.1727, fuel: 0.0586, metals: 0.0135 },
       2025,
     ),
     boughtAtWorldPrice: by.abroad.boughtAtWorldPrice.of(
-      { fuel: 0.0942, metals: 0.0105, food: 0.1575 },
+      { food: 0.1575, fuel: 0.0942, metals: 0.0105 },
       2025,
     ),
     countryOwnsAbroad: by.abroad.countryOwnsAbroad.imfIipKinds.of(
       {
         all: 1.449,
-        direct: 0.202,
-        shares: 0.2965,
         bonds: 0.3221,
+        derivatives: 0.001378,
+        direct: 0.202,
         loans: 0.5018,
         reserves: 0.1253,
-        derivatives: 0.001378,
+        shares: 0.2965,
       },
       2025,
     ),
     countryOwesAbroad: by.abroad.countryOwesAbroad.of(
       {
         all: 1.638,
-        direct: 0.6939,
-        shares: 0.01357,
         bonds: 0.3651,
-        loans: 0.5632,
         derivatives: 0.002249,
+        direct: 0.6939,
+        loans: 0.5632,
+        shares: 0.01357,
       },
       2025,
     ),
     earns: by.abroad.earns.of(
       {
         all: 0.0436,
-        direct: 0.01942,
-        shares: 0.005061,
         bonds: 0.005854,
+        direct: 0.01942,
         loans: 0.009383,
         reserves: 0.003906,
+        shares: 0.005061,
       },
       2025,
     ),
     pays: by.abroad.pays.of(
-      { all: 0.07016, direct: 0.04841, shares: 0.0004417, bonds: 0.009373, loans: 0.01196 },
+      { all: 0.07016, bonds: 0.009373, direct: 0.04841, loans: 0.01196, shares: 0.0004417 },
       2025,
     ),
     rateOfOtherBanks: estimatedBy(method.policyRateAbroad),
@@ -575,7 +575,7 @@ export const latvia = countryModel({
   farms: {
     capitalPerWorker: estimatedBy(method.farmCapital),
     workers: by.farms.workers.of(
-      { employees: 0.5406, employers: 0.09153, alone: 0.2809, helping: 0.08694 },
+      { alone: 0.2809, employees: 0.5406, employers: 0.09153, helping: 0.08694 },
       2025,
       { at: 'EMP_TEMP_SEX_STE_ECO_NB, BA:2246, ECO_AGGREGATE_AGR, 2025' },
     ),
@@ -634,11 +634,11 @@ export const latvia = countryModel({
     eatOutCheaply: estimatedBy(method.eatingOutCheapFill),
     holds: by.households.holds.of(
       {
-        equity_listed: 0.013671,
-        business_unlisted: 0.22531,
-        housing: 0.42492,
-        deposits: 0.20335,
         bonds: 0.0060333,
+        business_unlisted: 0.22531,
+        deposits: 0.20335,
+        equity_listed: 0.013671,
+        housing: 0.42492,
         pensions: 0.12671,
       },
       2023,
@@ -667,8 +667,8 @@ export const latvia = countryModel({
     livesAs: by.households.livesAs.of(
       {
         alone: 0.1922,
-        couple: 0.1013,
         couple_children: 0.423,
+        couple: 0.1013,
         parent_alone: 0.1037,
         wider: 0.1799,
       },
@@ -678,8 +678,8 @@ export const latvia = countryModel({
           'GED_TWAP_HHT_NB, BA:2246, ',
           {
             alone: 'HHT_AGGREGATE_O,',
-            couple: 'HHT_AGGREGATE_C,',
             couple_children: 'HHT_AGGREGATE_K,',
+            couple: 'HHT_AGGREGATE_C,',
             parent_alone: 'HHT_AGGREGATE_L,',
             wider: 'HHT_AGGREGATE_E,',
           },
@@ -689,19 +689,19 @@ export const latvia = countryModel({
     ),
     atWorkByHousehold: by.households.atWorkByHousehold.of(
       {
-        women: {
-          alone: 0.8414,
-          couple: 0.8169,
-          couple_children: 0.7871,
-          parent_alone: 0.853,
-          wider: 0.7397,
-        },
         men: {
           alone: 0.8589,
-          couple: 0.8228,
           couple_children: 0.9132,
+          couple: 0.8228,
           parent_alone: 0.9241,
           wider: 0.7694,
+        },
+        women: {
+          alone: 0.8414,
+          couple_children: 0.7871,
+          couple: 0.8169,
+          parent_alone: 0.853,
+          wider: 0.7397,
         },
       },
       2024,
@@ -709,16 +709,16 @@ export const latvia = countryModel({
         at: words(
           'GED_PEPR_SEX_HHT_CHL_RT, BA:2246, ',
           {
-            'women.alone': 'SEX_F, HHT_AGGREGATE_O,',
             'men.alone': 'SEX_M, HHT_AGGREGATE_O,',
-            'women.couple': 'SEX_F, HHT_AGGREGATE_C,',
-            'men.couple': 'SEX_M, HHT_AGGREGATE_C,',
-            'women.couple_children': 'SEX_F, HHT_AGGREGATE_K,',
             'men.couple_children': 'SEX_M, HHT_AGGREGATE_K,',
-            'women.parent_alone': 'SEX_F, HHT_AGGREGATE_L,',
+            'men.couple': 'SEX_M, HHT_AGGREGATE_C,',
             'men.parent_alone': 'SEX_M, HHT_AGGREGATE_L,',
-            'women.wider': 'SEX_F, HHT_AGGREGATE_E,',
             'men.wider': 'SEX_M, HHT_AGGREGATE_E,',
+            'women.alone': 'SEX_F, HHT_AGGREGATE_O,',
+            'women.couple_children': 'SEX_F, HHT_AGGREGATE_K,',
+            'women.couple': 'SEX_F, HHT_AGGREGATE_C,',
+            'women.parent_alone': 'SEX_F, HHT_AGGREGATE_L,',
+            'women.wider': 'SEX_F, HHT_AGGREGATE_E,',
           },
           ' 2024',
         ),
@@ -732,11 +732,11 @@ export const latvia = countryModel({
   homes: {
     tenure: by.homes.tenure.oecdHm13.of(
       {
-        own_outright: 0.6984,
+        other: 0.0787,
         own_mortgage: 0.1085,
+        own_outright: 0.6984,
         rent_market: 0.06749,
         rent_reduced: 0.04698,
-        other: 0.0787,
       },
       2024,
     ),

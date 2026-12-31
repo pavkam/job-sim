@@ -33,7 +33,7 @@ export const oman = countryModel({
     deathsOfWorkingAge: estimatedBy(method.workingAgeDeathsFromAdultMortality),
     suicides: by.population.suicides.of(0.91, 2021),
     beliefs: by.population.beliefs.of(
-      { christian: 0.064, muslim: 0.859, unaffiliated: 0.02, hindu: 0.057 },
+      { christian: 0.064, hindu: 0.057, muslim: 0.859, unaffiliated: 0.02 },
       2020,
       {
         at: 'The World Factbook, edition of January 2026, middle-east/mu, People and Society: Religions',
@@ -42,16 +42,16 @@ export const oman = countryModel({
     ),
     cameFrom: by.population.cameFrom.of(
       {
-        IND: 0.3517,
         BGD: 0.3228,
-        PAK: 0.1228,
         EGY: 0.0372,
-        PHL: 0.0269,
+        IND: 0.3517,
+        JOR: 0.0067,
         LKA: 0.0134,
+        NPL: 0.0079,
+        PAK: 0.1228,
+        PHL: 0.0269,
         SDN: 0.0098,
         TZA: 0.0091,
-        NPL: 0.0079,
-        JOR: 0.0067,
       },
       2024,
     ),
@@ -151,7 +151,7 @@ export const oman = countryModel({
         method.detailSplitUs,
       ),
     ),
-    pay: estimatedBy(method.healthPayRelation, method.payByOccupationUsSpread),
+    pay: estimatedBy(method.payByOccupationUsSpread, method.healthPayRelation),
     byIsco: by.jobs.byIsco.of(
       {
         '1': 165_363,
@@ -278,24 +278,24 @@ export const oman = countryModel({
   taxation: normalTaxation.adjusted({
     brings: by.taxation.brings.imfWorld.of(
       {
-        income: 0,
-        social: 0.0164477,
-        profit: 0.0150874,
-        consumption: 0.0152209,
-        property: 0,
-        trade: 0.00524067,
         other: 0.00520716,
+        consumption: 0.0152209,
+        income: 0,
+        profit: 0.0150874,
+        property: 0,
+        social: 0.0164477,
+        trade: 0.00524067,
       },
       2025,
       {
         at: words(
           'IMF WoRLD, sector S1311MIXED, 2024: taxes G11 + social security contributions G121, 6.24% of GDP; this kind is ',
           {
-            social: '28.8%',
-            profit: '26.4%',
-            consumption: '26.6%',
-            trade: '9.2%',
             other: '9.1%',
+            consumption: '26.6%',
+            profit: '26.4%',
+            social: '28.8%',
+            trade: '9.2%',
             rest: '0.0%',
           },
           ' of the taxes, applied to tax_revenue',
@@ -357,21 +357,21 @@ export const oman = countryModel({
     exportsBilledIn: estimatedBy(method.billedFill),
     importsBilledIn: estimatedBy(method.billedFill),
     soldAtWorldPrice: by.abroad.soldAtWorldPrice.of(
-      { fuel: 0.6619, metals: 0.0511, food: 0.0334 },
+      { food: 0.0334, fuel: 0.6619, metals: 0.0511 },
       2025,
     ),
     boughtAtWorldPrice: by.abroad.boughtAtWorldPrice.of(
-      { fuel: 0.1912, metals: 0.0539, food: 0.1174 },
+      { food: 0.1174, fuel: 0.1912, metals: 0.0539 },
       2025,
     ),
     countryOwnsAbroad: by.abroad.countryOwnsAbroad.imfIipKinds.of(
       {
         all: 1.144,
-        direct: 0.09479,
-        shares: 0.2007,
         bonds: 0.1018,
+        direct: 0.09479,
         loans: 0.457,
         reserves: 0.2893,
+        shares: 0.2007,
       },
       2025,
       {
@@ -379,46 +379,46 @@ export const oman = countryModel({
           'IMF IIP, OMN, A_P, ',
           {
             all: 'IIP,',
-            direct: 'D,',
-            shares: 'P_F5_MV,',
             bonds: 'P_F3_MV,',
+            direct: 'D,',
             loans: 'O,',
             reserves: 'R,',
+            shares: 'P_F5_MV,',
           },
           ' US dollars, 2025',
         ),
       },
     ),
     countryOwesAbroad: by.abroad.countryOwesAbroad.of(
-      { all: 1.384, direct: 0.7491, shares: 0.09935, bonds: 0.2716, loans: 0.2641 },
+      { all: 1.384, bonds: 0.2716, direct: 0.7491, loans: 0.2641, shares: 0.09935 },
       2025,
       {
         at: words(
           'IMF IIP, OMN, L_P, ',
-          { all: 'IIP,', direct: 'D,', shares: 'P_F5_MV,', bonds: 'P_F3_MV,', loans: 'O,' },
+          { all: 'IIP,', bonds: 'P_F3_MV,', direct: 'D,', loans: 'O,', shares: 'P_F5_MV,' },
           ' US dollars, 2025',
         ),
       },
     ),
     earns: by.abroad.earns.of(
-      { all: 0.01341, direct: 0.002482, shares: 0.001451, bonds: 0.005793, loans: 0.003685 },
+      { all: 0.01341, bonds: 0.005793, direct: 0.002482, loans: 0.003685, shares: 0.001451 },
       2025,
       {
         at: words(
           'IMF BOP, OMN, CD_T, ',
           {
             all: '_T_F_D4P,',
-            direct: 'D_F_D4P,',
-            shares: 'P_F5_D4S,',
             bonds: 'P_F3_D41,',
+            direct: 'D_F_D4P,',
             loans: 'O_F_D4P,',
+            shares: 'P_F5_D4S,',
           },
           ' US dollars, 2025',
         ),
       },
     ),
     pays: by.abroad.pays.of(
-      { all: 0.05678, direct: 0.02497, shares: 0.00017, bonds: 0.01691, loans: 0.01473 },
+      { all: 0.05678, bonds: 0.01691, direct: 0.02497, loans: 0.01473, shares: 0.00017 },
       2025,
     ),
     rateOfOtherBanks: estimatedBy(method.policyRateAbroad),
@@ -447,7 +447,11 @@ export const oman = countryModel({
   links: {
     sellsTo: table.links.sellsTo.OMN,
     ownsCompaniesIn: joined(
-      by.links.ownsCompaniesIn.imfDip.of(
+      by.links.ownsCompaniesIn.imfDip.of({ other: 319_300_000 }, 2025, {
+        at: 'IMF DIP, reported by partners, INWD_D_NETLA_FALL_ALL, counterpart OMN, sum of 71 small pairs',
+        note: 'All pairs come to 7.5 billion dollars, and the total of direct investment abroad in the record by kind to 10.4 billion dollars (2025), a difference of -2.9 billion dollars. Two things make that total larger: it leaves in the loans that companies abroad gave to their owners here, which this table takes off, and some countries value companies there at market prices and here by the books, as the USA does.',
+      }),
+      by.links.ownsCompaniesIn.imfDipMeasured.of(
         {
           BHR: 847_700_000,
           DZA: 221_700_000,
@@ -474,13 +478,9 @@ export const oman = countryModel({
           }),
         },
       ),
-      by.links.ownsCompaniesIn.imfDip.of({ SAU: 898_500_000 }, 2023, {
+      by.links.ownsCompaniesIn.imfDipMeasured.of({ SAU: 898_500_000 }, 2023, {
         at: 'IMF DIP, SAU, reported, INWD_D_NETLA_FALL_ALL, counterpart OMN, 2023',
         note: 'OMN does not report, so this is what SAU reports.',
-      }),
-      by.links.ownsCompaniesIn.imfDipCompaniesOther.of({ other: 319_300_000 }, 2025, {
-        at: 'IMF DIP, reported by partners, INWD_D_NETLA_FALL_ALL, counterpart OMN, sum of 71 small pairs',
-        note: 'All pairs come to 7.5 billion dollars, and the total of direct investment abroad in the record by kind to 10.4 billion dollars (2025), a difference of -2.9 billion dollars. Two things make that total larger: it leaves in the loans that companies abroad gave to their owners here, which this table takes off, and some countries value companies there at market prices and here by the books, as the USA does.',
       }),
     ),
   },
@@ -568,7 +568,7 @@ export const oman = countryModel({
     workForThemselves: estimatedBy(method.fillMedian),
     workers: estimatedBy(method.sectorSplitCluster),
     soldToHouseholds: estimatedBy(method.fillMedian),
-    soldAbroad: estimatedBy(method.miningExportShare, method.fillMedian),
+    soldAbroad: estimatedBy(method.fillMedian, method.miningExportShare),
     groups: estimatedBy(method.groupBySectorCluster),
     buildsFor: estimatedBy(method.constructionShareFill),
     capital: estimatedBy(method.capitalFill),

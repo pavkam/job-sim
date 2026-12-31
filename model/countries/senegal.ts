@@ -120,7 +120,7 @@ export const senegal = countryModel({
         method.detailSplitUs,
       ),
     ),
-    pay: estimatedBy(method.healthPayRelation, method.payByOccupationUsSpread),
+    pay: estimatedBy(method.payByOccupationUsSpread, method.healthPayRelation),
     byIsco: by.jobs.byIsco.of(
       {
         '1': 41_969,
@@ -207,7 +207,7 @@ export const senegal = countryModel({
     yearsUntilRepaid: estimatedBy(method.fillMedian),
     trusted: estimatedBy(method.gapMedianPeers),
     stateOwesTo: by.state.stateOwesTo.imfMfs.of(
-      { abroad: 0.7367, central_bank: 0.03598, banks: 0.1479, funds: 0, others: 0.07941 },
+      { abroad: 0.7367, banks: 0.1479, central_bank: 0.03598, funds: 0, others: 0.07941 },
       2025,
       {
         note: {
@@ -221,13 +221,13 @@ export const senegal = countryModel({
     ),
     invests: by.state.invests.wbInvestmentByOwner.of(0.03288, 2025),
     stateOwesIn: by.state.stateOwesIn.wbPublicDebtCurrency.of(
-      { own: 0.39348, other: 0.60652 },
+      { other: 0.60652, own: 0.39348 },
       2026,
       {
         at: 'Quarterly Public Sector Debt, DP.DOD.DECN.CR.CG.CD and DP.DOD.DECF.CR.CG.CD, 2026Q2',
         note: words(
           '',
-          { own: 'Debt', other: 'All foreign money together: the source does not split it. Debt' },
+          { other: 'All foreign money together: the source does not split it. Debt', own: 'Debt' },
           ' of the central government only.',
         ),
       },
@@ -241,26 +241,26 @@ export const senegal = countryModel({
   taxation: normalTaxation.adjusted({
     brings: by.taxation.brings.oecdTaxes.of(
       {
-        income: 0.0329271,
-        social: 0,
-        profit: 0.03554,
-        consumption: 0.0930844,
-        property: 0.00483099,
-        trade: 0.0268673,
         other: 0.00579875,
+        consumption: 0.0930844,
+        income: 0.0329271,
+        profit: 0.03554,
+        property: 0.00483099,
+        social: 0,
+        trade: 0.0268673,
       },
       2025,
       {
         at: words(
           'OECD Global Revenue Statistics (DF_RSGLOBAL), sector S1311, 2024, 18.55% of GDP; this kind is ',
           {
-            income: '16.5%',
-            social: '0.0%',
-            profit: '17.9%',
-            consumption: '46.8%',
-            property: '2.4%',
-            trade: '13.5%',
             other: '2.9%',
+            consumption: '46.8%',
+            income: '16.5%',
+            profit: '17.9%',
+            property: '2.4%',
+            social: '0.0%',
+            trade: '13.5%',
           },
           ' of the taxes, applied to tax_revenue',
         ),
@@ -314,33 +314,33 @@ export const senegal = countryModel({
     sentHome: by.abroad.sentHome.of(0.0930609, 2023),
     sentAway: by.abroad.sentAway.of(0.00967266, 2023),
     exportsBilledIn: by.abroad.exportsBilledIn.of(
-      { USD: 0.4429, EUR: 0.548, other: 0.009085 },
+      { other: 0.009085, EUR: 0.548, USD: 0.4429 },
       2023,
       { note: note.exportsBilledIn7 },
     ),
     importsBilledIn: by.abroad.importsBilledIn.of(
-      { USD: 0.2157, EUR: 0.7843, other: 0.00000679 },
+      { other: 0.00000679, EUR: 0.7843, USD: 0.2157 },
       2023,
       { note: note.importsBilledIn6 },
     ),
     soldAtWorldPrice: by.abroad.soldAtWorldPrice.of(
-      { fuel: 0.1409, metals: 0.0609, food: 0.2141 },
+      { food: 0.2141, fuel: 0.1409, metals: 0.0609 },
       2023,
       {
         at: words(
           'World Bank ',
-          { fuel: 'TX.VAL.FUEL.ZS.UN', metals: 'TX.VAL.MMTL.ZS.UN', food: 'TX.VAL.FOOD.ZS.UN' },
+          { food: 'TX.VAL.FOOD.ZS.UN', fuel: 'TX.VAL.FUEL.ZS.UN', metals: 'TX.VAL.MMTL.ZS.UN' },
           ' x TX.VAL.MRCH.CD.WT / BX.GSR.GNFS.CD, mean of 2021, 2022, 2023',
         ),
       },
     ),
     boughtAtWorldPrice: by.abroad.boughtAtWorldPrice.of(
-      { fuel: 0.2318, metals: 0.0166, food: 0.1568 },
+      { food: 0.1568, fuel: 0.2318, metals: 0.0166 },
       2023,
       {
         at: words(
           'World Bank ',
-          { fuel: 'TM.VAL.FUEL.ZS.UN', metals: 'TM.VAL.MMTL.ZS.UN', food: 'TM.VAL.FOOD.ZS.UN' },
+          { food: 'TM.VAL.FOOD.ZS.UN', fuel: 'TM.VAL.FUEL.ZS.UN', metals: 'TM.VAL.MMTL.ZS.UN' },
           ' x TM.VAL.MRCH.CD.WT / BM.GSR.GNFS.CD, mean of 2021, 2022, 2023',
         ),
       },
@@ -348,22 +348,22 @@ export const senegal = countryModel({
     earns: by.abroad.earns.of(
       {
         all: 0.01477,
-        direct: 0.009249,
-        shares: 0.0007515,
         bonds: 0.004252,
+        direct: 0.009249,
         loans: 0.0005152,
         reserves: 0,
+        shares: 0.0007515,
       },
       2023,
     ),
     pays: by.abroad.pays.of(
-      { all: 0.05931, direct: 0.02888, shares: 0.001784, bonds: 0.003803, loans: 0.02484 },
+      { all: 0.05931, bonds: 0.003803, direct: 0.02888, loans: 0.02484, shares: 0.001784 },
       2023,
     ),
     rateOfOtherBanks: estimatedBy(method.policyRateAbroad),
     sellsMachines: estimatedBy(method.machineExportSplit),
     stateDebtAbroadIn: by.abroad.stateDebtAbroadIn.of(
-      { USD: 0.3421, EUR: 0.4853, other: 0.1726 },
+      { other: 0.1726, EUR: 0.4853, USD: 0.3421 },
       2025,
       {
         note: words(
@@ -377,18 +377,18 @@ export const senegal = countryModel({
       },
     ),
     agreements: by.abroad.agreements.wtoRta.of(
-      { rta_1086: 2019, rta_36: 1995, rta_97: 2000 },
+      { rta_36: 1995, rta_97: 2000, rta_1086: 2019 },
       2026,
       {
         at: words(
           'Export of all agreements, sheet 1, RTA ID ',
-          { rta_1086: '1086,', rta_36: '36,', rta_97: '97,' },
+          { rta_36: '36,', rta_97: '97,', rta_1086: '1086,' },
           ' columns Current signatories, Type and Entry into Force',
         ),
         note: {
-          rta_1086: 'African Continental Free Trade Area (AfCFTA): free trade in goods.',
           rta_36: 'Economic Community of West African States (ECOWAS): a customs union.',
           rta_97: 'West African Economic and Monetary Union (WAEMU): a customs union.',
+          rta_1086: 'African Continental Free Trade Area (AfCFTA): free trade in goods.',
         },
       },
     ),
@@ -397,7 +397,10 @@ export const senegal = countryModel({
   links: {
     sellsTo: table.links.sellsTo.SEN,
     ownsCompaniesIn: joined(
-      by.links.ownsCompaniesIn.imfDip.of(
+      by.links.ownsCompaniesIn.imfDip.of({ other: -4537000 }, 2025, {
+        at: 'IMF DIP, reported by partners, INWD_D_NETLA_FALL_ALL, counterpart SEN, sum of 64 small pairs',
+      }),
+      by.links.ownsCompaniesIn.imfDipMeasured.of(
         {
           BEL: 48_180_000,
           CIV: 321_000_000,
@@ -422,16 +425,13 @@ export const senegal = countryModel({
           }),
         },
       ),
-      by.links.ownsCompaniesIn.imfDip.of({ BFA: 74_810_000 }, 2024, {
+      by.links.ownsCompaniesIn.imfDipMeasured.of({ BFA: 74_810_000 }, 2024, {
         at: 'IMF DIP, BFA, reported, INWD_D_NETLA_FALL_ALL, counterpart SEN, 2024',
         note: 'SEN does not report, so this is what BFA reports.',
       }),
-      by.links.ownsCompaniesIn.imfDip.of({ GNB: 86_540_000 }, 2023, {
+      by.links.ownsCompaniesIn.imfDipMeasured.of({ GNB: 86_540_000 }, 2023, {
         at: 'IMF DIP, GNB, reported, INWD_D_NETLA_FALL_ALL, counterpart SEN, 2023',
         note: 'SEN does not report, so this is what GNB reports.',
-      }),
-      by.links.ownsCompaniesIn.imfDipCompaniesOther.of({ other: -4537000 }, 2025, {
-        at: 'IMF DIP, reported by partners, INWD_D_NETLA_FALL_ALL, counterpart SEN, sum of 64 small pairs',
       }),
     ),
   },
@@ -502,7 +502,7 @@ export const senegal = countryModel({
   farms: {
     capitalPerWorker: estimatedBy(method.farmCapital),
     workers: by.farms.workers.of(
-      { employees: 0.1749, employers: 0.008363, alone: 0.5521, helping: 0.2646 },
+      { alone: 0.5521, employees: 0.1749, employers: 0.008363, helping: 0.2646 },
       2025,
       { at: 'EMP_TEMP_SEX_STE_ECO_NB, BA:13368, ECO_AGGREGATE_AGR, 2025' },
     ),
@@ -606,8 +606,8 @@ export const senegal = countryModel({
     livesAs: by.households.livesAs.of(
       {
         alone: 0.02102,
-        couple: 0.004675,
         couple_children: 0.147,
+        couple: 0.004675,
         parent_alone: 0.02951,
         wider: 0.7978,
       },
@@ -617,8 +617,8 @@ export const senegal = countryModel({
           'GED_TWAP_HHT_NB, BB:15959, ',
           {
             alone: 'HHT_AGGREGATE_O,',
-            couple: 'HHT_AGGREGATE_C,',
             couple_children: 'HHT_AGGREGATE_K,',
+            couple: 'HHT_AGGREGATE_C,',
             parent_alone: 'HHT_AGGREGATE_L,',
             wider: 'HHT_AGGREGATE_E,',
           },
@@ -628,19 +628,19 @@ export const senegal = countryModel({
     ),
     atWorkByHousehold: by.households.atWorkByHousehold.of(
       {
-        women: {
-          alone: 0.8569,
-          couple: 0.4111,
-          couple_children: 0.5896,
-          parent_alone: 0.7498,
-          wider: 0.4884,
-        },
         men: {
           alone: 0.9933,
-          couple: 0.9459,
           couple_children: 0.9485,
+          couple: 0.9459,
           parent_alone: 0.9736,
           wider: 0.8541,
+        },
+        women: {
+          alone: 0.8569,
+          couple_children: 0.5896,
+          couple: 0.4111,
+          parent_alone: 0.7498,
+          wider: 0.4884,
         },
       },
       2022,
@@ -648,16 +648,16 @@ export const senegal = countryModel({
         at: words(
           'GED_PEPR_SEX_HHT_CHL_RT, BB:15959, ',
           {
-            'women.alone': 'SEX_F, HHT_AGGREGATE_O,',
             'men.alone': 'SEX_M, HHT_AGGREGATE_O,',
-            'women.couple': 'SEX_F, HHT_AGGREGATE_C,',
-            'men.couple': 'SEX_M, HHT_AGGREGATE_C,',
-            'women.couple_children': 'SEX_F, HHT_AGGREGATE_K,',
             'men.couple_children': 'SEX_M, HHT_AGGREGATE_K,',
-            'women.parent_alone': 'SEX_F, HHT_AGGREGATE_L,',
+            'men.couple': 'SEX_M, HHT_AGGREGATE_C,',
             'men.parent_alone': 'SEX_M, HHT_AGGREGATE_L,',
-            'women.wider': 'SEX_F, HHT_AGGREGATE_E,',
             'men.wider': 'SEX_M, HHT_AGGREGATE_E,',
+            'women.alone': 'SEX_F, HHT_AGGREGATE_O,',
+            'women.couple_children': 'SEX_F, HHT_AGGREGATE_K,',
+            'women.couple': 'SEX_F, HHT_AGGREGATE_C,',
+            'women.parent_alone': 'SEX_F, HHT_AGGREGATE_L,',
+            'women.wider': 'SEX_F, HHT_AGGREGATE_E,',
           },
           ' 2022',
         ),

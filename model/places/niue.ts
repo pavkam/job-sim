@@ -18,7 +18,7 @@ export const niue = placeOnMap({
       note: 'At the age of 48.7, if people of each age go on dying as often as now',
     }),
     beliefs: by.population.beliefs.of(
-      { christian: 0.125, unaffiliated: 0.037, other: 0.837 },
+      { other: 0.837, christian: 0.125, unaffiliated: 0.037 },
       2017,
       {
         at: 'The World Factbook, edition of January 2026, australia-oceania/ne, People and Society: Religions',
@@ -26,7 +26,7 @@ export const niue = placeOnMap({
       },
     ),
     cameFrom: by.population.cameFrom.of(
-      { NZL: 0.5816, TON: 0.0799, WSM: 0.0748, FJI: 0.0663, TUV: 0.0595, AUS: 0.0238, USA: 0.0153 },
+      { AUS: 0.0238, FJI: 0.0663, NZL: 0.5816, TON: 0.0799, TUV: 0.0595, USA: 0.0153, WSM: 0.0748 },
       2024,
     ),
   },
@@ -76,10 +76,13 @@ export const niue = placeOnMap({
 
   links: {
     ownsCompaniesIn: joined(
-      by.links.ownsCompaniesIn.imfDip.of({ CHN: 21_090_000, GRC: 74_350, MDA: 102_000 }, 2025),
-      by.links.ownsCompaniesIn.imfDipCompaniesOther.of({ other: 0 }, 2025, {
+      by.links.ownsCompaniesIn.imfDip.of({ other: 0 }, 2025, {
         at: 'IMF DIP, reported by partners, INWD_D_NETLA_FALL_ALL, counterpart NIU, sum of 64 small pairs',
       }),
+      by.links.ownsCompaniesIn.imfDipMeasured.of(
+        { CHN: 21_090_000, GRC: 74_350, MDA: 102_000 },
+        2025,
+      ),
     ),
   },
 
@@ -92,7 +95,7 @@ export const niue = placeOnMap({
   },
 
   farms: {
-    workers: by.farms.workers.of({ employees: 0.557, alone: 0.1646, helping: 0.2785 }, 2022, {
+    workers: by.farms.workers.of({ alone: 0.1646, employees: 0.557, helping: 0.2785 }, 2022, {
       at: 'EMP_TEMP_SEX_STE_ECO_NB, AA:1497, ECO_AGGREGATE_AGR, 2022',
       note: 'Employers are not told apart and stand among those on their own. 1% had no clear status and are spread like the rest',
     }),
@@ -111,8 +114,8 @@ export const niue = placeOnMap({
     livesAs: by.households.livesAs.of(
       {
         alone: 0.05937,
-        couple: 0.1039,
         couple_children: 0.3618,
+        couple: 0.1039,
         parent_alone: 0.02597,
         wider: 0.449,
       },
@@ -122,8 +125,8 @@ export const niue = placeOnMap({
           'GED_TWAP_HHT_NB, AA:1497, ',
           {
             alone: 'HHT_AGGREGATE_O,',
-            couple: 'HHT_AGGREGATE_C,',
             couple_children: 'HHT_AGGREGATE_K,',
+            couple: 'HHT_AGGREGATE_C,',
             parent_alone: 'HHT_AGGREGATE_L,',
             wider: 'HHT_AGGREGATE_E,',
           },
@@ -133,19 +136,19 @@ export const niue = placeOnMap({
     ),
     atWorkByHousehold: by.households.atWorkByHousehold.of(
       {
-        women: {
-          alone: 1,
-          couple: 0.8929,
-          couple_children: 0.7647,
-          parent_alone: 1,
-          wider: 0.8473,
-        },
         men: {
           alone: 0.9091,
-          couple: 0.8929,
           couple_children: 0.957,
+          couple: 0.8929,
           parent_alone: 1,
           wider: 0.8829,
+        },
+        women: {
+          alone: 1,
+          couple_children: 0.7647,
+          couple: 0.8929,
+          parent_alone: 1,
+          wider: 0.8473,
         },
       },
       2017,
@@ -153,16 +156,16 @@ export const niue = placeOnMap({
         at: words(
           'GED_PEPR_SEX_HHT_CHL_RT, AA:1497, ',
           {
-            'women.alone': 'SEX_F, HHT_AGGREGATE_O,',
             'men.alone': 'SEX_M, HHT_AGGREGATE_O,',
-            'women.couple': 'SEX_F, HHT_AGGREGATE_C,',
-            'men.couple': 'SEX_M, HHT_AGGREGATE_C,',
-            'women.couple_children': 'SEX_F, HHT_AGGREGATE_K,',
             'men.couple_children': 'SEX_M, HHT_AGGREGATE_K,',
-            'women.parent_alone': 'SEX_F, HHT_AGGREGATE_L,',
+            'men.couple': 'SEX_M, HHT_AGGREGATE_C,',
             'men.parent_alone': 'SEX_M, HHT_AGGREGATE_L,',
-            'women.wider': 'SEX_F, HHT_AGGREGATE_E,',
             'men.wider': 'SEX_M, HHT_AGGREGATE_E,',
+            'women.alone': 'SEX_F, HHT_AGGREGATE_O,',
+            'women.couple_children': 'SEX_F, HHT_AGGREGATE_K,',
+            'women.couple': 'SEX_F, HHT_AGGREGATE_C,',
+            'women.parent_alone': 'SEX_F, HHT_AGGREGATE_L,',
+            'women.wider': 'SEX_F, HHT_AGGREGATE_E,',
           },
           ' 2017',
         ),

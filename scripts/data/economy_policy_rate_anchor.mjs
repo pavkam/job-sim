@@ -3,10 +3,11 @@
 //   that money's bank; for pegs with no published rate, the rate of the anchor (estimated).
 //   anchor_currency: the currency that a peg or a place without money of its own follows, where the IMF's table says "other",
 //   shown by IMF exchange rates that stay in one proportion. RESUME=1 uses the saved downloads. Downloads are parsed, never executed.
-import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
-import { readTable, toCsv } from './lib/csv.mjs';
+import { mkdirSync } from 'node:fs';
+import { toCsv } from './lib/csv.mjs';
 import { pdfText } from './lib/pdf.mjs';
 import { curl } from './lib/download.mjs';
+import { existsSync, readFileSync, readTable, readdirSync, save, writeFileSync } from './lib/tables.mjs';
 
 const RAW = 'data/raw/rates';
 const READ = '2026-12-30';
@@ -161,3 +162,4 @@ out('methods', ['method_id', 'title', 'explanation', 'formula', 'inputs'], [
 console.log(facts.filter((f) => f.indicator === 'policy_rate').length, 'rates:', facts.filter((f) => f.indicator === 'policy_rate').map((f) => f.iso3 + ' ' + (100 * f.value).toFixed(2) + (f.quality === 'estimated' ? '*' : '')).join(', '));
 console.log(facts.filter((f) => f.indicator === 'anchor_currency').map((f) => f.iso3 + ' ' + f.category + ' ' + f.note).join('\n'));
 console.log('pegs left out:', left.join(', '), '| others without a rate:', wanted.filter((c) => !done.has(c) && !['dollarised', 'peg'].includes(regime.get(c)[0])).map((c) => c + ' ' + regime.get(c).join('/')).join(', '));
+await save();

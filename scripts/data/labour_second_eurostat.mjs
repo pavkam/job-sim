@@ -1,8 +1,9 @@
 // Second source for the ILO modelled labour figures: the European labour force survey (Eurostat) for the 37 countries it covers.
 // unemployment_rate against une_rt_a (aged 15-74, percent of labour force), employment against lfsa_egan (aged 15 and over, thousands).
 // Only checks; writes data/checks/labour_eurostat_second.csv. Run: node scripts/data/labour_second_eurostat.mjs
-import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
+import { mkdirSync } from 'node:fs';
 import { curl } from './lib/download.mjs';
+import { existsSync, readFileSync, save, writeFileSync } from './lib/tables.mjs';
 
 const UA = 'Mozilla/5.0 (compatible; open-data-research/1.0)';
 const E = 'https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/';
@@ -64,3 +65,4 @@ for (const l of readFileSync('data/facts/labour.csv', 'utf8').split('\n').slice(
 }
 writeFileSync('data/checks/labour_eurostat_second.csv', 'iso3,indicator,category,check,second_source_id,second_value,difference_pct,result,checked_by,checked_on,note\n' + rows.join('\n') + '\n');
 console.log('checks', rows.length, 'open', rows.filter((r) => r.includes('differs_open')).length);
+await save();

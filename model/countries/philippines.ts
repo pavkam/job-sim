@@ -35,20 +35,20 @@ export const philippines = countryModel({
     }),
     deathsOfWorkingAge: estimatedBy(method.workingAgeDeathsFromAdultMortality),
     suicides: by.population.suicides.of(3.49, 2021),
-    beliefs: by.population.beliefs.of({ christian: 0.827, muslim: 0.064, other: 0.108 }, 2020, {
+    beliefs: by.population.beliefs.of({ other: 0.108, christian: 0.827, muslim: 0.064 }, 2020, {
       at: 'The World Factbook, edition of January 2026, east-n-southeast-asia/rp, People and Society: Religions',
       note: 'The Factbook lists: Roman Catholic 78.8%, Muslim 6.4%, Iglesia ni Cristo 2.6%, other Christian 3.9%, other 8.2%, none/unspecified <0.1 (2020 est.). We add up the groups it names into seven.',
     }),
     cameFrom: by.population.cameFrom.of(
       {
+        AUS: 0.0171,
         CHN: 0.3173,
-        IND: 0.227,
-        USA: 0.0742,
-        KOR: 0.0518,
-        JPN: 0.0515,
         DEU: 0.0178,
         GBR: 0.0176,
-        AUS: 0.0171,
+        IND: 0.227,
+        JPN: 0.0515,
+        KOR: 0.0518,
+        USA: 0.0742,
         VNM: 0.0159,
       },
       2024,
@@ -124,7 +124,7 @@ export const philippines = countryModel({
         method.detailSplitUs,
       ),
     ),
-    pay: estimatedBy(method.healthPayRelation, method.payByOccupationUsSpread),
+    pay: estimatedBy(method.payByOccupationUsSpread, method.healthPayRelation),
     byIsco: by.jobs.byIsco.of(
       {
         '1': 1_791_373,
@@ -234,7 +234,7 @@ export const philippines = countryModel({
     trusted: estimatedBy(method.gapMedianPeers),
     assetsAbroad: by.state.assetsAbroad.of(0, 2025),
     stateOwesTo: by.state.stateOwesTo.imfMfs.of(
-      { abroad: 0.3069, central_bank: 0.0645, banks: 0.3878, funds: 0.1816, others: 0.05925 },
+      { abroad: 0.3069, banks: 0.3878, central_bank: 0.0645, funds: 0.1816, others: 0.05925 },
       2025,
       {
         at: 'IMF MFS_CBS, MFS_ODC, MFS_OFC, PHL, 2025, claims on central (S1311MIXED) and on state and local government (S13M1), over WEO GGXWDG_NGDP x NGDP. Abroad: World Bank external debt statistics DT.DOD.DECT.CD.GG.AR.US over WEO debt, end of 2025',
@@ -252,26 +252,26 @@ export const philippines = countryModel({
   taxation: normalTaxation.adjusted({
     brings: by.taxation.brings.oecdTaxes.of(
       {
-        income: 0.0300207,
-        social: 0.0260256,
-        profit: 0.0273883,
-        consumption: 0.067429,
-        property: 0.00475687,
-        trade: 0.00458799,
         other: 0.0114658,
+        consumption: 0.067429,
+        income: 0.0300207,
+        profit: 0.0273883,
+        property: 0.00475687,
+        social: 0.0260256,
+        trade: 0.00458799,
       },
       2025,
       {
         at: words(
           'OECD Global Revenue Statistics (DF_RSGLOBAL), sector S13, 2024, 18.10% of GDP; this kind is ',
           {
-            income: '17.5%',
-            social: '15.2%',
-            profit: '16.0%',
-            consumption: '39.3%',
-            property: '2.8%',
-            trade: '2.7%',
             other: '6.7%',
+            consumption: '39.3%',
+            income: '17.5%',
+            profit: '16.0%',
+            property: '2.8%',
+            social: '15.2%',
+            trade: '2.7%',
           },
           ' of the taxes, applied to tax_revenue',
         ),
@@ -334,65 +334,65 @@ export const philippines = countryModel({
     sentHome: by.abroad.sentHome.of(0.085323, 2025),
     sentAway: by.abroad.sentAway.of(0.000602385, 2025),
     exportsBilledIn: by.abroad.exportsBilledIn.of(
-      { USD: 0.9672, EUR: 0.01062, other: 0.02223 },
+      { other: 0.02223, EUR: 0.01062, USD: 0.9672 },
       2023,
       { note: note.exportsBilledIn7 },
     ),
     importsBilledIn: by.abroad.importsBilledIn.of(
-      { USD: 0.8921, EUR: 0.02371, own: 0.01567, other: 0.06855 },
+      { other: 0.06855, EUR: 0.02371, own: 0.01567, USD: 0.8921 },
       2023,
       { note: note.importsBilledIn5 },
     ),
     soldAtWorldPrice: by.abroad.soldAtWorldPrice.of(
-      { fuel: 0.0079, metals: 0.0541, food: 0.0701 },
+      { food: 0.0701, fuel: 0.0079, metals: 0.0541 },
       2025,
     ),
     boughtAtWorldPrice: by.abroad.boughtAtWorldPrice.of(
-      { fuel: 0.124, metals: 0.031, food: 0.1243 },
+      { food: 0.1243, fuel: 0.124, metals: 0.031 },
       2025,
     ),
     countryOwnsAbroad: by.abroad.countryOwnsAbroad.imfIipKinds.of(
       {
         all: 0.5437,
-        direct: 0.1593,
-        shares: 0.01807,
         bonds: 0.07559,
+        derivatives: 0.0009392,
+        direct: 0.1593,
         loans: 0.06226,
         reserves: 0.2275,
-        derivatives: 0.0009392,
+        shares: 0.01807,
       },
       2025,
     ),
     countryOwesAbroad: by.abroad.countryOwesAbroad.of(
       {
         all: 0.6494,
-        direct: 0.2795,
-        shares: 0.07229,
         bonds: 0.1026,
-        loans: 0.1944,
         derivatives: 0.0005709,
+        direct: 0.2795,
+        loans: 0.1944,
+        shares: 0.07229,
       },
       2025,
     ),
     earns: by.abroad.earns.of(
       {
         all: 0.01621,
-        direct: 0.005956,
-        shares: 0.00001254,
         bonds: 0.00104,
+        direct: 0.005956,
         loans: 0.002573,
         reserves: 0.006631,
+        shares: 0.00001254,
       },
       2025,
     ),
     pays: by.abroad.pays.of(
-      { all: 0.02737, direct: 0.01481, shares: 0.002832, bonds: 0.004392, loans: 0.005335 },
+      { all: 0.02737, bonds: 0.004392, direct: 0.01481, loans: 0.005335, shares: 0.002832 },
       2025,
     ),
     rateOfOtherBanks: estimatedBy(method.policyRateAbroad),
     sellsMachines: estimatedBy(method.machineExportSplit),
     stateDebtAbroadIn: by.abroad.stateDebtAbroadIn.of(
-      { USD: 0.816, EUR: 0.06991, other: 0.1141 },
+      { other: 0.1141, EUR: 0.06991, USD: 0.816 },
       2025,
       {
         note: words(
@@ -409,50 +409,50 @@ export const philippines = countryModel({
     countryOwesAbroadIn: estimatedBy(method.currencySharesFilled),
     agreements: by.abroad.agreements.wtoRta.of(
       {
-        rta_1170: 2010,
+        rta_42: 2010,
         rta_146: 1989,
         rta_147: 1973,
         rta_169: 2010,
         rta_176: 2010,
-        rta_42: 2010,
         rta_437: 2010,
         rta_438: 2011,
         rta_622: 2008,
         rta_954: 2018,
         rta_994: 2020,
+        rta_1170: 2010,
       },
       2026,
       {
         at: words(
           'Export of all agreements, sheet 1, RTA ID ',
           {
-            rta_1170: '1170,',
+            rta_42: '42,',
             rta_146: '146,',
             rta_147: '147,',
             rta_169: '169,',
             rta_176: '176,',
-            rta_42: '42,',
             rta_437: '437,',
             rta_438: '438,',
             rta_622: '622,',
             rta_954: '954,',
             rta_994: '994,',
+            rta_1170: '1170,',
           },
           ' columns Current signatories, Type and Entry into Force',
         ),
         note: {
-          rta_1170: 'ASEAN Free Trade Area (AFTA): free trade in goods.',
+          rta_42: 'ASEAN - China: free trade in goods.',
           rta_146:
             'Global System of Trade Preferences among Developing Countries (GSTP): lower customs on some goods.',
           rta_147: 'Protocol on Trade Negotiations (PTN): lower customs on some goods.',
           rta_169: 'ASEAN - Korea, Republic of: free trade in goods.',
           rta_176: 'ASEAN - Japan: free trade in goods.',
-          rta_42: 'ASEAN - China: free trade in goods.',
           rta_437: 'ASEAN - Australia - New Zealand: free trade in goods.',
           rta_438: 'ASEAN - India: free trade in goods.',
           rta_622: 'Japan - Philippines: free trade in goods.',
           rta_954: 'EFTA - Philippines: free trade in goods.',
           rta_994: 'ASEAN - Hong Kong, China: free trade in goods.',
+          rta_1170: 'ASEAN Free Trade Area (AFTA): free trade in goods.',
         },
       },
     ),
@@ -464,7 +464,11 @@ export const philippines = countryModel({
       at: 'US Treasury TIC, table 3, column for_treas_pos, Philippines, 2025-12: 62048 million dollars',
     }),
     holdsBondsOf: joined(
-      by.links.holdsBondsOf.imfHoldings.of(
+      by.links.holdsBondsOf.imfHoldings.of({ other: 2_314_000_000 }, 2025, {
+        at: 'Sum of 24 smaller pairs of the same source',
+        note: 'All partners each below 0.1% of the GDP of PHL, 24 of them, added up.',
+      }),
+      by.links.holdsBondsOf.imfHoldingsMeasured.of(
         {
           CYM: 998_700_000,
           IDN: 2_791_000_000,
@@ -487,12 +491,12 @@ export const philippines = countryModel({
           }),
         },
       ),
-      by.links.holdsBondsOf.imfHoldingsPairsFloor.of({ other: 2_314_000_000 }, 2025, {
-        at: 'Sum of 24 smaller pairs of the same source',
-        note: 'All partners each below 0.1% of the GDP of PHL, 24 of them, added up.',
-      }),
     ),
     holdsSharesOf: joined(
+      by.links.holdsSharesOf.imfHoldings.of({ other: 677_600_000 }, 2025, {
+        at: 'Sum of 27 smaller pairs of the same source',
+        note: 'All partners each below 0.1% of the GDP of PHL, 27 of them, added up.',
+      }),
       by.links.holdsSharesOf.imfHoldingsMeasured.of(
         { HKG: 517_200_000, IRL: 1_753_000_000, LUX: 3_048_000_000, USA: 963_700_000 },
         2025,
@@ -505,13 +509,12 @@ export const philippines = countryModel({
           }),
         },
       ),
-      by.links.holdsSharesOf.imfHoldings.of({ other: 677_600_000 }, 2025, {
-        at: 'Sum of 27 smaller pairs of the same source',
-        note: 'All partners each below 0.1% of the GDP of PHL, 27 of them, added up.',
-      }),
     ),
     ownsCompaniesIn: joined(
-      by.links.ownsCompaniesIn.imfDip.of(
+      by.links.ownsCompaniesIn.imfDip.of({ other: 1_800_000_000 }, 2025, {
+        note: 'All pairs come to 7.9 billion dollars, and the total of direct investment abroad in the record by kind to 77.6 billion dollars (2025), a difference of -69.7 billion dollars. Two things make that total larger: it leaves in the loans that companies abroad gave to their owners here, which this table takes off, and some countries value companies there at market prices and here by the books, as the USA does.',
+      }),
+      by.links.ownsCompaniesIn.imfDipMeasured.of(
         {
           CHN: 488_400_000,
           CYM: 1_374_000_000,
@@ -529,11 +532,12 @@ export const philippines = countryModel({
           }),
         },
       ),
-      by.links.ownsCompaniesIn.imfDipCompaniesOther.of({ other: 1_800_000_000 }, 2025, {
-        note: 'All pairs come to 7.9 billion dollars, and the total of direct investment abroad in the record by kind to 77.6 billion dollars (2025), a difference of -69.7 billion dollars. Two things make that total larger: it leaves in the loans that companies abroad gave to their owners here, which this table takes off, and some countries value companies there at market prices and here by the books, as the USA does.',
-      }),
     ),
     banksLendTo: joined(
+      by.links.banksLendTo.bisLbs.of({ other: 2_412_000_000 }, 2025, {
+        at: 'WS_LBS_D_PUB, 2025-Q4, stocks, claims, loans and deposits (G), reporting PH, all countries (5J) less the pairs shown',
+        note: 'All pairs come to 21.4 billion dollars. All loans and deposits abroad of the whole country, not only of banks, are 30.3 billion dollars in the record by kind (2025).',
+      }),
       by.links.banksLendTo.bisLbsMeasured.of(
         {
           CYM: 835_800_000,
@@ -567,10 +571,6 @@ export const philippines = countryModel({
           ),
         },
       ),
-      by.links.banksLendTo.bisLbs.of({ other: 2_412_000_000 }, 2025, {
-        at: 'WS_LBS_D_PUB, 2025-Q4, stocks, claims, loans and deposits (G), reporting PH, all countries (5J) less the pairs shown',
-        note: 'All pairs come to 21.4 billion dollars. All loans and deposits abroad of the whole country, not only of banks, are 30.3 billion dollars in the record by kind (2025).',
-      }),
     ),
   },
 
@@ -676,7 +676,7 @@ export const philippines = countryModel({
   farms: {
     capitalPerWorker: estimatedBy(method.farmCapital),
     workers: by.farms.workers.of(
-      { employees: 0.3048, employers: 0.05014, alone: 0.4876, helping: 0.1575 },
+      { alone: 0.4876, employees: 0.3048, employers: 0.05014, helping: 0.1575 },
       2025,
       { at: 'EMP_TEMP_SEX_STE_ECO_NB, BA:629, ECO_AGGREGATE_AGR, 2025' },
     ),
@@ -778,8 +778,8 @@ export const philippines = countryModel({
     livesAs: by.households.livesAs.of(
       {
         alone: 0.04582,
-        couple: 0.07238,
         couple_children: 0.1799,
+        couple: 0.07238,
         parent_alone: 0.01734,
         wider: 0.6846,
       },
@@ -789,8 +789,8 @@ export const philippines = countryModel({
           'GED_TWAP_HHT_NB, BA:629, ',
           {
             alone: 'HHT_AGGREGATE_O,',
-            couple: 'HHT_AGGREGATE_C,',
             couple_children: 'HHT_AGGREGATE_K,',
+            couple: 'HHT_AGGREGATE_C,',
             parent_alone: 'HHT_AGGREGATE_L,',
             wider: 'HHT_AGGREGATE_E,',
           },
@@ -800,19 +800,19 @@ export const philippines = countryModel({
     ),
     atWorkByHousehold: by.households.atWorkByHousehold.of(
       {
-        women: {
-          alone: 0.8949,
-          couple: 0.6702,
-          couple_children: 0.5759,
-          parent_alone: 0.8129,
-          wider: 0.6031,
-        },
         men: {
           alone: 0.9411,
-          couple: 0.9197,
           couple_children: 0.9137,
+          couple: 0.9197,
           parent_alone: 0.9509,
           wider: 0.9007,
+        },
+        women: {
+          alone: 0.8949,
+          couple_children: 0.5759,
+          couple: 0.6702,
+          parent_alone: 0.8129,
+          wider: 0.6031,
         },
       },
       2025,
@@ -820,16 +820,16 @@ export const philippines = countryModel({
         at: words(
           'GED_PEPR_SEX_HHT_CHL_RT, BA:629, ',
           {
-            'women.alone': 'SEX_F, HHT_AGGREGATE_O,',
             'men.alone': 'SEX_M, HHT_AGGREGATE_O,',
-            'women.couple': 'SEX_F, HHT_AGGREGATE_C,',
-            'men.couple': 'SEX_M, HHT_AGGREGATE_C,',
-            'women.couple_children': 'SEX_F, HHT_AGGREGATE_K,',
             'men.couple_children': 'SEX_M, HHT_AGGREGATE_K,',
-            'women.parent_alone': 'SEX_F, HHT_AGGREGATE_L,',
+            'men.couple': 'SEX_M, HHT_AGGREGATE_C,',
             'men.parent_alone': 'SEX_M, HHT_AGGREGATE_L,',
-            'women.wider': 'SEX_F, HHT_AGGREGATE_E,',
             'men.wider': 'SEX_M, HHT_AGGREGATE_E,',
+            'women.alone': 'SEX_F, HHT_AGGREGATE_O,',
+            'women.couple_children': 'SEX_F, HHT_AGGREGATE_K,',
+            'women.couple': 'SEX_F, HHT_AGGREGATE_C,',
+            'women.parent_alone': 'SEX_F, HHT_AGGREGATE_L,',
+            'women.wider': 'SEX_F, HHT_AGGREGATE_E,',
           },
           ' 2025',
         ),

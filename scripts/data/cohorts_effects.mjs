@@ -1,8 +1,7 @@
 // Effects by cohort (data/effects/cohorts.csv) from data/build/cohorts_dws.json (run cohorts_dws.mjs first).
 // Each row is a ratio to all displaced US workers (1 = what the model does today), with the 90% bootstrap interval of
 // the cohort divided by the value of all, which is known much more precisely. Only for the United States.
-import { readFileSync, writeFileSync } from 'node:fs';
-import { readTable } from './lib/csv.mjs';
+import { readFileSync, readTable, save, writeFileSync } from './lib/tables.mjs';
 
 const dws = JSON.parse(readFileSync('data/build/cohorts_dws.json', 'utf8'));
 const cohorts = readTable('data/taxonomy/cohorts.csv');
@@ -67,3 +66,4 @@ const src = [
 ];
 writeFileSync('data/sources/cohorts.csv', 'source_id,title,publisher,url,accessed,licence\n' + src.map((r) => r.map(q).join(',')).join('\n') + '\n');
 console.error(rows.length, 'effects; left out:', skipped.join(', '));
+await save();

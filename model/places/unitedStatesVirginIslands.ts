@@ -25,7 +25,7 @@ export const unitedStatesVirginIslands = placeOnMap({
     }),
     deathsOfWorkingAge: estimatedBy(method.workingAgeDeathsFromAdultMortality),
     beliefs: by.population.beliefs.of(
-      { christian: 0.948, unaffiliated: 0.037, other: 0.015 },
+      { other: 0.015, christian: 0.948, unaffiliated: 0.037 },
       2010,
       {
         at: 'The World Factbook, edition of January 2026, central-america-n-caribbean/vq, People and Society: Religions',

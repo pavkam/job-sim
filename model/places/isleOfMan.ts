@@ -26,12 +26,12 @@ export const isleOfMan = placeOnMap({
     deathsOfWorkingAge: estimatedBy(method.workingAgeDeathsFromAdultMortality),
     beliefs: by.population.beliefs.of(
       {
-        christian: 0.547,
-        muslim: 0.005,
-        unaffiliated: 0.438,
         buddhist: 0.005,
+        christian: 0.547,
         hindu: 0.004,
         jewish: 0.002,
+        muslim: 0.005,
+        unaffiliated: 0.438,
       },
       2021,
       {
@@ -40,7 +40,7 @@ export const isleOfMan = placeOnMap({
       },
     ),
     cameFrom: by.population.cameFrom.of(
-      { GBR: 0.7945, IRL: 0.0364, ZAF: 0.0191, USA: 0.0053, AUS: 0.0044, CAN: 0.0037, NZL: 0.002 },
+      { AUS: 0.0044, CAN: 0.0037, GBR: 0.7945, IRL: 0.0364, NZL: 0.002, USA: 0.0053, ZAF: 0.0191 },
       2024,
     ),
     netMigration: by.population.netMigration.of(0.00187, 2024),

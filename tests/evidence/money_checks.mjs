@@ -1,6 +1,6 @@
 // Money facts (World Bank WDI): reread by our own fetch through Data360, and four indicators against IMF WEO as a second publisher.
 // Usage: node tests/evidence/money_checks.mjs   Writes data/checks/economy_review.csv
-import { readCsv, writeCsv, wdi, pool, getText } from './lib.mjs';
+import { readCsv, save, writeCsv, wdi, pool, getText } from './lib.mjs';
 const facts = readCsv('data/facts/economy.csv').filter(f => f.source_id === 'wb_wdi_2');
 const today = new Date().toISOString().slice(0, 10);
 const codes = [...new Set(facts.map(f => f.locator))];
@@ -169,3 +169,4 @@ console.warn(
     .map(r => [r.iso3, r.indicator, r.check, r.second_value, r.difference_pct].join(' '))
     .join('\n'),
 );
+await save();

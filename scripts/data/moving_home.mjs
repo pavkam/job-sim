@@ -7,10 +7,11 @@
 // (3) The cost of a move: Bayer and Juessen (2012); Kennan and Walker (NBER WP 9585).
 // Usage: node scripts/data/moving_home.mjs. RESUME=1 reuses data/raw/moving_home. Run migrants.mjs first.
 import { execFileSync } from 'node:child_process';
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { mkdirSync } from 'node:fs';
 import { parseLine, quote } from './lib/csv.mjs';
 import { pdfText, quoteFrom } from './lib/pdf.mjs';
 import { curl } from './lib/download.mjs';
+import { existsSync, readFileSync, save, writeFileSync } from './lib/tables.mjs';
 
 const READ = '2026-12-30';
 const WHO = 'researcher-2';
@@ -290,3 +291,4 @@ const have = new Set(formulas.map((l) => l.split(',')[0]));
 writeFileSync('data/formulas/methods.csv', [...formulas, ...TEX.filter((t) => !have.has(t[0])).map((t) => t.map(quote).join(','))].join('\n') + '\n');
 const ages = facts.filter((f) => f[1] === 'noncitizen_mean_age' && f[6] === 'ilostat_age_citizenship').map((f) => f[3]);
 console.log(JSON.stringify({ facts: facts.length, tied: facts.filter((f) => f[1] === order[0]).map((f) => f[0] + ' ' + f[3]), limits: facts.filter((f) => f[1] === order[1]).map((f) => f[0] + ' ' + f[3]), ages: ages.length, medianAge: median(ages), back }));
+await save();

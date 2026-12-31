@@ -2,8 +2,9 @@
 // Run: node scripts/data/economy_inflation_expected.mjs. Downloads WEO PCPIPCH (average consumer prices, percent change) into
 // data/raw/economy/imf_weo_inflation.csv if it is not there, and writes data/facts/economy_inflation_expected.csv,
 // data/methods/money.csv and data/checks/economy_inflation_expected.csv. Gaps stay gaps: where a place has no projection, the run keeps the nominal rate.
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { mkdirSync } from 'node:fs';
 import { curl } from './lib/download.mjs';
+import { existsSync, readFileSync, save, writeFileSync } from './lib/tables.mjs';
 
 const UA = 'Mozilla/5.0 (compatible; open-data-research/1.0)';
 const today = new Date().toISOString().slice(0, 10);
@@ -135,3 +136,4 @@ writeFileSync(
     '\n',
 );
 console.log('inflation_expected', facts.length, 'of', places.size, 'places, edition', published);
+await save();

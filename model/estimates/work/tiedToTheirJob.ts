@@ -14,15 +14,6 @@ const list = guesses(
 );
 
 export const tiedToTheirJob = {
-  USA: estimated(
-    share(0.0946),
-    method.jobTiedStay,
-    from.ohssNonimmigrants.at(
-      '1,700,000 temporary workers and their families in 2024, less the 14% under 18 (Tables 1 and 4a) / 15448901 workers without citizenship (ILOSTAT EMP_TEMP_SEX_AGE_CCT_NB_A, 2025)',
-      2024,
-      'Rather too high: husbands and wives without a job are still in it. People without papers are not in it: they have no right to stay, with or without a job',
-    ),
-  ),
   AUT: list.of(0.0187, 2025),
   BEL: list.of(0.0801, 2025, {
     at: '50512 valid permits for work on 31 December 2025 (Eurostat migr_resvalid, EMP) / 630742 workers without citizenship (ILOSTAT EMP_TEMP_SEX_AGE_CCT_NB_A, 2025)',
@@ -170,4 +161,13 @@ export const tiedToTheirJob = {
   SWE: list.of(0.1697, 2025, {
     at: '68373 valid permits for work on 31 December 2025 (Eurostat migr_resvalid, EMP) / 402958 workers without citizenship (ILOSTAT EMP_TEMP_SEX_AGE_CCT_NB_A, 2025)',
   }),
+  USA: estimated(
+    share(0.0946),
+    method.jobTiedStay,
+    from.ohssNonimmigrants.at(
+      '1,700,000 temporary workers and their families in 2024, less the 14% under 18 (Tables 1 and 4a) / 15448901 workers without citizenship (ILOSTAT EMP_TEMP_SEX_AGE_CCT_NB_A, 2025)',
+      2024,
+      'Rather too high: husbands and wives without a job are still in it. People without papers are not in it: they have no right to stay, with or without a job',
+    ),
+  ),
 } satisfies ByCountry;

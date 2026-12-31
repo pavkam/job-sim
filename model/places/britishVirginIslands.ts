@@ -27,7 +27,7 @@ export const britishVirginIslands = placeOnMap({
     }),
     deathsOfWorkingAge: estimatedBy(method.workingAgeDeathsFromAdultMortality),
     beliefs: by.population.beliefs.of(
-      { christian: 0.816, unaffiliated: 0.079, hindu: 0.019, other: 0.086 },
+      { other: 0.086, christian: 0.816, hindu: 0.019, unaffiliated: 0.079 },
       2010,
       {
         at: 'The World Factbook, edition of January 2026, central-america-n-caribbean/vi, People and Society: Religions',

@@ -55,14 +55,6 @@ export const wearsOutWithoutHomes: readonly Check[] = [
     TUR: [0.161, 0.4],
   }),
   check(
-    'second_source',
-    'differs_open',
-    'researcher-1',
-    '2026-12-30',
-    'The total from Eurostat, with the same homes taken off. Both get their numbers from the statistics office of the country',
-    from.eurostatWear,
-  ).with(['value', 'off'], { ISL: [0.131, 11.2] }),
-  check(
     'range',
     'no_second_source',
     'researcher-1',
@@ -72,4 +64,12 @@ export const wearsOutWithoutHomes: readonly Check[] = [
   check('range', 'no_second_source', 'researcher-1', '2026-12-30', 'No source has it').of({
     'GUM NCL PYF TWN VEN WLD': 'whole',
   }),
+  check(
+    'second_source',
+    'differs_open',
+    'researcher-1',
+    '2026-12-30',
+    'The total from Eurostat, with the same homes taken off. Both get their numbers from the statistics office of the country',
+    from.eurostatWear,
+  ).with(['value', 'off'], { ISL: [0.131, 11.2] }),
 ];

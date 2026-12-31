@@ -33,7 +33,7 @@ export const barbados = countryModel({
     deathsOfWorkingAge: estimatedBy(method.workingAgeDeathsFromAdultMortality),
     suicides: by.population.suicides.of(3.5, 2021),
     beliefs: by.population.beliefs.of(
-      { christian: 0.756, unaffiliated: 0.206, other: 0.037 },
+      { other: 0.037, christian: 0.756, unaffiliated: 0.206 },
       2010,
       {
         at: 'The World Factbook, edition of January 2026, central-america-n-caribbean/bb, People and Society: Religions',
@@ -131,7 +131,7 @@ export const barbados = countryModel({
       ),
       estimatedBy(method.occupationSplitOwn, method.detailPublishedNurses, method.detailSplitUs),
     ),
-    pay: estimatedBy(method.healthPayRelation, method.payByOccupationUsSpread),
+    pay: estimatedBy(method.payByOccupationUsSpread, method.healthPayRelation),
     byIsco: by.jobs.byIsco.of(
       {
         '1': 15_437,
@@ -219,7 +219,7 @@ export const barbados = countryModel({
       at: 'section 6, Sovereign Wealth Funds, BRB: "Barbados does not maintain a sovereign wealth fund."',
     }),
     stateOwesTo: by.state.stateOwesTo.imfMfs.of(
-      { abroad: 0.3958, central_bank: 0.06245, banks: 0.2308, funds: 0, others: 0.311 },
+      { abroad: 0.3958, banks: 0.2308, central_bank: 0.06245, funds: 0, others: 0.311 },
       2025,
       {
         note: {
@@ -233,7 +233,7 @@ export const barbados = countryModel({
     ),
     invests: estimatedBy(method.fillMedian),
     stateOwesIn: by.state.stateOwesIn.wbPublicDebtCurrency.of(
-      { own: 0.60286, other: 0.39714 },
+      { other: 0.39714, own: 0.60286 },
       2026,
     ),
   },
@@ -241,26 +241,26 @@ export const barbados = countryModel({
   taxation: normalTaxation.adjusted({
     brings: by.taxation.brings.oecdTaxes.of(
       {
-        income: 0.0306096,
-        social: 0,
-        profit: 0.0674251,
-        consumption: 0.101929,
-        property: 0.0157809,
-        trade: 0.0237075,
         other: 0.00583822,
+        consumption: 0.101929,
+        income: 0.0306096,
+        profit: 0.0674251,
+        property: 0.0157809,
+        social: 0,
+        trade: 0.0237075,
       },
       2025,
       {
         at: words(
           'OECD Global Revenue Statistics (DF_RSGLOBAL), sector S1311, 2024, 26.05% of GDP; this kind is ',
           {
-            income: '12.5%',
-            social: '0.0%',
-            profit: '27.5%',
-            consumption: '41.6%',
-            property: '6.4%',
-            trade: '9.7%',
             other: '2.4%',
+            consumption: '41.6%',
+            income: '12.5%',
+            profit: '27.5%',
+            property: '6.4%',
+            social: '0.0%',
+            trade: '9.7%',
           },
           ' of the taxes, applied to tax_revenue',
         ),
@@ -322,24 +322,24 @@ export const barbados = countryModel({
     exportsBilledIn: estimatedBy(method.billedFill),
     importsBilledIn: estimatedBy(method.billedFill),
     soldAtWorldPrice: by.abroad.soldAtWorldPrice.of(
-      { fuel: 0.0101, metals: 0.0017, food: 0.0735 },
+      { food: 0.0735, fuel: 0.0101, metals: 0.0017 },
       2017,
       {
         at: words(
           'World Bank ',
-          { fuel: 'TX.VAL.FUEL.ZS.UN', metals: 'TX.VAL.MMTL.ZS.UN', food: 'TX.VAL.FOOD.ZS.UN' },
+          { food: 'TX.VAL.FOOD.ZS.UN', fuel: 'TX.VAL.FUEL.ZS.UN', metals: 'TX.VAL.MMTL.ZS.UN' },
           ' x TX.VAL.MRCH.CD.WT / BX.GSR.GNFS.CD, mean of 2015, 2016, 2017',
         ),
         note: 'Old: the country has not reported its trade since 2017.',
       },
     ),
     boughtAtWorldPrice: by.abroad.boughtAtWorldPrice.of(
-      { fuel: 0.1295, metals: 0.0057, food: 0.1557 },
+      { food: 0.1557, fuel: 0.1295, metals: 0.0057 },
       2017,
       {
         at: words(
           'World Bank ',
-          { fuel: 'TM.VAL.FUEL.ZS.UN', metals: 'TM.VAL.MMTL.ZS.UN', food: 'TM.VAL.FOOD.ZS.UN' },
+          { food: 'TM.VAL.FOOD.ZS.UN', fuel: 'TM.VAL.FUEL.ZS.UN', metals: 'TM.VAL.MMTL.ZS.UN' },
           ' x TM.VAL.MRCH.CD.WT / BM.GSR.GNFS.CD, mean of 2015, 2016, 2017',
         ),
         note: 'Old: the country has not reported its trade since 2017.',
@@ -348,7 +348,7 @@ export const barbados = countryModel({
     countryOwnsAbroad: by.abroad.countryOwnsAbroad.wbReserves.of({ reserves: 0.1949 }, 2025),
     rateOfOtherBanks: estimatedBy(method.policyRateAbroad),
     agreements: by.abroad.agreements.wtoRta.of(
-      { rta_1097: 2021, rta_141: 1973, rta_605: 2008 },
+      { rta_141: 1973, rta_605: 2008, rta_1097: 2021 },
       2026,
     ),
   },
@@ -487,7 +487,7 @@ export const barbados = countryModel({
 
   farms: {
     capitalPerWorker: estimatedBy(method.farmCapital),
-    workers: by.farms.workers.of({ employees: 0.5381, alone: 0.4619 }, 2024, {
+    workers: by.farms.workers.of({ alone: 0.4619, employees: 0.5381 }, 2024, {
       at: 'EMP_TEMP_SEX_STE_ECO_NB, BA:338, ECO_AGGREGATE_AGR, 2024',
       note: note.farmWorkersByStatus2,
     }),
@@ -591,8 +591,8 @@ export const barbados = countryModel({
     livesAs: by.households.livesAs.of(
       {
         alone: 0.135,
-        couple: 0.07529,
         couple_children: 0.2763,
+        couple: 0.07529,
         parent_alone: 0.118,
         wider: 0.3954,
       },
@@ -602,8 +602,8 @@ export const barbados = countryModel({
           'GED_TWAP_HHT_NB, BB:15690, ',
           {
             alone: 'HHT_AGGREGATE_O,',
-            couple: 'HHT_AGGREGATE_C,',
             couple_children: 'HHT_AGGREGATE_K,',
+            couple: 'HHT_AGGREGATE_C,',
             parent_alone: 'HHT_AGGREGATE_L,',
             wider: 'HHT_AGGREGATE_E,',
           },
@@ -613,19 +613,19 @@ export const barbados = countryModel({
     ),
     atWorkByHousehold: by.households.atWorkByHousehold.of(
       {
-        women: {
-          alone: 0.8324,
-          couple: 0.7694,
-          couple_children: 0.6725,
-          parent_alone: 0.7466,
-          wider: 0.661,
-        },
         men: {
           alone: 0.7811,
-          couple: 0.8536,
           couple_children: 0.8258,
+          couple: 0.8536,
           parent_alone: 0.9137,
           wider: 0.6912,
+        },
+        women: {
+          alone: 0.8324,
+          couple_children: 0.6725,
+          couple: 0.7694,
+          parent_alone: 0.7466,
+          wider: 0.661,
         },
       },
       2016,
@@ -633,16 +633,16 @@ export const barbados = countryModel({
         at: words(
           'GED_PEPR_SEX_HHT_CHL_RT, BB:15690, ',
           {
-            'women.alone': 'SEX_F, HHT_AGGREGATE_O,',
             'men.alone': 'SEX_M, HHT_AGGREGATE_O,',
-            'women.couple': 'SEX_F, HHT_AGGREGATE_C,',
-            'men.couple': 'SEX_M, HHT_AGGREGATE_C,',
-            'women.couple_children': 'SEX_F, HHT_AGGREGATE_K,',
             'men.couple_children': 'SEX_M, HHT_AGGREGATE_K,',
-            'women.parent_alone': 'SEX_F, HHT_AGGREGATE_L,',
+            'men.couple': 'SEX_M, HHT_AGGREGATE_C,',
             'men.parent_alone': 'SEX_M, HHT_AGGREGATE_L,',
-            'women.wider': 'SEX_F, HHT_AGGREGATE_E,',
             'men.wider': 'SEX_M, HHT_AGGREGATE_E,',
+            'women.alone': 'SEX_F, HHT_AGGREGATE_O,',
+            'women.couple_children': 'SEX_F, HHT_AGGREGATE_K,',
+            'women.couple': 'SEX_F, HHT_AGGREGATE_C,',
+            'women.parent_alone': 'SEX_F, HHT_AGGREGATE_L,',
+            'women.wider': 'SEX_F, HHT_AGGREGATE_E,',
           },
           ' 2016',
         ),

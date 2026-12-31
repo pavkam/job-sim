@@ -7,44 +7,6 @@ export const soldAbroad: readonly Check[] = [
     'agrees',
     'developer-2',
     '2026-12-29',
-    'The median over all countries with a figure worked out again',
-  ).with(['value', 'off'], {
-    WLD: {
-      agri: [0.13644, 0],
-      mining: [0.26841, 0],
-      mfg_food: [0.24778, 0],
-      mfg_light: [0.31445, 0],
-      mfg_process: [0.34219, 0],
-      mfg_metal: [0.39454, 0],
-      mfg_elec_veh: [0.38733, 0],
-      utilities: [0.013896, 0],
-      construction: [0.0019147, 0],
-      wholesale: [0.18262, 0],
-      retail: [0.18262, 0],
-      transport: [0.28617, 0],
-      logistics: [0.19119, 0],
-      hotels: [0.1396, 0],
-      food_service: [0.1396, 0],
-      info_comms: [0.17702, 0],
-      banking: [0.082368, 0],
-      insurance: [0.082368, 0],
-      real_estate: [0.015217, 0],
-      legal_account: [0.19829, 0],
-      prof_other: [0.19829, 0],
-      admin_support: [0.19829, 0],
-      public_admin: [0.0027519, 0],
-      education: [0.018244, 0],
-      health: [0.0056659, 0],
-      social_care: [0.0056659, 0],
-      arts_sport: [0.091648, 0],
-      personal_household: [0.020706, 0],
-    },
-  }),
-  check(
-    'recalculated',
-    'agrees',
-    'developer-2',
-    '2026-12-29',
     '28 numbers worked out again from the words of the method by someone who did not enter them, largest difference {a}%',
   ).with(['off', 'a'], {
     AFG: [0, '0.00'],
@@ -149,12 +111,20 @@ export const soldAbroad: readonly Check[] = [
     ZWE: [0, '0.00'],
   }),
   check(
-    'recalculated',
-    'agrees',
-    'developer-2',
+    'second_source',
+    'no_second_source',
+    'researcher-2',
     '2026-12-29',
-    'Worked out again from the words of the method by someone who did not enter it',
-  ).with(['value', 'off'], { SGP: { mining: [0.10374, 0] } }),
+    'Estimated from other countries',
+  )
+    .own()
+    .of({
+      'AFG BDI BEN BHS BIH BLZ BRB BTN BWA COM CUB DJI ETH FJI GEO GMB GNB GTM GUM HND HTI JAM LBN LCA LKA LSO MAC MDA MDG MDV MKD MNE MWI NIC NPL PRI PRY PSE PYF RWA SLE SLV SOM SRB SWZ TON UGA URY VCT VUT WLD WSM':
+        every(28),
+      'ALB ARM AZE BFA BHR BOL COG CPV DOM DZA ECU GAB GHA GIN GUY IRN IRQ KGZ KWT LBR LBY MLI MNG MOZ MRT NAM NCL NER OMN PAN PNG QAT SDN SLB SUR TCD TGO TJK TKM TLS TTO TZA UZB VEN YEM ZWE':
+        'agri mfg_food mfg_light mfg_process mfg_metal mfg_elec_veh utilities construction wholesale retail transport logistics hotels food_service info_comms banking insurance real_estate legal_account prof_other admin_support public_admin education health social_care arts_sport personal_household',
+      SGP: 'mining',
+    }),
   check(
     'source_reread',
     'agrees',
@@ -247,6 +217,28 @@ export const soldAbroad: readonly Check[] = [
     ZAF: [0.003, 28, 0.003],
     ZMB: [0.002, 28, 0.002],
   }),
+  check('range', 'agrees', 'researcher-2', '2026-12-29', 'Between 0 and 100% of sales')
+    .own()
+    .of({
+      'AGO ARE LAO NGA PAK SGP':
+        'agri mfg_food mfg_light mfg_process mfg_metal mfg_elec_veh utilities construction wholesale retail transport logistics hotels food_service info_comms banking insurance real_estate legal_account prof_other admin_support public_admin education health social_care arts_sport personal_household',
+      'ARG AUS AUT BEL BGD BGR BLR BRA BRN CAN CHE CHL CHN CIV CMR COD COL CRI CYP CZE DEU DNK EGY ESP EST FIN FRA GBR GRC HKG HRV HUN IDN IND IRL ISL ISR ITA JOR JPN KAZ KEN KHM KOR LTU LUX LVA MAR MEX MLT MMR MUS MYS NLD NOR NZL PER PHL POL PRT ROU RUS SAU SEN STP SVK SVN SWE THA TUN TUR TWN UKR USA VNM ZAF ZMB':
+        every(28),
+    }),
+  check(
+    'second_source',
+    'no_second_source',
+    'researcher-2',
+    '2026-12-29',
+    'Only the OECD series was read',
+  )
+    .own()
+    .of({
+      'AGO ARE LAO NGA PAK SGP':
+        'agri mfg_food mfg_light mfg_process mfg_metal mfg_elec_veh utilities construction wholesale retail transport logistics hotels food_service info_comms banking insurance real_estate legal_account prof_other admin_support public_admin education health social_care arts_sport personal_household',
+      'ARG AUS AUT BEL BGD BGR BLR BRA BRN CAN CHE CHL CHN CIV CMR COD COL CRI CYP CZE DEU DNK EGY ESP EST FIN FRA GBR GRC HKG HRV HUN IDN IND IRL ISL ISR ITA JOR JPN KAZ KEN KHM KOR LTU LUX LVA MAR MEX MLT MMR MUS MYS NLD NOR NZL PER PHL POL PRT ROU RUS SAU SEN STP SVK SVN SWE THA TUN TUR TWN UKR USA VNM ZAF ZMB':
+        every(28),
+    }),
   check('range', 'agrees', 'researcher-3', '2026-12-30', 'Between 0 and 100%.').of({
     'AGO ALB ARE AZE BFA BHR BOL COG CPV DOM DZA GAB GHA GIN GNQ GUY IRN IRQ KWT LBR LBY MLI NAM NER OMN PAK PAN PNG QAT SDN SLB SYR TCD TJK TKM TLS TTO TZA VEN YEM ZWE':
       'mining',
@@ -275,41 +267,49 @@ export const soldAbroad: readonly Check[] = [
     '2026-12-30',
     'More is sold abroad than mining can make by its value added. Either that is too low, or gold and ore of neighbours pass through.',
   ).of({ 'ARM ECU ERI KGZ LAO MNG MOZ MRT NCL NGA SUR TGO UZB': 'mining' }),
-  check('range', 'agrees', 'researcher-2', '2026-12-29', 'Between 0 and 100% of sales')
-    .own()
-    .of({
-      'AGO ARE LAO NGA PAK SGP':
-        'agri mfg_food mfg_light mfg_process mfg_metal mfg_elec_veh utilities construction wholesale retail transport logistics hotels food_service info_comms banking insurance real_estate legal_account prof_other admin_support public_admin education health social_care arts_sport personal_household',
-      'ARG AUS AUT BEL BGD BGR BLR BRA BRN CAN CHE CHL CHN CIV CMR COD COL CRI CYP CZE DEU DNK EGY ESP EST FIN FRA GBR GRC HKG HRV HUN IDN IND IRL ISL ISR ITA JOR JPN KAZ KEN KHM KOR LTU LUX LVA MAR MEX MLT MMR MUS MYS NLD NOR NZL PER PHL POL PRT ROU RUS SAU SEN STP SVK SVN SWE THA TUN TUR TWN UKR USA VNM ZAF ZMB':
-        every(28),
-    }),
   check(
-    'second_source',
-    'no_second_source',
-    'researcher-2',
+    'recalculated',
+    'agrees',
+    'developer-2',
     '2026-12-29',
-    'Only the OECD series was read',
-  )
-    .own()
-    .of({
-      'AGO ARE LAO NGA PAK SGP':
-        'agri mfg_food mfg_light mfg_process mfg_metal mfg_elec_veh utilities construction wholesale retail transport logistics hotels food_service info_comms banking insurance real_estate legal_account prof_other admin_support public_admin education health social_care arts_sport personal_household',
-      'ARG AUS AUT BEL BGD BGR BLR BRA BRN CAN CHE CHL CHN CIV CMR COD COL CRI CYP CZE DEU DNK EGY ESP EST FIN FRA GBR GRC HKG HRV HUN IDN IND IRL ISL ISR ITA JOR JPN KAZ KEN KHM KOR LTU LUX LVA MAR MEX MLT MMR MUS MYS NLD NOR NZL PER PHL POL PRT ROU RUS SAU SEN STP SVK SVN SWE THA TUN TUR TWN UKR USA VNM ZAF ZMB':
-        every(28),
-    }),
+    'Worked out again from the words of the method by someone who did not enter it',
+  ).with(['value', 'off'], { SGP: { mining: [0.10374, 0] } }),
   check(
-    'second_source',
-    'no_second_source',
-    'researcher-2',
+    'recalculated',
+    'agrees',
+    'developer-2',
     '2026-12-29',
-    'Estimated from other countries',
-  )
-    .own()
-    .of({
-      'AFG BDI BEN BHS BIH BLZ BRB BTN BWA COM CUB DJI ETH FJI GEO GMB GNB GTM GUM HND HTI JAM LBN LCA LKA LSO MAC MDA MDG MDV MKD MNE MWI NIC NPL PRI PRY PSE PYF RWA SLE SLV SOM SRB SWZ TON UGA URY VCT VUT WLD WSM':
-        every(28),
-      'ALB ARM AZE BFA BHR BOL COG CPV DOM DZA ECU GAB GHA GIN GUY IRN IRQ KGZ KWT LBR LBY MLI MNG MOZ MRT NAM NCL NER OMN PAN PNG QAT SDN SLB SUR TCD TGO TJK TKM TLS TTO TZA UZB VEN YEM ZWE':
-        'agri mfg_food mfg_light mfg_process mfg_metal mfg_elec_veh utilities construction wholesale retail transport logistics hotels food_service info_comms banking insurance real_estate legal_account prof_other admin_support public_admin education health social_care arts_sport personal_household',
-      SGP: 'mining',
-    }),
+    'The median over all countries with a figure worked out again',
+  ).with(['value', 'off'], {
+    WLD: {
+      agri: [0.13644, 0],
+      mining: [0.26841, 0],
+      mfg_food: [0.24778, 0],
+      mfg_light: [0.31445, 0],
+      mfg_process: [0.34219, 0],
+      mfg_metal: [0.39454, 0],
+      mfg_elec_veh: [0.38733, 0],
+      utilities: [0.013896, 0],
+      construction: [0.0019147, 0],
+      wholesale: [0.18262, 0],
+      retail: [0.18262, 0],
+      transport: [0.28617, 0],
+      logistics: [0.19119, 0],
+      hotels: [0.1396, 0],
+      food_service: [0.1396, 0],
+      info_comms: [0.17702, 0],
+      banking: [0.082368, 0],
+      insurance: [0.082368, 0],
+      real_estate: [0.015217, 0],
+      legal_account: [0.19829, 0],
+      prof_other: [0.19829, 0],
+      admin_support: [0.19829, 0],
+      public_admin: [0.0027519, 0],
+      education: [0.018244, 0],
+      health: [0.0056659, 0],
+      social_care: [0.0056659, 0],
+      arts_sport: [0.091648, 0],
+      personal_household: [0.020706, 0],
+    },
+  }),
 ];

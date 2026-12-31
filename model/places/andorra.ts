@@ -30,7 +30,7 @@ export const andorra = placeOnMap({
     }),
     deathsOfWorkingAge: estimatedBy(method.workingAgeDeathsFromAdultMortality),
     beliefs: by.population.beliefs.of(
-      { christian: 0.895, unaffiliated: 0.017, other: 0.088 },
+      { other: 0.088, christian: 0.895, unaffiliated: 0.017 },
       2020,
       {
         at: 'The World Factbook, edition of January 2026, europe/an, People and Society: Religions',
@@ -102,19 +102,19 @@ export const andorra = placeOnMap({
   taxation: {
     brings: by.taxation.brings.imfWorld.of(
       {
-        income: 0,
-        social: 0.110462,
-        profit: 0,
-        consumption: 0.0428667,
-        property: 0,
-        trade: 0.0467178,
         other: 0.0775545,
+        consumption: 0.0428667,
+        income: 0,
+        profit: 0,
+        property: 0,
+        social: 0.110462,
+        trade: 0.0467178,
       },
       2025,
       {
         at: words(
           'IMF WoRLD, sector S13, 2024: taxes G11 + social security contributions G121, 26.26% of GDP; this kind is ',
-          { social: '39.8%', consumption: '15.4%', trade: '16.8%', other: '27.9%', rest: '0.0%' },
+          { other: '27.9%', consumption: '15.4%', social: '39.8%', trade: '16.8%', rest: '0.0%' },
           ' of the taxes, applied to tax_revenue',
         ),
         note: {
@@ -167,57 +167,57 @@ export const andorra = placeOnMap({
     sentHome: by.abroad.sentHome.of(0.00875668, 2025),
     sentAway: by.abroad.sentAway.of(0.0341428, 2025),
     exportsBilledIn: by.abroad.exportsBilledIn.of(
-      { USD: 0.02097, EUR: 0.9776, other: 0.001474 },
+      { other: 0.001474, EUR: 0.9776, USD: 0.02097 },
       2023,
       { note: note.exportsBilledIn2 },
     ),
     importsBilledIn: by.abroad.importsBilledIn.of(
-      { USD: 0.002244, EUR: 0.9968, other: 0.0009828 },
+      { other: 0.0009828, EUR: 0.9968, USD: 0.002244 },
       2023,
       { note: note.importsBilledIn2 },
     ),
     countryOwnsAbroad: by.abroad.countryOwnsAbroad.imfIipKinds.of(
       {
         all: 6.019,
-        direct: 0.6013,
-        shares: 1.834,
         bonds: 1.983,
+        derivatives: 0.04849,
+        direct: 0.6013,
         loans: 1.448,
         reserves: 0.1043,
-        derivatives: 0.04849,
+        shares: 1.834,
       },
       2025,
     ),
     countryOwesAbroad: by.abroad.countryOwesAbroad.of(
       {
         all: 2.152,
-        direct: 0.528,
-        shares: 0.1733,
         bonds: 0.32,
-        loans: 1.102,
         derivatives: 0.02883,
+        direct: 0.528,
+        loans: 1.102,
+        shares: 0.1733,
       },
       2025,
     ),
     earns: by.abroad.earns.of(
-      { all: 0.127, direct: 0.02044, shares: 0.02014, bonds: 0.08239, loans: 0.003994 },
+      { all: 0.127, bonds: 0.08239, direct: 0.02044, loans: 0.003994, shares: 0.02014 },
       2025,
       {
         at: words(
           'IMF BOP, AND, CD_T, ',
           {
             all: '_T_F_D4P,',
-            direct: 'D_F_D4P,',
-            shares: 'P_F5_D4S,',
             bonds: 'P_F3_D41,',
+            direct: 'D_F_D4P,',
             loans: 'O_F_D4P,',
+            shares: 'P_F5_D4S,',
           },
           ' US dollars, 2025',
         ),
       },
     ),
     pays: by.abroad.pays.of(
-      { all: 0.1105, direct: 0.06714, shares: 0.0002237, bonds: 0.01439, loans: 0.02873 },
+      { all: 0.1105, bonds: 0.01439, direct: 0.06714, loans: 0.02873, shares: 0.0002237 },
       2025,
     ),
     countryOwnsAbroadIn: estimatedBy(method.currencySharesFilled),

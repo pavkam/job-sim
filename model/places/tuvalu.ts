@@ -30,7 +30,7 @@ export const tuvalu = placeOnMap({
     }),
     deathsOfWorkingAge: estimatedBy(method.workingAgeDeathsFromAdultMortality),
     beliefs: by.population.beliefs.of(
-      { christian: 0.942, unaffiliated: 0.004, other: 0.054 },
+      { other: 0.054, christian: 0.942, unaffiliated: 0.004 },
       2017,
       {
         at: 'The World Factbook, edition of January 2026, australia-oceania/tv, People and Society: Religions',
@@ -38,7 +38,7 @@ export const tuvalu = placeOnMap({
       },
     ),
     cameFrom: by.population.cameFrom.of(
-      { KIR: 0.2602, FJI: 0.2317, NRU: 0.0203, USA: 0.0122, WSM: 0.0081 },
+      { FJI: 0.2317, KIR: 0.2602, NRU: 0.0203, USA: 0.0122, WSM: 0.0081 },
       2024,
     ),
     netMigration: by.population.netMigration.of(-0.02824, 2024),
@@ -102,23 +102,23 @@ export const tuvalu = placeOnMap({
   taxation: {
     brings: by.taxation.brings.imfWorld.of(
       {
-        income: 0.0523543,
-        social: 0.00402015,
-        profit: 0.0373764,
-        consumption: 0.0535323,
-        property: 0,
-        trade: 0.0291873,
         other: 0,
+        consumption: 0.0535323,
+        income: 0.0523543,
+        profit: 0.0373764,
+        property: 0,
+        social: 0.00402015,
+        trade: 0.0291873,
       },
       2025,
       {
         at: words(
           'IMF WoRLD, sector S13, 2024: taxes G11 + social security contributions G121, 17.38% of GDP; this kind is ',
           {
-            income: '29.7%',
-            social: '2.3%',
-            profit: '21.2%',
             consumption: '30.3%',
+            income: '29.7%',
+            profit: '21.2%',
+            social: '2.3%',
             trade: '16.5%',
             rest: '0.0%',
           },
@@ -169,12 +169,12 @@ export const tuvalu = placeOnMap({
     countryOwnsAbroad: by.abroad.countryOwnsAbroad.imfIipKinds.of(
       {
         all: 5.206,
-        direct: -0.07016,
-        shares: 3.8,
         bonds: 0,
+        derivatives: 0,
+        direct: -0.07016,
         loans: 0.0215,
         reserves: 1.455,
-        derivatives: 0,
+        shares: 3.8,
       },
       2023,
       {
@@ -185,15 +185,15 @@ export const tuvalu = placeOnMap({
       },
     ),
     countryOwesAbroad: by.abroad.countryOwesAbroad.of(
-      { all: 0.1542, direct: 0, shares: 0, bonds: 0, loans: 0.1542, derivatives: 0 },
+      { all: 0.1542, bonds: 0, derivatives: 0, direct: 0, loans: 0.1542, shares: 0 },
       2023,
     ),
     earns: by.abroad.earns.of(
-      { all: 0.1822, direct: 0, shares: 0.1701, bonds: 0, loans: 0, reserves: 0.0121 },
+      { all: 0.1822, bonds: 0, direct: 0, loans: 0, reserves: 0.0121, shares: 0.1701 },
       2023,
     ),
     pays: by.abroad.pays.of(
-      { all: 0.000453, direct: 0, shares: 0, bonds: 0, loans: 0.000453 },
+      { all: 0.000453, bonds: 0, direct: 0, loans: 0.000453, shares: 0 },
       2023,
     ),
     countryOwnsAbroadIn: estimatedBy(method.currencySharesFilled),
@@ -217,7 +217,7 @@ export const tuvalu = placeOnMap({
 
   links: {
     sellsTo: estimatedBy(method.tradeScaled),
-    ownsCompaniesIn: by.links.ownsCompaniesIn.imfDipCompaniesOther.of({ other: 50_570 }, 2025, {
+    ownsCompaniesIn: by.links.ownsCompaniesIn.imfDip.of({ other: 50_570 }, 2025, {
       at: 'IMF DIP, reported by partners, INWD_D_NETLA_FALL_ALL, counterpart TUV, sum of 67 small pairs',
     }),
   },
@@ -306,7 +306,7 @@ export const tuvalu = placeOnMap({
 
   farms: {
     workers: by.farms.workers.of(
-      { employees: 0.5048, employers: 0.05238, alone: 0.1333, helping: 0.3095 },
+      { alone: 0.1333, employees: 0.5048, employers: 0.05238, helping: 0.3095 },
       2022,
       {
         at: 'EMP_TEMP_SEX_STE_ECO_NB, AA:1732, ECO_AGGREGATE_AGR, 2022',
@@ -404,8 +404,8 @@ export const tuvalu = placeOnMap({
     livesAs: by.households.livesAs.of(
       {
         alone: 0.01778,
-        couple: 0.02744,
         couple_children: 0.2331,
+        couple: 0.02744,
         parent_alone: 0.01121,
         wider: 0.7105,
       },
@@ -415,8 +415,8 @@ export const tuvalu = placeOnMap({
           'GED_TWAP_HHT_NB, AA:1732, ',
           {
             alone: 'HHT_AGGREGATE_O,',
-            couple: 'HHT_AGGREGATE_C,',
             couple_children: 'HHT_AGGREGATE_K,',
+            couple: 'HHT_AGGREGATE_C,',
             parent_alone: 'HHT_AGGREGATE_L,',
             wider: 'HHT_AGGREGATE_E,',
           },
@@ -426,19 +426,19 @@ export const tuvalu = placeOnMap({
     ),
     atWorkByHousehold: by.households.atWorkByHousehold.of(
       {
-        women: {
-          alone: 0.5,
-          couple: 0.4706,
-          couple_children: 0.5363,
-          parent_alone: 0.6471,
-          wider: 0.4841,
-        },
         men: {
           alone: 0.6579,
-          couple: 0.7297,
           couple_children: 0.7378,
+          couple: 0.7297,
           parent_alone: 0.6667,
           wider: 0.6506,
+        },
+        women: {
+          alone: 0.5,
+          couple_children: 0.5363,
+          couple: 0.4706,
+          parent_alone: 0.6471,
+          wider: 0.4841,
         },
       },
       2022,
@@ -446,16 +446,16 @@ export const tuvalu = placeOnMap({
         at: words(
           'GED_PEPR_SEX_HHT_CHL_RT, AA:1732, ',
           {
-            'women.alone': 'SEX_F, HHT_AGGREGATE_O,',
             'men.alone': 'SEX_M, HHT_AGGREGATE_O,',
-            'women.couple': 'SEX_F, HHT_AGGREGATE_C,',
-            'men.couple': 'SEX_M, HHT_AGGREGATE_C,',
-            'women.couple_children': 'SEX_F, HHT_AGGREGATE_K,',
             'men.couple_children': 'SEX_M, HHT_AGGREGATE_K,',
-            'women.parent_alone': 'SEX_F, HHT_AGGREGATE_L,',
+            'men.couple': 'SEX_M, HHT_AGGREGATE_C,',
             'men.parent_alone': 'SEX_M, HHT_AGGREGATE_L,',
-            'women.wider': 'SEX_F, HHT_AGGREGATE_E,',
             'men.wider': 'SEX_M, HHT_AGGREGATE_E,',
+            'women.alone': 'SEX_F, HHT_AGGREGATE_O,',
+            'women.couple_children': 'SEX_F, HHT_AGGREGATE_K,',
+            'women.couple': 'SEX_F, HHT_AGGREGATE_C,',
+            'women.parent_alone': 'SEX_F, HHT_AGGREGATE_L,',
+            'women.wider': 'SEX_F, HHT_AGGREGATE_E,',
           },
           ' 2022',
         ),

@@ -144,7 +144,7 @@ export const saudiArabia = countryModel({
         method.detailSplitUs,
       ),
     ),
-    pay: estimatedBy(method.healthPayRelation, method.payByOccupationUsSpread),
+    pay: estimatedBy(method.payByOccupationUsSpread, method.healthPayRelation),
     byIsco: by.jobs.byIsco.of(
       {
         '1': 786_346,
@@ -276,19 +276,19 @@ export const saudiArabia = countryModel({
   taxation: normalTaxation.adjusted({
     brings: by.taxation.brings.imfWorld.of(
       {
-        income: 0,
-        social: 0,
-        profit: 0.00583671,
-        consumption: 0.0459914,
-        property: 0,
-        trade: 0.00452855,
         other: 0.00658903,
+        consumption: 0.0459914,
+        income: 0,
+        profit: 0.00583671,
+        property: 0,
+        social: 0,
+        trade: 0.00452855,
       },
       2025,
       {
         at: words(
           'IMF WoRLD, sector S1311MIXED, 2024: taxes G11 + social security contributions G121, 7.24% of GDP; this kind is ',
-          { profit: '9.3%', consumption: '73.1%', trade: '7.2%', other: '10.5%', rest: '0.0%' },
+          { other: '10.5%', consumption: '73.1%', profit: '9.3%', trade: '7.2%', rest: '0.0%' },
           ' of the taxes, applied to tax_revenue',
         ),
       },
@@ -355,25 +355,25 @@ export const saudiArabia = countryModel({
     sentAway: by.abroad.sentAway.of(0.0460831, 2025),
     exportsBilledIn: estimatedBy(method.billedFill),
     importsBilledIn: by.abroad.importsBilledIn.of(
-      { USD: 0.8718, EUR: 0.04619, own: 0.0441, other: 0.03793 },
+      { other: 0.03793, EUR: 0.04619, own: 0.0441, USD: 0.8718 },
       2024,
     ),
     soldAtWorldPrice: by.abroad.soldAtWorldPrice.of(
-      { fuel: 0.6661, metals: 0.0129, food: 0.016 },
+      { food: 0.016, fuel: 0.6661, metals: 0.0129 },
       2025,
     ),
     boughtAtWorldPrice: by.abroad.boughtAtWorldPrice.of(
-      { fuel: 0.0402, metals: 0.021, food: 0.089 },
+      { food: 0.089, fuel: 0.0402, metals: 0.021 },
       2025,
     ),
     countryOwnsAbroad: by.abroad.countryOwnsAbroad.imfIipKinds.of(
       {
         all: 1.263,
-        direct: 0.2037,
-        shares: 0.3401,
         bonds: 0.05818,
+        direct: 0.2037,
         loans: 0.3001,
         reserves: 0.3614,
+        shares: 0.3401,
       },
       2025,
       {
@@ -381,46 +381,46 @@ export const saudiArabia = countryModel({
           'IMF IIP, SAU, A_P, ',
           {
             all: 'IIP,',
-            direct: 'D,',
-            shares: 'P_F5_MV,',
             bonds: 'P_F3_MV,',
+            direct: 'D,',
             loans: 'O,',
             reserves: 'R,',
+            shares: 'P_F5_MV,',
           },
           ' US dollars, 2025',
         ),
       },
     ),
     countryOwesAbroad: by.abroad.countryOwesAbroad.of(
-      { all: 0.6959, direct: 0.2303, shares: 0.08352, bonds: 0.192, loans: 0.1901 },
+      { all: 0.6959, bonds: 0.192, direct: 0.2303, loans: 0.1901, shares: 0.08352 },
       2025,
       {
         at: words(
           'IMF IIP, SAU, L_P, ',
-          { all: 'IIP,', direct: 'D,', shares: 'P_F5_MV,', bonds: 'P_F3_MV,', loans: 'O,' },
+          { all: 'IIP,', bonds: 'P_F3_MV,', direct: 'D,', loans: 'O,', shares: 'P_F5_MV,' },
           ' US dollars, 2025',
         ),
       },
     ),
     earns: by.abroad.earns.of(
-      { all: 0.03206, direct: 0.004707, shares: 0.01188, bonds: 0.00894, loans: 0.006532 },
+      { all: 0.03206, bonds: 0.00894, direct: 0.004707, loans: 0.006532, shares: 0.01188 },
       2025,
       {
         at: words(
           'IMF BOP, SAU, CD_T, ',
           {
             all: '_T_F_D4P,',
-            direct: 'D_F_D4P,',
-            shares: 'P_F5_D4S,',
             bonds: 'P_F3_D41,',
+            direct: 'D_F_D4P,',
             loans: 'O_F_D4P,',
+            shares: 'P_F5_D4S,',
           },
           ' US dollars, 2025',
         ),
       },
     ),
     pays: by.abroad.pays.of(
-      { all: 0.0234, direct: 0.00668, shares: 0.004643, bonds: 0.007085, loans: 0.004994 },
+      { all: 0.0234, bonds: 0.007085, direct: 0.00668, loans: 0.004994, shares: 0.004643 },
       2025,
     ),
     rateOfOtherBanks: estimatedBy(method.policyRateAbroad),
@@ -454,7 +454,11 @@ export const saudiArabia = countryModel({
       at: 'US Treasury TIC, table 3, column for_treas_pos, Saudi Arabia, 2025-12: 149549 million dollars',
     }),
     holdsBondsOf: joined(
-      by.links.holdsBondsOf.imfHoldings.of(
+      by.links.holdsBondsOf.imfHoldings.of({ other: 15_550_000_000 }, 2025, {
+        at: 'Sum of 218 smaller pairs of the same source',
+        note: 'All partners each below 0.1% of the GDP of SAU, 218 of them, added up.',
+      }),
+      by.links.holdsBondsOf.imfHoldingsMeasured.of(
         {
           ARE: 7_900_000_000,
           BHR: 2_779_000_000,
@@ -479,14 +483,14 @@ export const saudiArabia = countryModel({
           }),
         },
       ),
-      by.links.holdsBondsOf.imfHoldingsPairsFloor.of({ other: 15_550_000_000 }, 2025, {
-        at: 'Sum of 218 smaller pairs of the same source',
-        note: 'All partners each below 0.1% of the GDP of SAU, 218 of them, added up.',
-      }),
     ),
     holdsSharesOf: table.links.holdsSharesOf.SAU,
     ownsCompaniesIn: joined(
-      by.links.ownsCompaniesIn.imfDip.of(
+      by.links.ownsCompaniesIn.imfDip.of({ other: 7_519_000_000 }, 2025, {
+        at: 'IMF DIP, reported by partners, INWD_D_NETLA_FALL_ALL, counterpart SAU, sum of 82 small pairs',
+        note: 'All pairs come to 112.1 billion dollars, and the total of direct investment abroad in the record by kind to 259.4 billion dollars (2025), a difference of -147.3 billion dollars. Two things make that total larger: it leaves in the loans that companies abroad gave to their owners here, which this table takes off, and some countries value companies there at market prices and here by the books, as the USA does.',
+      }),
+      by.links.ownsCompaniesIn.imfDipMeasured.of(
         {
           BHR: 10_060_000_000,
           CAN: 2_322_000_000,
@@ -513,13 +517,9 @@ export const saudiArabia = countryModel({
           }),
         },
       ),
-      by.links.ownsCompaniesIn.imfDip.of({ IRL: -1490000000 }, 2024, {
+      by.links.ownsCompaniesIn.imfDipMeasured.of({ IRL: -1490000000 }, 2024, {
         at: 'IMF DIP, IRL, reported, INWD_D_NETLA_FALL_ALL, counterpart SAU, 2024',
         note: 'SAU does not report, so this is what IRL reports. Below zero: the companies there lent more to their owners than the stake is worth. Many companies there only pass the money on to other countries.',
-      }),
-      by.links.ownsCompaniesIn.imfDipCompaniesOther.of({ other: 7_519_000_000 }, 2025, {
-        at: 'IMF DIP, reported by partners, INWD_D_NETLA_FALL_ALL, counterpart SAU, sum of 82 small pairs',
-        note: 'All pairs come to 112.1 billion dollars, and the total of direct investment abroad in the record by kind to 259.4 billion dollars (2025), a difference of -147.3 billion dollars. Two things make that total larger: it leaves in the loans that companies abroad gave to their owners here, which this table takes off, and some countries value companies there at market prices and here by the books, as the USA does.',
       }),
     ),
     banksLendTo: estimatedBy(method.bankLoansRest),
@@ -591,11 +591,11 @@ export const saudiArabia = countryModel({
           },
         ),
       ),
-      estimatedBy(method.sectorSplit, method.sectorUn),
+      estimatedBy(method.sectorUn, method.sectorSplit),
     ),
     paysEmployees: estimatedBy(method.fillMedian),
     workForThemselves: estimatedBy(method.fillMedian),
-    workers: estimatedBy(method.timSplit, method.sectorSplitCluster),
+    workers: estimatedBy(method.sectorSplitCluster, method.timSplit),
     soldToHouseholds: estimatedBy(method.fillMedian),
     soldToTheState: table.industries.soldToTheState.SAU,
     soldAsInvestment: table.industries.soldAsInvestment.SAU,

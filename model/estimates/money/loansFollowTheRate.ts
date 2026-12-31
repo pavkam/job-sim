@@ -17,10 +17,6 @@ const list = guesses(
 );
 
 export const loansFollowTheRate = {
-  USA: list.of(0.982, 2021, {
-    at: 'IMF MFS_IR, MFS162_RT_PT_A_PT against MFS166_RT_PT_A_PT, monthly, 2014-M01 to 2021-M08',
-    note: "Against the central bank's rate, 80 pairs of months, correlation 0.99",
-  }),
   AGO: list.of(0.362, 2026, {
     at: 'IMF MFS_IR, MFS162_RT_PT_A_PT against MFS166_RT_PT_A_PT, monthly, 2014-M01 to 2026-M10',
     note: "Against the central bank's rate, 142 pairs of months, correlation 0.27",
@@ -277,6 +273,10 @@ export const loansFollowTheRate = {
   URY: list.of(0.245, 2026, {
     at: 'IMF MFS_IR, MFS162_RT_PT_A_PT against DISR_RT_PT_A_PT, monthly, 2014-M01 to 2026-M10',
     note: 'Against its discount rate, 142 pairs of months, correlation 0.44',
+  }),
+  USA: list.of(0.982, 2021, {
+    at: 'IMF MFS_IR, MFS162_RT_PT_A_PT against MFS166_RT_PT_A_PT, monthly, 2014-M01 to 2021-M08',
+    note: "Against the central bank's rate, 80 pairs of months, correlation 0.99",
   }),
   UZB: list.of(0.926, 2025, {
     at: 'IMF MFS_IR, MFS162_RT_PT_A_PT against MFS166_RT_PT_A_PT, monthly, 2014-M01 to 2025-M08',

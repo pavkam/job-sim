@@ -3,15 +3,17 @@ import * as from from '../../sources';
 
 export const shortTimeMonths: readonly Check[] = [
   check(
-    'second_source',
-    'differs_explained',
+    'range',
+    'agrees',
     'researcher-1',
     '2026-12-30',
-    'Rules before the crisis of 2008: "6 months at most in non-recession periods". The law says twelve months today',
-    from.ecShortTime,
+    'From 0 to 36. Estimated, so no second source',
   )
     .own()
-    .with(['value', 'off'], { DEU: [6, 100] }),
+    .of({
+      'AFG AGO ALB ARE ARG ARM AUS AZE BDI BEN BFA BGD BHR BHS BIH BLR BLZ BOL BRB BRN BTN BWA CHL CHN CIV CMR COD COG COL COM CPV CRI CUB DJI DOM DZA ECU EGY ETH FJI GAB GEO GHA GIN GMB GNB GTM GUM GUY HKG HND HTI IDN IRN IRQ ISR JAM JOR KAZ KEN KGZ KHM KWT LAO LBN LBR LBY LCA LKA LSO MAC MAR MDA MDG MDV MEX MKD MLI MMR MNE MNG MOZ MRT MUS MWI MYS NAM NCL NER NGA NIC NPL NZL OMN PAK PAN PER PHL PNG PRI PRY PSE PYF QAT RUS RWA SAU SDN SEN SGP SLB SLE SLV SOM SRB STP SUR SWZ TCD TGO THA TJK TKM TLS TON TTO TUN TWN TZA UGA UKR URY UZB VCT VEN VNM VUT WLD WSM YEM ZAF ZMB ZWE':
+        'whole',
+    }),
   check(
     'second_source',
     'differs_explained',
@@ -31,9 +33,19 @@ export const shortTimeMonths: readonly Check[] = [
   )
     .own()
     .of({
-      'BEL CHE LIE FRA GRC ISL IRL NOR SWE TUR BRA JPN USA CAN IND BGR HRV CYP EST HUN LVA LTU MLT POL NLD CZE SVK SVN ROU GBR KOR':
+      'BEL BGR BRA CAN CHE CYP CZE EST FRA GBR GRC HRV HUN IND IRL ISL JPN KOR LIE LTU LVA MLT NLD NOR POL ROU SVK SVN SWE TUR USA':
         'whole',
     }),
+  check(
+    'second_source',
+    'differs_explained',
+    'researcher-1',
+    '2026-12-30',
+    'Rules before the crisis of 2008: "6 months at most in non-recession periods". The law says twelve months today',
+    from.ecShortTime,
+  )
+    .own()
+    .with(['value', 'off'], { DEU: [6, 100] }),
   check(
     'second_source',
     'differs_explained',
@@ -44,6 +56,16 @@ export const shortTimeMonths: readonly Check[] = [
   )
     .own()
     .with(['value', 'off'], { DNK: [2.991780821917808, 130.8] }),
+  check(
+    'second_source',
+    'agrees',
+    'researcher-1',
+    '2026-12-30',
+    'Rules before the crisis of 2008: "Maximum 2 years"',
+    from.ecShortTime,
+  )
+    .own()
+    .with(['value', 'off'], { ESP: [24, -1.4] }),
   check(
     'second_source',
     'differs_explained',
@@ -84,26 +106,4 @@ export const shortTimeMonths: readonly Check[] = [
   )
     .own()
     .with(['value', 'off'], { PRT: [6, 0] }),
-  check(
-    'second_source',
-    'agrees',
-    'researcher-1',
-    '2026-12-30',
-    'Rules before the crisis of 2008: "Maximum 2 years"',
-    from.ecShortTime,
-  )
-    .own()
-    .with(['value', 'off'], { ESP: [24, -1.4] }),
-  check(
-    'range',
-    'agrees',
-    'researcher-1',
-    '2026-12-30',
-    'From 0 to 36. Estimated, so no second source',
-  )
-    .own()
-    .of({
-      'AFG AGO ALB ARE ARG ARM AUS AZE BDI BEN BFA BGD BHR BHS BIH BLR BLZ BOL BRB BRN BTN BWA CHL CHN CIV CMR COD COG COL COM CPV CRI CUB DJI DOM DZA ECU EGY ETH FJI GAB GEO GHA GIN GMB GNB GTM GUM GUY HKG HND HTI IDN IRN IRQ ISR JAM JOR KAZ KEN KGZ KHM KWT LAO LBN LBR LBY LCA LKA LSO MAC MAR MDA MDG MDV MEX MKD MLI MMR MNE MNG MOZ MRT MUS MWI MYS NAM NCL NER NGA NIC NPL NZL OMN PAK PAN PER PHL PNG PRI PRY PSE PYF QAT RUS RWA SAU SDN SEN SGP SLB SLE SLV SOM SRB STP SUR SWZ TCD TGO THA TJK TKM TLS TON TTO TUN TWN TZA UGA UKR URY UZB VCT VEN VNM VUT WSM YEM ZAF ZMB ZWE WLD':
-        'whole',
-    }),
 ];

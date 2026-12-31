@@ -1,2 +1,0 @@
-method_id,title,explanation,formula,inputs
-m_companies_other,Companies owned in all other countries,"A stake in the companies of a partner that is worth less than 0.1% of the owner's GDP is not shown on its own. This line is the owner's total less the partners that are shown. It also holds what the owner's statistical office keeps secret, because a single company could be recognised.",other = total - partners shown,owns_companies_in;gdp

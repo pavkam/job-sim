@@ -32,12 +32,12 @@ export const australia = countryModel({
     suicides: by.population.suicides.of(13.08, 2021),
     beliefs: by.population.beliefs.of(
       {
+        other: 0.094,
+        buddhist: 0.024,
         christian: 0.439,
+        hindu: 0.027,
         muslim: 0.032,
         unaffiliated: 0.384,
-        buddhist: 0.024,
-        hindu: 0.027,
-        other: 0.094,
       },
       2021,
       {
@@ -112,7 +112,7 @@ export const australia = countryModel({
     lowestPay: by.work.lowestPay.oecdMinimumWage.of(0.545, 2025),
     agreementsCover: by.work.agreementsCover.oecdAgreements.of(0.599, 2025),
     workplaces: by.work.workplaces.iloWorkplaceSize.of(
-      { small: 0.3475, middle: 0.285, large: 0.3675 },
+      { large: 0.3675, middle: 0.285, small: 0.3475 },
       2021,
       {
         at: 'EMP_TEMP_SEX_ECO_EST_NB, BB:15747, making, building, mines and power, and market services, 2021',
@@ -133,7 +133,7 @@ export const australia = countryModel({
         at: 'OECD DF_REMUN, factor of average annual wage, employees: hospital nurses',
         note: note.payByOccupation3,
       }),
-      estimatedBy(method.healthPayRelation, method.payByOccupationUsSpread),
+      estimatedBy(method.payByOccupationUsSpread, method.healthPayRelation),
     ),
     byIsco: by.jobs.byIsco.of(
       {
@@ -237,7 +237,7 @@ export const australia = countryModel({
       note: 'End of 2025. loans and deposits 29.9, bonds 21.4, shares 180.3 billion dollars. A fund that the country counts outside the state is not in it, nor are the reserves of the central bank.',
     }),
     stateOwesTo: by.state.stateOwesTo.imfMfs.of(
-      { abroad: 0.2195, central_bank: 0.1588, banks: 0.3275, funds: 0.0002723, others: 0.2939 },
+      { abroad: 0.2195, banks: 0.3275, central_bank: 0.1588, funds: 0.0002723, others: 0.2939 },
       2025,
     ),
     invests: by.state.invests.oecdGovernmentAccounts.of(0.04125, 2025),
@@ -249,26 +249,26 @@ export const australia = countryModel({
   taxation: normalTaxation.adjusted({
     brings: by.taxation.brings.oecdTaxes.of(
       {
-        income: 0.127596,
-        social: 0,
-        profit: 0.0619689,
-        consumption: 0.066365,
-        property: 0.031081,
-        trade: 0.00440346,
         other: 0.0159962,
+        consumption: 0.066365,
+        income: 0.127596,
+        profit: 0.0619689,
+        property: 0.031081,
+        social: 0,
+        trade: 0.00440346,
       },
       2025,
       {
         at: words(
           'OECD Global Revenue Statistics (DF_RSGLOBAL), sector S13, 2024, 30.09% of GDP; this kind is ',
           {
-            income: '41.5%',
-            social: '0.0%',
-            profit: '20.2%',
-            consumption: '21.6%',
-            property: '10.1%',
-            trade: '1.4%',
             other: '5.2%',
+            consumption: '21.6%',
+            income: '41.5%',
+            profit: '20.2%',
+            property: '10.1%',
+            social: '0.0%',
+            trade: '1.4%',
           },
           ' of the taxes, applied to tax_revenue',
         ),
@@ -281,11 +281,9 @@ export const australia = countryModel({
     incomeTaxFrom: estimatedBy(method.taxStepsLaw),
     incomeTaxTakes: estimatedBy(method.taxStepsLaw),
     workerPaysFrom: by.taxLaw.workerPaysFrom.of({ s1: 0 }, 2025, {
-      at: 'DSD_TAX_SSC@DF_SSC_EMPLOYEE has no rate, DF_PIT_AV has 0, AUS, 2025, over the average wage 108674',
       note: 'No contribution to the state. Payments that the law asks for into private funds are not counted by the OECD',
     }),
     workerPays: by.taxLaw.workerPays.of({ s1: 0 }, 2025, {
-      at: 'DSD_TAX_SSC@DF_SSC_EMPLOYEE has no rate, DF_PIT_AV has 0, AUS, 2025, over the average wage 108674',
       note: 'No contribution to the state. Payments that the law asks for into private funds are not counted by the OECD',
     }),
     companyPaysFrom: estimatedBy(method.taxStepsPaid),
@@ -304,9 +302,7 @@ export const australia = countryModel({
     inflationThisYear: by.money.inflationThisYear.of(0.03862, 2026, {
       note: note.inflationThisYear4,
     }),
-    heldDown: by.money.heldDown.imfInterventions.of({ no: 1 }, 2022, {
-      note: 'Its rate was near zero from 2020-03 to 2022-05. It bought 0% of GDP a year',
-    }),
+    heldDown: by.money.heldDown.imfInterventions.of({ no: 1 }, 2022),
   },
 
   banks: {
@@ -342,58 +338,58 @@ export const australia = countryModel({
     sentHome: by.abroad.sentHome.of(0.00111143, 2025),
     sentAway: by.abroad.sentAway.of(0.00885536, 2025),
     exportsBilledIn: by.abroad.exportsBilledIn.of(
-      { USD: 0.8944, EUR: 0.008963, own: 0.08319, other: 0.01346 },
+      { other: 0.01346, EUR: 0.008963, own: 0.08319, USD: 0.8944 },
       2023,
     ),
     importsBilledIn: by.abroad.importsBilledIn.of(
-      { USD: 0.562, EUR: 0.06922, own: 0.3141, other: 0.05463 },
+      { other: 0.05463, EUR: 0.06922, own: 0.3141, USD: 0.562 },
       2023,
       { note: note.importsBilledIn5 },
     ),
     soldAtWorldPrice: by.abroad.soldAtWorldPrice.of(
-      { fuel: 0.2556, metals: 0.2793, food: 0.1003 },
+      { food: 0.1003, fuel: 0.2556, metals: 0.2793 },
       2025,
     ),
     boughtAtWorldPrice: by.abroad.boughtAtWorldPrice.of(
-      { fuel: 0.0972, metals: 0.0112, food: 0.0466 },
+      { food: 0.0466, fuel: 0.0972, metals: 0.0112 },
       2025,
     ),
     countryOwnsAbroad: by.abroad.countryOwnsAbroad.imfIipKinds.of(
       {
         all: 1.636,
-        direct: 0.429,
-        shares: 0.6485,
         bonds: 0.2057,
+        derivatives: 0.1083,
+        direct: 0.429,
         loans: 0.2033,
         reserves: 0.04089,
-        derivatives: 0.1083,
+        shares: 0.6485,
       },
       2025,
     ),
     countryOwesAbroad: by.abroad.countryOwesAbroad.of(
       {
         all: 1.894,
-        direct: 0.5048,
-        shares: 0.3623,
         bonds: 0.6351,
-        loans: 0.2787,
         derivatives: 0.1135,
+        direct: 0.5048,
+        loans: 0.2787,
+        shares: 0.3623,
       },
       2025,
     ),
     earns: by.abroad.earns.of(
       {
         all: 0.03908,
-        direct: 0.01431,
-        shares: 0.01363,
         bonds: 0.008011,
+        direct: 0.01431,
         loans: 0.002552,
         reserves: 0.0005724,
+        shares: 0.01363,
       },
       2025,
     ),
     pays: by.abroad.pays.of(
-      { all: 0.06057, direct: 0.0241, shares: 0.009854, bonds: 0.0221, loans: 0.004507 },
+      { all: 0.06057, bonds: 0.0221, direct: 0.0241, loans: 0.004507, shares: 0.009854 },
       2025,
     ),
     rateOfOtherBanks: estimatedBy(method.policyRateAbroad),
@@ -508,7 +504,7 @@ export const australia = countryModel({
   farms: {
     capitalPerWorker: estimatedBy(method.farmCapital),
     workers: by.farms.workers.of(
-      { employees: 0.4761, employers: 0.1713, alone: 0.3222, helping: 0.03029 },
+      { alone: 0.3222, employees: 0.4761, employers: 0.1713, helping: 0.03029 },
       2025,
       { at: 'EMP_TEMP_SEX_STE_ECO_NB, BA:518, ECO_AGGREGATE_AGR, 2025' },
     ),
@@ -602,11 +598,9 @@ export const australia = countryModel({
     ),
     savingsLast: estimatedBy(method.savingsMonthsOecd),
     mortgages: by.households.mortgages.of(0.88978, 2024, {
-      at: 'IMF Global Debt Database GDD, F3T4_S14_POGDP_PT (household loans and debt securities, % of GDP): all household debt 1.1215 of GDP, times the share of home loans',
       note: 'Loans for homes are 79.3% of all that households owe on loans, to every lender (OECD table 7HH, F4B long-term over F4), 2026-Q1',
     }),
     otherDebt: by.households.otherDebt.of(0.23172, 2024, {
-      at: 'IMF Global Debt Database GDD, F3T4_S14_POGDP_PT (household loans and debt securities, % of GDP): all household debt 1.1215 of GDP, times one minus the share of home loans',
       note: 'Loans for homes are 79.3% of all that households owe on loans, to every lender (OECD table 7HH, F4B long-term over F4), 2026-Q1',
     }),
     shortOfMoney: estimatedBy(method.shortOfMoneyLink),
@@ -638,7 +632,7 @@ export const australia = countryModel({
 
   homes: {
     tenure: by.homes.tenure.oecdHm13.of(
-      { own_outright: 0.3139, own_mortgage: 0.3127, rent_market: 0.3174, other: 0.05604 },
+      { other: 0.05604, own_mortgage: 0.3127, own_outright: 0.3139, rent_market: 0.3174 },
       2021,
       {
         note: {

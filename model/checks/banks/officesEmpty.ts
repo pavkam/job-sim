@@ -3,21 +3,6 @@ import * as from from '../../sources';
 
 export const officesEmpty: readonly Check[] = [
   check(
-    'source_reread',
-    'agrees',
-    'developer-2',
-    '2026-12-29',
-    'The article read again: national rate 22.5% in the third quarter of 2025, quoting JLL. A second-hand quote; JLL itself was not read',
-    from.allworkJll2025,
-  ).with(['value', 'off'], { USA: [0.225, 0] }),
-  check(
-    'recalculated',
-    'agrees',
-    'developer-2',
-    '2026-12-29',
-    'Worked out again from the words of the method by someone who did not enter it',
-  ).with(['value', 'off'], { WLD: [0.127307, 0], TWN: [0.093, 0] }),
-  check(
     'range',
     'agrees',
     'reviewer-1',
@@ -28,15 +13,12 @@ export const officesEmpty: readonly Check[] = [
       'whole',
   }),
   check(
-    'second_source',
-    'differs_explained',
-    'researcher-3',
+    'recalculated',
+    'agrees',
+    'developer-2',
     '2026-12-29',
-    "Moody's national figure for Q2 2025, a quarter earlier and with its own count of buildings",
-    from.credailyMoodys2025,
-  )
-    .own()
-    .with(['value', 'off'], { USA: [0.206, 9.2] }),
+    'Worked out again from the words of the method by someone who did not enter it',
+  ).with(['value', 'off'], { TWN: [0.093, 0], WLD: [0.127307, 0] }),
   check(
     'range',
     'no_second_source',
@@ -46,6 +28,24 @@ export const officesEmpty: readonly Check[] = [
   )
     .own()
     .of({ TWN: 'whole' }),
+  check(
+    'source_reread',
+    'agrees',
+    'developer-2',
+    '2026-12-29',
+    'The article read again: national rate 22.5% in the third quarter of 2025, quoting JLL. A second-hand quote; JLL itself was not read',
+    from.allworkJll2025,
+  ).with(['value', 'off'], { USA: [0.225, 0] }),
+  check(
+    'second_source',
+    'differs_explained',
+    'researcher-3',
+    '2026-12-29',
+    "Moody's national figure for Q2 2025, a quarter earlier and with its own count of buildings",
+    from.credailyMoodys2025,
+  )
+    .own()
+    .with(['value', 'off'], { USA: [0.206, 9.2] }),
   check(
     'range',
     'no_second_source',

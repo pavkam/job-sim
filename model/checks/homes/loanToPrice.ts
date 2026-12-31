@@ -7,5 +7,5 @@ export const loanToPrice: readonly Check[] = [
     'proofs',
     '2026-12-30',
     'No second source was found.',
-  ).of({ 'USA FRA ITA PRT SVN LVA IRL': 'whole' }),
+  ).of({ 'FRA IRL ITA LVA PRT SVN USA': 'whole' }),
 ];

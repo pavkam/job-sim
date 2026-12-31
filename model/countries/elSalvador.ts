@@ -33,7 +33,7 @@ export const elSalvador = countryModel({
     deathsOfWorkingAge: estimatedBy(method.workingAgeDeathsFromAdultMortality),
     suicides: by.population.suicides.of(7.63, 2021),
     beliefs: by.population.beliefs.of(
-      { christian: 0.835, unaffiliated: 0.163, other: 0.002 },
+      { other: 0.002, christian: 0.835, unaffiliated: 0.163 },
       2023,
       {
         at: 'The World Factbook, edition of January 2026, central-america-n-caribbean/es, People and Society: Religions',
@@ -102,7 +102,7 @@ export const elSalvador = countryModel({
       at: 'ILR_CBCT_NOC_RT_A (EA:13419), 2018',
     }),
     workplaces: by.work.workplaces.iloWorkplaceSize.of(
-      { small: 0.6401, middle: 0.09794, large: 0.262 },
+      { large: 0.262, middle: 0.09794, small: 0.6401 },
       2025,
       {
         at: 'EMP_TEMP_SEX_ECO_EST_NB, BX:461, making, building, mines and power, and market services, 2025',
@@ -123,7 +123,7 @@ export const elSalvador = countryModel({
       ),
       estimatedBy(method.occupationSplitOwn, method.detailPublishedNurses, method.detailSplitUs),
     ),
-    pay: estimatedBy(method.healthPayRelation, method.payByOccupationUsSpread),
+    pay: estimatedBy(method.payByOccupationUsSpread, method.healthPayRelation),
     byIsco: by.jobs.byIsco.of(
       {
         '1': 43_172,
@@ -220,26 +220,26 @@ export const elSalvador = countryModel({
   taxation: normalTaxation.adjusted({
     brings: by.taxation.brings.oecdTaxes.of(
       {
-        income: 0.0338294,
-        social: 0,
-        profit: 0.0365085,
-        consumption: 0.101974,
-        property: 0.00156332,
-        trade: 0.00903183,
         other: 0.011569,
+        consumption: 0.101974,
+        income: 0.0338294,
+        profit: 0.0365085,
+        property: 0.00156332,
+        social: 0,
+        trade: 0.00903183,
       },
       2025,
       {
         at: words(
           'OECD Global Revenue Statistics (DF_RSGLOBAL), sector S1311, 2024, 20.74% of GDP; this kind is ',
           {
-            income: '17.4%',
-            social: '0.0%',
-            profit: '18.8%',
-            consumption: '52.4%',
-            property: '0.8%',
-            trade: '4.6%',
             other: '5.9%',
+            consumption: '52.4%',
+            income: '17.4%',
+            profit: '18.8%',
+            property: '0.8%',
+            social: '0.0%',
+            trade: '4.6%',
           },
           ' of the taxes, applied to tax_revenue',
         ),
@@ -299,54 +299,54 @@ export const elSalvador = countryModel({
     exportsBilledIn: estimatedBy(method.billedFill),
     importsBilledIn: estimatedBy(method.billedFill),
     soldAtWorldPrice: by.abroad.soldAtWorldPrice.of(
-      { fuel: 0.0288, metals: 0.0073, food: 0.1294 },
+      { food: 0.1294, fuel: 0.0288, metals: 0.0073 },
       2025,
     ),
     boughtAtWorldPrice: by.abroad.boughtAtWorldPrice.of(
-      { fuel: 0.1308, metals: 0.0099, food: 0.1748 },
+      { food: 0.1748, fuel: 0.1308, metals: 0.0099 },
       2025,
     ),
     countryOwnsAbroad: by.abroad.countryOwnsAbroad.imfIipKinds.of(
       {
         all: 0.5167,
-        direct: 0.1525,
-        shares: 0.02706,
         bonds: 0.03646,
+        derivatives: 0.0003184,
+        direct: 0.1525,
         loans: 0.1692,
         reserves: 0.1311,
-        derivatives: 0.0003184,
+        shares: 0.02706,
       },
       2025,
     ),
     countryOwesAbroad: by.abroad.countryOwesAbroad.of(
       {
         all: 1.116,
-        direct: 0.4354,
-        shares: 0,
         bonds: 0.1985,
-        loans: 0.4816,
         derivatives: 0.00004375,
+        direct: 0.4354,
+        loans: 0.4816,
+        shares: 0,
       },
       2025,
     ),
     earns: by.abroad.earns.of(
       {
         all: 0.01334,
-        direct: 0.0005981,
-        shares: 0.001362,
         bonds: 0.001413,
+        direct: 0.0005981,
         loans: 0.005476,
         reserves: 0.004488,
+        shares: 0.001362,
       },
       2025,
     ),
     pays: by.abroad.pays.of(
-      { all: 0.0819, direct: 0.04485, shares: 0, bonds: 0.01654, loans: 0.02051 },
+      { all: 0.0819, bonds: 0.01654, direct: 0.04485, loans: 0.02051, shares: 0 },
       2025,
     ),
     rateOfOtherBanks: estimatedBy(method.policyRateAbroad),
     stateDebtAbroadIn: by.abroad.stateDebtAbroadIn.of(
-      { USD: 0.9845, EUR: 0.008257, other: 0.007196 },
+      { other: 0.007196, EUR: 0.008257, USD: 0.9845 },
       2025,
       {
         note: words(
@@ -359,47 +359,45 @@ export const elSalvador = countryModel({
     countryOwesAbroadIn: estimatedBy(method.currencySharesFilled),
     agreements: by.abroad.agreements.wtoRta.of(
       {
-        rta_1048: 2017,
-        rta_1098: 2021,
-        rta_151: 1961,
         rta_27: 2006,
         rta_39: 2003,
         rta_55: 2002,
+        rta_151: 1961,
         rta_676: 2013,
         rta_755: 2010,
         rta_764: 2001,
         rta_863: 2012,
         rta_881: 2012,
         rta_901: 2020,
+        rta_1048: 2017,
+        rta_1098: 2021,
       },
       2026,
       {
         at: words(
           'Export of all agreements, sheet 1, RTA ID ',
           {
-            rta_1048: '1048,',
-            rta_1098: '1098,',
-            rta_151: '151,',
             rta_27: '27,',
             rta_39: '39,',
             rta_55: '55,',
+            rta_151: '151,',
             rta_676: '676,',
             rta_755: '755,',
             rta_764: '764,',
             rta_863: '863,',
             rta_881: '881,',
             rta_901: '901,',
+            rta_1048: '1048,',
+            rta_1098: '1098,',
           },
           ' columns Current signatories, Type and Entry into Force',
         ),
         note: {
-          rta_1048: 'El Salvador - Ecuador: lower customs on some goods.',
-          rta_1098: 'United Kingdom - Central America: free trade in goods.',
-          rta_151: 'Central American Common Market (CACM): a customs union.',
           rta_27:
             'Dominican Republic - Central America - United States Free Trade Agreement (CAFTA-DR): free trade in goods.',
           rta_39: 'Panama - El Salvador (Panama - Central America): free trade in goods.',
           rta_55: 'Chile - El Salvador (Chile - Central America): free trade in goods.',
+          rta_151: 'Central American Common Market (CACM): a customs union.',
           rta_676: 'EU - Central America: free trade in goods.',
           rta_755:
             'Colombia - Northern Triangle (El Salvador, Guatemala, Honduras): free trade in goods.',
@@ -407,6 +405,8 @@ export const elSalvador = countryModel({
           rta_863: 'Mexico - Central America: free trade in goods.',
           rta_881: 'El Salvador - Cuba: lower customs on some goods.',
           rta_901: 'Korea, Republic of - Central America: free trade in goods.',
+          rta_1048: 'El Salvador - Ecuador: lower customs on some goods.',
+          rta_1098: 'United Kingdom - Central America: free trade in goods.',
         },
       },
     ),
@@ -415,30 +415,30 @@ export const elSalvador = countryModel({
   links: {
     sellsTo: table.links.sellsTo.SLV,
     holdsBondsOf: joined(
-      by.links.holdsBondsOf.imfHoldings.of({ PAN: 121_100_000, USA: 1_283_000_000 }, 2025, {
+      by.links.holdsBondsOf.imfHoldings.of({ other: 96_080_000 }, 2025, {
+        at: 'Sum of 224 smaller pairs of the same source',
+        note: 'All partners each below 0.1% of the GDP of SLV, 224 of them, added up.',
+      }),
+      by.links.holdsBondsOf.imfHoldingsMeasured.of({ PAN: 121_100_000, USA: 1_283_000_000 }, 2025, {
         note: words('Bonds of the state, banks and companies of ', {
           PAN: 'PAN held by residents of SLV as portfolio (stakes under 10%), end of 2025. Many of the companies and funds of PAN only pass the money on to other countries.',
           USA: 'USA held by residents of SLV as portfolio (stakes under 10%), end of 2025.',
         }),
       }),
-      by.links.holdsBondsOf.imfHoldingsPairsFloor.of({ other: 96_080_000 }, 2025, {
-        at: 'Sum of 224 smaller pairs of the same source',
-        note: 'All partners each below 0.1% of the GDP of SLV, 224 of them, added up.',
-      }),
     ),
     holdsSharesOf: joined(
+      by.links.holdsSharesOf.imfHoldings.of({ other: 26_600_000 }, 2025),
       by.links.holdsSharesOf.imfHoldingsMeasured.of({ USA: 959_000_000 }, 2025, {
         at: 'IMF PIP (formerly CPIS), SLV on USA, equity and investment fund shares, all issuers, end of 2025',
       }),
-      by.links.holdsSharesOf.imfHoldings.of({ other: 26_600_000 }, 2025),
     ),
     ownsCompaniesIn: joined(
-      by.links.ownsCompaniesIn.imfDip.of({ CRI: 451_300_000, GTM: 643_100_000 }, 2025, {
+      by.links.ownsCompaniesIn.imfDip.of({ other: 1_020_000_000 }, 2025, {
+        note: 'All pairs come to 2.1 billion dollars, and the total of direct investment abroad in the record by kind to 5.6 billion dollars (2025), a difference of -3.5 billion dollars. Two things make that total larger: it leaves in the loans that companies abroad gave to their owners here, which this table takes off, and some countries value companies there at market prices and here by the books, as the USA does.',
+      }),
+      by.links.ownsCompaniesIn.imfDipMeasured.of({ CRI: 451_300_000, GTM: 643_100_000 }, 2025, {
         at: 'IMF DIP, SLV, reported, OTWD_D_NETAL_FALL_ALL, counterpart {cell}, 2025',
         note: '',
-      }),
-      by.links.ownsCompaniesIn.imfDipCompaniesOther.of({ other: 1_020_000_000 }, 2025, {
-        note: 'All pairs come to 2.1 billion dollars, and the total of direct investment abroad in the record by kind to 5.6 billion dollars (2025), a difference of -3.5 billion dollars. Two things make that total larger: it leaves in the loans that companies abroad gave to their owners here, which this table takes off, and some countries value companies there at market prices and here by the books, as the USA does.',
       }),
     ),
   },
@@ -561,7 +561,7 @@ export const elSalvador = countryModel({
   farms: {
     capitalPerWorker: estimatedBy(method.farmCapital),
     workers: by.farms.workers.of(
-      { employees: 0.4417, employers: 0.09483, alone: 0.3776, helping: 0.08592 },
+      { alone: 0.3776, employees: 0.4417, employers: 0.09483, helping: 0.08592 },
       2025,
       { at: 'EMP_TEMP_SEX_STE_ECO_NB, BX:461, ECO_AGGREGATE_AGR, 2025' },
     ),
@@ -631,8 +631,8 @@ export const elSalvador = countryModel({
     livesAs: by.households.livesAs.of(
       {
         alone: 0.04461,
-        couple: 0.07751,
         couple_children: 0.4373,
+        couple: 0.07751,
         parent_alone: 0.08567,
         wider: 0.3549,
       },
@@ -642,8 +642,8 @@ export const elSalvador = countryModel({
           'GED_TWAP_HHT_NB, BX:461, ',
           {
             alone: 'HHT_AGGREGATE_O,',
-            couple: 'HHT_AGGREGATE_C,',
             couple_children: 'HHT_AGGREGATE_K,',
+            couple: 'HHT_AGGREGATE_C,',
             parent_alone: 'HHT_AGGREGATE_L,',
             wider: 'HHT_AGGREGATE_E,',
           },
@@ -653,19 +653,19 @@ export const elSalvador = countryModel({
     ),
     atWorkByHousehold: by.households.atWorkByHousehold.of(
       {
-        women: {
-          alone: 0.8067,
-          couple: 0.5776,
-          couple_children: 0.5102,
-          parent_alone: 0.7861,
-          wider: 0.6508,
-        },
         men: {
           alone: 0.9293,
-          couple: 0.9607,
           couple_children: 0.9689,
+          couple: 0.9607,
           parent_alone: 0.9143,
           wider: 0.8944,
+        },
+        women: {
+          alone: 0.8067,
+          couple_children: 0.5102,
+          couple: 0.5776,
+          parent_alone: 0.7861,
+          wider: 0.6508,
         },
       },
       2025,
@@ -673,16 +673,16 @@ export const elSalvador = countryModel({
         at: words(
           'GED_PEPR_SEX_HHT_CHL_RT, BX:461, ',
           {
-            'women.alone': 'SEX_F, HHT_AGGREGATE_O,',
             'men.alone': 'SEX_M, HHT_AGGREGATE_O,',
-            'women.couple': 'SEX_F, HHT_AGGREGATE_C,',
-            'men.couple': 'SEX_M, HHT_AGGREGATE_C,',
-            'women.couple_children': 'SEX_F, HHT_AGGREGATE_K,',
             'men.couple_children': 'SEX_M, HHT_AGGREGATE_K,',
-            'women.parent_alone': 'SEX_F, HHT_AGGREGATE_L,',
+            'men.couple': 'SEX_M, HHT_AGGREGATE_C,',
             'men.parent_alone': 'SEX_M, HHT_AGGREGATE_L,',
-            'women.wider': 'SEX_F, HHT_AGGREGATE_E,',
             'men.wider': 'SEX_M, HHT_AGGREGATE_E,',
+            'women.alone': 'SEX_F, HHT_AGGREGATE_O,',
+            'women.couple_children': 'SEX_F, HHT_AGGREGATE_K,',
+            'women.couple': 'SEX_F, HHT_AGGREGATE_C,',
+            'women.parent_alone': 'SEX_F, HHT_AGGREGATE_L,',
+            'women.wider': 'SEX_F, HHT_AGGREGATE_E,',
           },
           ' 2025',
         ),

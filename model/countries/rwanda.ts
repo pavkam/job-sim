@@ -36,7 +36,7 @@ export const rwanda = countryModel({
     deathsOfWorkingAge: estimatedBy(method.workingAgeDeathsFromAdultMortality),
     suicides: by.population.suicides.of(8.68, 2021),
     beliefs: by.population.beliefs.of(
-      { christian: 0.927, muslim: 0.02, unaffiliated: 0.03, other: 0.02 },
+      { other: 0.02, christian: 0.927, muslim: 0.02, unaffiliated: 0.03 },
       2022,
       {
         at: 'The World Factbook, edition of January 2026, africa/rw, People and Society: Religions',
@@ -44,7 +44,7 @@ export const rwanda = countryModel({
       },
     ),
     cameFrom: by.population.cameFrom.of(
-      { COD: 0.4605, BDI: 0.255, UGA: 0.1791, TZA: 0.0831, KEN: 0.005 },
+      { BDI: 0.255, COD: 0.4605, KEN: 0.005, TZA: 0.0831, UGA: 0.1791 },
       2024,
     ),
     netMigration: by.population.netMigration.of(-0.00154, 2024),
@@ -111,7 +111,7 @@ export const rwanda = countryModel({
       at: 'ILR_CBCT_NOC_RT_A (XX:16056), 2019',
     }),
     workplaces: by.work.workplaces.iloWorkplaceSize.of(
-      { small: 0.7421, middle: 0.1527, large: 0.1052 },
+      { large: 0.1052, middle: 0.1527, small: 0.7421 },
       2019,
       {
         at: 'EMP_TEMP_SEX_ECO_EST_NB, BA:1590, making, building, mines and power, and market services, 2019',
@@ -132,7 +132,7 @@ export const rwanda = countryModel({
       ),
       estimatedBy(method.occupationSplitOwn, method.detailPublishedNurses, method.detailSplitUs),
     ),
-    pay: estimatedBy(method.healthPayRelation, method.payByOccupationUsSpread),
+    pay: estimatedBy(method.payByOccupationUsSpread, method.healthPayRelation),
     byIsco: by.jobs.byIsco.of(
       {
         '1': 44_202,
@@ -229,7 +229,7 @@ export const rwanda = countryModel({
       note: 'End of 2025. loans and deposits 0.0, bonds 0.0, shares 0.2 billion dollars. A fund that the country counts outside the state is not in it, nor are the reserves of the central bank.',
     }),
     stateOwesTo: by.state.stateOwesTo.imfMfs.of(
-      { abroad: 0.8728, central_bank: 0.009315, banks: 0.1139, funds: 0, others: 0.00405 },
+      { abroad: 0.8728, banks: 0.1139, central_bank: 0.009315, funds: 0, others: 0.00405 },
       2025,
       {
         note: {
@@ -243,7 +243,7 @@ export const rwanda = countryModel({
     ),
     invests: estimatedBy(method.fillMedian),
     stateOwesIn: by.state.stateOwesIn.wbPublicDebtCurrency.of(
-      { own: 0.12806, other: 0.87194 },
+      { other: 0.87194, own: 0.12806 },
       2026,
     ),
     budgetRule: by.state.budgetRule.imfFiscalRulesWb.of({ unread: 1 }, 2021),
@@ -252,22 +252,22 @@ export const rwanda = countryModel({
   taxation: normalTaxation.adjusted({
     brings: by.taxation.brings.oecdTaxes.of(
       {
-        income: 0.0284394,
-        social: 0,
-        profit: 0.0312554,
-        consumption: 0.0579452,
-        property: 0.00207793,
-        trade: 0.0133886,
         other: 0,
+        consumption: 0.0579452,
+        income: 0.0284394,
+        profit: 0.0312554,
+        property: 0.00207793,
+        social: 0,
+        trade: 0.0133886,
       },
       2025,
       {
         at: words(
           'OECD Global Revenue Statistics (DF_RSGLOBAL), sector S1311, 2024, 14.28% of GDP; this kind is ',
           {
+            consumption: '43.5%',
             income: '21.4%',
             profit: '23.5%',
-            consumption: '43.5%',
             property: '1.6%',
             trade: '10.1%',
             rest: '0.0%',
@@ -336,56 +336,56 @@ export const rwanda = countryModel({
     sentHome: by.abroad.sentHome.of(0.0400417, 2025),
     sentAway: by.abroad.sentAway.of(0.00556712, 2025),
     exportsBilledIn: by.abroad.exportsBilledIn.of(
-      { USD: 0.8729, EUR: 0.002432, own: 0.1226, other: 0.002086 },
+      { other: 0.002086, EUR: 0.002432, own: 0.1226, USD: 0.8729 },
       2023,
     ),
     importsBilledIn: by.abroad.importsBilledIn.of(
-      { USD: 0.8329, EUR: 0.08109, own: 0.005726, other: 0.08026 },
+      { other: 0.08026, EUR: 0.08109, own: 0.005726, USD: 0.8329 },
       2023,
       { note: note.importsBilledIn5 },
     ),
     soldAtWorldPrice: by.abroad.soldAtWorldPrice.of(
-      { fuel: 0.0013, metals: 0.1123, food: 0.173 },
+      { food: 0.173, fuel: 0.0013, metals: 0.1123 },
       2025,
     ),
     boughtAtWorldPrice: by.abroad.boughtAtWorldPrice.of(
-      { fuel: 0.1112, metals: 0.0125, food: 0.211 },
+      { food: 0.211, fuel: 0.1112, metals: 0.0125 },
       2025,
     ),
     countryOwnsAbroad: by.abroad.countryOwnsAbroad.imfIipKinds.of(
       {
         all: 0.2248,
-        direct: 0.006902,
-        shares: 0.01418,
         bonds: 0.005639,
+        derivatives: 0,
+        direct: 0.006902,
         loans: 0.06881,
         reserves: 0.1293,
-        derivatives: 0,
+        shares: 0.01418,
       },
       2025,
     ),
     countryOwesAbroad: by.abroad.countryOwesAbroad.of(
       {
         all: 0.9898,
-        direct: 0.2907,
-        shares: 0.008854,
         bonds: 0.0387,
-        loans: 0.6516,
         derivatives: 0,
+        direct: 0.2907,
+        loans: 0.6516,
+        shares: 0.008854,
       },
       2025,
     ),
     earns: by.abroad.earns.of(
-      { all: 0.0009463, direct: 0, shares: 0.0003787, bonds: 0, loans: 0, reserves: 0.0005676 },
+      { all: 0.0009463, bonds: 0, direct: 0, loans: 0, reserves: 0.0005676, shares: 0.0003787 },
       2025,
     ),
     pays: by.abroad.pays.of(
-      { all: 0.02467, direct: 0.01099, shares: 0, bonds: 0.002083, loans: 0.01075 },
+      { all: 0.02467, bonds: 0.002083, direct: 0.01099, loans: 0.01075, shares: 0 },
       2025,
     ),
     rateOfOtherBanks: estimatedBy(method.policyRateAbroad),
     stateDebtAbroadIn: by.abroad.stateDebtAbroadIn.of(
-      { USD: 0.6252, EUR: 0.1126, other: 0.2621 },
+      { other: 0.2621, EUR: 0.1126, USD: 0.6252 },
       2025,
       {
         note: words(
@@ -401,18 +401,18 @@ export const rwanda = countryModel({
     countryOwnsAbroadIn: estimatedBy(method.currencySharesFilled),
     countryOwesAbroadIn: estimatedBy(method.currencySharesFilled),
     agreements: by.abroad.agreements.wtoRta.of(
-      { rta_1086: 2019, rta_121: 1994, rta_94: 2007 },
+      { rta_94: 2007, rta_121: 1994, rta_1086: 2019 },
       2026,
       {
         at: words(
           'Export of all agreements, sheet 1, RTA ID ',
-          { rta_1086: '1086,', rta_121: '121,', rta_94: '94,' },
+          { rta_94: '94,', rta_121: '121,', rta_1086: '1086,' },
           ' columns Current signatories, Type and Entry into Force',
         ),
         note: {
-          rta_1086: 'African Continental Free Trade Area (AfCFTA): free trade in goods.',
-          rta_121: 'Common Market for Eastern and Southern Africa (COMESA): a customs union.',
           rta_94: 'East African Community (EAC): a customs union.',
+          rta_121: 'Common Market for Eastern and Southern Africa (COMESA): a customs union.',
+          rta_1086: 'African Continental Free Trade Area (AfCFTA): free trade in goods.',
         },
       },
     ),
@@ -421,13 +421,13 @@ export const rwanda = countryModel({
   links: {
     sellsTo: table.links.sellsTo.RWA,
     ownsCompaniesIn: joined(
-      by.links.ownsCompaniesIn.imfDip.of({ MUS: 964_000_000 }, 2025, {
-        at: 'IMF DIP, MUS, reported, INWD_D_NETLA_FALL_ALL, counterpart RWA, 2025',
-        note: 'RWA does not report, so this is what MUS reports. Many companies there only pass the money on to other countries.',
-      }),
-      by.links.ownsCompaniesIn.imfDipCompaniesOther.of({ other: 16_840_000 }, 2025, {
+      by.links.ownsCompaniesIn.imfDip.of({ other: 16_840_000 }, 2025, {
         at: 'IMF DIP, reported by partners, INWD_D_NETLA_FALL_ALL, counterpart RWA, sum of 68 small pairs',
         note: 'All pairs come to 1 billion dollars, and the total of direct investment abroad in the record by kind to 0.1 billion dollars (2025), a difference of 0.9 billion dollars. Two things make that total larger: it leaves in the loans that companies abroad gave to their owners here, which this table takes off, and some countries value companies there at market prices and here by the books, as the USA does.',
+      }),
+      by.links.ownsCompaniesIn.imfDipMeasured.of({ MUS: 964_000_000 }, 2025, {
+        at: 'IMF DIP, MUS, reported, INWD_D_NETLA_FALL_ALL, counterpart RWA, 2025',
+        note: 'RWA does not report, so this is what MUS reports. Many companies there only pass the money on to other countries.',
       }),
     ),
   },
@@ -534,7 +534,7 @@ export const rwanda = countryModel({
   farms: {
     capitalPerWorker: estimatedBy(method.farmCapital),
     workers: by.farms.workers.of(
-      { employees: 0.6589, employers: 0.01305, alone: 0.2897, helping: 0.03833 },
+      { alone: 0.2897, employees: 0.6589, employers: 0.01305, helping: 0.03833 },
       2024,
       {
         at: 'EMP_TEMP_SEX_STE_ECO_NB, BA:1590, ECO_AGGREGATE_AGR, 2024',
@@ -639,8 +639,8 @@ export const rwanda = countryModel({
     livesAs: by.households.livesAs.of(
       {
         alone: 0.08017,
-        couple: 0.04483,
         couple_children: 0.62,
+        couple: 0.04483,
         parent_alone: 0.0817,
         wider: 0.1733,
       },
@@ -650,8 +650,8 @@ export const rwanda = countryModel({
           'GED_TWAP_HHT_NB, BA:1590, ',
           {
             alone: 'HHT_AGGREGATE_O,',
-            couple: 'HHT_AGGREGATE_C,',
             couple_children: 'HHT_AGGREGATE_K,',
+            couple: 'HHT_AGGREGATE_C,',
             parent_alone: 'HHT_AGGREGATE_L,',
             wider: 'HHT_AGGREGATE_E,',
           },
@@ -661,19 +661,19 @@ export const rwanda = countryModel({
     ),
     atWorkByHousehold: by.households.atWorkByHousehold.of(
       {
-        women: {
-          alone: 0.8819,
-          couple: 0.8165,
-          couple_children: 0.833,
-          parent_alone: 0.8548,
-          wider: 0.7899,
-        },
         men: {
           alone: 0.9214,
-          couple: 0.9005,
           couple_children: 0.9373,
+          couple: 0.9005,
           parent_alone: 0.907,
           wider: 0.8337,
+        },
+        women: {
+          alone: 0.8819,
+          couple_children: 0.833,
+          couple: 0.8165,
+          parent_alone: 0.8548,
+          wider: 0.7899,
         },
       },
       2025,
@@ -681,16 +681,16 @@ export const rwanda = countryModel({
         at: words(
           'GED_PEPR_SEX_HHT_CHL_RT, BA:1590, ',
           {
-            'women.alone': 'SEX_F, HHT_AGGREGATE_O,',
             'men.alone': 'SEX_M, HHT_AGGREGATE_O,',
-            'women.couple': 'SEX_F, HHT_AGGREGATE_C,',
-            'men.couple': 'SEX_M, HHT_AGGREGATE_C,',
-            'women.couple_children': 'SEX_F, HHT_AGGREGATE_K,',
             'men.couple_children': 'SEX_M, HHT_AGGREGATE_K,',
-            'women.parent_alone': 'SEX_F, HHT_AGGREGATE_L,',
+            'men.couple': 'SEX_M, HHT_AGGREGATE_C,',
             'men.parent_alone': 'SEX_M, HHT_AGGREGATE_L,',
-            'women.wider': 'SEX_F, HHT_AGGREGATE_E,',
             'men.wider': 'SEX_M, HHT_AGGREGATE_E,',
+            'women.alone': 'SEX_F, HHT_AGGREGATE_O,',
+            'women.couple_children': 'SEX_F, HHT_AGGREGATE_K,',
+            'women.couple': 'SEX_F, HHT_AGGREGATE_C,',
+            'women.parent_alone': 'SEX_F, HHT_AGGREGATE_L,',
+            'women.wider': 'SEX_F, HHT_AGGREGATE_E,',
           },
           ' 2025',
         ),

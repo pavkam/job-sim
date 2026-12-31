@@ -1,12 +1,14 @@
 import { readFileSync } from 'node:fs';
 import { expect, type Page } from '@playwright/test';
 
-/** Every country with facts, read from the committed labour table. */
+/** Every place that can be simulated, from the list that the app loads. */
 export function countryCodes(): string[] {
-  const lines = readFileSync('data/facts/labour.csv', 'utf8').split('\n').slice(1);
-  return [
-    ...new Set(lines.map(line => line.split(',')[0] ?? '').filter(code => /^[A-Z]{3}$/.test(code))),
-  ];
+  const places = JSON.parse(readFileSync('public/data/countries.json', 'utf8')) as {
+    readonly iso3: string;
+    readonly facts: object;
+  }[];
+  // As in src/engine/data/library.ts: without people who work there is nothing to simulate.
+  return places.filter(({ facts }) => 'workforce' in facts).map(({ iso3 }) => iso3);
 }
 
 /** Collects everything that must stay empty on a healthy page. */

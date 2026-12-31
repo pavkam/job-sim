@@ -1,9 +1,10 @@
 // Inflation that the IMF expects, year by year, so that a country far above its target for years isn't taken to be at it.
 // Its average over the years is inflation_expected (economy_inflation_expected.mjs).
 // Run: node scripts/data/inflation_path.mjs (RESUME=1 reuses the download in data/raw/inflation_path)
-import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
-import { parseLine, quote, readTable } from './lib/csv.mjs';
+import { mkdirSync } from 'node:fs';
+import { parseLine, quote } from './lib/csv.mjs';
 import { curl } from './lib/download.mjs';
+import { existsSync, readFileSync, readTable, readdirSync, save, writeFileSync } from './lib/tables.mjs';
 
 const READ = '2026-12-30';
 const RAW = 'data/raw/inflation_path/';
@@ -58,3 +59,4 @@ writeFileSync('data/facts/economy_inflation_path.csv', csv([['iso3', 'indicator'
 writeFileSync('data/checks/economy_inflation_path.csv', csv([['iso3', 'indicator', 'category', 'check', 'second_source_id', 'second_value', 'difference_pct', 'result', 'checked_by', 'checked_on', 'note', 'second_year', 'compared_value'], ...checks]));
 const text = (iso) => iso + ' ' + Object.entries(path[iso]).map(([y, v]) => y + ' ' + (100 * v).toFixed(1)).join(', ');
 console.log(Object.keys(path).length + ' places, ' + facts.length + ' records, ' + differ + ' averages differ\n' + ['TUR', 'ARG', 'NGA', 'ROU', 'VEN'].filter((i) => path[i]).map(text).join('\n'));
+await save();

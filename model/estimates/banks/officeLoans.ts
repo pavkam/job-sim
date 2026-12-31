@@ -10,7 +10,7 @@ const listWorldBank = guesses(
   'of GDP',
   from.worldBank,
   'World Bank WDI FD.AST.PRVT.GD.ZS (50.3% of GDP) times 0.158',
-  { error: noneKnown, note: note.officeLoans5, method: method.officeLoansFromBankCredit },
+  { error: noneKnown, note: note.officeLoans2, method: method.officeLoansFromBankCredit },
 );
 const listEbaRiskDashboard = guesses(
   'of GDP',
@@ -22,7 +22,11 @@ const listWorldBankGapMedianPeers = guesses(
   'of GDP',
   from.worldBank,
   'median of 8 countries with the same region and income level: AUS BRN HKG JPN KOR MAC NZL SGP',
-  { error: noneKnown, note: note.officeLoans2, method: method.gapMedianPeers },
+  {
+    error: noneKnown,
+    note: 'No published figure for this country. Estimated from similar countries (East Asia & Pacific, high income).',
+    method: method.gapMedianPeers,
+  },
 );
 
 const shared = listWorldBank.of(0.0359, 2025, {
@@ -33,9 +37,6 @@ const shared2 = listWorldBank.of(0.0348, 2025, {
 });
 
 export const officeLoans = {
-  USA: listWorldBank.of(0.0705, 2025, {
-    at: 'World Bank WDI FD.AST.PRVT.GD.ZS (44.5% of GDP) times 0.158',
-  }),
   AFG: listWorldBank.of(0.0047, 2020, {
     at: 'World Bank WDI FD.AST.PRVT.GD.ZS (3.0% of GDP) times 0.158',
   }),
@@ -415,7 +416,7 @@ export const officeLoans = {
   }),
   PRI: listWorldBankGapMedianPeers.of(0.08, 2025, {
     at: 'median of 11 countries with the same region and income level: ATG ABW BHS BRB CHL CRI GUY PAN KNA TTO URY',
-    note: note.officeLoans4,
+    note: 'No published figure for this country. Estimated from similar countries (Latin America & Caribbean, high income).',
   }),
   PRT: listEbaRiskDashboard.of(0.036, 2026, {
     at: 'EBA Risk Dashboard Q3 2026, T21_6 (commercial real estate loans, 11.1 bn EUR, Sep-26) / Eurostat nama_10_gdp B1GQ CP_MEUR (308538 m EUR)',
@@ -529,6 +530,9 @@ export const officeLoans = {
   }),
   URY: listWorldBank.of(0.0487, 2025, {
     at: 'World Bank WDI FD.AST.PRVT.GD.ZS (30.7% of GDP) times 0.158',
+  }),
+  USA: listWorldBank.of(0.0705, 2025, {
+    at: 'World Bank WDI FD.AST.PRVT.GD.ZS (44.5% of GDP) times 0.158',
   }),
   UZB: listWorldBank.of(0.043, 2025, {
     at: 'World Bank WDI FD.AST.PRVT.GD.ZS (27.1% of GDP) times 0.158',

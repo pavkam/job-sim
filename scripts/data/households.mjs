@@ -1,8 +1,9 @@
 // In which kind of household people live, how many women and men in each kind work, and how many who work live with another who does.
 // Run: node scripts/data/households.mjs (RESUME=1 reuses the downloads in data/raw/households)
-import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
-import { parseLine, quote, readTable } from './lib/csv.mjs';
+import { mkdirSync } from 'node:fs';
+import { parseLine, quote } from './lib/csv.mjs';
 import { curl } from './lib/download.mjs';
+import { existsSync, readFileSync, readTable, readdirSync, save, writeFileSync } from './lib/tables.mjs';
 
 const READ = '2026-12-30';
 const WHO = 'researcher-2';
@@ -168,3 +169,4 @@ if (formulas.length > 0) {
 console.log(JSON.stringify({ countries: Object.keys(guess).length, filled: filled.length, skipped, old: Object.entries(guess).filter(([, g]) => g.year < '2018').length, tested: test.length, middle: round(median(off), 3), lowest: round(Math.min(...off), 3), highest: round(Math.max(...off), 3), above: off.filter((x) => x > 0).length }));
 console.log(test.sort((a, b) => a[2] - a[1] - (b[2] - b[1])).map((t) => t[0] + ' ' + t[1].toFixed(2) + '/' + t[2].toFixed(2)).join(' '));
 console.log(['IND', 'PAK', 'EGY', 'NGA', 'BRA', 'USA', 'ROU', 'DEU', 'YEM', 'CHN', 'JPN', 'RUS', 'QAT', 'SGP', 'PHL'].map((i) => i + ' ' + facts.find((f) => f[0] === i && f[1] === 'other_earner_share')?.[3] + ' ' + (guess[i]?.year ?? 'filled')).join(', '));
+await save();

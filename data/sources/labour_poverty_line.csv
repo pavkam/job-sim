@@ -1,4 +1,0 @@
-source_id,title,publisher,url,accessed,licence
-wb_pip_line,"Poverty and Inequality Platform: societal poverty line and rate, 2025",World Bank,https://api.worldbank.org/pip/v1/pip?country=all&year=2025&fill_gaps=true,2026-12-30,CC BY 4.0
-eurostat_ilc_li,"At-risk-of-poverty thresholds and rates, survey of income and living conditions",Eurostat,https://ec.europa.eu/eurostat/databrowser/view/ilc_li01/default/table,2026-12-30,Reuse allowed with the source named
-us_hhs_poverty,Poverty guidelines,U.S. Department of Health and Human Services,https://aspe.hhs.gov/topics/poverty-economic-mobility/poverty-guidelines,2026-12-30,Public domain (work of the US government)

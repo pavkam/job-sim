@@ -6,11 +6,11 @@
  * Run: node scripts/data/labour_kind_pay.mjs  (RESUME=1 reuses data/raw/kind_pay/)
  */
 import { execFileSync } from 'node:child_process';
-import { existsSync, mkdirSync, readFileSync, readdirSync } from 'node:fs';
-import { readTable, writeTable } from './lib/csv.mjs';
+import { mkdirSync } from 'node:fs';
 import { donors, median } from './lib/fill.mjs';
 import { codesByName } from './lib/undata.mjs';
 import { curl } from './lib/download.mjs';
+import { existsSync, readFileSync, readTable, readdirSync, save, writeTable } from './lib/tables.mjs';
 
 const RAW = 'data/raw/kind_pay';
 const UA = 'Mozilla/5.0 (X11; Linux x86_64; rv:140.0) Gecko/20100101 Firefox/140.0';
@@ -342,3 +342,4 @@ writeTable('data/methods/' + NAME + '.csv', ['method_id', 'title', 'explanation'
 const worst = compared.toSorted((a, b) => b.off - a.off);
 console.log(places.length, 'places', JSON.stringify(tally), '| second reading', compared.length, 'within 5 points', compared.filter((c) => c.off <= 0.05).length, 'worst', worst.slice(0, 8).map((w) => [w.iso, w.kind, w.source, w.off.toFixed(2)].join(' ')).join('; '));
 console.log('countries with pay from', [oecd, un].map((t, k) => new Set([...t.keys()].filter((i) => places.includes(i))).size + (k ? ' UN' : ' OECD')).join(', '), '| totals', totals.length, 'worst', totals.toSorted((a, b) => Math.abs(b.sum - b.whole) - Math.abs(a.sum - a.whole)).slice(0, 8).map((t) => t.iso + ' ' + t.sum.toFixed(3) + '/' + t.whole.toFixed(3)).join(', '));
+await save();

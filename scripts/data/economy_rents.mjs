@@ -6,11 +6,12 @@
 //   Effects rent_new_contract_income and rent_average_follows_new, from studies whose text is checked here.
 // Real rents after 2008 in Greece, Spain and Ireland are for testing only and are written to data/episodes/rents.csv.
 // RESUME=1 uses the saved downloads. Downloads are parsed, never executed.
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
-import { readTable, toCsv } from './lib/csv.mjs';
+import { mkdirSync } from 'node:fs';
+import { toCsv } from './lib/csv.mjs';
 import { readXlsx } from './lib/office.mjs';
 import { pdfText } from './lib/pdf.mjs';
 import { curl } from './lib/download.mjs';
+import { existsSync, readFileSync, readTable, save, writeFileSync } from './lib/tables.mjs';
 
 const RAW = 'data/raw/rents';
 const READ = '2026-12-30';
@@ -278,3 +279,4 @@ for (const i of ['tenants_moved_share', 'rent_contract_months', 'rent_regular_ri
 console.log('tenure', ['ROU', 'DEU', 'USA', 'CHE'].map((c) => c + ' ' + latest.get(c) + ' ' + facts.filter((f) => f.iso3 === c && f.indicator === 'home_tenure_share').map((f) => f.category + ' ' + f.value).join(' ')).join(' | '));
 console.log('DEU by fifth, market', facts.filter((f) => f.iso3 === 'DEU' && /rent_market/.test(f.category)).map((f) => f.category + ' ' + f.value).join(' '));
 console.log('real rents', episodes.filter((e) => ['2008', '2011', '2014', '2017'].includes(e.year)).map((e) => e.iso3 + ' ' + e.year + ' ' + e.value).join(' '));
+await save();

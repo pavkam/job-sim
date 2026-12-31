@@ -2,10 +2,11 @@
 // machines out of what companies invest, since the state builds by its budget and not by what it sells.
 // Sources: the state's own accounts (OECD Table 12); elsewhere all investment less private investment (World Bank); elsewhere the
 // median of similar countries (m_fill_median), marked estimated. Run: node scripts/data/labour_state_investment.mjs (RESUME=1 reuses data/raw)
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
-import { quote, readTable } from './lib/csv.mjs';
+import { mkdirSync } from 'node:fs';
+import { quote } from './lib/csv.mjs';
 import { donors, median } from './lib/fill.mjs';
 import { curl } from './lib/download.mjs';
+import { existsSync, readFileSync, readTable, save, writeFileSync } from './lib/tables.mjs';
 
 const RAW = 'data/raw/state_investment';
 const today = '2026-12-30';
@@ -113,3 +114,4 @@ write('data/methods/labour_state_investment.csv', 'method_id,title,explanation,f
   ['m_state_investment', 'What the state invests', 'What general government invests in a year, from its own accounts, divided by the GDP of the same year. Where a country has no such accounts, it is all investment less what private owners invest.\n\nWhat the model does with it\nThe state builds and buys by its budget, not by what it sells. So the model takes the machines, software and arms of the state out of the investment that follows the sales of companies. Its buildings were apart already.', 'state investment = investment of general government / GDP; else (all investment - private investment) / GDP', ID],
 ]);
 console.log(accounts.size, 'accounts;', facts.length, 'facts;', facts.filter((f) => f[8] === 'estimated').length, 'filled; open:', checks.filter((c) => c[7] === 'differs_open').map((c) => c[0]).join(' ') || 'none', '|', ['USA', 'DEU', 'JPN', 'IND', 'BRA', 'ROU', 'NGA'].map((c) => c + ' ' + facts.find((f) => f[0] === c)?.[3]).join(' '));
+await save();

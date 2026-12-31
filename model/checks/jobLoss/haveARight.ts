@@ -3,35 +3,6 @@ import * as from from '../../sources';
 
 export const haveARight: readonly Check[] = [
   check(
-    'source_reread',
-    'agrees',
-    'researcher-2',
-    '2026-12-29',
-    'Twelve monthly tables 5.4 re-read: 2,648,931 entered unemployment from work, 2,195,275 of them into SGB III',
-  )
-    .own()
-    .of({ DEU: 'whole' }),
-  check(
-    'second_source',
-    'differs_explained',
-    'researcher-2',
-    '2026-12-29',
-    'Our formula for countries without a measurement gives 1.03, kept at 1: it runs 21% high here',
-    from.ilostatUne,
-  )
-    .own()
-    .with(['value', 'off'], { DEU: [1, 20.67] }),
-  check(
-    'second_source',
-    'differs_explained',
-    'researcher-2',
-    '2026-12-29',
-    'Our formula for countries without a measurement gives 0.42: it runs 14% high here',
-    from.ilostatUne,
-  )
-    .own()
-    .with(['value', 'off'], { USA: [0.422, 14.05] }),
-  check(
     'range',
     'agrees',
     'researcher-2',
@@ -56,6 +27,25 @@ export const haveARight: readonly Check[] = [
         'whole',
     }),
   check(
+    'source_reread',
+    'agrees',
+    'researcher-2',
+    '2026-12-29',
+    'Twelve monthly tables 5.4 re-read: 2,648,931 entered unemployment from work, 2,195,275 of them into SGB III',
+  )
+    .own()
+    .of({ DEU: 'whole' }),
+  check(
+    'second_source',
+    'differs_explained',
+    'researcher-2',
+    '2026-12-29',
+    'Our formula for countries without a measurement gives 1.03, kept at 1: it runs 21% high here',
+    from.ilostatUne,
+  )
+    .own()
+    .with(['value', 'off'], { DEU: [1, 20.67] }),
+  check(
     'range',
     'agrees',
     'researcher-2',
@@ -64,4 +54,14 @@ export const haveARight: readonly Check[] = [
   )
     .own()
     .with(['a'], { DEU: [0.5939], USA: [0.27] }),
+  check(
+    'second_source',
+    'differs_explained',
+    'researcher-2',
+    '2026-12-29',
+    'Our formula for countries without a measurement gives 0.42: it runs 14% high here',
+    from.ilostatUne,
+  )
+    .own()
+    .with(['value', 'off'], { USA: [0.422, 14.05] }),
 ];

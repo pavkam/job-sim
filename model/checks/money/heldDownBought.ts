@@ -4,6 +4,16 @@ import * as from from '../../sources';
 export const heldDownBought: readonly Check[] = [
   check(
     'second_source',
+    'agrees',
+    'researcher-2',
+    '2026-12-30',
+    'Only for 2020 to the middle of 2022, which the bank publishes, beside the estimate of the IMF for the same time',
+    from.snbPurchases,
+  )
+    .own()
+    .with(['value', 'off', 'year', 'compared'], { CHE: [0.07233, -19.5, 2022, 0.08988] }),
+  check(
+    'second_source',
     'differs_explained',
     'researcher-2',
     '2026-12-30',
@@ -32,14 +42,4 @@ export const heldDownBought: readonly Check[] = [
   )
     .own()
     .with(['value', 'off', 'year'], { JPN: [0.02437, -18.8, 2011] }),
-  check(
-    'second_source',
-    'agrees',
-    'researcher-2',
-    '2026-12-30',
-    'Only for 2020 to the middle of 2022, which the bank publishes, beside the estimate of the IMF for the same time',
-    from.snbPurchases,
-  )
-    .own()
-    .with(['value', 'off', 'year', 'compared'], { CHE: [0.07233, -19.5, 2022, 0.08988] }),
 ];

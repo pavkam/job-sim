@@ -11,18 +11,18 @@ export const leaveIllYears: readonly Check[] = [
     'second_source',
     'no_second_source',
     'researcher-2',
-    '2026-12-29',
-    'Nothing to compare it with',
-  )
-    .own()
-    .of({ WLD: 'whole' }),
-  check(
-    'second_source',
-    'no_second_source',
-    'researcher-2',
     '2026-12-30',
     'A guess from other countries: there is nothing to compare it with',
   )
     .own()
     .of({ 'BHR CHN COG CUB GUM HTI ISR KWT LBY MAR MYS NIC OMN PYF SAU SLB TKM VCT YEM': 'whole' }),
+  check(
+    'second_source',
+    'no_second_source',
+    'researcher-2',
+    '2026-12-29',
+    'Nothing to compare it with',
+  )
+    .own()
+    .of({ WLD: 'whole' }),
 ];

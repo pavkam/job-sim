@@ -1,7 +1,8 @@
 // Builds data/episodes/labour.csv: yearly series for real job-loss episodes, for the engine's comparison with the simulation.
 // USA 2007-2013, ESP and GRC 2007-2015. Run after labour_download.mjs.
 import { streamTable, quote } from './lib/csv.mjs';
-import { writeFileSync, mkdirSync } from 'node:fs';
+import { mkdirSync } from 'node:fs';
+import { save, writeFileSync } from './lib/tables.mjs';
 
 const SPAN = { USA: [2007, 2013], ESP: [2007, 2015], GRC: [2007, 2015] };
 const AGE15 = 'AGE_YTHADULT_YGE15';
@@ -44,3 +45,4 @@ mkdirSync('data/episodes', { recursive: true });
 writeFileSync('data/episodes/labour.csv', HEAD.join(',') + '\n' + rows.map((r) => HEAD.map((h) => quote(r[h])).join(',')).join('\n') + '\n');
 const un = rows.filter((r) => r.indicator === 'unemployment_rate').map((r) => r.iso3 + r.year + ':' + (r.value * 100).toFixed(1));
 console.warn('rows', rows.length, un.join(' '));
+await save();

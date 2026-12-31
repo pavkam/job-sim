@@ -4,12 +4,13 @@
 // China publishes only the share settled in yuan (its central bank). The other countries that can be simulated and have no
 // figure are filled from similar ones (donors of lib/fill.mjs) and marked estimated.
 // Writes data/facts, checks, methods, sources/economy_invoicing.csv. RESUME=1 uses the saved downloads, which are parsed, never executed.
-import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
-import { readTable, toCsv } from './lib/csv.mjs';
+import { mkdirSync } from 'node:fs';
+import { toCsv } from './lib/csv.mjs';
 import { donors, median } from './lib/fill.mjs';
 import { readXlsx } from './lib/office.mjs';
 import { pdfText, quoteFrom } from './lib/pdf.mjs';
 import { curl } from './lib/download.mjs';
+import { existsSync, readFileSync, readTable, readdirSync, save, writeFileSync } from './lib/tables.mjs';
 
 const RAW = 'data/raw/invoicing';
 const READ = '2026-12-30';
@@ -217,3 +218,4 @@ for (const c of checks) {
   by[k] = (by[k] ?? 0) + 1;
 }
 console.log(JSON.stringify(count), JSON.stringify(by, null, 1));
+await save();

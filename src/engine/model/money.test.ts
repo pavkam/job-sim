@@ -16,7 +16,7 @@ import type { Work } from './month';
 /** All the bank reads of the labour market itself. */
 const NOBODY_INFORMAL = { paySaved: 0 } as Work;
 
-/** The money effects at the defaults of data/effects/money.csv. */
+/** The money effects at the defaults of model/effects/money.ts. */
 const RULES: Record<string, number> = {
   phillips_slope: -0.2,
   inflation_anchoring: 0.8,

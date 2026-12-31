@@ -1,7 +1,7 @@
 /**
  * Effects that are likely wrong together, because they were measured in the same crises or work through the same channel,
  * are drawn together in a range: a one-factor Gaussian copula. Each effect keeps its own spread over its own low, best guess
- * and high; only which draws are high together changes. How strongly they move together is a judgement, see data/effects.
+ * and high; only which draws are high together changes. How strongly they move together is a judgement, see model/effects.
  */
 import { hash, random } from './random';
 
@@ -154,7 +154,7 @@ export function tiePositions(
   return tied;
 }
 
-/** One row of data/ties: an effect's place in a group, with the reason the two are likely wrong together. */
+/** One row of model/effects/ties.ts: an effect's place in a group, with the reason the two are likely wrong together. */
 export interface PackedTie {
   readonly tie: string;
   readonly effect: string;

@@ -1,7 +1,8 @@
 // How many businesses open and close in a normal year, and how many new ones are still there after one, three and five years, by kind of business.
 // Run: node scripts/data/business_lives.mjs (RESUME=1 reuses the downloads in data/raw/business_lives)
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
-import { quote, readTable } from './lib/csv.mjs';
+import { mkdirSync } from 'node:fs';
+import { quote } from './lib/csv.mjs';
+import { existsSync, readFileSync, readTable, save, writeFileSync } from './lib/tables.mjs';
 import { curl } from './lib/download.mjs';
 
 const READ = '2026-12-30';
@@ -284,7 +285,7 @@ const FORMULAS = [
   ['m_business_turnover', 'c = \\dfrac{1}{T}\\sum_t \\dfrac{D_t}{N_t}', 'c: share that closes in a year [businesses_closing] | D_t: businesses that closed (or opened) in year t | N_t: businesses active in year t | T: number of years', '', ''],
   ['m_business_survival', 's_k = \\dfrac{L_k}{B}', 's_k: share still open after k years [businesses_alive_after_1] | L_k: of these, still open k years later | B: businesses that opened in the first year', '', ''],
 ];
-const save = () => {
+const writeAll = () => {
   writeFileSync('data/facts/' + TOPIC + '.csv', csv([['iso3', 'indicator', 'category', 'value', 'unit', 'year', 'source_id', 'locator', 'quality', 'method_id', 'note'], ...order(facts)]));
   writeFileSync('data/checks/' + TOPIC + '.csv', csv([['iso3', 'indicator', 'category', 'check', 'second_source_id', 'second_value', 'difference_pct', 'result', 'checked_by', 'checked_on', 'note', 'second_year', 'compared_value'], ...order(checks)]));
   writeFileSync('data/methods/' + TOPIC + '.csv', csv([['method_id', 'title', 'explanation', 'formula', 'inputs'], ...METHODS]));
@@ -302,7 +303,7 @@ const save = () => {
   const have = readFileSync('data/formulas/methods.csv', 'utf8');
   writeFileSync('data/formulas/methods.csv', have + (FORMULAS.some((m) => have.includes('\n' + m[0] + ',')) ? '' : csv(FORMULAS)));
 };
-save();
+writeAll();
 const count = {};
 for (const f of facts) {
   ((count[f[1]] ??= {})[f[0]] ??= 0);
@@ -310,3 +311,4 @@ for (const f of facts) {
 }
 console.log(Object.entries(count).map(([k, v]) => k + ': ' + Object.keys(v).length + ' countries, ' + Object.values(v).reduce((a, b) => a + b, 0) + ' numbers').join('\n'));
 console.log('checks', JSON.stringify(checks.reduce((a, c) => ((a[c[7]] = (a[c[7]] ?? 0) + 1), a), {})), 'against published rates', published.compared, 'off by more than a point:', published.off.length, published.off.slice(0, 12).join('; '));
+await save();

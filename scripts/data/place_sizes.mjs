@@ -1,8 +1,9 @@
 // How many people work in one place, by kind of business: Europe from Eurostat, the United States from County Business Patterns. And how many work in small places.
 // Run: node scripts/data/place_sizes.mjs (RESUME=1 reuses the downloads in data/raw/place_sizes)
 import { execFileSync } from 'node:child_process';
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { mkdirSync } from 'node:fs';
 import { quote } from './lib/csv.mjs';
+import { existsSync, readFileSync, save, writeFileSync } from './lib/tables.mjs';
 import { curl } from './lib/download.mjs';
 
 const READ = '2026-12-30';
@@ -222,3 +223,4 @@ const have = readFileSync('data/formulas/methods.csv', 'utf8');
 writeFileSync('data/formulas/methods.csv', have + (FORMULAS.some((m) => have.includes('\n' + m[0] + ',')) ? '' : csv(FORMULAS)));
 console.log(facts.length, 'numbers', JSON.stringify(checks.reduce((all, c) => ({ ...all, [c[7]]: (all[c[7]] ?? 0) + 1 }), {})), far, 'moved by more than 15% in a year');
 console.log(shown.join('\n'));
+await save();

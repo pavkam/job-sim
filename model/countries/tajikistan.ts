@@ -106,7 +106,7 @@ export const tajikistan = countryModel({
         method.detailSplitUs,
       ),
     ),
-    pay: estimatedBy(method.healthPayRelation, method.payByOccupationUsSpread),
+    pay: estimatedBy(method.payByOccupationUsSpread, method.healthPayRelation),
     byIsco: by.jobs.byIsco.of(
       {
         '1': 102_098,
@@ -194,18 +194,18 @@ export const tajikistan = countryModel({
       at: 'section 6, Sovereign Wealth Funds, TJK: "Tajikistan does not operate a sovereign wealth fund."',
     }),
     stateOwesTo: by.state.stateOwesTo.imfMfs.of(
-      { abroad: 0.8491, central_bank: 0.1074, banks: 0, funds: 0.001254, others: 0.04232 },
+      { abroad: 0.8491, banks: 0, central_bank: 0.1074, funds: 0.001254, others: 0.04232 },
       2023,
     ),
     invests: estimatedBy(method.fillMedian),
     stateOwesIn: by.state.stateOwesIn.wbPublicDebtCurrency.of(
-      { own: 0.15093, other: 0.84907 },
+      { other: 0.84907, own: 0.15093 },
       2026,
       {
         at: 'Quarterly Public Sector Debt, DP.DOD.DECN.CR.CG.CD and DP.DOD.DECF.CR.CG.CD, 2026Q2',
         note: words(
           '',
-          { own: 'Debt', other: 'All foreign money together: the source does not split it. Debt' },
+          { other: 'All foreign money together: the source does not split it. Debt', own: 'Debt' },
           ' of the central government only.',
         ),
       },
@@ -215,26 +215,26 @@ export const tajikistan = countryModel({
   taxation: normalTaxation.adjusted({
     brings: by.taxation.brings.imfWorld.of(
       {
-        income: 0.0260445,
-        social: 0.0218909,
-        profit: 0.0314522,
-        consumption: 0.125032,
-        property: 0.00831001,
-        trade: 0.0117589,
         other: 0.00175479,
+        consumption: 0.125032,
+        income: 0.0260445,
+        profit: 0.0314522,
+        property: 0.00831001,
+        social: 0.0218909,
+        trade: 0.0117589,
       },
       2025,
       {
         at: words(
           'IMF WoRLD, sector S13, 2024: taxes G11 + social security contributions G121, 18.92% of GDP; this kind is ',
           {
-            income: '11.5%',
-            social: '9.7%',
-            profit: '13.9%',
-            consumption: '55.3%',
-            property: '3.7%',
-            trade: '5.2%',
             other: '0.8%',
+            consumption: '55.3%',
+            income: '11.5%',
+            profit: '13.9%',
+            property: '3.7%',
+            social: '9.7%',
+            trade: '5.2%',
           },
           ' of the taxes, applied to tax_revenue',
         ),
@@ -307,23 +307,23 @@ export const tajikistan = countryModel({
     exportsBilledIn: estimatedBy(method.billedFill),
     importsBilledIn: estimatedBy(method.billedFill),
     soldAtWorldPrice: by.abroad.soldAtWorldPrice.of(
-      { fuel: 0.0717, metals: 0.518, food: 0.0407 },
+      { food: 0.0407, fuel: 0.0717, metals: 0.518 },
       2023,
       {
         at: words(
           'World Bank ',
-          { fuel: 'TX.VAL.FUEL.ZS.UN', metals: 'TX.VAL.MMTL.ZS.UN', food: 'TX.VAL.FOOD.ZS.UN' },
+          { food: 'TX.VAL.FOOD.ZS.UN', fuel: 'TX.VAL.FUEL.ZS.UN', metals: 'TX.VAL.MMTL.ZS.UN' },
           ' x TX.VAL.MRCH.CD.WT / BX.GSR.GNFS.CD, mean of 2021, 2022, 2023',
         ),
       },
     ),
     boughtAtWorldPrice: by.abroad.boughtAtWorldPrice.of(
-      { fuel: 0.1364, metals: 0.0206, food: 0.2349 },
+      { food: 0.2349, fuel: 0.1364, metals: 0.0206 },
       2023,
       {
         at: words(
           'World Bank ',
-          { fuel: 'TM.VAL.FUEL.ZS.UN', metals: 'TM.VAL.MMTL.ZS.UN', food: 'TM.VAL.FOOD.ZS.UN' },
+          { food: 'TM.VAL.FOOD.ZS.UN', fuel: 'TM.VAL.FUEL.ZS.UN', metals: 'TM.VAL.MMTL.ZS.UN' },
           ' x TM.VAL.MRCH.CD.WT / BM.GSR.GNFS.CD, mean of 2021, 2022, 2023',
         ),
       },
@@ -331,11 +331,11 @@ export const tajikistan = countryModel({
     countryOwnsAbroad: by.abroad.countryOwnsAbroad.imfIipKinds.of(
       {
         all: 0.5008,
-        direct: 0.02663,
-        shares: 0.00001066,
         bonds: 0.0002087,
+        direct: 0.02663,
         loans: 0.1093,
         reserves: 0.3646,
+        shares: 0.00001066,
       },
       2025,
       {
@@ -343,38 +343,38 @@ export const tajikistan = countryModel({
           'IMF IIP, TJK, A_P, ',
           {
             all: 'IIP,',
-            direct: 'D,',
-            shares: 'P_F5_MV,',
             bonds: 'P_F3_MV,',
+            direct: 'D,',
             loans: 'O,',
             reserves: 'R,',
+            shares: 'P_F5_MV,',
           },
           ' US dollars, 2025',
         ),
       },
     ),
     countryOwesAbroad: by.abroad.countryOwesAbroad.of(
-      { all: 0.5291, direct: 0.2246, shares: 0.0004221, bonds: 0.019, loans: 0.2851 },
+      { all: 0.5291, bonds: 0.019, direct: 0.2246, loans: 0.2851, shares: 0.0004221 },
       2025,
       {
         at: words(
           'IMF IIP, TJK, L_P, ',
-          { all: 'IIP,', direct: 'D,', shares: 'P_F5_MV,', bonds: 'P_F3_MV,', loans: 'O,' },
+          { all: 'IIP,', bonds: 'P_F3_MV,', direct: 'D,', loans: 'O,', shares: 'P_F5_MV,' },
           ' US dollars, 2025',
         ),
       },
     ),
     earns: by.abroad.earns.of(
-      { all: 0.007766, direct: 0, shares: 0, bonds: 0, loans: 0.007758, reserves: 0.000007445 },
+      { all: 0.007766, bonds: 0, direct: 0, loans: 0.007758, reserves: 0.000007445, shares: 0 },
       2025,
     ),
     pays: by.abroad.pays.of(
-      { all: 0.02162, direct: 0.01381, shares: 0, bonds: 0.001862, loans: 0.005944 },
+      { all: 0.02162, bonds: 0.001862, direct: 0.01381, loans: 0.005944, shares: 0 },
       2025,
     ),
     rateOfOtherBanks: estimatedBy(method.policyRateAbroad),
     stateDebtAbroadIn: by.abroad.stateDebtAbroadIn.of(
-      { USD: 0.6621, EUR: 0.05103, other: 0.2869 },
+      { other: 0.2869, EUR: 0.05103, USD: 0.6621 },
       2025,
     ),
     countryOwnsAbroadIn: estimatedBy(method.currencySharesFilled),
@@ -400,11 +400,11 @@ export const tajikistan = countryModel({
   links: {
     sellsTo: table.links.sellsTo.TJK,
     ownsCompaniesIn: joined(
-      by.links.ownsCompaniesIn.imfDip.of({ FRA: 657_100_000, IND: 25_750_000 }, 2025),
-      by.links.ownsCompaniesIn.imfDipCompaniesOther.of({ other: 72_410_000 }, 2025, {
+      by.links.ownsCompaniesIn.imfDip.of({ other: 72_410_000 }, 2025, {
         at: 'IMF DIP, reported by partners, INWD_D_NETLA_FALL_ALL, counterpart TJK, sum of 72 small pairs',
         note: 'All pairs come to 0.8 billion dollars, and the total of direct investment abroad in the record by kind to 0.5 billion dollars (2025), a difference of 0.3 billion dollars. Two things make that total larger: it leaves in the loans that companies abroad gave to their owners here, which this table takes off, and some countries value companies there at market prices and here by the books, as the USA does.',
       }),
+      by.links.ownsCompaniesIn.imfDipMeasured.of({ FRA: 657_100_000, IND: 25_750_000 }, 2025),
     ),
   },
 
@@ -476,7 +476,7 @@ export const tajikistan = countryModel({
     ),
     workers: estimatedBy(method.sectorSplitOwn),
     soldToHouseholds: estimatedBy(method.fillMedian),
-    soldAbroad: estimatedBy(method.miningExportShare, method.fillMedian),
+    soldAbroad: estimatedBy(method.fillMedian, method.miningExportShare),
     groups: estimatedBy(method.groupBySector, method.groupBySectorCluster),
     buildsFor: estimatedBy(method.constructionShareFill),
     capital: estimatedBy(method.capitalFill),

@@ -1,3 +1,0 @@
-method_id,title,explanation,formula,inputs
-m_tenants_moved,Tenants who move in a year,"Europe asked once, in 2012, who had moved within five years. We ask which share a year gives that share after five years, if every year is alike. Some people move twice in five years and count once, so the true share is a little higher.",share in a year = 1 - (1 - share in five years)^(1/5),tenants_moved_share
-m_real_rent,Rents compared with all prices,"The index of rents over the index of all consumer prices, with 2008 as 100. It shows what the average tenant pays, also in old contracts, so it moves later and less than the rent of a home that is let today.",real rent = 100 * (rents / all prices) / (the same in 2008),real_rent

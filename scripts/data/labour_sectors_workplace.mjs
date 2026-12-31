@@ -6,9 +6,10 @@
 // Luxembourg: Eurostat's employment in the country by industry (nama_10_a64_e, EMP_DC, persons), the newest year.
 // Reads data/raw/tiva/ilo_employment_by_sector.csv, which labour_facts2.mjs writes. labour_facts2.mjs then leaves these
 // two countries to this file. Writes data/facts, checks, sources and methods/labour_sectors_workplace.csv.
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
-import { readTable, toCsv } from './lib/csv.mjs';
+import { mkdirSync } from 'node:fs';
+import { toCsv } from './lib/csv.mjs';
 import { curl } from './lib/download.mjs';
+import { existsSync, readFileSync, readTable, save, writeFileSync } from './lib/tables.mjs';
 
 const READ = '2026-12-30';
 const UA = 'Mozilla/5.0 (X11; Linux x86_64) research-data-reader';
@@ -125,3 +126,4 @@ writeFileSync('data/methods/labour_sectors_workplace.csv', toCsv(['method_id', '
 ]));
 console.log('SGP', SECTORS.map((s) => s + ' ' + (sg[s] * 100).toFixed(1)).join(', '));
 console.log('LUX ' + year, SECTORS.map((s) => s + ' ' + (lu[s] * 100).toFixed(1)).join(', '));
+await save();

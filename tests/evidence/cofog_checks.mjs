@@ -1,6 +1,6 @@
 // Spending by function (data/facts/economy_cofog.csv): reread of IMF GFS_COFOG, and Eurostat gov_10a_exp as a second publisher for European countries.
 // Usage: node tests/evidence/cofog_checks.mjs   Writes data/checks/economy_review_cofog.csv
-import { readCsv, writeCsv, getText } from './lib.mjs';
+import { readCsv, save, writeCsv, getText } from './lib.mjs';
 const today = new Date().toISOString().slice(0, 10);
 const facts = readCsv('data/facts/economy_cofog.csv');
 const imfCode = f => /(GF\d+_T)/.exec(f.locator)?.[1];
@@ -185,3 +185,4 @@ console.warn(
     .map(r => [r.iso3, r.indicator, r.check, r.second_value, r.difference_pct].join(' '))
     .join('\n'),
 );
+await save();

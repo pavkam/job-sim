@@ -1,2 +1,0 @@
-method_id,title,explanation,formula,inputs
-m_pairs_floor,Small holdings added up,"To keep the tables light, a holding in a partner country that is worth less than 0.1% of the holder's GDP is not shown on its own: all of them are added up into one line called other. The total of each holder stays what the source says.",other = sum of pairs with value < 0.001 GDP of the holder,holds_state_bonds_in; holds_shares_in; holds_bonds_in; gdp

@@ -1,2 +1,0 @@
-method_id,title,explanation,formula,inputs
-m_loans_foreign_money_parts,"Loans of companies in foreign money, from sums for all borrowers","The central bank says how much of all loans is in foreign money and how much all companies owe, but not both together. Where it also says what people owe in foreign money, we take that off. Where it doesn’t, we count all of it as loans of companies, and the result is the most it can be.",part = (loans in foreign money - those of people) / (all loans - those of people),loans_in_foreign_currency_by_borrower

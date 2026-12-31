@@ -166,6 +166,18 @@ export const officeLoans: readonly Check[] = [
     ZWE: [0.0102671, 0.32],
   }),
   check(
+    'range',
+    'agrees',
+    'researcher-3',
+    '2026-12-29',
+    'bank credit between 0 and 300% of GDP; no second source',
+  )
+    .own()
+    .of({
+      'ABW AFG AGO ALB ARE ARG ARM ATG AUS AZE BDI BEN BFA BGD BHR BHS BIH BLR BLZ BOL BRA BRB BRN BTN BWA CAF CAN CHE CHL CHN CIV CMR COD COG COL COM CPV CRI DJI DMA DOM DZA ECU EGY ERI ETH FJI FSM GAB GBR GEO GHA GIN GMB GNB GNQ GRD GTM GUY HKG HND HTI IDN IND IRN IRQ ISR JAM JOR JPN KAZ KEN KGZ KHM KNA KOR KWT LAO LBN LBR LBY LCA LKA LSO MAC MAR MDA MDG MDV MEX MKD MLI MMR MNE MNG MOZ MRT MUS MWI MYS NAM NER NGA NIC NPL NZL OMN PAK PAN PER PHL PNG PRY PSE QAT RUS RWA SAU SDN SEN SGP SLB SLE SLV SOM SRB SSD STP SUR SWZ SYC TCD TGO THA TJK TLS TON TTO TUN TUR TZA UGA UKR URY USA UZB VCT VEN VNM VUT WSM XKX YEM ZAF ZMB ZWE':
+        'whole',
+    }),
+  check(
     'recalculated',
     'agrees',
     'developer-2',
@@ -203,6 +215,10 @@ export const officeLoans: readonly Check[] = [
     SVN: [0.0814939, 0.01],
     SWE: [0.135443, -0.03],
   }),
+  check('range', 'agrees', 'researcher-3', '2026-12-29', 'between 0 and 100% of GDP').own().of({
+    'AUT BEL BGR CYP CZE DEU DNK ESP EST FIN FRA GRC HRV HUN IRL ISL ITA LIE LTU LUX LVA MLT NLD NOR POL PRT ROU SVK SVN SWE':
+      'whole',
+  }),
   check(
     'recalculated',
     'agrees',
@@ -216,8 +232,8 @@ export const officeLoans: readonly Check[] = [
     PRI: [0.0797, 0.38],
     PYF: [0.2044, -0.2],
     TKM: [0.05665, 0.62],
-    WLD: [0.133385, 0],
     TWN: [0.2283, 0],
+    WLD: [0.133385, 0],
   }),
   check('range', 'agrees', 'reviewer-1', '2026-12-29', 'Between 0 and 1 (share of GDP).').of({
     'CUB GUM NCL PRI PYF TKM': 'whole',
@@ -229,22 +245,6 @@ export const officeLoans: readonly Check[] = [
     '2026-12-29',
     'Estimated by method gap_median_peers; it fills a gap, so no published series exists to compare with. Checked only for range.',
   ).of({ 'CUB GUM NCL PRI PYF TKM': 'whole' }),
-  check(
-    'range',
-    'agrees',
-    'researcher-3',
-    '2026-12-29',
-    'bank credit between 0 and 300% of GDP; no second source',
-  )
-    .own()
-    .of({
-      'ABW AFG AGO ALB ARE ARG ARM ATG AUS AZE BDI BEN BFA BGD BHR BHS BIH BLR BLZ BOL BRA BRB BRN BTN BWA CAF CAN CHE CHL CHN CIV CMR COD COG COL COM CPV CRI DJI DMA DOM DZA ECU EGY ERI ETH FJI FSM GAB GBR GEO GHA GIN GMB GNB GNQ GRD GTM GUY HKG HND HTI IDN IND IRN IRQ ISR JAM JOR JPN KAZ KEN KGZ KHM KNA KOR KWT LAO LBN LBR LBY LCA LKA LSO MAC MAR MDA MDG MDV MEX MKD MLI MMR MNE MNG MOZ MRT MUS MWI MYS NAM NER NGA NIC NPL NZL OMN PAK PAN PER PHL PNG PRY PSE QAT RUS RWA SAU SDN SEN SGP SLB SLE SLV SOM SRB SSD STP SUR SWZ SYC TCD TGO THA TJK TLS TON TTO TUN TUR TZA UGA UKR URY USA UZB VCT VEN VNM VUT WSM XKX YEM ZAF ZMB ZWE':
-        'whole',
-    }),
-  check('range', 'agrees', 'researcher-3', '2026-12-29', 'between 0 and 100% of GDP').own().of({
-    'AUT BEL BGR CYP CZE DEU DNK ESP EST FIN FRA GRC HRV HUN IRL ISL ITA LIE LTU LUX LVA MLT NLD NOR POL PRT ROU SVK SVN SWE':
-      'whole',
-  }),
   check(
     'range',
     'no_second_source',

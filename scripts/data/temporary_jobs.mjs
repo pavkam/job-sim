@@ -1,10 +1,11 @@
 // Jobs with an end date: the share of employees who have one, and by kind of work the share of all workers.
 // Europe by occupation (Eurostat); elsewhere the country's own branches (ILO) and the gap between occupations within a branch.
 // Run: node scripts/data/temporary_jobs.mjs (RESUME=1 reuses the downloads in data/raw/temporary_jobs)
-import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
+import { mkdirSync } from 'node:fs';
 import { gunzipSync } from 'node:zlib';
-import { parseLine, quote, readTable } from './lib/csv.mjs';
+import { parseLine, quote } from './lib/csv.mjs';
 import { curl } from './lib/download.mjs';
+import { existsSync, readFileSync, readTable, readdirSync, save, writeFileSync } from './lib/tables.mjs';
 
 const READ = '2026-12-30';
 const WHO = 'researcher-2';
@@ -323,3 +324,4 @@ const have = new Set(formulas.map((l) => l.split(',')[0]));
 writeFileSync('data/formulas/methods.csv', [...formulas, ...TEX.filter((t) => !have.has(t[0])).map((t) => t.map(quote).join(','))].join('\n') + '\n');
 const show = (iso) => iso + ' ' + (100 * wholes[iso].whole).toFixed(1) + '%: ' + GROUPS.map((g) => g + ' ' + (100 * (groups[iso]?.[g] ?? NaN)).toFixed(1)).join(', ');
 console.log(JSON.stringify({ facts: facts.length, europe: Object.keys(europe).length, branches: rest.length, only: Object.keys(wholes).length - Object.keys(europe).length - rest.length, both: both.length, miss, gap, noEmployees, open: checks.filter((c) => c[7] === 'differs_open').map((c) => c[0] + ' ' + c[5] + '/' + c[12]), agrees: checks.filter((c) => c[7] === 'agrees').length, show: ['ROU', 'DEU', 'ESP', 'USA', 'IND', 'KOR', 'NGA', 'JPN', 'ZAF'].filter((i) => wholes[i]).map(show) }, null, 1));
+await save();

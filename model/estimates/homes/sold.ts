@@ -14,7 +14,6 @@ const list = guesses(
 );
 
 export const sold = {
-  USA: list.of(0.02558, 2025, { note: note.homesSoldShare2 }),
   AUS: list.of(0.02558, 2025, { note: note.homesSoldShare2 }),
   CAN: list.of(0.02558, 2025, { note: note.homesSoldShare2 }),
   CZE: list.of(0.02558, 2025),
@@ -36,4 +35,5 @@ export const sold = {
   ROU: list.of(0.02558, 2025),
   SVK: list.of(0.02558, 2025),
   SWE: list.of(0.02558, 2025),
+  USA: list.of(0.02558, 2025, { note: note.homesSoldShare2 }),
 } satisfies ByCountry;

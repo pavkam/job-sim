@@ -32,7 +32,7 @@ export const timorLeste = countryModel({
     }),
     deathsOfWorkingAge: estimatedBy(method.workingAgeDeathsFromAdultMortality),
     suicides: by.population.suicides.of(3.56, 2021),
-    beliefs: by.population.beliefs.of({ christian: 0.926, muslim: 0.005, other: 0.071 }, 2022, {
+    beliefs: by.population.beliefs.of({ other: 0.071, christian: 0.926, muslim: 0.005 }, 2022, {
       at: 'The World Factbook, edition of January 2026, east-n-southeast-asia/tt, People and Society: Religions',
       note: 'The Factbook lists: Catholic 90.7%, other 7.1%, Protestant Evangelical 1.9%; less than 1%: Islam, Buddhist, Hindu (2022 est.). We add up the groups it names into seven.',
     }),
@@ -113,7 +113,7 @@ export const timorLeste = countryModel({
         method.detailSplitUs,
       ),
     ),
-    pay: estimatedBy(method.healthPayRelation, method.payByOccupationUsSpread),
+    pay: estimatedBy(method.payByOccupationUsSpread, method.healthPayRelation),
     byIsco: by.jobs.byIsco.of(
       {
         '1': 331,
@@ -249,24 +249,24 @@ export const timorLeste = countryModel({
   taxation: normalTaxation.adjusted({
     brings: by.taxation.brings.oecdTaxes.of(
       {
-        income: 0.00872015,
-        social: 0,
-        profit: 0.017726,
-        consumption: 0.046382,
-        property: 0,
-        trade: 0.0111751,
         other: 0.00882278,
+        consumption: 0.046382,
+        income: 0.00872015,
+        profit: 0.017726,
+        property: 0,
+        social: 0,
+        trade: 0.0111751,
       },
       2025,
       {
         at: words(
           'OECD Global Revenue Statistics (DF_RSGLOBAL), sector S1311, 2024, 10.02% of GDP; this kind is ',
           {
+            other: '9.5%',
+            consumption: '50.0%',
             income: '9.4%',
             profit: '19.1%',
-            consumption: '50.0%',
             trade: '12.0%',
-            other: '9.5%',
             rest: '0.0%',
           },
           ' of the taxes, applied to tax_revenue',
@@ -326,30 +326,30 @@ export const timorLeste = countryModel({
     travellersSpend: by.abroad.travellersSpend.of(0.101644, 2025),
     sentHome: by.abroad.sentHome.of(0.0949441, 2025),
     sentAway: by.abroad.sentAway.of(0.0619042, 2025),
-    exportsBilledIn: by.abroad.exportsBilledIn.of({ USD: 1, EUR: 0, other: 0 }, 2023, {
+    exportsBilledIn: by.abroad.exportsBilledIn.of({ other: 0, EUR: 0, USD: 1 }, 2023, {
       note: 'Trade in goods. Its own money is the US dollar.',
     }),
-    importsBilledIn: by.abroad.importsBilledIn.of({ USD: 1, EUR: 0, other: 0 }, 2023, {
+    importsBilledIn: by.abroad.importsBilledIn.of({ other: 0, EUR: 0, USD: 1 }, 2023, {
       note: 'Trade in goods. Its own money is the US dollar.',
     }),
     soldAtWorldPrice: by.abroad.soldAtWorldPrice.of(
-      { fuel: 0.1779, metals: 0.0001, food: 0.0361 },
+      { food: 0.0361, fuel: 0.1779, metals: 0.0001 },
       2023,
       {
         at: words(
           'World Bank ',
-          { fuel: 'TX.VAL.FUEL.ZS.UN', metals: 'TX.VAL.MMTL.ZS.UN', food: 'TX.VAL.FOOD.ZS.UN' },
+          { food: 'TX.VAL.FOOD.ZS.UN', fuel: 'TX.VAL.FUEL.ZS.UN', metals: 'TX.VAL.MMTL.ZS.UN' },
           ' x TX.VAL.MRCH.CD.WT / BX.GSR.GNFS.CD, mean of 2021, 2022, 2023',
         ),
       },
     ),
     boughtAtWorldPrice: by.abroad.boughtAtWorldPrice.of(
-      { fuel: 0.1718, metals: 0.0026, food: 0.2264 },
+      { food: 0.2264, fuel: 0.1718, metals: 0.0026 },
       2023,
       {
         at: words(
           'World Bank ',
-          { fuel: 'TM.VAL.FUEL.ZS.UN', metals: 'TM.VAL.MMTL.ZS.UN', food: 'TM.VAL.FOOD.ZS.UN' },
+          { food: 'TM.VAL.FOOD.ZS.UN', fuel: 'TM.VAL.FUEL.ZS.UN', metals: 'TM.VAL.MMTL.ZS.UN' },
           ' x TM.VAL.MRCH.CD.WT / BM.GSR.GNFS.CD, mean of 2021, 2022, 2023',
         ),
       },
@@ -357,45 +357,45 @@ export const timorLeste = countryModel({
     countryOwnsAbroad: by.abroad.countryOwnsAbroad.imfIipKinds.of(
       {
         all: 10.41,
-        direct: 0.005331,
-        shares: 3.099,
         bonds: 6.116,
+        derivatives: 0,
+        direct: 0.005331,
         loans: 0.8017,
         reserves: 0.3908,
-        derivatives: 0,
+        shares: 3.099,
       },
       2025,
     ),
     countryOwesAbroad: by.abroad.countryOwesAbroad.of(
-      { all: 1.04, direct: 0.7345, shares: 0, bonds: 0, loans: 0.3052, derivatives: 0 },
+      { all: 1.04, bonds: 0, derivatives: 0, direct: 0.7345, loans: 0.3052, shares: 0 },
       2025,
     ),
     earns: by.abroad.earns.of(
       {
         all: 0.2629,
-        direct: 0,
-        shares: 0.04386,
         bonds: 0.2087,
+        direct: 0,
         loans: 0.0005562,
         reserves: 0.009759,
+        shares: 0.04386,
       },
       2025,
     ),
     pays: by.abroad.pays.of(
-      { all: 0.1695, direct: 0.1574, shares: 0, bonds: 0, loans: 0.0121 },
+      { all: 0.1695, bonds: 0, direct: 0.1574, loans: 0.0121, shares: 0 },
       2025,
     ),
     rateOfOtherBanks: estimatedBy(method.policyRateAbroad),
     stateDebtAbroadIn: by.abroad.stateDebtAbroadIn.of(
-      { USD: 0.9194, EUR: 0, other: 0.08063 },
+      { other: 0.08063, EUR: 0, USD: 0.9194 },
       2025,
       {
         note: words(
           'Long-term debt abroad of the state and public companies, and what the state ',
           {
-            USD: 'guarantees. This is its own money.',
-            EUR: 'guarantees.',
             other: 'guarantees. 8% is in yen.',
+            EUR: 'guarantees.',
+            USD: 'guarantees. This is its own money.',
           },
         ),
       },
@@ -407,13 +407,13 @@ export const timorLeste = countryModel({
   links: {
     sellsTo: table.links.sellsTo.TLS,
     ownsCompaniesIn: joined(
-      by.links.ownsCompaniesIn.imfDip.of({ PRT: 6_380_000 }, 2025, {
-        at: 'IMF DIP, PRT, reported, INWD_D_NETLA_FALL_ALL, counterpart TLS, 2025',
-        note: 'TLS does not report, so this is what PRT reports.',
-      }),
-      by.links.ownsCompaniesIn.imfDipCompaniesOther.of({ other: -1100000 }, 2025, {
+      by.links.ownsCompaniesIn.imfDip.of({ other: -1100000 }, 2025, {
         at: 'IMF DIP, reported by partners, INWD_D_NETLA_FALL_ALL, counterpart TLS, sum of 66 small pairs',
         note: 'All pairs come to 0 billion dollars, and the total of direct investment abroad in the record by kind to 0 billion dollars (2025), a difference of -0 billion dollars. Two things make that total larger: it leaves in the loans that companies abroad gave to their owners here, which this table takes off, and some countries value companies there at market prices and here by the books, as the USA does.',
+      }),
+      by.links.ownsCompaniesIn.imfDipMeasured.of({ PRT: 6_380_000 }, 2025, {
+        at: 'IMF DIP, PRT, reported, INWD_D_NETLA_FALL_ALL, counterpart TLS, 2025',
+        note: 'TLS does not report, so this is what PRT reports.',
       }),
     ),
   },
@@ -493,7 +493,7 @@ export const timorLeste = countryModel({
     ),
     workers: estimatedBy(method.sectorSplitOwn),
     soldToHouseholds: estimatedBy(method.fillMedian),
-    soldAbroad: estimatedBy(method.miningExportShareFill, method.fillMedian),
+    soldAbroad: estimatedBy(method.fillMedian, method.miningExportShareFill),
     groups: estimatedBy(method.groupBySector, method.groupBySectorCluster),
     buildsFor: estimatedBy(method.constructionShareFill),
     capital: estimatedBy(method.capitalFill),
@@ -526,7 +526,7 @@ export const timorLeste = countryModel({
   farms: {
     capitalPerWorker: estimatedBy(method.farmCapital),
     workers: by.farms.workers.of(
-      { employees: 0.05684, employers: 0.006363, alone: 0.6878, helping: 0.249 },
+      { alone: 0.6878, employees: 0.05684, employers: 0.006363, helping: 0.249 },
       2021,
       {
         at: 'EMP_TEMP_SEX_STE_ECO_NB, BA:3050, ECO_AGGREGATE_AGR, 2021',
@@ -636,8 +636,8 @@ export const timorLeste = countryModel({
     livesAs: by.households.livesAs.of(
       {
         alone: 0.004911,
-        couple: 0.01544,
         couple_children: 0.4945,
+        couple: 0.01544,
         parent_alone: 0.01523,
         wider: 0.4699,
       },
@@ -647,8 +647,8 @@ export const timorLeste = countryModel({
           'GED_TWAP_HHT_NB, BA:3050, ',
           {
             alone: 'HHT_AGGREGATE_O,',
-            couple: 'HHT_AGGREGATE_C,',
             couple_children: 'HHT_AGGREGATE_K,',
+            couple: 'HHT_AGGREGATE_C,',
             parent_alone: 'HHT_AGGREGATE_L,',
             wider: 'HHT_AGGREGATE_E,',
           },
@@ -660,12 +660,12 @@ export const timorLeste = countryModel({
       {
         men: {
           alone: 0.8177,
-          couple: 0.7822,
           couple_children: 0.9724,
+          couple: 0.7822,
           parent_alone: 1,
           wider: 0.8259,
         },
-        women: { couple: 0.9647, couple_children: 0.798, parent_alone: 0.937, wider: 0.6804 },
+        women: { couple_children: 0.798, couple: 0.9647, parent_alone: 0.937, wider: 0.6804 },
       },
       2016,
       {
@@ -673,14 +673,14 @@ export const timorLeste = countryModel({
           'GED_PEPR_SEX_HHT_CHL_RT, BA:3050, ',
           {
             'men.alone': 'SEX_M, HHT_AGGREGATE_O,',
-            'women.couple': 'SEX_F, HHT_AGGREGATE_C,',
-            'men.couple': 'SEX_M, HHT_AGGREGATE_C,',
-            'women.couple_children': 'SEX_F, HHT_AGGREGATE_K,',
             'men.couple_children': 'SEX_M, HHT_AGGREGATE_K,',
-            'women.parent_alone': 'SEX_F, HHT_AGGREGATE_L,',
+            'men.couple': 'SEX_M, HHT_AGGREGATE_C,',
             'men.parent_alone': 'SEX_M, HHT_AGGREGATE_L,',
-            'women.wider': 'SEX_F, HHT_AGGREGATE_E,',
             'men.wider': 'SEX_M, HHT_AGGREGATE_E,',
+            'women.couple_children': 'SEX_F, HHT_AGGREGATE_K,',
+            'women.couple': 'SEX_F, HHT_AGGREGATE_C,',
+            'women.parent_alone': 'SEX_F, HHT_AGGREGATE_L,',
+            'women.wider': 'SEX_F, HHT_AGGREGATE_E,',
           },
           ' 2016',
         ),

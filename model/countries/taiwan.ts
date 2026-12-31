@@ -32,7 +32,7 @@ export const taiwan = countryModel({
     }),
     deathsOfWorkingAge: estimatedBy(method.taiwanFromPeers),
     beliefs: by.population.beliefs.of(
-      { christian: 0.039, unaffiliated: 0.182, buddhist: 0.353, other: 0.432 },
+      { other: 0.432, buddhist: 0.353, christian: 0.039, unaffiliated: 0.182 },
       2005,
       {
         at: 'The World Factbook, edition of January 2026, east-n-southeast-asia/tw, People and Society: Religions',
@@ -103,7 +103,7 @@ export const taiwan = countryModel({
 
   jobs: {
     workers: estimatedBy(method.occupationSplitCluster, method.detailSplitUs),
-    pay: estimatedBy(method.healthPayRelation, method.payByOccupationUsSpread),
+    pay: estimatedBy(method.payByOccupationUsSpread, method.healthPayRelation),
     byIsco: by.jobs.byIsco.of(
       {
         '1': 385_588,
@@ -202,13 +202,13 @@ export const taiwan = countryModel({
   taxation: normalTaxation.adjusted({
     brings: measured(
       ofGdp({
+        other: 0.00346897,
+        consumption: 0.0379286,
         income: 0.0322251,
         profit: 0.0436095,
-        social: 0.0564551,
-        consumption: 0.0379286,
         property: 0.0227306,
+        social: 0.0564551,
         trade: 0.00625401,
-        other: 0.00346897,
       }),
       from.mofTwTax.at(
         words(
@@ -218,9 +218,9 @@ export const taiwan = countryModel({
             profit: '1200',
             social: '2000',
             property: '4000',
+            other: '3000 + 6000 + 1300',
             consumption: '5000 minus 5123 and 5124',
             trade: '5123 + 5124',
-            other: '3000 + 6000 + 1300',
           },
         ),
         2024,
@@ -278,12 +278,12 @@ export const taiwan = countryModel({
   abroad: {
     inWhatHouseholdsBuy: by.abroad.inWhatHouseholdsBuy.oecdTiva2026.of(0.3673, 2022),
     exportsBilledIn: by.abroad.exportsBilledIn.of(
-      { USD: 0.9227, EUR: 0.02166, own: 0.01971, other: 0.03597 },
+      { other: 0.03597, EUR: 0.02166, own: 0.01971, USD: 0.9227 },
       2023,
       { note: note.exportsBilledIn6 },
     ),
     importsBilledIn: by.abroad.importsBilledIn.of(
-      { USD: 0.7854, EUR: 0.07673, own: 0.05354, other: 0.08432 },
+      { other: 0.08432, EUR: 0.07673, own: 0.05354, USD: 0.7854 },
       2023,
       { note: note.importsBilledIn5 },
     ),
@@ -406,7 +406,7 @@ export const taiwan = countryModel({
     valueAdded: withRest(table.industries.valueAdded.TWN, estimatedBy(method.tivaSplit)),
     paysEmployees: estimatedBy(method.fillMedian),
     workForThemselves: estimatedBy(method.fillMedian),
-    workers: estimatedBy(method.timSplit, method.sectorSplitCluster),
+    workers: estimatedBy(method.sectorSplitCluster, method.timSplit),
     buysFrom: table.industries.buysFrom.TWN,
     soldToHouseholds: table.industries.soldToHouseholds.TWN,
     soldAbroad: table.industries.soldAbroad.TWN,

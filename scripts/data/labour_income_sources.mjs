@@ -1,8 +1,8 @@
 // Where the income of each labour group comes from (wages, self-employment, capital, benefits, ...), estimated from the income bands:
 // the sources of the band whose income is at the group's pay level (income_source_by_band, income_share_by_band), then scaled to 1.
 // Writes data/facts/labour_income_sources.csv and data/checks/labour_income_sources.csv.
-import { writeFileSync, readdirSync } from 'node:fs';
-import { readTable, quote } from './lib/csv.mjs';
+import { quote } from './lib/csv.mjs';
+import { readTable, readdirSync, save, writeFileSync } from './lib/tables.mjs';
 
 const F = readdirSync('data/facts').flatMap((f) => (/^(economy|labour)/.test(f) ? readTable('data/facts/' + f) : []));
 const GROUPS = readTable('data/taxonomy/groups.csv').map((g) => g.id);
@@ -32,3 +32,4 @@ writeFileSync('data/facts/labour_income_sources.csv', FH.join(',') + '\n' + fact
 writeFileSync('data/checks/labour_income_sources.csv', ['iso3', 'indicator', 'category', 'check', 'second_source_id', 'second_value', 'difference_pct', 'result', 'checked_by', 'checked_on', 'note'].join(',') + '\n' + checks.map((c) => c.map(quote).join(',')).join('\n') + '\n');
 const u = facts.filter((f) => f.iso3 === 'USA' && /^(knowledge|farming|executive)\|/.test(f.category)).map((f) => f.category + ' ' + f.value).join(', ');
 console.warn('types', T.join(','), 'countries', checks.length / 2, 'facts', facts.length, '\nUSA', u);
+await save();

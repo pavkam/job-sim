@@ -92,7 +92,7 @@ export const maldives = countryModel({
     withoutCitizenshipByGroup: estimatedBy(method.migrantsByGroup),
     ageWithoutCitizenship: estimatedBy(method.noncitizenAge),
     workplaces: by.work.workplaces.iloWorkplaceSize.of(
-      { small: 0.5277, middle: 0.2779, large: 0.1944 },
+      { large: 0.1944, middle: 0.2779, small: 0.5277 },
       2025,
       {
         at: 'EMP_TEMP_SEX_ECO_EST_NB, BA:17293, making, building, mines and power, and market services, 2025',
@@ -114,7 +114,7 @@ export const maldives = countryModel({
       ),
       estimatedBy(method.occupationSplitOwn, method.detailPublishedNurses, method.detailSplitUs),
     ),
-    pay: estimatedBy(method.healthPayRelation, method.payByOccupationUsSpread),
+    pay: estimatedBy(method.payByOccupationUsSpread, method.healthPayRelation),
     byIsco: by.jobs.byIsco.of(
       {
         '1': 24_032,
@@ -204,22 +204,22 @@ export const maldives = countryModel({
   taxation: normalTaxation.adjusted({
     brings: by.taxation.brings.oecdTaxes.of(
       {
-        income: 0.00375682,
-        social: 0,
-        profit: 0.0528743,
-        consumption: 0.174532,
-        property: 0.00100986,
-        trade: 0.0389212,
         other: 0,
+        consumption: 0.174532,
+        income: 0.00375682,
+        profit: 0.0528743,
+        property: 0.00100986,
+        social: 0,
+        trade: 0.0389212,
       },
       2025,
       {
         at: words(
           'OECD Global Revenue Statistics (DF_RSGLOBAL), sector S1311, 2024, 26.25% of GDP; this kind is ',
           {
+            consumption: '64.4%',
             income: '1.4%',
             profit: '19.5%',
-            consumption: '64.4%',
             property: '0.4%',
             trade: '14.4%',
             rest: '0.0%',
@@ -292,33 +292,33 @@ export const maldives = countryModel({
     sentHome: by.abroad.sentHome.of(0.00076656, 2025),
     sentAway: by.abroad.sentAway.of(0.0854839, 2025),
     exportsBilledIn: by.abroad.exportsBilledIn.of(
-      { USD: 1, EUR: 5.407e-7, own: 0, other: 0.00004073 },
+      { other: 0.00004073, EUR: 5.407e-7, own: 0, USD: 1 },
       2024,
     ),
     importsBilledIn: by.abroad.importsBilledIn.of(
-      { USD: 0.9067, EUR: 0.04012, own: 0.00002696, other: 0.05313 },
+      { other: 0.05313, EUR: 0.04012, own: 0.00002696, USD: 0.9067 },
       2024,
     ),
     soldAtWorldPrice: by.abroad.soldAtWorldPrice.of(
-      { fuel: 0.0001, metals: 0.0025, food: 0.073 },
+      { food: 0.073, fuel: 0.0001, metals: 0.0025 },
       2025,
     ),
     boughtAtWorldPrice: by.abroad.boughtAtWorldPrice.of(
-      { fuel: 0.1432, metals: 0.0236, food: 0.1447 },
+      { food: 0.1447, fuel: 0.1432, metals: 0.0236 },
       2025,
     ),
     countryOwnsAbroad: by.abroad.countryOwnsAbroad.wbReserves.of({ reserves: 0.1272 }, 2025),
     earns: by.abroad.earns.of(
-      { all: 0.005024, direct: 0, shares: 0, bonds: 0.0003099, loans: 0.004714, reserves: 0 },
+      { all: 0.005024, bonds: 0.0003099, direct: 0, loans: 0.004714, reserves: 0, shares: 0 },
       2025,
     ),
     pays: by.abroad.pays.of(
-      { all: 0.107, direct: 0.07058, shares: 0, bonds: 0.007072, loans: 0.02936 },
+      { all: 0.107, bonds: 0.007072, direct: 0.07058, loans: 0.02936, shares: 0 },
       2025,
     ),
     rateOfOtherBanks: estimatedBy(method.policyRateAbroad),
     stateDebtAbroadIn: by.abroad.stateDebtAbroadIn.of(
-      { USD: 0.7795, EUR: 0.05295, other: 0.1676 },
+      { other: 0.1676, EUR: 0.05295, USD: 0.7795 },
       2025,
     ),
     agreements: by.abroad.agreements.wtoRta.of(
@@ -343,7 +343,10 @@ export const maldives = countryModel({
   links: {
     sellsTo: table.links.sellsTo.MDV,
     ownsCompaniesIn: joined(
-      by.links.ownsCompaniesIn.imfDip.of(
+      by.links.ownsCompaniesIn.imfDip.of({ other: 7_495_000 }, 2025, {
+        at: 'IMF DIP, reported by partners, INWD_D_NETLA_FALL_ALL, counterpart MDV, sum of 66 small pairs',
+      }),
+      by.links.ownsCompaniesIn.imfDipMeasured.of(
         { LKA: 19_320_000, MUS: 86_000_000, NLD: -49350000, SGP: 116_700_000, ZAF: 23_840_000 },
         2025,
         {
@@ -356,9 +359,6 @@ export const maldives = countryModel({
           }),
         },
       ),
-      by.links.ownsCompaniesIn.imfDipCompaniesOther.of({ other: 7_495_000 }, 2025, {
-        at: 'IMF DIP, reported by partners, INWD_D_NETLA_FALL_ALL, counterpart MDV, sum of 66 small pairs',
-      }),
     ),
   },
 
@@ -474,7 +474,7 @@ export const maldives = countryModel({
   farms: {
     capitalPerWorker: estimatedBy(method.farmCapital),
     workers: by.farms.workers.of(
-      { employees: 0.2308, employers: 0.04034, alone: 0.6274, helping: 0.1015 },
+      { alone: 0.6274, employees: 0.2308, employers: 0.04034, helping: 0.1015 },
       2016,
       {
         at: 'EMP_TEMP_SEX_STE_ECO_NB, BB:704, ECO_AGGREGATE_AGR, 2016',
@@ -581,8 +581,8 @@ export const maldives = countryModel({
     livesAs: by.households.livesAs.of(
       {
         alone: 0.01749,
-        couple: 0.02688,
         couple_children: 0.2333,
+        couple: 0.02688,
         parent_alone: 0.03795,
         wider: 0.6843,
       },
@@ -592,8 +592,8 @@ export const maldives = countryModel({
           'GED_TWAP_HHT_NB, BB:704, ',
           {
             alone: 'HHT_AGGREGATE_O,',
-            couple: 'HHT_AGGREGATE_C,',
             couple_children: 'HHT_AGGREGATE_K,',
+            couple: 'HHT_AGGREGATE_C,',
             parent_alone: 'HHT_AGGREGATE_L,',
             wider: 'HHT_AGGREGATE_E,',
           },
@@ -603,19 +603,19 @@ export const maldives = countryModel({
     ),
     atWorkByHousehold: by.households.atWorkByHousehold.of(
       {
-        women: {
-          alone: 0.7446,
-          couple: 0.5715,
-          couple_children: 0.54,
-          parent_alone: 0.5048,
-          wider: 0.5311,
-        },
         men: {
           alone: 0.9849,
-          couple: 0.9335,
           couple_children: 0.945,
+          couple: 0.9335,
           parent_alone: 1,
           wider: 0.8817,
+        },
+        women: {
+          alone: 0.7446,
+          couple_children: 0.54,
+          couple: 0.5715,
+          parent_alone: 0.5048,
+          wider: 0.5311,
         },
       },
       2019,
@@ -623,16 +623,16 @@ export const maldives = countryModel({
         at: words(
           'GED_PEPR_SEX_HHT_CHL_RT, BB:704, ',
           {
-            'women.alone': 'SEX_F, HHT_AGGREGATE_O,',
             'men.alone': 'SEX_M, HHT_AGGREGATE_O,',
-            'women.couple': 'SEX_F, HHT_AGGREGATE_C,',
-            'men.couple': 'SEX_M, HHT_AGGREGATE_C,',
-            'women.couple_children': 'SEX_F, HHT_AGGREGATE_K,',
             'men.couple_children': 'SEX_M, HHT_AGGREGATE_K,',
-            'women.parent_alone': 'SEX_F, HHT_AGGREGATE_L,',
+            'men.couple': 'SEX_M, HHT_AGGREGATE_C,',
             'men.parent_alone': 'SEX_M, HHT_AGGREGATE_L,',
-            'women.wider': 'SEX_F, HHT_AGGREGATE_E,',
             'men.wider': 'SEX_M, HHT_AGGREGATE_E,',
+            'women.alone': 'SEX_F, HHT_AGGREGATE_O,',
+            'women.couple_children': 'SEX_F, HHT_AGGREGATE_K,',
+            'women.couple': 'SEX_F, HHT_AGGREGATE_C,',
+            'women.parent_alone': 'SEX_F, HHT_AGGREGATE_L,',
+            'women.wider': 'SEX_F, HHT_AGGREGATE_E,',
           },
           ' 2019',
         ),

@@ -10,7 +10,7 @@ export const shortTimeContributions: readonly Check[] = [
   )
     .own()
     .of({
-      'DEU AUT BEL LIE DNK FIN FRA GRC ISL IRL ITA LUX NOR PRT ESP SWE TUR BRA JPN USA CAN IND KOR':
+      'AUT BEL BRA CAN DEU DNK ESP FIN FRA GRC IND IRL ISL ITA JPN KOR LIE LUX NOR PRT SWE TUR USA':
         'whole',
     }),
   check(

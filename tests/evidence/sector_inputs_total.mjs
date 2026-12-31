@@ -1,6 +1,6 @@
 // What a kind of business buys from all others, as a share of its own sales, must stay below 1 (the rest is pay and profit).
 // Usage: node tests/evidence/sector_inputs_total.mjs   Writes data/checks/economy_review_sector_inputs.csv
-import { readCsv, writeCsv } from './lib.mjs';
+import { readCsv, save, writeCsv } from './lib.mjs';
 const today = new Date().toISOString().slice(0, 10);
 const facts = ['economy_sector_inputs.csv', 'economy_wiod.csv', 'economy_sut.csv']
   .flatMap(file => readCsv('data/facts/' + file).map(f => ({ ...f, file })))
@@ -59,3 +59,4 @@ writeCsv(
   rows,
 );
 console.warn(rows.map(r => r.iso3 + ' ' + r.result + ' ' + r.difference_pct).join('\n'));
+await save();

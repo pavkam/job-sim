@@ -5,9 +5,10 @@
  *   node scripts/data/again/estimates.mjs [topic ...]   says what agrees and writes data/checks/again_dev2_<topic>.csv
  *   ... --dry                                           only says it
  */
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { mkdirSync } from 'node:fs';
 import { agrees, countries, facts, median, parse, sum } from './read.mjs';
 import { curl } from '../lib/download.mjs';
+import { existsSync, readFileSync, save, writeFileSync } from '../lib/tables.mjs';
 
 const RAW = 'data/raw/again';
 const WHO = 'developer-2';
@@ -708,3 +709,4 @@ for (const topic of topics.length > 0 ? topics : Object.keys(TOPICS)) {
     writeFileSync(`data/checks/again_dev2_${topic}.csv`, `${[HEAD, ...rowsFor(found)].join('\n')}\n`);
   }
 }
+await save();

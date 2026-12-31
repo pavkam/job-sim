@@ -54,16 +54,6 @@ const highIncome3 = list.of(
 );
 
 export const payTaxes = {
-  USA: list.of(
-    row(TENTHS)([
-      0.0068151, 0.013082, 0.018374, 0.023132, 0.044622, 0.054146, 0.086128, 0.10683, 0.22455,
-      0.42232,
-    ]),
-    2025,
-    {
-      at: 'Income share of this tenth times the median of (income tax share / income share) over 15 measured countries, High income',
-    },
-  ),
   AFG: list.of(
     row(TENTHS)([
       0.011531, 0.016747, 0.021881, 0.025732, 0.046525, 0.053855, 0.085067, 0.10348, 0.21557,
@@ -1239,6 +1229,16 @@ export const payTaxes = {
     row(TENTHS)([
       0.0085511, 0.014014, 0.019575, 0.02426, 0.046157, 0.054927, 0.08628, 0.10643, 0.22364,
       0.41617,
+    ]),
+    2025,
+    {
+      at: 'Income share of this tenth times the median of (income tax share / income share) over 15 measured countries, High income',
+    },
+  ),
+  USA: list.of(
+    row(TENTHS)([
+      0.0068151, 0.013082, 0.018374, 0.023132, 0.044622, 0.054146, 0.086128, 0.10683, 0.22455,
+      0.42232,
     ]),
     2025,
     {

@@ -31,21 +31,21 @@ export const yemen = countryModel({
     }),
     deathsOfWorkingAge: estimatedBy(method.workingAgeDeathsFromAdultMortality),
     suicides: by.population.suicides.of(4.21, 2021),
-    beliefs: by.population.beliefs.of({ muslim: 0.991, other: 0.009 }, 2020, {
+    beliefs: by.population.beliefs.of({ other: 0.009, muslim: 0.991 }, 2020, {
       at: 'The World Factbook, edition of January 2026, middle-east/ym, People and Society: Religions',
       note: "The Factbook lists: Muslim 99.1% (official; virtually all are citizens, an estimated 65% are Sunni and 35% are Shia), other 0.9% (includes Jewish, Baha'i, Hindu, and Christian; many are refugees or temporary foreign residents) (2020 est.). We add up the groups it names into seven.",
     }),
     cameFrom: by.population.cameFrom.of(
       {
-        SOM: 0.7257,
-        SDN: 0.0699,
+        EGY: 0.02,
+        ERI: 0.005,
         ETH: 0.0414,
         IRQ: 0.0258,
-        EGY: 0.02,
-        SYR: 0.0104,
         PSE: 0.0099,
-        ERI: 0.005,
+        SDN: 0.0699,
+        SOM: 0.7257,
         SSD: 0.0014,
+        SYR: 0.0104,
       },
       2024,
     ),
@@ -118,7 +118,7 @@ export const yemen = countryModel({
         method.detailSplitUs,
       ),
     ),
-    pay: estimatedBy(method.healthPayRelation, method.payByOccupationUsSpread),
+    pay: estimatedBy(method.payByOccupationUsSpread, method.healthPayRelation),
     byIsco: by.jobs.byIsco.of(
       {
         '1': 7349,
@@ -210,13 +210,13 @@ export const yemen = countryModel({
   taxation: normalTaxation.adjusted({
     brings: by.taxation.brings.imfWorld.of(
       {
-        income: 0.0218764,
-        social: 2.50261e-9,
-        profit: 0.0112696,
-        consumption: 0,
-        property: 0,
-        trade: 0.00816641,
         other: 0,
+        consumption: 0,
+        income: 0.0218764,
+        profit: 0.0112696,
+        property: 0,
+        social: 2.50261e-9,
+        trade: 0.00816641,
       },
       2025,
       {
@@ -283,24 +283,24 @@ export const yemen = countryModel({
     exportsBilledIn: estimatedBy(method.billedFill),
     importsBilledIn: estimatedBy(method.billedFill),
     soldAtWorldPrice: by.abroad.soldAtWorldPrice.of(
-      { fuel: 0.2707, metals: 0.0022, food: 0.1089 },
+      { food: 0.1089, fuel: 0.2707, metals: 0.0022 },
       2015,
       {
         at: words(
           'World Bank ',
-          { fuel: 'TX.VAL.FUEL.ZS.UN', metals: 'TX.VAL.MMTL.ZS.UN', food: 'TX.VAL.FOOD.ZS.UN' },
+          { food: 'TX.VAL.FOOD.ZS.UN', fuel: 'TX.VAL.FUEL.ZS.UN', metals: 'TX.VAL.MMTL.ZS.UN' },
           ' x TX.VAL.MRCH.CD.WT / BX.GSR.GNFS.CD, mean of 2013, 2014, 2015',
         ),
         note: 'Old: the country has not reported its trade since 2015.',
       },
     ),
     boughtAtWorldPrice: by.abroad.boughtAtWorldPrice.of(
-      { fuel: 0.0388, metals: 0.0042, food: 0.3306 },
+      { food: 0.3306, fuel: 0.0388, metals: 0.0042 },
       2015,
       {
         at: words(
           'World Bank ',
-          { fuel: 'TM.VAL.FUEL.ZS.UN', metals: 'TM.VAL.MMTL.ZS.UN', food: 'TM.VAL.FOOD.ZS.UN' },
+          { food: 'TM.VAL.FOOD.ZS.UN', fuel: 'TM.VAL.FUEL.ZS.UN', metals: 'TM.VAL.MMTL.ZS.UN' },
           ' x TM.VAL.MRCH.CD.WT / BM.GSR.GNFS.CD, mean of 2013, 2014, 2015',
         ),
         note: 'Old: the country has not reported its trade since 2015.',
@@ -308,7 +308,7 @@ export const yemen = countryModel({
     ),
     rateOfOtherBanks: estimatedBy(method.policyRateAbroad),
     stateDebtAbroadIn: by.abroad.stateDebtAbroadIn.of(
-      { USD: 0.5756, EUR: 0.01528, other: 0.4091 },
+      { other: 0.4091, EUR: 0.01528, USD: 0.5756 },
       2025,
       {
         note: words(
@@ -330,7 +330,10 @@ export const yemen = countryModel({
   links: {
     sellsTo: table.links.sellsTo.YEM,
     ownsCompaniesIn: joined(
-      by.links.ownsCompaniesIn.imfDip.of(
+      by.links.ownsCompaniesIn.imfDip.of({ other: 27_020_000 }, 2025, {
+        at: 'IMF DIP, reported by partners, INWD_D_NETLA_FALL_ALL, counterpart YEM, sum of 63 small pairs',
+      }),
+      by.links.ownsCompaniesIn.imfDipMeasured.of(
         {
           BHR: 15_270_000,
           CHN: 11_120_000,
@@ -351,12 +354,9 @@ export const yemen = countryModel({
           }),
         },
       ),
-      by.links.ownsCompaniesIn.imfDip.of({ SAU: 4_363_000_000 }, 2023, {
+      by.links.ownsCompaniesIn.imfDipMeasured.of({ SAU: 4_363_000_000 }, 2023, {
         at: 'IMF DIP, SAU, reported, INWD_D_NETLA_FALL_ALL, counterpart YEM, 2023',
         note: 'YEM does not report, so this is what SAU reports.',
-      }),
-      by.links.ownsCompaniesIn.imfDipCompaniesOther.of({ other: 27_020_000 }, 2025, {
-        at: 'IMF DIP, reported by partners, INWD_D_NETLA_FALL_ALL, counterpart YEM, sum of 63 small pairs',
       }),
     ),
   },
@@ -413,7 +413,7 @@ export const yemen = countryModel({
     workForThemselves: estimatedBy(method.fillMedian),
     workers: estimatedBy(method.sectorSplitCluster),
     soldToHouseholds: estimatedBy(method.fillMedian),
-    soldAbroad: estimatedBy(method.miningExportShare, method.fillMedian),
+    soldAbroad: estimatedBy(method.fillMedian, method.miningExportShare),
     groups: estimatedBy(method.groupBySectorCluster),
     buildsFor: estimatedBy(method.constructionShareFill),
     capital: estimatedBy(method.capitalFill),
@@ -446,7 +446,7 @@ export const yemen = countryModel({
   farms: {
     capitalPerWorker: estimatedBy(method.farmCapital),
     workers: by.farms.workers.of(
-      { employees: 0.2418, employers: 0.08019, alone: 0.4094, helping: 0.2687 },
+      { alone: 0.4094, employees: 0.2418, employers: 0.08019, helping: 0.2687 },
       2014,
       { at: 'EMP_TEMP_SEX_STE_ECO_NB, BA:13360, ECO_AGGREGATE_AGR, 2014' },
     ),
@@ -536,8 +536,8 @@ export const yemen = countryModel({
     livesAs: by.households.livesAs.of(
       {
         alone: 0.002332,
-        couple: 0.01956,
         couple_children: 0.4791,
+        couple: 0.01956,
         parent_alone: 0.01074,
         wider: 0.4883,
       },
@@ -547,8 +547,8 @@ export const yemen = countryModel({
           'GED_TWAP_HHT_NB, BA:13360, ',
           {
             alone: 'HHT_AGGREGATE_O,',
-            couple: 'HHT_AGGREGATE_C,',
             couple_children: 'HHT_AGGREGATE_K,',
+            couple: 'HHT_AGGREGATE_C,',
             parent_alone: 'HHT_AGGREGATE_L,',
             wider: 'HHT_AGGREGATE_E,',
           },
@@ -558,19 +558,19 @@ export const yemen = countryModel({
     ),
     atWorkByHousehold: by.households.atWorkByHousehold.of(
       {
-        women: {
-          alone: 0.09137,
-          couple: 0.09521,
-          couple_children: 0.04982,
-          parent_alone: 0.2095,
-          wider: 0.04745,
-        },
         men: {
           alone: 0.5819,
-          couple: 0.8441,
           couple_children: 0.8574,
+          couple: 0.8441,
           parent_alone: 0.7551,
           wider: 0.7525,
+        },
+        women: {
+          alone: 0.09137,
+          couple_children: 0.04982,
+          couple: 0.09521,
+          parent_alone: 0.2095,
+          wider: 0.04745,
         },
       },
       2014,
@@ -578,16 +578,16 @@ export const yemen = countryModel({
         at: words(
           'GED_PEPR_SEX_HHT_CHL_RT, BA:13360, ',
           {
-            'women.alone': 'SEX_F, HHT_AGGREGATE_O,',
             'men.alone': 'SEX_M, HHT_AGGREGATE_O,',
-            'women.couple': 'SEX_F, HHT_AGGREGATE_C,',
-            'men.couple': 'SEX_M, HHT_AGGREGATE_C,',
-            'women.couple_children': 'SEX_F, HHT_AGGREGATE_K,',
             'men.couple_children': 'SEX_M, HHT_AGGREGATE_K,',
-            'women.parent_alone': 'SEX_F, HHT_AGGREGATE_L,',
+            'men.couple': 'SEX_M, HHT_AGGREGATE_C,',
             'men.parent_alone': 'SEX_M, HHT_AGGREGATE_L,',
-            'women.wider': 'SEX_F, HHT_AGGREGATE_E,',
             'men.wider': 'SEX_M, HHT_AGGREGATE_E,',
+            'women.alone': 'SEX_F, HHT_AGGREGATE_O,',
+            'women.couple_children': 'SEX_F, HHT_AGGREGATE_K,',
+            'women.couple': 'SEX_F, HHT_AGGREGATE_C,',
+            'women.parent_alone': 'SEX_F, HHT_AGGREGATE_L,',
+            'women.wider': 'SEX_F, HHT_AGGREGATE_E,',
           },
           ' 2014',
         ),

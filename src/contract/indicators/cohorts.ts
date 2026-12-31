@@ -1,4 +1,4 @@
-/** People at risk, as a survey counted them. In data/facts/cohorts*.csv, the category is a cohort of data/taxonomy/cohorts.csv. */
+/** People at risk, as a survey counted them. The category is a cohort of data/taxonomy/cohorts.csv. */
 import type { Indicator } from './indicator';
 
 export const COHORTS = [

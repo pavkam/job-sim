@@ -2,8 +2,8 @@
 // and for other countries the same relation to the pay of their health professionals as in the measured countries of the same income level.
 // Raw: https://sdmx.oecd.org/public/rest/data/OECD.ELS.HD,DSD_HEALTH_REAC_EMP@DF_REMUN/all?dimensionAtObservation=AllDimensions (csv, labels=both) > data/raw/oecd/remun.csv
 // Writes data/facts/labour_health_pay.csv and data/checks/labour_health_pay.csv. Run labour_occupation_fill.mjs after it (it leaves out the pairs written here).
-import { writeFileSync } from 'node:fs';
-import { readTable, quote } from './lib/csv.mjs';
+import { quote } from './lib/csv.mjs';
+import { readTable, save, writeFileSync } from './lib/tables.mjs';
 
 const code = (s) => s.split(':')[0].trim();
 const rows = readTable('data/raw/oecd/remun.csv').filter((r) => code(r['UNIT_MEASURE: Unit of measure']) === 'FCTR_WG_A_SAL_A' && code(r['WORKER_STATUS: Worker status']) === 'ICSE93_1' && code(r['SEX: Sex']) === '_T' && code(r['AGE: Age']) === '_Z');
@@ -46,3 +46,4 @@ writeFileSync('data/facts/labour_health_pay.csv', FH.join(',') + '\n' + facts.ma
 writeFileSync('data/checks/labour_health_pay.csv', ['iso3', 'indicator', 'category', 'check', 'second_source_id', 'second_value', 'difference_pct', 'result', 'checked_by', 'checked_on', 'note'].join(',') + '\n' + checks.map((c) => c.map(quote).join(',')).join('\n') + '\n');
 const d = (i, c) => facts.find((f) => f.iso3 === i && f.category === c)?.value;
 console.warn('facts', tot, 'measured countries', new Set([...meas.keys()].map((k) => k.split('|')[0])).size, 'outside 0.15-6x group pay', high, '| DEU doctors', d('DEU', 'doctors'), 'nurses', d('DEU', 'nurses'), 'group', parentPay.get('DEU'), '| ZMB', d('ZMB', 'doctors'), d('ZMB', 'nurses'), parentPay.get('ZMB'));
+await save();

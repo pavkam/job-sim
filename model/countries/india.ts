@@ -35,7 +35,7 @@ export const india = countryModel({
     deathsOfWorkingAge: estimatedBy(method.workingAgeDeathsFromAdultMortality),
     suicides: by.population.suicides.of(12.56, 2021),
     beliefs: by.population.beliefs.of(
-      { christian: 0.023, muslim: 0.142, hindu: 0.798, other: 0.037 },
+      { other: 0.037, christian: 0.023, hindu: 0.798, muslim: 0.142 },
       2011,
       {
         at: 'The World Factbook, edition of January 2026, south-asia/in, People and Society: Religions',
@@ -110,7 +110,7 @@ export const india = countryModel({
       ),
       estimatedBy(method.occupationSplitOwn, method.detailPublishedNurses, method.detailSplitUs),
     ),
-    pay: estimatedBy(method.healthPayRelation, method.payByOccupationUsSpread),
+    pay: estimatedBy(method.payByOccupationUsSpread, method.healthPayRelation),
     byIsco: by.jobs.byIsco.of(
       {
         '1': 16_736_989,
@@ -275,26 +275,26 @@ export const india = countryModel({
   taxation: normalTaxation.adjusted({
     brings: by.taxation.brings.imfWorld.of(
       {
-        income: 0.0379558,
-        social: 0,
-        profit: 0.0295916,
-        consumption: 0.0964526,
-        property: 0.00824753,
-        trade: 0.00709594,
         other: 0.0015247,
+        consumption: 0.0964526,
+        income: 0.0379558,
+        profit: 0.0295916,
+        property: 0.00824753,
+        social: 0,
+        trade: 0.00709594,
       },
       2025,
       {
         at: words(
           'IMF WoRLD, sector S13, 2024: taxes G11 + social security contributions G121, 18.11% of GDP; this kind is ',
           {
-            income: '21.0%',
-            social: '0.0%',
-            profit: '16.4%',
-            consumption: '53.3%',
-            property: '4.6%',
-            trade: '3.9%',
             other: '0.8%',
+            consumption: '53.3%',
+            income: '21.0%',
+            profit: '16.4%',
+            property: '4.6%',
+            social: '0.0%',
+            trade: '3.9%',
           },
           ' of the taxes, applied to tax_revenue',
         ),
@@ -358,35 +358,35 @@ export const india = countryModel({
     sentHome: by.abroad.sentHome.of(0.0385554, 2025),
     sentAway: by.abroad.sentAway.of(0.00309101, 2025),
     exportsBilledIn: by.abroad.exportsBilledIn.of(
-      { USD: 0.8677, EUR: 0.0771, other: 0.0552 },
+      { other: 0.0552, EUR: 0.0771, USD: 0.8677 },
       2014,
       {
         note: 'Trade in goods. The newest figure there is, and old. The share of its own money is not reported and sits inside other.',
       },
     ),
     importsBilledIn: by.abroad.importsBilledIn.of(
-      { USD: 0.8937, EUR: 0.0716, other: 0.0347 },
+      { other: 0.0347, EUR: 0.0716, USD: 0.8937 },
       2014,
       {
         note: 'Trade in goods. The newest figure there is, and old. The share of its own money is not reported and sits inside other.',
       },
     ),
     soldAtWorldPrice: by.abroad.soldAtWorldPrice.of(
-      { fuel: 0.0919, metals: 0.0203, food: 0.0609 },
+      { food: 0.0609, fuel: 0.0919, metals: 0.0203 },
       2025,
     ),
     boughtAtWorldPrice: by.abroad.boughtAtWorldPrice.of(
-      { fuel: 0.2417, metals: 0.0536, food: 0.0384 },
+      { food: 0.0384, fuel: 0.2417, metals: 0.0536 },
       2025,
     ),
     countryOwnsAbroad: by.abroad.countryOwnsAbroad.imfIipKinds.of(
       {
         all: 0.3057,
-        direct: 0.07648,
-        shares: 0.002588,
         bonds: 0.001639,
+        direct: 0.07648,
         loans: 0.04915,
         reserves: 0.1759,
+        shares: 0.002588,
       },
       2025,
       {
@@ -394,37 +394,37 @@ export const india = countryModel({
           'IMF IIP, IND, A_P, ',
           {
             all: 'IIP,',
-            direct: 'D,',
-            shares: 'P_F5_MV,',
             bonds: 'P_F3_MV,',
+            direct: 'D,',
             loans: 'O,',
             reserves: 'R,',
+            shares: 'P_F5_MV,',
           },
           ' US dollars, 2025',
         ),
       },
     ),
     countryOwesAbroad: by.abroad.countryOwesAbroad.of(
-      { all: 0.374, direct: 0.1434, shares: 0.03329, bonds: 0.03218, loans: 0.1651 },
+      { all: 0.374, bonds: 0.03218, direct: 0.1434, loans: 0.1651, shares: 0.03329 },
       2025,
       {
         at: words(
           'IMF IIP, IND, L_P, ',
-          { all: 'IIP,', direct: 'D,', shares: 'P_F5_MV,', bonds: 'P_F3_MV,', loans: 'O,' },
+          { all: 'IIP,', bonds: 'P_F3_MV,', direct: 'D,', loans: 'O,', shares: 'P_F5_MV,' },
           ' US dollars, 2025',
         ),
       },
     ),
     earns: by.abroad.earns.of(
-      { all: 0.00919, direct: 0.003017, bonds: 0.0001039, loans: 0.00103, reserves: 0.005039 },
+      { all: 0.00919, bonds: 0.0001039, direct: 0.003017, loans: 0.00103, reserves: 0.005039 },
       2025,
       {
         at: words(
           'IMF BOP, IND, CD_T, ',
           {
             all: '_T_F_D4P,',
-            direct: 'D_F_D4P,',
             bonds: 'P_F3_D41,',
+            direct: 'D_F_D4P,',
             loans: 'O_F_D4P,',
             reserves: 'R_F_D4P,',
           },
@@ -433,7 +433,7 @@ export const india = countryModel({
       },
     ),
     pays: by.abroad.pays.of(
-      { all: 0.02473, direct: 0.01519, shares: 0.001596, bonds: 0.0009699, loans: 0.006974 },
+      { all: 0.02473, bonds: 0.0009699, direct: 0.01519, loans: 0.006974, shares: 0.001596 },
       2025,
     ),
     rateOfOtherBanks: estimatedBy(method.policyRateAbroad),
@@ -441,7 +441,7 @@ export const india = countryModel({
       at: 'naio_10_fcp_ii4; c_orig=IN; all c_dest but its own; ind_ava=J62_63+C26+C28; all ind_use; 2023',
     }),
     stateDebtAbroadIn: by.abroad.stateDebtAbroadIn.of(
-      { USD: 0.7958, EUR: 0.0465, other: 0.1577 },
+      { other: 0.1577, EUR: 0.0465, USD: 0.7958 },
       2025,
       {
         note: words(
@@ -465,19 +465,22 @@ export const india = countryModel({
       at: 'US Treasury TIC, table 3, column for_treas_pos, India, 2025-12: 182885 million dollars',
     }),
     holdsBondsOf: joined(
-      by.links.holdsBondsOf.imfHoldings.of({ USA: 9_317_000_000 }, 2025, {
+      by.links.holdsBondsOf.imfHoldings.of({ other: 2_196_000_000 }, 2025),
+      by.links.holdsBondsOf.imfHoldingsMeasured.of({ USA: 9_317_000_000 }, 2025, {
         at: 'IMF PIP (formerly CPIS), IND on USA, debt securities, all issuers, end of 2025',
       }),
-      by.links.holdsBondsOf.imfHoldingsPairsFloor.of({ other: 2_196_000_000 }, 2025),
     ),
     holdsSharesOf: joined(
+      by.links.holdsSharesOf.imfHoldings.of({ other: 4_938_000_000 }, 2025),
       by.links.holdsSharesOf.imfHoldingsMeasured.of({ USA: 7_775_000_000 }, 2025, {
         at: 'IMF PIP (formerly CPIS), IND on USA, equity and investment fund shares, all issuers, end of 2025',
       }),
-      by.links.holdsSharesOf.imfHoldings.of({ other: 4_938_000_000 }, 2025),
     ),
     ownsCompaniesIn: joined(
-      by.links.ownsCompaniesIn.imfDip.of(
+      by.links.ownsCompaniesIn.imfDip.of({ other: 31_500_000_000 }, 2025, {
+        note: 'All pairs come to 185.9 billion dollars, and the total of direct investment abroad in the record by kind to 299 billion dollars (2025), a difference of -113.1 billion dollars. Two things make that total larger: it leaves in the loans that companies abroad gave to their owners here, which this table takes off, and some countries value companies there at market prices and here by the books, as the USA does.',
+      }),
+      by.links.ownsCompaniesIn.imfDipMeasured.of(
         {
           ARE: 30_150_000_000,
           CHE: 6_180_000_000,
@@ -496,9 +499,6 @@ export const india = countryModel({
           }),
         },
       ),
-      by.links.ownsCompaniesIn.imfDipCompaniesOther.of({ other: 31_500_000_000 }, 2025, {
-        note: 'All pairs come to 185.9 billion dollars, and the total of direct investment abroad in the record by kind to 299 billion dollars (2025), a difference of -113.1 billion dollars. Two things make that total larger: it leaves in the loans that companies abroad gave to their owners here, which this table takes off, and some countries value companies there at market prices and here by the books, as the USA does.',
-      }),
     ),
     banksLendTo: by.links.banksLendTo.bisLbs.of({ other: 73_770_000_000 }, 2025, {
       at: 'WS_LBS_D_PUB, 2025-Q4, stocks, claims, loans and deposits (G), reporting IN, all countries (5J)',
@@ -746,8 +746,8 @@ export const india = countryModel({
     livesAs: by.households.livesAs.of(
       {
         alone: 0.02116,
-        couple: 0.04887,
         couple_children: 0.4388,
+        couple: 0.04887,
         parent_alone: 0.03647,
         wider: 0.4547,
       },
@@ -757,8 +757,8 @@ export const india = countryModel({
           'GED_TWAP_HHT_NB, BA:14121, ',
           {
             alone: 'HHT_AGGREGATE_O,',
-            couple: 'HHT_AGGREGATE_C,',
             couple_children: 'HHT_AGGREGATE_K,',
+            couple: 'HHT_AGGREGATE_C,',
             parent_alone: 'HHT_AGGREGATE_L,',
             wider: 'HHT_AGGREGATE_E,',
           },
@@ -768,19 +768,19 @@ export const india = countryModel({
     ),
     atWorkByHousehold: by.households.atWorkByHousehold.of(
       {
-        women: {
-          alone: 0.6334,
-          couple: 0.4902,
-          couple_children: 0.4297,
-          parent_alone: 0.5686,
-          wider: 0.3994,
-        },
         men: {
           alone: 0.9123,
-          couple: 0.9593,
           couple_children: 0.9711,
+          couple: 0.9593,
           parent_alone: 0.8239,
           wider: 0.935,
+        },
+        women: {
+          alone: 0.6334,
+          couple_children: 0.4297,
+          couple: 0.4902,
+          parent_alone: 0.5686,
+          wider: 0.3994,
         },
       },
       2025,
@@ -788,16 +788,16 @@ export const india = countryModel({
         at: words(
           'GED_PEPR_SEX_HHT_CHL_RT, BA:14121, ',
           {
-            'women.alone': 'SEX_F, HHT_AGGREGATE_O,',
             'men.alone': 'SEX_M, HHT_AGGREGATE_O,',
-            'women.couple': 'SEX_F, HHT_AGGREGATE_C,',
-            'men.couple': 'SEX_M, HHT_AGGREGATE_C,',
-            'women.couple_children': 'SEX_F, HHT_AGGREGATE_K,',
             'men.couple_children': 'SEX_M, HHT_AGGREGATE_K,',
-            'women.parent_alone': 'SEX_F, HHT_AGGREGATE_L,',
+            'men.couple': 'SEX_M, HHT_AGGREGATE_C,',
             'men.parent_alone': 'SEX_M, HHT_AGGREGATE_L,',
-            'women.wider': 'SEX_F, HHT_AGGREGATE_E,',
             'men.wider': 'SEX_M, HHT_AGGREGATE_E,',
+            'women.alone': 'SEX_F, HHT_AGGREGATE_O,',
+            'women.couple_children': 'SEX_F, HHT_AGGREGATE_K,',
+            'women.couple': 'SEX_F, HHT_AGGREGATE_C,',
+            'women.parent_alone': 'SEX_F, HHT_AGGREGATE_L,',
+            'women.wider': 'SEX_F, HHT_AGGREGATE_E,',
           },
           ' 2025',
         ),

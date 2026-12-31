@@ -2,11 +2,12 @@
 // prices, and the accounts of most countries only say mining.
 // (1) The OECD's trade tables have both apart for 76 countries. (2) For the others the World Bank's rents say what oil, gas and coal earn
 // beside ores. RESUME=1 uses the saved downloads. Downloads are parsed, never executed.
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
-import { parseLine, readTable, toCsv } from './lib/csv.mjs';
+import { mkdirSync } from 'node:fs';
+import { parseLine, toCsv } from './lib/csv.mjs';
 import { median } from './lib/fill.mjs';
 import { readRents } from './lib/rents.mjs';
 import { curl } from './lib/download.mjs';
+import { existsSync, readFileSync, readTable, save, writeFileSync } from './lib/tables.mjs';
 
 const RAW = 'data/raw/tiva';
 const READ = '2026-12-30';
@@ -97,3 +98,4 @@ writeFileSync('data/methods/economy_mining_fuel.csv', toCsv(['method_id', 'title
 ]));
 console.log(facts.length + ' places, ' + tiva.size + ' in the OECD tables with groups, ' + facts.filter((f) => f.quality === 'modelled').length + ' used; middle difference ' + middle + ' points');
 console.log('open: ' + checks.filter((c) => c.result === 'differs_open').map((c) => c.iso3 + ' ' + c.compared_value + '/' + c.second_value).join(' '));
+await save();

@@ -245,16 +245,6 @@ export const visitorsSpend: readonly Check[] = [
     }),
   check(
     'second_source',
-    'differs_open',
-    'researcher-3',
-    '2026-12-29',
-    "Central Bank of Seychelles, Annual Report 2025, tourism earnings (estimated), 2025: 1196.0 million US dollars, against the IMF's 1282.9 million (-6.8%). Same year as the fact; the share uses the same GDP. The central bank reports tourism earnings, while the IMF travel credit also counts other foreign travellers (business, study, health); that may explain it, but is not shown.",
-    from.cbsAr2025,
-  )
-    .own()
-    .with(['value', 'off'], { SYC: [0.501043, -6.78] }),
-  check(
-    'second_source',
     'agrees',
     'researcher-3',
     '2026-12-29',
@@ -263,4 +253,14 @@ export const visitorsSpend: readonly Check[] = [
   )
     .own()
     .with(['value', 'off'], { FJI: [0.198202, -1.14] }),
+  check(
+    'second_source',
+    'differs_open',
+    'researcher-3',
+    '2026-12-29',
+    "Central Bank of Seychelles, Annual Report 2025, tourism earnings (estimated), 2025: 1196.0 million US dollars, against the IMF's 1282.9 million (-6.8%). Same year as the fact; the share uses the same GDP. The central bank reports tourism earnings, while the IMF travel credit also counts other foreign travellers (business, study, health); that may explain it, but is not shown.",
+    from.cbsAr2025,
+  )
+    .own()
+    .with(['value', 'off'], { SYC: [0.501043, -6.78] }),
 ];

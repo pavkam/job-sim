@@ -4,11 +4,12 @@
  * Writes data/{facts,checks,sources,methods}/labour_short_time.csv and data/episodes/{,checks/}labour_short_time.csv.
  * Run: node scripts/data/labour_short_time.mjs  (RESUME=1 reuses the downloads)
  */
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
-import { quote, readTable } from './lib/csv.mjs';
+import { mkdirSync } from 'node:fs';
+import { quote } from './lib/csv.mjs';
 import { readXlsx } from './lib/office.mjs';
 import { pdfText } from './lib/pdf.mjs';
 import { curl } from './lib/download.mjs';
+import { existsSync, readFileSync, readTable, save, writeFileSync } from './lib/tables.mjs';
 
 const ME = 'researcher-1';
 const today = new Date().toISOString().slice(0, 10);
@@ -319,3 +320,4 @@ for (const [iso3, v] of by) {
     console.log(iso3, JSON.stringify(v));
   }
 }
+await save();

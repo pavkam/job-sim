@@ -2,7 +2,7 @@
 // Checked in the World Bank indicator listing (api.worldbank.org/v2/indicator/SL.UEM.TOTL.ZS and SL.TLF.CACT.ZS): "ILO Modelled Estimates database (ILOEST) ... date accessed: January 17, 2026".
 // The ILO re-estimates its model with each edition, so the two differ by the revision. Differences larger than the bound below stay open.
 // Reads the review's data/checks/labour_review_wdi.csv, writes data/checks/labour_explained.csv. Run: node scripts/data/labour_explain.mjs
-import { readFileSync, writeFileSync } from 'node:fs';
+import { readFileSync, save, writeFileSync } from './lib/tables.mjs';
 
 const today = new Date().toISOString().slice(0, 10);
 const q = (s) => (/[",\n]/.test(String(s)) ? '"' + String(s).replace(/"/g, '""') + '"' : String(s));
@@ -24,3 +24,4 @@ for (const c of rows('data/checks/labour_review_wdi.csv')) {
 }
 writeFileSync('data/checks/labour_explained.csv', 'iso3,indicator,category,check,second_source_id,second_value,difference_pct,result,checked_by,checked_on,note\n' + out.join('\n') + '\n');
 console.log('rows', out.length, 'explained', out.filter((r) => r.includes('differs_explained')).length);
+await save();

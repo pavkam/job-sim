@@ -32,7 +32,7 @@ export const tonga = countryModel({
     deathsOfWorkingAge: estimatedBy(method.workingAgeDeathsFromAdultMortality),
     suicides: by.population.suicides.of(4.73, 2021),
     beliefs: by.population.beliefs.of(
-      { christian: 0.973, unaffiliated: 0.006, other: 0.022 },
+      { other: 0.022, christian: 0.973, unaffiliated: 0.006 },
       2021,
       {
         at: 'The World Factbook, edition of January 2026, australia-oceania/tn, People and Society: Religions',
@@ -40,7 +40,7 @@ export const tonga = countryModel({
       },
     ),
     cameFrom: by.population.cameFrom.of(
-      { FJI: 0.1257, WSM: 0.0581, IND: 0.0472, CHN: 0.0304, JPN: 0.0173 },
+      { CHN: 0.0304, FJI: 0.1257, IND: 0.0472, JPN: 0.0173, WSM: 0.0581 },
       2024,
     ),
     netMigration: by.population.netMigration.of(-0.01985, 2024),
@@ -104,7 +104,7 @@ export const tonga = countryModel({
     withoutCitizenshipByGroup: estimatedBy(method.migrantsByGroup),
     ageWithoutCitizenship: estimatedBy(method.noncitizenAge),
     workplaces: by.work.workplaces.iloWorkplaceSize.of(
-      { small: 0.6309, middle: 0.2792, large: 0.08987 },
+      { large: 0.08987, middle: 0.2792, small: 0.6309 },
       2023,
       {
         at: 'EMP_TEMP_SEX_ECO_EST_NB, BA:1712, making, building, mines and power, and market services, 2023',
@@ -127,7 +127,7 @@ export const tonga = countryModel({
         method.detailSplitUs,
       ),
     ),
-    pay: estimatedBy(method.healthPayRelation, method.payByOccupationUsSpread),
+    pay: estimatedBy(method.payByOccupationUsSpread, method.healthPayRelation),
     byIsco: by.jobs.byIsco.of(
       { '1': 1240, '2': 3826, '3': 2096, '4': 1324, '5': 4485, '7': 6876, '8': 1721, '96': 12_516 },
       2025,
@@ -195,7 +195,7 @@ export const tonga = countryModel({
     trusted: estimatedBy(method.gapMedianPeers),
     assetsAbroad: by.state.assetsAbroad.of(0.02324, 2024),
     stateOwesTo: by.state.stateOwesTo.imfMfs.of(
-      { abroad: 0.2239, central_bank: 0.000004941, banks: 0.08577, funds: 0, others: 0.6903 },
+      { abroad: 0.2239, banks: 0.08577, central_bank: 0.000004941, funds: 0, others: 0.6903 },
       2025,
       {
         note: {
@@ -209,13 +209,13 @@ export const tonga = countryModel({
     ),
     invests: estimatedBy(method.fillMedian),
     stateOwesIn: by.state.stateOwesIn.wbPublicDebtCurrency.of(
-      { own: 0.77607, other: 0.22393 },
+      { other: 0.22393, own: 0.77607 },
       2026,
       {
         at: 'Quarterly Public Sector Debt, DP.DOD.DECN.CR.CG.CD and DP.DOD.DECF.CR.CG.CD, 2026Q2',
         note: words(
           '',
-          { own: 'Debt', other: 'All foreign money together: the source does not split it. Debt' },
+          { other: 'All foreign money together: the source does not split it. Debt', own: 'Debt' },
           ' of the central government only.',
         ),
       },
@@ -225,24 +225,24 @@ export const tonga = countryModel({
   taxation: normalTaxation.adjusted({
     brings: by.taxation.brings.oecdTaxes.of(
       {
-        income: 0.0138908,
-        social: 0,
-        profit: 0.0154867,
-        consumption: 0.121478,
-        property: 0,
-        trade: 0.0145839,
         other: 0.00829758,
+        consumption: 0.121478,
+        income: 0.0138908,
+        profit: 0.0154867,
+        property: 0,
+        social: 0,
+        trade: 0.0145839,
       },
       2025,
       {
         at: words(
           'OECD Global Revenue Statistics (DF_RSGLOBAL), sector S13, 2024, 18.23% of GDP; this kind is ',
           {
+            other: '4.8%',
+            consumption: '69.9%',
             income: '8.0%',
             profit: '8.9%',
-            consumption: '69.9%',
             trade: '8.4%',
-            other: '4.8%',
             rest: '0.0%',
           },
           ' of the taxes, applied to tax_revenue',
@@ -310,31 +310,31 @@ export const tonga = countryModel({
     sentHome: by.abroad.sentHome.of(0.390487, 2025),
     sentAway: by.abroad.sentAway.of(0.0434536, 2025),
     exportsBilledIn: by.abroad.exportsBilledIn.of(
-      { USD: 0.5985, EUR: 0, own: 0.1367, other: 0.2649 },
+      { other: 0.2649, EUR: 0, own: 0.1367, USD: 0.5985 },
       2024,
     ),
     importsBilledIn: by.abroad.importsBilledIn.of(
-      { USD: 0.5111, EUR: 0.002374, own: 0.00006488, other: 0.4865 },
+      { other: 0.4865, EUR: 0.002374, own: 0.00006488, USD: 0.5111 },
       2024,
     ),
     soldAtWorldPrice: by.abroad.soldAtWorldPrice.of(
-      { fuel: 0, metals: 0.0007, food: 0.074 },
+      { food: 0.074, fuel: 0, metals: 0.0007 },
       2025,
       {
         at: words(
           'World Bank ',
-          { fuel: 'TX.VAL.FUEL.ZS.UN', metals: 'TX.VAL.MMTL.ZS.UN', food: 'TX.VAL.FOOD.ZS.UN' },
+          { food: 'TX.VAL.FOOD.ZS.UN', fuel: 'TX.VAL.FUEL.ZS.UN', metals: 'TX.VAL.MMTL.ZS.UN' },
           ' x TX.VAL.MRCH.CD.WT / BX.GSR.GNFS.CD, mean of 2022, 2023, 2025',
         ),
       },
     ),
     boughtAtWorldPrice: by.abroad.boughtAtWorldPrice.of(
-      { fuel: 0.1445, metals: 0.0045, food: 0.2103 },
+      { food: 0.2103, fuel: 0.1445, metals: 0.0045 },
       2025,
       {
         at: words(
           'World Bank ',
-          { fuel: 'TM.VAL.FUEL.ZS.UN', metals: 'TM.VAL.MMTL.ZS.UN', food: 'TM.VAL.FOOD.ZS.UN' },
+          { food: 'TM.VAL.FOOD.ZS.UN', fuel: 'TM.VAL.FUEL.ZS.UN', metals: 'TM.VAL.MMTL.ZS.UN' },
           ' x TM.VAL.MRCH.CD.WT / BM.GSR.GNFS.CD, mean of 2022, 2023, 2025',
         ),
       },
@@ -342,36 +342,36 @@ export const tonga = countryModel({
     countryOwnsAbroad: by.abroad.countryOwnsAbroad.imfIipKinds.of(
       {
         all: 0.7623,
-        direct: 0.06597,
-        shares: 0.0000652,
         bonds: 0.02324,
+        derivatives: 0,
+        direct: 0.06597,
         loans: 0.05181,
         reserves: 0.6212,
-        derivatives: 0,
+        shares: 0.0000652,
       },
       2024,
     ),
     countryOwesAbroad: by.abroad.countryOwesAbroad.of(
-      { all: 0.8298, direct: 0.2785, shares: 0.0004044, bonds: 0, loans: 0.5508, derivatives: 0 },
+      { all: 0.8298, bonds: 0, derivatives: 0, direct: 0.2785, loans: 0.5508, shares: 0.0004044 },
       2024,
     ),
     earns: by.abroad.earns.of(
       {
         all: 0.0124,
-        direct: 0.0003641,
-        shares: 0,
         bonds: 0,
+        direct: 0.0003641,
         loans: 0.000003275,
         reserves: 0.01204,
+        shares: 0,
       },
       2024,
     ),
     pays: by.abroad.pays.of(
-      { all: 0.03501, direct: 0.03114, shares: 0.000006036, bonds: 0, loans: 0.003864 },
+      { all: 0.03501, bonds: 0, direct: 0.03114, loans: 0.003864, shares: 0.000006036 },
       2024,
     ),
     rateOfOtherBanks: estimatedBy(method.policyRateAbroad),
-    stateDebtAbroadIn: by.abroad.stateDebtAbroadIn.of({ USD: 0.3914, EUR: 0, other: 0.6086 }, 2025),
+    stateDebtAbroadIn: by.abroad.stateDebtAbroadIn.of({ other: 0.6086, EUR: 0, USD: 0.3914 }, 2025),
     countryOwnsAbroadIn: estimatedBy(method.currencySharesFilled),
     countryOwesAbroadIn: estimatedBy(method.currencySharesFilled),
     agreements: by.abroad.agreements.wtoRta.of({ rta_582: 2003, rta_683: 2020 }, 2026, {
@@ -394,13 +394,13 @@ export const tonga = countryModel({
   links: {
     sellsTo: table.links.sellsTo.TON,
     ownsCompaniesIn: joined(
-      by.links.ownsCompaniesIn.imfDip.of({ CHN: 5_986_000 }, 2025, {
-        at: 'IMF DIP, CHN, reported, INWD_D_NETLA_FALL_ALL, counterpart TON, 2025',
-        note: 'TON does not report, so this is what CHN reports.',
-      }),
-      by.links.ownsCompaniesIn.imfDipCompaniesOther.of({ other: 568_100 }, 2025, {
+      by.links.ownsCompaniesIn.imfDip.of({ other: 568_100 }, 2025, {
         at: 'IMF DIP, reported by partners, INWD_D_NETLA_FALL_ALL, counterpart TON, sum of 66 small pairs',
         note: 'All pairs come to 0 billion dollars, and the total of direct investment abroad in the record by kind to 0 billion dollars (2024), a difference of -0 billion dollars. Two things make that total larger: it leaves in the loans that companies abroad gave to their owners here, which this table takes off, and some countries value companies there at market prices and here by the books, as the USA does.',
+      }),
+      by.links.ownsCompaniesIn.imfDipMeasured.of({ CHN: 5_986_000 }, 2025, {
+        at: 'IMF DIP, CHN, reported, INWD_D_NETLA_FALL_ALL, counterpart TON, 2025',
+        note: 'TON does not report, so this is what CHN reports.',
       }),
     ),
   },
@@ -502,7 +502,7 @@ export const tonga = countryModel({
   farms: {
     capitalPerWorker: estimatedBy(method.farmCapital),
     workers: by.farms.workers.of(
-      { employees: 0.07366, employers: 0.138, alone: 0.7497, helping: 0.03864 },
+      { alone: 0.7497, employees: 0.07366, employers: 0.138, helping: 0.03864 },
       2018,
       {
         at: 'EMP_TEMP_SEX_STE_ECO_NB, BA:1712, ECO_AGGREGATE_AGR, 2018',
@@ -609,8 +609,8 @@ export const tonga = countryModel({
     livesAs: by.households.livesAs.of(
       {
         alone: 0.0183,
-        couple: 0.0221,
         couple_children: 0.3662,
+        couple: 0.0221,
         parent_alone: 0.0261,
         wider: 0.5673,
       },
@@ -620,8 +620,8 @@ export const tonga = countryModel({
           'GED_TWAP_HHT_NB, BB:16119, ',
           {
             alone: 'HHT_AGGREGATE_O,',
-            couple: 'HHT_AGGREGATE_C,',
             couple_children: 'HHT_AGGREGATE_K,',
+            couple: 'HHT_AGGREGATE_C,',
             parent_alone: 'HHT_AGGREGATE_L,',
             wider: 'HHT_AGGREGATE_E,',
           },
@@ -631,19 +631,19 @@ export const tonga = countryModel({
     ),
     atWorkByHousehold: by.households.atWorkByHousehold.of(
       {
-        women: {
-          alone: 0.6775,
-          couple: 0.6199,
-          couple_children: 0.6022,
-          parent_alone: 0.7453,
-          wider: 0.5498,
-        },
         men: {
           alone: 0.8036,
-          couple: 0.8551,
           couple_children: 0.8908,
+          couple: 0.8551,
           parent_alone: 0.9631,
           wider: 0.8014,
+        },
+        women: {
+          alone: 0.6775,
+          couple_children: 0.6022,
+          couple: 0.6199,
+          parent_alone: 0.7453,
+          wider: 0.5498,
         },
       },
       2025,
@@ -651,16 +651,16 @@ export const tonga = countryModel({
         at: words(
           'GED_PEPR_SEX_HHT_CHL_RT, BB:16119, ',
           {
-            'women.alone': 'SEX_F, HHT_AGGREGATE_O,',
             'men.alone': 'SEX_M, HHT_AGGREGATE_O,',
-            'women.couple': 'SEX_F, HHT_AGGREGATE_C,',
-            'men.couple': 'SEX_M, HHT_AGGREGATE_C,',
-            'women.couple_children': 'SEX_F, HHT_AGGREGATE_K,',
             'men.couple_children': 'SEX_M, HHT_AGGREGATE_K,',
-            'women.parent_alone': 'SEX_F, HHT_AGGREGATE_L,',
+            'men.couple': 'SEX_M, HHT_AGGREGATE_C,',
             'men.parent_alone': 'SEX_M, HHT_AGGREGATE_L,',
-            'women.wider': 'SEX_F, HHT_AGGREGATE_E,',
             'men.wider': 'SEX_M, HHT_AGGREGATE_E,',
+            'women.alone': 'SEX_F, HHT_AGGREGATE_O,',
+            'women.couple_children': 'SEX_F, HHT_AGGREGATE_K,',
+            'women.couple': 'SEX_F, HHT_AGGREGATE_C,',
+            'women.parent_alone': 'SEX_F, HHT_AGGREGATE_L,',
+            'women.wider': 'SEX_F, HHT_AGGREGATE_E,',
           },
           ' 2025',
         ),

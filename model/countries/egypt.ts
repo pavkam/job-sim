@@ -109,7 +109,7 @@ export const egypt = countryModel({
       ),
       estimatedBy(method.occupationSplitOwn, method.detailPublishedNurses, method.detailSplitUs),
     ),
-    pay: estimatedBy(method.healthPayRelation, method.payByOccupationUsSpread),
+    pay: estimatedBy(method.payByOccupationUsSpread, method.healthPayRelation),
     byIsco: by.jobs.byIsco.of(
       {
         '1': 1_331_732,
@@ -233,26 +233,26 @@ export const egypt = countryModel({
   taxation: normalTaxation.adjusted({
     brings: by.taxation.brings.oecdTaxes.of(
       {
-        income: 0.0229951,
-        social: 0,
-        profit: 0.0450317,
-        consumption: 0.0524132,
-        property: 0.00262083,
-        trade: 0.00594343,
         other: 0.000944544,
+        consumption: 0.0524132,
+        income: 0.0229951,
+        profit: 0.0450317,
+        property: 0.00262083,
+        social: 0,
+        trade: 0.00594343,
       },
       2025,
       {
         at: words(
           'OECD Global Revenue Statistics (DF_RSGLOBAL), sector S1311, 2024, 11.53% of GDP; this kind is ',
           {
-            income: '17.7%',
-            social: '0.0%',
-            profit: '34.7%',
-            consumption: '40.3%',
-            property: '2.0%',
-            trade: '4.6%',
             other: '0.7%',
+            consumption: '40.3%',
+            income: '17.7%',
+            profit: '34.7%',
+            property: '2.0%',
+            social: '0.0%',
+            trade: '4.6%',
           },
           ' of the taxes, applied to tax_revenue',
         ),
@@ -318,21 +318,21 @@ export const egypt = countryModel({
     exportsBilledIn: estimatedBy(method.billedFill),
     importsBilledIn: estimatedBy(method.billedFill),
     soldAtWorldPrice: by.abroad.soldAtWorldPrice.of(
-      { fuel: 0.0866, metals: 0.0327, food: 0.1374 },
+      { food: 0.1374, fuel: 0.0866, metals: 0.0327 },
       2025,
     ),
     boughtAtWorldPrice: by.abroad.boughtAtWorldPrice.of(
-      { fuel: 0.1619, metals: 0.0605, food: 0.1847 },
+      { food: 0.1847, fuel: 0.1619, metals: 0.0605 },
       2025,
     ),
     countryOwnsAbroad: by.abroad.countryOwnsAbroad.imfIipKinds.of(
       {
         all: 0.3108,
-        direct: 0.02958,
-        shares: 0.002115,
         bonds: 0.01112,
+        direct: 0.02958,
         loans: 0.1339,
         reserves: 0.134,
+        shares: 0.002115,
       },
       2025,
       {
@@ -340,11 +340,11 @@ export const egypt = countryModel({
           'IMF IIP, EGY, A_P, ',
           {
             all: 'IIP,',
-            direct: 'D,',
-            shares: 'P_F5_MV,',
             bonds: 'P_F3_MV,',
+            direct: 'D,',
             loans: 'O,',
             reserves: 'R,',
+            shares: 'P_F5_MV,',
           },
           ' US dollars, 2025',
         ),
@@ -363,23 +363,23 @@ export const egypt = countryModel({
       },
     ),
     earns: by.abroad.earns.of(
-      { all: 0.008155, direct: 0.001548, bonds: 0.001283, loans: 0.005323 },
+      { all: 0.008155, bonds: 0.001283, direct: 0.001548, loans: 0.005323 },
       2025,
       {
         at: words(
           'IMF BOP, EGY, CD_T, ',
-          { all: '_T_F_D4P,', direct: 'D_F_D4P,', bonds: 'P_F3_D41,', loans: 'O_F_D4P,' },
+          { all: '_T_F_D4P,', bonds: 'P_F3_D41,', direct: 'D_F_D4P,', loans: 'O_F_D4P,' },
           ' US dollars, 2025',
         ),
       },
     ),
     pays: by.abroad.pays.of(
-      { all: 0.05335, direct: 0.02541, bonds: 0.007789, loans: 0.02015 },
+      { all: 0.05335, bonds: 0.007789, direct: 0.02541, loans: 0.02015 },
       2025,
       {
         at: words(
           'IMF BOP, EGY, DB_T, ',
-          { all: '_T_F_D4P,', direct: 'D_F_D4P,', bonds: 'P_F3_D41,', loans: 'O_F_D4P,' },
+          { all: '_T_F_D4P,', bonds: 'P_F3_D41,', direct: 'D_F_D4P,', loans: 'O_F_D4P,' },
           ' US dollars, 2025',
         ),
       },
@@ -387,7 +387,7 @@ export const egypt = countryModel({
     rateOfOtherBanks: estimatedBy(method.policyRateAbroad),
     sellsMachines: estimatedBy(method.machineExportSplit),
     stateDebtAbroadIn: by.abroad.stateDebtAbroadIn.of(
-      { USD: 0.6898, EUR: 0.1758, other: 0.1344 },
+      { other: 0.1344, EUR: 0.1758, USD: 0.6898 },
       2025,
       {
         note: words(
@@ -404,50 +404,50 @@ export const egypt = countryModel({
     countryOwesAbroadIn: estimatedBy(method.currencySharesFilled),
     agreements: by.abroad.agreements.wtoRta.of(
       {
-        rta_1086: 2019,
-        rta_1122: 2021,
+        rta_2: 2007,
+        rta_5: 2007,
+        rta_16: 1998,
+        rta_44: 2004,
         rta_121: 1999,
         rta_146: 1989,
         rta_147: 1973,
-        rta_16: 1998,
-        rta_2: 2007,
-        rta_44: 2004,
-        rta_5: 2007,
         rta_583: 2007,
         rta_722: 2017,
+        rta_1086: 2019,
+        rta_1122: 2021,
       },
       2026,
       {
         at: words(
           'Export of all agreements, sheet 1, RTA ID ',
           {
-            rta_1086: '1086,',
-            rta_1122: '1122,',
+            rta_2: '2,',
+            rta_5: '5,',
+            rta_16: '16,',
+            rta_44: '44,',
             rta_121: '121,',
             rta_146: '146,',
             rta_147: '147,',
-            rta_16: '16,',
-            rta_2: '2,',
-            rta_44: '44,',
-            rta_5: '5,',
             rta_583: '583,',
             rta_722: '722,',
+            rta_1086: '1086,',
+            rta_1122: '1122,',
           },
           ' columns Current signatories, Type and Entry into Force',
         ),
         note: {
-          rta_1086: 'African Continental Free Trade Area (AfCFTA): free trade in goods.',
-          rta_1122: 'United Kingdom - Egypt: free trade in goods.',
+          rta_2: 'Egypt - Türkiye: free trade in goods.',
+          rta_5: 'EFTA - Egypt: free trade in goods.',
+          rta_16: 'Pan-Arab Free Trade Area (PAFTA): free trade in goods.',
+          rta_44: 'EU - Egypt: free trade in goods.',
           rta_121: 'Common Market for Eastern and Southern Africa (COMESA): a customs union.',
           rta_146:
             'Global System of Trade Preferences among Developing Countries (GSTP): lower customs on some goods.',
           rta_147: 'Protocol on Trade Negotiations (PTN): lower customs on some goods.',
-          rta_16: 'Pan-Arab Free Trade Area (PAFTA): free trade in goods.',
-          rta_2: 'Egypt - Türkiye: free trade in goods.',
-          rta_44: 'EU - Egypt: free trade in goods.',
-          rta_5: 'EFTA - Egypt: free trade in goods.',
           rta_583: 'Agadir Agreement: free trade in goods.',
           rta_722: 'MERCOSUR - Egypt: free trade in goods.',
+          rta_1086: 'African Continental Free Trade Area (AfCFTA): free trade in goods.',
+          rta_1122: 'United Kingdom - Egypt: free trade in goods.',
         },
       },
     ),
@@ -456,12 +456,12 @@ export const egypt = countryModel({
   links: {
     sellsTo: table.links.sellsTo.EGY,
     holdsBondsOf: joined(
-      by.links.holdsBondsOf.imfHoldings.of({ SAU: 381_900_000, USA: 1_841_000_000 }, 2025, {
-        note: 'Bonds of the state, banks and companies of {cell} held by residents of EGY as portfolio (stakes under 10%), end of 2025.',
-      }),
-      by.links.holdsBondsOf.imfHoldingsPairsFloor.of({ other: 1_830_000_000 }, 2025, {
+      by.links.holdsBondsOf.imfHoldings.of({ other: 1_830_000_000 }, 2025, {
         at: 'Sum of 32 smaller pairs of the same source',
         note: 'All partners each below 0.1% of the GDP of EGY, 32 of them, added up.',
+      }),
+      by.links.holdsBondsOf.imfHoldingsMeasured.of({ SAU: 381_900_000, USA: 1_841_000_000 }, 2025, {
+        note: 'Bonds of the state, banks and companies of {cell} held by residents of EGY as portfolio (stakes under 10%), end of 2025.',
       }),
     ),
     holdsSharesOf: by.links.holdsSharesOf.imfHoldings.of({ other: 273_900_000 }, 2025, {
@@ -469,7 +469,11 @@ export const egypt = countryModel({
       note: 'All partners each below 0.1% of the GDP of EGY, 15 of them, added up.',
     }),
     ownsCompaniesIn: joined(
-      by.links.ownsCompaniesIn.imfDip.of(
+      by.links.ownsCompaniesIn.imfDip.of({ other: 915_300_000 }, 2025, {
+        at: 'IMF DIP, reported by partners, INWD_D_NETLA_FALL_ALL, counterpart EGY, sum of 79 small pairs',
+        note: 'All pairs come to 8.3 billion dollars, and the total of direct investment abroad in the record by kind to 10.8 billion dollars (2025), a difference of -2.5 billion dollars. Two things make that total larger: it leaves in the loans that companies abroad gave to their owners here, which this table takes off, and some countries value companies there at market prices and here by the books, as the USA does.',
+      }),
+      by.links.ownsCompaniesIn.imfDipMeasured.of(
         { DZA: 660_800_000, FRA: 438_500_000, MUS: 1_163_000_000, NLD: 609_800_000 },
         2025,
         {
@@ -481,13 +485,9 @@ export const egypt = countryModel({
           }),
         },
       ),
-      by.links.ownsCompaniesIn.imfDip.of({ SAU: 4_531_000_000 }, 2023, {
+      by.links.ownsCompaniesIn.imfDipMeasured.of({ SAU: 4_531_000_000 }, 2023, {
         at: 'IMF DIP, SAU, reported, INWD_D_NETLA_FALL_ALL, counterpart EGY, 2023',
         note: 'EGY does not report, so this is what SAU reports.',
-      }),
-      by.links.ownsCompaniesIn.imfDipCompaniesOther.of({ other: 915_300_000 }, 2025, {
-        at: 'IMF DIP, reported by partners, INWD_D_NETLA_FALL_ALL, counterpart EGY, sum of 79 small pairs',
-        note: 'All pairs come to 8.3 billion dollars, and the total of direct investment abroad in the record by kind to 10.8 billion dollars (2025), a difference of -2.5 billion dollars. Two things make that total larger: it leaves in the loans that companies abroad gave to their owners here, which this table takes off, and some countries value companies there at market prices and here by the books, as the USA does.',
       }),
     ),
   },
@@ -580,7 +580,7 @@ export const egypt = countryModel({
   farms: {
     capitalPerWorker: estimatedBy(method.farmCapital),
     workers: by.farms.workers.of(
-      { employees: 0.4734, employers: 0.04435, alone: 0.3124, helping: 0.1698 },
+      { alone: 0.3124, employees: 0.4734, employers: 0.04435, helping: 0.1698 },
       2024,
       { at: 'EMP_TEMP_SEX_STE_ECO_NB, BA:582, ECO_AGGREGATE_AGR, 2024' },
     ),
@@ -684,8 +684,8 @@ export const egypt = countryModel({
     livesAs: by.households.livesAs.of(
       {
         alone: 0.01882,
-        couple: 0.04069,
         couple_children: 0.8109,
+        couple: 0.04069,
         parent_alone: 0.0606,
         wider: 0.06901,
       },
@@ -695,8 +695,8 @@ export const egypt = countryModel({
           'GED_TWAP_HHT_NB, BA:582, ',
           {
             alone: 'HHT_AGGREGATE_O,',
-            couple: 'HHT_AGGREGATE_C,',
             couple_children: 'HHT_AGGREGATE_K,',
+            couple: 'HHT_AGGREGATE_C,',
             parent_alone: 'HHT_AGGREGATE_L,',
             wider: 'HHT_AGGREGATE_E,',
           },
@@ -706,19 +706,19 @@ export const egypt = countryModel({
     ),
     atWorkByHousehold: by.households.atWorkByHousehold.of(
       {
-        women: {
-          alone: 0.265,
-          couple: 0.2659,
-          couple_children: 0.2628,
-          parent_alone: 0.2624,
-          wider: 0.3195,
-        },
         men: {
           alone: 0.8428,
-          couple: 0.9436,
           couple_children: 0.9612,
+          couple: 0.9436,
           parent_alone: 0.9181,
           wider: 0.8738,
+        },
+        women: {
+          alone: 0.265,
+          couple_children: 0.2628,
+          couple: 0.2659,
+          parent_alone: 0.2624,
+          wider: 0.3195,
         },
       },
       2024,
@@ -726,16 +726,16 @@ export const egypt = countryModel({
         at: words(
           'GED_PEPR_SEX_HHT_CHL_RT, BA:582, ',
           {
-            'women.alone': 'SEX_F, HHT_AGGREGATE_O,',
             'men.alone': 'SEX_M, HHT_AGGREGATE_O,',
-            'women.couple': 'SEX_F, HHT_AGGREGATE_C,',
-            'men.couple': 'SEX_M, HHT_AGGREGATE_C,',
-            'women.couple_children': 'SEX_F, HHT_AGGREGATE_K,',
             'men.couple_children': 'SEX_M, HHT_AGGREGATE_K,',
-            'women.parent_alone': 'SEX_F, HHT_AGGREGATE_L,',
+            'men.couple': 'SEX_M, HHT_AGGREGATE_C,',
             'men.parent_alone': 'SEX_M, HHT_AGGREGATE_L,',
-            'women.wider': 'SEX_F, HHT_AGGREGATE_E,',
             'men.wider': 'SEX_M, HHT_AGGREGATE_E,',
+            'women.alone': 'SEX_F, HHT_AGGREGATE_O,',
+            'women.couple_children': 'SEX_F, HHT_AGGREGATE_K,',
+            'women.couple': 'SEX_F, HHT_AGGREGATE_C,',
+            'women.parent_alone': 'SEX_F, HHT_AGGREGATE_L,',
+            'women.wider': 'SEX_F, HHT_AGGREGATE_E,',
           },
           ' 2024',
         ),

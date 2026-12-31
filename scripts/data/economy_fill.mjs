@@ -2,9 +2,9 @@
 // (income level only when fewer than 4 such countries have a value, all countries when fewer than 4 in the income level).
 // Run last: node scripts/data/economy_fill.mjs. Reads data/facts/economy*.csv (not its own output), writes data/facts/economy_filled.csv,
 // data/methods/economy.csv and data/checks/economy_filled.csv. Every filled row is quality=estimated with its method.
-import { readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { INDICATORS } from '../../src/contract/indicators.ts';
 import { donors as fillDonors, median, FILL_EXPLANATION, FILL_FORMULA } from './lib/fill.mjs';
+import { readFileSync, readdirSync, save, writeFileSync } from './lib/tables.mjs';
 
 const today = new Date().toISOString().slice(0, 10);
 const q = (s) => (/[",\n]/.test(String(s)) ? '"' + String(s).replace(/"/g, '""') + '"' : String(s));
@@ -316,3 +316,4 @@ const method20 = ['m_unemployment_spending', 'What a state pays to the unemploye
 const method21 = ['m_taiwan_spending', 'What the state spends in Taiwan', 'The IMF counts the budgets of Taiwan’s government at all levels but leaves out its social insurances (health, pensions, work accidents, unemployment). For other countries they are included, and Taiwan’s taxes include what people and companies pay into them. So we add these contributions to the spending and take it that the insurances pay out as much as they collect. In truth they may save a part or spend more.', 'government_spending = GGX_NGDP + social contributions / GDP', 'IMF WEO GGX_NGDP; Ministry of Finance of Taiwan i0804 class 2000'];
 writeFileSync('data/methods/economy.csv', 'method_id,title,explanation,formula,inputs\n' + method.map(q).join(',') + '\n' + method2.map(q).join(',') + '\n' + method3.map(q).join(',') + '\n' + method4.map(q).join(',') + '\n' + method5.map(q).join(',') + '\n' + method6.map(q).join(',') + '\n' + method7.map(q).join(',') + '\n' + method8.map(q).join(',') + '\n' + method9.map(q).join(',') + '\n' + method10.map(q).join(',') + '\n' + method11.map(q).join(',') + '\n' + method12.map(q).join(',') + '\n' + method18.map(q).join(',') + '\n' + method13.map(q).join(',') + '\n' + method14.map(q).join(',') + '\n' + method15.map(q).join(',') + '\n' + method16.map(q).join(',') + '\n' + method17.map(q).join(',') + '\n' + method19.map(q).join(',') + '\n' + method20.map(q).join(',') + '\n' + method21.map(q).join(',') + '\n');
 console.log(counts, 'tax capped', capped.join(' '), 'GDP parts not scalable', partsListed.join(' '));
+await save();

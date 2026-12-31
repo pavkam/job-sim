@@ -3,8 +3,9 @@
 // cause is up, -1 towards its low; rho is its loading on that cause (two members correlate by rho_i x rho_j x d_i x d_j).
 // basis: formula (one follows from the other), study (the same estimate) or judgement (ours). Checks every effect_id against
 // data/effects. Usage: node scripts/data/effect_ties.mjs. Writes data/ties/effects.csv and data/methods/effect_ties.csv.
-import { mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { mkdirSync } from 'node:fs';
 import { parseLine, quote } from './lib/csv.mjs';
+import { readFileSync, readdirSync, save, writeFileSync } from './lib/tables.mjs';
 
 const rows = (file) => {
   const out = [];
@@ -133,3 +134,4 @@ for (const r of out) {
   by[r[0]] = (by[r[0]] ?? 0) + 1;
 }
 console.log(JSON.stringify({ rows: out.length, groups: Object.keys(by).length, by }));
+await save();

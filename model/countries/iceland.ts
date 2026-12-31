@@ -32,7 +32,7 @@ export const iceland = countryModel({
     deathsOfWorkingAge: estimatedBy(method.workingAgeDeathsFromAdultMortality),
     suicides: by.population.suicides.of(11.91, 2021),
     beliefs: by.population.beliefs.of(
-      { christian: 0.586, unaffiliated: 0.077, other: 0.261 },
+      { other: 0.261, christian: 0.586, unaffiliated: 0.077 },
       2024,
       {
         at: 'The World Factbook, edition of January 2026, europe/ic, People and Society: Religions',
@@ -103,7 +103,7 @@ export const iceland = countryModel({
     lowestPay: by.work.lowestPay.eurostatMinimumWageNotes.of(0, 2026),
     agreementsCover: by.work.agreementsCover.oecdAgreements.of(0.9, 2025),
     workplaces: by.work.workplaces.eurostatCompanySize.of(
-      { small: 0.3316, middle: 0.241, large: 0.4275 },
+      { large: 0.4275, middle: 0.241, small: 0.3316 },
       2024,
       { at: 'sbs_sc_ovw, EMP_NR, B-S_X_O_S94, IS, 2024' },
     ),
@@ -240,7 +240,7 @@ export const iceland = countryModel({
     fund: by.state.fund.usIcs2025Measured.of(0, 2025),
     assetsAbroad: by.state.assetsAbroad.of(0.0004179, 2025),
     stateOwesTo: by.state.stateOwesTo.imfMfs.of(
-      { abroad: 0.08814, central_bank: 0.006816, banks: 0.1081, funds: 0, others: 0.797 },
+      { abroad: 0.08814, banks: 0.1081, central_bank: 0.006816, funds: 0, others: 0.797 },
       2025,
       {
         note: {
@@ -254,7 +254,7 @@ export const iceland = countryModel({
     ),
     invests: by.state.invests.oecdGovernmentAccounts.of(0.04089, 2025),
     stateOwesIn: by.state.stateOwesIn.wbPublicDebtCurrency.of(
-      { own: 0.89141, other: 0.10859 },
+      { other: 0.10859, own: 0.89141 },
       2026,
     ),
     budgetRule: by.state.budgetRule.imfFiscalRulesWb.of({ unread: 1 }, 2021),
@@ -263,26 +263,26 @@ export const iceland = countryModel({
   taxation: normalTaxation.adjusted({
     brings: by.taxation.brings.oecdTaxes.of(
       {
-        income: 0.136768,
-        social: 0.029638,
-        profit: 0.0317755,
-        consumption: 0.118111,
-        property: 0.0234469,
-        trade: 0.00145327,
         other: 0.0230822,
+        consumption: 0.118111,
+        income: 0.136768,
+        profit: 0.0317755,
+        property: 0.0234469,
+        social: 0.029638,
+        trade: 0.00145327,
       },
       2025,
       {
         at: words(
           'OECD Global Revenue Statistics (DF_RSGLOBAL), sector S13, 2024, 36.45% of GDP; this kind is ',
           {
-            income: '37.5%',
-            social: '8.1%',
-            profit: '8.7%',
-            consumption: '32.4%',
-            property: '6.4%',
-            trade: '0.4%',
             other: '6.3%',
+            consumption: '32.4%',
+            income: '37.5%',
+            profit: '8.7%',
+            property: '6.4%',
+            social: '8.1%',
+            trade: '0.4%',
           },
           ' of the taxes, applied to tax_revenue',
         ),
@@ -367,52 +367,52 @@ export const iceland = countryModel({
     sentHome: by.abroad.sentHome.of(0.00687887, 2025),
     sentAway: by.abroad.sentAway.of(0.0194959, 2025),
     exportsBilledIn: by.abroad.exportsBilledIn.of(
-      { USD: 0.5878, EUR: 0.2884, own: 0.001422, other: 0.1224 },
+      { other: 0.1224, EUR: 0.2884, own: 0.001422, USD: 0.5878 },
       2023,
     ),
     importsBilledIn: by.abroad.importsBilledIn.of(
-      { USD: 0.3442, EUR: 0.3981, own: 0.05457, other: 0.2031 },
+      { other: 0.2031, EUR: 0.3981, own: 0.05457, USD: 0.3442 },
       2023,
     ),
     soldAtWorldPrice: by.abroad.soldAtWorldPrice.of(
-      { fuel: 0.0094, metals: 0.1706, food: 0.2163 },
+      { food: 0.2163, fuel: 0.0094, metals: 0.1706 },
       2025,
     ),
     boughtAtWorldPrice: by.abroad.boughtAtWorldPrice.of(
-      { fuel: 0.0762, metals: 0.0561, food: 0.0764 },
+      { food: 0.0764, fuel: 0.0762, metals: 0.0561 },
       2025,
     ),
     countryOwnsAbroad: by.abroad.countryOwnsAbroad.imfIipKinds.of(
       {
         all: 1.474,
-        direct: 0.1874,
-        shares: 0.8419,
         bonds: 0.05978,
+        derivatives: 0.003129,
+        direct: 0.1874,
         loans: 0.1807,
         reserves: 0.201,
-        derivatives: 0.003129,
+        shares: 0.8419,
       },
       2025,
     ),
     countryOwesAbroad: by.abroad.countryOwesAbroad.of(
       {
         all: 1.023,
-        direct: 0.4045,
-        shares: 0.03999,
         bonds: 0.3206,
-        loans: 0.2554,
         derivatives: 0.002282,
+        direct: 0.4045,
+        loans: 0.2554,
+        shares: 0.03999,
       },
       2025,
     ),
     earns: by.abroad.earns.of(
       {
         all: 0.02073,
-        direct: -0.004348,
-        shares: 0.01278,
         bonds: 0.002403,
+        direct: -0.004348,
         loans: 0.004525,
         reserves: 0.005363,
+        shares: 0.01278,
       },
       2025,
       {
@@ -423,18 +423,18 @@ export const iceland = countryModel({
       },
     ),
     pays: by.abroad.pays.of(
-      { all: 0.02083, direct: 0.0001042, shares: 0.001266, bonds: 0.01068, loans: 0.008779 },
+      { all: 0.02083, bonds: 0.01068, direct: 0.0001042, loans: 0.008779, shares: 0.001266 },
       2025,
     ),
     rateOfOtherBanks: estimatedBy(method.policyRateAbroad),
     sellsMachines: estimatedBy(method.machineExportSplit),
     countryDebtAbroadIn: by.abroad.countryDebtAbroadIn.of(
-      { own: 0.2204, USD: 0.2364, EUR: 0.4414, other: 0.1018 },
+      { other: 0.1018, EUR: 0.4414, own: 0.2204, USD: 0.2364 },
       2025,
     ),
     countryOwnsAbroadIn: estimatedBy(method.currencySharesFilled),
     countryOwesAbroadIn: by.abroad.countryOwesAbroadIn.of(
-      { own: 0.4109, USD: 0.1786, EUR: 0.3336, other: 0.07689 },
+      { other: 0.07689, EUR: 0.3336, own: 0.4109, USD: 0.1786 },
       2025,
       {
         note: words(
@@ -449,7 +449,11 @@ export const iceland = countryModel({
   links: {
     sellsTo: table.links.sellsTo.ISL,
     holdsStateBondsOf: joined(
-      by.links.holdsStateBondsOf.imfHoldings.of(
+      by.links.holdsStateBondsOf.imfHoldings.of({ other: 43_370_000 }, 2025, {
+        at: 'Sum of 63 smaller pairs of the same source',
+        note: 'All partners each below 0.1% of the GDP of ISL, 63 of them, added up.',
+      }),
+      by.links.holdsStateBondsOf.imfHoldingsMeasured.of(
         {
           BEL: 126_600_000,
           DEU: 593_100_000,
@@ -461,13 +465,13 @@ export const iceland = countryModel({
         },
         2025,
       ),
-      by.links.holdsStateBondsOf.imfHoldingsPairsFloor.of({ other: 43_370_000 }, 2025, {
+    ),
+    holdsBondsOf: joined(
+      by.links.holdsBondsOf.imfHoldings.of({ other: 59_210_000 }, 2025, {
         at: 'Sum of 63 smaller pairs of the same source',
         note: 'All partners each below 0.1% of the GDP of ISL, 63 of them, added up.',
       }),
-    ),
-    holdsBondsOf: joined(
-      by.links.holdsBondsOf.imfHoldings.of(
+      by.links.holdsBondsOf.imfHoldingsMeasured.of(
         {
           BEL: 126_600_000,
           DEU: 593_600_000,
@@ -492,14 +496,13 @@ export const iceland = countryModel({
           }),
         },
       ),
-      by.links.holdsBondsOf.imfHoldingsPairsFloor.of({ other: 59_210_000 }, 2025, {
-        at: 'Sum of 63 smaller pairs of the same source',
-        note: 'All partners each below 0.1% of the GDP of ISL, 63 of them, added up.',
-      }),
     ),
     holdsSharesOf: table.links.holdsSharesOf.ISL,
     ownsCompaniesIn: joined(
-      by.links.ownsCompaniesIn.imfDip.of(
+      by.links.ownsCompaniesIn.imfDip.of({ other: 443_300_000 }, 2025, {
+        note: 'All pairs come to 5.3 billion dollars, and the total of direct investment abroad in the record by kind to 7.2 billion dollars (2025), a difference of -1.9 billion dollars. Two things make that total larger: it leaves in the loans that companies abroad gave to their owners here, which this table takes off, and some countries value companies there at market prices and here by the books, as the USA does.',
+      }),
+      by.links.ownsCompaniesIn.imfDipMeasured.of(
         {
           CYM: 57_090_000,
           DNK: 201_300_000,
@@ -522,9 +525,6 @@ export const iceland = countryModel({
           }),
         },
       ),
-      by.links.ownsCompaniesIn.imfDipCompaniesOther.of({ other: 443_300_000 }, 2025, {
-        note: 'All pairs come to 5.3 billion dollars, and the total of direct investment abroad in the record by kind to 7.2 billion dollars (2025), a difference of -1.9 billion dollars. Two things make that total larger: it leaves in the loans that companies abroad gave to their owners here, which this table takes off, and some countries value companies there at market prices and here by the books, as the USA does.',
-      }),
     ),
   },
 
@@ -660,16 +660,16 @@ export const iceland = countryModel({
     businessesLeftAfter3: table.companies.businessesLeftAfter3.ISL,
     businessesLeftAfter5: by.companies.businessesLeftAfter5.of(
       {
-        admin_support: 0.4448,
         construction: 0.3843,
-        food_service: 0.3559,
+        wholesale: 0.5057,
+        retail: 0.4031,
         hotels: 0.5763,
+        food_service: 0.3559,
         info_comms: 0.3243,
+        real_estate: 0.466,
         legal_account: 0.4286,
         prof_other: 0.3436,
-        real_estate: 0.466,
-        retail: 0.4031,
-        wholesale: 0.5057,
+        admin_support: 0.4448,
       },
       2019,
     ),
@@ -679,24 +679,24 @@ export const iceland = countryModel({
     employersLeftAfter3: table.companies.employersLeftAfter3.ISL,
     employersLeftAfter5: by.companies.employersLeftAfter5.of(
       {
-        admin_support: 0.3388,
         construction: 0.3412,
-        info_comms: 0.2273,
-        prof_other: 0.2287,
-        real_estate: 0.386,
         retail: 0.3642,
+        info_comms: 0.2273,
+        real_estate: 0.386,
+        prof_other: 0.2287,
+        admin_support: 0.3388,
       },
       2019,
       {
         at: words(
           'bd_9fh_sz_cl_r2, ',
           {
-            admin_support: 'N,',
             construction: 'F,',
-            info_comms: 'J,',
-            prof_other: 'M70 + M71 + M72 + M73 + M74 + M75,',
-            real_estate: 'L,',
             retail: 'G45 + G47,',
+            info_comms: 'J,',
+            real_estate: 'L,',
+            prof_other: 'M70 + M71 + M72 + M73 + M74 + M75,',
+            admin_support: 'N,',
           },
           ' IS, opened 2014, counted 2019',
         ),
@@ -707,7 +707,7 @@ export const iceland = countryModel({
 
   farms: {
     capitalPerWorker: estimatedBy(method.farmCapital),
-    workers: by.farms.workers.of({ employees: 0.6016, employers: 0.1188, alone: 0.2797 }, 2025, {
+    workers: by.farms.workers.of({ alone: 0.2797, employees: 0.6016, employers: 0.1188 }, 2025, {
       at: 'EMP_TEMP_SEX_STE_ECO_NB, BA:2255, ECO_AGGREGATE_AGR, 2025',
     }),
     familiesMake: by.farms.familiesMake.of(0.3332, 2020, {
@@ -771,11 +771,11 @@ export const iceland = countryModel({
   homes: {
     tenure: by.homes.tenure.oecdHm13.of(
       {
-        own_outright: 0.1919,
+        other: 0.02413,
         own_mortgage: 0.5916,
+        own_outright: 0.1919,
         rent_market: 0.1277,
         rent_reduced: 0.06461,
-        other: 0.02413,
       },
       2020,
     ),

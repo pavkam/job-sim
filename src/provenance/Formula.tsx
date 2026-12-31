@@ -7,7 +7,7 @@ import styles from './Formula.module.css';
 interface Props {
   /** The plain formula: read aloud, and shown where there is no MathML. */
   readonly formula: string;
-  /** MathML made from data/formulas when the data was built. */
+  /** MathML made from model/methods.ts when the data was built. */
   readonly math?: MathNode;
   /** What each part means, where its name isn't plain. */
   readonly where?: readonly FormulaPart[];

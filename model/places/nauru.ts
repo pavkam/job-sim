@@ -30,7 +30,7 @@ export const nauru = placeOnMap({
     }),
     deathsOfWorkingAge: estimatedBy(method.workingAgeDeathsFromAdultMortality),
     beliefs: by.population.beliefs.of(
-      { christian: 0.943, unaffiliated: 0.013, other: 0.045 },
+      { other: 0.045, christian: 0.943, unaffiliated: 0.013 },
       2021,
       {
         at: 'The World Factbook, edition of January 2026, australia-oceania/nr, People and Society: Religions',
@@ -39,16 +39,16 @@ export const nauru = placeOnMap({
     ),
     cameFrom: by.population.cameFrom.of(
       {
+        AUS: 0.0196,
+        CHN: 0.104,
+        FJI: 0.0479,
         IRN: 0.1617,
         KIR: 0.1095,
-        CHN: 0.104,
         LKA: 0.0608,
-        FJI: 0.0479,
-        SLB: 0.0334,
-        PHL: 0.0294,
-        AUS: 0.0196,
-        TUV: 0.0169,
         NZL: 0.0012,
+        PHL: 0.0294,
+        SLB: 0.0334,
+        TUV: 0.0169,
       },
       2024,
     ),
@@ -121,19 +121,19 @@ export const nauru = placeOnMap({
   taxation: {
     brings: by.taxation.brings.oecdTaxes.of(
       {
-        income: 0,
-        social: 0,
-        profit: 0,
-        consumption: 0.0139761,
-        property: 0,
-        trade: 0.0469282,
         other: 0.0704925,
+        consumption: 0.0139761,
+        income: 0,
+        profit: 0,
+        property: 0,
+        social: 0,
+        trade: 0.0469282,
       },
       2025,
       {
         at: words(
           'OECD Global Revenue Statistics (DF_RSGLOBAL), sector S13, 2024, 15.10% of GDP; this kind is ',
-          { consumption: '10.6%', trade: '35.7%', other: '53.6%', rest: '0.0%' },
+          { other: '53.6%', consumption: '10.6%', trade: '35.7%', rest: '0.0%' },
           ' of the taxes, applied to tax_revenue',
         ),
       },
@@ -177,12 +177,12 @@ export const nauru = placeOnMap({
     sentHome: by.abroad.sentHome.of(0.0133175, 2024),
     sentAway: by.abroad.sentAway.of(0.155991, 2024),
     countryOwnsAbroad: by.abroad.countryOwnsAbroad.imfIipKinds.of(
-      { all: 2.481, direct: 0.2235, shares: 1.321, loans: 0.6252, reserves: 0.3117 },
+      { all: 2.481, direct: 0.2235, loans: 0.6252, reserves: 0.3117, shares: 1.321 },
       2024,
       {
         at: words(
           'IMF IIP, NRU, A_P, ',
-          { all: 'IIP,', direct: 'D,', shares: 'P_F5_MV,', loans: 'O,', reserves: 'R,' },
+          { all: 'IIP,', direct: 'D,', loans: 'O,', reserves: 'R,', shares: 'P_F5_MV,' },
           ' US dollars, 2024',
         ),
       },
@@ -199,7 +199,7 @@ export const nauru = placeOnMap({
       },
     ),
     earns: by.abroad.earns.of(
-      { all: 0.03023, direct: -0.01703, shares: 0.04253, loans: 0.001424, reserves: 0.003308 },
+      { all: 0.03023, direct: -0.01703, loans: 0.001424, reserves: 0.003308, shares: 0.04253 },
       2024,
       {
         at: words(
@@ -207,9 +207,9 @@ export const nauru = placeOnMap({
           {
             all: '_T_F_D4P,',
             direct: 'D_F_D4P,',
-            shares: 'P_F5_D4S,',
             loans: 'O_F_D4P,',
             reserves: 'R_F_D4P,',
+            shares: 'P_F5_D4S,',
           },
           ' US dollars, 2024',
         ),
@@ -219,10 +219,10 @@ export const nauru = placeOnMap({
         },
       },
     ),
-    pays: by.abroad.pays.of({ all: 0.04436, direct: 0.0314, shares: 0, loans: 0.01296 }, 2024, {
+    pays: by.abroad.pays.of({ all: 0.04436, direct: 0.0314, loans: 0.01296, shares: 0 }, 2024, {
       at: words(
         'IMF BOP, NRU, DB_T, ',
-        { all: '_T_F_D4P,', direct: 'D_F_D4P,', shares: 'P_F5_D4S,', loans: 'O_F_D4P,' },
+        { all: '_T_F_D4P,', direct: 'D_F_D4P,', loans: 'O_F_D4P,', shares: 'P_F5_D4S,' },
         ' US dollars, 2024',
       ),
     }),
@@ -237,7 +237,11 @@ export const nauru = placeOnMap({
   links: {
     sellsTo: estimatedBy(method.tradeScaled),
     ownsCompaniesIn: joined(
-      by.links.ownsCompaniesIn.imfDip.of(
+      by.links.ownsCompaniesIn.imfDip.of({ other: 97_970 }, 2025, {
+        at: 'IMF DIP, reported by partners, INWD_D_NETLA_FALL_ALL, counterpart NRU, sum of 66 small pairs',
+        note: 'All pairs come to 0 billion dollars, and the total of direct investment abroad in the record by kind to 0 billion dollars (2024), a difference of -0 billion dollars. Two things make that total larger: it leaves in the loans that companies abroad gave to their owners here, which this table takes off, and some countries value companies there at market prices and here by the books, as the USA does.',
+      }),
+      by.links.ownsCompaniesIn.imfDipMeasured.of(
         { AZE: 4_131_000, CHN: 911_900, GRC: 567_300, NLD: 28_200_000 },
         2025,
         {
@@ -249,10 +253,6 @@ export const nauru = placeOnMap({
           }),
         },
       ),
-      by.links.ownsCompaniesIn.imfDipCompaniesOther.of({ other: 97_970 }, 2025, {
-        at: 'IMF DIP, reported by partners, INWD_D_NETLA_FALL_ALL, counterpart NRU, sum of 66 small pairs',
-        note: 'All pairs come to 0 billion dollars, and the total of direct investment abroad in the record by kind to 0 billion dollars (2024), a difference of -0 billion dollars. Two things make that total larger: it leaves in the loans that companies abroad gave to their owners here, which this table takes off, and some countries value companies there at market prices and here by the books, as the USA does.',
-      }),
     ),
   },
 
@@ -416,8 +416,8 @@ export const nauru = placeOnMap({
     livesAs: by.households.livesAs.of(
       {
         alone: 0.02479,
-        couple: 0.03048,
         couple_children: 0.2815,
+        couple: 0.03048,
         parent_alone: 0.02996,
         wider: 0.6333,
       },
@@ -427,8 +427,8 @@ export const nauru = placeOnMap({
           'GED_TWAP_HHT_NB, AA:1513, ',
           {
             alone: 'HHT_AGGREGATE_O,',
-            couple: 'HHT_AGGREGATE_C,',
             couple_children: 'HHT_AGGREGATE_K,',
+            couple: 'HHT_AGGREGATE_C,',
             parent_alone: 'HHT_AGGREGATE_L,',
             wider: 'HHT_AGGREGATE_E,',
           },
@@ -438,19 +438,19 @@ export const nauru = placeOnMap({
     ),
     atWorkByHousehold: by.households.atWorkByHousehold.of(
       {
-        women: {
-          alone: 0.875,
-          couple: 0.7419,
-          couple_children: 0.6814,
-          parent_alone: 0.8272,
-          wider: 0.6914,
-        },
         men: {
           alone: 0.875,
-          couple: 0.8393,
           couple_children: 0.8464,
+          couple: 0.8393,
           parent_alone: 0.9429,
           wider: 0.8505,
+        },
+        women: {
+          alone: 0.875,
+          couple_children: 0.6814,
+          couple: 0.7419,
+          parent_alone: 0.8272,
+          wider: 0.6914,
         },
       },
       2021,
@@ -458,16 +458,16 @@ export const nauru = placeOnMap({
         at: words(
           'GED_PEPR_SEX_HHT_CHL_RT, AA:1513, ',
           {
-            'women.alone': 'SEX_F, HHT_AGGREGATE_O,',
             'men.alone': 'SEX_M, HHT_AGGREGATE_O,',
-            'women.couple': 'SEX_F, HHT_AGGREGATE_C,',
-            'men.couple': 'SEX_M, HHT_AGGREGATE_C,',
-            'women.couple_children': 'SEX_F, HHT_AGGREGATE_K,',
             'men.couple_children': 'SEX_M, HHT_AGGREGATE_K,',
-            'women.parent_alone': 'SEX_F, HHT_AGGREGATE_L,',
+            'men.couple': 'SEX_M, HHT_AGGREGATE_C,',
             'men.parent_alone': 'SEX_M, HHT_AGGREGATE_L,',
-            'women.wider': 'SEX_F, HHT_AGGREGATE_E,',
             'men.wider': 'SEX_M, HHT_AGGREGATE_E,',
+            'women.alone': 'SEX_F, HHT_AGGREGATE_O,',
+            'women.couple_children': 'SEX_F, HHT_AGGREGATE_K,',
+            'women.couple': 'SEX_F, HHT_AGGREGATE_C,',
+            'women.parent_alone': 'SEX_F, HHT_AGGREGATE_L,',
+            'women.wider': 'SEX_F, HHT_AGGREGATE_E,',
           },
           ' 2021',
         ),

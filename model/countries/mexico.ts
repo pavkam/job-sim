@@ -216,12 +216,12 @@ export const mexico = countryModel({
     ),
     trusted: by.state.trusted.of(0.536, 2023),
     stateOwesTo: by.state.stateOwesTo.imfMfs.of(
-      { abroad: 0.2537, central_bank: 0, banks: 0.3274, funds: 0.2466, others: 0.1724 },
+      { abroad: 0.2537, banks: 0.3274, central_bank: 0, funds: 0.2466, others: 0.1724 },
       2025,
     ),
     invests: by.state.invests.oecdGovernmentAccounts.of(0.0181, 2025),
     stateOwesIn: by.state.stateOwesIn.wbPublicDebtCurrency.of(
-      { own: 0.84099, other: 0.15901 },
+      { other: 0.15901, own: 0.84099 },
       2026,
     ),
     budgetRule: by.state.budgetRule.imfFiscalRulesWb.of({ unread: 1 }, 2021, {
@@ -233,24 +233,24 @@ export const mexico = countryModel({
   taxation: normalTaxation.adjusted({
     brings: by.taxation.brings.oecdTaxes.of(
       {
-        income: 0.0435836,
-        social: 0,
-        profit: 0.0416059,
-        consumption: 0.0676039,
-        property: 0,
-        trade: 0.00458225,
         other: 0.00521411,
+        consumption: 0.0676039,
+        income: 0.0435836,
+        profit: 0.0416059,
+        property: 0,
+        social: 0,
+        trade: 0.00458225,
       },
       2025,
       {
         at: words(
           'OECD Global Revenue Statistics (DF_RSGLOBAL), sector S1311, 2024, 14.82% of GDP; this kind is ',
           {
+            other: '3.2%',
+            consumption: '41.6%',
             income: '26.8%',
             profit: '25.6%',
-            consumption: '41.6%',
             trade: '2.8%',
-            other: '3.2%',
             rest: '0.0%',
           },
           ' of the taxes, applied to tax_revenue',
@@ -346,54 +346,54 @@ export const mexico = countryModel({
     exportsBilledIn: estimatedBy(method.billedFill),
     importsBilledIn: estimatedBy(method.billedFill),
     soldAtWorldPrice: by.abroad.soldAtWorldPrice.of(
-      { fuel: 0.0392, metals: 0.0196, food: 0.0741 },
+      { food: 0.0741, fuel: 0.0392, metals: 0.0196 },
       2025,
     ),
     boughtAtWorldPrice: by.abroad.boughtAtWorldPrice.of(
-      { fuel: 0.0602, metals: 0.0227, food: 0.0583 },
+      { food: 0.0583, fuel: 0.0602, metals: 0.0227 },
       2025,
     ),
     countryOwnsAbroad: by.abroad.countryOwnsAbroad.imfIipKinds.of(
       {
         all: 0.5185,
-        direct: 0.1961,
-        shares: 0.06773,
         bonds: 0.01717,
+        derivatives: 0.01169,
+        direct: 0.1961,
         loans: 0.0862,
         reserves: 0.1396,
-        derivatives: 0.01169,
+        shares: 0.06773,
       },
       2025,
     ),
     countryOwesAbroad: by.abroad.countryOwesAbroad.of(
       {
         all: 0.8565,
-        direct: 0.4727,
-        shares: 0.09711,
         bonds: 0.2046,
-        loans: 0.06842,
         derivatives: 0.01369,
+        direct: 0.4727,
+        loans: 0.06842,
+        shares: 0.09711,
       },
       2025,
     ),
     earns: by.abroad.earns.of(
       {
         all: 0.01044,
-        direct: 0.003514,
-        shares: 0.00009807,
         bonds: 0.0007193,
+        direct: 0.003514,
         loans: 0.002652,
         reserves: 0.003455,
+        shares: 0.00009807,
       },
       2025,
     ),
     pays: by.abroad.pays.of(
-      { all: 0.04414, direct: 0.0255, bonds: 0.01471, loans: 0.003929 },
+      { all: 0.04414, bonds: 0.01471, direct: 0.0255, loans: 0.003929 },
       2025,
       {
         at: words(
           'IMF BOP, MEX, DB_T, ',
-          { all: '_T_F_D4P,', direct: 'D_F_D4P,', bonds: 'P_F3_D41,', loans: 'O_F_D4P,' },
+          { all: '_T_F_D4P,', bonds: 'P_F3_D41,', direct: 'D_F_D4P,', loans: 'O_F_D4P,' },
           ' US dollars, 2025',
         ),
       },
@@ -403,7 +403,7 @@ export const mexico = countryModel({
       at: 'naio_10_fcp_ii4; c_orig=MX; all c_dest but its own; ind_ava=J62_63+C26+C28; all ind_use; 2023',
     }),
     countryDebtAbroadIn: by.abroad.countryDebtAbroadIn.of(
-      { own: 0.2049, USD: 0.3929, EUR: 0.06134, other: 0.3409 },
+      { other: 0.3409, EUR: 0.06134, own: 0.2049, USD: 0.3929 },
       2025,
       {
         note: words(
@@ -413,7 +413,7 @@ export const mexico = countryModel({
       },
     ),
     stateDebtAbroadIn: by.abroad.stateDebtAbroadIn.of(
-      { USD: 0.8825, EUR: 0.104, other: 0.0135 },
+      { other: 0.0135, EUR: 0.104, USD: 0.8825 },
       2025,
     ),
     countryOwnsAbroadIn: estimatedBy(method.currencySharesFilled),
@@ -424,25 +424,33 @@ export const mexico = countryModel({
   links: {
     sellsTo: table.links.sellsTo.MEX,
     holdsStateBondsOf: joined(
-      by.links.holdsStateBondsOf.usTicHolders.of({ USA: 85_410_000_000 }, 2025, {
-        at: 'US Treasury TIC, table 3, column for_treas_pos, Mexico, 2025-12: 85409 million dollars',
-      }),
-      by.links.holdsStateBondsOf.imfHoldings.of({ BRA: 4_725_000_000 }, 2025, {
+      by.links.holdsStateBondsOf.imfHoldings.of({ other: 132_800_000 }, 2025),
+      by.links.holdsStateBondsOf.imfHoldingsMeasured.of({ BRA: 4_725_000_000 }, 2025, {
         at: 'IMF PIP (formerly CPIS), MEX on BRA, debt securities, issuer general government (S13), end of 2025',
         note: 'Bonds of the state of BRA held by residents of MEX, end of 2025, as MEX reports them.',
       }),
-      by.links.holdsStateBondsOf.imfHoldingsPairsFloor.of({ other: 132_800_000 }, 2025),
+      by.links.holdsStateBondsOf.usTicHolders.of({ USA: 85_410_000_000 }, 2025, {
+        at: 'US Treasury TIC, table 3, column for_treas_pos, Mexico, 2025-12: 85409 million dollars',
+      }),
     ),
     holdsBondsOf: joined(
-      by.links.holdsBondsOf.imfHoldings.of({ BRA: 4_740_000_000, USA: 18_820_000_000 }, 2025, {
-        note: 'Bonds of the state, banks and companies of {cell} held by residents of MEX as portfolio (stakes under 10%), end of 2025.',
-      }),
-      by.links.holdsBondsOf.imfHoldingsPairsFloor.of({ other: 2_804_000_000 }, 2025, {
+      by.links.holdsBondsOf.imfHoldings.of({ other: 2_804_000_000 }, 2025, {
         at: 'Sum of 224 smaller pairs of the same source',
         note: 'All partners each below 0.1% of the GDP of MEX, 224 of them, added up.',
       }),
+      by.links.holdsBondsOf.imfHoldingsMeasured.of(
+        { BRA: 4_740_000_000, USA: 18_820_000_000 },
+        2025,
+        {
+          note: 'Bonds of the state, banks and companies of {cell} held by residents of MEX as portfolio (stakes under 10%), end of 2025.',
+        },
+      ),
     ),
     holdsSharesOf: joined(
+      by.links.holdsSharesOf.imfHoldings.of({ other: 4_799_000_000 }, 2025, {
+        at: 'Sum of 223 smaller pairs of the same source',
+        note: 'All partners each below 0.1% of the GDP of MEX, 223 of them, added up.',
+      }),
       by.links.holdsSharesOf.imfHoldingsMeasured.of(
         { IRL: 39_250_000_000, LUX: 7_812_000_000, USA: 66_220_000_000 },
         2025,
@@ -454,13 +462,12 @@ export const mexico = countryModel({
           }),
         },
       ),
-      by.links.holdsSharesOf.imfHoldings.of({ other: 4_799_000_000 }, 2025, {
-        at: 'Sum of 223 smaller pairs of the same source',
-        note: 'All partners each below 0.1% of the GDP of MEX, 223 of them, added up.',
-      }),
     ),
     ownsCompaniesIn: joined(
-      by.links.ownsCompaniesIn.imfDip.of(
+      by.links.ownsCompaniesIn.imfDip.of({ other: 22_730_000_000 }, 2025, {
+        note: 'All pairs come to 304.6 billion dollars, and the total of direct investment abroad in the record by kind to 359.9 billion dollars (2025), a difference of -55.3 billion dollars. Two things make that total larger: it leaves in the loans that companies abroad gave to their owners here, which this table takes off, and some countries value companies there at market prices and here by the books, as the USA does.',
+      }),
+      by.links.ownsCompaniesIn.imfDipMeasured.of(
         {
           ARG: 6_197_000_000,
           BRA: 12_460_000_000,
@@ -483,21 +490,18 @@ export const mexico = countryModel({
           },
         },
       ),
-      by.links.ownsCompaniesIn.imfDipCompaniesOther.of({ other: 22_730_000_000 }, 2025, {
-        note: 'All pairs come to 304.6 billion dollars, and the total of direct investment abroad in the record by kind to 359.9 billion dollars (2025), a difference of -55.3 billion dollars. Two things make that total larger: it leaves in the loans that companies abroad gave to their owners here, which this table takes off, and some countries value companies there at market prices and here by the books, as the USA does.',
-      }),
     ),
     banksLendTo: joined(
+      by.links.banksLendTo.bisLbs.of({ other: 7_581_000_000 }, 2025, {
+        at: 'WS_LBS_D_PUB, 2025-Q4, stocks, claims, loans and deposits (G), reporting MX, all countries (5J) less the pairs shown',
+        note: 'All pairs come to 38.5 billion dollars. All loans and deposits abroad of the whole country, not only of banks, are 158.2 billion dollars in the record by kind (2025).',
+      }),
       by.links.banksLendTo.bisLbsMeasured.of({ BRA: 3_390_000_000, USA: 27_500_000_000 }, 2025, {
         at: words(
           'WS_LBS_D_PUB, 2025-Q4, stocks, claims, loans and deposits (G), all currencies, reporting MX, counterparty ',
           { BRA: 'BR,', USA: 'US,' },
           ' all sectors, cross-border',
         ),
-      }),
-      by.links.banksLendTo.bisLbs.of({ other: 7_581_000_000 }, 2025, {
-        at: 'WS_LBS_D_PUB, 2025-Q4, stocks, claims, loans and deposits (G), reporting MX, all countries (5J) less the pairs shown',
-        note: 'All pairs come to 38.5 billion dollars. All loans and deposits abroad of the whole country, not only of banks, are 158.2 billion dollars in the record by kind (2025).',
       }),
     ),
   },
@@ -623,7 +627,7 @@ export const mexico = countryModel({
   farms: {
     capitalPerWorker: estimatedBy(method.farmCapital),
     workers: by.farms.workers.of(
-      { employees: 0.4789, employers: 0.06848, alone: 0.3525, helping: 0.1002 },
+      { alone: 0.3525, employees: 0.4789, employers: 0.06848, helping: 0.1002 },
       2025,
       { at: 'EMP_TEMP_SEX_STE_ECO_NB, BA:463, ECO_AGGREGATE_AGR, 2025' },
     ),
@@ -763,11 +767,11 @@ export const mexico = countryModel({
     eatOutCheaply: estimatedBy(method.eatingOutCheapFill),
     holds: measured(
       share({
-        equity_listed: 0.1059,
-        business_unlisted: 0.01018,
-        housing: 0.6519,
-        deposits: 0.07567,
         bonds: 0.0001466,
+        business_unlisted: 0.01018,
+        deposits: 0.07567,
+        equity_listed: 0.1059,
+        housing: 0.6519,
         pensions: 0.1562,
       }),
       from.oecdHouseholdSheets.at(
@@ -798,8 +802,8 @@ export const mexico = countryModel({
     livesAs: by.households.livesAs.of(
       {
         alone: 0.04384,
-        couple: 0.08151,
         couple_children: 0.4552,
+        couple: 0.08151,
         parent_alone: 0.06843,
         wider: 0.351,
       },
@@ -809,8 +813,8 @@ export const mexico = countryModel({
           'GED_TWAP_HHT_NB, BA:463, ',
           {
             alone: 'HHT_AGGREGATE_O,',
-            couple: 'HHT_AGGREGATE_C,',
             couple_children: 'HHT_AGGREGATE_K,',
+            couple: 'HHT_AGGREGATE_C,',
             parent_alone: 'HHT_AGGREGATE_L,',
             wider: 'HHT_AGGREGATE_E,',
           },
@@ -820,19 +824,19 @@ export const mexico = countryModel({
     ),
     atWorkByHousehold: by.households.atWorkByHousehold.of(
       {
-        women: {
-          alone: 0.8461,
-          couple: 0.623,
-          couple_children: 0.4914,
-          parent_alone: 0.7739,
-          wider: 0.6172,
-        },
         men: {
           alone: 0.9216,
-          couple: 0.9458,
           couple_children: 0.9634,
+          couple: 0.9458,
           parent_alone: 0.9433,
           wider: 0.9034,
+        },
+        women: {
+          alone: 0.8461,
+          couple_children: 0.4914,
+          couple: 0.623,
+          parent_alone: 0.7739,
+          wider: 0.6172,
         },
       },
       2026,
@@ -840,16 +844,16 @@ export const mexico = countryModel({
         at: words(
           'GED_PEPR_SEX_HHT_CHL_RT, BA:463, ',
           {
-            'women.alone': 'SEX_F, HHT_AGGREGATE_O,',
             'men.alone': 'SEX_M, HHT_AGGREGATE_O,',
-            'women.couple': 'SEX_F, HHT_AGGREGATE_C,',
-            'men.couple': 'SEX_M, HHT_AGGREGATE_C,',
-            'women.couple_children': 'SEX_F, HHT_AGGREGATE_K,',
             'men.couple_children': 'SEX_M, HHT_AGGREGATE_K,',
-            'women.parent_alone': 'SEX_F, HHT_AGGREGATE_L,',
+            'men.couple': 'SEX_M, HHT_AGGREGATE_C,',
             'men.parent_alone': 'SEX_M, HHT_AGGREGATE_L,',
-            'women.wider': 'SEX_F, HHT_AGGREGATE_E,',
             'men.wider': 'SEX_M, HHT_AGGREGATE_E,',
+            'women.alone': 'SEX_F, HHT_AGGREGATE_O,',
+            'women.couple_children': 'SEX_F, HHT_AGGREGATE_K,',
+            'women.couple': 'SEX_F, HHT_AGGREGATE_C,',
+            'women.parent_alone': 'SEX_F, HHT_AGGREGATE_L,',
+            'women.wider': 'SEX_F, HHT_AGGREGATE_E,',
           },
           ' 2026',
         ),
@@ -862,7 +866,7 @@ export const mexico = countryModel({
 
   homes: {
     tenure: by.homes.tenure.oecdHm13.of(
-      { own_outright: 0.6181, own_mortgage: 0.07773, rent_market: 0.1499, other: 0.1543 },
+      { other: 0.1543, own_mortgage: 0.07773, own_outright: 0.6181, rent_market: 0.1499 },
       2022,
       {
         note: {

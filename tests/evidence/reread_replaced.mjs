@@ -1,7 +1,7 @@
 // Reread rows that compared our value with a World Bank figure that was later replaced (e.g. by the UN).
 // Such a row must not say "agrees" beside a different number: it becomes a second-source row with the real difference.
-import { readdirSync } from 'node:fs';
-import { readCsv, writeCsv } from './lib.mjs';
+import { readdirSync } from '../../scripts/data/lib/tables.mjs';
+import { readCsv, save, writeCsv } from './lib.mjs';
 
 const file = 'data/checks/economy_review.csv';
 const rows = readCsv(file);
@@ -61,3 +61,4 @@ writeCsv(
   rows,
 );
 process.stdout.write(changed + ' rows changed; countries: ' + JSON.stringify(seen) + '\n');
+await save();

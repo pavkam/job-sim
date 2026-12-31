@@ -32,7 +32,7 @@ export const samoa = countryModel({
     deathsOfWorkingAge: estimatedBy(method.workingAgeDeathsFromAdultMortality),
     suicides: by.population.suicides.of(12, 2021),
     beliefs: by.population.beliefs.of(
-      { christian: 0.942, unaffiliated: 0.002, other: 0.057 },
+      { other: 0.057, christian: 0.942, unaffiliated: 0.002 },
       2016,
       {
         at: 'The World Factbook, edition of January 2026, australia-oceania/ws, People and Society: Religions',
@@ -102,7 +102,7 @@ export const samoa = countryModel({
     ageWithoutCitizenship: estimatedBy(method.noncitizenAge),
     lowestPay: estimatedBy(method.minimumToMiddle),
     workplaces: by.work.workplaces.iloWorkplaceSize.of(
-      { small: 0.4549, middle: 0.2914, large: 0.2537 },
+      { large: 0.2537, middle: 0.2914, small: 0.4549 },
       2022,
       {
         at: 'EMP_TEMP_SEX_ECO_EST_NB, BA:1794, making, building, mines and power, and market services, 2022',
@@ -126,7 +126,7 @@ export const samoa = countryModel({
         method.detailSplitUs,
       ),
     ),
-    pay: estimatedBy(method.healthPayRelation, method.payByOccupationUsSpread),
+    pay: estimatedBy(method.payByOccupationUsSpread, method.healthPayRelation),
     byIsco: by.jobs.byIsco.of(
       { '1': 2706, '2': 6826, '3': 3424, '4': 2189, '5': 9978, '7': 7109, '8': 3383, '96': 19_780 },
       2025,
@@ -197,7 +197,7 @@ export const samoa = countryModel({
     trusted: estimatedBy(method.gapMedianPeers),
     assetsAbroad: by.state.assetsAbroad.of(0.005769, 2025),
     stateOwesTo: by.state.stateOwesTo.imfMfs.of(
-      { abroad: 0.8917, central_bank: 0, banks: 0, funds: 0.08431, others: 0.02399 },
+      { abroad: 0.8917, banks: 0, central_bank: 0, funds: 0.08431, others: 0.02399 },
       2025,
       {
         at: 'IMF MFS_CBS, MFS_ODC, MFS_OFC, WSM, 2025, claims on central (S1311MIXED) and on state and local government (S13M1), over WEO GGXWDG_NGDP x NGDP. Abroad: World Bank external debt statistics DT.DOD.DECT.CD.GG.AR.US over WEO debt, end of 2025',
@@ -215,19 +215,19 @@ export const samoa = countryModel({
   taxation: normalTaxation.adjusted({
     brings: by.taxation.brings.oecdTaxes.of(
       {
-        income: 0.0232705,
-        social: 0,
-        profit: 0.0259339,
-        consumption: 0.122553,
-        property: 0,
-        trade: 0.0202565,
         other: 0,
+        consumption: 0.122553,
+        income: 0.0232705,
+        profit: 0.0259339,
+        property: 0,
+        social: 0,
+        trade: 0.0202565,
       },
       2025,
       {
         at: words(
           'OECD Global Revenue Statistics (DF_RSGLOBAL), sector S1311, 2024, 22.01% of GDP; this kind is ',
-          { income: '12.1%', profit: '13.5%', consumption: '63.8%', trade: '10.5%', rest: '0.0%' },
+          { consumption: '63.8%', income: '12.1%', profit: '13.5%', trade: '10.5%', rest: '0.0%' },
           ' of the taxes, applied to tax_revenue',
         ),
       },
@@ -291,35 +291,35 @@ export const samoa = countryModel({
     sentHome: by.abroad.sentHome.of(0.2237, 2025),
     sentAway: by.abroad.sentAway.of(0.034825, 2025),
     exportsBilledIn: by.abroad.exportsBilledIn.of(
-      { USD: 0.3452, EUR: 0.003441, own: 0.5707, other: 0.08058 },
+      { other: 0.08058, EUR: 0.003441, own: 0.5707, USD: 0.3452 },
       2023,
     ),
     importsBilledIn: by.abroad.importsBilledIn.of(
-      { USD: 0.4168, EUR: 0.005468, own: 0.2217, other: 0.356 },
+      { other: 0.356, EUR: 0.005468, own: 0.2217, USD: 0.4168 },
       2023,
     ),
     soldAtWorldPrice: by.abroad.soldAtWorldPrice.of(
-      { fuel: 0.0443, metals: 0.0015, food: 0.0326 },
+      { food: 0.0326, fuel: 0.0443, metals: 0.0015 },
       2025,
     ),
     boughtAtWorldPrice: by.abroad.boughtAtWorldPrice.of(
-      { fuel: 0.1768, metals: 0.0045, food: 0.2589 },
+      { food: 0.2589, fuel: 0.1768, metals: 0.0045 },
       2025,
     ),
     countryOwnsAbroad: by.abroad.countryOwnsAbroad.imfIipKinds.of(
       {
         all: 0.6691,
-        direct: 0.01641,
-        shares: 0.06926,
         bonds: 0.01274,
+        derivatives: 0,
+        direct: 0.01641,
         loans: 0.1061,
         reserves: 0.4646,
-        derivatives: 0,
+        shares: 0.06926,
       },
       2025,
     ),
     countryOwesAbroad: by.abroad.countryOwesAbroad.of(
-      { all: 0.3664, direct: 0.05655, shares: 0, bonds: 0, loans: 0.3098, derivatives: 0 },
+      { all: 0.3664, bonds: 0, derivatives: 0, direct: 0.05655, loans: 0.3098, shares: 0 },
       2025,
     ),
     earns: by.abroad.earns.of(
@@ -342,7 +342,7 @@ export const samoa = countryModel({
     }),
     rateOfOtherBanks: estimatedBy(method.policyRateAbroad),
     stateDebtAbroadIn: by.abroad.stateDebtAbroadIn.of(
-      { USD: 0.3726, EUR: 0, other: 0.6274 },
+      { other: 0.6274, EUR: 0, USD: 0.3726 },
       2025,
       {
         note: words(
@@ -358,21 +358,21 @@ export const samoa = countryModel({
     countryOwnsAbroadIn: estimatedBy(method.currencySharesFilled),
     countryOwesAbroadIn: estimatedBy(method.currencySharesFilled),
     agreements: by.abroad.agreements.wtoRta.of(
-      { rta_1111: 2021, rta_582: 2003, rta_683: 2020, rta_759: 2018 },
+      { rta_582: 2003, rta_683: 2020, rta_759: 2018, rta_1111: 2021 },
       2026,
       {
         at: words(
           'Export of all agreements, sheet 1, RTA ID ',
-          { rta_1111: '1111,', rta_582: '582,', rta_683: '683,', rta_759: '759,' },
+          { rta_582: '582,', rta_683: '683,', rta_759: '759,', rta_1111: '1111,' },
           ' columns Current signatories, Type and Entry into Force',
         ),
         note: words(
           '',
           {
-            rta_1111: 'United Kingdom - Pacific States:',
             rta_582: 'Pacific Island Countries Trade Agreement (PICTA):',
             rta_683: 'Pacific Agreement on Closer Economic Relations Plus (PACER Plus):',
             rta_759: 'EU - Pacific States:',
+            rta_1111: 'United Kingdom - Pacific States:',
           },
           ' free trade in goods.',
         ),
@@ -383,15 +383,15 @@ export const samoa = countryModel({
   links: {
     sellsTo: by.links.sellsTo.of(
       {
-        NZL: 0.0065653,
-        USA: 0.0040221,
-        AUS: 0.0020783,
-        SGP: 0.0011337,
         ASM: 0.00095137,
+        AUS: 0.0020783,
         FJI: 0.00094824,
-        JPN: 0.000082399,
-        TON: 0.00003927,
         GBR: 1.3976e-8,
+        JPN: 0.000082399,
+        NZL: 0.0065653,
+        SGP: 0.0011337,
+        TON: 0.00003927,
+        USA: 0.0040221,
       },
       2025,
     ),
@@ -494,7 +494,7 @@ export const samoa = countryModel({
 
   farms: {
     workers: by.farms.workers.of(
-      { employees: 0.05144, employers: 0.0162, alone: 0.7896, helping: 0.1427 },
+      { alone: 0.7896, employees: 0.05144, employers: 0.0162, helping: 0.1427 },
       2022,
       {
         at: 'EMP_TEMP_SEX_STE_ECO_NB, BA:1794, ECO_AGGREGATE_AGR, 2022',
@@ -604,8 +604,8 @@ export const samoa = countryModel({
     livesAs: by.households.livesAs.of(
       {
         alone: 0.008014,
-        couple: 0.01591,
         couple_children: 0.2906,
+        couple: 0.01591,
         parent_alone: 0.01771,
         wider: 0.6678,
       },
@@ -615,8 +615,8 @@ export const samoa = countryModel({
           'GED_TWAP_HHT_NB, BA:1794, ',
           {
             alone: 'HHT_AGGREGATE_O,',
-            couple: 'HHT_AGGREGATE_C,',
             couple_children: 'HHT_AGGREGATE_K,',
+            couple: 'HHT_AGGREGATE_C,',
             parent_alone: 'HHT_AGGREGATE_L,',
             wider: 'HHT_AGGREGATE_E,',
           },
@@ -626,19 +626,19 @@ export const samoa = countryModel({
     ),
     atWorkByHousehold: by.households.atWorkByHousehold.of(
       {
-        women: {
-          alone: 0.3124,
-          couple: 0.5146,
-          couple_children: 0.4614,
-          parent_alone: 0.3006,
-          wider: 0.4582,
-        },
         men: {
           alone: 0.7625,
-          couple: 0.7523,
           couple_children: 0.8347,
+          couple: 0.7523,
           parent_alone: 0.7506,
           wider: 0.7584,
+        },
+        women: {
+          alone: 0.3124,
+          couple_children: 0.4614,
+          couple: 0.5146,
+          parent_alone: 0.3006,
+          wider: 0.4582,
         },
       },
       2017,
@@ -646,16 +646,16 @@ export const samoa = countryModel({
         at: words(
           'GED_PEPR_SEX_HHT_CHL_RT, BA:1794, ',
           {
-            'women.alone': 'SEX_F, HHT_AGGREGATE_O,',
             'men.alone': 'SEX_M, HHT_AGGREGATE_O,',
-            'women.couple': 'SEX_F, HHT_AGGREGATE_C,',
-            'men.couple': 'SEX_M, HHT_AGGREGATE_C,',
-            'women.couple_children': 'SEX_F, HHT_AGGREGATE_K,',
             'men.couple_children': 'SEX_M, HHT_AGGREGATE_K,',
-            'women.parent_alone': 'SEX_F, HHT_AGGREGATE_L,',
+            'men.couple': 'SEX_M, HHT_AGGREGATE_C,',
             'men.parent_alone': 'SEX_M, HHT_AGGREGATE_L,',
-            'women.wider': 'SEX_F, HHT_AGGREGATE_E,',
             'men.wider': 'SEX_M, HHT_AGGREGATE_E,',
+            'women.alone': 'SEX_F, HHT_AGGREGATE_O,',
+            'women.couple_children': 'SEX_F, HHT_AGGREGATE_K,',
+            'women.couple': 'SEX_F, HHT_AGGREGATE_C,',
+            'women.parent_alone': 'SEX_F, HHT_AGGREGATE_L,',
+            'women.wider': 'SEX_F, HHT_AGGREGATE_E,',
           },
           ' 2017',
         ),

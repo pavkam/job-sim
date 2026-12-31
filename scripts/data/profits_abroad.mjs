@@ -7,9 +7,10 @@
 // Writes data/facts/countries_profits_abroad.csv, data/checks/countries_profits_abroad.csv,
 // data/methods/countries_profits_abroad.csv, data/effects/profits_abroad.csv and data/sources/profits_abroad.csv.
 // RESUME=1 uses the saved downloads. Downloads are parsed, never executed.
-import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
-import { parseLine, quote, readTable } from './lib/csv.mjs';
+import { mkdirSync } from 'node:fs';
+import { parseLine, quote } from './lib/csv.mjs';
 import { curl } from './lib/download.mjs';
+import { existsSync, readFileSync, readTable, readdirSync, save, writeFileSync } from './lib/tables.mjs';
 
 const RAW = 'data/raw/banks';
 const READ = '2026-12-29';
@@ -218,3 +219,4 @@ const show = ['IRL', 'LUX', 'NLD', 'USA', 'DEU', 'CHN', 'IND', 'CHL', 'ZMB', 'CZ
 console.log('from all income ' + estimatedFromIncome.size + ': ' + [...estimatedFromIncome].join(' '));
 console.log('measured ' + measured.size + '; ' + show.join(', '));
 console.log(effects[0][0] + ' ' + effects[0][4] + ' (' + effects[0][5] + '..' + effects[0][6] + ') from ' + shares.length);
+await save();

@@ -30,7 +30,7 @@ export const marshallIslands = placeOnMap({
     }),
     deathsOfWorkingAge: estimatedBy(method.workingAgeDeathsFromAdultMortality),
     beliefs: by.population.beliefs.of(
-      { christian: 0.956, unaffiliated: 0.011, other: 0.033 },
+      { other: 0.033, christian: 0.956, unaffiliated: 0.011 },
       2021,
       {
         at: 'The World Factbook, edition of January 2026, australia-oceania/rm, People and Society: Religions',
@@ -38,7 +38,7 @@ export const marshallIslands = placeOnMap({
       },
     ),
     cameFrom: by.population.cameFrom.of(
-      { USA: 0.437, PHL: 0.1641, CHN: 0.0964, KIR: 0.0834, FSM: 0.0746, FJI: 0.0354 },
+      { CHN: 0.0964, FJI: 0.0354, FSM: 0.0746, KIR: 0.0834, PHL: 0.1641, USA: 0.437 },
       2024,
     ),
     netMigration: by.population.netMigration.of(-0.04514, 2024),
@@ -108,26 +108,26 @@ export const marshallIslands = placeOnMap({
   taxation: {
     brings: by.taxation.brings.oecdTaxes.of(
       {
-        income: 0.104953,
-        social: 0.135305,
-        profit: 0,
-        consumption: 0.0442847,
-        property: 0.000966067,
-        trade: 0.0412519,
         other: 0.00989031,
+        consumption: 0.0442847,
+        income: 0.104953,
+        profit: 0,
+        property: 0.000966067,
+        social: 0.135305,
+        trade: 0.0412519,
       },
       2025,
       {
         at: words(
           'OECD Global Revenue Statistics (DF_RSGLOBAL), sector S13, 2024, 30.49% of GDP; this kind is ',
           {
-            income: '31.2%',
-            social: '40.2%',
-            profit: '0.0%',
-            consumption: '13.2%',
-            property: '0.3%',
-            trade: '12.3%',
             other: '2.9%',
+            consumption: '13.2%',
+            income: '31.2%',
+            profit: '0.0%',
+            property: '0.3%',
+            social: '40.2%',
+            trade: '12.3%',
           },
           ' of the taxes, applied to tax_revenue',
         ),
@@ -169,12 +169,12 @@ export const marshallIslands = placeOnMap({
     sentHome: by.abroad.sentHome.of(0.234582, 2025),
     sentAway: by.abroad.sentAway.of(0.05935, 2025),
     countryOwnsAbroad: by.abroad.countryOwnsAbroad.imfIipKinds.of(
-      { all: 1.477, shares: 0.5123, loans: 0.9279, reserves: 0.03656 },
+      { all: 1.477, loans: 0.9279, reserves: 0.03656, shares: 0.5123 },
       2024,
       {
         at: words(
           'IMF IIP, MHL, A_P, ',
-          { all: 'IIP,', shares: 'P_F5_MV,', loans: 'O,', reserves: 'R,' },
+          { all: 'IIP,', loans: 'O,', reserves: 'R,', shares: 'P_F5_MV,' },
           ' US dollars, 2024',
         ),
       },
@@ -197,10 +197,10 @@ export const marshallIslands = placeOnMap({
         ' US dollars, 2024',
       ),
     }),
-    pays: by.abroad.pays.of({ all: 0.1748, shares: 0.1699, bonds: 0.004856 }, 2024, {
+    pays: by.abroad.pays.of({ all: 0.1748, bonds: 0.004856, shares: 0.1699 }, 2024, {
       at: words(
         'IMF BOP, MHL, DB_T, ',
-        { all: '_T_F_D4P,', shares: 'P_F5_D4S,', bonds: 'P_F3_D41,' },
+        { all: '_T_F_D4P,', bonds: 'P_F3_D41,', shares: 'P_F5_D4S,' },
         ' US dollars, 2024',
       ),
     }),
@@ -255,7 +255,7 @@ export const marshallIslands = placeOnMap({
     }),
     imports: by.economy.imports.unSnaMainAggregates.of(0.710829, 2024, {
       at: 'UNdata, National Accounts Estimates of Main Aggregates, GDP by type of expenditure, US dollars: share of GDP, year 2024',
-      note: note.imports3,
+      note: note.imports2,
     }),
     wearsOutWithoutHomes: estimatedBy(method.wearWithoutHomes),
     resourceRents: by.economy.resourceRents.of(0, 2021),
@@ -310,7 +310,7 @@ export const marshallIslands = placeOnMap({
   },
 
   farms: {
-    workers: by.farms.workers.of({ employees: 0.4884, alone: 0.5116 }, 2019, {
+    workers: by.farms.workers.of({ alone: 0.5116, employees: 0.4884 }, 2019, {
       at: 'EMP_TEMP_SEX_STE_ECO_NB, BB:14101, ECO_AGGREGATE_AGR, 2019',
       note: 'Employers are not told apart and stand among those on their own. 2% had no clear status and are spread like the rest. The newer survey of 2021 has too many people without a clear status, or is of another kind',
     }),
@@ -402,8 +402,8 @@ export const marshallIslands = placeOnMap({
     livesAs: by.households.livesAs.of(
       {
         alone: 0.02749,
-        couple: 0.03423,
         couple_children: 0.1993,
+        couple: 0.03423,
         parent_alone: 0.01319,
         wider: 0.7258,
       },
@@ -413,8 +413,8 @@ export const marshallIslands = placeOnMap({
           'GED_TWAP_HHT_NB, AA:1406, ',
           {
             alone: 'HHT_AGGREGATE_O,',
-            couple: 'HHT_AGGREGATE_C,',
             couple_children: 'HHT_AGGREGATE_K,',
+            couple: 'HHT_AGGREGATE_C,',
             parent_alone: 'HHT_AGGREGATE_L,',
             wider: 'HHT_AGGREGATE_E,',
           },
@@ -424,19 +424,19 @@ export const marshallIslands = placeOnMap({
     ),
     atWorkByHousehold: by.households.atWorkByHousehold.of(
       {
-        women: {
-          alone: 0.8539,
-          couple: 0.4893,
-          couple_children: 0.4484,
-          parent_alone: 0.6552,
-          wider: 0.435,
-        },
         men: {
           alone: 0.805,
-          couple: 0.8384,
           couple_children: 0.8567,
+          couple: 0.8384,
           parent_alone: 0.8548,
           wider: 0.7238,
+        },
+        women: {
+          alone: 0.8539,
+          couple_children: 0.4484,
+          couple: 0.4893,
+          parent_alone: 0.6552,
+          wider: 0.435,
         },
       },
       2021,
@@ -444,16 +444,16 @@ export const marshallIslands = placeOnMap({
         at: words(
           'GED_PEPR_SEX_HHT_CHL_RT, AA:1406, ',
           {
-            'women.alone': 'SEX_F, HHT_AGGREGATE_O,',
             'men.alone': 'SEX_M, HHT_AGGREGATE_O,',
-            'women.couple': 'SEX_F, HHT_AGGREGATE_C,',
-            'men.couple': 'SEX_M, HHT_AGGREGATE_C,',
-            'women.couple_children': 'SEX_F, HHT_AGGREGATE_K,',
             'men.couple_children': 'SEX_M, HHT_AGGREGATE_K,',
-            'women.parent_alone': 'SEX_F, HHT_AGGREGATE_L,',
+            'men.couple': 'SEX_M, HHT_AGGREGATE_C,',
             'men.parent_alone': 'SEX_M, HHT_AGGREGATE_L,',
-            'women.wider': 'SEX_F, HHT_AGGREGATE_E,',
             'men.wider': 'SEX_M, HHT_AGGREGATE_E,',
+            'women.alone': 'SEX_F, HHT_AGGREGATE_O,',
+            'women.couple_children': 'SEX_F, HHT_AGGREGATE_K,',
+            'women.couple': 'SEX_F, HHT_AGGREGATE_C,',
+            'women.parent_alone': 'SEX_F, HHT_AGGREGATE_L,',
+            'women.wider': 'SEX_F, HHT_AGGREGATE_E,',
           },
           ' 2021',
         ),

@@ -31,7 +31,7 @@ export const slovenia = countryModel({
     deathsOfWorkingAge: estimatedBy(method.workingAgeDeathsFromAdultMortality),
     suicides: by.population.suicides.of(18.85, 2021),
     beliefs: by.population.beliefs.of(
-      { christian: 0.74, muslim: 0.03, unaffiliated: 0.18, other: 0.05 },
+      { other: 0.05, christian: 0.74, muslim: 0.03, unaffiliated: 0.18 },
       2019,
       {
         at: 'The World Factbook, edition of January 2026, europe/si, People and Society: Religions',
@@ -104,7 +104,7 @@ export const slovenia = countryModel({
     lowestPay: by.work.lowestPay.oecdMinimumWage.of(0.585, 2025),
     agreementsCover: by.work.agreementsCover.oecdAgreements.of(0.656, 2025),
     workplaces: by.work.workplaces.eurostatCompanySize.of(
-      { small: 0.3705, middle: 0.1854, large: 0.4441 },
+      { large: 0.4441, middle: 0.1854, small: 0.3705 },
       2024,
       { at: 'sbs_sc_ovw, EMP_NR, B-S_X_O_S94, SI, 2024' },
     ),
@@ -247,7 +247,7 @@ export const slovenia = countryModel({
       note: 'End of 2025. loans and deposits 6.5, bonds 0.9, shares 0.6 billion dollars. A fund that the country counts outside the state is not in it, nor are the reserves of the central bank.',
     }),
     stateOwesTo: by.state.stateOwesTo.eurostatGov10ddGgd.of(
-      { abroad: 0.5717, central_bank: 0.283, banks: 0.1064, funds: 0.02292, others: 0.01591 },
+      { abroad: 0.5717, banks: 0.1064, central_bank: 0.283, funds: 0.02292, others: 0.01591 },
       2025,
       {
         at: 'gov_10dd_ggd, GD, S13, TOTAL, MIO_NAC, SI, 2025, sector2 S2, S121, S122_S123, S124-S129 over S1_S2',
@@ -255,51 +255,51 @@ export const slovenia = countryModel({
     ),
     invests: by.state.invests.oecdGovernmentAccounts.of(0.05478, 2025),
     stateOwesIn: by.state.stateOwesIn.eurostatDebtCurrency.of(
-      { EUR: 0.99936, other: 0.00064 },
+      { other: 0.00064, EUR: 0.99936 },
       2025,
       {
         at: 'gov_10dd_dcur, S13, GD, SI, 2025, currency of issue NAC, FOR, EUR, USD',
         note: {
-          EUR: '',
           other: 'Dollars are in here too: the country does not report them apart.',
+          EUR: '',
         },
       },
     ),
     budgetRule: by.state.budgetRule.euProtocol12.of({ number: 1 }, 2026),
     ruleLimits: joined(
-      by.state.ruleLimits.euProtocol12.of({ union: { debt: 0.6, deficit: 0.03 } }, 2026),
       by.state.ruleLimits.eu20241263.of(
-        { union: { debt_fall: 0.005, debt_fall_high: 0.01 } },
+        { union: { debt_fall_high: 0.01, debt_fall: 0.005 } },
         2026,
       ),
+      by.state.ruleLimits.euProtocol12.of({ union: { debt: 0.6, deficit: 0.03 } }, 2026),
       by.state.ruleLimits.eu20241264.of({ union: { deficit_cut: 0.005 } }, 2026),
     ),
-    ruleYears: by.state.ruleYears.of({ union: { plan: 4, plan_longest: 7 } }, 2026),
+    ruleYears: by.state.ruleYears.of({ union: { plan_longest: 7, plan: 4 } }, 2026),
   },
 
   taxation: normalTaxation.adjusted({
     brings: by.taxation.brings.oecdTaxes.of(
       {
-        income: 0.0543261,
-        social: 0.172368,
-        profit: 0.0272356,
-        consumption: 0.128454,
-        property: 0.00726256,
-        trade: 0.00139632,
         other: 0.000534093,
+        consumption: 0.128454,
+        income: 0.0543261,
+        profit: 0.0272356,
+        property: 0.00726256,
+        social: 0.172368,
+        trade: 0.00139632,
       },
       2025,
       {
         at: words(
           'OECD Global Revenue Statistics (DF_RSGLOBAL), sector S13, 2024, 38.28% of GDP; this kind is ',
           {
-            income: '13.9%',
-            social: '44.0%',
-            profit: '7.0%',
-            consumption: '32.8%',
-            property: '1.9%',
-            trade: '0.4%',
             other: '0.1%',
+            consumption: '32.8%',
+            income: '13.9%',
+            profit: '7.0%',
+            property: '1.9%',
+            social: '44.0%',
+            trade: '0.4%',
           },
           ' of the taxes, applied to tax_revenue',
         ),
@@ -388,59 +388,59 @@ export const slovenia = countryModel({
     sentHome: by.abroad.sentHome.of(0.0135254, 2025),
     sentAway: by.abroad.sentAway.of(0.00737935, 2025),
     exportsBilledIn: by.abroad.exportsBilledIn.of(
-      { USD: 0.02138, EUR: 0.9605, other: 0.01809 },
+      { other: 0.01809, EUR: 0.9605, USD: 0.02138 },
       2023,
       { note: note.exportsBilledIn2 },
     ),
     importsBilledIn: by.abroad.importsBilledIn.of(
-      { USD: 0.08226, EUR: 0.882, other: 0.03577 },
+      { other: 0.03577, EUR: 0.882, USD: 0.08226 },
       2023,
       { note: note.importsBilledIn3 },
     ),
     soldAtWorldPrice: by.abroad.soldAtWorldPrice.of(
-      { fuel: 0.0461, metals: 0.0296, food: 0.0372 },
+      { food: 0.0372, fuel: 0.0461, metals: 0.0296 },
       2025,
     ),
     boughtAtWorldPrice: by.abroad.boughtAtWorldPrice.of(
-      { fuel: 0.0747, metals: 0.0344, food: 0.0579 },
+      { food: 0.0579, fuel: 0.0747, metals: 0.0344 },
       2025,
     ),
     countryOwnsAbroad: by.abroad.countryOwnsAbroad.imfIipKinds.of(
       {
         all: 1.451,
-        direct: 0.2431,
-        shares: 0.1813,
         bonds: 0.3723,
+        derivatives: 0.02933,
+        direct: 0.2431,
         loans: 0.5811,
         reserves: 0.04413,
-        derivatives: 0.02933,
+        shares: 0.1813,
       },
       2025,
     ),
     countryOwesAbroad: by.abroad.countryOwesAbroad.of(
       {
         all: 1.322,
-        direct: 0.4291,
-        shares: 0.07129,
         bonds: 0.3225,
-        loans: 0.4894,
         derivatives: 0.009399,
+        direct: 0.4291,
+        loans: 0.4894,
+        shares: 0.07129,
       },
       2025,
     ),
     earns: by.abroad.earns.of(
       {
         all: 0.02963,
-        direct: 0.01017,
-        shares: 0.002074,
         bonds: 0.007679,
+        direct: 0.01017,
         loans: 0.008849,
         reserves: 0.0008544,
+        shares: 0.002074,
       },
       2025,
     ),
     pays: by.abroad.pays.of(
-      { all: 0.04482, direct: 0.02744, shares: 0.003692, bonds: 0.005614, loans: 0.008075 },
+      { all: 0.04482, bonds: 0.005614, direct: 0.02744, loans: 0.008075, shares: 0.003692 },
       2025,
     ),
     rateOfOtherBanks: estimatedBy(method.policyRateAbroad),
@@ -590,7 +590,7 @@ export const slovenia = countryModel({
   farms: {
     capitalPerWorker: estimatedBy(method.farmCapital),
     workers: by.farms.workers.of(
-      { employees: 0.1698, employers: 0.0397, alone: 0.3557, helping: 0.4348 },
+      { alone: 0.3557, employees: 0.1698, employers: 0.0397, helping: 0.4348 },
       2025,
       { at: 'EMP_TEMP_SEX_STE_ECO_NB, BA:446, ECO_AGGREGATE_AGR, 2025' },
     ),
@@ -692,11 +692,11 @@ export const slovenia = countryModel({
     eatOutCheaply: estimatedBy(method.eatingOutCheapFill),
     holds: by.households.holds.of(
       {
-        equity_listed: 0.036654,
-        business_unlisted: 0.088779,
-        housing: 0.67425,
-        deposits: 0.16012,
         bonds: 0.0028456,
+        business_unlisted: 0.088779,
+        deposits: 0.16012,
+        equity_listed: 0.036654,
+        housing: 0.67425,
         pensions: 0.037357,
       },
       2024,
@@ -717,8 +717,8 @@ export const slovenia = countryModel({
     livesAs: by.households.livesAs.of(
       {
         alone: 0.1365,
-        couple: 0.1014,
         couple_children: 0.5177,
+        couple: 0.1014,
         parent_alone: 0.01935,
         wider: 0.2251,
       },
@@ -728,8 +728,8 @@ export const slovenia = countryModel({
           'GED_TWAP_HHT_NB, BA:446, ',
           {
             alone: 'HHT_AGGREGATE_O,',
-            couple: 'HHT_AGGREGATE_C,',
             couple_children: 'HHT_AGGREGATE_K,',
+            couple: 'HHT_AGGREGATE_C,',
             parent_alone: 'HHT_AGGREGATE_L,',
             wider: 'HHT_AGGREGATE_E,',
           },
@@ -739,19 +739,19 @@ export const slovenia = countryModel({
     ),
     atWorkByHousehold: by.households.atWorkByHousehold.of(
       {
-        women: {
-          alone: 0.9,
-          couple: 0.8695,
-          couple_children: 0.8984,
-          parent_alone: 0.8815,
-          wider: 0.8566,
-        },
         men: {
           alone: 0.8977,
-          couple: 0.9448,
           couple_children: 0.9649,
+          couple: 0.9448,
           parent_alone: 0.9276,
           wider: 0.8983,
+        },
+        women: {
+          alone: 0.9,
+          couple_children: 0.8984,
+          couple: 0.8695,
+          parent_alone: 0.8815,
+          wider: 0.8566,
         },
       },
       2024,
@@ -759,16 +759,16 @@ export const slovenia = countryModel({
         at: words(
           'GED_PEPR_SEX_HHT_CHL_RT, BA:446, ',
           {
-            'women.alone': 'SEX_F, HHT_AGGREGATE_O,',
             'men.alone': 'SEX_M, HHT_AGGREGATE_O,',
-            'women.couple': 'SEX_F, HHT_AGGREGATE_C,',
-            'men.couple': 'SEX_M, HHT_AGGREGATE_C,',
-            'women.couple_children': 'SEX_F, HHT_AGGREGATE_K,',
             'men.couple_children': 'SEX_M, HHT_AGGREGATE_K,',
-            'women.parent_alone': 'SEX_F, HHT_AGGREGATE_L,',
+            'men.couple': 'SEX_M, HHT_AGGREGATE_C,',
             'men.parent_alone': 'SEX_M, HHT_AGGREGATE_L,',
-            'women.wider': 'SEX_F, HHT_AGGREGATE_E,',
             'men.wider': 'SEX_M, HHT_AGGREGATE_E,',
+            'women.alone': 'SEX_F, HHT_AGGREGATE_O,',
+            'women.couple_children': 'SEX_F, HHT_AGGREGATE_K,',
+            'women.couple': 'SEX_F, HHT_AGGREGATE_C,',
+            'women.parent_alone': 'SEX_F, HHT_AGGREGATE_L,',
+            'women.wider': 'SEX_F, HHT_AGGREGATE_E,',
           },
           ' 2024',
         ),
@@ -782,11 +782,11 @@ export const slovenia = countryModel({
   homes: {
     tenure: by.homes.tenure.oecdHm13.of(
       {
-        own_outright: 0.6123,
+        other: 0.1538,
         own_mortgage: 0.1267,
+        own_outright: 0.6123,
         rent_market: 0.07159,
         rent_reduced: 0.03559,
-        other: 0.1538,
       },
       2024,
     ),

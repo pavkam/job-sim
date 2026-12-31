@@ -33,7 +33,7 @@ export const macao = countryModel({
     deathsOfWorkingAge: estimatedBy(method.workingAgeDeathsFromAdultMortality),
     suicides: estimatedBy(method.gapMedianPeers),
     beliefs: by.population.beliefs.of(
-      { christian: 0.072, unaffiliated: 0.154, buddhist: 0.173, other: 0.601 },
+      { other: 0.601, buddhist: 0.173, christian: 0.072, unaffiliated: 0.154 },
       2020,
       {
         at: 'The World Factbook, edition of January 2026, east-n-southeast-asia/mc, People and Society: Religions',
@@ -41,7 +41,7 @@ export const macao = countryModel({
       },
     ),
     cameFrom: by.population.cameFrom.of(
-      { CHN: 0.7449, PHL: 0.0748, HKG: 0.0558, PRT: 0.0052, THA: 0.004 },
+      { CHN: 0.7449, HKG: 0.0558, PHL: 0.0748, PRT: 0.0052, THA: 0.004 },
       2024,
     ),
     netMigration: by.population.netMigration.of(0.01168, 2024),
@@ -122,11 +122,11 @@ export const macao = countryModel({
       }),
       estimatedBy(
         method.occupationSplitCluster,
-        method.detailPublishedNurses,
         method.detailSplitUs,
+        method.detailPublishedNurses,
       ),
     ),
-    pay: estimatedBy(method.healthPayRelation, method.payByOccupationUsSpread),
+    pay: estimatedBy(method.payByOccupationUsSpread, method.healthPayRelation),
     byIsco: by.jobs.byIsco.of(
       {
         '1': 47_275,
@@ -199,26 +199,26 @@ export const macao = countryModel({
   taxation: normalTaxation.adjusted({
     brings: by.taxation.brings.imfWorld.of(
       {
-        income: 0.00732864,
-        social: 0.00096758,
-        profit: 0.0202325,
-        consumption: 0.234303,
-        property: 0.00329398,
-        trade: 0,
         other: 0.00139301,
+        consumption: 0.234303,
+        income: 0.00732864,
+        profit: 0.0202325,
+        property: 0.00329398,
+        social: 0.00096758,
+        trade: 0,
       },
       2025,
       {
         at: words(
           'IMF WoRLD, sector S13, 2024: taxes G11 + social security contributions G121, 26.02% of GDP; this kind is ',
           {
-            income: '2.7%',
-            social: '0.4%',
-            profit: '7.6%',
-            consumption: '87.6%',
-            property: '1.2%',
-            trade: '0.0%',
             other: '0.5%',
+            consumption: '87.6%',
+            income: '2.7%',
+            profit: '7.6%',
+            property: '1.2%',
+            social: '0.4%',
+            trade: '0.0%',
           },
           ' of the taxes, applied to tax_revenue',
         ),
@@ -288,39 +288,39 @@ export const macao = countryModel({
     sentHome: by.abroad.sentHome.of(0.00336598, 2025),
     sentAway: by.abroad.sentAway.of(0.0493639, 2025),
     exportsBilledIn: by.abroad.exportsBilledIn.of(
-      { USD: 0.2712, EUR: 0.00569, own: 0.3755, other: 0.3476 },
+      { other: 0.3476, EUR: 0.00569, own: 0.3755, USD: 0.2712 },
       2023,
       { note: note.exportsBilledIn5 },
     ),
     importsBilledIn: by.abroad.importsBilledIn.of(
-      { USD: 0.1508, EUR: 0.04552, own: 0.2896, other: 0.514 },
+      { other: 0.514, EUR: 0.04552, own: 0.2896, USD: 0.1508 },
       2023,
       { note: note.importsBilledIn5 },
     ),
     soldAtWorldPrice: by.abroad.soldAtWorldPrice.of(
-      { fuel: 0, metals: 0.0135, food: 0.0108 },
+      { food: 0.0108, fuel: 0, metals: 0.0135 },
       2023,
       {
         at: words(
           'World Bank ',
-          { fuel: 'TX.VAL.FUEL.ZS.UN', metals: 'TX.VAL.MMTL.ZS.UN', food: 'TX.VAL.FOOD.ZS.UN' },
+          { food: 'TX.VAL.FOOD.ZS.UN', fuel: 'TX.VAL.FUEL.ZS.UN', metals: 'TX.VAL.MMTL.ZS.UN' },
           ' x TX.VAL.MRCH.CD.WT / BX.GSR.GNFS.CD, mean of 2020, 2022, 2023',
         ),
       },
     ),
     boughtAtWorldPrice: by.abroad.boughtAtWorldPrice.of(
-      { fuel: 0.0285, metals: 0.0018, food: 0.1225 },
+      { food: 0.1225, fuel: 0.0285, metals: 0.0018 },
       2025,
     ),
     countryOwnsAbroad: by.abroad.countryOwnsAbroad.wbReserves.of({ reserves: 0.5933 }, 2025),
     earns: by.abroad.earns.of(
       {
         all: 0.242,
-        direct: -0.001109,
-        shares: 0.0145,
         bonds: 0.074,
+        direct: -0.001109,
         loans: 0.1337,
         reserves: 0.02091,
+        shares: 0.0145,
       },
       2025,
       {
@@ -331,19 +331,19 @@ export const macao = countryModel({
       },
     ),
     pays: by.abroad.pays.of(
-      { all: 0.1965, direct: 0.09862, shares: 0.001151, bonds: 0.01708, loans: 0.07967 },
+      { all: 0.1965, bonds: 0.01708, direct: 0.09862, loans: 0.07967, shares: 0.001151 },
       2025,
     ),
     rateOfOtherBanks: estimatedBy(method.policyRateAbroad),
-    agreements: by.abroad.agreements.wtoRta.of({ rta_1029: 2017, rta_56: 2003 }, 2026, {
+    agreements: by.abroad.agreements.wtoRta.of({ rta_56: 2003, rta_1029: 2017 }, 2026, {
       at: words(
         'Export of all agreements, sheet 1, RTA ID ',
-        { rta_1029: '1029,', rta_56: '56,' },
+        { rta_56: '56,', rta_1029: '1029,' },
         ' columns Current signatories, Type and Entry into Force',
       ),
       note: words(
         '',
-        { rta_1029: 'Hong Kong, China', rta_56: 'China' },
+        { rta_56: 'China', rta_1029: 'Hong Kong, China' },
         ' - Macao, China: free trade in goods.',
       ),
     }),
@@ -354,7 +354,8 @@ export const macao = countryModel({
     holdsBondsOf: table.links.holdsBondsOf.MAC,
     holdsSharesOf: table.links.holdsSharesOf.MAC,
     ownsCompaniesIn: joined(
-      by.links.ownsCompaniesIn.imfDip.of(
+      by.links.ownsCompaniesIn.imfDip.of({ other: 2_650_000_000 }, 2025),
+      by.links.ownsCompaniesIn.imfDipMeasured.of(
         {
           CHN: 9_804_000_000,
           HKG: 865_900_000,
@@ -372,7 +373,6 @@ export const macao = countryModel({
           }),
         },
       ),
-      by.links.ownsCompaniesIn.imfDipCompaniesOther.of({ other: 2_650_000_000 }, 2025),
     ),
     banksLendTo: table.links.banksLendTo.MAC,
   },

@@ -8,7 +8,7 @@ import { SOCIETY_EVIDENCE } from './series/society';
 import { STATE_EVIDENCE } from './series/state';
 import { WORK_EVIDENCE } from './series/work';
 
-/** Income levels as data/effects writes them, by the first words of the World Bank's names. */
+/** Income levels as model/effects writes them, by the first words of the World Bank's names. */
 const LEVELS: readonly (readonly [code: string, start: string])[] = [
   ['HIC', 'high'],
   ['UMC', 'upper'],
@@ -28,7 +28,7 @@ export const EVIDENCE_ONLY: readonly string[] = [
 ];
 
 export interface Effects {
-  /** The strength of an effect here. Throws when data/effects doesn't have it. */
+  /** The strength of an effect here. Throws when model/effects doesn't have it. */
   of(id: string): number;
   /** The same with its low and high. */
   range(id: string): { readonly low: number; readonly default: number; readonly high: number };
@@ -36,7 +36,7 @@ export interface Effects {
   ofBand(id: string, band: string): number;
   /** Undefined when nobody has evidence for it. The link is then left out. */
   maybe(id: string): number | undefined;
-  /** After how many months the effect has its full strength, as data/effects says. Throws when it doesn't have the effect. */
+  /** After how many months the effect has its full strength, as model/effects says. Throws when it doesn't have the effect. */
   lag(id: string): number;
 }
 
@@ -111,16 +111,16 @@ export function effectRows(
 
 export function readEffects(records: readonly PackedEffect[], country: Country): Effects {
   const known = new Set(records.map(({ id }) => id));
-  /** Undefined only where data/effects has the effect but not for this country. An id that no row has is a mistake. */
+  /** Undefined only where model/effects has the effect but not for this country. An id that no row has is a mistake. */
   const maybe = (id: string): number | undefined => {
     if (!known.has(id)) {
-      throw new Error(`No row of data/effects has the effect ${id}: a wrong id?`);
+      throw new Error(`No row of model/effects has the effect ${id}: a wrong id?`);
     }
     return chooseEffect(records, id, country)?.default;
   };
   const need = <T>(value: T | undefined, id: string): T => {
     if (value === undefined) {
-      throw new Error(`The model needs the effect ${id}, and data/effects doesn't have it`);
+      throw new Error(`The model needs the effect ${id}, and model/effects doesn't have it`);
     }
     return value;
   };

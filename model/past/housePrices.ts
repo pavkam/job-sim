@@ -57,6 +57,15 @@ export const numbers: readonly Then[] = [
   ...past(
     'measured',
     from.oecdHpi,
+    'OECD DF_RHPI_TARGET: RHPI, unit IX ({year} = 100), annual, vintage/dwellings _T MULTI_F',
+    {
+      note: 'House price index in current prices (not corrected for inflation); dwellings covered:  t multi_f, the series this country publishes. Only one publisher series was read',
+      unit: 'index',
+    },
+  ).of({ GRC: { 2015: 100 } }),
+  ...past(
+    'measured',
+    from.oecdHpi,
     'OECD DF_RHPI_TARGET: RHPI, unit IX (2015 = 100), annual, vintage/dwellings EXISTING SINGLE_F',
     {
       note: 'House price index in current prices (not corrected for inflation); dwellings covered: existing single f, the series this country publishes. Only one publisher series was read',
@@ -73,15 +82,6 @@ export const numbers: readonly Then[] = [
       2013: 90.634,
     },
   }),
-  ...past(
-    'measured',
-    from.oecdHpi,
-    'OECD DF_RHPI_TARGET: RHPI, unit IX ({year} = 100), annual, vintage/dwellings _T MULTI_F',
-    {
-      note: 'House price index in current prices (not corrected for inflation); dwellings covered:  t multi_f, the series this country publishes. Only one publisher series was read',
-      unit: 'index',
-    },
-  ).of({ GRC: { 2015: 100 } }),
 ];
 export const checks: readonly Check[] = [
   check(

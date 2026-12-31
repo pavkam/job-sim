@@ -3,9 +3,10 @@
 // so the balance before interest. Only states with an advanced economy, as few others have the structural balance.
 // Left out: 2020 to 2022, when aid for the pandemic ended by itself, and rises that only undo a fall of the year before.
 // RESUME=1 uses the saved download. Downloads are parsed, never executed.
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { mkdirSync } from 'node:fs';
 import { toCsv } from './lib/csv.mjs';
 import { curl } from './lib/download.mjs';
+import { existsSync, readFileSync, save, writeFileSync } from './lib/tables.mjs';
 
 const RAW = 'data/raw/fiscal';
 const READ = '2026-12-30';
@@ -75,3 +76,4 @@ writeFileSync('data/sources/fiscal_saving.csv', toCsv(['source_id', 'title', 'pu
 for (const e of effects) {
   console.log(e.effect_id, e.low, e.default, e.high, e.lag_months, e.locator);
 }
+await save();

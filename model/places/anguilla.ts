@@ -19,7 +19,7 @@ export const anguilla = placeOnMap({
       note: 'At the age of 46.5, if people of each age go on dying as often as now',
     }),
     beliefs: by.population.beliefs.of(
-      { christian: 0.92, unaffiliated: 0.045, other: 0.035 },
+      { other: 0.035, christian: 0.92, unaffiliated: 0.045 },
       2011,
       {
         at: 'The World Factbook, edition of January 2026, central-america-n-caribbean/av, People and Society: Religions',
@@ -28,15 +28,15 @@ export const anguilla = placeOnMap({
     ),
     cameFrom: by.population.cameFrom.of(
       {
-        KNA: 0.1648,
-        DOM: 0.119,
-        JAM: 0.0845,
-        USA: 0.0828,
-        GBR: 0.076,
-        VIR: 0.0738,
-        GUY: 0.0694,
-        MSR: 0.0519,
         CAN: 0.0101,
+        DOM: 0.119,
+        GBR: 0.076,
+        GUY: 0.0694,
+        JAM: 0.0845,
+        KNA: 0.1648,
+        MSR: 0.0519,
+        USA: 0.0828,
+        VIR: 0.0738,
       },
       2024,
     ),

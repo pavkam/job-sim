@@ -89,26 +89,25 @@ The engine is plain TypeScript, runs in a Web Worker and gives the same result e
 
 ## The data
 
-About 170,000 numbers from the ILO, World Bank, OECD, IMF, Eurostat, the UN and others, in plain CSV files in `data/`: `facts` (one number a row), `sources`, `methods` (how estimates were made), `checks` (the second look at each number) and `effects` (how strongly one thing pulls on another, with the studies).
+About 320,000 numbers from the ILO, World Bank, OECD, IMF, Eurostat, the UN and others, as code in `model/`: one file for each country, and beside them the sources, the methods (how estimates were made), the checks (the second look at each number) and the effects (how strongly one thing pulls on another, with the studies). A number without a source doesn't compile. [How it is laid out](docs/engine/countries.md#countries-as-code).
 
 **The data was collected and checked by AI agents, not by economists.** Of about 322,000 numbers, about 188,000 were checked by an agent that hadn't entered them, some of them only by total or range. The other 134,000, most of them estimates, still wait for that check, and the app says so at each one. For 822 numbers another source differs and we found no reason. The app shows both. If you find a mistake, please [tell us](https://github.com/pavkam/job-sim/issues/new/choose).
 
 **Refresh it**
 
-1. The scripts in `scripts/data/` read the publishers' sites and write the CSV files. Each says at its top what it reads and how to run it. They need internet.
-2. `node scripts/world/convert.mjs --anew all` writes them as typed objects into `model/`, which the app is built from.
-3. `npm run data` checks every record of `model/` and writes what the app loads (`public/data`) and a database for your own questions (`data/build/job-shock.sqlite`). A record without a source stops it, and the files from before stay.
-4. `npm start` shows the result.
+1. The scripts in `scripts/data/` read the publishers' sites and put the numbers into `model/`. Each says at its top what it reads and how to run it. They need internet. What a person wrote beside a number stays, and where both changed the same line the script stops and shows it.
+2. `npm run data` checks every record and writes what the app loads (`public/data`) and a database for your own questions (`data/build/job-shock.sqlite`). A record without a source stops it, and the files from before stay.
+3. `npm start` shows the result.
 
-**Add or change a country's facts**
+**Change a country's facts**
 
-1. Find the row in `data/facts`, for example with `grep "^KEN,gdp," data/facts/*.csv`. Each fact may be there only once, so change that row. If there is none, add one to a file of the same topic: country (ISO code of three letters), indicator, kind, value, unit, year, source and the exact place in it.
-2. Say how good it is: `measured` (published for that country), `modelled` (the publisher's own estimate) or `estimated` (ours). An estimate also names its method from `data/methods`, and the app marks it wherever it stands.
-3. A new source gets a row in `data/sources`: title, publisher, address, the day you read it and its licence.
-4. Look a second time, best in another source, and write what you found in `data/checks`, also when there is no second source.
-5. `node scripts/world/convert.mjs --anew all` writes your change into `model/`. Then `npm run data` names every record in which something is missing or doesn't fit. All columns are listed in `AGENTS.md`, under *File formats*.
+1. Open its file, such as `model/countries/kenya.ts`. It says from top to bottom who lives there, what they earn, what the state does and what it owes. Large tables, such as the pay of every occupation, stand in `model/tables/`, one file for each, with a line for each country.
+2. Change the number and its year. If it comes from another source than the list says, name that: `measured(share(0.31), from.worldBank.at('…', 2025))`. `measured` is published for that country, `modelled` is the publisher's own estimate and `estimated` is ours and names its method. The app marks an estimate wherever it stands.
+3. A new source goes into `model/sources.ts`: title, publisher, address, the day you read it and its licence.
+4. Look a second time, best in another source, and write what you found in `model/checks/`, also when there is no second source.
+5. `npx tsc -b` says where a number lacks its source, its unit or its method. `npm run data` names every record in which something else is missing or doesn't fit.
 
-A script in `scripts/data/` that writes the same file would overwrite a row changed by hand. Change it there too.
+A script in `scripts/data/` that brings the same number would change it back. Change it there too.
 
 ## Work on it
 

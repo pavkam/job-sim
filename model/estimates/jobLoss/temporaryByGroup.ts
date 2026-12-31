@@ -8,17 +8,17 @@ import * as note from '../../notes';
 import * as from from '../../sources';
 import type { ByCountry } from '../../kit/estimate';
 
-const listOecdTemporary = guesses(
-  'share',
-  from.oecdTemporary,
-  'The share of all employees, spread like the median of 82 countries with branches; employees among the workers of each occupation: EES_TEES_SEX_OCU_NB_A 2025',
-  { error: noneKnown, note: note.temporaryShareByGroup, method: method.temporaryFill },
-);
 const listIlostatContracts = guesses(
   'share',
   from.ilostatContracts,
   'Branches in EES_TEES_SEX_IND_JBC_NB_A, {year}; employees among the workers of each occupation: EES_TEES_SEX_OCU_NB_A {year}',
   { error: noneKnown, note: note.temporaryShareByGroup, method: method.temporaryByBranch },
+);
+const listOecdTemporary = guesses(
+  'share',
+  from.oecdTemporary,
+  'The share of all employees, spread like the median of 82 countries with branches; employees among the workers of each occupation: EES_TEES_SEX_OCU_NB_A 2025',
+  { error: noneKnown, note: note.temporaryShareByGroup, method: method.temporaryFill },
 );
 const listEurostatTemporary = guesses(
   'share',
@@ -34,10 +34,6 @@ const listIlostatTemporary = guesses(
 );
 
 export const temporaryByGroup = {
-  USA: listOecdTemporary.of(
-    row(GROUPS)([0.099, 0.057, 0.0729, 0.0576, 0.0227, 0.0308, 0.032, 0.0137]),
-    2023,
-  ),
   AGO: listIlostatContracts.of(
     row(GROUPS)([0.0145, 0.2288, 0.2955, 0.1933, 0.112, 0.3675, 0.323, 0.1056]),
     2025,
@@ -712,6 +708,10 @@ export const temporaryByGroup = {
     {
       at: 'Branches in EES_TEES_SEX_IND_JBC_NB_A, 2024; employees among the workers of each occupation: EES_TEES_SEX_OCU_NB_A 2025',
     },
+  ),
+  USA: listOecdTemporary.of(
+    row(GROUPS)([0.099, 0.057, 0.0729, 0.0576, 0.0227, 0.0308, 0.032, 0.0137]),
+    2023,
   ),
   VNM: listIlostatContracts.of(
     row(GROUPS)([0.2245, 0.6046, 0.5161, 0.2386, 0.1552, 0.4765, 0.4905, 0.1593]),

@@ -1,5 +1,9 @@
-// Helpers for whoever checks the data: CSV reading and World Bank Data360 fetching. Written independently of scripts/data/lib.
-import { readFileSync, writeFileSync, existsSync, mkdirSync } from 'node:fs';
+// Helpers for whoever checks the data: CSV reading and World Bank Data360 fetching. Written independently of scripts/data/lib, but for the calls that read and write model/.
+import { mkdirSync } from 'node:fs';
+import { existsSync, readFileSync, writeFileSync } from '../../scripts/data/lib/tables.mjs';
+
+export { save } from '../../scripts/data/lib/tables.mjs';
+
 export function parseCsv(text) {
   const rows = [];
   let row = [],

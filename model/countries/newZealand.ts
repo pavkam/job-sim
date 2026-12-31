@@ -32,7 +32,7 @@ export const newZealand = countryModel({
     deathsOfWorkingAge: estimatedBy(method.workingAgeDeathsFromAdultMortality),
     suicides: by.population.suicides.of(11.92, 2021),
     beliefs: by.population.beliefs.of(
-      { christian: 0.373, unaffiliated: 0.486, buddhist: 0.011, hindu: 0.027, other: 0.109 },
+      { other: 0.109, buddhist: 0.011, christian: 0.373, hindu: 0.027, unaffiliated: 0.486 },
       2018,
       {
         at: 'The World Factbook, edition of January 2026, australia-oceania/nz, People and Society: Religions',
@@ -224,7 +224,7 @@ export const newZealand = countryModel({
       note: 'New Zealand Superannuation Fund. New Zealand dollars. It saves for the pensions of the state. As the US State Department reports it.',
     }),
     stateOwesTo: by.state.stateOwesTo.imfMfs.of(
-      { abroad: 0.5392, central_bank: 0.0953, banks: 0.2147, funds: 0.1157, others: 0.03513 },
+      { abroad: 0.5392, banks: 0.2147, central_bank: 0.0953, funds: 0.1157, others: 0.03513 },
       2025,
       {
         at: 'IMF MFS_CBS, MFS_ODC, MFS_OFC, NZL, 2025, claims on central (S1311MIXED) and on state and local government (S13M1), over WEO GGXWDG_NGDP x NGDP. Abroad: World Bank external debt statistics DT.DOD.DECT.CD.GG.AR.US over WEO debt, end of 2025',
@@ -245,26 +245,26 @@ export const newZealand = countryModel({
   taxation: normalTaxation.adjusted({
     brings: by.taxation.brings.oecdTaxes.of(
       {
-        income: 0.135026,
-        social: 0,
-        profit: 0.0422677,
-        consumption: 0.103066,
-        property: 0.0211751,
-        trade: 0.0091216,
         other: 0.0116831,
+        consumption: 0.103066,
+        income: 0.135026,
+        profit: 0.0422677,
+        property: 0.0211751,
+        social: 0,
+        trade: 0.0091216,
       },
       2025,
       {
         at: words(
           'OECD Global Revenue Statistics (DF_RSGLOBAL), sector S13, 2024, 33.17% of GDP; this kind is ',
           {
-            income: '41.9%',
-            social: '0.0%',
-            profit: '13.1%',
-            consumption: '32.0%',
-            property: '6.6%',
-            trade: '2.8%',
             other: '3.6%',
+            consumption: '32.0%',
+            income: '41.9%',
+            profit: '13.1%',
+            property: '6.6%',
+            social: '0.0%',
+            trade: '2.8%',
           },
           ' of the taxes, applied to tax_revenue',
         ),
@@ -352,59 +352,59 @@ export const newZealand = countryModel({
     sentHome: by.abroad.sentHome.of(0.00163063, 2022),
     sentAway: by.abroad.sentAway.of(0.0043501, 2025),
     exportsBilledIn: by.abroad.exportsBilledIn.of(
-      { USD: 0.6361, EUR: 0.04986, own: 0.1908, other: 0.1233 },
+      { other: 0.1233, EUR: 0.04986, own: 0.1908, USD: 0.6361 },
       2023,
       { note: note.exportsBilledIn6 },
     ),
     importsBilledIn: by.abroad.importsBilledIn.of(
-      { USD: 0.5266, EUR: 0.08456, own: 0.2054, other: 0.1834 },
+      { other: 0.1834, EUR: 0.08456, own: 0.2054, USD: 0.5266 },
       2023,
       { note: note.importsBilledIn5 },
     ),
     soldAtWorldPrice: by.abroad.soldAtWorldPrice.of(
-      { fuel: 0.0079, metals: 0.0228, food: 0.464 },
+      { food: 0.464, fuel: 0.0079, metals: 0.0228 },
       2025,
     ),
     boughtAtWorldPrice: by.abroad.boughtAtWorldPrice.of(
-      { fuel: 0.0946, metals: 0.0133, food: 0.0867 },
+      { food: 0.0867, fuel: 0.0946, metals: 0.0133 },
       2025,
     ),
     countryOwnsAbroad: by.abroad.countryOwnsAbroad.imfIipKinds.of(
       {
         all: 1.076,
-        direct: 0.09891,
-        shares: 0.5121,
         bonds: 0.1946,
+        derivatives: 0.04803,
+        direct: 0.09891,
         loans: 0.1133,
         reserves: 0.1085,
-        derivatives: 0.04803,
+        shares: 0.5121,
       },
       2025,
     ),
     countryOwesAbroad: by.abroad.countryOwesAbroad.of(
       {
         all: 1.51,
-        direct: 0.3978,
-        shares: 0.1966,
         bonds: 0.6359,
-        loans: 0.2249,
         derivatives: 0.05508,
+        direct: 0.3978,
+        loans: 0.2249,
+        shares: 0.1966,
       },
       2025,
     ),
     earns: by.abroad.earns.of(
       {
         all: 0.04171,
-        direct: 0.003533,
-        shares: 0.00863,
         bonds: 0.005522,
+        direct: 0.003533,
         loans: 0.02064,
         reserves: 0.003384,
+        shares: 0.00863,
       },
       2025,
     ),
     pays: by.abroad.pays.of(
-      { all: 0.06774, direct: 0.02733, shares: 0.003668, bonds: 0.02012, loans: 0.01663 },
+      { all: 0.06774, bonds: 0.02012, direct: 0.02733, loans: 0.01663, shares: 0.003668 },
       2025,
     ),
     rateOfOtherBanks: estimatedBy(method.policyRateAbroad),
@@ -422,7 +422,10 @@ export const newZealand = countryModel({
     holdsBondsOf: table.links.holdsBondsOf.NZL,
     holdsSharesOf: table.links.holdsSharesOf.NZL,
     ownsCompaniesIn: joined(
-      by.links.ownsCompaniesIn.imfDip.of(
+      by.links.ownsCompaniesIn.imfDip.of({ other: 11_800_000_000 }, 2025, {
+        note: 'All pairs come to 18.7 billion dollars, and the total of direct investment abroad in the record by kind to 26.1 billion dollars (2025), a difference of -7.4 billion dollars. Two things make that total larger: it leaves in the loans that companies abroad gave to their owners here, which this table takes off, and some countries value companies there at market prices and here by the books, as the USA does.',
+      }),
+      by.links.ownsCompaniesIn.imfDipMeasured.of(
         { GBR: 921_000_000, SGP: 555_700_000, USA: 5_431_000_000 },
         2025,
         {
@@ -433,9 +436,6 @@ export const newZealand = countryModel({
           },
         },
       ),
-      by.links.ownsCompaniesIn.imfDipCompaniesOther.of({ other: 11_800_000_000 }, 2025, {
-        note: 'All pairs come to 18.7 billion dollars, and the total of direct investment abroad in the record by kind to 26.1 billion dollars (2025), a difference of -7.4 billion dollars. Two things make that total larger: it leaves in the loans that companies abroad gave to their owners here, which this table takes off, and some countries value companies there at market prices and here by the books, as the USA does.',
-      }),
     ),
   },
 
@@ -484,7 +484,7 @@ export const newZealand = countryModel({
     valueAdded: withRest(table.industries.valueAdded.NZL, estimatedBy(method.sectorSplit)),
     paysEmployees: withRest(table.industries.paysEmployees.NZL, estimatedBy(method.kindPayGroup)),
     workForThemselves: estimatedBy(method.fillMedian),
-    workers: estimatedBy(method.timSplit, method.sectorSplitCluster),
+    workers: estimatedBy(method.sectorSplitCluster, method.timSplit),
     soldToHouseholds: estimatedBy(method.fillMedian),
     soldAbroad: table.industries.soldAbroad.NZL,
     groups: estimatedBy(method.groupBySectorCluster),
@@ -610,11 +610,11 @@ export const newZealand = countryModel({
   homes: {
     tenure: by.homes.tenure.oecdHm13.of(
       {
-        own_outright: 0.1104,
+        other: 0.01147,
         own_mortgage: 0.4641,
+        own_outright: 0.1104,
         rent_market: 0.05686,
         rent_reduced: 0.3572,
-        other: 0.01147,
       },
       2023,
       {

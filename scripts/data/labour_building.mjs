@@ -8,8 +8,9 @@
  * Run: node scripts/data/labour_building.mjs  (RESUME=1 reuses data/raw/buys/build/)
  */
 import { execFileSync } from 'node:child_process';
-import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { mkdirSync, rmSync } from 'node:fs';
 import { curl } from './lib/download.mjs';
+import { existsSync, readFileSync, save, writeFileSync } from './lib/tables.mjs';
 
 const RAW = 'data/raw/buys/build';
 const UA = 'Mozilla/5.0 (compatible; open-data-research/1.0)';
@@ -548,3 +549,4 @@ console.log('measured', Object.keys(measured).length, 'facts', facts.length);
 for (const e of effects) {
   console.log(e.slice(0, 7).join(' '));
 }
+await save();

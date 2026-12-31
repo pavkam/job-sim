@@ -1,5 +1,5 @@
 // Independent consistency checks of the labour facts: arithmetic, shares, ranges, world against sum of countries. Prints findings.
-import { readCsv, writeCsv } from './lib.mjs';
+import { readCsv, save, writeCsv } from './lib.mjs';
 const outRows = [];
 const today = new Date().toISOString().slice(0, 10);
 const orow = (iso3, indicator, category, check, second_value, difference_pct, result, note) =>
@@ -186,3 +186,4 @@ writeCsv(
   ],
   outRows,
 );
+await save();

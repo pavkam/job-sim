@@ -3,9 +3,10 @@
 // which the engine has already. Also the share of informal work outside farming (ILOSTAT, SDG 8.3.1 by economic activity),
 // for the pool in which laid-off city workers crowd. Usage: node scripts/data/informal_pay.mjs (RESUME=1 reuses data/raw/informal_pay).
 import { execFileSync } from 'node:child_process';
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { mkdirSync } from 'node:fs';
 import { parseLine, quote } from './lib/csv.mjs';
 import { curl } from './lib/download.mjs';
+import { existsSync, readFileSync, save, writeFileSync } from './lib/tables.mjs';
 
 const READ = '2026-12-30';
 const WHO = 'job-shock-research-2';
@@ -107,3 +108,4 @@ for (const c of checks) {
   tally[c[3] + ' ' + c[7]] = (tally[c[3] + ' ' + c[7]] ?? 0) + 1;
 }
 console.log(JSON.stringify({ countries: facts.length, tally, IND: facts.find((f) => f[0] === 'IND')?.slice(3, 6) }));
+await save();

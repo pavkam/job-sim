@@ -11,12 +11,12 @@ export const stateOwesIn: readonly Check[] = [
   ).of({
     'ALB ARG ARM BGD BIH BRA BRB CAN CHE CIV COD COL CRI DEU DOM FJI GBR GEO GTM HND HRV IDN ISL ISR KAZ KEN KGZ LBN LCA LKA MAR MDA MDG MEX MKD MNG MUS NGA NIC PAK PER PNG PRY RUS RWA SEN SLB SUR SVN THA TJK TON TUR UGA URY USA ZAF ZMB':
       every(2),
-    AUT: 'USD other',
+    AUT: 'other USD',
     'BEL CYP EST FIN FRA HUN LUX': 'EUR',
     'BGR DNK GRC NOR POL': every(3),
     CZE: every(4),
     'ESP ITA NLD SVK': 'USD',
-    'ROU SWE': 'EUR USD other',
+    'ROU SWE': 'other EUR USD',
   }),
   check(
     'second_source',

@@ -3,10 +3,11 @@
 //   swf_out_per_in: what the budget took out for each dollar of oil income that went in. swf_abroad_share: how much is held abroad.
 // Each record stands with the words of its source, and every run checks that the source still says them.
 // RESUME=1 uses the saved downloads. Downloads are parsed, never executed.
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { mkdirSync } from 'node:fs';
 import { toCsv } from './lib/csv.mjs';
 import { pdfText } from './lib/pdf.mjs';
 import { curl } from './lib/download.mjs';
+import { existsSync, readFileSync, save, writeFileSync } from './lib/tables.mjs';
 
 const RAW = 'data/raw/fund_rules/';
 const READ = '2026-12-30';
@@ -159,3 +160,4 @@ out('methods', ['method_id', 'title', 'explanation', 'formula', 'inputs'], [
   { method_id: 'm_fund_out_in', title: 'How much of the oil income the budget takes out again', explanation: 'What the fund paid to the budget in a year, divided by what oil and gas brought into the fund in that year. Below 1 the fund grows from oil. Above 1 the state spends more than oil brings in, and what the fund earns, or the fund itself, pays for it.', formula: 'out for each dollar in = paid to the budget / oil income put in', inputs: 'swf_out_per_in' },
 ]);
 console.log(facts.length, 'facts', new Set(facts.map((f) => f.iso3)).size, 'places', facts.filter((f) => /abroad|per_in/.test(f.indicator)).map((f) => f.iso3 + ' ' + f.indicator.slice(4) + ' ' + f.value).join(', '));
+await save();

@@ -30,7 +30,7 @@ export const aruba = placeOnMap({
     }),
     deathsOfWorkingAge: estimatedBy(method.workingAgeDeathsFromAdultMortality),
     beliefs: by.population.beliefs.of(
-      { christian: 0.819, unaffiliated: 0.055, other: 0.125 },
+      { other: 0.125, christian: 0.819, unaffiliated: 0.055 },
       2010,
       {
         at: 'The World Factbook, edition of January 2026, central-america-n-caribbean/aa, People and Society: Religions',
@@ -81,26 +81,26 @@ export const aruba = placeOnMap({
   taxation: {
     brings: by.taxation.brings.imfWorld.of(
       {
-        income: 0.0361177,
-        social: 6.95576e-18,
-        profit: 0.0280323,
-        consumption: 0.0847185,
-        property: 0.0154092,
-        trade: 0.0420803,
         other: 0.00373536,
+        consumption: 0.0847185,
+        income: 0.0361177,
+        profit: 0.0280323,
+        property: 0.0154092,
+        social: 6.95576e-18,
+        trade: 0.0420803,
       },
       2025,
       {
         at: words(
           'IMF WoRLD, sector S13, 2024: taxes G11 + social contributions as revenue G1 less taxes G11, grants G13 and other revenue G14, 20.96% of GDP; this kind is ',
           {
-            income: '17.2%',
-            social: '0.0%',
-            profit: '13.3%',
-            consumption: '40.3%',
-            property: '7.3%',
-            trade: '20.0%',
             other: '1.8%',
+            consumption: '40.3%',
+            income: '17.2%',
+            profit: '13.3%',
+            property: '7.3%',
+            social: '0.0%',
+            trade: '20.0%',
           },
           ' of the taxes, applied to tax_revenue',
         ),
@@ -157,17 +157,17 @@ export const aruba = placeOnMap({
     countryOwnsAbroad: by.abroad.countryOwnsAbroad.imfIipKinds.of(
       {
         all: 1.07,
-        direct: 0.2171,
-        shares: 0.1575,
         bonds: 0.1617,
+        derivatives: 0,
+        direct: 0.2171,
         loans: 0.1352,
         reserves: 0.3981,
-        derivatives: 0,
+        shares: 0.1575,
       },
       2023,
     ),
     countryOwesAbroad: by.abroad.countryOwesAbroad.of(
-      { all: 2.129, direct: 1.454, shares: 0, bonds: 0.2848, loans: 0.3901, derivatives: 0 },
+      { all: 2.129, bonds: 0.2848, derivatives: 0, direct: 1.454, loans: 0.3901, shares: 0 },
       2023,
     ),
     earns: by.abroad.earns.of({ all: 0.03669, direct: 0.01082, loans: 0.007349 }, 2023, {
@@ -197,7 +197,11 @@ export const aruba = placeOnMap({
   links: {
     sellsTo: table.links.sellsTo.ABW,
     holdsBondsOf: joined(
-      by.links.holdsBondsOf.imfHoldings.of(
+      by.links.holdsBondsOf.imfHoldings.of({ other: 41_610_000 }, 2025, {
+        at: 'Sum of 215 smaller pairs of the same source',
+        note: 'All partners each below 0.1% of the GDP of ABW, 215 of them, added up.',
+      }),
+      by.links.holdsBondsOf.imfHoldingsMeasured.of(
         {
           AUS: 47_200_000,
           CAN: 11_710_000,
@@ -228,10 +232,6 @@ export const aruba = placeOnMap({
           }),
         },
       ),
-      by.links.holdsBondsOf.imfHoldingsPairsFloor.of({ other: 41_610_000 }, 2025, {
-        at: 'Sum of 215 smaller pairs of the same source',
-        note: 'All partners each below 0.1% of the GDP of ABW, 215 of them, added up.',
-      }),
     ),
     holdsSharesOf: table.links.holdsSharesOf.ABW,
   },

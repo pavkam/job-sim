@@ -72,6 +72,7 @@ export const paySpreadWithin: readonly Check[] = [
     FJI: [0.6506, 18.7, 2024],
     GBR: [0.4745, 0.8, 2025],
     GHA: [1.007, 7.7, 2024],
+    GRC: [0.378, -19.7, 2020],
     GTM: [0.696, 10.7, 2025],
     GUY: [0.5668, 17.4, 2024],
     HND: [0.6156, -11.5, 2025],
@@ -91,6 +92,7 @@ export const paySpreadWithin: readonly Check[] = [
     PAN: [0.57, -2.6, 2025],
     PER: [0.5589, -6.2, 2025],
     PRI: [0.7084, -5.3, 2020],
+    PRT: [0.3993, -15.1, 2025],
     PRY: [0.5488, 18, 2025],
     PSE: [0.5553, 15.5, 2025],
     RWA: [0.9788, 19.5, 2024],
@@ -104,8 +106,6 @@ export const paySpreadWithin: readonly Check[] = [
     URY: [0.5397, 2.1, 2024],
     USA: [0.7412, 10.9, 2025],
     ZMB: [0.8996, 7.9, 2024],
-    GRC: [0.378, -19.7, 2020],
-    PRT: [0.3993, -15.1, 2025],
   }),
   check(
     'second_source',
@@ -114,7 +114,7 @@ export const paySpreadWithin: readonly Check[] = [
     '2026-12-30',
     'The spread within occupations is not published for this country.',
   ).of({
-    'ALB AUT AZE BDI BEL BEN BGR BLR BRB CAN CHN CMR CPV CUB CYP CZE DEU DJI DNK DZA ESP EST FIN GAB GEO GIN GNB HRV HTI HUN IRL IRN IRQ ISL ISR KAZ KGZ KWT LBY LCA LTU LUX LVA MAR MKD MLT MNE MRT MYS NAM NER NIC NLD NOR OMN PNG POL ROU RUS SLB SOM SRB STP SUR SVK SVN SWE TCD TGO TJK TKM UZB VCT VEN YEM ZAF ARE AUS BHR GUM HKG JPN KOR MAC NCL NZL PYF QAT SAU SGP TTO TWN':
+    'ALB ARE AUS AUT AZE BDI BEL BEN BGR BHR BLR BRB CAN CHN CMR CPV CUB CYP CZE DEU DJI DNK DZA ESP EST FIN GAB GEO GIN GNB GUM HKG HRV HTI HUN IRL IRN IRQ ISL ISR JPN KAZ KGZ KOR KWT LBY LCA LTU LUX LVA MAC MAR MKD MLT MNE MRT MYS NAM NCL NER NIC NLD NOR NZL OMN PNG POL PYF QAT ROU RUS SAU SGP SLB SOM SRB STP SUR SVK SVN SWE TCD TGO TJK TKM TTO TWN UZB VCT VEN YEM ZAF':
       'whole',
   }),
   check(

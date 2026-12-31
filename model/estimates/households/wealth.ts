@@ -9,17 +9,17 @@ import * as from from '../../sources';
 import type { ByCountry } from '../../kit/estimate';
 
 const columns = ['d1', 'd2', 'd3', 'd4', 'd5', 'd6', 'd7', 'd8', 'd9'] as const;
-const listOecdWealthDb = guesses(
-  'share',
-  from.oecdWealthDb,
-  'OECD Wealth Distribution Database, DF_WEALTH: SH_TOP10 (share of net wealth of the top 10%) and SH_BOT40 (bottom 40%), split by method',
-  { error: noneKnown, note: note.wealthShareByBand2, method: method.wealthDeciles },
-);
 const listOurFill = guesses(
   'share',
   from.ourFill,
   'Median share of this tenth over 27 measured countries: all countries',
   { error: noneKnown, note: note.wealthShareByBand, method: method.fillMedian },
+);
+const listOecdWealthDb = guesses(
+  'share',
+  from.oecdWealthDb,
+  'OECD Wealth Distribution Database, DF_WEALTH: SH_TOP10 (share of net wealth of the top 10%) and SH_BOT40 (bottom 40%), split by method',
+  { error: noneKnown, note: note.wealthShareByBand2, method: method.wealthDeciles },
 );
 
 const shared = listOurFill.of(
@@ -59,12 +59,6 @@ const europeAndCentralAsiaHighIncome = listOurFill.of(
 );
 
 export const wealth = {
-  USA: listOecdWealthDb.of(
-    row(columns)([
-      0.00036557, 0.00076133, 0.0015855, 0.003302, 0.0068768, 0.014322, 0.029826, 0.062115, 0.12936,
-    ]),
-    2022,
-  ),
   AFG: shared,
   AGO: shared,
   ALB: upperMiddleIncome,
@@ -364,6 +358,12 @@ export const wealth = {
   UGA: shared,
   UKR: upperMiddleIncome,
   URY: highIncome,
+  USA: listOecdWealthDb.of(
+    row(columns)([
+      0.00036557, 0.00076133, 0.0015855, 0.003302, 0.0068768, 0.014322, 0.029826, 0.062115, 0.12936,
+    ]),
+    2022,
+  ),
   UZB: shared,
   VCT: upperMiddleIncome,
   VEN: shared,

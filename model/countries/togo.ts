@@ -36,13 +36,13 @@ export const togo = countryModel({
     suicides: by.population.suicides.of(9.34, 2021),
     beliefs: by.population.beliefs.of(
       {
-        christian: 0.423,
-        muslim: 0.14,
-        unaffiliated: 0.062,
+        other: 0.374,
         buddhist: 0.005,
+        christian: 0.423,
         hindu: 0.005,
         jewish: 0.005,
-        other: 0.374,
+        muslim: 0.14,
+        unaffiliated: 0.062,
       },
       2020,
       {
@@ -113,7 +113,7 @@ export const togo = countryModel({
       at: 'ILR_CBCT_NOC_RT_A (XX:16058), 2019',
     }),
     workplaces: by.work.workplaces.iloWorkplaceSize.of(
-      { small: 0.9335, middle: 0.04322, large: 0.02333 },
+      { large: 0.02333, middle: 0.04322, small: 0.9335 },
       2017,
       {
         at: 'EMP_TEMP_SEX_ECO_EST_NB, BA:14123, making, building, mines and power, and market services, 2017',
@@ -135,7 +135,7 @@ export const togo = countryModel({
       ),
       estimatedBy(method.occupationSplitOwn, method.detailPublishedNurses, method.detailSplitUs),
     ),
-    pay: estimatedBy(method.healthPayRelation, method.payByOccupationUsSpread),
+    pay: estimatedBy(method.payByOccupationUsSpread, method.healthPayRelation),
     byIsco: by.jobs.byIsco.of(
       {
         '1': 34_382,
@@ -227,26 +227,26 @@ export const togo = countryModel({
   taxation: normalTaxation.adjusted({
     brings: by.taxation.brings.oecdTaxes.of(
       {
-        income: 0.0129938,
-        social: 0,
-        profit: 0.0247603,
-        consumption: 0.0769788,
-        property: 0.000767506,
-        trade: 0.0336981,
         other: 0.00258814,
+        consumption: 0.0769788,
+        income: 0.0129938,
+        profit: 0.0247603,
+        property: 0.000767506,
+        social: 0,
+        trade: 0.0336981,
       },
       2025,
       {
         at: words(
           'OECD Global Revenue Statistics (DF_RSGLOBAL), sector S13, 2024, 17.40% of GDP; this kind is ',
           {
-            income: '8.6%',
-            social: '0.0%',
-            profit: '16.3%',
-            consumption: '50.7%',
-            property: '0.5%',
-            trade: '22.2%',
             other: '1.7%',
+            consumption: '50.7%',
+            income: '8.6%',
+            profit: '16.3%',
+            property: '0.5%',
+            social: '0.0%',
+            trade: '22.2%',
           },
           ' of the taxes, applied to tax_revenue',
         ),
@@ -304,55 +304,55 @@ export const togo = countryModel({
     sentHome: by.abroad.sentHome.of(0.0868799, 2020),
     sentAway: by.abroad.sentAway.of(0.0134556, 2020),
     exportsBilledIn: by.abroad.exportsBilledIn.of(
-      { USD: 0.3316, EUR: 0.6683, other: 0.00005959 },
+      { other: 0.00005959, EUR: 0.6683, USD: 0.3316 },
       2023,
       { note: note.exportsBilledIn7 },
     ),
     importsBilledIn: by.abroad.importsBilledIn.of(
-      { USD: 0.5784, EUR: 0.4198, other: 0.001799 },
+      { other: 0.001799, EUR: 0.4198, USD: 0.5784 },
       2023,
       { note: note.importsBilledIn6 },
     ),
     soldAtWorldPrice: by.abroad.soldAtWorldPrice.of(
-      { fuel: 0.0653, metals: 0.0717, food: 0.132 },
+      { food: 0.132, fuel: 0.0653, metals: 0.0717 },
       2020,
       {
         at: words(
           'World Bank ',
-          { fuel: 'TX.VAL.FUEL.ZS.UN', metals: 'TX.VAL.MMTL.ZS.UN', food: 'TX.VAL.FOOD.ZS.UN' },
+          { food: 'TX.VAL.FOOD.ZS.UN', fuel: 'TX.VAL.FUEL.ZS.UN', metals: 'TX.VAL.MMTL.ZS.UN' },
           ' x TX.VAL.MRCH.CD.WT / BX.GSR.GNFS.CD, mean of 2018, 2019, 2020',
         ),
       },
     ),
     boughtAtWorldPrice: by.abroad.boughtAtWorldPrice.of(
-      { fuel: 0.1409, metals: 0.008, food: 0.1626 },
+      { food: 0.1626, fuel: 0.1409, metals: 0.008 },
       2020,
       {
         at: words(
           'World Bank ',
-          { fuel: 'TM.VAL.FUEL.ZS.UN', metals: 'TM.VAL.MMTL.ZS.UN', food: 'TM.VAL.FOOD.ZS.UN' },
+          { food: 'TM.VAL.FOOD.ZS.UN', fuel: 'TM.VAL.FUEL.ZS.UN', metals: 'TM.VAL.MMTL.ZS.UN' },
           ' x TM.VAL.MRCH.CD.WT / BM.GSR.GNFS.CD, mean of 2018, 2019, 2020',
         ),
       },
     ),
     rateOfOtherBanks: estimatedBy(method.policyRateAbroad),
     stateDebtAbroadIn: by.abroad.stateDebtAbroadIn.of(
-      { USD: 0.4747, EUR: 0.2943, other: 0.231 },
+      { other: 0.231, EUR: 0.2943, USD: 0.4747 },
       2025,
     ),
     agreements: by.abroad.agreements.wtoRta.of(
-      { rta_1086: 2019, rta_36: 1995, rta_97: 2000 },
+      { rta_36: 1995, rta_97: 2000, rta_1086: 2019 },
       2026,
       {
         at: words(
           'Export of all agreements, sheet 1, RTA ID ',
-          { rta_1086: '1086,', rta_36: '36,', rta_97: '97,' },
+          { rta_36: '36,', rta_97: '97,', rta_1086: '1086,' },
           ' columns Current signatories, Type and Entry into Force',
         ),
         note: {
-          rta_1086: 'African Continental Free Trade Area (AfCFTA): free trade in goods.',
           rta_36: 'Economic Community of West African States (ECOWAS): a customs union.',
           rta_97: 'West African Economic and Monetary Union (WAEMU): a customs union.',
+          rta_1086: 'African Continental Free Trade Area (AfCFTA): free trade in goods.',
         },
       },
     ),
@@ -429,7 +429,7 @@ export const togo = countryModel({
     ),
     workers: estimatedBy(method.sectorSplitOwn),
     soldToHouseholds: estimatedBy(method.fillMedian),
-    soldAbroad: estimatedBy(method.miningExportShare, method.fillMedian),
+    soldAbroad: estimatedBy(method.fillMedian, method.miningExportShare),
     groups: estimatedBy(method.groupBySector, method.groupBySectorCluster),
     buildsFor: estimatedBy(method.constructionShareFill),
     capital: estimatedBy(method.capitalFill),
@@ -460,7 +460,7 @@ export const togo = countryModel({
   farms: {
     capitalPerWorker: estimatedBy(method.farmCapital),
     workers: by.farms.workers.of(
-      { employees: 0.02669, employers: 0.01041, alone: 0.8169, helping: 0.1461 },
+      { alone: 0.8169, employees: 0.02669, employers: 0.01041, helping: 0.1461 },
       2017,
       {
         at: 'EMP_TEMP_SEX_STE_ECO_NB, BA:14123, ECO_AGGREGATE_AGR, 2017',
@@ -568,8 +568,8 @@ export const togo = countryModel({
     livesAs: by.households.livesAs.of(
       {
         alone: 0.04705,
-        couple: 0.02852,
         couple_children: 0.3419,
+        couple: 0.02852,
         parent_alone: 0.04466,
         wider: 0.5378,
       },
@@ -579,8 +579,8 @@ export const togo = countryModel({
           'GED_TWAP_HHT_NB, BX:686, ',
           {
             alone: 'HHT_AGGREGATE_O,',
-            couple: 'HHT_AGGREGATE_C,',
             couple_children: 'HHT_AGGREGATE_K,',
+            couple: 'HHT_AGGREGATE_C,',
             parent_alone: 'HHT_AGGREGATE_L,',
             wider: 'HHT_AGGREGATE_E,',
           },
@@ -590,19 +590,19 @@ export const togo = countryModel({
     ),
     atWorkByHousehold: by.households.atWorkByHousehold.of(
       {
-        women: {
-          alone: 0.8774,
-          couple: 0.8769,
-          couple_children: 0.8442,
-          parent_alone: 0.9613,
-          wider: 0.8296,
-        },
         men: {
           alone: 0.9175,
-          couple: 0.9494,
           couple_children: 0.9403,
+          couple: 0.9494,
           parent_alone: 0.8848,
           wider: 0.8569,
+        },
+        women: {
+          alone: 0.8774,
+          couple_children: 0.8442,
+          couple: 0.8769,
+          parent_alone: 0.9613,
+          wider: 0.8296,
         },
       },
       2011,
@@ -610,16 +610,16 @@ export const togo = countryModel({
         at: words(
           'GED_PEPR_SEX_HHT_CHL_RT, BX:686, ',
           {
-            'women.alone': 'SEX_F, HHT_AGGREGATE_O,',
             'men.alone': 'SEX_M, HHT_AGGREGATE_O,',
-            'women.couple': 'SEX_F, HHT_AGGREGATE_C,',
-            'men.couple': 'SEX_M, HHT_AGGREGATE_C,',
-            'women.couple_children': 'SEX_F, HHT_AGGREGATE_K,',
             'men.couple_children': 'SEX_M, HHT_AGGREGATE_K,',
-            'women.parent_alone': 'SEX_F, HHT_AGGREGATE_L,',
+            'men.couple': 'SEX_M, HHT_AGGREGATE_C,',
             'men.parent_alone': 'SEX_M, HHT_AGGREGATE_L,',
-            'women.wider': 'SEX_F, HHT_AGGREGATE_E,',
             'men.wider': 'SEX_M, HHT_AGGREGATE_E,',
+            'women.alone': 'SEX_F, HHT_AGGREGATE_O,',
+            'women.couple_children': 'SEX_F, HHT_AGGREGATE_K,',
+            'women.couple': 'SEX_F, HHT_AGGREGATE_C,',
+            'women.parent_alone': 'SEX_F, HHT_AGGREGATE_L,',
+            'women.wider': 'SEX_F, HHT_AGGREGATE_E,',
           },
           ' 2011',
         ),

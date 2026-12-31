@@ -1,4 +1,4 @@
-/** Formulas as maths: each method's TeX from data/formulas, turned into MathML when the data is built. */
+/** Formulas as maths: each method's TeX from model/methods.ts, turned into MathML when the data is built. */
 import temml from 'temml';
 import { INDICATORS } from '../../src/contract/indicators.ts';
 import type { MathNode } from '../../src/contract/provenance.ts';

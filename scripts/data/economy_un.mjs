@@ -1,7 +1,7 @@
 // Where the review found that the UN national accounts add up to GDP and the World Bank series does not, take the UN figure.
 // Reads data/checks/economy_review_sna.csv (rows marked "should replace ours"), and replaces those rows in data/facts/economy.csv.
 // Run after economy.mjs: node scripts/data/economy_un.mjs
-import { readFileSync, writeFileSync } from 'node:fs';
+import { readFileSync, save, writeFileSync } from './lib/tables.mjs';
 
 const q = (s) => (/[",\n]/.test(String(s)) ? '"' + String(s).replace(/"/g, '""') + '"' : String(s));
 const parse = (l) => [...l.matchAll(/("(?:[^"]|"")*"|[^,]*)(?:,|$)/g)].slice(0, 11).map((m) => (m[1] ?? '').replace(/^"|"$/g, '').replace(/""/g, '"'));
@@ -41,3 +41,4 @@ const chk = readFileSync('data/checks/economy.csv', 'utf8')
   .join('\n');
 writeFileSync('data/checks/economy.csv', chk);
 console.log('replaced', n, 'of', un.size);
+await save();

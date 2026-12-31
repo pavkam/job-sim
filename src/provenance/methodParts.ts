@@ -26,7 +26,7 @@ function paragraphs(text: string): string[] {
 const capital = (text: string) => text.charAt(0).toUpperCase() + text.slice(1);
 
 /**
- * In data/methods a blank line begins a new paragraph, and a first line of its own, without a point at its end, is its title.
+ * In model/methods.ts a blank line begins a new paragraph, and a first line of its own, without a point at its end, is its title.
  * A text without blank lines is cut at "Step 1:", "Step 2:", and where a paragraph gets too long.
  */
 export function methodParts(explanation: string): MethodPart[] {

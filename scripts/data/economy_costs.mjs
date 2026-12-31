@@ -12,9 +12,10 @@
 // Writes data/facts/economy_costs.csv, data/checks/economy_costs.csv, data/methods/economy_costs.csv, data/sources/economy_costs.csv and
 // data/effects/costs_technology.csv. RESUME=1 reuses data/raw/costs. Downloads are parsed, never executed. Needs pdftotext and zcat.
 import { execFileSync } from 'node:child_process';
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { mkdirSync } from 'node:fs';
 import { parseLine, quote } from './lib/csv.mjs';
 import { curl } from './lib/download.mjs';
+import { existsSync, readFileSync, save, writeFileSync } from './lib/tables.mjs';
 
 const READ = '2026-12-29';
 const WHO = 'researcher-2';
@@ -281,3 +282,4 @@ writeFileSync('data/effects/costs_technology.csv', csv('effect_id,cause,outcome,
 console.log('sector pay ai robot automatable scarce_inputs own_rent scarce\n' + summary.join('\n'));
 console.log('major groups', JSON.stringify(Object.fromEntries(Object.entries(major).map(([k, g]) => [k, [r4(g.ai), r4(g.robot)]]))));
 console.log('surveys', Object.keys(newest).length, JSON.stringify(newest));
+await save();

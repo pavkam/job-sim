@@ -32,13 +32,13 @@ export const china = countryModel({
     suicides: by.population.suicides.of(8.95, 2021),
     beliefs: by.population.beliefs.of(
       {
-        christian: 0.051,
-        muslim: 0.018,
-        unaffiliated: 0.521,
+        other: 0.226,
         buddhist: 0.182,
+        christian: 0.051,
         hindu: 0.0005,
         jewish: 0.0005,
-        other: 0.226,
+        muslim: 0.018,
+        unaffiliated: 0.521,
       },
       2021,
       {
@@ -110,7 +110,7 @@ export const china = countryModel({
         method.detailSplitUs,
       ),
     ),
-    pay: estimatedBy(method.healthPayRelation, method.payByOccupationUsSpread),
+    pay: estimatedBy(method.payByOccupationUsSpread, method.healthPayRelation),
     byIsco: by.jobs.byIsco.of(
       {
         '1': 14_663_365,
@@ -244,26 +244,26 @@ export const china = countryModel({
   taxation: normalTaxation.adjusted({
     brings: by.taxation.brings.oecdTaxes.of(
       {
-        income: 0.0105158,
-        social: 0.0639151,
-        profit: 0.0296156,
-        consumption: 0.0688401,
-        property: 0.0113982,
-        trade: 0.00177016,
         other: 0.00456331,
+        consumption: 0.0688401,
+        income: 0.0105158,
+        profit: 0.0296156,
+        property: 0.0113982,
+        social: 0.0639151,
+        trade: 0.00177016,
       },
       2025,
       {
         at: words(
           'OECD Global Revenue Statistics (DF_RSGLOBAL), sector S13, 2024, 19.51% of GDP; this kind is ',
           {
-            income: '5.5%',
-            social: '33.5%',
-            profit: '15.5%',
-            consumption: '36.1%',
-            property: '6.0%',
-            trade: '0.9%',
             other: '2.4%',
+            consumption: '36.1%',
+            income: '5.5%',
+            profit: '15.5%',
+            property: '6.0%',
+            social: '33.5%',
+            trade: '0.9%',
           },
           ' of the taxes, applied to tax_revenue',
         ),
@@ -336,33 +336,33 @@ export const china = countryModel({
     exportsBilledIn: estimatedBy(method.billedChina),
     importsBilledIn: estimatedBy(method.billedChina),
     soldAtWorldPrice: by.abroad.soldAtWorldPrice.of(
-      { fuel: 0.0145, metals: 0.0138, food: 0.0224 },
+      { food: 0.0224, fuel: 0.0145, metals: 0.0138 },
       2025,
     ),
     boughtAtWorldPrice: by.abroad.boughtAtWorldPrice.of(
-      { fuel: 0.1563, metals: 0.1201, food: 0.066 },
+      { food: 0.066, fuel: 0.1563, metals: 0.1201 },
       2025,
     ),
     countryOwnsAbroad: by.abroad.countryOwnsAbroad.imfIipKinds.of(
       {
         all: 0.6005,
-        direct: 0.1823,
-        shares: 0.06434,
         bonds: 0.03693,
+        derivatives: 0.001332,
+        direct: 0.1823,
         loans: 0.1248,
         reserves: 0.1908,
-        derivatives: 0.001332,
+        shares: 0.06434,
       },
       2025,
     ),
     countryOwesAbroad: by.abroad.countryOwesAbroad.of(
       {
         all: 0.3931,
-        direct: 0.2029,
-        shares: 0.08484,
         bonds: 0.03494,
-        loans: 0.06919,
         derivatives: 0.001232,
+        direct: 0.2029,
+        loans: 0.06919,
+        shares: 0.08484,
       },
       2025,
     ),
@@ -387,7 +387,7 @@ export const china = countryModel({
       at: 'naio_10_fcp_ii4; c_orig=CN; all c_dest but its own; ind_ava=J62_63+C26+C28; all ind_use; 2023',
     }),
     stateDebtAbroadIn: by.abroad.stateDebtAbroadIn.of(
-      { USD: 0.7697, EUR: 0.05077, other: 0.1795 },
+      { other: 0.1795, EUR: 0.05077, USD: 0.7697 },
       2025,
       {
         note: words(
@@ -412,7 +412,11 @@ export const china = countryModel({
       note: 'US Treasury securities held in China, Mainland, by households, companies, banks, funds and the central bank, end of 2025. Counted for all countries by where they are kept, not by who owns them.',
     }),
     holdsBondsOf: joined(
-      by.links.holdsBondsOf.imfHoldings.of(
+      by.links.holdsBondsOf.imfHoldings.of({ other: 130_800_000_000 }, 2025, {
+        at: 'Sum of 217 smaller pairs of the same source',
+        note: 'All partners each below 0.1% of the GDP of CHN, 217 of them, added up.',
+      }),
+      by.links.holdsBondsOf.imfHoldingsMeasured.of(
         {
           AUS: 37_010_000_000,
           CYM: 24_100_000_000,
@@ -439,12 +443,12 @@ export const china = countryModel({
           }),
         },
       ),
-      by.links.holdsBondsOf.imfHoldingsPairsFloor.of({ other: 130_800_000_000 }, 2025, {
-        at: 'Sum of 217 smaller pairs of the same source',
-        note: 'All partners each below 0.1% of the GDP of CHN, 217 of them, added up.',
-      }),
     ),
     holdsSharesOf: joined(
+      by.links.holdsSharesOf.imfHoldings.of({ other: 87_690_000_000 }, 2025, {
+        at: 'Sum of 222 smaller pairs of the same source',
+        note: 'All partners each below 0.1% of the GDP of CHN, 222 of them, added up.',
+      }),
       by.links.holdsSharesOf.imfHoldingsMeasured.of(
         { CYM: 121_000_000_000, HKG: 857_000_000_000, LUX: 31_760_000_000, USA: 165_300_000_000 },
         2025,
@@ -457,10 +461,6 @@ export const china = countryModel({
           }),
         },
       ),
-      by.links.holdsSharesOf.imfHoldings.of({ other: 87_690_000_000 }, 2025, {
-        at: 'Sum of 222 smaller pairs of the same source',
-        note: 'All partners each below 0.1% of the GDP of CHN, 222 of them, added up.',
-      }),
     ),
     ownsCompaniesIn: table.links.ownsCompaniesIn.CHN,
     banksLendTo: by.links.banksLendTo.bisLbs.of({ other: 1_153_000_000_000 }, 2025, {
@@ -516,7 +516,7 @@ export const china = countryModel({
     valueAdded: withRest(table.industries.valueAdded.CHN, estimatedBy(method.tivaSplit)),
     paysEmployees: estimatedBy(method.fillMedian),
     workForThemselves: estimatedBy(method.fillMedian),
-    workers: estimatedBy(method.timSplit, method.sectorSplitCluster),
+    workers: estimatedBy(method.sectorSplitCluster, method.timSplit),
     buysFrom: table.industries.buysFrom.CHN,
     soldToHouseholds: table.industries.soldToHouseholds.CHN,
     soldToTheState: table.industries.soldToTheState.CHN,

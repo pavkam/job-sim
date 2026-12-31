@@ -3,7 +3,7 @@
 This page writes the rules of the model down as equations and says, for each, why it must hold. A rule is one of three kinds:
 
 - **Identity**: true by counting or by the national accounts, whatever any study finds. If the code breaks one, the code is wrong.
-- **Evidence**: its form or size comes from a study, named by its effect ID in `data/effects`.
+- **Evidence**: its form or size comes from a study, named by its effect ID in `model/effects`.
 - **Judgement**: our own choice, where no study can or did give it. It has a low and a high like any effect.
 
 Every rule here has a proof in [`src/engine/proofs/`](../../src/engine/proofs/) with the same label (C1, L3, …). The proofs run on real countries from `public/data` and on scenarios drawn by a seeded generator (`drawCase` in [cases.ts](../../src/engine/proofs/cases.ts)), so a failing proof names the seed and the scenario, and anyone can run it again. They are part of `npm test` and take about 35 seconds on one core.
@@ -428,7 +428,11 @@ Earnings are value added, not a price: the newcomer's work replaces the company'
 **H14. Every dollar of lost pay is somewhere**, in every month. With $\Delta W$ the change of pay, $W^{\text{prices}}$ what cheaper goods make of it, $\Delta T^{\text{profit}}$ and $\Delta T^{\text{goods}}$ the taxes on profits and on what is bought, $f$ = `profit_owned_abroad`, $S$ what the state pays companies on top, and $K$ what is stolen from companies on top of the start (H7):
 
 $$
-W^{\text{prices}} - \Delta W = W^{\text{prices}} - \Delta Y + \Delta T^{\text{profit}} + \Delta T^{\text{goods}} + f\,\Omega + (1 - f)\,\Omega - S + K - G, \qquad \Omega = \Delta\Pi - \Delta T^{\text{profit}} - \Delta T^{\text{goods}}
+\begin{aligned}
+W^{\text{prices}} - \Delta W ={}& W^{\text{prices}} - \Delta Y \\
+&+ \Delta T^{\text{profit}} + \Delta T^{\text{goods}} \\
+&+ f\,\Omega + (1 - f)\,\Omega - S + K - G
+\end{aligned}, \qquad \Omega = \Delta\Pi - \Delta T^{\text{profit}} - \Delta T^{\text{goods}}
 $$
 
 In words: lost pay comes back as cheaper goods, is no longer made, goes abroad for machines (the part of $-\Delta Y$ with the cause `machines`), to the state, to owners abroad, to owners here, who spend it or keep it, or to those who steal. Identity, from C7. GDP counts goods at what buyers pay, so profits here hold the tax in that price. It is never the owners', so it comes off. [accounts.ts](../../src/engine/accounts.ts) reads it off any run. Proofs in [accounts.test.ts](../../src/engine/proofs/accounts.test.ts).
@@ -438,7 +442,10 @@ In words: lost pay comes back as cheaper goods, is no longer made, goes abroad f
 **H16. What everyone here lends is what is lent abroad**, but for the payments nobody gets. Households and companies together lend what they earn after taxes and payments from the state less what they buy, the state lends its balance:
 
 $$
-\big(\Delta W + \Delta\Pi + K - \Delta T + \Delta X^{\text{welfare}} + L - \Delta C - \Delta I\big) + \Delta B + N = \Delta(X - M) + G
+\begin{aligned}
+&\big(\Delta W + \Delta\Pi + K - \Delta T + \Delta X^{\text{welfare}} + L - \Delta C - \Delta I\big) \\
+&+ \Delta B + N = \Delta(X - M) + G
+\end{aligned}
 $$
 
 $X$ and $M$ are in prices of the start, so $G$ makes them what is paid (X8).
@@ -817,7 +824,7 @@ each part less its average over all moneys, weighted by trade. $S$ is interest p
 
 **X5. A money and what its country owns abroad fit each other in the same month**: $\ln v_m = z_m - \alpha\,(\ln v_m - \ln v_{m-1})$, with $z_m$ the wanted value at last month's worth and $\alpha$ how much less lenders ask when the money falls. Solved exactly, so the money never swings past the goal, however much is owned in foreign money (Mauritius). Identity of the method.
 
-**X6. A bank that sells its own money only keeps it from rising**, at most to where it was, at most by what the cut that the floor holds back would have done, and at most by what it bought in the past: $-B_m \le \min\big(\max(0,\,i_{\text{floor}} - i^{\text{wished}}_m - \text{bonds})\,T,\ \text{bought}\,Y^0 / h\big)$. So it ends smoothly as the rate leaves the floor. What it keeps down raises the others: the sum in X1 stays 0. Accounting: whoever sells a money buys another.
+**X6. A bank that sells its own money only keeps it from rising**, at most to where it was, at most by what the cut that the floor holds back would have done, and at most by what it bought in the past: $-B_m \le \min(c_m,\ k_m)$, with the cut $c_m = \max(0,\,i_{\text{floor}} - i^{\text{wished}}_m - \text{bonds})\,T$ and the past $k_m = \text{bought}\,Y^0 / h$. So it ends smoothly as the rate leaves the floor. What it keeps down raises the others: the sum in X1 stays 0. Accounting: whoever sells a money buys another.
 
 **X7. Where a cheaper money wouldn't help trade, trade doesn't move it**: with $\kappa$ the part of what is sold that is made here, $\eta$ how far buyers move in the end, $X^0$ and $M^0$ trade at the start,
 
@@ -836,7 +843,10 @@ Where $h \ge n$ that is $S / h$, the price that brings $S$ back. Where $h$ is sm
 **X8. What a country gains by its money, its companies get**: with $w_m = v_m\,q_m$ how much more the money buys abroad, $M'$ and $X'$ what is bought and sold there in prices of the start, $b$ the part of the bills in the own money, $\kappa$ the part of what is sold that is made here and $\tilde v$ the worth at which the other bills were last set,
 
 $$
-G_m = \big(M'_m - (1 - \kappa) X'_m\big)\big(1 - 1/w_m\big) + \kappa\,X'_m\,(1 - b)\,\big(\tilde v_m / v_m - 1\big).
+\begin{aligned}
+G_m ={}& \big(M'_m - (1 - \kappa) X'_m\big)\big(1 - 1/w_m\big) \\
+&+ \kappa\,X'_m\,(1 - b)\,\big(\tilde v_m / v_m - 1\big)
+\end{aligned}
 $$
 
 The same $G$ is in profits and in the account with all others, so nothing is won here that isn't paid there. A part reaches buyers through prices (`cost_price_pass_through`), and pay buys more by that much. Accounting: the gain from trade when prices abroad and at home part. Parts bought to be sold on are paid in other money on both sides, so nothing of them is left.
@@ -846,7 +856,10 @@ The same $G$ is in profits and in the account with all others, so nothing is won
 **X10. What has one price in the world keeps its buyers and brings less when the money rises**: with $\omega^X$ and $\omega^M$ the parts of exports and imports that are fuel, ores and metals or food (`world_price_share_exports`, `world_price_share_imports`), no price moves a buyer of them, and $G_m$ of X8 becomes
 
 $$
-G_m = \big(M'_m - (1 - \kappa) X'_m - \kappa\,\omega^X X'_m\big)\big(1 - 1/w_m\big) + \kappa\,(1 - \omega^X)\,X'_m\,(1 - b)\,\big(\tilde v_m / v_m - 1\big),
+\begin{aligned}
+G_m ={}& \big(M'_m - (1 - \kappa) X'_m - \kappa\,\omega^X X'_m\big)\big(1 - 1/w_m\big) \\
+&+ \kappa\,(1 - \omega^X)\,X'_m\,(1 - b)\,\big(\tilde v_m / v_m - 1\big)
+\end{aligned}
 $$
 
 $$
@@ -913,7 +926,7 @@ An experiment with no AI story: the state buys 1% of the GDP of the start a year
 
 ## Ranges
 
-The band around a line is the spread of 200 runs, each with every effect drawn between its low and its high ([Ranges](ranges.md)). Effects measured in the same crises or working through the same channel are likely wrong together, so they are drawn together (data/ties, by research). With $u_i$ an effect's own evenly spread position, $v_g$ its group's, $\ell_i$ its loading and $d_i = \pm 1$ its direction in the group, the position used is
+The band around a line is the spread of 200 runs, each with every effect drawn between its low and its high ([Ranges](ranges.md)). Effects measured in the same crises or working through the same channel are likely wrong together, so they are drawn together (model/effects/ties.ts, by research). With $u_i$ an effect's own evenly spread position, $v_g$ its group's, $\ell_i$ its loading and $d_i = \pm 1$ its direction in the group, the position used is
 
 $$
 p_i = \Phi\big(d_i\,\ell_i\,\Phi^{-1}(v_g) + \sqrt{1 - \ell_i^2}\;\Phi^{-1}(u_i)\big),
@@ -938,7 +951,7 @@ a one-factor Gaussian copula. Proofs in [ties.test.ts](../../src/engine/proofs/t
 | F1 | C14, L1 | Lithuania, no shock: the fifths start at the published shares, which add up to 1.0002, and from month 1 they are divided by their sum, so they jump | `Distribution` in [distribution.ts](../../src/engine/model/distribution.ts): entry 0 is not divided by the sum | closed by the architect: entry 0 is divided too |
 | F2 | C7 | the United States, 3% of every group a year for three years, cheaper hiring: pay + profits exceed GDP by exactly the policy's cost, 0.06% of GDP | the subsidy is counted in profits, as it should be; the pages say GDP = pay + profits | the code agrees with the national accounts; [Companies](companies.md) says "less subsidies" now: closed |
 | F3 | C15 | Lithuania, seed 1 of the proofs: jobs lost as a result are −3 in month 2 | the series is net of jobs that customers bring back | closed: the metric's words say that below zero it is jobs gained |
-| F4 | C16 | at the start, taxes by kind exceed the state's income by 68% in Costa Rica, 45% in Guinea, 41% in Bolivia, 19% in Tunisia, 15% in Morocco, 14% in Barbados and Guatemala, 5% in Togo, 3% in Jamaica | the sources of taxes by kind and of the state's income don't cover the same parts of the state; [start.ts](../../src/engine/model/start.ts) takes both as they are | closed: taxes are now counted for the same part of the state as its income, in [countries_state_taxes.csv](../../data/facts/countries_state_taxes.csv), with the commit "Facts: taxes counted for the same part of the state as its income, spending and balance" |
+| F4 | C16 | at the start, taxes by kind exceed the state's income by 68% in Costa Rica, 45% in Guinea, 41% in Bolivia, 19% in Tunisia, 15% in Morocco, 14% in Barbados and Guatemala, 5% in Togo, 3% in Jamaica | the sources of taxes by kind and of the state's income don't cover the same parts of the state; [start.ts](../../src/engine/model/start.ts) takes both as they are | closed: taxes are now counted for the same part of the state as its income, with the commit "Facts: taxes counted for the same part of the state as its income, spending and balance" |
 | F5 | M1 | any run with the answer "the state hires" (Pakistan, seed 10 of the proofs: GDP 0.16% above capacity in month 84) | capacity counts companies only, GDP also what the state's new jobs make | the code is right; the (i) of capacity should say so |
 | F6 | S3 | Italy, seed 28 of builder.test.ts (answers printed by the test): by 2045 the builder drew new jobs for 32.0% of the jobs at the start, the run filled 31.6%; the 0.33% waiting for people are in no line | the places waiting are kept inside [labour.ts](../../src/engine/model/labour.ts) (`open`) and not in the run | open |
 | F7 | G5 | the world, every group losing 3% a year for three years (office work 6%): the world's unemployment is 8.96% in month 37, its people give 8.95% | [world.ts](../../src/engine/world.ts) averages rates by the workforce at the start (`combine: 'people'`), while the workforce itself changes | closed: the world takes the people of all countries, and the causes share the small difference |
@@ -962,6 +975,7 @@ a one-factor Gaussian copula. Proofs in [ties.test.ts](../../src/engine/proofs/t
 | F25 | R | Turkey, a rate of 36% and prices rising by about 27% a year: a cut of 10 points is 7.9 points of what money buys, and the engine counts 10. At 2% inflation it would be 9.8 | `realRate` in [money.ts](../../src/engine/model/money.ts) takes inflation off as a difference, and the real rate is $(1+i)/(1+\pi) - 1$ | right in the path of prices (task 1167), today's engine still open |
 | F26 | H22 | places lost, 5% in each of two years, nothing else: after 20 years GDP is 9.7% lower in the United States, 10% in Germany and Denmark, 9% in Brazil and India, as low as in year 10. Jobs are 6.1, 8.1, 8.9, 1.9 and 0.3% lower. So in India nearly all work again and make nothing more | what can be made falls by the output that was drawn as lost and no place is built in its stead ([output.ts](../../src/engine/model/output.ts)). Who is hired because pay fell is taken to stand in for machines and adds nothing to it | waits for places in a run (task 1044) |
 | F27 | RL, against reality | Brazil, October 2016 to December 2020, the bank's rate 12.2 points down: by the rule companies pay 9.8 points less on running loans, in reality 5.9. On home loans 7.2 against 0.9. People's other loans move too little by the rule | every loan that doesn't follow the bank takes its rate when it is set anew ([runningLoans.ts](../../src/engine/model/runningLoans.ts)). In Brazil 20% of what companies owe and 30% of what people owe, almost all of it home loans, is tied to other rates, and by law those of home loans move much less. That doesn't explain all of it for companies. For people's other loans, those who pay carry those who don't, and how many loans fail isn't known by country, so a point counts as a point | open: waits for these two parts as facts. No number is changed to fit |
+| F28 | closing alone, against reality | Companies in Japan, 2014 to 2019: 38% make a loss in a year, and 58% of those make one again in the next. By [the rule for closing](closing.md), with a fifth of the places drawing new luck in a year, about 89% would | luck lasts far too long at `newLuck` 0.2 ([openPlaces.ts](../../src/engine/model/openPlaces.ts)). Whether one kind of luck that changes faster is enough, or a second one that passes is needed, these two numbers can't say. How many places close hardly hangs on it: with 10% fewer customers 7.3% after a year at 0.2 and 6.8% at 0.7 | open, before the rule goes into a run |
 
 ## The scenario builder
 
@@ -989,7 +1003,7 @@ $$
 
 - $C_t$: what AI can do, today 1. $g$: growth a year, $J$: the jump. The player's dials. $g$ goes from 0 to 200% a year; evidence for its default and range (its record is named ai ability growth in the builder: 0.77, from 0.35 to 2.26).
 - $R_{o,t}$: the share of the tasks of $o$ that AI can do. $h_o$: the share of its tasks that need hands, which software can't reach (our judgement, in `src/scenario/judgements.ts`). Each step of ability takes the same share of the tasks still within reach, so $R = e_o$ today for every $h_o$, it rises with ability and exposure and stays below $1 - h_o$. With $h_o = 0$ it is $1 - (1 - e_o)^{C_t}$. It needs $e_o \le 1 - h_o$, or the power of a negative number is not defined. Judgement. Proposed by the builder on 2026-12-29 and accepted: better software alone would otherwise reach half of a driver's tasks.
-- $U_{o,t}$: the share in use, beyond what the start year already has. $h$: years until half of what AI can do is in use, the player's dial. Adoption is S-shaped: $s(t)$ is the logistic share of companies that use it. Its speed is that of the United States, $r = \ln\frac{1 + a_{\text{US}}}{a_{\text{US}}} / h$ with $a_{\text{US}} = 0.32$ (data/effects/labour_uptake.csv), and only its start moves by country: $a_c = \min\big(0.95,\ a_{\text{US}}\,e^{5.29\,(p_c - 0.771)}\big)$, with $p_c$ the IMF's AI preparedness index ($a_c = a_{\text{US}}$ without one). With $R$ fixed, $U_t = R\,\frac{s(t) - a_c}{1 - a_c}$, so half is in use after $h\,\ln\frac{1 + a_c}{a_c} / \ln\frac{1 + a_{\text{US}}}{a_{\text{US}}}$ years, $h$ itself in the United States. Since $s$ rises and stays below 1, $0 < k_t < 1$: $U$ never passes $R$ and never falls while $R$ doesn't. For robots $a = 0.1$, with $t$ from the year they come. Changed on 2026-12-29 (756c74cc from a constant $k$; c46d640d the start by country). Judgement for the shape and the speed, evidence for $a$.
+- $U_{o,t}$: the share in use, beyond what the start year already has. $h$: years until half of what AI can do is in use, the player's dial. Adoption is S-shaped: $s(t)$ is the logistic share of companies that use it. Its speed is that of the United States, $r = \ln\frac{1 + a_{\text{US}}}{a_{\text{US}}} / h$ with $a_{\text{US}} = 0.32$ (model/effects/labourUptake.ts), and only its start moves by country: $a_c = \min\big(0.95,\ a_{\text{US}}\,e^{5.29\,(p_c - 0.771)}\big)$, with $p_c$ the IMF's AI preparedness index ($a_c = a_{\text{US}}$ without one). With $R$ fixed, $U_t = R\,\frac{s(t) - a_c}{1 - a_c}$, so half is in use after $h\,\ln\frac{1 + a_c}{a_c} / \ln\frac{1 + a_{\text{US}}}{a_{\text{US}}}$ years, $h$ itself in the United States. Since $s$ rises and stays below 1, $0 < k_t < 1$: $U$ never passes $R$ and never falls while $R$ doesn't. For robots $a = 0.1$, with $t$ from the year they come. Changed on 2026-12-29 (756c74cc from a constant $k$; c46d640d the start by country). Judgement for the shape and the speed, evidence for $a$.
 - Robots: $r_o = (1 - e_o)\,\rho_o$ of the tasks today, with $\rho_o$ the published robot exposure, and $h_o = \max(\text{our judgement}, r_o)$. Their reach $Q_{o,t}$ follows the same law as software on the work with hands, because AI steers them: their ability is AI's measured from the year $T$ they come, $C_t / C_T$, so it is 1 in that year and a leap in $T$ counts as already in it. If AI stops before $T$, robots stay at $r_o$. $Q \le h_o$ and $R \le 1 - h_o$, so $U^{\text{AI}} + U^{\text{robots}} \le 1$ and the two never do the same task; with robots and ability without end, all work is reached, without robots at most $1 - h_o$. Changed on 2026-12-29 (7c3130a4 the robot exposure, 040144df robots improve with AI, on the user's word). Judgement.
 - The ILO score $e_o$ is read as the share of tasks that AI can do today. No published step from score to share was found; the ILO says itself that exposure is not automation. A factor on $e_o$ would be the same as a lower ability today, which the growth dial already covers. Judgement (its record is named ai score as share in `src/scenario/judgements.ts`: 1, from 0.3 to 1).
 - $L(U)$: the share of an occupation's jobs lost when AI and robots do $U$ of its work. $d$, the player's dial (evidence for its default and range, its record named jobs per time saved: 0.5, from 0 to 0.85), is the part of the time saved that costs jobs while little is done; the more is done, the more of it costs jobs, because nobody pays for a job in which nothing is left to do. $L(0) = 0$, $L(1) = 1$ for every $d$ (all work done, all jobs gone), $L' = d + 2(1 - d)U \ge 0$, and $dU \le U^2 + dU(1 - U) = L \le U$: never more jobs lost than work done. $d = 1$ is the earlier $L = dU$; $d = 0$ still loses $U^2$. $s_{g,t}$, the scenario's `lost` share, is the yearly step of the group's total, so its years add up to $\sum_o w_o L(U_o) \le 1$. Changed on 2026-12-29 (040144df, on the user's word) from $dU$. Judgement: the simplest mix of "companies let go in proportion" and "companies keep people until little is left" that ends at all jobs gone; no published form was found.

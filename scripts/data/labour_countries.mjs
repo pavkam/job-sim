@@ -1,7 +1,7 @@
 // Builds data/taxonomy/countries.csv: every country with labour facts, every country on the map, and WLD.
 // Name: the map's plain name, else the ILOSTAT label. Region and income level: the ILOSTAT country table (World Bank income group, ILO region).
-import { readFileSync, writeFileSync } from 'node:fs';
-import { readTable, quote } from './lib/csv.mjs';
+import { quote } from './lib/csv.mjs';
+import { readFileSync, readTable, writeFileSync } from './lib/tables.mjs';
 
 const ilo = new Map();
 for (const r of readTable('data/raw/ilo_ref_area_toc.csv')) {

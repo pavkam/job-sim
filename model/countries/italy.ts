@@ -31,7 +31,7 @@ export const italy = countryModel({
     deathsOfWorkingAge: estimatedBy(method.workingAgeDeathsFromAdultMortality),
     suicides: by.population.suicides.of(6.99, 2021),
     beliefs: by.population.beliefs.of(
-      { christian: 0.808, muslim: 0.049, unaffiliated: 0.134, other: 0.009 },
+      { other: 0.009, christian: 0.808, muslim: 0.049, unaffiliated: 0.134 },
       2020,
       {
         at: 'The World Factbook, edition of January 2026, europe/it, People and Society: Religions',
@@ -105,7 +105,7 @@ export const italy = countryModel({
     lowestPay: by.work.lowestPay.eurostatMinimumWageNotes.of(0, 2026),
     agreementsCover: by.work.agreementsCover.oecdAgreements.of(1, 2025),
     workplaces: by.work.workplaces.eurostatCompanySize.of(
-      { small: 0.3994, middle: 0.201, large: 0.3996 },
+      { large: 0.3996, middle: 0.201, small: 0.3994 },
       2024,
       { at: 'sbs_sc_ovw, EMP_NR, B-S_X_O_S94, IT, 2024' },
     ),
@@ -241,7 +241,7 @@ export const italy = countryModel({
       note: 'End of 2025. loans and deposits 78.7, bonds 17.7, shares 53.7 billion dollars. A fund that the country counts outside the state is not in it, nor are the reserves of the central bank.',
     }),
     stateOwesTo: by.state.stateOwesTo.eurostatGov10ddGgd.of(
-      { abroad: 0.3433, central_bank: 0.1854, banks: 0.1995, funds: 0.1268, others: 0.145 },
+      { abroad: 0.3433, banks: 0.1995, central_bank: 0.1854, funds: 0.1268, others: 0.145 },
       2025,
       {
         at: 'gov_10dd_ggd, GD, S13, TOTAL, MIO_NAC, IT, 2025, sector2 S2, S121, S122_S123, S124-S129 over S1_S2',
@@ -255,39 +255,39 @@ export const italy = countryModel({
     ),
     budgetRule: by.state.budgetRule.euProtocol12.of({ number: 1 }, 2026),
     ruleLimits: joined(
-      by.state.ruleLimits.euProtocol12.of({ union: { debt: 0.6, deficit: 0.03 } }, 2026),
       by.state.ruleLimits.eu20241263.of(
-        { union: { debt_fall: 0.005, debt_fall_high: 0.01 } },
+        { union: { debt_fall_high: 0.01, debt_fall: 0.005 } },
         2026,
       ),
+      by.state.ruleLimits.euProtocol12.of({ union: { debt: 0.6, deficit: 0.03 } }, 2026),
       by.state.ruleLimits.eu20241264.of({ union: { deficit_cut: 0.005 } }, 2026),
     ),
-    ruleYears: by.state.ruleYears.of({ union: { plan: 4, plan_longest: 7 } }, 2026),
+    ruleYears: by.state.ruleYears.of({ union: { plan_longest: 7, plan: 4 } }, 2026),
   },
 
   taxation: normalTaxation.adjusted({
     brings: by.taxation.brings.oecdTaxes.of(
       {
-        income: 0.119985,
-        social: 0.126471,
-        profit: 0.027204,
-        consumption: 0.115967,
-        property: 0.0231967,
-        trade: 0.00138509,
         other: 0.0210487,
+        consumption: 0.115967,
+        income: 0.119985,
+        profit: 0.027204,
+        property: 0.0231967,
+        social: 0.126471,
+        trade: 0.00138509,
       },
       2025,
       {
         at: words(
           'OECD Global Revenue Statistics (DF_RSGLOBAL), sector S13, 2024, 42.50% of GDP; this kind is ',
           {
-            income: '27.6%',
-            social: '29.1%',
-            profit: '6.3%',
-            consumption: '26.6%',
-            property: '5.3%',
-            trade: '0.3%',
             other: '4.8%',
+            consumption: '26.6%',
+            income: '27.6%',
+            profit: '6.3%',
+            property: '5.3%',
+            social: '29.1%',
+            trade: '0.3%',
           },
           ' of the taxes, applied to tax_revenue',
         ),
@@ -382,59 +382,59 @@ export const italy = countryModel({
     sentHome: by.abroad.sentHome.of(0.00576543, 2025),
     sentAway: by.abroad.sentAway.of(0.00543637, 2025),
     exportsBilledIn: by.abroad.exportsBilledIn.of(
-      { USD: 0.1396, EUR: 0.7941, other: 0.06625 },
+      { other: 0.06625, EUR: 0.7941, USD: 0.1396 },
       2023,
       { note: note.exportsBilledIn3 },
     ),
     importsBilledIn: by.abroad.importsBilledIn.of(
-      { USD: 0.2326, EUR: 0.7613, other: 0.006022 },
+      { other: 0.006022, EUR: 0.7613, USD: 0.2326 },
       2023,
       { note: note.importsBilledIn3 },
     ),
     soldAtWorldPrice: by.abroad.soldAtWorldPrice.of(
-      { fuel: 0.0277, metals: 0.0215, food: 0.0969 },
+      { food: 0.0969, fuel: 0.0277, metals: 0.0215 },
       2025,
     ),
     boughtAtWorldPrice: by.abroad.boughtAtWorldPrice.of(
-      { fuel: 0.1108, metals: 0.0411, food: 0.0977 },
+      { food: 0.0977, fuel: 0.1108, metals: 0.0411 },
       2025,
     ),
     countryOwnsAbroad: by.abroad.countryOwnsAbroad.imfIipKinds.of(
       {
         all: 2.025,
-        direct: 0.3726,
-        shares: 0.6036,
         bonds: 0.4313,
+        derivatives: 0.1223,
+        direct: 0.3726,
         loans: 0.3266,
         reserves: 0.1684,
-        derivatives: 0.1223,
+        shares: 0.6036,
       },
       2025,
     ),
     countryOwesAbroad: by.abroad.countryOwesAbroad.of(
       {
         all: 1.874,
-        direct: 0.3326,
-        shares: 0.2331,
         bonds: 0.6035,
-        loans: 0.5934,
         derivatives: 0.1112,
+        direct: 0.3326,
+        loans: 0.5934,
+        shares: 0.2331,
       },
       2025,
     ),
     earns: by.abroad.earns.of(
       {
         all: 0.05172,
-        direct: 0.02142,
-        shares: 0.01248,
         bonds: 0.01046,
+        direct: 0.02142,
         loans: 0.006377,
         reserves: 0.0009891,
+        shares: 0.01248,
       },
       2025,
     ),
     pays: by.abroad.pays.of(
-      { all: 0.05622, direct: 0.01855, shares: 0.0088, bonds: 0.01773, loans: 0.01115 },
+      { all: 0.05622, bonds: 0.01773, direct: 0.01855, loans: 0.01115, shares: 0.0088 },
       2025,
     ),
     rateOfOtherBanks: estimatedBy(method.policyRateAbroad),
@@ -583,7 +583,7 @@ export const italy = countryModel({
   farms: {
     capitalPerWorker: estimatedBy(method.farmCapital),
     workers: by.farms.workers.of(
-      { employees: 0.5731, employers: 0.1736, alone: 0.2081, helping: 0.04517 },
+      { alone: 0.2081, employees: 0.5731, employers: 0.1736, helping: 0.04517 },
       2025,
       { at: 'EMP_TEMP_SEX_STE_ECO_NB, BA:2238, ECO_AGGREGATE_AGR, 2025' },
     ),
@@ -658,11 +658,11 @@ export const italy = countryModel({
     debtService: by.households.debtService.of(0.043, 2026),
     holds: by.households.holds.of(
       {
-        equity_listed: 0.083133,
-        business_unlisted: 0.13269,
-        housing: 0.52041,
-        deposits: 0.13066,
         bonds: 0.041615,
+        business_unlisted: 0.13269,
+        deposits: 0.13066,
+        equity_listed: 0.083133,
+        housing: 0.52041,
         pensions: 0.091492,
       },
       2024,
@@ -683,8 +683,8 @@ export const italy = countryModel({
     livesAs: by.households.livesAs.of(
       {
         alone: 0.1525,
-        couple: 0.1326,
         couple_children: 0.5927,
+        couple: 0.1326,
         parent_alone: 0.04952,
         wider: 0.0727,
       },
@@ -694,8 +694,8 @@ export const italy = countryModel({
           'GED_TWAP_HHT_NB, BA:325, ',
           {
             alone: 'HHT_AGGREGATE_O,',
-            couple: 'HHT_AGGREGATE_C,',
             couple_children: 'HHT_AGGREGATE_K,',
+            couple: 'HHT_AGGREGATE_C,',
             parent_alone: 'HHT_AGGREGATE_L,',
             wider: 'HHT_AGGREGATE_E,',
           },
@@ -705,19 +705,19 @@ export const italy = countryModel({
     ),
     atWorkByHousehold: by.households.atWorkByHousehold.of(
       {
-        women: {
-          alone: 0.7784,
-          couple: 0.6782,
-          couple_children: 0.5625,
-          parent_alone: 0.6772,
-          wider: 0.4778,
-        },
         men: {
           alone: 0.8203,
-          couple: 0.8917,
           couple_children: 0.8878,
+          couple: 0.8917,
           parent_alone: 0.896,
           wider: 0.6831,
+        },
+        women: {
+          alone: 0.7784,
+          couple_children: 0.5625,
+          couple: 0.6782,
+          parent_alone: 0.6772,
+          wider: 0.4778,
         },
       },
       2020,
@@ -725,16 +725,16 @@ export const italy = countryModel({
         at: words(
           'GED_PEPR_SEX_HHT_CHL_RT, BA:325, ',
           {
-            'women.alone': 'SEX_F, HHT_AGGREGATE_O,',
             'men.alone': 'SEX_M, HHT_AGGREGATE_O,',
-            'women.couple': 'SEX_F, HHT_AGGREGATE_C,',
-            'men.couple': 'SEX_M, HHT_AGGREGATE_C,',
-            'women.couple_children': 'SEX_F, HHT_AGGREGATE_K,',
             'men.couple_children': 'SEX_M, HHT_AGGREGATE_K,',
-            'women.parent_alone': 'SEX_F, HHT_AGGREGATE_L,',
+            'men.couple': 'SEX_M, HHT_AGGREGATE_C,',
             'men.parent_alone': 'SEX_M, HHT_AGGREGATE_L,',
-            'women.wider': 'SEX_F, HHT_AGGREGATE_E,',
             'men.wider': 'SEX_M, HHT_AGGREGATE_E,',
+            'women.alone': 'SEX_F, HHT_AGGREGATE_O,',
+            'women.couple_children': 'SEX_F, HHT_AGGREGATE_K,',
+            'women.couple': 'SEX_F, HHT_AGGREGATE_C,',
+            'women.parent_alone': 'SEX_F, HHT_AGGREGATE_L,',
+            'women.wider': 'SEX_F, HHT_AGGREGATE_E,',
           },
           ' 2020',
         ),
@@ -748,11 +748,11 @@ export const italy = countryModel({
   homes: {
     tenure: by.homes.tenure.oecdHm13.of(
       {
-        own_outright: 0.6517,
+        other: 0.06438,
         own_mortgage: 0.1003,
+        own_outright: 0.6517,
         rent_market: 0.1625,
         rent_reduced: 0.02112,
-        other: 0.06438,
       },
       2024,
     ),

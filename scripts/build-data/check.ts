@@ -183,7 +183,7 @@ export function findProblems(data: Data): string[] {
       say(row, 'year must have four digits');
     }
     if (!sourceIds.has(source)) {
-      say(row, `no source "${source}" in data/sources`);
+      say(row, `no source "${source}" in model/sources.ts`);
     }
     if (locator === '') {
       say(row, 'no locator: where in the source is it?');
@@ -195,7 +195,7 @@ export function findProblems(data: Data): string[] {
       say(row, 'an estimate needs a method_id');
     }
     if (method !== '' && !methodIds.has(method)) {
-      say(row, `no method "${method}" in data/methods`);
+      say(row, `no method "${method}" in model/methods.ts`);
     }
   };
   facts.forEach(row => checkFact(row));
@@ -231,7 +231,7 @@ export function findProblems(data: Data): string[] {
       say(row, `unknown check "${check}" or result "${result}"`);
     }
     if (second !== '' && !sourceIds.has(second)) {
-      say(row, `no source "${second}" in data/sources`);
+      say(row, `no source "${second}" in model/sources.ts`);
     }
     if ((row.cells.checked_by ?? '') === '' || !isDay(row.cells.checked_on)) {
       say(row, 'who checked it, and on which day?');
@@ -247,7 +247,7 @@ export function findProblems(data: Data): string[] {
   const episodeValues = new Map(episodes.map(row => [episodeId(row), Number(row.cells.value)]));
   for (const row of episodeChecks) {
     if (!episodeIds.has(episodeId(row))) {
-      say(row, `checks ${episodeId(row)}, which isn't in data/episodes`);
+      say(row, `checks ${episodeId(row)}, which isn't in model/past`);
     }
     // How it works puts second values in the place of ours, so a yearly growth beside a size would make nonsense.
     const times = Number(row.cells.second_value) / (episodeValues.get(episodeId(row)) ?? 1);
@@ -267,7 +267,7 @@ export function findProblems(data: Data): string[] {
     // A sum of neighbouring codes, such as the ISIC sections B-F, counts as a check of the whole indicator.
     const range = /^[A-Z0-9]+-[A-Z0-9]+$/.test(row.cells.category ?? '');
     if (!checkable.has(range ? wholeId(row) : factId(row))) {
-      say(row, `checks ${factId(row)}, which isn't in data/facts`);
+      say(row, `checks ${factId(row)}, which isn't in model/`);
     }
     checkCheck(row);
   }
@@ -286,7 +286,7 @@ export function findProblems(data: Data): string[] {
     const { low, high, covers = '', source_id: from = '', locator = '' } = row.cells;
     const value = values.get(factId(row));
     if (value === undefined) {
-      say(row, `an error of ${factId(row)}, which isn't a published number in data/facts`);
+      say(row, `an error of ${factId(row)}, which isn't a published number in model/`);
     } else if (
       !(isNumber(low) && isNumber(high)) ||
       !(Number(low) < Number(high) && Number(low) <= value && value <= Number(high))
@@ -304,7 +304,7 @@ export function findProblems(data: Data): string[] {
   const effectIds = new Set<string>();
   for (const row of effects) {
     const { effect_id: id = '', applies_to: where = '', confidence = '' } = row.cells;
-    // data/effects/cohorts.csv has one row for each cohort, in a column of its own. Elsewhere it is empty.
+    // model/effects/cohorts.ts has one row for each cohort, in a column of its own. Elsewhere it is empty.
     const key = `${id}/${where}/${row.cells.cohort ?? ''}`;
     if (id === '' || effectIds.has(key)) {
       say(row, `effect ${key} is nameless or there twice`);
@@ -319,7 +319,7 @@ export function findProblems(data: Data): string[] {
     }
     const from = listOf(row.cells.source_ids);
     if (from.length === 0 || from.some(source => !sourceIds.has(source))) {
-      say(row, 'needs source_ids that are in data/sources');
+      say(row, 'needs source_ids that are in model/sources.ts');
     }
     if ((row.cells.locator ?? '') === '') {
       say(row, 'no locator: which page or abstract?');

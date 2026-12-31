@@ -11,10 +11,10 @@ export const pays: readonly Check[] = [
     ABW: { all: [2.5], direct: [2.5], loans: [2.5] },
     BHR: {
       all: ['-14.0'],
-      direct: ['-14.0'],
-      shares: ['-14.0'],
       bonds: ['-14.0'],
+      direct: ['-14.0'],
       loans: ['-14.0'],
+      shares: ['-14.0'],
     },
     CHN: { all: [0.4], direct: [0.4] },
     JAM: { all: [1.7], direct: [1.7], loans: [1.7] },

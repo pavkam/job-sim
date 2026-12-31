@@ -10,8 +10,8 @@ export const ownShares = {
   USA: estimated(
     share(
       row(COHORTS)([
-        0.523, 0.523, 0.523, 0.523, 0.598, 0.598, 0.815, 0.815, 0.598, 0.815, 0.523, 0.523, 0.598,
-        0.598, 0.598, 0.598, 0.598, 0.598, 0.815, 0.815, 0.815, 0.523, 0.523, 0.598, 0.815, 0.598,
+        0.523, 0.523, 0.523, 0.523, 0.598, 0.598, 0.815, 0.815, 0.598, 0.815, 0.523, 0.523, 0.815,
+        0.598, 0.598, 0.598, 0.598, 0.523, 0.523, 0.815, 0.598, 0.815, 0.815, 0.598, 0.598, 0.598,
         0.598,
       ]),
     ),
@@ -20,9 +20,9 @@ export const ownShares = {
       words(
         'SCFP2022.csv, family heads aged 25-64 who work for someone else (OCCAT1 1), occupation class OCCAT2 ',
         {
-          'farm_labour farm_sellers factory builders drivers labourers farm_workers builders_drivers':
+          'factory farm_labour drivers labourers builders_drivers builders farm_sellers farm_workers':
             '"other (production, craft, repair, operators, labourers, farm work)",',
-          'health teachers software business_pro knowledge_other managers health_teaching':
+          'teachers software health business_pro health_teaching knowledge_other managers':
             '"managerial or professional",',
           rest: '"technical, sales or services",',
         },
@@ -32,9 +32,9 @@ export const ownShares = {
       words(
         'Share of families holding any shares, directly or through funds or retirement accounts, 90% interval ',
         {
-          'farm_labour farm_sellers factory builders drivers labourers farm_workers builders_drivers':
+          'factory farm_labour drivers labourers builders_drivers builders farm_sellers farm_workers':
             '0.47 to 0.56.',
-          'health teachers software business_pro knowledge_other managers health_teaching':
+          'teachers software health business_pro health_teaching knowledge_other managers':
             '0.80 to 0.84.',
           rest: '0.56 to 0.64.',
         },

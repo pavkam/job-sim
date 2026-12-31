@@ -1,8 +1,0 @@
-method_id,title,explanation,formula,inputs
-m_policy_rate_abroad,What the other central banks ask,"The mean of the rates that all other central banks set. A money counts for more if the countries that pay with it buy and sell more abroad.
-
-Who counts as one
-Countries that share a money, use the money of another or hold theirs to it count with the bank that sets its rate. So all of the euro area is one, and Saudi Arabia counts with the US dollar. The own money of a place is left out with everybody on it.
-
-What it leaves out
-Places whose rate we don’t know. They make up 5.1% of all trade.",mean = sum(rate of each other money * trade of the countries on it) / sum(trade of the countries on it),policy_rate|monetary_regime|anchor_currency|exports|imports|gdp

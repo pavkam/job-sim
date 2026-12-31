@@ -8,9 +8,10 @@
 // data/effects/bank_rescues.csv and data/sources/bank_rescues.csv. RESUME=1 uses the saved downloads. Needs pdftotext and unzip.
 // Downloads are parsed, never executed.
 import { execFileSync } from 'node:child_process';
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
-import { parseLine, quote, readTable } from './lib/csv.mjs';
+import { mkdirSync } from 'node:fs';
+import { parseLine, quote } from './lib/csv.mjs';
 import { curl } from './lib/download.mjs';
+import { existsSync, readFileSync, readTable, save, writeFileSync } from './lib/tables.mjs';
 
 const RAW = 'data/raw/banks';
 const READ = '2026-12-29';
@@ -270,3 +271,4 @@ const sources = [
 writeFileSync('data/sources/bank_rescues.csv', ['source_id,title,publisher,url,accessed,licence', ...sources.map(r => r.map(quote).join(','))].join('\n') + '\n');
 console.log(effects.map(e => e[0] + ' ' + e[9] + ' ' + e[4] + ' (' + e[5] + '..' + e[6] + ')').join('\n'));
 console.log('company_debt: ' + gdd.size + ' measured, ' + (countries.length - gdd.size) + ' estimated; BIS compared ' + checks.filter(c => c[4] === 'bis_total_credit').length + ', differing ' + checks.filter(c => c[4] === 'bis_total_credit' && c[7] !== 'agrees').length + '; crises ' + crises.length + ', unknown names: ' + [...unknown].join(', ') + '; slumps ' + slumps.length);
+await save();

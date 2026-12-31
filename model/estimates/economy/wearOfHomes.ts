@@ -18,7 +18,6 @@ const shared = list.of(0.0256, 2025, {
 });
 
 export const wearOfHomes = {
-  USA: shared,
   AFG: list.of(0.0256, 2025),
   AGO: list.of(0.0256, 2025),
   ALB: list.of(0.0256, 2025),
@@ -160,6 +159,7 @@ export const wearOfHomes = {
   UGA: list.of(0.0256, 2025),
   UKR: list.of(0.0256, 2025),
   URY: shared,
+  USA: shared,
   UZB: list.of(0.0256, 2025),
   VCT: list.of(0.0256, 2025),
   VEN: list.of(0.0256, 2025),

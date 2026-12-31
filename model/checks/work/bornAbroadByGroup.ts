@@ -2,6 +2,16 @@ import { check, type Check } from '../../kit/check';
 
 export const bornAbroadByGroup: readonly Check[] = [
   check(
+    'range',
+    'no_second_source',
+    'researcher-2',
+    '2026-12-30',
+    'All 8 values from 0 to 1. No second source by kind of work',
+  ).of({
+    'ABW AFG AND ARM ASM ATG AZE BFA BGR BHR BLR BMU BRB BTN BWA CAF CAN CHN CMR COG COM CPV CUB CUW CYM DJI DMA DZA EGY ERI FRO FSM GAB GEO GNB GNQ GRC GRL GUM HKG HRV HTI HUN IMN IND IRN JAM JOR JPN KAZ KEN KGZ KNA KOR KWT LBN LBY LCA LIE LKA LSO LTU MAC MAR MCO MDA MDG MDV MLT MMR MNP MOZ MRT MYS NAM NCL NGA NIC NPL NZL OMN PHL POL PRI PRK PRT PRY PYF QAT ROU SAU SEN SGP SLB SLV SMR SSD STP SVK SXM SYR TCA TCD TJK TKM TTO TUN TWN UKR UZB VCT VEN VGB VIR VNM YEM ZAF':
+      'whole',
+  }),
+  check(
     'total',
     'agrees',
     'researcher-2',
@@ -116,15 +126,5 @@ export const bornAbroadByGroup: readonly Check[] = [
     VUT: [0.0071, 19.3, 0.0059, 0.0071, 0.0059],
     WLF: [0.1499, 16.5, 0.1286, 0.1499, 0.1286],
     WSM: [0.02, 24.1, 0.0161, 0.02, 0.0161],
-  }),
-  check(
-    'range',
-    'no_second_source',
-    'researcher-2',
-    '2026-12-30',
-    'All 8 values from 0 to 1. No second source by kind of work',
-  ).of({
-    'AND ARM COM CPV KOR LCA MLT NAM NZL PRY TCD TTO UKR ZAF ABW AFG ASM ATG AZE BFA BGR BHR BLR BMU BRB BTN BWA CAF CAN CHN CMR COG CUB CUW CYM DJI DMA DZA EGY ERI FRO FSM GAB GEO GNB GNQ GRC GRL GUM HKG HRV HTI HUN IMN IND IRN JAM JOR JPN KAZ KEN KGZ KNA KWT LBN LBY LIE LKA LSO LTU MAC MAR MCO MDA MDG MDV MMR MNP MOZ MRT MYS NCL NGA NIC NPL OMN PHL POL PRI PRK PRT PYF QAT ROU SAU SEN SGP SLB SLV SMR SSD STP SVK SXM SYR TCA TJK TKM TUN TWN UZB VCT VEN VGB VIR VNM YEM':
-      'whole',
   }),
 ];

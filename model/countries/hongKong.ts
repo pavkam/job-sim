@@ -31,7 +31,7 @@ export const hongKong = countryModel({
     deathsOfWorkingAge: estimatedBy(method.workingAgeDeathsFromAdultMortality),
     suicides: estimatedBy(method.gapMedianPeers),
     beliefs: by.population.beliefs.of(
-      { christian: 0.12, muslim: 0.042, buddhist: 0.279, hindu: 0.014, other: 0.545 },
+      { other: 0.545, buddhist: 0.279, christian: 0.12, hindu: 0.014, muslim: 0.042 },
       2016,
       {
         at: 'The World Factbook, edition of January 2026, east-n-southeast-asia/hk, People and Society: Religions',
@@ -114,11 +114,11 @@ export const hongKong = countryModel({
       }),
       estimatedBy(
         method.occupationSplitCluster,
-        method.detailPublishedNurses,
         method.detailSplitUs,
+        method.detailPublishedNurses,
       ),
     ),
-    pay: estimatedBy(method.healthPayRelation, method.payByOccupationUsSpread),
+    pay: estimatedBy(method.payByOccupationUsSpread, method.healthPayRelation),
     byIsco: by.jobs.byIsco.of(
       {
         '1': 420_425,
@@ -210,24 +210,24 @@ export const hongKong = countryModel({
   taxation: normalTaxation.adjusted({
     brings: by.taxation.brings.oecdTaxes.of(
       {
-        income: 0.0315992,
-        social: 0,
-        profit: 0.0578237,
-        consumption: 0.0139499,
-        property: 0.0327365,
-        trade: 0,
         other: 0.0042959,
+        consumption: 0.0139499,
+        income: 0.0315992,
+        profit: 0.0578237,
+        property: 0.0327365,
+        social: 0,
+        trade: 0,
       },
       2025,
       {
         at: words(
           'OECD Global Revenue Statistics (DF_RSGLOBAL), sector S1311, 2024, 13.28% of GDP; this kind is ',
           {
+            other: '3.1%',
+            consumption: '9.9%',
             income: '22.5%',
             profit: '41.2%',
-            consumption: '9.9%',
             property: '23.3%',
-            other: '3.1%',
             rest: '0.0%',
           },
           ' of the taxes, applied to tax_revenue',
@@ -284,22 +284,22 @@ export const hongKong = countryModel({
     exportsBilledIn: estimatedBy(method.billedFill),
     importsBilledIn: estimatedBy(method.billedFill),
     soldAtWorldPrice: by.abroad.soldAtWorldPrice.of(
-      { fuel: 0.0009, metals: 0.0174, food: 0.0128 },
+      { food: 0.0128, fuel: 0.0009, metals: 0.0174 },
       2025,
     ),
     boughtAtWorldPrice: by.abroad.boughtAtWorldPrice.of(
-      { fuel: 0.0193, metals: 0.0163, food: 0.0314 },
+      { food: 0.0314, fuel: 0.0193, metals: 0.0163 },
       2025,
     ),
     countryOwnsAbroad: by.abroad.countryOwnsAbroad.imfIipKinds.of(
       {
         all: 18.09,
-        direct: 6.279,
-        shares: 3.995,
         bonds: 2.493,
+        derivatives: 0.2746,
+        direct: 6.279,
         loans: 4.043,
         reserves: 1.002,
-        derivatives: 0.2746,
+        shares: 3.995,
       },
       2025,
       {
@@ -312,11 +312,11 @@ export const hongKong = countryModel({
     countryOwesAbroad: by.abroad.countryOwesAbroad.of(
       {
         all: 12.22,
-        direct: 6.628,
-        shares: 1.194,
         bonds: 0.3503,
-        loans: 3.724,
         derivatives: 0.3203,
+        direct: 6.628,
+        loans: 3.724,
+        shares: 1.194,
       },
       2025,
       {
@@ -329,11 +329,11 @@ export const hongKong = countryModel({
     earns: by.abroad.earns.of(
       {
         all: 0.6731,
-        direct: 0.3918,
-        shares: 0.09079,
         bonds: 0.0806,
+        direct: 0.3918,
         loans: 0.07679,
         reserves: 0.03319,
+        shares: 0.09079,
       },
       2025,
       {
@@ -344,7 +344,7 @@ export const hongKong = countryModel({
       },
     ),
     pays: by.abroad.pays.of(
-      { all: 0.5711, direct: 0.4397, shares: 0.04652, bonds: 0.01054, loans: 0.07438 },
+      { all: 0.5711, bonds: 0.01054, direct: 0.4397, loans: 0.07438, shares: 0.04652 },
       2025,
       {
         note: {
@@ -359,45 +359,45 @@ export const hongKong = countryModel({
     countryOwesAbroadIn: estimatedBy(method.currencySharesFilled),
     agreements: by.abroad.agreements.wtoRta.of(
       {
-        rta_1029: 2017,
-        rta_1030: 2020,
-        rta_1216: 2026,
-        rta_488: 2011,
         rta_57: 2003,
+        rta_488: 2011,
         rta_689: 2012,
         rta_746: 2014,
         rta_992: 2019,
         rta_994: 2019,
+        rta_1029: 2017,
+        rta_1030: 2020,
+        rta_1216: 2026,
       },
       2026,
       {
         at: words(
           'Export of all agreements, sheet 1, RTA ID ',
           {
-            rta_1029: '1029,',
-            rta_1030: '1030,',
-            rta_1216: '1216,',
-            rta_488: '488,',
             rta_57: '57,',
+            rta_488: '488,',
             rta_689: '689,',
             rta_746: '746,',
             rta_992: '992,',
             rta_994: '994,',
+            rta_1029: '1029,',
+            rta_1030: '1030,',
+            rta_1216: '1216,',
           },
           ' columns Current signatories, Type and Entry into Force',
         ),
         note: words(
           '',
           {
-            rta_1029: 'Hong Kong, China - Macao, China:',
-            rta_1030: 'Hong Kong, China - Australia:',
-            rta_1216: 'Hong Kong, China - Peru:',
-            rta_488: 'Hong Kong, China - New Zealand:',
             rta_57: 'China - Hong Kong, China:',
+            rta_488: 'Hong Kong, China - New Zealand:',
             rta_689: 'EFTA - Hong Kong, China:',
             rta_746: 'Hong Kong, China - Chile:',
             rta_992: 'Hong Kong, China - Georgia:',
             rta_994: 'ASEAN - Hong Kong, China:',
+            rta_1029: 'Hong Kong, China - Macao, China:',
+            rta_1030: 'Hong Kong, China - Australia:',
+            rta_1216: 'Hong Kong, China - Peru:',
           },
           ' free trade in goods.',
         ),

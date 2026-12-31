@@ -1,13 +1,11 @@
-/** Writes model/effects/ and model/past/: what studies found, and what happened in past crises. Run by convert.mjs. */
-import { rmSync } from 'node:fs';
-import { checkWriter, importsOf, rowsOf } from './checks.mjs';
+/** The files of model/effects/ and model/past/: what studies found, and what happened in past crises. Called by files.mjs. */
+import { checkWriter, importsOf } from './checks.mjs';
 
 const LETTERS = 'abcdefghijklmnopqrstuvwxyz';
 const NUMBER = /-?\d(?:[\d.,]*\d)?/g;
 
 /** One file for each topic, with every effect in it, and one each for the ties and the spans. */
-export async function writeEffects({ parseCsv, listOf, toEffect, sourceName, save, q, camel }) {
-  rmSync('model/effects', { recursive: true, force: true });
+export function writeEffects({ tables, listOf, toEffect, sourceName, save, q, camel }) {
   const from = ids => `[${ids.map(id => `from.${sourceName[id] ?? unknown(id)}`).join(', ')}]`;
   const unknown = id => {
     throw new Error(`No source ${id}`);
@@ -18,17 +16,17 @@ export async function writeEffects({ parseCsv, listOf, toEffect, sourceName, sav
       `/** ${what} */\nimport { ${maker}, type ${type} } from '../kit/effect';\nimport * as from from '../sources';\n\nexport const ${path}: readonly ${type}[] = [\n${lines.join(',\n')}\n];\n`,
     );
   const topics = {};
-  for (const { at, cells } of rowsOf(parseCsv, 'effects')) {
+  for (const { at, cells } of tables.effects) {
     const { sources, ...own } = toEffect(cells);
     const said = Object.entries({ ...own, ...(cells.cohort && { cohort: cells.cohort }) }).map(
       ([field, one]) => `${field}: ${typeof one === 'number' ? one : q(one)}`,
     );
-    (topics[camel(at.slice(8, -4))] ??= []).push(
+    (topics[camel(/^effects\/(\w+)/.exec(at)[1])] ??= []).push(
       `effect({ ${said.join(', ')}, sources: ${from(sources)} })`,
     );
   }
   for (const [topic, lines] of Object.entries(topics)) {
-    await file(
+    file(
       topic,
       'What studies found, or what we judge, each with its range.',
       'effect',
@@ -36,12 +34,12 @@ export async function writeEffects({ parseCsv, listOf, toEffect, sourceName, sav
       'Effect',
     );
   }
-  await file(
+  file(
     'ties',
     'Effects that are likely wrong together, and so are drawn together.',
     'tie',
     Object.entries(
-      Object.groupBy(rowsOf(parseCsv, 'ties'), ({ cells }) =>
+      Object.groupBy(tables.ties, ({ cells }) =>
         [
           cells.tie_id,
           cells.rho,
@@ -61,20 +59,30 @@ export async function writeEffects({ parseCsv, listOf, toEffect, sourceName, sav
     }),
     'Tie',
   );
-  await file(
+  file(
     'spans',
     'What the studies behind single effects saw of their inputs. A run that goes further leaves what they measured.',
     'span',
-    rowsOf(parseCsv, 'spans').map(({ cells }) => {
+    tables.spans.map(({ cells }) => {
       const end = name => (cells[name] === '' ? '' : `${name}: ${Number(cells[name])}, `);
       return `span({ effect: ${q(cells.effect_id)}, input: ${q(cells.input)}, ${end('low')}${end('high')}unit: ${q(cells.unit)}, at: ${q(cells.locator)}, note: ${q(cells.note)}, sources: ${from(listOf(cells.source_ids))} })`;
     }),
     'StudySpan',
   );
   const names = Object.keys(topics);
-  await save(
+  save(
     'model/effects/index.ts',
-    `/** Every effect, in the order of the topics. */\nimport type { Effect } from '../kit/effect';\n${names.map(name => `import { ${name} } from './${name}';`).join('\n')}\n\nexport { spans } from './spans';\nexport { ties } from './ties';\n/** Rules of ours. One gives way as soon as a study gives an effect with the same ID. */\nexport const OWN_RULES = model;\nexport const EFFECTS: readonly Effect[] = [${names.map(name => `...${name}`).join(', ')}];\n`,
+    `/** Every effect, in the order of the topics. */
+import type { Effect } from '../kit/effect';
+${names.map(name => `import { ${name} } from './${name}';`).join('\n')}
+
+export { spans } from './spans';
+export { ties } from './ties';
+export const TOPICS = { ${names.join(', ')} } satisfies Readonly<Record<string, readonly Effect[]>>;
+export const EFFECTS: readonly Effect[] = Object.values(TOPICS).flat();
+/** Rules of ours. One gives way as soon as a study gives an effect with the same ID. */
+export const OWN_RULES: readonly Effect[] = TOPICS.model;
+`,
   );
 }
 
@@ -106,8 +114,8 @@ function groupsOf(rows) {
   return [...groups.values()];
 }
 
-export async function writePast({
-  parseCsv,
+export function writePast({
+  tables,
   isOwnCheck,
   sourceName,
   methodName,
@@ -117,14 +125,10 @@ export async function writePast({
   key,
   camel,
 }) {
-  rmSync('model/past', { recursive: true, force: true });
   const cellOf = ({ year, category }) =>
     category === '' ? year : `${year}.${category.replaceAll('|', '.')}`;
-  const rows = Object.groupBy(rowsOf(parseCsv, 'episodes'), ({ cells }) => cells.indicator);
-  const checks = Object.groupBy(
-    rowsOf(parseCsv, 'episodes/checks'),
-    ({ cells }) => cells.indicator,
-  );
+  const rows = Object.groupBy(tables.episodes, ({ cells }) => cells.indicator);
+  const checks = Object.groupBy(tables.episode_checks, ({ cells }) => cells.indicator);
   const unitOf = indicator => INDICATORS.find(({ id }) => id === indicator)?.unit;
   const writer = checkWriter({ sourceName, q, key });
   const value = text => (String(Number(text)) === text ? text : String(Number(text)));
@@ -187,7 +191,7 @@ export async function writePast({
     const what =
       INDICATORS.find(({ id }) => id === indicator)?.what ??
       indicator.replace(/_/g, ' ').replace(/^./, one => one.toUpperCase());
-    await save(
+    save(
       `model/past/${name}.ts`,
       `/** ${what}: what it was in past crises. */
 ${lines.length > 0 ? `${importsOf(lines)} '../kit/check';` : ''}
@@ -202,7 +206,7 @@ ${lines.length > 0 ? `export const checks: readonly Check[] = [\n${lines.join(',
 `,
     );
   }
-  await save(
+  save(
     'model/past/index.ts',
     `/** What happened in past crises, by indicator. It only tests the engine. */
 import type { Check } from '../kit/check';

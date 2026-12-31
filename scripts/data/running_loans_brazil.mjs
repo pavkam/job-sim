@@ -2,9 +2,9 @@
 // figure for another country. See docs/research/running_loans.md. Run: node scripts/data/running_loans_brazil.mjs. It reads 151 MB.
 // Writes data/{facts,checks,sources,methods}/economy_running_loans_brazil.csv.
 import { spawn } from 'node:child_process';
-import { existsSync, mkdirSync } from 'node:fs';
+import { mkdirSync } from 'node:fs';
 import { createInterface } from 'node:readline';
-import { writeTable } from './lib/csv.mjs';
+import { existsSync, save, writeTable } from './lib/tables.mjs';
 import { curl } from './lib/download.mjs';
 
 const RAW = 'data/raw/running_loans';
@@ -115,3 +115,4 @@ writeTable('data/methods/' + OUT, ['method_id', 'title', 'explanation', 'formula
 for (const f of facts) {
   console.log(f.iso3, f.indicator, f.value, f.note);
 }
+await save();

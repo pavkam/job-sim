@@ -35,7 +35,7 @@ export const tunisia = countryModel({
     }),
     deathsOfWorkingAge: estimatedBy(method.workingAgeDeathsFromAdultMortality),
     suicides: by.population.suicides.of(1.84, 2021),
-    beliefs: by.population.beliefs.of({ muslim: 0.99, other: 0.005 }, 2026, {
+    beliefs: by.population.beliefs.of({ other: 0.005, muslim: 0.99 }, 2026, {
       at: 'The World Factbook, edition of January 2026, africa/ts, People and Society: Religions',
       note: "The Factbook lists: Muslim (official; Sunni) 99%, other (includes Christian, Jewish, Shia Muslim, and Baha'i) <1%. We add up the groups it names into seven. The Factbook gives no year for these shares; 2026 is the year of its last edition.",
     }),
@@ -98,7 +98,7 @@ export const tunisia = countryModel({
       at: 'ILR_CBCT_NOC_RT_A (FX:1724), 2019',
     }),
     workplaces: by.work.workplaces.iloWorkplaceSize.of(
-      { small: 0.5709, middle: 0.153, large: 0.2761 },
+      { large: 0.2761, middle: 0.153, small: 0.5709 },
       2019,
       {
         at: 'EMP_TEMP_SEX_ECO_EST_NB, BA:743, making, building, mines and power, and market services, 2019',
@@ -122,7 +122,7 @@ export const tunisia = countryModel({
         method.detailSplitUs,
       ),
     ),
-    pay: estimatedBy(method.healthPayRelation, method.payByOccupationUsSpread),
+    pay: estimatedBy(method.payByOccupationUsSpread, method.healthPayRelation),
     byIsco: by.jobs.byIsco.of(
       {
         '1': 141_463,
@@ -217,7 +217,7 @@ export const tunisia = countryModel({
     yearsUntilRepaid: estimatedBy(method.fillMedian),
     trusted: estimatedBy(method.gapMedianPeers),
     stateOwesTo: by.state.stateOwesTo.imfMfs.of(
-      { abroad: 0.4105, central_bank: 0.1255, banks: 0.2498, funds: 0.0567, others: 0.1576 },
+      { abroad: 0.4105, banks: 0.2498, central_bank: 0.1255, funds: 0.0567, others: 0.1576 },
       2025,
       {
         at: 'IMF MFS_CBS, MFS_ODC, MFS_OFC, TUN, 2025, claims on central (S1311MIXED) and on state and local government (S13M1), over WEO GGXWDG_NGDP x NGDP. Abroad: World Bank external debt statistics DT.DOD.DECT.CD.GG.AR.US over WEO debt, end of 2025',
@@ -235,26 +235,26 @@ export const tunisia = countryModel({
   taxation: normalTaxation.adjusted({
     brings: by.taxation.brings.oecdTaxes.of(
       {
-        income: 0.0844019,
-        social: 0,
-        profit: 0.0363515,
-        consumption: 0.115294,
-        property: 0.00346011,
-        trade: 0.0150669,
         other: 0.0114493,
+        consumption: 0.115294,
+        income: 0.0844019,
+        profit: 0.0363515,
+        property: 0.00346011,
+        social: 0,
+        trade: 0.0150669,
       },
       2025,
       {
         at: words(
           'OECD Global Revenue Statistics (DF_RSGLOBAL), sector S1311, 2024, 25.68% of GDP; this kind is ',
           {
-            income: '31.7%',
-            social: '0.0%',
-            profit: '13.7%',
-            consumption: '43.3%',
-            property: '1.3%',
-            trade: '5.7%',
             other: '4.3%',
+            consumption: '43.3%',
+            income: '31.7%',
+            profit: '13.7%',
+            property: '1.3%',
+            social: '0.0%',
+            trade: '5.7%',
           },
           ' of the taxes, applied to tax_revenue',
         ),
@@ -326,77 +326,77 @@ export const tunisia = countryModel({
     sentHome: by.abroad.sentHome.of(0.0676821, 2025),
     sentAway: by.abroad.sentAway.of(0.00134806, 2025),
     exportsBilledIn: by.abroad.exportsBilledIn.of(
-      { USD: 0.1766, EUR: 0.7985, other: 0.02484 },
+      { other: 0.02484, EUR: 0.7985, USD: 0.1766 },
       2024,
       { note: note.exportsBilledIn7 },
     ),
     importsBilledIn: by.abroad.importsBilledIn.of(
-      { USD: 0.4156, EUR: 0.5211, other: 0.06321 },
+      { other: 0.06321, EUR: 0.5211, USD: 0.4156 },
       2024,
       { note: note.importsBilledIn6 },
     ),
     soldAtWorldPrice: by.abroad.soldAtWorldPrice.of(
-      { fuel: 0.068, metals: 0.0157, food: 0.1307 },
+      { food: 0.1307, fuel: 0.068, metals: 0.0157 },
       2024,
       {
         at: words(
           'World Bank ',
-          { fuel: 'TX.VAL.FUEL.ZS.UN', metals: 'TX.VAL.MMTL.ZS.UN', food: 'TX.VAL.FOOD.ZS.UN' },
+          { food: 'TX.VAL.FOOD.ZS.UN', fuel: 'TX.VAL.FUEL.ZS.UN', metals: 'TX.VAL.MMTL.ZS.UN' },
           ' x TX.VAL.MRCH.CD.WT / BX.GSR.GNFS.CD, mean of 2022, 2023, 2024',
         ),
       },
     ),
     boughtAtWorldPrice: by.abroad.boughtAtWorldPrice.of(
-      { fuel: 0.1855, metals: 0.0446, food: 0.1255 },
+      { food: 0.1255, fuel: 0.1855, metals: 0.0446 },
       2024,
       {
         at: words(
           'World Bank ',
-          { fuel: 'TM.VAL.FUEL.ZS.UN', metals: 'TM.VAL.MMTL.ZS.UN', food: 'TM.VAL.FOOD.ZS.UN' },
+          { food: 'TM.VAL.FOOD.ZS.UN', fuel: 'TM.VAL.FUEL.ZS.UN', metals: 'TM.VAL.MMTL.ZS.UN' },
           ' x TM.VAL.MRCH.CD.WT / BM.GSR.GNFS.CD, mean of 2022, 2023, 2024',
         ),
       },
     ),
     countryOwnsAbroad: by.abroad.countryOwnsAbroad.imfIipKinds.of(
-      { all: 0.2064, direct: 0.01395, shares: 0.004692, loans: 0.02244, reserves: 0.1653 },
+      { all: 0.2064, direct: 0.01395, loans: 0.02244, reserves: 0.1653, shares: 0.004692 },
       2025,
       {
         at: words(
           'IMF IIP, TUN, A_P, ',
-          { all: 'IIP,', direct: 'D,', shares: 'P_F5_MV,', loans: 'O,', reserves: 'R,' },
+          { all: 'IIP,', direct: 'D,', loans: 'O,', reserves: 'R,', shares: 'P_F5_MV,' },
           ' US dollars, 2025',
         ),
       },
     ),
     countryOwesAbroad: by.abroad.countryOwesAbroad.of(
-      { all: 1.605, direct: 0.7807, shares: 0.03944, bonds: 0.03084, loans: 0.7537 },
+      { all: 1.605, bonds: 0.03084, direct: 0.7807, loans: 0.7537, shares: 0.03944 },
       2025,
       {
         at: words(
           'IMF IIP, TUN, L_P, ',
-          { all: 'IIP,', direct: 'D,', shares: 'P_F5_MV,', bonds: 'P_F3_MV,', loans: 'O,' },
+          { all: 'IIP,', bonds: 'P_F3_MV,', direct: 'D,', loans: 'O,', shares: 'P_F5_MV,' },
           ' US dollars, 2025',
         ),
       },
     ),
     earns: by.abroad.earns.of(
-      { all: 0.006208, direct: 0.001285, shares: 0.0005594, loans: 0.004363 },
+      { all: 0.006208, direct: 0.001285, loans: 0.004363, shares: 0.0005594 },
       2025,
       {
         at: words(
           'IMF BOP, TUN, CD_T, ',
-          { all: '_T_F_D4P,', direct: 'D_F_D4P,', shares: 'P_F5_D4S,', loans: 'O_F_D4P,' },
+          { all: '_T_F_D4P,', direct: 'D_F_D4P,', loans: 'O_F_D4P,', shares: 'P_F5_D4S,' },
           ' US dollars, 2025',
         ),
       },
     ),
     pays: by.abroad.pays.of(
-      { all: 0.03854, direct: 0.02384, shares: 0.002772, loans: 0.01192 },
+      { all: 0.03854, direct: 0.02384, loans: 0.01192, shares: 0.002772 },
       2025,
       {
         at: words(
           'IMF BOP, TUN, DB_T, ',
-          { all: '_T_F_D4P,', direct: 'D_F_D4P,', shares: 'P_F5_D4S,', loans: 'O_F_D4P,' },
+          { all: '_T_F_D4P,', direct: 'D_F_D4P,', loans: 'O_F_D4P,', shares: 'P_F5_D4S,' },
           ' US dollars, 2025',
         ),
       },
@@ -404,7 +404,7 @@ export const tunisia = countryModel({
     rateOfOtherBanks: estimatedBy(method.policyRateAbroad),
     sellsMachines: estimatedBy(method.machineExportSplit),
     stateDebtAbroadIn: by.abroad.stateDebtAbroadIn.of(
-      { USD: 0.3514, EUR: 0.3958, other: 0.2528 },
+      { other: 0.2528, EUR: 0.3958, USD: 0.3514 },
       2025,
       {
         note: words(
@@ -421,47 +421,47 @@ export const tunisia = countryModel({
     countryOwesAbroadIn: estimatedBy(method.currencySharesFilled),
     agreements: by.abroad.agreements.wtoRta.of(
       {
-        rta_107: 1998,
-        rta_1086: 2019,
-        rta_1116: 2021,
-        rta_121: 2019,
-        rta_146: 1989,
-        rta_147: 1973,
         rta_16: 1998,
         rta_35: 2005,
         rta_37: 2005,
+        rta_107: 1998,
+        rta_121: 2019,
+        rta_146: 1989,
+        rta_147: 1973,
         rta_583: 2007,
+        rta_1086: 2019,
+        rta_1116: 2021,
       },
       2026,
       {
         at: words(
           'Export of all agreements, sheet 1, RTA ID ',
           {
-            rta_107: '107,',
-            rta_1086: '1086,',
-            rta_1116: '1116,',
-            rta_121: '121,',
-            rta_146: '146,',
-            rta_147: '147,',
             rta_16: '16,',
             rta_35: '35,',
             rta_37: '37,',
+            rta_107: '107,',
+            rta_121: '121,',
+            rta_146: '146,',
+            rta_147: '147,',
             rta_583: '583,',
+            rta_1086: '1086,',
+            rta_1116: '1116,',
           },
           ' columns Current signatories, Type and Entry into Force',
         ),
         note: {
+          rta_16: 'Pan-Arab Free Trade Area (PAFTA): free trade in goods.',
+          rta_35: 'Türkiye - Tunisia: free trade in goods.',
+          rta_37: 'EFTA - Tunisia: free trade in goods.',
           rta_107: 'EU - Tunisia: free trade in goods.',
-          rta_1086: 'African Continental Free Trade Area (AfCFTA): free trade in goods.',
-          rta_1116: 'United Kingdom - Tunisia: free trade in goods.',
           rta_121: 'Common Market for Eastern and Southern Africa (COMESA): a customs union.',
           rta_146:
             'Global System of Trade Preferences among Developing Countries (GSTP): lower customs on some goods.',
           rta_147: 'Protocol on Trade Negotiations (PTN): lower customs on some goods.',
-          rta_16: 'Pan-Arab Free Trade Area (PAFTA): free trade in goods.',
-          rta_35: 'Türkiye - Tunisia: free trade in goods.',
-          rta_37: 'EFTA - Tunisia: free trade in goods.',
           rta_583: 'Agadir Agreement: free trade in goods.',
+          rta_1086: 'African Continental Free Trade Area (AfCFTA): free trade in goods.',
+          rta_1116: 'United Kingdom - Tunisia: free trade in goods.',
         },
       },
     ),
@@ -470,17 +470,17 @@ export const tunisia = countryModel({
   links: {
     sellsTo: table.links.sellsTo.TUN,
     ownsCompaniesIn: joined(
-      by.links.ownsCompaniesIn.imfDip.of(
+      by.links.ownsCompaniesIn.imfDip.of({ other: 334_000_000 }, 2025, {
+        at: 'IMF DIP, reported by partners, INWD_D_NETLA_FALL_ALL, counterpart TUN, sum of 72 small pairs',
+        note: 'All pairs come to 1.9 billion dollars, and the total of direct investment abroad in the record by kind to 0.8 billion dollars (2025), a difference of 1.1 billion dollars. Two things make that total larger: it leaves in the loans that companies abroad gave to their owners here, which this table takes off, and some countries value companies there at market prices and here by the books, as the USA does.',
+      }),
+      by.links.ownsCompaniesIn.imfDipMeasured.of(
         { DZA: 88_050_000, FRA: 659_600_000, MAR: 57_660_000, PRT: 484_900_000 },
         2025,
       ),
-      by.links.ownsCompaniesIn.imfDip.of({ SAU: 294_400_000 }, 2023, {
+      by.links.ownsCompaniesIn.imfDipMeasured.of({ SAU: 294_400_000 }, 2023, {
         at: 'IMF DIP, SAU, reported, INWD_D_NETLA_FALL_ALL, counterpart TUN, 2023',
         note: 'TUN does not report, so this is what SAU reports.',
-      }),
-      by.links.ownsCompaniesIn.imfDipCompaniesOther.of({ other: 334_000_000 }, 2025, {
-        at: 'IMF DIP, reported by partners, INWD_D_NETLA_FALL_ALL, counterpart TUN, sum of 72 small pairs',
-        note: 'All pairs come to 1.9 billion dollars, and the total of direct investment abroad in the record by kind to 0.8 billion dollars (2025), a difference of 1.1 billion dollars. Two things make that total larger: it leaves in the loans that companies abroad gave to their owners here, which this table takes off, and some countries value companies there at market prices and here by the books, as the USA does.',
       }),
     ),
   },
@@ -597,7 +597,7 @@ export const tunisia = countryModel({
   farms: {
     capitalPerWorker: estimatedBy(method.farmCapital),
     workers: by.farms.workers.of(
-      { employees: 0.4023, employers: 0.1152, alone: 0.3597, helping: 0.1228 },
+      { alone: 0.3597, employees: 0.4023, employers: 0.1152, helping: 0.1228 },
       2019,
       {
         at: 'EMP_TEMP_SEX_STE_ECO_NB, BA:743, ECO_AGGREGATE_AGR, 2019',
@@ -704,8 +704,8 @@ export const tunisia = countryModel({
     livesAs: by.households.livesAs.of(
       {
         alone: 0.003939,
-        couple: 0.06198,
         couple_children: 0.75,
+        couple: 0.06198,
         parent_alone: 0.017,
         wider: 0.1671,
       },
@@ -715,8 +715,8 @@ export const tunisia = countryModel({
           'GED_TWAP_HHT_NB, BA:743, ',
           {
             alone: 'HHT_AGGREGATE_O,',
-            couple: 'HHT_AGGREGATE_C,',
             couple_children: 'HHT_AGGREGATE_K,',
+            couple: 'HHT_AGGREGATE_C,',
             parent_alone: 'HHT_AGGREGATE_L,',
             wider: 'HHT_AGGREGATE_E,',
           },
@@ -726,21 +726,21 @@ export const tunisia = countryModel({
     ),
     atWorkByHousehold: by.households.atWorkByHousehold.of(
       {
-        women: { couple: 0.08096, couple_children: 0.1468, parent_alone: 0.2363, wider: 0.2913 },
-        men: { couple: 0.8299, couple_children: 0.9477, wider: 0.7338 },
+        men: { couple_children: 0.9477, couple: 0.8299, wider: 0.7338 },
+        women: { couple_children: 0.1468, couple: 0.08096, parent_alone: 0.2363, wider: 0.2913 },
       },
       2022,
       {
         at: words(
           'GED_PEPR_SEX_HHT_CHL_RT, BA:743, ',
           {
-            'women.couple': 'SEX_F, HHT_AGGREGATE_C,',
-            'men.couple': 'SEX_M, HHT_AGGREGATE_C,',
-            'women.couple_children': 'SEX_F, HHT_AGGREGATE_K,',
             'men.couple_children': 'SEX_M, HHT_AGGREGATE_K,',
+            'men.couple': 'SEX_M, HHT_AGGREGATE_C,',
+            'men.wider': 'SEX_M, HHT_AGGREGATE_E,',
+            'women.couple_children': 'SEX_F, HHT_AGGREGATE_K,',
+            'women.couple': 'SEX_F, HHT_AGGREGATE_C,',
             'women.parent_alone': 'SEX_F, HHT_AGGREGATE_L,',
             'women.wider': 'SEX_F, HHT_AGGREGATE_E,',
-            'men.wider': 'SEX_M, HHT_AGGREGATE_E,',
           },
           ' 2022',
         ),

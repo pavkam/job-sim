@@ -33,18 +33,18 @@ export const closedOtherReason = {
       words('AB1700CSCB01, CEASEOPS LR / (LS - LI), FIRMPDEMP, NAICS ', {
         'legal_account prof_other': '54',
         'health social_care': '62',
-        'food_service hotels': '72',
-        'logistics transport': '48-49',
+        'hotels food_service': '72',
+        'transport logistics': '48-49',
         rest: '31-33',
       }),
       2017,
       words(
         'Answer "another reason". Several answers were allowed. Relative standard error of the count ',
         {
-          'food_service hotels': '3.7%.',
-          'health social_care': '2.8%.',
+          'transport logistics': '5.5%.',
+          'hotels food_service': '3.7%.',
           'legal_account prof_other': '3.6%.',
-          'logistics transport': '5.5%.',
+          'health social_care': '2.8%.',
           rest: '7.4%.',
         },
         ' The survey has one number for the whole sector, which we use for each kind in it',

@@ -32,7 +32,7 @@ export const costaRica = countryModel({
     deathsOfWorkingAge: estimatedBy(method.workingAgeDeathsFromAdultMortality),
     suicides: by.population.suicides.of(8.06, 2021),
     beliefs: by.population.beliefs.of(
-      { christian: 0.699, unaffiliated: 0.27, other: 0.031 },
+      { other: 0.031, christian: 0.699, unaffiliated: 0.27 },
       2021,
       {
         at: 'The World Factbook, edition of January 2026, central-america-n-caribbean/cs, People and Society: Religions',
@@ -101,7 +101,7 @@ export const costaRica = countryModel({
     lowestPay: by.work.lowestPay.oecdMinimumWage.of(0.847, 2025),
     agreementsCover: by.work.agreementsCover.oecdAgreements.of(0.104, 2025),
     workplaces: by.work.workplaces.iloWorkplaceSize.of(
-      { small: 0.4347, middle: 0.1356, large: 0.4297 },
+      { large: 0.4297, middle: 0.1356, small: 0.4347 },
       2025,
       {
         at: 'EMP_TEMP_SEX_ECO_EST_NB, BA:12883, making, building, mines and power, and market services, 2025',
@@ -217,7 +217,7 @@ export const costaRica = countryModel({
       note: 'End of 2025. loans and deposits 0.3, bonds 0.0 billion dollars. Not reported: shares, so the whole may be larger. A fund that the country counts outside the state is not in it, nor are the reserves of the central bank.',
     }),
     stateOwesTo: by.state.stateOwesTo.imfMfs.of(
-      { abroad: 0.2406, central_bank: 0, banks: 0.1213, funds: 0.2556, others: 0.3826 },
+      { abroad: 0.2406, banks: 0.1213, central_bank: 0, funds: 0.2556, others: 0.3826 },
       2025,
       {
         at: 'IMF MFS_CBS, MFS_ODC, MFS_OFC, CRI, 2025, claims on central (S1311MIXED) and on state and local government (S13M1), over WEO GGXWDG_NGDP x NGDP. Abroad: World Bank external debt statistics DT.DOD.DECT.CD.GG.AR.US over WEO debt, end of 2025',
@@ -231,7 +231,7 @@ export const costaRica = countryModel({
     ),
     invests: by.state.invests.oecdGovernmentAccounts.of(0.0162, 2025),
     stateOwesIn: by.state.stateOwesIn.wbPublicDebtCurrency.of(
-      { own: 0.66133, other: 0.33867 },
+      { other: 0.33867, own: 0.66133 },
       2026,
     ),
     budgetRule: by.state.budgetRule.imfFiscalRulesWb.of({ unread: 1 }, 2021, {
@@ -243,26 +243,26 @@ export const costaRica = countryModel({
   taxation: normalTaxation.adjusted({
     brings: by.taxation.brings.oecdTaxes.of(
       {
-        income: 0.014172,
-        social: 0.0116317,
-        profit: 0.0221332,
-        consumption: 0.0745154,
-        property: 0.00137694,
-        trade: 0.00372924,
         other: 0.0160872,
+        consumption: 0.0745154,
+        income: 0.014172,
+        profit: 0.0221332,
+        property: 0.00137694,
+        social: 0.0116317,
+        trade: 0.00372924,
       },
       2025,
       {
         at: words(
           'OECD Global Revenue Statistics (DF_RSGLOBAL), sector S1311, 2024, 14.81% of GDP; this kind is ',
           {
-            income: '9.9%',
-            social: '8.1%',
-            profit: '15.4%',
-            consumption: '51.9%',
-            property: '1.0%',
-            trade: '2.6%',
             other: '11.2%',
+            consumption: '51.9%',
+            income: '9.9%',
+            profit: '15.4%',
+            property: '1.0%',
+            social: '8.1%',
+            trade: '2.6%',
           },
           ' of the taxes, applied to tax_revenue',
         ),
@@ -361,30 +361,30 @@ export const costaRica = countryModel({
     sentHome: by.abroad.sentHome.of(0.00821654, 2025),
     sentAway: by.abroad.sentAway.of(0.00641871, 2025),
     exportsBilledIn: by.abroad.exportsBilledIn.of(
-      { USD: 0.9533, EUR: 0.02946, own: 0.0041, other: 0.01316 },
+      { other: 0.01316, EUR: 0.02946, own: 0.0041, USD: 0.9533 },
       2023,
     ),
     importsBilledIn: by.abroad.importsBilledIn.of(
-      { USD: 0.9652, EUR: 0.02531, own: 0.005084, other: 0.004364 },
+      { other: 0.004364, EUR: 0.02531, own: 0.005084, USD: 0.9652 },
       2023,
     ),
     soldAtWorldPrice: by.abroad.soldAtWorldPrice.of(
-      { fuel: 0.0002, metals: 0.0077, food: 0.184 },
+      { food: 0.184, fuel: 0.0002, metals: 0.0077 },
       2025,
     ),
     boughtAtWorldPrice: by.abroad.boughtAtWorldPrice.of(
-      { fuel: 0.0842, metals: 0.0139, food: 0.1115 },
+      { food: 0.1115, fuel: 0.0842, metals: 0.0139 },
       2025,
     ),
     countryOwnsAbroad: by.abroad.countryOwnsAbroad.imfIipKinds.of(
       {
         all: 0.6031,
-        direct: 0.0816,
-        shares: 0.1461,
         bonds: 0.03667,
+        derivatives: -0.001266,
+        direct: 0.0816,
         loans: 0.174,
         reserves: 0.166,
-        derivatives: -0.001266,
+        shares: 0.1461,
       },
       2025,
       {
@@ -397,11 +397,11 @@ export const costaRica = countryModel({
     countryOwesAbroad: by.abroad.countryOwesAbroad.of(
       {
         all: 1.062,
-        direct: 0.7449,
-        shares: 0.01135,
         bonds: 0.1001,
-        loans: 0.206,
         derivatives: -0.0001578,
+        direct: 0.7449,
+        loans: 0.206,
+        shares: 0.01135,
       },
       2025,
       {
@@ -414,16 +414,16 @@ export const costaRica = countryModel({
     earns: by.abroad.earns.of(
       {
         all: 0.011,
-        direct: 0.001439,
-        shares: 0,
         bonds: 0.0004951,
+        direct: 0.001439,
         loans: 0.003856,
         reserves: 0.005213,
+        shares: 0,
       },
       2025,
     ),
     pays: by.abroad.pays.of(
-      { all: 0.1052, direct: 0.08442, shares: 0.0002213, bonds: 0.009068, loans: 0.01147 },
+      { all: 0.1052, bonds: 0.009068, direct: 0.08442, loans: 0.01147, shares: 0.0002213 },
       2025,
     ),
     rateOfOtherBanks: estimatedBy(method.policyRateAbroad),
@@ -436,36 +436,39 @@ export const costaRica = countryModel({
   links: {
     sellsTo: table.links.sellsTo.CRI,
     holdsStateBondsOf: joined(
-      by.links.holdsStateBondsOf.usTicHolders.of({ USA: 4_655_000_000 }, 2025, {
-        at: 'US Treasury TIC, table 3, column for_treas_pos, Costa Rica, 2025-12: 4655 million dollars',
-      }),
-      by.links.holdsStateBondsOf.imfHoldings.of({ PAN: 161_000_000 }, 2025, {
+      by.links.holdsStateBondsOf.imfHoldings.of({ other: 123_800_000 }, 2025),
+      by.links.holdsStateBondsOf.imfHoldingsMeasured.of({ PAN: 161_000_000 }, 2025, {
         at: 'IMF PIP (formerly CPIS), CRI on PAN, debt securities, issuer general government (S13), end of 2025',
         note: 'Bonds of the state of PAN held by residents of CRI, end of 2025, as CRI reports them.',
       }),
-      by.links.holdsStateBondsOf.imfHoldingsPairsFloor.of({ other: 123_800_000 }, 2025),
+      by.links.holdsStateBondsOf.usTicHolders.of({ USA: 4_655_000_000 }, 2025, {
+        at: 'US Treasury TIC, table 3, column for_treas_pos, Costa Rica, 2025-12: 4655 million dollars',
+      }),
     ),
     holdsBondsOf: joined(
-      by.links.holdsBondsOf.imfHoldings.of({ PAN: 186_700_000, USA: 1_493_000_000 }, 2025, {
+      by.links.holdsBondsOf.imfHoldings.of({ other: 249_200_000 }, 2025, {
+        at: 'Sum of 224 smaller pairs of the same source',
+        note: 'All partners each below 0.1% of the GDP of CRI, 224 of them, added up.',
+      }),
+      by.links.holdsBondsOf.imfHoldingsMeasured.of({ PAN: 186_700_000, USA: 1_493_000_000 }, 2025, {
         note: words('Bonds of the state, banks and companies of ', {
           PAN: 'PAN held by residents of CRI as portfolio (stakes under 10%), end of 2025. Many of the companies and funds of PAN only pass the money on to other countries.',
           USA: 'USA held by residents of CRI as portfolio (stakes under 10%), end of 2025.',
         }),
       }),
-      by.links.holdsBondsOf.imfHoldingsPairsFloor.of({ other: 249_200_000 }, 2025, {
-        at: 'Sum of 224 smaller pairs of the same source',
-        note: 'All partners each below 0.1% of the GDP of CRI, 224 of them, added up.',
-      }),
     ),
     holdsSharesOf: joined(
+      by.links.holdsSharesOf.imfHoldings.of({ other: 146_000_000 }, 2025),
       by.links.holdsSharesOf.imfHoldingsMeasured.of({ LUX: 130_900_000 }, 2025, {
         at: 'IMF PIP (formerly CPIS), CRI on LUX, equity and investment fund shares, all issuers, end of 2025',
         note: 'Shares of companies and funds of LUX held by residents of CRI as portfolio (stakes under 10%), end of 2025. Many of the companies and funds of LUX only pass the money on to other countries.',
       }),
-      by.links.holdsSharesOf.imfHoldings.of({ other: 146_000_000 }, 2025),
     ),
     ownsCompaniesIn: joined(
-      by.links.ownsCompaniesIn.imfDip.of(
+      by.links.ownsCompaniesIn.imfDip.of({ other: 510_300_000 }, 2025, {
+        note: 'All pairs come to 5.2 billion dollars, and the total of direct investment abroad in the record by kind to 8.4 billion dollars (2025), a difference of -3.2 billion dollars. Two things make that total larger: it leaves in the loans that companies abroad gave to their owners here, which this table takes off, and some countries value companies there at market prices and here by the books, as the USA does.',
+      }),
+      by.links.ownsCompaniesIn.imfDipMeasured.of(
         {
           CHE: 167_000_000,
           COL: 124_800_000,
@@ -485,9 +488,6 @@ export const costaRica = countryModel({
           }),
         },
       ),
-      by.links.ownsCompaniesIn.imfDipCompaniesOther.of({ other: 510_300_000 }, 2025, {
-        note: 'All pairs come to 5.2 billion dollars, and the total of direct investment abroad in the record by kind to 8.4 billion dollars (2025), a difference of -3.2 billion dollars. Two things make that total larger: it leaves in the loans that companies abroad gave to their owners here, which this table takes off, and some countries value companies there at market prices and here by the books, as the USA does.',
-      }),
     ),
   },
 
@@ -572,7 +572,7 @@ export const costaRica = countryModel({
   farms: {
     capitalPerWorker: estimatedBy(method.farmCapital),
     workers: by.farms.workers.of(
-      { employees: 0.5619, employers: 0.03028, alone: 0.3973, helping: 0.0105 },
+      { alone: 0.3973, employees: 0.5619, employers: 0.03028, helping: 0.0105 },
       2025,
       { at: 'EMP_TEMP_SEX_STE_ECO_NB, BA:12883, ECO_AGGREGATE_AGR, 2025' },
     ),
@@ -689,8 +689,8 @@ export const costaRica = countryModel({
     livesAs: by.households.livesAs.of(
       {
         alone: 0.07398,
-        couple: 0.1241,
         couple_children: 0.4265,
+        couple: 0.1241,
         parent_alone: 0.1095,
         wider: 0.266,
       },
@@ -700,8 +700,8 @@ export const costaRica = countryModel({
           'GED_TWAP_HHT_NB, BA:12883, ',
           {
             alone: 'HHT_AGGREGATE_O,',
-            couple: 'HHT_AGGREGATE_C,',
             couple_children: 'HHT_AGGREGATE_K,',
+            couple: 'HHT_AGGREGATE_C,',
             parent_alone: 'HHT_AGGREGATE_L,',
             wider: 'HHT_AGGREGATE_E,',
           },
@@ -711,19 +711,19 @@ export const costaRica = countryModel({
     ),
     atWorkByHousehold: by.households.atWorkByHousehold.of(
       {
-        women: {
-          alone: 0.8088,
-          couple: 0.6622,
-          couple_children: 0.4699,
-          parent_alone: 0.7059,
-          wider: 0.654,
-        },
         men: {
           alone: 0.9115,
-          couple: 0.9413,
           couple_children: 0.9407,
+          couple: 0.9413,
           parent_alone: 0.9244,
           wider: 0.8746,
+        },
+        women: {
+          alone: 0.8088,
+          couple_children: 0.4699,
+          couple: 0.6622,
+          parent_alone: 0.7059,
+          wider: 0.654,
         },
       },
       2025,
@@ -731,16 +731,16 @@ export const costaRica = countryModel({
         at: words(
           'GED_PEPR_SEX_HHT_CHL_RT, BA:12883, ',
           {
-            'women.alone': 'SEX_F, HHT_AGGREGATE_O,',
             'men.alone': 'SEX_M, HHT_AGGREGATE_O,',
-            'women.couple': 'SEX_F, HHT_AGGREGATE_C,',
-            'men.couple': 'SEX_M, HHT_AGGREGATE_C,',
-            'women.couple_children': 'SEX_F, HHT_AGGREGATE_K,',
             'men.couple_children': 'SEX_M, HHT_AGGREGATE_K,',
-            'women.parent_alone': 'SEX_F, HHT_AGGREGATE_L,',
+            'men.couple': 'SEX_M, HHT_AGGREGATE_C,',
             'men.parent_alone': 'SEX_M, HHT_AGGREGATE_L,',
-            'women.wider': 'SEX_F, HHT_AGGREGATE_E,',
             'men.wider': 'SEX_M, HHT_AGGREGATE_E,',
+            'women.alone': 'SEX_F, HHT_AGGREGATE_O,',
+            'women.couple_children': 'SEX_F, HHT_AGGREGATE_K,',
+            'women.couple': 'SEX_F, HHT_AGGREGATE_C,',
+            'women.parent_alone': 'SEX_F, HHT_AGGREGATE_L,',
+            'women.wider': 'SEX_F, HHT_AGGREGATE_E,',
           },
           ' 2025',
         ),
@@ -753,7 +753,7 @@ export const costaRica = countryModel({
 
   homes: {
     tenure: by.homes.tenure.oecdHm13.of(
-      { own_outright: 0.6645, own_mortgage: 0.06834, rent_market: 0.1882, other: 0.07901 },
+      { other: 0.07901, own_mortgage: 0.06834, own_outright: 0.6645, rent_market: 0.1882 },
       2024,
       {
         note: {

@@ -9,17 +9,26 @@ export const severance: readonly Check[] = [
     '2026-12-30',
     'From 0 to 60 months and never less after more years. No second source for all countries was found that a program may read',
   ).of({
-    'AFG ALB DZA AGO ATG ARG ARM AUS AUT AZE BHS BHR BGD BRB BLR BEL BLZ BEN BTN BIH BWA BRA BRN BGR BFA BDI CPV KHM CMR CAN CAF TCD CHL CHN COL COM COD COG CRI CIV HRV CYP CZE DNK DJI DMA DOM ECU EGY SLV GNQ ERI EST SWZ ETH FJI FIN FRA GAB GMB GEO DEU GHA GRC GRD GTM GIN GNB GUY HTI HND HKG HUN ISL IND IDN IRN IRQ IRL ISR ITA JAM JPN JOR KAZ KEN KIR KOR XKX KWT KGZ LAO LVA LBN LSO LBR LBY LIE LTU LUX MDG MWI MYS MDV MLI MLT MHL MRT MUS MEX FSM MDA MNG MNE MAR MOZ MMR NAM NPL NLD NZL NIC NER NGA MKD NOR PAK PLW PAN PNG PRY PER PHL POL PRT PRI QAT ROU RUS RWA WSM SMR STP SAU SEN SRB SYC SLE SGP SVK SVN SLB SOM ZAF SSD ESP LKA KNA LCA VCT SDN SUR SWE CHE SYR TWN TJK TZA THA TLS TGO TTO TUN TUR UGA UKR ARE GBR USA URY UZB VUT VNM PSE YEM ZMB ZWE':
+    'AFG AGO ALB ARE ARG ARM ATG AUS AUT AZE BDI BEL BEN BFA BGD BGR BHR BHS BIH BLR BLZ BRA BRB BRN BTN BWA CAF CAN CHE CHL CHN CIV CMR COD COG COL COM CPV CRI CYP CZE DEU DJI DMA DNK DOM DZA ECU EGY ERI ESP EST ETH FIN FJI FRA FSM GAB GBR GEO GHA GIN GMB GNB GNQ GRC GRD GTM GUY HKG HND HRV HTI HUN IDN IND IRL IRN IRQ ISL ISR ITA JAM JOR JPN KAZ KEN KGZ KHM KIR KNA KOR KWT LAO LBN LBR LBY LCA LIE LKA LSO LTU LUX LVA MAR MDA MDG MDV MEX MHL MKD MLI MLT MMR MNE MNG MOZ MRT MUS MWI MYS NAM NER NGA NIC NLD NOR NPL NZL PAK PAN PER PHL PLW PNG POL PRI PRT PRY PSE QAT ROU RUS RWA SAU SDN SEN SGP SLB SLE SLV SMR SOM SRB SSD STP SUR SVK SVN SWE SWZ SYC SYR TCD TGO THA TJK TLS TTO TUN TUR TWN TZA UGA UKR URY USA UZB VCT VNM VUT WSM XKX YEM ZAF ZMB ZWE':
       'whole',
   }),
+  check(
+    'range',
+    'agrees',
+    'researcher-1',
+    '2026-12-30',
+    'From 0 to 60 months; estimated, so no second source',
+  )
+    .own()
+    .of({ 'BOL CUB GUM MAC NCL OMN PYF TKM TON VEN WLD': every(3) }),
   check(
     'second_source',
     'agrees',
     'researcher-2',
     '2026-12-30',
-    'The law as we read it: 0.5 months for each year, five times',
-    from.indIrCode2020,
-  ).with(['value', 'off', 'year', 'compared'], { IND: { y5: [2.5, 1.1, 2025, 2.473] } }),
+    'The law as we read it: 0.416 months for each year, five times',
+    from.brazilLaw8036,
+  ).with(['value', 'off', 'year', 'compared'], { BRA: { y5: [2.08, 8.3, 1997, 1.92] } }),
   check(
     'second_source',
     'agrees',
@@ -33,9 +42,17 @@ export const severance: readonly Check[] = [
     'agrees',
     'researcher-2',
     '2026-12-30',
-    'The law as we read it: 0.416 months for each year, five times',
-    from.brazilLaw8036,
-  ).with(['value', 'off', 'year', 'compared'], { BRA: { y5: [2.08, 8.3, 1997, 1.92] } }),
+    'The law as we read it: 0.5 months for each year, five times',
+    from.deuKschg,
+  ).with(['value', 'off', 'year', 'compared'], { DEU: { y5: [2.5, 0, 2026, 2.5] } }),
+  check(
+    'second_source',
+    'agrees',
+    'researcher-2',
+    '2026-12-30',
+    'The law as we read it: 0.5 months for each year, five times',
+    from.indIrCode2020,
+  ).with(['value', 'off', 'year', 'compared'], { IND: { y5: [2.5, 1.1, 2025, 2.473] } }),
   check(
     'second_source',
     'agrees',
@@ -52,21 +69,4 @@ export const severance: readonly Check[] = [
     'Our own source has what companies usually pay, about a month for each year; the law asks for nothing, so 0 is right for the law',
     from.momPqRetrenchmentBenefit2023,
   ).with(['value', 'off', 'year', 'compared'], { SGP: { y5: [5, 100, 2023, 0] } }),
-  check(
-    'second_source',
-    'agrees',
-    'researcher-2',
-    '2026-12-30',
-    'The law as we read it: 0.5 months for each year, five times',
-    from.deuKschg,
-  ).with(['value', 'off', 'year', 'compared'], { DEU: { y5: [2.5, 0, 2026, 2.5] } }),
-  check(
-    'range',
-    'agrees',
-    'researcher-1',
-    '2026-12-30',
-    'From 0 to 60 months; estimated, so no second source',
-  )
-    .own()
-    .of({ 'BOL CUB GUM MAC NCL OMN PYF TKM TON VEN WLD': every(3) }),
 ];

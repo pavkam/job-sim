@@ -3,10 +3,11 @@
 // and the World Bank country list for two-letter codes, and writes data/facts/economy_policy_rate.csv and
 // data/checks/economy_policy_rate.csv (the source row is data/sources/economy_policy_rate.csv). Euro members get the euro
 // area's rate, as the BIS publishes it for the area.
-import { createReadStream, existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { createReadStream, mkdirSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
 import { createInterface } from 'node:readline';
 import { curl } from './lib/download.mjs';
+import { existsSync, readFileSync, save, writeFileSync } from './lib/tables.mjs';
 
 const UA = 'Mozilla/5.0 (compatible; open-data-research/1.0)';
 const today = new Date().toISOString().slice(0, 10);
@@ -101,3 +102,4 @@ checks.sort();
 writeFileSync('data/facts/economy_policy_rate.csv', 'iso3,indicator,category,value,unit,year,source_id,locator,quality,method_id,note\n' + facts.join('\n') + '\n');
 writeFileSync('data/checks/economy_policy_rate.csv', 'iso3,indicator,category,check,second_source_id,second_value,difference_pct,result,checked_by,checked_on,note\n' + checks.join('\n') + '\n');
 console.log('policy_rate', facts.length, 'places; euro area', latest.get('XM')?.period, latest.get('XM')?.value);
+await save();

@@ -1,5 +1,0 @@
-method_id,title,explanation,formula,inputs
-m_household_buys,From whom households buy,"Eurostat's tables show what the households of a country buy from each kind of business, at home and in every other country. We divide each by all they buy from businesses. The shop's own part of a price counts with the shops and the carrier's with transport, so food here is what the food maker gets.
-
-The prices are without taxes on products. What visitors from abroad buy in the country is inside, and what people buy on trips abroad is not, as the tables don't say from which kind of business.",bought from this kind of business / all that is bought,eurostat_figaro
-m_household_import,How much of it is made abroad,"Of what households buy from a kind of business, the part that is made in another country, from the same tables. A home-made product with foreign parts counts as home-made.",bought from makers abroad / bought from all makers,eurostat_figaro

@@ -32,7 +32,7 @@ export const mauritius = countryModel({
     deathsOfWorkingAge: estimatedBy(method.workingAgeDeathsFromAdultMortality),
     suicides: by.population.suicides.of(10.52, 2021),
     beliefs: by.population.beliefs.of(
-      { christian: 0.327, muslim: 0.173, unaffiliated: 0.007, hindu: 0.485, other: 0.007 },
+      { other: 0.007, christian: 0.327, hindu: 0.485, muslim: 0.173, unaffiliated: 0.007 },
       2011,
       {
         at: 'The World Factbook, edition of January 2026, africa/mp, People and Society: Religions',
@@ -121,7 +121,7 @@ export const mauritius = countryModel({
         method.detailSplitUs,
       ),
     ),
-    pay: estimatedBy(method.healthPayRelation, method.payByOccupationUsSpread),
+    pay: estimatedBy(method.payByOccupationUsSpread, method.healthPayRelation),
     byIsco: by.jobs.byIsco.of(
       {
         '1': 28_442,
@@ -217,12 +217,12 @@ export const mauritius = countryModel({
       note: 'End of 2025. loans and deposits 0.0, bonds 0.6, shares 0.2 billion dollars. A fund that the country counts outside the state is not in it, nor are the reserves of the central bank.',
     }),
     stateOwesTo: by.state.stateOwesTo.imfMfs.of(
-      { abroad: 0.1601, central_bank: 0.0000347, banks: 0.4525, funds: 0.09454, others: 0.2929 },
+      { abroad: 0.1601, banks: 0.4525, central_bank: 0.0000347, funds: 0.09454, others: 0.2929 },
       2025,
     ),
     invests: by.state.invests.wbInvestmentByOwner.of(0.03596, 2025),
     stateOwesIn: by.state.stateOwesIn.wbPublicDebtCurrency.of(
-      { own: 0.84211, other: 0.15789 },
+      { other: 0.15789, own: 0.84211 },
       2026,
     ),
     budgetRule: by.state.budgetRule.imfFiscalRulesWb.of({ unread: 1 }, 2021, {
@@ -233,26 +233,26 @@ export const mauritius = countryModel({
   taxation: normalTaxation.adjusted({
     brings: by.taxation.brings.oecdTaxes.of(
       {
-        income: 0.0203403,
-        social: 0.016567,
-        profit: 0.0451568,
-        consumption: 0.128047,
-        property: 0.0117975,
-        trade: 0.00279735,
         other: 0.00742885,
+        consumption: 0.128047,
+        income: 0.0203403,
+        profit: 0.0451568,
+        property: 0.0117975,
+        social: 0.016567,
+        trade: 0.00279735,
       },
       2025,
       {
         at: words(
           'OECD Global Revenue Statistics (DF_RSGLOBAL), sector S13, 2024, 22.90% of GDP; this kind is ',
           {
-            income: '8.8%',
-            social: '7.1%',
-            profit: '19.5%',
-            consumption: '55.2%',
-            property: '5.1%',
-            trade: '1.2%',
             other: '3.2%',
+            consumption: '55.2%',
+            income: '8.8%',
+            profit: '19.5%',
+            property: '5.1%',
+            social: '7.1%',
+            trade: '1.2%',
           },
           ' of the taxes, applied to tax_revenue',
         ),
@@ -315,33 +315,33 @@ export const mauritius = countryModel({
     sentHome: by.abroad.sentHome.of(0.0175965, 2024),
     sentAway: by.abroad.sentAway.of(0.0688327, 2024),
     exportsBilledIn: by.abroad.exportsBilledIn.of(
-      { USD: 0.5647, EUR: 0.3764, other: 0.05897 },
+      { other: 0.05897, EUR: 0.3764, USD: 0.5647 },
       2023,
       { note: note.exportsBilledIn7 },
     ),
     importsBilledIn: by.abroad.importsBilledIn.of(
-      { USD: 0.683, EUR: 0.2253, other: 0.09164 },
+      { other: 0.09164, EUR: 0.2253, USD: 0.683 },
       2023,
       { note: note.importsBilledIn6 },
     ),
     soldAtWorldPrice: by.abroad.soldAtWorldPrice.of(
-      { fuel: 0, metals: 0.0108, food: 0.1733 },
+      { food: 0.1733, fuel: 0, metals: 0.0108 },
       2024,
       {
         at: words(
           'World Bank ',
-          { fuel: 'TX.VAL.FUEL.ZS.UN', metals: 'TX.VAL.MMTL.ZS.UN', food: 'TX.VAL.FOOD.ZS.UN' },
+          { food: 'TX.VAL.FOOD.ZS.UN', fuel: 'TX.VAL.FUEL.ZS.UN', metals: 'TX.VAL.MMTL.ZS.UN' },
           ' x TX.VAL.MRCH.CD.WT / BX.GSR.GNFS.CD, mean of 2022, 2023, 2024',
         ),
       },
     ),
     boughtAtWorldPrice: by.abroad.boughtAtWorldPrice.of(
-      { fuel: 0.1733, metals: 0.009, food: 0.1732 },
+      { food: 0.1732, fuel: 0.1733, metals: 0.009 },
       2024,
       {
         at: words(
           'World Bank ',
-          { fuel: 'TM.VAL.FUEL.ZS.UN', metals: 'TM.VAL.MMTL.ZS.UN', food: 'TM.VAL.FOOD.ZS.UN' },
+          { food: 'TM.VAL.FOOD.ZS.UN', fuel: 'TM.VAL.FUEL.ZS.UN', metals: 'TM.VAL.MMTL.ZS.UN' },
           ' x TM.VAL.MRCH.CD.WT / BM.GSR.GNFS.CD, mean of 2022, 2023, 2024',
         ),
       },
@@ -349,12 +349,12 @@ export const mauritius = countryModel({
     countryOwnsAbroad: by.abroad.countryOwnsAbroad.imfIipKinds.of(
       {
         all: 39.37,
-        direct: 24.76,
-        shares: 7.884,
         bonds: 1.424,
+        derivatives: 0.2854,
+        direct: 24.76,
         loans: 4.446,
         reserves: 0.5697,
-        derivatives: 0.2854,
+        shares: 7.884,
       },
       2024,
       {
@@ -367,11 +367,11 @@ export const mauritius = countryModel({
     countryOwesAbroad: by.abroad.countryOwesAbroad.of(
       {
         all: 36.81,
-        direct: 24.13,
-        shares: 5.695,
         bonds: 0.7856,
-        loans: 6.163,
         derivatives: 0.04498,
+        direct: 24.13,
+        loans: 6.163,
+        shares: 5.695,
       },
       2024,
       {
@@ -384,11 +384,11 @@ export const mauritius = countryModel({
     earns: by.abroad.earns.of(
       {
         all: 0.8689,
-        direct: 0.5218,
-        shares: 0.1405,
         bonds: 0.01354,
+        direct: 0.5218,
         loans: 0.1692,
         reserves: 0.0238,
+        shares: 0.1405,
       },
       2024,
       {
@@ -399,7 +399,7 @@ export const mauritius = countryModel({
       },
     ),
     pays: by.abroad.pays.of(
-      { all: 0.7461, direct: 0.4906, shares: 0.1018, bonds: 0.01544, loans: 0.1383 },
+      { all: 0.7461, bonds: 0.01544, direct: 0.4906, loans: 0.1383, shares: 0.1018 },
       2024,
       {
         note: {
@@ -411,7 +411,7 @@ export const mauritius = countryModel({
     rateOfOtherBanks: estimatedBy(method.policyRateAbroad),
     sellsMachines: estimatedBy(method.machineExportSplit),
     stateDebtAbroadIn: by.abroad.stateDebtAbroadIn.of(
-      { USD: 0.4332, EUR: 0.1883, other: 0.3785 },
+      { other: 0.3785, EUR: 0.1883, USD: 0.4332 },
       2025,
       {
         note: words(
@@ -428,43 +428,43 @@ export const mauritius = countryModel({
     countryOwesAbroadIn: estimatedBy(method.currencySharesFilled),
     agreements: by.abroad.agreements.wtoRta.of(
       {
-        rta_1034: 2021,
-        rta_1086: 2019,
-        rta_1101: 2021,
-        rta_121: 1994,
         rta_45: 2000,
+        rta_121: 1994,
         rta_469: 2012,
         rta_517: 2021,
         rta_638: 2007,
         rta_806: 2013,
+        rta_1034: 2021,
+        rta_1086: 2019,
+        rta_1101: 2021,
       },
       2026,
       {
         at: words(
           'Export of all agreements, sheet 1, RTA ID ',
           {
-            rta_1034: '1034,',
-            rta_1086: '1086,',
-            rta_1101: '1101,',
-            rta_121: '121,',
             rta_45: '45,',
+            rta_121: '121,',
             rta_469: '469,',
             rta_517: '517,',
             rta_638: '638,',
             rta_806: '806,',
+            rta_1034: '1034,',
+            rta_1086: '1086,',
+            rta_1101: '1101,',
           },
           ' columns Current signatories, Type and Entry into Force',
         ),
         note: {
-          rta_1034: 'China - Mauritius: free trade in goods.',
-          rta_1086: 'African Continental Free Trade Area (AfCFTA): free trade in goods.',
-          rta_1101: 'United Kingdom - Eastern and Southern Africa States: free trade in goods.',
-          rta_121: 'Common Market for Eastern and Southern Africa (COMESA): a customs union.',
           rta_45: 'Southern African Development Community (SADC): free trade in goods.',
+          rta_121: 'Common Market for Eastern and Southern Africa (COMESA): a customs union.',
           rta_469: 'EU - Eastern and Southern Africa States: free trade in goods.',
           rta_517: 'India - Mauritius: free trade in goods.',
           rta_638: 'Mauritius - Pakistan: lower customs on some goods.',
           rta_806: 'Türkiye - Mauritius: free trade in goods.',
+          rta_1034: 'China - Mauritius: free trade in goods.',
+          rta_1086: 'African Continental Free Trade Area (AfCFTA): free trade in goods.',
+          rta_1101: 'United Kingdom - Eastern and Southern Africa States: free trade in goods.',
         },
       },
     ),
@@ -614,7 +614,7 @@ export const mauritius = countryModel({
   farms: {
     capitalPerWorker: estimatedBy(method.farmCapital),
     workers: by.farms.workers.of(
-      { employees: 0.4827, employers: 0.06713, alone: 0.4045, helping: 0.04575 },
+      { alone: 0.4045, employees: 0.4827, employers: 0.06713, helping: 0.04575 },
       2024,
       { at: 'EMP_TEMP_SEX_STE_ECO_NB, BA:82, ECO_AGGREGATE_AGR, 2024' },
     ),
@@ -700,8 +700,8 @@ export const mauritius = countryModel({
     livesAs: by.households.livesAs.of(
       {
         alone: 0.03391,
-        couple: 0.07514,
         couple_children: 0.4882,
+        couple: 0.07514,
         parent_alone: 0.04466,
         wider: 0.3581,
       },
@@ -711,8 +711,8 @@ export const mauritius = countryModel({
           'GED_TWAP_HHT_NB, BA:82, ',
           {
             alone: 'HHT_AGGREGATE_O,',
-            couple: 'HHT_AGGREGATE_C,',
             couple_children: 'HHT_AGGREGATE_K,',
+            couple: 'HHT_AGGREGATE_C,',
             parent_alone: 'HHT_AGGREGATE_L,',
             wider: 'HHT_AGGREGATE_E,',
           },
@@ -722,19 +722,19 @@ export const mauritius = countryModel({
     ),
     atWorkByHousehold: by.households.atWorkByHousehold.of(
       {
-        women: {
-          alone: 0.7963,
-          couple: 0.6569,
-          couple_children: 0.6427,
-          parent_alone: 0.7264,
-          wider: 0.6959,
-        },
         men: {
           alone: 0.8829,
-          couple: 0.9561,
           couple_children: 0.9656,
+          couple: 0.9561,
           parent_alone: 0.9497,
           wider: 0.8949,
+        },
+        women: {
+          alone: 0.7963,
+          couple_children: 0.6427,
+          couple: 0.6569,
+          parent_alone: 0.7264,
+          wider: 0.6959,
         },
       },
       2024,
@@ -742,16 +742,16 @@ export const mauritius = countryModel({
         at: words(
           'GED_PEPR_SEX_HHT_CHL_RT, BA:82, ',
           {
-            'women.alone': 'SEX_F, HHT_AGGREGATE_O,',
             'men.alone': 'SEX_M, HHT_AGGREGATE_O,',
-            'women.couple': 'SEX_F, HHT_AGGREGATE_C,',
-            'men.couple': 'SEX_M, HHT_AGGREGATE_C,',
-            'women.couple_children': 'SEX_F, HHT_AGGREGATE_K,',
             'men.couple_children': 'SEX_M, HHT_AGGREGATE_K,',
-            'women.parent_alone': 'SEX_F, HHT_AGGREGATE_L,',
+            'men.couple': 'SEX_M, HHT_AGGREGATE_C,',
             'men.parent_alone': 'SEX_M, HHT_AGGREGATE_L,',
-            'women.wider': 'SEX_F, HHT_AGGREGATE_E,',
             'men.wider': 'SEX_M, HHT_AGGREGATE_E,',
+            'women.alone': 'SEX_F, HHT_AGGREGATE_O,',
+            'women.couple_children': 'SEX_F, HHT_AGGREGATE_K,',
+            'women.couple': 'SEX_F, HHT_AGGREGATE_C,',
+            'women.parent_alone': 'SEX_F, HHT_AGGREGATE_L,',
+            'women.wider': 'SEX_F, HHT_AGGREGATE_E,',
           },
           ' 2024',
         ),

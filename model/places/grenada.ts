@@ -29,7 +29,7 @@ export const grenada = placeOnMap({
     deathsOfWorkingAge: estimatedBy(method.workingAgeDeathsFromAdultMortality),
     suicides: by.population.suicides.of(1.3, 2021),
     beliefs: by.population.beliefs.of(
-      { christian: 0.864, unaffiliated: 0.057, other: 0.08 },
+      { other: 0.08, christian: 0.864, unaffiliated: 0.057 },
       2011,
       {
         at: 'The World Factbook, edition of January 2026, central-america-n-caribbean/gj, People and Society: Religions',
@@ -123,26 +123,26 @@ export const grenada = placeOnMap({
   taxation: {
     brings: by.taxation.brings.oecdTaxes.of(
       {
-        income: 0.0193706,
-        social: 0,
-        profit: 0.0188739,
-        consumption: 0.0874756,
-        property: 0.00766877,
-        trade: 0.0419597,
         other: 0.00156952,
+        consumption: 0.0874756,
+        income: 0.0193706,
+        profit: 0.0188739,
+        property: 0.00766877,
+        social: 0,
+        trade: 0.0419597,
       },
       2025,
       {
         at: words(
           'OECD Global Revenue Statistics (DF_RSGLOBAL), sector S1311, 2024, 23.50% of GDP; this kind is ',
           {
-            income: '10.9%',
-            social: '0.0%',
-            profit: '10.7%',
-            consumption: '49.4%',
-            property: '4.3%',
-            trade: '23.7%',
             other: '0.9%',
+            consumption: '49.4%',
+            income: '10.9%',
+            profit: '10.7%',
+            property: '4.3%',
+            social: '0.0%',
+            trade: '23.7%',
           },
           ' of the taxes, applied to tax_revenue',
         ),
@@ -197,49 +197,49 @@ export const grenada = placeOnMap({
     countryOwnsAbroad: by.abroad.countryOwnsAbroad.imfIipKinds.of(
       {
         all: 1.165,
-        direct: 0.06162,
-        shares: 0.1333,
         bonds: 0.4388,
+        derivatives: 0,
+        direct: 0.06162,
         loans: 0.2735,
         reserves: 0.2573,
-        derivatives: 0,
+        shares: 0.1333,
       },
       2025,
     ),
     countryOwesAbroad: by.abroad.countryOwesAbroad.of(
       {
         all: 2.655,
-        direct: 1.731,
-        shares: 0.002142,
         bonds: 0.06695,
-        loans: 0.8549,
         derivatives: 0,
+        direct: 1.731,
+        loans: 0.8549,
+        shares: 0.002142,
       },
       2025,
     ),
     earns: by.abroad.earns.of(
       {
         all: 0.02366,
-        direct: 0.0009681,
-        shares: 0.001699,
         bonds: 0.01771,
+        direct: 0.0009681,
         loans: 0.00328,
         reserves: 0,
+        shares: 0.001699,
       },
       2025,
     ),
     pays: by.abroad.pays.of(
-      { all: 0.05373, direct: 0.04232, shares: 0.00009479, bonds: 0.002995, loans: 0.008325 },
+      { all: 0.05373, bonds: 0.002995, direct: 0.04232, loans: 0.008325, shares: 0.00009479 },
       2025,
     ),
     stateDebtAbroadIn: by.abroad.stateDebtAbroadIn.of(
-      { USD: 0.6903, EUR: 0.02075, other: 0.289 },
+      { other: 0.289, EUR: 0.02075, USD: 0.6903 },
       2025,
     ),
     countryOwnsAbroadIn: estimatedBy(method.currencySharesFilled),
     countryOwesAbroadIn: estimatedBy(method.currencySharesFilled),
     agreements: by.abroad.agreements.wtoRta.of(
-      { rta_1097: 2021, rta_141: 1974, rta_605: 2008 },
+      { rta_141: 1974, rta_605: 2008, rta_1097: 2021 },
       2026,
     ),
   },
@@ -247,7 +247,11 @@ export const grenada = placeOnMap({
   links: {
     sellsTo: table.links.sellsTo.GRD,
     ownsCompaniesIn: joined(
-      by.links.ownsCompaniesIn.imfDip.of(
+      by.links.ownsCompaniesIn.imfDip.of({ other: 3_357_000 }, 2025, {
+        at: 'IMF DIP, reported by partners, INWD_D_NETLA_FALL_ALL, counterpart GRD, sum of 61 small pairs',
+        note: 'All pairs come to 0.2 billion dollars, and the total of direct investment abroad in the record by kind to 0.1 billion dollars (2025), a difference of 0.1 billion dollars. Two things make that total larger: it leaves in the loans that companies abroad gave to their owners here, which this table takes off, and some countries value companies there at market prices and here by the books, as the USA does.',
+      }),
+      by.links.ownsCompaniesIn.imfDipMeasured.of(
         {
           CYP: 21_650_000,
           CZE: 1_897_000,
@@ -270,10 +274,6 @@ export const grenada = placeOnMap({
           }),
         },
       ),
-      by.links.ownsCompaniesIn.imfDipCompaniesOther.of({ other: 3_357_000 }, 2025, {
-        at: 'IMF DIP, reported by partners, INWD_D_NETLA_FALL_ALL, counterpart GRD, sum of 61 small pairs',
-        note: 'All pairs come to 0.2 billion dollars, and the total of direct investment abroad in the record by kind to 0.1 billion dollars (2025), a difference of 0.1 billion dollars. Two things make that total larger: it leaves in the loans that companies abroad gave to their owners here, which this table takes off, and some countries value companies there at market prices and here by the books, as the USA does.',
-      }),
     ),
   },
 
@@ -336,7 +336,7 @@ export const grenada = placeOnMap({
   },
 
   farms: {
-    workers: by.farms.workers.of({ employees: 0.3207, employers: 0.09645, alone: 0.5829 }, 2021, {
+    workers: by.farms.workers.of({ alone: 0.5829, employees: 0.3207, employers: 0.09645 }, 2021, {
       at: 'EMP_TEMP_SEX_STE_ECO_NB, BA:1193, ECO_AGGREGATE_AGR, 2021',
       note: note.farmWorkersByStatus4,
     }),

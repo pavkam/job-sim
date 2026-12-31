@@ -11,15 +11,6 @@ export const numbers: readonly Then[] = [
     'UNE_TUNE_SEX_AGE_DUR_NB_A; DUR_AGGREGATE_MGE12 / DUR_AGGREGATE_TOTAL; survey BA:{a}',
     { note: 'Unemployed for 12 months or more as a share of all unemployed.' },
   ).with(['a'], {
-    USA: {
-      2007: [0.099341, 453],
-      2008: [0.10629, 453],
-      2009: [0.162715, 453],
-      2010: [0.289846, 453],
-      2011: [0.312855, 453],
-      2012: [0.292917, 453],
-      2013: [0.258831, 453],
-    },
     ESP: {
       2007: [0.209694, 2244],
       2008: [0.17363, 2244],
@@ -42,6 +33,15 @@ export const numbers: readonly Then[] = [
       2014: [0.752855, 317],
       2015: [0.753155, 317],
     },
+    USA: {
+      2007: [0.099341, 453],
+      2008: [0.10629, 453],
+      2009: [0.162715, 453],
+      2010: [0.289846, 453],
+      2011: [0.312855, 453],
+      2012: [0.292917, 453],
+      2013: [0.258831, 453],
+    },
   }),
 ];
 export const checks: readonly Check[] = [
@@ -51,7 +51,15 @@ export const checks: readonly Check[] = [
     'reviewer-2',
     '2026-12-29',
     'Unit and size are possible for a whole country. First year, so nothing to compare it with.',
-  ).of({ 'USA ESP GRC': '2007' }),
+  ).of({ 'ESP GRC USA': '2007' }),
+  check(
+    'second_source',
+    'agrees',
+    'reviewer-2',
+    '2026-12-29',
+    'Eurostat lfsa_upgan, people aged 15 and over, out of work for 12 months or more. Both come from the same national labour force survey, so this checks the reading and the ILO model, not the survey. Difference in percentage points; 1 or less counts as agreeing.',
+    from.eurostatLfsEpisodes,
+  ).with(['value', 'off'], { ESP: { '2007': [0.204, 0.57] } }),
   check(
     'range',
     'agrees',
@@ -59,7 +67,6 @@ export const checks: readonly Check[] = [
     '2026-12-29',
     'Unit and size are possible for a whole country. No jump since {a}.',
   ).with(['a'], {
-    USA: { '2008': [2007], '2011': [2010], '2012': [2011], '2013': [2012] },
     ESP: {
       '2008': [2007],
       '2011': [2010],
@@ -78,16 +85,7 @@ export const checks: readonly Check[] = [
       '2014': [2013],
       '2015': [2014],
     },
-  }),
-  check(
-    'range',
-    'agrees',
-    'reviewer-2',
-    '2026-12-29',
-    'Unit and size are possible for a whole country. Rises by {a}% since {b}: large, but it goes with the crisis or with the time after it.',
-  ).with(['a', 'b'], {
-    USA: { '2009': [53, 2008], '2010': [78, 2009] },
-    ESP: { '2009': [34, 2008], '2010': [53, 2009] },
+    USA: { '2008': [2007], '2011': [2010], '2012': [2011], '2013': [2012] },
   }),
   check(
     'second_source',
@@ -116,6 +114,24 @@ export const checks: readonly Check[] = [
     },
   }),
   check(
+    'range',
+    'agrees',
+    'reviewer-2',
+    '2026-12-29',
+    'Unit and size are possible for a whole country. Rises by {a}% since {b}: large, but it goes with the crisis or with the time after it.',
+  ).with(['a', 'b'], {
+    ESP: { '2009': [34, 2008], '2010': [53, 2009] },
+    USA: { '2009': [53, 2008], '2010': [78, 2009] },
+  }),
+  check(
+    'second_source',
+    'differs_open',
+    'reviewer-2',
+    '2026-12-29',
+    'Eurostat lfsa_upgan, people aged 15 and over, out of work for 12 months or more. Both come from the same national labour force survey, so this checks the reading and the ILO model, not the survey. We found no reason for the gap. Difference in percentage points; 1 or less counts as agreeing.',
+    from.eurostatLfsEpisodes,
+  ).with(['value', 'off'], { ESP: { '2013': [0.497, -1.3] }, GRC: { '2013': [0.673, 1.57] } }),
+  check(
     'second_source',
     'differs_open',
     'reviewer-1',
@@ -131,22 +147,6 @@ export const checks: readonly Check[] = [
     'Eurostat lfsa_upgan, people aged 15 and over, out of work for 12 months or more. Both come from the same national labour force survey, so this checks the reading and the ILO model, not the survey. We found no reason for the gap. The OECD has 47.1%. Difference in percentage points; 1 or less counts as agreeing.',
     from.eurostatLfsEpisodes,
   ).with(['value', 'off'], { GRC: { '2008': [0.473, 3.12] } }),
-  check(
-    'second_source',
-    'differs_open',
-    'reviewer-2',
-    '2026-12-29',
-    'Eurostat lfsa_upgan, people aged 15 and over, out of work for 12 months or more. Both come from the same national labour force survey, so this checks the reading and the ILO model, not the survey. We found no reason for the gap. Difference in percentage points; 1 or less counts as agreeing.',
-    from.eurostatLfsEpisodes,
-  ).with(['value', 'off'], { GRC: { '2013': [0.673, 1.57] }, ESP: { '2013': [0.497, -1.3] } }),
-  check(
-    'second_source',
-    'agrees',
-    'reviewer-2',
-    '2026-12-29',
-    'Eurostat lfsa_upgan, people aged 15 and over, out of work for 12 months or more. Both come from the same national labour force survey, so this checks the reading and the ILO model, not the survey. Difference in percentage points; 1 or less counts as agreeing.',
-    from.eurostatLfsEpisodes,
-  ).with(['value', 'off'], { ESP: { '2007': [0.204, 0.57] } }),
   check(
     'second_source',
     'agrees',

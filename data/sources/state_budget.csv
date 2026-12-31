@@ -1,4 +1,0 @@
-source_id,title,publisher,url,accessed,licence
-oecd_tax_steps,Personal income tax and social security contributions: rates and thresholds,OECD,https://data-explorer.oecd.org/vis?df[ds]=dsDisseminateFinalDMZ&df[id]=DSD_TAX_PIT%40DF_PIT_CENT&df[ag]=OECD.CTP.TPS,2026-12-30,OECD terms and conditions
-oecd_tax_paid,Personal income tax and social security contributions: average rates on gross wage earnings,OECD,https://data-explorer.oecd.org/vis?df[ds]=dsDisseminateFinalDMZ&df[id]=DSD_TAX_PIT%40DF_PIT_AV&df[ag]=OECD.CTP.TPS,2026-12-30,OECD terms and conditions
-imf_weo_trend,"World Economic Outlook, growth of real GDP and GDP deflator",International Monetary Fund,https://api.imf.org/external/sdmx/2.1/dataflow/IMF.RES/WEO,2026-12-30,IMF data terms: free to use with attribution

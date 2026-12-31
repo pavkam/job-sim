@@ -22,7 +22,6 @@ const asiaAndThePacificHighIncome = list.of(0.00625083, 2025, {
 });
 
 export const onPolice = {
-  USA: list.of(0.00930152, 2025, { at: 'Median of 43 countries: High income' }),
   AGO: list.of(0.00901422, 2025),
   ARG: list.of(0.0091455, 2025, { at: 'Median of 4 countries: Americas, Upper-middle income' }),
   BDI: lowIncome,
@@ -130,6 +129,7 @@ export const onPolice = {
   TZA: list.of(0.00901422, 2025),
   UGA: lowIncome,
   URY: list.of(0.00930152, 2025, { at: 'Median of 43 countries: High income' }),
+  USA: list.of(0.00930152, 2025, { at: 'Median of 43 countries: High income' }),
   UZB: list.of(0.00901422, 2025),
   VCT: list.of(0.0091455, 2025, { at: 'Median of 4 countries: Americas, Upper-middle income' }),
   VEN: list.of(0.00901422, 2025),

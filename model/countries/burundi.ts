@@ -36,7 +36,7 @@ export const burundi = countryModel({
     deathsOfWorkingAge: estimatedBy(method.workingAgeDeathsFromAdultMortality),
     suicides: by.population.suicides.of(7.65, 2021),
     beliefs: by.population.beliefs.of(
-      { christian: 0.939, muslim: 0.034, unaffiliated: 0.013, other: 0.013 },
+      { other: 0.013, christian: 0.939, muslim: 0.034, unaffiliated: 0.013 },
       2017,
       {
         at: 'The World Factbook, edition of January 2026, africa/by, People and Society: Religions',
@@ -44,7 +44,7 @@ export const burundi = countryModel({
       },
     ),
     cameFrom: by.population.cameFrom.of(
-      { COD: 0.5789, RWA: 0.2221, TZA: 0.0966, KEN: 0.0036, UGA: 0.0031, BEL: 0.0021, FRA: 0.001 },
+      { BEL: 0.0021, COD: 0.5789, FRA: 0.001, KEN: 0.0036, RWA: 0.2221, TZA: 0.0966, UGA: 0.0031 },
       2024,
     ),
     netMigration: by.population.netMigration.of(-0.00304, 2024),
@@ -119,7 +119,7 @@ export const burundi = countryModel({
       ),
       estimatedBy(method.occupationSplitOwn, method.detailPublishedNurses, method.detailSplitUs),
     ),
-    pay: estimatedBy(method.healthPayRelation, method.payByOccupationUsSpread),
+    pay: estimatedBy(method.payByOccupationUsSpread, method.healthPayRelation),
     byIsco: by.jobs.byIsco.of(
       {
         '1': 17_669,
@@ -215,19 +215,19 @@ export const burundi = countryModel({
   taxation: normalTaxation.adjusted({
     brings: by.taxation.brings.imfWorld.of(
       {
-        income: 0.0125162,
-        social: 3.80903e-9,
-        profit: 0.0180725,
-        consumption: 0.0733785,
-        property: 0,
-        trade: 0.0117993,
         other: 0,
+        consumption: 0.0733785,
+        income: 0.0125162,
+        profit: 0.0180725,
+        property: 0,
+        social: 3.80903e-9,
+        trade: 0.0117993,
       },
       2025,
       {
         at: words(
           'IMF WoRLD, sector S1311MIXED, 2024: taxes G11 + social contributions as revenue G1 less taxes G11, grants G13 and other revenue G14, 12.12% of GDP; this kind is ',
-          { income: '10.8%', profit: '15.6%', consumption: '63.4%', trade: '10.2%', rest: '0.0%' },
+          { consumption: '63.4%', income: '10.8%', profit: '15.6%', trade: '10.2%', rest: '0.0%' },
           ' of the taxes, applied to tax_revenue',
         ),
       },
@@ -295,31 +295,31 @@ export const burundi = countryModel({
     sentHome: by.abroad.sentHome.of(0.0749854, 2025),
     sentAway: by.abroad.sentAway.of(0.00622128, 2025),
     exportsBilledIn: by.abroad.exportsBilledIn.of(
-      { USD: 0.9934, EUR: 0.004621, own: 0, other: 0.001949 },
+      { other: 0.001949, EUR: 0.004621, own: 0, USD: 0.9934 },
       2023,
     ),
     importsBilledIn: by.abroad.importsBilledIn.of(
-      { USD: 0.903, EUR: 0.08404, own: 0, other: 0.01291 },
+      { other: 0.01291, EUR: 0.08404, own: 0, USD: 0.903 },
       2023,
     ),
     soldAtWorldPrice: by.abroad.soldAtWorldPrice.of(
-      { fuel: 0.0001, metals: 0.0306, food: 0.3187 },
+      { food: 0.3187, fuel: 0.0001, metals: 0.0306 },
       2023,
       {
         at: words(
           'World Bank ',
-          { fuel: 'TX.VAL.FUEL.ZS.UN', metals: 'TX.VAL.MMTL.ZS.UN', food: 'TX.VAL.FOOD.ZS.UN' },
+          { food: 'TX.VAL.FOOD.ZS.UN', fuel: 'TX.VAL.FUEL.ZS.UN', metals: 'TX.VAL.MMTL.ZS.UN' },
           ' x TX.VAL.MRCH.CD.WT / BX.GSR.GNFS.CD, mean of 2021, 2022, 2023',
         ),
       },
     ),
     boughtAtWorldPrice: by.abroad.boughtAtWorldPrice.of(
-      { fuel: 0.1797, metals: 0.0084, food: 0.1167 },
+      { food: 0.1167, fuel: 0.1797, metals: 0.0084 },
       2023,
       {
         at: words(
           'World Bank ',
-          { fuel: 'TM.VAL.FUEL.ZS.UN', metals: 'TM.VAL.MMTL.ZS.UN', food: 'TM.VAL.FOOD.ZS.UN' },
+          { food: 'TM.VAL.FOOD.ZS.UN', fuel: 'TM.VAL.FUEL.ZS.UN', metals: 'TM.VAL.MMTL.ZS.UN' },
           ' x TM.VAL.MRCH.CD.WT / BM.GSR.GNFS.CD, mean of 2021, 2022, 2023',
         ),
       },
@@ -328,36 +328,36 @@ export const burundi = countryModel({
     earns: by.abroad.earns.of(
       {
         all: 0.0002659,
-        direct: 8.806e-7,
-        shares: 0.00001218,
         bonds: 0,
+        direct: 8.806e-7,
         loans: 0.00005175,
         reserves: 0.0002011,
+        shares: 0.00001218,
       },
       2025,
     ),
     pays: by.abroad.pays.of(
-      { all: 0.004682, direct: 0.002952, shares: 0.000003704, bonds: 0, loans: 0.001727 },
+      { all: 0.004682, bonds: 0, direct: 0.002952, loans: 0.001727, shares: 0.000003704 },
       2025,
     ),
     rateOfOtherBanks: estimatedBy(method.policyRateAbroad),
     stateDebtAbroadIn: by.abroad.stateDebtAbroadIn.of(
-      { USD: 0.4895, EUR: 0.1302, other: 0.3803 },
+      { other: 0.3803, EUR: 0.1302, USD: 0.4895 },
       2025,
     ),
     agreements: by.abroad.agreements.wtoRta.of(
-      { rta_1086: 2019, rta_121: 1994, rta_94: 2007 },
+      { rta_94: 2007, rta_121: 1994, rta_1086: 2019 },
       2026,
       {
         at: words(
           'Export of all agreements, sheet 1, RTA ID ',
-          { rta_1086: '1086,', rta_121: '121,', rta_94: '94,' },
+          { rta_94: '94,', rta_121: '121,', rta_1086: '1086,' },
           ' columns Current signatories, Type and Entry into Force',
         ),
         note: {
-          rta_1086: 'African Continental Free Trade Area (AfCFTA): free trade in goods.',
-          rta_121: 'Common Market for Eastern and Southern Africa (COMESA): a customs union.',
           rta_94: 'East African Community (EAC): a customs union.',
+          rta_121: 'Common Market for Eastern and Southern Africa (COMESA): a customs union.',
+          rta_1086: 'African Continental Free Trade Area (AfCFTA): free trade in goods.',
         },
       },
     ),
@@ -366,7 +366,10 @@ export const burundi = countryModel({
   links: {
     sellsTo: table.links.sellsTo.BDI,
     ownsCompaniesIn: joined(
-      by.links.ownsCompaniesIn.imfDip.of(
+      by.links.ownsCompaniesIn.imfDip.of({ other: 7_871_000 }, 2025, {
+        at: 'IMF DIP, reported by partners, INWD_D_NETLA_FALL_ALL, counterpart BDI, sum of 69 small pairs',
+      }),
+      by.links.ownsCompaniesIn.imfDipMeasured.of(
         { BEL: 19_980_000, MUS: 19_000_000, UGA: -3823000 },
         2025,
         {
@@ -377,9 +380,6 @@ export const burundi = countryModel({
           }),
         },
       ),
-      by.links.ownsCompaniesIn.imfDipCompaniesOther.of({ other: 7_871_000 }, 2025, {
-        at: 'IMF DIP, reported by partners, INWD_D_NETLA_FALL_ALL, counterpart BDI, sum of 69 small pairs',
-      }),
     ),
   },
 
@@ -481,7 +481,7 @@ export const burundi = countryModel({
   farms: {
     capitalPerWorker: estimatedBy(method.farmCapital),
     workers: by.farms.workers.of(
-      { employees: 0.06798, employers: 0.009466, alone: 0.4908, helping: 0.4318 },
+      { alone: 0.4908, employees: 0.06798, employers: 0.009466, helping: 0.4318 },
       2020,
       { at: 'EMP_TEMP_SEX_STE_ECO_NB, BB:7040, ECO_AGGREGATE_AGR, 2020' },
     ),
@@ -584,8 +584,8 @@ export const burundi = countryModel({
     livesAs: by.households.livesAs.of(
       {
         alone: 0.02174,
-        couple: 0.01943,
         couple_children: 0.6795,
+        couple: 0.01943,
         parent_alone: 0.109,
         wider: 0.1704,
       },
@@ -595,8 +595,8 @@ export const burundi = countryModel({
           'GED_TWAP_HHT_NB, BB:7040, ',
           {
             alone: 'HHT_AGGREGATE_O,',
-            couple: 'HHT_AGGREGATE_C,',
             couple_children: 'HHT_AGGREGATE_K,',
+            couple: 'HHT_AGGREGATE_C,',
             parent_alone: 'HHT_AGGREGATE_L,',
             wider: 'HHT_AGGREGATE_E,',
           },
@@ -606,19 +606,19 @@ export const burundi = countryModel({
     ),
     atWorkByHousehold: by.households.atWorkByHousehold.of(
       {
-        women: {
-          alone: 0.9484,
-          couple: 0.8893,
-          couple_children: 0.934,
-          parent_alone: 0.9449,
-          wider: 0.852,
-        },
         men: {
           alone: 0.8906,
-          couple: 0.9924,
           couple_children: 0.9639,
+          couple: 0.9924,
           parent_alone: 0.9563,
           wider: 0.8788,
+        },
+        women: {
+          alone: 0.9484,
+          couple_children: 0.934,
+          couple: 0.8893,
+          parent_alone: 0.9449,
+          wider: 0.852,
         },
       },
       2020,
@@ -626,16 +626,16 @@ export const burundi = countryModel({
         at: words(
           'GED_PEPR_SEX_HHT_CHL_RT, BB:7040, ',
           {
-            'women.alone': 'SEX_F, HHT_AGGREGATE_O,',
             'men.alone': 'SEX_M, HHT_AGGREGATE_O,',
-            'women.couple': 'SEX_F, HHT_AGGREGATE_C,',
-            'men.couple': 'SEX_M, HHT_AGGREGATE_C,',
-            'women.couple_children': 'SEX_F, HHT_AGGREGATE_K,',
             'men.couple_children': 'SEX_M, HHT_AGGREGATE_K,',
-            'women.parent_alone': 'SEX_F, HHT_AGGREGATE_L,',
+            'men.couple': 'SEX_M, HHT_AGGREGATE_C,',
             'men.parent_alone': 'SEX_M, HHT_AGGREGATE_L,',
-            'women.wider': 'SEX_F, HHT_AGGREGATE_E,',
             'men.wider': 'SEX_M, HHT_AGGREGATE_E,',
+            'women.alone': 'SEX_F, HHT_AGGREGATE_O,',
+            'women.couple_children': 'SEX_F, HHT_AGGREGATE_K,',
+            'women.couple': 'SEX_F, HHT_AGGREGATE_C,',
+            'women.parent_alone': 'SEX_F, HHT_AGGREGATE_L,',
+            'women.wider': 'SEX_F, HHT_AGGREGATE_E,',
           },
           ' 2020',
         ),

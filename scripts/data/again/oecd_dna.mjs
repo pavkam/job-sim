@@ -2,7 +2,7 @@
 // locator: per fifth k of households (INCOME_GROUP QGk), disposable income B6G (DF_INC_INC) and consumption P31DC (DF_CONS_INC),
 // national currency (XDC), all other breakdowns total. The OECD gives P31DC by purpose only (COICOP CP01..CP12), so C_k is their sum. Tenths 2k-1 and 2k get the fifth's figure:
 // saving rate = 1 - C_k / Y_k; consumption share = C_k / sum of the five C, divided over the two tenths by their income.
-import { download, readCsv, summarise, writeChecks } from './lib.mjs';
+import { download, readCsv, save, summarise, writeChecks } from './lib.mjs';
 import { incomeShares, splitFifth } from '../lib/split.mjs';
 
 const SHARES = incomeShares();
@@ -51,3 +51,4 @@ const rows = summarise(items, { source: 'oecd_dna', by: 'developer-3', what: 'OE
 writeChecks('data/checks/again_dev3_oecd_dna.csv', rows);
 const off = rows.filter((r) => r.result !== 'agrees');
 console.log(JSON.stringify({ facts: facts.length, rows: rows.length, notAgreeing: off.length, sample: off.slice(0, 6) }, null, 1));
+await save();

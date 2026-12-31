@@ -1,6 +1,6 @@
 // Writes data/sources/economy.csv: one row per World Bank source series that appears in data/facts/economy.csv,
 // read from the live indicator listing saved by scripts/data/economy.mjs, plus the second sources used in checks.
-import { readFileSync, readdirSync, writeFileSync } from 'node:fs';
+import { readFileSync, readdirSync, save, writeFileSync } from './lib/tables.mjs';
 const RAW = 'data/raw/economy';
 const q = (s) => /[",\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s;
 const rows = new Map();
@@ -44,3 +44,4 @@ rows.set('imf_weo', ['imf_weo', 'World Economic Outlook database (SDMX dataflow 
     'https://api.imf.org/external/sdmx/2.1/data/IMF.RES,WEO/', new Date().toISOString().slice(0, 10), 'IMF data terms: free to use with attribution']);
 writeFileSync('data/sources/economy.csv', 'source_id,title,publisher,url,accessed,licence\n' + [...rows.values()].map(r => r.map(q).join(',')).join('\n') + '\n');
 console.log([...rows.keys()].join(' '));
+await save();

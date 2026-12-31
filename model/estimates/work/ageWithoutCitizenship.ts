@@ -6,23 +6,20 @@ import * as note from '../../notes';
 import * as from from '../../sources';
 import type { ByCountry } from '../../kit/estimate';
 
-const listIlostatAgeCitizenship = guesses(
-  'years',
-  from.ilostatAgeCitizenship,
-  'ILOSTAT EMP_TEMP_SEX_AGE_CCT_NB_A, {year}, CCT_CIT_NONCIT by AGE_AGGREGATE; within each band the mean of all workers from EMP_TEMP_SEX_AGE_NB_A, {year}',
-  { error: noneKnown, note: note.noncitizenMeanAge, method: method.noncitizenAge },
-);
 const listIlostatAge = guesses(
   'years',
   from.ilostatAge,
   'ILOSTAT EMP_TEMP_SEX_AGE_NB_A, {year}, AGE_5YRBANDS, all workers',
   { error: noneKnown, note: note.noncitizenMeanAge2, method: method.noncitizenAge },
 );
+const listIlostatAgeCitizenship = guesses(
+  'years',
+  from.ilostatAgeCitizenship,
+  'ILOSTAT EMP_TEMP_SEX_AGE_CCT_NB_A, {year}, CCT_CIT_NONCIT by AGE_AGGREGATE; within each band the mean of all workers from EMP_TEMP_SEX_AGE_NB_A, {year}',
+  { error: noneKnown, note: note.noncitizenMeanAge, method: method.noncitizenAge },
+);
 
 export const ageWithoutCitizenship = {
-  USA: listIlostatAgeCitizenship.of(41.52, 2025, {
-    note: 'Mean age of the workers without citizenship. All workers: 42.6',
-  }),
   AFG: listIlostatAge.of(35, 2021),
   AGO: listIlostatAgeCitizenship.of(38.64, 2019, {
     at: 'ILOSTAT EMP_TEMP_SEX_AGE_CCT_NB_A, 2019, CCT_CIT_NONCIT by AGE_AGGREGATE; within each band the mean of all workers from EMP_TEMP_SEX_AGE_NB_A, 2025',
@@ -390,6 +387,9 @@ export const ageWithoutCitizenship = {
   UGA: listIlostatAge.of(35.95, 2024),
   UKR: listIlostatAge.of(41.09, 2017),
   URY: listIlostatAge.of(42.03, 2025),
+  USA: listIlostatAgeCitizenship.of(41.52, 2025, {
+    note: 'Mean age of the workers without citizenship. All workers: 42.6',
+  }),
   UZB: listIlostatAge.of(37.95, 2020),
   VEN: listIlostatAge.of(40.22, 2020),
   VNM: listIlostatAge.of(43.26, 2024),

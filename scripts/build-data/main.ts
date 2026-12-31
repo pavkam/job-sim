@@ -3,7 +3,7 @@
  * It does nothing when all it reads is as it was at the last good build, unless told to: npm run data -- --again
  * It stops at any record that breaks the data rules, and when a place that is simulated lacks a number.
  */
-import { existsSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { findProblems, oldIn, OLD_YEARS, placesThatRun, uncheckedIn } from './check.ts';
 import { coverageOf } from './coverage.ts';
@@ -28,7 +28,23 @@ function lastWords(): string | undefined {
   return then === mark ? words.join('\n') : undefined;
 }
 
+/** Tables that somebody still brings along from before 2026-12-30. Nothing reads them, so their numbers would be lost unseen. */
+function leftOver(): string[] {
+  const folders = ['facts', 'checks', 'errors', 'episodes', 'sources', 'methods', 'formulas'];
+  return [...folders, 'effects', 'ties', 'spans'].filter(name => {
+    const folder = join(root, 'data', name);
+    return existsSync(folder) && readdirSync(folder).some(file => file.endsWith('.csv'));
+  });
+}
+
 async function build(): Promise<void> {
+  const old = leftOver();
+  if (old.length > 0) {
+    console.error(
+      `Tables are left in data/${old.join(', data/')}. Records stand in model/ now. How a branch from before comes over: scripts/world/take.mjs`,
+    );
+    process.exit(1);
+  }
   const data = { ...readLists(join(root, 'data')), tables: await loadTables(root) };
   const unchecked = uncheckedIn(data);
   const aged = oldIn(data, new Date().getFullYear());

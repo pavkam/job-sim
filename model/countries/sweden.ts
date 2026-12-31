@@ -31,7 +31,7 @@ export const sweden = countryModel({
     deathsOfWorkingAge: estimatedBy(method.workingAgeDeathsFromAdultMortality),
     suicides: by.population.suicides.of(13.84, 2021),
     beliefs: by.population.beliefs.of(
-      { christian: 0.539, unaffiliated: 0.372, other: 0.089 },
+      { other: 0.089, christian: 0.539, unaffiliated: 0.372 },
       2021,
       {
         at: 'The World Factbook, edition of January 2026, europe/sw, People and Society: Religions',
@@ -105,7 +105,7 @@ export const sweden = countryModel({
     lowestPay: by.work.lowestPay.eurostatMinimumWageNotes.of(0, 2026),
     agreementsCover: by.work.agreementsCover.oecdAgreements.of(0.882, 2025),
     workplaces: by.work.workplaces.eurostatCompanySize.of(
-      { small: 0.2473, middle: 0.1592, large: 0.5935 },
+      { large: 0.5935, middle: 0.1592, small: 0.2473 },
       2024,
       { at: 'sbs_sc_ovw, EMP_NR, B-S_X_O_S94, SE, 2024' },
     ),
@@ -235,7 +235,7 @@ export const sweden = countryModel({
       note: 'End of 2025. loans and deposits 9.5, bonds 39.2, shares 127.8 billion dollars. A fund that the country counts outside the state is not in it, nor are the reserves of the central bank.',
     }),
     stateOwesTo: by.state.stateOwesTo.eurostatGov10ddGgd.of(
-      { abroad: 0.2287, central_bank: 0.03659, banks: 0.3997, funds: 0.2527, others: 0.08233 },
+      { abroad: 0.2287, banks: 0.3997, central_bank: 0.03659, funds: 0.2527, others: 0.08233 },
       2025,
       {
         at: 'gov_10dd_ggd, GD, S13, TOTAL, MIO_NAC, SE, 2025, sector2 S2, S121, S122_S123, S124-S129 over S1_S2',
@@ -243,7 +243,7 @@ export const sweden = countryModel({
     ),
     invests: by.state.invests.oecdGovernmentAccounts.of(0.05795, 2025),
     stateOwesIn: by.state.stateOwesIn.eurostatDebtCurrency.of(
-      { own: 0.96723, EUR: 0.01439, USD: 0.00235, other: 0.01603 },
+      { other: 0.01603, EUR: 0.01439, own: 0.96723, USD: 0.00235 },
       2025,
       { at: 'gov_10dd_dcur, S13, GD, SE, 2025, currency of issue NAC, FOR, EUR, USD' },
     ),
@@ -267,39 +267,39 @@ export const sweden = countryModel({
         ),
         method.budgetRules,
       ),
-      by.state.ruleLimits.euProtocol12.of({ union: { debt: 0.6, deficit: 0.03 } }, 2026),
       by.state.ruleLimits.eu20241263.of(
-        { union: { debt_fall: 0.005, debt_fall_high: 0.01 } },
+        { union: { debt_fall_high: 0.01, debt_fall: 0.005 } },
         2026,
       ),
+      by.state.ruleLimits.euProtocol12.of({ union: { debt: 0.6, deficit: 0.03 } }, 2026),
       by.state.ruleLimits.eu20241264.of({ union: { deficit_cut: 0.005 } }, 2026),
     ),
-    ruleYears: by.state.ruleYears.of({ union: { plan: 4, plan_longest: 7 } }, 2026),
+    ruleYears: by.state.ruleYears.of({ union: { plan_longest: 7, plan: 4 } }, 2026),
   },
 
   taxation: normalTaxation.adjusted({
     brings: by.taxation.brings.oecdTaxes.of(
       {
-        income: 0.110207,
-        social: 0.0878164,
-        profit: 0.0359664,
-        consumption: 0.108359,
-        property: 0.00812331,
-        trade: 0.00130389,
         other: 0.0524677,
+        consumption: 0.108359,
+        income: 0.110207,
+        profit: 0.0359664,
+        property: 0.00812331,
+        social: 0.0878164,
+        trade: 0.00130389,
       },
       2025,
       {
         at: words(
           'OECD Global Revenue Statistics (DF_RSGLOBAL), sector S13, 2024, 40.80% of GDP; this kind is ',
           {
-            income: '27.3%',
-            social: '21.7%',
-            profit: '8.9%',
-            consumption: '26.8%',
-            property: '2.0%',
-            trade: '0.3%',
             other: '13.0%',
+            consumption: '26.8%',
+            income: '27.3%',
+            profit: '8.9%',
+            property: '2.0%',
+            social: '21.7%',
+            trade: '0.3%',
           },
           ' of the taxes, applied to tax_revenue',
         ),
@@ -410,61 +410,61 @@ export const sweden = countryModel({
     sentHome: by.abroad.sentHome.of(0.00735461, 2025),
     sentAway: by.abroad.sentAway.of(0.0061801, 2025),
     exportsBilledIn: by.abroad.exportsBilledIn.of(
-      { USD: 0.2853, EUR: 0.577, other: 0.1377 },
+      { other: 0.1377, EUR: 0.577, USD: 0.2853 },
       2023,
       { note: note.exportsBilledIn7 },
     ),
     importsBilledIn: by.abroad.importsBilledIn.of(
-      { USD: 0.3057, EUR: 0.5874, other: 0.1069 },
+      { other: 0.1069, EUR: 0.5874, USD: 0.3057 },
       2023,
       {
         note: 'Trade in goods. The share of its own money is not reported and sits inside other. The Chinese yuan has 1%, inside other.',
       },
     ),
     soldAtWorldPrice: by.abroad.soldAtWorldPrice.of(
-      { fuel: 0.0403, metals: 0.0321, food: 0.0402 },
+      { food: 0.0402, fuel: 0.0403, metals: 0.0321 },
       2025,
     ),
     boughtAtWorldPrice: by.abroad.boughtAtWorldPrice.of(
-      { fuel: 0.0607, metals: 0.0223, food: 0.0686 },
+      { food: 0.0686, fuel: 0.0607, metals: 0.0223 },
       2025,
     ),
     countryOwnsAbroad: by.abroad.countryOwnsAbroad.imfIipKinds.of(
       {
         all: 3.819,
-        direct: 1.163,
-        shares: 1.551,
         bonds: 0.295,
+        derivatives: 0.127,
+        direct: 1.163,
         loans: 0.5718,
         reserves: 0.1109,
-        derivatives: 0.127,
+        shares: 1.551,
       },
       2025,
     ),
     countryOwesAbroad: by.abroad.countryOwesAbroad.of(
       {
         all: 3.181,
-        direct: 1.035,
-        shares: 0.7091,
         bonds: 0.7792,
-        loans: 0.5349,
         derivatives: 0.1229,
+        direct: 1.035,
+        loans: 0.5349,
+        shares: 0.7091,
       },
       2025,
     ),
     earns: by.abroad.earns.of(
       {
         all: 0.1406,
-        direct: 0.08492,
-        shares: 0.03639,
         bonds: 0.006337,
+        direct: 0.08492,
         loans: 0.009863,
         reserves: 0.0031,
+        shares: 0.03639,
       },
       2025,
     ),
     pays: by.abroad.pays.of(
-      { all: 0.1107, direct: 0.06191, shares: 0.01675, bonds: 0.0139, loans: 0.01808 },
+      { all: 0.1107, bonds: 0.0139, direct: 0.06191, loans: 0.01808, shares: 0.01675 },
       2025,
     ),
     rateOfOtherBanks: estimatedBy(method.policyRateAbroad),
@@ -633,7 +633,7 @@ export const sweden = countryModel({
   farms: {
     capitalPerWorker: estimatedBy(method.farmCapital),
     workers: by.farms.workers.of(
-      { employees: 0.3849, employers: 0.1225, alone: 0.3737, helping: 0.1189 },
+      { alone: 0.3737, employees: 0.3849, employers: 0.1225, helping: 0.1189 },
       2025,
       { at: 'EMP_TEMP_SEX_STE_ECO_NB, BA:2519, ECO_AGGREGATE_AGR, 2025' },
     ),
@@ -728,11 +728,11 @@ export const sweden = countryModel({
     debtService: by.households.debtService.of(0.115, 2026),
     holds: by.households.holds.of(
       {
-        equity_listed: 0.13505,
-        business_unlisted: 0.19669,
-        housing: 0.30256,
-        deposits: 0.088512,
         bonds: 0.0031923,
+        business_unlisted: 0.19669,
+        deposits: 0.088512,
+        equity_listed: 0.13505,
+        housing: 0.30256,
         pensions: 0.27399,
       },
       2025,
@@ -757,7 +757,7 @@ export const sweden = countryModel({
 
   homes: {
     tenure: by.homes.tenure.oecdHm13.of(
-      { own_outright: 0.1779, own_mortgage: 0.404, rent_market: 0.3888, other: 0.02921 },
+      { other: 0.02921, own_mortgage: 0.404, own_outright: 0.1779, rent_market: 0.3888 },
       2024,
       {
         note: {

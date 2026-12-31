@@ -1,6 +1,6 @@
 /** Reads model/ in plain Node. Its files name each other without an ending, as the app's do, and Vite knows how to find them. */
 import { createServer } from 'vite';
-import type { Data } from './data.ts';
+import { inForce, type Data } from './data.ts';
 
 export async function loadTables(root: string): Promise<Data['tables']> {
   const server = await createServer({
@@ -10,7 +10,8 @@ export async function loadTables(root: string): Promise<Data['tables']> {
   });
   try {
     const own = await server.ssrLoadModule('/model/rows.ts');
-    return (own as { readonly tablesOfModel: () => Data['tables'] }).tablesOfModel();
+    const tables = (own as { readonly tablesOfModel: () => Data['tables'] }).tablesOfModel();
+    return { ...tables, effects: inForce(tables.effects) };
   } finally {
     await server.close();
   }

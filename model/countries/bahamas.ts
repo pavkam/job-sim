@@ -33,7 +33,7 @@ export const bahamas = countryModel({
     deathsOfWorkingAge: estimatedBy(method.workingAgeDeathsFromAdultMortality),
     suicides: by.population.suicides.of(3.25, 2021),
     beliefs: by.population.beliefs.of(
-      { christian: 0.949, unaffiliated: 0.019, other: 0.032 },
+      { other: 0.032, christian: 0.949, unaffiliated: 0.019 },
       2010,
       {
         at: 'The World Factbook, edition of January 2026, central-america-n-caribbean/bf, People and Society: Religions',
@@ -101,7 +101,7 @@ export const bahamas = countryModel({
     ageWithoutCitizenship: estimatedBy(method.noncitizenAge),
     lowestPay: estimatedBy(method.minimumToMiddle),
     workplaces: by.work.workplaces.iloWorkplaceSize.of(
-      { small: 0.4211, middle: 0.2686, large: 0.3104 },
+      { large: 0.3104, middle: 0.2686, small: 0.4211 },
       2024,
       {
         at: 'EMP_TEMP_SEX_ECO_EST_NB, BA:17, making, building, mines and power, and market services, 2024',
@@ -123,7 +123,7 @@ export const bahamas = countryModel({
       ),
       estimatedBy(method.occupationSplitOwn, method.detailPublishedNurses, method.detailSplitUs),
     ),
-    pay: estimatedBy(method.healthPayRelation, method.payByOccupationUsSpread),
+    pay: estimatedBy(method.payByOccupationUsSpread, method.healthPayRelation),
     byIsco: by.jobs.byIsco.of(
       {
         '1': 17_759,
@@ -209,7 +209,7 @@ export const bahamas = countryModel({
     yearsUntilRepaid: estimatedBy(method.fillMedian),
     trusted: estimatedBy(method.gapMedianPeers),
     stateOwesTo: by.state.stateOwesTo.imfMfs.of(
-      { abroad: 0.444, central_bank: 0.08656, banks: 0.2612, funds: 0.0004206, others: 0.2077 },
+      { abroad: 0.444, banks: 0.2612, central_bank: 0.08656, funds: 0.0004206, others: 0.2077 },
       2024,
       {
         at: 'IMF MFS_CBS, MFS_ODC, MFS_OFC, BHS, 2024, claims on central (S1311MIXED) and on state and local government (S13M1), over WEO GGXWDG_NGDP x NGDP. Abroad: World Bank external debt statistics DT.DOD.DECT.CD.GG.AR.US over WEO debt, end of 2025',
@@ -231,19 +231,19 @@ export const bahamas = countryModel({
   taxation: normalTaxation.adjusted({
     brings: by.taxation.brings.oecdTaxes.of(
       {
-        income: 0,
-        social: 0.0217623,
-        profit: 0,
-        consumption: 0.116665,
-        property: 0.0188538,
-        trade: 0.0333294,
         other: 0,
+        consumption: 0.116665,
+        income: 0,
+        profit: 0,
+        property: 0.0188538,
+        social: 0.0217623,
+        trade: 0.0333294,
       },
       2025,
       {
         at: words(
           'OECD Global Revenue Statistics (DF_RSGLOBAL), sector S13, 2022, 17.53% of GDP; this kind is ',
-          { social: '11.4%', consumption: '61.2%', property: '9.9%', trade: '17.5%', rest: '0.0%' },
+          { consumption: '61.2%', property: '9.9%', social: '11.4%', trade: '17.5%', rest: '0.0%' },
           ' of the taxes, applied to tax_revenue',
         ),
       },
@@ -306,32 +306,32 @@ export const bahamas = countryModel({
     sentHome: by.abroad.sentHome.of(0.0041096, 2024),
     sentAway: by.abroad.sentAway.of(0.0200042, 2024),
     exportsBilledIn: by.abroad.exportsBilledIn.of(
-      { USD: 0.8878, EUR: 0.02079, own: 0, other: 0.09145 },
+      { other: 0.09145, EUR: 0.02079, own: 0, USD: 0.8878 },
       2023,
     ),
     importsBilledIn: by.abroad.importsBilledIn.of(
-      { USD: 0.2888, EUR: 0.002003, own: 0, other: 0.7092 },
+      { other: 0.7092, EUR: 0.002003, own: 0, USD: 0.2888 },
       2023,
       { note: 'Trade in goods. The Chinese yuan has 4%, inside other.' },
     ),
     soldAtWorldPrice: by.abroad.soldAtWorldPrice.of(
-      { fuel: 0, metals: 0.0236, food: 0.059 },
+      { food: 0.059, fuel: 0, metals: 0.0236 },
       2024,
       {
         at: words(
           'World Bank ',
-          { fuel: 'TX.VAL.FUEL.ZS.UN', metals: 'TX.VAL.MMTL.ZS.UN', food: 'TX.VAL.FOOD.ZS.UN' },
+          { food: 'TX.VAL.FOOD.ZS.UN', fuel: 'TX.VAL.FUEL.ZS.UN', metals: 'TX.VAL.MMTL.ZS.UN' },
           ' x TX.VAL.MRCH.CD.WT / BX.GSR.GNFS.CD, mean of 2022, 2023, 2024',
         ),
       },
     ),
     boughtAtWorldPrice: by.abroad.boughtAtWorldPrice.of(
-      { fuel: 0.1064, metals: 0.0044, food: 0.145 },
+      { food: 0.145, fuel: 0.1064, metals: 0.0044 },
       2024,
       {
         at: words(
           'World Bank ',
-          { fuel: 'TM.VAL.FUEL.ZS.UN', metals: 'TM.VAL.MMTL.ZS.UN', food: 'TM.VAL.FOOD.ZS.UN' },
+          { food: 'TM.VAL.FOOD.ZS.UN', fuel: 'TM.VAL.FUEL.ZS.UN', metals: 'TM.VAL.MMTL.ZS.UN' },
           ' x TM.VAL.MRCH.CD.WT / BM.GSR.GNFS.CD, mean of 2022, 2023, 2024',
         ),
       },
@@ -349,12 +349,12 @@ export const bahamas = countryModel({
       },
     }),
     pays: by.abroad.pays.of(
-      { all: 0.04965, direct: 0.01638, bonds: 0.01647, loans: 0.01679 },
+      { all: 0.04965, bonds: 0.01647, direct: 0.01638, loans: 0.01679 },
       2024,
       {
         at: words(
           'IMF BOP, BHS, DB_T, ',
-          { all: '_T_F_D4P,', direct: 'D_F_D4P,', bonds: 'P_F3_D41,', loans: 'O_F_D4P,' },
+          { all: '_T_F_D4P,', bonds: 'P_F3_D41,', direct: 'D_F_D4P,', loans: 'O_F_D4P,' },
           ' US dollars, 2024',
         ),
         note: {
@@ -365,7 +365,7 @@ export const bahamas = countryModel({
     ),
     rateOfOtherBanks: estimatedBy(method.policyRateAbroad),
     agreements: by.abroad.agreements.wtoRta.of(
-      { rta_1097: 2021, rta_141: 1983, rta_605: 2008 },
+      { rta_141: 1983, rta_605: 2008, rta_1097: 2021 },
       2026,
     ),
   },
@@ -378,6 +378,10 @@ export const bahamas = countryModel({
     }),
     holdsBondsOf: table.links.holdsBondsOf.BHS,
     holdsSharesOf: joined(
+      by.links.holdsSharesOf.imfHoldings.of({ other: 27_000_000 }, 2024, {
+        at: 'Sum of 220 smaller pairs of the same source',
+        note: 'All partners each below 0.1% of the GDP of BHS, 220 of them, added up.',
+      }),
       by.links.holdsSharesOf.imfHoldingsMeasured.of(
         {
           ARG: 62_000_000,
@@ -403,10 +407,6 @@ export const bahamas = countryModel({
           ),
         },
       ),
-      by.links.holdsSharesOf.imfHoldings.of({ other: 27_000_000 }, 2024, {
-        at: 'Sum of 220 smaller pairs of the same source',
-        note: 'All partners each below 0.1% of the GDP of BHS, 220 of them, added up.',
-      }),
     ),
     ownsCompaniesIn: table.links.ownsCompaniesIn.BHS,
     banksLendTo: by.links.banksLendTo.bisLbs.of({ other: 54_610_000_000 }, 2025, {
@@ -544,7 +544,7 @@ export const bahamas = countryModel({
 
   farms: {
     capitalPerWorker: estimatedBy(method.farmCapital),
-    workers: by.farms.workers.of({ employees: 0.1645, employers: 0.3525, alone: 0.483 }, 2023, {
+    workers: by.farms.workers.of({ alone: 0.483, employees: 0.1645, employers: 0.3525 }, 2023, {
       at: 'EMP_TEMP_SEX_STE_ECO_NB, BA:17, ECO_AGGREGATE_AGR, 2023',
       note: '1% had no clear status and are spread like the rest. The newer survey of 2024 has too many people without a clear status, or is of another kind',
     }),

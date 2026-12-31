@@ -1,9 +1,9 @@
 // Public spending by function (police, prisons, unemployment benefits, social protection, health) from the IMF Government Finance Statistics, COFOG.
 // Run: node scripts/data/economy_cofog.mjs. General government (S13), percent of GDP, newest year up to 2025.
 // Writes data/facts/economy_cofog.csv and data/checks/economy_cofog.csv.
-import { existsSync, readFileSync, writeFileSync, mkdirSync } from 'node:fs';
-import { readTable } from './lib/csv.mjs';
+import { mkdirSync } from 'node:fs';
 import { curl } from './lib/download.mjs';
+import { existsSync, readFileSync, readTable, save, writeFileSync } from './lib/tables.mjs';
 
 const UA = 'Mozilla/5.0 (compatible; open-data-research/1.0)';
 const today = new Date().toISOString().slice(0, 10);
@@ -113,3 +113,4 @@ console.log('health second source', hAgree, 'agree', hDiff, 'differ');
 writeFileSync('data/facts/economy_cofog.csv', 'iso3,indicator,category,value,unit,year,source_id,locator,quality,method_id,note\n' + facts.join('\n') + '\n');
 writeFileSync('data/checks/economy_cofog.csv', 'iso3,indicator,category,check,second_source_id,second_value,difference_pct,result,checked_by,checked_on,note\n' + checks.join('\n') + '\n');
 console.log(MAP.map((m) => m[1] + ' ' + facts.filter((f) => f.split(',')[1] === m[1]).length).join(', '));
+await save();

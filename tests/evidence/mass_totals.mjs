@@ -4,7 +4,7 @@
 //  tax_by_type: the types add up to total tax revenue.
 //  sector_value_added: the sectors add up to the UN total value added as a share of GDP, same year.
 // Usage: node tests/evidence/mass_totals.mjs data/raw/un_sna/f2.bin
-import { readCsv, writeCsv } from './lib.mjs';
+import { readCsv, save, writeCsv } from './lib.mjs';
 import { loadUn } from './un_sna_lib.mjs';
 
 const { un, iso } = loadUn(process.argv[2]);
@@ -189,3 +189,4 @@ process.stdout.write(
       .join('\n') +
     '\n',
 );
+await save();

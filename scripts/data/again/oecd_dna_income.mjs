@@ -2,7 +2,7 @@
 // read again in the OECD's own listing for the year that the record names. Wages are D1 received, own business is mixed income B3G,
 // benefits are D62 received. Capital is the operating surplus B2G plus property income D4 received, or its balance where only that is given.
 // Where a country has no B3G, own business and surplus are given in one sum, B2A3G, which counts as capital. Sums below nothing count as nothing.
-import { download, readCsv, summarise, writeChecks } from './lib.mjs';
+import { download, readCsv, save, summarise, writeChecks } from './lib.mjs';
 
 const listing = readCsv(
   download(
@@ -57,3 +57,4 @@ const off = rows.filter(({ result }) => result !== 'agrees');
 console.log(`${facts.length} numbers, ${rows.length} rows, ${off.length} don't agree`, off.slice(0, 8));
 const older = [...new Set(facts.map(({ iso3, year }) => `${iso3} ${year}`))].filter(one => Number(one.slice(4)) < years.get(one.slice(0, 3)));
 console.log('a newer year has benefits:', older.map(one => `${one} < ${years.get(one.slice(0, 3))}`).join(', ') || 'nowhere');
+await save();

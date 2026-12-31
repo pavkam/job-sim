@@ -3,45 +3,6 @@ import * as from from '../../sources';
 
 export const mortgagesUnpaid: readonly Check[] = [
   check(
-    'source_reread',
-    'agrees',
-    'developer-2',
-    '2026-12-29',
-    'EBA Risk Dashboard Q3 2026, Statistical Annex, T23_3, Sep-26, read again in the PDF',
-    from.ebaRiskDashboard,
-  ).with(['value', 'off'], {
-    AUT: [0.011, 0],
-    BEL: [0.006, 0],
-    BGR: [0.005, 0],
-    CYP: [0.015, 0],
-    CZE: [0.006, 0],
-    DEU: [0.011, 0],
-    DNK: [0.013, 0],
-    ESP: [0.018, 0],
-    EST: [0.007, 0],
-    FIN: [0.009, 0],
-    FRA: [0.018, 0],
-    GRC: [0.074, 0],
-    HRV: [0.012, 0],
-    HUN: [0.014, 0],
-    IRL: [0.014, 0],
-    ISL: [0.009, 0],
-    ITA: [0.011, 0],
-    LIE: [0.006, 0],
-    LTU: [0.006, 0],
-    LUX: [0.016, 0],
-    LVA: [0.004, 0],
-    MLT: [0.008, 0],
-    NLD: [0.009, 0],
-    NOR: [0.003, 0],
-    POL: [0.012, 0],
-    PRT: [0.008, 0],
-    ROU: [0.017, 0],
-    SVK: [0.012, 0],
-    SVN: [0.009, 0],
-    SWE: [0.002, 0],
-  }),
-  check(
     'recalculated',
     'agrees',
     'developer-2',
@@ -174,6 +135,69 @@ export const mortgagesUnpaid: readonly Check[] = [
     ZMB: [0.0181554, 0.25],
   }),
   check(
+    'range',
+    'agrees',
+    'researcher-3',
+    '2026-12-29',
+    'bank-wide bad-loan ratio between 0 and 60%; no second source',
+  )
+    .own()
+    .of({
+      'AFG AGO ALB ARE ARG ARM ATG AUS AZE BDI BGD BIH BLR BLZ BOL BRA BRB BRN BTN BWA CAF CAN CHE CHL CHN CMR COD COG COL COM CRI CUW DJI DMA DOM DZA ECU ETH FJI FSM GAB GBR GEO GHA GIN GMB GNQ GRD GTM HKG HND IDN IND IRQ ISR JOR JPN KAZ KEN KGZ KHM KNA KOR KWT LBN LCA LKA LSO MAC MAR MCO MDA MDG MDV MEX MKD MNE MNG MOZ MUS MWI MYS NAM NGA NIC NPL PAK PAN PER PHL PNG PRY PSE RUS RWA SAU SGP SLB SLV SMR SOM STP SWZ SXM SYC TCD THA TJK TON TTO TUR TZA UGA UKR URY USA UZB VCT VNM VUT WSM XKX ZAF ZMB':
+        'whole',
+    }),
+  check(
+    'source_reread',
+    'agrees',
+    'developer-2',
+    '2026-12-29',
+    'EBA Risk Dashboard Q3 2026, Statistical Annex, T23_3, Sep-26, read again in the PDF',
+    from.ebaRiskDashboard,
+  ).with(['value', 'off'], {
+    AUT: [0.011, 0],
+    BEL: [0.006, 0],
+    BGR: [0.005, 0],
+    CYP: [0.015, 0],
+    CZE: [0.006, 0],
+    DEU: [0.011, 0],
+    DNK: [0.013, 0],
+    ESP: [0.018, 0],
+    EST: [0.007, 0],
+    FIN: [0.009, 0],
+    FRA: [0.018, 0],
+    GRC: [0.074, 0],
+    HRV: [0.012, 0],
+    HUN: [0.014, 0],
+    IRL: [0.014, 0],
+    ISL: [0.009, 0],
+    ITA: [0.011, 0],
+    LIE: [0.006, 0],
+    LTU: [0.006, 0],
+    LUX: [0.016, 0],
+    LVA: [0.004, 0],
+    MLT: [0.008, 0],
+    NLD: [0.009, 0],
+    NOR: [0.003, 0],
+    POL: [0.012, 0],
+    PRT: [0.008, 0],
+    ROU: [0.017, 0],
+    SVK: [0.012, 0],
+    SVN: [0.009, 0],
+    SWE: [0.002, 0],
+  }),
+  check(
+    'range',
+    'agrees',
+    'researcher-3',
+    '2026-12-29',
+    'between 0 and 20%; no second source read for single countries',
+  )
+    .own()
+    .of({
+      'AUT BEL BGR CYP CZE DEU DNK ESP EST FIN FRA GRC HRV HUN IRL ISL ITA LIE LTU LUX LVA MLT NLD NOR POL PRT ROU SVK SVN SWE':
+        'whole',
+    }),
+  check(
     'recalculated',
     'agrees',
     'developer-2',
@@ -216,11 +240,11 @@ export const mortgagesUnpaid: readonly Check[] = [
     TKM: [0.0166, 2.41],
     TLS: [0.05935, -0.59],
     TUN: [0.0351, -0.28],
+    TWN: [0.00835, 0],
     VEN: [0.0175, 2.86],
+    WLD: [0.0268783, 0],
     YEM: [0.0334, -1.2],
     ZWE: [0.04865, 0.72],
-    WLD: [0.0268783, 0],
-    TWN: [0.00835, 0],
   }),
   check(
     'range',
@@ -242,30 +266,6 @@ export const mortgagesUnpaid: readonly Check[] = [
     'BEN BFA BHR BHS CIV CPV CUB EGY GNB GUM GUY HTI IRN JAM LAO LBR LBY MLI MMR MRT NCL NER NZL OMN PRI PYF QAT SDN SEN SLE SRB SUR TGO TKM TLS TUN VEN YEM ZWE':
       'whole',
   }),
-  check(
-    'range',
-    'agrees',
-    'researcher-3',
-    '2026-12-29',
-    'bank-wide bad-loan ratio between 0 and 60%; no second source',
-  )
-    .own()
-    .of({
-      'AFG AGO ALB ARE ARG ARM ATG AUS AZE BDI BGD BIH BLR BLZ BOL BRA BRB BRN BTN BWA CAF CAN CHE CHL CHN CMR COD COG COL COM CRI CUW DJI DMA DOM DZA ECU ETH FJI FSM GAB GBR GEO GHA GIN GMB GNQ GRD GTM HKG HND IDN IND IRQ ISR JOR JPN KAZ KEN KGZ KHM KNA KOR KWT LBN LCA LKA LSO MAC MAR MCO MDA MDG MDV MEX MKD MNE MNG MOZ MUS MWI MYS NAM NGA NIC NPL PAK PAN PER PHL PNG PRY PSE RUS RWA SAU SGP SLB SLV SMR SOM STP SWZ SXM SYC TCD THA TJK TON TTO TUR TZA UGA UKR URY USA UZB VCT VNM VUT WSM XKX ZAF ZMB':
-        'whole',
-    }),
-  check(
-    'range',
-    'agrees',
-    'researcher-3',
-    '2026-12-29',
-    'between 0 and 20%; no second source read for single countries',
-  )
-    .own()
-    .of({
-      'AUT BEL BGR CYP CZE DEU DNK ESP EST FIN FRA GRC HRV HUN IRL ISL ITA LIE LTU LUX LVA MLT NLD NOR POL PRT ROU SVK SVN SWE':
-        'whole',
-    }),
   check(
     'range',
     'no_second_source',

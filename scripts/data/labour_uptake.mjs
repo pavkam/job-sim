@@ -3,9 +3,9 @@
  * (Comin and Hobijn and others, as published by Our World in Data), with what is known about AI and robots in firms.
  * Writes data/effects/labour_uptake.csv. Run: node scripts/data/labour_uptake.mjs  (RESUME=1 reuses data/raw/uptake/)
  */
-import { existsSync } from 'node:fs';
-import { mkdir, readFile, writeFile } from 'node:fs/promises';
+import { mkdir } from 'node:fs/promises';
 import { fetchOpen } from './lib/download.mjs';
+import { existsSync, readFile, save, writeFile } from './lib/tables.mjs';
 
 const RAW = 'data/raw/uptake';
 const UA = 'Mozilla/5.0 (compatible; open-data-research/1.0)';
@@ -118,3 +118,4 @@ for (const [level, name] of Object.entries(LEVELS)) {
 }
 await writeFile('data/effects/labour_uptake.csv', 'effect_id,cause,outcome,form,default,low,high,unit,lag_months,applies_to,source_ids,locator,confidence,note\n' + EFFECTS.map((e) => e.map((v, i) => ([7, 11, 13].includes(i) ? q(v) : v)).join(',')).join('\n') + '\n');
 console.log(EFFECTS.map((e) => e[0] + ' ' + e[4] + ' (' + e[5] + '-' + e[6] + ')').join('\n'));
+await save();

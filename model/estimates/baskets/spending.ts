@@ -117,8 +117,6 @@ export const spending = {
       words(
         'IBGE POF 2017-2018, tables 6715, 6972 and 6977: seven classes of family income weighted to fifth ',
         {
-          'd1.eat_out d2.eat_out':
-            '1 of families by their number: food (2.1.1) times the share eaten out (table 6972),',
           'd1.travel d2.travel':
             '1 of families by their number: occasional trips (2.1.4.6) and urban transport (2.1.4.1),',
           'd1.leisure d2.leisure':
@@ -136,10 +134,10 @@ export const spending = {
           'd1.goods_durable d2.goods_durable':
             '1 of families by their number: furniture and household articles, appliances, vehicles bought, phones and accessories,',
           'd1.other d2.other': '1 of families by their number: the rest,',
+          'd1.eat_out d2.eat_out':
+            '1 of families by their number: food (2.1.1) times the share eaten out (table 6972),',
           'd3.food_home d4.food_home':
             '2 of families by their number: food (2.1.1) times the share eaten at home (table 6972),',
-          'd3.eat_out d4.eat_out':
-            '2 of families by their number: food (2.1.1) times the share eaten out (table 6972),',
           'd3.travel d4.travel':
             '2 of families by their number: occasional trips (2.1.4.6) and urban transport (2.1.4.1),',
           'd3.leisure d4.leisure':
@@ -157,10 +155,10 @@ export const spending = {
           'd3.goods_durable d4.goods_durable':
             '2 of families by their number: furniture and household articles, appliances, vehicles bought, phones and accessories,',
           'd3.other d4.other': '2 of families by their number: the rest,',
+          'd3.eat_out d4.eat_out':
+            '2 of families by their number: food (2.1.1) times the share eaten out (table 6972),',
           'd5.food_home d6.food_home':
             '3 of families by their number: food (2.1.1) times the share eaten at home (table 6972),',
-          'd5.eat_out d6.eat_out':
-            '3 of families by their number: food (2.1.1) times the share eaten out (table 6972),',
           'd5.travel d6.travel':
             '3 of families by their number: occasional trips (2.1.4.6) and urban transport (2.1.4.1),',
           'd5.leisure d6.leisure':
@@ -178,10 +176,10 @@ export const spending = {
           'd5.goods_durable d6.goods_durable':
             '3 of families by their number: furniture and household articles, appliances, vehicles bought, phones and accessories,',
           'd5.other d6.other': '3 of families by their number: the rest,',
+          'd5.eat_out d6.eat_out':
+            '3 of families by their number: food (2.1.1) times the share eaten out (table 6972),',
           'd7.food_home d8.food_home':
             '4 of families by their number: food (2.1.1) times the share eaten at home (table 6972),',
-          'd7.eat_out d8.eat_out':
-            '4 of families by their number: food (2.1.1) times the share eaten out (table 6972),',
           'd7.travel d8.travel':
             '4 of families by their number: occasional trips (2.1.4.6) and urban transport (2.1.4.1),',
           'd7.leisure d8.leisure':
@@ -199,10 +197,10 @@ export const spending = {
           'd7.goods_durable d8.goods_durable':
             '4 of families by their number: furniture and household articles, appliances, vehicles bought, phones and accessories,',
           'd7.other d8.other': '4 of families by their number: the rest,',
+          'd7.eat_out d8.eat_out':
+            '4 of families by their number: food (2.1.1) times the share eaten out (table 6972),',
           'd9.food_home d10.food_home':
             '5 of families by their number: food (2.1.1) times the share eaten at home (table 6972),',
-          'd9.eat_out d10.eat_out':
-            '5 of families by their number: food (2.1.1) times the share eaten out (table 6972),',
           'd9.travel d10.travel':
             '5 of families by their number: occasional trips (2.1.4.6) and urban transport (2.1.4.1),',
           'd9.leisure d10.leisure':
@@ -220,6 +218,8 @@ export const spending = {
           'd9.goods_durable d10.goods_durable':
             '5 of families by their number: furniture and household articles, appliances, vehicles bought, phones and accessories,',
           'd9.other d10.other': '5 of families by their number: the rest,',
+          'd9.eat_out d10.eat_out':
+            '5 of families by their number: food (2.1.1) times the share eaten out (table 6972),',
           rest: '1 of families by their number: food (2.1.1) times the share eaten at home (table 6972),',
         },
         ' over consumption spending (2.1)',

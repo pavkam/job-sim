@@ -36,21 +36,22 @@ const columns = [
 const listFigaro = measures(
   'share',
   from.figaro,
-  'FIGARO naio_10_fcp_ii4, {year}, US: gross fixed capital formation (P51G) of US products in US over the output of the industries',
+  'FIGARO naio_10_fcp_ii4, {year}, AL: gross fixed capital formation (P51G) of AL products in AL over the output of the industries',
   {
     error: noneKnown,
     note: words(
       'Without changes in inventories, ',
       {
-        agri: '-0.4%',
-        'mining arts_sport': '-0.0%',
-        mfg_food: '0.2%',
-        mfg_light: '1.2%',
-        'mfg_process mfg_metal': '-0.2%',
+        agri: '0.1%',
+        mining: '2.9%',
+        'mfg_food retail': '0.5%',
+        mfg_light: '0.7%',
+        mfg_process: '1.0%',
+        mfg_metal: '-0.1%',
         mfg_elec_veh: '-0.3%',
-        retail: '-0.1%',
-        transport: '0.1%',
-        info_comms: '0.4%',
+        utilities: '-0.0%',
+        wholesale: '0.2%',
+        transport: '0.4%',
         rest: '0.0%',
       },
       ' of output here.',
@@ -61,32 +62,11 @@ const listFigaro = measures(
 const listFigaroSectorFinalUseFigaro = models(
   'share',
   from.figaro,
-  'FIGARO naio_10_fcp_ii4, {year}, US: gross fixed capital formation (P51G) of US products in US over the output of the industries',
+  'FIGARO naio_10_fcp_ii4, {year}, AL: gross fixed capital formation (P51G) of AL products in AL over the output of the industries',
   { error: noneKnown, note: note.sectorInvestmentShare2, method: method.sectorFinalUseFigaro },
 );
 
 export const soldAsInvestment = {
-  USA: joined(
-    listFigaro.of(
-      row(columns)([
-        0.0003524, 0.1719, 0.003335, 0.09509, 0.03884, 0.1867, 0.3328, 0.004029, 0.8449, 0.0431,
-        0.07557, 0.04727, 0.006156, 0.2743, 0.003198, 0.006819, 0.05748, 0.00342, 0.0238, 0.06287,
-        0.004305, 0.0004848, 0.01506, 0.001711,
-      ]),
-      2024,
-    ),
-    listFigaroSectorFinalUseFigaro.of(
-      { hotels: 0.002065, food_service: 0.002065, legal_account: 0.03854, prof_other: 0.1733 },
-      2024,
-      {
-        note: words(
-          'FIGARO gives this kind of business together with another; both get the figure of the group. Without changes in inventories, ',
-          { 'legal_account prof_other': '0.0%', rest: '-0.0%' },
-          ' of output here.',
-        ),
-      },
-    ),
-  ),
   ALB: joined(
     listFigaro.of(
       row(columns)([
@@ -95,33 +75,10 @@ export const soldAsInvestment = {
         0.0007179, 0.0007347, 0.00007843, 0.0002627, 0.003962,
       ]),
       2024,
-      {
-        at: 'FIGARO naio_10_fcp_ii4, 2024, AL: gross fixed capital formation (P51G) of AL products in AL over the output of the industries',
-        note: words(
-          'Without changes in inventories, ',
-          {
-            agri: '0.1%',
-            mining: '2.9%',
-            'mfg_food retail': '0.5%',
-            mfg_light: '0.7%',
-            mfg_process: '1.0%',
-            mfg_metal: '-0.1%',
-            mfg_elec_veh: '-0.3%',
-            utilities: '-0.0%',
-            wholesale: '0.2%',
-            transport: '0.4%',
-            rest: '0.0%',
-          },
-          ' of output here.',
-        ),
-      },
     ),
     listFigaroSectorFinalUseFigaro.of(
       { hotels: 0.0216, food_service: 0.0216, legal_account: 0.01019, prof_other: 0.01844 },
       2024,
-      {
-        at: 'FIGARO naio_10_fcp_ii4, 2024, AL: gross fixed capital formation (P51G) of AL products in AL over the output of the industries',
-      },
     ),
   ),
   ARG: joined(
@@ -1966,6 +1923,47 @@ export const soldAsInvestment = {
       {
         at: 'FIGARO naio_10_fcp_ii4, 2024, TR: gross fixed capital formation (P51G) of TR products in TR over the output of the industries',
         note: note.sectorInvestmentShare,
+      },
+    ),
+  ),
+  USA: joined(
+    listFigaro.of(
+      row(columns)([
+        0.0003524, 0.1719, 0.003335, 0.09509, 0.03884, 0.1867, 0.3328, 0.004029, 0.8449, 0.0431,
+        0.07557, 0.04727, 0.006156, 0.2743, 0.003198, 0.006819, 0.05748, 0.00342, 0.0238, 0.06287,
+        0.004305, 0.0004848, 0.01506, 0.001711,
+      ]),
+      2024,
+      {
+        at: 'FIGARO naio_10_fcp_ii4, 2024, US: gross fixed capital formation (P51G) of US products in US over the output of the industries',
+        note: words(
+          'Without changes in inventories, ',
+          {
+            agri: '-0.4%',
+            'mining arts_sport': '-0.0%',
+            mfg_food: '0.2%',
+            mfg_light: '1.2%',
+            'mfg_process mfg_metal': '-0.2%',
+            mfg_elec_veh: '-0.3%',
+            retail: '-0.1%',
+            transport: '0.1%',
+            info_comms: '0.4%',
+            rest: '0.0%',
+          },
+          ' of output here.',
+        ),
+      },
+    ),
+    listFigaroSectorFinalUseFigaro.of(
+      { hotels: 0.002065, food_service: 0.002065, legal_account: 0.03854, prof_other: 0.1733 },
+      2024,
+      {
+        at: 'FIGARO naio_10_fcp_ii4, 2024, US: gross fixed capital formation (P51G) of US products in US over the output of the industries',
+        note: words(
+          'FIGARO gives this kind of business together with another; both get the figure of the group. Without changes in inventories, ',
+          { 'legal_account prof_other': '0.0%', rest: '-0.0%' },
+          ' of output here.',
+        ),
       },
     ),
   ),

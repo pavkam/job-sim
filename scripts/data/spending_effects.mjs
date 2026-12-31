@@ -9,10 +9,11 @@
 // Writes data/effects/spending.csv, data/methods/spending.csv and data/sources/spending.csv.
 // Run: node scripts/data/spending_effects.mjs   (RESUME=1 to use the saved downloads).
 // Downloads are data: they are parsed, never executed.
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { mkdirSync } from 'node:fs';
 import { parseLine, quote } from './lib/csv.mjs';
 import { curl } from './lib/download.mjs';
 import { pdfText } from './lib/pdf.mjs';
+import { existsSync, readFileSync, save, writeFileSync } from './lib/tables.mjs';
 
 const RAW = 'data/raw/spending';
 const READ = '2026-12-29';
@@ -337,3 +338,4 @@ for (const [id, q] of Object.entries(purpose)) {
   console.log([id, !known(q.richEu) ? '-' : r2(q.richEu), known(q.usRatio) ? r2(q.usRatio) : '-', q.tb.high, '->', r2(q.rich.d), '(' + r2(q.rich.lo) + ' to ' + r2(q.rich.hi) + ')', '|', !known(q.eastEu) ? '-' : r2(q.eastEu), q.tb.low, q.tb.middle, '->', r2(q.poorer.d), '(' + r2(q.poorer.lo) + ' to ' + r2(q.poorer.hi) + ')'].join(' '));
 }
 console.log(effects.length + ' effects; slumps: ' + slumpList + '; US total off trend ' + Math.round(usTotal * 1000) / 10 + '%');
+await save();

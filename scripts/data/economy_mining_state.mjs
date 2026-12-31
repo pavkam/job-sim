@@ -5,15 +5,16 @@
 // (4) The rest: the middle of the countries that are known.
 // Run after economy_sectors_un.mjs. RESUME=1 uses the saved downloads. Downloads are parsed, never executed.
 import { execFileSync } from 'node:child_process';
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { mkdirSync } from 'node:fs';
 import { readAma } from './lib/ama.mjs';
-import { readTable, toCsv } from './lib/csv.mjs';
+import { toCsv } from './lib/csv.mjs';
 import { median } from './lib/fill.mjs';
 import { readXlsx } from './lib/office.mjs';
 import { pdfText, quoteFrom } from './lib/pdf.mjs';
 import { readRents, wdi } from './lib/rents.mjs';
 import { readAccounts } from './lib/undata.mjs';
 import { curl } from './lib/download.mjs';
+import { existsSync, readFileSync, readTable, save, writeFileSync } from './lib/tables.mjs';
 
 const RAW = 'data/raw/resource_revenue';
 const READ = '2026-12-30';
@@ -233,3 +234,4 @@ writeFileSync('data/methods/economy_mining_state.csv', toCsv(['method_id', 'titl
 console.log(places.length + ' places, ' + known.size + ' known; fuel ' + pct(TYPICAL.fuel) + ', ores ' + pct(TYPICAL.ores) + '; off ' + pct(off) + ', with one middle for all ' + pct(offOne));
 console.log('fuel:', donors.filter((x) => isFuel(x.c)).map((x) => x.c).join(' '), '| filled fuel:', places.filter((c) => !known.has(c) && isFuel(c)).join(' '));
 console.log([...known].filter(([c]) => now.get(c + 'mining') >= LEAST).map(([c, k]) => c + ' ' + pct(k.v) + ' ' + k.source_id.split('_')[0] + (k.second ? ' (' + pct(k.second.mine) + ' / eiti ' + pct(k.second.v) + ')' : '')).join('; '));
+await save();

@@ -59,11 +59,11 @@ export const HANDS: Readonly<Record<string, number>> = {
   mgr_hosp: 0.15,
 };
 
-/** Share of work that is in firms with AI today: `ai_use_firms_start` of data/effects. Its spread goes on from there. */
+/** Share of work that is in firms with AI today: `ai_use_firms_start` of model/effects. Its spread goes on from there. */
 export const AI_START = 0.32;
 /**
  * That is counted in the US. Elsewhere it goes with how ready a country is for AI (`ai_preparedness`): the more ready, the more of its
- * firms use AI already. `ai_start_per_preparedness` of data/effects, against the index of the US.
+ * firms use AI already. `ai_start_per_preparedness` of model/effects, against the index of the US.
  */
 export const START_PER_READINESS = 5.29;
 export const US_READINESS = 0.771;
@@ -77,19 +77,19 @@ export const startAt = (readiness: number | undefined): number =>
 /** The records of how fast technologies spread begin when 10% have them. So robots do too, in the year they come. */
 export const ROBOTS_START = 0.1;
 /**
- * How much better AI got each year since 2025: `ai_ability_growth` of data/effects says 0.77, from 0.35 to 2.26. The dial goes in
+ * How much better AI got each year since 2025: `ai_ability_growth` of model/effects says 0.77, from 0.35 to 2.26. The dial goes in
  * steps of 0.05, so this is the nearest. It counts what software does. Nobody has measured robots, so they take the low end.
  */
 export const MEASURED_GROWTH = 0.75;
 export const SLOWEST_GROWTH = 0.35;
 /**
  * New work after lost jobs, as measured: `new_work_per_job_lost` (0 to 1), `new_work_years_later` (0 to 10) and `new_work_pay`
- * (0.65 to 0.93) of data/effects.
+ * (0.65 to 0.93) of model/effects.
  */
 export const MEASURED_NEW_WORK = { share: 0.5, later: 2, pay: 0.8 };
 /** With robots, less of it comes, later and at lower pay: they can do part of the new work as well. Our choice, inside the ranges. */
 export const NEW_WORK_BESIDE_ROBOTS = { share: 0.4, later: 3, pay: 0.7 };
-/** The records of data/effects behind the answers and the speed, for the (i). */
+/** The records of model/effects behind the answers and the speed, for the (i). */
 export const MEASURED: readonly string[] = [
   'ai_ability_growth',
   'jobs_per_time_saved',

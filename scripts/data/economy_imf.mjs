@@ -1,7 +1,8 @@
 // Government debt and balance from the IMF World Economic Outlook (general government, all levels).
 // Run: node scripts/data/economy_imf.mjs. Writes data/facts/economy_imf.csv and rows with no second source into data/checks/economy_imf.csv.
-import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
+import { mkdirSync } from 'node:fs';
 import { curl } from './lib/download.mjs';
+import { readFileSync, save, writeFileSync } from './lib/tables.mjs';
 const UA = 'Mozilla/5.0 (compatible; open-data-research/1.0)';
 const today = new Date().toISOString().slice(0, 10);
 const MAP = [
@@ -92,3 +93,4 @@ for (const [k, o] of [...best].sort()) {
 writeFileSync('data/facts/economy_imf.csv', 'iso3,indicator,category,value,unit,year,source_id,locator,quality,method_id,note\n' + facts.join('\n') + '\n');
 writeFileSync('data/checks/economy_imf.csv', 'iso3,indicator,category,check,second_source_id,second_value,difference_pct,result,checked_by,checked_on,note\n' + checks.join('\n') + '\n');
 console.log('imf facts', facts.length);
+await save();

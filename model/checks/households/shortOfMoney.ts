@@ -171,12 +171,12 @@ export const shortOfMoney: readonly Check[] = [
     VIR: [32, 30],
     VNM: [32, 30],
     VUT: [32, 30],
+    WLD: [32, 30],
     WSM: [32, 30],
     XKX: [32, 30],
     ZAF: [32, 30],
     ZMB: [32, 30],
     ZWE: [32, 30],
-    WLD: [32, 30],
   }),
   check('range', 'no_second_source', 'researcher-1', '2026-12-30', 'No second source').of({
     'AUS CAN CHL GBR JPN KOR NZL': 'whole',
@@ -213,6 +213,9 @@ export const shortOfMoney: readonly Check[] = [
     SVK: [26],
     SVN: [24],
   }),
+  check('range', 'no_second_source', 'researcher-1', '2026-12-30', 'No source has it').of({
+    'CUB GUM NCL PYF TWN VEN YEM': 'whole',
+  }),
   check(
     'range',
     'no_second_source',
@@ -228,7 +231,4 @@ export const shortOfMoney: readonly Check[] = [
     '31% live from pay to pay when pay comes every two weeks, 9 points more when it comes every month, mean of the surveys from 1989 to 2010',
     from.kvw2014,
   ).with(['value', 'off', 'year'], { USA: [0.4, 9.4, 2010] }),
-  check('range', 'no_second_source', 'researcher-1', '2026-12-30', 'No source has it').of({
-    'CUB GUM NCL PYF TWN VEN YEM': 'whole',
-  }),
 ];

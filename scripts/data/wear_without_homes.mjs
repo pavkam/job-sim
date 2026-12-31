@@ -1,7 +1,7 @@
 // What wears out in a year besides homes, as a part of GDP: machines, buildings, roads, software. See docs/research/wear_without_homes.md.
 // Run: node scripts/data/wear_without_homes.mjs. Writes data/{facts,checks,sources,methods}/economy_wear_without_homes.csv.
-import { mkdirSync, readdirSync, readFileSync } from 'node:fs';
-import { readTable, writeTable } from './lib/csv.mjs';
+import { mkdirSync } from 'node:fs';
+import { readdirSync, readFileSync, readTable, save, writeTable } from './lib/tables.mjs';
 import { curl } from './lib/download.mjs';
 import { donors, median } from './lib/fill.mjs';
 
@@ -165,3 +165,4 @@ console.log(facts.length, 'places; own', own.size, '; World Bank against OECD: h
 console.log(['USA', 'DEU', 'FRA', 'GBR', 'JPN', 'CHN', 'IND', 'BRA', 'TUR', 'ZAF', 'NGA', 'HRV', 'HUN', 'GRC', 'IRL'].map((c) => c + ' ' + percent(own.get(c) ?? Number.NaN) + ' (stock x rate ' + percent(engine.get(c)) + ')').join('\n'));
 console.log('least and most', [...own].sort((a, b) => a[1] - b[1]).filter((_, i, l) => i < 8 || i > l.length - 9).map(([c, v]) => c + ' ' + percent(v)).join(' '));
 console.log('jumps, not used:', broken.join(' '));
+await save();

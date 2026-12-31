@@ -30,7 +30,7 @@ export const puertoRico = countryModel({
     }),
     deathsOfWorkingAge: estimatedBy(method.workingAgeDeathsFromAdultMortality),
     suicides: by.population.suicides.of(5.42, 2021),
-    beliefs: by.population.beliefs.of({ christian: 0.89, unaffiliated: 0.08, other: 0.02 }, 2014, {
+    beliefs: by.population.beliefs.of({ other: 0.02, christian: 0.89, unaffiliated: 0.08 }, 2014, {
       at: 'The World Factbook, edition of January 2026, central-america-n-caribbean/rq, People and Society: Religions',
       note: 'The Factbook lists: Roman Catholic 56%, Protestant 33% (largely Pentecostal), other 2%, atheist 1%, none 7% (2014 est.). We add up the groups it names into seven.',
     }),
@@ -91,7 +91,7 @@ export const puertoRico = countryModel({
       }),
       estimatedBy(method.occupationSplitCluster, method.detailSplitUs),
     ),
-    pay: estimatedBy(method.healthPayRelation, method.payByOccupationUsSpread),
+    pay: estimatedBy(method.payByOccupationUsSpread, method.healthPayRelation),
     byIsco: by.jobs.byIsco.of(
       {
         '1': 90_011,
@@ -199,10 +199,10 @@ export const puertoRico = countryModel({
 
   links: {
     ownsCompaniesIn: joined(
-      by.links.ownsCompaniesIn.imfDip.of({ BRA: 696_600_000, MEX: 1_450_000_000 }, 2025),
-      by.links.ownsCompaniesIn.imfDipCompaniesOther.of({ other: 72_290_000 }, 2025, {
+      by.links.ownsCompaniesIn.imfDip.of({ other: 72_290_000 }, 2025, {
         at: 'IMF DIP, reported by partners, INWD_D_NETLA_FALL_ALL, counterpart PRI, sum of 61 small pairs',
       }),
+      by.links.ownsCompaniesIn.imfDipMeasured.of({ BRA: 696_600_000, MEX: 1_450_000_000 }, 2025),
     ),
   },
 
@@ -243,7 +243,7 @@ export const puertoRico = countryModel({
     }),
     imports: by.economy.imports.unSnaMainAggregates.of(0.587188, 2024, {
       at: 'UNdata, National Accounts Estimates of Main Aggregates, GDP by type of expenditure, US dollars: share of GDP, year 2024',
-      note: note.imports3,
+      note: note.imports2,
     }),
     goesToWorkers: by.economy.goesToWorkers.of(0.58997, 2025),
     wearsOutWithoutHomes: estimatedBy(method.wearWithoutHomes),
@@ -294,7 +294,7 @@ export const puertoRico = countryModel({
 
   farms: {
     capitalPerWorker: estimatedBy(method.farmCapital),
-    workers: by.farms.workers.of({ employees: 0.6962, alone: 0.286, helping: 0.01784 }, 2020, {
+    workers: by.farms.workers.of({ alone: 0.286, employees: 0.6962, helping: 0.01784 }, 2020, {
       at: 'EMP_TEMP_SEX_STE_ECO_NB, AA:1553, ECO_AGGREGATE_AGR, 2020',
       note: note.farmWorkersByStatus2,
     }),
@@ -334,8 +334,8 @@ export const puertoRico = countryModel({
     livesAs: by.households.livesAs.of(
       {
         alone: 0.1286,
-        couple: 0.1202,
         couple_children: 0.3678,
+        couple: 0.1202,
         parent_alone: 0.1643,
         wider: 0.2191,
       },
@@ -345,8 +345,8 @@ export const puertoRico = countryModel({
           'GED_TWAP_HHT_NB, AA:1553, ',
           {
             alone: 'HHT_AGGREGATE_O,',
-            couple: 'HHT_AGGREGATE_C,',
             couple_children: 'HHT_AGGREGATE_K,',
+            couple: 'HHT_AGGREGATE_C,',
             parent_alone: 'HHT_AGGREGATE_L,',
             wider: 'HHT_AGGREGATE_E,',
           },
@@ -356,19 +356,19 @@ export const puertoRico = countryModel({
     ),
     atWorkByHousehold: by.households.atWorkByHousehold.of(
       {
-        women: {
-          alone: 0.6178,
-          couple: 0.5846,
-          couple_children: 0.6207,
-          parent_alone: 0.5247,
-          wider: 0.5119,
-        },
         men: {
           alone: 0.6757,
-          couple: 0.7543,
           couple_children: 0.8368,
+          couple: 0.7543,
           parent_alone: 0.7154,
           wider: 0.616,
+        },
+        women: {
+          alone: 0.6178,
+          couple_children: 0.6207,
+          couple: 0.5846,
+          parent_alone: 0.5247,
+          wider: 0.5119,
         },
       },
       2020,
@@ -376,16 +376,16 @@ export const puertoRico = countryModel({
         at: words(
           'GED_PEPR_SEX_HHT_CHL_RT, AA:1553, ',
           {
-            'women.alone': 'SEX_F, HHT_AGGREGATE_O,',
             'men.alone': 'SEX_M, HHT_AGGREGATE_O,',
-            'women.couple': 'SEX_F, HHT_AGGREGATE_C,',
-            'men.couple': 'SEX_M, HHT_AGGREGATE_C,',
-            'women.couple_children': 'SEX_F, HHT_AGGREGATE_K,',
             'men.couple_children': 'SEX_M, HHT_AGGREGATE_K,',
-            'women.parent_alone': 'SEX_F, HHT_AGGREGATE_L,',
+            'men.couple': 'SEX_M, HHT_AGGREGATE_C,',
             'men.parent_alone': 'SEX_M, HHT_AGGREGATE_L,',
-            'women.wider': 'SEX_F, HHT_AGGREGATE_E,',
             'men.wider': 'SEX_M, HHT_AGGREGATE_E,',
+            'women.alone': 'SEX_F, HHT_AGGREGATE_O,',
+            'women.couple_children': 'SEX_F, HHT_AGGREGATE_K,',
+            'women.couple': 'SEX_F, HHT_AGGREGATE_C,',
+            'women.parent_alone': 'SEX_F, HHT_AGGREGATE_L,',
+            'women.wider': 'SEX_F, HHT_AGGREGATE_E,',
           },
           ' 2020',
         ),

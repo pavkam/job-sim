@@ -253,7 +253,7 @@ const columns11 = [
 const listOecdSupplyUse = measures(
   'of GDP',
   from.oecdSupplyUse,
-  'OECD DF_USEVA_T1600 (supply-and-use tables), B1G at basic prices, activities A01 A02 A03 B06 B07 B08 B09 B05 C14 C33 C21 C10 C24 C31 C29 C16 C18 C23 C15 C11 C26 C19 C28 C17 C27 C20 C32 C13 C25 C30 C12 C22 D E39 E38 E36 E37 F G47 G45 G46 H52 H50 H49 H53 H51 I55 I56 J61 J62 J59 J63 J58 J60 K65 K66 K64 L68B L68A M74 M70 M71 M72 M73 M69 M75 N77 N78 N80 N82 N79 N81 O P Q87 Q86 Q88 R91 R93 R92 R90 S95 S94 S96 T, over GDP from DF_TABLE1_OUTPUT',
+  'OECD DF_USEVA_T1600 (supply-and-use tables), B1G at basic prices, activities A03 A02 A01 B C23 C26 C17 C18 C29 C20 C22 C21 C33 C30 C27 C28 C24 C19 C25 C16 C31_32 C13T15 C10T12 D E36 E37T39 F G47 G45 G46 H52 H50 H51 H49 H53 I J58 J61 J59_60 J62_63 K66 K65 K64 L68B L68A M72 M73 M71 M74_75 M69_70 N79 N78 N77 N80T82 O P Q86 Q87_88 R93 R90T92 S94 S95 S96 T U, over GDP from DF_TABLE1_OUTPUT',
   {
     error: noneKnown,
     note: {
@@ -328,19 +328,10 @@ const listOecdTiva2026 = models(
     },
     ' {year}, over World Bank NY.GDP.MKTP.CD of the same year',
   ),
-  { error: noneKnown, note: note.sectorValueAdded21, method: method.tivaShare },
+  { error: noneKnown, note: note.sectorValueAdded20, method: method.tivaShare },
 );
 
 export const valueAdded = {
-  USA: listOecdSupplyUse.of(
-    row(INDUSTRIES)([
-      0.0093868, 0.013025, 0.011768, 0.011722, 0.031343, 0.018116, 0.025602, 0.017039, 0.044328,
-      0.044114, 0.059317, 0.021022, 0.013914, 0.0074357, 0.021107, 0.070168, 0.058526, 0.015829,
-      0.12636, 0.01889, 0.060874, 0.039521, 0.075236, 0.047501, 0.060007, 0.014713, 0.010096,
-      0.01583,
-    ]),
-    2024,
-  ),
   ALB: listOecdSupplyUse.of(
     row(columns)([
       0.15305, 0.011665, 0.016132, 0.026319, 0.012968, 0.010926, 0.0033197, 0.02958, 0.12214,
@@ -348,9 +339,6 @@ export const valueAdded = {
       0.053335, 0.029099, 0.029867, 0.0010832, 0.0056238, 0.01221,
     ]),
     2024,
-    {
-      at: 'OECD DF_USEVA_T1600 (supply-and-use tables), B1G at basic prices, activities A03 A02 A01 B C23 C26 C17 C18 C29 C20 C22 C21 C33 C30 C27 C28 C24 C19 C25 C16 C31_32 C13T15 C10T12 D E36 E37T39 F G47 G45 G46 H52 H50 H51 H49 H53 I J58 J61 J59_60 J62_63 K66 K65 K64 L68B L68A M72 M73 M71 M74_75 M69_70 N79 N78 N77 N80T82 O P Q86 Q87_88 R93 R90T92 S94 S95 S96 T U, over GDP from DF_TABLE1_OUTPUT',
-    },
   ),
   ARG: listOecdSupplyUse.of(
     row(columns2)([
@@ -896,6 +884,18 @@ export const valueAdded = {
       0.029417, 0.016427, 0.047553, 0.03736, 0.0081347, 0.26319, 0.051406, 0.0041696, 0.0037446,
     ]),
     2022,
+  ),
+  USA: listOecdSupplyUse.of(
+    row(INDUSTRIES)([
+      0.0093868, 0.013025, 0.011768, 0.011722, 0.031343, 0.018116, 0.025602, 0.017039, 0.044328,
+      0.044114, 0.059317, 0.021022, 0.013914, 0.0074357, 0.021107, 0.070168, 0.058526, 0.015829,
+      0.12636, 0.01889, 0.060874, 0.039521, 0.075236, 0.047501, 0.060007, 0.014713, 0.010096,
+      0.01583,
+    ]),
+    2024,
+    {
+      at: 'OECD DF_USEVA_T1600 (supply-and-use tables), B1G at basic prices, activities A01 A02 A03 B06 B07 B08 B09 B05 C14 C33 C21 C10 C24 C31 C29 C16 C18 C23 C15 C11 C26 C19 C28 C17 C27 C20 C32 C13 C25 C30 C12 C22 D E39 E38 E36 E37 F G47 G45 G46 H52 H50 H49 H53 H51 I55 I56 J61 J62 J59 J63 J58 J60 K65 K66 K64 L68B L68A M74 M70 M71 M72 M73 M69 M75 N77 N78 N80 N82 N79 N81 O P Q87 Q86 Q88 R91 R93 R92 R90 S95 S94 S96 T, over GDP from DF_TABLE1_OUTPUT',
+    },
   ),
   ZAF: listOecdSupplyUse.of(
     row(columns3)([

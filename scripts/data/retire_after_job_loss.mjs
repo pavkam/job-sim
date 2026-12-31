@@ -8,10 +8,11 @@
 // Usage: node scripts/data/retire_after_job_loss.mjs <folder with janYYpub.csv>. Writes data/effects/early_exit.csv, data/facts/economy_early_exit.csv,
 // data/checks/economy_early_exit.csv, data/methods/early_exit.csv, data/sources/early_exit.csv and the TeX in data/formulas/methods.csv.
 import { execFileSync } from 'node:child_process';
-import { createReadStream, existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { createReadStream, mkdirSync } from 'node:fs';
 import readline from 'node:readline';
 import { parseLine, quote } from './lib/csv.mjs';
 import { curl } from './lib/download.mjs';
+import { existsSync, readFileSync, save, writeFileSync } from './lib/tables.mjs';
 
 const READ = '2026-12-29';
 const WHO = 'researcher-2';
@@ -304,3 +305,4 @@ const formulas = readFileSync('data/formulas/methods.csv', 'utf8').split('\n').f
 const have = new Set(formulas.map((l) => l.split(',')[0]));
 writeFileSync('data/formulas/methods.csv', [...formulas, ...[TEX, TEX_PAY, TEX_YEARS, TEX_AGE].filter((t) => !have.has(t[0])).map((t) => t.map(quote).join(','))].join('\n') + '\n');
 console.log(JSON.stringify({ all, byAge, countries: Object.keys(newest).length }));
+await save();

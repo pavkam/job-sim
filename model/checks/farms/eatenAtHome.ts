@@ -26,7 +26,7 @@ export const eatenAtHome: readonly Check[] = [
     'researcher-2',
     '2026-12-30',
     'Between 0 and 1. There is one survey only, and no other publisher has it for this country',
-  ).of({ 'BGD BEN CMR GNB IRQ KEN MLI NPL NIC NER ZAF TLS TGO TZA VNM': 'whole' }),
+  ).of({ 'BEN BGD CMR GNB IRQ KEN MLI NER NIC NPL TGO TLS TZA VNM ZAF': 'whole' }),
   check(
     'second_source',
     'differs_open',

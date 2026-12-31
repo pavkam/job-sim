@@ -1,9 +1,9 @@
 // What the wealth of owners needs beside data/facts/markets.csv: how patient owners are (data/effects/owners_wealth.csv), and share
 // price over profit where no exchange tells it: the median of similar countries, by m_fill_median, marked estimated.
 // Run: node scripts/data/owners_wealth.mjs
-import { writeFileSync } from 'node:fs';
-import { quote as q, readTable } from './lib/csv.mjs';
+import { quote as q } from './lib/csv.mjs';
 import { donors, median } from './lib/fill.mjs';
+import { readTable, save, writeFileSync } from './lib/tables.mjs';
 
 const today = '2026-12-30';
 const write = (path, head, rows) => writeFileSync(path, [head, ...rows.map((r) => r.map(q).join(','))].join('\n') + '\n');
@@ -39,3 +39,4 @@ write('data/sources/owners_wealth.csv', 'source_id,title,publisher,url,accessed,
   ['matousek_havranek_irsova', 'Matousek, Havranek and Irsova: Individual Discount Rates, a Meta-Analysis of Experimental Evidence (CEPR Discussion Paper 15688, abstract)', 'Centre for Economic Policy Research', 'https://econpapers.repec.org/RePEc:cpr:ceprdp:15688', today, 'Abstract, cited'],
 ]);
 console.log(measured.size, 'measured,', facts.length, 'filled;', ['LUX', 'ROU', 'NGA', 'ETH', 'IND', 'BRA'].map((c) => c + ' ' + (measured.get(c) ?? facts.find((f) => f[0] === c)?.[3] + ' est.')).join(', '));
+await save();

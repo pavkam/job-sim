@@ -1,6 +1,0 @@
-method_id,title,explanation,formula,inputs
-m_actual_rent_accounts,"What tenants pay, of all that households spend","The rents that tenants really paid in a year, divided by all that households spent. Both come from the national accounts. These accounts also count a rent for people who live in their own home, as if they paid it to themselves. That one is left out, since no money moves.",share = rents that tenants paid / all spending of households,
-m_actual_rent_total,"What tenants pay, where the national accounts don’t tell it apart","Household surveys, or our estimate from the number of tenants, say what each fifth of households spends on rent. We put the five together, each with its part of all spending. National accounts count more spending than surveys do, so the same rent is a smaller part of it. In 33 countries that have both, the share in the accounts is 0.82 times that in the survey (middle country), so we multiply by that.
-
-How far off it can be
-In those countries the middle error is 0.7 points of spending. In 9 countries whose accounts tell the rents but where we have no survey, it is 0.5 points.","share = rent by fifth, added up by spending × how much smaller the share is in the accounts",actual_rent_share_by_income|consumption_share_by_band

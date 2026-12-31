@@ -1,6 +1,9 @@
 // Shared helpers for the second reading: a CSV reader of our own and the check rows.
-import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
+import { existsSync, mkdirSync } from 'node:fs';
 import { curl } from '../lib/download.mjs';
+import { readFileSync, writeFileSync } from '../lib/tables.mjs';
+
+export { save } from '../lib/tables.mjs';
 
 export const UA = 'Mozilla/5.0 (compatible; data-check/1.0)';
 export const TODAY = new Date().toISOString().slice(0, 10);

@@ -6,9 +6,10 @@
 // Each quoted sentence is checked in the text. Writes data/effects/informal_absorption.csv and data/sources/informal_absorption.csv.
 // RESUME=1 reuses data/raw/informal. Downloads are parsed, never executed. Needs pdftotext and zcat.
 import { execFileSync } from 'node:child_process';
-import { existsSync, mkdirSync, writeFileSync } from 'node:fs';
+import { mkdirSync } from 'node:fs';
 import { parseLine, quote } from './lib/csv.mjs';
 import { curl } from './lib/download.mjs';
+import { existsSync, save, writeFileSync } from './lib/tables.mjs';
 
 const READ = '2026-12-29';
 const UA = 'Mozilla/5.0 (data research)';
@@ -117,3 +118,4 @@ writeFileSync('data/effects/informal_absorption.csv', csv('effect_id,cause,outco
 writeFileSync('data/sources/informal_absorption.csv', csv('source_id,title,publisher,url,accessed,licence', SOURCES.map(([id, t, p, u, l]) => [id, t, p, u, READ, l])));
 console.log('medium', r2(medium), 'long', r2(long), 'crowding', r2(crowding));
 console.log(ep);
+await save();

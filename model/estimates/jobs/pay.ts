@@ -1510,19 +1510,6 @@ const columns33 = [
   'callcentre',
   'primary_teach',
 ] as const;
-const listOecdHealthRemun = guesses(
-  'ratio',
-  from.oecdHealthRemun,
-  words(
-    'median over ',
-    {
-      doctors: '34 measured countries (all income levels) of pay of doctors',
-      nurses: '37 measured countries (all income levels) of pay of nurses',
-    },
-    " divided by pay of the health professionals group x this country's health professionals pay",
-  ),
-  { error: noneKnown, note: note.payByOccupation, method: method.healthPayRelation },
-);
 const listTeamLabourGroups = guesses(
   'ratio',
   from.teamLabourGroups,
@@ -1546,19 +1533,22 @@ const listTeamLabourGroups = guesses(
     method: method.payByOccupationUsSpread,
   },
 );
+const listOecdHealthRemun = guesses(
+  'ratio',
+  from.oecdHealthRemun,
+  words(
+    'median over ',
+    {
+      doctors: '34 measured countries (all income levels) of pay of doctors',
+      nurses: '37 measured countries (all income levels) of pay of nurses',
+    },
+    " divided by pay of the health professionals group x this country's health professionals pay",
+  ),
+  { error: noneKnown, note: note.payByOccupation, method: method.healthPayRelation },
+);
 
 export const pay = {
-  USA: estimated(
-    ratio({ armed: 1.1604 }),
-    method.oewsArmed,
-    from.blsOews2025.at(
-      'OEWS national_M2025_dl.xlsx A_MEAN, TOT_EMP of detailed occupations (SOC 2018) mapped to ISCO-08 through the BLS crosswalks',
-      2025,
-      'Not the pay of soldiers: the survey leaves out the military. This is the pay of civilian engineering technicians, whom the official crosswalk also ties to the armed forces, and it stands in for them. Mean yearly pay 80960 US dollars of 12 thousand jobs, divided by the mean of all occupations (69770).',
-    ),
-  ),
   AFG: joined(
-    listOecdHealthRemun.of({ doctors: 2.301, nurses: 1.1116 }, 2024),
     listTeamLabourGroups.of(
       row(columns)([
         1.3222, 0.8785, 0.9674, 0.9348, 0.9134, 0.715, 0.7375, 1.2539, 1.3607, 0.9963, 0.8123,
@@ -1571,9 +1561,9 @@ export const pay = {
         at: 'pay_by_group of the country x US pay of the occupation relative to its group (BLS OEWS 2025)',
       },
     ),
+    listOecdHealthRemun.of({ doctors: 2.301, nurses: 1.1116 }, 2024),
   ),
   AGO: joined(
-    listOecdHealthRemun.of({ doctors: 4.4032, nurses: 2.1272 }, 2024),
     listTeamLabourGroups.of(
       row(columns2)([
         0.8949, 0.8713, 0.5945, 0.6547, 1.207, 1.1794, 0.9233, 0.9523, 0.9316, 1.2411, 1.3468,
@@ -1603,18 +1593,9 @@ export const pay = {
         ),
       },
     ),
+    listOecdHealthRemun.of({ doctors: 4.4032, nurses: 2.1272 }, 2024),
   ),
   ALB: joined(
-    listOecdHealthRemun.of({ doctors: 2.4147, nurses: 1.396 }, 2024, {
-      at: words(
-        'median over ',
-        {
-          doctors: '3 measured countries (Upper-middle income) of pay of doctors',
-          nurses: '37 measured countries (all income levels) of pay of nurses',
-        },
-        " divided by pay of the health professionals group x this country's health professionals pay",
-      ),
-    }),
     listTeamLabourGroups.of(
       row(columns2)([
         0.8863, 0.8629, 0.5889, 0.6485, 1.052, 1.0279, 0.8047, 0.8299, 0.8119, 0.9492, 1.03, 0.7542,
@@ -1644,18 +1625,18 @@ export const pay = {
         ),
       },
     ),
-  ),
-  ARE: joined(
-    listOecdHealthRemun.of({ doctors: 2.5117, nurses: 1.1896 }, 2024, {
+    listOecdHealthRemun.of({ doctors: 2.4147, nurses: 1.396 }, 2024, {
       at: words(
         'median over ',
         {
-          doctors: '31 measured countries (High income) of pay of doctors',
-          nurses: '35 measured countries (High income) of pay of nurses',
+          doctors: '3 measured countries (Upper-middle income) of pay of doctors',
+          nurses: '37 measured countries (all income levels) of pay of nurses',
         },
         " divided by pay of the health professionals group x this country's health professionals pay",
       ),
     }),
+  ),
+  ARE: joined(
     listTeamLabourGroups.of(
       row(columns2)([
         0.8434, 0.8212, 0.5604, 0.6171, 0.9743, 0.952, 0.7453, 0.7687, 0.752, 0.8945, 0.9707,
@@ -1684,18 +1665,18 @@ export const pay = {
         ),
       },
     ),
-  ),
-  ARG: joined(
-    listOecdHealthRemun.of({ doctors: 2.0267, nurses: 1.1717 }, 2024, {
+    listOecdHealthRemun.of({ doctors: 2.5117, nurses: 1.1896 }, 2024, {
       at: words(
         'median over ',
         {
-          doctors: '3 measured countries (Upper-middle income) of pay of doctors',
-          nurses: '37 measured countries (all income levels) of pay of nurses',
+          doctors: '31 measured countries (High income) of pay of doctors',
+          nurses: '35 measured countries (High income) of pay of nurses',
         },
         " divided by pay of the health professionals group x this country's health professionals pay",
       ),
     }),
+  ),
+  ARG: joined(
     listTeamLabourGroups.of(
       row(columns2)([
         0.8393, 0.8172, 0.5576, 0.6141, 1.0592, 1.035, 0.8102, 0.8357, 0.8175, 1.0543, 1.1441,
@@ -1724,9 +1705,7 @@ export const pay = {
         ),
       },
     ),
-  ),
-  ARM: joined(
-    listOecdHealthRemun.of({ doctors: 1.9877, nurses: 1.1491 }, 2024, {
+    listOecdHealthRemun.of({ doctors: 2.0267, nurses: 1.1717 }, 2024, {
       at: words(
         'median over ',
         {
@@ -1736,6 +1715,8 @@ export const pay = {
         " divided by pay of the health professionals group x this country's health professionals pay",
       ),
     }),
+  ),
+  ARM: joined(
     listTeamLabourGroups.of(
       row(columns2)([
         0.8936, 0.87, 0.5937, 0.6538, 1.2615, 1.2326, 0.9649, 0.9952, 0.9736, 1.1744, 1.2745,
@@ -1765,11 +1746,18 @@ export const pay = {
         ),
       },
     ),
+    listOecdHealthRemun.of({ doctors: 1.9877, nurses: 1.1491 }, 2024, {
+      at: words(
+        'median over ',
+        {
+          doctors: '3 measured countries (Upper-middle income) of pay of doctors',
+          nurses: '37 measured countries (all income levels) of pay of nurses',
+        },
+        " divided by pay of the health professionals group x this country's health professionals pay",
+      ),
+    }),
   ),
   AUS: joined(
-    listOecdHealthRemun.of({ doctors: 2.5603 }, 2024, {
-      at: "median over 31 measured countries (High income) of pay of doctors divided by pay of the health professionals group x this country's health professionals pay",
-    }),
     listTeamLabourGroups.of(
       row(columns3)([
         0.3922, 0.3818, 0.2869, 0.5374, 0.5251, 0.4111, 0.424, 0.4148, 0.4514, 0.4899, 0.3587,
@@ -1798,18 +1786,11 @@ export const pay = {
         ),
       },
     ),
+    listOecdHealthRemun.of({ doctors: 2.5603 }, 2024, {
+      at: "median over 31 measured countries (High income) of pay of doctors divided by pay of the health professionals group x this country's health professionals pay",
+    }),
   ),
   AUT: joined(
-    listOecdHealthRemun.of({ doctors: 2.3573, nurses: 1.1164 }, 2024, {
-      at: words(
-        'median over ',
-        {
-          doctors: '31 measured countries (High income) of pay of doctors',
-          nurses: '35 measured countries (High income) of pay of nurses',
-        },
-        " divided by pay of the health professionals group x this country's health professionals pay",
-      ),
-    }),
     listTeamLabourGroups.of(
       row(columns3)([
         0.7395, 0.72, 0.5411, 1.0226, 0.9992, 0.7821, 0.8067, 0.7892, 0.9854, 1.0693, 0.783, 0.6383,
@@ -1838,18 +1819,18 @@ export const pay = {
         ),
       },
     ),
-  ),
-  AZE: joined(
-    listOecdHealthRemun.of({ doctors: 2.2016, nurses: 1.2728 }, 2024, {
+    listOecdHealthRemun.of({ doctors: 2.3573, nurses: 1.1164 }, 2024, {
       at: words(
         'median over ',
         {
-          doctors: '3 measured countries (Upper-middle income) of pay of doctors',
-          nurses: '37 measured countries (all income levels) of pay of nurses',
+          doctors: '31 measured countries (High income) of pay of doctors',
+          nurses: '35 measured countries (High income) of pay of nurses',
         },
         " divided by pay of the health professionals group x this country's health professionals pay",
       ),
     }),
+  ),
+  AZE: joined(
     listTeamLabourGroups.of(
       row(columns2)([
         0.8881, 0.8647, 0.59, 0.6498, 1.2244, 1.1964, 0.9366, 0.966, 0.945, 1.1385, 1.2355, 0.9046,
@@ -1878,9 +1859,18 @@ export const pay = {
         ),
       },
     ),
+    listOecdHealthRemun.of({ doctors: 2.2016, nurses: 1.2728 }, 2024, {
+      at: words(
+        'median over ',
+        {
+          doctors: '3 measured countries (Upper-middle income) of pay of doctors',
+          nurses: '37 measured countries (all income levels) of pay of nurses',
+        },
+        " divided by pay of the health professionals group x this country's health professionals pay",
+      ),
+    }),
   ),
   BDI: joined(
-    listOecdHealthRemun.of({ doctors: 9.9934, nurses: 4.8278 }, 2024),
     listTeamLabourGroups.of(
       row(columns4)([
         1.0972, 1.0683, 0.7289, 0.8027, 3.0125, 2.9435, 2.3042, 2.3304, 2.5289, 1.8516, 1.5096,
@@ -1910,6 +1900,7 @@ export const pay = {
         ),
       },
     ),
+    listOecdHealthRemun.of({ doctors: 9.9934, nurses: 4.8278 }, 2024),
   ),
   BEL: listTeamLabourGroups.of(
     row(columns3)([
@@ -1938,7 +1929,6 @@ export const pay = {
     },
   ),
   BEN: joined(
-    listOecdHealthRemun.of({ doctors: 5.1627, nurses: 2.4941 }, 2024),
     listTeamLabourGroups.of(
       row(columns2)([
         0.7477, 0.728, 0.4967, 0.547, 1.2933, 1.2637, 0.9892, 1.0203, 0.9982, 1.4287, 1.5504,
@@ -1968,9 +1958,9 @@ export const pay = {
         ),
       },
     ),
+    listOecdHealthRemun.of({ doctors: 5.1627, nurses: 2.4941 }, 2024),
   ),
   BFA: joined(
-    listOecdHealthRemun.of({ doctors: 2.8507, nurses: 1.3772 }, 2024),
     listTeamLabourGroups.of(
       row(columns2)([
         2.0166, 1.9634, 1.3398, 1.4754, 0.5024, 0.4909, 0.3843, 0.3964, 0.3878, 0.7499, 0.8137,
@@ -1999,9 +1989,9 @@ export const pay = {
         ),
       },
     ),
+    listOecdHealthRemun.of({ doctors: 2.8507, nurses: 1.3772 }, 2024),
   ),
   BGD: joined(
-    listOecdHealthRemun.of({ doctors: 3.2798, nurses: 1.5845 }, 2024),
     listTeamLabourGroups.of(
       row(columns2)([
         0.9093, 0.8853, 0.6041, 0.6653, 1.2446, 1.2161, 0.952, 0.9819, 0.9606, 1.1573, 1.2559,
@@ -2031,6 +2021,7 @@ export const pay = {
         ),
       },
     ),
+    listOecdHealthRemun.of({ doctors: 3.2798, nurses: 1.5845 }, 2024),
   ),
   BGR: listTeamLabourGroups.of(
     row(columns3)([
@@ -2058,16 +2049,6 @@ export const pay = {
     },
   ),
   BHR: joined(
-    listOecdHealthRemun.of({ doctors: 2.4687, nurses: 1.1692 }, 2024, {
-      at: words(
-        'median over ',
-        {
-          doctors: '31 measured countries (High income) of pay of doctors',
-          nurses: '35 measured countries (High income) of pay of nurses',
-        },
-        " divided by pay of the health professionals group x this country's health professionals pay",
-      ),
-    }),
     listTeamLabourGroups.of(
       row(columns3)([
         0.774, 0.7536, 0.5663, 1.0199, 0.9965, 0.7801, 0.8046, 0.7871, 0.938, 1.0179, 0.7453,
@@ -2096,9 +2077,7 @@ export const pay = {
         ),
       },
     ),
-  ),
-  BHS: joined(
-    listOecdHealthRemun.of({ doctors: 2.4071, nurses: 1.14 }, 2024, {
+    listOecdHealthRemun.of({ doctors: 2.4687, nurses: 1.1692 }, 2024, {
       at: words(
         'median over ',
         {
@@ -2108,6 +2087,8 @@ export const pay = {
         " divided by pay of the health professionals group x this country's health professionals pay",
       ),
     }),
+  ),
+  BHS: joined(
     listTeamLabourGroups.of(
       row(columns5)([
         1.0989, 1.0699, 0.7301, 0.804, 1.1184, 1.0928, 0.8555, 0.8823, 1.0108, 1.0969, 0.8031,
@@ -2137,18 +2118,18 @@ export const pay = {
         ),
       },
     ),
-  ),
-  BIH: joined(
-    listOecdHealthRemun.of({ doctors: 1.8631, nurses: 1.0771 }, 2024, {
+    listOecdHealthRemun.of({ doctors: 2.4071, nurses: 1.14 }, 2024, {
       at: words(
         'median over ',
         {
-          doctors: '3 measured countries (Upper-middle income) of pay of doctors',
-          nurses: '37 measured countries (all income levels) of pay of nurses',
+          doctors: '31 measured countries (High income) of pay of doctors',
+          nurses: '35 measured countries (High income) of pay of nurses',
         },
         " divided by pay of the health professionals group x this country's health professionals pay",
       ),
     }),
+  ),
+  BIH: joined(
     listTeamLabourGroups.of(
       row(columns2)([
         1.203, 1.1713, 0.7993, 0.8802, 1.1357, 1.1098, 0.8687, 0.896, 0.8766, 1.1602, 1.259, 0.9218,
@@ -2177,9 +2158,7 @@ export const pay = {
         ),
       },
     ),
-  ),
-  BLR: joined(
-    listOecdHealthRemun.of({ doctors: 2.0007, nurses: 1.1567 }, 2024, {
+    listOecdHealthRemun.of({ doctors: 1.8631, nurses: 1.0771 }, 2024, {
       at: words(
         'median over ',
         {
@@ -2189,6 +2168,8 @@ export const pay = {
         " divided by pay of the health professionals group x this country's health professionals pay",
       ),
     }),
+  ),
+  BLR: joined(
     listTeamLabourGroups.of(
       row(columns3)([
         0.7154, 0.6966, 0.5234, 1.0251, 1.0016, 0.7841, 0.8087, 0.7912, 0.9653, 1.0475, 0.767,
@@ -2217,9 +2198,7 @@ export const pay = {
         ),
       },
     ),
-  ),
-  BLZ: joined(
-    listOecdHealthRemun.of({ doctors: 2.8322, nurses: 1.6374 }, 2024, {
+    listOecdHealthRemun.of({ doctors: 2.0007, nurses: 1.1567 }, 2024, {
       at: words(
         'median over ',
         {
@@ -2229,6 +2208,8 @@ export const pay = {
         " divided by pay of the health professionals group x this country's health professionals pay",
       ),
     }),
+  ),
+  BLZ: joined(
     listTeamLabourGroups.of(
       row(columns5)([
         0.7914, 0.7705, 0.5258, 0.579, 1.0017, 0.9788, 0.7662, 0.7903, 0.9156, 0.9936, 0.7275,
@@ -2258,9 +2239,18 @@ export const pay = {
         ),
       },
     ),
+    listOecdHealthRemun.of({ doctors: 2.8322, nurses: 1.6374 }, 2024, {
+      at: words(
+        'median over ',
+        {
+          doctors: '3 measured countries (Upper-middle income) of pay of doctors',
+          nurses: '37 measured countries (all income levels) of pay of nurses',
+        },
+        " divided by pay of the health professionals group x this country's health professionals pay",
+      ),
+    }),
   ),
   BOL: joined(
-    listOecdHealthRemun.of({ doctors: 2.9906, nurses: 1.4448 }, 2024),
     listTeamLabourGroups.of(
       row(columns3)([
         0.9299, 0.9054, 0.6803, 1.235, 1.2067, 0.9446, 0.9743, 0.9532, 1.2432, 1.3491, 0.9878,
@@ -2289,18 +2279,9 @@ export const pay = {
         ),
       },
     ),
+    listOecdHealthRemun.of({ doctors: 2.9906, nurses: 1.4448 }, 2024),
   ),
   BRA: joined(
-    listOecdHealthRemun.of({ doctors: 2.7501, nurses: 1.5899 }, 2024, {
-      at: words(
-        'median over ',
-        {
-          doctors: '3 measured countries (Upper-middle income) of pay of doctors',
-          nurses: '37 measured countries (all income levels) of pay of nurses',
-        },
-        " divided by pay of the health professionals group x this country's health professionals pay",
-      ),
-    }),
     listTeamLabourGroups.of(
       row(columns3)([
         0.6615, 0.644, 0.484, 0.9473, 0.9256, 0.7246, 0.7474, 0.7311, 0.8856, 0.9611, 0.7037,
@@ -2329,18 +2310,18 @@ export const pay = {
         ),
       },
     ),
-  ),
-  BRB: joined(
-    listOecdHealthRemun.of({ doctors: 3.1039, nurses: 1.47 }, 2024, {
+    listOecdHealthRemun.of({ doctors: 2.7501, nurses: 1.5899 }, 2024, {
       at: words(
         'median over ',
         {
-          doctors: '31 measured countries (High income) of pay of doctors',
-          nurses: '35 measured countries (High income) of pay of nurses',
+          doctors: '3 measured countries (Upper-middle income) of pay of doctors',
+          nurses: '37 measured countries (all income levels) of pay of nurses',
         },
         " divided by pay of the health professionals group x this country's health professionals pay",
       ),
     }),
+  ),
+  BRB: joined(
     listTeamLabourGroups.of(
       row(columns6)([
         0.5965, 0.4364, 0.8318, 0.8128, 0.6563, 0.642, 0.827, 0.8974, 0.6571, 0.5357, 0.6159,
@@ -2367,9 +2348,7 @@ export const pay = {
         ),
       },
     ),
-  ),
-  BRN: joined(
-    listOecdHealthRemun.of({ doctors: 2.9412, nurses: 1.393 }, 2024, {
+    listOecdHealthRemun.of({ doctors: 3.1039, nurses: 1.47 }, 2024, {
       at: words(
         'median over ',
         {
@@ -2379,6 +2358,8 @@ export const pay = {
         " divided by pay of the health professionals group x this country's health professionals pay",
       ),
     }),
+  ),
+  BRN: joined(
     listTeamLabourGroups.of(
       row(columns7)([
         0.4414, 0.4298, 0.323, 0.5359, 0.5236, 0.4099, 0.4228, 0.5004, 0.543, 0.3976, 0.3241,
@@ -2408,9 +2389,18 @@ export const pay = {
         ),
       },
     ),
+    listOecdHealthRemun.of({ doctors: 2.9412, nurses: 1.393 }, 2024, {
+      at: words(
+        'median over ',
+        {
+          doctors: '31 measured countries (High income) of pay of doctors',
+          nurses: '35 measured countries (High income) of pay of nurses',
+        },
+        " divided by pay of the health professionals group x this country's health professionals pay",
+      ),
+    }),
   ),
   BTN: joined(
-    listOecdHealthRemun.of({ doctors: 3.5427, nurses: 1.7115 }, 2024),
     listTeamLabourGroups.of(
       row(columns5)([
         0.6661, 0.6486, 0.4426, 0.4874, 1.0091, 0.986, 0.7718, 0.7961, 1.0759, 1.1675, 0.8548,
@@ -2440,18 +2430,9 @@ export const pay = {
         ),
       },
     ),
+    listOecdHealthRemun.of({ doctors: 3.5427, nurses: 1.7115 }, 2024),
   ),
   BWA: joined(
-    listOecdHealthRemun.of({ doctors: 3.8674, nurses: 2.2359 }, 2024, {
-      at: words(
-        'median over ',
-        {
-          doctors: '3 measured countries (Upper-middle income) of pay of doctors',
-          nurses: '37 measured countries (all income levels) of pay of nurses',
-        },
-        " divided by pay of the health professionals group x this country's health professionals pay",
-      ),
-    }),
     listTeamLabourGroups.of(
       row(columns8)([
         0.3548, 0.2357, 0.2596, 0.9344, 0.913, 0.7147, 0.7372, 0.7212, 0.6238, 0.6769, 0.4956,
@@ -2481,11 +2462,18 @@ export const pay = {
         ),
       },
     ),
+    listOecdHealthRemun.of({ doctors: 3.8674, nurses: 2.2359 }, 2024, {
+      at: words(
+        'median over ',
+        {
+          doctors: '3 measured countries (Upper-middle income) of pay of doctors',
+          nurses: '37 measured countries (all income levels) of pay of nurses',
+        },
+        " divided by pay of the health professionals group x this country's health professionals pay",
+      ),
+    }),
   ),
   CAN: joined(
-    listOecdHealthRemun.of({ doctors: 2.4355 }, 2024, {
-      at: "median over 31 measured countries (High income) of pay of doctors divided by pay of the health professionals group x this country's health professionals pay",
-    }),
     listTeamLabourGroups.of(
       row(columns2)([
         0.6818, 0.6638, 0.453, 0.4988, 0.8483, 0.8289, 0.6488, 0.6692, 0.6547, 0.8224, 0.8924,
@@ -2514,11 +2502,11 @@ export const pay = {
         ),
       },
     ),
-  ),
-  CHE: joined(
-    listOecdHealthRemun.of({ doctors: 2.1173 }, 2024, {
+    listOecdHealthRemun.of({ doctors: 2.4355 }, 2024, {
       at: "median over 31 measured countries (High income) of pay of doctors divided by pay of the health professionals group x this country's health professionals pay",
     }),
+  ),
+  CHE: joined(
     listTeamLabourGroups.of(
       row(columns3)([
         0.6762, 0.6584, 0.4948, 0.9127, 0.8918, 0.6981, 0.7201, 0.7045, 0.8629, 0.9364, 0.6856,
@@ -2547,6 +2535,9 @@ export const pay = {
         ),
       },
     ),
+    listOecdHealthRemun.of({ doctors: 2.1173 }, 2024, {
+      at: "median over 31 measured countries (High income) of pay of doctors divided by pay of the health professionals group x this country's health professionals pay",
+    }),
   ),
   CHL: listTeamLabourGroups.of(
     row(columns2)([
@@ -2575,16 +2566,6 @@ export const pay = {
     },
   ),
   CHN: joined(
-    listOecdHealthRemun.of({ doctors: 2.7316, nurses: 1.5792 }, 2024, {
-      at: words(
-        'median over ',
-        {
-          doctors: '3 measured countries (Upper-middle income) of pay of doctors',
-          nurses: '37 measured countries (all income levels) of pay of nurses',
-        },
-        " divided by pay of the health professionals group x this country's health professionals pay",
-      ),
-    }),
     listTeamLabourGroups.of(
       row(columns2)([
         0.8493, 0.8269, 0.5643, 0.6214, 1.1816, 1.1545, 0.9038, 0.9322, 0.912, 1.1597, 1.2585,
@@ -2613,9 +2594,18 @@ export const pay = {
         ),
       },
     ),
+    listOecdHealthRemun.of({ doctors: 2.7316, nurses: 1.5792 }, 2024, {
+      at: words(
+        'median over ',
+        {
+          doctors: '3 measured countries (Upper-middle income) of pay of doctors',
+          nurses: '37 measured countries (all income levels) of pay of nurses',
+        },
+        " divided by pay of the health professionals group x this country's health professionals pay",
+      ),
+    }),
   ),
   CIV: joined(
-    listOecdHealthRemun.of({ doctors: 4.6037, nurses: 2.2241 }, 2024),
     listTeamLabourGroups.of(
       row(columns9)([
         0.794, 0.7731, 0.5276, 0.581, 1.4016, 1.3695, 1.0721, 1.1058, 1.0818, 1.2411, 1.3468,
@@ -2645,9 +2635,9 @@ export const pay = {
         ),
       },
     ),
+    listOecdHealthRemun.of({ doctors: 4.6037, nurses: 2.2241 }, 2024),
   ),
   CMR: joined(
-    listOecdHealthRemun.of({ doctors: 2.7234, nurses: 1.3157 }, 2024),
     listTeamLabourGroups.of(
       row(columns2)([
         1.0447, 1.0172, 0.6941, 0.7644, 0.6751, 0.6597, 0.5164, 0.5326, 0.5211, 0.7655, 0.8307,
@@ -2677,9 +2667,9 @@ export const pay = {
         ),
       },
     ),
+    listOecdHealthRemun.of({ doctors: 2.7234, nurses: 1.3157 }, 2024),
   ),
   COD: joined(
-    listOecdHealthRemun.of({ doctors: 6.0313, nurses: 2.9137 }, 2024),
     listTeamLabourGroups.of(
       row(columns10)([
         0.6644, 0.6469, 0.4414, 0.4861, 2.6722, 2.611, 2.0439, 2.1082, 2.0624, 2.199, 2.3862,
@@ -2709,9 +2699,9 @@ export const pay = {
         ),
       },
     ),
+    listOecdHealthRemun.of({ doctors: 6.0313, nurses: 2.9137 }, 2024),
   ),
   COG: joined(
-    listOecdHealthRemun.of({ doctors: 3.3408, nurses: 1.614 }, 2024),
     listTeamLabourGroups.of(
       row(columns2)([
         0.7699, 0.7496, 0.5115, 0.5633, 1.2433, 1.2149, 0.951, 0.9809, 0.9596, 1.1588, 1.2575,
@@ -2740,11 +2730,9 @@ export const pay = {
         ),
       },
     ),
+    listOecdHealthRemun.of({ doctors: 3.3408, nurses: 1.614 }, 2024),
   ),
   COL: joined(
-    listOecdHealthRemun.of({ nurses: 1.5614 }, 2024, {
-      at: "median over 37 measured countries (all income levels) of pay of nurses divided by pay of the health professionals group x this country's health professionals pay",
-    }),
     listTeamLabourGroups.of(
       row(columns3)([
         0.8282, 0.8064, 0.606, 0.9608, 0.9388, 0.7349, 0.758, 0.7415, 0.9686, 1.0511, 0.7696,
@@ -2773,9 +2761,11 @@ export const pay = {
         ),
       },
     ),
+    listOecdHealthRemun.of({ nurses: 1.5614 }, 2024, {
+      at: "median over 37 measured countries (all income levels) of pay of nurses divided by pay of the health professionals group x this country's health professionals pay",
+    }),
   ),
   COM: joined(
-    listOecdHealthRemun.of({ doctors: 2.2895, nurses: 1.1061 }, 2024),
     listTeamLabourGroups.of(
       row(columns2)([
         1.3704, 1.3343, 0.9105, 1.0026, 0.9936, 0.9709, 0.76, 0.7839, 0.7669, 0.9879, 1.072, 0.7849,
@@ -2805,18 +2795,9 @@ export const pay = {
         ),
       },
     ),
+    listOecdHealthRemun.of({ doctors: 2.2895, nurses: 1.1061 }, 2024),
   ),
   CPV: joined(
-    listOecdHealthRemun.of({ doctors: 2.6268, nurses: 1.5186 }, 2024, {
-      at: words(
-        'median over ',
-        {
-          doctors: '3 measured countries (Upper-middle income) of pay of doctors',
-          nurses: '37 measured countries (all income levels) of pay of nurses',
-        },
-        " divided by pay of the health professionals group x this country's health professionals pay",
-      ),
-    }),
     listTeamLabourGroups.of(
       row(columns2)([
         0.6665, 0.649, 0.4428, 0.4877, 0.9729, 0.9506, 0.7441, 0.7675, 0.7509, 0.8888, 0.9645,
@@ -2846,6 +2827,16 @@ export const pay = {
         ),
       },
     ),
+    listOecdHealthRemun.of({ doctors: 2.6268, nurses: 1.5186 }, 2024, {
+      at: words(
+        'median over ',
+        {
+          doctors: '3 measured countries (Upper-middle income) of pay of doctors',
+          nurses: '37 measured countries (all income levels) of pay of nurses',
+        },
+        " divided by pay of the health professionals group x this country's health professionals pay",
+      ),
+    }),
   ),
   CRI: listTeamLabourGroups.of(
     row(columns3)([
@@ -2874,16 +2865,6 @@ export const pay = {
     },
   ),
   CUB: joined(
-    listOecdHealthRemun.of({ doctors: 2.2434, nurses: 1.297 }, 2024, {
-      at: words(
-        'median over ',
-        {
-          doctors: '3 measured countries (Upper-middle income) of pay of doctors',
-          nurses: '37 measured countries (all income levels) of pay of nurses',
-        },
-        " divided by pay of the health professionals group x this country's health professionals pay",
-      ),
-    }),
     listTeamLabourGroups.of(
       row(columns2)([
         0.6705, 0.6528, 0.4455, 0.4906, 0.9016, 0.881, 0.6896, 0.7113, 0.6959, 0.8953, 0.9715,
@@ -2912,18 +2893,18 @@ export const pay = {
         ),
       },
     ),
-  ),
-  CYP: joined(
-    listOecdHealthRemun.of({ doctors: 2.463, nurses: 1.1665 }, 2024, {
+    listOecdHealthRemun.of({ doctors: 2.2434, nurses: 1.297 }, 2024, {
       at: words(
         'median over ',
         {
-          doctors: '31 measured countries (High income) of pay of doctors',
-          nurses: '35 measured countries (High income) of pay of nurses',
+          doctors: '3 measured countries (Upper-middle income) of pay of doctors',
+          nurses: '37 measured countries (all income levels) of pay of nurses',
         },
         " divided by pay of the health professionals group x this country's health professionals pay",
       ),
     }),
+  ),
+  CYP: joined(
     listTeamLabourGroups.of(
       row(columns7)([
         1.1126, 1.0833, 0.8141, 0.8987, 0.8781, 0.6874, 0.709, 0.8476, 0.9198, 0.6735, 0.5491,
@@ -2952,6 +2933,16 @@ export const pay = {
         ),
       },
     ),
+    listOecdHealthRemun.of({ doctors: 2.463, nurses: 1.1665 }, 2024, {
+      at: words(
+        'median over ',
+        {
+          doctors: '31 measured countries (High income) of pay of doctors',
+          nurses: '35 measured countries (High income) of pay of nurses',
+        },
+        " divided by pay of the health professionals group x this country's health professionals pay",
+      ),
+    }),
   ),
   CZE: listTeamLabourGroups.of(
     row(columns2)([
@@ -3007,7 +2998,6 @@ export const pay = {
     },
   ),
   DJI: joined(
-    listOecdHealthRemun.of({ doctors: 3.0441, nurses: 1.4706 }, 2024),
     listTeamLabourGroups.of(
       row(columns2)([
         0.4999, 0.4867, 0.3321, 0.3657, 1.0652, 1.0409, 0.8148, 0.8404, 0.8222, 0.972, 1.0547,
@@ -3037,6 +3027,7 @@ export const pay = {
         ),
       },
     ),
+    listOecdHealthRemun.of({ doctors: 3.0441, nurses: 1.4706 }, 2024),
   ),
   DNK: listTeamLabourGroups.of(
     row(columns3)([
@@ -3065,16 +3056,6 @@ export const pay = {
     },
   ),
   DOM: joined(
-    listOecdHealthRemun.of({ doctors: 2.754, nurses: 1.5921 }, 2024, {
-      at: words(
-        'median over ',
-        {
-          doctors: '3 measured countries (Upper-middle income) of pay of doctors',
-          nurses: '37 measured countries (all income levels) of pay of nurses',
-        },
-        " divided by pay of the health professionals group x this country's health professionals pay",
-      ),
-    }),
     listTeamLabourGroups.of(
       row(columns3)([
         0.772, 0.7516, 0.5648, 1.0917, 1.0667, 0.835, 0.8613, 0.8426, 1.0192, 1.106, 0.8098, 0.6602,
@@ -3103,9 +3084,7 @@ export const pay = {
         ),
       },
     ),
-  ),
-  DZA: joined(
-    listOecdHealthRemun.of({ doctors: 3.0093, nurses: 1.7398 }, 2024, {
+    listOecdHealthRemun.of({ doctors: 2.754, nurses: 1.5921 }, 2024, {
       at: words(
         'median over ',
         {
@@ -3115,6 +3094,8 @@ export const pay = {
         " divided by pay of the health professionals group x this country's health professionals pay",
       ),
     }),
+  ),
+  DZA: joined(
     listTeamLabourGroups.of(
       row(columns2)([
         0.547, 0.5325, 0.3634, 0.4002, 1.0181, 0.9948, 0.7788, 0.8033, 0.7858, 0.9375, 1.0173,
@@ -3143,9 +3124,7 @@ export const pay = {
         ),
       },
     ),
-  ),
-  ECU: joined(
-    listOecdHealthRemun.of({ doctors: 3.0183, nurses: 1.745 }, 2024, {
+    listOecdHealthRemun.of({ doctors: 3.0093, nurses: 1.7398 }, 2024, {
       at: words(
         'median over ',
         {
@@ -3155,6 +3134,8 @@ export const pay = {
         " divided by pay of the health professionals group x this country's health professionals pay",
       ),
     }),
+  ),
+  ECU: joined(
     listTeamLabourGroups.of(
       row(columns2)([
         0.757, 0.737, 0.5029, 0.5538, 1.1772, 1.1502, 0.9004, 0.9287, 0.9086, 1.2304, 1.3352,
@@ -3183,9 +3164,18 @@ export const pay = {
         ),
       },
     ),
+    listOecdHealthRemun.of({ doctors: 3.0183, nurses: 1.745 }, 2024, {
+      at: words(
+        'median over ',
+        {
+          doctors: '3 measured countries (Upper-middle income) of pay of doctors',
+          nurses: '37 measured countries (all income levels) of pay of nurses',
+        },
+        " divided by pay of the health professionals group x this country's health professionals pay",
+      ),
+    }),
   ),
   EGY: joined(
-    listOecdHealthRemun.of({ doctors: 2.2882, nurses: 1.1055 }, 2024),
     listTeamLabourGroups.of(
       row(columns2)([
         0.9711, 0.9455, 0.6452, 0.7105, 1.2455, 1.217, 0.9526, 0.9826, 0.9613, 1.1493, 1.2472,
@@ -3215,6 +3205,7 @@ export const pay = {
         ),
       },
     ),
+    listOecdHealthRemun.of({ doctors: 2.2882, nurses: 1.1055 }, 2024),
   ),
   ESP: listTeamLabourGroups.of(
     row(columns3)([
@@ -3267,7 +3258,6 @@ export const pay = {
     },
   ),
   ETH: joined(
-    listOecdHealthRemun.of({ doctors: 4.3205, nurses: 2.0873 }, 2024),
     listTeamLabourGroups.of(
       row(columns2)([
         1.3522, 1.3166, 0.8984, 0.9894, 1.3741, 1.3427, 1.0511, 1.0841, 1.0606, 1.1137, 1.2085,
@@ -3297,6 +3287,7 @@ export const pay = {
         ),
       },
     ),
+    listOecdHealthRemun.of({ doctors: 4.3205, nurses: 2.0873 }, 2024),
   ),
   FIN: listTeamLabourGroups.of(
     row(columns3)([
@@ -3324,16 +3315,6 @@ export const pay = {
     },
   ),
   FJI: joined(
-    listOecdHealthRemun.of({ doctors: 2.4542, nurses: 1.4189 }, 2024, {
-      at: words(
-        'median over ',
-        {
-          doctors: '3 measured countries (Upper-middle income) of pay of doctors',
-          nurses: '37 measured countries (all income levels) of pay of nurses',
-        },
-        " divided by pay of the health professionals group x this country's health professionals pay",
-      ),
-    }),
     listTeamLabourGroups.of(
       row(columns11)([
         0.859, 0.8364, 0.5707, 0.6285, 1.0059, 0.9829, 0.7936, 0.7764, 0.9999, 1.0851, 0.7945,
@@ -3361,6 +3342,16 @@ export const pay = {
         ),
       },
     ),
+    listOecdHealthRemun.of({ doctors: 2.4542, nurses: 1.4189 }, 2024, {
+      at: words(
+        'median over ',
+        {
+          doctors: '3 measured countries (Upper-middle income) of pay of doctors',
+          nurses: '37 measured countries (all income levels) of pay of nurses',
+        },
+        " divided by pay of the health professionals group x this country's health professionals pay",
+      ),
+    }),
   ),
   FRA: listTeamLabourGroups.of(
     row(columns3)([
@@ -3388,16 +3379,6 @@ export const pay = {
     },
   ),
   GAB: joined(
-    listOecdHealthRemun.of({ doctors: 2.875, nurses: 1.6621 }, 2024, {
-      at: words(
-        'median over ',
-        {
-          doctors: '3 measured countries (Upper-middle income) of pay of doctors',
-          nurses: '37 measured countries (all income levels) of pay of nurses',
-        },
-        " divided by pay of the health professionals group x this country's health professionals pay",
-      ),
-    }),
     listTeamLabourGroups.of(
       row(columns2)([
         0.5889, 0.5734, 0.3913, 0.4309, 1.1226, 1.0969, 0.8587, 0.8857, 0.8664, 1.0357, 1.1239,
@@ -3426,6 +3407,16 @@ export const pay = {
         ),
       },
     ),
+    listOecdHealthRemun.of({ doctors: 2.875, nurses: 1.6621 }, 2024, {
+      at: words(
+        'median over ',
+        {
+          doctors: '3 measured countries (Upper-middle income) of pay of doctors',
+          nurses: '37 measured countries (all income levels) of pay of nurses',
+        },
+        " divided by pay of the health professionals group x this country's health professionals pay",
+      ),
+    }),
   ),
   GBR: listTeamLabourGroups.of(
     row(columns3)([
@@ -3454,16 +3445,6 @@ export const pay = {
     },
   ),
   GEO: joined(
-    listOecdHealthRemun.of({ doctors: 2.2193, nurses: 1.2831 }, 2024, {
-      at: words(
-        'median over ',
-        {
-          doctors: '3 measured countries (Upper-middle income) of pay of doctors',
-          nurses: '37 measured countries (all income levels) of pay of nurses',
-        },
-        " divided by pay of the health professionals group x this country's health professionals pay",
-      ),
-    }),
     listTeamLabourGroups.of(
       row(columns2)([
         0.9659, 0.9405, 0.6417, 0.7067, 1.2838, 1.2545, 0.982, 1.0129, 0.9909, 1.1358, 1.2325,
@@ -3493,9 +3474,18 @@ export const pay = {
         ),
       },
     ),
+    listOecdHealthRemun.of({ doctors: 2.2193, nurses: 1.2831 }, 2024, {
+      at: words(
+        'median over ',
+        {
+          doctors: '3 measured countries (Upper-middle income) of pay of doctors',
+          nurses: '37 measured countries (all income levels) of pay of nurses',
+        },
+        " divided by pay of the health professionals group x this country's health professionals pay",
+      ),
+    }),
   ),
   GHA: joined(
-    listOecdHealthRemun.of({ doctors: 3.3054, nurses: 1.5968 }, 2024),
     listTeamLabourGroups.of(
       row(columns2)([
         0.7697, 0.7494, 0.5114, 0.5632, 1.5556, 1.52, 1.1899, 1.2273, 1.2006, 1.4417, 1.5645,
@@ -3524,9 +3514,9 @@ export const pay = {
         ),
       },
     ),
+    listOecdHealthRemun.of({ doctors: 3.3054, nurses: 1.5968 }, 2024),
   ),
   GIN: joined(
-    listOecdHealthRemun.of({ doctors: 2.4409, nurses: 1.1792 }, 2024),
     listTeamLabourGroups.of(
       row(columns2)([
         1.044, 1.0165, 0.6937, 0.7639, 0.8723, 0.8523, 0.6672, 0.6882, 0.6733, 1.0058, 1.0915,
@@ -3556,9 +3546,9 @@ export const pay = {
         ),
       },
     ),
+    listOecdHealthRemun.of({ doctors: 2.4409, nurses: 1.1792 }, 2024),
   ),
   GMB: joined(
-    listOecdHealthRemun.of({ doctors: 2.7483, nurses: 1.3277 }, 2024),
     listTeamLabourGroups.of(
       row(columns2)([
         1.1972, 1.1657, 0.7954, 0.8759, 1.0876, 1.0627, 0.8319, 0.858, 0.8394, 1.0624, 1.1528,
@@ -3588,9 +3578,9 @@ export const pay = {
         ),
       },
     ),
+    listOecdHealthRemun.of({ doctors: 2.7483, nurses: 1.3277 }, 2024),
   ),
   GNB: joined(
-    listOecdHealthRemun.of({ doctors: 2.8826, nurses: 1.3926 }, 2024),
     listTeamLabourGroups.of(
       row(columns2)([
         1.4765, 1.4376, 0.981, 1.0803, 1.0426, 1.0187, 0.7975, 0.8225, 0.8047, 1.0088, 1.0947,
@@ -3620,6 +3610,7 @@ export const pay = {
         ),
       },
     ),
+    listOecdHealthRemun.of({ doctors: 2.8826, nurses: 1.3926 }, 2024),
   ),
   GRC: listTeamLabourGroups.of(
     row(columns3)([
@@ -3648,16 +3639,6 @@ export const pay = {
     },
   ),
   GTM: joined(
-    listOecdHealthRemun.of({ doctors: 3.3385, nurses: 1.9301 }, 2024, {
-      at: words(
-        'median over ',
-        {
-          doctors: '3 measured countries (Upper-middle income) of pay of doctors',
-          nurses: '37 measured countries (all income levels) of pay of nurses',
-        },
-        " divided by pay of the health professionals group x this country's health professionals pay",
-      ),
-    }),
     listTeamLabourGroups.of(
       row(columns2)([
         0.8584, 0.8358, 0.5703, 0.6281, 1.0415, 1.0177, 0.7966, 0.8217, 0.8038, 1.0691, 1.1601,
@@ -3686,18 +3667,18 @@ export const pay = {
         ),
       },
     ),
-  ),
-  GUM: joined(
-    listOecdHealthRemun.of({ doctors: 2.8814, nurses: 1.3646 }, 2024, {
+    listOecdHealthRemun.of({ doctors: 3.3385, nurses: 1.9301 }, 2024, {
       at: words(
         'median over ',
         {
-          doctors: '31 measured countries (High income) of pay of doctors',
-          nurses: '35 measured countries (High income) of pay of nurses',
+          doctors: '3 measured countries (Upper-middle income) of pay of doctors',
+          nurses: '37 measured countries (all income levels) of pay of nurses',
         },
         " divided by pay of the health professionals group x this country's health professionals pay",
       ),
     }),
+  ),
+  GUM: joined(
     listTeamLabourGroups.of(
       row(columns3)([
         0.4523, 0.4404, 0.3309, 0.6275, 0.6132, 0.48, 0.4951, 0.4843, 0.5641, 0.6122, 0.4482,
@@ -3726,9 +3707,7 @@ export const pay = {
         ),
       },
     ),
-  ),
-  GUY: joined(
-    listOecdHealthRemun.of({ doctors: 2.3857, nurses: 1.1299 }, 2024, {
+    listOecdHealthRemun.of({ doctors: 2.8814, nurses: 1.3646 }, 2024, {
       at: words(
         'median over ',
         {
@@ -3738,6 +3717,8 @@ export const pay = {
         " divided by pay of the health professionals group x this country's health professionals pay",
       ),
     }),
+  ),
+  GUY: joined(
     listTeamLabourGroups.of(
       row(columns2)([
         0.941, 0.9162, 0.6252, 0.6885, 1.3191, 1.2889, 1.009, 1.0407, 1.0181, 1.2517, 1.3583,
@@ -3767,9 +3748,7 @@ export const pay = {
         ),
       },
     ),
-  ),
-  HKG: joined(
-    listOecdHealthRemun.of({ doctors: 2.597, nurses: 1.2299 }, 2024, {
+    listOecdHealthRemun.of({ doctors: 2.3857, nurses: 1.1299 }, 2024, {
       at: words(
         'median over ',
         {
@@ -3779,6 +3758,8 @@ export const pay = {
         " divided by pay of the health professionals group x this country's health professionals pay",
       ),
     }),
+  ),
+  HKG: joined(
     listTeamLabourGroups.of(
       row(columns3)([
         0.795, 0.774, 0.5816, 0.8708, 0.8509, 0.6661, 0.687, 0.6721, 0.655, 0.7108, 0.5204, 0.4243,
@@ -3807,9 +3788,18 @@ export const pay = {
         ),
       },
     ),
+    listOecdHealthRemun.of({ doctors: 2.597, nurses: 1.2299 }, 2024, {
+      at: words(
+        'median over ',
+        {
+          doctors: '31 measured countries (High income) of pay of doctors',
+          nurses: '35 measured countries (High income) of pay of nurses',
+        },
+        " divided by pay of the health professionals group x this country's health professionals pay",
+      ),
+    }),
   ),
   HND: joined(
-    listOecdHealthRemun.of({ doctors: 3.8025, nurses: 1.837 }, 2024),
     listTeamLabourGroups.of(
       row(columns3)([
         0.9162, 0.8921, 0.6703, 1.1989, 1.1714, 0.917, 0.9458, 0.9253, 0.9897, 1.074, 0.7863,
@@ -3838,6 +3828,7 @@ export const pay = {
         ),
       },
     ),
+    listOecdHealthRemun.of({ doctors: 3.8025, nurses: 1.837 }, 2024),
   ),
   HRV: listTeamLabourGroups.of(
     row(columns3)([
@@ -3866,7 +3857,6 @@ export const pay = {
     },
   ),
   HTI: joined(
-    listOecdHealthRemun.of({ doctors: 3.354, nurses: 1.6203 }, 2024),
     listTeamLabourGroups.of(
       row(columns2)([
         0.8919, 0.8684, 0.5926, 0.6526, 1.3231, 1.2928, 1.012, 1.0439, 1.0212, 1.2688, 1.3769,
@@ -3895,6 +3885,7 @@ export const pay = {
         ),
       },
     ),
+    listOecdHealthRemun.of({ doctors: 3.354, nurses: 1.6203 }, 2024),
   ),
   HUN: listTeamLabourGroups.of(
     row(columns3)([
@@ -3922,16 +3913,6 @@ export const pay = {
     },
   ),
   IDN: joined(
-    listOecdHealthRemun.of({ doctors: 2.5589, nurses: 1.4794 }, 2024, {
-      at: words(
-        'median over ',
-        {
-          doctors: '3 measured countries (Upper-middle income) of pay of doctors',
-          nurses: '37 measured countries (all income levels) of pay of nurses',
-        },
-        " divided by pay of the health professionals group x this country's health professionals pay",
-      ),
-    }),
     listTeamLabourGroups.of(
       row(columns2)([
         0.7945, 0.7735, 0.5278, 0.5813, 1.2575, 1.2288, 0.9619, 0.9921, 0.9706, 1.2133, 1.3166,
@@ -3961,9 +3942,18 @@ export const pay = {
         ),
       },
     ),
+    listOecdHealthRemun.of({ doctors: 2.5589, nurses: 1.4794 }, 2024, {
+      at: words(
+        'median over ',
+        {
+          doctors: '3 measured countries (Upper-middle income) of pay of doctors',
+          nurses: '37 measured countries (all income levels) of pay of nurses',
+        },
+        " divided by pay of the health professionals group x this country's health professionals pay",
+      ),
+    }),
   ),
   IND: joined(
-    listOecdHealthRemun.of({ doctors: 4.0971, nurses: 1.9793 }, 2024),
     listTeamLabourGroups.of(
       row(columns2)([
         0.8366, 0.8145, 0.5558, 0.6121, 1.1664, 1.1397, 0.8922, 0.9202, 0.9003, 1.0736, 1.165,
@@ -3992,6 +3982,7 @@ export const pay = {
         ),
       },
     ),
+    listOecdHealthRemun.of({ doctors: 4.0971, nurses: 1.9793 }, 2024),
   ),
   IRL: listTeamLabourGroups.of(
     row(columns3)([
@@ -4019,16 +4010,6 @@ export const pay = {
     },
   ),
   IRN: joined(
-    listOecdHealthRemun.of({ doctors: 2.398, nurses: 1.3863 }, 2024, {
-      at: words(
-        'median over ',
-        {
-          doctors: '3 measured countries (Upper-middle income) of pay of doctors',
-          nurses: '37 measured countries (all income levels) of pay of nurses',
-        },
-        " divided by pay of the health professionals group x this country's health professionals pay",
-      ),
-    }),
     listTeamLabourGroups.of(
       row(columns2)([
         0.7427, 0.7231, 0.4935, 0.5434, 1.0835, 1.0587, 0.8288, 0.8548, 0.8363, 1.0744, 1.1659,
@@ -4057,9 +4038,7 @@ export const pay = {
         ),
       },
     ),
-  ),
-  IRQ: joined(
-    listOecdHealthRemun.of({ doctors: 2.541, nurses: 1.469 }, 2024, {
+    listOecdHealthRemun.of({ doctors: 2.398, nurses: 1.3863 }, 2024, {
       at: words(
         'median over ',
         {
@@ -4069,6 +4048,8 @@ export const pay = {
         " divided by pay of the health professionals group x this country's health professionals pay",
       ),
     }),
+  ),
+  IRQ: joined(
     listTeamLabourGroups.of(
       row(columns2)([
         0.7545, 0.7346, 0.5013, 0.552, 1.0533, 1.0292, 0.8056, 0.831, 0.8129, 0.937, 1.0169, 0.7445,
@@ -4097,6 +4078,16 @@ export const pay = {
         ),
       },
     ),
+    listOecdHealthRemun.of({ doctors: 2.541, nurses: 1.469 }, 2024, {
+      at: words(
+        'median over ',
+        {
+          doctors: '3 measured countries (Upper-middle income) of pay of doctors',
+          nurses: '37 measured countries (all income levels) of pay of nurses',
+        },
+        " divided by pay of the health professionals group x this country's health professionals pay",
+      ),
+    }),
   ),
   ISL: listTeamLabourGroups.of(
     row(columns7)([
@@ -4177,16 +4168,6 @@ export const pay = {
     },
   ),
   JAM: joined(
-    listOecdHealthRemun.of({ doctors: 2.8709, nurses: 1.6597 }, 2024, {
-      at: words(
-        'median over ',
-        {
-          doctors: '3 measured countries (Upper-middle income) of pay of doctors',
-          nurses: '37 measured countries (all income levels) of pay of nurses',
-        },
-        " divided by pay of the health professionals group x this country's health professionals pay",
-      ),
-    }),
     listTeamLabourGroups.of(
       row(columns2)([
         0.6669, 0.6494, 0.4431, 0.488, 0.777, 0.7593, 0.5944, 0.613, 0.5997, 0.7373, 0.8001, 0.5858,
@@ -4216,9 +4197,7 @@ export const pay = {
         ),
       },
     ),
-  ),
-  JOR: joined(
-    listOecdHealthRemun.of({ doctors: 2.1795, nurses: 1.2601 }, 2024, {
+    listOecdHealthRemun.of({ doctors: 2.8709, nurses: 1.6597 }, 2024, {
       at: words(
         'median over ',
         {
@@ -4228,6 +4207,8 @@ export const pay = {
         " divided by pay of the health professionals group x this country's health professionals pay",
       ),
     }),
+  ),
+  JOR: joined(
     listTeamLabourGroups.of(
       row(columns12)([
         1.0682, 0.7097, 0.7815, 1.0958, 1.0708, 0.8382, 0.8646, 1.0569, 1.1469, 0.8398, 0.6846,
@@ -4256,11 +4237,18 @@ export const pay = {
         ),
       },
     ),
+    listOecdHealthRemun.of({ doctors: 2.1795, nurses: 1.2601 }, 2024, {
+      at: words(
+        'median over ',
+        {
+          doctors: '3 measured countries (Upper-middle income) of pay of doctors',
+          nurses: '37 measured countries (all income levels) of pay of nurses',
+        },
+        " divided by pay of the health professionals group x this country's health professionals pay",
+      ),
+    }),
   ),
   JPN: joined(
-    listOecdHealthRemun.of({ doctors: 3.1478 }, 2024, {
-      at: "median over 31 measured countries (High income) of pay of doctors divided by pay of the health professionals group x this country's health professionals pay",
-    }),
     listTeamLabourGroups.of(
       row(columns13)([
         0.4808, 0.7268, 0.7102, 0.5559, 0.561, 0.5865, 0.4782, 0.5144, 0.538, 0.5455, 0.5102,
@@ -4285,18 +4273,11 @@ export const pay = {
         ),
       },
     ),
+    listOecdHealthRemun.of({ doctors: 3.1478 }, 2024, {
+      at: "median over 31 measured countries (High income) of pay of doctors divided by pay of the health professionals group x this country's health professionals pay",
+    }),
   ),
   KAZ: joined(
-    listOecdHealthRemun.of({ doctors: 1.994, nurses: 1.1528 }, 2024, {
-      at: words(
-        'median over ',
-        {
-          doctors: '3 measured countries (Upper-middle income) of pay of doctors',
-          nurses: '37 measured countries (all income levels) of pay of nurses',
-        },
-        " divided by pay of the health professionals group x this country's health professionals pay",
-      ),
-    }),
     listTeamLabourGroups.of(
       row(columns2)([
         0.7985, 0.7775, 0.5305, 0.5842, 1.4674, 1.4338, 1.1224, 1.1577, 1.1326, 1.0162, 1.1027,
@@ -4326,9 +4307,18 @@ export const pay = {
         ),
       },
     ),
+    listOecdHealthRemun.of({ doctors: 1.994, nurses: 1.1528 }, 2024, {
+      at: words(
+        'median over ',
+        {
+          doctors: '3 measured countries (Upper-middle income) of pay of doctors',
+          nurses: '37 measured countries (all income levels) of pay of nurses',
+        },
+        " divided by pay of the health professionals group x this country's health professionals pay",
+      ),
+    }),
   ),
   KEN: joined(
-    listOecdHealthRemun.of({ doctors: 4.6047, nurses: 2.2246 }, 2024),
     listTeamLabourGroups.of(
       row(columns14)([
         0.3852, 0.3751, 0.2818, 0.9, 0.8794, 0.71, 0.6946, 0.811, 0.8801, 0.6444, 0.5253, 0.6652,
@@ -4355,9 +4345,9 @@ export const pay = {
         ),
       },
     ),
+    listOecdHealthRemun.of({ doctors: 4.6047, nurses: 2.2246 }, 2024),
   ),
   KGZ: joined(
-    listOecdHealthRemun.of({ doctors: 2.963, nurses: 1.4314 }, 2024),
     listTeamLabourGroups.of(
       row(columns2)([
         0.7461, 0.7265, 0.4957, 0.5459, 1.1732, 1.1463, 0.8973, 0.9256, 0.9055, 1.1055, 1.1996,
@@ -4386,9 +4376,9 @@ export const pay = {
         ),
       },
     ),
+    listOecdHealthRemun.of({ doctors: 2.963, nurses: 1.4314 }, 2024),
   ),
   KHM: joined(
-    listOecdHealthRemun.of({ doctors: 2.9014, nurses: 1.4017 }, 2024),
     listTeamLabourGroups.of(
       row(columns2)([
         1.173, 1.1421, 0.7794, 0.8582, 1.1927, 1.1654, 0.9123, 0.941, 0.9205, 1.0484, 1.1377, 0.833,
@@ -4417,6 +4407,7 @@ export const pay = {
         ),
       },
     ),
+    listOecdHealthRemun.of({ doctors: 2.9014, nurses: 1.4017 }, 2024),
   ),
   KOR: listTeamLabourGroups.of(
     row(columns3)([
@@ -4444,16 +4435,6 @@ export const pay = {
     },
   ),
   KWT: joined(
-    listOecdHealthRemun.of({ doctors: 2.6301, nurses: 1.2457 }, 2024, {
-      at: words(
-        'median over ',
-        {
-          doctors: '31 measured countries (High income) of pay of doctors',
-          nurses: '35 measured countries (High income) of pay of nurses',
-        },
-        " divided by pay of the health professionals group x this country's health professionals pay",
-      ),
-    }),
     listTeamLabourGroups.of(
       row(columns3)([
         0.8246, 0.8029, 0.6033, 1.0865, 1.0617, 0.8311, 0.8572, 0.8386, 0.9993, 1.0844, 0.794,
@@ -4482,9 +4463,18 @@ export const pay = {
         ),
       },
     ),
+    listOecdHealthRemun.of({ doctors: 2.6301, nurses: 1.2457 }, 2024, {
+      at: words(
+        'median over ',
+        {
+          doctors: '31 measured countries (High income) of pay of doctors',
+          nurses: '35 measured countries (High income) of pay of nurses',
+        },
+        " divided by pay of the health professionals group x this country's health professionals pay",
+      ),
+    }),
   ),
   LAO: joined(
-    listOecdHealthRemun.of({ doctors: 2.023, nurses: 0.9773 }, 2024),
     listTeamLabourGroups.of(
       row(columns15)([
         1.2032, 1.1715, 0.7994, 0.8803, 1.163, 1.1364, 0.8896, 0.9176, 1.7623, 1.2903, 1.052,
@@ -4511,9 +4501,9 @@ export const pay = {
         ),
       },
     ),
+    listOecdHealthRemun.of({ doctors: 2.023, nurses: 0.9773 }, 2024),
   ),
   LBN: joined(
-    listOecdHealthRemun.of({ doctors: 2.6924, nurses: 1.3007 }, 2024),
     listTeamLabourGroups.of(
       row(columns3)([
         0.6063, 0.5903, 0.4436, 0.8543, 0.8347, 0.6534, 0.674, 0.6593, 0.8485, 0.9207, 0.6742,
@@ -4543,9 +4533,9 @@ export const pay = {
         ),
       },
     ),
+    listOecdHealthRemun.of({ doctors: 2.6924, nurses: 1.3007 }, 2024),
   ),
   LBR: joined(
-    listOecdHealthRemun.of({ doctors: 3.058, nurses: 1.4773 }, 2024),
     listTeamLabourGroups.of(
       row(columns2)([
         0.5114, 0.4979, 0.3397, 0.3741, 1.7537, 1.7135, 1.3414, 1.3835, 1.3535, 1.7616, 1.9116,
@@ -4575,18 +4565,9 @@ export const pay = {
         ),
       },
     ),
+    listOecdHealthRemun.of({ doctors: 3.058, nurses: 1.4773 }, 2024),
   ),
   LBY: joined(
-    listOecdHealthRemun.of({ doctors: 2.7644, nurses: 1.5982 }, 2024, {
-      at: words(
-        'median over ',
-        {
-          doctors: '3 measured countries (Upper-middle income) of pay of doctors',
-          nurses: '37 measured countries (all income levels) of pay of nurses',
-        },
-        " divided by pay of the health professionals group x this country's health professionals pay",
-      ),
-    }),
     listTeamLabourGroups.of(
       row(columns2)([
         0.5025, 0.4892, 0.3338, 0.3676, 0.9353, 0.9139, 0.7154, 0.7379, 0.7219, 0.8612, 0.9346,
@@ -4615,9 +4596,7 @@ export const pay = {
         ),
       },
     ),
-  ),
-  LCA: joined(
-    listOecdHealthRemun.of({ doctors: 2.388, nurses: 1.3806 }, 2024, {
+    listOecdHealthRemun.of({ doctors: 2.7644, nurses: 1.5982 }, 2024, {
       at: words(
         'median over ',
         {
@@ -4627,6 +4606,8 @@ export const pay = {
         " divided by pay of the health professionals group x this country's health professionals pay",
       ),
     }),
+  ),
+  LCA: joined(
     listTeamLabourGroups.of(
       row(columns2)([
         0.7137, 0.6949, 0.4742, 0.5222, 0.9597, 0.9377, 0.7341, 0.7571, 0.7407, 0.953, 1.0341,
@@ -4655,9 +4636,7 @@ export const pay = {
         ),
       },
     ),
-  ),
-  LKA: joined(
-    listOecdHealthRemun.of({ doctors: 2.702, nurses: 1.5621 }, 2024, {
+    listOecdHealthRemun.of({ doctors: 2.388, nurses: 1.3806 }, 2024, {
       at: words(
         'median over ',
         {
@@ -4667,6 +4646,8 @@ export const pay = {
         " divided by pay of the health professionals group x this country's health professionals pay",
       ),
     }),
+  ),
+  LKA: joined(
     listTeamLabourGroups.of(
       row(columns2)([
         0.8592, 0.8365, 0.5708, 0.6286, 1.0926, 1.0676, 0.8357, 0.862, 0.8433, 1.018, 1.1047,
@@ -4695,9 +4676,18 @@ export const pay = {
         ),
       },
     ),
+    listOecdHealthRemun.of({ doctors: 2.702, nurses: 1.5621 }, 2024, {
+      at: words(
+        'median over ',
+        {
+          doctors: '3 measured countries (Upper-middle income) of pay of doctors',
+          nurses: '37 measured countries (all income levels) of pay of nurses',
+        },
+        " divided by pay of the health professionals group x this country's health professionals pay",
+      ),
+    }),
   ),
   LSO: joined(
-    listOecdHealthRemun.of({ doctors: 5.427, nurses: 2.6218 }, 2024),
     listTeamLabourGroups.of(
       row(columns16)([
         1.0228, 0.6795, 0.7483, 1.4838, 1.4499, 1.135, 1.1706, 1.186, 1.287, 0.9423, 0.7683, 0.8264,
@@ -4727,6 +4717,7 @@ export const pay = {
         ),
       },
     ),
+    listOecdHealthRemun.of({ doctors: 5.427, nurses: 2.6218 }, 2024),
   ),
   LTU: listTeamLabourGroups.of(
     row(columns2)([
@@ -4805,16 +4796,6 @@ export const pay = {
     },
   ),
   MAC: joined(
-    listOecdHealthRemun.of({ doctors: 2.9073, nurses: 1.3769 }, 2024, {
-      at: words(
-        'median over ',
-        {
-          doctors: '31 measured countries (High income) of pay of doctors',
-          nurses: '35 measured countries (High income) of pay of nurses',
-        },
-        " divided by pay of the health professionals group x this country's health professionals pay",
-      ),
-    }),
     listTeamLabourGroups.of(
       row(columns3)([
         0.4563, 0.4443, 0.3339, 0.6332, 0.6187, 0.4843, 0.4995, 0.4887, 0.5692, 0.6177, 0.4523,
@@ -4843,9 +4824,18 @@ export const pay = {
         ),
       },
     ),
+    listOecdHealthRemun.of({ doctors: 2.9073, nurses: 1.3769 }, 2024, {
+      at: words(
+        'median over ',
+        {
+          doctors: '31 measured countries (High income) of pay of doctors',
+          nurses: '35 measured countries (High income) of pay of nurses',
+        },
+        " divided by pay of the health professionals group x this country's health professionals pay",
+      ),
+    }),
   ),
   MAR: joined(
-    listOecdHealthRemun.of({ doctors: 3.3667, nurses: 1.6265 }, 2024),
     listTeamLabourGroups.of(
       row(columns2)([
         0.7759, 0.7554, 0.5155, 0.5677, 1.253, 1.2243, 0.9584, 0.9885, 0.9671, 1.1678, 1.2673,
@@ -4874,18 +4864,9 @@ export const pay = {
         ),
       },
     ),
+    listOecdHealthRemun.of({ doctors: 3.3667, nurses: 1.6265 }, 2024),
   ),
   MDA: joined(
-    listOecdHealthRemun.of({ doctors: 2.5049, nurses: 1.4482 }, 2024, {
-      at: words(
-        'median over ',
-        {
-          doctors: '3 measured countries (Upper-middle income) of pay of doctors',
-          nurses: '37 measured countries (all income levels) of pay of nurses',
-        },
-        " divided by pay of the health professionals group x this country's health professionals pay",
-      ),
-    }),
     listTeamLabourGroups.of(
       row(columns2)([
         0.8665, 0.8436, 0.5757, 0.6339, 1.3744, 1.3429, 1.0512, 1.0843, 1.0608, 1.2462, 1.3523,
@@ -4914,9 +4895,18 @@ export const pay = {
         ),
       },
     ),
+    listOecdHealthRemun.of({ doctors: 2.5049, nurses: 1.4482 }, 2024, {
+      at: words(
+        'median over ',
+        {
+          doctors: '3 measured countries (Upper-middle income) of pay of doctors',
+          nurses: '37 measured countries (all income levels) of pay of nurses',
+        },
+        " divided by pay of the health professionals group x this country's health professionals pay",
+      ),
+    }),
   ),
   MDG: joined(
-    listOecdHealthRemun.of({ doctors: 4.5886, nurses: 2.2168 }, 2024),
     listTeamLabourGroups.of(
       row(columns18)([
         1.0729, 1.0447, 0.7129, 0.785, 1.2053, 1.1777, 0.9509, 0.9303, 1.0886, 1.1813, 0.8649,
@@ -4943,18 +4933,9 @@ export const pay = {
         ),
       },
     ),
+    listOecdHealthRemun.of({ doctors: 4.5886, nurses: 2.2168 }, 2024),
   ),
   MDV: joined(
-    listOecdHealthRemun.of({ doctors: 2.2555, nurses: 1.304 }, 2024, {
-      at: words(
-        'median over ',
-        {
-          doctors: '3 measured countries (Upper-middle income) of pay of doctors',
-          nurses: '37 measured countries (all income levels) of pay of nurses',
-        },
-        " divided by pay of the health professionals group x this country's health professionals pay",
-      ),
-    }),
     listTeamLabourGroups.of(
       row(columns19)([
         0.718, 0.49, 0.8494, 0.83, 0.6497, 0.6702, 0.8116, 0.8807, 0.6449, 0.5257, 0.5656, 0.6804,
@@ -4982,6 +4963,16 @@ export const pay = {
         ),
       },
     ),
+    listOecdHealthRemun.of({ doctors: 2.2555, nurses: 1.304 }, 2024, {
+      at: words(
+        'median over ',
+        {
+          doctors: '3 measured countries (Upper-middle income) of pay of doctors',
+          nurses: '37 measured countries (all income levels) of pay of nurses',
+        },
+        " divided by pay of the health professionals group x this country's health professionals pay",
+      ),
+    }),
   ),
   MEX: listTeamLabourGroups.of(
     row(columns2)([
@@ -5009,16 +5000,6 @@ export const pay = {
     },
   ),
   MKD: joined(
-    listOecdHealthRemun.of({ doctors: 2.2437, nurses: 1.2972 }, 2024, {
-      at: words(
-        'median over ',
-        {
-          doctors: '3 measured countries (Upper-middle income) of pay of doctors',
-          nurses: '37 measured countries (all income levels) of pay of nurses',
-        },
-        " divided by pay of the health professionals group x this country's health professionals pay",
-      ),
-    }),
     listTeamLabourGroups.of(
       row(columns3)([
         0.7975, 0.7765, 0.5835, 0.9528, 0.931, 0.7288, 0.7517, 0.7354, 0.9053, 0.9824, 0.7193,
@@ -5048,9 +5029,18 @@ export const pay = {
         ),
       },
     ),
+    listOecdHealthRemun.of({ doctors: 2.2437, nurses: 1.2972 }, 2024, {
+      at: words(
+        'median over ',
+        {
+          doctors: '3 measured countries (Upper-middle income) of pay of doctors',
+          nurses: '37 measured countries (all income levels) of pay of nurses',
+        },
+        " divided by pay of the health professionals group x this country's health professionals pay",
+      ),
+    }),
   ),
   MLI: joined(
-    listOecdHealthRemun.of({ doctors: 2.4912, nurses: 1.2035 }, 2024),
     listTeamLabourGroups.of(
       row(columns2)([
         1.4535, 1.4152, 0.9657, 1.0634, 0.5521, 0.5394, 0.4223, 0.4355, 0.4261, 0.534, 0.5795,
@@ -5080,18 +5070,9 @@ export const pay = {
         ),
       },
     ),
+    listOecdHealthRemun.of({ doctors: 2.4912, nurses: 1.2035 }, 2024),
   ),
   MLT: joined(
-    listOecdHealthRemun.of({ doctors: 2.2876, nurses: 1.0834 }, 2024, {
-      at: words(
-        'median over ',
-        {
-          doctors: '31 measured countries (High income) of pay of doctors',
-          nurses: '35 measured countries (High income) of pay of nurses',
-        },
-        " divided by pay of the health professionals group x this country's health professionals pay",
-      ),
-    }),
     listTeamLabourGroups.of(
       row(columns3)([
         0.6561, 0.6389, 0.4801, 0.8869, 0.8666, 0.6784, 0.6997, 0.6845, 0.8543, 0.927, 0.6788,
@@ -5121,9 +5102,18 @@ export const pay = {
         ),
       },
     ),
+    listOecdHealthRemun.of({ doctors: 2.2876, nurses: 1.0834 }, 2024, {
+      at: words(
+        'median over ',
+        {
+          doctors: '31 measured countries (High income) of pay of doctors',
+          nurses: '35 measured countries (High income) of pay of nurses',
+        },
+        " divided by pay of the health professionals group x this country's health professionals pay",
+      ),
+    }),
   ),
   MMR: joined(
-    listOecdHealthRemun.of({ doctors: 3.0306, nurses: 1.4641 }, 2024),
     listTeamLabourGroups.of(
       row(columns20)([
         0.8394, 0.8173, 0.5577, 0.6142, 1.3994, 1.3674, 1.0704, 1.104, 1.0801, 1.3209, 1.4334,
@@ -5153,18 +5143,9 @@ export const pay = {
         ),
       },
     ),
+    listOecdHealthRemun.of({ doctors: 3.0306, nurses: 1.4641 }, 2024),
   ),
   MNE: joined(
-    listOecdHealthRemun.of({ doctors: 2.1269, nurses: 1.2297 }, 2024, {
-      at: words(
-        'median over ',
-        {
-          doctors: '3 measured countries (Upper-middle income) of pay of doctors',
-          nurses: '37 measured countries (all income levels) of pay of nurses',
-        },
-        " divided by pay of the health professionals group x this country's health professionals pay",
-      ),
-    }),
     listTeamLabourGroups.of(
       row(columns21)([
         0.661, 0.6435, 0.4836, 1.0462, 1.0223, 0.8003, 0.8254, 0.8075, 0.9747, 1.0578, 0.7745,
@@ -5194,9 +5175,7 @@ export const pay = {
         ),
       },
     ),
-  ),
-  MNG: joined(
-    listOecdHealthRemun.of({ doctors: 1.7951, nurses: 1.0378 }, 2024, {
+    listOecdHealthRemun.of({ doctors: 2.1269, nurses: 1.2297 }, 2024, {
       at: words(
         'median over ',
         {
@@ -5206,6 +5185,8 @@ export const pay = {
         " divided by pay of the health professionals group x this country's health professionals pay",
       ),
     }),
+  ),
+  MNG: joined(
     listTeamLabourGroups.of(
       row(columns2)([
         0.6621, 0.6447, 0.4399, 0.4844, 1.3582, 1.3271, 1.0389, 1.0715, 1.0483, 1.3816, 1.4993,
@@ -5234,9 +5215,18 @@ export const pay = {
         ),
       },
     ),
+    listOecdHealthRemun.of({ doctors: 1.7951, nurses: 1.0378 }, 2024, {
+      at: words(
+        'median over ',
+        {
+          doctors: '3 measured countries (Upper-middle income) of pay of doctors',
+          nurses: '37 measured countries (all income levels) of pay of nurses',
+        },
+        " divided by pay of the health professionals group x this country's health professionals pay",
+      ),
+    }),
   ),
   MOZ: joined(
-    listOecdHealthRemun.of({ doctors: 6.0236, nurses: 2.91 }, 2024),
     listTeamLabourGroups.of(
       row(columns5)([
         1.1578, 1.1273, 0.7692, 0.8471, 1.8607, 1.8181, 1.4232, 1.468, 1.5726, 1.7065, 1.2495,
@@ -5266,9 +5256,9 @@ export const pay = {
         ),
       },
     ),
+    listOecdHealthRemun.of({ doctors: 6.0236, nurses: 2.91 }, 2024),
   ),
   MRT: joined(
-    listOecdHealthRemun.of({ doctors: 3.3245, nurses: 1.6061 }, 2024),
     listTeamLabourGroups.of(
       row(columns2)([
         0.7661, 0.746, 0.509, 0.5605, 1.2372, 1.2089, 0.9463, 0.9761, 0.9549, 1.1532, 1.2514,
@@ -5297,18 +5287,9 @@ export const pay = {
         ),
       },
     ),
+    listOecdHealthRemun.of({ doctors: 3.3245, nurses: 1.6061 }, 2024),
   ),
   MUS: joined(
-    listOecdHealthRemun.of({ doctors: 2.4243, nurses: 1.4016 }, 2024, {
-      at: words(
-        'median over ',
-        {
-          doctors: '3 measured countries (Upper-middle income) of pay of doctors',
-          nurses: '37 measured countries (all income levels) of pay of nurses',
-        },
-        " divided by pay of the health professionals group x this country's health professionals pay",
-      ),
-    }),
     listTeamLabourGroups.of(
       row(columns3)([
         0.6314, 0.6148, 0.462, 0.8583, 0.8387, 0.6565, 0.6772, 0.6625, 0.8232, 0.8933, 0.6541,
@@ -5338,9 +5319,18 @@ export const pay = {
         ),
       },
     ),
+    listOecdHealthRemun.of({ doctors: 2.4243, nurses: 1.4016 }, 2024, {
+      at: words(
+        'median over ',
+        {
+          doctors: '3 measured countries (Upper-middle income) of pay of doctors',
+          nurses: '37 measured countries (all income levels) of pay of nurses',
+        },
+        " divided by pay of the health professionals group x this country's health professionals pay",
+      ),
+    }),
   ),
   MWI: joined(
-    listOecdHealthRemun.of({ doctors: 3.4638, nurses: 1.6734 }, 2024),
     listTeamLabourGroups.of(
       row(columns2)([
         0.5757, 0.5606, 0.3825, 0.4212, 1.3584, 1.3273, 1.039, 1.0717, 1.0484, 1.0256, 1.1129,
@@ -5370,18 +5360,9 @@ export const pay = {
         ),
       },
     ),
+    listOecdHealthRemun.of({ doctors: 3.4638, nurses: 1.6734 }, 2024),
   ),
   MYS: joined(
-    listOecdHealthRemun.of({ doctors: 2.7873, nurses: 1.6114 }, 2024, {
-      at: words(
-        'median over ',
-        {
-          doctors: '3 measured countries (Upper-middle income) of pay of doctors',
-          nurses: '37 measured countries (all income levels) of pay of nurses',
-        },
-        " divided by pay of the health professionals group x this country's health professionals pay",
-      ),
-    }),
     listTeamLabourGroups.of(
       row(columns2)([
         0.6502, 0.633, 0.432, 0.4757, 0.822, 0.8032, 0.6287, 0.6485, 0.6344, 0.866, 0.9397, 0.6881,
@@ -5411,9 +5392,18 @@ export const pay = {
         ),
       },
     ),
+    listOecdHealthRemun.of({ doctors: 2.7873, nurses: 1.6114 }, 2024, {
+      at: words(
+        'median over ',
+        {
+          doctors: '3 measured countries (Upper-middle income) of pay of doctors',
+          nurses: '37 measured countries (all income levels) of pay of nurses',
+        },
+        " divided by pay of the health professionals group x this country's health professionals pay",
+      ),
+    }),
   ),
   NAM: joined(
-    listOecdHealthRemun.of({ doctors: 2.7783, nurses: 1.3422 }, 2024),
     listTeamLabourGroups.of(
       row(columns2)([
         0.6403, 0.6234, 0.4254, 0.4685, 1.034, 1.0103, 0.7909, 0.8157, 0.798, 0.9637, 1.0458,
@@ -5442,18 +5432,9 @@ export const pay = {
         ),
       },
     ),
+    listOecdHealthRemun.of({ doctors: 2.7783, nurses: 1.3422 }, 2024),
   ),
   NCL: joined(
-    listOecdHealthRemun.of({ doctors: 2.6661, nurses: 1.2627 }, 2024, {
-      at: words(
-        'median over ',
-        {
-          doctors: '31 measured countries (High income) of pay of doctors',
-          nurses: '35 measured countries (High income) of pay of nurses',
-        },
-        " divided by pay of the health professionals group x this country's health professionals pay",
-      ),
-    }),
     listTeamLabourGroups.of(
       row(columns3)([
         0.4185, 0.4075, 0.3062, 0.5807, 0.5674, 0.4441, 0.4581, 0.4482, 0.522, 0.5664, 0.4147,
@@ -5482,9 +5463,18 @@ export const pay = {
         ),
       },
     ),
+    listOecdHealthRemun.of({ doctors: 2.6661, nurses: 1.2627 }, 2024, {
+      at: words(
+        'median over ',
+        {
+          doctors: '31 measured countries (High income) of pay of doctors',
+          nurses: '35 measured countries (High income) of pay of nurses',
+        },
+        " divided by pay of the health professionals group x this country's health professionals pay",
+      ),
+    }),
   ),
   NER: joined(
-    listOecdHealthRemun.of({ doctors: 7.2197, nurses: 3.4879 }, 2024),
     listTeamLabourGroups.of(
       row(columns22)([
         0.7573, 0.7373, 0.5031, 0.5541, 2.1034, 2.0552, 1.6088, 1.6594, 1.6234, 1.3883, 1.5066,
@@ -5514,9 +5504,9 @@ export const pay = {
         ),
       },
     ),
+    listOecdHealthRemun.of({ doctors: 7.2197, nurses: 3.4879 }, 2024),
   ),
   NGA: joined(
-    listOecdHealthRemun.of({ doctors: 2.6743, nurses: 1.292 }, 2024),
     listTeamLabourGroups.of(
       row(columns2)([
         0.9348, 0.9102, 0.6211, 0.684, 1.4552, 1.4219, 1.1131, 1.1481, 1.1231, 1.4618, 1.5863,
@@ -5546,9 +5536,9 @@ export const pay = {
         ),
       },
     ),
+    listOecdHealthRemun.of({ doctors: 2.6743, nurses: 1.292 }, 2024),
   ),
   NIC: joined(
-    listOecdHealthRemun.of({ doctors: 3.1477, nurses: 1.5207 }, 2024),
     listTeamLabourGroups.of(
       row(columns2)([
         0.8371, 0.815, 0.5561, 0.6124, 1.2417, 1.2133, 0.9498, 0.9797, 0.9584, 1.1908, 1.2922,
@@ -5577,6 +5567,7 @@ export const pay = {
         ),
       },
     ),
+    listOecdHealthRemun.of({ doctors: 3.1477, nurses: 1.5207 }, 2024),
   ),
   NLD: listTeamLabourGroups.of(
     row(columns3)([
@@ -5630,7 +5621,6 @@ export const pay = {
     },
   ),
   NPL: joined(
-    listOecdHealthRemun.of({ doctors: 2.6677, nurses: 1.2888 }, 2024),
     listTeamLabourGroups.of(
       row(columns2)([
         0.9365, 0.9118, 0.6222, 0.6852, 1.3375, 1.3069, 1.0231, 1.0552, 1.0323, 1.1817, 1.2824,
@@ -5660,6 +5650,7 @@ export const pay = {
         ),
       },
     ),
+    listOecdHealthRemun.of({ doctors: 2.6677, nurses: 1.2888 }, 2024),
   ),
   NZL: listTeamLabourGroups.of(
     row(columns3)([
@@ -5688,16 +5679,6 @@ export const pay = {
     },
   ),
   OMN: joined(
-    listOecdHealthRemun.of({ doctors: 2.5741, nurses: 1.2191 }, 2024, {
-      at: words(
-        'median over ',
-        {
-          doctors: '31 measured countries (High income) of pay of doctors',
-          nurses: '35 measured countries (High income) of pay of nurses',
-        },
-        " divided by pay of the health professionals group x this country's health professionals pay",
-      ),
-    }),
     listTeamLabourGroups.of(
       row(columns3)([
         0.807, 0.7857, 0.5904, 1.0634, 1.0391, 0.8134, 0.8389, 0.8207, 0.978, 1.0613, 0.7771,
@@ -5726,9 +5707,18 @@ export const pay = {
         ),
       },
     ),
+    listOecdHealthRemun.of({ doctors: 2.5741, nurses: 1.2191 }, 2024, {
+      at: words(
+        'median over ',
+        {
+          doctors: '31 measured countries (High income) of pay of doctors',
+          nurses: '35 measured countries (High income) of pay of nurses',
+        },
+        " divided by pay of the health professionals group x this country's health professionals pay",
+      ),
+    }),
   ),
   PAK: joined(
-    listOecdHealthRemun.of({ doctors: 2.8156, nurses: 1.3602 }, 2024),
     listTeamLabourGroups.of(
       row(columns2)([
         0.9867, 0.9607, 0.6556, 0.7219, 1.1825, 1.1554, 0.9045, 0.9329, 0.9127, 1.1927, 1.2943,
@@ -5757,18 +5747,9 @@ export const pay = {
         ),
       },
     ),
+    listOecdHealthRemun.of({ doctors: 2.8156, nurses: 1.3602 }, 2024),
   ),
   PAN: joined(
-    listOecdHealthRemun.of({ doctors: 3.024, nurses: 1.4322 }, 2024, {
-      at: words(
-        'median over ',
-        {
-          doctors: '31 measured countries (High income) of pay of doctors',
-          nurses: '35 measured countries (High income) of pay of nurses',
-        },
-        " divided by pay of the health professionals group x this country's health professionals pay",
-      ),
-    }),
     listTeamLabourGroups.of(
       row(columns2)([
         0.8259, 0.8042, 0.5487, 0.6043, 0.972, 0.9497, 0.7434, 0.7668, 0.7502, 0.9691, 1.0516, 0.77,
@@ -5797,18 +5778,18 @@ export const pay = {
         ),
       },
     ),
-  ),
-  PER: joined(
-    listOecdHealthRemun.of({ doctors: 2.8157, nurses: 1.6278 }, 2024, {
+    listOecdHealthRemun.of({ doctors: 3.024, nurses: 1.4322 }, 2024, {
       at: words(
         'median over ',
         {
-          doctors: '3 measured countries (Upper-middle income) of pay of doctors',
-          nurses: '37 measured countries (all income levels) of pay of nurses',
+          doctors: '31 measured countries (High income) of pay of doctors',
+          nurses: '35 measured countries (High income) of pay of nurses',
         },
         " divided by pay of the health professionals group x this country's health professionals pay",
       ),
     }),
+  ),
+  PER: joined(
     listTeamLabourGroups.of(
       row(columns3)([
         1.1789, 1.1479, 0.8626, 0.9887, 0.9661, 0.7563, 0.78, 0.7631, 1.104, 1.198, 0.8771, 0.7151,
@@ -5837,9 +5818,7 @@ export const pay = {
         ),
       },
     ),
-  ),
-  PHL: joined(
-    listOecdHealthRemun.of({ doctors: 2.9473, nurses: 1.7039 }, 2024, {
+    listOecdHealthRemun.of({ doctors: 2.8157, nurses: 1.6278 }, 2024, {
       at: words(
         'median over ',
         {
@@ -5849,6 +5828,8 @@ export const pay = {
         " divided by pay of the health professionals group x this country's health professionals pay",
       ),
     }),
+  ),
+  PHL: joined(
     listTeamLabourGroups.of(
       row(columns2)([
         0.7801, 0.7595, 0.5183, 0.5707, 1.1183, 1.0927, 0.8554, 0.8822, 0.8631, 1.1026, 1.1965,
@@ -5877,9 +5858,18 @@ export const pay = {
         ),
       },
     ),
+    listOecdHealthRemun.of({ doctors: 2.9473, nurses: 1.7039 }, 2024, {
+      at: words(
+        'median over ',
+        {
+          doctors: '3 measured countries (Upper-middle income) of pay of doctors',
+          nurses: '37 measured countries (all income levels) of pay of nurses',
+        },
+        " divided by pay of the health professionals group x this country's health professionals pay",
+      ),
+    }),
   ),
   PNG: joined(
-    listOecdHealthRemun.of({ doctors: 3.023, nurses: 1.4604 }, 2024),
     listTeamLabourGroups.of(
       row(columns23)([
         1.0645, 1.0364, 0.7072, 0.7788, 1.175, 1.1481, 0.8987, 0.927, 1.0861, 1.1786, 0.8629,
@@ -5907,6 +5897,7 @@ export const pay = {
         ),
       },
     ),
+    listOecdHealthRemun.of({ doctors: 3.023, nurses: 1.4604 }, 2024),
   ),
   POL: listTeamLabourGroups.of(
     row(columns2)([
@@ -5934,16 +5925,6 @@ export const pay = {
     },
   ),
   PRI: joined(
-    listOecdHealthRemun.of({ doctors: 2.682, nurses: 1.2702 }, 2024, {
-      at: words(
-        'median over ',
-        {
-          doctors: '31 measured countries (High income) of pay of doctors',
-          nurses: '35 measured countries (High income) of pay of nurses',
-        },
-        " divided by pay of the health professionals group x this country's health professionals pay",
-      ),
-    }),
     listTeamLabourGroups.of(
       row(columns2)([
         0.4892, 0.4763, 0.325, 0.3579, 0.8263, 0.8074, 0.632, 0.6519, 0.6377, 0.9056, 0.9827,
@@ -5973,6 +5954,16 @@ export const pay = {
         ),
       },
     ),
+    listOecdHealthRemun.of({ doctors: 2.682, nurses: 1.2702 }, 2024, {
+      at: words(
+        'median over ',
+        {
+          doctors: '31 measured countries (High income) of pay of doctors',
+          nurses: '35 measured countries (High income) of pay of nurses',
+        },
+        " divided by pay of the health professionals group x this country's health professionals pay",
+      ),
+    }),
   ),
   PRT: listTeamLabourGroups.of(
     row(columns3)([
@@ -6000,16 +5991,6 @@ export const pay = {
     },
   ),
   PRY: joined(
-    listOecdHealthRemun.of({ doctors: 2.4908, nurses: 1.44 }, 2024, {
-      at: words(
-        'median over ',
-        {
-          doctors: '3 measured countries (Upper-middle income) of pay of doctors',
-          nurses: '37 measured countries (all income levels) of pay of nurses',
-        },
-        " divided by pay of the health professionals group x this country's health professionals pay",
-      ),
-    }),
     listTeamLabourGroups.of(
       row(columns2)([
         0.8607, 0.838, 0.5718, 0.6297, 1.0999, 1.0747, 0.8413, 0.8677, 0.8489, 1.0456, 1.1346,
@@ -6038,9 +6019,18 @@ export const pay = {
         ),
       },
     ),
+    listOecdHealthRemun.of({ doctors: 2.4908, nurses: 1.44 }, 2024, {
+      at: words(
+        'median over ',
+        {
+          doctors: '3 measured countries (Upper-middle income) of pay of doctors',
+          nurses: '37 measured countries (all income levels) of pay of nurses',
+        },
+        " divided by pay of the health professionals group x this country's health professionals pay",
+      ),
+    }),
   ),
   PSE: joined(
-    listOecdHealthRemun.of({ doctors: 1.8572, nurses: 0.8972 }, 2024),
     listTeamLabourGroups.of(
       row(columns8)([
         0.8423, 0.5596, 0.6163, 1.4334, 1.4005, 1.0964, 1.1308, 1.1063, 1.3114, 1.423, 1.0419,
@@ -6069,18 +6059,9 @@ export const pay = {
         ),
       },
     ),
+    listOecdHealthRemun.of({ doctors: 1.8572, nurses: 0.8972 }, 2024),
   ),
   PYF: joined(
-    listOecdHealthRemun.of({ doctors: 2.9244, nurses: 1.385 }, 2024, {
-      at: words(
-        'median over ',
-        {
-          doctors: '31 measured countries (High income) of pay of doctors',
-          nurses: '35 measured countries (High income) of pay of nurses',
-        },
-        " divided by pay of the health professionals group x this country's health professionals pay",
-      ),
-    }),
     listTeamLabourGroups.of(
       row(columns3)([
         0.459, 0.4469, 0.3359, 0.6369, 0.6223, 0.4872, 0.5025, 0.4916, 0.5726, 0.6213, 0.4549,
@@ -6109,9 +6090,7 @@ export const pay = {
         ),
       },
     ),
-  ),
-  QAT: joined(
-    listOecdHealthRemun.of({ doctors: 3.7256, nurses: 1.7645 }, 2024, {
+    listOecdHealthRemun.of({ doctors: 2.9244, nurses: 1.385 }, 2024, {
       at: words(
         'median over ',
         {
@@ -6121,6 +6100,8 @@ export const pay = {
         " divided by pay of the health professionals group x this country's health professionals pay",
       ),
     }),
+  ),
+  QAT: joined(
     listTeamLabourGroups.of(
       row(columns3)([
         0.3469, 0.3378, 0.2538, 0.4096, 0.4003, 0.3133, 0.3232, 0.3162, 0.4031, 0.4374, 0.3203,
@@ -6150,9 +6131,7 @@ export const pay = {
         ),
       },
     ),
-  ),
-  ROU: joined(
-    listOecdHealthRemun.of({ doctors: 2.3841, nurses: 1.1291 }, 2024, {
+    listOecdHealthRemun.of({ doctors: 3.7256, nurses: 1.7645 }, 2024, {
       at: words(
         'median over ',
         {
@@ -6162,6 +6141,8 @@ export const pay = {
         " divided by pay of the health professionals group x this country's health professionals pay",
       ),
     }),
+  ),
+  ROU: joined(
     listTeamLabourGroups.of(
       row(columns3)([
         0.9138, 0.8897, 0.6686, 1.1029, 1.0776, 0.8436, 0.8701, 0.8512, 1.0861, 1.1786, 0.8629,
@@ -6190,9 +6171,7 @@ export const pay = {
         ),
       },
     ),
-  ),
-  RUS: joined(
-    listOecdHealthRemun.of({ doctors: 2.3028, nurses: 1.0906 }, 2024, {
+    listOecdHealthRemun.of({ doctors: 2.3841, nurses: 1.1291 }, 2024, {
       at: words(
         'median over ',
         {
@@ -6202,6 +6181,8 @@ export const pay = {
         " divided by pay of the health professionals group x this country's health professionals pay",
       ),
     }),
+  ),
+  RUS: joined(
     listTeamLabourGroups.of(
       row(columns2)([
         0.8129, 0.7915, 0.5401, 0.5948, 1.0918, 1.0668, 0.8351, 0.8614, 0.8427, 1.0513, 1.1409,
@@ -6231,9 +6212,18 @@ export const pay = {
         ),
       },
     ),
+    listOecdHealthRemun.of({ doctors: 2.3028, nurses: 1.0906 }, 2024, {
+      at: words(
+        'median over ',
+        {
+          doctors: '31 measured countries (High income) of pay of doctors',
+          nurses: '35 measured countries (High income) of pay of nurses',
+        },
+        " divided by pay of the health professionals group x this country's health professionals pay",
+      ),
+    }),
   ),
   RWA: joined(
-    listOecdHealthRemun.of({ doctors: 5.517, nurses: 2.6653 }, 2024),
     listTeamLabourGroups.of(
       row(columns5)([
         0.825, 0.8033, 0.5481, 0.6036, 2.3931, 2.3383, 1.8304, 1.888, 1.5006, 1.6284, 1.1923,
@@ -6263,18 +6253,9 @@ export const pay = {
         ),
       },
     ),
+    listOecdHealthRemun.of({ doctors: 5.517, nurses: 2.6653 }, 2024),
   ),
   SAU: joined(
-    listOecdHealthRemun.of({ doctors: 3.0033, nurses: 1.4224 }, 2024, {
-      at: words(
-        'median over ',
-        {
-          doctors: '31 measured countries (High income) of pay of doctors',
-          nurses: '35 measured countries (High income) of pay of nurses',
-        },
-        " divided by pay of the health professionals group x this country's health professionals pay",
-      ),
-    }),
     listTeamLabourGroups.of(
       row(columns3)([
         0.3268, 0.3182, 0.2391, 0.4931, 0.4818, 0.3772, 0.389, 0.3806, 0.4844, 0.5257, 0.3849,
@@ -6304,9 +6285,18 @@ export const pay = {
         ),
       },
     ),
+    listOecdHealthRemun.of({ doctors: 3.0033, nurses: 1.4224 }, 2024, {
+      at: words(
+        'median over ',
+        {
+          doctors: '31 measured countries (High income) of pay of doctors',
+          nurses: '35 measured countries (High income) of pay of nurses',
+        },
+        " divided by pay of the health professionals group x this country's health professionals pay",
+      ),
+    }),
   ),
   SDN: joined(
-    listOecdHealthRemun.of({ doctors: 2.0952, nurses: 1.0122 }, 2024),
     listTeamLabourGroups.of(
       row(columns2)([
         0.8451, 0.8228, 0.5614, 0.6183, 1.0648, 1.0405, 0.8145, 0.8401, 0.8219, 1.5043, 1.6324,
@@ -6336,9 +6326,9 @@ export const pay = {
         ),
       },
     ),
+    listOecdHealthRemun.of({ doctors: 2.0952, nurses: 1.0122 }, 2024),
   ),
   SEN: joined(
-    listOecdHealthRemun.of({ doctors: 3.9028, nurses: 1.8855 }, 2024),
     listTeamLabourGroups.of(
       row(columns2)([
         0.6965, 0.6781, 0.4627, 0.5096, 1.0406, 1.0168, 0.7959, 0.8209, 0.8031, 1.0312, 1.119,
@@ -6367,18 +6357,9 @@ export const pay = {
         ),
       },
     ),
+    listOecdHealthRemun.of({ doctors: 3.9028, nurses: 1.8855 }, 2024),
   ),
   SGP: joined(
-    listOecdHealthRemun.of({ doctors: 2.0624, nurses: 0.9768 }, 2024, {
-      at: words(
-        'median over ',
-        {
-          doctors: '31 measured countries (High income) of pay of doctors',
-          nurses: '35 measured countries (High income) of pay of nurses',
-        },
-        " divided by pay of the health professionals group x this country's health professionals pay",
-      ),
-    }),
     listTeamLabourGroups.of(
       row(columns24)([
         0.3373, 0.2468, 0.5693, 0.5563, 0.4355, 0.4492, 0.4394, 0.5022, 0.545, 0.399, 0.3253, 0.35,
@@ -6407,9 +6388,18 @@ export const pay = {
         ),
       },
     ),
+    listOecdHealthRemun.of({ doctors: 2.0624, nurses: 0.9768 }, 2024, {
+      at: words(
+        'median over ',
+        {
+          doctors: '31 measured countries (High income) of pay of doctors',
+          nurses: '35 measured countries (High income) of pay of nurses',
+        },
+        " divided by pay of the health professionals group x this country's health professionals pay",
+      ),
+    }),
   ),
   SLB: joined(
-    listOecdHealthRemun.of({ doctors: 2.9845, nurses: 1.4418 }, 2024),
     listTeamLabourGroups.of(
       row(columns2)([
         0.975, 0.9493, 0.6478, 0.7133, 1.1853, 1.1581, 0.9066, 0.9351, 0.9148, 1.1677, 1.2671,
@@ -6438,9 +6428,9 @@ export const pay = {
         ),
       },
     ),
+    listOecdHealthRemun.of({ doctors: 2.9845, nurses: 1.4418 }, 2024),
   ),
   SLE: joined(
-    listOecdHealthRemun.of({ doctors: 2.3901, nurses: 1.1547 }, 2024),
     listTeamLabourGroups.of(
       row(columns5)([
         1.0605, 1.0325, 0.7046, 0.7759, 1.757, 1.7168, 1.3439, 1.3862, 1.5687, 1.7023, 1.2464,
@@ -6470,18 +6460,9 @@ export const pay = {
         ),
       },
     ),
+    listOecdHealthRemun.of({ doctors: 2.3901, nurses: 1.1547 }, 2024),
   ),
   SLV: joined(
-    listOecdHealthRemun.of({ doctors: 2.5565, nurses: 1.478 }, 2024, {
-      at: words(
-        'median over ',
-        {
-          doctors: '3 measured countries (Upper-middle income) of pay of doctors',
-          nurses: '37 measured countries (all income levels) of pay of nurses',
-        },
-        " divided by pay of the health professionals group x this country's health professionals pay",
-      ),
-    }),
     listTeamLabourGroups.of(
       row(columns2)([
         0.9019, 0.8782, 0.5992, 0.6599, 1.1337, 1.1078, 0.8672, 0.8944, 0.875, 1.0814, 1.1735,
@@ -6510,9 +6491,18 @@ export const pay = {
         ),
       },
     ),
+    listOecdHealthRemun.of({ doctors: 2.5565, nurses: 1.478 }, 2024, {
+      at: words(
+        'median over ',
+        {
+          doctors: '3 measured countries (Upper-middle income) of pay of doctors',
+          nurses: '37 measured countries (all income levels) of pay of nurses',
+        },
+        " divided by pay of the health professionals group x this country's health professionals pay",
+      ),
+    }),
   ),
   SOM: joined(
-    listOecdHealthRemun.of({ doctors: 2.3404, nurses: 1.1307 }, 2024),
     listTeamLabourGroups.of(
       row(columns25)([
         0.6054, 0.5894, 0.4022, 0.4429, 0.9797, 0.9573, 0.7494, 0.7729, 0.7562, 1.0134, 1.0997,
@@ -6541,18 +6531,9 @@ export const pay = {
         ),
       },
     ),
+    listOecdHealthRemun.of({ doctors: 2.3404, nurses: 1.1307 }, 2024),
   ),
   SRB: joined(
-    listOecdHealthRemun.of({ doctors: 2.2541, nurses: 1.3032 }, 2024, {
-      at: words(
-        'median over ',
-        {
-          doctors: '3 measured countries (Upper-middle income) of pay of doctors',
-          nurses: '37 measured countries (all income levels) of pay of nurses',
-        },
-        " divided by pay of the health professionals group x this country's health professionals pay",
-      ),
-    }),
     listTeamLabourGroups.of(
       row(columns2)([
         0.7453, 0.7256, 0.4952, 0.5453, 1.1513, 1.125, 0.8806, 0.9083, 0.8886, 1.0684, 1.1594,
@@ -6581,9 +6562,18 @@ export const pay = {
         ),
       },
     ),
+    listOecdHealthRemun.of({ doctors: 2.2541, nurses: 1.3032 }, 2024, {
+      at: words(
+        'median over ',
+        {
+          doctors: '3 measured countries (Upper-middle income) of pay of doctors',
+          nurses: '37 measured countries (all income levels) of pay of nurses',
+        },
+        " divided by pay of the health professionals group x this country's health professionals pay",
+      ),
+    }),
   ),
   STP: joined(
-    listOecdHealthRemun.of({ doctors: 3.9951, nurses: 1.93 }, 2024),
     listTeamLabourGroups.of(
       row(columns26)([
         0.7693, 0.749, 0.5111, 0.5628, 1.2116, 1.1838, 0.9267, 0.9558, 1.0875, 1.1802, 0.8641,
@@ -6612,18 +6602,9 @@ export const pay = {
         ),
       },
     ),
+    listOecdHealthRemun.of({ doctors: 3.9951, nurses: 1.93 }, 2024),
   ),
   SUR: joined(
-    listOecdHealthRemun.of({ doctors: 2.428, nurses: 1.4037 }, 2024, {
-      at: words(
-        'median over ',
-        {
-          doctors: '3 measured countries (Upper-middle income) of pay of doctors',
-          nurses: '37 measured countries (all income levels) of pay of nurses',
-        },
-        " divided by pay of the health professionals group x this country's health professionals pay",
-      ),
-    }),
     listTeamLabourGroups.of(
       row(columns2)([
         0.6186, 0.6023, 0.411, 0.4526, 1.215, 1.1872, 0.9294, 0.9586, 0.9378, 1.0426, 1.1314,
@@ -6653,6 +6634,16 @@ export const pay = {
         ),
       },
     ),
+    listOecdHealthRemun.of({ doctors: 2.428, nurses: 1.4037 }, 2024, {
+      at: words(
+        'median over ',
+        {
+          doctors: '3 measured countries (Upper-middle income) of pay of doctors',
+          nurses: '37 measured countries (all income levels) of pay of nurses',
+        },
+        " divided by pay of the health professionals group x this country's health professionals pay",
+      ),
+    }),
   ),
   SVK: listTeamLabourGroups.of(
     row(columns2)([
@@ -6730,7 +6721,6 @@ export const pay = {
     },
   ),
   SWZ: joined(
-    listOecdHealthRemun.of({ doctors: 3.2297, nurses: 1.5603 }, 2024),
     listTeamLabourGroups.of(
       row(columns27)([
         0.7385, 0.5403, 1.3207, 1.2905, 1.0102, 1.042, 1.2042, 1.3068, 0.9568, 0.7801, 0.8392,
@@ -6757,9 +6747,9 @@ export const pay = {
         ),
       },
     ),
+    listOecdHealthRemun.of({ doctors: 3.2297, nurses: 1.5603 }, 2024),
   ),
   TCD: joined(
-    listOecdHealthRemun.of({ doctors: 6.669, nurses: 3.2218 }, 2024),
     listTeamLabourGroups.of(
       row(columns2)([
         0.7135, 0.6947, 0.474, 0.522, 1.8086, 1.7672, 1.3834, 1.4268, 1.3959, 1.6898, 1.8338,
@@ -6789,9 +6779,9 @@ export const pay = {
         ),
       },
     ),
+    listOecdHealthRemun.of({ doctors: 6.669, nurses: 3.2218 }, 2024),
   ),
   TGO: joined(
-    listOecdHealthRemun.of({ doctors: 5.13, nurses: 2.4783 }, 2024),
     listTeamLabourGroups.of(
       row(columns28)([
         0.6599, 0.6425, 0.4384, 0.4828, 1.5405, 1.5053, 1.1783, 1.2154, 1.4545, 1.5784, 1.1557,
@@ -6819,18 +6809,9 @@ export const pay = {
         ),
       },
     ),
+    listOecdHealthRemun.of({ doctors: 5.13, nurses: 2.4783 }, 2024),
   ),
   THA: joined(
-    listOecdHealthRemun.of({ doctors: 3.1529, nurses: 1.8228 }, 2024, {
-      at: words(
-        'median over ',
-        {
-          doctors: '3 measured countries (Upper-middle income) of pay of doctors',
-          nurses: '37 measured countries (all income levels) of pay of nurses',
-        },
-        " divided by pay of the health professionals group x this country's health professionals pay",
-      ),
-    }),
     listTeamLabourGroups.of(
       row(columns2)([
         0.645, 0.628, 0.4285, 0.4719, 1.1926, 1.1653, 0.9122, 0.9409, 0.9205, 1.1022, 1.1961,
@@ -6859,9 +6840,18 @@ export const pay = {
         ),
       },
     ),
+    listOecdHealthRemun.of({ doctors: 3.1529, nurses: 1.8228 }, 2024, {
+      at: words(
+        'median over ',
+        {
+          doctors: '3 measured countries (Upper-middle income) of pay of doctors',
+          nurses: '37 measured countries (all income levels) of pay of nurses',
+        },
+        " divided by pay of the health professionals group x this country's health professionals pay",
+      ),
+    }),
   ),
   TJK: joined(
-    listOecdHealthRemun.of({ doctors: 2.663, nurses: 1.2865 }, 2024),
     listTeamLabourGroups.of(
       row(columns29)([
         0.9411, 0.9163, 0.6253, 0.6886, 1.1359, 1.1099, 0.8688, 0.8961, 0.8767, 1.0929, 1.1859,
@@ -6890,18 +6880,9 @@ export const pay = {
         ),
       },
     ),
+    listOecdHealthRemun.of({ doctors: 2.663, nurses: 1.2865 }, 2024),
   ),
   TKM: joined(
-    listOecdHealthRemun.of({ doctors: 2.0459, nurses: 1.1828 }, 2024, {
-      at: words(
-        'median over ',
-        {
-          doctors: '3 measured countries (Upper-middle income) of pay of doctors',
-          nurses: '37 measured countries (all income levels) of pay of nurses',
-        },
-        " divided by pay of the health professionals group x this country's health professionals pay",
-      ),
-    }),
     listTeamLabourGroups.of(
       row(columns2)([
         0.8253, 0.8036, 0.5483, 0.6038, 1.1379, 1.1118, 0.8703, 0.8977, 0.8782, 1.058, 1.1482,
@@ -6930,9 +6911,18 @@ export const pay = {
         ),
       },
     ),
+    listOecdHealthRemun.of({ doctors: 2.0459, nurses: 1.1828 }, 2024, {
+      at: words(
+        'median over ',
+        {
+          doctors: '3 measured countries (Upper-middle income) of pay of doctors',
+          nurses: '37 measured countries (all income levels) of pay of nurses',
+        },
+        " divided by pay of the health professionals group x this country's health professionals pay",
+      ),
+    }),
   ),
   TLS: joined(
-    listOecdHealthRemun.of({ doctors: 2.6647, nurses: 1.2873 }, 2024),
     listTeamLabourGroups.of(
       row(columns30)([
         1.1682, 1.1374, 0.7761, 0.8547, 1.3594, 1.3283, 1.0398, 1.0725, 1.1563, 1.2548, 0.9187,
@@ -6960,18 +6950,9 @@ export const pay = {
         ),
       },
     ),
+    listOecdHealthRemun.of({ doctors: 2.6647, nurses: 1.2873 }, 2024),
   ),
   TON: joined(
-    listOecdHealthRemun.of({ doctors: 1.6809, nurses: 0.9718 }, 2024, {
-      at: words(
-        'median over ',
-        {
-          doctors: '3 measured countries (Upper-middle income) of pay of doctors',
-          nurses: '37 measured countries (all income levels) of pay of nurses',
-        },
-        " divided by pay of the health professionals group x this country's health professionals pay",
-      ),
-    }),
     listTeamLabourGroups.of(
       row(columns5)([
         1.335, 1.2998, 0.887, 0.9768, 1.1765, 1.1496, 0.8999, 0.9282, 1.2402, 1.3458, 0.9854,
@@ -7001,18 +6982,18 @@ export const pay = {
         ),
       },
     ),
-  ),
-  TTO: joined(
-    listOecdHealthRemun.of({ doctors: 2.6206, nurses: 1.2412 }, 2024, {
+    listOecdHealthRemun.of({ doctors: 1.6809, nurses: 0.9718 }, 2024, {
       at: words(
         'median over ',
         {
-          doctors: '31 measured countries (High income) of pay of doctors',
-          nurses: '35 measured countries (High income) of pay of nurses',
+          doctors: '3 measured countries (Upper-middle income) of pay of doctors',
+          nurses: '37 measured countries (all income levels) of pay of nurses',
         },
         " divided by pay of the health professionals group x this country's health professionals pay",
       ),
     }),
+  ),
+  TTO: joined(
     listTeamLabourGroups.of(
       row(columns2)([
         0.7336, 0.7143, 0.4874, 0.5367, 0.9127, 0.8919, 0.6981, 0.7201, 0.7045, 0.8849, 0.9602,
@@ -7041,9 +7022,18 @@ export const pay = {
         ),
       },
     ),
+    listOecdHealthRemun.of({ doctors: 2.6206, nurses: 1.2412 }, 2024, {
+      at: words(
+        'median over ',
+        {
+          doctors: '31 measured countries (High income) of pay of doctors',
+          nurses: '35 measured countries (High income) of pay of nurses',
+        },
+        " divided by pay of the health professionals group x this country's health professionals pay",
+      ),
+    }),
   ),
   TUN: joined(
-    listOecdHealthRemun.of({ doctors: 3.3985, nurses: 1.6418 }, 2024),
     listTeamLabourGroups.of(
       row(columns3)([
         0.8307, 0.8088, 0.6078, 1.0325, 1.0088, 0.7897, 0.8145, 0.7969, 1.0108, 1.0969, 0.8031,
@@ -7073,6 +7063,7 @@ export const pay = {
         ),
       },
     ),
+    listOecdHealthRemun.of({ doctors: 3.3985, nurses: 1.6418 }, 2024),
   ),
   TUR: listTeamLabourGroups.of(
     row(columns3)([
@@ -7101,16 +7092,6 @@ export const pay = {
     },
   ),
   TWN: joined(
-    listOecdHealthRemun.of({ doctors: 3.0582, nurses: 1.4484 }, 2024, {
-      at: words(
-        'median over ',
-        {
-          doctors: '31 measured countries (High income) of pay of doctors',
-          nurses: '35 measured countries (High income) of pay of nurses',
-        },
-        " divided by pay of the health professionals group x this country's health professionals pay",
-      ),
-    }),
     listTeamLabourGroups.of(
       row(columns3)([
         0.48, 0.4674, 0.3512, 0.666, 0.6508, 0.5095, 0.5255, 0.5141, 0.5987, 0.6497, 0.4757, 0.3879,
@@ -7139,9 +7120,18 @@ export const pay = {
         ),
       },
     ),
+    listOecdHealthRemun.of({ doctors: 3.0582, nurses: 1.4484 }, 2024, {
+      at: words(
+        'median over ',
+        {
+          doctors: '31 measured countries (High income) of pay of doctors',
+          nurses: '35 measured countries (High income) of pay of nurses',
+        },
+        " divided by pay of the health professionals group x this country's health professionals pay",
+      ),
+    }),
   ),
   TZA: joined(
-    listOecdHealthRemun.of({ doctors: 3.9583, nurses: 1.9123 }, 2024),
     listTeamLabourGroups.of(
       row(columns31)([
         0.947, 0.9221, 0.6929, 1.0968, 1.0717, 0.8653, 0.8465, 1.1898, 1.2911, 0.9453, 0.7707,
@@ -7167,9 +7157,9 @@ export const pay = {
         ),
       },
     ),
+    listOecdHealthRemun.of({ doctors: 3.9583, nurses: 1.9123 }, 2024),
   ),
   UGA: joined(
-    listOecdHealthRemun.of({ doctors: 7.8583, nurses: 3.7964 }, 2024),
     listTeamLabourGroups.of(
       row(columns5)([
         0.8128, 0.7914, 0.54, 0.5947, 1.4496, 1.4164, 1.1088, 1.1436, 1.5104, 1.6391, 1.2001,
@@ -7199,18 +7189,9 @@ export const pay = {
         ),
       },
     ),
+    listOecdHealthRemun.of({ doctors: 7.8583, nurses: 3.7964 }, 2024),
   ),
   UKR: joined(
-    listOecdHealthRemun.of({ doctors: 1.9462, nurses: 1.1251 }, 2024, {
-      at: words(
-        'median over ',
-        {
-          doctors: '3 measured countries (Upper-middle income) of pay of doctors',
-          nurses: '37 measured countries (all income levels) of pay of nurses',
-        },
-        " divided by pay of the health professionals group x this country's health professionals pay",
-      ),
-    }),
     listTeamLabourGroups.of(
       row(columns2)([
         0.855, 0.8324, 0.568, 0.6255, 1.237, 1.2087, 0.9462, 0.9759, 0.9548, 1.1387, 1.2356, 0.9047,
@@ -7240,18 +7221,18 @@ export const pay = {
         ),
       },
     ),
-  ),
-  URY: joined(
-    listOecdHealthRemun.of({ doctors: 2.8263, nurses: 1.3385 }, 2024, {
+    listOecdHealthRemun.of({ doctors: 1.9462, nurses: 1.1251 }, 2024, {
       at: words(
         'median over ',
         {
-          doctors: '31 measured countries (High income) of pay of doctors',
-          nurses: '35 measured countries (High income) of pay of nurses',
+          doctors: '3 measured countries (Upper-middle income) of pay of doctors',
+          nurses: '37 measured countries (all income levels) of pay of nurses',
         },
         " divided by pay of the health professionals group x this country's health professionals pay",
       ),
     }),
+  ),
+  URY: joined(
     listTeamLabourGroups.of(
       row(columns2)([
         0.8933, 0.8698, 0.5935, 0.6536, 1.129, 1.1031, 0.8635, 0.8907, 0.8714, 1.0153, 1.1018,
@@ -7281,9 +7262,27 @@ export const pay = {
         ),
       },
     ),
+    listOecdHealthRemun.of({ doctors: 2.8263, nurses: 1.3385 }, 2024, {
+      at: words(
+        'median over ',
+        {
+          doctors: '31 measured countries (High income) of pay of doctors',
+          nurses: '35 measured countries (High income) of pay of nurses',
+        },
+        " divided by pay of the health professionals group x this country's health professionals pay",
+      ),
+    }),
+  ),
+  USA: estimated(
+    ratio({ armed: 1.1604 }),
+    method.oewsArmed,
+    from.blsOews2025.at(
+      'OEWS national_M2025_dl.xlsx A_MEAN, TOT_EMP of detailed occupations (SOC 2018) mapped to ISCO-08 through the BLS crosswalks',
+      2025,
+      'Not the pay of soldiers: the survey leaves out the military. This is the pay of civilian engineering technicians, whom the official crosswalk also ties to the armed forces, and it stands in for them. Mean yearly pay 80960 US dollars of 12 thousand jobs, divided by the mean of all occupations (69770).',
+    ),
   ),
   UZB: joined(
-    listOecdHealthRemun.of({ doctors: 2.9568, nurses: 1.4284 }, 2024),
     listTeamLabourGroups.of(
       row(columns2)([
         0.7918, 0.771, 0.5261, 0.5793, 1.3425, 1.3118, 1.0268, 1.0591, 1.0361, 1.1881, 1.2892,
@@ -7313,18 +7312,9 @@ export const pay = {
         ),
       },
     ),
+    listOecdHealthRemun.of({ doctors: 2.9568, nurses: 1.4284 }, 2024),
   ),
   VCT: joined(
-    listOecdHealthRemun.of({ doctors: 2.377, nurses: 1.3742 }, 2024, {
-      at: words(
-        'median over ',
-        {
-          doctors: '3 measured countries (Upper-middle income) of pay of doctors',
-          nurses: '37 measured countries (all income levels) of pay of nurses',
-        },
-        " divided by pay of the health professionals group x this country's health professionals pay",
-      ),
-    }),
     listTeamLabourGroups.of(
       row(columns2)([
         0.7104, 0.6917, 0.472, 0.5198, 0.9553, 0.9334, 0.7307, 0.7536, 0.7373, 0.9486, 1.0293,
@@ -7353,9 +7343,18 @@ export const pay = {
         ),
       },
     ),
+    listOecdHealthRemun.of({ doctors: 2.377, nurses: 1.3742 }, 2024, {
+      at: words(
+        'median over ',
+        {
+          doctors: '3 measured countries (Upper-middle income) of pay of doctors',
+          nurses: '37 measured countries (all income levels) of pay of nurses',
+        },
+        " divided by pay of the health professionals group x this country's health professionals pay",
+      ),
+    }),
   ),
   VEN: joined(
-    listOecdHealthRemun.of({ doctors: 2.9517, nurses: 1.426 }, 2024),
     listTeamLabourGroups.of(
       row(columns2)([
         0.7849, 0.7643, 0.5215, 0.5743, 1.1644, 1.1378, 0.8907, 0.9187, 0.8987, 1.1166, 1.2117,
@@ -7384,18 +7383,9 @@ export const pay = {
         ),
       },
     ),
+    listOecdHealthRemun.of({ doctors: 2.9517, nurses: 1.426 }, 2024),
   ),
   VNM: joined(
-    listOecdHealthRemun.of({ doctors: 2.5861, nurses: 1.4951 }, 2024, {
-      at: words(
-        'median over ',
-        {
-          doctors: '3 measured countries (Upper-middle income) of pay of doctors',
-          nurses: '37 measured countries (all income levels) of pay of nurses',
-        },
-        " divided by pay of the health professionals group x this country's health professionals pay",
-      ),
-    }),
     listTeamLabourGroups.of(
       row(columns2)([
         0.982, 0.9561, 0.6524, 0.7185, 1.3376, 1.307, 1.0231, 1.0553, 1.0324, 1.1967, 1.2986,
@@ -7425,9 +7415,18 @@ export const pay = {
         ),
       },
     ),
+    listOecdHealthRemun.of({ doctors: 2.5861, nurses: 1.4951 }, 2024, {
+      at: words(
+        'median over ',
+        {
+          doctors: '3 measured countries (Upper-middle income) of pay of doctors',
+          nurses: '37 measured countries (all income levels) of pay of nurses',
+        },
+        " divided by pay of the health professionals group x this country's health professionals pay",
+      ),
+    }),
   ),
   VUT: joined(
-    listOecdHealthRemun.of({ doctors: 3.0666, nurses: 1.4815 }, 2024),
     listTeamLabourGroups.of(
       row(columns5)([
         1.2105, 1.1786, 0.8042, 0.8857, 1.1689, 1.1421, 0.8941, 0.9222, 1.1861, 1.2871, 0.9424,
@@ -7456,18 +7455,9 @@ export const pay = {
         ),
       },
     ),
+    listOecdHealthRemun.of({ doctors: 3.0666, nurses: 1.4815 }, 2024),
   ),
   WSM: joined(
-    listOecdHealthRemun.of({ doctors: 2.2319, nurses: 1.2904 }, 2024, {
-      at: words(
-        'median over ',
-        {
-          doctors: '3 measured countries (Upper-middle income) of pay of doctors',
-          nurses: '37 measured countries (all income levels) of pay of nurses',
-        },
-        " divided by pay of the health professionals group x this country's health professionals pay",
-      ),
-    }),
     listTeamLabourGroups.of(
       row(columns5)([
         1.2901, 1.2561, 0.8571, 0.9439, 0.8595, 0.8399, 0.6575, 0.6781, 0.9173, 0.9954, 0.7288,
@@ -7497,9 +7487,18 @@ export const pay = {
         ),
       },
     ),
+    listOecdHealthRemun.of({ doctors: 2.2319, nurses: 1.2904 }, 2024, {
+      at: words(
+        'median over ',
+        {
+          doctors: '3 measured countries (Upper-middle income) of pay of doctors',
+          nurses: '37 measured countries (all income levels) of pay of nurses',
+        },
+        " divided by pay of the health professionals group x this country's health professionals pay",
+      ),
+    }),
   ),
   YEM: joined(
-    listOecdHealthRemun.of({ doctors: 3.391, nurses: 1.6382 }, 2024),
     listTeamLabourGroups.of(
       row(columns2)([
         0.8892, 0.8658, 0.5908, 0.6506, 1.2449, 1.2164, 0.9522, 0.9821, 0.9608, 1.1976, 1.2996,
@@ -7528,18 +7527,9 @@ export const pay = {
         ),
       },
     ),
+    listOecdHealthRemun.of({ doctors: 3.391, nurses: 1.6382 }, 2024),
   ),
   ZAF: joined(
-    listOecdHealthRemun.of({ doctors: 3.0094, nurses: 1.7398 }, 2024, {
-      at: words(
-        'median over ',
-        {
-          doctors: '3 measured countries (Upper-middle income) of pay of doctors',
-          nurses: '37 measured countries (all income levels) of pay of nurses',
-        },
-        " divided by pay of the health professionals group x this country's health professionals pay",
-      ),
-    }),
     listTeamLabourGroups.of(
       row(columns2)([
         0.3579, 0.3485, 0.2378, 0.2619, 1.1584, 1.1319, 0.8861, 0.9139, 0.8941, 0.9903, 1.0747,
@@ -7569,9 +7559,18 @@ export const pay = {
         ),
       },
     ),
+    listOecdHealthRemun.of({ doctors: 3.0094, nurses: 1.7398 }, 2024, {
+      at: words(
+        'median over ',
+        {
+          doctors: '3 measured countries (Upper-middle income) of pay of doctors',
+          nurses: '37 measured countries (all income levels) of pay of nurses',
+        },
+        " divided by pay of the health professionals group x this country's health professionals pay",
+      ),
+    }),
   ),
   ZMB: joined(
-    listOecdHealthRemun.of({ doctors: 5.4121, nurses: 2.6146 }, 2024),
     listTeamLabourGroups.of(
       row(columns32)([
         0.8141, 0.7926, 0.5409, 0.5956, 1.7087, 1.6696, 1.307, 1.3481, 1.3188, 1.5386, 1.6696,
@@ -7601,9 +7600,9 @@ export const pay = {
         ),
       },
     ),
+    listOecdHealthRemun.of({ doctors: 5.4121, nurses: 2.6146 }, 2024),
   ),
   ZWE: joined(
-    listOecdHealthRemun.of({ doctors: 5.497, nurses: 2.6556 }, 2024),
     listTeamLabourGroups.of(
       row(columns33)([
         0.6917, 0.4596, 0.5061, 1.8381, 1.7961, 1.406, 1.4502, 1.4187, 1.3546, 1.4699, 1.0763,
@@ -7633,5 +7632,6 @@ export const pay = {
         ),
       },
     ),
+    listOecdHealthRemun.of({ doctors: 5.497, nurses: 2.6556 }, 2024),
   ),
 } satisfies ByCountry;

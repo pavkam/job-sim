@@ -2,13 +2,6 @@ import { check, type Check } from '../../kit/check';
 
 export const theftInsured: readonly Check[] = [
   check(
-    'recalculated',
-    'agrees',
-    'developer-2',
-    '2026-12-29',
-    'Worked out again from the words of the method by someone who did not enter it',
-  ).with(['value', 'off'], { WLD: [0.0000785127, 0], TWN: [0.000084, 0] }),
-  check(
     'range',
     'agrees',
     'reviewer-1',
@@ -25,6 +18,13 @@ export const theftInsured: readonly Check[] = [
     '2026-12-30',
     'the sums read again in the table of the police',
   ).of({ DEU: 'whole' }),
+  check(
+    'recalculated',
+    'agrees',
+    'developer-2',
+    '2026-12-29',
+    'Worked out again from the words of the method by someone who did not enter it',
+  ).with(['value', 'off'], { TWN: [0.000084, 0], WLD: [0.0000785127, 0] }),
   check(
     'range',
     'no_second_source',

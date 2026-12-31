@@ -45,9 +45,6 @@ const europeAndCentralAsiaHighIncome = list.of(0.0177, 2026, {
 });
 
 export const lendersAskForRisk = {
-  USA: list.of(0.0134, 2026, {
-    at: 'Damodaran, Country Default Spreads and Risk Premiums, January 5, 2026, column Adj. Default Spread, row United States, 0.2%, plus 1.1% for a company rated Baa2/BBB',
-  }),
   AFG: list.of(0.0876, 2026, {
     at: 'Median of 19 countries: Low income, 7.6%, plus 1.1% for a company rated Baa2/BBB',
   }),
@@ -492,6 +489,9 @@ export const lendersAskForRisk = {
   }),
   URY: list.of(0.0247, 2026, {
     at: 'Damodaran, Country Default Spreads and Risk Premiums, January 5, 2026, column Adj. Default Spread, row Uruguay, 1.4%, plus 1.1% for a company rated Baa2/BBB',
+  }),
+  USA: list.of(0.0134, 2026, {
+    at: 'Damodaran, Country Default Spreads and Risk Premiums, January 5, 2026, column Adj. Default Spread, row United States, 0.2%, plus 1.1% for a company rated Baa2/BBB',
   }),
   UZB: list.of(0.0417, 2026, {
     at: 'Damodaran, Country Default Spreads and Risk Premiums, January 5, 2026, column Adj. Default Spread, row Uzbekistan, 3.1%, plus 1.1% for a company rated Baa2/BBB',

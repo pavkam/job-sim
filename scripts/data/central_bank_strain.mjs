@@ -6,8 +6,9 @@
 // Writes data/effects/central_bank_strain.csv and data/sources/central_bank_strain.csv. RESUME=1 reuses data/raw/lending.
 // Downloads are parsed, never executed. Needs pdftotext.
 import { execFileSync } from 'node:child_process';
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { mkdirSync } from 'node:fs';
 import { curl } from './lib/download.mjs';
+import { existsSync, readFileSync, save, writeFileSync } from './lib/tables.mjs';
 
 const READ = '2026-12-29';
 const UA = 'Mozilla/5.0 (data research)';
@@ -131,3 +132,4 @@ const SOURCES = [
 writeFileSync('data/effects/central_bank_strain.csv', 'effect_id,cause,outcome,form,default,low,high,unit,lag_months,applies_to,source_ids,locator,confidence,note\n' + effects.map((e) => e.map(q).join(',')).join('\n') + '\n');
 writeFileSync('data/sources/central_bank_strain.csv', 'source_id,title,publisher,url,accessed,licence\n' + SOURCES.map(([id, t, p, u, l]) => [id, t, p, u, READ, l].map(q).join(',')).join('\n') + '\n');
 console.log('spread per point of bad loans', r3(b), 'p5', r3(draws[Math.floor(draws.length * 0.05)]), 'p95', r3(hi), 'n', obs.length);
+await save();

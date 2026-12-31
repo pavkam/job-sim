@@ -33,13 +33,13 @@ export const cuba = countryModel({
     suicides: by.population.suicides.of(13.79, 2021),
     beliefs: by.population.beliefs.of(
       {
-        christian: 0.589,
-        muslim: 0.005,
-        unaffiliated: 0.232,
+        other: 0.181,
         buddhist: 0.005,
+        christian: 0.589,
         hindu: 0.005,
         jewish: 0.005,
-        other: 0.181,
+        muslim: 0.005,
+        unaffiliated: 0.232,
       },
       2020,
       {
@@ -124,7 +124,7 @@ export const cuba = countryModel({
       method.detailPublishedNurses,
       method.detailSplitUs,
     ),
-    pay: estimatedBy(method.healthPayRelation, method.payByOccupationUsSpread),
+    pay: estimatedBy(method.payByOccupationUsSpread, method.healthPayRelation),
     byIsco: by.jobs.byIsco.of(
       {
         '1': 278_466,
@@ -202,16 +202,6 @@ export const cuba = countryModel({
     brings: withRest(
       joined(
         measured(
-          ofGdp({ income: 0.0166483, profit: 0.0750796, social: 0.0328432, property: 0 }),
-          from.oecdTaxes.at(
-            words(
-              'OECD Global Revenue Statistics (DF_RSGLOBAL), sector S13 general government, % of GDP, revenue code ',
-              { income: 'T_1100', profit: 'T_1200', social: 'T_2000', property: 'T_4000' },
-            ),
-            2024,
-          ),
-        ),
-        measured(
           ofGdp({ other: 0.0367609 }),
           from.oecdTaxes.at(
             'OECD Global Revenue Statistics (DF_RSGLOBAL), sector S13 general government, % of GDP, revenue code T_3000 + T_6000 + T_1300',
@@ -219,6 +209,16 @@ export const cuba = countryModel({
             'Payroll taxes, other taxes and income taxes that the country does not split',
           ),
           method.taxTypes,
+        ),
+        measured(
+          ofGdp({ income: 0.0166483, profit: 0.0750796, property: 0, social: 0.0328432 }),
+          from.oecdTaxes.at(
+            words(
+              'OECD Global Revenue Statistics (DF_RSGLOBAL), sector S13 general government, % of GDP, revenue code ',
+              { income: 'T_1100', profit: 'T_1200', property: 'T_4000', social: 'T_2000' },
+            ),
+            2024,
+          ),
         ),
       ),
       estimatedBy(method.taxUnsplit),
@@ -256,23 +256,23 @@ export const cuba = countryModel({
     exportsBilledIn: estimatedBy(method.billedFill),
     importsBilledIn: estimatedBy(method.billedFill),
     soldAtWorldPrice: by.abroad.soldAtWorldPrice.of(
-      { fuel: 0.0108, metals: 0.0528, food: 0.0581 },
+      { food: 0.0581, fuel: 0.0108, metals: 0.0528 },
       2020,
       {
         at: words(
           'World Bank ',
-          { fuel: 'TX.VAL.FUEL.ZS.UN', metals: 'TX.VAL.MMTL.ZS.UN', food: 'TX.VAL.FOOD.ZS.UN' },
+          { food: 'TX.VAL.FOOD.ZS.UN', fuel: 'TX.VAL.FUEL.ZS.UN', metals: 'TX.VAL.MMTL.ZS.UN' },
           ' x TX.VAL.MRCH.CD.WT / NE.EXP.GNFS.CD, mean of 2018, 2019, 2020',
         ),
       },
     ),
     boughtAtWorldPrice: by.abroad.boughtAtWorldPrice.of(
-      { fuel: 0.2326, metals: 0.0117, food: 0.2044 },
+      { food: 0.2044, fuel: 0.2326, metals: 0.0117 },
       2020,
       {
         at: words(
           'World Bank ',
-          { fuel: 'TM.VAL.FUEL.ZS.UN', metals: 'TM.VAL.MMTL.ZS.UN', food: 'TM.VAL.FOOD.ZS.UN' },
+          { food: 'TM.VAL.FOOD.ZS.UN', fuel: 'TM.VAL.FUEL.ZS.UN', metals: 'TM.VAL.MMTL.ZS.UN' },
           ' x TM.VAL.MRCH.CD.WT / NE.IMP.GNFS.CD, mean of 2018, 2019, 2020',
         ),
       },
@@ -304,13 +304,13 @@ export const cuba = countryModel({
   links: {
     sellsTo: table.links.sellsTo.CUB,
     ownsCompaniesIn: joined(
-      by.links.ownsCompaniesIn.imfDip.of({ CHN: 293_200_000, VEN: 240_000_000 }, 2025),
-      by.links.ownsCompaniesIn.imfDip.of({ NZL: 1_770_000_000 }, 2023, {
+      by.links.ownsCompaniesIn.imfDip.of({ other: 235_900_000 }, 2025, {
+        at: 'IMF DIP, reported by partners, INWD_D_NETLA_FALL_ALL, counterpart CUB, sum of 73 small pairs',
+      }),
+      by.links.ownsCompaniesIn.imfDipMeasured.of({ CHN: 293_200_000, VEN: 240_000_000 }, 2025),
+      by.links.ownsCompaniesIn.imfDipMeasured.of({ NZL: 1_770_000_000 }, 2023, {
         at: 'IMF DIP, NZL, reported, INWD_D_NETLA_FALL_ALL, counterpart CUB, 2023',
         note: 'CUB does not report, so this is what NZL reports.',
-      }),
-      by.links.ownsCompaniesIn.imfDipCompaniesOther.of({ other: 235_900_000 }, 2025, {
-        at: 'IMF DIP, reported by partners, INWD_D_NETLA_FALL_ALL, counterpart CUB, sum of 73 small pairs',
       }),
     ),
   },
@@ -403,8 +403,8 @@ export const cuba = countryModel({
     livesAs: by.households.livesAs.of(
       {
         alone: 0.07861,
-        couple: 0.1031,
         couple_children: 0.3677,
+        couple: 0.1031,
         parent_alone: 0.07502,
         wider: 0.3755,
       },
@@ -414,8 +414,8 @@ export const cuba = countryModel({
           'GED_TWAP_HHT_NB, AA:1034, ',
           {
             alone: 'HHT_AGGREGATE_O,',
-            couple: 'HHT_AGGREGATE_C,',
             couple_children: 'HHT_AGGREGATE_K,',
+            couple: 'HHT_AGGREGATE_C,',
             parent_alone: 'HHT_AGGREGATE_L,',
             wider: 'HHT_AGGREGATE_E,',
           },
@@ -425,19 +425,19 @@ export const cuba = countryModel({
     ),
     atWorkByHousehold: by.households.atWorkByHousehold.of(
       {
-        women: {
-          alone: 0.5817,
-          couple: 0.4684,
-          couple_children: 0.4922,
-          parent_alone: 0.6045,
-          wider: 0.5865,
-        },
         men: {
           alone: 0.8256,
-          couple: 0.8659,
           couple_children: 0.8899,
+          couple: 0.8659,
           parent_alone: 0.8132,
           wider: 0.8443,
+        },
+        women: {
+          alone: 0.5817,
+          couple_children: 0.4922,
+          couple: 0.4684,
+          parent_alone: 0.6045,
+          wider: 0.5865,
         },
       },
       2012,
@@ -445,16 +445,16 @@ export const cuba = countryModel({
         at: words(
           'GED_PEPR_SEX_HHT_CHL_RT, AA:1034, ',
           {
-            'women.alone': 'SEX_F, HHT_AGGREGATE_O,',
             'men.alone': 'SEX_M, HHT_AGGREGATE_O,',
-            'women.couple': 'SEX_F, HHT_AGGREGATE_C,',
-            'men.couple': 'SEX_M, HHT_AGGREGATE_C,',
-            'women.couple_children': 'SEX_F, HHT_AGGREGATE_K,',
             'men.couple_children': 'SEX_M, HHT_AGGREGATE_K,',
-            'women.parent_alone': 'SEX_F, HHT_AGGREGATE_L,',
+            'men.couple': 'SEX_M, HHT_AGGREGATE_C,',
             'men.parent_alone': 'SEX_M, HHT_AGGREGATE_L,',
-            'women.wider': 'SEX_F, HHT_AGGREGATE_E,',
             'men.wider': 'SEX_M, HHT_AGGREGATE_E,',
+            'women.alone': 'SEX_F, HHT_AGGREGATE_O,',
+            'women.couple_children': 'SEX_F, HHT_AGGREGATE_K,',
+            'women.couple': 'SEX_F, HHT_AGGREGATE_C,',
+            'women.parent_alone': 'SEX_F, HHT_AGGREGATE_L,',
+            'women.wider': 'SEX_F, HHT_AGGREGATE_E,',
           },
           ' 2012',
         ),

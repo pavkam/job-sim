@@ -3,9 +3,10 @@
 // NGA 2014-2018 (oil price), SAU 2014-2018 (oil price, foreign workers).
 // Run: node scripts/data/labour_crises.mjs (RESUME=1 reuses data/raw/crises/). Writes data/episodes/labour_crises.csv,
 // data/episodes/checks/crises.csv and prints what could not be found.
-import { mkdirSync, writeFileSync, readFileSync, existsSync } from 'node:fs';
+import { mkdirSync } from 'node:fs';
 import { toCsv, parseLine } from './lib/csv.mjs';
 import { curl } from './lib/download.mjs';
+import { existsSync, readFileSync, save, writeFileSync } from './lib/tables.mjs';
 
 const UA = 'Mozilla/5.0 (compatible; open-data-research/1.0)';
 const RAW = 'data/raw/crises';
@@ -191,3 +192,4 @@ writeFileSync('data/episodes/checks/crises.csv', toCsv(CH, checks));
 const n = (r) => checks.filter((c) => c.result === r).length;
 console.log(rows.length + ' records; ' + checks.length + ' checks (range and second source): ' + n('agrees') + ' agree, ' + n('differs_open') + ' differ');
 console.log('Not found:\n' + missing.join('\n'));
+await save();

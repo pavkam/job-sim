@@ -7,10 +7,11 @@
 // Places that hold for others (custody, funds and companies passing money through) are named in the note.
 // Only the holder's assets (accounting entry A) are read; the survey also has the liabilities seen from the partner.
 // RESUME=1 uses the saved downloads. Downloads are parsed, never executed.
-import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
-import { readTable, toCsv } from './lib/csv.mjs';
+import { mkdirSync } from 'node:fs';
+import { toCsv } from './lib/csv.mjs';
 import { slim } from './lib/imf.mjs';
 import { curl } from './lib/download.mjs';
+import { existsSync, readFileSync, readTable, readdirSync, save, writeFileSync } from './lib/tables.mjs';
 
 const RAW = 'data/raw/crossborder';
 const READ = '2026-12-30';
@@ -167,3 +168,4 @@ writeFileSync('data/sources/economy_crossborder.csv', toCsv(['source_id', 'title
   { source_id: 'imf_pip', title: 'Portfolio Investment Positions by Counterpart Economy (formerly CPIS)', publisher: 'International Monetary Fund', url: 'https://api.imf.org/external/sdmx/2.1/data/IMF.STA,PIP/', accessed: READ, licence: 'IMF data terms: free to use with attribution' },
 ]));
 console.log('USA holders', nTic, '| other pairs', nPip, 'from', holders.size, 'holders |', JSON.stringify(cnt));
+await save();

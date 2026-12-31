@@ -1,6 +1,6 @@
 // Source reread: every labour fact against a fresh download of the same ILOSTAT indicator, read by our own parser. Writes data/checks/labour_review_reread.csv
 import { readFileSync } from 'node:fs';
-import { readCsv, writeCsv, parseCsv } from './lib.mjs';
+import { readCsv, save, writeCsv, parseCsv } from './lib.mjs';
 const dir = process.argv[2];
 const load = id => parseCsv(readFileSync(dir + '/' + id + '.csv', 'utf8'));
 const S = {}; // key -> value (as published units)
@@ -104,3 +104,4 @@ writeCsv(
 );
 console.warn(tally);
 console.warn(out.filter(r => r.result !== 'agrees').slice(0, 15));
+await save();

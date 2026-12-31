@@ -11,9 +11,10 @@
 // Writes data/facts/economy_sectors_tiva.csv, data/checks/economy_sectors_tiva.csv, data/sources/economy_sectors_tiva.csv
 // and data/methods/economy_sectors_tiva.csv. RESUME=1 uses the saved downloads. Downloads are parsed, never executed.
 import { execFileSync } from 'node:child_process';
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
-import { parseLine, readTable, toCsv } from './lib/csv.mjs';
+import { mkdirSync } from 'node:fs';
+import { parseLine, toCsv } from './lib/csv.mjs';
 import { curl } from './lib/download.mjs';
+import { existsSync, readFileSync, readTable, save, writeFileSync } from './lib/tables.mjs';
 
 const RAW = 'data/raw/tiva';
 const READ = '2026-12-30';
@@ -229,3 +230,4 @@ writeFileSync('data/methods/economy_sectors_tiva.csv', toCsv(['method_id', 'titl
 writeFileSync('data/raw/tiva/covered.json', JSON.stringify({ sector_value_added: VA_USED, employment_by_sector: JOB_USED }));
 console.log(report.join('\n'));
 console.log('kept as before:', kept.join('; '));
+await save();

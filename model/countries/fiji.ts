@@ -32,7 +32,7 @@ export const fiji = countryModel({
     deathsOfWorkingAge: estimatedBy(method.workingAgeDeathsFromAdultMortality),
     suicides: by.population.suicides.of(8.27, 2021),
     beliefs: by.population.beliefs.of(
-      { christian: 0.645, muslim: 0.063, unaffiliated: 0.008, hindu: 0.279, other: 0.006 },
+      { other: 0.006, christian: 0.645, hindu: 0.279, muslim: 0.063, unaffiliated: 0.008 },
       2007,
       {
         at: 'The World Factbook, edition of January 2026, australia-oceania/fj, People and Society: Religions',
@@ -102,7 +102,7 @@ export const fiji = countryModel({
     ageWithoutCitizenship: estimatedBy(method.noncitizenAge),
     lowestPay: estimatedBy(method.minimumToMiddle),
     workplaces: by.work.workplaces.iloWorkplaceSize.of(
-      { small: 0.437, middle: 0.3507, large: 0.2122 },
+      { large: 0.2122, middle: 0.3507, small: 0.437 },
       2024,
       {
         at: 'EMP_TEMP_SEX_ECO_EST_NB, BA:1135, making, building, mines and power, and market services, 2024',
@@ -119,7 +119,7 @@ export const fiji = countryModel({
       method.detailPublishedNurses,
       method.detailSplitUs,
     ),
-    pay: estimatedBy(method.healthPayRelation, method.payByOccupationUsSpread),
+    pay: estimatedBy(method.payByOccupationUsSpread, method.healthPayRelation),
     byIsco: by.jobs.byIsco.of(
       {
         '1': 18_845,
@@ -202,7 +202,7 @@ export const fiji = countryModel({
     trusted: estimatedBy(method.gapMedianPeers),
     fund: by.state.fund.usIcs2025Measured.of(0, 2025),
     stateOwesTo: by.state.stateOwesTo.imfMfs.of(
-      { abroad: 0.3582, central_bank: 0.06369, banks: 0.05173, funds: 0.5263, others: 0 },
+      { abroad: 0.3582, banks: 0.05173, central_bank: 0.06369, funds: 0.5263, others: 0 },
       2025,
       {
         at: 'IMF MFS_CBS, MFS_ODC, MFS_OFC, FJI, 2025, claims on central (S1311MIXED) and on state and local government (S13M1), over WEO GGXWDG_NGDP x NGDP. Abroad: public_debt_held_abroad 2025',
@@ -217,7 +217,7 @@ export const fiji = countryModel({
     ),
     invests: estimatedBy(method.fillMedian),
     stateOwesIn: by.state.stateOwesIn.wbPublicDebtCurrency.of(
-      { own: 0.64175, other: 0.35825 },
+      { other: 0.35825, own: 0.64175 },
       2025,
       { at: 'Quarterly Public Sector Debt, DP.DOD.DECN.CR.GG.CD and DP.DOD.DECF.CR.GG.CD, 2025Q1' },
     ),
@@ -226,19 +226,19 @@ export const fiji = countryModel({
   taxation: normalTaxation.adjusted({
     brings: by.taxation.brings.oecdTaxes.of(
       {
-        income: 0.023894,
-        social: 0,
-        profit: 0.0605995,
-        consumption: 0.14427,
-        property: 0.00000250166,
-        trade: 0.0312338,
         other: 0,
+        consumption: 0.14427,
+        income: 0.023894,
+        profit: 0.0605995,
+        property: 0.00000250166,
+        social: 0,
+        trade: 0.0312338,
       },
       2025,
       {
         at: words(
           'OECD Global Revenue Statistics (DF_RSGLOBAL), sector S1311, 2024, 24.00% of GDP; this kind is ',
-          { income: '9.2%', profit: '23.3%', consumption: '55.5%', trade: '12.0%', rest: '0.0%' },
+          { consumption: '55.5%', income: '9.2%', profit: '23.3%', trade: '12.0%', rest: '0.0%' },
           ' of the taxes, applied to tax_revenue',
         ),
       },
@@ -303,55 +303,55 @@ export const fiji = countryModel({
     sentHome: by.abroad.sentHome.of(0.0644024, 2025),
     sentAway: by.abroad.sentAway.of(0.0017408, 2025),
     exportsBilledIn: by.abroad.exportsBilledIn.of(
-      { USD: 0.4661, EUR: 0.02809, own: 0.2361, other: 0.2697 },
+      { other: 0.2697, EUR: 0.02809, own: 0.2361, USD: 0.4661 },
       2023,
       { note: note.exportsBilledIn5 },
     ),
     importsBilledIn: by.abroad.importsBilledIn.of(
-      { USD: 0.03422, EUR: 0.004244, own: 0.9559, other: 0.005683 },
+      { other: 0.005683, EUR: 0.004244, own: 0.9559, USD: 0.03422 },
       2023,
     ),
     soldAtWorldPrice: by.abroad.soldAtWorldPrice.of(
-      { fuel: 0.0002, metals: 0.0091, food: 0.1831 },
+      { food: 0.1831, fuel: 0.0002, metals: 0.0091 },
       2025,
     ),
     boughtAtWorldPrice: by.abroad.boughtAtWorldPrice.of(
-      { fuel: 0.1861, metals: 0.0075, food: 0.1533 },
+      { food: 0.1533, fuel: 0.1861, metals: 0.0075 },
       2025,
     ),
     countryOwnsAbroad: by.abroad.countryOwnsAbroad.imfIipKinds.of(
-      { all: 0.5307, direct: 0.04067, shares: 0.09928, loans: 0.1265, reserves: 0.2642 },
+      { all: 0.5307, direct: 0.04067, loans: 0.1265, reserves: 0.2642, shares: 0.09928 },
       2025,
       {
         at: words(
           'IMF IIP, FJI, A_P, ',
-          { all: 'IIP,', direct: 'D,', shares: 'P_F5_MV,', loans: 'O,', reserves: 'R,' },
+          { all: 'IIP,', direct: 'D,', loans: 'O,', reserves: 'R,', shares: 'P_F5_MV,' },
           ' US dollars, 2025',
         ),
       },
     ),
     countryOwesAbroad: by.abroad.countryOwesAbroad.of(
-      { all: 1.662, direct: 0.9912, bonds: 0, loans: 0.6707 },
+      { all: 1.662, bonds: 0, direct: 0.9912, loans: 0.6707 },
       2025,
       {
         at: words(
           'IMF IIP, FJI, L_P, ',
-          { all: 'IIP,', direct: 'D,', bonds: 'P_F3_MV,', loans: 'O,' },
+          { all: 'IIP,', bonds: 'P_F3_MV,', direct: 'D,', loans: 'O,' },
           ' US dollars, 2025',
         ),
       },
     ),
     earns: by.abroad.earns.of(
-      { all: 0.01388, direct: 0, shares: 0, bonds: 0.0001118, loans: 0.00969, reserves: 0.004079 },
+      { all: 0.01388, bonds: 0.0001118, direct: 0, loans: 0.00969, reserves: 0.004079, shares: 0 },
       2025,
     ),
     pays: by.abroad.pays.of(
-      { all: 0.0836, direct: 0.07165, shares: 0, bonds: 0, loans: 0.01195 },
+      { all: 0.0836, bonds: 0, direct: 0.07165, loans: 0.01195, shares: 0 },
       2025,
     ),
     rateOfOtherBanks: estimatedBy(method.policyRateAbroad),
     stateDebtAbroadIn: by.abroad.stateDebtAbroadIn.of(
-      { USD: 0.8396, EUR: 0, other: 0.1604 },
+      { other: 0.1604, EUR: 0, USD: 0.8396 },
       2025,
       {
         note: words(
@@ -367,19 +367,19 @@ export const fiji = countryModel({
     countryOwnsAbroadIn: estimatedBy(method.currencySharesFilled),
     countryOwesAbroadIn: estimatedBy(method.currencySharesFilled),
     agreements: by.abroad.agreements.wtoRta.of(
-      { rta_1111: 2021, rta_582: 2003, rta_759: 2014, rta_98: 1994 },
+      { rta_98: 1994, rta_582: 2003, rta_759: 2014, rta_1111: 2021 },
       2026,
       {
         at: words(
           'Export of all agreements, sheet 1, RTA ID ',
-          { rta_1111: '1111,', rta_582: '582,', rta_759: '759,', rta_98: '98,' },
+          { rta_98: '98,', rta_582: '582,', rta_759: '759,', rta_1111: '1111,' },
           ' columns Current signatories, Type and Entry into Force',
         ),
         note: {
-          rta_1111: 'United Kingdom - Pacific States: free trade in goods.',
+          rta_98: 'Melanesian Spearhead Group (MSG): lower customs on some goods.',
           rta_582: 'Pacific Island Countries Trade Agreement (PICTA): free trade in goods.',
           rta_759: 'EU - Pacific States: free trade in goods.',
-          rta_98: 'Melanesian Spearhead Group (MSG): lower customs on some goods.',
+          rta_1111: 'United Kingdom - Pacific States: free trade in goods.',
         },
       },
     ),
@@ -388,7 +388,11 @@ export const fiji = countryModel({
   links: {
     sellsTo: table.links.sellsTo.FJI,
     ownsCompaniesIn: joined(
-      by.links.ownsCompaniesIn.imfDip.of(
+      by.links.ownsCompaniesIn.imfDip.of({ other: 8_735_000 }, 2025, {
+        at: 'IMF DIP, reported by partners, INWD_D_NETLA_FALL_ALL, counterpart FJI, sum of 66 small pairs',
+        note: 'All pairs come to 0.2 billion dollars, and the total of direct investment abroad in the record by kind to 0.3 billion dollars (2025), a difference of -0 billion dollars. Two things make that total larger: it leaves in the loans that companies abroad gave to their owners here, which this table takes off, and some countries value companies there at market prices and here by the books, as the USA does.',
+      }),
+      by.links.ownsCompaniesIn.imfDipMeasured.of(
         { GBR: 6_728_000, KIR: 17_850_000, SGP: 185_200_000 },
         2025,
         {
@@ -399,10 +403,6 @@ export const fiji = countryModel({
           }),
         },
       ),
-      by.links.ownsCompaniesIn.imfDipCompaniesOther.of({ other: 8_735_000 }, 2025, {
-        at: 'IMF DIP, reported by partners, INWD_D_NETLA_FALL_ALL, counterpart FJI, sum of 66 small pairs',
-        note: 'All pairs come to 0.2 billion dollars, and the total of direct investment abroad in the record by kind to 0.3 billion dollars (2025), a difference of -0 billion dollars. Two things make that total larger: it leaves in the loans that companies abroad gave to their owners here, which this table takes off, and some countries value companies there at market prices and here by the books, as the USA does.',
-      }),
     ),
   },
 
@@ -507,7 +507,7 @@ export const fiji = countryModel({
   farms: {
     capitalPerWorker: estimatedBy(method.farmCapital),
     workers: by.farms.workers.of(
-      { employees: 0.1633, employers: 0.002937, alone: 0.3072, helping: 0.5265 },
+      { alone: 0.3072, employees: 0.1633, employers: 0.002937, helping: 0.5265 },
       2016,
       {
         at: 'EMP_TEMP_SEX_STE_ECO_NB, BA:1135, ECO_AGGREGATE_AGR, 2016',
@@ -614,8 +614,8 @@ export const fiji = countryModel({
     livesAs: by.households.livesAs.of(
       {
         alone: 0.02294,
-        couple: 0.06877,
         couple_children: 0.3277,
+        couple: 0.06877,
         parent_alone: 0.03478,
         wider: 0.5458,
       },
@@ -625,8 +625,8 @@ export const fiji = countryModel({
           'GED_TWAP_HHT_NB, BA:1135, ',
           {
             alone: 'HHT_AGGREGATE_O,',
-            couple: 'HHT_AGGREGATE_C,',
             couple_children: 'HHT_AGGREGATE_K,',
+            couple: 'HHT_AGGREGATE_C,',
             parent_alone: 'HHT_AGGREGATE_L,',
             wider: 'HHT_AGGREGATE_E,',
           },
@@ -636,19 +636,19 @@ export const fiji = countryModel({
     ),
     atWorkByHousehold: by.households.atWorkByHousehold.of(
       {
-        women: {
-          alone: 0.9064,
-          couple: 0.569,
-          couple_children: 0.3878,
-          parent_alone: 0.5614,
-          wider: 0.4699,
-        },
         men: {
           alone: 0.9056,
-          couple: 0.9128,
           couple_children: 0.8962,
+          couple: 0.9128,
           parent_alone: 0.7984,
           wider: 0.834,
+        },
+        women: {
+          alone: 0.9064,
+          couple_children: 0.3878,
+          couple: 0.569,
+          parent_alone: 0.5614,
+          wider: 0.4699,
         },
       },
       2024,
@@ -656,16 +656,16 @@ export const fiji = countryModel({
         at: words(
           'GED_PEPR_SEX_HHT_CHL_RT, BA:1135, ',
           {
-            'women.alone': 'SEX_F, HHT_AGGREGATE_O,',
             'men.alone': 'SEX_M, HHT_AGGREGATE_O,',
-            'women.couple': 'SEX_F, HHT_AGGREGATE_C,',
-            'men.couple': 'SEX_M, HHT_AGGREGATE_C,',
-            'women.couple_children': 'SEX_F, HHT_AGGREGATE_K,',
             'men.couple_children': 'SEX_M, HHT_AGGREGATE_K,',
-            'women.parent_alone': 'SEX_F, HHT_AGGREGATE_L,',
+            'men.couple': 'SEX_M, HHT_AGGREGATE_C,',
             'men.parent_alone': 'SEX_M, HHT_AGGREGATE_L,',
-            'women.wider': 'SEX_F, HHT_AGGREGATE_E,',
             'men.wider': 'SEX_M, HHT_AGGREGATE_E,',
+            'women.alone': 'SEX_F, HHT_AGGREGATE_O,',
+            'women.couple_children': 'SEX_F, HHT_AGGREGATE_K,',
+            'women.couple': 'SEX_F, HHT_AGGREGATE_C,',
+            'women.parent_alone': 'SEX_F, HHT_AGGREGATE_L,',
+            'women.wider': 'SEX_F, HHT_AGGREGATE_E,',
           },
           ' 2024',
         ),

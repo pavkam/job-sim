@@ -4,11 +4,12 @@
 //   home_tax_gdp: yearly tax on homes.// FHFA, Eurostat, MLIT Japan, Ministry of Justice, OECD, BEA. Only publishers whose terms allow their numbers to be passed on.
 // RESUME=1 uses the saved downloads. Downloads are parsed, never executed. A sentence that is no longer in its source stops the script.
 import { execFileSync } from 'node:child_process';
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
-import { parseLine, readTable, toCsv } from './lib/csv.mjs';
+import { mkdirSync } from 'node:fs';
+import { parseLine, toCsv } from './lib/csv.mjs';
 import { donors, median } from './lib/fill.mjs';
 import { pdfText, quoteFrom } from './lib/pdf.mjs';
 import { curl } from './lib/download.mjs';
+import { existsSync, readFileSync, readTable, save, writeFileSync } from './lib/tables.mjs';
 
 const RAW = 'data/raw/home_lending';
 const READ = '2026-12-30';
@@ -236,3 +237,4 @@ for (const i of Object.keys(FILL)) {
   console.log(i, facts.filter((f) => f.indicator === i).map((f) => f.iso3 + ' ' + f.value + (f.quality === 'estimated' ? '*' : '')).join(' '));
 }
 console.log('open', checks.filter((c) => c.result === 'differs_open').map((c) => c.iso3 + ' ' + c.indicator + ' ' + c.second_value).join(', '), '| share of homes in the tax', half, split.size);
+await save();

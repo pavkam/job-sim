@@ -7,8 +7,9 @@
  * Run: node scripts/data/labour_buys.mjs  (RESUME=1 reuses data/raw/buys/; the BLS file is large and slow)
  */
 import { execFileSync } from 'node:child_process';
-import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { mkdirSync, rmSync } from 'node:fs';
 import { curl } from './lib/download.mjs';
+import { existsSync, readFileSync, save, writeFileSync } from './lib/tables.mjs';
 
 const RAW = 'data/raw/buys';
 const UA = 'Mozilla/5.0 (compatible; open-data-research/1.0)';
@@ -878,3 +879,4 @@ for (const e of effects) {
   console.log(e[0], e[4], e[5], e[6], e[12]);
 }
 console.log('Greece', JSON.stringify(greece));
+await save();

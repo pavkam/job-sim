@@ -8,7 +8,7 @@ export const familiesMake: readonly Check[] = [
     '2026-12-30',
     'Between 0 and 1. No other publisher divides the output in this way',
   ).of({
-    'BEL BGR CZE DNK DEU EST IRL GRC ESP FRA HRV ITA CYP LVA LTU LUX HUN MLT NLD AUT POL PRT ROU SVN SVK FIN SWE ISL NOR SRB BRA USA':
+    'AUT BEL BGR BRA CYP CZE DEU DNK ESP EST FIN FRA GRC HRV HUN IRL ISL ITA LTU LUX LVA MLT NLD NOR POL PRT ROU SRB SVK SVN SWE USA':
       'whole',
   }),
 ];

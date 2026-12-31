@@ -14,11 +14,12 @@
 // Countries whose parts can't be right (a change of currency, claims that are not in the debt) are left out and listed.
 // RESUME=1 uses the saved downloads. Downloads are parsed, never executed.
 import { execFileSync } from 'node:child_process';
-import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
-import { readTable, toCsv } from './lib/csv.mjs';
+import { mkdirSync } from 'node:fs';
+import { toCsv } from './lib/csv.mjs';
 import { donors, median } from './lib/fill.mjs';
 import { pdfText } from './lib/pdf.mjs';
 import { curl } from './lib/download.mjs';
+import { existsSync, readFileSync, readTable, readdirSync, save, writeFileSync } from './lib/tables.mjs';
 
 const RAW = 'data/raw/debt_holders';
 const READ = '2026-12-30';
@@ -395,3 +396,4 @@ console.log(done.size, 'countries,', filled, 'filled from similar ones,', guesse
 console.log([...done].map(show).join(' | '));
 console.log('world', HOLDERS.map((h) => h + ' ' + pct(world[h])).join(', '), '| covers', pct(total / every), '| published', pct(published));
 console.log('left out:', left.join(', '), '| EU:', euLeft.join(' '));
+await save();

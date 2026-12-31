@@ -1,8 +1,9 @@
 // Income shares by tenth of the population and the Gini index from the World Bank Poverty and Inequality Platform (PIP).
 // Run: node scripts/data/economy_pip.mjs. Writes data/facts/economy_pip.csv and data/checks/economy_pip.csv.
 // Second source for the Gini: the World Development Indicators series SI.POV.GINI (read by economy.mjs into data/raw/economy).
-import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
+import { mkdirSync } from 'node:fs';
 import { curl } from './lib/download.mjs';
+import { existsSync, readFileSync, save, writeFileSync } from './lib/tables.mjs';
 
 const UA = 'Mozilla/5.0 (compatible; open-data-research/1.0)';
 const today = new Date().toISOString().slice(0, 10);
@@ -92,3 +93,4 @@ for (const [iso, r] of [...best].sort()) {
 writeFileSync('data/facts/economy_pip.csv', 'iso3,indicator,category,value,unit,year,source_id,locator,quality,method_id,note\n' + facts.join('\n') + '\n');
 writeFileSync('data/checks/economy_pip.csv', H + '\n' + checks.join('\n') + '\n');
 console.log('pip countries', best.size);
+await save();

@@ -45,9 +45,6 @@ const shared8 = listIloSdg131.of(0.5834, 2021, {
 });
 
 export const assistanceReaches = {
-  USA: listIloSdg131.of(0.5782, 2023, {
-    at: 'ILO SDG_0131_SEX_SOC_RT SOC_CONTIG_VULN 87.6% (2023) x take-up 0.66 (DREES 2022, p. 24)',
-  }),
   AFG: listIloSdg131.of(0.0389, 2019, {
     at: 'ILO SDG_0131_SEX_SOC_RT SOC_CONTIG_VULN 5.9% (2019) x take-up 0.66 (DREES 2022, p. 24)',
   }),
@@ -426,6 +423,9 @@ export const assistanceReaches = {
   }),
   URY: listIloSdg131.of(0.5742, 2021, {
     at: 'ILO SDG_0131_SEX_SOC_RT SOC_CONTIG_VULN 87% (2021) x take-up 0.66 (DREES 2022, p. 24)',
+  }),
+  USA: listIloSdg131.of(0.5782, 2023, {
+    at: 'ILO SDG_0131_SEX_SOC_RT SOC_CONTIG_VULN 87.6% (2023) x take-up 0.66 (DREES 2022, p. 24)',
   }),
   UZB: listIloSdg131.of(0.2653, 2022, {
     at: 'ILO SDG_0131_SEX_SOC_RT SOC_CONTIG_VULN 40.2% (2022) x take-up 0.66 (DREES 2022, p. 24)',

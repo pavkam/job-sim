@@ -2,13 +2,6 @@ import { check, type Check } from '../../kit/check';
 
 export const lossesLast: readonly Check[] = [
   check(
-    'second_source',
-    'no_second_source',
-    'review',
-    '2026-12-30',
-    'The table that we compared with is out, since its terms do not allow us to use it. We found no other.',
-  ).of({ 'POL TUR JPN KOR': 'whole' }),
-  check(
     'source_reread',
     'no_second_source',
     'researcher-2',
@@ -16,5 +9,12 @@ export const lossesLast: readonly Check[] = [
     'Read in the source itself. The table that we check against has only members of the OECD',
   )
     .own()
-    .of({ 'ROU CHN PHL': 'whole' }),
+    .of({ 'CHN PHL ROU': 'whole' }),
+  check(
+    'second_source',
+    'no_second_source',
+    'review',
+    '2026-12-30',
+    'The table that we compared with is out, since its terms do not allow us to use it. We found no other.',
+  ).of({ 'JPN KOR POL TUR': 'whole' }),
 ];

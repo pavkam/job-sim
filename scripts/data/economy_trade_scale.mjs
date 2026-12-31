@@ -2,7 +2,7 @@
 // Where the goods to all partners add up to more than the total exports of goods and services (the review found 16 such countries: different GDP year, re-exports or
 // currency basis), scale the partner shares down so that they add up to the total and keep the mix of partners. Marked estimated (m_trade_scaled).
 // Run after economy_trade.mjs and economy_un.mjs: node scripts/data/economy_trade_scale.mjs
-import { readFileSync, writeFileSync } from 'node:fs';
+import { readFileSync, save, writeFileSync } from './lib/tables.mjs';
 
 const q = (s) => (/[",\n]/.test(String(s)) ? '"' + String(s).replace(/"/g, '""') + '"' : String(s));
 const parse = (l) => [...l.matchAll(/("(?:[^"]|"")*"|[^,]*)(?:,|$)/g)].slice(0, 11).map((m) => (m[1] ?? '').replace(/^"|"$/g, '').replace(/""/g, '"'));
@@ -52,3 +52,4 @@ const out = lines.map((l, i) => {
 });
 writeFileSync('data/facts/economy_trade.csv', out.join('\n'));
 console.log('scaled countries', scaled.size, [...scaled].join(' '));
+await save();

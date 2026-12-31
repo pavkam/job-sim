@@ -5,10 +5,10 @@
 // Brazil's two amounts are quoted for Brazil alone: the tables of its central bank are under the Open Database License,
 // which would pass on to what is made from them, so no median reads them. The others get the median of similar countries.
 // Run: node scripts/data/economy_household_debt.mjs, before economy_fill.mjs.
-import { mkdirSync, readFileSync } from 'node:fs';
-import { readTable, writeTable } from './lib/csv.mjs';
+import { mkdirSync } from 'node:fs';
 import { curl } from './lib/download.mjs';
 import { donors, median } from './lib/fill.mjs';
+import { readFileSync, readTable, save, writeTable } from './lib/tables.mjs';
 
 const RAW = 'data/raw/who_owes';
 const OUT = 'economy_household_debt.csv';
@@ -114,3 +114,4 @@ writeTable('data/sources/' + OUT, ['source_id', 'title', 'publisher', 'url', 'ac
   ['korea_household_credit', 'Household credit growth slows in Q3 amid high market rate, 18 November 2026, on figures of the Bank of Korea', 'The Korea Times', 'https://www.koreatimes.co.kr/economy/20261118/household-credit-growth-slows-in-q3-amid-high-market-rate', 'quoted for two figures; the publisher keeps its rights'],
 ].map(([source_id, title, publisher, url, licence]) => ({ source_id, title, publisher, url, accessed: today, licence })));
 console.log('debt', debt.size, 'own split', facts.filter(({ quality }) => quality === 'modelled').length / 2, 'estimated', facts.filter(({ quality }) => quality === 'estimated').length / 2);
+await save();

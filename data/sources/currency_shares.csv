@@ -1,7 +1,0 @@
-source_id,title,publisher,url,accessed,licence
-imf_iip_split,"International Investment Position, by kind, with loans apart in direct investment",International Monetary Fund,"https://api.imf.org/external/sdmx/2.1/data/IMF.STA,IIP/",2026-12-30,IMF data terms: free to use with attribution
-imf_iipcc_sides,Currency Composition of the International Investment Position: debt owed and owned,International Monetary Fund,"https://api.imf.org/external/sdmx/2.1/data/IMF.STA,IIPCC/",2026-12-30,IMF data terms: free to use with attribution
-imf_pip_currency,"Portfolio Investment Positions by Counterpart Economy, by currency and by country",International Monetary Fund,"https://api.imf.org/external/sdmx/2.1/data/IMF.STA,PIP/",2026-12-30,IMF data terms: free to use with attribution
-imf_dip_stakes,"Direct Investment Positions by Counterpart Economy, stakes abroad",International Monetary Fund,"https://api.imf.org/external/sdmx/2.1/data/IMF.STA,DIP/",2026-12-30,IMF data terms: free to use with attribution
-imf_cofer_mix,Currency Composition of Official Foreign Exchange Reserves,International Monetary Fund,"https://api.imf.org/external/sdmx/2.1/data/IMF.STA,COFER/",2026-12-30,IMF data terms: free to use with attribution
-wb_qeds_currency,Quarterly External Debt Statistics SDDS: debt in domestic and in foreign currency,World Bank,https://databank.worldbank.org/source/quarterly-external-debt-statistics-sdds,2026-12-30,CC BY 4.0

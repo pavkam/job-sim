@@ -1,6 +1,6 @@
 // Mortgage and consumer debt (data/facts/economy_household_debt.csv) must add up to the IMF Global Debt Database household total, which is read afresh here.
 // Usage: node tests/evidence/household_debt_reread.mjs   Writes data/checks/economy_review_household_debt.csv
-import { readCsv, writeCsv, getText } from './lib.mjs';
+import { readCsv, save, writeCsv, getText } from './lib.mjs';
 const today = new Date().toISOString().slice(0, 10);
 const facts = readCsv('data/facts/economy_household_debt.csv');
 const xml = await getText(
@@ -100,3 +100,4 @@ console.warn(
     .map(r => [r.iso3, r.indicator, r.check, r.second_value, r.difference_pct].join(' '))
     .join('\n'),
 );
+await save();

@@ -1,5 +1,4 @@
-/** Writes model/checks/ from data/checks: who looked at which number, and what came out. Run by convert.mjs. */
-import { readdirSync, readFileSync, rmSync } from 'node:fs';
+/** The files of model/checks/: who looked at which number, and what came out. Called by files.mjs. */
 
 const NUMBERS = {
   value: 'second_value',
@@ -11,17 +10,6 @@ const LETTERS = 'abcdefghijklmnopqrstuvwxyz';
 /** A number inside words. The point or comma at the end of a sentence isn't part of it. */
 const NUMBER = /-?\d(?:[\d.,]*\d)?/g;
 
-/** Rows of a folder of tables, each with the file it stands in. */
-export const rowsOf = (parseCsv, folder) =>
-  readdirSync(`data/${folder}`)
-    .filter(name => name.endsWith('.csv'))
-    .sort()
-    .flatMap(name =>
-      parseCsv(readFileSync(`data/${folder}/${name}`, 'utf8')).map(cells => ({
-        at: `${folder}/${name}`,
-        cells,
-      })),
-    );
 /** What a file imports of the checks, if it has any. */
 export const importsOf = lines => {
   const uses = name => lines.some(line => new RegExp(`(?<![\\w'"])${name}`).test(line));
@@ -131,21 +119,12 @@ export function checkWriter({ sourceName, q, key }) {
 }
 
 /** `written` says which numbers model/ has: a check of another one has nothing to stand by. */
-export async function writeChecks({
-  parseCsv,
-  isOwnCheck,
-  CHECKED,
-  sourceName,
-  save,
-  q,
-  key,
-  written,
-}) {
+export function writeChecks({ tables, isOwnCheck, CHECKED, sourceName, save, q, key, written }) {
   const { groupsOf, textOf } = checkWriter({ sourceName, q, key });
   const cellOf = category => (category === '' ? 'whole' : category.replaceAll('|', '.'));
   /** Each number with the file it came from, which says who entered it. */
   const facts = {};
-  for (const row of rowsOf(parseCsv, 'facts')) {
+  for (const row of tables.facts) {
     const { iso3, indicator, category } = row.cells;
     if (written(iso3, indicator, category)) {
       ((facts[indicator] ??= {})[iso3] ??= {})[cellOf(category)] = row;
@@ -153,7 +132,7 @@ export async function writeChecks({
   }
   const byFact = {};
   let left = 0;
-  for (const row of rowsOf(parseCsv, 'checks')) {
+  for (const row of tables.checks) {
     const { iso3, indicator, category } = row.cells;
     const found = facts[indicator]?.[iso3];
     const cell = cellOf(category);
@@ -173,7 +152,6 @@ export async function writeChecks({
     }
   }
 
-  rmSync('model/checks', { recursive: true, force: true });
   const sections = [];
   for (const [section, names] of Object.entries(CHECKED)) {
     const own = [];
@@ -184,14 +162,14 @@ export async function writeChecks({
       }
       own.push(fact);
       const lines = groupsOf(all).map(group => textOf(group, facts[indicator]));
-      await save(
+      save(
         `model/checks/${section}/${fact}.ts`,
         `${importsOf(lines)} '../../kit/check';\n${usesSources(lines) ? "import * as from from '../../sources';\n" : ''}\nexport const ${fact}: readonly Check[] = [\n${lines.join(',\n')}\n];\n`,
       );
     }
     if (own.length > 0) {
       sections.push(section);
-      await save(
+      save(
         `model/checks/${section}/index.ts`,
         own
           .sort()
@@ -200,7 +178,7 @@ export async function writeChecks({
       );
     }
   }
-  await save(
+  save(
     'model/checks/index.ts',
     `/** Who looked at each number after it was entered, and what came out, by section and fact. */\n${sections
       .sort()

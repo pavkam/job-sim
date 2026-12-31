@@ -16,7 +16,7 @@ const { library, drawCases, runOf } = openProofs(path =>
 
 async function floorOf(): Promise<number> {
   const floor = (await library.effects()).find(effect => effect.id === 'rate_floor');
-  expect(floor, 'rate_floor is in data/effects').toBeDefined();
+  expect(floor, 'rate_floor is in model/effects').toBeDefined();
   return floor!.default;
 }
 

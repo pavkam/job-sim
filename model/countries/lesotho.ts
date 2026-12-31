@@ -33,7 +33,7 @@ export const lesotho = countryModel({
     deathsOfWorkingAge: estimatedBy(method.workingAgeDeathsFromAdultMortality),
     suicides: by.population.suicides.of(28.66, 2021),
     beliefs: by.population.beliefs.of(
-      { christian: 0.962, unaffiliated: 0.023, other: 0.014 },
+      { other: 0.014, christian: 0.962, unaffiliated: 0.023 },
       2014,
       {
         at: 'The World Factbook, edition of January 2026, africa/lt, People and Society: Religions',
@@ -98,7 +98,7 @@ export const lesotho = countryModel({
     ageWithoutCitizenship: estimatedBy(method.noncitizenAge),
     lowestPay: estimatedBy(method.minimumToMiddle),
     workplaces: by.work.workplaces.iloWorkplaceSize.of(
-      { small: 0.7113, middle: 0.1939, large: 0.09482 },
+      { large: 0.09482, middle: 0.1939, small: 0.7113 },
       2024,
       {
         at: 'EMP_TEMP_SEX_ECO_EST_NB, BA:13, making, building, mines and power, and market services, 2024',
@@ -122,7 +122,7 @@ export const lesotho = countryModel({
         method.detailSplitUs,
       ),
     ),
-    pay: estimatedBy(method.healthPayRelation, method.payByOccupationUsSpread),
+    pay: estimatedBy(method.payByOccupationUsSpread, method.healthPayRelation),
     byIsco: by.jobs.byIsco.of(
       {
         '1': 13_141,
@@ -209,19 +209,19 @@ export const lesotho = countryModel({
   taxation: normalTaxation.adjusted({
     brings: by.taxation.brings.oecdTaxes.of(
       {
-        income: 0.0801083,
-        social: 0,
-        profit: 0.0194794,
-        consumption: 0.0984132,
-        property: 0,
-        trade: 0,
         other: 0.000758948,
+        consumption: 0.0984132,
+        income: 0.0801083,
+        profit: 0.0194794,
+        property: 0,
+        social: 0,
+        trade: 0,
       },
       2025,
       {
         at: words(
           'OECD Global Revenue Statistics (DF_RSGLOBAL), sector S13, 2024, 22.71% of GDP; this kind is ',
-          { income: '40.3%', profit: '9.8%', consumption: '49.5%', other: '0.4%', rest: '0.0%' },
+          { other: '0.4%', consumption: '49.5%', income: '40.3%', profit: '9.8%', rest: '0.0%' },
           ' of the taxes, applied to tax_revenue',
         ),
       },
@@ -297,45 +297,45 @@ export const lesotho = countryModel({
     exportsBilledIn: estimatedBy(method.billedFill),
     importsBilledIn: estimatedBy(method.billedFill),
     soldAtWorldPrice: by.abroad.soldAtWorldPrice.of(
-      { fuel: 0.0002, metals: 0.0059, food: 0.1599 },
+      { food: 0.1599, fuel: 0.0002, metals: 0.0059 },
       2024,
       {
         at: words(
           'World Bank ',
-          { fuel: 'TX.VAL.FUEL.ZS.UN', metals: 'TX.VAL.MMTL.ZS.UN', food: 'TX.VAL.FOOD.ZS.UN' },
+          { food: 'TX.VAL.FOOD.ZS.UN', fuel: 'TX.VAL.FUEL.ZS.UN', metals: 'TX.VAL.MMTL.ZS.UN' },
           ' x TX.VAL.MRCH.CD.WT / BX.GSR.GNFS.CD, mean of 2022, 2023, 2024',
         ),
       },
     ),
     boughtAtWorldPrice: by.abroad.boughtAtWorldPrice.of(
-      { fuel: 0.1384, metals: 0.0038, food: 0.1965 },
+      { food: 0.1965, fuel: 0.1384, metals: 0.0038 },
       2024,
       {
         at: words(
           'World Bank ',
-          { fuel: 'TM.VAL.FUEL.ZS.UN', metals: 'TM.VAL.MMTL.ZS.UN', food: 'TM.VAL.FOOD.ZS.UN' },
+          { food: 'TM.VAL.FOOD.ZS.UN', fuel: 'TM.VAL.FUEL.ZS.UN', metals: 'TM.VAL.MMTL.ZS.UN' },
           ' x TM.VAL.MRCH.CD.WT / BM.GSR.GNFS.CD, mean of 2022, 2023, 2024',
         ),
       },
     ),
     countryOwnsAbroad: by.abroad.countryOwnsAbroad.imfIipKinds.of(
-      { all: 0.8863, direct: 0.018, bonds: 0.2274, loans: 0.2122, reserves: 0.4287 },
+      { all: 0.8863, bonds: 0.2274, direct: 0.018, loans: 0.2122, reserves: 0.4287 },
       2025,
       {
         at: words(
           'IMF IIP, LSO, A_P, ',
-          { all: 'IIP,', direct: 'D,', bonds: 'P_F3_MV,', loans: 'O,', reserves: 'R,' },
+          { all: 'IIP,', bonds: 'P_F3_MV,', direct: 'D,', loans: 'O,', reserves: 'R,' },
           ' US dollars, 2025',
         ),
       },
     ),
     countryOwesAbroad: by.abroad.countryOwesAbroad.of(
-      { all: 0.8491, direct: 0.3885, shares: 0.004166, loans: 0.4565 },
+      { all: 0.8491, direct: 0.3885, loans: 0.4565, shares: 0.004166 },
       2025,
       {
         at: words(
           'IMF IIP, LSO, L_P, ',
-          { all: 'IIP,', direct: 'D,', shares: 'P_F5_MV,', loans: 'O,' },
+          { all: 'IIP,', direct: 'D,', loans: 'O,', shares: 'P_F5_MV,' },
           ' US dollars, 2025',
         ),
       },
@@ -347,53 +347,53 @@ export const lesotho = countryModel({
         ' US dollars, 2025',
       ),
     }),
-    pays: by.abroad.pays.of({ all: 0.03754, direct: 0.03264, bonds: 0, loans: 0.004904 }, 2025, {
+    pays: by.abroad.pays.of({ all: 0.03754, bonds: 0, direct: 0.03264, loans: 0.004904 }, 2025, {
       at: words(
         'IMF BOP, LSO, DB_T, ',
-        { all: '_T_F_D4P,', direct: 'D_F_D4P,', bonds: 'P_F3_D41,', loans: 'O_F_D4P,' },
+        { all: '_T_F_D4P,', bonds: 'P_F3_D41,', direct: 'D_F_D4P,', loans: 'O_F_D4P,' },
         ' US dollars, 2025',
       ),
     }),
     rateOfOtherBanks: estimatedBy(method.policyRateAbroad),
     stateDebtAbroadIn: by.abroad.stateDebtAbroadIn.of(
-      { USD: 0.5708, EUR: 0.07152, other: 0.3577 },
+      { other: 0.3577, EUR: 0.07152, USD: 0.5708 },
       2025,
     ),
     countryOwnsAbroadIn: estimatedBy(method.currencySharesFilled),
     countryOwesAbroadIn: estimatedBy(method.currencySharesFilled),
     agreements: by.abroad.agreements.wtoRta.of(
       {
-        rta_1086: 2019,
-        rta_1114: 2021,
+        rta_7: 2004,
         rta_45: 2000,
         rta_621: 2008,
-        rta_7: 2004,
         rta_752: 2016,
         rta_897: 2016,
+        rta_1086: 2019,
+        rta_1114: 2021,
       },
       2026,
       {
         at: words(
           'Export of all agreements, sheet 1, RTA ID ',
           {
-            rta_1086: '1086,',
-            rta_1114: '1114,',
+            rta_7: '7,',
             rta_45: '45,',
             rta_621: '621,',
-            rta_7: '7,',
             rta_752: '752,',
             rta_897: '897,',
+            rta_1086: '1086,',
+            rta_1114: '1114,',
           },
           ' columns Current signatories, Type and Entry into Force',
         ),
         note: {
-          rta_1086: 'African Continental Free Trade Area (AfCFTA): free trade in goods.',
-          rta_1114: 'United Kingdom - SACU and Mozambique: free trade in goods.',
+          rta_7: 'Southern African Customs Union (SACU): a customs union.',
           rta_45: 'Southern African Development Community (SADC): free trade in goods.',
           rta_621: 'EFTA - SACU: free trade in goods.',
-          rta_7: 'Southern African Customs Union (SACU): a customs union.',
           rta_752: 'MERCOSUR - SACU: lower customs on some goods.',
           rta_897: 'EU - SADC: free trade in goods.',
+          rta_1086: 'African Continental Free Trade Area (AfCFTA): free trade in goods.',
+          rta_1114: 'United Kingdom - SACU and Mozambique: free trade in goods.',
         },
       },
     ),
@@ -402,7 +402,11 @@ export const lesotho = countryModel({
   links: {
     sellsTo: table.links.sellsTo.LSO,
     ownsCompaniesIn: joined(
-      by.links.ownsCompaniesIn.imfDip.of(
+      by.links.ownsCompaniesIn.imfDip.of({ other: 3_513_000 }, 2025, {
+        at: 'IMF DIP, reported by partners, INWD_D_NETLA_FALL_ALL, counterpart LSO, sum of 69 small pairs',
+        note: 'All pairs come to 0.1 billion dollars, and the total of direct investment abroad in the record by kind to 0 billion dollars (2025), a difference of 0 billion dollars. Two things make that total larger: it leaves in the loans that companies abroad gave to their owners here, which this table takes off, and some countries value companies there at market prices and here by the books, as the USA does.',
+      }),
+      by.links.ownsCompaniesIn.imfDipMeasured.of(
         { MUS: 46_000_000, NLD: 4_700_000, USA: -58000000, ZAF: 61_780_000 },
         2025,
         {
@@ -414,10 +418,6 @@ export const lesotho = countryModel({
           }),
         },
       ),
-      by.links.ownsCompaniesIn.imfDipCompaniesOther.of({ other: 3_513_000 }, 2025, {
-        at: 'IMF DIP, reported by partners, INWD_D_NETLA_FALL_ALL, counterpart LSO, sum of 69 small pairs',
-        note: 'All pairs come to 0.1 billion dollars, and the total of direct investment abroad in the record by kind to 0 billion dollars (2025), a difference of 0 billion dollars. Two things make that total larger: it leaves in the loans that companies abroad gave to their owners here, which this table takes off, and some countries value companies there at market prices and here by the books, as the USA does.',
-      }),
     ),
   },
 
@@ -579,7 +579,7 @@ export const lesotho = countryModel({
   farms: {
     capitalPerWorker: estimatedBy(method.farmCapital),
     workers: by.farms.workers.of(
-      { employees: 0.2209, employers: 0.004942, alone: 0.7659, helping: 0.008312 },
+      { alone: 0.7659, employees: 0.2209, employers: 0.004942, helping: 0.008312 },
       2024,
       { at: 'EMP_TEMP_SEX_STE_ECO_NB, BA:13, ECO_AGGREGATE_AGR, 2024' },
     ),

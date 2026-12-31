@@ -32,11 +32,11 @@ export const djibouti = countryModel({
     }),
     deathsOfWorkingAge: estimatedBy(method.workingAgeDeathsFromAdultMortality),
     suicides: by.population.suicides.of(7.96, 2021),
-    beliefs: by.population.beliefs.of({ muslim: 0.94, other: 0.06 }, 2026, {
+    beliefs: by.population.beliefs.of({ other: 0.06, muslim: 0.94 }, 2026, {
       at: 'The World Factbook, edition of January 2026, africa/dj, People and Society: Religions',
       note: "The Factbook lists: Sunni Muslim 94% (nearly all Djiboutians), other 6% (mainly foreign-born residents - Shia Muslim, Christian, Hindu, Jewish, Baha'i, and atheist). We add up the groups it names into seven. The Factbook gives no year for these shares; 2026 is the year of its last edition.",
     }),
-    cameFrom: by.population.cameFrom.of({ SOM: 0.7932, ETH: 0.105, YEM: 0.0444 }, 2024),
+    cameFrom: by.population.cameFrom.of({ ETH: 0.105, SOM: 0.7932, YEM: 0.0444 }, 2024),
     netMigration: by.population.netMigration.of(0.00102, 2024),
   },
 
@@ -96,7 +96,7 @@ export const djibouti = countryModel({
     withoutCitizenshipByGroup: estimatedBy(method.migrantsByGroup),
     ageWithoutCitizenship: estimatedBy(method.noncitizenAge),
     workplaces: by.work.workplaces.iloWorkplaceSize.of(
-      { small: 0.5707, middle: 0.175, large: 0.2543 },
+      { large: 0.2543, middle: 0.175, small: 0.5707 },
       2025,
       {
         at: 'EMP_TEMP_SEX_ECO_EST_NB, BA:16955, making, building, mines and power, and market services, 2025',
@@ -121,7 +121,7 @@ export const djibouti = countryModel({
         method.detailSplitUs,
       ),
     ),
-    pay: estimatedBy(method.healthPayRelation, method.payByOccupationUsSpread),
+    pay: estimatedBy(method.payByOccupationUsSpread, method.healthPayRelation),
     byIsco: by.jobs.byIsco.of(
       {
         '1': 11_083,
@@ -191,7 +191,7 @@ export const djibouti = countryModel({
     yearsUntilRepaid: estimatedBy(method.fillMedian),
     trusted: estimatedBy(method.gapMedianPeers),
     stateOwesTo: by.state.stateOwesTo.imfMfs.of(
-      { abroad: 0.441, central_bank: 0.1889, banks: 0.0336, funds: 0, others: 0.3365 },
+      { abroad: 0.441, banks: 0.0336, central_bank: 0.1889, funds: 0, others: 0.3365 },
       2025,
       {
         at: 'IMF MFS_CBS, MFS_ODC, MFS_OFC, DJI, 2025, claims on central (S1311MIXED) and on state and local government (S13M1), over WEO GGXWDG_NGDP x NGDP. Abroad: World Bank external debt statistics DT.DOD.DECT.CD.GG.AR.US over WEO debt, end of 2024',
@@ -211,24 +211,24 @@ export const djibouti = countryModel({
   taxation: normalTaxation.adjusted({
     brings: by.taxation.brings.imfWorld.of(
       {
-        income: 0.0259561,
-        social: 0,
-        profit: 0.0177475,
-        consumption: 0.0548227,
-        property: 0.00336057,
-        trade: 0,
         other: 0.0119946,
+        consumption: 0.0548227,
+        income: 0.0259561,
+        profit: 0.0177475,
+        property: 0.00336057,
+        social: 0,
+        trade: 0,
       },
       2025,
       {
         at: words(
           'IMF WoRLD, sector S1311MIXED, 2024: taxes G11 + social security contributions G121, 11.03% of GDP; this kind is ',
           {
+            other: '10.5%',
+            consumption: '48.1%',
             income: '22.8%',
             profit: '15.6%',
-            consumption: '48.1%',
             property: '3.0%',
-            other: '10.5%',
             rest: '0.0%',
           },
           ' of the taxes, applied to tax_revenue',
@@ -291,45 +291,45 @@ export const djibouti = countryModel({
     exportsBilledIn: estimatedBy(method.billedFill),
     importsBilledIn: estimatedBy(method.billedFill),
     soldAtWorldPrice: by.abroad.soldAtWorldPrice.of(
-      { fuel: 0.007, metals: 0.0047, food: 0.3422 },
+      { food: 0.3422, fuel: 0.007, metals: 0.0047 },
       2023,
       {
         at: words(
           'World Bank ',
-          { fuel: 'TX.VAL.FUEL.ZS.UN', metals: 'TX.VAL.MMTL.ZS.UN', food: 'TX.VAL.FOOD.ZS.UN' },
+          { food: 'TX.VAL.FOOD.ZS.UN', fuel: 'TX.VAL.FUEL.ZS.UN', metals: 'TX.VAL.MMTL.ZS.UN' },
           ' x TX.VAL.MRCH.CD.WT / BX.GSR.GNFS.CD, mean of 2021, 2022, 2023',
         ),
       },
     ),
     boughtAtWorldPrice: by.abroad.boughtAtWorldPrice.of(
-      { fuel: 0.0701, metals: 0.005, food: 0.35 },
+      { food: 0.35, fuel: 0.0701, metals: 0.005 },
       2023,
       {
         at: words(
           'World Bank ',
-          { fuel: 'TM.VAL.FUEL.ZS.UN', metals: 'TM.VAL.MMTL.ZS.UN', food: 'TM.VAL.FOOD.ZS.UN' },
+          { food: 'TM.VAL.FOOD.ZS.UN', fuel: 'TM.VAL.FUEL.ZS.UN', metals: 'TM.VAL.MMTL.ZS.UN' },
           ' x TM.VAL.MRCH.CD.WT / BM.GSR.GNFS.CD, mean of 2021, 2022, 2023',
         ),
       },
     ),
     countryOwnsAbroad: by.abroad.countryOwnsAbroad.imfIipKinds.of(
-      { all: 0.5727, shares: 0.01081, loans: 0.4188, reserves: 0.1431 },
+      { all: 0.5727, loans: 0.4188, reserves: 0.1431, shares: 0.01081 },
       2025,
       {
         at: words(
           'IMF IIP, DJI, A_P, ',
-          { all: 'IIP,', shares: 'P_F5_MV,', loans: 'O,', reserves: 'R,' },
+          { all: 'IIP,', loans: 'O,', reserves: 'R,', shares: 'P_F5_MV,' },
           ' US dollars, 2025',
         ),
       },
     ),
     countryOwesAbroad: by.abroad.countryOwesAbroad.of(
-      { all: 1.402, direct: 0.5566, shares: 0, loans: 0.8449 },
+      { all: 1.402, direct: 0.5566, loans: 0.8449, shares: 0 },
       2025,
       {
         at: words(
           'IMF IIP, DJI, L_P, ',
-          { all: 'IIP,', direct: 'D,', shares: 'P_F5_MV,', loans: 'O,' },
+          { all: 'IIP,', direct: 'D,', loans: 'O,', shares: 'P_F5_MV,' },
           ' US dollars, 2025',
         ),
       },
@@ -350,7 +350,7 @@ export const djibouti = countryModel({
     }),
     rateOfOtherBanks: estimatedBy(method.policyRateAbroad),
     stateDebtAbroadIn: by.abroad.stateDebtAbroadIn.of(
-      { USD: 0.6957, EUR: 0.06128, other: 0.243 },
+      { other: 0.243, EUR: 0.06128, USD: 0.6957 },
       2025,
     ),
     countryOwesAbroadIn: estimatedBy(method.currencySharesFilled),
@@ -363,7 +363,10 @@ export const djibouti = countryModel({
   links: {
     sellsTo: table.links.sellsTo.DJI,
     ownsCompaniesIn: joined(
-      by.links.ownsCompaniesIn.imfDip.of(
+      by.links.ownsCompaniesIn.imfDip.of({ other: 4_317_000 }, 2025, {
+        at: 'IMF DIP, reported by partners, INWD_D_NETLA_FALL_ALL, counterpart DJI, sum of 62 small pairs',
+      }),
+      by.links.ownsCompaniesIn.imfDipMeasured.of(
         { BEL: 4_700_000, EST: 15_590_000, KOR: 58_100_000, MUS: 20_000_000 },
         2025,
         {
@@ -375,9 +378,6 @@ export const djibouti = countryModel({
           }),
         },
       ),
-      by.links.ownsCompaniesIn.imfDipCompaniesOther.of({ other: 4_317_000 }, 2025, {
-        at: 'IMF DIP, reported by partners, INWD_D_NETLA_FALL_ALL, counterpart DJI, sum of 62 small pairs',
-      }),
     ),
   },
 
@@ -569,8 +569,8 @@ export const djibouti = countryModel({
     livesAs: by.households.livesAs.of(
       {
         alone: 0.01261,
-        couple: 0.04799,
         couple_children: 0.5617,
+        couple: 0.04799,
         parent_alone: 0.062,
         wider: 0.3157,
       },
@@ -580,8 +580,8 @@ export const djibouti = countryModel({
           'GED_TWAP_HHT_NB, BX:15732, ',
           {
             alone: 'HHT_AGGREGATE_O,',
-            couple: 'HHT_AGGREGATE_C,',
             couple_children: 'HHT_AGGREGATE_K,',
+            couple: 'HHT_AGGREGATE_C,',
             parent_alone: 'HHT_AGGREGATE_L,',
             wider: 'HHT_AGGREGATE_E,',
           },
@@ -591,19 +591,19 @@ export const djibouti = countryModel({
     ),
     atWorkByHousehold: by.households.atWorkByHousehold.of(
       {
-        women: {
-          alone: 0.4047,
-          couple: 0.2089,
-          couple_children: 0.1259,
-          parent_alone: 0.2979,
-          wider: 0.1728,
-        },
         men: {
           alone: 0.7926,
-          couple: 0.6013,
           couple_children: 0.6712,
+          couple: 0.6013,
           parent_alone: 0.5752,
           wider: 0.4893,
+        },
+        women: {
+          alone: 0.4047,
+          couple_children: 0.1259,
+          couple: 0.2089,
+          parent_alone: 0.2979,
+          wider: 0.1728,
         },
       },
       2017,
@@ -611,16 +611,16 @@ export const djibouti = countryModel({
         at: words(
           'GED_PEPR_SEX_HHT_CHL_RT, BX:15732, ',
           {
-            'women.alone': 'SEX_F, HHT_AGGREGATE_O,',
             'men.alone': 'SEX_M, HHT_AGGREGATE_O,',
-            'women.couple': 'SEX_F, HHT_AGGREGATE_C,',
-            'men.couple': 'SEX_M, HHT_AGGREGATE_C,',
-            'women.couple_children': 'SEX_F, HHT_AGGREGATE_K,',
             'men.couple_children': 'SEX_M, HHT_AGGREGATE_K,',
-            'women.parent_alone': 'SEX_F, HHT_AGGREGATE_L,',
+            'men.couple': 'SEX_M, HHT_AGGREGATE_C,',
             'men.parent_alone': 'SEX_M, HHT_AGGREGATE_L,',
-            'women.wider': 'SEX_F, HHT_AGGREGATE_E,',
             'men.wider': 'SEX_M, HHT_AGGREGATE_E,',
+            'women.alone': 'SEX_F, HHT_AGGREGATE_O,',
+            'women.couple_children': 'SEX_F, HHT_AGGREGATE_K,',
+            'women.couple': 'SEX_F, HHT_AGGREGATE_C,',
+            'women.parent_alone': 'SEX_F, HHT_AGGREGATE_L,',
+            'women.wider': 'SEX_F, HHT_AGGREGATE_E,',
           },
           ' 2017',
         ),

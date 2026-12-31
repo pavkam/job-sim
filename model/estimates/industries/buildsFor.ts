@@ -24,19 +24,19 @@ const listEurostatNamaA64P5ConstructionShareSplit = guesses(
 );
 
 const shared = listEurostatNamaA64P5.of(
-  { homes_new: 0.161, homes_renovation: 0.119, business: 0.508, state: 0.213 },
+  { business: 0.508, homes_new: 0.161, homes_renovation: 0.119, state: 0.213 },
   2023,
   { note: note.constructionShareByBuyer2 },
 );
 const shared2 = listEurostatNamaA64P5.of(
-  { homes_new: 0.239, homes_renovation: 0.177, business: 0.409, state: 0.176 },
+  { business: 0.409, homes_new: 0.239, homes_renovation: 0.177, state: 0.176 },
   2023,
   {
     at: 'Median of the 31 measured countries of high income, scaled so that the four add up to 1 (they added up to 0.922)',
   },
 );
 const shared3 = listEurostatNamaA64P5.of(
-  { homes_new: 0.161, homes_renovation: 0.119, business: 0.508, state: 0.213 },
+  { business: 0.508, homes_new: 0.161, homes_renovation: 0.119, state: 0.213 },
   2023,
 );
 const shared4 = listEurostatNamaA64P5ConstructionShareSplit.of(

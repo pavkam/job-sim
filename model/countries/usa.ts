@@ -32,16 +32,17 @@ export const usa = countryModel({
     suicides: by.population.suicides.of(15.63, 2021),
     beliefs: by.population.beliefs.of(
       {
-        christian: 0.706,
-        muslim: 0.009,
-        unaffiliated: 0.228,
+        other: 0.024,
         buddhist: 0.007,
+        christian: 0.706,
         hindu: 0.007,
         jewish: 0.019,
-        other: 0.024,
+        muslim: 0.009,
+        unaffiliated: 0.228,
       },
       2014,
       {
+        at: 'The World Factbook, edition of January 2026, north-america/us, People and Society: Religions',
         note: "The Factbook lists: Protestant 46.5%, Roman Catholic 20.8%, Jewish 1.9%, Church of Jesus Christ 1.6%, other Christian 0.9%, Muslim 0.9%, Jehovah's Witness 0.8%, Buddhist 0.7%, Hindu 0.7%, other 1.8%, unaffiliated 22.8%, don't know/refused 0.6% (2014 est.). We add up the groups it names into seven.",
       },
     ),
@@ -55,7 +56,9 @@ export const usa = countryModel({
     force: by.work.force.of(177_432_218, 2025),
     employed: by.work.employed.of(169_834_570, 2025),
     unemployed: by.work.unemployed.of(0.04282, 2025),
-    outForAYear: by.work.outForAYear.of(0.137994, 2025),
+    outForAYear: by.work.outForAYear.of(0.137994, 2025, {
+      at: 'UNE_TUNE_SEX_AGE_DUR_NB_A; sex=SEX_T; DUR_AGGREGATE_MGE12 / the sum of all durations given; survey BA:453',
+    }),
     findWorkInAMonth: measured(
       share(0.2448),
       from.blsCpsFlows.at(
@@ -66,14 +69,20 @@ export const usa = countryModel({
       method.jobFindingUsCps,
     ),
     takePart: by.work.takePart.of(0.61631, 2025),
-    forTheState: by.work.forTheState.of(0.134199, 2025),
+    forTheState: by.work.forTheState.of(0.134199, 2025, {
+      at: 'EMP_TEMP_SEX_AGE_INS_NB_A; sex=SEX_T; survey BA:453',
+    }),
     selfEmployed: by.work.selfEmployed.of(0.06046, 2025),
     informal: estimatedBy(method.fillClusterMedian),
-    averagePay: by.work.averagePay.of(75275.1, 2025),
+    averagePay: by.work.averagePay.of(75275.1, 2025, {
+      at: 'EAR_EMTA_SEX_ECO_CUR_NB_A; ECO_SECTOR_TOTAL; CUR_TYPE_USD; survey BA:453 (monthly average of employees times 12)',
+    }),
     readyForAi: by.work.readyForAi.of(0.771, 2023),
     groups: estimatedBy(method.groupSplitOwn),
     payOfGroups: estimatedBy(method.payByGroup),
-    payMedian: by.work.payMedian.of(0.7143, 2025),
+    payMedian: by.work.payMedian.of(0.7143, 2025, {
+      at: 'EAR_EMTM_SEX_NB_A / EAR_EMTA_SEX_NB_A; SEX_T; survey BA:453',
+    }),
     bestPaidTenthFrom: estimatedBy(method.payTopTenth),
     paySpreadWithin: estimatedBy(method.paySpreadWithin),
     payOfTenths: by.work.payOfTenths.of(
@@ -91,8 +100,12 @@ export const usa = countryModel({
       },
       2025,
     ),
-    bornAbroad: by.work.bornAbroad.of(0.2009, 2025),
-    withoutCitizenship: by.work.withoutCitizenship.of(0.0945, 2025),
+    bornAbroad: by.work.bornAbroad.of(0.2009, 2025, {
+      at: 'ILOSTAT EMP_TEMP_SEX_OCU_CBR_NB_A, 2025, survey BA:453, OCU_ISCO08_TOTAL, CBR_BIR_FOREIGN / CBR_BIR_TOTAL',
+    }),
+    withoutCitizenship: by.work.withoutCitizenship.of(0.0945, 2025, {
+      at: 'ILOSTAT EMP_TEMP_SEX_OCU_CCT_NB_A, 2025, survey BA:453, OCU_ISCO08_TOTAL, CCT_CIT_NONCIT / CCT_CIT_TOTAL',
+    }),
     bornAbroadByGroup: estimatedBy(method.migrantsByGroup),
     withoutCitizenshipByGroup: estimatedBy(method.migrantsByGroup),
     tiedToTheirJob: estimatedBy(method.jobTiedStay),
@@ -109,7 +122,7 @@ export const usa = countryModel({
     lowestPay: by.work.lowestPay.oecdMinimumWage.of(0.241, 2025),
     agreementsCover: by.work.agreementsCover.oecdAgreements.of(0.112, 2025),
     workplaces: measured(
-      share({ small: 0.09655, middle: 0.1596, large: 0.7438 }),
+      share({ large: 0.7438, middle: 0.1596, small: 0.09655 }),
       from.censusSusb.at(
         'us_state_naics_detailedsizes_2022, United States, Total, EMPL',
         2022,
@@ -278,7 +291,9 @@ export const usa = countryModel({
   // The state
 
   state: {
-    income: by.state.income.oecdTaxes.of(0.260601, 2025),
+    income: by.state.income.oecdTaxes.of(0.260601, 2025, {
+      at: 'OECD Global Revenue Statistics (DF_RSGLOBAL), sector S13, 2024, 25.45% of GDP; over IMF WoRLD revenue G1 2024 (29.79% of GDP): 85.4% of the state income; times the state income of the WEO, 30.50% of GDP (2025)',
+    }),
     spends: by.state.spends.imfOutlook.of(0.37558446, 2025),
     onWelfare: by.state.onWelfare.of(0.077983, 2024),
     onUnemployment: by.state.onUnemployment.oecdSocx.of(0.00113, 2023),
@@ -310,7 +325,7 @@ export const usa = countryModel({
       note: 'End of 2025. loans and deposits 61.8, bonds 0.0, shares 0.0 billion dollars. A fund that the country counts outside the state is not in it, nor are the reserves of the central bank.',
     }),
     stateOwesTo: measured(
-      share({ abroad: 0.2822, central_bank: 0.121, banks: 0.07746, funds: 0.3189, others: 0.2004 }),
+      share({ abroad: 0.2822, banks: 0.07746, central_bank: 0.121, funds: 0.3189, others: 0.2004 }),
       from.usFedZ1.at(
         'Z.1, 2026:Q3, tables F3.2.s and F3.4.s, holders of Treasury and municipal securities over FL893061105 + FL893062005',
         2026,
@@ -323,9 +338,9 @@ export const usa = countryModel({
     ),
     invests: by.state.invests.oecdGovernmentAccounts.of(0.03259, 2025),
     stateOwesIn: by.state.stateOwesIn.wbPublicDebtCurrency.of(
-      { USD: 0.99638, other: 0.00362 },
+      { other: 0.00362, USD: 0.99638 },
       2026,
-      { note: { USD: '', other: 'All foreign money together: the source does not split it.' } },
+      { note: { other: 'All foreign money together: the source does not split it.', USD: '' } },
     ),
     budgetRule: measured(
       share({ no_number: 1 }),
@@ -341,15 +356,30 @@ export const usa = countryModel({
   taxation: normalTaxation.adjusted({
     brings: by.taxation.brings.oecdTaxes.of(
       {
-        income: 0.104076,
-        social: 0.0617754,
-        profit: 0.0231926,
-        consumption: 0.0394202,
-        property: 0.0290313,
-        trade: 0.00292096,
         other: 0.000184135,
+        consumption: 0.0394202,
+        income: 0.104076,
+        profit: 0.0231926,
+        property: 0.0290313,
+        social: 0.0617754,
+        trade: 0.00292096,
       },
       2025,
+      {
+        at: words(
+          'OECD Global Revenue Statistics (DF_RSGLOBAL), sector S13, 2024, 25.45% of GDP; this kind is ',
+          {
+            other: '0.1%',
+            consumption: '15.1%',
+            income: '39.9%',
+            profit: '8.9%',
+            property: '11.1%',
+            social: '23.7%',
+            trade: '1.1%',
+          },
+          ' of the taxes, applied to tax_revenue',
+        ),
+      },
     ),
   }),
 
@@ -357,13 +387,22 @@ export const usa = countryModel({
     fullTimePay: estimatedBy(method.taxAveragePay),
     incomeTaxFrom: estimatedBy(method.taxStepsLaw),
     incomeTaxTakes: estimatedBy(method.taxStepsLaw),
-    workerPaysFrom: by.taxLaw.workerPaysFrom.of({ s1: 0, s2: 2.3953 }, 2025),
-    workerPays: by.taxLaw.workerPays.of({ s1: 0.0765, s2: 0.0145 }, 2025),
+    workerPaysFrom: by.taxLaw.workerPaysFrom.of({ s1: 0, s2: 2.3953 }, 2025, {
+      at: 'DSD_TAX_SSC@DF_SSC_EMPLOYEE, USA, 2025, over the average wage 73520',
+    }),
+    workerPays: by.taxLaw.workerPays.of({ s1: 0.0765, s2: 0.0145 }, 2025, {
+      at: 'DSD_TAX_SSC@DF_SSC_EMPLOYEE, USA, 2025, over the average wage 73520',
+    }),
     companyPaysFrom: by.taxLaw.companyPaysFrom.of(
       { s1: 0, s2: 1.1425, s3: 28.7432, s4: 32.6441 },
       2025,
+      { at: 'DSD_TAX_SSC@DF_SSC_EMPLOYER, USA, 2025, over the average wage 73520' },
     ),
-    companyPays: by.taxLaw.companyPays.of({ s1: 0.0825, s2: 0.0765, s3: 0.0145, s4: 0.0235 }, 2025),
+    companyPays: by.taxLaw.companyPays.of(
+      { s1: 0.0825, s2: 0.0765, s3: 0.0145, s4: 0.0235 },
+      2025,
+      { at: 'DSD_TAX_SSC@DF_SSC_EMPLOYER, USA, 2025, over the average wage 73520' },
+    ),
   },
 
   // Money and banks
@@ -386,11 +425,15 @@ export const usa = countryModel({
         '2% since January 2012',
       ),
     ),
-    heldDown: by.money.heldDown.imfInterventions.of({ no: 1 }, 2022),
+    heldDown: by.money.heldDown.imfInterventions.of({ no: 1 }, 2022, {
+      note: 'Its rate was near zero from 2008-12 to 2016-11 and from 2020-03 to 2022-04. It bought 0% and 0% of GDP a year',
+    }),
   },
 
   banks: {
-    moneyKeptForTime: by.banks.moneyKeptForTime.of(0.607, 2025),
+    moneyKeptForTime: by.banks.moneyKeptForTime.of(0.607, 2025, {
+      note: 'Of companies’ money 42%, of people’s 68%',
+    }),
     capital: by.banks.capital.of(0.0917, 2025),
     capitalForRisk: by.banks.capitalForRisk.of(0.1628, 2020),
     badLoans: by.banks.badLoans.of(0.00960307384, 2025),
@@ -403,14 +446,19 @@ export const usa = countryModel({
         "A property adviser's market survey, not official statistics; advisers count differently",
       ),
     ),
-    countryOwesBanksAbroad: by.banks.countryOwesBanksAbroad.of(5_027_000_000_000, 2025),
+    countryOwesBanksAbroad: by.banks.countryOwesBanksAbroad.of(5_027_000_000_000, 2025, {
+      at: 'WS_LBS_D_PUB, 2025-Q4, stocks, claims, loans and deposits (G), all reporting countries (5A), counterparty US',
+    }),
     countryOwesAbroadWithinAYear: by.banks.countryOwesAbroadWithinAYear.wbQeds.of(0.3214, 2025),
   },
 
   // Trade, and what is owned abroad
 
   abroad: {
-    inWhatHouseholdsBuy: by.abroad.inWhatHouseholdsBuy.figaro.of(0.1187, 2024),
+    inWhatHouseholdsBuy: by.abroad.inWhatHouseholdsBuy.figaro.of(0.1187, 2024, {
+      at: 'FIGARO naio_10_fcp_ii4, 2024, c_dest US, column P3_S14 (households), with the imports of every industry for the content of home-made products',
+      note: 'Of what households buy, 6.8% is imported as it is or bought abroad and 5.0% is the imported part of things made at home. At basic prices, without taxes on products.',
+    }),
     fuel: by.abroad.fuel.of(0.0052, 2025, {
       note: 'Exports of fuel 1.2% of GDP, imports 0.7%. Positive: the country loses when the price falls.',
     }),
@@ -425,70 +473,72 @@ export const usa = countryModel({
     sentHome: by.abroad.sentHome.of(0.000303708, 2025),
     sentAway: by.abroad.sentAway.of(0.00346211, 2025),
     exportsBilledIn: by.abroad.exportsBilledIn.of(
-      { USD: 0.9582, EUR: 0.0129, other: 0.0289 },
+      { other: 0.0289, EUR: 0.0129, USD: 0.9582 },
       2023,
       { note: 'Trade in goods. Its own money is the US dollar.' },
     ),
     importsBilledIn: by.abroad.importsBilledIn.of(
-      { USD: 0.9479, EUR: 0.0302, other: 0.0219 },
+      { other: 0.0219, EUR: 0.0302, USD: 0.9479 },
       2023,
       { note: 'Trade in goods. Its own money is the US dollar.' },
     ),
     soldAtWorldPrice: by.abroad.soldAtWorldPrice.of(
-      { fuel: 0.1161, metals: 0.0186, food: 0.0598 },
+      { food: 0.0598, fuel: 0.1161, metals: 0.0186 },
       2025,
     ),
     boughtAtWorldPrice: by.abroad.boughtAtWorldPrice.of(
-      { fuel: 0.0599, metals: 0.0184, food: 0.0554 },
+      { food: 0.0554, fuel: 0.0599, metals: 0.0184 },
       2025,
     ),
     countryOwnsAbroad: by.abroad.countryOwnsAbroad.imfIipKinds.of(
       {
         all: 1.39,
-        direct: 0.4477,
-        shares: 0.4903,
         bonds: 0.1321,
+        derivatives: 0.06189,
+        direct: 0.4477,
         loans: 0.2131,
         reserves: 0.04521,
-        derivatives: 0.06189,
+        shares: 0.4903,
       },
       2025,
     ),
     countryOwesAbroad: by.abroad.countryOwesAbroad.of(
       {
         all: 2.099,
-        direct: 0.4691,
-        shares: 0.7165,
         bonds: 0.5213,
-        loans: 0.3301,
         derivatives: 0.06218,
+        direct: 0.4691,
+        loans: 0.3301,
+        shares: 0.7165,
       },
       2025,
     ),
     earns: by.abroad.earns.of(
       {
         all: 0.04928,
-        direct: 0.02235,
-        shares: 0.01188,
         bonds: 0.005663,
+        direct: 0.02235,
         loans: 0.009176,
         reserves: 0.0002089,
+        shares: 0.01188,
       },
       2025,
     ),
     pays: by.abroad.pays.of(
-      { all: 0.05009, direct: 0.01119, shares: 0.008287, bonds: 0.01952, loans: 0.01109 },
+      { all: 0.05009, bonds: 0.01952, direct: 0.01119, loans: 0.01109, shares: 0.008287 },
       2025,
     ),
     rateOfOtherBanks: estimatedBy(method.policyRateAbroad),
-    sellsMachines: by.abroad.sellsMachines.of(0.068068, 2023),
+    sellsMachines: by.abroad.sellsMachines.of(0.068068, 2023, {
+      at: 'naio_10_fcp_ii4; c_orig=US; all c_dest but its own; ind_ava=J62_63+C26+C28; all ind_use; 2023',
+    }),
     countryDebtAbroadIn: by.abroad.countryDebtAbroadIn.of(
-      { USD: 0.9182, EUR: 0.04538, other: 0.03637 },
+      { other: 0.03637, EUR: 0.04538, USD: 0.9182 },
       2025,
       {
         at: words(
           'IMF IIPCC, USA, L_P, DLNRES_DIC, ',
-          { USD: 'XDC', EUR: 'EUR', other: '_T less the others' },
+          { other: '_T less the others', EUR: 'EUR', USD: 'XDC' },
           ' over _T, USD, 2025',
         ),
         note: words(
@@ -499,8 +549,14 @@ export const usa = countryModel({
     ),
     countryOwnsAbroadIn: estimatedBy(method.currencySharesFilled),
     countryOwesAbroadIn: by.abroad.countryOwesAbroadIn.of(
-      { USD: 0.965, EUR: 0.02014, other: 0.0149 },
+      { other: 0.0149, EUR: 0.02014, USD: 0.965 },
       2025,
+      {
+        note: words(
+          'Shares and stakes 55%: its own money, in which they are priced; bonds and loans 45%: the IMF by currency, ',
+          { USD: '2026-Q2. This is its own money', rest: '2026-Q2' },
+        ),
+      },
     ),
     agreements: table.abroad.agreements.USA,
   },
@@ -508,7 +564,11 @@ export const usa = countryModel({
   links: {
     sellsTo: table.links.sellsTo.USA,
     holdsStateBondsOf: joined(
-      by.links.holdsStateBondsOf.imfHoldings.of(
+      by.links.holdsStateBondsOf.imfHoldings.of({ other: 329_400_000_000 }, 2025, {
+        at: 'Sum of 218 smaller pairs of the same source',
+        note: 'All partners each below 0.1% of the GDP of USA, 218 of them, added up.',
+      }),
+      by.links.holdsStateBondsOf.imfHoldingsMeasured.of(
         {
           BRA: 36_930_000_000,
           CAN: 93_510_000_000,
@@ -521,10 +581,6 @@ export const usa = countryModel({
         },
         2025,
       ),
-      by.links.holdsStateBondsOf.imfHoldingsPairsFloor.of({ other: 329_400_000_000 }, 2025, {
-        at: 'Sum of 218 smaller pairs of the same source',
-        note: 'All partners each below 0.1% of the GDP of USA, 218 of them, added up.',
-      }),
     ),
     holdsBondsOf: table.links.holdsBondsOf.USA,
     holdsSharesOf: table.links.holdsSharesOf.USA,
@@ -588,15 +644,15 @@ export const usa = countryModel({
     soldAbroad: table.industries.soldAbroad.USA,
     groups: estimatedBy(method.groupBySector),
     buildsFor: measured(
-      share({ homes_new: 0.24, homes_renovation: 0.171, business: 0.349, state: 0.239 }),
+      share({ business: 0.349, homes_new: 0.24, homes_renovation: 0.171, state: 0.239 }),
       from.censusC30.at(
         words(
           'Census C30, value of construction put in place, not seasonally adjusted, sum of the twelve months of 2025: ',
           {
+            business: 'private nonresidential,',
             homes_new: 'private new single family + new multifamily,',
             homes_renovation:
               'private residential less new single family and new multifamily (improvements),',
-            business: 'private nonresidential,',
             state: 'total public construction,',
           },
           ' over all private and public construction',
@@ -616,9 +672,14 @@ export const usa = countryModel({
     bankLoans: estimatedBy(method.bankLoansCompaniesCredit),
     loanRate: by.companies.loanRate.wbLendingRate.of(0.0325, 2021),
     cash: by.companies.cash.oecdFinBs.of(0.1775, 2025),
-    profitsOwnedAbroad: by.companies.profitsOwnedAbroad.of(0.042, 2023),
+    profitsOwnedAbroad: by.companies.profitsOwnedAbroad.of(0.042, 2023, {
+      at: 'IMF BOP, debit: D_F5_D4S (direct investment income on equity, with reinvested earnings) + P_F5_D4S (portfolio equity income), 2021, 2022, 2023, 0.0186 of GDP (World Bank NY.GDP.MKTP.CD); over GDP times one minus the labour share (0.4419 of GDP)',
+    }),
     profitsFromAbroad: by.companies.profitsFromAbroad.of(0.0342, 2023),
-    machinesFromAbroad: by.companies.machinesFromAbroad.of(0.2451, 2023),
+    machinesFromAbroad: by.companies.machinesFromAbroad.of(0.2451, 2023, {
+      at: 'naio_10_fcp_ii4; c_dest=US; ind_ava=J62_63+C26+C28; all ind_use; 2023',
+      note: 'Imported over all use of software and computer services, computers and electronics, and machinery (J62_63 0.10, C26 0.49, C28 0.35)',
+    }),
     marketValue: by.companies.marketValue.of(2.24045, 2025),
     pricePerProfit: by.companies.pricePerProfit.of(22.61, 2026, {
       note: 'Median of the trailing price-to-earnings ratios of 4770 listed companies; a median of companies, not the price of the whole market over its profits',
@@ -658,16 +719,16 @@ export const usa = countryModel({
     closedForLackOfSales: withRest(
       measured(
         share({
-          admin_support: 0.243,
-          arts_sport: 0.264,
-          construction: 0.183,
-          education: 0.241,
-          info_comms: 0.311,
           mining: 0.281,
-          personal_household: 0.236,
-          real_estate: 0.15,
-          retail: 0.28,
+          construction: 0.183,
           wholesale: 0.234,
+          retail: 0.28,
+          info_comms: 0.311,
+          real_estate: 0.15,
+          admin_support: 0.243,
+          education: 0.241,
+          arts_sport: 0.264,
+          personal_household: 0.236,
         }),
         from.censusAbs2017.at(
           words('AB1700CSCB01, CEASEOPS LM / (LS - LI), FIRMPDEMP, NAICS ', {
@@ -686,14 +747,14 @@ export const usa = countryModel({
           words(
             'Answer "inadequate cash flow or sales". Several answers were allowed. Relative standard error of the count ',
             {
-              admin_support: '5.7%',
-              arts_sport: '10.4%',
-              education: '15.7%',
-              info_comms: '8.9%',
               mining: '16.1%',
-              personal_household: '7.8%',
-              real_estate: '7.2%',
               wholesale: '3.2%',
+              info_comms: '8.9%',
+              real_estate: '7.2%',
+              admin_support: '5.7%',
+              education: '15.7%',
+              arts_sport: '10.4%',
+              personal_household: '7.8%',
               rest: '4.6%',
             },
           ),
@@ -705,16 +766,16 @@ export const usa = countryModel({
     closedOwnerRetired: withRest(
       measured(
         share({
-          admin_support: 0.222,
-          arts_sport: 0.141,
-          construction: 0.345,
-          education: 0.186,
-          info_comms: 0.137,
           mining: 0.141,
-          personal_household: 0.213,
-          real_estate: 0.216,
-          retail: 0.221,
+          construction: 0.345,
           wholesale: 0.265,
+          retail: 0.221,
+          info_comms: 0.137,
+          real_estate: 0.216,
+          admin_support: 0.222,
+          education: 0.186,
+          arts_sport: 0.141,
+          personal_household: 0.213,
         }),
         from.censusAbs2017.at(
           words('AB1700CSCB01, CEASEOPS LJ / (LS - LI), FIRMPDEMP, NAICS ', {
@@ -733,16 +794,16 @@ export const usa = countryModel({
           words(
             'Answer "owner retired". Several answers were allowed. Relative standard error of the count ',
             {
-              admin_support: '7.2%',
-              arts_sport: '12.2%',
-              construction: '3.2%',
-              education: '16.7%',
-              info_comms: '13.5%',
               mining: '23.4%',
-              personal_household: '6.4%',
-              real_estate: '6.7%',
-              retail: '4.4%',
+              construction: '3.2%',
               wholesale: '7.5%',
+              retail: '4.4%',
+              info_comms: '13.5%',
+              real_estate: '6.7%',
+              admin_support: '7.2%',
+              education: '16.7%',
+              arts_sport: '12.2%',
+              personal_household: '6.4%',
             },
           ),
         ),
@@ -753,16 +814,16 @@ export const usa = countryModel({
     closedSold: withRest(
       measured(
         share({
-          admin_support: 0.24,
-          arts_sport: 0.338,
-          construction: 0.0967,
-          education: 0.277,
-          info_comms: 0.315,
           mining: 0.282,
-          personal_household: 0.304,
-          real_estate: 0.295,
-          retail: 0.344,
+          construction: 0.0967,
           wholesale: 0.254,
+          retail: 0.344,
+          info_comms: 0.315,
+          real_estate: 0.295,
+          admin_support: 0.24,
+          education: 0.277,
+          arts_sport: 0.338,
+          personal_household: 0.304,
         }),
         from.censusAbs2017.at(
           words('AB1700CSCB01, CEASEOPS LQ / (LS - LI), FIRMPDEMP, NAICS ', {
@@ -781,14 +842,14 @@ export const usa = countryModel({
           words(
             'Answer "owner sold the business". Several answers were allowed. Relative standard error of the count ',
             {
-              admin_support: '7.2%',
-              arts_sport: '6.9%',
-              construction: '8.2%',
-              education: '8%',
-              info_comms: '10.3%',
               mining: '18%',
-              personal_household: '6.7%',
+              construction: '8.2%',
               retail: '3.3%',
+              info_comms: '10.3%',
+              admin_support: '7.2%',
+              education: '8%',
+              arts_sport: '6.9%',
+              personal_household: '6.7%',
               rest: '6.5%',
             },
           ),
@@ -800,16 +861,16 @@ export const usa = countryModel({
     closedOtherReason: withRest(
       measured(
         share({
-          admin_support: 0.238,
-          arts_sport: 0.223,
-          construction: 0.218,
-          education: 0.284,
-          info_comms: 0.191,
           mining: 0.307,
-          personal_household: 0.199,
-          real_estate: 0.205,
-          retail: 0.173,
+          construction: 0.218,
           wholesale: 0.205,
+          retail: 0.173,
+          info_comms: 0.191,
+          real_estate: 0.205,
+          admin_support: 0.238,
+          education: 0.284,
+          arts_sport: 0.223,
+          personal_household: 0.199,
         }),
         from.censusAbs2017.at(
           words('AB1700CSCB01, CEASEOPS LR / (LS - LI), FIRMPDEMP, NAICS ', {
@@ -828,16 +889,16 @@ export const usa = countryModel({
           words(
             'Answer "another reason". Several answers were allowed. Relative standard error of the count ',
             {
-              admin_support: '6.3%',
-              arts_sport: '9.5%',
-              construction: '4.4%',
-              education: '9.1%',
-              info_comms: '9.4%',
               mining: '11.6%',
-              personal_household: '8.1%',
-              real_estate: '6.9%',
-              retail: '3.3%',
+              construction: '4.4%',
               wholesale: '5.8%',
+              retail: '3.3%',
+              info_comms: '9.4%',
+              real_estate: '6.9%',
+              admin_support: '6.3%',
+              education: '9.1%',
+              arts_sport: '9.5%',
+              personal_household: '8.1%',
             },
           ),
         ),
@@ -859,7 +920,8 @@ export const usa = countryModel({
 
   farms: {
     capitalPerWorker: estimatedBy(method.farmCapital),
-    workers: by.farms.workers.of({ employees: 0.7161, alone: 0.275, helping: 0.008955 }, 2025, {
+    workers: by.farms.workers.of({ alone: 0.275, employees: 0.7161, helping: 0.008955 }, 2025, {
+      at: 'EMP_TEMP_SEX_STE_ECO_NB, BA:453, ECO_AGGREGATE_AGR, 2025',
       note: note.farmWorkersByStatus2,
     }),
     familiesMake: measured(
@@ -933,9 +995,11 @@ export const usa = countryModel({
       ),
     ),
     mortgages: by.households.mortgages.of(0.46203, 2024, {
+      at: 'IMF Global Debt Database GDD, F3T4_S14_POGDP_PT (household loans and debt securities, % of GDP): all household debt 0.69354 of GDP, times the share of home loans',
       note: 'Loans for homes are 66.6% of all that households owe on loans, to every lender (OECD table 7HH, F4B long-term over F4), 2025-Q4',
     }),
     otherDebt: by.households.otherDebt.of(0.23151, 2024, {
+      at: 'IMF Global Debt Database GDD, F3T4_S14_POGDP_PT (household loans and debt securities, % of GDP): all household debt 0.69354 of GDP, times one minus the share of home loans',
       note: 'Loans for homes are 66.6% of all that households owe on loans, to every lender (OECD table 7HH, F4B long-term over F4), 2025-Q4',
     }),
     loansWithMovingRate: estimatedBy(method.runningLoansUsa),
@@ -1028,28 +1092,28 @@ export const usa = countryModel({
     debtService: by.households.debtService.of(0.081, 2026),
     holds: measured(
       share({
-        equity_listed: 0.33487,
-        business_unlisted: 0.086037,
-        housing: 0.25604,
-        deposits: 0.09932,
         bonds: 0.027774,
+        business_unlisted: 0.086037,
+        deposits: 0.09932,
+        equity_listed: 0.33487,
+        housing: 0.25604,
         pensions: 0.19596,
       }),
       from.fedDfa.at(
         words('DFA dfa-networth-levels-detail.csv, 2026:Q3, sum of all wealth groups: ', {
-          equity_listed: 'Corporate equities and mutual fund shares',
-          business_unlisted: 'Miscellaneous other equity',
-          housing: 'Real estate',
-          deposits: 'Deposits + Money market fund shares',
           bonds: 'Debt securities',
+          business_unlisted: 'Miscellaneous other equity',
+          deposits: 'Deposits + Money market fund shares',
+          equity_listed: 'Corporate equities and mutual fund shares',
+          housing: 'Real estate',
           pensions:
             'Life insurance reserves + Annuities + DC pension entitlements + DB pension entitlements',
         }),
         2026,
         {
-          equity_listed: 'Mutual fund shares are counted here although some funds hold bonds',
           business_unlisted:
             'Equity in businesses that are not corporations (the Financial Accounts item for noncorporate business)',
+          equity_listed: 'Mutual fund shares are counted here although some funds hold bonds',
           pensions:
             'Includes the promises of defined-benefit pensions, which the household survey does not count',
           rest: '',
@@ -1134,31 +1198,62 @@ export const usa = countryModel({
     livesAs: by.households.livesAs.of(
       {
         alone: 0.13,
-        couple: 0.2082,
         couple_children: 0.4378,
+        couple: 0.2082,
         parent_alone: 0.06491,
         wider: 0.1591,
       },
       2025,
+      {
+        at: words(
+          'GED_TWAP_HHT_NB, BA:453, ',
+          {
+            alone: 'HHT_AGGREGATE_O,',
+            couple_children: 'HHT_AGGREGATE_K,',
+            couple: 'HHT_AGGREGATE_C,',
+            parent_alone: 'HHT_AGGREGATE_L,',
+            wider: 'HHT_AGGREGATE_E,',
+          },
+          ' 2025',
+        ),
+      },
     ),
     atWorkByHousehold: by.households.atWorkByHousehold.of(
       {
-        women: {
-          alone: 0.8217,
-          couple: 0.8133,
-          couple_children: 0.727,
-          parent_alone: 0.7757,
-          wider: 0.704,
-        },
         men: {
           alone: 0.8513,
-          couple: 0.8935,
           couple_children: 0.9316,
+          couple: 0.8935,
           parent_alone: 0.86,
           wider: 0.7991,
         },
+        women: {
+          alone: 0.8217,
+          couple_children: 0.727,
+          couple: 0.8133,
+          parent_alone: 0.7757,
+          wider: 0.704,
+        },
       },
       2025,
+      {
+        at: words(
+          'GED_PEPR_SEX_HHT_CHL_RT, BA:453, ',
+          {
+            'men.alone': 'SEX_M, HHT_AGGREGATE_O,',
+            'men.couple_children': 'SEX_M, HHT_AGGREGATE_K,',
+            'men.couple': 'SEX_M, HHT_AGGREGATE_C,',
+            'men.parent_alone': 'SEX_M, HHT_AGGREGATE_L,',
+            'men.wider': 'SEX_M, HHT_AGGREGATE_E,',
+            'women.alone': 'SEX_F, HHT_AGGREGATE_O,',
+            'women.couple_children': 'SEX_F, HHT_AGGREGATE_K,',
+            'women.couple': 'SEX_F, HHT_AGGREGATE_C,',
+            'women.parent_alone': 'SEX_F, HHT_AGGREGATE_L,',
+            'women.wider': 'SEX_F, HHT_AGGREGATE_E,',
+          },
+          ' 2025',
+        ),
+      },
     ),
     otherEarner: estimatedBy(method.otherEarner),
     online: by.households.online.of(0.9469, 2024),
@@ -1167,7 +1262,7 @@ export const usa = countryModel({
 
   homes: {
     tenure: by.homes.tenure.oecdHm13.of(
-      { own_outright: 0.2598, own_mortgage: 0.3932, rent_market: 0.3307, other: 0.01627 },
+      { other: 0.01627, own_mortgage: 0.3932, own_outright: 0.2598, rent_market: 0.3307 },
       2023,
       {
         note: {

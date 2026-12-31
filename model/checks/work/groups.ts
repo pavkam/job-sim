@@ -9,7 +9,7 @@ export const groups: readonly Check[] = [
     '2026-12-29',
     '8 numbers worked out again from the words of the method and what it starts from, with a script of its own. All agree within half a percent or rounding.',
   ).of({
-    'AFG AGO ALB ARE AUS AUT BDI BEL BEN BFA BGD BGR BHS BIH BLR BLZ BOL BRA BRB BRN BTN BWA CHE CHL CIV COD COL CRI CYP CZE DEU DNK DOM ECU EGY ESP EST ETH FIN FJI FRA GAB GBR GEO GHA GIN GMB GNB GRC GTM GUY HND HRV HUN IDN IND IRL IRN IRQ ISL ITA JAM JOR JPN KEN KGZ KHM LAO LBN LKA LSO LTU LUX LVA MDG MDV MEX MKD MLI MMR MNE MNG MOZ MUS MWI NER NGA NLD NOR NPL PAK PAN PER PHL PNG POL PRT PSE ROU RUS RWA SGP SLE SLV SOM SRB STP SUR SVK SVN SWE SWZ TGO THA TJK TLS TON TUN TUR TZA UGA URY USA VNM VUT WSM ZMB ZWE ARG ARM AZE BHR CAN CHN CMR COG COM CPV CUB DJI DZA GUM HKG HTI ISR KAZ KOR KWT LBR LBY LCA MAC MAR MDA MLT MRT MYS NAM NCL NIC NZL OMN PRI PRY PYF QAT SAU SDN SEN SLB TCD TKM TTO TWN UKR UZB VCT VEN YEM ZAF WLD':
+    'AFG AGO ALB ARE ARG ARM AUS AUT AZE BDI BEL BEN BFA BGD BGR BHR BHS BIH BLR BLZ BOL BRA BRB BRN BTN BWA CAN CHE CHL CHN CIV CMR COD COG COL COM CPV CRI CUB CYP CZE DEU DJI DNK DOM DZA ECU EGY ESP EST ETH FIN FJI FRA GAB GBR GEO GHA GIN GMB GNB GRC GTM GUM GUY HKG HND HRV HTI HUN IDN IND IRL IRN IRQ ISL ISR ITA JAM JOR JPN KAZ KEN KGZ KHM KOR KWT LAO LBN LBR LBY LCA LKA LSO LTU LUX LVA MAC MAR MDA MDG MDV MEX MKD MLI MLT MMR MNE MNG MOZ MRT MUS MWI MYS NAM NCL NER NGA NIC NLD NOR NPL NZL OMN PAK PAN PER PHL PNG POL PRI PRT PRY PSE PYF QAT ROU RUS RWA SAU SDN SEN SGP SLB SLE SLV SOM SRB STP SUR SVK SVN SWE SWZ TCD TGO THA TJK TKM TLS TON TTO TUN TUR TWN TZA UGA UKR URY USA UZB VCT VEN VNM VUT WLD WSM YEM ZAF ZMB ZWE':
       'whole',
   }),
   check(
@@ -326,35 +326,6 @@ export const groups: readonly Check[] = [
     ZMB: [0, 2212, 2024],
     ZWE: [0, 1823, 2025],
   }),
-  check(
-    'second_source',
-    'agrees',
-    'reviewer-1',
-    '2026-12-28',
-    'Recomputed from a fresh read of the survey BB:{a} ({b}) and the ILO model ISCO majors with the published group mapping; difference is the largest gap in percentage points over the eight groups.',
-    from.workSurveys,
-  ).with(['off', 'a', 'b'], {
-    BDI: [0, 7040, 2020],
-    BEN: [0, 426, 2022],
-    COD: [0, 7091, 2020],
-    GNB: [0, 15952, 2022],
-    MLI: [0, 16232, 2022],
-    MOZ: [0, 8363, 2022],
-    NPL: [0, 7344, 2022],
-    STP: [0, 16233, 2017],
-    SUR: [0, 15691, 2016],
-    TGO: [0, 16196, 2022],
-    TON: [0, 16119, 2025],
-    TUN: [0, 16926, 2021],
-  }),
-  check(
-    'second_source',
-    'differs_explained',
-    'reviewer-1',
-    '2026-12-28',
-    'Recomputed from a fresh read of the survey BA:259 (2023) and the ILO model ISCO majors with the published group mapping; difference is the largest gap in percentage points over the eight groups. The survey has no codes for some ISCO major group; the researcher fills it from the cluster median, we did not.',
-    from.workSurveys,
-  ).with(['off'], { JPN: [8.995] }),
   check('total', 'agrees', 'reviewer-1', '2026-12-28', 'Eight group shares add up to one.').with(
     ['value', 'off'],
     {
@@ -528,12 +499,12 @@ export const groups: readonly Check[] = [
       VEN: [1, 0],
       VNM: [1, 0],
       VUT: [1, 0],
+      WLD: [1, 0],
       WSM: [1, 0],
       YEM: [1, -0.0001],
       ZAF: [1, 0.0001],
       ZMB: [1, 0.0001],
       ZWE: [1, -0.0002],
-      WLD: [1, 0],
     },
   ),
   check(
@@ -704,6 +675,27 @@ export const groups: readonly Check[] = [
     ZWE: { farming: [0.592542, -2.62] },
   }),
   check(
+    'second_source',
+    'agrees',
+    'reviewer-1',
+    '2026-12-28',
+    'Recomputed from a fresh read of the survey BB:{a} ({b}) and the ILO model ISCO majors with the published group mapping; difference is the largest gap in percentage points over the eight groups.',
+    from.workSurveys,
+  ).with(['off', 'a', 'b'], {
+    BDI: [0, 7040, 2020],
+    BEN: [0, 426, 2022],
+    COD: [0, 7091, 2020],
+    GNB: [0, 15952, 2022],
+    MLI: [0, 16232, 2022],
+    MOZ: [0, 8363, 2022],
+    NPL: [0, 7344, 2022],
+    STP: [0, 16233, 2017],
+    SUR: [0, 15691, 2016],
+    TGO: [0, 16196, 2022],
+    TON: [0, 16119, 2025],
+    TUN: [0, 16926, 2021],
+  }),
+  check(
     'range',
     'differs_open',
     'reviewer-1',
@@ -727,4 +719,12 @@ export const groups: readonly Check[] = [
     TJK: { farming: [0.419552, -28.23] },
     TON: { farming: [0.219963, 6.95] },
   }),
+  check(
+    'second_source',
+    'differs_explained',
+    'reviewer-1',
+    '2026-12-28',
+    'Recomputed from a fresh read of the survey BA:259 (2023) and the ILO model ISCO majors with the published group mapping; difference is the largest gap in percentage points over the eight groups. The survey has no codes for some ISCO major group; the researcher fills it from the cluster median, we did not.',
+    from.workSurveys,
+  ).with(['off'], { JPN: [8.995] }),
 ];

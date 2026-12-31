@@ -5,9 +5,10 @@
 // the buying industry. Codes that join several of our kinds of business give each the group figure (modelled); input flows
 // are shared by the number of ISIC divisions. Writes data/facts/countries_figaro.csv and data/checks/countries_figaro.csv,
 // with each number compared to its WIOD 2014 value. RESUME=1 uses the saved downloads. Downloads are parsed, never executed.
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
-import { quote, readTable } from './lib/csv.mjs';
+import { mkdirSync } from 'node:fs';
+import { quote } from './lib/csv.mjs';
 import { curl } from './lib/download.mjs';
+import { existsSync, readFileSync, readTable, save, writeFileSync } from './lib/tables.mjs';
 
 const RAW = 'data/raw/figaro';
 const READ = '2026-12-29';
@@ -173,3 +174,4 @@ writeFileSync(RAW + '/jumps.json', JSON.stringify(jumps));
 const inputChecks = checks.filter(c => c[1] === 'sector_inputs' && c[4] === 'wiod_2016');
 console.log('inputs: ' + inputChecks.length + ' compared with WIOD, ' + inputChecks.filter(c => c[7] === 'agrees').length + ' within 5 points');
 console.log(facts.length + ' facts; household share more than 5 points from WIOD 2014: ' + jumps.length);
+await save();

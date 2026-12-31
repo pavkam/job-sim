@@ -8,7 +8,7 @@ export const loanYears: readonly Check[] = [
     '2026-12-30',
     'No second source was found.',
   ).of({
-    'USA JPN FRA ITA PRT SVN LVA FIN ESP IRL AUS AUT BEL BGR CAN CZE DEU DNK EST GBR GRC HRV HUN ISR KOR LTU LUX MEX NLD POL ROU SVK SWE':
+    'AUS AUT BEL BGR CAN CZE DEU DNK ESP EST FIN FRA GBR GRC HRV HUN IRL ISR ITA JPN KOR LTU LUX LVA MEX NLD POL PRT ROU SVK SVN SWE USA':
       'whole',
   }),
 ];

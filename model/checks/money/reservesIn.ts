@@ -12,6 +12,6 @@ export const reservesIn: readonly Check[] = [
   )
     .own()
     .with(['value', 'off'], {
-      WLD: { USD: [1, 0], EUR: [1, 0], JPY: [1, 0], GBP: [1, 0], CNY: [1, 0], other: [1, 0] },
+      WLD: { other: [1, 0], CNY: [1, 0], EUR: [1, 0], GBP: [1, 0], JPY: [1, 0], USD: [1, 0] },
     }),
 ];

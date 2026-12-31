@@ -5,21 +5,6 @@ export const findWorkInAMonth: readonly Check[] = [
   check(
     'recalculated',
     'agrees',
-    'developer-2',
-    '2026-12-29',
-    'Worked out again from the words of the method by someone who did not enter it',
-  ).with(['value', 'off'], { WLD: [0.123958, 0] }),
-  check(
-    'recalculated',
-    'agrees',
-    'reviewer-2',
-    '2026-12-29',
-    'Average of 180 countries weighted by employment, worked out again. Difference in percentage points.',
-    from.teamLabourGroups,
-  ).with(['value', 'off'], { WLD: [0.123958, 0] }),
-  check(
-    'recalculated',
-    'agrees',
     'reviewer-2',
     '2026-12-29',
     'Line fitted again on the 35 countries with a published rate (slope -1.094, correlation -0.86) and applied to the share of long-term unemployed, held between 0.5% and 30%. Difference in percentage points.',
@@ -172,6 +157,30 @@ export const findWorkInAMonth: readonly Check[] = [
     ZWE: [0.045816, -0.002],
   }),
   check(
+    'range',
+    'agrees',
+    'researcher-1',
+    '2026-12-29',
+    'Fitted value inside the range 0.5% to 30% a month.',
+  )
+    .own()
+    .of({
+      'AFG AGO ALB ARE ARG ARM AUS AZE BDI BEN BFA BGD BHR BHS BLR BLZ BOL BRA BRB BRN BTN BWA CHL CHN CIV CMR COD COG COL COM CPV CRI CUB DJI DOM DZA ECU EGY FJI GAB GBR GEO GHA GIN GMB GNB GTM GUM GUY HKG HND HTI IDN IND IRN IRQ ISR JAM JOR JPN KAZ KEN KGZ KWT LAO LBN LBR LBY LCA LKA LSO MAR MDA MDG MDV MLI MLT MMR MNG MOZ MRT MUS MWI NAM NCL NER NGA NPL NZL OMN PAK PAN PNG PRI PRY PSE PYF QAT RUS RWA SAU SDN SGP SLB SLE SOM STP SUR SWZ TCD TGO THA TJK TKM TTO TUN TWN TZA UGA UKR UZB VCT VEN VNM VUT WSM YEM ZAF ZMB ZWE':
+        'whole',
+    }),
+  check(
+    'second_source',
+    'no_second_source',
+    'researcher-1',
+    '2026-12-29',
+    'No published monthly job finding rate for this country; the 35 published countries are all European, Turkey or the USA.',
+  )
+    .own()
+    .of({
+      'AFG AGO ALB ARE ARG ARM AUS AZE BDI BEN BFA BGD BHR BHS BLR BLZ BOL BRA BRB BRN BTN BWA CAN CHL CHN CIV CMR COD COG COL COM CPV CRI CUB DJI DOM DZA ECU EGY ETH FJI GAB GBR GEO GHA GIN GMB GNB GTM GUM GUY HKG HND HTI IDN IND IRN IRQ ISR JAM JOR JPN KAZ KEN KGZ KHM KOR KWT LAO LBN LBR LBY LCA LKA LSO MAC MAR MDA MDG MDV MEX MLI MLT MMR MNG MOZ MRT MUS MWI MYS NAM NCL NER NGA NIC NPL NZL OMN PAK PAN PER PHL PNG PRI PRY PSE PYF QAT RUS RWA SAU SDN SEN SGP SLB SLE SLV SOM STP SUR SWZ TCD TGO THA TJK TKM TLS TON TTO TUN TWN TZA UGA UKR URY UZB VCT VEN VNM VUT WSM YEM ZAF ZMB ZWE':
+        'whole',
+    }),
+  check(
     'source_reread',
     'agrees',
     'reviewer-2',
@@ -213,6 +222,18 @@ export const findWorkInAMonth: readonly Check[] = [
     TUR: [0.119773, 0.003],
   }),
   check(
+    'range',
+    'agrees',
+    'researcher-3',
+    '2026-12-29',
+    'monthly rate between 1% and 60%; no independent second source with the same definition',
+  )
+    .own()
+    .of({
+      'AUT BEL BGR BIH CHE CYP CZE DEU DNK ESP EST FIN FRA GRC HRV HUN IRL ISL ITA LTU LUX LVA MKD MNE NLD NOR POL PRT ROU SRB SVK SVN SWE TUR':
+        'whole',
+    }),
+  check(
     'source_reread',
     'agrees',
     'reviewer-2',
@@ -220,6 +241,15 @@ export const findWorkInAMonth: readonly Check[] = [
     'Quarterly shares read again at Eurostat, lfsi_long_q, and turned into a month: mean of the last two quarters published (2025-Q2 and 2026-Q2, a year apart), as the record says; the method speaks of four. Difference in percentage points.',
     from.eurostatLfsiLongQ,
   ).with(['value', 'off'], { BIH: [0.013344, -0.004] }),
+  check(
+    'range',
+    'differs_open',
+    'researcher-1',
+    '2026-12-29',
+    'Fitted value inside the range 0.5% to 30% a month.',
+  )
+    .own()
+    .of({ 'CAN ETH KHM KOR MAC MEX MYS NIC PER PHL SEN SLV TLS TON URY': 'whole' }),
   check(
     'source_reread',
     'agrees',
@@ -239,57 +269,27 @@ export const findWorkInAMonth: readonly Check[] = [
   check(
     'range',
     'agrees',
-    'researcher-1',
-    '2026-12-29',
-    'Fitted value inside the range 0.5% to 30% a month.',
-  )
-    .own()
-    .of({
-      'AFG AGO ALB ARE ARG ARM AUS AZE BDI BEN BFA BGD BHR BHS BLR BLZ BOL BRA BRB BRN BTN BWA CHL CHN CIV CMR COD COG COL COM CPV CRI CUB DJI DOM DZA ECU EGY FJI GAB GBR GEO GHA GIN GMB GNB GTM GUM GUY HKG HND HTI IDN IND IRN IRQ ISR JAM JOR JPN KAZ KEN KGZ KWT LAO LBN LBR LBY LCA LKA LSO MAR MDA MDG MDV MLI MLT MMR MNG MOZ MRT MUS MWI NAM NCL NER NGA NPL NZL OMN PAK PAN PNG PRI PRY PSE PYF QAT RUS RWA SAU SDN SGP SLB SLE SOM STP SUR SWZ TCD TGO THA TJK TKM TTO TUN TWN TZA UGA UKR UZB VCT VEN VNM VUT WSM YEM ZAF ZMB ZWE':
-        'whole',
-    }),
-  check(
-    'second_source',
-    'no_second_source',
-    'researcher-1',
-    '2026-12-29',
-    'No published monthly job finding rate for this country; the 35 published countries are all European, Turkey or the USA.',
-  )
-    .own()
-    .of({
-      'AFG AGO ALB ARE ARG ARM AUS AZE BDI BEN BFA BGD BHR BHS BLR BLZ BOL BRA BRB BRN BTN BWA CAN CHL CHN CIV CMR COD COG COL COM CPV CRI CUB DJI DOM DZA ECU EGY ETH FJI GAB GBR GEO GHA GIN GMB GNB GTM GUM GUY HKG HND HTI IDN IND IRN IRQ ISR JAM JOR JPN KAZ KEN KGZ KHM KOR KWT LAO LBN LBR LBY LCA LKA LSO MAC MAR MDA MDG MDV MEX MLI MLT MMR MNG MOZ MRT MUS MWI MYS NAM NCL NER NGA NIC NPL NZL OMN PAK PAN PER PHL PNG PRI PRY PSE PYF QAT RUS RWA SAU SDN SEN SGP SLB SLE SLV SOM STP SUR SWZ TCD TGO THA TJK TKM TLS TON TTO TUN TWN TZA UGA UKR URY UZB VCT VEN VNM VUT WSM YEM ZAF ZMB ZWE':
-        'whole',
-    }),
-  check(
-    'range',
-    'differs_open',
-    'researcher-1',
-    '2026-12-29',
-    'Fitted value inside the range 0.5% to 30% a month.',
-  )
-    .own()
-    .of({ 'CAN ETH KHM KOR MAC MEX MYS NIC PER PHL SEN SLV TLS TON URY': 'whole' }),
-  check(
-    'range',
-    'agrees',
-    'researcher-3',
-    '2026-12-29',
-    'monthly rate between 1% and 60%; no independent second source with the same definition',
-  )
-    .own()
-    .of({
-      'AUT BEL BGR BIH CHE CYP CZE DEU DNK ESP EST FIN FRA GRC HRV HUN IRL ISL ITA LTU LUX LVA MKD MNE NLD NOR POL PRT ROU SRB SVK SVN SWE TUR':
-        'whole',
-    }),
-  check(
-    'range',
-    'agrees',
     'researcher-3',
     '2026-12-29',
     'US monthly job finding usually 0.2-0.3 in CPS flows; no second source read yet',
   )
     .own()
     .of({ USA: 'whole' }),
+  check(
+    'recalculated',
+    'agrees',
+    'developer-2',
+    '2026-12-29',
+    'Worked out again from the words of the method by someone who did not enter it',
+  ).with(['value', 'off'], { WLD: [0.123958, 0] }),
+  check(
+    'recalculated',
+    'agrees',
+    'reviewer-2',
+    '2026-12-29',
+    'Average of 180 countries weighted by employment, worked out again. Difference in percentage points.',
+    from.teamLabourGroups,
+  ).with(['value', 'off'], { WLD: [0.123958, 0] }),
   check(
     'range',
     'no_second_source',

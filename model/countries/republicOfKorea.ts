@@ -31,7 +31,7 @@ export const republicOfKorea = countryModel({
     deathsOfWorkingAge: estimatedBy(method.workingAgeDeathsFromAdultMortality),
     suicides: by.population.suicides.of(27.53, 2021),
     beliefs: by.population.beliefs.of(
-      { christian: 0.23, unaffiliated: 0.6, buddhist: 0.16 },
+      { buddhist: 0.16, christian: 0.23, unaffiliated: 0.6 },
       2021,
       {
         at: 'The World Factbook, edition of January 2026, east-n-southeast-asia/ks, People and Society: Religions',
@@ -123,7 +123,7 @@ export const republicOfKorea = countryModel({
     lowestPay: by.work.lowestPay.oecdMinimumWage.of(0.596, 2025),
     agreementsCover: by.work.agreementsCover.oecdAgreements.of(0.162, 2024),
     workplaces: by.work.workplaces.oecdCompanySize.of(
-      { small: 0.4395, middle: 0.2268, large: 0.3337 },
+      { large: 0.3337, middle: 0.2268, small: 0.4395 },
       2020,
     ),
     payWhereTheyCameFrom: estimatedBy(method.migrantsHome),
@@ -270,7 +270,7 @@ export const republicOfKorea = countryModel({
       note: 'End of 2025. loans and deposits 23.3, bonds 38.4, shares 505.1 billion dollars. A fund that the country counts outside the state is not in it, nor are the reserves of the central bank.',
     }),
     stateOwesTo: by.state.stateOwesTo.imfMfs.of(
-      { abroad: 0.1997, central_bank: 0.02598, banks: 0.1905, funds: 0, others: 0.5838 },
+      { abroad: 0.1997, banks: 0.1905, central_bank: 0.02598, funds: 0, others: 0.5838 },
       2024,
       {
         at: 'IMF MFS_CBS, MFS_ODC, MFS_OFC, KOR, 2024, claims on central (S1311MIXED) and on state and local government (S13M1), over WEO GGXWDG_NGDP x NGDP. Abroad: public_debt_held_abroad 2024',
@@ -289,26 +289,26 @@ export const republicOfKorea = countryModel({
   taxation: normalTaxation.adjusted({
     brings: by.taxation.brings.imfWorld.of(
       {
-        income: 0.0697272,
-        social: 0.0560644,
-        profit: 0.0371205,
-        consumption: 0.0625131,
-        property: 0.0143986,
-        trade: 0.00428526,
         other: 0.0124742,
+        consumption: 0.0625131,
+        income: 0.0697272,
+        profit: 0.0371205,
+        property: 0.0143986,
+        social: 0.0560644,
+        trade: 0.00428526,
       },
       2025,
       {
         at: words(
           'IMF WoRLD, sector S13, 2024: taxes G11 + social security contributions G121, 16.90% of GDP; this kind is ',
           {
-            income: '27.2%',
-            social: '21.9%',
-            profit: '14.5%',
-            consumption: '24.4%',
-            property: '5.6%',
-            trade: '1.7%',
             other: '4.9%',
+            consumption: '24.4%',
+            income: '27.2%',
+            profit: '14.5%',
+            property: '5.6%',
+            social: '21.9%',
+            trade: '1.7%',
           },
           ' of the taxes, applied to tax_revenue',
         ),
@@ -404,65 +404,65 @@ export const republicOfKorea = countryModel({
     sentHome: by.abroad.sentHome.of(0.00375762, 2025),
     sentAway: by.abroad.sentAway.of(0.00760431, 2025),
     exportsBilledIn: by.abroad.exportsBilledIn.of(
-      { USD: 0.831, EUR: 0.068, own: 0.028, other: 0.073 },
+      { other: 0.073, EUR: 0.068, own: 0.028, USD: 0.831 },
       2023,
       { note: note.exportsBilledIn6 },
     ),
     importsBilledIn: by.abroad.importsBilledIn.of(
-      { USD: 0.806, EUR: 0.058, own: 0.067, other: 0.069 },
+      { other: 0.069, EUR: 0.058, own: 0.067, USD: 0.806 },
       2023,
       { note: 'Trade in goods. The Chinese yuan has 2%, inside other.' },
     ),
     soldAtWorldPrice: by.abroad.soldAtWorldPrice.of(
-      { fuel: 0.0623, metals: 0.0209, food: 0.0134 },
+      { food: 0.0134, fuel: 0.0623, metals: 0.0209 },
       2025,
     ),
     boughtAtWorldPrice: by.abroad.boughtAtWorldPrice.of(
-      { fuel: 0.2073, metals: 0.0572, food: 0.0531 },
+      { food: 0.0531, fuel: 0.2073, metals: 0.0572 },
       2025,
     ),
     countryOwnsAbroad: by.abroad.countryOwnsAbroad.imfIipKinds.of(
       {
         all: 1.524,
-        direct: 0.4444,
-        shares: 0.5188,
         bonds: 0.1472,
+        derivatives: 0.01915,
+        direct: 0.4444,
         loans: 0.1669,
         reserves: 0.2275,
-        derivatives: 0.01915,
+        shares: 0.5188,
       },
       2025,
     ),
     countryOwesAbroad: by.abroad.countryOwesAbroad.of(
       {
         all: 1.053,
-        direct: 0.1711,
-        shares: 0.4838,
         bonds: 0.2414,
-        loans: 0.1318,
         derivatives: 0.02509,
+        direct: 0.1711,
+        loans: 0.1318,
+        shares: 0.4838,
       },
       2025,
     ),
     earns: by.abroad.earns.of(
-      { all: 0.03839, direct: 0.01652, shares: 0.009157, bonds: 0.004308, loans: 0.008399 },
+      { all: 0.03839, bonds: 0.004308, direct: 0.01652, loans: 0.008399, shares: 0.009157 },
       2025,
       {
         at: words(
           'IMF BOP, KOR, CD_T, ',
           {
             all: '_T_F_D4P,',
-            direct: 'D_F_D4P,',
-            shares: 'P_F5_D4S,',
             bonds: 'P_F3_D41,',
+            direct: 'D_F_D4P,',
             loans: 'O_F_D4P,',
+            shares: 'P_F5_D4S,',
           },
           ' US dollars, 2025',
         ),
       },
     ),
     pays: by.abroad.pays.of(
-      { all: 0.02236, direct: 0.009208, shares: 0.005021, bonds: 0.004746, loans: 0.00338 },
+      { all: 0.02236, bonds: 0.004746, direct: 0.009208, loans: 0.00338, shares: 0.005021 },
       2025,
     ),
     rateOfOtherBanks: estimatedBy(method.policyRateAbroad),
@@ -470,12 +470,12 @@ export const republicOfKorea = countryModel({
       at: 'naio_10_fcp_ii4; c_orig=KR; all c_dest but its own; ind_ava=J62_63+C26+C28; all ind_use; 2023',
     }),
     countryDebtAbroadIn: by.abroad.countryDebtAbroadIn.of(
-      { own: 0.3338, USD: 0.4976, EUR: 0.04902, other: 0.1196 },
+      { other: 0.1196, EUR: 0.04902, own: 0.3338, USD: 0.4976 },
       2025,
     ),
     countryOwnsAbroadIn: estimatedBy(method.currencySharesFilled),
     countryOwesAbroadIn: by.abroad.countryOwesAbroadIn.of(
-      { own: 0.7348, USD: 0.1981, EUR: 0.01951, other: 0.0476 },
+      { other: 0.0476, EUR: 0.01951, own: 0.7348, USD: 0.1981 },
       2025,
       {
         note: words(
@@ -679,7 +679,7 @@ export const republicOfKorea = countryModel({
   farms: {
     capitalPerWorker: estimatedBy(method.farmCapital),
     workers: by.farms.workers.of(
-      { employees: 0.07211, employers: 0.04036, alone: 0.6361, helping: 0.2514 },
+      { alone: 0.6361, employees: 0.07211, employers: 0.04036, helping: 0.2514 },
       2025,
       { at: 'EMP_TEMP_SEX_STE_ECO_NB, BA:222, ECO_AGGREGATE_AGR, 2025' },
     ),
@@ -776,7 +776,7 @@ export const republicOfKorea = countryModel({
 
   homes: {
     tenure: by.homes.tenure.oecdHm13.of(
-      { own_outright: 0.5802, rent_market: 0.3336, rent_reduced: 0.04974, other: 0.03646 },
+      { other: 0.03646, own_outright: 0.5802, rent_market: 0.3336, rent_reduced: 0.04974 },
       2023,
       {
         at: 'HM1.3, sheet HM1.3.A1, Korea, 2023',

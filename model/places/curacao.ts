@@ -30,7 +30,7 @@ export const curacao = placeOnMap({
     }),
     deathsOfWorkingAge: estimatedBy(method.workingAgeDeathsFromAdultMortality),
     beliefs: by.population.beliefs.of(
-      { christian: 0.895, unaffiliated: 0.06, other: 0.044 },
+      { other: 0.044, christian: 0.895, unaffiliated: 0.06 },
       2011,
       {
         at: 'The World Factbook, edition of January 2026, central-america-n-caribbean/uc, People and Society: Religions',
@@ -111,21 +111,21 @@ export const curacao = placeOnMap({
     sentHome: by.abroad.sentHome.of(0.0538205, 2023),
     sentAway: by.abroad.sentAway.of(0.0431729, 2023),
     exportsBilledIn: by.abroad.exportsBilledIn.of(
-      { USD: 0.683, EUR: 0.06, own: 0.257, other: 0 },
+      { other: 0, EUR: 0.06, own: 0.257, USD: 0.683 },
       2023,
     ),
     importsBilledIn: by.abroad.importsBilledIn.of(
-      { USD: 0.717, EUR: 0.256, own: 0.016, other: 0.011 },
+      { other: 0.011, EUR: 0.256, own: 0.016, USD: 0.717 },
       2023,
     ),
     earns: by.abroad.earns.of(
       {
         all: 0.03375,
-        direct: 0.002506,
-        shares: 0.004203,
         bonds: 0.01261,
+        direct: 0.002506,
         loans: 0.009421,
         reserves: 0.005001,
+        shares: 0.004203,
       },
       2025,
       {
@@ -136,7 +136,7 @@ export const curacao = placeOnMap({
       },
     ),
     pays: by.abroad.pays.of(
-      { all: 0.05168, direct: 0.02883, shares: 0.00006226, bonds: 0.02096, loans: 0.001833 },
+      { all: 0.05168, bonds: 0.02096, direct: 0.02883, loans: 0.001833, shares: 0.00006226 },
       2025,
       {
         note: {

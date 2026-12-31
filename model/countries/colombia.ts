@@ -36,7 +36,7 @@ export const colombia = countryModel({
     deathsOfWorkingAge: estimatedBy(method.workingAgeDeathsFromAdultMortality),
     suicides: by.population.suicides.of(4.96, 2021),
     beliefs: by.population.beliefs.of(
-      { christian: 0.815, unaffiliated: 0.154, other: 0.021 },
+      { other: 0.021, christian: 0.815, unaffiliated: 0.154 },
       2023,
       {
         at: 'The World Factbook, edition of January 2026, south-america/co, People and Society: Religions',
@@ -107,7 +107,7 @@ export const colombia = countryModel({
     lowestPay: by.work.lowestPay.oecdMinimumWage.of(0.905, 2025),
     agreementsCover: by.work.agreementsCover.oecdAgreements.of(0.157, 2016),
     workplaces: by.work.workplaces.iloWorkplaceSize.of(
-      { small: 0.6316, middle: 0.1143, large: 0.2541 },
+      { large: 0.2541, middle: 0.1143, small: 0.6316 },
       2025,
       {
         at: 'EMP_TEMP_SEX_ECO_EST_NB, BA:358, making, building, mines and power, and market services, 2025',
@@ -127,7 +127,7 @@ export const colombia = countryModel({
         at: 'OECD DF_REMUN, factor of average annual wage, employees: mean of general practitioners and specialists',
         note: note.payByOccupation2,
       }),
-      estimatedBy(method.healthPayRelation, method.payByOccupationUsSpread),
+      estimatedBy(method.payByOccupationUsSpread, method.healthPayRelation),
     ),
     byIsco: by.jobs.byIsco.of(
       {
@@ -233,7 +233,7 @@ export const colombia = countryModel({
       note: 'End of 2025. loans and deposits 5.7, bonds 1.5, shares 0.3 billion dollars. A fund that the country counts outside the state is not in it, nor are the reserves of the central bank.',
     }),
     stateOwesTo: by.state.stateOwesTo.imfMfs.of(
-      { abroad: 0.4223, central_bank: 0.03337, banks: 0.1468, funds: 0.3588, others: 0.03873 },
+      { abroad: 0.4223, banks: 0.1468, central_bank: 0.03337, funds: 0.3588, others: 0.03873 },
       2025,
       {
         at: 'IMF MFS_CBS, MFS_ODC, MFS_OFC, COL, 2025, claims on central (S1311MIXED) and on state and local government (S13M1), over WEO GGXWDG_NGDP x NGDP. Abroad: World Bank external debt statistics DT.DOD.DECT.CD.GG.AR.US over WEO debt, end of 2025',
@@ -247,7 +247,7 @@ export const colombia = countryModel({
     ),
     invests: by.state.invests.oecdGovernmentAccounts.of(0.02371, 2024),
     stateOwesIn: by.state.stateOwesIn.wbPublicDebtCurrency.of(
-      { own: 0.77318, other: 0.22682 },
+      { other: 0.22682, own: 0.77318 },
       2026,
     ),
     budgetRule: by.state.budgetRule.imfFiscalRulesWb.of({ unread: 1 }, 2021, {
@@ -259,26 +259,26 @@ export const colombia = countryModel({
   taxation: normalTaxation.adjusted({
     brings: by.taxation.brings.oecdTaxes.of(
       {
-        income: 0.0145135,
-        social: 0,
-        profit: 0.0520775,
-        consumption: 0.059926,
-        property: 0.00882739,
-        trade: 0.003421,
         other: 0.0039387,
+        consumption: 0.059926,
+        income: 0.0145135,
+        profit: 0.0520775,
+        property: 0.00882739,
+        social: 0,
+        trade: 0.003421,
       },
       2025,
       {
         at: words(
           'OECD Global Revenue Statistics (DF_RSGLOBAL), sector S1311, 2024, 14.66% of GDP; this kind is ',
           {
-            income: '10.2%',
-            social: '0.0%',
-            profit: '36.5%',
-            consumption: '42.0%',
-            property: '6.2%',
-            trade: '2.4%',
             other: '2.8%',
+            consumption: '42.0%',
+            income: '10.2%',
+            profit: '36.5%',
+            property: '6.2%',
+            social: '0.0%',
+            trade: '2.4%',
           },
           ' of the taxes, applied to tax_revenue',
         ),
@@ -367,60 +367,60 @@ export const colombia = countryModel({
     sentHome: by.abroad.sentHome.of(0.0289567, 2025),
     sentAway: by.abroad.sentAway.of(0.000938882, 2025),
     exportsBilledIn: by.abroad.exportsBilledIn.of(
-      { USD: 0.9649, EUR: 0.006481, own: 0.0274, other: 0.001181 },
+      { other: 0.001181, EUR: 0.006481, own: 0.0274, USD: 0.9649 },
       2023,
     ),
     importsBilledIn: estimatedBy(method.billedFill),
     soldAtWorldPrice: by.abroad.soldAtWorldPrice.of(
-      { fuel: 0.3117, metals: 0.0163, food: 0.1402 },
+      { food: 0.1402, fuel: 0.3117, metals: 0.0163 },
       2025,
     ),
     boughtAtWorldPrice: by.abroad.boughtAtWorldPrice.of(
-      { fuel: 0.0768, metals: 0.0141, food: 0.1146 },
+      { food: 0.1146, fuel: 0.0768, metals: 0.0141 },
       2025,
     ),
     countryOwnsAbroad: by.abroad.countryOwnsAbroad.imfIipKinds.of(
       {
         all: 0.6751,
-        direct: 0.1843,
-        shares: 0.1399,
         bonds: 0.1137,
+        derivatives: 0.002856,
+        direct: 0.1843,
         loans: 0.09051,
         reserves: 0.1438,
-        derivatives: 0.002856,
+        shares: 0.1399,
       },
       2025,
     ),
     countryOwesAbroad: by.abroad.countryOwesAbroad.of(
       {
         all: 1.113,
-        direct: 0.6272,
-        shares: 0.01313,
         bonds: 0.2413,
-        loans: 0.2314,
         derivatives: 0.00001038,
+        direct: 0.6272,
+        loans: 0.2314,
+        shares: 0.01313,
       },
       2025,
     ),
     earns: by.abroad.earns.of(
       {
         all: 0.02108,
-        direct: 0.009487,
-        shares: 0.001615,
         bonds: 0.002431,
+        direct: 0.009487,
         loans: 0.00254,
         reserves: 0.00501,
+        shares: 0.001615,
       },
       2025,
     ),
     pays: by.abroad.pays.of(
-      { all: 0.04876, direct: 0.01908, shares: 0.0005916, bonds: 0.01468, loans: 0.0144 },
+      { all: 0.04876, bonds: 0.01468, direct: 0.01908, loans: 0.0144, shares: 0.0005916 },
       2025,
     ),
     rateOfOtherBanks: estimatedBy(method.policyRateAbroad),
     sellsMachines: estimatedBy(method.machineExportSplit),
     stateDebtAbroadIn: by.abroad.stateDebtAbroadIn.of(
-      { USD: 0.9133, EUR: 0.07734, other: 0.009367 },
+      { other: 0.009367, EUR: 0.07734, USD: 0.9133 },
       2025,
     ),
     countryOwnsAbroadIn: estimatedBy(method.currencySharesFilled),
@@ -434,7 +434,11 @@ export const colombia = countryModel({
       at: 'US Treasury TIC, table 3, column for_treas_pos, Colombia, 2025-12: 44170 million dollars',
     }),
     holdsBondsOf: joined(
-      by.links.holdsBondsOf.imfHoldings.of(
+      by.links.holdsBondsOf.imfHoldings.of({ other: 2_212_000_000 }, 2025, {
+        at: 'Sum of 221 smaller pairs of the same source',
+        note: 'All partners each below 0.1% of the GDP of COL, 221 of them, added up.',
+      }),
+      by.links.holdsBondsOf.imfHoldingsMeasured.of(
         {
           CAN: 680_100_000,
           FRA: 1_326_000_000,
@@ -453,12 +457,12 @@ export const colombia = countryModel({
           }),
         },
       ),
-      by.links.holdsBondsOf.imfHoldingsPairsFloor.of({ other: 2_212_000_000 }, 2025, {
-        at: 'Sum of 221 smaller pairs of the same source',
-        note: 'All partners each below 0.1% of the GDP of COL, 221 of them, added up.',
-      }),
     ),
     holdsSharesOf: joined(
+      by.links.holdsSharesOf.imfHoldings.of({ other: 1_152_000_000 }, 2025, {
+        at: 'Sum of 220 smaller pairs of the same source',
+        note: 'All partners each below 0.1% of the GDP of COL, 220 of them, added up.',
+      }),
       by.links.holdsSharesOf.imfHoldingsMeasured.of(
         {
           CYM: 706_200_000,
@@ -480,13 +484,13 @@ export const colombia = countryModel({
           }),
         },
       ),
-      by.links.holdsSharesOf.imfHoldings.of({ other: 1_152_000_000 }, 2025, {
-        at: 'Sum of 220 smaller pairs of the same source',
-        note: 'All partners each below 0.1% of the GDP of COL, 220 of them, added up.',
-      }),
     ),
     ownsCompaniesIn: joined(
-      by.links.ownsCompaniesIn.imfDip.of(
+      by.links.ownsCompaniesIn.imfDip.of({ other: 1_384_000_000 }, 2025, {
+        at: 'IMF DIP, reported by partners, INWD_D_NETLA_FALL_ALL, counterpart COL, sum of 73 small pairs',
+        note: 'All pairs come to 34.1 billion dollars, and the total of direct investment abroad in the record by kind to 84.2 billion dollars (2025), a difference of -50.1 billion dollars. Two things make that total larger: it leaves in the loans that companies abroad gave to their owners here, which this table takes off, and some countries value companies there at market prices and here by the books, as the USA does.',
+      }),
+      by.links.ownsCompaniesIn.imfDipMeasured.of(
         {
           BRA: 2_240_000_000,
           CHL: 3_741_000_000,
@@ -515,13 +519,9 @@ export const colombia = countryModel({
           }),
         },
       ),
-      by.links.ownsCompaniesIn.imfDip.of({ LUX: 895_000_000 }, 2023, {
+      by.links.ownsCompaniesIn.imfDipMeasured.of({ LUX: 895_000_000 }, 2023, {
         at: 'IMF DIP, LUX, reported, INWD_D_NETLA_FALL_ALL, counterpart COL, 2023',
         note: 'COL does not report, so this is what LUX reports. Many companies there only pass the money on to other countries.',
-      }),
-      by.links.ownsCompaniesIn.imfDipCompaniesOther.of({ other: 1_384_000_000 }, 2025, {
-        at: 'IMF DIP, reported by partners, INWD_D_NETLA_FALL_ALL, counterpart COL, sum of 73 small pairs',
-        note: 'All pairs come to 34.1 billion dollars, and the total of direct investment abroad in the record by kind to 84.2 billion dollars (2025), a difference of -50.1 billion dollars. Two things make that total larger: it leaves in the loans that companies abroad gave to their owners here, which this table takes off, and some countries value companies there at market prices and here by the books, as the USA does.',
       }),
     ),
   },
@@ -611,7 +611,7 @@ export const colombia = countryModel({
   farms: {
     capitalPerWorker: estimatedBy(method.farmCapital),
     workers: by.farms.workers.of(
-      { employees: 0.3665, employers: 0.02745, alone: 0.5621, helping: 0.04394 },
+      { alone: 0.5621, employees: 0.3665, employers: 0.02745, helping: 0.04394 },
       2025,
       { at: 'EMP_TEMP_SEX_STE_ECO_NB, BA:358, ECO_AGGREGATE_AGR, 2025' },
     ),
@@ -684,8 +684,8 @@ export const colombia = countryModel({
     livesAs: by.households.livesAs.of(
       {
         alone: 0.08942,
-        couple: 0.103,
         couple_children: 0.4298,
+        couple: 0.103,
         parent_alone: 0.1041,
         wider: 0.2736,
       },
@@ -695,8 +695,8 @@ export const colombia = countryModel({
           'GED_TWAP_HHT_NB, BA:358, ',
           {
             alone: 'HHT_AGGREGATE_O,',
-            couple: 'HHT_AGGREGATE_C,',
             couple_children: 'HHT_AGGREGATE_K,',
+            couple: 'HHT_AGGREGATE_C,',
             parent_alone: 'HHT_AGGREGATE_L,',
             wider: 'HHT_AGGREGATE_E,',
           },
@@ -706,19 +706,19 @@ export const colombia = countryModel({
     ),
     atWorkByHousehold: by.households.atWorkByHousehold.of(
       {
-        women: {
-          alone: 0.845,
-          couple: 0.652,
-          couple_children: 0.5397,
-          parent_alone: 0.7679,
-          wider: 0.6301,
-        },
         men: {
           alone: 0.9148,
-          couple: 0.9251,
           couple_children: 0.9347,
+          couple: 0.9251,
           parent_alone: 0.9192,
           wider: 0.8601,
+        },
+        women: {
+          alone: 0.845,
+          couple_children: 0.5397,
+          couple: 0.652,
+          parent_alone: 0.7679,
+          wider: 0.6301,
         },
       },
       2025,
@@ -726,16 +726,16 @@ export const colombia = countryModel({
         at: words(
           'GED_PEPR_SEX_HHT_CHL_RT, BA:358, ',
           {
-            'women.alone': 'SEX_F, HHT_AGGREGATE_O,',
             'men.alone': 'SEX_M, HHT_AGGREGATE_O,',
-            'women.couple': 'SEX_F, HHT_AGGREGATE_C,',
-            'men.couple': 'SEX_M, HHT_AGGREGATE_C,',
-            'women.couple_children': 'SEX_F, HHT_AGGREGATE_K,',
             'men.couple_children': 'SEX_M, HHT_AGGREGATE_K,',
-            'women.parent_alone': 'SEX_F, HHT_AGGREGATE_L,',
+            'men.couple': 'SEX_M, HHT_AGGREGATE_C,',
             'men.parent_alone': 'SEX_M, HHT_AGGREGATE_L,',
-            'women.wider': 'SEX_F, HHT_AGGREGATE_E,',
             'men.wider': 'SEX_M, HHT_AGGREGATE_E,',
+            'women.alone': 'SEX_F, HHT_AGGREGATE_O,',
+            'women.couple_children': 'SEX_F, HHT_AGGREGATE_K,',
+            'women.couple': 'SEX_F, HHT_AGGREGATE_C,',
+            'women.parent_alone': 'SEX_F, HHT_AGGREGATE_L,',
+            'women.wider': 'SEX_F, HHT_AGGREGATE_E,',
           },
           ' 2025',
         ),
@@ -748,7 +748,7 @@ export const colombia = countryModel({
 
   homes: {
     tenure: by.homes.tenure.oecdHm13.of(
-      { own_outright: 0.3106, own_mortgage: 0.04853, rent_market: 0.4067, other: 0.2342 },
+      { other: 0.2342, own_mortgage: 0.04853, own_outright: 0.3106, rent_market: 0.4067 },
       2024,
       {
         note: {

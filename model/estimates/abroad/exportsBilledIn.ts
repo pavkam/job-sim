@@ -12,48 +12,48 @@ const list = guesses('share', from.invoicing2025, 'median of 15 countries: Lower
   method: method.billedFill,
 });
 
-const lowIncome = list.of({ USD: 0.9867, EUR: 0.007601, own: 0.0005878, other: 0.005146 }, 2023, {
+const lowIncome = list.of({ other: 0.005146, EUR: 0.007601, own: 0.0005878, USD: 0.9867 }, 2023, {
   at: 'median of 8 countries: Low income',
 });
-const highIncome = list.of({ USD: 0.7665, EUR: 0.0657, own: 0.0911, other: 0.07665 }, 2023, {
+const highIncome = list.of({ other: 0.07665, EUR: 0.0657, own: 0.0911, USD: 0.7665 }, 2023, {
   at: 'median of 21 countries: High income',
 });
 const americasHighIncome = list.of(
-  { USD: 0.8125, EUR: 0.02309, own: 0.1062, other: 0.05826 },
+  { other: 0.05826, EUR: 0.02309, own: 0.1062, USD: 0.8125 },
   2023,
   { at: 'median of 6 countries: Americas, High income' },
 );
 const africaLowerMiddleIncome = list.of(
-  { USD: 0.9154, EUR: 0.03964, own: 0.03618, other: 0.008755 },
+  { other: 0.008755, EUR: 0.03964, own: 0.03618, USD: 0.9154 },
   2023,
   { at: 'median of 11 countries: Africa, Lower-middle income' },
 );
 const upperMiddleIncome = list.of(
-  { USD: 0.9406, EUR: 0.03188, own: 0.008726, other: 0.0188 },
+  { other: 0.0188, EUR: 0.03188, own: 0.008726, USD: 0.9406 },
   2023,
   { at: 'median of 30 countries: Upper-middle income' },
 );
 const americasUpperMiddleIncome = list.of(
-  { USD: 0.9886, EUR: 0.007032, own: 0.0008495, other: 0.003537 },
+  { other: 0.003537, EUR: 0.007032, own: 0.0008495, USD: 0.9886 },
   2023,
   { at: 'median of 7 countries: Americas, Upper-middle income' },
 );
 const africaLowIncome = list.of(
-  { USD: 0.9867, EUR: 0.007601, own: 0.0005878, other: 0.005146 },
+  { other: 0.005146, EUR: 0.007601, own: 0.0005878, USD: 0.9867 },
   2023,
   { at: 'median of 8 countries: Africa, Low income' },
 );
 const asiaAndThePacificHighIncome = list.of(
-  { USD: 0.8237, EUR: 0.02147, own: 0.08246, other: 0.07236 },
+  { other: 0.07236, EUR: 0.02147, own: 0.08246, USD: 0.8237 },
   2023,
   { at: 'median of 7 countries: Asia and the Pacific, High income' },
 );
 const asiaAndThePacificUpperMiddleIncome = list.of(
-  { USD: 0.8098, EUR: 0.006471, own: 0.09781, other: 0.08596 },
+  { other: 0.08596, EUR: 0.006471, own: 0.09781, USD: 0.8098 },
   2023,
   { at: 'median of 8 countries: Asia and the Pacific, Upper-middle income' },
 );
-const americasHighIncome2 = list.of({ USD: 0.9186, EUR: 0.02309, other: 0.05826 }, 2023, {
+const americasHighIncome2 = list.of({ other: 0.05826, EUR: 0.02309, USD: 0.9186 }, 2023, {
   at: 'median of 6 countries: Americas, High income',
   note: 'Trade in goods. No figure for this country was found: this is what is usual in similar ones. Its own money is the US dollar.',
 });
@@ -61,11 +61,11 @@ const americasHighIncome2 = list.of({ USD: 0.9186, EUR: 0.02309, other: 0.05826 
 export const exportsBilledIn = {
   AFG: lowIncome,
   ARE: highIncome,
-  BOL: list.of({ USD: 0.9327, EUR: 0.04271, own: 0.009784, other: 0.01476 }, 2023),
+  BOL: list.of({ other: 0.01476, EUR: 0.04271, own: 0.009784, USD: 0.9327 }, 2023),
   BRB: americasHighIncome,
-  BTN: list.of({ USD: 0.9327, EUR: 0.04271, own: 0.009784, other: 0.01476 }, 2023),
+  BTN: list.of({ other: 0.01476, EUR: 0.04271, own: 0.009784, USD: 0.9327 }, 2023),
   CHN: estimated(
-    share({ USD: 0.6534, EUR: 0.005221, own: 0.272, other: 0.06937 }),
+    share({ other: 0.06937, EUR: 0.005221, own: 0.272, USD: 0.6534 }),
     method.billedChina,
     from.pbocRmb2025.at(
       'Part one, section I, Trade in goods: 27.2% of the settlement in 2024',
@@ -83,54 +83,54 @@ export const exportsBilledIn = {
   GAB: upperMiddleIncome,
   GIN: africaLowerMiddleIncome,
   GTM: americasUpperMiddleIncome,
-  GUM: list.of({ USD: 0.9062, EUR: 0.02147, other: 0.07236 }, 2023, {
+  GUM: list.of({ other: 0.07236, EUR: 0.02147, USD: 0.9062 }, 2023, {
     at: 'median of 7 countries: Asia and the Pacific, High income',
     note: 'Trade in goods. No figure for this country was found: this is what is usual in similar ones. Its own money is the US dollar.',
   }),
   GUY: americasHighIncome,
   HKG: asiaAndThePacificHighIncome,
-  HND: list.of({ USD: 0.9327, EUR: 0.04271, own: 0.009784, other: 0.01476 }, 2023),
-  HTI: list.of({ USD: 0.9327, EUR: 0.04271, own: 0.009784, other: 0.01476 }, 2023),
+  HND: list.of({ other: 0.01476, EUR: 0.04271, own: 0.009784, USD: 0.9327 }, 2023),
+  HTI: list.of({ other: 0.01476, EUR: 0.04271, own: 0.009784, USD: 0.9327 }, 2023),
   IRN: asiaAndThePacificUpperMiddleIncome,
   IRQ: upperMiddleIncome,
   JAM: americasUpperMiddleIncome,
   KWT: highIncome,
-  LAO: list.of({ USD: 0.9327, EUR: 0.04271, own: 0.009784, other: 0.01476 }, 2023),
-  LBN: list.of({ USD: 0.9327, EUR: 0.04271, own: 0.009784, other: 0.01476 }, 2023),
+  LAO: list.of({ other: 0.01476, EUR: 0.04271, own: 0.009784, USD: 0.9327 }, 2023),
+  LBN: list.of({ other: 0.01476, EUR: 0.04271, own: 0.009784, USD: 0.9327 }, 2023),
   LBY: upperMiddleIncome,
   LCA: americasUpperMiddleIncome,
   LKA: asiaAndThePacificUpperMiddleIncome,
   LSO: africaLowerMiddleIncome,
   MEX: americasUpperMiddleIncome,
-  MMR: list.of({ USD: 0.9327, EUR: 0.04271, own: 0.009784, other: 0.01476 }, 2023),
+  MMR: list.of({ other: 0.01476, EUR: 0.04271, own: 0.009784, USD: 0.9327 }, 2023),
   MRT: africaLowerMiddleIncome,
   NCL: asiaAndThePacificHighIncome,
   NGA: africaLowerMiddleIncome,
-  NIC: list.of({ USD: 0.9327, EUR: 0.04271, own: 0.009784, other: 0.01476 }, 2023),
+  NIC: list.of({ other: 0.01476, EUR: 0.04271, own: 0.009784, USD: 0.9327 }, 2023),
   OMN: highIncome,
   PAN: americasHighIncome2,
   PRI: americasHighIncome2,
-  PSE: list.of({ USD: 0.9327, EUR: 0.04271, own: 0.009784, other: 0.01476 }, 2023),
+  PSE: list.of({ other: 0.01476, EUR: 0.04271, own: 0.009784, USD: 0.9327 }, 2023),
   PYF: asiaAndThePacificHighIncome,
   QAT: highIncome,
   SAU: highIncome,
   SDN: africaLowIncome,
   SGP: asiaAndThePacificHighIncome,
-  SLV: list.of({ USD: 0.9894, EUR: 0.007032, other: 0.003537 }, 2023, {
+  SLV: list.of({ other: 0.003537, EUR: 0.007032, USD: 0.9894 }, 2023, {
     at: 'median of 7 countries: Americas, Upper-middle income',
     note: 'Trade in goods. No figure for this country was found: this is what is usual in similar ones. Its own money is the US dollar.',
   }),
   SOM: africaLowIncome,
   TCD: africaLowIncome,
-  TJK: list.of({ USD: 0.9327, EUR: 0.04271, own: 0.009784, other: 0.01476 }, 2023),
-  TKM: list.of({ USD: 0.5111, EUR: 0.4737, own: 0.004712, other: 0.01052 }, 2023, {
+  TJK: list.of({ other: 0.01476, EUR: 0.04271, own: 0.009784, USD: 0.9327 }, 2023),
+  TKM: list.of({ other: 0.01052, EUR: 0.4737, own: 0.004712, USD: 0.5111 }, 2023, {
     at: 'median of 12 countries: Europe and Central Asia, Upper-middle income',
   }),
   TTO: americasHighIncome,
   UGA: africaLowIncome,
   VCT: americasUpperMiddleIncome,
-  VEN: list.of({ USD: 0.9327, EUR: 0.04271, own: 0.009784, other: 0.01476 }, 2023),
+  VEN: list.of({ other: 0.01476, EUR: 0.04271, own: 0.009784, USD: 0.9327 }, 2023),
   VNM: asiaAndThePacificUpperMiddleIncome,
-  VUT: list.of({ USD: 0.9327, EUR: 0.04271, own: 0.009784, other: 0.01476 }, 2023),
+  VUT: list.of({ other: 0.01476, EUR: 0.04271, own: 0.009784, USD: 0.9327 }, 2023),
   YEM: lowIncome,
 } satisfies ByCountry;

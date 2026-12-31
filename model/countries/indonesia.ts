@@ -35,7 +35,7 @@ export const indonesia = countryModel({
     deathsOfWorkingAge: estimatedBy(method.workingAgeDeathsFromAdultMortality),
     suicides: by.population.suicides.of(1.2, 2021),
     beliefs: by.population.beliefs.of(
-      { christian: 0.106, muslim: 0.874, hindu: 0.017, other: 0.008 },
+      { other: 0.008, christian: 0.106, hindu: 0.017, muslim: 0.874 },
       2022,
       {
         at: 'The World Factbook, edition of January 2026, east-n-southeast-asia/id, People and Society: Religions',
@@ -116,7 +116,7 @@ export const indonesia = countryModel({
       ),
       estimatedBy(method.occupationSplitOwn, method.detailPublishedNurses, method.detailSplitUs),
     ),
-    pay: estimatedBy(method.healthPayRelation, method.payByOccupationUsSpread),
+    pay: estimatedBy(method.payByOccupationUsSpread, method.healthPayRelation),
     byIsco: by.jobs.byIsco.of(
       {
         '1': 3_111_057,
@@ -233,11 +233,11 @@ export const indonesia = countryModel({
     rateOnNewDebt: by.state.rateOnNewDebt.of(0.0679333, 2024),
     trusted: estimatedBy(method.gapMedianPeers),
     stateOwesTo: by.state.stateOwesTo.imfMfs.of(
-      { abroad: 0.3762, central_bank: 0.18, banks: 0.1668, funds: 0.0485, others: 0.2285 },
+      { abroad: 0.3762, banks: 0.1668, central_bank: 0.18, funds: 0.0485, others: 0.2285 },
       2025,
     ),
     invests: by.state.invests.oecdGovernmentAccounts.of(0.02444, 2023),
-    stateOwesIn: by.state.stateOwesIn.wbPublicDebtCurrency.of({ own: 0.6971, other: 0.3029 }, 2026),
+    stateOwesIn: by.state.stateOwesIn.wbPublicDebtCurrency.of({ other: 0.3029, own: 0.6971 }, 2026),
     budgetRule: by.state.budgetRule.imfFiscalRulesWb.of({ unread: 1 }, 2021, {
       at: 'LU_Fiscal_Rules_Thru_2022.dta, indonesia, 2021',
     }),
@@ -246,26 +246,26 @@ export const indonesia = countryModel({
   taxation: normalTaxation.adjusted({
     brings: by.taxation.brings.oecdTaxes.of(
       {
-        income: 0.0113808,
-        social: 0.00523496,
-        profit: 0.0382242,
-        consumption: 0.0492718,
-        property: 0.00183548,
-        trade: 0.00345001,
         other: 0.0130184,
+        consumption: 0.0492718,
+        income: 0.0113808,
+        profit: 0.0382242,
+        property: 0.00183548,
+        social: 0.00523496,
+        trade: 0.00345001,
       },
       2025,
       {
         at: words(
           'OECD Global Revenue Statistics (DF_RSGLOBAL), sector S13, 2024, 11.84% of GDP; this kind is ',
           {
-            income: '9.3%',
-            social: '4.3%',
-            profit: '31.2%',
-            consumption: '40.2%',
-            property: '1.5%',
-            trade: '2.8%',
             other: '10.6%',
+            consumption: '40.2%',
+            income: '9.3%',
+            profit: '31.2%',
+            property: '1.5%',
+            social: '4.3%',
+            trade: '2.8%',
           },
           ' of the taxes, applied to tax_revenue',
         ),
@@ -332,65 +332,65 @@ export const indonesia = countryModel({
     sentHome: by.abroad.sentHome.of(0.0121754, 2025),
     sentAway: by.abroad.sentAway.of(0.00807602, 2025),
     exportsBilledIn: by.abroad.exportsBilledIn.of(
-      { USD: 0.9365, EUR: 0.007523, own: 0.009429, other: 0.04654 },
+      { other: 0.04654, EUR: 0.007523, own: 0.009429, USD: 0.9365 },
       2023,
       { note: note.exportsBilledIn6 },
     ),
     importsBilledIn: by.abroad.importsBilledIn.of(
-      { USD: 0.8013, EUR: 0.04264, own: 0.03224, other: 0.1238 },
+      { other: 0.1238, EUR: 0.04264, own: 0.03224, USD: 0.8013 },
       2023,
       { note: 'Trade in goods. The Chinese yuan has 6%, inside other.' },
     ),
     soldAtWorldPrice: by.abroad.soldAtWorldPrice.of(
-      { fuel: 0.1761, metals: 0.0833, food: 0.1832 },
+      { food: 0.1832, fuel: 0.1761, metals: 0.0833 },
       2025,
     ),
     boughtAtWorldPrice: by.abroad.boughtAtWorldPrice.of(
-      { fuel: 0.1411, metals: 0.0333, food: 0.0946 },
+      { food: 0.0946, fuel: 0.1411, metals: 0.0333 },
       2025,
     ),
     countryOwnsAbroad: by.abroad.countryOwnsAbroad.imfIipKinds.of(
       {
         all: 0.3869,
-        direct: 0.09955,
-        shares: 0.0123,
         bonds: 0.01566,
+        derivatives: 0.0002263,
+        direct: 0.09955,
         loans: 0.151,
         reserves: 0.1082,
-        derivatives: 0.0002263,
+        shares: 0.0123,
       },
       2025,
     ),
     countryOwesAbroad: by.abroad.countryOwesAbroad.of(
       {
         all: 0.5684,
-        direct: 0.2335,
-        shares: 0.06689,
         bonds: 0.1362,
-        loans: 0.1313,
         derivatives: 0.0004713,
+        direct: 0.2335,
+        loans: 0.1313,
+        shares: 0.06689,
       },
       2025,
     ),
     earns: by.abroad.earns.of(
-      { all: 0.006456, direct: 0.001841, shares: 0.0006913, bonds: 0.003, loans: 0.0009234 },
+      { all: 0.006456, bonds: 0.003, direct: 0.001841, loans: 0.0009234, shares: 0.0006913 },
       2025,
       {
         at: words(
           'IMF BOP, IDN, CD_T, ',
           {
             all: '_T_F_D4P,',
-            direct: 'D_F_D4P,',
-            shares: 'P_F5_D4S,',
             bonds: 'P_F3_D41,',
+            direct: 'D_F_D4P,',
             loans: 'O_F_D4P,',
+            shares: 'P_F5_D4S,',
           },
           ' US dollars, 2025',
         ),
       },
     ),
     pays: by.abroad.pays.of(
-      { all: 0.03138, direct: 0.01778, shares: 0.00354, bonds: 0.006748, loans: 0.003314 },
+      { all: 0.03138, bonds: 0.006748, direct: 0.01778, loans: 0.003314, shares: 0.00354 },
       2025,
     ),
     rateOfOtherBanks: estimatedBy(method.policyRateAbroad),
@@ -398,11 +398,11 @@ export const indonesia = countryModel({
       at: 'naio_10_fcp_ii4; c_orig=ID; all c_dest but its own; ind_ava=J62_63+C26+C28; all ind_use; 2023',
     }),
     countryDebtAbroadIn: by.abroad.countryDebtAbroadIn.of(
-      { own: 0.1958, USD: 0.6122, EUR: 0.08514, other: 0.1069 },
+      { other: 0.1069, EUR: 0.08514, own: 0.1958, USD: 0.6122 },
       2025,
     ),
     stateDebtAbroadIn: by.abroad.stateDebtAbroadIn.of(
-      { USD: 0.8705, EUR: 0.07959, other: 0.0499 },
+      { other: 0.0499, EUR: 0.07959, USD: 0.8705 },
       2025,
       {
         note: words(
@@ -417,7 +417,7 @@ export const indonesia = countryModel({
     ),
     countryOwnsAbroadIn: estimatedBy(method.currencySharesFilled),
     countryOwesAbroadIn: by.abroad.countryOwesAbroadIn.of(
-      { own: 0.5856, USD: 0.3064, EUR: 0.04945, other: 0.05849 },
+      { other: 0.05849, EUR: 0.04945, own: 0.5856, USD: 0.3064 },
       2025,
       {
         note: words(
@@ -435,29 +435,36 @@ export const indonesia = countryModel({
       at: 'US Treasury TIC, table 3, column for_treas_pos, Indonesia, 2025-12: 29934 million dollars',
     }),
     holdsBondsOf: joined(
-      by.links.holdsBondsOf.imfHoldings.of({ SGP: 17_260_000_000, USA: 2_532_000_000 }, 2025, {
-        note: words('Bonds of the state, banks and companies of ', {
-          SGP: 'SGP held by residents of IDN as portfolio (stakes under 10%), end of 2025. Many of the companies and funds of SGP only pass the money on to other countries.',
-          USA: 'USA held by residents of IDN as portfolio (stakes under 10%), end of 2025.',
-        }),
-      }),
-      by.links.holdsBondsOf.imfHoldingsPairsFloor.of({ other: 2_791_000_000 }, 2025, {
+      by.links.holdsBondsOf.imfHoldings.of({ other: 2_791_000_000 }, 2025, {
         at: 'Sum of 50 smaller pairs of the same source',
         note: 'All partners each below 0.1% of the GDP of IDN, 50 of them, added up.',
       }),
+      by.links.holdsBondsOf.imfHoldingsMeasured.of(
+        { SGP: 17_260_000_000, USA: 2_532_000_000 },
+        2025,
+        {
+          note: words('Bonds of the state, banks and companies of ', {
+            SGP: 'SGP held by residents of IDN as portfolio (stakes under 10%), end of 2025. Many of the companies and funds of SGP only pass the money on to other countries.',
+            USA: 'USA held by residents of IDN as portfolio (stakes under 10%), end of 2025.',
+          }),
+        },
+      ),
     ),
     holdsSharesOf: joined(
-      by.links.holdsSharesOf.imfHoldingsMeasured.of({ SGP: 16_670_000_000 }, 2025, {
-        at: 'IMF PIP (formerly CPIS), IDN on SGP, equity and investment fund shares, all issuers, end of 2025',
-        note: 'Shares of companies and funds of SGP held by residents of IDN as portfolio (stakes under 10%), end of 2025. Many of the companies and funds of SGP only pass the money on to other countries.',
-      }),
       by.links.holdsSharesOf.imfHoldings.of({ other: 1_109_000_000 }, 2025, {
         at: 'Sum of 15 smaller pairs of the same source',
         note: 'All partners each below 0.1% of the GDP of IDN, 15 of them, added up.',
       }),
+      by.links.holdsSharesOf.imfHoldingsMeasured.of({ SGP: 16_670_000_000 }, 2025, {
+        at: 'IMF PIP (formerly CPIS), IDN on SGP, equity and investment fund shares, all issuers, end of 2025',
+        note: 'Shares of companies and funds of SGP held by residents of IDN as portfolio (stakes under 10%), end of 2025. Many of the companies and funds of SGP only pass the money on to other countries.',
+      }),
     ),
     ownsCompaniesIn: joined(
-      by.links.ownsCompaniesIn.imfDip.of(
+      by.links.ownsCompaniesIn.imfDip.of({ other: 10_080_000_000 }, 2025, {
+        note: 'All pairs come to 140.5 billion dollars, and the total of direct investment abroad in the record by kind to 143.9 billion dollars (2025), a difference of -3.4 billion dollars. Two things make that total larger: it leaves in the loans that companies abroad gave to their owners here, which this table takes off, and some countries value companies there at market prices and here by the books, as the USA does.',
+      }),
+      by.links.ownsCompaniesIn.imfDipMeasured.of(
         {
           CHN: 21_560_000_000,
           CYM: 5_449_000_000,
@@ -477,9 +484,6 @@ export const indonesia = countryModel({
           }),
         },
       ),
-      by.links.ownsCompaniesIn.imfDipCompaniesOther.of({ other: 10_080_000_000 }, 2025, {
-        note: 'All pairs come to 140.5 billion dollars, and the total of direct investment abroad in the record by kind to 143.9 billion dollars (2025), a difference of -3.4 billion dollars. Two things make that total larger: it leaves in the loans that companies abroad gave to their owners here, which this table takes off, and some countries value companies there at market prices and here by the books, as the USA does.',
-      }),
     ),
     banksLendTo: by.links.banksLendTo.bisLbs.of({ other: 13_720_000_000 }, 2025, {
       at: 'WS_LBS_D_PUB, 2025-Q4, stocks, claims, loans and deposits (G), reporting ID, all countries (5J)',
@@ -609,7 +613,7 @@ export const indonesia = countryModel({
   farms: {
     capitalPerWorker: estimatedBy(method.farmCapital),
     workers: by.farms.workers.of(
-      { employees: 0.221, employers: 0.02899, alone: 0.4824, helping: 0.2676 },
+      { alone: 0.4824, employees: 0.221, employers: 0.02899, helping: 0.2676 },
       2024,
       { at: 'EMP_TEMP_SEX_STE_ECO_NB, BA:510, ECO_AGGREGATE_AGR, 2024' },
     ),
@@ -713,8 +717,8 @@ export const indonesia = countryModel({
     livesAs: by.households.livesAs.of(
       {
         alone: 0.01821,
-        couple: 0.05862,
         couple_children: 0.5655,
+        couple: 0.05862,
         parent_alone: 0.02675,
         wider: 0.3309,
       },
@@ -724,8 +728,8 @@ export const indonesia = countryModel({
           'GED_TWAP_HHT_NB, AA:1241, ',
           {
             alone: 'HHT_AGGREGATE_O,',
-            couple: 'HHT_AGGREGATE_C,',
             couple_children: 'HHT_AGGREGATE_K,',
+            couple: 'HHT_AGGREGATE_C,',
             parent_alone: 'HHT_AGGREGATE_L,',
             wider: 'HHT_AGGREGATE_E,',
           },
@@ -735,19 +739,19 @@ export const indonesia = countryModel({
     ),
     atWorkByHousehold: by.households.atWorkByHousehold.of(
       {
-        women: {
-          alone: 0.8005,
-          couple: 0.5827,
-          couple_children: 0.4805,
-          parent_alone: 0.752,
-          wider: 0.5384,
-        },
         men: {
           alone: 0.9099,
-          couple: 0.9697,
           couple_children: 0.9781,
+          couple: 0.9697,
           parent_alone: 0.9431,
           wider: 0.919,
+        },
+        women: {
+          alone: 0.8005,
+          couple_children: 0.4805,
+          couple: 0.5827,
+          parent_alone: 0.752,
+          wider: 0.5384,
         },
       },
       2010,
@@ -755,16 +759,16 @@ export const indonesia = countryModel({
         at: words(
           'GED_PEPR_SEX_HHT_CHL_RT, AA:1241, ',
           {
-            'women.alone': 'SEX_F, HHT_AGGREGATE_O,',
             'men.alone': 'SEX_M, HHT_AGGREGATE_O,',
-            'women.couple': 'SEX_F, HHT_AGGREGATE_C,',
-            'men.couple': 'SEX_M, HHT_AGGREGATE_C,',
-            'women.couple_children': 'SEX_F, HHT_AGGREGATE_K,',
             'men.couple_children': 'SEX_M, HHT_AGGREGATE_K,',
-            'women.parent_alone': 'SEX_F, HHT_AGGREGATE_L,',
+            'men.couple': 'SEX_M, HHT_AGGREGATE_C,',
             'men.parent_alone': 'SEX_M, HHT_AGGREGATE_L,',
-            'women.wider': 'SEX_F, HHT_AGGREGATE_E,',
             'men.wider': 'SEX_M, HHT_AGGREGATE_E,',
+            'women.alone': 'SEX_F, HHT_AGGREGATE_O,',
+            'women.couple_children': 'SEX_F, HHT_AGGREGATE_K,',
+            'women.couple': 'SEX_F, HHT_AGGREGATE_C,',
+            'women.parent_alone': 'SEX_F, HHT_AGGREGATE_L,',
+            'women.wider': 'SEX_F, HHT_AGGREGATE_E,',
           },
           ' 2010',
         ),

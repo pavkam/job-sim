@@ -4,9 +4,9 @@
 // Each country belongs to the money that it uses, shares or is pegged to: the euro area and those pegged to the euro are one, and so
 // are the United States and all on the dollar. A place's own money is left out with everybody in it.
 // Reads facts only: no network.
-import { writeFileSync } from 'node:fs';
 import { toCsv } from './lib/csv.mjs';
 import { everybody, members, moneyOf, rateOf, regime, territory, trade, unknown, value } from './lib/moneys.mjs';
+import { save, writeFileSync } from './lib/tables.mjs';
 
 const CHK = { checked_by: 'researcher-3', checked_on: '2026-12-30' };
 const pct = (x) => (100 * x).toFixed(1) + '%';
@@ -43,3 +43,4 @@ console.log(facts.length + ' places, ' + trade.size + ' moneys; unknown rates: '
 console.log([...trade].sort((a, b) => b[1] - a[1]).slice(0, 12).map(([m, t]) => m + ' ' + members.get(m) + ' members ' + pct(t / known) + ' at ' + pct(rateOf(m))).join(', '));
 console.log(['USA', 'DEU', 'SAU', 'BRA', 'TUR', 'CHN', 'SEN', 'NPL', 'ARG'].map((c) => c + ' ' + pct(facts.find((f) => f.iso3 === c)?.value ?? NaN) + ' own ' + pct(value.policy_rate.get(c) ?? NaN)).join(', '));
 console.log('no regime listed: ' + [...value.workforce.keys()].filter((c) => !regime.has(c) && !territory.has(c)).join(' '));
+await save();

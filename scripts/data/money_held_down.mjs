@@ -1,10 +1,11 @@
 // Which central banks kept their money from rising by selling it and buying foreign money while their own rate was near zero, when, and how much they bought.
 // Run: node scripts/data/money_held_down.mjs (RESUME=1 reuses the downloads in data/raw/money_held_down)
 import { execFileSync } from 'node:child_process';
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
-import { parseLine, quote, readTable } from './lib/csv.mjs';
+import { mkdirSync } from 'node:fs';
+import { parseLine, quote } from './lib/csv.mjs';
 import { pdfText } from './lib/pdf.mjs';
 import { curl } from './lib/download.mjs';
+import { existsSync, readFileSync, readTable, save, writeFileSync } from './lib/tables.mjs';
 
 const READ = '2026-12-30';
 const WHO = 'researcher-2';
@@ -209,3 +210,4 @@ if (formulas.length > 0) {
 console.log(facts.filter((f) => f[1] === 'money_held_down_bought').map((f) => f[0] + ' ' + f[3] + ' ' + f[7].slice(-22)).join('\n'));
 console.log('no:', facts.filter((f) => f[2] === 'no').map((f) => f[0]).join(' '), '\nno answer:', JSON.stringify(unclear));
 console.log(checks.filter((c) => c[5] !== '').map((c) => [c[0], c[4], c[5], c[6], c[7], c[12]].join(' ')).join('\n'));
+await save();

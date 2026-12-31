@@ -30,7 +30,7 @@ export const kosovo = placeOnMap({
     }),
     deathsOfWorkingAge: estimatedBy(method.workingAgeDeathsFromAdultMortality),
     beliefs: by.population.beliefs.of(
-      { christian: 0.037, muslim: 0.956, unaffiliated: 0.001, other: 0.007 },
+      { other: 0.007, christian: 0.037, muslim: 0.956, unaffiliated: 0.001 },
       2011,
       {
         at: 'The World Factbook, edition of January 2026, europe/kv, People and Society: Religions',
@@ -44,7 +44,7 @@ export const kosovo = placeOnMap({
 
   work: {
     workplaces: by.work.workplaces.iloWorkplaceSize.of(
-      { small: 0.5509, middle: 0.2059, large: 0.2432 },
+      { large: 0.2432, middle: 0.2059, small: 0.5509 },
       2015,
       {
         at: 'EMP_TEMP_SEX_ECO_EST_NB, BA:700, making, building, mines and power, and market services, 2015',
@@ -105,18 +105,18 @@ export const kosovo = placeOnMap({
     sentHome: by.abroad.sentHome.of(0.172751, 2025),
     sentAway: by.abroad.sentAway.of(0.00500058, 2025),
     exportsBilledIn: by.abroad.exportsBilledIn.of(
-      { USD: 0.1329, EUR: 0.8614, other: 0.005721 },
+      { other: 0.005721, EUR: 0.8614, USD: 0.1329 },
       2023,
       { note: note.exportsBilledIn2 },
     ),
     importsBilledIn: by.abroad.importsBilledIn.of(
-      { USD: 0.1638, EUR: 0.828, other: 0.008232 },
+      { other: 0.008232, EUR: 0.828, USD: 0.1638 },
       2023,
       { note: note.importsBilledIn2 },
     ),
     countryOwnsAbroad: by.abroad.countryOwnsAbroad.wbReserves.of({ reserves: 0.1215 }, 2025),
     stateDebtAbroadIn: by.abroad.stateDebtAbroadIn.of(
-      { USD: 0.5472, EUR: 0.444, other: 0.008781 },
+      { other: 0.008781, EUR: 0.444, USD: 0.5472 },
       2025,
       {
         note: words(
@@ -126,21 +126,21 @@ export const kosovo = placeOnMap({
       },
     ),
     agreements: by.abroad.agreements.wtoRta.of(
-      { rta_1056: 2026, rta_1107: 2021, rta_4: 2007, rta_930: 2019 },
+      { rta_4: 2007, rta_930: 2019, rta_1056: 2026, rta_1107: 2021 },
       2026,
       {
         at: words(
           'Export of all agreements, sheet 1, RTA ID ',
-          { rta_1056: '1056,', rta_1107: '1107,', rta_4: '4,', rta_930: '930,' },
+          { rta_4: '4,', rta_930: '930,', rta_1056: '1056,', rta_1107: '1107,' },
           ' columns Current signatories, Type and Entry into Force',
         ),
         note: words(
           '',
           {
-            rta_1056: 'EFTA - Kosovo:',
-            rta_1107: 'United Kingdom - Kosovo:',
             rta_4: 'Central European Free Trade Agreement (CEFTA) 2006:',
             rta_930: 'Türkiye - Kosovo:',
+            rta_1056: 'EFTA - Kosovo:',
+            rta_1107: 'United Kingdom - Kosovo:',
           },
           ' free trade in goods.',
         ),
@@ -204,7 +204,7 @@ export const kosovo = placeOnMap({
 
   farms: {
     workers: by.farms.workers.of(
-      { employees: 0.07661, employers: 0.07625, alone: 0.608, helping: 0.2392 },
+      { alone: 0.608, employees: 0.07661, employers: 0.07625, helping: 0.2392 },
       2024,
       { at: 'EMP_TEMP_SEX_STE_ECO_NB, BA:700, ECO_AGGREGATE_AGR, 2024' },
     ),
@@ -266,8 +266,8 @@ export const kosovo = placeOnMap({
     livesAs: by.households.livesAs.of(
       {
         alone: 0.006114,
-        couple: 0.01976,
         couple_children: 0.354,
+        couple: 0.01976,
         parent_alone: 0.01106,
         wider: 0.6091,
       },
@@ -277,8 +277,8 @@ export const kosovo = placeOnMap({
           'GED_TWAP_HHT_NB, BA:700, ',
           {
             alone: 'HHT_AGGREGATE_O,',
-            couple: 'HHT_AGGREGATE_C,',
             couple_children: 'HHT_AGGREGATE_K,',
+            couple: 'HHT_AGGREGATE_C,',
             parent_alone: 'HHT_AGGREGATE_L,',
             wider: 'HHT_AGGREGATE_E,',
           },
@@ -288,19 +288,19 @@ export const kosovo = placeOnMap({
     ),
     atWorkByHousehold: by.households.atWorkByHousehold.of(
       {
-        women: {
-          alone: 0.4301,
-          couple: 0.2217,
-          couple_children: 0.2628,
-          parent_alone: 0.2601,
-          wider: 0.2494,
-        },
         men: {
           alone: 0.7473,
-          couple: 0.5547,
           couple_children: 0.7357,
+          couple: 0.5547,
           parent_alone: 0.531,
           wider: 0.7173,
+        },
+        women: {
+          alone: 0.4301,
+          couple_children: 0.2628,
+          couple: 0.2217,
+          parent_alone: 0.2601,
+          wider: 0.2494,
         },
       },
       2024,
@@ -308,16 +308,16 @@ export const kosovo = placeOnMap({
         at: words(
           'GED_PEPR_SEX_HHT_CHL_RT, BA:700, ',
           {
-            'women.alone': 'SEX_F, HHT_AGGREGATE_O,',
             'men.alone': 'SEX_M, HHT_AGGREGATE_O,',
-            'women.couple': 'SEX_F, HHT_AGGREGATE_C,',
-            'men.couple': 'SEX_M, HHT_AGGREGATE_C,',
-            'women.couple_children': 'SEX_F, HHT_AGGREGATE_K,',
             'men.couple_children': 'SEX_M, HHT_AGGREGATE_K,',
-            'women.parent_alone': 'SEX_F, HHT_AGGREGATE_L,',
+            'men.couple': 'SEX_M, HHT_AGGREGATE_C,',
             'men.parent_alone': 'SEX_M, HHT_AGGREGATE_L,',
-            'women.wider': 'SEX_F, HHT_AGGREGATE_E,',
             'men.wider': 'SEX_M, HHT_AGGREGATE_E,',
+            'women.alone': 'SEX_F, HHT_AGGREGATE_O,',
+            'women.couple_children': 'SEX_F, HHT_AGGREGATE_K,',
+            'women.couple': 'SEX_F, HHT_AGGREGATE_C,',
+            'women.parent_alone': 'SEX_F, HHT_AGGREGATE_L,',
+            'women.wider': 'SEX_F, HHT_AGGREGATE_E,',
           },
           ' 2024',
         ),

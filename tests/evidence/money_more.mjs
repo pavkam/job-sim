@@ -1,6 +1,6 @@
 // Money facts from IMF WEO (reread) and World Bank PIP (second channel: WDI, total check).
 // Usage: node tests/evidence/money_more.mjs   Writes data/checks/economy_review_more.csv
-import { readCsv, writeCsv, wdi, pool, getText } from './lib.mjs';
+import { readCsv, save, writeCsv, wdi, pool, getText } from './lib.mjs';
 const today = new Date().toISOString().slice(0, 10);
 const rows = [];
 const tally = {};
@@ -256,3 +256,4 @@ console.warn(
     )
     .join('\n'),
 );
+await save();

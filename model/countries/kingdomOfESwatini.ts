@@ -32,7 +32,7 @@ export const kingdomOfESwatini = countryModel({
     }),
     deathsOfWorkingAge: estimatedBy(method.workingAgeDeathsFromAdultMortality),
     suicides: by.population.suicides.of(27.23, 2021),
-    beliefs: by.population.beliefs.of({ christian: 0.9, muslim: 0.02, other: 0.08 }, 2015, {
+    beliefs: by.population.beliefs.of({ other: 0.08, christian: 0.9, muslim: 0.02 }, 2015, {
       at: 'The World Factbook, edition of January 2026, africa/wz, People and Society: Religions',
       note: "The Factbook lists: Christian 90% (Zionist - a blend of Christianity and traditional African religions - 40%, Roman Catholic 20%, other Christian 30% - includes Anglican, Methodist, Church of Jesus Christ, Jehovah's Witness), Muslim 2%, other 8% (includes Baha'i, Buddhist, Hindu, indigenous, Jewish) (2015 est.). We add up the groups it names into seven.",
     }),
@@ -101,7 +101,7 @@ export const kingdomOfESwatini = countryModel({
       at: 'ILR_CBCT_NOC_RT_A (BA:1672), 2016',
     }),
     workplaces: by.work.workplaces.iloWorkplaceSize.of(
-      { small: 0.6657, middle: 0.1602, large: 0.1741 },
+      { large: 0.1741, middle: 0.1602, small: 0.6657 },
       2025,
       {
         at: 'EMP_TEMP_SEX_ECO_EST_NB, BA:1672, making, building, mines and power, and market services, 2025',
@@ -118,7 +118,7 @@ export const kingdomOfESwatini = countryModel({
       method.detailPublishedNurses,
       method.detailSplitUs,
     ),
-    pay: estimatedBy(method.healthPayRelation, method.payByOccupationUsSpread),
+    pay: estimatedBy(method.payByOccupationUsSpread, method.healthPayRelation),
     byIsco: by.jobs.byIsco.of(
       {
         '1': 10_572,
@@ -213,22 +213,22 @@ export const kingdomOfESwatini = countryModel({
   taxation: normalTaxation.adjusted({
     brings: by.taxation.brings.oecdTaxes.of(
       {
-        income: 0.0511423,
-        social: 0,
-        profit: 0.0312625,
-        consumption: 0.0677715,
-        property: 0.000710367,
-        trade: 0.000105212,
         other: 0,
+        consumption: 0.0677715,
+        income: 0.0511423,
+        profit: 0.0312625,
+        property: 0.000710367,
+        social: 0,
+        trade: 0.000105212,
       },
       2025,
       {
         at: words(
           'OECD Global Revenue Statistics (DF_RSGLOBAL), sector S1311, 2024, 16.78% of GDP; this kind is ',
           {
+            consumption: '44.9%',
             income: '33.9%',
             profit: '20.7%',
-            consumption: '44.9%',
             property: '0.5%',
             trade: '0.1%',
             rest: '0.0%',
@@ -306,31 +306,31 @@ export const kingdomOfESwatini = countryModel({
     sentHome: by.abroad.sentHome.of(0.00716333, 2025),
     sentAway: by.abroad.sentAway.of(0.00802313, 2025),
     exportsBilledIn: by.abroad.exportsBilledIn.of(
-      { USD: 0.4837, EUR: 0.09478, own: 0, other: 0.4216 },
+      { other: 0.4216, EUR: 0.09478, own: 0, USD: 0.4837 },
       2023,
     ),
     importsBilledIn: by.abroad.importsBilledIn.of(
-      { USD: 0.08219, EUR: 0.005943, own: 0, other: 0.9119 },
+      { other: 0.9119, EUR: 0.005943, own: 0, USD: 0.08219 },
       2023,
     ),
     soldAtWorldPrice: by.abroad.soldAtWorldPrice.of(
-      { fuel: 0.0243, metals: 0.0041, food: 0.2748 },
+      { food: 0.2748, fuel: 0.0243, metals: 0.0041 },
       2023,
       {
         at: words(
           'World Bank ',
-          { fuel: 'TX.VAL.FUEL.ZS.UN', metals: 'TX.VAL.MMTL.ZS.UN', food: 'TX.VAL.FOOD.ZS.UN' },
+          { food: 'TX.VAL.FOOD.ZS.UN', fuel: 'TX.VAL.FUEL.ZS.UN', metals: 'TX.VAL.MMTL.ZS.UN' },
           ' x TX.VAL.MRCH.CD.WT / BX.GSR.GNFS.CD, mean of 2021, 2022, 2023',
         ),
       },
     ),
     boughtAtWorldPrice: by.abroad.boughtAtWorldPrice.of(
-      { fuel: 0.1612, metals: 0.0079, food: 0.1765 },
+      { food: 0.1765, fuel: 0.1612, metals: 0.0079 },
       2023,
       {
         at: words(
           'World Bank ',
-          { fuel: 'TM.VAL.FUEL.ZS.UN', metals: 'TM.VAL.MMTL.ZS.UN', food: 'TM.VAL.FOOD.ZS.UN' },
+          { food: 'TM.VAL.FOOD.ZS.UN', fuel: 'TM.VAL.FUEL.ZS.UN', metals: 'TM.VAL.MMTL.ZS.UN' },
           ' x TM.VAL.MRCH.CD.WT / BM.GSR.GNFS.CD, mean of 2021, 2022, 2023',
         ),
       },
@@ -338,11 +338,11 @@ export const kingdomOfESwatini = countryModel({
     countryOwnsAbroad: by.abroad.countryOwnsAbroad.imfIipKinds.of(
       {
         all: 0.9247,
-        direct: 0.04588,
-        shares: 0.3857,
         bonds: 0.03849,
+        direct: 0.04588,
         loans: 0.3121,
         reserves: 0.1425,
+        shares: 0.3857,
       },
       2025,
       {
@@ -350,29 +350,29 @@ export const kingdomOfESwatini = countryModel({
           'IMF IIP, SWZ, A_P, ',
           {
             all: 'IIP,',
-            direct: 'D,',
-            shares: 'P_F5_MV,',
             bonds: 'P_F3_MV,',
+            direct: 'D,',
             loans: 'O,',
             reserves: 'R,',
+            shares: 'P_F5_MV,',
           },
           ' US dollars, 2025',
         ),
       },
     ),
     countryOwesAbroad: by.abroad.countryOwesAbroad.of(
-      { all: 0.5824, direct: 0.2242, shares: 0.0001093, bonds: 0.004999, loans: 0.3531 },
+      { all: 0.5824, bonds: 0.004999, direct: 0.2242, loans: 0.3531, shares: 0.0001093 },
       2025,
       {
         at: words(
           'IMF IIP, SWZ, L_P, ',
-          { all: 'IIP,', direct: 'D,', shares: 'P_F5_MV,', bonds: 'P_F3_MV,', loans: 'O,' },
+          { all: 'IIP,', bonds: 'P_F3_MV,', direct: 'D,', loans: 'O,', shares: 'P_F5_MV,' },
           ' US dollars, 2025',
         ),
       },
     ),
     earns: by.abroad.earns.of(
-      { all: 0.02097, direct: 0.003795, shares: 0.006475, loans: 0.004905, reserves: 0.005797 },
+      { all: 0.02097, direct: 0.003795, loans: 0.004905, reserves: 0.005797, shares: 0.006475 },
       2025,
       {
         at: words(
@@ -380,9 +380,9 @@ export const kingdomOfESwatini = countryModel({
           {
             all: '_T_F_D4P,',
             direct: 'D_F_D4P,',
-            shares: 'P_F5_D4S,',
             loans: 'O_F_D4P,',
             reserves: 'R_F_D4P,',
+            shares: 'P_F5_D4S,',
           },
           ' US dollars, 2025',
         ),
@@ -397,47 +397,47 @@ export const kingdomOfESwatini = countryModel({
     }),
     rateOfOtherBanks: estimatedBy(method.policyRateAbroad),
     stateDebtAbroadIn: by.abroad.stateDebtAbroadIn.of(
-      { USD: 0.5631, EUR: 0.04676, other: 0.3901 },
+      { other: 0.3901, EUR: 0.04676, USD: 0.5631 },
       2025,
     ),
     countryOwnsAbroadIn: estimatedBy(method.currencySharesFilled),
     countryOwesAbroadIn: estimatedBy(method.currencySharesFilled),
     agreements: by.abroad.agreements.wtoRta.of(
       {
-        rta_1086: 2019,
-        rta_1114: 2021,
-        rta_121: 1994,
-        rta_45: 2000,
-        rta_621: 2008,
         rta_7: 2004,
+        rta_45: 2000,
+        rta_121: 1994,
+        rta_621: 2008,
         rta_752: 2016,
         rta_897: 2016,
+        rta_1086: 2019,
+        rta_1114: 2021,
       },
       2026,
       {
         at: words(
           'Export of all agreements, sheet 1, RTA ID ',
           {
-            rta_1086: '1086,',
-            rta_1114: '1114,',
-            rta_121: '121,',
-            rta_45: '45,',
-            rta_621: '621,',
             rta_7: '7,',
+            rta_45: '45,',
+            rta_121: '121,',
+            rta_621: '621,',
             rta_752: '752,',
             rta_897: '897,',
+            rta_1086: '1086,',
+            rta_1114: '1114,',
           },
           ' columns Current signatories, Type and Entry into Force',
         ),
         note: {
-          rta_1086: 'African Continental Free Trade Area (AfCFTA): free trade in goods.',
-          rta_1114: 'United Kingdom - SACU and Mozambique: free trade in goods.',
-          rta_121: 'Common Market for Eastern and Southern Africa (COMESA): a customs union.',
-          rta_45: 'Southern African Development Community (SADC): free trade in goods.',
-          rta_621: 'EFTA - SACU: free trade in goods.',
           rta_7: 'Southern African Customs Union (SACU): a customs union.',
+          rta_45: 'Southern African Development Community (SADC): free trade in goods.',
+          rta_121: 'Common Market for Eastern and Southern Africa (COMESA): a customs union.',
+          rta_621: 'EFTA - SACU: free trade in goods.',
           rta_752: 'MERCOSUR - SACU: lower customs on some goods.',
           rta_897: 'EU - SADC: free trade in goods.',
+          rta_1086: 'African Continental Free Trade Area (AfCFTA): free trade in goods.',
+          rta_1114: 'United Kingdom - SACU and Mozambique: free trade in goods.',
         },
       },
     ),
@@ -446,15 +446,15 @@ export const kingdomOfESwatini = countryModel({
   links: {
     sellsTo: table.links.sellsTo.SWZ,
     ownsCompaniesIn: joined(
-      by.links.ownsCompaniesIn.imfDip.of({ MOZ: 24_720_000, ZAF: -25220000 }, 2023, {
+      by.links.ownsCompaniesIn.imfDip.of({ other: 82_900_000 }, 2023, {
+        note: 'All pairs come to 0.1 billion dollars, and the total of direct investment abroad in the record by kind to 0.2 billion dollars (2025), a difference of -0.2 billion dollars. Two things make that total larger: it leaves in the loans that companies abroad gave to their owners here, which this table takes off, and some countries value companies there at market prices and here by the books, as the USA does.',
+      }),
+      by.links.ownsCompaniesIn.imfDipMeasured.of({ MOZ: 24_720_000, ZAF: -25220000 }, 2023, {
         at: 'IMF DIP, SWZ, reported, OTWD_D_NETAL_FALL_ALL, counterpart {cell}, 2023',
         note: {
           MOZ: '',
           ZAF: 'Below zero: the companies there lent more to their owners than the stake is worth.',
         },
-      }),
-      by.links.ownsCompaniesIn.imfDipCompaniesOther.of({ other: 82_900_000 }, 2023, {
-        note: 'All pairs come to 0.1 billion dollars, and the total of direct investment abroad in the record by kind to 0.2 billion dollars (2025), a difference of -0.2 billion dollars. Two things make that total larger: it leaves in the loans that companies abroad gave to their owners here, which this table takes off, and some countries value companies there at market prices and here by the books, as the USA does.',
       }),
     ),
   },
@@ -528,7 +528,7 @@ export const kingdomOfESwatini = countryModel({
           ' 2024',
         ),
       }),
-      estimatedBy(method.kindPayGroup, method.fillMedian),
+      estimatedBy(method.fillMedian, method.kindPayGroup),
     ),
     workForThemselves: withRest(
       table.industries.workForThemselves.SWZ,
@@ -571,7 +571,7 @@ export const kingdomOfESwatini = countryModel({
   farms: {
     capitalPerWorker: estimatedBy(method.farmCapital),
     workers: by.farms.workers.of(
-      { employees: 0.5255, employers: 0.04101, alone: 0.3649, helping: 0.06861 },
+      { alone: 0.3649, employees: 0.5255, employers: 0.04101, helping: 0.06861 },
       2025,
       { at: 'EMP_TEMP_SEX_STE_ECO_NB, BA:1672, ECO_AGGREGATE_AGR, 2025' },
     ),
@@ -675,8 +675,8 @@ export const kingdomOfESwatini = countryModel({
     livesAs: by.households.livesAs.of(
       {
         alone: 0.1521,
-        couple: 0.05346,
         couple_children: 0.22,
+        couple: 0.05346,
         parent_alone: 0.09948,
         wider: 0.475,
       },
@@ -686,8 +686,8 @@ export const kingdomOfESwatini = countryModel({
           'GED_TWAP_HHT_NB, BA:1672, ',
           {
             alone: 'HHT_AGGREGATE_O,',
-            couple: 'HHT_AGGREGATE_C,',
             couple_children: 'HHT_AGGREGATE_K,',
+            couple: 'HHT_AGGREGATE_C,',
             parent_alone: 'HHT_AGGREGATE_L,',
             wider: 'HHT_AGGREGATE_E,',
           },
@@ -697,19 +697,19 @@ export const kingdomOfESwatini = countryModel({
     ),
     atWorkByHousehold: by.households.atWorkByHousehold.of(
       {
-        women: {
-          alone: 0.6894,
-          couple: 0.5505,
-          couple_children: 0.3625,
-          parent_alone: 0.5661,
-          wider: 0.3419,
-        },
         men: {
           alone: 0.6904,
-          couple: 0.5688,
           couple_children: 0.6499,
+          couple: 0.5688,
           parent_alone: 0.5069,
           wider: 0.3892,
+        },
+        women: {
+          alone: 0.6894,
+          couple_children: 0.3625,
+          couple: 0.5505,
+          parent_alone: 0.5661,
+          wider: 0.3419,
         },
       },
       2023,
@@ -717,16 +717,16 @@ export const kingdomOfESwatini = countryModel({
         at: words(
           'GED_PEPR_SEX_HHT_CHL_RT, BA:1672, ',
           {
-            'women.alone': 'SEX_F, HHT_AGGREGATE_O,',
             'men.alone': 'SEX_M, HHT_AGGREGATE_O,',
-            'women.couple': 'SEX_F, HHT_AGGREGATE_C,',
-            'men.couple': 'SEX_M, HHT_AGGREGATE_C,',
-            'women.couple_children': 'SEX_F, HHT_AGGREGATE_K,',
             'men.couple_children': 'SEX_M, HHT_AGGREGATE_K,',
-            'women.parent_alone': 'SEX_F, HHT_AGGREGATE_L,',
+            'men.couple': 'SEX_M, HHT_AGGREGATE_C,',
             'men.parent_alone': 'SEX_M, HHT_AGGREGATE_L,',
-            'women.wider': 'SEX_F, HHT_AGGREGATE_E,',
             'men.wider': 'SEX_M, HHT_AGGREGATE_E,',
+            'women.alone': 'SEX_F, HHT_AGGREGATE_O,',
+            'women.couple_children': 'SEX_F, HHT_AGGREGATE_K,',
+            'women.couple': 'SEX_F, HHT_AGGREGATE_C,',
+            'women.parent_alone': 'SEX_F, HHT_AGGREGATE_L,',
+            'women.wider': 'SEX_F, HHT_AGGREGATE_E,',
           },
           ' 2023',
         ),

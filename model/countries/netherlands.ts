@@ -31,7 +31,7 @@ export const netherlands = countryModel({
     deathsOfWorkingAge: estimatedBy(method.workingAgeDeathsFromAdultMortality),
     suicides: by.population.suicides.of(11.5, 2021),
     beliefs: by.population.beliefs.of(
-      { christian: 0.349, muslim: 0.05, unaffiliated: 0.541, other: 0.059 },
+      { other: 0.059, christian: 0.349, muslim: 0.05, unaffiliated: 0.541 },
       2019,
       {
         at: 'The World Factbook, edition of January 2026, europe/nl, People and Society: Religions',
@@ -105,7 +105,7 @@ export const netherlands = countryModel({
     lowestPay: by.work.lowestPay.oecdMinimumWage.of(0.483, 2025),
     agreementsCover: by.work.agreementsCover.oecdAgreements.of(0.725, 2024),
     workplaces: by.work.workplaces.eurostatCompanySize.of(
-      { small: 0.2826, middle: 0.1553, large: 0.5621 },
+      { large: 0.5621, middle: 0.1553, small: 0.2826 },
       2024,
       { at: 'sbs_sc_ovw, EMP_NR, B-S_X_O_S94, NL, 2024' },
     ),
@@ -239,7 +239,7 @@ export const netherlands = countryModel({
       note: 'End of 2025. loans and deposits 42.2, bonds 9.2, shares 2.6 billion dollars. A fund that the country counts outside the state is not in it, nor are the reserves of the central bank.',
     }),
     stateOwesTo: by.state.stateOwesTo.eurostatGov10ddGgd.of(
-      { abroad: 0.492, central_bank: 0.2056, banks: 0.1279, funds: 0.157, others: 0.01748 },
+      { abroad: 0.492, banks: 0.1279, central_bank: 0.2056, funds: 0.157, others: 0.01748 },
       2025,
       {
         at: 'gov_10dd_ggd, GD, S13, TOTAL, MIO_NAC, NL, 2025, sector2 S2, S121, S122_S123, S124-S129 over S1_S2',
@@ -253,39 +253,39 @@ export const netherlands = countryModel({
     ),
     budgetRule: by.state.budgetRule.euProtocol12.of({ number: 1 }, 2026),
     ruleLimits: joined(
-      by.state.ruleLimits.euProtocol12.of({ union: { debt: 0.6, deficit: 0.03 } }, 2026),
       by.state.ruleLimits.eu20241263.of(
-        { union: { debt_fall: 0.005, debt_fall_high: 0.01 } },
+        { union: { debt_fall_high: 0.01, debt_fall: 0.005 } },
         2026,
       ),
+      by.state.ruleLimits.euProtocol12.of({ union: { debt: 0.6, deficit: 0.03 } }, 2026),
       by.state.ruleLimits.eu20241264.of({ union: { deficit_cut: 0.005 } }, 2026),
     ),
-    ruleYears: by.state.ruleYears.of({ union: { plan: 4, plan_longest: 7 } }, 2026),
+    ruleYears: by.state.ruleYears.of({ union: { plan_longest: 7, plan: 4 } }, 2026),
   },
 
   taxation: normalTaxation.adjusted({
     brings: by.taxation.brings.oecdTaxes.of(
       {
-        income: 0.098971,
-        social: 0.121293,
-        profit: 0.043232,
-        consumption: 0.109034,
-        property: 0.0136661,
-        trade: 0.00273088,
         other: 0.00105657,
+        consumption: 0.109034,
+        income: 0.098971,
+        profit: 0.043232,
+        property: 0.0136661,
+        social: 0.121293,
+        trade: 0.00273088,
       },
       2025,
       {
         at: words(
           'OECD Global Revenue Statistics (DF_RSGLOBAL), sector S13, 2024, 38.89% of GDP; this kind is ',
           {
-            income: '25.4%',
-            social: '31.1%',
-            profit: '11.1%',
-            consumption: '28.0%',
-            property: '3.5%',
-            trade: '0.7%',
             other: '0.3%',
+            consumption: '28.0%',
+            income: '25.4%',
+            profit: '11.1%',
+            property: '3.5%',
+            social: '31.1%',
+            trade: '0.7%',
           },
           ' of the taxes, applied to tax_revenue',
         ),
@@ -372,32 +372,32 @@ export const netherlands = countryModel({
     sentHome: by.abroad.sentHome.of(0.00394851, 2025),
     sentAway: by.abroad.sentAway.of(0.0152666, 2025),
     exportsBilledIn: by.abroad.exportsBilledIn.of(
-      { USD: 0.1807, EUR: 0.7484, other: 0.07095 },
+      { other: 0.07095, EUR: 0.7484, USD: 0.1807 },
       2023,
       { note: note.exportsBilledIn2 },
     ),
     importsBilledIn: by.abroad.importsBilledIn.of(
-      { USD: 0.336, EUR: 0.5672, other: 0.0968 },
+      { other: 0.0968, EUR: 0.5672, USD: 0.336 },
       2023,
       { note: note.importsBilledIn2 },
     ),
     soldAtWorldPrice: by.abroad.soldAtWorldPrice.of(
-      { fuel: 0.1173, metals: 0.0218, food: 0.1506 },
+      { food: 0.1506, fuel: 0.1173, metals: 0.0218 },
       2025,
     ),
     boughtAtWorldPrice: by.abroad.boughtAtWorldPrice.of(
-      { fuel: 0.1522, metals: 0.0242, food: 0.1238 },
+      { food: 0.1238, fuel: 0.1522, metals: 0.0242 },
       2025,
     ),
     countryOwnsAbroad: by.abroad.countryOwnsAbroad.imfIipKinds.of(
       {
         all: 9.263,
-        direct: 5.187,
-        shares: 1.132,
         bonds: 0.8911,
+        derivatives: 0.4939,
+        direct: 5.187,
         loans: 1.471,
         reserves: 0.08857,
-        derivatives: 0.4939,
+        shares: 1.132,
       },
       2025,
       {
@@ -408,7 +408,7 @@ export const netherlands = countryModel({
       },
     ),
     countryOwesAbroad: by.abroad.countryOwesAbroad.of(
-      { all: 8.767, direct: 4.402, shares: 1.228, bonds: 1.459, loans: 1.113, derivatives: 0.565 },
+      { all: 8.767, bonds: 1.459, derivatives: 0.565, direct: 4.402, loans: 1.113, shares: 1.228 },
       2025,
       {
         note: {
@@ -420,11 +420,11 @@ export const netherlands = countryModel({
     earns: by.abroad.earns.of(
       {
         all: 0.3304,
-        direct: 0.2564,
-        shares: 0.02016,
         bonds: 0.02424,
+        direct: 0.2564,
         loans: 0.02901,
         reserves: 0.0005969,
+        shares: 0.02016,
       },
       2025,
       {
@@ -435,7 +435,7 @@ export const netherlands = countryModel({
       },
     ),
     pays: by.abroad.pays.of(
-      { all: 0.3347, direct: 0.2482, shares: 0.02392, bonds: 0.03708, loans: 0.02548 },
+      { all: 0.3347, bonds: 0.03708, direct: 0.2482, loans: 0.02548, shares: 0.02392 },
       2025,
       {
         note: {
@@ -449,12 +449,12 @@ export const netherlands = countryModel({
       at: 'naio_10_fcp_ii4; c_orig=NL; all c_dest but its own; ind_ava=J62_63+C26+C28; all ind_use; 2023',
     }),
     countryDebtAbroadIn: by.abroad.countryDebtAbroadIn.of(
-      { EUR: 0.6116, USD: 0.2699, other: 0.1185 },
+      { other: 0.1185, EUR: 0.6116, USD: 0.2699 },
       2025,
       {
         at: words(
           'IMF IIPCC, NLD, L_P, DLNRES_DIC, ',
-          { EUR: 'XDC', USD: 'USD', other: '_T less the others' },
+          { other: '_T less the others', EUR: 'XDC', USD: 'USD' },
           ' over _T, USD, 2025',
         ),
         note: words(
@@ -465,7 +465,7 @@ export const netherlands = countryModel({
     ),
     countryOwnsAbroadIn: estimatedBy(method.currencySharesFilled),
     countryOwesAbroadIn: by.abroad.countryOwesAbroadIn.of(
-      { USD: 0.127, EUR: 0.8175, other: 0.05543 },
+      { other: 0.05543, EUR: 0.8175, USD: 0.127 },
       2025,
       {
         note: words(
@@ -656,7 +656,7 @@ export const netherlands = countryModel({
   farms: {
     capitalPerWorker: estimatedBy(method.farmCapital),
     workers: by.farms.workers.of(
-      { employees: 0.5154, employers: 0.1215, alone: 0.3286, helping: 0.03445 },
+      { alone: 0.3286, employees: 0.5154, employers: 0.1215, helping: 0.03445 },
       2025,
       { at: 'EMP_TEMP_SEX_STE_ECO_NB, BA:2236, ECO_AGGREGATE_AGR, 2025' },
     ),
@@ -756,11 +756,11 @@ export const netherlands = countryModel({
     debtService: by.households.debtService.of(0.131, 2026),
     holds: by.households.holds.of(
       {
-        equity_listed: 0.031274,
-        business_unlisted: 0.10117,
-        housing: 0.51171,
-        deposits: 0.10353,
         bonds: 0.0011664,
+        business_unlisted: 0.10117,
+        deposits: 0.10353,
+        equity_listed: 0.031274,
+        housing: 0.51171,
         pensions: 0.25115,
       },
       2025,
@@ -783,8 +783,8 @@ export const netherlands = countryModel({
     livesAs: by.households.livesAs.of(
       {
         alone: 0.1905,
-        couple: 0.2135,
         couple_children: 0.5269,
+        couple: 0.2135,
         parent_alone: 0.05282,
         wider: 0.01631,
       },
@@ -794,8 +794,8 @@ export const netherlands = countryModel({
           'GED_TWAP_HHT_NB, BA:2236, ',
           {
             alone: 'HHT_AGGREGATE_O,',
-            couple: 'HHT_AGGREGATE_C,',
             couple_children: 'HHT_AGGREGATE_K,',
+            couple: 'HHT_AGGREGATE_C,',
             parent_alone: 'HHT_AGGREGATE_L,',
             wider: 'HHT_AGGREGATE_E,',
           },
@@ -805,19 +805,19 @@ export const netherlands = countryModel({
     ),
     atWorkByHousehold: by.households.atWorkByHousehold.of(
       {
-        women: {
-          alone: 0.7712,
-          couple: 0.8548,
-          couple_children: 0.8249,
-          parent_alone: 0.7139,
-          wider: 0.6559,
-        },
         men: {
           alone: 0.7828,
-          couple: 0.9348,
           couple_children: 0.9446,
+          couple: 0.9348,
           parent_alone: 0.8744,
           wider: 0.8745,
+        },
+        women: {
+          alone: 0.7712,
+          couple_children: 0.8249,
+          couple: 0.8548,
+          parent_alone: 0.7139,
+          wider: 0.6559,
         },
       },
       2020,
@@ -825,16 +825,16 @@ export const netherlands = countryModel({
         at: words(
           'GED_PEPR_SEX_HHT_CHL_RT, BA:2236, ',
           {
-            'women.alone': 'SEX_F, HHT_AGGREGATE_O,',
             'men.alone': 'SEX_M, HHT_AGGREGATE_O,',
-            'women.couple': 'SEX_F, HHT_AGGREGATE_C,',
-            'men.couple': 'SEX_M, HHT_AGGREGATE_C,',
-            'women.couple_children': 'SEX_F, HHT_AGGREGATE_K,',
             'men.couple_children': 'SEX_M, HHT_AGGREGATE_K,',
-            'women.parent_alone': 'SEX_F, HHT_AGGREGATE_L,',
+            'men.couple': 'SEX_M, HHT_AGGREGATE_C,',
             'men.parent_alone': 'SEX_M, HHT_AGGREGATE_L,',
-            'women.wider': 'SEX_F, HHT_AGGREGATE_E,',
             'men.wider': 'SEX_M, HHT_AGGREGATE_E,',
+            'women.alone': 'SEX_F, HHT_AGGREGATE_O,',
+            'women.couple_children': 'SEX_F, HHT_AGGREGATE_K,',
+            'women.couple': 'SEX_F, HHT_AGGREGATE_C,',
+            'women.parent_alone': 'SEX_F, HHT_AGGREGATE_L,',
+            'women.wider': 'SEX_F, HHT_AGGREGATE_E,',
           },
           ' 2020',
         ),
@@ -848,11 +848,11 @@ export const netherlands = countryModel({
   homes: {
     tenure: by.homes.tenure.oecdHm13.of(
       {
-        own_outright: 0.1095,
+        other: 0.008799,
         own_mortgage: 0.4697,
+        own_outright: 0.1095,
         rent_market: 0.0648,
         rent_reduced: 0.3472,
-        other: 0.008799,
       },
       2024,
     ),

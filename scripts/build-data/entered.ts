@@ -1,6 +1,6 @@
 import type { Row } from './data.ts';
 
-/** Who entered the records of a topic in data/facts or data/episodes, by the first word of the file. See docs/research. */
+/** Who entered the records of a topic, by the first word of the old table. Only for tables that are taken over. See docs/research. */
 const ENTERED_BY: Readonly<Record<string, string>> = {
   cohorts: 'researcher-3',
   countries: 'researcher-3',

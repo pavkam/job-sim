@@ -1,6 +1,6 @@
 // Second source for general government balance, gross debt and total expenditure (percent of GDP) of the EU countries and others in Eurostat:
 // Eurostat gov_10dd_edpt1 (EDP notifications), sector S13, unit PC_GDP, against the IMF WEO figures we store.
-import { readCsv, writeCsv, getText } from './lib.mjs';
+import { readCsv, save, writeCsv, getText } from './lib.mjs';
 
 const today = '2026-12-29';
 const wanted = { government_balance: 'B9', public_debt: 'GD', government_spending: 'TE' };
@@ -103,3 +103,4 @@ process.stdout.write(
     worst.join('\n') +
     '\n',
 );
+await save();

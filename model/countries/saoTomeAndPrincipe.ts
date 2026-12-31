@@ -33,7 +33,7 @@ export const saoTomeAndPrincipe = countryModel({
     deathsOfWorkingAge: estimatedBy(method.workingAgeDeathsFromAdultMortality),
     suicides: by.population.suicides.of(0.86, 2021),
     beliefs: by.population.beliefs.of(
-      { christian: 0.639, unaffiliated: 0.212, other: 0.149 },
+      { other: 0.149, christian: 0.639, unaffiliated: 0.212 },
       2012,
       {
         at: 'The World Factbook, edition of January 2026, africa/tp, People and Society: Religions',
@@ -41,7 +41,7 @@ export const saoTomeAndPrincipe = countryModel({
       },
     ),
     cameFrom: by.population.cameFrom.of(
-      { CPV: 0.5703, AGO: 0.1494, GAB: 0.0982, GNQ: 0.0604, PRT: 0.0486, MOZ: 0.0476 },
+      { AGO: 0.1494, CPV: 0.5703, GAB: 0.0982, GNQ: 0.0604, MOZ: 0.0476, PRT: 0.0486 },
       2024,
     ),
     netMigration: by.population.netMigration.of(-0.00527, 2024),
@@ -122,7 +122,7 @@ export const saoTomeAndPrincipe = countryModel({
       method.detailPublishedNurses,
       method.detailSplitUs,
     ),
-    pay: estimatedBy(method.healthPayRelation, method.payByOccupationUsSpread),
+    pay: estimatedBy(method.payByOccupationUsSpread, method.healthPayRelation),
     byIsco: by.jobs.byIsco.of(
       { '1': 149, '2': 3822, '3': 2245, '4': 712, '5': 13_184, '7': 5213, '8': 2602, '96': 15_861 },
       2025,
@@ -208,24 +208,24 @@ export const saoTomeAndPrincipe = countryModel({
   taxation: normalTaxation.adjusted({
     brings: by.taxation.brings.imfWorld.of(
       {
-        income: 0.01688,
-        social: 1.45518e-9,
-        profit: 0.00561287,
-        consumption: 0.0249984,
-        property: 0,
-        trade: 0.0248458,
         other: 0.005891,
+        consumption: 0.0249984,
+        income: 0.01688,
+        profit: 0.00561287,
+        property: 0,
+        social: 1.45518e-9,
+        trade: 0.0248458,
       },
       2025,
       {
         at: words(
           'IMF WoRLD, sector S1311MIXED, 2024: taxes G11 + social contributions as revenue G1 less taxes G11, grants G13 and other revenue G14, 10.75% of GDP; this kind is ',
           {
+            other: '7.5%',
+            consumption: '32.0%',
             income: '21.6%',
             profit: '7.2%',
-            consumption: '32.0%',
             trade: '31.8%',
-            other: '7.5%',
             rest: '0.0%',
           },
           ' of the taxes, applied to tax_revenue',
@@ -289,54 +289,54 @@ export const saoTomeAndPrincipe = countryModel({
     sentHome: by.abroad.sentHome.of(0.0369618, 2025),
     sentAway: by.abroad.sentAway.of(0.00476445, 2025),
     exportsBilledIn: by.abroad.exportsBilledIn.of(
-      { USD: 0.03317, EUR: 0.9584, own: 0.008217, other: 0.0002625 },
+      { other: 0.0002625, EUR: 0.9584, own: 0.008217, USD: 0.03317 },
       2023,
     ),
     importsBilledIn: by.abroad.importsBilledIn.of(
-      { USD: 0.4579, EUR: 0.4796, own: 0.009822, other: 0.05269 },
+      { other: 0.05269, EUR: 0.4796, own: 0.009822, USD: 0.4579 },
       2023,
       { note: 'Trade in goods. The Chinese yuan has 3%, inside other.' },
     ),
     soldAtWorldPrice: by.abroad.soldAtWorldPrice.of(
-      { fuel: 0.0008, metals: 0.0004, food: 0.2443 },
+      { food: 0.2443, fuel: 0.0008, metals: 0.0004 },
       2025,
       {
         at: words(
           'World Bank ',
-          { fuel: 'TX.VAL.FUEL.ZS.UN', metals: 'TX.VAL.MMTL.ZS.UN', food: 'TX.VAL.FOOD.ZS.UN' },
+          { food: 'TX.VAL.FOOD.ZS.UN', fuel: 'TX.VAL.FUEL.ZS.UN', metals: 'TX.VAL.MMTL.ZS.UN' },
           ' x TX.VAL.MRCH.CD.WT / BX.GSR.GNFS.CD, mean of 2022, 2024, 2025',
         ),
       },
     ),
     boughtAtWorldPrice: by.abroad.boughtAtWorldPrice.of(
-      { fuel: 0.1405, metals: 0.0041, food: 0.1729 },
+      { food: 0.1729, fuel: 0.1405, metals: 0.0041 },
       2025,
     ),
     countryOwnsAbroad: by.abroad.countryOwnsAbroad.imfIipKinds.of(
       {
         all: 0.2199,
-        direct: 0.004291,
-        shares: 0,
         bonds: 0.001288,
+        derivatives: 0,
+        direct: 0.004291,
         loans: 0.1761,
         reserves: 0.03826,
-        derivatives: 0,
+        shares: 0,
       },
       2024,
     ),
     countryOwesAbroad: by.abroad.countryOwesAbroad.of(
       {
         all: 0.8218,
-        direct: 0.425,
-        shares: 0.003521,
         bonds: 0.005771,
-        loans: 0.3733,
         derivatives: 0.0142,
+        direct: 0.425,
+        loans: 0.3733,
+        shares: 0.003521,
       },
       2024,
     ),
     earns: by.abroad.earns.of(
-      { all: 0.004383, direct: 0, shares: 0, loans: 0.003599, reserves: 0.0007839 },
+      { all: 0.004383, direct: 0, loans: 0.003599, reserves: 0.0007839, shares: 0 },
       2024,
       {
         at: words(
@@ -344,25 +344,25 @@ export const saoTomeAndPrincipe = countryModel({
           {
             all: '_T_F_D4P,',
             direct: 'D_F_D4P,',
-            shares: 'P_F5_D4S,',
             loans: 'O_F_D4P,',
             reserves: 'R_F_D4P,',
+            shares: 'P_F5_D4S,',
           },
           ' US dollars, 2024',
         ),
       },
     ),
     pays: by.abroad.pays.of(
-      { all: -0.002579, direct: -0.009144, shares: 0, loans: 0.006565 },
+      { all: -0.002579, direct: -0.009144, loans: 0.006565, shares: 0 },
       2024,
       {
         at: words(
           'IMF BOP, STP, DB_T, ',
-          { all: '_T_F_D4P,', direct: 'D_F_D4P,', shares: 'P_F5_D4S,', loans: 'O_F_D4P,' },
+          { all: '_T_F_D4P,', direct: 'D_F_D4P,', loans: 'O_F_D4P,', shares: 'P_F5_D4S,' },
           ' US dollars, 2024',
         ),
         note: words('', {
-          'shares loans': '',
+          'loans shares': '',
           rest: 'Below zero, as losses or loans the other way round are taken off.',
         }),
       },
@@ -380,13 +380,13 @@ export const saoTomeAndPrincipe = countryModel({
   links: {
     sellsTo: table.links.sellsTo.STP,
     ownsCompaniesIn: joined(
-      by.links.ownsCompaniesIn.imfDip.of({ PRT: 5_205_000 }, 2025, {
-        at: 'IMF DIP, PRT, reported, INWD_D_NETLA_FALL_ALL, counterpart STP, 2025',
-        note: 'STP does not report, so this is what PRT reports.',
-      }),
-      by.links.ownsCompaniesIn.imfDipCompaniesOther.of({ other: 796_200 }, 2025, {
+      by.links.ownsCompaniesIn.imfDip.of({ other: 796_200 }, 2025, {
         at: 'IMF DIP, reported by partners, INWD_D_NETLA_FALL_ALL, counterpart STP, sum of 68 small pairs',
         note: 'All pairs come to 0 billion dollars, and the total of direct investment abroad in the record by kind to 0 billion dollars (2024), a difference of 0 billion dollars. Two things make that total larger: it leaves in the loans that companies abroad gave to their owners here, which this table takes off, and some countries value companies there at market prices and here by the books, as the USA does.',
+      }),
+      by.links.ownsCompaniesIn.imfDipMeasured.of({ PRT: 5_205_000 }, 2025, {
+        at: 'IMF DIP, PRT, reported, INWD_D_NETLA_FALL_ALL, counterpart STP, 2025',
+        note: 'STP does not report, so this is what PRT reports.',
       }),
     ),
   },
@@ -469,7 +469,7 @@ export const saoTomeAndPrincipe = countryModel({
           ),
         },
       ),
-      estimatedBy(method.kindPayGroup, method.fillMedian),
+      estimatedBy(method.fillMedian, method.kindPayGroup),
     ),
     workers: estimatedBy(method.sectorSplitCluster),
     soldToHouseholds: estimatedBy(method.fillMedian),
@@ -506,7 +506,7 @@ export const saoTomeAndPrincipe = countryModel({
   farms: {
     capitalPerWorker: estimatedBy(method.farmCapital),
     workers: by.farms.workers.of(
-      { employees: 0.2069, employers: 0.05186, alone: 0.6638, helping: 0.07747 },
+      { alone: 0.6638, employees: 0.2069, employers: 0.05186, helping: 0.07747 },
       2017,
       { at: 'EMP_TEMP_SEX_STE_ECO_NB, BB:16233, ECO_AGGREGATE_AGR, 2017' },
     ),
@@ -610,8 +610,8 @@ export const saoTomeAndPrincipe = countryModel({
     livesAs: by.households.livesAs.of(
       {
         alone: 0.06494,
-        couple: 0.0405,
         couple_children: 0.5989,
+        couple: 0.0405,
         parent_alone: 0.1276,
         wider: 0.168,
       },
@@ -621,8 +621,8 @@ export const saoTomeAndPrincipe = countryModel({
           'GED_TWAP_HHT_NB, BB:16233, ',
           {
             alone: 'HHT_AGGREGATE_O,',
-            couple: 'HHT_AGGREGATE_C,',
             couple_children: 'HHT_AGGREGATE_K,',
+            couple: 'HHT_AGGREGATE_C,',
             parent_alone: 'HHT_AGGREGATE_L,',
             wider: 'HHT_AGGREGATE_E,',
           },
@@ -632,19 +632,19 @@ export const saoTomeAndPrincipe = countryModel({
     ),
     atWorkByHousehold: by.households.atWorkByHousehold.of(
       {
-        women: {
-          alone: 0.5879,
-          couple: 0.5499,
-          couple_children: 0.5466,
-          parent_alone: 0.6672,
-          wider: 0.6224,
-        },
         men: {
           alone: 0.8998,
-          couple: 0.9128,
           couple_children: 0.9352,
+          couple: 0.9128,
           parent_alone: 0.8906,
           wider: 0.8266,
+        },
+        women: {
+          alone: 0.5879,
+          couple_children: 0.5466,
+          couple: 0.5499,
+          parent_alone: 0.6672,
+          wider: 0.6224,
         },
       },
       2017,
@@ -652,16 +652,16 @@ export const saoTomeAndPrincipe = countryModel({
         at: words(
           'GED_PEPR_SEX_HHT_CHL_RT, BB:16233, ',
           {
-            'women.alone': 'SEX_F, HHT_AGGREGATE_O,',
             'men.alone': 'SEX_M, HHT_AGGREGATE_O,',
-            'women.couple': 'SEX_F, HHT_AGGREGATE_C,',
-            'men.couple': 'SEX_M, HHT_AGGREGATE_C,',
-            'women.couple_children': 'SEX_F, HHT_AGGREGATE_K,',
             'men.couple_children': 'SEX_M, HHT_AGGREGATE_K,',
-            'women.parent_alone': 'SEX_F, HHT_AGGREGATE_L,',
+            'men.couple': 'SEX_M, HHT_AGGREGATE_C,',
             'men.parent_alone': 'SEX_M, HHT_AGGREGATE_L,',
-            'women.wider': 'SEX_F, HHT_AGGREGATE_E,',
             'men.wider': 'SEX_M, HHT_AGGREGATE_E,',
+            'women.alone': 'SEX_F, HHT_AGGREGATE_O,',
+            'women.couple_children': 'SEX_F, HHT_AGGREGATE_K,',
+            'women.couple': 'SEX_F, HHT_AGGREGATE_C,',
+            'women.parent_alone': 'SEX_F, HHT_AGGREGATE_L,',
+            'women.wider': 'SEX_F, HHT_AGGREGATE_E,',
           },
           ' 2017',
         ),

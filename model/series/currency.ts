@@ -5,23 +5,17 @@ import * as method from '../methods';
 import * as note from '../notes';
 import * as from from '../sources';
 
-export const target = measures(
-  'share',
-  from.ecbPage,
-  'European Central Bank strategy: 2% over the medium term, for a member of the euro area',
-  { error: noneKnown, note: note.inflationTarget },
-);
 export const rate = {
-  policyRates: measures(
-    'share',
-    from.policyRates,
-    'BIS WS_CBPOL, monthly, end of period, {year}-11, euro area (XM), the rate of the euro area for a member',
-    { error: noneKnown },
-  ),
   imfMfsIrMonthly: measures(
     'share',
     from.imfMfsIrMonthly,
     'IMF MFS_IR, MFS166_RT_PT_A_PT (monetary policy-related interest rate), monthly, {year}-M09',
+    { error: noneKnown },
+  ),
+  policyRates: measures(
+    'share',
+    from.policyRates,
+    'BIS WS_CBPOL, monthly, end of period, {year}-11, euro area (XM), the rate of the euro area for a member',
     { error: noneKnown },
   ),
   bceaoRate2026: measures(
@@ -58,3 +52,9 @@ export const rate = {
     { error: noneKnown, note: note.policyRate3, method: method.policyRateCurrency },
   ),
 };
+export const target = measures(
+  'share',
+  from.ecbPage,
+  'European Central Bank strategy: 2% over the medium term, for a member of the euro area',
+  { error: noneKnown, note: note.inflationTarget },
+);

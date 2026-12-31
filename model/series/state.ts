@@ -5,61 +5,27 @@ import * as method from '../methods';
 import * as note from '../notes';
 import * as from from '../sources';
 
-export const income = {
-  oecdTaxes: measures(
+export const spends = {
+  imfOutlook: measures(
     'of GDP',
-    from.oecdTaxes,
-    'OECD Global Revenue Statistics (DF_RSGLOBAL), sector S13, 2024, 25.45% of GDP; over IMF WoRLD revenue G1 2024 (29.79% of GDP): 85.4% of the state income; times the state income of the WEO, 30.50% of GDP ({year})',
-    { error: noneKnown, note: note.taxRevenue3, method: method.stateTaxCoverage },
-  ),
-  imfWorld: measures(
-    'of GDP',
-    from.imfWorld,
-    'IMF WoRLD, sector S1311MIXED, 2024: taxes G11 + social contributions as revenue G1 less taxes G11, grants G13 and other revenue G14, 10.87% of GDP; over IMF WoRLD revenue G1 2024 (18.84% of GDP): 57.7% of the state income; times the state income of the WEO, 20.39% of GDP ({year})',
-    { error: noneKnown, note: note.taxRevenue2, method: method.stateTaxCoverage },
-  ),
-};
-export const onHealth = measures('of GDP', from.worldBank, 'SH.XPD.GHED.GD.ZS', {
-  error: noneKnown,
-});
-export const budgetRule = {
-  imfFiscalRulesWb: measures(
-    'share',
-    from.imfFiscalRulesWb,
-    'LU_Fiscal_Rules_Thru_2022.dta, {country}, {year}',
-    { error: noneKnown, note: note.budgetRuleState, method: method.budgetRules },
-  ),
-  euProtocol12: measures(
-    'share',
-    from.euProtocol12,
-    'Article 1: "60 % for the ratio of government debt to gross domestic product at market prices"',
-    { error: noneKnown, note: note.budgetRuleState6, method: method.budgetRules },
-  ),
-  cemac2024: measures(
-    'share',
-    from.cemac2024,
-    'Results of the surveillance: "plafond communautaire de 70% du PIB"',
-    { error: noneKnown, note: note.budgetRuleState6, method: method.budgetRules },
-  ),
-  eccb2026: measures(
-    'share',
-    from.eccb2026,
-    'Public sector debt, figure 6: "60.0 per cent regional debt target"',
-    { error: noneKnown, note: note.budgetRuleState6, method: method.budgetRules },
-  ),
-};
-export const onUnemployment = {
-  oecdSocx: measures(
-    'of GDP',
-    from.oecdSocx,
-    'OECD Social Expenditure (DF_SOCX_AGG), public (ES10), all types of spending, TP71 Unemployment, % of GDP',
-    { error: noneKnown, note: 'The IMF has no figure for this country' },
-  ),
-  imfStateBooks: measures(
-    'of GDP',
-    from.imfStateBooks,
-    'IMF GFS_COFOG, GF1050_T (Unemployment benefits), sector S13 general government, % of GDP',
+    from.imfOutlook,
+    'WEO GGX_NGDP: General government total expenditure, % of GDP',
     { error: noneKnown },
+  ),
+  imfOutlookModelled: models(
+    'of GDP',
+    from.imfOutlook,
+    'WEO GGX_NGDP: General government total expenditure, % of GDP',
+    { error: noneKnown, note: note.governmentSpending2 },
+  ),
+  eurostatEdp: measures(
+    'of GDP',
+    from.eurostatEdp,
+    'Eurostat gov_10a_main TE, general government (S13), percent of GDP, {year}',
+    {
+      error: noneKnown,
+      note: 'Taken from Eurostat because it holds the value notified by the country, where the IMF figure for this year is an estimate (found by the review, data/checks/economy_review_eurostat_gov.csv)',
+    },
   ),
 };
 export const onWelfare = measures(
@@ -68,33 +34,34 @@ export const onWelfare = measures(
   'IMF GFS_COFOG, GF10_T (Social protection (health is under its own heading)), sector S13 general government, % of GDP',
   { error: noneKnown },
 );
-export const stateOwesTo = {
-  imfMfs: measures(
-    'share',
-    from.imfMfs,
-    'IMF MFS_CBS, MFS_ODC, MFS_OFC, {code}, {year}, claims on central (S1311MIXED) and on state and local government (S13M1), over WEO GGXWDG_NGDP x NGDP. Abroad: public_debt_held_abroad 2026',
-    {
-      error: noneKnown,
-      note: {
-        abroad: 'The record public_debt_held_abroad, 2026.',
-        others: 'What is left of the debt.',
-        rest: '',
-      },
-      method: method.debtHoldersBooks,
-    },
+export const onUnemployment = {
+  imfStateBooks: measures(
+    'of GDP',
+    from.imfStateBooks,
+    'IMF GFS_COFOG, GF1050_T (Unemployment benefits), sector S13 general government, % of GDP',
+    { error: noneKnown },
   ),
-  eurostatGov10ddGgd: measures(
-    'share',
-    from.eurostatGov10ddGgd,
-    'gov_10dd_ggd, GD, S13, TOTAL, MIO_NAC, AT, {year}, sector2 S2, S121, S122_S123, S124-S129 over S1_S2',
-    { error: noneKnown, method: method.debtHolders },
+  oecdSocx: measures(
+    'of GDP',
+    from.oecdSocx,
+    'OECD Social Expenditure (DF_SOCX_AGG), public (ES10), all types of spending, TP71 Unemployment, % of GDP',
+    { error: noneKnown, note: 'The IMF has no figure for this country' },
   ),
 };
-export const yearsUntilRepaid = models(
-  'years',
-  from.imfFm2026apr,
-  'IMF Fiscal Monitor April {year}, Methodological and Statistical Appendix, Table A24, Average Term to Maturity, {year} (years), {country}',
-  { error: noneKnown, note: note.debtMaturity3 },
+export const onHealth = measures('of GDP', from.worldBank, 'SH.XPD.GHED.GD.ZS', {
+  error: noneKnown,
+});
+export const onPolice = measures(
+  'of GDP',
+  from.imfStateBooks,
+  'IMF GFS_COFOG, GF0310_T (Police services), sector S13 general government, % of GDP',
+  { error: noneKnown },
+);
+export const onPrisons = measures(
+  'of GDP',
+  from.imfStateBooks,
+  'IMF GFS_COFOG, GF0340_T (Prisons), sector S13 general government, % of GDP',
+  { error: noneKnown },
 );
 export const balance = {
   imfOutlook: measures(
@@ -133,40 +100,7 @@ export const debt = {
     },
   ),
 };
-export const spends = {
-  imfOutlook: measures(
-    'of GDP',
-    from.imfOutlook,
-    'WEO GGX_NGDP: General government total expenditure, % of GDP',
-    { error: noneKnown },
-  ),
-  imfOutlookModelled: models(
-    'of GDP',
-    from.imfOutlook,
-    'WEO GGX_NGDP: General government total expenditure, % of GDP',
-    { error: noneKnown, note: note.governmentSpending2 },
-  ),
-  eurostatEdp: measures(
-    'of GDP',
-    from.eurostatEdp,
-    'Eurostat gov_10a_main TE, general government (S13), percent of GDP, {year}',
-    {
-      error: noneKnown,
-      note: 'Taken from Eurostat because it holds the value notified by the country, where the IMF figure for this year is an estimate (found by the review, data/checks/economy_review_eurostat_gov.csv)',
-    },
-  ),
-};
 export const interestPaid = {
-  worldBank: measures(
-    'share',
-    from.worldBank,
-    'Calculated from World Bank GC.XPN.INTP.CN (interest payments of the central government, national currency), divided by gross debt: IMF WEO GGXWDG_NGDP times NGDP (GDP in national currency), all {year}',
-    {
-      error: noneKnown,
-      note: "Interest paid by the central government, 0.3% of GDP over all gross debt. The IMF's bill after interest received is below zero here: the state earns more interest than it pays. What regions and towns pay is not in it",
-      method: method.interestRate,
-    },
-  ),
   imfOutlook: measures(
     'share',
     from.imfOutlook,
@@ -177,25 +111,51 @@ export const interestPaid = {
       method: method.interestRate,
     },
   ),
-};
-export const stateOwesIn = {
-  wbPublicDebtCurrency: measures(
+  worldBank: measures(
     'share',
-    from.wbPublicDebtCurrency,
-    'Quarterly Public Sector Debt, DP.DOD.DECN.CR.GG.CD and DP.DOD.DECF.CR.GG.CD, {year}Q2',
+    from.worldBank,
+    'Calculated from World Bank GC.XPN.INTP.CN (interest payments of the central government, national currency), divided by gross debt: IMF WEO GGXWDG_NGDP times NGDP (GDP in national currency), all {year}',
     {
       error: noneKnown,
-      note: { own: '', other: 'All foreign money together: the source does not split it.' },
-      method: method.stateDebtCurrency,
+      note: "Interest paid by the central government, 0.3% of GDP over all gross debt. The IMF's bill after interest received is below zero here: the state earns more interest than it pays. What regions and towns pay is not in it",
+      method: method.interestRate,
     },
   ),
-  eurostatDebtCurrency: measures(
-    'share',
-    from.eurostatDebtCurrency,
-    'gov_10dd_dcur, S13, GD, AT, {year}, currency of issue NAC, FOR, EUR, USD',
-    { error: noneKnown, method: method.stateDebtCurrency },
+};
+export const invests = {
+  wbInvestmentByOwner: measures(
+    'of GDP',
+    from.wbInvestmentByOwner,
+    'World Bank NE.GDI.FTOT.ZS less NE.GDI.FPRV.ZS, {code}, {year}',
+    { error: noneKnown, note: note.stateInvestmentShareGdp, method: method.stateInvestment },
+  ),
+  oecdGovernmentAccounts: measures(
+    'of GDP',
+    from.oecdGovernmentAccounts,
+    'OECD DSD_NASEC10@DF_TABLE12_EXP, {code}, S13, P51G, current prices, {year}, over GDP in national currency (World Bank NY.GDP.MKTP.CN)',
+    { error: noneKnown, note: note.stateInvestmentShareGdp2, method: method.stateInvestment },
   ),
 };
+export const income = {
+  imfWorld: measures(
+    'of GDP',
+    from.imfWorld,
+    'IMF WoRLD, sector S1311MIXED, 2024: taxes G11 + social contributions as revenue G1 less taxes G11, grants G13 and other revenue G14, 10.87% of GDP; over IMF WoRLD revenue G1 2024 (18.84% of GDP): 57.7% of the state income; times the state income of the WEO, 20.39% of GDP ({year})',
+    { error: noneKnown, note: note.taxRevenue2, method: method.stateTaxCoverage },
+  ),
+  oecdTaxes: measures(
+    'of GDP',
+    from.oecdTaxes,
+    'OECD Global Revenue Statistics (DF_RSGLOBAL), sector S13, 2024, 7.66% of GDP; over IMF WoRLD revenue G1 2024 (16.70% of GDP): 45.8% of the state income; times the state income of the WEO, 14.93% of GDP ({year})',
+    { error: noneKnown, note: note.taxRevenue3, method: method.stateTaxCoverage },
+  ),
+};
+export const yearsUntilRepaid = models(
+  'years',
+  from.imfFm2026apr,
+  'IMF Fiscal Monitor April {year}, Methodological and Statistical Appendix, Table A24, Average Term to Maturity, {year} (years), {country}',
+  { error: noneKnown, note: note.debtMaturity3 },
+);
 export const assetsAbroad = measures(
   'of GDP',
   from.imfIip,
@@ -238,45 +198,108 @@ export const debtHeldAbroad = {
     { error: noneKnown, note: note.publicDebtHeldAbroad, method: method.debtAbroadShare },
   ),
 };
-export const invests = {
-  oecdGovernmentAccounts: measures(
-    'of GDP',
-    from.oecdGovernmentAccounts,
-    'OECD DSD_NASEC10@DF_TABLE12_EXP, {code}, S13, P51G, current prices, {year}, over GDP in national currency (World Bank NY.GDP.MKTP.CN)',
-    { error: noneKnown, note: note.stateInvestmentShareGdp2, method: method.stateInvestment },
+export const stateOwesTo = {
+  imfMfs: measures(
+    'share',
+    from.imfMfs,
+    'IMF MFS_CBS, MFS_ODC, MFS_OFC, {code}, {year}, claims on central (S1311MIXED) and on state and local government (S13M1), over WEO GGXWDG_NGDP x NGDP. Abroad: public_debt_held_abroad 2026',
+    {
+      error: noneKnown,
+      note: {
+        abroad: 'The record public_debt_held_abroad, 2026.',
+        others: 'What is left of the debt.',
+        rest: '',
+      },
+      method: method.debtHoldersBooks,
+    },
   ),
-  wbInvestmentByOwner: measures(
-    'of GDP',
-    from.wbInvestmentByOwner,
-    'World Bank NE.GDI.FTOT.ZS less NE.GDI.FPRV.ZS, {code}, {year}',
-    { error: noneKnown, note: note.stateInvestmentShareGdp, method: method.stateInvestment },
+  eurostatGov10ddGgd: measures(
+    'share',
+    from.eurostatGov10ddGgd,
+    'gov_10dd_ggd, GD, S13, TOTAL, MIO_NAC, AT, {year}, sector2 S2, S121, S122_S123, S124-S129 over S1_S2',
+    { error: noneKnown, method: method.debtHolders },
   ),
 };
-export const rateOnNewDebt = measures(
-  'share',
-  from.oecdFinmark,
-  'OECD DSD_STES@DF_FINMARK IRLT, {year}, percent a year divided by 100',
-  { error: noneKnown, note: note.governmentBondYield10y },
-);
-export const onPolice = measures(
-  'of GDP',
-  from.imfStateBooks,
-  'IMF GFS_COFOG, GF0310_T (Police services), sector S13 general government, % of GDP',
-  { error: noneKnown },
-);
-export const onPrisons = measures(
-  'of GDP',
-  from.imfStateBooks,
-  'IMF GFS_COFOG, GF0340_T (Prisons), sector S13 general government, % of GDP',
-  { error: noneKnown },
-);
+export const stateOwesIn = {
+  wbPublicDebtCurrency: measures(
+    'share',
+    from.wbPublicDebtCurrency,
+    'Quarterly Public Sector Debt, DP.DOD.DECN.CR.GG.CD and DP.DOD.DECF.CR.GG.CD, {year}Q2',
+    {
+      error: noneKnown,
+      note: { other: 'All foreign money together: the source does not split it.', own: '' },
+      method: method.stateDebtCurrency,
+    },
+  ),
+  eurostatDebtCurrency: measures(
+    'share',
+    from.eurostatDebtCurrency,
+    'gov_10dd_dcur, S13, GD, AT, {year}, currency of issue NAC, FOR, EUR, USD',
+    { error: noneKnown, method: method.stateDebtCurrency },
+  ),
+};
+export const budgetRule = {
+  imfFiscalRulesWb: measures(
+    'share',
+    from.imfFiscalRulesWb,
+    'LU_Fiscal_Rules_Thru_2022.dta, {country}, {year}',
+    { error: noneKnown, note: note.budgetRuleState, method: method.budgetRules },
+  ),
+  euProtocol12: measures(
+    'share',
+    from.euProtocol12,
+    'Article 1: "60 % for the ratio of government debt to gross domestic product at market prices"',
+    { error: noneKnown, note: note.budgetRuleState6, method: method.budgetRules },
+  ),
+  cemac2024: measures(
+    'share',
+    from.cemac2024,
+    'Results of the surveillance: "plafond communautaire de 70% du PIB"',
+    { error: noneKnown, note: note.budgetRuleState6, method: method.budgetRules },
+  ),
+  eccb2026: measures(
+    'share',
+    from.eccb2026,
+    'Public sector debt, figure 6: "60.0 per cent regional debt target"',
+    { error: noneKnown, note: note.budgetRuleState6, method: method.budgetRules },
+  ),
+};
 export const trusted = measures(
   'share',
   from.oecdTrustSurvey,
   'OECD Government at a Glance 2025, DF_GOV_TDG_2025, MEASURE=TRUST_NG, SCALE=HMH (high and moderately high)',
   { error: noneKnown, note: note.trustInGovernment15 },
 );
+export const rateOnNewDebt = measures(
+  'share',
+  from.oecdFinmark,
+  'OECD DSD_STES@DF_FINMARK IRLT, {year}, percent a year divided by 100',
+  { error: noneKnown, note: note.governmentBondYield10y },
+);
 export const ruleLimits = {
+  eu20241263: measures(
+    'of GDP',
+    from.eu20241263,
+    words(
+      'Article 7: ',
+      {
+        'union.debt_fall_high':
+          '"1 percentage point of GDP as long as the general government debt-to-GDP ratio exceeds',
+        'union.debt_fall':
+          '"0,5 percentage points of GDP as long as the general government debt-to-GDP ratio remains between 60 % and',
+      },
+      ' 90 %"',
+    ),
+    {
+      error: noneKnown,
+      note: words(
+        'How much debt must fall a year, on average over the plan, when it is ',
+        { 'union.debt_fall_high': 'above', 'union.debt_fall': 'between 60 and' },
+        ' 90% of GDP',
+      ),
+      method: method.budgetRules,
+    },
+  ),
   euProtocol12: measures(
     'of GDP',
     from.euProtocol12,
@@ -294,29 +317,6 @@ export const ruleLimits = {
         'union.debt': 'value: a country above it must bring its debt down, not at once',
         'union.deficit': 'value. A country above it gets a procedure and a date',
       }),
-      method: method.budgetRules,
-    },
-  ),
-  eu20241263: measures(
-    'of GDP',
-    from.eu20241263,
-    words(
-      'Article 7: ',
-      {
-        'union.debt_fall':
-          '"0,5 percentage points of GDP as long as the general government debt-to-GDP ratio remains between 60 % and',
-        'union.debt_fall_high':
-          '"1 percentage point of GDP as long as the general government debt-to-GDP ratio exceeds',
-      },
-      ' 90 %"',
-    ),
-    {
-      error: noneKnown,
-      note: words(
-        'How much debt must fall a year, on average over the plan, when it is ',
-        { 'union.debt_fall': 'between 60 and', 'union.debt_fall_high': 'above' },
-        ' 90% of GDP',
-      ),
       method: method.budgetRules,
     },
   ),
@@ -358,9 +358,9 @@ export const ruleYears = measures(
   {
     error: noneKnown,
     note: {
-      'union.plan': 'Years to bring debt onto a path down',
       'union.plan_longest':
         'Four years and three more, for a country that commits to reforms and investment',
+      'union.plan': 'Years to bring debt onto a path down',
     },
     method: method.budgetRules,
   },

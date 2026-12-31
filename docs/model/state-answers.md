@@ -33,6 +33,28 @@ A state that can't owe more for ever spends in the end what it takes. It changes
 
 **Habit.** Law and theory say where a state ends, habit says how fast it gets there. For $H$ = 3 the United States would save 10.6% of GDP a year after 18 years. In 95 of 100 years rich states saved no more than 2.6 points more than the year before, and 3 of 4 countries no more than 10.5 in one effort. So the app shows a second run where the state moves only as states did, about half as much, and says that no such effort is usual.
 
+**Limits.** A limit doesn't change what a state has to save in the end, since that follows from its books. It says how soon. Of what lasts, $L$ a year, it may borrow the room $R$ that its deficit has below the limit, and nothing once its debt is at its own limit. So it saves at least $L - R$, at once or by the steps of its law (0.5% of GDP a year in the EU). A limit never makes a state spend a gain.
+
+## The fund
+
+What a fund carries of a loss follows from two rules, not from its size alone: what goes in (`swf_in_rule`) and what may come out (`swf_out_rule`). The rule stands alone in [stateFund.ts](../../src/engine/model/stateFund.ts) with [its proofs](../../src/engine/proofs/stateFund.test.ts). It keeps two books of the fund, with the story and without, and what is told is the difference.
+
+| Goes in | Comes out | What the budget feels |
+| --- | --- | --- |
+| all that the state gets from the ground | a part of the fund a year | a loss from the ground only slowly, through a smaller fund. Other losses at once |
+| all | the same sum a year | nothing until the fund is empty, then all of it |
+| what is left over | nothing to count on | what was left over goes first, then all at once |
+| what is above a price | what is missing, up to a part of the fund | the part that the fund doesn't cover, until the fund is small |
+| either | loans up to a part of the fund | nothing until the limit, then all. Paid back when the budget has more |
+
+For the first, with a part $p$ of the fund paid out and $e$ earned, a loss of $X$ a year costs the budget after $m$ months
+
+$$
+X\,\frac{p}{p - e}\,\Big(1 - \big(1 - \tfrac{p - e}{12}\big)^m\Big)
+$$
+
+a year. What the budget feels is what the state answers to. It is one number, while a law on spending looks at taxes alone: what comes from the ground counts as taxes lost, as far as the fund lets it through. How much a budget had left over at the start isn't published in one form, so it counts as 0 where we don't know it: the state then answers too early, never too late.
+
 ## Who gets it
 
 Every dollar goes one of three ways, and each has another receiver:
@@ -66,8 +88,8 @@ By law none of it comes back as spending or as lower taxes while the target bind
 **Where they stand.** The rule alone passes 1, 3, 4, 5 and the sums of 2, for a hundred drawn states each. With a loss $L$ that stays, learned over $l$ months and closed over $h$, and interest above growth of $r$ a year, a state ends up owing $L\,(l + h - 2) / (12 - (h - 1)\,r)$ more, and its books close. **Neither passed nor failed yet:**
 
 - That each dollar has a receiver (the second half of 2). Only a run can show it.
-- 6 and 7. They need countries, and 6 needs the fund.
-- What the rule leaves out so far: the fund and the order in which it pays before lenders and cuts, the limits on the deficit and on debt from the table above, and how far a state stands from its limit.
+- 6 and 7. They need countries.
+- How far each state stands from its limits at the start. The rule takes it as given, and we know it for no country yet.
 
 **What goes in when it is tied into a run**
 

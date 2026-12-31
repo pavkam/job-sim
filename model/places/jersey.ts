@@ -19,12 +19,12 @@ export const jersey = placeOnMap({
     }),
     beliefs: by.population.beliefs.of(
       {
+        other: 0.003,
         christian: 0.852,
-        muslim: 0.001,
-        unaffiliated: 0.142,
         hindu: 0.001,
         jewish: 0.001,
-        other: 0.003,
+        muslim: 0.001,
+        unaffiliated: 0.142,
       },
       2020,
       {

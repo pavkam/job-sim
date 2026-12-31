@@ -35,7 +35,7 @@ export const mali = countryModel({
     deathsOfWorkingAge: estimatedBy(method.workingAgeDeathsFromAdultMortality),
     suicides: by.population.suicides.of(4.16, 2021),
     beliefs: by.population.beliefs.of(
-      { christian: 0.028, muslim: 0.939, unaffiliated: 0.025, other: 0.007 },
+      { other: 0.007, christian: 0.028, muslim: 0.939, unaffiliated: 0.025 },
       2018,
       {
         at: 'The World Factbook, edition of January 2026, africa/ml, People and Society: Religions',
@@ -102,7 +102,7 @@ export const mali = countryModel({
     ageWithoutCitizenship: estimatedBy(method.noncitizenAge),
     lowestPay: estimatedBy(method.minimumToMiddle),
     workplaces: by.work.workplaces.iloWorkplaceSize.of(
-      { small: 0.9661, middle: 0.02541, large: 0.008508 },
+      { large: 0.008508, middle: 0.02541, small: 0.9661 },
       2024,
       {
         at: 'EMP_TEMP_SEX_ECO_EST_NB, BA:219, making, building, mines and power, and market services, 2024',
@@ -124,7 +124,7 @@ export const mali = countryModel({
       ),
       estimatedBy(method.occupationSplitOwn, method.detailPublishedNurses, method.detailSplitUs),
     ),
-    pay: estimatedBy(method.healthPayRelation, method.payByOccupationUsSpread),
+    pay: estimatedBy(method.payByOccupationUsSpread, method.healthPayRelation),
     byIsco: by.jobs.byIsco.of(
       {
         '1': 13_179,
@@ -218,26 +218,26 @@ export const mali = countryModel({
   taxation: normalTaxation.adjusted({
     brings: by.taxation.brings.oecdTaxes.of(
       {
-        income: 0.00986963,
-        social: 0,
-        profit: 0.0215528,
-        consumption: 0.0494225,
-        property: 0.00217189,
-        trade: 0.013022,
         other: 0.0114158,
+        consumption: 0.0494225,
+        income: 0.00986963,
+        profit: 0.0215528,
+        property: 0.00217189,
+        social: 0,
+        trade: 0.013022,
       },
       2025,
       {
         at: words(
           'OECD Global Revenue Statistics (DF_RSGLOBAL), sector S1311, 2024, 12.73% of GDP; this kind is ',
           {
-            income: '9.2%',
-            social: '0.0%',
-            profit: '20.1%',
-            consumption: '46.0%',
-            property: '2.0%',
-            trade: '12.1%',
             other: '10.6%',
+            consumption: '46.0%',
+            income: '9.2%',
+            profit: '20.1%',
+            property: '2.0%',
+            social: '0.0%',
+            trade: '12.1%',
           },
           ' of the taxes, applied to tax_revenue',
         ),
@@ -291,31 +291,31 @@ export const mali = countryModel({
     sentHome: by.abroad.sentHome.of(0.0398632, 2024),
     sentAway: by.abroad.sentAway.of(0.00992299, 2024),
     exportsBilledIn: by.abroad.exportsBilledIn.of(
-      { USD: 0.02809, EUR: 0.9719, other: 0.00003645 },
+      { other: 0.00003645, EUR: 0.9719, USD: 0.02809 },
       2023,
       { note: note.exportsBilledIn7 },
     ),
-    importsBilledIn: by.abroad.importsBilledIn.of({ USD: 0.1228, EUR: 0.8772, other: 0 }, 2023, {
+    importsBilledIn: by.abroad.importsBilledIn.of({ other: 0, EUR: 0.8772, USD: 0.1228 }, 2023, {
       note: note.importsBilledIn6,
     }),
     soldAtWorldPrice: by.abroad.soldAtWorldPrice.of(
-      { fuel: 0.0149, metals: 0.0076, food: 0.0552 },
+      { food: 0.0552, fuel: 0.0149, metals: 0.0076 },
       2024,
       {
         at: words(
           'World Bank ',
-          { fuel: 'TX.VAL.FUEL.ZS.UN', metals: 'TX.VAL.MMTL.ZS.UN', food: 'TX.VAL.FOOD.ZS.UN' },
+          { food: 'TX.VAL.FOOD.ZS.UN', fuel: 'TX.VAL.FUEL.ZS.UN', metals: 'TX.VAL.MMTL.ZS.UN' },
           ' x TX.VAL.MRCH.CD.WT / BX.GSR.GNFS.CD, mean of 2022, 2023, 2024',
         ),
       },
     ),
     boughtAtWorldPrice: by.abroad.boughtAtWorldPrice.of(
-      { fuel: 0.3291, metals: 0.0039, food: 0.1194 },
+      { food: 0.1194, fuel: 0.3291, metals: 0.0039 },
       2024,
       {
         at: words(
           'World Bank ',
-          { fuel: 'TM.VAL.FUEL.ZS.UN', metals: 'TM.VAL.MMTL.ZS.UN', food: 'TM.VAL.FOOD.ZS.UN' },
+          { food: 'TM.VAL.FOOD.ZS.UN', fuel: 'TM.VAL.FUEL.ZS.UN', metals: 'TM.VAL.MMTL.ZS.UN' },
           ' x TM.VAL.MRCH.CD.WT / BM.GSR.GNFS.CD, mean of 2022, 2023, 2024',
         ),
       },
@@ -323,11 +323,11 @@ export const mali = countryModel({
     countryOwnsAbroad: by.abroad.countryOwnsAbroad.imfIipKinds.of(
       {
         all: 0.1336,
-        direct: 0.006887,
-        shares: 0.003012,
         bonds: 0.05549,
+        direct: 0.006887,
         loans: 0.0364,
         reserves: 0.03177,
+        shares: 0.003012,
       },
       2023,
       {
@@ -335,80 +335,80 @@ export const mali = countryModel({
           'IMF IIP, MLI, A_P, ',
           {
             all: 'IIP,',
-            direct: 'D,',
-            shares: 'P_F5_MV,',
             bonds: 'P_F3_MV,',
+            direct: 'D,',
             loans: 'O,',
             reserves: 'R,',
+            shares: 'P_F5_MV,',
           },
           ' US dollars, 2023',
         ),
       },
     ),
     countryOwesAbroad: by.abroad.countryOwesAbroad.of(
-      { all: 0.7502, direct: 0.2539, shares: 0.001597, bonds: 0.1043, loans: 0.3904 },
+      { all: 0.7502, bonds: 0.1043, direct: 0.2539, loans: 0.3904, shares: 0.001597 },
       2023,
       {
         at: words(
           'IMF IIP, MLI, L_P, ',
-          { all: 'IIP,', direct: 'D,', shares: 'P_F5_MV,', bonds: 'P_F3_MV,', loans: 'O,' },
+          { all: 'IIP,', bonds: 'P_F3_MV,', direct: 'D,', loans: 'O,', shares: 'P_F5_MV,' },
           ' US dollars, 2023',
         ),
       },
     ),
     earns: by.abroad.earns.of(
-      { all: 0.004413, direct: 0.001277, shares: 0.000003955, bonds: 0.003108, loans: 0.00002384 },
+      { all: 0.004413, bonds: 0.003108, direct: 0.001277, loans: 0.00002384, shares: 0.000003955 },
       2023,
       {
         at: words(
           'IMF BOP, MLI, CD_T, ',
           {
             all: '_T_F_D4P,',
-            direct: 'D_F_D4P,',
-            shares: 'P_F5_D4S,',
             bonds: 'P_F3_D41,',
+            direct: 'D_F_D4P,',
             loans: 'O_F_D4P,',
+            shares: 'P_F5_D4S,',
           },
           ' US dollars, 2023',
         ),
       },
     ),
     pays: by.abroad.pays.of(
-      { all: 0.04254, direct: 0.03451, shares: 0.00004121, bonds: 0.004285, loans: 0.003701 },
+      { all: 0.04254, bonds: 0.004285, direct: 0.03451, loans: 0.003701, shares: 0.00004121 },
       2023,
     ),
     rateOfOtherBanks: estimatedBy(method.policyRateAbroad),
     stateDebtAbroadIn: by.abroad.stateDebtAbroadIn.of(
-      { USD: 0.5396, EUR: 0.09308, other: 0.3673 },
+      { other: 0.3673, EUR: 0.09308, USD: 0.5396 },
       2025,
     ),
     countryOwnsAbroadIn: estimatedBy(method.currencySharesFilled),
     countryOwesAbroadIn: estimatedBy(method.currencySharesFilled),
     agreements: joined(
-      by.abroad.agreements.wtoRta.of({ rta_1086: 2019, rta_97: 2000 }, 2026, {
+      by.abroad.agreements.ecowasWithdrawal.of({ rta_36: 1995 }, 2026),
+      by.abroad.agreements.wtoRta.of({ rta_97: 2000, rta_1086: 2019 }, 2026, {
         at: words(
           'Export of all agreements, sheet 1, RTA ID ',
-          { rta_1086: '1086,', rta_97: '97,' },
+          { rta_97: '97,', rta_1086: '1086,' },
           ' columns Current signatories, Type and Entry into Force',
         ),
         note: {
-          rta_1086: 'African Continental Free Trade Area (AfCFTA): free trade in goods.',
           rta_97: 'West African Economic and Monetary Union (WAEMU): a customs union.',
+          rta_1086: 'African Continental Free Trade Area (AfCFTA): free trade in goods.',
         },
       }),
-      by.abroad.agreements.ecowasWithdrawal.of({ rta_36: 1995 }, 2026),
     ),
   },
 
   links: {
     sellsTo: table.links.sellsTo.MLI,
     ownsCompaniesIn: joined(
-      by.links.ownsCompaniesIn.imfDip.of({ HKG: 77_080_000, PRI: 35_590_000 }, 2025, {
+      by.links.ownsCompaniesIn.imfDip.of({ other: 76_940_000 }, 2025, {
+        note: 'All pairs come to 0.2 billion dollars, and the total of direct investment abroad in the record by kind to 0.2 billion dollars (2023), a difference of -0 billion dollars. Two things make that total larger: it leaves in the loans that companies abroad gave to their owners here, which this table takes off, and some countries value companies there at market prices and here by the books, as the USA does.',
+      }),
+      by.links.ownsCompaniesIn.imfDipMeasured.of({ HKG: 77_080_000, PRI: 35_590_000 }, 2025, {
         at: 'IMF DIP, MLI, reported, OTWD_D_NETAL_FALL_ALL, counterpart {cell}, 2025',
         note: { HKG: 'Many companies there only pass the money on to other countries.', PRI: '' },
-      }),
-      by.links.ownsCompaniesIn.imfDipCompaniesOther.of({ other: 76_940_000 }, 2025, {
-        note: 'All pairs come to 0.2 billion dollars, and the total of direct investment abroad in the record by kind to 0.2 billion dollars (2023), a difference of -0 billion dollars. Two things make that total larger: it leaves in the loans that companies abroad gave to their owners here, which this table takes off, and some countries value companies there at market prices and here by the books, as the USA does.',
       }),
     ),
   },
@@ -492,7 +492,7 @@ export const mali = countryModel({
     ),
     workers: estimatedBy(method.sectorSplitOwn),
     soldToHouseholds: estimatedBy(method.fillMedian),
-    soldAbroad: estimatedBy(method.miningExportShareFill, method.fillMedian),
+    soldAbroad: estimatedBy(method.fillMedian, method.miningExportShareFill),
     groups: estimatedBy(method.groupBySector, method.groupBySectorCluster),
     buildsFor: estimatedBy(method.constructionShareFill),
     capital: estimatedBy(method.capitalFill),
@@ -525,7 +525,7 @@ export const mali = countryModel({
   farms: {
     capitalPerWorker: estimatedBy(method.farmCapital),
     workers: by.farms.workers.of(
-      { employees: 0.0084, employers: 0.002046, alone: 0.6554, helping: 0.3341 },
+      { alone: 0.6554, employees: 0.0084, employers: 0.002046, helping: 0.3341 },
       2024,
       { at: 'EMP_TEMP_SEX_STE_ECO_NB, BA:219, ECO_AGGREGATE_AGR, 2024' },
     ),
@@ -630,8 +630,8 @@ export const mali = countryModel({
     livesAs: by.households.livesAs.of(
       {
         alone: 0.00366,
-        couple: 0.008846,
         couple_children: 0.3649,
+        couple: 0.008846,
         parent_alone: 0.02243,
         wider: 0.6002,
       },
@@ -641,8 +641,8 @@ export const mali = countryModel({
           'GED_TWAP_HHT_NB, BB:16232, ',
           {
             alone: 'HHT_AGGREGATE_O,',
-            couple: 'HHT_AGGREGATE_C,',
             couple_children: 'HHT_AGGREGATE_K,',
+            couple: 'HHT_AGGREGATE_C,',
             parent_alone: 'HHT_AGGREGATE_L,',
             wider: 'HHT_AGGREGATE_E,',
           },
@@ -652,19 +652,19 @@ export const mali = countryModel({
     ),
     atWorkByHousehold: by.households.atWorkByHousehold.of(
       {
-        women: {
-          alone: 0.8443,
-          couple: 0.5449,
-          couple_children: 0.4524,
-          parent_alone: 0.7619,
-          wider: 0.4447,
-        },
         men: {
           alone: 1,
-          couple: 0.9304,
           couple_children: 0.9353,
+          couple: 0.9304,
           parent_alone: 0.9689,
           wider: 0.9144,
+        },
+        women: {
+          alone: 0.8443,
+          couple_children: 0.4524,
+          couple: 0.5449,
+          parent_alone: 0.7619,
+          wider: 0.4447,
         },
       },
       2022,
@@ -672,16 +672,16 @@ export const mali = countryModel({
         at: words(
           'GED_PEPR_SEX_HHT_CHL_RT, BB:16232, ',
           {
-            'women.alone': 'SEX_F, HHT_AGGREGATE_O,',
             'men.alone': 'SEX_M, HHT_AGGREGATE_O,',
-            'women.couple': 'SEX_F, HHT_AGGREGATE_C,',
-            'men.couple': 'SEX_M, HHT_AGGREGATE_C,',
-            'women.couple_children': 'SEX_F, HHT_AGGREGATE_K,',
             'men.couple_children': 'SEX_M, HHT_AGGREGATE_K,',
-            'women.parent_alone': 'SEX_F, HHT_AGGREGATE_L,',
+            'men.couple': 'SEX_M, HHT_AGGREGATE_C,',
             'men.parent_alone': 'SEX_M, HHT_AGGREGATE_L,',
-            'women.wider': 'SEX_F, HHT_AGGREGATE_E,',
             'men.wider': 'SEX_M, HHT_AGGREGATE_E,',
+            'women.alone': 'SEX_F, HHT_AGGREGATE_O,',
+            'women.couple_children': 'SEX_F, HHT_AGGREGATE_K,',
+            'women.couple': 'SEX_F, HHT_AGGREGATE_C,',
+            'women.parent_alone': 'SEX_F, HHT_AGGREGATE_L,',
+            'women.wider': 'SEX_F, HHT_AGGREGATE_E,',
           },
           ' 2022',
         ),

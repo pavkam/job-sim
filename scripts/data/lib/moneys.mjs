@@ -1,6 +1,5 @@
 // Which money each country belongs to, what its bank asks and how much its countries trade: one weight for each money.
-import { readdirSync } from 'node:fs';
-import { readTable } from './csv.mjs';
+import { readTable, readdirSync } from './tables.mjs';
 
 const value = {};
 const regime = new Map();

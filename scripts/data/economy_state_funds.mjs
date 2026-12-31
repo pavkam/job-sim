@@ -6,10 +6,11 @@
 // writing 0 was tried and dropped, as 13 of the 32 countries that it picked do have a fund (Peru, Colombia, Uganda, Namibia).
 // Further funds, those that publish no size, and countries without one are in economy_state_wealth.mjs. RESUME=1 uses the saved downloads.
 import { execFileSync } from 'node:child_process';
-import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
+import { mkdirSync } from 'node:fs';
 import { toCsv } from './lib/csv.mjs';
 import { slim } from './lib/imf.mjs';
 import { curl } from './lib/download.mjs';
+import { existsSync, readFileSync, readdirSync, save, writeFileSync } from './lib/tables.mjs';
 
 const RAW = 'data/raw/funds';
 const READ = '2026-12-30';
@@ -171,3 +172,4 @@ writeFileSync('data/methods/economy_state_funds.csv', toCsv(['method_id', 'title
   { method_id: 'm_swf_equity_share', title: 'How much of the fund is in shares', explanation: "The shares the fund holds, listed and unlisted, divided by the whole fund. Property and wind and solar farms are not counted as shares.", formula: 'shares / fund value', inputs: 'swf_equity_share' },
 ]));
 console.log(FUNDS.map((f) => f.iso3 + ' ' + (f.value / f.gdp).toFixed(3)).join(', '));
+await save();

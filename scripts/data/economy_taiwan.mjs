@@ -1,8 +1,8 @@
 // Taiwan is not in the World Bank tables. Population and GDP come from the IMF World Economic Outlook (country code TWN), the year 2024 (before the IMF's projections).
 // What is spent, exported and paid in taxes comes from Taiwan's own statistics office (DGBAS) and Ministry of Finance, state debt and balance from the IMF.
 // Run: node scripts/data/economy_taiwan.mjs. Writes data/facts/economy_taiwan.csv and data/checks/economy_taiwan.csv.
-import { writeFileSync } from 'node:fs';
 import { curl } from './lib/download.mjs';
+import { save, writeFileSync } from './lib/tables.mjs';
 
 const UA = 'Mozilla/5.0 (compatible; open-data-research/1.0)';
 const today = new Date().toISOString().slice(0, 10);
@@ -111,3 +111,4 @@ checks.push(['TWN', 'government_balance', '', 'second_source', '', '', '', 'no_s
 writeFileSync('data/facts/economy_taiwan.csv', 'iso3,indicator,category,value,unit,year,source_id,locator,quality,method_id,note\n' + facts.join('\n') + '\n');
 writeFileSync('data/checks/economy_taiwan.csv', 'iso3,indicator,category,check,second_source_id,second_value,difference_pct,result,checked_by,checked_on,note\n' + checks.join('\n') + '\n');
 console.log('taiwan facts', facts.length);
+await save();

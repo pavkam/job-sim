@@ -1,9 +1,9 @@
 // GDP in US dollars where the World Bank's newest figure is older than 2022 (South Sudan stops in 2015, Yemen in 2018, Eritrea in 2011):
 // the IMF's newest year that is not a projection takes its place (WEO NGDPD, up to LATEST_ACTUAL_ANNUAL_DATA). Countries that the IMF doesn't cover keep the World Bank's figure.
 // Run after economy.mjs: node scripts/data/economy_gdp_old.mjs. Changes the gdp rows of these countries in data/facts/economy.csv and their rows in data/checks.
-import { readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { parseLine, quote } from './lib/csv.mjs';
 import { curl } from './lib/download.mjs';
+import { readFileSync, readdirSync, save, writeFileSync } from './lib/tables.mjs';
 
 const UA = 'Mozilla/5.0 (compatible; open-data-research/1.0)';
 const DAY = '2026-12-29';
@@ -67,3 +67,4 @@ for (const name of readdirSync('data/checks').filter(file => /^economy.*\.csv$/.
 for (const [iso3, { year, value }] of changed) {
   console.log(iso3, year, billions(value));
 }
+await save();

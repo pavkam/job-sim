@@ -33,7 +33,7 @@ export const iran = countryModel({
     deathsOfWorkingAge: estimatedBy(method.workingAgeDeathsFromAdultMortality),
     suicides: by.population.suicides.of(4.07, 2021),
     beliefs: by.population.beliefs.of(
-      { christian: 0.007, muslim: 0.985, unaffiliated: 0.003, other: 0.005 },
+      { other: 0.005, christian: 0.007, muslim: 0.985, unaffiliated: 0.003 },
       2020,
       {
         at: 'The World Factbook, edition of January 2026, middle-east/ir, People and Society: Religions',
@@ -41,7 +41,7 @@ export const iran = countryModel({
       },
     ),
     cameFrom: by.population.cameFrom.of(
-      { AFG: 0.977, IRQ: 0.0145, PAK: 0.0033, AZE: 0.0013 },
+      { AFG: 0.977, AZE: 0.0013, IRQ: 0.0145, PAK: 0.0033 },
       2024,
     ),
     netMigration: by.population.netMigration.of(0.00115, 2024),
@@ -130,7 +130,7 @@ export const iran = countryModel({
       method.detailPublishedNurses,
       method.detailSplitUs,
     ),
-    pay: estimatedBy(method.healthPayRelation, method.payByOccupationUsSpread),
+    pay: estimatedBy(method.payByOccupationUsSpread, method.healthPayRelation),
     byIsco: by.jobs.byIsco.of(
       {
         '1': 868_030,
@@ -249,22 +249,22 @@ export const iran = countryModel({
   taxation: normalTaxation.adjusted({
     brings: by.taxation.brings.imfWorld.of(
       {
-        income: 0.00779098,
-        social: 0,
-        profit: 0.0173431,
-        consumption: 0.016206,
-        property: 0.0017651,
-        trade: 0.00565026,
         other: 1.85986e-9,
+        consumption: 0.016206,
+        income: 0.00779098,
+        profit: 0.0173431,
+        property: 0.0017651,
+        social: 0,
+        trade: 0.00565026,
       },
       2025,
       {
         at: words(
           'IMF WoRLD, sector S1311MIXED, 2024: taxes G11 + social security contributions G121, 5.24% of GDP; this kind is ',
           {
+            consumption: '33.2%',
             income: '16.0%',
             profit: '35.6%',
-            consumption: '33.2%',
             property: '3.6%',
             trade: '11.6%',
             rest: '0.0%',
@@ -328,46 +328,46 @@ export const iran = countryModel({
     exportsBilledIn: estimatedBy(method.billedFill),
     importsBilledIn: estimatedBy(method.billedFill),
     soldAtWorldPrice: by.abroad.soldAtWorldPrice.of(
-      { fuel: 0.4994, metals: 0.0494, food: 0.055 },
+      { food: 0.055, fuel: 0.4994, metals: 0.0494 },
       2023,
       {
         at: words(
           'World Bank ',
-          { fuel: 'TX.VAL.FUEL.ZS.UN', metals: 'TX.VAL.MMTL.ZS.UN', food: 'TX.VAL.FOOD.ZS.UN' },
+          { food: 'TX.VAL.FOOD.ZS.UN', fuel: 'TX.VAL.FUEL.ZS.UN', metals: 'TX.VAL.MMTL.ZS.UN' },
           ' x TX.VAL.MRCH.CD.WT / NE.EXP.GNFS.CD, mean of 2021, 2022, 2023',
         ),
       },
     ),
     boughtAtWorldPrice: by.abroad.boughtAtWorldPrice.of(
-      { fuel: 0.0103, metals: 0.0108, food: 0.1678 },
+      { food: 0.1678, fuel: 0.0103, metals: 0.0108 },
       2023,
       {
         at: words(
           'World Bank ',
-          { fuel: 'TM.VAL.FUEL.ZS.UN', metals: 'TM.VAL.MMTL.ZS.UN', food: 'TM.VAL.FOOD.ZS.UN' },
+          { food: 'TM.VAL.FOOD.ZS.UN', fuel: 'TM.VAL.FUEL.ZS.UN', metals: 'TM.VAL.MMTL.ZS.UN' },
           ' x TM.VAL.MRCH.CD.WT / NE.IMP.GNFS.CD, mean of 2021, 2022, 2023',
         ),
       },
     ),
     rateOfOtherBanks: estimatedBy(method.policyRateAbroad),
     stateDebtAbroadIn: by.abroad.stateDebtAbroadIn.of(
-      { USD: 0.4561, EUR: 0.4968, other: 0.04705 },
+      { other: 0.04705, EUR: 0.4968, USD: 0.4561 },
       2025,
     ),
     agreements: by.abroad.agreements.wtoRta.of(
-      { rta_128: 1992, rta_1316: 2025, rta_146: 1989 },
+      { rta_128: 1992, rta_146: 1989, rta_1316: 2025 },
       2026,
       {
         at: words(
           'Export of all agreements, sheet 1, RTA ID ',
-          { rta_128: '128,', rta_1316: '1316,', rta_146: '146,' },
+          { rta_128: '128,', rta_146: '146,', rta_1316: '1316,' },
           ' columns Current signatories, Type and Entry into Force',
         ),
         note: {
           rta_128: 'Economic Cooperation Organization (ECO): lower customs on some goods.',
-          rta_1316: 'EAEU - Iran: free trade in goods.',
           rta_146:
             'Global System of Trade Preferences among Developing Countries (GSTP): lower customs on some goods.',
+          rta_1316: 'EAEU - Iran: free trade in goods.',
         },
       },
     ),
@@ -376,7 +376,10 @@ export const iran = countryModel({
   links: {
     sellsTo: table.links.sellsTo.IRN,
     ownsCompaniesIn: joined(
-      by.links.ownsCompaniesIn.imfDip.of(
+      by.links.ownsCompaniesIn.imfDip.of({ other: 1_761_000_000 }, 2025, {
+        at: 'IMF DIP, reported by partners, INWD_D_NETLA_FALL_ALL, counterpart IRN, sum of 81 small pairs',
+      }),
+      by.links.ownsCompaniesIn.imfDipMeasured.of(
         { AZE: 1_030_000_000, CYP: 457_100_000, DEU: 1_653_000_000 },
         2025,
         {
@@ -387,9 +390,6 @@ export const iran = countryModel({
           }),
         },
       ),
-      by.links.ownsCompaniesIn.imfDipCompaniesOther.of({ other: 1_761_000_000 }, 2025, {
-        at: 'IMF DIP, reported by partners, INWD_D_NETLA_FALL_ALL, counterpart IRN, sum of 81 small pairs',
-      }),
     ),
   },
 
@@ -475,7 +475,7 @@ export const iran = countryModel({
     workForThemselves: table.industries.workForThemselves.IRN,
     workers: estimatedBy(method.sectorSplitOwn),
     soldToHouseholds: estimatedBy(method.fillMedian),
-    soldAbroad: estimatedBy(method.miningExportShareFill, method.fillMedian),
+    soldAbroad: estimatedBy(method.fillMedian, method.miningExportShareFill),
     groups: estimatedBy(method.groupBySector),
     buildsFor: estimatedBy(method.constructionShareFill),
     capital: estimatedBy(method.capitalFill),
@@ -507,7 +507,7 @@ export const iran = countryModel({
   farms: {
     capitalPerWorker: estimatedBy(method.farmCapital),
     workers: by.farms.workers.of(
-      { employees: 0.2232, employers: 0.04024, alone: 0.5736, helping: 0.1629 },
+      { alone: 0.5736, employees: 0.2232, employers: 0.04024, helping: 0.1629 },
       2024,
       { at: 'EMP_TEMP_SEX_STE_ECO_NB, BA:675, ECO_AGGREGATE_AGR, 2024' },
     ),
@@ -609,8 +609,8 @@ export const iran = countryModel({
     livesAs: by.households.livesAs.of(
       {
         alone: 0.02301,
-        couple: 0.09601,
         couple_children: 0.8159,
+        couple: 0.09601,
         parent_alone: 0.03034,
         wider: 0.0347,
       },
@@ -620,8 +620,8 @@ export const iran = countryModel({
           'GED_TWAP_HHT_NB, BA:675, ',
           {
             alone: 'HHT_AGGREGATE_O,',
-            couple: 'HHT_AGGREGATE_C,',
             couple_children: 'HHT_AGGREGATE_K,',
+            couple: 'HHT_AGGREGATE_C,',
             parent_alone: 'HHT_AGGREGATE_L,',
             wider: 'HHT_AGGREGATE_E,',
           },
@@ -631,19 +631,19 @@ export const iran = countryModel({
     ),
     atWorkByHousehold: by.households.atWorkByHousehold.of(
       {
-        women: {
-          alone: 0.3577,
-          couple: 0.1635,
-          couple_children: 0.1263,
-          parent_alone: 0.2873,
-          wider: 0.2147,
-        },
         men: {
           alone: 0.804,
-          couple: 0.8839,
           couple_children: 0.9004,
+          couple: 0.8839,
           parent_alone: 0.7431,
           wider: 0.7595,
+        },
+        women: {
+          alone: 0.3577,
+          couple_children: 0.1263,
+          couple: 0.1635,
+          parent_alone: 0.2873,
+          wider: 0.2147,
         },
       },
       2024,
@@ -651,16 +651,16 @@ export const iran = countryModel({
         at: words(
           'GED_PEPR_SEX_HHT_CHL_RT, BA:675, ',
           {
-            'women.alone': 'SEX_F, HHT_AGGREGATE_O,',
             'men.alone': 'SEX_M, HHT_AGGREGATE_O,',
-            'women.couple': 'SEX_F, HHT_AGGREGATE_C,',
-            'men.couple': 'SEX_M, HHT_AGGREGATE_C,',
-            'women.couple_children': 'SEX_F, HHT_AGGREGATE_K,',
             'men.couple_children': 'SEX_M, HHT_AGGREGATE_K,',
-            'women.parent_alone': 'SEX_F, HHT_AGGREGATE_L,',
+            'men.couple': 'SEX_M, HHT_AGGREGATE_C,',
             'men.parent_alone': 'SEX_M, HHT_AGGREGATE_L,',
-            'women.wider': 'SEX_F, HHT_AGGREGATE_E,',
             'men.wider': 'SEX_M, HHT_AGGREGATE_E,',
+            'women.alone': 'SEX_F, HHT_AGGREGATE_O,',
+            'women.couple_children': 'SEX_F, HHT_AGGREGATE_K,',
+            'women.couple': 'SEX_F, HHT_AGGREGATE_C,',
+            'women.parent_alone': 'SEX_F, HHT_AGGREGATE_L,',
+            'women.wider': 'SEX_F, HHT_AGGREGATE_E,',
           },
           ' 2024',
         ),

@@ -2,55 +2,6 @@ import { check, type Check } from '../../kit/check';
 import * as from from '../../sources';
 
 export const badLoans: readonly Check[] = [
-  check(
-    'recalculated',
-    'agrees',
-    'developer-2',
-    '2026-12-29',
-    'Worked out again from the words of the method by someone who did not enter it',
-  ).with(['value', 'off'], {
-    BEN: [0.0743036, 0],
-    BFA: [0.0500913, 0],
-    BHR: [0.020037, 0],
-    BHS: [0.023999, 0],
-    CIV: [0.0743036, 0],
-    CPV: [0.0605529, 0],
-    CUB: [0.0387755, 0],
-    EGY: [0.0743036, 0],
-    GNB: [0.0500913, 0],
-    GUM: [0.0130642, 0],
-    GUY: [0.023999, 0],
-    HTI: [0.0656318, 0],
-    IRN: [0.0345152, 0],
-    JAM: [0.0387755, 0],
-    LAO: [0.054189, 0],
-    LBR: [0.0500913, 0],
-    LBY: [0.0605529, 0],
-    MLI: [0.0500913, 0],
-    MMR: [0.054189, 0],
-    MRT: [0.0743036, 0],
-    NCL: [0.0130642, 0],
-    NER: [0.0500913, 0],
-    NZL: [0.0130642, 0],
-    OMN: [0.020037, 0],
-    PRI: [0.023999, 0],
-    PYF: [0.0130642, 0],
-    QAT: [0.020037, 0],
-    SDN: [0.0500913, 0],
-    SEN: [0.0743036, 0],
-    SLE: [0.0500913, 0],
-    SRB: [0.0254272, 0],
-    SUR: [0.0387755, 0],
-    TGO: [0.0743036, 0],
-    TKM: [0.0254272, 0],
-    TLS: [0.054189, 0],
-    TUN: [0.0743036, 0],
-    TWN: [0.0130642, 0],
-    VEN: [0.0656318, 0],
-    YEM: [0.0509546, 0],
-    ZWE: [0.0743036, 0],
-    WLD: [0.019891, 0],
-  }),
   check('range', 'agrees', 'researcher-2', '2026-12-29', 'Plausible range 0 to 0.6').own().of({
     'AFG AGO ALB ARE ARG ARM ATG AUS AUT AZE BDI BEL BGD BGR BIH BLR BLZ BOL BRA BRB BRN BTN BWA CAF CAN CHE CHL CHN CMR COD COG COL COM CRI CUW CYP CZE DEU DJI DMA DNK DOM DZA ECU ESP EST ETH FIN FJI FRA FSM GAB GBR GEO GHA GIN GMB GNQ GRC GRD GTM HKG HND HRV HUN IDN IND IRL IRQ ISL ISR ITA JOR JPN KAZ KEN KGZ KHM KNA KOR KWT LBN LCA LIE LKA LSO LTU LUX LVA MAC MAR MCO MDA MDG MDV MEX MKD MLT MNE MNG MOZ MUS MWI MYS NAM NGA NIC NLD NOR NPL PAK PAN PER PHL PNG POL PRT PRY PSE ROU RUS RWA SAU SGP SLB SLV SMR SOM STP SVK SVN SWE SWZ SXM SYC TCD THA TJK TON TTO TUR TZA UGA UKR URY USA UZB VCT VNM VUT WSM XKX ZAF ZMB':
       'whole',
@@ -67,27 +18,6 @@ export const badLoans: readonly Check[] = [
       'AFG AGO ALB ARE ARG ARM ATG AUS AUT AZE BDI BEL BGD BGR BIH BLR BLZ BOL BRA BRB BRN BTN BWA CAF CAN CHE CHL CHN CMR COD COG COL COM CRI CUW CYP CZE DEU DJI DMA DNK DOM DZA ECU ESP EST ETH FIN FJI FRA FSM GAB GBR GEO GHA GIN GMB GNQ GRC GRD GTM HKG HND HRV HUN IDN IND IRL IRQ ISL ISR ITA JOR JPN KAZ KEN KGZ KHM KNA KOR KWT LBN LCA LIE LKA LSO LTU LUX LVA MAC MAR MCO MDA MDG MDV MEX MKD MLT MNE MNG MOZ MUS MWI MYS NAM NGA NIC NLD NOR NPL PAK PAN PER PHL PNG POL PRT PRY PSE ROU RUS RWA SAU SGP SLB SLV SMR SOM STP SVK SVN SWE SWZ SXM SYC TCD THA TJK TON TTO TUR TZA UGA UKR URY USA UZB VCT VNM VUT WSM XKX ZAF ZMB':
         'whole',
     }),
-  check(
-    'second_source',
-    'no_second_source',
-    'researcher-2',
-    '2026-12-30',
-    'A guess from other countries: there is nothing to compare it with',
-  )
-    .own()
-    .of({
-      'BEN BFA BHR BHS CIV CPV CUB EGY GNB GUM GUY HTI IRN JAM LAO LBR LBY MLI MMR MRT NCL NER NZL OMN PRI PYF QAT SDN SEN SLE SRB SUR TGO TKM TLS TUN TWN VEN YEM ZWE':
-        'whole',
-    }),
-  check(
-    'second_source',
-    'no_second_source',
-    'researcher-2',
-    '2026-12-30',
-    'Nothing to compare it with',
-  )
-    .own()
-    .of({ WLD: 'whole' }),
   check(
     'source_reread',
     'agrees',
@@ -251,4 +181,74 @@ export const badLoans: readonly Check[] = [
     ZAF: [4.535551, 0],
     ZMB: [2.77283, 0],
   }),
+  check(
+    'recalculated',
+    'agrees',
+    'developer-2',
+    '2026-12-29',
+    'Worked out again from the words of the method by someone who did not enter it',
+  ).with(['value', 'off'], {
+    BEN: [0.0743036, 0],
+    BFA: [0.0500913, 0],
+    BHR: [0.020037, 0],
+    BHS: [0.023999, 0],
+    CIV: [0.0743036, 0],
+    CPV: [0.0605529, 0],
+    CUB: [0.0387755, 0],
+    EGY: [0.0743036, 0],
+    GNB: [0.0500913, 0],
+    GUM: [0.0130642, 0],
+    GUY: [0.023999, 0],
+    HTI: [0.0656318, 0],
+    IRN: [0.0345152, 0],
+    JAM: [0.0387755, 0],
+    LAO: [0.054189, 0],
+    LBR: [0.0500913, 0],
+    LBY: [0.0605529, 0],
+    MLI: [0.0500913, 0],
+    MMR: [0.054189, 0],
+    MRT: [0.0743036, 0],
+    NCL: [0.0130642, 0],
+    NER: [0.0500913, 0],
+    NZL: [0.0130642, 0],
+    OMN: [0.020037, 0],
+    PRI: [0.023999, 0],
+    PYF: [0.0130642, 0],
+    QAT: [0.020037, 0],
+    SDN: [0.0500913, 0],
+    SEN: [0.0743036, 0],
+    SLE: [0.0500913, 0],
+    SRB: [0.0254272, 0],
+    SUR: [0.0387755, 0],
+    TGO: [0.0743036, 0],
+    TKM: [0.0254272, 0],
+    TLS: [0.054189, 0],
+    TUN: [0.0743036, 0],
+    TWN: [0.0130642, 0],
+    VEN: [0.0656318, 0],
+    WLD: [0.019891, 0],
+    YEM: [0.0509546, 0],
+    ZWE: [0.0743036, 0],
+  }),
+  check(
+    'second_source',
+    'no_second_source',
+    'researcher-2',
+    '2026-12-30',
+    'A guess from other countries: there is nothing to compare it with',
+  )
+    .own()
+    .of({
+      'BEN BFA BHR BHS CIV CPV CUB EGY GNB GUM GUY HTI IRN JAM LAO LBR LBY MLI MMR MRT NCL NER NZL OMN PRI PYF QAT SDN SEN SLE SRB SUR TGO TKM TLS TUN TWN VEN YEM ZWE':
+        'whole',
+    }),
+  check(
+    'second_source',
+    'no_second_source',
+    'researcher-2',
+    '2026-12-30',
+    'Nothing to compare it with',
+  )
+    .own()
+    .of({ WLD: 'whole' }),
 ];

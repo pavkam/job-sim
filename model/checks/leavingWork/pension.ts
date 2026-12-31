@@ -4,6 +4,18 @@ import * as from from '../../sources';
 export const pension: readonly Check[] = [
   check(
     'second_source',
+    'no_second_source',
+    'researcher-2',
+    '2026-12-30',
+    'A guess from other countries: there is nothing to compare it with',
+  )
+    .own()
+    .of({
+      'AFG AGO ALB ARE ARM AZE BDI BEN BFA BGD BHR BHS BIH BLR BLZ BOL BRB BRN BTN BWA CIV CMR COD COG COM CPV CUB DJI DOM DZA ECU EGY ETH FJI GAB GEO GHA GIN GMB GNB GTM GUM GUY HKG HND HTI IRN IRQ JAM JOR KAZ KEN KGZ KHM KWT LAO LBN LBR LBY LCA LKA LSO MAC MAR MDA MDG MDV MKD MLI MMR MNE MNG MOZ MRT MUS MWI MYS NAM NCL NER NGA NIC NPL OMN PAK PAN PER PHL PNG PRI PRY PSE PYF QAT RUS RWA SDN SEN SGP SLB SLE SLV SOM SRB STP SUR SWZ TCD TGO THA TJK TKM TLS TON TTO TUN TWN TZA UGA UKR URY UZB VCT VEN VNM VUT WSM YEM ZMB ZWE':
+        'whole',
+    }),
+  check(
+    'second_source',
     'differs_explained',
     'researcher-2',
     '2026-12-29',
@@ -62,18 +74,6 @@ export const pension: readonly Check[] = [
       TUR: [0.964, 39.5],
       USA: [0.513, 29.2],
       ZAF: [0.089, 14.1],
-    }),
-  check(
-    'second_source',
-    'no_second_source',
-    'researcher-2',
-    '2026-12-30',
-    'A guess from other countries: there is nothing to compare it with',
-  )
-    .own()
-    .of({
-      'AFG AGO ALB ARE ARM AZE BDI BEN BFA BGD BHR BHS BIH BLR BLZ BOL BRB BRN BTN BWA CIV CMR COD COG COM CPV CUB DJI DOM DZA ECU EGY ETH FJI GAB GEO GHA GIN GMB GNB GTM GUM GUY HKG HND HTI IRN IRQ JAM JOR KAZ KEN KGZ KHM KWT LAO LBN LBR LBY LCA LKA LSO MAC MAR MDA MDG MDV MKD MLI MMR MNE MNG MOZ MRT MUS MWI MYS NAM NCL NER NGA NIC NPL OMN PAK PAN PER PHL PNG PRI PRY PSE PYF QAT RUS RWA SDN SEN SGP SLB SLE SLV SOM SRB STP SUR SWZ TCD TGO THA TJK TKM TLS TON TTO TUN TWN TZA UGA UKR URY UZB VCT VEN VNM VUT WSM YEM ZMB ZWE':
-        'whole',
     }),
   check(
     'second_source',

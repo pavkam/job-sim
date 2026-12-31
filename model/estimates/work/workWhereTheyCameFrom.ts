@@ -11,17 +11,13 @@ const list = guesses(
   'Weighted by migrant_origin, 17 countries of birth',
   {
     error: noneKnown,
-    note: 'Known by country of birth: 92%. Most come from Mexico, 23%. For 3% we filled the numbers of the country of birth.',
+    note: 'Known by country of birth: 74%. Most come from Pakistan, 96%.',
     method: method.migrantsHome,
   },
 );
 
 export const workWhereTheyCameFrom = {
-  USA: list.of(0.9569, 2024, { at: 'Weighted by migrant_origin, 58 countries of birth' }),
-  AFG: list.of(0.9305, 2024, {
-    at: 'Weighted by migrant_origin, 3 countries of birth',
-    note: 'Known by country of birth: 74%. Most come from Pakistan, 96%.',
-  }),
+  AFG: list.of(0.9305, 2024, { at: 'Weighted by migrant_origin, 3 countries of birth' }),
   ALB: list.of(0.9195, 2024, {
     at: 'Weighted by migrant_origin, 6 countries of birth',
     note: 'Known by country of birth: 89%. Most come from Greece, 68%.',
@@ -675,6 +671,10 @@ export const workWhereTheyCameFrom = {
   URY: list.of(0.9306, 2024, {
     at: 'Weighted by migrant_origin, 16 countries of birth',
     note: 'Known by country of birth: 94%. Most come from Argentina, 28%.',
+  }),
+  USA: list.of(0.9569, 2024, {
+    at: 'Weighted by migrant_origin, 58 countries of birth',
+    note: 'Known by country of birth: 92%. Most come from Mexico, 23%. For 3% we filled the numbers of the country of birth.',
   }),
   UZB: list.of(0.9675, 2024, {
     at: 'Weighted by migrant_origin, 9 countries of birth',

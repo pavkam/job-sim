@@ -6,9 +6,10 @@
 //     merchandise trade, over GDP, newest year since 2018), and what oil, gas, coal, minerals and forests earn above their cost (NY.GDP.TOTL.RT.ZS).
 // Usage: node scripts/data/commodity_prices.mjs. RESUME=1 reuses the downloads in data/raw/commodities.
 import { execFileSync } from 'node:child_process';
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { mkdirSync } from 'node:fs';
 import { quote } from './lib/csv.mjs';
 import { curl } from './lib/download.mjs';
+import { existsSync, readFileSync, save, writeFileSync } from './lib/tables.mjs';
 
 const READ = '2026-12-29';
 const WHO = 'researcher-2';
@@ -189,3 +190,4 @@ const formulas = readFileSync('data/formulas/methods.csv', 'utf8').split('\n').f
 const have = new Set(formulas.map((l) => l.split(',')[0]));
 writeFileSync('data/formulas/methods.csv', [...formulas, ...TEX.filter((t) => !have.has(t[0])).map((t) => t.map(quote).join(','))].join('\n') + '\n');
 console.log(JSON.stringify({ slope, Q2: Q2.length, Q3: Q3.length, facts: facts.length }));
+await save();

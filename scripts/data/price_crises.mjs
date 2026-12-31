@@ -4,9 +4,10 @@
 // prc_hicp_aind) for Greece and Spain, OECD (monthly unemployment rates, annual; consumer prices) for the United States and Japan.
 // Run: node scripts/data/price_crises.mjs (RESUME=1 reuses data/raw/crises/). Writes data/episodes/price_crises.csv and
 // data/episodes/checks/price_crises.csv.
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { mkdirSync } from 'node:fs';
 import { parseLine, quote } from './lib/csv.mjs';
 import { curl } from './lib/download.mjs';
+import { existsSync, readFileSync, save, writeFileSync } from './lib/tables.mjs';
 
 const UA = 'Mozilla/5.0 (data research)';
 const RAW = 'data/raw/crises/';
@@ -124,3 +125,4 @@ for (const c of checks) {
   tally[c[4] + ' ' + c[8]] = (tally[c[4] + ' ' + c[8]] ?? 0) + 1;
 }
 console.log(JSON.stringify({ rows: rows.length, tally }));
+await save();

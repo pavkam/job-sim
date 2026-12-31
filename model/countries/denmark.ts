@@ -31,7 +31,7 @@ export const denmark = countryModel({
     }),
     deathsOfWorkingAge: estimatedBy(method.workingAgeDeathsFromAdultMortality),
     suicides: by.population.suicides.of(10.46, 2021),
-    beliefs: by.population.beliefs.of({ christian: 0.714, muslim: 0.043, other: 0.243 }, 2024, {
+    beliefs: by.population.beliefs.of({ other: 0.243, christian: 0.714, muslim: 0.043 }, 2024, {
       at: 'The World Factbook, edition of January 2026, europe/da, People and Society: Religions',
       note: "The Factbook lists: Evangelical Lutheran (official) 71.4%, Muslim 4.3%, other/none/unspecified (denominations include Roman Catholic, Jehovah's Witness, Serbian Orthodox Christian, Jewish, Baptist, Buddhist, Church of Jesus Christ, Pentecostal, and nondenominational Christian) 24.3% (2024 est.). We add up the groups it names into seven.",
     }),
@@ -100,7 +100,7 @@ export const denmark = countryModel({
     lowestPay: by.work.lowestPay.eurostatMinimumWageNotes.of(0, 2026),
     agreementsCover: by.work.agreementsCover.oecdAgreements.of(0.816, 2023),
     workplaces: by.work.workplaces.eurostatCompanySize.of(
-      { small: 0.1929, middle: 0.2289, large: 0.5783 },
+      { large: 0.5783, middle: 0.2289, small: 0.1929 },
       2024,
       { at: 'sbs_sc_ovw, EMP_NR, B-S_X_O_S94, DK, 2024' },
     ),
@@ -238,7 +238,7 @@ export const denmark = countryModel({
       note: 'End of 2025. loans and deposits 7.3, bonds 2.0, shares 1.7 billion dollars. A fund that the country counts outside the state is not in it, nor are the reserves of the central bank.',
     }),
     stateOwesTo: by.state.stateOwesTo.eurostatGov10ddGgd.of(
-      { abroad: 0.4383, central_bank: 0, banks: 0.1208, funds: 0.3903, others: 0.0506 },
+      { abroad: 0.4383, banks: 0.1208, central_bank: 0, funds: 0.3903, others: 0.0506 },
       2025,
       {
         at: 'gov_10dd_ggd, GD, S13, TOTAL, MIO_NAC, DK, 2025, sector2 S2, S121, S122_S123, S124-S129 over S1_S2',
@@ -246,7 +246,7 @@ export const denmark = countryModel({
     ),
     invests: by.state.invests.oecdGovernmentAccounts.of(0.03348, 2025),
     stateOwesIn: by.state.stateOwesIn.eurostatDebtCurrency.of(
-      { own: 0.76488, EUR: 0.13549, other: 0.09963 },
+      { other: 0.09963, EUR: 0.13549, own: 0.76488 },
       2025,
       {
         at: 'gov_10dd_dcur, S13, GD, DK, 2025, currency of issue NAC, FOR, EUR, USD',
@@ -258,39 +258,39 @@ export const denmark = countryModel({
     ),
     budgetRule: by.state.budgetRule.euProtocol12.of({ number: 1 }, 2026),
     ruleLimits: joined(
-      by.state.ruleLimits.euProtocol12.of({ union: { debt: 0.6, deficit: 0.03 } }, 2026),
       by.state.ruleLimits.eu20241263.of(
-        { union: { debt_fall: 0.005, debt_fall_high: 0.01 } },
+        { union: { debt_fall_high: 0.01, debt_fall: 0.005 } },
         2026,
       ),
+      by.state.ruleLimits.euProtocol12.of({ union: { debt: 0.6, deficit: 0.03 } }, 2026),
       by.state.ruleLimits.eu20241264.of({ union: { deficit_cut: 0.005 } }, 2026),
     ),
-    ruleYears: by.state.ruleYears.of({ union: { plan: 4, plan_longest: 7 } }, 2026),
+    ruleYears: by.state.ruleYears.of({ union: { plan_longest: 7, plan: 4 } }, 2026),
   },
 
   taxation: normalTaxation.adjusted({
     brings: by.taxation.brings.oecdTaxes.of(
       {
-        income: 0.240785,
-        social: 0.000668742,
-        profit: 0.0368343,
-        consumption: 0.116458,
-        property: 0.0134478,
-        trade: 0.00120368,
         other: 0.0184495,
+        consumption: 0.116458,
+        income: 0.240785,
+        profit: 0.0368343,
+        property: 0.0134478,
+        social: 0.000668742,
+        trade: 0.00120368,
       },
       2025,
       {
         at: words(
           'OECD Global Revenue Statistics (DF_RSGLOBAL), sector S13, 2024, 43.99% of GDP; this kind is ',
           {
-            income: '56.3%',
-            social: '0.2%',
-            profit: '8.6%',
-            consumption: '27.2%',
-            property: '3.1%',
-            trade: '0.3%',
             other: '4.3%',
+            consumption: '27.2%',
+            income: '56.3%',
+            profit: '8.6%',
+            property: '3.1%',
+            social: '0.2%',
+            trade: '0.3%',
           },
           ' of the taxes, applied to tax_revenue',
         ),
@@ -389,63 +389,63 @@ export const denmark = countryModel({
     sentHome: by.abroad.sentHome.of(0.00358609, 2025),
     sentAway: by.abroad.sentAway.of(0.0116648, 2025),
     exportsBilledIn: by.abroad.exportsBilledIn.of(
-      { USD: 0.212, EUR: 0.4291, other: 0.3588 },
+      { other: 0.3588, EUR: 0.4291, USD: 0.212 },
       2022,
       {
         note: 'Trade in goods. The share of its own money is not reported and sits inside other. The Chinese yuan has 1%, inside other.',
       },
     ),
     importsBilledIn: by.abroad.importsBilledIn.of(
-      { USD: 0.308, EUR: 0.4376, other: 0.2544 },
+      { other: 0.2544, EUR: 0.4376, USD: 0.308 },
       2022,
       {
         note: 'Trade in goods. The share of its own money is not reported and sits inside other. The Chinese yuan has 1%, inside other.',
       },
     ),
     soldAtWorldPrice: by.abroad.soldAtWorldPrice.of(
-      { fuel: 0.0177, metals: 0.0089, food: 0.0803 },
+      { food: 0.0803, fuel: 0.0177, metals: 0.0089 },
       2025,
     ),
     boughtAtWorldPrice: by.abroad.boughtAtWorldPrice.of(
-      { fuel: 0.0333, metals: 0.0098, food: 0.0679 },
+      { food: 0.0679, fuel: 0.0333, metals: 0.0098 },
       2025,
     ),
     countryOwnsAbroad: by.abroad.countryOwnsAbroad.imfIipKinds.of(
       {
         all: 3.849,
-        direct: 1.022,
-        shares: 1.445,
         bonds: 0.4878,
+        derivatives: 0.1282,
+        direct: 1.022,
         loans: 0.5387,
         reserves: 0.227,
-        derivatives: 0.1282,
+        shares: 1.445,
       },
       2025,
     ),
     countryOwesAbroad: by.abroad.countryOwesAbroad.of(
       {
         all: 2.829,
-        direct: 0.759,
-        shares: 0.8052,
         bonds: 0.6584,
-        loans: 0.4615,
         derivatives: 0.1451,
+        direct: 0.759,
+        loans: 0.4615,
+        shares: 0.8052,
       },
       2025,
     ),
     earns: by.abroad.earns.of(
       {
         all: 0.1009,
-        direct: 0.05154,
-        shares: 0.01791,
         bonds: 0.01655,
+        direct: 0.05154,
         loans: 0.01047,
         reserves: 0.004421,
+        shares: 0.01791,
       },
       2025,
     ),
     pays: by.abroad.pays.of(
-      { all: 0.06847, direct: 0.02648, shares: 0.01744, bonds: 0.01604, loans: 0.008507 },
+      { all: 0.06847, bonds: 0.01604, direct: 0.02648, loans: 0.008507, shares: 0.01744 },
       2025,
     ),
     rateOfOtherBanks: estimatedBy(method.policyRateAbroad),
@@ -613,7 +613,7 @@ export const denmark = countryModel({
   farms: {
     capitalPerWorker: estimatedBy(method.farmCapital),
     workers: by.farms.workers.of(
-      { employees: 0.6174, employers: 0.1311, alone: 0.2033, helping: 0.04818 },
+      { alone: 0.2033, employees: 0.6174, employers: 0.1311, helping: 0.04818 },
       2025,
       { at: 'EMP_TEMP_SEX_STE_ECO_NB, BA:2487, ECO_AGGREGATE_AGR, 2025' },
     ),
@@ -666,11 +666,11 @@ export const denmark = countryModel({
     debtService: by.households.debtService.of(0.12, 2026),
     holds: by.households.holds.of(
       {
-        equity_listed: 0.10977,
-        business_unlisted: 0.23993,
-        housing: 0.22124,
-        deposits: 0.10463,
         bonds: 0.0057423,
+        business_unlisted: 0.23993,
+        deposits: 0.10463,
+        equity_listed: 0.10977,
+        housing: 0.22124,
         pensions: 0.31869,
       },
       2025,
@@ -703,7 +703,7 @@ export const denmark = countryModel({
 
   homes: {
     tenure: by.homes.tenure.oecdHm13.of(
-      { own_outright: 0.1375, own_mortgage: 0.3847, rent_market: 0.475, other: 0.002851 },
+      { other: 0.002851, own_mortgage: 0.3847, own_outright: 0.1375, rent_market: 0.475 },
       2024,
       {
         note: {

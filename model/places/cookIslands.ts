@@ -18,7 +18,7 @@ export const cookIslands = placeOnMap({
       note: 'At the age of 50.8, if people of each age go on dying as often as now',
     }),
     beliefs: by.population.beliefs.of(
-      { christian: 0.799, unaffiliated: 0.156, other: 0.045 },
+      { other: 0.045, christian: 0.799, unaffiliated: 0.156 },
       2021,
       {
         at: 'The World Factbook, edition of January 2026, australia-oceania/cw, People and Society: Religions',
@@ -27,15 +27,15 @@ export const cookIslands = placeOnMap({
     ),
     cameFrom: by.population.cameFrom.of(
       {
-        NZL: 0.5505,
-        FJI: 0.115,
         AUS: 0.093,
-        PYF: 0.028,
+        FJI: 0.115,
         GBR: 0.0215,
-        USA: 0.0071,
-        NLD: 0.0038,
-        PNG: 0.0038,
         NIU: 0.0036,
+        NLD: 0.0038,
+        NZL: 0.5505,
+        PNG: 0.0038,
+        PYF: 0.028,
+        USA: 0.0071,
         WSM: 0.002,
       },
       2024,
@@ -102,16 +102,16 @@ export const cookIslands = placeOnMap({
 
   links: {
     ownsCompaniesIn: joined(
-      by.links.ownsCompaniesIn.imfDip.of({ HKG: 20_510_000_000 }, 2024, {
+      by.links.ownsCompaniesIn.imfDip.of({ other: 9_528_000 }, 2025, {
+        at: 'IMF DIP, reported by partners, INWD_D_NETLA_FALL_ALL, counterpart COK, sum of 67 small pairs',
+      }),
+      by.links.ownsCompaniesIn.imfDipMeasured.of({ HKG: 20_510_000_000 }, 2024, {
         at: 'IMF DIP, HKG, reported, INWD_D_NETLA_FALL_ALL, counterpart COK, 2024',
         note: 'COK does not report, so this is what HKG reports. Many companies there only pass the money on to other countries.',
       }),
-      by.links.ownsCompaniesIn.imfDip.of({ SGP: 2_315_000_000 }, 2025, {
+      by.links.ownsCompaniesIn.imfDipMeasured.of({ SGP: 2_315_000_000 }, 2025, {
         at: 'IMF DIP, SGP, reported, INWD_D_NETLA_FALL_ALL, counterpart COK, 2025',
         note: 'COK does not report, so this is what SGP reports. Many companies there only pass the money on to other countries.',
-      }),
-      by.links.ownsCompaniesIn.imfDipCompaniesOther.of({ other: 9_528_000 }, 2025, {
-        at: 'IMF DIP, reported by partners, INWD_D_NETLA_FALL_ALL, counterpart COK, sum of 67 small pairs',
       }),
     ),
   },
@@ -160,7 +160,7 @@ export const cookIslands = placeOnMap({
   },
 
   farms: {
-    workers: by.farms.workers.of({ employees: 0.1091, alone: 0.2052, helping: 0.6858 }, 2016, {
+    workers: by.farms.workers.of({ alone: 0.2052, employees: 0.1091, helping: 0.6858 }, 2016, {
       at: 'EMP_TEMP_SEX_STE_ECO_NB, BB:14048, ECO_AGGREGATE_AGR, 2016',
       note: 'Employers are not told apart and stand among those on their own. 1% had no clear status and are spread like the rest. The newer survey of 2023 has too many people without a clear status, or is of another kind',
     }),
@@ -179,8 +179,8 @@ export const cookIslands = placeOnMap({
     livesAs: by.households.livesAs.of(
       {
         alone: 0.07808,
-        couple: 0.1615,
         couple_children: 0.2899,
+        couple: 0.1615,
         parent_alone: 0.02931,
         wider: 0.4412,
       },
@@ -190,8 +190,8 @@ export const cookIslands = placeOnMap({
           'GED_TWAP_HHT_NB, BB:14048, ',
           {
             alone: 'HHT_AGGREGATE_O,',
-            couple: 'HHT_AGGREGATE_C,',
             couple_children: 'HHT_AGGREGATE_K,',
+            couple: 'HHT_AGGREGATE_C,',
             parent_alone: 'HHT_AGGREGATE_L,',
             wider: 'HHT_AGGREGATE_E,',
           },
@@ -201,30 +201,30 @@ export const cookIslands = placeOnMap({
     ),
     atWorkByHousehold: by.households.atWorkByHousehold.of(
       {
+        men: { alone: 1, couple_children: 0.9678, couple: 0.8622, parent_alone: 1, wider: 0.937 },
         women: {
           alone: 0.9613,
-          couple: 0.9217,
           couple_children: 0.8037,
+          couple: 0.9217,
           parent_alone: 0.9148,
           wider: 0.8001,
         },
-        men: { alone: 1, couple: 0.8622, couple_children: 0.9678, parent_alone: 1, wider: 0.937 },
       },
       2016,
       {
         at: words(
           'GED_PEPR_SEX_HHT_CHL_RT, BB:14048, ',
           {
-            'women.alone': 'SEX_F, HHT_AGGREGATE_O,',
             'men.alone': 'SEX_M, HHT_AGGREGATE_O,',
-            'women.couple': 'SEX_F, HHT_AGGREGATE_C,',
-            'men.couple': 'SEX_M, HHT_AGGREGATE_C,',
-            'women.couple_children': 'SEX_F, HHT_AGGREGATE_K,',
             'men.couple_children': 'SEX_M, HHT_AGGREGATE_K,',
-            'women.parent_alone': 'SEX_F, HHT_AGGREGATE_L,',
+            'men.couple': 'SEX_M, HHT_AGGREGATE_C,',
             'men.parent_alone': 'SEX_M, HHT_AGGREGATE_L,',
-            'women.wider': 'SEX_F, HHT_AGGREGATE_E,',
             'men.wider': 'SEX_M, HHT_AGGREGATE_E,',
+            'women.alone': 'SEX_F, HHT_AGGREGATE_O,',
+            'women.couple_children': 'SEX_F, HHT_AGGREGATE_K,',
+            'women.couple': 'SEX_F, HHT_AGGREGATE_C,',
+            'women.parent_alone': 'SEX_F, HHT_AGGREGATE_L,',
+            'women.wider': 'SEX_F, HHT_AGGREGATE_E,',
           },
           ' 2016',
         ),

@@ -31,7 +31,7 @@ export const kuwait = countryModel({
     }),
     deathsOfWorkingAge: estimatedBy(method.workingAgeDeathsFromAdultMortality),
     suicides: by.population.suicides.of(2.31, 2021),
-    beliefs: by.population.beliefs.of({ christian: 0.182, muslim: 0.746, other: 0.072 }, 2013, {
+    beliefs: by.population.beliefs.of({ other: 0.072, christian: 0.182, muslim: 0.746 }, 2013, {
       at: 'The World Factbook, edition of January 2026, middle-east/ku, People and Society: Religions',
       note: 'The Factbook lists: Muslim (official) 74.6%, Christian 18.2%, other and unspecified 7.2% (2013 est.). We add up the groups it names into seven.',
     }),
@@ -126,7 +126,7 @@ export const kuwait = countryModel({
         method.detailSplitUs,
       ),
     ),
-    pay: estimatedBy(method.healthPayRelation, method.payByOccupationUsSpread),
+    pay: estimatedBy(method.payByOccupationUsSpread, method.healthPayRelation),
     byIsco: by.jobs.byIsco.of(
       {
         '1': 145_058,
@@ -248,19 +248,19 @@ export const kuwait = countryModel({
   taxation: normalTaxation.adjusted({
     brings: by.taxation.brings.imfWorld.of(
       {
-        income: 0,
-        social: 0.00480084,
-        profit: 0,
-        consumption: 0,
-        property: 0,
-        trade: 0,
         other: 0.0236973,
+        consumption: 0,
+        income: 0,
+        profit: 0,
+        property: 0,
+        social: 0.00480084,
+        trade: 0,
       },
       2025,
       {
         at: words(
           'IMF WoRLD, sector S1311MIXED, 2024: taxes G11 + social security contributions G121, 1.71% of GDP; this kind is ',
-          { social: '16.8%', other: '83.2%', rest: '0.0%' },
+          { other: '83.2%', social: '16.8%', rest: '0.0%' },
           ' of the taxes, applied to tax_revenue',
         ),
       },
@@ -325,26 +325,26 @@ export const kuwait = countryModel({
     sentAway: by.abroad.sentAway.of(0.10649, 2025),
     exportsBilledIn: estimatedBy(method.billedFill),
     importsBilledIn: by.abroad.importsBilledIn.of(
-      { USD: 0.8492, EUR: 0.04381, other: 0.107 },
+      { other: 0.107, EUR: 0.04381, USD: 0.8492 },
       2023,
       { note: note.importsBilledIn6 },
     ),
     soldAtWorldPrice: by.abroad.soldAtWorldPrice.of(
-      { fuel: 0.8056, metals: 0.0013, food: 0.0045 },
+      { food: 0.0045, fuel: 0.8056, metals: 0.0013 },
       2025,
     ),
     boughtAtWorldPrice: by.abroad.boughtAtWorldPrice.of(
-      { fuel: 0.0037, metals: 0.0135, food: 0.1037 },
+      { food: 0.1037, fuel: 0.0037, metals: 0.0135 },
       2025,
     ),
     countryOwnsAbroad: withRest(
       by.abroad.countryOwnsAbroad.imfIipKinds.of(
-        { direct: 0.3875, loans: 0.5901, reserves: 0.2597, derivatives: 0.1293 },
+        { derivatives: 0.1293, direct: 0.3875, loans: 0.5901, reserves: 0.2597 },
         2025,
         {
           at: words(
             'IMF IIP, KWT, A_P, ',
-            { direct: 'D,', loans: 'O,', reserves: 'R,', derivatives: 'F_F7_T,' },
+            { derivatives: 'F_F7_T,', direct: 'D,', loans: 'O,', reserves: 'R,' },
             ' US dollars, 2025',
           ),
         },
@@ -354,27 +354,27 @@ export const kuwait = countryModel({
     countryOwesAbroad: by.abroad.countryOwesAbroad.of(
       {
         all: 0.9182,
-        direct: 0.1117,
-        shares: 0.03974,
         bonds: 0.1482,
-        loans: 0.4896,
         derivatives: 0.129,
+        direct: 0.1117,
+        loans: 0.4896,
+        shares: 0.03974,
       },
       2025,
     ),
     earns: by.abroad.earns.of(
       {
         all: 0.2742,
-        direct: 0.05255,
-        shares: 0.105,
         bonds: 0.0426,
+        direct: 0.05255,
         loans: 0.06301,
         reserves: 0.01101,
+        shares: 0.105,
       },
       2025,
     ),
     pays: by.abroad.pays.of(
-      { all: 0.0425, direct: 0.0228, shares: 0.0006281, bonds: 0, loans: 0.01907 },
+      { all: 0.0425, bonds: 0, direct: 0.0228, loans: 0.01907, shares: 0.0006281 },
       2025,
     ),
     rateOfOtherBanks: estimatedBy(method.policyRateAbroad),
@@ -406,6 +406,10 @@ export const kuwait = countryModel({
     }),
     holdsBondsOf: table.links.holdsBondsOf.KWT,
     holdsSharesOf: joined(
+      by.links.holdsSharesOf.imfHoldings.of({ other: 794_300_000 }, 2025, {
+        at: 'Sum of 34 smaller pairs of the same source',
+        note: 'All partners each below 0.1% of the GDP of KWT, 34 of them, added up.',
+      }),
       by.links.holdsSharesOf.imfHoldingsMeasured.of(
         {
           ARE: 1_468_000_000,
@@ -431,10 +435,6 @@ export const kuwait = countryModel({
           }),
         },
       ),
-      by.links.holdsSharesOf.imfHoldings.of({ other: 794_300_000 }, 2025, {
-        at: 'Sum of 34 smaller pairs of the same source',
-        note: 'All partners each below 0.1% of the GDP of KWT, 34 of them, added up.',
-      }),
     ),
     ownsCompaniesIn: table.links.ownsCompaniesIn.KWT,
   },
@@ -491,7 +491,7 @@ export const kuwait = countryModel({
     workForThemselves: estimatedBy(method.fillMedian),
     workers: estimatedBy(method.sectorSplitCluster),
     soldToHouseholds: estimatedBy(method.fillMedian),
-    soldAbroad: estimatedBy(method.miningExportShare, method.fillMedian),
+    soldAbroad: estimatedBy(method.fillMedian, method.miningExportShare),
     groups: estimatedBy(method.groupBySectorCluster),
     buildsFor: estimatedBy(method.constructionShareFill),
     capital: estimatedBy(method.capitalFill),

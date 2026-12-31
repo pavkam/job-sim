@@ -3,7 +3,8 @@
  * and jumps from one year to the next. Writes data/episodes/checks/range.csv.
  * Run: node scripts/data/crisis_range.mjs
  */
-import { mkdir, readdir, readFile, writeFile } from 'node:fs/promises';
+import { mkdir } from 'node:fs/promises';
+import { readFile, readdir, save, writeFile } from './lib/tables.mjs';
 
 const FOLDER = 'data/episodes';
 const BIG_JUMP = 25;
@@ -134,3 +135,4 @@ const rows = [...series.values()].flatMap(all => {
 await mkdir(`${FOLDER}/checks`, { recursive: true });
 await writeFile(`${FOLDER}/checks/range.csv`, `${[HEAD, ...rows].join('\n')}\n`);
 console.log(`${rows.length} records checked`);
+await save();

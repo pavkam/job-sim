@@ -27,7 +27,7 @@ export const bermuda = placeOnMap({
     }),
     deathsOfWorkingAge: estimatedBy(method.workingAgeDeathsFromAdultMortality),
     beliefs: by.population.beliefs.of(
-      { christian: 0.711, muslim: 0.01, unaffiliated: 0.178, other: 0.101 },
+      { other: 0.101, christian: 0.711, muslim: 0.01, unaffiliated: 0.178 },
       2010,
       {
         at: 'The World Factbook, edition of January 2026, north-america/bd, People and Society: Religions',
@@ -95,12 +95,12 @@ export const bermuda = placeOnMap({
     countryOwnsAbroad: by.abroad.countryOwnsAbroad.imfIipKinds.of(
       {
         all: 1.971,
-        direct: 0.01604,
-        shares: 0.3734,
         bonds: 1.088,
+        derivatives: 0.001484,
+        direct: 0.01604,
         loans: 0.47,
         reserves: 0.0222,
-        derivatives: 0.001484,
+        shares: 0.3734,
       },
       2025,
       {
@@ -113,11 +113,11 @@ export const bermuda = placeOnMap({
     countryOwesAbroad: by.abroad.countryOwesAbroad.of(
       {
         all: 1.175,
-        direct: 0.3032,
-        shares: 0.07852,
         bonds: 0.386,
-        loans: 0.4042,
         derivatives: 0.002979,
+        direct: 0.3032,
+        loans: 0.4042,
+        shares: 0.07852,
       },
       2025,
       {
@@ -130,11 +130,11 @@ export const bermuda = placeOnMap({
     earns: by.abroad.earns.of(
       {
         all: 0.04992,
-        direct: 0.01363,
-        shares: 0.01927,
         bonds: 0.005926,
+        direct: 0.01363,
         loans: 0.008601,
         reserves: 0.00249,
+        shares: 0.01927,
       },
       2025,
       {
@@ -145,7 +145,7 @@ export const bermuda = placeOnMap({
       },
     ),
     pays: by.abroad.pays.of(
-      { all: 0.02323, direct: 0.01053, shares: 0.007595, bonds: 0.002529, loans: 0.002578 },
+      { all: 0.02323, bonds: 0.002529, direct: 0.01053, loans: 0.002578, shares: 0.007595 },
       2025,
       {
         note: {
@@ -189,7 +189,7 @@ export const bermuda = placeOnMap({
     exports: by.economy.exports.worldBank.of(0.5635774947, 2025),
     imports: by.economy.imports.unSnaMainAggregates.of(0.260633, 2024, {
       at: 'UNdata, National Accounts Estimates of Main Aggregates, GDP by type of expenditure, US dollars: share of GDP, year 2024',
-      note: note.imports3,
+      note: note.imports2,
     }),
     capitalPerGdp: by.economy.capitalPerGdp.of(3.0195, 2023),
     wearOfCapital: by.economy.wearOfCapital.of(0.0551, 2023),

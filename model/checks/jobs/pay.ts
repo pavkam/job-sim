@@ -152,6 +152,30 @@ export const pay: readonly Check[] = [
     ZWE: [48],
   }),
   check(
+    'range',
+    'agrees',
+    'researcher-1',
+    '2026-12-29',
+    'Doctors and nurses pay between 0.1 and 20 times the average.',
+  )
+    .own()
+    .of({
+      'AFG AGO ALB ARE ARG ARM AUS AUT AZE BDI BEL BEN BFA BGD BGR BHR BHS BIH BLR BLZ BOL BRA BRB BRN BTN BWA CAN CHE CHL CHN CIV CMR COD COG COL COM CPV CRI CUB CYP CZE DEU DJI DNK DOM DZA ECU EGY ESP EST ETH FIN FJI FRA GAB GBR GEO GHA GIN GMB GNB GRC GTM GUM GUY HKG HND HRV HTI HUN IDN IND IRL IRN IRQ ISL ISR ITA JAM JOR JPN KAZ KEN KGZ KHM KOR KWT LAO LBN LBR LBY LCA LKA LSO LTU LUX LVA MAC MAR MDA MDG MDV MEX MKD MLI MLT MMR MNE MNG MOZ MRT MUS MWI MYS NAM NCL NER NGA NIC NLD NOR NPL NZL OMN PAK PAN PER PHL PNG POL PRI PRT PRY PSE PYF QAT ROU RUS RWA SAU SDN SEN SGP SLB SLE SLV SOM SRB STP SUR SVK SVN SWE SWZ TCD TGO THA TJK TKM TLS TON TTO TUN TUR TWN TZA UGA UKR URY UZB VCT VEN VNM VUT WSM YEM ZAF ZMB ZWE':
+        'whole',
+    }),
+  check(
+    'range',
+    'agrees',
+    'researcher-1',
+    '2026-12-29',
+    'Occupation pay ratios stay between 0.1 and 20 times the average, and the occupations of each group average to the pay of the group by construction.',
+  )
+    .own()
+    .of({
+      'AFG AGO ALB ARE ARG ARM AUS AUT AZE BDI BEL BEN BFA BGD BGR BHR BHS BIH BLR BLZ BOL BRA BRB BRN BTN BWA CAN CHE CHL CHN CIV CMR COD COG COL COM CPV CRI CUB CYP CZE DEU DJI DNK DOM DZA ECU EGY ESP EST ETH FIN FJI FRA GAB GBR GEO GHA GIN GMB GNB GRC GTM GUM GUY HKG HND HRV HTI HUN IDN IND IRL IRN IRQ ISL ISR ITA JAM JOR JPN KAZ KEN KGZ KHM KOR KWT LAO LBN LBR LBY LCA LKA LSO LTU LUX LVA MAC MAR MDA MDG MDV MEX MKD MLI MLT MMR MNE MNG MOZ MRT MUS MWI MYS NAM NCL NER NGA NIC NLD NOR NPL NZL OMN PAK PAN PER PHL PNG POL PRI PRT PRY PSE PYF QAT ROU RUS RWA SAU SDN SEN SGP SLB SLE SLV SOM SRB STP SUR SVK SVN SWE SWZ TCD TGO THA TJK TKM TLS TON TTO TUN TUR TWN TZA UGA UKR URY UZB VCT VEN VNM VUT WSM YEM ZAF ZMB ZWE':
+        'whole',
+    }),
+  check(
     'recalculated',
     'agrees',
     'model-architect-1',
@@ -205,44 +229,44 @@ export const pay: readonly Check[] = [
     'Read again at the OECD, DF_REMUN, factor of the average annual wage, employees, both sexes, {a}. Difference in percent.',
     from.oecdHealthRemun,
   ).with(['value', 'off', 'a'], {
-    CRI: { doctors: [2.085, 0, 2023], nurses: [1.69, 0, 2023] },
-    CHL: { doctors: [3.27, 0, 2023], nurses: [1.55, 0, 2023] },
-    COL: { doctors: [1.825, 0, 2023] },
-    CZE: { doctors: [2.445, 0, 2024], nurses: [1.48, 0, 2024] },
-    EST: { doctors: [2.17, 0, 2024], nurses: [1.17, 0, 2024] },
-    FIN: { doctors: [2.37, 0, 2024], nurses: [0.95, 0, 2024] },
-    HUN: { doctors: [3.885, 0, 2024], nurses: [1.4, 0, 2024] },
-    ISL: { doctors: [2.135, 0, 2021], nurses: [0.98, 0, 2024] },
-    KOR: { doctors: [3.23, 0, 2020], nurses: [1.19, 0, 2020] },
-    MEX: { doctors: [2.825, 0, 2024], nurses: [1.76, 0, 2024] },
-    NLD: { doctors: [2.885, 0, 2024], nurses: [1.23, 0, 2024] },
-    POL: { doctors: [2.65, 0, 2024], nurses: [1.66, 0, 2024] },
-    PRT: { doctors: [2.07, 0, 2024], nurses: [0.94, 0, 2024] },
-    SVN: { doctors: [1.84, 0, 2024], nurses: [1.14, 0, 2024] },
-    TUR: { doctors: [2.42, 0, 2023], nurses: [0.96, 0, 2023] },
-    HRV: { doctors: [2.205, 0, 2022], nurses: [1.12, 0, 2022] },
+    AUS: { nurses: [1.22, 0, 2024] },
     BEL: { doctors: [1.95, 0, 2024], nurses: [1.19, 0, 2024] },
-    DEU: { doctors: [3.12, 0, 2024], nurses: [1.17, 0, 2022] },
-    GRC: { doctors: [2.55, 0, 2024], nurses: [1.33, 0, 2024] },
-    IRL: { doctors: [4.24, 0, 2024], nurses: [1.16, 0, 2024] },
-    ISR: { doctors: [2.11, 0, 2024], nurses: [1.3, 0, 2024] },
-    ITA: { doctors: [2.79, 0, 2024], nurses: [0.94, 0, 2024] },
-    LUX: { doctors: [4.74, 0, 2015], nurses: [1.38, 0, 2024] },
-    NOR: { doctors: [1.87, 0, 2024], nurses: [1.02, 0, 2024] },
-    NZL: { doctors: [2.62, 0, 2024], nurses: [1.13, 0, 2024] },
-    LVA: { doctors: [1.89, 0, 2022], nurses: [1.19, 0, 2022] },
-    LTU: { doctors: [1.835, 0, 2022], nurses: [1.03, 0, 2022] },
-    SWE: { doctors: [2.215, 0, 2024], nurses: [0.99, 0, 2024] },
-    FRA: { doctors: [2.29, 0, 2023], nurses: [0.96, 0, 2023] },
     BGR: { doctors: [1.83, 0, 2022], nurses: [1.23, 0, 2022] },
-    SVK: { doctors: [2.91, 0, 2024], nurses: [1.34, 0, 2024] },
-    DNK: { doctors: [2.38, 0, 2024], nurses: [1.04, 0, 2024] },
     CAN: { nurses: [1.07, 0, 2024] },
     CHE: { nurses: [0.85, 0, 2024] },
-    AUS: { nurses: [1.22, 0, 2024] },
-    GBR: { nurses: [0.86, 0, 2024] },
+    CHL: { doctors: [3.27, 0, 2023], nurses: [1.55, 0, 2023] },
+    COL: { doctors: [1.825, 0, 2023] },
+    CRI: { doctors: [2.085, 0, 2023], nurses: [1.69, 0, 2023] },
+    CZE: { doctors: [2.445, 0, 2024], nurses: [1.48, 0, 2024] },
+    DEU: { doctors: [3.12, 0, 2024], nurses: [1.17, 0, 2022] },
+    DNK: { doctors: [2.38, 0, 2024], nurses: [1.04, 0, 2024] },
     ESP: { doctors: [2.525, 0, 2024], nurses: [1.34, 0, 2024] },
+    EST: { doctors: [2.17, 0, 2024], nurses: [1.17, 0, 2024] },
+    FIN: { doctors: [2.37, 0, 2024], nurses: [0.95, 0, 2024] },
+    FRA: { doctors: [2.29, 0, 2023], nurses: [0.96, 0, 2023] },
+    GBR: { nurses: [0.86, 0, 2024] },
+    GRC: { doctors: [2.55, 0, 2024], nurses: [1.33, 0, 2024] },
+    HRV: { doctors: [2.205, 0, 2022], nurses: [1.12, 0, 2022] },
+    HUN: { doctors: [3.885, 0, 2024], nurses: [1.4, 0, 2024] },
+    IRL: { doctors: [4.24, 0, 2024], nurses: [1.16, 0, 2024] },
+    ISL: { doctors: [2.135, 0, 2021], nurses: [0.98, 0, 2024] },
+    ISR: { doctors: [2.11, 0, 2024], nurses: [1.3, 0, 2024] },
+    ITA: { doctors: [2.79, 0, 2024], nurses: [0.94, 0, 2024] },
     JPN: { nurses: [1.04, 0, 2024] },
+    KOR: { doctors: [3.23, 0, 2020], nurses: [1.19, 0, 2020] },
+    LTU: { doctors: [1.835, 0, 2022], nurses: [1.03, 0, 2022] },
+    LUX: { doctors: [4.74, 0, 2015], nurses: [1.38, 0, 2024] },
+    LVA: { doctors: [1.89, 0, 2022], nurses: [1.19, 0, 2022] },
+    MEX: { doctors: [2.825, 0, 2024], nurses: [1.76, 0, 2024] },
+    NLD: { doctors: [2.885, 0, 2024], nurses: [1.23, 0, 2024] },
+    NOR: { doctors: [1.87, 0, 2024], nurses: [1.02, 0, 2024] },
+    NZL: { doctors: [2.62, 0, 2024], nurses: [1.13, 0, 2024] },
+    POL: { doctors: [2.65, 0, 2024], nurses: [1.66, 0, 2024] },
+    PRT: { doctors: [2.07, 0, 2024], nurses: [0.94, 0, 2024] },
+    SVK: { doctors: [2.91, 0, 2024], nurses: [1.34, 0, 2024] },
+    SVN: { doctors: [1.84, 0, 2024], nurses: [1.14, 0, 2024] },
+    SWE: { doctors: [2.215, 0, 2024], nurses: [0.99, 0, 2024] },
+    TUR: { doctors: [2.42, 0, 2023], nurses: [0.96, 0, 2023] },
   }),
   check(
     'source_reread',
@@ -252,6 +276,15 @@ export const pay: readonly Check[] = [
     'Read again at the OECD, DF_REMUN: general practitioners of 2023 (1.68) and specialists of 2020 (3.34, the latest there is), mean of the two. The record names only 2023. Difference in percent.',
     from.oecdHealthRemun,
   ).with(['value', 'off'], { GBR: { doctors: [2.51, 0] } }),
+  check(
+    'total',
+    'agrees',
+    'researcher-1',
+    '2026-12-29',
+    'Detailed occupations add up to 100.0% of all OEWS jobs. 0.00% of jobs have no ISCO match in the crosswalk ().',
+  )
+    .own()
+    .with(['value', 'off'], { USA: [0.9999, 0.01] }),
   check(
     'source_reread',
     'agrees',
@@ -312,6 +345,9 @@ export const pay: readonly Check[] = [
       primary_teach: [0.9589, 0.001],
     },
   }),
+  check('range', 'agrees', 'researcher-1', '2026-12-29', 'Between 0.2 and 6 times the average.')
+    .own()
+    .of({ USA: every(51) }),
   check(
     'recalculated',
     'agrees',
@@ -328,40 +364,4 @@ export const pay: readonly Check[] = [
     'Calculated again from the BLS tables. Actors, dancers, musicians, disc jockeys and other performers (124 thousand jobs) have only hourly pay and are left out of the mean; with their hourly pay times 2,080 it would be 1.1737. Difference in percent.',
     from.blsOews2025,
   ).with(['value', 'off'], { USA: { legal_culture: [1.1659, 0.001] } }),
-  check(
-    'range',
-    'agrees',
-    'researcher-1',
-    '2026-12-29',
-    'Doctors and nurses pay between 0.1 and 20 times the average.',
-  )
-    .own()
-    .of({
-      'AFG AGO ALB ARE ARG ARM AUS AUT AZE BDI BEL BEN BFA BGD BGR BHR BHS BIH BLR BLZ BOL BRA BRB BRN BTN BWA CAN CHE CHL CHN CIV CMR COD COG COL COM CPV CRI CUB CYP CZE DEU DJI DNK DOM DZA ECU EGY ESP EST ETH FIN FJI FRA GAB GBR GEO GHA GIN GMB GNB GRC GTM GUM GUY HKG HND HRV HTI HUN IDN IND IRL IRN IRQ ISL ISR ITA JAM JOR JPN KAZ KEN KGZ KHM KOR KWT LAO LBN LBR LBY LCA LKA LSO LTU LUX LVA MAC MAR MDA MDG MDV MEX MKD MLI MLT MMR MNE MNG MOZ MRT MUS MWI MYS NAM NCL NER NGA NIC NLD NOR NPL NZL OMN PAK PAN PER PHL PNG POL PRI PRT PRY PSE PYF QAT ROU RUS RWA SAU SDN SEN SGP SLB SLE SLV SOM SRB STP SUR SVK SVN SWE SWZ TCD TGO THA TJK TKM TLS TON TTO TUN TUR TWN TZA UGA UKR URY UZB VCT VEN VNM VUT WSM YEM ZAF ZMB ZWE':
-        'whole',
-    }),
-  check(
-    'range',
-    'agrees',
-    'researcher-1',
-    '2026-12-29',
-    'Occupation pay ratios stay between 0.1 and 20 times the average, and the occupations of each group average to the pay of the group by construction.',
-  )
-    .own()
-    .of({
-      'AFG AGO ALB ARE ARG ARM AUS AUT AZE BDI BEL BEN BFA BGD BGR BHR BHS BIH BLR BLZ BOL BRA BRB BRN BTN BWA CAN CHE CHL CHN CIV CMR COD COG COL COM CPV CRI CUB CYP CZE DEU DJI DNK DOM DZA ECU EGY ESP EST ETH FIN FJI FRA GAB GBR GEO GHA GIN GMB GNB GRC GTM GUM GUY HKG HND HRV HTI HUN IDN IND IRL IRN IRQ ISL ISR ITA JAM JOR JPN KAZ KEN KGZ KHM KOR KWT LAO LBN LBR LBY LCA LKA LSO LTU LUX LVA MAC MAR MDA MDG MDV MEX MKD MLI MLT MMR MNE MNG MOZ MRT MUS MWI MYS NAM NCL NER NGA NIC NLD NOR NPL NZL OMN PAK PAN PER PHL PNG POL PRI PRT PRY PSE PYF QAT ROU RUS RWA SAU SDN SEN SGP SLB SLE SLV SOM SRB STP SUR SVK SVN SWE SWZ TCD TGO THA TJK TKM TLS TON TTO TUN TUR TWN TZA UGA UKR URY UZB VCT VEN VNM VUT WSM YEM ZAF ZMB ZWE':
-        'whole',
-    }),
-  check('range', 'agrees', 'researcher-1', '2026-12-29', 'Between 0.2 and 6 times the average.')
-    .own()
-    .of({ USA: every(51) }),
-  check(
-    'total',
-    'agrees',
-    'researcher-1',
-    '2026-12-29',
-    'Detailed occupations add up to 100.0% of all OEWS jobs. 0.00% of jobs have no ISCO match in the crosswalk ().',
-  )
-    .own()
-    .with(['value', 'off'], { USA: [0.9999, 0.01] }),
 ];

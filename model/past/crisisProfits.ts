@@ -7,12 +7,19 @@ import * as from from '../sources';
 export const numbers: readonly Then[] = [
   ...past(
     'measured',
-    from.eurostatCrisisAccounts,
-    'nama_10_gdp, EL, B2A3G over the prices of B1GQ, {year} against 2008',
+    from.oecdCrisisAccounts,
+    'OECD Table 1 by income, B2A3G over the prices of GDP, {year} against {a}',
     { note: 'Profits, with what people earn who work for themselves', method: method.crisisIncome },
-  ).of({
-    GRC: { 2009: -0.048069, 2010: -0.12765, 2011: -0.22867, 2012: -0.29539, 2013: -0.28978 },
+  ).with(['a'], {
+    BRA: { 2015: [-0.061206, 2014], 2016: [-0.084417, 2014] },
+    USA: { 2008: [-0.032507, 2007], 2009: [-0.03183, 2007] },
   }),
+  ...past(
+    'measured',
+    from.eurostatCrisisAccounts,
+    'nama_10_gdp, DE, B2A3G over the prices of B1GQ, {year} against 2008',
+    { note: 'Profits, with what people earn who work for themselves', method: method.crisisIncome },
+  ).of({ DEU: { 2009: -0.1075 } }),
   ...past(
     'measured',
     from.eurostatCrisisAccounts,
@@ -31,17 +38,10 @@ export const numbers: readonly Then[] = [
   ...past(
     'measured',
     from.eurostatCrisisAccounts,
-    'nama_10_gdp, DE, B2A3G over the prices of B1GQ, {year} against 2008',
+    'nama_10_gdp, EL, B2A3G over the prices of B1GQ, {year} against 2008',
     { note: 'Profits, with what people earn who work for themselves', method: method.crisisIncome },
-  ).of({ DEU: { 2009: -0.1075 } }),
-  ...past(
-    'measured',
-    from.oecdCrisisAccounts,
-    'OECD Table 1 by income, B2A3G over the prices of GDP, {year} against {a}',
-    { note: 'Profits, with what people earn who work for themselves', method: method.crisisIncome },
-  ).with(['a'], {
-    USA: { 2008: [-0.032507, 2007], 2009: [-0.03183, 2007] },
-    BRA: { 2015: [-0.061206, 2014], 2016: [-0.084417, 2014] },
+  ).of({
+    GRC: { 2009: -0.048069, 2010: -0.12765, 2011: -0.22867, 2012: -0.29539, 2013: -0.28978 },
   }),
 ];
 export const checks: readonly Check[] = [
@@ -53,5 +53,5 @@ export const checks: readonly Check[] = [
     'At most half; no second source for this year',
   )
     .own()
-    .of({ GRC: every(5), ESP: every(6), DEU: '2009', 'USA BRA': every(2) }),
+    .of({ 'BRA USA': every(2), DEU: '2009', ESP: every(6), GRC: every(5) }),
 ];

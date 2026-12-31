@@ -5,9 +5,9 @@
  * Writes data/facts/labour_robots.csv and data/checks/labour_robots.csv.
  * Run: node scripts/data/labour_robots.mjs  (RESUME=1 reuses data/raw/robots/)
  */
-import { existsSync } from 'node:fs';
-import { mkdir, readFile, writeFile } from 'node:fs/promises';
+import { mkdir } from 'node:fs/promises';
 import { fetchOpen } from './lib/download.mjs';
+import { existsSync, readFile, save, writeFile } from './lib/tables.mjs';
 
 const RAW = 'data/raw/robots';
 const UA = 'Mozilla/5.0 (compatible; open-data-research/1.0)';
@@ -213,3 +213,4 @@ for (const f of facts) {
   const c = f.split(',');
   console.log(c[2] + ' ' + c[3]);
 }
+await save();

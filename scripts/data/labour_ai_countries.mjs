@@ -5,9 +5,9 @@
  * Writes data/facts/labour_ai_countries.csv, data/checks/labour_ai_countries.csv, data/effects/labour_ai_countries.csv.
  * Run: node scripts/data/labour_ai_countries.mjs  (RESUME=1 reuses data/raw/uptake/)
  */
-import { existsSync } from 'node:fs';
-import { mkdir, readFile, writeFile } from 'node:fs/promises';
+import { mkdir } from 'node:fs/promises';
 import { fetchOpen } from './lib/download.mjs';
+import { existsSync, readFile, save, writeFile } from './lib/tables.mjs';
 
 const RAW = 'data/raw/uptake';
 const UA = 'Mozilla/5.0 (compatible; open-data-research/1.0)';
@@ -184,3 +184,4 @@ for (const c of ['USA', 'DEU', 'CHL', 'BRA', 'IND', 'NGA']) {
   const start = Math.exp(firmFit.b * (aipi[c] - aipi.USA));
   console.log(c + ' index ' + r3(aipi[c]) + ', start ' + r2(start) + ' of the US');
 }
+await save();

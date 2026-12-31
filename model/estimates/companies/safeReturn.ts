@@ -14,9 +14,6 @@ const list = guesses(
 );
 
 export const safeReturn = {
-  USA: list.of(0.0168, 2026, {
-    at: 'Ten-year real yield of 01/05/2026, 1.9%, less 0.2% for the risk of the United States',
-  }),
   AFG: list.of(0.0168, 2026),
   AGO: list.of(0.0168, 2026),
   ALB: list.of(0.0168, 2026),
@@ -186,6 +183,9 @@ export const safeReturn = {
   UGA: list.of(0.0168, 2026),
   UKR: list.of(0.0168, 2026),
   URY: list.of(0.0168, 2026),
+  USA: list.of(0.0168, 2026, {
+    at: 'Ten-year real yield of 01/05/2026, 1.9%, less 0.2% for the risk of the United States',
+  }),
   UZB: list.of(0.0168, 2026),
   VCT: list.of(0.0168, 2026),
   VEN: list.of(0.0168, 2026),

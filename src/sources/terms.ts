@@ -258,7 +258,7 @@ export const TERMS: readonly Terms[] = [
     credit:
       'E. Boz, A. Brüggen, C. Casas, G. Georgiadis, G. Gopinath and A. Mehl (2025), Patterns of invoicing currency in global trade in a fragmenting world economy, CC BY-NC-SA 4.0',
     changed: CHANGED,
-    note: 'This app is free and earns nothing. The shares by country in data/facts/economy_invoicing.csv stay under this licence.',
+    note: 'This app is free and earns nothing. The shares by country of the money that trade is billed in stay under this licence.',
   },
   {
     id: 'bcb-scr',

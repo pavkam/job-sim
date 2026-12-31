@@ -1,7 +1,8 @@
 // Unemployment benefit generosity from the OECD tax-benefit model (net replacement rates): benefit_replacement and benefit_months.
 // Run: node scripts/data/economy_oecd.mjs. Newest year per country. Writes data/facts/economy_oecd.csv and data/checks/economy_oecd.csv.
-import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
+import { mkdirSync } from 'node:fs';
 import { curl } from './lib/download.mjs';
+import { existsSync, readFileSync, save, writeFileSync } from './lib/tables.mjs';
 
 const UA = 'Mozilla/5.0 (compatible; open-data-research/1.0)';
 const today = new Date().toISOString().slice(0, 10);
@@ -60,3 +61,4 @@ for (const [iso, y] of [...newest].sort()) {
 writeFileSync('data/facts/economy_oecd.csv', 'iso3,indicator,category,value,unit,year,source_id,locator,quality,method_id,note\n' + facts.join('\n') + '\n');
 writeFileSync('data/checks/economy_oecd.csv', 'iso3,indicator,category,check,second_source_id,second_value,difference_pct,result,checked_by,checked_on,note\n' + checks.join('\n') + '\n');
 console.log('countries', facts.length / 2);
+await save();

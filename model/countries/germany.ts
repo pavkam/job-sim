@@ -31,7 +31,7 @@ export const germany = countryModel({
     deathsOfWorkingAge: estimatedBy(method.workingAgeDeathsFromAdultMortality),
     suicides: by.population.suicides.of(12.9, 2021),
     beliefs: by.population.beliefs.of(
-      { christian: 0.474, muslim: 0.037, unaffiliated: 0.438, other: 0.051 },
+      { other: 0.051, christian: 0.474, muslim: 0.037, unaffiliated: 0.438 },
       2022,
       {
         at: 'The World Factbook, edition of January 2026, europe/gm, People and Society: Religions',
@@ -104,7 +104,7 @@ export const germany = countryModel({
     lowestPay: by.work.lowestPay.oecdMinimumWage.of(0.496, 2025),
     agreementsCover: by.work.agreementsCover.oecdAgreements.of(0.487, 2025),
     workplaces: by.work.workplaces.eurostatCompanySize.of(
-      { small: 0.1868, middle: 0.2068, large: 0.6064 },
+      { large: 0.6064, middle: 0.2068, small: 0.1868 },
       2024,
       { at: 'sbs_sc_ovw, EMP_NR, B-S_X_O_S94, DE, 2024' },
     ),
@@ -299,7 +299,7 @@ export const germany = countryModel({
       note: 'End of 2025. loans and deposits 126.8, bonds 135.1, shares 44.5 billion dollars. A fund that the country counts outside the state is not in it, nor are the reserves of the central bank.',
     }),
     stateOwesTo: by.state.stateOwesTo.eurostatGov10ddGgd.of(
-      { abroad: 0.5125, central_bank: 0.1947, banks: 0.1764, funds: 0.08784, others: 0.02845 },
+      { abroad: 0.5125, banks: 0.1764, central_bank: 0.1947, funds: 0.08784, others: 0.02845 },
       2025,
       {
         at: 'gov_10dd_ggd, GD, S13, TOTAL, MIO_NAC, DE, 2025, sector2 S2, S121, S122_S123, S124-S129 over S1_S2',
@@ -307,27 +307,18 @@ export const germany = countryModel({
     ),
     invests: by.state.invests.oecdGovernmentAccounts.of(0.03456, 2025),
     stateOwesIn: by.state.stateOwesIn.eurostatDebtCurrency.of(
-      { EUR: 0.99483, other: 0.00517 },
+      { other: 0.00517, EUR: 0.99483 },
       2025,
       {
         at: 'gov_10dd_dcur, S13, GD, DE, 2025, currency of issue NAC, FOR, EUR, USD',
         note: {
-          EUR: '',
           other: 'Dollars are in here too: the country does not report them apart.',
+          EUR: '',
         },
       },
     ),
     budgetRule: by.state.budgetRule.euProtocol12.of({ number: 1 }, 2026),
     ruleLimits: joined(
-      measured(
-        ofGdp({ national: { structural_deficit: 0.0035 } }),
-        from.deuBasicLaw115.at(
-          'Art. 115(2): "wenn die Einnahmen aus Krediten 0,35 vom Hundert im Verhältnis zum nominalen Bruttoinlandsprodukt nicht überschreiten"',
-          2026,
-          'The federal state, leaving the business cycle out. Defence, civil protection, secret services and cyber security above 1% of GDP do not count. Parliament can lift it in an emergency',
-        ),
-        method.budgetRules,
-      ),
       measured(
         ofGdp({ national: { structural_deficit_regions: 0.0035 } }),
         from.deuBasicLaw.at(
@@ -337,39 +328,48 @@ export const germany = countryModel({
         ),
         method.budgetRules,
       ),
-      by.state.ruleLimits.euProtocol12.of({ union: { debt: 0.6, deficit: 0.03 } }, 2026),
+      measured(
+        ofGdp({ national: { structural_deficit: 0.0035 } }),
+        from.deuBasicLaw115.at(
+          'Art. 115(2): "wenn die Einnahmen aus Krediten 0,35 vom Hundert im Verhältnis zum nominalen Bruttoinlandsprodukt nicht überschreiten"',
+          2026,
+          'The federal state, leaving the business cycle out. Defence, civil protection, secret services and cyber security above 1% of GDP do not count. Parliament can lift it in an emergency',
+        ),
+        method.budgetRules,
+      ),
       by.state.ruleLimits.eu20241263.of(
-        { union: { debt_fall: 0.005, debt_fall_high: 0.01 } },
+        { union: { debt_fall_high: 0.01, debt_fall: 0.005 } },
         2026,
       ),
+      by.state.ruleLimits.euProtocol12.of({ union: { debt: 0.6, deficit: 0.03 } }, 2026),
       by.state.ruleLimits.eu20241264.of({ union: { deficit_cut: 0.005 } }, 2026),
     ),
-    ruleYears: by.state.ruleYears.of({ union: { plan: 4, plan_longest: 7 } }, 2026),
+    ruleYears: by.state.ruleYears.of({ union: { plan_longest: 7, plan: 4 } }, 2026),
   },
 
   taxation: normalTaxation.adjusted({
     brings: by.taxation.brings.oecdTaxes.of(
       {
-        income: 0.10151,
-        social: 0.150896,
-        profit: 0.022805,
-        consumption: 0.100076,
-        property: 0.00938289,
-        trade: 0.00129365,
         other: 0.00012967,
+        consumption: 0.100076,
+        income: 0.10151,
+        profit: 0.022805,
+        property: 0.00938289,
+        social: 0.150896,
+        trade: 0.00129365,
       },
       2025,
       {
         at: words(
           'OECD Global Revenue Statistics (DF_RSGLOBAL), sector S13, 2024, 38.04% of GDP; this kind is ',
           {
-            income: '26.3%',
-            social: '39.1%',
-            profit: '5.9%',
-            consumption: '25.9%',
-            property: '2.4%',
-            trade: '0.3%',
             other: '0.0%',
+            consumption: '25.9%',
+            income: '26.3%',
+            profit: '5.9%',
+            property: '2.4%',
+            social: '39.1%',
+            trade: '0.3%',
           },
           ' of the taxes, applied to tax_revenue',
         ),
@@ -466,65 +466,65 @@ export const germany = countryModel({
     sentHome: by.abroad.sentHome.of(0.00466943, 2025),
     sentAway: by.abroad.sentAway.of(0.00521145, 2025),
     exportsBilledIn: by.abroad.exportsBilledIn.of(
-      { USD: 0.1611, EUR: 0.751, other: 0.0879 },
+      { other: 0.0879, EUR: 0.751, USD: 0.1611 },
       2023,
       { note: 'Trade in goods. Its own money is the euro. The Chinese yuan has 2%, inside other.' },
     ),
     importsBilledIn: by.abroad.importsBilledIn.of(
-      { USD: 0.2009, EUR: 0.7425, other: 0.05659 },
+      { other: 0.05659, EUR: 0.7425, USD: 0.2009 },
       2023,
       { note: note.importsBilledIn3 },
     ),
     soldAtWorldPrice: by.abroad.soldAtWorldPrice.of(
-      { fuel: 0.0166, metals: 0.024, food: 0.054 },
+      { food: 0.054, fuel: 0.0166, metals: 0.024 },
       2025,
     ),
     boughtAtWorldPrice: by.abroad.boughtAtWorldPrice.of(
-      { fuel: 0.0637, metals: 0.033, food: 0.0727 },
+      { food: 0.0727, fuel: 0.0637, metals: 0.033 },
       2025,
     ),
     countryOwnsAbroad: by.abroad.countryOwnsAbroad.imfIipKinds.of(
       {
         all: 3.313,
-        direct: 0.7059,
-        shares: 0.6122,
         bonds: 0.5239,
+        derivatives: 0.344,
+        direct: 0.7059,
         loans: 1.017,
         reserves: 0.1107,
-        derivatives: 0.344,
+        shares: 0.6122,
       },
       2025,
     ),
     countryOwesAbroad: by.abroad.countryOwesAbroad.of(
       {
         all: 2.472,
-        direct: 0.5054,
-        shares: 0.3567,
         bonds: 0.5499,
-        loans: 0.7328,
         derivatives: 0.3275,
+        direct: 0.5054,
+        loans: 0.7328,
+        shares: 0.3567,
       },
       2025,
     ),
     earns: by.abroad.earns.of(
-      { all: 0.0856, direct: 0.03797, shares: 0.007364, bonds: 0.01278, loans: 0.02727 },
+      { all: 0.0856, bonds: 0.01278, direct: 0.03797, loans: 0.02727, shares: 0.007364 },
       2025,
       {
         at: words(
           'IMF BOP, DEU, CD_T, ',
           {
             all: '_T_F_D4P,',
-            direct: 'D_F_D4P,',
-            shares: 'P_F5_D4S,',
             bonds: 'P_F3_D41,',
+            direct: 'D_F_D4P,',
             loans: 'O_F_D4P,',
+            shares: 'P_F5_D4S,',
           },
           ' US dollars, 2025',
         ),
       },
     ),
     pays: by.abroad.pays.of(
-      { all: 0.05106, direct: 0.01904, shares: 0.005543, bonds: 0.006438, loans: 0.02004 },
+      { all: 0.05106, bonds: 0.006438, direct: 0.01904, loans: 0.02004, shares: 0.005543 },
       2025,
     ),
     rateOfOtherBanks: estimatedBy(method.policyRateAbroad),
@@ -532,12 +532,12 @@ export const germany = countryModel({
       at: 'naio_10_fcp_ii4; c_orig=DE; all c_dest but its own; ind_ava=J62_63+C26+C28; all ind_use; 2023',
     }),
     countryDebtAbroadIn: by.abroad.countryDebtAbroadIn.of(
-      { EUR: 0.8578, USD: 0.08986, other: 0.05231 },
+      { other: 0.05231, EUR: 0.8578, USD: 0.08986 },
       2025,
       {
         at: words(
           'IMF IIPCC, DEU, L_P, DLNRES_DIC, ',
-          { EUR: 'XDC', USD: 'USD', other: '_T less the others' },
+          { other: '_T less the others', EUR: 'XDC', USD: 'USD' },
           ' over _T, USD, 2025',
         ),
         note: words(
@@ -548,7 +548,7 @@ export const germany = countryModel({
     ),
     countryOwnsAbroadIn: estimatedBy(method.currencySharesFilled),
     countryOwesAbroadIn: by.abroad.countryOwesAbroadIn.of(
-      { USD: 0.0688, EUR: 0.8952, other: 0.03599 },
+      { other: 0.03599, EUR: 0.8952, USD: 0.0688 },
       2025,
       {
         note: words(
@@ -566,7 +566,7 @@ export const germany = countryModel({
     holdsBondsOf: table.links.holdsBondsOf.DEU,
     holdsSharesOf: table.links.holdsSharesOf.DEU,
     ownsCompaniesIn: table.links.ownsCompaniesIn.DEU,
-    banksLendTo: estimatedBy(method.bankLoansSplit, method.bankLoansOther),
+    banksLendTo: estimatedBy(method.bankLoansOther, method.bankLoansSplit),
   },
 
   // What the country makes
@@ -732,7 +732,7 @@ export const germany = countryModel({
   farms: {
     capitalPerWorker: estimatedBy(method.farmCapital),
     workers: by.farms.workers.of(
-      { employees: 0.5966, employers: 0.1803, alone: 0.1397, helping: 0.08336 },
+      { alone: 0.1397, employees: 0.5966, employers: 0.1803, helping: 0.08336 },
       2025,
       { at: 'EMP_TEMP_SEX_STE_ECO_NB, BA:2242, ECO_AGGREGATE_AGR, 2025' },
     ),
@@ -816,11 +816,11 @@ export const germany = countryModel({
     debtService: by.households.debtService.of(0.053, 2026),
     holds: by.households.holds.of(
       {
-        equity_listed: 0.08579,
-        business_unlisted: 0.058151,
-        housing: 0.57181,
-        deposits: 0.15809,
         bonds: 0.011016,
+        business_unlisted: 0.058151,
+        deposits: 0.15809,
+        equity_listed: 0.08579,
+        housing: 0.57181,
         pensions: 0.11513,
       },
       2024,
@@ -833,16 +833,16 @@ export const germany = countryModel({
     homes: table.households.homes.DEU,
     tenantsMove: estimatedBy(method.tenantsMoved),
     runningRents: measured(
-      share({ prices: 0.026, steps: 0.03, local_level: 0.92, other: 0.024 }),
+      share({ other: 0.024, local_level: 0.92, prices: 0.026, steps: 0.03 }),
       from.iwIndexLeases2025.at(
         'IW short report 51/2025, page 2, survey of 5,149 tenants in 2024',
         2024,
         {
-          prices: 'Leases tied to the consumer price index.',
-          steps: 'Leases with fixed steps.',
+          other: 'Leases for a fixed time, other kinds, or no answer.',
           local_level:
             'Open-ended leases. The rent may be raised up to what is usual for similar homes in the area. The law gives no right to a cut.',
-          other: 'Leases for a fixed time, other kinds, or no answer.',
+          prices: 'Leases tied to the consumer price index.',
+          steps: 'Leases with fixed steps.',
         },
       ),
     ),
@@ -872,8 +872,8 @@ export const germany = countryModel({
     livesAs: by.households.livesAs.of(
       {
         alone: 0.2321,
-        couple: 0.2007,
         couple_children: 0.4629,
+        couple: 0.2007,
         parent_alone: 0.05738,
         wider: 0.04693,
       },
@@ -883,8 +883,8 @@ export const germany = countryModel({
           'GED_TWAP_HHT_NB, BA:2242, ',
           {
             alone: 'HHT_AGGREGATE_O,',
-            couple: 'HHT_AGGREGATE_C,',
             couple_children: 'HHT_AGGREGATE_K,',
+            couple: 'HHT_AGGREGATE_C,',
             parent_alone: 'HHT_AGGREGATE_L,',
             wider: 'HHT_AGGREGATE_E,',
           },
@@ -894,19 +894,19 @@ export const germany = countryModel({
     ),
     atWorkByHousehold: by.households.atWorkByHousehold.of(
       {
-        women: {
-          alone: 0.8582,
-          couple: 0.8867,
-          couple_children: 0.7951,
-          parent_alone: 0.7586,
-          wider: 0.7508,
-        },
         men: {
           alone: 0.8497,
-          couple: 0.9361,
           couple_children: 0.93,
+          couple: 0.9361,
           parent_alone: 0.8743,
           wider: 0.8211,
+        },
+        women: {
+          alone: 0.8582,
+          couple_children: 0.7951,
+          couple: 0.8867,
+          parent_alone: 0.7586,
+          wider: 0.7508,
         },
       },
       2024,
@@ -914,16 +914,16 @@ export const germany = countryModel({
         at: words(
           'GED_PEPR_SEX_HHT_CHL_RT, BA:2242, ',
           {
-            'women.alone': 'SEX_F, HHT_AGGREGATE_O,',
             'men.alone': 'SEX_M, HHT_AGGREGATE_O,',
-            'women.couple': 'SEX_F, HHT_AGGREGATE_C,',
-            'men.couple': 'SEX_M, HHT_AGGREGATE_C,',
-            'women.couple_children': 'SEX_F, HHT_AGGREGATE_K,',
             'men.couple_children': 'SEX_M, HHT_AGGREGATE_K,',
-            'women.parent_alone': 'SEX_F, HHT_AGGREGATE_L,',
+            'men.couple': 'SEX_M, HHT_AGGREGATE_C,',
             'men.parent_alone': 'SEX_M, HHT_AGGREGATE_L,',
-            'women.wider': 'SEX_F, HHT_AGGREGATE_E,',
             'men.wider': 'SEX_M, HHT_AGGREGATE_E,',
+            'women.alone': 'SEX_F, HHT_AGGREGATE_O,',
+            'women.couple_children': 'SEX_F, HHT_AGGREGATE_K,',
+            'women.couple': 'SEX_F, HHT_AGGREGATE_C,',
+            'women.parent_alone': 'SEX_F, HHT_AGGREGATE_L,',
+            'women.wider': 'SEX_F, HHT_AGGREGATE_E,',
           },
           ' 2024',
         ),
@@ -937,11 +937,11 @@ export const germany = countryModel({
   homes: {
     tenure: by.homes.tenure.oecdHm13.of(
       {
-        own_outright: 0.2425,
+        other: 0.03616,
         own_mortgage: 0.1671,
+        own_outright: 0.2425,
         rent_market: 0.5194,
         rent_reduced: 0.03484,
-        other: 0.03616,
       },
       2024,
     ),

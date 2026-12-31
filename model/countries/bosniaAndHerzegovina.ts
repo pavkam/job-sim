@@ -33,7 +33,7 @@ export const bosniaAndHerzegovina = countryModel({
     deathsOfWorkingAge: estimatedBy(method.workingAgeDeathsFromAdultMortality),
     suicides: by.population.suicides.of(8.97, 2021),
     beliefs: by.population.beliefs.of(
-      { christian: 0.459, muslim: 0.507, unaffiliated: 0.011, other: 0.023 },
+      { other: 0.023, christian: 0.459, muslim: 0.507, unaffiliated: 0.011 },
       2013,
       {
         at: 'The World Factbook, edition of January 2026, europe/bk, People and Society: Religions',
@@ -106,7 +106,7 @@ export const bosniaAndHerzegovina = countryModel({
       at: 'ILR_CBCT_NOC_RT_A (XX:8244), 2012',
     }),
     workplaces: by.work.workplaces.eurostatCompanySize.of(
-      { small: 0.2631, middle: 0.2179, large: 0.519 },
+      { large: 0.519, middle: 0.2179, small: 0.2631 },
       2024,
       { at: 'sbs_sc_ovw, EMP_NR, B-S_X_O_S94, BA, 2024' },
     ),
@@ -125,7 +125,7 @@ export const bosniaAndHerzegovina = countryModel({
       ),
       estimatedBy(method.occupationSplitOwn, method.detailPublishedNurses, method.detailSplitUs),
     ),
-    pay: estimatedBy(method.healthPayRelation, method.payByOccupationUsSpread),
+    pay: estimatedBy(method.payByOccupationUsSpread, method.healthPayRelation),
     byIsco: by.jobs.byIsco.of(
       {
         '1': 30_978,
@@ -220,12 +220,12 @@ export const bosniaAndHerzegovina = countryModel({
       at: 'section 6, Sovereign Wealth Funds, BIH: "BiH does not have a sovereign wealth fund."',
     }),
     stateOwesTo: by.state.stateOwesTo.imfMfs.of(
-      { abroad: 0.4504, central_bank: 0.000004289, banks: 0.2954, funds: 0.05091, others: 0.2033 },
+      { abroad: 0.4504, banks: 0.2954, central_bank: 0.000004289, funds: 0.05091, others: 0.2033 },
       2025,
     ),
     invests: estimatedBy(method.fillMedian),
     stateOwesIn: by.state.stateOwesIn.wbPublicDebtCurrency.of(
-      { own: 0.46804, other: 0.53196 },
+      { other: 0.53196, own: 0.46804 },
       2026,
     ),
   },
@@ -233,26 +233,26 @@ export const bosniaAndHerzegovina = countryModel({
   taxation: normalTaxation.adjusted({
     brings: by.taxation.brings.imfWorld.of(
       {
-        income: 0.0243452,
-        social: 0.161588,
-        profit: 0.0234224,
-        consumption: 0.182873,
-        property: 0,
-        trade: 0.0106179,
         other: 0.00850621,
+        consumption: 0.182873,
+        income: 0.0243452,
+        profit: 0.0234224,
+        property: 0,
+        social: 0.161588,
+        trade: 0.0106179,
       },
       2025,
       {
         at: words(
           'IMF WoRLD, sector S13, 2024: taxes G11 + social security contributions G121, 37.29% of GDP; this kind is ',
           {
-            income: '5.9%',
-            social: '39.3%',
-            profit: '5.7%',
-            consumption: '44.5%',
-            property: '0.0%',
-            trade: '2.6%',
             other: '2.1%',
+            consumption: '44.5%',
+            income: '5.9%',
+            profit: '5.7%',
+            property: '0.0%',
+            social: '39.3%',
+            trade: '2.6%',
           },
           ' of the taxes, applied to tax_revenue',
         ),
@@ -319,62 +319,62 @@ export const bosniaAndHerzegovina = countryModel({
     sentHome: by.abroad.sentHome.of(0.104294, 2025),
     sentAway: by.abroad.sentAway.of(0.00567724, 2025),
     exportsBilledIn: by.abroad.exportsBilledIn.of(
-      { USD: 0.04431, EUR: 0.8462, own: 0.1027, other: 0.006844 },
+      { other: 0.006844, EUR: 0.8462, own: 0.1027, USD: 0.04431 },
       2023,
     ),
     importsBilledIn: by.abroad.importsBilledIn.of(
-      { USD: 0.0729, EUR: 0.8971, own: 0.02236, other: 0.007637 },
+      { other: 0.007637, EUR: 0.8971, own: 0.02236, USD: 0.0729 },
       2023,
     ),
     soldAtWorldPrice: by.abroad.soldAtWorldPrice.of(
-      { fuel: 0.0559, metals: 0.0617, food: 0.0512 },
+      { food: 0.0512, fuel: 0.0559, metals: 0.0617 },
       2025,
     ),
     boughtAtWorldPrice: by.abroad.boughtAtWorldPrice.of(
-      { fuel: 0.1217, metals: 0.0531, food: 0.171 },
+      { food: 0.171, fuel: 0.1217, metals: 0.0531 },
       2025,
     ),
     countryOwnsAbroad: by.abroad.countryOwnsAbroad.imfIipKinds.of(
       {
         all: 0.5933,
-        direct: 0.04295,
-        shares: 0.002553,
         bonds: 0.04984,
+        derivatives: 0.00001097,
+        direct: 0.04295,
         loans: 0.1719,
         reserves: 0.326,
-        derivatives: 0.00001097,
+        shares: 0.002553,
       },
       2025,
     ),
     countryOwesAbroad: by.abroad.countryOwesAbroad.of(
       {
         all: 0.8011,
-        direct: 0.4052,
-        shares: 0.001871,
         bonds: 0.01192,
-        loans: 0.3821,
         derivatives: 0.00004868,
+        direct: 0.4052,
+        loans: 0.3821,
+        shares: 0.001871,
       },
       2025,
     ),
     earns: by.abroad.earns.of(
       {
         all: 0.01304,
-        direct: 0.002267,
-        shares: 0.000004304,
         bonds: 0.002114,
+        direct: 0.002267,
         loans: 0.002168,
         reserves: 0.006484,
+        shares: 0.000004304,
       },
       2025,
     ),
     pays: by.abroad.pays.of(
-      { all: 0.04914, direct: 0.04153, shares: 0.00004933, bonds: 0.0002482, loans: 0.007305 },
+      { all: 0.04914, bonds: 0.0002482, direct: 0.04153, loans: 0.007305, shares: 0.00004933 },
       2025,
     ),
     rateOfOtherBanks: estimatedBy(method.policyRateAbroad),
     stateDebtAbroadIn: by.abroad.stateDebtAbroadIn.of(
-      { USD: 0.2383, EUR: 0.7082, other: 0.05352 },
+      { other: 0.05352, EUR: 0.7082, USD: 0.2383 },
       2025,
       {
         note: words(
@@ -390,21 +390,21 @@ export const bosniaAndHerzegovina = countryModel({
     countryOwnsAbroadIn: estimatedBy(method.currencySharesFilled),
     countryOwesAbroadIn: estimatedBy(method.currencySharesFilled),
     agreements: by.abroad.agreements.wtoRta.of(
-      { rta_1177: 2021, rta_4: 2007, rta_564: 2008, rta_740: 2015 },
+      { rta_4: 2007, rta_564: 2008, rta_740: 2015, rta_1177: 2021 },
       2026,
       {
         at: words(
           'Export of all agreements, sheet 1, RTA ID ',
-          { rta_1177: '1177,', rta_4: '4,', rta_564: '564,', rta_740: '740,' },
+          { rta_4: '4,', rta_564: '564,', rta_740: '740,', rta_1177: '1177,' },
           ' columns Current signatories, Type and Entry into Force',
         ),
         note: words(
           '',
           {
-            rta_1177: 'Türkiye - Bosnia and Herzegovina:',
             rta_4: 'Central European Free Trade Agreement (CEFTA) 2006:',
             rta_564: 'EU - Bosnia and Herzegovina:',
             rta_740: 'EFTA - Bosnia and Herzegovina:',
+            rta_1177: 'Türkiye - Bosnia and Herzegovina:',
           },
           ' free trade in goods.',
         ),
@@ -415,14 +415,14 @@ export const bosniaAndHerzegovina = countryModel({
   links: {
     sellsTo: table.links.sellsTo.BIH,
     ownsCompaniesIn: joined(
-      by.links.ownsCompaniesIn.imfDip.of(
+      by.links.ownsCompaniesIn.imfDip.of({ other: 203_500_000 }, 2025, {
+        note: 'All pairs come to 1.2 billion dollars, and the total of direct investment abroad in the record by kind to 1.4 billion dollars (2025), a difference of -0.3 billion dollars. Two things make that total larger: it leaves in the loans that companies abroad gave to their owners here, which this table takes off, and some countries value companies there at market prices and here by the books, as the USA does.',
+      }),
+      by.links.ownsCompaniesIn.imfDipMeasured.of(
         { DEU: 58_230_000, HRV: 377_000_000, MNE: 215_600_000, SRB: 243_500_000, SVN: 57_480_000 },
         2025,
         { at: 'IMF DIP, BIH, reported, OTWD_D_NETAL_FALL_ALL, counterpart {cell}, 2025', note: '' },
       ),
-      by.links.ownsCompaniesIn.imfDipCompaniesOther.of({ other: 203_500_000 }, 2025, {
-        note: 'All pairs come to 1.2 billion dollars, and the total of direct investment abroad in the record by kind to 1.4 billion dollars (2025), a difference of -0.3 billion dollars. Two things make that total larger: it leaves in the loans that companies abroad gave to their owners here, which this table takes off, and some countries value companies there at market prices and here by the books, as the USA does.',
-      }),
     ),
   },
 
@@ -545,7 +545,7 @@ export const bosniaAndHerzegovina = countryModel({
   farms: {
     capitalPerWorker: estimatedBy(method.farmCapital),
     workers: by.farms.workers.of(
-      { employees: 0.1506, employers: 0.04161, alone: 0.7258, helping: 0.08198 },
+      { alone: 0.7258, employees: 0.1506, employers: 0.04161, helping: 0.08198 },
       2025,
       { at: 'EMP_TEMP_SEX_STE_ECO_NB, BA:493, ECO_AGGREGATE_AGR, 2025' },
     ),
@@ -631,8 +631,8 @@ export const bosniaAndHerzegovina = countryModel({
     livesAs: by.households.livesAs.of(
       {
         alone: 0.03447,
-        couple: 0.06708,
         couple_children: 0.5396,
+        couple: 0.06708,
         parent_alone: 0.02974,
         wider: 0.3291,
       },
@@ -642,8 +642,8 @@ export const bosniaAndHerzegovina = countryModel({
           'GED_TWAP_HHT_NB, BA:493, ',
           {
             alone: 'HHT_AGGREGATE_O,',
-            couple: 'HHT_AGGREGATE_C,',
             couple_children: 'HHT_AGGREGATE_K,',
+            couple: 'HHT_AGGREGATE_C,',
             parent_alone: 'HHT_AGGREGATE_L,',
             wider: 'HHT_AGGREGATE_E,',
           },
@@ -653,19 +653,19 @@ export const bosniaAndHerzegovina = countryModel({
     ),
     atWorkByHousehold: by.households.atWorkByHousehold.of(
       {
-        women: {
-          alone: 0.5535,
-          couple: 0.3421,
-          couple_children: 0.3763,
-          parent_alone: 0.4187,
-          wider: 0.4,
-        },
         men: {
           alone: 0.5778,
-          couple: 0.6393,
           couple_children: 0.7389,
+          couple: 0.6393,
           parent_alone: 0.6783,
           wider: 0.6473,
+        },
+        women: {
+          alone: 0.5535,
+          couple_children: 0.3763,
+          couple: 0.3421,
+          parent_alone: 0.4187,
+          wider: 0.4,
         },
       },
       2014,
@@ -673,16 +673,16 @@ export const bosniaAndHerzegovina = countryModel({
         at: words(
           'GED_PEPR_SEX_HHT_CHL_RT, BA:493, ',
           {
-            'women.alone': 'SEX_F, HHT_AGGREGATE_O,',
             'men.alone': 'SEX_M, HHT_AGGREGATE_O,',
-            'women.couple': 'SEX_F, HHT_AGGREGATE_C,',
-            'men.couple': 'SEX_M, HHT_AGGREGATE_C,',
-            'women.couple_children': 'SEX_F, HHT_AGGREGATE_K,',
             'men.couple_children': 'SEX_M, HHT_AGGREGATE_K,',
-            'women.parent_alone': 'SEX_F, HHT_AGGREGATE_L,',
+            'men.couple': 'SEX_M, HHT_AGGREGATE_C,',
             'men.parent_alone': 'SEX_M, HHT_AGGREGATE_L,',
-            'women.wider': 'SEX_F, HHT_AGGREGATE_E,',
             'men.wider': 'SEX_M, HHT_AGGREGATE_E,',
+            'women.alone': 'SEX_F, HHT_AGGREGATE_O,',
+            'women.couple_children': 'SEX_F, HHT_AGGREGATE_K,',
+            'women.couple': 'SEX_F, HHT_AGGREGATE_C,',
+            'women.parent_alone': 'SEX_F, HHT_AGGREGATE_L,',
+            'women.wider': 'SEX_F, HHT_AGGREGATE_E,',
           },
           ' 2014',
         ),

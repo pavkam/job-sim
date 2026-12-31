@@ -9,7 +9,7 @@ import type { Effects } from './effects';
 import { BUYERS, EVERYONE, OWNERS } from './month';
 import { clamp } from './numbers';
 
-/** Kinds of business with price tiers in data/effects/spending_tiers.csv. */
+/** Kinds of business with price tiers in model/effects/spendingTiers.ts. */
 export const TIERED = ['food_service', 'retail'] as const;
 
 /** The effects that the tiers read, for the (i). */

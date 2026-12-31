@@ -11,10 +11,10 @@
   },
   "scripts": {
     "derive": "node scripts/data/derive.mjs",
-    "data": "node scripts/data/labour_check_equal_counts.mjs && node scripts/build-data/main.ts",
-    "predev": "npm run data --silent || echo 'data/ has the problems above. Going on with the last good files.'",
+    "data": "node scripts/build-data/main.ts",
+    "predev": "npm run data --silent || echo 'model/ has the problems above. Going on with the last good files.'",
     "prebuild": "npm run data --silent",
-    "pretest": "npm run data --silent || echo 'data/ has the problems above. Going on with the last good files.'",
+    "pretest": "npm run data --silent || echo 'model/ has the problems above. Going on with the last good files.'",
     "pree2e": "npm run data --silent",
     "start": "npm run build --silent && vite preview --open",
     "dev": "vite",

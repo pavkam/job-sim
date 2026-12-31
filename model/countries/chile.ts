@@ -31,7 +31,7 @@ export const chile = countryModel({
     deathsOfWorkingAge: estimatedBy(method.workingAgeDeathsFromAdultMortality),
     suicides: by.population.suicides.of(7.69, 2021),
     beliefs: by.population.beliefs.of(
-      { christian: 0.745, unaffiliated: 0.257, buddhist: 0.005 },
+      { buddhist: 0.005, christian: 0.745, unaffiliated: 0.257 },
       2024,
       {
         at: 'The World Factbook, edition of January 2026, south-america/ci, People and Society: Religions',
@@ -102,7 +102,7 @@ export const chile = countryModel({
     lowestPay: by.work.lowestPay.oecdMinimumWage.of(0.695, 2024),
     agreementsCover: by.work.agreementsCover.oecdAgreements.of(0.193, 2024),
     workplaces: by.work.workplaces.iloWorkplaceSize.of(
-      { small: 0.4142, middle: 0.1446, large: 0.4412 },
+      { large: 0.4412, middle: 0.1446, small: 0.4142 },
       2025,
       {
         at: 'EMP_TEMP_SEX_ECO_EST_NB, BA:460, making, building, mines and power, and market services, 2025',
@@ -253,7 +253,7 @@ export const chile = countryModel({
       note: 'End of 2025. loans and deposits 0.0, bonds 9.5, shares 4.4 billion dollars. A fund that the country counts outside the state is not in it, nor are the reserves of the central bank.',
     }),
     stateOwesTo: by.state.stateOwesTo.imfMfs.of(
-      { abroad: 0.4136, central_bank: 0.002079, banks: 0.2173, funds: 0.3671, others: 0 },
+      { abroad: 0.4136, banks: 0.2173, central_bank: 0.002079, funds: 0.3671, others: 0 },
       2025,
       {
         at: 'IMF MFS_CBS, MFS_ODC, MFS_OFC, CHL, 2025, claims on central (S1311MIXED) and on state and local government (S13M1), over WEO GGXWDG_NGDP x NGDP. Abroad: World Bank external debt statistics DT.DOD.DECT.CD.GG.AR.US over WEO debt, end of 2025',
@@ -277,26 +277,26 @@ export const chile = countryModel({
   taxation: normalTaxation.adjusted({
     brings: by.taxation.brings.oecdTaxes.of(
       {
-        income: 0.022209,
-        social: 0.011647,
-        profit: 0.0418684,
-        consumption: 0.106357,
-        property: 0.0127037,
-        trade: 0.00170018,
         other: 0.00880999,
+        consumption: 0.106357,
+        income: 0.022209,
+        profit: 0.0418684,
+        property: 0.0127037,
+        social: 0.011647,
+        trade: 0.00170018,
       },
       2025,
       {
         at: words(
           'OECD Global Revenue Statistics (DF_RSGLOBAL), sector S13, 2024, 20.92% of GDP; this kind is ',
           {
-            income: '10.8%',
-            social: '5.7%',
-            profit: '20.4%',
-            consumption: '51.8%',
-            property: '6.2%',
-            trade: '0.8%',
             other: '4.3%',
+            consumption: '51.8%',
+            income: '10.8%',
+            profit: '20.4%',
+            property: '6.2%',
+            social: '5.7%',
+            trade: '0.8%',
           },
           ' of the taxes, applied to tax_revenue',
         ),
@@ -375,65 +375,65 @@ export const chile = countryModel({
     sentHome: by.abroad.sentHome.of(0.000280632, 2025),
     sentAway: by.abroad.sentAway.of(0.0019345, 2025),
     exportsBilledIn: by.abroad.exportsBilledIn.of(
-      { USD: 0.9057, EUR: 0.02518, own: 0.01029, other: 0.05887 },
+      { other: 0.05887, EUR: 0.02518, own: 0.01029, USD: 0.9057 },
       2023,
       { note: 'Trade in goods. The Chinese yuan has 5%, inside other.' },
     ),
     importsBilledIn: by.abroad.importsBilledIn.of(
-      { USD: 0.8333, EUR: 0.08287, own: 0.06319, other: 0.02064 },
+      { other: 0.02064, EUR: 0.08287, own: 0.06319, USD: 0.8333 },
       2023,
       { note: note.importsBilledIn5 },
     ),
     soldAtWorldPrice: by.abroad.soldAtWorldPrice.of(
-      { fuel: 0.0121, metals: 0.4971, food: 0.2048 },
+      { food: 0.2048, fuel: 0.0121, metals: 0.4971 },
       2025,
     ),
     boughtAtWorldPrice: by.abroad.boughtAtWorldPrice.of(
-      { fuel: 0.1561, metals: 0.0151, food: 0.1016 },
+      { food: 0.1016, fuel: 0.1561, metals: 0.0151 },
       2025,
     ),
     countryOwnsAbroad: by.abroad.countryOwnsAbroad.imfIipKinds.of(
       {
         all: 1.469,
-        direct: 0.482,
-        shares: 0.5548,
         bonds: 0.09693,
+        derivatives: 0.0691,
+        direct: 0.482,
         loans: 0.1282,
         reserves: 0.1384,
-        derivatives: 0.0691,
+        shares: 0.5548,
       },
       2025,
     ),
     countryOwesAbroad: by.abroad.countryOwesAbroad.of(
       {
         all: 1.67,
-        direct: 0.9028,
-        shares: 0.09141,
         bonds: 0.3727,
-        loans: 0.2417,
         derivatives: 0.06119,
+        direct: 0.9028,
+        loans: 0.2417,
+        shares: 0.09141,
       },
       2025,
     ),
     earns: by.abroad.earns.of(
-      { all: 0.03577, direct: 0.01809, shares: 0.008663, bonds: 0.003514, loans: 0.005499 },
+      { all: 0.03577, bonds: 0.003514, direct: 0.01809, loans: 0.005499, shares: 0.008663 },
       2025,
       {
         at: words(
           'IMF BOP, CHL, CD_T, ',
           {
             all: '_T_F_D4P,',
-            direct: 'D_F_D4P,',
-            shares: 'P_F5_D4S,',
             bonds: 'P_F3_D41,',
+            direct: 'D_F_D4P,',
             loans: 'O_F_D4P,',
+            shares: 'P_F5_D4S,',
           },
           ' US dollars, 2025',
         ),
       },
     ),
     pays: by.abroad.pays.of(
-      { all: 0.08827, direct: 0.06399, shares: 0.00282, bonds: 0.01526, loans: 0.0062 },
+      { all: 0.08827, bonds: 0.01526, direct: 0.06399, loans: 0.0062, shares: 0.00282 },
       2025,
     ),
     rateOfOtherBanks: estimatedBy(method.policyRateAbroad),
@@ -452,6 +452,10 @@ export const chile = countryModel({
     holdsSharesOf: table.links.holdsSharesOf.CHL,
     ownsCompaniesIn: table.links.ownsCompaniesIn.CHL,
     banksLendTo: joined(
+      by.links.banksLendTo.bisLbs.of({ other: 2_431_000_000 }, 2025, {
+        at: 'WS_LBS_D_PUB, 2025-Q4, stocks, claims, loans and deposits (G), reporting CL, all countries (5J) less the pairs shown',
+        note: 'All pairs come to 9.3 billion dollars. All loans and deposits abroad of the whole country, not only of banks, are 45.8 billion dollars in the record by kind (2025).',
+      }),
       by.links.banksLendTo.bisLbsMeasured.of(
         {
           BRA: 753_600_000,
@@ -469,10 +473,6 @@ export const chile = countryModel({
           ),
         },
       ),
-      by.links.banksLendTo.bisLbs.of({ other: 2_431_000_000 }, 2025, {
-        at: 'WS_LBS_D_PUB, 2025-Q4, stocks, claims, loans and deposits (G), reporting CL, all countries (5J) less the pairs shown',
-        note: 'All pairs come to 9.3 billion dollars. All loans and deposits abroad of the whole country, not only of banks, are 45.8 billion dollars in the record by kind (2025).',
-      }),
     ),
   },
 
@@ -526,7 +526,7 @@ export const chile = countryModel({
       table.industries.workForThemselves.CHL,
       estimatedBy(method.kindPayGroup),
     ),
-    workers: estimatedBy(method.timSplit, method.sectorSplitCluster),
+    workers: estimatedBy(method.sectorSplitCluster, method.timSplit),
     buysFrom: table.industries.buysFrom.CHL,
     soldToHouseholds: table.industries.soldToHouseholds.CHL,
     soldAbroad: table.industries.soldAbroad.CHL,
@@ -566,7 +566,7 @@ export const chile = countryModel({
   farms: {
     capitalPerWorker: estimatedBy(method.farmCapital),
     workers: by.farms.workers.of(
-      { employees: 0.6849, employers: 0.03524, alone: 0.268, helping: 0.01186 },
+      { alone: 0.268, employees: 0.6849, employers: 0.03524, helping: 0.01186 },
       2025,
       { at: 'EMP_TEMP_SEX_STE_ECO_NB, BA:460, ECO_AGGREGATE_AGR, 2025' },
     ),
@@ -648,8 +648,8 @@ export const chile = countryModel({
     livesAs: by.households.livesAs.of(
       {
         alone: 0.08577,
-        couple: 0.1074,
         couple_children: 0.4273,
+        couple: 0.1074,
         parent_alone: 0.1048,
         wider: 0.2747,
       },
@@ -659,8 +659,8 @@ export const chile = countryModel({
           'GED_TWAP_HHT_NB, BA:460, ',
           {
             alone: 'HHT_AGGREGATE_O,',
-            couple: 'HHT_AGGREGATE_C,',
             couple_children: 'HHT_AGGREGATE_K,',
+            couple: 'HHT_AGGREGATE_C,',
             parent_alone: 'HHT_AGGREGATE_L,',
             wider: 'HHT_AGGREGATE_E,',
           },
@@ -670,19 +670,19 @@ export const chile = countryModel({
     ),
     atWorkByHousehold: by.households.atWorkByHousehold.of(
       {
-        women: {
-          alone: 0.8561,
-          couple: 0.7746,
-          couple_children: 0.6259,
-          parent_alone: 0.7973,
-          wider: 0.663,
-        },
         men: {
           alone: 0.8777,
-          couple: 0.8983,
           couple_children: 0.9274,
+          couple: 0.8983,
           parent_alone: 0.9248,
           wider: 0.8131,
+        },
+        women: {
+          alone: 0.8561,
+          couple_children: 0.6259,
+          couple: 0.7746,
+          parent_alone: 0.7973,
+          wider: 0.663,
         },
       },
       2025,
@@ -690,16 +690,16 @@ export const chile = countryModel({
         at: words(
           'GED_PEPR_SEX_HHT_CHL_RT, BA:460, ',
           {
-            'women.alone': 'SEX_F, HHT_AGGREGATE_O,',
             'men.alone': 'SEX_M, HHT_AGGREGATE_O,',
-            'women.couple': 'SEX_F, HHT_AGGREGATE_C,',
-            'men.couple': 'SEX_M, HHT_AGGREGATE_C,',
-            'women.couple_children': 'SEX_F, HHT_AGGREGATE_K,',
             'men.couple_children': 'SEX_M, HHT_AGGREGATE_K,',
-            'women.parent_alone': 'SEX_F, HHT_AGGREGATE_L,',
+            'men.couple': 'SEX_M, HHT_AGGREGATE_C,',
             'men.parent_alone': 'SEX_M, HHT_AGGREGATE_L,',
-            'women.wider': 'SEX_F, HHT_AGGREGATE_E,',
             'men.wider': 'SEX_M, HHT_AGGREGATE_E,',
+            'women.alone': 'SEX_F, HHT_AGGREGATE_O,',
+            'women.couple_children': 'SEX_F, HHT_AGGREGATE_K,',
+            'women.couple': 'SEX_F, HHT_AGGREGATE_C,',
+            'women.parent_alone': 'SEX_F, HHT_AGGREGATE_L,',
+            'women.wider': 'SEX_F, HHT_AGGREGATE_E,',
           },
           ' 2025',
         ),
@@ -712,7 +712,7 @@ export const chile = countryModel({
 
   homes: {
     tenure: by.homes.tenure.oecdHm13.of(
-      { own_outright: 0.4425, own_mortgage: 0.1277, rent_market: 0.2652, other: 0.1645 },
+      { other: 0.1645, own_mortgage: 0.1277, own_outright: 0.4425, rent_market: 0.2652 },
       2022,
       {
         note: {

@@ -21,7 +21,10 @@ export const pitcairnIslands = placeOnMap({
 
   links: {
     ownsCompaniesIn: joined(
-      by.links.ownsCompaniesIn.imfDip.of(
+      by.links.ownsCompaniesIn.imfDip.of({ other: 0 }, 2025, {
+        at: 'IMF DIP, reported by partners, INWD_D_NETLA_FALL_ALL, counterpart PCN, sum of 62 small pairs',
+      }),
+      by.links.ownsCompaniesIn.imfDipMeasured.of(
         { BGR: 2_703_000, CYP: 37_070, HRV: 518_600, THA: 61_670, USA: 33_000_000 },
         2025,
         {
@@ -34,9 +37,6 @@ export const pitcairnIslands = placeOnMap({
           }),
         },
       ),
-      by.links.ownsCompaniesIn.imfDipCompaniesOther.of({ other: 0 }, 2025, {
-        at: 'IMF DIP, reported by partners, INWD_D_NETLA_FALL_ALL, counterpart PCN, sum of 62 small pairs',
-      }),
     ),
   },
 

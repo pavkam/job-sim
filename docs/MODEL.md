@@ -4,7 +4,7 @@ This is a teaching model. It shows how job losses travel through an economy and 
 
 **Theory and the country's own facts first, studies as a test.** The rules should come from economic theory and accounting, and their size from the facts of each country ([why](decisions/theory-first.md)). The model isn't there yet. It began with one measured effect for each link, and many of the strongest are still lines drawn through old data. [Where each number comes from](model/effects-by-kind.md) says what kind the strongest effects are, which lines go first and what replaces them.
 
-Every number in it is a fact from `data/facts` or an effect from `data/effects`. Rules without a source are listed under "Our own rules".
+Every number in it is a fact from `model/` or an effect from `model/effects`. Rules without a source are listed under "Our own rules".
 
 ## The idea in ten lines
 1. Your scenario says how many jobs disappear and appear in each group of work, year by year. You answer a few questions or draw it yourself.
@@ -43,7 +43,7 @@ Inequality, resentment, unrest, the costs of crime and religion: [Inequality, re
 Every series is its start plus parts named after what pushed them, which always add up: [The month](model/month.md#causes).
 
 ## Our own rules
-They are rows in `data/effects/model.csv` with a low and a high like all others and confidence low, and the app marks them as ours. There are two kinds: rules that no study can give, such as how fast firms react or the weights of our resentment index, and judgements that wait for something better: a rule from theory with the country's own facts, or else a study. Whether a number is ours says who set it, not what kind it is: a line that somebody else drew through old data is not ours, and is to be replaced all the same.
+They are rows in `model/effects/model.ts` with a low and a high like all others and confidence low, and the app marks them as ours. There are two kinds: rules that no study can give, such as how fast firms react or the weights of our resentment index, and judgements that wait for something better: a rule from theory with the country's own facts, or else a study. Whether a number is ours says who set it, not what kind it is: a line that somebody else drew through old data is not ours, and is to be replaced all the same.
 
 Which effects matter most, the choices that are only in the code, and why a big shock is more than a big small shock: [Effects, our own rules and big shocks](model/effects.md).
 

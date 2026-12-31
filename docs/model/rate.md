@@ -31,15 +31,21 @@ So when $f$ falls by a point, a new loan gets cheaper by a little more than a po
 
 A loan or a bond with some years to run lies between. The two go in together or not at all: one alone has the wrong sign for half of the people. Who is short of money goes by what is left each month: 1 and 2, and their pay. For who isn't, 4 is the whole answer to the rate: what 1 and 2 take from savers, lenders and owners of banks must not lower their spending a second time.
 
-**So it can go either way.** What those who aren't short of money spend a year, in % of GDP, right after a cut of the real rate by 1 point of which half is gone in three years. The rule alone, no run and without homes:
+**What they live on is more than what they own.** Most of what they spend is paid by work and pensions to come, which bring no less when the rate falls. What they spend a year, over the return that owners ask, is all that they live on. What their own wealth doesn't pay of that is income to come. It has to be the wealth of those who aren't short, not of all. It counts as something that pays for good. This is accounting and needs no number. Without it money at the bank weighs far too much. A first count left it out, and by that a cut made owners in Turkey and Germany spend much less. That was the fault and no result.
+
+What they spend more a year, in % of GDP, right after a cut of the real rate by 1 point of which half is gone in three years. The rule alone, no run, without homes, with wealth of four years of GDP for all as a stand-in until each country has its own. With two or six years it moves by less than 0.1:
 
 | $\varepsilon$ | Brazil | Turkey | United States | Germany |
 | --- | --- | --- | --- | --- |
-| 0.06 | -0.11 | -0.63 | -0.12 | -0.43 |
-| 0.35 | +0.12 | -0.28 | +0.34 | -0.03 |
-| 0.8 | +0.48 | +0.27 | +1.06 | +0.62 |
+| 0.06 | -0.03 | -0.04 | 0.02 | -0.04 |
+| 0.35 | 0.20 | 0.32 | 0.48 | 0.38 |
+| 0.8 | 0.56 | 0.87 | 1.20 | 1.02 |
 
-Neither theory nor what was read settles the sign, so a run shows all three. Looking twice as many years ahead changes nothing here. If a cut of 10 points stayed for good, owners in Brazil, the United States and Germany would have to ask for nothing for ever, and what they own would be worth more without end. Nobody can believe that, so there the rule gives no answer, and it says so. The home that somebody lives in doesn't count: it is worth more, but living in it costs as much more.
+So a cut moves them by nearly nothing or lifts their spending, and by how much stays open: every table shows the three rows.
+
+**Not solved: cuts that are deep and long.** With 5 points of which half is gone in five years, the middle gives 3.8% of GDP in the United States and the high end 9.8. The rule lets people act today on rates many years ahead, as if none of them could ever run short of money. Who may be short by then can't count on that year, so it weighs less, by how many run short in a year. In the United States that was about 13 of 100 in 2007 to 2009, from 12 to 23, and those were years of crisis. With it the middle falls to 2.1% and the high end to 5.5. That is still a lot, so nothing of this part is shown before whole runs have been held against the studies.
+
+If a cut of 10 points stayed for good, owners in Brazil, the United States and Germany would have to ask for nothing for ever, and what they own would be worth more without end. Nobody can believe that, so there the rule gives no answer, and it says so. The home that somebody lives in doesn't count: it is worth more, but living in it costs as much more.
 
 **5. Not here.** What the country's money is worth has its own rule already and isn't added again. Homes follow with 987, until then a cheaper loan doesn't make them dearer. Loans in foreign money are 995.
 

@@ -2,7 +2,7 @@
 // Usage: node tests/evidence/ilo_money.mjs DIR   (DIR holds LAP_2GDP_NOC_RT_A.csv and SDG_0131_SEX_SOC_RT_A.csv from rplumber.ilo.org, type=code)
 // Writes data/checks/economy_review_ilo.csv
 import { readFileSync } from 'node:fs';
-import { readCsv, writeCsv, parseCsv } from './lib.mjs';
+import { readCsv, save, writeCsv, parseCsv } from './lib.mjs';
 const dir = process.argv[2];
 const load = id => parseCsv(readFileSync(dir + '/' + id + '.csv', 'utf8'));
 const S = {};
@@ -85,3 +85,4 @@ console.warn(
     .map(r => [r.iso3, r.indicator, r.check, r.second_value, r.difference_pct].join(' '))
     .join('\n'),
 );
+await save();

@@ -65,7 +65,7 @@ export const ukraine = countryModel({
       at: 'ILR_CBCT_NOC_RT_A (DA:5913), 2020',
     }),
     workplaces: by.work.workplaces.eurostatCompanySize.of(
-      { small: 0.3926, middle: 0.1227, large: 0.4847 },
+      { large: 0.4847, middle: 0.1227, small: 0.3926 },
       2024,
       { at: 'sbs_sc_ovw, EMP_NR, B-S_X_O_S94, UA, 2024' },
     ),
@@ -82,7 +82,7 @@ export const ukraine = countryModel({
         method.detailSplitUs,
       ),
     ),
-    pay: estimatedBy(method.healthPayRelation, method.payByOccupationUsSpread),
+    pay: estimatedBy(method.payByOccupationUsSpread, method.healthPayRelation),
     byIsco: by.jobs.byIsco.of(
       {
         '1': 1_654_870,
@@ -178,7 +178,7 @@ export const ukraine = countryModel({
       at: 'section 6, Sovereign Wealth Funds, UKR: "Ukraine does not currently operate a sovereign wealth fund."',
     }),
     stateOwesTo: by.state.stateOwesTo.imfMfs.of(
-      { abroad: 0.7255, central_bank: 0.07322, banks: 0.11, funds: 0.01484, others: 0.07644 },
+      { abroad: 0.7255, banks: 0.11, central_bank: 0.07322, funds: 0.01484, others: 0.07644 },
       2025,
       {
         at: 'IMF MFS_CBS, MFS_ODC, MFS_OFC, UKR, 2025, claims on central (S1311MIXED) and on state and local government (S13M1), over WEO GGXWDG_NGDP x NGDP. Abroad: World Bank external debt statistics DT.DOD.DECT.CD.GG.AR.US over WEO debt, end of 2025',
@@ -196,24 +196,24 @@ export const ukraine = countryModel({
   taxation: normalTaxation.adjusted({
     brings: by.taxation.brings.oecdTaxes.of(
       {
-        income: 0.0797421,
-        social: 0.0749557,
-        profit: 0.04086,
-        consumption: 0.143329,
-        property: 0.00683321,
-        trade: 0.00659651,
         other: 0.0000562637,
+        consumption: 0.143329,
+        income: 0.0797421,
+        profit: 0.04086,
+        property: 0.00683321,
+        social: 0.0749557,
+        trade: 0.00659651,
       },
       2025,
       {
         at: words(
           'OECD Global Revenue Statistics (DF_RSGLOBAL), sector S13, 2024, 33.66% of GDP; this kind is ',
           {
-            income: '22.6%',
-            social: '21.3%',
-            profit: '11.6%',
-            consumption: '40.7%',
             other: '0.0%',
+            consumption: '40.7%',
+            income: '22.6%',
+            profit: '11.6%',
+            social: '21.3%',
             rest: '1.9%',
           },
           ' of the taxes, applied to tax_revenue',
@@ -296,31 +296,31 @@ export const ukraine = countryModel({
     sentHome: by.abroad.sentHome.of(0.0458379, 2025),
     sentAway: by.abroad.sentAway.of(0.00119496, 2025),
     exportsBilledIn: by.abroad.exportsBilledIn.of(
-      { USD: 0.586, EUR: 0.376, own: 0.031, other: 0.007 },
+      { other: 0.007, EUR: 0.376, own: 0.031, USD: 0.586 },
       2023,
     ),
     importsBilledIn: by.abroad.importsBilledIn.of(
-      { USD: 0.499, EUR: 0.479, own: 0.004, other: 0.018 },
+      { other: 0.018, EUR: 0.479, own: 0.004, USD: 0.499 },
       2023,
     ),
     soldAtWorldPrice: by.abroad.soldAtWorldPrice.of(
-      { fuel: 0.0098, metals: 0.0554, food: 0.4261 },
+      { food: 0.4261, fuel: 0.0098, metals: 0.0554 },
       2024,
       {
         at: words(
           'World Bank ',
-          { fuel: 'TX.VAL.FUEL.ZS.UN', metals: 'TX.VAL.MMTL.ZS.UN', food: 'TX.VAL.FOOD.ZS.UN' },
+          { food: 'TX.VAL.FOOD.ZS.UN', fuel: 'TX.VAL.FUEL.ZS.UN', metals: 'TX.VAL.MMTL.ZS.UN' },
           ' x TX.VAL.MRCH.CD.WT / BX.GSR.GNFS.CD, mean of 2022, 2023, 2024',
         ),
       },
     ),
     boughtAtWorldPrice: by.abroad.boughtAtWorldPrice.of(
-      { fuel: 0.1195, metals: 0.0084, food: 0.0735 },
+      { food: 0.0735, fuel: 0.1195, metals: 0.0084 },
       2024,
       {
         at: words(
           'World Bank ',
-          { fuel: 'TM.VAL.FUEL.ZS.UN', metals: 'TM.VAL.MMTL.ZS.UN', food: 'TM.VAL.FOOD.ZS.UN' },
+          { food: 'TM.VAL.FOOD.ZS.UN', fuel: 'TM.VAL.FUEL.ZS.UN', metals: 'TM.VAL.MMTL.ZS.UN' },
           ' x TM.VAL.MRCH.CD.WT / BM.GSR.GNFS.CD, mean of 2022, 2023, 2024',
         ),
       },
@@ -328,11 +328,11 @@ export const ukraine = countryModel({
     countryOwnsAbroad: by.abroad.countryOwnsAbroad.imfIipKinds.of(
       {
         all: 0.9943,
-        direct: 0.01438,
-        shares: 0.001629,
         bonds: 0.0233,
+        direct: 0.01438,
         loans: 0.6876,
         reserves: 0.2675,
+        shares: 0.001629,
       },
       2025,
       {
@@ -340,45 +340,45 @@ export const ukraine = countryModel({
           'IMF IIP, UKR, A_P, ',
           {
             all: 'IIP,',
-            direct: 'D,',
-            shares: 'P_F5_MV,',
             bonds: 'P_F3_MV,',
+            direct: 'D,',
             loans: 'O,',
             reserves: 'R,',
+            shares: 'P_F5_MV,',
           },
           ' US dollars, 2025',
         ),
       },
     ),
     countryOwesAbroad: by.abroad.countryOwesAbroad.of(
-      { all: 1.328, direct: 0.3016, shares: 0.02458, bonds: 0.1284, loans: 0.8735, derivatives: 0 },
+      { all: 1.328, bonds: 0.1284, derivatives: 0, direct: 0.3016, loans: 0.8735, shares: 0.02458 },
       2025,
     ),
     earns: by.abroad.earns.of(
-      { all: 0.005937, direct: 0.0001494, shares: 0, bonds: 0.0003174, loans: 0.005471 },
+      { all: 0.005937, bonds: 0.0003174, direct: 0.0001494, loans: 0.005471, shares: 0 },
       2025,
       {
         at: words(
           'IMF BOP, UKR, CD_T, ',
           {
             all: '_T_F_D4P,',
-            direct: 'D_F_D4P,',
-            shares: 'P_F5_D4S,',
             bonds: 'P_F3_D41,',
+            direct: 'D_F_D4P,',
             loans: 'O_F_D4P,',
+            shares: 'P_F5_D4S,',
           },
           ' US dollars, 2025',
         ),
       },
     ),
     pays: by.abroad.pays.of(
-      { all: 0.04203, direct: 0.02303, shares: 0.000009336, bonds: 0.003646, loans: 0.01535 },
+      { all: 0.04203, bonds: 0.003646, direct: 0.02303, loans: 0.01535, shares: 0.000009336 },
       2025,
     ),
     rateOfOtherBanks: estimatedBy(method.policyRateAbroad),
     sellsMachines: estimatedBy(method.machineExportSplit),
     stateDebtAbroadIn: by.abroad.stateDebtAbroadIn.of(
-      { USD: 0.3255, EUR: 0.6087, other: 0.06578 },
+      { other: 0.06578, EUR: 0.6087, USD: 0.3255 },
       2025,
     ),
     countryOwnsAbroadIn: estimatedBy(method.currencySharesFilled),
@@ -389,24 +389,28 @@ export const ukraine = countryModel({
   links: {
     sellsTo: table.links.sellsTo.UKR,
     holdsBondsOf: joined(
-      by.links.holdsBondsOf.imfHoldings.of(
+      by.links.holdsBondsOf.imfHoldings.of({ other: 586_600_000 }, 2025, {
+        at: 'Sum of 16 smaller pairs of the same source',
+        note: 'All partners each below 0.1% of the GDP of UKR, 16 of them, added up.',
+      }),
+      by.links.holdsBondsOf.imfHoldingsMeasured.of(
         { AUT: 262_700_000, DEU: 836_300_000, FRA: 441_700_000, USA: 2_841_000_000 },
         2025,
         {
           note: 'Bonds of the state, banks and companies of {cell} held by residents of UKR as portfolio (stakes under 10%), end of 2025.',
         },
       ),
-      by.links.holdsBondsOf.imfHoldingsPairsFloor.of({ other: 586_600_000 }, 2025, {
-        at: 'Sum of 16 smaller pairs of the same source',
-        note: 'All partners each below 0.1% of the GDP of UKR, 16 of them, added up.',
-      }),
     ),
     holdsSharesOf: by.links.holdsSharesOf.imfHoldings.of({ other: 20_490_000 }, 2025, {
       at: 'Sum of 6 smaller pairs of the same source',
       note: 'All partners each below 0.1% of the GDP of UKR, 6 of them, added up.',
     }),
     ownsCompaniesIn: joined(
-      by.links.ownsCompaniesIn.imfDip.of(
+      by.links.ownsCompaniesIn.imfDip.of({ other: 1_464_000_000 }, 2025, {
+        at: 'IMF DIP, reported by partners, INWD_D_NETLA_FALL_ALL, counterpart UKR, sum of 80 small pairs',
+        note: 'All pairs come to 17.6 billion dollars, and the total of direct investment abroad in the record by kind to 3.1 billion dollars (2025), a difference of 14.5 billion dollars. Two things make that total larger: it leaves in the loans that companies abroad gave to their owners here, which this table takes off, and some countries value companies there at market prices and here by the books, as the USA does.',
+      }),
+      by.links.ownsCompaniesIn.imfDipMeasured.of(
         {
           BGR: 311_100_000,
           CYP: 13_760_000_000,
@@ -427,10 +431,6 @@ export const ukraine = countryModel({
           }),
         },
       ),
-      by.links.ownsCompaniesIn.imfDipCompaniesOther.of({ other: 1_464_000_000 }, 2025, {
-        at: 'IMF DIP, reported by partners, INWD_D_NETLA_FALL_ALL, counterpart UKR, sum of 80 small pairs',
-        note: 'All pairs come to 17.6 billion dollars, and the total of direct investment abroad in the record by kind to 3.1 billion dollars (2025), a difference of 14.5 billion dollars. Two things make that total larger: it leaves in the loans that companies abroad gave to their owners here, which this table takes off, and some countries value companies there at market prices and here by the books, as the USA does.',
-      }),
     ),
   },
 

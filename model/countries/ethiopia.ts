@@ -33,20 +33,20 @@ export const ethiopia = countryModel({
     yearsLeftAtMiddleAge: by.population.yearsLeftAtMiddleAge.of(40.9, 2026),
     deathsOfWorkingAge: estimatedBy(method.workingAgeDeathsFromAdultMortality),
     suicides: by.population.suicides.of(6.07, 2021),
-    beliefs: by.population.beliefs.of({ christian: 0.673, muslim: 0.313, other: 0.014 }, 2016, {
+    beliefs: by.population.beliefs.of({ other: 0.014, christian: 0.673, muslim: 0.313 }, 2016, {
       at: 'The World Factbook, edition of January 2026, africa/et, People and Society: Religions',
       note: 'The Factbook lists: Ethiopian Orthodox 43.8%, Muslim 31.3%, Protestant 22.8%, Catholic 0.7%, traditional 0.6%, other 0.8% (2016 est.). We add up the groups it names into seven.',
     }),
     cameFrom: by.population.cameFrom.of(
       {
-        SSD: 0.3798,
-        SOM: 0.3331,
-        ERI: 0.1514,
-        SDN: 0.0761,
         CHN: 0.023,
-        KEN: 0.0048,
-        YEM: 0.0021,
         DJI: 0.0012,
+        ERI: 0.1514,
+        KEN: 0.0048,
+        SDN: 0.0761,
+        SOM: 0.3331,
+        SSD: 0.3798,
+        YEM: 0.0021,
       },
       2024,
     ),
@@ -124,7 +124,7 @@ export const ethiopia = countryModel({
       ),
       estimatedBy(method.occupationSplitOwn, method.detailPublishedNurses, method.detailSplitUs),
     ),
-    pay: estimatedBy(method.healthPayRelation, method.payByOccupationUsSpread),
+    pay: estimatedBy(method.payByOccupationUsSpread, method.healthPayRelation),
     byIsco: by.jobs.byIsco.of(
       {
         '1': 315_707,
@@ -223,26 +223,26 @@ export const ethiopia = countryModel({
   taxation: normalTaxation.adjusted({
     brings: by.taxation.brings.imfWorld.of(
       {
-        income: 0.0174792,
-        social: 0,
-        profit: 0.0192186,
-        consumption: 0.0340436,
-        property: 0.00125083,
-        trade: 0.0103857,
         other: 0.00620844,
+        consumption: 0.0340436,
+        income: 0.0174792,
+        profit: 0.0192186,
+        property: 0.00125083,
+        social: 0,
+        trade: 0.0103857,
       },
       2025,
       {
         at: words(
           'IMF WoRLD, sector S13, 2024: taxes G11 + social contributions as revenue G1 less taxes G11, grants G13 and other revenue G14, 6.16% of GDP; this kind is ',
           {
-            income: '19.7%',
-            social: '0.0%',
-            profit: '21.7%',
-            consumption: '38.4%',
-            property: '1.4%',
-            trade: '11.7%',
             other: '7.0%',
+            consumption: '38.4%',
+            income: '19.7%',
+            profit: '21.7%',
+            property: '1.4%',
+            social: '0.0%',
+            trade: '11.7%',
           },
           ' of the taxes, applied to tax_revenue',
         ),
@@ -319,73 +319,69 @@ export const ethiopia = countryModel({
     exportsBilledIn: estimatedBy(method.billedFill),
     importsBilledIn: estimatedBy(method.billedFill),
     soldAtWorldPrice: by.abroad.soldAtWorldPrice.of(
-      { fuel: 0, metals: 0.0021, food: 0.295 },
+      { food: 0.295, fuel: 0, metals: 0.0021 },
       2023,
       {
         at: words(
           'World Bank ',
-          { fuel: 'TX.VAL.FUEL.ZS.UN', metals: 'TX.VAL.MMTL.ZS.UN', food: 'TX.VAL.FOOD.ZS.UN' },
+          { food: 'TX.VAL.FOOD.ZS.UN', fuel: 'TX.VAL.FUEL.ZS.UN', metals: 'TX.VAL.MMTL.ZS.UN' },
           ' x TX.VAL.MRCH.CD.WT / BX.GSR.GNFS.CD, mean of 2021, 2022, 2023',
         ),
       },
     ),
     boughtAtWorldPrice: by.abroad.boughtAtWorldPrice.of(
-      { fuel: 0.073, metals: 0.0076, food: 0.1678 },
+      { food: 0.1678, fuel: 0.073, metals: 0.0076 },
       2023,
       {
         at: words(
           'World Bank ',
-          { fuel: 'TM.VAL.FUEL.ZS.UN', metals: 'TM.VAL.MMTL.ZS.UN', food: 'TM.VAL.FOOD.ZS.UN' },
+          { food: 'TM.VAL.FOOD.ZS.UN', fuel: 'TM.VAL.FUEL.ZS.UN', metals: 'TM.VAL.MMTL.ZS.UN' },
           ' x TM.VAL.MRCH.CD.WT / BM.GSR.GNFS.CD, mean of 2021, 2022, 2023',
         ),
       },
     ),
     countryOwnsAbroad: by.abroad.countryOwnsAbroad.wbReserves.of({ reserves: 0.02527 }, 2024),
     earns: by.abroad.earns.of(
-      { all: 0.0008163, direct: 0.000003009, bonds: 0.000002173, loans: 0.0008111 },
+      { all: 0.0008163, bonds: 0.000002173, direct: 0.000003009, loans: 0.0008111 },
       2024,
       {
         at: words(
           'IMF BOP, ETH, CD_T, ',
-          { all: '_T_F_D4P,', direct: 'D_F_D4P,', bonds: 'P_F3_D41,', loans: 'O_F_D4P,' },
+          { all: '_T_F_D4P,', bonds: 'P_F3_D41,', direct: 'D_F_D4P,', loans: 'O_F_D4P,' },
           ' US dollars, 2024',
         ),
       },
     ),
-    pays: by.abroad.pays.of({ all: 0.001378, direct: 1.028e-8, bonds: 0, loans: 0.001378 }, 2024, {
+    pays: by.abroad.pays.of({ all: 0.001378, bonds: 0, direct: 1.028e-8, loans: 0.001378 }, 2024, {
       at: words(
         'IMF BOP, ETH, DB_T, ',
-        { all: '_T_F_D4P,', direct: 'D_F_D4P,', bonds: 'P_F3_D41,', loans: 'O_F_D4P,' },
+        { all: '_T_F_D4P,', bonds: 'P_F3_D41,', direct: 'D_F_D4P,', loans: 'O_F_D4P,' },
         ' US dollars, 2024',
       ),
     }),
     rateOfOtherBanks: estimatedBy(method.policyRateAbroad),
     stateDebtAbroadIn: by.abroad.stateDebtAbroadIn.of(
-      { USD: 0.8176, EUR: 0.08365, other: 0.09875 },
+      { other: 0.09875, EUR: 0.08365, USD: 0.8176 },
       2025,
     ),
-    agreements: by.abroad.agreements.wtoRta.of({ rta_1086: 2019, rta_121: 1994 }, 2026, {
+    agreements: by.abroad.agreements.wtoRta.of({ rta_121: 1994, rta_1086: 2019 }, 2026, {
       at: words(
         'Export of all agreements, sheet 1, RTA ID ',
-        { rta_1086: '1086,', rta_121: '121,' },
+        { rta_121: '121,', rta_1086: '1086,' },
         ' columns Current signatories, Type and Entry into Force',
       ),
       note: {
-        rta_1086: 'African Continental Free Trade Area (AfCFTA): free trade in goods.',
         rta_121: 'Common Market for Eastern and Southern Africa (COMESA): a customs union.',
+        rta_1086: 'African Continental Free Trade Area (AfCFTA): free trade in goods.',
       },
     }),
   },
 
   links: {
     sellsTo: table.links.sellsTo.ETH,
-    ownsCompaniesIn: by.links.ownsCompaniesIn.imfDipCompaniesOther.of(
-      { other: 222_200_000 },
-      2025,
-      {
-        at: 'IMF DIP, reported by partners, INWD_D_NETLA_FALL_ALL, counterpart ETH, sum of 70 small pairs',
-      },
-    ),
+    ownsCompaniesIn: by.links.ownsCompaniesIn.imfDip.of({ other: 222_200_000 }, 2025, {
+      at: 'IMF DIP, reported by partners, INWD_D_NETLA_FALL_ALL, counterpart ETH, sum of 70 small pairs',
+    }),
   },
 
   // What the country makes
@@ -477,7 +473,7 @@ export const ethiopia = countryModel({
   farms: {
     capitalPerWorker: estimatedBy(method.farmCapital),
     workers: by.farms.workers.of(
-      { employees: 0.01737, employers: 0.0006614, alone: 0.6313, helping: 0.3507 },
+      { alone: 0.6313, employees: 0.01737, employers: 0.0006614, helping: 0.3507 },
       2021,
       { at: 'EMP_TEMP_SEX_STE_ECO_NB, BA:1126, ECO_AGGREGATE_AGR, 2021' },
     ),

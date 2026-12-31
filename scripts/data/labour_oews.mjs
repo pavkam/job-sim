@@ -2,9 +2,9 @@
 // mapped from SOC 2018 to ISCO-08 through the official crosswalks (SOC 2018 > SOC 2010 > ISCO-08).
 // Writes data/facts/labour_oews.csv (pay_by_occupation, employment_by_occupation for the detailed jobs) and data/checks/labour_oews.csv.
 // Needs data/raw/bls/ (see the source rows: bls.gov refuses scripts, so the files were read from the Internet Archive's copies of the bls.gov files).
-import { writeFileSync } from 'node:fs';
 import { usOccupations } from './lib/oews.mjs';
-import { readTable, quote } from './lib/csv.mjs';
+import { quote } from './lib/csv.mjs';
+import { readTable, save, writeFileSync } from './lib/tables.mjs';
 
 const { res, occ, groupOf, jobsTotal, allEmp, allMean, unmapped, unmappedList, jobs, direct, iscoOf18 } = usOccupations();
 const FH = ['iso3', 'indicator', 'category', 'value', 'unit', 'year', 'source_id', 'locator', 'quality', 'method_id', 'note'];
@@ -39,3 +39,4 @@ const CH = ['iso3', 'indicator', 'category', 'check', 'second_source_id', 'secon
 writeFileSync('data/checks/labour_oews.csv', CH.join(',') + '\n' + checks.map((c) => ['USA', c.indicator, c.category, c.check, c.ssid ?? '', c.sv, c.d, c.result, 'researcher-1', '2026-12-29', c.note].map(quote).join(',')).join('\n') + '\n');
 console.warn('neighbour-mapped', jobs.filter((j) => direct(j.soc).size === 0 && iscoOf18(j.soc).length > 0).length, 'jobs', jobsTotal, 'unmapped', unmapped, unmappedList.length, 'facts', facts.length);
 for (const o of occ) { const r = res.get(o.id); console.warn(o.id.padEnd(14), r ? (r.mean / allMean).toFixed(2) + ' ' + Math.round(r.emp / 1000) + 'k' : '-'); }
+await save();

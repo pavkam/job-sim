@@ -13,13 +13,6 @@ const list = guesses('share', from.ourFill, 'Median of 13 countries: all countri
   method: method.fillMedian,
 });
 
-const highIncome = list.of(
-  row(TENTHS)([
-    -0.5012, -0.5012, -0.0719, -0.0719, 0.01115, 0.01115, 0.1274, 0.1274, 0.33145, 0.33145,
-  ]),
-  2025,
-  { at: 'Median of 12 countries: High income' },
-);
 const shared = list.of(
   row(TENTHS)([-0.462, -0.462, -0.0883, -0.0883, -0.0105, -0.0105, 0.1074, 0.1074, 0.312, 0.312]),
   2025,
@@ -28,6 +21,13 @@ const upperMiddleIncome = list.of(
   row(TENTHS)([-0.462, -0.462, -0.0883, -0.0883, -0.0105, -0.0105, 0.1074, 0.1074, 0.312, 0.312]),
   2025,
   { at: 'Median of 13 countries: Lower-middle income or Upper-middle income or High income' },
+);
+const highIncome = list.of(
+  row(TENTHS)([
+    -0.5012, -0.5012, -0.0719, -0.0719, 0.01115, 0.01115, 0.1274, 0.1274, 0.33145, 0.33145,
+  ]),
+  2025,
+  { at: 'Median of 12 countries: High income' },
 );
 const europeAndCentralAsiaHighIncome = list.of(
   row(TENTHS)([
@@ -38,7 +38,6 @@ const europeAndCentralAsiaHighIncome = list.of(
 );
 
 export const save = {
-  USA: highIncome,
   AFG: shared,
   AGO: shared,
   ALB: upperMiddleIncome,
@@ -195,6 +194,7 @@ export const save = {
   UGA: shared,
   UKR: upperMiddleIncome,
   URY: highIncome,
+  USA: highIncome,
   UZB: shared,
   VCT: upperMiddleIncome,
   VEN: shared,

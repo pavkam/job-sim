@@ -10,11 +10,11 @@ export const benefitSteps: readonly Check[] = [
   )
     .own()
     .of({
-      'BRA VNM PHL IDN IRN OMN BHR CHN UKR TUN CPV LAO': every(2),
       'ARG ZAF': every(4),
-      'EGY CHL': every(6),
-      'THA RUS UZB': every(3),
-      'DZA COL': every(5),
+      'BHR BRA CHN CPV IDN IRN LAO OMN PHL TUN UKR VNM': every(2),
+      'CHL EGY': every(6),
+      'COL DZA': every(5),
+      'RUS THA UZB': every(3),
     }),
   check(
     'second_source',

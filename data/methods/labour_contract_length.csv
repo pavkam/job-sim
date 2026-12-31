@@ -1,8 +1,0 @@
-method_id,title,explanation,formula,inputs
-m_contract_length,How long a job with an end date lasts,"Eurostat counts these jobs in groups, such as 6 to 11 months. We take the middle of each group. Less than a month counts as one month, and three years or more as four years.
-
-Why not a plain average
-We want to know how many of these jobs end in a month when nobody renews them. Of jobs that last two months, half end each month. Of jobs that last two years, one in 24 does. So we add up what ends in each group and turn it round. Short jobs count for more that way.
-
-What it can’t say
-Many people don’t know how long their job will last, in Spain about half, in Sweden and Norway a third. They are left out. Jobs that are renewed again and again count as short.",months = 1 / sum(share of a group / its length),

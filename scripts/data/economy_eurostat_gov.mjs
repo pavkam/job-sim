@@ -1,7 +1,7 @@
 // Where Eurostat has the notified value for 2025 and our IMF figure is an estimate (review: data/checks/economy_review_eurostat_gov.csv, rows that differ),
 // take the Eurostat value (EDP notification: gov_10dd_edpt1 GD and B9, gov_10a_main TE; percent of GDP). Replaces those rows in data/facts/economy_imf.csv.
 // Run after economy_imf.mjs: node scripts/data/economy_eurostat_gov.mjs
-import { readFileSync, writeFileSync } from 'node:fs';
+import { readFileSync, save, writeFileSync } from './lib/tables.mjs';
 
 const q = (s) => (/[",\n]/.test(String(s)) ? '"' + String(s).replace(/"/g, '""') + '"' : String(s));
 const parse = (l) => [...l.matchAll(/("(?:[^"]|"")*"|[^,]*)(?:,|$)/g)].slice(0, 11).map((m) => (m[1] ?? '').replace(/^"|"$/g, '').replace(/""/g, '"'));
@@ -38,3 +38,4 @@ const chk = readFileSync('data/checks/economy_imf.csv', 'utf8')
   .join('\n');
 writeFileSync('data/checks/economy_imf.csv', chk);
 console.log('replaced', n, 'of', eu.size);
+await save();

@@ -32,7 +32,7 @@ export const mongolia = countryModel({
     deathsOfWorkingAge: estimatedBy(method.workingAgeDeathsFromAdultMortality),
     suicides: by.population.suicides.of(18.5, 2021),
     beliefs: by.population.beliefs.of(
-      { christian: 0.013, muslim: 0.032, unaffiliated: 0.406, buddhist: 0.518, other: 0.031 },
+      { other: 0.031, buddhist: 0.518, christian: 0.013, muslim: 0.032, unaffiliated: 0.406 },
       2020,
       {
         at: 'The World Factbook, edition of January 2026, east-n-southeast-asia/mg, People and Society: Religions',
@@ -98,7 +98,7 @@ export const mongolia = countryModel({
     ageWithoutCitizenship: estimatedBy(method.noncitizenAge),
     lowestPay: estimatedBy(method.minimumToMiddle),
     workplaces: by.work.workplaces.iloWorkplaceSize.of(
-      { small: 0.4151, middle: 0.3007, large: 0.2842 },
+      { large: 0.2842, middle: 0.3007, small: 0.4151 },
       2025,
       {
         at: 'EMP_TEMP_SEX_ECO_EST_NB, BA:702, making, building, mines and power, and market services, 2025',
@@ -119,7 +119,7 @@ export const mongolia = countryModel({
       ),
       estimatedBy(method.occupationSplitOwn, method.detailPublishedNurses, method.detailSplitUs),
     ),
-    pay: estimatedBy(method.healthPayRelation, method.payByOccupationUsSpread),
+    pay: estimatedBy(method.payByOccupationUsSpread, method.healthPayRelation),
     byIsco: by.jobs.byIsco.of(
       {
         '1': 113_592,
@@ -204,7 +204,7 @@ export const mongolia = countryModel({
     trusted: estimatedBy(method.gapMedianPeers),
     assetsAbroad: by.state.assetsAbroad.of(0, 2025),
     stateOwesTo: by.state.stateOwesTo.imfMfs.of(
-      { abroad: 0.9439, central_bank: 0.01007, banks: 0.04602, funds: 0, others: 0 },
+      { abroad: 0.9439, banks: 0.04602, central_bank: 0.01007, funds: 0, others: 0 },
       2025,
       {
         note: {
@@ -219,7 +219,7 @@ export const mongolia = countryModel({
     ),
     invests: estimatedBy(method.fillMedian),
     stateOwesIn: by.state.stateOwesIn.wbPublicDebtCurrency.of(
-      { own: 0.05609, other: 0.94391 },
+      { other: 0.94391, own: 0.05609 },
       2026,
     ),
     budgetRule: by.state.budgetRule.imfFiscalRulesWb.of({ unread: 1 }, 2021, {
@@ -231,19 +231,19 @@ export const mongolia = countryModel({
   taxation: normalTaxation.adjusted({
     brings: by.taxation.brings.oecdTaxes.of(
       {
-        income: 0,
-        social: 0,
-        profit: 0.0759064,
-        consumption: 0.0837713,
-        property: 0,
-        trade: 0.0229565,
         other: 0,
+        consumption: 0.0837713,
+        income: 0,
+        profit: 0.0759064,
+        property: 0,
+        social: 0,
+        trade: 0.0229565,
       },
       2025,
       {
         at: words(
           'OECD Global Revenue Statistics (DF_RSGLOBAL), sector S1311, 2024, 19.26% of GDP; this kind is ',
-          { profit: '41.6%', consumption: '45.9%', trade: '12.6%', rest: '0.0%' },
+          { consumption: '45.9%', profit: '41.6%', trade: '12.6%', rest: '0.0%' },
           ' of the taxes, applied to tax_revenue',
         ),
       },
@@ -325,33 +325,33 @@ export const mongolia = countryModel({
     sentHome: by.abroad.sentHome.of(0.0219831, 2025),
     sentAway: by.abroad.sentAway.of(0.0114928, 2025),
     exportsBilledIn: by.abroad.exportsBilledIn.of(
-      { USD: 0.681, EUR: 0.004, own: 0.001, other: 0.314 },
+      { other: 0.314, EUR: 0.004, own: 0.001, USD: 0.681 },
       2023,
       { note: 'Trade in goods. The Chinese yuan has 31%, inside other.' },
     ),
     importsBilledIn: by.abroad.importsBilledIn.of(
-      { USD: 0.567, EUR: 0.074, own: 0.001, other: 0.358 },
+      { other: 0.358, EUR: 0.074, own: 0.001, USD: 0.567 },
       2023,
       { note: 'Trade in goods. The Chinese yuan has 22%, inside other.' },
     ),
     soldAtWorldPrice: by.abroad.soldAtWorldPrice.of(
-      { fuel: 0.4894, metals: 0.3533, food: 0.0211 },
+      { food: 0.0211, fuel: 0.4894, metals: 0.3533 },
       2023,
       {
         at: words(
           'World Bank ',
-          { fuel: 'TX.VAL.FUEL.ZS.UN', metals: 'TX.VAL.MMTL.ZS.UN', food: 'TX.VAL.FOOD.ZS.UN' },
+          { food: 'TX.VAL.FOOD.ZS.UN', fuel: 'TX.VAL.FUEL.ZS.UN', metals: 'TX.VAL.MMTL.ZS.UN' },
           ' x TX.VAL.MRCH.CD.WT / BX.GSR.GNFS.CD, mean of 2021, 2022, 2023',
         ),
       },
     ),
     boughtAtWorldPrice: by.abroad.boughtAtWorldPrice.of(
-      { fuel: 0.1534, metals: 0.0035, food: 0.0898 },
+      { food: 0.0898, fuel: 0.1534, metals: 0.0035 },
       2023,
       {
         at: words(
           'World Bank ',
-          { fuel: 'TM.VAL.FUEL.ZS.UN', metals: 'TM.VAL.MMTL.ZS.UN', food: 'TM.VAL.FOOD.ZS.UN' },
+          { food: 'TM.VAL.FOOD.ZS.UN', fuel: 'TM.VAL.FUEL.ZS.UN', metals: 'TM.VAL.MMTL.ZS.UN' },
           ' x TM.VAL.MRCH.CD.WT / BM.GSR.GNFS.CD, mean of 2021, 2022, 2023',
         ),
       },
@@ -359,36 +359,36 @@ export const mongolia = countryModel({
     countryOwnsAbroad: by.abroad.countryOwnsAbroad.imfIipKinds.of(
       {
         all: 0.4862,
-        direct: 0.04547,
-        shares: 0.02038,
         bonds: 0.002401,
+        derivatives: 0.0002724,
+        direct: 0.04547,
         loans: 0.1415,
         reserves: 0.2761,
-        derivatives: 0.0002724,
+        shares: 0.02038,
       },
       2025,
     ),
     countryOwesAbroad: by.abroad.countryOwesAbroad.of(
       {
         all: 2.309,
-        direct: 1.428,
-        shares: 0.01052,
         bonds: 0.1803,
-        loans: 0.6892,
         derivatives: 0.0004954,
+        direct: 1.428,
+        loans: 0.6892,
+        shares: 0.01052,
       },
       2025,
     ),
     earns: by.abroad.earns.of(
-      { all: 0.007748, direct: 0.001165, bonds: 0.002693, loans: 0.0008246, reserves: 0.003066 },
+      { all: 0.007748, bonds: 0.002693, direct: 0.001165, loans: 0.0008246, reserves: 0.003066 },
       2025,
       {
         at: words(
           'IMF BOP, MNG, CD_T, ',
           {
             all: '_T_F_D4P,',
-            direct: 'D_F_D4P,',
             bonds: 'P_F3_D41,',
+            direct: 'D_F_D4P,',
             loans: 'O_F_D4P,',
             reserves: 'R_F_D4P,',
           },
@@ -396,16 +396,16 @@ export const mongolia = countryModel({
         ),
       },
     ),
-    pays: by.abroad.pays.of({ all: 0.1588, direct: 0.119, bonds: 0.01385, loans: 0.02587 }, 2025, {
+    pays: by.abroad.pays.of({ all: 0.1588, bonds: 0.01385, direct: 0.119, loans: 0.02587 }, 2025, {
       at: words(
         'IMF BOP, MNG, DB_T, ',
-        { all: '_T_F_D4P,', direct: 'D_F_D4P,', bonds: 'P_F3_D41,', loans: 'O_F_D4P,' },
+        { all: '_T_F_D4P,', bonds: 'P_F3_D41,', direct: 'D_F_D4P,', loans: 'O_F_D4P,' },
         ' US dollars, 2025',
       ),
     }),
     rateOfOtherBanks: estimatedBy(method.policyRateAbroad),
     stateDebtAbroadIn: by.abroad.stateDebtAbroadIn.of(
-      { USD: 0.8427, EUR: 0.04141, other: 0.1159 },
+      { other: 0.1159, EUR: 0.04141, USD: 0.8427 },
       2025,
       {
         note: words(
@@ -429,13 +429,17 @@ export const mongolia = countryModel({
   links: {
     sellsTo: table.links.sellsTo.MNG,
     holdsBondsOf: joined(
-      by.links.holdsBondsOf.imfHoldings.of({ SGP: 32_110_000 }, 2025, {
+      by.links.holdsBondsOf.imfHoldings.of({ other: 43_220_000 }, 2025),
+      by.links.holdsBondsOf.imfHoldingsMeasured.of({ SGP: 32_110_000 }, 2025, {
         at: 'IMF PIP (formerly CPIS), MNG on SGP, debt securities, all issuers, end of 2025',
         note: 'Bonds of the state, banks and companies of SGP held by residents of MNG as portfolio (stakes under 10%), end of 2025. Many of the companies and funds of SGP only pass the money on to other countries.',
       }),
-      by.links.holdsBondsOf.imfHoldingsPairsFloor.of({ other: 43_220_000 }, 2025),
     ),
     holdsSharesOf: joined(
+      by.links.holdsSharesOf.imfHoldings.of({ other: 106_300_000 }, 2025, {
+        at: 'Sum of 222 smaller pairs of the same source',
+        note: 'All partners each below 0.1% of the GDP of MNG, 222 of them, added up.',
+      }),
       by.links.holdsSharesOf.imfHoldingsMeasured.of(
         { DEU: 33_310_000, HKG: 102_100_000, SGP: 60_570_000, USA: 109_100_000 },
         2025,
@@ -448,20 +452,16 @@ export const mongolia = countryModel({
           }),
         },
       ),
-      by.links.holdsSharesOf.imfHoldings.of({ other: 106_300_000 }, 2025, {
-        at: 'Sum of 222 smaller pairs of the same source',
-        note: 'All partners each below 0.1% of the GDP of MNG, 222 of them, added up.',
-      }),
     ),
     ownsCompaniesIn: joined(
-      by.links.ownsCompaniesIn.imfDip.of(
-        { CAN: 50_340_000, HUN: 31_540_000, KOR: 50_670_000, POL: 31_100_000 },
-        2025,
-      ),
-      by.links.ownsCompaniesIn.imfDipCompaniesOther.of({ other: 51_580_000 }, 2025, {
+      by.links.ownsCompaniesIn.imfDip.of({ other: 51_580_000 }, 2025, {
         at: 'IMF DIP, reported by partners, INWD_D_NETLA_FALL_ALL, counterpart MNG, sum of 65 small pairs',
         note: 'All pairs come to 0.2 billion dollars, and the total of direct investment abroad in the record by kind to 1.2 billion dollars (2025), a difference of -0.9 billion dollars. Two things make that total larger: it leaves in the loans that companies abroad gave to their owners here, which this table takes off, and some countries value companies there at market prices and here by the books, as the USA does.',
       }),
+      by.links.ownsCompaniesIn.imfDipMeasured.of(
+        { CAN: 50_340_000, HUN: 31_540_000, KOR: 50_670_000, POL: 31_100_000 },
+        2025,
+      ),
     ),
   },
 
@@ -567,7 +567,7 @@ export const mongolia = countryModel({
     ),
     workers: estimatedBy(method.sectorSplitOwn),
     soldToHouseholds: estimatedBy(method.fillMedian),
-    soldAbroad: estimatedBy(method.miningExportShare, method.fillMedian),
+    soldAbroad: estimatedBy(method.fillMedian, method.miningExportShare),
     groups: estimatedBy(method.groupBySector, method.groupBySectorCluster),
     buildsFor: estimatedBy(method.constructionShareFill),
     capital: estimatedBy(method.capitalFill),
@@ -603,7 +603,7 @@ export const mongolia = countryModel({
   farms: {
     capitalPerWorker: estimatedBy(method.farmCapital),
     workers: by.farms.workers.of(
-      { employees: 0.03688, employers: 0.02752, alone: 0.9254, helping: 0.01022 },
+      { alone: 0.9254, employees: 0.03688, employers: 0.02752, helping: 0.01022 },
       2025,
       { at: 'EMP_TEMP_SEX_STE_ECO_NB, BA:702, ECO_AGGREGATE_AGR, 2025' },
     ),
@@ -708,8 +708,8 @@ export const mongolia = countryModel({
     livesAs: by.households.livesAs.of(
       {
         alone: 0.0351,
-        couple: 0.03768,
         couple_children: 0.6126,
+        couple: 0.03768,
         parent_alone: 0.05377,
         wider: 0.2608,
       },
@@ -719,8 +719,8 @@ export const mongolia = countryModel({
           'GED_TWAP_HHT_NB, BB:7019, ',
           {
             alone: 'HHT_AGGREGATE_O,',
-            couple: 'HHT_AGGREGATE_C,',
             couple_children: 'HHT_AGGREGATE_K,',
+            couple: 'HHT_AGGREGATE_C,',
             parent_alone: 'HHT_AGGREGATE_L,',
             wider: 'HHT_AGGREGATE_E,',
           },
@@ -730,19 +730,19 @@ export const mongolia = countryModel({
     ),
     atWorkByHousehold: by.households.atWorkByHousehold.of(
       {
-        women: {
-          alone: 0.7614,
-          couple: 0.7644,
-          couple_children: 0.7181,
-          parent_alone: 0.7787,
-          wider: 0.6124,
-        },
         men: {
           alone: 0.8718,
-          couple: 0.8546,
           couple_children: 0.9003,
+          couple: 0.8546,
           parent_alone: 0.8241,
           wider: 0.702,
+        },
+        women: {
+          alone: 0.7614,
+          couple_children: 0.7181,
+          couple: 0.7644,
+          parent_alone: 0.7787,
+          wider: 0.6124,
         },
       },
       2018,
@@ -750,16 +750,16 @@ export const mongolia = countryModel({
         at: words(
           'GED_PEPR_SEX_HHT_CHL_RT, BB:7019, ',
           {
-            'women.alone': 'SEX_F, HHT_AGGREGATE_O,',
             'men.alone': 'SEX_M, HHT_AGGREGATE_O,',
-            'women.couple': 'SEX_F, HHT_AGGREGATE_C,',
-            'men.couple': 'SEX_M, HHT_AGGREGATE_C,',
-            'women.couple_children': 'SEX_F, HHT_AGGREGATE_K,',
             'men.couple_children': 'SEX_M, HHT_AGGREGATE_K,',
-            'women.parent_alone': 'SEX_F, HHT_AGGREGATE_L,',
+            'men.couple': 'SEX_M, HHT_AGGREGATE_C,',
             'men.parent_alone': 'SEX_M, HHT_AGGREGATE_L,',
-            'women.wider': 'SEX_F, HHT_AGGREGATE_E,',
             'men.wider': 'SEX_M, HHT_AGGREGATE_E,',
+            'women.alone': 'SEX_F, HHT_AGGREGATE_O,',
+            'women.couple_children': 'SEX_F, HHT_AGGREGATE_K,',
+            'women.couple': 'SEX_F, HHT_AGGREGATE_C,',
+            'women.parent_alone': 'SEX_F, HHT_AGGREGATE_L,',
+            'women.wider': 'SEX_F, HHT_AGGREGATE_E,',
           },
           ' 2018',
         ),

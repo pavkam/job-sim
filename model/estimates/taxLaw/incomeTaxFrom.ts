@@ -8,15 +8,15 @@ import * as note from '../../notes';
 import * as from from '../../sources';
 import type { ByCountry } from '../../kit/estimate';
 
-const columns = ['s1', 's2', 's3', 's4', 's5', 's6', 's7', 's8'] as const;
-const columns2 = ['s1', 's2', 's3', 's4', 's5', 's6'] as const;
-const columns3 = ['s1', 's2', 's3', 's4', 's5', 's6', 's7'] as const;
+const columns = ['s1', 's2', 's3', 's4', 's5', 's6'] as const;
+const columns2 = ['s1', 's2', 's3', 's4', 's5', 's6', 's7'] as const;
+const columns3 = ['s1', 's2', 's3', 's4', 's5', 's6', 's7', 's8'] as const;
 const columns4 = ['s1', 's2', 's3', 's4', 's5', 's6', 's7', 's8', 's9'] as const;
 const columns5 = ['s1', 's2', 's3', 's4', 's5', 's6', 's7', 's8', 's9', 's10'] as const;
 const listOecdTaxSteps = guesses(
   'ratio',
   from.oecdTaxSteps,
-  'DSD_TAX_PIT@DF_PIT_CENT and DF_PIT_SUB_NON_PROG with DF_PIT_AV, {code}, {year}, over the average wage 73520',
+  'DSD_TAX_PIT@DF_PIT_CENT and DF_PIT_SUB_NON_PROG with DF_PIT_AV, {code}, {year}, over the average wage 108674',
   { error: noneKnown, note: note.incomeTaxFrom2, method: method.taxStepsLaw },
 );
 const listOecdTaxStepsTaxStepsPaid = guesses(
@@ -27,40 +27,34 @@ const listOecdTaxStepsTaxStepsPaid = guesses(
 );
 
 export const incomeTaxFrom = {
-  USA: listOecdTaxSteps.of(
-    row(columns)([0, 0.1769, 0.3391, 0.8362, 1.5826, 2.8605, 3.5845, 8.6963]),
-    2025,
-  ),
-  AUS: listOecdTaxSteps.of({ s1: 0, s2: 0.1162, s3: 0.3628, s4: 1.191, s5: 1.6971 }, 2025, {
-    at: 'DSD_TAX_PIT@DF_PIT_CENT and DF_PIT_SUB_NON_PROG with DF_PIT_AV, AUS, 2025, over the average wage 108674',
-  }),
-  AUT: listOecdTaxStepsTaxStepsPaid.of(row(columns2)([0, 0.2111, 0.67, 1, 1.33, 15.8594]), 2025),
+  AUS: listOecdTaxSteps.of({ s1: 0, s2: 0.1162, s3: 0.3628, s4: 1.191, s5: 1.6971 }, 2025),
+  AUT: listOecdTaxStepsTaxStepsPaid.of(row(columns)([0, 0.2111, 0.67, 1, 1.33, 15.8594]), 2025),
   BEL: listOecdTaxSteps.of({ s1: 0, s2: 0.2936, s3: 0.5553, s4: 0.7555, s5: 1.093 }, 2025, {
     at: 'DSD_TAX_PIT@DF_PIT_CENT and DF_PIT_SUB_NON_PROG with DF_PIT_AV, BEL, 2025, over the average wage 62348',
   }),
   CAN: listOecdTaxStepsTaxStepsPaid.of(
-    row(columns3)([0, 0.1905, 0.67, 1, 1.33, 1.9251, 2.7426]),
+    row(columns2)([0, 0.1905, 0.67, 1, 1.33, 1.9251, 2.7426]),
     2025,
     {
       at: 'DSD_TAX_PIT@DF_PIT_CENT and DF_PIT_SUB_NON_PROG with DF_PIT_AV, CAN, 2025, over the average wage 92401',
     },
   ),
   CHE: listOecdTaxStepsTaxStepsPaid.of(
-    row(columns3)([0, 0.1509, 0.67, 1, 1.33, 1.8359, 7.8767]),
+    row(columns2)([0, 0.1509, 0.67, 1, 1.33, 1.8359, 7.8767]),
     2025,
     {
       at: 'DSD_TAX_PIT@DF_PIT_CENT and DF_PIT_SUB_NON_PROG with DF_PIT_AV, CHE, 2025, over the average wage 100715',
     },
   ),
   CHL: listOecdTaxSteps.of(
-    row(columns)([0, 0.9721, 1.9311, 3.0935, 4.2559, 5.4184, 7.162, 18.2049]),
+    row(columns3)([0, 0.9721, 1.9311, 3.0935, 4.2559, 5.4184, 7.162, 18.2049]),
     2025,
     {
       at: 'DSD_TAX_PIT@DF_PIT_CENT and DF_PIT_SUB_NON_PROG with DF_PIT_AV, CHL, 2025, over the average wage 14201852',
     },
   ),
   COL: listOecdTaxSteps.of(
-    row(columns3)([0, 1.7209, 2.684, 6.4731, 13.6882, 29.9499, 48.9428]),
+    row(columns2)([0, 1.7209, 2.684, 6.4731, 13.6882, 29.9499, 48.9428]),
     2025,
     {
       at: 'DSD_TAX_PIT@DF_PIT_CENT and DF_PIT_SUB_NON_PROG with DF_PIT_AV, COL, 2025, over the average wage 31542293',
@@ -72,14 +66,14 @@ export const incomeTaxFrom = {
   CZE: listOecdTaxSteps.of({ s1: 0, s2: 0.3516, s3: 4.1733 }, 2025, {
     at: 'DSD_TAX_PIT@DF_PIT_CENT and DF_PIT_SUB_NON_PROG with DF_PIT_AV, CZE, 2025, over the average wage 584744',
   }),
-  DEU: listOecdTaxStepsTaxStepsPaid.of(row(columns2)([0, 0.1813, 0.67, 1, 1.33, 4.1653]), 2025, {
+  DEU: listOecdTaxStepsTaxStepsPaid.of(row(columns)([0, 0.1813, 0.67, 1, 1.33, 4.1653]), 2025, {
     at: 'DSD_TAX_PIT@DF_PIT_CENT and DF_PIT_SUB_NON_PROG with DF_PIT_AV, DEU, 2025, over the average wage 66700',
   }),
   DNK: listOecdTaxStepsTaxStepsPaid.of({ s1: 0, s2: 0.0303, s3: 0.67, s4: 1, s5: 1.33 }, 2025, {
     at: 'DSD_TAX_PIT@DF_PIT_CENT and DF_PIT_SUB_NON_PROG with DF_PIT_AV, DNK, 2025, over the average wage 537071',
   }),
   ESP: listOecdTaxStepsTaxStepsPaid.of(
-    row(columns3)([0, 0.1698, 0.67, 1, 1.33, 2.0059, 9.3502]),
+    row(columns2)([0, 0.1698, 0.67, 1, 1.33, 2.0059, 9.3502]),
     2025,
     {
       at: 'DSD_TAX_PIT@DF_PIT_CENT and DF_PIT_SUB_NON_PROG with DF_PIT_AV, ESP, 2025, over the average wage 32678',
@@ -92,7 +86,7 @@ export const incomeTaxFrom = {
     at: 'DSD_TAX_PIT@DF_PIT_CENT and DF_PIT_SUB_NON_PROG with DF_PIT_AV, FIN, 2025, over the average wage 55462',
   }),
   FRA: listOecdTaxStepsTaxStepsPaid.of(
-    row(columns3)([0, 0.2524, 0.67, 1, 1.33, 1.8401, 3.9578]),
+    row(columns2)([0, 0.2524, 0.67, 1, 1.33, 1.8401, 3.9578]),
     2025,
     {
       at: 'DSD_TAX_PIT@DF_PIT_CENT and DF_PIT_SUB_NON_PROG with DF_PIT_AV, FRA, 2025, over the average wage 45964',
@@ -101,7 +95,7 @@ export const incomeTaxFrom = {
   GBR: listOecdTaxSteps.of({ s1: 0, s2: 0.2245, s3: 0.898, s4: 2.4599 }, 2025, {
     at: 'DSD_TAX_PIT@DF_PIT_CENT and DF_PIT_SUB_NON_PROG with DF_PIT_AV, GBR, 2025, over the average wage 55983',
   }),
-  GRC: listOecdTaxSteps.of(row(columns2)([0, 0.2086, 0.585, 0.9615, 1.338, 1.7144]), 2025, {
+  GRC: listOecdTaxSteps.of(row(columns)([0, 0.2086, 0.585, 0.9615, 1.338, 1.7144]), 2025, {
     at: 'DSD_TAX_PIT@DF_PIT_CENT and DF_PIT_SUB_NON_PROG with DF_PIT_AV, GRC, 2025, over the average wage 26563',
   }),
   HUN: listOecdTaxSteps.of({ s1: 0 }, 2025, {
@@ -114,7 +108,7 @@ export const incomeTaxFrom = {
     at: 'DSD_TAX_PIT@DF_PIT_CENT and DF_PIT_SUB_NON_PROG with DF_PIT_AV, ISL, 2025, over the average wage 12433527',
   }),
   ISR: listOecdTaxSteps.of(
-    row(columns)([0, 0.114, 0.5151, 0.6896, 1.038, 1.3979, 2.7853, 3.5543]),
+    row(columns3)([0, 0.114, 0.5151, 0.6896, 1.038, 1.3979, 2.7853, 3.5543]),
     2025,
     {
       at: 'DSD_TAX_PIT@DF_PIT_CENT and DF_PIT_SUB_NON_PROG with DF_PIT_AV, ISR, 2025, over the average wage 209735',
@@ -124,7 +118,7 @@ export const incomeTaxFrom = {
     at: 'DSD_TAX_PIT@DF_PIT_CENT and DF_PIT_SUB_NON_PROG with DF_PIT_AV, ITA, 2025, over the average wage 36594',
   }),
   JPN: listOecdTaxStepsTaxStepsPaid.of(
-    row(columns)([0, 0.1666, 0.67, 1, 1.33, 1.7447, 3.3228, 7.1804]),
+    row(columns3)([0, 0.1666, 0.67, 1, 1.33, 1.7447, 3.3228, 7.1804]),
     2025,
     {
       at: 'DSD_TAX_PIT@DF_PIT_CENT and DF_PIT_SUB_NON_PROG with DF_PIT_AV, JPN, 2025, over the average wage 5703038',
@@ -137,11 +131,11 @@ export const incomeTaxFrom = {
       at: 'DSD_TAX_PIT@DF_PIT_CENT and DF_PIT_SUB_NON_PROG with DF_PIT_AV, KOR, 2025, over the average wage 56749797',
     },
   ),
-  LTU: listOecdTaxStepsTaxStepsPaid.of(row(columns2)([0, 0.3148, 0.67, 1, 1.33, 4.7587]), 2025, {
+  LTU: listOecdTaxStepsTaxStepsPaid.of(row(columns)([0, 0.3148, 0.67, 1, 1.33, 4.7587]), 2025, {
     at: 'DSD_TAX_PIT@DF_PIT_CENT and DF_PIT_SUB_NON_PROG with DF_PIT_AV, LTU, 2025, over the average wage 28474',
   }),
   LUX: listOecdTaxStepsTaxStepsPaid.of(
-    row(columns3)([0, 0.2731, 0.67, 1, 1.33, 2.2761, 3.0303]),
+    row(columns2)([0, 0.2731, 0.67, 1, 1.33, 2.2761, 3.0303]),
     2025,
     {
       at: 'DSD_TAX_PIT@DF_PIT_CENT and DF_PIT_SUB_NON_PROG with DF_PIT_AV, LUX, 2025, over the average wage 77844',
@@ -162,7 +156,7 @@ export const incomeTaxFrom = {
   NLD: listOecdTaxSteps.of({ s1: 0, s2: 0.0884, s3: 0.6452, s4: 1.2012 }, 2025, {
     at: 'DSD_TAX_PIT@DF_PIT_CENT and DF_PIT_SUB_NON_PROG with DF_PIT_AV, NLD, 2025, over the average wage 69028',
   }),
-  NOR: listOecdTaxStepsTaxStepsPaid.of(row(columns2)([0, 0.2502, 0.67, 1, 1.33, 2.0099]), 2025, {
+  NOR: listOecdTaxStepsTaxStepsPaid.of(row(columns)([0, 0.2502, 0.67, 1, 1.33, 2.0099]), 2025, {
     at: 'DSD_TAX_PIT@DF_PIT_CENT and DF_PIT_SUB_NON_PROG with DF_PIT_AV, NOR, 2025, over the average wage 801695',
   }),
   NZL: listOecdTaxSteps.of({ s1: 0, s2: 0.1878, s3: 0.644, s4: 0.9401, s5: 2.1668 }, 2025, {
@@ -191,7 +185,7 @@ export const incomeTaxFrom = {
     at: 'DSD_TAX_PIT@DF_PIT_CENT and DF_PIT_SUB_NON_PROG with DF_PIT_AV, SVK, 2025, over the average wage 19590',
   }),
   SVN: listOecdTaxStepsTaxStepsPaid.of(
-    row(columns2)([0, 0.1745, 0.67, 1.33, 1.9724, 2.7634]),
+    row(columns)([0, 0.1745, 0.67, 1.33, 1.9724, 2.7634]),
     2025,
     {
       at: 'DSD_TAX_PIT@DF_PIT_CENT and DF_PIT_SUB_NON_PROG with DF_PIT_AV, SVN, 2025, over the average wage 30135',
@@ -200,7 +194,14 @@ export const incomeTaxFrom = {
   SWE: listOecdTaxStepsTaxStepsPaid.of({ s1: 0, s2: 0.0311, s3: 0.67, s4: 1, s5: 1.33 }, 2025, {
     at: 'DSD_TAX_PIT@DF_PIT_CENT and DF_PIT_SUB_NON_PROG with DF_PIT_AV, SWE, 2025, over the average wage 557053',
   }),
-  TUR: listOecdTaxSteps.of(row(columns2)([0, 0.3371, 0.5268, 0.7332, 1.7775, 5.4984]), 2025, {
+  TUR: listOecdTaxSteps.of(row(columns)([0, 0.3371, 0.5268, 0.7332, 1.7775, 5.4984]), 2025, {
     at: 'DSD_TAX_PIT@DF_PIT_CENT and DF_PIT_SUB_NON_PROG with DF_PIT_AV, TUR, 2025, over the average wage 833120',
   }),
+  USA: listOecdTaxSteps.of(
+    row(columns3)([0, 0.1769, 0.3391, 0.8362, 1.5826, 2.8605, 3.5845, 8.6963]),
+    2025,
+    {
+      at: 'DSD_TAX_PIT@DF_PIT_CENT and DF_PIT_SUB_NON_PROG with DF_PIT_AV, USA, 2025, over the average wage 73520',
+    },
+  ),
 } satisfies ByCountry;

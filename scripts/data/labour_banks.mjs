@@ -9,8 +9,9 @@
  * Writes data/{facts,checks,sources,methods}/labour_banks.csv.
  * Run: node scripts/data/labour_banks.mjs  (RESUME=1 reuses data/raw/banks/)
  */
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { mkdirSync } from 'node:fs';
 import { curl } from './lib/download.mjs';
+import { existsSync, readFileSync, save, writeFileSync } from './lib/tables.mjs';
 
 const RAW = 'data/raw/banks';
 const UA = 'Mozilla/5.0 (compatible; open-data-research/1.0)';
@@ -430,3 +431,4 @@ for (const ind of ['company_cash', 'lending_rate_companies', 'bank_loans_compani
 for (const iso3 of ['USA', 'DEU', 'GRC', 'ESP', 'IRL', 'IND', 'BRA', 'NOR', 'ROU']) {
   console.log(iso3, facts.filter((f) => f.startsWith(iso3 + ',')).map((f) => f.split(',').slice(1, 4).join(' ').replace(' ,', ' ')).join(' | '));
 }
+await save();

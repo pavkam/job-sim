@@ -28,12 +28,12 @@ export const equatorialGuinea = placeOnMap({
     }),
     deathsOfWorkingAge: estimatedBy(method.workingAgeDeathsFromAdultMortality),
     suicides: by.population.suicides.of(7.03, 2021),
-    beliefs: by.population.beliefs.of({ christian: 0.93, muslim: 0.02, other: 0.05 }, 2015, {
+    beliefs: by.population.beliefs.of({ other: 0.05, christian: 0.93, muslim: 0.02 }, 2015, {
       at: 'The World Factbook, edition of January 2026, africa/ek, People and Society: Religions',
       note: "The Factbook lists: Roman Catholic 88%, Protestant 5%, Muslim 2%, other 5% (animist, Baha'i, Jewish) (2015 est.). We add up the groups it names into seven.",
     }),
     cameFrom: by.population.cameFrom.of(
-      { FRA: 0.0238, STP: 0.0078, ESP: 0.0067, CMR: 0.0041, NGA: 0.0019, GAB: 0.0013 },
+      { CMR: 0.0041, ESP: 0.0067, FRA: 0.0238, GAB: 0.0013, NGA: 0.0019, STP: 0.0078 },
       2024,
     ),
     netMigration: by.population.netMigration.of(0.00593, 2024),
@@ -113,24 +113,24 @@ export const equatorialGuinea = placeOnMap({
   taxation: {
     brings: by.taxation.brings.oecdTaxes.of(
       {
-        income: 0.00752478,
-        social: 0,
-        profit: 0.0377013,
-        consumption: 0.00774147,
-        property: 0.0000206904,
-        trade: 0.00287027,
         other: 0.000103872,
+        consumption: 0.00774147,
+        income: 0.00752478,
+        profit: 0.0377013,
+        property: 0.0000206904,
+        social: 0,
+        trade: 0.00287027,
       },
       2025,
       {
         at: words(
           'OECD Global Revenue Statistics (DF_RSGLOBAL), sector S1311, 2024, 6.25% of GDP; this kind is ',
           {
+            other: '0.2%',
+            consumption: '13.8%',
             income: '13.4%',
             profit: '67.4%',
-            consumption: '13.8%',
             trade: '5.1%',
-            other: '0.2%',
             rest: '0.0%',
           },
           ' of the taxes, applied to tax_revenue',
@@ -170,18 +170,18 @@ export const equatorialGuinea = placeOnMap({
   abroad: {
     countryOwnsAbroad: by.abroad.countryOwnsAbroad.wbReserves.of({ reserves: 0.08124 }, 2024),
     stateDebtAbroadIn: by.abroad.stateDebtAbroadIn.of(
-      { USD: 0.6686, EUR: 0.1019, other: 0.2295 },
+      { other: 0.2295, EUR: 0.1019, USD: 0.6686 },
       2025,
     ),
-    agreements: by.abroad.agreements.wtoRta.of({ rta_1086: 2019, rta_95: 1999 }, 2026, {
+    agreements: by.abroad.agreements.wtoRta.of({ rta_95: 1999, rta_1086: 2019 }, 2026, {
       at: words(
         'Export of all agreements, sheet 1, RTA ID ',
-        { rta_1086: '1086,', rta_95: '95,' },
+        { rta_95: '95,', rta_1086: '1086,' },
         ' columns Current signatories, Type and Entry into Force',
       ),
       note: {
-        rta_1086: 'African Continental Free Trade Area (AfCFTA): free trade in goods.',
         rta_95: 'Economic and Monetary Community of Central Africa (CEMAC): a customs union.',
+        rta_1086: 'African Continental Free Trade Area (AfCFTA): free trade in goods.',
       },
     }),
   },
@@ -253,7 +253,7 @@ export const equatorialGuinea = placeOnMap({
   farms: {
     capitalPerWorker: estimatedBy(method.farmCapital),
     workers: by.farms.workers.of(
-      { employees: 0.05369, employers: 0.004684, alone: 0.9178, helping: 0.02384 },
+      { alone: 0.9178, employees: 0.05369, employers: 0.004684, helping: 0.02384 },
       2023,
       { at: 'EMP_TEMP_SEX_STE_ECO_NB, BB:16937, ECO_AGGREGATE_AGR, 2023' },
     ),
@@ -346,8 +346,8 @@ export const equatorialGuinea = placeOnMap({
     livesAs: by.households.livesAs.of(
       {
         alone: 0.1177,
-        couple: 0.07489,
         couple_children: 0.2272,
+        couple: 0.07489,
         parent_alone: 0.05301,
         wider: 0.5272,
       },
@@ -357,8 +357,8 @@ export const equatorialGuinea = placeOnMap({
           'GED_TWAP_HHT_NB, BB:16937, ',
           {
             alone: 'HHT_AGGREGATE_O,',
-            couple: 'HHT_AGGREGATE_C,',
             couple_children: 'HHT_AGGREGATE_K,',
+            couple: 'HHT_AGGREGATE_C,',
             parent_alone: 'HHT_AGGREGATE_L,',
             wider: 'HHT_AGGREGATE_E,',
           },
@@ -368,19 +368,19 @@ export const equatorialGuinea = placeOnMap({
     ),
     atWorkByHousehold: by.households.atWorkByHousehold.of(
       {
-        women: {
-          alone: 0.8896,
-          couple: 0.7843,
-          couple_children: 0.6164,
-          parent_alone: 0.7879,
-          wider: 0.631,
-        },
         men: {
           alone: 0.9043,
-          couple: 0.9308,
           couple_children: 0.8906,
+          couple: 0.9308,
           parent_alone: 0.8578,
           wider: 0.6838,
+        },
+        women: {
+          alone: 0.8896,
+          couple_children: 0.6164,
+          couple: 0.7843,
+          parent_alone: 0.7879,
+          wider: 0.631,
         },
       },
       2023,
@@ -388,16 +388,16 @@ export const equatorialGuinea = placeOnMap({
         at: words(
           'GED_PEPR_SEX_HHT_CHL_RT, BB:16937, ',
           {
-            'women.alone': 'SEX_F, HHT_AGGREGATE_O,',
             'men.alone': 'SEX_M, HHT_AGGREGATE_O,',
-            'women.couple': 'SEX_F, HHT_AGGREGATE_C,',
-            'men.couple': 'SEX_M, HHT_AGGREGATE_C,',
-            'women.couple_children': 'SEX_F, HHT_AGGREGATE_K,',
             'men.couple_children': 'SEX_M, HHT_AGGREGATE_K,',
-            'women.parent_alone': 'SEX_F, HHT_AGGREGATE_L,',
+            'men.couple': 'SEX_M, HHT_AGGREGATE_C,',
             'men.parent_alone': 'SEX_M, HHT_AGGREGATE_L,',
-            'women.wider': 'SEX_F, HHT_AGGREGATE_E,',
             'men.wider': 'SEX_M, HHT_AGGREGATE_E,',
+            'women.alone': 'SEX_F, HHT_AGGREGATE_O,',
+            'women.couple_children': 'SEX_F, HHT_AGGREGATE_K,',
+            'women.couple': 'SEX_F, HHT_AGGREGATE_C,',
+            'women.parent_alone': 'SEX_F, HHT_AGGREGATE_L,',
+            'women.wider': 'SEX_F, HHT_AGGREGATE_E,',
           },
           ' 2023',
         ),

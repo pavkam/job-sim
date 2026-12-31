@@ -3,8 +3,8 @@
 // The rates of central banks are from the BIS. See docs/research/bank_savings.md.
 // Run: node scripts/data/bank_savings.mjs. Writes data/{facts,checks,sources,methods}/economy_bank_savings.csv.
 import { execFileSync } from 'node:child_process';
-import { mkdirSync, readFileSync } from 'node:fs';
-import { readTable, writeTable } from './lib/csv.mjs';
+import { mkdirSync } from 'node:fs';
+import { readFileSync, readTable, save, writeTable } from './lib/tables.mjs';
 import { curl } from './lib/download.mjs';
 
 const RAW = 'data/raw/bank_savings';
@@ -199,3 +199,4 @@ console.log('euro area: all money, and the same from the part put away for a tim
 for (const [iso3, ...values] of tested) {
   console.log(iso3, ...values.map(show));
 }
+await save();

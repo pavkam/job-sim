@@ -31,7 +31,7 @@ export const albania = countryModel({
     deathsOfWorkingAge: estimatedBy(method.workingAgeDeathsFromAdultMortality),
     suicides: by.population.suicides.of(2.75, 2021),
     beliefs: by.population.beliefs.of(
-      { christian: 0.168, muslim: 0.567, unaffiliated: 0.025, other: 0.24 },
+      { other: 0.24, christian: 0.168, muslim: 0.567, unaffiliated: 0.025 },
       2011,
       {
         at: 'The World Factbook, edition of January 2026, europe/al, People and Society: Religions',
@@ -39,7 +39,7 @@ export const albania = countryModel({
       },
     ),
     cameFrom: by.population.cameFrom.of(
-      { GRC: 0.6073, ITA: 0.1709, USA: 0.0456, TUR: 0.0376, CAN: 0.0174, MKD: 0.0102 },
+      { CAN: 0.0174, GRC: 0.6073, ITA: 0.1709, MKD: 0.0102, TUR: 0.0376, USA: 0.0456 },
       2024,
     ),
     netMigration: by.population.netMigration.of(-0.00779, 2024),
@@ -61,9 +61,7 @@ export const albania = countryModel({
     }),
     selfEmployed: by.work.selfEmployed.of(0.54295, 2025),
     informal: estimatedBy(method.fillClusterMedian),
-    averagePay: by.work.averagePay.of(6570.816, 2022, {
-      at: 'EAR_EMTA_SEX_ECO_CUR_NB_A; ECO_SECTOR_TOTAL; CUR_TYPE_USD; survey FA:13364 (monthly average of employees times 12)',
-    }),
+    averagePay: by.work.averagePay.of(6570.816, 2022),
     readyForAi: by.work.readyForAi.of(0.527, 2023),
     groups: estimatedBy(method.groupSplitOwn),
     payOfGroups: estimatedBy(method.payByGroup),
@@ -96,7 +94,7 @@ export const albania = countryModel({
     ageWithoutCitizenship: estimatedBy(method.noncitizenAge),
     agreementsCover: by.work.agreementsCover.ilostatAgreements.of(0.511, 2018),
     workplaces: by.work.workplaces.eurostatCompanySize.of(
-      { small: 0.2068, middle: 0.275, large: 0.5182 },
+      { large: 0.5182, middle: 0.275, small: 0.2068 },
       2024,
     ),
     payWhereTheyCameFrom: estimatedBy(method.migrantsHome),
@@ -114,7 +112,7 @@ export const albania = countryModel({
       ),
       estimatedBy(method.occupationSplitOwn, method.detailPublishedNurses, method.detailSplitUs),
     ),
-    pay: estimatedBy(method.healthPayRelation, method.payByOccupationUsSpread),
+    pay: estimatedBy(method.payByOccupationUsSpread, method.healthPayRelation),
     byIsco: by.jobs.byIsco.of(
       {
         '1': 53_836,
@@ -210,12 +208,12 @@ export const albania = countryModel({
     yearsUntilRepaid: estimatedBy(method.fillMedian),
     trusted: estimatedBy(method.gapMedianPeers),
     stateOwesTo: by.state.stateOwesTo.imfMfs.of(
-      { abroad: 0.3469, central_bank: 0.04145, banks: 0.4394, funds: 0.04921, others: 0.123 },
+      { abroad: 0.3469, banks: 0.4394, central_bank: 0.04145, funds: 0.04921, others: 0.123 },
       2025,
     ),
     invests: estimatedBy(method.fillMedian),
     stateOwesIn: by.state.stateOwesIn.wbPublicDebtCurrency.of(
-      { own: 0.57015, other: 0.42985 },
+      { other: 0.42985, own: 0.57015 },
       2026,
     ),
   },
@@ -223,26 +221,26 @@ export const albania = countryModel({
   taxation: normalTaxation.adjusted({
     brings: by.taxation.brings.imfWorld.of(
       {
-        income: 0.0258468,
-        social: 0.0647993,
-        profit: 0.0239537,
-        consumption: 0.11158,
-        property: 0.00273199,
-        trade: 0.00359904,
         other: 0.0317575,
+        consumption: 0.11158,
+        income: 0.0258468,
+        profit: 0.0239537,
+        property: 0.00273199,
+        social: 0.0647993,
+        trade: 0.00359904,
       },
       2025,
       {
         at: words(
           'IMF WoRLD, sector S13, 2024: taxes G11 + social security contributions G121, 26.17% of GDP; this kind is ',
           {
-            income: '9.8%',
-            social: '24.5%',
-            profit: '9.1%',
-            consumption: '42.2%',
-            property: '1.0%',
-            trade: '1.4%',
             other: '12.0%',
+            consumption: '42.2%',
+            income: '9.8%',
+            profit: '9.1%',
+            property: '1.0%',
+            social: '24.5%',
+            trade: '1.4%',
           },
           ' of the taxes, applied to tax_revenue',
         ),
@@ -304,10 +302,7 @@ export const albania = countryModel({
   // Trade, and what is owned abroad
 
   abroad: {
-    inWhatHouseholdsBuy: by.abroad.inWhatHouseholdsBuy.figaro.of(0.4646, 2024, {
-      at: 'FIGARO naio_10_fcp_ii4, 2024, c_dest AL, column P3_S14 (households), with the imports of every industry for the content of home-made products',
-      note: 'Of what households buy, 40.8% is imported as it is or bought abroad and 5.6% is the imported part of things made at home. At basic prices, without taxes on products.',
-    }),
+    inWhatHouseholdsBuy: by.abroad.inWhatHouseholdsBuy.figaro.of(0.4646, 2024),
     fuel: by.abroad.fuel.of(-0.0257, 2024, {
       note: 'Exports of fuel 0.5% of GDP, imports 3.1%. Positive: the country loses when the price falls.',
     }),
@@ -322,31 +317,31 @@ export const albania = countryModel({
     sentHome: by.abroad.sentHome.of(0.083987, 2025),
     sentAway: by.abroad.sentAway.of(0.00744795, 2025),
     exportsBilledIn: by.abroad.exportsBilledIn.of(
-      { USD: 0.1663, EUR: 0.8297, own: 0.002791, other: 0.001281 },
+      { other: 0.001281, EUR: 0.8297, own: 0.002791, USD: 0.1663 },
       2023,
     ),
     importsBilledIn: by.abroad.importsBilledIn.of(
-      { USD: 0.235, EUR: 0.7478, own: 0.002902, other: 0.01432 },
+      { other: 0.01432, EUR: 0.7478, own: 0.002902, USD: 0.235 },
       2023,
     ),
     soldAtWorldPrice: by.abroad.soldAtWorldPrice.of(
-      { fuel: 0.0155, metals: 0.0165, food: 0.0555 },
+      { food: 0.0555, fuel: 0.0155, metals: 0.0165 },
       2024,
       {
         at: words(
           'World Bank ',
-          { fuel: 'TX.VAL.FUEL.ZS.UN', metals: 'TX.VAL.MMTL.ZS.UN', food: 'TX.VAL.FOOD.ZS.UN' },
+          { food: 'TX.VAL.FOOD.ZS.UN', fuel: 'TX.VAL.FUEL.ZS.UN', metals: 'TX.VAL.MMTL.ZS.UN' },
           ' x TX.VAL.MRCH.CD.WT / BX.GSR.GNFS.CD, mean of 2022, 2023, 2024',
         ),
       },
     ),
     boughtAtWorldPrice: by.abroad.boughtAtWorldPrice.of(
-      { fuel: 0.0539, metals: 0.0092, food: 0.1266 },
+      { food: 0.1266, fuel: 0.0539, metals: 0.0092 },
       2024,
       {
         at: words(
           'World Bank ',
-          { fuel: 'TM.VAL.FUEL.ZS.UN', metals: 'TM.VAL.MMTL.ZS.UN', food: 'TM.VAL.FOOD.ZS.UN' },
+          { food: 'TM.VAL.FOOD.ZS.UN', fuel: 'TM.VAL.FUEL.ZS.UN', metals: 'TM.VAL.MMTL.ZS.UN' },
           ' x TM.VAL.MRCH.CD.WT / BM.GSR.GNFS.CD, mean of 2022, 2023, 2024',
         ),
       },
@@ -354,11 +349,11 @@ export const albania = countryModel({
     countryOwnsAbroad: by.abroad.countryOwnsAbroad.imfIipKinds.of(
       {
         all: 0.5905,
-        direct: 0.09678,
-        shares: 0.001995,
         bonds: 0.1238,
+        direct: 0.09678,
         loans: 0.08271,
         reserves: 0.2852,
+        shares: 0.001995,
       },
       2025,
       {
@@ -366,23 +361,23 @@ export const albania = countryModel({
           'IMF IIP, ALB, A_P, ',
           {
             all: 'IIP,',
-            direct: 'D,',
-            shares: 'P_F5_MV,',
             bonds: 'P_F3_MV,',
+            direct: 'D,',
             loans: 'O,',
             reserves: 'R,',
+            shares: 'P_F5_MV,',
           },
           ' US dollars, 2025',
         ),
       },
     ),
     countryOwesAbroad: by.abroad.countryOwesAbroad.of(
-      { all: 1.002, direct: 0.6641, shares: 0.0009354, bonds: 0.0648, loans: 0.2724 },
+      { all: 1.002, bonds: 0.0648, direct: 0.6641, loans: 0.2724, shares: 0.0009354 },
       2025,
       {
         at: words(
           'IMF IIP, ALB, L_P, ',
-          { all: 'IIP,', direct: 'D,', shares: 'P_F5_MV,', bonds: 'P_F3_MV,', loans: 'O,' },
+          { all: 'IIP,', bonds: 'P_F3_MV,', direct: 'D,', loans: 'O,', shares: 'P_F5_MV,' },
           ' US dollars, 2025',
         ),
       },
@@ -390,24 +385,22 @@ export const albania = countryModel({
     earns: by.abroad.earns.of(
       {
         all: 0.01089,
-        direct: 0.002711,
-        shares: 0,
         bonds: 0.002618,
+        direct: 0.002711,
         loans: 0.0007212,
         reserves: 0.004839,
+        shares: 0,
       },
       2025,
     ),
     pays: by.abroad.pays.of(
-      { all: 0.03998, direct: 0.03247, shares: 0, bonds: 0.002294, loans: 0.005215 },
+      { all: 0.03998, bonds: 0.002294, direct: 0.03247, loans: 0.005215, shares: 0 },
       2025,
     ),
     rateOfOtherBanks: estimatedBy(method.policyRateAbroad),
-    sellsMachines: by.abroad.sellsMachines.of(0.000011, 2023, {
-      at: 'naio_10_fcp_ii4; c_orig=AL; all c_dest but its own; ind_ava=J62_63+C26+C28; all ind_use; 2023',
-    }),
+    sellsMachines: by.abroad.sellsMachines.of(0.000011, 2023),
     countryDebtAbroadIn: by.abroad.countryDebtAbroadIn.of(
-      { own: 0.02268, USD: 0.08294, EUR: 0.7421, other: 0.1523 },
+      { other: 0.1523, EUR: 0.7421, own: 0.02268, USD: 0.08294 },
       2025,
       {
         note: words(
@@ -417,37 +410,31 @@ export const albania = countryModel({
       },
     ),
     stateDebtAbroadIn: by.abroad.stateDebtAbroadIn.of(
-      { USD: 0.3442, EUR: 0.6175, other: 0.03824 },
+      { other: 0.03824, EUR: 0.6175, USD: 0.3442 },
       2025,
     ),
     countryOwnsAbroadIn: estimatedBy(method.currencySharesFilled),
     countryOwesAbroadIn: by.abroad.countryOwesAbroadIn.of(
-      { own: 0.6088, USD: 0.03382, EUR: 0.2931, other: 0.06426 },
+      { other: 0.06426, EUR: 0.2931, own: 0.6088, USD: 0.03382 },
       2025,
-      {
-        note: words(
-          'Shares and stakes 60%: its own money, in which they are priced; bonds and loans 40%: the IMF by currency, ',
-          { own: '2026-Q2. This is its own money', rest: '2026-Q2' },
-        ),
-      },
     ),
     agreements: by.abroad.agreements.wtoRta.of(
-      { rta_1118: 2021, rta_12: 2006, rta_4: 2007, rta_560: 2008, rta_600: 2010 },
+      { rta_4: 2007, rta_12: 2006, rta_560: 2008, rta_600: 2010, rta_1118: 2021 },
       2026,
       {
         at: words(
           'Export of all agreements, sheet 1, RTA ID ',
-          { rta_1118: '1118,', rta_12: '12,', rta_4: '4,', rta_560: '560,', rta_600: '600,' },
+          { rta_4: '4,', rta_12: '12,', rta_560: '560,', rta_600: '600,', rta_1118: '1118,' },
           ' columns Current signatories, Type and Entry into Force',
         ),
         note: words(
           '',
           {
-            rta_1118: 'United Kingdom - Albania:',
-            rta_12: 'EU - Albania:',
             rta_4: 'Central European Free Trade Agreement (CEFTA) 2006:',
+            rta_12: 'EU - Albania:',
             rta_560: 'Türkiye - Albania:',
             rta_600: 'EFTA - Albania:',
+            rta_1118: 'United Kingdom - Albania:',
           },
           ' free trade in goods.',
         ),
@@ -464,7 +451,10 @@ export const albania = countryModel({
       note: 'All partners each below 0.1% of the GDP of ALB, 6 of them, added up.',
     }),
     ownsCompaniesIn: joined(
-      by.links.ownsCompaniesIn.imfDip.of(
+      by.links.ownsCompaniesIn.imfDip.of({ other: 1_100_000_000 }, 2025, {
+        note: 'All pairs come to 2.2 billion dollars, and the total of direct investment abroad in the record by kind to 3 billion dollars (2025), a difference of -0.7 billion dollars. Two things make that total larger: it leaves in the loans that companies abroad gave to their owners here, which this table takes off, and some countries value companies there at market prices and here by the books, as the USA does.',
+      }),
+      by.links.ownsCompaniesIn.imfDipMeasured.of(
         {
           AUT: 43_880_000,
           DEU: 71_120_000,
@@ -477,9 +467,6 @@ export const albania = countryModel({
         2025,
         { at: 'IMF DIP, ALB, reported, OTWD_D_NETAL_FALL_ALL, counterpart {cell}, 2025', note: '' },
       ),
-      by.links.ownsCompaniesIn.imfDipCompaniesOther.of({ other: 1_100_000_000 }, 2025, {
-        note: 'All pairs come to 2.2 billion dollars, and the total of direct investment abroad in the record by kind to 3 billion dollars (2025), a difference of -0.7 billion dollars. Two things make that total larger: it leaves in the loans that companies abroad gave to their owners here, which this table takes off, and some countries value companies there at market prices and here by the books, as the USA does.',
-      }),
     ),
   },
 
@@ -538,7 +525,7 @@ export const albania = countryModel({
     soldToHouseholds: table.industries.soldToHouseholds.ALB,
     soldToTheState: table.industries.soldToTheState.ALB,
     soldAsInvestment: table.industries.soldAsInvestment.ALB,
-    soldAbroad: estimatedBy(method.miningExportShareFill, method.fillMedian),
+    soldAbroad: estimatedBy(method.fillMedian, method.miningExportShareFill),
     groups: estimatedBy(method.groupBySector),
     buildsFor: withRest(
       by.industries.buildsFor.of({ business: 0.344, state: 0.237 }, 2023),
@@ -559,10 +546,7 @@ export const albania = countryModel({
       note: 'All income above pay, as the engine counts profits, includes the self-employed and owner-occupied homes. Over the operating surplus of corporations alone (Eurostat nasa_10_nf_tr B2A3G S11+S12, 0.2575 of GDP) it would be 0.1434.',
     }),
     profitsFromAbroad: by.companies.profitsFromAbroad.of(0.0024, 2023),
-    machinesFromAbroad: by.companies.machinesFromAbroad.of(0.6105, 2023, {
-      at: 'naio_10_fcp_ii4; c_dest=AL; ind_ava=J62_63+C26+C28; all ind_use; 2023',
-      note: 'Imported over all use of software and computer services, computers and electronics, and machinery (J62_63 0.24, C26 0.96, C28 0.95)',
-    }),
+    machinesFromAbroad: by.companies.machinesFromAbroad.of(0.6105, 2023),
     pricePerProfit: estimatedBy(method.fillMedian),
     safeReturn: estimatedBy(method.safeReturn),
     ownersAskForRisk: by.companies.ownersAskForRisk.of(0.0889, 2026),
@@ -579,7 +563,7 @@ export const albania = countryModel({
   farms: {
     capitalPerWorker: estimatedBy(method.farmCapital),
     workers: by.farms.workers.of(
-      { employees: 0.01428, employers: 0.007914, alone: 0.412, helping: 0.5658 },
+      { alone: 0.412, employees: 0.01428, employers: 0.007914, helping: 0.5658 },
       2024,
       { at: 'EMP_TEMP_SEX_STE_ECO_NB, BA:480, ECO_AGGREGATE_AGR, 2024' },
     ),
@@ -666,8 +650,8 @@ export const albania = countryModel({
     livesAs: by.households.livesAs.of(
       {
         alone: 0.02282,
-        couple: 0.07489,
         couple_children: 0.4527,
+        couple: 0.07489,
         parent_alone: 0.02988,
         wider: 0.4197,
       },
@@ -677,8 +661,8 @@ export const albania = countryModel({
           'GED_TWAP_HHT_NB, BA:480, ',
           {
             alone: 'HHT_AGGREGATE_O,',
-            couple: 'HHT_AGGREGATE_C,',
             couple_children: 'HHT_AGGREGATE_K,',
+            couple: 'HHT_AGGREGATE_C,',
             parent_alone: 'HHT_AGGREGATE_L,',
             wider: 'HHT_AGGREGATE_E,',
           },
@@ -688,19 +672,19 @@ export const albania = countryModel({
     ),
     atWorkByHousehold: by.households.atWorkByHousehold.of(
       {
-        women: {
-          alone: 0.8381,
-          couple: 0.803,
-          couple_children: 0.7635,
-          parent_alone: 0.7527,
-          wider: 0.7136,
-        },
         men: {
           alone: 0.741,
-          couple: 0.9027,
           couple_children: 0.9016,
+          couple: 0.9027,
           parent_alone: 0.872,
           wider: 0.8875,
+        },
+        women: {
+          alone: 0.8381,
+          couple_children: 0.7635,
+          couple: 0.803,
+          parent_alone: 0.7527,
+          wider: 0.7136,
         },
       },
       2024,
@@ -708,16 +692,16 @@ export const albania = countryModel({
         at: words(
           'GED_PEPR_SEX_HHT_CHL_RT, BA:480, ',
           {
-            'women.alone': 'SEX_F, HHT_AGGREGATE_O,',
             'men.alone': 'SEX_M, HHT_AGGREGATE_O,',
-            'women.couple': 'SEX_F, HHT_AGGREGATE_C,',
-            'men.couple': 'SEX_M, HHT_AGGREGATE_C,',
-            'women.couple_children': 'SEX_F, HHT_AGGREGATE_K,',
             'men.couple_children': 'SEX_M, HHT_AGGREGATE_K,',
-            'women.parent_alone': 'SEX_F, HHT_AGGREGATE_L,',
+            'men.couple': 'SEX_M, HHT_AGGREGATE_C,',
             'men.parent_alone': 'SEX_M, HHT_AGGREGATE_L,',
-            'women.wider': 'SEX_F, HHT_AGGREGATE_E,',
             'men.wider': 'SEX_M, HHT_AGGREGATE_E,',
+            'women.alone': 'SEX_F, HHT_AGGREGATE_O,',
+            'women.couple_children': 'SEX_F, HHT_AGGREGATE_K,',
+            'women.couple': 'SEX_F, HHT_AGGREGATE_C,',
+            'women.parent_alone': 'SEX_F, HHT_AGGREGATE_L,',
+            'women.wider': 'SEX_F, HHT_AGGREGATE_E,',
           },
           ' 2024',
         ),

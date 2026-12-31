@@ -32,7 +32,7 @@ export const vanuatu = countryModel({
     deathsOfWorkingAge: estimatedBy(method.workingAgeDeathsFromAdultMortality),
     suicides: by.population.suicides.of(15.73, 2021),
     beliefs: by.population.beliefs.of(
-      { christian: 0.561, unaffiliated: 0.014, other: 0.152 },
+      { other: 0.152, christian: 0.561, unaffiliated: 0.014 },
       2020,
       {
         at: 'The World Factbook, edition of January 2026, australia-oceania/nh, People and Society: Religions',
@@ -42,13 +42,13 @@ export const vanuatu = countryModel({
     cameFrom: by.population.cameFrom.of(
       {
         AUS: 0.2042,
-        FRA: 0.1704,
-        NZL: 0.0998,
-        NCL: 0.0805,
         FJI: 0.0721,
-        SLB: 0.0374,
+        FRA: 0.1704,
         GBR: 0.0353,
+        NCL: 0.0805,
+        NZL: 0.0998,
         PNG: 0.0208,
+        SLB: 0.0374,
         TON: 0.0094,
       },
       2024,
@@ -110,7 +110,7 @@ export const vanuatu = countryModel({
     ageWithoutCitizenship: estimatedBy(method.noncitizenAge),
     lowestPay: estimatedBy(method.minimumToMiddle),
     workplaces: by.work.workplaces.iloWorkplaceSize.of(
-      { small: 0.7792, middle: 0.1609, large: 0.05994 },
+      { large: 0.05994, middle: 0.1609, small: 0.7792 },
       2025,
       {
         at: 'EMP_TEMP_SEX_ECO_EST_NB, BA:16938, making, building, mines and power, and market services, 2025',
@@ -131,7 +131,7 @@ export const vanuatu = countryModel({
       ),
       estimatedBy(method.occupationSplitOwn, method.detailPublishedNurses, method.detailSplitUs),
     ),
-    pay: estimatedBy(method.healthPayRelation, method.payByOccupationUsSpread),
+    pay: estimatedBy(method.payByOccupationUsSpread, method.healthPayRelation),
     byIsco: by.jobs.byIsco.of(
       {
         '1': 3174,
@@ -226,13 +226,13 @@ export const vanuatu = countryModel({
   taxation: normalTaxation.adjusted({
     brings: by.taxation.brings.oecdTaxes.of(
       {
-        income: 0,
-        social: 0,
-        profit: 0,
-        consumption: 0.148274,
-        property: 0.00557803,
-        trade: 0.0314347,
         other: 0,
+        consumption: 0.148274,
+        income: 0,
+        profit: 0,
+        property: 0.00557803,
+        social: 0,
+        trade: 0.0314347,
       },
       2025,
       {
@@ -302,61 +302,61 @@ export const vanuatu = countryModel({
     exportsBilledIn: estimatedBy(method.billedFill),
     importsBilledIn: estimatedBy(method.billedFill),
     soldAtWorldPrice: by.abroad.soldAtWorldPrice.of(
-      { fuel: 0.0027, metals: 0.0015, food: 0.1425 },
+      { food: 0.1425, fuel: 0.0027, metals: 0.0015 },
       2011,
       {
         at: words(
           'World Bank ',
-          { fuel: 'TX.VAL.FUEL.ZS.UN', metals: 'TX.VAL.MMTL.ZS.UN', food: 'TX.VAL.FOOD.ZS.UN' },
+          { food: 'TX.VAL.FOOD.ZS.UN', fuel: 'TX.VAL.FUEL.ZS.UN', metals: 'TX.VAL.MMTL.ZS.UN' },
           ' x TX.VAL.MRCH.CD.WT / BX.GSR.GNFS.CD, mean of 2009, 2010, 2011',
         ),
         note: 'Old: the country has not reported its trade since 2011.',
       },
     ),
     boughtAtWorldPrice: by.abroad.boughtAtWorldPrice.of(
-      { fuel: 0.1229, metals: 0.005, food: 0.1892 },
+      { food: 0.1892, fuel: 0.1229, metals: 0.005 },
       2011,
       {
         at: words(
           'World Bank ',
-          { fuel: 'TM.VAL.FUEL.ZS.UN', metals: 'TM.VAL.MMTL.ZS.UN', food: 'TM.VAL.FOOD.ZS.UN' },
+          { food: 'TM.VAL.FOOD.ZS.UN', fuel: 'TM.VAL.FUEL.ZS.UN', metals: 'TM.VAL.MMTL.ZS.UN' },
           ' x TM.VAL.MRCH.CD.WT / BM.GSR.GNFS.CD, mean of 2009, 2010, 2011',
         ),
         note: 'Old: the country has not reported its trade since 2011.',
       },
     ),
     countryOwnsAbroad: by.abroad.countryOwnsAbroad.imfIipKinds.of(
-      { all: 1.079, direct: 0.02624, bonds: 0.05336, loans: 0.4361, reserves: 0.5632 },
+      { all: 1.079, bonds: 0.05336, direct: 0.02624, loans: 0.4361, reserves: 0.5632 },
       2022,
       {
         at: words(
           'IMF IIP, VUT, A_P, ',
-          { all: 'IIP,', direct: 'D,', bonds: 'P_F3_MV,', loans: 'O,', reserves: 'R,' },
+          { all: 'IIP,', bonds: 'P_F3_MV,', direct: 'D,', loans: 'O,', reserves: 'R,' },
           ' US dollars, 2022',
         ),
       },
     ),
     countryOwesAbroad: by.abroad.countryOwesAbroad.of(
-      { all: 1.26, direct: 0.6851, bonds: 0, loans: 0.5754 },
+      { all: 1.26, bonds: 0, direct: 0.6851, loans: 0.5754 },
       2022,
       {
         at: words(
           'IMF IIP, VUT, L_P, ',
-          { all: 'IIP,', direct: 'D,', bonds: 'P_F3_MV,', loans: 'O,' },
+          { all: 'IIP,', bonds: 'P_F3_MV,', direct: 'D,', loans: 'O,' },
           ' US dollars, 2022',
         ),
       },
     ),
     earns: by.abroad.earns.of(
-      { all: 0.01653, direct: 0.0008155, bonds: 0, loans: 0.002258, reserves: 0.01346 },
+      { all: 0.01653, bonds: 0, direct: 0.0008155, loans: 0.002258, reserves: 0.01346 },
       2022,
       {
         at: words(
           'IMF BOP, VUT, CD_T, ',
           {
             all: '_T_F_D4P,',
-            direct: 'D_F_D4P,',
             bonds: 'P_F3_D41,',
+            direct: 'D_F_D4P,',
             loans: 'O_F_D4P,',
             reserves: 'R_F_D4P,',
           },
@@ -373,7 +373,7 @@ export const vanuatu = countryModel({
     }),
     rateOfOtherBanks: estimatedBy(method.policyRateAbroad),
     stateDebtAbroadIn: by.abroad.stateDebtAbroadIn.of(
-      { USD: 0.6035, EUR: 0, other: 0.3965 },
+      { other: 0.3965, EUR: 0, USD: 0.6035 },
       2025,
       {
         note: words(
@@ -389,19 +389,19 @@ export const vanuatu = countryModel({
     countryOwnsAbroadIn: estimatedBy(method.currencySharesFilled),
     countryOwesAbroadIn: estimatedBy(method.currencySharesFilled),
     agreements: by.abroad.agreements.wtoRta.of(
-      { rta_582: 2005, rta_683: 2022, rta_98: 1994 },
+      { rta_98: 1994, rta_582: 2005, rta_683: 2022 },
       2026,
       {
         at: words(
           'Export of all agreements, sheet 1, RTA ID ',
-          { rta_582: '582,', rta_683: '683,', rta_98: '98,' },
+          { rta_98: '98,', rta_582: '582,', rta_683: '683,' },
           ' columns Current signatories, Type and Entry into Force',
         ),
         note: {
+          rta_98: 'Melanesian Spearhead Group (MSG): lower customs on some goods.',
           rta_582: 'Pacific Island Countries Trade Agreement (PICTA): free trade in goods.',
           rta_683:
             'Pacific Agreement on Closer Economic Relations Plus (PACER Plus): free trade in goods.',
-          rta_98: 'Melanesian Spearhead Group (MSG): lower customs on some goods.',
         },
       },
     ),
@@ -410,21 +410,25 @@ export const vanuatu = countryModel({
   links: {
     sellsTo: by.links.sellsTo.of(
       {
-        FJI: 0.0094936,
-        NCL: 0.0060177,
-        CHN: 0.0042823,
-        MYS: 0.0041059,
-        USA: 0.0041059,
-        PNG: 0.00091243,
-        NZL: 0.00045621,
-        SLB: 0.00027155,
-        SGP: 0.00018466,
         AUS: 0.0000047678,
+        CHN: 0.0042823,
+        FJI: 0.0094936,
+        MYS: 0.0041059,
+        NCL: 0.0060177,
+        NZL: 0.00045621,
+        PNG: 0.00091243,
+        SGP: 0.00018466,
+        SLB: 0.00027155,
+        USA: 0.0041059,
       },
       2025,
     ),
     ownsCompaniesIn: joined(
-      by.links.ownsCompaniesIn.imfDip.of(
+      by.links.ownsCompaniesIn.imfDip.of({ other: 348_100 }, 2025, {
+        at: 'IMF DIP, reported by partners, INWD_D_NETLA_FALL_ALL, counterpart VUT, sum of 59 small pairs',
+        note: 'All pairs come to 0.4 billion dollars, and the total of direct investment abroad in the record by kind to 0 billion dollars (2022), a difference of 0.3 billion dollars. Two things make that total larger: it leaves in the loans that companies abroad gave to their owners here, which this table takes off, and some countries value companies there at market prices and here by the books, as the USA does.',
+      }),
+      by.links.ownsCompaniesIn.imfDipMeasured.of(
         {
           CHN: 20_410_000,
           KOR: 2_421_000,
@@ -447,15 +451,11 @@ export const vanuatu = countryModel({
           }),
         },
       ),
-      by.links.ownsCompaniesIn.imfDip.of({ GBR: 2_509_000, NOR: -1586000 }, 2024, {
+      by.links.ownsCompaniesIn.imfDipMeasured.of({ GBR: 2_509_000, NOR: -1586000 }, 2024, {
         note: words('VUT does not report, so this is what ', {
           GBR: 'GBR reports.',
           NOR: 'NOR reports. Below zero: the companies there lent more to their owners than the stake is worth.',
         }),
-      }),
-      by.links.ownsCompaniesIn.imfDipCompaniesOther.of({ other: 348_100 }, 2025, {
-        at: 'IMF DIP, reported by partners, INWD_D_NETLA_FALL_ALL, counterpart VUT, sum of 59 small pairs',
-        note: 'All pairs come to 0.4 billion dollars, and the total of direct investment abroad in the record by kind to 0 billion dollars (2022), a difference of 0.3 billion dollars. Two things make that total larger: it leaves in the loans that companies abroad gave to their owners here, which this table takes off, and some countries value companies there at market prices and here by the books, as the USA does.',
       }),
     ),
   },
@@ -547,7 +547,7 @@ export const vanuatu = countryModel({
   farms: {
     capitalPerWorker: estimatedBy(method.farmCapital),
     workers: by.farms.workers.of(
-      { employees: 0.1061, employers: 0.02227, alone: 0.8648, helping: 0.006804 },
+      { alone: 0.8648, employees: 0.1061, employers: 0.02227, helping: 0.006804 },
       2019,
       {
         at: 'EMP_TEMP_SEX_STE_ECO_NB, BB:15632, ECO_AGGREGATE_AGR, 2019',
@@ -654,8 +654,8 @@ export const vanuatu = countryModel({
     livesAs: by.households.livesAs.of(
       {
         alone: 0.01866,
-        couple: 0.05424,
         couple_children: 0.484,
+        couple: 0.05424,
         parent_alone: 0.03303,
         wider: 0.4101,
       },
@@ -665,8 +665,8 @@ export const vanuatu = countryModel({
           'GED_TWAP_HHT_NB, BA:16938, ',
           {
             alone: 'HHT_AGGREGATE_O,',
-            couple: 'HHT_AGGREGATE_C,',
             couple_children: 'HHT_AGGREGATE_K,',
+            couple: 'HHT_AGGREGATE_C,',
             parent_alone: 'HHT_AGGREGATE_L,',
             wider: 'HHT_AGGREGATE_E,',
           },
@@ -676,19 +676,19 @@ export const vanuatu = countryModel({
     ),
     atWorkByHousehold: by.households.atWorkByHousehold.of(
       {
-        women: {
-          alone: 0.9573,
-          couple: 0.8068,
-          couple_children: 0.7704,
-          parent_alone: 0.8294,
-          wider: 0.7248,
-        },
         men: {
           alone: 0.9221,
-          couple: 0.8561,
           couple_children: 0.8731,
+          couple: 0.8561,
           parent_alone: 0.9067,
           wider: 0.7813,
+        },
+        women: {
+          alone: 0.9573,
+          couple_children: 0.7704,
+          couple: 0.8068,
+          parent_alone: 0.8294,
+          wider: 0.7248,
         },
       },
       2025,
@@ -696,16 +696,16 @@ export const vanuatu = countryModel({
         at: words(
           'GED_PEPR_SEX_HHT_CHL_RT, BA:16938, ',
           {
-            'women.alone': 'SEX_F, HHT_AGGREGATE_O,',
             'men.alone': 'SEX_M, HHT_AGGREGATE_O,',
-            'women.couple': 'SEX_F, HHT_AGGREGATE_C,',
-            'men.couple': 'SEX_M, HHT_AGGREGATE_C,',
-            'women.couple_children': 'SEX_F, HHT_AGGREGATE_K,',
             'men.couple_children': 'SEX_M, HHT_AGGREGATE_K,',
-            'women.parent_alone': 'SEX_F, HHT_AGGREGATE_L,',
+            'men.couple': 'SEX_M, HHT_AGGREGATE_C,',
             'men.parent_alone': 'SEX_M, HHT_AGGREGATE_L,',
-            'women.wider': 'SEX_F, HHT_AGGREGATE_E,',
             'men.wider': 'SEX_M, HHT_AGGREGATE_E,',
+            'women.alone': 'SEX_F, HHT_AGGREGATE_O,',
+            'women.couple_children': 'SEX_F, HHT_AGGREGATE_K,',
+            'women.couple': 'SEX_F, HHT_AGGREGATE_C,',
+            'women.parent_alone': 'SEX_F, HHT_AGGREGATE_L,',
+            'women.wider': 'SEX_F, HHT_AGGREGATE_E,',
           },
           ' 2025',
         ),

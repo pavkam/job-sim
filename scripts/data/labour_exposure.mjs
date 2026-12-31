@@ -1,8 +1,8 @@
 // Exposure of each occupation to generative AI: mean of the ILO task-level scores (Working Paper 140, 2025), by ISCO-08 4-digit occupation,
 // averaged over the 4-digit occupations inside each of our occupations. Writes data/facts/labour_exposure.csv and a re-read check against Table A1.
 // Needs data/raw/ilo_genai_scores_output_data.json (https://pgmyrek.github.io/2025_GenAI_scores_ISCO08/output_data.json) and, for the re-read, data/raw/ilo_wp140.txt (pdftotext of WP140_web.pdf).
-import { readFileSync, writeFileSync, existsSync } from 'node:fs';
-import { readTable, quote } from './lib/csv.mjs';
+import { quote } from './lib/csv.mjs';
+import { existsSync, readFileSync, readTable, save, writeFileSync } from './lib/tables.mjs';
 
 const tree = JSON.parse(readFileSync('data/raw/ilo_genai_scores_output_data.json', 'utf8'));
 const occ4 = [];
@@ -48,3 +48,4 @@ const acc = new Map(); let tot = 0; let totS = 0;
 for (const r of w) { const s = scoreOf.get(r.category); if (s === undefined) { continue; } const g = grp.get(r.category); const a = acc.get(g) ?? { w: 0, s: 0 }; a.w += +r.value; a.s += +r.value * s; acc.set(g, a); tot += +r.value; totS += +r.value * s; }
 const avg = totS / tot;
 console.warn('world mean', avg.toFixed(3), [...acc].map(([g, a]) => g + ' ' + (a.s / a.w).toFixed(3) + ' (ratio ' + (a.s / a.w / avg).toFixed(2) + ')').join('; '));
+await save();

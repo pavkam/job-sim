@@ -3,8 +3,8 @@
 // Eurostat's FIGARO industry-by-industry table (naio_10_fcp_ii4) with our own mapping, and compared with the records. Kinds of business that
 // share a FIGARO code (hotels and restaurants in I, law and consulting in M69_70) are left out, since their split is a method, not a reading.
 // Usage: node scripts/data/economy_review_figaro.mjs <folder with the FIGARO downloads XX_2024.json>. Writes data/checks/economy_review_figaro.csv.
-import { readFileSync, writeFileSync } from 'node:fs';
 import { parseLine, quote } from './lib/csv.mjs';
+import { readFileSync, save, writeFileSync } from './lib/tables.mjs';
 
 const WHO = 'researcher-2';
 const READ = '2026-12-29';
@@ -65,3 +65,4 @@ for (const [iso, geo] of Object.entries(ISO2)) {
 }
 writeFileSync('data/checks/economy_review_figaro.csv', 'iso3,indicator,category,check,second_source_id,second_value,difference_pct,result,checked_by,checked_on,note\n' + out.map((r) => r.map(quote).join(',')).join('\n') + '\n');
 console.log(JSON.stringify(tally));
+await save();

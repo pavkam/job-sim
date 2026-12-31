@@ -29,15 +29,6 @@ const shared = listOurFill.of(0.641, 2024, {
 });
 
 export const miningIsTheStates = {
-  USA: estimated(
-    share(0.098),
-    method.miningStateShare,
-    from.usaMiningRevenue.at(
-      'Federal lands and waters 14.61 billion dollars (fiscal year 2025) and severance taxes of the states 21.9 billion (table 1, T53, 2024), over GDP; mining 1.3% of GDP',
-      2024,
-      'Company taxes of mining are not in it, so it is too low.',
-    ),
-  ),
   AFG: listEitiSummary.of(0.174, 2019),
   AGO: listEitiSummary.of(0.556, 2022, {
     at: 'Summary data, government revenues from oil, gas and mining over GDP / mining over GDP: 2022 14.2%/21.8%, 2021 11.6%/25.1%',
@@ -373,6 +364,15 @@ export const miningIsTheStates = {
     at: 'Summary data, government revenues from oil, gas and mining over GDP / mining over GDP: 2021 3.8%/6.4%, 2020 4.2%/4.6%, 2019 3.9%/5.6%, 2018 5.0%/6.0%, 2017 4.7%/5.9%',
   }),
   URY: listOurFill.of(0.225, 2024),
+  USA: estimated(
+    share(0.098),
+    method.miningStateShare,
+    from.usaMiningRevenue.at(
+      'Federal lands and waters 14.61 billion dollars (fiscal year 2025) and severance taxes of the states 21.9 billion (table 1, T53, 2024), over GDP; mining 1.3% of GDP',
+      2024,
+      'Company taxes of mining are not in it, so it is too low.',
+    ),
+  ),
   UZB: shared,
   VCT: listOurFill.of(0.225, 2024),
   VEN: shared,

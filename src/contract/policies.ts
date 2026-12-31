@@ -21,7 +21,7 @@ export interface PolicyInfo {
    * months, so take the sentence of the way it went. Where there is none, say nothing.
    */
   readonly why: Readonly<Partial<Record<MetricId | NodeId | 'fifths', Why>>>;
-  /** Records in data/effects that set what it does. */
+  /** Records in model/effects that set what it does. */
   readonly effects: readonly string[];
 }
 

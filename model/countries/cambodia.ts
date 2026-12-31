@@ -33,7 +33,7 @@ export const cambodia = countryModel({
     deathsOfWorkingAge: estimatedBy(method.workingAgeDeathsFromAdultMortality),
     suicides: by.population.suicides.of(4.5, 2021),
     beliefs: by.population.beliefs.of(
-      { christian: 0.003, muslim: 0.02, buddhist: 0.971, other: 0.005 },
+      { other: 0.005, buddhist: 0.971, christian: 0.003, muslim: 0.02 },
       2019,
       {
         at: 'The World Factbook, edition of January 2026, east-n-southeast-asia/cb, People and Society: Religions',
@@ -103,7 +103,7 @@ export const cambodia = countryModel({
       at: 'ILR_CBCT_NOC_RT_A (XX:16047), 2020',
     }),
     workplaces: by.work.workplaces.iloWorkplaceSize.of(
-      { small: 0.6148, middle: 0.1857, large: 0.1995 },
+      { large: 0.1995, middle: 0.1857, small: 0.6148 },
       2025,
       {
         at: 'EMP_TEMP_SEX_ECO_EST_NB, BA:1321, making, building, mines and power, and market services, 2025',
@@ -124,7 +124,7 @@ export const cambodia = countryModel({
       ),
       estimatedBy(method.occupationSplitOwn, method.detailPublishedNurses, method.detailSplitUs),
     ),
-    pay: estimatedBy(method.healthPayRelation, method.payByOccupationUsSpread),
+    pay: estimatedBy(method.payByOccupationUsSpread, method.healthPayRelation),
     byIsco: by.jobs.byIsco.of(
       {
         '1': 149_438,
@@ -230,26 +230,26 @@ export const cambodia = countryModel({
   taxation: normalTaxation.adjusted({
     brings: by.taxation.brings.oecdTaxes.of(
       {
-        income: 0.00949828,
-        social: 0,
-        profit: 0.0315259,
-        consumption: 0.0646337,
-        property: 0.0041104,
-        trade: 0.0141759,
         other: 0.000142719,
+        consumption: 0.0646337,
+        income: 0.00949828,
+        profit: 0.0315259,
+        property: 0.0041104,
+        social: 0,
+        trade: 0.0141759,
       },
       2025,
       {
         at: words(
           'OECD Global Revenue Statistics (DF_RSGLOBAL), sector S13, 2024, 12.53% of GDP; this kind is ',
           {
-            income: '7.7%',
-            social: '0.0%',
-            profit: '25.4%',
-            consumption: '52.1%',
-            property: '3.3%',
-            trade: '11.4%',
             other: '0.1%',
+            consumption: '52.1%',
+            income: '7.7%',
+            profit: '25.4%',
+            property: '3.3%',
+            social: '0.0%',
+            trade: '11.4%',
           },
           ' of the taxes, applied to tax_revenue',
         ),
@@ -311,32 +311,32 @@ export const cambodia = countryModel({
     sentHome: by.abroad.sentHome.of(0.0428773, 2025),
     sentAway: by.abroad.sentAway.of(0.00674188, 2025),
     exportsBilledIn: by.abroad.exportsBilledIn.of(
-      { USD: 0.9871, EUR: 0.001519, own: 0, other: 0.01137 },
+      { other: 0.01137, EUR: 0.001519, own: 0, USD: 0.9871 },
       2023,
       { note: note.exportsBilledIn5 },
     ),
     importsBilledIn: by.abroad.importsBilledIn.of(
-      { USD: 0.8862, EUR: 0.01811, own: 0, other: 0.09571 },
+      { other: 0.09571, EUR: 0.01811, own: 0, USD: 0.8862 },
       2023,
       { note: 'Trade in goods. The Chinese yuan has 2%, inside other.' },
     ),
     soldAtWorldPrice: by.abroad.soldAtWorldPrice.of(
-      { fuel: 0, metals: 0.0188, food: 0.1011 },
+      { food: 0.1011, fuel: 0, metals: 0.0188 },
       2025,
     ),
     boughtAtWorldPrice: by.abroad.boughtAtWorldPrice.of(
-      { fuel: 0.1048, metals: 0.0261, food: 0.0633 },
+      { food: 0.0633, fuel: 0.1048, metals: 0.0261 },
       2025,
     ),
     countryOwnsAbroad: by.abroad.countryOwnsAbroad.imfIipKinds.of(
       {
         all: 0.8895,
-        direct: 0.03524,
-        shares: 0.02441,
         bonds: 0.01242,
+        derivatives: 0,
+        direct: 0.03524,
         loans: 0.274,
         reserves: 0.5434,
-        derivatives: 0,
+        shares: 0.02441,
       },
       2025,
     ),
@@ -354,25 +354,25 @@ export const cambodia = countryModel({
     earns: by.abroad.earns.of(
       {
         all: 0.01184,
-        direct: 0.002074,
-        shares: 0.000001472,
         bonds: 0,
+        direct: 0.002074,
         loans: 0.000101,
         reserves: 0.009664,
+        shares: 0.000001472,
       },
       2025,
     ),
-    pays: by.abroad.pays.of({ all: 0.02792, direct: 0.02497, shares: 0, loans: 0.002953 }, 2025, {
+    pays: by.abroad.pays.of({ all: 0.02792, direct: 0.02497, loans: 0.002953, shares: 0 }, 2025, {
       at: words(
         'IMF BOP, KHM, DB_T, ',
-        { all: '_T_F_D4P,', direct: 'D_F_D4P,', shares: 'P_F5_D4S,', loans: 'O_F_D4P,' },
+        { all: '_T_F_D4P,', direct: 'D_F_D4P,', loans: 'O_F_D4P,', shares: 'P_F5_D4S,' },
         ' US dollars, 2025',
       ),
     }),
     rateOfOtherBanks: estimatedBy(method.policyRateAbroad),
     sellsMachines: estimatedBy(method.machineExportSplit),
     stateDebtAbroadIn: by.abroad.stateDebtAbroadIn.of(
-      { USD: 0.6419, EUR: 0.06813, other: 0.29 },
+      { other: 0.29, EUR: 0.06813, USD: 0.6419 },
       2025,
       {
         note: words(
@@ -389,45 +389,45 @@ export const cambodia = countryModel({
     countryOwesAbroadIn: estimatedBy(method.currencySharesFilled),
     agreements: by.abroad.agreements.wtoRta.of(
       {
-        rta_1092: 2022,
-        rta_1168: 2022,
-        rta_1170: 2010,
+        rta_42: 2010,
         rta_169: 2010,
         rta_176: 2009,
-        rta_42: 2010,
         rta_437: 2011,
         rta_438: 2011,
         rta_994: 2021,
+        rta_1092: 2022,
+        rta_1168: 2022,
+        rta_1170: 2010,
       },
       2026,
       {
         at: words(
           'Export of all agreements, sheet 1, RTA ID ',
           {
-            rta_1092: '1092,',
-            rta_1168: '1168,',
-            rta_1170: '1170,',
+            rta_42: '42,',
             rta_169: '169,',
             rta_176: '176,',
-            rta_42: '42,',
             rta_437: '437,',
             rta_438: '438,',
             rta_994: '994,',
+            rta_1092: '1092,',
+            rta_1168: '1168,',
+            rta_1170: '1170,',
           },
           ' columns Current signatories, Type and Entry into Force',
         ),
         note: words(
           '',
           {
-            rta_1092: 'China - Cambodia:',
-            rta_1168: 'Korea, Republic of - Cambodia:',
-            rta_1170: 'ASEAN Free Trade Area (AFTA):',
+            rta_42: 'ASEAN - China:',
             rta_169: 'ASEAN - Korea, Republic of:',
             rta_176: 'ASEAN - Japan:',
-            rta_42: 'ASEAN - China:',
             rta_437: 'ASEAN - Australia - New Zealand:',
             rta_438: 'ASEAN - India:',
             rta_994: 'ASEAN - Hong Kong, China:',
+            rta_1092: 'China - Cambodia:',
+            rta_1168: 'Korea, Republic of - Cambodia:',
+            rta_1170: 'ASEAN Free Trade Area (AFTA):',
           },
           ' free trade in goods.',
         ),
@@ -438,7 +438,11 @@ export const cambodia = countryModel({
   links: {
     sellsTo: table.links.sellsTo.KHM,
     ownsCompaniesIn: joined(
-      by.links.ownsCompaniesIn.imfDip.of(
+      by.links.ownsCompaniesIn.imfDip.of({ other: 67_090_000 }, 2025, {
+        at: 'IMF DIP, reported by partners, INWD_D_NETLA_FALL_ALL, counterpart KHM, sum of 64 small pairs',
+        note: 'All pairs come to 1.3 billion dollars, and the total of direct investment abroad in the record by kind to 1.8 billion dollars (2025), a difference of -0.5 billion dollars. Two things make that total larger: it leaves in the loans that companies abroad gave to their owners here, which this table takes off, and some countries value companies there at market prices and here by the books, as the USA does.',
+      }),
+      by.links.ownsCompaniesIn.imfDipMeasured.of(
         { CHN: 261_800_000, SGP: 701_800_000, THA: 313_100_000 },
         2025,
         {
@@ -449,10 +453,6 @@ export const cambodia = countryModel({
           }),
         },
       ),
-      by.links.ownsCompaniesIn.imfDipCompaniesOther.of({ other: 67_090_000 }, 2025, {
-        at: 'IMF DIP, reported by partners, INWD_D_NETLA_FALL_ALL, counterpart KHM, sum of 64 small pairs',
-        note: 'All pairs come to 1.3 billion dollars, and the total of direct investment abroad in the record by kind to 1.8 billion dollars (2025), a difference of -0.5 billion dollars. Two things make that total larger: it leaves in the loans that companies abroad gave to their owners here, which this table takes off, and some countries value companies there at market prices and here by the books, as the USA does.',
-      }),
     ),
   },
 
@@ -544,7 +544,7 @@ export const cambodia = countryModel({
   farms: {
     capitalPerWorker: estimatedBy(method.farmCapital),
     workers: by.farms.workers.of(
-      { employees: 0.116, employers: 0.04149, alone: 0.653, helping: 0.1895 },
+      { alone: 0.653, employees: 0.116, employers: 0.04149, helping: 0.1895 },
       2019,
       {
         at: 'EMP_TEMP_SEX_STE_ECO_NB, BA:1321, ECO_AGGREGATE_AGR, 2019',
@@ -587,8 +587,8 @@ export const cambodia = countryModel({
     livesAs: by.households.livesAs.of(
       {
         alone: 0.006243,
-        couple: 0.03989,
         couple_children: 0.5608,
+        couple: 0.03989,
         parent_alone: 0.02697,
         wider: 0.3661,
       },
@@ -598,8 +598,8 @@ export const cambodia = countryModel({
           'GED_TWAP_HHT_NB, BA:1321, ',
           {
             alone: 'HHT_AGGREGATE_O,',
-            couple: 'HHT_AGGREGATE_C,',
             couple_children: 'HHT_AGGREGATE_K,',
+            couple: 'HHT_AGGREGATE_C,',
             parent_alone: 'HHT_AGGREGATE_L,',
             wider: 'HHT_AGGREGATE_E,',
           },
@@ -609,19 +609,19 @@ export const cambodia = countryModel({
     ),
     atWorkByHousehold: by.households.atWorkByHousehold.of(
       {
-        women: {
-          alone: 0.9699,
-          couple: 0.8393,
-          couple_children: 0.8502,
-          parent_alone: 0.8563,
-          wider: 0.8492,
-        },
         men: {
           alone: 0.8415,
-          couple: 0.9602,
           couple_children: 0.9741,
+          couple: 0.9602,
           parent_alone: 0.9284,
           wider: 0.9224,
+        },
+        women: {
+          alone: 0.9699,
+          couple_children: 0.8502,
+          couple: 0.8393,
+          parent_alone: 0.8563,
+          wider: 0.8492,
         },
       },
       2025,
@@ -629,16 +629,16 @@ export const cambodia = countryModel({
         at: words(
           'GED_PEPR_SEX_HHT_CHL_RT, BA:1321, ',
           {
-            'women.alone': 'SEX_F, HHT_AGGREGATE_O,',
             'men.alone': 'SEX_M, HHT_AGGREGATE_O,',
-            'women.couple': 'SEX_F, HHT_AGGREGATE_C,',
-            'men.couple': 'SEX_M, HHT_AGGREGATE_C,',
-            'women.couple_children': 'SEX_F, HHT_AGGREGATE_K,',
             'men.couple_children': 'SEX_M, HHT_AGGREGATE_K,',
-            'women.parent_alone': 'SEX_F, HHT_AGGREGATE_L,',
+            'men.couple': 'SEX_M, HHT_AGGREGATE_C,',
             'men.parent_alone': 'SEX_M, HHT_AGGREGATE_L,',
-            'women.wider': 'SEX_F, HHT_AGGREGATE_E,',
             'men.wider': 'SEX_M, HHT_AGGREGATE_E,',
+            'women.alone': 'SEX_F, HHT_AGGREGATE_O,',
+            'women.couple_children': 'SEX_F, HHT_AGGREGATE_K,',
+            'women.couple': 'SEX_F, HHT_AGGREGATE_C,',
+            'women.parent_alone': 'SEX_F, HHT_AGGREGATE_L,',
+            'women.wider': 'SEX_F, HHT_AGGREGATE_E,',
           },
           ' 2025',
         ),

@@ -1,6 +1,6 @@
 // What every recalculation needs: the facts and the taxonomy as they stand, medians and the comparison.
-import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
+import { readFileSync, readdirSync } from '../lib/tables.mjs';
 
 export const root = join(import.meta.dirname, '../../..');
 

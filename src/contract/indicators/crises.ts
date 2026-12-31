@@ -5,7 +5,7 @@ export const CRISES = [
   {
     id: 'real_rent',
     unit: 'index',
-    // Only in data/episodes, to test the engine.
+    // Only in model/past, to test the engine.
     by: '',
     topic: 'economy',
     need: 'app',

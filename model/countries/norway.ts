@@ -30,7 +30,7 @@ export const norway = countryModel({
     }),
     deathsOfWorkingAge: estimatedBy(method.workingAgeDeathsFromAdultMortality),
     suicides: by.population.suicides.of(13.19, 2021),
-    beliefs: by.population.beliefs.of({ christian: 0.744, muslim: 0.031, other: 0.225 }, 2021, {
+    beliefs: by.population.beliefs.of({ other: 0.225, christian: 0.744, muslim: 0.031 }, 2021, {
       at: 'The World Factbook, edition of January 2026, europe/no, People and Society: Religions',
       note: 'The Factbook lists: Church of Norway (Evangelical Lutheran - official) 67.5%, Muslim 3.1%, Roman Catholic 3.1%, other Christian 3.8%, other 2.6%, unspecified 19.9% (2021 est.). We add up the groups it names into seven.',
     }),
@@ -108,7 +108,7 @@ export const norway = countryModel({
     lowestPay: by.work.lowestPay.eurostatMinimumWageNotes.of(0, 2026),
     agreementsCover: by.work.agreementsCover.oecdAgreements.of(0.72, 2023),
     workplaces: by.work.workplaces.eurostatCompanySize.of(
-      { small: 0.2323, middle: 0.2486, large: 0.5192 },
+      { large: 0.5192, middle: 0.2486, small: 0.2323 },
       2024,
       { at: 'sbs_sc_ovw, EMP_NR, B-S_X_O_S94, NO, 2024' },
     ),
@@ -271,7 +271,7 @@ export const norway = countryModel({
       note: 'End of 2025. loans and deposits 148.9, bonds 578.8, shares 1517.0 billion dollars. A fund that the country counts outside the state is not in it, nor are the reserves of the central bank.',
     }),
     stateOwesTo: by.state.stateOwesTo.eurostatGov10ddGgd.of(
-      { abroad: 0.6477, central_bank: 0, banks: 0.187, funds: 0.15, others: 0.01533 },
+      { abroad: 0.6477, banks: 0.187, central_bank: 0, funds: 0.15, others: 0.01533 },
       2025,
       {
         at: 'gov_10dd_ggd, GD, S13, TOTAL, MIO_NAC, NO, 2025, sector2 S2, S121, S122_S123, S124-S129 over S1_S2',
@@ -279,7 +279,7 @@ export const norway = countryModel({
     ),
     invests: by.state.invests.oecdGovernmentAccounts.of(0.05187, 2025),
     stateOwesIn: by.state.stateOwesIn.eurostatDebtCurrency.of(
-      { own: 0.51469, EUR: 0.05338, other: 0.43193 },
+      { other: 0.43193, EUR: 0.05338, own: 0.51469 },
       2025,
       {
         at: 'gov_10dd_dcur, S13, GD, NO, 2025, currency of issue NAC, FOR, EUR, USD',
@@ -334,26 +334,26 @@ export const norway = countryModel({
   taxation: normalTaxation.adjusted({
     brings: by.taxation.brings.oecdTaxes.of(
       {
-        income: 0.0961711,
-        social: 0.0899246,
-        profit: 0.0931441,
-        consumption: 0.0911782,
-        property: 0.0115271,
-        trade: 0.00081898,
         other: 0.000517135,
+        consumption: 0.0911782,
+        income: 0.0961711,
+        profit: 0.0931441,
+        property: 0.0115271,
+        social: 0.0899246,
+        trade: 0.00081898,
       },
       2025,
       {
         at: words(
           'OECD Global Revenue Statistics (DF_RSGLOBAL), sector S13, 2024, 39.00% of GDP; this kind is ',
           {
-            income: '25.1%',
-            social: '23.5%',
-            profit: '24.3%',
-            consumption: '23.8%',
-            property: '3.0%',
-            trade: '0.2%',
             other: '0.1%',
+            consumption: '23.8%',
+            income: '25.1%',
+            profit: '24.3%',
+            property: '3.0%',
+            social: '23.5%',
+            trade: '0.2%',
           },
           ' of the taxes, applied to tax_revenue',
         ),
@@ -447,59 +447,59 @@ export const norway = countryModel({
     sentHome: by.abroad.sentHome.of(0.00194367, 2025),
     sentAway: by.abroad.sentAway.of(0.011895, 2025),
     exportsBilledIn: by.abroad.exportsBilledIn.of(
-      { USD: 0.4417, EUR: 0.3935, own: 0.0571, other: 0.1077 },
+      { other: 0.1077, EUR: 0.3935, own: 0.0571, USD: 0.4417 },
       2023,
     ),
     importsBilledIn: by.abroad.importsBilledIn.of(
-      { USD: 0.272, EUR: 0.3526, own: 0.2681, other: 0.1073 },
+      { other: 0.1073, EUR: 0.3526, own: 0.2681, USD: 0.272 },
       2023,
     ),
     soldAtWorldPrice: by.abroad.soldAtWorldPrice.of(
-      { fuel: 0.4804, metals: 0.0387, food: 0.0751 },
+      { food: 0.0751, fuel: 0.4804, metals: 0.0387 },
       2025,
     ),
     boughtAtWorldPrice: by.abroad.boughtAtWorldPrice.of(
-      { fuel: 0.042, metals: 0.0368, food: 0.067 },
+      { food: 0.067, fuel: 0.042, metals: 0.0368 },
       2025,
     ),
     countryOwnsAbroad: by.abroad.countryOwnsAbroad.imfIipKinds.of(
       {
         all: 6.203,
-        direct: 0.5842,
-        shares: 3.406,
         bonds: 1.382,
+        derivatives: 0.03478,
+        direct: 0.5842,
         loans: 0.6348,
         reserves: 0.1613,
-        derivatives: 0.03478,
+        shares: 3.406,
       },
       2025,
     ),
     countryOwesAbroad: by.abroad.countryOwesAbroad.of(
       {
         all: 2.267,
-        direct: 0.5021,
-        shares: 0.2647,
         bonds: 0.7002,
-        loans: 0.7685,
         derivatives: 0.03183,
+        direct: 0.5021,
+        loans: 0.7685,
+        shares: 0.2647,
       },
       2025,
     ),
     earns: by.abroad.earns.of(
-      { all: 0.1472, direct: 0.02426, shares: 0.05743, loans: 0.06553 },
+      { all: 0.1472, direct: 0.02426, loans: 0.06553, shares: 0.05743 },
       2025,
       {
         at: words(
           'IMF BOP, NOR, CD_T, ',
-          { all: '_T_F_D4P,', direct: 'D_F_D4P,', shares: 'P_F5_D4S,', loans: 'O_F_D4P,' },
+          { all: '_T_F_D4P,', direct: 'D_F_D4P,', loans: 'O_F_D4P,', shares: 'P_F5_D4S,' },
           ' US dollars, 2025',
         ),
       },
     ),
-    pays: by.abroad.pays.of({ all: 0.103, direct: 0.03261, shares: 0.01861, loans: 0.0518 }, 2025, {
+    pays: by.abroad.pays.of({ all: 0.103, direct: 0.03261, loans: 0.0518, shares: 0.01861 }, 2025, {
       at: words(
         'IMF BOP, NOR, DB_T, ',
-        { all: '_T_F_D4P,', direct: 'D_F_D4P,', shares: 'P_F5_D4S,', loans: 'O_F_D4P,' },
+        { all: '_T_F_D4P,', direct: 'D_F_D4P,', loans: 'O_F_D4P,', shares: 'P_F5_D4S,' },
         ' US dollars, 2025',
       ),
     }),
@@ -662,7 +662,7 @@ export const norway = countryModel({
   farms: {
     capitalPerWorker: estimatedBy(method.farmCapital),
     workers: by.farms.workers.of(
-      { employees: 0.5642, employers: 0.1067, alone: 0.2554, helping: 0.07363 },
+      { alone: 0.2554, employees: 0.5642, employers: 0.1067, helping: 0.07363 },
       2025,
       { at: 'EMP_TEMP_SEX_STE_ECO_NB, BA:2250, ECO_AGGREGATE_AGR, 2025' },
     ),
@@ -715,11 +715,11 @@ export const norway = countryModel({
     debtService: by.households.debtService.of(0.208, 2026),
     holds: by.households.holds.of(
       {
-        equity_listed: 0.039768,
-        business_unlisted: 0.10307,
-        housing: 0.63069,
-        deposits: 0.10495,
         bonds: 0.0010468,
+        business_unlisted: 0.10307,
+        deposits: 0.10495,
+        equity_listed: 0.039768,
+        housing: 0.63069,
         pensions: 0.12047,
       },
       2022,
@@ -746,11 +746,11 @@ export const norway = countryModel({
   homes: {
     tenure: by.homes.tenure.oecdHm13.of(
       {
-        own_outright: 0.1979,
+        other: 0.01891,
         own_mortgage: 0.525,
+        own_outright: 0.1979,
         rent_market: 0.2501,
         rent_reduced: 0.008123,
-        other: 0.01891,
       },
       2024,
     ),

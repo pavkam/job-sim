@@ -13,15 +13,6 @@ const list = guesses('share', from.missoc, '"This is based on the unemployment b
 });
 
 export const shortTimePay = {
-  USA: estimated(
-    share(0.38),
-    method.shortTime,
-    from.lawUsa.at(
-      '"the amount of unemployment compensation payable to any such employee is a pro rata portion of the unemployment compensation"',
-      2026,
-      note.shortTimePay,
-    ),
-  ),
   AUT: list.of(0.55, 2026),
   BEL: list.of(0.61, 2026, {
     at: '"60% of the reference salary"',
@@ -95,6 +86,15 @@ export const shortTimePay = {
       '"16 procent av ordinarie lön, om arbetstidsminskningen är 40 procent"',
       2026,
       'With 40% fewer hours people lose 16% of their pay',
+    ),
+  ),
+  USA: estimated(
+    share(0.38),
+    method.shortTime,
+    from.lawUsa.at(
+      '"the amount of unemployment compensation payable to any such employee is a pro rata portion of the unemployment compensation"',
+      2026,
+      note.shortTimePay,
     ),
   ),
 } satisfies ByCountry;

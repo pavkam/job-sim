@@ -20,7 +20,7 @@ export const homes: readonly Check[] = [
   ).of({
     'AUS CHL COL CRI KOR MEX SWE USA': every(20),
     AUT: every(23),
-    'BEL CZE EST FIN FRA DEU GRC HUN ISL IRL ITA LVA LTU LUX NLD NOR POL PRT SVK SVN ESP CHE GBR BGR HRV CYP MLT ROU':
+    'BEL BGR CHE CYP CZE DEU ESP EST FIN FRA GBR GRC HRV HUN IRL ISL ITA LTU LUX LVA MLT NLD NOR POL PRT ROU SVK SVN':
       every(25),
     'CAN TUR': every(15),
     DNK: every(19),

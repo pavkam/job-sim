@@ -14,12 +14,12 @@ export const numbers: readonly Then[] = [
       method: method.slumpMonths,
     },
   ).with(['a', 'b'], {
-    GRC: { 2008: [24, 4, 8] },
-    ESP: { 2007: [12, 2, 2] },
-    DEU: { 2008: [14.4, 5, 6] },
-    USA: { 2007: [15, 4, 5] },
     BRA: { 2014: [27, 4, 9] },
+    DEU: { 2008: [14.4, 5, 6] },
+    ESP: { 2007: [12, 2, 2] },
+    GRC: { 2008: [24, 4, 8] },
     SAU: { 2016: [92, 3, 23] },
+    USA: { 2007: [15, 4, 5] },
   }),
 ];
 export const checks: readonly Check[] = [
@@ -31,5 +31,5 @@ export const checks: readonly Check[] = [
     '12 months or more; our own count, no second source',
   )
     .own()
-    .of({ 'GRC DEU': '2008', 'ESP USA': '2007', BRA: '2014', SAU: '2016' }),
+    .of({ BRA: '2014', 'DEU GRC': '2008', 'ESP USA': '2007', SAU: '2016' }),
 ];

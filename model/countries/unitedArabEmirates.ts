@@ -34,12 +34,12 @@ export const unitedArabEmirates = countryModel({
     suicides: by.population.suicides.of(1.71, 2021),
     beliefs: by.population.beliefs.of(
       {
+        other: 0.019,
+        buddhist: 0.032,
         christian: 0.129,
+        hindu: 0.062,
         muslim: 0.745,
         unaffiliated: 0.013,
-        buddhist: 0.032,
-        hindu: 0.062,
-        other: 0.019,
       },
       2020,
       {
@@ -131,7 +131,7 @@ export const unitedArabEmirates = countryModel({
       ),
       estimatedBy(method.occupationSplitOwn, method.detailPublishedNurses, method.detailSplitUs),
     ),
-    pay: estimatedBy(method.healthPayRelation, method.payByOccupationUsSpread),
+    pay: estimatedBy(method.payByOccupationUsSpread, method.healthPayRelation),
     byIsco: by.jobs.byIsco.of(
       {
         '1': 721_431,
@@ -233,7 +233,7 @@ export const unitedArabEmirates = countryModel({
   taxation: normalTaxation.adjusted({
     brings: withRest(
       by.taxation.brings.imfWorld.of(
-        { income: 0, profit: 0, consumption: 0, property: 0, trade: 0, other: 0.168503 },
+        { other: 0.168503, consumption: 0, income: 0, profit: 0, property: 0, trade: 0 },
         2025,
         {
           at: words(
@@ -308,23 +308,23 @@ export const unitedArabEmirates = countryModel({
     exportsBilledIn: estimatedBy(method.billedFill),
     importsBilledIn: estimatedBy(method.billedFill),
     soldAtWorldPrice: by.abroad.soldAtWorldPrice.of(
-      { fuel: 0.6704, metals: 0.0337, food: 0.0284 },
+      { food: 0.0284, fuel: 0.6704, metals: 0.0337 },
       2023,
       {
         at: words(
           'World Bank ',
-          { fuel: 'TX.VAL.FUEL.ZS.UN', metals: 'TX.VAL.MMTL.ZS.UN', food: 'TX.VAL.FOOD.ZS.UN' },
+          { food: 'TX.VAL.FOOD.ZS.UN', fuel: 'TX.VAL.FUEL.ZS.UN', metals: 'TX.VAL.MMTL.ZS.UN' },
           ' x TX.VAL.MRCH.CD.WT / BX.GSR.GNFS.CD, mean of 2023',
         ),
       },
     ),
     boughtAtWorldPrice: by.abroad.boughtAtWorldPrice.of(
-      { fuel: 0.0449, metals: 0.0218, food: 0.0499 },
+      { food: 0.0499, fuel: 0.0449, metals: 0.0218 },
       2023,
       {
         at: words(
           'World Bank ',
-          { fuel: 'TM.VAL.FUEL.ZS.UN', metals: 'TM.VAL.MMTL.ZS.UN', food: 'TM.VAL.FOOD.ZS.UN' },
+          { food: 'TM.VAL.FOOD.ZS.UN', fuel: 'TM.VAL.FUEL.ZS.UN', metals: 'TM.VAL.MMTL.ZS.UN' },
           ' x TM.VAL.MRCH.CD.WT / BM.GSR.GNFS.CD, mean of 2023',
         ),
       },
@@ -334,49 +334,49 @@ export const unitedArabEmirates = countryModel({
     sellsMachines: estimatedBy(method.machineExportSplit),
     agreements: by.abroad.agreements.wtoRta.of(
       {
+        rta_16: 1998,
+        rta_17: 2003,
+        rta_462: 2014,
+        rta_665: 2003,
+        rta_921: 2013,
         rta_1198: 2022,
         rta_1229: 2023,
         rta_1241: 2023,
         rta_1251: 2026,
         rta_1252: 2025,
         rta_1276: 2025,
-        rta_16: 1998,
-        rta_17: 2003,
-        rta_462: 2014,
-        rta_665: 2003,
-        rta_921: 2013,
       },
       2026,
       {
         at: words(
           'Export of all agreements, sheet 1, RTA ID ',
           {
+            rta_16: '16,',
+            rta_17: '17,',
+            rta_462: '462,',
+            rta_665: '665,',
+            rta_921: '921,',
             rta_1198: '1198,',
             rta_1229: '1229,',
             rta_1241: '1241,',
             rta_1251: '1251,',
             rta_1252: '1252,',
             rta_1276: '1276,',
-            rta_16: '16,',
-            rta_17: '17,',
-            rta_462: '462,',
-            rta_665: '665,',
-            rta_921: '921,',
           },
           ' columns Current signatories, Type and Entry into Force',
         ),
         note: {
+          rta_16: 'Pan-Arab Free Trade Area (PAFTA): free trade in goods.',
+          rta_17: 'Gulf Cooperation Council (GCC): a customs union.',
+          rta_462: 'EFTA - GCC: free trade in goods.',
+          rta_665: 'Morocco - United Arab Emirates: free trade in goods.',
+          rta_921: 'GCC - Singapore: free trade in goods.',
           rta_1198: 'India - United Arab Emirates: free trade in goods.',
           rta_1229: 'United Arab Emirates - Indonesia: free trade in goods.',
           rta_1241: 'Türkiye - United Arab Emirates: free trade in goods.',
           rta_1251: 'Ukraine - United Arab Emirates: free trade in goods.',
           rta_1252: 'New Zealand - United Arab Emirates: free trade in goods.',
           rta_1276: 'Australia - United Arab Emirates: free trade in goods.',
-          rta_16: 'Pan-Arab Free Trade Area (PAFTA): free trade in goods.',
-          rta_17: 'Gulf Cooperation Council (GCC): a customs union.',
-          rta_462: 'EFTA - GCC: free trade in goods.',
-          rta_665: 'Morocco - United Arab Emirates: free trade in goods.',
-          rta_921: 'GCC - Singapore: free trade in goods.',
         },
       },
     ),

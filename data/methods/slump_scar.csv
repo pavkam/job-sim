@@ -1,6 +1,0 @@
-method_id,title,explanation,formula,inputs
-m_capital_output_ratio,How many years of output the capital stock is worth,"The Penn World Table values each country's machines, buildings, roads and other equipment, net of wear, and its GDP at the same prices. We divide one by the other.",capital_output_ratio = rnna / rgdpna,rnna|rgdpna
-m_capital_scar,Fewer machines after a slump,"Each year a share of the capital stock wears out (depreciation_rate) and investment adds to it. When companies invest less in a slump, the stock ends up smaller and stays smaller for years after investment comes back. Output then falls by the stock's shortfall times the part of income that goes to capital, one minus labour_share.
-
-What else is already counted
-People who leave work for good (early_retirement and disabled_after_job_loss) and pay lost after a layoff (lasting_pay_loss) are the other lasting losses. Nothing is added for lower output per worker (productivity_scar is 0), because the best study we found sees none.",capital_next = (1 - depreciation_rate) x capital + investment; capital_start = capital_output_ratio x gdp_start; output_scar = (1 - labour_share) x (capital / capital_path - 1),capital_output_ratio|depreciation_rate|labour_share|investment|productivity_scar

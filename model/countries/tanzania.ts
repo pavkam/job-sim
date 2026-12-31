@@ -37,12 +37,12 @@ export const tanzania = countryModel({
     suicides: by.population.suicides.of(5.1, 2021),
     beliefs: by.population.beliefs.of(
       {
-        christian: 0.631,
-        muslim: 0.341,
+        other: 0.032,
         buddhist: 0.005,
+        christian: 0.631,
         hindu: 0.005,
         jewish: 0.005,
-        other: 0.032,
+        muslim: 0.341,
       },
       2020,
       {
@@ -118,12 +118,12 @@ export const tanzania = countryModel({
       by.jobs.workers.of({ doctors: 0.000258 }, 2022),
       estimatedBy(
         method.occupationSplitOwn,
-        method.detailPublishedLowered,
         method.detailPublishedNurses,
         method.detailSplitUs,
+        method.detailPublishedLowered,
       ),
     ),
-    pay: estimatedBy(method.healthPayRelation, method.payByOccupationUsSpread),
+    pay: estimatedBy(method.payByOccupationUsSpread, method.healthPayRelation),
     byIsco: by.jobs.byIsco.of(
       {
         '1': 103_207,
@@ -221,26 +221,26 @@ export const tanzania = countryModel({
   taxation: normalTaxation.adjusted({
     brings: by.taxation.brings.imfWorld.of(
       {
-        income: 0.0216562,
-        social: 0,
-        profit: 0.0214691,
-        consumption: 0.0747068,
-        property: 0.00109473,
-        trade: 0.0153641,
         other: 0.0125166,
+        consumption: 0.0747068,
+        income: 0.0216562,
+        profit: 0.0214691,
+        property: 0.00109473,
+        social: 0,
+        trade: 0.0153641,
       },
       2025,
       {
         at: words(
           'IMF WoRLD, sector S13, 2024: taxes G11 + social security contributions G121, 11.87% of GDP; this kind is ',
           {
-            income: '14.8%',
-            social: '0.0%',
-            profit: '14.6%',
-            consumption: '50.9%',
-            property: '0.7%',
-            trade: '10.5%',
             other: '8.5%',
+            consumption: '50.9%',
+            income: '14.8%',
+            profit: '14.6%',
+            property: '0.7%',
+            social: '0.0%',
+            trade: '10.5%',
           },
           ' of the taxes, applied to tax_revenue',
         ),
@@ -312,41 +312,41 @@ export const tanzania = countryModel({
     sentHome: by.abroad.sentHome.of(0.0117629, 2025),
     sentAway: by.abroad.sentAway.of(0.00758296, 2025),
     exportsBilledIn: by.abroad.exportsBilledIn.of(
-      { USD: 0.8829, EUR: 0.01168, own: 0.1011, other: 0.004298 },
+      { other: 0.004298, EUR: 0.01168, own: 0.1011, USD: 0.8829 },
       2019,
     ),
     importsBilledIn: by.abroad.importsBilledIn.of(
-      { USD: 0.8892, EUR: 0.05774, own: 0.003134, other: 0.04994 },
+      { other: 0.04994, EUR: 0.05774, own: 0.003134, USD: 0.8892 },
       2019,
     ),
     soldAtWorldPrice: by.abroad.soldAtWorldPrice.of(
-      { fuel: 0.0127, metals: 0.0291, food: 0.1837 },
+      { food: 0.1837, fuel: 0.0127, metals: 0.0291 },
       2025,
     ),
     boughtAtWorldPrice: by.abroad.boughtAtWorldPrice.of(
-      { fuel: 0.1733, metals: 0.0149, food: 0.0803 },
+      { food: 0.0803, fuel: 0.1733, metals: 0.0149 },
       2025,
     ),
     countryOwnsAbroad: by.abroad.countryOwnsAbroad.imfIipKinds.of(
       {
         all: 0.124,
-        direct: 0,
-        shares: 0,
         bonds: 0.0001729,
+        derivatives: 0,
+        direct: 0,
         loans: 0.0485,
         reserves: 0.07529,
-        derivatives: 0,
+        shares: 0,
       },
       2025,
     ),
     countryOwesAbroad: by.abroad.countryOwesAbroad.of(
       {
         all: 0.6958,
-        direct: 0.2542,
-        shares: 0.003195,
         bonds: 0.00178,
-        loans: 0.4366,
         derivatives: 0,
+        direct: 0.2542,
+        loans: 0.4366,
+        shares: 0.003195,
       },
       2025,
     ),
@@ -358,12 +358,12 @@ export const tanzania = countryModel({
       ),
     }),
     pays: by.abroad.pays.of(
-      { all: 0.0269, direct: 0.01548, shares: 0.0001942, bonds: 0.0007865, loans: 0.01044 },
+      { all: 0.0269, bonds: 0.0007865, direct: 0.01548, loans: 0.01044, shares: 0.0001942 },
       2025,
     ),
     rateOfOtherBanks: estimatedBy(method.policyRateAbroad),
     stateDebtAbroadIn: by.abroad.stateDebtAbroadIn.of(
-      { USD: 0.7233, EUR: 0.05399, other: 0.2227 },
+      { other: 0.2227, EUR: 0.05399, USD: 0.7233 },
       2025,
       {
         note: words(
@@ -379,20 +379,20 @@ export const tanzania = countryModel({
     countryOwnsAbroadIn: estimatedBy(method.currencySharesFilled),
     countryOwesAbroadIn: estimatedBy(method.currencySharesFilled),
     agreements: by.abroad.agreements.wtoRta.of(
-      { rta_1086: 2019, rta_146: 1989, rta_45: 2000, rta_94: 2000 },
+      { rta_45: 2000, rta_94: 2000, rta_146: 1989, rta_1086: 2019 },
       2026,
       {
         at: words(
           'Export of all agreements, sheet 1, RTA ID ',
-          { rta_1086: '1086,', rta_146: '146,', rta_45: '45,', rta_94: '94,' },
+          { rta_45: '45,', rta_94: '94,', rta_146: '146,', rta_1086: '1086,' },
           ' columns Current signatories, Type and Entry into Force',
         ),
         note: {
-          rta_1086: 'African Continental Free Trade Area (AfCFTA): free trade in goods.',
-          rta_146:
-            'Global System of Trade Preferences among Developing Countries (GSTP): lower customs on some goods.',
           rta_45: 'Southern African Development Community (SADC): free trade in goods.',
           rta_94: 'East African Community (EAC): a customs union.',
+          rta_146:
+            'Global System of Trade Preferences among Developing Countries (GSTP): lower customs on some goods.',
+          rta_1086: 'African Continental Free Trade Area (AfCFTA): free trade in goods.',
         },
       },
     ),
@@ -487,7 +487,7 @@ export const tanzania = countryModel({
     ),
     workers: estimatedBy(method.sectorSplitOwn),
     soldToHouseholds: estimatedBy(method.fillMedian),
-    soldAbroad: estimatedBy(method.miningExportShare, method.fillMedian),
+    soldAbroad: estimatedBy(method.fillMedian, method.miningExportShare),
     groups: estimatedBy(method.groupBySector, method.groupBySectorCluster),
     buildsFor: estimatedBy(method.constructionShareFill),
     capital: estimatedBy(method.capitalFill),
@@ -521,7 +521,7 @@ export const tanzania = countryModel({
   farms: {
     capitalPerWorker: estimatedBy(method.farmCapital),
     workers: by.farms.workers.of(
-      { employees: 0.0319, employers: 0.07208, alone: 0.5074, helping: 0.3887 },
+      { alone: 0.5074, employees: 0.0319, employers: 0.07208, helping: 0.3887 },
       2025,
       { at: 'EMP_TEMP_SEX_STE_ECO_NB, BA:1743, ECO_AGGREGATE_AGR, 2025' },
     ),
@@ -627,8 +627,8 @@ export const tanzania = countryModel({
     livesAs: by.households.livesAs.of(
       {
         alone: 0.03268,
-        couple: 0.02359,
         couple_children: 0.5585,
+        couple: 0.02359,
         parent_alone: 0.06653,
         wider: 0.3187,
       },
@@ -638,8 +638,8 @@ export const tanzania = countryModel({
           'GED_TWAP_HHT_NB, BB:2542, ',
           {
             alone: 'HHT_AGGREGATE_O,',
-            couple: 'HHT_AGGREGATE_C,',
             couple_children: 'HHT_AGGREGATE_K,',
+            couple: 'HHT_AGGREGATE_C,',
             parent_alone: 'HHT_AGGREGATE_L,',
             wider: 'HHT_AGGREGATE_E,',
           },
@@ -649,19 +649,19 @@ export const tanzania = countryModel({
     ),
     atWorkByHousehold: by.households.atWorkByHousehold.of(
       {
-        women: {
-          alone: 0.9057,
-          couple: 0.6187,
-          couple_children: 0.7593,
-          parent_alone: 0.9328,
-          wider: 0.7449,
-        },
         men: {
           alone: 0.779,
-          couple: 0.8908,
           couple_children: 0.9115,
+          couple: 0.8908,
           parent_alone: 0.8638,
           wider: 0.7781,
+        },
+        women: {
+          alone: 0.9057,
+          couple_children: 0.7593,
+          couple: 0.6187,
+          parent_alone: 0.9328,
+          wider: 0.7449,
         },
       },
       2020,
@@ -669,16 +669,16 @@ export const tanzania = countryModel({
         at: words(
           'GED_PEPR_SEX_HHT_CHL_RT, BB:2542, ',
           {
-            'women.alone': 'SEX_F, HHT_AGGREGATE_O,',
             'men.alone': 'SEX_M, HHT_AGGREGATE_O,',
-            'women.couple': 'SEX_F, HHT_AGGREGATE_C,',
-            'men.couple': 'SEX_M, HHT_AGGREGATE_C,',
-            'women.couple_children': 'SEX_F, HHT_AGGREGATE_K,',
             'men.couple_children': 'SEX_M, HHT_AGGREGATE_K,',
-            'women.parent_alone': 'SEX_F, HHT_AGGREGATE_L,',
+            'men.couple': 'SEX_M, HHT_AGGREGATE_C,',
             'men.parent_alone': 'SEX_M, HHT_AGGREGATE_L,',
-            'women.wider': 'SEX_F, HHT_AGGREGATE_E,',
             'men.wider': 'SEX_M, HHT_AGGREGATE_E,',
+            'women.alone': 'SEX_F, HHT_AGGREGATE_O,',
+            'women.couple_children': 'SEX_F, HHT_AGGREGATE_K,',
+            'women.couple': 'SEX_F, HHT_AGGREGATE_C,',
+            'women.parent_alone': 'SEX_F, HHT_AGGREGATE_L,',
+            'women.wider': 'SEX_F, HHT_AGGREGATE_E,',
           },
           ' 2020',
         ),

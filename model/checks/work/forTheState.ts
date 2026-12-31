@@ -3,23 +3,6 @@ import * as from from '../../sources';
 
 export const forTheState: readonly Check[] = [
   check(
-    'recalculated',
-    'agrees',
-    'developer-2',
-    '2026-12-29',
-    'Worked out again from the words of the method by someone who did not enter it',
-  ).with(['value', 'off'], { WLD: [0.123344, 0] }),
-  check(
-    'recalculated',
-    'agrees',
-    'model-architect-1',
-    '2026-12-29',
-    '1 numbers worked out again from the words of the method and what it starts from, with a script of its own. All agree within half a percent or rounding.',
-  ).of({
-    'AZE BEL BGR BHR BLR BTN CHN COG CYP CZE DEU DNK DZA EST FIN GUM HKG HRV HUN IND IRL ISL ITA KAZ KWT LBY LTU LUX LVA MAC MLT MYS NLD NOR NZL OMN PNG PRI PRT PYF QAT ROU RUS SAU SVN SWE TKM TWN UKR UZB VCT':
-      'whole',
-  }),
-  check(
     'source_reread',
     'agrees',
     'reviewer-2',
@@ -124,6 +107,24 @@ export const forTheState: readonly Check[] = [
     ZMB: [0.084596, 0, 2212, 2024],
     ZWE: [0.0711, 0, 1823, 2025],
   }),
+  check('range', 'agrees', 'researcher-1', '2026-12-28', 'Every share lies between 0 and 1.')
+    .own()
+    .of({
+      'AFG AGO ALB ARE ARG ARM AUS AUT AZE BDI BEL BEN BFA BGD BGR BHR BHS BIH BLR BLZ BOL BRA BRB BRN BTN BWA CAN CHE CHL CHN CIV CMR COD COG COL COM CPV CRI CUB CYP CZE DEU DJI DNK DOM DZA ECU EGY ESP EST ETH FIN FJI FRA GAB GBR GEO GHA GIN GMB GNB GRC GTM GUM GUY HKG HND HRV HTI HUN IDN IND IRL IRN IRQ ISL ISR ITA JAM JOR JPN KAZ KEN KGZ KHM KOR KWT LAO LBN LBR LBY LCA LKA LSO LTU LUX LVA MAC MAR MDA MDG MDV MEX MKD MLI MLT MMR MNE MNG MOZ MRT MUS MWI MYS NAM NCL NER NGA NIC NLD NOR NPL NZL OMN PAK PAN PER PHL PNG POL PRI PRT PRY PSE PYF QAT ROU RUS RWA SAU SDN SEN SGP SLB SLE SLV SOM SRB STP SUR SVK SVN SWE SWZ TCD TGO THA TJK TKM TLS TON TTO TUN TUR TWN TZA UGA UKR URY USA UZB VCT VEN VNM VUT WSM YEM ZAF ZMB ZWE':
+        'whole',
+    }),
+  check(
+    'second_source',
+    'no_second_source',
+    'researcher-1',
+    '2026-12-28',
+    'Read from one ILOSTAT series, no second source read for this country yet.',
+  )
+    .own()
+    .of({
+      'AFG AGO ALB ARE ARG ARM AUS AUT BDI BEN BFA BGD BHS BIH BLZ BOL BRA BRB BRN BWA CAN CHE CHL CIV CMR COD COL COM CPV CRI CUB DJI DOM ECU EGY ESP ETH FJI FRA GAB GBR GEO GHA GIN GMB GNB GRC GTM GUY HND HTI IDN IRN IRQ ISR JAM JOR JPN KEN KGZ KHM KOR LAO LBN LBR LCA LKA LSO MAR MDA MDG MDV MEX MKD MLI MMR MNE MNG MOZ MRT MUS MWI NAM NCL NER NGA NIC NPL PAK PAN PER PHL POL PRY PSE RWA SDN SEN SGP SLB SLE SLV SOM SRB STP SUR SVK SWZ TCD TGO THA TJK TLS TON TTO TUN TUR TZA UGA URY USA VEN VNM VUT WSM YEM ZAF ZMB ZWE':
+        'whole',
+    }),
   check(
     'source_reread',
     'agrees',
@@ -155,6 +156,28 @@ export const forTheState: readonly Check[] = [
     TUN: [0.205857, 0, 16926, 2021],
   }),
   check(
+    'recalculated',
+    'agrees',
+    'model-architect-1',
+    '2026-12-29',
+    '1 numbers worked out again from the words of the method and what it starts from, with a script of its own. All agree within half a percent or rounding.',
+  ).of({
+    'AZE BEL BGR BHR BLR BTN CHN COG CYP CZE DEU DNK DZA EST FIN GUM HKG HRV HUN IND IRL ISL ITA KAZ KWT LBY LTU LUX LVA MAC MLT MYS NLD NOR NZL OMN PNG PRI PRT PYF QAT ROU RUS SAU SVN SWE TKM TWN UKR UZB VCT':
+      'whole',
+  }),
+  check(
+    'second_source',
+    'no_second_source',
+    'researcher-1',
+    '2026-12-28',
+    'Estimated by a stated method from other records, no second published source for this country.',
+  )
+    .own()
+    .of({
+      'AZE BEL BGR BHR BLR BTN CHN COG CYP CZE DEU DNK DZA EST FIN GUM HKG HRV HUN IND IRL ISL ITA KAZ KWT LBY LTU LUX LVA MAC MLT MYS NLD NOR NZL OMN PNG PRI PRT PYF QAT ROU RUS SAU SVN SWE TKM TWN UKR UZB VCT':
+        'whole',
+    }),
+  check(
     'source_reread',
     'agrees',
     'reviewer-2',
@@ -184,36 +207,13 @@ export const forTheState: readonly Check[] = [
     GIN: [0.033378, 0, 14067, 2014],
     MAR: [0.109118, 0, 1383, 2014],
   }),
-  check('range', 'agrees', 'researcher-1', '2026-12-28', 'Every share lies between 0 and 1.')
-    .own()
-    .of({
-      'AFG AGO ALB ARE ARG ARM AUS AUT BDI BEN BFA BGD BHS BIH BLZ BOL BRA BRB BRN BWA CAN CHE CHL CIV CMR COD COL COM CPV CRI CUB DJI DOM ECU EGY ESP ETH FJI FRA GAB GBR GEO GHA GIN GMB GNB GRC GTM GUY HND HTI IDN IRN IRQ ISR JAM JOR JPN KEN KGZ KHM KOR LAO LBN LBR LCA LKA LSO MAR MDA MDG MDV MEX MKD MLI MMR MNE MNG MOZ MRT MUS MWI NAM NCL NER NGA NIC NPL PAK PAN PER PHL POL PRY PSE RWA SDN SEN SGP SLB SLE SLV SOM SRB STP SUR SVK SWZ TCD TGO THA TJK TLS TON TTO TUN TUR TZA UGA URY USA VEN VNM VUT WSM YEM ZAF ZMB ZWE AZE BEL BGR BHR BLR BTN CHN COG CYP CZE DEU DNK DZA EST FIN GUM HKG HRV HUN IND IRL ISL ITA KAZ KWT LBY LTU LUX LVA MAC MLT MYS NLD NOR NZL OMN PNG PRI PRT PYF QAT ROU RUS SAU SVN SWE TKM TWN UKR UZB VCT':
-        'whole',
-    }),
   check(
-    'second_source',
-    'no_second_source',
-    'researcher-1',
-    '2026-12-28',
-    'Read from one ILOSTAT series, no second source read for this country yet.',
-  )
-    .own()
-    .of({
-      'AFG AGO ALB ARE ARG ARM AUS AUT BDI BEN BFA BGD BHS BIH BLZ BOL BRA BRB BRN BWA CAN CHE CHL CIV CMR COD COL COM CPV CRI CUB DJI DOM ECU EGY ESP ETH FJI FRA GAB GBR GEO GHA GIN GMB GNB GRC GTM GUY HND HTI IDN IRN IRQ ISR JAM JOR JPN KEN KGZ KHM KOR LAO LBN LBR LCA LKA LSO MAR MDA MDG MDV MEX MKD MLI MMR MNE MNG MOZ MRT MUS MWI NAM NCL NER NGA NIC NPL PAK PAN PER PHL POL PRY PSE RWA SDN SEN SGP SLB SLE SLV SOM SRB STP SUR SVK SWZ TCD TGO THA TJK TLS TON TTO TUN TUR TZA UGA URY USA VEN VNM VUT WSM YEM ZAF ZMB ZWE':
-        'whole',
-    }),
-  check(
-    'second_source',
-    'no_second_source',
-    'researcher-1',
-    '2026-12-28',
-    'Estimated by a stated method from other records, no second published source for this country.',
-  )
-    .own()
-    .of({
-      'AZE BEL BGR BHR BLR BTN CHN COG CYP CZE DEU DNK DZA EST FIN GUM HKG HRV HUN IND IRL ISL ITA KAZ KWT LBY LTU LUX LVA MAC MLT MYS NLD NOR NZL OMN PNG PRI PRT PYF QAT ROU RUS SAU SVN SWE TKM TWN UKR UZB VCT':
-        'whole',
-    }),
+    'recalculated',
+    'agrees',
+    'developer-2',
+    '2026-12-29',
+    'Worked out again from the words of the method by someone who did not enter it',
+  ).with(['value', 'off'], { WLD: [0.123344, 0] }),
   check(
     'range',
     'no_second_source',

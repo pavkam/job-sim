@@ -26,7 +26,7 @@ export const americanSamoa = placeOnMap({
     }),
     deathsOfWorkingAge: estimatedBy(method.workingAgeDeathsFromAdultMortality),
     beliefs: by.population.beliefs.of(
-      { christian: 0.983, unaffiliated: 0.005, other: 0.005 },
+      { other: 0.005, christian: 0.983, unaffiliated: 0.005 },
       2020,
       {
         at: 'The World Factbook, edition of January 2026, australia-oceania/aq, People and Society: Religions',
@@ -35,15 +35,15 @@ export const americanSamoa = placeOnMap({
     ),
     cameFrom: by.population.cameFrom.of(
       {
-        WSM: 0.6726,
-        USA: 0.1083,
-        TON: 0.0547,
-        PHL: 0.0474,
-        NZL: 0.0307,
         CHN: 0.0254,
         FJI: 0.0141,
         KOR: 0.0125,
+        NZL: 0.0307,
+        PHL: 0.0474,
+        TON: 0.0547,
+        USA: 0.1083,
         VNM: 0.0089,
+        WSM: 0.6726,
       },
       2024,
     ),
@@ -72,7 +72,10 @@ export const americanSamoa = placeOnMap({
   links: {
     sellsTo: table.links.sellsTo.ASM,
     ownsCompaniesIn: joined(
-      by.links.ownsCompaniesIn.imfDip.of(
+      by.links.ownsCompaniesIn.imfDip.of({ other: 1_206_000 }, 2025, {
+        at: 'IMF DIP, reported by partners, INWD_D_NETLA_FALL_ALL, counterpart ASM, sum of 60 small pairs',
+      }),
+      by.links.ownsCompaniesIn.imfDipMeasured.of(
         {
           BEL: 1_175_000,
           CHN: 3_687_000_000,
@@ -97,9 +100,6 @@ export const americanSamoa = placeOnMap({
           }),
         },
       ),
-      by.links.ownsCompaniesIn.imfDipCompaniesOther.of({ other: 1_206_000 }, 2025, {
-        at: 'IMF DIP, reported by partners, INWD_D_NETLA_FALL_ALL, counterpart ASM, sum of 60 small pairs',
-      }),
     ),
   },
 

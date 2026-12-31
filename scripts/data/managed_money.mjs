@@ -4,10 +4,11 @@
 // takes the row and column from its locators and adds the notes behind each name (5: follows the dollar in fact, 6: the euro, 4: a basket).
 // Needs data/raw/money/imf_ar/appendices-2026.pdf, saved by hand: see economy_monetary_regime.mjs.
 // Run: node scripts/data/managed_money.mjs (RESUME=1 reuses the downloads in data/raw/managed_money)
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
-import { quote, readTable } from './lib/csv.mjs';
+import { mkdirSync } from 'node:fs';
+import { quote } from './lib/csv.mjs';
 import { pdfText } from './lib/pdf.mjs';
 import { curl } from './lib/download.mjs';
+import { existsSync, readFileSync, readTable, save, writeFileSync } from './lib/tables.mjs';
 
 const READ = '2026-12-30';
 const WHO = 'researcher-2';
@@ -304,3 +305,4 @@ for (const f of facts) {
   count[f[1]] = (count[f[1]] ?? 0) + 1;
 }
 console.log(JSON.stringify({ count, against, noRate: [...none].filter((c) => !(c in own) && !known.has(c)), odd: checks.filter((c) => c[1] === 'managed_against' && c[7] !== 'agrees').map((c) => c[0] + ' ' + c[7]), followed }));
+await save();

@@ -33,7 +33,7 @@ export const republicOfCaboVerde = countryModel({
     deathsOfWorkingAge: estimatedBy(method.workingAgeDeathsFromAdultMortality),
     suicides: by.population.suicides.of(14.9, 2021),
     beliefs: by.population.beliefs.of(
-      { christian: 0.817, muslim: 0.013, unaffiliated: 0.156, other: 0.016 },
+      { other: 0.016, christian: 0.817, muslim: 0.013, unaffiliated: 0.156 },
       2021,
       {
         at: 'The World Factbook, edition of January 2026, africa/cv, People and Society: Religions',
@@ -128,7 +128,7 @@ export const republicOfCaboVerde = countryModel({
         method.detailSplitUs,
       ),
     ),
-    pay: estimatedBy(method.healthPayRelation, method.payByOccupationUsSpread),
+    pay: estimatedBy(method.payByOccupationUsSpread, method.healthPayRelation),
     byIsco: by.jobs.byIsco.of(
       {
         '1': 6299,
@@ -251,26 +251,26 @@ export const republicOfCaboVerde = countryModel({
   taxation: normalTaxation.adjusted({
     brings: by.taxation.brings.oecdTaxes.of(
       {
-        income: 0.031142,
-        social: 0.000404715,
-        profit: 0.0284608,
-        consumption: 0.121615,
-        property: 0.00369724,
-        trade: 0.0473728,
         other: 0,
+        consumption: 0.121615,
+        income: 0.031142,
+        profit: 0.0284608,
+        property: 0.00369724,
+        social: 0.000404715,
+        trade: 0.0473728,
       },
       2025,
       {
         at: words(
           'OECD Global Revenue Statistics (DF_RSGLOBAL), sector S13, 2024, 19.87% of GDP; this kind is ',
           {
-            income: '13.4%',
-            social: '0.2%',
-            profit: '12.2%',
-            consumption: '52.3%',
-            property: '1.6%',
-            trade: '20.4%',
             other: '0.0%',
+            consumption: '52.3%',
+            income: '13.4%',
+            profit: '12.2%',
+            property: '1.6%',
+            social: '0.2%',
+            trade: '20.4%',
           },
           ' of the taxes, applied to tax_revenue',
         ),
@@ -333,50 +333,50 @@ export const republicOfCaboVerde = countryModel({
     importsBilledIn: estimatedBy(method.billedFill),
     soldAtWorldPrice: estimatedBy(method.worldPriceShareFill),
     boughtAtWorldPrice: by.abroad.boughtAtWorldPrice.of(
-      { fuel: 0.2428, metals: 0.0069, food: 0.2824 },
+      { food: 0.2824, fuel: 0.2428, metals: 0.0069 },
       2025,
     ),
     countryOwnsAbroad: by.abroad.countryOwnsAbroad.imfIipKinds.of(
       {
         all: 0.797,
-        direct: 0.05313,
-        shares: 0.0004317,
         bonds: 0.07501,
+        derivatives: 0,
+        direct: 0.05313,
         loans: 0.2599,
         reserves: 0.4085,
-        derivatives: 0,
+        shares: 0.0004317,
       },
       2025,
     ),
     countryOwesAbroad: by.abroad.countryOwesAbroad.of(
       {
         all: 1.925,
-        direct: 0.9938,
-        shares: 0.002291,
         bonds: 0.0003646,
-        loans: 0.9287,
         derivatives: 0,
+        direct: 0.9938,
+        loans: 0.9287,
+        shares: 0.002291,
       },
       2025,
     ),
     earns: by.abroad.earns.of(
       {
         all: 0.01401,
-        direct: 0.0002366,
-        shares: 0.000008596,
         bonds: 0,
+        direct: 0.0002366,
         loans: 0.006215,
         reserves: 0.007549,
+        shares: 0.000008596,
       },
       2025,
     ),
     pays: by.abroad.pays.of(
-      { all: 0.0311, direct: 0.01615, shares: 0.0004993, bonds: 0, loans: 0.01445 },
+      { all: 0.0311, bonds: 0, direct: 0.01615, loans: 0.01445, shares: 0.0004993 },
       2025,
     ),
     rateOfOtherBanks: estimatedBy(method.policyRateAbroad),
     stateDebtAbroadIn: by.abroad.stateDebtAbroadIn.of(
-      { USD: 0.4053, EUR: 0.3457, other: 0.249 },
+      { other: 0.249, EUR: 0.3457, USD: 0.4053 },
       2025,
       {
         note: words(
@@ -391,15 +391,15 @@ export const republicOfCaboVerde = countryModel({
     ),
     countryOwnsAbroadIn: estimatedBy(method.currencySharesFilled),
     countryOwesAbroadIn: estimatedBy(method.currencySharesFilled),
-    agreements: by.abroad.agreements.wtoRta.of({ rta_1086: 2019, rta_36: 1995 }, 2026, {
+    agreements: by.abroad.agreements.wtoRta.of({ rta_36: 1995, rta_1086: 2019 }, 2026, {
       at: words(
         'Export of all agreements, sheet 1, RTA ID ',
-        { rta_1086: '1086,', rta_36: '36,' },
+        { rta_36: '36,', rta_1086: '1086,' },
         ' columns Current signatories, Type and Entry into Force',
       ),
       note: {
-        rta_1086: 'African Continental Free Trade Area (AfCFTA): free trade in goods.',
         rta_36: 'Economic Community of West African States (ECOWAS): a customs union.',
+        rta_1086: 'African Continental Free Trade Area (AfCFTA): free trade in goods.',
       },
     }),
   },
@@ -407,19 +407,23 @@ export const republicOfCaboVerde = countryModel({
   links: {
     sellsTo: by.links.sellsTo.of(
       {
-        ESP: 0.019898,
-        ITA: 0.0035385,
-        PRT: 0.0027353,
-        USA: 0.00021118,
-        LBY: 0.000046883,
-        ISR: 0.000029146,
         ARE: 0.000010107,
         BEN: 4.1614e-7,
+        ESP: 0.019898,
+        ISR: 0.000029146,
+        ITA: 0.0035385,
+        LBY: 0.000046883,
+        PRT: 0.0027353,
+        USA: 0.00021118,
       },
       2025,
     ),
     ownsCompaniesIn: joined(
-      by.links.ownsCompaniesIn.imfDip.of(
+      by.links.ownsCompaniesIn.imfDip.of({ other: -121700 }, 2025, {
+        at: 'IMF DIP, reported by partners, INWD_D_NETLA_FALL_ALL, counterpart CPV, sum of 64 small pairs',
+        note: 'All pairs come to 0.2 billion dollars, and the total of direct investment abroad in the record by kind to 0.2 billion dollars (2025), a difference of 0.1 billion dollars. Two things make that total larger: it leaves in the loans that companies abroad gave to their owners here, which this table takes off, and some countries value companies there at market prices and here by the books, as the USA does.',
+      }),
+      by.links.ownsCompaniesIn.imfDipMeasured.of(
         { ESP: 128_100_000, ITA: 11_620_000, NLD: 10_580_000, PRT: 74_040_000 },
         2025,
         {
@@ -431,10 +435,6 @@ export const republicOfCaboVerde = countryModel({
           }),
         },
       ),
-      by.links.ownsCompaniesIn.imfDipCompaniesOther.of({ other: -121700 }, 2025, {
-        at: 'IMF DIP, reported by partners, INWD_D_NETLA_FALL_ALL, counterpart CPV, sum of 64 small pairs',
-        note: 'All pairs come to 0.2 billion dollars, and the total of direct investment abroad in the record by kind to 0.2 billion dollars (2025), a difference of 0.1 billion dollars. Two things make that total larger: it leaves in the loans that companies abroad gave to their owners here, which this table takes off, and some countries value companies there at market prices and here by the books, as the USA does.',
-      }),
     ),
   },
 
@@ -522,7 +522,7 @@ export const republicOfCaboVerde = countryModel({
     ),
     workers: estimatedBy(method.sectorSplitCluster),
     soldToHouseholds: estimatedBy(method.fillMedian),
-    soldAbroad: estimatedBy(method.miningExportShareFill, method.fillMedian),
+    soldAbroad: estimatedBy(method.fillMedian, method.miningExportShareFill),
     groups: estimatedBy(method.groupBySectorCluster),
     buildsFor: estimatedBy(method.constructionShareFill),
     capital: estimatedBy(method.capitalFill),
@@ -557,7 +557,7 @@ export const republicOfCaboVerde = countryModel({
   farms: {
     capitalPerWorker: estimatedBy(method.farmCapital),
     workers: by.farms.workers.of(
-      { employees: 0.1911, employers: 0.04923, alone: 0.5286, helping: 0.2311 },
+      { alone: 0.5286, employees: 0.1911, employers: 0.04923, helping: 0.2311 },
       2015,
       { at: 'EMP_TEMP_SEX_STE_ECO_NB, BA:7395, ECO_AGGREGATE_AGR, 2015' },
     ),
@@ -664,8 +664,8 @@ export const republicOfCaboVerde = countryModel({
     livesAs: by.households.livesAs.of(
       {
         alone: 0.06036,
-        couple: 0.0402,
         couple_children: 0.3081,
+        couple: 0.0402,
         parent_alone: 0.1077,
         wider: 0.4836,
       },
@@ -675,8 +675,8 @@ export const republicOfCaboVerde = countryModel({
           'GED_TWAP_HHT_NB, BA:7395, ',
           {
             alone: 'HHT_AGGREGATE_O,',
-            couple: 'HHT_AGGREGATE_C,',
             couple_children: 'HHT_AGGREGATE_K,',
+            couple: 'HHT_AGGREGATE_C,',
             parent_alone: 'HHT_AGGREGATE_L,',
             wider: 'HHT_AGGREGATE_E,',
           },
@@ -686,19 +686,19 @@ export const republicOfCaboVerde = countryModel({
     ),
     atWorkByHousehold: by.households.atWorkByHousehold.of(
       {
-        women: {
-          alone: 0.7533,
-          couple: 0.6989,
-          couple_children: 0.6612,
-          parent_alone: 0.7437,
-          wider: 0.5971,
-        },
         men: {
           alone: 0.7823,
-          couple: 0.803,
           couple_children: 0.8496,
+          couple: 0.803,
           parent_alone: 0.7312,
           wider: 0.6239,
+        },
+        women: {
+          alone: 0.7533,
+          couple_children: 0.6612,
+          couple: 0.6989,
+          parent_alone: 0.7437,
+          wider: 0.5971,
         },
       },
       2015,
@@ -706,16 +706,16 @@ export const republicOfCaboVerde = countryModel({
         at: words(
           'GED_PEPR_SEX_HHT_CHL_RT, BA:7395, ',
           {
-            'women.alone': 'SEX_F, HHT_AGGREGATE_O,',
             'men.alone': 'SEX_M, HHT_AGGREGATE_O,',
-            'women.couple': 'SEX_F, HHT_AGGREGATE_C,',
-            'men.couple': 'SEX_M, HHT_AGGREGATE_C,',
-            'women.couple_children': 'SEX_F, HHT_AGGREGATE_K,',
             'men.couple_children': 'SEX_M, HHT_AGGREGATE_K,',
-            'women.parent_alone': 'SEX_F, HHT_AGGREGATE_L,',
+            'men.couple': 'SEX_M, HHT_AGGREGATE_C,',
             'men.parent_alone': 'SEX_M, HHT_AGGREGATE_L,',
-            'women.wider': 'SEX_F, HHT_AGGREGATE_E,',
             'men.wider': 'SEX_M, HHT_AGGREGATE_E,',
+            'women.alone': 'SEX_F, HHT_AGGREGATE_O,',
+            'women.couple_children': 'SEX_F, HHT_AGGREGATE_K,',
+            'women.couple': 'SEX_F, HHT_AGGREGATE_C,',
+            'women.parent_alone': 'SEX_F, HHT_AGGREGATE_L,',
+            'women.wider': 'SEX_F, HHT_AGGREGATE_E,',
           },
           ' 2015',
         ),

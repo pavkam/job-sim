@@ -6,8 +6,9 @@
 // data/raw/money/targets). Writes data/facts, data/checks, data/sources and data/methods economy_inflation_target.csv.
 // Downloads are parsed, never executed. Needs pdftotext.
 import { execFileSync } from 'node:child_process';
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { mkdirSync } from 'node:fs';
 import { curl } from './lib/download.mjs';
+import { existsSync, readFileSync, save, writeFileSync } from './lib/tables.mjs';
 
 const UA = 'Mozilla/5.0 (compatible; open-data-research/1.0)';
 const READ = new Date().toISOString().slice(0, 10);
@@ -120,3 +121,4 @@ writeFileSync(
     '\n',
 );
 console.log('inflation_target', facts.length, 'places; left out:', missing.join(', ') || 'none');
+await save();

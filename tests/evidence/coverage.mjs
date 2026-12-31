@@ -1,6 +1,6 @@
 // How well is every number that is not our own estimate checked? Per indicator: second source agrees, differs (open or explained), only reread or range or total, or nothing.
 // Usage: node tests/evidence/coverage.mjs   Prints a table and writes .tmp/coverage.json
-import { readdirSync, writeFileSync } from 'node:fs';
+import { readdirSync, writeFileSync } from '../../scripts/data/lib/tables.mjs';
 import { readCsv } from './lib.mjs';
 const checks = new Map();
 const add = (key, r) => {

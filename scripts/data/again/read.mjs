@@ -1,5 +1,5 @@
 /** For checks by someone who did not enter the data: reads the tables of data/ and nothing else. */
-import { readdirSync, readFileSync } from 'node:fs';
+import { readFileSync, readdirSync } from '../lib/tables.mjs';
 
 export function parse(text) {
   const rows = [];

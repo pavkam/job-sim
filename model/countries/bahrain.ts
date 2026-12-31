@@ -32,7 +32,7 @@ export const bahrain = countryModel({
     }),
     deathsOfWorkingAge: estimatedBy(method.workingAgeDeathsFromAdultMortality),
     suicides: by.population.suicides.of(4.66, 2021),
-    beliefs: by.population.beliefs.of({ muslim: 0.742, other: 0.259 }, 2020, {
+    beliefs: by.population.beliefs.of({ other: 0.259, muslim: 0.742 }, 2020, {
       at: 'The World Factbook, edition of January 2026, middle-east/ba, People and Society: Religions',
       note: 'The Factbook lists: Muslim 74.2%, other 25.9% (2020 est). We add up the groups it names into seven.',
     }),
@@ -135,7 +135,7 @@ export const bahrain = countryModel({
         method.detailSplitUs,
       ),
     ),
-    pay: estimatedBy(method.healthPayRelation, method.payByOccupationUsSpread),
+    pay: estimatedBy(method.payByOccupationUsSpread, method.healthPayRelation),
     byIsco: by.jobs.byIsco.of(
       {
         '1': 114_073,
@@ -253,13 +253,13 @@ export const bahrain = countryModel({
   taxation: normalTaxation.adjusted({
     brings: by.taxation.brings.imfWorld.of(
       {
-        income: 0,
-        social: 0,
-        profit: 0,
-        consumption: 0.0321548,
-        property: 0,
-        trade: 0.00472865,
         other: 0,
+        consumption: 0.0321548,
+        income: 0,
+        profit: 0,
+        property: 0,
+        social: 0,
+        trade: 0.00472865,
       },
       2025,
       {
@@ -331,76 +331,76 @@ export const bahrain = countryModel({
     travellersSpend: by.abroad.travellersSpend.of(0.030927, 2025),
     sentAway: by.abroad.sentAway.of(0.0519811, 2025),
     exportsBilledIn: by.abroad.exportsBilledIn.of(
-      { USD: 0.7643, EUR: 0.07399, own: 0.1146, other: 0.04713 },
+      { other: 0.04713, EUR: 0.07399, own: 0.1146, USD: 0.7643 },
       2023,
     ),
     importsBilledIn: by.abroad.importsBilledIn.of(
-      { USD: 0.693, EUR: 0.06536, own: 0.02232, other: 0.2193 },
+      { other: 0.2193, EUR: 0.06536, own: 0.02232, USD: 0.693 },
       2023,
     ),
     soldAtWorldPrice: by.abroad.soldAtWorldPrice.of(
-      { fuel: 0.2461, metals: 0.1504, food: 0.0249 },
+      { food: 0.0249, fuel: 0.2461, metals: 0.1504 },
       2020,
       {
         at: words(
           'World Bank ',
-          { fuel: 'TX.VAL.FUEL.ZS.UN', metals: 'TX.VAL.MMTL.ZS.UN', food: 'TX.VAL.FOOD.ZS.UN' },
+          { food: 'TX.VAL.FOOD.ZS.UN', fuel: 'TX.VAL.FUEL.ZS.UN', metals: 'TX.VAL.MMTL.ZS.UN' },
           ' x TX.VAL.MRCH.CD.WT / BX.GSR.GNFS.CD, mean of 2018, 2019, 2020',
         ),
       },
     ),
     boughtAtWorldPrice: by.abroad.boughtAtWorldPrice.of(
-      { fuel: 0.0158, metals: 0.1038, food: 0.0678 },
+      { food: 0.0678, fuel: 0.0158, metals: 0.1038 },
       2024,
       {
         at: words(
           'World Bank ',
-          { fuel: 'TM.VAL.FUEL.ZS.UN', metals: 'TM.VAL.MMTL.ZS.UN', food: 'TM.VAL.FOOD.ZS.UN' },
+          { food: 'TM.VAL.FOOD.ZS.UN', fuel: 'TM.VAL.FUEL.ZS.UN', metals: 'TM.VAL.MMTL.ZS.UN' },
           ' x TM.VAL.MRCH.CD.WT / BM.GSR.GNFS.CD, mean of 2022, 2023, 2024',
         ),
       },
     ),
     countryOwnsAbroad: by.abroad.countryOwnsAbroad.imfIipKinds.of(
-      { all: 3.716, direct: 0.4788, shares: 0.1841, bonds: 1.056, loans: 1.899, reserves: 0.09685 },
+      { all: 3.716, bonds: 1.056, direct: 0.4788, loans: 1.899, reserves: 0.09685, shares: 0.1841 },
       2024,
       {
         at: words(
           'IMF IIP, BHR, A_P, ',
           {
             all: 'IIP,',
-            direct: 'D,',
-            shares: 'P_F5_MV,',
             bonds: 'P_F3_MV,',
+            direct: 'D,',
             loans: 'O,',
             reserves: 'R,',
+            shares: 'P_F5_MV,',
           },
           ' US dollars, 2024',
         ),
       },
     ),
     countryOwesAbroad: by.abroad.countryOwesAbroad.of(
-      { all: 3.129, direct: 0.9816, bonds: 0.7315, loans: 1.415 },
+      { all: 3.129, bonds: 0.7315, direct: 0.9816, loans: 1.415 },
       2024,
       {
         at: words(
           'IMF IIP, BHR, L_P, ',
-          { all: 'IIP,', direct: 'D,', bonds: 'P_F3_MV,', loans: 'O,' },
+          { all: 'IIP,', bonds: 'P_F3_MV,', direct: 'D,', loans: 'O,' },
           ' US dollars, 2024',
         ),
       },
     ),
     earns: by.abroad.earns.of(
-      { all: 0.1178, direct: 0.1178, shares: 0.007476, bonds: 0.03018, loans: 0.06467 },
+      { all: 0.1178, bonds: 0.03018, direct: 0.1178, loans: 0.06467, shares: 0.007476 },
       2024,
       {
         at: words(
           'IMF BOP, BHR, CD_T, ',
           {
             all: '_T_F_D4P,',
-            direct: 'D_F_D4P,',
-            shares: 'P_F5_D4S,',
             bonds: 'P_F3_D41,',
+            direct: 'D_F_D4P,',
             loans: 'O_F_D4P,',
+            shares: 'P_F5_D4S,',
           },
           ' US dollars, 2024',
         ),
@@ -408,7 +408,7 @@ export const bahrain = countryModel({
       },
     ),
     pays: by.abroad.pays.of(
-      { all: 0.1881, direct: 0.1881, shares: 0, bonds: 0.05209, loans: 0.0884 },
+      { all: 0.1881, bonds: 0.05209, direct: 0.1881, loans: 0.0884, shares: 0 },
       2024,
       { note: { all: 'The kinds given leave -14.0% of GDP without a name.', rest: '' } },
     ),
@@ -542,7 +542,7 @@ export const bahrain = countryModel({
     workForThemselves: estimatedBy(method.fillMedian),
     workers: estimatedBy(method.sectorSplitCluster),
     soldToHouseholds: estimatedBy(method.fillMedian),
-    soldAbroad: estimatedBy(method.miningExportShareFill, method.fillMedian),
+    soldAbroad: estimatedBy(method.fillMedian, method.miningExportShareFill),
     groups: estimatedBy(method.groupBySectorCluster),
     buildsFor: estimatedBy(method.constructionShareFill),
     capital: estimatedBy(method.capitalFill),

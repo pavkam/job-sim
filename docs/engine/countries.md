@@ -30,9 +30,9 @@ The types, in [`define.ts`](../../src/engine/model/define.ts):
 
 ## Steps
 
-1. **Research first.** Find what really differs, in sources you opened, and add them to `data/sources` with the place in them. Facts the definition needs, such as the share of people in public flats, go to `data/facts` with their provenance, like every other number (see the data rules in `AGENTS.md`).
+1. **Research first.** Find what really differs, in sources you opened, and add them to `model/sources.ts` with the place in them. Facts the definition needs, such as the share of people in public flats, go to `model/` with their provenance, like every other number (see the data rules in `AGENTS.md`).
 2. **Write the definition** and add it to the `WRITTEN` map in [`define.ts`](../../src/engine/model/define.ts). Every choice gets a `why`.
-3. **Run the tests.** [`define.test.ts`](../../src/engine/model/define.test.ts) checks that every source named exists in `data/sources` and has a place in it. [`definitionOf`](../../src/engine/model/define.ts) refuses a definition that asks for an implementation the engine can't run yet, or a mix with two parts that take the rest. It fails at once rather than quietly running the standard.
+3. **Run the tests.** [`define.test.ts`](../../src/engine/model/define.test.ts) checks that every source named exists in `model/sources.ts` and has a place in it. [`definitionOf`](../../src/engine/model/define.ts) refuses a definition that asks for an implementation the engine can't run yet, or a mix with two parts that take the rest. It fails at once rather than quietly running the standard.
 4. **Look at the run.** The engine picks each block from the definition at the start of a run, in [`beginRun`](../../src/engine/model/run.ts): housing in [`beginHousing`](../../src/engine/model/housing.ts), money in [`beginMoney`](../../src/engine/model/money.ts), the kinds of business in [`industriesOf`](../../src/engine/model/industries.ts). The order of a month doesn't change ([`runMonth`](../../src/engine/model/month.ts)).
 
 ## Singapore and Ghana
@@ -63,7 +63,7 @@ Today both run by the standard rules with their own facts. In Ghana that already
 
 ## Countries as code
 
-All 180 countries that can be simulated stand in `model/` as typed objects ([the decision](../decisions/world-as-code.md)), beside the tables in `data/`. The app is built from `model/`: `npm run data` reads every record there, checks it and writes the files that the app loads (`model/rows.ts`, `scripts/build-data`). The tables are still where a new fact is entered, and the same commit writes `model/` anew from them (see the end of this page). `WORLD=check npx vitest run --project logic model` holds both to the same numbers, years, origins, places, notes and results, for every country.
+All 180 countries that can be simulated stand in `model/` as typed objects ([the decision](../decisions/world-as-code.md)). They are the only place of a fact: `npm run data` reads every record there, checks it and writes the files that the app loads (`model/rows.ts`, `scripts/build-data`). Only the lists of places, groups and kinds of work stand elsewhere, in `data/taxonomy/`.
 
 56 more places are only on the map, because nobody counted who works there, so they can't be simulated: Monaco, Greenland, Heard Island. They stand in `model/places/`, with what was published of them and what we worked out from it. An estimate that only says what similar countries are like isn't known of the place, so it stays out.
 
@@ -87,4 +87,19 @@ All 180 countries that can be simulated stand in `model/` as typed objects ([the
 
 Objects carry functions, and those can't travel to the worker of the app. So `model/pack.ts` makes the same flat facts of a country that the app loads today, and the engine makes the objects again from them.
 
-`node scripts/world/convert.mjs --anew all` writes all of this from the tables. For now nobody changes a country by hand, since the next run would write over it: change the table, run the script, then `npm run data`, which names every record in which something is missing or doesn't fit. Check with the command above. The script goes with the tables.
+**To bring many numbers at once**, let a script do it. It says which rows are its own, reads what others know and puts its rows in their place:
+
+```js
+import { keep, records } from '../world/records.mjs';
+
+const mine = row => row.method_id === 'm_capital_cost_fill';
+const known = await records('facts', { without: mine });
+// … work out the rows, with the cells that AGENTS.md lists
+await keep({ by: 'researcher-1', mine, facts, checks, sources, methods });
+```
+
+Effects are given by topic, all of it at once: `keep({ topic: 'housing', effects })` writes `model/effects/housing.ts`. `keep` changes only the lines whose numbers changed. What a person wrote beside them stays, and where both changed the same line it writes nothing and shows the two. An estimate never takes the place of a published number. Afterwards it names the checks that were made of a number that is no longer the same. The older scripts say `readTable('data/facts/economy.csv')`: `scripts/data/lib/tables.mjs` answers with the same records from `model/`, and `await save()` puts back what they wrote. No such file exists.
+
+A branch from before 2026-12-30 still has tables. `git switch -c NEW main`, then `node scripts/world/take.mjs OLD` brings it over with its scripts and puts only what it changed into `model/`.
+
+`node scripts/world/again.mjs` says whether `model/` is laid out as a script would write it, and `--write` puts it so. Run it after a larger change by hand.

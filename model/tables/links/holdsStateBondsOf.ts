@@ -8,20 +8,20 @@ import type { ByCountry } from '../../kit/estimate';
 const listImfHoldings = measures(
   'dollars',
   from.imfHoldings,
-  'IMF PIP (formerly CPIS), {code} on {cell}, debt securities, issuer general government (S13), end of {year}',
-  {
-    error: noneKnown,
-    note: 'Bonds of the state of {cell} held by residents of {code}, end of {year}, as {code} reports them.',
-  },
-);
-const listImfHoldingsPairsFloor = measures(
-  'dollars',
-  from.imfHoldings,
   'Sum of 206 smaller pairs of the same source',
   {
     error: noneKnown,
     note: 'All partners each below 0.1% of the GDP of {code}, 206 of them, added up.',
     method: method.pairsFloor,
+  },
+);
+const listImfHoldingsMeasured = measures(
+  'dollars',
+  from.imfHoldings,
+  'IMF PIP (formerly CPIS), {code} on {cell}, debt securities, issuer general government (S13), end of {year}',
+  {
+    error: noneKnown,
+    note: 'Bonds of the state of {cell} held by residents of {code}, end of {year}, as {code} reports them.',
   },
 );
 const listUsTicHolders = measures(
@@ -36,7 +36,11 @@ const listUsTicHolders = measures(
 
 export const holdsStateBondsOf = {
   ALB: joined(
-    listImfHoldings.of(
+    listImfHoldings.of({ other: 328_100_000 }, 2025, {
+      at: 'Sum of 32 smaller pairs of the same source',
+      note: 'All partners each below 0.1% of the GDP of ALB, 32 of them, added up.',
+    }),
+    listImfHoldingsMeasured.of(
       {
         AUT: 178_600_000,
         BEL: 611_800_000,
@@ -53,14 +57,13 @@ export const holdsStateBondsOf = {
       },
       2025,
     ),
-    listImfHoldingsPairsFloor.of({ other: 328_100_000 }, 2025, {
-      at: 'Sum of 32 smaller pairs of the same source',
-      note: 'All partners each below 0.1% of the GDP of ALB, 32 of them, added up.',
-    }),
   ),
   AUT: joined(
-    listUsTicHolders.of({ USA: 6_193_000_000 }, 2025),
-    listImfHoldings.of(
+    listImfHoldings.of({ other: 8_592_000_000 }, 2025, {
+      at: 'Sum of 205 smaller pairs of the same source',
+      note: 'All partners each below 0.1% of the GDP of AUT, 205 of them, added up.',
+    }),
+    listImfHoldingsMeasured.of(
       {
         BEL: 6_754_000_000,
         BGR: 958_800_000,
@@ -85,17 +88,14 @@ export const holdsStateBondsOf = {
       },
       2025,
     ),
-    listImfHoldingsPairsFloor.of({ other: 8_592_000_000 }, 2025, {
-      at: 'Sum of 205 smaller pairs of the same source',
-      note: 'All partners each below 0.1% of the GDP of AUT, 205 of them, added up.',
-    }),
+    listUsTicHolders.of({ USA: 6_193_000_000 }, 2025),
   ),
   BEL: joined(
-    listUsTicHolders.of({ USA: 477_300_000_000 }, 2025, {
-      at: 'US Treasury TIC, table 3, column for_treas_pos, Belgium, 2025-12: 477289 million dollars',
-      note: 'US Treasury securities held in Belgium, by households, companies, banks, funds and the central bank, end of 2025. Counted for all countries by where they are kept, not by who owns them. Much of it is held there for owners elsewhere (custody, funds, companies that pass money through), so the real owners may be in other countries.',
+    listImfHoldings.of({ other: 6_547_000_000 }, 2025, {
+      at: 'Sum of 208 smaller pairs of the same source',
+      note: 'All partners each below 0.1% of the GDP of BEL, 208 of them, added up.',
     }),
-    listImfHoldings.of(
+    listImfHoldingsMeasured.of(
       {
         AUT: 9_588_000_000,
         BGR: 850_700_000,
@@ -120,13 +120,14 @@ export const holdsStateBondsOf = {
         note: 'Bonds of the state of {cell} held by residents of BEL, end of 2025, as BEL reports them. Much of it is held there for owners elsewhere (custody, funds, companies that pass money through), so the real owners may be in other countries.',
       },
     ),
-    listImfHoldingsPairsFloor.of({ other: 6_547_000_000 }, 2025, {
-      at: 'Sum of 208 smaller pairs of the same source',
-      note: 'All partners each below 0.1% of the GDP of BEL, 208 of them, added up.',
+    listUsTicHolders.of({ USA: 477_300_000_000 }, 2025, {
+      at: 'US Treasury TIC, table 3, column for_treas_pos, Belgium, 2025-12: 477289 million dollars',
+      note: 'US Treasury securities held in Belgium, by households, companies, banks, funds and the central bank, end of 2025. Counted for all countries by where they are kept, not by who owns them. Much of it is held there for owners elsewhere (custody, funds, companies that pass money through), so the real owners may be in other countries.',
     }),
   ),
   BGR: joined(
-    listImfHoldings.of(
+    listImfHoldings.of({ other: 1_332_000_000 }, 2025),
+    listImfHoldingsMeasured.of(
       {
         AUT: 184_800_000,
         BEL: 566_200_000,
@@ -150,14 +151,13 @@ export const holdsStateBondsOf = {
       },
       2025,
     ),
-    listImfHoldingsPairsFloor.of({ other: 1_332_000_000 }, 2025),
   ),
   CYP: joined(
-    listUsTicHolders.of({ USA: 875_000_000 }, 2025, {
-      at: 'US Treasury TIC, table 3, column for_treas_pos, Cyprus, 2025-12: 875 million dollars',
-      note: 'US Treasury securities held in Cyprus, by households, companies, banks, funds and the central bank, end of 2025. Counted for all countries by where they are kept, not by who owns them. Much of it is held there for owners elsewhere (custody, funds, companies that pass money through), so the real owners may be in other countries.',
+    listImfHoldings.of({ other: 293_000_000 }, 2025, {
+      at: 'Sum of 177 smaller pairs of the same source',
+      note: 'All partners each below 0.1% of the GDP of CYP, 177 of them, added up.',
     }),
-    listImfHoldings.of(
+    listImfHoldingsMeasured.of(
       {
         AUT: 409_300_000,
         BEL: 769_600_000,
@@ -191,16 +191,17 @@ export const holdsStateBondsOf = {
         note: 'Bonds of the state of {cell} held by residents of CYP, end of 2025, as CYP reports them. Much of it is held there for owners elsewhere (custody, funds, companies that pass money through), so the real owners may be in other countries.',
       },
     ),
-    listImfHoldingsPairsFloor.of({ other: 293_000_000 }, 2025, {
-      at: 'Sum of 177 smaller pairs of the same source',
-      note: 'All partners each below 0.1% of the GDP of CYP, 177 of them, added up.',
+    listUsTicHolders.of({ USA: 875_000_000 }, 2025, {
+      at: 'US Treasury TIC, table 3, column for_treas_pos, Cyprus, 2025-12: 875 million dollars',
+      note: 'US Treasury securities held in Cyprus, by households, companies, banks, funds and the central bank, end of 2025. Counted for all countries by where they are kept, not by who owns them. Much of it is held there for owners elsewhere (custody, funds, companies that pass money through), so the real owners may be in other countries.',
     }),
   ),
   DEU: joined(
-    listUsTicHolders.of({ USA: 103_100_000_000 }, 2025, {
-      at: 'US Treasury TIC, table 3, column for_treas_pos, Germany, 2025-12: 103071 million dollars',
+    listImfHoldings.of({ other: 93_160_000_000 }, 2025, {
+      at: 'Sum of 204 smaller pairs of the same source',
+      note: 'All partners each below 0.1% of the GDP of DEU, 204 of them, added up.',
     }),
-    listImfHoldings.of(
+    listImfHoldingsMeasured.of(
       {
         AUS: 6_502_000_000,
         AUT: 54_220_000_000,
@@ -226,16 +227,16 @@ export const holdsStateBondsOf = {
       },
       2025,
     ),
-    listImfHoldingsPairsFloor.of({ other: 93_160_000_000 }, 2025, {
-      at: 'Sum of 204 smaller pairs of the same source',
-      note: 'All partners each below 0.1% of the GDP of DEU, 204 of them, added up.',
+    listUsTicHolders.of({ USA: 103_100_000_000 }, 2025, {
+      at: 'US Treasury TIC, table 3, column for_treas_pos, Germany, 2025-12: 103071 million dollars',
     }),
   ),
   FIN: joined(
-    listUsTicHolders.of({ USA: 10_550_000_000 }, 2025, {
-      at: 'US Treasury TIC, table 3, column for_treas_pos, Finland, 2025-12: 10552 million dollars',
+    listImfHoldings.of({ other: 5_828_000_000 }, 2025, {
+      at: 'Sum of 77 smaller pairs of the same source',
+      note: 'All partners each below 0.1% of the GDP of FIN, 77 of them, added up.',
     }),
-    listImfHoldings.of(
+    listImfHoldingsMeasured.of(
       {
         AUT: 1_047_000_000,
         BEL: 1_236_000_000,
@@ -255,16 +256,16 @@ export const holdsStateBondsOf = {
       },
       2025,
     ),
-    listImfHoldingsPairsFloor.of({ other: 5_828_000_000 }, 2025, {
-      at: 'Sum of 77 smaller pairs of the same source',
-      note: 'All partners each below 0.1% of the GDP of FIN, 77 of them, added up.',
+    listUsTicHolders.of({ USA: 10_550_000_000 }, 2025, {
+      at: 'US Treasury TIC, table 3, column for_treas_pos, Finland, 2025-12: 10552 million dollars',
     }),
   ),
   FRA: joined(
-    listUsTicHolders.of({ USA: 368_900_000_000 }, 2025, {
-      at: 'US Treasury TIC, table 3, column for_treas_pos, France, 2025-12: 368902 million dollars',
+    listImfHoldings.of({ other: 29_120_000_000 }, 2025, {
+      at: 'Sum of 98 smaller pairs of the same source',
+      note: 'All partners each below 0.1% of the GDP of FRA, 98 of them, added up.',
     }),
-    listImfHoldings.of(
+    listImfHoldingsMeasured.of(
       {
         AUT: 27_020_000_000,
         BEL: 64_070_000_000,
@@ -287,16 +288,16 @@ export const holdsStateBondsOf = {
       },
       2025,
     ),
-    listImfHoldingsPairsFloor.of({ other: 29_120_000_000 }, 2025, {
-      at: 'Sum of 98 smaller pairs of the same source',
-      note: 'All partners each below 0.1% of the GDP of FRA, 98 of them, added up.',
+    listUsTicHolders.of({ USA: 368_900_000_000 }, 2025, {
+      at: 'US Treasury TIC, table 3, column for_treas_pos, France, 2025-12: 368902 million dollars',
     }),
   ),
   ITA: joined(
-    listUsTicHolders.of({ USA: 62_130_000_000 }, 2025, {
-      at: 'US Treasury TIC, table 3, column for_treas_pos, Italy, 2025-12: 62134 million dollars',
+    listImfHoldings.of({ other: 41_280_000_000 }, 2025, {
+      at: 'Sum of 210 smaller pairs of the same source',
+      note: 'All partners each below 0.1% of the GDP of ITA, 210 of them, added up.',
     }),
-    listImfHoldings.of(
+    listImfHoldingsMeasured.of(
       {
         AUT: 13_120_000_000,
         BEL: 29_460_000_000,
@@ -316,13 +317,16 @@ export const holdsStateBondsOf = {
       },
       2025,
     ),
-    listImfHoldingsPairsFloor.of({ other: 41_280_000_000 }, 2025, {
-      at: 'Sum of 210 smaller pairs of the same source',
-      note: 'All partners each below 0.1% of the GDP of ITA, 210 of them, added up.',
+    listUsTicHolders.of({ USA: 62_130_000_000 }, 2025, {
+      at: 'US Treasury TIC, table 3, column for_treas_pos, Italy, 2025-12: 62134 million dollars',
     }),
   ),
   LTU: joined(
-    listImfHoldings.of(
+    listImfHoldings.of({ other: 504_600_000 }, 2025, {
+      at: 'Sum of 211 smaller pairs of the same source',
+      note: 'All partners each below 0.1% of the GDP of LTU, 211 of them, added up.',
+    }),
+    listImfHoldingsMeasured.of(
       {
         AUT: 571_300_000,
         BEL: 1_295_000_000,
@@ -341,13 +345,13 @@ export const holdsStateBondsOf = {
       },
       2025,
     ),
-    listImfHoldingsPairsFloor.of({ other: 504_600_000 }, 2025, {
-      at: 'Sum of 211 smaller pairs of the same source',
-      note: 'All partners each below 0.1% of the GDP of LTU, 211 of them, added up.',
-    }),
   ),
   LVA: joined(
-    listImfHoldings.of(
+    listImfHoldings.of({ other: 338_400_000 }, 2025, {
+      at: 'Sum of 64 smaller pairs of the same source',
+      note: 'All partners each below 0.1% of the GDP of LVA, 64 of them, added up.',
+    }),
+    listImfHoldingsMeasured.of(
       {
         AUT: 70_500_000,
         BEL: 71_680_000,
@@ -364,13 +368,10 @@ export const holdsStateBondsOf = {
       },
       2025,
     ),
-    listImfHoldingsPairsFloor.of({ other: 338_400_000 }, 2025, {
-      at: 'Sum of 64 smaller pairs of the same source',
-      note: 'All partners each below 0.1% of the GDP of LVA, 64 of them, added up.',
-    }),
   ),
   SVN: joined(
-    listImfHoldings.of(
+    listImfHoldings.of({ other: 824_100_000 }, 2025),
+    listImfHoldingsMeasured.of(
       {
         AUT: 690_300_000,
         BEL: 2_098_000_000,
@@ -394,6 +395,5 @@ export const holdsStateBondsOf = {
       },
       2025,
     ),
-    listImfHoldingsPairsFloor.of({ other: 824_100_000 }, 2025),
   ),
 } satisfies ByCountry;

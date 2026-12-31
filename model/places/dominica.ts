@@ -28,7 +28,7 @@ export const dominica = placeOnMap({
     }),
     deathsOfWorkingAge: estimatedBy(method.workingAgeDeathsFromAdultMortality),
     beliefs: by.population.beliefs.of(
-      { christian: 0.837, unaffiliated: 0.094, other: 0.068 },
+      { other: 0.068, christian: 0.837, unaffiliated: 0.094 },
       2011,
       {
         at: 'The World Factbook, edition of January 2026, central-america-n-caribbean/do, People and Society: Religions',
@@ -100,7 +100,7 @@ export const dominica = placeOnMap({
     }),
     assetsAbroad: by.state.assetsAbroad.of(0.0301, 2025),
     stateOwesTo: by.state.stateOwesTo.imfMfs.of(
-      { abroad: 0.6659, central_bank: 0.009967, banks: 0.206, funds: 0, others: 0.1181 },
+      { abroad: 0.6659, banks: 0.206, central_bank: 0.009967, funds: 0, others: 0.1181 },
       2025,
       {
         at: 'IMF MFS_CBS, MFS_ODC, MFS_OFC, DMA, 2025, claims on central (S1311MIXED) and on state and local government (S13M1), over WEO GGXWDG_NGDP x NGDP. Abroad: World Bank external debt statistics DT.DOD.DECT.CD.GG.AR.US over WEO debt, end of 2025',
@@ -121,26 +121,26 @@ export const dominica = placeOnMap({
   taxation: {
     brings: by.taxation.brings.imfWorld.of(
       {
-        income: 0.0180148,
-        social: 0,
-        profit: 0.0157999,
-        consumption: 0.127463,
-        property: 0.00578126,
-        trade: 0.0457749,
         other: 0.0092005,
+        consumption: 0.127463,
+        income: 0.0180148,
+        profit: 0.0157999,
+        property: 0.00578126,
+        social: 0,
+        trade: 0.0457749,
       },
       2025,
       {
         at: words(
           'IMF WoRLD, sector S1311MIXED, 2024: taxes G11 + social security contributions G121, 22.28% of GDP; this kind is ',
           {
-            income: '8.1%',
-            social: '0.0%',
-            profit: '7.1%',
-            consumption: '57.4%',
-            property: '2.6%',
-            trade: '20.6%',
             other: '4.1%',
+            consumption: '57.4%',
+            income: '8.1%',
+            profit: '7.1%',
+            property: '2.6%',
+            social: '0.0%',
+            trade: '20.6%',
           },
           ' of the taxes, applied to tax_revenue',
         ),
@@ -190,42 +190,42 @@ export const dominica = placeOnMap({
     countryOwnsAbroad: by.abroad.countryOwnsAbroad.imfIipKinds.of(
       {
         all: 1.14,
-        direct: 0.00342,
-        shares: 0.06713,
         bonds: 0.1302,
+        derivatives: 0,
+        direct: 0.00342,
         loans: 0.7382,
         reserves: 0.2006,
-        derivatives: 0,
+        shares: 0.06713,
       },
       2025,
     ),
     countryOwesAbroad: by.abroad.countryOwesAbroad.of(
       {
         all: 1.838,
-        direct: 0.9054,
-        shares: 0.003682,
         bonds: 0.06477,
-        loans: 0.8639,
         derivatives: 0,
+        direct: 0.9054,
+        loans: 0.8639,
+        shares: 0.003682,
       },
       2025,
     ),
     earns: by.abroad.earns.of(
-      { all: 0.00982, direct: 0, shares: 0.001341, bonds: 0.004023, loans: 0.004456, reserves: 0 },
+      { all: 0.00982, bonds: 0.004023, direct: 0, loans: 0.004456, reserves: 0, shares: 0.001341 },
       2025,
     ),
     pays: by.abroad.pays.of(
-      { all: 0.03703, direct: 0.02335, shares: 0, bonds: 0.00365, loans: 0.01003 },
+      { all: 0.03703, bonds: 0.00365, direct: 0.02335, loans: 0.01003, shares: 0 },
       2025,
     ),
     stateDebtAbroadIn: by.abroad.stateDebtAbroadIn.of(
-      { USD: 0.9004, EUR: 0.001291, other: 0.09835 },
+      { other: 0.09835, EUR: 0.001291, USD: 0.9004 },
       2025,
     ),
     countryOwnsAbroadIn: estimatedBy(method.currencySharesFilled),
     countryOwesAbroadIn: estimatedBy(method.currencySharesFilled),
     agreements: by.abroad.agreements.wtoRta.of(
-      { rta_1097: 2021, rta_141: 1974, rta_605: 2008 },
+      { rta_141: 1974, rta_605: 2008, rta_1097: 2021 },
       2026,
     ),
   },

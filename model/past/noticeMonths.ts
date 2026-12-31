@@ -8,39 +8,21 @@ export const numbers: readonly Then[] = [
   ...past(
     'measured',
     from.wbEmployingWorkers,
-    'Panel 2003-2019, EW2009, Greece, Notice period for redundancy dismissal, 1 year of tenure: 0 weeks',
+    'Panel 2003-2019, EW2015, Brazil São Paulo, Notice period for redundancy dismissal, 1 year of tenure: 4.71 weeks',
     {
       note: 'Months between being told and the end of the job, as the law asks',
       method: method.weeksToMonths,
     },
-  ).of({ GRC: { '2008.y1': 0 } }),
+  ).of({ BRA: { '2014.y1': 1.088 } }),
   ...past(
     'measured',
     from.wbEmployingWorkers,
-    'Panel 2003-2019, EW2009, Greece, Notice period for redundancy dismissal, {a} years of tenure: 0 weeks',
+    'Panel 2003-2019, EW2015, Brazil São Paulo, Notice period for redundancy dismissal, {a} years of tenure: {b} weeks',
     {
       note: 'Months between being told and the end of the job, as the law asks',
       method: method.weeksToMonths,
     },
-  ).with(['a'], { GRC: { '2008.y5': [0, 5], '2008.y10': [0, 10] } }),
-  ...past(
-    'measured',
-    from.wbEmployingWorkers,
-    'Panel 2003-2019, EW2008, Spain, Notice period for redundancy dismissal, 1 year of tenure: 4.29 weeks',
-    {
-      note: 'Months between being told and the end of the job, as the law asks',
-      method: method.weeksToMonths,
-    },
-  ).of({ ESP: { '2007.y1': 0.989 } }),
-  ...past(
-    'measured',
-    from.wbEmployingWorkers,
-    'Panel 2003-2019, EW2008, Spain, Notice period for redundancy dismissal, {a} years of tenure: 4.29 weeks',
-    {
-      note: 'Months between being told and the end of the job, as the law asks',
-      method: method.weeksToMonths,
-    },
-  ).with(['a'], { ESP: { '2007.y5': [0.989, 5], '2007.y10': [0.989, 10] } }),
+  ).with(['a', 'b'], { BRA: { '2014.y5': [1.484, 5, 6.43], '2014.y10': [1.978, 10, 8.57] } }),
   ...past(
     'measured',
     from.wbEmployingWorkers,
@@ -62,39 +44,39 @@ export const numbers: readonly Then[] = [
   ...past(
     'measured',
     from.wbEmployingWorkers,
-    'Panel 2003-2019, EW2008, United States New York City, Notice period for redundancy dismissal, 1 year of tenure: 0 weeks',
+    'Panel 2003-2019, EW2008, Spain, Notice period for redundancy dismissal, 1 year of tenure: 4.29 weeks',
     {
       note: 'Months between being told and the end of the job, as the law asks',
       method: method.weeksToMonths,
     },
-  ).of({ USA: { '2007.y1': 0 } }),
+  ).of({ ESP: { '2007.y1': 0.989 } }),
   ...past(
     'measured',
     from.wbEmployingWorkers,
-    'Panel 2003-2019, EW2008, United States New York City, Notice period for redundancy dismissal, {a} years of tenure: 0 weeks',
+    'Panel 2003-2019, EW2008, Spain, Notice period for redundancy dismissal, {a} years of tenure: 4.29 weeks',
     {
       note: 'Months between being told and the end of the job, as the law asks',
       method: method.weeksToMonths,
     },
-  ).with(['a'], { USA: { '2007.y5': [0, 5], '2007.y10': [0, 10] } }),
+  ).with(['a'], { ESP: { '2007.y5': [0.989, 5], '2007.y10': [0.989, 10] } }),
   ...past(
     'measured',
     from.wbEmployingWorkers,
-    'Panel 2003-2019, EW2015, Brazil São Paulo, Notice period for redundancy dismissal, 1 year of tenure: 4.71 weeks',
+    'Panel 2003-2019, EW2009, Greece, Notice period for redundancy dismissal, 1 year of tenure: 0 weeks',
     {
       note: 'Months between being told and the end of the job, as the law asks',
       method: method.weeksToMonths,
     },
-  ).of({ BRA: { '2014.y1': 1.088 } }),
+  ).of({ GRC: { '2008.y1': 0 } }),
   ...past(
     'measured',
     from.wbEmployingWorkers,
-    'Panel 2003-2019, EW2015, Brazil São Paulo, Notice period for redundancy dismissal, {a} years of tenure: {b} weeks',
+    'Panel 2003-2019, EW2009, Greece, Notice period for redundancy dismissal, {a} years of tenure: 0 weeks',
     {
       note: 'Months between being told and the end of the job, as the law asks',
       method: method.weeksToMonths,
     },
-  ).with(['a', 'b'], { BRA: { '2014.y5': [1.484, 5, 6.43], '2014.y10': [1.978, 10, 8.57] } }),
+  ).with(['a'], { GRC: { '2008.y5': [0, 5], '2008.y10': [0, 10] } }),
   ...past(
     'measured',
     from.wbEmployingWorkers,
@@ -113,6 +95,24 @@ export const numbers: readonly Then[] = [
       method: method.weeksToMonths,
     },
   ).with(['a'], { SAU: { '2016.y5': [1.978, 5], '2016.y10': [1.978, 10] } }),
+  ...past(
+    'measured',
+    from.wbEmployingWorkers,
+    'Panel 2003-2019, EW2008, United States New York City, Notice period for redundancy dismissal, 1 year of tenure: 0 weeks',
+    {
+      note: 'Months between being told and the end of the job, as the law asks',
+      method: method.weeksToMonths,
+    },
+  ).of({ USA: { '2007.y1': 0 } }),
+  ...past(
+    'measured',
+    from.wbEmployingWorkers,
+    'Panel 2003-2019, EW2008, United States New York City, Notice period for redundancy dismissal, {a} years of tenure: 0 weeks',
+    {
+      note: 'Months between being told and the end of the job, as the law asks',
+      method: method.weeksToMonths,
+    },
+  ).with(['a'], { USA: { '2007.y5': [0, 5], '2007.y10': [0, 10] } }),
 ];
 export const checks: readonly Check[] = [
   check(
@@ -123,5 +123,5 @@ export const checks: readonly Check[] = [
     'From 0 to 60 months; no second source for this year',
   )
     .own()
-    .of({ 'GRC ESP DEU USA BRA SAU': every(3) }),
+    .of({ 'BRA DEU ESP GRC SAU USA': every(3) }),
 ];

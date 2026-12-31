@@ -157,11 +157,11 @@ export const software = {
   group: 'knowledge',
   occupations: ['software'],
   attributes: { pay: { fact: 'pay_by_occupation', category: 'software' }, savings: { fact: 'liquid_savings_months', category: 'software' } },
-  behaviour: { use: 'standard', why: { judgement: 'No study yet shows another reaction; ratios in data/effects/cohorts.csv' } },
+  behaviour: { use: 'standard', why: { judgement: 'No study yet shows another reaction; ratios in model/effects/cohorts.ts' } },
 } as const satisfies CohortDefinition;
 ```
 
-**What the sketches show about the interface.** (1) A mix needs shares from facts, with at most one `'rest'`; shares above 1 fail the build. (2) `money` and `stateSpending` don't exist today; their `standard` must be today's behaviour, so leaving them out of `fromFacts` changes nothing. (3) Housing has to leave `finance`: `public_lease_fund` takes arrears from the savings fund before the bank, and `family_self_built` has almost no mortgages and rent paid ahead. (4) A choice the app shows needs a `why`; a test fails on a `source` that `data/sources` lacks.
+**What the sketches show about the interface.** (1) A mix needs shares from facts, with at most one `'rest'`; shares above 1 fail the build. (2) `money` and `stateSpending` don't exist today; their `standard` must be today's behaviour, so leaving them out of `fromFacts` changes nothing. (3) Housing has to leave `finance`: `public_lease_fund` takes arrears from the savings fund before the bank, and `family_self_built` has almost no mortgages and rent paid ahead. (4) A choice the app shows needs a `why`; a test fails on a `source` that `model/sources.ts` lacks.
 
 **What the user sees.** Under the country's name: _"Singapore: defined in code, 6 choices"_ or _"Made from its facts, with the standard rules"_. The (i) lists each choice: _"Housing works differently here: most people live in public flats paid from a savings fund (source, page)"_. In a result's (i), a cause names the implementation that moved it.
 

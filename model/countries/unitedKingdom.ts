@@ -31,7 +31,7 @@ export const unitedKingdom = countryModel({
     deathsOfWorkingAge: estimatedBy(method.workingAgeDeathsFromAdultMortality),
     suicides: by.population.suicides.of(9.55, 2021),
     beliefs: by.population.beliefs.of(
-      { christian: 0.595, muslim: 0.044, unaffiliated: 0.257, hindu: 0.013, other: 0.092 },
+      { other: 0.092, christian: 0.595, hindu: 0.013, muslim: 0.044, unaffiliated: 0.257 },
       2011,
       {
         at: 'The World Factbook, edition of January 2026, europe/uk, People and Society: Religions',
@@ -103,7 +103,7 @@ export const unitedKingdom = countryModel({
     lowestPay: by.work.lowestPay.oecdMinimumWage.of(0.619, 2025),
     agreementsCover: by.work.agreementsCover.oecdAgreements.of(0.399, 2025),
     workplaces: by.work.workplaces.oecdCompanySize.of(
-      { small: 0.1933, middle: 0.1863, large: 0.6204 },
+      { large: 0.6204, middle: 0.1863, small: 0.1933 },
       2018,
     ),
     payWhereTheyCameFrom: estimatedBy(method.migrantsHome),
@@ -242,8 +242,8 @@ export const unitedKingdom = countryModel({
     stateOwesTo: measured(
       share({
         abroad: 0.3341,
-        central_bank: 0.1614,
         banks: 0.1121,
+        central_bank: 0.1614,
         funds: 0.3907,
         others: 0.001704,
       }),
@@ -259,7 +259,7 @@ export const unitedKingdom = countryModel({
       method.debtHolders,
     ),
     invests: by.state.invests.oecdGovernmentAccounts.of(0.03354, 2025),
-    stateOwesIn: by.state.stateOwesIn.wbPublicDebtCurrency.of({ own: 0.9935, other: 0.0065 }, 2026),
+    stateOwesIn: by.state.stateOwesIn.wbPublicDebtCurrency.of({ other: 0.0065, own: 0.9935 }, 2026),
     budgetRule: measured(
       share({ no_number: 1 }),
       from.gbrCharter.at(
@@ -274,26 +274,26 @@ export const unitedKingdom = countryModel({
   taxation: normalTaxation.adjusted({
     brings: by.taxation.brings.oecdTaxes.of(
       {
-        income: 0.107736,
-        social: 0.060473,
-        profit: 0.0331096,
-        consumption: 0.0994683,
-        property: 0.0375184,
-        trade: 0.00173103,
         other: 0.00140297,
+        consumption: 0.0994683,
+        income: 0.107736,
+        profit: 0.0331096,
+        property: 0.0375184,
+        social: 0.060473,
+        trade: 0.00173103,
       },
       2025,
       {
         at: words(
           'OECD Global Revenue Statistics (DF_RSGLOBAL), sector S13, 2024, 33.85% of GDP; this kind is ',
           {
-            income: '31.6%',
-            social: '17.7%',
-            profit: '9.7%',
-            consumption: '29.1%',
-            property: '11.0%',
-            trade: '0.5%',
             other: '0.4%',
+            consumption: '29.1%',
+            income: '31.6%',
+            profit: '9.7%',
+            property: '11.0%',
+            social: '17.7%',
+            trade: '0.5%',
           },
           ' of the taxes, applied to tax_revenue',
         ),
@@ -404,31 +404,31 @@ export const unitedKingdom = countryModel({
     sentHome: by.abroad.sentHome.of(0.00133733, 2025),
     sentAway: by.abroad.sentAway.of(0.00329836, 2025),
     exportsBilledIn: by.abroad.exportsBilledIn.of(
-      { USD: 0.397, EUR: 0.144, own: 0.296, other: 0.163 },
+      { other: 0.163, EUR: 0.144, own: 0.296, USD: 0.397 },
       2023,
       { note: note.exportsBilledIn5 },
     ),
     importsBilledIn: by.abroad.importsBilledIn.of(
-      { USD: 0.351, EUR: 0.197, own: 0.272, other: 0.18 },
+      { other: 0.18, EUR: 0.197, own: 0.272, USD: 0.351 },
       2023,
     ),
     soldAtWorldPrice: by.abroad.soldAtWorldPrice.of(
-      { fuel: 0.0386, metals: 0.023, food: 0.0311 },
+      { food: 0.0311, fuel: 0.0386, metals: 0.023 },
       2025,
     ),
     boughtAtWorldPrice: by.abroad.boughtAtWorldPrice.of(
-      { fuel: 0.0722, metals: 0.0216, food: 0.0725 },
+      { food: 0.0725, fuel: 0.0722, metals: 0.0216 },
       2025,
     ),
     countryOwnsAbroad: by.abroad.countryOwnsAbroad.imfIipKinds.of(
       {
         all: 4.95,
-        direct: 0.7179,
-        shares: 0.8877,
         bonds: 0.4446,
+        derivatives: 0.9395,
+        direct: 0.7179,
         loans: 1.907,
         reserves: 0.05336,
-        derivatives: 0.9395,
+        shares: 0.8877,
       },
       2025,
       {
@@ -441,11 +441,11 @@ export const unitedKingdom = countryModel({
     countryOwesAbroad: by.abroad.countryOwesAbroad.of(
       {
         all: 4.971,
-        direct: 0.7563,
-        shares: 0.6748,
         bonds: 0.686,
-        loans: 1.879,
         derivatives: 0.9744,
+        direct: 0.7563,
+        loans: 1.879,
+        shares: 0.6748,
       },
       2025,
       {
@@ -458,11 +458,11 @@ export const unitedKingdom = countryModel({
     earns: by.abroad.earns.of(
       {
         all: 0.1308,
-        direct: 0.04451,
-        shares: 0.01581,
         bonds: 0.01395,
+        direct: 0.04451,
         loans: 0.05511,
         reserves: 0.001387,
+        shares: 0.01581,
       },
       2025,
       {
@@ -473,7 +473,7 @@ export const unitedKingdom = countryModel({
       },
     ),
     pays: by.abroad.pays.of(
-      { all: 0.1422, direct: 0.03133, shares: 0.01889, bonds: 0.02844, loans: 0.06354 },
+      { all: 0.1422, bonds: 0.02844, direct: 0.03133, loans: 0.06354, shares: 0.01889 },
       2025,
       {
         note: {
@@ -624,7 +624,7 @@ export const unitedKingdom = countryModel({
   farms: {
     capitalPerWorker: estimatedBy(method.farmCapital),
     workers: by.farms.workers.of(
-      { employees: 0.4904, employers: 0.08378, alone: 0.387, helping: 0.03876 },
+      { alone: 0.387, employees: 0.4904, employers: 0.08378, helping: 0.03876 },
       2025,
       { at: 'EMP_TEMP_SEX_STE_ECO_NB, BA:666, ECO_AGGREGATE_AGR, 2025' },
     ),
@@ -797,8 +797,8 @@ export const unitedKingdom = countryModel({
     livesAs: by.households.livesAs.of(
       {
         alone: 0.1297,
-        couple: 0.2203,
         couple_children: 0.4986,
+        couple: 0.2203,
         parent_alone: 0.0677,
         wider: 0.08371,
       },
@@ -808,8 +808,8 @@ export const unitedKingdom = countryModel({
           'GED_TWAP_HHT_NB, BA:2247, ',
           {
             alone: 'HHT_AGGREGATE_O,',
-            couple: 'HHT_AGGREGATE_C,',
             couple_children: 'HHT_AGGREGATE_K,',
+            couple: 'HHT_AGGREGATE_C,',
             parent_alone: 'HHT_AGGREGATE_L,',
             wider: 'HHT_AGGREGATE_E,',
           },
@@ -819,19 +819,19 @@ export const unitedKingdom = countryModel({
     ),
     atWorkByHousehold: by.households.atWorkByHousehold.of(
       {
-        women: {
-          alone: 0.7941,
-          couple: 0.8894,
-          couple_children: 0.783,
-          parent_alone: 0.7102,
-          wider: 0.73,
-        },
         men: {
           alone: 0.8066,
-          couple: 0.9355,
           couple_children: 0.9485,
+          couple: 0.9355,
           parent_alone: 0.8492,
           wider: 0.802,
+        },
+        women: {
+          alone: 0.7941,
+          couple_children: 0.783,
+          couple: 0.8894,
+          parent_alone: 0.7102,
+          wider: 0.73,
         },
       },
       2019,
@@ -839,16 +839,16 @@ export const unitedKingdom = countryModel({
         at: words(
           'GED_PEPR_SEX_HHT_CHL_RT, BA:2247, ',
           {
-            'women.alone': 'SEX_F, HHT_AGGREGATE_O,',
             'men.alone': 'SEX_M, HHT_AGGREGATE_O,',
-            'women.couple': 'SEX_F, HHT_AGGREGATE_C,',
-            'men.couple': 'SEX_M, HHT_AGGREGATE_C,',
-            'women.couple_children': 'SEX_F, HHT_AGGREGATE_K,',
             'men.couple_children': 'SEX_M, HHT_AGGREGATE_K,',
-            'women.parent_alone': 'SEX_F, HHT_AGGREGATE_L,',
+            'men.couple': 'SEX_M, HHT_AGGREGATE_C,',
             'men.parent_alone': 'SEX_M, HHT_AGGREGATE_L,',
-            'women.wider': 'SEX_F, HHT_AGGREGATE_E,',
             'men.wider': 'SEX_M, HHT_AGGREGATE_E,',
+            'women.alone': 'SEX_F, HHT_AGGREGATE_O,',
+            'women.couple_children': 'SEX_F, HHT_AGGREGATE_K,',
+            'women.couple': 'SEX_F, HHT_AGGREGATE_C,',
+            'women.parent_alone': 'SEX_F, HHT_AGGREGATE_L,',
+            'women.wider': 'SEX_F, HHT_AGGREGATE_E,',
           },
           ' 2019',
         ),
@@ -862,11 +862,11 @@ export const unitedKingdom = countryModel({
   homes: {
     tenure: by.homes.tenure.oecdHm13.of(
       {
-        own_outright: 0.3948,
+        other: 0.008851,
         own_mortgage: 0.289,
+        own_outright: 0.3948,
         rent_market: 0.1098,
         rent_reduced: 0.1975,
-        other: 0.008851,
       },
       2022,
     ),

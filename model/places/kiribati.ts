@@ -30,12 +30,12 @@ export const kiribati = placeOnMap({
     }),
     deathsOfWorkingAge: estimatedBy(method.workingAgeDeathsFromAdultMortality),
     suicides: by.population.suicides.of(17.47, 2021),
-    beliefs: by.population.beliefs.of({ christian: 0.962, other: 0.038 }, 2020, {
+    beliefs: by.population.beliefs.of({ other: 0.038, christian: 0.962 }, 2020, {
       at: 'The World Factbook, edition of January 2026, australia-oceania/kr, People and Society: Religions',
       note: "The Factbook lists: Roman Catholic 58.9%, Kiribati Uniting Church 21.2%, Kiribati Protestant Church 8.4%, Church of Jesus Christ 5.6%, Seventh Day Adventist 2.1%, Baha'i 2.1%, other 1.7% (2020 est.). We add up the groups it names into seven.",
     }),
     cameFrom: by.population.cameFrom.of(
-      { NRU: 0.5073, FJI: 0.1699, TUV: 0.0996, AUS: 0.0276, NZL: 0.0179, USA: 0.0133, GBR: 0.0021 },
+      { AUS: 0.0276, FJI: 0.1699, GBR: 0.0021, NRU: 0.5073, NZL: 0.0179, TUV: 0.0996, USA: 0.0133 },
       2024,
     ),
     netMigration: by.population.netMigration.of(-0.00453, 2024),
@@ -113,19 +113,19 @@ export const kiribati = placeOnMap({
   taxation: {
     brings: by.taxation.brings.oecdTaxes.of(
       {
-        income: 0.0470212,
-        social: 0,
-        profit: 0.0283062,
-        consumption: 0.0975123,
-        property: 0,
-        trade: 0,
         other: 0,
+        consumption: 0.0975123,
+        income: 0.0470212,
+        profit: 0.0283062,
+        property: 0,
+        social: 0,
+        trade: 0,
       },
       2025,
       {
         at: words(
           'OECD Global Revenue Statistics (DF_RSGLOBAL), sector S1311, 2024, 17.83% of GDP; this kind is ',
-          { income: '27.2%', profit: '16.4%', consumption: '56.4%', rest: '0.0%' },
+          { consumption: '56.4%', income: '27.2%', profit: '16.4%', rest: '0.0%' },
           ' of the taxes, applied to tax_revenue',
         ),
       },
@@ -177,12 +177,12 @@ export const kiribati = placeOnMap({
     sentHome: by.abroad.sentHome.of(0.0590781, 2025),
     sentAway: by.abroad.sentAway.of(0.00282893, 2025),
     countryOwnsAbroad: by.abroad.countryOwnsAbroad.imfIipKinds.of(
-      { all: 4.311, shares: 0.3137, bonds: 0.06362, loans: 0.156, reserves: 3.778 },
+      { all: 4.311, bonds: 0.06362, loans: 0.156, reserves: 3.778, shares: 0.3137 },
       2025,
       {
         at: words(
           'IMF IIP, KIR, A_P, ',
-          { all: 'IIP,', shares: 'P_F5_MV,', bonds: 'P_F3_MV,', loans: 'O,', reserves: 'R,' },
+          { all: 'IIP,', bonds: 'P_F3_MV,', loans: 'O,', reserves: 'R,', shares: 'P_F5_MV,' },
           ' US dollars, 2025',
         ),
       },
@@ -199,7 +199,7 @@ export const kiribati = placeOnMap({
       },
     ),
     earns: by.abroad.earns.of(
-      { all: 0.1685, direct: 0.00004613, shares: 0.008981, loans: 0.03079, reserves: 0.1287 },
+      { all: 0.1685, direct: 0.00004613, loans: 0.03079, reserves: 0.1287, shares: 0.008981 },
       2025,
       {
         at: words(
@@ -207,9 +207,9 @@ export const kiribati = placeOnMap({
           {
             all: '_T_F_D4P,',
             direct: 'D_F_D4P,',
-            shares: 'P_F5_D4S,',
             loans: 'O_F_D4P,',
             reserves: 'R_F_D4P,',
+            shares: 'P_F5_D4S,',
           },
           ' US dollars, 2025',
         ),
@@ -244,14 +244,14 @@ export const kiribati = placeOnMap({
   links: {
     sellsTo: table.links.sellsTo.KIR,
     ownsCompaniesIn: joined(
-      by.links.ownsCompaniesIn.imfDip.of({ CHN: 2_493_000, MUS: -2000000 }, 2025, {
+      by.links.ownsCompaniesIn.imfDip.of({ other: 133_100 }, 2025, {
+        at: 'IMF DIP, reported by partners, INWD_D_NETLA_FALL_ALL, counterpart KIR, sum of 66 small pairs',
+      }),
+      by.links.ownsCompaniesIn.imfDipMeasured.of({ CHN: 2_493_000, MUS: -2000000 }, 2025, {
         note: words('KIR does not report, so this is what ', {
           CHN: 'CHN reports.',
           MUS: 'MUS reports. Below zero: the companies there lent more to their owners than the stake is worth. Many companies there only pass the money on to other countries.',
         }),
-      }),
-      by.links.ownsCompaniesIn.imfDipCompaniesOther.of({ other: 133_100 }, 2025, {
-        at: 'IMF DIP, reported by partners, INWD_D_NETLA_FALL_ALL, counterpart KIR, sum of 66 small pairs',
       }),
     ),
   },
@@ -343,7 +343,7 @@ export const kiribati = placeOnMap({
 
   farms: {
     workers: by.farms.workers.of(
-      { employees: 0.122, employers: 0.004904, alone: 0.7781, helping: 0.09499 },
+      { alone: 0.7781, employees: 0.122, employers: 0.004904, helping: 0.09499 },
       2020,
       {
         at: 'EMP_TEMP_SEX_STE_ECO_NB, AA:1326, ECO_AGGREGATE_AGR, 2020',
@@ -439,8 +439,8 @@ export const kiribati = placeOnMap({
     livesAs: by.households.livesAs.of(
       {
         alone: 0.01227,
-        couple: 0.04089,
         couple_children: 0.2885,
+        couple: 0.04089,
         parent_alone: 0.01942,
         wider: 0.6389,
       },
@@ -450,8 +450,8 @@ export const kiribati = placeOnMap({
           'GED_TWAP_HHT_NB, AA:1326, ',
           {
             alone: 'HHT_AGGREGATE_O,',
-            couple: 'HHT_AGGREGATE_C,',
             couple_children: 'HHT_AGGREGATE_K,',
+            couple: 'HHT_AGGREGATE_C,',
             parent_alone: 'HHT_AGGREGATE_L,',
             wider: 'HHT_AGGREGATE_E,',
           },
@@ -461,19 +461,19 @@ export const kiribati = placeOnMap({
     ),
     atWorkByHousehold: by.households.atWorkByHousehold.of(
       {
-        women: {
-          alone: 0.6847,
-          couple: 0.5014,
-          couple_children: 0.467,
-          parent_alone: 0.6438,
-          wider: 0.4528,
-        },
         men: {
           alone: 0.7055,
-          couple: 0.6738,
           couple_children: 0.7201,
+          couple: 0.6738,
           parent_alone: 0.7243,
           wider: 0.608,
+        },
+        women: {
+          alone: 0.6847,
+          couple_children: 0.467,
+          couple: 0.5014,
+          parent_alone: 0.6438,
+          wider: 0.4528,
         },
       },
       2020,
@@ -481,16 +481,16 @@ export const kiribati = placeOnMap({
         at: words(
           'GED_PEPR_SEX_HHT_CHL_RT, AA:1326, ',
           {
-            'women.alone': 'SEX_F, HHT_AGGREGATE_O,',
             'men.alone': 'SEX_M, HHT_AGGREGATE_O,',
-            'women.couple': 'SEX_F, HHT_AGGREGATE_C,',
-            'men.couple': 'SEX_M, HHT_AGGREGATE_C,',
-            'women.couple_children': 'SEX_F, HHT_AGGREGATE_K,',
             'men.couple_children': 'SEX_M, HHT_AGGREGATE_K,',
-            'women.parent_alone': 'SEX_F, HHT_AGGREGATE_L,',
+            'men.couple': 'SEX_M, HHT_AGGREGATE_C,',
             'men.parent_alone': 'SEX_M, HHT_AGGREGATE_L,',
-            'women.wider': 'SEX_F, HHT_AGGREGATE_E,',
             'men.wider': 'SEX_M, HHT_AGGREGATE_E,',
+            'women.alone': 'SEX_F, HHT_AGGREGATE_O,',
+            'women.couple_children': 'SEX_F, HHT_AGGREGATE_K,',
+            'women.couple': 'SEX_F, HHT_AGGREGATE_C,',
+            'women.parent_alone': 'SEX_F, HHT_AGGREGATE_L,',
+            'women.wider': 'SEX_F, HHT_AGGREGATE_E,',
           },
           ' 2020',
         ),

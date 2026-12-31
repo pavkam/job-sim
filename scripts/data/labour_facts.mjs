@@ -1,6 +1,7 @@
 // Builds data/facts/labour.csv (+ labour_source.csv, methods, checks) from the ILOSTAT files in data/raw/.
 // Run: node scripts/data/labour_facts.mjs   (after labour_download.mjs). Deterministic.
-import { streamTable, readTable, quote } from './lib/csv.mjs';
+import { streamTable, quote } from './lib/csv.mjs';
+import { readTable, save, writeFileSync } from './lib/tables.mjs';
 // Where many who work in a country live elsewhere or are left out of the survey, the count of people stays the ILO's, so that
 // all countries are counted alike, and the note says how many work there: SingStat table M182841 (the four groups of
 // December 2025 together) and Eurostat nama_10_a64_e (EMP_DC, TOTAL, LU, 2025), as read by labour_sectors_workplace.mjs.
@@ -9,7 +10,6 @@ const COUNTED_ELSEWHERE = {
   LUX: 'Aged 15 and over. ILO modelled estimate. It counts the people who live in Luxembourg: Eurostat counts 522 thousand jobs in the country in 2025, also of those who live across the border, so numbers of people are on the low side, while its shares by kind of business count every job.',
 };
 const countries = new Map(readTable('data/taxonomy/countries.csv').map((r) => [r.iso3, r]));
-import { writeFileSync } from 'node:fs';
 
 const YEAR = '2025';
 const SURVEY_FROM = 2012;
@@ -474,3 +474,4 @@ const tally = {}; for (const c of checks) { const k = c.indicator + '/' + c.chec
 console.log('facts', facts.length, 'source facts', sourceFacts.length, 'checks', checks.length); console.log(tally);
 const missing = [...areas].filter(([i]) => !isoList.includes(i)).map(([i, a]) => i + ' ' + a.name);
 console.log('countries without ILO modelled estimates:', missing.length, missing.join('; '));
+await save();

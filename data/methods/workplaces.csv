@@ -1,7 +1,0 @@
-method_id,title,explanation,formula,inputs
-m_workplace_size,How many people work together,"Of all who work outside farming and the state, the shares in places with 1 to 9, 10 to 49, and 50 or more people.
-
-A machine or a program has a price to set up that hardly depends on how many use it. Spread over many people it is cheap, for a shop with two it isn't. So the size decides who buys first.
-
-In Europe, the USA and a few more countries the size is that of the whole company. Elsewhere workers were asked for the size of the place where they work, so a branch of a large company can count as small.",people in places of this size / people in places of known size,
-m_workplace_size_split,"How many people work together, with one band split","Some surveys only tell places with 1 to 4, 5 to 49, and 50 or more people. We divide the band from 5 to 49 at ten people, as it is in the middle one of the countries that tell both parts: 40% of it goes to the small places.",places with 1 to 4 + part of 5 to 49 / people in places of known size,

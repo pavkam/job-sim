@@ -28,12 +28,12 @@ export const syria = placeOnMap({
     }),
     deathsOfWorkingAge: estimatedBy(method.workingAgeDeathsFromAdultMortality),
     suicides: by.population.suicides.of(0.59, 2021),
-    beliefs: by.population.beliefs.of({ christian: 0.1, muslim: 0.87, other: 0.03 }, 2026, {
+    beliefs: by.population.beliefs.of({ other: 0.03, christian: 0.1, muslim: 0.87 }, 2026, {
       at: 'The World Factbook, edition of January 2026, middle-east/sy, People and Society: Religions',
       note: 'The Factbook lists: Muslim 87% (official; includes Sunni 74% and Alawi, Ismaili, and Shia 13%), Christian 10% (includes Orthodox, Uniate, and Nestorian), Druze 3%. We add up the groups it names into seven. The Factbook gives no year for these shares; 2026 is the year of its last edition.',
     }),
     cameFrom: by.population.cameFrom.of(
-      { PSE: 0.6865, IRQ: 0.2337, AFG: 0.0013, SOM: 0.0012 },
+      { AFG: 0.0013, IRQ: 0.2337, PSE: 0.6865, SOM: 0.0012 },
       2024,
     ),
     netMigration: by.population.netMigration.of(0.01087, 2024),
@@ -107,7 +107,7 @@ export const syria = placeOnMap({
 
   abroad: {
     stateDebtAbroadIn: by.abroad.stateDebtAbroadIn.of(
-      { USD: 0.3004, EUR: 0.2947, other: 0.4049 },
+      { other: 0.4049, EUR: 0.2947, USD: 0.3004 },
       2025,
       {
         note: words(
@@ -121,20 +121,20 @@ export const syria = placeOnMap({
       },
     ),
     agreements: by.abroad.agreements.wtoRta.of(
-      { rta_13: 2007, rta_138: 1977, rta_16: 1998 },
+      { rta_13: 2007, rta_16: 1998, rta_138: 1977 },
       2026,
       {
         at: words(
           'Export of all agreements, sheet 1, RTA ID ',
-          { rta_13: '13,', rta_138: '138,', rta_16: '16,' },
+          { rta_13: '13,', rta_16: '16,', rta_138: '138,' },
           ' columns Current signatories, Type and Entry into Force',
         ),
         note: words(
           '',
           {
             rta_13: 'Türkiye - Syrian Arab Republic:',
-            rta_138: 'EU - Syrian Arab Republic:',
             rta_16: 'Pan-Arab Free Trade Area (PAFTA):',
+            rta_138: 'EU - Syrian Arab Republic:',
           },
           ' free trade in goods.',
         ),
@@ -145,7 +145,10 @@ export const syria = placeOnMap({
   links: {
     sellsTo: estimatedBy(method.tradeScaled),
     ownsCompaniesIn: joined(
-      by.links.ownsCompaniesIn.imfDip.of(
+      by.links.ownsCompaniesIn.imfDip.of({ other: 123_200_000 }, 2025, {
+        at: 'IMF DIP, reported by partners, INWD_D_NETLA_FALL_ALL, counterpart SYR, sum of 70 small pairs',
+      }),
+      by.links.ownsCompaniesIn.imfDipMeasured.of(
         { BGR: 32_840_000, CYP: 129_200_000, LBN: 147_000_000 },
         2025,
         {
@@ -156,16 +159,13 @@ export const syria = placeOnMap({
           }),
         },
       ),
-      by.links.ownsCompaniesIn.imfDip.of({ GBR: 9_513_000_000 }, 2024, {
+      by.links.ownsCompaniesIn.imfDipMeasured.of({ GBR: 9_513_000_000 }, 2024, {
         at: 'IMF DIP, GBR, reported, INWD_D_NETLA_FALL_ALL, counterpart SYR, 2024',
         note: 'SYR does not report, so this is what GBR reports.',
       }),
-      by.links.ownsCompaniesIn.imfDip.of({ SAU: 2_188_000_000 }, 2023, {
+      by.links.ownsCompaniesIn.imfDipMeasured.of({ SAU: 2_188_000_000 }, 2023, {
         at: 'IMF DIP, SAU, reported, INWD_D_NETLA_FALL_ALL, counterpart SYR, 2023',
         note: 'SYR does not report, so this is what SAU reports.',
-      }),
-      by.links.ownsCompaniesIn.imfDipCompaniesOther.of({ other: 123_200_000 }, 2025, {
-        at: 'IMF DIP, reported by partners, INWD_D_NETLA_FALL_ALL, counterpart SYR, sum of 70 small pairs',
       }),
     ),
   },

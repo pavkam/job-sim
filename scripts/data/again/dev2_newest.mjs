@@ -3,9 +3,9 @@
 // (2) tax_revenue of GRC, HRV, CUB, read again from OECD Global Revenue Statistics (S13, _T, % of GDP);
 // (3) gdp and population of TWN, read again from the IMF WEO (NGDPD, LP).
 // Run: node scripts/data/again/dev2_newest.mjs. Writes data/checks/again_dev3_dev2_newest.csv.
-import { readdirSync } from 'node:fs';
-import { agrees, diffPct, download, readCsv, TODAY, writeChecks } from './lib.mjs';
+import { agrees, diffPct, download, readCsv, save, TODAY, writeChecks } from './lib.mjs';
 import { donors, median } from '../lib/fill.mjs';
+import { readdirSync } from '../lib/tables.mjs';
 
 const BY = 'developer-3';
 const rows = [];
@@ -73,3 +73,4 @@ for (const fact of readCsv('data/facts/economy_taiwan.csv').filter((r) => r.iso3
 writeChecks('data/checks/again_dev3_dev2_newest.csv', rows);
 const bad = rows.filter((r) => r.result !== 'agrees');
 console.log(JSON.stringify({ rows: rows.length, unemployment: rows.filter((r) => r.indicator === 'unemployment_spending').length, notAgreeing: bad.length, bad: bad.slice(0, 15).map((r) => r.iso3 + ' ' + r.indicator + ' ' + r.note) }, null, 1));
+await save();

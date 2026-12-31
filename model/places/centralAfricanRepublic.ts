@@ -33,7 +33,7 @@ export const centralAfricanRepublic = placeOnMap({
     deathsOfWorkingAge: estimatedBy(method.workingAgeDeathsFromAdultMortality),
     suicides: by.population.suicides.of(9.19, 2021),
     beliefs: by.population.beliefs.of(
-      { christian: 0.732, muslim: 0.138, unaffiliated: 0.007, other: 0.122 },
+      { other: 0.122, christian: 0.732, muslim: 0.138, unaffiliated: 0.007 },
       2020,
       {
         at: 'The World Factbook, edition of January 2026, africa/ct, People and Society: Religions',
@@ -42,16 +42,16 @@ export const centralAfricanRepublic = placeOnMap({
     ),
     cameFrom: by.population.cameFrom.of(
       {
-        SDN: 0.2337,
-        COD: 0.2057,
-        TCD: 0.1198,
-        FRA: 0.1145,
-        SSD: 0.0253,
-        USA: 0.0065,
-        MLI: 0.0036,
         CAN: 0.0022,
         CHE: 0.0017,
+        COD: 0.2057,
+        FRA: 0.1145,
+        MLI: 0.0036,
         RUS: 0.0016,
+        SDN: 0.2337,
+        SSD: 0.0253,
+        TCD: 0.1198,
+        USA: 0.0065,
       },
       2024,
     ),
@@ -121,24 +121,24 @@ export const centralAfricanRepublic = placeOnMap({
   taxation: {
     brings: by.taxation.brings.imfWorld.of(
       {
-        income: 0.00946444,
-        social: 0,
-        profit: 0.00407525,
-        consumption: 0.027644,
-        property: 0,
-        trade: 0.014909,
         other: 0.0012935,
+        consumption: 0.027644,
+        income: 0.00946444,
+        profit: 0.00407525,
+        property: 0,
+        social: 0,
+        trade: 0.014909,
       },
       2025,
       {
         at: words(
           'IMF WoRLD, sector S13, 2024: taxes G11 + social security contributions G121, 7.80% of GDP; this kind is ',
           {
+            other: '2.3%',
+            consumption: '48.2%',
             income: '16.5%',
             profit: '7.1%',
-            consumption: '48.2%',
             trade: '26.0%',
-            other: '2.3%',
             rest: '0.0%',
           },
           ' of the taxes, applied to tax_revenue',
@@ -188,18 +188,18 @@ export const centralAfricanRepublic = placeOnMap({
     }),
     countryOwnsAbroad: by.abroad.countryOwnsAbroad.wbReserves.of({ reserves: 0.114 }, 2024),
     stateDebtAbroadIn: by.abroad.stateDebtAbroadIn.of(
-      { USD: 0.598, EUR: 0.05219, other: 0.3498 },
+      { other: 0.3498, EUR: 0.05219, USD: 0.598 },
       2025,
     ),
-    agreements: by.abroad.agreements.wtoRta.of({ rta_1086: 2019, rta_95: 1999 }, 2026, {
+    agreements: by.abroad.agreements.wtoRta.of({ rta_95: 1999, rta_1086: 2019 }, 2026, {
       at: words(
         'Export of all agreements, sheet 1, RTA ID ',
-        { rta_1086: '1086,', rta_95: '95,' },
+        { rta_95: '95,', rta_1086: '1086,' },
         ' columns Current signatories, Type and Entry into Force',
       ),
       note: {
-        rta_1086: 'African Continental Free Trade Area (AfCFTA): free trade in goods.',
         rta_95: 'Economic and Monetary Community of Central Africa (CEMAC): a customs union.',
+        rta_1086: 'African Continental Free Trade Area (AfCFTA): free trade in goods.',
       },
     }),
   },
@@ -207,12 +207,12 @@ export const centralAfricanRepublic = placeOnMap({
   links: {
     sellsTo: table.links.sellsTo.CAF,
     ownsCompaniesIn: joined(
-      by.links.ownsCompaniesIn.imfDip.of({ FRA: 8_511_000 }, 2025, {
+      by.links.ownsCompaniesIn.imfDip.of({ other: 3_946_000 }, 2025, {
+        at: 'IMF DIP, reported by partners, INWD_D_NETLA_FALL_ALL, counterpart CAF, sum of 71 small pairs',
+      }),
+      by.links.ownsCompaniesIn.imfDipMeasured.of({ FRA: 8_511_000 }, 2025, {
         at: 'IMF DIP, FRA, reported, INWD_D_NETLA_FALL_ALL, counterpart CAF, 2025',
         note: 'CAF does not report, so this is what FRA reports.',
-      }),
-      by.links.ownsCompaniesIn.imfDipCompaniesOther.of({ other: 3_946_000 }, 2025, {
-        at: 'IMF DIP, reported by partners, INWD_D_NETLA_FALL_ALL, counterpart CAF, sum of 71 small pairs',
       }),
     ),
   },

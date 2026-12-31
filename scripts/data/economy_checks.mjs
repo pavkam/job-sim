@@ -1,7 +1,8 @@
 // Second-source check of the core macro figures: IMF World Economic Outlook against the World Bank value of the same year.
 // Run after economy.mjs: node scripts/data/economy_checks.mjs. Writes data/checks/economy.csv.
-import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
+import { mkdirSync } from 'node:fs';
 import { fetchOpen } from './lib/download.mjs';
+import { readFileSync, save, writeFileSync } from './lib/tables.mjs';
 const UA = 'Mozilla/5.0 (compatible; open-data-research/1.0)';
 const today = new Date().toISOString().slice(0, 10);
 // our indicator -> IMF WEO code, factor to our unit, tolerance (% difference) for "agrees"
@@ -136,4 +137,5 @@ async function main() {
     writeFileSync('data/checks/economy.csv', out.join('\n') + '\n');
     console.log(count);
 }
-main();
+await main();
+await save();

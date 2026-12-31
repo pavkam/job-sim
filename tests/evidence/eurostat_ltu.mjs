@@ -1,5 +1,5 @@
 // Second source for the long-term unemployed share (unemployed for 12 months or more, as a share of all unemployed): Eurostat une_ltu_a, unit PC_UNE, age 15 to 74, both sexes.
-import { readCsv, writeCsv, getText } from './lib.mjs';
+import { readCsv, save, writeCsv, getText } from './lib.mjs';
 
 const facts = readCsv('data/facts/labour_more.csv').filter(
   f => f.indicator === 'long_term_unemployed_share' && f.quality !== 'estimated',
@@ -82,3 +82,4 @@ writeCsv(
 process.stdout.write(
   JSON.stringify({ facts: facts.length, tally }) + '\n' + worst.join('\n') + '\n',
 );
+await save();

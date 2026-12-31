@@ -37,7 +37,7 @@ export const trinidadAndTobago = countryModel({
     deathsOfWorkingAge: estimatedBy(method.workingAgeDeathsFromAdultMortality),
     suicides: by.population.suicides.of(13.34, 2021),
     beliefs: by.population.beliefs.of(
-      { christian: 0.552, muslim: 0.05, unaffiliated: 0.022, hindu: 0.182, other: 0.195 },
+      { other: 0.195, christian: 0.552, hindu: 0.182, muslim: 0.05, unaffiliated: 0.022 },
       2011,
       {
         at: 'The World Factbook, edition of January 2026, central-america-n-caribbean/td, People and Society: Religions',
@@ -137,7 +137,7 @@ export const trinidadAndTobago = countryModel({
         method.detailSplitUs,
       ),
     ),
-    pay: estimatedBy(method.healthPayRelation, method.payByOccupationUsSpread),
+    pay: estimatedBy(method.payByOccupationUsSpread, method.healthPayRelation),
     byIsco: by.jobs.byIsco.of(
       {
         '1': 71_669,
@@ -239,7 +239,7 @@ export const trinidadAndTobago = countryModel({
       note: 'End of 2025. loans and deposits 0.1, bonds 0.0, shares 0.0 billion dollars. A fund that the country counts outside the state is not in it, nor are the reserves of the central bank.',
     }),
     stateOwesTo: by.state.stateOwesTo.imfMfs.of(
-      { abroad: 0.2413, central_bank: 0.06609, banks: 0.1417, funds: 0.2765, others: 0.2744 },
+      { abroad: 0.2413, banks: 0.1417, central_bank: 0.06609, funds: 0.2765, others: 0.2744 },
       2025,
       {
         at: 'IMF MFS_CBS, MFS_ODC, MFS_OFC, TTO, 2025, claims on central (S1311MIXED) and on state and local government (S13M1), over WEO GGXWDG_NGDP x NGDP. Abroad: World Bank external debt statistics DT.DOD.DECT.CD.GG.AR.US over WEO debt, end of 2025',
@@ -275,26 +275,26 @@ export const trinidadAndTobago = countryModel({
   taxation: normalTaxation.adjusted({
     brings: by.taxation.brings.oecdTaxes.of(
       {
-        income: 0.0390983,
-        social: 0,
-        profit: 0.090023,
-        consumption: 0.0723201,
-        property: 0.00267295,
-        trade: 0.0167842,
         other: 0.00687947,
+        consumption: 0.0723201,
+        income: 0.0390983,
+        profit: 0.090023,
+        property: 0.00267295,
+        social: 0,
+        trade: 0.0167842,
       },
       2025,
       {
         at: words(
           'OECD Global Revenue Statistics (DF_RSGLOBAL), sector S1311, 2024, 21.85% of GDP; this kind is ',
           {
-            income: '17.2%',
-            social: '0.0%',
-            profit: '39.5%',
-            consumption: '31.8%',
-            property: '1.2%',
-            trade: '7.4%',
             other: '3.0%',
+            consumption: '31.8%',
+            income: '17.2%',
+            profit: '39.5%',
+            property: '1.2%',
+            social: '0.0%',
+            trade: '7.4%',
           },
           ' of the taxes, applied to tax_revenue',
         ),
@@ -358,22 +358,22 @@ export const trinidadAndTobago = countryModel({
     exportsBilledIn: estimatedBy(method.billedFill),
     importsBilledIn: estimatedBy(method.billedFill),
     soldAtWorldPrice: by.abroad.soldAtWorldPrice.of(
-      { fuel: 0.2317, metals: 0.0101, food: 0.0589 },
+      { food: 0.0589, fuel: 0.2317, metals: 0.0101 },
       2025,
     ),
     boughtAtWorldPrice: by.abroad.boughtAtWorldPrice.of(
-      { fuel: 0.1242, metals: 0.038, food: 0.1143 },
+      { food: 0.1143, fuel: 0.1242, metals: 0.038 },
       2025,
     ),
     countryOwnsAbroad: by.abroad.countryOwnsAbroad.imfIipKinds.of(
       {
         all: 1.168,
-        direct: 0.2266,
-        shares: 0.2205,
         bonds: 0.2979,
+        derivatives: -0.000006073,
+        direct: 0.2266,
         loans: 0.2157,
         reserves: 0.2071,
-        derivatives: -0.000006073,
+        shares: 0.2205,
       },
       2025,
       {
@@ -386,47 +386,47 @@ export const trinidadAndTobago = countryModel({
     countryOwesAbroad: by.abroad.countryOwesAbroad.of(
       {
         all: 0.9287,
-        direct: 0.5101,
-        shares: 0.003939,
         bonds: 0.1778,
-        loans: 0.2345,
         derivatives: 0.002388,
+        direct: 0.5101,
+        loans: 0.2345,
+        shares: 0.003939,
       },
       2025,
     ),
     earns: by.abroad.earns.of(
       {
         all: 0.05374,
-        direct: 0.02486,
-        shares: 0.00379,
         bonds: 0.01139,
+        direct: 0.02486,
         loans: 0.007095,
         reserves: 0.006606,
+        shares: 0.00379,
       },
       2025,
     ),
     pays: by.abroad.pays.of(
-      { all: 0.07996, direct: 0.06222, shares: 0.0004513, bonds: 0.01021, loans: 0.007082 },
+      { all: 0.07996, bonds: 0.01021, direct: 0.06222, loans: 0.007082, shares: 0.0004513 },
       2025,
     ),
     rateOfOtherBanks: estimatedBy(method.policyRateAbroad),
     countryOwnsAbroadIn: estimatedBy(method.currencySharesFilled),
     countryOwesAbroadIn: estimatedBy(method.currencySharesFilled),
     agreements: by.abroad.agreements.wtoRta.of(
-      { rta_1097: 2021, rta_141: 1973, rta_146: 1989, rta_605: 2008 },
+      { rta_141: 1973, rta_146: 1989, rta_605: 2008, rta_1097: 2021 },
       2026,
       {
         at: words(
           'Export of all agreements, sheet 1, RTA ID ',
-          { rta_1097: '1097,', rta_141: '141,', rta_146: '146,', rta_605: '605,' },
+          { rta_141: '141,', rta_146: '146,', rta_605: '605,', rta_1097: '1097,' },
           ' columns Current signatories, Type and Entry into Force',
         ),
         note: {
-          rta_1097: 'United Kingdom - CARIFORUM States: free trade in goods.',
           rta_141: 'Caribbean Community and Common Market (CARICOM): a customs union.',
           rta_146:
             'Global System of Trade Preferences among Developing Countries (GSTP): lower customs on some goods.',
           rta_605: 'EU - CARIFORUM States: free trade in goods.',
+          rta_1097: 'United Kingdom - CARIFORUM States: free trade in goods.',
         },
       },
     ),
@@ -438,7 +438,10 @@ export const trinidadAndTobago = countryModel({
       at: 'US Treasury TIC, table 3, column for_treas_pos, Trinidad and Tobago, 2025-12: 3741 million dollars',
     }),
     ownsCompaniesIn: joined(
-      by.links.ownsCompaniesIn.imfDip.of(
+      by.links.ownsCompaniesIn.imfDip.of({ other: 2_197_000_000 }, 2025, {
+        note: 'All pairs come to 5.7 billion dollars, and the total of direct investment abroad in the record by kind to 5.9 billion dollars (2025), a difference of -0.1 billion dollars. Two things make that total larger: it leaves in the loans that companies abroad gave to their owners here, which this table takes off, and some countries value companies there at market prices and here by the books, as the USA does.',
+      }),
+      by.links.ownsCompaniesIn.imfDipMeasured.of(
         {
           BRB: 768_900_000,
           GBR: 1_166_000_000,
@@ -455,9 +458,6 @@ export const trinidadAndTobago = countryModel({
           },
         },
       ),
-      by.links.ownsCompaniesIn.imfDipCompaniesOther.of({ other: 2_197_000_000 }, 2025, {
-        note: 'All pairs come to 5.7 billion dollars, and the total of direct investment abroad in the record by kind to 5.9 billion dollars (2025), a difference of -0.1 billion dollars. Two things make that total larger: it leaves in the loans that companies abroad gave to their owners here, which this table takes off, and some countries value companies there at market prices and here by the books, as the USA does.',
-      }),
     ),
   },
 
@@ -559,7 +559,7 @@ export const trinidadAndTobago = countryModel({
     ),
     workers: estimatedBy(method.sectorSplitCluster),
     soldToHouseholds: estimatedBy(method.fillMedian),
-    soldAbroad: estimatedBy(method.miningExportShare, method.fillMedian),
+    soldAbroad: estimatedBy(method.fillMedian, method.miningExportShare),
     groups: estimatedBy(method.groupBySectorCluster),
     buildsFor: estimatedBy(method.constructionShareFill),
     capital: estimatedBy(method.capitalFill),
@@ -595,7 +595,7 @@ export const trinidadAndTobago = countryModel({
   farms: {
     capitalPerWorker: estimatedBy(method.farmCapital),
     workers: by.farms.workers.of(
-      { employees: 0.3678, employers: 0.05904, alone: 0.5495, helping: 0.0236 },
+      { alone: 0.5495, employees: 0.3678, employers: 0.05904, helping: 0.0236 },
       2024,
       {
         at: 'EMP_TEMP_SEX_STE_ECO_NB, BA:549, ECO_AGGREGATE_AGR, 2024',
@@ -670,8 +670,8 @@ export const trinidadAndTobago = countryModel({
     livesAs: by.households.livesAs.of(
       {
         alone: 0.09801,
-        couple: 0.09313,
         couple_children: 0.3628,
+        couple: 0.09313,
         parent_alone: 0.06542,
         wider: 0.3807,
       },
@@ -681,8 +681,8 @@ export const trinidadAndTobago = countryModel({
           'GED_TWAP_HHT_NB, BA:549, ',
           {
             alone: 'HHT_AGGREGATE_O,',
-            couple: 'HHT_AGGREGATE_C,',
             couple_children: 'HHT_AGGREGATE_K,',
+            couple: 'HHT_AGGREGATE_C,',
             parent_alone: 'HHT_AGGREGATE_L,',
             wider: 'HHT_AGGREGATE_E,',
           },
@@ -692,19 +692,19 @@ export const trinidadAndTobago = countryModel({
     ),
     atWorkByHousehold: by.households.atWorkByHousehold.of(
       {
-        women: {
-          alone: 0.8194,
-          couple: 0.6654,
-          couple_children: 0.5952,
-          parent_alone: 0.7759,
-          wider: 0.6817,
-        },
         men: {
           alone: 0.8888,
-          couple: 0.9338,
           couple_children: 0.9413,
+          couple: 0.9338,
           parent_alone: 0.9337,
           wider: 0.8866,
+        },
+        women: {
+          alone: 0.8194,
+          couple_children: 0.5952,
+          couple: 0.6654,
+          parent_alone: 0.7759,
+          wider: 0.6817,
         },
       },
       2016,
@@ -712,16 +712,16 @@ export const trinidadAndTobago = countryModel({
         at: words(
           'GED_PEPR_SEX_HHT_CHL_RT, BA:549, ',
           {
-            'women.alone': 'SEX_F, HHT_AGGREGATE_O,',
             'men.alone': 'SEX_M, HHT_AGGREGATE_O,',
-            'women.couple': 'SEX_F, HHT_AGGREGATE_C,',
-            'men.couple': 'SEX_M, HHT_AGGREGATE_C,',
-            'women.couple_children': 'SEX_F, HHT_AGGREGATE_K,',
             'men.couple_children': 'SEX_M, HHT_AGGREGATE_K,',
-            'women.parent_alone': 'SEX_F, HHT_AGGREGATE_L,',
+            'men.couple': 'SEX_M, HHT_AGGREGATE_C,',
             'men.parent_alone': 'SEX_M, HHT_AGGREGATE_L,',
-            'women.wider': 'SEX_F, HHT_AGGREGATE_E,',
             'men.wider': 'SEX_M, HHT_AGGREGATE_E,',
+            'women.alone': 'SEX_F, HHT_AGGREGATE_O,',
+            'women.couple_children': 'SEX_F, HHT_AGGREGATE_K,',
+            'women.couple': 'SEX_F, HHT_AGGREGATE_C,',
+            'women.parent_alone': 'SEX_F, HHT_AGGREGATE_L,',
+            'women.wider': 'SEX_F, HHT_AGGREGATE_E,',
           },
           ' 2016',
         ),

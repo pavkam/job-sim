@@ -9,15 +9,12 @@ import type { ByCountry } from '../../kit/estimate';
 const list = guesses(
   'dollars a year',
   from.oecdTaxSteps,
-  'DSD_TAX_PIT@DF_PIT_TOP_EARN_THRESH, WGE 73520 / PA.NUS.FCRF 1, {year}',
+  'DSD_TAX_PIT@DF_PIT_TOP_EARN_THRESH, WGE 108674 / PA.NUS.FCRF 1.552, {year}',
   { error: noneKnown, note: note.taxAveragePay, method: method.taxAveragePay },
 );
 
 export const fullTimePay = {
-  USA: list.of(73_520, 2025),
-  AUS: list.of(70_022, 2025, {
-    at: 'DSD_TAX_PIT@DF_PIT_TOP_EARN_THRESH, WGE 108674 / PA.NUS.FCRF 1.552, 2025',
-  }),
+  AUS: list.of(70_022, 2025),
   AUT: list.of(71_250, 2025, {
     at: 'DSD_TAX_PIT@DF_PIT_TOP_EARN_THRESH, WGE 63054 / PA.NUS.FCRF 0.885, 2025',
   }),
@@ -134,5 +131,8 @@ export const fullTimePay = {
   }),
   TUR: list.of(21_116, 2025, {
     at: 'DSD_TAX_PIT@DF_PIT_TOP_EARN_THRESH, WGE 833120 / PA.NUS.FCRF 39.4548, 2025',
+  }),
+  USA: list.of(73_520, 2025, {
+    at: 'DSD_TAX_PIT@DF_PIT_TOP_EARN_THRESH, WGE 73520 / PA.NUS.FCRF 1, 2025',
   }),
 } satisfies ByCountry;

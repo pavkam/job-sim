@@ -35,7 +35,7 @@ export const brazil = countryModel({
     deathsOfWorkingAge: estimatedBy(method.workingAgeDeathsFromAdultMortality),
     suicides: by.population.suicides.of(7.59, 2021),
     beliefs: by.population.beliefs.of(
-      { christian: 0.837, unaffiliated: 0.093, other: 0.0856 },
+      { other: 0.0856, christian: 0.837, unaffiliated: 0.093 },
       2022,
       {
         at: 'The World Factbook, edition of January 2026, south-america/br, People and Society: Religions',
@@ -105,7 +105,7 @@ export const brazil = countryModel({
       at: 'ILR_CBCT_NOC_RT_A (BX:356), 2020',
     }),
     workplaces: by.work.workplaces.iloWorkplaceSize.of(
-      { small: 0.5137, middle: 0.1592, large: 0.3271 },
+      { large: 0.3271, middle: 0.1592, small: 0.5137 },
       2025,
       {
         at: 'EMP_TEMP_SEX_ECO_EST_NB, BX:6355, making, building, mines and power, and market services, 2025',
@@ -128,7 +128,7 @@ export const brazil = countryModel({
       ),
       estimatedBy(method.occupationSplitOwn, method.detailPublishedNurses, method.detailSplitUs),
     ),
-    pay: estimatedBy(method.healthPayRelation, method.payByOccupationUsSpread),
+    pay: estimatedBy(method.payByOccupationUsSpread, method.healthPayRelation),
     byIsco: by.jobs.byIsco.of(
       {
         '1': 3_757_137,
@@ -278,7 +278,7 @@ export const brazil = countryModel({
       note: 'End of 2025. loans and deposits 1.0, bonds 0.0, shares 0.0 billion dollars. A fund that the country counts outside the state is not in it, nor are the reserves of the central bank.',
     }),
     stateOwesTo: by.state.stateOwesTo.imfMfs.of(
-      { abroad: 0.1243, central_bank: 0.237, banks: 0.5956, funds: 0.04311, others: 0 },
+      { abroad: 0.1243, banks: 0.5956, central_bank: 0.237, funds: 0.04311, others: 0 },
       2025,
       {
         note: {
@@ -292,7 +292,7 @@ export const brazil = countryModel({
     ),
     invests: by.state.invests.oecdGovernmentAccounts.of(0.01836, 2020),
     stateOwesIn: by.state.stateOwesIn.wbPublicDebtCurrency.of(
-      { own: 0.95481, other: 0.04519 },
+      { other: 0.04519, own: 0.95481 },
       2026,
     ),
     budgetRule: measured(
@@ -323,26 +323,26 @@ export const brazil = countryModel({
   taxation: normalTaxation.adjusted({
     brings: by.taxation.brings.oecdTaxes.of(
       {
-        income: 0.0326304,
-        social: 0.0811643,
-        profit: 0.0372278,
-        consumption: 0.137716,
-        property: 0.0158752,
-        trade: 0.00662271,
         other: 0.0267634,
+        consumption: 0.137716,
+        income: 0.0326304,
+        profit: 0.0372278,
+        property: 0.0158752,
+        social: 0.0811643,
+        trade: 0.00662271,
       },
       2025,
       {
         at: words(
           'OECD Global Revenue Statistics (DF_RSGLOBAL), sector S13, 2024, 33.68% of GDP; this kind is ',
           {
-            income: '9.7%',
-            social: '24.0%',
-            profit: '11.0%',
-            consumption: '40.7%',
-            property: '4.7%',
-            trade: '2.0%',
             other: '7.9%',
+            consumption: '40.7%',
+            income: '9.7%',
+            profit: '11.0%',
+            property: '4.7%',
+            social: '24.0%',
+            trade: '2.0%',
           },
           ' of the taxes, applied to tax_revenue',
         ),
@@ -418,57 +418,57 @@ export const brazil = countryModel({
     sentHome: by.abroad.sentHome.of(0.00208696, 2025),
     sentAway: by.abroad.sentAway.of(0.000815884, 2025),
     exportsBilledIn: by.abroad.exportsBilledIn.of(
-      { USD: 0.9584, EUR: 0.02478, own: 0.01336, other: 0.003506 },
+      { other: 0.003506, EUR: 0.02478, own: 0.01336, USD: 0.9584 },
       2023,
     ),
     importsBilledIn: by.abroad.importsBilledIn.of(
-      { USD: 0.8034, EUR: 0.09679, own: 0.07175, other: 0.02806 },
+      { other: 0.02806, EUR: 0.09679, own: 0.07175, USD: 0.8034 },
       2023,
     ),
     soldAtWorldPrice: by.abroad.soldAtWorldPrice.of(
-      { fuel: 0.1424, metals: 0.1075, food: 0.3558 },
+      { food: 0.3558, fuel: 0.1424, metals: 0.1075 },
       2025,
     ),
     boughtAtWorldPrice: by.abroad.boughtAtWorldPrice.of(
-      { fuel: 0.0979, metals: 0.0215, food: 0.0409 },
+      { food: 0.0409, fuel: 0.0979, metals: 0.0215 },
       2025,
     ),
     countryOwnsAbroad: by.abroad.countryOwnsAbroad.imfIipKinds.of(
       {
         all: 0.4847,
-        direct: 0.2465,
-        shares: 0.02707,
         bonds: 0.01341,
+        derivatives: 0.0008505,
+        direct: 0.2465,
         loans: 0.03967,
         reserves: 0.1571,
-        derivatives: 0.0008505,
+        shares: 0.02707,
       },
       2025,
     ),
     countryOwesAbroad: by.abroad.countryOwesAbroad.of(
       {
         all: 0.9918,
-        direct: 0.6213,
-        shares: 0.1313,
         bonds: 0.1106,
-        loans: 0.1285,
         derivatives: 0.0001097,
+        direct: 0.6213,
+        loans: 0.1285,
+        shares: 0.1313,
       },
       2025,
     ),
     earns: by.abroad.earns.of(
       {
         all: 0.01625,
-        direct: 0.01137,
-        shares: 0.0001351,
         bonds: 0.0004829,
+        direct: 0.01137,
         loans: 0.0003521,
         reserves: 0.003911,
+        shares: 0.0001351,
       },
       2025,
     ),
     pays: by.abroad.pays.of(
-      { all: 0.05169, direct: 0.03854, shares: 0.002649, bonds: 0.004187, loans: 0.006313 },
+      { all: 0.05169, bonds: 0.004187, direct: 0.03854, loans: 0.006313, shares: 0.002649 },
       2025,
     ),
     rateOfOtherBanks: estimatedBy(method.policyRateAbroad),
@@ -476,16 +476,16 @@ export const brazil = countryModel({
       at: 'naio_10_fcp_ii4; c_orig=BR; all c_dest but its own; ind_ava=J62_63+C26+C28; all ind_use; 2023',
     }),
     countryDebtAbroadIn: by.abroad.countryDebtAbroadIn.of(
-      { own: 0.2725, USD: 0.6384, EUR: 0.04668, other: 0.04246 },
+      { other: 0.04246, EUR: 0.04668, own: 0.2725, USD: 0.6384 },
       2025,
     ),
     stateDebtAbroadIn: by.abroad.stateDebtAbroadIn.of(
-      { USD: 0.9525, EUR: 0.01803, other: 0.02947 },
+      { other: 0.02947, EUR: 0.01803, USD: 0.9525 },
       2025,
     ),
     countryOwnsAbroadIn: estimatedBy(method.currencySharesFilled),
     countryOwesAbroadIn: by.abroad.countryOwesAbroadIn.of(
-      { own: 0.7383, USD: 0.227, EUR: 0.01792, other: 0.01684 },
+      { other: 0.01684, EUR: 0.01792, own: 0.7383, USD: 0.227 },
       2025,
       {
         note: words(
@@ -498,7 +498,6 @@ export const brazil = countryModel({
       by.abroad.agreements.ecMercosurInterim.of({ eu_mercosur: 2026 }, 2026),
       by.abroad.agreements.wtoRta.of(
         {
-          rta_1022: 2026,
           rta_130: 1991,
           rta_135: 1981,
           rta_146: 1989,
@@ -508,13 +507,13 @@ export const brazil = countryModel({
           rta_663: 2003,
           rta_722: 2017,
           rta_752: 2016,
+          rta_1022: 2026,
         },
         2026,
         {
           at: words(
             'Export of all agreements, sheet 1, RTA ID ',
             {
-              rta_1022: '1022,',
               rta_130: '130,',
               rta_135: '135,',
               rta_146: '146,',
@@ -524,11 +523,11 @@ export const brazil = countryModel({
               rta_663: '663,',
               rta_722: '722,',
               rta_752: '752,',
+              rta_1022: '1022,',
             },
             ' columns Current signatories, Type and Entry into Force',
           ),
           note: {
-            rta_1022: 'EFTA - MERCOSUR: free trade in goods.',
             rta_130: 'Southern Common Market (MERCOSUR): a customs union.',
             rta_135: 'Latin American Integration Association (LAIA): lower customs on some goods.',
             rta_146:
@@ -539,6 +538,7 @@ export const brazil = countryModel({
             rta_663: 'Brazil - Mexico: lower customs on some goods.',
             rta_722: 'MERCOSUR - Egypt: free trade in goods.',
             rta_752: 'MERCOSUR - SACU: lower customs on some goods.',
+            rta_1022: 'EFTA - MERCOSUR: free trade in goods.',
           },
         },
       ),
@@ -551,19 +551,23 @@ export const brazil = countryModel({
       at: 'US Treasury TIC, table 3, column for_treas_pos, Brazil, 2025-12: 168700 million dollars',
     }),
     holdsBondsOf: joined(
-      by.links.holdsBondsOf.imfHoldings.of(
+      by.links.holdsBondsOf.imfHoldings.of({ other: 5_661_000_000 }, 2025, {
+        at: 'Sum of 67 smaller pairs of the same source',
+        note: 'All partners each below 0.1% of the GDP of BRA, 67 of them, added up.',
+      }),
+      by.links.holdsBondsOf.imfHoldingsMeasured.of(
         { ESP: 10_010_000_000, KOR: 6_001_000_000, MEX: 5_301_000_000, USA: 3_559_000_000 },
         2025,
         {
           note: 'Bonds of the state, banks and companies of {cell} held by residents of BRA as portfolio (stakes under 10%), end of 2025.',
         },
       ),
-      by.links.holdsBondsOf.imfHoldingsPairsFloor.of({ other: 5_661_000_000 }, 2025, {
-        at: 'Sum of 67 smaller pairs of the same source',
-        note: 'All partners each below 0.1% of the GDP of BRA, 67 of them, added up.',
-      }),
     ),
     holdsSharesOf: joined(
+      by.links.holdsSharesOf.imfHoldings.of({ other: 10_440_000_000 }, 2025, {
+        at: 'Sum of 85 smaller pairs of the same source',
+        note: 'All partners each below 0.1% of the GDP of BRA, 85 of them, added up.',
+      }),
       by.links.holdsSharesOf.imfHoldingsMeasured.of(
         {
           CAN: 2_448_000_000,
@@ -585,18 +589,14 @@ export const brazil = countryModel({
           }),
         },
       ),
-      by.links.holdsSharesOf.imfHoldings.of({ other: 10_440_000_000 }, 2025, {
-        at: 'Sum of 85 smaller pairs of the same source',
-        note: 'All partners each below 0.1% of the GDP of BRA, 85 of them, added up.',
-      }),
     ),
     ownsCompaniesIn: table.links.ownsCompaniesIn.BRA,
     banksLendTo: joined(
-      by.links.banksLendTo.bisLbsMeasured.of({ CYM: 2_622_000_000, USA: 5_668_000_000 }, 2025),
       by.links.banksLendTo.bisLbs.of({ other: 3_007_000_000 }, 2025, {
         at: 'WS_LBS_D_PUB, 2025-Q4, stocks, claims, loans and deposits (G), reporting BR, all countries (5J) less the pairs shown',
         note: 'All pairs come to 11.3 billion dollars. All loans and deposits abroad of the whole country, not only of banks, are 90.4 billion dollars in the record by kind (2025).',
       }),
+      by.links.banksLendTo.bisLbsMeasured.of({ CYM: 2_622_000_000, USA: 5_668_000_000 }, 2025),
     ),
   },
 
@@ -719,7 +719,7 @@ export const brazil = countryModel({
   farms: {
     capitalPerWorker: estimatedBy(method.farmCapital),
     workers: by.farms.workers.of(
-      { employees: 0.4599, employers: 0.03538, alone: 0.4319, helping: 0.0728 },
+      { alone: 0.4319, employees: 0.4599, employers: 0.03538, helping: 0.0728 },
       2025,
       { at: 'EMP_TEMP_SEX_STE_ECO_NB, BX:6355, ECO_AGGREGATE_AGR, 2025' },
     ),
@@ -825,8 +825,8 @@ export const brazil = countryModel({
     livesAs: by.households.livesAs.of(
       {
         alone: 0.08438,
-        couple: 0.151,
         couple_children: 0.4794,
+        couple: 0.151,
         parent_alone: 0.08295,
         wider: 0.2023,
       },
@@ -836,8 +836,8 @@ export const brazil = countryModel({
           'GED_TWAP_HHT_NB, BX:6355, ',
           {
             alone: 'HHT_AGGREGATE_O,',
-            couple: 'HHT_AGGREGATE_C,',
             couple_children: 'HHT_AGGREGATE_K,',
+            couple: 'HHT_AGGREGATE_C,',
             parent_alone: 'HHT_AGGREGATE_L,',
             wider: 'HHT_AGGREGATE_E,',
           },
@@ -847,19 +847,19 @@ export const brazil = countryModel({
     ),
     atWorkByHousehold: by.households.atWorkByHousehold.of(
       {
-        women: {
-          alone: 0.7859,
-          couple: 0.7363,
-          couple_children: 0.6356,
-          parent_alone: 0.6603,
-          wider: 0.6453,
-        },
         men: {
           alone: 0.8607,
-          couple: 0.9152,
           couple_children: 0.9235,
+          couple: 0.9152,
           parent_alone: 0.8649,
           wider: 0.8084,
+        },
+        women: {
+          alone: 0.7859,
+          couple_children: 0.6356,
+          couple: 0.7363,
+          parent_alone: 0.6603,
+          wider: 0.6453,
         },
       },
       2025,
@@ -867,16 +867,16 @@ export const brazil = countryModel({
         at: words(
           'GED_PEPR_SEX_HHT_CHL_RT, BX:6355, ',
           {
-            'women.alone': 'SEX_F, HHT_AGGREGATE_O,',
             'men.alone': 'SEX_M, HHT_AGGREGATE_O,',
-            'women.couple': 'SEX_F, HHT_AGGREGATE_C,',
-            'men.couple': 'SEX_M, HHT_AGGREGATE_C,',
-            'women.couple_children': 'SEX_F, HHT_AGGREGATE_K,',
             'men.couple_children': 'SEX_M, HHT_AGGREGATE_K,',
-            'women.parent_alone': 'SEX_F, HHT_AGGREGATE_L,',
+            'men.couple': 'SEX_M, HHT_AGGREGATE_C,',
             'men.parent_alone': 'SEX_M, HHT_AGGREGATE_L,',
-            'women.wider': 'SEX_F, HHT_AGGREGATE_E,',
             'men.wider': 'SEX_M, HHT_AGGREGATE_E,',
+            'women.alone': 'SEX_F, HHT_AGGREGATE_O,',
+            'women.couple_children': 'SEX_F, HHT_AGGREGATE_K,',
+            'women.couple': 'SEX_F, HHT_AGGREGATE_C,',
+            'women.parent_alone': 'SEX_F, HHT_AGGREGATE_L,',
+            'women.wider': 'SEX_F, HHT_AGGREGATE_E,',
           },
           ' 2025',
         ),

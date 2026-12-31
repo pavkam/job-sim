@@ -8,9 +8,9 @@ export const fundTakesIn: readonly Check[] = [
     '2026-12-30',
     'Read once, by one person.',
   ).of({
-    'NOR AZE KAZ TLS GUY': 'all',
-    'KWT ARE QAT SGP BWA OMN LBY': 'surplus',
-    'RUS TTO NGA DZA': 'above_price',
+    'ARE BWA KWT LBY OMN QAT SGP': 'surplus',
+    'AZE GUY KAZ NOR TLS': 'all',
+    'DZA NGA RUS TTO': 'above_price',
     IRQ: 'none',
   }),
 ];

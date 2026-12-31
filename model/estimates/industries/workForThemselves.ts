@@ -299,6 +299,15 @@ const columns26 = [
   'prof_other',
 ] as const;
 const columns27 = [
+  'mfg_food',
+  'mfg_light',
+  'mfg_process',
+  'mfg_metal',
+  'mfg_elec_veh',
+  'real_estate',
+  'arts_sport',
+] as const;
+const columns28 = [
   'wholesale',
   'retail',
   'transport',
@@ -311,15 +320,6 @@ const columns27 = [
   'prof_other',
   'health',
   'social_care',
-] as const;
-const columns28 = [
-  'mfg_food',
-  'mfg_light',
-  'mfg_process',
-  'mfg_metal',
-  'mfg_elec_veh',
-  'real_estate',
-  'arts_sport',
 ] as const;
 const columns29 = [
   'mfg_food',
@@ -647,12 +647,12 @@ export const workForThemselves = {
         }),
       },
     ),
+    listOurFill.of({ utilities: 0.2738, legal_account: 0, prof_other: 0.2841 }, 2026, {
+      at: words('Median of ', { utilities: '16', rest: '17' }, ' countries: Low income'),
+    }),
     listIlostatStatusKind.of({ banking: 0.414, insurance: 0.414 }, 2017, {
       at: 'EMP_TEMP_SEX_STE_ECO_NB_A; sex=SEX_T; STE_AGGREGATE_SLF over SLF and EES, ISIC rev. 4 K, 2017',
       note: note.sectorSelfEmployedShare5,
-    }),
-    listOurFill.of({ utilities: 0.2738, legal_account: 0, prof_other: 0.2841 }, 2026, {
-      at: words('Median of ', { utilities: '16', rest: '17' }, ' countries: Low income'),
     }),
   ),
   AGO: listIlostatStatusKind.of(
@@ -1437,13 +1437,13 @@ export const workForThemselves = {
     2025,
   ),
   LUX: joined(
+    listOurFill.of({ mining: 0 }, 2026, {
+      at: 'Median of 32 countries: Europe and Central Asia, High income',
+    }),
     listIlostatStatusKind.of(
       row(columns3)([0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0.1603, 0.1603]),
       2025,
     ),
-    listOurFill.of({ mining: 0 }, 2026, {
-      at: 'Median of 32 countries: Europe and Central Asia, High income',
-    }),
   ),
   LVA: listIlostatStatusKind.of(
     row(columns3)([
@@ -1867,8 +1867,15 @@ export const workForThemselves = {
     },
   ),
   STP: joined(
+    listOurFill.of(row(columns27)([0.6041, 0.6165, 0.5665, 0.507, 0.6041, 0.3891, 0.3774]), 2026, {
+      at: words(
+        'Median of ',
+        { arts_sport: '19', rest: '20' },
+        ' countries: Africa, Lower-middle income',
+      ),
+    }),
     listIlostatStatusKind.of(
-      row(columns27)([
+      row(columns28)([
         0.7177, 0.7177, 0.4586, 0.4586, 0.3835, 0.3835, 0, 0, 0, 0, 0.07904, 0.07904,
       ]),
       2017,
@@ -1895,13 +1902,6 @@ export const workForThemselves = {
         }),
       },
     ),
-    listOurFill.of(row(columns28)([0.6041, 0.6165, 0.5665, 0.507, 0.6041, 0.3891, 0.3774]), 2026, {
-      at: words(
-        'Median of ',
-        { arts_sport: '19', rest: '20' },
-        ' countries: Africa, Lower-middle income',
-      ),
-    }),
   ),
   SUR: joined(
     listIlostatStatusKind.of(row(columns29)([0.295, 0.295, 0.295, 0.295, 0.2708, 0.2708]), 2022, {

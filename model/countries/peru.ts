@@ -36,7 +36,7 @@ export const peru = countryModel({
     deathsOfWorkingAge: estimatedBy(method.workingAgeDeathsFromAdultMortality),
     suicides: by.population.suicides.of(1.54, 2021),
     beliefs: by.population.beliefs.of(
-      { christian: 0.917, unaffiliated: 0.051, other: 0.032 },
+      { other: 0.032, christian: 0.917, unaffiliated: 0.051 },
       2017,
       {
         at: 'The World Factbook, edition of January 2026, south-america/pe, People and Society: Religions',
@@ -107,7 +107,7 @@ export const peru = countryModel({
       at: 'ILR_CBCT_NOC_RT_A (FX:379), 2020',
     }),
     workplaces: by.work.workplaces.iloWorkplaceSize.of(
-      { small: 0.74, middle: 0.101, large: 0.159 },
+      { large: 0.159, middle: 0.101, small: 0.74 },
       2025,
       {
         at: 'EMP_TEMP_SEX_ECO_EST_NB, BA:16208, making, building, mines and power, and market services, 2025',
@@ -128,7 +128,7 @@ export const peru = countryModel({
       ),
       estimatedBy(method.occupationSplitOwn, method.detailPublishedNurses, method.detailSplitUs),
     ),
-    pay: estimatedBy(method.healthPayRelation, method.payByOccupationUsSpread),
+    pay: estimatedBy(method.payByOccupationUsSpread, method.healthPayRelation),
     byIsco: by.jobs.byIsco.of(
       {
         '1': 123_263,
@@ -222,7 +222,7 @@ export const peru = countryModel({
       note: 'End of 2025. loans and deposits 0.0, bonds 0.1, shares 4.2 billion dollars. A fund that the country counts outside the state is not in it, nor are the reserves of the central bank.',
     }),
     stateOwesTo: by.state.stateOwesTo.imfMfs.of(
-      { abroad: 0.4097, central_bank: 0.04265, banks: 0.1396, funds: 0, others: 0.408 },
+      { abroad: 0.4097, banks: 0.1396, central_bank: 0.04265, funds: 0, others: 0.408 },
       2024,
       {
         note: {
@@ -236,7 +236,7 @@ export const peru = countryModel({
     ),
     invests: estimatedBy(method.fillMedian),
     stateOwesIn: by.state.stateOwesIn.wbPublicDebtCurrency.of(
-      { own: 0.58904, other: 0.41096 },
+      { other: 0.41096, own: 0.58904 },
       2026,
     ),
     budgetRule: by.state.budgetRule.imfFiscalRulesWb.of({ unread: 1 }, 2021, {
@@ -248,26 +248,26 @@ export const peru = countryModel({
   taxation: normalTaxation.adjusted({
     brings: by.taxation.brings.oecdTaxes.of(
       {
-        income: 0.0180349,
-        social: 0.0186081,
-        profit: 0.0382161,
-        consumption: 0.0737212,
-        property: 0.00882551,
-        trade: 0.000351494,
         other: 0.00779925,
+        consumption: 0.0737212,
+        income: 0.0180349,
+        profit: 0.0382161,
+        property: 0.00882551,
+        social: 0.0186081,
+        trade: 0.000351494,
       },
       2025,
       {
         at: words(
           'OECD Global Revenue Statistics (DF_RSGLOBAL), sector S13, 2024, 16.26% of GDP; this kind is ',
           {
-            income: '10.9%',
-            social: '11.2%',
-            profit: '23.1%',
-            consumption: '44.5%',
-            property: '5.3%',
-            trade: '0.2%',
             other: '4.7%',
+            consumption: '44.5%',
+            income: '10.9%',
+            profit: '23.1%',
+            property: '5.3%',
+            social: '11.2%',
+            trade: '0.2%',
           },
           ' of the taxes, applied to tax_revenue',
         ),
@@ -330,63 +330,63 @@ export const peru = countryModel({
     sentHome: by.abroad.sentHome.of(0.0158258, 2025),
     sentAway: by.abroad.sentAway.of(0.00101875, 2025),
     exportsBilledIn: by.abroad.exportsBilledIn.of(
-      { USD: 0.9739, EUR: 0.0109, own: 0.0008419, other: 0.01437 },
+      { other: 0.01437, EUR: 0.0109, own: 0.0008419, USD: 0.9739 },
       2023,
     ),
     importsBilledIn: by.abroad.importsBilledIn.of(
-      { USD: 0.915, EUR: 0.04539, own: 0.02735, other: 0.01224 },
+      { other: 0.01224, EUR: 0.04539, own: 0.02735, USD: 0.915 },
       2023,
     ),
     soldAtWorldPrice: by.abroad.soldAtWorldPrice.of(
-      { fuel: 0.0488, metals: 0.4243, food: 0.1793 },
+      { food: 0.1793, fuel: 0.0488, metals: 0.4243 },
       2025,
     ),
     boughtAtWorldPrice: by.abroad.boughtAtWorldPrice.of(
-      { fuel: 0.1299, metals: 0.0191, food: 0.0986 },
+      { food: 0.0986, fuel: 0.1299, metals: 0.0191 },
       2025,
     ),
     countryOwnsAbroad: by.abroad.countryOwnsAbroad.imfIipKinds.of(
       {
         all: 0.598,
-        direct: 0.06318,
-        shares: 0.08627,
         bonds: 0.05777,
+        derivatives: 0,
+        direct: 0.06318,
         loans: 0.1268,
         reserves: 0.264,
-        derivatives: 0,
+        shares: 0.08627,
       },
       2025,
     ),
     countryOwesAbroad: by.abroad.countryOwesAbroad.of(
       {
         all: 0.8645,
-        direct: 0.4629,
-        shares: 0.05734,
         bonds: 0.2305,
-        loans: 0.1136,
         derivatives: 0.0001383,
+        direct: 0.4629,
+        loans: 0.1136,
+        shares: 0.05734,
       },
       2025,
     ),
     earns: by.abroad.earns.of(
       {
         all: 0.0191,
-        direct: 0.002154,
-        shares: 0.002664,
         bonds: 0.002458,
+        direct: 0.002154,
         loans: 0.001743,
         reserves: 0.01008,
+        shares: 0.002664,
       },
       2025,
     ),
     pays: by.abroad.pays.of(
-      { all: 0.08666, direct: 0.06804, shares: 0.0009662, bonds: 0.01107, loans: 0.006582 },
+      { all: 0.08666, bonds: 0.01107, direct: 0.06804, loans: 0.006582, shares: 0.0009662 },
       2025,
     ),
     rateOfOtherBanks: estimatedBy(method.policyRateAbroad),
     sellsMachines: estimatedBy(method.machineExportSplit),
     stateDebtAbroadIn: by.abroad.stateDebtAbroadIn.of(
-      { USD: 0.884, EUR: 0.1079, other: 0.00812 },
+      { other: 0.00812, EUR: 0.1079, USD: 0.884 },
       2025,
     ),
     countryOwnsAbroadIn: estimatedBy(method.currencySharesFilled),
@@ -400,7 +400,11 @@ export const peru = countryModel({
       at: 'US Treasury TIC, table 3, column for_treas_pos, Peru, 2025-12: 45115 million dollars',
     }),
     ownsCompaniesIn: joined(
-      by.links.ownsCompaniesIn.imfDip.of(
+      by.links.ownsCompaniesIn.imfDip.of({ other: 1_111_000_000 }, 2025, {
+        at: 'IMF DIP, reported by partners, INWD_D_NETLA_FALL_ALL, counterpart PER, sum of 70 small pairs',
+        note: 'All pairs come to 4.5 billion dollars, and the total of direct investment abroad in the record by kind to 21.2 billion dollars (2025), a difference of -16.6 billion dollars. Two things make that total larger: it leaves in the loans that companies abroad gave to their owners here, which this table takes off, and some countries value companies there at market prices and here by the books, as the USA does.',
+      }),
+      by.links.ownsCompaniesIn.imfDipMeasured.of(
         {
           ARG: 384_300_000,
           BOL: 1_049_000_000,
@@ -425,17 +429,13 @@ export const peru = countryModel({
           }),
         },
       ),
-      by.links.ownsCompaniesIn.imfDip.of({ LUX: 1_083_000_000 }, 2023, {
+      by.links.ownsCompaniesIn.imfDipMeasured.of({ LUX: 1_083_000_000 }, 2023, {
         at: 'IMF DIP, LUX, reported, INWD_D_NETLA_FALL_ALL, counterpart PER, 2023',
         note: 'PER does not report, so this is what LUX reports. Many companies there only pass the money on to other countries.',
       }),
-      by.links.ownsCompaniesIn.imfDip.of({ NOR: 402_300_000 }, 2024, {
+      by.links.ownsCompaniesIn.imfDipMeasured.of({ NOR: 402_300_000 }, 2024, {
         at: 'IMF DIP, NOR, reported, INWD_D_NETLA_FALL_ALL, counterpart PER, 2024',
         note: 'PER does not report, so this is what NOR reports.',
-      }),
-      by.links.ownsCompaniesIn.imfDipCompaniesOther.of({ other: 1_111_000_000 }, 2025, {
-        at: 'IMF DIP, reported by partners, INWD_D_NETLA_FALL_ALL, counterpart PER, sum of 70 small pairs',
-        note: 'All pairs come to 4.5 billion dollars, and the total of direct investment abroad in the record by kind to 21.2 billion dollars (2025), a difference of -16.6 billion dollars. Two things make that total larger: it leaves in the loans that companies abroad gave to their owners here, which this table takes off, and some countries value companies there at market prices and here by the books, as the USA does.',
       }),
     ),
   },
@@ -523,7 +523,7 @@ export const peru = countryModel({
   farms: {
     capitalPerWorker: estimatedBy(method.farmCapital),
     workers: by.farms.workers.of(
-      { employees: 0.2362, employers: 0.03275, alone: 0.4515, helping: 0.2796 },
+      { alone: 0.4515, employees: 0.2362, employers: 0.03275, helping: 0.2796 },
       2025,
       { at: 'EMP_TEMP_SEX_STE_ECO_NB, BA:16208, ECO_AGGREGATE_AGR, 2025' },
     ),
@@ -596,8 +596,8 @@ export const peru = countryModel({
     livesAs: by.households.livesAs.of(
       {
         alone: 0.04106,
-        couple: 0.03869,
         couple_children: 0.5193,
+        couple: 0.03869,
         parent_alone: 0.0818,
         wider: 0.3192,
       },
@@ -607,8 +607,8 @@ export const peru = countryModel({
           'GED_TWAP_HHT_NB, BX:375, ',
           {
             alone: 'HHT_AGGREGATE_O,',
-            couple: 'HHT_AGGREGATE_C,',
             couple_children: 'HHT_AGGREGATE_K,',
+            couple: 'HHT_AGGREGATE_C,',
             parent_alone: 'HHT_AGGREGATE_L,',
             wider: 'HHT_AGGREGATE_E,',
           },
@@ -618,19 +618,19 @@ export const peru = countryModel({
     ),
     atWorkByHousehold: by.households.atWorkByHousehold.of(
       {
-        women: {
-          alone: 0.9442,
-          couple: 0.7933,
-          couple_children: 0.7077,
-          parent_alone: 0.8963,
-          wider: 0.7122,
-        },
         men: {
           alone: 0.9531,
-          couple: 0.9378,
           couple_children: 0.9513,
+          couple: 0.9378,
           parent_alone: 0.9666,
           wider: 0.8138,
+        },
+        women: {
+          alone: 0.9442,
+          couple_children: 0.7077,
+          couple: 0.7933,
+          parent_alone: 0.8963,
+          wider: 0.7122,
         },
       },
       2022,
@@ -638,16 +638,16 @@ export const peru = countryModel({
         at: words(
           'GED_PEPR_SEX_HHT_CHL_RT, BX:375, ',
           {
-            'women.alone': 'SEX_F, HHT_AGGREGATE_O,',
             'men.alone': 'SEX_M, HHT_AGGREGATE_O,',
-            'women.couple': 'SEX_F, HHT_AGGREGATE_C,',
-            'men.couple': 'SEX_M, HHT_AGGREGATE_C,',
-            'women.couple_children': 'SEX_F, HHT_AGGREGATE_K,',
             'men.couple_children': 'SEX_M, HHT_AGGREGATE_K,',
-            'women.parent_alone': 'SEX_F, HHT_AGGREGATE_L,',
+            'men.couple': 'SEX_M, HHT_AGGREGATE_C,',
             'men.parent_alone': 'SEX_M, HHT_AGGREGATE_L,',
-            'women.wider': 'SEX_F, HHT_AGGREGATE_E,',
             'men.wider': 'SEX_M, HHT_AGGREGATE_E,',
+            'women.alone': 'SEX_F, HHT_AGGREGATE_O,',
+            'women.couple_children': 'SEX_F, HHT_AGGREGATE_K,',
+            'women.couple': 'SEX_F, HHT_AGGREGATE_C,',
+            'women.parent_alone': 'SEX_F, HHT_AGGREGATE_L,',
+            'women.wider': 'SEX_F, HHT_AGGREGATE_E,',
           },
           ' 2022',
         ),

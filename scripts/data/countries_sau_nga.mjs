@@ -5,9 +5,10 @@
 // Run: node scripts/data/countries_sau_nga.mjs          writes data/build/countries_sau_nga.csv, for the check
 //      node scripts/data/countries_sau_nga.mjs --land   writes data/facts/countries_sau_nga.csv
 // Downloads are data: they are parsed, never executed.
-import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { mkdirSync } from 'node:fs';
 import { saudiRegisters } from './lib/gulf.mjs';
 import { pdfText } from './lib/pdf.mjs';
+import { readFileSync, save, writeFileSync } from './lib/tables.mjs';
 
 const RAW = 'data/raw';
 const READ = '2026-12-29';
@@ -182,3 +183,4 @@ const target = process.argv.includes('--land') ? 'data/facts' : 'data/build';
 mkdirSync(target, { recursive: true });
 writeFileSync(`${target}/countries_sau_nga.csv`, out);
 console.log(`${rows.length} facts to ${target}, read ${READ}`);
+await save();

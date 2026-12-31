@@ -32,7 +32,7 @@ export const venezuela = countryModel({
     deathsOfWorkingAge: estimatedBy(method.workingAgeDeathsFromAdultMortality),
     suicides: by.population.suicides.of(8.63, 2021),
     beliefs: by.population.beliefs.of(
-      { christian: 0.811, unaffiliated: 0.137, other: 0.053 },
+      { other: 0.053, christian: 0.811, unaffiliated: 0.137 },
       2023,
       {
         at: 'The World Factbook, edition of January 2026, south-america/ve, People and Society: Religions',
@@ -99,7 +99,7 @@ export const venezuela = countryModel({
       at: 'ILR_CBCT_NOC_RT_A (FF:386), 2016',
     }),
     workplaces: by.work.workplaces.iloWorkplaceSize.of(
-      { small: 0.6694, middle: 0.197, large: 0.1336 },
+      { large: 0.1336, middle: 0.197, small: 0.6694 },
       2017,
       {
         at: 'EMP_TEMP_SEX_ECO_EST_NB, BA:382, making, building, mines and power, and market services, 2017',
@@ -119,7 +119,7 @@ export const venezuela = countryModel({
         method.detailSplitUs,
       ),
     ),
-    pay: estimatedBy(method.healthPayRelation, method.payByOccupationUsSpread),
+    pay: estimatedBy(method.payByOccupationUsSpread, method.healthPayRelation),
     byIsco: by.jobs.byIsco.of(
       {
         '1': 453_816,
@@ -193,19 +193,19 @@ export const venezuela = countryModel({
   taxation: normalTaxation.adjusted({
     brings: by.taxation.brings.imfWorld.of(
       {
-        income: 0,
-        social: 0.0105989,
-        profit: 0,
-        consumption: 0.0617026,
-        property: 0,
-        trade: 0.00221271,
         other: 0.0550738,
+        consumption: 0.0617026,
+        income: 0,
+        profit: 0,
+        property: 0,
+        social: 0.0105989,
+        trade: 0.00221271,
       },
       2025,
       {
         at: words(
           'IMF WoRLD, sector S13, 2017: taxes G11 + social security contributions G121, 6.66% of GDP; this kind is ',
-          { social: '8.2%', consumption: '47.6%', trade: '1.7%', other: '42.5%', rest: '0.0%' },
+          { other: '42.5%', consumption: '47.6%', social: '8.2%', trade: '1.7%', rest: '0.0%' },
           ' of the taxes, applied to tax_revenue',
         ),
         note: {
@@ -269,24 +269,24 @@ export const venezuela = countryModel({
     exportsBilledIn: estimatedBy(method.billedFill),
     importsBilledIn: estimatedBy(method.billedFill),
     soldAtWorldPrice: by.abroad.soldAtWorldPrice.of(
-      { fuel: 0.8573, metals: 0.0045, food: 0.0003 },
+      { food: 0.0003, fuel: 0.8573, metals: 0.0045 },
       2013,
       {
         at: words(
           'World Bank ',
-          { fuel: 'TX.VAL.FUEL.ZS.UN', metals: 'TX.VAL.MMTL.ZS.UN', food: 'TX.VAL.FOOD.ZS.UN' },
+          { food: 'TX.VAL.FOOD.ZS.UN', fuel: 'TX.VAL.FUEL.ZS.UN', metals: 'TX.VAL.MMTL.ZS.UN' },
           ' x TX.VAL.MRCH.CD.WT / BX.GSR.GNFS.CD, mean of 2011, 2012, 2013',
         ),
         note: 'Old: the country has not reported its trade since 2013.',
       },
     ),
     boughtAtWorldPrice: by.abroad.boughtAtWorldPrice.of(
-      { fuel: 0.0053, metals: 0.0089, food: 0.1067 },
+      { food: 0.1067, fuel: 0.0053, metals: 0.0089 },
       2013,
       {
         at: words(
           'World Bank ',
-          { fuel: 'TM.VAL.FUEL.ZS.UN', metals: 'TM.VAL.MMTL.ZS.UN', food: 'TM.VAL.FOOD.ZS.UN' },
+          { food: 'TM.VAL.FOOD.ZS.UN', fuel: 'TM.VAL.FUEL.ZS.UN', metals: 'TM.VAL.MMTL.ZS.UN' },
           ' x TM.VAL.MRCH.CD.WT / BM.GSR.GNFS.CD, mean of 2011, 2012, 2013',
         ),
         note: 'Old: the country has not reported its trade since 2013.',
@@ -295,33 +295,33 @@ export const venezuela = countryModel({
     earns: by.abroad.earns.of(
       {
         all: 0.00535,
-        direct: 0.002178,
-        shares: 0.000601,
         bonds: 0.0007784,
+        direct: 0.002178,
         loans: 0.001793,
         reserves: 0,
+        shares: 0.000601,
       },
       2025,
     ),
     pays: by.abroad.pays.of(
-      { all: 0.06218, direct: 0.01217, shares: 0, bonds: 0.03914, loans: 0.01088 },
+      { all: 0.06218, bonds: 0.03914, direct: 0.01217, loans: 0.01088, shares: 0 },
       2025,
     ),
     rateOfOtherBanks: estimatedBy(method.policyRateAbroad),
     agreements: by.abroad.agreements.wtoRta.of(
-      { rta_1175: 2020, rta_135: 1981, rta_146: 1989 },
+      { rta_135: 1981, rta_146: 1989, rta_1175: 2020 },
       2026,
       {
         at: words(
           'Export of all agreements, sheet 1, RTA ID ',
-          { rta_1175: '1175,', rta_135: '135,', rta_146: '146,' },
+          { rta_135: '135,', rta_146: '146,', rta_1175: '1175,' },
           ' columns Current signatories, Type and Entry into Force',
         ),
         note: {
-          rta_1175: 'Türkiye - Venezuela, Bolivarian Republic of: free trade in goods.',
           rta_135: 'Latin American Integration Association (LAIA): lower customs on some goods.',
           rta_146:
             'Global System of Trade Preferences among Developing Countries (GSTP): lower customs on some goods.',
+          rta_1175: 'Türkiye - Venezuela, Bolivarian Republic of: free trade in goods.',
         },
       },
     ),
@@ -330,34 +330,37 @@ export const venezuela = countryModel({
   links: {
     sellsTo: table.links.sellsTo.VEN,
     holdsStateBondsOf: joined(
-      by.links.holdsStateBondsOf.usTicHolders.of({ USA: 690_000_000 }, 2025, {
-        at: 'US Treasury TIC, table 3, column for_treas_pos, Venezuela, 2025-12: 690 million dollars',
-      }),
-      by.links.holdsStateBondsOf.imfHoldingsPairsFloor.of({ other: 2_000_000 }, 2025, {
+      by.links.holdsStateBondsOf.imfHoldings.of({ other: 2_000_000 }, 2025, {
         at: 'Sum of 2 smaller pairs of the same source',
         note: 'All partners each below 0.1% of the GDP of VEN, 2 of them, added up.',
       }),
+      by.links.holdsStateBondsOf.usTicHolders.of({ USA: 690_000_000 }, 2025, {
+        at: 'US Treasury TIC, table 3, column for_treas_pos, Venezuela, 2025-12: 690 million dollars',
+      }),
     ),
     holdsBondsOf: joined(
-      by.links.holdsBondsOf.imfHoldings.of({ USA: 4_709_000_000 }, 2025, {
-        at: 'IMF PIP (formerly CPIS), VEN on USA, debt securities, all issuers, end of 2025',
-      }),
-      by.links.holdsBondsOf.imfHoldingsPairsFloor.of({ other: 4_000_000 }, 2025, {
+      by.links.holdsBondsOf.imfHoldings.of({ other: 4_000_000 }, 2025, {
         at: 'Sum of 4 smaller pairs of the same source',
         note: 'All partners each below 0.1% of the GDP of VEN, 4 of them, added up.',
       }),
+      by.links.holdsBondsOf.imfHoldingsMeasured.of({ USA: 4_709_000_000 }, 2025, {
+        at: 'IMF PIP (formerly CPIS), VEN on USA, debt securities, all issuers, end of 2025',
+      }),
     ),
     holdsSharesOf: joined(
-      by.links.holdsSharesOf.imfHoldingsMeasured.of({ USA: 3_644_000_000 }, 2025, {
-        at: 'IMF PIP (formerly CPIS), VEN on USA, equity and investment fund shares, all issuers, end of 2025',
-      }),
       by.links.holdsSharesOf.imfHoldings.of({ other: 13_000_000 }, 2025, {
         at: 'Sum of 1 smaller pairs of the same source',
         note: 'All partners each below 0.1% of the GDP of VEN, 1 of them, added up.',
       }),
+      by.links.holdsSharesOf.imfHoldingsMeasured.of({ USA: 3_644_000_000 }, 2025, {
+        at: 'IMF PIP (formerly CPIS), VEN on USA, equity and investment fund shares, all issuers, end of 2025',
+      }),
     ),
     ownsCompaniesIn: joined(
-      by.links.ownsCompaniesIn.imfDip.of(
+      by.links.ownsCompaniesIn.imfDip.of({ other: 338_400_000 }, 2025, {
+        at: 'IMF DIP, reported by partners, INWD_D_NETLA_FALL_ALL, counterpart VEN, sum of 66 small pairs',
+      }),
+      by.links.ownsCompaniesIn.imfDipMeasured.of(
         {
           BOL: 239_500_000,
           CRI: 536_300_000,
@@ -382,9 +385,6 @@ export const venezuela = countryModel({
           }),
         },
       ),
-      by.links.ownsCompaniesIn.imfDipCompaniesOther.of({ other: 338_400_000 }, 2025, {
-        at: 'IMF DIP, reported by partners, INWD_D_NETLA_FALL_ALL, counterpart VEN, sum of 66 small pairs',
-      }),
     ),
   },
 
@@ -460,7 +460,7 @@ export const venezuela = countryModel({
     workForThemselves: estimatedBy(method.fillMedian),
     workers: estimatedBy(method.sectorSplitCluster),
     soldToHouseholds: estimatedBy(method.fillMedian),
-    soldAbroad: estimatedBy(method.miningExportShareFill, method.fillMedian),
+    soldAbroad: estimatedBy(method.fillMedian, method.miningExportShareFill),
     groups: estimatedBy(method.groupBySectorCluster),
     buildsFor: estimatedBy(method.constructionShareFill),
     capital: estimatedBy(method.capitalFill),
@@ -492,7 +492,7 @@ export const venezuela = countryModel({
 
   farms: {
     workers: by.farms.workers.of(
-      { employees: 0.3605, employers: 0.05671, alone: 0.5803, helping: 0.002552 },
+      { alone: 0.5803, employees: 0.3605, employers: 0.05671, helping: 0.002552 },
       2017,
       {
         at: 'EMP_TEMP_SEX_STE_ECO_NB, BA:382, ECO_AGGREGATE_AGR, 2017',
@@ -564,8 +564,8 @@ export const venezuela = countryModel({
     livesAs: by.households.livesAs.of(
       {
         alone: 0.03489,
-        couple: 0.04967,
         couple_children: 0.4142,
+        couple: 0.04967,
         parent_alone: 0.05979,
         wider: 0.4415,
       },
@@ -575,8 +575,8 @@ export const venezuela = countryModel({
           'GED_TWAP_HHT_NB, BA:382, ',
           {
             alone: 'HHT_AGGREGATE_O,',
-            couple: 'HHT_AGGREGATE_C,',
             couple_children: 'HHT_AGGREGATE_K,',
+            couple: 'HHT_AGGREGATE_C,',
             parent_alone: 'HHT_AGGREGATE_L,',
             wider: 'HHT_AGGREGATE_E,',
           },
@@ -586,19 +586,19 @@ export const venezuela = countryModel({
     ),
     atWorkByHousehold: by.households.atWorkByHousehold.of(
       {
-        women: {
-          alone: 0.8356,
-          couple: 0.6586,
-          couple_children: 0.5982,
-          parent_alone: 0.8465,
-          wider: 0.6767,
-        },
         men: {
           alone: 0.9464,
-          couple: 0.9492,
           couple_children: 0.9591,
+          couple: 0.9492,
           parent_alone: 0.9043,
           wider: 0.8953,
+        },
+        women: {
+          alone: 0.8356,
+          couple_children: 0.5982,
+          couple: 0.6586,
+          parent_alone: 0.8465,
+          wider: 0.6767,
         },
       },
       2017,
@@ -606,16 +606,16 @@ export const venezuela = countryModel({
         at: words(
           'GED_PEPR_SEX_HHT_CHL_RT, BA:382, ',
           {
-            'women.alone': 'SEX_F, HHT_AGGREGATE_O,',
             'men.alone': 'SEX_M, HHT_AGGREGATE_O,',
-            'women.couple': 'SEX_F, HHT_AGGREGATE_C,',
-            'men.couple': 'SEX_M, HHT_AGGREGATE_C,',
-            'women.couple_children': 'SEX_F, HHT_AGGREGATE_K,',
             'men.couple_children': 'SEX_M, HHT_AGGREGATE_K,',
-            'women.parent_alone': 'SEX_F, HHT_AGGREGATE_L,',
+            'men.couple': 'SEX_M, HHT_AGGREGATE_C,',
             'men.parent_alone': 'SEX_M, HHT_AGGREGATE_L,',
-            'women.wider': 'SEX_F, HHT_AGGREGATE_E,',
             'men.wider': 'SEX_M, HHT_AGGREGATE_E,',
+            'women.alone': 'SEX_F, HHT_AGGREGATE_O,',
+            'women.couple_children': 'SEX_F, HHT_AGGREGATE_K,',
+            'women.couple': 'SEX_F, HHT_AGGREGATE_C,',
+            'women.parent_alone': 'SEX_F, HHT_AGGREGATE_L,',
+            'women.wider': 'SEX_F, HHT_AGGREGATE_E,',
           },
           ' 2017',
         ),

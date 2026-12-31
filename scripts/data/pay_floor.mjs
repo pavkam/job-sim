@@ -1,11 +1,12 @@
 // The floor under pay: the legal minimum wage over the pay of the middle employee, and how many employees have their pay set by an
 // agreement of unions and employers. OECD first, then ILO; no legal minimum is a fact of its own, 0.
 // Run: node scripts/data/pay_floor.mjs (RESUME=1 reuses the downloads in data/raw/pay_floor)
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { mkdirSync } from 'node:fs';
 import { gunzipSync } from 'node:zlib';
-import { parseLine, quote, readTable } from './lib/csv.mjs';
+import { parseLine, quote } from './lib/csv.mjs';
 import { quoteFrom } from './lib/pdf.mjs';
 import { curl } from './lib/download.mjs';
+import { existsSync, readFileSync, readTable, save, writeFileSync } from './lib/tables.mjs';
 
 const READ = '2026-12-30';
 const WHO = 'researcher-2';
@@ -174,3 +175,4 @@ const formulas = readFileSync('data/formulas/methods.csv', 'utf8').split('\n').f
 const have = new Set(formulas.map((l) => l.split(',')[0]));
 writeFileSync('data/formulas/methods.csv', [...formulas, ...TEX.filter((t) => !have.has(t[0])).map((t) => t.map(quote).join(','))].join('\n') + '\n');
 console.log(JSON.stringify({ facts: facts.length, leftOut: leftOut.join(' '), zero: Object.keys(none).length, oecd: Object.keys(full).length, ilo: Object.entries(floor).filter(([iso]) => !full[iso]).map(([iso, f]) => iso + ' ' + f.value.toFixed(2)).join(' '), left, coverage: facts.filter((f) => f[1] === 'agreement_coverage').length, open: checks.filter((c) => c[7] === 'differs_open').map((c) => c[0] + ' ' + c[1] + ' ' + c[5] + '/' + c[12]) }, null, 1));
+await save();

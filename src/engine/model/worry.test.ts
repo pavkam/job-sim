@@ -17,7 +17,7 @@ const SAVING_LATER = effect('precautionary_saving_rise_later');
 const MOST = effect('precautionary_saving_ceiling') / 100;
 const NOTHING = Object.fromEntries(METRIC_IDS.map(id => [id, 0])) as Record<MetricId, number>;
 
-/** Worry over a given path of unemployment, with the effects of data/effects. */
+/** Worry over a given path of unemployment, with the effects of model/effects. */
 function worryOver(unemployment: readonly number[], effects = EXAMPLE_EFFECTS) {
   const months = unemployment.length - 1;
   const book = new Book(NOTHING, months);

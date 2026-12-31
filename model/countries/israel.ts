@@ -32,7 +32,7 @@ export const israel = countryModel({
     deathsOfWorkingAge: estimatedBy(method.workingAgeDeathsFromAdultMortality),
     suicides: by.population.suicides.of(4.37, 2021),
     beliefs: by.population.beliefs.of(
-      { christian: 0.019, muslim: 0.181, jewish: 0.735, other: 0.065 },
+      { other: 0.065, christian: 0.019, jewish: 0.735, muslim: 0.181 },
       2022,
       {
         at: 'The World Factbook, edition of January 2026, middle-east/is, People and Society: Religions',
@@ -112,7 +112,7 @@ export const israel = countryModel({
     lowestPay: by.work.lowestPay.oecdMinimumWage.of(0.507, 2025),
     agreementsCover: by.work.agreementsCover.oecdAgreements.of(0.435, 2025),
     workplaces: by.work.workplaces.oecdCompanySize.of(
-      { small: 0.2201, middle: 0.2392, large: 0.5407 },
+      { large: 0.5407, middle: 0.2392, small: 0.2201 },
       2023,
       {
         at: 'SDBS by size class, EMPE, BTNXK, 2023',
@@ -241,7 +241,7 @@ export const israel = countryModel({
       note: 'End of 2025. loans and deposits 17.9, bonds 0.0 billion dollars. Not reported: shares, so the whole may be larger. A fund that the country counts outside the state is not in it, nor are the reserves of the central bank.',
     }),
     stateOwesTo: by.state.stateOwesTo.imfMfs.of(
-      { abroad: 0.161, central_bank: 0.05121, banks: 0.2064, funds: 0, others: 0.5814 },
+      { abroad: 0.161, banks: 0.2064, central_bank: 0.05121, funds: 0, others: 0.5814 },
       2025,
       {
         note: {
@@ -255,13 +255,13 @@ export const israel = countryModel({
     ),
     invests: by.state.invests.oecdGovernmentAccounts.of(0.0549, 2025),
     stateOwesIn: by.state.stateOwesIn.wbPublicDebtCurrency.of(
-      { own: 0.86117, other: 0.13883 },
+      { other: 0.13883, own: 0.86117 },
       2026,
       {
         at: 'Quarterly Public Sector Debt, DP.DOD.DECN.CR.CG.CD and DP.DOD.DECF.CR.CG.CD, 2026Q2',
         note: words(
           '',
-          { own: 'Debt', other: 'All foreign money together: the source does not split it. Debt' },
+          { other: 'All foreign money together: the source does not split it. Debt', own: 'Debt' },
           ' of the central government only.',
         ),
       },
@@ -274,26 +274,26 @@ export const israel = countryModel({
   taxation: normalTaxation.adjusted({
     brings: by.taxation.brings.oecdTaxes.of(
       {
-        income: 0.0721317,
-        social: 0.0528521,
-        profit: 0.0397304,
-        consumption: 0.111303,
-        property: 0.0320064,
-        trade: 0.000934927,
         other: 0.0199695,
+        consumption: 0.111303,
+        income: 0.0721317,
+        profit: 0.0397304,
+        property: 0.0320064,
+        social: 0.0528521,
+        trade: 0.000934927,
       },
       2025,
       {
         at: words(
           'OECD Global Revenue Statistics (DF_RSGLOBAL), sector S13, 2024, 30.74% of GDP; this kind is ',
           {
-            income: '21.9%',
-            social: '16.1%',
-            profit: '12.1%',
-            consumption: '33.8%',
-            property: '9.7%',
-            trade: '0.3%',
             other: '6.1%',
+            consumption: '33.8%',
+            income: '21.9%',
+            profit: '12.1%',
+            property: '9.7%',
+            social: '16.1%',
+            trade: '0.3%',
           },
           ' of the taxes, applied to tax_revenue',
         ),
@@ -415,64 +415,64 @@ export const israel = countryModel({
     sentHome: by.abroad.sentHome.of(0.00185178, 2025),
     sentAway: by.abroad.sentAway.of(0.00286217, 2025),
     exportsBilledIn: by.abroad.exportsBilledIn.of(
-      { USD: 0.81, EUR: 0.14, own: 0.01, other: 0.04 },
+      { other: 0.04, EUR: 0.14, own: 0.01, USD: 0.81 },
       2023,
     ),
     importsBilledIn: by.abroad.importsBilledIn.of(
-      { USD: 0.67, EUR: 0.24, own: 0.05, other: 0.04 },
+      { other: 0.04, EUR: 0.24, own: 0.05, USD: 0.67 },
       2023,
       { note: note.importsBilledIn5 },
     ),
     soldAtWorldPrice: by.abroad.soldAtWorldPrice.of(
-      { fuel: 0.0156, metals: 0.0061, food: 0.0152 },
+      { food: 0.0152, fuel: 0.0156, metals: 0.0061 },
       2022,
       {
         at: words(
           'World Bank ',
-          { fuel: 'TX.VAL.FUEL.ZS.UN', metals: 'TX.VAL.MMTL.ZS.UN', food: 'TX.VAL.FOOD.ZS.UN' },
+          { food: 'TX.VAL.FOOD.ZS.UN', fuel: 'TX.VAL.FUEL.ZS.UN', metals: 'TX.VAL.MMTL.ZS.UN' },
           ' x TX.VAL.MRCH.CD.WT / BX.GSR.GNFS.CD, mean of 2018, 2019, 2022',
         ),
       },
     ),
     boughtAtWorldPrice: by.abroad.boughtAtWorldPrice.of(
-      { fuel: 0.0642, metals: 0.0092, food: 0.0673 },
+      { food: 0.0673, fuel: 0.0642, metals: 0.0092 },
       2025,
     ),
     countryOwnsAbroad: by.abroad.countryOwnsAbroad.imfIipKinds.of(
       {
         all: 1.498,
-        direct: 0.1994,
-        shares: 0.3768,
         bonds: 0.1951,
+        derivatives: 0.001759,
+        direct: 0.1994,
         loans: 0.3527,
         reserves: 0.3722,
-        derivatives: 0.001759,
+        shares: 0.3768,
       },
       2025,
     ),
     countryOwesAbroad: by.abroad.countryOwesAbroad.of(
-      { all: 1.057, direct: 0.4826, shares: 0.3232, bonds: 0.1271, loans: 0.1242, derivatives: 0 },
+      { all: 1.057, bonds: 0.1271, derivatives: 0, direct: 0.4826, loans: 0.1242, shares: 0.3232 },
       2025,
     ),
     earns: by.abroad.earns.of(
-      { all: 0.04015, direct: 0.01687, shares: 0.009975, bonds: 0.00652, loans: 0.006785 },
+      { all: 0.04015, bonds: 0.00652, direct: 0.01687, loans: 0.006785, shares: 0.009975 },
       2025,
       {
         at: words(
           'IMF BOP, ISR, CD_T, ',
           {
             all: '_T_F_D4P,',
-            direct: 'D_F_D4P,',
-            shares: 'P_F5_D4S,',
             bonds: 'P_F3_D41,',
+            direct: 'D_F_D4P,',
             loans: 'O_F_D4P,',
+            shares: 'P_F5_D4S,',
           },
           ' US dollars, 2025',
         ),
       },
     ),
     pays: by.abroad.pays.of(
-      { all: 0.05249, direct: 0.04051, shares: 0.004091, bonds: 0.004545, loans: 0.003348 },
+      { all: 0.05249, bonds: 0.004545, direct: 0.04051, loans: 0.003348, shares: 0.004091 },
       2025,
     ),
     rateOfOtherBanks: estimatedBy(method.policyRateAbroad),
@@ -488,7 +488,11 @@ export const israel = countryModel({
       at: 'US Treasury TIC, table 3, column for_treas_pos, Israel, 2025-12: 105666 million dollars',
     }),
     holdsBondsOf: joined(
-      by.links.holdsBondsOf.imfHoldings.of(
+      by.links.holdsBondsOf.imfHoldings.of({ other: 3_732_000_000 }, 2025, {
+        at: 'Sum of 56 smaller pairs of the same source',
+        note: 'All partners each below 0.1% of the GDP of ISR, 56 of them, added up.',
+      }),
+      by.links.holdsBondsOf.imfHoldingsMeasured.of(
         {
           CAN: 770_000_000,
           CYM: 625_000_000,
@@ -511,12 +515,12 @@ export const israel = countryModel({
           }),
         },
       ),
-      by.links.holdsBondsOf.imfHoldingsPairsFloor.of({ other: 3_732_000_000 }, 2025, {
-        at: 'Sum of 56 smaller pairs of the same source',
-        note: 'All partners each below 0.1% of the GDP of ISR, 56 of them, added up.',
-      }),
     ),
     holdsSharesOf: joined(
+      by.links.holdsSharesOf.imfHoldings.of({ other: 2_243_000_000 }, 2025, {
+        at: 'Sum of 26 smaller pairs of the same source',
+        note: 'All partners each below 0.1% of the GDP of ISR, 26 of them, added up.',
+      }),
       by.links.holdsSharesOf.imfHoldingsMeasured.of(
         {
           CAN: 1_104_000_000,
@@ -548,10 +552,6 @@ export const israel = countryModel({
           }),
         },
       ),
-      by.links.holdsSharesOf.imfHoldings.of({ other: 2_243_000_000 }, 2025, {
-        at: 'Sum of 26 smaller pairs of the same source',
-        note: 'All partners each below 0.1% of the GDP of ISR, 26 of them, added up.',
-      }),
     ),
     ownsCompaniesIn: table.links.ownsCompaniesIn.ISR,
   },
@@ -658,7 +658,7 @@ export const israel = countryModel({
           ),
         },
       ),
-      estimatedBy(method.kindPayGroup, method.fillMedian),
+      estimatedBy(method.fillMedian, method.kindPayGroup),
     ),
     workForThemselves: table.industries.workForThemselves.ISR,
     workers: estimatedBy(method.sectorSplitOwn),
@@ -698,7 +698,7 @@ export const israel = countryModel({
 
   farms: {
     capitalPerWorker: estimatedBy(method.farmCapital),
-    workers: by.farms.workers.of({ employees: 0.6621, employers: 0.2122, alone: 0.1257 }, 2025, {
+    workers: by.farms.workers.of({ alone: 0.1257, employees: 0.6621, employers: 0.2122 }, 2025, {
       at: 'EMP_TEMP_SEX_STE_ECO_NB, BA:706, ECO_AGGREGATE_AGR, 2025',
     }),
   },

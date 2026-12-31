@@ -10,18 +10,18 @@ const listWorldBank = guesses(
   'share',
   from.worldBank,
   'World Bank WDI FB.AST.NPER.ZS (2.8%) times 0.65',
-  { error: noneKnown, note: note.mortgageDefaultRate6, method: method.mortgageNplFromBankNpl },
+  { error: noneKnown, note: note.mortgageDefaultRate3, method: method.mortgageNplFromBankNpl },
 );
 const listWorldBankGapMedianPeers = guesses(
   'share',
   from.worldBank,
   'median of 12 countries with the same region and income level: BDI CAF TCD COD ETH GMB MDG MWI MOZ RWA SOM UGA',
-  { error: noneKnown, note: note.mortgageDefaultRate4, method: method.gapMedianPeers },
+  { error: noneKnown, note: note.mortgageDefaultRate, method: method.gapMedianPeers },
 );
 
 const shared = listWorldBankGapMedianPeers.of(0.049, 2025, {
   at: 'median of 14 countries with the same region and income level: AGO CMR COM COG SWZ GHA GIN KEN LSO NAM NGA STP TZA ZMB',
-  note: note.mortgageDefaultRate5,
+  note: note.mortgageDefaultRate2,
 });
 const shared2 = listWorldBankGapMedianPeers.of(0.008, 2026, {
   at: 'median of 5 countries with the same region and income level: MLT ISR KWT SAU ARE; their figures come from wb_wdi_2 (4), eba_risk_dashboard (1)',
@@ -29,7 +29,7 @@ const shared2 = listWorldBankGapMedianPeers.of(0.008, 2026, {
 });
 const shared3 = listWorldBankGapMedianPeers.of(0.02, 2025, {
   at: 'median of 10 countries with the same region and income level: ATG BRB CHL CRI CUW PAN SXM KNA TTO URY',
-  note: note.mortgageDefaultRate3,
+  note: 'No published figure for this country. Estimated from similar countries (Latin America & Caribbean, high income).',
 });
 const shared4 = listWorldBankGapMedianPeers.of(0.025, 2025, {
   at: 'median of 15 countries with the same region and income level: ARG BLZ BRA COL DMA DOM ECU SLV GRD GTM MEX PRY PER LCA VCT',
@@ -41,7 +41,7 @@ const shared5 = listWorldBankGapMedianPeers.of(0.035, 2025, {
 });
 const shared6 = listWorldBankGapMedianPeers.of(0.0086, 2025, {
   at: 'median of 7 countries with the same region and income level: AUS BRN HKG JPN KOR MAC SGP',
-  note: note.mortgageDefaultRate,
+  note: 'No published figure for this country. Estimated from similar countries (East Asia & Pacific, high income).',
 });
 const shared7 = listWorldBankGapMedianPeers.of(0.018, 2025, {
   at: 'median of 3 countries with the same region and income level: BOL HND NIC',
@@ -61,7 +61,6 @@ const shared10 = listWorldBankGapMedianPeers.of(0.017, 2025, {
 });
 
 export const mortgagesUnpaid = {
-  USA: listWorldBank.of(0.0063, 2025, { at: 'World Bank WDI FB.AST.NPER.ZS (1.0%) times 0.65' }),
   AFG: listWorldBank.of(0.0582, 2018, { at: 'World Bank WDI FB.AST.NPER.ZS (8.9%) times 0.65' }),
   AGO: listWorldBank.of(0.0925, 2024, { at: 'World Bank WDI FB.AST.NPER.ZS (14.1%) times 0.65' }),
   ALB: listWorldBank.of(0.0239, 2025, { at: 'World Bank WDI FB.AST.NPER.ZS (3.6%) times 0.65' }),
@@ -213,6 +212,7 @@ export const mortgagesUnpaid = {
   UGA: listWorldBank.of(0.0253, 2024, { at: 'World Bank WDI FB.AST.NPER.ZS (3.9%) times 0.65' }),
   UKR: listWorldBank.of(0.0912, 2025, { at: 'World Bank WDI FB.AST.NPER.ZS (13.9%) times 0.65' }),
   URY: listWorldBank.of(0.01, 2024, { at: 'World Bank WDI FB.AST.NPER.ZS (1.5%) times 0.65' }),
+  USA: listWorldBank.of(0.0063, 2025, { at: 'World Bank WDI FB.AST.NPER.ZS (1.0%) times 0.65' }),
   UZB: listWorldBank.of(0.0255, 2024, { at: 'World Bank WDI FB.AST.NPER.ZS (3.9%) times 0.65' }),
   VCT: listWorldBank.of(0.0293, 2025, { at: 'World Bank WDI FB.AST.NPER.ZS (4.5%) times 0.65' }),
   VEN: shared7,

@@ -7,7 +7,7 @@ import type { Iso3 } from './ids';
 /** measured: published for that country. modelled: a publisher's own estimate. estimated: ours, by a stated method. */
 export type Quality = 'measured' | 'modelled' | 'estimated';
 
-/** Result of the second check. 'unchecked' only occurs until data/checks has a row for the record. */
+/** Result of the second check. 'unchecked' only occurs until model/checks has something on the record. */
 export type CheckResult =
   'agrees' | 'differs_explained' | 'differs_open' | 'no_second_source' | 'unchecked';
 
@@ -34,7 +34,7 @@ export interface SourceRecord {
   readonly licence: string;
 }
 
-/** A MathML element as [tag, attributes, ...children], or text. Built from data/formulas, drawn by React. */
+/** A MathML element as [tag, attributes, ...children], or text. Built from model/methods.ts, drawn by React. */
 export type MathNode = string | readonly [string, Readonly<Record<string, string>>, ...MathNode[]];
 
 export interface MethodRecord {
@@ -45,7 +45,7 @@ export interface MethodRecord {
   readonly formula: string;
   /** Indicators or effect IDs that went in. */
   readonly inputs: readonly string[];
-  /** The formula as MathML, made from data/formulas when the data is built. The plain formula stays what is read aloud. */
+  /** The formula as MathML, made from model/methods.ts when the data is built. The plain formula stays what is read aloud. */
   readonly formulaMath?: MathNode;
   /** What each part of the formula means, where its name isn't plain. */
   readonly where?: readonly FormulaPart[];
@@ -132,7 +132,7 @@ export interface FactRecord extends Fact {
 
 export type Confidence = 'high' | 'medium' | 'low';
 
-/** One row of data/effects: how strongly one thing moves another. */
+/** One row of model/effects: how strongly one thing moves another. */
 export interface EffectRecord {
   readonly id: string;
   readonly cause: string;

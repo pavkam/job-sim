@@ -2,16 +2,6 @@ import { check, type Check } from '../../kit/check';
 
 export const gdpShare: readonly Check[] = [
   check(
-    'recalculated',
-    'agrees',
-    'model-architect-1',
-    '2026-12-29',
-    '8 numbers worked out again from the words of the method and what it starts from, with a script of its own. All agree within half a percent or rounding.',
-  ).of({
-    'ALB ARG AUS AUT BEL BGD BGR BRA CAN CHL CHN CIV CMR COL CPV CRI CYP CZE DEU DNK EGY ESP EST FIN FRA GBR GEO GRC GUM HKG HRV HUN IND ISL ITA JOR KAZ KEN LTU LVA MAR MKD MYS NLD NOR NZL PER PHL POL PRT ROU SEN SGP SRB STP SVK SVN SWE THA TUN TUR TWN UKR USA ZAF':
-      'whole',
-  }),
-  check(
     'total',
     'agrees',
     'researcher-1',
@@ -213,4 +203,14 @@ export const gdpShare: readonly Check[] = [
       'AFG AGO ALB ARE ARG ARM AUS AUT AZE BDI BEL BEN BFA BGD BGR BHR BHS BIH BLR BLZ BOL BRA BRB BRN BTN BWA CAN CHE CHL CHN CIV CMR COD COG COL COM CPV CRI CUB CYP CZE DEU DJI DNK DOM DZA ECU EGY ESP EST ETH FIN FJI FRA GAB GBR GEO GHA GIN GMB GNB GRC GTM GUM GUY HKG HND HRV HTI HUN IDN IND IRL IRN IRQ ISL ISR ITA JAM JOR JPN KAZ KEN KGZ KHM KOR KWT LAO LBN LBR LBY LCA LKA LSO LTU LUX LVA MAC MAR MDA MDG MDV MEX MKD MLI MLT MMR MNE MNG MOZ MRT MUS MWI MYS NAM NCL NER NGA NIC NLD NOR NPL NZL OMN PAK PAN PER PHL PNG POL PRI PRT PRY PSE PYF QAT ROU RUS RWA SAU SDN SEN SGP SLB SLE SLV SOM SRB STP SUR SVK SVN SWE SWZ TCD TGO THA TJK TKM TLS TON TTO TUN TUR TWN TZA UGA UKR URY USA UZB VCT VEN VNM VUT WSM YEM ZAF ZMB ZWE':
         'whole',
     }),
+  check(
+    'recalculated',
+    'agrees',
+    'model-architect-1',
+    '2026-12-29',
+    '8 numbers worked out again from the words of the method and what it starts from, with a script of its own. All agree within half a percent or rounding.',
+  ).of({
+    'ALB ARG AUS AUT BEL BGD BGR BRA CAN CHL CHN CIV CMR COL CPV CRI CYP CZE DEU DNK EGY ESP EST FIN FRA GBR GEO GRC GUM HKG HRV HUN IND ISL ITA JOR KAZ KEN LTU LVA MAR MKD MYS NLD NOR NZL PER PHL POL PRT ROU SEN SGP SRB STP SVK SVN SWE THA TUN TUR TWN UKR USA ZAF':
+      'whole',
+  }),
 ];

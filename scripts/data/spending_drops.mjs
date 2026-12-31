@@ -5,9 +5,10 @@
 // income fifth (hbs_str_t223, hbs_exp_t133). Writes data/effects/spending_drops.csv and data/sources/spending_drops.csv.
 // RESUME=1 uses the saved downloads in data/raw/spending. Needs pdftotext. Downloads are parsed, never executed.
 import { execFileSync } from 'node:child_process';
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { mkdirSync } from 'node:fs';
 import { quote } from './lib/csv.mjs';
 import { curl } from './lib/download.mjs';
+import { existsSync, readFileSync, save, writeFileSync } from './lib/tables.mjs';
 
 const RAW = 'data/raw/spending';
 const READ = '2026-12-29';
@@ -150,3 +151,4 @@ writeFileSync('data/sources/spending_drops.csv', ['source_id,title,publisher,url
 console.log(effects.map(e => e[0] + ' ' + e[4] + ' (' + e[5] + '..' + e[6] + ')').join('\n'));
 console.log('Ganong and Noel, after benefits end against before: ' + Object.entries(gnCut).map(([k, v]) => k + ' ' + pct(v)).join(', '));
 console.log('Eurostat medians, unemployed/employees: ' + Object.keys(KINDS).map(k => k + ' ' + r2(quantile(ratios[k], 0.5))).join(', ') + '; poorest/middle fifth: ' + Object.keys(KINDS).map(k => k + ' ' + r2(quantile(poorer[k], 0.5))).join(', '));
+await save();

@@ -10,11 +10,12 @@
 // Countries without any of these are filled from the UN's count of their people born abroad (estimated). Usage: node scripts/data/migrants.mjs.
 // RESUME=1 reuses data/raw/migrants.
 import { execFileSync } from 'node:child_process';
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { mkdirSync } from 'node:fs';
 import { parseLine, quote } from './lib/csv.mjs';
 import { KUWAIT_BOARD, KUWAIT_FRONT, kuwaitWorkers, OMAN_BULLETIN, omanWorkers, SAUDI_REGISTERS, saudiRegisters } from './lib/gulf.mjs';
 import { readXlsx } from './lib/office.mjs';
 import { curl } from './lib/download.mjs';
+import { existsSync, readFileSync, save, writeFileSync } from './lib/tables.mjs';
 
 const READ = '2026-12-30';
 const WHO = 'researcher-2';
@@ -552,3 +553,4 @@ for (const c of checks) {
   tally[c[1] + ' ' + c[3] + ' ' + c[7]] = (tally[c[1] + ' ' + c[3] + ' ' + c[7]] ?? 0) + 1;
 }
 console.log(JSON.stringify({ skipped, facts: facts.length, foreign: Object.keys(byGroup.foreign_born).length, noncit: Object.keys(byGroup.noncitizen).length, destinations: Object.keys(stock).length, tally }));
+await save();

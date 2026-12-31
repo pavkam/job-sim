@@ -6,6 +6,15 @@ import * as from from '../sources';
 
 export const numbers: readonly Then[] = [
   ...past('measured', from.imfOutlook, 'WEO GGXWDG_NGDP, general government, % of GDP').of({
+    BRA: {
+      2013: 0.595947,
+      2014: 0.616171,
+      2015: 0.717297,
+      2016: 0.774222,
+      2017: 0.82745,
+      2018: 0.84777,
+    },
+    DEU: { 2007: 0.636871, 2008: 0.651703, 2009: 0.723624, 2010: 0.810337, 2011: 0.784751 },
     ESP: {
       2007: 0.35698127,
       2008: 0.396088,
@@ -28,6 +37,9 @@ export const numbers: readonly Then[] = [
       2014: 1.828236,
       2015: 1.8000055,
     },
+    NGA: { 2014: 0.157646, 2015: 0.149297, 2016: 0.173761, 2017: 0.180054, 2018: 0.203773 },
+    SAU: { 2014: 0.015008, 2015: 0.054724, 2016: 0.122478, 2017: 0.159458, 2018: 0.168435 },
+    THA: { 1996: 0.151934, 1997: 0.40455, 1998: 0.498809, 1999: 0.565852, 2000: 0.578256 },
     USA: {
       2007: 0.64963235,
       2008: 0.73863939,
@@ -37,24 +49,12 @@ export const numbers: readonly Then[] = [
       2012: 1.0366534,
       2013: 1.0501482,
     },
-    DEU: { 2007: 0.636871, 2008: 0.651703, 2009: 0.723624, 2010: 0.810337, 2011: 0.784751 },
-    BRA: {
-      2013: 0.595947,
-      2014: 0.616171,
-      2015: 0.717297,
-      2016: 0.774222,
-      2017: 0.82745,
-      2018: 0.84777,
-    },
-    THA: { 1996: 0.151934, 1997: 0.40455, 1998: 0.498809, 1999: 0.565852, 2000: 0.578256 },
-    NGA: { 2014: 0.157646, 2015: 0.149297, 2016: 0.173761, 2017: 0.180054, 2018: 0.203773 },
-    SAU: { 2014: 0.015008, 2015: 0.054724, 2016: 0.122478, 2017: 0.159458, 2018: 0.168435 },
   }),
 ];
 export const checks: readonly Check[] = [
   check('range', 'agrees', 'researcher-1', '2026-12-29', 'Between 0 and 2.5')
     .own()
-    .of({ 'DEU THA NGA SAU': every(5), BRA: every(6) }),
+    .of({ BRA: every(6), 'DEU NGA SAU THA': every(5) }),
   check(
     'range',
     'agrees',
@@ -62,6 +62,17 @@ export const checks: readonly Check[] = [
     '2026-12-29',
     'Unit and size are possible for a whole country. First year, so nothing to compare it with.',
   ).of({ 'ESP GRC USA': '2007' }),
+  check(
+    'second_source',
+    'agrees',
+    'reviewer-2',
+    '2026-12-29',
+    'Eurostat gov_10dd_edpt1, gross debt of general government. Both come from the same national statistical office, so this checks the reading and the publication, not the measuring. Difference in percentage points; 1 or less counts as agreeing.',
+    from.eurostatEdp,
+  ).with(['value', 'off'], {
+    ESP: { '2007': [0.357, 0], '2013': [1, 0] },
+    GRC: { '2008': [1.109, 0.01], '2013': [1.804, 0.11] },
+  }),
   check(
     'range',
     'agrees',
@@ -97,13 +108,6 @@ export const checks: readonly Check[] = [
     },
   }),
   check(
-    'range',
-    'agrees',
-    'reviewer-2',
-    '2026-12-29',
-    'Unit and size are possible for a whole country. Rises by {a}% since {b}: large, but it goes with the crisis or with the time after it.',
-  ).with(['a', 'b'], { ESP: { '2009': [34, 2008], '2012': [29, 2011] } }),
-  check(
     'second_source',
     'agrees',
     'reviewer-1',
@@ -111,6 +115,13 @@ export const checks: readonly Check[] = [
     'General government gross debt as % of GDP, IMF WEO against Eurostat gov_10dd_edpt1 (GD). Ours 39.61, second source 39.60. Difference in percentage points; 3 or less counts as agreeing. Equal to the second decimal: both publishers pass on the same national figures, so this confirms that nothing was lost on the way, not the statistic itself.',
     from.eurostatEdp,
   ).with(['value', 'off'], { ESP: { '2008': [0.396, 0.01] } }),
+  check(
+    'range',
+    'agrees',
+    'reviewer-2',
+    '2026-12-29',
+    'Unit and size are possible for a whole country. Rises by {a}% since {b}: large, but it goes with the crisis or with the time after it.',
+  ).with(['a', 'b'], { ESP: { '2009': [34, 2008], '2012': [29, 2011] } }),
   check(
     'second_source',
     'agrees',
@@ -136,17 +147,6 @@ export const checks: readonly Check[] = [
       '2014': [1.827, 0.12, 182.82, '182.70'],
       '2015': [1.796, 0.4, '180.00', '179.60'],
     },
-  }),
-  check(
-    'second_source',
-    'agrees',
-    'reviewer-2',
-    '2026-12-29',
-    'Eurostat gov_10dd_edpt1, gross debt of general government. Both come from the same national statistical office, so this checks the reading and the publication, not the measuring. Difference in percentage points; 1 or less counts as agreeing.',
-    from.eurostatEdp,
-  ).with(['value', 'off'], {
-    GRC: { '2008': [1.109, 0.01], '2013': [1.804, 0.11] },
-    ESP: { '2007': [0.357, 0], '2013': [1, 0] },
   }),
   check(
     'second_source',

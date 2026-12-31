@@ -1,7 +1,7 @@
 // Society facts: reread against the publishers (World Bank via Data360, WHO GHO) and life expectancy against a second publisher.
 // Usage: node tests/evidence/society_reread.mjs DIR   (DIR holds SDGSUICIDE.json, WHOSIS_000001.json from ghoapi, filtered to SEX_BTSX)
 import { readFileSync } from 'node:fs';
-import { readCsv, writeCsv, wdi, pool } from './lib.mjs';
+import { readCsv, save, writeCsv, wdi, pool } from './lib.mjs';
 const dir = process.argv[2];
 const facts = readCsv('data/facts/society.csv');
 const gho = id =>
@@ -145,3 +145,4 @@ console.warn(
     .map(r => [r.iso3, r.indicator, r.check, r.second_value, r.difference_pct].join(' '))
     .join('\n'),
 );
+await save();

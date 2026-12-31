@@ -6,9 +6,10 @@
 // Writes data/effects/fiscal_reaction.csv, data/sources/fiscal_reaction.csv and data/methods/fiscal_reaction.csv, and the method's formula
 // in data/formulas/methods.csv. RESUME=1 reuses data/raw/fiscal. Downloads are parsed, never executed. Needs pdftotext.
 import { execFileSync } from 'node:child_process';
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { mkdirSync } from 'node:fs';
 import { quote } from './lib/csv.mjs';
 import { curl } from './lib/download.mjs';
+import { existsSync, readFileSync, save, writeFileSync } from './lib/tables.mjs';
 
 const READ = '2026-12-29';
 const UA = 'Mozilla/5.0 (data research)';
@@ -104,3 +105,4 @@ writeFileSync('data/methods/fiscal_reaction.csv', csv('method_id,title,explanati
 const formulas = readFileSync('data/formulas/methods.csv', 'utf8').split('\n').filter(Boolean).filter((l) => !l.startsWith(TEX[0] + ','));
 writeFileSync('data/formulas/methods.csv', formulas.join('\n') + '\n' + TEX.map(quote).join(',') + '\n');
 console.log('tax share', r2(taxShare), listed);
+await save();

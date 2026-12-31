@@ -36,7 +36,7 @@ export const uganda = countryModel({
     deathsOfWorkingAge: estimatedBy(method.workingAgeDeathsFromAdultMortality),
     suicides: by.population.suicides.of(5.5, 2021),
     beliefs: by.population.beliefs.of(
-      { christian: 0.844, muslim: 0.137, unaffiliated: 0.002, other: 0.016 },
+      { other: 0.016, christian: 0.844, muslim: 0.137, unaffiliated: 0.002 },
       2014,
       {
         at: 'The World Factbook, edition of January 2026, africa/ug, People and Society: Religions',
@@ -45,16 +45,16 @@ export const uganda = countryModel({
     ),
     cameFrom: by.population.cameFrom.of(
       {
-        SSD: 0.4489,
-        COD: 0.3097,
-        SDN: 0.069,
-        RWA: 0.0385,
-        SOM: 0.0316,
         BDI: 0.0205,
+        COD: 0.3097,
         ERI: 0.0203,
-        KEN: 0.0114,
-        TZA: 0.0111,
         ETH: 0.0049,
+        KEN: 0.0114,
+        RWA: 0.0385,
+        SDN: 0.069,
+        SOM: 0.0316,
+        SSD: 0.4489,
+        TZA: 0.0111,
       },
       2024,
     ),
@@ -143,7 +143,7 @@ export const uganda = countryModel({
         method.detailSplitUs,
       ),
     ),
-    pay: estimatedBy(method.healthPayRelation, method.payByOccupationUsSpread),
+    pay: estimatedBy(method.payByOccupationUsSpread, method.healthPayRelation),
     byIsco: by.jobs.byIsco.of(
       {
         '1': 146_552,
@@ -234,7 +234,7 @@ export const uganda = countryModel({
     }),
     assetsAbroad: by.state.assetsAbroad.of(0, 2025),
     stateOwesTo: by.state.stateOwesTo.imfMfs.of(
-      { abroad: 0.5047, central_bank: 0.09211, banks: 0.153, funds: 0, others: 0.2502 },
+      { abroad: 0.5047, banks: 0.153, central_bank: 0.09211, funds: 0, others: 0.2502 },
       2025,
       {
         note: {
@@ -248,13 +248,13 @@ export const uganda = countryModel({
     ),
     invests: by.state.invests.wbInvestmentByOwner.of(0.09039, 2025),
     stateOwesIn: by.state.stateOwesIn.wbPublicDebtCurrency.of(
-      { own: 0.56428, other: 0.43572 },
+      { other: 0.43572, own: 0.56428 },
       2026,
       {
         at: 'Quarterly Public Sector Debt, DP.DOD.DECN.CR.CG.CD and DP.DOD.DECF.CR.CG.CD, 2026Q2',
         note: words(
           '',
-          { own: 'Debt', other: 'All foreign money together: the source does not split it. Debt' },
+          { other: 'All foreign money together: the source does not split it. Debt', own: 'Debt' },
           ' of the central government only.',
         ),
       },
@@ -265,23 +265,23 @@ export const uganda = countryModel({
   taxation: normalTaxation.adjusted({
     brings: by.taxation.brings.oecdTaxes.of(
       {
-        income: 0.0403366,
-        social: 0,
-        profit: 0.0113991,
-        consumption: 0.0502197,
-        property: 0.000994786,
-        trade: 0.0282864,
         other: 0.0010471,
+        consumption: 0.0502197,
+        income: 0.0403366,
+        profit: 0.0113991,
+        property: 0.000994786,
+        social: 0,
+        trade: 0.0282864,
       },
       2025,
       {
         at: words(
           'OECD Global Revenue Statistics (DF_RSGLOBAL), sector S1311, 2024, 12.76% of GDP; this kind is ',
           {
-            income: '30.5%',
-            social: '0.0%',
-            profit: '8.6%',
             consumption: '38.0%',
+            income: '30.5%',
+            profit: '8.6%',
+            social: '0.0%',
             trade: '21.4%',
             rest: '0.8%',
           },
@@ -349,58 +349,58 @@ export const uganda = countryModel({
     sentAway: by.abroad.sentAway.of(0.00791373, 2025),
     exportsBilledIn: estimatedBy(method.billedFill),
     importsBilledIn: by.abroad.importsBilledIn.of(
-      { USD: 0.6867, EUR: 0.03939, own: 0.002519, other: 0.2713 },
+      { other: 0.2713, EUR: 0.03939, own: 0.002519, USD: 0.6867 },
       2024,
     ),
     soldAtWorldPrice: by.abroad.soldAtWorldPrice.of(
-      { fuel: 0.0165, metals: 0.0058, food: 0.2808 },
+      { food: 0.2808, fuel: 0.0165, metals: 0.0058 },
       2025,
     ),
     boughtAtWorldPrice: by.abroad.boughtAtWorldPrice.of(
-      { fuel: 0.1334, metals: 0.012, food: 0.0931 },
+      { food: 0.0931, fuel: 0.1334, metals: 0.012 },
       2025,
     ),
     countryOwnsAbroad: by.abroad.countryOwnsAbroad.imfIipKinds.of(
       {
         all: 0.1865,
-        direct: 0.002642,
-        shares: 0.006465,
         bonds: 0.03297,
+        derivatives: 0,
+        direct: 0.002642,
         loans: 0.05431,
         reserves: 0.09016,
-        derivatives: 0,
+        shares: 0.006465,
       },
       2025,
     ),
     countryOwesAbroad: by.abroad.countryOwesAbroad.of(
       {
         all: 0.7139,
-        direct: 0.3927,
-        shares: 0.0006221,
         bonds: 0.04358,
-        loans: 0.277,
         derivatives: 0,
+        direct: 0.3927,
+        loans: 0.277,
+        shares: 0.0006221,
       },
       2025,
     ),
     earns: by.abroad.earns.of(
       {
         all: 0.00131,
-        direct: 0.000006283,
-        shares: 0,
         bonds: 0,
+        direct: 0.000006283,
         loans: 0.00003399,
         reserves: 0.00127,
+        shares: 0,
       },
       2025,
     ),
     pays: by.abroad.pays.of(
-      { all: 0.02014, direct: 0.01097, shares: 0, bonds: 0.003076, loans: 0.006091 },
+      { all: 0.02014, bonds: 0.003076, direct: 0.01097, loans: 0.006091, shares: 0 },
       2025,
     ),
     rateOfOtherBanks: estimatedBy(method.policyRateAbroad),
     stateDebtAbroadIn: by.abroad.stateDebtAbroadIn.of(
-      { USD: 0.6375, EUR: 0.171, other: 0.1915 },
+      { other: 0.1915, EUR: 0.171, USD: 0.6375 },
       2025,
       {
         note: words(
@@ -416,18 +416,18 @@ export const uganda = countryModel({
     countryOwnsAbroadIn: estimatedBy(method.currencySharesFilled),
     countryOwesAbroadIn: estimatedBy(method.currencySharesFilled),
     agreements: by.abroad.agreements.wtoRta.of(
-      { rta_1086: 2019, rta_121: 1994, rta_94: 2000 },
+      { rta_94: 2000, rta_121: 1994, rta_1086: 2019 },
       2026,
       {
         at: words(
           'Export of all agreements, sheet 1, RTA ID ',
-          { rta_1086: '1086,', rta_121: '121,', rta_94: '94,' },
+          { rta_94: '94,', rta_121: '121,', rta_1086: '1086,' },
           ' columns Current signatories, Type and Entry into Force',
         ),
         note: {
-          rta_1086: 'African Continental Free Trade Area (AfCFTA): free trade in goods.',
-          rta_121: 'Common Market for Eastern and Southern Africa (COMESA): a customs union.',
           rta_94: 'East African Community (EAC): a customs union.',
+          rta_121: 'Common Market for Eastern and Southern Africa (COMESA): a customs union.',
+          rta_1086: 'African Continental Free Trade Area (AfCFTA): free trade in goods.',
         },
       },
     ),
@@ -436,17 +436,17 @@ export const uganda = countryModel({
   links: {
     sellsTo: table.links.sellsTo.UGA,
     ownsCompaniesIn: joined(
-      by.links.ownsCompaniesIn.imfDip.of({ LUX: 76_690_000 }, 2023, {
+      by.links.ownsCompaniesIn.imfDip.of({ other: 138_500_000 }, 2025, {
+        at: 'IMF DIP, reported by partners, INWD_D_NETLA_FALL_ALL, counterpart UGA, sum of 68 small pairs',
+        note: 'All pairs come to 0.3 billion dollars, and the total of direct investment abroad in the record by kind to 0.2 billion dollars (2025), a difference of 0.1 billion dollars. Two things make that total larger: it leaves in the loans that companies abroad gave to their owners here, which this table takes off, and some countries value companies there at market prices and here by the books, as the USA does.',
+      }),
+      by.links.ownsCompaniesIn.imfDipMeasured.of({ LUX: 76_690_000 }, 2023, {
         at: 'IMF DIP, LUX, reported, INWD_D_NETLA_FALL_ALL, counterpart UGA, 2023',
         note: 'UGA does not report, so this is what LUX reports. Many companies there only pass the money on to other countries.',
       }),
-      by.links.ownsCompaniesIn.imfDip.of({ MUS: 79_590_000 }, 2025, {
+      by.links.ownsCompaniesIn.imfDipMeasured.of({ MUS: 79_590_000 }, 2025, {
         at: 'IMF DIP, MUS, reported, INWD_D_NETLA_FALL_ALL, counterpart UGA, 2025',
         note: 'UGA does not report, so this is what MUS reports. Many companies there only pass the money on to other countries.',
-      }),
-      by.links.ownsCompaniesIn.imfDipCompaniesOther.of({ other: 138_500_000 }, 2025, {
-        at: 'IMF DIP, reported by partners, INWD_D_NETLA_FALL_ALL, counterpart UGA, sum of 68 small pairs',
-        note: 'All pairs come to 0.3 billion dollars, and the total of direct investment abroad in the record by kind to 0.2 billion dollars (2025), a difference of 0.1 billion dollars. Two things make that total larger: it leaves in the loans that companies abroad gave to their owners here, which this table takes off, and some countries value companies there at market prices and here by the books, as the USA does.',
       }),
     ),
   },
@@ -569,7 +569,7 @@ export const uganda = countryModel({
   farms: {
     capitalPerWorker: estimatedBy(method.farmCapital),
     workers: by.farms.workers.of(
-      { employees: 0.06236, employers: 0.04571, alone: 0.8082, helping: 0.08376 },
+      { alone: 0.8082, employees: 0.06236, employers: 0.04571, helping: 0.08376 },
       2021,
       { at: 'EMP_TEMP_SEX_STE_ECO_NB, BA:13047, ECO_AGGREGATE_AGR, 2021' },
     ),
@@ -670,8 +670,8 @@ export const uganda = countryModel({
     livesAs: by.households.livesAs.of(
       {
         alone: 0.09841,
-        couple: 0.05502,
         couple_children: 0.3193,
+        couple: 0.05502,
         parent_alone: 0.09642,
         wider: 0.4308,
       },
@@ -681,8 +681,8 @@ export const uganda = countryModel({
           'GED_TWAP_HHT_NB, AA:1745, ',
           {
             alone: 'HHT_AGGREGATE_O,',
-            couple: 'HHT_AGGREGATE_C,',
             couple_children: 'HHT_AGGREGATE_K,',
+            couple: 'HHT_AGGREGATE_C,',
             parent_alone: 'HHT_AGGREGATE_L,',
             wider: 'HHT_AGGREGATE_E,',
           },
@@ -692,19 +692,19 @@ export const uganda = countryModel({
     ),
     atWorkByHousehold: by.households.atWorkByHousehold.of(
       {
-        women: {
-          alone: 0.6175,
-          couple: 0.4986,
-          couple_children: 0.5067,
-          parent_alone: 0.5834,
-          wider: 0.5257,
-        },
         men: {
           alone: 0.7072,
-          couple: 0.743,
           couple_children: 0.7371,
+          couple: 0.743,
           parent_alone: 0.6878,
           wider: 0.6727,
+        },
+        women: {
+          alone: 0.6175,
+          couple_children: 0.5067,
+          couple: 0.4986,
+          parent_alone: 0.5834,
+          wider: 0.5257,
         },
       },
       2024,
@@ -712,16 +712,16 @@ export const uganda = countryModel({
         at: words(
           'GED_PEPR_SEX_HHT_CHL_RT, AA:1745, ',
           {
-            'women.alone': 'SEX_F, HHT_AGGREGATE_O,',
             'men.alone': 'SEX_M, HHT_AGGREGATE_O,',
-            'women.couple': 'SEX_F, HHT_AGGREGATE_C,',
-            'men.couple': 'SEX_M, HHT_AGGREGATE_C,',
-            'women.couple_children': 'SEX_F, HHT_AGGREGATE_K,',
             'men.couple_children': 'SEX_M, HHT_AGGREGATE_K,',
-            'women.parent_alone': 'SEX_F, HHT_AGGREGATE_L,',
+            'men.couple': 'SEX_M, HHT_AGGREGATE_C,',
             'men.parent_alone': 'SEX_M, HHT_AGGREGATE_L,',
-            'women.wider': 'SEX_F, HHT_AGGREGATE_E,',
             'men.wider': 'SEX_M, HHT_AGGREGATE_E,',
+            'women.alone': 'SEX_F, HHT_AGGREGATE_O,',
+            'women.couple_children': 'SEX_F, HHT_AGGREGATE_K,',
+            'women.couple': 'SEX_F, HHT_AGGREGATE_C,',
+            'women.parent_alone': 'SEX_F, HHT_AGGREGATE_L,',
+            'women.wider': 'SEX_F, HHT_AGGREGATE_E,',
           },
           ' 2024',
         ),

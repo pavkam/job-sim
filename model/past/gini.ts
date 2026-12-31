@@ -60,6 +60,20 @@ export const checks: readonly Check[] = [
     'Unit and size are possible for a whole country. First year, so nothing to compare it with.',
   ).of({ 'ESP GRC USA': '2007' }),
   check(
+    'second_source',
+    'differs_explained',
+    'reviewer-2',
+    '2026-12-29',
+    "Eurostat ilc_di12, survey of {a}. Eurostat's year is that of the survey, which asks for the income of the year before; the World Bank files the same survey under the year of the income (its PIP methodology handbook says so). So Eurostat's {b} belongs to our {c}. Same survey (EU-SILC), another way of counting: the World Bank divides the income of a household by its members, Eurostat takes into account that people who live together need less each. From {d} to 2013 inequality rises by {e} points in our record and by {f} at Eurostat. Difference in percentage points; 1 or less counts as agreeing.",
+    from.eurostatIlcDi12,
+  ).with(['value', 'off', 'a', 'b', 'c', 'd', 'e', 'f'], {
+    ESP: {
+      '2007': [0.324, 1.74, 2008, 2008, 2007, 2007, '2.0', 2.3],
+      '2013': [0.347, 1.48, 2014, 2014, 2013, 2007, '2.0', 2.3],
+    },
+    GRC: { '2013': [0.345, 1.63, 2014, 2014, 2013, 2008, 2.5, 1.4] },
+  }),
+  check(
     'range',
     'agrees',
     'reviewer-2',
@@ -141,20 +155,6 @@ export const checks: readonly Check[] = [
     "Eurostat ilc_di12, survey of 2009. Eurostat's year is that of the survey, which asks for the income of the year before; the World Bank files the same survey under the year of the income (its PIP methodology handbook says so). So Eurostat's 2009 belongs to our 2008. Same survey (EU-SILC), another way of counting: the World Bank divides the income of a household by its members, Eurostat takes into account that people who live together need less each. From 2008 to 2013 inequality rises by 2.5 points in our record and by 1.4 at Eurostat. Difference in percentage points; 1 or less counts as agreeing.",
     from.eurostatIlcDi12,
   ).with(['value', 'off'], { GRC: { '2008': [0.331, 0.49] } }),
-  check(
-    'second_source',
-    'differs_explained',
-    'reviewer-2',
-    '2026-12-29',
-    "Eurostat ilc_di12, survey of {a}. Eurostat's year is that of the survey, which asks for the income of the year before; the World Bank files the same survey under the year of the income (its PIP methodology handbook says so). So Eurostat's {b} belongs to our {c}. Same survey (EU-SILC), another way of counting: the World Bank divides the income of a household by its members, Eurostat takes into account that people who live together need less each. From {d} to 2013 inequality rises by {e} points in our record and by {f} at Eurostat. Difference in percentage points; 1 or less counts as agreeing.",
-    from.eurostatIlcDi12,
-  ).with(['value', 'off', 'a', 'b', 'c', 'd', 'e', 'f'], {
-    GRC: { '2013': [0.345, 1.63, 2014, 2014, 2013, 2008, 2.5, 1.4] },
-    ESP: {
-      '2007': [0.324, 1.74, 2008, 2008, 2007, 2007, '2.0', 2.3],
-      '2013': [0.347, 1.48, 2014, 2014, 2013, 2007, '2.0', 2.3],
-    },
-  }),
   check(
     'second_source',
     'differs_explained',

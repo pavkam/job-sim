@@ -1,6 +1,6 @@
 /**
  * Every formula of the app as the panel behind an (i) shows it, each in a box as wide as the panel: the methods of
- * data/methods and the rules of docs/model/equations.md. Not linked; tests/e2e/formulas.spec.ts measures that none is wider
+ * model/methods.ts and the rules of docs/model/equations.md. Not linked; tests/e2e/formulas.spec.ts measures that none is wider
  * than its box. At #/formulas.
  */
 import { useEffect, useState } from 'react';

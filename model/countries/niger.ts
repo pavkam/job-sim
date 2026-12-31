@@ -35,7 +35,7 @@ export const niger = countryModel({
     deathsOfWorkingAge: estimatedBy(method.workingAgeDeathsFromAdultMortality),
     suicides: by.population.suicides.of(4.48, 2021),
     beliefs: by.population.beliefs.of(
-      { christian: 0.003, muslim: 0.955, unaffiliated: 0.001, other: 0.041 },
+      { other: 0.041, christian: 0.003, muslim: 0.955, unaffiliated: 0.001 },
       2020,
       {
         at: 'The World Factbook, edition of January 2026, africa/ng, People and Society: Religions',
@@ -44,18 +44,18 @@ export const niger = countryModel({
     ),
     cameFrom: by.population.cameFrom.of(
       {
-        NGA: 0.4446,
-        MLI: 0.3126,
-        BFA: 0.0709,
         BEN: 0.0657,
-        TGO: 0.0356,
-        GHA: 0.0062,
+        BFA: 0.0709,
         CIV: 0.0052,
+        CMR: 0.0015,
+        DZA: 0.0017,
+        GHA: 0.0062,
+        MLI: 0.3126,
+        NGA: 0.4446,
         SDN: 0.0051,
         SEN: 0.0042,
         TCD: 0.0042,
-        DZA: 0.0017,
-        CMR: 0.0015,
+        TGO: 0.0356,
       },
       2024,
     ),
@@ -118,7 +118,7 @@ export const niger = countryModel({
     ageWithoutCitizenship: estimatedBy(method.noncitizenAge),
     lowestPay: estimatedBy(method.minimumToMiddle),
     workplaces: by.work.workplaces.iloWorkplaceSize.of(
-      { small: 0.9771, middle: 0.01739, large: 0.005478 },
+      { large: 0.005478, middle: 0.01739, small: 0.9771 },
       2017,
       {
         at: 'EMP_TEMP_SEX_ECO_EST_NB, BA:14071, making, building, mines and power, and market services, 2017',
@@ -140,7 +140,7 @@ export const niger = countryModel({
       ),
       estimatedBy(method.occupationSplitOwn, method.detailPublishedNurses, method.detailSplitUs),
     ),
-    pay: estimatedBy(method.healthPayRelation, method.payByOccupationUsSpread),
+    pay: estimatedBy(method.payByOccupationUsSpread, method.healthPayRelation),
     byIsco: by.jobs.byIsco.of(
       {
         '1': 11_866,
@@ -233,26 +233,26 @@ export const niger = countryModel({
   taxation: normalTaxation.adjusted({
     brings: by.taxation.brings.oecdTaxes.of(
       {
-        income: 0.00874528,
-        social: 0,
-        profit: 0.022846,
-        consumption: 0.0416694,
-        property: 0.00197519,
-        trade: 0.00842661,
         other: 0.0091189,
+        consumption: 0.0416694,
+        income: 0.00874528,
+        profit: 0.022846,
+        property: 0.00197519,
+        social: 0,
+        trade: 0.00842661,
       },
       2025,
       {
         at: words(
           'OECD Global Revenue Statistics (DF_RSGLOBAL), sector S1311, 2024, 6.72% of GDP; this kind is ',
           {
-            income: '9.4%',
-            social: '0.0%',
-            profit: '24.6%',
-            consumption: '44.9%',
-            property: '2.1%',
-            trade: '9.1%',
             other: '9.8%',
+            consumption: '44.9%',
+            income: '9.4%',
+            profit: '24.6%',
+            property: '2.1%',
+            social: '0.0%',
+            trade: '9.1%',
           },
           ' of the taxes, applied to tax_revenue',
         ),
@@ -306,33 +306,33 @@ export const niger = countryModel({
     sentHome: by.abroad.sentHome.of(0.0329647, 2024),
     sentAway: by.abroad.sentAway.of(0.0236269, 2024),
     exportsBilledIn: by.abroad.exportsBilledIn.of(
-      { USD: 0.4381, EUR: 0.549, other: 0.01289 },
+      { other: 0.01289, EUR: 0.549, USD: 0.4381 },
       2023,
       { note: note.exportsBilledIn7 },
     ),
     importsBilledIn: by.abroad.importsBilledIn.of(
-      { USD: 0.2157, EUR: 0.7843, other: 0.00000679 },
+      { other: 0.00000679, EUR: 0.7843, USD: 0.2157 },
       2023,
       { note: note.importsBilledIn6 },
     ),
     soldAtWorldPrice: by.abroad.soldAtWorldPrice.of(
-      { fuel: 0.3749, metals: 0.2006, food: 0.0605 },
+      { food: 0.0605, fuel: 0.3749, metals: 0.2006 },
       2024,
       {
         at: words(
           'World Bank ',
-          { fuel: 'TX.VAL.FUEL.ZS.UN', metals: 'TX.VAL.MMTL.ZS.UN', food: 'TX.VAL.FOOD.ZS.UN' },
+          { food: 'TX.VAL.FOOD.ZS.UN', fuel: 'TX.VAL.FUEL.ZS.UN', metals: 'TX.VAL.MMTL.ZS.UN' },
           ' x TX.VAL.MRCH.CD.WT / BX.GSR.GNFS.CD, mean of 2022, 2023, 2024',
         ),
       },
     ),
     boughtAtWorldPrice: by.abroad.boughtAtWorldPrice.of(
-      { fuel: 0.0759, metals: 0.0056, food: 0.2409 },
+      { food: 0.2409, fuel: 0.0759, metals: 0.0056 },
       2024,
       {
         at: words(
           'World Bank ',
-          { fuel: 'TM.VAL.FUEL.ZS.UN', metals: 'TM.VAL.MMTL.ZS.UN', food: 'TM.VAL.FOOD.ZS.UN' },
+          { food: 'TM.VAL.FOOD.ZS.UN', fuel: 'TM.VAL.FUEL.ZS.UN', metals: 'TM.VAL.MMTL.ZS.UN' },
           ' x TM.VAL.MRCH.CD.WT / BM.GSR.GNFS.CD, mean of 2022, 2023, 2024',
         ),
       },
@@ -340,65 +340,65 @@ export const niger = countryModel({
     countryOwnsAbroad: by.abroad.countryOwnsAbroad.imfIipKinds.of(
       {
         all: 0.1089,
-        direct: 0.01553,
-        shares: 0.001073,
         bonds: 0.02084,
+        derivatives: 0,
+        direct: 0.01553,
         loans: 0.01891,
         reserves: 0.05256,
-        derivatives: 0,
+        shares: 0.001073,
       },
       2024,
     ),
     countryOwesAbroad: by.abroad.countryOwesAbroad.of(
-      { all: 1.038, direct: 0.516, shares: 0.001038, bonds: 0.2144, loans: 0.3066, derivatives: 0 },
+      { all: 1.038, bonds: 0.2144, derivatives: 0, direct: 0.516, loans: 0.3066, shares: 0.001038 },
       2024,
     ),
     earns: by.abroad.earns.of(
       {
         all: 0.003014,
-        direct: 0.0005952,
-        shares: 0.00005111,
         bonds: 0.001426,
+        direct: 0.0005952,
         loans: 0.0009423,
         reserves: 0,
+        shares: 0.00005111,
       },
       2024,
     ),
     pays: by.abroad.pays.of(
-      { all: 0.021, direct: 0.007913, shares: 5.014e-7, bonds: 0.007166, loans: 0.005925 },
+      { all: 0.021, bonds: 0.007166, direct: 0.007913, loans: 0.005925, shares: 5.014e-7 },
       2024,
     ),
     rateOfOtherBanks: estimatedBy(method.policyRateAbroad),
     stateDebtAbroadIn: by.abroad.stateDebtAbroadIn.of(
-      { USD: 0.5675, EUR: 0.1164, other: 0.3161 },
+      { other: 0.3161, EUR: 0.1164, USD: 0.5675 },
       2025,
     ),
     countryOwnsAbroadIn: estimatedBy(method.currencySharesFilled),
     countryOwesAbroadIn: estimatedBy(method.currencySharesFilled),
     agreements: joined(
-      by.abroad.agreements.wtoRta.of({ rta_1086: 2019, rta_97: 2000 }, 2026, {
+      by.abroad.agreements.ecowasWithdrawal.of({ rta_36: 1995 }, 2026),
+      by.abroad.agreements.wtoRta.of({ rta_97: 2000, rta_1086: 2019 }, 2026, {
         at: words(
           'Export of all agreements, sheet 1, RTA ID ',
-          { rta_1086: '1086,', rta_97: '97,' },
+          { rta_97: '97,', rta_1086: '1086,' },
           ' columns Current signatories, Type and Entry into Force',
         ),
         note: {
-          rta_1086: 'African Continental Free Trade Area (AfCFTA): free trade in goods.',
           rta_97: 'West African Economic and Monetary Union (WAEMU): a customs union.',
+          rta_1086: 'African Continental Free Trade Area (AfCFTA): free trade in goods.',
         },
       }),
-      by.abroad.agreements.ecowasWithdrawal.of({ rta_36: 1995 }, 2026),
     ),
   },
 
   links: {
     sellsTo: table.links.sellsTo.NER,
     ownsCompaniesIn: joined(
-      by.links.ownsCompaniesIn.imfDip.of({ FRA: 23_670_000, HUN: 550_300_000 }, 2025),
-      by.links.ownsCompaniesIn.imfDipCompaniesOther.of({ other: 20_000_000 }, 2025, {
+      by.links.ownsCompaniesIn.imfDip.of({ other: 20_000_000 }, 2025, {
         at: 'IMF DIP, reported by partners, INWD_D_NETLA_FALL_ALL, counterpart NER, sum of 72 small pairs',
         note: 'All pairs come to 0.6 billion dollars, and the total of direct investment abroad in the record by kind to 0.3 billion dollars (2024), a difference of 0.3 billion dollars. Two things make that total larger: it leaves in the loans that companies abroad gave to their owners here, which this table takes off, and some countries value companies there at market prices and here by the books, as the USA does.',
       }),
+      by.links.ownsCompaniesIn.imfDipMeasured.of({ FRA: 23_670_000, HUN: 550_300_000 }, 2025),
     ),
   },
 
@@ -518,7 +518,7 @@ export const niger = countryModel({
     ),
     workers: estimatedBy(method.sectorSplitOwn),
     soldToHouseholds: estimatedBy(method.fillMedian),
-    soldAbroad: estimatedBy(method.miningExportShare, method.fillMedian),
+    soldAbroad: estimatedBy(method.fillMedian, method.miningExportShare),
     groups: estimatedBy(method.groupBySector, method.groupBySectorCluster),
     buildsFor: estimatedBy(method.constructionShareFill),
     capital: estimatedBy(method.capitalFill),
@@ -550,7 +550,7 @@ export const niger = countryModel({
 
   farms: {
     capitalPerWorker: estimatedBy(method.farmCapital),
-    workers: by.farms.workers.of({ employees: 0.1095, alone: 0.6901, helping: 0.2004 }, 2017, {
+    workers: by.farms.workers.of({ alone: 0.6901, employees: 0.1095, helping: 0.2004 }, 2017, {
       at: 'EMP_TEMP_SEX_STE_ECO_NB, BA:14071, ECO_AGGREGATE_AGR, 2017',
       note: 'Employers are not told apart and stand among those on their own. 1% had no clear status and are spread like the rest. The newer survey of 2022 has too many people without a clear status, or is of another kind',
     }),
@@ -654,8 +654,8 @@ export const niger = countryModel({
     livesAs: by.households.livesAs.of(
       {
         alone: 0.005825,
-        couple: 0.01441,
         couple_children: 0.52,
+        couple: 0.01441,
         parent_alone: 0.02694,
         wider: 0.4329,
       },
@@ -665,8 +665,8 @@ export const niger = countryModel({
           'GED_TWAP_HHT_NB, BB:13367, ',
           {
             alone: 'HHT_AGGREGATE_O,',
-            couple: 'HHT_AGGREGATE_C,',
             couple_children: 'HHT_AGGREGATE_K,',
+            couple: 'HHT_AGGREGATE_C,',
             parent_alone: 'HHT_AGGREGATE_L,',
             wider: 'HHT_AGGREGATE_E,',
           },
@@ -676,19 +676,19 @@ export const niger = countryModel({
     ),
     atWorkByHousehold: by.households.atWorkByHousehold.of(
       {
-        women: {
-          alone: 0.9437,
-          couple: 0.5449,
-          couple_children: 0.6881,
-          parent_alone: 0.8264,
-          wider: 0.676,
-        },
         men: {
           alone: 0.8108,
-          couple: 0.9656,
           couple_children: 0.9769,
+          couple: 0.9656,
           parent_alone: 1,
           wider: 0.8912,
+        },
+        women: {
+          alone: 0.9437,
+          couple_children: 0.6881,
+          couple: 0.5449,
+          parent_alone: 0.8264,
+          wider: 0.676,
         },
       },
       2014,
@@ -696,16 +696,16 @@ export const niger = countryModel({
         at: words(
           'GED_PEPR_SEX_HHT_CHL_RT, BB:13367, ',
           {
-            'women.alone': 'SEX_F, HHT_AGGREGATE_O,',
             'men.alone': 'SEX_M, HHT_AGGREGATE_O,',
-            'women.couple': 'SEX_F, HHT_AGGREGATE_C,',
-            'men.couple': 'SEX_M, HHT_AGGREGATE_C,',
-            'women.couple_children': 'SEX_F, HHT_AGGREGATE_K,',
             'men.couple_children': 'SEX_M, HHT_AGGREGATE_K,',
-            'women.parent_alone': 'SEX_F, HHT_AGGREGATE_L,',
+            'men.couple': 'SEX_M, HHT_AGGREGATE_C,',
             'men.parent_alone': 'SEX_M, HHT_AGGREGATE_L,',
-            'women.wider': 'SEX_F, HHT_AGGREGATE_E,',
             'men.wider': 'SEX_M, HHT_AGGREGATE_E,',
+            'women.alone': 'SEX_F, HHT_AGGREGATE_O,',
+            'women.couple_children': 'SEX_F, HHT_AGGREGATE_K,',
+            'women.couple': 'SEX_F, HHT_AGGREGATE_C,',
+            'women.parent_alone': 'SEX_F, HHT_AGGREGATE_L,',
+            'women.wider': 'SEX_F, HHT_AGGREGATE_E,',
           },
           ' 2014',
         ),

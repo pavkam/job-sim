@@ -7,8 +7,9 @@
  * Writes data/effects/labour_longrun.csv.
  * Run: node scripts/data/labour_longrun.mjs  (RESUME=1 reuses data/raw/longrun/)
  */
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { mkdirSync } from 'node:fs';
 import { curl } from './lib/download.mjs';
+import { existsSync, readFileSync, save, writeFileSync } from './lib/tables.mjs';
 
 const RAW = 'data/raw/longrun';
 const UA = 'Mozilla/5.0 (compatible; open-data-research/1.0)';
@@ -195,3 +196,4 @@ const effects = [
 ];
 writeFileSync('data/effects/labour_longrun.csv', 'effect_id,cause,outcome,form,default,low,high,unit,lag_months,applies_to,source_ids,locator,confidence,note\n' + effects.map((e) => e.join(',')).join('\n') + '\n');
 console.log(effects.map((e) => e.slice(0, 9).join(' ')).join('\n'));
+await save();

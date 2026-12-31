@@ -12,10 +12,10 @@ export const southGeorgiaAndTheIslands = placeOnMap({
 
   links: {
     ownsCompaniesIn: joined(
-      by.links.ownsCompaniesIn.imfDip.of({ FRA: 19_610_000, THA: 24_470_000 }, 2025),
-      by.links.ownsCompaniesIn.imfDipCompaniesOther.of({ other: 10_000 }, 2025, {
+      by.links.ownsCompaniesIn.imfDip.of({ other: 10_000 }, 2025, {
         at: 'IMF DIP, reported by partners, INWD_D_NETLA_FALL_ALL, counterpart SGS, sum of 65 small pairs',
       }),
+      by.links.ownsCompaniesIn.imfDipMeasured.of({ FRA: 19_610_000, THA: 24_470_000 }, 2025),
     ),
   },
 

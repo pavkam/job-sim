@@ -4,10 +4,11 @@
  * Writes data/{facts,checks,sources,methods}/labour_slumps.csv and data/episodes/{,checks/}labour_slumps.csv.
  * Run: node scripts/data/labour_slumps.mjs  (RESUME=1 reuses the download)
  */
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
-import { quote, readTable } from './lib/csv.mjs';
+import { mkdirSync } from 'node:fs';
+import { quote } from './lib/csv.mjs';
 import { donors, median } from './lib/fill.mjs';
 import { curl } from './lib/download.mjs';
+import { existsSync, readFileSync, readTable, save, writeFileSync } from './lib/tables.mjs';
 
 const ME = 'researcher-1';
 const today = new Date().toISOString().slice(0, 10);
@@ -109,3 +110,4 @@ console.log(show(facts.filter((r) => ['DEU', 'ESP', 'GRC', 'USA', 'BRA', 'IND', 
 console.log(then.map((r) => r[0] + ' ' + r[5] + ' ' + r[3] + ' | ' + r[7]).join('\n'));
 const sorted = facts.map((r) => r[3]).sort((a, b) => a - b);
 console.log('lowest', sorted[0], 'middle', median(sorted), 'highest', sorted.slice(-5).join(' '));
+await save();

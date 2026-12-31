@@ -35,7 +35,7 @@ export const benin = countryModel({
     deathsOfWorkingAge: estimatedBy(method.workingAgeDeathsFromAdultMortality),
     suicides: by.population.suicides.of(7.12, 2021),
     beliefs: by.population.beliefs.of(
-      { christian: 0.485, muslim: 0.277, unaffiliated: 0.058, other: 0.168 },
+      { other: 0.168, christian: 0.485, muslim: 0.277, unaffiliated: 0.058 },
       2013,
       {
         at: 'The World Factbook, edition of January 2026, africa/bn, People and Society: Religions',
@@ -44,16 +44,16 @@ export const benin = countryModel({
     ),
     cameFrom: by.population.cameFrom.of(
       {
-        TGO: 0.2879,
-        NGA: 0.221,
-        NER: 0.1981,
-        CIV: 0.0871,
-        GHA: 0.0412,
         BFA: 0.0328,
+        CIV: 0.0871,
         COG: 0.0103,
-        MLI: 0.0089,
         FRA: 0.0036,
+        GHA: 0.0412,
+        MLI: 0.0089,
+        NER: 0.1981,
+        NGA: 0.221,
         TCD: 0.0026,
+        TGO: 0.2879,
       },
       2024,
     ),
@@ -130,7 +130,7 @@ export const benin = countryModel({
       ),
       estimatedBy(method.occupationSplitOwn, method.detailPublishedNurses, method.detailSplitUs),
     ),
-    pay: estimatedBy(method.healthPayRelation, method.payByOccupationUsSpread),
+    pay: estimatedBy(method.payByOccupationUsSpread, method.healthPayRelation),
     byIsco: by.jobs.byIsco.of(
       {
         '1': 43_480,
@@ -219,24 +219,24 @@ export const benin = countryModel({
   taxation: normalTaxation.adjusted({
     brings: by.taxation.brings.imfWorld.of(
       {
-        income: 0.00427847,
-        social: 0,
-        profit: 0.0193343,
-        consumption: 0.0488244,
-        property: 0,
-        trade: 0.0472508,
         other: 0.0209156,
+        consumption: 0.0488244,
+        income: 0.00427847,
+        profit: 0.0193343,
+        property: 0,
+        social: 0,
+        trade: 0.0472508,
       },
       2025,
       {
         at: words(
           'IMF WoRLD, sector S1311MIXED, 2024: taxes G11 + social contributions as revenue G1 less taxes G11, grants G13 and other revenue G14, 13.22% of GDP; this kind is ',
           {
+            other: '14.9%',
+            consumption: '34.7%',
             income: '3.0%',
             profit: '13.8%',
-            consumption: '34.7%',
             trade: '33.6%',
-            other: '14.9%',
             rest: '0.0%',
           },
           ' of the taxes, applied to tax_revenue',
@@ -287,33 +287,33 @@ export const benin = countryModel({
     sentHome: by.abroad.sentHome.of(0.0146488, 2023),
     sentAway: by.abroad.sentAway.of(0.00467994, 2023),
     exportsBilledIn: by.abroad.exportsBilledIn.of(
-      { USD: 0.05365, EUR: 0.9383, other: 0.00801 },
+      { other: 0.00801, EUR: 0.9383, USD: 0.05365 },
       2023,
       { note: note.exportsBilledIn7 },
     ),
     importsBilledIn: by.abroad.importsBilledIn.of(
-      { USD: 0.05296, EUR: 0.947, other: 9.537e-9 },
+      { other: 9.537e-9, EUR: 0.947, USD: 0.05296 },
       2023,
       { note: note.importsBilledIn6 },
     ),
     soldAtWorldPrice: by.abroad.soldAtWorldPrice.of(
-      { fuel: 0, metals: 0.002, food: 0.2857 },
+      { food: 0.2857, fuel: 0, metals: 0.002 },
       2024,
       {
         at: words(
           'World Bank ',
-          { fuel: 'TX.VAL.FUEL.ZS.UN', metals: 'TX.VAL.MMTL.ZS.UN', food: 'TX.VAL.FOOD.ZS.UN' },
+          { food: 'TX.VAL.FOOD.ZS.UN', fuel: 'TX.VAL.FUEL.ZS.UN', metals: 'TX.VAL.MMTL.ZS.UN' },
           ' x TX.VAL.MRCH.CD.WT / BX.GSR.GNFS.CD, mean of 2022, 2023, 2024',
         ),
       },
     ),
     boughtAtWorldPrice: by.abroad.boughtAtWorldPrice.of(
-      { fuel: 0.1432, metals: 0.0064, food: 0.277 },
+      { food: 0.277, fuel: 0.1432, metals: 0.0064 },
       2024,
       {
         at: words(
           'World Bank ',
-          { fuel: 'TM.VAL.FUEL.ZS.UN', metals: 'TM.VAL.MMTL.ZS.UN', food: 'TM.VAL.FOOD.ZS.UN' },
+          { food: 'TM.VAL.FOOD.ZS.UN', fuel: 'TM.VAL.FUEL.ZS.UN', metals: 'TM.VAL.MMTL.ZS.UN' },
           ' x TM.VAL.MRCH.CD.WT / BM.GSR.GNFS.CD, mean of 2022, 2023, 2024',
         ),
       },
@@ -321,62 +321,62 @@ export const benin = countryModel({
     countryOwnsAbroad: by.abroad.countryOwnsAbroad.imfIipKinds.of(
       {
         all: 0.3693,
-        direct: 0.03294,
-        shares: 0.007912,
         bonds: 0.1884,
+        derivatives: 0,
+        direct: 0.03294,
         loans: 0.1171,
         reserves: 0.02301,
-        derivatives: 0,
+        shares: 0.007912,
       },
       2023,
     ),
     countryOwesAbroad: by.abroad.countryOwesAbroad.of(
       {
         all: 0.8185,
-        direct: 0.2236,
-        shares: 0.0003023,
         bonds: 0.1939,
-        loans: 0.4007,
         derivatives: 0,
+        direct: 0.2236,
+        loans: 0.4007,
+        shares: 0.0003023,
       },
       2023,
     ),
     earns: by.abroad.earns.of(
       {
         all: 0.01104,
-        direct: 0.0001259,
-        shares: 0.0001325,
         bonds: 0.01056,
+        direct: 0.0001259,
         loans: 0.0002219,
         reserves: 0,
+        shares: 0.0001325,
       },
       2023,
     ),
     pays: by.abroad.pays.of(
-      { all: 0.02539, direct: 0.006222, shares: 0.0001357, bonds: 0.0105, loans: 0.008535 },
+      { all: 0.02539, bonds: 0.0105, direct: 0.006222, loans: 0.008535, shares: 0.0001357 },
       2023,
     ),
     rateOfOtherBanks: estimatedBy(method.policyRateAbroad),
     stateDebtAbroadIn: by.abroad.stateDebtAbroadIn.of(
-      { USD: 0.2765, EUR: 0.5604, other: 0.1631 },
+      { other: 0.1631, EUR: 0.5604, USD: 0.2765 },
       2025,
     ),
     countryOwnsAbroadIn: estimatedBy(method.currencySharesFilled),
     countryOwesAbroadIn: estimatedBy(method.currencySharesFilled),
     agreements: by.abroad.agreements.wtoRta.of(
-      { rta_146: 1989, rta_36: 1995, rta_97: 2000 },
+      { rta_36: 1995, rta_97: 2000, rta_146: 1989 },
       2026,
       {
         at: words(
           'Export of all agreements, sheet 1, RTA ID ',
-          { rta_146: '146,', rta_36: '36,', rta_97: '97,' },
+          { rta_36: '36,', rta_97: '97,', rta_146: '146,' },
           ' columns Current signatories, Type and Entry into Force',
         ),
         note: {
-          rta_146:
-            'Global System of Trade Preferences among Developing Countries (GSTP): lower customs on some goods.',
           rta_36: 'Economic Community of West African States (ECOWAS): a customs union.',
           rta_97: 'West African Economic and Monetary Union (WAEMU): a customs union.',
+          rta_146:
+            'Global System of Trade Preferences among Developing Countries (GSTP): lower customs on some goods.',
         },
       },
     ),
@@ -385,19 +385,19 @@ export const benin = countryModel({
   links: {
     sellsTo: table.links.sellsTo.BEN,
     ownsCompaniesIn: joined(
-      by.links.ownsCompaniesIn.imfDip.of({ CIV: 45_780_000, NLD: -34080000 }, 2025, {
+      by.links.ownsCompaniesIn.imfDip.of({ other: 52_290_000 }, 2025, {
+        at: 'IMF DIP, reported by partners, INWD_D_NETLA_FALL_ALL, counterpart BEN, sum of 67 small pairs',
+        note: 'All pairs come to 0.1 billion dollars, and the total of direct investment abroad in the record by kind to 1 billion dollars (2023), a difference of -0.8 billion dollars. Two things make that total larger: it leaves in the loans that companies abroad gave to their owners here, which this table takes off, and some countries value companies there at market prices and here by the books, as the USA does.',
+      }),
+      by.links.ownsCompaniesIn.imfDipMeasured.of({ CIV: 45_780_000, NLD: -34080000 }, 2025, {
         note: words('BEN does not report, so this is what ', {
           CIV: 'CIV reports.',
           NLD: 'NLD reports. Below zero: the companies there lent more to their owners than the stake is worth. Many companies there only pass the money on to other countries.',
         }),
       }),
-      by.links.ownsCompaniesIn.imfDip.of({ FRA: 80_330_000 }, 2023, {
+      by.links.ownsCompaniesIn.imfDipMeasured.of({ FRA: 80_330_000 }, 2023, {
         at: 'IMF DIP, FRA, reported, INWD_D_NETLA_FALL_ALL, counterpart BEN, 2023',
         note: 'BEN does not report, so this is what FRA reports.',
-      }),
-      by.links.ownsCompaniesIn.imfDipCompaniesOther.of({ other: 52_290_000 }, 2025, {
-        at: 'IMF DIP, reported by partners, INWD_D_NETLA_FALL_ALL, counterpart BEN, sum of 67 small pairs',
-        note: 'All pairs come to 0.1 billion dollars, and the total of direct investment abroad in the record by kind to 1 billion dollars (2023), a difference of -0.8 billion dollars. Two things make that total larger: it leaves in the loans that companies abroad gave to their owners here, which this table takes off, and some countries value companies there at market prices and here by the books, as the USA does.',
       }),
     ),
   },
@@ -514,7 +514,7 @@ export const benin = countryModel({
   farms: {
     capitalPerWorker: estimatedBy(method.farmCapital),
     workers: by.farms.workers.of(
-      { employees: 0.0292, employers: 0.004055, alone: 0.5148, helping: 0.4519 },
+      { alone: 0.5148, employees: 0.0292, employers: 0.004055, helping: 0.4519 },
       2022,
       { at: 'EMP_TEMP_SEX_STE_ECO_NB, BB:426, ECO_AGGREGATE_AGR, 2022' },
     ),
@@ -619,8 +619,8 @@ export const benin = countryModel({
     livesAs: by.households.livesAs.of(
       {
         alone: 0.02933,
-        couple: 0.02386,
         couple_children: 0.5452,
+        couple: 0.02386,
         parent_alone: 0.05826,
         wider: 0.3433,
       },
@@ -630,8 +630,8 @@ export const benin = countryModel({
           'GED_TWAP_HHT_NB, BB:426, ',
           {
             alone: 'HHT_AGGREGATE_O,',
-            couple: 'HHT_AGGREGATE_C,',
             couple_children: 'HHT_AGGREGATE_K,',
+            couple: 'HHT_AGGREGATE_C,',
             parent_alone: 'HHT_AGGREGATE_L,',
             wider: 'HHT_AGGREGATE_E,',
           },
@@ -641,19 +641,19 @@ export const benin = countryModel({
     ),
     atWorkByHousehold: by.households.atWorkByHousehold.of(
       {
-        women: {
-          alone: 0.9121,
-          couple: 0.877,
-          couple_children: 0.8594,
-          parent_alone: 0.9702,
-          wider: 0.8622,
-        },
         men: {
           alone: 0.9224,
-          couple: 0.956,
           couple_children: 0.9823,
+          couple: 0.956,
           parent_alone: 0.9647,
           wider: 0.9107,
+        },
+        women: {
+          alone: 0.9121,
+          couple_children: 0.8594,
+          couple: 0.877,
+          parent_alone: 0.9702,
+          wider: 0.8622,
         },
       },
       2022,
@@ -661,16 +661,16 @@ export const benin = countryModel({
         at: words(
           'GED_PEPR_SEX_HHT_CHL_RT, BB:426, ',
           {
-            'women.alone': 'SEX_F, HHT_AGGREGATE_O,',
             'men.alone': 'SEX_M, HHT_AGGREGATE_O,',
-            'women.couple': 'SEX_F, HHT_AGGREGATE_C,',
-            'men.couple': 'SEX_M, HHT_AGGREGATE_C,',
-            'women.couple_children': 'SEX_F, HHT_AGGREGATE_K,',
             'men.couple_children': 'SEX_M, HHT_AGGREGATE_K,',
-            'women.parent_alone': 'SEX_F, HHT_AGGREGATE_L,',
+            'men.couple': 'SEX_M, HHT_AGGREGATE_C,',
             'men.parent_alone': 'SEX_M, HHT_AGGREGATE_L,',
-            'women.wider': 'SEX_F, HHT_AGGREGATE_E,',
             'men.wider': 'SEX_M, HHT_AGGREGATE_E,',
+            'women.alone': 'SEX_F, HHT_AGGREGATE_O,',
+            'women.couple_children': 'SEX_F, HHT_AGGREGATE_K,',
+            'women.couple': 'SEX_F, HHT_AGGREGATE_C,',
+            'women.parent_alone': 'SEX_F, HHT_AGGREGATE_L,',
+            'women.wider': 'SEX_F, HHT_AGGREGATE_E,',
           },
           ' 2022',
         ),

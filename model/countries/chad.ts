@@ -35,7 +35,7 @@ export const chad = countryModel({
     deathsOfWorkingAge: estimatedBy(method.workingAgeDeathsFromAdultMortality),
     suicides: by.population.suicides.of(5.21, 2021),
     beliefs: by.population.beliefs.of(
-      { christian: 0.441, muslim: 0.521, unaffiliated: 0.028, other: 0.01 },
+      { other: 0.01, christian: 0.441, muslim: 0.521, unaffiliated: 0.028 },
       2015,
       {
         at: 'The World Factbook, edition of January 2026, africa/cd, People and Society: Religions',
@@ -43,7 +43,7 @@ export const chad = countryModel({
       },
     ),
     cameFrom: by.population.cameFrom.of(
-      { SDN: 0.8436, CAF: 0.0909, CMR: 0.0319, NGA: 0.0117, NER: 0.0032, LBY: 0.0013, FRA: 0.0011 },
+      { CAF: 0.0909, CMR: 0.0319, FRA: 0.0011, LBY: 0.0013, NER: 0.0032, NGA: 0.0117, SDN: 0.8436 },
       2024,
     ),
     netMigration: by.population.netMigration.of(0.00499, 2024),
@@ -123,7 +123,7 @@ export const chad = countryModel({
         method.detailSplitUs,
       ),
     ),
-    pay: estimatedBy(method.healthPayRelation, method.payByOccupationUsSpread),
+    pay: estimatedBy(method.payByOccupationUsSpread, method.healthPayRelation),
     byIsco: by.jobs.byIsco.of(
       {
         '1': 15_308,
@@ -221,26 +221,26 @@ export const chad = countryModel({
   taxation: normalTaxation.adjusted({
     brings: by.taxation.brings.oecdTaxes.of(
       {
-        income: 0.00900897,
-        social: 0,
-        profit: 0.049186,
-        consumption: 0.0262481,
-        property: 0.00252073,
-        trade: 0.0144626,
         other: 0.0013335,
+        consumption: 0.0262481,
+        income: 0.00900897,
+        profit: 0.049186,
+        property: 0.00252073,
+        social: 0,
+        trade: 0.0144626,
       },
       2025,
       {
         at: words(
           'OECD Global Revenue Statistics (DF_RSGLOBAL), sector S13, 2024, 8.95% of GDP; this kind is ',
           {
-            income: '8.8%',
-            social: '0.0%',
-            profit: '47.9%',
-            consumption: '25.5%',
-            property: '2.5%',
-            trade: '14.1%',
             other: '1.3%',
+            consumption: '25.5%',
+            income: '8.8%',
+            profit: '47.9%',
+            property: '2.5%',
+            social: '0.0%',
+            trade: '14.1%',
           },
           ' of the taxes, applied to tax_revenue',
         ),
@@ -287,25 +287,25 @@ export const chad = countryModel({
     countryOwnsAbroad: by.abroad.countryOwnsAbroad.wbReserves.of({ reserves: 0.07792 }, 2024),
     rateOfOtherBanks: estimatedBy(method.policyRateAbroad),
     stateDebtAbroadIn: by.abroad.stateDebtAbroadIn.of(
-      { USD: 0.5705, EUR: 0.09094, other: 0.3385 },
+      { other: 0.3385, EUR: 0.09094, USD: 0.5705 },
       2025,
     ),
-    agreements: by.abroad.agreements.wtoRta.of({ rta_1086: 2019, rta_95: 1999 }, 2026, {
+    agreements: by.abroad.agreements.wtoRta.of({ rta_95: 1999, rta_1086: 2019 }, 2026, {
       at: words(
         'Export of all agreements, sheet 1, RTA ID ',
-        { rta_1086: '1086,', rta_95: '95,' },
+        { rta_95: '95,', rta_1086: '1086,' },
         ' columns Current signatories, Type and Entry into Force',
       ),
       note: {
-        rta_1086: 'African Continental Free Trade Area (AfCFTA): free trade in goods.',
         rta_95: 'Economic and Monetary Community of Central Africa (CEMAC): a customs union.',
+        rta_1086: 'African Continental Free Trade Area (AfCFTA): free trade in goods.',
       },
     }),
   },
 
   links: {
     sellsTo: table.links.sellsTo.TCD,
-    ownsCompaniesIn: by.links.ownsCompaniesIn.imfDipCompaniesOther.of({ other: 17_950_000 }, 2025, {
+    ownsCompaniesIn: by.links.ownsCompaniesIn.imfDip.of({ other: 17_950_000 }, 2025, {
       at: 'IMF DIP, reported by partners, INWD_D_NETLA_FALL_ALL, counterpart TCD, sum of 71 small pairs',
     }),
   },
@@ -378,7 +378,7 @@ export const chad = countryModel({
     ),
     workers: estimatedBy(method.sectorSplitOwn),
     soldToHouseholds: estimatedBy(method.fillMedian),
-    soldAbroad: estimatedBy(method.miningExportShare, method.fillMedian),
+    soldAbroad: estimatedBy(method.fillMedian, method.miningExportShare),
     groups: estimatedBy(method.groupBySector, method.groupBySectorCluster),
     buildsFor: estimatedBy(method.constructionShareFill),
     capital: estimatedBy(method.capitalFill),
@@ -409,7 +409,7 @@ export const chad = countryModel({
   farms: {
     capitalPerWorker: estimatedBy(method.farmCapital),
     workers: by.farms.workers.of(
-      { employees: 0.02226, employers: 0.0007363, alone: 0.8157, helping: 0.1613 },
+      { alone: 0.8157, employees: 0.02226, employers: 0.0007363, helping: 0.1613 },
       2022,
       { at: 'EMP_TEMP_SEX_STE_ECO_NB, BB:15712, ECO_AGGREGATE_AGR, 2022' },
     ),
@@ -513,8 +513,8 @@ export const chad = countryModel({
     livesAs: by.households.livesAs.of(
       {
         alone: 0.01735,
-        couple: 0.01784,
         couple_children: 0.6122,
+        couple: 0.01784,
         parent_alone: 0.09371,
         wider: 0.2589,
       },
@@ -524,8 +524,8 @@ export const chad = countryModel({
           'GED_TWAP_HHT_NB, BB:15712, ',
           {
             alone: 'HHT_AGGREGATE_O,',
-            couple: 'HHT_AGGREGATE_C,',
             couple_children: 'HHT_AGGREGATE_K,',
+            couple: 'HHT_AGGREGATE_C,',
             parent_alone: 'HHT_AGGREGATE_L,',
             wider: 'HHT_AGGREGATE_E,',
           },
@@ -535,19 +535,19 @@ export const chad = countryModel({
     ),
     atWorkByHousehold: by.households.atWorkByHousehold.of(
       {
-        women: {
-          alone: 0.781,
-          couple: 0.4223,
-          couple_children: 0.4513,
-          parent_alone: 0.7516,
-          wider: 0.5266,
-        },
         men: {
           alone: 0.9415,
-          couple: 0.9054,
           couple_children: 0.914,
+          couple: 0.9054,
           parent_alone: 0.9141,
           wider: 0.7629,
+        },
+        women: {
+          alone: 0.781,
+          couple_children: 0.4513,
+          couple: 0.4223,
+          parent_alone: 0.7516,
+          wider: 0.5266,
         },
       },
       2022,
@@ -555,16 +555,16 @@ export const chad = countryModel({
         at: words(
           'GED_PEPR_SEX_HHT_CHL_RT, BB:15712, ',
           {
-            'women.alone': 'SEX_F, HHT_AGGREGATE_O,',
             'men.alone': 'SEX_M, HHT_AGGREGATE_O,',
-            'women.couple': 'SEX_F, HHT_AGGREGATE_C,',
-            'men.couple': 'SEX_M, HHT_AGGREGATE_C,',
-            'women.couple_children': 'SEX_F, HHT_AGGREGATE_K,',
             'men.couple_children': 'SEX_M, HHT_AGGREGATE_K,',
-            'women.parent_alone': 'SEX_F, HHT_AGGREGATE_L,',
+            'men.couple': 'SEX_M, HHT_AGGREGATE_C,',
             'men.parent_alone': 'SEX_M, HHT_AGGREGATE_L,',
-            'women.wider': 'SEX_F, HHT_AGGREGATE_E,',
             'men.wider': 'SEX_M, HHT_AGGREGATE_E,',
+            'women.alone': 'SEX_F, HHT_AGGREGATE_O,',
+            'women.couple_children': 'SEX_F, HHT_AGGREGATE_K,',
+            'women.couple': 'SEX_F, HHT_AGGREGATE_C,',
+            'women.parent_alone': 'SEX_F, HHT_AGGREGATE_L,',
+            'women.wider': 'SEX_F, HHT_AGGREGATE_E,',
           },
           ' 2022',
         ),

@@ -36,7 +36,7 @@ export const cameroon = countryModel({
     deathsOfWorkingAge: estimatedBy(method.workingAgeDeathsFromAdultMortality),
     suicides: by.population.suicides.of(8.5, 2021),
     beliefs: by.population.beliefs.of(
-      { christian: 0.602, muslim: 0.306, unaffiliated: 0.012, other: 0.02 },
+      { other: 0.02, christian: 0.602, muslim: 0.306, unaffiliated: 0.012 },
       2022,
       {
         at: 'The World Factbook, edition of January 2026, africa/cm, People and Society: Religions',
@@ -123,7 +123,7 @@ export const cameroon = countryModel({
         method.detailSplitUs,
       ),
     ),
-    pay: estimatedBy(method.healthPayRelation, method.payByOccupationUsSpread),
+    pay: estimatedBy(method.payByOccupationUsSpread, method.healthPayRelation),
     byIsco: by.jobs.byIsco.of(
       {
         '1': 2_042_626,
@@ -227,26 +227,26 @@ export const cameroon = countryModel({
   taxation: normalTaxation.adjusted({
     brings: by.taxation.brings.oecdTaxes.of(
       {
-        income: 0.00803007,
-        social: 0.00851297,
-        profit: 0.0232394,
-        consumption: 0.0637925,
-        property: 0.000662482,
-        trade: 0.0158783,
         other: 0.0131419,
+        consumption: 0.0637925,
+        income: 0.00803007,
+        profit: 0.0232394,
+        property: 0.000662482,
+        social: 0.00851297,
+        trade: 0.0158783,
       },
       2025,
       {
         at: words(
           'OECD Global Revenue Statistics (DF_RSGLOBAL), sector S13, 2024, 14.39% of GDP; this kind is ',
           {
-            income: '6.0%',
-            social: '6.4%',
-            profit: '17.4%',
-            consumption: '47.9%',
-            property: '0.5%',
-            trade: '11.9%',
             other: '9.9%',
+            consumption: '47.9%',
+            income: '6.0%',
+            profit: '17.4%',
+            property: '0.5%',
+            social: '6.4%',
+            trade: '11.9%',
           },
           ' of the taxes, applied to tax_revenue',
         ),
@@ -300,31 +300,31 @@ export const cameroon = countryModel({
     sentHome: by.abroad.sentHome.of(0.0129493, 2024),
     sentAway: by.abroad.sentAway.of(0.00190048, 2024),
     exportsBilledIn: by.abroad.exportsBilledIn.of(
-      { USD: 0.4388, EUR: 0.07796, own: 0.4831, other: 0.0001758 },
+      { other: 0.0001758, EUR: 0.07796, own: 0.4831, USD: 0.4388 },
       2024,
     ),
     importsBilledIn: by.abroad.importsBilledIn.of(
-      { USD: 0.1259, EUR: 0.4941, own: 0.3695, other: 0.01062 },
+      { other: 0.01062, EUR: 0.4941, own: 0.3695, USD: 0.1259 },
       2024,
     ),
     soldAtWorldPrice: by.abroad.soldAtWorldPrice.of(
-      { fuel: 0.3403, metals: 0.0119, food: 0.1237 },
+      { food: 0.1237, fuel: 0.3403, metals: 0.0119 },
       2023,
       {
         at: words(
           'World Bank ',
-          { fuel: 'TX.VAL.FUEL.ZS.UN', metals: 'TX.VAL.MMTL.ZS.UN', food: 'TX.VAL.FOOD.ZS.UN' },
+          { food: 'TX.VAL.FOOD.ZS.UN', fuel: 'TX.VAL.FUEL.ZS.UN', metals: 'TX.VAL.MMTL.ZS.UN' },
           ' x TX.VAL.MRCH.CD.WT / BX.GSR.GNFS.CD, mean of 2021, 2022, 2023',
         ),
       },
     ),
     boughtAtWorldPrice: by.abroad.boughtAtWorldPrice.of(
-      { fuel: 0.1743, metals: 0.011, food: 0.1815 },
+      { food: 0.1815, fuel: 0.1743, metals: 0.011 },
       2023,
       {
         at: words(
           'World Bank ',
-          { fuel: 'TM.VAL.FUEL.ZS.UN', metals: 'TM.VAL.MMTL.ZS.UN', food: 'TM.VAL.FOOD.ZS.UN' },
+          { food: 'TM.VAL.FOOD.ZS.UN', fuel: 'TM.VAL.FUEL.ZS.UN', metals: 'TM.VAL.MMTL.ZS.UN' },
           ' x TM.VAL.MRCH.CD.WT / BM.GSR.GNFS.CD, mean of 2021, 2022, 2023',
         ),
       },
@@ -332,39 +332,39 @@ export const cameroon = countryModel({
     countryOwnsAbroad: by.abroad.countryOwnsAbroad.imfIipKinds.of(
       {
         all: 0.2661,
-        direct: 0.01891,
-        shares: 0.001055,
         bonds: 0.05109,
+        derivatives: 0,
+        direct: 0.01891,
         loans: 0.09866,
         reserves: 0.09642,
-        derivatives: 0,
+        shares: 0.001055,
       },
       2024,
     ),
     countryOwesAbroad: by.abroad.countryOwesAbroad.of(
       {
         all: 0.5759,
-        direct: 0.2335,
-        shares: 0.0001656,
         bonds: 0.01783,
-        loans: 0.3244,
         derivatives: 0,
+        direct: 0.2335,
+        loans: 0.3244,
+        shares: 0.0001656,
       },
       2024,
     ),
     earns: by.abroad.earns.of(
       {
         all: 0.002297,
-        direct: 0.00003652,
-        shares: 0.00002521,
         bonds: 0.002234,
+        direct: 0.00003652,
         loans: 0.000001131,
         reserves: 0,
+        shares: 0.00002521,
       },
       2024,
     ),
     pays: by.abroad.pays.of(
-      { all: 0.02375, direct: 0.01547, shares: 0.0000846, bonds: 0.0001915, loans: 0.008008 },
+      { all: 0.02375, bonds: 0.0001915, direct: 0.01547, loans: 0.008008, shares: 0.0000846 },
       2024,
     ),
     rateOfOtherBanks: estimatedBy(method.policyRateAbroad),
@@ -372,21 +372,21 @@ export const cameroon = countryModel({
     countryOwnsAbroadIn: estimatedBy(method.currencySharesFilled),
     countryOwesAbroadIn: estimatedBy(method.currencySharesFilled),
     agreements: by.abroad.agreements.wtoRta.of(
-      { rta_1086: 2019, rta_1121: 2021, rta_146: 1989, rta_680: 2014, rta_95: 1999 },
+      { rta_95: 1999, rta_146: 1989, rta_680: 2014, rta_1086: 2019, rta_1121: 2021 },
       2026,
       {
         at: words(
           'Export of all agreements, sheet 1, RTA ID ',
-          { rta_1086: '1086,', rta_1121: '1121,', rta_146: '146,', rta_680: '680,', rta_95: '95,' },
+          { rta_95: '95,', rta_146: '146,', rta_680: '680,', rta_1086: '1086,', rta_1121: '1121,' },
           ' columns Current signatories, Type and Entry into Force',
         ),
         note: {
-          rta_1086: 'African Continental Free Trade Area (AfCFTA): free trade in goods.',
-          rta_1121: 'United Kingdom - Cameroon: free trade in goods.',
+          rta_95: 'Economic and Monetary Community of Central Africa (CEMAC): a customs union.',
           rta_146:
             'Global System of Trade Preferences among Developing Countries (GSTP): lower customs on some goods.',
           rta_680: 'EU - Cameroon: free trade in goods.',
-          rta_95: 'Economic and Monetary Community of Central Africa (CEMAC): a customs union.',
+          rta_1086: 'African Continental Free Trade Area (AfCFTA): free trade in goods.',
+          rta_1121: 'United Kingdom - Cameroon: free trade in goods.',
         },
       },
     ),
@@ -395,7 +395,11 @@ export const cameroon = countryModel({
   links: {
     sellsTo: table.links.sellsTo.CMR,
     ownsCompaniesIn: joined(
-      by.links.ownsCompaniesIn.imfDip.of(
+      by.links.ownsCompaniesIn.imfDip.of({ other: 7_824_000 }, 2025, {
+        at: 'IMF DIP, reported by partners, INWD_D_NETLA_FALL_ALL, counterpart CMR, sum of 72 small pairs',
+        note: 'All pairs come to 0.3 billion dollars, and the total of direct investment abroad in the record by kind to 1.1 billion dollars (2024), a difference of -0.8 billion dollars. Two things make that total larger: it leaves in the loans that companies abroad gave to their owners here, which this table takes off, and some countries value companies there at market prices and here by the books, as the USA does.',
+      }),
+      by.links.ownsCompaniesIn.imfDipMeasured.of(
         { CIV: 116_200_000, FRA: 136_400_000, MUS: 69_060_000 },
         2025,
         {
@@ -406,10 +410,6 @@ export const cameroon = countryModel({
           }),
         },
       ),
-      by.links.ownsCompaniesIn.imfDipCompaniesOther.of({ other: 7_824_000 }, 2025, {
-        at: 'IMF DIP, reported by partners, INWD_D_NETLA_FALL_ALL, counterpart CMR, sum of 72 small pairs',
-        note: 'All pairs come to 0.3 billion dollars, and the total of direct investment abroad in the record by kind to 1.1 billion dollars (2024), a difference of -0.8 billion dollars. Two things make that total larger: it leaves in the loans that companies abroad gave to their owners here, which this table takes off, and some countries value companies there at market prices and here by the books, as the USA does.',
-      }),
     ),
   },
 
@@ -593,7 +593,7 @@ export const cameroon = countryModel({
   farms: {
     capitalPerWorker: estimatedBy(method.farmCapital),
     workers: by.farms.workers.of(
-      { employees: 0.05938, employers: 0.008759, alone: 0.8341, helping: 0.09778 },
+      { alone: 0.8341, employees: 0.05938, employers: 0.008759, helping: 0.09778 },
       2021,
       { at: 'EMP_TEMP_SEX_STE_ECO_NB, BX:7419, ECO_AGGREGATE_AGR, 2021' },
     ),

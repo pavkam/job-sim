@@ -36,18 +36,18 @@ export const workForThemselves: readonly Check[] = [
   )
     .own()
     .of({
+      AFG: 'utilities legal_account prof_other',
       'AZE BHR CAN CHN COD COG CUB DZA GIN GUM HKG HTI KAZ KWT LBY MAC MAR MYS NIC NZL OMN PNG PRI PRY PYF SAU SLB TKM TWN VCT VEN YEM ZAF':
         every(28),
-      LUX: 'mining',
-      STP: 'mfg_food mfg_light mfg_process mfg_metal mfg_elec_veh real_estate arts_sport',
-      AFG: 'utilities legal_account prof_other',
-      BLZ: 'utilities hotels food_service info_comms legal_account prof_other education arts_sport personal_household',
-      LBR: 'utilities real_estate',
       'BDI SLE SUR TJK TLS TON WSM': 'real_estate',
-      TTO: 'real_estate legal_account prof_other admin_support health social_care',
+      BLZ: 'utilities hotels food_service info_comms legal_account prof_other education arts_sport personal_household',
       CMR: 'legal_account prof_other admin_support arts_sport',
       COM: 'admin_support',
+      LBR: 'utilities real_estate',
+      LUX: 'mining',
       SDN: 'arts_sport',
+      STP: 'mfg_food mfg_light mfg_process mfg_metal mfg_elec_veh real_estate arts_sport',
+      TTO: 'real_estate legal_account prof_other admin_support health social_care',
     }),
   check(
     'second_source',

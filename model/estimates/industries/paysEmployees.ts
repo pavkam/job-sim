@@ -1660,6 +1660,9 @@ export const paysEmployees = {
     2025,
   ),
   ISR: joined(
+    listOurFill.of({ mining: 0.4351, utilities: 0.3438 }, 2026, {
+      at: 'Median of 32 countries: Europe and Central Asia, High income',
+    }),
     listUndataPay.of(
       row(columns21)([
         0.441, 0.441, 0.441, 0.441, 0.441, 0.4429, 0.4429, 0.4285, 0.4285, 0.5146, 0.5146, 0.3401,
@@ -1693,9 +1696,6 @@ export const paysEmployees = {
         }),
       },
     ),
-    listOurFill.of({ mining: 0.4351, utilities: 0.3438 }, 2026, {
-      at: 'Median of 32 countries: Europe and Central Asia, High income',
-    }),
   ),
   ITA: listEurostatNamaPay.of(
     { hotels: 0.5468, food_service: 0.5468, legal_account: 0.2867, prof_other: 0.316 },
@@ -1830,6 +1830,9 @@ export const paysEmployees = {
         }),
       },
     ),
+    listOurFill.of({ utilities: 0.2314 }, 2026, {
+      at: 'Median of 5 countries: Asia and the Pacific, High income',
+    }),
     listUndataPay.of(row(columns24)([0.5251, 0.5251, 0.6043, 0.6043, 0.6372, 0.6372]), 2022, {
       at: words(
         'UNdata, National Accounts Official Country Data, Table 2.6, D.1 over B.1g, ISIC rev. 4 ',
@@ -1841,9 +1844,6 @@ export const paysEmployees = {
         'legal_account prof_other': 'M',
         rest: 'G',
       }),
-    }),
-    listOurFill.of({ utilities: 0.2314 }, 2026, {
-      at: 'Median of 5 countries: Asia and the Pacific, High income',
     }),
   ),
   KWT: arabStatesHighIncome,
@@ -2455,12 +2455,12 @@ export const paysEmployees = {
     },
   ),
   SGP: joined(
+    listOurFill.of({ mining: 0.2948 }, 2026, {
+      at: 'Median of 6 countries: Asia and the Pacific, High income',
+    }),
     listOecdSupplyUse.of({ wholesale: 0.209, retail: 0.209 }, 2022, {
       at: 'OECD DF_USEVA_T1600 (supply-and-use tables), D1 over B1G at current prices, activities G, 2022',
       note: note.sectorPayShare3,
-    }),
-    listOurFill.of({ mining: 0.2948 }, 2026, {
-      at: 'Median of 6 countries: Asia and the Pacific, High income',
     }),
   ),
   SLB: lowerMiddleIncome,
@@ -2499,14 +2499,6 @@ export const paysEmployees = {
     },
   ),
   SWZ: joined(
-    listUndataPay.of(row(columns4)([0.2439, 0.2439, 0.2439, 0.2439, 0.2439, 0.2439]), 2024, {
-      at: words(
-        'UNdata, National Accounts Official Country Data, Table 2.6, D.1 over B.1g, ISIC rev. 4 ',
-        { utilities: 'B+C+D+E,', rest: 'C,' },
-        ' 2024',
-      ),
-      note: words('Published only for a wider group: ', { utilities: 'B+C+D+E', rest: 'C' }),
-    }),
     listOurFill.of(
       row(columns33)([
         0.057, 0.2531, 0.2531, 0.3022, 0.3634, 0.3078, 0.292, 0.3876, 0.4368, 0.3679, 0.02293,
@@ -2525,6 +2517,14 @@ export const paysEmployees = {
         ),
       },
     ),
+    listUndataPay.of(row(columns4)([0.2439, 0.2439, 0.2439, 0.2439, 0.2439, 0.2439]), 2024, {
+      at: words(
+        'UNdata, National Accounts Official Country Data, Table 2.6, D.1 over B.1g, ISIC rev. 4 ',
+        { utilities: 'B+C+D+E,', rest: 'C,' },
+        ' 2024',
+      ),
+      note: words('Published only for a wider group: ', { utilities: 'B+C+D+E', rest: 'C' }),
+    }),
   ),
   TCD: lowIncome,
   TGO: africaLowerMiddleIncome,

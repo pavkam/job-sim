@@ -17,15 +17,6 @@ const list = guesses(
 );
 
 export const loansWithMovingRate = {
-  USA: estimated(
-    share(0.0979),
-    method.runningLoansUsa,
-    from.fedG19.at(
-      'G.19, revolving and nonrevolving credit, seasonally adjusted, latest month; home loans from the National Mortgage Database, 2026Q3',
-      2026,
-      '7.1% is owed on cards, whose rate mostly moves. Loans for cars and studies count as fixed',
-    ),
-  ),
   AUT: list.of(0.402, 2026),
   BEL: list.of(0.0456, 2026, {
     at: 'BSI.Q.BE.N.A.A20.KF, KKF, HL and HHL.1.U2.2250.EUR.E, with loans made for up to a year (F) and all loans (A), 2025-Q4 to 2026-Q3',
@@ -102,6 +93,15 @@ export const loansWithMovingRate = {
       'Finansal İstikrar Raporu 2026-II, p. 9, table III.1.1: cards 47.0%, overdrafts 13.2%, all from banks and finance companies 93.8% of what households owe, September 2026; p. 30 on their rates',
       2026,
       'Cards and overdrafts, whose highest rate moves with the bank’s by rule. Loans for homes, cars and other needs count as fixed',
+    ),
+  ),
+  USA: estimated(
+    share(0.0979),
+    method.runningLoansUsa,
+    from.fedG19.at(
+      'G.19, revolving and nonrevolving credit, seasonally adjusted, latest month; home loans from the National Mortgage Database, 2026Q3',
+      2026,
+      '7.1% is owed on cards, whose rate mostly moves. Loans for cars and studies count as fixed',
     ),
   ),
 } satisfies ByCountry;

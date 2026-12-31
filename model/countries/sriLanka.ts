@@ -36,7 +36,7 @@ export const sriLanka = countryModel({
     deathsOfWorkingAge: estimatedBy(method.workingAgeDeathsFromAdultMortality),
     suicides: by.population.suicides.of(14.74, 2021),
     beliefs: by.population.beliefs.of(
-      { christian: 0.074, muslim: 0.097, buddhist: 0.702, hindu: 0.126, other: 0.0005 },
+      { other: 0.0005, buddhist: 0.702, christian: 0.074, hindu: 0.126, muslim: 0.097 },
       2012,
       {
         at: 'The World Factbook, edition of January 2026, south-asia/ce, People and Society: Religions',
@@ -118,7 +118,7 @@ export const sriLanka = countryModel({
       ),
       estimatedBy(method.occupationSplitOwn, method.detailPublishedNurses, method.detailSplitUs),
     ),
-    pay: estimatedBy(method.healthPayRelation, method.payByOccupationUsSpread),
+    pay: estimatedBy(method.payByOccupationUsSpread, method.healthPayRelation),
     byIsco: by.jobs.byIsco.of(
       {
         '1': 371_773,
@@ -207,13 +207,13 @@ export const sriLanka = countryModel({
     stateOwesTo: estimatedBy(method.debtHoldersFill),
     invests: estimatedBy(method.fillMedian),
     stateOwesIn: by.state.stateOwesIn.wbPublicDebtCurrency.of(
-      { own: 0.57696, other: 0.42304 },
+      { other: 0.42304, own: 0.57696 },
       2026,
       {
         at: 'Quarterly Public Sector Debt, DP.DOD.DECN.CR.CG.CD and DP.DOD.DECF.CR.CG.CD, 2026Q2',
         note: words(
           '',
-          { own: 'Debt', other: 'All foreign money together: the source does not split it. Debt' },
+          { other: 'All foreign money together: the source does not split it. Debt', own: 'Debt' },
           ' of the central government only.',
         ),
       },
@@ -226,24 +226,24 @@ export const sriLanka = countryModel({
   taxation: normalTaxation.adjusted({
     brings: by.taxation.brings.oecdTaxes.of(
       {
-        income: 0.0114593,
-        social: 0,
-        profit: 0.0239169,
-        consumption: 0.0890686,
-        property: 0,
-        trade: 0.0195502,
         other: 0.00776045,
+        consumption: 0.0890686,
+        income: 0.0114593,
+        profit: 0.0239169,
+        property: 0,
+        social: 0,
+        trade: 0.0195502,
       },
       2025,
       {
         at: words(
           'OECD Global Revenue Statistics (DF_RSGLOBAL), sector S1311, 2024, 12.40% of GDP; this kind is ',
           {
+            other: '5.1%',
+            consumption: '58.7%',
             income: '7.6%',
             profit: '15.8%',
-            consumption: '58.7%',
             trade: '12.9%',
-            other: '5.1%',
             rest: '0.0%',
           },
           ' of the taxes, applied to tax_revenue',
@@ -329,31 +329,31 @@ export const sriLanka = countryModel({
     exportsBilledIn: estimatedBy(method.billedFill),
     importsBilledIn: estimatedBy(method.billedFill),
     soldAtWorldPrice: by.abroad.soldAtWorldPrice.of(
-      { fuel: 0.0228, metals: 0.0038, food: 0.1815 },
+      { food: 0.1815, fuel: 0.0228, metals: 0.0038 },
       2025,
     ),
     boughtAtWorldPrice: by.abroad.boughtAtWorldPrice.of(
-      { fuel: 0.1844, metals: 0.0134, food: 0.1309 },
+      { food: 0.1309, fuel: 0.1844, metals: 0.0134 },
       2025,
     ),
     countryOwnsAbroad: by.abroad.countryOwnsAbroad.imfIipKinds.of(
-      { all: 0.1476, direct: 0.01651, bonds: 0.0008693, loans: 0.06743, reserves: 0.06282 },
+      { all: 0.1476, bonds: 0.0008693, direct: 0.01651, loans: 0.06743, reserves: 0.06282 },
       2025,
       {
         at: words(
           'IMF IIP, LKA, A_P, ',
-          { all: 'IIP,', direct: 'D,', bonds: 'P_F3_MV,', loans: 'O,', reserves: 'R,' },
+          { all: 'IIP,', bonds: 'P_F3_MV,', direct: 'D,', loans: 'O,', reserves: 'R,' },
           ' US dollars, 2025',
         ),
       },
     ),
     countryOwesAbroad: by.abroad.countryOwesAbroad.of(
-      { all: 0.6154, direct: 0.1674, shares: 0.01025, bonds: 0.07515, loans: 0.3625 },
+      { all: 0.6154, bonds: 0.07515, direct: 0.1674, loans: 0.3625, shares: 0.01025 },
       2025,
       {
         at: words(
           'IMF IIP, LKA, L_P, ',
-          { all: 'IIP,', direct: 'D,', shares: 'P_F5_MV,', bonds: 'P_F3_MV,', loans: 'O,' },
+          { all: 'IIP,', bonds: 'P_F3_MV,', direct: 'D,', loans: 'O,', shares: 'P_F5_MV,' },
           ' US dollars, 2025',
         ),
       },
@@ -370,12 +370,12 @@ export const sriLanka = countryModel({
       },
     ),
     pays: by.abroad.pays.of(
-      { all: 0.02377, direct: 0.01044, shares: 0.000464, bonds: 0.003659, loans: 0.009201 },
+      { all: 0.02377, bonds: 0.003659, direct: 0.01044, loans: 0.009201, shares: 0.000464 },
       2025,
     ),
     rateOfOtherBanks: estimatedBy(method.policyRateAbroad),
     stateDebtAbroadIn: by.abroad.stateDebtAbroadIn.of(
-      { USD: 0.7877, EUR: 0.03678, other: 0.1755 },
+      { other: 0.1755, EUR: 0.03678, USD: 0.7877 },
       2025,
       {
         note: words(
@@ -391,22 +391,23 @@ export const sriLanka = countryModel({
     countryOwnsAbroadIn: estimatedBy(method.currencySharesFilled),
     countryOwesAbroadIn: estimatedBy(method.currencySharesFilled),
     agreements: by.abroad.agreements.wtoRta.of(
-      { rta_124: 1995, rta_140: 1976, rta_146: 1989, rta_188: 2006, rta_561: 2005, rta_72: 2000 },
+      { rta_72: 2000, rta_124: 1995, rta_140: 1976, rta_146: 1989, rta_188: 2006, rta_561: 2005 },
       2026,
       {
         at: words(
           'Export of all agreements, sheet 1, RTA ID ',
           {
+            rta_72: '72,',
             rta_124: '124,',
             rta_140: '140,',
             rta_146: '146,',
             rta_188: '188,',
             rta_561: '561,',
-            rta_72: '72,',
           },
           ' columns Current signatories, Type and Entry into Force',
         ),
         note: {
+          rta_72: 'India - Sri Lanka: free trade in goods.',
           rta_124:
             'South Asian Preferential Trade Arrangement (SAPTA): lower customs on some goods.',
           rta_140: 'Asia Pacific Trade Agreement (APTA): lower customs on some goods.',
@@ -414,7 +415,6 @@ export const sriLanka = countryModel({
             'Global System of Trade Preferences among Developing Countries (GSTP): lower customs on some goods.',
           rta_188: 'South Asian Free Trade Agreement (SAFTA): free trade in goods.',
           rta_561: 'Pakistan - Sri Lanka: free trade in goods.',
-          rta_72: 'India - Sri Lanka: free trade in goods.',
         },
       },
     ),
@@ -423,7 +423,10 @@ export const sriLanka = countryModel({
   links: {
     sellsTo: table.links.sellsTo.LKA,
     ownsCompaniesIn: joined(
-      by.links.ownsCompaniesIn.imfDip.of(
+      by.links.ownsCompaniesIn.imfDip.of({ other: 894_600_000 }, 2025, {
+        note: 'All pairs come to 1.8 billion dollars, and the total of direct investment abroad in the record by kind to 1.8 billion dollars (2025), a difference of 0 billion dollars. Two things make that total larger: it leaves in the loans that companies abroad gave to their owners here, which this table takes off, and some countries value companies there at market prices and here by the books, as the USA does.',
+      }),
+      by.links.ownsCompaniesIn.imfDipMeasured.of(
         {
           BGD: 132_800_000,
           HKG: 109_700_000,
@@ -440,9 +443,6 @@ export const sriLanka = countryModel({
           }),
         },
       ),
-      by.links.ownsCompaniesIn.imfDipCompaniesOther.of({ other: 894_600_000 }, 2025, {
-        note: 'All pairs come to 1.8 billion dollars, and the total of direct investment abroad in the record by kind to 1.8 billion dollars (2025), a difference of 0 billion dollars. Two things make that total larger: it leaves in the loans that companies abroad gave to their owners here, which this table takes off, and some countries value companies there at market prices and here by the books, as the USA does.',
-      }),
     ),
   },
 
@@ -565,7 +565,7 @@ export const sriLanka = countryModel({
   farms: {
     capitalPerWorker: estimatedBy(method.farmCapital),
     workers: by.farms.workers.of(
-      { employees: 0.3619, employers: 0.01522, alone: 0.5189, helping: 0.104 },
+      { alone: 0.5189, employees: 0.3619, employers: 0.01522, helping: 0.104 },
       2025,
       { at: 'EMP_TEMP_SEX_STE_ECO_NB, BA:1359, ECO_AGGREGATE_AGR, 2025' },
     ),
@@ -669,8 +669,8 @@ export const sriLanka = countryModel({
     livesAs: by.households.livesAs.of(
       {
         alone: 0.1003,
-        couple: 0.09589,
         couple_children: 0.4583,
+        couple: 0.09589,
         parent_alone: 0.0578,
         wider: 0.2877,
       },
@@ -680,8 +680,8 @@ export const sriLanka = countryModel({
           'GED_TWAP_HHT_NB, BA:1359, ',
           {
             alone: 'HHT_AGGREGATE_O,',
-            couple: 'HHT_AGGREGATE_C,',
             couple_children: 'HHT_AGGREGATE_K,',
+            couple: 'HHT_AGGREGATE_C,',
             parent_alone: 'HHT_AGGREGATE_L,',
             wider: 'HHT_AGGREGATE_E,',
           },
@@ -691,19 +691,19 @@ export const sriLanka = countryModel({
     ),
     atWorkByHousehold: by.households.atWorkByHousehold.of(
       {
-        women: {
-          alone: 0.4559,
-          couple: 0.3785,
-          couple_children: 0.3662,
-          parent_alone: 0.4596,
-          wider: 0.4253,
-        },
         men: {
           alone: 0.9478,
-          couple: 0.9525,
           couple_children: 0.9573,
+          couple: 0.9525,
           parent_alone: 0.8464,
           wider: 0.9182,
+        },
+        women: {
+          alone: 0.4559,
+          couple_children: 0.3662,
+          couple: 0.3785,
+          parent_alone: 0.4596,
+          wider: 0.4253,
         },
       },
       2024,
@@ -711,16 +711,16 @@ export const sriLanka = countryModel({
         at: words(
           'GED_PEPR_SEX_HHT_CHL_RT, BA:1359, ',
           {
-            'women.alone': 'SEX_F, HHT_AGGREGATE_O,',
             'men.alone': 'SEX_M, HHT_AGGREGATE_O,',
-            'women.couple': 'SEX_F, HHT_AGGREGATE_C,',
-            'men.couple': 'SEX_M, HHT_AGGREGATE_C,',
-            'women.couple_children': 'SEX_F, HHT_AGGREGATE_K,',
             'men.couple_children': 'SEX_M, HHT_AGGREGATE_K,',
-            'women.parent_alone': 'SEX_F, HHT_AGGREGATE_L,',
+            'men.couple': 'SEX_M, HHT_AGGREGATE_C,',
             'men.parent_alone': 'SEX_M, HHT_AGGREGATE_L,',
-            'women.wider': 'SEX_F, HHT_AGGREGATE_E,',
             'men.wider': 'SEX_M, HHT_AGGREGATE_E,',
+            'women.alone': 'SEX_F, HHT_AGGREGATE_O,',
+            'women.couple_children': 'SEX_F, HHT_AGGREGATE_K,',
+            'women.couple': 'SEX_F, HHT_AGGREGATE_C,',
+            'women.parent_alone': 'SEX_F, HHT_AGGREGATE_L,',
+            'women.wider': 'SEX_F, HHT_AGGREGATE_E,',
           },
           ' 2024',
         ),

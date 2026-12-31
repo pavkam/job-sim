@@ -2,11 +2,12 @@
 //   Germany: shares of leases, IW short report 51/2025 (survey of 5,149 tenants in 2024), and the Civil Code (rent_level_months, rent_rise_cap_3y).
 //   Others: our reading of the remarks in OECD Affordable Housing Database PH6.1 and of a box of the ECB. 1 = the rule for most leases.
 // Countries on which the sources are silent are left out. Needs the downloads of economy_rents.mjs. RESUME=1 uses the saved ones.
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
-import { readTable, toCsv } from './lib/csv.mjs';
+import { mkdirSync } from 'node:fs';
+import { toCsv } from './lib/csv.mjs';
 import { readXlsx } from './lib/office.mjs';
 import { pdfText } from './lib/pdf.mjs';
 import { curl } from './lib/download.mjs';
+import { existsSync, readFileSync, readTable, save, writeFileSync } from './lib/tables.mjs';
 
 const RAW = 'data/raw/rents';
 const READ = '2026-12-30';
@@ -101,3 +102,4 @@ out('methods', ['method_id', 'title', 'explanation', 'formula', 'inputs'], [
   { method_id: 'm_rent_running_rule', title: 'What happens to the rent of a tenant who stays', explanation: 'We read what the ministries told the OECD, or what the European Central Bank wrote, and put each country under the one rule that its words name for most leases. The number 1 stands for that rule. It is our reading, not a count of leases: other kinds of lease exist beside it. Where the source names no rule and leases run for a fixed time, we take it that the rent is set anew when the lease ends. Countries on which the sources are silent are left out.', formula: '1 = the rule that the source names for most leases', inputs: 'rent_running_rule' },
 ]);
 console.log(facts.map((f) => f.iso3 + ' ' + f.indicator + ' ' + f.category + ' ' + f.value).join(', '));
+await save();

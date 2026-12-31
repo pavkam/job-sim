@@ -37,7 +37,7 @@ export const namibia = countryModel({
     deathsOfWorkingAge: estimatedBy(method.workingAgeDeathsFromAdultMortality),
     suicides: by.population.suicides.of(8.59, 2021),
     beliefs: by.population.beliefs.of(
-      { christian: 0.975, unaffiliated: 0.019, other: 0.006 },
+      { other: 0.006, christian: 0.975, unaffiliated: 0.019 },
       2020,
       {
         at: 'The World Factbook, edition of January 2026, africa/wa, People and Society: Religions',
@@ -131,7 +131,7 @@ export const namibia = countryModel({
         method.detailSplitUs,
       ),
     ),
-    pay: estimatedBy(method.healthPayRelation, method.payByOccupationUsSpread),
+    pay: estimatedBy(method.payByOccupationUsSpread, method.healthPayRelation),
     byIsco: by.jobs.byIsco.of(
       {
         '1': 79_943,
@@ -211,7 +211,7 @@ export const namibia = countryModel({
     trusted: estimatedBy(method.gapMedianPeers),
     assetsAbroad: by.state.assetsAbroad.of(0.001895, 2025),
     stateOwesTo: by.state.stateOwesTo.imfMfs.of(
-      { abroad: 0.1727, central_bank: 0.008098, banks: 0.285, funds: 0, others: 0.5341 },
+      { abroad: 0.1727, banks: 0.285, central_bank: 0.008098, funds: 0, others: 0.5341 },
       2025,
       {
         at: 'IMF MFS_CBS, MFS_ODC, MFS_OFC, NAM, 2025, claims on central (S1311MIXED) and on state and local government (S13M1), over WEO GGXWDG_NGDP x NGDP. Abroad: World Bank external debt statistics DT.DOD.DECT.CD.GG.AR.US over WEO debt, end of 2025',
@@ -235,26 +235,26 @@ export const namibia = countryModel({
   taxation: normalTaxation.adjusted({
     brings: by.taxation.brings.oecdTaxes.of(
       {
-        income: 0.0734546,
-        social: 0,
-        profit: 0.0501004,
-        consumption: 0.0723654,
-        property: 0.00133369,
-        trade: 0.00632519,
         other: 0.00163687,
+        consumption: 0.0723654,
+        income: 0.0734546,
+        profit: 0.0501004,
+        property: 0.00133369,
+        social: 0,
+        trade: 0.00632519,
       },
       2025,
       {
         at: words(
           'OECD Global Revenue Statistics (DF_RSGLOBAL), sector S1311, 2024, 23.32% of GDP; this kind is ',
           {
-            income: '35.8%',
-            social: '0.0%',
-            profit: '24.4%',
-            consumption: '35.3%',
-            property: '0.6%',
-            trade: '3.1%',
             other: '0.8%',
+            consumption: '35.3%',
+            income: '35.8%',
+            profit: '24.4%',
+            property: '0.6%',
+            social: '0.0%',
+            trade: '3.1%',
           },
           ' of the taxes, applied to tax_revenue',
         ),
@@ -324,61 +324,61 @@ export const namibia = countryModel({
     sentHome: by.abroad.sentHome.of(0.00863279, 2025),
     sentAway: by.abroad.sentAway.of(0.00910982, 2025),
     exportsBilledIn: by.abroad.exportsBilledIn.of(
-      { USD: 0.7649, EUR: 0.1172, other: 0.1179 },
+      { other: 0.1179, EUR: 0.1172, USD: 0.7649 },
       2023,
       { note: note.exportsBilledIn7 },
     ),
     importsBilledIn: by.abroad.importsBilledIn.of(
-      { USD: 0.2985, EUR: 0.06012, other: 0.6413 },
+      { other: 0.6413, EUR: 0.06012, USD: 0.2985 },
       2023,
       {
         note: 'Trade in goods. The share of its own money is not reported and sits inside other. The Chinese yuan has 3%, inside other.',
       },
     ),
     soldAtWorldPrice: by.abroad.soldAtWorldPrice.of(
-      { fuel: 0.0133, metals: 0.2948, food: 0.264 },
+      { food: 0.264, fuel: 0.0133, metals: 0.2948 },
       2025,
     ),
     boughtAtWorldPrice: by.abroad.boughtAtWorldPrice.of(
-      { fuel: 0.149, metals: 0.0719, food: 0.1215 },
+      { food: 0.1215, fuel: 0.149, metals: 0.0719 },
       2025,
     ),
     countryOwnsAbroad: by.abroad.countryOwnsAbroad.imfIipKinds.of(
       {
         all: 1.339,
-        direct: 0.09069,
-        shares: 0.6049,
         bonds: 0.2983,
+        derivatives: 0.005988,
+        direct: 0.09069,
         loans: 0.133,
         reserves: 0.2058,
-        derivatives: 0.005988,
+        shares: 0.6049,
       },
       2025,
     ),
     countryOwesAbroad: by.abroad.countryOwesAbroad.of(
       {
         all: 1.246,
-        direct: 0.8944,
-        shares: 0.00287,
         bonds: 0.006705,
-        loans: 0.3216,
         derivatives: 0.02004,
+        direct: 0.8944,
+        loans: 0.3216,
+        shares: 0.00287,
       },
       2025,
     ),
     earns: by.abroad.earns.of(
       {
         all: 0.03249,
-        direct: 0.001199,
-        shares: 0.01575,
         bonds: 0.009027,
+        direct: 0.001199,
         loans: 0.001694,
         reserves: 0.004817,
+        shares: 0.01575,
       },
       2025,
     ),
     pays: by.abroad.pays.of(
-      { all: 0.09437, direct: 0.07365, shares: 0, bonds: 0.005676, loans: 0.01505 },
+      { all: 0.09437, bonds: 0.005676, direct: 0.07365, loans: 0.01505, shares: 0 },
       2025,
     ),
     rateOfOtherBanks: estimatedBy(method.policyRateAbroad),
@@ -386,40 +386,40 @@ export const namibia = countryModel({
     countryOwesAbroadIn: estimatedBy(method.currencySharesFilled),
     agreements: by.abroad.agreements.wtoRta.of(
       {
-        rta_1086: 2019,
-        rta_1114: 2021,
-        rta_413: 1993,
-        rta_45: 2000,
-        rta_621: 2008,
         rta_7: 2004,
+        rta_45: 2000,
+        rta_413: 1993,
+        rta_621: 2008,
         rta_752: 2016,
         rta_897: 2016,
+        rta_1086: 2019,
+        rta_1114: 2021,
       },
       2026,
       {
         at: words(
           'Export of all agreements, sheet 1, RTA ID ',
           {
-            rta_1086: '1086,',
-            rta_1114: '1114,',
-            rta_413: '413,',
-            rta_45: '45,',
-            rta_621: '621,',
             rta_7: '7,',
+            rta_45: '45,',
+            rta_413: '413,',
+            rta_621: '621,',
             rta_752: '752,',
             rta_897: '897,',
+            rta_1086: '1086,',
+            rta_1114: '1114,',
           },
           ' columns Current signatories, Type and Entry into Force',
         ),
         note: {
-          rta_1086: 'African Continental Free Trade Area (AfCFTA): free trade in goods.',
-          rta_1114: 'United Kingdom - SACU and Mozambique: free trade in goods.',
-          rta_413: 'Namibia - Zimbabwe: free trade in goods.',
-          rta_45: 'Southern African Development Community (SADC): free trade in goods.',
-          rta_621: 'EFTA - SACU: free trade in goods.',
           rta_7: 'Southern African Customs Union (SACU): a customs union.',
+          rta_45: 'Southern African Development Community (SADC): free trade in goods.',
+          rta_413: 'Namibia - Zimbabwe: free trade in goods.',
+          rta_621: 'EFTA - SACU: free trade in goods.',
           rta_752: 'MERCOSUR - SACU: lower customs on some goods.',
           rta_897: 'EU - SADC: free trade in goods.',
+          rta_1086: 'African Continental Free Trade Area (AfCFTA): free trade in goods.',
+          rta_1114: 'United Kingdom - SACU and Mozambique: free trade in goods.',
         },
       },
     ),
@@ -428,7 +428,11 @@ export const namibia = countryModel({
   links: {
     sellsTo: table.links.sellsTo.NAM,
     holdsBondsOf: joined(
-      by.links.holdsBondsOf.imfHoldings.of(
+      by.links.holdsBondsOf.imfHoldings.of({ other: 51_020_000 }, 2025, {
+        at: 'Sum of 199 smaller pairs of the same source',
+        note: 'All partners each below 0.1% of the GDP of NAM, 199 of them, added up.',
+      }),
+      by.links.holdsBondsOf.imfHoldingsMeasured.of(
         {
           GGY: 667_000_000,
           IRL: 61_620_000,
@@ -447,14 +451,14 @@ export const namibia = countryModel({
           }),
         },
       ),
-      by.links.holdsBondsOf.imfHoldingsPairsFloor.of({ other: 51_020_000 }, 2025, {
-        at: 'Sum of 199 smaller pairs of the same source',
-        note: 'All partners each below 0.1% of the GDP of NAM, 199 of them, added up.',
-      }),
     ),
     holdsSharesOf: table.links.holdsSharesOf.NAM,
     ownsCompaniesIn: joined(
-      by.links.ownsCompaniesIn.imfDip.of(
+      by.links.ownsCompaniesIn.imfDip.of({ other: 24_620_000 }, 2025, {
+        at: 'IMF DIP, reported by partners, INWD_D_NETLA_FALL_ALL, counterpart NAM, sum of 61 small pairs',
+        note: 'All pairs come to 1.5 billion dollars, and the total of direct investment abroad in the record by kind to 1.4 billion dollars (2025), a difference of 0.2 billion dollars. Two things make that total larger: it leaves in the loans that companies abroad gave to their owners here, which this table takes off, and some countries value companies there at market prices and here by the books, as the USA does.',
+      }),
+      by.links.ownsCompaniesIn.imfDipMeasured.of(
         {
           BWA: 91_770_000,
           ESP: 255_000_000,
@@ -475,10 +479,6 @@ export const namibia = countryModel({
           }),
         },
       ),
-      by.links.ownsCompaniesIn.imfDipCompaniesOther.of({ other: 24_620_000 }, 2025, {
-        at: 'IMF DIP, reported by partners, INWD_D_NETLA_FALL_ALL, counterpart NAM, sum of 61 small pairs',
-        note: 'All pairs come to 1.5 billion dollars, and the total of direct investment abroad in the record by kind to 1.4 billion dollars (2025), a difference of 0.2 billion dollars. Two things make that total larger: it leaves in the loans that companies abroad gave to their owners here, which this table takes off, and some countries value companies there at market prices and here by the books, as the USA does.',
-      }),
     ),
   },
 
@@ -588,7 +588,7 @@ export const namibia = countryModel({
     ),
     workers: estimatedBy(method.sectorSplitOwn),
     soldToHouseholds: estimatedBy(method.fillMedian),
-    soldAbroad: estimatedBy(method.miningExportShare, method.fillMedian),
+    soldAbroad: estimatedBy(method.fillMedian, method.miningExportShare),
     groups: estimatedBy(method.groupBySectorCluster),
     buildsFor: estimatedBy(method.constructionShareFill),
     capital: estimatedBy(method.capitalFill),
@@ -622,7 +622,7 @@ export const namibia = countryModel({
   farms: {
     capitalPerWorker: estimatedBy(method.farmCapital),
     workers: by.farms.workers.of(
-      { employees: 0.3296, employers: 0.08239, alone: 0.5174, helping: 0.0707 },
+      { alone: 0.5174, employees: 0.3296, employers: 0.08239, helping: 0.0707 },
       2018,
       {
         at: 'EMP_TEMP_SEX_STE_ECO_NB, BA:1468, ECO_AGGREGATE_AGR, 2018',
@@ -732,8 +732,8 @@ export const namibia = countryModel({
     livesAs: by.households.livesAs.of(
       {
         alone: 0.1355,
-        couple: 0.03684,
         couple_children: 0.1578,
+        couple: 0.03684,
         parent_alone: 0.06271,
         wider: 0.6072,
       },
@@ -743,8 +743,8 @@ export const namibia = countryModel({
           'GED_TWAP_HHT_NB, BA:1468, ',
           {
             alone: 'HHT_AGGREGATE_O,',
-            couple: 'HHT_AGGREGATE_C,',
             couple_children: 'HHT_AGGREGATE_K,',
+            couple: 'HHT_AGGREGATE_C,',
             parent_alone: 'HHT_AGGREGATE_L,',
             wider: 'HHT_AGGREGATE_E,',
           },
@@ -754,19 +754,19 @@ export const namibia = countryModel({
     ),
     atWorkByHousehold: by.households.atWorkByHousehold.of(
       {
-        women: {
-          alone: 0.8457,
-          couple: 0.6082,
-          couple_children: 0.6185,
-          parent_alone: 0.7456,
-          wider: 0.5469,
-        },
         men: {
           alone: 0.81,
-          couple: 0.7744,
           couple_children: 0.8327,
+          couple: 0.7744,
           parent_alone: 0.8357,
           wider: 0.5524,
+        },
+        women: {
+          alone: 0.8457,
+          couple_children: 0.6185,
+          couple: 0.6082,
+          parent_alone: 0.7456,
+          wider: 0.5469,
         },
       },
       2018,
@@ -774,16 +774,16 @@ export const namibia = countryModel({
         at: words(
           'GED_PEPR_SEX_HHT_CHL_RT, BA:1468, ',
           {
-            'women.alone': 'SEX_F, HHT_AGGREGATE_O,',
             'men.alone': 'SEX_M, HHT_AGGREGATE_O,',
-            'women.couple': 'SEX_F, HHT_AGGREGATE_C,',
-            'men.couple': 'SEX_M, HHT_AGGREGATE_C,',
-            'women.couple_children': 'SEX_F, HHT_AGGREGATE_K,',
             'men.couple_children': 'SEX_M, HHT_AGGREGATE_K,',
-            'women.parent_alone': 'SEX_F, HHT_AGGREGATE_L,',
+            'men.couple': 'SEX_M, HHT_AGGREGATE_C,',
             'men.parent_alone': 'SEX_M, HHT_AGGREGATE_L,',
-            'women.wider': 'SEX_F, HHT_AGGREGATE_E,',
             'men.wider': 'SEX_M, HHT_AGGREGATE_E,',
+            'women.alone': 'SEX_F, HHT_AGGREGATE_O,',
+            'women.couple_children': 'SEX_F, HHT_AGGREGATE_K,',
+            'women.couple': 'SEX_F, HHT_AGGREGATE_C,',
+            'women.parent_alone': 'SEX_F, HHT_AGGREGATE_L,',
+            'women.wider': 'SEX_F, HHT_AGGREGATE_E,',
           },
           ' 2018',
         ),

@@ -2211,50 +2211,6 @@ const list = measures(
 );
 
 export const workForThemselves = {
-  USA: list.of(
-    row(INDUSTRIES)([
-      0.2839, 0.006834, 0.03249, 0.05663, 0.01283, 0.03498, 0.02513, 0.01254, 0.1281, 0.03347,
-      0.0409, 0.1016, 0.05256, 0.01929, 0.0222, 0.04982, 0.03247, 0.03903, 0.1565, 0.1028, 0.09763,
-      0.1296, 0.004649, 0.01397, 0.02713, 0.06062, 0.08088, 0.1345,
-    ]),
-    2025,
-    {
-      at: words(
-        'EMP_TEMP_SEX_STE_EC2_NB_A; sex=SEX_T; STE_AGGREGATE_SLF over SLF and EES, ISIC rev. 4 ',
-        {
-          agri: 'A01 A02 A03,',
-          mining: 'B05 B06 B07 B08 B09,',
-          mfg_food: 'C10 C11 C12,',
-          mfg_light: 'C13 C14 C15 C16 C17 C18 C31 C32,',
-          mfg_process: 'C19 C20 C21 C22 C23,',
-          mfg_metal: 'C24 C25 C28 C33,',
-          mfg_elec_veh: 'C26 C27 C29 C30,',
-          utilities: 'D35 E36 E37 E38 E39,',
-          construction: 'F41 F42 F43,',
-          wholesale: 'G46,',
-          retail: 'G45 G47,',
-          transport: 'H49 H50 H51,',
-          logistics: 'H52 H53,',
-          hotels: 'I55,',
-          food_service: 'I56,',
-          info_comms: 'J58 J59 J60 J61 J62 J63,',
-          banking: 'K64 K66,',
-          insurance: 'K65,',
-          real_estate: 'L68,',
-          legal_account: 'M69,',
-          prof_other: 'M70 M71 M72 M73 M74 M75,',
-          admin_support: 'N77 N78 N79 N80 N81 N82,',
-          public_admin: 'O84 U99,',
-          education: 'P85,',
-          health: 'Q86,',
-          social_care: 'Q87 Q88,',
-          arts_sport: 'R90 R91 R92 R93,',
-          personal_household: 'S94 S95 S96 T97,',
-        },
-        ' 2025',
-      ),
-    },
-  ),
   AFG: joined(
     list.of(
       row(columns)([
@@ -8626,6 +8582,50 @@ export const workForThemselves = {
         personal_household:
           'EMP_TEMP_SEX_STE_EC2_NB_A; sex=SEX_T; STE_AGGREGATE_SLF over SLF and EES, ISIC rev. 4 S94 S95 S96 T97, 2025',
       },
+    },
+  ),
+  USA: list.of(
+    row(INDUSTRIES)([
+      0.2839, 0.006834, 0.03249, 0.05663, 0.01283, 0.03498, 0.02513, 0.01254, 0.1281, 0.03347,
+      0.0409, 0.1016, 0.05256, 0.01929, 0.0222, 0.04982, 0.03247, 0.03903, 0.1565, 0.1028, 0.09763,
+      0.1296, 0.004649, 0.01397, 0.02713, 0.06062, 0.08088, 0.1345,
+    ]),
+    2025,
+    {
+      at: words(
+        'EMP_TEMP_SEX_STE_EC2_NB_A; sex=SEX_T; STE_AGGREGATE_SLF over SLF and EES, ISIC rev. 4 ',
+        {
+          agri: 'A01 A02 A03,',
+          mining: 'B05 B06 B07 B08 B09,',
+          mfg_food: 'C10 C11 C12,',
+          mfg_light: 'C13 C14 C15 C16 C17 C18 C31 C32,',
+          mfg_process: 'C19 C20 C21 C22 C23,',
+          mfg_metal: 'C24 C25 C28 C33,',
+          mfg_elec_veh: 'C26 C27 C29 C30,',
+          utilities: 'D35 E36 E37 E38 E39,',
+          construction: 'F41 F42 F43,',
+          wholesale: 'G46,',
+          retail: 'G45 G47,',
+          transport: 'H49 H50 H51,',
+          logistics: 'H52 H53,',
+          hotels: 'I55,',
+          food_service: 'I56,',
+          info_comms: 'J58 J59 J60 J61 J62 J63,',
+          banking: 'K64 K66,',
+          insurance: 'K65,',
+          real_estate: 'L68,',
+          legal_account: 'M69,',
+          prof_other: 'M70 M71 M72 M73 M74 M75,',
+          admin_support: 'N77 N78 N79 N80 N81 N82,',
+          public_admin: 'O84 U99,',
+          education: 'P85,',
+          health: 'Q86,',
+          social_care: 'Q87 Q88,',
+          arts_sport: 'R90 R91 R92 R93,',
+          personal_household: 'S94 S95 S96 T97,',
+        },
+        ' 2025',
+      ),
     },
   ),
   VNM: list.of(

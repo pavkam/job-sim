@@ -1,5 +1,0 @@
-method_id,title,explanation,formula,inputs
-m_state_investment,What the state invests,"What general government invests in a year, from its own accounts, divided by the GDP of the same year. Where a country has no such accounts, it is all investment less what private owners invest.
-
-What the model does with it
-The state builds and buys by its budget, not by what it sells. So the model takes the machines, software and arms of the state out of the investment that follows the sales of companies. Its buildings were apart already.",state investment = investment of general government / GDP; else (all investment - private investment) / GDP,state_investment_share_gdp

@@ -6,7 +6,7 @@ export interface Crisis {
   /** Last year before it. */
   readonly from: number;
   readonly to: number;
-  /** What one of our own rules was chosen to fit, see data/effects/model.csv. */
+  /** What one of our own rules was chosen to fit, see model/effects/model.ts. */
   readonly fitted: readonly ComparedFigure['id'][];
 }
 
@@ -14,7 +14,7 @@ export const CRISES: readonly Crisis[] = [
   { iso3: 'GRC', from: 2008, to: 2013, fitted: ['unemployment', 'gini'] },
   { iso3: 'ESP', from: 2007, to: 2013, fitted: ['gini'] },
   { iso3: 'USA', from: 2007, to: 2009, fitted: [] },
-  // Short-time work kept people in their jobs while output fell: data/episodes/labour_crises.csv and docs/research/crises.md.
+  // Short-time work kept people in their jobs while output fell: model/past and docs/research/crises.md.
   { iso3: 'DEU', from: 2008, to: 2009, fitted: [] },
   { iso3: 'BRA', from: 2014, to: 2016, fitted: [] },
   // The peg broke, which the model can't show: prices and output should come out too low.

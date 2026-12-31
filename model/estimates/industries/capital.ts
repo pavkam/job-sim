@@ -95,9 +95,6 @@ const shared2 = list.of(
 );
 
 export const capital = {
-  USA: list.of({ personal_household: 1.0132 }, 2023, {
-    at: 'Median of 24 measured countries in Europe and the OECD for this kind (1.0132); not scaled by the Penn World Table (3.2359): across the measured countries its capital per GDP does not follow what is measured here',
-  }),
   AFG: shared,
   AGO: list.of(
     row(INDUSTRIES)([
@@ -5114,6 +5111,9 @@ export const capital = {
       ),
     },
   ),
+  USA: list.of({ personal_household: 1.0132 }, 2023, {
+    at: 'Median of 24 measured countries in Europe and the OECD for this kind (1.0132); not scaled by the Penn World Table (3.2359): across the measured countries its capital per GDP does not follow what is measured here',
+  }),
   UZB: list.of(
     row(INDUSTRIES)([
       3.6387, 3.9722, 1.9083, 1.9083, 1.9083, 1.9083, 1.9083, 5.9051, 0.9526, 0.9961, 0.9961,

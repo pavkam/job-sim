@@ -8,9 +8,9 @@ export const numbers: readonly Then[] = [
   ...past(
     'measured',
     from.eurostatTemporary,
-    'lfsa_etpgan, EL, {year}, 15 to 64 years, both sexes, all citizens, percent of employees',
+    'lfsa_etpgan, DE, {year}, 15 to 64 years, both sexes, all citizens, percent of employees',
     { note: 'Share of all employees whose job has an end date' },
-  ).of({ GRC: { 2008: 0.116 } }),
+  ).of({ DEU: { 2008: 0.148 } }),
   ...past(
     'measured',
     from.eurostatTemporary,
@@ -20,9 +20,9 @@ export const numbers: readonly Then[] = [
   ...past(
     'measured',
     from.eurostatTemporary,
-    'lfsa_etpgan, DE, {year}, 15 to 64 years, both sexes, all citizens, percent of employees',
+    'lfsa_etpgan, EL, {year}, 15 to 64 years, both sexes, all citizens, percent of employees',
     { note: 'Share of all employees whose job has an end date' },
-  ).of({ DEU: { 2008: 0.148 } }),
+  ).of({ GRC: { 2008: 0.116 } }),
 ];
 export const checks: readonly Check[] = [
   check(
@@ -33,5 +33,5 @@ export const checks: readonly Check[] = [
     'Between none and all; no second source for this year',
   )
     .own()
-    .of({ 'GRC DEU': '2008', ESP: '2007' }),
+    .of({ 'DEU GRC': '2008', ESP: '2007' }),
 ];

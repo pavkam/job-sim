@@ -1,9 +1,10 @@
 // What it costs to take up AI by subscription and to build in a robot, and how fast these prices fell. For the rule in docs/research/pace.md.
 // Run: node scripts/data/pace_costs.mjs (RESUME=1 reuses the downloads in data/raw/pace_costs)
-import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
-import { quote, readTable } from './lib/csv.mjs';
+import { mkdirSync } from 'node:fs';
+import { quote } from './lib/csv.mjs';
 import { pdfText, quoteFrom } from './lib/pdf.mjs';
 import { curl } from './lib/download.mjs';
+import { existsSync, readFileSync, readTable, readdirSync, save, writeFileSync } from './lib/tables.mjs';
 
 const READ = '2026-12-30';
 const RAW = 'data/raw/pace_costs/';
@@ -155,3 +156,4 @@ for (const n of ['C', 'C10-C12', 'C13-C15', 'C16-C18', 'C19-C23', 'C24_C25', 'C2
   const [share, wage] = [have.map((g) => byIndustry({ geo: g, nace_r2: n })), have.map((g) => worker(ISO[g]))];
   console.log(n, 'EU', show(byIndustry({ geo: 'EU27_2020', nace_r2: n })), have.length > 7 ? 'against pay ' + together(share, wage).toFixed(2) + ' over ' + have.length : 'too few');
 }
+await save();

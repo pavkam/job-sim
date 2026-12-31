@@ -31,7 +31,7 @@ export const finland = countryModel({
     deathsOfWorkingAge: estimatedBy(method.workingAgeDeathsFromAdultMortality),
     suicides: by.population.suicides.of(14.57, 2021),
     beliefs: by.population.beliefs.of(
-      { christian: 0.677, unaffiliated: 0.306, other: 0.017 },
+      { other: 0.017, christian: 0.677, unaffiliated: 0.306 },
       2022,
       {
         at: 'The World Factbook, edition of January 2026, europe/fi, People and Society: Religions',
@@ -103,7 +103,7 @@ export const finland = countryModel({
     lowestPay: by.work.lowestPay.eurostatMinimumWageNotes.of(0, 2026),
     agreementsCover: by.work.agreementsCover.oecdAgreements.of(0.888, 2022),
     workplaces: by.work.workplaces.eurostatCompanySize.of(
-      { small: 0.2308, middle: 0.2058, large: 0.5634 },
+      { large: 0.5634, middle: 0.2058, small: 0.2308 },
       2024,
       { at: 'sbs_sc_ovw, EMP_NR, B-S_X_O_S94, FI, 2024' },
     ),
@@ -250,7 +250,7 @@ export const finland = countryModel({
       note: 'End of 2025. loans and deposits 27.8, bonds 30.5, shares 238.5 billion dollars. A fund that the country counts outside the state is not in it, nor are the reserves of the central bank.',
     }),
     stateOwesTo: by.state.stateOwesTo.eurostatGov10ddGgd.of(
-      { abroad: 0.6167, central_bank: 0.1656, banks: 0.187, funds: 0.01826, others: 0.01251 },
+      { abroad: 0.6167, banks: 0.187, central_bank: 0.1656, funds: 0.01826, others: 0.01251 },
       2025,
       {
         at: 'gov_10dd_ggd, GD, S13, TOTAL, MIO_NAC, FI, 2025, sector2 S2, S121, S122_S123, S124-S129 over S1_S2',
@@ -262,39 +262,39 @@ export const finland = countryModel({
     }),
     budgetRule: by.state.budgetRule.euProtocol12.of({ number: 1 }, 2026),
     ruleLimits: joined(
-      by.state.ruleLimits.euProtocol12.of({ union: { debt: 0.6, deficit: 0.03 } }, 2026),
       by.state.ruleLimits.eu20241263.of(
-        { union: { debt_fall: 0.005, debt_fall_high: 0.01 } },
+        { union: { debt_fall_high: 0.01, debt_fall: 0.005 } },
         2026,
       ),
+      by.state.ruleLimits.euProtocol12.of({ union: { debt: 0.6, deficit: 0.03 } }, 2026),
       by.state.ruleLimits.eu20241264.of({ union: { deficit_cut: 0.005 } }, 2026),
     ),
-    ruleYears: by.state.ruleYears.of({ union: { plan: 4, plan_longest: 7 } }, 2026),
+    ruleYears: by.state.ruleYears.of({ union: { plan_longest: 7, plan: 4 } }, 2026),
   },
 
   taxation: normalTaxation.adjusted({
     brings: by.taxation.brings.oecdTaxes.of(
       {
-        income: 0.131603,
-        social: 0.118596,
-        profit: 0.0258425,
-        consumption: 0.13334,
-        property: 0.0150435,
-        trade: 0.000667869,
         other: 0.000375904,
+        consumption: 0.13334,
+        income: 0.131603,
+        profit: 0.0258425,
+        property: 0.0150435,
+        social: 0.118596,
+        trade: 0.000667869,
       },
       2025,
       {
         at: words(
           'OECD Global Revenue Statistics (DF_RSGLOBAL), sector S13, 2024, 42.22% of GDP; this kind is ',
           {
-            income: '30.9%',
-            social: '27.9%',
-            profit: '6.1%',
-            consumption: '31.3%',
-            property: '3.5%',
-            trade: '0.2%',
             other: '0.1%',
+            consumption: '31.3%',
+            income: '30.9%',
+            profit: '6.1%',
+            property: '3.5%',
+            social: '27.9%',
+            trade: '0.2%',
           },
           ' of the taxes, applied to tax_revenue',
         ),
@@ -385,59 +385,59 @@ export const finland = countryModel({
     sentHome: by.abroad.sentHome.of(0.0027525, 2025),
     sentAway: by.abroad.sentAway.of(0.00555301, 2025),
     exportsBilledIn: by.abroad.exportsBilledIn.of(
-      { USD: 0.2406, EUR: 0.652, other: 0.1075 },
+      { other: 0.1075, EUR: 0.652, USD: 0.2406 },
       2023,
       { note: note.exportsBilledIn2 },
     ),
     importsBilledIn: by.abroad.importsBilledIn.of(
-      { USD: 0.3486, EUR: 0.5756, other: 0.07584 },
+      { other: 0.07584, EUR: 0.5756, USD: 0.3486 },
       2023,
       { note: note.importsBilledIn2 },
     ),
     soldAtWorldPrice: by.abroad.soldAtWorldPrice.of(
-      { fuel: 0.0533, metals: 0.0469, food: 0.0189 },
+      { food: 0.0189, fuel: 0.0533, metals: 0.0469 },
       2025,
     ),
     boughtAtWorldPrice: by.abroad.boughtAtWorldPrice.of(
-      { fuel: 0.0869, metals: 0.0469, food: 0.0578 },
+      { food: 0.0578, fuel: 0.0869, metals: 0.0469 },
       2025,
     ),
     countryOwnsAbroad: by.abroad.countryOwnsAbroad.imfIipKinds.of(
       {
         all: 3.621,
-        direct: 0.7217,
-        shares: 1.462,
         bonds: 0.631,
+        derivatives: 0.101,
+        direct: 0.7217,
         loans: 0.6351,
         reserves: 0.07032,
-        derivatives: 0.101,
+        shares: 1.462,
       },
       2025,
     ),
     countryOwesAbroad: by.abroad.countryOwesAbroad.of(
       {
         all: 3.464,
-        direct: 0.5314,
-        shares: 0.8553,
         bonds: 1.276,
-        loans: 0.6712,
         derivatives: 0.1298,
+        direct: 0.5314,
+        loans: 0.6712,
+        shares: 0.8553,
       },
       2025,
     ),
     earns: by.abroad.earns.of(
       {
         all: 0.1018,
-        direct: 0.05083,
-        shares: 0.02312,
         bonds: 0.01698,
+        direct: 0.05083,
         loans: 0.0101,
         reserves: 0.0007674,
+        shares: 0.02312,
       },
       2025,
     ),
     pays: by.abroad.pays.of(
-      { all: 0.1009, direct: 0.03289, shares: 0.02813, bonds: 0.03049, loans: 0.009362 },
+      { all: 0.1009, bonds: 0.03049, direct: 0.03289, loans: 0.009362, shares: 0.02813 },
       2025,
     ),
     rateOfOtherBanks: estimatedBy(method.policyRateAbroad),
@@ -456,6 +456,10 @@ export const finland = countryModel({
     holdsSharesOf: table.links.holdsSharesOf.FIN,
     ownsCompaniesIn: table.links.ownsCompaniesIn.FIN,
     banksLendTo: joined(
+      by.links.banksLendTo.bisLbs.of({ other: 25_210_000_000 }, 2025, {
+        at: 'WS_LBS_D_PUB, 2025-Q4, stocks, claims, loans and deposits (G), reporting FI, all countries (5J) less the pairs shown',
+        note: 'All pairs come to 99.8 billion dollars. All loans and deposits abroad of the whole country, not only of banks, are 202.2 billion dollars in the record by kind (2025).',
+      }),
       by.links.banksLendTo.bisLbsMeasured.of(
         {
           CHN: 349_300_000,
@@ -489,10 +493,6 @@ export const finland = countryModel({
           ),
         },
       ),
-      by.links.banksLendTo.bisLbs.of({ other: 25_210_000_000 }, 2025, {
-        at: 'WS_LBS_D_PUB, 2025-Q4, stocks, claims, loans and deposits (G), reporting FI, all countries (5J) less the pairs shown',
-        note: 'All pairs come to 99.8 billion dollars. All loans and deposits abroad of the whole country, not only of banks, are 202.2 billion dollars in the record by kind (2025).',
-      }),
     ),
   },
 
@@ -645,7 +645,7 @@ export const finland = countryModel({
   farms: {
     capitalPerWorker: estimatedBy(method.farmCapital),
     workers: by.farms.workers.of(
-      { employees: 0.3291, employers: 0.1119, alone: 0.4859, helping: 0.07306 },
+      { alone: 0.4859, employees: 0.3291, employers: 0.1119, helping: 0.07306 },
       2025,
       { at: 'EMP_TEMP_SEX_STE_ECO_NB, BA:2486, ECO_AGGREGATE_AGR, 2025' },
     ),
@@ -705,11 +705,11 @@ export const finland = countryModel({
     debtService: by.households.debtService.of(0.075, 2026),
     holds: by.households.holds.of(
       {
-        equity_listed: 0.12667,
-        business_unlisted: 0.10733,
-        housing: 0.56032,
-        deposits: 0.13661,
         bonds: 0.0032556,
+        business_unlisted: 0.10733,
+        deposits: 0.13661,
+        equity_listed: 0.12667,
+        housing: 0.56032,
         pensions: 0.065807,
       },
       2024,
@@ -736,11 +736,11 @@ export const finland = countryModel({
   homes: {
     tenure: by.homes.tenure.oecdHm13.of(
       {
-        own_outright: 0.3272,
+        other: 0.009274,
         own_mortgage: 0.2829,
+        own_outright: 0.3272,
         rent_market: 0.2473,
         rent_reduced: 0.1334,
-        other: 0.009274,
       },
       2024,
     ),

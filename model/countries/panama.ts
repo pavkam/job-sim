@@ -33,7 +33,7 @@ export const panama = countryModel({
     deathsOfWorkingAge: estimatedBy(method.workingAgeDeathsFromAdultMortality),
     suicides: by.population.suicides.of(3.29, 2021),
     beliefs: by.population.beliefs.of(
-      { christian: 0.884, unaffiliated: 0.101, other: 0.015 },
+      { other: 0.015, christian: 0.884, unaffiliated: 0.101 },
       2023,
       {
         at: 'The World Factbook, edition of January 2026, central-america-n-caribbean/pm, People and Society: Religions',
@@ -105,7 +105,7 @@ export const panama = countryModel({
       at: 'ILR_CBCT_NOC_RT_A (EA:13415), 2017',
     }),
     workplaces: by.work.workplaces.iloWorkplaceSize.of(
-      { small: 0.5408, middle: 0.1162, large: 0.3431 },
+      { large: 0.3431, middle: 0.1162, small: 0.5408 },
       2025,
       {
         at: 'EMP_TEMP_SEX_ECO_EST_NB, BA:511, making, building, mines and power, and market services, 2025',
@@ -126,7 +126,7 @@ export const panama = countryModel({
       ),
       estimatedBy(method.occupationSplitOwn, method.detailPublishedNurses, method.detailSplitUs),
     ),
-    pay: estimatedBy(method.healthPayRelation, method.payByOccupationUsSpread),
+    pay: estimatedBy(method.payByOccupationUsSpread, method.healthPayRelation),
     byIsco: by.jobs.byIsco.of(
       {
         '1': 100_680,
@@ -227,26 +227,26 @@ export const panama = countryModel({
   taxation: normalTaxation.adjusted({
     brings: by.taxation.brings.oecdTaxes.of(
       {
-        income: 0.0149691,
-        social: 0,
-        profit: 0.0122375,
-        consumption: 0.0288118,
-        property: 0.0022285,
-        trade: 0.0039626,
         other: 0.00745685,
+        consumption: 0.0288118,
+        income: 0.0149691,
+        profit: 0.0122375,
+        property: 0.0022285,
+        social: 0,
+        trade: 0.0039626,
       },
       2025,
       {
         at: words(
           'OECD Global Revenue Statistics (DF_RSGLOBAL), sector S1311, 2024, 6.35% of GDP; this kind is ',
           {
-            income: '21.5%',
-            social: '0.0%',
-            profit: '17.6%',
-            consumption: '41.4%',
-            property: '3.2%',
-            trade: '5.7%',
             other: '10.7%',
+            consumption: '41.4%',
+            income: '21.5%',
+            profit: '17.6%',
+            property: '3.2%',
+            social: '0.0%',
+            trade: '5.7%',
           },
           ' of the taxes, applied to tax_revenue',
         ),
@@ -305,22 +305,22 @@ export const panama = countryModel({
     exportsBilledIn: estimatedBy(method.billedFill),
     importsBilledIn: estimatedBy(method.billedFill),
     soldAtWorldPrice: by.abroad.soldAtWorldPrice.of(
-      { fuel: 0.0025, metals: 0.1582, food: 0.1643 },
+      { food: 0.1643, fuel: 0.0025, metals: 0.1582 },
       2025,
     ),
     boughtAtWorldPrice: by.abroad.boughtAtWorldPrice.of(
-      { fuel: 0.1706, metals: 0.0053, food: 0.154 },
+      { food: 0.154, fuel: 0.1706, metals: 0.0053 },
       2025,
     ),
     countryOwnsAbroad: by.abroad.countryOwnsAbroad.imfIipKinds.of(
       {
         all: 1.341,
-        direct: 0.09496,
-        shares: 0.04041,
         bonds: 0.3186,
+        derivatives: 0.001346,
+        direct: 0.09496,
         loans: 0.8168,
         reserves: 0.06899,
-        derivatives: 0.001346,
+        shares: 0.04041,
       },
       2025,
       {
@@ -331,7 +331,7 @@ export const panama = countryModel({
       },
     ),
     countryOwesAbroad: by.abroad.countryOwesAbroad.of(
-      { all: 2.194, direct: 0.7819, shares: 0, bonds: 0.4022, loans: 1.009, derivatives: 0.001154 },
+      { all: 2.194, bonds: 0.4022, derivatives: 0.001154, direct: 0.7819, loans: 1.009, shares: 0 },
       2025,
       {
         note: {
@@ -341,17 +341,17 @@ export const panama = countryModel({
       },
     ),
     earns: by.abroad.earns.of(
-      { all: 0.04564, direct: 0.0001031, shares: 0.0005776, bonds: 0.012, loans: 0.03296 },
+      { all: 0.04564, bonds: 0.012, direct: 0.0001031, loans: 0.03296, shares: 0.0005776 },
       2025,
       {
         at: words(
           'IMF BOP, PAN, CD_T, ',
           {
             all: '_T_F_D4P,',
-            direct: 'D_F_D4P,',
-            shares: 'P_F5_D4S,',
             bonds: 'P_F3_D41,',
+            direct: 'D_F_D4P,',
             loans: 'O_F_D4P,',
+            shares: 'P_F5_D4S,',
           },
           ' US dollars, 2025',
         ),
@@ -362,7 +362,7 @@ export const panama = countryModel({
       },
     ),
     pays: by.abroad.pays.of(
-      { all: 0.1072, direct: 0.04278, shares: 0, bonds: 0.02234, loans: 0.04204 },
+      { all: 0.1072, bonds: 0.02234, direct: 0.04278, loans: 0.04204, shares: 0 },
       2025,
       {
         note: {
@@ -385,6 +385,10 @@ export const panama = countryModel({
     }),
     holdsBondsOf: table.links.holdsBondsOf.PAN,
     holdsSharesOf: joined(
+      by.links.holdsSharesOf.imfHoldings.of({ other: 470_600_000 }, 2025, {
+        at: 'Sum of 91 smaller pairs of the same source',
+        note: 'All partners each below 0.1% of the GDP of PAN, 91 of them, added up.',
+      }),
       by.links.holdsSharesOf.imfHoldingsMeasured.of(
         {
           CAN: 168_400_000,
@@ -408,10 +412,6 @@ export const panama = countryModel({
           ),
         },
       ),
-      by.links.holdsSharesOf.imfHoldings.of({ other: 470_600_000 }, 2025, {
-        at: 'Sum of 91 smaller pairs of the same source',
-        note: 'All partners each below 0.1% of the GDP of PAN, 91 of them, added up.',
-      }),
     ),
     ownsCompaniesIn: table.links.ownsCompaniesIn.PAN,
     banksLendTo: by.links.banksLendTo.bisLbs.of({ other: 52_750_000_000 }, 2025, {
@@ -503,7 +503,7 @@ export const panama = countryModel({
     ),
     workers: estimatedBy(method.sectorSplitOwn),
     soldToHouseholds: estimatedBy(method.fillMedian),
-    soldAbroad: estimatedBy(method.miningExportShareFill, method.fillMedian),
+    soldAbroad: estimatedBy(method.fillMedian, method.miningExportShareFill),
     groups: estimatedBy(method.groupBySector, method.groupBySectorCluster),
     buildsFor: estimatedBy(method.constructionShareFill),
     capital: estimatedBy(method.capitalFill),
@@ -537,7 +537,7 @@ export const panama = countryModel({
   farms: {
     capitalPerWorker: estimatedBy(method.farmCapital),
     workers: by.farms.workers.of(
-      { employees: 0.2664, employers: 0.02283, alone: 0.4819, helping: 0.2289 },
+      { alone: 0.4819, employees: 0.2664, employers: 0.02283, helping: 0.2289 },
       2025,
       { at: 'EMP_TEMP_SEX_STE_ECO_NB, BA:511, ECO_AGGREGATE_AGR, 2025' },
     ),
@@ -609,8 +609,8 @@ export const panama = countryModel({
     livesAs: by.households.livesAs.of(
       {
         alone: 0.05315,
-        couple: 0.06925,
         couple_children: 0.3475,
+        couple: 0.06925,
         parent_alone: 0.07104,
         wider: 0.459,
       },
@@ -620,8 +620,8 @@ export const panama = countryModel({
           'GED_TWAP_HHT_NB, BA:511, ',
           {
             alone: 'HHT_AGGREGATE_O,',
-            couple: 'HHT_AGGREGATE_C,',
             couple_children: 'HHT_AGGREGATE_K,',
+            couple: 'HHT_AGGREGATE_C,',
             parent_alone: 'HHT_AGGREGATE_L,',
             wider: 'HHT_AGGREGATE_E,',
           },
@@ -631,19 +631,19 @@ export const panama = countryModel({
     ),
     atWorkByHousehold: by.households.atWorkByHousehold.of(
       {
-        women: {
-          alone: 0.8891,
-          couple: 0.6698,
-          couple_children: 0.585,
-          parent_alone: 0.8066,
-          wider: 0.6439,
-        },
         men: {
           alone: 0.9452,
-          couple: 0.9583,
           couple_children: 0.9479,
+          couple: 0.9583,
           parent_alone: 0.9357,
           wider: 0.8909,
+        },
+        women: {
+          alone: 0.8891,
+          couple_children: 0.585,
+          couple: 0.6698,
+          parent_alone: 0.8066,
+          wider: 0.6439,
         },
       },
       2025,
@@ -651,16 +651,16 @@ export const panama = countryModel({
         at: words(
           'GED_PEPR_SEX_HHT_CHL_RT, BA:511, ',
           {
-            'women.alone': 'SEX_F, HHT_AGGREGATE_O,',
             'men.alone': 'SEX_M, HHT_AGGREGATE_O,',
-            'women.couple': 'SEX_F, HHT_AGGREGATE_C,',
-            'men.couple': 'SEX_M, HHT_AGGREGATE_C,',
-            'women.couple_children': 'SEX_F, HHT_AGGREGATE_K,',
             'men.couple_children': 'SEX_M, HHT_AGGREGATE_K,',
-            'women.parent_alone': 'SEX_F, HHT_AGGREGATE_L,',
+            'men.couple': 'SEX_M, HHT_AGGREGATE_C,',
             'men.parent_alone': 'SEX_M, HHT_AGGREGATE_L,',
-            'women.wider': 'SEX_F, HHT_AGGREGATE_E,',
             'men.wider': 'SEX_M, HHT_AGGREGATE_E,',
+            'women.alone': 'SEX_F, HHT_AGGREGATE_O,',
+            'women.couple_children': 'SEX_F, HHT_AGGREGATE_K,',
+            'women.couple': 'SEX_F, HHT_AGGREGATE_C,',
+            'women.parent_alone': 'SEX_F, HHT_AGGREGATE_L,',
+            'women.wider': 'SEX_F, HHT_AGGREGATE_E,',
           },
           ' 2025',
         ),

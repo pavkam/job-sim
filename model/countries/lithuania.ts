@@ -30,7 +30,7 @@ export const lithuania = countryModel({
     deathsOfWorkingAge: estimatedBy(method.workingAgeDeathsFromAdultMortality),
     suicides: by.population.suicides.of(22.12, 2021),
     beliefs: by.population.beliefs.of(
-      { christian: 0.787, unaffiliated: 0.061, other: 0.152 },
+      { other: 0.152, christian: 0.787, unaffiliated: 0.061 },
       2021,
       {
         at: 'The World Factbook, edition of January 2026, europe/lh, People and Society: Religions',
@@ -97,7 +97,7 @@ export const lithuania = countryModel({
     lowestPay: by.work.lowestPay.oecdMinimumWage.of(0.501, 2025),
     agreementsCover: by.work.agreementsCover.oecdAgreements.of(0.255, 2025),
     workplaces: by.work.workplaces.eurostatCompanySize.of(
-      { small: 0.3521, middle: 0.1918, large: 0.456 },
+      { large: 0.456, middle: 0.1918, small: 0.3521 },
       2024,
       { at: 'sbs_sc_ovw, EMP_NR, B-S_X_O_S94, LT, 2024' },
     ),
@@ -217,7 +217,7 @@ export const lithuania = countryModel({
       note: 'End of 2025. loans and deposits 6.3, bonds 2.5, shares 0.1 billion dollars. A fund that the country counts outside the state is not in it, nor are the reserves of the central bank.',
     }),
     stateOwesTo: by.state.stateOwesTo.eurostatGov10ddGgd.of(
-      { abroad: 0.7214, central_bank: 0.1599, banks: 0.08358, funds: 0.02039, others: 0.01481 },
+      { abroad: 0.7214, banks: 0.08358, central_bank: 0.1599, funds: 0.02039, others: 0.01481 },
       2025,
       {
         at: 'gov_10dd_ggd, GD, S13, TOTAL, MIO_NAC, LT, 2025, sector2 S2, S121, S122_S123, S124-S129 over S1_S2',
@@ -229,39 +229,39 @@ export const lithuania = countryModel({
     }),
     budgetRule: by.state.budgetRule.euProtocol12.of({ number: 1 }, 2026),
     ruleLimits: joined(
-      by.state.ruleLimits.euProtocol12.of({ union: { debt: 0.6, deficit: 0.03 } }, 2026),
       by.state.ruleLimits.eu20241263.of(
-        { union: { debt_fall: 0.005, debt_fall_high: 0.01 } },
+        { union: { debt_fall_high: 0.01, debt_fall: 0.005 } },
         2026,
       ),
+      by.state.ruleLimits.euProtocol12.of({ union: { debt: 0.6, deficit: 0.03 } }, 2026),
       by.state.ruleLimits.eu20241264.of({ union: { deficit_cut: 0.005 } }, 2026),
     ),
-    ruleYears: by.state.ruleYears.of({ union: { plan: 4, plan_longest: 7 } }, 2026),
+    ruleYears: by.state.ruleYears.of({ union: { plan_longest: 7, plan: 4 } }, 2026),
   },
 
   taxation: normalTaxation.adjusted({
     brings: by.taxation.brings.oecdTaxes.of(
       {
-        income: 0.0831771,
-        social: 0.109755,
-        profit: 0.0262728,
-        consumption: 0.117814,
-        property: 0.00311484,
-        trade: 0.00157425,
         other: 0,
+        consumption: 0.117814,
+        income: 0.0831771,
+        profit: 0.0262728,
+        property: 0.00311484,
+        social: 0.109755,
+        trade: 0.00157425,
       },
       2025,
       {
         at: words(
           'OECD Global Revenue Statistics (DF_RSGLOBAL), sector S13, 2024, 32.95% of GDP; this kind is ',
           {
-            income: '24.3%',
-            social: '32.1%',
-            profit: '7.7%',
-            consumption: '34.5%',
-            property: '0.9%',
-            trade: '0.5%',
             other: '0.0%',
+            consumption: '34.5%',
+            income: '24.3%',
+            profit: '7.7%',
+            property: '0.9%',
+            social: '32.1%',
+            trade: '0.5%',
           },
           ' of the taxes, applied to tax_revenue',
         ),
@@ -348,59 +348,59 @@ export const lithuania = countryModel({
     sentHome: by.abroad.sentHome.of(0.0142635, 2025),
     sentAway: by.abroad.sentAway.of(0.0109598, 2025),
     exportsBilledIn: by.abroad.exportsBilledIn.of(
-      { USD: 0.2304, EUR: 0.7559, other: 0.01372 },
+      { other: 0.01372, EUR: 0.7559, USD: 0.2304 },
       2023,
       { note: note.exportsBilledIn2 },
     ),
     importsBilledIn: by.abroad.importsBilledIn.of(
-      { USD: 0.3509, EUR: 0.6404, other: 0.008701 },
+      { other: 0.008701, EUR: 0.6404, USD: 0.3509 },
       2023,
       { note: note.importsBilledIn2 },
     ),
     soldAtWorldPrice: by.abroad.soldAtWorldPrice.of(
-      { fuel: 0.0914, metals: 0.0119, food: 0.1243 },
+      { food: 0.1243, fuel: 0.0914, metals: 0.0119 },
       2025,
     ),
     boughtAtWorldPrice: by.abroad.boughtAtWorldPrice.of(
-      { fuel: 0.1404, metals: 0.0132, food: 0.0995 },
+      { food: 0.0995, fuel: 0.1404, metals: 0.0132 },
       2025,
     ),
     countryOwnsAbroad: by.abroad.countryOwnsAbroad.imfIipKinds.of(
       {
         all: 1.464,
-        direct: 0.2146,
-        shares: 0.1854,
         bonds: 0.2715,
+        derivatives: 0.0009023,
+        direct: 0.2146,
         loans: 0.7171,
         reserves: 0.07453,
-        derivatives: 0.0009023,
+        shares: 0.1854,
       },
       2025,
     ),
     countryOwesAbroad: by.abroad.countryOwesAbroad.of(
       {
         all: 1.497,
-        direct: 0.6088,
-        shares: 0.01348,
         bonds: 0.2416,
-        loans: 0.6322,
         derivatives: 0.0007024,
+        direct: 0.6088,
+        loans: 0.6322,
+        shares: 0.01348,
       },
       2025,
     ),
     earns: by.abroad.earns.of(
       {
         all: 0.02613,
-        direct: 0.003975,
-        shares: 0.005137,
         bonds: 0.004268,
+        direct: 0.003975,
         loans: 0.01037,
         reserves: 0.002378,
+        shares: 0.005137,
       },
       2025,
     ),
     pays: by.abroad.pays.of(
-      { all: 0.07177, direct: 0.05769, shares: 0.001168, bonds: 0.006274, loans: 0.006642 },
+      { all: 0.07177, bonds: 0.006274, direct: 0.05769, loans: 0.006642, shares: 0.001168 },
       2025,
     ),
     rateOfOtherBanks: estimatedBy(method.policyRateAbroad),
@@ -417,6 +417,10 @@ export const lithuania = countryModel({
     holdsStateBondsOf: table.links.holdsStateBondsOf.LTU,
     holdsBondsOf: table.links.holdsBondsOf.LTU,
     holdsSharesOf: joined(
+      by.links.holdsSharesOf.imfHoldings.of({ other: 588_200_000 }, 2025, {
+        at: 'Sum of 217 smaller pairs of the same source',
+        note: 'All partners each below 0.1% of the GDP of LTU, 217 of them, added up.',
+      }),
       by.links.holdsSharesOf.imfHoldingsMeasured.of(
         {
           DEU: 199_700_000,
@@ -444,10 +448,6 @@ export const lithuania = countryModel({
           }),
         },
       ),
-      by.links.holdsSharesOf.imfHoldings.of({ other: 588_200_000 }, 2025, {
-        at: 'Sum of 217 smaller pairs of the same source',
-        note: 'All partners each below 0.1% of the GDP of LTU, 217 of them, added up.',
-      }),
     ),
     ownsCompaniesIn: table.links.ownsCompaniesIn.LTU,
   },
@@ -586,7 +586,7 @@ export const lithuania = countryModel({
   farms: {
     capitalPerWorker: estimatedBy(method.farmCapital),
     workers: by.farms.workers.of(
-      { employees: 0.5793, employers: 0.02674, alone: 0.3338, helping: 0.06011 },
+      { alone: 0.3338, employees: 0.5793, employers: 0.02674, helping: 0.06011 },
       2025,
       { at: 'EMP_TEMP_SEX_STE_ECO_NB, BA:2245, ECO_AGGREGATE_AGR, 2025' },
     ),
@@ -645,11 +645,11 @@ export const lithuania = countryModel({
     eatOutCheaply: estimatedBy(method.eatingOutCheapFill),
     holds: by.households.holds.of(
       {
-        equity_listed: 0.018023,
-        business_unlisted: 0.16463,
-        housing: 0.56393,
-        deposits: 0.18771,
         bonds: 0.005512,
+        business_unlisted: 0.16463,
+        deposits: 0.18771,
+        equity_listed: 0.018023,
+        housing: 0.56393,
         pensions: 0.06019,
       },
       2023,
@@ -670,8 +670,8 @@ export const lithuania = countryModel({
     livesAs: by.households.livesAs.of(
       {
         alone: 0.3973,
-        couple: 0.08264,
         couple_children: 0.309,
+        couple: 0.08264,
         parent_alone: 0.1282,
         wider: 0.08291,
       },
@@ -681,8 +681,8 @@ export const lithuania = countryModel({
           'GED_TWAP_HHT_NB, BA:185, ',
           {
             alone: 'HHT_AGGREGATE_O,',
-            couple: 'HHT_AGGREGATE_C,',
             couple_children: 'HHT_AGGREGATE_K,',
+            couple: 'HHT_AGGREGATE_C,',
             parent_alone: 'HHT_AGGREGATE_L,',
             wider: 'HHT_AGGREGATE_E,',
           },
@@ -692,19 +692,19 @@ export const lithuania = countryModel({
     ),
     atWorkByHousehold: by.households.atWorkByHousehold.of(
       {
-        women: {
-          alone: 0.8554,
-          couple: 0.8632,
-          couple_children: 0.8769,
-          parent_alone: 0.8068,
-          wider: 0.8614,
-        },
         men: {
           alone: 0.8626,
-          couple: 0.8586,
           couple_children: 0.933,
+          couple: 0.8586,
           parent_alone: 0.9714,
           wider: 0.7419,
+        },
+        women: {
+          alone: 0.8554,
+          couple_children: 0.8769,
+          couple: 0.8632,
+          parent_alone: 0.8068,
+          wider: 0.8614,
         },
       },
       2025,
@@ -712,16 +712,16 @@ export const lithuania = countryModel({
         at: words(
           'GED_PEPR_SEX_HHT_CHL_RT, BA:185, ',
           {
-            'women.alone': 'SEX_F, HHT_AGGREGATE_O,',
             'men.alone': 'SEX_M, HHT_AGGREGATE_O,',
-            'women.couple': 'SEX_F, HHT_AGGREGATE_C,',
-            'men.couple': 'SEX_M, HHT_AGGREGATE_C,',
-            'women.couple_children': 'SEX_F, HHT_AGGREGATE_K,',
             'men.couple_children': 'SEX_M, HHT_AGGREGATE_K,',
-            'women.parent_alone': 'SEX_F, HHT_AGGREGATE_L,',
+            'men.couple': 'SEX_M, HHT_AGGREGATE_C,',
             'men.parent_alone': 'SEX_M, HHT_AGGREGATE_L,',
-            'women.wider': 'SEX_F, HHT_AGGREGATE_E,',
             'men.wider': 'SEX_M, HHT_AGGREGATE_E,',
+            'women.alone': 'SEX_F, HHT_AGGREGATE_O,',
+            'women.couple_children': 'SEX_F, HHT_AGGREGATE_K,',
+            'women.couple': 'SEX_F, HHT_AGGREGATE_C,',
+            'women.parent_alone': 'SEX_F, HHT_AGGREGATE_L,',
+            'women.wider': 'SEX_F, HHT_AGGREGATE_E,',
           },
           ' 2025',
         ),
@@ -735,11 +735,11 @@ export const lithuania = countryModel({
   homes: {
     tenure: by.homes.tenure.oecdHm13.of(
       {
-        own_outright: 0.7457,
+        other: 0.08136,
         own_mortgage: 0.1226,
+        own_outright: 0.7457,
         rent_market: 0.03108,
         rent_reduced: 0.01928,
-        other: 0.08136,
       },
       2024,
     ),

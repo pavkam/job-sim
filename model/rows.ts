@@ -4,7 +4,7 @@
  */
 import { INDICATORS } from '../src/contract';
 import * as countries from './countries';
-import { EFFECTS, OWN_RULES, ties } from './effects';
+import { spans, ties, TOPICS } from './effects';
 import { CHECKED } from './bridge';
 import * as checks from './checks';
 import { checksIn, WHOLE, type Check, type Look } from './kit/check';
@@ -152,13 +152,9 @@ function pastRows(): Pick<Data['tables'], 'episodes' | 'episode_checks'> {
   return { episodes: episodes!, episode_checks: looks! };
 }
 
-/** All tables of the build. The lists of places, groups and kinds of work stand in data/taxonomy. */
-export function tablesOfModel(): Data['tables'] {
+/** All records by table. The lists of places, groups and kinds of work stand in data/taxonomy. */
+export function tablesOfModel(): Data['tables'] & { readonly spans: readonly Row[] } {
   const all = [...Object.values(countries), ...Object.values(places), wholeWorld].map(placeRows);
-  // A rule of ours gives way as soon as a study gives an effect with the same ID.
-  const sourced = new Set(
-    EFFECTS.filter(one => !OWN_RULES.includes(one) && one.form !== 'note').map(({ id }) => id),
-  );
   const at = (where: string) => (cells: Row['cells']) => new Said(() => where, cells);
   return {
     facts: all.flatMap(own => own.facts),
@@ -190,18 +186,27 @@ export function tablesOfModel(): Data['tables'] {
             ],
       )
       .map(at('model/methods.ts')),
-    effects: EFFECTS.filter(one => !OWN_RULES.includes(one) || !sourced.has(one.id))
+    effects: Object.entries(TOPICS).flatMap(([topic, own]) =>
+      own
+        .map(one => ({
+          effect_id: one.id,
+          ...{ cause: one.cause, outcome: one.outcome, form: one.form, unit: one.unit },
+          ...{ default: String(one.default), low: String(one.low), high: String(one.high) },
+          lag_months: String(one.lagMonths),
+          applies_to: one.appliesTo,
+          source_ids: idsOf(one.sources),
+          ...{ locator: one.locator, confidence: one.confidence, note: one.note },
+          cohort: one.cohort ?? '',
+        }))
+        .map(at(`effects/${topic}.ts`)),
+    ),
+    spans: spans
       .map(one => ({
-        effect_id: one.id,
-        ...{ cause: one.cause, outcome: one.outcome, form: one.form, unit: one.unit },
-        ...{ default: String(one.default), low: String(one.low), high: String(one.high) },
-        lag_months: String(one.lagMonths),
-        applies_to: one.appliesTo,
-        source_ids: idsOf(one.sources),
-        ...{ locator: one.locator, confidence: one.confidence, note: one.note },
-        cohort: one.cohort ?? '',
+        ...{ effect_id: one.effect, input: one.input, unit: one.unit },
+        ...{ low: textOf(one.low), high: textOf(one.high) },
+        ...{ source_ids: idsOf(one.sources), locator: one.at, note: one.note },
       }))
-      .map(at('model/effects')),
+      .map(at('model/effects/spans.ts')),
     ties: ties
       .flatMap(one =>
         one.members.map(([effect, appliesTo, direction]) => ({

@@ -1,10 +1,11 @@
 // What an AI system for one task costs a company in dollars: to set up, to keep up in a year, and how many years it lasts.
 // For the rule in docs/research/pace.md: a company buys the machine when a year with it costs less than the pay it saves.
 // Run: node scripts/data/ai_cost.mjs (RESUME=1 reuses the download in data/raw/ai_cost)
-import { existsSync, mkdirSync, writeFileSync } from 'node:fs';
+import { mkdirSync } from 'node:fs';
 import { quote } from './lib/csv.mjs';
 import { pdfText, quoteFrom } from './lib/pdf.mjs';
 import { curl } from './lib/download.mjs';
+import { existsSync, save, writeFileSync } from './lib/tables.mjs';
 
 const RAW = 'data/raw/ai_cost/';
 mkdirSync(RAW, { recursive: true });
@@ -45,3 +46,4 @@ console.log('a year:', Math.round(full), Math.round(bare));
 for (const [name, pay] of [['USA', 75275], ['Germany', 55758], ['Romania', 20669], ['China', 9700], ['Brazil', 7300], ['India', 3059]]) {
   console.log(name, (full / pay).toFixed(1), (bare / pay).toFixed(1));
 }
+await save();

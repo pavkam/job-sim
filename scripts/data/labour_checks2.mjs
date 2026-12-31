@@ -1,7 +1,7 @@
 // Researcher's own checks for data/facts/labour_more.csv: totals and ranges, and the plain statement that no second source was read.
 // Run after labour_facts2.mjs. Writes data/checks/labour_researcher_more.csv.
-import { readTable, quote } from './lib/csv.mjs';
-import { writeFileSync } from 'node:fs';
+import { quote } from './lib/csv.mjs';
+import { readTable, save, writeFileSync } from './lib/tables.mjs';
 
 const facts = readTable('data/facts/labour_more.csv');
 const byKey = new Map();
@@ -27,3 +27,4 @@ for (const [k, rows] of byKey) {
 }
 writeFileSync('data/checks/labour_researcher_more.csv', HEAD.join(',') + '\n' + out.map((r) => HEAD.map((h) => quote(r[h])).join(',')).join('\n') + '\n');
 console.warn('checks', out.length);
+await save();

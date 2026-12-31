@@ -29,20 +29,20 @@ export const palau = placeOnMap({
       note: 'At the age of 47.0, if people of each age go on dying as often as now',
     }),
     deathsOfWorkingAge: estimatedBy(method.workingAgeDeathsFromAdultMortality),
-    beliefs: by.population.beliefs.of({ christian: 0.778, muslim: 0.049, other: 0.174 }, 2020, {
+    beliefs: by.population.beliefs.of({ other: 0.174, christian: 0.778, muslim: 0.049 }, 2020, {
       at: 'The World Factbook, edition of January 2026, australia-oceania/ps, People and Society: Religions',
       note: 'The Factbook lists: Roman Catholic 46.9%, Protestant 30.9% (Evangelical 24.6%, Seventh Day Adventist 5%, other Protestant 1.4%), Modekngei 5.1% (indigenous to Palau), Muslim 4.9%, other 12.3% (2020 est.). We add up the groups it names into seven.',
     }),
     cameFrom: by.population.cameFrom.of(
       {
-        PHL: 0.5938,
         CHN: 0.0955,
         FSM: 0.0808,
-        USA: 0.0654,
-        MNP: 0.0485,
         GUM: 0.0474,
         JPN: 0.0278,
         KOR: 0.0134,
+        MNP: 0.0485,
+        PHL: 0.5938,
+        USA: 0.0654,
       },
       2024,
     ),
@@ -111,19 +111,19 @@ export const palau = placeOnMap({
   taxation: {
     brings: by.taxation.brings.imfWorld.of(
       {
-        income: 0.0356196,
-        social: 3.01045e-9,
-        profit: 0,
-        consumption: 0.105897,
-        property: 0,
-        trade: 0.043276,
         other: 0.0326731,
+        consumption: 0.105897,
+        income: 0.0356196,
+        profit: 0,
+        property: 0,
+        social: 3.01045e-9,
+        trade: 0.043276,
       },
       2025,
       {
         at: words(
           'IMF WoRLD, sector S1311MIXED, 2024: taxes G11 + social contributions as revenue G1 less taxes G11, grants G13 and other revenue G14, 21.67% of GDP; this kind is ',
-          { income: '16.4%', consumption: '48.7%', trade: '19.9%', other: '15.0%', rest: '0.0%' },
+          { other: '15.0%', consumption: '48.7%', income: '16.4%', trade: '19.9%', rest: '0.0%' },
           ' of the taxes, applied to tax_revenue',
         ),
       },
@@ -191,12 +191,12 @@ export const palau = placeOnMap({
       },
     ),
     earns: by.abroad.earns.of(
-      { all: 0.06303, shares: 0.02168, bonds: 0.01488, loans: 0.02647 },
+      { all: 0.06303, bonds: 0.01488, loans: 0.02647, shares: 0.02168 },
       2025,
       {
         at: words(
           'IMF BOP, PLW, CD_T, ',
-          { all: '_T_F_D4P,', shares: 'P_F5_D4S,', bonds: 'P_F3_D41,', loans: 'O_F_D4P,' },
+          { all: '_T_F_D4P,', bonds: 'P_F3_D41,', loans: 'O_F_D4P,', shares: 'P_F5_D4S,' },
           ' US dollars, 2025',
         ),
       },
@@ -213,16 +213,16 @@ export const palau = placeOnMap({
 
   links: {
     sellsTo: table.links.sellsTo.PLW,
-    holdsBondsOf: by.links.holdsBondsOf.imfHoldings.of({ USA: 562_900_000 }, 2024, {
+    holdsBondsOf: by.links.holdsBondsOf.imfHoldingsMeasured.of({ USA: 562_900_000 }, 2024, {
       at: 'IMF PIP (formerly CPIS), PLW on USA, debt securities, all issuers, end of 2024',
     }),
     ownsCompaniesIn: joined(
-      by.links.ownsCompaniesIn.imfDip.of({ DOM: 500_000 }, 2025, {
+      by.links.ownsCompaniesIn.imfDip.of({ other: 111_900 }, 2025, {
+        at: 'IMF DIP, reported by partners, INWD_D_NETLA_FALL_ALL, counterpart PLW, sum of 67 small pairs',
+      }),
+      by.links.ownsCompaniesIn.imfDipMeasured.of({ DOM: 500_000 }, 2025, {
         at: 'IMF DIP, DOM, reported, INWD_D_NETLA_FALL_ALL, counterpart PLW, 2025',
         note: 'PLW does not report, so this is what DOM reports.',
-      }),
-      by.links.ownsCompaniesIn.imfDipCompaniesOther.of({ other: 111_900 }, 2025, {
-        at: 'IMF DIP, reported by partners, INWD_D_NETLA_FALL_ALL, counterpart PLW, sum of 67 small pairs',
       }),
     ),
   },
@@ -296,7 +296,7 @@ export const palau = placeOnMap({
 
   farms: {
     workers: by.farms.workers.of(
-      { employees: 0.5701, employers: 0.04982, alone: 0.3708, helping: 0.009225 },
+      { alone: 0.3708, employees: 0.5701, employers: 0.04982, helping: 0.009225 },
       2020,
       {
         at: 'EMP_TEMP_SEX_STE_ECO_NB, AA:1541, ECO_AGGREGATE_AGR, 2020',
@@ -323,8 +323,8 @@ export const palau = placeOnMap({
     livesAs: by.households.livesAs.of(
       {
         alone: 0.1262,
-        couple: 0.136,
         couple_children: 0.2884,
+        couple: 0.136,
         parent_alone: 0.03228,
         wider: 0.4171,
       },
@@ -334,8 +334,8 @@ export const palau = placeOnMap({
           'GED_TWAP_HHT_NB, AA:1541, ',
           {
             alone: 'HHT_AGGREGATE_O,',
-            couple: 'HHT_AGGREGATE_C,',
             couple_children: 'HHT_AGGREGATE_K,',
+            couple: 'HHT_AGGREGATE_C,',
             parent_alone: 'HHT_AGGREGATE_L,',
             wider: 'HHT_AGGREGATE_E,',
           },
@@ -345,19 +345,19 @@ export const palau = placeOnMap({
     ),
     atWorkByHousehold: by.households.atWorkByHousehold.of(
       {
-        women: {
-          alone: 0.8929,
-          couple: 0.8473,
-          couple_children: 0.7757,
-          parent_alone: 0.8516,
-          wider: 0.7335,
-        },
         men: {
           alone: 0.9309,
-          couple: 0.9106,
           couple_children: 0.9292,
+          couple: 0.9106,
           parent_alone: 0.9615,
           wider: 0.8356,
+        },
+        women: {
+          alone: 0.8929,
+          couple_children: 0.7757,
+          couple: 0.8473,
+          parent_alone: 0.8516,
+          wider: 0.7335,
         },
       },
       2020,
@@ -365,16 +365,16 @@ export const palau = placeOnMap({
         at: words(
           'GED_PEPR_SEX_HHT_CHL_RT, AA:1541, ',
           {
-            'women.alone': 'SEX_F, HHT_AGGREGATE_O,',
             'men.alone': 'SEX_M, HHT_AGGREGATE_O,',
-            'women.couple': 'SEX_F, HHT_AGGREGATE_C,',
-            'men.couple': 'SEX_M, HHT_AGGREGATE_C,',
-            'women.couple_children': 'SEX_F, HHT_AGGREGATE_K,',
             'men.couple_children': 'SEX_M, HHT_AGGREGATE_K,',
-            'women.parent_alone': 'SEX_F, HHT_AGGREGATE_L,',
+            'men.couple': 'SEX_M, HHT_AGGREGATE_C,',
             'men.parent_alone': 'SEX_M, HHT_AGGREGATE_L,',
-            'women.wider': 'SEX_F, HHT_AGGREGATE_E,',
             'men.wider': 'SEX_M, HHT_AGGREGATE_E,',
+            'women.alone': 'SEX_F, HHT_AGGREGATE_O,',
+            'women.couple_children': 'SEX_F, HHT_AGGREGATE_K,',
+            'women.couple': 'SEX_F, HHT_AGGREGATE_C,',
+            'women.parent_alone': 'SEX_F, HHT_AGGREGATE_L,',
+            'women.wider': 'SEX_F, HHT_AGGREGATE_E,',
           },
           ' 2020',
         ),

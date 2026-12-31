@@ -8,7 +8,7 @@
 // The table is laid out in columns that pdftotext can't keep apart, so the cells below are typed from it. Each run checks
 // that every name stands in the table and that every row and column adds up to the count the table prints.
 import { execFileSync } from 'node:child_process';
-import { existsSync, readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, readFileSync, save, writeFileSync } from './lib/tables.mjs';
 
 const PDF = 'data/raw/money/imf_ar/appendices-2026.pdf';
 const TXT = 'data/raw/money/imf_ar/appendices-2026.txt';
@@ -251,3 +251,4 @@ for (const f of facts) {
 }
 console.log('monetary_regime', facts.filter((f) => f.includes(',monetary_regime,')).length, 'places', JSON.stringify(count));
 console.log(checks.filter((c) => c.includes('differs_open')).map((c) => c.split(',')[0] + ' ' + c.split(',')[5]).join(', '));
+await save();

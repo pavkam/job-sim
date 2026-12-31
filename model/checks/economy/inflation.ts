@@ -185,45 +185,6 @@ export const inflation: readonly Check[] = [
       ZMB: [0.1390991, 0, '0.0000'],
     }),
   check(
-    'second_source',
-    'differs_open',
-    'researcher-2',
-    '2026-12-29',
-    'gap of {a} in the share; agrees within 0.01',
-    from.imfOutlook,
-  )
-    .own()
-    .with(['value', 'off', 'a'], {
-      AFG: [-0.042629900000000005, 35.42, 0.0234],
-      BGD: [0.1004543, 14.56, 0.0128],
-      BGR: [0.0353667, -22.79, -0.0104],
-      DMA: [0.009000000000000001, -64.48, -0.0163],
-      EGY: [0.20419374999999998, 45.09, 0.0635],
-      ETH: [0.16006150000000002, 20.99, 0.0278],
-      FIN: [0.01820033, 446.91, 0.0149],
-      IRN: [0.50611944, 20.02, 0.0844],
-      LCA: [0.00741597, -63.42, -0.0129],
-      LKA: [-0.00497726, 89.55, 0.0427],
-      NPL: [0.0992383, 12.89, 0.0113],
-      RWA: [0.07035569, 18.98, 0.0112],
-      SSD: [0.99810266, 9.15, 0.0837],
-      STP: [0.00920261, -91.67, -0.1013],
-      SWE: [0.026104280000000004, 284.44, 0.0193],
-      TCD: [-0.025735450000000003, 34.21, 0.0134],
-      TON: [0.031004390000000003, -44.56, -0.0249],
-      ZWE: [1.9339883599999999, 84.71, 0.8869],
-    }),
-  check(
-    'second_source',
-    'no_second_source',
-    'researcher-2',
-    '2026-12-29',
-    'IMF WEO has no value for this country and year',
-    from.imfOutlook,
-  )
-    .own()
-    .of({ 'CUW CYM NCL PSE SXM SYR WLD XKX YEM': 'whole' }),
-  check(
     'source_reread',
     'agrees',
     'reviewer-1',
@@ -614,6 +575,35 @@ export const inflation: readonly Check[] = [
   check(
     'second_source',
     'differs_open',
+    'researcher-2',
+    '2026-12-29',
+    'gap of {a} in the share; agrees within 0.01',
+    from.imfOutlook,
+  )
+    .own()
+    .with(['value', 'off', 'a'], {
+      AFG: [-0.042629900000000005, 35.42, 0.0234],
+      BGD: [0.1004543, 14.56, 0.0128],
+      BGR: [0.0353667, -22.79, -0.0104],
+      DMA: [0.009000000000000001, -64.48, -0.0163],
+      EGY: [0.20419374999999998, 45.09, 0.0635],
+      ETH: [0.16006150000000002, 20.99, 0.0278],
+      FIN: [0.01820033, 446.91, 0.0149],
+      IRN: [0.50611944, 20.02, 0.0844],
+      LCA: [0.00741597, -63.42, -0.0129],
+      LKA: [-0.00497726, 89.55, 0.0427],
+      NPL: [0.0992383, 12.89, 0.0113],
+      RWA: [0.07035569, 18.98, 0.0112],
+      SSD: [0.99810266, 9.15, 0.0837],
+      STP: [0.00920261, -91.67, -0.1013],
+      SWE: [0.026104280000000004, 284.44, 0.0193],
+      TCD: [-0.025735450000000003, 34.21, 0.0134],
+      TON: [0.031004390000000003, -44.56, -0.0249],
+      ZWE: [1.9339883599999999, 84.71, 0.8869],
+    }),
+  check(
+    'second_source',
+    'differs_open',
     'reviewer-1',
     '2026-12-29',
     'IMF WEO PCPIPCH, same year, difference in percentage points. WEO is an estimate or projection for the latest year; tolerance 2.',
@@ -629,6 +619,16 @@ export const inflation: readonly Check[] = [
     TON: [3.100439, 2.492],
     ZWE: [193.398836, -88.694],
   }),
+  check(
+    'second_source',
+    'no_second_source',
+    'researcher-2',
+    '2026-12-29',
+    'IMF WEO has no value for this country and year',
+    from.imfOutlook,
+  )
+    .own()
+    .of({ 'CUW CYM NCL PSE SXM SYR WLD XKX YEM': 'whole' }),
   check(
     'second_source',
     'no_second_source',

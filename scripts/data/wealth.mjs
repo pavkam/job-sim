@@ -6,10 +6,11 @@
 //  wealth_by_asset, USA: Federal Reserve Distributional Financial Accounts (dfa-networth-levels-detail.csv), newest quarter, all households.
 //  equity_share_by_band, USA: Survey of Consumer Finances 2022 summary extract (SCFP2022.csv): HEQUITY by tenth of usual income (NORMINC), weighted by WGT.
 // Second sources: the SCF 2022 for the US asset mix; the Federal Reserve Bulletin of October 2023, box 2, for share ownership.
-import { mkdirSync, writeFileSync, readFileSync, existsSync } from 'node:fs';
+import { mkdirSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
 import { toCsv, parseLine } from './lib/csv.mjs';
 import { curl } from './lib/download.mjs';
+import { existsSync, readFileSync, save, writeFileSync } from './lib/tables.mjs';
 
 const UA = 'Mozilla/5.0 (compatible; open-data-research/1.0)';
 const RAW = 'data/raw/wealth';
@@ -224,3 +225,4 @@ writeFileSync('data/checks/wealth.csv', toCsv(CHECK_COLS, checks));
 console.log(facts.length + ' facts; Europe without a full year: ' + skipped.join(' ') + '; US quarter ' + lastQ);
 console.log('US mix ' + ASSETS.map((a) => a + ' ' + (us22[a] / usAll).toFixed(3) + '/' + (scfTot[a] / scfAll).toFixed(3)).join(', '));
 console.log('equity by tenth ' + share.map((s) => s.toFixed(3)).join(' ') + '; groups ' + JSON.stringify(ours) + ' all ' + allShare.toFixed(3));
+await save();

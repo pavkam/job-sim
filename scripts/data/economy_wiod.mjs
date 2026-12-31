@@ -3,9 +3,10 @@
 // and domestic flows between industries over the output (GO) of the buying industry. For countries with no table from Eurostat (economy_sector_households.mjs)
 // or the OECD supply-use tables (economy_sut.mjs). Codes that join several of our kinds of business give each the group figure (modelled);
 // input flows are shared by the number of ISIC divisions. Run: node scripts/data/economy_wiod.mjs. Writes data/facts/economy_wiod.csv and data/checks/economy_wiod.csv.
-import { readFileSync, writeFileSync, mkdirSync, existsSync, readdirSync } from 'node:fs';
+import { mkdirSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
 import { curl } from './lib/download.mjs';
+import { existsSync, readFileSync, readdirSync, save, writeFileSync } from './lib/tables.mjs';
 
 const UA = 'Mozilla/5.0 (compatible; open-data-research/1.0)';
 const today = new Date().toISOString().slice(0, 10);
@@ -164,3 +165,4 @@ for (const file of readdirSync(DIR).filter((f) => f.endsWith('_NIOT_nov16.xlsx')
 writeFileSync('data/facts/economy_wiod.csv', 'iso3,indicator,category,value,unit,year,source_id,locator,quality,method_id,note\n' + facts.join('\n') + '\n');
 writeFileSync('data/checks/economy_wiod.csv', 'iso3,indicator,category,check,second_source_id,second_value,difference_pct,result,checked_by,checked_on,note\n' + checks.join('\n') + '\n');
 console.log('countries', done.length, done.join(' '));
+await save();

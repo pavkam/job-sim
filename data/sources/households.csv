@@ -1,5 +1,0 @@
-source_id,title,publisher,url,accessed,licence
-ilo_household_people,Population ages 25 to 54 by household type,ILO,https://rplumber.ilo.org/data/indicator/?id=GED_TWAP_HHT_NB_A,2026-12-30,CC BY 4.0
-ilo_household_work,"Employment-to-population ratio for persons ages 25 to 54 by sex, household type and presence of children",ILO,https://rplumber.ilo.org/data/indicator/?id=GED_PEPR_SEX_HHT_CHL_RT_A,2026-12-30,CC BY 4.0
-wb_migrants_of_all,"International migrant stock, share of the population",World Bank,https://data.worldbank.org/indicator/SM.POP.TOTL.ZS,2026-12-30,CC BY 4.0
-eurostat_couples,"Private households by household composition, number of children and labour status within households",Eurostat,https://ec.europa.eu/eurostat/databrowser/view/lfst_hhnhwhtc/default/table,2026-12-30,CC BY 4.0

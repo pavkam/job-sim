@@ -2,9 +2,10 @@
 // loans in foreign money by who borrowed, new home loans whose rate moves, the central bank's reserves where they were missing,
 // and debt owed abroad that falls due within a year.
 // Run: node scripts/data/bank_currency.mjs (RESUME=1 reuses the downloads in data/raw/bank_currency)
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
-import { parseLine, quote, readTable } from './lib/csv.mjs';
+import { mkdirSync } from 'node:fs';
+import { parseLine, quote } from './lib/csv.mjs';
 import { curl } from './lib/download.mjs';
+import { existsSync, readFileSync, readTable, save, writeFileSync } from './lib/tables.mjs';
 
 const READ = '2026-12-30';
 const WHO = 'researcher-2';
@@ -261,3 +262,4 @@ for (const c of checks) {
   results[c[7]] = (results[c[7]] ?? 0) + 1;
 }
 console.log(JSON.stringify({ count, results, dropped, added }));
+await save();

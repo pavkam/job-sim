@@ -36,12 +36,12 @@ export const comoros = countryModel({
     }),
     deathsOfWorkingAge: estimatedBy(method.workingAgeDeathsFromAdultMortality),
     suicides: by.population.suicides.of(6, 2021),
-    beliefs: by.population.beliefs.of({ christian: 0.006, muslim: 0.981, other: 0.014 }, 2020, {
+    beliefs: by.population.beliefs.of({ other: 0.014, christian: 0.006, muslim: 0.981 }, 2020, {
       at: 'The World Factbook, edition of January 2026, africa/cn, People and Society: Religions',
       note: 'The Factbook lists: Muslim 98.1% (overwhelmingly Sunni Muslim, small Shia Muslim and Ahmadiyya Muslim populations), ethnic religionist 1.1%, Christian 0.6%, other 0.3% (2020 est.). We add up the groups it names into seven.',
     }),
     cameFrom: by.population.cameFrom.of(
-      { MDG: 0.7687, REU: 0.0676, FRA: 0.0383, TZA: 0.0114, KEN: 0.0059 },
+      { FRA: 0.0383, KEN: 0.0059, MDG: 0.7687, REU: 0.0676, TZA: 0.0114 },
       2024,
     ),
     netMigration: by.population.netMigration.of(-0.00303, 2024),
@@ -122,7 +122,7 @@ export const comoros = countryModel({
         method.detailSplitUs,
       ),
     ),
-    pay: estimatedBy(method.healthPayRelation, method.payByOccupationUsSpread),
+    pay: estimatedBy(method.payByOccupationUsSpread, method.healthPayRelation),
     byIsco: by.jobs.byIsco.of(
       {
         '1': 2944,
@@ -220,19 +220,19 @@ export const comoros = countryModel({
   taxation: normalTaxation.adjusted({
     brings: by.taxation.brings.imfWorld.of(
       {
-        income: 0,
-        social: 1.24158e-10,
-        profit: 0,
-        consumption: 0.0712684,
-        property: 0,
-        trade: 0.0195811,
         other: 0.019131,
+        consumption: 0.0712684,
+        income: 0,
+        profit: 0,
+        property: 0,
+        social: 1.24158e-10,
+        trade: 0.0195811,
       },
       2025,
       {
         at: words(
           'IMF WoRLD, sector S1311MIXED, 2024: taxes G11 + social contributions as revenue G1 less taxes G11, grants G13 and other revenue G14, 8.86% of GDP; this kind is ',
-          { consumption: '64.8%', trade: '17.8%', other: '17.4%', rest: '0.0%' },
+          { other: '17.4%', consumption: '64.8%', trade: '17.8%', rest: '0.0%' },
           ' of the taxes, applied to tax_revenue',
         ),
         note: {
@@ -307,32 +307,32 @@ export const comoros = countryModel({
     exportsBilledIn: estimatedBy(method.billedFill),
     importsBilledIn: estimatedBy(method.billedFill),
     soldAtWorldPrice: by.abroad.soldAtWorldPrice.of(
-      { fuel: 0.0001, metals: 0.0072, food: 0.1899 },
+      { food: 0.1899, fuel: 0.0001, metals: 0.0072 },
       2023,
       {
         at: words(
           'World Bank ',
-          { fuel: 'TX.VAL.FUEL.ZS.UN', metals: 'TX.VAL.MMTL.ZS.UN', food: 'TX.VAL.FOOD.ZS.UN' },
+          { food: 'TX.VAL.FOOD.ZS.UN', fuel: 'TX.VAL.FUEL.ZS.UN', metals: 'TX.VAL.MMTL.ZS.UN' },
           ' x TX.VAL.MRCH.CD.WT / BX.GSR.GNFS.CD, mean of 2021, 2022, 2023',
         ),
       },
     ),
     boughtAtWorldPrice: by.abroad.boughtAtWorldPrice.of(
-      { fuel: 0.111, metals: 0.0031, food: 0.279 },
+      { food: 0.279, fuel: 0.111, metals: 0.0031 },
       2023,
       {
         at: words(
           'World Bank ',
-          { fuel: 'TM.VAL.FUEL.ZS.UN', metals: 'TM.VAL.MMTL.ZS.UN', food: 'TM.VAL.FOOD.ZS.UN' },
+          { food: 'TM.VAL.FOOD.ZS.UN', fuel: 'TM.VAL.FUEL.ZS.UN', metals: 'TM.VAL.MMTL.ZS.UN' },
           ' x TM.VAL.MRCH.CD.WT / BM.GSR.GNFS.CD, mean of 2021, 2022, 2023',
         ),
       },
     ),
     countryOwnsAbroad: by.abroad.countryOwnsAbroad.wbReserves.of({ reserves: 0.2278 }, 2025),
-    earns: by.abroad.earns.of({ all: 0.007949, shares: 0.0003831, loans: 0.007566 }, 2023, {
+    earns: by.abroad.earns.of({ all: 0.007949, loans: 0.007566, shares: 0.0003831 }, 2023, {
       at: words(
         'IMF BOP, COM, CD_T, ',
-        { all: '_T_F_D4P,', shares: 'P_F5_D4S,', loans: 'O_F_D4P,' },
+        { all: '_T_F_D4P,', loans: 'O_F_D4P,', shares: 'P_F5_D4S,' },
         ' US dollars, 2023',
       ),
     }),
@@ -345,23 +345,23 @@ export const comoros = countryModel({
     }),
     rateOfOtherBanks: estimatedBy(method.policyRateAbroad),
     stateDebtAbroadIn: by.abroad.stateDebtAbroadIn.of(
-      { USD: 0.4134, EUR: 0.04978, other: 0.5368 },
+      { other: 0.5368, EUR: 0.04978, USD: 0.4134 },
       2025,
     ),
     agreements: by.abroad.agreements.wtoRta.of(
-      { rta_1086: 2019, rta_121: 1994, rta_45: 2000, rta_469: 2019 },
+      { rta_45: 2000, rta_121: 1994, rta_469: 2019, rta_1086: 2019 },
       2026,
       {
         at: words(
           'Export of all agreements, sheet 1, RTA ID ',
-          { rta_1086: '1086,', rta_121: '121,', rta_45: '45,', rta_469: '469,' },
+          { rta_45: '45,', rta_121: '121,', rta_469: '469,', rta_1086: '1086,' },
           ' columns Current signatories, Type and Entry into Force',
         ),
         note: {
-          rta_1086: 'African Continental Free Trade Area (AfCFTA): free trade in goods.',
-          rta_121: 'Common Market for Eastern and Southern Africa (COMESA): a customs union.',
           rta_45: 'Southern African Development Community (SADC): free trade in goods.',
+          rta_121: 'Common Market for Eastern and Southern Africa (COMESA): a customs union.',
           rta_469: 'EU - Eastern and Southern Africa States: free trade in goods.',
+          rta_1086: 'African Continental Free Trade Area (AfCFTA): free trade in goods.',
         },
       },
     ),
@@ -370,13 +370,13 @@ export const comoros = countryModel({
   links: {
     sellsTo: table.links.sellsTo.COM,
     ownsCompaniesIn: joined(
-      by.links.ownsCompaniesIn.imfDip.of(
+      by.links.ownsCompaniesIn.imfDip.of({ other: 1_039_000 }, 2025, {
+        at: 'IMF DIP, reported by partners, INWD_D_NETLA_FALL_ALL, counterpart COM, sum of 66 small pairs',
+      }),
+      by.links.ownsCompaniesIn.imfDipMeasured.of(
         { AZE: 36_330_000, CIV: 6_221_000, LKA: 7_321_000, ZAF: 23_840_000 },
         2025,
       ),
-      by.links.ownsCompaniesIn.imfDipCompaniesOther.of({ other: 1_039_000 }, 2025, {
-        at: 'IMF DIP, reported by partners, INWD_D_NETLA_FALL_ALL, counterpart COM, sum of 66 small pairs',
-      }),
     ),
   },
 
@@ -468,7 +468,7 @@ export const comoros = countryModel({
   farms: {
     capitalPerWorker: estimatedBy(method.farmCapital),
     workers: by.farms.workers.of(
-      { employees: 0.03794, employers: 0.02785, alone: 0.8231, helping: 0.1112 },
+      { alone: 0.8231, employees: 0.03794, employers: 0.02785, helping: 0.1112 },
       2021,
       { at: 'EMP_TEMP_SEX_STE_ECO_NB, BA:14125, ECO_AGGREGATE_AGR, 2021' },
     ),
@@ -572,8 +572,8 @@ export const comoros = countryModel({
     livesAs: by.households.livesAs.of(
       {
         alone: 0.0151,
-        couple: 0.02989,
         couple_children: 0.3732,
+        couple: 0.02989,
         parent_alone: 0.03822,
         wider: 0.5436,
       },
@@ -583,8 +583,8 @@ export const comoros = countryModel({
           'GED_TWAP_HHT_NB, BA:14125, ',
           {
             alone: 'HHT_AGGREGATE_O,',
-            couple: 'HHT_AGGREGATE_C,',
             couple_children: 'HHT_AGGREGATE_K,',
+            couple: 'HHT_AGGREGATE_C,',
             parent_alone: 'HHT_AGGREGATE_L,',
             wider: 'HHT_AGGREGATE_E,',
           },
@@ -594,19 +594,19 @@ export const comoros = countryModel({
     ),
     atWorkByHousehold: by.households.atWorkByHousehold.of(
       {
-        women: {
-          alone: 0.6997,
-          couple: 0.6711,
-          couple_children: 0.6579,
-          parent_alone: 0.7566,
-          wider: 0.594,
-        },
         men: {
           alone: 0.9113,
-          couple: 0.918,
           couple_children: 0.9429,
+          couple: 0.918,
           parent_alone: 0.9774,
           wider: 0.8048,
+        },
+        women: {
+          alone: 0.6997,
+          couple_children: 0.6579,
+          couple: 0.6711,
+          parent_alone: 0.7566,
+          wider: 0.594,
         },
       },
       2021,
@@ -614,16 +614,16 @@ export const comoros = countryModel({
         at: words(
           'GED_PEPR_SEX_HHT_CHL_RT, BA:14125, ',
           {
-            'women.alone': 'SEX_F, HHT_AGGREGATE_O,',
             'men.alone': 'SEX_M, HHT_AGGREGATE_O,',
-            'women.couple': 'SEX_F, HHT_AGGREGATE_C,',
-            'men.couple': 'SEX_M, HHT_AGGREGATE_C,',
-            'women.couple_children': 'SEX_F, HHT_AGGREGATE_K,',
             'men.couple_children': 'SEX_M, HHT_AGGREGATE_K,',
-            'women.parent_alone': 'SEX_F, HHT_AGGREGATE_L,',
+            'men.couple': 'SEX_M, HHT_AGGREGATE_C,',
             'men.parent_alone': 'SEX_M, HHT_AGGREGATE_L,',
-            'women.wider': 'SEX_F, HHT_AGGREGATE_E,',
             'men.wider': 'SEX_M, HHT_AGGREGATE_E,',
+            'women.alone': 'SEX_F, HHT_AGGREGATE_O,',
+            'women.couple_children': 'SEX_F, HHT_AGGREGATE_K,',
+            'women.couple': 'SEX_F, HHT_AGGREGATE_C,',
+            'women.parent_alone': 'SEX_F, HHT_AGGREGATE_L,',
+            'women.wider': 'SEX_F, HHT_AGGREGATE_E,',
           },
           ' 2021',
         ),

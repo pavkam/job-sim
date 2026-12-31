@@ -4,9 +4,10 @@
 // Main source: IMF Balance of Payments (BPM6), indicator SD "Travel", credit (CD_T) and debit (DB_T), US dollars, annual.
 // GDP of the same year: World Bank WDI NY.GDP.MKTP.CD. Second source: WDI ST.INT.TVLR.CD and ST.INT.TVLX.CD
 // (UN Tourism, travel items), compared in the newest year both publish.
-import { mkdirSync, writeFileSync, readFileSync, existsSync } from 'node:fs';
+import { mkdirSync } from 'node:fs';
 import { toCsv, parseLine } from './lib/csv.mjs';
 import { curl } from './lib/download.mjs';
+import { existsSync, readFileSync, save, writeFileSync } from './lib/tables.mjs';
 
 const UA = 'Mozilla/5.0 (compatible; open-data-research/1.0)';
 const RAW = 'data/raw/tourism';
@@ -122,3 +123,4 @@ writeFileSync('data/facts/tourism.csv', toCsv(FACT_COLS, facts));
 writeFileSync('data/checks/tourism.csv', toCsv(CHECK_COLS, checks));
 const count = (r) => checks.filter((c) => c.check === 'second_source' && c.result === r).length;
 console.log(facts.length + ' facts; second source: ' + count('agrees') + ' agree, ' + count('differs_open') + ' differ, ' + count('no_second_source') + ' without');
+await save();

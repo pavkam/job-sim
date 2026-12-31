@@ -8,41 +8,6 @@ export const numbers: readonly Then[] = [
   ...past(
     'measured',
     from.eurostatHicpRents,
-    'prc_hicp_aind, INX_A_AVG, CP041 over CP00, EL, {year}, 2008 = 100',
-    {
-      note: 'Average rent of all tenants, not of new contracts, over all consumer prices. For testing the engine only.',
-      method: method.realRent,
-    },
-  ).of({
-    GRC: {
-      2005: 97.84,
-      2006: 98.84,
-      2007: 100.3,
-      2009: 102.2,
-      2010: 100,
-      2011: 97.82,
-      2012: 94.81,
-      2013: 89.13,
-      2014: 83.46,
-      2015: 80.65,
-      2016: 78.53,
-      2017: 75.93,
-      2018: 72.91,
-      2019: 72.54,
-    },
-  }),
-  ...past(
-    'measured',
-    from.eurostatHicpRents,
-    'prc_hicp_aind, INX_A_AVG, CP041 over CP00, EL, {year}, {year} = 100',
-    {
-      note: 'Average rent of all tenants, not of new contracts, over all consumer prices. For testing the engine only.',
-      method: method.realRent,
-    },
-  ).of({ GRC: { 2008: 100 } }),
-  ...past(
-    'measured',
-    from.eurostatHicpRents,
     'prc_hicp_aind, INX_A_AVG, CP041 over CP00, ES, {year}, 2008 = 100',
     {
       note: 'Average rent of all tenants, not of new contracts, over all consumer prices. For testing the engine only.',
@@ -75,6 +40,41 @@ export const numbers: readonly Then[] = [
       method: method.realRent,
     },
   ).of({ ESP: { 2008: 100 } }),
+  ...past(
+    'measured',
+    from.eurostatHicpRents,
+    'prc_hicp_aind, INX_A_AVG, CP041 over CP00, EL, {year}, 2008 = 100',
+    {
+      note: 'Average rent of all tenants, not of new contracts, over all consumer prices. For testing the engine only.',
+      method: method.realRent,
+    },
+  ).of({
+    GRC: {
+      2005: 97.84,
+      2006: 98.84,
+      2007: 100.3,
+      2009: 102.2,
+      2010: 100,
+      2011: 97.82,
+      2012: 94.81,
+      2013: 89.13,
+      2014: 83.46,
+      2015: 80.65,
+      2016: 78.53,
+      2017: 75.93,
+      2018: 72.91,
+      2019: 72.54,
+    },
+  }),
+  ...past(
+    'measured',
+    from.eurostatHicpRents,
+    'prc_hicp_aind, INX_A_AVG, CP041 over CP00, EL, {year}, {year} = 100',
+    {
+      note: 'Average rent of all tenants, not of new contracts, over all consumer prices. For testing the engine only.',
+      method: method.realRent,
+    },
+  ).of({ GRC: { 2008: 100 } }),
   ...past(
     'measured',
     from.eurostatHicpRents,
@@ -120,5 +120,5 @@ export const checks: readonly Check[] = [
     'No second index of all rents was found.',
   )
     .own()
-    .of({ 'GRC ESP IRL': every(15) }),
+    .of({ 'ESP GRC IRL': every(15) }),
 ];

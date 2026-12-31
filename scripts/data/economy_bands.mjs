@@ -1,9 +1,10 @@
 // Saving rate and share of spending by income band from the OECD Distributional National Accounts (household sector, by income quintile).
 // Run: node scripts/data/economy_bands.mjs. The OECD publishes fifths of the population; each fifth is given to its two tenths (d1 and d2 from the poorest fifth, and so on).
 // saving rate of a fifth = 1 - consumption expenditure / disposable income. Writes data/facts/economy_bands.csv and data/checks/economy_bands.csv.
-import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
+import { mkdirSync } from 'node:fs';
 import { incomeShares, splitFifth } from './lib/split.mjs';
 import { curl } from './lib/download.mjs';
+import { existsSync, readFileSync, save, writeFileSync } from './lib/tables.mjs';
 
 const SHARES = incomeShares();
 
@@ -84,3 +85,4 @@ for (const [iso, y] of [...newest].sort()) {
 writeFileSync('data/facts/economy_bands.csv', 'iso3,indicator,category,value,unit,year,source_id,locator,quality,method_id,note\n' + facts.join('\n') + '\n');
 writeFileSync('data/checks/economy_bands.csv', 'iso3,indicator,category,check,second_source_id,second_value,difference_pct,result,checked_by,checked_on,note\n' + checks.join('\n') + '\n');
 console.log('countries', newest.size);
+await save();

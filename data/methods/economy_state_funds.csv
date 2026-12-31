@@ -1,3 +1,0 @@
-method_id,title,explanation,formula,inputs
-m_swf_share_gdp,How large the fund is next to the economy,"The fund's own value at market prices, from its own report or its government's, or as the US State Department reports it, divided by what the country produces in a year (GDP, from the IMF), both in the same currency. Where the fund reports during 2026, the IMF's GDP for 2026 is its own estimate.",fund value / GDP,swf_assets_share_gdp
-m_swf_equity_share,How much of the fund is in shares,"The shares the fund holds, listed and unlisted, divided by the whole fund. Property and wind and solar farms are not counted as shares.",shares / fund value,swf_equity_share

@@ -34,7 +34,7 @@ export const zambia = countryModel({
     deathsOfWorkingAge: estimatedBy(method.workingAgeDeathsFromAdultMortality),
     suicides: by.population.suicides.of(7.13, 2021),
     beliefs: by.population.beliefs.of(
-      { christian: 0.955, unaffiliated: 0.018, other: 0.027 },
+      { other: 0.027, christian: 0.955, unaffiliated: 0.018 },
       2010,
       {
         at: 'The World Factbook, edition of January 2026, africa/za, People and Society: Religions',
@@ -103,7 +103,7 @@ export const zambia = countryModel({
       at: 'ILR_CBCT_NOC_RT_A (BA:2212), 2020',
     }),
     workplaces: by.work.workplaces.iloWorkplaceSize.of(
-      { small: 0.7152, middle: 0.1172, large: 0.1675 },
+      { large: 0.1675, middle: 0.1172, small: 0.7152 },
       2017,
       {
         at: 'EMP_TEMP_SEX_ECO_EST_NB, BA:2212, making, building, mines and power, and market services, 2017',
@@ -120,7 +120,7 @@ export const zambia = countryModel({
       method.detailPublishedNurses,
       method.detailSplitUs,
     ),
-    pay: estimatedBy(method.healthPayRelation, method.payByOccupationUsSpread),
+    pay: estimatedBy(method.payByOccupationUsSpread, method.healthPayRelation),
     byIsco: by.jobs.byIsco.of(
       {
         '1': 43_519,
@@ -208,18 +208,18 @@ export const zambia = countryModel({
     trusted: estimatedBy(method.gapMedianPeers),
     fund: by.state.fund.usIcs2025Measured.of(0, 2025),
     stateOwesTo: by.state.stateOwesTo.imfMfs.of(
-      { abroad: 0.5827, central_bank: 0.03702, banks: 0.1123, funds: 0.07912, others: 0.1889 },
+      { abroad: 0.5827, banks: 0.1123, central_bank: 0.03702, funds: 0.07912, others: 0.1889 },
       2025,
     ),
     invests: estimatedBy(method.fillMedian),
     stateOwesIn: by.state.stateOwesIn.wbPublicDebtCurrency.of(
-      { own: 0.54532, other: 0.45468 },
+      { other: 0.45468, own: 0.54532 },
       2026,
       {
         at: 'Quarterly Public Sector Debt, DP.DOD.DECN.CR.CG.CD and DP.DOD.DECF.CR.CG.CD, 2026Q2',
         note: words(
           '',
-          { own: 'Debt', other: 'All foreign money together: the source does not split it. Debt' },
+          { other: 'All foreign money together: the source does not split it. Debt', own: 'Debt' },
           ' of the central government only.',
         ),
       },
@@ -229,26 +229,26 @@ export const zambia = countryModel({
   taxation: normalTaxation.adjusted({
     brings: by.taxation.brings.oecdTaxes.of(
       {
-        income: 0.0438551,
-        social: 0,
-        profit: 0.0352898,
-        consumption: 0.090537,
-        property: 0.00141576,
-        trade: 0.0153693,
         other: 0.0230672,
+        consumption: 0.090537,
+        income: 0.0438551,
+        profit: 0.0352898,
+        property: 0.00141576,
+        social: 0,
+        trade: 0.0153693,
       },
       2025,
       {
         at: words(
           'OECD Global Revenue Statistics (DF_RSGLOBAL), sector S1311, 2024, 17.93% of GDP; this kind is ',
           {
-            income: '20.9%',
-            social: '0.0%',
-            profit: '16.8%',
-            consumption: '43.2%',
-            property: '0.7%',
-            trade: '7.3%',
             other: '11.0%',
+            consumption: '43.2%',
+            income: '20.9%',
+            profit: '16.8%',
+            property: '0.7%',
+            social: '0.0%',
+            trade: '7.3%',
           },
           ' of the taxes, applied to tax_revenue',
         ),
@@ -319,28 +319,28 @@ export const zambia = countryModel({
     sentHome: by.abroad.sentHome.of(0.0129012, 2025),
     sentAway: by.abroad.sentAway.of(0.0045091, 2025),
     exportsBilledIn: by.abroad.exportsBilledIn.of(
-      { USD: 0.8909, EUR: 0.003709, own: 0.1017, other: 0.003634 },
+      { other: 0.003634, EUR: 0.003709, own: 0.1017, USD: 0.8909 },
       2023,
     ),
     importsBilledIn: by.abroad.importsBilledIn.of(
-      { USD: 0.6896, EUR: 0.01908, own: 0.1322, other: 0.1591 },
+      { other: 0.1591, EUR: 0.01908, own: 0.1322, USD: 0.6896 },
       2023,
     ),
     soldAtWorldPrice: by.abroad.soldAtWorldPrice.of(
-      { fuel: 0.0278, metals: 0.6538, food: 0.0844 },
+      { food: 0.0844, fuel: 0.0278, metals: 0.6538 },
       2025,
     ),
     boughtAtWorldPrice: by.abroad.boughtAtWorldPrice.of(
-      { fuel: 0.1951, metals: 0.0479, food: 0.0725 },
+      { food: 0.0725, fuel: 0.1951, metals: 0.0479 },
       2025,
     ),
     countryOwnsAbroad: by.abroad.countryOwnsAbroad.imfIipKinds.of(
-      { all: 0.3141, direct: 0.01163, loans: 0.1034, reserves: 0.1984, derivatives: 0.0006714 },
+      { all: 0.3141, derivatives: 0.0006714, direct: 0.01163, loans: 0.1034, reserves: 0.1984 },
       2025,
       {
         at: words(
           'IMF IIP, ZMB, A_P, ',
-          { all: 'IIP,', direct: 'D,', loans: 'O,', reserves: 'R,', derivatives: 'F_F7_T,' },
+          { all: 'IIP,', derivatives: 'F_F7_T,', direct: 'D,', loans: 'O,', reserves: 'R,' },
           ' US dollars, 2025',
         ),
       },
@@ -348,43 +348,43 @@ export const zambia = countryModel({
     countryOwesAbroad: by.abroad.countryOwesAbroad.of(
       {
         all: 1.465,
-        direct: 0.6137,
-        shares: 0.009362,
         bonds: 0.1953,
-        loans: 0.6458,
         derivatives: 0.0007447,
+        direct: 0.6137,
+        loans: 0.6458,
+        shares: 0.009362,
       },
       2025,
     ),
     earns: by.abroad.earns.of(
-      { all: 0.003756, direct: 0, shares: 0, bonds: 0, loans: 0.0006508, reserves: 0.003105 },
+      { all: 0.003756, bonds: 0, direct: 0, loans: 0.0006508, reserves: 0.003105, shares: 0 },
       2025,
     ),
     pays: by.abroad.pays.of(
-      { all: 0.1084, direct: 0.08097, shares: 0, bonds: 0.01311, loans: 0.01435 },
+      { all: 0.1084, bonds: 0.01311, direct: 0.08097, loans: 0.01435, shares: 0 },
       2025,
     ),
     rateOfOtherBanks: estimatedBy(method.policyRateAbroad),
     sellsMachines: estimatedBy(method.machineExportSplit),
     stateDebtAbroadIn: by.abroad.stateDebtAbroadIn.of(
-      { USD: 0.8311, EUR: 0.03363, other: 0.1353 },
+      { other: 0.1353, EUR: 0.03363, USD: 0.8311 },
       2025,
     ),
     countryOwnsAbroadIn: estimatedBy(method.currencySharesFilled),
     countryOwesAbroadIn: estimatedBy(method.currencySharesFilled),
     agreements: by.abroad.agreements.wtoRta.of(
-      { rta_1086: 2019, rta_121: 1994, rta_45: 2000 },
+      { rta_45: 2000, rta_121: 1994, rta_1086: 2019 },
       2026,
       {
         at: words(
           'Export of all agreements, sheet 1, RTA ID ',
-          { rta_1086: '1086,', rta_121: '121,', rta_45: '45,' },
+          { rta_45: '45,', rta_121: '121,', rta_1086: '1086,' },
           ' columns Current signatories, Type and Entry into Force',
         ),
         note: {
-          rta_1086: 'African Continental Free Trade Area (AfCFTA): free trade in goods.',
-          rta_121: 'Common Market for Eastern and Southern Africa (COMESA): a customs union.',
           rta_45: 'Southern African Development Community (SADC): free trade in goods.',
+          rta_121: 'Common Market for Eastern and Southern Africa (COMESA): a customs union.',
+          rta_1086: 'African Continental Free Trade Area (AfCFTA): free trade in goods.',
         },
       },
     ),
@@ -393,7 +393,10 @@ export const zambia = countryModel({
   links: {
     sellsTo: table.links.sellsTo.ZMB,
     ownsCompaniesIn: joined(
-      by.links.ownsCompaniesIn.imfDip.of(
+      by.links.ownsCompaniesIn.imfDip.of({ other: 49_590_000 }, 2025, {
+        note: 'All pairs come to 0.3 billion dollars, and the total of direct investment abroad in the record by kind to 0.4 billion dollars (2025), a difference of -0 billion dollars. Two things make that total larger: it leaves in the loans that companies abroad gave to their owners here, which this table takes off, and some countries value companies there at market prices and here by the books, as the USA does.',
+      }),
+      by.links.ownsCompaniesIn.imfDipMeasured.of(
         { CAN: 186_400_000, CHN: 53_300_000, HKG: 44_540_000 },
         2025,
         {
@@ -404,9 +407,6 @@ export const zambia = countryModel({
           },
         },
       ),
-      by.links.ownsCompaniesIn.imfDipCompaniesOther.of({ other: 49_590_000 }, 2025, {
-        note: 'All pairs come to 0.3 billion dollars, and the total of direct investment abroad in the record by kind to 0.4 billion dollars (2025), a difference of -0 billion dollars. Two things make that total larger: it leaves in the loans that companies abroad gave to their owners here, which this table takes off, and some countries value companies there at market prices and here by the books, as the USA does.',
-      }),
     ),
   },
 
@@ -512,7 +512,7 @@ export const zambia = countryModel({
   farms: {
     capitalPerWorker: estimatedBy(method.farmCapital),
     workers: by.farms.workers.of(
-      { employees: 0.07833, employers: 0.005474, alone: 0.8906, helping: 0.0256 },
+      { alone: 0.8906, employees: 0.07833, employers: 0.005474, helping: 0.0256 },
       2024,
       { at: 'EMP_TEMP_SEX_STE_ECO_NB, BA:2212, ECO_AGGREGATE_AGR, 2024' },
     ),
@@ -613,8 +613,8 @@ export const zambia = countryModel({
     livesAs: by.households.livesAs.of(
       {
         alone: 0.04214,
-        couple: 0.0277,
         couple_children: 0.4794,
+        couple: 0.0277,
         parent_alone: 0.06686,
         wider: 0.3839,
       },
@@ -624,8 +624,8 @@ export const zambia = countryModel({
           'GED_TWAP_HHT_NB, BA:2212, ',
           {
             alone: 'HHT_AGGREGATE_O,',
-            couple: 'HHT_AGGREGATE_C,',
             couple_children: 'HHT_AGGREGATE_K,',
+            couple: 'HHT_AGGREGATE_C,',
             parent_alone: 'HHT_AGGREGATE_L,',
             wider: 'HHT_AGGREGATE_E,',
           },
@@ -635,19 +635,19 @@ export const zambia = countryModel({
     ),
     atWorkByHousehold: by.households.atWorkByHousehold.of(
       {
-        women: {
-          alone: 0.9247,
-          couple: 0.4999,
-          couple_children: 0.63,
-          parent_alone: 0.8429,
-          wider: 0.6701,
-        },
         men: {
           alone: 0.92,
-          couple: 0.9157,
           couple_children: 0.9008,
+          couple: 0.9157,
           parent_alone: 0.8877,
           wider: 0.771,
+        },
+        women: {
+          alone: 0.9247,
+          couple_children: 0.63,
+          couple: 0.4999,
+          parent_alone: 0.8429,
+          wider: 0.6701,
         },
       },
       2024,
@@ -655,16 +655,16 @@ export const zambia = countryModel({
         at: words(
           'GED_PEPR_SEX_HHT_CHL_RT, BA:2212, ',
           {
-            'women.alone': 'SEX_F, HHT_AGGREGATE_O,',
             'men.alone': 'SEX_M, HHT_AGGREGATE_O,',
-            'women.couple': 'SEX_F, HHT_AGGREGATE_C,',
-            'men.couple': 'SEX_M, HHT_AGGREGATE_C,',
-            'women.couple_children': 'SEX_F, HHT_AGGREGATE_K,',
             'men.couple_children': 'SEX_M, HHT_AGGREGATE_K,',
-            'women.parent_alone': 'SEX_F, HHT_AGGREGATE_L,',
+            'men.couple': 'SEX_M, HHT_AGGREGATE_C,',
             'men.parent_alone': 'SEX_M, HHT_AGGREGATE_L,',
-            'women.wider': 'SEX_F, HHT_AGGREGATE_E,',
             'men.wider': 'SEX_M, HHT_AGGREGATE_E,',
+            'women.alone': 'SEX_F, HHT_AGGREGATE_O,',
+            'women.couple_children': 'SEX_F, HHT_AGGREGATE_K,',
+            'women.couple': 'SEX_F, HHT_AGGREGATE_C,',
+            'women.parent_alone': 'SEX_F, HHT_AGGREGATE_L,',
+            'women.wider': 'SEX_F, HHT_AGGREGATE_E,',
           },
           ' 2024',
         ),

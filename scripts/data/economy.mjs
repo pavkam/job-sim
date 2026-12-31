@@ -2,8 +2,9 @@
 // Run: node scripts/data/economy.mjs   (Node 24 strips the types)
 // Reads the live source, writes data/raw/economy/*.json (not in Git), data/facts/economy.csv,
 // data/sources/economy.csv and a check of every indicator code against the publisher's own listing.
-import { mkdirSync, writeFileSync, readFileSync, existsSync } from 'node:fs';
+import { mkdirSync } from 'node:fs';
 import { curl } from './lib/download.mjs';
+import { existsSync, readFileSync, save, writeFileSync } from './lib/tables.mjs';
 const UA = 'Mozilla/5.0 (compatible; open-data-research/1.0)';
 const WB = 'https://api.worldbank.org/v2';
 const today = new Date().toISOString().slice(0, 10);
@@ -125,4 +126,5 @@ async function main() {
     writeFileSync(RAW + '/countries_kept.json', JSON.stringify([...countries.keys()]));
     console.log('facts', rows.length, 'countries', countries.size);
 }
-main();
+await main();
+await save();

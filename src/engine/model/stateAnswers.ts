@@ -22,6 +22,18 @@ export interface StateLaw {
     readonly trend: number;
     readonly bound: number;
   };
+  /**
+   * Limits on what it borrows. They don't change where its books end, only how soon it has to get there: what lasts may be borrowed up to
+   * the room that is left, and beyond that it has to be saved.
+   */
+  readonly limits?: {
+    /** How far its deficit stands below its limit at the start, without what a slump explains, dollars a year. Infinity without one. */
+    readonly deficitRoom: number;
+    /** How much more it may owe, dollars. When that is used up, no more may be borrowed for what lasts. Infinity without one. */
+    readonly debtRoom: number;
+    /** By how much a year the law makes it correct what is over the limit, dollars a year. Infinity: at once. */
+    readonly correctsAYear: number;
+  };
 }
 
 export interface StateSetup<Tax extends string, Kind extends string> {
@@ -48,6 +60,8 @@ export interface StateNews {
   readonly interestLasting: number;
   /** Interest on what it owes more than at the start, as far as growth doesn't cover it. */
   readonly onNewDebt: number;
+  /** What it owes more than at the start, dollars, as its law counts it. */
+  readonly owesMore: number;
 }
 
 export interface StateAnswer<Tax extends string, Kind extends string> {
@@ -108,6 +122,18 @@ export function beginStateAnswers<Tax extends string, Kind extends string>(
     return -mayGrow;
   }
 
+  /** What its limits make it save at least, when it would have to save `needs` for good and saved `last` until now. */
+  function leastByLimits(needs: number, owesMore: number, last: number): number {
+    const { limits } = law;
+    if (!limits) {
+      return -Infinity;
+    }
+    const room = owesMore >= limits.debtRoom ? 0 : Math.max(0, limits.deficitRoom);
+    // Room that is left is no duty to use it: a limit never makes a state spend more or tax less.
+    const least = needs - room;
+    return least > last ? Math.min(least, last + limits.correctsAYear / 12) : -Infinity;
+  }
+
   /** The most and the least it saves this month in the second run, where it can do no more than states did. */
   function asDone(wanted: number, last: number): number {
     if (!asStatesDid) {
@@ -118,7 +144,7 @@ export function beginStateAnswers<Tax extends string, Kind extends string>(
     return Math.max(-asStatesDid.inAll, Math.min(asStatesDid.inAll, near));
   }
 
-  return ({ taxesLost, paysMore, interest, interestLasting, onNewDebt }) => {
+  return ({ taxesLost, paysMore, interest, interestLasting, onNewDebt, owesMore }) => {
     month++;
     // Interest that costs more, by its rate or by more debt, has to be paid out of something under every law. Less interest gives room
     // only as far as the plan of today counts on it, and no longer than it is there.
@@ -128,7 +154,8 @@ export function beginStateAnswers<Tax extends string, Kind extends string>(
     }
     const lacks = taxesLost + paysMore;
     const needs = lastingLack.step(lacks) + Math.max(roomInPlan, byInterest);
-    saves = asDone(saves + (needs - saves) / (12 * setup.closingYears), saves);
+    const byPlan = saves + (needs - saves) / (12 * setup.closingYears);
+    saves = asDone(Math.max(byPlan, leastByLimits(needs, owesMore, saves)), saves);
     // Every tax and every kind of spending in proportion to its size. Nobody can cut more than there is.
     const part = all > 0 ? Math.max(-1, Math.min(1, saves / all)) : 0;
     saves = part * all;

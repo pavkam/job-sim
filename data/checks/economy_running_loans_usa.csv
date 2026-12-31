@@ -1,5 +1,0 @@
-iso3,indicator,category,check,second_source_id,second_value,difference_pct,result,checked_by,checked_on,note
-USA,home_loans_owed_moving_rate,,range,,,,no_second_source,researcher-1,2026-12-30,"At most 8.0%, if all of them moved. No other publisher has it"
-USA,home_loans_set_anew,,range,,,,no_second_source,researcher-1,2026-12-30,"People took new loans in place of old ones when rates fell, so in a year of rising rates it is lower"
-USA,household_loans_moving_rate,,range,,,,no_second_source,researcher-1,2026-12-30,At most 12.8% if all home loans with a rate that can move did so. Balances paid in full each month cost no interest and are in it
-GBR,home_loans_owed_moving_rate,,range,,,,no_second_source,researcher-1,2026-12-30,No second source read

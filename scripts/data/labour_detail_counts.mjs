@@ -1,10 +1,10 @@
 // Detailed jobs with a published national head count (doctors, nurses, primary and early years teachers) used as fixed points in place of the US split,
 // and how far the US split is off against each of them. Writes data/facts/labour_detail_counts.csv and data/checks/labour_detail_counts.csv.
 // Raw: World Bank WDI SH.MED.PHYS.ZS, SH.MED.NUMW.P3, SP.POP.TOTL, SE.PRM.TCHR, SE.PRE.TCHR > data/raw/wb/ (scripts/data/labour_wb_health_fetch.mjs)
-import { writeFileSync } from 'node:fs';
-import { readTable, quote } from './lib/csv.mjs';
+import { quote } from './lib/csv.mjs';
 import { usOccupations } from './lib/oews.mjs';
 import { publishedCounts } from './lib/detail_counts.mjs';
+import { readTable, save, writeFileSync } from './lib/tables.mjs';
 
 const pub = publishedCounts();
 const { res, occ } = usOccupations();
@@ -56,3 +56,4 @@ writeFileSync('data/facts/labour_detail_counts.csv', FH.join(',') + '\n' + facts
 writeFileSync('data/checks/labour_detail_counts.csv', ['iso3', 'indicator', 'category', 'check', 'second_source_id', 'second_value', 'difference_pct', 'result', 'checked_by', 'checked_on', 'note'].join(',') + '\n' + checks.join('\n') + '\n');
 writeFileSync('.tmp/detail_errors.txt', summary + '\n');
 console.warn('facts', facts.length, 'g', g.toFixed(3)); console.warn(summary);
+await save();

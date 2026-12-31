@@ -3,28 +3,6 @@ import * as from from '../../sources';
 
 export const interestPaid: readonly Check[] = [
   check(
-    'recalculated',
-    'agrees',
-    'developer-2',
-    '2026-12-29',
-    'Worked out again from the words of the method by someone who did not enter it',
-  ).with(['value', 'off'], {
-    CUB: [0.049097, 0],
-    GUM: [0.00428775, 0],
-    HKG: [0.00428775, 0],
-    KWT: [0.03075, 0],
-    MAC: [0.00428775, 0],
-    NCL: [0.00428775, 0],
-    PSE: [0.035209, 0],
-    PYF: [0.00428775, 0],
-    SOM: [0.0357905, 0],
-    TKM: [0.043057, 0],
-    TWN: [0.00428775, 0],
-    VEN: [0.035081, 0],
-    YEM: [0.034541, 0],
-    WLD: [0.030559, 0],
-  }),
-  check(
     'source_reread',
     'agrees',
     'reviewer-2',
@@ -145,6 +123,22 @@ export const interestPaid: readonly Check[] = [
     ZMB: [0.068535, 0, 2025],
     ZWE: [0.013661, 0.001, 2025],
   }),
+  check('range', 'agrees', 'researcher-2', '2026-12-29', 'Between 0 and 30% a year').own().of({
+    'ABW AFG AND ARE ARG ARM ATG AUS AZE BDI BEN BFA BHR BHS BIH BLR BLZ BOL BRB BRN BTN CAF CHN CIV CMR COD COG COM CPV CYP DEU DJI DMA DZA EGY ERI ETH FRA FSM GAB GEO GHA GIN GMB GNB GRD GUY HTI IDN IND IRN IRQ JAM JOR JPN KEN KGZ KNA LAO LBN LBR LBY LCA LVA MAR MDG MDV MEX MHL MKD MLI MLT MMR MNE MNG MOZ MRT MUS NAM NER NGA OMN PAK PER POL PRI QAT ROU RWA SDN SEN SLB SLE SLV SMR SRB SSD STP SUR SYC TCD TJK TLS TUN TUV TZA UGA UZB VCT VNM ZMB ZWE':
+      'whole',
+  }),
+  check(
+    'second_source',
+    'no_second_source',
+    'researcher-2',
+    '2026-12-29',
+    'Only the IMF series was read',
+  )
+    .own()
+    .of({
+      'ABW AFG AND ARE ARG ARM ATG AUS AZE BDI BEN BFA BHR BHS BIH BLR BLZ BOL BRB BRN BTN CAF CHN CIV CMR COD COG COM CPV CYP DEU DJI DMA DZA EGY ERI ETH FRA FSM GAB GEO GHA GIN GMB GNB GRD GUY HTI IDN IND IRN IRQ JAM JOR JPN KEN KGZ KNA LAO LBN LBR LBY LCA LVA MAR MDG MDV MEX MHL MKD MLI MLT MMR MNE MNG MOZ MRT MUS NAM NER NGA OMN PAK PER POL PRI QAT ROU RWA SDN SEN SLB SLE SLV SMR SRB SSD STP SUR SYC TCD TJK TLS TUN TUV TZA UGA UZB VCT VNM ZMB ZWE':
+        'whole',
+    }),
   check(
     'source_reread',
     'agrees',
@@ -227,47 +221,6 @@ export const interestPaid: readonly Check[] = [
     WSM: [0.013957, 0, 2023],
     ZAF: [0.070441, -0.001, 2024],
   }),
-  check(
-    'recalculated',
-    'agrees',
-    'reviewer-2',
-    '2026-12-29',
-    'Mean of all countries, weighted by GDP, worked out again: the same number. Difference in percent.',
-  ).with(['value', 'off'], { WLD: [0.030559, 0] }),
-  check(
-    'second_source',
-    'no_second_source',
-    'researcher-2',
-    '2026-12-30',
-    'A guess from other countries: there is nothing to compare it with',
-  )
-    .own()
-    .of({ 'CUB GUM HKG KWT MAC NCL PSE PYF SOM TKM TWN VEN YEM': 'whole' }),
-  check(
-    'second_source',
-    'no_second_source',
-    'researcher-2',
-    '2026-12-30',
-    'Nothing to compare it with',
-  )
-    .own()
-    .of({ WLD: 'whole' }),
-  check('range', 'agrees', 'researcher-2', '2026-12-29', 'Between 0 and 30% a year').own().of({
-    'ABW AFG AND ARE ARG ARM ATG AUS AZE BDI BEN BFA BHR BHS BIH BLR BLZ BOL BRB BRN BTN CAF CHN CIV CMR COD COG COM CPV CYP DEU DJI DMA DZA EGY ERI ETH FRA FSM GAB GEO GHA GIN GMB GNB GRD GUY HTI IDN IND IRN IRQ JAM JOR JPN KEN KGZ KNA LAO LBN LBR LBY LCA LVA MAR MDG MDV MEX MHL MKD MLI MLT MMR MNE MNG MOZ MRT MUS NAM NER NGA OMN PAK PER POL PRI QAT ROU RWA SDN SEN SLB SLE SLV SMR SRB SSD STP SUR SYC TCD TJK TLS TUN TUV TZA UGA UZB VCT VNM ZMB ZWE':
-      'whole',
-  }),
-  check(
-    'second_source',
-    'no_second_source',
-    'researcher-2',
-    '2026-12-29',
-    'Only the IMF series was read',
-  )
-    .own()
-    .of({
-      'ABW AFG AND ARE ARG ARM ATG AUS AZE BDI BEN BFA BHR BHS BIH BLR BLZ BOL BRB BRN BTN CAF CHN CIV CMR COD COG COM CPV CYP DEU DJI DMA DZA EGY ERI ETH FRA FSM GAB GEO GHA GIN GMB GNB GRD GUY HTI IDN IND IRN IRQ JAM JOR JPN KEN KGZ KNA LAO LBN LBR LBY LCA LVA MAR MDG MDV MEX MHL MKD MLI MLT MMR MNE MNG MOZ MRT MUS NAM NER NGA OMN PAK PER POL PRI QAT ROU RWA SDN SEN SLB SLE SLV SMR SRB SSD STP SUR SYC TCD TJK TLS TUN TUV TZA UGA UZB VCT VNM ZMB ZWE':
-        'whole',
-    }),
   check('range', 'agrees', 'developer-2', '2026-12-29', 'Between 0 and 30% a year').of({
     'AGO ALB AUT BEL BGD BGR BRA BWA CAN CHE CHL COL CRI CZE DNK DOM ECU ESP EST FIN FJI GBR GNQ GRC GTM HND HRV HUN IRL ISL ISR ITA KAZ KHM KIR KOR LKA LSO LTU LUX MDA MWI MYS NIC NLD NOR NPL NRU NZL PAN PHL PLW PNG PRT PRY RUS SAU SGP SVK SVN SWE SWZ TGO THA TON TTO TUR UKR URY USA VUT WSM ZAF':
       'whole',
@@ -348,10 +301,57 @@ export const interestPaid: readonly Check[] = [
     ZAF: [0.069011, 2.1, 2025],
   }),
   check(
+    'recalculated',
+    'agrees',
+    'developer-2',
+    '2026-12-29',
+    'Worked out again from the words of the method by someone who did not enter it',
+  ).with(['value', 'off'], {
+    CUB: [0.049097, 0],
+    GUM: [0.00428775, 0],
+    HKG: [0.00428775, 0],
+    KWT: [0.03075, 0],
+    MAC: [0.00428775, 0],
+    NCL: [0.00428775, 0],
+    PSE: [0.035209, 0],
+    PYF: [0.00428775, 0],
+    SOM: [0.0357905, 0],
+    TKM: [0.043057, 0],
+    TWN: [0.00428775, 0],
+    VEN: [0.035081, 0],
+    WLD: [0.030559, 0],
+    YEM: [0.034541, 0],
+  }),
+  check(
+    'second_source',
+    'no_second_source',
+    'researcher-2',
+    '2026-12-30',
+    'A guess from other countries: there is nothing to compare it with',
+  )
+    .own()
+    .of({ 'CUB GUM HKG KWT MAC NCL PSE PYF SOM TKM TWN VEN YEM': 'whole' }),
+  check(
     'second_source',
     'no_second_source',
     'developer-2',
     '2026-12-29',
     "The IMF's net figure can't be used: it is below zero",
   ).of({ 'DNK LUX NOR NRU PLW SGP WSM': 'whole' }),
+  check(
+    'recalculated',
+    'agrees',
+    'reviewer-2',
+    '2026-12-29',
+    'Mean of all countries, weighted by GDP, worked out again: the same number. Difference in percent.',
+  ).with(['value', 'off'], { WLD: [0.030559, 0] }),
+  check(
+    'second_source',
+    'no_second_source',
+    'researcher-2',
+    '2026-12-30',
+    'Nothing to compare it with',
+  )
+    .own()
+    .of({ WLD: 'whole' }),
 ];

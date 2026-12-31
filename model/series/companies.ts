@@ -5,62 +5,6 @@ import * as method from '../methods';
 import * as note from '../notes';
 import * as from from '../sources';
 
-export const debt = measures(
-  'of GDP',
-  from.imfGddCompanies,
-  'IMF Global Debt Database, F3T4_S11_POGDP_PT (non-financial corporations, loans and debt securities, % of GDP)',
-  { error: noneKnown },
-);
-export const profitsOwnedAbroad = measures(
-  'share',
-  from.imfPayments,
-  'IMF BOP, debit: D_F5_D4S (direct investment income on equity, with reinvested earnings) + P_F5_D4S (portfolio equity income), 2021, 2022, {year}, 0.0186 of GDP (World Bank NY.GDP.MKTP.CD); over GDP times one minus the labour share (0.4419 of GDP)',
-  { error: noneKnown, note: note.profitOwnedAbroad, method: method.profitOwnedAbroad },
-);
-export const profitsFromAbroad = measures(
-  'of GDP',
-  from.imfPayments,
-  'IMF BOP, credit (CD_T): D_F5_D4S (direct investment income on equity, with reinvested earnings) + P_F5_D4S (portfolio equity income), 2021, 2022, {year}, over World Bank NY.GDP.MKTP.CD of the same years',
-  { error: noneKnown, method: method.profitReceivedAbroad },
-);
-export const newCapitalTax = models(
-  'ratio',
-  from.oecdEffectiveTax,
-  'DSD_ETR@DF_ETR_BASELINE, {code}, EMTR, FIXED, COMPOSITE, {year}',
-  { error: noneKnown, note: note.newCapitalTax5 },
-);
-export const profitTax = measures(
-  'share',
-  from.oecdProfitTaxLaw,
-  'DSD_TAX_CIT@DF_CIT, {code}, CIT_C, ST, {year}',
-  { error: noneKnown, note: note.profitTaxRate2 },
-);
-export const borrowed = measures(
-  'share',
-  from.oecdCompanySheets,
-  'DSD_NASEC20@DF_T710R_A, {code}, S11, liabilities F3, F4 and F5, {year}',
-  { error: noneKnown, note: note.companyCapitalBorrowed2, method: method.capitalBorrowed },
-);
-export const debtService = measures('share', from.bisDsr, 'WS_DSR; borrowers N; {year}-Q2', {
-  error: noneKnown,
-  note: 'Companies outside finance: interest and principal paid as a share of income, quarter {year}-Q2',
-});
-export const machinesFromAbroad = measures(
-  'share',
-  from.eurostatFigaroIi,
-  'naio_10_fcp_ii4; c_dest=US; ind_ava=J62_63+C26+C28; all ind_use; {year}',
-  {
-    error: noneKnown,
-    note: 'Imported over all use of software and computer services, computers and electronics, and machinery (J62_63 0.10, C26 0.49, C28 0.35)',
-    method: method.machineImportShare,
-  },
-);
-export const ownersAskForRisk = models(
-  'share',
-  from.damodaranCountryRisk,
-  'Damodaran, Country Default Spreads and Risk Premiums, January 5, {year}, column Equity Risk Premium, row {country}',
-  { error: noneKnown, note: note.ownersAskForRisk2, method: method.ownersAskRisk },
-);
 export const loanRate = {
   wbLendingRate: measures(
     'share',
@@ -75,34 +19,66 @@ export const loanRate = {
     { error: noneKnown, note: note.lendingRateCompanies4, method: method.lendingRateMean },
   ),
 };
+export const debt = measures(
+  'of GDP',
+  from.imfGddCompanies,
+  'IMF Global Debt Database, F3T4_S11_POGDP_PT (non-financial corporations, loans and debt securities, % of GDP)',
+  { error: noneKnown },
+);
+export const profitsOwnedAbroad = measures(
+  'share',
+  from.imfPayments,
+  'IMF BOP, debit: D_F5_D4S (direct investment income on equity, with reinvested earnings) + P_F5_D4S (portfolio equity income), 2021, 2022, {year}, 0.0437 of GDP (World Bank NY.GDP.MKTP.CD); over GDP times one minus the labour share (0.5603 of GDP)',
+  { error: noneKnown, note: note.profitOwnedAbroad, method: method.profitOwnedAbroad },
+);
+export const profitsFromAbroad = measures(
+  'of GDP',
+  from.imfPayments,
+  'IMF BOP, credit (CD_T): D_F5_D4S (direct investment income on equity, with reinvested earnings) + P_F5_D4S (portfolio equity income), 2021, 2022, {year}, over World Bank NY.GDP.MKTP.CD of the same years',
+  { error: noneKnown, method: method.profitReceivedAbroad },
+);
+export const profitTax = measures(
+  'share',
+  from.oecdProfitTaxLaw,
+  'DSD_TAX_CIT@DF_CIT, {code}, CIT_C, ST, {year}',
+  { error: noneKnown, note: note.profitTaxRate2 },
+);
+export const newCapitalTax = models(
+  'ratio',
+  from.oecdEffectiveTax,
+  'DSD_ETR@DF_ETR_BASELINE, {code}, EMTR, FIXED, COMPOSITE, {year}',
+  { error: noneKnown, note: note.newCapitalTax5 },
+);
+export const ownersAskForRisk = models(
+  'share',
+  from.damodaranCountryRisk,
+  'Damodaran, Country Default Spreads and Risk Premiums, January 5, {year}, column Equity Risk Premium, row {country}',
+  { error: noneKnown, note: note.ownersAskForRisk2, method: method.ownersAskRisk },
+);
 export const cash = {
-  oecdFinBs: measures(
-    'of GDP',
-    from.oecdFinBs,
-    'OECD DSD_NASEC20@DF_T720R_A, {code}, S11, F2 (currency and deposits), assets, non-consolidated, {year}, over GDP in national currency (World Bank NY.GDP.MKTP.CN)',
-    { error: noneKnown, note: note.companyCash, method: method.companyCash },
-  ),
   eurostatFinAccounts: measures(
     'of GDP',
     from.eurostatFinAccounts,
     'Eurostat nasa_10_f_bs, S11, F2 (currency and deposits), assets, non-consolidated, {year}, over nama_10_gdp B1GQ CP_MNAC',
     { error: noneKnown, note: note.companyCash, method: method.companyCash },
   ),
-};
-export const capital = {
-  oecdFixedAssets: measures(
-    'ratio',
-    from.oecdFixedAssets,
-    'OECD DSD_NAMAIN10@DF_TABLE9A, {code}, S1, total activity, N11N less N111N, current prices, {year}, over GDP in national currency (World Bank NY.GDP.MKTP.CN)',
-    { error: noneKnown, note: note.businessCapitalToGdp, method: method.businessCapital },
-  ),
-  eurostatNfaIndustry: measures(
-    'ratio',
-    from.eurostatNfaIndustry,
-    'Eurostat nama_10_nfa_st, TOTAL, N11N less N111N, CRC_MNAC, {year}, over nama_10_gdp B1GQ CP_MNAC',
-    { error: noneKnown, note: note.businessCapitalToGdp, method: method.businessCapital },
+  oecdFinBs: measures(
+    'of GDP',
+    from.oecdFinBs,
+    'OECD DSD_NASEC20@DF_T720R_A, {code}, S11, F2 (currency and deposits), assets, non-consolidated, {year}, over GDP in national currency (World Bank NY.GDP.MKTP.CN)',
+    { error: noneKnown, note: note.companyCash, method: method.companyCash },
   ),
 };
+export const machinesFromAbroad = measures(
+  'share',
+  from.eurostatFigaroIi,
+  'naio_10_fcp_ii4; c_dest=AL; ind_ava=J62_63+C26+C28; all ind_use; {year}',
+  {
+    error: noneKnown,
+    note: 'Imported over all use of software and computer services, computers and electronics, and machinery (J62_63 0.24, C26 0.96, C28 0.95)',
+    method: method.machineImportShare,
+  },
+);
 export const marketValue = measures(
   'of GDP',
   from.worldBank,
@@ -118,6 +94,30 @@ export const pricePerProfit = measures(
     note: 'Median of the trailing price-to-earnings ratios of 50 listed companies; a median of companies, not the price of the whole market over its profits',
   },
 );
+export const borrowed = measures(
+  'share',
+  from.oecdCompanySheets,
+  'DSD_NASEC20@DF_T710R_A, {code}, S11, liabilities F3, F4 and F5, {year}',
+  { error: noneKnown, note: note.companyCapitalBorrowed2, method: method.capitalBorrowed },
+);
+export const capital = {
+  oecdFixedAssets: measures(
+    'ratio',
+    from.oecdFixedAssets,
+    'OECD DSD_NAMAIN10@DF_TABLE9A, {code}, S1, total activity, N11N less N111N, current prices, {year}, over GDP in national currency (World Bank NY.GDP.MKTP.CN)',
+    { error: noneKnown, note: note.businessCapitalToGdp, method: method.businessCapital },
+  ),
+  eurostatNfaIndustry: measures(
+    'ratio',
+    from.eurostatNfaIndustry,
+    'Eurostat nama_10_nfa_st, TOTAL, N11N less N111N, CRC_MNAC, {year}, over nama_10_gdp B1GQ CP_MNAC',
+    { error: noneKnown, note: note.businessCapitalToGdp, method: method.businessCapital },
+  ),
+};
+export const debtService = measures('share', from.bisDsr, 'WS_DSR; borrowers N; {year}-Q2', {
+  error: noneKnown,
+  note: 'Companies outside finance: interest and principal paid as a share of income, quarter {year}-Q2',
+});
 export const bankLoans = measures(
   'of GDP',
   from.ecbBsiCompanies,
@@ -130,18 +130,18 @@ export const employersLeftAfter5 = measures(
   words(
     'bd_9fh_sz_cl_r2, ',
     {
-      admin_support: 'N,',
-      banking: 'K64_X_K642 + K66,',
-      construction: 'F,',
-      food_service: 'I56,',
-      info_comms: 'J,',
-      legal_account: 'M69,',
       mfg_food: 'C10-C12,',
-      prof_other: 'M70 + M71 + M72 + M73 + M74 + M75,',
-      real_estate: 'L,',
+      construction: 'F,',
+      wholesale: 'G46,',
       retail: 'G45 + G47,',
       transport: 'H49 + H50 + H51,',
-      wholesale: 'G46,',
+      food_service: 'I56,',
+      info_comms: 'J,',
+      banking: 'K64_X_K642 + K66,',
+      real_estate: 'L,',
+      legal_account: 'M69,',
+      prof_other: 'M70 + M71 + M72 + M73 + M74 + M75,',
+      admin_support: 'N,',
     },
     ' BE, opened 2014, counted {year}',
   ),
@@ -157,16 +157,16 @@ export const businessesLeftAfter5 = measures(
   words(
     'bd_9bd_sz_cl_r2, ',
     {
-      admin_support: 'N,',
       construction: 'F,',
-      food_service: 'I56,',
+      wholesale: 'G46,',
+      retail: 'G45 + G47,',
       hotels: 'I55,',
+      food_service: 'I56,',
       info_comms: 'J,',
+      real_estate: 'L,',
       legal_account: 'M69,',
       prof_other: 'M70 + M71 + M72 + M73 + M74 + M75,',
-      real_estate: 'L,',
-      retail: 'G45 + G47,',
-      wholesale: 'G46,',
+      admin_support: 'N,',
     },
     ' IS, opened 2014, counted {year}',
   ),
@@ -182,14 +182,14 @@ export const employersLeftAfter3 = measures(
   words(
     'bd_salge1_size, ',
     {
-      admin_support: 'N,',
       construction: 'F,',
+      wholesale: 'G46,',
+      retail: 'G45 + G47,',
       food_service: 'I56,',
       info_comms: 'J,',
-      prof_other: 'M70 + M71 + M72 + M73 + M74 + M75,',
       real_estate: 'L,',
-      retail: 'G45 + G47,',
-      wholesale: 'G46,',
+      prof_other: 'M70 + M71 + M72 + M73 + M74 + M75,',
+      admin_support: 'N,',
     },
     ' LU, opened 2021, counted {year}',
   ),

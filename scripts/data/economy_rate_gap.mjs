@@ -2,10 +2,11 @@
 // moved since 2001 (BIS, end of month). One effect for all moneys: a value for each would be noise, see the note.
 // RESUME=1 uses the saved download. It is parsed, never executed.
 import { execFileSync } from 'node:child_process';
-import { existsSync, mkdirSync, writeFileSync } from 'node:fs';
+import { mkdirSync } from 'node:fs';
 import { toCsv } from './lib/csv.mjs';
 import { trade } from './lib/moneys.mjs';
 import { curl } from './lib/download.mjs';
+import { existsSync, save, writeFileSync } from './lib/tables.mjs';
 
 const RAW = 'data/raw/rates';
 const ZIP = RAW + '/cbpol_col.zip';
@@ -90,3 +91,4 @@ writeFileSync('data/effects/rate_gap.csv', toCsv(['effect_id', 'cause', 'outcome
 writeFileSync('data/sources/rate_gap.csv', toCsv(['source_id', 'title', 'publisher', 'url', 'accessed', 'licence'], [
   { source_id: 'hahn_kuersteiner_panel', title: 'Hahn and Kuersteiner (2002), Asymptotically Unbiased Inference for a Dynamic Panel Model with Fixed Effects When Both n and T Are Large, Econometrica 70(4)', publisher: 'Econometric Society', url: 'https://www.econ.umd.edu/sites/www.econ.umd.edu/files/pubs/NTpanel.pdf', accessed: '2026-12-30', licence: 'Cited, not copied' },
 ]));
+await save();

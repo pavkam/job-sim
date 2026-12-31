@@ -36,7 +36,7 @@ export const paraguay = countryModel({
     deathsOfWorkingAge: estimatedBy(method.workingAgeDeathsFromAdultMortality),
     suicides: by.population.suicides.of(6.36, 2021),
     beliefs: by.population.beliefs.of(
-      { christian: 0.874, unaffiliated: 0.0025, other: 0.125 },
+      { other: 0.125, christian: 0.874, unaffiliated: 0.0025 },
       2023,
       {
         at: 'The World Factbook, edition of January 2026, south-america/pa, People and Society: Religions',
@@ -109,7 +109,7 @@ export const paraguay = countryModel({
       at: 'ILR_CBCT_NOC_RT_A (FX:1568), 2016',
     }),
     workplaces: by.work.workplaces.iloWorkplaceSize.of(
-      { small: 0.7378, middle: 0.1449, large: 0.1173 },
+      { large: 0.1173, middle: 0.1449, small: 0.7378 },
       2025,
       {
         at: 'EMP_TEMP_SEX_ECO_EST_NB, BX:14043, making, building, mines and power, and market services, 2025',
@@ -127,7 +127,7 @@ export const paraguay = countryModel({
       method.detailPublishedNurses,
       method.detailSplitUs,
     ),
-    pay: estimatedBy(method.healthPayRelation, method.payByOccupationUsSpread),
+    pay: estimatedBy(method.payByOccupationUsSpread, method.healthPayRelation),
     byIsco: by.jobs.byIsco.of(
       {
         '1': 140_863,
@@ -219,7 +219,7 @@ export const paraguay = countryModel({
     fund: by.state.fund.usIcs2025Measured.of(0, 2025),
     assetsAbroad: by.state.assetsAbroad.of(0, 2025),
     stateOwesTo: by.state.stateOwesTo.imfMfs.of(
-      { abroad: 0.8697, central_bank: 0.001276, banks: 0.06722, funds: 0, others: 0.06182 },
+      { abroad: 0.8697, banks: 0.06722, central_bank: 0.001276, funds: 0, others: 0.06182 },
       2025,
       {
         note: {
@@ -233,7 +233,7 @@ export const paraguay = countryModel({
     ),
     invests: estimatedBy(method.fillMedian),
     stateOwesIn: by.state.stateOwesIn.wbPublicDebtCurrency.of(
-      { own: 0.12326, other: 0.87674 },
+      { other: 0.87674, own: 0.12326 },
       2026,
     ),
     budgetRule: by.state.budgetRule.imfFiscalRulesWb.of({ unread: 1 }, 2021, {
@@ -245,24 +245,24 @@ export const paraguay = countryModel({
   taxation: normalTaxation.adjusted({
     brings: by.taxation.brings.oecdTaxes.of(
       {
-        income: 0.00179633,
-        social: 0,
-        profit: 0.0362252,
-        consumption: 0.0832219,
-        property: 4.95122e-7,
-        trade: 0.0131261,
         other: 0.00260609,
+        consumption: 0.0832219,
+        income: 0.00179633,
+        profit: 0.0362252,
+        property: 4.95122e-7,
+        social: 0,
+        trade: 0.0131261,
       },
       2025,
       {
         at: words(
           'OECD Global Revenue Statistics (DF_RSGLOBAL), sector S1311, 2024, 11.45% of GDP; this kind is ',
           {
+            other: '1.9%',
+            consumption: '60.8%',
             income: '1.3%',
             profit: '26.4%',
-            consumption: '60.8%',
             trade: '9.6%',
-            other: '1.9%',
             rest: '0.0%',
           },
           ' of the taxes, applied to tax_revenue',
@@ -322,62 +322,62 @@ export const paraguay = countryModel({
     sentHome: by.abroad.sentHome.of(0.0309651, 2025),
     sentAway: by.abroad.sentAway.of(0.00187777, 2025),
     exportsBilledIn: by.abroad.exportsBilledIn.of(
-      { USD: 0.9803, EUR: 0.002919, own: 0.000003024, other: 0.0168 },
+      { other: 0.0168, EUR: 0.002919, own: 0.000003024, USD: 0.9803 },
       2024,
     ),
     importsBilledIn: by.abroad.importsBilledIn.of(
-      { USD: 0.9409, EUR: 0.03413, own: 0.0008151, other: 0.02417 },
+      { other: 0.02417, EUR: 0.03413, own: 0.0008151, USD: 0.9409 },
       2024,
     ),
     soldAtWorldPrice: by.abroad.soldAtWorldPrice.of(
-      { fuel: 0.0711, metals: 0.0087, food: 0.4238 },
+      { food: 0.4238, fuel: 0.0711, metals: 0.0087 },
       2025,
     ),
     boughtAtWorldPrice: by.abroad.boughtAtWorldPrice.of(
-      { fuel: 0.1137, metals: 0.0135, food: 0.0715 },
+      { food: 0.0715, fuel: 0.1137, metals: 0.0135 },
       2025,
     ),
     countryOwnsAbroad: by.abroad.countryOwnsAbroad.imfIipKinds.of(
       {
         all: 0.4623,
-        direct: 0.108,
-        shares: 0.00007711,
         bonds: 0.01646,
+        derivatives: 0,
+        direct: 0.108,
         loans: 0.1143,
         reserves: 0.2235,
-        derivatives: 0,
+        shares: 0.00007711,
       },
       2025,
     ),
     countryOwesAbroad: by.abroad.countryOwesAbroad.of(
       {
         all: 0.8302,
-        direct: 0.2671,
-        shares: 0.003874,
         bonds: 0.1826,
-        loans: 0.3767,
         derivatives: 0,
+        direct: 0.2671,
+        loans: 0.3767,
+        shares: 0.003874,
       },
       2025,
     ),
     earns: by.abroad.earns.of(
       {
         all: 0.01151,
-        direct: 0,
-        shares: 0.0004302,
         bonds: 0.0007051,
+        direct: 0,
         loans: 0.003932,
         reserves: 0.006446,
+        shares: 0.0004302,
       },
       2025,
     ),
     pays: by.abroad.pays.of(
-      { all: 0.05086, direct: 0.02825, shares: 0, bonds: 0.009708, loans: 0.0129 },
+      { all: 0.05086, bonds: 0.009708, direct: 0.02825, loans: 0.0129, shares: 0 },
       2025,
     ),
     rateOfOtherBanks: estimatedBy(method.policyRateAbroad),
     stateDebtAbroadIn: by.abroad.stateDebtAbroadIn.of(
-      { USD: 0.9909, EUR: 0.000584, other: 0.008545 },
+      { other: 0.008545, EUR: 0.000584, USD: 0.9909 },
       2025,
     ),
     countryOwnsAbroadIn: estimatedBy(method.currencySharesFilled),
@@ -429,14 +429,14 @@ export const paraguay = countryModel({
   links: {
     sellsTo: table.links.sellsTo.PRY,
     ownsCompaniesIn: joined(
-      by.links.ownsCompaniesIn.imfDip.of(
-        { ARG: 227_000_000, BOL: 94_670_000, BRA: 843_000_000, URY: 455_200_000 },
-        2025,
-      ),
-      by.links.ownsCompaniesIn.imfDipCompaniesOther.of({ other: -8725000 }, 2025, {
+      by.links.ownsCompaniesIn.imfDip.of({ other: -8725000 }, 2025, {
         at: 'IMF DIP, reported by partners, INWD_D_NETLA_FALL_ALL, counterpart PRY, sum of 65 small pairs',
         note: 'All pairs come to 1.6 billion dollars, and the total of direct investment abroad in the record by kind to 5.3 billion dollars (2025), a difference of -3.7 billion dollars. Two things make that total larger: it leaves in the loans that companies abroad gave to their owners here, which this table takes off, and some countries value companies there at market prices and here by the books, as the USA does.',
       }),
+      by.links.ownsCompaniesIn.imfDipMeasured.of(
+        { ARG: 227_000_000, BOL: 94_670_000, BRA: 843_000_000, URY: 455_200_000 },
+        2025,
+      ),
     ),
   },
 
@@ -554,7 +554,7 @@ export const paraguay = countryModel({
   farms: {
     capitalPerWorker: estimatedBy(method.farmCapital),
     workers: by.farms.workers.of(
-      { employees: 0.2186, employers: 0.03172, alone: 0.5573, helping: 0.1924 },
+      { alone: 0.5573, employees: 0.2186, employers: 0.03172, helping: 0.1924 },
       2025,
       { at: 'EMP_TEMP_SEX_STE_ECO_NB, BX:14043, ECO_AGGREGATE_AGR, 2025' },
     ),
@@ -626,8 +626,8 @@ export const paraguay = countryModel({
     livesAs: by.households.livesAs.of(
       {
         alone: 0.05941,
-        couple: 0.07633,
         couple_children: 0.4829,
+        couple: 0.07633,
         parent_alone: 0.06145,
         wider: 0.3199,
       },
@@ -637,8 +637,8 @@ export const paraguay = countryModel({
           'GED_TWAP_HHT_NB, BX:14043, ',
           {
             alone: 'HHT_AGGREGATE_O,',
-            couple: 'HHT_AGGREGATE_C,',
             couple_children: 'HHT_AGGREGATE_K,',
+            couple: 'HHT_AGGREGATE_C,',
             parent_alone: 'HHT_AGGREGATE_L,',
             wider: 'HHT_AGGREGATE_E,',
           },
@@ -648,19 +648,19 @@ export const paraguay = countryModel({
     ),
     atWorkByHousehold: by.households.atWorkByHousehold.of(
       {
-        women: {
-          alone: 0.8802,
-          couple: 0.8042,
-          couple_children: 0.6712,
-          parent_alone: 0.8246,
-          wider: 0.7345,
-        },
         men: {
           alone: 0.9282,
-          couple: 0.9607,
           couple_children: 0.9738,
+          couple: 0.9607,
           parent_alone: 0.9538,
           wider: 0.9084,
+        },
+        women: {
+          alone: 0.8802,
+          couple_children: 0.6712,
+          couple: 0.8042,
+          parent_alone: 0.8246,
+          wider: 0.7345,
         },
       },
       2025,
@@ -668,16 +668,16 @@ export const paraguay = countryModel({
         at: words(
           'GED_PEPR_SEX_HHT_CHL_RT, BX:14043, ',
           {
-            'women.alone': 'SEX_F, HHT_AGGREGATE_O,',
             'men.alone': 'SEX_M, HHT_AGGREGATE_O,',
-            'women.couple': 'SEX_F, HHT_AGGREGATE_C,',
-            'men.couple': 'SEX_M, HHT_AGGREGATE_C,',
-            'women.couple_children': 'SEX_F, HHT_AGGREGATE_K,',
             'men.couple_children': 'SEX_M, HHT_AGGREGATE_K,',
-            'women.parent_alone': 'SEX_F, HHT_AGGREGATE_L,',
+            'men.couple': 'SEX_M, HHT_AGGREGATE_C,',
             'men.parent_alone': 'SEX_M, HHT_AGGREGATE_L,',
-            'women.wider': 'SEX_F, HHT_AGGREGATE_E,',
             'men.wider': 'SEX_M, HHT_AGGREGATE_E,',
+            'women.alone': 'SEX_F, HHT_AGGREGATE_O,',
+            'women.couple_children': 'SEX_F, HHT_AGGREGATE_K,',
+            'women.couple': 'SEX_F, HHT_AGGREGATE_C,',
+            'women.parent_alone': 'SEX_F, HHT_AGGREGATE_L,',
+            'women.wider': 'SEX_F, HHT_AGGREGATE_E,',
           },
           ' 2025',
         ),

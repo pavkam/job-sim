@@ -6,9 +6,10 @@
 // each country's share of all exports of these products, from the same tables; what FIGARO only has as the rest of the world is split
 // by the exports in OECD's TiVA, which is also the second source. Usage: node scripts/data/machine_imports.mjs (RESUME=1 reuses
 // data/raw/machine_imports).
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { mkdirSync } from 'node:fs';
 import { quote } from './lib/csv.mjs';
 import { curl } from './lib/download.mjs';
+import { existsSync, readFileSync, save, writeFileSync } from './lib/tables.mjs';
 
 const READ = '2026-12-30';
 const WHO = 'job-shock-research-2';
@@ -184,3 +185,4 @@ if (Math.abs(sum - 1) > 1e-9) {
   throw new Error('The export shares add up to ' + sum);
 }
 console.log(JSON.stringify({ exports: Object.entries(shares).sort((a, b) => b[1] - a[1]).slice(0, 16).map(([k, v]) => k + ' ' + (100 * v).toFixed(1) + (tiva[k] ? ' / ' + ((100 * tiva[k]) / tivaWorld).toFixed(1) : '')), measured: Object.keys(measured).length, filled: facts.length - Object.keys(measured).length, groups: Object.fromEntries(Object.entries(byGroup).map(([k, v]) => [k, [v.length, median(v).toFixed(2)]])), some: ['USA', 'DEU', 'IND', 'CHN', 'MEX', 'IRL'].map((i) => [i, measured[i]?.toFixed(3)]) }));
+await save();

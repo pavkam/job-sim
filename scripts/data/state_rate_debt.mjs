@@ -1,10 +1,11 @@
 // What new debt adds to the interest rate a state pays, apart for states that owe in their own money and those that don't:
 // state_rate_debt_own_money and state_rate_debt_other_money. From studies whose text is checked here.
 // RESUME=1 uses the saved downloads. Downloads are parsed, never executed.
-import { existsSync, mkdirSync, writeFileSync } from 'node:fs';
+import { mkdirSync } from 'node:fs';
 import { toCsv } from './lib/csv.mjs';
 import { pdfText } from './lib/pdf.mjs';
 import { curl } from './lib/download.mjs';
+import { existsSync, save, writeFileSync } from './lib/tables.mjs';
 
 const RAW = 'data/raw/debt_rate';
 const READ = '2026-12-30';
@@ -54,3 +55,4 @@ writeFileSync('data/sources/state_rate_debt.csv', toCsv(['source_id', 'title', '
   S('plante_2025', 'Revisiting the Interest Rate Effects of Federal Debt. M. D. Plante, A. W. Richter and S. Zubairy, working paper (2025)', 'Federal Reserve Bank of Dallas', 'dallas'),
 ]));
 console.log('two effects written');
+await save();

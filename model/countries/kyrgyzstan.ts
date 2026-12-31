@@ -35,7 +35,7 @@ export const kyrgyzstan = countryModel({
     }),
     deathsOfWorkingAge: estimatedBy(method.workingAgeDeathsFromAdultMortality),
     suicides: by.population.suicides.of(6.8, 2021),
-    beliefs: by.population.beliefs.of({ christian: 0.07, muslim: 0.9, other: 0.03 }, 2017, {
+    beliefs: by.population.beliefs.of({ other: 0.03, christian: 0.07, muslim: 0.9 }, 2017, {
       at: 'The World Factbook, edition of January 2026, central-asia/kg, People and Society: Religions',
       note: "The Factbook lists: Muslim 90% (majority Sunni), Christian 7% (Russian Orthodox 3%), other 3% (includes Jewish, Buddhist, Baha'i) (2017 est.). We add up the groups it names into seven.",
     }),
@@ -127,7 +127,7 @@ export const kyrgyzstan = countryModel({
       by.jobs.workers.of({ doctors: 0.004008 }, 2023),
       estimatedBy(method.occupationSplitOwn, method.detailPublishedNurses, method.detailSplitUs),
     ),
-    pay: estimatedBy(method.healthPayRelation, method.payByOccupationUsSpread),
+    pay: estimatedBy(method.payByOccupationUsSpread, method.healthPayRelation),
     byIsco: by.jobs.byIsco.of(
       {
         '1': 67_671,
@@ -220,7 +220,7 @@ export const kyrgyzstan = countryModel({
       at: 'section 6, Sovereign Wealth Funds, KGZ: "The Kyrgyz Republic has no official sovereign wealth fund."',
     }),
     stateOwesTo: by.state.stateOwesTo.imfMfs.of(
-      { abroad: 0.5165, central_bank: 0.02642, banks: 0.1795, funds: 0, others: 0.2777 },
+      { abroad: 0.5165, banks: 0.1795, central_bank: 0.02642, funds: 0, others: 0.2777 },
       2025,
       {
         note: {
@@ -234,13 +234,13 @@ export const kyrgyzstan = countryModel({
     ),
     invests: estimatedBy(method.fillMedian),
     stateOwesIn: by.state.stateOwesIn.wbPublicDebtCurrency.of(
-      { own: 0.47839, other: 0.52161 },
+      { other: 0.52161, own: 0.47839 },
       2026,
       {
         at: 'Quarterly Public Sector Debt, DP.DOD.DECN.CR.CG.CD and DP.DOD.DECF.CR.CG.CD, 2026Q2',
         note: words(
           '',
-          { own: 'Debt', other: 'All foreign money together: the source does not split it. Debt' },
+          { other: 'All foreign money together: the source does not split it. Debt', own: 'Debt' },
           ' of the central government only.',
         ),
       },
@@ -250,26 +250,26 @@ export const kyrgyzstan = countryModel({
   taxation: normalTaxation.adjusted({
     brings: by.taxation.brings.oecdTaxes.of(
       {
-        income: 0.0205662,
-        social: 0,
-        profit: 0.0247579,
-        consumption: 0.145327,
-        property: 0.00231372,
-        trade: 0.0286823,
         other: 0.014668,
+        consumption: 0.145327,
+        income: 0.0205662,
+        profit: 0.0247579,
+        property: 0.00231372,
+        social: 0,
+        trade: 0.0286823,
       },
       2025,
       {
         at: words(
           'OECD Global Revenue Statistics (DF_RSGLOBAL), sector S13, 2024, 21.85% of GDP; this kind is ',
           {
-            income: '8.7%',
-            social: '0.0%',
-            profit: '10.5%',
-            consumption: '61.5%',
-            property: '1.0%',
-            trade: '12.1%',
             other: '6.2%',
+            consumption: '61.5%',
+            income: '8.7%',
+            profit: '10.5%',
+            property: '1.0%',
+            social: '0.0%',
+            trade: '12.1%',
           },
           ' of the taxes, applied to tax_revenue',
         ),
@@ -346,31 +346,31 @@ export const kyrgyzstan = countryModel({
     sentHome: by.abroad.sentHome.of(0.166449, 2025),
     sentAway: by.abroad.sentAway.of(0.0172113, 2025),
     exportsBilledIn: by.abroad.exportsBilledIn.of(
-      { USD: 0.2954, EUR: 0.05565, own: 0, other: 0.649 },
+      { other: 0.649, EUR: 0.05565, own: 0, USD: 0.2954 },
       2023,
       { note: note.exportsBilledIn6 },
     ),
     importsBilledIn: by.abroad.importsBilledIn.of(
-      { USD: 0.6525, EUR: 0.08874, own: 0, other: 0.2588 },
+      { other: 0.2588, EUR: 0.08874, own: 0, USD: 0.6525 },
       2023,
       { note: 'Trade in goods. The Chinese yuan has 7%, inside other.' },
     ),
     soldAtWorldPrice: by.abroad.soldAtWorldPrice.of(
-      { fuel: 0.041, metals: 0.0668, food: 0.0614 },
+      { food: 0.0614, fuel: 0.041, metals: 0.0668 },
       2025,
     ),
     boughtAtWorldPrice: by.abroad.boughtAtWorldPrice.of(
-      { fuel: 0.0816, metals: 0.0057, food: 0.0874 },
+      { food: 0.0874, fuel: 0.0816, metals: 0.0057 },
       2025,
     ),
     countryOwnsAbroad: by.abroad.countryOwnsAbroad.imfIipKinds.of(
       {
         all: 0.6315,
-        direct: 0.01579,
         bonds: 0.006854,
+        derivatives: 0,
+        direct: 0.01579,
         loans: 0.2367,
         reserves: 0.3722,
-        derivatives: 0,
       },
       2025,
       {
@@ -378,51 +378,51 @@ export const kyrgyzstan = countryModel({
           'IMF IIP, KGZ, A_P, ',
           {
             all: 'IIP,',
-            direct: 'D,',
             bonds: 'P_F3_MV,',
+            derivatives: 'F_F7_T,',
+            direct: 'D,',
             loans: 'O,',
             reserves: 'R,',
-            derivatives: 'F_F7_T,',
           },
           ' US dollars, 2025',
         ),
       },
     ),
     countryOwesAbroad: by.abroad.countryOwesAbroad.of(
-      { all: 0.8956, direct: 0.2783, bonds: 0.03108, loans: 0.5862, derivatives: 0 },
+      { all: 0.8956, bonds: 0.03108, derivatives: 0, direct: 0.2783, loans: 0.5862 },
       2025,
       {
         at: words(
           'IMF IIP, KGZ, L_P, ',
-          { all: 'IIP,', direct: 'D,', bonds: 'P_F3_MV,', loans: 'O,', derivatives: 'F_F7_T,' },
+          { all: 'IIP,', bonds: 'P_F3_MV,', derivatives: 'F_F7_T,', direct: 'D,', loans: 'O,' },
           ' US dollars, 2025',
         ),
       },
     ),
     earns: by.abroad.earns.of(
-      { all: 0.005934, direct: 0, shares: 0, bonds: 0, loans: 0.005934 },
+      { all: 0.005934, bonds: 0, direct: 0, loans: 0.005934, shares: 0 },
       2025,
       {
         at: words(
           'IMF BOP, KGZ, CD_T, ',
           {
             all: '_T_F_D4P,',
-            direct: 'D_F_D4P,',
-            shares: 'P_F5_D4S,',
             bonds: 'P_F3_D41,',
+            direct: 'D_F_D4P,',
             loans: 'O_F_D4P,',
+            shares: 'P_F5_D4S,',
           },
           ' US dollars, 2025',
         ),
       },
     ),
     pays: by.abroad.pays.of(
-      { all: 0.009619, direct: 0.002305, shares: 0, bonds: 0, loans: 0.007314 },
+      { all: 0.009619, bonds: 0, direct: 0.002305, loans: 0.007314, shares: 0 },
       2025,
     ),
     rateOfOtherBanks: estimatedBy(method.policyRateAbroad),
     stateDebtAbroadIn: by.abroad.stateDebtAbroadIn.of(
-      { USD: 0.7708, EUR: 0.04796, other: 0.1813 },
+      { other: 0.1813, EUR: 0.04796, USD: 0.7708 },
       2025,
       {
         note: words(
@@ -439,50 +439,50 @@ export const kyrgyzstan = countryModel({
     countryOwesAbroadIn: estimatedBy(method.currencySharesFilled),
     agreements: by.abroad.agreements.wtoRta.of(
       {
+        rta_90: 1995,
         rta_100: 1995,
         rta_102: 1996,
         rta_104: 1998,
         rta_105: 1998,
+        rta_762: 2013,
+        rta_909: 2015,
+        rta_973: 2016,
         rta_1072: 2006,
         rta_1149: 2021,
         rta_1316: 2025,
-        rta_762: 2013,
-        rta_90: 1995,
-        rta_909: 2015,
-        rta_973: 2016,
       },
       2026,
       {
         at: words(
           'Export of all agreements, sheet 1, RTA ID ',
           {
+            rta_90: '90,',
             rta_100: '100,',
             rta_102: '102,',
             rta_104: '104,',
             rta_105: '105,',
+            rta_762: '762,',
+            rta_909: '909,',
+            rta_973: '973,',
             rta_1072: '1072,',
             rta_1149: '1149,',
             rta_1316: '1316,',
-            rta_762: '762,',
-            rta_90: '90,',
-            rta_909: '909,',
-            rta_973: '973,',
           },
           ' columns Current signatories, Type and Entry into Force',
         ),
         note: {
+          rta_90: 'Kyrgyz Republic - Armenia: free trade in goods.',
           rta_100: 'Kyrgyz Republic - Kazakhstan: free trade in goods.',
           rta_102: 'Kyrgyz Republic - Moldova, Republic of: free trade in goods.',
           rta_104: 'Kyrgyz Republic - Ukraine: free trade in goods.',
           rta_105: 'Kyrgyz Republic - Uzbekistan: free trade in goods.',
+          rta_762:
+            'Treaty on a Free Trade Area between members of the Commonwealth of Independent States (CIS): free trade in goods.',
+          rta_909: 'Eurasian Economic Union (EAEU): a customs union.',
+          rta_973: 'EAEU - Viet Nam: free trade in goods.',
           rta_1072: 'Kyrgyz Republic - Azerbaijan: free trade in goods.',
           rta_1149: 'EAEU - Serbia: free trade in goods.',
           rta_1316: 'EAEU - Iran: free trade in goods.',
-          rta_762:
-            'Treaty on a Free Trade Area between members of the Commonwealth of Independent States (CIS): free trade in goods.',
-          rta_90: 'Kyrgyz Republic - Armenia: free trade in goods.',
-          rta_909: 'Eurasian Economic Union (EAEU): a customs union.',
-          rta_973: 'EAEU - Viet Nam: free trade in goods.',
         },
       },
     ),
@@ -491,12 +491,12 @@ export const kyrgyzstan = countryModel({
   links: {
     sellsTo: table.links.sellsTo.KGZ,
     ownsCompaniesIn: joined(
-      by.links.ownsCompaniesIn.imfDip.of({ CHN: 45_730_000 }, 2025, {
+      by.links.ownsCompaniesIn.imfDip.of({ other: 27_270_000 }, 2025, {
+        note: 'All pairs come to 0.1 billion dollars, and the total of direct investment abroad in the record by kind to 0.4 billion dollars (2025), a difference of -0.3 billion dollars. Two things make that total larger: it leaves in the loans that companies abroad gave to their owners here, which this table takes off, and some countries value companies there at market prices and here by the books, as the USA does.',
+      }),
+      by.links.ownsCompaniesIn.imfDipMeasured.of({ CHN: 45_730_000 }, 2025, {
         at: 'IMF DIP, KGZ, reported, OTWD_D_NETAL_FALL_ALL, counterpart CHN, 2025',
         note: '',
-      }),
-      by.links.ownsCompaniesIn.imfDipCompaniesOther.of({ other: 27_270_000 }, 2025, {
-        note: 'All pairs come to 0.1 billion dollars, and the total of direct investment abroad in the record by kind to 0.4 billion dollars (2025), a difference of -0.3 billion dollars. Two things make that total larger: it leaves in the loans that companies abroad gave to their owners here, which this table takes off, and some countries value companies there at market prices and here by the books, as the USA does.',
       }),
     ),
   },
@@ -586,7 +586,7 @@ export const kyrgyzstan = countryModel({
     ),
     workers: estimatedBy(method.sectorSplitOwn),
     soldToHouseholds: estimatedBy(method.fillMedian),
-    soldAbroad: estimatedBy(method.miningExportShare, method.fillMedian),
+    soldAbroad: estimatedBy(method.fillMedian, method.miningExportShare),
     groups: estimatedBy(method.groupBySector, method.groupBySectorCluster),
     buildsFor: estimatedBy(method.constructionShareFill),
     capital: estimatedBy(method.capitalFill),
@@ -619,7 +619,7 @@ export const kyrgyzstan = countryModel({
   farms: {
     capitalPerWorker: estimatedBy(method.farmCapital),
     workers: by.farms.workers.of(
-      { employees: 0.1962, employers: 0.08622, alone: 0.3405, helping: 0.3771 },
+      { alone: 0.3405, employees: 0.1962, employers: 0.08622, helping: 0.3771 },
       2023,
       { at: 'EMP_TEMP_SEX_STE_ECO_NB, BA:496, ECO_AGGREGATE_AGR, 2023' },
     ),

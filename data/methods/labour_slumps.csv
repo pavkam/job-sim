@@ -1,8 +1,0 @@
-method_id,title,explanation,formula,inputs
-m_slump_months,How long a slump lasts in this country,"We follow what the country made each year since 1961. A slump begins when it makes less than in its best year before, and ends when it makes as much again. We divide the years in slumps by the number of slumps. A slump that isn’t over counts with its years so far.
-
-What it is for
-A company with too little to do has to guess how long that will last. We take it that it knows the past of its own country, and nothing about the future.
-
-What it can’t say
-Years are coarse: a slump of three months counts as a year or not at all. Wars and the end of a state count like any other slump.",months = 12 x years below the best year before / number of slumps,

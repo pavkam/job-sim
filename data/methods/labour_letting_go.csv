@@ -1,2 +1,0 @@
-method_id,title,explanation,formula,inputs
-m_highest_of_similar,Where the law allowed no layoff for lack of work,"In a few countries a company was not allowed to let people go because it needs fewer of them, so the survey has no months of notice or severance pay. Letting go must then be dearer than where the law allows it and names a price. We take the highest figure among similar countries. What companies there really pay to part with people we do not know.",highest of similar countries,notice_months|severance_months

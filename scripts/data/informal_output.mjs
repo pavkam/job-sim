@@ -3,9 +3,10 @@
 // and checks the quotes in their text; the effect rows are written to data/effects/informal_output.csv.
 // Usage: node scripts/data/informal_output.mjs. RESUME=1 reuses the downloads in data/raw/informal.
 import { execFileSync } from 'node:child_process';
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { mkdirSync } from 'node:fs';
 import { quote } from './lib/csv.mjs';
 import { curl } from './lib/download.mjs';
+import { existsSync, readFileSync, save, writeFileSync } from './lib/tables.mjs';
 
 const READ = '2026-12-29';
 const UA = 'Mozilla/5.0 (data research)';
@@ -53,3 +54,4 @@ const csv = (h, list) => h + '\n' + list.map((r) => r.map(quote).join(',')).join
 writeFileSync('data/effects/informal_output.csv', csv('effect_id,cause,outcome,form,default,low,high,unit,lag_months,applies_to,source_ids,locator,confidence,note', effects));
 writeFileSync('data/sources/informal_output.csv', csv('source_id,title,publisher,url,accessed,licence', SOURCES.map(([id, t, p, u, l]) => [id, t, p, u, READ, l])));
 console.log(JSON.stringify({ implied }));
+await save();

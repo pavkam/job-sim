@@ -2,10 +2,11 @@
 // how fast the rest gets a new one. See docs/research/running_loans.md.
 // Run: node scripts/data/running_loans_usa.mjs. Writes data/{facts,checks,sources,methods}/economy_running_loans_usa.csv.
 import { spawn } from 'node:child_process';
-import { mkdirSync, readFileSync } from 'node:fs';
+import { mkdirSync } from 'node:fs';
 import { createInterface } from 'node:readline';
-import { parseLine, writeTable } from './lib/csv.mjs';
+import { parseLine } from './lib/csv.mjs';
 import { curl } from './lib/download.mjs';
+import { readFileSync, save, writeTable } from './lib/tables.mjs';
 
 const RAW = 'data/raw/running_loans';
 const OUT = 'economy_running_loans_usa.csv';
@@ -102,3 +103,4 @@ Cards: the Federal Reserve writes that 93 percent of card offers by mail in 2025
 What gets a new rate in a year: the home loans signed in four quarters at a rate that stays, over all that is owed at such rates. Some of them only make what is owed larger. We take off by how much such loans grew in that year, so that what is left are old loans that got a new rate.`, formula: 'part that moves = (home loans x part that moves + cards x 0.93) / all; set anew = new fixed loans of a year / fixed loans owed - growth / (1 + growth)', inputs: 'home_loans_owed_moving_rate|home_loans_set_anew|household_loans_moving_rate' },
 ]);
 console.log({ lastOwed, homes, cards, others, old, young, newFixed, middle, anew, year }, facts.map((f) => f.iso3 + ' ' + f.indicator + ' ' + f.value).join('\n'));
+await save();

@@ -11,7 +11,7 @@ import type { ByCountry } from '../../kit/estimate';
 const listIlostatEarnings = guesses(
   'ratio',
   from.ilostatEarnings,
-  'EAR_EMTA_SEX_OCU_CUR_NB_A; ISCO-08 major groups; CUR_TYPE_LCU; survey BA:453, {year}',
+  'EAR_EMTA_SEX_OCU_CUR_NB_A; ISCO-08 major groups; CUR_TYPE_LCU; survey BA:15715, {year}',
   { error: noneKnown, note: note.payByGroup2, method: method.payByGroup },
 );
 const listIlostatEarningsPayByGroupCluster = guesses(
@@ -22,14 +22,9 @@ const listIlostatEarningsPayByGroupCluster = guesses(
 );
 
 export const payOfGroups = {
-  USA: listIlostatEarnings.of(
-    row(GROUPS)([0.560274, 0.815766, 0.697276, 0.578823, 1.097185, 0.705136, 1.20495, 1.625333]),
-    2025,
-  ),
   AFG: listIlostatEarnings.of(
     row(GROUPS)([1.00224, 0.818383, 0.914407, 1.032654, 1.173351, 1.5167, 1.188627, 1.728744]),
     2020,
-    { at: 'EAR_EMTA_SEX_OCU_CUR_NB_A; ISCO-08 major groups; CUR_TYPE_LCU; survey BA:15715, 2020' },
   ),
   AGO: listIlostatEarnings.of(
     row(GROUPS)([0.640634, 1.095015, 1.07908, 0.962381, 1.968603, 1.586232, 2.87453, 2.699189]),
@@ -844,6 +839,11 @@ export const payOfGroups = {
     row(GROUPS)([0.77394, 0.979451, 0.844341, 0.636796, 1.155845, 1.012759, 1.416798, 2.74067]),
     2024,
     { at: 'EAR_EMTA_SEX_OCU_CUR_NB_A; ISCO-08 major groups; CUR_TYPE_LCU; survey BA:16753, 2024' },
+  ),
+  USA: listIlostatEarnings.of(
+    row(GROUPS)([0.560274, 0.815766, 0.697276, 0.578823, 1.097185, 0.705136, 1.20495, 1.625333]),
+    2025,
+    { at: 'EAR_EMTA_SEX_OCU_CUR_NB_A; ISCO-08 major groups; CUR_TYPE_LCU; survey BA:453, 2025' },
   ),
   UZB: listIlostatEarnings.of(
     row(GROUPS)([0.726995, 1.143854, 1.00254, 0.65118, 1.303361, 1.168075, 1.298675, 2.245912]),

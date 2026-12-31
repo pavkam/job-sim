@@ -5,9 +5,10 @@
 // then by the average market rate of 2025 into dollars. Where prices or the rate are missing: by the ratio of GDP in
 // dollars to GDP in international dollars of 2021 (estimated), also where a currency reform makes the series disagree.
 // Writes data/facts, checks, methods, sources/labour_poverty_line.csv. RESUME=1 uses the saved downloads, which are parsed, never executed.
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
-import { parseLine, readTable, toCsv } from './lib/csv.mjs';
+import { mkdirSync } from 'node:fs';
+import { parseLine, toCsv } from './lib/csv.mjs';
 import { curl } from './lib/download.mjs';
+import { existsSync, readFileSync, readTable, save, writeFileSync } from './lib/tables.mjs';
 
 const RAW = 'data/raw/pay';
 const READ = '2026-12-30';
@@ -205,3 +206,4 @@ for (const c of checks) {
   by[k] = (by[k] ?? 0) + 1;
 }
 console.log(JSON.stringify(count), JSON.stringify(by, null, 1));
+await save();

@@ -34,6 +34,13 @@ export const severanceAfterYears: readonly Check[] = [
     .own()
     .of({ SGP: 'whole' }),
   check(
+    'source_reread',
+    'agrees',
+    'researcher-3',
+    '2026-12-29',
+    'Re-read: "Employees who have served the company for at least 2 years are eligible for retrenchment benefit."',
+  ).of({ SGP: 'whole' }),
+  check(
     'second_source',
     'no_second_source',
     'researcher-2',
@@ -42,11 +49,4 @@ export const severanceAfterYears: readonly Check[] = [
   )
     .own()
     .of({ THA: 'whole' }),
-  check(
-    'source_reread',
-    'agrees',
-    'researcher-3',
-    '2026-12-29',
-    'Re-read: "Employees who have served the company for at least 2 years are eligible for retrenchment benefit."',
-  ).of({ SGP: 'whole' }),
 ];

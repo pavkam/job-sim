@@ -12,11 +12,11 @@ export const runningRents: readonly Check[] = [
     '2026-12-30',
     'No second source was found.',
   ).of({
-    DEU: every(4),
-    'BEL BRA CHL COL CRI DNK ISL IRL MEX NLD NOR PRT ESP TUR FRA ITA': 'prices',
-    SWE: 'local_level',
     'AUS CAN CZE NZL POL': 'landlord',
+    'BEL BRA CHL COL CRI DNK ESP FRA IRL ISL ITA MEX NLD NOR PRT TUR': 'prices',
     CHE: 'costs',
-    'USA GRC ISR MLT FIN GBR': 'contract_end',
+    DEU: every(4),
+    'FIN GBR GRC ISR MLT USA': 'contract_end',
+    SWE: 'local_level',
   }),
 ];

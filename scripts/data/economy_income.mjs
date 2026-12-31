@@ -5,9 +5,10 @@
 // The USA is given only B2A3G, own business and rent in one sum: it stands under capital, and self_employment stays empty. A 0 would say that nobody works for themselves.
 // Tax: D5, current taxes on income and wealth paid. Newest year in which a country has all of these.
 // Run: node scripts/data/economy_income.mjs. Writes data/facts/economy_income.csv and data/checks/economy_income.csv.
-import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
+import { mkdirSync } from 'node:fs';
 import { incomeShares, splitFifth } from './lib/split.mjs';
 import { curl } from './lib/download.mjs';
+import { existsSync, readFileSync, save, writeFileSync } from './lib/tables.mjs';
 
 const SHARES = incomeShares();
 
@@ -88,3 +89,4 @@ for (const k of [...g.keys()].sort().reverse()) {
 writeFileSync('data/facts/economy_income.csv', 'iso3,indicator,category,value,unit,year,source_id,locator,quality,method_id,note\n' + facts.join('\n') + '\n');
 writeFileSync('data/checks/economy_income.csv', 'iso3,indicator,category,check,second_source_id,second_value,difference_pct,result,checked_by,checked_on,note\n' + checks.join('\n') + '\n');
 console.log('income countries', seenInc.size, 'tax countries', seenTax.size);
+await save();

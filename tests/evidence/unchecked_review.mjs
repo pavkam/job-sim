@@ -1,8 +1,8 @@
 // Facts that no researcher check covers yet: ILO modelled rows are reread against the ILOSTAT download; estimated rows get a range check and an honest no_second_source row.
 // Usage: node tests/evidence/unchecked_review.mjs ILO_DIR   (ILO_DIR holds EAP_2EAP_SEX_AGE_NB_A.csv and EMP_2EMP_SEX_AGE_NB_A.csv)
 // Writes data/checks/review_unchecked.csv. Run it after the researchers' own checks have landed: it only covers what is still without a check.
-import { readdirSync, readFileSync } from 'node:fs';
-import { readCsv, writeCsv, parseCsv } from './lib.mjs';
+import { readdirSync, readFileSync } from '../../scripts/data/lib/tables.mjs';
+import { readCsv, save, writeCsv, parseCsv } from './lib.mjs';
 const dir = process.argv[2];
 const today = new Date().toISOString().slice(0, 10);
 const own = 'review_unchecked.csv';
@@ -162,3 +162,4 @@ console.warn(
     )
     .join('\n'),
 );
+await save();

@@ -31,7 +31,7 @@ export const belgium = countryModel({
     deathsOfWorkingAge: estimatedBy(method.workingAgeDeathsFromAdultMortality),
     suicides: by.population.suicides.of(18.36, 2021),
     beliefs: by.population.beliefs.of(
-      { christian: 0.594, muslim: 0.068, unaffiliated: 0.293, other: 0.045 },
+      { other: 0.045, christian: 0.594, muslim: 0.068, unaffiliated: 0.293 },
       2018,
       {
         at: 'The World Factbook, edition of January 2026, europe/be, People and Society: Religions',
@@ -105,7 +105,7 @@ export const belgium = countryModel({
     lowestPay: by.work.lowestPay.oecdMinimumWage.of(0.475, 2025),
     agreementsCover: by.work.agreementsCover.oecdAgreements.of(1, 2025),
     workplaces: by.work.workplaces.eurostatCompanySize.of(
-      { small: 0.32, middle: 0.1423, large: 0.5377 },
+      { large: 0.5377, middle: 0.1423, small: 0.32 },
       2024,
       { at: 'sbs_sc_ovw, EMP_NR, B-S_X_O_S94, BE, 2024' },
     ),
@@ -247,7 +247,7 @@ export const belgium = countryModel({
       note: 'End of 2025. loans and deposits 32.7, bonds 4.9, shares 14.3 billion dollars. A fund that the country counts outside the state is not in it, nor are the reserves of the central bank.',
     }),
     stateOwesTo: by.state.stateOwesTo.eurostatGov10ddGgd.of(
-      { abroad: 0.6336, central_bank: 0.1496, banks: 0.1151, funds: 0.07155, others: 0.03024 },
+      { abroad: 0.6336, banks: 0.1151, central_bank: 0.1496, funds: 0.07155, others: 0.03024 },
       2025,
       {
         at: 'gov_10dd_ggd, GD, S13, TOTAL, MIO_NAC, BE, 2025, sector2 S2, S121, S122_S123, S124-S129 over S1_S2',
@@ -259,39 +259,39 @@ export const belgium = countryModel({
     }),
     budgetRule: by.state.budgetRule.euProtocol12.of({ number: 1 }, 2026),
     ruleLimits: joined(
-      by.state.ruleLimits.euProtocol12.of({ union: { debt: 0.6, deficit: 0.03 } }, 2026),
       by.state.ruleLimits.eu20241263.of(
-        { union: { debt_fall: 0.005, debt_fall_high: 0.01 } },
+        { union: { debt_fall_high: 0.01, debt_fall: 0.005 } },
         2026,
       ),
+      by.state.ruleLimits.euProtocol12.of({ union: { debt: 0.6, deficit: 0.03 } }, 2026),
       by.state.ruleLimits.eu20241264.of({ union: { deficit_cut: 0.005 } }, 2026),
     ),
-    ruleYears: by.state.ruleYears.of({ union: { plan: 4, plan_longest: 7 } }, 2026),
+    ruleYears: by.state.ruleYears.of({ union: { plan_longest: 7, plan: 4 } }, 2026),
   },
 
   taxation: normalTaxation.adjusted({
     brings: by.taxation.brings.oecdTaxes.of(
       {
-        income: 0.116703,
-        social: 0.1276,
-        profit: 0.0427929,
-        consumption: 0.0922484,
-        property: 0.0310332,
-        trade: 0.0028456,
         other: 0.000206627,
+        consumption: 0.0922484,
+        income: 0.116703,
+        profit: 0.0427929,
+        property: 0.0310332,
+        social: 0.1276,
+        trade: 0.0028456,
       },
       2025,
       {
         at: words(
           'OECD Global Revenue Statistics (DF_RSGLOBAL), sector S13, 2024, 42.12% of GDP; this kind is ',
           {
-            income: '28.2%',
-            social: '30.9%',
-            profit: '10.4%',
-            consumption: '22.3%',
-            property: '7.5%',
-            trade: '0.7%',
             other: '0.0%',
+            consumption: '22.3%',
+            income: '28.2%',
+            profit: '10.4%',
+            property: '7.5%',
+            social: '30.9%',
+            trade: '0.7%',
           },
           ' of the taxes, applied to tax_revenue',
         ),
@@ -378,32 +378,32 @@ export const belgium = countryModel({
     sentHome: by.abroad.sentHome.of(0.0228644, 2025),
     sentAway: by.abroad.sentAway.of(0.0141313, 2025),
     exportsBilledIn: by.abroad.exportsBilledIn.of(
-      { USD: 0.2641, EUR: 0.5606, other: 0.1753 },
+      { other: 0.1753, EUR: 0.5606, USD: 0.2641 },
       2023,
       { note: note.exportsBilledIn3 },
     ),
     importsBilledIn: by.abroad.importsBilledIn.of(
-      { USD: 0.2831, EUR: 0.7115, other: 0.005412 },
+      { other: 0.005412, EUR: 0.7115, USD: 0.2831 },
       2023,
       { note: note.importsBilledIn3 },
     ),
     soldAtWorldPrice: by.abroad.soldAtWorldPrice.of(
-      { fuel: 0.1166, metals: 0.0389, food: 0.1307 },
+      { food: 0.1307, fuel: 0.1166, metals: 0.0389 },
       2025,
     ),
     boughtAtWorldPrice: by.abroad.boughtAtWorldPrice.of(
-      { fuel: 0.1566, metals: 0.046, food: 0.1154 },
+      { food: 0.1154, fuel: 0.1566, metals: 0.046 },
       2025,
     ),
     countryOwnsAbroad: by.abroad.countryOwnsAbroad.imfIipKinds.of(
       {
         all: 4.329,
-        direct: 1.437,
-        shares: 1.028,
         bonds: 0.6756,
+        derivatives: 0.01233,
+        direct: 1.437,
         loans: 1.1,
         reserves: 0.07721,
-        derivatives: 0.01233,
+        shares: 1.028,
       },
       2025,
       {
@@ -416,11 +416,11 @@ export const belgium = countryModel({
     countryOwesAbroad: by.abroad.countryOwesAbroad.of(
       {
         all: 3.772,
-        direct: 1.275,
-        shares: 0.3794,
         bonds: 0.9374,
-        loans: 1.168,
         derivatives: 0.0117,
+        direct: 1.275,
+        loans: 1.168,
+        shares: 0.3794,
       },
       2025,
       {
@@ -433,11 +433,11 @@ export const belgium = countryModel({
     earns: by.abroad.earns.of(
       {
         all: 0.137,
-        direct: 0.08179,
-        shares: 0.01397,
         bonds: 0.01548,
+        direct: 0.08179,
         loans: 0.02467,
         reserves: 0.001085,
+        shares: 0.01397,
       },
       2025,
       {
@@ -448,7 +448,7 @@ export const belgium = countryModel({
       },
     ),
     pays: by.abroad.pays.of(
-      { all: 0.1348, direct: 0.08476, shares: 0.008375, bonds: 0.02247, loans: 0.01923 },
+      { all: 0.1348, bonds: 0.02247, direct: 0.08476, loans: 0.01923, shares: 0.008375 },
       2025,
       {
         note: {
@@ -621,18 +621,18 @@ export const belgium = countryModel({
     employersLeftAfter3: table.companies.employersLeftAfter3.BEL,
     employersLeftAfter5: by.companies.employersLeftAfter5.of(
       {
-        admin_support: 0.5573,
-        banking: 0.6149,
-        construction: 0.5182,
-        food_service: 0.4038,
-        info_comms: 0.5462,
-        legal_account: 0.7352,
         mfg_food: 0.6789,
-        prof_other: 0.5978,
-        real_estate: 0.6121,
+        construction: 0.5182,
+        wholesale: 0.5058,
         retail: 0.5091,
         transport: 0.5094,
-        wholesale: 0.5058,
+        food_service: 0.4038,
+        info_comms: 0.5462,
+        banking: 0.6149,
+        real_estate: 0.6121,
+        legal_account: 0.7352,
+        prof_other: 0.5978,
+        admin_support: 0.5573,
       },
       2019,
       {
@@ -648,7 +648,7 @@ export const belgium = countryModel({
   farms: {
     capitalPerWorker: estimatedBy(method.farmCapital),
     workers: by.farms.workers.of(
-      { employees: 0.2901, employers: 0.09877, alone: 0.4897, helping: 0.1215 },
+      { alone: 0.4897, employees: 0.2901, employers: 0.09877, helping: 0.1215 },
       2025,
       { at: 'EMP_TEMP_SEX_STE_ECO_NB, BA:2257, ECO_AGGREGATE_AGR, 2025' },
     ),
@@ -751,11 +751,11 @@ export const belgium = countryModel({
     debtService: by.households.debtService.of(0.07, 2026),
     holds: by.households.holds.of(
       {
-        equity_listed: 0.11736,
-        business_unlisted: 0.11063,
-        housing: 0.5458,
-        deposits: 0.13503,
         bonds: 0.014108,
+        business_unlisted: 0.11063,
+        deposits: 0.13503,
+        equity_listed: 0.11736,
+        housing: 0.5458,
         pensions: 0.077066,
       },
       2025,
@@ -779,8 +779,8 @@ export const belgium = countryModel({
     livesAs: by.households.livesAs.of(
       {
         alone: 0.1737,
-        couple: 0.1549,
         couple_children: 0.5412,
+        couple: 0.1549,
         parent_alone: 0.07872,
         wider: 0.05145,
       },
@@ -790,8 +790,8 @@ export const belgium = countryModel({
           'GED_TWAP_HHT_NB, BA:2257, ',
           {
             alone: 'HHT_AGGREGATE_O,',
-            couple: 'HHT_AGGREGATE_C,',
             couple_children: 'HHT_AGGREGATE_K,',
+            couple: 'HHT_AGGREGATE_C,',
             parent_alone: 'HHT_AGGREGATE_L,',
             wider: 'HHT_AGGREGATE_E,',
           },
@@ -801,19 +801,19 @@ export const belgium = countryModel({
     ),
     atWorkByHousehold: by.households.atWorkByHousehold.of(
       {
-        women: {
-          alone: 0.7641,
-          couple: 0.8408,
-          couple_children: 0.794,
-          parent_alone: 0.686,
-          wider: 0.627,
-        },
         men: {
           alone: 0.7684,
-          couple: 0.9117,
           couple_children: 0.9194,
+          couple: 0.9117,
           parent_alone: 0.8313,
           wider: 0.8209,
+        },
+        women: {
+          alone: 0.7641,
+          couple_children: 0.794,
+          couple: 0.8408,
+          parent_alone: 0.686,
+          wider: 0.627,
         },
       },
       2024,
@@ -821,16 +821,16 @@ export const belgium = countryModel({
         at: words(
           'GED_PEPR_SEX_HHT_CHL_RT, BA:2257, ',
           {
-            'women.alone': 'SEX_F, HHT_AGGREGATE_O,',
             'men.alone': 'SEX_M, HHT_AGGREGATE_O,',
-            'women.couple': 'SEX_F, HHT_AGGREGATE_C,',
-            'men.couple': 'SEX_M, HHT_AGGREGATE_C,',
-            'women.couple_children': 'SEX_F, HHT_AGGREGATE_K,',
             'men.couple_children': 'SEX_M, HHT_AGGREGATE_K,',
-            'women.parent_alone': 'SEX_F, HHT_AGGREGATE_L,',
+            'men.couple': 'SEX_M, HHT_AGGREGATE_C,',
             'men.parent_alone': 'SEX_M, HHT_AGGREGATE_L,',
-            'women.wider': 'SEX_F, HHT_AGGREGATE_E,',
             'men.wider': 'SEX_M, HHT_AGGREGATE_E,',
+            'women.alone': 'SEX_F, HHT_AGGREGATE_O,',
+            'women.couple_children': 'SEX_F, HHT_AGGREGATE_K,',
+            'women.couple': 'SEX_F, HHT_AGGREGATE_C,',
+            'women.parent_alone': 'SEX_F, HHT_AGGREGATE_L,',
+            'women.wider': 'SEX_F, HHT_AGGREGATE_E,',
           },
           ' 2024',
         ),
@@ -844,11 +844,11 @@ export const belgium = countryModel({
   homes: {
     tenure: by.homes.tenure.oecdHm13.of(
       {
-        own_outright: 0.3206,
+        other: 0.01864,
         own_mortgage: 0.3376,
+        own_outright: 0.3206,
         rent_market: 0.2379,
         rent_reduced: 0.08529,
-        other: 0.01864,
       },
       2024,
     ),

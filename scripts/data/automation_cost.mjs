@@ -3,9 +3,10 @@
 // of the work they take over. Quotes are checked in the sources' own text.
 // Usage: node scripts/data/automation_cost.mjs (RESUME=1 reuses data/raw/automation).
 import { execFileSync } from 'node:child_process';
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { mkdirSync } from 'node:fs';
 import { quote } from './lib/csv.mjs';
 import { curl } from './lib/download.mjs';
+import { existsSync, readFileSync, save, writeFileSync } from './lib/tables.mjs';
 
 const READ = '2026-12-30';
 const UA = 'Mozilla/5.0 (data research)';
@@ -55,3 +56,4 @@ const csv = (h, list) => h + '\n' + list.map((r) => r.map(quote).join(',')).join
 writeFileSync('data/effects/automation_cost.csv', csv('effect_id,cause,outcome,form,default,low,high,unit,lag_months,applies_to,source_ids,locator,confidence,note', effects));
 writeFileSync('data/sources/automation_cost.csv', csv('source_id,title,publisher,url,accessed,licence', SOURCES.map(([id, t, p, u, l]) => [id, t, p, u, READ, l])));
 console.log(JSON.stringify(effects.map((e) => [e[0], e[4], e[5], e[6]])));
+await save();

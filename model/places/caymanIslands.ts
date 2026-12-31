@@ -26,7 +26,7 @@ export const caymanIslands = placeOnMap({
     }),
     deathsOfWorkingAge: estimatedBy(method.workingAgeDeathsFromAdultMortality),
     beliefs: by.population.beliefs.of(
-      { christian: 0.753, unaffiliated: 0.167, hindu: 0.017, other: 0.062 },
+      { other: 0.062, christian: 0.753, hindu: 0.017, unaffiliated: 0.167 },
       2021,
       {
         at: 'The World Factbook, edition of January 2026, central-america-n-caribbean/cj, People and Society: Religions',

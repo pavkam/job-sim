@@ -1,8 +1,8 @@
 # Whose data this is
 
-The [MIT licence](../LICENSE) of this repository covers our code and our own texts. **It doesn't cover the numbers in `data/`.** They belong to their publishers and stay under their terms. Every record names its source in `source_id`, and `data/sources/` has the title, publisher, address, day of reading and licence of each one. The app shows the same behind every (i).
+The [MIT licence](../LICENSE) of this repository covers our code and our own texts. **It doesn't cover the numbers in `model/` and `data/`.** They belong to their publishers and stay under their terms. Every number names its source, and `model/sources.ts` has the title, publisher, address, day of reading and licence of each one. The app shows the same behind every (i).
 
-**One table stays under a licence of its own.** `data/facts/economy_invoicing.csv`, which money trade is billed in, is from the Global Currencies Database and is under [CC BY-NC-SA 4.0](https://globalcurrenciesdatabase.com/terms-of-licence/), not under the MIT licence: name the authors, no commercial use, and pass on what you make of it under the same licence.
+**One set of numbers stays under a licence of its own.** Which money trade is billed in (`exportsBilledIn` and `importsBilledIn` in `model/`, with the source `invoicing2025`) is from the Global Currencies Database and is under [CC BY-NC-SA 4.0](https://globalcurrenciesdatabase.com/terms-of-licence/), not under the MIT licence: name the authors, no commercial use, and pass on what you make of it under the same licence.
 
 Rows with the quality `estimated` are our own work, made from the records that their method names. Use them as you like, and say that they are estimates.
 
@@ -19,7 +19,7 @@ Looked up on 2026-12-29 and 2026-12-30. This is a guide, not legal advice. If yo
 | UN Comtrade, through WITS | The [terms of WITS](https://wits.worldbank.org/WITS/wits/registration/PrintTermsAndCondition.htm) say Comtrade data are for internal use only and may not be passed on without written permission, and [Comtrade's licence](https://comtradeplus.un.org/LicenseAgreement) says the same. Comtrade is said to let free apps use small amounts; we take the stricter reading | We took out the 152 second values that came from it. Nothing of it is here |
 | Singapore Department of Statistics, SingStat (jobs by kind of business) | Its terms of use put its data sets under the [Singapore Open Data Licence](https://data.gov.sg/open-data-licence) 1.0: any use, with the source named | |
 | Ministry of Manpower, Singapore (one count: foreign domestic workers) | Its terms of use: no reuse for commercial purposes without its written permission | **Not for commercial use** |
-| Global Currencies Database (which money trade is billed in: `data/facts/economy_invoicing.csv`) | [CC BY-NC-SA 4.0](https://globalcurrenciesdatabase.com/terms-of-licence/): name the authors, pass on under the same licence | **Not for commercial use** |
+| Global Currencies Database (which money trade is billed in: `exportsBilledIn` and `importsBilledIn` in `model/`) | [CC BY-NC-SA 4.0](https://globalcurrenciesdatabase.com/terms-of-licence/): name the authors, pass on under the same licence | **Not for commercial use** |
 | Norges Bank Investment Management, Bank of Botswana (size of the state's funds) | Their sites allow copies for non-commercial use, with the source named | **Not for commercial use.** We quote single figures |
 | State Oil Fund of Azerbaijan, National Bank of Kazakhstan, budget office of Chile, Public Investment Fund of Saudi Arabia (size of the state's funds) | Copyright stays with them, or no terms were found | We quote single figures |
 | Government of Alberta (size of its fund) | Its site allows copies for non-commercial use, with the source named | **Not for commercial use.** We quote one figure |

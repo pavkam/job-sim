@@ -33,7 +33,7 @@ export const belize = countryModel({
     deathsOfWorkingAge: estimatedBy(method.workingAgeDeathsFromAdultMortality),
     suicides: by.population.suicides.of(4.18, 2021),
     beliefs: by.population.beliefs.of(
-      { christian: 0.733, unaffiliated: 0.155, other: 0.111 },
+      { other: 0.111, christian: 0.733, unaffiliated: 0.155 },
       2010,
       {
         at: 'The World Factbook, edition of January 2026, central-america-n-caribbean/bh, People and Society: Religions',
@@ -42,18 +42,18 @@ export const belize = countryModel({
     ),
     cameFrom: by.population.cameFrom.of(
       {
-        GTM: 0.4314,
-        SLV: 0.1614,
-        HND: 0.1577,
-        USA: 0.0749,
-        MEX: 0.0644,
-        CHN: 0.0374,
         CAN: 0.0147,
+        CHN: 0.0374,
+        DEU: 0.0012,
+        GBR: 0.0075,
+        GTM: 0.4314,
+        HKG: 0.0013,
+        HND: 0.1577,
         IND: 0.0108,
         JAM: 0.009,
-        GBR: 0.0075,
-        HKG: 0.0013,
-        DEU: 0.0012,
+        MEX: 0.0644,
+        SLV: 0.1614,
+        USA: 0.0749,
       },
       2024,
     ),
@@ -131,7 +131,7 @@ export const belize = countryModel({
         method.detailSplitUs,
       ),
     ),
-    pay: estimatedBy(method.healthPayRelation, method.payByOccupationUsSpread),
+    pay: estimatedBy(method.payByOccupationUsSpread, method.healthPayRelation),
     byIsco: by.jobs.byIsco.of(
       {
         '1': 7224,
@@ -214,7 +214,7 @@ export const belize = countryModel({
     trusted: estimatedBy(method.gapMedianPeers),
     fund: by.state.fund.usIcs2025Measured.of(0, 2025),
     stateOwesTo: by.state.stateOwesTo.imfMfs.of(
-      { abroad: 0.6034, central_bank: 0.1797, banks: 0.1333, funds: 0, others: 0.08361 },
+      { abroad: 0.6034, banks: 0.1333, central_bank: 0.1797, funds: 0, others: 0.08361 },
       2025,
       {
         at: 'IMF MFS_CBS, MFS_ODC, MFS_OFC, BLZ, 2025, claims on central (S1311MIXED) and on state and local government (S13M1), over WEO GGXWDG_NGDP x NGDP. Abroad: World Bank external debt statistics DT.DOD.DECT.CD.GG.AR.US over WEO debt, end of 2025',
@@ -234,26 +234,26 @@ export const belize = countryModel({
   taxation: normalTaxation.adjusted({
     brings: by.taxation.brings.oecdTaxes.of(
       {
-        income: 0.0213185,
-        social: 0,
-        profit: 0.0353993,
-        consumption: 0.124951,
-        property: 0.0111236,
-        trade: 0.031653,
         other: 0.00226916,
+        consumption: 0.124951,
+        income: 0.0213185,
+        profit: 0.0353993,
+        property: 0.0111236,
+        social: 0,
+        trade: 0.031653,
       },
       2025,
       {
         at: words(
           'OECD Global Revenue Statistics (DF_RSGLOBAL), sector S1311, 2024, 21.77% of GDP; this kind is ',
           {
-            income: '9.4%',
-            social: '0.0%',
-            profit: '15.6%',
-            consumption: '55.1%',
-            property: '4.9%',
-            trade: '14.0%',
             other: '1.0%',
+            consumption: '55.1%',
+            income: '9.4%',
+            profit: '15.6%',
+            property: '4.9%',
+            social: '0.0%',
+            trade: '14.0%',
           },
           ' of the taxes, applied to tax_revenue',
         ),
@@ -315,44 +315,44 @@ export const belize = countryModel({
     sentHome: by.abroad.sentHome.of(0.037137, 2025),
     sentAway: by.abroad.sentAway.of(0.0137611, 2025),
     exportsBilledIn: by.abroad.exportsBilledIn.of(
-      { USD: 0.9954, EUR: 0.0001179, own: 0, other: 0.004457 },
+      { other: 0.004457, EUR: 0.0001179, own: 0, USD: 0.9954 },
       2023,
     ),
     importsBilledIn: by.abroad.importsBilledIn.of(
-      { USD: 0.9935, EUR: 0.005241, own: 0, other: 0.001279 },
+      { other: 0.001279, EUR: 0.005241, own: 0, USD: 0.9935 },
       2023,
     ),
     soldAtWorldPrice: by.abroad.soldAtWorldPrice.of(
-      { fuel: 0.0004, metals: 0.0017, food: 0.2775 },
+      { food: 0.2775, fuel: 0.0004, metals: 0.0017 },
       2025,
     ),
     boughtAtWorldPrice: by.abroad.boughtAtWorldPrice.of(
-      { fuel: 0.1208, metals: 0.0048, food: 0.1595 },
+      { food: 0.1595, fuel: 0.1208, metals: 0.0048 },
       2025,
     ),
     countryOwnsAbroad: by.abroad.countryOwnsAbroad.wbReserves.of({ reserves: 0.1678 }, 2025),
     earns: by.abroad.earns.of(
       {
         all: 0.006329,
-        direct: 0.0006271,
-        shares: 0,
         bonds: 0.003236,
+        direct: 0.0006271,
         loans: 0.002465,
         reserves: 0,
+        shares: 0,
       },
       2025,
     ),
     pays: by.abroad.pays.of(
-      { all: 0.05493, direct: 0.03653, shares: 0, bonds: 0, loans: 0.01841 },
+      { all: 0.05493, bonds: 0, direct: 0.03653, loans: 0.01841, shares: 0 },
       2025,
     ),
     rateOfOtherBanks: estimatedBy(method.policyRateAbroad),
     stateDebtAbroadIn: by.abroad.stateDebtAbroadIn.of(
-      { USD: 0.9777, EUR: 0.001253, other: 0.02105 },
+      { other: 0.02105, EUR: 0.001253, USD: 0.9777 },
       2025,
     ),
     agreements: by.abroad.agreements.wtoRta.of(
-      { rta_1097: 2021, rta_141: 1974, rta_605: 2008 },
+      { rta_141: 1974, rta_605: 2008, rta_1097: 2021 },
       2026,
     ),
   },
@@ -487,7 +487,7 @@ export const belize = countryModel({
   farms: {
     capitalPerWorker: estimatedBy(method.farmCapital),
     workers: by.farms.workers.of(
-      { employees: 0.4422, employers: 0.08116, alone: 0.3769, helping: 0.09971 },
+      { alone: 0.3769, employees: 0.4422, employers: 0.08116, helping: 0.09971 },
       2019,
       {
         at: 'EMP_TEMP_SEX_STE_ECO_NB, BA:934, ECO_AGGREGATE_AGR, 2019',
@@ -594,8 +594,8 @@ export const belize = countryModel({
     livesAs: by.households.livesAs.of(
       {
         alone: 0.1152,
-        couple: 0.1037,
         couple_children: 0.4569,
+        couple: 0.1037,
         parent_alone: 0.09449,
         wider: 0.2297,
       },
@@ -605,8 +605,8 @@ export const belize = countryModel({
           'GED_TWAP_HHT_NB, BA:934, ',
           {
             alone: 'HHT_AGGREGATE_O,',
-            couple: 'HHT_AGGREGATE_C,',
             couple_children: 'HHT_AGGREGATE_K,',
+            couple: 'HHT_AGGREGATE_C,',
             parent_alone: 'HHT_AGGREGATE_L,',
             wider: 'HHT_AGGREGATE_E,',
           },
@@ -616,19 +616,19 @@ export const belize = countryModel({
     ),
     atWorkByHousehold: by.households.atWorkByHousehold.of(
       {
-        women: {
-          alone: 0.6981,
-          couple: 0.4354,
-          couple_children: 0.4034,
-          parent_alone: 0.6739,
-          wider: 0.5999,
-        },
         men: {
           alone: 0.9032,
-          couple: 0.9196,
           couple_children: 0.9364,
+          couple: 0.9196,
           parent_alone: 0.9845,
           wider: 0.8226,
+        },
+        women: {
+          alone: 0.6981,
+          couple_children: 0.4034,
+          couple: 0.4354,
+          parent_alone: 0.6739,
+          wider: 0.5999,
         },
       },
       2026,
@@ -636,16 +636,16 @@ export const belize = countryModel({
         at: words(
           'GED_PEPR_SEX_HHT_CHL_RT, BA:934, ',
           {
-            'women.alone': 'SEX_F, HHT_AGGREGATE_O,',
             'men.alone': 'SEX_M, HHT_AGGREGATE_O,',
-            'women.couple': 'SEX_F, HHT_AGGREGATE_C,',
-            'men.couple': 'SEX_M, HHT_AGGREGATE_C,',
-            'women.couple_children': 'SEX_F, HHT_AGGREGATE_K,',
             'men.couple_children': 'SEX_M, HHT_AGGREGATE_K,',
-            'women.parent_alone': 'SEX_F, HHT_AGGREGATE_L,',
+            'men.couple': 'SEX_M, HHT_AGGREGATE_C,',
             'men.parent_alone': 'SEX_M, HHT_AGGREGATE_L,',
-            'women.wider': 'SEX_F, HHT_AGGREGATE_E,',
             'men.wider': 'SEX_M, HHT_AGGREGATE_E,',
+            'women.alone': 'SEX_F, HHT_AGGREGATE_O,',
+            'women.couple_children': 'SEX_F, HHT_AGGREGATE_K,',
+            'women.couple': 'SEX_F, HHT_AGGREGATE_C,',
+            'women.parent_alone': 'SEX_F, HHT_AGGREGATE_L,',
+            'women.wider': 'SEX_F, HHT_AGGREGATE_E,',
           },
           ' 2026',
         ),

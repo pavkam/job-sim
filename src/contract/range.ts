@@ -8,7 +8,7 @@ export type RangedMetricId = Exclude<MetricId, 'unrestChance'>;
 
 /** One effect that moves a series, and where the series goes if only this effect is at one of its ends. */
 export interface Driver {
-  /** ID of the records in data/effects. */
+  /** ID of the records in model/effects. */
   readonly effect: string;
   /** The series with the effect at the low end of its range. For some effects that is the stronger one. */
   readonly atLow: Float32Array;
@@ -25,7 +25,7 @@ export interface SeriesRange {
 
 /**
  * How it is made: the same scenario is run `draws` times. Each time every effect gets a strength between its low and its high,
- * mostly near our best guess; effects in one group of data/ties move together, the others independently. In each month, `share` of these runs lie between `low` and `high`,
+ * mostly near our best guess; effects in one group of model/effects/ties.ts move together, the others independently. In each month, `share` of these runs lie between `low` and `high`,
  * as many above as below.
  *
  * What it isn't: a probability that reality ends up there. Many of the ends are our own judgement, facts are taken as exact,

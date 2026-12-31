@@ -3,7 +3,7 @@
 // (DF_TABLE1_OUTPUT), so the check is that every sector implies the same GDP: value / share. A sector agrees when its implied GDP is
 // within 0.5% of the country's median implied GDP. Sectors that need a split of a published section (retail from G) are not read here; divisions not published count as 0.
 // Run: node scripts/data/again/oecd_nasu_sectors.mjs <facts-file>. Writes data/checks/again_dev3_sectors.csv.
-import { download, readCsv, TODAY, writeChecks } from './lib.mjs';
+import { download, readCsv, save, TODAY, writeChecks } from './lib.mjs';
 import { median } from '../lib/fill.mjs';
 
 const WANT = { CMR: ['2024', null], CPV: ['2023', null], POL: ['2022', ['transport', 'logistics']], CAN: ['2022', ['mfg_food', 'mfg_light', 'mfg_process', 'mfg_metal', 'mfg_elec_veh', 'legal_account', 'prof_other']], ZAF: ['2021', ['health', 'social_care']] };
@@ -87,3 +87,4 @@ for (const [iso, [year, only]] of Object.entries(WANT)) {
 writeChecks('data/checks/again_dev3_sectors.csv', rows);
 const by = (res) => rows.filter((r) => r.result === res).length;
 console.log(JSON.stringify({ rows: rows.length, agrees: by('agrees'), differs: rows.filter((r) => r.result === 'differs_open').map((r) => r.iso3 + ' ' + r.category + ' ' + r.difference_pct), split: rows.filter((r) => r.result === 'no_second_source').map((r) => r.iso3 + ' ' + r.category) }, null, 1));
+await save();

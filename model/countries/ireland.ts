@@ -31,7 +31,7 @@ export const ireland = countryModel({
     deathsOfWorkingAge: estimatedBy(method.workingAgeDeathsFromAdultMortality),
     suicides: by.population.suicides.of(8.55, 2021),
     beliefs: by.population.beliefs.of(
-      { christian: 0.758, muslim: 0.016, unaffiliated: 0.146, other: 0.081 },
+      { other: 0.081, christian: 0.758, muslim: 0.016, unaffiliated: 0.146 },
       2022,
       {
         at: 'The World Factbook, edition of January 2026, europe/ei, People and Society: Religions',
@@ -113,7 +113,7 @@ export const ireland = countryModel({
     lowestPay: by.work.lowestPay.oecdMinimumWage.of(0.511, 2025),
     agreementsCover: by.work.agreementsCover.oecdAgreements.of(0.4, 2025),
     workplaces: by.work.workplaces.eurostatCompanySize.of(
-      { small: 0.2645, middle: 0.2102, large: 0.5253 },
+      { large: 0.5253, middle: 0.2102, small: 0.2645 },
       2024,
       { at: 'sbs_sc_ovw, EMP_NR, B-S_X_O_S94, IE, 2024' },
     ),
@@ -244,7 +244,7 @@ export const ireland = countryModel({
       note: 'End of 2025. loans and deposits 36.5, bonds 18.7, shares 5.4 billion dollars. A fund that the country counts outside the state is not in it, nor are the reserves of the central bank.',
     }),
     stateOwesTo: by.state.stateOwesTo.eurostatGov10ddGgd.of(
-      { abroad: 0.5503, central_bank: 0.2347, banks: 0.07192, funds: 0.01815, others: 0.125 },
+      { abroad: 0.5503, banks: 0.07192, central_bank: 0.2347, funds: 0.01815, others: 0.125 },
       2025,
       {
         at: 'gov_10dd_ggd, GD, S13, TOTAL, MIO_NAC, IE, 2025, sector2 S2, S121, S122_S123, S124-S129 over S1_S2',
@@ -256,39 +256,39 @@ export const ireland = countryModel({
     }),
     budgetRule: by.state.budgetRule.euProtocol12.of({ number: 1 }, 2026),
     ruleLimits: joined(
-      by.state.ruleLimits.euProtocol12.of({ union: { debt: 0.6, deficit: 0.03 } }, 2026),
       by.state.ruleLimits.eu20241263.of(
-        { union: { debt_fall: 0.005, debt_fall_high: 0.01 } },
+        { union: { debt_fall_high: 0.01, debt_fall: 0.005 } },
         2026,
       ),
+      by.state.ruleLimits.euProtocol12.of({ union: { debt: 0.6, deficit: 0.03 } }, 2026),
       by.state.ruleLimits.eu20241264.of({ union: { deficit_cut: 0.005 } }, 2026),
     ),
-    ruleYears: by.state.ruleYears.of({ union: { plan: 4, plan_longest: 7 } }, 2026),
+    ruleYears: by.state.ruleYears.of({ union: { plan_longest: 7, plan: 4 } }, 2026),
   },
 
   taxation: normalTaxation.adjusted({
     brings: by.taxation.brings.oecdTaxes.of(
       {
-        income: 0.0604631,
-        social: 0.0309351,
-        profit: 0.0460676,
-        consumption: 0.0505867,
-        property: 0.00859026,
-        trade: 0.00096005,
         other: 0.00192376,
+        consumption: 0.0505867,
+        income: 0.0604631,
+        profit: 0.0460676,
+        property: 0.00859026,
+        social: 0.0309351,
+        trade: 0.00096005,
       },
       2025,
       {
         at: words(
           'OECD Global Revenue Statistics (DF_RSGLOBAL), sector S13, 2024, 21.75% of GDP; this kind is ',
           {
-            income: '30.3%',
-            social: '15.5%',
-            profit: '23.1%',
-            consumption: '25.4%',
-            property: '4.3%',
-            trade: '0.5%',
             other: '1.0%',
+            consumption: '25.4%',
+            income: '30.3%',
+            profit: '23.1%',
+            property: '4.3%',
+            social: '15.5%',
+            trade: '0.5%',
           },
           ' of the taxes, applied to tax_revenue',
         ),
@@ -374,32 +374,32 @@ export const ireland = countryModel({
     sentHome: by.abroad.sentHome.of(0.00106655, 2025),
     sentAway: by.abroad.sentAway.of(0.00558546, 2025),
     exportsBilledIn: by.abroad.exportsBilledIn.of(
-      { USD: 0.4181, EUR: 0.4332, other: 0.1487 },
+      { other: 0.1487, EUR: 0.4332, USD: 0.4181 },
       2023,
       { note: note.exportsBilledIn3 },
     ),
     importsBilledIn: by.abroad.importsBilledIn.of(
-      { USD: 0.3848, EUR: 0.4337, other: 0.1815 },
+      { other: 0.1815, EUR: 0.4337, USD: 0.3848 },
       2023,
       { note: note.importsBilledIn2 },
     ),
     soldAtWorldPrice: by.abroad.soldAtWorldPrice.of(
-      { fuel: 0.001, metals: 0.0016, food: 0.022 },
+      { food: 0.022, fuel: 0.001, metals: 0.0016 },
       2025,
     ),
     boughtAtWorldPrice: by.abroad.boughtAtWorldPrice.of(
-      { fuel: 0.0147, metals: 0.0025, food: 0.0212 },
+      { food: 0.0212, fuel: 0.0147, metals: 0.0025 },
       2025,
     ),
     countryOwnsAbroad: by.abroad.countryOwnsAbroad.imfIipKinds.of(
       {
         all: 17.74,
-        direct: 3.042,
-        shares: 5.343,
         bonds: 4.906,
+        derivatives: 0.4275,
+        direct: 3.042,
         loans: 4.006,
         reserves: 0.01997,
-        derivatives: 0.4275,
+        shares: 5.343,
       },
       2025,
       {
@@ -410,7 +410,7 @@ export const ireland = countryModel({
       },
     ),
     countryOwesAbroad: by.abroad.countryOwesAbroad.of(
-      { all: 18.31, direct: 2.726, shares: 10.33, bonds: 1.51, loans: 3.354, derivatives: 0.3899 },
+      { all: 18.31, bonds: 1.51, derivatives: 0.3899, direct: 2.726, loans: 3.354, shares: 10.33 },
       2025,
       {
         note: {
@@ -420,7 +420,7 @@ export const ireland = countryModel({
       },
     ),
     earns: by.abroad.earns.of(
-      { all: 0.513, direct: 0.1415, shares: 0.07538, bonds: 0.1774, loans: 0.1187, reserves: 0 },
+      { all: 0.513, bonds: 0.1774, direct: 0.1415, loans: 0.1187, reserves: 0, shares: 0.07538 },
       2025,
       {
         note: {
@@ -430,7 +430,7 @@ export const ireland = countryModel({
       },
     ),
     pays: by.abroad.pays.of(
-      { all: 0.7966, direct: 0.4327, shares: 0.2308, bonds: 0.05241, loans: 0.08069 },
+      { all: 0.7966, bonds: 0.05241, direct: 0.4327, loans: 0.08069, shares: 0.2308 },
       2025,
       {
         note: {
@@ -625,7 +625,7 @@ export const ireland = countryModel({
   farms: {
     capitalPerWorker: estimatedBy(method.farmCapital),
     workers: by.farms.workers.of(
-      { employees: 0.281, employers: 0.1052, alone: 0.5175, helping: 0.09633 },
+      { alone: 0.5175, employees: 0.281, employers: 0.1052, helping: 0.09633 },
       2025,
       { at: 'EMP_TEMP_SEX_STE_ECO_NB, BA:772, ECO_AGGREGATE_AGR, 2025' },
     ),
@@ -744,8 +744,8 @@ export const ireland = countryModel({
     livesAs: by.households.livesAs.of(
       {
         alone: 0.1321,
-        couple: 0.1796,
         couple_children: 0.5288,
+        couple: 0.1796,
         parent_alone: 0.0958,
         wider: 0.06374,
       },
@@ -755,8 +755,8 @@ export const ireland = countryModel({
           'GED_TWAP_HHT_NB, BA:772, ',
           {
             alone: 'HHT_AGGREGATE_O,',
-            couple: 'HHT_AGGREGATE_C,',
             couple_children: 'HHT_AGGREGATE_K,',
+            couple: 'HHT_AGGREGATE_C,',
             parent_alone: 'HHT_AGGREGATE_L,',
             wider: 'HHT_AGGREGATE_E,',
           },
@@ -766,19 +766,19 @@ export const ireland = countryModel({
     ),
     atWorkByHousehold: by.households.atWorkByHousehold.of(
       {
-        women: {
-          alone: 0.8213,
-          couple: 0.8803,
-          couple_children: 0.7995,
-          parent_alone: 0.7043,
-          wider: 0.7028,
-        },
         men: {
           alone: 0.8318,
-          couple: 0.9315,
           couple_children: 0.9305,
+          couple: 0.9315,
           parent_alone: 0.8776,
           wider: 0.825,
+        },
+        women: {
+          alone: 0.8213,
+          couple_children: 0.7995,
+          couple: 0.8803,
+          parent_alone: 0.7043,
+          wider: 0.7028,
         },
       },
       2024,
@@ -786,16 +786,16 @@ export const ireland = countryModel({
         at: words(
           'GED_PEPR_SEX_HHT_CHL_RT, BA:772, ',
           {
-            'women.alone': 'SEX_F, HHT_AGGREGATE_O,',
             'men.alone': 'SEX_M, HHT_AGGREGATE_O,',
-            'women.couple': 'SEX_F, HHT_AGGREGATE_C,',
-            'men.couple': 'SEX_M, HHT_AGGREGATE_C,',
-            'women.couple_children': 'SEX_F, HHT_AGGREGATE_K,',
             'men.couple_children': 'SEX_M, HHT_AGGREGATE_K,',
-            'women.parent_alone': 'SEX_F, HHT_AGGREGATE_L,',
+            'men.couple': 'SEX_M, HHT_AGGREGATE_C,',
             'men.parent_alone': 'SEX_M, HHT_AGGREGATE_L,',
-            'women.wider': 'SEX_F, HHT_AGGREGATE_E,',
             'men.wider': 'SEX_M, HHT_AGGREGATE_E,',
+            'women.alone': 'SEX_F, HHT_AGGREGATE_O,',
+            'women.couple_children': 'SEX_F, HHT_AGGREGATE_K,',
+            'women.couple': 'SEX_F, HHT_AGGREGATE_C,',
+            'women.parent_alone': 'SEX_F, HHT_AGGREGATE_L,',
+            'women.wider': 'SEX_F, HHT_AGGREGATE_E,',
           },
           ' 2024',
         ),
@@ -809,11 +809,11 @@ export const ireland = countryModel({
   homes: {
     tenure: by.homes.tenure.oecdHm13.of(
       {
-        own_outright: 0.3946,
+        other: 0.01842,
         own_mortgage: 0.2872,
+        own_outright: 0.3946,
         rent_market: 0.1345,
         rent_reduced: 0.1653,
-        other: 0.01842,
       },
       2024,
     ),

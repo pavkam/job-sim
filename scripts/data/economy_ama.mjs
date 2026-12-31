@@ -7,9 +7,9 @@
 // Downloads go to data/raw/economy_ama (not in Git). They are parsed, never executed. Replaces the five parts of the places
 // it takes from the UN in data/facts/economy.csv, drops the checks of the old rows in data/checks/economy*.csv and writes the
 // checks of the new ones to data/checks/economy_ama.csv. Run twice, it gives the same result.
-import { readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { AMA_ITEMS as ITEMS, download, readAma } from './lib/ama.mjs';
 import { parseLine } from './lib/csv.mjs';
+import { readFileSync, readdirSync, save, writeFileSync } from './lib/tables.mjs';
 
 const today = new Date().toISOString().slice(0, 10);
 const thisYear = Number(today.slice(0, 4));
@@ -126,3 +126,4 @@ writeFileSync('data/checks/economy_ama.csv', 'iso3,indicator,category,check,seco
 const years = [...fromUn].map(c => Number(facts.find(f => f.startsWith(c + ',exports,')).split(',')[5]));
 console.log('UN for ' + fromUn.size + ' places (' + [...fromUn].sort().map(c => c + ' ' + years[[...fromUn].indexOf(c)]).join(', ') + '); World Bank kept although not good enough: ' + (kept.join(' ') || 'none'));
 console.log('checks: ' + checks.filter(c => c.includes(',agrees,')).length + ' agree, ' + checks.filter(c => c.includes('differs_open')).length + ' differ open, ' + checks.filter(c => c.includes('differs_explained')).length + ' explained');
+await save();

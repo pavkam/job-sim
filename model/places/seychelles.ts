@@ -30,7 +30,7 @@ export const seychelles = placeOnMap({
     deathsOfWorkingAge: estimatedBy(method.workingAgeDeathsFromAdultMortality),
     suicides: by.population.suicides.of(4.27, 2021),
     beliefs: by.population.beliefs.of(
-      { christian: 0.891, muslim: 0.016, unaffiliated: 0.009, hindu: 0.024, other: 0.059 },
+      { other: 0.059, christian: 0.891, hindu: 0.024, muslim: 0.016, unaffiliated: 0.009 },
       2010,
       {
         at: 'The World Factbook, edition of January 2026, africa/se, People and Society: Religions',
@@ -58,7 +58,7 @@ export const seychelles = placeOnMap({
     withoutCitizenshipByGroup: estimatedBy(method.migrantsByGroup),
     ageWithoutCitizenship: estimatedBy(method.noncitizenAge),
     workplaces: by.work.workplaces.iloWorkplaceSize.of(
-      { small: 0.3816, middle: 0.2074, large: 0.4109 },
+      { large: 0.4109, middle: 0.2074, small: 0.3816 },
       2025,
       {
         at: 'EMP_TEMP_SEX_ECO_EST_NB, BA:2524, making, building, mines and power, and market services, 2025',
@@ -115,7 +115,7 @@ export const seychelles = placeOnMap({
       note: 'Interest bill 2.5% of GDP over gross debt, general government, after the interest the state receives. The World Bank has no interest payments for this country since 2019 to compare it with',
     }),
     stateOwesTo: by.state.stateOwesTo.imfMfs.of(
-      { abroad: 0.5552, central_bank: 0.06746, banks: 0.2664, funds: 0, others: 0.1109 },
+      { abroad: 0.5552, banks: 0.2664, central_bank: 0.06746, funds: 0, others: 0.1109 },
       2025,
       {
         at: 'IMF MFS_CBS, MFS_ODC, MFS_OFC, SYC, 2025, claims on central (S1311MIXED) and on state and local government (S13M1), over WEO GGXWDG_NGDP x NGDP. Abroad: World Bank external debt statistics DT.DOD.DECT.CD.GG.AR.US over WEO debt, end of 2025',
@@ -135,22 +135,22 @@ export const seychelles = placeOnMap({
   taxation: {
     brings: by.taxation.brings.oecdTaxes.of(
       {
-        income: 0.0399026,
-        social: 0,
-        profit: 0.0564316,
-        consumption: 0.158769,
-        property: 0.00290479,
-        trade: 0.0114521,
         other: 0,
+        consumption: 0.158769,
+        income: 0.0399026,
+        profit: 0.0564316,
+        property: 0.00290479,
+        social: 0,
+        trade: 0.0114521,
       },
       2025,
       {
         at: words(
           'OECD Global Revenue Statistics (DF_RSGLOBAL), sector S1311, 2024, 27.76% of GDP; this kind is ',
           {
+            consumption: '58.9%',
             income: '14.8%',
             profit: '20.9%',
-            consumption: '58.9%',
             property: '1.1%',
             trade: '4.3%',
             rest: '0.0%',
@@ -218,40 +218,40 @@ export const seychelles = placeOnMap({
     sentHome: by.abroad.sentHome.of(0.00523919, 2025),
     sentAway: by.abroad.sentAway.of(0.0284295, 2025),
     exportsBilledIn: by.abroad.exportsBilledIn.of(
-      { USD: 0.4201, EUR: 0.5654, other: 0.01455 },
+      { other: 0.01455, EUR: 0.5654, USD: 0.4201 },
       2023,
       { note: note.exportsBilledIn7 },
     ),
     importsBilledIn: by.abroad.importsBilledIn.of(
-      { USD: 0.7627, EUR: 0.1349, other: 0.1025 },
+      { other: 0.1025, EUR: 0.1349, USD: 0.7627 },
       2023,
       { note: note.importsBilledIn6 },
     ),
     countryOwnsAbroad: by.abroad.countryOwnsAbroad.imfIipKinds.of(
-      { all: 3.267, direct: 0.6973, shares: 0.367, bonds: 0.02075, loans: 1.805, reserves: 0.3772 },
+      { all: 3.267, bonds: 0.02075, direct: 0.6973, loans: 1.805, reserves: 0.3772, shares: 0.367 },
       2025,
       {
         at: words(
           'IMF IIP, SYC, A_P, ',
           {
             all: 'IIP,',
-            direct: 'D,',
-            shares: 'P_F5_MV,',
             bonds: 'P_F3_MV,',
+            direct: 'D,',
             loans: 'O,',
             reserves: 'R,',
+            shares: 'P_F5_MV,',
           },
           ' US dollars, 2025',
         ),
       },
     ),
     countryOwesAbroad: by.abroad.countryOwesAbroad.of(
-      { all: 3.74, direct: 2.172, shares: 0.04408, bonds: 0.04471, loans: 1.479 },
+      { all: 3.74, bonds: 0.04471, direct: 2.172, loans: 1.479, shares: 0.04408 },
       2025,
       {
         at: words(
           'IMF IIP, SYC, L_P, ',
-          { all: 'IIP,', direct: 'D,', shares: 'P_F5_MV,', bonds: 'P_F3_MV,', loans: 'O,' },
+          { all: 'IIP,', bonds: 'P_F3_MV,', direct: 'D,', loans: 'O,', shares: 'P_F5_MV,' },
           ' US dollars, 2025',
         ),
       },
@@ -268,12 +268,12 @@ export const seychelles = placeOnMap({
       },
     ),
     pays: by.abroad.pays.of(
-      { all: 0.05003, direct: 0.03581, bonds: 0.001174, loans: 0.01305 },
+      { all: 0.05003, bonds: 0.001174, direct: 0.03581, loans: 0.01305 },
       2025,
       {
         at: words(
           'IMF BOP, SYC, DB_T, ',
-          { all: '_T_F_D4P,', direct: 'D_F_D4P,', bonds: 'P_F3_D41,', loans: 'O_F_D4P,' },
+          { all: '_T_F_D4P,', bonds: 'P_F3_D41,', direct: 'D_F_D4P,', loans: 'O_F_D4P,' },
           ' US dollars, 2025',
         ),
       },
@@ -281,20 +281,20 @@ export const seychelles = placeOnMap({
     countryOwnsAbroadIn: estimatedBy(method.currencySharesFilled),
     countryOwesAbroadIn: estimatedBy(method.currencySharesFilled),
     agreements: by.abroad.agreements.wtoRta.of(
-      { rta_1086: 2019, rta_1101: 2021, rta_121: 2009, rta_45: 2015, rta_469: 2012 },
+      { rta_45: 2015, rta_121: 2009, rta_469: 2012, rta_1086: 2019, rta_1101: 2021 },
       2026,
       {
         at: words(
           'Export of all agreements, sheet 1, RTA ID ',
-          { rta_1086: '1086,', rta_1101: '1101,', rta_121: '121,', rta_45: '45,', rta_469: '469,' },
+          { rta_45: '45,', rta_121: '121,', rta_469: '469,', rta_1086: '1086,', rta_1101: '1101,' },
           ' columns Current signatories, Type and Entry into Force',
         ),
         note: {
+          rta_45: 'Southern African Development Community (SADC): free trade in goods.',
+          rta_121: 'Common Market for Eastern and Southern Africa (COMESA): a customs union.',
+          rta_469: 'EU - Eastern and Southern Africa States: free trade in goods.',
           rta_1086: 'African Continental Free Trade Area (AfCFTA): free trade in goods.',
           rta_1101: 'United Kingdom - Eastern and Southern Africa States: free trade in goods.',
-          rta_121: 'Common Market for Eastern and Southern Africa (COMESA): a customs union.',
-          rta_45: 'Southern African Development Community (SADC): free trade in goods.',
-          rta_469: 'EU - Eastern and Southern Africa States: free trade in goods.',
         },
       },
     ),
@@ -398,7 +398,7 @@ export const seychelles = placeOnMap({
 
   farms: {
     workers: by.farms.workers.of(
-      { employees: 0.4066, employers: 0.1729, alone: 0.3683, helping: 0.05215 },
+      { alone: 0.3683, employees: 0.4066, employers: 0.1729, helping: 0.05215 },
       2025,
       { at: 'EMP_TEMP_SEX_STE_ECO_NB, BA:2524, ECO_AGGREGATE_AGR, 2025' },
     ),
@@ -461,8 +461,8 @@ export const seychelles = placeOnMap({
     livesAs: by.households.livesAs.of(
       {
         alone: 0.06303,
-        couple: 0.07622,
         couple_children: 0.3447,
+        couple: 0.07622,
         parent_alone: 0.07804,
         wider: 0.438,
       },
@@ -472,8 +472,8 @@ export const seychelles = placeOnMap({
           'GED_TWAP_HHT_NB, BA:2524, ',
           {
             alone: 'HHT_AGGREGATE_O,',
-            couple: 'HHT_AGGREGATE_C,',
             couple_children: 'HHT_AGGREGATE_K,',
+            couple: 'HHT_AGGREGATE_C,',
             parent_alone: 'HHT_AGGREGATE_L,',
             wider: 'HHT_AGGREGATE_E,',
           },
@@ -483,19 +483,19 @@ export const seychelles = placeOnMap({
     ),
     atWorkByHousehold: by.households.atWorkByHousehold.of(
       {
-        women: {
-          alone: 0.8692,
-          couple: 0.7602,
-          couple_children: 0.8388,
-          parent_alone: 0.8794,
-          wider: 0.8661,
-        },
         men: {
           alone: 0.8815,
-          couple: 0.908,
           couple_children: 0.9369,
+          couple: 0.908,
           parent_alone: 1,
           wider: 0.8164,
+        },
+        women: {
+          alone: 0.8692,
+          couple_children: 0.8388,
+          couple: 0.7602,
+          parent_alone: 0.8794,
+          wider: 0.8661,
         },
       },
       2020,
@@ -503,16 +503,16 @@ export const seychelles = placeOnMap({
         at: words(
           'GED_PEPR_SEX_HHT_CHL_RT, BA:2524, ',
           {
-            'women.alone': 'SEX_F, HHT_AGGREGATE_O,',
             'men.alone': 'SEX_M, HHT_AGGREGATE_O,',
-            'women.couple': 'SEX_F, HHT_AGGREGATE_C,',
-            'men.couple': 'SEX_M, HHT_AGGREGATE_C,',
-            'women.couple_children': 'SEX_F, HHT_AGGREGATE_K,',
             'men.couple_children': 'SEX_M, HHT_AGGREGATE_K,',
-            'women.parent_alone': 'SEX_F, HHT_AGGREGATE_L,',
+            'men.couple': 'SEX_M, HHT_AGGREGATE_C,',
             'men.parent_alone': 'SEX_M, HHT_AGGREGATE_L,',
-            'women.wider': 'SEX_F, HHT_AGGREGATE_E,',
             'men.wider': 'SEX_M, HHT_AGGREGATE_E,',
+            'women.alone': 'SEX_F, HHT_AGGREGATE_O,',
+            'women.couple_children': 'SEX_F, HHT_AGGREGATE_K,',
+            'women.couple': 'SEX_F, HHT_AGGREGATE_C,',
+            'women.parent_alone': 'SEX_F, HHT_AGGREGATE_L,',
+            'women.wider': 'SEX_F, HHT_AGGREGATE_E,',
           },
           ' 2020',
         ),

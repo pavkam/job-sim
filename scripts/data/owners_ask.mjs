@@ -1,7 +1,8 @@
 // What a company has to pay for its money: a safe return after inflation, and what owners and lenders ask on top for the risk.
 // See docs/research/owners_ask.md. Run: node scripts/data/owners_ask.mjs. Writes data/{facts,checks,sources,methods}/economy_owners_ask.csv.
-import { mkdirSync, readdirSync, readFileSync } from 'node:fs';
-import { parseLine, readTable, writeTable } from './lib/csv.mjs';
+import { mkdirSync } from 'node:fs';
+import { parseLine } from './lib/csv.mjs';
+import { readdirSync, readFileSync, readTable, save, writeTable } from './lib/tables.mjs';
 import { curl } from './lib/download.mjs';
 import { donors, median } from './lib/fill.mjs';
 
@@ -170,3 +171,4 @@ const compare = (mine, other) => {
 };
 console.log({ countries: premium.size, places: places.length, unknown, bond, safe, company, missOwners, missState, shares: compare(owners, shares), loans: compare(lenders, loans) });
 console.log(['USA', 'DEU', 'FRA', 'ITA', 'GBR', 'JPN', 'CHN', 'IND', 'BRA', 'TUR', 'ZAF', 'NGA', 'ARG', 'RUS'].map((c) => c + ' owners ' + percent(safe + owners.get(c)) + ' (' + (shares.has(c) ? percent(shares.get(c)) : '-') + '), lenders ' + percent(safe + lenders.get(c)) + ' (' + (loans.has(c) ? percent(loans.get(c)) : '-') + ')').join('\n'));
+await save();

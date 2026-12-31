@@ -30,7 +30,7 @@ export const federatedStatesOfMicronesia = placeOnMap({
     deathsOfWorkingAge: estimatedBy(method.workingAgeDeathsFromAdultMortality),
     suicides: by.population.suicides.of(19.76, 2021),
     beliefs: by.population.beliefs.of(
-      { christian: 0.973, unaffiliated: 0.007, other: 0.02 },
+      { other: 0.02, christian: 0.973, unaffiliated: 0.007 },
       2010,
       {
         at: 'The World Factbook, edition of January 2026, australia-oceania/fm, People and Society: Religions',
@@ -39,18 +39,18 @@ export const federatedStatesOfMicronesia = placeOnMap({
     ),
     cameFrom: by.population.cameFrom.of(
       {
-        PLW: 0.1009,
-        USA: 0.0619,
-        PHL: 0.0449,
-        MHL: 0.0325,
-        MNP: 0.0266,
+        ASM: 0.0076,
+        GUM: 0.0131,
+        HKG: 0.0069,
         JPN: 0.0166,
         KOR: 0.0162,
-        GUM: 0.0131,
-        ASM: 0.0076,
-        HKG: 0.0069,
-        WSM: 0.0069,
+        MHL: 0.0325,
+        MNP: 0.0266,
+        PHL: 0.0449,
+        PLW: 0.1009,
         TON: 0.0059,
+        USA: 0.0619,
+        WSM: 0.0069,
       },
       2024,
     ),
@@ -113,7 +113,7 @@ export const federatedStatesOfMicronesia = placeOnMap({
   taxation: {
     brings: withRest(
       by.taxation.brings.imfWorld.of(
-        { income: 0, profit: 0, consumption: 0, property: 0, trade: 0, other: 0.152654 },
+        { other: 0.152654, consumption: 0, income: 0, profit: 0, property: 0, trade: 0 },
         2025,
         {
           at: words(
@@ -230,7 +230,7 @@ export const federatedStatesOfMicronesia = placeOnMap({
   },
 
   farms: {
-    workers: by.farms.workers.of({ employees: 0.02899, alone: 0.9209, helping: 0.05009 }, 2014, {
+    workers: by.farms.workers.of({ alone: 0.9209, employees: 0.02899, helping: 0.05009 }, 2014, {
       at: 'EMP_TEMP_SEX_STE_ECO_NB, BB:14055, ECO_AGGREGATE_AGR, 2014',
       note: note.farmWorkersByStatus2,
     }),
@@ -326,8 +326,8 @@ export const federatedStatesOfMicronesia = placeOnMap({
     livesAs: by.households.livesAs.of(
       {
         alone: 0.01588,
-        couple: 0.02223,
         couple_children: 0.2514,
+        couple: 0.02223,
         parent_alone: 0.01315,
         wider: 0.6974,
       },
@@ -337,8 +337,8 @@ export const federatedStatesOfMicronesia = placeOnMap({
           'GED_TWAP_HHT_NB, BB:14055, ',
           {
             alone: 'HHT_AGGREGATE_O,',
-            couple: 'HHT_AGGREGATE_C,',
             couple_children: 'HHT_AGGREGATE_K,',
+            couple: 'HHT_AGGREGATE_C,',
             parent_alone: 'HHT_AGGREGATE_L,',
             wider: 'HHT_AGGREGATE_E,',
           },
@@ -348,19 +348,19 @@ export const federatedStatesOfMicronesia = placeOnMap({
     ),
     atWorkByHousehold: by.households.atWorkByHousehold.of(
       {
-        women: {
-          alone: 0.6679,
-          couple: 0.4405,
-          couple_children: 0.5193,
-          parent_alone: 0.6294,
-          wider: 0.4881,
-        },
         men: {
           alone: 0.8297,
-          couple: 0.731,
           couple_children: 0.9044,
+          couple: 0.731,
           parent_alone: 0.8584,
           wider: 0.756,
+        },
+        women: {
+          alone: 0.6679,
+          couple_children: 0.5193,
+          couple: 0.4405,
+          parent_alone: 0.6294,
+          wider: 0.4881,
         },
       },
       2014,
@@ -368,16 +368,16 @@ export const federatedStatesOfMicronesia = placeOnMap({
         at: words(
           'GED_PEPR_SEX_HHT_CHL_RT, BB:14055, ',
           {
-            'women.alone': 'SEX_F, HHT_AGGREGATE_O,',
             'men.alone': 'SEX_M, HHT_AGGREGATE_O,',
-            'women.couple': 'SEX_F, HHT_AGGREGATE_C,',
-            'men.couple': 'SEX_M, HHT_AGGREGATE_C,',
-            'women.couple_children': 'SEX_F, HHT_AGGREGATE_K,',
             'men.couple_children': 'SEX_M, HHT_AGGREGATE_K,',
-            'women.parent_alone': 'SEX_F, HHT_AGGREGATE_L,',
+            'men.couple': 'SEX_M, HHT_AGGREGATE_C,',
             'men.parent_alone': 'SEX_M, HHT_AGGREGATE_L,',
-            'women.wider': 'SEX_F, HHT_AGGREGATE_E,',
             'men.wider': 'SEX_M, HHT_AGGREGATE_E,',
+            'women.alone': 'SEX_F, HHT_AGGREGATE_O,',
+            'women.couple_children': 'SEX_F, HHT_AGGREGATE_K,',
+            'women.couple': 'SEX_F, HHT_AGGREGATE_C,',
+            'women.parent_alone': 'SEX_F, HHT_AGGREGATE_L,',
+            'women.wider': 'SEX_F, HHT_AGGREGATE_E,',
           },
           ' 2014',
         ),

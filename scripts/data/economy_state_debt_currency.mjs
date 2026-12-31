@@ -3,9 +3,10 @@
 // Where the own money is the dollar or the euro it stands under USD or EUR and there is no row for own, as in the facts on
 // debt owed abroad. Places that use the dollar or the euro without a say in it are left out: the source counts it as foreign or own.
 // RESUME=1 uses the saved downloads. Downloads are parsed, never executed.
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
-import { readTable, toCsv } from './lib/csv.mjs';
+import { mkdirSync } from 'node:fs';
+import { toCsv } from './lib/csv.mjs';
 import { curl } from './lib/download.mjs';
+import { existsSync, readFileSync, readTable, save, writeFileSync } from './lib/tables.mjs';
 
 const RAW = 'data/raw/debt_holders';
 const READ = '2026-12-30';
@@ -125,3 +126,4 @@ console.log('left out, parts and whole debt too far apart: ' + broken.join(', ')
 console.log(found.size + ' countries, ' + facts.length + ' rows, open ' + open);
 console.log([...found].toSorted().map(([c, x]) => c + ' ' + (100 * (x.parts.own ?? x.parts.EUR ?? x.parts.USD)).toFixed(0)).join(' '));
 console.log(checks.filter((k) => k.check === 'second_source').map((k) => k.iso3 + ' ' + k.difference_pct + ' ' + k.result).join('; '));
+await save();

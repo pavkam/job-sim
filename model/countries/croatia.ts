@@ -30,7 +30,7 @@ export const croatia = countryModel({
     deathsOfWorkingAge: estimatedBy(method.workingAgeDeathsFromAdultMortality),
     suicides: by.population.suicides.of(15.68, 2021),
     beliefs: by.population.beliefs.of(
-      { christian: 0.874, muslim: 0.013, unaffiliated: 0.064, other: 0.05 },
+      { other: 0.05, christian: 0.874, muslim: 0.013, unaffiliated: 0.064 },
       2021,
       {
         at: 'The World Factbook, edition of January 2026, europe/hr, People and Society: Religions',
@@ -102,7 +102,7 @@ export const croatia = countryModel({
       at: 'ILR_CBCT_NOC_RT_A (EA:811), 2016',
     }),
     workplaces: by.work.workplaces.eurostatCompanySize.of(
-      { small: 0.3342, middle: 0.2091, large: 0.4568 },
+      { large: 0.4568, middle: 0.2091, small: 0.3342 },
       2024,
       { at: 'sbs_sc_ovw, EMP_NR, B-S_X_O_S94, HR, 2024' },
     ),
@@ -237,7 +237,7 @@ export const croatia = countryModel({
       note: 'End of 2025. loans and deposits 2.2, bonds 0.1, shares 0.2 billion dollars. A fund that the country counts outside the state is not in it, nor are the reserves of the central bank.',
     }),
     stateOwesTo: by.state.stateOwesTo.eurostatGov10ddGgd.of(
-      { abroad: 0.2936, central_bank: 0.02828, banks: 0.3369, funds: 0.2466, others: 0.09461 },
+      { abroad: 0.2936, banks: 0.3369, central_bank: 0.02828, funds: 0.2466, others: 0.09461 },
       2025,
       {
         at: 'gov_10dd_ggd, GD, S13, TOTAL, MIO_NAC, HR, 2025, sector2 S2, S121, S122_S123, S124-S129 over S1_S2',
@@ -251,39 +251,39 @@ export const croatia = countryModel({
     ),
     budgetRule: by.state.budgetRule.euProtocol12.of({ number: 1 }, 2026),
     ruleLimits: joined(
-      by.state.ruleLimits.euProtocol12.of({ union: { debt: 0.6, deficit: 0.03 } }, 2026),
       by.state.ruleLimits.eu20241263.of(
-        { union: { debt_fall: 0.005, debt_fall_high: 0.01 } },
+        { union: { debt_fall_high: 0.01, debt_fall: 0.005 } },
         2026,
       ),
+      by.state.ruleLimits.euProtocol12.of({ union: { debt: 0.6, deficit: 0.03 } }, 2026),
       by.state.ruleLimits.eu20241264.of({ union: { deficit_cut: 0.005 } }, 2026),
     ),
-    ruleYears: by.state.ruleYears.of({ union: { plan: 4, plan_longest: 7 } }, 2026),
+    ruleYears: by.state.ruleYears.of({ union: { plan_longest: 7, plan: 4 } }, 2026),
   },
 
   taxation: normalTaxation.adjusted({
     brings: by.taxation.brings.oecdTaxes.of(
       {
-        income: 0.0404964,
-        social: 0.113155,
-        profit: 0.0312769,
-        consumption: 0.190076,
-        property: 0.00980504,
-        trade: 0.000980866,
         other: 0.00000114646,
+        consumption: 0.190076,
+        income: 0.0404964,
+        profit: 0.0312769,
+        property: 0.00980504,
+        social: 0.113155,
+        trade: 0.000980866,
       },
       2025,
       {
         at: words(
           'OECD Global Revenue Statistics (DF_RSGLOBAL), sector S13, 2024, 37.85% of GDP; this kind is ',
           {
-            income: '10.5%',
-            social: '29.3%',
-            profit: '8.1%',
-            consumption: '49.3%',
-            property: '2.5%',
-            trade: '0.3%',
             other: '0.0%',
+            consumption: '49.3%',
+            income: '10.5%',
+            profit: '8.1%',
+            property: '2.5%',
+            social: '29.3%',
+            trade: '0.3%',
           },
           ' of the taxes, applied to tax_revenue',
         ),
@@ -358,59 +358,59 @@ export const croatia = countryModel({
     sentHome: by.abroad.sentHome.of(0.0682039, 2025),
     sentAway: by.abroad.sentAway.of(0.0225616, 2025),
     exportsBilledIn: by.abroad.exportsBilledIn.of(
-      { USD: 0.1091, EUR: 0.8907, other: 0.0001487 },
+      { other: 0.0001487, EUR: 0.8907, USD: 0.1091 },
       2023,
       { note: note.exportsBilledIn2 },
     ),
     importsBilledIn: by.abroad.importsBilledIn.of(
-      { USD: 0.0908, EUR: 0.9054, other: 0.003784 },
+      { other: 0.003784, EUR: 0.9054, USD: 0.0908 },
       2023,
       { note: note.importsBilledIn2 },
     ),
     soldAtWorldPrice: by.abroad.soldAtWorldPrice.of(
-      { fuel: 0.0689, metals: 0.0236, food: 0.0863 },
+      { food: 0.0863, fuel: 0.0689, metals: 0.0236 },
       2025,
     ),
     boughtAtWorldPrice: by.abroad.boughtAtWorldPrice.of(
-      { fuel: 0.1403, metals: 0.0268, food: 0.1328 },
+      { food: 0.1328, fuel: 0.1403, metals: 0.0268 },
       2025,
     ),
     countryOwnsAbroad: by.abroad.countryOwnsAbroad.imfIipKinds.of(
       {
         all: 0.9767,
-        direct: 0.1324,
-        shares: 0.0993,
         bonds: 0.2944,
+        derivatives: 0.002171,
+        direct: 0.1324,
         loans: 0.4083,
         reserves: 0.04015,
-        derivatives: 0.002171,
+        shares: 0.0993,
       },
       2025,
     ),
     countryOwesAbroad: by.abroad.countryOwesAbroad.of(
       {
         all: 1.341,
-        direct: 0.7651,
-        shares: 0.009008,
         bonds: 0.1217,
-        loans: 0.4456,
         derivatives: 0,
+        direct: 0.7651,
+        loans: 0.4456,
+        shares: 0.009008,
       },
       2025,
     ),
     earns: by.abroad.earns.of(
       {
         all: 0.02257,
-        direct: 0.008671,
-        shares: 0.00162,
         bonds: 0.00582,
+        direct: 0.008671,
         loans: 0.005664,
         reserves: 0.0008208,
+        shares: 0.00162,
       },
       2025,
     ),
     pays: by.abroad.pays.of(
-      { all: 0.06107, direct: 0.05059, shares: 0.0001093, bonds: 0.004523, loans: 0.005836 },
+      { all: 0.06107, bonds: 0.004523, direct: 0.05059, loans: 0.005836, shares: 0.0001093 },
       2025,
     ),
     rateOfOtherBanks: estimatedBy(method.policyRateAbroad),
@@ -561,7 +561,7 @@ export const croatia = countryModel({
   farms: {
     capitalPerWorker: estimatedBy(method.farmCapital),
     workers: by.farms.workers.of(
-      { employees: 0.4432, employers: 0.1386, alone: 0.3189, helping: 0.09929 },
+      { alone: 0.3189, employees: 0.4432, employers: 0.1386, helping: 0.09929 },
       2025,
       { at: 'EMP_TEMP_SEX_STE_ECO_NB, BA:2251, ECO_AGGREGATE_AGR, 2025' },
     ),
@@ -619,11 +619,11 @@ export const croatia = countryModel({
     eatOutCheaply: estimatedBy(method.eatingOutCheapFill),
     holds: by.households.holds.of(
       {
-        equity_listed: 0.029595,
-        business_unlisted: 0.13611,
-        housing: 0.48769,
-        deposits: 0.21162,
         bonds: 0.014471,
+        business_unlisted: 0.13611,
+        deposits: 0.21162,
+        equity_listed: 0.029595,
+        housing: 0.48769,
         pensions: 0.12051,
       },
       2023,
@@ -644,8 +644,8 @@ export const croatia = countryModel({
     livesAs: by.households.livesAs.of(
       {
         alone: 0.07836,
-        couple: 0.08853,
         couple_children: 0.562,
+        couple: 0.08853,
         parent_alone: 0.03727,
         wider: 0.2338,
       },
@@ -655,8 +655,8 @@ export const croatia = countryModel({
           'GED_TWAP_HHT_NB, BA:2251, ',
           {
             alone: 'HHT_AGGREGATE_O,',
-            couple: 'HHT_AGGREGATE_C,',
             couple_children: 'HHT_AGGREGATE_K,',
+            couple: 'HHT_AGGREGATE_C,',
             parent_alone: 'HHT_AGGREGATE_L,',
             wider: 'HHT_AGGREGATE_E,',
           },
@@ -666,19 +666,19 @@ export const croatia = countryModel({
     ),
     atWorkByHousehold: by.households.atWorkByHousehold.of(
       {
-        women: {
-          alone: 0.8702,
-          couple: 0.8318,
-          couple_children: 0.8427,
-          parent_alone: 0.8579,
-          wider: 0.8372,
-        },
         men: {
           alone: 0.8088,
-          couple: 0.9191,
           couple_children: 0.9277,
+          couple: 0.9191,
           parent_alone: 0.8012,
           wider: 0.8879,
+        },
+        women: {
+          alone: 0.8702,
+          couple_children: 0.8427,
+          couple: 0.8318,
+          parent_alone: 0.8579,
+          wider: 0.8372,
         },
       },
       2024,
@@ -686,16 +686,16 @@ export const croatia = countryModel({
         at: words(
           'GED_PEPR_SEX_HHT_CHL_RT, BA:2251, ',
           {
-            'women.alone': 'SEX_F, HHT_AGGREGATE_O,',
             'men.alone': 'SEX_M, HHT_AGGREGATE_O,',
-            'women.couple': 'SEX_F, HHT_AGGREGATE_C,',
-            'men.couple': 'SEX_M, HHT_AGGREGATE_C,',
-            'women.couple_children': 'SEX_F, HHT_AGGREGATE_K,',
             'men.couple_children': 'SEX_M, HHT_AGGREGATE_K,',
-            'women.parent_alone': 'SEX_F, HHT_AGGREGATE_L,',
+            'men.couple': 'SEX_M, HHT_AGGREGATE_C,',
             'men.parent_alone': 'SEX_M, HHT_AGGREGATE_L,',
-            'women.wider': 'SEX_F, HHT_AGGREGATE_E,',
             'men.wider': 'SEX_M, HHT_AGGREGATE_E,',
+            'women.alone': 'SEX_F, HHT_AGGREGATE_O,',
+            'women.couple_children': 'SEX_F, HHT_AGGREGATE_K,',
+            'women.couple': 'SEX_F, HHT_AGGREGATE_C,',
+            'women.parent_alone': 'SEX_F, HHT_AGGREGATE_L,',
+            'women.wider': 'SEX_F, HHT_AGGREGATE_E,',
           },
           ' 2024',
         ),
@@ -709,11 +709,11 @@ export const croatia = countryModel({
   homes: {
     tenure: by.homes.tenure.oecdHm13.of(
       {
-        own_outright: 0.8426,
+        other: 0.06531,
         own_mortgage: 0.06054,
+        own_outright: 0.8426,
         rent_market: 0.01947,
         rent_reduced: 0.0121,
-        other: 0.06531,
       },
       2024,
     ),

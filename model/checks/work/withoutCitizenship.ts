@@ -3,48 +3,6 @@ import * as from from '../../sources';
 
 export const withoutCitizenship: readonly Check[] = [
   check(
-    'total',
-    'agrees',
-    'researcher-2',
-    '2026-12-30',
-    'Social insurance, civil service and homes add up to the total, and the occupations to theirs',
-  ).with(['value', 'off'], { SAU: [0.7813, 0] }),
-  check(
-    'total',
-    'agrees',
-    'researcher-2',
-    '2026-12-30',
-    'The counters of the front page give the same Kuwaitis and others in the state and companies as the dashboard of the office',
-  ).with(['value', 'off'], { KWT: [0.8579, 0] }),
-  check(
-    'total',
-    'agrees',
-    'researcher-2',
-    '2026-12-30',
-    'The sectors and the occupations add up to the totals',
-  ).with(['value', 'off'], { OMN: [0.6713, 0] }),
-  check(
-    'second_source',
-    'differs_explained',
-    'researcher-2',
-    '2026-12-30',
-    'UN migrant stock, share of the whole population (SM.POP.TOTL.ZS, 2024). Smaller, as expected here: most people from abroad come alone for a job, while children and old people are mostly citizens. In Singapore the UN also counts permanent residents and naturalised citizens',
-    from.wbMigrantStock,
-  ).with(['value', 'off', 'year'], { SGP: [0.487, 21.8, 2024] }),
-  check(
-    'second_source',
-    'differs_explained',
-    'researcher-2',
-    '2026-12-30',
-    'UN migrant stock, share of the whole population (SM.POP.TOTL.ZS, 2024). Smaller, as expected here: most people from abroad come alone for a job, while children and old people are mostly citizens',
-    from.wbMigrantStock,
-  ).with(['value', 'off', 'year'], {
-    SAU: [0.403, -48.4, 2024],
-    KWT: [0.673, -21.6, 2024],
-    OMN: [0.432, -35.7, 2024],
-    BHR: [0.523, -33.9, 2024],
-  }),
-  check(
     'range',
     'no_second_source',
     'researcher-2',
@@ -52,6 +10,16 @@ export const withoutCitizenship: readonly Check[] = [
     'Estimated by method m_migrants_fill',
   ).of({
     'ABW AFG AND ARG ASM ATG AZE BGD BLZ BMU BRA CAF CHN COG CRI CUB CUW CYM DMA DOM DZA ECU EGY ERI ETH FRO FSM GRD GRL GTM GUM GUY HKG HND HTI IMN IND ISR JAM KAZ KEN KGZ KNA KOR LBY LCA LKA LSO MAC MAR MCO MEX MMR MNG MNP MOZ MRT NCL NGA NIC NPL NZL PAK PER PHL PNG PRI PRK PYF SLB SLE SLV SMR SSD STP SUR SXM SYR TCA TKM TUN TUR TWN UKR URY UZB VCT VEN VGB VIR VNM YEM ZAF':
+      'whole',
+  }),
+  check(
+    'range',
+    'no_second_source',
+    'researcher-2',
+    '2026-12-30',
+    'All 1 values from 0 to 1. No second source by kind of work',
+  ).of({
+    'AGO ALB ARM AUS AUT BDI BEL BEN BFA BHS BIH BLR BOL BRB BTN BWA CAN CHE CHL CMR COD COK COL COM CPV CYP CZE DEU DJI DNK ESP FIN FJI FRA GAB GBR GEO GHA GIN GMB GNB GNQ IDN IRL IRN IRQ ISL ITA JOR JPN KHM KIR LAO LBN LBR LIE LUX MDA MDG MDV MHL MKD MLI MLT MNE MUS MWI MYS NAM NER NLD NOR NRU PAN PLW PRY PSE QAT RUS RWA SDN SEN SOM SRB SVN SWE SWZ SYC TCD TGO THA TJK TLS TON TTO TUV TZA UGA USA VUT WSM ZMB ZWE':
       'whole',
   }),
   check(
@@ -73,6 +41,19 @@ export const withoutCitizenship: readonly Check[] = [
     SVK: [0.0069, -80.6, 2025],
   }),
   check(
+    'second_source',
+    'differs_explained',
+    'researcher-2',
+    '2026-12-30',
+    'UN migrant stock, share of the whole population (SM.POP.TOTL.ZS, 2024). Smaller, as expected here: most people from abroad come alone for a job, while children and old people are mostly citizens',
+    from.wbMigrantStock,
+  ).with(['value', 'off', 'year'], {
+    BHR: [0.523, -33.9, 2024],
+    KWT: [0.673, -21.6, 2024],
+    OMN: [0.432, -35.7, 2024],
+    SAU: [0.403, -48.4, 2024],
+  }),
+  check(
     'total',
     'differs_explained',
     'researcher-2',
@@ -85,13 +66,32 @@ export const withoutCitizenship: readonly Check[] = [
     LVA: [0.0919, -19.9, 0.1147, 0.1147, 0.0919],
   }),
   check(
-    'range',
-    'no_second_source',
+    'total',
+    'agrees',
     'researcher-2',
     '2026-12-30',
-    'All 1 values from 0 to 1. No second source by kind of work',
-  ).of({
-    'AGO ALB ARM AUS AUT BDI BEL BEN BFA BHS BIH BLR BOL BRB BTN BWA CAN CHE CHL CMR COD COK COL COM CPV CYP CZE DEU DJI DNK ESP FIN FJI FRA GAB GBR GEO GHA GIN GMB GNB GNQ IDN IRL IRN IRQ ISL ITA JOR JPN KHM KIR LAO LBN LBR LIE LUX MDA MDG MDV MHL MKD MLI MLT MNE MUS MWI MYS NAM NER NLD NOR NRU PAN PLW PRY PSE QAT RUS RWA SDN SEN SOM SRB SVN SWE SWZ SYC TCD TGO THA TJK TLS TON TTO TUV TZA UGA USA VUT WSM ZMB ZWE':
-      'whole',
-  }),
+    'The counters of the front page give the same Kuwaitis and others in the state and companies as the dashboard of the office',
+  ).with(['value', 'off'], { KWT: [0.8579, 0] }),
+  check(
+    'total',
+    'agrees',
+    'researcher-2',
+    '2026-12-30',
+    'The sectors and the occupations add up to the totals',
+  ).with(['value', 'off'], { OMN: [0.6713, 0] }),
+  check(
+    'total',
+    'agrees',
+    'researcher-2',
+    '2026-12-30',
+    'Social insurance, civil service and homes add up to the total, and the occupations to theirs',
+  ).with(['value', 'off'], { SAU: [0.7813, 0] }),
+  check(
+    'second_source',
+    'differs_explained',
+    'researcher-2',
+    '2026-12-30',
+    'UN migrant stock, share of the whole population (SM.POP.TOTL.ZS, 2024). Smaller, as expected here: most people from abroad come alone for a job, while children and old people are mostly citizens. In Singapore the UN also counts permanent residents and naturalised citizens',
+    from.wbMigrantStock,
+  ).with(['value', 'off', 'year'], { SGP: [0.487, 21.8, 2024] }),
 ];

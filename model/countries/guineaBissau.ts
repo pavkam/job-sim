@@ -31,7 +31,7 @@ export const guineaBissau = countryModel({
     deathsOfWorkingAge: estimatedBy(method.workingAgeDeathsFromAdultMortality),
     suicides: by.population.suicides.of(7.67, 2021),
     beliefs: by.population.beliefs.of(
-      { christian: 0.189, muslim: 0.461, unaffiliated: 0.044, other: 0.306 },
+      { other: 0.306, christian: 0.189, muslim: 0.461, unaffiliated: 0.044 },
       2020,
       {
         at: 'The World Factbook, edition of January 2026, africa/pu, People and Society: Religions',
@@ -40,17 +40,17 @@ export const guineaBissau = countryModel({
     ),
     cameFrom: by.population.cameFrom.of(
       {
-        SEN: 0.5068,
+        CAN: 0.0023,
+        CPV: 0.0224,
+        FRA: 0.0044,
         GIN: 0.2013,
         GMB: 0.0609,
         LBR: 0.0353,
-        PRT: 0.0335,
-        SLE: 0.0326,
         MRT: 0.0227,
-        CPV: 0.0224,
+        PRT: 0.0335,
+        SEN: 0.5068,
+        SLE: 0.0326,
         USA: 0.0126,
-        FRA: 0.0044,
-        CAN: 0.0023,
       },
       2024,
     ),
@@ -111,7 +111,7 @@ export const guineaBissau = countryModel({
     ageWithoutCitizenship: estimatedBy(method.noncitizenAge),
     lowestPay: estimatedBy(method.minimumToMiddle),
     workplaces: by.work.workplaces.iloWorkplaceSize.of(
-      { small: 0.9439, middle: 0.03779, large: 0.01831 },
+      { large: 0.01831, middle: 0.03779, small: 0.9439 },
       2018,
       {
         at: 'EMP_TEMP_SEX_ECO_EST_NB, BA:15635, making, building, mines and power, and market services, 2018',
@@ -127,7 +127,7 @@ export const guineaBissau = countryModel({
       by.jobs.workers.of({ doctors: 0.000607 }, 2022),
       estimatedBy(method.occupationSplitOwn, method.detailPublishedNurses, method.detailSplitUs),
     ),
-    pay: estimatedBy(method.healthPayRelation, method.payByOccupationUsSpread),
+    pay: estimatedBy(method.payByOccupationUsSpread, method.healthPayRelation),
     byIsco: by.jobs.byIsco.of(
       {
         '1': 2881,
@@ -225,26 +225,26 @@ export const guineaBissau = countryModel({
   taxation: normalTaxation.adjusted({
     brings: by.taxation.brings.imfWorld.of(
       {
-        income: 0.0082813,
-        social: 3.45366e-9,
-        profit: 0.0139784,
-        consumption: 0.0339507,
-        property: 0.00034275,
-        trade: 0.0120241,
         other: 0.00764058,
+        consumption: 0.0339507,
+        income: 0.0082813,
+        profit: 0.0139784,
+        property: 0.00034275,
+        social: 3.45366e-9,
+        trade: 0.0120241,
       },
       2025,
       {
         at: words(
           'IMF WoRLD, sector S1311MIXED, 2024: taxes G11 + social contributions as revenue G1 less taxes G11, grants G13 and other revenue G14, 8.83% of GDP; this kind is ',
           {
-            income: '10.9%',
-            social: '0.0%',
-            profit: '18.3%',
-            consumption: '44.5%',
-            property: '0.4%',
-            trade: '15.8%',
             other: '10.0%',
+            consumption: '44.5%',
+            income: '10.9%',
+            profit: '18.3%',
+            property: '0.4%',
+            social: '0.0%',
+            trade: '15.8%',
           },
           ' of the taxes, applied to tax_revenue',
         ),
@@ -291,20 +291,20 @@ export const guineaBissau = countryModel({
     travellersSpend: by.abroad.travellersSpend.of(0.0372238, 2024),
     sentHome: by.abroad.sentHome.of(0.0989064, 2024),
     sentAway: by.abroad.sentAway.of(0.0385634, 2024),
-    exportsBilledIn: by.abroad.exportsBilledIn.of({ USD: 0.2188, EUR: 0.7812, other: 0 }, 2023, {
+    exportsBilledIn: by.abroad.exportsBilledIn.of({ other: 0, EUR: 0.7812, USD: 0.2188 }, 2023, {
       note: note.exportsBilledIn7,
     }),
-    importsBilledIn: by.abroad.importsBilledIn.of({ USD: 0.1979, EUR: 0.8021, other: 0 }, 2023, {
+    importsBilledIn: by.abroad.importsBilledIn.of({ other: 0, EUR: 0.8021, USD: 0.1979 }, 2023, {
       note: note.importsBilledIn6,
     }),
     soldAtWorldPrice: estimatedBy(method.worldPriceShareFill),
     boughtAtWorldPrice: by.abroad.boughtAtWorldPrice.of(
-      { fuel: 0.1284, metals: 0.0051, food: 0.3419 },
+      { food: 0.3419, fuel: 0.1284, metals: 0.0051 },
       2018,
       {
         at: words(
           'World Bank ',
-          { fuel: 'TM.VAL.FUEL.ZS.UN', metals: 'TM.VAL.MMTL.ZS.UN', food: 'TM.VAL.FOOD.ZS.UN' },
+          { food: 'TM.VAL.FOOD.ZS.UN', fuel: 'TM.VAL.FUEL.ZS.UN', metals: 'TM.VAL.MMTL.ZS.UN' },
           ' x TM.VAL.MRCH.CD.WT / BM.GSR.GNFS.CD, mean of 2016, 2017, 2018',
         ),
         note: note.worldPriceShareImports2,
@@ -313,11 +313,11 @@ export const guineaBissau = countryModel({
     countryOwnsAbroad: by.abroad.countryOwnsAbroad.imfIipKinds.of(
       {
         all: 0.5291,
-        direct: 0.002347,
-        shares: 0.00006157,
         bonds: 0.08753,
+        direct: 0.002347,
         loans: 0.2477,
         reserves: 0.1915,
+        shares: 0.00006157,
       },
       2024,
       {
@@ -325,66 +325,66 @@ export const guineaBissau = countryModel({
           'IMF IIP, GNB, A_P, ',
           {
             all: 'IIP,',
-            direct: 'D,',
-            shares: 'P_F5_MV,',
             bonds: 'P_F3_MV,',
+            direct: 'D,',
             loans: 'O,',
             reserves: 'R,',
+            shares: 'P_F5_MV,',
           },
           ' US dollars, 2024',
         ),
       },
     ),
     countryOwesAbroad: by.abroad.countryOwesAbroad.of(
-      { all: 0.8791, direct: 0.1757, bonds: 0.2695, loans: 0.4339 },
+      { all: 0.8791, bonds: 0.2695, direct: 0.1757, loans: 0.4339 },
       2024,
       {
         at: words(
           'IMF IIP, GNB, L_P, ',
-          { all: 'IIP,', direct: 'D,', bonds: 'P_F3_MV,', loans: 'O,' },
+          { all: 'IIP,', bonds: 'P_F3_MV,', direct: 'D,', loans: 'O,' },
           ' US dollars, 2024',
         ),
       },
     ),
     earns: by.abroad.earns.of(
-      { all: 0.005386, direct: 0.0001707, bonds: 0.002749, loans: 0.002466 },
+      { all: 0.005386, bonds: 0.002749, direct: 0.0001707, loans: 0.002466 },
       2024,
       {
         at: words(
           'IMF BOP, GNB, CD_T, ',
-          { all: '_T_F_D4P,', direct: 'D_F_D4P,', bonds: 'P_F3_D41,', loans: 'O_F_D4P,' },
+          { all: '_T_F_D4P,', bonds: 'P_F3_D41,', direct: 'D_F_D4P,', loans: 'O_F_D4P,' },
           ' US dollars, 2024',
         ),
       },
     ),
     pays: by.abroad.pays.of(
-      { all: 0.01757, direct: 0.005065, bonds: 0.009959, loans: 0.002549 },
+      { all: 0.01757, bonds: 0.009959, direct: 0.005065, loans: 0.002549 },
       2024,
       {
         at: words(
           'IMF BOP, GNB, DB_T, ',
-          { all: '_T_F_D4P,', direct: 'D_F_D4P,', bonds: 'P_F3_D41,', loans: 'O_F_D4P,' },
+          { all: '_T_F_D4P,', bonds: 'P_F3_D41,', direct: 'D_F_D4P,', loans: 'O_F_D4P,' },
           ' US dollars, 2024',
         ),
       },
     ),
     rateOfOtherBanks: estimatedBy(method.policyRateAbroad),
-    stateDebtAbroadIn: by.abroad.stateDebtAbroadIn.of({ USD: 0.5999, EUR: 0, other: 0.4001 }, 2025),
+    stateDebtAbroadIn: by.abroad.stateDebtAbroadIn.of({ other: 0.4001, EUR: 0, USD: 0.5999 }, 2025),
     countryOwnsAbroadIn: estimatedBy(method.currencySharesFilled),
     countryOwesAbroadIn: estimatedBy(method.currencySharesFilled),
     agreements: by.abroad.agreements.wtoRta.of(
-      { rta_1086: 2019, rta_36: 1995, rta_97: 1997 },
+      { rta_36: 1995, rta_97: 1997, rta_1086: 2019 },
       2026,
       {
         at: words(
           'Export of all agreements, sheet 1, RTA ID ',
-          { rta_1086: '1086,', rta_36: '36,', rta_97: '97,' },
+          { rta_36: '36,', rta_97: '97,', rta_1086: '1086,' },
           ' columns Current signatories, Type and Entry into Force',
         ),
         note: {
-          rta_1086: 'African Continental Free Trade Area (AfCFTA): free trade in goods.',
           rta_36: 'Economic Community of West African States (ECOWAS): a customs union.',
           rta_97: 'West African Economic and Monetary Union (WAEMU): a customs union.',
+          rta_1086: 'African Continental Free Trade Area (AfCFTA): free trade in goods.',
         },
       },
     ),
@@ -393,12 +393,12 @@ export const guineaBissau = countryModel({
   links: {
     sellsTo: estimatedBy(method.tradeScaled),
     ownsCompaniesIn: joined(
-      by.links.ownsCompaniesIn.imfDip.of({ CIV: 3_769_000 }, 2023, {
+      by.links.ownsCompaniesIn.imfDip.of({ other: 1_292_000 }, 2023, {
+        note: 'All pairs come to 0 billion dollars, and the total of direct investment abroad in the record by kind to 0 billion dollars (2024), a difference of -0 billion dollars. Two things make that total larger: it leaves in the loans that companies abroad gave to their owners here, which this table takes off, and some countries value companies there at market prices and here by the books, as the USA does.',
+      }),
+      by.links.ownsCompaniesIn.imfDipMeasured.of({ CIV: 3_769_000 }, 2023, {
         at: 'IMF DIP, GNB, reported, OTWD_D_NETAL_FALL_ALL, counterpart CIV, 2023',
         note: '',
-      }),
-      by.links.ownsCompaniesIn.imfDipCompaniesOther.of({ other: 1_292_000 }, 2023, {
-        note: 'All pairs come to 0 billion dollars, and the total of direct investment abroad in the record by kind to 0 billion dollars (2024), a difference of -0 billion dollars. Two things make that total larger: it leaves in the loans that companies abroad gave to their owners here, which this table takes off, and some countries value companies there at market prices and here by the books, as the USA does.',
       }),
     ),
   },
@@ -491,7 +491,7 @@ export const guineaBissau = countryModel({
   farms: {
     capitalPerWorker: estimatedBy(method.farmCapital),
     workers: by.farms.workers.of(
-      { employees: 0.08665, employers: 0.003373, alone: 0.7944, helping: 0.1156 },
+      { alone: 0.7944, employees: 0.08665, employers: 0.003373, helping: 0.1156 },
       2018,
       {
         at: 'EMP_TEMP_SEX_STE_ECO_NB, BA:15635, ECO_AGGREGATE_AGR, 2018',
@@ -599,8 +599,8 @@ export const guineaBissau = countryModel({
     livesAs: by.households.livesAs.of(
       {
         alone: 0.009517,
-        couple: 0.07094,
         couple_children: 0.1298,
+        couple: 0.07094,
         parent_alone: 0.01821,
         wider: 0.7716,
       },
@@ -610,8 +610,8 @@ export const guineaBissau = countryModel({
           'GED_TWAP_HHT_NB, BA:15635, ',
           {
             alone: 'HHT_AGGREGATE_O,',
-            couple: 'HHT_AGGREGATE_C,',
             couple_children: 'HHT_AGGREGATE_K,',
+            couple: 'HHT_AGGREGATE_C,',
             parent_alone: 'HHT_AGGREGATE_L,',
             wider: 'HHT_AGGREGATE_E,',
           },
@@ -621,19 +621,19 @@ export const guineaBissau = countryModel({
     ),
     atWorkByHousehold: by.households.atWorkByHousehold.of(
       {
-        women: {
-          alone: 0.8116,
-          couple: 0.5541,
-          couple_children: 0.5323,
-          parent_alone: 0.7906,
-          wider: 0.6105,
-        },
         men: {
           alone: 0.7904,
-          couple: 0.7545,
           couple_children: 0.7673,
+          couple: 0.7545,
           parent_alone: 0.8971,
           wider: 0.7701,
+        },
+        women: {
+          alone: 0.8116,
+          couple_children: 0.5323,
+          couple: 0.5541,
+          parent_alone: 0.7906,
+          wider: 0.6105,
         },
       },
       2018,
@@ -641,16 +641,16 @@ export const guineaBissau = countryModel({
         at: words(
           'GED_PEPR_SEX_HHT_CHL_RT, BA:15635, ',
           {
-            'women.alone': 'SEX_F, HHT_AGGREGATE_O,',
             'men.alone': 'SEX_M, HHT_AGGREGATE_O,',
-            'women.couple': 'SEX_F, HHT_AGGREGATE_C,',
-            'men.couple': 'SEX_M, HHT_AGGREGATE_C,',
-            'women.couple_children': 'SEX_F, HHT_AGGREGATE_K,',
             'men.couple_children': 'SEX_M, HHT_AGGREGATE_K,',
-            'women.parent_alone': 'SEX_F, HHT_AGGREGATE_L,',
+            'men.couple': 'SEX_M, HHT_AGGREGATE_C,',
             'men.parent_alone': 'SEX_M, HHT_AGGREGATE_L,',
-            'women.wider': 'SEX_F, HHT_AGGREGATE_E,',
             'men.wider': 'SEX_M, HHT_AGGREGATE_E,',
+            'women.alone': 'SEX_F, HHT_AGGREGATE_O,',
+            'women.couple_children': 'SEX_F, HHT_AGGREGATE_K,',
+            'women.couple': 'SEX_F, HHT_AGGREGATE_C,',
+            'women.parent_alone': 'SEX_F, HHT_AGGREGATE_L,',
+            'women.wider': 'SEX_F, HHT_AGGREGATE_E,',
           },
           ' 2018',
         ),

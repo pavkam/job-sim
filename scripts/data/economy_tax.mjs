@@ -1,9 +1,9 @@
 // Taxes and social contributions of the whole state (general government) from the OECD Global Revenue Statistics, % of GDP.
 // Run: node scripts/data/economy_tax.mjs. Newest year per country in which its income taxes are split. Writes tax_revenue and tax_by_type to data/facts/economy_tax.csv, checks to data/checks/economy_tax.csv.
-import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
-import { readTable } from './lib/csv.mjs';
+import { mkdirSync } from 'node:fs';
 import { donors, median } from './lib/fill.mjs';
 import { curl } from './lib/download.mjs';
+import { existsSync, readFileSync, readTable, save, writeFileSync } from './lib/tables.mjs';
 
 const UA = 'Mozilla/5.0 (compatible; open-data-research/1.0)';
 const today = new Date().toISOString().slice(0, 10);
@@ -167,3 +167,4 @@ const kept = (line) => !imfCoverage.has(line.slice(0, 3));
 writeFileSync('data/facts/economy_tax.csv', 'iso3,indicator,category,value,unit,year,source_id,locator,quality,method_id,note\n' + facts.filter(kept).join('\n') + '\n');
 writeFileSync('data/checks/economy_tax.csv', 'iso3,indicator,category,check,second_source_id,second_value,difference_pct,result,checked_by,checked_on,note\n' + checks.filter(kept).join('\n') + '\n');
 console.log('countries', newest.size);
+await save();

@@ -6,10 +6,11 @@
 // (3) Chodorow-Reich and Karabarbounis, The Cyclicality of the Opportunity Cost of Employment (NBER WP 19678), Table 4.
 // (4) Hall and Milgrom, The Limited Influence of Unemployment on the Wage Bargain (authors' copy), equation (21).
 // Every quote and number is looked up in the text of the paper. Usage: node scripts/data/nonwork.mjs. RESUME=1 reuses data/raw/nonwork.
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { mkdirSync } from 'node:fs';
 import { quote } from './lib/csv.mjs';
 import { pdfText, quoteFrom } from './lib/pdf.mjs';
 import { curl } from './lib/download.mjs';
+import { existsSync, readFileSync, save, writeFileSync } from './lib/tables.mjs';
 
 const READ = '2026-12-30';
 const RAW = 'data/raw/nonwork/';
@@ -59,3 +60,4 @@ const csv = (head, rows) => head + '\n' + rows.map((r) => r.map(quote).join(',')
 writeFileSync('data/effects/nonwork.csv', csv('effect_id,cause,outcome,form,default,low,high,unit,lag_months,applies_to,source_ids,locator,confidence,note', effects));
 writeFileSync('data/sources/nonwork.csv', csv('source_id,title,publisher,url,accessed,licence', SOURCES.map((s) => [...s, READ, 'quoted for findings; the authors keep all rights'])));
 console.log(JSON.stringify({ model }));
+await save();

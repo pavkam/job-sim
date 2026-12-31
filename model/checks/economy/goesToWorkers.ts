@@ -2,31 +2,6 @@ import { check, type Check } from '../../kit/check';
 import * as from from '../../sources';
 
 export const goesToWorkers: readonly Check[] = [
-  check(
-    'recalculated',
-    'agrees',
-    'developer-2',
-    '2026-12-29',
-    'Worked out again from the words of the method by someone who did not enter it',
-  ).with(['value', 'off'], { TWN: [0.52942, 0], WLD: [0.537245, 0] }),
-  check(
-    'second_source',
-    'no_second_source',
-    'researcher-2',
-    '2026-12-30',
-    'A guess from other countries: there is nothing to compare it with',
-  )
-    .own()
-    .of({ TWN: 'whole' }),
-  check(
-    'second_source',
-    'no_second_source',
-    'researcher-2',
-    '2026-12-30',
-    'Nothing to compare it with',
-  )
-    .own()
-    .of({ WLD: 'whole' }),
   check('range', 'agrees', 'researcher-2', '2026-12-29', 'Labour share of GDP between 5% and 100%')
     .own()
     .of({
@@ -403,4 +378,29 @@ export const goesToWorkers: readonly Check[] = [
     VEN: [0.428571, 342.2, 342, 0.0969, 0.4286, 2025],
     ZMB: [0.390301, 50.5, 51, 0.2593, 0.3903, 2025],
   }),
+  check(
+    'recalculated',
+    'agrees',
+    'developer-2',
+    '2026-12-29',
+    'Worked out again from the words of the method by someone who did not enter it',
+  ).with(['value', 'off'], { TWN: [0.52942, 0], WLD: [0.537245, 0] }),
+  check(
+    'second_source',
+    'no_second_source',
+    'researcher-2',
+    '2026-12-30',
+    'A guess from other countries: there is nothing to compare it with',
+  )
+    .own()
+    .of({ TWN: 'whole' }),
+  check(
+    'second_source',
+    'no_second_source',
+    'researcher-2',
+    '2026-12-30',
+    'Nothing to compare it with',
+  )
+    .own()
+    .of({ WLD: 'whole' }),
 ];

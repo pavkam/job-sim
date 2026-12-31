@@ -15,7 +15,6 @@ const columns = [
   'mfg_process',
   'mfg_metal',
   'mfg_elec_veh',
-  'utilities',
   'construction',
   'wholesale',
   'retail',
@@ -44,6 +43,7 @@ const columns2 = [
   'mfg_process',
   'mfg_metal',
   'mfg_elec_veh',
+  'utilities',
   'construction',
   'wholesale',
   'retail',
@@ -243,41 +243,8 @@ const listEurostatNfaIndustry = measures(
 );
 
 export const capital = {
-  USA: listOecdFixedAssets.of(
-    row(columns)([
-      3.2309, 5.0988, 2.0201, 2.0201, 2.0201, 2.0201, 2.0201, 7.5878, 0.4019, 1.1162, 1.1162,
-      2.0551, 2.0551, 1.2952, 1.2952, 1.9749, 0.9604, 0.9604, 0.661, 0.7169, 0.7169, 0.8613, 9.7839,
-      0.6866, 1.2026, 1.2026, 2.5799,
-    ]),
-    2023,
-    {
-      at: words(
-        'OECD DSD_NAMAIN10@DF_TABLE9A, USA, S1, ISIC ',
-        {
-          agri: 'A,',
-          mining: 'B,',
-          utilities: 'D+E,',
-          construction: 'F,',
-          'wholesale retail': 'G,',
-          'transport logistics': 'H,',
-          'hotels food_service': 'I,',
-          info_comms: 'J,',
-          'banking insurance': 'K,',
-          real_estate: 'L,',
-          'legal_account prof_other': 'M,',
-          admin_support: 'N,',
-          public_admin: 'O,',
-          education: 'P,',
-          'health social_care': 'Q,',
-          arts_sport: 'R,',
-          rest: 'C,',
-        },
-        ' N11N less N111N, current prices, 2023, over DF_TABLE6 B1G of the same',
-      ),
-    },
-  ),
   AUS: listOecdFixedAssets.of(
-    row(columns2)([
+    row(columns)([
       3.5712, 3.9682, 1.5739, 1.5739, 1.5739, 1.5739, 1.5739, 0.492, 0.9081, 0.9081, 6.1032, 6.1032,
       1.5734, 1.5734, 4.7413, 0.7444, 0.7444, 1.2434, 0.6024, 0.6024, 0.2374, 3.4023, 2.0216,
       1.2115, 1.2115, 5.4841,
@@ -301,7 +268,7 @@ export const capital = {
     2023,
   ),
   BGR: listEurostatNfaIndustry.of(
-    row(columns)([
+    row(columns2)([
       2.0864, 4.9366, 2.3724, 2.3724, 2.3724, 2.3724, 2.3724, 2.7786, 2.2998, 1.2391, 1.2391,
       2.4994, 2.4994, 2.8412, 2.8412, 0.9008, 0.5377, 0.5377, 1.5796, 1.343, 1.343, 2.2001, 6.4789,
       0.9334, 0.6671, 0.6671, 2.518,
@@ -334,7 +301,7 @@ export const capital = {
     },
   ),
   CAN: listOecdFixedAssets.of(
-    row(columns2)([
+    row(columns)([
       1.6111, 3.8654, 0.7543, 0.7543, 0.7543, 0.7543, 0.7543, 0.2559, 0.4328, 0.4328, 2.9586,
       2.9586, 0.6632, 0.6632, 0.7364, 0.3207, 0.3207, 0.3882, 0.3607, 0.3607, 0.2146, 2.863, 1.5408,
       0.686, 0.686, 1.2409,
@@ -456,7 +423,7 @@ export const capital = {
     2023,
   ),
   HUN: listEurostatNfaIndustry.of(
-    row(columns)([
+    row(columns2)([
       6.3628, 3.0802, 3.8544, 3.8544, 3.8544, 3.8544, 3.8544, 8.2824, 1.3573, 1.9484, 1.9484,
       6.7585, 6.7585, 2.0695, 2.0695, 2.8336, 1.1092, 1.1092, 1.3934, 1.3475, 1.3475, 1.4495,
       13.1077, 3.284, 2.0409, 2.0409, 6.1576,
@@ -497,7 +464,7 @@ export const capital = {
     2023,
   ),
   ISL: listEurostatNfaIndustry.of(
-    row(columns)([
+    row(columns2)([
       2.4739, 3.0619, 2.0127, 2.0127, 2.0127, 2.0127, 2.0127, 7.3359, 1.1882, 0.6981, 0.6981,
       2.0375, 2.0375, 0.9893, 0.9893, 1.8371, 0.9074, 0.9074, 1.4811, 1.2696, 1.2696, 1.1996,
       9.5817, 0.0942, 0.1055, 0.1055, 0.5641,
@@ -610,7 +577,7 @@ export const capital = {
     },
   ),
   LTU: listEurostatNfaIndustry.of(
-    row(columns)([
+    row(columns2)([
       5.3253, 3.3426, 1.6302, 1.6302, 1.6302, 1.6302, 1.6302, 6.9574, 1.2451, 1.0061, 1.0061,
       2.4016, 2.4016, 1.1129, 1.1129, 1.9987, 0.4099, 0.4099, 2.6653, 1.2933, 1.2933, 1.9094,
       8.9963, 1.0385, 0.6081, 0.6081, 1.1592,
@@ -723,7 +690,7 @@ export const capital = {
     2023,
   ),
   ROU: listEurostatNfaIndustry.of(
-    row(columns)([
+    row(columns2)([
       4.3364, 7.8405, 3.945, 3.945, 3.945, 3.945, 3.945, 4.7218, 1.6678, 2.0086, 2.0086, 5.2391,
       5.2391, 3.6678, 3.6678, 1.308, 1.6186, 1.6186, 0.9752, 0.8199, 0.8199, 1.6349, 11.7308,
       1.6503, 1.4672, 1.4672, 7.3256,
@@ -772,7 +739,7 @@ export const capital = {
     2023,
   ),
   SWE: listEurostatNfaIndustry.of(
-    row(columns)([
+    row(columns2)([
       8.1042, 2.5592, 1.9985, 1.9985, 1.9985, 1.9985, 1.9985, 9.5246, 0.841, 1.2379, 1.2379, 6.9277,
       6.9277, 1.2893, 1.2893, 2.1459, 0.8191, 0.8191, 3.2348, 1.1531, 1.1531, 0.9419, 7.2092, 1.396,
       0.9419, 0.9419, 3.2689,
@@ -801,6 +768,39 @@ export const capital = {
           rest: 'C,',
         },
         ' N11N less N111N (fixed assets without dwellings, net, current replacement cost, CRC_MNAC), 2023, over nama_10_a64 B1G CP_MNAC of the same',
+      ),
+    },
+  ),
+  USA: listOecdFixedAssets.of(
+    row(columns2)([
+      3.2309, 5.0988, 2.0201, 2.0201, 2.0201, 2.0201, 2.0201, 7.5878, 0.4019, 1.1162, 1.1162,
+      2.0551, 2.0551, 1.2952, 1.2952, 1.9749, 0.9604, 0.9604, 0.661, 0.7169, 0.7169, 0.8613, 9.7839,
+      0.6866, 1.2026, 1.2026, 2.5799,
+    ]),
+    2023,
+    {
+      at: words(
+        'OECD DSD_NAMAIN10@DF_TABLE9A, USA, S1, ISIC ',
+        {
+          agri: 'A,',
+          mining: 'B,',
+          utilities: 'D+E,',
+          construction: 'F,',
+          'wholesale retail': 'G,',
+          'transport logistics': 'H,',
+          'hotels food_service': 'I,',
+          info_comms: 'J,',
+          'banking insurance': 'K,',
+          real_estate: 'L,',
+          'legal_account prof_other': 'M,',
+          admin_support: 'N,',
+          public_admin: 'O,',
+          education: 'P,',
+          'health social_care': 'Q,',
+          arts_sport: 'R,',
+          rest: 'C,',
+        },
+        ' N11N less N111N, current prices, 2023, over DF_TABLE6 B1G of the same',
       ),
     },
   ),

@@ -8,17 +8,17 @@ import * as note from '../../notes';
 import * as from from '../../sources';
 import type { ByCountry } from '../../kit/estimate';
 
-const listIlostatForeignBorn = guesses(
-  'share',
-  from.ilostatForeignBorn,
-  'ILOSTAT EMP_TEMP_SEX_OCU_CBR_NB_A, {year}, survey BA:453, ISCO-08 major groups weighted by EMP_TEMP_SEX_OC2_NB_A {year}',
-  { error: noneKnown, note: note.foreignBornShareByGroup2, method: method.migrantsByGroup },
-);
 const listOurFill = guesses(
   'share',
   from.ourFill,
   'UN migrant stock 0.2% of the population (SM.POP.TOTL.ZS 2024) x 0.66, the median ratio of workers to population in 14 countries (Low income); groups in the pattern of 14 countries: Low income',
   { error: noneKnown, note: note.foreignBornShareByGroup, method: method.migrantsFill },
+);
+const listIlostatForeignBorn = guesses(
+  'share',
+  from.ilostatForeignBorn,
+  'ILOSTAT EMP_TEMP_SEX_OCU_CBR_NB_A, {year}, survey BA:13951, ISCO-08 major groups weighted by EMP_TEMP_SEX_OC2_NB_A {year}',
+  { error: noneKnown, note: note.foreignBornShareByGroup2, method: method.migrantsByGroup },
 );
 const listEurostatPermits = guesses(
   'share',
@@ -28,10 +28,6 @@ const listEurostatPermits = guesses(
 );
 
 export const bornAbroadByGroup = {
-  USA: listIlostatForeignBorn.of(
-    row(GROUPS)([0.3362, 0.2672, 0.2878, 0.2079, 0.1791, 0.1409, 0.1782, 0.1629]),
-    2025,
-  ),
   AFG: listOurFill.of(
     row(GROUPS)([0.0009, 0.0016, 0.0015, 0.0018, 0.0019, 0.0014, 0.0022, 0.0019]),
     2025,
@@ -39,9 +35,6 @@ export const bornAbroadByGroup = {
   AGO: listIlostatForeignBorn.of(
     row(GROUPS)([0.0034, 0.0347, 0.0265, 0.018, 0.0146, 0.012, 0.0229, 0.0421]),
     2025,
-    {
-      at: 'ILOSTAT EMP_TEMP_SEX_OCU_CBR_NB_A, 2025, survey BA:13951, ISCO-08 major groups weighted by EMP_TEMP_SEX_OC2_NB_A 2025',
-    },
   ),
   ALB: listIlostatForeignBorn.of(
     row(GROUPS)([0.0004, 0.0014, 0.0018, 0.0018, 0.0055, 0.0009, 0.0067, 0.005]),
@@ -1196,6 +1189,13 @@ export const bornAbroadByGroup = {
     2024,
     {
       at: 'ILOSTAT EMP_TEMP_SEX_OCU_CBR_NB_A, 2024, survey BA:16753, ISCO-08 major groups weighted by EMP_TEMP_SEX_OC2_NB_A 2025',
+    },
+  ),
+  USA: listIlostatForeignBorn.of(
+    row(GROUPS)([0.3362, 0.2672, 0.2878, 0.2079, 0.1791, 0.1409, 0.1782, 0.1629]),
+    2025,
+    {
+      at: 'ILOSTAT EMP_TEMP_SEX_OCU_CBR_NB_A, 2025, survey BA:453, ISCO-08 major groups weighted by EMP_TEMP_SEX_OC2_NB_A 2025',
     },
   ),
   UZB: listOurFill.of(

@@ -7,9 +7,10 @@
 // (3) Ito and Tran, Managing the yield curve in a financially globalized world (RIETI DP 19-E-012, 2019): developing countries.
 // Quotes and table values are checked in the text of each paper. Usage: node scripts/data/debt_costs.mjs. RESUME=1 reuses data/raw/debt.
 import { execFileSync } from 'node:child_process';
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { mkdirSync } from 'node:fs';
 import { quote } from './lib/csv.mjs';
 import { curl } from './lib/download.mjs';
+import { existsSync, readFileSync, save, writeFileSync } from './lib/tables.mjs';
 
 const READ = '2026-12-30';
 const UA = 'Mozilla/5.0 (data research)';
@@ -114,3 +115,4 @@ const formulas = readFileSync('data/formulas/methods.csv', 'utf8').split('\n').f
 const have = new Set(formulas.map((l) => l.split(',')[0]));
 writeFileSync('data/formulas/methods.csv', [...formulas, ...TEX.filter((t) => !have.has(t[0])).map((t) => t.map(quote).join(','))].join('\n') + '\n');
 console.log(JSON.stringify({ pass, aclPass, perDebt, DD1 }));
+await save();

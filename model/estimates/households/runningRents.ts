@@ -5,17 +5,17 @@ import * as method from '../../methods';
 import * as from from '../../sources';
 import type { ByCountry } from '../../kit/estimate';
 
-const listOecdPh61 = guesses('share', from.oecdPh61, 'PH6.1, table PH6.1.1, {country}, remark', {
-  error: noneKnown,
-  note: 'No rule for the rent within a lease is named, and a lease typically runs 12 months. So we take the rent as set anew at its end.',
-  method: method.rentRunningRule,
-});
 const listOurFill = guesses(
   'share',
   from.ourFill,
   'Filled: the most usual rule among 30 countries',
   { error: noneKnown, method: method.rentRuleFilled },
 );
+const listOecdPh61 = guesses('share', from.oecdPh61, 'PH6.1, table PH6.1.1, {country}, remark', {
+  error: noneKnown,
+  note: 'No rule for the rent within a lease is named, and a lease typically runs 12 months. So we take the rent as set anew at its end.',
+  method: method.rentRunningRule,
+});
 
 const shared = estimated(
   share({ prices: 1 }),
@@ -28,9 +28,6 @@ const shared = estimated(
 );
 
 export const runningRents = {
-  USA: listOecdPh61.of({ contract_end: 1 }, 2023, {
-    at: 'PH6.1, table PH6.1.2, United States, typical minimum duration',
-  }),
   AFG: listOurFill.of({ prices: 1 }, 2024),
   AGO: listOurFill.of({ prices: 1 }, 2024),
   ALB: listOurFill.of({ prices: 1 }, 2024),
@@ -253,6 +250,9 @@ export const runningRents = {
   UGA: listOurFill.of({ prices: 1 }, 2024),
   UKR: listOurFill.of({ prices: 1 }, 2024),
   URY: listOurFill.of({ prices: 1 }, 2024),
+  USA: listOecdPh61.of({ contract_end: 1 }, 2023, {
+    at: 'PH6.1, table PH6.1.2, United States, typical minimum duration',
+  }),
   UZB: listOurFill.of({ prices: 1 }, 2024),
   VCT: listOurFill.of({ prices: 1 }, 2024),
   VEN: listOurFill.of({ prices: 1 }, 2024),

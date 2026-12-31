@@ -8,6 +8,6 @@ export const loansGrew: readonly Check[] = [
     '2026-12-30',
     'The same twelve months as the loans signed in household_loans_set_anew. No other publisher read',
   ).of({
-    'AUT BEL BGR CYP DEU EST ESP FIN FRA GRC HRV IRL ITA LTU LUX LVA MLT NLD PRT SVN SVK': 'whole',
+    'AUT BEL BGR CYP DEU ESP EST FIN FRA GRC HRV IRL ITA LTU LUX LVA MLT NLD PRT SVK SVN': 'whole',
   }),
 ];

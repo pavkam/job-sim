@@ -3,10 +3,11 @@
 // which count less spending. So the total stands here, and the fifths only split it.
 // Measured for places that publish rents paid (COICOP 04.1), else filled. Run after economy_rent_fill.mjs.
 // RESUME=1 uses the saved downloads. Downloads are parsed, never executed.
-import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
-import { readTable, toCsv } from './lib/csv.mjs';
+import { mkdirSync } from 'node:fs';
+import { toCsv } from './lib/csv.mjs';
 import { median } from './lib/fill.mjs';
 import { curl } from './lib/download.mjs';
+import { existsSync, readFileSync, readTable, readdirSync, save, writeFileSync } from './lib/tables.mjs';
 
 const RAW = 'data/raw/rent_accounts';
 const READ = '2026-12-30';
@@ -143,3 +144,4 @@ console.log(places.length + ' places, ' + known.size + ' known; times ' + TIMES.
 console.log([...known].map(([c, k]) => c + ' ' + pct(k.v) + ' ' + k.year + ' ' + k.source_id.split('_')[0] + (paid.get(c).measured ? ' survey ' : ' fill ') + pct(bySurvey(c))).join('; '));
 console.log(['BRA', 'IND', 'CHN', 'KOR', 'ZAF', 'NGA', 'CHE', 'TUR', 'RUS', 'SGP', 'HKG'].map((c) => c + ' ' + pct(facts.find((f) => f.iso3 === c).value)).join('; '));
 console.log('open:', checks.filter((x) => x.result === 'differs_open').map((x) => x.iso3 + ' ' + x.compared_value + '/' + x.second_value + ' ' + x.second_year).join(', '));
+await save();

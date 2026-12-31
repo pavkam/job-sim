@@ -3,6 +3,17 @@ import * as from from '../../sources';
 
 export const shortTimePay: readonly Check[] = [
   check(
+    'range',
+    'agrees',
+    'researcher-1',
+    '2026-12-30',
+    'From 0 to 1. Read in one place, so no second source',
+  )
+    .own()
+    .of({
+      'AUT BEL BRA CAN CHE DNK ESP FIN GRC IND IRL ISL ITA JPN KOR LIE NOR SWE TUR USA': 'whole',
+    }),
+  check(
     'second_source',
     'agrees',
     'researcher-1',
@@ -12,17 +23,6 @@ export const shortTimePay: readonly Check[] = [
   )
     .own()
     .with(['value', 'off'], { DEU: [0.6, 0] }),
-  check(
-    'range',
-    'agrees',
-    'researcher-1',
-    '2026-12-30',
-    'From 0 to 1. Read in one place, so no second source',
-  )
-    .own()
-    .of({
-      'AUT BEL CHE LIE DNK FIN GRC ISL IRL ITA NOR ESP SWE TUR BRA JPN USA CAN IND KOR': 'whole',
-    }),
   check(
     'second_source',
     'agrees',

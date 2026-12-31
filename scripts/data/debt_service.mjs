@@ -3,9 +3,10 @@
 // paid each year (the BIS instalment rule), and the debt service ratio of households and companies by country (BIS).
 // Usage: node scripts/data/debt_service.mjs (RESUME=1 reuses data/raw/fisher).
 import { execFileSync } from 'node:child_process';
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { mkdirSync } from 'node:fs';
 import { parseLine, quote } from './lib/csv.mjs';
 import { curl } from './lib/download.mjs';
+import { existsSync, readFileSync, save, writeFileSync } from './lib/tables.mjs';
 
 const READ = '2026-12-30';
 const WHO = 'job-shock-research-2';
@@ -89,3 +90,4 @@ writeFileSync('data/facts/economy_debt_service.csv', csv('iso3,indicator,categor
 writeFileSync('data/checks/economy_debt_service.csv', csv('iso3,indicator,category,check,second_source_id,second_value,difference_pct,result,checked_by,checked_on,note,second_year,compared_value', checks));
 writeFileSync('data/sources/debt_service.csv', csv('source_id,title,publisher,url,accessed,licence', SOURCES.map(([id, t, p, u, l]) => [id, t, p, u, READ, l])));
 console.log(JSON.stringify({ effects: effects.map((e) => [e[0], e[4], e[5], e[6]]), facts: facts.length, usa: facts.filter((f) => f[0] === 'USA').map((f) => [f[1], f[3], f[5]]) }));
+await save();

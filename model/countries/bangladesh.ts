@@ -35,7 +35,7 @@ export const bangladesh = countryModel({
     }),
     deathsOfWorkingAge: estimatedBy(method.workingAgeDeathsFromAdultMortality),
     suicides: by.population.suicides.of(2.81, 2021),
-    beliefs: by.population.beliefs.of({ muslim: 0.91, hindu: 0.08, other: 0.01 }, 2022, {
+    beliefs: by.population.beliefs.of({ other: 0.01, hindu: 0.08, muslim: 0.91 }, 2022, {
       at: 'The World Factbook, edition of January 2026, south-asia/bg, People and Society: Religions',
       note: 'The Factbook lists: Muslim 91%, Hindu 8%, other 1% (2022 est.). We add up the groups it names into seven.',
     }),
@@ -103,7 +103,7 @@ export const bangladesh = countryModel({
       at: 'ILR_CBCT_NOC_RT_A (XX:16045), 2020',
     }),
     workplaces: by.work.workplaces.iloWorkplaceSize.of(
-      { small: 0.769, middle: 0.07678, large: 0.1542 },
+      { large: 0.1542, middle: 0.07678, small: 0.769 },
       2017,
       {
         at: 'EMP_TEMP_SEX_ECO_EST_NB, BA:673, making, building, mines and power, and market services, 2017',
@@ -119,7 +119,7 @@ export const bangladesh = countryModel({
       by.jobs.workers.of({ doctors: 0.00173 }, 2023),
       estimatedBy(method.occupationSplitOwn, method.detailPublishedNurses, method.detailSplitUs),
     ),
-    pay: estimatedBy(method.healthPayRelation, method.payByOccupationUsSpread),
+    pay: estimatedBy(method.payByOccupationUsSpread, method.healthPayRelation),
     byIsco: by.jobs.byIsco.of(
       {
         '1': 946_108,
@@ -208,7 +208,7 @@ export const bangladesh = countryModel({
     stateOwesTo: estimatedBy(method.debtHoldersFill),
     invests: by.state.invests.wbInvestmentByOwner.of(0.06513, 2025),
     stateOwesIn: by.state.stateOwesIn.wbPublicDebtCurrency.of(
-      { own: 0.32605, other: 0.67395 },
+      { other: 0.67395, own: 0.32605 },
       2026,
     ),
   },
@@ -216,24 +216,24 @@ export const bangladesh = countryModel({
   taxation: normalTaxation.adjusted({
     brings: by.taxation.brings.oecdTaxes.of(
       {
-        income: 0.00531895,
-        social: 0,
-        profit: 0.0168489,
-        consumption: 0.0352271,
-        property: 0,
-        trade: 0.00664751,
         other: 0.000705131,
+        consumption: 0.0352271,
+        income: 0.00531895,
+        profit: 0.0168489,
+        property: 0,
+        social: 0,
+        trade: 0.00664751,
       },
       2025,
       {
         at: words(
           'OECD Global Revenue Statistics (DF_RSGLOBAL), sector S1311, 2024, 6.72% of GDP; this kind is ',
           {
+            other: '1.1%',
+            consumption: '54.4%',
             income: '8.2%',
             profit: '26.0%',
-            consumption: '54.4%',
             trade: '10.3%',
-            other: '1.1%',
             rest: '0.0%',
           },
           ' of the taxes, applied to tax_revenue',
@@ -310,34 +310,34 @@ export const bangladesh = countryModel({
     sentHome: by.abroad.sentHome.of(0.0742442, 2025),
     sentAway: by.abroad.sentAway.of(0.000361472, 2025),
     exportsBilledIn: by.abroad.exportsBilledIn.of(
-      { USD: 0.9695, EUR: 0.006043, other: 0.02443 },
+      { other: 0.02443, EUR: 0.006043, USD: 0.9695 },
       2023,
       { note: note.exportsBilledIn7 },
     ),
     importsBilledIn: by.abroad.importsBilledIn.of(
-      { USD: 0.831, EUR: 0.03874, other: 0.1303 },
+      { other: 0.1303, EUR: 0.03874, USD: 0.831 },
       2023,
       { note: note.importsBilledIn6 },
     ),
     soldAtWorldPrice: by.abroad.soldAtWorldPrice.of(
-      { fuel: 0.0078, metals: 0.0023, food: 0.0289 },
+      { food: 0.0289, fuel: 0.0078, metals: 0.0023 },
       2018,
       {
         at: words(
           'World Bank ',
-          { fuel: 'TX.VAL.FUEL.ZS.UN', metals: 'TX.VAL.MMTL.ZS.UN', food: 'TX.VAL.FOOD.ZS.UN' },
+          { food: 'TX.VAL.FOOD.ZS.UN', fuel: 'TX.VAL.FUEL.ZS.UN', metals: 'TX.VAL.MMTL.ZS.UN' },
           ' x TX.VAL.MRCH.CD.WT / BX.GSR.GNFS.CD, mean of 2016, 2017, 2018',
         ),
         note: 'Old: the country has not reported its trade since 2018.',
       },
     ),
     boughtAtWorldPrice: by.abroad.boughtAtWorldPrice.of(
-      { fuel: 0.0961, metals: 0.0327, food: 0.1459 },
+      { food: 0.1459, fuel: 0.0961, metals: 0.0327 },
       2018,
       {
         at: words(
           'World Bank ',
-          { fuel: 'TM.VAL.FUEL.ZS.UN', metals: 'TM.VAL.MMTL.ZS.UN', food: 'TM.VAL.FOOD.ZS.UN' },
+          { food: 'TM.VAL.FOOD.ZS.UN', fuel: 'TM.VAL.FUEL.ZS.UN', metals: 'TM.VAL.MMTL.ZS.UN' },
           ' x TM.VAL.MRCH.CD.WT / BM.GSR.GNFS.CD, mean of 2016, 2017, 2018',
         ),
         note: note.worldPriceShareImports2,
@@ -346,22 +346,22 @@ export const bangladesh = countryModel({
     countryOwnsAbroad: by.abroad.countryOwnsAbroad.imfIipKinds.of(
       {
         all: 0.08212,
-        direct: 0.001662,
-        shares: 0.0002032,
         bonds: 0,
+        derivatives: 0,
+        direct: 0.001662,
         loans: 0.01783,
         reserves: 0.06243,
-        derivatives: 0,
+        shares: 0.0002032,
       },
       2025,
     ),
     countryOwesAbroad: by.abroad.countryOwesAbroad.of(
-      { all: 0.289, direct: 0.04385, shares: 0.001997, bonds: 0.001404, loans: 0.2418 },
+      { all: 0.289, bonds: 0.001404, direct: 0.04385, loans: 0.2418, shares: 0.001997 },
       2025,
       {
         at: words(
           'IMF IIP, BGD, L_P, ',
-          { all: 'IIP,', direct: 'D,', shares: 'P_F5_MV,', bonds: 'P_F3_MV,', loans: 'O,' },
+          { all: 'IIP,', bonds: 'P_F3_MV,', direct: 'D,', loans: 'O,', shares: 'P_F5_MV,' },
           ' US dollars, 2025',
         ),
       },
@@ -369,11 +369,11 @@ export const bangladesh = countryModel({
     earns: by.abroad.earns.of(
       {
         all: 0.003231,
-        direct: 0.004104,
-        shares: 8.839e-7,
         bonds: 0,
+        direct: 0.004104,
         loans: 0.0002036,
         reserves: -0.001078,
+        shares: 8.839e-7,
       },
       2025,
       {
@@ -384,13 +384,13 @@ export const bangladesh = countryModel({
       },
     ),
     pays: by.abroad.pays.of(
-      { all: 0.01501, direct: 0.009358, shares: 0.0001551, bonds: 0.0004738, loans: 0.005022 },
+      { all: 0.01501, bonds: 0.0004738, direct: 0.009358, loans: 0.005022, shares: 0.0001551 },
       2025,
     ),
     rateOfOtherBanks: estimatedBy(method.policyRateAbroad),
     sellsMachines: estimatedBy(method.machineExportSplit),
     stateDebtAbroadIn: by.abroad.stateDebtAbroadIn.of(
-      { USD: 0.7243, EUR: 0.02566, other: 0.25 },
+      { other: 0.25, EUR: 0.02566, USD: 0.7243 },
       2025,
       {
         note: words(
@@ -433,13 +433,9 @@ export const bangladesh = countryModel({
       at: 'Sum of 3 smaller pairs of the same source',
       note: 'All partners each below 0.1% of the GDP of BGD, 3 of them, added up.',
     }),
-    ownsCompaniesIn: by.links.ownsCompaniesIn.imfDipCompaniesOther.of(
-      { other: 315_500_000 },
-      2025,
-      {
-        note: 'All pairs come to 0.3 billion dollars, and the total of direct investment abroad in the record by kind to 0.8 billion dollars (2025), a difference of -0.4 billion dollars. Two things make that total larger: it leaves in the loans that companies abroad gave to their owners here, which this table takes off, and some countries value companies there at market prices and here by the books, as the USA does.',
-      },
-    ),
+    ownsCompaniesIn: by.links.ownsCompaniesIn.imfDip.of({ other: 315_500_000 }, 2025, {
+      note: 'All pairs come to 0.3 billion dollars, and the total of direct investment abroad in the record by kind to 0.8 billion dollars (2025), a difference of -0.4 billion dollars. Two things make that total larger: it leaves in the loans that companies abroad gave to their owners here, which this table takes off, and some countries value companies there at market prices and here by the books, as the USA does.',
+    }),
   },
 
   // What the country makes
@@ -527,7 +523,7 @@ export const bangladesh = countryModel({
   farms: {
     capitalPerWorker: estimatedBy(method.farmCapital),
     workers: by.farms.workers.of(
-      { employees: 0.1409, employers: 0.02634, alone: 0.7232, helping: 0.1096 },
+      { alone: 0.7232, employees: 0.1409, employers: 0.02634, helping: 0.1096 },
       2024,
       { at: 'EMP_TEMP_SEX_STE_ECO_NB, BA:673, ECO_AGGREGATE_AGR, 2024' },
     ),
@@ -632,8 +628,8 @@ export const bangladesh = countryModel({
     livesAs: by.households.livesAs.of(
       {
         alone: 0.008554,
-        couple: 0.04902,
         couple_children: 0.6075,
+        couple: 0.04902,
         parent_alone: 0.04307,
         wider: 0.2919,
       },
@@ -643,8 +639,8 @@ export const bangladesh = countryModel({
           'GED_TWAP_HHT_NB, BA:673, ',
           {
             alone: 'HHT_AGGREGATE_O,',
-            couple: 'HHT_AGGREGATE_C,',
             couple_children: 'HHT_AGGREGATE_K,',
+            couple: 'HHT_AGGREGATE_C,',
             parent_alone: 'HHT_AGGREGATE_L,',
             wider: 'HHT_AGGREGATE_E,',
           },
@@ -654,19 +650,19 @@ export const bangladesh = countryModel({
     ),
     atWorkByHousehold: by.households.atWorkByHousehold.of(
       {
-        women: {
-          alone: 0.5989,
-          couple: 0.4217,
-          couple_children: 0.4206,
-          parent_alone: 0.4963,
-          wider: 0.4056,
-        },
         men: {
           alone: 0.8794,
-          couple: 0.9595,
           couple_children: 0.9714,
+          couple: 0.9595,
           parent_alone: 0.7728,
           wider: 0.9269,
+        },
+        women: {
+          alone: 0.5989,
+          couple_children: 0.4206,
+          couple: 0.4217,
+          parent_alone: 0.4963,
+          wider: 0.4056,
         },
       },
       2017,
@@ -674,16 +670,16 @@ export const bangladesh = countryModel({
         at: words(
           'GED_PEPR_SEX_HHT_CHL_RT, BA:673, ',
           {
-            'women.alone': 'SEX_F, HHT_AGGREGATE_O,',
             'men.alone': 'SEX_M, HHT_AGGREGATE_O,',
-            'women.couple': 'SEX_F, HHT_AGGREGATE_C,',
-            'men.couple': 'SEX_M, HHT_AGGREGATE_C,',
-            'women.couple_children': 'SEX_F, HHT_AGGREGATE_K,',
             'men.couple_children': 'SEX_M, HHT_AGGREGATE_K,',
-            'women.parent_alone': 'SEX_F, HHT_AGGREGATE_L,',
+            'men.couple': 'SEX_M, HHT_AGGREGATE_C,',
             'men.parent_alone': 'SEX_M, HHT_AGGREGATE_L,',
-            'women.wider': 'SEX_F, HHT_AGGREGATE_E,',
             'men.wider': 'SEX_M, HHT_AGGREGATE_E,',
+            'women.alone': 'SEX_F, HHT_AGGREGATE_O,',
+            'women.couple_children': 'SEX_F, HHT_AGGREGATE_K,',
+            'women.couple': 'SEX_F, HHT_AGGREGATE_C,',
+            'women.parent_alone': 'SEX_F, HHT_AGGREGATE_L,',
+            'women.wider': 'SEX_F, HHT_AGGREGATE_E,',
           },
           ' 2017',
         ),

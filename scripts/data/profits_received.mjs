@@ -6,9 +6,10 @@
 // Writes data/facts/countries_profits_received.csv, data/checks/countries_profits_received.csv,
 // data/methods/countries_profits_received.csv and data/effects/profits_received.csv.
 // RESUME=1 uses the saved downloads. Downloads are parsed, never executed.
-import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
-import { readTable, toCsv } from './lib/csv.mjs';
+import { mkdirSync } from 'node:fs';
+import { toCsv } from './lib/csv.mjs';
 import { curl } from './lib/download.mjs';
+import { existsSync, readFileSync, readTable, readdirSync, save, writeFileSync } from './lib/tables.mjs';
 
 const RAW = 'data/raw/banks';
 const READ = '2026-12-30';
@@ -145,3 +146,4 @@ writeFileSync('data/methods/countries_profits_received.csv', toCsv(['method_id',
 ]));
 const credit = [...measured.entries()].filter(([, m]) => !m.estimated);
 console.log('facts', facts.length, 'measured', credit.length, 'from income', fromIncome.length, 'reference', weighted.toFixed(4), 'plain', plain.toFixed(4), 'noNLD', weightedNoNld.toFixed(4), 'median', quantile(credit.map(([, m]) => m.value), 0.5).toFixed(4));
+await save();

@@ -1,8 +1,9 @@
 // What sets the pace at which companies of a country can take up machines and AI: electricity, internet, and how many people work together.
 // Run: node scripts/data/workplaces.mjs (RESUME=1 reuses the downloads in data/raw/workplaces)
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
-import { parseLine, quote, readTable } from './lib/csv.mjs';
+import { mkdirSync } from 'node:fs';
+import { parseLine, quote } from './lib/csv.mjs';
 import { curl } from './lib/download.mjs';
+import { existsSync, readFileSync, readTable, save, writeFileSync } from './lib/tables.mjs';
 
 const READ = '2026-12-30';
 const WHO = 'researcher-2';
@@ -198,3 +199,4 @@ for (const f of facts) {
   count[f[1] + ' ' + f[6]] = (count[f[1] + ' ' + f[6]] ?? 0) + (f[2] === '' || f[2] === 'small' ? 1 : 0);
 }
 console.log(JSON.stringify({ count, unclear: unclear.filter((iso) => !sizes[iso]), split, five, checks: checks.reduce((a, c) => ((a[c[7]] = (a[c[7]] ?? 0) + 1), a), {}) }));
+await save();

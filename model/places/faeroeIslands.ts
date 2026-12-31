@@ -27,7 +27,7 @@ export const faeroeIslands = placeOnMap({
     }),
     deathsOfWorkingAge: estimatedBy(method.workingAgeDeathsFromAdultMortality),
     beliefs: by.population.beliefs.of(
-      { christian: 0.87, unaffiliated: 0.037, other: 0.098 },
+      { other: 0.098, christian: 0.87, unaffiliated: 0.037 },
       2011,
       {
         at: 'The World Factbook, edition of January 2026, europe/fo, People and Society: Religions',
@@ -82,11 +82,11 @@ export const faeroeIslands = placeOnMap({
     countryOwnsAbroad: by.abroad.countryOwnsAbroad.imfIipKinds.of(
       {
         all: 1.756,
-        direct: 0.382,
-        shares: 0.6056,
         bonds: 0.3514,
-        loans: 0.4145,
         derivatives: 0.002949,
+        direct: 0.382,
+        loans: 0.4145,
+        shares: 0.6056,
       },
       2025,
       {
@@ -94,11 +94,11 @@ export const faeroeIslands = placeOnMap({
           'IMF IIP, FRO, A_P, ',
           {
             all: 'IIP,',
-            direct: 'D,',
-            shares: 'P_F5_MV,',
             bonds: 'P_F3_MV,',
-            loans: 'O,',
             derivatives: 'F_F7_T,',
+            direct: 'D,',
+            loans: 'O,',
+            shares: 'P_F5_MV,',
           },
           ' US dollars, 2025',
         ),
@@ -107,60 +107,60 @@ export const faeroeIslands = placeOnMap({
     countryOwesAbroad: by.abroad.countryOwesAbroad.of(
       {
         all: 1.399,
-        direct: 0.06315,
-        shares: 0.6007,
         bonds: 0.3321,
-        loans: 0.4005,
         derivatives: 0.002988,
+        direct: 0.06315,
+        loans: 0.4005,
+        shares: 0.6007,
       },
       2025,
     ),
     earns: by.abroad.earns.of(
-      { all: 0.03298, direct: 0.01679, shares: 0.008782, bonds: 0.005923, loans: 0.001486 },
+      { all: 0.03298, bonds: 0.005923, direct: 0.01679, loans: 0.001486, shares: 0.008782 },
       2025,
       {
         at: words(
           'IMF BOP, FRO, CD_T, ',
           {
             all: '_T_F_D4P,',
-            direct: 'D_F_D4P,',
-            shares: 'P_F5_D4S,',
             bonds: 'P_F3_D41,',
+            direct: 'D_F_D4P,',
             loans: 'O_F_D4P,',
+            shares: 'P_F5_D4S,',
           },
           ' US dollars, 2025',
         ),
       },
     ),
     pays: by.abroad.pays.of(
-      { all: 0.0245, direct: 0.004935, shares: 0.005678, bonds: 0.004739, loans: 0.009148 },
+      { all: 0.0245, bonds: 0.004739, direct: 0.004935, loans: 0.009148, shares: 0.005678 },
       2025,
     ),
     agreements: by.abroad.agreements.wtoRta.of(
-      { rta_1102: 2021, rta_112: 1997, rta_115: 1993, rta_116: 1995, rta_501: 2017, rta_566: 2006 },
+      { rta_112: 1997, rta_115: 1993, rta_116: 1995, rta_501: 2017, rta_566: 2006, rta_1102: 2021 },
       2026,
       {
         at: words(
           'Export of all agreements, sheet 1, RTA ID ',
           {
-            rta_1102: '1102,',
             rta_112: '112,',
             rta_115: '115,',
             rta_116: '116,',
             rta_501: '501,',
             rta_566: '566,',
+            rta_1102: '1102,',
           },
           ' columns Current signatories, Type and Entry into Force',
         ),
         note: words(
           '',
           {
-            rta_1102: 'United Kingdom - Faroe Islands:',
             rta_112: 'EU - Faroe Islands:',
             rta_115: 'Faroe Islands - Norway:',
             rta_116: 'Faroe Islands - Switzerland - Liechtenstein:',
             rta_501: 'Türkiye - Faroe Islands:',
             rta_566: 'Iceland - Faroe Islands:',
+            rta_1102: 'United Kingdom - Faroe Islands:',
           },
           ' free trade in goods.',
         ),
@@ -171,7 +171,11 @@ export const faeroeIslands = placeOnMap({
   links: {
     sellsTo: table.links.sellsTo.FRO,
     ownsCompaniesIn: joined(
-      by.links.ownsCompaniesIn.imfDip.of(
+      by.links.ownsCompaniesIn.imfDip.of({ other: 564_500 }, 2025, {
+        at: 'IMF DIP, reported by partners, INWD_D_NETLA_FALL_ALL, counterpart FRO, sum of 65 small pairs',
+        note: 'All pairs come to 2.5 billion dollars, and the total of direct investment abroad in the record by kind to 1.7 billion dollars (2025), a difference of 0.8 billion dollars. Two things make that total larger: it leaves in the loans that companies abroad gave to their owners here, which this table takes off, and some countries value companies there at market prices and here by the books, as the USA does.',
+      }),
+      by.links.ownsCompaniesIn.imfDipMeasured.of(
         { DNK: 63_750_000, ISL: 14_790_000, LTU: 6_510_000, MOZ: 863_500_000, NLD: 1_556_000_000 },
         2025,
         {
@@ -184,10 +188,6 @@ export const faeroeIslands = placeOnMap({
           }),
         },
       ),
-      by.links.ownsCompaniesIn.imfDipCompaniesOther.of({ other: 564_500 }, 2025, {
-        at: 'IMF DIP, reported by partners, INWD_D_NETLA_FALL_ALL, counterpart FRO, sum of 65 small pairs',
-        note: 'All pairs come to 2.5 billion dollars, and the total of direct investment abroad in the record by kind to 1.7 billion dollars (2025), a difference of 0.8 billion dollars. Two things make that total larger: it leaves in the loans that companies abroad gave to their owners here, which this table takes off, and some countries value companies there at market prices and here by the books, as the USA does.',
-      }),
     ),
   },
 

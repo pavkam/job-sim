@@ -3,9 +3,10 @@
 // from its central bank (CBC), the IMF World Economic Outlook and its statistics office (DGBAS).
 // Run: node scripts/data/economy_taiwan_money.mjs (RESUME=1 uses the saved pages). Writes data/facts, checks, sources and
 // methods/economy_taiwan_money.csv. Pages are read as text, never run.
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { mkdirSync } from 'node:fs';
 import { parseLine, toCsv } from './lib/csv.mjs';
 import { curl } from './lib/download.mjs';
+import { existsSync, readFileSync, save, writeFileSync } from './lib/tables.mjs';
 
 const RAW = 'data/raw/taiwan';
 const READ = '2026-12-30';
@@ -67,3 +68,4 @@ writeFileSync('data/methods/economy_taiwan_money.csv', toCsv(['method_id', 'titl
   { method_id: 'm_monetary_regime_taiwan', title: "Taiwan's kind of money policy", explanation: "The IMF sorts the money policy of its members into kinds, and Taiwan is not a member. Its central bank sets its own policy rate: in December 2026 it raised it by 0.125 points, and it says it does so to keep prices and the financial system stable and, within that, to help the economy grow. That is the kind the IMF calls a central bank that sets its own rate, so we give Taiwan that kind. It has no published inflation target.", formula: '', inputs: 'policy_rate' },
 ]));
 console.log('policy rate', rate, 'from', rateDay, '| inflation 2025', inflation, '| DGBAS December', dec);
+await save();

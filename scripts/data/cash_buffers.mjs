@@ -1,7 +1,8 @@
 // How long the cash of small companies lasts, by kind of business: the share with less than a month's worth, the share with three months or more, and the middle.
 // Run: node scripts/data/cash_buffers.mjs (RESUME=1 reuses the downloads in data/raw/cash_buffers)
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
-import { quote, readTable } from './lib/csv.mjs';
+import { mkdirSync } from 'node:fs';
+import { quote } from './lib/csv.mjs';
+import { existsSync, readFileSync, readTable, save, writeFileSync } from './lib/tables.mjs';
 import { curl } from './lib/download.mjs';
 import { readXlsx } from './lib/office.mjs';
 
@@ -160,3 +161,4 @@ const have = readFileSync('data/formulas/methods.csv', 'utf8');
 writeFileSync('data/formulas/methods.csv', have + (FORMULAS.some((m) => have.includes('\n' + m[0] + ',')) ? '' : csv(FORMULAS)));
 console.log(facts.length, 'numbers', JSON.stringify(checks.reduce((all, c) => ({ ...all, [c[7]]: (all[c[7]] ?? 0) + 1 }), {})));
 console.log(shown.join('\n'));
+await save();

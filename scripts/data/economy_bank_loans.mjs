@@ -7,9 +7,10 @@
 // The others publish a total alone, which stands in one row 'other'.
 // Pairs below 0.1% of the lender's GDP are in 'other' too. RESUME=1 uses the saved downloads, parsed and never executed.
 import { execSync } from 'node:child_process';
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
-import { parseLine, readTable, toCsv } from './lib/csv.mjs';
+import { mkdirSync } from 'node:fs';
+import { parseLine, toCsv } from './lib/csv.mjs';
 import { curl } from './lib/download.mjs';
+import { existsSync, readFileSync, readTable, save, writeFileSync } from './lib/tables.mjs';
 
 const RAW = 'data/raw/bank_claims';
 const READ = '2026-12-30';
@@ -135,3 +136,4 @@ out('sources', ['source_id', 'title', 'publisher', 'url', 'accessed', 'licence']
 ]);
 console.log(facts.length, 'facts;', pairs, 'pairs;', borrowers, 'borrowers;', checks.filter((c) => c.result === 'differs_open').map((c) => c.iso3 + ' ' + c.category + ' ' + c.difference_pct).join(', '));
 console.log(report.join(' | '));
+await save();

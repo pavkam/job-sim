@@ -35,7 +35,7 @@ export const coteDIvoire = countryModel({
     deathsOfWorkingAge: estimatedBy(method.workingAgeDeathsFromAdultMortality),
     suicides: by.population.suicides.of(7.39, 2021),
     beliefs: by.population.beliefs.of(
-      { christian: 0.339, muslim: 0.429, unaffiliated: 0.191, other: 0.041 },
+      { other: 0.041, christian: 0.339, muslim: 0.429, unaffiliated: 0.191 },
       2014,
       {
         at: 'The World Factbook, edition of January 2026, africa/iv, People and Society: Religions',
@@ -44,16 +44,16 @@ export const coteDIvoire = countryModel({
     ),
     cameFrom: by.population.cameFrom.of(
       {
-        BFA: 0.6321,
-        MLI: 0.1401,
-        GIN: 0.0388,
-        NER: 0.034,
-        GHA: 0.0338,
-        TGO: 0.0331,
         BEN: 0.0261,
+        BFA: 0.6321,
+        GHA: 0.0338,
+        GIN: 0.0388,
+        LBR: 0.0056,
+        MLI: 0.1401,
+        NER: 0.034,
         NGA: 0.0211,
         SEN: 0.0112,
-        LBR: 0.0056,
+        TGO: 0.0331,
       },
       2024,
     ),
@@ -117,7 +117,7 @@ export const coteDIvoire = countryModel({
     ageWithoutCitizenship: estimatedBy(method.noncitizenAge),
     lowestPay: estimatedBy(method.minimumToMiddle),
     workplaces: by.work.workplaces.iloWorkplaceSize.of(
-      { small: 0.8872, middle: 0.06242, large: 0.05038 },
+      { large: 0.05038, middle: 0.06242, small: 0.8872 },
       2017,
       {
         at: 'EMP_TEMP_SEX_ECO_EST_NB, BA:14098, making, building, mines and power, and market services, 2017',
@@ -139,7 +139,7 @@ export const coteDIvoire = countryModel({
       ),
       estimatedBy(method.occupationSplitOwn, method.detailPublishedNurses, method.detailSplitUs),
     ),
-    pay: estimatedBy(method.healthPayRelation, method.payByOccupationUsSpread),
+    pay: estimatedBy(method.payByOccupationUsSpread, method.healthPayRelation),
     byIsco: by.jobs.byIsco.of(
       {
         '1': 23_210,
@@ -237,7 +237,7 @@ export const coteDIvoire = countryModel({
     trusted: estimatedBy(method.gapMedianPeers),
     assetsAbroad: by.state.assetsAbroad.of(0, 2024),
     stateOwesTo: by.state.stateOwesTo.imfMfs.of(
-      { abroad: 0.6191, central_bank: 0.1125, banks: 0.2257, funds: 0, others: 0.04279 },
+      { abroad: 0.6191, banks: 0.2257, central_bank: 0.1125, funds: 0, others: 0.04279 },
       2025,
       {
         note: {
@@ -251,13 +251,13 @@ export const coteDIvoire = countryModel({
     ),
     invests: by.state.invests.wbInvestmentByOwner.of(0.07374, 2025),
     stateOwesIn: by.state.stateOwesIn.wbPublicDebtCurrency.of(
-      { own: 0.48524, other: 0.51476 },
+      { other: 0.51476, own: 0.48524 },
       2026,
       {
         at: 'Quarterly Public Sector Debt, DP.DOD.DECN.CR.CG.CD and DP.DOD.DECF.CR.CG.CD, 2026Q2',
         note: words(
           '',
-          { own: 'Debt', other: 'All foreign money together: the source does not split it. Debt' },
+          { other: 'All foreign money together: the source does not split it. Debt', own: 'Debt' },
           ' of the central government only.',
         ),
       },
@@ -271,26 +271,26 @@ export const coteDIvoire = countryModel({
   taxation: normalTaxation.adjusted({
     brings: by.taxation.brings.oecdTaxes.of(
       {
-        income: 0.000573504,
-        social: 0,
-        profit: 0.0234195,
-        consumption: 0.0514065,
-        property: 0.00477014,
-        trade: 0.031807,
         other: 0.0161215,
+        consumption: 0.0514065,
+        income: 0.000573504,
+        profit: 0.0234195,
+        property: 0.00477014,
+        social: 0,
+        trade: 0.031807,
       },
       2025,
       {
         at: words(
           'OECD Global Revenue Statistics (DF_RSGLOBAL), sector S1311, 2024, 12.36% of GDP; this kind is ',
           {
-            income: '0.4%',
-            social: '0.0%',
-            profit: '18.3%',
-            consumption: '40.1%',
-            property: '3.7%',
-            trade: '24.8%',
             other: '12.6%',
+            consumption: '40.1%',
+            income: '0.4%',
+            profit: '18.3%',
+            property: '3.7%',
+            social: '0.0%',
+            trade: '24.8%',
           },
           ' of the taxes, applied to tax_revenue',
         ),
@@ -344,33 +344,33 @@ export const coteDIvoire = countryModel({
     sentHome: by.abroad.sentHome.of(0.0203272, 2024),
     sentAway: by.abroad.sentAway.of(0.0235, 2024),
     exportsBilledIn: by.abroad.exportsBilledIn.of(
-      { USD: 0.2011, EUR: 0.7987, other: 0.0002368 },
+      { other: 0.0002368, EUR: 0.7987, USD: 0.2011 },
       2023,
       { note: note.exportsBilledIn7 },
     ),
     importsBilledIn: by.abroad.importsBilledIn.of(
-      { USD: 0.1303, EUR: 0.8697, other: 1.907e-8 },
+      { other: 1.907e-8, EUR: 0.8697, USD: 0.1303 },
       2023,
       { note: note.importsBilledIn6 },
     ),
     soldAtWorldPrice: by.abroad.soldAtWorldPrice.of(
-      { fuel: 0.1579, metals: 0.009, food: 0.4369 },
+      { food: 0.4369, fuel: 0.1579, metals: 0.009 },
       2024,
       {
         at: words(
           'World Bank ',
-          { fuel: 'TX.VAL.FUEL.ZS.UN', metals: 'TX.VAL.MMTL.ZS.UN', food: 'TX.VAL.FOOD.ZS.UN' },
+          { food: 'TX.VAL.FOOD.ZS.UN', fuel: 'TX.VAL.FUEL.ZS.UN', metals: 'TX.VAL.MMTL.ZS.UN' },
           ' x TX.VAL.MRCH.CD.WT / BX.GSR.GNFS.CD, mean of 2022, 2023, 2024',
         ),
       },
     ),
     boughtAtWorldPrice: by.abroad.boughtAtWorldPrice.of(
-      { fuel: 0.2258, metals: 0.0078, food: 0.1569 },
+      { food: 0.1569, fuel: 0.2258, metals: 0.0078 },
       2024,
       {
         at: words(
           'World Bank ',
-          { fuel: 'TM.VAL.FUEL.ZS.UN', metals: 'TM.VAL.MMTL.ZS.UN', food: 'TM.VAL.FOOD.ZS.UN' },
+          { food: 'TM.VAL.FOOD.ZS.UN', fuel: 'TM.VAL.FUEL.ZS.UN', metals: 'TM.VAL.MMTL.ZS.UN' },
           ' x TM.VAL.MRCH.CD.WT / BM.GSR.GNFS.CD, mean of 2022, 2023, 2024',
         ),
       },
@@ -378,45 +378,45 @@ export const coteDIvoire = countryModel({
     countryOwnsAbroad: by.abroad.countryOwnsAbroad.imfIipKinds.of(
       {
         all: 0.2494,
-        direct: 0.04061,
-        shares: 0.002192,
         bonds: 0.0348,
+        derivatives: 0.000001563,
+        direct: 0.04061,
         loans: 0.05145,
         reserves: 0.1203,
-        derivatives: 0.000001563,
+        shares: 0.002192,
       },
       2024,
     ),
     countryOwesAbroad: by.abroad.countryOwesAbroad.of(
       {
         all: 0.7456,
-        direct: 0.2125,
-        shares: 0.001143,
         bonds: 0.1649,
-        loans: 0.367,
         derivatives: 0,
+        direct: 0.2125,
+        loans: 0.367,
+        shares: 0.001143,
       },
       2024,
     ),
     earns: by.abroad.earns.of(
       {
         all: 0.007753,
-        direct: 0.00371,
-        shares: 0.00009771,
         bonds: 0.003356,
+        direct: 0.00371,
         loans: 0.0005899,
         reserves: 0,
+        shares: 0.00009771,
       },
       2024,
     ),
     pays: by.abroad.pays.of(
-      { all: 0.05263, direct: 0.0319, shares: 0.0001079, bonds: 0.008781, loans: 0.01185 },
+      { all: 0.05263, bonds: 0.008781, direct: 0.0319, loans: 0.01185, shares: 0.0001079 },
       2024,
     ),
     rateOfOtherBanks: estimatedBy(method.policyRateAbroad),
     sellsMachines: estimatedBy(method.machineExportSplit),
     stateDebtAbroadIn: by.abroad.stateDebtAbroadIn.of(
-      { USD: 0.3005, EUR: 0.5753, other: 0.1242 },
+      { other: 0.1242, EUR: 0.5753, USD: 0.3005 },
       2025,
       {
         note: words(
@@ -432,20 +432,20 @@ export const coteDIvoire = countryModel({
     countryOwnsAbroadIn: estimatedBy(method.currencySharesFilled),
     countryOwesAbroadIn: estimatedBy(method.currencySharesFilled),
     agreements: by.abroad.agreements.wtoRta.of(
-      { rta_1086: 2019, rta_1100: 2021, rta_36: 1995, rta_623: 2016, rta_97: 2000 },
+      { rta_36: 1995, rta_97: 2000, rta_623: 2016, rta_1086: 2019, rta_1100: 2021 },
       2026,
       {
         at: words(
           'Export of all agreements, sheet 1, RTA ID ',
-          { rta_1086: '1086,', rta_1100: '1100,', rta_36: '36,', rta_623: '623,', rta_97: '97,' },
+          { rta_36: '36,', rta_97: '97,', rta_623: '623,', rta_1086: '1086,', rta_1100: '1100,' },
           ' columns Current signatories, Type and Entry into Force',
         ),
         note: {
+          rta_36: 'Economic Community of West African States (ECOWAS): a customs union.',
+          rta_97: 'West African Economic and Monetary Union (WAEMU): a customs union.',
+          rta_623: "EU - Côte d'Ivoire: free trade in goods.",
           rta_1086: 'African Continental Free Trade Area (AfCFTA): free trade in goods.',
           rta_1100: "United Kingdom - Côte d'Ivoire: free trade in goods.",
-          rta_36: 'Economic Community of West African States (ECOWAS): a customs union.',
-          rta_623: "EU - Côte d'Ivoire: free trade in goods.",
-          rta_97: 'West African Economic and Monetary Union (WAEMU): a customs union.',
         },
       },
     ),
@@ -454,7 +454,10 @@ export const coteDIvoire = countryModel({
   links: {
     sellsTo: table.links.sellsTo.CIV,
     ownsCompaniesIn: joined(
-      by.links.ownsCompaniesIn.imfDip.of(
+      by.links.ownsCompaniesIn.imfDip.of({ other: 726_600_000 }, 2025, {
+        note: 'All pairs come to 3.8 billion dollars, and the total of direct investment abroad in the record by kind to 4.1 billion dollars (2024), a difference of -0.2 billion dollars. Two things make that total larger: it leaves in the loans that companies abroad gave to their owners here, which this table takes off, and some countries value companies there at market prices and here by the books, as the USA does.',
+      }),
+      by.links.ownsCompaniesIn.imfDipMeasured.of(
         {
           BEN: 109_000_000,
           BFA: 535_100_000,
@@ -471,9 +474,6 @@ export const coteDIvoire = countryModel({
         2025,
         { at: 'IMF DIP, CIV, reported, OTWD_D_NETAL_FALL_ALL, counterpart {cell}, 2025', note: '' },
       ),
-      by.links.ownsCompaniesIn.imfDipCompaniesOther.of({ other: 726_600_000 }, 2025, {
-        note: 'All pairs come to 3.8 billion dollars, and the total of direct investment abroad in the record by kind to 4.1 billion dollars (2024), a difference of -0.2 billion dollars. Two things make that total larger: it leaves in the loans that companies abroad gave to their owners here, which this table takes off, and some countries value companies there at market prices and here by the books, as the USA does.',
-      }),
     ),
   },
 
@@ -566,7 +566,7 @@ export const coteDIvoire = countryModel({
   farms: {
     capitalPerWorker: estimatedBy(method.farmCapital),
     workers: by.farms.workers.of(
-      { employees: 0.09051, employers: 0.01233, alone: 0.6443, helping: 0.2529 },
+      { alone: 0.6443, employees: 0.09051, employers: 0.01233, helping: 0.2529 },
       2019,
       {
         at: 'EMP_TEMP_SEX_STE_ECO_NB, BA:7345, ECO_AGGREGATE_AGR, 2019',
@@ -674,8 +674,8 @@ export const coteDIvoire = countryModel({
     livesAs: by.households.livesAs.of(
       {
         alone: 0.06551,
-        couple: 0.04406,
         couple_children: 0.4169,
+        couple: 0.04406,
         parent_alone: 0.0426,
         wider: 0.4309,
       },
@@ -685,8 +685,8 @@ export const coteDIvoire = countryModel({
           'GED_TWAP_HHT_NB, BB:16197, ',
           {
             alone: 'HHT_AGGREGATE_O,',
-            couple: 'HHT_AGGREGATE_C,',
             couple_children: 'HHT_AGGREGATE_K,',
+            couple: 'HHT_AGGREGATE_C,',
             parent_alone: 'HHT_AGGREGATE_L,',
             wider: 'HHT_AGGREGATE_E,',
           },
@@ -696,19 +696,19 @@ export const coteDIvoire = countryModel({
     ),
     atWorkByHousehold: by.households.atWorkByHousehold.of(
       {
-        women: {
-          alone: 0.7366,
-          couple: 0.7433,
-          couple_children: 0.6971,
-          parent_alone: 0.8255,
-          wider: 0.739,
-        },
         men: {
           alone: 0.9727,
-          couple: 0.9864,
           couple_children: 0.9805,
+          couple: 0.9864,
           parent_alone: 0.9895,
           wider: 0.8675,
+        },
+        women: {
+          alone: 0.7366,
+          couple_children: 0.6971,
+          couple: 0.7433,
+          parent_alone: 0.8255,
+          wider: 0.739,
         },
       },
       2022,
@@ -716,16 +716,16 @@ export const coteDIvoire = countryModel({
         at: words(
           'GED_PEPR_SEX_HHT_CHL_RT, BB:16197, ',
           {
-            'women.alone': 'SEX_F, HHT_AGGREGATE_O,',
             'men.alone': 'SEX_M, HHT_AGGREGATE_O,',
-            'women.couple': 'SEX_F, HHT_AGGREGATE_C,',
-            'men.couple': 'SEX_M, HHT_AGGREGATE_C,',
-            'women.couple_children': 'SEX_F, HHT_AGGREGATE_K,',
             'men.couple_children': 'SEX_M, HHT_AGGREGATE_K,',
-            'women.parent_alone': 'SEX_F, HHT_AGGREGATE_L,',
+            'men.couple': 'SEX_M, HHT_AGGREGATE_C,',
             'men.parent_alone': 'SEX_M, HHT_AGGREGATE_L,',
-            'women.wider': 'SEX_F, HHT_AGGREGATE_E,',
             'men.wider': 'SEX_M, HHT_AGGREGATE_E,',
+            'women.alone': 'SEX_F, HHT_AGGREGATE_O,',
+            'women.couple_children': 'SEX_F, HHT_AGGREGATE_K,',
+            'women.couple': 'SEX_F, HHT_AGGREGATE_C,',
+            'women.parent_alone': 'SEX_F, HHT_AGGREGATE_L,',
+            'women.wider': 'SEX_F, HHT_AGGREGATE_E,',
           },
           ' 2022',
         ),

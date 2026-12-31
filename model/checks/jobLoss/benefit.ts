@@ -139,13 +139,34 @@ export const benefit: readonly Check[] = [
     VEN: [0.59, 0],
     VNM: [0.59, 0],
     VUT: [0.59, 0],
+    WLD: [0.504179, 0],
     WSM: [0.59, 0],
     YEM: [0.59, 0],
     ZAF: [0.59, 0],
     ZMB: [0.59, 0],
     ZWE: [0.59, 0],
-    WLD: [0.504179, 0],
   }),
+  check(
+    'second_source',
+    'no_second_source',
+    'researcher-2',
+    '2026-12-30',
+    'A guess from other countries: there is nothing to compare it with',
+  )
+    .own()
+    .of({
+      'AFG AGO ALB ARE ARM AZE BDI BEN BFA BGD BHS BIH BLR BLZ BOL BRB BRN BTN BWA CIV CMR COD COG COM CRI CUB DJI DOM ECU ETH FJI GAB GEO GHA GIN GMB GNB GTM GUM GUY HKG HND HTI IND IRQ JAM JOR KAZ KEN KGZ KHM KWT LBN LBR LBY LCA LKA LSO MAC MAR MDA MDG MDV MEX MKD MLI MMR MNE MNG MOZ MRT MUS MWI MYS NAM NCL NER NGA NIC NPL PAK PAN PER PNG PRI PRY PSE PYF QAT RWA SAU SDN SEN SGP SLB SLE SLV SOM SRB STP SUR SWZ TCD TGO TJK TKM TLS TON TTO TWN TZA UGA URY VCT VEN VUT WSM YEM ZMB ZWE':
+        'whole',
+    }),
+  check(
+    'source_reread',
+    'no_second_source',
+    'researcher-2',
+    '2026-12-30',
+    'Read in the source itself',
+  )
+    .own()
+    .of({ 'ARG BHR BRA CHN COL CPV DZA EGY IDN IRN LAO OMN PHL RUS THA TUN UKR UZB ZAF': 'whole' }),
   check(
     'source_reread',
     'agrees',
@@ -194,76 +215,6 @@ export const benefit: readonly Check[] = [
     TUR: [0.42, 0],
     USA: [0.38, 0],
   }),
-  check(
-    'source_reread',
-    'no_second_source',
-    'researcher-2',
-    '2026-12-30',
-    'Read in the source itself',
-  )
-    .own()
-    .of({ 'BRA PHL IDN ARG IRN OMN BHR EGY THA RUS ZAF CHN UKR DZA TUN CPV COL LAO UZB': 'whole' }),
-  check(
-    'second_source',
-    'agrees',
-    'researcher-2',
-    '2026-12-30',
-    '"equal to 60% of the average monthly wage", "Maximum duration: 12 months"',
-    from.benefitLawSecondVnm,
-  )
-    .own()
-    .with(['value', 'off'], { VNM: [0.6, 0] }),
-  check(
-    'second_source',
-    'agrees',
-    'researcher-2',
-    '2026-12-30',
-    '"Segundo mes: 60%", "Tercer mes: 45%"',
-    from.benefitLawSecondChl,
-  )
-    .own()
-    .with(['value', 'off'], { CHL: [0.6, 0] }),
-  check(
-    'second_source',
-    'agrees',
-    'researcher-2',
-    '2026-12-29',
-    'Ours is a fill (59%); the law pays 60% since 28 June 2025, but of a wage counted only up to THB 15,000 a month, so better paid workers get much less than 60%',
-    from.tillekeThaUi2025,
-  )
-    .own()
-    .with(['value', 'off'], { THA: [0.6, 1.69] }),
-  check(
-    'second_source',
-    'agrees',
-    'researcher-2',
-    '2026-12-29',
-    '§ 149 SGB III: 60% of net pay, 67% with a child. The OECD value of 60% is for a single person',
-    from.deuSgb3,
-  )
-    .own()
-    .with(['value', 'off'], { DEU: [0.6, 0] }),
-  check(
-    'second_source',
-    'no_second_source',
-    'researcher-2',
-    '2026-12-30',
-    'A guess from other countries: there is nothing to compare it with',
-  )
-    .own()
-    .of({
-      'AFG AGO ALB ARE ARM AZE BDI BEN BFA BGD BHS BIH BLR BLZ BOL BRB BRN BTN BWA CIV CMR COD COG COM CRI CUB DJI DOM ECU ETH FJI GAB GEO GHA GIN GMB GNB GTM GUM GUY HKG HND HTI IND IRQ JAM JOR KAZ KEN KGZ KHM KWT LBN LBR LBY LCA LKA LSO MAC MAR MDA MDG MDV MEX MKD MLI MMR MNE MNG MOZ MRT MUS MWI MYS NAM NCL NER NGA NIC NPL PAK PAN PER PNG PRI PRY PSE PYF QAT RWA SAU SDN SEN SGP SLB SLE SLV SOM SRB STP SUR SWZ TCD TGO TJK TKM TLS TON TTO TWN TZA UGA URY VCT VEN VUT WSM YEM ZMB ZWE':
-        'whole',
-    }),
-  check(
-    'second_source',
-    'no_second_source',
-    'researcher-2',
-    '2026-12-30',
-    'Nothing to compare it with',
-  )
-    .own()
-    .of({ WLD: 'whole' }),
   check('range', 'agrees', 'researcher-2', '2026-12-28', 'Between 0 and 1.2').own().of({
     'AUS AUT BEL BGR CAN CHE CYP CZE DEU DNK ESP EST FIN FRA GBR GRC HRV HUN IRL ISL ISR ITA JPN KOR LTU LUX LVA MLT NLD NOR NZL POL PRT ROU SVK SVN SWE TUR USA':
       'whole',
@@ -280,4 +231,53 @@ export const benefit: readonly Check[] = [
       'AUS AUT BEL BGR CAN CHE CYP CZE DEU DNK ESP EST FIN FRA GBR GRC HRV HUN IRL ISL ISR ITA JPN KOR LTU LUX LVA MLT NLD NOR NZL POL PRT ROU SVK SVN SWE TUR USA':
         'whole',
     }),
+  check(
+    'second_source',
+    'agrees',
+    'researcher-2',
+    '2026-12-30',
+    '"Segundo mes: 60%", "Tercer mes: 45%"',
+    from.benefitLawSecondChl,
+  )
+    .own()
+    .with(['value', 'off'], { CHL: [0.6, 0] }),
+  check(
+    'second_source',
+    'agrees',
+    'researcher-2',
+    '2026-12-29',
+    '§ 149 SGB III: 60% of net pay, 67% with a child. The OECD value of 60% is for a single person',
+    from.deuSgb3,
+  )
+    .own()
+    .with(['value', 'off'], { DEU: [0.6, 0] }),
+  check(
+    'second_source',
+    'agrees',
+    'researcher-2',
+    '2026-12-29',
+    'Ours is a fill (59%); the law pays 60% since 28 June 2025, but of a wage counted only up to THB 15,000 a month, so better paid workers get much less than 60%',
+    from.tillekeThaUi2025,
+  )
+    .own()
+    .with(['value', 'off'], { THA: [0.6, 1.69] }),
+  check(
+    'second_source',
+    'agrees',
+    'researcher-2',
+    '2026-12-30',
+    '"equal to 60% of the average monthly wage", "Maximum duration: 12 months"',
+    from.benefitLawSecondVnm,
+  )
+    .own()
+    .with(['value', 'off'], { VNM: [0.6, 0] }),
+  check(
+    'second_source',
+    'no_second_source',
+    'researcher-2',
+    '2026-12-30',
+    'Nothing to compare it with',
+  )
+    .own()
+    .of({ WLD: 'whole' }),
 ];

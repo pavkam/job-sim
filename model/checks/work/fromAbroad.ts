@@ -41,6 +41,13 @@ export const fromAbroad: readonly Check[] = [
     .own()
     .of({ SGP: 'whole' }),
   check(
+    'source_reread',
+    'agrees',
+    'researcher-3',
+    '2026-12-29',
+    'Re-read: total foreign workforce Dec 2025 1,635,700 (MOM); resident labour force mid-2025 2,456.4 thousand (MOM summary table). 1635700/(1635700+2456400) = 0.3997.',
+  ).of({ SGP: 'whole' }),
+  check(
     'second_source',
     'no_second_source',
     'researcher-2',
@@ -49,11 +56,4 @@ export const fromAbroad: readonly Check[] = [
   )
     .own()
     .of({ THA: 'whole' }),
-  check(
-    'source_reread',
-    'agrees',
-    'researcher-3',
-    '2026-12-29',
-    'Re-read: total foreign workforce Dec 2025 1,635,700 (MOM); resident labour force mid-2025 2,456.4 thousand (MOM summary table). 1635700/(1635700+2456400) = 0.3997.',
-  ).of({ SGP: 'whole' }),
 ];

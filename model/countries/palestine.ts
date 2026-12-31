@@ -30,7 +30,7 @@ export const palestine = countryModel({
     deathsOfWorkingAge: estimatedBy(method.workingAgeDeathsFromAdultMortality),
     suicides: by.population.suicides.of(0.65, 2021),
     beliefs: by.population.beliefs.of(
-      { christian: 0.0175, muslim: 0.825, jewish: 0.13, other: 0.005 },
+      { other: 0.005, christian: 0.0175, jewish: 0.13, muslim: 0.825 },
       2012,
       {
         at: 'The World Factbook, edition of January 2026, middle-east/we, People and Society: Religions',
@@ -81,7 +81,7 @@ export const palestine = countryModel({
     withoutCitizenshipByGroup: estimatedBy(method.migrantsByGroup),
     ageWithoutCitizenship: estimatedBy(method.noncitizenAge),
     workplaces: by.work.workplaces.iloWorkplaceSize.of(
-      { small: 0.7616, middle: 0.1761, large: 0.06239 },
+      { large: 0.06239, middle: 0.1761, small: 0.7616 },
       2025,
       {
         at: 'EMP_TEMP_SEX_ECO_EST_NB, BA:592, making, building, mines and power, and market services, 2025',
@@ -102,7 +102,7 @@ export const palestine = countryModel({
       ),
       estimatedBy(method.occupationSplitOwn, method.detailPublishedNurses, method.detailSplitUs),
     ),
-    pay: estimatedBy(method.healthPayRelation, method.payByOccupationUsSpread),
+    pay: estimatedBy(method.payByOccupationUsSpread, method.healthPayRelation),
     byIsco: by.jobs.byIsco.of(
       {
         '1': 48_193,
@@ -220,17 +220,17 @@ export const palestine = countryModel({
     countryOwnsAbroad: by.abroad.countryOwnsAbroad.wbReserves.of({ reserves: 0.1063 }, 2025),
     rateOfOtherBanks: estimatedBy(method.policyRateAbroad),
     agreements: by.abroad.agreements.wtoRta.of(
-      { rta_101: 1999, rta_111: 1997, rta_1112: 2021, rta_34: 2005 },
+      { rta_34: 2005, rta_101: 1999, rta_111: 1997, rta_1112: 2021 },
       2026,
       {
         at: words(
           'Export of all agreements, sheet 1, RTA ID ',
-          { rta_101: '101,', rta_111: '111,', rta_1112: '1112,', rta_34: '34,' },
+          { rta_34: '34,', rta_101: '101,', rta_111: '111,', rta_1112: '1112,' },
           ' columns Current signatories, Type and Entry into Force',
         ),
         note: words(
           '',
-          { rta_101: 'EFTA', rta_111: 'EU', rta_1112: 'United Kingdom', rta_34: 'Türkiye' },
+          { rta_34: 'Türkiye', rta_101: 'EFTA', rta_111: 'EU', rta_1112: 'United Kingdom' },
           ' - Palestine: free trade in goods.',
         ),
       },
@@ -321,7 +321,7 @@ export const palestine = countryModel({
   farms: {
     capitalPerWorker: estimatedBy(method.farmCapital),
     workers: by.farms.workers.of(
-      { employees: 0.2644, employers: 0.05148, alone: 0.3813, helping: 0.3028 },
+      { alone: 0.3813, employees: 0.2644, employers: 0.05148, helping: 0.3028 },
       2025,
       { at: 'EMP_TEMP_SEX_STE_ECO_NB, BA:592, ECO_AGGREGATE_AGR, 2025' },
     ),

@@ -5,48 +5,18 @@ import * as method from '../methods';
 import * as note from '../notes';
 import * as from from '../sources';
 
-export const holdsStateBondsOf = {
-  imfHoldings: measures(
-    'dollars',
-    from.imfHoldings,
-    'IMF PIP (formerly CPIS), {code} on {cell}, debt securities, issuer general government (S13), end of {year}',
-    {
-      error: noneKnown,
-      note: 'Bonds of the state of {cell} held by residents of {code}, end of {year}, as {code} reports them.',
-    },
-  ),
-  imfHoldingsPairsFloor: measures(
-    'dollars',
-    from.imfHoldings,
-    'Sum of 224 smaller pairs of the same source',
-    {
-      error: noneKnown,
-      note: 'All partners each below 0.1% of the GDP of {code}, 224 of them, added up.',
-      method: method.pairsFloor,
-    },
-  ),
-  usTicHolders: measures(
-    'dollars',
-    from.usTicHolders,
-    'US Treasury TIC, table 3, column for_treas_pos, {country}, {year}-12: 95656 million dollars',
-    {
-      error: noneKnown,
-      note: 'US Treasury securities held in {country}, by households, companies, banks, funds and the central bank, end of {year}. Counted for all countries by where they are kept, not by who owns them.',
-    },
-  ),
-};
 export const ownsCompaniesIn = {
   imfDip: measures(
     'dollars',
     from.imfDip,
-    'IMF DIP, {cell}, reported, INWD_D_NETLA_FALL_ALL, counterpart {code}, {year}',
-    { error: noneKnown, note: '{code} does not report, so this is what {cell} reports.' },
-  ),
-  imfDipCompaniesOther: measures(
-    'dollars',
-    from.imfDip,
     'IMF DIP, {code}, reported, OTWD_D_NETAL_FALL_ALL, world (G001) less the pairs named, {year}',
     { error: noneKnown, note: note.ownsCompaniesIn6, method: method.companiesOther },
+  ),
+  imfDipMeasured: measures(
+    'dollars',
+    from.imfDip,
+    'IMF DIP, {cell}, reported, INWD_D_NETLA_FALL_ALL, counterpart {code}, {year}',
+    { error: noneKnown, note: '{code} does not report, so this is what {cell} reports.' },
   ),
 };
 export const holdsSharesOf = {
@@ -70,17 +40,38 @@ export const holdsSharesOf = {
     },
   ),
 };
-export const holdsBondsOf = {
+export const holdsStateBondsOf = {
+  usTicHolders: measures(
+    'dollars',
+    from.usTicHolders,
+    'US Treasury TIC, table 3, column for_treas_pos, {country}, {year}-12: 95656 million dollars',
+    {
+      error: noneKnown,
+      note: 'US Treasury securities held in {country}, by households, companies, banks, funds and the central bank, end of {year}. Counted for all countries by where they are kept, not by who owns them.',
+    },
+  ),
   imfHoldings: measures(
     'dollars',
     from.imfHoldings,
-    'IMF PIP (formerly CPIS), {code} on {cell}, debt securities, all issuers, end of {year}',
+    'Sum of 224 smaller pairs of the same source',
     {
       error: noneKnown,
-      note: 'Bonds of the state, banks and companies of USA held by residents of {code} as portfolio (stakes under 10%), end of {year}.',
+      note: 'All partners each below 0.1% of the GDP of {code}, 224 of them, added up.',
+      method: method.pairsFloor,
     },
   ),
-  imfHoldingsPairsFloor: measures(
+  imfHoldingsMeasured: measures(
+    'dollars',
+    from.imfHoldings,
+    'IMF PIP (formerly CPIS), {code} on {cell}, debt securities, issuer general government (S13), end of {year}',
+    {
+      error: noneKnown,
+      note: 'Bonds of the state of {cell} held by residents of {code}, end of {year}, as {code} reports them.',
+    },
+  ),
+};
+export const holdsBondsOf = {
+  imfHoldings: measures(
     'dollars',
     from.imfHoldings,
     'Sum of 225 smaller pairs of the same source',
@@ -88,6 +79,15 @@ export const holdsBondsOf = {
       error: noneKnown,
       note: 'All partners each below 0.1% of the GDP of {code}, 225 of them, added up.',
       method: method.pairsFloor,
+    },
+  ),
+  imfHoldingsMeasured: measures(
+    'dollars',
+    from.imfHoldings,
+    'IMF PIP (formerly CPIS), {code} on {cell}, debt securities, all issuers, end of {year}',
+    {
+      error: noneKnown,
+      note: 'Bonds of the state, banks and companies of USA held by residents of {code} as portfolio (stakes under 10%), end of {year}.',
     },
   ),
 };

@@ -28,7 +28,7 @@ export const sintMaarten = placeOnMap({
     }),
     deathsOfWorkingAge: estimatedBy(method.workingAgeDeathsFromAdultMortality),
     beliefs: by.population.beliefs.of(
-      { christian: 0.822, muslim: 0.011, unaffiliated: 0.079, hindu: 0.052, other: 0.037 },
+      { other: 0.037, christian: 0.822, hindu: 0.052, muslim: 0.011, unaffiliated: 0.079 },
       2011,
       {
         at: 'The World Factbook, edition of January 2026, central-america-n-caribbean/nn, People and Society: Religions',
@@ -90,26 +90,26 @@ export const sintMaarten = placeOnMap({
     sentHome: by.abroad.sentHome.of(0.0284742, 2023),
     sentAway: by.abroad.sentAway.of(0.0618298, 2023),
     exportsBilledIn: by.abroad.exportsBilledIn.of(
-      { USD: 0.924, EUR: 0.073, own: 0, other: 0.003 },
+      { other: 0.003, EUR: 0.073, own: 0, USD: 0.924 },
       2023,
     ),
     importsBilledIn: by.abroad.importsBilledIn.of(
-      { USD: 0.822, EUR: 0.075, own: 0.101, other: 0.002 },
+      { other: 0.002, EUR: 0.075, own: 0.101, USD: 0.822 },
       2023,
     ),
     earns: by.abroad.earns.of(
       {
         all: 0.006756,
-        direct: 0.001243,
-        shares: 0,
         bonds: 0.00157,
+        direct: 0.001243,
         loans: 0.0004001,
         reserves: 0.003543,
+        shares: 0,
       },
       2025,
     ),
     pays: by.abroad.pays.of(
-      { all: 0.02521, direct: 0.01145, shares: 0, bonds: 0.0126, loans: 0.00116 },
+      { all: 0.02521, bonds: 0.0126, direct: 0.01145, loans: 0.00116, shares: 0 },
       2025,
     ),
     countryOwnsAbroadIn: estimatedBy(method.currencySharesFilled),
@@ -119,22 +119,22 @@ export const sintMaarten = placeOnMap({
   links: {
     sellsTo: table.links.sellsTo.SXM,
     ownsCompaniesIn: joined(
-      by.links.ownsCompaniesIn.imfDip.of({ ABW: 27_360_000 }, 2024, {
+      by.links.ownsCompaniesIn.imfDip.of({ other: -17840 }, 2025, {
+        at: 'IMF DIP, reported by partners, INWD_D_NETLA_FALL_ALL, counterpart SXM, sum of 63 small pairs',
+      }),
+      by.links.ownsCompaniesIn.imfDipMeasured.of({ ABW: 27_360_000 }, 2024, {
         at: 'IMF DIP, ABW, reported, INWD_D_NETLA_FALL_ALL, counterpart SXM, 2024',
         note: 'SXM does not report, so this is what ABW reports.',
       }),
-      by.links.ownsCompaniesIn.imfDip.of({ DOM: 2_200_000, MUS: -58000000 }, 2025, {
+      by.links.ownsCompaniesIn.imfDipMeasured.of({ DOM: 2_200_000, MUS: -58000000 }, 2025, {
         note: words('SXM does not report, so this is what ', {
           DOM: 'DOM reports.',
           MUS: 'MUS reports. Below zero: the companies there lent more to their owners than the stake is worth. Many companies there only pass the money on to other countries.',
         }),
       }),
-      by.links.ownsCompaniesIn.imfDip.of({ NLD: 153_600_000 }, 2023, {
+      by.links.ownsCompaniesIn.imfDipMeasured.of({ NLD: 153_600_000 }, 2023, {
         at: 'IMF DIP, NLD, reported, INWD_D_NETLA_FALL_ALL, counterpart SXM, 2023',
         note: 'SXM does not report, so this is what NLD reports. Many companies there only pass the money on to other countries.',
-      }),
-      by.links.ownsCompaniesIn.imfDipCompaniesOther.of({ other: -17840 }, 2025, {
-        at: 'IMF DIP, reported by partners, INWD_D_NETLA_FALL_ALL, counterpart SXM, sum of 63 small pairs',
       }),
     ),
   },

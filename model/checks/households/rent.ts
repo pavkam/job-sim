@@ -3,15 +3,6 @@ import * as from from '../../sources';
 
 export const rent: readonly Check[] = [
   check(
-    'second_source',
-    'no_second_source',
-    'researcher-2',
-    '2026-12-30',
-    'Nothing to compare it with',
-  )
-    .own()
-    .of({ WLD: 'whole' }),
-  check(
     'range',
     'agrees',
     'researcher-3',
@@ -73,4 +64,13 @@ export const rent: readonly Check[] = [
     EST: [0.0363, -50.9219, 2022, 0.0178],
     SWE: [0.0815, -33.9306, 2022, 0.0538],
   }),
+  check(
+    'second_source',
+    'no_second_source',
+    'researcher-2',
+    '2026-12-30',
+    'Nothing to compare it with',
+  )
+    .own()
+    .of({ WLD: 'whole' }),
 ];

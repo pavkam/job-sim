@@ -36,7 +36,7 @@ export const malawi = countryModel({
     deathsOfWorkingAge: estimatedBy(method.workingAgeDeathsFromAdultMortality),
     suicides: by.population.suicides.of(7.57, 2021),
     beliefs: by.population.beliefs.of(
-      { christian: 0.773, muslim: 0.138, unaffiliated: 0.021, other: 0.067 },
+      { other: 0.067, christian: 0.773, muslim: 0.138, unaffiliated: 0.021 },
       2018,
       {
         at: 'The World Factbook, edition of January 2026, africa/mi, People and Society: Religions',
@@ -45,17 +45,17 @@ export const malawi = countryModel({
     ),
     cameFrom: by.population.cameFrom.of(
       {
-        MOZ: 0.2097,
-        ZMB: 0.164,
-        COD: 0.1451,
-        ZWE: 0.1423,
         BDI: 0.0527,
-        TZA: 0.0368,
-        RWA: 0.0328,
-        ZAF: 0.0316,
-        IND: 0.0092,
-        GBR: 0.0057,
+        COD: 0.1451,
         COG: 0.0054,
+        GBR: 0.0057,
+        IND: 0.0092,
+        MOZ: 0.2097,
+        RWA: 0.0328,
+        TZA: 0.0368,
+        ZAF: 0.0316,
+        ZMB: 0.164,
+        ZWE: 0.1423,
       },
       2024,
     ),
@@ -122,7 +122,7 @@ export const malawi = countryModel({
       at: 'ILR_CBCT_NOC_RT_A (BA:1448), 2013',
     }),
     workplaces: by.work.workplaces.iloWorkplaceSize.of(
-      { small: 0.8493, middle: 0.07032, large: 0.08035 },
+      { large: 0.08035, middle: 0.07032, small: 0.8493 },
       2024,
       {
         at: 'EMP_TEMP_SEX_ECO_EST_NB, BA:1448, making, building, mines and power, and market services, 2024',
@@ -143,7 +143,7 @@ export const malawi = countryModel({
       ),
       estimatedBy(method.occupationSplitOwn, method.detailPublishedNurses, method.detailSplitUs),
     ),
-    pay: estimatedBy(method.healthPayRelation, method.payByOccupationUsSpread),
+    pay: estimatedBy(method.payByOccupationUsSpread, method.healthPayRelation),
     byIsco: by.jobs.byIsco.of(
       {
         '1': 1_081_221,
@@ -229,24 +229,24 @@ export const malawi = countryModel({
   taxation: normalTaxation.adjusted({
     brings: by.taxation.brings.oecdTaxes.of(
       {
-        income: 0.0341341,
-        social: 0,
-        profit: 0.0400206,
-        consumption: 0.0571823,
-        property: 0,
-        trade: 0.0120874,
         other: 0.000140858,
+        consumption: 0.0571823,
+        income: 0.0341341,
+        profit: 0.0400206,
+        property: 0,
+        social: 0,
+        trade: 0.0120874,
       },
       2025,
       {
         at: words(
           'OECD Global Revenue Statistics (DF_RSGLOBAL), sector S1311, 2024, 14.11% of GDP; this kind is ',
           {
+            other: '0.1%',
+            consumption: '39.8%',
             income: '23.8%',
             profit: '27.9%',
-            consumption: '39.8%',
             trade: '8.4%',
-            other: '0.1%',
             rest: '0.0%',
           },
           ' of the taxes, applied to tax_revenue',
@@ -315,29 +315,29 @@ export const malawi = countryModel({
     sentHome: by.abroad.sentHome.of(0.0216207, 2025),
     sentAway: by.abroad.sentAway.of(0.00195196, 2025),
     exportsBilledIn: by.abroad.exportsBilledIn.of(
-      { USD: 0.8057, EUR: 0.1876, own: 0, other: 0.006668 },
+      { other: 0.006668, EUR: 0.1876, own: 0, USD: 0.8057 },
       2019,
     ),
     importsBilledIn: by.abroad.importsBilledIn.of(
-      { USD: 0.9325, EUR: 0.01102, other: 0.05648 },
+      { other: 0.05648, EUR: 0.01102, USD: 0.9325 },
       2019,
       { note: note.importsBilledIn6 },
     ),
     soldAtWorldPrice: by.abroad.soldAtWorldPrice.of(
-      { fuel: 0, metals: 0.0055, food: 0.5682 },
+      { food: 0.5682, fuel: 0, metals: 0.0055 },
       2025,
     ),
     boughtAtWorldPrice: by.abroad.boughtAtWorldPrice.of(
-      { fuel: 0.1494, metals: 0.0081, food: 0.0865 },
+      { food: 0.0865, fuel: 0.1494, metals: 0.0081 },
       2025,
     ),
     countryOwnsAbroad: by.abroad.countryOwnsAbroad.imfIipKinds.of(
-      { all: 0.07411, direct: 0.02169, loans: 0.04478, reserves: 0.007642, derivatives: 3.409e-9 },
+      { all: 0.07411, derivatives: 3.409e-9, direct: 0.02169, loans: 0.04478, reserves: 0.007642 },
       2025,
       {
         at: words(
           'IMF IIP, MWI, A_P, ',
-          { all: 'IIP,', direct: 'D,', loans: 'O,', reserves: 'R,', derivatives: 'F_F7_T,' },
+          { all: 'IIP,', derivatives: 'F_F7_T,', direct: 'D,', loans: 'O,', reserves: 'R,' },
           ' US dollars, 2025',
         ),
       },
@@ -345,49 +345,49 @@ export const malawi = countryModel({
     countryOwesAbroad: by.abroad.countryOwesAbroad.of(
       {
         all: 0.4389,
-        direct: 0.1063,
-        shares: 0.0000287,
         bonds: 0.01452,
-        loans: 0.3159,
         derivatives: 0.002117,
+        direct: 0.1063,
+        loans: 0.3159,
+        shares: 0.0000287,
       },
       2025,
     ),
     earns: by.abroad.earns.of(
-      { all: 0.0001922, shares: 1.758e-7, loans: 0.00004206, reserves: 0.00015 },
+      { all: 0.0001922, loans: 0.00004206, reserves: 0.00015, shares: 1.758e-7 },
       2025,
       {
         at: words(
           'IMF BOP, MWI, CD_T, ',
-          { all: '_T_F_D4P,', shares: 'P_F5_D4S,', loans: 'O_F_D4P,', reserves: 'R_F_D4P,' },
+          { all: '_T_F_D4P,', loans: 'O_F_D4P,', reserves: 'R_F_D4P,', shares: 'P_F5_D4S,' },
           ' US dollars, 2025',
         ),
       },
     ),
     pays: by.abroad.pays.of(
-      { all: 0.01764, direct: 0.0144, shares: 0.000001683, bonds: 0.0009583, loans: 0.002284 },
+      { all: 0.01764, bonds: 0.0009583, direct: 0.0144, loans: 0.002284, shares: 0.000001683 },
       2025,
     ),
     rateOfOtherBanks: estimatedBy(method.policyRateAbroad),
     stateDebtAbroadIn: by.abroad.stateDebtAbroadIn.of(
-      { USD: 0.6615, EUR: 0.07262, other: 0.2659 },
+      { other: 0.2659, EUR: 0.07262, USD: 0.6615 },
       2025,
     ),
     countryOwnsAbroadIn: estimatedBy(method.currencySharesFilled),
     countryOwesAbroadIn: estimatedBy(method.currencySharesFilled),
     agreements: by.abroad.agreements.wtoRta.of(
-      { rta_1086: 2019, rta_121: 1994, rta_45: 2000 },
+      { rta_45: 2000, rta_121: 1994, rta_1086: 2019 },
       2026,
       {
         at: words(
           'Export of all agreements, sheet 1, RTA ID ',
-          { rta_1086: '1086,', rta_121: '121,', rta_45: '45,' },
+          { rta_45: '45,', rta_121: '121,', rta_1086: '1086,' },
           ' columns Current signatories, Type and Entry into Force',
         ),
         note: {
-          rta_1086: 'African Continental Free Trade Area (AfCFTA): free trade in goods.',
-          rta_121: 'Common Market for Eastern and Southern Africa (COMESA): a customs union.',
           rta_45: 'Southern African Development Community (SADC): free trade in goods.',
+          rta_121: 'Common Market for Eastern and Southern Africa (COMESA): a customs union.',
+          rta_1086: 'African Continental Free Trade Area (AfCFTA): free trade in goods.',
         },
       },
     ),
@@ -396,15 +396,15 @@ export const malawi = countryModel({
   links: {
     sellsTo: table.links.sellsTo.MWI,
     ownsCompaniesIn: joined(
-      by.links.ownsCompaniesIn.imfDip.of({ MUS: 1_371_000_000, ZAF: 143_400_000 }, 2025, {
+      by.links.ownsCompaniesIn.imfDip.of({ other: 35_290_000 }, 2025, {
+        at: 'IMF DIP, reported by partners, INWD_D_NETLA_FALL_ALL, counterpart MWI, sum of 68 small pairs',
+        note: 'All pairs come to 1.5 billion dollars, and the total of direct investment abroad in the record by kind to 0.3 billion dollars (2025), a difference of 1.2 billion dollars. Two things make that total larger: it leaves in the loans that companies abroad gave to their owners here, which this table takes off, and some countries value companies there at market prices and here by the books, as the USA does.',
+      }),
+      by.links.ownsCompaniesIn.imfDipMeasured.of({ MUS: 1_371_000_000, ZAF: 143_400_000 }, 2025, {
         note: words('MWI does not report, so this is what ', {
           MUS: 'MUS reports. Many companies there only pass the money on to other countries.',
           ZAF: 'ZAF reports.',
         }),
-      }),
-      by.links.ownsCompaniesIn.imfDipCompaniesOther.of({ other: 35_290_000 }, 2025, {
-        at: 'IMF DIP, reported by partners, INWD_D_NETLA_FALL_ALL, counterpart MWI, sum of 68 small pairs',
-        note: 'All pairs come to 1.5 billion dollars, and the total of direct investment abroad in the record by kind to 0.3 billion dollars (2025), a difference of 1.2 billion dollars. Two things make that total larger: it leaves in the loans that companies abroad gave to their owners here, which this table takes off, and some countries value companies there at market prices and here by the books, as the USA does.',
       }),
     ),
   },
@@ -512,7 +512,7 @@ export const malawi = countryModel({
   farms: {
     capitalPerWorker: estimatedBy(method.farmCapital),
     workers: by.farms.workers.of(
-      { employees: 0.3548, employers: 0.02551, alone: 0.5252, helping: 0.09445 },
+      { alone: 0.5252, employees: 0.3548, employers: 0.02551, helping: 0.09445 },
       2024,
       { at: 'EMP_TEMP_SEX_STE_ECO_NB, BA:1448, ECO_AGGREGATE_AGR, 2024' },
     ),
@@ -616,8 +616,8 @@ export const malawi = countryModel({
     livesAs: by.households.livesAs.of(
       {
         alone: 0.02312,
-        couple: 0.02469,
         couple_children: 0.5999,
+        couple: 0.02469,
         parent_alone: 0.103,
         wider: 0.2493,
       },
@@ -627,8 +627,8 @@ export const malawi = countryModel({
           'GED_TWAP_HHT_NB, BB:7392, ',
           {
             alone: 'HHT_AGGREGATE_O,',
-            couple: 'HHT_AGGREGATE_C,',
             couple_children: 'HHT_AGGREGATE_K,',
+            couple: 'HHT_AGGREGATE_C,',
             parent_alone: 'HHT_AGGREGATE_L,',
             wider: 'HHT_AGGREGATE_E,',
           },
@@ -638,19 +638,19 @@ export const malawi = countryModel({
     ),
     atWorkByHousehold: by.households.atWorkByHousehold.of(
       {
-        women: {
-          alone: 0.8992,
-          couple: 0.5828,
-          couple_children: 0.6852,
-          parent_alone: 0.8186,
-          wider: 0.6996,
-        },
         men: {
           alone: 0.9115,
-          couple: 0.8336,
           couple_children: 0.8542,
+          couple: 0.8336,
           parent_alone: 0.9472,
           wider: 0.7873,
+        },
+        women: {
+          alone: 0.8992,
+          couple_children: 0.6852,
+          couple: 0.5828,
+          parent_alone: 0.8186,
+          wider: 0.6996,
         },
       },
       2020,
@@ -658,16 +658,16 @@ export const malawi = countryModel({
         at: words(
           'GED_PEPR_SEX_HHT_CHL_RT, BB:7392, ',
           {
-            'women.alone': 'SEX_F, HHT_AGGREGATE_O,',
             'men.alone': 'SEX_M, HHT_AGGREGATE_O,',
-            'women.couple': 'SEX_F, HHT_AGGREGATE_C,',
-            'men.couple': 'SEX_M, HHT_AGGREGATE_C,',
-            'women.couple_children': 'SEX_F, HHT_AGGREGATE_K,',
             'men.couple_children': 'SEX_M, HHT_AGGREGATE_K,',
-            'women.parent_alone': 'SEX_F, HHT_AGGREGATE_L,',
+            'men.couple': 'SEX_M, HHT_AGGREGATE_C,',
             'men.parent_alone': 'SEX_M, HHT_AGGREGATE_L,',
-            'women.wider': 'SEX_F, HHT_AGGREGATE_E,',
             'men.wider': 'SEX_M, HHT_AGGREGATE_E,',
+            'women.alone': 'SEX_F, HHT_AGGREGATE_O,',
+            'women.couple_children': 'SEX_F, HHT_AGGREGATE_K,',
+            'women.couple': 'SEX_F, HHT_AGGREGATE_C,',
+            'women.parent_alone': 'SEX_F, HHT_AGGREGATE_L,',
+            'women.wider': 'SEX_F, HHT_AGGREGATE_E,',
           },
           ' 2020',
         ),

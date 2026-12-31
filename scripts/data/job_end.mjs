@@ -1,10 +1,11 @@
 // What the law gives a worker whose job ends: months of notice and of severance pay after 1, 5 and 10 years, and how long people
 // have been in their job. World Bank, Employing Workers (rules of 2019, the last year of the series), and OECD.
 // Run: node scripts/data/job_end.mjs (RESUME=1 reuses the downloads in data/raw/job_end)
-import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
-import { parseLine, quote, readTable } from './lib/csv.mjs';
+import { mkdirSync } from 'node:fs';
+import { parseLine, quote } from './lib/csv.mjs';
 import { readXlsx } from './lib/office.mjs';
 import { curl } from './lib/download.mjs';
+import { existsSync, readFileSync, readTable, readdirSync, save, writeFileSync } from './lib/tables.mjs';
 
 const READ = '2026-12-30';
 const WHO = 'researcher-2';
@@ -148,3 +149,4 @@ const have = new Set(formulas.map((l) => l.split(',')[0]));
 writeFileSync('data/formulas/methods.csv', [...formulas, ...TEX.filter((t) => !have.has(t[0])).map((t) => t.map(quote).join(','))].join('\n') + '\n');
 const open = checks.filter((c) => c[7] === 'differs_open').map((c) => c[0] + ' ' + c[1]);
 console.log(JSON.stringify({ facts: facts.length, economies: seen.size, noLayoffs: [...new Set(noLayoffs)], own: checks.filter((c) => c[3] === 'second_source').map((c) => c[0] + ' ' + c[6]), tenure: Object.keys(tenure).length, open, missing: [...COUNTRIES].filter((c) => !seen.has(c)).join(' ') }));
+await save();

@@ -31,12 +31,12 @@ export const theGambia = countryModel({
     }),
     deathsOfWorkingAge: estimatedBy(method.workingAgeDeathsFromAdultMortality),
     suicides: by.population.suicides.of(4.81, 2021),
-    beliefs: by.population.beliefs.of({ christian: 0.035, muslim: 0.964, other: 0.001 }, 2020, {
+    beliefs: by.population.beliefs.of({ other: 0.001, christian: 0.035, muslim: 0.964 }, 2020, {
       at: 'The World Factbook, edition of January 2026, africa/ga, People and Society: Religions',
       note: 'The Factbook lists: Muslim 96.4%, Christian 3.5%, other or none 0.1% (2019-20 est.). We add up the groups it names into seven.',
     }),
     cameFrom: by.population.cameFrom.of(
-      { SEN: 0.6152, GIN: 0.2097, GNB: 0.064, MLI: 0.048, MRT: 0.0169, SLE: 0.0121, LBR: 0.005 },
+      { GIN: 0.2097, GNB: 0.064, LBR: 0.005, MLI: 0.048, MRT: 0.0169, SEN: 0.6152, SLE: 0.0121 },
       2024,
     ),
     netMigration: by.population.netMigration.of(-0.00126, 2024),
@@ -100,7 +100,7 @@ export const theGambia = countryModel({
     ageWithoutCitizenship: estimatedBy(method.noncitizenAge),
     lowestPay: estimatedBy(method.minimumToMiddle),
     workplaces: by.work.workplaces.iloWorkplaceSize.of(
-      { small: 0.8913, middle: 0.06861, large: 0.04007 },
+      { large: 0.04007, middle: 0.06861, small: 0.8913 },
       2026,
       {
         at: 'EMP_TEMP_SEX_ECO_EST_NB, BA:7014, making, building, mines and power, and market services, 2026',
@@ -121,7 +121,7 @@ export const theGambia = countryModel({
       ),
       estimatedBy(method.occupationSplitOwn, method.detailPublishedNurses, method.detailSplitUs),
     ),
-    pay: estimatedBy(method.healthPayRelation, method.payByOccupationUsSpread),
+    pay: estimatedBy(method.payByOccupationUsSpread, method.healthPayRelation),
     byIsco: by.jobs.byIsco.of(
       {
         '1': 20_729,
@@ -213,24 +213,24 @@ export const theGambia = countryModel({
   taxation: normalTaxation.adjusted({
     brings: by.taxation.brings.oecdTaxes.of(
       {
-        income: 0.0127169,
-        social: 0,
-        profit: 0.023841,
-        consumption: 0.0619341,
-        property: 0.000528712,
-        trade: 0.023815,
         other: 0.000660749,
+        consumption: 0.0619341,
+        income: 0.0127169,
+        profit: 0.023841,
+        property: 0.000528712,
+        social: 0,
+        trade: 0.023815,
       },
       2025,
       {
         at: words(
           'OECD Global Revenue Statistics (DF_RSGLOBAL), sector S1311, 2024, 12.04% of GDP; this kind is ',
           {
-            income: '10.3%',
-            social: '0.0%',
-            consumption: '50.2%',
-            property: '0.4%',
             other: '0.5%',
+            consumption: '50.2%',
+            income: '10.3%',
+            property: '0.4%',
+            social: '0.0%',
             rest: '19.3%',
           },
           ' of the taxes, applied to tax_revenue',
@@ -296,39 +296,39 @@ export const theGambia = countryModel({
     sentHome: by.abroad.sentHome.of(0.220215, 2025),
     sentAway: by.abroad.sentAway.of(0.029637, 2025),
     exportsBilledIn: by.abroad.exportsBilledIn.of(
-      { USD: 0.7896, EUR: 0.01034, own: 0.09327, other: 0.1068 },
+      { other: 0.1068, EUR: 0.01034, own: 0.09327, USD: 0.7896 },
       2016,
     ),
     importsBilledIn: estimatedBy(method.billedFill),
     soldAtWorldPrice: by.abroad.soldAtWorldPrice.of(
-      { fuel: 0, metals: 0.0428, food: 0.3004 },
+      { food: 0.3004, fuel: 0, metals: 0.0428 },
       2024,
       {
         at: words(
           'World Bank ',
-          { fuel: 'TX.VAL.FUEL.ZS.UN', metals: 'TX.VAL.MMTL.ZS.UN', food: 'TX.VAL.FOOD.ZS.UN' },
+          { food: 'TX.VAL.FOOD.ZS.UN', fuel: 'TX.VAL.FUEL.ZS.UN', metals: 'TX.VAL.MMTL.ZS.UN' },
           ' x TX.VAL.MRCH.CD.WT / BX.GSR.GNFS.CD, mean of 2022, 2023, 2024',
         ),
       },
     ),
     boughtAtWorldPrice: by.abroad.boughtAtWorldPrice.of(
-      { fuel: 0.2377, metals: 0.0083, food: 0.1318 },
+      { food: 0.1318, fuel: 0.2377, metals: 0.0083 },
       2024,
       {
         at: words(
           'World Bank ',
-          { fuel: 'TM.VAL.FUEL.ZS.UN', metals: 'TM.VAL.MMTL.ZS.UN', food: 'TM.VAL.FOOD.ZS.UN' },
+          { food: 'TM.VAL.FOOD.ZS.UN', fuel: 'TM.VAL.FUEL.ZS.UN', metals: 'TM.VAL.MMTL.ZS.UN' },
           ' x TM.VAL.MRCH.CD.WT / BM.GSR.GNFS.CD, mean of 2022, 2023, 2024',
         ),
       },
     ),
     countryOwnsAbroad: by.abroad.countryOwnsAbroad.imfIipKinds.of(
-      { all: 0.3185, direct: 0.01504, bonds: 0.008725, loans: 0.1211, reserves: 0.1736 },
+      { all: 0.3185, bonds: 0.008725, direct: 0.01504, loans: 0.1211, reserves: 0.1736 },
       2024,
       {
         at: words(
           'IMF IIP, GMB, A_P, ',
-          { all: 'IIP,', direct: 'D,', bonds: 'P_F3_MV,', loans: 'O,', reserves: 'R,' },
+          { all: 'IIP,', bonds: 'P_F3_MV,', direct: 'D,', loans: 'O,', reserves: 'R,' },
           ' US dollars, 2024',
         ),
       },
@@ -360,20 +360,20 @@ export const theGambia = countryModel({
     }),
     rateOfOtherBanks: estimatedBy(method.policyRateAbroad),
     stateDebtAbroadIn: by.abroad.stateDebtAbroadIn.of(
-      { USD: 0.4311, EUR: 0.0674, other: 0.5015 },
+      { other: 0.5015, EUR: 0.0674, USD: 0.4311 },
       2025,
     ),
     countryOwnsAbroadIn: estimatedBy(method.currencySharesFilled),
     countryOwesAbroadIn: estimatedBy(method.currencySharesFilled),
-    agreements: by.abroad.agreements.wtoRta.of({ rta_1086: 2019, rta_36: 1995 }, 2026, {
+    agreements: by.abroad.agreements.wtoRta.of({ rta_36: 1995, rta_1086: 2019 }, 2026, {
       at: words(
         'Export of all agreements, sheet 1, RTA ID ',
-        { rta_1086: '1086,', rta_36: '36,' },
+        { rta_36: '36,', rta_1086: '1086,' },
         ' columns Current signatories, Type and Entry into Force',
       ),
       note: {
-        rta_1086: 'African Continental Free Trade Area (AfCFTA): free trade in goods.',
         rta_36: 'Economic Community of West African States (ECOWAS): a customs union.',
+        rta_1086: 'African Continental Free Trade Area (AfCFTA): free trade in goods.',
       },
     }),
   },
@@ -381,13 +381,13 @@ export const theGambia = countryModel({
   links: {
     sellsTo: table.links.sellsTo.GMB,
     ownsCompaniesIn: joined(
-      by.links.ownsCompaniesIn.imfDip.of({ MUS: 14_000_000 }, 2025, {
-        at: 'IMF DIP, MUS, reported, INWD_D_NETLA_FALL_ALL, counterpart GMB, 2025',
-        note: 'GMB does not report, so this is what MUS reports. Many companies there only pass the money on to other countries.',
-      }),
-      by.links.ownsCompaniesIn.imfDipCompaniesOther.of({ other: 11_080_000 }, 2025, {
+      by.links.ownsCompaniesIn.imfDip.of({ other: 11_080_000 }, 2025, {
         at: 'IMF DIP, reported by partners, INWD_D_NETLA_FALL_ALL, counterpart GMB, sum of 68 small pairs',
         note: 'All pairs come to 0 billion dollars, and the total of direct investment abroad in the record by kind to 0 billion dollars (2024), a difference of -0 billion dollars. Two things make that total larger: it leaves in the loans that companies abroad gave to their owners here, which this table takes off, and some countries value companies there at market prices and here by the books, as the USA does.',
+      }),
+      by.links.ownsCompaniesIn.imfDipMeasured.of({ MUS: 14_000_000 }, 2025, {
+        at: 'IMF DIP, MUS, reported, INWD_D_NETLA_FALL_ALL, counterpart GMB, 2025',
+        note: 'GMB does not report, so this is what MUS reports. Many companies there only pass the money on to other countries.',
       }),
     ),
   },
@@ -431,7 +431,7 @@ export const theGambia = countryModel({
     exports: by.economy.exports.worldBank.of(0.08250748378, 2025),
     imports: by.economy.imports.unSnaMainAggregates.of(0.339157, 2024, {
       at: 'UNdata, National Accounts Estimates of Main Aggregates, GDP by type of expenditure, US dollars: share of GDP, year 2024',
-      note: note.imports3,
+      note: note.imports2,
     }),
     goesToWorkers: by.economy.goesToWorkers.of(0.41636, 2025),
     capitalPerGdp: by.economy.capitalPerGdp.of(2.3142, 2023),
@@ -508,7 +508,7 @@ export const theGambia = countryModel({
   farms: {
     capitalPerWorker: estimatedBy(method.farmCapital),
     workers: by.farms.workers.of(
-      { employees: 0.05659, employers: 0.01904, alone: 0.8024, helping: 0.1219 },
+      { alone: 0.8024, employees: 0.05659, employers: 0.01904, helping: 0.1219 },
       2026,
       { at: 'EMP_TEMP_SEX_STE_ECO_NB, BA:7014, ECO_AGGREGATE_AGR, 2026' },
     ),
@@ -612,8 +612,8 @@ export const theGambia = countryModel({
     livesAs: by.households.livesAs.of(
       {
         alone: 0.01316,
-        couple: 0.008197,
         couple_children: 0.1352,
+        couple: 0.008197,
         parent_alone: 0.01564,
         wider: 0.8278,
       },
@@ -623,8 +623,8 @@ export const theGambia = countryModel({
           'GED_TWAP_HHT_NB, BA:7014, ',
           {
             alone: 'HHT_AGGREGATE_O,',
-            couple: 'HHT_AGGREGATE_C,',
             couple_children: 'HHT_AGGREGATE_K,',
+            couple: 'HHT_AGGREGATE_C,',
             parent_alone: 'HHT_AGGREGATE_L,',
             wider: 'HHT_AGGREGATE_E,',
           },
@@ -634,19 +634,19 @@ export const theGambia = countryModel({
     ),
     atWorkByHousehold: by.households.atWorkByHousehold.of(
       {
-        women: {
-          alone: 0.6589,
-          couple: 0.2688,
-          couple_children: 0.584,
-          parent_alone: 0.7435,
-          wider: 0.5502,
-        },
         men: {
           alone: 0.9238,
-          couple: 0.9177,
           couple_children: 0.7283,
+          couple: 0.9177,
           parent_alone: 0.6916,
           wider: 0.5651,
+        },
+        women: {
+          alone: 0.6589,
+          couple_children: 0.584,
+          couple: 0.2688,
+          parent_alone: 0.7435,
+          wider: 0.5502,
         },
       },
       2023,
@@ -654,16 +654,16 @@ export const theGambia = countryModel({
         at: words(
           'GED_PEPR_SEX_HHT_CHL_RT, BA:7014, ',
           {
-            'women.alone': 'SEX_F, HHT_AGGREGATE_O,',
             'men.alone': 'SEX_M, HHT_AGGREGATE_O,',
-            'women.couple': 'SEX_F, HHT_AGGREGATE_C,',
-            'men.couple': 'SEX_M, HHT_AGGREGATE_C,',
-            'women.couple_children': 'SEX_F, HHT_AGGREGATE_K,',
             'men.couple_children': 'SEX_M, HHT_AGGREGATE_K,',
-            'women.parent_alone': 'SEX_F, HHT_AGGREGATE_L,',
+            'men.couple': 'SEX_M, HHT_AGGREGATE_C,',
             'men.parent_alone': 'SEX_M, HHT_AGGREGATE_L,',
-            'women.wider': 'SEX_F, HHT_AGGREGATE_E,',
             'men.wider': 'SEX_M, HHT_AGGREGATE_E,',
+            'women.alone': 'SEX_F, HHT_AGGREGATE_O,',
+            'women.couple_children': 'SEX_F, HHT_AGGREGATE_K,',
+            'women.couple': 'SEX_F, HHT_AGGREGATE_C,',
+            'women.parent_alone': 'SEX_F, HHT_AGGREGATE_L,',
+            'women.wider': 'SEX_F, HHT_AGGREGATE_E,',
           },
           ' 2023',
         ),

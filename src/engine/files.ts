@@ -96,7 +96,7 @@ export function listOf(text = ''): string[] {
     .filter(part => part !== '');
 }
 
-/** Reads a row of data/effects. */
+/** Reads a row of model/effects. */
 export function toEffect(row: Readonly<Record<string, string>>): PackedEffect {
   const text = (column: string): string => row[column] ?? '';
   return {

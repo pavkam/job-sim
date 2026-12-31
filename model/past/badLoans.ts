@@ -8,24 +8,6 @@ export const numbers: readonly Then[] = [
   ...past('measured', from.worldBank, 'FB.AST.NPER.ZS', {
     note: 'Bank nonperforming loans to gross loans',
   }).of({
-    ESP: { 2015: 0.05091745957, 2014: 0.063826785, 2013: 0.07123736191, 2012: 0.05710263499 },
-    GRC: {
-      2015: 0.3570686888,
-      2014: 0.2999453747,
-      2013: 0.2781473906,
-      2012: 0.1571822403,
-      2011: 0.09199460876,
-      2010: 0.05622955164,
-      2009: 0.03773709448,
-      2008: 0.02470196808,
-    },
-    USA: {
-      2013: 0.02452391182,
-      2012: 0.03317291624,
-      2011: 0.03781504473,
-      2010: 0.04387743094,
-      2009: 0.04959904136,
-    },
     BRA: {
       2013: 0.028573,
       2014: 0.022517,
@@ -34,8 +16,26 @@ export const numbers: readonly Then[] = [
       2017: 0.028789,
       2018: 0.025979,
     },
+    ESP: { 2012: 0.05710263499, 2013: 0.07123736191, 2014: 0.063826785, 2015: 0.05091745957 },
+    GRC: {
+      2008: 0.02470196808,
+      2009: 0.03773709448,
+      2010: 0.05622955164,
+      2011: 0.09199460876,
+      2012: 0.1571822403,
+      2013: 0.2781473906,
+      2014: 0.2999453747,
+      2015: 0.3570686888,
+    },
     NGA: { 2014: 0.029631, 2015: 0.048609, 2016: 0.128151, 2017: 0.148096, 2018: 0.116745 },
     SAU: { 2014: 0.010803, 2015: 0.01237, 2016: 0.013834, 2017: 0.016136, 2018: 0.019523 },
+    USA: {
+      2009: 0.04959904136,
+      2010: 0.04387743094,
+      2011: 0.03781504473,
+      2012: 0.03317291624,
+      2013: 0.02452391182,
+    },
   }),
   ...past('measured', from.wbGfdd, 'GFDD.SI.02 (World Bank source 32)', {
     note: 'Bank nonperforming loans to gross loans; WDI has none for this year.',
@@ -53,6 +53,9 @@ export const numbers: readonly Then[] = [
   ).of({ THA: { 1996: 0.115 } }),
 ];
 export const checks: readonly Check[] = [
+  check('range', 'agrees', 'researcher-1', '2026-12-29', 'Between 0 and 0.6')
+    .own()
+    .of({ BRA: every(6), 'DEU NGA SAU': every(5), THA: every(4) }),
   check(
     'second_source',
     'no_second_source',
@@ -79,6 +82,55 @@ export const checks: readonly Check[] = [
         '2011': [0.016148, -1.42, 1.61, 3.03],
       },
     }),
+  check(
+    'range',
+    'agrees',
+    'reviewer-2',
+    '2026-12-29',
+    'Unit and size are possible for a whole country. First year, so nothing to compare it with.',
+  ).of({ ESP: '2012', GRC: '2008', USA: '2009' }),
+  check(
+    'range',
+    'agrees',
+    'reviewer-2',
+    '2026-12-29',
+    'Unit and size are possible for a whole country. No jump since {a}.',
+  ).with(['a'], {
+    ESP: { '2013': [2012], '2014': [2013], '2015': [2014] },
+    GRC: { '2014': [2013], '2015': [2014] },
+    USA: { '2010': [2009], '2011': [2010], '2012': [2011] },
+  }),
+  check(
+    'second_source',
+    'differs_open',
+    'reviewer-2',
+    '2026-12-29',
+    'Speech of a deputy governor of the Bank of Greece: non-performing loans rose from 5.5% in 2008. A study with Bank of Greece data (GreeSE paper 101) gives a rise of 30.9 points to 35.6% at the end of 2015, so 4.7% at its start. The World Bank has about half of that. We found no reason for the gap. Difference in percentage points; 1 or less counts as agreeing.',
+    from.bisSpeechMitrakos2017,
+  ).with(['value', 'off'], { GRC: { '2008': [0.055, -3.03] } }),
+  check(
+    'range',
+    'agrees',
+    'reviewer-2',
+    '2026-12-29',
+    'Unit and size are possible for a whole country. Rises by {a}% since {b}: large, but it goes with the crisis or with the time after it.',
+  ).with(['a', 'b'], {
+    GRC: {
+      '2009': [53, 2008],
+      '2010': [49, 2009],
+      '2011': [64, 2010],
+      '2012': [71, 2011],
+      '2013': [77, 2012],
+    },
+  }),
+  check(
+    'second_source',
+    'differs_open',
+    'reviewer-2',
+    '2026-12-29',
+    'Ratio of the Bank of Greece for December 2013, read at a data service that republishes it, because the pages of the bank refused us. The gap is as large at the start, so the rise differs less: 25.3 points in our record, 26.4 with the figures of the bank. We found no reason for the gap. Difference in percentage points; 1 or less counts as agreeing.',
+    from.ceicBankOfGreeceNpl,
+  ).with(['value', 'off'], { GRC: { '2013': [0.319, -4.09] } }),
   check(
     'second_source',
     'no_second_source',
@@ -108,65 +160,6 @@ export const checks: readonly Check[] = [
   )
     .own()
     .with(['value', 'off'], { THA: { '1999': [0.385421, -0.06] } }),
-  check('range', 'agrees', 'researcher-1', '2026-12-29', 'Between 0 and 0.6')
-    .own()
-    .of({ 'DEU NGA SAU': every(5), BRA: every(6), THA: every(4) }),
-  check(
-    'range',
-    'agrees',
-    'reviewer-2',
-    '2026-12-29',
-    'Unit and size are possible for a whole country. First year, so nothing to compare it with.',
-  ).of({ ESP: '2012', GRC: '2008', USA: '2009' }),
-  check(
-    'range',
-    'agrees',
-    'reviewer-2',
-    '2026-12-29',
-    'Unit and size are possible for a whole country. No jump since {a}.',
-  ).with(['a'], {
-    ESP: { '2013': [2012], '2014': [2013], '2015': [2014] },
-    GRC: { '2014': [2013], '2015': [2014] },
-    USA: { '2010': [2009], '2011': [2010], '2012': [2011] },
-  }),
-  check(
-    'range',
-    'agrees',
-    'reviewer-2',
-    '2026-12-29',
-    'Unit and size are possible for a whole country. Rises by {a}% since {b}: large, but it goes with the crisis or with the time after it.',
-  ).with(['a', 'b'], {
-    GRC: {
-      '2009': [53, 2008],
-      '2010': [49, 2009],
-      '2011': [64, 2010],
-      '2012': [71, 2011],
-      '2013': [77, 2012],
-    },
-  }),
-  check(
-    'range',
-    'agrees',
-    'reviewer-2',
-    '2026-12-29',
-    'Unit and size are possible for a whole country. Falls by 26% since 2012: large, but it goes with the crisis or with the time after it.',
-  ).of({ USA: '2013' }),
-  check(
-    'second_source',
-    'differs_open',
-    'reviewer-2',
-    '2026-12-29',
-    'Speech of a deputy governor of the Bank of Greece: non-performing loans rose from 5.5% in 2008. A study with Bank of Greece data (GreeSE paper 101) gives a rise of 30.9 points to 35.6% at the end of 2015, so 4.7% at its start. The World Bank has about half of that. We found no reason for the gap. Difference in percentage points; 1 or less counts as agreeing.',
-    from.bisSpeechMitrakos2017,
-  ).with(['value', 'off'], { GRC: { '2008': [0.055, -3.03] } }),
-  check(
-    'second_source',
-    'differs_open',
-    'reviewer-2',
-    '2026-12-29',
-    'Ratio of the Bank of Greece for December 2013, read at a data service that republishes it, because the pages of the bank refused us. The gap is as large at the start, so the rise differs less: 25.3 points in our record, 26.4 with the figures of the bank. We found no reason for the gap. Difference in percentage points; 1 or less counts as agreeing.',
-    from.ceicBankOfGreeceNpl,
-  ).with(['value', 'off'], { GRC: { '2013': [0.319, -4.09] } }),
   check(
     'second_source',
     'agrees',
@@ -175,4 +168,11 @@ export const checks: readonly Check[] = [
     'FDIC, loans no longer paid (NCLNLS) divided by all loans (LNLSGR), commercial banks and savings institutions. Not used in the comparison, because there is no record for 2007. Difference in percentage points; 1 or less counts as agreeing.',
     from.fdicBankfindSummary,
   ).with(['value', 'off'], { USA: { '2009': [0.05438496, -0.48] } }),
+  check(
+    'range',
+    'agrees',
+    'reviewer-2',
+    '2026-12-29',
+    'Unit and size are possible for a whole country. Falls by 26% since 2012: large, but it goes with the crisis or with the time after it.',
+  ).of({ USA: '2013' }),
 ];

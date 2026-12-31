@@ -1,5 +1,0 @@
-source_id,title,publisher,url,accessed,licence
-imf_bop,"Balance of Payments: primary income on direct and portfolio investment equity, debit",International Monetary Fund,https://data.imf.org/en/datasets/IMF.STA:BOP,2026-12-29,IMF data terms: free to use with attribution
-wb_gdp_usd,World Development Indicators: GDP in current US dollars,World Bank,https://data.worldbank.org/indicator/NY.GDP.MKTP.CD,2026-12-29,CC BY 4.0
-cso_ana_2024,Annual National Accounts 2024: key findings,"Central Statistics Office, Ireland",https://www.cso.ie/en/releasesandpublications/ep/p-ana/annualnationalaccounts2024/keyfindings/,2026-12-29,CC BY 4.0
-eurostat_nasa,"Annual sector accounts, non-financial transactions: operating surplus of corporations and GDP",Eurostat,https://ec.europa.eu/eurostat/databrowser/view/nasa_10_nf_tr/default/table,2026-12-29,Eurostat reuse policy: free with attribution

@@ -425,7 +425,7 @@ const WITH_DEBT: readonly string[] = [
   'publicDebt',
 ];
 
-/** Symbols of the rules that stand for an effect of data/effects. */
+/** Symbols of the rules that stand for an effect of model/effects. */
 const EFFECT_OF_SYMBOL: Readonly<Record<string, string>> = {
   β: 'wage_curve',
   η_T: 'tax_elasticity',
@@ -743,7 +743,7 @@ function sinceStart(
 
 /**
  * Where prices fall for years, how fast against the year before, with the rise that people expect, and that no country has seen
- * it so long. Japan's fall is that of the World Bank series FP.CPI.TOTL.ZG, 1999 to 2012 (data/episodes/price_crises.csv).
+ * it so long. Japan's fall is that of the World Bank series FP.CPI.TOTL.ZG, 1999 to 2012 (model/past).
  */
 /** Where no study says how much of what people buy is made abroad, the (i) says that the part is our estimate. */
 function importsGuessed(country: Country): string | undefined {

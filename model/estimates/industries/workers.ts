@@ -9,15 +9,6 @@ import * as from from '../../sources';
 import type { ByCountry } from '../../kit/estimate';
 
 const columns = [
-  'mfg_food',
-  'mfg_light',
-  'mfg_process',
-  'mfg_metal',
-  'mfg_elec_veh',
-  'transport',
-  'logistics',
-] as const;
-const columns2 = [
   'agri',
   'mining',
   'utilities',
@@ -39,6 +30,15 @@ const columns2 = [
   'social_care',
   'arts_sport',
   'personal_household',
+] as const;
+const columns2 = [
+  'mfg_food',
+  'mfg_light',
+  'mfg_process',
+  'mfg_metal',
+  'mfg_elec_veh',
+  'transport',
+  'logistics',
 ] as const;
 const columns3 = [
   'mfg_food',
@@ -82,7 +82,7 @@ const columns4 = [
 const listWorkSurveys = guesses(
   'share',
   from.workSurveys,
-  'EMP_TEMP_SEX_EC2_NB_A (survey BA:453, {year}) for the split inside ISIC sections; EMP_2EMP_SEX_ECO_NB_A for the sections',
+  'EMP_TEMP_SEX_EC2_NB_A (survey BB:6361, {year}) for the split inside ISIC sections; EMP_2EMP_SEX_ECO_NB_A for the sections',
   { error: noneKnown, note: note.employmentBySector, method: method.sectorSplitOwn },
 );
 const listIloModel = guesses(
@@ -117,15 +117,6 @@ const listOecdTim2025 = guesses(
 );
 
 export const workers = {
-  USA: listWorkSurveys.of(
-    row(INDUSTRIES)([
-      0.015221, 0.002279, 0.008289, 0.022214, 0.020349, 0.023566, 0.022123, 0.01418, 0.076967,
-      0.016012, 0.103407, 0.030082, 0.035176, 0.003892, 0.057011, 0.042404, 0.040295, 0.011397,
-      0.01944, 0.019806, 0.042138, 0.04716, 0.04032, 0.088253, 0.101598, 0.046433, 0.018836,
-      0.031155,
-    ]),
-    2025,
-  ),
   AFG: listWorkSurveys.of(
     row(INDUSTRIES)([
       0.502318, 0.00389, 0.007296, 0.056623, 0.000179, 0.001775, 0, 0.0037, 0.122704, 0.002234,
@@ -134,7 +125,6 @@ export const workers = {
     ]),
     2017,
     {
-      at: 'EMP_TEMP_SEX_EC2_NB_A (survey BB:6361, 2017) for the split inside ISIC sections; EMP_2EMP_SEX_ECO_NB_A for the sections',
       note: words(
         'ILO modelled employment by ISIC section, split into kinds of business with the survey of this ',
         {
@@ -503,12 +493,8 @@ export const workers = {
     },
   ),
   CAN: joined(
-    listOecdTim2025.of(
-      row(columns)([0.016148, 0.023412, 0.013614, 0.020087, 0.014575, 0.026108, 0.019338]),
-      2022,
-    ),
     listIloModel.of(
-      row(columns2)([
+      row(columns)([
         0.010866, 0.012039, 0.011805, 0.077684, 0.01892, 0.122186, 0.011009, 0.043273, 0.039144,
         0.038929, 0.011011, 0.013138, 0.024636, 0.026533, 0.035713, 0.075875, 0.093632, 0.111803,
         0.033478, 0.022735, 0.032311,
@@ -517,6 +503,10 @@ export const workers = {
       {
         note: 'Sections split with medians of similar countries: section C: median of 7 surveyed countries (income+region); section G: median of 7 surveyed countries (income+region); section H: median of 7 surveyed countries (income+region); section I: median of 7 surveyed countries (income+region); section K: median of 7 surveyed countries (income+region); section M: median of 7 surveyed countries (income+region); section Q: median of 7 surveyed countries (income+region).',
       },
+    ),
+    listOecdTim2025.of(
+      row(columns2)([0.016148, 0.023412, 0.013614, 0.020087, 0.014575, 0.026108, 0.019338]),
+      2022,
     ),
   ),
   CHE: listWorkSurveys.of(
@@ -532,8 +522,19 @@ export const workers = {
     },
   ),
   CHL: joined(
+    listIloModel.of(
+      row(columns)([
+        0.06062, 0.032418, 0.012949, 0.07679, 0.024927, 0.160986, 0.009877, 0.038823, 0.024039,
+        0.01703, 0.004817, 0.010257, 0.018415, 0.019834, 0.033822, 0.057849, 0.085448, 0.059326,
+        0.017764, 0.011973, 0.063169,
+      ]),
+      2025,
+      {
+        note: 'Sections split with medians of similar countries: section C: median of 7 surveyed countries (income+region); section G: median of 7 surveyed countries (income+region); section H: median of 7 surveyed countries (income+region); section I: median of 7 surveyed countries (income+region); section K: median of 7 surveyed countries (income+region); section M: median of 7 surveyed countries (income+region); section Q: median of 7 surveyed countries (income+region).',
+      },
+    ),
     listOecdTim2025.of(
-      row(columns)([0.0217, 0.015001, 0.014647, 0.037111, 0.0073402, 0.045483, 0.017585]),
+      row(columns2)([0.0217, 0.015001, 0.014647, 0.037111, 0.0073402, 0.045483, 0.017585]),
       2022,
       {
         at: words('OECD TiM 2025 edition, DF_TIM_2025, EMPN (persons engaged), ACTIVITY ', {
@@ -551,21 +552,21 @@ export const workers = {
         }),
       },
     ),
+  ),
+  CHN: joined(
     listIloModel.of(
-      row(columns2)([
-        0.06062, 0.032418, 0.012949, 0.07679, 0.024927, 0.160986, 0.009877, 0.038823, 0.024039,
-        0.01703, 0.004817, 0.010257, 0.018415, 0.019834, 0.033822, 0.057849, 0.085448, 0.059326,
-        0.017764, 0.011973, 0.063169,
+      row(columns)([
+        0.216801, 0.005173, 0.012148, 0.112284, 0.019898, 0.114509, 0.007261, 0.030207, 0.008203,
+        0.013485, 0.00155, 0.004308, 0.004288, 0.008177, 0.025711, 0.069384, 0.046959, 0.022554,
+        0.00182, 0.008509, 0.035808,
       ]),
       2025,
       {
-        note: 'Sections split with medians of similar countries: section C: median of 7 surveyed countries (income+region); section G: median of 7 surveyed countries (income+region); section H: median of 7 surveyed countries (income+region); section I: median of 7 surveyed countries (income+region); section K: median of 7 surveyed countries (income+region); section M: median of 7 surveyed countries (income+region); section Q: median of 7 surveyed countries (income+region).',
+        note: 'Sections split with medians of similar countries: section C: median of 13 surveyed countries (income+region); section G: median of 13 surveyed countries (income+region); section H: median of 13 surveyed countries (income+region); section I: median of 13 surveyed countries (income+region); section K: median of 13 surveyed countries (income+region); section M: median of 13 surveyed countries (income+region); section Q: median of 13 surveyed countries (income+region).',
       },
     ),
-  ),
-  CHN: joined(
     listOecdTim2025.of(
-      row(columns)([0.015563, 0.046735, 0.036439, 0.040088, 0.046321, 0.026654, 0.019164]),
+      row(columns2)([0.015563, 0.046735, 0.036439, 0.040088, 0.046321, 0.026654, 0.019164]),
       2022,
       {
         at: words('OECD TiM 2025 edition, DF_TIM_2025, EMPN (persons engaged), ACTIVITY ', {
@@ -581,17 +582,6 @@ export const workers = {
             'H49 + H50 + H51 over section H, 2022, times the ILO share of section H (4.6%)',
           logistics: 'H52 + H53 over section H, 2022, times the ILO share of section H (4.6%)',
         }),
-      },
-    ),
-    listIloModel.of(
-      row(columns2)([
-        0.216801, 0.005173, 0.012148, 0.112284, 0.019898, 0.114509, 0.007261, 0.030207, 0.008203,
-        0.013485, 0.00155, 0.004308, 0.004288, 0.008177, 0.025711, 0.069384, 0.046959, 0.022554,
-        0.00182, 0.008509, 0.035808,
-      ]),
-      2025,
-      {
-        note: 'Sections split with medians of similar countries: section C: median of 13 surveyed countries (income+region); section G: median of 13 surveyed countries (income+region); section H: median of 13 surveyed countries (income+region); section I: median of 13 surveyed countries (income+region); section K: median of 13 surveyed countries (income+region); section M: median of 13 surveyed countries (income+region); section Q: median of 13 surveyed countries (income+region).',
       },
     ),
   ),
@@ -1272,8 +1262,17 @@ export const workers = {
     },
   ),
   KAZ: joined(
+    listIloModel.of(
+      row(columns)([
+        0.112818, 0.030327, 0.025718, 0.077778, 0.021168, 0.145179, 0.004718, 0.018217, 0.018912,
+        0.017624, 0.003224, 0.02074, 0.011829, 0.018709, 0.033958, 0.054801, 0.124341, 0.053309,
+        0.009402, 0.015107, 0.039989,
+      ]),
+      2025,
+      { note: note.employmentBySector7 },
+    ),
     listOecdTim2025.of(
-      row(columns)([0.020106, 0.016919, 0.0098665, 0.01745, 0.0050406, 0.045048, 0.027703]),
+      row(columns2)([0.020106, 0.016919, 0.0098665, 0.01745, 0.0050406, 0.045048, 0.027703]),
       2022,
       {
         at: words('OECD TiM 2025 edition, DF_TIM_2025, EMPN (persons engaged), ACTIVITY ', {
@@ -1290,15 +1289,6 @@ export const workers = {
           logistics: 'H52 + H53 over section H, 2022, times the ILO share of section H (7.3%)',
         }),
       },
-    ),
-    listIloModel.of(
-      row(columns2)([
-        0.112818, 0.030327, 0.025718, 0.077778, 0.021168, 0.145179, 0.004718, 0.018217, 0.018912,
-        0.017624, 0.003224, 0.02074, 0.011829, 0.018709, 0.033958, 0.054801, 0.124341, 0.053309,
-        0.009402, 0.015107, 0.039989,
-      ]),
-      2025,
-      { note: note.employmentBySector7 },
     ),
   ),
   KEN: listWorkSurveys.of(
@@ -1735,8 +1725,19 @@ export const workers = {
     },
   ),
   MYS: joined(
+    listIloModel.of(
+      row(columns)([
+        0.091839, 0.005313, 0.01089, 0.080489, 0.027863, 0.160348, 0.02007, 0.083495, 0.015623,
+        0.023622, 0.002715, 0.006059, 0.008844, 0.016863, 0.059902, 0.048039, 0.060947, 0.036789,
+        0.002968, 0.004105, 0.023026,
+      ]),
+      2025,
+      {
+        note: 'Sections split with medians of similar countries: section C: median of 13 surveyed countries (income+region); section G: median of 13 surveyed countries (income+region); section H: median of 13 surveyed countries (income+region); section I: median of 13 surveyed countries (income+region); section K: median of 13 surveyed countries (income+region); section M: median of 13 surveyed countries (income+region); section Q: median of 13 surveyed countries (income+region).',
+      },
+    ),
     listOecdTim2025.of(
-      row(columns)([0.020945, 0.034659, 0.037808, 0.02315, 0.046577, 0.028395, 0.01866]),
+      row(columns2)([0.020945, 0.034659, 0.037808, 0.02315, 0.046577, 0.028395, 0.01866]),
       2022,
       {
         at: words('OECD TiM 2025 edition, DF_TIM_2025, EMPN (persons engaged), ACTIVITY ', {
@@ -1752,17 +1753,6 @@ export const workers = {
             'H49 + H50 + H51 over section H, 2022, times the ILO share of section H (4.7%)',
           logistics: 'H52 + H53 over section H, 2022, times the ILO share of section H (4.7%)',
         }),
-      },
-    ),
-    listIloModel.of(
-      row(columns2)([
-        0.091839, 0.005313, 0.01089, 0.080489, 0.027863, 0.160348, 0.02007, 0.083495, 0.015623,
-        0.023622, 0.002715, 0.006059, 0.008844, 0.016863, 0.059902, 0.048039, 0.060947, 0.036789,
-        0.002968, 0.004105, 0.023026,
-      ]),
-      2025,
-      {
-        note: 'Sections split with medians of similar countries: section C: median of 13 surveyed countries (income+region); section G: median of 13 surveyed countries (income+region); section H: median of 13 surveyed countries (income+region); section I: median of 13 surveyed countries (income+region); section K: median of 13 surveyed countries (income+region); section M: median of 13 surveyed countries (income+region); section Q: median of 13 surveyed countries (income+region).',
       },
     ),
   ),
@@ -1874,8 +1864,16 @@ export const workers = {
     },
   ),
   NZL: joined(
+    listIloModel.of(
+      row(columns)([
+        0.055398, 0.00311, 0.011496, 0.102304, 0.022197, 0.110477, 0.007361, 0.046873, 0.034755,
+        0.03079, 0.003408, 0.016425, 0.010151, 0.055956, 0.039952, 0.063366, 0.085427, 0.090145,
+        0.027751, 0.023429, 0.030269,
+      ]),
+      2025,
+    ),
     listOecdTim2025.of(
-      row(columns)([0.0306, 0.024854, 0.0077503, 0.016503, 0.006982, 0.0276, 0.014668]),
+      row(columns2)([0.0306, 0.024854, 0.0077503, 0.016503, 0.006982, 0.0276, 0.014668]),
       2022,
       {
         at: words('OECD TiM 2025 edition, DF_TIM_2025, EMPN (persons engaged), ACTIVITY ', {
@@ -1892,14 +1890,6 @@ export const workers = {
           logistics: 'H52 + H53 over section H, 2022, times the ILO share of section H (4.2%)',
         }),
       },
-    ),
-    listIloModel.of(
-      row(columns2)([
-        0.055398, 0.00311, 0.011496, 0.102304, 0.022197, 0.110477, 0.007361, 0.046873, 0.034755,
-        0.03079, 0.003408, 0.016425, 0.010151, 0.055956, 0.039952, 0.063366, 0.085427, 0.090145,
-        0.027751, 0.023429, 0.030269,
-      ]),
-      2025,
     ),
   ),
   OMN: listIloModel.of(
@@ -2076,8 +2066,19 @@ export const workers = {
     },
   ),
   RUS: joined(
+    listIloModel.of(
+      row(columns)([
+        0.05334, 0.02313, 0.030767, 0.065671, 0.038969, 0.104884, 0.007168, 0.020374, 0.021478,
+        0.016936, 0.004091, 0.015953, 0.012205, 0.029147, 0.02513, 0.068135, 0.096973, 0.047787,
+        0.033321, 0.021666, 0.031505,
+      ]),
+      2025,
+      {
+        note: 'Sections split with medians of similar countries: section C: median of 32 surveyed countries (income+region); section G: median of 32 surveyed countries (income+region); section H: median of 32 surveyed countries (income+region); section I: median of 32 surveyed countries (income+region); section K: median of 32 surveyed countries (income+region); section M: median of 32 surveyed countries (income+region); section Q: median of 32 surveyed countries (income+region).',
+      },
+    ),
     listOecdTim2025.of(
-      row(columns)([0.02272, 0.017875, 0.02608, 0.036091, 0.040019, 0.044741, 0.043843]),
+      row(columns2)([0.02272, 0.017875, 0.02608, 0.036091, 0.040019, 0.044741, 0.043843]),
       2022,
       {
         at: words('OECD TiM 2025 edition, DF_TIM_2025, EMPN (persons engaged), ACTIVITY ', {
@@ -2093,17 +2094,6 @@ export const workers = {
             'H49 + H50 + H51 over section H, 2022, times the ILO share of section H (8.9%)',
           logistics: 'H52 + H53 over section H, 2022, times the ILO share of section H (8.9%)',
         }),
-      },
-    ),
-    listIloModel.of(
-      row(columns2)([
-        0.05334, 0.02313, 0.030767, 0.065671, 0.038969, 0.104884, 0.007168, 0.020374, 0.021478,
-        0.016936, 0.004091, 0.015953, 0.012205, 0.029147, 0.02513, 0.068135, 0.096973, 0.047787,
-        0.033321, 0.021666, 0.031505,
-      ]),
-      2025,
-      {
-        note: 'Sections split with medians of similar countries: section C: median of 32 surveyed countries (income+region); section G: median of 32 surveyed countries (income+region); section H: median of 32 surveyed countries (income+region); section I: median of 32 surveyed countries (income+region); section K: median of 32 surveyed countries (income+region); section M: median of 32 surveyed countries (income+region); section Q: median of 32 surveyed countries (income+region).',
       },
     ),
   ),
@@ -2127,8 +2117,17 @@ export const workers = {
     },
   ),
   SAU: joined(
+    listIloModel.of(
+      row(columns)([
+        0.02521, 0.008945, 0.008521, 0.119817, 0.038702, 0.117399, 0.014535, 0.045339, 0.011649,
+        0.009301, 0.00222, 0.007946, 0.007936, 0.017744, 0.034586, 0.106894, 0.06366, 0.029113,
+        0.016964, 0.003054, 0.179153,
+      ]),
+      2025,
+      { note: note.employmentBySector5 },
+    ),
     listOecdTim2025.of(
-      row(columns)([0.013479, 0.028615, 0.025845, 0.019736, 0.0033883, 0.022899, 0.01735]),
+      row(columns2)([0.013479, 0.028615, 0.025845, 0.019736, 0.0033883, 0.022899, 0.01735]),
       2022,
       {
         at: words('OECD TiM 2025 edition, DF_TIM_2025, EMPN (persons engaged), ACTIVITY ', {
@@ -2145,15 +2144,6 @@ export const workers = {
           logistics: 'H52 + H53 over section H, 2022, times the ILO share of section H (4.0%)',
         }),
       },
-    ),
-    listIloModel.of(
-      row(columns2)([
-        0.02521, 0.008945, 0.008521, 0.119817, 0.038702, 0.117399, 0.014535, 0.045339, 0.011649,
-        0.009301, 0.00222, 0.007946, 0.007936, 0.017744, 0.034586, 0.106894, 0.06366, 0.029113,
-        0.016964, 0.003054, 0.179153,
-      ]),
-      2025,
-      { note: note.employmentBySector5 },
     ),
   ),
   SDN: listIloModel.of(
@@ -2517,8 +2507,16 @@ export const workers = {
     },
   ),
   TWN: joined(
+    listIloModel.of(
+      row(columns)([
+        0.043268, 0.000272, 0.010249, 0.080172, 0.027789, 0.138305, 0.01054, 0.067116, 0.0264,
+        0.034664, 0.003837, 0.010809, 0.006096, 0.033604, 0.028087, 0.034782, 0.05042, 0.028496,
+        0.008773, 0.008662, 0.04627,
+      ]),
+      2025,
+    ),
     listOecdTim2025.of(
-      row(columns)([0.013754, 0.040509, 0.038334, 0.063667, 0.10493, 0.021949, 0.018243]),
+      row(columns2)([0.013754, 0.040509, 0.038334, 0.063667, 0.10493, 0.021949, 0.018243]),
       2022,
       {
         at: words('OECD TiM 2025 edition, DF_TIM_2025, EMPN (persons engaged), ACTIVITY ', {
@@ -2535,14 +2533,6 @@ export const workers = {
           logistics: 'H52 + H53 over section H, 2022, times the ILO share of section H (4.0%)',
         }),
       },
-    ),
-    listIloModel.of(
-      row(columns2)([
-        0.043268, 0.000272, 0.010249, 0.080172, 0.027789, 0.138305, 0.01054, 0.067116, 0.0264,
-        0.034664, 0.003837, 0.010809, 0.006096, 0.033604, 0.028087, 0.034782, 0.05042, 0.028496,
-        0.008773, 0.008662, 0.04627,
-      ]),
-      2025,
     ),
   ),
   TZA: listWorkSurveys.of(
@@ -2605,6 +2595,18 @@ export const workers = {
     2025,
     {
       at: 'EMP_TEMP_SEX_EC2_NB_A (survey BA:348, 2025) for the split inside ISIC sections; EMP_2EMP_SEX_ECO_NB_A for the sections',
+    },
+  ),
+  USA: listWorkSurveys.of(
+    row(INDUSTRIES)([
+      0.015221, 0.002279, 0.008289, 0.022214, 0.020349, 0.023566, 0.022123, 0.01418, 0.076967,
+      0.016012, 0.103407, 0.030082, 0.035176, 0.003892, 0.057011, 0.042404, 0.040295, 0.011397,
+      0.01944, 0.019806, 0.042138, 0.04716, 0.04032, 0.088253, 0.101598, 0.046433, 0.018836,
+      0.031155,
+    ]),
+    2025,
+    {
+      at: 'EMP_TEMP_SEX_EC2_NB_A (survey BA:453, 2025) for the split inside ISIC sections; EMP_2EMP_SEX_ECO_NB_A for the sections',
     },
   ),
   UZB: listIloModel.of(
@@ -2703,8 +2705,19 @@ export const workers = {
     },
   ),
   ZAF: joined(
+    listIloModel.of(
+      row(columns)([
+        0.053453, 0.02775, 0.006766, 0.075424, 0.010334, 0.143839, 0.009285, 0.026744, 0.006389,
+        0.022162, 0.002194, 0.0083, 0.042011, 0.084966, 0.031518, 0.046094, 0.060521, 0.0829,
+        0.005858, 0.012133, 0.093101,
+      ]),
+      2025,
+      {
+        note: 'Sections split with medians of similar countries: section C: median of 4 surveyed countries (income+region); section G: median of 4 surveyed countries (income+region); section H: median of 4 surveyed countries (income+region); section I: median of 4 surveyed countries (income+region); section K: median of 4 surveyed countries (income+region); section M: median of 4 surveyed countries (income+region); section Q: median of 4 surveyed countries (income+region).',
+      },
+    ),
     listOecdTim2025.of(
-      row(columns)([0.022338, 0.024573, 0.019818, 0.018649, 0.010764, 0.044547, 0.0075694]),
+      row(columns2)([0.022338, 0.024573, 0.019818, 0.018649, 0.010764, 0.044547, 0.0075694]),
       2022,
       {
         at: words('OECD TiM 2025 edition, DF_TIM_2025, EMPN (persons engaged), ACTIVITY ', {
@@ -2720,17 +2733,6 @@ export const workers = {
             'H49 + H50 + H51 over section H, 2022, times the ILO share of section H (5.2%)',
           logistics: 'H52 + H53 over section H, 2022, times the ILO share of section H (5.2%)',
         }),
-      },
-    ),
-    listIloModel.of(
-      row(columns2)([
-        0.053453, 0.02775, 0.006766, 0.075424, 0.010334, 0.143839, 0.009285, 0.026744, 0.006389,
-        0.022162, 0.002194, 0.0083, 0.042011, 0.084966, 0.031518, 0.046094, 0.060521, 0.0829,
-        0.005858, 0.012133, 0.093101,
-      ]),
-      2025,
-      {
-        note: 'Sections split with medians of similar countries: section C: median of 4 surveyed countries (income+region); section G: median of 4 surveyed countries (income+region); section H: median of 4 surveyed countries (income+region); section I: median of 4 surveyed countries (income+region); section K: median of 4 surveyed countries (income+region); section M: median of 4 surveyed countries (income+region); section Q: median of 4 surveyed countries (income+region).',
       },
     ),
   ),

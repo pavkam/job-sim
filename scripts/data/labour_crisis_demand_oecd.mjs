@@ -4,9 +4,10 @@
  * OECD, annual national accounts. Writes data/episodes/{,checks/}labour_crisis_demand_oecd.csv and data/{sources,methods}/ of that name.
  * Run: node scripts/data/labour_crisis_demand_oecd.mjs  (RESUME=1 reuses data/raw/crisis_demand/)
  */
-import { existsSync, mkdirSync, readdirSync, writeFileSync } from 'node:fs';
-import { quote, readTable } from './lib/csv.mjs';
+import { mkdirSync } from 'node:fs';
+import { quote } from './lib/csv.mjs';
 import { curl } from './lib/download.mjs';
+import { existsSync, readTable, readdirSync, save, writeFileSync } from './lib/tables.mjs';
 
 const RAW = 'data/raw/crisis_demand';
 const ME = 'researcher-1';
@@ -171,3 +172,4 @@ for (const f of facts.filter((r) => r[1] === 'employment_by_sector' || r[1] === 
 console.log(facts.length, 'records, open checks:', checks.filter((c) => c[8] === 'differs_open').length);
 console.log(Object.entries(sums).map(([k, v]) => k + ' ' + v.toFixed(4)).join('\n'));
 console.log(facts.filter((f) => f[1].startsWith('crisis_')).map((f) => [f[0], f[1], f[5], f[3]].join(' ')).join('\n'));
+await save();

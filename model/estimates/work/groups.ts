@@ -11,7 +11,7 @@ import type { ByCountry } from '../../kit/estimate';
 const listWorkSurveys = guesses(
   'share',
   from.workSurveys,
-  'EMP_TEMP_SEX_OC2_NB_A (survey BA:453, {year}) for the split; EMP_2EMP_SEX_OCU_NB_A for the major groups',
+  'EMP_TEMP_SEX_OC2_NB_A (survey BA:15715, {year}) for the split; EMP_2EMP_SEX_OCU_NB_A for the major groups',
   {
     error: noneKnown,
     note: "Major groups from the ILO model; split inside them from this country's own survey of {year}.",
@@ -26,26 +26,9 @@ const listIloModel = guesses(
 );
 
 export const groups = {
-  USA: listWorkSurveys.of(
-    row(GROUPS)([0.012535, 0.053115, 0.150559, 0.141048, 0.178887, 0.082726, 0.264152, 0.116979]),
-    2025,
-    {
-      note: words(
-        "Major groups from the ILO model; split inside them from this country's own survey of ",
-        {
-          farming:
-            "2025. The farming share (1%) differs from the ILO model's agriculture-sector share (2%): the occupation and sector series of the model do not fully agree (ISCO 6 and 9 are published joined).",
-          rest: '2025.',
-        },
-      ),
-    },
-  ),
   AFG: listWorkSurveys.of(
     row(GROUPS)([0.520259, 0.081682, 0.1909, 0.120265, 0.042955, 0.001523, 0.024182, 0.018233]),
     2021,
-    {
-      at: 'EMP_TEMP_SEX_OC2_NB_A (survey BA:15715, 2021) for the split; EMP_2EMP_SEX_OCU_NB_A for the major groups',
-    },
   ),
   AGO: listWorkSurveys.of(
     row(GROUPS)([0.474462, 0.043725, 0.082921, 0.265241, 0.074794, 0.008602, 0.039283, 0.010974]),
@@ -1631,6 +1614,21 @@ export const groups = {
     2025,
     {
       at: 'EMP_TEMP_SEX_OC2_NB_A (survey BA:348, 2025) for the split; EMP_2EMP_SEX_OCU_NB_A for the major groups',
+    },
+  ),
+  USA: listWorkSurveys.of(
+    row(GROUPS)([0.012535, 0.053115, 0.150559, 0.141048, 0.178887, 0.082726, 0.264152, 0.116979]),
+    2025,
+    {
+      at: 'EMP_TEMP_SEX_OC2_NB_A (survey BA:453, 2025) for the split; EMP_2EMP_SEX_OCU_NB_A for the major groups',
+      note: words(
+        "Major groups from the ILO model; split inside them from this country's own survey of ",
+        {
+          farming:
+            "2025. The farming share (1%) differs from the ILO model's agriculture-sector share (2%): the occupation and sector series of the model do not fully agree (ISCO 6 and 9 are published joined).",
+          rest: '2025.',
+        },
+      ),
     },
   ),
   UZB: listIloModel.of(

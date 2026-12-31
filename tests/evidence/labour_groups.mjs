@@ -1,6 +1,6 @@
 // Independent recomputation of employment_by_group for countries with their own occupation survey, from fresh ILOSTAT reads. Prints differences.
 import { readFileSync } from 'node:fs';
-import { readCsv, parseCsv, writeCsv } from './lib.mjs';
+import { readCsv, parseCsv, save, writeCsv } from './lib.mjs';
 const dir = process.argv[2];
 const occ = readCsv('data/taxonomy/occupations.csv').filter(o => o.level === '2');
 const grp = {};
@@ -135,3 +135,4 @@ writeCsv(
   ],
   outRows,
 );
+await save();

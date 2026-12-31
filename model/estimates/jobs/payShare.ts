@@ -15,10 +15,6 @@ const list = guesses('share', from.teamLabourGroups, 'employment_by_group x pay_
 });
 
 export const payShare = {
-  USA: list.of(
-    row(GROUPS)([0.007023, 0.043329, 0.104981, 0.081642, 0.196272, 0.058333, 0.31829, 0.19013]),
-    2025,
-  ),
   AFG: list.of(
     row(GROUPS)([0.426, 0.080176, 0.209367, 0.148956, 0.060451, 0.002771, 0.034475, 0.037805]),
     2025,
@@ -693,6 +689,10 @@ export const payShare = {
   ),
   URY: list.of(
     row(GROUPS)([0.061815, 0.084962, 0.143307, 0.153015, 0.177152, 0.101849, 0.199861, 0.078041]),
+    2025,
+  ),
+  USA: list.of(
+    row(GROUPS)([0.007023, 0.043329, 0.104981, 0.081642, 0.196272, 0.058333, 0.31829, 0.19013]),
     2025,
   ),
   UZB: list.of(

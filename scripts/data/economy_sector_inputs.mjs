@@ -7,10 +7,11 @@
 // WLD: the median of all countries with a table of their own, whatever the source, for the model to use where a country has none.
 // Run after economy_sut.mjs and economy_wiod.mjs: node scripts/data/economy_sector_inputs.mjs.
 // Writes data/facts/economy_sector_inputs.csv and data/checks/economy_sector_inputs.csv.
-import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
+import { mkdirSync } from 'node:fs';
 import { median } from './lib/fill.mjs';
 import { parseLine } from './lib/csv.mjs';
 import { curl } from './lib/download.mjs';
+import { existsSync, readFileSync, save, writeFileSync } from './lib/tables.mjs';
 
 const UA = 'Mozilla/5.0 (compatible; open-data-research/1.0)';
 const TODAY = '2026-12-29';
@@ -159,3 +160,4 @@ for (const [category, values] of known) {
 writeFileSync('data/facts/economy_sector_inputs.csv', `iso3,indicator,category,value,unit,year,source_id,locator,quality,method_id,note\n${facts.join('\n')}\n`);
 writeFileSync('data/checks/economy_sector_inputs.csv', `iso3,indicator,category,check,second_source_id,second_value,difference_pct,result,checked_by,checked_on,note\n${checks.join('\n')}\n`);
 console.log('countries with a table', own.size, 'rows', facts.length, 'donors of the world', [...new Set([...known.values()].map(({ length }) => length))].join(' '));
+await save();

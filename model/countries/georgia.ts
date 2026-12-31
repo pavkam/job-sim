@@ -32,7 +32,7 @@ export const georgia = countryModel({
     deathsOfWorkingAge: estimatedBy(method.workingAgeDeathsFromAdultMortality),
     suicides: by.population.suicides.of(5.1, 2021),
     beliefs: by.population.beliefs.of(
-      { christian: 0.863, muslim: 0.107, unaffiliated: 0.005, other: 0.024 },
+      { other: 0.024, christian: 0.863, muslim: 0.107, unaffiliated: 0.005 },
       2014,
       {
         at: 'The World Factbook, edition of January 2026, central-asia/gg, People and Society: Religions',
@@ -119,7 +119,7 @@ export const georgia = countryModel({
       at: 'ILR_CBCT_NOC_RT_A (FI:16049), 2020',
     }),
     workplaces: by.work.workplaces.iloWorkplaceSize.of(
-      { small: 0.6019, middle: 0.3219, large: 0.07622 },
+      { large: 0.07622, middle: 0.3219, small: 0.6019 },
       2025,
       {
         at: 'EMP_TEMP_SEX_ECO_EST_NB, BA:13950, making, building, mines and power, and market services, 2025',
@@ -137,7 +137,7 @@ export const georgia = countryModel({
       method.detailPublishedNurses,
       method.detailSplitUs,
     ),
-    pay: estimatedBy(method.healthPayRelation, method.payByOccupationUsSpread),
+    pay: estimatedBy(method.payByOccupationUsSpread, method.healthPayRelation),
     byIsco: by.jobs.byIsco.of(
       {
         '1': 88_608,
@@ -226,12 +226,12 @@ export const georgia = countryModel({
       note: 'End of 2025. loans and deposits 0.0, bonds -0.0, shares 0.0 billion dollars. A fund that the country counts outside the state is not in it, nor are the reserves of the central bank.',
     }),
     stateOwesTo: by.state.stateOwesTo.imfMfs.of(
-      { abroad: 0.6435, central_bank: 0.04175, banks: 0.243, funds: 0.03869, others: 0.03309 },
+      { abroad: 0.6435, banks: 0.243, central_bank: 0.04175, funds: 0.03869, others: 0.03309 },
       2025,
     ),
     invests: estimatedBy(method.fillMedian),
     stateOwesIn: by.state.stateOwesIn.wbPublicDebtCurrency.of(
-      { own: 0.38507, other: 0.61493 },
+      { other: 0.61493, own: 0.38507 },
       2026,
     ),
     budgetRule: by.state.budgetRule.imfFiscalRulesWb.of({ unread: 1 }, 2021, {
@@ -242,26 +242,26 @@ export const georgia = countryModel({
   taxation: normalTaxation.adjusted({
     brings: by.taxation.brings.oecdTaxes.of(
       {
-        income: 0.0761163,
-        social: 0,
-        profit: 0.0327277,
-        consumption: 0.125681,
-        property: 0.0073245,
-        trade: 0.00145818,
         other: 0.000911232,
+        consumption: 0.125681,
+        income: 0.0761163,
+        profit: 0.0327277,
+        property: 0.0073245,
+        social: 0,
+        trade: 0.00145818,
       },
       2025,
       {
         at: words(
           'OECD Global Revenue Statistics (DF_RSGLOBAL), sector S13, 2024, 25.01% of GDP; this kind is ',
           {
-            income: '31.2%',
-            social: '0.0%',
-            profit: '13.4%',
-            consumption: '51.5%',
-            property: '3.0%',
-            trade: '0.6%',
             other: '0.4%',
+            consumption: '51.5%',
+            income: '31.2%',
+            profit: '13.4%',
+            property: '3.0%',
+            social: '0.0%',
+            trade: '0.6%',
           },
           ' of the taxes, applied to tax_revenue',
         ),
@@ -337,63 +337,63 @@ export const georgia = countryModel({
     sentHome: by.abroad.sentHome.of(0.107761, 2025),
     sentAway: by.abroad.sentAway.of(0.00850909, 2025),
     exportsBilledIn: by.abroad.exportsBilledIn.of(
-      { USD: 0.8971, EUR: 0.08995, own: 0.005044, other: 0.007889 },
+      { other: 0.007889, EUR: 0.08995, own: 0.005044, USD: 0.8971 },
       2023,
     ),
     importsBilledIn: by.abroad.importsBilledIn.of(
-      { USD: 0.7232, EUR: 0.2108, own: 0.007163, other: 0.05887 },
+      { other: 0.05887, EUR: 0.2108, own: 0.007163, USD: 0.7232 },
       2023,
       { note: note.importsBilledIn5 },
     ),
     soldAtWorldPrice: by.abroad.soldAtWorldPrice.of(
-      { fuel: 0.0127, metals: 0.0689, food: 0.1758 },
+      { food: 0.1758, fuel: 0.0127, metals: 0.0689 },
       2025,
     ),
     boughtAtWorldPrice: by.abroad.boughtAtWorldPrice.of(
-      { fuel: 0.0762, metals: 0.0182, food: 0.1142 },
+      { food: 0.1142, fuel: 0.0762, metals: 0.0182 },
       2025,
     ),
     countryOwnsAbroad: by.abroad.countryOwnsAbroad.imfIipKinds.of(
       {
         all: 0.5389,
-        direct: 0.1219,
-        shares: 0.04685,
         bonds: 0.08053,
+        derivatives: 0.000063,
+        direct: 0.1219,
         loans: 0.128,
         reserves: 0.1615,
-        derivatives: 0.000063,
+        shares: 0.04685,
       },
       2025,
     ),
     countryOwesAbroad: by.abroad.countryOwesAbroad.of(
       {
         all: 1.385,
-        direct: 0.7385,
-        shares: 0.001312,
         bonds: 0.07653,
-        loans: 0.5684,
         derivatives: 0.00008137,
+        direct: 0.7385,
+        loans: 0.5684,
+        shares: 0.001312,
       },
       2025,
     ),
     earns: by.abroad.earns.of(
       {
         all: 0.0251,
-        direct: 0.01356,
-        shares: 0.00004136,
         bonds: 0.004911,
+        direct: 0.01356,
         loans: 0.00257,
         reserves: 0.00402,
+        shares: 0.00004136,
       },
       2025,
     ),
     pays: by.abroad.pays.of(
-      { all: 0.1066, direct: 0.08125, shares: 0.0001155, bonds: 0.004462, loans: 0.02075 },
+      { all: 0.1066, bonds: 0.004462, direct: 0.08125, loans: 0.02075, shares: 0.0001155 },
       2025,
     ),
     rateOfOtherBanks: estimatedBy(method.policyRateAbroad),
     stateDebtAbroadIn: by.abroad.stateDebtAbroadIn.of(
-      { USD: 0.6282, EUR: 0.3288, other: 0.04293 },
+      { other: 0.04293, EUR: 0.3288, USD: 0.6282 },
       2025,
       {
         note: words(
@@ -414,7 +414,11 @@ export const georgia = countryModel({
   links: {
     sellsTo: table.links.sellsTo.GEO,
     ownsCompaniesIn: joined(
-      by.links.ownsCompaniesIn.imfDip.of(
+      by.links.ownsCompaniesIn.imfDip.of({ other: 230_200_000 }, 2025, {
+        at: 'IMF DIP, reported by partners, INWD_D_NETLA_FALL_ALL, counterpart GEO, sum of 70 small pairs',
+        note: 'All pairs come to 0.2 billion dollars, and the total of direct investment abroad in the record by kind to 4.8 billion dollars (2025), a difference of -4.7 billion dollars. Two things make that total larger: it leaves in the loans that companies abroad gave to their owners here, which this table takes off, and some countries value companies there at market prices and here by the books, as the USA does.',
+      }),
+      by.links.ownsCompaniesIn.imfDipMeasured.of(
         {
           ARM: 254_700_000,
           AZE: 397_300_000,
@@ -443,10 +447,6 @@ export const georgia = countryModel({
           }),
         },
       ),
-      by.links.ownsCompaniesIn.imfDipCompaniesOther.of({ other: 230_200_000 }, 2025, {
-        at: 'IMF DIP, reported by partners, INWD_D_NETLA_FALL_ALL, counterpart GEO, sum of 70 small pairs',
-        note: 'All pairs come to 0.2 billion dollars, and the total of direct investment abroad in the record by kind to 4.8 billion dollars (2025), a difference of -4.7 billion dollars. Two things make that total larger: it leaves in the loans that companies abroad gave to their owners here, which this table takes off, and some countries value companies there at market prices and here by the books, as the USA does.',
-      }),
     ),
   },
 
@@ -530,7 +530,7 @@ export const georgia = countryModel({
   farms: {
     capitalPerWorker: estimatedBy(method.farmCapital),
     workers: by.farms.workers.of(
-      { employees: 0.03906, employers: 0.006307, alone: 0.8281, helping: 0.1265 },
+      { alone: 0.8281, employees: 0.03906, employers: 0.006307, helping: 0.1265 },
       2020,
       {
         at: 'EMP_TEMP_SEX_STE_ECO_NB, BA:13950, ECO_AGGREGATE_AGR, 2020',

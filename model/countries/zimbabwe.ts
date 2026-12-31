@@ -36,7 +36,7 @@ export const zimbabwe = countryModel({
     deathsOfWorkingAge: estimatedBy(method.workingAgeDeathsFromAdultMortality),
     suicides: by.population.suicides.of(17.34, 2021),
     beliefs: by.population.beliefs.of(
-      { christian: 0.853, unaffiliated: 0.083, other: 0.065 },
+      { other: 0.065, christian: 0.853, unaffiliated: 0.083 },
       2022,
       {
         at: 'The World Factbook, edition of January 2026, africa/zi, People and Society: Religions',
@@ -44,7 +44,7 @@ export const zimbabwe = countryModel({
       },
     ),
     cameFrom: by.population.cameFrom.of(
-      { MOZ: 0.2954, MWI: 0.2607, ZMB: 0.0762, ZAF: 0.0474, GBR: 0.0305, BWA: 0.0093 },
+      { BWA: 0.0093, GBR: 0.0305, MOZ: 0.2954, MWI: 0.2607, ZAF: 0.0474, ZMB: 0.0762 },
       2024,
     ),
     netMigration: by.population.netMigration.of(-0.00697, 2024),
@@ -106,7 +106,7 @@ export const zimbabwe = countryModel({
     withoutCitizenshipByGroup: estimatedBy(method.migrantsByGroup),
     ageWithoutCitizenship: estimatedBy(method.noncitizenAge),
     workplaces: by.work.workplaces.iloWorkplaceSize.of(
-      { small: 0.8225, middle: 0.09201, large: 0.08552 },
+      { large: 0.08552, middle: 0.09201, small: 0.8225 },
       2019,
       {
         at: 'EMP_TEMP_SEX_ECO_EST_NB, BA:1823, making, building, mines and power, and market services, 2019',
@@ -124,7 +124,7 @@ export const zimbabwe = countryModel({
       method.detailPublishedNurses,
       method.detailSplitUs,
     ),
-    pay: estimatedBy(method.healthPayRelation, method.payByOccupationUsSpread),
+    pay: estimatedBy(method.payByOccupationUsSpread, method.healthPayRelation),
     byIsco: by.jobs.byIsco.of(
       {
         '1': 119_692,
@@ -217,24 +217,24 @@ export const zimbabwe = countryModel({
     brings: withRest(
       by.taxation.brings.imfWorld.of(
         {
+          other: 0.00610198,
+          consumption: 0.0720721,
           income: 0.0278627,
           profit: 0.0132988,
-          consumption: 0.0720721,
           property: 0,
           trade: 0.00875842,
-          other: 0.00610198,
         },
         2025,
         {
           at: words(
             'IMF WoRLD, sector S1311MIXED, 2024: taxes G11 + social contributions estimated as 0% of taxes, the median of the countries in the same coverage that publish them, at most the revenue besides taxes, 11.59% of GDP; this kind is ',
             {
+              other: '4.8%',
+              consumption: '56.2%',
               income: '21.7%',
               profit: '10.4%',
-              consumption: '56.2%',
               property: '0.0%',
               trade: '6.8%',
-              other: '4.8%',
             },
             ' of the taxes, applied to tax_revenue',
           ),
@@ -306,20 +306,20 @@ export const zimbabwe = countryModel({
     sentHome: by.abroad.sentHome.of(0.0690657, 2025),
     sentAway: by.abroad.sentAway.of(0.00125488, 2025),
     exportsBilledIn: by.abroad.exportsBilledIn.of(
-      { USD: 0.9908, EUR: 0.001087, own: 0.0001851, other: 0.007923 },
+      { other: 0.007923, EUR: 0.001087, own: 0.0001851, USD: 0.9908 },
       2023,
     ),
     importsBilledIn: by.abroad.importsBilledIn.of(
-      { USD: 0.6402, EUR: 0.06578, own: 0.011, other: 0.283 },
+      { other: 0.283, EUR: 0.06578, own: 0.011, USD: 0.6402 },
       2023,
       { note: note.importsBilledIn5 },
     ),
     soldAtWorldPrice: by.abroad.soldAtWorldPrice.of(
-      { fuel: 0.0249, metals: 0.3134, food: 0.1783 },
+      { food: 0.1783, fuel: 0.0249, metals: 0.3134 },
       2025,
     ),
     boughtAtWorldPrice: by.abroad.boughtAtWorldPrice.of(
-      { fuel: 0.1859, metals: 0.0075, food: 0.1515 },
+      { food: 0.1515, fuel: 0.1859, metals: 0.0075 },
       2025,
     ),
     countryOwnsAbroad: by.abroad.countryOwnsAbroad.wbReserves.of({ reserves: 0.01168 }, 2024),
@@ -339,7 +339,7 @@ export const zimbabwe = countryModel({
     }),
     rateOfOtherBanks: estimatedBy(method.policyRateAbroad),
     stateDebtAbroadIn: by.abroad.stateDebtAbroadIn.of(
-      { USD: 0.5541, EUR: 0.1631, other: 0.2828 },
+      { other: 0.2828, EUR: 0.1631, USD: 0.5541 },
       2025,
       {
         note: words(
@@ -354,38 +354,38 @@ export const zimbabwe = countryModel({
     ),
     agreements: by.abroad.agreements.wtoRta.of(
       {
-        rta_1086: 2019,
-        rta_1101: 2021,
+        rta_45: 2000,
         rta_121: 1994,
         rta_146: 1989,
         rta_413: 1993,
-        rta_45: 2000,
         rta_469: 2012,
+        rta_1086: 2019,
+        rta_1101: 2021,
       },
       2026,
       {
         at: words(
           'Export of all agreements, sheet 1, RTA ID ',
           {
-            rta_1086: '1086,',
-            rta_1101: '1101,',
+            rta_45: '45,',
             rta_121: '121,',
             rta_146: '146,',
             rta_413: '413,',
-            rta_45: '45,',
             rta_469: '469,',
+            rta_1086: '1086,',
+            rta_1101: '1101,',
           },
           ' columns Current signatories, Type and Entry into Force',
         ),
         note: {
-          rta_1086: 'African Continental Free Trade Area (AfCFTA): free trade in goods.',
-          rta_1101: 'United Kingdom - Eastern and Southern Africa States: free trade in goods.',
+          rta_45: 'Southern African Development Community (SADC): free trade in goods.',
           rta_121: 'Common Market for Eastern and Southern Africa (COMESA): a customs union.',
           rta_146:
             'Global System of Trade Preferences among Developing Countries (GSTP): lower customs on some goods.',
           rta_413: 'Namibia - Zimbabwe: free trade in goods.',
-          rta_45: 'Southern African Development Community (SADC): free trade in goods.',
           rta_469: 'EU - Eastern and Southern Africa States: free trade in goods.',
+          rta_1086: 'African Continental Free Trade Area (AfCFTA): free trade in goods.',
+          rta_1101: 'United Kingdom - Eastern and Southern Africa States: free trade in goods.',
         },
       },
     ),
@@ -394,7 +394,10 @@ export const zimbabwe = countryModel({
   links: {
     sellsTo: estimatedBy(method.tradeScaled),
     ownsCompaniesIn: joined(
-      by.links.ownsCompaniesIn.imfDip.of(
+      by.links.ownsCompaniesIn.imfDip.of({ other: 152_200_000 }, 2025, {
+        at: 'IMF DIP, reported by partners, INWD_D_NETLA_FALL_ALL, counterpart ZWE, sum of 69 small pairs',
+      }),
+      by.links.ownsCompaniesIn.imfDipMeasured.of(
         { MUS: 914_100_000, NLD: -96350000, ZAF: 634_900_000 },
         2025,
         {
@@ -405,9 +408,6 @@ export const zimbabwe = countryModel({
           }),
         },
       ),
-      by.links.ownsCompaniesIn.imfDipCompaniesOther.of({ other: 152_200_000 }, 2025, {
-        at: 'IMF DIP, reported by partners, INWD_D_NETLA_FALL_ALL, counterpart ZWE, sum of 69 small pairs',
-      }),
     ),
   },
 
@@ -466,7 +466,7 @@ export const zimbabwe = countryModel({
     ),
     workers: estimatedBy(method.sectorSplitOwn),
     soldToHouseholds: estimatedBy(method.fillMedian),
-    soldAbroad: estimatedBy(method.miningExportShare, method.fillMedian),
+    soldAbroad: estimatedBy(method.fillMedian, method.miningExportShare),
     groups: estimatedBy(method.groupBySector, method.groupBySectorCluster),
     buildsFor: estimatedBy(method.constructionShareFill),
     capital: estimatedBy(method.capitalFill),
@@ -504,7 +504,7 @@ export const zimbabwe = countryModel({
   farms: {
     capitalPerWorker: estimatedBy(method.farmCapital),
     workers: by.farms.workers.of(
-      { employees: 0.1183, employers: 0.01483, alone: 0.8558, helping: 0.01107 },
+      { alone: 0.8558, employees: 0.1183, employers: 0.01483, helping: 0.01107 },
       2025,
       { at: 'EMP_TEMP_SEX_STE_ECO_NB, BA:1823, ECO_AGGREGATE_AGR, 2025' },
     ),

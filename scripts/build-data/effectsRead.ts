@@ -1,4 +1,4 @@
-/** Which effects of data/effects the engine reads, from its own code, so that How it works never says "not used" of one that is. */
+/** Which effects of model/effects the engine reads, from its own code, so that How it works never says "not used" of one that is. */
 import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 

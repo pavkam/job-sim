@@ -5,9 +5,9 @@
  * scripts (labour_spending.mjs, labour_worry.mjs).
  * Writes data/spans/literature.csv. Run: node scripts/data/labour_spans.mjs  (RESUME=1 reuses data/raw/spans/)
  */
-import { existsSync } from 'node:fs';
-import { mkdir, readFile, writeFile } from 'node:fs/promises';
+import { mkdir } from 'node:fs/promises';
 import { fetchOpen } from './lib/download.mjs';
+import { existsSync, readFile, save, writeFile } from './lib/tables.mjs';
 
 const RAW = 'data/raw/spans';
 const UA = 'Mozilla/5.0 (compatible; open-data-research/1.0)';
@@ -93,3 +93,4 @@ console.log(SPANS.length + ' spans');
 for (const s of SPANS) {
   console.log(s[0] + ' ' + s[1] + ' ' + round(s[2]) + ' to ' + round(s[3]));
 }
+await save();

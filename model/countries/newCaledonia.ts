@@ -31,7 +31,7 @@ export const newCaledonia = countryModel({
     deathsOfWorkingAge: estimatedBy(method.workingAgeDeathsFromAdultMortality),
     suicides: estimatedBy(method.gapMedianPeers),
     beliefs: by.population.beliefs.of(
-      { christian: 0.852, muslim: 0.028, unaffiliated: 0.104, other: 0.016 },
+      { other: 0.016, christian: 0.852, muslim: 0.028, unaffiliated: 0.104 },
       2020,
       {
         at: 'The World Factbook, edition of January 2026, australia-oceania/nc, People and Society: Religions',
@@ -122,7 +122,7 @@ export const newCaledonia = countryModel({
 
   jobs: {
     workers: estimatedBy(method.occupationSplitCluster, method.detailSplitUs),
-    pay: estimatedBy(method.healthPayRelation, method.payByOccupationUsSpread),
+    pay: estimatedBy(method.payByOccupationUsSpread, method.healthPayRelation),
     byIsco: by.jobs.byIsco.of(
       {
         '1': 8504,
@@ -221,24 +221,24 @@ export const newCaledonia = countryModel({
     exportsBilledIn: estimatedBy(method.billedFill),
     importsBilledIn: estimatedBy(method.billedFill),
     soldAtWorldPrice: by.abroad.soldAtWorldPrice.of(
-      { fuel: 0.0001, metals: 0.247, food: 0.0114 },
+      { food: 0.0114, fuel: 0.0001, metals: 0.247 },
       2015,
       {
         at: words(
           'World Bank ',
-          { fuel: 'TX.VAL.FUEL.ZS.UN', metals: 'TX.VAL.MMTL.ZS.UN', food: 'TX.VAL.FOOD.ZS.UN' },
+          { food: 'TX.VAL.FOOD.ZS.UN', fuel: 'TX.VAL.FUEL.ZS.UN', metals: 'TX.VAL.MMTL.ZS.UN' },
           ' x TX.VAL.MRCH.CD.WT / BX.GSR.GNFS.CD, mean of 2013, 2014, 2015',
         ),
         note: 'Old: the country has not reported its trade since 2015.',
       },
     ),
     boughtAtWorldPrice: by.abroad.boughtAtWorldPrice.of(
-      { fuel: 0.1836, metals: 0.0168, food: 0.1046 },
+      { food: 0.1046, fuel: 0.1836, metals: 0.0168 },
       2015,
       {
         at: words(
           'World Bank ',
-          { fuel: 'TM.VAL.FUEL.ZS.UN', metals: 'TM.VAL.MMTL.ZS.UN', food: 'TM.VAL.FOOD.ZS.UN' },
+          { food: 'TM.VAL.FOOD.ZS.UN', fuel: 'TM.VAL.FUEL.ZS.UN', metals: 'TM.VAL.MMTL.ZS.UN' },
           ' x TM.VAL.MRCH.CD.WT / BM.GSR.GNFS.CD, mean of 2013, 2014, 2015',
         ),
         note: 'Old: the country has not reported its trade since 2015.',
@@ -254,12 +254,12 @@ export const newCaledonia = countryModel({
   links: {
     sellsTo: table.links.sellsTo.NCL,
     ownsCompaniesIn: joined(
-      by.links.ownsCompaniesIn.imfDip.of({ THA: 68_220_000 }, 2025, {
+      by.links.ownsCompaniesIn.imfDip.of({ other: 15_990_000 }, 2025, {
+        at: 'IMF DIP, reported by partners, INWD_D_NETLA_FALL_ALL, counterpart NCL, sum of 66 small pairs',
+      }),
+      by.links.ownsCompaniesIn.imfDipMeasured.of({ THA: 68_220_000 }, 2025, {
         at: 'IMF DIP, THA, reported, INWD_D_NETLA_FALL_ALL, counterpart NCL, 2025',
         note: 'NCL does not report, so this is what THA reports.',
-      }),
-      by.links.ownsCompaniesIn.imfDipCompaniesOther.of({ other: 15_990_000 }, 2025, {
-        at: 'IMF DIP, reported by partners, INWD_D_NETLA_FALL_ALL, counterpart NCL, sum of 66 small pairs',
       }),
     ),
   },
@@ -297,7 +297,7 @@ export const newCaledonia = countryModel({
     ),
     workers: estimatedBy(method.sectorSplitCluster),
     soldToHouseholds: estimatedBy(method.fillMedian),
-    soldAbroad: estimatedBy(method.miningExportShare, method.fillMedian),
+    soldAbroad: estimatedBy(method.fillMedian, method.miningExportShare),
     groups: estimatedBy(method.groupBySectorCluster),
     buildsFor: estimatedBy(method.constructionShareFill),
     capital: estimatedBy(method.capitalFill),

@@ -7,14 +7,7 @@ export const fundAbroad: readonly Check[] = [
     'researcher-3',
     '2026-12-30',
     'Read once, by one person.',
-  ).of({ 'AZE BWA GUY KWT KAZ TLS ARE OMN': 'whole' }),
-  check(
-    'source_reread',
-    'no_second_source',
-    'researcher-3',
-    '2026-12-30',
-    'Read again in the saved page.',
-  ).of({ NOR: 'whole' }),
+  ).of({ 'ARE AZE BWA GUY KAZ KWT OMN TLS': 'whole' }),
   check(
     'source_reread',
     'no_second_source',
@@ -22,4 +15,11 @@ export const fundAbroad: readonly Check[] = [
     '2026-12-30',
     'Found again word for word in the saved page.',
   ).of({ 'ISR SGP': 'whole' }),
+  check(
+    'source_reread',
+    'no_second_source',
+    'researcher-3',
+    '2026-12-30',
+    'Read again in the saved page.',
+  ).of({ NOR: 'whole' }),
 ];

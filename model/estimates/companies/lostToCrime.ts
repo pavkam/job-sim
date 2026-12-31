@@ -19,39 +19,39 @@ const listBkaPks2024T07BusinessCrimeScaled = guesses(
   { error: noneKnown, note: note.businessCrimeCost, method: method.businessCrimeScaled },
 );
 
-const shared = listBkaPks2024T07.of(0.000068, 2024, {
-  at: 'median of 27 countries with the same income level: DEU AUT BEL BGR CHE CYP CZE DNK ESP FIN FRA GRC HRV IRL ISL LIE LTU LUX LVA MLT NLD POL PRT ROU SVK SVN SWE',
-  note: 'No published figure for this country. Estimated from similar countries (North America, high income).',
-});
-const shared2 = listBkaPks2024T07.of(0.000058, 2024, {
+const shared = listBkaPks2024T07.of(0.000058, 2024, {
   note: 'No published figure for this country. Estimated from similar countries (Middle East, North Africa, Afghanistan & Pakistan, low income).',
 });
-const shared3 = listBkaPks2024T07.of(0.000068, 2024, {
+const shared2 = listBkaPks2024T07.of(0.000068, 2024, {
   at: 'median of 27 countries with the same income level: DEU AUT BEL BGR CHE CYP CZE DNK ESP FIN FRA GRC HRV IRL ISL LIE LTU LUX LVA MLT NLD POL PRT ROU SVK SVN SWE',
   note: note.businessCrimeCost10,
 });
-const shared4 = listBkaPks2024T07.of(0.000024, 2024, {
+const shared3 = listBkaPks2024T07.of(0.000024, 2024, {
   at: 'median of 6 countries with the same income level: ALB MKD MNE SRB TUR XKX',
   note: note.businessCrimeCost9,
 });
-const shared5 = listBkaPks2024T07.of(0.000024, 2024, {
+const shared4 = listBkaPks2024T07.of(0.000024, 2024, {
   at: 'median of 6 countries with the same region and income level: ALB MKD MNE SRB TUR XKX',
   note: note.businessCrimeCost6,
 });
-const shared6 = listBkaPks2024T07.of(0.000068, 2024, {
+const shared5 = listBkaPks2024T07.of(0.000068, 2024, {
   at: 'median of 27 countries with the same income level: DEU AUT BEL BGR CHE CYP CZE DNK ESP FIN FRA GRC HRV IRL ISL LIE LTU LUX LVA MLT NLD POL PRT ROU SVK SVN SWE',
   note: note.businessCrimeCost2,
 });
-const shared7 = listBkaPks2024T07.of(0.000058, 2024, {
+const shared6 = listBkaPks2024T07.of(0.000058, 2024, {
   note: 'No published figure for this country. Estimated from similar countries (South Asia, lower middle income).',
 });
-const shared8 = listBkaPks2024T07.of(0.000068, 2024, {
+const shared7 = listBkaPks2024T07.of(0.000068, 2024, {
   at: 'median of 27 countries with the same income level: DEU AUT BEL BGR CHE CYP CZE DNK ESP FIN FRA GRC HRV IRL ISL LIE LTU LUX LVA MLT NLD POL PRT ROU SVK SVN SWE',
   note: note.businessCrimeCost7,
 });
-const shared9 = listBkaPks2024T07.of(0.000024, 2024, {
+const shared8 = listBkaPks2024T07.of(0.000024, 2024, {
   at: 'median of 6 countries with the same income level: ALB MKD MNE SRB TUR XKX',
   note: note.businessCrimeCost15,
+});
+const shared9 = listBkaPks2024T07.of(0.000068, 2024, {
+  at: 'median of 27 countries with the same income level: DEU AUT BEL BGR CHE CYP CZE DNK ESP FIN FRA GRC HRV IRL ISL LIE LTU LUX LVA MLT NLD POL PRT ROU SVK SVN SWE',
+  note: 'No published figure for this country. Estimated from similar countries (North America, high income).',
 });
 const shared10 = listBkaPks2024T07.of(0.000024, 2024, {
   at: 'median of 6 countries with the same income level: ALB MKD MNE SRB TUR XKX',
@@ -75,54 +75,53 @@ const shared14 = listBkaPks2024T07.of(0.000024, 2024, {
 });
 
 export const lostToCrime = {
-  USA: shared,
-  AFG: shared2,
+  AFG: shared,
   AGO: listBkaPks2024T07.of(0.000058, 2024),
   ALB: listBkaPks2024T07BusinessCrimeScaled.of(0.000024, 2024),
-  ARE: shared3,
-  ARG: shared4,
-  ARM: shared5,
-  AUS: shared6,
+  ARE: shared2,
+  ARG: shared3,
+  ARM: shared4,
+  AUS: shared5,
   AUT: listBkaPks2024T07BusinessCrimeScaled.of(0.000127, 2024, {
     at: 'Germany 0.000119 of GDP times theft rate 1913 / 1786 per 100,000 (kept between 0.2 and 3 times)',
   }),
-  AZE: shared5,
+  AZE: shared4,
   BDI: listBkaPks2024T07.of(0.000058, 2024, { note: note.businessCrimeCost13 }),
   BEL: listBkaPks2024T07BusinessCrimeScaled.of(0.000145, 2024, {
     at: 'Germany 0.000119 of GDP times theft rate 2181 / 1786 per 100,000 (kept between 0.2 and 3 times)',
   }),
   BEN: listBkaPks2024T07.of(0.000058, 2024),
   BFA: listBkaPks2024T07.of(0.000058, 2024, { note: note.businessCrimeCost13 }),
-  BGD: shared7,
+  BGD: shared6,
   BGR: listBkaPks2024T07BusinessCrimeScaled.of(0.000029, 2024, {
     at: 'Germany 0.000119 of GDP times theft rate 442 / 1786 per 100,000 (kept between 0.2 and 3 times)',
   }),
-  BHR: shared3,
-  BHS: shared8,
-  BIH: shared5,
-  BLR: shared5,
-  BLZ: shared4,
+  BHR: shared2,
+  BHS: shared7,
+  BIH: shared4,
+  BLR: shared4,
+  BLZ: shared3,
   BOL: listBkaPks2024T07.of(0.000058, 2024, { note: note.businessCrimeCost8 }),
-  BRA: shared4,
-  BRB: shared8,
-  BRN: shared6,
-  BTN: shared7,
-  BWA: shared9,
-  CAN: shared,
+  BRA: shared3,
+  BRB: shared7,
+  BRN: shared5,
+  BTN: shared6,
+  BWA: shared8,
+  CAN: shared9,
   CHE: listBkaPks2024T07BusinessCrimeScaled.of(0.000167, 2024, {
     at: 'Germany 0.000119 of GDP times theft rate 2504 / 1786 per 100,000 (kept between 0.2 and 3 times)',
   }),
-  CHL: shared8,
+  CHL: shared7,
   CHN: shared10,
   CIV: listBkaPks2024T07.of(0.000058, 2024),
   CMR: listBkaPks2024T07.of(0.000058, 2024),
   COD: listBkaPks2024T07.of(0.000058, 2024, { note: note.businessCrimeCost13 }),
   COG: listBkaPks2024T07.of(0.000058, 2024),
-  COL: shared4,
+  COL: shared3,
   COM: listBkaPks2024T07.of(0.000058, 2024),
-  CPV: shared9,
-  CRI: shared8,
-  CUB: shared4,
+  CPV: shared8,
+  CRI: shared7,
+  CUB: shared3,
   CYP: listBkaPks2024T07BusinessCrimeScaled.of(0.000024, 2024, {
     at: 'Germany 0.000119 of GDP times theft rate 177 / 1786 per 100,000 (kept between 0.2 and 3 times)',
   }),
@@ -142,9 +141,9 @@ export const lostToCrime = {
   DNK: listBkaPks2024T07BusinessCrimeScaled.of(0.000211, 2024, {
     at: 'Germany 0.000119 of GDP times theft rate 3166 / 1786 per 100,000 (kept between 0.2 and 3 times)',
   }),
-  DOM: shared4,
+  DOM: shared3,
   DZA: shared11,
-  ECU: shared4,
+  ECU: shared3,
   EGY: listBkaPks2024T07.of(0.000058, 2024, { note: note.businessCrimeCost11 }),
   ESP: listBkaPks2024T07BusinessCrimeScaled.of(0.000058, 2024, {
     at: 'Germany 0.000119 of GDP times theft rate 874 / 1786 per 100,000 (kept between 0.2 and 3 times)',
@@ -158,9 +157,9 @@ export const lostToCrime = {
   FRA: listBkaPks2024T07BusinessCrimeScaled.of(0.000163, 2024, {
     at: 'Germany 0.000119 of GDP times theft rate 2438 / 1786 per 100,000 (kept between 0.2 and 3 times)',
   }),
-  GAB: shared9,
+  GAB: shared8,
   GBR: shared12,
-  GEO: shared5,
+  GEO: shared4,
   GHA: listBkaPks2024T07.of(0.000058, 2024),
   GIN: listBkaPks2024T07.of(0.000058, 2024),
   GMB: listBkaPks2024T07.of(0.000058, 2024, { note: note.businessCrimeCost13 }),
@@ -168,10 +167,10 @@ export const lostToCrime = {
   GRC: listBkaPks2024T07BusinessCrimeScaled.of(0.00005, 2024, {
     at: 'Germany 0.000119 of GDP times theft rate 755 / 1786 per 100,000 (kept between 0.2 and 3 times)',
   }),
-  GTM: shared4,
-  GUM: shared6,
-  GUY: shared8,
-  HKG: shared6,
+  GTM: shared3,
+  GUM: shared5,
+  GUY: shared7,
+  HKG: shared5,
   HND: listBkaPks2024T07.of(0.000058, 2024, { note: note.businessCrimeCost8 }),
   HRV: listBkaPks2024T07BusinessCrimeScaled.of(0.000034, 2024, {
     at: 'Germany 0.000119 of GDP times theft rate 507 / 1786 per 100,000 (kept between 0.2 and 3 times)',
@@ -179,7 +178,7 @@ export const lostToCrime = {
   HTI: listBkaPks2024T07.of(0.000058, 2024, { note: note.businessCrimeCost8 }),
   HUN: shared12,
   IDN: shared10,
-  IND: shared7,
+  IND: shared6,
   IRL: listBkaPks2024T07BusinessCrimeScaled.of(0.000102, 2024, {
     at: 'Germany 0.000119 of GDP times theft rate 1538 / 1786 per 100,000 (kept between 0.2 and 3 times)',
   }),
@@ -188,22 +187,22 @@ export const lostToCrime = {
   ISL: listBkaPks2024T07BusinessCrimeScaled.of(0.000089, 2024, {
     at: 'Germany 0.000119 of GDP times theft rate 1335 / 1786 per 100,000 (kept between 0.2 and 3 times)',
   }),
-  ISR: shared3,
+  ISR: shared2,
   ITA: shared12,
-  JAM: shared4,
+  JAM: shared3,
   JOR: shared11,
-  JPN: shared6,
-  KAZ: shared5,
+  JPN: shared5,
+  KAZ: shared4,
   KEN: listBkaPks2024T07.of(0.000058, 2024),
   KGZ: shared13,
   KHM: listBkaPks2024T07.of(0.000058, 2024, { note: note.businessCrimeCost3 }),
-  KOR: shared6,
-  KWT: shared3,
+  KOR: shared5,
+  KWT: shared2,
   LAO: listBkaPks2024T07.of(0.000058, 2024, { note: note.businessCrimeCost3 }),
   LBN: listBkaPks2024T07.of(0.000058, 2024, { note: note.businessCrimeCost11 }),
   LBR: listBkaPks2024T07.of(0.000058, 2024, { note: note.businessCrimeCost13 }),
   LBY: shared11,
-  LCA: shared4,
+  LCA: shared3,
   LKA: shared14,
   LSO: listBkaPks2024T07.of(0.000058, 2024),
   LTU: listBkaPks2024T07BusinessCrimeScaled.of(0.00003, 2024, {
@@ -215,12 +214,12 @@ export const lostToCrime = {
   LVA: listBkaPks2024T07BusinessCrimeScaled.of(0.000053, 2024, {
     at: 'Germany 0.000119 of GDP times theft rate 788 / 1786 per 100,000 (kept between 0.2 and 3 times)',
   }),
-  MAC: shared6,
+  MAC: shared5,
   MAR: listBkaPks2024T07.of(0.000058, 2024, { note: note.businessCrimeCost11 }),
-  MDA: shared5,
+  MDA: shared4,
   MDG: listBkaPks2024T07.of(0.000058, 2024, { note: note.businessCrimeCost13 }),
   MDV: shared14,
-  MEX: shared4,
+  MEX: shared3,
   MKD: listBkaPks2024T07BusinessCrimeScaled.of(0.00003, 2024, {
     at: 'Germany 0.000119 of GDP times theft rate 453 / 1786 per 100,000 (kept between 0.2 and 3 times)',
   }),
@@ -235,11 +234,11 @@ export const lostToCrime = {
   MNG: shared10,
   MOZ: listBkaPks2024T07.of(0.000058, 2024, { note: note.businessCrimeCost13 }),
   MRT: listBkaPks2024T07.of(0.000058, 2024),
-  MUS: shared9,
+  MUS: shared8,
   MWI: listBkaPks2024T07.of(0.000058, 2024, { note: note.businessCrimeCost13 }),
   MYS: shared10,
   NAM: listBkaPks2024T07.of(0.000058, 2024),
-  NCL: shared6,
+  NCL: shared5,
   NER: listBkaPks2024T07.of(0.000058, 2024, { note: note.businessCrimeCost13 }),
   NGA: listBkaPks2024T07.of(0.000058, 2024),
   NIC: listBkaPks2024T07.of(0.000058, 2024, { note: note.businessCrimeCost8 }),
@@ -247,43 +246,43 @@ export const lostToCrime = {
     at: 'Germany 0.000119 of GDP times theft rate 1550 / 1786 per 100,000 (kept between 0.2 and 3 times)',
   }),
   NOR: shared12,
-  NPL: shared7,
-  NZL: shared6,
-  OMN: shared3,
+  NPL: shared6,
+  NZL: shared5,
+  OMN: shared2,
   PAK: listBkaPks2024T07.of(0.000058, 2024, { note: note.businessCrimeCost11 }),
-  PAN: shared8,
-  PER: shared4,
+  PAN: shared7,
+  PER: shared3,
   PHL: shared10,
   PNG: listBkaPks2024T07.of(0.000058, 2024, { note: note.businessCrimeCost3 }),
   POL: listBkaPks2024T07BusinessCrimeScaled.of(0.000028, 2024, {
     at: 'Germany 0.000119 of GDP times theft rate 417 / 1786 per 100,000 (kept between 0.2 and 3 times)',
   }),
-  PRI: shared8,
+  PRI: shared7,
   PRT: listBkaPks2024T07BusinessCrimeScaled.of(0.000064, 2024, {
     at: 'Germany 0.000119 of GDP times theft rate 957 / 1786 per 100,000 (kept between 0.2 and 3 times)',
   }),
-  PRY: shared4,
+  PRY: shared3,
   PSE: listBkaPks2024T07.of(0.000058, 2024, { note: note.businessCrimeCost11 }),
-  PYF: shared6,
-  QAT: shared3,
+  PYF: shared5,
+  QAT: shared2,
   ROU: listBkaPks2024T07BusinessCrimeScaled.of(0.000028, 2024, {
     at: 'Germany 0.000119 of GDP times theft rate 416 / 1786 per 100,000 (kept between 0.2 and 3 times)',
   }),
   RUS: shared12,
   RWA: listBkaPks2024T07.of(0.000058, 2024, { note: note.businessCrimeCost13 }),
-  SAU: shared3,
+  SAU: shared2,
   SDN: listBkaPks2024T07.of(0.000058, 2024, { note: note.businessCrimeCost13 }),
   SEN: listBkaPks2024T07.of(0.000058, 2024),
-  SGP: shared6,
+  SGP: shared5,
   SLB: listBkaPks2024T07.of(0.000058, 2024, { note: note.businessCrimeCost3 }),
   SLE: listBkaPks2024T07.of(0.000058, 2024, { note: note.businessCrimeCost13 }),
-  SLV: shared4,
+  SLV: shared3,
   SOM: listBkaPks2024T07.of(0.000058, 2024, { note: note.businessCrimeCost13 }),
   SRB: listBkaPks2024T07BusinessCrimeScaled.of(0.000024, 2024, {
     at: 'Germany 0.000119 of GDP times theft rate 323 / 1786 per 100,000 (kept between 0.2 and 3 times)',
   }),
   STP: listBkaPks2024T07.of(0.000058, 2024),
-  SUR: shared4,
+  SUR: shared3,
   SVK: listBkaPks2024T07BusinessCrimeScaled.of(0.000024, 2024, {
     at: 'Germany 0.000119 of GDP times theft rate 210 / 1786 per 100,000 (kept between 0.2 and 3 times)',
   }),
@@ -298,10 +297,10 @@ export const lostToCrime = {
   TGO: listBkaPks2024T07.of(0.000058, 2024),
   THA: shared10,
   TJK: shared13,
-  TKM: shared5,
+  TKM: shared4,
   TLS: listBkaPks2024T07.of(0.000058, 2024, { note: note.businessCrimeCost3 }),
   TON: shared10,
-  TTO: shared8,
+  TTO: shared7,
   TUN: listBkaPks2024T07.of(0.000058, 2024, { note: note.businessCrimeCost11 }),
   TUR: listBkaPks2024T07BusinessCrimeScaled.of(0.000024, 2024, {
     at: 'Germany 0.000119 of GDP times theft rate 175 / 1786 per 100,000 (kept between 0.2 and 3 times)',
@@ -317,16 +316,17 @@ export const lostToCrime = {
   ),
   TZA: listBkaPks2024T07.of(0.000058, 2024),
   UGA: listBkaPks2024T07.of(0.000058, 2024, { note: note.businessCrimeCost13 }),
-  UKR: shared5,
-  URY: shared8,
+  UKR: shared4,
+  URY: shared7,
+  USA: shared9,
   UZB: shared13,
-  VCT: shared4,
+  VCT: shared3,
   VEN: listBkaPks2024T07.of(0.000058, 2024, { note: note.businessCrimeCost8 }),
   VNM: shared10,
   VUT: listBkaPks2024T07.of(0.000058, 2024, { note: note.businessCrimeCost3 }),
   WSM: shared10,
-  YEM: shared2,
-  ZAF: shared9,
+  YEM: shared,
+  ZAF: shared8,
   ZMB: listBkaPks2024T07.of(0.000058, 2024),
   ZWE: listBkaPks2024T07.of(0.000058, 2024),
   LIE: listBkaPks2024T07BusinessCrimeScaled.of(0.000068, 2024, {

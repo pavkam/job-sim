@@ -1,0 +1,217 @@
+import { existsSync, readFileSync } from 'node:fs';
+import { beforeAll, describe, expect, it } from 'vitest';
+import type { Row } from '../build-data/data';
+import { load } from './load.mjs';
+import {
+  changedIn,
+  changesOf,
+  listed,
+  outdated,
+  rowsAfter,
+  rowsTaken,
+  type Rows,
+  type Tools,
+} from './records.mjs';
+
+type Cells = Row['cells'];
+const BRAZIL = 'model/countries/brazil.ts';
+const read = (path: string) => (existsSync(path) ? readFileSync(path, 'utf8') : undefined);
+const mine = (row: Cells) => row.indicator === 'unemployment_rate';
+
+describe('what a script of research puts into model/', () => {
+  let rows: Rows;
+  let tools: Tools;
+  let rates: Cells[];
+  beforeAll(async () => {
+    const model = await load();
+    tools = model.tools;
+    rows = await model.rowsOfModel();
+    await model.close();
+    rates = rows.facts!.map(({ cells }) => cells).filter(mine);
+  });
+  const kept = (facts: readonly Cells[], now = read) =>
+    changesOf(rows, rowsAfter(rows, { by: 'someone', mine, facts }), tools, now);
+  const changed = () =>
+    rates.map(cells => (cells.iso3 === 'BRA' ? { ...cells, value: '0.0611' } : cells));
+
+  it('changes no file when nothing is new', async () => {
+    expect([...(await kept(rates)).keys()]).toEqual([]);
+  });
+
+  it('changes one file for one number, and says who looked at the old one', async () => {
+    const changes = await kept(changed());
+    expect([...changes.keys()]).toEqual([BRAZIL]);
+    expect(changes.get(BRAZIL)).toContain('unemployed: by.work.unemployed.of(0.0611, ');
+    const after = rowsAfter(rows, { by: 'someone', mine, facts: changed() });
+    expect(outdated(rows, after)[0]).toContain('looked at the old number');
+    expect(outdated(rows, rows)).toEqual([]);
+  });
+
+  it('leaves alone what a person wrote beside it', async () => {
+    const own = 'Who lives there, as I see it';
+    const changes = await kept(changed(), path =>
+      read(path)?.replace('Who lives there', () => own),
+    );
+    expect(changes.get(BRAZIL)).toContain(own);
+    expect(changes.get(BRAZIL)).toContain('of(0.0611, ');
+  });
+
+  it('stops where a person changed the same number', async () => {
+    const byHand = (path: string) =>
+      read(path)?.replace(/(by\.work\.unemployed\.of\()[\d.]+/, '$1' + '0.09');
+    await expect(kept(changed(), byHand)).rejects.toThrow('Nothing was written');
+  });
+
+  it('takes a number away with its checks', async () => {
+    const changes = await kept(rates.filter(({ iso3 }) => iso3 !== 'BRA'));
+    expect([...changes.keys()].sort()).toEqual(['model/checks/work/unemployed.ts', BRAZIL]);
+  });
+
+  it('replaces only your own checks of the same kind against the same source', () => {
+    const old = rows
+      .checks!.map(({ cells }) => cells)
+      .filter(({ iso3, indicator }) => iso3 === 'BRA' && indicator === 'unemployment_rate');
+    const [first] = old;
+    const by = first!.checked_by;
+    const after = rowsAfter(rows, { by, mine, checks: [{ ...first!, note: 'Looked at anew' }] });
+    const now = after
+      .checks!.map(({ cells }) => cells)
+      .filter(({ iso3, indicator }) => iso3 === 'BRA' && indicator === 'unemployment_rate');
+    expect(old.length).toBeGreaterThan(1);
+    expect(now.length).toBe(old.length);
+    expect(now.filter(({ note }) => note === 'Looked at anew')).toHaveLength(1);
+  });
+
+  it('leaves out what is of a place that nobody listed, and says how much', () => {
+    const { kept: own, out } = listed(
+      { by: 'x', facts: [{ iso3: 'BRA' }, { iso3: 'EMU' }], sources: [{ source_id: 'a' }] },
+      new Set(['BRA']),
+    );
+    expect(own).toEqual({ by: 'x', facts: [{ iso3: 'BRA' }], sources: [{ source_id: 'a' }] });
+    expect([...out]).toEqual([['EMU', 1]]);
+  });
+
+  it('never puts an estimate over a published number, nor touches the rows of others', () => {
+    const [gdp] = rows
+      .facts!.map(({ cells }) => cells)
+      .filter(({ iso3, indicator }) => iso3 === 'BRA' && indicator === 'gdp');
+    const guess = { ...gdp!, quality: 'estimated', method_id: 'm_mine' };
+    expect(() =>
+      rowsAfter(rows, { by: 'x', mine: row => row.method_id === 'm_mine', facts: [guess] }),
+    ).toThrow('an estimate never takes its place');
+    expect(() => rowsAfter(rows, { by: 'x', mine, facts: [gdp!] })).toThrow('are yours');
+  });
+
+  it('knows whose look a check was, and forgets it when the number changes', () => {
+    const [other] = rows.checks!.filter(
+      ({ cells }) => mine(cells) && cells.own === 'no' && cells.category === '',
+    );
+    const { iso3, checked_by: by } = other!.cells;
+    const lookAgain = (facts: readonly Cells[]) =>
+      rowsAfter(rows, { by: by!, mine, facts, checks: [other!.cells] })
+        .checks!.filter(
+          ({ cells }) => mine(cells) && cells.iso3 === iso3 && cells.checked_by === by,
+        )
+        .map(({ cells }) => cells.own);
+    expect(lookAgain(rates)).toContain('no');
+    const own = rates.map(cells => (cells.iso3 === iso3 ? { ...cells, value: '0.0123' } : cells));
+    expect(lookAgain(own)).toContain('yes');
+  });
+
+  it('leaves the check of a whole table alone when only a part of its numbers is yours', () => {
+    const whole = rows.checks!.find(
+      ({ cells }) => cells.category === '' && cells.indicator === 'consumption_share_by_band',
+    )!.cells;
+    const parts = rows
+      .facts!.map(({ cells }) => cells)
+      .filter(({ iso3, indicator }) => iso3 === whole.iso3 && indicator === whole.indicator);
+    const [first] = parts;
+    const own = { ...whole, category: first!.category! };
+    const isFirst = (row: Cells) =>
+      row.iso3 === whole.iso3 &&
+      row.indicator === whole.indicator &&
+      row.category === first!.category;
+    const after = rowsAfter(rows, {
+      by: whole.checked_by!,
+      mine: isFirst,
+      facts: [first!],
+      checks: [own],
+    });
+    expect(parts.length).toBeGreaterThan(1);
+    expect(after.checks!.map(({ cells }) => cells)).toContain(whole);
+    expect(after.checks!.length).toBe(rows.checks!.length + 1);
+  });
+
+  it('puts effects under their topic and leaves the same effect of another alone', () => {
+    const ofTopic = ({ effects }: Rows, topic: string) =>
+      effects!.filter(({ at }) => at.startsWith(`effects/${topic}`));
+    const [first, second] = ofTopic(rows, 'aiCost').map(({ cells }) => cells);
+    const model = ofTopic(rows, 'model');
+    const twin: Cells = { ...model[0]!.cells, note: 'The same effect from a study' };
+    const after = rowsAfter(rows, { topic: 'ai_cost', effects: [first!, twin] });
+    expect(ofTopic(after, 'model')).toEqual(model);
+    const now = after.effects!.filter(({ at }) => /^effects\/ai_?cost/i.test(at));
+    expect(now.map(({ cells }) => cells.effect_id)).toEqual([first!.effect_id, twin.effect_id]);
+    expect(second!.effect_id).not.toBe(twin.effect_id);
+    expect(() => rowsAfter(rows, { effects: [twin] })).toThrow('which topic');
+  });
+
+  describe('takes over tables that somebody still has', () => {
+    const at = 'facts/labour';
+    const own = () => rates.map(cells => ({ at, cells }));
+    const ofBrazil = ({ facts }: Rows) =>
+      facts!
+        .filter(({ cells }) => mine(cells) && cells.iso3 === 'BRA')
+        .map(({ cells }) => cells.value);
+    const take = (from: Rows, came: ReturnType<typeof own>) =>
+      rowsTaken(from, { facts: changedIn(own(), came) }, () => true);
+
+    it('takes only what they changed, and nothing where nothing changed', () => {
+      expect(changedIn(own(), own())).toEqual({ gone: [], came: [] });
+      const spelled = own().map(row => ({
+        at,
+        cells: { ...row.cells, value: `${row.cells.value!}0` },
+      }));
+      const decimals = spelled.filter(({ cells }) => cells.value.includes('.'));
+      expect(changedIn(own(), decimals).came).toEqual([]);
+      const after = take(
+        rows,
+        changed().map(cells => ({ at, cells })),
+      );
+      expect(ofBrazil(after)).toEqual(['0.0611']);
+      expect(after.facts).toHaveLength(rows.facts!.length);
+    });
+
+    it('stops where somebody else changed the same number since', () => {
+      const since = {
+        ...rows,
+        facts: rows.facts!.map(row =>
+          mine(row.cells) && row.cells.iso3 === 'BRA'
+            ? { at: row.at, cells: { ...row.cells, value: '0.07' } }
+            : row,
+        ),
+      };
+      const theirs = changed().map(cells => ({ at, cells }));
+      expect(() => take(since, theirs)).toThrow('Somebody else has changed these since');
+      expect(ofBrazil(take(since, own()))).toEqual(['0.07']);
+    });
+
+    it('takes a number away with its checks, and knows who entered a number that stays', () => {
+      const without = own().filter(({ cells }) => cells.iso3 !== 'BRA');
+      const after = take(rows, without);
+      const checksOf = ({ checks }: Rows) =>
+        checks!.filter(({ cells }) => mine(cells) && cells.iso3 === 'BRA');
+      expect(checksOf(rows).length).toBeGreaterThan(0);
+      expect([ofBrazil(after), checksOf(after)]).toEqual([[], []]);
+
+      const first = checksOf(rows).find(({ cells }) => cells.own === 'yes')!;
+      const looks = ['somebody-new', first.cells.checked_by!].map(by => ({
+        at: 'checks/labour',
+        cells: { ...first.cells, checked_by: by, note: 'Looked at anew' },
+      }));
+      const seen = rowsTaken(rows, { checks: { gone: [], came: looks } }, () => true);
+      const anew = checksOf(seen).filter(({ cells }) => cells.note === 'Looked at anew');
+      expect(anew.map(({ cells }) => cells.own)).toEqual(['no', 'yes']);
+    });
+  });
+});

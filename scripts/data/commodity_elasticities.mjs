@@ -1,10 +1,11 @@
 // How far supply and demand of fuel, ores and food give way when their price moves, in the first year and over many years.
 // From studies whose text is checked here. With them a price follows from supply and demand instead of from old prices.
 // RESUME=1 uses the saved downloads. Downloads are parsed, never executed.
-import { existsSync, mkdirSync, writeFileSync } from 'node:fs';
+import { mkdirSync } from 'node:fs';
 import { toCsv } from './lib/csv.mjs';
 import { pdfText, quoteFrom } from './lib/pdf.mjs';
 import { curl } from './lib/download.mjs';
+import { existsSync, save, writeFileSync } from './lib/tables.mjs';
 
 const RAW = 'data/raw/commodity_elasticities';
 const READ = '2026-12-30';
@@ -83,3 +84,4 @@ for (const kind of ['fuel', 'metals', 'food']) {
   const v = (id) => rows.find((r) => r.effect_id === kind + id).default;
   console.log(kind + ': 1% less wanted lowers the price by ' + (1 / (v('_supply_by_price') + v('_demand_by_price'))).toFixed(1) + '% in the first year, by ' + (1 / (v('_supply_by_price_years') + v('_demand_by_price_years'))).toFixed(1) + '% after many');
 }
+await save();

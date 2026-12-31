@@ -33,7 +33,7 @@ export const montenegro = countryModel({
     deathsOfWorkingAge: estimatedBy(method.workingAgeDeathsFromAdultMortality),
     suicides: by.population.suicides.of(11.31, 2021),
     beliefs: by.population.beliefs.of(
-      { christian: 0.755, muslim: 0.191, unaffiliated: 0.012, other: 0.041 },
+      { other: 0.041, christian: 0.755, muslim: 0.191, unaffiliated: 0.012 },
       2011,
       {
         at: 'The World Factbook, edition of January 2026, europe/mj, People and Society: Religions',
@@ -125,7 +125,7 @@ export const montenegro = countryModel({
       method.detailPublishedNurses,
       method.detailSplitUs,
     ),
-    pay: estimatedBy(method.healthPayRelation, method.payByOccupationUsSpread),
+    pay: estimatedBy(method.payByOccupationUsSpread, method.healthPayRelation),
     byIsco: by.jobs.byIsco.of(
       {
         '1': 13_900,
@@ -227,26 +227,26 @@ export const montenegro = countryModel({
   taxation: normalTaxation.adjusted({
     brings: by.taxation.brings.imfWorld.of(
       {
-        income: 0.0249555,
-        social: 0.0660978,
-        profit: 0.0280162,
-        consumption: 0.208158,
-        property: 0.0159791,
-        trade: 0.00790737,
         other: 0.00561045,
+        consumption: 0.208158,
+        income: 0.0249555,
+        profit: 0.0280162,
+        property: 0.0159791,
+        social: 0.0660978,
+        trade: 0.00790737,
       },
       2025,
       {
         at: words(
           'IMF WoRLD, sector S13, 2024: taxes G11 + social security contributions G121, 35.64% of GDP; this kind is ',
           {
-            income: '7.0%',
-            social: '18.5%',
-            profit: '7.9%',
-            consumption: '58.4%',
-            property: '4.5%',
-            trade: '2.2%',
             other: '1.6%',
+            consumption: '58.4%',
+            income: '7.0%',
+            profit: '7.9%',
+            property: '4.5%',
+            social: '18.5%',
+            trade: '2.2%',
           },
           ' of the taxes, applied to tax_revenue',
         ),
@@ -311,65 +311,65 @@ export const montenegro = countryModel({
     sentHome: by.abroad.sentHome.of(0.0959996, 2025),
     sentAway: by.abroad.sentAway.of(0.0258451, 2025),
     exportsBilledIn: by.abroad.exportsBilledIn.of(
-      { USD: 0.1763, EUR: 0.8218, other: 0.001919 },
+      { other: 0.001919, EUR: 0.8218, USD: 0.1763 },
       2023,
       { note: note.exportsBilledIn2 },
     ),
     importsBilledIn: by.abroad.importsBilledIn.of(
-      { USD: 0.06318, EUR: 0.928, other: 0.008838 },
+      { other: 0.008838, EUR: 0.928, USD: 0.06318 },
       2023,
       { note: note.importsBilledIn2 },
     ),
     soldAtWorldPrice: by.abroad.soldAtWorldPrice.of(
-      { fuel: 0.0528, metals: 0.029, food: 0.0298 },
+      { food: 0.0298, fuel: 0.0528, metals: 0.029 },
       2025,
     ),
     boughtAtWorldPrice: by.abroad.boughtAtWorldPrice.of(
-      { fuel: 0.0847, metals: 0.0137, food: 0.1921 },
+      { food: 0.1921, fuel: 0.0847, metals: 0.0137 },
       2025,
     ),
     countryOwnsAbroad: by.abroad.countryOwnsAbroad.imfIipKinds.of(
       {
         all: 0.8122,
-        direct: 0.04524,
-        shares: 0.05687,
         bonds: 0.1595,
+        derivatives: 3.82e-7,
+        direct: 0.04524,
         loans: 0.3126,
         reserves: 0.238,
-        derivatives: 3.82e-7,
+        shares: 0.05687,
       },
       2025,
     ),
     countryOwesAbroad: by.abroad.countryOwesAbroad.of(
       {
         all: 1.958,
-        direct: 0.8955,
-        shares: 0,
         bonds: 0.3559,
-        loans: 0.7066,
         derivatives: 0.0001952,
+        direct: 0.8955,
+        loans: 0.7066,
+        shares: 0,
       },
       2025,
     ),
     earns: by.abroad.earns.of(
-      { all: 0.01868, direct: 0.00675, shares: 0.001415, bonds: 0.003805, loans: 0.006706 },
+      { all: 0.01868, bonds: 0.003805, direct: 0.00675, loans: 0.006706, shares: 0.001415 },
       2025,
       {
         at: words(
           'IMF BOP, MNE, CD_T, ',
           {
             all: '_T_F_D4P,',
-            direct: 'D_F_D4P,',
-            shares: 'P_F5_D4S,',
             bonds: 'P_F3_D41,',
+            direct: 'D_F_D4P,',
             loans: 'O_F_D4P,',
+            shares: 'P_F5_D4S,',
           },
           ' US dollars, 2025',
         ),
       },
     ),
     pays: by.abroad.pays.of(
-      { all: 0.0407, direct: 0.01618, shares: 0.00001993, bonds: 0.0122, loans: 0.01229 },
+      { all: 0.0407, bonds: 0.0122, direct: 0.01618, loans: 0.01229, shares: 0.00001993 },
       2025,
     ),
     rateOfOtherBanks: estimatedBy(method.policyRateAbroad),
@@ -377,7 +377,7 @@ export const montenegro = countryModel({
       at: 'naio_10_fcp_ii4; c_orig=ME; all c_dest but its own; ind_ava=J62_63+C26+C28; all ind_use; 2023',
     }),
     stateDebtAbroadIn: by.abroad.stateDebtAbroadIn.of(
-      { USD: 0.2985, EUR: 0.7015, other: 0.000001 },
+      { other: 0.000001, EUR: 0.7015, USD: 0.2985 },
       2025,
       {
         note: words(
@@ -389,19 +389,19 @@ export const montenegro = countryModel({
     countryOwnsAbroadIn: estimatedBy(method.currencySharesFilled),
     countryOwesAbroadIn: estimatedBy(method.currencySharesFilled),
     agreements: by.abroad.agreements.wtoRta.of(
-      { rta_154: 2008, rta_4: 2007, rta_708: 2010, rta_765: 2012, rta_868: 2013 },
+      { rta_4: 2007, rta_154: 2008, rta_708: 2010, rta_765: 2012, rta_868: 2013 },
       2026,
       {
         at: words(
           'Export of all agreements, sheet 1, RTA ID ',
-          { rta_154: '154,', rta_4: '4,', rta_708: '708,', rta_765: '765,', rta_868: '868,' },
+          { rta_4: '4,', rta_154: '154,', rta_708: '708,', rta_765: '765,', rta_868: '868,' },
           ' columns Current signatories, Type and Entry into Force',
         ),
         note: words(
           '',
           {
-            rta_154: 'EU - Montenegro:',
             rta_4: 'Central European Free Trade Agreement (CEFTA) 2006:',
+            rta_154: 'EU - Montenegro:',
             rta_708: 'Türkiye - Montenegro:',
             rta_765: 'EFTA - Montenegro:',
             rta_868: 'Ukraine - Montenegro:',
@@ -590,7 +590,7 @@ export const montenegro = countryModel({
 
   farms: {
     capitalPerWorker: estimatedBy(method.farmCapital),
-    workers: by.farms.workers.of({ employees: 0.1097, alone: 0.5977, helping: 0.2927 }, 2025, {
+    workers: by.farms.workers.of({ alone: 0.5977, employees: 0.1097, helping: 0.2927 }, 2025, {
       at: 'EMP_TEMP_SEX_STE_ECO_NB, BA:14129, ECO_AGGREGATE_AGR, 2025',
       note: note.farmWorkersByStatus2,
     }),
@@ -666,8 +666,8 @@ export const montenegro = countryModel({
     livesAs: by.households.livesAs.of(
       {
         alone: 0.125,
-        couple: 0.072,
         couple_children: 0.5514,
+        couple: 0.072,
         parent_alone: 0.04442,
         wider: 0.2072,
       },
@@ -677,8 +677,8 @@ export const montenegro = countryModel({
           'GED_TWAP_HHT_NB, BA:14129, ',
           {
             alone: 'HHT_AGGREGATE_O,',
-            couple: 'HHT_AGGREGATE_C,',
             couple_children: 'HHT_AGGREGATE_K,',
+            couple: 'HHT_AGGREGATE_C,',
             parent_alone: 'HHT_AGGREGATE_L,',
             wider: 'HHT_AGGREGATE_E,',
           },
@@ -688,19 +688,19 @@ export const montenegro = countryModel({
     ),
     atWorkByHousehold: by.households.atWorkByHousehold.of(
       {
-        women: {
-          alone: 0.7653,
-          couple: 0.551,
-          couple_children: 0.5819,
-          parent_alone: 0.6869,
-          wider: 0.5677,
-        },
         men: {
           alone: 0.7984,
-          couple: 0.8856,
           couple_children: 0.8782,
+          couple: 0.8856,
           parent_alone: 0.8883,
           wider: 0.8139,
+        },
+        women: {
+          alone: 0.7653,
+          couple_children: 0.5819,
+          couple: 0.551,
+          parent_alone: 0.6869,
+          wider: 0.5677,
         },
       },
       2024,
@@ -708,16 +708,16 @@ export const montenegro = countryModel({
         at: words(
           'GED_PEPR_SEX_HHT_CHL_RT, BA:14129, ',
           {
-            'women.alone': 'SEX_F, HHT_AGGREGATE_O,',
             'men.alone': 'SEX_M, HHT_AGGREGATE_O,',
-            'women.couple': 'SEX_F, HHT_AGGREGATE_C,',
-            'men.couple': 'SEX_M, HHT_AGGREGATE_C,',
-            'women.couple_children': 'SEX_F, HHT_AGGREGATE_K,',
             'men.couple_children': 'SEX_M, HHT_AGGREGATE_K,',
-            'women.parent_alone': 'SEX_F, HHT_AGGREGATE_L,',
+            'men.couple': 'SEX_M, HHT_AGGREGATE_C,',
             'men.parent_alone': 'SEX_M, HHT_AGGREGATE_L,',
-            'women.wider': 'SEX_F, HHT_AGGREGATE_E,',
             'men.wider': 'SEX_M, HHT_AGGREGATE_E,',
+            'women.alone': 'SEX_F, HHT_AGGREGATE_O,',
+            'women.couple_children': 'SEX_F, HHT_AGGREGATE_K,',
+            'women.couple': 'SEX_F, HHT_AGGREGATE_C,',
+            'women.parent_alone': 'SEX_F, HHT_AGGREGATE_L,',
+            'women.wider': 'SEX_F, HHT_AGGREGATE_E,',
           },
           ' 2024',
         ),

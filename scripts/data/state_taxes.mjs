@@ -9,9 +9,10 @@
 //    construction, in its year. The kinds keep their shares.
 // Writes data/facts/countries_state_taxes.csv and its checks, methods and sources. RESUME=1 uses the saved downloads.
 // Downloads are parsed, never executed.
-import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
-import { quote, readTable } from './lib/csv.mjs';
+import { mkdirSync } from 'node:fs';
+import { quote } from './lib/csv.mjs';
 import { curl } from './lib/download.mjs';
+import { existsSync, readFileSync, readTable, readdirSync, save, writeFileSync } from './lib/tables.mjs';
 
 const RAW = 'data/raw/state';
 const READ = '2026-12-29';
@@ -225,3 +226,4 @@ writeFileSync('data/sources/' + OUT, ['source_id,title,publisher,url,accessed,li
 writeFileSync(RAW + '/summary.json', JSON.stringify(summary));
 const over = summary.filter(([, , old, , income]) => old > income);
 console.log(rows.length / 8 + ' countries (' + summary.filter(s => s[1] === 'S1311').length + ' in central-government coverage); before, taxes were above income in ' + over.length + ': ' + over.map(s => s[0]).join(' '));
+await save();

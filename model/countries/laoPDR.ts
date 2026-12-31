@@ -32,7 +32,7 @@ export const laoPDR = countryModel({
     deathsOfWorkingAge: estimatedBy(method.workingAgeDeathsFromAdultMortality),
     suicides: by.population.suicides.of(4.58, 2021),
     beliefs: by.population.beliefs.of(
-      { christian: 0.017, unaffiliated: 0.314, buddhist: 0.647, other: 0.021 },
+      { other: 0.021, buddhist: 0.647, christian: 0.017, unaffiliated: 0.314 },
       2015,
       {
         at: 'The World Factbook, edition of January 2026, east-n-southeast-asia/la, People and Society: Religions',
@@ -40,7 +40,7 @@ export const laoPDR = countryModel({
       },
     ),
     cameFrom: by.population.cameFrom.of(
-      { VNM: 0.416, CHN: 0.2942, KHM: 0.0752, THA: 0.0723, MMR: 0.0622, AUS: 0.0045 },
+      { AUS: 0.0045, CHN: 0.2942, KHM: 0.0752, MMR: 0.0622, THA: 0.0723, VNM: 0.416 },
       2024,
     ),
     netMigration: by.population.netMigration.of(-0.00146, 2024),
@@ -125,7 +125,7 @@ export const laoPDR = countryModel({
       ),
       estimatedBy(method.occupationSplitOwn, method.detailPublishedNurses, method.detailSplitUs),
     ),
-    pay: estimatedBy(method.healthPayRelation, method.payByOccupationUsSpread),
+    pay: estimatedBy(method.payByOccupationUsSpread, method.healthPayRelation),
     byIsco: by.jobs.byIsco.of(
       {
         '1': 26_788,
@@ -245,22 +245,22 @@ export const laoPDR = countryModel({
   taxation: normalTaxation.adjusted({
     brings: by.taxation.brings.oecdTaxes.of(
       {
-        income: 0.0163161,
-        social: 0,
-        profit: 0.0243466,
-        consumption: 0.0948479,
-        property: 0.00074785,
-        trade: 0.0170055,
         other: 0,
+        consumption: 0.0948479,
+        income: 0.0163161,
+        profit: 0.0243466,
+        property: 0.00074785,
+        social: 0,
+        trade: 0.0170055,
       },
       2025,
       {
         at: words(
           'OECD Global Revenue Statistics (DF_RSGLOBAL), sector S13, 2024, 12.73% of GDP; this kind is ',
           {
+            consumption: '61.9%',
             income: '10.6%',
             profit: '15.9%',
-            consumption: '61.9%',
             property: '0.5%',
             trade: '11.1%',
             rest: '0.0%',
@@ -343,40 +343,40 @@ export const laoPDR = countryModel({
     exportsBilledIn: estimatedBy(method.billedFill),
     importsBilledIn: estimatedBy(method.billedFill),
     soldAtWorldPrice: by.abroad.soldAtWorldPrice.of(
-      { fuel: 0.1744, metals: 0.1488, food: 0.1769 },
+      { food: 0.1769, fuel: 0.1744, metals: 0.1488 },
       2023,
       {
         at: words(
           'World Bank ',
-          { fuel: 'TX.VAL.FUEL.ZS.UN', metals: 'TX.VAL.MMTL.ZS.UN', food: 'TX.VAL.FOOD.ZS.UN' },
+          { food: 'TX.VAL.FOOD.ZS.UN', fuel: 'TX.VAL.FUEL.ZS.UN', metals: 'TX.VAL.MMTL.ZS.UN' },
           ' x TX.VAL.MRCH.CD.WT / BX.GSR.GNFS.CD, mean of 2021, 2022, 2023',
         ),
       },
     ),
     boughtAtWorldPrice: by.abroad.boughtAtWorldPrice.of(
-      { fuel: 0.1602, metals: 0.0101, food: 0.1415 },
+      { food: 0.1415, fuel: 0.1602, metals: 0.0101 },
       2023,
       {
         at: words(
           'World Bank ',
-          { fuel: 'TM.VAL.FUEL.ZS.UN', metals: 'TM.VAL.MMTL.ZS.UN', food: 'TM.VAL.FOOD.ZS.UN' },
+          { food: 'TM.VAL.FOOD.ZS.UN', fuel: 'TM.VAL.FUEL.ZS.UN', metals: 'TM.VAL.MMTL.ZS.UN' },
           ' x TM.VAL.MRCH.CD.WT / BM.GSR.GNFS.CD, mean of 2021, 2022, 2023',
         ),
       },
     ),
     countryOwnsAbroad: by.abroad.countryOwnsAbroad.wbReserves.of({ reserves: 0.2029 }, 2025),
     earns: by.abroad.earns.of(
-      { all: 0.004508, direct: 0, shares: 0, bonds: 0, loans: 0.004155, reserves: 0.0003528 },
+      { all: 0.004508, bonds: 0, direct: 0, loans: 0.004155, reserves: 0.0003528, shares: 0 },
       2025,
     ),
     pays: by.abroad.pays.of(
-      { all: 0.06295, direct: 0.01413, shares: 0, bonds: 0.004144, loans: 0.04468 },
+      { all: 0.06295, bonds: 0.004144, direct: 0.01413, loans: 0.04468, shares: 0 },
       2025,
     ),
     rateOfOtherBanks: estimatedBy(method.policyRateAbroad),
     sellsMachines: estimatedBy(method.machineExportSplit),
     stateDebtAbroadIn: by.abroad.stateDebtAbroadIn.of(
-      { USD: 0.7168, EUR: 0.02165, other: 0.2616 },
+      { other: 0.2616, EUR: 0.02165, USD: 0.7168 },
       2025,
       {
         note: words(
@@ -391,43 +391,43 @@ export const laoPDR = countryModel({
     ),
     agreements: by.abroad.agreements.wtoRta.of(
       {
-        rta_1170: 2010,
+        rta_42: 2010,
         rta_131: 1991,
         rta_140: 1976,
         rta_169: 2010,
         rta_176: 2010,
-        rta_42: 2010,
         rta_437: 2011,
         rta_438: 2011,
         rta_994: 2019,
+        rta_1170: 2010,
       },
       2026,
       {
         at: words(
           'Export of all agreements, sheet 1, RTA ID ',
           {
-            rta_1170: '1170,',
+            rta_42: '42,',
             rta_131: '131,',
             rta_140: '140,',
             rta_169: '169,',
             rta_176: '176,',
-            rta_42: '42,',
             rta_437: '437,',
             rta_438: '438,',
             rta_994: '994,',
+            rta_1170: '1170,',
           },
           ' columns Current signatories, Type and Entry into Force',
         ),
         note: {
-          rta_1170: 'ASEAN Free Trade Area (AFTA): free trade in goods.',
+          rta_42: 'ASEAN - China: free trade in goods.',
           rta_131: "Lao People's Democratic Republic - Thailand: lower customs on some goods.",
           rta_140: 'Asia Pacific Trade Agreement (APTA): lower customs on some goods.',
           rta_169: 'ASEAN - Korea, Republic of: free trade in goods.',
           rta_176: 'ASEAN - Japan: free trade in goods.',
-          rta_42: 'ASEAN - China: free trade in goods.',
           rta_437: 'ASEAN - Australia - New Zealand: free trade in goods.',
           rta_438: 'ASEAN - India: free trade in goods.',
           rta_994: 'ASEAN - Hong Kong, China: free trade in goods.',
+          rta_1170: 'ASEAN Free Trade Area (AFTA): free trade in goods.',
         },
       },
     ),
@@ -436,7 +436,10 @@ export const laoPDR = countryModel({
   links: {
     sellsTo: estimatedBy(method.tradeScaled),
     ownsCompaniesIn: joined(
-      by.links.ownsCompaniesIn.imfDip.of(
+      by.links.ownsCompaniesIn.imfDip.of({ other: 25_770_000 }, 2025, {
+        at: 'IMF DIP, reported by partners, INWD_D_NETLA_FALL_ALL, counterpart LAO, sum of 67 small pairs',
+      }),
+      by.links.ownsCompaniesIn.imfDipMeasured.of(
         { NLD: -21150000, SGP: 46_340_000, THA: 131_300_000 },
         2025,
         {
@@ -447,9 +450,6 @@ export const laoPDR = countryModel({
           }),
         },
       ),
-      by.links.ownsCompaniesIn.imfDipCompaniesOther.of({ other: 25_770_000 }, 2025, {
-        at: 'IMF DIP, reported by partners, INWD_D_NETLA_FALL_ALL, counterpart LAO, sum of 67 small pairs',
-      }),
     ),
   },
 
@@ -571,7 +571,7 @@ export const laoPDR = countryModel({
   farms: {
     capitalPerWorker: estimatedBy(method.farmCapital),
     workers: by.farms.workers.of(
-      { employees: 0.1512, employers: 0.006165, alone: 0.4263, helping: 0.4163 },
+      { alone: 0.4263, employees: 0.1512, employers: 0.006165, helping: 0.4163 },
       2022,
       { at: 'EMP_TEMP_SEX_STE_ECO_NB, BA:6651, ECO_AGGREGATE_AGR, 2022' },
     ),
@@ -675,8 +675,8 @@ export const laoPDR = countryModel({
     livesAs: by.households.livesAs.of(
       {
         alone: 0.00571,
-        couple: 0.03169,
         couple_children: 0.4271,
+        couple: 0.03169,
         parent_alone: 0.02124,
         wider: 0.5142,
       },
@@ -686,8 +686,8 @@ export const laoPDR = countryModel({
           'GED_TWAP_HHT_NB, BA:6651, ',
           {
             alone: 'HHT_AGGREGATE_O,',
-            couple: 'HHT_AGGREGATE_C,',
             couple_children: 'HHT_AGGREGATE_K,',
+            couple: 'HHT_AGGREGATE_C,',
             parent_alone: 'HHT_AGGREGATE_L,',
             wider: 'HHT_AGGREGATE_E,',
           },
@@ -697,19 +697,19 @@ export const laoPDR = countryModel({
     ),
     atWorkByHousehold: by.households.atWorkByHousehold.of(
       {
-        women: {
-          alone: 0.8019,
-          couple: 0.6996,
-          couple_children: 0.7275,
-          parent_alone: 0.7546,
-          wider: 0.7149,
-        },
         men: {
           alone: 0.7484,
-          couple: 0.7796,
           couple_children: 0.8475,
+          couple: 0.7796,
           parent_alone: 0.7642,
           wider: 0.7985,
+        },
+        women: {
+          alone: 0.8019,
+          couple_children: 0.7275,
+          couple: 0.6996,
+          parent_alone: 0.7546,
+          wider: 0.7149,
         },
       },
       2022,
@@ -717,16 +717,16 @@ export const laoPDR = countryModel({
         at: words(
           'GED_PEPR_SEX_HHT_CHL_RT, BA:6651, ',
           {
-            'women.alone': 'SEX_F, HHT_AGGREGATE_O,',
             'men.alone': 'SEX_M, HHT_AGGREGATE_O,',
-            'women.couple': 'SEX_F, HHT_AGGREGATE_C,',
-            'men.couple': 'SEX_M, HHT_AGGREGATE_C,',
-            'women.couple_children': 'SEX_F, HHT_AGGREGATE_K,',
             'men.couple_children': 'SEX_M, HHT_AGGREGATE_K,',
-            'women.parent_alone': 'SEX_F, HHT_AGGREGATE_L,',
+            'men.couple': 'SEX_M, HHT_AGGREGATE_C,',
             'men.parent_alone': 'SEX_M, HHT_AGGREGATE_L,',
-            'women.wider': 'SEX_F, HHT_AGGREGATE_E,',
             'men.wider': 'SEX_M, HHT_AGGREGATE_E,',
+            'women.alone': 'SEX_F, HHT_AGGREGATE_O,',
+            'women.couple_children': 'SEX_F, HHT_AGGREGATE_K,',
+            'women.couple': 'SEX_F, HHT_AGGREGATE_C,',
+            'women.parent_alone': 'SEX_F, HHT_AGGREGATE_L,',
+            'women.wider': 'SEX_F, HHT_AGGREGATE_E,',
           },
           ' 2022',
         ),

@@ -31,7 +31,7 @@ export const solomonIslands = countryModel({
     }),
     deathsOfWorkingAge: estimatedBy(method.workingAgeDeathsFromAdultMortality),
     suicides: by.population.suicides.of(19.6, 2021),
-    beliefs: by.population.beliefs.of({ christian: 0.959, other: 0.041 }, 2009, {
+    beliefs: by.population.beliefs.of({ other: 0.041, christian: 0.959 }, 2009, {
       at: 'The World Factbook, edition of January 2026, australia-oceania/bp, People and Society: Religions',
       note: 'The Factbook lists: Protestant 73.4% (Church of Melanesia 31.9%, South Sea Evangelical 17.1%, Seventh Day Adventist 11.7%, United Church 10.1%, Christian Fellowship Church 2.5%), Roman Catholic 19.6%, other Christian 2.9%, other 4%, unspecified 0.1% (2009 est.). We add up the groups it names into seven.',
     }),
@@ -119,7 +119,7 @@ export const solomonIslands = countryModel({
         method.detailSplitUs,
       ),
     ),
-    pay: estimatedBy(method.healthPayRelation, method.payByOccupationUsSpread),
+    pay: estimatedBy(method.payByOccupationUsSpread, method.healthPayRelation),
     byIsco: by.jobs.byIsco.of(
       {
         '1': 6467,
@@ -199,18 +199,18 @@ export const solomonIslands = countryModel({
     trusted: estimatedBy(method.gapMedianPeers),
     assetsAbroad: by.state.assetsAbroad.of(0, 2025),
     stateOwesTo: by.state.stateOwesTo.imfMfs.of(
-      { abroad: 0.6992, central_bank: 0.05402, banks: 0.04384, funds: 0.1668, others: 0.03604 },
+      { abroad: 0.6992, banks: 0.04384, central_bank: 0.05402, funds: 0.1668, others: 0.03604 },
       2025,
     ),
     invests: estimatedBy(method.fillMedian),
     stateOwesIn: by.state.stateOwesIn.wbPublicDebtCurrency.of(
-      { own: 0.30076, other: 0.69924 },
+      { other: 0.69924, own: 0.30076 },
       2026,
       {
         at: 'Quarterly Public Sector Debt, DP.DOD.DECN.CR.CG.CD and DP.DOD.DECF.CR.CG.CD, 2026Q2',
         note: words(
           '',
-          { own: 'Debt', other: 'All foreign money together: the source does not split it. Debt' },
+          { other: 'All foreign money together: the source does not split it. Debt', own: 'Debt' },
           ' of the central government only.',
         ),
       },
@@ -220,26 +220,26 @@ export const solomonIslands = countryModel({
   taxation: normalTaxation.adjusted({
     brings: by.taxation.brings.oecdTaxes.of(
       {
-        income: 0.0476727,
-        social: 0,
-        profit: 0.0303988,
-        consumption: 0.114135,
-        property: 0.00203146,
-        trade: 0.0584838,
         other: 0.0268081,
+        consumption: 0.114135,
+        income: 0.0476727,
+        profit: 0.0303988,
+        property: 0.00203146,
+        social: 0,
+        trade: 0.0584838,
       },
       2025,
       {
         at: words(
           'OECD Global Revenue Statistics (DF_RSGLOBAL), sector S1311, 2024, 23.97% of GDP; this kind is ',
           {
-            income: '17.1%',
-            social: '0.0%',
-            profit: '10.9%',
-            consumption: '40.8%',
-            property: '0.7%',
-            trade: '20.9%',
             other: '9.6%',
+            consumption: '40.8%',
+            income: '17.1%',
+            profit: '10.9%',
+            property: '0.7%',
+            social: '0.0%',
+            trade: '20.9%',
           },
           ' of the taxes, applied to tax_revenue',
         ),
@@ -307,31 +307,31 @@ export const solomonIslands = countryModel({
     travellersSpend: by.abroad.travellersSpend.of(0.0255621, 2025),
     sentHome: by.abroad.sentHome.of(0.0522982, 2025),
     sentAway: by.abroad.sentAway.of(0.0412988, 2025),
-    exportsBilledIn: by.abroad.exportsBilledIn.of({ USD: 0.673, EUR: 0, other: 0.327 }, 2023, {
+    exportsBilledIn: by.abroad.exportsBilledIn.of({ other: 0.327, EUR: 0, USD: 0.673 }, 2023, {
       note: 'Trade in goods. The share of its own money is not reported and sits inside other. The share of the euro is not reported and sits inside other.',
     }),
-    importsBilledIn: by.abroad.importsBilledIn.of({ USD: 0.66, EUR: 0, other: 0.34 }, 2023, {
+    importsBilledIn: by.abroad.importsBilledIn.of({ other: 0.34, EUR: 0, USD: 0.66 }, 2023, {
       note: 'Trade in goods. The share of its own money is not reported and sits inside other. The share of the euro is not reported and sits inside other.',
     }),
     soldAtWorldPrice: by.abroad.soldAtWorldPrice.of(
-      { fuel: 0, metals: 0.0141, food: 0.1655 },
+      { food: 0.1655, fuel: 0, metals: 0.0141 },
       2017,
       {
         at: words(
           'World Bank ',
-          { fuel: 'TX.VAL.FUEL.ZS.UN', metals: 'TX.VAL.MMTL.ZS.UN', food: 'TX.VAL.FOOD.ZS.UN' },
+          { food: 'TX.VAL.FOOD.ZS.UN', fuel: 'TX.VAL.FUEL.ZS.UN', metals: 'TX.VAL.MMTL.ZS.UN' },
           ' x TX.VAL.MRCH.CD.WT / BX.GSR.GNFS.CD, mean of 2015, 2016, 2017',
         ),
         note: 'Old: the country has not reported its trade since 2017.',
       },
     ),
     boughtAtWorldPrice: by.abroad.boughtAtWorldPrice.of(
-      { fuel: 0.123, metals: 0.0029, food: 0.1867 },
+      { food: 0.1867, fuel: 0.123, metals: 0.0029 },
       2018,
       {
         at: words(
           'World Bank ',
-          { fuel: 'TM.VAL.FUEL.ZS.UN', metals: 'TM.VAL.MMTL.ZS.UN', food: 'TM.VAL.FOOD.ZS.UN' },
+          { food: 'TM.VAL.FOOD.ZS.UN', fuel: 'TM.VAL.FUEL.ZS.UN', metals: 'TM.VAL.MMTL.ZS.UN' },
           ' x TM.VAL.MRCH.CD.WT / BM.GSR.GNFS.CD, mean of 2016, 2017, 2018',
         ),
         note: note.worldPriceShareImports2,
@@ -340,37 +340,37 @@ export const solomonIslands = countryModel({
     countryOwnsAbroad: by.abroad.countryOwnsAbroad.imfIipKinds.of(
       {
         all: 0.7036,
-        direct: 0.09044,
-        shares: 0.02439,
         bonds: 0,
+        derivatives: 0,
+        direct: 0.09044,
         loans: 0.1058,
         reserves: 0.483,
-        derivatives: 0,
+        shares: 0.02439,
       },
       2025,
     ),
     countryOwesAbroad: by.abroad.countryOwesAbroad.of(
-      { all: 0.7602, direct: 0.4888, shares: 0, bonds: 0, loans: 0.2714, derivatives: 0 },
+      { all: 0.7602, bonds: 0, derivatives: 0, direct: 0.4888, loans: 0.2714, shares: 0 },
       2025,
     ),
     earns: by.abroad.earns.of(
       {
         all: 0.02115,
-        direct: 0.006167,
-        shares: 0.001004,
         bonds: 0,
+        direct: 0.006167,
         loans: 0.0007079,
         reserves: 0.01327,
+        shares: 0.001004,
       },
       2025,
     ),
     pays: by.abroad.pays.of(
-      { all: 0.03122, direct: 0.02808, shares: 0, bonds: 0, loans: 0.003136 },
+      { all: 0.03122, bonds: 0, direct: 0.02808, loans: 0.003136, shares: 0 },
       2025,
     ),
     rateOfOtherBanks: estimatedBy(method.policyRateAbroad),
     stateDebtAbroadIn: by.abroad.stateDebtAbroadIn.of(
-      { USD: 0.7883, EUR: 0.001096, other: 0.2106 },
+      { other: 0.2106, EUR: 0.001096, USD: 0.7883 },
       2025,
       {
         note: words(
@@ -386,21 +386,21 @@ export const solomonIslands = countryModel({
     countryOwnsAbroadIn: estimatedBy(method.currencySharesFilled),
     countryOwesAbroadIn: estimatedBy(method.currencySharesFilled),
     agreements: by.abroad.agreements.wtoRta.of(
-      { rta_1111: 2021, rta_582: 2003, rta_683: 2020, rta_759: 2020, rta_98: 1994 },
+      { rta_98: 1994, rta_582: 2003, rta_683: 2020, rta_759: 2020, rta_1111: 2021 },
       2026,
       {
         at: words(
           'Export of all agreements, sheet 1, RTA ID ',
-          { rta_1111: '1111,', rta_582: '582,', rta_683: '683,', rta_759: '759,', rta_98: '98,' },
+          { rta_98: '98,', rta_582: '582,', rta_683: '683,', rta_759: '759,', rta_1111: '1111,' },
           ' columns Current signatories, Type and Entry into Force',
         ),
         note: {
-          rta_1111: 'United Kingdom - Pacific States: free trade in goods.',
+          rta_98: 'Melanesian Spearhead Group (MSG): lower customs on some goods.',
           rta_582: 'Pacific Island Countries Trade Agreement (PICTA): free trade in goods.',
           rta_683:
             'Pacific Agreement on Closer Economic Relations Plus (PACER Plus): free trade in goods.',
           rta_759: 'EU - Pacific States: free trade in goods.',
-          rta_98: 'Melanesian Spearhead Group (MSG): lower customs on some goods.',
+          rta_1111: 'United Kingdom - Pacific States: free trade in goods.',
         },
       },
     ),
@@ -409,7 +409,11 @@ export const solomonIslands = countryModel({
   links: {
     sellsTo: table.links.sellsTo.SLB,
     ownsCompaniesIn: joined(
-      by.links.ownsCompaniesIn.imfDip.of(
+      by.links.ownsCompaniesIn.imfDip.of({ other: 2_345_000 }, 2025, {
+        at: 'IMF DIP, reported by partners, INWD_D_NETLA_FALL_ALL, counterpart SLB, sum of 65 small pairs',
+        note: 'All pairs come to 0 billion dollars, and the total of direct investment abroad in the record by kind to 0.2 billion dollars (2025), a difference of -0.1 billion dollars. Two things make that total larger: it leaves in the loans that companies abroad gave to their owners here, which this table takes off, and some countries value companies there at market prices and here by the books, as the USA does.',
+      }),
+      by.links.ownsCompaniesIn.imfDipMeasured.of(
         { CZE: 10_370_000, NLD: 16_450_000, SGP: 2_570_000 },
         2025,
         {
@@ -420,10 +424,6 @@ export const solomonIslands = countryModel({
           }),
         },
       ),
-      by.links.ownsCompaniesIn.imfDipCompaniesOther.of({ other: 2_345_000 }, 2025, {
-        at: 'IMF DIP, reported by partners, INWD_D_NETLA_FALL_ALL, counterpart SLB, sum of 65 small pairs',
-        note: 'All pairs come to 0 billion dollars, and the total of direct investment abroad in the record by kind to 0.2 billion dollars (2025), a difference of -0.1 billion dollars. Two things make that total larger: it leaves in the loans that companies abroad gave to their owners here, which this table takes off, and some countries value companies there at market prices and here by the books, as the USA does.',
-      }),
     ),
   },
 
@@ -477,7 +477,7 @@ export const solomonIslands = countryModel({
     workForThemselves: estimatedBy(method.fillMedian),
     workers: estimatedBy(method.sectorSplitCluster),
     soldToHouseholds: estimatedBy(method.fillMedian),
-    soldAbroad: estimatedBy(method.miningExportShare, method.fillMedian),
+    soldAbroad: estimatedBy(method.fillMedian, method.miningExportShare),
     groups: estimatedBy(method.groupBySectorCluster),
     buildsFor: estimatedBy(method.constructionShareFill),
     capital: estimatedBy(method.capitalFill),
@@ -510,7 +510,7 @@ export const solomonIslands = countryModel({
   farms: {
     capitalPerWorker: estimatedBy(method.farmCapital),
     workers: by.farms.workers.of(
-      { employees: 0.04606, employers: 0.001707, alone: 0.1195, helping: 0.8327 },
+      { alone: 0.1195, employees: 0.04606, employers: 0.001707, helping: 0.8327 },
       2013,
       { at: 'EMP_TEMP_SEX_STE_ECO_NB, BB:14050, ECO_AGGREGATE_AGR, 2013' },
     ),
@@ -616,8 +616,8 @@ export const solomonIslands = countryModel({
     livesAs: by.households.livesAs.of(
       {
         alone: 0.007403,
-        couple: 0.03036,
         couple_children: 0.5102,
+        couple: 0.03036,
         parent_alone: 0.01856,
         wider: 0.4335,
       },
@@ -627,8 +627,8 @@ export const solomonIslands = countryModel({
           'GED_TWAP_HHT_NB, BB:14050, ',
           {
             alone: 'HHT_AGGREGATE_O,',
-            couple: 'HHT_AGGREGATE_C,',
             couple_children: 'HHT_AGGREGATE_K,',
+            couple: 'HHT_AGGREGATE_C,',
             parent_alone: 'HHT_AGGREGATE_L,',
             wider: 'HHT_AGGREGATE_E,',
           },
@@ -638,19 +638,19 @@ export const solomonIslands = countryModel({
     ),
     atWorkByHousehold: by.households.atWorkByHousehold.of(
       {
-        women: {
-          alone: 1,
-          couple: 0.9365,
-          couple_children: 0.9108,
-          parent_alone: 0.9896,
-          wider: 0.913,
-        },
         men: {
           alone: 0.9812,
-          couple: 0.9939,
           couple_children: 0.9864,
+          couple: 0.9939,
           parent_alone: 0.9691,
           wider: 0.9442,
+        },
+        women: {
+          alone: 1,
+          couple_children: 0.9108,
+          couple: 0.9365,
+          parent_alone: 0.9896,
+          wider: 0.913,
         },
       },
       2013,
@@ -658,16 +658,16 @@ export const solomonIslands = countryModel({
         at: words(
           'GED_PEPR_SEX_HHT_CHL_RT, BB:14050, ',
           {
-            'women.alone': 'SEX_F, HHT_AGGREGATE_O,',
             'men.alone': 'SEX_M, HHT_AGGREGATE_O,',
-            'women.couple': 'SEX_F, HHT_AGGREGATE_C,',
-            'men.couple': 'SEX_M, HHT_AGGREGATE_C,',
-            'women.couple_children': 'SEX_F, HHT_AGGREGATE_K,',
             'men.couple_children': 'SEX_M, HHT_AGGREGATE_K,',
-            'women.parent_alone': 'SEX_F, HHT_AGGREGATE_L,',
+            'men.couple': 'SEX_M, HHT_AGGREGATE_C,',
             'men.parent_alone': 'SEX_M, HHT_AGGREGATE_L,',
-            'women.wider': 'SEX_F, HHT_AGGREGATE_E,',
             'men.wider': 'SEX_M, HHT_AGGREGATE_E,',
+            'women.alone': 'SEX_F, HHT_AGGREGATE_O,',
+            'women.couple_children': 'SEX_F, HHT_AGGREGATE_K,',
+            'women.couple': 'SEX_F, HHT_AGGREGATE_C,',
+            'women.parent_alone': 'SEX_F, HHT_AGGREGATE_L,',
+            'women.wider': 'SEX_F, HHT_AGGREGATE_E,',
           },
           ' 2013',
         ),

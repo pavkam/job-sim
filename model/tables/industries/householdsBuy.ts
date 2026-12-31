@@ -36,7 +36,7 @@ const columns = [
 const listFigaro = measures(
   'share',
   from.figaro,
-  words('FIGARO naio_10_fcp_ii4, {year}, c_dest US, P3_S14, industries ', {
+  words('FIGARO naio_10_fcp_ii4, {year}, c_dest AL, P3_S14, industries ', {
     agri: 'A01 + A02 + A03',
     mining: 'B',
     mfg_food: 'C10-12',
@@ -67,7 +67,7 @@ const listFigaro = measures(
 const listFigaroHouseholdBuys = models(
   'share',
   from.figaro,
-  words('FIGARO naio_10_fcp_ii4, {year}, c_dest US, P3_S14, industries ', {
+  words('FIGARO naio_10_fcp_ii4, {year}, c_dest AL, P3_S14, industries ', {
     legal_account: 'M69_70',
     prof_other: 'M69_70 + M71 + M72 + M73 + M74_75',
     rest: 'I',
@@ -76,20 +76,6 @@ const listFigaroHouseholdBuys = models(
 );
 
 export const householdsBuy = {
-  USA: joined(
-    listFigaro.of(
-      row(columns)([
-        0.007394, 0.0007853, 0.0425, 0.02132, 0.03253, 0.00397, 0.03201, 0.01582, 0.00001867,
-        0.04491, 0.1115, 0.02448, 0.002253, 0.03855, 0.04521, 0.03924, 0.164, 0.01211, 0.03963,
-        0.02985, 0.1239, 0.03657, 0.01683, 0.03137,
-      ]),
-      2024,
-    ),
-    listFigaroHouseholdBuys.of(
-      { hotels: 0.01785, food_service: 0.05067, legal_account: 0.00235, prof_other: 0.01228 },
-      2024,
-    ),
-  ),
   ALB: joined(
     listFigaro.of(
       row(columns)([
@@ -98,45 +84,10 @@ export const householdsBuy = {
         0.02864, 0.001101, 0.009586, 0.01786,
       ]),
       2024,
-      {
-        at: words('FIGARO naio_10_fcp_ii4, 2024, c_dest AL, P3_S14, industries ', {
-          agri: 'A01 + A02 + A03',
-          mining: 'B',
-          mfg_food: 'C10-12',
-          mfg_light: 'C13-15 + C16 + C17 + C18 + C31_32',
-          mfg_process: 'C19 + C20 + C21 + C22 + C23',
-          mfg_metal: 'C24 + C25 + C28 + C33',
-          mfg_elec_veh: 'C26 + C27 + C29 + C30',
-          utilities: 'D35 + E36 + E37-39',
-          construction: 'F',
-          wholesale: 'G46',
-          retail: 'G45 + G47',
-          transport: 'H49 + H50 + H51',
-          logistics: 'H52 + H53',
-          info_comms: 'J58 + J59_60 + J61 + J62_63',
-          banking: 'K64 + K66',
-          insurance: 'K65',
-          real_estate: 'L',
-          admin_support: 'N77 + N78 + N79 + N80-82',
-          public_admin: 'O84 + U',
-          education: 'P85',
-          health: 'Q86',
-          social_care: 'Q87_88',
-          arts_sport: 'R90-92 + R93',
-          personal_household: 'S94 + S95 + S96 + T',
-        }),
-      },
     ),
     listFigaroHouseholdBuys.of(
       { hotels: 0.016, food_service: 0.05366, legal_account: 0.0007356, prof_other: 0.005736 },
       2024,
-      {
-        at: words('FIGARO naio_10_fcp_ii4, 2024, c_dest AL, P3_S14, industries ', {
-          legal_account: 'M69_70',
-          prof_other: 'M69_70 + M71 + M72 + M73 + M74_75',
-          rest: 'I',
-        }),
-      },
     ),
   ),
   ARG: joined(
@@ -2386,6 +2337,55 @@ export const householdsBuy = {
       2024,
       {
         at: words('FIGARO naio_10_fcp_ii4, 2024, c_dest TR, P3_S14, industries ', {
+          legal_account: 'M69_70',
+          prof_other: 'M69_70 + M71 + M72 + M73 + M74_75',
+          rest: 'I',
+        }),
+      },
+    ),
+  ),
+  USA: joined(
+    listFigaro.of(
+      row(columns)([
+        0.007394, 0.0007853, 0.0425, 0.02132, 0.03253, 0.00397, 0.03201, 0.01582, 0.00001867,
+        0.04491, 0.1115, 0.02448, 0.002253, 0.03855, 0.04521, 0.03924, 0.164, 0.01211, 0.03963,
+        0.02985, 0.1239, 0.03657, 0.01683, 0.03137,
+      ]),
+      2024,
+      {
+        at: words('FIGARO naio_10_fcp_ii4, 2024, c_dest US, P3_S14, industries ', {
+          agri: 'A01 + A02 + A03',
+          mining: 'B',
+          mfg_food: 'C10-12',
+          mfg_light: 'C13-15 + C16 + C17 + C18 + C31_32',
+          mfg_process: 'C19 + C20 + C21 + C22 + C23',
+          mfg_metal: 'C24 + C25 + C28 + C33',
+          mfg_elec_veh: 'C26 + C27 + C29 + C30',
+          utilities: 'D35 + E36 + E37-39',
+          construction: 'F',
+          wholesale: 'G46',
+          retail: 'G45 + G47',
+          transport: 'H49 + H50 + H51',
+          logistics: 'H52 + H53',
+          info_comms: 'J58 + J59_60 + J61 + J62_63',
+          banking: 'K64 + K66',
+          insurance: 'K65',
+          real_estate: 'L',
+          admin_support: 'N77 + N78 + N79 + N80-82',
+          public_admin: 'O84 + U',
+          education: 'P85',
+          health: 'Q86',
+          social_care: 'Q87_88',
+          arts_sport: 'R90-92 + R93',
+          personal_household: 'S94 + S95 + S96 + T',
+        }),
+      },
+    ),
+    listFigaroHouseholdBuys.of(
+      { hotels: 0.01785, food_service: 0.05067, legal_account: 0.00235, prof_other: 0.01228 },
+      2024,
+      {
+        at: words('FIGARO naio_10_fcp_ii4, 2024, c_dest US, P3_S14, industries ', {
           legal_account: 'M69_70',
           prof_other: 'M69_70 + M71 + M72 + M73 + M74_75',
           rest: 'I',

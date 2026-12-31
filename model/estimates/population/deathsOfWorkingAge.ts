@@ -18,7 +18,6 @@ const list = guesses(
 );
 
 export const deathsOfWorkingAge = {
-  USA: list.of(270.6, 2023),
   AFG: list.of(492.5, 2024),
   AGO: list.of(568.3, 2024),
   ALB: list.of(162.2, 2024),
@@ -198,6 +197,7 @@ export const deathsOfWorkingAge = {
   UGA: list.of(576, 2024),
   UKR: list.of(388.7, 2024),
   URY: list.of(247.3, 2024),
+  USA: list.of(270.6, 2023),
   UZB: list.of(375.7, 2024),
   VCT: list.of(428.7, 2024),
   VEN: list.of(389.3, 2024),

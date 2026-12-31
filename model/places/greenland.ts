@@ -82,10 +82,10 @@ export const greenland = placeOnMap({
   links: {
     sellsTo: table.links.sellsTo.GRL,
     ownsCompaniesIn: joined(
-      by.links.ownsCompaniesIn.imfDip.of({ DNK: 399_000_000, ISL: 4_096_000 }, 2025),
-      by.links.ownsCompaniesIn.imfDipCompaniesOther.of({ other: 5_177_000 }, 2025, {
+      by.links.ownsCompaniesIn.imfDip.of({ other: 5_177_000 }, 2025, {
         at: 'IMF DIP, reported by partners, INWD_D_NETLA_FALL_ALL, counterpart GRL, sum of 71 small pairs',
       }),
+      by.links.ownsCompaniesIn.imfDipMeasured.of({ DNK: 399_000_000, ISL: 4_096_000 }, 2025),
     ),
   },
 

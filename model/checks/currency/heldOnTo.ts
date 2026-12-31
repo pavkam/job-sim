@@ -8,11 +8,11 @@ export const heldOnTo: readonly Check[] = [
     '2026-12-30',
     'No second source was read.',
   ).of({
-    'SWZ LSO NAM': 'ZAR',
-    'BTN NPL': 'INR',
     BRN: 'SGD',
-    MAC: 'HKD',
+    'BTN NPL': 'INR',
     'KIR NRU TUV': 'AUD',
     LIE: 'CHF',
+    'LSO NAM SWZ': 'ZAR',
+    MAC: 'HKD',
   }),
 ];

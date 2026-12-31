@@ -30,7 +30,7 @@ export const democraticRepublicOfTheCongo = countryModel({
     deathsOfWorkingAge: estimatedBy(method.workingAgeDeathsFromAdultMortality),
     suicides: by.population.suicides.of(8.77, 2021),
     beliefs: by.population.beliefs.of(
-      { christian: 0.959, muslim: 0.013, unaffiliated: 0.013, other: 0.014 },
+      { other: 0.014, christian: 0.959, muslim: 0.013, unaffiliated: 0.013 },
       2014,
       {
         at: 'The World Factbook, edition of January 2026, africa/cg, People and Society: Religions',
@@ -39,14 +39,14 @@ export const democraticRepublicOfTheCongo = countryModel({
     ),
     cameFrom: by.population.cameFrom.of(
       {
-        CAF: 0.3393,
-        RWA: 0.2638,
         AGO: 0.1858,
-        SSD: 0.0955,
         BDI: 0.0621,
+        CAF: 0.3393,
         COG: 0.0066,
-        UGA: 0.0062,
+        RWA: 0.2638,
         SDN: 0.0056,
+        SSD: 0.0955,
+        UGA: 0.0062,
       },
       2024,
     ),
@@ -123,7 +123,7 @@ export const democraticRepublicOfTheCongo = countryModel({
       ),
       estimatedBy(method.occupationSplitOwn, method.detailPublishedNurses, method.detailSplitUs),
     ),
-    pay: estimatedBy(method.healthPayRelation, method.payByOccupationUsSpread),
+    pay: estimatedBy(method.payByOccupationUsSpread, method.healthPayRelation),
     byIsco: by.jobs.byIsco.of(
       {
         '1': 984_114,
@@ -215,7 +215,7 @@ export const democraticRepublicOfTheCongo = countryModel({
     yearsUntilRepaid: estimatedBy(method.fillMedian),
     trusted: estimatedBy(method.gapMedianPeers),
     stateOwesTo: by.state.stateOwesTo.imfMfs.of(
-      { abroad: 0.6379, central_bank: 0.1373, banks: 0.02816, funds: 0, others: 0.1967 },
+      { abroad: 0.6379, banks: 0.02816, central_bank: 0.1373, funds: 0, others: 0.1967 },
       2023,
       {
         at: 'IMF MFS_CBS, MFS_ODC, MFS_OFC, COD, 2023, claims on central (S1311MIXED) and on state and local government (S13M1), over WEO GGXWDG_NGDP x NGDP. Abroad: public_debt_held_abroad 2024',
@@ -230,13 +230,13 @@ export const democraticRepublicOfTheCongo = countryModel({
     ),
     invests: by.state.invests.wbInvestmentByOwner.of(0.15506, 2025),
     stateOwesIn: by.state.stateOwesIn.wbPublicDebtCurrency.of(
-      { own: 0.09603, other: 0.90397 },
+      { other: 0.90397, own: 0.09603 },
       2024,
       {
         at: 'Quarterly Public Sector Debt, DP.DOD.DECN.CR.CG.CD and DP.DOD.DECF.CR.CG.CD, 2024Q3',
         note: words(
           '',
-          { own: 'Debt', other: 'All foreign money together: the source does not split it. Debt' },
+          { other: 'All foreign money together: the source does not split it. Debt', own: 'Debt' },
           ' of the central government only.',
         ),
       },
@@ -246,26 +246,26 @@ export const democraticRepublicOfTheCongo = countryModel({
   taxation: normalTaxation.adjusted({
     brings: by.taxation.brings.oecdTaxes.of(
       {
-        income: 0.010885,
-        social: 0.00994512,
-        profit: 0.0369224,
-        consumption: 0.0344599,
-        property: 0.000756711,
-        trade: 0.0100974,
         other: 0.00281092,
+        consumption: 0.0344599,
+        income: 0.010885,
+        profit: 0.0369224,
+        property: 0.000756711,
+        social: 0.00994512,
+        trade: 0.0100974,
       },
       2025,
       {
         at: words(
           'OECD Global Revenue Statistics (DF_RSGLOBAL), sector S13, 2024, 10.71% of GDP; this kind is ',
           {
-            income: '10.3%',
-            social: '9.4%',
-            profit: '34.9%',
-            consumption: '32.5%',
-            property: '0.7%',
-            trade: '9.5%',
             other: '2.7%',
+            consumption: '32.5%',
+            income: '10.3%',
+            profit: '34.9%',
+            property: '0.7%',
+            social: '9.4%',
+            trade: '9.5%',
           },
           ' of the taxes, applied to tax_revenue',
         ),
@@ -337,18 +337,18 @@ export const democraticRepublicOfTheCongo = countryModel({
     travellersSpend: by.abroad.travellersSpend.of(0.00316023, 2025),
     sentHome: by.abroad.sentHome.of(0.0357443, 2025),
     sentAway: by.abroad.sentAway.of(0.0156812, 2025),
-    exportsBilledIn: by.abroad.exportsBilledIn.of({ USD: 0.973, EUR: 0, other: 0.02701 }, 2019, {
+    exportsBilledIn: by.abroad.exportsBilledIn.of({ other: 0.02701, EUR: 0, USD: 0.973 }, 2019, {
       note: note.exportsBilledIn7,
     }),
-    importsBilledIn: by.abroad.importsBilledIn.of({ USD: 0.5182, EUR: 0, other: 0.4818 }, 2019, {
+    importsBilledIn: by.abroad.importsBilledIn.of({ other: 0.4818, EUR: 0, USD: 0.5182 }, 2019, {
       note: note.importsBilledIn6,
     }),
     soldAtWorldPrice: by.abroad.soldAtWorldPrice.of(
-      { fuel: 0.0153, metals: 0.7012, food: 0.0111 },
+      { food: 0.0111, fuel: 0.0153, metals: 0.7012 },
       2025,
     ),
     boughtAtWorldPrice: by.abroad.boughtAtWorldPrice.of(
-      { fuel: 0.1886, metals: 0.0586, food: 0.0605 },
+      { food: 0.0605, fuel: 0.1886, metals: 0.0586 },
       2025,
     ),
     countryOwnsAbroad: by.abroad.countryOwnsAbroad.wbReserves.of({ reserves: 0.07308 }, 2023),
@@ -369,22 +369,22 @@ export const democraticRepublicOfTheCongo = countryModel({
     rateOfOtherBanks: estimatedBy(method.policyRateAbroad),
     sellsMachines: estimatedBy(method.machineExportSplit),
     stateDebtAbroadIn: by.abroad.stateDebtAbroadIn.of(
-      { USD: 0.8874, EUR: 0.0049, other: 0.1077 },
+      { other: 0.1077, EUR: 0.0049, USD: 0.8874 },
       2025,
     ),
     agreements: by.abroad.agreements.wtoRta.of(
-      { rta_1086: 2019, rta_121: 1994, rta_45: 2000 },
+      { rta_45: 2000, rta_121: 1994, rta_1086: 2019 },
       2026,
       {
         at: words(
           'Export of all agreements, sheet 1, RTA ID ',
-          { rta_1086: '1086,', rta_121: '121,', rta_45: '45,' },
+          { rta_45: '45,', rta_121: '121,', rta_1086: '1086,' },
           ' columns Current signatories, Type and Entry into Force',
         ),
         note: {
-          rta_1086: 'African Continental Free Trade Area (AfCFTA): free trade in goods.',
-          rta_121: 'Common Market for Eastern and Southern Africa (COMESA): a customs union.',
           rta_45: 'Southern African Development Community (SADC): free trade in goods.',
+          rta_121: 'Common Market for Eastern and Southern Africa (COMESA): a customs union.',
+          rta_1086: 'African Continental Free Trade Area (AfCFTA): free trade in goods.',
         },
       },
     ),
@@ -393,7 +393,10 @@ export const democraticRepublicOfTheCongo = countryModel({
   links: {
     sellsTo: table.links.sellsTo.COD,
     ownsCompaniesIn: joined(
-      by.links.ownsCompaniesIn.imfDip.of(
+      by.links.ownsCompaniesIn.imfDip.of({ other: -1288000 }, 2025, {
+        at: 'IMF DIP, reported by partners, INWD_D_NETLA_FALL_ALL, counterpart COD, sum of 74 small pairs',
+      }),
+      by.links.ownsCompaniesIn.imfDipMeasured.of(
         { BEL: 256_200_000, UGA: 108_500_000, ZAF: 134_600_000 },
         2025,
         {
@@ -404,9 +407,6 @@ export const democraticRepublicOfTheCongo = countryModel({
           }),
         },
       ),
-      by.links.ownsCompaniesIn.imfDipCompaniesOther.of({ other: -1288000 }, 2025, {
-        at: 'IMF DIP, reported by partners, INWD_D_NETLA_FALL_ALL, counterpart COD, sum of 74 small pairs',
-      }),
     ),
   },
 
@@ -500,7 +500,7 @@ export const democraticRepublicOfTheCongo = countryModel({
   farms: {
     capitalPerWorker: estimatedBy(method.farmCapital),
     workers: by.farms.workers.of(
-      { employees: 0.02964, employers: 0.004653, alone: 0.7694, helping: 0.1963 },
+      { alone: 0.7694, employees: 0.02964, employers: 0.004653, helping: 0.1963 },
       2016,
       { at: 'EMP_TEMP_SEX_STE_ECO_NB, BX:16939, ECO_AGGREGATE_AGR, 2016' },
     ),
@@ -603,8 +603,8 @@ export const democraticRepublicOfTheCongo = countryModel({
     livesAs: by.households.livesAs.of(
       {
         alone: 0.02547,
-        couple: 0.03338,
         couple_children: 0.6272,
+        couple: 0.03338,
         parent_alone: 0.06487,
         wider: 0.2491,
       },
@@ -614,8 +614,8 @@ export const democraticRepublicOfTheCongo = countryModel({
           'GED_TWAP_HHT_NB, BB:7091, ',
           {
             alone: 'HHT_AGGREGATE_O,',
-            couple: 'HHT_AGGREGATE_C,',
             couple_children: 'HHT_AGGREGATE_K,',
+            couple: 'HHT_AGGREGATE_C,',
             parent_alone: 'HHT_AGGREGATE_L,',
             wider: 'HHT_AGGREGATE_E,',
           },
@@ -625,19 +625,19 @@ export const democraticRepublicOfTheCongo = countryModel({
     ),
     atWorkByHousehold: by.households.atWorkByHousehold.of(
       {
-        women: {
-          alone: 0.8157,
-          couple: 0.638,
-          couple_children: 0.7273,
-          parent_alone: 0.8886,
-          wider: 0.6085,
-        },
         men: {
           alone: 0.8915,
-          couple: 0.8218,
           couple_children: 0.8786,
+          couple: 0.8218,
           parent_alone: 0.9015,
           wider: 0.7122,
+        },
+        women: {
+          alone: 0.8157,
+          couple_children: 0.7273,
+          couple: 0.638,
+          parent_alone: 0.8886,
+          wider: 0.6085,
         },
       },
       2020,
@@ -645,16 +645,16 @@ export const democraticRepublicOfTheCongo = countryModel({
         at: words(
           'GED_PEPR_SEX_HHT_CHL_RT, BB:7091, ',
           {
-            'women.alone': 'SEX_F, HHT_AGGREGATE_O,',
             'men.alone': 'SEX_M, HHT_AGGREGATE_O,',
-            'women.couple': 'SEX_F, HHT_AGGREGATE_C,',
-            'men.couple': 'SEX_M, HHT_AGGREGATE_C,',
-            'women.couple_children': 'SEX_F, HHT_AGGREGATE_K,',
             'men.couple_children': 'SEX_M, HHT_AGGREGATE_K,',
-            'women.parent_alone': 'SEX_F, HHT_AGGREGATE_L,',
+            'men.couple': 'SEX_M, HHT_AGGREGATE_C,',
             'men.parent_alone': 'SEX_M, HHT_AGGREGATE_L,',
-            'women.wider': 'SEX_F, HHT_AGGREGATE_E,',
             'men.wider': 'SEX_M, HHT_AGGREGATE_E,',
+            'women.alone': 'SEX_F, HHT_AGGREGATE_O,',
+            'women.couple_children': 'SEX_F, HHT_AGGREGATE_K,',
+            'women.couple': 'SEX_F, HHT_AGGREGATE_C,',
+            'women.parent_alone': 'SEX_F, HHT_AGGREGATE_L,',
+            'women.wider': 'SEX_F, HHT_AGGREGATE_E,',
           },
           ' 2020',
         ),

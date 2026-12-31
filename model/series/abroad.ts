@@ -31,159 +31,17 @@ export const food = measures(
     method: method.netCommodityExports,
   },
 );
-export const inWhatHouseholdsBuy = {
-  figaro: measures(
-    'share',
-    from.figaro,
-    'FIGARO naio_10_fcp_ii4, {year}, c_dest US, column P3_S14 (households), with the imports of every industry for the content of home-made products',
-    {
-      error: noneKnown,
-      note: 'Of what households buy, 6.8% is imported as it is or bought abroad and 5.0% is the imported part of things made at home. At basic prices, without taxes on products.',
-      method: method.consumptionImportFigaro,
-    },
-  ),
-  oecdTiva2026: models(
-    'share',
-    from.oecdTiva2026,
-    'OECD TiVA 2026, DF_MAINLV: DFD_FVA over FD_VA, ACTIVITY _T, {year}',
-    { error: noneKnown, note: note.consumptionImportShare2, method: method.consumptionImportTiva },
-  ),
-};
-export const countryOwesAbroadIn = measures(
-  'share',
-  from.imfIipSplit,
-  'IMF IIP, {code}, L_P, by kind, {year}; currencies of each kind from the sources in the note',
-  {
-    error: noneKnown,
-    note: words(
-      'Shares and stakes 55%: its own money, in which they are priced; bonds and loans 45%: the IMF by currency, ',
-      { USD: '2026-Q2. This is its own money', rest: '2026-Q2' },
-    ),
-    method: method.currencyShares,
-  },
-);
-export const countryDebtAbroadIn = measures(
-  'share',
-  from.imfIipcc,
-  words(
-    'IMF IIPCC, {code}, L_P, DLNRES_DIC, ',
-    { own: 'XDC', USD: 'USD', EUR: 'EUR', other: '_T less the others' },
-    ' over _T, USD, {year}',
-  ),
-  { error: noneKnown, note: note.foreignDebtInCurrency, method: method.debtCurrency },
-);
-export const countryOwnsAbroad = {
-  imfIipKinds: measures(
-    'of GDP',
-    from.imfIipKinds,
-    words(
-      'IMF IIP, {code}, A_P, ',
-      {
-        all: 'IIP,',
-        direct: 'D,',
-        shares: 'P_F5_MV,',
-        bonds: 'P_F3_MV,',
-        loans: 'O,',
-        reserves: 'R,',
-        derivatives: 'F_F7_T,',
-      },
-      ' US dollars, {year}',
-    ),
-    { error: noneKnown, method: method.foreignPosition },
-  ),
-  wbReserves: measures('of GDP', from.wbReserves, 'FI.RES.TOTL.CD / NY.GDP.MKTP.CD, {year}', {
-    error: noneKnown,
-    note: note.foreignAssetsShareGdp2,
-    method: method.reservesWb,
-  }),
-};
-export const countryOwesAbroad = measures(
+export const visitorsSpend = measures(
   'of GDP',
-  from.imfIipKinds,
-  words(
-    'IMF IIP, {code}, L_P, ',
-    {
-      all: 'IIP,',
-      direct: 'D,',
-      shares: 'P_F5_MV,',
-      bonds: 'P_F3_MV,',
-      loans: 'O,',
-      derivatives: 'F_F7_T,',
-    },
-    ' US dollars, {year}',
-  ),
-  { error: noneKnown, method: method.foreignPosition },
+  from.imfBopTravel,
+  'IMF BOP (BPM6) SD Travel, CD_T credit (spending of foreign visitors in the country), USD, {year}, divided by WDI NY.GDP.MKTP.CD {year}',
+  { error: noneKnown, method: method.travelShareGdp },
 );
-export const earns = measures(
+export const travellersSpend = measures(
   'of GDP',
-  from.imfBopIncome,
-  words(
-    'IMF BOP, {code}, CD_T, ',
-    {
-      all: '_T_F_D4P,',
-      direct: 'D_F_D4P,',
-      shares: 'P_F5_D4S,',
-      bonds: 'P_F3_D41,',
-      loans: 'O_F_D4P,',
-      reserves: 'R_F_D4P,',
-    },
-    ' US dollars, {year}',
-  ),
-  { error: noneKnown, method: method.foreignIncome },
-);
-export const pays = measures(
-  'of GDP',
-  from.imfBopIncome,
-  words(
-    'IMF BOP, {code}, DB_T, ',
-    {
-      all: '_T_F_D4P,',
-      direct: 'D_F_D4P,',
-      shares: 'P_F5_D4S,',
-      bonds: 'P_F3_D41,',
-      loans: 'O_F_D4P,',
-    },
-    ' US dollars, {year}',
-  ),
-  { error: noneKnown, method: method.foreignIncome },
-);
-export const exportsBilledIn = measures(
-  'share',
-  from.invoicing2025,
-  'second sheet, columns ExportUSD_20 to ExportHome_20, {code}, {year}',
-  { error: noneKnown, note: note.exportsBilledIn, method: method.billedOther },
-);
-export const importsBilledIn = measures(
-  'share',
-  from.invoicing2025,
-  'second sheet, columns ImportUSD_20 to ImportHome_20, {code}, {year}',
-  { error: noneKnown, note: note.importsBilledIn, method: method.billedOther },
-);
-export const sellsMachines = measures(
-  'share',
-  from.eurostatFigaroIi,
-  'naio_10_fcp_ii4; c_orig=US; all c_dest but its own; ind_ava=J62_63+C26+C28; all ind_use; {year}',
-  { error: noneKnown, note: note.machineExportShare2, method: method.machineExportShare },
-);
-export const soldAtWorldPrice = measures(
-  'share',
-  from.wbWorldPriceGoods,
-  words(
-    'World Bank ',
-    { fuel: 'TX.VAL.FUEL.ZS.UN', metals: 'TX.VAL.MMTL.ZS.UN', food: 'TX.VAL.FOOD.ZS.UN' },
-    ' x TX.VAL.MRCH.CD.WT / BX.GSR.GNFS.CD, mean of 2023, 2024, {year}',
-  ),
-  { error: noneKnown, method: method.worldPriceShare },
-);
-export const boughtAtWorldPrice = measures(
-  'share',
-  from.wbWorldPriceGoods,
-  words(
-    'World Bank ',
-    { fuel: 'TM.VAL.FUEL.ZS.UN', metals: 'TM.VAL.MMTL.ZS.UN', food: 'TM.VAL.FOOD.ZS.UN' },
-    ' x TM.VAL.MRCH.CD.WT / BM.GSR.GNFS.CD, mean of 2023, 2024, {year}',
-  ),
-  { error: noneKnown, method: method.worldPriceShare },
+  from.imfBopTravel,
+  'IMF BOP (BPM6) SD Travel, DB_T debit (spending of residents travelling abroad), USD, {year}, divided by WDI NY.GDP.MKTP.CD {year}',
+  { error: noneKnown, method: method.travelShareGdp },
 );
 export const sentHome = measures(
   'of GDP',
@@ -197,17 +55,25 @@ export const sentAway = measures(
   'WDI BM.TRF.PWKR.CD.DT {year} divided by WDI NY.GDP.MKTP.CD {year}',
   { error: noneKnown, method: method.remittancesOutShare },
 );
-export const visitorsSpend = measures(
-  'of GDP',
-  from.imfBopTravel,
-  'IMF BOP (BPM6) SD Travel, CD_T credit (spending of foreign visitors in the country), USD, {year}, divided by WDI NY.GDP.MKTP.CD {year}',
-  { error: noneKnown, method: method.travelShareGdp },
+export const soldAtWorldPrice = measures(
+  'share',
+  from.wbWorldPriceGoods,
+  words(
+    'World Bank ',
+    { food: 'TX.VAL.FOOD.ZS.UN', fuel: 'TX.VAL.FUEL.ZS.UN', metals: 'TX.VAL.MMTL.ZS.UN' },
+    ' x TX.VAL.MRCH.CD.WT / BX.GSR.GNFS.CD, mean of 2023, 2024, {year}',
+  ),
+  { error: noneKnown, method: method.worldPriceShare },
 );
-export const travellersSpend = measures(
-  'of GDP',
-  from.imfBopTravel,
-  'IMF BOP (BPM6) SD Travel, DB_T debit (spending of residents travelling abroad), USD, {year}, divided by WDI NY.GDP.MKTP.CD {year}',
-  { error: noneKnown, method: method.travelShareGdp },
+export const boughtAtWorldPrice = measures(
+  'share',
+  from.wbWorldPriceGoods,
+  words(
+    'World Bank ',
+    { food: 'TM.VAL.FOOD.ZS.UN', fuel: 'TM.VAL.FUEL.ZS.UN', metals: 'TM.VAL.MMTL.ZS.UN' },
+    ' x TM.VAL.MRCH.CD.WT / BM.GSR.GNFS.CD, mean of 2023, 2024, {year}',
+  ),
+  { error: noneKnown, method: method.worldPriceShare },
 );
 export const stateDebtAbroadIn = measures(
   'share',
@@ -215,9 +81,9 @@ export const stateDebtAbroadIn = measures(
   words(
     'International Debt Statistics, ',
     {
-      USD: 'DT.CUR.USDL.ZS,',
-      EUR: 'DT.CUR.EURO.ZS,',
       other: '1 less DT.CUR.USDL.ZS and DT.CUR.EURO.ZS,',
+      EUR: 'DT.CUR.EURO.ZS,',
+      USD: 'DT.CUR.USDL.ZS,',
     },
     ' {code}, {year}',
   ),
@@ -237,15 +103,15 @@ export const agreements = {
     from.wtoRta,
     words(
       'Export of all agreements, sheet 1, RTA ID ',
-      { rta_1097: '1097,', rta_141: '141,', rta_605: '605,' },
+      { rta_141: '141,', rta_605: '605,', rta_1097: '1097,' },
       ' columns Current signatories, Type and Entry into Force',
     ),
     {
       error: noneKnown,
       note: {
-        rta_1097: 'United Kingdom - CARIFORUM States: free trade in goods.',
         rta_141: 'Caribbean Community and Common Market (CARICOM): a customs union.',
         rta_605: 'EU - CARIFORUM States: free trade in goods.',
+        rta_1097: 'United Kingdom - CARIFORUM States: free trade in goods.',
       },
     },
   ),
@@ -265,3 +131,137 @@ export const agreements = {
     },
   ),
 };
+export const exportsBilledIn = measures(
+  'share',
+  from.invoicing2025,
+  'second sheet, columns ExportUSD_20 to ExportHome_20, {code}, {year}',
+  { error: noneKnown, note: note.exportsBilledIn, method: method.billedOther },
+);
+export const importsBilledIn = measures(
+  'share',
+  from.invoicing2025,
+  'second sheet, columns ImportUSD_20 to ImportHome_20, {code}, {year}',
+  { error: noneKnown, note: note.importsBilledIn, method: method.billedOther },
+);
+export const countryOwnsAbroad = {
+  imfIipKinds: measures(
+    'of GDP',
+    from.imfIipKinds,
+    words(
+      'IMF IIP, {code}, A_P, ',
+      {
+        all: 'IIP,',
+        bonds: 'P_F3_MV,',
+        derivatives: 'F_F7_T,',
+        direct: 'D,',
+        loans: 'O,',
+        reserves: 'R,',
+        shares: 'P_F5_MV,',
+      },
+      ' US dollars, {year}',
+    ),
+    { error: noneKnown, method: method.foreignPosition },
+  ),
+  wbReserves: measures('of GDP', from.wbReserves, 'FI.RES.TOTL.CD / NY.GDP.MKTP.CD, {year}', {
+    error: noneKnown,
+    note: note.foreignAssetsShareGdp2,
+    method: method.reservesWb,
+  }),
+};
+export const countryOwesAbroad = measures(
+  'of GDP',
+  from.imfIipKinds,
+  words(
+    'IMF IIP, {code}, L_P, ',
+    {
+      all: 'IIP,',
+      bonds: 'P_F3_MV,',
+      derivatives: 'F_F7_T,',
+      direct: 'D,',
+      loans: 'O,',
+      shares: 'P_F5_MV,',
+    },
+    ' US dollars, {year}',
+  ),
+  { error: noneKnown, method: method.foreignPosition },
+);
+export const earns = measures(
+  'of GDP',
+  from.imfBopIncome,
+  words(
+    'IMF BOP, {code}, CD_T, ',
+    {
+      all: '_T_F_D4P,',
+      bonds: 'P_F3_D41,',
+      direct: 'D_F_D4P,',
+      loans: 'O_F_D4P,',
+      reserves: 'R_F_D4P,',
+      shares: 'P_F5_D4S,',
+    },
+    ' US dollars, {year}',
+  ),
+  { error: noneKnown, method: method.foreignIncome },
+);
+export const pays = measures(
+  'of GDP',
+  from.imfBopIncome,
+  words(
+    'IMF BOP, {code}, DB_T, ',
+    {
+      all: '_T_F_D4P,',
+      bonds: 'P_F3_D41,',
+      direct: 'D_F_D4P,',
+      loans: 'O_F_D4P,',
+      shares: 'P_F5_D4S,',
+    },
+    ' US dollars, {year}',
+  ),
+  { error: noneKnown, method: method.foreignIncome },
+);
+export const inWhatHouseholdsBuy = {
+  oecdTiva2026: models(
+    'share',
+    from.oecdTiva2026,
+    'OECD TiVA 2026, DF_MAINLV: DFD_FVA over FD_VA, ACTIVITY _T, {year}',
+    { error: noneKnown, note: note.consumptionImportShare2, method: method.consumptionImportTiva },
+  ),
+  figaro: measures(
+    'share',
+    from.figaro,
+    'FIGARO naio_10_fcp_ii4, {year}, c_dest AL, column P3_S14 (households), with the imports of every industry for the content of home-made products',
+    {
+      error: noneKnown,
+      note: 'Of what households buy, 40.8% is imported as it is or bought abroad and 5.6% is the imported part of things made at home. At basic prices, without taxes on products.',
+      method: method.consumptionImportFigaro,
+    },
+  ),
+};
+export const countryOwesAbroadIn = measures(
+  'share',
+  from.imfIipSplit,
+  'IMF IIP, {code}, L_P, by kind, {year}; currencies of each kind from the sources in the note',
+  {
+    error: noneKnown,
+    note: words(
+      'Shares and stakes 60%: its own money, in which they are priced; bonds and loans 40%: the IMF by currency, ',
+      { own: '2026-Q2. This is its own money', rest: '2026-Q2' },
+    ),
+    method: method.currencyShares,
+  },
+);
+export const countryDebtAbroadIn = measures(
+  'share',
+  from.imfIipcc,
+  words(
+    'IMF IIPCC, {code}, L_P, DLNRES_DIC, ',
+    { other: '_T less the others', EUR: 'EUR', own: 'XDC', USD: 'USD' },
+    ' over _T, USD, {year}',
+  ),
+  { error: noneKnown, note: note.foreignDebtInCurrency, method: method.debtCurrency },
+);
+export const sellsMachines = measures(
+  'share',
+  from.eurostatFigaroIi,
+  'naio_10_fcp_ii4; c_orig=AL; all c_dest but its own; ind_ava=J62_63+C26+C28; all ind_use; {year}',
+  { error: noneKnown, note: note.machineExportShare2, method: method.machineExportShare },
+);

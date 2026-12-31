@@ -37,7 +37,7 @@ const listImfMfs = guesses(
 );
 
 const shared = listOurFill.of(
-  { abroad: 0.6379, central_bank: 0.06561, banks: 0.1751, funds: 0.07721, others: 0.04422 },
+  { abroad: 0.6379, banks: 0.1751, central_bank: 0.06561, funds: 0.07721, others: 0.04422 },
   2025,
   {
     at: 'Abroad: median over BFA COD MDG RWA UGA. At home: median over IND AGO BDI BTN HND MAR NGA NIC PAK PNG SLB TJK TUN ZMB',
@@ -48,7 +48,7 @@ const shared = listOurFill.of(
   },
 );
 const shared2 = listOurFill.of(
-  { abroad: 0.444, central_bank: 0.1343, banks: 0.2375, funds: 0.1256, others: 0.05859 },
+  { abroad: 0.444, banks: 0.2375, central_bank: 0.1343, funds: 0.1256, others: 0.05859 },
   2025,
   {
     at: 'Abroad: median over BEL BGR CZE DNK DEU EST IRL GRC ESP FRA HRV ITA CYP LVA LTU HUN MLT NLD AUT POL PRT ROU SVN SVK FIN SWE NOR GBR USA AUS BHS BRB CHE CHL CRI ISL ISR JPN KOR NZL SYC TTO URY. At home: median over BEL BGR CZE DNK DEU EST IRL GRC ESP FRA HRV ITA CYP LVA LTU HUN MLT NLD AUT POL PRT ROU SVN SVK FIN SWE NOR GBR USA AUS BHS CHL CRI JPN NZL TTO URY',
@@ -59,11 +59,11 @@ const shared2 = listOurFill.of(
   },
 );
 const shared3 = listOurFill.of(
-  { abroad: 0.2096, central_bank: 0.1909, banks: 0.3377, funds: 0.1785, others: 0.0833 },
+  { abroad: 0.2096, banks: 0.3377, central_bank: 0.1909, funds: 0.1785, others: 0.0833 },
   2025,
 );
 const shared4 = listOurFill.of(
-  { abroad: 0.5017, central_bank: 0.07632, banks: 0.2371, funds: 0.1125, others: 0.07241 },
+  { abroad: 0.5017, banks: 0.2371, central_bank: 0.07632, funds: 0.1125, others: 0.07241 },
   2025,
   {
     at: 'Abroad: median over BOL CIV DJI HND KEN KGZ MAR NAM NGA NIC PAK PNG SEN SLB TJK TUN UZB ZMB. At home: median over IND AGO BTN HND MAR NGA NIC PAK PNG SLB TJK TUN ZMB',
@@ -77,7 +77,7 @@ const shared4 = listOurFill.of(
 export const stateOwesTo = {
   AFG: shared,
   AGO: listImfMfs.of(
-    { abroad: 0.6689, central_bank: 0.03708, banks: 0.1299, funds: 0.0162, others: 0.1478 },
+    { abroad: 0.6689, banks: 0.1299, central_bank: 0.03708, funds: 0.0162, others: 0.1478 },
     2025,
     {
       note: {
@@ -89,7 +89,7 @@ export const stateOwesTo = {
     },
   ),
   ARE: listOurFill.of(
-    { abroad: 0.444, central_bank: 0.03495, banks: 0.4657, funds: 0.03775, others: 0.01761 },
+    { abroad: 0.444, banks: 0.4657, central_bank: 0.03495, funds: 0.03775, others: 0.01761 },
     2025,
     {
       at: 'Abroad: median over BEL BGR CZE DNK DEU EST IRL GRC ESP FRA HRV ITA CYP LVA LTU HUN MLT NLD AUT POL PRT ROU SVN SVK FIN SWE NOR GBR USA AUS BHS BRB CHE CHL CRI ISL ISR JPN KOR NZL SYC TTO URY. At home: IMF MFS for central_bank and banks, else median over BEL BGR CZE DNK DEU EST IRL GRC ESP FRA HRV ITA CYP LVA LTU HUN MLT NLD AUT POL PRT ROU SVN SVK FIN SWE NOR GBR USA AUS BHS CHL CRI JPN NZL TTO URY',
@@ -102,7 +102,7 @@ export const stateOwesTo = {
     },
   ),
   AZE: listImfMfs.of(
-    { abroad: 0.6749, central_bank: 0.009808, banks: 0.1733, funds: 0.02792, others: 0.1141 },
+    { abroad: 0.6749, banks: 0.1733, central_bank: 0.009808, funds: 0.02792, others: 0.1141 },
     2025,
     {
       note: {
@@ -114,7 +114,7 @@ export const stateOwesTo = {
     },
   ),
   BDI: listImfMfs.of(
-    { abroad: 0.2115, central_bank: 0.3492, banks: 0.3675, funds: 0.003729, others: 0.06808 },
+    { abroad: 0.2115, banks: 0.3675, central_bank: 0.3492, funds: 0.003729, others: 0.06808 },
     2025,
     {
       note: {
@@ -126,11 +126,11 @@ export const stateOwesTo = {
     },
   ),
   BEN: listImfMfs.of(
-    { abroad: 0.7675, central_bank: 0.08069, banks: 0.1194, funds: 0, others: 0.03243 },
+    { abroad: 0.7675, banks: 0.1194, central_bank: 0.08069, funds: 0, others: 0.03243 },
     2025,
   ),
   BGD: listOurFill.of(
-    { abroad: 0.674, central_bank: 0.04434, banks: 0.1399, funds: 0.1067, others: 0.03513 },
+    { abroad: 0.674, banks: 0.1399, central_bank: 0.04434, funds: 0.1067, others: 0.03513 },
     2025,
     {
       at: 'Abroad: public_debt_held_abroad 2026. At home: IMF MFS for central_bank, else median over IND BTN PAK PNG SLB',
@@ -143,7 +143,7 @@ export const stateOwesTo = {
   ),
   BHR: shared2,
   BLR: listOurFill.of(
-    { abroad: 0.5828, central_bank: 0.02317, banks: 0.2438, funds: 0.04065, others: 0.1096 },
+    { abroad: 0.5828, banks: 0.2438, central_bank: 0.02317, funds: 0.04065, others: 0.1096 },
     2025,
     {
       at: 'Abroad: World Bank external debt statistics DT.DOD.DECT.CD.GG.AR.US over WEO debt, end of 2025. At home: median over ALB ARM AZE BIH GEO KAZ MDA MKD TUR UKR',
@@ -155,7 +155,7 @@ export const stateOwesTo = {
     },
   ),
   BRN: listOurFill.of(
-    { abroad: 0.2096, central_bank: 0.003112, banks: 0.4434, funds: 0.2345, others: 0.1094 },
+    { abroad: 0.2096, banks: 0.4434, central_bank: 0.003112, funds: 0.2345, others: 0.1094 },
     2025,
     {
       at: 'Abroad: median over AUS JPN KOR NZL. At home: IMF MFS for central_bank, else median over BEL BGR CZE DNK DEU EST IRL GRC ESP FRA HRV ITA CYP LVA LTU HUN MLT NLD AUT POL PRT ROU SVN SVK FIN SWE NOR GBR USA AUS BHS CHL CRI JPN NZL TTO URY',
@@ -168,7 +168,7 @@ export const stateOwesTo = {
     },
   ),
   BTN: listImfMfs.of(
-    { abroad: 0.9125, central_bank: 0.01105, banks: 0.04464, funds: 0.03185, others: 0 },
+    { abroad: 0.9125, banks: 0.04464, central_bank: 0.01105, funds: 0.03185, others: 0 },
     2025,
     {
       note: {
@@ -182,7 +182,7 @@ export const stateOwesTo = {
     },
   ),
   CAN: listOurFill.of(
-    { abroad: 0.2581, central_bank: 0.05196, banks: 0.1331, funds: 0.3106, others: 0.2462 },
+    { abroad: 0.2581, banks: 0.1331, central_bank: 0.05196, funds: 0.3106, others: 0.2462 },
     2025,
     {
       at: 'Abroad: public_debt_held_abroad 2026. At home: IMF MFS for central_bank, else median over USA BHS CHL CRI TTO URY',
@@ -194,7 +194,7 @@ export const stateOwesTo = {
     },
   ),
   CHN: listOurFill.of(
-    { abroad: 0.05665, central_bank: 0.1003, banks: 0.3585, funds: 0.3471, others: 0.1375 },
+    { abroad: 0.05665, banks: 0.3585, central_bank: 0.1003, funds: 0.3471, others: 0.1375 },
     2025,
     {
       at: 'Abroad: public_debt_held_abroad 2026. At home: median over FJI IDN MDV PHL THA WSM',
@@ -205,7 +205,7 @@ export const stateOwesTo = {
     },
   ),
   CMR: listOurFill.of(
-    { abroad: 0.6653, central_bank: 0.03914, banks: 0.1371, funds: 0.06504, others: 0.09343 },
+    { abroad: 0.6653, banks: 0.1371, central_bank: 0.03914, funds: 0.06504, others: 0.09343 },
     2025,
     {
       at: 'Abroad: World Bank external debt statistics DT.DOD.DECT.CD.GG.AR.US over WEO debt, end of 2025. At home: median over AGO MAR NGA TUN ZMB',
@@ -217,15 +217,15 @@ export const stateOwesTo = {
     },
   ),
   COG: listImfMfs.of(
-    { abroad: 0.4305, central_bank: 0.1184, banks: 0.1057, funds: 0, others: 0.3454 },
+    { abroad: 0.4305, banks: 0.1057, central_bank: 0.1184, funds: 0, others: 0.3454 },
     2023,
   ),
   COM: listImfMfs.of(
-    { abroad: 0.7315, central_bank: 0.1928, banks: 0.06096, funds: 0, others: 0.01467 },
+    { abroad: 0.7315, banks: 0.06096, central_bank: 0.1928, funds: 0, others: 0.01467 },
     2024,
   ),
   CPV: listImfMfs.of(
-    { abroad: 0.5656, central_bank: 0.008966, banks: 0.1839, funds: 0.001031, others: 0.2405 },
+    { abroad: 0.5656, banks: 0.1839, central_bank: 0.008966, funds: 0.001031, others: 0.2405 },
     2025,
     {
       note: {
@@ -237,7 +237,7 @@ export const stateOwesTo = {
     },
   ),
   CUB: listOurFill.of(
-    { abroad: 0.4747, central_bank: 0.1015, banks: 0.214, funds: 0.1177, others: 0.09208 },
+    { abroad: 0.4747, banks: 0.214, central_bank: 0.1015, funds: 0.1177, others: 0.09208 },
     2025,
     {
       at: 'Abroad: median over ARG BLZ BRA COL DMA JAM LCA MEX PER PRY. At home: median over ARG BRA COL MEX',
@@ -248,7 +248,7 @@ export const stateOwesTo = {
     },
   ),
   DOM: listOurFill.of(
-    { abroad: 0.7128, central_bank: 0.1964, banks: 0.04583, funds: 0.02521, others: 0.01972 },
+    { abroad: 0.7128, banks: 0.04583, central_bank: 0.1964, funds: 0.02521, others: 0.01972 },
     2025,
     {
       at: 'Abroad: public_debt_held_abroad 2026. At home: IMF MFS for central_bank, else median over ARG BRA COL MEX',
@@ -260,7 +260,7 @@ export const stateOwesTo = {
     },
   ),
   ECU: listOurFill.of(
-    { abroad: 0.721, central_bank: 0.05388, banks: 0.1137, funds: 0.06253, others: 0.0489 },
+    { abroad: 0.721, banks: 0.1137, central_bank: 0.05388, funds: 0.06253, others: 0.0489 },
     2025,
     {
       at: 'Abroad: World Bank external debt statistics DT.DOD.DECT.CD.GG.AR.US over WEO debt, end of 2025. At home: median over ARG BRA COL MEX',
@@ -272,7 +272,7 @@ export const stateOwesTo = {
     },
   ),
   EGY: listOurFill.of(
-    { abroad: 0.2585, central_bank: 0.1332, banks: 0.2822, funds: 0.1338, others: 0.1923 },
+    { abroad: 0.2585, banks: 0.2822, central_bank: 0.1332, funds: 0.1338, others: 0.1923 },
     2025,
     {
       at: 'Abroad: World Bank external debt statistics DT.DOD.DECT.CD.GG.AR.US over WEO debt, end of 2025. At home: IMF MFS for central_bank, else median over AGO MAR NGA TUN ZMB',
@@ -285,7 +285,7 @@ export const stateOwesTo = {
     },
   ),
   ETH: listOurFill.of(
-    { abroad: 0.2953, central_bank: 0.1277, banks: 0.3407, funds: 0.1502, others: 0.08606 },
+    { abroad: 0.2953, banks: 0.3407, central_bank: 0.1277, funds: 0.1502, others: 0.08606 },
     2025,
     {
       at: 'Abroad: World Bank external debt statistics DT.DOD.DECT.CD.GG.AR.US over WEO debt, end of 2024. At home: median over IND AGO BDI BTN HND MAR NGA NIC PAK PNG SLB TJK TUN ZMB',
@@ -297,7 +297,7 @@ export const stateOwesTo = {
     },
   ),
   GAB: listOurFill.of(
-    { abroad: 0.3588, central_bank: 0.04089, banks: 0.3408, funds: 0.08743, others: 0.1721 },
+    { abroad: 0.3588, banks: 0.3408, central_bank: 0.04089, funds: 0.08743, others: 0.1721 },
     2025,
     {
       at: 'Abroad: World Bank DT.DOD.DPPG.CD over WEO debt, 2025. At home: median over ALB ARG ARM AZE BIH BRA BWA COL CPV FJI GEO IDN KAZ MDA MDV MEX MKD MUS PHL THA TUR UKR WSM',
@@ -309,23 +309,23 @@ export const stateOwesTo = {
     },
   ),
   GHA: listImfMfs.of(
-    { abroad: 0.4741, central_bank: 0.116, banks: 0.1521, funds: 0, others: 0.2577 },
+    { abroad: 0.4741, banks: 0.1521, central_bank: 0.116, funds: 0, others: 0.2577 },
     2025,
   ),
   GIN: listImfMfs.of(
-    { abroad: 0.3381, central_bank: 0.2234, banks: 0.2449, funds: 0, others: 0.1936 },
+    { abroad: 0.3381, banks: 0.2449, central_bank: 0.2234, funds: 0, others: 0.1936 },
     2025,
   ),
   GMB: listImfMfs.of(
-    { abroad: 0.5109, central_bank: 0.1692, banks: 0.262, funds: 0, others: 0.05785 },
+    { abroad: 0.5109, banks: 0.262, central_bank: 0.1692, funds: 0, others: 0.05785 },
     2025,
   ),
   GNB: listImfMfs.of(
-    { abroad: 0.7023, central_bank: 0.07686, banks: 0.09289, funds: 0, others: 0.128 },
+    { abroad: 0.7023, banks: 0.09289, central_bank: 0.07686, funds: 0, others: 0.128 },
     2025,
   ),
   GTM: listOurFill.of(
-    { abroad: 0.452, central_bank: 0.1711, banks: 0.1903, funds: 0.1047, others: 0.08188 },
+    { abroad: 0.452, banks: 0.1903, central_bank: 0.1711, funds: 0.1047, others: 0.08188 },
     2025,
     {
       at: 'Abroad: public_debt_held_abroad 2026. At home: IMF MFS for central_bank, else median over ARG BRA COL MEX',
@@ -338,7 +338,7 @@ export const stateOwesTo = {
   ),
   GUM: shared3,
   GUY: listOurFill.of(
-    { abroad: 0.3705, central_bank: 0.05667, banks: 0.2345, funds: 0.1887, others: 0.1496 },
+    { abroad: 0.3705, banks: 0.2345, central_bank: 0.05667, funds: 0.1887, others: 0.1496 },
     2025,
     {
       at: 'Abroad: World Bank DT.DOD.DPPG.CD over WEO debt, 2025. At home: IMF MFS for banks, else median over USA BHS CHL CRI TTO URY',
@@ -351,7 +351,7 @@ export const stateOwesTo = {
     },
   ),
   HKG: listOurFill.of(
-    { abroad: 0.385, central_bank: 0.1485, banks: 0.2627, funds: 0.1389, others: 0.06481 },
+    { abroad: 0.385, banks: 0.2627, central_bank: 0.1485, funds: 0.1389, others: 0.06481 },
     2025,
     {
       at: 'Abroad: World Bank external debt statistics DT.DOD.DECT.CD.GG.AR.US over WEO debt, end of 2025. At home: median over BEL BGR CZE DNK DEU EST IRL GRC ESP FRA HRV ITA CYP LVA LTU HUN MLT NLD AUT POL PRT ROU SVN SVK FIN SWE NOR GBR USA AUS BHS CHL CRI JPN NZL TTO URY',
@@ -363,11 +363,11 @@ export const stateOwesTo = {
     },
   ),
   HTI: listImfMfs.of(
-    { abroad: 0.06106, central_bank: 0.7139, banks: 0.1622, funds: 0, others: 0.06279 },
+    { abroad: 0.06106, banks: 0.1622, central_bank: 0.7139, funds: 0, others: 0.06279 },
     2025,
   ),
   IND: estimated(
-    share({ abroad: 0.05123, central_bank: 0.1033, banks: 0.3565, funds: 0.4186, others: 0.07026 }),
+    share({ abroad: 0.05123, banks: 0.3565, central_bank: 0.1033, funds: 0.4186, others: 0.07026 }),
     method.debtHoldersHome,
     from.rbiHolders.at(
       'Bulletin of November 2026, table 45, ownership pattern of central and state government securities, June 2026: (A), (B) and (C) together. Abroad: World Bank external debt statistics DT.DOD.DECT.CD.GG.AR.US over WEO debt, end of 2025',
@@ -383,7 +383,7 @@ export const stateOwesTo = {
     ),
   ),
   IRN: listOurFill.of(
-    { abroad: 0.002416, central_bank: 0.106, banks: 0.3791, funds: 0.367, others: 0.1454 },
+    { abroad: 0.002416, banks: 0.3791, central_bank: 0.106, funds: 0.367, others: 0.1454 },
     2025,
     {
       at: 'Abroad: World Bank DT.DOD.DPPG.CD over WEO debt, 2025. At home: median over FJI IDN MDV PHL THA WSM',
@@ -395,11 +395,11 @@ export const stateOwesTo = {
     },
   ),
   IRQ: listImfMfs.of(
-    { abroad: 0.09424, central_bank: 0.2696, banks: 0.2486, funds: 0, others: 0.3875 },
+    { abroad: 0.09424, banks: 0.2486, central_bank: 0.2696, funds: 0, others: 0.3875 },
     2025,
   ),
   KHM: listImfMfs.of(
-    { abroad: 0.988, central_bank: 0, banks: 0.01155, funds: 0.0004589, others: 0 },
+    { abroad: 0.988, banks: 0.01155, central_bank: 0, funds: 0.0004589, others: 0 },
     2025,
     {
       note: {
@@ -413,7 +413,7 @@ export const stateOwesTo = {
     },
   ),
   KWT: listOurFill.of(
-    { abroad: 0.444, central_bank: 0.06361, banks: 0.4051, funds: 0.05949, others: 0.02776 },
+    { abroad: 0.444, banks: 0.4051, central_bank: 0.06361, funds: 0.05949, others: 0.02776 },
     2025,
     {
       at: 'Abroad: median over BEL BGR CZE DNK DEU EST IRL GRC ESP FRA HRV ITA CYP LVA LTU HUN MLT NLD AUT POL PRT ROU SVN SVK FIN SWE NOR GBR USA AUS BHS BRB CHE CHL CRI ISL ISR JPN KOR NZL SYC TTO URY. At home: IMF MFS for banks, else median over BEL BGR CZE DNK DEU EST IRL GRC ESP FRA HRV ITA CYP LVA LTU HUN MLT NLD AUT POL PRT ROU SVN SVK FIN SWE NOR GBR USA AUS BHS CHL CRI JPN NZL TTO URY',
@@ -425,7 +425,7 @@ export const stateOwesTo = {
     },
   ),
   LAO: listOurFill.of(
-    { abroad: 0.674, central_bank: 0.03318, banks: 0.1454, funds: 0.1109, others: 0.03651 },
+    { abroad: 0.674, banks: 0.1454, central_bank: 0.03318, funds: 0.1109, others: 0.03651 },
     2025,
     {
       at: 'Abroad: World Bank DT.DOD.DPPG.CD over WEO debt, 2025. At home: median over IND BTN PAK PNG SLB',
@@ -437,7 +437,7 @@ export const stateOwesTo = {
     },
   ),
   LBN: listOurFill.of(
-    { abroad: 0.2326, central_bank: 0.1175, banks: 0.3652, funds: 0.1732, others: 0.1115 },
+    { abroad: 0.2326, banks: 0.3652, central_bank: 0.1175, funds: 0.1732, others: 0.1115 },
     2025,
     {
       at: 'Abroad: public_debt_held_abroad 2024. At home: median over IND AGO BTN HND MAR NGA NIC PAK PNG SLB TJK TUN ZMB',
@@ -448,7 +448,7 @@ export const stateOwesTo = {
     },
   ),
   LBR: listOurFill.of(
-    { abroad: 0.5764, central_bank: 0.07676, banks: 0.2048, funds: 0.09033, others: 0.05174 },
+    { abroad: 0.5764, banks: 0.2048, central_bank: 0.07676, funds: 0.09033, others: 0.05174 },
     2025,
     {
       at: 'Abroad: World Bank external debt statistics DT.DOD.DECT.CD.GG.AR.US over WEO debt, end of 2024. At home: median over IND AGO BDI BTN HND MAR NGA NIC PAK PNG SLB TJK TUN ZMB',
@@ -460,7 +460,7 @@ export const stateOwesTo = {
     },
   ),
   LBY: listOurFill.of(
-    { abroad: 0.2055, central_bank: 0.3085, banks: 0.002169, funds: 0.163, others: 0.3208 },
+    { abroad: 0.2055, banks: 0.002169, central_bank: 0.3085, funds: 0.163, others: 0.3208 },
     2025,
     {
       at: 'Abroad: median over BWA DZA MUS ZAF. At home: IMF MFS for central_bank and banks, else median over ALB ARG ARM AZE BIH BRA BWA COL CPV FJI GEO IDN KAZ MDA MDV MEX MKD MUS PHL THA TUR UKR WSM',
@@ -473,7 +473,7 @@ export const stateOwesTo = {
     },
   ),
   LKA: listOurFill.of(
-    { abroad: 0.3898, central_bank: 0.06487, banks: 0.2319, funds: 0.2245, others: 0.08893 },
+    { abroad: 0.3898, banks: 0.2319, central_bank: 0.06487, funds: 0.2245, others: 0.08893 },
     2025,
     {
       at: 'Abroad: public_debt_held_abroad 2026. At home: median over FJI IDN MDV PHL THA WSM',
@@ -484,11 +484,11 @@ export const stateOwesTo = {
     },
   ),
   LSO: listImfMfs.of(
-    { abroad: 0.8172, central_bank: 0, banks: 0.07975, funds: 0, others: 0.103 },
+    { abroad: 0.8172, banks: 0.07975, central_bank: 0, funds: 0, others: 0.103 },
     2025,
   ),
   LUX: listOurFill.of(
-    { abroad: 0.5965, central_bank: 0.1318, banks: 0.1604, funds: 0.07528, others: 0.03597 },
+    { abroad: 0.5965, banks: 0.1604, central_bank: 0.1318, funds: 0.07528, others: 0.03597 },
     2025,
     {
       at: 'Abroad: public_debt_held_abroad 2025. At home: median over BEL BGR CZE DNK DEU EST IRL GRC ESP FRA HRV ITA CYP LVA LTU HUN MLT NLD AUT POL PRT ROU SVN SVK FIN SWE NOR GBR',
@@ -500,7 +500,7 @@ export const stateOwesTo = {
   ),
   MAC: shared3,
   MDV: listImfMfs.of(
-    { abroad: 0.4112, central_bank: 0.09161, banks: 0.2473, funds: 0.145, others: 0.1049 },
+    { abroad: 0.4112, banks: 0.2473, central_bank: 0.09161, funds: 0.145, others: 0.1049 },
     2025,
     {
       note: {
@@ -512,11 +512,11 @@ export const stateOwesTo = {
     },
   ),
   MLI: listImfMfs.of(
-    { abroad: 0.5095, central_bank: 0.05979, banks: 0.32, funds: 0, others: 0.1107 },
+    { abroad: 0.5095, banks: 0.32, central_bank: 0.05979, funds: 0, others: 0.1107 },
     2025,
   ),
   MMR: listOurFill.of(
-    { abroad: 0.2121, central_bank: 0.08019, banks: 0.3514, funds: 0.2681, others: 0.08824 },
+    { abroad: 0.2121, banks: 0.3514, central_bank: 0.08019, funds: 0.2681, others: 0.08824 },
     2025,
     {
       at: 'Abroad: World Bank DT.DOD.DPPG.CD over WEO debt, 2025. At home: median over IND BTN PAK PNG SLB',
@@ -528,7 +528,7 @@ export const stateOwesTo = {
     },
   ),
   MNE: listOurFill.of(
-    { abroad: 0.9744, central_bank: 0.001423, banks: 0.01497, funds: 0.002496, others: 0.00673 },
+    { abroad: 0.9744, banks: 0.01497, central_bank: 0.001423, funds: 0.002496, others: 0.00673 },
     2025,
     {
       at: 'Abroad: World Bank DT.DOD.DPPG.CD over WEO debt, 2025. At home: median over ALB ARM AZE BIH GEO KAZ MDA MKD TUR UKR',
@@ -540,11 +540,11 @@ export const stateOwesTo = {
     },
   ),
   MOZ: listImfMfs.of(
-    { abroad: 0.4361, central_bank: 0.2421, banks: 0.1721, funds: 0, others: 0.1497 },
+    { abroad: 0.4361, banks: 0.1721, central_bank: 0.2421, funds: 0, others: 0.1497 },
     2025,
   ),
   MRT: listOurFill.of(
-    { abroad: 0.7201, central_bank: 0.03272, banks: 0.1146, funds: 0.05438, others: 0.07812 },
+    { abroad: 0.7201, banks: 0.1146, central_bank: 0.03272, funds: 0.05438, others: 0.07812 },
     2025,
     {
       at: 'Abroad: World Bank DT.DOD.DPPG.CD over WEO debt, 2025. At home: median over AGO MAR NGA TUN ZMB',
@@ -556,16 +556,16 @@ export const stateOwesTo = {
     },
   ),
   MWI: listImfMfs.of(
-    { abroad: 0.2278, central_bank: 0.5449, banks: 0.1913, funds: 0, others: 0.03607 },
+    { abroad: 0.2278, banks: 0.1913, central_bank: 0.5449, funds: 0, others: 0.03607 },
     2025,
   ),
   NCL: shared3,
   NER: listImfMfs.of(
-    { abroad: 0.5755, central_bank: 0.07761, banks: 0.08893, funds: 0, others: 0.258 },
+    { abroad: 0.5755, banks: 0.08893, central_bank: 0.07761, funds: 0, others: 0.258 },
     2025,
   ),
   NPL: listOurFill.of(
-    { abroad: 0.4706, central_bank: 0.004011, banks: 0.2608, funds: 0.199, others: 0.0655 },
+    { abroad: 0.4706, banks: 0.2608, central_bank: 0.004011, funds: 0.199, others: 0.0655 },
     2025,
     {
       at: 'Abroad: World Bank external debt statistics DT.DOD.DECT.CD.GG.AR.US over WEO debt, end of 2023. At home: IMF MFS for central_bank, else median over IND BTN PAK PNG SLB',
@@ -578,7 +578,7 @@ export const stateOwesTo = {
     },
   ),
   OMN: listOurFill.of(
-    { abroad: 0.444, central_bank: 0.109, banks: 0.2974, funds: 0.102, others: 0.04758 },
+    { abroad: 0.444, banks: 0.2974, central_bank: 0.109, funds: 0.102, others: 0.04758 },
     2025,
     {
       at: 'Abroad: median over BEL BGR CZE DNK DEU EST IRL GRC ESP FRA HRV ITA CYP LVA LTU HUN MLT NLD AUT POL PRT ROU SVN SVK FIN SWE NOR GBR USA AUS BHS BRB CHE CHL CRI ISL ISR JPN KOR NZL SYC TTO URY. At home: IMF MFS for banks, else median over BEL BGR CZE DNK DEU EST IRL GRC ESP FRA HRV ITA CYP LVA LTU HUN MLT NLD AUT POL PRT ROU SVN SVK FIN SWE NOR GBR USA AUS BHS CHL CRI JPN NZL TTO URY',
@@ -590,7 +590,7 @@ export const stateOwesTo = {
     },
   ),
   PAN: listOurFill.of(
-    { abroad: 0.3958, central_bank: 0.05943, banks: 0.1199, funds: 0.237, others: 0.1878 },
+    { abroad: 0.3958, banks: 0.1199, central_bank: 0.05943, funds: 0.237, others: 0.1878 },
     2025,
     {
       at: 'Abroad: median over USA BHS BRB CHL CRI TTO URY. At home: IMF MFS for central_bank and banks, else median over USA BHS CHL CRI TTO URY',
@@ -603,7 +603,7 @@ export const stateOwesTo = {
     },
   ),
   PRI: listOurFill.of(
-    { abroad: 0.3958, central_bank: 0.07195, banks: 0.1027, funds: 0.2397, others: 0.1899 },
+    { abroad: 0.3958, banks: 0.1027, central_bank: 0.07195, funds: 0.2397, others: 0.1899 },
     2025,
     {
       at: 'Abroad: median over USA BHS BRB CHL CRI TTO URY. At home: median over USA BHS CHL CRI TTO URY',
@@ -617,7 +617,7 @@ export const stateOwesTo = {
   PYF: shared3,
   QAT: shared2,
   RUS: listOurFill.of(
-    { abroad: 0.05498, central_bank: 0.3088, banks: 0.3757, funds: 0.1763, others: 0.08424 },
+    { abroad: 0.05498, banks: 0.3757, central_bank: 0.3088, funds: 0.1763, others: 0.08424 },
     2025,
     {
       at: 'Abroad: World Bank external debt statistics DT.DOD.DECT.CD.GG.AR.US over WEO debt, end of 2025. At home: median over BEL BGR CZE DNK DEU EST IRL GRC ESP FRA HRV ITA CYP LVA LTU HUN MLT NLD AUT POL PRT ROU SVN SVK FIN SWE NOR GBR',
@@ -629,7 +629,7 @@ export const stateOwesTo = {
     },
   ),
   SAU: listOurFill.of(
-    { abroad: 0.3456, central_bank: 0.1014, banks: 0.4139, funds: 0.09484, others: 0.04424 },
+    { abroad: 0.3456, banks: 0.4139, central_bank: 0.1014, funds: 0.09484, others: 0.04424 },
     2025,
     {
       at: 'Abroad: World Bank external debt statistics DT.DOD.DECT.CD.GG.AR.US over WEO debt, end of 2025. At home: IMF MFS for banks, else median over BEL BGR CZE DNK DEU EST IRL GRC ESP FRA HRV ITA CYP LVA LTU HUN MLT NLD AUT POL PRT ROU SVN SVK FIN SWE NOR GBR USA AUS BHS CHL CRI JPN NZL TTO URY',
@@ -642,7 +642,7 @@ export const stateOwesTo = {
     },
   ),
   SDN: listOurFill.of(
-    { abroad: 0.2126, central_bank: 0.1427, banks: 0.3807, funds: 0.1679, others: 0.09616 },
+    { abroad: 0.2126, banks: 0.3807, central_bank: 0.1427, funds: 0.1679, others: 0.09616 },
     2025,
     {
       at: 'Abroad: World Bank DT.DOD.DPPG.CD over WEO debt, 2025. At home: median over IND AGO BDI BTN HND MAR NGA NIC PAK PNG SLB TJK TUN ZMB',
@@ -654,7 +654,7 @@ export const stateOwesTo = {
     },
   ),
   SGP: listOurFill.of(
-    { abroad: 0, central_bank: 0.2415, banks: 0.4272, funds: 0.2259, others: 0.1054 },
+    { abroad: 0, banks: 0.4272, central_bank: 0.2415, funds: 0.2259, others: 0.1054 },
     2025,
     {
       at: 'Abroad: World Bank external debt statistics DT.DOD.DECT.CD.GG.AR.US over WEO debt, end of 2025. At home: median over BEL BGR CZE DNK DEU EST IRL GRC ESP FRA HRV ITA CYP LVA LTU HUN MLT NLD AUT POL PRT ROU SVN SVK FIN SWE NOR GBR USA AUS BHS CHL CRI JPN NZL TTO URY',
@@ -666,7 +666,7 @@ export const stateOwesTo = {
     },
   ),
   SLE: listOurFill.of(
-    { abroad: 0.5918, central_bank: 0.0001966, banks: 0.0002199, funds: 0.2593, others: 0.1485 },
+    { abroad: 0.5918, banks: 0.0002199, central_bank: 0.0001966, funds: 0.2593, others: 0.1485 },
     2025,
     {
       at: 'Abroad: World Bank external debt statistics DT.DOD.DECT.CD.GG.AR.US over WEO debt, end of 2023. At home: IMF MFS for central_bank and banks, else median over IND AGO BDI BTN HND MAR NGA NIC PAK PNG SLB TJK TUN ZMB',
@@ -680,7 +680,7 @@ export const stateOwesTo = {
     },
   ),
   SLV: listOurFill.of(
-    { abroad: 0.4349, central_bank: 0.1091, banks: 0.2303, funds: 0.1267, others: 0.09906 },
+    { abroad: 0.4349, banks: 0.2303, central_bank: 0.1091, funds: 0.1267, others: 0.09906 },
     2025,
     {
       at: 'Abroad: public_debt_held_abroad 2026. At home: median over ARG BRA COL MEX',
@@ -691,7 +691,7 @@ export const stateOwesTo = {
     },
   ),
   SOM: listOurFill.of(
-    { abroad: 0.6379, central_bank: 0.06561, banks: 0.1751, funds: 0.07721, others: 0.04422 },
+    { abroad: 0.6379, banks: 0.1751, central_bank: 0.06561, funds: 0.07721, others: 0.04422 },
     2025,
     {
       at: 'Abroad: median over BFA COD MDG RWA UGA. At home: median over IND AGO BDI BTN HND MAR NGA NIC PAK PNG SLB TJK TUN ZMB',
@@ -702,7 +702,7 @@ export const stateOwesTo = {
     },
   ),
   SRB: listImfMfs.of(
-    { abroad: 0.7622, central_bank: 0.01961, banks: 0.2182, funds: 0, others: 0 },
+    { abroad: 0.7622, banks: 0.2182, central_bank: 0.01961, funds: 0, others: 0 },
     2025,
     {
       note: {
@@ -717,11 +717,11 @@ export const stateOwesTo = {
     },
   ),
   STP: listImfMfs.of(
-    { abroad: 0.4882, central_bank: 0.1288, banks: 0.1023, funds: 0, others: 0.2807 },
+    { abroad: 0.4882, banks: 0.1023, central_bank: 0.1288, funds: 0, others: 0.2807 },
     2023,
   ),
   SUR: listOurFill.of(
-    { abroad: 0.8394, central_bank: 0.09886, banks: 0.02345, funds: 0.02147, others: 0.01679 },
+    { abroad: 0.8394, banks: 0.02345, central_bank: 0.09886, funds: 0.02147, others: 0.01679 },
     2025,
     {
       at: 'Abroad: public_debt_held_abroad 2026. At home: IMF MFS for central_bank and banks, else median over ARG BRA COL MEX',
@@ -734,11 +734,11 @@ export const stateOwesTo = {
     },
   ),
   SWZ: listImfMfs.of(
-    { abroad: 0.5096, central_bank: 0.07197, banks: 0.1346, funds: 0, others: 0.2839 },
+    { abroad: 0.5096, banks: 0.1346, central_bank: 0.07197, funds: 0, others: 0.2839 },
     2025,
   ),
   TCD: listOurFill.of(
-    { abroad: 0.3494, central_bank: 0.1179, banks: 0.3145, funds: 0.1387, others: 0.07946 },
+    { abroad: 0.3494, banks: 0.3145, central_bank: 0.1179, funds: 0.1387, others: 0.07946 },
     2025,
     {
       at: 'Abroad: World Bank DT.DOD.DPPG.CD over WEO debt, 2025. At home: median over IND AGO BDI BTN HND MAR NGA NIC PAK PNG SLB TJK TUN ZMB',
@@ -750,11 +750,11 @@ export const stateOwesTo = {
     },
   ),
   TGO: listImfMfs.of(
-    { abroad: 0.4241, central_bank: 0.08091, banks: 0.1952, funds: 0, others: 0.2998 },
+    { abroad: 0.4241, banks: 0.1952, central_bank: 0.08091, funds: 0, others: 0.2998 },
     2025,
   ),
   TKM: listOurFill.of(
-    { abroad: 0.4789, central_bank: 0.02894, banks: 0.3045, funds: 0.05077, others: 0.1369 },
+    { abroad: 0.4789, banks: 0.3045, central_bank: 0.02894, funds: 0.05077, others: 0.1369 },
     2025,
     {
       at: 'Abroad: median over ALB ARM BIH GEO KAZ MDA MKD TUR UKR. At home: median over ALB ARM AZE BIH GEO KAZ MDA MKD TUR UKR',
@@ -765,7 +765,7 @@ export const stateOwesTo = {
     },
   ),
   TLS: listOurFill.of(
-    { abroad: 0.5017, central_bank: 0.05071, banks: 0.2222, funds: 0.1695, others: 0.05581 },
+    { abroad: 0.5017, banks: 0.2222, central_bank: 0.05071, funds: 0.1695, others: 0.05581 },
     2025,
     {
       at: 'Abroad: median over BOL CIV DJI HND KEN KGZ MAR NAM NGA NIC PAK PNG SEN SLB TJK TUN UZB ZMB. At home: median over IND BTN PAK PNG SLB',
@@ -776,7 +776,7 @@ export const stateOwesTo = {
     },
   ),
   TWN: listOurFill.of(
-    { abroad: 0.003489, central_bank: 0.2407, banks: 0.4257, funds: 0.2251, others: 0.105 },
+    { abroad: 0.003489, banks: 0.4257, central_bank: 0.2407, funds: 0.2251, others: 0.105 },
     2025,
     {
       at: 'Abroad: Central Bank of Taiwan, table A1, long-term external public debt over WEO debt, end of 2025. At home: median over BEL BGR CZE DNK DEU EST IRL GRC ESP FRA HRV ITA CYP LVA LTU HUN MLT NLD AUT POL PRT ROU SVN SVK FIN SWE NOR GBR USA AUS BHS CHL CRI JPN NZL TTO URY',
@@ -788,16 +788,16 @@ export const stateOwesTo = {
     },
   ),
   TZA: listImfMfs.of(
-    { abroad: 0.6166, central_bank: 0.1104, banks: 0.1085, funds: 0, others: 0.1645 },
+    { abroad: 0.6166, banks: 0.1085, central_bank: 0.1104, funds: 0, others: 0.1645 },
     2025,
   ),
   VCT: listImfMfs.of(
-    { abroad: 0.6428, central_bank: 0.01818, banks: 0.1473, funds: 0, others: 0.1917 },
+    { abroad: 0.6428, banks: 0.1473, central_bank: 0.01818, funds: 0, others: 0.1917 },
     2025,
   ),
   VEN: shared4,
   VNM: listOurFill.of(
-    { abroad: 0.2399, central_bank: 0.0808, banks: 0.2888, funds: 0.2797, others: 0.1108 },
+    { abroad: 0.2399, banks: 0.2888, central_bank: 0.0808, funds: 0.2797, others: 0.1108 },
     2025,
     {
       at: 'Abroad: World Bank DT.DOD.DPPG.CD over WEO debt, 2025. At home: median over FJI IDN MDV PHL THA WSM',
@@ -809,7 +809,7 @@ export const stateOwesTo = {
     },
   ),
   VUT: listImfMfs.of(
-    { abroad: 0.8193, central_bank: 0.1077, banks: 0.07299, funds: 0, others: 0 },
+    { abroad: 0.8193, banks: 0.07299, central_bank: 0.1077, funds: 0, others: 0 },
     2025,
     {
       note: {
@@ -825,7 +825,7 @@ export const stateOwesTo = {
   ),
   YEM: shared,
   ZWE: listOurFill.of(
-    { abroad: 0.2809, central_bank: 0.08409, banks: 0.2946, funds: 0.1397, others: 0.2007 },
+    { abroad: 0.2809, banks: 0.2946, central_bank: 0.08409, funds: 0.1397, others: 0.2007 },
     2025,
     {
       at: 'Abroad: World Bank DT.DOD.DPPG.CD over WEO debt, 2025. At home: median over AGO MAR NGA TUN ZMB',
@@ -837,11 +837,11 @@ export const stateOwesTo = {
     },
   ),
   GNQ: listImfMfs.of(
-    { abroad: 0.2111, central_bank: 0.2858, banks: 0.09454, funds: 0, others: 0.4085 },
+    { abroad: 0.2111, banks: 0.09454, central_bank: 0.2858, funds: 0, others: 0.4085 },
     2023,
   ),
   GRD: listImfMfs.of(
-    { abroad: 0.8077, central_bank: 0.001165, banks: 0.02776, funds: 0, others: 0.1634 },
+    { abroad: 0.8077, banks: 0.02776, central_bank: 0.001165, funds: 0, others: 0.1634 },
     2025,
   ),
 } satisfies ByCountry;

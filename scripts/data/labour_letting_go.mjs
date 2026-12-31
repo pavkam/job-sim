@@ -4,11 +4,12 @@
  * Writes data/{facts,checks,methods}/labour_letting_go.csv and data/episodes/{,checks/}labour_letting_go.csv.
  * Run: node scripts/data/labour_letting_go.mjs  (RESUME=1 reuses the downloads)
  */
-import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
-import { quote, readTable } from './lib/csv.mjs';
+import { mkdirSync } from 'node:fs';
+import { quote } from './lib/csv.mjs';
 import { donors, median } from './lib/fill.mjs';
 import { readXlsx } from './lib/office.mjs';
 import { curl } from './lib/download.mjs';
+import { existsSync, readFileSync, readTable, readdirSync, save, writeFileSync } from './lib/tables.mjs';
 
 const ME = 'researcher-1';
 const today = new Date().toISOString().slice(0, 10);
@@ -128,3 +129,4 @@ table('data/methods/' + OWN, 'method_id,title,explanation,formula,inputs', [
 console.log(facts.length, 'filled,', then.length, 'of past years');
 console.log(then.map((r) => r.slice(0, 6).join(' ')).join('\n'));
 console.log(facts.filter((r) => ['BRA', 'CHN', 'BOL', 'VEN', 'WLD', 'THA'].includes(r[0])).map((r) => r.slice(0, 4).join(' ') + ' | ' + r[7]).join('\n'));
+await save();

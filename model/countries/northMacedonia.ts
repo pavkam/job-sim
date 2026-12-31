@@ -32,7 +32,7 @@ export const northMacedonia = countryModel({
     deathsOfWorkingAge: estimatedBy(method.workingAgeDeathsFromAdultMortality),
     suicides: by.population.suicides.of(5.78, 2021),
     beliefs: by.population.beliefs.of(
-      { christian: 0.593, muslim: 0.322, unaffiliated: 0.005, other: 0.072 },
+      { other: 0.072, christian: 0.593, muslim: 0.322, unaffiliated: 0.005 },
       2021,
       {
         at: 'The World Factbook, edition of January 2026, europe/mk, People and Society: Religions',
@@ -42,17 +42,17 @@ export const northMacedonia = countryModel({
     cameFrom: by.population.cameFrom.of(
       {
         ALB: 0.453,
-        TUR: 0.1331,
-        UKR: 0.1271,
-        SRB: 0.1198,
-        MNE: 0.0616,
+        BGR: 0.0072,
         BIH: 0.0582,
         EGY: 0.0131,
-        HRV: 0.0096,
-        BGR: 0.0072,
-        SVN: 0.0017,
         GRC: 0.0015,
+        HRV: 0.0096,
+        MNE: 0.0616,
         RUS: 0.0014,
+        SRB: 0.1198,
+        SVN: 0.0017,
+        TUR: 0.1331,
+        UKR: 0.1271,
       },
       2024,
     ),
@@ -137,7 +137,7 @@ export const northMacedonia = countryModel({
       at: 'ILR_CBCT_NOC_RT_A (FX:3520), 2013',
     }),
     workplaces: by.work.workplaces.eurostatCompanySize.of(
-      { small: 0.3255, middle: 0.2076, large: 0.4669 },
+      { large: 0.4669, middle: 0.2076, small: 0.3255 },
       2024,
       { at: 'sbs_sc_ovw, EMP_NR, B-S_X_O_S94, MK, 2024' },
     ),
@@ -150,7 +150,7 @@ export const northMacedonia = countryModel({
       by.jobs.workers.of({ doctors: 0.007753 }, 2022),
       estimatedBy(method.occupationSplitOwn, method.detailPublishedNurses, method.detailSplitUs),
     ),
-    pay: estimatedBy(method.healthPayRelation, method.payByOccupationUsSpread),
+    pay: estimatedBy(method.payByOccupationUsSpread, method.healthPayRelation),
     byIsco: by.jobs.byIsco.of(
       {
         '1': 16_895,
@@ -236,7 +236,7 @@ export const northMacedonia = countryModel({
     fund: by.state.fund.usIcs2025Measured.of(0, 2025),
     assetsAbroad: by.state.assetsAbroad.of(0.0007233, 2025),
     stateOwesTo: by.state.stateOwesTo.imfMfs.of(
-      { abroad: 0.5209, central_bank: 0.02452, banks: 0.2059, funds: 0.2486, others: 0 },
+      { abroad: 0.5209, banks: 0.2059, central_bank: 0.02452, funds: 0.2486, others: 0 },
       2025,
       {
         note: {
@@ -249,32 +249,32 @@ export const northMacedonia = countryModel({
       },
     ),
     invests: by.state.invests.wbInvestmentByOwner.of(0.04886, 2017),
-    stateOwesIn: by.state.stateOwesIn.wbPublicDebtCurrency.of({ own: 0.3767, other: 0.6233 }, 2026),
+    stateOwesIn: by.state.stateOwesIn.wbPublicDebtCurrency.of({ other: 0.6233, own: 0.3767 }, 2026),
   },
 
   taxation: normalTaxation.adjusted({
     brings: by.taxation.brings.imfWorld.of(
       {
-        income: 0.0331232,
-        social: 0.110486,
-        profit: 0.0221767,
-        consumption: 0.113724,
-        property: 0,
-        trade: 0.0142356,
         other: 0.0047424,
+        consumption: 0.113724,
+        income: 0.0331232,
+        profit: 0.0221767,
+        property: 0,
+        social: 0.110486,
+        trade: 0.0142356,
       },
       2025,
       {
         at: words(
           'IMF WoRLD, sector S13, 2024: taxes G11 + social security contributions G121, 29.95% of GDP; this kind is ',
           {
-            income: '11.1%',
-            social: '37.0%',
-            profit: '7.4%',
-            consumption: '38.1%',
-            property: '0.0%',
-            trade: '4.8%',
             other: '1.6%',
+            consumption: '38.1%',
+            income: '11.1%',
+            profit: '7.4%',
+            property: '0.0%',
+            social: '37.0%',
+            trade: '4.8%',
           },
           ' of the taxes, applied to tax_revenue',
         ),
@@ -345,57 +345,57 @@ export const northMacedonia = countryModel({
     sentHome: by.abroad.sentHome.of(0.0992767, 2025),
     sentAway: by.abroad.sentAway.of(0.00528412, 2025),
     exportsBilledIn: by.abroad.exportsBilledIn.of(
-      { USD: 0.047, EUR: 0.95, own: 0, other: 0.003 },
+      { other: 0.003, EUR: 0.95, own: 0, USD: 0.047 },
       2023,
     ),
     importsBilledIn: by.abroad.importsBilledIn.of(
-      { USD: 0.095, EUR: 0.896, own: 0, other: 0.009 },
+      { other: 0.009, EUR: 0.896, own: 0, USD: 0.095 },
       2023,
     ),
     soldAtWorldPrice: by.abroad.soldAtWorldPrice.of(
-      { fuel: 0.0259, metals: 0.0326, food: 0.0783 },
+      { food: 0.0783, fuel: 0.0259, metals: 0.0326 },
       2025,
     ),
     boughtAtWorldPrice: by.abroad.boughtAtWorldPrice.of(
-      { fuel: 0.1069, metals: 0.1099, food: 0.103 },
+      { food: 0.103, fuel: 0.1069, metals: 0.1099 },
       2025,
     ),
     countryOwnsAbroad: by.abroad.countryOwnsAbroad.imfIipKinds.of(
       {
         all: 0.6076,
-        direct: 0.0837,
-        shares: 0.06936,
         bonds: 0.02373,
+        derivatives: 0,
+        direct: 0.0837,
         loans: 0.1283,
         reserves: 0.3025,
-        derivatives: 0,
+        shares: 0.06936,
       },
       2025,
     ),
     countryOwesAbroad: by.abroad.countryOwesAbroad.of(
       {
         all: 1.131,
-        direct: 0.5974,
-        shares: 0.005125,
         bonds: 0.0959,
-        loans: 0.4327,
         derivatives: 0,
+        direct: 0.5974,
+        loans: 0.4327,
+        shares: 0.005125,
       },
       2025,
     ),
     earns: by.abroad.earns.of(
       {
         all: 0.008025,
-        direct: 0.001448,
-        shares: 0.0008486,
         bonds: 0.0003499,
+        direct: 0.001448,
         loans: 0.001132,
         reserves: 0.004246,
+        shares: 0.0008486,
       },
       2025,
     ),
     pays: by.abroad.pays.of(
-      { all: 0.05954, direct: 0.04379, shares: 0.000164, bonds: 0.004755, loans: 0.01083 },
+      { all: 0.05954, bonds: 0.004755, direct: 0.04379, loans: 0.01083, shares: 0.000164 },
       2025,
     ),
     rateOfOtherBanks: estimatedBy(method.policyRateAbroad),
@@ -403,36 +403,36 @@ export const northMacedonia = countryModel({
       at: 'naio_10_fcp_ii4; c_orig=MK; all c_dest but its own; ind_ava=J62_63+C26+C28; all ind_use; 2023',
     }),
     stateDebtAbroadIn: by.abroad.stateDebtAbroadIn.of(
-      { USD: 0.2221, EUR: 0.7752, other: 0.002743 },
+      { other: 0.002743, EUR: 0.7752, USD: 0.2221 },
       2025,
     ),
     countryOwnsAbroadIn: estimatedBy(method.currencySharesFilled),
     countryOwesAbroadIn: estimatedBy(method.currencySharesFilled),
     agreements: by.abroad.agreements.wtoRta.of(
-      { rta_1126: 2021, rta_4: 2007, rta_573: 2001, rta_77: 2001, rta_88: 2002, rta_89: 2000 },
+      { rta_4: 2007, rta_77: 2001, rta_88: 2002, rta_89: 2000, rta_573: 2001, rta_1126: 2021 },
       2026,
       {
         at: words(
           'Export of all agreements, sheet 1, RTA ID ',
           {
-            rta_1126: '1126,',
             rta_4: '4,',
-            rta_573: '573,',
             rta_77: '77,',
             rta_88: '88,',
             rta_89: '89,',
+            rta_573: '573,',
+            rta_1126: '1126,',
           },
           ' columns Current signatories, Type and Entry into Force',
         ),
         note: words(
           '',
           {
-            rta_1126: 'United Kingdom - North Macedonia:',
             rta_4: 'Central European Free Trade Agreement (CEFTA) 2006:',
-            rta_573: 'Ukraine - North Macedonia:',
             rta_77: 'EU - North Macedonia:',
             rta_88: 'EFTA - North Macedonia:',
             rta_89: 'Türkiye - North Macedonia:',
+            rta_573: 'Ukraine - North Macedonia:',
+            rta_1126: 'United Kingdom - North Macedonia:',
           },
           ' free trade in goods.',
         ),
@@ -443,7 +443,11 @@ export const northMacedonia = countryModel({
   links: {
     sellsTo: table.links.sellsTo.MKD,
     holdsStateBondsOf: joined(
-      by.links.holdsStateBondsOf.imfHoldings.of(
+      by.links.holdsStateBondsOf.imfHoldings.of({ other: 42_660_000 }, 2025, {
+        at: 'Sum of 218 smaller pairs of the same source',
+        note: 'All partners each below 0.1% of the GDP of MKD, 218 of them, added up.',
+      }),
+      by.links.holdsStateBondsOf.imfHoldingsMeasured.of(
         {
           AUT: 51_420_000,
           BEL: 33_750_000,
@@ -455,13 +459,13 @@ export const northMacedonia = countryModel({
         },
         2025,
       ),
-      by.links.holdsStateBondsOf.imfHoldingsPairsFloor.of({ other: 42_660_000 }, 2025, {
+    ),
+    holdsBondsOf: joined(
+      by.links.holdsBondsOf.imfHoldings.of({ other: 47_630_000 }, 2025, {
         at: 'Sum of 218 smaller pairs of the same source',
         note: 'All partners each below 0.1% of the GDP of MKD, 218 of them, added up.',
       }),
-    ),
-    holdsBondsOf: joined(
-      by.links.holdsBondsOf.imfHoldings.of(
+      by.links.holdsBondsOf.imfHoldingsMeasured.of(
         {
           AUT: 51_420_000,
           BEL: 33_750_000,
@@ -486,12 +490,12 @@ export const northMacedonia = countryModel({
           }),
         },
       ),
-      by.links.holdsBondsOf.imfHoldingsPairsFloor.of({ other: 47_630_000 }, 2025, {
-        at: 'Sum of 218 smaller pairs of the same source',
-        note: 'All partners each below 0.1% of the GDP of MKD, 218 of them, added up.',
-      }),
     ),
     holdsSharesOf: joined(
+      by.links.holdsSharesOf.imfHoldings.of({ other: 88_610_000 }, 2025, {
+        at: 'Sum of 221 smaller pairs of the same source',
+        note: 'All partners each below 0.1% of the GDP of MKD, 221 of them, added up.',
+      }),
       by.links.holdsSharesOf.imfHoldingsMeasured.of(
         { CHE: 20_570_000, DEU: 95_430_000, FRA: 51_330_000, IRL: 136_600_000, USA: 920_500_000 },
         2025,
@@ -505,13 +509,12 @@ export const northMacedonia = countryModel({
           }),
         },
       ),
-      by.links.holdsSharesOf.imfHoldings.of({ other: 88_610_000 }, 2025, {
-        at: 'Sum of 221 smaller pairs of the same source',
-        note: 'All partners each below 0.1% of the GDP of MKD, 221 of them, added up.',
-      }),
     ),
     ownsCompaniesIn: joined(
-      by.links.ownsCompaniesIn.imfDip.of(
+      by.links.ownsCompaniesIn.imfDip.of({ other: 122_200_000 }, 2025, {
+        note: 'All pairs come to 0.6 billion dollars, and the total of direct investment abroad in the record by kind to 1.7 billion dollars (2025), a difference of -1.1 billion dollars. Two things make that total larger: it leaves in the loans that companies abroad gave to their owners here, which this table takes off, and some countries value companies there at market prices and here by the books, as the USA does.',
+      }),
+      by.links.ownsCompaniesIn.imfDipMeasured.of(
         {
           BGR: 23_010_000,
           CHE: 76_640_000,
@@ -530,9 +533,6 @@ export const northMacedonia = countryModel({
           }),
         },
       ),
-      by.links.ownsCompaniesIn.imfDipCompaniesOther.of({ other: 122_200_000 }, 2025, {
-        note: 'All pairs come to 0.6 billion dollars, and the total of direct investment abroad in the record by kind to 1.7 billion dollars (2025), a difference of -1.1 billion dollars. Two things make that total larger: it leaves in the loans that companies abroad gave to their owners here, which this table takes off, and some countries value companies there at market prices and here by the books, as the USA does.',
-      }),
     ),
   },
 
@@ -633,36 +633,36 @@ export const northMacedonia = countryModel({
     employersLeftAfter1: table.companies.employersLeftAfter1.MKD,
     employersLeftAfter3: by.companies.employersLeftAfter3.of(
       {
-        admin_support: 0.6071,
+        mfg_food: 0.5774,
+        mfg_light: 0.6078,
         construction: 0.5902,
+        wholesale: 0.4753,
+        retail: 0.5507,
+        transport: 0.6754,
         food_service: 0.4871,
         info_comms: 0.5933,
         legal_account: 0.6291,
-        mfg_food: 0.5774,
-        mfg_light: 0.6078,
-        personal_household: 0.6058,
         prof_other: 0.6109,
-        retail: 0.5507,
-        transport: 0.6754,
-        wholesale: 0.4753,
+        admin_support: 0.6071,
+        personal_household: 0.6058,
       },
       2024,
       {
         at: words(
           'bd_salge1_size, ',
           {
-            admin_support: 'N,',
+            mfg_food: 'C10-C12,',
+            mfg_light: 'C13_C14 + C15 + C16 + C17_C18 + C31_C32,',
             construction: 'F,',
+            wholesale: 'G46,',
+            retail: 'G45 + G47,',
+            transport: 'H49 + H50 + H51,',
             food_service: 'I56,',
             info_comms: 'J,',
             legal_account: 'M69,',
-            mfg_food: 'C10-C12,',
-            mfg_light: 'C13_C14 + C15 + C16 + C17_C18 + C31_C32,',
-            personal_household: 'S95 + S96,',
             prof_other: 'M70 + M71 + M72 + M73 + M74 + M75,',
-            retail: 'G45 + G47,',
-            transport: 'H49 + H50 + H51,',
-            wholesale: 'G46,',
+            admin_support: 'N,',
+            personal_household: 'S95 + S96,',
           },
           ' MK, opened 2021, counted 2024',
         ),
@@ -674,7 +674,7 @@ export const northMacedonia = countryModel({
   farms: {
     capitalPerWorker: estimatedBy(method.farmCapital),
     workers: by.farms.workers.of(
-      { employees: 0.182, employers: 0.02715, alone: 0.4246, helping: 0.3662 },
+      { alone: 0.4246, employees: 0.182, employers: 0.02715, helping: 0.3662 },
       2025,
       { at: 'EMP_TEMP_SEX_STE_ECO_NB, BA:501, ECO_AGGREGATE_AGR, 2025' },
     ),
@@ -750,8 +750,8 @@ export const northMacedonia = countryModel({
     livesAs: by.households.livesAs.of(
       {
         alone: 0.03335,
-        couple: 0.06799,
         couple_children: 0.521,
+        couple: 0.06799,
         parent_alone: 0.02194,
         wider: 0.3557,
       },
@@ -761,8 +761,8 @@ export const northMacedonia = countryModel({
           'GED_TWAP_HHT_NB, BA:501, ',
           {
             alone: 'HHT_AGGREGATE_O,',
-            couple: 'HHT_AGGREGATE_C,',
             couple_children: 'HHT_AGGREGATE_K,',
+            couple: 'HHT_AGGREGATE_C,',
             parent_alone: 'HHT_AGGREGATE_L,',
             wider: 'HHT_AGGREGATE_E,',
           },
@@ -772,19 +772,19 @@ export const northMacedonia = countryModel({
     ),
     atWorkByHousehold: by.households.atWorkByHousehold.of(
       {
-        women: {
-          alone: 0.7032,
-          couple: 0.7233,
-          couple_children: 0.6698,
-          parent_alone: 0.5991,
-          wider: 0.581,
-        },
         men: {
           alone: 0.7984,
-          couple: 0.8652,
           couple_children: 0.8448,
+          couple: 0.8652,
           parent_alone: 0.9174,
           wider: 0.7913,
+        },
+        women: {
+          alone: 0.7032,
+          couple_children: 0.6698,
+          couple: 0.7233,
+          parent_alone: 0.5991,
+          wider: 0.581,
         },
       },
       2025,
@@ -792,16 +792,16 @@ export const northMacedonia = countryModel({
         at: words(
           'GED_PEPR_SEX_HHT_CHL_RT, BA:501, ',
           {
-            'women.alone': 'SEX_F, HHT_AGGREGATE_O,',
             'men.alone': 'SEX_M, HHT_AGGREGATE_O,',
-            'women.couple': 'SEX_F, HHT_AGGREGATE_C,',
-            'men.couple': 'SEX_M, HHT_AGGREGATE_C,',
-            'women.couple_children': 'SEX_F, HHT_AGGREGATE_K,',
             'men.couple_children': 'SEX_M, HHT_AGGREGATE_K,',
-            'women.parent_alone': 'SEX_F, HHT_AGGREGATE_L,',
+            'men.couple': 'SEX_M, HHT_AGGREGATE_C,',
             'men.parent_alone': 'SEX_M, HHT_AGGREGATE_L,',
-            'women.wider': 'SEX_F, HHT_AGGREGATE_E,',
             'men.wider': 'SEX_M, HHT_AGGREGATE_E,',
+            'women.alone': 'SEX_F, HHT_AGGREGATE_O,',
+            'women.couple_children': 'SEX_F, HHT_AGGREGATE_K,',
+            'women.couple': 'SEX_F, HHT_AGGREGATE_C,',
+            'women.parent_alone': 'SEX_F, HHT_AGGREGATE_L,',
+            'women.wider': 'SEX_F, HHT_AGGREGATE_E,',
           },
           ' 2025',
         ),

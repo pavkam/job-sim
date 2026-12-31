@@ -36,7 +36,7 @@ export const ghana = countryModel({
     deathsOfWorkingAge: estimatedBy(method.workingAgeDeathsFromAdultMortality),
     suicides: by.population.suicides.of(5.32, 2021),
     beliefs: by.population.beliefs.of(
-      { christian: 0.713, muslim: 0.199, unaffiliated: 0.011, other: 0.077 },
+      { other: 0.077, christian: 0.713, muslim: 0.199, unaffiliated: 0.011 },
       2021,
       {
         at: 'The World Factbook, edition of January 2026, africa/gh, People and Society: Religions',
@@ -116,7 +116,7 @@ export const ghana = countryModel({
       at: 'ILR_CBCT_NOC_RT_A (EA:13414), 2020',
     }),
     workplaces: by.work.workplaces.iloWorkplaceSize.of(
-      { small: 0.9116, middle: 0.05836, large: 0.03007 },
+      { large: 0.03007, middle: 0.05836, small: 0.9116 },
       2015,
       {
         at: 'EMP_TEMP_SEX_ECO_EST_NB, BA:1163, making, building, mines and power, and market services, 2015',
@@ -140,7 +140,7 @@ export const ghana = countryModel({
         method.detailSplitUs,
       ),
     ),
-    pay: estimatedBy(method.healthPayRelation, method.payByOccupationUsSpread),
+    pay: estimatedBy(method.payByOccupationUsSpread, method.healthPayRelation),
     byIsco: by.jobs.byIsco.of(
       {
         '1': 291_713,
@@ -264,26 +264,26 @@ export const ghana = countryModel({
   taxation: normalTaxation.adjusted({
     brings: by.taxation.brings.oecdTaxes.of(
       {
-        income: 0.020055,
-        social: 0,
-        profit: 0.0364999,
-        consumption: 0.0484367,
-        property: 0.00171977,
-        trade: 0.0169224,
         other: 0.00215613,
+        consumption: 0.0484367,
+        income: 0.020055,
+        profit: 0.0364999,
+        property: 0.00171977,
+        social: 0,
+        trade: 0.0169224,
       },
       2025,
       {
         at: words(
           'OECD Global Revenue Statistics (DF_RSGLOBAL), sector S1311, 2024, 12.52% of GDP; this kind is ',
           {
-            income: '15.9%',
-            social: '0.0%',
-            profit: '29.0%',
-            consumption: '38.5%',
-            property: '1.4%',
-            trade: '13.5%',
             other: '1.7%',
+            consumption: '38.5%',
+            income: '15.9%',
+            profit: '29.0%',
+            property: '1.4%',
+            social: '0.0%',
+            trade: '13.5%',
           },
           ' of the taxes, applied to tax_revenue',
         ),
@@ -368,11 +368,11 @@ export const ghana = countryModel({
     sentHome: by.abroad.sentHome.of(0.0212143, 2025),
     sentAway: by.abroad.sentAway.of(0.0114511, 2025),
     goods: measured(
-      share({ gold: 0.6714, cocoa: 0.128, oil: 0.08384 }),
+      share({ cocoa: 0.128, gold: 0.6714, oil: 0.08384 }),
       from.bogAr2025.at(
         words(
           'Section 3.9, merchandise exports, printed p. 19: ',
-          { gold: 'gold US$20.98', cocoa: 'cocoa US$4', oil: 'oil US$2.62' },
+          { cocoa: 'cocoa US$4', gold: 'gold US$20.98', oil: 'oil US$2.62' },
           ' billion of US$31.25 billion',
         ),
         2025,
@@ -392,88 +392,88 @@ export const ghana = countryModel({
       ),
     ),
     exportsBilledIn: by.abroad.exportsBilledIn.of(
-      { USD: 0.932, EUR: 0.0554, own: 0.0002, other: 0.0124 },
+      { other: 0.0124, EUR: 0.0554, own: 0.0002, USD: 0.932 },
       2019,
     ),
     importsBilledIn: by.abroad.importsBilledIn.of(
-      { USD: 0.8948, EUR: 0.0786, own: 0.0004, other: 0.0262 },
+      { other: 0.0262, EUR: 0.0786, own: 0.0004, USD: 0.8948 },
       2019,
     ),
     soldAtWorldPrice: by.abroad.soldAtWorldPrice.of(
-      { fuel: 0.1185, metals: 0.019, food: 0.1262 },
+      { food: 0.1262, fuel: 0.1185, metals: 0.019 },
       2025,
     ),
     boughtAtWorldPrice: by.abroad.boughtAtWorldPrice.of(
-      { fuel: 0.1559, metals: 0.0067, food: 0.0758 },
+      { food: 0.0758, fuel: 0.1559, metals: 0.0067 },
       2025,
     ),
     countryOwnsAbroad: by.abroad.countryOwnsAbroad.imfIipKinds.of(
       {
         all: 0.1908,
-        direct: 0.001433,
-        shares: 0,
         bonds: 0.02353,
+        derivatives: 0.01975,
+        direct: 0.001433,
         loans: 0.04329,
         reserves: 0.1028,
-        derivatives: 0.01975,
+        shares: 0,
       },
       2025,
     ),
     countryOwesAbroad: by.abroad.countryOwesAbroad.of(
       {
         all: 0.5726,
-        direct: 0.1911,
-        shares: 0.0002196,
         bonds: 0.01121,
-        loans: 0.3517,
         derivatives: 0.01838,
+        direct: 0.1911,
+        loans: 0.3517,
+        shares: 0.0002196,
       },
       2025,
     ),
     earns: by.abroad.earns.of(
       {
         all: 0.004885,
-        direct: 0.0007549,
-        shares: 0.00008304,
         bonds: 0,
+        direct: 0.0007549,
         loans: 0.0003802,
         reserves: 0.003667,
+        shares: 0.00008304,
       },
       2025,
     ),
     pays: by.abroad.pays.of(
-      { all: 0.04797, direct: 0.03182, shares: 0.00112, bonds: 0.004807, loans: 0.01022 },
+      { all: 0.04797, bonds: 0.004807, direct: 0.03182, loans: 0.01022, shares: 0.00112 },
       2025,
     ),
     rateOfOtherBanks: estimatedBy(method.policyRateAbroad),
     stateDebtAbroadIn: by.abroad.stateDebtAbroadIn.of(
-      { USD: 0.737, EUR: 0.1793, other: 0.08366 },
+      { other: 0.08366, EUR: 0.1793, USD: 0.737 },
       2025,
     ),
     countryOwnsAbroadIn: estimatedBy(method.currencySharesFilled),
     countryOwesAbroadIn: estimatedBy(method.currencySharesFilled),
     agreements: by.abroad.agreements.wtoRta.of(
-      { rta_1002: 2016, rta_1086: 2019, rta_1123: 2021, rta_146: 1989, rta_36: 1995 },
+      { rta_36: 1995, rta_146: 1989, rta_1002: 2016, rta_1086: 2019, rta_1123: 2021 },
       2026,
       {
         at: words(
           'Export of all agreements, sheet 1, RTA ID ',
           {
+            rta_36: '36,',
+            rta_146: '146,',
             rta_1002: '1002,',
             rta_1086: '1086,',
             rta_1123: '1123,',
-            rta_146: '146,',
-            rta_36: '36,',
           },
           ' columns Current signatories, Type and Entry into Force',
         ),
         note: {
+          rta_36: 'Economic Community of West African States (ECOWAS): a customs union.',
+          rta_146:
+            'Global System of Trade Preferences among Developing Countries (GSTP): lower customs on some goods.',
           rta_1002: 'EU - Ghana: free trade in goods.',
           rta_1086: 'African Continental Free Trade Area (AfCFTA): free trade in goods.',
           rta_1123: 'United Kingdom - Ghana: free trade in goods.',
-          rta_146:
-            'Global System of Trade Preferences among Developing Countries (GSTP): lower customs on some goods.',
-          rta_36: 'Economic Community of West African States (ECOWAS): a customs union.',
         },
       },
     ),
@@ -482,13 +482,13 @@ export const ghana = countryModel({
   links: {
     sellsTo: table.links.sellsTo.GHA,
     ownsCompaniesIn: joined(
-      by.links.ownsCompaniesIn.imfDip.of({ NGA: 213_500_000 }, 2025, {
-        at: 'IMF DIP, NGA, reported, INWD_D_NETLA_FALL_ALL, counterpart GHA, 2025',
-        note: 'GHA does not report, so this is what NGA reports.',
-      }),
-      by.links.ownsCompaniesIn.imfDipCompaniesOther.of({ other: 316_400_000 }, 2025, {
+      by.links.ownsCompaniesIn.imfDip.of({ other: 316_400_000 }, 2025, {
         at: 'IMF DIP, reported by partners, INWD_D_NETLA_FALL_ALL, counterpart GHA, sum of 71 small pairs',
         note: 'All pairs come to 0.5 billion dollars, and the total of direct investment abroad in the record by kind to 0.2 billion dollars (2025), a difference of 0.4 billion dollars. Two things make that total larger: it leaves in the loans that companies abroad gave to their owners here, which this table takes off, and some countries value companies there at market prices and here by the books, as the USA does.',
+      }),
+      by.links.ownsCompaniesIn.imfDipMeasured.of({ NGA: 213_500_000 }, 2025, {
+        at: 'IMF DIP, NGA, reported, INWD_D_NETLA_FALL_ALL, counterpart GHA, 2025',
+        note: 'GHA does not report, so this is what NGA reports.',
       }),
     ),
   },
@@ -574,7 +574,7 @@ export const ghana = countryModel({
     ),
     workers: estimatedBy(method.sectorSplitOwn),
     soldToHouseholds: estimatedBy(method.fillMedian),
-    soldAbroad: estimatedBy(method.miningExportShare, method.fillMedian),
+    soldAbroad: estimatedBy(method.fillMedian, method.miningExportShare),
     groups: estimatedBy(method.groupBySector, method.groupBySectorCluster),
     buildsFor: estimatedBy(method.constructionShareFill),
     capital: estimatedBy(method.capitalFill),
@@ -610,7 +610,7 @@ export const ghana = countryModel({
   farms: {
     capitalPerWorker: estimatedBy(method.farmCapital),
     workers: by.farms.workers.of(
-      { employees: 0.03163, employers: 0.03891, alone: 0.7288, helping: 0.2006 },
+      { alone: 0.7288, employees: 0.03163, employers: 0.03891, helping: 0.2006 },
       2015,
       {
         at: 'EMP_TEMP_SEX_STE_ECO_NB, BA:1163, ECO_AGGREGATE_AGR, 2015',
@@ -734,8 +734,8 @@ export const ghana = countryModel({
     livesAs: by.households.livesAs.of(
       {
         alone: 0.06813,
-        couple: 0.03199,
         couple_children: 0.4933,
+        couple: 0.03199,
         parent_alone: 0.1198,
         wider: 0.2868,
       },
@@ -745,8 +745,8 @@ export const ghana = countryModel({
           'GED_TWAP_HHT_NB, BA:1163, ',
           {
             alone: 'HHT_AGGREGATE_O,',
-            couple: 'HHT_AGGREGATE_C,',
             couple_children: 'HHT_AGGREGATE_K,',
+            couple: 'HHT_AGGREGATE_C,',
             parent_alone: 'HHT_AGGREGATE_L,',
             wider: 'HHT_AGGREGATE_E,',
           },
@@ -756,19 +756,19 @@ export const ghana = countryModel({
     ),
     atWorkByHousehold: by.households.atWorkByHousehold.of(
       {
-        women: {
-          alone: 0.8857,
-          couple: 0.8603,
-          couple_children: 0.8825,
-          parent_alone: 0.9054,
-          wider: 0.8611,
-        },
         men: {
           alone: 0.9313,
-          couple: 0.9751,
           couple_children: 0.9724,
+          couple: 0.9751,
           parent_alone: 0.9756,
           wider: 0.8868,
+        },
+        women: {
+          alone: 0.8857,
+          couple_children: 0.8825,
+          couple: 0.8603,
+          parent_alone: 0.9054,
+          wider: 0.8611,
         },
       },
       2025,
@@ -776,16 +776,16 @@ export const ghana = countryModel({
         at: words(
           'GED_PEPR_SEX_HHT_CHL_RT, BA:1163, ',
           {
-            'women.alone': 'SEX_F, HHT_AGGREGATE_O,',
             'men.alone': 'SEX_M, HHT_AGGREGATE_O,',
-            'women.couple': 'SEX_F, HHT_AGGREGATE_C,',
-            'men.couple': 'SEX_M, HHT_AGGREGATE_C,',
-            'women.couple_children': 'SEX_F, HHT_AGGREGATE_K,',
             'men.couple_children': 'SEX_M, HHT_AGGREGATE_K,',
-            'women.parent_alone': 'SEX_F, HHT_AGGREGATE_L,',
+            'men.couple': 'SEX_M, HHT_AGGREGATE_C,',
             'men.parent_alone': 'SEX_M, HHT_AGGREGATE_L,',
-            'women.wider': 'SEX_F, HHT_AGGREGATE_E,',
             'men.wider': 'SEX_M, HHT_AGGREGATE_E,',
+            'women.alone': 'SEX_F, HHT_AGGREGATE_O,',
+            'women.couple_children': 'SEX_F, HHT_AGGREGATE_K,',
+            'women.couple': 'SEX_F, HHT_AGGREGATE_C,',
+            'women.parent_alone': 'SEX_F, HHT_AGGREGATE_L,',
+            'women.wider': 'SEX_F, HHT_AGGREGATE_E,',
           },
           ' 2025',
         ),

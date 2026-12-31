@@ -2,69 +2,6 @@ import { check, type Check } from '../../kit/check';
 import * as from from '../../sources';
 
 export const benefitReaches: readonly Check[] = [
-  check(
-    'recalculated',
-    'agrees',
-    'developer-2',
-    '2026-12-29',
-    'Worked out again from the words of the method by someone who did not enter it',
-  ).with(['value', 'off'], {
-    CRI: [0.017, 0],
-    GUM: [0.096, 0],
-    ISL: [0.567, 0],
-    MAR: [0, 0],
-    PYF: [0.096, 0],
-    TKM: [0.053, 0],
-    TWN: [0.096, 0],
-    WLD: [0.427569, 0],
-  }),
-  check(
-    'second_source',
-    'differs_explained',
-    'researcher-2',
-    '2026-12-29',
-    'ILO SDG 1.3.1 gives 50.5% for 2021, a pandemic year when federal programmes paid many who normally get nothing; it is kept only in the note. The fact is the 2024 share of the Department of Labor, quoted by NELP',
-    from.iloSiq,
-  )
-    .own()
-    .with(['value', 'off'], { USA: [0.505, 87.04] }),
-  check(
-    'second_source',
-    'agrees',
-    'researcher-2',
-    '2026-12-29',
-    'Same 999,000 over the Destatis count of 1.64 million unemployed (ILO concept, November 2025, BA Monatsbericht Dez. 2025, section 1.4.7) instead of our ILO modelled 1.68 million',
-    from.deuBaAmr2025,
-  )
-    .own()
-    .with(['value', 'off'], { DEU: [0.6091, 2.57] }),
-  check(
-    'source_reread',
-    'agrees',
-    'researcher-2',
-    '2026-12-29',
-    'Re-read: 122,512 earnings-related and 33,760 basic allowance recipients at the end of 2024; over 279,141 unemployed in 2025 (the years differ)',
-  )
-    .own()
-    .of({ FIN: 'whole' }),
-  check(
-    'second_source',
-    'no_second_source',
-    'researcher-2',
-    '2026-12-30',
-    'A guess from other countries: there is nothing to compare it with',
-  )
-    .own()
-    .of({ 'CRI GUM ISL MAR PYF TKM TWN': 'whole' }),
-  check(
-    'second_source',
-    'no_second_source',
-    'researcher-2',
-    '2026-12-30',
-    'Nothing to compare it with',
-  )
-    .own()
-    .of({ WLD: 'whole' }),
   check('range', 'agrees', 'researcher-2', '2026-12-29', 'Share between 0 and 100%').own().of({
     'ABW AFG AGO ALB AND ARE ARG ARM ATG AUS AUT AZE BDI BEL BEN BFA BGD BGR BHR BHS BIH BLR BLZ BMU BOL BRA BRB BRN BTN BWA CAN CHE CHL CHN CIV CMR COD COG COL COM CPV CUB CUW CYM CYP CZE DJI DMA DNK DOM DZA ECU EGY ESP EST ETH FJI FRA FSM GAB GBR GEO GHA GIN GMB GNB GNQ GRC GRD GRL GTM GUY HKG HND HRV HTI HUN IDN IMN IND IRL IRN IRQ ISR ITA JAM JOR JPN KAZ KEN KGZ KHM KIR KNA KOR KWT LAO LBN LBR LBY LCA LIE LKA LSO LTU LUX LVA MAC MDA MDG MDV MEX MHL MKD MLI MLT MMR MNE MNG MOZ MRT MUS MWI MYS NAM NCL NER NGA NIC NLD NOR NPL NRU NZL OMN PAK PAN PER PHL PLW PNG POL PRI PRT PRY PSE QAT ROU RUS RWA SAU SDN SEN SGP SLB SLE SLV SOM SRB SSD STP SUR SVK SVN SWE SWZ SYC TCA TCD TGO THA TJK TLS TON TTO TUN TUR TUV TZA UGA UKR URY USA UZB VCT VEN VGB VIR VNM VUT WSM YEM ZAF ZMB ZWE':
       'whole',
@@ -80,60 +17,6 @@ export const benefitReaches: readonly Check[] = [
     .of({
       'ABW AFG AGO ALB AND ARE ARG ARM ATG AUS AUT AZE BDI BEL BEN BFA BGD BGR BHR BHS BIH BLR BLZ BMU BOL BRA BRB BRN BTN BWA CAN CHE CHL CHN CIV CMR COD COG COL COM CPV CUB CUW CYM CYP CZE DJI DMA DNK DOM DZA ECU EGY ESP EST ETH FJI FRA FSM GAB GBR GEO GHA GIN GMB GNB GNQ GRC GRD GRL GTM GUY HKG HND HRV HTI HUN IDN IMN IND IRL IRN IRQ ISR ITA JAM JOR JPN KAZ KEN KGZ KHM KIR KNA KOR KWT LAO LBN LBR LBY LCA LIE LKA LSO LTU LUX LVA MAC MDA MDG MDV MEX MHL MKD MLI MLT MMR MNE MNG MOZ MRT MUS MWI MYS NAM NCL NER NGA NIC NLD NOR NPL NRU NZL OMN PAK PAN PER PHL PLW PNG POL PRI PRT PRY PSE QAT ROU RUS RWA SAU SDN SEN SGP SLB SLE SLV SOM SRB SSD STP SUR SVK SVN SWE SWZ SYC TCA TCD TGO THA TJK TLS TON TTO TUN TUR TUV TZA UGA UKR URY UZB VCT VEN VGB VIR VNM VUT WSM YEM ZAF ZMB ZWE':
         'whole',
-    }),
-  check('range', 'agrees', 'researcher-2', '2026-12-29', 'Share between 0 and 1')
-    .own()
-    .of({ 'DEU FIN': 'whole' }),
-  check(
-    'second_source',
-    'differs_explained',
-    'researcher-2',
-    '2026-12-29',
-    'ILO counts means-tested support too (UN SDG metadata 1.3.1a: recipients of unemployment cash benefits, contributory or not, over the unemployed)',
-    from.iloSiq,
-  )
-    .own()
-    .with(['value', 'off'], { DEU: [1, 68.38], FIN: [1, 78.64] }),
-  check(
-    'second_source',
-    'differs_open',
-    'researcher-2',
-    '2026-12-29',
-    'ILO counts means-tested support too, and the insurance benefit here is time-limited (OECD {a} months): insurance alone is probably lower. No national count of recipients was opened yet',
-  )
-    .own()
-    .with(['a'], { BEL: [12], DNK: [3], FRA: [24] }),
-  check(
-    'range',
-    'differs_open',
-    'researcher-2',
-    '2026-12-29',
-    'Recipients over survey unemployed is more than the unemployed who worked before and are within the benefit duration ({a} times): the two counts do not cover the same people',
-  )
-    .own()
-    .with(['a'], {
-      AUS: [1.21],
-      AUT: [1.12],
-      BEL: ['1.90'],
-      BRB: [1.31],
-      CZE: [2.72],
-      DNK: [2.05],
-      EST: [1.45],
-      FRA: [1.25],
-      GBR: [1.35],
-      IRL: [1.38],
-      ITA: [1.81],
-      LTU: [3.59],
-      LVA: ['2.70'],
-      MKD: [4.18],
-      MNE: [1.58],
-      NZL: [1.25],
-      RUS: [1.54],
-      SVK: [1.57],
-      SWE: [1.16],
-      THA: [1.85],
-      VNM: [1.63],
-      ZAF: [1.17],
     }),
   check(
     'source_reread',
@@ -345,4 +228,121 @@ export const benefitReaches: readonly Check[] = [
     'ABW AFG AGO ALB AND ARE ARG ARM ATG AUS AUT AZE BDI BEL BEN BFA BGD BGR BHR BHS BIH BLR BLZ BMU BOL BRA BRB BRN BTN BWA CAN CHE CHL CHN CIV CMR COD COG COL COM CPV CUB CUW CYM CYP CZE DEU DJI DMA DNK DOM DZA ECU EGY ESP EST ETH FIN FJI FRA FSM GAB GBR GEO GHA GIN GMB GNB GNQ GRC GRD GRL GTM GUY HKG HND HRV HTI HUN IDN IMN IND IRL IRN IRQ ISR ITA JAM JOR JPN KAZ KEN KGZ KHM KIR KNA KOR KWT LAO LBN LBR LBY LCA LIE LKA LSO LTU LUX LVA MAC MDA MDG MDV MEX MHL MKD MLI MLT MMR MNE MNG MOZ MRT MUS MWI MYS NAM NCL NER NGA NIC NLD NOR NPL NRU NZL OMN PAK PAN PER PHL PLW PNG POL PRI PRT PRY PSE QAT ROU RUS RWA SAU SDN SEN SGP SLB SLE SLV SOM SRB SSD STP SUR SVK SVN SWE SWZ SYC TCA TCD TGO THA TJK TLS TON TTO TUN TUR TUV TZA UGA UKR URY USA UZB VCT VEN VGB VIR VNM VUT WSM YEM ZAF ZMB ZWE':
       'whole',
   }),
+  check(
+    'range',
+    'differs_open',
+    'researcher-2',
+    '2026-12-29',
+    'Recipients over survey unemployed is more than the unemployed who worked before and are within the benefit duration ({a} times): the two counts do not cover the same people',
+  )
+    .own()
+    .with(['a'], {
+      AUS: [1.21],
+      AUT: [1.12],
+      BEL: ['1.90'],
+      BRB: [1.31],
+      CZE: [2.72],
+      DNK: [2.05],
+      EST: [1.45],
+      FRA: [1.25],
+      GBR: [1.35],
+      IRL: [1.38],
+      ITA: [1.81],
+      LTU: [3.59],
+      LVA: ['2.70'],
+      MKD: [4.18],
+      MNE: [1.58],
+      NZL: [1.25],
+      RUS: [1.54],
+      SVK: [1.57],
+      SWE: [1.16],
+      THA: [1.85],
+      VNM: [1.63],
+      ZAF: [1.17],
+    }),
+  check(
+    'second_source',
+    'differs_open',
+    'researcher-2',
+    '2026-12-29',
+    'ILO counts means-tested support too, and the insurance benefit here is time-limited (OECD {a} months): insurance alone is probably lower. No national count of recipients was opened yet',
+  )
+    .own()
+    .with(['a'], { BEL: [12], DNK: [3], FRA: [24] }),
+  check(
+    'recalculated',
+    'agrees',
+    'developer-2',
+    '2026-12-29',
+    'Worked out again from the words of the method by someone who did not enter it',
+  ).with(['value', 'off'], {
+    CRI: [0.017, 0],
+    GUM: [0.096, 0],
+    ISL: [0.567, 0],
+    MAR: [0, 0],
+    PYF: [0.096, 0],
+    TKM: [0.053, 0],
+    TWN: [0.096, 0],
+    WLD: [0.427569, 0],
+  }),
+  check(
+    'second_source',
+    'no_second_source',
+    'researcher-2',
+    '2026-12-30',
+    'A guess from other countries: there is nothing to compare it with',
+  )
+    .own()
+    .of({ 'CRI GUM ISL MAR PYF TKM TWN': 'whole' }),
+  check(
+    'second_source',
+    'agrees',
+    'researcher-2',
+    '2026-12-29',
+    'Same 999,000 over the Destatis count of 1.64 million unemployed (ILO concept, November 2025, BA Monatsbericht Dez. 2025, section 1.4.7) instead of our ILO modelled 1.68 million',
+    from.deuBaAmr2025,
+  )
+    .own()
+    .with(['value', 'off'], { DEU: [0.6091, 2.57] }),
+  check('range', 'agrees', 'researcher-2', '2026-12-29', 'Share between 0 and 1')
+    .own()
+    .of({ 'DEU FIN': 'whole' }),
+  check(
+    'second_source',
+    'differs_explained',
+    'researcher-2',
+    '2026-12-29',
+    'ILO counts means-tested support too (UN SDG metadata 1.3.1a: recipients of unemployment cash benefits, contributory or not, over the unemployed)',
+    from.iloSiq,
+  )
+    .own()
+    .with(['value', 'off'], { DEU: [1, 68.38], FIN: [1, 78.64] }),
+  check(
+    'source_reread',
+    'agrees',
+    'researcher-2',
+    '2026-12-29',
+    'Re-read: 122,512 earnings-related and 33,760 basic allowance recipients at the end of 2024; over 279,141 unemployed in 2025 (the years differ)',
+  )
+    .own()
+    .of({ FIN: 'whole' }),
+  check(
+    'second_source',
+    'differs_explained',
+    'researcher-2',
+    '2026-12-29',
+    'ILO SDG 1.3.1 gives 50.5% for 2021, a pandemic year when federal programmes paid many who normally get nothing; it is kept only in the note. The fact is the 2024 share of the Department of Labor, quoted by NELP',
+    from.iloSiq,
+  )
+    .own()
+    .with(['value', 'off'], { USA: [0.505, 87.04] }),
+  check(
+    'second_source',
+    'no_second_source',
+    'researcher-2',
+    '2026-12-30',
+    'Nothing to compare it with',
+  )
+    .own()
+    .of({ WLD: 'whole' }),
 ];

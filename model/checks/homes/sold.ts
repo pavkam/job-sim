@@ -8,7 +8,7 @@ export const sold: readonly Check[] = [
     '2026-12-30',
     'No second source was found.',
   ).of({
-    'BEL BGR DNK IRL FRA HRV LTU HUN NLD AUT PRT SVN FIN NOR AUS CAN CZE DEU ESP EST GBR GRC ISR ITA JPN KOR LUX LVA MEX POL ROU SVK SWE USA':
+    'AUS AUT BEL BGR CAN CZE DEU DNK ESP EST FIN FRA GBR GRC HRV HUN IRL ISR ITA JPN KOR LTU LUX LVA MEX NLD NOR POL PRT ROU SVK SVN SWE USA':
       'whole',
   }),
 ];

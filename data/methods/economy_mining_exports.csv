@@ -1,9 +1,0 @@
-method_id,title,explanation,formula,inputs
-m_mining_export_share,"What part of oil, gas and ores goes abroad","Trade records list every product that a country sells abroad. We add up what comes straight out of the ground: coal, crude oil, gas, ores, stone, salt, gold and rough gems. Then we divide by all that mining sells, at home and abroad. It is never more than 95%, as some is always used at home.
-
-What is not in it
-Refined fuel and smelted metal. Refineries and smelters make them, which are other kinds of business.
-
-How far off it can be
-We tried it on the 18 countries with much mining that the OECD follows: the middle one is 14 points off.","share = min(0.95, mined goods sold abroad / GDP / (value added of mining / (1 - what mining buys from others)))",sector_value_added|sector_inputs
-m_mining_export_share_fill,"What part of oil, gas and ores goes abroad, where trade records hide it","Some countries sell oil that shows in no trade record, for example under sanctions. Where the records show less than half of the exports that the national accounts have, we don’t use them. This is then a guess from the eight countries in which oil, gas, coal and ores earn the nearest to the same share of GDP: the middle value of what mining sells abroad there. In countries that we know, the middle one is 19 points off.",share = median of the eight likes,sector_export_share|exports

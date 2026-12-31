@@ -1,8 +1,0 @@
-source_id,title,publisher,url,accessed,licence
-oecd_balance_sheets,"Annual national accounts, balance sheets for non-financial assets",OECD,https://data-explorer.oecd.org/vis?df[id]=DSD_NASEC10%40DF_TABLE9B&df[ag]=OECD.SDD.NAD,2026-12-30,CC BY 4.0
-oecd_household_spending,"Annual national accounts, final consumption of households by purpose",OECD,https://data-explorer.oecd.org/vis?df[id]=DSD_NAMAIN10%40DF_TABLE5A_T501&df[ag]=OECD.SDD.NAD,2026-12-30,CC BY 4.0
-oecd_revenue_homes,"Global Revenue Statistics, recurrent taxes on immovable property",OECD,https://data-explorer.oecd.org/vis?df[id]=DSD_REV_COMP_GLOBAL%40DF_RSGLOBAL&df[ag]=OECD.CTP.TPS,2026-12-30,CC BY 4.0
-eurostat_use_homes,"Use table at purchasers' prices, building work bought by owners of homes",Eurostat,https://ec.europa.eu/eurostat/databrowser/view/naio_10_cp16/default/table,2026-12-30,CC BY 4.0
-ecb_dwa_homes,"Distributional wealth accounts, housing wealth of households",European Central Bank,https://data.ecb.europa.eu/data/datasets/dwa/data-information,2026-12-30,free to use with the source named
-fed_z1_homes,"Financial Accounts of the United States, balance sheet of households, real estate",Board of Governors of the Federal Reserve System,https://www.federalreserve.gov/releases/z1/,2026-12-30,Public domain (work of the US government)
-bea_housing_sector,"National Income and Product Accounts, housing sector output and value added",U.S. Bureau of Economic Analysis,https://apps.bea.gov/iTable/?reqid=19&step=2&isuri=1&categories=survey,2026-12-30,Public domain (work of the US government)

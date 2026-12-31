@@ -127,7 +127,7 @@ export const sierraLeone = countryModel({
       ),
       estimatedBy(method.occupationSplitOwn, method.detailPublishedNurses, method.detailSplitUs),
     ),
-    pay: estimatedBy(method.healthPayRelation, method.payByOccupationUsSpread),
+    pay: estimatedBy(method.payByOccupationUsSpread, method.healthPayRelation),
     byIsco: by.jobs.byIsco.of(
       {
         '1': 30_272,
@@ -224,19 +224,19 @@ export const sierraLeone = countryModel({
   taxation: normalTaxation.adjusted({
     brings: by.taxation.brings.oecdTaxes.of(
       {
-        income: 0.0212391,
-        social: 0,
-        profit: 0.015228,
-        consumption: 0.0275623,
-        property: 0,
-        trade: 0.00921537,
         other: 0,
+        consumption: 0.0275623,
+        income: 0.0212391,
+        profit: 0.015228,
+        property: 0,
+        social: 0,
+        trade: 0.00921537,
       },
       2025,
       {
         at: words(
           'OECD Global Revenue Statistics (DF_RSGLOBAL), sector S1311, 2024, 7.31% of GDP; this kind is ',
-          { income: '29.0%', profit: '20.8%', consumption: '37.6%', trade: '12.6%', rest: '0.0%' },
+          { consumption: '37.6%', income: '29.0%', profit: '20.8%', trade: '12.6%', rest: '0.0%' },
           ' of the taxes, applied to tax_revenue',
         ),
       },
@@ -306,32 +306,32 @@ export const sierraLeone = countryModel({
     sentHome: by.abroad.sentHome.of(0.0460221, 2024),
     sentAway: by.abroad.sentAway.of(0.001389, 2024),
     exportsBilledIn: by.abroad.exportsBilledIn.of(
-      { USD: 0.4169, EUR: 0.004932, own: 0, other: 0.5781 },
+      { other: 0.5781, EUR: 0.004932, own: 0, USD: 0.4169 },
       2023,
     ),
     importsBilledIn: by.abroad.importsBilledIn.of(
-      { USD: 0.9192, EUR: 0.0206, own: 0, other: 0.06017 },
+      { other: 0.06017, EUR: 0.0206, own: 0, USD: 0.9192 },
       2023,
     ),
     soldAtWorldPrice: by.abroad.soldAtWorldPrice.of(
-      { fuel: 0.0005, metals: 0.0741, food: 0.4747 },
+      { food: 0.4747, fuel: 0.0005, metals: 0.0741 },
       2018,
       {
         at: words(
           'World Bank ',
-          { fuel: 'TX.VAL.FUEL.ZS.UN', metals: 'TX.VAL.MMTL.ZS.UN', food: 'TX.VAL.FOOD.ZS.UN' },
+          { food: 'TX.VAL.FOOD.ZS.UN', fuel: 'TX.VAL.FUEL.ZS.UN', metals: 'TX.VAL.MMTL.ZS.UN' },
           ' x TX.VAL.MRCH.CD.WT / BX.GSR.GNFS.CD, mean of 2015, 2017, 2018',
         ),
         note: 'Old: the country has not reported its trade since 2018.',
       },
     ),
     boughtAtWorldPrice: by.abroad.boughtAtWorldPrice.of(
-      { fuel: 0.0204, metals: 0.0094, food: 0.2595 },
+      { food: 0.2595, fuel: 0.0204, metals: 0.0094 },
       2018,
       {
         at: words(
           'World Bank ',
-          { fuel: 'TM.VAL.FUEL.ZS.UN', metals: 'TM.VAL.MMTL.ZS.UN', food: 'TM.VAL.FOOD.ZS.UN' },
+          { food: 'TM.VAL.FOOD.ZS.UN', fuel: 'TM.VAL.FUEL.ZS.UN', metals: 'TM.VAL.MMTL.ZS.UN' },
           ' x TM.VAL.MRCH.CD.WT / BM.GSR.GNFS.CD, mean of 2016, 2017, 2018',
         ),
         note: note.worldPriceShareImports2,
@@ -340,43 +340,43 @@ export const sierraLeone = countryModel({
     countryOwnsAbroad: by.abroad.countryOwnsAbroad.imfIipKinds.of(
       {
         all: 0.1495,
-        direct: 0,
-        shares: 0.000356,
         bonds: 0.001719,
+        derivatives: 0,
+        direct: 0,
         loans: 0.08519,
         reserves: 0.06226,
-        derivatives: 0,
+        shares: 0.000356,
       },
       2024,
     ),
     countryOwesAbroad: by.abroad.countryOwesAbroad.of(
-      { all: 0.7218, direct: 0.3711, shares: 0, bonds: 0, loans: 0.3507, derivatives: 0 },
+      { all: 0.7218, bonds: 0, derivatives: 0, direct: 0.3711, loans: 0.3507, shares: 0 },
       2024,
     ),
     earns: by.abroad.earns.of(
-      { all: 2.396e-7, direct: 0, shares: 0, bonds: 0, loans: 1.33e-7, reserves: 1.065e-7 },
+      { all: 2.396e-7, bonds: 0, direct: 0, loans: 1.33e-7, reserves: 1.065e-7, shares: 0 },
       2024,
     ),
     pays: by.abroad.pays.of(
-      { all: 0.006975, direct: 0.005427, shares: 0, bonds: 0, loans: 0.001548 },
+      { all: 0.006975, bonds: 0, direct: 0.005427, loans: 0.001548, shares: 0 },
       2024,
     ),
     rateOfOtherBanks: estimatedBy(method.policyRateAbroad),
     stateDebtAbroadIn: by.abroad.stateDebtAbroadIn.of(
-      { USD: 0.6651, EUR: 0.04957, other: 0.2853 },
+      { other: 0.2853, EUR: 0.04957, USD: 0.6651 },
       2025,
     ),
     countryOwnsAbroadIn: estimatedBy(method.currencySharesFilled),
     countryOwesAbroadIn: estimatedBy(method.currencySharesFilled),
-    agreements: by.abroad.agreements.wtoRta.of({ rta_1086: 2019, rta_36: 1995 }, 2026, {
+    agreements: by.abroad.agreements.wtoRta.of({ rta_36: 1995, rta_1086: 2019 }, 2026, {
       at: words(
         'Export of all agreements, sheet 1, RTA ID ',
-        { rta_1086: '1086,', rta_36: '36,' },
+        { rta_36: '36,', rta_1086: '1086,' },
         ' columns Current signatories, Type and Entry into Force',
       ),
       note: {
-        rta_1086: 'African Continental Free Trade Area (AfCFTA): free trade in goods.',
         rta_36: 'Economic Community of West African States (ECOWAS): a customs union.',
+        rta_1086: 'African Continental Free Trade Area (AfCFTA): free trade in goods.',
       },
     }),
   },
@@ -384,7 +384,10 @@ export const sierraLeone = countryModel({
   links: {
     sellsTo: table.links.sellsTo.SLE,
     ownsCompaniesIn: joined(
-      by.links.ownsCompaniesIn.imfDip.of(
+      by.links.ownsCompaniesIn.imfDip.of({ other: 19_770_000 }, 2025, {
+        at: 'IMF DIP, reported by partners, INWD_D_NETLA_FALL_ALL, counterpart SLE, sum of 68 small pairs',
+      }),
+      by.links.ownsCompaniesIn.imfDipMeasured.of(
         { GRC: 12_210_000, MUS: 62_000_000, NGA: 17_910_000 },
         2025,
         {
@@ -395,12 +398,9 @@ export const sierraLeone = countryModel({
           }),
         },
       ),
-      by.links.ownsCompaniesIn.imfDip.of({ MLI: -21640000 }, 2024, {
+      by.links.ownsCompaniesIn.imfDipMeasured.of({ MLI: -21640000 }, 2024, {
         at: 'IMF DIP, MLI, reported, INWD_D_NETLA_FALL_ALL, counterpart SLE, 2024',
         note: 'SLE does not report, so this is what MLI reports. Below zero: the companies there lent more to their owners than the stake is worth.',
-      }),
-      by.links.ownsCompaniesIn.imfDipCompaniesOther.of({ other: 19_770_000 }, 2025, {
-        at: 'IMF DIP, reported by partners, INWD_D_NETLA_FALL_ALL, counterpart SLE, sum of 68 small pairs',
       }),
     ),
   },
@@ -521,7 +521,7 @@ export const sierraLeone = countryModel({
   farms: {
     capitalPerWorker: estimatedBy(method.farmCapital),
     workers: by.farms.workers.of(
-      { employees: 0.008827, employers: 0.03782, alone: 0.5596, helping: 0.3938 },
+      { alone: 0.5596, employees: 0.008827, employers: 0.03782, helping: 0.3938 },
       2018,
       { at: 'EMP_TEMP_SEX_STE_ECO_NB, BX:15953, ECO_AGGREGATE_AGR, 2018' },
     ),
@@ -623,8 +623,8 @@ export const sierraLeone = countryModel({
     livesAs: by.households.livesAs.of(
       {
         alone: 0.01548,
-        couple: 0.01378,
         couple_children: 0.2201,
+        couple: 0.01378,
         parent_alone: 0.02336,
         wider: 0.7273,
       },
@@ -634,8 +634,8 @@ export const sierraLeone = countryModel({
           'GED_TWAP_HHT_NB, BX:15953, ',
           {
             alone: 'HHT_AGGREGATE_O,',
-            couple: 'HHT_AGGREGATE_C,',
             couple_children: 'HHT_AGGREGATE_K,',
+            couple: 'HHT_AGGREGATE_C,',
             parent_alone: 'HHT_AGGREGATE_L,',
             wider: 'HHT_AGGREGATE_E,',
           },
@@ -645,19 +645,19 @@ export const sierraLeone = countryModel({
     ),
     atWorkByHousehold: by.households.atWorkByHousehold.of(
       {
-        women: {
-          alone: 0.7025,
-          couple: 0.5898,
-          couple_children: 0.8083,
-          parent_alone: 0.8781,
-          wider: 0.776,
-        },
         men: {
           alone: 0.9081,
-          couple: 0.8603,
           couple_children: 0.9415,
+          couple: 0.8603,
           parent_alone: 0.9301,
           wider: 0.8038,
+        },
+        women: {
+          alone: 0.7025,
+          couple_children: 0.8083,
+          couple: 0.5898,
+          parent_alone: 0.8781,
+          wider: 0.776,
         },
       },
       2018,
@@ -665,16 +665,16 @@ export const sierraLeone = countryModel({
         at: words(
           'GED_PEPR_SEX_HHT_CHL_RT, BX:15953, ',
           {
-            'women.alone': 'SEX_F, HHT_AGGREGATE_O,',
             'men.alone': 'SEX_M, HHT_AGGREGATE_O,',
-            'women.couple': 'SEX_F, HHT_AGGREGATE_C,',
-            'men.couple': 'SEX_M, HHT_AGGREGATE_C,',
-            'women.couple_children': 'SEX_F, HHT_AGGREGATE_K,',
             'men.couple_children': 'SEX_M, HHT_AGGREGATE_K,',
-            'women.parent_alone': 'SEX_F, HHT_AGGREGATE_L,',
+            'men.couple': 'SEX_M, HHT_AGGREGATE_C,',
             'men.parent_alone': 'SEX_M, HHT_AGGREGATE_L,',
-            'women.wider': 'SEX_F, HHT_AGGREGATE_E,',
             'men.wider': 'SEX_M, HHT_AGGREGATE_E,',
+            'women.alone': 'SEX_F, HHT_AGGREGATE_O,',
+            'women.couple_children': 'SEX_F, HHT_AGGREGATE_K,',
+            'women.couple': 'SEX_F, HHT_AGGREGATE_C,',
+            'women.parent_alone': 'SEX_F, HHT_AGGREGATE_L,',
+            'women.wider': 'SEX_F, HHT_AGGREGATE_E,',
           },
           ' 2018',
         ),

@@ -36,30 +36,17 @@ const columns = [
 const listFigaro = measures(
   'share',
   from.figaro,
-  'FIGARO naio_10_fcp_ii4, {year}, US: final consumption of the state and of non-profits serving households (P3_S13 + P3_S15) of US products in US over the output of the industries',
+  'FIGARO naio_10_fcp_ii4, {year}, AL: final consumption of the state and of non-profits serving households (P3_S13 + P3_S15) of AL products in AL over the output of the industries',
   { error: noneKnown, note: note.sectorStateShare2, method: method.sectorFinalUseFigaro },
 );
 const listFigaroSectorFinalUseFigaro = models(
   'share',
   from.figaro,
-  'FIGARO naio_10_fcp_ii4, {year}, US: final consumption of the state and of non-profits serving households (P3_S13 + P3_S15) of US products in US over the output of the industries',
+  'FIGARO naio_10_fcp_ii4, {year}, AL: final consumption of the state and of non-profits serving households (P3_S13 + P3_S15) of AL products in AL over the output of the industries',
   { error: noneKnown, note: note.sectorStateShare, method: method.sectorFinalUseFigaro },
 );
 
 export const soldToTheState = {
-  USA: joined(
-    listFigaro.of(
-      row(columns)([
-        0, 0, 0, 0, 0, 0, 0, 0.007282, 0, 0, 0.0003595, 0.0001207, 0, 0.003786, 0, 0, 0, 0.00009794,
-        0.6959, 0.601, 0.1966, 0.0008704, 0.003064, 0.00004303,
-      ]),
-      2024,
-    ),
-    listFigaroSectorFinalUseFigaro.of(
-      { hotels: 0, food_service: 0, legal_account: 0, prof_other: 0 },
-      2024,
-    ),
-  ),
   ALB: joined(
     listFigaro.of(
       row(columns)([
@@ -68,16 +55,10 @@ export const soldToTheState = {
         0.8631, 0.4859, 0.4348, 0.5989, 0.1838, 0.2049,
       ]),
       2024,
-      {
-        at: 'FIGARO naio_10_fcp_ii4, 2024, AL: final consumption of the state and of non-profits serving households (P3_S13 + P3_S15) of AL products in AL over the output of the industries',
-      },
     ),
     listFigaroSectorFinalUseFigaro.of(
       { hotels: 0.009898, food_service: 0.009898, legal_account: 0.001868, prof_other: 0.02566 },
       2024,
-      {
-        at: 'FIGARO naio_10_fcp_ii4, 2024, AL: final consumption of the state and of non-profits serving households (P3_S13 + P3_S15) of AL products in AL over the output of the industries',
-      },
     ),
   ),
   ARG: joined(
@@ -1006,6 +987,25 @@ export const soldToTheState = {
       2024,
       {
         at: 'FIGARO naio_10_fcp_ii4, 2024, TR: final consumption of the state and of non-profits serving households (P3_S13 + P3_S15) of TR products in TR over the output of the industries',
+      },
+    ),
+  ),
+  USA: joined(
+    listFigaro.of(
+      row(columns)([
+        0, 0, 0, 0, 0, 0, 0, 0.007282, 0, 0, 0.0003595, 0.0001207, 0, 0.003786, 0, 0, 0, 0.00009794,
+        0.6959, 0.601, 0.1966, 0.0008704, 0.003064, 0.00004303,
+      ]),
+      2024,
+      {
+        at: 'FIGARO naio_10_fcp_ii4, 2024, US: final consumption of the state and of non-profits serving households (P3_S13 + P3_S15) of US products in US over the output of the industries',
+      },
+    ),
+    listFigaroSectorFinalUseFigaro.of(
+      { hotels: 0, food_service: 0, legal_account: 0, prof_other: 0 },
+      2024,
+      {
+        at: 'FIGARO naio_10_fcp_ii4, 2024, US: final consumption of the state and of non-profits serving households (P3_S13 + P3_S15) of US products in US over the output of the industries',
       },
     ),
   ),

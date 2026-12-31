@@ -1,6 +1,6 @@
 // Savings months built from the Global Findex shares (data/facts/society.csv, savings_months): reread the four shares through Data360 and recompute the months.
 // Usage: node tests/evidence/findex_reread.mjs   Writes data/checks/society_review_savings.csv
-import { readCsv, writeCsv, getJson, pool } from './lib.mjs';
+import { readCsv, save, writeCsv, getJson, pool } from './lib.mjs';
 const today = new Date().toISOString().slice(0, 10);
 const rows = [];
 const tally = {};
@@ -106,3 +106,4 @@ console.warn(
     .map(r => [r.iso3, r.second_value, r.difference_pct, r.note.slice(0, 90)].join(' | '))
     .join('\n'),
 );
+await save();

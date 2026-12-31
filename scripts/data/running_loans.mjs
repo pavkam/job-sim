@@ -2,8 +2,8 @@
 // gets a new rate in a year. For the euro area, from what its banks report to the ECB. See docs/research/running_loans.md.
 // Run: node scripts/data/running_loans.mjs. Writes data/{facts,checks,sources,methods}/economy_running_loans.csv.
 import { mkdirSync } from 'node:fs';
-import { readTable, writeTable } from './lib/csv.mjs';
 import { curl } from './lib/download.mjs';
+import { readTable, save, writeTable } from './lib/tables.mjs';
 
 const RAW = 'data/raw/running_loans';
 const OUT = 'economy_running_loans.csv';
@@ -136,3 +136,4 @@ writeTable('data/methods/' + OUT, ['method_id', 'title', 'explanation', 'formula
 for (const iso3 of Object.values(EURO)) {
   console.log(iso3, facts.filter((x) => x.iso3 === iso3).map((x) => x.indicator.replace('_loans_', ' ') + ' ' + x.value).join(' | '));
 }
+await save();

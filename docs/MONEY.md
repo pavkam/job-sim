@@ -94,7 +94,7 @@ One mechanism, six variants, set per country in `CountryDefinition.money`, which
 2. **"Central bank rate"** with the floor drawn, and in the country panel "Money: own central bank aiming at 2%" / "euro: one rate for 20 countries" / "tied to the US dollar" / "uses the US dollar".
 3. **"What if the central bank did nothing?"** holds the rate still. In the US the gap is the bank's cushion; in Greece almost nothing changes, which teaches what the euro means.
 
-## 7. Effects for `data/effects`
+## 7. Effects for `model/effects`
 
 ```csv
 effect_id,cause,outcome,form,default,low,high,unit,lag_months,applies_to,source_ids,locator,confidence,note

@@ -42,12 +42,12 @@ export const singapore = countryModel({
     suicides: by.population.suicides.of(8.1, 2021),
     beliefs: by.population.beliefs.of(
       {
+        other: 0.094,
+        buddhist: 0.311,
         christian: 0.189,
+        hindu: 0.05,
         muslim: 0.156,
         unaffiliated: 0.2,
-        buddhist: 0.311,
-        hindu: 0.05,
-        other: 0.094,
       },
       2020,
       {
@@ -57,15 +57,15 @@ export const singapore = countryModel({
     ),
     cameFrom: by.population.cameFrom.of(
       {
-        MYS: 0.5466,
-        CHN: 0.1878,
-        IND: 0.1327,
-        IDN: 0.0635,
-        USA: 0.0094,
         AUS: 0.0061,
-        HKG: 0.0013,
-        NZL: 0.0012,
         CAN: 0.0011,
+        CHN: 0.1878,
+        HKG: 0.0013,
+        IDN: 0.0635,
+        IND: 0.1327,
+        MYS: 0.5466,
+        NZL: 0.0012,
+        USA: 0.0094,
       },
       2024,
     ),
@@ -177,7 +177,7 @@ export const singapore = countryModel({
       by.jobs.workers.of({ doctors: 0.004693 }, 2022),
       estimatedBy(method.occupationSplitOwn, method.detailPublishedNurses, method.detailSplitUs),
     ),
-    pay: estimatedBy(method.healthPayRelation, method.payByOccupationUsSpread),
+    pay: estimatedBy(method.payByOccupationUsSpread, method.healthPayRelation),
     byIsco: by.jobs.byIsco.of(
       {
         '1': 609_333,
@@ -362,24 +362,24 @@ export const singapore = countryModel({
   taxation: normalTaxation.adjusted({
     brings: by.taxation.brings.oecdTaxes.of(
       {
-        income: 0.0252112,
-        social: 0,
-        profit: 0.04176,
-        consumption: 0.0385255,
-        property: 0.0174859,
-        trade: 0,
         other: 0.0144299,
+        consumption: 0.0385255,
+        income: 0.0252112,
+        profit: 0.04176,
+        property: 0.0174859,
+        social: 0,
+        trade: 0,
       },
       2025,
       {
         at: words(
           'OECD Global Revenue Statistics (DF_RSGLOBAL), sector S1311, 2024, 13.42% of GDP; this kind is ',
           {
+            other: '10.5%',
+            consumption: '28.0%',
             income: '18.3%',
             profit: '30.4%',
-            consumption: '28.0%',
             property: '12.7%',
-            other: '10.5%',
             rest: '0.0%',
           },
           ' of the taxes, applied to tax_revenue',
@@ -431,22 +431,22 @@ export const singapore = countryModel({
     exportsBilledIn: estimatedBy(method.billedFill),
     importsBilledIn: estimatedBy(method.billedFill),
     soldAtWorldPrice: by.abroad.soldAtWorldPrice.of(
-      { fuel: 0.0566, metals: 0.0042, food: 0.0136 },
+      { food: 0.0136, fuel: 0.0566, metals: 0.0042 },
       2025,
     ),
     boughtAtWorldPrice: by.abroad.boughtAtWorldPrice.of(
-      { fuel: 0.1069, metals: 0.0074, food: 0.0217 },
+      { food: 0.0217, fuel: 0.1069, metals: 0.0074 },
       2025,
     ),
     countryOwnsAbroad: by.abroad.countryOwnsAbroad.imfIipKinds.of(
       {
         all: 11.39,
-        direct: 3.425,
-        shares: 2.389,
         bonds: 1.533,
+        derivatives: 0.3401,
+        direct: 3.425,
         loans: 3.022,
         reserves: 0.6788,
-        derivatives: 0.3401,
+        shares: 2.389,
       },
       2025,
       {
@@ -459,11 +459,11 @@ export const singapore = countryModel({
     countryOwesAbroad: by.abroad.countryOwesAbroad.of(
       {
         all: 9.596,
-        direct: 5.248,
-        shares: 0.7226,
         bonds: 0.4773,
-        loans: 2.755,
         derivatives: 0.3933,
+        direct: 5.248,
+        loans: 2.755,
+        shares: 0.7226,
       },
       2025,
       {
@@ -540,7 +540,7 @@ export const singapore = countryModel({
     valueAdded: withRest(table.industries.valueAdded.SGP, estimatedBy(method.tivaSplit)),
     paysEmployees: withRest(
       table.industries.paysEmployees.SGP,
-      estimatedBy(method.kindPayGroup, method.fillMedian),
+      estimatedBy(method.fillMedian, method.kindPayGroup),
     ),
     workForThemselves: withRest(
       table.industries.workForThemselves.SGP,

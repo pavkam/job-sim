@@ -24,7 +24,7 @@ export const monaco = placeOnMap({
       note: 'At the age of 60.9, if people of each age go on dying as often as now',
     }),
     deathsOfWorkingAge: estimatedBy(method.workingAgeDeathsFromAdultMortality),
-    beliefs: by.population.beliefs.of({ christian: 0.9, other: 0.1 }, 2026, {
+    beliefs: by.population.beliefs.of({ other: 0.1, christian: 0.9 }, 2026, {
       at: 'The World Factbook, edition of January 2026, europe/mn, People and Society: Religions',
       note: 'The Factbook lists: Roman Catholic 90% (official), other 10%. We add up the groups it names into seven. The Factbook gives no year for these shares; 2026 is the year of its last edition.',
     }),

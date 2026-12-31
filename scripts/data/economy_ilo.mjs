@@ -1,8 +1,9 @@
 // Labour income share and unemployment-benefit coverage from ILOSTAT.
 // Run: node scripts/data/economy_ilo.mjs. Reads the live ILOSTAT bulk files, writes data/facts/economy_ilo.csv and data/checks/economy_ilo.csv.
-import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
+import { mkdirSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
 import { curl } from './lib/download.mjs';
+import { readFileSync, save, writeFileSync } from './lib/tables.mjs';
 
 const UA = 'Mozilla/5.0 (compatible; open-data-research/1.0)';
 const today = new Date().toISOString().slice(0, 10);
@@ -334,3 +335,4 @@ for (const [iso, v0] of [...stockOf].sort()) {
 writeFileSync('data/facts/economy_ilo.csv', 'iso3,indicator,category,value,unit,year,source_id,locator,quality,method_id,note\n' + facts.join('\n') + '\n');
 writeFileSync('data/checks/economy_ilo.csv', CH + '\n' + checks.join('\n') + '\n');
 console.log('labour_share', best.size, 'benefit_coverage', best2.size, 'benefit_right_after_job_loss', rightCount, 'cap', CAP.toFixed(3));
+await save();

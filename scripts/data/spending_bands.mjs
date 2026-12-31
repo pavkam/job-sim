@@ -7,9 +7,10 @@
 // Writes data/facts/countries_spending_bands.csv, data/methods/countries_spending_bands.csv, data/sources/countries_spending_bands.csv.
 // Needs unzip for the BLS workbook. Downloads are data: they are parsed, never executed.
 import { execFileSync } from 'node:child_process';
-import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
-import { quote, readTable } from './lib/csv.mjs';
+import { mkdirSync, rmSync } from 'node:fs';
+import { quote } from './lib/csv.mjs';
 import { curl } from './lib/download.mjs';
+import { existsSync, readFileSync, readTable, save, writeFileSync } from './lib/tables.mjs';
 
 const RAW = 'data/raw/spending';
 const READ = '2026-12-29';
@@ -340,3 +341,4 @@ const sources = [
   ['bls_ce_2023', 'Consumer Expenditure Surveys 2023, Table 1110: deciles of income before taxes, annual expenditure means', 'U.S. Bureau of Labor Statistics', CE_URL, READ, 'Public domain (U.S. federal government work); read from the Internet Archive copy because bls.gov refuses scripts'],
 ];
 writeFileSync('data/sources/countries_spending_bands.csv', ['source_id,title,publisher,url,accessed,licence', ...sources.map(r => r.map(quote).join(','))].join('\n') + '\n');
+await save();

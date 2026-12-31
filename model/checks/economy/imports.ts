@@ -3,55 +3,6 @@ import * as from from '../../sources';
 
 export const imports: readonly Check[] = [
   check(
-    'recalculated',
-    'agrees',
-    'developer-2',
-    '2026-12-29',
-    'Worked out again from the words of the method by someone who did not enter it',
-  ).with(['value', 'off'], {
-    AND: [0.523616, 0],
-    BDI: [0.397777, 0],
-    BRB: [0.434753, 0],
-    DMA: [0.313395, 0],
-    GRD: [0.313395, 0],
-    JAM: [0.313395, 0],
-    KNA: [0.434753, 0],
-    LBR: [0.288649, 0],
-    LCA: [0.313395, 0],
-    LIE: [0.523616, 0],
-    MCO: [0.523616, 0],
-    MMR: [0.497617, 0],
-    SXM: [0.426081, 0],
-    TCA: [0.434753, 0],
-    TTO: [0.429478, 0],
-    TUV: [0.530639, 0],
-    VCT: [0.313395, 0],
-  }),
-  check(
-    'source_reread',
-    'agrees',
-    'reviewer-2',
-    '2026-12-29',
-    "Read again in the table of Taiwan's statistics office, each item by its name; the GDP is within 0.04% of the IMF's. Difference in percent.",
-    from.dgbasNa,
-  ).with(['value', 'off'], { TWN: [0.500129, 0] }),
-  check('range', 'agrees', 'researcher-2', '2026-12-29', 'Plausible range 0 to 4.5').own().of({
-    'AFG ALB ARG ARM ASM AUS AUT AZE BEL BEN BFA BGD BGR BHR BHS BIH BLR BLZ BMU BOL BRA BRN BTN BWA CAF CAN CHE CHL CHN CIV CMR COD COG COL COM CRI CUB CUW CYP CZE DEU DJI DNK DOM DZA ECU EGY ESP EST ETH FIN FJI FRA FRO GAB GBR GEO GHA GIN GMB GNB GNQ GRC GRL GTM GUM HKG HND HRV HTI HUN IDN IND IRL IRN IRQ ISL ISR ITA JPN KAZ KEN KGZ KHM KIR KOR KWT LAO LBN LBY LKA LSO LTU LUX LVA MAC MAR MDA MDG MDV MEX MHL MKD MLI MLT MNE MNG MNP MRT MUS MWI MYS NAM NER NIC NLD NOR NPL NZL OMN PAK PAN PER PHL PLW POL PRI PRT PRY PSE PYF ROU RUS RWA SAU SDN SEN SGP SLB SLE SLV SMR SOM SRB STP SVK SVN SWE SWZ SYC SYR TCD TGO THA TJK TLS TON TUN TUR TZA UGA UKR USA UZB VIR VNM VUT WSM YEM ZAF ZMB ZWE':
-      'whole',
-  }),
-  check(
-    'second_source',
-    'no_second_source',
-    'researcher-2',
-    '2026-12-29',
-    'Only the World Bank series was read; no second publisher series was compared',
-  )
-    .own()
-    .of({
-      'AFG ALB ARG ARM ASM AUS AUT AZE BEL BEN BFA BGD BGR BHR BHS BIH BLR BLZ BOL BRA BRN BTN BWA CAF CAN CHE CHL CHN CIV CMR COD COG COL COM CRI CUB CUW CYP CZE DEU DJI DNK DOM DZA ECU EGY ESP EST ETH FIN FJI FRA FRO GAB GBR GEO GHA GIN GNB GNQ GRC GRL GTM GUM HKG HND HRV HTI HUN IDN IND IRL IRN IRQ ISL ISR ITA JPN KAZ KEN KGZ KHM KIR KOR KWT LAO LBN LKA LSO LTU LUX LVA MAC MAR MDA MDG MDV MEX MKD MLI MLT MNE MNG MNP MRT MUS MWI MYS NAM NER NIC NLD NOR NPL NZL OMN PAK PAN PER PHL PLW POL PRT PRY PSE PYF ROU RUS RWA SAU SDN SEN SGP SLB SLE SLV SMR SOM SRB STP SVK SVN SWE SWZ SYC SYR TCD TGO THA TJK TLS TON TUN TUR TZA UGA UKR USA UZB VIR VNM VUT WSM YEM ZAF ZMB ZWE':
-        'whole',
-    }),
-  check(
     'second_source',
     'agrees',
     'researcher-3',
@@ -71,34 +22,22 @@ export const imports: readonly Check[] = [
     WLD: [0.286166, 2.41, 2025],
     XKX: [0.766416, 5.95, 2025],
   }),
-  check(
-    'second_source',
-    'differs_explained',
-    'researcher-3',
-    '2026-12-29',
-    'World Bank NE.IMP.GNFS.ZS, {a}: a different year. More than 3 points and 10% apart',
-    from.worldBank,
-  ).with(['value', 'off', 'a'], {
-    AGO: [0.117556, -39.27, 2025],
-    ARE: [1.02059, 10, 2025],
-    ERI: [0.29239, -12.03, 2011],
-    GUY: [1.09728, 108.56, 2005],
-    JOR: [0.917593, 64.91, 2007],
-    MOZ: [0.522939, 13.42, 2025],
-    NCL: [0.288425, -25.85, 2025],
-    NGA: [0.16925, -26.09, 1960],
-    PNG: [0.589189, 60.44, 2004],
-    SUR: [0.384141, -33.48, 2010],
-    TKM: [0.136714, -69.01, 2025],
-    VEN: [0.101084, -68.52, 2025],
+  check('range', 'agrees', 'researcher-2', '2026-12-29', 'Plausible range 0 to 4.5').own().of({
+    'AFG ALB ARG ARM ASM AUS AUT AZE BEL BEN BFA BGD BGR BHR BHS BIH BLR BLZ BMU BOL BRA BRN BTN BWA CAF CAN CHE CHL CHN CIV CMR COD COG COL COM CRI CUB CUW CYP CZE DEU DJI DNK DOM DZA ECU EGY ESP EST ETH FIN FJI FRA FRO GAB GBR GEO GHA GIN GMB GNB GNQ GRC GRL GTM GUM HKG HND HRV HTI HUN IDN IND IRL IRN IRQ ISL ISR ITA JPN KAZ KEN KGZ KHM KIR KOR KWT LAO LBN LBY LKA LSO LTU LUX LVA MAC MAR MDA MDG MDV MEX MHL MKD MLI MLT MNE MNG MNP MRT MUS MWI MYS NAM NER NIC NLD NOR NPL NZL OMN PAK PAN PER PHL PLW POL PRI PRT PRY PSE PYF ROU RUS RWA SAU SDN SEN SGP SLB SLE SLV SMR SOM SRB STP SVK SVN SWE SWZ SYC SYR TCD TGO THA TJK TLS TON TUN TUR TZA UGA UKR USA UZB VIR VNM VUT WSM YEM ZAF ZMB ZWE':
+      'whole',
   }),
   check(
     'second_source',
     'no_second_source',
-    'researcher-3',
+    'researcher-2',
     '2026-12-29',
-    'The World Bank has no value for this part',
-  ).of({ 'AND BDI BRB DMA GRD JAM KNA LBR LCA LIE MCO MMR SXM TCA TTO TUV VCT': 'whole' }),
+    'Only the World Bank series was read; no second publisher series was compared',
+  )
+    .own()
+    .of({
+      'AFG ALB ARG ARM ASM AUS AUT AZE BEL BEN BFA BGD BGR BHR BHS BIH BLR BLZ BOL BRA BRN BTN BWA CAF CAN CHE CHL CHN CIV CMR COD COG COL COM CRI CUB CUW CYP CZE DEU DJI DNK DOM DZA ECU EGY ESP EST ETH FIN FJI FRA FRO GAB GBR GEO GHA GIN GNB GNQ GRC GRL GTM GUM HKG HND HRV HTI HUN IDN IND IRL IRN IRQ ISL ISR ITA JPN KAZ KEN KGZ KHM KIR KOR KWT LAO LBN LKA LSO LTU LUX LVA MAC MAR MDA MDG MDV MEX MKD MLI MLT MNE MNG MNP MRT MUS MWI MYS NAM NER NIC NLD NOR NPL NZL OMN PAK PAN PER PHL PLW POL PRT PRY PSE PYF ROU RUS RWA SAU SDN SEN SGP SLB SLE SLV SMR SOM SRB STP SVK SVN SWE SWZ SYC SYR TCD TGO THA TJK TLS TON TUN TUR TZA UGA UKR USA UZB VIR VNM VUT WSM YEM ZAF ZMB ZWE':
+        'whole',
+    }),
   check(
     'source_reread',
     'agrees',
@@ -280,20 +219,6 @@ export const imports: readonly Check[] = [
     'differs_explained',
     'reviewer-1',
     '2026-12-29',
-    'Our figure was replaced by un_sna_main_aggregates ({a}); the World Bank figure read again is {b}. Reason, tested: the replacement was made because the UN parts add up to GDP and the World Bank series does not (see the fact note and economy_review_sna.csv).',
-    from.worldBank,
-  ).with(['value', 'off', 'a', 'b'], {
-    BMU: [23.740977, 9.8, 0.2606, 0.2374],
-    GMB: [29.097124, 16.6, 0.3392, '0.2910'],
-    LBY: [86.251428, -66.2, 0.2917, 0.8625],
-    MHL: [82.454085, -13.8, 0.7108, 0.8245],
-    PRI: [43.57491, 34.8, 0.5872, 0.4357],
-  }),
-  check(
-    'second_source',
-    'differs_explained',
-    'reviewer-1',
-    '2026-12-29',
     'UN national accounts (current US dollars), same year {a}. Differs by {b} percentage points of GDP. For {c} the World Bank series gives {d}% and the UN {e}%. In {f} consumption + investment + exports - imports add up to {g}% of GDP in the World Bank series and {h}% in the UN series. Both series add up, so they are two consistent versions of the national accounts (different revisions or sources behind them). We keep the World Bank figure and show the UN figure beside it.',
     from.unSnaMainAggregates,
   ).with(['value', 'off', 'a', 'b', 'c', 'd', 'e', 'f', 'g', 'h'], {
@@ -303,6 +228,27 @@ export const imports: readonly Check[] = [
     TJK: [0.493041, 2.98, 2024, 1.4, 2024, 47.9, 49.3, 2024, 99.7, 102.1],
     VUT: [0.505111, 5.155, 2024, 2.5, 2024, '48.0', 50.5, 2024, '100.0', 97.9],
     YEM: [0.368742, -22.078, 2018, -10.4, 2018, 47.3, 36.9, 2018, '100.0', '100.0'],
+  }),
+  check(
+    'second_source',
+    'differs_explained',
+    'researcher-3',
+    '2026-12-29',
+    'World Bank NE.IMP.GNFS.ZS, {a}: a different year. More than 3 points and 10% apart',
+    from.worldBank,
+  ).with(['value', 'off', 'a'], {
+    AGO: [0.117556, -39.27, 2025],
+    ARE: [1.02059, 10, 2025],
+    ERI: [0.29239, -12.03, 2011],
+    GUY: [1.09728, 108.56, 2005],
+    JOR: [0.917593, 64.91, 2007],
+    MOZ: [0.522939, 13.42, 2025],
+    NCL: [0.288425, -25.85, 2025],
+    NGA: [0.16925, -26.09, 1960],
+    PNG: [0.589189, 60.44, 2004],
+    SUR: [0.384141, -33.48, 2010],
+    TKM: [0.136714, -69.01, 2025],
+    VEN: [0.101084, -68.52, 2025],
   }),
   check(
     'second_source',
@@ -393,6 +339,38 @@ export const imports: readonly Check[] = [
     THA: [0.666974, -0.966],
     TUN: [0.565546, 2.601],
   }),
+  check(
+    'recalculated',
+    'agrees',
+    'developer-2',
+    '2026-12-29',
+    'Worked out again from the words of the method by someone who did not enter it',
+  ).with(['value', 'off'], {
+    AND: [0.523616, 0],
+    BDI: [0.397777, 0],
+    BRB: [0.434753, 0],
+    DMA: [0.313395, 0],
+    GRD: [0.313395, 0],
+    JAM: [0.313395, 0],
+    KNA: [0.434753, 0],
+    LBR: [0.288649, 0],
+    LCA: [0.313395, 0],
+    LIE: [0.523616, 0],
+    MCO: [0.523616, 0],
+    MMR: [0.497617, 0],
+    SXM: [0.426081, 0],
+    TCA: [0.434753, 0],
+    TTO: [0.429478, 0],
+    TUV: [0.530639, 0],
+    VCT: [0.313395, 0],
+  }),
+  check(
+    'second_source',
+    'no_second_source',
+    'researcher-3',
+    '2026-12-29',
+    'The World Bank has no value for this part',
+  ).of({ 'AND BDI BRB DMA GRD JAM KNA LBR LCA LIE MCO MMR SXM TCA TTO TUV VCT': 'whole' }),
   check(
     'second_source',
     'differs_explained',
@@ -494,6 +472,20 @@ export const imports: readonly Check[] = [
     'differs_explained',
     'reviewer-1',
     '2026-12-29',
+    'Our figure was replaced by un_sna_main_aggregates ({a}); the World Bank figure read again is {b}. Reason, tested: the replacement was made because the UN parts add up to GDP and the World Bank series does not (see the fact note and economy_review_sna.csv).',
+    from.worldBank,
+  ).with(['value', 'off', 'a', 'b'], {
+    BMU: [23.740977, 9.8, 0.2606, 0.2374],
+    GMB: [29.097124, 16.6, 0.3392, '0.2910'],
+    LBY: [86.251428, -66.2, 0.2917, 0.8625],
+    MHL: [82.454085, -13.8, 0.7108, 0.8245],
+    PRI: [43.57491, 34.8, 0.5872, 0.4357],
+  }),
+  check(
+    'second_source',
+    'differs_explained',
+    'reviewer-1',
+    '2026-12-29',
     'UN national accounts (current US dollars) end one year earlier: 2024 against our 2025. Differs by {a} percentage points of GDP. For 2024 the World Bank series gives {b}% and the UN {c}%. In 2024 consumption + investment + exports - imports add up to {d}% of GDP in the World Bank series and {e}% in the UN series. The UN parts do not add up to its GDP, the World Bank parts do: we keep the World Bank figure.',
     from.unSnaMainAggregates,
   ).with(['value', 'off', 'a', 'b', 'c', 'd', 'e'], {
@@ -524,6 +516,14 @@ export const imports: readonly Check[] = [
     PLW: [0.75782, 3.303, 2.4, 73.7, 75.8, 106.4, 107.3],
     WSM: [0.472563, 9.871, 4.2, 48.9, 47.3, 103.4, 103.4],
   }),
+  check(
+    'source_reread',
+    'agrees',
+    'reviewer-2',
+    '2026-12-29',
+    "Read again in the table of Taiwan's statistics office, each item by its name; the GDP is within 0.04% of the IMF's. Difference in percent.",
+    from.dgbasNa,
+  ).with(['value', 'off'], { TWN: [0.500129, 0] }),
   check('range', 'agrees', 'developer-2', '2026-12-29', 'Between 0 and 100% of GDP').of({
     TWN: 'whole',
   }),

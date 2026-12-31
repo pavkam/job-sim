@@ -139,13 +139,34 @@ export const benefitMonths: readonly Check[] = [
     VEN: [9, 0],
     VNM: [9, 0],
     VUT: [9, 0],
+    WLD: [10.1251, 0],
     WSM: [9, 0],
     YEM: [9, 0],
     ZAF: [9, 0],
     ZMB: [9, 0],
     ZWE: [9, 0],
-    WLD: [10.1251, 0],
   }),
+  check(
+    'second_source',
+    'no_second_source',
+    'researcher-2',
+    '2026-12-30',
+    'A guess from other countries: there is nothing to compare it with',
+  )
+    .own()
+    .of({
+      'AFG AGO ALB ARE ARM AZE BDI BEN BFA BGD BHS BIH BLR BLZ BOL BRB BRN BTN BWA CIV CMR COD COG COM CRI CUB DJI DOM ECU ETH FJI GAB GEO GHA GIN GMB GNB GTM GUM GUY HKG HND HTI IND IRQ JAM JOR KAZ KEN KGZ KHM KWT LBN LBR LBY LCA LKA LSO MAC MAR MDA MDG MDV MEX MKD MLI MMR MNE MNG MOZ MRT MUS MWI MYS NAM NCL NER NGA NIC NPL PAK PAN PER PNG PRI PRY PSE PYF QAT RWA SAU SDN SEN SGP SLB SLE SLV SOM SRB STP SUR SWZ TCD TGO TJK TKM TLS TON TTO TWN TZA UGA URY VCT VEN VUT WSM YEM ZMB ZWE':
+        'whole',
+    }),
+  check(
+    'source_reread',
+    'no_second_source',
+    'researcher-2',
+    '2026-12-30',
+    'Read in the source itself',
+  )
+    .own()
+    .of({ 'ARG BHR BRA CHN COL CPV DZA EGY IDN IRN LAO OMN PHL RUS THA TUN UZB ZAF': 'whole' }),
   check(
     'source_reread',
     'agrees',
@@ -184,6 +205,22 @@ export const benefitMonths: readonly Check[] = [
     SVK: [6, 0],
     USA: [6, 0],
   }),
+  check('range', 'agrees', 'researcher-2', '2026-12-28', 'Between 0 and 60 months').own().of({
+    'AUS AUT BEL BGR CAN CHE CYP CZE DEU DNK ESP EST FIN FRA GBR GRC HRV HUN IRL ISL ISR ITA JPN KOR LTU LUX LVA MLT NLD NOR NZL POL PRT ROU SVK SVN SWE TUR USA':
+      'whole',
+  }),
+  check(
+    'second_source',
+    'no_second_source',
+    'researcher-2',
+    '2026-12-28',
+    'Only the OECD tax-benefit model was read',
+  )
+    .own()
+    .of({
+      'AUS AUT BEL BGR CAN CHE CYP CZE DEU DNK ESP EST FIN FRA GBR GRC HRV HUN IRL ISL ISR ITA JPN KOR LTU LUX LVA MLT NLD NOR NZL POL PRT ROU SVK SVN SWE TUR USA':
+        'whole',
+    }),
   check(
     'source_reread',
     'differs_explained',
@@ -204,25 +241,6 @@ export const benefitMonths: readonly Check[] = [
     TUR: [10, 0, 6],
   }),
   check(
-    'source_reread',
-    'no_second_source',
-    'researcher-2',
-    '2026-12-30',
-    'Read in the source itself',
-  )
-    .own()
-    .of({ 'BRA PHL IDN ARG IRN OMN BHR EGY THA RUS ZAF CHN DZA TUN CPV COL LAO UZB': 'whole' }),
-  check(
-    'second_source',
-    'agrees',
-    'researcher-2',
-    '2026-12-30',
-    '"equal to 60% of the average monthly wage", "Maximum duration: 12 months"',
-    from.benefitLawSecondVnm,
-  )
-    .own()
-    .with(['value', 'off'], { VNM: [12, 0] }),
-  check(
     'second_source',
     'agrees',
     'researcher-2',
@@ -232,16 +250,6 @@ export const benefitMonths: readonly Check[] = [
   )
     .own()
     .with(['value', 'off'], { CHL: [2, 0] }),
-  check(
-    'second_source',
-    'agrees',
-    'researcher-2',
-    '2026-12-30',
-    '"не може перевищувати 90 календарних днів"',
-    from.benefitLawSecondUkr,
-  )
-    .own()
-    .with(['value', 'off'], { UKR: [3, 0] }),
   check(
     'second_source',
     'differs_open',
@@ -256,6 +264,16 @@ export const benefitMonths: readonly Check[] = [
     'second_source',
     'agrees',
     'researcher-2',
+    '2026-12-30',
+    '"не може перевищувати 90 календарних днів"',
+    from.benefitLawSecondUkr,
+  )
+    .own()
+    .with(['value', 'off'], { UKR: [3, 0] }),
+  check(
+    'second_source',
+    'agrees',
+    'researcher-2',
     '2026-12-29',
     '26 weeks in most states; 13 states give fewer, down to 12 weeks in Kentucky, Florida and North Carolina (NELP brief, p. 3). Six months is right for most workers, too long for those states',
     from.nelpUi2025,
@@ -264,32 +282,14 @@ export const benefitMonths: readonly Check[] = [
     .with(['value', 'off'], { USA: [6, 0] }),
   check(
     'second_source',
-    'no_second_source',
+    'agrees',
     'researcher-2',
     '2026-12-30',
-    'A guess from other countries: there is nothing to compare it with',
+    '"equal to 60% of the average monthly wage", "Maximum duration: 12 months"',
+    from.benefitLawSecondVnm,
   )
     .own()
-    .of({
-      'AFG AGO ALB ARE ARM AZE BDI BEN BFA BGD BHS BIH BLR BLZ BOL BRB BRN BTN BWA CIV CMR COD COG COM CRI CUB DJI DOM ECU ETH FJI GAB GEO GHA GIN GMB GNB GTM GUM GUY HKG HND HTI IND IRQ JAM JOR KAZ KEN KGZ KHM KWT LBN LBR LBY LCA LKA LSO MAC MAR MDA MDG MDV MEX MKD MLI MMR MNE MNG MOZ MRT MUS MWI MYS NAM NCL NER NGA NIC NPL PAK PAN PER PNG PRI PRY PSE PYF QAT RWA SAU SDN SEN SGP SLB SLE SLV SOM SRB STP SUR SWZ TCD TGO TJK TKM TLS TON TTO TWN TZA UGA URY VCT VEN VUT WSM YEM ZMB ZWE':
-        'whole',
-    }),
-  check('range', 'agrees', 'researcher-2', '2026-12-28', 'Between 0 and 60 months').own().of({
-    'AUS AUT BEL BGR CAN CHE CYP CZE DEU DNK ESP EST FIN FRA GBR GRC HRV HUN IRL ISL ISR ITA JPN KOR LTU LUX LVA MLT NLD NOR NZL POL PRT ROU SVK SVN SWE TUR USA':
-      'whole',
-  }),
-  check(
-    'second_source',
-    'no_second_source',
-    'researcher-2',
-    '2026-12-28',
-    'Only the OECD tax-benefit model was read',
-  )
-    .own()
-    .of({
-      'AUS AUT BEL BGR CAN CHE CYP CZE DEU DNK ESP EST FIN FRA GBR GRC HRV HUN IRL ISL ISR ITA JPN KOR LTU LUX LVA MLT NLD NOR NZL POL PRT ROU SVK SVN SWE TUR USA':
-        'whole',
-    }),
+    .with(['value', 'off'], { VNM: [12, 0] }),
   check(
     'range',
     'no_second_source',

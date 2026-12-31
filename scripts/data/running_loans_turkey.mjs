@@ -1,7 +1,7 @@
 // Loans that people and companies in Turkey already have, how their rate moves and which are in foreign money. The figures are for Turkey
 // alone and never feed a figure for another country. See docs/research/running_loans.md. Run: node scripts/data/running_loans_turkey.mjs.
 // It downloads nothing. Writes data/{facts,checks,sources,methods}/economy_running_loans_turkey.csv.
-import { writeTable } from './lib/csv.mjs';
+import { save, writeTable } from './lib/tables.mjs';
 
 const OUT = 'economy_running_loans_turkey.csv';
 const today = new Date().toISOString().slice(0, 10);
@@ -61,3 +61,4 @@ writeTable('data/methods/' + OUT, ['method_id', 'title', 'explanation', 'formula
 for (const f of facts) {
   console.log(f.iso3, f.indicator, f.category, f.value, f.note);
 }
+await save();

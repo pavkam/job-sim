@@ -3,6 +3,16 @@ import * as from from '../../sources';
 
 export const bornAbroad: readonly Check[] = [
   check(
+    'range',
+    'no_second_source',
+    'researcher-2',
+    '2026-12-30',
+    'Estimated by method m_migrants_fill',
+  ).of({
+    'ABW AFG ASM ATG AZE BFA BHR BLR BMU BRB BTN BWA CAF CAN CHN CMR COG CUB CUW CYM DJI DMA DZA EGY ERI FRO FSM GAB GEO GNB GNQ GRL GUM HKG HTI IMN IND IRN JAM JOR JPN KAZ KEN KGZ KNA KWT LBN LBY LIE LKA LSO MAC MAR MCO MDA MDG MDV MMR MNP MOZ MRT MYS NCL NGA NIC NPL OMN PHL PRI PRK PYF QAT SAU SEN SGP SLB SLV SMR SSD STP SXM SYR TCA TJK TKM TUN TWN UZB VCT VEN VGB VIR VNM YEM':
+      'whole',
+  }),
+  check(
     'second_source',
     'differs_explained',
     'researcher-2',
@@ -34,8 +44,10 @@ export const bornAbroad: readonly Check[] = [
     NER: [0.017, 57.1, 2024],
     PAK: [0.017, 348.2, 2024],
     PNG: [0.003, -25.7, 2024],
+    ROU: [0.034, 77.9, 2024],
     SLE: [0.006, -46, 2024],
     SOM: [0.004, -48.6, 2024],
+    SVK: [0.059, 39.2, 2024],
     TLS: [0.006, -56.9, 2024],
     TON: [0.034, 53.4, 2024],
     TZA: [0.007, 215.9, 2024],
@@ -43,8 +55,6 @@ export const bornAbroad: readonly Check[] = [
     VUT: [0.01, 69, 2024],
     ZMB: [0.012, 84.6, 2024],
     ZWE: [0.026, 129.4, 2024],
-    ROU: [0.034, 77.9, 2024],
-    SVK: [0.059, 39.2, 2024],
   }),
   check(
     'second_source',
@@ -77,6 +87,7 @@ export const bornAbroad: readonly Check[] = [
     GRD: [0.063, 21.8, 2024],
     GTM: [0.005, -24.4, 2024],
     HND: [0.004, 18.5, 2024],
+    HRV: [0.136, -10.1, 2024],
     IRL: [0.231, -24.2, 2024],
     ISL: [0.251, 1.7, 2024],
     ISR: [0.223, 7.8, 2024],
@@ -87,6 +98,7 @@ export const bornAbroad: readonly Check[] = [
     NLD: [0.162, 4, 2024],
     NOR: [0.182, -15.6, 2024],
     NZL: [0.282, -12.4, 2024],
+    POL: [0.045, 21.4, 2024],
     PRY: [0.026, -12.1, 2024],
     PSE: [0.05, -4.4, 2024],
     RWA: [0.036, 15.8, 2024],
@@ -98,8 +110,6 @@ export const bornAbroad: readonly Check[] = [
     THA: [0.044, -4.8, 2024],
     USA: [0.152, -24.3, 2024],
     WSM: [0.018, 11.5, 2024],
-    HRV: [0.136, -10.1, 2024],
-    POL: [0.045, 21.4, 2024],
   }),
   check(
     'second_source',
@@ -113,9 +123,9 @@ export const bornAbroad: readonly Check[] = [
     BHS: [0.168, 34.5, 2024],
     CZE: [0.095, 41.3, 2024],
     DNK: [0.142, 26.1, 2024],
-    LVA: [0.118, 28.3, 2024],
     GRC: [0.142, 50.8, 2024],
     HUN: [0.071, 59.1, 2024],
+    LVA: [0.118, 28.3, 2024],
   }),
   check(
     'second_source',
@@ -126,6 +136,7 @@ export const bornAbroad: readonly Check[] = [
     from.wbMigrantStock,
   ).with(['value', 'off', 'year'], {
     BEN: [0.029, -84.2, 2024],
+    BGR: [0.044, 265.3, 2024],
     CYP: [0.149, -56.1, 2024],
     ECU: [0.041, 104.5, 2024],
     GUY: [0.065, 363, 2024],
@@ -149,39 +160,6 @@ export const bornAbroad: readonly Check[] = [
     UGA: [0.041, 845.5, 2024],
     UKR: [0.134, 1262.9, 2024],
     ZAF: [0.041, -53.9, 2024],
-    BGR: [0.044, 265.3, 2024],
-  }),
-  check(
-    'second_source',
-    'differs_explained',
-    'researcher-2',
-    '2026-12-30',
-    'UN migrant stock, share of the whole population (SM.POP.TOTL.ZS, 2024). More among workers than among all people: the UN counts children and old people too, and people from abroad are more often of working age.',
-    from.wbMigrantStock,
-  ).with(['value', 'off', 'year'], {
-    CHL: [0.078, -33.5, 2024],
-    CIV: [0.09, -35.8, 2024],
-    ITA: [0.11, -29.4, 2024],
-    PLW: [0.295, -38.4, 2024],
-    LTU: [0.061, -35.1, 2024],
-    PRT: [0.108, -36.7, 2024],
-  }),
-  check(
-    'second_source',
-    'no_second_source',
-    'researcher-2',
-    '2026-12-30',
-    'The UN has no migrant stock for this country',
-  ).of({ 'COK MSR NIU WLF': 'whole' }),
-  check(
-    'range',
-    'no_second_source',
-    'researcher-2',
-    '2026-12-30',
-    'Estimated by method m_migrants_fill',
-  ).of({
-    'ABW AFG ASM ATG AZE BFA BHR BLR BMU BRB BTN BWA CAF CAN CHN CMR COG CUB CUW CYM DJI DMA DZA EGY ERI FRO FSM GAB GEO GNB GNQ GRL GUM HKG HTI IMN IND IRN JAM JOR JPN KAZ KEN KGZ KNA KWT LBN LBY LIE LKA LSO MAC MAR MCO MDA MDG MDV MMR MNP MOZ MRT MYS NCL NGA NIC NPL OMN PHL PRI PRK PYF QAT SAU SEN SGP SLB SLV SMR SSD STP SXM SYR TCA TJK TKM TUN TWN UZB VCT VEN VGB VIR VNM YEM':
-      'whole',
   }),
   check(
     'second_source',
@@ -196,6 +174,28 @@ export const bornAbroad: readonly Check[] = [
     POL: [0.0258, -30.5, 2025, 940259],
     ROU: [0.0615, 222, 2025, 1171823],
   }),
+  check(
+    'second_source',
+    'differs_explained',
+    'researcher-2',
+    '2026-12-30',
+    'UN migrant stock, share of the whole population (SM.POP.TOTL.ZS, 2024). More among workers than among all people: the UN counts children and old people too, and people from abroad are more often of working age.',
+    from.wbMigrantStock,
+  ).with(['value', 'off', 'year'], {
+    CHL: [0.078, -33.5, 2024],
+    CIV: [0.09, -35.8, 2024],
+    ITA: [0.11, -29.4, 2024],
+    LTU: [0.061, -35.1, 2024],
+    PLW: [0.295, -38.4, 2024],
+    PRT: [0.108, -36.7, 2024],
+  }),
+  check(
+    'second_source',
+    'no_second_source',
+    'researcher-2',
+    '2026-12-30',
+    'The UN has no migrant stock for this country',
+  ).of({ 'COK MSR NIU WLF': 'whole' }),
   check(
     'second_source',
     'agrees',

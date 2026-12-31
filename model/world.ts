@@ -148,7 +148,7 @@ export const wholeWorld: World = {
     ),
     suicides: modelled(
       per100k(9.13),
-      from.wbWdiSuicide.at('World Bank WDI indicator SH.STA.SUIC.P5', 2021, note.suicideRate4),
+      from.wbWdiSuicide.at('World Bank WDI indicator SH.STA.SUIC.P5', 2021, note.suicideRate2),
     ),
   },
 
@@ -296,15 +296,6 @@ export const wholeWorld: World = {
         ),
         method.detailPublishedCount,
       ),
-      measured(
-        share({ primary_teach: 0.012615 }),
-        from.worldBank.at(
-          'SE.PRM.TCHR 2024 + SE.PRE.TCHR 2019 Teachers in primary and pre-primary education (number, World Bank WDI from UNESCO)',
-          2024,
-          'The newest count of each, from two different years: 33,918,816 primary teachers in 2024 and 11,578,915 pre-primary teachers in 2019, divided by all workers. The year of this record is the newer one. Teaching assistants and private-school teachers are counted differently between countries.',
-        ),
-        method.detailPublishedCount,
-      ),
       estimated(
         share({ nurses: 0.007328 }),
         method.detailPublishedNurses,
@@ -313,6 +304,15 @@ export const wholeWorld: World = {
           2022,
           note.employmentByOccupation13,
         ),
+      ),
+      measured(
+        share({ primary_teach: 0.012615 }),
+        from.worldBank.at(
+          'SE.PRM.TCHR 2024 + SE.PRE.TCHR 2019 Teachers in primary and pre-primary education (number, World Bank WDI from UNESCO)',
+          2024,
+          'The newest count of each, from two different years: 33,918,816 primary teachers in 2024 and 11,578,915 pre-primary teachers in 2019, divided by all workers. The year of this record is the newer one. Teaching assistants and private-school teachers are counted differently between countries.',
+        ),
+        method.detailPublishedCount,
       ),
     ),
   },
@@ -564,7 +564,7 @@ export const wholeWorld: World = {
       ),
     ),
     stateOwesTo: estimated(
-      share({ abroad: 0.2542, central_bank: 0.1413, banks: 0.1996, funds: 0.2547, others: 0.1501 }),
+      share({ abroad: 0.2542, banks: 0.1996, central_bank: 0.1413, funds: 0.2547, others: 0.1501 }),
       method.debtHoldersWorld,
       from.ourFill.at(
         'Mean of 184 countries, weighted by public_debt x gdp; they owe 100% of what all states owe',
@@ -590,7 +590,7 @@ export const wholeWorld: World = {
   taxation: {
     brings: estimated(
       ofGdp(
-        row(TAXES)([0.00702329, 0.0660223, 0.0662689, 0.0306201, 0.0709838, 0.0184182, 0.00345443]),
+        row(TAXES)([0.00702329, 0.0709838, 0.0660223, 0.0306201, 0.0184182, 0.0662689, 0.00345443]),
       ),
       method.worldWeighted,
       from.ourFill.at(
@@ -606,14 +606,6 @@ export const wholeWorld: World = {
   money: {
     reservesIn: joined(
       measured(
-        share({ USD: 0.56332, EUR: 0.206032, JPY: 0.0550308, GBP: 0.0466803, CNY: 0.0205988 }),
-        from.imfCofer.at(
-          'COFER G001 AFXRA CI_{cell} SHRO_PT 2026-Q3, divided by 100',
-          2026,
-          "Share of allocated reserves at the end of 2026-Q3; unallocated reserves are 0% since the IMF assigned all reserves to a currency in 2025Q3, and 10.89% of the total is the IMF's own imputation",
-        ),
-      ),
-      measured(
         share({ other: 0.108339 }),
         from.imfCofer.at(
           'COFER G001 AFXRA SHRO_PT 2026-Q3, sum of CI_AUD CI_CAD CI_CHF CI_OTHC, divided by 100',
@@ -621,6 +613,14 @@ export const wholeWorld: World = {
           "Share of allocated reserves at the end of 2026-Q3; unallocated reserves are 0% since the IMF assigned all reserves to a currency in 2025Q3, and 10.89% of the total is the IMF's own imputation",
         ),
         method.reserveOther,
+      ),
+      measured(
+        share({ CNY: 0.0205988, EUR: 0.206032, GBP: 0.0466803, JPY: 0.0550308, USD: 0.56332 }),
+        from.imfCofer.at(
+          'COFER G001 AFXRA CI_{cell} SHRO_PT 2026-Q3, divided by 100',
+          2026,
+          "Share of allocated reserves at the end of 2026-Q3; unallocated reserves are 0% since the IMF assigned all reserves to a currency in 2025Q3, and 10.89% of the total is the IMF's own imputation",
+        ),
       ),
     ),
   },
@@ -695,21 +695,21 @@ export const wholeWorld: World = {
       method.remittancesOutShare,
     ),
     exportsBilledIn: estimated(
-      share({ USD: 0.9128, EUR: 0.03433, own: 0.01557, other: 0.03731 }),
+      share({ other: 0.03731, EUR: 0.03433, own: 0.01557, USD: 0.9128 }),
       method.billedFill,
       from.invoicing2025.at('median of 75 countries: all countries', 2023, note.exportsBilledIn4),
     ),
     importsBilledIn: estimated(
-      share({ USD: 0.8161, EUR: 0.08794, own: 0.02448, other: 0.0715 }),
+      share({ other: 0.0715, EUR: 0.08794, own: 0.02448, USD: 0.8161 }),
       method.billedFill,
       from.invoicing2025.at('median of 73 countries: all countries', 2023, note.importsBilledIn4),
     ),
     soldAtWorldPrice: measured(
-      share({ fuel: 0.0851, metals: 0.031, food: 0.0683 }),
+      share({ food: 0.0683, fuel: 0.0851, metals: 0.031 }),
       from.wbWorldPriceGoods.at(
         words(
           'World Bank ',
-          { fuel: 'TX.VAL.FUEL.ZS.UN', metals: 'TX.VAL.MMTL.ZS.UN', food: 'TX.VAL.FOOD.ZS.UN' },
+          { food: 'TX.VAL.FOOD.ZS.UN', fuel: 'TX.VAL.FUEL.ZS.UN', metals: 'TX.VAL.MMTL.ZS.UN' },
           ' x TX.VAL.MRCH.CD.WT / BX.GSR.GNFS.CD, mean of 2023, 2024, 2025',
         ),
         2025,
@@ -717,11 +717,11 @@ export const wholeWorld: World = {
       method.worldPriceShare,
     ),
     boughtAtWorldPrice: measured(
-      share({ fuel: 0.1014, metals: 0.0374, food: 0.0708 }),
+      share({ food: 0.0708, fuel: 0.1014, metals: 0.0374 }),
       from.wbWorldPriceGoods.at(
         words(
           'World Bank ',
-          { fuel: 'TM.VAL.FUEL.ZS.UN', metals: 'TM.VAL.MMTL.ZS.UN', food: 'TM.VAL.FOOD.ZS.UN' },
+          { food: 'TM.VAL.FOOD.ZS.UN', fuel: 'TM.VAL.FUEL.ZS.UN', metals: 'TM.VAL.MMTL.ZS.UN' },
           ' x TM.VAL.MRCH.CD.WT / BM.GSR.GNFS.CD, mean of 2023, 2024, 2025',
         ),
         2025,
@@ -916,7 +916,7 @@ export const wholeWorld: World = {
         words(
           'mean of 180 countries weighted by employment ',
           {
-            'mfg_food mfg_light mfg_process mfg_metal mfg_elec_veh transport logistics wholesale retail hotels food_service':
+            'mfg_food mfg_light mfg_process mfg_metal mfg_elec_veh wholesale retail transport logistics hotels food_service':
               '(0',
             'construction info_comms real_estate admin_support': '(2',
             rest: '(1',
@@ -967,7 +967,7 @@ export const wholeWorld: World = {
       ),
     ),
     buildsFor: estimated(
-      share({ homes_new: 0.233, homes_renovation: 0.173, business: 0.417, state: 0.178 }),
+      share({ business: 0.417, homes_new: 0.233, homes_renovation: 0.173, state: 0.178 }),
       method.constructionShareFill,
       from.eurostatNamaA64P5.at(
         'Median of the 35 measured countries of all income levels, scaled so that the four add up to 1 (they added up to 0.928)',
@@ -1606,22 +1606,22 @@ export const wholeWorld: World = {
       from.eurostatHbs.at(
         'median of the 34 measured countries (Eurostat hbs_str_t223; the United States from BLS CE 2023 Table 1110, source bls_ce_2023)',
         2020,
-        note.spendingRatioByBand,
+        'No survey by income band read and no income level known: the median of all measured countries',
       ),
     ),
     incomeFrom: estimated(
       share(
         grid(INCOME_KINDS)({
-          d1: [0.34056, 0.066092, 0.16242, 0.43093],
-          d2: [0.34056, 0.066092, 0.16242, 0.43093],
-          d3: [0.46299, 0.073512, 0.1463, 0.3172],
-          d4: [0.46299, 0.073512, 0.1463, 0.3172],
-          d5: [0.57024, 0.079714, 0.12652, 0.22353],
-          d6: [0.57024, 0.079714, 0.12652, 0.22353],
-          d7: [0.64447, 0.081022, 0.12899, 0.14552],
-          d8: [0.64447, 0.081022, 0.12899, 0.14552],
-          d9: [0.59198, 0.12149, 0.19363, 0.092903],
-          d10: [0.59198, 0.12149, 0.19363, 0.092903],
+          d1: [0.43093, 0.16242, 0.066092, 0.34056],
+          d2: [0.43093, 0.16242, 0.066092, 0.34056],
+          d3: [0.3172, 0.1463, 0.073512, 0.46299],
+          d4: [0.3172, 0.1463, 0.073512, 0.46299],
+          d5: [0.22353, 0.12652, 0.079714, 0.57024],
+          d6: [0.22353, 0.12652, 0.079714, 0.57024],
+          d7: [0.14552, 0.12899, 0.081022, 0.64447],
+          d8: [0.14552, 0.12899, 0.081022, 0.64447],
+          d9: [0.092903, 0.19363, 0.12149, 0.59198],
+          d10: [0.092903, 0.19363, 0.12149, 0.59198],
         }),
       ),
       method.fillMedian,

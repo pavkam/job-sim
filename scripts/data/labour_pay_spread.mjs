@@ -6,9 +6,10 @@
 //   our occupations, each spread around its own average, together give the published Gini index of employees.
 // pay_share_by_band: the ILO's modelled tenths of labour income, as published. They hold the self-employed too.
 // Writes data/facts, checks, methods, sources/labour_pay_spread.csv. RESUME=1 uses the saved downloads, which are parsed, never executed.
-import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
-import { parseLine, readTable, toCsv } from './lib/csv.mjs';
+import { mkdirSync } from 'node:fs';
+import { parseLine, toCsv } from './lib/csv.mjs';
 import { curl } from './lib/download.mjs';
+import { existsSync, readFileSync, readTable, readdirSync, save, writeFileSync } from './lib/tables.mjs';
 
 const RAW = 'data/raw/pay';
 const READ = '2026-12-30';
@@ -265,3 +266,4 @@ for (const c of checks) {
   by[k] = (by[k] ?? 0) + 1;
 }
 console.log('smallest measured', SMALLEST.toFixed(3), 'filled', open.map((o) => o.iso3).join(' '), JSON.stringify(count), JSON.stringify(by, null, 1), 'refused surveys:', refused.filter((x) => !ratios.has(x.slice(0, 3))).join(', '));
+await save();

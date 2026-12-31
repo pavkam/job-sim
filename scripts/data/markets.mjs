@@ -2,9 +2,10 @@
 // Run: node scripts/data/markets.mjs   (RESUME=1 reuses the raw copy in data/raw/markets/)
 // Facts: data/facts/markets.csv; first checks: data/checks/markets.csv.
 // Source: World Bank WDI CM.MKT.LCAP.GD.ZS (World Federation of Exchanges), checked against the World Bank's own listing of the code.
-import { mkdirSync, writeFileSync, readFileSync, existsSync } from 'node:fs';
+import { mkdirSync } from 'node:fs';
 import { toCsv, parseLine } from './lib/csv.mjs';
 import { curl } from './lib/download.mjs';
+import { existsSync, readFileSync, save, writeFileSync } from './lib/tables.mjs';
 
 const UA = 'Mozilla/5.0 (compatible; open-data-research/1.0)';
 const RAW = 'data/raw/markets';
@@ -162,3 +163,4 @@ const CHECK_COLS = ['iso3', 'indicator', 'category', 'check', 'second_source_id'
 writeFileSync('data/facts/markets.csv', toCsv(FACT_COLS, facts));
 writeFileSync('data/checks/markets.csv', toCsv(CHECK_COLS, checks));
 console.log(facts.length + ' facts');
+await save();

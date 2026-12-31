@@ -3,8 +3,8 @@
 //   of the same income level (all measured countries if fewer than 4), scaled to add up to 1 (m_tax_progressivity).
 // - wealth_share_by_band: the median share of each tenth over the measured countries of the same region and income level (else income level, else all), scaled to 1 (m_fill_median).
 // Run after economy_income.mjs, economy_wealth.mjs and economy_fill.mjs. Writes data/facts/economy_band_fill.csv and data/checks/economy_band_fill.csv.
-import { readFileSync, writeFileSync } from 'node:fs';
 import { donors, median } from './lib/fill.mjs';
+import { readFileSync, save, writeFileSync } from './lib/tables.mjs';
 
 const today = new Date().toISOString().slice(0, 10);
 const q = (s) => (/[",\n]/.test(String(s)) ? '"' + String(s).replace(/"/g, '""') + '"' : String(s));
@@ -109,3 +109,4 @@ console.log('income source countries', nSrc);
 writeFileSync('data/facts/economy_band_fill.csv', 'iso3,indicator,category,value,unit,year,source_id,locator,quality,method_id,note\n' + facts.join('\n') + '\n');
 writeFileSync('data/checks/economy_band_fill.csv', 'iso3,indicator,category,check,second_source_id,second_value,difference_pct,result,checked_by,checked_on,note\n' + checks.join('\n') + '\n');
 console.log('tax countries', nTax, 'wealth countries', nWealth);
+await save();

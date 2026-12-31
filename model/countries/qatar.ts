@@ -34,13 +34,13 @@ export const qatar = countryModel({
     suicides: by.population.suicides.of(4.7, 2021),
     beliefs: by.population.beliefs.of(
       {
-        christian: 0.137,
-        muslim: 0.652,
-        unaffiliated: 0.005,
+        other: 0.0055,
         buddhist: 0.038,
+        christian: 0.137,
         hindu: 0.159,
         jewish: 0.0005,
-        other: 0.0055,
+        muslim: 0.652,
+        unaffiliated: 0.005,
       },
       2020,
       {
@@ -143,7 +143,7 @@ export const qatar = countryModel({
         method.detailSplitUs,
       ),
     ),
-    pay: estimatedBy(method.healthPayRelation, method.payByOccupationUsSpread),
+    pay: estimatedBy(method.payByOccupationUsSpread, method.healthPayRelation),
     byIsco: by.jobs.byIsco.of(
       {
         '1': 66_416,
@@ -254,13 +254,13 @@ export const qatar = countryModel({
   taxation: normalTaxation.adjusted({
     brings: by.taxation.brings.imfWorld.of(
       {
-        income: 0,
-        social: 5.0272e-9,
-        profit: 0.0347827,
-        consumption: 0,
-        property: 0,
-        trade: 0.00379945,
         other: 1.00544e-10,
+        consumption: 0,
+        income: 0,
+        profit: 0.0347827,
+        property: 0,
+        social: 5.0272e-9,
+        trade: 0.00379945,
       },
       2025,
       {
@@ -330,23 +330,23 @@ export const qatar = countryModel({
     exportsBilledIn: estimatedBy(method.billedFill),
     importsBilledIn: estimatedBy(method.billedFill),
     soldAtWorldPrice: by.abroad.soldAtWorldPrice.of(
-      { fuel: 0.6667, metals: 0.0189, food: 0.0006 },
+      { food: 0.0006, fuel: 0.6667, metals: 0.0189 },
       2024,
       {
         at: words(
           'World Bank ',
-          { fuel: 'TX.VAL.FUEL.ZS.UN', metals: 'TX.VAL.MMTL.ZS.UN', food: 'TX.VAL.FOOD.ZS.UN' },
+          { food: 'TX.VAL.FOOD.ZS.UN', fuel: 'TX.VAL.FUEL.ZS.UN', metals: 'TX.VAL.MMTL.ZS.UN' },
           ' x TX.VAL.MRCH.CD.WT / BX.GSR.GNFS.CD, mean of 2022, 2023, 2024',
         ),
       },
     ),
     boughtAtWorldPrice: by.abroad.boughtAtWorldPrice.of(
-      { fuel: 0.0166, metals: 0.023, food: 0.0534 },
+      { food: 0.0534, fuel: 0.0166, metals: 0.023 },
       2024,
       {
         at: words(
           'World Bank ',
-          { fuel: 'TM.VAL.FUEL.ZS.UN', metals: 'TM.VAL.MMTL.ZS.UN', food: 'TM.VAL.FOOD.ZS.UN' },
+          { food: 'TM.VAL.FOOD.ZS.UN', fuel: 'TM.VAL.FUEL.ZS.UN', metals: 'TM.VAL.MMTL.ZS.UN' },
           ' x TM.VAL.MRCH.CD.WT / BM.GSR.GNFS.CD, mean of 2022, 2023, 2024',
         ),
       },
@@ -535,7 +535,7 @@ export const qatar = countryModel({
     ),
     workers: estimatedBy(method.sectorSplitCluster),
     soldToHouseholds: estimatedBy(method.fillMedian),
-    soldAbroad: estimatedBy(method.miningExportShare, method.fillMedian),
+    soldAbroad: estimatedBy(method.fillMedian, method.miningExportShare),
     groups: estimatedBy(method.groupBySectorCluster),
     buildsFor: estimatedBy(method.constructionShareFill),
     capital: estimatedBy(method.capitalFill),

@@ -9,7 +9,7 @@ import type { ByCountry } from '../../kit/estimate';
 const listCpsDws2026 = guesses(
   'years',
   from.cpsDws2026,
-  'US shares by age at job loss (CPS DWS 2020-2026, PEMLR 5) weighted by employment by age, EMP_TEMP_SEX_AGE_NB_A, survey BA:453, {year}; pension age 66.7',
+  'US shares by age at job loss (CPS DWS 2020-2026, PEMLR 5) weighted by employment by age, EMP_TEMP_SEX_AGE_NB_A, survey BA:15715, {year}; pension age 64.4',
   { error: noneKnown, note: note.earlyExitRetireYears3, method: method.earlyExitYears },
 );
 const listOurFill = guesses('years', from.ourFill, 'Median of 66 countries: High income', {
@@ -32,12 +32,7 @@ const asiaAndThePacificHighIncome = listOurFill.of(2.565, 2025, {
 });
 
 export const retireEarlyYears = {
-  USA: listCpsDws2026.of(3.05, 2025, {
-    note: 'Mean years from leaving until the usual pension age of 66.7 (OECD); those 65 or older at the layoff count with none',
-  }),
-  AFG: listCpsDws2026.of(2.75, 2021, {
-    at: 'US shares by age at job loss (CPS DWS 2020-2026, PEMLR 5) weighted by employment by age, EMP_TEMP_SEX_AGE_NB_A, survey BA:15715, 2021; pension age 64.4',
-  }),
+  AFG: listCpsDws2026.of(2.75, 2021),
   AGO: listCpsDws2026.of(2.2, 2025, {
     at: 'US shares by age at job loss (CPS DWS 2020-2026, PEMLR 5) weighted by employment by age, EMP_TEMP_SEX_AGE_NB_A, survey BA:13951, 2025; pension age 64.4',
   }),
@@ -610,6 +605,10 @@ export const retireEarlyYears = {
   URY: listCpsDws2026.of(2.66, 2025, {
     at: 'US shares by age at job loss (CPS DWS 2020-2026, PEMLR 5) weighted by employment by age, EMP_TEMP_SEX_AGE_NB_A, survey BA:348, 2025; pension age 64.8',
     note: note.earlyExitRetireYears4,
+  }),
+  USA: listCpsDws2026.of(3.05, 2025, {
+    at: 'US shares by age at job loss (CPS DWS 2020-2026, PEMLR 5) weighted by employment by age, EMP_TEMP_SEX_AGE_NB_A, survey BA:453, 2025; pension age 66.7',
+    note: 'Mean years from leaving until the usual pension age of 66.7 (OECD); those 65 or older at the layoff count with none',
   }),
   UZB: listCpsDws2026.of(7.02, 2020, {
     at: 'US shares by age at job loss (CPS DWS 2020-2026, PEMLR 5) weighted by employment by age, EMP_TEMP_SEX_AGE_NB_A, survey BA:15965, 2020; pension age 64.4',

@@ -1,7 +1,7 @@
 // Adds to data/facts/labour_more.csv: informal_share, public_sector_share, self_employed_share, long_term_unemployed_share, employment_by_sector.
 // Run after labour_facts.mjs and labour_countries.mjs. Deterministic.
-import { streamTable, readTable, quote } from './lib/csv.mjs';
-import { existsSync, readFileSync as readCovered, writeFileSync } from 'node:fs';
+import { streamTable, quote } from './lib/csv.mjs';
+import { existsSync, readFileSync as readCovered, readTable, save, writeFileSync } from './lib/tables.mjs';
 
 const YEAR = 2025;
 const FROM = 2012;
@@ -214,3 +214,4 @@ const isCovered = (r) => r.indicator === 'employment_by_sector' && covered.has(r
 writeFileSync('data/raw/tiva/ilo_employment_by_sector.csv', F_HEAD.join(',') + '\n' + facts.filter((r) => r.indicator === 'employment_by_sector').map((r) => F_HEAD.map((h) => quote(r[h])).join(',')).join('\n') + '\n');
 writeFileSync('data/facts/labour_more.csv', F_HEAD.join(',') + '\n' + facts.filter((r) => !isCovered(r)).map((r) => F_HEAD.map((h) => quote(r[h])).join(',')).join('\n') + '\n');
 console.log('rows', facts.length);
+await save();

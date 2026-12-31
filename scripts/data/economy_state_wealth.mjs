@@ -6,11 +6,12 @@
 //   US State Department's Investment Climate Statements report them. Where a fund publishes no size, the estimate that the
 //   statement quotes is taken and marked estimated. 0 stands only where the statement says flatly that there is no fund.
 // Every figure and every "no fund" is found again in the saved page. RESUME=1 uses the saved pages, which are parsed, never executed.
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
-import { readTable, toCsv } from './lib/csv.mjs';
+import { mkdirSync } from 'node:fs';
+import { toCsv } from './lib/csv.mjs';
 import { readXlsx } from './lib/office.mjs';
 import { pdfText } from './lib/pdf.mjs';
 import { curl } from './lib/download.mjs';
+import { existsSync, readFileSync, readTable, save, writeFileSync } from './lib/tables.mjs';
 
 const RAW = 'data/raw/funds';
 const READ = '2026-12-30';
@@ -222,3 +223,4 @@ out('methods', ['method_id', 'title', 'explanation', 'formula', 'inputs'], [
   { method_id: 'm_swf_outside_estimate', title: 'The size of a fund that keeps it secret', explanation: "Some states do not say how large their fund is. We take the estimate that the US State Department quotes in its yearly report on the country, mostly from institutes that follow such funds, and divide it by GDP.\n\nNobody outside can check these figures. We take the true size to lie between half and one and a half times the estimate, which is our own judgement.", formula: 'estimated fund value / GDP', inputs: 'swf_assets_share_gdp' },
 ]);
 console.log('abroad', abroad.size, '| funds', FUNDS.map((f) => f.iso3 + ' ' + facts.find((x) => x.iso3 === f.iso3 && x.indicator === 'swf_assets_share_gdp').value).join(', '), '\nnone', none.length, none.join(' '), '\nsaid with a but', doubtful.join(' '), '\npages gone', lost.join(' '));
+await save();

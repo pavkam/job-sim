@@ -8,30 +8,30 @@ export const numbers: readonly Then[] = [
   ...past(
     'measured',
     from.ilostatEarnings,
-    'EAR_EMTA_SEX_ECO_CUR_NB_A; ECO_SECTOR_TOTAL; CUR_TYPE_LCU; survey BA:453 (monthly average of employees times 12)',
+    'EAR_EMTA_SEX_ECO_CUR_NB_A; ECO_SECTOR_TOTAL; CUR_TYPE_LCU; survey BX:6355 (monthly average of employees times 12)',
     {
-      note: 'Nominal local currency (euro for ESP and GRC, dollar for {code}), NOT adjusted for prices: no open price index could be read. Survey source changes within the series for ESP (2008 to 2009), so compare years with care.',
+      note: 'Nominal local currency, not adjusted for prices; one survey for the whole span.',
       unit: 'lcu_per_year_nominal',
     },
-  ).of({ USA: { 2007: 38685, 2010: 40668, 2011: 41203, 2012: 42148, 2013: 42945 } }),
+  ).of({ BRA: { 2013: 16961, 2014: 18921, 2015: 20527, 2016: 23097, 2017: 24343, 2018: 25627 } }),
   ...past(
     'measured',
     from.ilostatEarnings,
-    'EAR_EMTA_SEX_ECO_CUR_NB_A; ECO_SECTOR_TOTAL; CUR_TYPE_LCU; survey BA:453 (monthly average of employees times 12)',
+    'EAR_EMTA_SEX_ECO_CUR_NB_A; ECO_SECTOR_TOTAL; CUR_TYPE_LCU; survey BB:{a} (monthly average of employees times 12)',
     {
-      note: 'Nominal local currency (euro for ESP and GRC, dollar for {code}), NOT adjusted for prices: no open price index could be read. Survey source changes within the series for ESP ({year} to 2009), so compare years with care.',
+      note: 'Nominal local currency, not adjusted for prices; one survey for the whole span.',
       unit: 'lcu_per_year_nominal',
     },
-  ).of({ USA: { 2008: 40079 } }),
-  ...past(
-    'measured',
-    from.ilostatEarnings,
-    'EAR_EMTA_SEX_ECO_CUR_NB_A; ECO_SECTOR_TOTAL; CUR_TYPE_LCU; survey BA:453 (monthly average of employees times 12)',
-    {
-      note: 'Nominal local currency (euro for ESP and GRC, dollar for {code}), NOT adjusted for prices: no open price index could be read. Survey source changes within the series for ESP (2008 to {year}), so compare years with care.',
-      unit: 'lcu_per_year_nominal',
+  ).with(['a'], {
+    DEU: {
+      2007: [28361, 5863],
+      2008: [28871, 5863],
+      2009: [29601, 5863],
+      2010: [29402, 5863],
+      2011: [29837, 5863],
     },
-  ).of({ USA: { 2009: 40256 } }),
+    THA: { 2000: [82324, 15893] },
+  }),
   ...past(
     'measured',
     from.ilostatEarnings,
@@ -108,39 +108,39 @@ export const numbers: readonly Then[] = [
   ...past(
     'measured',
     from.ilostatEarnings,
-    'EAR_EMTA_SEX_ECO_CUR_NB_A; ECO_SECTOR_TOTAL; CUR_TYPE_LCU; survey BB:{a} (monthly average of employees times 12)',
-    {
-      note: 'Nominal local currency, not adjusted for prices; one survey for the whole span.',
-      unit: 'lcu_per_year_nominal',
-    },
-  ).with(['a'], {
-    DEU: {
-      2007: [28361, 5863],
-      2008: [28871, 5863],
-      2009: [29601, 5863],
-      2010: [29402, 5863],
-      2011: [29837, 5863],
-    },
-    THA: { 2000: [82324, 15893] },
-  }),
-  ...past(
-    'measured',
-    from.ilostatEarnings,
-    'EAR_EMTA_SEX_ECO_CUR_NB_A; ECO_SECTOR_TOTAL; CUR_TYPE_LCU; survey BX:6355 (monthly average of employees times 12)',
-    {
-      note: 'Nominal local currency, not adjusted for prices; one survey for the whole span.',
-      unit: 'lcu_per_year_nominal',
-    },
-  ).of({ BRA: { 2013: 16961, 2014: 18921, 2015: 20527, 2016: 23097, 2017: 24343, 2018: 25627 } }),
-  ...past(
-    'measured',
-    from.ilostatEarnings,
     'EAR_EMTA_SEX_ECO_CUR_NB_A; ECO_SECTOR_TOTAL; CUR_TYPE_LCU; survey BA:627 (monthly average of employees times 12)',
     {
       note: 'Nominal local currency, not adjusted for prices; one survey for the whole span.',
       unit: 'lcu_per_year_nominal',
     },
   ).of({ SAU: { 2014: 73186, 2015: 76959, 2016: 74701, 2017: 73116, 2018: 75260 } }),
+  ...past(
+    'measured',
+    from.ilostatEarnings,
+    'EAR_EMTA_SEX_ECO_CUR_NB_A; ECO_SECTOR_TOTAL; CUR_TYPE_LCU; survey BA:453 (monthly average of employees times 12)',
+    {
+      note: 'Nominal local currency (euro for ESP and GRC, dollar for {code}), NOT adjusted for prices: no open price index could be read. Survey source changes within the series for ESP (2008 to 2009), so compare years with care.',
+      unit: 'lcu_per_year_nominal',
+    },
+  ).of({ USA: { 2007: 38685, 2010: 40668, 2011: 41203, 2012: 42148, 2013: 42945 } }),
+  ...past(
+    'measured',
+    from.ilostatEarnings,
+    'EAR_EMTA_SEX_ECO_CUR_NB_A; ECO_SECTOR_TOTAL; CUR_TYPE_LCU; survey BA:453 (monthly average of employees times 12)',
+    {
+      note: 'Nominal local currency (euro for ESP and GRC, dollar for {code}), NOT adjusted for prices: no open price index could be read. Survey source changes within the series for ESP ({year} to 2009), so compare years with care.',
+      unit: 'lcu_per_year_nominal',
+    },
+  ).of({ USA: { 2008: 40079 } }),
+  ...past(
+    'measured',
+    from.ilostatEarnings,
+    'EAR_EMTA_SEX_ECO_CUR_NB_A; ECO_SECTOR_TOTAL; CUR_TYPE_LCU; survey BA:453 (monthly average of employees times 12)',
+    {
+      note: 'Nominal local currency (euro for ESP and GRC, dollar for {code}), NOT adjusted for prices: no open price index could be read. Survey source changes within the series for ESP (2008 to {year}), so compare years with care.',
+      unit: 'lcu_per_year_nominal',
+    },
+  ).of({ USA: { 2009: 40256 } }),
 ];
 export const checks: readonly Check[] = [
   check(
@@ -151,14 +151,14 @@ export const checks: readonly Check[] = [
     'Between 1 and 1000000000000, and within 25% of the year before',
   )
     .own()
-    .of({ 'DEU SAU': every(5), BRA: every(6), THA: '2000' }),
+    .of({ BRA: every(6), 'DEU SAU': every(5), THA: '2000' }),
   check(
     'range',
     'agrees',
     'reviewer-2',
     '2026-12-29',
     'Unit and size are possible for a whole country. First year, so nothing to compare it with.',
-  ).of({ 'USA ESP GRC': '2007' }),
+  ).of({ 'ESP GRC USA': '2007' }),
   check(
     'range',
     'agrees',
@@ -166,14 +166,6 @@ export const checks: readonly Check[] = [
     '2026-12-29',
     'Unit and size are possible for a whole country. No jump since {a}.',
   ).with(['a'], {
-    USA: {
-      '2008': [2007],
-      '2009': [2008],
-      '2010': [2009],
-      '2011': [2010],
-      '2012': [2011],
-      '2013': [2012],
-    },
     ESP: {
       '2008': [2007],
       '2010': [2009],
@@ -192,6 +184,14 @@ export const checks: readonly Check[] = [
       '2013': [2012],
       '2014': [2013],
       '2015': [2014],
+    },
+    USA: {
+      '2008': [2007],
+      '2009': [2008],
+      '2010': [2009],
+      '2011': [2010],
+      '2012': [2011],
+      '2013': [2012],
     },
   }),
   check(

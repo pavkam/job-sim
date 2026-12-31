@@ -24,7 +24,6 @@ const shared3 = list.of(0.04294, 2026, {
 });
 
 export const rateOfOtherBanks = {
-  USA: list.of(0.04416, 2026),
   AFG: shared,
   AGO: list.of(0.04297, 2026),
   ALB: list.of(0.04308, 2026),
@@ -197,6 +196,7 @@ export const rateOfOtherBanks = {
   UGA: shared,
   UKR: list.of(0.04276, 2026),
   URY: shared,
+  USA: list.of(0.04416, 2026),
   UZB: list.of(0.04295, 2026),
   VCT: list.of(0.04416, 2026, { note: note.policyRateAbroad }),
   VEN: shared,

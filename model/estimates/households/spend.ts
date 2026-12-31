@@ -59,7 +59,6 @@ const europeAndCentralAsiaUpperMiddleIncome = list.of(
 );
 
 export const spend = {
-  USA: highIncome,
   AFG: list.of(
     row(TENTHS)([
       0.0294589, 0.0427856, 0.0518036, 0.0609218, 0.0712425, 0.0824649, 0.0962926, 0.117134,
@@ -165,6 +164,7 @@ export const spend = {
   TUR: europeAndCentralAsiaUpperMiddleIncome,
   TWN: highIncome,
   URY: highIncome,
+  USA: highIncome,
   UZB: lowerMiddleIncome,
   VCT: americasUpperMiddleIncome,
   VEN: lowerMiddleIncome,

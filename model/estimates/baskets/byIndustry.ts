@@ -12,7 +12,7 @@ const list = guesses(
   'ratio',
   from.eurostatHbs,
   'median of the 5 measured countries of upper-middle income (Eurostat hbs_str_t223)',
-  { error: noneKnown, note: note.spendingRatioByBand4, method: method.spendingRatioFill },
+  { error: noneKnown, note: note.spendingRatioByBand3, method: method.spendingRatioFill },
 );
 
 const shared = list.of(
@@ -61,7 +61,7 @@ const shared = list.of(
     ],
   }),
   2020,
-  { note: note.spendingRatioByBand2 },
+  { note: note.spendingRatioByBand },
 );
 const shared2 = list.of(
   grid(INDUSTRIES)({
@@ -109,7 +109,7 @@ const shared2 = list.of(
     ],
   }),
   2020,
-  { note: note.spendingRatioByBand3 },
+  { note: note.spendingRatioByBand2 },
 );
 const shared3 = list.of(
   grid(INDUSTRIES)({

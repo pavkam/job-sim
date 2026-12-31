@@ -9,7 +9,7 @@ export const earns: readonly Check[] = [
     'The kinds leave {a}% of GDP: the country does not tell the IMF everything by kind.',
   ).with(['a'], {
     ABW: { all: [1.9], direct: [1.9], loans: [1.9] },
-    BHR: { all: [-10.2], direct: [-10.2], shares: [-10.2], bonds: [-10.2], loans: [-10.2] },
+    BHR: { all: [-10.2], bonds: [-10.2], direct: [-10.2], loans: [-10.2], shares: [-10.2] },
     CHN: { all: [0.8], direct: [0.8] },
     JAM: { all: [0.3], direct: [0.3], loans: [0.3], reserves: [0.3] },
     QAT: { all: [9.3] },

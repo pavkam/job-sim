@@ -22,7 +22,7 @@ const listOurFill = guesses(
 );
 
 const asiaAndThePacificHighIncome = listOurFill.of(
-  row(TAXES)([0.0120164, 0.0566735, 4.58955e-9, 0.0498868, 0.0715731, 0.0217792, 0.00553706]),
+  row(TAXES)([0.0120164, 0.0715731, 0.0566735, 0.0498868, 0.0217792, 4.58955e-9, 0.00553706]),
   2025,
 );
 
@@ -46,12 +46,12 @@ export const brings = {
   GUM: asiaAndThePacificHighIncome,
   NCL: asiaAndThePacificHighIncome,
   PRI: listOurFill.of(
-    row(TAXES)([0.00544455, 0.0325374, 0.0129777, 0.03093, 0.0922418, 0.0147168, 0.0168558]),
+    row(TAXES)([0.00544455, 0.0922418, 0.0325374, 0.03093, 0.0147168, 0.0129777, 0.0168558]),
     2025,
     { at: 'Median share of the total tax in 13 countries: Americas, High income' },
   ),
   PSE: listOurFill.of(
-    row(TAXES)([0.00582441, 0.020744, 0, 0.0272576, 0.0798979, 0.00111196, 0.0165541]),
+    row(TAXES)([0.00582441, 0.0798979, 0.020744, 0.0272576, 0.00111196, 0, 0.0165541]),
     2025,
     { at: 'Median share of the total tax in 46 countries: Lower-middle income' },
   ),

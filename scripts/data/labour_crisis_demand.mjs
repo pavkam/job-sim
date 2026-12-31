@@ -5,9 +5,10 @@
  * Writes data/episodes/{,checks/}labour_crisis_demand.csv and data/{sources,methods}/labour_crisis_demand.csv.
  * Run: node scripts/data/labour_crisis_demand.mjs  (RESUME=1 reuses data/raw/crisis_demand/)
  */
-import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
-import { quote, readTable } from './lib/csv.mjs';
+import { mkdirSync } from 'node:fs';
+import { quote } from './lib/csv.mjs';
 import { curl } from './lib/download.mjs';
+import { existsSync, readFileSync, readTable, readdirSync, save, writeFileSync } from './lib/tables.mjs';
 
 const RAW = 'data/raw/crisis_demand';
 const ME = 'researcher-1';
@@ -152,3 +153,4 @@ table('data/methods/labour_crisis_demand.csv', 'method_id,title,explanation,form
 ]);
 console.log(facts.length, 'records, open checks:', checks.filter((c) => c[8] === 'differs_open').length);
 console.log(facts.filter((f) => f[1].startsWith('crisis_') && f[5] === { GRC: 2013, ESP: 2013, DEU: 2009 }[f[0]]).map((f) => [f[0], f[1], f[5], f[3]].join(' ')).join('\n'));
+await save();

@@ -1,7 +1,8 @@
 // Yearly economy series for the real episodes the model compares with: USA 2007-2013, ESP and GRC 2007-2015.
 // Run: node scripts/data/economy_episodes.mjs. Reads live sources, writes data/episodes/economy.csv, data/methods/economy_episodes.csv.
-import { writeFileSync, mkdirSync } from 'node:fs';
+import { mkdirSync } from 'node:fs';
 import { curl } from './lib/download.mjs';
+import { save, writeFileSync } from './lib/tables.mjs';
 
 const UA = 'Mozilla/5.0 (compatible; open-data-research/1.0)';
 const END = { USA: 2013, ESP: 2015, GRC: 2015 };
@@ -215,3 +216,4 @@ for (const r of hpi) {
 // Someone else checks these records, year by year, in data/episodes/checks.
 writeFileSync('data/episodes/economy.csv', 'iso3,indicator,category,value,unit,year,source_id,locator,quality,method_id,note\n' + facts.join('\n') + '\n');
 console.log('episode facts', facts.length);
+await save();

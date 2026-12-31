@@ -2,9 +2,9 @@
 // pay share = employment share x pay ratio. GDP share: the value added of each kind of business (sector_value_added) is handed to the groups working there in proportion to their wage bill in that sector,
 // after the table of who works where is fitted to the country's own groups and kinds of business.
 // Reads data/facts/labour*.csv and economy*.csv; writes data/facts/labour_contribution.csv and data/checks/labour_contribution.csv.
-import { readTable, quote } from './lib/csv.mjs';
+import { quote } from './lib/csv.mjs';
 import { fitTable } from './lib/fit.mjs';
-import { writeFileSync, readdirSync } from 'node:fs';
+import { readTable, readdirSync, save, writeFileSync } from './lib/tables.mjs';
 
 const facts = readdirSync('data/facts').filter((f) => /^(labour|economy)/.test(f)).flatMap((f) => readTable('data/facts/' + f));
 const by = (ind) => facts.filter((r) => r.indicator === ind);
@@ -62,3 +62,4 @@ const CH = ['iso3', 'indicator', 'category', 'check', 'second_source_id', 'secon
 writeFileSync('data/checks/labour_contribution.csv', CH.join(',') + '\n' + chk.map((c) => [c.iso3, c.indicator, '', c.check, '', c.second_value, c.diff, c.result, 'researcher-1', '2026-12-29', quote(c.note)].map(quote).join(',')).join('\n') + '\n');
 const us = out.filter((r) => r.iso3 === 'USA'); const g = (i, c) => us.find((r) => r.indicator === i && r.category === c)?.value;
 console.warn('countries with GDP split', nG, '| USA employment vs pay vs GDP: ' + GROUPS.map((x) => x + ' ' + (empG.get('USA|' + x) * 100).toFixed(0) + '/' + (g('pay_share_by_group', x) * 100).toFixed(0) + '/' + (g('gdp_share_by_group', x) * 100).toFixed(0)).join(', '));
+await save();

@@ -32,7 +32,7 @@ export const guam = countryModel({
     deathsOfWorkingAge: estimatedBy(method.workingAgeDeathsFromAdultMortality),
     suicides: estimatedBy(method.gapMedianPeers),
     beliefs: by.population.beliefs.of(
-      { christian: 0.942, unaffiliated: 0.017, buddhist: 0.011, other: 0.031 },
+      { other: 0.031, buddhist: 0.011, christian: 0.942, unaffiliated: 0.017 },
       2020,
       {
         at: 'The World Factbook, edition of January 2026, australia-oceania/gq, People and Society: Religions',
@@ -41,17 +41,17 @@ export const guam = countryModel({
     ),
     cameFrom: by.population.cameFrom.of(
       {
-        PHL: 0.3852,
-        USA: 0.2432,
-        FSM: 0.1398,
-        PRI: 0.0519,
-        KOR: 0.0356,
-        MNP: 0.0291,
         CHN: 0.0283,
+        FSM: 0.1398,
         JPN: 0.0276,
-        PLW: 0.019,
-        VNM: 0.0046,
+        KOR: 0.0356,
         MHL: 0.0031,
+        MNP: 0.0291,
+        PHL: 0.3852,
+        PLW: 0.019,
+        PRI: 0.0519,
+        USA: 0.2432,
+        VNM: 0.0046,
       },
       2024,
     ),
@@ -124,10 +124,10 @@ export const guam = countryModel({
   jobs: {
     workers: estimatedBy(
       method.occupationSplitCluster,
-      method.detailPublishedNurses,
       method.detailSplitUs,
+      method.detailPublishedNurses,
     ),
-    pay: estimatedBy(method.healthPayRelation, method.payByOccupationUsSpread),
+    pay: estimatedBy(method.payByOccupationUsSpread, method.healthPayRelation),
     byIsco: by.jobs.byIsco.of(
       {
         '1': 5933,
@@ -221,14 +221,14 @@ export const guam = countryModel({
   links: {
     sellsTo: table.links.sellsTo.GUM,
     ownsCompaniesIn: joined(
-      by.links.ownsCompaniesIn.imfDip.of({ NLD: -10580000, ZMB: 29_250_000 }, 2025, {
+      by.links.ownsCompaniesIn.imfDip.of({ other: 4_324_000 }, 2025, {
+        at: 'IMF DIP, reported by partners, INWD_D_NETLA_FALL_ALL, counterpart GUM, sum of 64 small pairs',
+      }),
+      by.links.ownsCompaniesIn.imfDipMeasured.of({ NLD: -10580000, ZMB: 29_250_000 }, 2025, {
         note: words('GUM does not report, so this is what ', {
           NLD: 'NLD reports. Below zero: the companies there lent more to their owners than the stake is worth. Many companies there only pass the money on to other countries.',
           ZMB: 'ZMB reports.',
         }),
-      }),
-      by.links.ownsCompaniesIn.imfDipCompaniesOther.of({ other: 4_324_000 }, 2025, {
-        at: 'IMF DIP, reported by partners, INWD_D_NETLA_FALL_ALL, counterpart GUM, sum of 64 small pairs',
       }),
     ),
   },

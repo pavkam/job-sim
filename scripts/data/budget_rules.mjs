@@ -3,11 +3,12 @@
 // Which countries have a rule at all: a World Bank copy of the IMF's list, as of 2021. The IMF's own page refuses programs.
 // Run: node scripts/data/budget_rules.mjs (RESUME=1 reuses the downloads in data/raw/budget_rules)
 import { execFileSync } from 'node:child_process';
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
-import { quote, readTable } from './lib/csv.mjs';
+import { mkdirSync } from 'node:fs';
+import { quote } from './lib/csv.mjs';
 import { pdfText } from './lib/pdf.mjs';
 import { readStata } from './lib/stata.mjs';
 import { curl } from './lib/download.mjs';
+import { existsSync, readFileSync, readTable, save, writeFileSync } from './lib/tables.mjs';
 
 const READ = '2026-12-30';
 const WHO = 'researcher-2';
@@ -197,3 +198,4 @@ for (const f of facts) {
   count[f[1]] = (count[f[1]] ?? 0) + 1;
 }
 console.log(JSON.stringify({ count, numbered: numbered.size, unread, lost }));
+await save();

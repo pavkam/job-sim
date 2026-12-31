@@ -5329,7 +5329,7 @@ export const taxStepsLaw: Method = {
     'tax = rate of the step x pay within the step, summed; free amount: tax at average pay = OECD',
   inputs: ['income_tax_from', 'income_tax_rate'],
   maths: {
-    tex: String.raw`T(x) = \sum_i r_i\, \min(\max(x - f - b_i, 0),\, b_{i+1} - b_i), \quad T(1) = T_{\text{OECD}}`,
+    tex: String.raw`\begin{aligned} T(x) &= \sum_i r_i\, \min(\max(x - f - b_i, 0),\, b_{i+1} - b_i) \\ T(1) &= T_{\text{OECD}} \end{aligned}`,
     where: [
       'T: tax at pay x [tax]',
       'r_i: rate of step i [income_tax_rate]',

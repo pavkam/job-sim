@@ -33,7 +33,7 @@ export const turkmenistan = countryModel({
     deathsOfWorkingAge: estimatedBy(method.workingAgeDeathsFromAdultMortality),
     suicides: by.population.suicides.of(6.83, 2021),
     beliefs: by.population.beliefs.of(
-      { christian: 0.064, muslim: 0.93, buddhist: 0.005, jewish: 0.005, other: 0.015 },
+      { other: 0.015, buddhist: 0.005, christian: 0.064, jewish: 0.005, muslim: 0.93 },
       2020,
       {
         at: 'The World Factbook, edition of January 2026, central-asia/tx, People and Society: Religions',
@@ -42,17 +42,17 @@ export const turkmenistan = countryModel({
     ),
     cameFrom: by.population.cameFrom.of(
       {
-        RUS: 0.3827,
-        UZB: 0.3437,
-        KAZ: 0.1026,
-        UKR: 0.0408,
-        AZE: 0.039,
-        ARM: 0.0362,
-        BLR: 0.0105,
-        IRN: 0.0097,
-        TJK: 0.0075,
-        DEU: 0.0053,
         AFG: 0.001,
+        ARM: 0.0362,
+        AZE: 0.039,
+        BLR: 0.0105,
+        DEU: 0.0053,
+        IRN: 0.0097,
+        KAZ: 0.1026,
+        RUS: 0.3827,
+        TJK: 0.0075,
+        UKR: 0.0408,
+        UZB: 0.3437,
       },
       2024,
     ),
@@ -127,7 +127,7 @@ export const turkmenistan = countryModel({
       method.detailPublishedNurses,
       method.detailSplitUs,
     ),
-    pay: estimatedBy(method.healthPayRelation, method.payByOccupationUsSpread),
+    pay: estimatedBy(method.payByOccupationUsSpread, method.healthPayRelation),
     byIsco: by.jobs.byIsco.of(
       {
         '1': 143_887,
@@ -200,24 +200,24 @@ export const turkmenistan = countryModel({
     brings: withRest(
       by.taxation.brings.imfWorld.of(
         {
+          other: 0.0298681,
+          consumption: 0.0349479,
           income: 0.0155774,
           profit: 0.0292759,
-          consumption: 0.0349479,
           property: 0.00716499,
           trade: 0,
-          other: 0.0298681,
         },
         2025,
         {
           at: words(
             'IMF WoRLD, sector S13, 2024: taxes G11 + social contributions estimated as 29% of taxes, the median of the countries in the same coverage that publish them, at most the revenue besides taxes, 14.44% of GDP; this kind is ',
             {
+              other: '21.0%',
+              consumption: '24.6%',
               income: '11.0%',
               profit: '20.6%',
-              consumption: '24.6%',
               property: '5.0%',
               trade: '0.0%',
-              other: '21.0%',
             },
             ' of the taxes, applied to tax_revenue',
           ),
@@ -274,7 +274,7 @@ export const turkmenistan = countryModel({
     boughtAtWorldPrice: estimatedBy(method.worldPriceShareFill),
     rateOfOtherBanks: estimatedBy(method.policyRateAbroad),
     stateDebtAbroadIn: by.abroad.stateDebtAbroadIn.of(
-      { USD: 0.8462, EUR: 0.05035, other: 0.1034 },
+      { other: 0.1034, EUR: 0.05035, USD: 0.8462 },
       2025,
       {
         note: words(
@@ -288,22 +288,22 @@ export const turkmenistan = countryModel({
       },
     ),
     agreements: by.abroad.agreements.wtoRta.of(
-      { rta_47: 1996, rta_577: 1995, rta_86: 2000, rta_862: 1993, rta_99: 1994 },
+      { rta_47: 1996, rta_86: 2000, rta_99: 1994, rta_577: 1995, rta_862: 1993 },
       2026,
       {
         at: words(
           'Export of all agreements, sheet 1, RTA ID ',
-          { rta_47: '47,', rta_577: '577,', rta_86: '86,', rta_862: '862,', rta_99: '99,' },
+          { rta_47: '47,', rta_86: '86,', rta_99: '99,', rta_577: '577,', rta_862: '862,' },
           ' columns Current signatories, Type and Entry into Force',
         ),
         note: words(
           '',
           {
             rta_47: 'Armenia - Turkmenistan:',
-            rta_577: 'Ukraine - Turkmenistan:',
             rta_86: 'Georgia - Turkmenistan:',
-            rta_862: 'Russian Federation - Turkmenistan:',
             rta_99: 'Commonwealth of Independent States (CIS):',
+            rta_577: 'Ukraine - Turkmenistan:',
+            rta_862: 'Russian Federation - Turkmenistan:',
           },
           ' free trade in goods.',
         ),
@@ -313,7 +313,7 @@ export const turkmenistan = countryModel({
 
   links: {
     sellsTo: table.links.sellsTo.TKM,
-    ownsCompaniesIn: by.links.ownsCompaniesIn.imfDipCompaniesOther.of({ other: 45_070_000 }, 2025, {
+    ownsCompaniesIn: by.links.ownsCompaniesIn.imfDip.of({ other: 45_070_000 }, 2025, {
       at: 'IMF DIP, reported by partners, INWD_D_NETLA_FALL_ALL, counterpart TKM, sum of 76 small pairs',
     }),
   },
@@ -379,7 +379,7 @@ export const turkmenistan = countryModel({
     workForThemselves: estimatedBy(method.fillMedian),
     workers: estimatedBy(method.sectorSplitCluster),
     soldToHouseholds: estimatedBy(method.fillMedian),
-    soldAbroad: estimatedBy(method.miningExportShareFill, method.fillMedian),
+    soldAbroad: estimatedBy(method.fillMedian, method.miningExportShareFill),
     groups: estimatedBy(method.groupBySectorCluster),
     buildsFor: estimatedBy(method.constructionShareFill),
     capital: estimatedBy(method.capitalFill),

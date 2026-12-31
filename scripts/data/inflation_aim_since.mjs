@@ -1,9 +1,10 @@
 // Since which year each central bank in data/facts/economy_inflation_target.csv has stated an aim for inflation. For the tests with past crises.
 // Run: node scripts/data/inflation_aim_since.mjs (RESUME=1 reuses the downloads in data/raw/inflation_aim)
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
-import { quote, readTable } from './lib/csv.mjs';
+import { mkdirSync } from 'node:fs';
+import { quote } from './lib/csv.mjs';
 import { pdfText, quoteFrom } from './lib/pdf.mjs';
 import { curl } from './lib/download.mjs';
+import { existsSync, readFileSync, readTable, save, writeFileSync } from './lib/tables.mjs';
 
 const READ = '2026-12-30';
 const WHO = 'researcher-2';
@@ -106,3 +107,4 @@ writeFileSync('data/sources/inflation_aim_since.csv', csv([['source_id', 'title'
 console.log(facts.length, 'records, empty:', empty.join(' '));
 console.log(checks.filter((c) => c[7] !== 'agrees').map((c) => c[0] + ' ' + facts.find((f) => f[0] === c[0])[3] + '/' + c[5] + ' ' + c[7]).join(', '));
 console.log(facts.filter((f) => f[6] === 'aim_euro').map((f) => f[0] + ' ' + f[3]).join(' '));
+await save();

@@ -1,8 +1,8 @@
 // What people who came from abroad would have at home: average pay and the chance of a job in the countries they come from,
 // weighted by how many come from each. Only from facts that we already have.
 // Run: node scripts/data/migrants_home.mjs
-import { readdirSync, readFileSync, writeFileSync } from 'node:fs';
-import { quote, readTable } from './lib/csv.mjs';
+import { quote } from './lib/csv.mjs';
+import { readFileSync, readTable, readdirSync, save, writeFileSync } from './lib/tables.mjs';
 
 const READ = '2026-12-30';
 const WHO = 'researcher-2';
@@ -72,3 +72,4 @@ if (!have.includes('\nm_migrants_home,')) {
 const show = (iso) => iso + ' ' + ['money', 'buys'].map((k) => Math.round(facts.find((f) => f[0] === iso && f[2] === k)?.[3])).join('/') + ' own ' + Math.round(pay.get(iso)) + '/' + Math.round(pay.get(iso) * cheap.get(iso)) + ' job ' + facts.find((f) => f[0] === iso && f[1] === 'origin_job_chance')?.[3];
 console.log(facts.length, 'records,', facts.length / 3, 'places; too little known:', weak.join(' '));
 console.log(['QAT', 'SGP', 'SAU', 'USA', 'DEU', 'ROU', 'PHL', 'TUR', 'GBR', 'CHE', 'IND', 'ZAF'].map(show).join('\n'));
+await save();

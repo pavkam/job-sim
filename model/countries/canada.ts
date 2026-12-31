@@ -32,13 +32,13 @@ export const canada = countryModel({
     suicides: by.population.suicides.of(9.44, 2021),
     beliefs: by.population.beliefs.of(
       {
-        christian: 0.533,
-        muslim: 0.049,
-        unaffiliated: 0.346,
+        other: 0.029,
         buddhist: 0.01,
+        christian: 0.533,
         hindu: 0.023,
         jewish: 0.009,
-        other: 0.029,
+        muslim: 0.049,
+        unaffiliated: 0.346,
       },
       2021,
       {
@@ -103,7 +103,7 @@ export const canada = countryModel({
     lowestPay: by.work.lowestPay.oecdMinimumWage.of(0.492, 2025),
     agreementsCover: by.work.agreementsCover.oecdAgreements.of(0.306, 2025),
     workplaces: by.work.workplaces.oecdCompanySize.of(
-      { small: 0.1391, middle: 0.2329, large: 0.628 },
+      { large: 0.628, middle: 0.2329, small: 0.1391 },
       2024,
       {
         at: 'SDBS by size class, EMPE, BTNXK, 2024',
@@ -128,7 +128,7 @@ export const canada = countryModel({
         at: 'OECD DF_REMUN, factor of average annual wage, employees: hospital nurses',
         note: note.payByOccupation3,
       }),
-      estimatedBy(method.healthPayRelation, method.payByOccupationUsSpread),
+      estimatedBy(method.payByOccupationUsSpread, method.healthPayRelation),
     ),
     byIsco: by.jobs.byIsco.of(
       {
@@ -253,13 +253,13 @@ export const canada = countryModel({
     stateOwesTo: estimatedBy(method.debtHoldersFill),
     invests: by.state.invests.oecdGovernmentAccounts.of(0.04132, 2025),
     stateOwesIn: by.state.stateOwesIn.wbPublicDebtCurrency.of(
-      { own: 0.97333, other: 0.02667 },
+      { other: 0.02667, own: 0.97333 },
       2026,
       {
         at: 'Quarterly Public Sector Debt, DP.DOD.DECN.CR.CG.CD and DP.DOD.DECF.CR.CG.CD, 2026Q2',
         note: words(
           '',
-          { own: 'Debt', other: 'All foreign money together: the source does not split it. Debt' },
+          { other: 'All foreign money together: the source does not split it. Debt', own: 'Debt' },
           ' of the central government only.',
         ),
       },
@@ -269,26 +269,26 @@ export const canada = countryModel({
   taxation: normalTaxation.adjusted({
     brings: by.taxation.brings.oecdTaxes.of(
       {
-        income: 0.124484,
-        social: 0.0522696,
-        profit: 0.0446101,
-        consumption: 0.0734268,
-        property: 0.0332568,
-        trade: 0.00183901,
         other: 0.0126863,
+        consumption: 0.0734268,
+        income: 0.124484,
+        profit: 0.0446101,
+        property: 0.0332568,
+        social: 0.0522696,
+        trade: 0.00183901,
       },
       2025,
       {
         at: words(
           'OECD Global Revenue Statistics (DF_RSGLOBAL), sector S13, 2024, 34.21% of GDP; this kind is ',
           {
-            income: '36.3%',
-            social: '15.3%',
-            profit: '13.0%',
-            consumption: '21.4%',
-            property: '9.7%',
-            trade: '0.5%',
             other: '3.7%',
+            consumption: '21.4%',
+            income: '36.3%',
+            profit: '13.0%',
+            property: '9.7%',
+            social: '15.3%',
+            trade: '0.5%',
           },
           ' of the taxes, applied to tax_revenue',
         ),
@@ -375,7 +375,7 @@ export const canada = countryModel({
     sentHome: by.abroad.sentHome.of(0.000359305, 2025),
     sentAway: by.abroad.sentAway.of(0.00651176, 2025),
     exportsBilledIn: by.abroad.exportsBilledIn.of(
-      { USD: 0.7, EUR: 0, own: 0.23, other: 0.07 },
+      { other: 0.07, EUR: 0, own: 0.23, USD: 0.7 },
       2001,
       {
         note: 'Trade in goods. The newest figure there is, and old. The share of the euro is not reported and sits inside other.',
@@ -383,61 +383,61 @@ export const canada = countryModel({
     ),
     importsBilledIn: estimatedBy(method.billedFill),
     soldAtWorldPrice: by.abroad.soldAtWorldPrice.of(
-      { fuel: 0.2043, metals: 0.0557, food: 0.1026 },
+      { food: 0.1026, fuel: 0.2043, metals: 0.0557 },
       2025,
     ),
     boughtAtWorldPrice: by.abroad.boughtAtWorldPrice.of(
-      { fuel: 0.0505, metals: 0.0261, food: 0.0701 },
+      { food: 0.0701, fuel: 0.0505, metals: 0.0261 },
       2025,
     ),
     countryOwnsAbroad: by.abroad.countryOwnsAbroad.imfIipKinds.of(
-      { all: 3.517, direct: 1.419, shares: 1.121, bonds: 0.3616, loans: 0.5605, reserves: 0.05505 },
+      { all: 3.517, bonds: 0.3616, direct: 1.419, loans: 0.5605, reserves: 0.05505, shares: 1.121 },
       2025,
       {
         at: words(
           'IMF IIP, CAN, A_P, ',
           {
             all: 'IIP,',
-            direct: 'D,',
-            shares: 'P_F5_MV,',
             bonds: 'P_F3_MV,',
+            direct: 'D,',
             loans: 'O,',
             reserves: 'R,',
+            shares: 'P_F5_MV,',
           },
           ' US dollars, 2025',
         ),
       },
     ),
     countryOwesAbroad: by.abroad.countryOwesAbroad.of(
-      { all: 2.97, direct: 1.043, shares: 0.5014, bonds: 0.7818, loans: 0.6437 },
+      { all: 2.97, bonds: 0.7818, direct: 1.043, loans: 0.6437, shares: 0.5014 },
       2025,
       {
         at: words(
           'IMF IIP, CAN, L_P, ',
-          { all: 'IIP,', direct: 'D,', shares: 'P_F5_MV,', bonds: 'P_F3_MV,', loans: 'O,' },
+          { all: 'IIP,', bonds: 'P_F3_MV,', direct: 'D,', loans: 'O,', shares: 'P_F5_MV,' },
           ' US dollars, 2025',
         ),
       },
     ),
     earns: by.abroad.earns.of(
-      { all: 0.08466, direct: 0.04428, shares: 0.0115, bonds: 0.01091, loans: 0.01796 },
+      { all: 0.08466, bonds: 0.01091, direct: 0.04428, loans: 0.01796, shares: 0.0115 },
       2025,
       {
         at: words(
           'IMF BOP, CAN, CD_T, ',
           {
             all: '_T_F_D4P,',
-            direct: 'D_F_D4P,',
-            shares: 'P_F5_D4S,',
             bonds: 'P_F3_D41,',
+            direct: 'D_F_D4P,',
             loans: 'O_F_D4P,',
+            shares: 'P_F5_D4S,',
           },
           ' US dollars, 2025',
         ),
       },
     ),
     pays: by.abroad.pays.of(
-      { all: 0.08054, direct: 0.02366, shares: 0.00969, bonds: 0.02768, loans: 0.01951 },
+      { all: 0.08054, bonds: 0.02768, direct: 0.02366, loans: 0.01951, shares: 0.00969 },
       2025,
     ),
     rateOfOtherBanks: estimatedBy(method.policyRateAbroad),
@@ -445,12 +445,12 @@ export const canada = countryModel({
       at: 'naio_10_fcp_ii4; c_orig=CA; all c_dest but its own; ind_ava=J62_63+C26+C28; all ind_use; 2023',
     }),
     countryDebtAbroadIn: by.abroad.countryDebtAbroadIn.of(
-      { own: 0.3079, USD: 0.5514, EUR: 0.09169, other: 0.04903 },
+      { other: 0.04903, EUR: 0.09169, own: 0.3079, USD: 0.5514 },
       2025,
     ),
     countryOwnsAbroadIn: estimatedBy(method.currencySharesFilled),
     countryOwesAbroadIn: by.abroad.countryOwesAbroadIn.of(
-      { own: 0.6469, USD: 0.2852, EUR: 0.05022, other: 0.01769 },
+      { other: 0.01769, EUR: 0.05022, own: 0.6469, USD: 0.2852 },
       2025,
       {
         note: words(
@@ -518,7 +518,7 @@ export const canada = countryModel({
     valueAdded: table.industries.valueAdded.CAN,
     paysEmployees: table.industries.paysEmployees.CAN,
     workForThemselves: estimatedBy(method.fillMedian),
-    workers: estimatedBy(method.timSplit, method.sectorSplitCluster),
+    workers: estimatedBy(method.sectorSplitCluster, method.timSplit),
     buysFrom: table.industries.buysFrom.CAN,
     soldToHouseholds: table.industries.soldToHouseholds.CAN,
     soldToTheState: table.industries.soldToTheState.CAN,
@@ -566,7 +566,7 @@ export const canada = countryModel({
   farms: {
     capitalPerWorker: estimatedBy(method.farmCapital),
     workers: by.farms.workers.of(
-      { employees: 0.5047, employers: 0.1369, alone: 0.3356, helping: 0.02272 },
+      { alone: 0.3356, employees: 0.5047, employers: 0.1369, helping: 0.02272 },
       2025,
       { at: 'EMP_TEMP_SEX_STE_ECO_NB, BA:147, ECO_AGGREGATE_AGR, 2025' },
     ),
@@ -695,8 +695,8 @@ export const canada = countryModel({
     livesAs: by.households.livesAs.of(
       {
         alone: 0.1291,
-        couple: 0.1979,
         couple_children: 0.5057,
+        couple: 0.1979,
         parent_alone: 0.06534,
         wider: 0.1019,
       },
@@ -706,8 +706,8 @@ export const canada = countryModel({
           'GED_TWAP_HHT_NB, AA:976, ',
           {
             alone: 'HHT_AGGREGATE_O,',
-            couple: 'HHT_AGGREGATE_C,',
             couple_children: 'HHT_AGGREGATE_K,',
+            couple: 'HHT_AGGREGATE_C,',
             parent_alone: 'HHT_AGGREGATE_L,',
             wider: 'HHT_AGGREGATE_E,',
           },
@@ -717,19 +717,19 @@ export const canada = countryModel({
     ),
     atWorkByHousehold: by.households.atWorkByHousehold.of(
       {
-        women: {
-          alone: 0.8071,
-          couple: 0.8198,
-          couple_children: 0.7598,
-          parent_alone: 0.7215,
-          wider: 0.7065,
-        },
         men: {
           alone: 0.7957,
-          couple: 0.8744,
           couple_children: 0.9014,
+          couple: 0.8744,
           parent_alone: 0.8305,
           wider: 0.7985,
+        },
+        women: {
+          alone: 0.8071,
+          couple_children: 0.7598,
+          couple: 0.8198,
+          parent_alone: 0.7215,
+          wider: 0.7065,
         },
       },
       2011,
@@ -737,16 +737,16 @@ export const canada = countryModel({
         at: words(
           'GED_PEPR_SEX_HHT_CHL_RT, AA:976, ',
           {
-            'women.alone': 'SEX_F, HHT_AGGREGATE_O,',
             'men.alone': 'SEX_M, HHT_AGGREGATE_O,',
-            'women.couple': 'SEX_F, HHT_AGGREGATE_C,',
-            'men.couple': 'SEX_M, HHT_AGGREGATE_C,',
-            'women.couple_children': 'SEX_F, HHT_AGGREGATE_K,',
             'men.couple_children': 'SEX_M, HHT_AGGREGATE_K,',
-            'women.parent_alone': 'SEX_F, HHT_AGGREGATE_L,',
+            'men.couple': 'SEX_M, HHT_AGGREGATE_C,',
             'men.parent_alone': 'SEX_M, HHT_AGGREGATE_L,',
-            'women.wider': 'SEX_F, HHT_AGGREGATE_E,',
             'men.wider': 'SEX_M, HHT_AGGREGATE_E,',
+            'women.alone': 'SEX_F, HHT_AGGREGATE_O,',
+            'women.couple_children': 'SEX_F, HHT_AGGREGATE_K,',
+            'women.couple': 'SEX_F, HHT_AGGREGATE_C,',
+            'women.parent_alone': 'SEX_F, HHT_AGGREGATE_L,',
+            'women.wider': 'SEX_F, HHT_AGGREGATE_E,',
           },
           ' 2011',
         ),
@@ -759,7 +759,7 @@ export const canada = countryModel({
 
   homes: {
     tenure: by.homes.tenure.oecdHm13.of(
-      { own_outright: 0.3044, own_mortgage: 0.3822, rent_market: 0.3133 },
+      { own_mortgage: 0.3822, own_outright: 0.3044, rent_market: 0.3133 },
       2022,
       {
         note: {

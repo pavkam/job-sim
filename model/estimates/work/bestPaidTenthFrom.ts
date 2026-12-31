@@ -9,7 +9,7 @@ import type { ByCountry } from '../../kit/estimate';
 const listIloPaySpread = guesses(
   'ratio',
   from.iloPaySpread,
-  'EAR_EMTM_SEX_NB_A / EAR_EMTA_SEX_NB_A; SEX_T; survey BA:453',
+  'EAR_EMTM_SEX_NB_A / EAR_EMTA_SEX_NB_A; SEX_T; survey BA:15715',
   { error: noneKnown, note: note.payTopTenthFrom, method: method.payTopTenth },
 );
 const listIloLabourIncomeTenths = guesses(
@@ -25,10 +25,7 @@ const listOecdPayDeciles = guesses('ratio', from.oecdPayDeciles, 'DEC_I; D9_5; b
 });
 
 export const bestPaidTenthFrom = {
-  USA: listIloPaySpread.of(2.044, 2025),
-  AFG: listIloPaySpread.of(1.938, 2020, {
-    at: 'EAR_EMTM_SEX_NB_A / EAR_EMTA_SEX_NB_A; SEX_T; survey BA:15715',
-  }),
+  AFG: listIloPaySpread.of(1.938, 2020),
   AGO: listIloPaySpread.of(2.242, 2024, {
     at: 'EAR_EMTM_SEX_NB_A / EAR_EMTA_SEX_NB_A; SEX_T; survey BA:13951',
   }),
@@ -462,6 +459,9 @@ export const bestPaidTenthFrom = {
   }),
   URY: listIloPaySpread.of(1.828, 2024, {
     at: 'EAR_EMTM_SEX_NB_A / EAR_EMTA_SEX_NB_A; SEX_T; survey BA:16753',
+  }),
+  USA: listIloPaySpread.of(2.044, 2025, {
+    at: 'EAR_EMTM_SEX_NB_A / EAR_EMTA_SEX_NB_A; SEX_T; survey BA:453',
   }),
   UZB: listIloLabourIncomeTenths.of(1.948, 2025),
   VCT: listIloLabourIncomeTenths.of(2.051, 2025),

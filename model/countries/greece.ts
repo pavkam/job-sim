@@ -30,7 +30,7 @@ export const greece = countryModel({
     deathsOfWorkingAge: estimatedBy(method.workingAgeDeathsFromAdultMortality),
     suicides: by.population.suicides.of(4.68, 2021),
     beliefs: by.population.beliefs.of(
-      { christian: 0.855, muslim: 0.02, unaffiliated: 0.095, other: 0.04 },
+      { other: 0.04, christian: 0.855, muslim: 0.02, unaffiliated: 0.095 },
       2015,
       {
         at: 'The World Factbook, edition of January 2026, europe/gr, People and Society: Religions',
@@ -102,7 +102,7 @@ export const greece = countryModel({
     lowestPay: by.work.lowestPay.oecdMinimumWage.of(0.501, 2025),
     agreementsCover: by.work.agreementsCover.oecdAgreements.of(0.247, 2024),
     workplaces: by.work.workplaces.eurostatCompanySize.of(
-      { small: 0.4407, middle: 0.2492, large: 0.3101 },
+      { large: 0.3101, middle: 0.2492, small: 0.4407 },
       2024,
       { at: 'sbs_sc_ovw, EMP_NR, B-S_X_O_S94, EL, 2024' },
     ),
@@ -240,7 +240,7 @@ export const greece = countryModel({
       note: 'End of 2025. loans and deposits 0.2, bonds 2.2, shares 0.5 billion dollars. A fund that the country counts outside the state is not in it, nor are the reserves of the central bank.',
     }),
     stateOwesTo: by.state.stateOwesTo.eurostatGov10ddGgd.of(
-      { abroad: 0.7078, central_bank: 0.1001, banks: 0.09427, funds: 0.01004, others: 0.08774 },
+      { abroad: 0.7078, banks: 0.09427, central_bank: 0.1001, funds: 0.01004, others: 0.08774 },
       2025,
       {
         at: 'gov_10dd_ggd, GD, S13, TOTAL, MIO_NAC, EL, 2025, sector2 S2, S121, S122_S123, S124-S129 over S1_S2',
@@ -248,45 +248,45 @@ export const greece = countryModel({
     ),
     invests: by.state.invests.oecdGovernmentAccounts.of(0.04786, 2025),
     stateOwesIn: by.state.stateOwesIn.eurostatDebtCurrency.of(
-      { EUR: 0.99814, USD: 0.00001, other: 0.00185 },
+      { other: 0.00185, EUR: 0.99814, USD: 0.00001 },
       2025,
       { at: 'gov_10dd_dcur, S13, GD, EL, 2025, currency of issue NAC, FOR, EUR, USD' },
     ),
     budgetRule: by.state.budgetRule.euProtocol12.of({ number: 1 }, 2026),
     ruleLimits: joined(
-      by.state.ruleLimits.euProtocol12.of({ union: { debt: 0.6, deficit: 0.03 } }, 2026),
       by.state.ruleLimits.eu20241263.of(
-        { union: { debt_fall: 0.005, debt_fall_high: 0.01 } },
+        { union: { debt_fall_high: 0.01, debt_fall: 0.005 } },
         2026,
       ),
+      by.state.ruleLimits.euProtocol12.of({ union: { debt: 0.6, deficit: 0.03 } }, 2026),
       by.state.ruleLimits.eu20241264.of({ union: { deficit_cut: 0.005 } }, 2026),
     ),
-    ruleYears: by.state.ruleYears.of({ union: { plan: 4, plan_longest: 7 } }, 2026),
+    ruleYears: by.state.ruleYears.of({ union: { plan_longest: 7, plan: 4 } }, 2026),
   },
 
   taxation: normalTaxation.adjusted({
     brings: by.taxation.brings.oecdTaxes.of(
       {
-        income: 0.0681826,
-        social: 0.118303,
-        profit: 0.0304935,
-        consumption: 0.157746,
-        property: 0.0256435,
-        trade: 0.00156949,
         other: 0.00460554,
+        consumption: 0.157746,
+        income: 0.0681826,
+        profit: 0.0304935,
+        property: 0.0256435,
+        social: 0.118303,
+        trade: 0.00156949,
       },
       2025,
       {
         at: words(
           'OECD Global Revenue Statistics (DF_RSGLOBAL), sector S13, 2024, 40.05% of GDP; this kind is ',
           {
-            income: '16.8%',
-            social: '29.1%',
-            profit: '7.5%',
-            consumption: '38.8%',
-            property: '6.3%',
-            trade: '0.4%',
             other: '1.1%',
+            consumption: '38.8%',
+            income: '16.8%',
+            profit: '7.5%',
+            property: '6.3%',
+            social: '29.1%',
+            trade: '0.4%',
           },
           ' of the taxes, applied to tax_revenue',
         ),
@@ -376,59 +376,59 @@ export const greece = countryModel({
     sentHome: by.abroad.sentHome.of(0.00207721, 2025),
     sentAway: by.abroad.sentAway.of(0.012289, 2025),
     exportsBilledIn: by.abroad.exportsBilledIn.of(
-      { USD: 0.2313, EUR: 0.7527, other: 0.01598 },
+      { other: 0.01598, EUR: 0.7527, USD: 0.2313 },
       2023,
       { note: note.exportsBilledIn2 },
     ),
     importsBilledIn: by.abroad.importsBilledIn.of(
-      { USD: 0.3356, EUR: 0.6588, other: 0.005663 },
+      { other: 0.005663, EUR: 0.6588, USD: 0.3356 },
       2023,
       { note: note.importsBilledIn2 },
     ),
     soldAtWorldPrice: by.abroad.soldAtWorldPrice.of(
-      { fuel: 0.149, metals: 0.0427, food: 0.11 },
+      { food: 0.11, fuel: 0.149, metals: 0.0427 },
       2025,
     ),
     boughtAtWorldPrice: by.abroad.boughtAtWorldPrice.of(
-      { fuel: 0.1863, metals: 0.0308, food: 0.1004 },
+      { food: 0.1004, fuel: 0.1863, metals: 0.0308 },
       2025,
     ),
     countryOwnsAbroad: by.abroad.countryOwnsAbroad.imfIipKinds.of(
       {
         all: 1.612,
-        direct: 0.1365,
-        shares: 0.1248,
         bonds: 0.8326,
+        derivatives: 0.03264,
+        direct: 0.1365,
         loans: 0.4003,
         reserves: 0.08499,
-        derivatives: 0.03264,
+        shares: 0.1248,
       },
       2025,
     ),
     countryOwesAbroad: by.abroad.countryOwesAbroad.of(
       {
         all: 3.06,
-        direct: 0.411,
-        shares: 0.2158,
         bonds: 0.1931,
-        loans: 2.236,
         derivatives: 0.00421,
+        direct: 0.411,
+        loans: 2.236,
+        shares: 0.2158,
       },
       2025,
     ),
     earns: by.abroad.earns.of(
       {
         all: 0.03279,
-        direct: 0.01178,
-        shares: 0.00148,
         bonds: 0.0122,
+        direct: 0.01178,
         loans: 0.007112,
         reserves: 0.0002142,
+        shares: 0.00148,
       },
       2025,
     ),
     pays: by.abroad.pays.of(
-      { all: 0.05679, direct: 0.01803, shares: 0.004876, bonds: 0.003343, loans: 0.03054 },
+      { all: 0.05679, bonds: 0.003343, direct: 0.01803, loans: 0.03054, shares: 0.004876 },
       2025,
     ),
     rateOfOtherBanks: estimatedBy(method.policyRateAbroad),
@@ -444,6 +444,10 @@ export const greece = countryModel({
     sellsTo: table.links.sellsTo.GRC,
     holdsBondsOf: table.links.holdsBondsOf.GRC,
     holdsSharesOf: joined(
+      by.links.holdsSharesOf.imfHoldings.of({ other: 857_800_000 }, 2025, {
+        at: 'Sum of 71 smaller pairs of the same source',
+        note: 'All partners each below 0.1% of the GDP of GRC, 71 of them, added up.',
+      }),
       by.links.holdsSharesOf.imfHoldingsMeasured.of(
         {
           BEL: 2_016_000_000,
@@ -473,13 +477,13 @@ export const greece = countryModel({
           }),
         },
       ),
-      by.links.holdsSharesOf.imfHoldings.of({ other: 857_800_000 }, 2025, {
-        at: 'Sum of 71 smaller pairs of the same source',
-        note: 'All partners each below 0.1% of the GDP of GRC, 71 of them, added up.',
-      }),
     ),
     ownsCompaniesIn: table.links.ownsCompaniesIn.GRC,
     banksLendTo: joined(
+      by.links.banksLendTo.bisLbs.of({ other: 16_820_000_000 }, 2025, {
+        at: 'WS_LBS_D_PUB, 2025-Q4, stocks, claims, loans and deposits (G), reporting GR, all countries (5J) less the pairs shown',
+        note: 'All pairs come to 43.2 billion dollars. All loans and deposits abroad of the whole country, not only of banks, are 112.3 billion dollars in the record by kind (2025).',
+      }),
       by.links.banksLendTo.bisLbsMeasured.of(
         {
           BGR: 990_900_000,
@@ -511,10 +515,6 @@ export const greece = countryModel({
           ),
         },
       ),
-      by.links.banksLendTo.bisLbs.of({ other: 16_820_000_000 }, 2025, {
-        at: 'WS_LBS_D_PUB, 2025-Q4, stocks, claims, loans and deposits (G), reporting GR, all countries (5J) less the pairs shown',
-        note: 'All pairs come to 43.2 billion dollars. All loans and deposits abroad of the whole country, not only of banks, are 112.3 billion dollars in the record by kind (2025).',
-      }),
     ),
   },
 
@@ -630,7 +630,7 @@ export const greece = countryModel({
   farms: {
     capitalPerWorker: estimatedBy(method.farmCapital),
     workers: by.farms.workers.of(
-      { employees: 0.1279, employers: 0.07919, alone: 0.682, helping: 0.111 },
+      { alone: 0.682, employees: 0.1279, employers: 0.07919, helping: 0.111 },
       2025,
       { at: 'EMP_TEMP_SEX_STE_ECO_NB, BA:317, ECO_AGGREGATE_AGR, 2025' },
     ),
@@ -690,11 +690,11 @@ export const greece = countryModel({
     eatOutCheaply: estimatedBy(method.eatingOutCheapFill),
     holds: by.households.holds.of(
       {
-        equity_listed: 0.046996,
-        business_unlisted: 0.15922,
-        housing: 0.45328,
-        deposits: 0.29791,
         bonds: 0.015168,
+        business_unlisted: 0.15922,
+        deposits: 0.29791,
+        equity_listed: 0.046996,
+        housing: 0.45328,
         pensions: 0.027425,
       },
       2023,
@@ -724,8 +724,8 @@ export const greece = countryModel({
     livesAs: by.households.livesAs.of(
       {
         alone: 0.08005,
-        couple: 0.1358,
         couple_children: 0.6268,
+        couple: 0.1358,
         parent_alone: 0.02545,
         wider: 0.1319,
       },
@@ -735,8 +735,8 @@ export const greece = countryModel({
           'GED_TWAP_HHT_NB, BA:317, ',
           {
             alone: 'HHT_AGGREGATE_O,',
-            couple: 'HHT_AGGREGATE_C,',
             couple_children: 'HHT_AGGREGATE_K,',
+            couple: 'HHT_AGGREGATE_C,',
             parent_alone: 'HHT_AGGREGATE_L,',
             wider: 'HHT_AGGREGATE_E,',
           },
@@ -746,19 +746,19 @@ export const greece = countryModel({
     ),
     atWorkByHousehold: by.households.atWorkByHousehold.of(
       {
-        women: {
-          alone: 0.801,
-          couple: 0.7521,
-          couple_children: 0.6805,
-          parent_alone: 0.7574,
-          wider: 0.6566,
-        },
         men: {
           alone: 0.8788,
-          couple: 0.9453,
           couple_children: 0.9448,
+          couple: 0.9453,
           parent_alone: 0.9464,
           wider: 0.8122,
+        },
+        women: {
+          alone: 0.801,
+          couple_children: 0.6805,
+          couple: 0.7521,
+          parent_alone: 0.7574,
+          wider: 0.6566,
         },
       },
       2025,
@@ -766,16 +766,16 @@ export const greece = countryModel({
         at: words(
           'GED_PEPR_SEX_HHT_CHL_RT, BA:317, ',
           {
-            'women.alone': 'SEX_F, HHT_AGGREGATE_O,',
             'men.alone': 'SEX_M, HHT_AGGREGATE_O,',
-            'women.couple': 'SEX_F, HHT_AGGREGATE_C,',
-            'men.couple': 'SEX_M, HHT_AGGREGATE_C,',
-            'women.couple_children': 'SEX_F, HHT_AGGREGATE_K,',
             'men.couple_children': 'SEX_M, HHT_AGGREGATE_K,',
-            'women.parent_alone': 'SEX_F, HHT_AGGREGATE_L,',
+            'men.couple': 'SEX_M, HHT_AGGREGATE_C,',
             'men.parent_alone': 'SEX_M, HHT_AGGREGATE_L,',
-            'women.wider': 'SEX_F, HHT_AGGREGATE_E,',
             'men.wider': 'SEX_M, HHT_AGGREGATE_E,',
+            'women.alone': 'SEX_F, HHT_AGGREGATE_O,',
+            'women.couple_children': 'SEX_F, HHT_AGGREGATE_K,',
+            'women.couple': 'SEX_F, HHT_AGGREGATE_C,',
+            'women.parent_alone': 'SEX_F, HHT_AGGREGATE_L,',
+            'women.wider': 'SEX_F, HHT_AGGREGATE_E,',
           },
           ' 2025',
         ),
@@ -789,11 +789,11 @@ export const greece = countryModel({
   homes: {
     tenure: by.homes.tenure.oecdHm13.of(
       {
-        own_outright: 0.6174,
+        other: 0.07277,
         own_mortgage: 0.06433,
+        own_outright: 0.6174,
         rent_market: 0.2356,
         rent_reduced: 0.009891,
-        other: 0.07277,
       },
       2024,
     ),

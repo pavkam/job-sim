@@ -35,7 +35,7 @@ export const southAfrica = countryModel({
     }),
     deathsOfWorkingAge: estimatedBy(method.workingAgeDeathsFromAdultMortality),
     suicides: by.population.suicides.of(22.3, 2021),
-    beliefs: by.population.beliefs.of({ christian: 0.86, muslim: 0.019, other: 0.121 }, 2015, {
+    beliefs: by.population.beliefs.of({ other: 0.121, christian: 0.86, muslim: 0.019 }, 2015, {
       at: 'The World Factbook, edition of January 2026, africa/sf, People and Society: Religions',
       note: 'The Factbook lists: Christian 86%, ancestral, tribal, animist, or other traditional African religions 5.4%, Muslim 1.9%, other 1.5%, nothing in particular 5.2% (2015 est.). We add up the groups it names into seven.',
     }),
@@ -118,7 +118,7 @@ export const southAfrica = countryModel({
       at: 'ILR_CBCT_NOC_RT_A (BA:595), 2019',
     }),
     workplaces: by.work.workplaces.iloWorkplaceSize.of(
-      { small: 0.3843, middle: 0.2851, large: 0.3306 },
+      { large: 0.3306, middle: 0.2851, small: 0.3843 },
       2025,
       {
         at: 'EMP_TEMP_SEX_ECO_EST_NB, BA:595, making, building, mines and power, and market services, 2025',
@@ -136,7 +136,7 @@ export const southAfrica = countryModel({
       method.detailPublishedNurses,
       method.detailSplitUs,
     ),
-    pay: estimatedBy(method.healthPayRelation, method.payByOccupationUsSpread),
+    pay: estimatedBy(method.payByOccupationUsSpread, method.healthPayRelation),
     byIsco: by.jobs.byIsco.of(
       {
         '1': 1_581_233,
@@ -241,7 +241,7 @@ export const southAfrica = countryModel({
     trusted: estimatedBy(method.gapMedianPeers),
     fund: by.state.fund.usIcs2025Measured.of(0, 2025),
     stateOwesTo: by.state.stateOwesTo.imfMfs.of(
-      { abroad: 0.2508, central_bank: 0.02161, banks: 0.2564, funds: 0, others: 0.4711 },
+      { abroad: 0.2508, banks: 0.2564, central_bank: 0.02161, funds: 0, others: 0.4711 },
       2025,
       {
         note: {
@@ -255,7 +255,7 @@ export const southAfrica = countryModel({
     ),
     invests: by.state.invests.oecdGovernmentAccounts.of(0.02299, 2025),
     stateOwesIn: by.state.stateOwesIn.wbPublicDebtCurrency.of(
-      { own: 0.9104, other: 0.0896 },
+      { other: 0.0896, own: 0.9104 },
       2026,
       { at: 'Quarterly Public Sector Debt, DP.DOD.DECN.CR.GG.CD and DP.DOD.DECF.CR.GG.CD, 2026Q1' },
     ),
@@ -264,26 +264,26 @@ export const southAfrica = countryModel({
   taxation: normalTaxation.adjusted({
     brings: by.taxation.brings.oecdTaxes.of(
       {
-        income: 0.0991383,
-        social: 0.00354934,
-        profit: 0.0436462,
-        consumption: 0.096211,
-        property: 0.0170792,
-        trade: 0.0104438,
         other: 0.00854333,
+        consumption: 0.096211,
+        income: 0.0991383,
+        profit: 0.0436462,
+        property: 0.0170792,
+        social: 0.00354934,
+        trade: 0.0104438,
       },
       2025,
       {
         at: words(
           'OECD Global Revenue Statistics (DF_RSGLOBAL), sector S13, 2024, 27.08% of GDP; this kind is ',
           {
-            income: '35.6%',
-            social: '1.3%',
-            profit: '15.7%',
-            consumption: '34.5%',
-            property: '6.1%',
-            trade: '3.7%',
             other: '3.1%',
+            consumption: '34.5%',
+            income: '35.6%',
+            profit: '15.7%',
+            property: '6.1%',
+            social: '1.3%',
+            trade: '3.7%',
           },
           ' of the taxes, applied to tax_revenue',
         ),
@@ -338,59 +338,59 @@ export const southAfrica = countryModel({
     sentHome: by.abroad.sentHome.of(0.00223446, 2025),
     sentAway: by.abroad.sentAway.of(0.00250492, 2025),
     exportsBilledIn: by.abroad.exportsBilledIn.of(
-      { USD: 0.3938, EUR: 0.05887, own: 0.5366, other: 0.01079 },
+      { other: 0.01079, EUR: 0.05887, own: 0.5366, USD: 0.3938 },
       2024,
     ),
     importsBilledIn: estimatedBy(method.billedFill),
     soldAtWorldPrice: by.abroad.soldAtWorldPrice.of(
-      { fuel: 0.0827, metals: 0.2575, food: 0.1068 },
+      { food: 0.1068, fuel: 0.0827, metals: 0.2575 },
       2025,
     ),
     boughtAtWorldPrice: by.abroad.boughtAtWorldPrice.of(
-      { fuel: 0.1935, metals: 0.0242, food: 0.0692 },
+      { food: 0.0692, fuel: 0.1935, metals: 0.0242 },
       2025,
     ),
     countryOwnsAbroad: by.abroad.countryOwnsAbroad.imfIipKinds.of(
       {
         all: 1.451,
-        direct: 0.4308,
-        shares: 0.6557,
         bonds: 0.04119,
+        derivatives: 0.02052,
+        direct: 0.4308,
         loans: 0.1247,
         reserves: 0.1776,
-        derivatives: 0.02052,
+        shares: 0.6557,
       },
       2025,
     ),
     countryOwesAbroad: by.abroad.countryOwesAbroad.of(
       {
         all: 1.187,
-        direct: 0.3061,
-        shares: 0.4316,
         bonds: 0.2236,
-        loans: 0.2042,
         derivatives: 0.02116,
+        direct: 0.3061,
+        loans: 0.2042,
+        shares: 0.4316,
       },
       2025,
     ),
     earns: by.abroad.earns.of(
-      { all: 0.02619, direct: 0.01481, shares: 0.004651, bonds: 0.006727 },
+      { all: 0.02619, bonds: 0.006727, direct: 0.01481, shares: 0.004651 },
       2025,
       {
         at: words(
           'IMF BOP, ZAF, CD_T, ',
-          { all: '_T_F_D4P,', direct: 'D_F_D4P,', shares: 'P_F5_D4S,', bonds: 'P_F3_D41,' },
+          { all: '_T_F_D4P,', bonds: 'P_F3_D41,', direct: 'D_F_D4P,', shares: 'P_F5_D4S,' },
           ' US dollars, 2025',
         ),
       },
     ),
     pays: by.abroad.pays.of(
-      { all: 0.04494, direct: 0.0126, shares: 0.006965, bonds: 0.02538 },
+      { all: 0.04494, bonds: 0.02538, direct: 0.0126, shares: 0.006965 },
       2025,
       {
         at: words(
           'IMF BOP, ZAF, DB_T, ',
-          { all: '_T_F_D4P,', direct: 'D_F_D4P,', shares: 'P_F5_D4S,', bonds: 'P_F3_D41,' },
+          { all: '_T_F_D4P,', bonds: 'P_F3_D41,', direct: 'D_F_D4P,', shares: 'P_F5_D4S,' },
           ' US dollars, 2025',
         ),
       },
@@ -400,47 +400,47 @@ export const southAfrica = countryModel({
       at: 'naio_10_fcp_ii4; c_orig=ZA; all c_dest but its own; ind_ava=J62_63+C26+C28; all ind_use; 2023',
     }),
     stateDebtAbroadIn: by.abroad.stateDebtAbroadIn.of(
-      { USD: 0.9315, EUR: 0.0279, other: 0.04061 },
+      { other: 0.04061, EUR: 0.0279, USD: 0.9315 },
       2025,
     ),
     countryOwnsAbroadIn: estimatedBy(method.currencySharesFilled),
     countryOwesAbroadIn: estimatedBy(method.currencySharesFilled),
     agreements: by.abroad.agreements.wtoRta.of(
       {
-        rta_1086: 2019,
-        rta_1114: 2021,
-        rta_45: 2000,
-        rta_621: 2008,
         rta_7: 2004,
+        rta_45: 2000,
+        rta_91: 2000,
+        rta_621: 2008,
         rta_752: 2016,
         rta_897: 2016,
-        rta_91: 2000,
+        rta_1086: 2019,
+        rta_1114: 2021,
       },
       2026,
       {
         at: words(
           'Export of all agreements, sheet 1, RTA ID ',
           {
-            rta_1086: '1086,',
-            rta_1114: '1114,',
-            rta_45: '45,',
-            rta_621: '621,',
             rta_7: '7,',
+            rta_45: '45,',
+            rta_91: '91,',
+            rta_621: '621,',
             rta_752: '752,',
             rta_897: '897,',
-            rta_91: '91,',
+            rta_1086: '1086,',
+            rta_1114: '1114,',
           },
           ' columns Current signatories, Type and Entry into Force',
         ),
         note: {
-          rta_1086: 'African Continental Free Trade Area (AfCFTA): free trade in goods.',
-          rta_1114: 'United Kingdom - SACU and Mozambique: free trade in goods.',
-          rta_45: 'Southern African Development Community (SADC): free trade in goods.',
-          rta_621: 'EFTA - SACU: free trade in goods.',
           rta_7: 'Southern African Customs Union (SACU): a customs union.',
+          rta_45: 'Southern African Development Community (SADC): free trade in goods.',
+          rta_91: 'EU - South Africa: free trade in goods.',
+          rta_621: 'EFTA - SACU: free trade in goods.',
           rta_752: 'MERCOSUR - SACU: lower customs on some goods.',
           rta_897: 'EU - SADC: free trade in goods.',
-          rta_91: 'EU - South Africa: free trade in goods.',
+          rta_1086: 'African Continental Free Trade Area (AfCFTA): free trade in goods.',
+          rta_1114: 'United Kingdom - SACU and Mozambique: free trade in goods.',
         },
       },
     ),
@@ -452,7 +452,11 @@ export const southAfrica = countryModel({
       at: 'US Treasury TIC, table 3, column for_treas_pos, South Africa, 2025-12: 12260 million dollars',
     }),
     holdsBondsOf: joined(
-      by.links.holdsBondsOf.imfHoldings.of(
+      by.links.holdsBondsOf.imfHoldings.of({ other: 5_585_000_000 }, 2025, {
+        at: 'Sum of 82 smaller pairs of the same source',
+        note: 'All partners each below 0.1% of the GDP of ZAF, 82 of them, added up.',
+      }),
+      by.links.holdsBondsOf.imfHoldingsMeasured.of(
         {
           EGY: 1_440_000_000,
           FRA: 463_600_000,
@@ -466,10 +470,6 @@ export const southAfrica = countryModel({
           note: 'Bonds of the state, banks and companies of {cell} held by residents of ZAF as portfolio (stakes under 10%), end of 2025.',
         },
       ),
-      by.links.holdsBondsOf.imfHoldingsPairsFloor.of({ other: 5_585_000_000 }, 2025, {
-        at: 'Sum of 82 smaller pairs of the same source',
-        note: 'All partners each below 0.1% of the GDP of ZAF, 82 of them, added up.',
-      }),
     ),
     holdsSharesOf: table.links.holdsSharesOf.ZAF,
     ownsCompaniesIn: table.links.ownsCompaniesIn.ZAF,
@@ -523,7 +523,7 @@ export const southAfrica = countryModel({
     valueAdded: withRest(table.industries.valueAdded.ZAF, estimatedBy(method.sectorSplit)),
     paysEmployees: withRest(table.industries.paysEmployees.ZAF, estimatedBy(method.kindPayGroup)),
     workForThemselves: estimatedBy(method.fillMedian),
-    workers: estimatedBy(method.timSplit, method.sectorSplitCluster),
+    workers: estimatedBy(method.sectorSplitCluster, method.timSplit),
     soldToHouseholds: estimatedBy(method.fillMedian),
     soldToTheState: table.industries.soldToTheState.ZAF,
     soldAsInvestment: table.industries.soldAsInvestment.ZAF,
@@ -579,7 +579,7 @@ export const southAfrica = countryModel({
   farms: {
     capitalPerWorker: estimatedBy(method.farmCapital),
     workers: by.farms.workers.of(
-      { employees: 0.9249, employers: 0.04138, alone: 0.02942, helping: 0.00433 },
+      { alone: 0.02942, employees: 0.9249, employers: 0.04138, helping: 0.00433 },
       2024,
       {
         at: 'EMP_TEMP_SEX_STE_ECO_NB, BA:595, ECO_AGGREGATE_AGR, 2024',
@@ -687,8 +687,8 @@ export const southAfrica = countryModel({
     livesAs: by.households.livesAs.of(
       {
         alone: 0.135,
-        couple: 0.09105,
         couple_children: 0.2482,
+        couple: 0.09105,
         parent_alone: 0.06933,
         wider: 0.4564,
       },
@@ -698,8 +698,8 @@ export const southAfrica = countryModel({
           'GED_TWAP_HHT_NB, AA:1810, ',
           {
             alone: 'HHT_AGGREGATE_O,',
-            couple: 'HHT_AGGREGATE_C,',
             couple_children: 'HHT_AGGREGATE_K,',
+            couple: 'HHT_AGGREGATE_C,',
             parent_alone: 'HHT_AGGREGATE_L,',
             wider: 'HHT_AGGREGATE_E,',
           },
@@ -709,19 +709,19 @@ export const southAfrica = countryModel({
     ),
     atWorkByHousehold: by.households.atWorkByHousehold.of(
       {
-        women: {
-          alone: 0.6828,
-          couple: 0.5458,
-          couple_children: 0.4726,
-          parent_alone: 0.4411,
-          wider: 0.3665,
-        },
         men: {
           alone: 0.6753,
-          couple: 0.7614,
           couple_children: 0.7507,
+          couple: 0.7614,
           parent_alone: 0.6417,
           wider: 0.4786,
+        },
+        women: {
+          alone: 0.6828,
+          couple_children: 0.4726,
+          couple: 0.5458,
+          parent_alone: 0.4411,
+          wider: 0.3665,
         },
       },
       2011,
@@ -729,16 +729,16 @@ export const southAfrica = countryModel({
         at: words(
           'GED_PEPR_SEX_HHT_CHL_RT, AA:1810, ',
           {
-            'women.alone': 'SEX_F, HHT_AGGREGATE_O,',
             'men.alone': 'SEX_M, HHT_AGGREGATE_O,',
-            'women.couple': 'SEX_F, HHT_AGGREGATE_C,',
-            'men.couple': 'SEX_M, HHT_AGGREGATE_C,',
-            'women.couple_children': 'SEX_F, HHT_AGGREGATE_K,',
             'men.couple_children': 'SEX_M, HHT_AGGREGATE_K,',
-            'women.parent_alone': 'SEX_F, HHT_AGGREGATE_L,',
+            'men.couple': 'SEX_M, HHT_AGGREGATE_C,',
             'men.parent_alone': 'SEX_M, HHT_AGGREGATE_L,',
-            'women.wider': 'SEX_F, HHT_AGGREGATE_E,',
             'men.wider': 'SEX_M, HHT_AGGREGATE_E,',
+            'women.alone': 'SEX_F, HHT_AGGREGATE_O,',
+            'women.couple_children': 'SEX_F, HHT_AGGREGATE_K,',
+            'women.couple': 'SEX_F, HHT_AGGREGATE_C,',
+            'women.parent_alone': 'SEX_F, HHT_AGGREGATE_L,',
+            'women.wider': 'SEX_F, HHT_AGGREGATE_E,',
           },
           ' 2011',
         ),

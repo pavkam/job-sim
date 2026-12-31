@@ -3,8 +3,9 @@
 // in data/raw/debt (downloaded by this script unless RESUME=1). Writes data/effects/household_debt.csv and
 // data/sources/household_debt.csv. Downloads are data: they are parsed, never executed. Needs pdftotext.
 import { execFileSync } from 'node:child_process';
-import { existsSync, mkdirSync, writeFileSync } from 'node:fs';
+import { mkdirSync } from 'node:fs';
 import { curl } from './lib/download.mjs';
+import { existsSync, save, writeFileSync } from './lib/tables.mjs';
 
 const RAW = 'data/raw/debt';
 const READ = '2026-12-29';
@@ -121,3 +122,4 @@ const effHead = 'effect_id,cause,outcome,form,default,low,high,unit,lag_months,a
 writeFileSync('data/effects/household_debt.csv', [effHead, ...EFFECTS.map(e => [e.id, e.cause, e.outcome, e.form, e.d, e.lo, e.hi, e.unit, 0, e.applies, e.src.join('|'), e.loc, e.conf, e.note].map(q).join(','))].join('\n') + '\n');
 writeFileSync('data/sources/household_debt.csv', ['source_id,title,publisher,url,accessed,licence', ...SOURCES.map(([id, title, pub, url]) => [id, title, pub, url, READ, 'quoted for figures; working paper or article, free to read'].map(q).join(','))].join('\n') + '\n');
 console.log(EFFECTS.length + ' effects, ' + SOURCES.length + ' sources');
+await save();

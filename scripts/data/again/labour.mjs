@@ -2,12 +2,12 @@
  * Calculates our labour estimates again, from the words of data/methods/labour.csv and the facts they start from.
  * Written before reading the scripts that made them. Prints what differs; `--write` writes data/checks/again_model_labour.csv.
  */
-import { readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import {
   agrees, countries, facts, known, groups, median, occupations, root, sectors, similar, sum, table, valueOf,
 } from './facts.mjs';
 import { byBoth, byBusiness, byOccupation, occupationOf, sectorOf, surveyOf } from './surveys.mjs';
+import { readFileSync, readdirSync, writeFileSync, save } from '../lib/tables.mjs';
 
 export const results = [];
 const compare = (method, fact, mine, rounding) => results.push({ method, fact, mine, rounding });
@@ -461,8 +461,8 @@ function writeChecks(skipped) {
   const rows = [];
   const reread = new Set(
     readdirSync(join(root, 'data/checks'))
-      .filter(name => name.startsWith('again_') && !name.startsWith('again_model'))
       .flatMap(name => table(`data/checks/${name}`))
+      .filter(row => row.checked_by !== 'model-architect-1' && ['recalculated', 'source_reread', 'second_source'].includes(row.check))
       .map(row => [row.iso3, row.indicator, row.category].join('/')),
   );
   const mine = results.filter(({ method }) => !skipped.includes(method));
@@ -500,3 +500,4 @@ if (process.argv[2] === '--write') {
     for (const r of off.sort((a, b) => gap(b) - gap(a)).slice(0, Number(process.env.SHOW ?? 5))) {console.log('  ', r.fact.iso3, r.fact.category, 'ours', r.fact.value, 'again', r.mine.toPrecision(6));}
   }
 }
+await save();

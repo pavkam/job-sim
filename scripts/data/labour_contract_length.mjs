@@ -4,10 +4,11 @@
  * Writes data/{facts,checks,sources,methods}/labour_contract_length.csv and data/episodes/{,checks/}labour_contract_length.csv.
  * Run: node scripts/data/labour_contract_length.mjs  (RESUME=1 reuses the download)
  */
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
-import { quote, readTable } from './lib/csv.mjs';
+import { mkdirSync } from 'node:fs';
+import { quote } from './lib/csv.mjs';
 import { donors, median } from './lib/fill.mjs';
 import { curl } from './lib/download.mjs';
+import { existsSync, readFileSync, readTable, save, writeFileSync } from './lib/tables.mjs';
 
 const ME = 'researcher-1';
 const today = new Date().toISOString().slice(0, 10);
@@ -90,3 +91,4 @@ table('data/methods/' + OWN, 'method_id,title,explanation,formula,inputs', [
 console.log(own.size, 'measured,', facts.length - own.size, 'filled');
 console.log([...own].map(([c, v]) => c + ' ' + v).join(', '));
 console.log(then.map((r) => r.slice(0, 6).join(' ')).join('\n'));
+await save();

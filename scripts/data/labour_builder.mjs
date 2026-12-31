@@ -4,9 +4,9 @@
  * The speed is fitted to the Anthropic Economic Index: the share of jobs with at least a quarter of their tasks seen in use.
  * Writes data/effects/labour_builder.csv. Run: node scripts/data/labour_builder.mjs  (RESUME=1 reuses data/raw/aei_exposure/)
  */
-import { existsSync } from 'node:fs';
-import { mkdir, readFile, writeFile } from 'node:fs/promises';
+import { mkdir } from 'node:fs/promises';
 import { fetchOpen } from './lib/download.mjs';
+import { existsSync, readFile, save, writeFile } from './lib/tables.mjs';
 
 const RAW = 'data/raw/aei_exposure';
 const UA = 'Mozilla/5.0 (compatible; open-data-research/1.0)';
@@ -146,3 +146,4 @@ const effects = [
 ];
 const head = 'effect_id,cause,outcome,form,default,low,high,unit,lag_months,applies_to,source_ids,locator,confidence,note';
 await writeFile('data/effects/labour_builder.csv', head + '\n' + effects.map((e) => e.map((v, i) => ([7, 11, 13].includes(i) ? q(v) : v)).join(',')).join('\n') + '\n');
+await save();

@@ -3,8 +3,8 @@
 // Every GDP fact gets a second_source row (UN against the World Bank's own series for that year). For countries with an open difference
 // between the World Bank and the IMF WEO, the IMF value for the same year is shown beside them, so one can see which source the UN sides with.
 // Usage: node tests/evidence/gdp_third_source.mjs data/raw/un_sna/f1.bin
-import { readdirSync } from 'node:fs';
-import { readCsv, writeCsv, getText, wdi, pool } from './lib.mjs';
+import { readdirSync } from '../../scripts/data/lib/tables.mjs';
+import { readCsv, save, writeCsv, getText, wdi, pool } from './lib.mjs';
 import { loadUn } from './un_sna_lib.mjs';
 
 const { un, iso } = loadUn(process.argv[2]);
@@ -121,3 +121,4 @@ process.stdout.write(
     sides.world_bank.join(' ') +
     '\n',
 );
+await save();

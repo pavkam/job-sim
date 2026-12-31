@@ -4,9 +4,10 @@
 // household_import_share: the part of it from other countries. Trade and transport margins stand with shops and transport,
 // as FIGARO books them. What visitors from abroad buy is inside, what residents buy on trips abroad is not, and taxes on
 // products are left out. Only the 50 economies of FIGARO, never filled from others. RESUME=1 uses the saved downloads.
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
-import { readTable, toCsv } from './lib/csv.mjs';
+import { mkdirSync } from 'node:fs';
+import { toCsv } from './lib/csv.mjs';
 import { curl } from './lib/download.mjs';
+import { existsSync, readFileSync, readTable, save, writeFileSync } from './lib/tables.mjs';
 
 const RAW = 'data/raw/figaro';
 const READ = '2026-12-30';
@@ -121,3 +122,4 @@ out('methods', ['method_id', 'title', 'explanation', 'formula', 'inputs'], [
   { method_id: 'm_household_import', title: 'How much of it is made abroad', explanation: "Of what households buy from a kind of business, the part that is made in another country, from the same tables. A home-made product with foreign parts counts as home-made.", formula: 'bought from makers abroad / bought from all makers', inputs: 'eurostat_figaro' },
 ]);
 console.log(facts.length, report.join(', '));
+await save();

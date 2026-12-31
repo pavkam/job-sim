@@ -9,23 +9,23 @@ import type { ByCountry } from '../../kit/estimate';
 const listIloHouseholdWork = guesses(
   'share',
   from.iloHouseholdWork,
-  'GED_TWAP_HHT_NB and GED_PEPR_SEX_HHT_CHL_RT, BA:453, {year}',
-  { error: noneKnown, note: note.otherEarnerShare8, method: method.otherEarner },
+  'GED_TWAP_HHT_NB and GED_PEPR_SEX_HHT_CHL_RT, BA:15715, {year}',
+  { error: noneKnown, note: note.otherEarnerShare5, method: method.otherEarner },
 );
 const listIloHouseholdWorkOtherEarnerFilled = guesses(
   'share',
   from.iloHouseholdWork,
   'The middle one of 41 places',
-  { error: noneKnown, note: note.otherEarnerShare6, method: method.otherEarnerFilled },
+  { error: noneKnown, note: note.otherEarnerShare3, method: method.otherEarnerFilled },
 );
 
 const shared = listIloHouseholdWorkOtherEarnerFilled.of(0.5705, 2025, {
   at: 'The middle one of 8 places',
-  note: note.otherEarnerShare7,
+  note: note.otherEarnerShare4,
 });
 const shared2 = listIloHouseholdWorkOtherEarnerFilled.of(0.6703, 2025, {
   at: 'The middle one of 25 places',
-  note: note.otherEarnerShare5,
+  note: note.otherEarnerShare2,
 });
 const shared3 = listIloHouseholdWorkOtherEarnerFilled.of(0.6446, 2025, {
   at: 'The middle one of 15 places',
@@ -33,7 +33,7 @@ const shared3 = listIloHouseholdWorkOtherEarnerFilled.of(0.6446, 2025, {
 });
 const shared4 = listIloHouseholdWorkOtherEarnerFilled.of(0.6107, 2025, {
   at: 'The middle one of 19 places',
-  note: note.otherEarnerShare4,
+  note: note.otherEarnerShare,
 });
 const shared5 = listIloHouseholdWorkOtherEarnerFilled.of(0.4501, 2025, {
   at: 'The middle one of 6 places',
@@ -41,7 +41,7 @@ const shared5 = listIloHouseholdWorkOtherEarnerFilled.of(0.4501, 2025, {
 });
 const shared6 = listIloHouseholdWorkOtherEarnerFilled.of(0.65, 2025, {
   at: 'The middle one of 16 places',
-  note: note.otherEarnerShare3,
+  note: 'Filled. The middle one of 16 places of the same income level in Africa. No rule reads it yet',
 });
 const shared7 = listIloHouseholdWorkOtherEarnerFilled.of(0.6107, 2025, {
   at: 'The middle one of 38 places',
@@ -49,10 +49,7 @@ const shared7 = listIloHouseholdWorkOtherEarnerFilled.of(0.6107, 2025, {
 });
 
 export const otherEarner = {
-  USA: listIloHouseholdWork.of(0.6544, 2025),
-  AFG: listIloHouseholdWork.of(0.3311, 2020, {
-    at: 'GED_TWAP_HHT_NB and GED_PEPR_SEX_HHT_CHL_RT, BA:15715, 2020',
-  }),
+  AFG: listIloHouseholdWork.of(0.3311, 2020),
   AGO: listIloHouseholdWork.of(0.6811, 2025, {
     at: 'GED_TWAP_HHT_NB and GED_PEPR_SEX_HHT_CHL_RT, BA:13951, 2025',
   }),
@@ -90,7 +87,7 @@ export const otherEarner = {
   }),
   BHS: listIloHouseholdWorkOtherEarnerFilled.of(0.6232, 2025, {
     at: 'The middle one of 11 places',
-    note: note.otherEarnerShare,
+    note: 'Filled. The middle one of 11 places of the same income level in Americas. No rule reads it yet',
   }),
   BIH: listIloHouseholdWork.of(0.4734, 2014, {
     at: 'GED_TWAP_HHT_NB and GED_PEPR_SEX_HHT_CHL_RT, BA:493, 2014',
@@ -459,10 +456,13 @@ export const otherEarner = {
   URY: listIloHouseholdWork.of(0.7023, 2024, {
     at: 'GED_TWAP_HHT_NB and GED_PEPR_SEX_HHT_CHL_RT, BA:16753, 2024',
   }),
+  USA: listIloHouseholdWork.of(0.6544, 2025, {
+    at: 'GED_TWAP_HHT_NB and GED_PEPR_SEX_HHT_CHL_RT, BA:453, 2025',
+  }),
   UZB: shared7,
   VCT: listIloHouseholdWorkOtherEarnerFilled.of(0.6049, 2025, {
     at: 'The middle one of 15 places',
-    note: note.otherEarnerShare2,
+    note: 'Filled. The middle one of 15 places of the same income level in Americas. No rule reads it yet',
   }),
   VEN: listIloHouseholdWork.of(0.6789, 2017, {
     at: 'GED_TWAP_HHT_NB and GED_PEPR_SEX_HHT_CHL_RT, BA:382, 2017',

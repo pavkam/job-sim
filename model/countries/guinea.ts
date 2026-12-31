@@ -34,7 +34,7 @@ export const guinea = countryModel({
     deathsOfWorkingAge: estimatedBy(method.workingAgeDeathsFromAdultMortality),
     suicides: by.population.suicides.of(4.82, 2021),
     beliefs: by.population.beliefs.of(
-      { christian: 0.134, muslim: 0.852, unaffiliated: 0.012, other: 0.002 },
+      { other: 0.002, christian: 0.134, muslim: 0.852, unaffiliated: 0.012 },
       2018,
       {
         at: 'The World Factbook, edition of January 2026, africa/gv, People and Society: Religions',
@@ -123,7 +123,7 @@ export const guinea = countryModel({
       by.jobs.workers.of({ doctors: 0.00068 }, 2022),
       estimatedBy(method.occupationSplitOwn, method.detailPublishedNurses, method.detailSplitUs),
     ),
-    pay: estimatedBy(method.healthPayRelation, method.payByOccupationUsSpread),
+    pay: estimatedBy(method.payByOccupationUsSpread, method.healthPayRelation),
     byIsco: by.jobs.byIsco.of(
       {
         '1': 25_824,
@@ -218,26 +218,26 @@ export const guinea = countryModel({
   taxation: normalTaxation.adjusted({
     brings: by.taxation.brings.oecdTaxes.of(
       {
-        income: 0.00773167,
-        social: 0,
-        profit: 0.0152244,
-        consumption: 0.05367,
-        property: 0.000558762,
-        trade: 0.0299578,
         other: 0.00241714,
+        consumption: 0.05367,
+        income: 0.00773167,
+        profit: 0.0152244,
+        property: 0.000558762,
+        social: 0,
+        trade: 0.0299578,
       },
       2025,
       {
         at: words(
           'OECD Global Revenue Statistics (DF_RSGLOBAL), sector S1311, 2024, 13.60% of GDP; this kind is ',
           {
-            income: '7.1%',
-            social: '0.0%',
-            profit: '13.9%',
-            consumption: '49.0%',
-            property: '0.5%',
-            trade: '27.3%',
             other: '2.2%',
+            consumption: '49.0%',
+            income: '7.1%',
+            profit: '13.9%',
+            property: '0.5%',
+            social: '0.0%',
+            trade: '27.3%',
           },
           ' of the taxes, applied to tax_revenue',
         ),
@@ -300,24 +300,24 @@ export const guinea = countryModel({
     exportsBilledIn: estimatedBy(method.billedFill),
     importsBilledIn: estimatedBy(method.billedFill),
     soldAtWorldPrice: by.abroad.soldAtWorldPrice.of(
-      { fuel: 0.0031, metals: 0.3127, food: 0.0394 },
+      { food: 0.0394, fuel: 0.0031, metals: 0.3127 },
       2016,
       {
         at: words(
           'World Bank ',
-          { fuel: 'TX.VAL.FUEL.ZS.UN', metals: 'TX.VAL.MMTL.ZS.UN', food: 'TX.VAL.FOOD.ZS.UN' },
+          { food: 'TX.VAL.FOOD.ZS.UN', fuel: 'TX.VAL.FUEL.ZS.UN', metals: 'TX.VAL.MMTL.ZS.UN' },
           ' x TX.VAL.MRCH.CD.WT / BX.GSR.GNFS.CD, mean of 2014, 2015, 2016',
         ),
         note: 'Old: the country has not reported its trade since 2016.',
       },
     ),
     boughtAtWorldPrice: by.abroad.boughtAtWorldPrice.of(
-      { fuel: 0.1662, metals: 0.0034, food: 0.2086 },
+      { food: 0.2086, fuel: 0.1662, metals: 0.0034 },
       2016,
       {
         at: words(
           'World Bank ',
-          { fuel: 'TM.VAL.FUEL.ZS.UN', metals: 'TM.VAL.MMTL.ZS.UN', food: 'TM.VAL.FOOD.ZS.UN' },
+          { food: 'TM.VAL.FOOD.ZS.UN', fuel: 'TM.VAL.FUEL.ZS.UN', metals: 'TM.VAL.MMTL.ZS.UN' },
           ' x TM.VAL.MRCH.CD.WT / BM.GSR.GNFS.CD, mean of 2014, 2015, 2016',
         ),
         note: 'Old: the country has not reported its trade since 2016.',
@@ -326,62 +326,62 @@ export const guinea = countryModel({
     countryOwnsAbroad: by.abroad.countryOwnsAbroad.imfIipKinds.of(
       {
         all: 0.4843,
-        direct: 0.0004693,
-        shares: 0.000005575,
         bonds: 0.000659,
+        derivatives: 0,
+        direct: 0.0004693,
         loans: 0.4072,
         reserves: 0.07596,
-        derivatives: 0,
+        shares: 0.000005575,
       },
       2025,
     ),
     countryOwesAbroad: by.abroad.countryOwesAbroad.of(
       {
         all: 0.6133,
-        direct: 0.352,
-        shares: 0.001459,
         bonds: 0.002514,
-        loans: 0.2573,
         derivatives: 0,
+        direct: 0.352,
+        loans: 0.2573,
+        shares: 0.001459,
       },
       2025,
     ),
     earns: by.abroad.earns.of(
       {
         all: 0.0003076,
-        direct: 0.00009296,
-        shares: 0,
         bonds: 0.00007536,
+        direct: 0.00009296,
         loans: 0.00009259,
         reserves: 0.00004374,
+        shares: 0,
       },
       2025,
     ),
     pays: by.abroad.pays.of(
-      { all: 0.03699, direct: 0.0318, shares: 0.002366, bonds: 0.001604, loans: 0.001218 },
+      { all: 0.03699, bonds: 0.001604, direct: 0.0318, loans: 0.001218, shares: 0.002366 },
       2025,
     ),
     rateOfOtherBanks: estimatedBy(method.policyRateAbroad),
     stateDebtAbroadIn: by.abroad.stateDebtAbroadIn.of(
-      { USD: 0.4346, EUR: 0.4201, other: 0.1453 },
+      { other: 0.1453, EUR: 0.4201, USD: 0.4346 },
       2025,
     ),
     countryOwnsAbroadIn: estimatedBy(method.currencySharesFilled),
     countryOwesAbroadIn: estimatedBy(method.currencySharesFilled),
     agreements: by.abroad.agreements.wtoRta.of(
-      { rta_1086: 2019, rta_146: 1989, rta_36: 1995 },
+      { rta_36: 1995, rta_146: 1989, rta_1086: 2019 },
       2026,
       {
         at: words(
           'Export of all agreements, sheet 1, RTA ID ',
-          { rta_1086: '1086,', rta_146: '146,', rta_36: '36,' },
+          { rta_36: '36,', rta_146: '146,', rta_1086: '1086,' },
           ' columns Current signatories, Type and Entry into Force',
         ),
         note: {
-          rta_1086: 'African Continental Free Trade Area (AfCFTA): free trade in goods.',
+          rta_36: 'Economic Community of West African States (ECOWAS): a customs union.',
           rta_146:
             'Global System of Trade Preferences among Developing Countries (GSTP): lower customs on some goods.',
-          rta_36: 'Economic Community of West African States (ECOWAS): a customs union.',
+          rta_1086: 'African Continental Free Trade Area (AfCFTA): free trade in goods.',
         },
       },
     ),
@@ -390,15 +390,15 @@ export const guinea = countryModel({
   links: {
     sellsTo: table.links.sellsTo.GIN,
     ownsCompaniesIn: joined(
-      by.links.ownsCompaniesIn.imfDip.of({ NLD: 45_830_000, USA: 766_000_000 }, 2025, {
+      by.links.ownsCompaniesIn.imfDip.of({ other: 104_100_000 }, 2025, {
+        at: 'IMF DIP, reported by partners, INWD_D_NETLA_FALL_ALL, counterpart GIN, sum of 68 small pairs',
+        note: 'All pairs come to 0.9 billion dollars, and the total of direct investment abroad in the record by kind to 0 billion dollars (2025), a difference of 0.9 billion dollars. Two things make that total larger: it leaves in the loans that companies abroad gave to their owners here, which this table takes off, and some countries value companies there at market prices and here by the books, as the USA does.',
+      }),
+      by.links.ownsCompaniesIn.imfDipMeasured.of({ NLD: 45_830_000, USA: 766_000_000 }, 2025, {
         note: words('GIN does not report, so this is what ', {
           NLD: 'NLD reports. Many companies there only pass the money on to other countries.',
           USA: 'USA reports.',
         }),
-      }),
-      by.links.ownsCompaniesIn.imfDipCompaniesOther.of({ other: 104_100_000 }, 2025, {
-        at: 'IMF DIP, reported by partners, INWD_D_NETLA_FALL_ALL, counterpart GIN, sum of 68 small pairs',
-        note: 'All pairs come to 0.9 billion dollars, and the total of direct investment abroad in the record by kind to 0 billion dollars (2025), a difference of 0.9 billion dollars. Two things make that total larger: it leaves in the loans that companies abroad gave to their owners here, which this table takes off, and some countries value companies there at market prices and here by the books, as the USA does.',
       }),
     ),
   },
@@ -468,7 +468,7 @@ export const guinea = countryModel({
     workForThemselves: estimatedBy(method.fillMedian),
     workers: estimatedBy(method.sectorSplitCluster),
     soldToHouseholds: estimatedBy(method.fillMedian),
-    soldAbroad: estimatedBy(method.miningExportShare, method.fillMedian),
+    soldAbroad: estimatedBy(method.fillMedian, method.miningExportShare),
     groups: estimatedBy(method.groupBySectorCluster),
     buildsFor: estimatedBy(method.constructionShareFill),
     capital: estimatedBy(method.capitalFill),
@@ -501,7 +501,7 @@ export const guinea = countryModel({
   farms: {
     capitalPerWorker: estimatedBy(method.farmCapital),
     workers: by.farms.workers.of(
-      { employees: 0.0175, employers: 0.003113, alone: 0.8018, helping: 0.1775 },
+      { alone: 0.8018, employees: 0.0175, employers: 0.003113, helping: 0.1775 },
       2014,
       { at: 'EMP_TEMP_SEX_STE_ECO_NB, AA:14067, ECO_AGGREGATE_AGR, 2014' },
     ),

@@ -36,7 +36,7 @@ export const thailand = countryModel({
     deathsOfWorkingAge: estimatedBy(method.workingAgeDeathsFromAdultMortality),
     suicides: by.population.suicides.of(16.59, 2021),
     beliefs: by.population.beliefs.of(
-      { christian: 0.012, muslim: 0.054, buddhist: 0.925, other: 0.009 },
+      { other: 0.009, buddhist: 0.925, christian: 0.012, muslim: 0.054 },
       2021,
       {
         at: 'The World Factbook, edition of January 2026, east-n-southeast-asia/th, People and Society: Religions',
@@ -134,7 +134,7 @@ export const thailand = countryModel({
       by.jobs.workers.of({ doctors: 0.000961 }, 2021),
       estimatedBy(method.occupationSplitOwn, method.detailPublishedNurses, method.detailSplitUs),
     ),
-    pay: estimatedBy(method.healthPayRelation, method.payByOccupationUsSpread),
+    pay: estimatedBy(method.payByOccupationUsSpread, method.healthPayRelation),
     byIsco: by.jobs.byIsco.of(
       {
         '1': 1_337_637,
@@ -241,12 +241,12 @@ export const thailand = countryModel({
       note: 'End of 2025. loans and deposits 2.9, bonds 0.0, shares 19.2 billion dollars. A fund that the country counts outside the state is not in it, nor are the reserves of the central bank.',
     }),
     stateOwesTo: by.state.stateOwesTo.imfMfs.of(
-      { abroad: 0.08538, central_bank: 0.0369, banks: 0.446, funds: 0.3691, others: 0.06265 },
+      { abroad: 0.08538, banks: 0.446, central_bank: 0.0369, funds: 0.3691, others: 0.06265 },
       2025,
     ),
     invests: by.state.invests.wbInvestmentByOwner.of(0.06133, 2025),
     stateOwesIn: by.state.stateOwesIn.wbPublicDebtCurrency.of(
-      { own: 0.99293, other: 0.00707 },
+      { other: 0.00707, own: 0.99293 },
       2026,
     ),
     budgetRule: by.state.budgetRule.imfFiscalRulesWb.of({ unread: 1 }, 2021, {
@@ -257,26 +257,26 @@ export const thailand = countryModel({
   taxation: normalTaxation.adjusted({
     brings: by.taxation.brings.oecdTaxes.of(
       {
-        income: 0.0198966,
-        social: 0.010228,
-        profit: 0.0408606,
-        consumption: 0.0874887,
-        property: 0.00421526,
-        trade: 0.00572596,
         other: 0.00106082,
+        consumption: 0.0874887,
+        income: 0.0198966,
+        profit: 0.0408606,
+        property: 0.00421526,
+        social: 0.010228,
+        trade: 0.00572596,
       },
       2025,
       {
         at: words(
           'OECD Global Revenue Statistics (DF_RSGLOBAL), sector S13, 2024, 17.06% of GDP; this kind is ',
           {
-            income: '11.7%',
-            social: '6.0%',
-            profit: '24.1%',
-            consumption: '51.6%',
-            property: '2.5%',
-            trade: '3.4%',
             other: '0.6%',
+            consumption: '51.6%',
+            income: '11.7%',
+            profit: '24.1%',
+            property: '2.5%',
+            social: '6.0%',
+            trade: '3.4%',
           },
           ' of the taxes, applied to tax_revenue',
         ),
@@ -352,71 +352,71 @@ export const thailand = countryModel({
     sentHome: by.abroad.sentHome.of(0.0202803, 2025),
     sentAway: by.abroad.sentAway.of(0.0180721, 2025),
     exportsBilledIn: by.abroad.exportsBilledIn.of(
-      { USD: 0.761, EUR: 0.023, own: 0.158, other: 0.058 },
+      { other: 0.058, EUR: 0.023, own: 0.158, USD: 0.761 },
       2023,
       { note: note.exportsBilledIn5 },
     ),
     importsBilledIn: by.abroad.importsBilledIn.of(
-      { USD: 0.786, EUR: 0.038, own: 0.083, other: 0.093 },
+      { other: 0.093, EUR: 0.038, own: 0.083, USD: 0.786 },
       2023,
       { note: 'Trade in goods. The Chinese yuan has 3%, inside other.' },
     ),
     soldAtWorldPrice: by.abroad.soldAtWorldPrice.of(
-      { fuel: 0.0267, metals: 0.0241, food: 0.1188 },
+      { food: 0.1188, fuel: 0.0267, metals: 0.0241 },
       2025,
     ),
     boughtAtWorldPrice: by.abroad.boughtAtWorldPrice.of(
-      { fuel: 0.1419, metals: 0.0398, food: 0.0596 },
+      { food: 0.0596, fuel: 0.1419, metals: 0.0398 },
       2025,
     ),
     countryOwnsAbroad: by.abroad.countryOwnsAbroad.imfIipKinds.of(
       {
         all: 1.329,
-        direct: 0.3978,
-        shares: 0.1814,
         bonds: 0.07976,
+        derivatives: 0.0101,
+        direct: 0.3978,
         loans: 0.1712,
         reserves: 0.4885,
-        derivatives: 0.0101,
+        shares: 0.1814,
       },
       2025,
     ),
     countryOwesAbroad: by.abroad.countryOwesAbroad.of(
       {
         all: 1.112,
-        direct: 0.6379,
-        shares: 0.1472,
         bonds: 0.0892,
-        loans: 0.2294,
         derivatives: 0.008366,
+        direct: 0.6379,
+        loans: 0.2294,
+        shares: 0.1472,
       },
       2025,
     ),
     earns: by.abroad.earns.of(
-      { all: 0.03169, direct: 0.01306, shares: 0.002226, bonds: 0.00202, loans: 0.01439 },
+      { all: 0.03169, bonds: 0.00202, direct: 0.01306, loans: 0.01439, shares: 0.002226 },
       2025,
       {
         at: words(
           'IMF BOP, THA, CD_T, ',
           {
             all: '_T_F_D4P,',
-            direct: 'D_F_D4P,',
-            shares: 'P_F5_D4S,',
             bonds: 'P_F3_D41,',
+            direct: 'D_F_D4P,',
             loans: 'O_F_D4P,',
+            shares: 'P_F5_D4S,',
           },
           ' US dollars, 2025',
         ),
       },
     ),
     pays: by.abroad.pays.of(
-      { all: 0.05113, direct: 0.04114, shares: 0.005123, bonds: 0.001493, loans: 0.003373 },
+      { all: 0.05113, bonds: 0.001493, direct: 0.04114, loans: 0.003373, shares: 0.005123 },
       2025,
     ),
     rateOfOtherBanks: estimatedBy(method.policyRateAbroad),
     sellsMachines: estimatedBy(method.machineExportSplit),
     stateDebtAbroadIn: by.abroad.stateDebtAbroadIn.of(
-      { USD: 0.9508, EUR: 0.000075, other: 0.04915 },
+      { other: 0.04915, EUR: 0.000075, USD: 0.9508 },
       2025,
       {
         note: words(
@@ -441,6 +441,10 @@ export const thailand = countryModel({
     }),
     holdsBondsOf: table.links.holdsBondsOf.THA,
     holdsSharesOf: joined(
+      by.links.holdsSharesOf.imfHoldings.of({ other: 5_161_000_000 }, 2025, {
+        at: 'Sum of 82 smaller pairs of the same source',
+        note: 'All partners each below 0.1% of the GDP of THA, 82 of them, added up.',
+      }),
       by.links.holdsSharesOf.imfHoldingsMeasured.of(
         {
           CHN: 583_200_000,
@@ -472,10 +476,6 @@ export const thailand = countryModel({
           }),
         },
       ),
-      by.links.holdsSharesOf.imfHoldings.of({ other: 5_161_000_000 }, 2025, {
-        at: 'Sum of 82 smaller pairs of the same source',
-        note: 'All partners each below 0.1% of the GDP of THA, 82 of them, added up.',
-      }),
     ),
     ownsCompaniesIn: table.links.ownsCompaniesIn.THA,
   },
@@ -563,7 +563,7 @@ export const thailand = countryModel({
   farms: {
     capitalPerWorker: estimatedBy(method.farmCapital),
     workers: by.farms.workers.of(
-      { employees: 0.08096, employers: 0.01722, alone: 0.5753, helping: 0.3265 },
+      { alone: 0.5753, employees: 0.08096, employers: 0.01722, helping: 0.3265 },
       2025,
       { at: 'EMP_TEMP_SEX_STE_ECO_NB, BA:741, ECO_AGGREGATE_AGR, 2025' },
     ),
@@ -675,8 +675,8 @@ export const thailand = countryModel({
     livesAs: by.households.livesAs.of(
       {
         alone: 0.1357,
-        couple: 0.1815,
         couple_children: 0.282,
+        couple: 0.1815,
         parent_alone: 0.03521,
         wider: 0.3656,
       },
@@ -686,8 +686,8 @@ export const thailand = countryModel({
           'GED_TWAP_HHT_NB, BA:741, ',
           {
             alone: 'HHT_AGGREGATE_O,',
-            couple: 'HHT_AGGREGATE_C,',
             couple_children: 'HHT_AGGREGATE_K,',
+            couple: 'HHT_AGGREGATE_C,',
             parent_alone: 'HHT_AGGREGATE_L,',
             wider: 'HHT_AGGREGATE_E,',
           },
@@ -697,19 +697,19 @@ export const thailand = countryModel({
     ),
     atWorkByHousehold: by.households.atWorkByHousehold.of(
       {
-        women: {
-          alone: 0.9046,
-          couple: 0.8232,
-          couple_children: 0.7565,
-          parent_alone: 0.8148,
-          wider: 0.7756,
-        },
         men: {
           alone: 0.9433,
-          couple: 0.9674,
           couple_children: 0.9736,
+          couple: 0.9674,
           parent_alone: 0.937,
           wider: 0.921,
+        },
+        women: {
+          alone: 0.9046,
+          couple_children: 0.7565,
+          couple: 0.8232,
+          parent_alone: 0.8148,
+          wider: 0.7756,
         },
       },
       2021,
@@ -717,16 +717,16 @@ export const thailand = countryModel({
         at: words(
           'GED_PEPR_SEX_HHT_CHL_RT, BA:741, ',
           {
-            'women.alone': 'SEX_F, HHT_AGGREGATE_O,',
             'men.alone': 'SEX_M, HHT_AGGREGATE_O,',
-            'women.couple': 'SEX_F, HHT_AGGREGATE_C,',
-            'men.couple': 'SEX_M, HHT_AGGREGATE_C,',
-            'women.couple_children': 'SEX_F, HHT_AGGREGATE_K,',
             'men.couple_children': 'SEX_M, HHT_AGGREGATE_K,',
-            'women.parent_alone': 'SEX_F, HHT_AGGREGATE_L,',
+            'men.couple': 'SEX_M, HHT_AGGREGATE_C,',
             'men.parent_alone': 'SEX_M, HHT_AGGREGATE_L,',
-            'women.wider': 'SEX_F, HHT_AGGREGATE_E,',
             'men.wider': 'SEX_M, HHT_AGGREGATE_E,',
+            'women.alone': 'SEX_F, HHT_AGGREGATE_O,',
+            'women.couple_children': 'SEX_F, HHT_AGGREGATE_K,',
+            'women.couple': 'SEX_F, HHT_AGGREGATE_C,',
+            'women.parent_alone': 'SEX_F, HHT_AGGREGATE_L,',
+            'women.wider': 'SEX_F, HHT_AGGREGATE_E,',
           },
           ' 2021',
         ),

@@ -31,7 +31,7 @@ export const czechRepublic = countryModel({
     deathsOfWorkingAge: estimatedBy(method.workingAgeDeathsFromAdultMortality),
     suicides: by.population.suicides.of(13.33, 2021),
     beliefs: by.population.beliefs.of(
-      { christian: 0.13, unaffiliated: 0.569, other: 0.301 },
+      { other: 0.301, christian: 0.13, unaffiliated: 0.569 },
       2021,
       {
         at: 'The World Factbook, edition of January 2026, europe/ez, People and Society: Religions',
@@ -105,7 +105,7 @@ export const czechRepublic = countryModel({
     lowestPay: by.work.lowestPay.oecdMinimumWage.of(0.469, 2025),
     agreementsCover: by.work.agreementsCover.oecdAgreements.of(0.421, 2025),
     workplaces: by.work.workplaces.eurostatCompanySize.of(
-      { small: 0.3405, middle: 0.1718, large: 0.4877 },
+      { large: 0.4877, middle: 0.1718, small: 0.3405 },
       2024,
       { at: 'sbs_sc_ovw, EMP_NR, B-S_X_O_S94, CZ, 2024' },
     ),
@@ -240,7 +240,7 @@ export const czechRepublic = countryModel({
       note: 'End of 2025. loans and deposits 6.4, bonds 0.0, shares 0.2 billion dollars. A fund that the country counts outside the state is not in it, nor are the reserves of the central bank.',
     }),
     stateOwesTo: by.state.stateOwesTo.eurostatGov10ddGgd.of(
-      { abroad: 0.2453, central_bank: 0, banks: 0.468, funds: 0.2211, others: 0.06559 },
+      { abroad: 0.2453, banks: 0.468, central_bank: 0, funds: 0.2211, others: 0.06559 },
       2025,
       {
         at: 'gov_10dd_ggd, GD, S13, TOTAL, MIO_NAC, CZ, 2025, sector2 S2, S121, S122_S123, S124-S129 over S1_S2',
@@ -248,45 +248,45 @@ export const czechRepublic = countryModel({
     ),
     invests: by.state.invests.oecdGovernmentAccounts.of(0.05199, 2025),
     stateOwesIn: by.state.stateOwesIn.eurostatDebtCurrency.of(
-      { own: 0.93665, EUR: 0.05841, USD: 0.00046, other: 0.00448 },
+      { other: 0.00448, EUR: 0.05841, own: 0.93665, USD: 0.00046 },
       2025,
       { at: 'gov_10dd_dcur, S13, GD, CZ, 2025, currency of issue NAC, FOR, EUR, USD' },
     ),
     budgetRule: by.state.budgetRule.euProtocol12.of({ number: 1 }, 2026),
     ruleLimits: joined(
-      by.state.ruleLimits.euProtocol12.of({ union: { debt: 0.6, deficit: 0.03 } }, 2026),
       by.state.ruleLimits.eu20241263.of(
-        { union: { debt_fall: 0.005, debt_fall_high: 0.01 } },
+        { union: { debt_fall_high: 0.01, debt_fall: 0.005 } },
         2026,
       ),
+      by.state.ruleLimits.euProtocol12.of({ union: { debt: 0.6, deficit: 0.03 } }, 2026),
       by.state.ruleLimits.eu20241264.of({ union: { deficit_cut: 0.005 } }, 2026),
     ),
-    ruleYears: by.state.ruleYears.of({ union: { plan: 4, plan_longest: 7 } }, 2026),
+    ruleYears: by.state.ruleYears.of({ union: { plan_longest: 7, plan: 4 } }, 2026),
   },
 
   taxation: normalTaxation.adjusted({
     brings: by.taxation.brings.oecdTaxes.of(
       {
-        income: 0.0348306,
-        social: 0.158312,
-        profit: 0.0478498,
-        consumption: 0.0996026,
-        property: 0.00290094,
-        trade: 0.00140384,
         other: 0.0000639323,
+        consumption: 0.0996026,
+        income: 0.0348306,
+        profit: 0.0478498,
+        property: 0.00290094,
+        social: 0.158312,
+        trade: 0.00140384,
       },
       2025,
       {
         at: words(
           'OECD Global Revenue Statistics (DF_RSGLOBAL), sector S13, 2024, 34.11% of GDP; this kind is ',
           {
-            income: '10.1%',
-            social: '45.9%',
-            profit: '13.9%',
-            consumption: '28.9%',
-            property: '0.8%',
-            trade: '0.4%',
             other: '0.0%',
+            consumption: '28.9%',
+            income: '10.1%',
+            profit: '13.9%',
+            property: '0.8%',
+            social: '45.9%',
+            trade: '0.4%',
           },
           ' of the taxes, applied to tax_revenue',
         ),
@@ -414,56 +414,56 @@ export const czechRepublic = countryModel({
     travellersSpend: by.abroad.travellersSpend.of(0.0256621, 2025),
     sentHome: by.abroad.sentHome.of(0.0125961, 2025),
     sentAway: by.abroad.sentAway.of(0.0152393, 2025),
-    exportsBilledIn: by.abroad.exportsBilledIn.of({ USD: 0.084, EUR: 0.788, other: 0.128 }, 2023, {
+    exportsBilledIn: by.abroad.exportsBilledIn.of({ other: 0.128, EUR: 0.788, USD: 0.084 }, 2023, {
       note: note.exportsBilledIn7,
     }),
-    importsBilledIn: by.abroad.importsBilledIn.of({ USD: 0.156, EUR: 0.668, other: 0.176 }, 2023, {
+    importsBilledIn: by.abroad.importsBilledIn.of({ other: 0.176, EUR: 0.668, USD: 0.156 }, 2023, {
       note: note.importsBilledIn6,
     }),
     soldAtWorldPrice: by.abroad.soldAtWorldPrice.of(
-      { fuel: 0.0181, metals: 0.0137, food: 0.0541 },
+      { food: 0.0541, fuel: 0.0181, metals: 0.0137 },
       2025,
     ),
     boughtAtWorldPrice: by.abroad.boughtAtWorldPrice.of(
-      { fuel: 0.0563, metals: 0.0283, food: 0.0672 },
+      { food: 0.0672, fuel: 0.0563, metals: 0.0283 },
       2025,
     ),
     countryOwnsAbroad: by.abroad.countryOwnsAbroad.imfIipKinds.of(
       {
         all: 1.291,
-        direct: 0.3535,
-        shares: 0.1455,
         bonds: 0.05994,
+        derivatives: 0.01771,
+        direct: 0.3535,
         loans: 0.2643,
         reserves: 0.4502,
-        derivatives: 0.01771,
+        shares: 0.1455,
       },
       2025,
     ),
     countryOwesAbroad: by.abroad.countryOwesAbroad.of(
       {
         all: 1.395,
-        direct: 0.807,
-        shares: 0.05477,
         bonds: 0.2077,
-        loans: 0.309,
         derivatives: 0.01608,
+        direct: 0.807,
+        loans: 0.309,
+        shares: 0.05477,
       },
       2025,
     ),
     earns: by.abroad.earns.of(
       {
         all: 0.03812,
-        direct: 0.02009,
-        shares: 0.001292,
         bonds: 0.001487,
+        direct: 0.02009,
         loans: 0.008734,
         reserves: 0.006515,
+        shares: 0.001292,
       },
       2025,
     ),
     pays: by.abroad.pays.of(
-      { all: 0.08451, direct: 0.0721, shares: 0.001274, bonds: 0.003748, loans: 0.007379 },
+      { all: 0.08451, bonds: 0.003748, direct: 0.0721, loans: 0.007379, shares: 0.001274 },
       2025,
     ),
     rateOfOtherBanks: estimatedBy(method.policyRateAbroad),
@@ -471,12 +471,12 @@ export const czechRepublic = countryModel({
       at: 'naio_10_fcp_ii4; c_orig=CZ; all c_dest but its own; ind_ava=J62_63+C26+C28; all ind_use; 2023',
     }),
     countryDebtAbroadIn: by.abroad.countryDebtAbroadIn.of(
-      { own: 0.4498, USD: 0.03349, EUR: 0.4781, other: 0.03858 },
+      { other: 0.03858, EUR: 0.4781, own: 0.4498, USD: 0.03349 },
       2025,
     ),
     countryOwnsAbroadIn: estimatedBy(method.currencySharesFilled),
     countryOwesAbroadIn: by.abroad.countryOwesAbroadIn.of(
-      { own: 0.7052, USD: 0.02107, EUR: 0.2551, other: 0.01867 },
+      { other: 0.01867, EUR: 0.2551, own: 0.7052, USD: 0.02107 },
       2025,
       {
         note: words(
@@ -491,7 +491,11 @@ export const czechRepublic = countryModel({
   links: {
     sellsTo: table.links.sellsTo.CZE,
     holdsStateBondsOf: joined(
-      by.links.holdsStateBondsOf.imfHoldings.of(
+      by.links.holdsStateBondsOf.imfHoldings.of({ other: 1_498_000_000 }, 2025, {
+        at: 'Sum of 215 smaller pairs of the same source',
+        note: 'All partners each below 0.1% of the GDP of CZE, 215 of them, added up.',
+      }),
+      by.links.holdsStateBondsOf.imfHoldingsMeasured.of(
         {
           AUT: 744_800_000,
           DEU: 640_200_000,
@@ -502,10 +506,6 @@ export const czechRepublic = countryModel({
         },
         2025,
       ),
-      by.links.holdsStateBondsOf.imfHoldingsPairsFloor.of({ other: 1_498_000_000 }, 2025, {
-        at: 'Sum of 215 smaller pairs of the same source',
-        note: 'All partners each below 0.1% of the GDP of CZE, 215 of them, added up.',
-      }),
     ),
     holdsBondsOf: table.links.holdsBondsOf.CZE,
     holdsSharesOf: table.links.holdsSharesOf.CZE,
@@ -624,7 +624,7 @@ export const czechRepublic = countryModel({
 
   farms: {
     capitalPerWorker: estimatedBy(method.farmCapital),
-    workers: by.farms.workers.of({ employees: 0.7281, employers: 0.03279, alone: 0.2391 }, 2025, {
+    workers: by.farms.workers.of({ alone: 0.2391, employees: 0.7281, employers: 0.03279 }, 2025, {
       at: 'EMP_TEMP_SEX_STE_ECO_NB, BA:149, ECO_AGGREGATE_AGR, 2025',
       note: note.farmWorkersByStatus,
     }),
@@ -721,11 +721,11 @@ export const czechRepublic = countryModel({
     eatOutCheaply: estimatedBy(method.eatingOutCheapFill),
     holds: by.households.holds.of(
       {
-        equity_listed: 0.075882,
-        business_unlisted: 0.15418,
-        housing: 0.53871,
-        deposits: 0.18574,
         bonds: 0.012913,
+        business_unlisted: 0.15418,
+        deposits: 0.18574,
+        equity_listed: 0.075882,
+        housing: 0.53871,
         pensions: 0.032576,
       },
       2025,
@@ -749,8 +749,8 @@ export const czechRepublic = countryModel({
     livesAs: by.households.livesAs.of(
       {
         alone: 0.1143,
-        couple: 0.1728,
         couple_children: 0.5708,
+        couple: 0.1728,
         parent_alone: 0.05724,
         wider: 0.08487,
       },
@@ -760,8 +760,8 @@ export const czechRepublic = countryModel({
           'GED_TWAP_HHT_NB, BA:149, ',
           {
             alone: 'HHT_AGGREGATE_O,',
-            couple: 'HHT_AGGREGATE_C,',
             couple_children: 'HHT_AGGREGATE_K,',
+            couple: 'HHT_AGGREGATE_C,',
             parent_alone: 'HHT_AGGREGATE_L,',
             wider: 'HHT_AGGREGATE_E,',
           },
@@ -771,19 +771,19 @@ export const czechRepublic = countryModel({
     ),
     atWorkByHousehold: by.households.atWorkByHousehold.of(
       {
-        women: {
-          alone: 0.9024,
-          couple: 0.9177,
-          couple_children: 0.7606,
-          parent_alone: 0.8374,
-          wider: 0.8343,
-        },
         men: {
           alone: 0.9265,
-          couple: 0.9632,
           couple_children: 0.9723,
+          couple: 0.9632,
           parent_alone: 0.9359,
           wider: 0.9078,
+        },
+        women: {
+          alone: 0.9024,
+          couple_children: 0.7606,
+          couple: 0.9177,
+          parent_alone: 0.8374,
+          wider: 0.8343,
         },
       },
       2024,
@@ -791,16 +791,16 @@ export const czechRepublic = countryModel({
         at: words(
           'GED_PEPR_SEX_HHT_CHL_RT, BA:149, ',
           {
-            'women.alone': 'SEX_F, HHT_AGGREGATE_O,',
             'men.alone': 'SEX_M, HHT_AGGREGATE_O,',
-            'women.couple': 'SEX_F, HHT_AGGREGATE_C,',
-            'men.couple': 'SEX_M, HHT_AGGREGATE_C,',
-            'women.couple_children': 'SEX_F, HHT_AGGREGATE_K,',
             'men.couple_children': 'SEX_M, HHT_AGGREGATE_K,',
-            'women.parent_alone': 'SEX_F, HHT_AGGREGATE_L,',
+            'men.couple': 'SEX_M, HHT_AGGREGATE_C,',
             'men.parent_alone': 'SEX_M, HHT_AGGREGATE_L,',
-            'women.wider': 'SEX_F, HHT_AGGREGATE_E,',
             'men.wider': 'SEX_M, HHT_AGGREGATE_E,',
+            'women.alone': 'SEX_F, HHT_AGGREGATE_O,',
+            'women.couple_children': 'SEX_F, HHT_AGGREGATE_K,',
+            'women.couple': 'SEX_F, HHT_AGGREGATE_C,',
+            'women.parent_alone': 'SEX_F, HHT_AGGREGATE_L,',
+            'women.wider': 'SEX_F, HHT_AGGREGATE_E,',
           },
           ' 2024',
         ),
@@ -814,11 +814,11 @@ export const czechRepublic = countryModel({
   homes: {
     tenure: by.homes.tenure.oecdHm13.of(
       {
-        own_outright: 0.5695,
+        other: 0.06976,
         own_mortgage: 0.1486,
+        own_outright: 0.5695,
         rent_market: 0.2022,
         rent_reduced: 0.009885,
-        other: 0.06976,
       },
       2024,
       { at: 'HM1.3, sheet HM1.3.A1, Czechia, 2024' },

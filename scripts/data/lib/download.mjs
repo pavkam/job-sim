@@ -4,11 +4,10 @@
 // By hand: node scripts/data/lib/download.mjs --rules URL   shows the rules and the verdict, and downloads nothing
 //          node scripts/data/lib/download.mjs URL FILE      downloads
 import { execFileSync } from 'node:child_process';
-import { existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { readTable } from './csv.mjs';
 import { closedBy, pause } from './robots.mjs';
 
 export const UA = 'Mozilla/5.0 (compatible; research-data-reader/1.0)';
@@ -78,18 +77,17 @@ export function verdict(url, { status, text }) {
   return status === 404 || status === 410 ? null : 'its robots.txt answers ' + (status || 'nothing') + ', so its rules are not known';
 }
 
-/** The licences that data/sources names for a site. None means that nobody has read its terms yet. */
+/** The licences that model/sources.ts names for a site, read as text: a download needn't wait for all of model/. None means that nobody has read its terms yet. */
 let licences = null;
 export function termsOf(host) {
   if (!licences) {
     licences = new Map();
-    const dir = join(ROOT, 'data/sources/');
-    for (const name of readdirSync(dir).filter((n) => n.endsWith('.csv'))) {
-      for (const row of readTable(dir + name)) {
-        if (URL.canParse(row.url) && row.licence) {
-          const at = new URL(row.url).host;
-          licences.set(at, (licences.get(at) ?? new Set()).add(row.licence));
-        }
+    const register = readFileSync(join(ROOT, 'model/sources.ts'), 'utf8');
+    for (const [, own] of register.matchAll(/= source\(\{([\s\S]*?)\n\}\);/g)) {
+      const [url, licence] = ['url', 'licence'].map((name) => own.match(new RegExp('^ {2}' + name + ':\\s*([\'"])(.*)\\1,', 'm'))?.[2]);
+      if (URL.canParse(url) && licence) {
+        const at = new URL(url).host;
+        licences.set(at, (licences.get(at) ?? new Set()).add(licence));
       }
     }
   }

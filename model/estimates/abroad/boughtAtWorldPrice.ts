@@ -13,26 +13,26 @@ const list = guesses(
   { error: noneKnown, note: note.worldPriceShareImports, method: method.worldPriceShareFill },
 );
 
-const africaLowIncome = list.of({ fuel: 0.159, metals: 0.0082, food: 0.1694 }, 2025, {
+const africaLowIncome = list.of({ food: 0.1694, fuel: 0.159, metals: 0.0082 }, 2025, {
   at: 'median of 16 countries: Africa, Low income',
 });
 const europeAndCentralAsiaUpperMiddleIncome = list.of(
-  { fuel: 0.0805, metals: 0.019, food: 0.1035 },
+  { food: 0.1035, fuel: 0.0805, metals: 0.019 },
   2025,
   { at: 'median of 12 countries: Europe and Central Asia, Upper-middle income' },
 );
 
 export const boughtAtWorldPrice = {
-  GUM: list.of({ fuel: 0.102, metals: 0.0122, food: 0.0707 }, 2025),
-  PRI: list.of({ fuel: 0.1153, metals: 0.0116, food: 0.1066 }, 2025, {
+  GUM: list.of({ food: 0.0707, fuel: 0.102, metals: 0.0122 }, 2025),
+  PRI: list.of({ food: 0.1066, fuel: 0.1153, metals: 0.0116 }, 2025, {
     at: 'median of 10 countries: Americas, High income',
   }),
-  PSE: list.of({ fuel: 0.1559, metals: 0.008, food: 0.1515 }, 2025, {
+  PSE: list.of({ food: 0.1515, fuel: 0.1559, metals: 0.008 }, 2025, {
     at: 'median of 45 countries: Lower-middle income',
   }),
   SOM: africaLowIncome,
   SRB: europeAndCentralAsiaUpperMiddleIncome,
   TCD: africaLowIncome,
   TKM: europeAndCentralAsiaUpperMiddleIncome,
-  TWN: list.of({ fuel: 0.102, metals: 0.0122, food: 0.0707 }, 2025),
+  TWN: list.of({ food: 0.0707, fuel: 0.102, metals: 0.0122 }, 2025),
 } satisfies ByCountry;

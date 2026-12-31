@@ -35,21 +35,21 @@ export const nigeria = countryModel({
     }),
     deathsOfWorkingAge: estimatedBy(method.workingAgeDeathsFromAdultMortality),
     suicides: by.population.suicides.of(4.99, 2021),
-    beliefs: by.population.beliefs.of({ christian: 0.459, muslim: 0.535, other: 0.006 }, 2018, {
+    beliefs: by.population.beliefs.of({ other: 0.006, christian: 0.459, muslim: 0.535 }, 2018, {
       at: 'The World Factbook, edition of January 2026, africa/ni, People and Society: Religions',
       note: 'The Factbook lists: Muslim 53.5%, Roman Catholic 10.6%, other Christian 35.3%, other 0.6% (2018 est.). We add up the groups it names into seven.',
     }),
     cameFrom: by.population.cameFrom.of(
       {
         BEN: 0.2882,
-        GHA: 0.1821,
-        MLI: 0.1318,
-        TGO: 0.1209,
-        NER: 0.0923,
         CMR: 0.0401,
-        TCD: 0.0239,
+        GHA: 0.1821,
         LBR: 0.0168,
+        MLI: 0.1318,
+        NER: 0.0923,
         SLE: 0.0033,
+        TCD: 0.0239,
+        TGO: 0.1209,
       },
       2024,
     ),
@@ -109,7 +109,7 @@ export const nigeria = countryModel({
     ageWithoutCitizenship: estimatedBy(method.noncitizenAge),
     lowestPay: estimatedBy(method.minimumToMiddle),
     workplaces: by.work.workplaces.iloWorkplaceSize.of(
-      { small: 0.9298, middle: 0.04775, large: 0.02243 },
+      { large: 0.02243, middle: 0.04775, small: 0.9298 },
       2025,
       {
         at: 'EMP_TEMP_SEX_ECO_EST_NB, BA:8313, making, building, mines and power, and market services, 2025',
@@ -124,7 +124,7 @@ export const nigeria = countryModel({
       by.jobs.workers.of({ doctors: 0.000778 }, 2023),
       estimatedBy(method.occupationSplitOwn, method.detailPublishedNurses, method.detailSplitUs),
     ),
-    pay: estimatedBy(method.healthPayRelation, method.payByOccupationUsSpread),
+    pay: estimatedBy(method.payByOccupationUsSpread, method.healthPayRelation),
     byIsco: by.jobs.byIsco.of(
       {
         '1': 826_172,
@@ -232,7 +232,7 @@ export const nigeria = countryModel({
       note: 'End of 2022. loans and deposits 1.7, bonds 0.0, shares 0.0 billion dollars. A fund that the country counts outside the state is not in it, nor are the reserves of the central bank.',
     }),
     stateOwesTo: by.state.stateOwesTo.imfMfs.of(
-      { abroad: 0.4256, central_bank: 0.336, banks: 0.1182, funds: 0.1069, others: 0.01339 },
+      { abroad: 0.4256, banks: 0.1182, central_bank: 0.336, funds: 0.1069, others: 0.01339 },
       2023,
       {
         at: 'IMF MFS_CBS, MFS_ODC, MFS_OFC, NGA, 2023, claims on central (S1311MIXED) and on state and local government (S13M1), over WEO GGXWDG_NGDP x NGDP. Abroad: public_debt_held_abroad 2025',
@@ -245,7 +245,7 @@ export const nigeria = countryModel({
     ),
     invests: estimatedBy(method.fillMedian),
     stateOwesIn: by.state.stateOwesIn.wbPublicDebtCurrency.of(
-      { own: 0.56515, other: 0.43485 },
+      { other: 0.43485, own: 0.56515 },
       2025,
     ),
     budgetRule: measured(
@@ -289,26 +289,26 @@ export const nigeria = countryModel({
   taxation: normalTaxation.adjusted({
     brings: by.taxation.brings.oecdTaxes.of(
       {
-        income: 0.00545844,
-        social: 0.0038853,
-        profit: 0.0368435,
-        consumption: 0.0176853,
-        property: 0.000558828,
-        trade: 0.0150276,
         other: 0.00475264,
+        consumption: 0.0176853,
+        income: 0.00545844,
+        profit: 0.0368435,
+        property: 0.000558828,
+        social: 0.0038853,
+        trade: 0.0150276,
       },
       2025,
       {
         at: words(
           'OECD Global Revenue Statistics (DF_RSGLOBAL), sector S13, 2024, 8.86% of GDP; this kind is ',
           {
-            income: '6.5%',
-            social: '4.6%',
-            profit: '43.8%',
-            consumption: '21.0%',
-            property: '0.7%',
-            trade: '17.8%',
             other: '5.6%',
+            consumption: '21.0%',
+            income: '6.5%',
+            profit: '43.8%',
+            property: '0.7%',
+            social: '4.6%',
+            trade: '17.8%',
           },
           ' of the taxes, applied to tax_revenue',
         ),
@@ -394,73 +394,73 @@ export const nigeria = countryModel({
     exportsBilledIn: estimatedBy(method.billedFill),
     importsBilledIn: estimatedBy(method.billedFill),
     soldAtWorldPrice: by.abroad.soldAtWorldPrice.of(
-      { fuel: 0.8098, metals: 0.0101, food: 0.0493 },
+      { food: 0.0493, fuel: 0.8098, metals: 0.0101 },
       2025,
     ),
     boughtAtWorldPrice: by.abroad.boughtAtWorldPrice.of(
-      { fuel: 0.253, metals: 0.0079, food: 0.0822 },
+      { food: 0.0822, fuel: 0.253, metals: 0.0079 },
       2025,
     ),
     countryOwnsAbroad: by.abroad.countryOwnsAbroad.imfIipKinds.of(
       {
         all: 0.4323,
-        direct: 0.06379,
-        shares: 0.005239,
         bonds: 0.01387,
+        derivatives: 0.0008784,
+        direct: 0.06379,
         loans: 0.191,
         reserves: 0.1575,
-        derivatives: 0.0008784,
+        shares: 0.005239,
       },
       2025,
     ),
     countryOwesAbroad: by.abroad.countryOwesAbroad.of(
       {
         all: 0.7426,
-        direct: 0.3198,
-        shares: 0.01609,
         bonds: 0.1565,
-        loans: 0.2496,
         derivatives: 0.0007291,
+        direct: 0.3198,
+        loans: 0.2496,
+        shares: 0.01609,
       },
       2025,
     ),
     earns: by.abroad.earns.of(
       {
         all: 0.01688,
-        direct: 0.005786,
-        shares: 0.0001328,
         bonds: 0.0008621,
+        direct: 0.005786,
         loans: 0.001333,
         reserves: 0.008768,
+        shares: 0.0001328,
       },
       2025,
     ),
     pays: by.abroad.pays.of(
-      { all: 0.05134, direct: 0.02344, shares: 0.0004522, bonds: 0.01705, loans: 0.0104 },
+      { all: 0.05134, bonds: 0.01705, direct: 0.02344, loans: 0.0104, shares: 0.0004522 },
       2025,
     ),
     rateOfOtherBanks: estimatedBy(method.policyRateAbroad),
     sellsMachines: estimatedBy(method.machineExportSplit),
     stateDebtAbroadIn: by.abroad.stateDebtAbroadIn.of(
-      { USD: 0.8355, EUR: 0.07902, other: 0.08547 },
+      { other: 0.08547, EUR: 0.07902, USD: 0.8355 },
       2025,
     ),
     countryOwnsAbroadIn: estimatedBy(method.currencySharesFilled),
     countryOwesAbroadIn: estimatedBy(method.currencySharesFilled),
     agreements: by.abroad.agreements.wtoRta.of(
-      { rta_1086: 2019, rta_146: 1989, rta_36: 1995 },
+      { rta_36: 1995, rta_146: 1989, rta_1086: 2019 },
       2026,
       {
         at: words(
           'Export of all agreements, sheet 1, RTA ID ',
-          { rta_1086: '1086,', rta_146: '146,', rta_36: '36,' },
+          { rta_36: '36,', rta_146: '146,', rta_1086: '1086,' },
           ' columns Current signatories, Type and Entry into Force',
         ),
         note: {
-          rta_1086: 'African Continental Free Trade Area (AfCFTA): free trade in goods.',
+          rta_36: 'Economic Community of West African States (ECOWAS): a customs union.',
           rta_146:
             'Global System of Trade Preferences among Developing Countries (GSTP): lower customs on some goods.',
-          rta_36: 'Economic Community of West African States (ECOWAS): a customs union.',
+          rta_1086: 'African Continental Free Trade Area (AfCFTA): free trade in goods.',
         },
       },
     ),
@@ -735,8 +735,8 @@ export const nigeria = countryModel({
     livesAs: by.households.livesAs.of(
       {
         alone: 0.0341,
-        couple: 0.0331,
         couple_children: 0.5288,
+        couple: 0.0331,
         parent_alone: 0.05312,
         wider: 0.3509,
       },
@@ -746,8 +746,8 @@ export const nigeria = countryModel({
           'GED_TWAP_HHT_NB, BX:7338, ',
           {
             alone: 'HHT_AGGREGATE_O,',
-            couple: 'HHT_AGGREGATE_C,',
             couple_children: 'HHT_AGGREGATE_K,',
+            couple: 'HHT_AGGREGATE_C,',
             parent_alone: 'HHT_AGGREGATE_L,',
             wider: 'HHT_AGGREGATE_E,',
           },
@@ -757,19 +757,19 @@ export const nigeria = countryModel({
     ),
     atWorkByHousehold: by.households.atWorkByHousehold.of(
       {
-        women: {
-          alone: 0.8846,
-          couple: 0.7692,
-          couple_children: 0.7356,
-          parent_alone: 0.9205,
-          wider: 0.6939,
-        },
         men: {
           alone: 0.9222,
-          couple: 0.9808,
           couple_children: 0.9226,
+          couple: 0.9808,
           parent_alone: 0.9869,
           wider: 0.8019,
+        },
+        women: {
+          alone: 0.8846,
+          couple_children: 0.7356,
+          couple: 0.7692,
+          parent_alone: 0.9205,
+          wider: 0.6939,
         },
       },
       2024,
@@ -777,16 +777,16 @@ export const nigeria = countryModel({
         at: words(
           'GED_PEPR_SEX_HHT_CHL_RT, BX:7338, ',
           {
-            'women.alone': 'SEX_F, HHT_AGGREGATE_O,',
             'men.alone': 'SEX_M, HHT_AGGREGATE_O,',
-            'women.couple': 'SEX_F, HHT_AGGREGATE_C,',
-            'men.couple': 'SEX_M, HHT_AGGREGATE_C,',
-            'women.couple_children': 'SEX_F, HHT_AGGREGATE_K,',
             'men.couple_children': 'SEX_M, HHT_AGGREGATE_K,',
-            'women.parent_alone': 'SEX_F, HHT_AGGREGATE_L,',
+            'men.couple': 'SEX_M, HHT_AGGREGATE_C,',
             'men.parent_alone': 'SEX_M, HHT_AGGREGATE_L,',
-            'women.wider': 'SEX_F, HHT_AGGREGATE_E,',
             'men.wider': 'SEX_M, HHT_AGGREGATE_E,',
+            'women.alone': 'SEX_F, HHT_AGGREGATE_O,',
+            'women.couple_children': 'SEX_F, HHT_AGGREGATE_K,',
+            'women.couple': 'SEX_F, HHT_AGGREGATE_C,',
+            'women.parent_alone': 'SEX_F, HHT_AGGREGATE_L,',
+            'women.wider': 'SEX_F, HHT_AGGREGATE_E,',
           },
           ' 2024',
         ),

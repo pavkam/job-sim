@@ -1,7 +1,7 @@
 // What capital costs a company in the countries that lack a fact of their own. See docs/research/capital_cost.md.
 // Run after capital_cost.mjs: node scripts/data/capital_cost_fill.mjs. Reads only data/ and writes
 // data/{facts,checks,methods}/economy_capital_cost_fill.csv.
-import { readTable, writeTable } from './lib/csv.mjs';
+import { readTable, save, writeTable } from './lib/tables.mjs';
 import { donors, median } from './lib/fill.mjs';
 
 const OUT = 'economy_capital_cost_fill.csv';
@@ -63,3 +63,4 @@ console.log('part', PART.toFixed(3), JSON.stringify(misses));
 for (const indicator of Object.keys(misses)) {
   console.log(indicator, facts.filter((x) => x.indicator === indicator).length);
 }
+await save();

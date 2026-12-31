@@ -40,7 +40,7 @@ export const switzerland = countryModel({
     deathsOfWorkingAge: estimatedBy(method.workingAgeDeathsFromAdultMortality),
     suicides: by.population.suicides.of(14.02, 2021),
     beliefs: by.population.beliefs.of(
-      { christian: 0.626, muslim: 0.054, unaffiliated: 0.294, other: 0.026 },
+      { other: 0.026, christian: 0.626, muslim: 0.054, unaffiliated: 0.294 },
       2020,
       {
         at: 'The World Factbook, edition of January 2026, europe/sz, People and Society: Religions',
@@ -116,7 +116,7 @@ export const switzerland = countryModel({
     }),
     agreementsCover: by.work.agreementsCover.oecdAgreements.of(0.534, 2024),
     workplaces: by.work.workplaces.eurostatCompanySize.of(
-      { small: 0.1536, middle: 0.2558, large: 0.5906 },
+      { large: 0.5906, middle: 0.2558, small: 0.1536 },
       2024,
       { at: 'sbs_sc_ovw, EMP_NR, B-S_X_O_S94, CH, 2024' },
     ),
@@ -141,7 +141,7 @@ export const switzerland = countryModel({
         at: 'OECD DF_REMUN, factor of average annual wage, employees: hospital nurses',
         note: note.payByOccupation3,
       }),
-      estimatedBy(method.healthPayRelation, method.payByOccupationUsSpread),
+      estimatedBy(method.payByOccupationUsSpread, method.healthPayRelation),
     ),
     byIsco: by.jobs.byIsco.of(
       {
@@ -260,7 +260,7 @@ export const switzerland = countryModel({
       note: 'End of 2025. loans and deposits 1.1, bonds 14.3, shares 16.6 billion dollars. A fund that the country counts outside the state is not in it, nor are the reserves of the central bank.',
     }),
     stateOwesTo: by.state.stateOwesTo.imfMfs.of(
-      { abroad: 0.05772, central_bank: 0.004383, banks: 0.1412, funds: 0, others: 0.7967 },
+      { abroad: 0.05772, banks: 0.1412, central_bank: 0.004383, funds: 0, others: 0.7967 },
       2025,
       {
         note: {
@@ -274,7 +274,7 @@ export const switzerland = countryModel({
     ),
     invests: by.state.invests.oecdGovernmentAccounts.of(0.03181, 2025),
     stateOwesIn: by.state.stateOwesIn.wbPublicDebtCurrency.of(
-      { own: 0.99793, other: 0.00207 },
+      { other: 0.00207, own: 0.99793 },
       2026,
     ),
     budgetRule: by.state.budgetRule.imfFiscalRulesWb.of({ unread: 1 }, 2021, {
@@ -285,26 +285,26 @@ export const switzerland = countryModel({
   taxation: normalTaxation.adjusted({
     brings: by.taxation.brings.oecdTaxes.of(
       {
-        income: 0.085455,
-        social: 0.0672789,
-        profit: 0.0352747,
-        consumption: 0.0550838,
-        property: 0.0212441,
-        trade: 0.000900011,
         other: 0.0144926,
+        consumption: 0.0550838,
+        income: 0.085455,
+        profit: 0.0352747,
+        property: 0.0212441,
+        social: 0.0672789,
+        trade: 0.000900011,
       },
       2025,
       {
         at: words(
           'OECD Global Revenue Statistics (DF_RSGLOBAL), sector S13, 2024, 26.87% of GDP; this kind is ',
           {
-            income: '30.5%',
-            social: '24.1%',
-            profit: '12.6%',
-            consumption: '19.7%',
-            property: '7.6%',
-            trade: '0.3%',
             other: '5.2%',
+            consumption: '19.7%',
+            income: '30.5%',
+            profit: '12.6%',
+            property: '7.6%',
+            social: '24.1%',
+            trade: '0.3%',
           },
           ' of the taxes, applied to tax_revenue',
         ),
@@ -322,12 +322,8 @@ export const switzerland = countryModel({
     workerPays: by.taxLaw.workerPays.of({ s1: 0.064, s2: 0.053 }, 2025, {
       at: 'DSD_TAX_SSC@DF_SSC_EMPLOYEE, CHE, 2025, over the average wage 100715',
     }),
-    companyPaysFrom: by.taxLaw.companyPaysFrom.of({ s1: 0, s2: 1.4715 }, 2025, {
-      at: 'DSD_TAX_SSC@DF_SSC_EMPLOYER, CHE, 2025, over the average wage 100715',
-    }),
-    companyPays: by.taxLaw.companyPays.of({ s1: 0.064, s2: 0.053 }, 2025, {
-      at: 'DSD_TAX_SSC@DF_SSC_EMPLOYER, CHE, 2025, over the average wage 100715',
-    }),
+    companyPaysFrom: by.taxLaw.companyPaysFrom.of({ s1: 0, s2: 1.4715 }, 2025),
+    companyPays: by.taxLaw.companyPays.of({ s1: 0.064, s2: 0.053 }, 2025),
   },
 
   // Money and banks
@@ -426,30 +422,30 @@ export const switzerland = countryModel({
     sentHome: by.abroad.sentHome.of(0.0036717, 2025),
     sentAway: by.abroad.sentAway.of(0.0416386, 2025),
     exportsBilledIn: by.abroad.exportsBilledIn.of(
-      { USD: 0.2197, EUR: 0.3007, own: 0.381, other: 0.0986 },
+      { other: 0.0986, EUR: 0.3007, own: 0.381, USD: 0.2197 },
       2023,
     ),
     importsBilledIn: by.abroad.importsBilledIn.of(
-      { USD: 0.3631, EUR: 0.4159, own: 0.1933, other: 0.02768 },
+      { other: 0.02768, EUR: 0.4159, own: 0.1933, USD: 0.3631 },
       2023,
     ),
     soldAtWorldPrice: by.abroad.soldAtWorldPrice.of(
-      { fuel: 0.0079, metals: 0.0106, food: 0.0158 },
+      { food: 0.0158, fuel: 0.0079, metals: 0.0106 },
       2025,
     ),
     boughtAtWorldPrice: by.abroad.boughtAtWorldPrice.of(
-      { fuel: 0.0212, metals: 0.0148, food: 0.0288 },
+      { food: 0.0288, fuel: 0.0212, metals: 0.0148 },
       2025,
     ),
     countryOwnsAbroad: by.abroad.countryOwnsAbroad.imfIipKinds.of(
       {
         all: 6.355,
-        direct: 2.206,
-        shares: 1.274,
         bonds: 0.7998,
+        derivatives: 0.0901,
+        direct: 2.206,
         loans: 0.9719,
         reserves: 1.013,
-        derivatives: 0.0901,
+        shares: 1.274,
       },
       2025,
       {
@@ -462,11 +458,11 @@ export const switzerland = countryModel({
     countryOwesAbroad: by.abroad.countryOwesAbroad.of(
       {
         all: 5.219,
-        direct: 1.786,
-        shares: 1.674,
         bonds: 0.2942,
-        loans: 1.372,
         derivatives: 0.09336,
+        direct: 1.786,
+        loans: 1.372,
+        shares: 1.674,
       },
       2025,
       {
@@ -479,11 +475,11 @@ export const switzerland = countryModel({
     earns: by.abroad.earns.of(
       {
         all: 0.2289,
-        direct: 0.141,
-        shares: 0.02311,
         bonds: 0.02053,
+        direct: 0.141,
         loans: 0.02798,
         reserves: 0.01622,
+        shares: 0.02311,
       },
       2025,
       {
@@ -494,7 +490,7 @@ export const switzerland = countryModel({
       },
     ),
     pays: by.abroad.pays.of(
-      { all: 0.2058, direct: 0.1224, shares: 0.04018, bonds: 0.003759, loans: 0.03946 },
+      { all: 0.2058, bonds: 0.003759, direct: 0.1224, loans: 0.03946, shares: 0.04018 },
       2025,
       {
         note: {
@@ -508,12 +504,12 @@ export const switzerland = countryModel({
       at: 'naio_10_fcp_ii4; c_orig=CH; all c_dest but its own; ind_ava=J62_63+C26+C28; all ind_use; 2023',
     }),
     countryDebtAbroadIn: by.abroad.countryDebtAbroadIn.of(
-      { own: 0.3082, USD: 0.3582, EUR: 0.2422, other: 0.0914 },
+      { other: 0.0914, EUR: 0.2422, own: 0.3082, USD: 0.3582 },
       2025,
     ),
     countryOwnsAbroadIn: estimatedBy(method.currencySharesFilled),
     countryOwesAbroadIn: by.abroad.countryOwesAbroadIn.of(
-      { own: 0.68, USD: 0.1678, EUR: 0.1101, other: 0.04203 },
+      { other: 0.04203, EUR: 0.1101, own: 0.68, USD: 0.1678 },
       2025,
       {
         note: words(
@@ -655,7 +651,7 @@ export const switzerland = countryModel({
   farms: {
     capitalPerWorker: estimatedBy(method.farmCapital),
     workers: by.farms.workers.of(
-      { employees: 0.334, employers: 0.03745, alone: 0.3837, helping: 0.2448 },
+      { alone: 0.3837, employees: 0.334, employers: 0.03745, helping: 0.2448 },
       2025,
       { at: 'EMP_TEMP_SEX_STE_ECO_NB, BA:253, ECO_AGGREGATE_AGR, 2025' },
     ),
@@ -721,11 +717,11 @@ export const switzerland = countryModel({
   homes: {
     tenure: by.homes.tenure.oecdHm13.of(
       {
-        own_outright: 0.04692,
+        other: 0.006301,
         own_mortgage: 0.3351,
+        own_outright: 0.04692,
         rent_market: 0.5623,
         rent_reduced: 0.0494,
-        other: 0.006301,
       },
       2023,
     ),

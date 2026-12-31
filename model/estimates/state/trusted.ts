@@ -64,10 +64,6 @@ const shared13 = list.of(0.366, 2023, {
 });
 
 export const trusted = {
-  USA: list.of(0.366, 2023, {
-    at: 'median of 30 countries with the same income level: AUS BEL CAN CHL CRI CZE DNK EST FIN FRA DEU GRC ISL IRL ITA KOR LVA LUX NLD NZL NOR PRT SVK SVN ESP SWE CHE GBR AUT JPN',
-    note: 'No published figure for this country. Estimated from similar countries (North America, high income).',
-  }),
   AFG: shared,
   AGO: list.of(0.366, 2023),
   ALB: shared2,
@@ -213,6 +209,10 @@ export const trusted = {
   UGA: list.of(0.366, 2023, { note: note.trustInGovernment12 }),
   UKR: shared2,
   URY: shared7,
+  USA: list.of(0.366, 2023, {
+    at: 'median of 30 countries with the same income level: AUS BEL CAN CHL CRI CZE DNK EST FIN FRA DEU GRC ISL IRL ITA KOR LVA LUX NLD NZL NOR PRT SVK SVN ESP SWE CHE GBR AUT JPN',
+    note: 'No published figure for this country. Estimated from similar countries (North America, high income).',
+  }),
   UZB: shared11,
   VCT: shared4,
   VEN: shared8,

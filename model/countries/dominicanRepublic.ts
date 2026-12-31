@@ -36,7 +36,7 @@ export const dominicanRepublic = countryModel({
     deathsOfWorkingAge: estimatedBy(method.workingAgeDeathsFromAdultMortality),
     suicides: by.population.suicides.of(4.2, 2021),
     beliefs: by.population.beliefs.of(
-      { christian: 0.803, unaffiliated: 0.185, other: 0.012 },
+      { other: 0.012, christian: 0.803, unaffiliated: 0.185 },
       2023,
       {
         at: 'The World Factbook, edition of January 2026, central-america-n-caribbean/dr, People and Society: Religions',
@@ -104,7 +104,7 @@ export const dominicanRepublic = countryModel({
     ageWithoutCitizenship: estimatedBy(method.noncitizenAge),
     lowestPay: estimatedBy(method.minimumToMiddle),
     workplaces: by.work.workplaces.iloWorkplaceSize.of(
-      { small: 0.6475, middle: 0.1488, large: 0.2037 },
+      { large: 0.2037, middle: 0.1488, small: 0.6475 },
       2025,
       {
         at: 'EMP_TEMP_SEX_ECO_EST_NB, BA:13413, making, building, mines and power, and market services, 2025',
@@ -126,7 +126,7 @@ export const dominicanRepublic = countryModel({
       ),
       estimatedBy(method.occupationSplitOwn, method.detailPublishedNurses, method.detailSplitUs),
     ),
-    pay: estimatedBy(method.healthPayRelation, method.payByOccupationUsSpread),
+    pay: estimatedBy(method.payByOccupationUsSpread, method.healthPayRelation),
     byIsco: by.jobs.byIsco.of(
       {
         '1': 153_938,
@@ -222,7 +222,7 @@ export const dominicanRepublic = countryModel({
     stateOwesTo: estimatedBy(method.debtHoldersFill),
     invests: by.state.invests.wbInvestmentByOwner.of(0.03334, 2023),
     stateOwesIn: by.state.stateOwesIn.wbPublicDebtCurrency.of(
-      { own: 0.35578, other: 0.64422 },
+      { other: 0.64422, own: 0.35578 },
       2026,
     ),
   },
@@ -230,26 +230,26 @@ export const dominicanRepublic = countryModel({
   taxation: normalTaxation.adjusted({
     brings: by.taxation.brings.oecdTaxes.of(
       {
-        income: 0.0152382,
-        social: 0,
-        profit: 0.0250935,
-        consumption: 0.0755778,
-        property: 0.00683839,
-        trade: 0.00781203,
         other: 0.00979887,
+        consumption: 0.0755778,
+        income: 0.0152382,
+        profit: 0.0250935,
+        property: 0.00683839,
+        social: 0,
+        trade: 0.00781203,
       },
       2025,
       {
         at: words(
           'OECD Global Revenue Statistics (DF_RSGLOBAL), sector S1311, 2024, 14.59% of GDP; this kind is ',
           {
-            income: '10.9%',
-            social: '0.0%',
-            profit: '17.9%',
-            consumption: '53.8%',
-            property: '4.9%',
-            trade: '5.6%',
             other: '7.0%',
+            consumption: '53.8%',
+            income: '10.9%',
+            profit: '17.9%',
+            property: '4.9%',
+            social: '0.0%',
+            trade: '5.6%',
           },
           ' of the taxes, applied to tax_revenue',
         ),
@@ -332,67 +332,67 @@ export const dominicanRepublic = countryModel({
     exportsBilledIn: estimatedBy(method.billedFill),
     importsBilledIn: estimatedBy(method.billedFill),
     soldAtWorldPrice: by.abroad.soldAtWorldPrice.of(
-      { fuel: 0.0023, metals: 0.0143, food: 0.1229 },
+      { food: 0.1229, fuel: 0.0023, metals: 0.0143 },
       2025,
     ),
     boughtAtWorldPrice: by.abroad.boughtAtWorldPrice.of(
-      { fuel: 0.1459, metals: 0.0096, food: 0.1474 },
+      { food: 0.1474, fuel: 0.1459, metals: 0.0096 },
       2025,
     ),
     countryOwnsAbroad: by.abroad.countryOwnsAbroad.imfIipKinds.of(
       {
         all: 0.3435,
-        direct: 0.008724,
-        shares: 0.00001564,
         bonds: 0.004773,
+        derivatives: 0,
+        direct: 0.008724,
         loans: 0.215,
         reserves: 0.1149,
-        derivatives: 0,
+        shares: 0.00001564,
       },
       2025,
     ),
     countryOwesAbroad: by.abroad.countryOwesAbroad.of(
-      { all: 0.9608, direct: 0.524, shares: 0, bonds: 0.3019, loans: 0.1349, derivatives: 0 },
+      { all: 0.9608, bonds: 0.3019, derivatives: 0, direct: 0.524, loans: 0.1349, shares: 0 },
       2025,
     ),
     earns: by.abroad.earns.of(
       {
         all: 0.007162,
-        direct: 0.0002416,
-        shares: 0,
         bonds: 0,
+        direct: 0.0002416,
         loans: 0.002077,
         reserves: 0.004844,
+        shares: 0,
       },
       2025,
     ),
     pays: by.abroad.pays.of(
-      { all: 0.07019, direct: 0.04255, shares: 0, bonds: 0.02191, loans: 0.005733 },
+      { all: 0.07019, bonds: 0.02191, direct: 0.04255, loans: 0.005733, shares: 0 },
       2025,
     ),
     rateOfOtherBanks: estimatedBy(method.policyRateAbroad),
     stateDebtAbroadIn: by.abroad.stateDebtAbroadIn.of(
-      { USD: 0.8497, EUR: 0.01795, other: 0.1323 },
+      { other: 0.1323, EUR: 0.01795, USD: 0.8497 },
       2025,
     ),
     countryOwnsAbroadIn: estimatedBy(method.currencySharesFilled),
     countryOwesAbroadIn: estimatedBy(method.currencySharesFilled),
     agreements: by.abroad.agreements.wtoRta.of(
-      { rta_1097: 2021, rta_27: 2007, rta_385: 2003, rta_605: 2008, rta_764: 2001 },
+      { rta_27: 2007, rta_385: 2003, rta_605: 2008, rta_764: 2001, rta_1097: 2021 },
       2026,
       {
         at: words(
           'Export of all agreements, sheet 1, RTA ID ',
-          { rta_1097: '1097,', rta_27: '27,', rta_385: '385,', rta_605: '605,', rta_764: '764,' },
+          { rta_27: '27,', rta_385: '385,', rta_605: '605,', rta_764: '764,', rta_1097: '1097,' },
           ' columns Current signatories, Type and Entry into Force',
         ),
         note: {
-          rta_1097: 'United Kingdom - CARIFORUM States: free trade in goods.',
           rta_27:
             'Dominican Republic - Central America - United States Free Trade Agreement (CAFTA-DR): free trade in goods.',
           rta_385: 'Panama - Dominican Republic: lower customs on some goods.',
           rta_605: 'EU - CARIFORUM States: free trade in goods.',
           rta_764: 'Dominican Republic - Central America: free trade in goods.',
+          rta_1097: 'United Kingdom - CARIFORUM States: free trade in goods.',
         },
       },
     ),
@@ -401,11 +401,15 @@ export const dominicanRepublic = countryModel({
   links: {
     sellsTo: table.links.sellsTo.DOM,
     ownsCompaniesIn: joined(
-      by.links.ownsCompaniesIn.imfDip.of({ LUX: 521_100_000 }, 2023, {
+      by.links.ownsCompaniesIn.imfDip.of({ other: 305_600_000 }, 2025, {
+        at: 'IMF DIP, reported by partners, INWD_D_NETLA_FALL_ALL, counterpart DOM, sum of 61 small pairs',
+        note: 'All pairs come to 2.4 billion dollars, and the total of direct investment abroad in the record by kind to 1.1 billion dollars (2025), a difference of 1.3 billion dollars. Two things make that total larger: it leaves in the loans that companies abroad gave to their owners here, which this table takes off, and some countries value companies there at market prices and here by the books, as the USA does.',
+      }),
+      by.links.ownsCompaniesIn.imfDipMeasured.of({ LUX: 521_100_000 }, 2023, {
         at: 'IMF DIP, LUX, reported, INWD_D_NETLA_FALL_ALL, counterpart DOM, 2023',
         note: 'DOM does not report, so this is what LUX reports. Many companies there only pass the money on to other countries.',
       }),
-      by.links.ownsCompaniesIn.imfDip.of(
+      by.links.ownsCompaniesIn.imfDipMeasured.of(
         { NLD: 629_800_000, PAN: 678_300_000, USA: 293_000_000 },
         2025,
         {
@@ -416,10 +420,6 @@ export const dominicanRepublic = countryModel({
           }),
         },
       ),
-      by.links.ownsCompaniesIn.imfDipCompaniesOther.of({ other: 305_600_000 }, 2025, {
-        at: 'IMF DIP, reported by partners, INWD_D_NETLA_FALL_ALL, counterpart DOM, sum of 61 small pairs',
-        note: 'All pairs come to 2.4 billion dollars, and the total of direct investment abroad in the record by kind to 1.1 billion dollars (2025), a difference of 1.3 billion dollars. Two things make that total larger: it leaves in the loans that companies abroad gave to their owners here, which this table takes off, and some countries value companies there at market prices and here by the books, as the USA does.',
-      }),
     ),
   },
 
@@ -534,7 +534,7 @@ export const dominicanRepublic = countryModel({
     workForThemselves: table.industries.workForThemselves.DOM,
     workers: estimatedBy(method.sectorSplitOwn),
     soldToHouseholds: estimatedBy(method.fillMedian),
-    soldAbroad: estimatedBy(method.miningExportShareFill, method.fillMedian),
+    soldAbroad: estimatedBy(method.fillMedian, method.miningExportShareFill),
     groups: estimatedBy(method.groupBySector),
     buildsFor: estimatedBy(method.constructionShareFill),
     capital: estimatedBy(method.capitalFill),
@@ -567,7 +567,7 @@ export const dominicanRepublic = countryModel({
   farms: {
     capitalPerWorker: estimatedBy(method.farmCapital),
     workers: by.farms.workers.of(
-      { employees: 0.2011, employers: 0.08661, alone: 0.6981, helping: 0.01425 },
+      { alone: 0.6981, employees: 0.2011, employers: 0.08661, helping: 0.01425 },
       2025,
       { at: 'EMP_TEMP_SEX_STE_ECO_NB, BA:13413, ECO_AGGREGATE_AGR, 2025' },
     ),
@@ -639,8 +639,8 @@ export const dominicanRepublic = countryModel({
     livesAs: by.households.livesAs.of(
       {
         alone: 0.1065,
-        couple: 0.09525,
         couple_children: 0.4216,
+        couple: 0.09525,
         parent_alone: 0.1284,
         wider: 0.2483,
       },
@@ -650,8 +650,8 @@ export const dominicanRepublic = countryModel({
           'GED_TWAP_HHT_NB, BA:13413, ',
           {
             alone: 'HHT_AGGREGATE_O,',
-            couple: 'HHT_AGGREGATE_C,',
             couple_children: 'HHT_AGGREGATE_K,',
+            couple: 'HHT_AGGREGATE_C,',
             parent_alone: 'HHT_AGGREGATE_L,',
             wider: 'HHT_AGGREGATE_E,',
           },
@@ -661,19 +661,19 @@ export const dominicanRepublic = countryModel({
     ),
     atWorkByHousehold: by.households.atWorkByHousehold.of(
       {
-        women: {
-          alone: 0.7973,
-          couple: 0.6366,
-          couple_children: 0.6757,
-          parent_alone: 0.7863,
-          wider: 0.6753,
-        },
         men: {
           alone: 0.9578,
-          couple: 0.941,
           couple_children: 0.9689,
+          couple: 0.941,
           parent_alone: 0.9661,
           wider: 0.8717,
+        },
+        women: {
+          alone: 0.7973,
+          couple_children: 0.6757,
+          couple: 0.6366,
+          parent_alone: 0.7863,
+          wider: 0.6753,
         },
       },
       2025,
@@ -681,16 +681,16 @@ export const dominicanRepublic = countryModel({
         at: words(
           'GED_PEPR_SEX_HHT_CHL_RT, BA:13413, ',
           {
-            'women.alone': 'SEX_F, HHT_AGGREGATE_O,',
             'men.alone': 'SEX_M, HHT_AGGREGATE_O,',
-            'women.couple': 'SEX_F, HHT_AGGREGATE_C,',
-            'men.couple': 'SEX_M, HHT_AGGREGATE_C,',
-            'women.couple_children': 'SEX_F, HHT_AGGREGATE_K,',
             'men.couple_children': 'SEX_M, HHT_AGGREGATE_K,',
-            'women.parent_alone': 'SEX_F, HHT_AGGREGATE_L,',
+            'men.couple': 'SEX_M, HHT_AGGREGATE_C,',
             'men.parent_alone': 'SEX_M, HHT_AGGREGATE_L,',
-            'women.wider': 'SEX_F, HHT_AGGREGATE_E,',
             'men.wider': 'SEX_M, HHT_AGGREGATE_E,',
+            'women.alone': 'SEX_F, HHT_AGGREGATE_O,',
+            'women.couple_children': 'SEX_F, HHT_AGGREGATE_K,',
+            'women.couple': 'SEX_F, HHT_AGGREGATE_C,',
+            'women.parent_alone': 'SEX_F, HHT_AGGREGATE_L,',
+            'women.wider': 'SEX_F, HHT_AGGREGATE_E,',
           },
           ' 2025',
         ),

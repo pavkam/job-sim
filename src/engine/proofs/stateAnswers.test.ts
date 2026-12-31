@@ -18,11 +18,13 @@ const NOTHING: StateNews = {
   interest: 0,
   interestLasting: 0,
   onNewDebt: 0,
+  owesMore: 0,
 };
 const LAWS: Record<string, StateLaw> = {
   'interest counts': {},
   'interest counts with the next plan': { interestCountsAfterYears: 4 },
   'interest never counts': { interestCountsAfterYears: Infinity },
+  'limits on deficit and debt': { limits: { deficitRoom: 1, debtRoom: 10, correctsAYear: 2 } },
 };
 /** States from one seed each. A failing proof names the seed. */
 const CASES = Array.from({ length: 100 }, (_, n) => {
@@ -70,6 +72,7 @@ describe('what a state does with money that it lacks or saves', () => {
           interest: between(-5, 5),
           interestLasting: between(-3, 3),
           onNewDebt: between(-2, 2),
+          owesMore: between(-50, 50),
         }));
         follow({ ...setup, law }, 120, m => news[m - 1]!).forEach((now, k) => {
           const { taxesLost, paysMore, interest } = news[k]!;
@@ -256,6 +259,88 @@ describe('what a state does with money that it lacks or saves', () => {
         run.slice(50).every(now => now.needs === 0),
         name,
       ).toBe(true);
+    }
+  });
+
+  /** Losses that stay, with what is owed added up month by month. */
+  const owing = (setup: Setup, lost: number, years: number) => {
+    const answer = beginStateAnswers(setup);
+    let owesMore = 0;
+    return Array.from({ length: 12 * years }, () => {
+      const now = answer({ ...NOTHING, taxesLost: lost, owesMore });
+      owesMore += now.borrowsMore / 12;
+      return { ...now, owesMore };
+    });
+  };
+
+  // Theory: what a state has to save in the end follows from its books. Its law can only say how soon.
+  it("ST10 a limit brings the day nearer and doesn't change where the books end", () => {
+    let met = 0;
+    for (const { name, setup, between } of CASES) {
+      const lost = between(2, 6);
+      const limits = {
+        deficitRoom: between(0, 1),
+        debtRoom: between(5, 30),
+        correctsAYear: Infinity,
+      };
+      const [free, tied] = [{}, { limits }].map(law => owing({ ...setup, law }, lost, 200));
+      free!.forEach((now, k) => {
+        expect(tied![k]!.needs, name).toBeCloseTo(now.needs, 9);
+        expect(tied![k]!.saves, name).toBeLessThanOrEqual(now.needs + 1e-9);
+        expect(tied![k]!.saves, name).toBeGreaterThanOrEqual(now.saves - 1e-9);
+        expect(tied![k]!.owesMore, name).toBeLessThanOrEqual(now.owesMore + 1e-9);
+      });
+      expect(tied!.at(-1)!.saves, name).toBeCloseTo(free!.at(-1)!.saves, 3);
+      // Who never borrows more than the room there is never meets the limit.
+      const meets = free!.some(({ needs, saves }) => needs - saves > limits.deficitRoom + 0.01);
+      if (meets) {
+        expect(tied!.at(-1)!.owesMore, name).toBeLessThan(free!.at(-1)!.owesMore);
+        met++;
+      }
+    }
+    expect(met).toBeGreaterThan(50);
+  });
+
+  it('ST10 of what lasts it borrows no more than the room it has, and nothing once its debt is at the limit', () => {
+    for (const { name, setup, between } of CASES) {
+      const lost = between(2, 6);
+      const limits = {
+        deficitRoom: between(0, 1),
+        debtRoom: between(1, 10),
+        correctsAYear: Infinity,
+      };
+      let owed = 0;
+      for (const now of owing({ ...setup, law: { limits } }, lost, 60)) {
+        const room = owed >= limits.debtRoom ? 0 : limits.deficitRoom;
+        expect(now.needs - now.saves, name).toBeLessThanOrEqual(room + 1e-9);
+        owed = now.owesMore;
+      }
+    }
+  });
+
+  it('ST10 with room enough a limit changes nothing, and it never gives away a gain', () => {
+    for (const { name, setup, between } of CASES) {
+      const [wide, none] = [1e6, 0].map(room => ({
+        limits: { deficitRoom: room, debtRoom: room, correctsAYear: Infinity },
+      }));
+      const same = (law: StateLaw, lost: number): void => {
+        const [free, tied] = [{}, law].map(one => owing({ ...setup, law: one }, lost, 20));
+        expect(tied, name).toEqual(free);
+      };
+      same(wide!, between(1, 6));
+      same(none!, -between(1, 6));
+    }
+  });
+
+  it('ST10 where the law corrects by steps, a limit never makes it save more than a step more than the month before', () => {
+    for (const { name, setup, between } of CASES) {
+      const correctsAYear = between(0.3, 1);
+      const law = { limits: { deficitRoom: 0, debtRoom: 0, correctsAYear } };
+      const slow = { ...setup, closingYears: 1e6 };
+      owing({ ...slow, law }, between(2, 6), 60).reduce((last, { saves }) => {
+        expect(saves - last, name).toBeLessThanOrEqual(correctsAYear / 12 + 1e-5);
+        return saves;
+      }, 0);
     }
   });
 

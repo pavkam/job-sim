@@ -1,7 +1,0 @@
-method_id,title,explanation,formula,inputs
-m_loans_moving_rate_rule,"Which part of running loans follows the bank’s rate, put together from a report","The central bank doesn’t publish this part for people and for companies. We put it together from single figures in its report.
-
-People: the highest rate on cards and overdrafts is set by a rule that moves with the bank’s rate, and the report says that their rates follow it. So we count both as following, and all other loans as fixed.
-
-Companies: the report says which part of all loans in lira has a fixed rate. We take the rest as following, and the same part for companies. Their loans in foreign money follow rates abroad and aren’t counted at all.",people = (cards + overdrafts) / all loans; companies = 1 - part of loans in lira with a fixed rate,household_loans_moving_rate|company_loans_moving_rate
-m_loans_foreign_money_ban,Loans in foreign money where the law forbids them,"Where the law doesn’t let people borrow in foreign money, we take none. Loans from before the ban may still run, and nobody publishes how much is left of them.",in foreign money = 0,loans_in_foreign_currency_by_borrower

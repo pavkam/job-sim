@@ -15,16 +15,6 @@ export const countryOwesAbroad: readonly Check[] = [
     'DZA GMB HTI KHM KIR MHL NPL NRU': every(3),
   }),
   check(
-    'total',
-    'differs_explained',
-    'researcher-3',
-    '2026-12-30',
-    'The kinds leave {a}% of GDP: the country does not tell the IMF everything by kind.',
-  ).with(['a'], {
-    EGY: { all: ['17.0'], direct: ['17.0'], loans: ['17.0'] },
-    PLW: { all: [6.8], direct: [6.8], loans: [6.8] },
-  }),
-  check(
     'range',
     'differs_open',
     'researcher-2',
@@ -40,4 +30,14 @@ export const countryOwesAbroad: readonly Check[] = [
       SWZ: { direct: [39.6] },
       WSM: { direct: [33.8] },
     }),
+  check(
+    'total',
+    'differs_explained',
+    'researcher-3',
+    '2026-12-30',
+    'The kinds leave {a}% of GDP: the country does not tell the IMF everything by kind.',
+  ).with(['a'], {
+    EGY: { all: ['17.0'], direct: ['17.0'], loans: ['17.0'] },
+    PLW: { all: [6.8], direct: [6.8], loans: [6.8] },
+  }),
 ];

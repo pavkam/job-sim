@@ -5,9 +5,10 @@
 // (2) Studies, quoted from their text: Ball (2014), Blanchard, Cerutti and Summers (2015), Furlanetto et al. (2021), Yagan (2019).
 // Usage: node scripts/data/slump_scar.mjs. RESUME=1 reuses the downloads in data/raw/scar.
 import { execFileSync } from 'node:child_process';
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { mkdirSync } from 'node:fs';
 import { quote } from './lib/csv.mjs';
 import { curl } from './lib/download.mjs';
+import { existsSync, readFileSync, save, writeFileSync } from './lib/tables.mjs';
 
 const READ = '2026-12-29';
 const WHO = 'researcher-2';
@@ -161,3 +162,4 @@ const formulas = readFileSync('data/formulas/methods.csv', 'utf8').split('\n').f
 const have = new Set(formulas.map((l) => l.split(',')[0]));
 writeFileSync('data/formulas/methods.csv', [...formulas, ...TEX.filter((t) => !have.has(t[0])).map((t) => t.map(quote).join(','))].join('\n') + '\n');
 console.log(JSON.stringify({ countries: Object.keys(pwt).length, sample: ['USA', 'DEU', 'JPN', 'IND', 'NGA', 'GRC'].map((i) => [i, pwt[i]]) }));
+await save();

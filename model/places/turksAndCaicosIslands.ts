@@ -25,12 +25,12 @@ export const turksAndCaicosIslands = placeOnMap({
       note: 'At the age of 46.1, if people of each age go on dying as often as now',
     }),
     deathsOfWorkingAge: estimatedBy(method.workingAgeDeathsFromAdultMortality),
-    beliefs: by.population.beliefs.of({ christian: 0.86, other: 0.14 }, 2006, {
+    beliefs: by.population.beliefs.of({ other: 0.14, christian: 0.86 }, 2006, {
       at: 'The World Factbook, edition of January 2026, central-america-n-caribbean/tk, People and Society: Religions',
       note: "The Factbook lists: Protestant 72.8% (Baptist 35.8%, Church of God 11.7%, Anglican 10%, Methodist 9.3%, Seventh Day Adventist 6%), Roman Catholic 11.4%, Jehovah's Witness 1.8%, other 14% (2006 est.). We add up the groups it names into seven.",
     }),
     cameFrom: by.population.cameFrom.of(
-      { HTI: 0.6131, DOM: 0.0772, USA: 0.0406, CAN: 0.0202, GBR: 0.0183, BHS: 0.0119 },
+      { BHS: 0.0119, CAN: 0.0202, DOM: 0.0772, GBR: 0.0183, HTI: 0.6131, USA: 0.0406 },
       2024,
     ),
     netMigration: by.population.netMigration.of(0.02121, 2024),

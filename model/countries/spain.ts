@@ -31,7 +31,7 @@ export const spain = countryModel({
     deathsOfWorkingAge: estimatedBy(method.workingAgeDeathsFromAdultMortality),
     suicides: by.population.suicides.of(8.72, 2021),
     beliefs: by.population.beliefs.of(
-      { christian: 0.582, unaffiliated: 0.27, other: 0.149 },
+      { other: 0.149, christian: 0.582, unaffiliated: 0.27 },
       2021,
       {
         at: 'The World Factbook, edition of January 2026, europe/sp, People and Society: Religions',
@@ -106,7 +106,7 @@ export const spain = countryModel({
     lowestPay: by.work.lowestPay.oecdMinimumWage.of(0.553, 2025),
     agreementsCover: by.work.agreementsCover.oecdAgreements.of(0.924, 2025),
     workplaces: by.work.workplaces.eurostatCompanySize.of(
-      { small: 0.3145, middle: 0.192, large: 0.4936 },
+      { large: 0.4936, middle: 0.192, small: 0.3145 },
       2024,
       { at: 'sbs_sc_ovw, EMP_NR, B-S_X_O_S94, ES, 2024' },
     ),
@@ -238,7 +238,7 @@ export const spain = countryModel({
       note: 'End of 2025. loans and deposits 56.7, bonds 10.0, shares 1.6 billion dollars. A fund that the country counts outside the state is not in it, nor are the reserves of the central bank.',
     }),
     stateOwesTo: by.state.stateOwesTo.eurostatGov10ddGgd.of(
-      { abroad: 0.4893, central_bank: 0.2041, banks: 0.2018, funds: 0.08828, others: 0.01654 },
+      { abroad: 0.4893, banks: 0.2018, central_bank: 0.2041, funds: 0.08828, others: 0.01654 },
       2025,
       {
         at: 'gov_10dd_ggd, GD, S13, TOTAL, MIO_NAC, ES, 2025, sector2 S2, S121, S122_S123, S124-S129 over S1_S2',
@@ -252,39 +252,39 @@ export const spain = countryModel({
     ),
     budgetRule: by.state.budgetRule.euProtocol12.of({ number: 1 }, 2026),
     ruleLimits: joined(
-      by.state.ruleLimits.euProtocol12.of({ union: { debt: 0.6, deficit: 0.03 } }, 2026),
       by.state.ruleLimits.eu20241263.of(
-        { union: { debt_fall: 0.005, debt_fall_high: 0.01 } },
+        { union: { debt_fall_high: 0.01, debt_fall: 0.005 } },
         2026,
       ),
+      by.state.ruleLimits.euProtocol12.of({ union: { debt: 0.6, deficit: 0.03 } }, 2026),
       by.state.ruleLimits.eu20241264.of({ union: { deficit_cut: 0.005 } }, 2026),
     ),
-    ruleYears: by.state.ruleYears.of({ union: { plan: 4, plan_longest: 7 } }, 2026),
+    ruleYears: by.state.ruleYears.of({ union: { plan_longest: 7, plan: 4 } }, 2026),
   },
 
   taxation: normalTaxation.adjusted({
     brings: by.taxation.brings.oecdTaxes.of(
       {
-        income: 0.0920554,
-        social: 0.128971,
-        profit: 0.0302171,
-        consumption: 0.0967617,
-        property: 0.0228695,
-        trade: 0.00178272,
         other: 0.00011154,
+        consumption: 0.0967617,
+        income: 0.0920554,
+        profit: 0.0302171,
+        property: 0.0228695,
+        social: 0.128971,
+        trade: 0.00178272,
       },
       2025,
       {
         at: words(
           'OECD Global Revenue Statistics (DF_RSGLOBAL), sector S13, 2024, 36.68% of GDP; this kind is ',
           {
-            income: '24.7%',
-            social: '34.6%',
-            profit: '8.1%',
-            consumption: '26.0%',
-            property: '6.1%',
-            trade: '0.5%',
             other: '0.0%',
+            consumption: '26.0%',
+            income: '24.7%',
+            profit: '8.1%',
+            property: '6.1%',
+            social: '34.6%',
+            trade: '0.5%',
           },
           ' of the taxes, applied to tax_revenue',
         ),
@@ -378,59 +378,59 @@ export const spain = countryModel({
     sentHome: by.abroad.sentHome.of(0.00382104, 2025),
     sentAway: by.abroad.sentAway.of(0.00056144, 2025),
     exportsBilledIn: by.abroad.exportsBilledIn.of(
-      { USD: 0.2231, EUR: 0.7153, other: 0.0616 },
+      { other: 0.0616, EUR: 0.7153, USD: 0.2231 },
       2023,
       { note: note.exportsBilledIn2 },
     ),
     importsBilledIn: by.abroad.importsBilledIn.of(
-      { USD: 0.3334, EUR: 0.6115, other: 0.05505 },
+      { other: 0.05505, EUR: 0.6115, USD: 0.3334 },
       2023,
       { note: note.importsBilledIn3 },
     ),
     soldAtWorldPrice: by.abroad.soldAtWorldPrice.of(
-      { fuel: 0.0391, metals: 0.0229, food: 0.1225 },
+      { food: 0.1225, fuel: 0.0391, metals: 0.0229 },
       2025,
     ),
     boughtAtWorldPrice: by.abroad.boughtAtWorldPrice.of(
-      { fuel: 0.1119, metals: 0.0298, food: 0.1057 },
+      { food: 0.1057, fuel: 0.1119, metals: 0.0298 },
       2025,
     ),
     countryOwnsAbroad: by.abroad.countryOwnsAbroad.imfIipKinds.of(
       {
         all: 2.19,
-        direct: 0.6216,
-        shares: 0.3874,
         bonds: 0.4221,
+        derivatives: 0.05719,
+        direct: 0.6216,
         loans: 0.6346,
         reserves: 0.06711,
-        derivatives: 0.05719,
+        shares: 0.3874,
       },
       2025,
     ),
     countryOwesAbroad: by.abroad.countryOwesAbroad.of(
       {
         all: 2.634,
-        direct: 0.7548,
-        shares: 0.3335,
         bonds: 0.678,
-        loans: 0.8132,
         derivatives: 0.05449,
+        direct: 0.7548,
+        loans: 0.8132,
+        shares: 0.3335,
       },
       2025,
     ),
     earns: by.abroad.earns.of(
       {
         all: 0.07039,
-        direct: 0.03872,
-        shares: 0.007006,
         bonds: 0.008732,
+        direct: 0.03872,
         loans: 0.0147,
         reserves: 0.001233,
+        shares: 0.007006,
       },
       2025,
     ),
     pays: by.abroad.pays.of(
-      { all: 0.07307, direct: 0.02927, shares: 0.008338, bonds: 0.01866, loans: 0.0168 },
+      { all: 0.07307, bonds: 0.01866, direct: 0.02927, loans: 0.0168, shares: 0.008338 },
       2025,
     ),
     rateOfOtherBanks: estimatedBy(method.policyRateAbroad),
@@ -438,12 +438,12 @@ export const spain = countryModel({
       at: 'naio_10_fcp_ii4; c_orig=ES; all c_dest but its own; ind_ava=J62_63+C26+C28; all ind_use; 2023',
     }),
     countryDebtAbroadIn: by.abroad.countryDebtAbroadIn.of(
-      { EUR: 0.8875, USD: 0.08136, other: 0.03109 },
+      { other: 0.03109, EUR: 0.8875, USD: 0.08136 },
       2025,
       {
         at: words(
           'IMF IIPCC, ESP, L_P, DLNRES_DIC, ',
-          { EUR: 'XDC', USD: 'USD', other: '_T less the others' },
+          { other: '_T less the others', EUR: 'XDC', USD: 'USD' },
           ' over _T, USD, 2025',
         ),
         note: words(
@@ -454,7 +454,7 @@ export const spain = countryModel({
     ),
     countryOwnsAbroadIn: estimatedBy(method.currencySharesFilled),
     countryOwesAbroadIn: by.abroad.countryOwesAbroadIn.of(
-      { USD: 0.06018, EUR: 0.9171, other: 0.02267 },
+      { other: 0.02267, EUR: 0.9171, USD: 0.06018 },
       2025,
       {
         note: words(
@@ -469,10 +469,11 @@ export const spain = countryModel({
   links: {
     sellsTo: table.links.sellsTo.ESP,
     holdsStateBondsOf: joined(
-      by.links.holdsStateBondsOf.usTicHolders.of({ USA: 73_620_000_000 }, 2025, {
-        at: 'US Treasury TIC, table 3, column for_treas_pos, Spain, 2025-12: 73618 million dollars',
+      by.links.holdsStateBondsOf.imfHoldings.of({ other: 9_168_000_000 }, 2025, {
+        at: 'Sum of 192 smaller pairs of the same source',
+        note: 'All partners each below 0.1% of the GDP of ESP, 192 of them, added up.',
       }),
-      by.links.holdsStateBondsOf.imfHoldings.of(
+      by.links.holdsStateBondsOf.imfHoldingsMeasured.of(
         {
           AUT: 4_873_000_000,
           BEL: 7_242_000_000,
@@ -486,9 +487,8 @@ export const spain = countryModel({
         },
         2025,
       ),
-      by.links.holdsStateBondsOf.imfHoldingsPairsFloor.of({ other: 9_168_000_000 }, 2025, {
-        at: 'Sum of 192 smaller pairs of the same source',
-        note: 'All partners each below 0.1% of the GDP of ESP, 192 of them, added up.',
+      by.links.holdsStateBondsOf.usTicHolders.of({ USA: 73_620_000_000 }, 2025, {
+        at: 'US Treasury TIC, table 3, column for_treas_pos, Spain, 2025-12: 73618 million dollars',
       }),
     ),
     holdsBondsOf: table.links.holdsBondsOf.ESP,
@@ -664,7 +664,7 @@ export const spain = countryModel({
   farms: {
     capitalPerWorker: estimatedBy(method.farmCapital),
     workers: by.farms.workers.of(
-      { employees: 0.6378, employers: 0.08035, alone: 0.2703, helping: 0.01151 },
+      { alone: 0.2703, employees: 0.6378, employers: 0.08035, helping: 0.01151 },
       2025,
       { at: 'EMP_TEMP_SEX_STE_ECO_NB, BA:2244, ECO_AGGREGATE_AGR, 2025' },
     ),
@@ -725,11 +725,11 @@ export const spain = countryModel({
     debtService: by.households.debtService.of(0.05, 2026),
     holds: by.households.holds.of(
       {
-        equity_listed: 0.069079,
-        business_unlisted: 0.083132,
-        housing: 0.69059,
-        deposits: 0.11435,
         bonds: 0.0042047,
+        business_unlisted: 0.083132,
+        deposits: 0.11435,
+        equity_listed: 0.069079,
+        housing: 0.69059,
         pensions: 0.038638,
       },
       2024,
@@ -750,8 +750,8 @@ export const spain = countryModel({
     livesAs: by.households.livesAs.of(
       {
         alone: 0.1404,
-        couple: 0.1532,
         couple_children: 0.4767,
+        couple: 0.1532,
         parent_alone: 0.03981,
         wider: 0.1899,
       },
@@ -761,8 +761,8 @@ export const spain = countryModel({
           'GED_TWAP_HHT_NB, BA:2244, ',
           {
             alone: 'HHT_AGGREGATE_O,',
-            couple: 'HHT_AGGREGATE_C,',
             couple_children: 'HHT_AGGREGATE_K,',
+            couple: 'HHT_AGGREGATE_C,',
             parent_alone: 'HHT_AGGREGATE_L,',
             wider: 'HHT_AGGREGATE_E,',
           },
@@ -772,19 +772,19 @@ export const spain = countryModel({
     ),
     atWorkByHousehold: by.households.atWorkByHousehold.of(
       {
-        women: {
-          alone: 0.83,
-          couple: 0.791,
-          couple_children: 0.7271,
-          parent_alone: 0.764,
-          wider: 0.6879,
-        },
         men: {
           alone: 0.8278,
-          couple: 0.8893,
           couple_children: 0.9005,
+          couple: 0.8893,
           parent_alone: 0.8541,
           wider: 0.7501,
+        },
+        women: {
+          alone: 0.83,
+          couple_children: 0.7271,
+          couple: 0.791,
+          parent_alone: 0.764,
+          wider: 0.6879,
         },
       },
       2024,
@@ -792,16 +792,16 @@ export const spain = countryModel({
         at: words(
           'GED_PEPR_SEX_HHT_CHL_RT, BA:2244, ',
           {
-            'women.alone': 'SEX_F, HHT_AGGREGATE_O,',
             'men.alone': 'SEX_M, HHT_AGGREGATE_O,',
-            'women.couple': 'SEX_F, HHT_AGGREGATE_C,',
-            'men.couple': 'SEX_M, HHT_AGGREGATE_C,',
-            'women.couple_children': 'SEX_F, HHT_AGGREGATE_K,',
             'men.couple_children': 'SEX_M, HHT_AGGREGATE_K,',
-            'women.parent_alone': 'SEX_F, HHT_AGGREGATE_L,',
+            'men.couple': 'SEX_M, HHT_AGGREGATE_C,',
             'men.parent_alone': 'SEX_M, HHT_AGGREGATE_L,',
-            'women.wider': 'SEX_F, HHT_AGGREGATE_E,',
             'men.wider': 'SEX_M, HHT_AGGREGATE_E,',
+            'women.alone': 'SEX_F, HHT_AGGREGATE_O,',
+            'women.couple_children': 'SEX_F, HHT_AGGREGATE_K,',
+            'women.couple': 'SEX_F, HHT_AGGREGATE_C,',
+            'women.parent_alone': 'SEX_F, HHT_AGGREGATE_L,',
+            'women.wider': 'SEX_F, HHT_AGGREGATE_E,',
           },
           ' 2024',
         ),
@@ -815,11 +815,11 @@ export const spain = countryModel({
   homes: {
     tenure: by.homes.tenure.oecdHm13.of(
       {
-        own_outright: 0.4914,
+        other: 0.06124,
         own_mortgage: 0.245,
+        own_outright: 0.4914,
         rent_market: 0.1685,
         rent_reduced: 0.03383,
-        other: 0.06124,
       },
       2024,
     ),

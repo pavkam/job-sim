@@ -36,7 +36,7 @@ export const mozambique = countryModel({
     deathsOfWorkingAge: estimatedBy(method.workingAgeDeathsFromAdultMortality),
     suicides: by.population.suicides.of(10.61, 2021),
     beliefs: by.population.beliefs.of(
-      { christian: 0.457, muslim: 0.191, unaffiliated: 0.135, other: 0.218 },
+      { other: 0.218, christian: 0.457, muslim: 0.191, unaffiliated: 0.135 },
       2017,
       {
         at: 'The World Factbook, edition of January 2026, africa/mz, People and Society: Religions',
@@ -129,7 +129,7 @@ export const mozambique = countryModel({
       method.detailPublishedNurses,
       method.detailSplitUs,
     ),
-    pay: estimatedBy(method.healthPayRelation, method.payByOccupationUsSpread),
+    pay: estimatedBy(method.payByOccupationUsSpread, method.healthPayRelation),
     byIsco: by.jobs.byIsco.of(
       {
         '1': 51_813,
@@ -224,26 +224,26 @@ export const mozambique = countryModel({
   taxation: normalTaxation.adjusted({
     brings: by.taxation.brings.oecdTaxes.of(
       {
-        income: 0.0410419,
-        social: 0.00121329,
-        profit: 0.0608313,
-        consumption: 0.0750115,
-        property: 0.00261617,
-        trade: 0.0147628,
         other: 0.00191202,
+        consumption: 0.0750115,
+        income: 0.0410419,
+        profit: 0.0608313,
+        property: 0.00261617,
+        social: 0.00121329,
+        trade: 0.0147628,
       },
       2025,
       {
         at: words(
           'OECD Global Revenue Statistics (DF_RSGLOBAL), sector S13, 2024, 20.76% of GDP; this kind is ',
           {
-            income: '20.8%',
-            social: '0.6%',
-            profit: '30.8%',
-            consumption: '38.0%',
-            property: '1.3%',
-            trade: '7.5%',
             other: '1.0%',
+            consumption: '38.0%',
+            income: '20.8%',
+            profit: '30.8%',
+            property: '1.3%',
+            social: '0.6%',
+            trade: '7.5%',
           },
           ' of the taxes, applied to tax_revenue',
         ),
@@ -318,55 +318,55 @@ export const mozambique = countryModel({
     sentHome: by.abroad.sentHome.of(0.0112737, 2025),
     sentAway: by.abroad.sentAway.of(0.0111438, 2025),
     exportsBilledIn: by.abroad.exportsBilledIn.of(
-      { USD: 0.975, EUR: 0.008, own: 0.001, other: 0.016 },
+      { other: 0.016, EUR: 0.008, own: 0.001, USD: 0.975 },
       2023,
     ),
     importsBilledIn: by.abroad.importsBilledIn.of(
-      { USD: 0.779, EUR: 0.059, own: 0.002, other: 0.16 },
+      { other: 0.16, EUR: 0.059, own: 0.002, USD: 0.779 },
       2023,
     ),
     soldAtWorldPrice: by.abroad.soldAtWorldPrice.of(
-      { fuel: 0.4973, metals: 0.2155, food: 0.1034 },
+      { food: 0.1034, fuel: 0.4973, metals: 0.2155 },
       2025,
     ),
     boughtAtWorldPrice: by.abroad.boughtAtWorldPrice.of(
-      { fuel: 0.1874, metals: 0.022, food: 0.1733 },
+      { food: 0.1733, fuel: 0.1874, metals: 0.022 },
       2025,
     ),
     countryOwnsAbroad: by.abroad.countryOwnsAbroad.imfIipKinds.of(
       {
         all: 1.07,
-        direct: 0.0016,
-        shares: 0.0005072,
         bonds: 0.001146,
+        derivatives: 0,
+        direct: 0.0016,
         loans: 0.8895,
         reserves: 0.1773,
-        derivatives: 0,
+        shares: 0.0005072,
       },
       2025,
     ),
     countryOwesAbroad: by.abroad.countryOwesAbroad.of(
       {
         all: 4.175,
-        direct: 2.82,
-        shares: 0.0001833,
         bonds: 0.03288,
-        loans: 1.32,
         derivatives: 0.001074,
+        direct: 2.82,
+        loans: 1.32,
+        shares: 0.0001833,
       },
       2025,
     ),
     earns: by.abroad.earns.of(
-      { all: 0.01071, direct: 0.001218, shares: 0, bonds: 0.002453, loans: 0.007044, reserves: 0 },
+      { all: 0.01071, bonds: 0.002453, direct: 0.001218, loans: 0.007044, reserves: 0, shares: 0 },
       2025,
     ),
     pays: by.abroad.pays.of(
-      { all: 0.106, direct: 0.08301, shares: 0, bonds: 0, loans: 0.02295 },
+      { all: 0.106, bonds: 0, direct: 0.08301, loans: 0.02295, shares: 0 },
       2025,
     ),
     rateOfOtherBanks: estimatedBy(method.policyRateAbroad),
     stateDebtAbroadIn: by.abroad.stateDebtAbroadIn.of(
-      { USD: 0.6358, EUR: 0.0861, other: 0.2781 },
+      { other: 0.2781, EUR: 0.0861, USD: 0.6358 },
       2025,
       {
         note: words(
@@ -383,35 +383,35 @@ export const mozambique = countryModel({
     countryOwesAbroadIn: estimatedBy(method.currencySharesFilled),
     agreements: by.abroad.agreements.wtoRta.of(
       {
+        rta_45: 2000,
+        rta_146: 1989,
+        rta_897: 2018,
         rta_1086: 2019,
         rta_1114: 2021,
         rta_1151: 2022,
-        rta_146: 1989,
-        rta_45: 2000,
-        rta_897: 2018,
       },
       2026,
       {
         at: words(
           'Export of all agreements, sheet 1, RTA ID ',
           {
+            rta_45: '45,',
+            rta_146: '146,',
+            rta_897: '897,',
             rta_1086: '1086,',
             rta_1114: '1114,',
             rta_1151: '1151,',
-            rta_146: '146,',
-            rta_45: '45,',
-            rta_897: '897,',
           },
           ' columns Current signatories, Type and Entry into Force',
         ),
         note: {
+          rta_45: 'Southern African Development Community (SADC): free trade in goods.',
+          rta_146:
+            'Global System of Trade Preferences among Developing Countries (GSTP): lower customs on some goods.',
+          rta_897: 'EU - SADC: free trade in goods.',
           rta_1086: 'African Continental Free Trade Area (AfCFTA): free trade in goods.',
           rta_1114: 'United Kingdom - SACU and Mozambique: free trade in goods.',
           rta_1151: 'Mozambique - Indonesia: free trade in goods.',
-          rta_146:
-            'Global System of Trade Preferences among Developing Countries (GSTP): lower customs on some goods.',
-          rta_45: 'Southern African Development Community (SADC): free trade in goods.',
-          rta_897: 'EU - SADC: free trade in goods.',
         },
       },
     ),
@@ -420,7 +420,11 @@ export const mozambique = countryModel({
   links: {
     sellsTo: table.links.sellsTo.MOZ,
     ownsCompaniesIn: joined(
-      by.links.ownsCompaniesIn.imfDip.of(
+      by.links.ownsCompaniesIn.imfDip.of({ other: 31_890_000 }, 2025, {
+        at: 'IMF DIP, reported by partners, INWD_D_NETLA_FALL_ALL, counterpart MOZ, sum of 68 small pairs',
+        note: 'All pairs come to 1.2 billion dollars, and the total of direct investment abroad in the record by kind to 0 billion dollars (2025), a difference of 1.1 billion dollars. Two things make that total larger: it leaves in the loans that companies abroad gave to their owners here, which this table takes off, and some countries value companies there at market prices and here by the books, as the USA does.',
+      }),
+      by.links.ownsCompaniesIn.imfDipMeasured.of(
         {
           FRA: -43230000,
           ITA: -28950000,
@@ -441,10 +445,6 @@ export const mozambique = countryModel({
           }),
         },
       ),
-      by.links.ownsCompaniesIn.imfDipCompaniesOther.of({ other: 31_890_000 }, 2025, {
-        at: 'IMF DIP, reported by partners, INWD_D_NETLA_FALL_ALL, counterpart MOZ, sum of 68 small pairs',
-        note: 'All pairs come to 1.2 billion dollars, and the total of direct investment abroad in the record by kind to 0 billion dollars (2025), a difference of 1.1 billion dollars. Two things make that total larger: it leaves in the loans that companies abroad gave to their owners here, which this table takes off, and some countries value companies there at market prices and here by the books, as the USA does.',
-      }),
     ),
   },
 
@@ -543,7 +543,7 @@ export const mozambique = countryModel({
     ),
     workers: estimatedBy(method.sectorSplitOwn),
     soldToHouseholds: estimatedBy(method.fillMedian),
-    soldAbroad: estimatedBy(method.miningExportShare, method.fillMedian),
+    soldAbroad: estimatedBy(method.fillMedian, method.miningExportShare),
     groups: estimatedBy(method.groupBySector, method.groupBySectorCluster),
     buildsFor: estimatedBy(method.constructionShareFill),
     capital: estimatedBy(method.capitalFill),
@@ -576,7 +576,7 @@ export const mozambique = countryModel({
   farms: {
     capitalPerWorker: estimatedBy(method.farmCapital),
     workers: by.farms.workers.of(
-      { employees: 0.01158, employers: 0.002863, alone: 0.8082, helping: 0.1774 },
+      { alone: 0.8082, employees: 0.01158, employers: 0.002863, helping: 0.1774 },
       2022,
       { at: 'EMP_TEMP_SEX_STE_ECO_NB, BB:8363, ECO_AGGREGATE_AGR, 2022' },
     ),
@@ -677,8 +677,8 @@ export const mozambique = countryModel({
     livesAs: by.households.livesAs.of(
       {
         alone: 0.02992,
-        couple: 0.04229,
         couple_children: 0.5239,
+        couple: 0.04229,
         parent_alone: 0.06872,
         wider: 0.3352,
       },
@@ -688,8 +688,8 @@ export const mozambique = countryModel({
           'GED_TWAP_HHT_NB, BB:8363, ',
           {
             alone: 'HHT_AGGREGATE_O,',
-            couple: 'HHT_AGGREGATE_C,',
             couple_children: 'HHT_AGGREGATE_K,',
+            couple: 'HHT_AGGREGATE_C,',
             parent_alone: 'HHT_AGGREGATE_L,',
             wider: 'HHT_AGGREGATE_E,',
           },
@@ -699,19 +699,19 @@ export const mozambique = countryModel({
     ),
     atWorkByHousehold: by.households.atWorkByHousehold.of(
       {
-        women: {
-          alone: 0.8682,
-          couple: 0.8122,
-          couple_children: 0.8233,
-          parent_alone: 0.8998,
-          wider: 0.7729,
-        },
         men: {
           alone: 0.8648,
-          couple: 0.9224,
           couple_children: 0.9083,
+          couple: 0.9224,
           parent_alone: 0.8337,
           wider: 0.8126,
+        },
+        women: {
+          alone: 0.8682,
+          couple_children: 0.8233,
+          couple: 0.8122,
+          parent_alone: 0.8998,
+          wider: 0.7729,
         },
       },
       2022,
@@ -719,16 +719,16 @@ export const mozambique = countryModel({
         at: words(
           'GED_PEPR_SEX_HHT_CHL_RT, BB:8363, ',
           {
-            'women.alone': 'SEX_F, HHT_AGGREGATE_O,',
             'men.alone': 'SEX_M, HHT_AGGREGATE_O,',
-            'women.couple': 'SEX_F, HHT_AGGREGATE_C,',
-            'men.couple': 'SEX_M, HHT_AGGREGATE_C,',
-            'women.couple_children': 'SEX_F, HHT_AGGREGATE_K,',
             'men.couple_children': 'SEX_M, HHT_AGGREGATE_K,',
-            'women.parent_alone': 'SEX_F, HHT_AGGREGATE_L,',
+            'men.couple': 'SEX_M, HHT_AGGREGATE_C,',
             'men.parent_alone': 'SEX_M, HHT_AGGREGATE_L,',
-            'women.wider': 'SEX_F, HHT_AGGREGATE_E,',
             'men.wider': 'SEX_M, HHT_AGGREGATE_E,',
+            'women.alone': 'SEX_F, HHT_AGGREGATE_O,',
+            'women.couple_children': 'SEX_F, HHT_AGGREGATE_K,',
+            'women.couple': 'SEX_F, HHT_AGGREGATE_C,',
+            'women.parent_alone': 'SEX_F, HHT_AGGREGATE_L,',
+            'women.wider': 'SEX_F, HHT_AGGREGATE_E,',
           },
           ' 2022',
         ),

@@ -3,23 +3,6 @@ import * as from from '../../sources';
 
 export const informal: readonly Check[] = [
   check(
-    'recalculated',
-    'agrees',
-    'developer-2',
-    '2026-12-29',
-    'Worked out again from the words of the method by someone who did not enter it',
-  ).with(['value', 'off'], { WLD: [0.600545, 0] }),
-  check(
-    'recalculated',
-    'agrees',
-    'model-architect-1',
-    '2026-12-29',
-    '1 numbers worked out again from the words of the method and what it starts from, with a script of its own. All agree within half a percent or rounding.',
-  ).of({
-    'ALB AUS AZE BHR BLR BLZ BTN CAN CHN COG CUB DZA GIN GUM HKG IRN ISR JPN KAZ KWT LBY MAC MAR MLT MNE MYS NCL NZL OMN PHL PNG PRI PYF QAT SAU SGP SLB STP TKM TTO TWN UKR USA UZB VCT':
-      'whole',
-  }),
-  check(
     'source_reread',
     'agrees',
     'reviewer-2',
@@ -109,6 +92,46 @@ export const informal: readonly Check[] = [
     ZMB: [0.82732, 0, 2212, 2024],
     ZWE: [0.84306, 0, 1823, 2025],
   }),
+  check('range', 'agrees', 'researcher-1', '2026-12-28', 'Every share lies between 0 and 1.')
+    .own()
+    .of({
+      'AFG AGO ALB ARE ARG ARM AUS AUT AZE BDI BEL BEN BFA BGD BGR BHR BHS BIH BLR BLZ BOL BRA BRB BRN BTN BWA CAN CHE CHL CHN CIV CMR COD COG COL COM CPV CRI CUB CYP CZE DEU DJI DNK DOM DZA ECU EGY ESP EST ETH FIN FJI FRA GAB GBR GEO GHA GIN GMB GNB GRC GTM GUM GUY HKG HND HRV HTI HUN IDN IND IRL IRN IRQ ISL ISR ITA JAM JOR JPN KAZ KEN KGZ KHM KOR KWT LAO LBN LBR LBY LCA LKA LSO LTU LUX LVA MAC MAR MDA MDG MDV MEX MKD MLI MLT MMR MNE MNG MOZ MRT MUS MWI MYS NAM NCL NER NGA NIC NLD NOR NPL NZL OMN PAK PAN PER PHL PNG POL PRI PRT PRY PSE PYF QAT ROU RUS RWA SAU SDN SEN SGP SLB SLE SLV SOM SRB STP SUR SVK SVN SWE SWZ TCD TGO THA TJK TKM TLS TON TTO TUN TUR TWN TZA UGA UKR URY USA UZB VCT VEN VNM VUT WSM YEM ZAF ZMB ZWE':
+        'whole',
+    }),
+  check(
+    'second_source',
+    'no_second_source',
+    'researcher-1',
+    '2026-12-28',
+    'Read from one ILOSTAT series, no second source read for this country yet.',
+  )
+    .own()
+    .of({
+      'AFG AGO ARE ARG ARM AUT BDI BEL BEN BFA BGD BGR BHS BIH BOL BRA BRB BRN BWA CHE CHL CIV CMR COD COL COM CPV CRI CYP CZE DEU DJI DNK DOM ECU EGY ESP EST ETH FIN FJI FRA GAB GBR GEO GHA GMB GNB GRC GTM GUY HND HRV HTI HUN IDN IND IRL IRQ ISL ITA JAM JOR KEN KGZ KHM KOR LAO LBN LBR LCA LKA LSO LTU LUX LVA MDA MDG MDV MEX MKD MLI MMR MNG MOZ MRT MUS MWI NAM NER NGA NIC NLD NOR NPL PAK PAN PER POL PRT PRY PSE ROU RUS RWA SDN SEN SLE SLV SOM SRB SUR SVK SVN SWE SWZ TCD TGO THA TJK TLS TON TUN TUR TZA UGA URY VEN VNM VUT WSM YEM ZAF ZMB ZWE':
+        'whole',
+    }),
+  check(
+    'recalculated',
+    'agrees',
+    'model-architect-1',
+    '2026-12-29',
+    '1 numbers worked out again from the words of the method and what it starts from, with a script of its own. All agree within half a percent or rounding.',
+  ).of({
+    'ALB AUS AZE BHR BLR BLZ BTN CAN CHN COG CUB DZA GIN GUM HKG IRN ISR JPN KAZ KWT LBY MAC MAR MLT MNE MYS NCL NZL OMN PHL PNG PRI PYF QAT SAU SGP SLB STP TKM TTO TWN UKR USA UZB VCT':
+      'whole',
+  }),
+  check(
+    'second_source',
+    'no_second_source',
+    'researcher-1',
+    '2026-12-28',
+    'Estimated by a stated method from other records, no second published source for this country.',
+  )
+    .own()
+    .of({
+      'ALB AUS AZE BHR BLR BLZ BTN CAN CHN COG CUB DZA GIN GUM HKG IRN ISR JPN KAZ KWT LBY MAC MAR MLT MNE MYS NCL NZL OMN PHL PNG PRI PYF QAT SAU SGP SLB STP TKM TTO TWN UKR USA UZB VCT':
+        'whole',
+    }),
   check(
     'source_reread',
     'agrees',
@@ -189,36 +212,13 @@ export const informal: readonly Check[] = [
     'NSO Informal Employment Survey 2025, executive summary: 20.9 million of 39.9 million employed (52.4%) are informal, counted as workers with no social security from their work. Ours (ILO, 2024) uses the ILO definition, which also counts employees whose employer pays no contributions and family workers; the definitions differ',
     from.nsoInformal2025,
   ).with(['value', 'off'], { THA: [0.524, -17.05] }),
-  check('range', 'agrees', 'researcher-1', '2026-12-28', 'Every share lies between 0 and 1.')
-    .own()
-    .of({
-      'AFG AGO ARE ARG ARM AUT BDI BEL BEN BFA BGD BGR BHS BIH BOL BRA BRB BRN BWA CHE CHL CIV CMR COD COL COM CPV CRI CYP CZE DEU DJI DNK DOM ECU EGY ESP EST ETH FIN FJI FRA GAB GBR GEO GHA GMB GNB GRC GTM GUY HND HRV HTI HUN IDN IND IRL IRQ ISL ITA JAM JOR KEN KGZ KHM KOR LAO LBN LBR LCA LKA LSO LTU LUX LVA MDA MDG MDV MEX MKD MLI MMR MNG MOZ MRT MUS MWI NAM NER NGA NIC NLD NOR NPL PAK PAN PER POL PRT PRY PSE ROU RUS RWA SDN SEN SLE SLV SOM SRB SUR SVK SVN SWE SWZ TCD TGO THA TJK TLS TON TUN TUR TZA UGA URY VEN VNM VUT WSM YEM ZAF ZMB ZWE ALB AUS AZE BHR BLR BLZ BTN CAN CHN COG CUB DZA GIN GUM HKG IRN ISR JPN KAZ KWT LBY MAC MAR MLT MNE MYS NCL NZL OMN PHL PNG PRI PYF QAT SAU SGP SLB STP TKM TTO TWN UKR USA UZB VCT':
-        'whole',
-    }),
   check(
-    'second_source',
-    'no_second_source',
-    'researcher-1',
-    '2026-12-28',
-    'Read from one ILOSTAT series, no second source read for this country yet.',
-  )
-    .own()
-    .of({
-      'AFG AGO ARE ARG ARM AUT BDI BEL BEN BFA BGD BGR BHS BIH BOL BRA BRB BRN BWA CHE CHL CIV CMR COD COL COM CPV CRI CYP CZE DEU DJI DNK DOM ECU EGY ESP EST ETH FIN FJI FRA GAB GBR GEO GHA GMB GNB GRC GTM GUY HND HRV HTI HUN IDN IND IRL IRQ ISL ITA JAM JOR KEN KGZ KHM KOR LAO LBN LBR LCA LKA LSO LTU LUX LVA MDA MDG MDV MEX MKD MLI MMR MNG MOZ MRT MUS MWI NAM NER NGA NIC NLD NOR NPL PAK PAN PER POL PRT PRY PSE ROU RUS RWA SDN SEN SLE SLV SOM SRB SUR SVK SVN SWE SWZ TCD TGO THA TJK TLS TON TUN TUR TZA UGA URY VEN VNM VUT WSM YEM ZAF ZMB ZWE':
-        'whole',
-    }),
-  check(
-    'second_source',
-    'no_second_source',
-    'researcher-1',
-    '2026-12-28',
-    'Estimated by a stated method from other records, no second published source for this country.',
-  )
-    .own()
-    .of({
-      'ALB AUS AZE BHR BLR BLZ BTN CAN CHN COG CUB DZA GIN GUM HKG IRN ISR JPN KAZ KWT LBY MAC MAR MLT MNE MYS NCL NZL OMN PHL PNG PRI PYF QAT SAU SGP SLB STP TKM TTO TWN UKR USA UZB VCT':
-        'whole',
-    }),
+    'recalculated',
+    'agrees',
+    'developer-2',
+    '2026-12-29',
+    'Worked out again from the words of the method by someone who did not enter it',
+  ).with(['value', 'off'], { WLD: [0.600545, 0] }),
   check(
     'range',
     'no_second_source',

@@ -33,12 +33,12 @@ export const malaysia = countryModel({
     suicides: by.population.suicides.of(5.65, 2021),
     beliefs: by.population.beliefs.of(
       {
+        other: 0.009,
+        buddhist: 0.187,
         christian: 0.091,
+        hindu: 0.061,
         muslim: 0.635,
         unaffiliated: 0.018,
-        buddhist: 0.187,
-        hindu: 0.061,
-        other: 0.009,
       },
       2020,
       {
@@ -48,18 +48,18 @@ export const malaysia = countryModel({
     ),
     cameFrom: by.population.cameFrom.of(
       {
-        IDN: 0.4628,
-        NPL: 0.132,
-        MMR: 0.0809,
         BGD: 0.0742,
-        PHL: 0.0671,
-        IND: 0.0367,
-        SGP: 0.021,
-        PAK: 0.0208,
-        THA: 0.0186,
-        CHN: 0.008,
         BRN: 0.0044,
+        CHN: 0.008,
+        IDN: 0.4628,
+        IND: 0.0367,
         JPN: 0.0033,
+        MMR: 0.0809,
+        NPL: 0.132,
+        PAK: 0.0208,
+        PHL: 0.0671,
+        SGP: 0.021,
+        THA: 0.0186,
       },
       2024,
     ),
@@ -152,7 +152,7 @@ export const malaysia = countryModel({
         method.detailSplitUs,
       ),
     ),
-    pay: estimatedBy(method.healthPayRelation, method.payByOccupationUsSpread),
+    pay: estimatedBy(method.payByOccupationUsSpread, method.healthPayRelation),
     byIsco: by.jobs.byIsco.of(
       {
         '1': 852_821,
@@ -238,7 +238,7 @@ export const malaysia = countryModel({
     trusted: estimatedBy(method.gapMedianPeers),
     assetsAbroad: by.state.assetsAbroad.of(0.00001481, 2025),
     stateOwesTo: by.state.stateOwesTo.imfMfs.of(
-      { abroad: 0.2191, central_bank: 0.009398, banks: 0.3271, funds: 0, others: 0.4444 },
+      { abroad: 0.2191, banks: 0.3271, central_bank: 0.009398, funds: 0, others: 0.4444 },
       2025,
       {
         at: 'IMF MFS_CBS, MFS_ODC, MFS_OFC, MYS, 2025, claims on central (S1311MIXED) and on state and local government (S13M1), over WEO GGXWDG_NGDP x NGDP. Abroad: World Bank external debt statistics DT.DOD.DECT.CD.GG.AR.US over WEO debt, end of 2025',
@@ -261,24 +261,24 @@ export const malaysia = countryModel({
   taxation: normalTaxation.adjusted({
     brings: by.taxation.brings.oecdTaxes.of(
       {
-        income: 0.0253599,
-        social: 0,
-        profit: 0.0704003,
-        consumption: 0.0411531,
-        property: 0,
-        trade: 0.00318657,
         other: 0.0101821,
+        consumption: 0.0411531,
+        income: 0.0253599,
+        profit: 0.0704003,
+        property: 0,
+        social: 0,
+        trade: 0.00318657,
       },
       2025,
       {
         at: words(
           'OECD Global Revenue Statistics (DF_RSGLOBAL), sector S1311, 2024, 12.60% of GDP; this kind is ',
           {
+            other: '6.8%',
+            consumption: '27.4%',
             income: '16.9%',
             profit: '46.8%',
-            consumption: '27.4%',
             trade: '2.1%',
-            other: '6.8%',
             rest: '0.0%',
           },
           ' of the taxes, applied to tax_revenue',
@@ -342,65 +342,65 @@ export const malaysia = countryModel({
     sentHome: by.abroad.sentHome.of(0.018901, 2025),
     sentAway: by.abroad.sentAway.of(0.0292482, 2025),
     exportsBilledIn: by.abroad.exportsBilledIn.of(
-      { USD: 0.85, EUR: 0.04, own: 0.0375, other: 0.0725 },
+      { other: 0.0725, EUR: 0.04, own: 0.0375, USD: 0.85 },
       2023,
       { note: note.exportsBilledIn6 },
     ),
     importsBilledIn: by.abroad.importsBilledIn.of(
-      { USD: 0.8025, EUR: 0.05, own: 0.03, other: 0.1175 },
+      { other: 0.1175, EUR: 0.05, own: 0.03, USD: 0.8025 },
       2023,
       { note: 'Trade in goods. The Chinese yuan has 4%, inside other.' },
     ),
     soldAtWorldPrice: by.abroad.soldAtWorldPrice.of(
-      { fuel: 0.1337, metals: 0.0377, food: 0.1062 },
+      { food: 0.1062, fuel: 0.1337, metals: 0.0377 },
       2025,
     ),
     boughtAtWorldPrice: by.abroad.boughtAtWorldPrice.of(
-      { fuel: 0.1582, metals: 0.0501, food: 0.0837 },
+      { food: 0.0837, fuel: 0.1582, metals: 0.0501 },
       2025,
     ),
     countryOwnsAbroad: by.abroad.countryOwnsAbroad.imfIipKinds.of(
       {
         all: 1.338,
-        direct: 0.4059,
-        shares: 0.3702,
         bonds: 0.08501,
+        derivatives: 0.01127,
+        direct: 0.4059,
         loans: 0.2003,
         reserves: 0.2658,
-        derivatives: 0.01127,
+        shares: 0.3702,
       },
       2025,
     ),
     countryOwesAbroad: by.abroad.countryOwesAbroad.of(
       {
         all: 1.352,
-        direct: 0.6658,
-        shares: 0.1342,
         bonds: 0.24,
-        loans: 0.301,
         derivatives: 0.01105,
+        direct: 0.6658,
+        loans: 0.301,
+        shares: 0.1342,
       },
       2025,
     ),
     earns: by.abroad.earns.of(
-      { all: 0.04016, direct: 0.01976, shares: 0.006691, bonds: 0.002704, loans: 0.01101 },
+      { all: 0.04016, bonds: 0.002704, direct: 0.01976, loans: 0.01101, shares: 0.006691 },
       2025,
       {
         at: words(
           'IMF BOP, MYS, CD_T, ',
           {
             all: '_T_F_D4P,',
-            direct: 'D_F_D4P,',
-            shares: 'P_F5_D4S,',
             bonds: 'P_F3_D41,',
+            direct: 'D_F_D4P,',
             loans: 'O_F_D4P,',
+            shares: 'P_F5_D4S,',
           },
           ' US dollars, 2025',
         ),
       },
     ),
     pays: by.abroad.pays.of(
-      { all: 0.06864, direct: 0.04872, shares: 0.004323, bonds: 0.008037, loans: 0.007563 },
+      { all: 0.06864, bonds: 0.008037, direct: 0.04872, loans: 0.007563, shares: 0.004323 },
       2025,
     ),
     rateOfOtherBanks: estimatedBy(method.policyRateAbroad),
@@ -413,10 +413,11 @@ export const malaysia = countryModel({
   links: {
     sellsTo: estimatedBy(method.tradeScaled),
     holdsStateBondsOf: joined(
-      by.links.holdsStateBondsOf.usTicHolders.of({ USA: 21_160_000_000 }, 2025, {
-        at: 'US Treasury TIC, table 3, column for_treas_pos, Malaysia, 2025-12: 21155 million dollars',
+      by.links.holdsStateBondsOf.imfHoldings.of({ other: 2_729_000_000 }, 2025, {
+        at: 'Sum of 220 smaller pairs of the same source',
+        note: 'All partners each below 0.1% of the GDP of MYS, 220 of them, added up.',
       }),
-      by.links.holdsStateBondsOf.imfHoldings.of(
+      by.links.holdsStateBondsOf.imfHoldingsMeasured.of(
         {
           AUS: 1_446_000_000,
           IDN: 1_393_000_000,
@@ -426,9 +427,8 @@ export const malaysia = countryModel({
         },
         2025,
       ),
-      by.links.holdsStateBondsOf.imfHoldingsPairsFloor.of({ other: 2_729_000_000 }, 2025, {
-        at: 'Sum of 220 smaller pairs of the same source',
-        note: 'All partners each below 0.1% of the GDP of MYS, 220 of them, added up.',
+      by.links.holdsStateBondsOf.usTicHolders.of({ USA: 21_160_000_000 }, 2025, {
+        at: 'US Treasury TIC, table 3, column for_treas_pos, Malaysia, 2025-12: 21155 million dollars',
       }),
     ),
     holdsBondsOf: table.links.holdsBondsOf.MYS,
@@ -500,7 +500,7 @@ export const malaysia = countryModel({
       estimatedBy(method.kindPayGroup, method.fillMedian),
     ),
     workForThemselves: estimatedBy(method.fillMedian),
-    workers: estimatedBy(method.timSplit, method.sectorSplitCluster),
+    workers: estimatedBy(method.sectorSplitCluster, method.timSplit),
     soldToHouseholds: estimatedBy(method.fillMedian),
     soldAbroad: table.industries.soldAbroad.MYS,
     groups: estimatedBy(method.groupBySectorCluster),

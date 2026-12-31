@@ -2,8 +2,8 @@
 // of companies is paid for with loans and bonds. All from the OECD. See docs/research/capital_cost.md.
 // Run: node scripts/data/capital_cost.mjs. Writes data/{facts,checks,sources,methods}/economy_capital_cost.csv.
 import { mkdirSync } from 'node:fs';
-import { readTable, writeTable } from './lib/csv.mjs';
 import { curl } from './lib/download.mjs';
+import { readTable, save, writeTable } from './lib/tables.mjs';
 
 const RAW = 'data/raw/capital_cost';
 const OUT = 'economy_capital_cost.csv';
@@ -134,3 +134,4 @@ writeTable('data/effects/' + OUT, ['effect_id', 'cause', 'outcome', 'form', 'def
 ]);
 const count = (id) => facts.filter((x) => x.indicator === id).length;
 console.log('new_capital_tax', count('new_capital_tax'), 'profit_tax_rate', count('profit_tax_rate'), 'company_capital_borrowed', count('company_capital_borrowed'));
+await save();

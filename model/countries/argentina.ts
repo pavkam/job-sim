@@ -32,7 +32,7 @@ export const argentina = countryModel({
     deathsOfWorkingAge: estimatedBy(method.workingAgeDeathsFromAdultMortality),
     suicides: by.population.suicides.of(7.94, 2021),
     beliefs: by.population.beliefs.of(
-      { christian: 0.796, unaffiliated: 0.189, other: 0.015 },
+      { other: 0.015, christian: 0.796, unaffiliated: 0.189 },
       2019,
       {
         at: 'The World Factbook, edition of January 2026, south-america/ar, People and Society: Religions',
@@ -118,7 +118,7 @@ export const argentina = countryModel({
       method.detailPublishedNurses,
       method.detailSplitUs,
     ),
-    pay: estimatedBy(method.healthPayRelation, method.payByOccupationUsSpread),
+    pay: estimatedBy(method.payByOccupationUsSpread, method.healthPayRelation),
     byIsco: by.jobs.byIsco.of(
       {
         '1': 958_973,
@@ -231,18 +231,18 @@ export const argentina = countryModel({
       note: 'End of 2025. loans and deposits 7.9, bonds 0.0, shares 0.0 billion dollars. A fund that the country counts outside the state is not in it, nor are the reserves of the central bank.',
     }),
     stateOwesTo: by.state.stateOwesTo.imfMfs.of(
-      { abroad: 0.3378, central_bank: 0.1817, banks: 0.1366, funds: 0.03357, others: 0.3104 },
+      { abroad: 0.3378, banks: 0.1366, central_bank: 0.1817, funds: 0.03357, others: 0.3104 },
       2025,
     ),
     invests: estimatedBy(method.fillMedian),
     stateOwesIn: by.state.stateOwesIn.wbPublicDebtCurrency.of(
-      { own: 0.47723, other: 0.52277 },
+      { other: 0.52277, own: 0.47723 },
       2026,
       {
         at: 'Quarterly Public Sector Debt, DP.DOD.DECN.CR.CG.CD and DP.DOD.DECF.CR.CG.CD, 2026Q2',
         note: words(
           '',
-          { own: 'Debt', other: 'All foreign money together: the source does not split it. Debt' },
+          { other: 'All foreign money together: the source does not split it. Debt', own: 'Debt' },
           ' of the central government only.',
         ),
       },
@@ -256,26 +256,26 @@ export const argentina = countryModel({
   taxation: normalTaxation.adjusted({
     brings: by.taxation.brings.oecdTaxes.of(
       {
-        income: 0.0154823,
-        social: 0.0542918,
-        profit: 0.028795,
-        consumption: 0.142338,
-        property: 0.0279408,
-        trade: 0.0178223,
         other: 0.00516632,
+        consumption: 0.142338,
+        income: 0.0154823,
+        profit: 0.028795,
+        property: 0.0279408,
+        social: 0.0542918,
+        trade: 0.0178223,
       },
       2025,
       {
         at: words(
           'OECD Global Revenue Statistics (DF_RSGLOBAL), sector S13, 2024, 27.63% of GDP; this kind is ',
           {
-            income: '5.3%',
-            social: '18.6%',
-            profit: '9.9%',
-            consumption: '48.8%',
-            property: '9.6%',
-            trade: '6.1%',
             other: '1.8%',
+            consumption: '48.8%',
+            income: '5.3%',
+            profit: '9.9%',
+            property: '9.6%',
+            social: '18.6%',
+            trade: '6.1%',
           },
           ' of the taxes, applied to tax_revenue',
         ),
@@ -350,58 +350,58 @@ export const argentina = countryModel({
     sentHome: by.abroad.sentHome.of(0.00134678, 2025),
     sentAway: by.abroad.sentAway.of(0.00122955, 2025),
     exportsBilledIn: by.abroad.exportsBilledIn.of(
-      { USD: 0.9798, EUR: 0.01737, own: 0.0009063, other: 0.001915 },
+      { other: 0.001915, EUR: 0.01737, own: 0.0009063, USD: 0.9798 },
       2023,
     ),
     importsBilledIn: by.abroad.importsBilledIn.of(
-      { USD: 0.8255, EUR: 0.06603, own: 0.01891, other: 0.08955 },
+      { other: 0.08955, EUR: 0.06603, own: 0.01891, USD: 0.8255 },
       2023,
       { note: 'Trade in goods. The Chinese yuan has 7%, inside other.' },
     ),
     soldAtWorldPrice: by.abroad.soldAtWorldPrice.of(
-      { fuel: 0.0727, metals: 0.0018, food: 0.4135 },
+      { food: 0.4135, fuel: 0.0727, metals: 0.0018 },
       2025,
     ),
     boughtAtWorldPrice: by.abroad.boughtAtWorldPrice.of(
-      { fuel: 0.0538, metals: 0.0224, food: 0.0709 },
+      { food: 0.0709, fuel: 0.0538, metals: 0.0224 },
       2025,
     ),
     countryOwnsAbroad: by.abroad.countryOwnsAbroad.imfIipKinds.of(
       {
         all: 0.7296,
-        direct: 0.08034,
-        shares: 0.109,
         bonds: 0.06384,
+        derivatives: 0.00003239,
+        direct: 0.08034,
         loans: 0.4163,
         reserves: 0.06012,
-        derivatives: 0.00003239,
+        shares: 0.109,
       },
       2025,
     ),
     countryOwesAbroad: by.abroad.countryOwesAbroad.of(
       {
         all: 0.6608,
-        direct: 0.2675,
-        shares: 0.02368,
         bonds: 0.1161,
-        loans: 0.2507,
         derivatives: 0.002825,
+        direct: 0.2675,
+        loans: 0.2507,
+        shares: 0.02368,
       },
       2025,
     ),
     earns: by.abroad.earns.of(
       {
         all: 0.009203,
-        direct: 0.002872,
-        shares: 0.0003017,
         bonds: 0.002355,
+        direct: 0.002872,
         loans: 0.003189,
         reserves: 0.0004857,
+        shares: 0.0003017,
       },
       2025,
     ),
     pays: by.abroad.pays.of(
-      { all: 0.02966, direct: 0.01347, shares: 0.0002225, bonds: 0.006338, loans: 0.009625 },
+      { all: 0.02966, bonds: 0.006338, direct: 0.01347, loans: 0.009625, shares: 0.0002225 },
       2025,
     ),
     rateOfOtherBanks: estimatedBy(method.policyRateAbroad),
@@ -409,7 +409,7 @@ export const argentina = countryModel({
       at: 'naio_10_fcp_ii4; c_orig=AR; all c_dest but its own; ind_ava=J62_63+C26+C28; all ind_use; 2023',
     }),
     stateDebtAbroadIn: by.abroad.stateDebtAbroadIn.of(
-      { USD: 0.9312, EUR: 0.05476, other: 0.014 },
+      { other: 0.014, EUR: 0.05476, USD: 0.9312 },
       2025,
     ),
     countryOwnsAbroadIn: estimatedBy(method.currencySharesFilled),
@@ -465,19 +465,22 @@ export const argentina = countryModel({
       at: 'US Treasury TIC, table 3, column for_treas_pos, Argentina, 2025-12: 10524 million dollars',
     }),
     holdsBondsOf: joined(
-      by.links.holdsBondsOf.imfHoldings.of({ USA: 15_130_000_000 }, 2025, {
+      by.links.holdsBondsOf.imfHoldings.of({ other: 258_600_000 }, 2025),
+      by.links.holdsBondsOf.imfHoldingsMeasured.of({ USA: 15_130_000_000 }, 2025, {
         at: 'IMF PIP (formerly CPIS), ARG on USA, debt securities, all issuers, end of 2025',
       }),
-      by.links.holdsBondsOf.imfHoldingsPairsFloor.of({ other: 258_600_000 }, 2025),
     ),
     holdsSharesOf: joined(
+      by.links.holdsSharesOf.imfHoldings.of({ other: 685_500_000 }, 2025),
       by.links.holdsSharesOf.imfHoldingsMeasured.of({ USA: 39_070_000_000 }, 2025, {
         at: 'IMF PIP (formerly CPIS), ARG on USA, equity and investment fund shares, all issuers, end of 2025',
       }),
-      by.links.holdsSharesOf.imfHoldings.of({ other: 685_500_000 }, 2025),
     ),
     ownsCompaniesIn: joined(
-      by.links.ownsCompaniesIn.imfDip.of(
+      by.links.ownsCompaniesIn.imfDip.of({ other: 16_240_000_000 }, 2025, {
+        note: 'All pairs come to 54.9 billion dollars, and the total of direct investment abroad in the record by kind to 55 billion dollars (2025), a difference of -0.1 billion dollars. Two things make that total larger: it leaves in the loans that companies abroad gave to their owners here, which this table takes off, and some countries value companies there at market prices and here by the books, as the USA does.',
+      }),
+      by.links.ownsCompaniesIn.imfDipMeasured.of(
         {
           BRA: 4_207_000_000,
           ESP: 1_144_000_000,
@@ -495,9 +498,6 @@ export const argentina = countryModel({
           },
         },
       ),
-      by.links.ownsCompaniesIn.imfDipCompaniesOther.of({ other: 16_240_000_000 }, 2025, {
-        note: 'All pairs come to 54.9 billion dollars, and the total of direct investment abroad in the record by kind to 55 billion dollars (2025), a difference of -0.1 billion dollars. Two things make that total larger: it leaves in the loans that companies abroad gave to their owners here, which this table takes off, and some countries value companies there at market prices and here by the books, as the USA does.',
-      }),
     ),
   },
 
@@ -595,7 +595,7 @@ export const argentina = countryModel({
   farms: {
     capitalPerWorker: estimatedBy(method.farmCapital),
     workers: by.farms.workers.of(
-      { employees: 0.772, employers: 0.06743, alone: 0.1531, helping: 0.007515 },
+      { alone: 0.1531, employees: 0.772, employers: 0.06743, helping: 0.007515 },
       2025,
       { at: 'EMP_TEMP_SEX_STE_ECO_NB, BA:150, ECO_AGGREGATE_AGR, 2025' },
     ),
@@ -635,8 +635,8 @@ export const argentina = countryModel({
     livesAs: by.households.livesAs.of(
       {
         alone: 0.07768,
-        couple: 0.08493,
         couple_children: 0.4987,
+        couple: 0.08493,
         parent_alone: 0.09817,
         wider: 0.2405,
       },
@@ -646,8 +646,8 @@ export const argentina = countryModel({
           'GED_TWAP_HHT_NB, BA:150, ',
           {
             alone: 'HHT_AGGREGATE_O,',
-            couple: 'HHT_AGGREGATE_C,',
             couple_children: 'HHT_AGGREGATE_K,',
+            couple: 'HHT_AGGREGATE_C,',
             parent_alone: 'HHT_AGGREGATE_L,',
             wider: 'HHT_AGGREGATE_E,',
           },
@@ -657,19 +657,19 @@ export const argentina = countryModel({
     ),
     atWorkByHousehold: by.households.atWorkByHousehold.of(
       {
-        women: {
-          alone: 0.9,
-          couple: 0.8122,
-          couple_children: 0.6417,
-          parent_alone: 0.8522,
-          wider: 0.6421,
-        },
         men: {
           alone: 0.9032,
-          couple: 0.9407,
           couple_children: 0.9493,
+          couple: 0.9407,
           parent_alone: 0.929,
           wider: 0.8222,
+        },
+        women: {
+          alone: 0.9,
+          couple_children: 0.6417,
+          couple: 0.8122,
+          parent_alone: 0.8522,
+          wider: 0.6421,
         },
       },
       2025,
@@ -677,16 +677,16 @@ export const argentina = countryModel({
         at: words(
           'GED_PEPR_SEX_HHT_CHL_RT, BA:150, ',
           {
-            'women.alone': 'SEX_F, HHT_AGGREGATE_O,',
             'men.alone': 'SEX_M, HHT_AGGREGATE_O,',
-            'women.couple': 'SEX_F, HHT_AGGREGATE_C,',
-            'men.couple': 'SEX_M, HHT_AGGREGATE_C,',
-            'women.couple_children': 'SEX_F, HHT_AGGREGATE_K,',
             'men.couple_children': 'SEX_M, HHT_AGGREGATE_K,',
-            'women.parent_alone': 'SEX_F, HHT_AGGREGATE_L,',
+            'men.couple': 'SEX_M, HHT_AGGREGATE_C,',
             'men.parent_alone': 'SEX_M, HHT_AGGREGATE_L,',
-            'women.wider': 'SEX_F, HHT_AGGREGATE_E,',
             'men.wider': 'SEX_M, HHT_AGGREGATE_E,',
+            'women.alone': 'SEX_F, HHT_AGGREGATE_O,',
+            'women.couple_children': 'SEX_F, HHT_AGGREGATE_K,',
+            'women.couple': 'SEX_F, HHT_AGGREGATE_C,',
+            'women.parent_alone': 'SEX_F, HHT_AGGREGATE_L,',
+            'women.wider': 'SEX_F, HHT_AGGREGATE_E,',
           },
           ' 2025',
         ),

@@ -30,9 +30,6 @@ const shared3 = listEcbBsiCompanies.of(0.0416, 2025, {
 });
 
 export const bankLoans = {
-  USA: listWbBankCredit.of(0.1915, 2025, {
-    at: 'World Bank WDI FD.AST.PRVT.GD.ZS, domestic credit to private sector by banks, 44.5% of GDP in 2025, times 0.4303, the median part that companies owe in 29 countries',
-  }),
   AFG: listWbBankCredit.of(0.0129, 2020, {
     at: 'World Bank WDI FD.AST.PRVT.GD.ZS, domestic credit to private sector by banks, 3.0% of GDP in 2020, times 0.4303, the median part that companies owe in 29 countries',
   }),
@@ -417,6 +414,9 @@ export const bankLoans = {
   }),
   URY: listWbBankCredit.of(0.1323, 2025, {
     at: 'World Bank WDI FD.AST.PRVT.GD.ZS, domestic credit to private sector by banks, 30.7% of GDP in 2025, times 0.4303, the median part that companies owe in 29 countries',
+  }),
+  USA: listWbBankCredit.of(0.1915, 2025, {
+    at: 'World Bank WDI FD.AST.PRVT.GD.ZS, domestic credit to private sector by banks, 44.5% of GDP in 2025, times 0.4303, the median part that companies owe in 29 countries',
   }),
   UZB: listWbBankCredit.of(0.1168, 2025, {
     at: 'World Bank WDI FD.AST.PRVT.GD.ZS, domestic credit to private sector by banks, 27.1% of GDP in 2025, times 0.4303, the median part that companies owe in 29 countries',

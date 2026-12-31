@@ -31,7 +31,7 @@ export const saintLucia = countryModel({
     deathsOfWorkingAge: estimatedBy(method.workingAgeDeathsFromAdultMortality),
     suicides: by.population.suicides.of(5.27, 2021),
     beliefs: by.population.beliefs.of(
-      { christian: 0.904, unaffiliated: 0.059, other: 0.037 },
+      { other: 0.037, christian: 0.904, unaffiliated: 0.059 },
       2010,
       {
         at: 'The World Factbook, edition of January 2026, central-america-n-caribbean/st, People and Society: Religions',
@@ -133,7 +133,7 @@ export const saintLucia = countryModel({
         method.detailSplitUs,
       ),
     ),
-    pay: estimatedBy(method.healthPayRelation, method.payByOccupationUsSpread),
+    pay: estimatedBy(method.payByOccupationUsSpread, method.healthPayRelation),
     byIsco: by.jobs.byIsco.of(
       {
         '1': 6558,
@@ -219,7 +219,7 @@ export const saintLucia = countryModel({
       note: 'End of 2025. loans and deposits 0.0, bonds 0.0, shares 0.2 billion dollars. A fund that the country counts outside the state is not in it, nor are the reserves of the central bank.',
     }),
     stateOwesTo: by.state.stateOwesTo.imfMfs.of(
-      { abroad: 0.6169, central_bank: 0.01713, banks: 0.05811, funds: 0, others: 0.3079 },
+      { abroad: 0.6169, banks: 0.05811, central_bank: 0.01713, funds: 0, others: 0.3079 },
       2025,
       {
         note: {
@@ -232,7 +232,7 @@ export const saintLucia = countryModel({
       },
     ),
     invests: estimatedBy(method.fillMedian),
-    stateOwesIn: by.state.stateOwesIn.wbPublicDebtCurrency.of({ own: 0.4236, other: 0.5764 }, 2026),
+    stateOwesIn: by.state.stateOwesIn.wbPublicDebtCurrency.of({ other: 0.5764, own: 0.4236 }, 2026),
     budgetRule: by.state.budgetRule.eccb2026.of({ number: 1 }, 2026),
     ruleLimits: by.state.ruleLimits.eccb2026.of({ union: { debt: 0.6 } }, 2026),
   },
@@ -240,26 +240,26 @@ export const saintLucia = countryModel({
   taxation: normalTaxation.adjusted({
     brings: by.taxation.brings.oecdTaxes.of(
       {
-        income: 0.0228435,
-        social: 0,
-        profit: 0.0223555,
-        consumption: 0.100599,
-        property: 0.00560631,
-        trade: 0.0435495,
         other: 0.00384901,
+        consumption: 0.100599,
+        income: 0.0228435,
+        profit: 0.0223555,
+        property: 0.00560631,
+        social: 0,
+        trade: 0.0435495,
       },
       2025,
       {
         at: words(
           'OECD Global Revenue Statistics (DF_RSGLOBAL), sector S1311, 2024, 18.92% of GDP; this kind is ',
           {
-            income: '11.5%',
-            social: '0.0%',
-            profit: '11.2%',
-            consumption: '50.6%',
-            property: '2.8%',
-            trade: '21.9%',
             other: '1.9%',
+            consumption: '50.6%',
+            income: '11.5%',
+            profit: '11.2%',
+            property: '2.8%',
+            social: '0.0%',
+            trade: '21.9%',
           },
           ' of the taxes, applied to tax_revenue',
         ),
@@ -314,23 +314,23 @@ export const saintLucia = countryModel({
     exportsBilledIn: estimatedBy(method.billedFill),
     importsBilledIn: estimatedBy(method.billedFill),
     soldAtWorldPrice: by.abroad.soldAtWorldPrice.of(
-      { fuel: 0.0028, metals: 0.0042, food: 0.0314 },
+      { food: 0.0314, fuel: 0.0028, metals: 0.0042 },
       2020,
       {
         at: words(
           'World Bank ',
-          { fuel: 'TX.VAL.FUEL.ZS.UN', metals: 'TX.VAL.MMTL.ZS.UN', food: 'TX.VAL.FOOD.ZS.UN' },
+          { food: 'TX.VAL.FOOD.ZS.UN', fuel: 'TX.VAL.FUEL.ZS.UN', metals: 'TX.VAL.MMTL.ZS.UN' },
           ' x TX.VAL.MRCH.CD.WT / BX.GSR.GNFS.CD, mean of 2018, 2019, 2020',
         ),
       },
     ),
     boughtAtWorldPrice: by.abroad.boughtAtWorldPrice.of(
-      { fuel: 0.1062, metals: 0.004, food: 0.1746 },
+      { food: 0.1746, fuel: 0.1062, metals: 0.004 },
       2020,
       {
         at: words(
           'World Bank ',
-          { fuel: 'TM.VAL.FUEL.ZS.UN', metals: 'TM.VAL.MMTL.ZS.UN', food: 'TM.VAL.FOOD.ZS.UN' },
+          { food: 'TM.VAL.FOOD.ZS.UN', fuel: 'TM.VAL.FUEL.ZS.UN', metals: 'TM.VAL.MMTL.ZS.UN' },
           ' x TM.VAL.MRCH.CD.WT / BM.GSR.GNFS.CD, mean of 2018, 2019, 2020',
         ),
       },
@@ -338,50 +338,50 @@ export const saintLucia = countryModel({
     countryOwnsAbroad: by.abroad.countryOwnsAbroad.imfIipKinds.of(
       {
         all: 1.187,
-        direct: 0.2632,
-        shares: 0.1218,
         bonds: 0.307,
+        derivatives: 0,
+        direct: 0.2632,
         loans: 0.3339,
         reserves: 0.1609,
-        derivatives: 0,
+        shares: 0.1218,
       },
       2025,
     ),
     countryOwesAbroad: by.abroad.countryOwesAbroad.of(
       {
         all: 1.741,
-        direct: 0.9169,
-        shares: 0.006385,
         bonds: 0.1635,
-        loans: 0.6544,
         derivatives: 0.00003663,
+        direct: 0.9169,
+        loans: 0.6544,
+        shares: 0.006385,
       },
       2025,
     ),
     earns: by.abroad.earns.of(
       {
         all: 0.02169,
-        direct: 0.005616,
-        shares: 0.001127,
         bonds: 0.01095,
+        direct: 0.005616,
         loans: 0.004004,
         reserves: 0,
+        shares: 0.001127,
       },
       2025,
     ),
     pays: by.abroad.pays.of(
-      { all: 0.1091, direct: 0.08342, shares: 0.0003367, bonds: 0.01082, loans: 0.01451 },
+      { all: 0.1091, bonds: 0.01082, direct: 0.08342, loans: 0.01451, shares: 0.0003367 },
       2025,
     ),
     rateOfOtherBanks: estimatedBy(method.policyRateAbroad),
     stateDebtAbroadIn: by.abroad.stateDebtAbroadIn.of(
-      { USD: 0.9633, EUR: 0.000289, other: 0.03643 },
+      { other: 0.03643, EUR: 0.000289, USD: 0.9633 },
       2025,
     ),
     countryOwnsAbroadIn: estimatedBy(method.currencySharesFilled),
     countryOwesAbroadIn: estimatedBy(method.currencySharesFilled),
     agreements: by.abroad.agreements.wtoRta.of(
-      { rta_1097: 2021, rta_141: 1974, rta_605: 2008 },
+      { rta_141: 1974, rta_605: 2008, rta_1097: 2021 },
       2026,
     ),
   },
@@ -489,7 +489,7 @@ export const saintLucia = countryModel({
 
   farms: {
     capitalPerWorker: estimatedBy(method.farmCapital),
-    workers: by.farms.workers.of({ employees: 0.2528, employers: 0.1667, alone: 0.5805 }, 2025, {
+    workers: by.farms.workers.of({ alone: 0.5805, employees: 0.2528, employers: 0.1667 }, 2025, {
       at: 'EMP_TEMP_SEX_STE_ECO_NB, BA:1352, ECO_AGGREGATE_AGR, 2025',
       note: note.farmWorkersByStatus,
     }),
@@ -596,8 +596,8 @@ export const saintLucia = countryModel({
     livesAs: by.households.livesAs.of(
       {
         alone: 0.1972,
-        couple: 0.07768,
         couple_children: 0.2218,
+        couple: 0.07768,
         parent_alone: 0.1186,
         wider: 0.3847,
       },
@@ -607,8 +607,8 @@ export const saintLucia = countryModel({
           'GED_TWAP_HHT_NB, BA:1352, ',
           {
             alone: 'HHT_AGGREGATE_O,',
-            couple: 'HHT_AGGREGATE_C,',
             couple_children: 'HHT_AGGREGATE_K,',
+            couple: 'HHT_AGGREGATE_C,',
             parent_alone: 'HHT_AGGREGATE_L,',
             wider: 'HHT_AGGREGATE_E,',
           },
@@ -618,19 +618,19 @@ export const saintLucia = countryModel({
     ),
     atWorkByHousehold: by.households.atWorkByHousehold.of(
       {
-        women: {
-          alone: 0.8323,
-          couple: 0.8503,
-          couple_children: 0.8513,
-          parent_alone: 0.9119,
-          wider: 0.8034,
-        },
         men: {
           alone: 0.8633,
-          couple: 0.9395,
           couple_children: 0.9556,
+          couple: 0.9395,
           parent_alone: 0.8874,
           wider: 0.8186,
+        },
+        women: {
+          alone: 0.8323,
+          couple_children: 0.8513,
+          couple: 0.8503,
+          parent_alone: 0.9119,
+          wider: 0.8034,
         },
       },
       2025,
@@ -638,16 +638,16 @@ export const saintLucia = countryModel({
         at: words(
           'GED_PEPR_SEX_HHT_CHL_RT, BA:1352, ',
           {
-            'women.alone': 'SEX_F, HHT_AGGREGATE_O,',
             'men.alone': 'SEX_M, HHT_AGGREGATE_O,',
-            'women.couple': 'SEX_F, HHT_AGGREGATE_C,',
-            'men.couple': 'SEX_M, HHT_AGGREGATE_C,',
-            'women.couple_children': 'SEX_F, HHT_AGGREGATE_K,',
             'men.couple_children': 'SEX_M, HHT_AGGREGATE_K,',
-            'women.parent_alone': 'SEX_F, HHT_AGGREGATE_L,',
+            'men.couple': 'SEX_M, HHT_AGGREGATE_C,',
             'men.parent_alone': 'SEX_M, HHT_AGGREGATE_L,',
-            'women.wider': 'SEX_F, HHT_AGGREGATE_E,',
             'men.wider': 'SEX_M, HHT_AGGREGATE_E,',
+            'women.alone': 'SEX_F, HHT_AGGREGATE_O,',
+            'women.couple_children': 'SEX_F, HHT_AGGREGATE_K,',
+            'women.couple': 'SEX_F, HHT_AGGREGATE_C,',
+            'women.parent_alone': 'SEX_F, HHT_AGGREGATE_L,',
+            'women.wider': 'SEX_F, HHT_AGGREGATE_E,',
           },
           ' 2025',
         ),

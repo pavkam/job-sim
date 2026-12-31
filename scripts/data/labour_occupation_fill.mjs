@@ -1,9 +1,9 @@
 // Every other country: pay of each occupation and the share of the detailed jobs (nurses, lawyers, ...), estimated from the country's own pay by group and
 // jobs by occupation, using how the occupations inside a group relate to each other in the United States (BLS OEWS, labour_oews.mjs).
 // Writes data/facts/labour_occupation_fill.csv and data/checks/labour_occupation_fill.csv.
-import { writeFileSync } from 'node:fs';
-import { readTable, quote } from './lib/csv.mjs';
+import { quote } from './lib/csv.mjs';
 import { usOccupations } from './lib/oews.mjs';
+import { readTable, save, writeFileSync } from './lib/tables.mjs';
 
 const { res, occ, allMean } = usOccupations();
 const L = readTable('data/facts/labour.csv');
@@ -46,3 +46,4 @@ writeFileSync('data/facts/labour_occupation_fill.csv', FH.join(',') + '\n' + fac
 const CH = ['iso3', 'indicator', 'category', 'check', 'second_source_id', 'second_value', 'difference_pct', 'result', 'checked_by', 'checked_on', 'note'];
 writeFileSync('data/checks/labour_occupation_fill.csv', CH.join(',') + '\n' + checks.map((c) => [c.iso3, c.indicator, '', c.check, c.ssid, c.sv, c.d, c.result, 'researcher-1', '2026-12-29', c.note].map(quote).join(',')).join('\n') + '\n');
 console.warn('countries', nPay, 'facts', facts.length);
+await save();

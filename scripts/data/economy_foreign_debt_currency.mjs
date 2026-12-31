@@ -5,9 +5,10 @@
 //      country's own money, so that sits in other.
 // Where the own money is the dollar or the euro there is one row for it, under USD or EUR, and none under own.
 // RESUME=1 uses the saved downloads. Downloads are parsed, never executed.
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
-import { readTable, toCsv } from './lib/csv.mjs';
+import { mkdirSync } from 'node:fs';
+import { toCsv } from './lib/csv.mjs';
 import { curl } from './lib/download.mjs';
+import { existsSync, readFileSync, readTable, save, writeFileSync } from './lib/tables.mjs';
 
 const RAW = 'data/raw/debt_holders';
 const READ = '2026-12-30';
@@ -122,3 +123,4 @@ out('methods', ['method_id', 'title', 'explanation', 'formula', 'inputs'], [
   { method_id: 'm_debt_currency', title: 'In which money a country owes abroad', explanation: 'When a country owes dollars and its own money falls, the debt grows in its own money, though nobody borrowed more. A debt in its own money stays as it is, and the lender abroad bears the loss.\n\nThe source gives the debt in each currency. We divide by the whole. Other is what is left after the dollar, the euro and the own money.', formula: 'share = debt in the currency / all debt; other = 1 - dollar - euro - own money', inputs: 'foreign_debt_in_currency;state_foreign_debt_in_currency' },
 ]);
 console.log(facts.length, 'facts;', all.size, 'countries with all debt,', n, 'with the debt of the state; left out as the shares do not add up:', wrong.join(', '), '| no own money given:', skipped.join(' '), '|', checks.filter((c) => c.result === 'differs_open').map((c) => c.iso3).join(' '), 'open');
+await save();

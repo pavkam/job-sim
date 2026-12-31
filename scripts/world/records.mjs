@@ -1,0 +1,443 @@
+/**
+ * How a script of research reads the records of model/ and puts its own in. Nobody writes TypeScript for that:
+ *
+ *   const mine = row => row.indicator === 'company_tax_wedge' && row.method_id === 'm_capital_cost_fill';
+ *   const known = await records('facts', { without: mine });
+ *   await keep({ by: 'researcher-1', mine, facts, checks, sources, methods });
+ *
+ * A row is what a line of the old tables was, all cells as text (scripts/build-data/data.ts lists them).
+ */
+import { spawnSync } from 'node:child_process';
+import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { readTable } from '../data/lib/csv.mjs';
+import { filesOf } from './files.mjs';
+import { load } from './load.mjs';
+import { format, put } from './write.mjs';
+
+/** Each stands for one country, fact and cell, and belongs to whoever is answerable for that number. */
+const OF_NUMBERS = ['facts', 'errors', 'episodes'];
+const CHECKS = { checks: 'facts', episode_checks: 'episodes' };
+const BY_NAME = {
+  sources: ['source_id'],
+  methods: ['method_id'],
+  formulas: ['method_id'],
+  effects: ['effect_id', 'applies_to', 'cohort'],
+  ties: ['tie_id', 'effect_id', 'applies_to'],
+  spans: ['effect_id', 'input'],
+};
+const numberOf = ({ iso3, indicator, category = '', year }, ofPast) =>
+  [iso3, indicator, category, ...(ofPast ? [year] : [])].join('/');
+/** The topic of an effect, from where it stands: a table called ai_cost is model/effects/aiCost.ts. */
+const topicOf = at =>
+  (/^effects\/(\w+)/.exec(at)?.[1] ?? '').replace(/_(\w)/g, (_, one) => one.toUpperCase());
+const text = cells =>
+  Object.fromEntries(Object.entries(cells).map(([name, one]) => [name, String(one ?? '')]));
+
+/** The rows after a script has put its own in, by table. Stops at what breaks a rule. */
+export function rowsAfter(before, { by, mine, topic, ...given }) {
+  const unknown = Object.keys(given).filter(
+    name => !OF_NUMBERS.includes(name) && !(name in CHECKS) && !(name in BY_NAME),
+  );
+  if (unknown.length > 0) {
+    throw new Error(`No records are called ${unknown.join(', ')}`);
+  }
+  const after = { ...before };
+  const at = 'the rows to keep';
+  for (const name of OF_NUMBERS.filter(one => given[one])) {
+    if (!mine) {
+      throw new Error('Say which rows are yours: mine: row => …');
+    }
+    const ofPast = name === 'episodes';
+    const [own, others] = [[], []];
+    before[name].forEach(row => (mine(row.cells) ? own : others).push(row));
+    const there = new Map(others.map(({ cells }) => [numberOf(cells, ofPast), cells]));
+    const rows = given[name].map(cells => ({ at, cells: text(cells) }));
+    const seen = new Set();
+    for (const { cells } of rows) {
+      const id = numberOf(cells, ofPast);
+      const other = there.get(id);
+      if (!mine(cells)) {
+        throw new Error(`${id} isn't one of the rows that you say are yours`);
+      }
+      if (seen.has(id)) {
+        throw new Error(`${id} is there twice`);
+      }
+      if (other) {
+        throw new Error(
+          other.quality !== 'estimated' && cells.quality === 'estimated'
+            ? `${id}: a published number stands there, and an estimate never takes its place`
+            : `${id} stands there already, from ${other.method_id || other.source_id}`,
+        );
+      }
+      seen.add(id);
+    }
+    after[name] = [...others, ...rows];
+  }
+  for (const [name, table] of Object.entries(CHECKS)) {
+    const ofPast = name === 'episode_checks';
+    if (!given[name] && !given[table]) {
+      continue;
+    }
+    if (!by) {
+      throw new Error("Say who you are: by: 'researcher-1'");
+    }
+    // What stood on a number that is gone goes with it. What others found of a number that stays, stays.
+    const numbers = new Set(after[table].map(({ cells }) => numberOf(cells, ofPast)));
+    const tables = new Set(
+      after[table].map(({ cells }) => numberOf({ ...cells, category: '' }, ofPast)),
+    );
+    const stands = cells => (cells.category === '' ? tables : numbers).has(numberOf(cells, ofPast));
+    // A check goes by its number: it doesn't say itself where that number is from. Yours of another kind, or against another
+    // source, come from another script and stay.
+    const kindOf = ({ check, second_source_id: second = '' }) => `${check}/${second}`;
+    const kinds = new Set(given[name]?.map(kindOf));
+    // A look at a whole table is yours alone only where all of its numbers are.
+    const tableOf = cells => numberOf({ ...cells, category: '' }, ofPast);
+    const all = [...before[table], ...after[table]].map(({ cells }) => cells);
+    const shared = new Set(all.filter(cells => !mine?.(cells)).map(tableOf));
+    const ofMine = new Set(
+      all
+        .filter(cells => mine?.(cells))
+        .flatMap(cells => [
+          numberOf(cells, ofPast),
+          ...(shared.has(tableOf(cells)) ? [] : [tableOf(cells)]),
+        ]),
+    );
+    const lineOf = cells => `${numberOf(cells, ofPast)} ${kindOf(cells)}`;
+    const again = new Set(given[name]?.map(lineOf));
+    const isMine = cells =>
+      cells.checked_by === by &&
+      (again.has(lineOf(cells)) ||
+        (kinds.has(kindOf(cells)) && ofMine.has(numberOf(cells, ofPast))));
+    // Whoever enters a number and checks it is one pair of eyes. A script that only checks says nothing new about that.
+    const entered =
+      given[table] !== undefined ||
+      before[name].some(
+        ({ cells }) =>
+          cells.own === 'yes' && cells.checked_by === by && ofMine.has(numberOf(cells, ofPast)),
+      );
+    // As long as the number is the same, whose look it was doesn't change when the check is written again.
+    const [was, is] = [before, after].map(
+      all => new Map(all[table].map(({ cells }) => [numberOf(cells, ofPast), cells.value])),
+    );
+    const isSame = id => was.get(id) === is.get(id);
+    const lookOf = cells => `${numberOf(cells, ofPast)} ${cells.checked_by}`;
+    const known = new Map(
+      before[name]
+        .filter(({ cells }) => isSame(numberOf(cells, ofPast)))
+        .map(({ cells }) => [lookOf(cells), cells.own]),
+    );
+    // Each stays where it was, and a new one comes last.
+    const looks = new Map();
+    for (const cells of given[name] ?? []) {
+      const own = known.get(lookOf(cells)) ?? (entered && cells.checked_by === by ? 'yes' : 'no');
+      const row = { at, cells: { ...text(cells), own } };
+      looks.set(lineOf(cells), [...(looks.get(lineOf(cells)) ?? []), row]);
+    }
+    const kept = before[name].flatMap(row => {
+      if (!stands(row.cells)) {
+        return [];
+      }
+      const now = isMine(row.cells) ? looks.get(lineOf(row.cells))?.shift() : row;
+      return now ? [now] : [];
+    });
+    after[name] = [...kept, ...[...looks.values()].flat()];
+  }
+  for (const [name, cellsOfId] of Object.entries(BY_NAME).filter(([one]) => given[one])) {
+    const ofTopics = name === 'effects';
+    if (ofTopics && !topic) {
+      throw new Error("Say which topic the effects are of, and give all of it: topic: 'housing'");
+    }
+    // Our own rule and a study may stand for the same effect, each under its topic.
+    const isYours = where => !ofTopics || topicOf(where) === topicOf(`effects/${topic}`);
+    const idOf = cells => cellsOfId.map(cell => cells[cell] ?? '').join('/');
+    const rows = new Map(
+      given[name].map(cells => [
+        idOf(cells),
+        { at: ofTopics ? `effects/${topic}` : at, cells: text(cells) },
+      ]),
+    );
+    // Each stays where it was, and a new one comes last. Of a topic, what you no longer give goes.
+    after[name] = before[name].flatMap(row => {
+      if (!isYours(row.at)) {
+        return [row];
+      }
+      const own = rows.get(idOf(row.cells));
+      rows.delete(idOf(row.cells));
+      return own ? [{ at: row.at, cells: own.cells }] : ofTopics ? [] : [row];
+    });
+    after[name].push(...rows.values());
+  }
+  return after;
+}
+
+/** Checks that still stand on a number that has changed since, so that somebody looks again. */
+export function outdated(before, after) {
+  return Object.entries(CHECKS).flatMap(([name, table]) => {
+    if (after[table] === before[table]) {
+      return [];
+    }
+    const ofPast = name === 'episode_checks';
+    const old = new Map(before[table].map(({ cells }) => [numberOf(cells, ofPast), cells.value]));
+    const changed = new Set(
+      after[table]
+        .map(({ cells }) => [numberOf(cells, ofPast), cells.value])
+        .filter(([id, value]) => old.has(id) && Number(old.get(id)) !== Number(value))
+        .map(([id]) => id),
+    );
+    const stood = new Set(before[name]);
+    return after[name]
+      .filter(row => stood.has(row) && changed.has(numberOf(row.cells, ofPast)))
+      .map(
+        ({ cells }) => `${numberOf(cells, ofPast)}: ${cells.checked_by} looked at the old number`,
+      );
+  });
+}
+
+/** Three texts as Git merges them: what the script made before and after, and the file as it is, where a person may have written. */
+function merged(path, before, now, after) {
+  const folder = mkdtempSync(join(tmpdir(), 'records-'));
+  try {
+    const files = [now, before, after].map((own, k) => {
+      const file = join(folder, String(k));
+      writeFileSync(file, own);
+      return file;
+    });
+    const names = ['the file', 'before', 'your script'].flatMap(name => ['-L', name]);
+    const { status, stdout } = spawnSync('git', ['merge-file', '-p', ...names, ...files], {
+      encoding: 'utf8',
+      maxBuffer: 1e9,
+    });
+    return status === 0
+      ? { text: stdout }
+      : {
+          clash: `${path}: a person changed the same lines by hand\n${stdout.match(/<<<<<<<[\s\S]*?>>>>>>>[^\n]*/)?.[0] ?? ''}`,
+        };
+  } finally {
+    rmSync(folder, { recursive: true, force: true });
+  }
+}
+
+/** What becomes of each file, undefined where it goes. `read` gives a file as it is now. Nothing is written yet. */
+export async function changesOf(before, after, tools, read) {
+  const [old, made] = [filesOf(before, tools), filesOf(after, tools)];
+  const changes = new Map();
+  const clashes = [];
+  for (const path of new Set([...old.keys(), ...made.keys()])) {
+    if (old.get(path) === made.get(path)) {
+      continue;
+    }
+    const [was, will] = await Promise.all(
+      [old, made].map(async files => (files.has(path) ? format(files.get(path)) : undefined)),
+    );
+    const now = read(path);
+    if (was === will || now === will) {
+      continue;
+    }
+    if (now === was) {
+      changes.set(path, will);
+      continue;
+    }
+    const { text: both, clash } =
+      now === undefined || will === undefined || was === undefined
+        ? { clash: `${path}: a person changed this file, and your script makes or removes it` }
+        : merged(path, was, now, will);
+    if (clash) {
+      clashes.push(clash);
+    } else {
+      changes.set(path, both);
+    }
+  }
+  if (clashes.length > 0) {
+    throw new Error(`Nothing was written. Settle this by hand:\n${clashes.join('\n\n')}`);
+  }
+  return changes;
+}
+
+let loaded;
+export const model = () =>
+  (loaded ??= load().then(async ({ tools, rowsOfModel, close }) => {
+    const rows = await rowsOfModel();
+    await close();
+    return { tools, rows };
+  }));
+
+/** All rows of a table. `without` leaves out your own of the last run, so that no estimate is made from itself. */
+export async function records(name, { without = () => false } = {}) {
+  const { rows } = await model();
+  if (!rows[name]) {
+    throw new Error(`No records are called ${name}. There are ${Object.keys(rows).join(', ')}`);
+  }
+  return rows[name].map(({ cells }) => cells).filter(cells => !without(cells));
+}
+
+/** Puts your rows into model/ in the place of all that were yours. Then run `npm run data`, which checks every record. */
+export async function keep(given) {
+  await keepEach([given]);
+}
+/** What is of a place that we don't list, such as a group of countries, has no file to stand in. */
+export function listed(given, places) {
+  const out = new Map();
+  const kept = Object.fromEntries(
+    Object.entries(given).map(([name, rows]) => [
+      name,
+      Array.isArray(rows)
+        ? rows.filter(({ iso3 }) => {
+            const known = iso3 === undefined || places.has(iso3);
+            if (!known) {
+              out.set(iso3, (out.get(iso3) ?? 0) + 1);
+            }
+            return known;
+          })
+        : rows,
+    ]),
+  );
+  return { kept, out };
+}
+
+/** The same words, however a number or a list in them was written: 0.30 is 0.3, and a | b is a|b. */
+const same = cells =>
+  JSON.stringify(
+    Object.entries(cells)
+      .filter(([name, one]) => name !== 'own' && one !== undefined && one !== '')
+      .map(([name, one]) => [
+        name,
+        Number.isNaN(Number(one)) ? String(one).replace(/\s*\|\s*/g, '|') : Number(one),
+      ])
+      .sort(([a], [b]) => (a < b ? -1 : 1)),
+  );
+
+/** What changed between two states of the same tables: lines that are gone and lines that came. A line in two tables counts once. */
+export function changedIn(was, now) {
+  const [old, own] = [was, now].map(rows => new Map(rows.map(row => [same(row.cells), row])));
+  return {
+    gone: [...old].filter(([words]) => !own.has(words)).map(([, row]) => row),
+    came: [...own].filter(([words]) => !old.has(words)).map(([, row]) => row),
+  };
+}
+
+/**
+ * The rows after somebody's changes to the old tables: `gone` and `came` by table, as changedIn gives them. Stops where somebody else
+ * has changed the same since. `isOwn(record, check)` says whether who checked also entered the number.
+ */
+export function rowsTaken(before, changes, isOwn) {
+  const after = { ...before };
+  const clashes = [];
+  for (const [name, { gone, came }] of Object.entries(changes)) {
+    if (name in CHECKS) {
+      continue;
+    }
+    const ofNumbers = OF_NUMBERS.includes(name);
+    const idOf = ({ at, cells }) =>
+      ofNumbers
+        ? numberOf(cells, name === 'episodes')
+        : [
+            // Our own rule and a study may stand for the same effect, each under its topic.
+            ...(name === 'effects' ? [topicOf(at)] : []),
+            ...BY_NAME[name].map(cell => cells[cell] ?? ''),
+          ].join('/');
+    const [old, own] = [gone, came].map(rows => new Map(rows.map(row => [idOf(row), row])));
+    const there = new Map(before[name].map(row => [idOf(row), row]));
+    for (const id of new Set([...old.keys(), ...own.keys()])) {
+      const [was, will, is] = [old, own, there].map(rows => rows.get(id)?.cells);
+      const isDone = will ? is && same(is) === same(will) : !is;
+      // Of a place that is only on the map, model/ leaves out our estimates.
+      const isLeftOut = ofNumbers && !is && was?.quality === 'estimated';
+      const isUntouched = was ? isLeftOut || (is && same(is) === same(was)) : !is;
+      if (!isDone && !isUntouched) {
+        clashes.push(`${name} ${id}`);
+      }
+    }
+    after[name] = [
+      ...before[name].flatMap(row => {
+        const id = idOf(row);
+        const [will, hasGone] = [own.get(id), old.has(id)];
+        own.delete(id);
+        return will ? [{ at: row.at, cells: will.cells }] : hasGone ? [] : [row];
+      }),
+      ...own.values(),
+    ];
+  }
+  if (clashes.length > 0) {
+    throw new Error(
+      `Nothing was written. Somebody else has changed these since:\n${clashes.join('\n')}`,
+    );
+  }
+  for (const [name, table] of Object.entries(CHECKS)) {
+    const ofPast = name === 'episode_checks';
+    const { gone = [], came = [] } = changes[name] ?? {};
+    const left = new Set(gone.map(({ cells }) => same(cells)));
+    const has = new Set(before[name].map(({ cells }) => same(cells)));
+    const numbers = new Map(after[table].map(row => [numberOf(row.cells, ofPast), row]));
+    const tables = new Map(
+      after[table].map(row => [numberOf({ ...row.cells, category: '' }, ofPast), row]),
+    );
+    const recordOf = cells =>
+      (cells.category === '' ? tables : numbers).get(numberOf(cells, ofPast));
+    // Of a number that stood there before, its checks say who entered it.
+    const entered = Map.groupBy(
+      before[name].filter(({ cells }) => cells.own === 'yes'),
+      ({ cells }) => numberOf(cells, ofPast),
+    );
+    const isNew = new Set(changes[table]?.came);
+    const isBySame = (record, check) => {
+      const whole = numberOf({ ...record.cells, category: '' }, ofPast);
+      const by = [numberOf(record.cells, ofPast), whole].flatMap(id => entered.get(id) ?? []);
+      return isNew.has(record) || by.length === 0
+        ? isOwn(record, check)
+        : by.some(({ cells }) => cells.checked_by === check.cells.checked_by);
+    };
+    after[name] = [
+      ...before[name].filter(({ cells }) => !left.has(same(cells)) && recordOf(cells)),
+      ...came
+        .filter(({ cells }) => !has.has(same(cells)) && recordOf(cells))
+        .map(({ at, cells }) => ({
+          at,
+          cells: { ...cells, own: isBySame(recordOf(cells), { at, cells }) ? 'yes' : 'no' },
+        })),
+    ];
+  }
+  return after;
+}
+
+/** The same for several parts, one after the other, written at once. */
+export async function keepEach(parts) {
+  const { rows } = await model();
+  const places = new Set(readTable('data/taxonomy/countries.csv').map(({ iso3 }) => iso3));
+  let after = rows;
+  for (const given of parts) {
+    const { kept, out } = listed(given, places);
+    if (out.size > 0) {
+      console.log(
+        `Left out, since data/taxonomy/countries.csv doesn't list them: ${[...out].map(([iso, count]) => `${iso} ${count}`).join(', ')}`,
+      );
+    }
+    after = rowsAfter(after, kept);
+  }
+  await putRows(rows, after);
+}
+
+/** Writes into model/ what differs between the rows before and after. */
+export async function putRows(rows, after) {
+  const { tools } = await model();
+  const again = outdated(rows, after);
+  const changes = await changesOf(rows, after, tools, path =>
+    existsSync(path) ? readFileSync(path, 'utf8') : undefined,
+  );
+  for (const [path, own] of changes) {
+    if (own === undefined) {
+      rmSync(path);
+    } else {
+      put(path, own);
+    }
+  }
+  // The next question reads what stands there now.
+  loaded = undefined;
+  console.log(`${changes.size} files of model/ changed`);
+  if (again.length > 0) {
+    console.log(`${again.length} checks are of numbers that changed. Look again:`);
+    again.slice(0, 20).forEach(one => console.log(`  ${one}`));
+  }
+}

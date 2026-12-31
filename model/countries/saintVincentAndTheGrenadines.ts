@@ -31,7 +31,7 @@ export const saintVincentAndTheGrenadines = countryModel({
     deathsOfWorkingAge: estimatedBy(method.workingAgeDeathsFromAdultMortality),
     suicides: by.population.suicides.of(0.41, 2021),
     beliefs: by.population.beliefs.of(
-      { christian: 0.821, unaffiliated: 0.075, other: 0.105 },
+      { other: 0.105, christian: 0.821, unaffiliated: 0.075 },
       2012,
       {
         at: 'The World Factbook, edition of January 2026, central-america-n-caribbean/vc, People and Society: Religions',
@@ -118,7 +118,7 @@ export const saintVincentAndTheGrenadines = countryModel({
         method.detailSplitUs,
       ),
     ),
-    pay: estimatedBy(method.healthPayRelation, method.payByOccupationUsSpread),
+    pay: estimatedBy(method.payByOccupationUsSpread, method.healthPayRelation),
     byIsco: by.jobs.byIsco.of(
       { '1': 3004, '2': 6274, '3': 2602, '4': 4218, '5': 6688, '7': 5198, '8': 2974, '96': 12_004 },
       2025,
@@ -201,26 +201,26 @@ export const saintVincentAndTheGrenadines = countryModel({
   taxation: normalTaxation.adjusted({
     brings: by.taxation.brings.imfWorld.of(
       {
-        income: 0.0306056,
-        social: 0,
-        profit: 0.0284352,
-        consumption: 0.11557,
-        property: 0.00143943,
-        trade: 0.0445122,
         other: 0.0129655,
+        consumption: 0.11557,
+        income: 0.0306056,
+        profit: 0.0284352,
+        property: 0.00143943,
+        social: 0,
+        trade: 0.0445122,
       },
       2025,
       {
         at: words(
           'IMF WoRLD, sector S1311MIXED, 2024: taxes G11 + social security contributions G121, 23.57% of GDP; this kind is ',
           {
-            income: '13.1%',
-            social: '0.0%',
-            profit: '12.2%',
-            consumption: '49.5%',
-            property: '0.6%',
-            trade: '19.1%',
             other: '5.6%',
+            consumption: '49.5%',
+            income: '13.1%',
+            profit: '12.2%',
+            property: '0.6%',
+            social: '0.0%',
+            trade: '19.1%',
           },
           ' of the taxes, applied to tax_revenue',
         ),
@@ -276,23 +276,23 @@ export const saintVincentAndTheGrenadines = countryModel({
     exportsBilledIn: estimatedBy(method.billedFill),
     importsBilledIn: estimatedBy(method.billedFill),
     soldAtWorldPrice: by.abroad.soldAtWorldPrice.of(
-      { fuel: 0.0001, metals: 0.0006, food: 0.1473 },
+      { food: 0.1473, fuel: 0.0001, metals: 0.0006 },
       2023,
       {
         at: words(
           'World Bank ',
-          { fuel: 'TX.VAL.FUEL.ZS.UN', metals: 'TX.VAL.MMTL.ZS.UN', food: 'TX.VAL.FOOD.ZS.UN' },
+          { food: 'TX.VAL.FOOD.ZS.UN', fuel: 'TX.VAL.FUEL.ZS.UN', metals: 'TX.VAL.MMTL.ZS.UN' },
           ' x TX.VAL.MRCH.CD.WT / BX.GSR.GNFS.CD, mean of 2021, 2022, 2023',
         ),
       },
     ),
     boughtAtWorldPrice: by.abroad.boughtAtWorldPrice.of(
-      { fuel: 0.1055, metals: 0.0048, food: 0.2233 },
+      { food: 0.2233, fuel: 0.1055, metals: 0.0048 },
       2023,
       {
         at: words(
           'World Bank ',
-          { fuel: 'TM.VAL.FUEL.ZS.UN', metals: 'TM.VAL.MMTL.ZS.UN', food: 'TM.VAL.FOOD.ZS.UN' },
+          { food: 'TM.VAL.FOOD.ZS.UN', fuel: 'TM.VAL.FUEL.ZS.UN', metals: 'TM.VAL.MMTL.ZS.UN' },
           ' x TM.VAL.MRCH.CD.WT / BM.GSR.GNFS.CD, mean of 2021, 2022, 2023',
         ),
       },
@@ -300,50 +300,50 @@ export const saintVincentAndTheGrenadines = countryModel({
     countryOwnsAbroad: by.abroad.countryOwnsAbroad.imfIipKinds.of(
       {
         all: 0.8507,
-        direct: 0.0734,
-        shares: 0.06082,
         bonds: 0.2636,
+        derivatives: 0,
+        direct: 0.0734,
         loans: 0.2384,
         reserves: 0.2145,
-        derivatives: 0,
+        shares: 0.06082,
       },
       2025,
     ),
     countryOwesAbroad: by.abroad.countryOwesAbroad.of(
       {
         all: 2.637,
-        direct: 1.592,
-        shares: 0.001751,
         bonds: 0.09516,
-        loans: 0.9485,
         derivatives: 0,
+        direct: 1.592,
+        loans: 0.9485,
+        shares: 0.001751,
       },
       2025,
     ),
     earns: by.abroad.earns.of(
       {
         all: 0.012,
-        direct: 0.0000684,
-        shares: 0.0011,
         bonds: 0.008043,
+        direct: 0.0000684,
         loans: 0.002793,
         reserves: 0,
+        shares: 0.0011,
       },
       2025,
     ),
     pays: by.abroad.pays.of(
-      { all: 0.03233, direct: 0.01344, shares: 0.0006758, bonds: 0.005081, loans: 0.01313 },
+      { all: 0.03233, bonds: 0.005081, direct: 0.01344, loans: 0.01313, shares: 0.0006758 },
       2025,
     ),
     rateOfOtherBanks: estimatedBy(method.policyRateAbroad),
     stateDebtAbroadIn: by.abroad.stateDebtAbroadIn.of(
-      { USD: 0.8545, EUR: 0.1272, other: 0.01836 },
+      { other: 0.01836, EUR: 0.1272, USD: 0.8545 },
       2025,
     ),
     countryOwnsAbroadIn: estimatedBy(method.currencySharesFilled),
     countryOwesAbroadIn: estimatedBy(method.currencySharesFilled),
     agreements: by.abroad.agreements.wtoRta.of(
-      { rta_1097: 2021, rta_141: 1974, rta_605: 2008 },
+      { rta_141: 1974, rta_605: 2008, rta_1097: 2021 },
       2026,
     ),
   },

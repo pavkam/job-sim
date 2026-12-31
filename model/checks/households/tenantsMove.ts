@@ -17,16 +17,9 @@ export const tenantsMove: readonly Check[] = [
     'no_second_source',
     'researcher-3',
     '2026-12-30',
-    'Other surveys of the same office give higher shares, as they ask when the household moved in. None was opened.',
-  ).of({ USA: 'whole' }),
-  check(
-    'second_source',
-    'no_second_source',
-    'researcher-3',
-    '2026-12-30',
     'No second figure was found.',
   ).of({
-    'BEL BGR CZE DNK EST IRL GRC ESP FRA HRV ITA CYP LVA LTU LUX HUN MLT NLD AUT POL PRT ROU SVN SVK FIN SWE ISL NOR CHE':
+    'AUT BEL BGR CHE CYP CZE DNK ESP EST FIN FRA GRC HRV HUN IRL ISL ITA LTU LUX LVA MLT NLD NOR POL PRT ROU SVK SVN SWE':
       'whole',
   }),
   check(
@@ -45,4 +38,11 @@ export const tenantsMove: readonly Check[] = [
     'English Housing Survey: "private renters 4.5 years" in their home on average. One over that is a rough measure of how many move in a year.',
     from.ukEhs2025,
   ).with(['value', 'off', 'year'], { GBR: [0.2222, -13, 2025] }),
+  check(
+    'second_source',
+    'no_second_source',
+    'researcher-3',
+    '2026-12-30',
+    'Other surveys of the same office give higher shares, as they ask when the household moved in. None was opened.',
+  ).of({ USA: 'whole' }),
 ];

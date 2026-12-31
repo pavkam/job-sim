@@ -30,7 +30,7 @@ export const estonia = countryModel({
     deathsOfWorkingAge: estimatedBy(method.workingAgeDeathsFromAdultMortality),
     suicides: by.population.suicides.of(14.94, 2021),
     beliefs: by.population.beliefs.of(
-      { christian: 0.257, unaffiliated: 0.584, other: 0.159 },
+      { other: 0.159, christian: 0.257, unaffiliated: 0.584 },
       2021,
       {
         at: 'The World Factbook, edition of January 2026, europe/en, People and Society: Religions',
@@ -103,7 +103,7 @@ export const estonia = countryModel({
     lowestPay: by.work.lowestPay.oecdMinimumWage.of(0.427, 2025),
     agreementsCover: by.work.agreementsCover.oecdAgreements.of(0.191, 2021),
     workplaces: by.work.workplaces.eurostatCompanySize.of(
-      { small: 0.411, middle: 0.216, large: 0.3731 },
+      { large: 0.3731, middle: 0.216, small: 0.411 },
       2024,
       { at: 'sbs_sc_ovw, EMP_NR, B-S_X_O_S94, EE, 2024' },
     ),
@@ -226,7 +226,7 @@ export const estonia = countryModel({
       note: 'End of 2025. loans and deposits 3.3, bonds 2.0, shares 0.1 billion dollars. A fund that the country counts outside the state is not in it, nor are the reserves of the central bank.',
     }),
     stateOwesTo: by.state.stateOwesTo.eurostatGov10ddGgd.of(
-      { abroad: 0.7826, central_bank: 0.02426, banks: 0.1436, funds: 0.008948, others: 0.04058 },
+      { abroad: 0.7826, banks: 0.1436, central_bank: 0.02426, funds: 0.008948, others: 0.04058 },
       2025,
       {
         at: 'gov_10dd_ggd, GD, S13, TOTAL, MIO_NAC, EE, 2025, sector2 S2, S121, S122_S123, S124-S129 over S1_S2',
@@ -238,39 +238,39 @@ export const estonia = countryModel({
     }),
     budgetRule: by.state.budgetRule.euProtocol12.of({ number: 1 }, 2026),
     ruleLimits: joined(
-      by.state.ruleLimits.euProtocol12.of({ union: { debt: 0.6, deficit: 0.03 } }, 2026),
       by.state.ruleLimits.eu20241263.of(
-        { union: { debt_fall: 0.005, debt_fall_high: 0.01 } },
+        { union: { debt_fall_high: 0.01, debt_fall: 0.005 } },
         2026,
       ),
+      by.state.ruleLimits.euProtocol12.of({ union: { debt: 0.6, deficit: 0.03 } }, 2026),
       by.state.ruleLimits.eu20241264.of({ union: { deficit_cut: 0.005 } }, 2026),
     ),
-    ruleYears: by.state.ruleYears.of({ union: { plan: 4, plan_longest: 7 } }, 2026),
+    ruleYears: by.state.ruleYears.of({ union: { plan_longest: 7, plan: 4 } }, 2026),
   },
 
   taxation: normalTaxation.adjusted({
     brings: by.taxation.brings.oecdTaxes.of(
       {
-        income: 0.0666484,
-        social: 0.125154,
-        profit: 0.0247235,
-        consumption: 0.141325,
-        property: 0.00148933,
-        trade: 0.00115115,
         other: 0,
+        consumption: 0.141325,
+        income: 0.0666484,
+        profit: 0.0247235,
+        property: 0.00148933,
+        social: 0.125154,
+        trade: 0.00115115,
       },
       2025,
       {
         at: words(
           'OECD Global Revenue Statistics (DF_RSGLOBAL), sector S13, 2024, 35.20% of GDP; this kind is ',
           {
-            income: '18.5%',
-            social: '34.7%',
-            profit: '6.9%',
-            consumption: '39.2%',
-            property: '0.4%',
-            trade: '0.3%',
             other: '0.0%',
+            consumption: '39.2%',
+            income: '18.5%',
+            profit: '6.9%',
+            property: '0.4%',
+            social: '34.7%',
+            trade: '0.3%',
           },
           ' of the taxes, applied to tax_revenue',
         ),
@@ -361,57 +361,57 @@ export const estonia = countryModel({
     sentHome: by.abroad.sentHome.of(0.0113343, 2025),
     sentAway: by.abroad.sentAway.of(0.00615021, 2025),
     exportsBilledIn: by.abroad.exportsBilledIn.of(
-      { USD: 0.0653, EUR: 0.9166, other: 0.0181 },
+      { other: 0.0181, EUR: 0.9166, USD: 0.0653 },
       2023,
       { note: note.exportsBilledIn2 },
     ),
-    importsBilledIn: by.abroad.importsBilledIn.of({ USD: 0.065, EUR: 0.923, other: 0.012 }, 2023, {
+    importsBilledIn: by.abroad.importsBilledIn.of({ other: 0.012, EUR: 0.923, USD: 0.065 }, 2023, {
       note: note.importsBilledIn2,
     }),
     soldAtWorldPrice: by.abroad.soldAtWorldPrice.of(
-      { fuel: 0.0463, metals: 0.0114, food: 0.0733 },
+      { food: 0.0733, fuel: 0.0463, metals: 0.0114 },
       2025,
     ),
     boughtAtWorldPrice: by.abroad.boughtAtWorldPrice.of(
-      { fuel: 0.0668, metals: 0.0103, food: 0.0934 },
+      { food: 0.0934, fuel: 0.0668, metals: 0.0103 },
       2025,
     ),
     countryOwnsAbroad: by.abroad.countryOwnsAbroad.imfIipKinds.of(
       {
         all: 1.868,
-        direct: 0.5208,
-        shares: 0.4116,
         bonds: 0.2826,
+        derivatives: 0.008202,
+        direct: 0.5208,
         loans: 0.5936,
         reserves: 0.05162,
-        derivatives: 0.008202,
+        shares: 0.4116,
       },
       2025,
     ),
     countryOwesAbroad: by.abroad.countryOwesAbroad.of(
       {
         all: 1.903,
-        direct: 1.034,
-        shares: 0.03783,
         bonds: 0.234,
-        loans: 0.5932,
         derivatives: 0.00382,
+        direct: 1.034,
+        loans: 0.5932,
+        shares: 0.03783,
       },
       2025,
     ),
     earns: by.abroad.earns.of(
       {
         all: 0.04902,
-        direct: 0.03017,
-        shares: 0.00436,
         bonds: 0.004481,
+        direct: 0.03017,
         loans: 0.008474,
         reserves: 0.001534,
+        shares: 0.00436,
       },
       2025,
     ),
     pays: by.abroad.pays.of(
-      { all: 0.0747, direct: 0.05677, shares: 0.001026, bonds: 0.006739, loans: 0.01017 },
+      { all: 0.0747, bonds: 0.006739, direct: 0.05677, loans: 0.01017, shares: 0.001026 },
       2025,
     ),
     rateOfOtherBanks: estimatedBy(method.policyRateAbroad),
@@ -426,7 +426,11 @@ export const estonia = countryModel({
   links: {
     sellsTo: table.links.sellsTo.EST,
     holdsStateBondsOf: joined(
-      by.links.holdsStateBondsOf.imfHoldings.of(
+      by.links.holdsStateBondsOf.imfHoldings.of({ other: 179_700_000 }, 2025, {
+        at: 'Sum of 211 smaller pairs of the same source',
+        note: 'All partners each below 0.1% of the GDP of EST, 211 of them, added up.',
+      }),
+      by.links.holdsStateBondsOf.imfHoldingsMeasured.of(
         {
           AUT: 149_400_000,
           BEL: 234_500_000,
@@ -440,10 +444,6 @@ export const estonia = countryModel({
         },
         2025,
       ),
-      by.links.holdsStateBondsOf.imfHoldingsPairsFloor.of({ other: 179_700_000 }, 2025, {
-        at: 'Sum of 211 smaller pairs of the same source',
-        note: 'All partners each below 0.1% of the GDP of EST, 211 of them, added up.',
-      }),
     ),
     holdsBondsOf: table.links.holdsBondsOf.EST,
     holdsSharesOf: table.links.holdsSharesOf.EST,
@@ -602,7 +602,7 @@ export const estonia = countryModel({
 
   farms: {
     capitalPerWorker: estimatedBy(method.farmCapital),
-    workers: by.farms.workers.of({ employees: 0.7413, alone: 0.2587 }, 2024, {
+    workers: by.farms.workers.of({ alone: 0.2587, employees: 0.7413 }, 2024, {
       at: 'EMP_TEMP_SEX_STE_ECO_NB, BA:42, ECO_AGGREGATE_AGR, 2024',
       note: 'Employers are not told apart and stand among those on their own. 1% had no clear status and are spread like the rest. The newer survey of 2025 has too many people without a clear status, or is of another kind',
     }),
@@ -661,11 +661,11 @@ export const estonia = countryModel({
     eatOutCheaply: estimatedBy(method.eatingOutCheapFill),
     holds: by.households.holds.of(
       {
-        equity_listed: 0.078597,
-        business_unlisted: 0.30673,
-        housing: 0.46585,
-        deposits: 0.14274,
         bonds: 0.0018603,
+        business_unlisted: 0.30673,
+        deposits: 0.14274,
+        equity_listed: 0.078597,
+        housing: 0.46585,
         pensions: 0.0042332,
       },
       2023,
@@ -686,8 +686,8 @@ export const estonia = countryModel({
     livesAs: by.households.livesAs.of(
       {
         alone: 0.2646,
-        couple: 0.1283,
         couple_children: 0.4085,
+        couple: 0.1283,
         parent_alone: 0.1359,
         wider: 0.06272,
       },
@@ -697,8 +697,8 @@ export const estonia = countryModel({
           'GED_TWAP_HHT_NB, BA:42, ',
           {
             alone: 'HHT_AGGREGATE_O,',
-            couple: 'HHT_AGGREGATE_C,',
             couple_children: 'HHT_AGGREGATE_K,',
+            couple: 'HHT_AGGREGATE_C,',
             parent_alone: 'HHT_AGGREGATE_L,',
             wider: 'HHT_AGGREGATE_E,',
           },
@@ -708,19 +708,19 @@ export const estonia = countryModel({
     ),
     atWorkByHousehold: by.households.atWorkByHousehold.of(
       {
-        women: {
-          alone: 0.8893,
-          couple: 0.8609,
-          couple_children: 0.837,
-          parent_alone: 0.8108,
-          wider: 0.8243,
-        },
         men: {
           alone: 0.835,
-          couple: 0.912,
           couple_children: 0.9346,
+          couple: 0.912,
           parent_alone: 0.9028,
           wider: 0.7891,
+        },
+        women: {
+          alone: 0.8893,
+          couple_children: 0.837,
+          couple: 0.8609,
+          parent_alone: 0.8108,
+          wider: 0.8243,
         },
       },
       2024,
@@ -728,16 +728,16 @@ export const estonia = countryModel({
         at: words(
           'GED_PEPR_SEX_HHT_CHL_RT, BA:42, ',
           {
-            'women.alone': 'SEX_F, HHT_AGGREGATE_O,',
             'men.alone': 'SEX_M, HHT_AGGREGATE_O,',
-            'women.couple': 'SEX_F, HHT_AGGREGATE_C,',
-            'men.couple': 'SEX_M, HHT_AGGREGATE_C,',
-            'women.couple_children': 'SEX_F, HHT_AGGREGATE_K,',
             'men.couple_children': 'SEX_M, HHT_AGGREGATE_K,',
-            'women.parent_alone': 'SEX_F, HHT_AGGREGATE_L,',
+            'men.couple': 'SEX_M, HHT_AGGREGATE_C,',
             'men.parent_alone': 'SEX_M, HHT_AGGREGATE_L,',
-            'women.wider': 'SEX_F, HHT_AGGREGATE_E,',
             'men.wider': 'SEX_M, HHT_AGGREGATE_E,',
+            'women.alone': 'SEX_F, HHT_AGGREGATE_O,',
+            'women.couple_children': 'SEX_F, HHT_AGGREGATE_K,',
+            'women.couple': 'SEX_F, HHT_AGGREGATE_C,',
+            'women.parent_alone': 'SEX_F, HHT_AGGREGATE_L,',
+            'women.wider': 'SEX_F, HHT_AGGREGATE_E,',
           },
           ' 2024',
         ),
@@ -751,11 +751,11 @@ export const estonia = countryModel({
   homes: {
     tenure: by.homes.tenure.oecdHm13.of(
       {
-        own_outright: 0.5602,
+        other: 0.1239,
         own_mortgage: 0.1896,
+        own_outright: 0.5602,
         rent_market: 0.08855,
         rent_reduced: 0.03785,
-        other: 0.1239,
       },
       2024,
     ),

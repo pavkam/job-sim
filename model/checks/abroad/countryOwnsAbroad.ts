@@ -3,18 +3,6 @@ import * as from from '../../sources';
 
 export const countryOwnsAbroad: readonly Check[] = [
   check(
-    'range',
-    'no_second_source',
-    'researcher-2',
-    '2026-12-30',
-    'The World Bank takes it from the IMF, so there is no second source',
-  )
-    .own()
-    .of({
-      'ARE AZE BDI BHS BLZ BRB BRN CAF COD COG COM CYM ETH GAB GNQ IRQ LAO LBN LBY MAC MDV MMR PNG PSE QAT TCD VNM XKX ZWE':
-        'reserves',
-    }),
-  check(
     'total',
     'agrees',
     'researcher-3',
@@ -30,6 +18,18 @@ export const countryOwnsAbroad: readonly Check[] = [
   }),
   check(
     'range',
+    'no_second_source',
+    'researcher-2',
+    '2026-12-30',
+    'The World Bank takes it from the IMF, so there is no second source',
+  )
+    .own()
+    .of({
+      'ARE AZE BDI BHS BLZ BRB BRN CAF COD COG COM CYM ETH GAB GNQ IRQ LAO LBN LBY MAC MDV MMR PNG PSE QAT TCD VNM XKX ZWE':
+        'reserves',
+    }),
+  check(
+    'range',
     'differs_open',
     'researcher-2',
     '2026-12-30',
@@ -37,15 +37,6 @@ export const countryOwnsAbroad: readonly Check[] = [
   )
     .own()
     .of({ BMU: 'direct' }),
-  check(
-    'range',
-    'differs_explained',
-    'researcher-2',
-    '2026-12-30',
-    'The income of the year is {a}% of what is held. Above a quarter, so the holding is counted too low, for example at what was once paid for it, or a part of it is missing. Here it is the state fund, and we reckon it back.',
-  )
-    .own()
-    .with(['a'], { KWT: { shares: [148.5], bonds: [30.6] } }),
   check(
     'second_source',
     'differs_explained',
@@ -56,4 +47,13 @@ export const countryOwnsAbroad: readonly Check[] = [
   )
     .own()
     .with(['value', 'off'], { KWT: { all: [7.938, -18.8] } }),
+  check(
+    'range',
+    'differs_explained',
+    'researcher-2',
+    '2026-12-30',
+    'The income of the year is {a}% of what is held. Above a quarter, so the holding is counted too low, for example at what was once paid for it, or a part of it is missing. Here it is the state fund, and we reckon it back.',
+  )
+    .own()
+    .with(['a'], { KWT: { bonds: [30.6], shares: [148.5] } }),
 ];

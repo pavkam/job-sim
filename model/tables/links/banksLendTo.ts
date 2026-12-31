@@ -9,64 +9,43 @@ import type { ByCountry } from '../../kit/estimate';
 const listBisLbs = measures(
   'dollars',
   from.bisLbs,
+  'WS_LBS_D_PUB, {year}-Q4, stocks, claims, loans and deposits (G), reporting AU, all countries (5J) less the pairs shown',
+  {
+    error: noneKnown,
+    note: 'All pairs come to 320.1 billion dollars. All loans and deposits abroad of the whole country, not only of banks, are 366.9 billion dollars in the record by kind ({year}).',
+    method: method.bankLoansOther,
+  },
+);
+const listBisLbsMeasured = measures(
+  'dollars',
+  from.bisLbs,
   words(
-    'WS_LBS_D_PUB, {year}-Q4, stocks, claims, loans and deposits (G), all currencies, reporting US, counterparty ',
+    'WS_LBS_D_PUB, {year}-Q4, stocks, claims, loans and deposits (G), all currencies, reporting AU, counterparty ',
     {
-      AUS: 'AU,',
-      BMU: 'BM,',
-      BRA: 'BR,',
+      ARE: 'AE,',
       CAN: 'CA,',
+      CHE: 'CH,',
+      CHN: 'CN,',
       CYM: 'KY,',
-      DEU: 'DE,',
       FRA: 'FR,',
       GBR: 'GB,',
-      IRL: 'IE,',
+      HKG: 'HK,',
+      IND: 'IN,',
       JPN: 'JP,',
-      LUX: 'LU,',
-      MEX: 'MX,',
-      NOR: 'NO,',
+      NZL: 'NZ,',
       SGP: 'SG,',
+      TWN: 'TW,',
+      USA: 'US,',
     },
     ' all sectors, cross-border',
   ),
   { error: noneKnown, note: note.bankLoansTo },
 );
-const listBisLbsBankLoansOther = measures(
-  'dollars',
-  from.bisLbs,
-  'WS_LBS_D_PUB, {year}-Q4, stocks, claims, loans and deposits (G), reporting US, all countries (5J) less the pairs shown',
-  {
-    error: noneKnown,
-    note: 'All pairs come to 4,296.3 billion dollars. All loans and deposits abroad of the whole country, not only of banks, are 6,557 billion dollars in the record by kind ({year}).',
-    method: method.bankLoansOther,
-  },
-);
 
 export const banksLendTo = {
-  USA: joined(
-    listBisLbs.of(
-      {
-        AUS: 113_300_000_000,
-        BMU: 35_860_000_000,
-        BRA: 86_070_000_000,
-        CAN: 429_000_000_000,
-        CYM: 1_012_000_000_000,
-        DEU: 121_400_000_000,
-        FRA: 179_100_000_000,
-        GBR: 1_135_000_000_000,
-        IRL: 128_400_000_000,
-        JPN: 369_400_000_000,
-        LUX: 60_060_000_000,
-        MEX: 51_150_000_000,
-        NOR: 52_550_000_000,
-        SGP: 71_950_000_000,
-      },
-      2025,
-    ),
-    listBisLbsBankLoansOther.of({ other: 451_400_000_000 }, 2025),
-  ),
   AUS: joined(
-    listBisLbs.of(
+    listBisLbs.of({ other: 16_540_000_000 }, 2025),
+    listBisLbsMeasured.of(
       {
         ARE: 3_770_000_000,
         CAN: 7_166_000_000,
@@ -84,36 +63,14 @@ export const banksLendTo = {
         USA: 83_330_000_000,
       },
       2025,
-      {
-        at: words(
-          'WS_LBS_D_PUB, 2025-Q4, stocks, claims, loans and deposits (G), all currencies, reporting AU, counterparty ',
-          {
-            ARE: 'AE,',
-            CAN: 'CA,',
-            CHE: 'CH,',
-            CHN: 'CN,',
-            CYM: 'KY,',
-            FRA: 'FR,',
-            GBR: 'GB,',
-            HKG: 'HK,',
-            IND: 'IN,',
-            JPN: 'JP,',
-            NZL: 'NZ,',
-            SGP: 'SG,',
-            TWN: 'TW,',
-            USA: 'US,',
-          },
-          ' all sectors, cross-border',
-        ),
-      },
     ),
-    listBisLbsBankLoansOther.of({ other: 16_540_000_000 }, 2025, {
-      at: 'WS_LBS_D_PUB, 2025-Q4, stocks, claims, loans and deposits (G), reporting AU, all countries (5J) less the pairs shown',
-      note: 'All pairs come to 320.1 billion dollars. All loans and deposits abroad of the whole country, not only of banks, are 366.9 billion dollars in the record by kind (2025).',
-    }),
   ),
   AUT: joined(
-    listBisLbs.of(
+    listBisLbs.of({ other: 10_210_000_000 }, 2025, {
+      at: 'WS_LBS_D_PUB, 2025-Q4, stocks, claims, loans and deposits (G), reporting AT, all countries (5J) less the pairs shown',
+      note: 'All pairs come to 187.8 billion dollars. All loans and deposits abroad of the whole country, not only of banks, are 398.5 billion dollars in the record by kind (2025).',
+    }),
+    listBisLbsMeasured.of(
       {
         ARE: 1_529_000_000,
         BEL: 1_154_000_000,
@@ -184,13 +141,13 @@ export const banksLendTo = {
         ),
       },
     ),
-    listBisLbsBankLoansOther.of({ other: 10_210_000_000 }, 2025, {
-      at: 'WS_LBS_D_PUB, 2025-Q4, stocks, claims, loans and deposits (G), reporting AT, all countries (5J) less the pairs shown',
-      note: 'All pairs come to 187.8 billion dollars. All loans and deposits abroad of the whole country, not only of banks, are 398.5 billion dollars in the record by kind (2025).',
-    }),
   ),
   BEL: joined(
-    listBisLbs.of(
+    listBisLbs.of({ other: 13_760_000_000 }, 2025, {
+      at: 'WS_LBS_D_PUB, 2025-Q4, stocks, claims, loans and deposits (G), reporting BE, all countries (5J) less the pairs shown',
+      note: 'All pairs come to 385 billion dollars. All loans and deposits abroad of the whole country, not only of banks, are 798 billion dollars in the record by kind (2025).',
+    }),
+    listBisLbsMeasured.of(
       {
         ARE: 16_400_000_000,
         AUS: 931_300_000,
@@ -255,13 +212,13 @@ export const banksLendTo = {
         ),
       },
     ),
-    listBisLbsBankLoansOther.of({ other: 13_760_000_000 }, 2025, {
-      at: 'WS_LBS_D_PUB, 2025-Q4, stocks, claims, loans and deposits (G), reporting BE, all countries (5J) less the pairs shown',
-      note: 'All pairs come to 385 billion dollars. All loans and deposits abroad of the whole country, not only of banks, are 798 billion dollars in the record by kind (2025).',
-    }),
   ),
   CAN: joined(
-    listBisLbs.of(
+    listBisLbs.of({ other: 134_800_000_000 }, 2025, {
+      at: 'WS_LBS_D_PUB, 2025-Q4, stocks, claims, loans and deposits (G), reporting CA, all countries (5J) less the pairs shown',
+      note: 'All pairs come to 1,196.7 billion dollars. All loans and deposits abroad of the whole country, not only of banks, are 1,301 billion dollars in the record by kind (2025).',
+    }),
+    listBisLbsMeasured.of(
       {
         ARE: 3_041_000_000,
         AUS: 2_573_000_000,
@@ -300,13 +257,13 @@ export const banksLendTo = {
         ),
       },
     ),
-    listBisLbsBankLoansOther.of({ other: 134_800_000_000 }, 2025, {
-      at: 'WS_LBS_D_PUB, 2025-Q4, stocks, claims, loans and deposits (G), reporting CA, all countries (5J) less the pairs shown',
-      note: 'All pairs come to 1,196.7 billion dollars. All loans and deposits abroad of the whole country, not only of banks, are 1,301 billion dollars in the record by kind (2025).',
-    }),
   ),
   CHE: joined(
-    listBisLbs.of(
+    listBisLbs.of({ other: 38_860_000_000 }, 2025, {
+      at: 'WS_LBS_D_PUB, 2025-Q4, stocks, claims, loans and deposits (G), reporting CH, all countries (5J) less the pairs shown',
+      note: 'All pairs come to 483.5 billion dollars. All loans and deposits abroad of the whole country, not only of banks, are 1,014.2 billion dollars in the record by kind (2025).',
+    }),
+    listBisLbsMeasured.of(
       {
         ARE: 16_960_000_000,
         ARG: 1_066_000_000,
@@ -413,13 +370,13 @@ export const banksLendTo = {
         ),
       },
     ),
-    listBisLbsBankLoansOther.of({ other: 38_860_000_000 }, 2025, {
-      at: 'WS_LBS_D_PUB, 2025-Q4, stocks, claims, loans and deposits (G), reporting CH, all countries (5J) less the pairs shown',
-      note: 'All pairs come to 483.5 billion dollars. All loans and deposits abroad of the whole country, not only of banks, are 1,014.2 billion dollars in the record by kind (2025).',
-    }),
   ),
   DNK: joined(
-    listBisLbs.of(
+    listBisLbs.of({ other: 20_740_000_000 }, 2025, {
+      at: 'WS_LBS_D_PUB, 2025-Q4, stocks, claims, loans and deposits (G), reporting DK, all countries (5J) less the pairs shown',
+      note: 'All pairs come to 167.4 billion dollars. All loans and deposits abroad of the whole country, not only of banks, are 253.7 billion dollars in the record by kind (2025).',
+    }),
+    listBisLbsMeasured.of(
       {
         CHE: 3_517_000_000,
         CYM: 4_558_000_000,
@@ -462,13 +419,13 @@ export const banksLendTo = {
         ),
       },
     ),
-    listBisLbsBankLoansOther.of({ other: 20_740_000_000 }, 2025, {
-      at: 'WS_LBS_D_PUB, 2025-Q4, stocks, claims, loans and deposits (G), reporting DK, all countries (5J) less the pairs shown',
-      note: 'All pairs come to 167.4 billion dollars. All loans and deposits abroad of the whole country, not only of banks, are 253.7 billion dollars in the record by kind (2025).',
-    }),
   ),
   ESP: joined(
-    listBisLbs.of(
+    listBisLbs.of({ other: 29_420_000_000 }, 2025, {
+      at: 'WS_LBS_D_PUB, 2025-Q4, stocks, claims, loans and deposits (G), reporting ES, all countries (5J) less the pairs shown',
+      note: 'All pairs come to 754.1 billion dollars. All loans and deposits abroad of the whole country, not only of banks, are 1,211.9 billion dollars in the record by kind (2025).',
+    }),
+    listBisLbsMeasured.of(
       {
         ARE: 5_530_000_000,
         ARG: 2_550_000_000,
@@ -549,13 +506,13 @@ export const banksLendTo = {
         ),
       },
     ),
-    listBisLbsBankLoansOther.of({ other: 29_420_000_000 }, 2025, {
-      at: 'WS_LBS_D_PUB, 2025-Q4, stocks, claims, loans and deposits (G), reporting ES, all countries (5J) less the pairs shown',
-      note: 'All pairs come to 754.1 billion dollars. All loans and deposits abroad of the whole country, not only of banks, are 1,211.9 billion dollars in the record by kind (2025).',
-    }),
   ),
   FRA: joined(
-    listBisLbs.of(
+    listBisLbs.of({ other: 89_030_000_000 }, 2025, {
+      at: 'WS_LBS_D_PUB, 2025-Q4, stocks, claims, loans and deposits (G), reporting FR, all countries (5J) less the pairs shown',
+      note: 'All pairs come to 3,062.6 billion dollars. All loans and deposits abroad of the whole country, not only of banks, are 4,076.1 billion dollars in the record by kind (2025).',
+    }),
+    listBisLbsMeasured.of(
       {
         ARE: 33_080_000_000,
         AUS: 18_730_000_000,
@@ -660,13 +617,13 @@ export const banksLendTo = {
         ),
       },
     ),
-    listBisLbsBankLoansOther.of({ other: 89_030_000_000 }, 2025, {
-      at: 'WS_LBS_D_PUB, 2025-Q4, stocks, claims, loans and deposits (G), reporting FR, all countries (5J) less the pairs shown',
-      note: 'All pairs come to 3,062.6 billion dollars. All loans and deposits abroad of the whole country, not only of banks, are 4,076.1 billion dollars in the record by kind (2025).',
-    }),
   ),
   GBR: joined(
-    listBisLbs.of(
+    listBisLbs.of({ other: 228_800_000_000 }, 2025, {
+      at: 'WS_LBS_D_PUB, 2025-Q4, stocks, claims, loans and deposits (G), reporting GB, all countries (5J) less the pairs shown',
+      note: 'All pairs come to 5,667.9 billion dollars. All loans and deposits abroad of the whole country, not only of banks, are 7,644.8 billion dollars in the record by kind (2025).',
+    }),
+    listBisLbsMeasured.of(
       {
         ARE: 103_300_000_000,
         AUS: 63_300_000_000,
@@ -769,13 +726,13 @@ export const banksLendTo = {
         ),
       },
     ),
-    listBisLbsBankLoansOther.of({ other: 228_800_000_000 }, 2025, {
-      at: 'WS_LBS_D_PUB, 2025-Q4, stocks, claims, loans and deposits (G), reporting GB, all countries (5J) less the pairs shown',
-      note: 'All pairs come to 5,667.9 billion dollars. All loans and deposits abroad of the whole country, not only of banks, are 7,644.8 billion dollars in the record by kind (2025).',
-    }),
   ),
   HKG: joined(
-    listBisLbs.of(
+    listBisLbs.of({ other: 6_506_000_000 }, 2025, {
+      at: 'WS_LBS_D_PUB, 2025-Q4, stocks, claims, loans and deposits (G), reporting HK, all countries (5J) less the pairs shown',
+      note: 'All pairs come to 1,187 billion dollars. All loans and deposits abroad of the whole country, not only of banks, are 1,726.6 billion dollars in the record by kind (2025).',
+    }),
+    listBisLbsMeasured.of(
       {
         AGO: 446_800_000,
         ARE: 30_620_000_000,
@@ -912,13 +869,13 @@ export const banksLendTo = {
         ),
       },
     ),
-    listBisLbsBankLoansOther.of({ other: 6_506_000_000 }, 2025, {
-      at: 'WS_LBS_D_PUB, 2025-Q4, stocks, claims, loans and deposits (G), reporting HK, all countries (5J) less the pairs shown',
-      note: 'All pairs come to 1,187 billion dollars. All loans and deposits abroad of the whole country, not only of banks, are 1,726.6 billion dollars in the record by kind (2025).',
-    }),
   ),
   IRL: joined(
-    listBisLbs.of(
+    listBisLbs.of({ other: 7_354_000_000 }, 2025, {
+      at: 'WS_LBS_D_PUB, 2025-Q4, stocks, claims, loans and deposits (G), reporting IE, all countries (5J) less the pairs shown',
+      note: 'All pairs come to 519.6 billion dollars. All loans and deposits abroad of the whole country, not only of banks, are 2,727.1 billion dollars in the record by kind (2025).',
+    }),
+    listBisLbsMeasured.of(
       {
         ARE: 1_258_000_000,
         AUT: 1_076_000_000,
@@ -989,13 +946,13 @@ export const banksLendTo = {
         ),
       },
     ),
-    listBisLbsBankLoansOther.of({ other: 7_354_000_000 }, 2025, {
-      at: 'WS_LBS_D_PUB, 2025-Q4, stocks, claims, loans and deposits (G), reporting IE, all countries (5J) less the pairs shown',
-      note: 'All pairs come to 519.6 billion dollars. All loans and deposits abroad of the whole country, not only of banks, are 2,727.1 billion dollars in the record by kind (2025).',
-    }),
   ),
   ITA: joined(
-    listBisLbs.of(
+    listBisLbs.of({ other: 36_730_000_000 }, 2025, {
+      at: 'WS_LBS_D_PUB, 2025-Q4, stocks, claims, loans and deposits (G), reporting IT, all countries (5J) less the pairs shown',
+      note: 'All pairs come to 434.7 billion dollars. All loans and deposits abroad of the whole country, not only of banks, are 835.9 billion dollars in the record by kind (2025).',
+    }),
+    listBisLbsMeasured.of(
       {
         ARE: 5_409_000_000,
         BEL: 2_869_000_000,
@@ -1042,13 +999,13 @@ export const banksLendTo = {
         ),
       },
     ),
-    listBisLbsBankLoansOther.of({ other: 36_730_000_000 }, 2025, {
-      at: 'WS_LBS_D_PUB, 2025-Q4, stocks, claims, loans and deposits (G), reporting IT, all countries (5J) less the pairs shown',
-      note: 'All pairs come to 434.7 billion dollars. All loans and deposits abroad of the whole country, not only of banks, are 835.9 billion dollars in the record by kind (2025).',
-    }),
   ),
   KOR: joined(
-    listBisLbs.of(
+    listBisLbs.of({ other: 25_910_000_000 }, 2025, {
+      at: 'WS_LBS_D_PUB, 2025-Q4, stocks, claims, loans and deposits (G), reporting KR, all countries (5J) less the pairs shown',
+      note: 'All pairs come to 192.3 billion dollars. All loans and deposits abroad of the whole country, not only of banks, are 314.1 billion dollars in the record by kind (2025).',
+    }),
+    listBisLbsMeasured.of(
       {
         ARE: 3_739_000_000,
         AUS: 2_737_000_000,
@@ -1107,13 +1064,13 @@ export const banksLendTo = {
         ),
       },
     ),
-    listBisLbsBankLoansOther.of({ other: 25_910_000_000 }, 2025, {
-      at: 'WS_LBS_D_PUB, 2025-Q4, stocks, claims, loans and deposits (G), reporting KR, all countries (5J) less the pairs shown',
-      note: 'All pairs come to 192.3 billion dollars. All loans and deposits abroad of the whole country, not only of banks, are 314.1 billion dollars in the record by kind (2025).',
-    }),
   ),
   LUX: joined(
-    listBisLbs.of(
+    listBisLbs.of({ other: 1_562_000_000 }, 2025, {
+      at: 'WS_LBS_D_PUB, 2025-Q4, stocks, claims, loans and deposits (G), reporting LU, all countries (5J) less the pairs shown',
+      note: 'All pairs come to 632.9 billion dollars. All loans and deposits abroad of the whole country, not only of banks, are 1,952.3 billion dollars in the record by kind (2025).',
+    }),
+    listBisLbsMeasured.of(
       {
         AND: 402_900_000,
         ARE: 1_967_000_000,
@@ -1250,13 +1207,13 @@ export const banksLendTo = {
         ),
       },
     ),
-    listBisLbsBankLoansOther.of({ other: 1_562_000_000 }, 2025, {
-      at: 'WS_LBS_D_PUB, 2025-Q4, stocks, claims, loans and deposits (G), reporting LU, all countries (5J) less the pairs shown',
-      note: 'All pairs come to 632.9 billion dollars. All loans and deposits abroad of the whole country, not only of banks, are 1,952.3 billion dollars in the record by kind (2025).',
-    }),
   ),
   MAC: joined(
-    listBisLbs.of(
+    listBisLbs.of({ other: 251_800_000 }, 2025, {
+      at: 'WS_LBS_D_PUB, 2025-Q4, stocks, claims, loans and deposits (G), reporting MO, all countries (5J) less the pairs shown',
+      note: 'All pairs come to 144.8 billion dollars.',
+    }),
+    listBisLbsMeasured.of(
       {
         AGO: 375_000_000,
         ARE: 3_870_000_000,
@@ -1355,13 +1312,13 @@ export const banksLendTo = {
         ),
       },
     ),
-    listBisLbsBankLoansOther.of({ other: 251_800_000 }, 2025, {
-      at: 'WS_LBS_D_PUB, 2025-Q4, stocks, claims, loans and deposits (G), reporting MO, all countries (5J) less the pairs shown',
-      note: 'All pairs come to 144.8 billion dollars.',
-    }),
   ),
   NLD: joined(
-    listBisLbs.of(
+    listBisLbs.of({ other: 77_450_000_000 }, 2025, {
+      at: 'WS_LBS_D_PUB, 2025-Q4, stocks, claims, loans and deposits (G), reporting NL, all countries (5J) less the pairs shown',
+      note: 'All pairs come to 975.9 billion dollars. All loans and deposits abroad of the whole country, not only of banks, are 1,945.7 billion dollars in the record by kind (2025).',
+    }),
+    listBisLbsMeasured.of(
       {
         ARE: 1_519_000_000,
         AUT: 2_374_000_000,
@@ -1428,13 +1385,13 @@ export const banksLendTo = {
         ),
       },
     ),
-    listBisLbsBankLoansOther.of({ other: 77_450_000_000 }, 2025, {
-      at: 'WS_LBS_D_PUB, 2025-Q4, stocks, claims, loans and deposits (G), reporting NL, all countries (5J) less the pairs shown',
-      note: 'All pairs come to 975.9 billion dollars. All loans and deposits abroad of the whole country, not only of banks, are 1,945.7 billion dollars in the record by kind (2025).',
-    }),
   ),
   SWE: joined(
-    listBisLbs.of(
+    listBisLbs.of({ other: 50_730_000_000 }, 2025, {
+      at: 'WS_LBS_D_PUB, 2025-Q4, stocks, claims, loans and deposits (G), reporting SE, all countries (5J) less the pairs shown',
+      note: 'All pairs come to 274.4 billion dollars. All loans and deposits abroad of the whole country, not only of banks, are 386.8 billion dollars in the record by kind (2025).',
+    }),
+    listBisLbsMeasured.of(
       {
         BEL: 702_600_000,
         CHN: 896_000_000,
@@ -1485,13 +1442,13 @@ export const banksLendTo = {
         ),
       },
     ),
-    listBisLbsBankLoansOther.of({ other: 50_730_000_000 }, 2025, {
-      at: 'WS_LBS_D_PUB, 2025-Q4, stocks, claims, loans and deposits (G), reporting SE, all countries (5J) less the pairs shown',
-      note: 'All pairs come to 274.4 billion dollars. All loans and deposits abroad of the whole country, not only of banks, are 386.8 billion dollars in the record by kind (2025).',
-    }),
   ),
   TWN: joined(
-    listBisLbs.of(
+    listBisLbs.of({ other: 9_172_000_000 }, 2025, {
+      at: 'WS_LBS_D_PUB, 2025-Q4, stocks, claims, loans and deposits (G), reporting TW, all countries (5J) less the pairs shown',
+      note: 'All pairs come to 242.2 billion dollars.',
+    }),
+    listBisLbsMeasured.of(
       {
         ARE: 1_627_000_000,
         AUS: 11_990_000_000,
@@ -1566,13 +1523,60 @@ export const banksLendTo = {
         ),
       },
     ),
-    listBisLbsBankLoansOther.of({ other: 9_172_000_000 }, 2025, {
-      at: 'WS_LBS_D_PUB, 2025-Q4, stocks, claims, loans and deposits (G), reporting TW, all countries (5J) less the pairs shown',
-      note: 'All pairs come to 242.2 billion dollars.',
+  ),
+  USA: joined(
+    listBisLbs.of({ other: 451_400_000_000 }, 2025, {
+      at: 'WS_LBS_D_PUB, 2025-Q4, stocks, claims, loans and deposits (G), reporting US, all countries (5J) less the pairs shown',
+      note: 'All pairs come to 4,296.3 billion dollars. All loans and deposits abroad of the whole country, not only of banks, are 6,557 billion dollars in the record by kind (2025).',
     }),
+    listBisLbsMeasured.of(
+      {
+        AUS: 113_300_000_000,
+        BMU: 35_860_000_000,
+        BRA: 86_070_000_000,
+        CAN: 429_000_000_000,
+        CYM: 1_012_000_000_000,
+        DEU: 121_400_000_000,
+        FRA: 179_100_000_000,
+        GBR: 1_135_000_000_000,
+        IRL: 128_400_000_000,
+        JPN: 369_400_000_000,
+        LUX: 60_060_000_000,
+        MEX: 51_150_000_000,
+        NOR: 52_550_000_000,
+        SGP: 71_950_000_000,
+      },
+      2025,
+      {
+        at: words(
+          'WS_LBS_D_PUB, 2025-Q4, stocks, claims, loans and deposits (G), all currencies, reporting US, counterparty ',
+          {
+            AUS: 'AU,',
+            BMU: 'BM,',
+            BRA: 'BR,',
+            CAN: 'CA,',
+            CYM: 'KY,',
+            DEU: 'DE,',
+            FRA: 'FR,',
+            GBR: 'GB,',
+            IRL: 'IE,',
+            JPN: 'JP,',
+            LUX: 'LU,',
+            MEX: 'MX,',
+            NOR: 'NO,',
+            SGP: 'SG,',
+          },
+          ' all sectors, cross-border',
+        ),
+      },
+    ),
   ),
   ZAF: joined(
-    listBisLbs.of(
+    listBisLbs.of({ other: 7_125_000_000 }, 2025, {
+      at: 'WS_LBS_D_PUB, 2025-Q4, stocks, claims, loans and deposits (G), reporting ZA, all countries (5J) less the pairs shown',
+      note: 'All pairs come to 46.9 billion dollars. All loans and deposits abroad of the whole country, not only of banks, are 56.1 billion dollars in the record by kind (2025).',
+    }),
+    listBisLbsMeasured.of(
       {
         AGO: 948_000_000,
         CAN: 482_000_000,
@@ -1625,13 +1629,13 @@ export const banksLendTo = {
         ),
       },
     ),
-    listBisLbsBankLoansOther.of({ other: 7_125_000_000 }, 2025, {
-      at: 'WS_LBS_D_PUB, 2025-Q4, stocks, claims, loans and deposits (G), reporting ZA, all countries (5J) less the pairs shown',
-      note: 'All pairs come to 46.9 billion dollars. All loans and deposits abroad of the whole country, not only of banks, are 56.1 billion dollars in the record by kind (2025).',
-    }),
   ),
   GGY: joined(
-    listBisLbs.of(
+    listBisLbs.of({ other: 1_168_000_000 }, 2025, {
+      at: 'WS_LBS_D_PUB, 2025-Q4, stocks, claims, loans and deposits (G), reporting GG, all countries (5J) less the pairs shown',
+      note: 'All pairs come to 85.4 billion dollars.',
+    }),
+    listBisLbsMeasured.of(
       {
         ARE: 1_134_000_000,
         BHS: 1_358_000_000,
@@ -1682,13 +1686,13 @@ export const banksLendTo = {
         ),
       },
     ),
-    listBisLbsBankLoansOther.of({ other: 1_168_000_000 }, 2025, {
-      at: 'WS_LBS_D_PUB, 2025-Q4, stocks, claims, loans and deposits (G), reporting GG, all countries (5J) less the pairs shown',
-      note: 'All pairs come to 85.4 billion dollars.',
-    }),
   ),
   IMN: joined(
-    listBisLbs.of(
+    listBisLbs.of({ other: 162_100_000 }, 2025, {
+      at: 'WS_LBS_D_PUB, 2025-Q4, stocks, claims, loans and deposits (G), reporting IM, all countries (5J) less the pairs shown',
+      note: 'All pairs come to 55.7 billion dollars.',
+    }),
+    listBisLbsMeasured.of(
       {
         AGO: 686_500_000,
         ARE: 544_300_000,
@@ -1787,13 +1791,13 @@ export const banksLendTo = {
         ),
       },
     ),
-    listBisLbsBankLoansOther.of({ other: 162_100_000 }, 2025, {
-      at: 'WS_LBS_D_PUB, 2025-Q4, stocks, claims, loans and deposits (G), reporting IM, all countries (5J) less the pairs shown',
-      note: 'All pairs come to 55.7 billion dollars.',
-    }),
   ),
   JEY: joined(
-    listBisLbs.of(
+    listBisLbs.of({ other: 4_568_000_000 }, 2025, {
+      at: 'WS_LBS_D_PUB, 2025-Q4, stocks, claims, loans and deposits (G), reporting JE, all countries (5J) less the pairs shown',
+      note: 'All pairs come to 217.8 billion dollars.',
+    }),
+    listBisLbsMeasured.of(
       {
         ARE: 829_000_000,
         BMU: 352_000_000,
@@ -1838,9 +1842,5 @@ export const banksLendTo = {
         ),
       },
     ),
-    listBisLbsBankLoansOther.of({ other: 4_568_000_000 }, 2025, {
-      at: 'WS_LBS_D_PUB, 2025-Q4, stocks, claims, loans and deposits (G), reporting JE, all countries (5J) less the pairs shown',
-      note: 'All pairs come to 217.8 billion dollars.',
-    }),
   ),
 } satisfies ByCountry;

@@ -4,10 +4,11 @@
 // Step 3: countries without OECD data: employment share of each group times the median relative productivity of the group in the OECD countries, scaled to
 // the World Bank value-added shares of agriculture, industry and services (estimated, m_sector_estimate).
 // Run: node scripts/data/economy_sectors.mjs. Writes data/facts/economy_sectors.csv and data/checks/economy_sectors.csv.
-import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
+import { mkdirSync } from 'node:fs';
 import { readAma } from './lib/ama.mjs';
 import { donors as fillDonors, median } from './lib/fill.mjs';
 import { curl } from './lib/download.mjs';
+import { existsSync, readFileSync, save, writeFileSync } from './lib/tables.mjs';
 
 const UA = 'Mozilla/5.0 (compatible; open-data-research/1.0)';
 const today = new Date().toISOString().slice(0, 10);
@@ -500,3 +501,4 @@ const notCovered = (line) => { const [iso3, indicator, category] = line.split(',
 writeFileSync('data/facts/economy_sectors.csv', 'iso3,indicator,category,value,unit,year,source_id,locator,quality,method_id,note\n' + facts.filter(notCovered).join('\n') + '\n');
 writeFileSync('data/checks/economy_sectors.csv', 'iso3,indicator,category,check,second_source_id,second_value,difference_pct,result,checked_by,checked_on,note\n' + checks.filter(notCovered).join('\n') + '\n');
 console.log('OECD countries', nO, 'estimated countries', nE);
+await save();

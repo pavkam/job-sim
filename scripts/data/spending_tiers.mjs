@@ -4,10 +4,11 @@
 // restaurant data), and OECD annual national accounts Table 5 for how far US spending fell below its 2004-2007 trend by 2012.
 // Writes data/effects/spending_tiers.csv and data/sources/spending_tiers.csv. RESUME=1 uses the saved downloads.
 // Downloads are data: they are parsed, never executed.
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { mkdirSync } from 'node:fs';
 import { parseLine, quote } from './lib/csv.mjs';
 import { curl } from './lib/download.mjs';
 import { pdfText } from './lib/pdf.mjs';
+import { existsSync, readFileSync, save, writeFileSync } from './lib/tables.mjs';
 
 const RAW = 'data/raw/spending';
 const READ = '2026-12-29';
@@ -115,3 +116,4 @@ const sources = [
 writeFileSync('data/sources/spending_tiers.csv', ['source_id,title,publisher,url,accessed,licence', ...sources.map(r => r.map(quote).join(','))].join('\n') + '\n');
 console.log(effects.map(e => e[0] + ' ' + e[4] + ' (' + e[5] + '..' + e[6] + ')').join('\n'));
 console.log('US spending below trend by 2012: ' + Math.round(belowTrend * 1000) / 10 + '%; not trend: ' + r2(cyclical));
+await save();

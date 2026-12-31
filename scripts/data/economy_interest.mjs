@@ -3,8 +3,9 @@
 // That bill is what is left after the interest the state itself receives. Where a state owns much (Canada, Finland, Korea, Saudi Arabia, Norway) it says next to nothing about
 // what new debt costs. So the interest that the central government pays (World Bank GC.XPN.INTP.CN, national currency) over the same debt is read too, and the higher of the two counts.
 // Run: node scripts/data/economy_interest.mjs. Writes data/facts/economy_interest.csv and data/checks/economy_interest.csv.
-import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
+import { mkdirSync } from 'node:fs';
 import { curl } from './lib/download.mjs';
+import { readFileSync, save, writeFileSync } from './lib/tables.mjs';
 
 const UA = 'Mozilla/5.0 (compatible; open-data-research/1.0)';
 const today = new Date().toISOString().slice(0, 10);
@@ -94,3 +95,4 @@ for (const iso of [...new Set([...best.keys(), ...gross.keys()])].sort()) {
 writeFileSync('data/facts/economy_interest.csv', 'iso3,indicator,category,value,unit,year,source_id,locator,quality,method_id,note\n' + facts.join('\n') + '\n');
 writeFileSync('data/checks/economy_interest.csv', 'iso3,indicator,category,check,second_source_id,second_value,difference_pct,result,checked_by,checked_on,note\n' + checks.join('\n') + '\n');
 console.log('interest facts', facts.length);
+await save();

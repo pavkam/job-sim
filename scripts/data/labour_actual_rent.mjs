@@ -3,9 +3,10 @@
 // Eurostat's budget survey (COICOP 04.1) by fifth, the US Consumer Expenditure Survey (rented dwellings), Japan's family survey
 // (rents for dwelling and land) and Brazil's POF (rent paid in money). Checked against Eurostat's national accounts.
 // RESUME=1 uses the saved downloads. Downloads are parsed, never executed.
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
-import { readTable, toCsv } from './lib/csv.mjs';
+import { mkdirSync } from 'node:fs';
+import { toCsv } from './lib/csv.mjs';
 import { curl } from './lib/download.mjs';
+import { existsSync, readFileSync, readTable, save, writeFileSync } from './lib/tables.mjs';
 
 const RAW = 'data/raw/rents';
 const READ = '2026-12-30';
@@ -121,3 +122,4 @@ console.log(Object.keys(mean).length + ' countries, ' + facts.length + ' rows; o
 for (const c of ['USA', 'JPN', 'BRA', 'DEU', 'GBR']) {
   console.log(c, mean[c].year, mean[c].shares.map(pct).join(' '));
 }
+await save();

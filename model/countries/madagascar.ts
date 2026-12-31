@@ -36,7 +36,7 @@ export const madagascar = countryModel({
     deathsOfWorkingAge: estimatedBy(method.workingAgeDeathsFromAdultMortality),
     suicides: by.population.suicides.of(6.09, 2021),
     beliefs: by.population.beliefs.of(
-      { christian: 0.744, muslim: 0.014, unaffiliated: 0.219, other: 0.023 },
+      { other: 0.023, christian: 0.744, muslim: 0.014, unaffiliated: 0.219 },
       2021,
       {
         at: 'The World Factbook, edition of January 2026, africa/ma, People and Society: Religions',
@@ -44,7 +44,7 @@ export const madagascar = countryModel({
       },
     ),
     cameFrom: by.population.cameFrom.of(
-      { COM: 0.3417, FRA: 0.279, CHN: 0.0617, IND: 0.0492 },
+      { CHN: 0.0617, COM: 0.3417, FRA: 0.279, IND: 0.0492 },
       2024,
     ),
     netMigration: by.population.netMigration.of(-0.00008, 2024),
@@ -103,7 +103,7 @@ export const madagascar = countryModel({
     withoutCitizenshipByGroup: estimatedBy(method.migrantsByGroup),
     ageWithoutCitizenship: estimatedBy(method.noncitizenAge),
     workplaces: by.work.workplaces.iloWorkplaceSize.of(
-      { small: 0.8863, middle: 0.07827, large: 0.03543 },
+      { large: 0.03543, middle: 0.07827, small: 0.8863 },
       2022,
       {
         at: 'EMP_TEMP_SEX_ECO_EST_NB, BX:220, making, building, mines and power, and market services, 2022',
@@ -124,7 +124,7 @@ export const madagascar = countryModel({
       ),
       estimatedBy(method.occupationSplitOwn, method.detailPublishedNurses, method.detailSplitUs),
     ),
-    pay: estimatedBy(method.healthPayRelation, method.payByOccupationUsSpread),
+    pay: estimatedBy(method.payByOccupationUsSpread, method.healthPayRelation),
     byIsco: by.jobs.byIsco.of(
       {
         '1': 77_188,
@@ -222,7 +222,7 @@ export const madagascar = countryModel({
     trusted: estimatedBy(method.gapMedianPeers),
     assetsAbroad: by.state.assetsAbroad.of(0, 2025),
     stateOwesTo: by.state.stateOwesTo.imfMfs.of(
-      { abroad: 0.7889, central_bank: 0.09032, banks: 0.0875, funds: 0, others: 0.03329 },
+      { abroad: 0.7889, banks: 0.0875, central_bank: 0.09032, funds: 0, others: 0.03329 },
       2024,
       {
         note: {
@@ -236,13 +236,13 @@ export const madagascar = countryModel({
     ),
     invests: by.state.invests.wbInvestmentByOwner.of(0.06216, 2025),
     stateOwesIn: by.state.stateOwesIn.wbPublicDebtCurrency.of(
-      { own: 0.13163, other: 0.86837 },
+      { other: 0.86837, own: 0.13163 },
       2026,
       {
         at: 'Quarterly Public Sector Debt, DP.DOD.DECN.CR.CG.CD and DP.DOD.DECF.CR.CG.CD, 2026Q2',
         note: words(
           '',
-          { own: 'Debt', other: 'All foreign money together: the source does not split it. Debt' },
+          { other: 'All foreign money together: the source does not split it. Debt', own: 'Debt' },
           ' of the central government only.',
         ),
       },
@@ -252,26 +252,26 @@ export const madagascar = countryModel({
   taxation: normalTaxation.adjusted({
     brings: by.taxation.brings.oecdTaxes.of(
       {
-        income: 0.0101672,
-        social: 0,
-        profit: 0.0131405,
-        consumption: 0.0460967,
-        property: 0.000529674,
-        trade: 0.011794,
         other: 0.0029074,
+        consumption: 0.0460967,
+        income: 0.0101672,
+        profit: 0.0131405,
+        property: 0.000529674,
+        social: 0,
+        trade: 0.011794,
       },
       2025,
       {
         at: words(
           'OECD Global Revenue Statistics (DF_RSGLOBAL), sector S1311, 2024, 10.41% of GDP; this kind is ',
           {
-            income: '12.0%',
-            social: '0.0%',
-            profit: '15.5%',
-            consumption: '54.5%',
-            property: '0.6%',
-            trade: '13.9%',
             other: '3.4%',
+            consumption: '54.5%',
+            income: '12.0%',
+            profit: '15.5%',
+            property: '0.6%',
+            social: '0.0%',
+            trade: '13.9%',
           },
           ' of the taxes, applied to tax_revenue',
         ),
@@ -339,55 +339,55 @@ export const madagascar = countryModel({
     sentHome: by.abroad.sentHome.of(0.031643, 2025),
     sentAway: by.abroad.sentAway.of(0.00404042, 2025),
     exportsBilledIn: by.abroad.exportsBilledIn.of(
-      { USD: 0.7416, EUR: 0.2559, own: 0.001589, other: 0.0008943 },
+      { other: 0.0008943, EUR: 0.2559, own: 0.001589, USD: 0.7416 },
       2023,
     ),
     importsBilledIn: by.abroad.importsBilledIn.of(
-      { USD: 0.7839, EUR: 0.2062, own: 0.0003813, other: 0.00954 },
+      { other: 0.00954, EUR: 0.2062, own: 0.0003813, USD: 0.7839 },
       2023,
     ),
     soldAtWorldPrice: by.abroad.soldAtWorldPrice.of(
-      { fuel: 0.0164, metals: 0.2287, food: 0.1896 },
+      { food: 0.1896, fuel: 0.0164, metals: 0.2287 },
       2025,
     ),
     boughtAtWorldPrice: by.abroad.boughtAtWorldPrice.of(
-      { fuel: 0.1686, metals: 0.019, food: 0.1711 },
+      { food: 0.1711, fuel: 0.1686, metals: 0.019 },
       2025,
     ),
     countryOwnsAbroad: by.abroad.countryOwnsAbroad.imfIipKinds.of(
       {
         all: 0.2927,
-        direct: 0.06467,
-        shares: 0.0004471,
         bonds: 2.245e-8,
+        derivatives: 0,
+        direct: 0.06467,
         loans: 0.05855,
         reserves: 0.169,
-        derivatives: 0,
+        shares: 0.0004471,
       },
       2025,
     ),
     countryOwesAbroad: by.abroad.countryOwesAbroad.of(
-      { all: 0.6982, direct: 0.2961, shares: 0, bonds: 0.001096, loans: 0.4009, derivatives: 0 },
+      { all: 0.6982, bonds: 0.001096, derivatives: 0, direct: 0.2961, loans: 0.4009, shares: 0 },
       2025,
     ),
     earns: by.abroad.earns.of(
       {
         all: 0.002955,
-        direct: 0,
-        shares: 0.00002079,
         bonds: 0,
+        direct: 0,
         loans: 0.00001435,
         reserves: 0.00292,
+        shares: 0.00002079,
       },
       2025,
     ),
     pays: by.abroad.pays.of(
-      { all: 0.02467, direct: 0.02095, shares: 0.0011, bonds: 0.000002575, loans: 0.002621 },
+      { all: 0.02467, bonds: 0.000002575, direct: 0.02095, loans: 0.002621, shares: 0.0011 },
       2025,
     ),
     rateOfOtherBanks: estimatedBy(method.policyRateAbroad),
     stateDebtAbroadIn: by.abroad.stateDebtAbroadIn.of(
-      { USD: 0.5876, EUR: 0.1212, other: 0.2912 },
+      { other: 0.2912, EUR: 0.1212, USD: 0.5876 },
       2025,
       {
         note: words(
@@ -422,7 +422,11 @@ export const madagascar = countryModel({
   links: {
     sellsTo: table.links.sellsTo.MDG,
     ownsCompaniesIn: joined(
-      by.links.ownsCompaniesIn.imfDip.of(
+      by.links.ownsCompaniesIn.imfDip.of({ other: 28_760_000 }, 2025, {
+        at: 'IMF DIP, reported by partners, INWD_D_NETLA_FALL_ALL, counterpart MDG, sum of 66 small pairs',
+        note: 'All pairs come to 1.2 billion dollars, and the total of direct investment abroad in the record by kind to 1.3 billion dollars (2025), a difference of -0.1 billion dollars. Two things make that total larger: it leaves in the loans that companies abroad gave to their owners here, which this table takes off, and some countries value companies there at market prices and here by the books, as the USA does.',
+      }),
+      by.links.ownsCompaniesIn.imfDipMeasured.of(
         { BEL: 31_730_000, CHL: 32_210_000, MUS: 1_105_000_000, NLD: -95180000, ZAF: 31_430_000 },
         2025,
         {
@@ -435,13 +439,9 @@ export const madagascar = countryModel({
           }),
         },
       ),
-      by.links.ownsCompaniesIn.imfDip.of({ SAU: 20_310_000 }, 2023, {
+      by.links.ownsCompaniesIn.imfDipMeasured.of({ SAU: 20_310_000 }, 2023, {
         at: 'IMF DIP, SAU, reported, INWD_D_NETLA_FALL_ALL, counterpart MDG, 2023',
         note: 'MDG does not report, so this is what SAU reports.',
-      }),
-      by.links.ownsCompaniesIn.imfDipCompaniesOther.of({ other: 28_760_000 }, 2025, {
-        at: 'IMF DIP, reported by partners, INWD_D_NETLA_FALL_ALL, counterpart MDG, sum of 66 small pairs',
-        note: 'All pairs come to 1.2 billion dollars, and the total of direct investment abroad in the record by kind to 1.3 billion dollars (2025), a difference of -0.1 billion dollars. Two things make that total larger: it leaves in the loans that companies abroad gave to their owners here, which this table takes off, and some countries value companies there at market prices and here by the books, as the USA does.',
       }),
     ),
   },
@@ -536,7 +536,7 @@ export const madagascar = countryModel({
   farms: {
     capitalPerWorker: estimatedBy(method.farmCapital),
     workers: by.farms.workers.of(
-      { employees: 0.2256, employers: 0.05438, alone: 0.4204, helping: 0.2996 },
+      { alone: 0.4204, employees: 0.2256, employers: 0.05438, helping: 0.2996 },
       2022,
       { at: 'EMP_TEMP_SEX_STE_ECO_NB, BX:220, ECO_AGGREGATE_AGR, 2022' },
     ),
@@ -639,8 +639,8 @@ export const madagascar = countryModel({
     livesAs: by.households.livesAs.of(
       {
         alone: 0.2804,
-        couple: 0.2625,
         couple_children: 0.08073,
+        couple: 0.2625,
         parent_alone: 0.003268,
         wider: 0.3731,
       },
@@ -650,8 +650,8 @@ export const madagascar = countryModel({
           'GED_TWAP_HHT_NB, BX:220, ',
           {
             alone: 'HHT_AGGREGATE_O,',
-            couple: 'HHT_AGGREGATE_C,',
             couple_children: 'HHT_AGGREGATE_K,',
+            couple: 'HHT_AGGREGATE_C,',
             parent_alone: 'HHT_AGGREGATE_L,',
             wider: 'HHT_AGGREGATE_E,',
           },
@@ -661,22 +661,22 @@ export const madagascar = countryModel({
     ),
     atWorkByHousehold: by.households.atWorkByHousehold.of(
       {
-        women: { alone: 0.9588, couple: 0.7522, couple_children: 0.7063, wider: 0.7426 },
-        men: { alone: 0.9214, couple: 0.922, couple_children: 0.8009, wider: 0.876 },
+        men: { alone: 0.9214, couple_children: 0.8009, couple: 0.922, wider: 0.876 },
+        women: { alone: 0.9588, couple_children: 0.7063, couple: 0.7522, wider: 0.7426 },
       },
       2022,
       {
         at: words(
           'GED_PEPR_SEX_HHT_CHL_RT, BX:220, ',
           {
-            'women.alone': 'SEX_F, HHT_AGGREGATE_O,',
             'men.alone': 'SEX_M, HHT_AGGREGATE_O,',
-            'women.couple': 'SEX_F, HHT_AGGREGATE_C,',
-            'men.couple': 'SEX_M, HHT_AGGREGATE_C,',
-            'women.couple_children': 'SEX_F, HHT_AGGREGATE_K,',
             'men.couple_children': 'SEX_M, HHT_AGGREGATE_K,',
-            'women.wider': 'SEX_F, HHT_AGGREGATE_E,',
+            'men.couple': 'SEX_M, HHT_AGGREGATE_C,',
             'men.wider': 'SEX_M, HHT_AGGREGATE_E,',
+            'women.alone': 'SEX_F, HHT_AGGREGATE_O,',
+            'women.couple_children': 'SEX_F, HHT_AGGREGATE_K,',
+            'women.couple': 'SEX_F, HHT_AGGREGATE_C,',
+            'women.wider': 'SEX_F, HHT_AGGREGATE_E,',
           },
           ' 2022',
         ),

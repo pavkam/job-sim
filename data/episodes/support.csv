@@ -1,7 +1,0 @@
-iso3,indicator,category,value,unit,year,source_id,locator,quality,method_id,note
-GRC,assistance_replacement,,0,share,2008,oecd_taxben_nrr,"OECD TaxBEN DF_NRR, NHIDU, single, AW100, month 60, with social assistance and rent supplements, 2008",modelled,,No minimum income for a single adult of working age then
-GRC,assistance_coverage,,0,share,2008,ilo_sdg_131,no scheme in 2008,estimated,assistance_coverage,"No scheme, so nobody gets it"
-ESP,assistance_replacement,,0.23,share,2007,oecd_taxben_nrr,"OECD TaxBEN DF_NRR, NHIDU, single, AW100, month 60, with social assistance and rent supplements, 2007",modelled,,
-ESP,assistance_coverage,,0.2567,share,2007,ilo_sdg_131,today's estimate used for 2007 (ILO reach is not published that far back),estimated,assistance_coverage,"Coverage of today, rules of 2007"
-USA,assistance_replacement,,0.06,share,2007,oecd_taxben_nrr,"OECD TaxBEN DF_NRR, NHIDU, single, AW100, month 60, with social assistance and rent supplements, 2007",modelled,,
-USA,assistance_coverage,,0.5782,share,2007,ilo_sdg_131,today's estimate used for 2007 (ILO reach is not published that far back),estimated,assistance_coverage,"Coverage of today, rules of 2007"

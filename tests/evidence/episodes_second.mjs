@@ -1,7 +1,7 @@
 // Second sources for the real figures of the three crises (United States, Spain, Greece, 2007 to 2015).
 // One summary row per country and indicator: every year compared, the worst difference named.
 // Run: node tests/evidence/episodes_second.mjs data/raw/un_sna/f2.bin
-import { readCsv, writeCsv, getText } from './lib.mjs';
+import { readCsv, save, writeCsv, getText } from './lib.mjs';
 import { loadUn } from './un_sna_lib.mjs';
 
 const today = '2026-12-29';
@@ -437,3 +437,4 @@ for (const r of rows) {
     [r.iso3, r.indicator, r.second_source_id, r.result, r.difference_pct].join(' ') + '\n',
   );
 }
+await save();

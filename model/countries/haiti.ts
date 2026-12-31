@@ -35,7 +35,7 @@ export const haiti = countryModel({
     }),
     deathsOfWorkingAge: estimatedBy(method.workingAgeDeathsFromAdultMortality),
     suicides: by.population.suicides.of(7.81, 2021),
-    beliefs: by.population.beliefs.of({ christian: 0.84, unaffiliated: 0.1, other: 0.067 }, 2018, {
+    beliefs: by.population.beliefs.of({ other: 0.067, christian: 0.84, unaffiliated: 0.1 }, 2018, {
       at: 'The World Factbook, edition of January 2026, central-america-n-caribbean/ha, People and Society: Religions',
       note: 'The Factbook lists: Catholic 55%, Protestant 29%, Vodou 2.1%, other 4.6%, none 10% (2018 est.). We add up the groups it names into seven.',
     }),
@@ -120,7 +120,7 @@ export const haiti = countryModel({
         method.detailSplitUs,
       ),
     ),
-    pay: estimatedBy(method.healthPayRelation, method.payByOccupationUsSpread),
+    pay: estimatedBy(method.payByOccupationUsSpread, method.healthPayRelation),
     byIsco: by.jobs.byIsco.of(
       {
         '1': 20_847,
@@ -207,19 +207,19 @@ export const haiti = countryModel({
   taxation: normalTaxation.adjusted({
     brings: by.taxation.brings.imfWorld.of(
       {
-        income: 0,
-        social: 0,
-        profit: 0,
-        consumption: 0.0047325,
-        property: 0,
-        trade: 0.0077422,
         other: 0.00896395,
+        consumption: 0.0047325,
+        income: 0,
+        profit: 0,
+        property: 0,
+        social: 0,
+        trade: 0.0077422,
       },
       2025,
       {
         at: words(
           'IMF WoRLD, sector S1311MIXED, 2024: taxes G11 + social security contributions G121, 5.00% of GDP; this kind is ',
-          { consumption: '22.1%', trade: '36.1%', other: '41.8%', rest: '0.0%' },
+          { other: '41.8%', consumption: '22.1%', trade: '36.1%', rest: '0.0%' },
           ' of the taxes, applied to tax_revenue',
         ),
         note: {
@@ -286,24 +286,24 @@ export const haiti = countryModel({
     exportsBilledIn: estimatedBy(method.billedFill),
     importsBilledIn: estimatedBy(method.billedFill),
     soldAtWorldPrice: by.abroad.soldAtWorldPrice.of(
-      { fuel: 0.0043, metals: 0.0613, food: 0.1114 },
+      { food: 0.1114, fuel: 0.0043, metals: 0.0613 },
       2017,
       {
         at: words(
           'World Bank ',
-          { fuel: 'TX.VAL.FUEL.ZS.UN', metals: 'TX.VAL.MMTL.ZS.UN', food: 'TX.VAL.FOOD.ZS.UN' },
+          { food: 'TX.VAL.FOOD.ZS.UN', fuel: 'TX.VAL.FUEL.ZS.UN', metals: 'TX.VAL.MMTL.ZS.UN' },
           ' x TX.VAL.MRCH.CD.WT / BX.GSR.GNFS.CD, mean of 2015, 2016, 2017',
         ),
         note: 'Old: the country has not reported its trade since 2017.',
       },
     ),
     boughtAtWorldPrice: by.abroad.boughtAtWorldPrice.of(
-      { fuel: 0.1285, metals: 0.0051, food: 0.2942 },
+      { food: 0.2942, fuel: 0.1285, metals: 0.0051 },
       2017,
       {
         at: words(
           'World Bank ',
-          { fuel: 'TM.VAL.FUEL.ZS.UN', metals: 'TM.VAL.MMTL.ZS.UN', food: 'TM.VAL.FOOD.ZS.UN' },
+          { food: 'TM.VAL.FOOD.ZS.UN', fuel: 'TM.VAL.FUEL.ZS.UN', metals: 'TM.VAL.MMTL.ZS.UN' },
           ' x TM.VAL.MRCH.CD.WT / BM.GSR.GNFS.CD, mean of 2015, 2016, 2017',
         ),
         note: 'Old: the country has not reported its trade since 2017.',
@@ -346,17 +346,17 @@ export const haiti = countryModel({
       ),
     }),
     rateOfOtherBanks: estimatedBy(method.policyRateAbroad),
-    stateDebtAbroadIn: by.abroad.stateDebtAbroadIn.of({ USD: 0.8509, EUR: 0, other: 0.1491 }, 2025),
+    stateDebtAbroadIn: by.abroad.stateDebtAbroadIn.of({ other: 0.1491, EUR: 0, USD: 0.8509 }, 2025),
     countryOwesAbroadIn: estimatedBy(method.currencySharesFilled),
-    agreements: by.abroad.agreements.wtoRta.of({ rta_1097: 2021, rta_141: 2002 }, 2026, {
+    agreements: by.abroad.agreements.wtoRta.of({ rta_141: 2002, rta_1097: 2021 }, 2026, {
       at: words(
         'Export of all agreements, sheet 1, RTA ID ',
-        { rta_1097: '1097,', rta_141: '141,' },
+        { rta_141: '141,', rta_1097: '1097,' },
         ' columns Current signatories, Type and Entry into Force',
       ),
       note: {
-        rta_1097: 'United Kingdom - CARIFORUM States: free trade in goods.',
         rta_141: 'Caribbean Community and Common Market (CARICOM): a customs union.',
+        rta_1097: 'United Kingdom - CARIFORUM States: free trade in goods.',
       },
     }),
   },
@@ -364,12 +364,12 @@ export const haiti = countryModel({
   links: {
     sellsTo: table.links.sellsTo.HTI,
     ownsCompaniesIn: joined(
-      by.links.ownsCompaniesIn.imfDip.of({ DOM: 45_900_000 }, 2025, {
+      by.links.ownsCompaniesIn.imfDip.of({ other: 18_960_000 }, 2025, {
+        at: 'IMF DIP, reported by partners, INWD_D_NETLA_FALL_ALL, counterpart HTI, sum of 67 small pairs',
+      }),
+      by.links.ownsCompaniesIn.imfDipMeasured.of({ DOM: 45_900_000 }, 2025, {
         at: 'IMF DIP, DOM, reported, INWD_D_NETLA_FALL_ALL, counterpart HTI, 2025',
         note: 'HTI does not report, so this is what DOM reports.',
-      }),
-      by.links.ownsCompaniesIn.imfDipCompaniesOther.of({ other: 18_960_000 }, 2025, {
-        at: 'IMF DIP, reported by partners, INWD_D_NETLA_FALL_ALL, counterpart HTI, sum of 67 small pairs',
       }),
     ),
   },
@@ -470,7 +470,7 @@ export const haiti = countryModel({
   farms: {
     capitalPerWorker: estimatedBy(method.farmCapital),
     workers: by.farms.workers.of(
-      { employees: 0.05558, employers: 0.009993, alone: 0.7713, helping: 0.1631 },
+      { alone: 0.7713, employees: 0.05558, employers: 0.009993, helping: 0.1631 },
       2012,
       { at: 'EMP_TEMP_SEX_STE_ECO_NB, BB:7725, ECO_AGGREGATE_AGR, 2012' },
     ),
@@ -576,8 +576,8 @@ export const haiti = countryModel({
     livesAs: by.households.livesAs.of(
       {
         alone: 0.0251,
-        couple: 0.02728,
         couple_children: 0.3068,
+        couple: 0.02728,
         parent_alone: 0.05599,
         wider: 0.5848,
       },
@@ -587,8 +587,8 @@ export const haiti = countryModel({
           'GED_TWAP_HHT_NB, BB:14099, ',
           {
             alone: 'HHT_AGGREGATE_O,',
-            couple: 'HHT_AGGREGATE_C,',
             couple_children: 'HHT_AGGREGATE_K,',
+            couple: 'HHT_AGGREGATE_C,',
             parent_alone: 'HHT_AGGREGATE_L,',
             wider: 'HHT_AGGREGATE_E,',
           },
@@ -598,19 +598,19 @@ export const haiti = countryModel({
     ),
     atWorkByHousehold: by.households.atWorkByHousehold.of(
       {
-        women: {
-          alone: 0.7361,
-          couple: 0.6851,
-          couple_children: 0.5943,
-          parent_alone: 0.6464,
-          wider: 0.5261,
-        },
         men: {
           alone: 0.8644,
-          couple: 0.8825,
           couple_children: 0.8787,
+          couple: 0.8825,
           parent_alone: 0.9439,
           wider: 0.7377,
+        },
+        women: {
+          alone: 0.7361,
+          couple_children: 0.5943,
+          couple: 0.6851,
+          parent_alone: 0.6464,
+          wider: 0.5261,
         },
       },
       2012,
@@ -618,16 +618,16 @@ export const haiti = countryModel({
         at: words(
           'GED_PEPR_SEX_HHT_CHL_RT, BB:14099, ',
           {
-            'women.alone': 'SEX_F, HHT_AGGREGATE_O,',
             'men.alone': 'SEX_M, HHT_AGGREGATE_O,',
-            'women.couple': 'SEX_F, HHT_AGGREGATE_C,',
-            'men.couple': 'SEX_M, HHT_AGGREGATE_C,',
-            'women.couple_children': 'SEX_F, HHT_AGGREGATE_K,',
             'men.couple_children': 'SEX_M, HHT_AGGREGATE_K,',
-            'women.parent_alone': 'SEX_F, HHT_AGGREGATE_L,',
+            'men.couple': 'SEX_M, HHT_AGGREGATE_C,',
             'men.parent_alone': 'SEX_M, HHT_AGGREGATE_L,',
-            'women.wider': 'SEX_F, HHT_AGGREGATE_E,',
             'men.wider': 'SEX_M, HHT_AGGREGATE_E,',
+            'women.alone': 'SEX_F, HHT_AGGREGATE_O,',
+            'women.couple_children': 'SEX_F, HHT_AGGREGATE_K,',
+            'women.couple': 'SEX_F, HHT_AGGREGATE_C,',
+            'women.parent_alone': 'SEX_F, HHT_AGGREGATE_L,',
+            'women.wider': 'SEX_F, HHT_AGGREGATE_E,',
           },
           ' 2012',
         ),

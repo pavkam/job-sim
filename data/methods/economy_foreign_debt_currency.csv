@@ -1,4 +1,0 @@
-method_id,title,explanation,formula,inputs
-m_debt_currency,In which money a country owes abroad,"When a country owes dollars and its own money falls, the debt grows in its own money, though nobody borrowed more. A debt in its own money stays as it is, and the lender abroad bears the loss.
-
-The source gives the debt in each currency. We divide by the whole. Other is what is left after the dollar, the euro and the own money.",share = debt in the currency / all debt; other = 1 - dollar - euro - own money,foreign_debt_in_currency;state_foreign_debt_in_currency

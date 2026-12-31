@@ -36,7 +36,7 @@ export const bolivia = countryModel({
     deathsOfWorkingAge: estimatedBy(method.workingAgeDeathsFromAdultMortality),
     suicides: by.population.suicides.of(4.2, 2021),
     beliefs: by.population.beliefs.of(
-      { christian: 0.846, unaffiliated: 0.084, other: 0.07 },
+      { other: 0.07, christian: 0.846, unaffiliated: 0.084 },
       2023,
       {
         at: 'The World Factbook, edition of January 2026, south-america/bl, People and Society: Religions',
@@ -104,7 +104,7 @@ export const bolivia = countryModel({
     ageWithoutCitizenship: estimatedBy(method.noncitizenAge),
     lowestPay: estimatedBy(method.minimumToMiddle),
     workplaces: by.work.workplaces.iloWorkplaceSize.of(
-      { small: 0.884, middle: 0.0768, large: 0.03916 },
+      { large: 0.03916, middle: 0.0768, small: 0.884 },
       2025,
       {
         at: 'EMP_TEMP_SEX_ECO_EST_NB, BA:74, making, building, mines and power, and market services, 2025',
@@ -125,7 +125,7 @@ export const bolivia = countryModel({
       ),
       estimatedBy(method.occupationSplitOwn, method.detailPublishedNurses, method.detailSplitUs),
     ),
-    pay: estimatedBy(method.healthPayRelation, method.payByOccupationUsSpread),
+    pay: estimatedBy(method.payByOccupationUsSpread, method.healthPayRelation),
     byIsco: by.jobs.byIsco.of(
       {
         '1': 75_999,
@@ -204,7 +204,7 @@ export const bolivia = countryModel({
       note: 'End of 2025. loans and deposits 0.0, bonds 0.0 billion dollars. Not reported: shares, so the whole may be larger. A fund that the country counts outside the state is not in it, nor are the reserves of the central bank.',
     }),
     stateOwesTo: by.state.stateOwesTo.imfMfs.of(
-      { abroad: 0.2606, central_bank: 0.4315, banks: 0.01224, funds: 0, others: 0.2957 },
+      { abroad: 0.2606, banks: 0.01224, central_bank: 0.4315, funds: 0, others: 0.2957 },
       2025,
       {
         at: 'IMF MFS_CBS, MFS_ODC, MFS_OFC, BOL, 2025, claims on central (S1311MIXED) and on state and local government (S13M1), over WEO GGXWDG_NGDP x NGDP. Abroad: World Bank external debt statistics DT.DOD.DECT.CD.GG.AR.US over WEO debt, end of 2025',
@@ -224,26 +224,26 @@ export const bolivia = countryModel({
   taxation: normalTaxation.adjusted({
     brings: by.taxation.brings.oecdTaxes.of(
       {
-        income: 0.00207328,
-        social: 0.0399618,
-        profit: 0.016945,
-        consumption: 0.0728004,
-        property: 0.000802489,
-        trade: 0.00879995,
         other: 0.0210605,
+        consumption: 0.0728004,
+        income: 0.00207328,
+        profit: 0.016945,
+        property: 0.000802489,
+        social: 0.0399618,
+        trade: 0.00879995,
       },
       2025,
       {
         at: words(
           'OECD Global Revenue Statistics (DF_RSGLOBAL), sector S13, 2024, 23.60% of GDP; this kind is ',
           {
-            income: '1.3%',
-            social: '24.6%',
-            profit: '10.4%',
-            consumption: '44.8%',
-            property: '0.5%',
-            trade: '5.4%',
             other: '13.0%',
+            consumption: '44.8%',
+            income: '1.3%',
+            profit: '10.4%',
+            property: '0.5%',
+            social: '24.6%',
+            trade: '5.4%',
           },
           ' of the taxes, applied to tax_revenue',
         ),
@@ -319,54 +319,54 @@ export const bolivia = countryModel({
     exportsBilledIn: estimatedBy(method.billedFill),
     importsBilledIn: estimatedBy(method.billedFill),
     soldAtWorldPrice: by.abroad.soldAtWorldPrice.of(
-      { fuel: 0.1391, metals: 0.3303, food: 0.1839 },
+      { food: 0.1839, fuel: 0.1391, metals: 0.3303 },
       2025,
     ),
     boughtAtWorldPrice: by.abroad.boughtAtWorldPrice.of(
-      { fuel: 0.2455, metals: 0.0082, food: 0.0642 },
+      { food: 0.0642, fuel: 0.2455, metals: 0.0082 },
       2025,
     ),
     countryOwnsAbroad: by.abroad.countryOwnsAbroad.imfIipKinds.of(
       {
         all: 0.262,
-        direct: 0.009891,
-        shares: 0.003128,
         bonds: 0.036,
+        derivatives: 0.00000838,
+        direct: 0.009891,
         loans: 0.1561,
         reserves: 0.05692,
-        derivatives: 0.00000838,
+        shares: 0.003128,
       },
       2025,
     ),
     countryOwesAbroad: by.abroad.countryOwesAbroad.of(
       {
         all: 0.4065,
-        direct: 0.1412,
-        shares: 0.003767,
         bonds: 0.02836,
-        loans: 0.2293,
         derivatives: 0.003873,
+        direct: 0.1412,
+        loans: 0.2293,
+        shares: 0.003767,
       },
       2025,
     ),
     earns: by.abroad.earns.of(
       {
         all: 0.003016,
-        direct: 0.002593,
-        shares: 0,
         bonds: 0.00004896,
+        direct: 0.002593,
         loans: 0.0002241,
         reserves: 0.0001496,
+        shares: 0,
       },
       2025,
     ),
     pays: by.abroad.pays.of(
-      { all: 0.02953, direct: 0.01948, shares: 0.000007817, bonds: 0.001667, loans: 0.008383 },
+      { all: 0.02953, bonds: 0.001667, direct: 0.01948, loans: 0.008383, shares: 0.000007817 },
       2025,
     ),
     rateOfOtherBanks: estimatedBy(method.policyRateAbroad),
     stateDebtAbroadIn: by.abroad.stateDebtAbroadIn.of(
-      { USD: 0.9195, EUR: 0.0623, other: 0.01815 },
+      { other: 0.01815, EUR: 0.0623, USD: 0.9195 },
       2025,
     ),
     countryOwnsAbroadIn: estimatedBy(method.currencySharesFilled),
@@ -394,33 +394,33 @@ export const bolivia = countryModel({
   links: {
     sellsTo: table.links.sellsTo.BOL,
     holdsBondsOf: joined(
-      by.links.holdsBondsOf.imfHoldings.of({ USA: 1_339_000_000 }, 2025, {
-        at: 'IMF PIP (formerly CPIS), BOL on USA, debt securities, all issuers, end of 2025',
-      }),
-      by.links.holdsBondsOf.imfHoldingsPairsFloor.of({ other: 56_400_000 }, 2025, {
+      by.links.holdsBondsOf.imfHoldings.of({ other: 56_400_000 }, 2025, {
         at: 'Sum of 4 smaller pairs of the same source',
         note: 'All partners each below 0.1% of the GDP of BOL, 4 of them, added up.',
       }),
+      by.links.holdsBondsOf.imfHoldingsMeasured.of({ USA: 1_339_000_000 }, 2025, {
+        at: 'IMF PIP (formerly CPIS), BOL on USA, debt securities, all issuers, end of 2025',
+      }),
     ),
     holdsSharesOf: joined(
+      by.links.holdsSharesOf.imfHoldings.of({ other: 19_300_000 }, 2025, {
+        at: 'Sum of 4 smaller pairs of the same source',
+        note: 'All partners each below 0.1% of the GDP of BOL, 4 of them, added up.',
+      }),
       by.links.holdsSharesOf.imfHoldingsMeasured.of({ NLD: 71_930_000, USA: 111_900_000 }, 2025, {
         note: words('Shares of companies and funds of ', {
           NLD: 'NLD held by residents of BOL as portfolio (stakes under 10%), end of 2025. Many of the companies and funds of NLD only pass the money on to other countries.',
           USA: 'USA held by residents of BOL as portfolio (stakes under 10%), end of 2025.',
         }),
       }),
-      by.links.holdsSharesOf.imfHoldings.of({ other: 19_300_000 }, 2025, {
-        at: 'Sum of 4 smaller pairs of the same source',
-        note: 'All partners each below 0.1% of the GDP of BOL, 4 of them, added up.',
-      }),
     ),
     ownsCompaniesIn: joined(
-      by.links.ownsCompaniesIn.imfDip.of({ BRA: 240_300_000, PRY: 141_000_000 }, 2025, {
+      by.links.ownsCompaniesIn.imfDip.of({ other: 264_100_000 }, 2025, {
+        note: 'All pairs come to 0.6 billion dollars, and the total of direct investment abroad in the record by kind to 0.6 billion dollars (2025), a difference of 0 billion dollars. Two things make that total larger: it leaves in the loans that companies abroad gave to their owners here, which this table takes off, and some countries value companies there at market prices and here by the books, as the USA does.',
+      }),
+      by.links.ownsCompaniesIn.imfDipMeasured.of({ BRA: 240_300_000, PRY: 141_000_000 }, 2025, {
         at: 'IMF DIP, BOL, reported, OTWD_D_NETAL_FALL_ALL, counterpart {cell}, 2025',
         note: '',
-      }),
-      by.links.ownsCompaniesIn.imfDipCompaniesOther.of({ other: 264_100_000 }, 2025, {
-        note: 'All pairs come to 0.6 billion dollars, and the total of direct investment abroad in the record by kind to 0.6 billion dollars (2025), a difference of 0 billion dollars. Two things make that total larger: it leaves in the loans that companies abroad gave to their owners here, which this table takes off, and some countries value companies there at market prices and here by the books, as the USA does.',
       }),
     ),
   },
@@ -536,7 +536,7 @@ export const bolivia = countryModel({
     workForThemselves: table.industries.workForThemselves.BOL,
     workers: estimatedBy(method.sectorSplitOwn),
     soldToHouseholds: estimatedBy(method.fillMedian),
-    soldAbroad: estimatedBy(method.miningExportShare, method.fillMedian),
+    soldAbroad: estimatedBy(method.fillMedian, method.miningExportShare),
     groups: estimatedBy(method.groupBySector),
     buildsFor: estimatedBy(method.constructionShareFill),
     capital: estimatedBy(method.capitalFill),
@@ -569,7 +569,7 @@ export const bolivia = countryModel({
   farms: {
     capitalPerWorker: estimatedBy(method.farmCapital),
     workers: by.farms.workers.of(
-      { employees: 0.05301, employers: 0.0122, alone: 0.5742, helping: 0.3606 },
+      { alone: 0.5742, employees: 0.05301, employers: 0.0122, helping: 0.3606 },
       2025,
       { at: 'EMP_TEMP_SEX_STE_ECO_NB, BA:74, ECO_AGGREGATE_AGR, 2025' },
     ),
@@ -641,8 +641,8 @@ export const bolivia = countryModel({
     livesAs: by.households.livesAs.of(
       {
         alone: 0.07567,
-        couple: 0.07475,
         couple_children: 0.5823,
+        couple: 0.07475,
         parent_alone: 0.09228,
         wider: 0.175,
       },
@@ -652,8 +652,8 @@ export const bolivia = countryModel({
           'GED_TWAP_HHT_NB, BB:73, ',
           {
             alone: 'HHT_AGGREGATE_O,',
-            couple: 'HHT_AGGREGATE_C,',
             couple_children: 'HHT_AGGREGATE_K,',
+            couple: 'HHT_AGGREGATE_C,',
             parent_alone: 'HHT_AGGREGATE_L,',
             wider: 'HHT_AGGREGATE_E,',
           },
@@ -663,19 +663,19 @@ export const bolivia = countryModel({
     ),
     atWorkByHousehold: by.households.atWorkByHousehold.of(
       {
-        women: {
-          alone: 0.9142,
-          couple: 0.6863,
-          couple_children: 0.6328,
-          parent_alone: 0.8661,
-          wider: 0.739,
-        },
         men: {
           alone: 0.9658,
-          couple: 0.9727,
           couple_children: 0.9831,
+          couple: 0.9727,
           parent_alone: 0.9947,
           wider: 0.9204,
+        },
+        women: {
+          alone: 0.9142,
+          couple_children: 0.6328,
+          couple: 0.6863,
+          parent_alone: 0.8661,
+          wider: 0.739,
         },
       },
       2024,
@@ -683,16 +683,16 @@ export const bolivia = countryModel({
         at: words(
           'GED_PEPR_SEX_HHT_CHL_RT, BB:73, ',
           {
-            'women.alone': 'SEX_F, HHT_AGGREGATE_O,',
             'men.alone': 'SEX_M, HHT_AGGREGATE_O,',
-            'women.couple': 'SEX_F, HHT_AGGREGATE_C,',
-            'men.couple': 'SEX_M, HHT_AGGREGATE_C,',
-            'women.couple_children': 'SEX_F, HHT_AGGREGATE_K,',
             'men.couple_children': 'SEX_M, HHT_AGGREGATE_K,',
-            'women.parent_alone': 'SEX_F, HHT_AGGREGATE_L,',
+            'men.couple': 'SEX_M, HHT_AGGREGATE_C,',
             'men.parent_alone': 'SEX_M, HHT_AGGREGATE_L,',
-            'women.wider': 'SEX_F, HHT_AGGREGATE_E,',
             'men.wider': 'SEX_M, HHT_AGGREGATE_E,',
+            'women.alone': 'SEX_F, HHT_AGGREGATE_O,',
+            'women.couple_children': 'SEX_F, HHT_AGGREGATE_K,',
+            'women.couple': 'SEX_F, HHT_AGGREGATE_C,',
+            'women.parent_alone': 'SEX_F, HHT_AGGREGATE_L,',
+            'women.wider': 'SEX_F, HHT_AGGREGATE_E,',
           },
           ' 2024',
         ),

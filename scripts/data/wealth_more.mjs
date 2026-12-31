@@ -1,8 +1,8 @@
 // What households own, by kind, in countries that Eurostat and the Federal Reserve don't cover. Their money, bonds, shares and pensions
 // come from the OECD. So do their homes where a country counts them. Where it doesn't, as in Brazil and Turkey, homes are a guess.
 // See docs/research/wealth_more.md. Run: node scripts/data/wealth_more.mjs. Writes data/{facts,checks,sources,methods}/wealth_more.csv.
-import { mkdirSync, readFileSync } from 'node:fs';
-import { readTable, writeTable } from './lib/csv.mjs';
+import { mkdirSync } from 'node:fs';
+import { readFileSync, readTable, save, writeTable } from './lib/tables.mjs';
 import { curl } from './lib/download.mjs';
 import { donors, median } from './lib/fill.mjs';
 
@@ -139,3 +139,4 @@ if (process.env.SHOW) {
     console.log(c, JSON.stringify(sheets.get(c)), JSON.stringify(homes.get(c + '|' + sheets.get(c)?.year)), JSON.stringify(covered.get(c)), JSON.stringify(mixes.get(c)));
   }
 }
+await save();

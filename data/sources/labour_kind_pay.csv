@@ -1,5 +1,0 @@
-source_id,title,publisher,url,accessed,licence
-undata_pay,"National Accounts Official Country Data, Table 2.6: output, value added and pay by industries at current prices","United Nations Statistics Division, as reported by each country",https://data.un.org/Data.aspx?d=SNA&f=group_code%3a206,2026-12-30,UNdata terms of use: may be copied and distributed with UNdata named as the source
-eurostat_nama_pay,National accounts by 64 industries: pay of employees and value added,Eurostat,https://ec.europa.eu/eurostat/databrowser/view/nama_10_a64/default/table,2026-12-30,CC BY 4.0
-ours_kind_sum,Our own sum of all countries: pay and people by kind of business,If AI Works research team,docs/research/pay_by_kind.md,2026-12-30,Own work
-ilostat_status_kind,Employment by status in employment and economic activity,"International Labour Organization, ILOSTAT",https://ilostat.ilo.org/data/,2026-12-30,CC BY 4.0

@@ -4,9 +4,10 @@
 // country's own businesses sell, at home and abroad. Newest year since 2015 with all products present.
 // Countries without a table get the median of similar ones (estimated, m_fill_median): input-output tables are published by few countries.
 // Run: node scripts/data/economy_sector_households.mjs. Writes data/facts/economy_sector_households.csv and data/checks/economy_sector_households.csv.
-import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
+import { mkdirSync } from 'node:fs';
 import { donors, median } from './lib/fill.mjs';
 import { curl } from './lib/download.mjs';
+import { existsSync, readFileSync, save, writeFileSync } from './lib/tables.mjs';
 
 const UA = 'Mozilla/5.0 (compatible; open-data-research/1.0)';
 const today = new Date().toISOString().slice(0, 10);
@@ -153,3 +154,4 @@ for (const iso of [...meta.keys()].filter((i) => keep.has(i)).sort()) {
 writeFileSync('data/facts/economy_sector_households.csv', 'iso3,indicator,category,value,unit,year,source_id,locator,quality,method_id,note\n' + facts.join('\n') + '\n');
 writeFileSync('data/checks/economy_sector_households.csv', 'iso3,indicator,category,check,second_source_id,second_value,difference_pct,result,checked_by,checked_on,note\n' + checks.join('\n') + '\n');
 console.log('countries with a table', nOwn, 'estimated countries', nEst);
+await save();

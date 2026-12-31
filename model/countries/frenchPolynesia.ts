@@ -30,7 +30,7 @@ export const frenchPolynesia = countryModel({
     }),
     deathsOfWorkingAge: estimatedBy(method.workingAgeDeathsFromAdultMortality),
     suicides: estimatedBy(method.gapMedianPeers),
-    beliefs: by.population.beliefs.of({ christian: 0.84, unaffiliated: 0.06, other: 0.1 }, 2026, {
+    beliefs: by.population.beliefs.of({ other: 0.1, christian: 0.84, unaffiliated: 0.06 }, 2026, {
       at: 'The World Factbook, edition of January 2026, australia-oceania/fp, People and Society: Religions',
       note: 'The Factbook lists: Protestant 54%, Roman Catholic 30%, other 10%, no religion 6%. We add up the groups it names into seven. The Factbook gives no year for these shares; 2026 is the year of its last edition.',
     }),
@@ -101,7 +101,7 @@ export const frenchPolynesia = countryModel({
 
   jobs: {
     workers: estimatedBy(method.occupationSplitCluster, method.detailSplitUs),
-    pay: estimatedBy(method.healthPayRelation, method.payByOccupationUsSpread),
+    pay: estimatedBy(method.payByOccupationUsSpread, method.healthPayRelation),
     byIsco: by.jobs.byIsco.of(
       {
         '1': 7068,
@@ -202,24 +202,24 @@ export const frenchPolynesia = countryModel({
     exportsBilledIn: estimatedBy(method.billedFill),
     importsBilledIn: estimatedBy(method.billedFill),
     soldAtWorldPrice: by.abroad.soldAtWorldPrice.of(
-      { fuel: 0, metals: 0.0006, food: 0.0253 },
+      { food: 0.0253, fuel: 0, metals: 0.0006 },
       2016,
       {
         at: words(
           'World Bank ',
-          { fuel: 'TX.VAL.FUEL.ZS.UN', metals: 'TX.VAL.MMTL.ZS.UN', food: 'TX.VAL.FOOD.ZS.UN' },
+          { food: 'TX.VAL.FOOD.ZS.UN', fuel: 'TX.VAL.FUEL.ZS.UN', metals: 'TX.VAL.MMTL.ZS.UN' },
           ' x TX.VAL.MRCH.CD.WT / BX.GSR.GNFS.CD, mean of 2014, 2015, 2016',
         ),
         note: 'Old: the country has not reported its trade since 2016.',
       },
     ),
     boughtAtWorldPrice: by.abroad.boughtAtWorldPrice.of(
-      { fuel: 0.0972, metals: 0.0056, food: 0.2005 },
+      { food: 0.2005, fuel: 0.0972, metals: 0.0056 },
       2016,
       {
         at: words(
           'World Bank ',
-          { fuel: 'TM.VAL.FUEL.ZS.UN', metals: 'TM.VAL.MMTL.ZS.UN', food: 'TM.VAL.FOOD.ZS.UN' },
+          { food: 'TM.VAL.FOOD.ZS.UN', fuel: 'TM.VAL.FUEL.ZS.UN', metals: 'TM.VAL.MMTL.ZS.UN' },
           ' x TM.VAL.MRCH.CD.WT / BM.GSR.GNFS.CD, mean of 2014, 2015, 2016',
         ),
         note: 'Old: the country has not reported its trade since 2016.',
@@ -235,18 +235,21 @@ export const frenchPolynesia = countryModel({
   links: {
     sellsTo: by.links.sellsTo.of(
       {
-        JPN: 0.0027835,
-        USA: 0.0021574,
-        FRA: 0.0014369,
-        CHN: 0.00012697,
-        NCL: 0.000040724,
-        VNM: 0.000027626,
         CHE: 3.8322e-8,
+        CHN: 0.00012697,
+        FRA: 0.0014369,
+        JPN: 0.0027835,
+        NCL: 0.000040724,
+        USA: 0.0021574,
+        VNM: 0.000027626,
       },
       2025,
     ),
     ownsCompaniesIn: joined(
-      by.links.ownsCompaniesIn.imfDip.of(
+      by.links.ownsCompaniesIn.imfDip.of({ other: 1_364_000 }, 2025, {
+        at: 'IMF DIP, reported by partners, INWD_D_NETLA_FALL_ALL, counterpart PYF, sum of 63 small pairs',
+      }),
+      by.links.ownsCompaniesIn.imfDipMeasured.of(
         { BEL: 11_750_000, ESP: -8225000, HRV: 8_350_000, THA: 87_940_000 },
         2025,
         {
@@ -258,9 +261,6 @@ export const frenchPolynesia = countryModel({
           }),
         },
       ),
-      by.links.ownsCompaniesIn.imfDipCompaniesOther.of({ other: 1_364_000 }, 2025, {
-        at: 'IMF DIP, reported by partners, INWD_D_NETLA_FALL_ALL, counterpart PYF, sum of 63 small pairs',
-      }),
     ),
   },
 

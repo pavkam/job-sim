@@ -8,12 +8,12 @@ export const numbers: readonly Then[] = [
   ...past(
     'measured',
     from.eurostatContractLength,
-    'lfsa_etgadc, EL, {year}, 15 to 64 years, both sexes; 100% of them said how long',
+    'lfsa_etgadc, DE, {year}, 15 to 64 years, both sexes; 98% of them said how long',
     {
       note: 'Months that a job with an end date lasts, from its first day to its last',
       method: method.contractLength,
     },
-  ).of({ GRC: { 2008: 6.41 } }),
+  ).of({ DEU: { 2008: 11.1 } }),
   ...past(
     'measured',
     from.eurostatContractLength,
@@ -26,12 +26,12 @@ export const numbers: readonly Then[] = [
   ...past(
     'measured',
     from.eurostatContractLength,
-    'lfsa_etgadc, DE, {year}, 15 to 64 years, both sexes; 98% of them said how long',
+    'lfsa_etgadc, EL, {year}, 15 to 64 years, both sexes; 100% of them said how long',
     {
       note: 'Months that a job with an end date lasts, from its first day to its last',
       method: method.contractLength,
     },
-  ).of({ DEU: { 2008: 11.1 } }),
+  ).of({ GRC: { 2008: 6.41 } }),
 ];
 export const checks: readonly Check[] = [
   check(
@@ -42,5 +42,5 @@ export const checks: readonly Check[] = [
     'From 1 to 48 months; no second source for this year',
   )
     .own()
-    .of({ 'GRC DEU': '2008', ESP: '2007' }),
+    .of({ 'DEU GRC': '2008', ESP: '2007' }),
 ];

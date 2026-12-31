@@ -8,12 +8,12 @@ export const fundGivesOut: readonly Check[] = [
     '2026-12-30',
     'Read once, by one person.',
   ).of({
-    'NOR SGP TLS': 'return',
-    KWT: 'loan',
     ARE: 'need',
-    'QAT NGA': 'emergency',
-    'AZE KAZ BWA OMN': 'budget',
-    'RUS TTO DZA': 'shortfall',
+    'AZE BWA KAZ OMN': 'budget',
+    'DZA RUS TTO': 'shortfall',
     GUY: 'ceiling',
+    KWT: 'loan',
+    'NGA QAT': 'emergency',
+    'NOR SGP TLS': 'return',
   }),
 ];

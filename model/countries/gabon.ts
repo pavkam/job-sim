@@ -35,7 +35,7 @@ export const gabon = countryModel({
     deathsOfWorkingAge: estimatedBy(method.workingAgeDeathsFromAdultMortality),
     suicides: by.population.suicides.of(7.3, 2021),
     beliefs: by.population.beliefs.of(
-      { christian: 0.802, muslim: 0.108, unaffiliated: 0.07, other: 0.02 },
+      { other: 0.02, christian: 0.802, muslim: 0.108, unaffiliated: 0.07 },
       2021,
       {
         at: 'The World Factbook, edition of January 2026, africa/gb, People and Society: Religions',
@@ -124,7 +124,7 @@ export const gabon = countryModel({
       by.jobs.workers.of({ doctors: 0.001831 }, 2022),
       estimatedBy(method.occupationSplitOwn, method.detailPublishedNurses, method.detailSplitUs),
     ),
-    pay: estimatedBy(method.healthPayRelation, method.payByOccupationUsSpread),
+    pay: estimatedBy(method.payByOccupationUsSpread, method.healthPayRelation),
     byIsco: by.jobs.byIsco.of(
       {
         '1': 19_644,
@@ -225,26 +225,26 @@ export const gabon = countryModel({
   taxation: normalTaxation.adjusted({
     brings: by.taxation.brings.oecdTaxes.of(
       {
-        income: 0.010645,
-        social: 0,
-        profit: 0.0440428,
-        consumption: 0.0443062,
-        property: 0.00267691,
-        trade: 0.0171201,
         other: 0.00717038,
+        consumption: 0.0443062,
+        income: 0.010645,
+        profit: 0.0440428,
+        property: 0.00267691,
+        social: 0,
+        trade: 0.0171201,
       },
       2025,
       {
         at: words(
           'OECD Global Revenue Statistics (DF_RSGLOBAL), sector S1311, 2024, 13.59% of GDP; this kind is ',
           {
-            income: '8.5%',
-            social: '0.0%',
-            profit: '35.0%',
-            consumption: '35.2%',
-            property: '2.1%',
-            trade: '13.6%',
             other: '5.7%',
+            consumption: '35.2%',
+            income: '8.5%',
+            profit: '35.0%',
+            property: '2.1%',
+            social: '0.0%',
+            trade: '13.6%',
           },
           ' of the taxes, applied to tax_revenue',
         ),
@@ -300,24 +300,24 @@ export const gabon = countryModel({
     exportsBilledIn: estimatedBy(method.billedFill),
     importsBilledIn: estimatedBy(method.billedFill),
     soldAtWorldPrice: by.abroad.soldAtWorldPrice.of(
-      { fuel: 0.5503, metals: 0.0135, food: 0.0006 },
+      { food: 0.0006, fuel: 0.5503, metals: 0.0135 },
       2015,
       {
         at: words(
           'World Bank ',
-          { fuel: 'TX.VAL.FUEL.ZS.UN', metals: 'TX.VAL.MMTL.ZS.UN', food: 'TX.VAL.FOOD.ZS.UN' },
+          { food: 'TX.VAL.FOOD.ZS.UN', fuel: 'TX.VAL.FUEL.ZS.UN', metals: 'TX.VAL.MMTL.ZS.UN' },
           ' x TX.VAL.MRCH.CD.WT / BX.GSR.GNFS.CD, mean of 2013, 2014, 2015',
         ),
         note: 'Old: the country has not reported its trade since 2015.',
       },
     ),
     boughtAtWorldPrice: by.abroad.boughtAtWorldPrice.of(
-      { fuel: 0.0828, metals: 0.0037, food: 0.0818 },
+      { food: 0.0818, fuel: 0.0828, metals: 0.0037 },
       2015,
       {
         at: words(
           'World Bank ',
-          { fuel: 'TM.VAL.FUEL.ZS.UN', metals: 'TM.VAL.MMTL.ZS.UN', food: 'TM.VAL.FOOD.ZS.UN' },
+          { food: 'TM.VAL.FOOD.ZS.UN', fuel: 'TM.VAL.FUEL.ZS.UN', metals: 'TM.VAL.MMTL.ZS.UN' },
           ' x TM.VAL.MRCH.CD.WT / BM.GSR.GNFS.CD, mean of 2013, 2014, 2015',
         ),
         note: 'Old: the country has not reported its trade since 2015.',
@@ -326,18 +326,18 @@ export const gabon = countryModel({
     countryOwnsAbroad: by.abroad.countryOwnsAbroad.wbReserves.of({ reserves: 0.02809 }, 2024),
     rateOfOtherBanks: estimatedBy(method.policyRateAbroad),
     stateDebtAbroadIn: by.abroad.stateDebtAbroadIn.of(
-      { USD: 0.603, EUR: 0.1152, other: 0.2818 },
+      { other: 0.2818, EUR: 0.1152, USD: 0.603 },
       2025,
     ),
-    agreements: by.abroad.agreements.wtoRta.of({ rta_1086: 2019, rta_95: 1999 }, 2026, {
+    agreements: by.abroad.agreements.wtoRta.of({ rta_95: 1999, rta_1086: 2019 }, 2026, {
       at: words(
         'Export of all agreements, sheet 1, RTA ID ',
-        { rta_1086: '1086,', rta_95: '95,' },
+        { rta_95: '95,', rta_1086: '1086,' },
         ' columns Current signatories, Type and Entry into Force',
       ),
       note: {
-        rta_1086: 'African Continental Free Trade Area (AfCFTA): free trade in goods.',
         rta_95: 'Economic and Monetary Community of Central Africa (CEMAC): a customs union.',
+        rta_1086: 'African Continental Free Trade Area (AfCFTA): free trade in goods.',
       },
     }),
   },
@@ -345,13 +345,13 @@ export const gabon = countryModel({
   links: {
     sellsTo: table.links.sellsTo.GAB,
     ownsCompaniesIn: joined(
-      by.links.ownsCompaniesIn.imfDip.of(
+      by.links.ownsCompaniesIn.imfDip.of({ other: 37_700_000 }, 2025, {
+        at: 'IMF DIP, reported by partners, INWD_D_NETLA_FALL_ALL, counterpart GAB, sum of 72 small pairs',
+      }),
+      by.links.ownsCompaniesIn.imfDipMeasured.of(
         { CIV: 77_830_000, FRA: 588_400_000, MAR: 70_050_000, ZAF: 75_450_000 },
         2025,
       ),
-      by.links.ownsCompaniesIn.imfDipCompaniesOther.of({ other: 37_700_000 }, 2025, {
-        at: 'IMF DIP, reported by partners, INWD_D_NETLA_FALL_ALL, counterpart GAB, sum of 72 small pairs',
-      }),
     ),
   },
 
@@ -410,7 +410,7 @@ export const gabon = countryModel({
     ),
     workers: estimatedBy(method.sectorSplitOwn),
     soldToHouseholds: estimatedBy(method.fillMedian),
-    soldAbroad: estimatedBy(method.miningExportShare, method.fillMedian),
+    soldAbroad: estimatedBy(method.fillMedian, method.miningExportShare),
     groups: estimatedBy(method.groupBySectorCluster),
     buildsFor: estimatedBy(method.constructionShareFill),
     capital: estimatedBy(method.capitalFill),
@@ -440,7 +440,7 @@ export const gabon = countryModel({
 
   farms: {
     capitalPerWorker: estimatedBy(method.farmCapital),
-    workers: by.farms.workers.of({ employees: 0.1921, alone: 0.7937, helping: 0.0142 }, 2024, {
+    workers: by.farms.workers.of({ alone: 0.7937, employees: 0.1921, helping: 0.0142 }, 2024, {
       at: 'EMP_TEMP_SEX_STE_ECO_NB, BA:583, ECO_AGGREGATE_AGR, 2024',
       note: 'Employers are not told apart and stand among those on their own. 1% had no clear status and are spread like the rest',
     }),
@@ -544,8 +544,8 @@ export const gabon = countryModel({
     livesAs: by.households.livesAs.of(
       {
         alone: 0.07876,
-        couple: 0.05527,
         couple_children: 0.3241,
+        couple: 0.05527,
         parent_alone: 0.0711,
         wider: 0.4708,
       },
@@ -555,8 +555,8 @@ export const gabon = countryModel({
           'GED_TWAP_HHT_NB, BA:583, ',
           {
             alone: 'HHT_AGGREGATE_O,',
-            couple: 'HHT_AGGREGATE_C,',
             couple_children: 'HHT_AGGREGATE_K,',
+            couple: 'HHT_AGGREGATE_C,',
             parent_alone: 'HHT_AGGREGATE_L,',
             wider: 'HHT_AGGREGATE_E,',
           },
@@ -566,19 +566,19 @@ export const gabon = countryModel({
     ),
     atWorkByHousehold: by.households.atWorkByHousehold.of(
       {
-        women: {
-          alone: 0.5338,
-          couple: 0.4091,
-          couple_children: 0.4596,
-          parent_alone: 0.6661,
-          wider: 0.458,
-        },
         men: {
           alone: 0.785,
-          couple: 0.7932,
           couple_children: 0.859,
+          couple: 0.7932,
           parent_alone: 0.8227,
           wider: 0.5654,
+        },
+        women: {
+          alone: 0.5338,
+          couple_children: 0.4596,
+          couple: 0.4091,
+          parent_alone: 0.6661,
+          wider: 0.458,
         },
       },
       2024,
@@ -586,16 +586,16 @@ export const gabon = countryModel({
         at: words(
           'GED_PEPR_SEX_HHT_CHL_RT, BA:583, ',
           {
-            'women.alone': 'SEX_F, HHT_AGGREGATE_O,',
             'men.alone': 'SEX_M, HHT_AGGREGATE_O,',
-            'women.couple': 'SEX_F, HHT_AGGREGATE_C,',
-            'men.couple': 'SEX_M, HHT_AGGREGATE_C,',
-            'women.couple_children': 'SEX_F, HHT_AGGREGATE_K,',
             'men.couple_children': 'SEX_M, HHT_AGGREGATE_K,',
-            'women.parent_alone': 'SEX_F, HHT_AGGREGATE_L,',
+            'men.couple': 'SEX_M, HHT_AGGREGATE_C,',
             'men.parent_alone': 'SEX_M, HHT_AGGREGATE_L,',
-            'women.wider': 'SEX_F, HHT_AGGREGATE_E,',
             'men.wider': 'SEX_M, HHT_AGGREGATE_E,',
+            'women.alone': 'SEX_F, HHT_AGGREGATE_O,',
+            'women.couple_children': 'SEX_F, HHT_AGGREGATE_K,',
+            'women.couple': 'SEX_F, HHT_AGGREGATE_C,',
+            'women.parent_alone': 'SEX_F, HHT_AGGREGATE_L,',
+            'women.wider': 'SEX_F, HHT_AGGREGATE_E,',
           },
           ' 2024',
         ),

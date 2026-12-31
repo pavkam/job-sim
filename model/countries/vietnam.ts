@@ -36,14 +36,14 @@ export const vietnam = countryModel({
     deathsOfWorkingAge: estimatedBy(method.workingAgeDeathsFromAdultMortality),
     suicides: by.population.suicides.of(7.3, 2021),
     beliefs: by.population.beliefs.of(
-      { christian: 0.071, unaffiliated: 0.863, buddhist: 0.058, other: 0.008 },
+      { other: 0.008, buddhist: 0.058, christian: 0.071, unaffiliated: 0.863 },
       2019,
       {
         at: 'The World Factbook, edition of January 2026, east-n-southeast-asia/vm, People and Society: Religions',
         note: 'The Factbook lists: Catholic 6.1%, Buddhist 5.8%, Protestant 1%, other 0.8%, none 86.3% (2019 est.). We add up the groups it names into seven.',
       },
     ),
-    cameFrom: by.population.cameFrom.of({ CHN: 0.257, KOR: 0.1492, JPN: 0.0829, KHM: 0.003 }, 2024),
+    cameFrom: by.population.cameFrom.of({ CHN: 0.257, JPN: 0.0829, KHM: 0.003, KOR: 0.1492 }, 2024),
     netMigration: by.population.netMigration.of(0.00017, 2024),
   },
 
@@ -104,7 +104,7 @@ export const vietnam = countryModel({
       at: 'ILR_CBCT_NOC_RT_A (XX:16061), 2018',
     }),
     workplaces: by.work.workplaces.iloWorkplaceSize.of(
-      { small: 0.5606, middle: 0.1545, large: 0.285 },
+      { large: 0.285, middle: 0.1545, small: 0.5606 },
       2020,
       {
         at: 'EMP_TEMP_SEX_ECO_EST_NB, BA:1788, making, building, mines and power, and market services, 2020',
@@ -125,7 +125,7 @@ export const vietnam = countryModel({
       ),
       estimatedBy(method.occupationSplitOwn, method.detailPublishedNurses, method.detailSplitUs),
     ),
-    pay: estimatedBy(method.healthPayRelation, method.payByOccupationUsSpread),
+    pay: estimatedBy(method.payByOccupationUsSpread, method.healthPayRelation),
     byIsco: by.jobs.byIsco.of(
       {
         '1': 599_288,
@@ -250,24 +250,24 @@ export const vietnam = countryModel({
   taxation: normalTaxation.adjusted({
     brings: by.taxation.brings.oecdTaxes.of(
       {
-        income: 0.0183846,
-        social: 0.0584607,
-        profit: 0.0399354,
-        consumption: 0.0779227,
-        property: 0.000381711,
-        trade: 0,
         other: 0,
+        consumption: 0.0779227,
+        income: 0.0183846,
+        profit: 0.0399354,
+        property: 0.000381711,
+        social: 0.0584607,
+        trade: 0,
       },
       2025,
       {
         at: words(
           'OECD Global Revenue Statistics (DF_RSGLOBAL), sector S13, 2024, 17.18% of GDP; this kind is ',
           {
-            income: '9.4%',
-            social: '30.0%',
-            profit: '20.5%',
             consumption: '39.9%',
+            income: '9.4%',
+            profit: '20.5%',
             property: '0.2%',
+            social: '30.0%',
             rest: '0.0%',
           },
           ' of the taxes, applied to tax_revenue',
@@ -329,23 +329,23 @@ export const vietnam = countryModel({
     exportsBilledIn: estimatedBy(method.billedFill),
     importsBilledIn: estimatedBy(method.billedFill),
     soldAtWorldPrice: by.abroad.soldAtWorldPrice.of(
-      { fuel: 0.01, metals: 0.0111, food: 0.0825 },
+      { food: 0.0825, fuel: 0.01, metals: 0.0111 },
       2023,
       {
         at: words(
           'World Bank ',
-          { fuel: 'TX.VAL.FUEL.ZS.UN', metals: 'TX.VAL.MMTL.ZS.UN', food: 'TX.VAL.FOOD.ZS.UN' },
+          { food: 'TX.VAL.FOOD.ZS.UN', fuel: 'TX.VAL.FUEL.ZS.UN', metals: 'TX.VAL.MMTL.ZS.UN' },
           ' x TX.VAL.MRCH.CD.WT / BX.GSR.GNFS.CD, mean of 2021, 2022, 2023',
         ),
       },
     ),
     boughtAtWorldPrice: by.abroad.boughtAtWorldPrice.of(
-      { fuel: 0.0656, metals: 0.0403, food: 0.0829 },
+      { food: 0.0829, fuel: 0.0656, metals: 0.0403 },
       2023,
       {
         at: words(
           'World Bank ',
-          { fuel: 'TM.VAL.FUEL.ZS.UN', metals: 'TM.VAL.MMTL.ZS.UN', food: 'TM.VAL.FOOD.ZS.UN' },
+          { food: 'TM.VAL.FOOD.ZS.UN', fuel: 'TM.VAL.FUEL.ZS.UN', metals: 'TM.VAL.MMTL.ZS.UN' },
           ' x TM.VAL.MRCH.CD.WT / BM.GSR.GNFS.CD, mean of 2021, 2022, 2023',
         ),
       },
@@ -354,7 +354,7 @@ export const vietnam = countryModel({
     rateOfOtherBanks: estimatedBy(method.policyRateAbroad),
     sellsMachines: estimatedBy(method.machineExportSplit),
     stateDebtAbroadIn: by.abroad.stateDebtAbroadIn.of(
-      { USD: 0.5683, EUR: 0.04632, other: 0.3853 },
+      { other: 0.3853, EUR: 0.04632, USD: 0.5683 },
       2025,
       {
         note: words(
@@ -373,7 +373,10 @@ export const vietnam = countryModel({
   links: {
     sellsTo: table.links.sellsTo.VNM,
     ownsCompaniesIn: joined(
-      by.links.ownsCompaniesIn.imfDip.of(
+      by.links.ownsCompaniesIn.imfDip.of({ other: 2_613_000_000 }, 2025, {
+        at: 'IMF DIP, reported by partners, INWD_D_NETLA_FALL_ALL, counterpart VNM, sum of 80 small pairs',
+      }),
+      by.links.ownsCompaniesIn.imfDipMeasured.of(
         { KHM: 2_699_000_000, NLD: -1703000000, SGP: 586_200_000 },
         2025,
         {
@@ -384,9 +387,6 @@ export const vietnam = countryModel({
           }),
         },
       ),
-      by.links.ownsCompaniesIn.imfDipCompaniesOther.of({ other: 2_613_000_000 }, 2025, {
-        at: 'IMF DIP, reported by partners, INWD_D_NETLA_FALL_ALL, counterpart VNM, sum of 80 small pairs',
-      }),
     ),
   },
 
@@ -506,7 +506,7 @@ export const vietnam = countryModel({
   farms: {
     capitalPerWorker: estimatedBy(method.farmCapital),
     workers: by.farms.workers.of(
-      { employees: 0.1451, employers: 0.007791, alone: 0.5989, helping: 0.2482 },
+      { alone: 0.5989, employees: 0.1451, employers: 0.007791, helping: 0.2482 },
       2024,
       { at: 'EMP_TEMP_SEX_STE_ECO_NB, BA:1788, ECO_AGGREGATE_AGR, 2024' },
     ),
@@ -613,8 +613,8 @@ export const vietnam = countryModel({
     livesAs: by.households.livesAs.of(
       {
         alone: 0.03184,
-        couple: 0.08511,
         couple_children: 0.4818,
+        couple: 0.08511,
         parent_alone: 0.03129,
         wider: 0.3699,
       },
@@ -624,8 +624,8 @@ export const vietnam = countryModel({
           'GED_TWAP_HHT_NB, BA:1788, ',
           {
             alone: 'HHT_AGGREGATE_O,',
-            couple: 'HHT_AGGREGATE_C,',
             couple_children: 'HHT_AGGREGATE_K,',
+            couple: 'HHT_AGGREGATE_C,',
             parent_alone: 'HHT_AGGREGATE_L,',
             wider: 'HHT_AGGREGATE_E,',
           },
@@ -635,19 +635,19 @@ export const vietnam = countryModel({
     ),
     atWorkByHousehold: by.households.atWorkByHousehold.of(
       {
-        women: {
-          alone: 0.9316,
-          couple: 0.899,
-          couple_children: 0.8917,
-          parent_alone: 0.9172,
-          wider: 0.857,
-        },
         men: {
           alone: 0.9423,
-          couple: 0.9681,
           couple_children: 0.9641,
+          couple: 0.9681,
           parent_alone: 0.9523,
           wider: 0.9431,
+        },
+        women: {
+          alone: 0.9316,
+          couple_children: 0.8917,
+          couple: 0.899,
+          parent_alone: 0.9172,
+          wider: 0.857,
         },
       },
       2024,
@@ -655,16 +655,16 @@ export const vietnam = countryModel({
         at: words(
           'GED_PEPR_SEX_HHT_CHL_RT, BA:1788, ',
           {
-            'women.alone': 'SEX_F, HHT_AGGREGATE_O,',
             'men.alone': 'SEX_M, HHT_AGGREGATE_O,',
-            'women.couple': 'SEX_F, HHT_AGGREGATE_C,',
-            'men.couple': 'SEX_M, HHT_AGGREGATE_C,',
-            'women.couple_children': 'SEX_F, HHT_AGGREGATE_K,',
             'men.couple_children': 'SEX_M, HHT_AGGREGATE_K,',
-            'women.parent_alone': 'SEX_F, HHT_AGGREGATE_L,',
+            'men.couple': 'SEX_M, HHT_AGGREGATE_C,',
             'men.parent_alone': 'SEX_M, HHT_AGGREGATE_L,',
-            'women.wider': 'SEX_F, HHT_AGGREGATE_E,',
             'men.wider': 'SEX_M, HHT_AGGREGATE_E,',
+            'women.alone': 'SEX_F, HHT_AGGREGATE_O,',
+            'women.couple_children': 'SEX_F, HHT_AGGREGATE_K,',
+            'women.couple': 'SEX_F, HHT_AGGREGATE_C,',
+            'women.parent_alone': 'SEX_F, HHT_AGGREGATE_L,',
+            'women.wider': 'SEX_F, HHT_AGGREGATE_E,',
           },
           ' 2024',
         ),

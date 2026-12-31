@@ -36,7 +36,7 @@ export const guatemala = countryModel({
     deathsOfWorkingAge: estimatedBy(method.workingAgeDeathsFromAdultMortality),
     suicides: by.population.suicides.of(4.94, 2021),
     beliefs: by.population.beliefs.of(
-      { christian: 0.881, unaffiliated: 0.11, other: 0.009 },
+      { other: 0.009, christian: 0.881, unaffiliated: 0.11 },
       2023,
       {
         at: 'The World Factbook, edition of January 2026, central-america-n-caribbean/gt, People and Society: Religions',
@@ -104,7 +104,7 @@ export const guatemala = countryModel({
     ageWithoutCitizenship: estimatedBy(method.noncitizenAge),
     lowestPay: estimatedBy(method.minimumToMiddle),
     workplaces: by.work.workplaces.iloWorkplaceSize.of(
-      { small: 0.7679, middle: 0.09482, large: 0.1372 },
+      { large: 0.1372, middle: 0.09482, small: 0.7679 },
       2025,
       {
         at: 'EMP_TEMP_SEX_ECO_EST_NB, BA:660, making, building, mines and power, and market services, 2025',
@@ -121,7 +121,7 @@ export const guatemala = countryModel({
       method.detailPublishedNurses,
       method.detailSplitUs,
     ),
-    pay: estimatedBy(method.healthPayRelation, method.payByOccupationUsSpread),
+    pay: estimatedBy(method.payByOccupationUsSpread, method.healthPayRelation),
     byIsco: by.jobs.byIsco.of(
       {
         '1': 48_872,
@@ -217,7 +217,7 @@ export const guatemala = countryModel({
     stateOwesTo: estimatedBy(method.debtHoldersFill),
     invests: by.state.invests.wbInvestmentByOwner.of(0.01493, 2025),
     stateOwesIn: by.state.stateOwesIn.wbPublicDebtCurrency.of(
-      { own: 0.56689, other: 0.43311 },
+      { other: 0.43311, own: 0.56689 },
       2026,
     ),
   },
@@ -225,26 +225,26 @@ export const guatemala = countryModel({
   taxation: normalTaxation.adjusted({
     brings: by.taxation.brings.oecdTaxes.of(
       {
-        income: 0.00542195,
-        social: 0,
-        profit: 0.0299136,
-        consumption: 0.0687536,
-        property: 0.000818119,
-        trade: 0.00535305,
         other: 0.0107958,
+        consumption: 0.0687536,
+        income: 0.00542195,
+        profit: 0.0299136,
+        property: 0.000818119,
+        social: 0,
+        trade: 0.00535305,
       },
       2025,
       {
         at: words(
           'OECD Global Revenue Statistics (DF_RSGLOBAL), sector S1311, 2024, 11.93% of GDP; this kind is ',
           {
-            income: '4.5%',
-            social: '0.0%',
-            profit: '24.7%',
-            consumption: '56.8%',
-            property: '0.7%',
-            trade: '4.4%',
             other: '8.9%',
+            consumption: '56.8%',
+            income: '4.5%',
+            profit: '24.7%',
+            property: '0.7%',
+            social: '0.0%',
+            trade: '4.4%',
           },
           ' of the taxes, applied to tax_revenue',
         ),
@@ -319,21 +319,21 @@ export const guatemala = countryModel({
     exportsBilledIn: estimatedBy(method.billedFill),
     importsBilledIn: estimatedBy(method.billedFill),
     soldAtWorldPrice: by.abroad.soldAtWorldPrice.of(
-      { fuel: 0.0198, metals: 0.0073, food: 0.3876 },
+      { food: 0.3876, fuel: 0.0198, metals: 0.0073 },
       2025,
     ),
     boughtAtWorldPrice: by.abroad.boughtAtWorldPrice.of(
-      { fuel: 0.1406, metals: 0.0099, food: 0.156 },
+      { food: 0.156, fuel: 0.1406, metals: 0.0099 },
       2025,
     ),
     countryOwnsAbroad: by.abroad.countryOwnsAbroad.imfIipKinds.of(
       {
         all: 0.4947,
-        direct: 0.06128,
-        shares: 0.00007284,
         bonds: 0.006394,
+        direct: 0.06128,
         loans: 0.1615,
         reserves: 0.2654,
+        shares: 0.00007284,
       },
       2025,
       {
@@ -341,23 +341,23 @@ export const guatemala = countryModel({
           'IMF IIP, GTM, A_P, ',
           {
             all: 'IIP,',
-            direct: 'D,',
-            shares: 'P_F5_MV,',
             bonds: 'P_F3_MV,',
+            direct: 'D,',
             loans: 'O,',
             reserves: 'R,',
+            shares: 'P_F5_MV,',
           },
           ' US dollars, 2025',
         ),
       },
     ),
     countryOwesAbroad: by.abroad.countryOwesAbroad.of(
-      { all: 0.4621, direct: 0.2366, shares: 0, bonds: 0.09439, loans: 0.1312 },
+      { all: 0.4621, bonds: 0.09439, direct: 0.2366, loans: 0.1312, shares: 0 },
       2025,
       {
         at: words(
           'IMF IIP, GTM, L_P, ',
-          { all: 'IIP,', direct: 'D,', shares: 'P_F5_MV,', bonds: 'P_F3_MV,', loans: 'O,' },
+          { all: 'IIP,', bonds: 'P_F3_MV,', direct: 'D,', loans: 'O,', shares: 'P_F5_MV,' },
           ' US dollars, 2025',
         ),
       },
@@ -365,31 +365,29 @@ export const guatemala = countryModel({
     earns: by.abroad.earns.of(
       {
         all: 0.02098,
-        direct: 0.007064,
-        shares: 0.000007485,
         bonds: 0.0002523,
+        direct: 0.007064,
         loans: 0.006325,
         reserves: 0.007331,
+        shares: 0.000007485,
       },
       2025,
     ),
     pays: by.abroad.pays.of(
-      { all: 0.03472, direct: 0.02413, shares: 0.000009057, bonds: 0.005023, loans: 0.00556 },
+      { all: 0.03472, bonds: 0.005023, direct: 0.02413, loans: 0.00556, shares: 0.000009057 },
       2025,
     ),
     rateOfOtherBanks: estimatedBy(method.policyRateAbroad),
     stateDebtAbroadIn: by.abroad.stateDebtAbroadIn.of(
-      { USD: 0.9895, EUR: 0.003701, other: 0.006754 },
+      { other: 0.006754, EUR: 0.003701, USD: 0.9895 },
       2025,
     ),
     countryOwnsAbroadIn: estimatedBy(method.currencySharesFilled),
     countryOwesAbroadIn: estimatedBy(method.currencySharesFilled),
     agreements: by.abroad.agreements.wtoRta.of(
       {
-        rta_1098: 2021,
-        rta_1390: 2026,
-        rta_151: 1961,
         rta_27: 2006,
+        rta_151: 1961,
         rta_415: 2009,
         rta_424: 2006,
         rta_510: 2010,
@@ -397,16 +395,16 @@ export const guatemala = countryModel({
         rta_755: 2009,
         rta_764: 2001,
         rta_863: 2013,
+        rta_1098: 2021,
+        rta_1390: 2026,
       },
       2026,
       {
         at: words(
           'Export of all agreements, sheet 1, RTA ID ',
           {
-            rta_1098: '1098,',
-            rta_1390: '1390,',
-            rta_151: '151,',
             rta_27: '27,',
+            rta_151: '151,',
             rta_415: '415,',
             rta_424: '424,',
             rta_510: '510,',
@@ -414,15 +412,15 @@ export const guatemala = countryModel({
             rta_755: '755,',
             rta_764: '764,',
             rta_863: '863,',
+            rta_1098: '1098,',
+            rta_1390: '1390,',
           },
           ' columns Current signatories, Type and Entry into Force',
         ),
         note: {
-          rta_1098: 'United Kingdom - Central America: free trade in goods.',
-          rta_1390: 'Peru - Guatemala: free trade in goods.',
-          rta_151: 'Central American Common Market (CACM): a customs union.',
           rta_27:
             'Dominican Republic - Central America - United States Free Trade Agreement (CAFTA-DR): free trade in goods.',
+          rta_151: 'Central American Common Market (CACM): a customs union.',
           rta_415: 'Panama - Guatemala (Panama - Central America): free trade in goods.',
           rta_424: 'Guatemala - Chinese Taipei: free trade in goods.',
           rta_510: 'Chile - Guatemala (Chile - Central America): free trade in goods.',
@@ -431,6 +429,8 @@ export const guatemala = countryModel({
             'Colombia - Northern Triangle (El Salvador, Guatemala, Honduras): free trade in goods.',
           rta_764: 'Dominican Republic - Central America: free trade in goods.',
           rta_863: 'Mexico - Central America: free trade in goods.',
+          rta_1098: 'United Kingdom - Central America: free trade in goods.',
+          rta_1390: 'Peru - Guatemala: free trade in goods.',
         },
       },
     ),
@@ -442,7 +442,10 @@ export const guatemala = countryModel({
       at: 'US Treasury TIC, table 3, column for_treas_pos, Guatemala, 2025-12: 18515 million dollars',
     }),
     ownsCompaniesIn: joined(
-      by.links.ownsCompaniesIn.imfDip.of(
+      by.links.ownsCompaniesIn.imfDip.of({ other: 152_600_000 }, 2025, {
+        note: 'All pairs come to 7.2 billion dollars, and the total of direct investment abroad in the record by kind to 7.6 billion dollars (2025), a difference of -0.3 billion dollars. Two things make that total larger: it leaves in the loans that companies abroad gave to their owners here, which this table takes off, and some countries value companies there at market prices and here by the books, as the USA does.',
+      }),
+      by.links.ownsCompaniesIn.imfDipMeasured.of(
         {
           BHS: 595_500_000,
           BRB: 372_000_000,
@@ -465,9 +468,6 @@ export const guatemala = countryModel({
           }),
         },
       ),
-      by.links.ownsCompaniesIn.imfDipCompaniesOther.of({ other: 152_600_000 }, 2025, {
-        note: 'All pairs come to 7.2 billion dollars, and the total of direct investment abroad in the record by kind to 7.6 billion dollars (2025), a difference of -0.3 billion dollars. Two things make that total larger: it leaves in the loans that companies abroad gave to their owners here, which this table takes off, and some countries value companies there at market prices and here by the books, as the USA does.',
-      }),
     ),
   },
 
@@ -589,7 +589,7 @@ export const guatemala = countryModel({
   farms: {
     capitalPerWorker: estimatedBy(method.farmCapital),
     workers: by.farms.workers.of(
-      { employees: 0.5718, employers: 0.02684, alone: 0.3072, helping: 0.09411 },
+      { alone: 0.3072, employees: 0.5718, employers: 0.02684, helping: 0.09411 },
       2025,
       {
         at: 'EMP_TEMP_SEX_STE_ECO_NB, BA:660, ECO_AGGREGATE_AGR, 2025',
@@ -663,8 +663,8 @@ export const guatemala = countryModel({
     livesAs: by.households.livesAs.of(
       {
         alone: 0.04128,
-        couple: 0.05314,
         couple_children: 0.4757,
+        couple: 0.05314,
         parent_alone: 0.08213,
         wider: 0.3478,
       },
@@ -674,8 +674,8 @@ export const guatemala = countryModel({
           'GED_TWAP_HHT_NB, BA:660, ',
           {
             alone: 'HHT_AGGREGATE_O,',
-            couple: 'HHT_AGGREGATE_C,',
             couple_children: 'HHT_AGGREGATE_K,',
+            couple: 'HHT_AGGREGATE_C,',
             parent_alone: 'HHT_AGGREGATE_L,',
             wider: 'HHT_AGGREGATE_E,',
           },
@@ -685,19 +685,19 @@ export const guatemala = countryModel({
     ),
     atWorkByHousehold: by.households.atWorkByHousehold.of(
       {
-        women: {
-          alone: 0.7834,
-          couple: 0.6105,
-          couple_children: 0.4642,
-          parent_alone: 0.7254,
-          wider: 0.5683,
-        },
         men: {
           alone: 0.9431,
-          couple: 0.9744,
           couple_children: 0.9747,
+          couple: 0.9744,
           parent_alone: 0.9502,
           wider: 0.9156,
+        },
+        women: {
+          alone: 0.7834,
+          couple_children: 0.4642,
+          couple: 0.6105,
+          parent_alone: 0.7254,
+          wider: 0.5683,
         },
       },
       2025,
@@ -705,16 +705,16 @@ export const guatemala = countryModel({
         at: words(
           'GED_PEPR_SEX_HHT_CHL_RT, BA:660, ',
           {
-            'women.alone': 'SEX_F, HHT_AGGREGATE_O,',
             'men.alone': 'SEX_M, HHT_AGGREGATE_O,',
-            'women.couple': 'SEX_F, HHT_AGGREGATE_C,',
-            'men.couple': 'SEX_M, HHT_AGGREGATE_C,',
-            'women.couple_children': 'SEX_F, HHT_AGGREGATE_K,',
             'men.couple_children': 'SEX_M, HHT_AGGREGATE_K,',
-            'women.parent_alone': 'SEX_F, HHT_AGGREGATE_L,',
+            'men.couple': 'SEX_M, HHT_AGGREGATE_C,',
             'men.parent_alone': 'SEX_M, HHT_AGGREGATE_L,',
-            'women.wider': 'SEX_F, HHT_AGGREGATE_E,',
             'men.wider': 'SEX_M, HHT_AGGREGATE_E,',
+            'women.alone': 'SEX_F, HHT_AGGREGATE_O,',
+            'women.couple_children': 'SEX_F, HHT_AGGREGATE_K,',
+            'women.couple': 'SEX_F, HHT_AGGREGATE_C,',
+            'women.parent_alone': 'SEX_F, HHT_AGGREGATE_L,',
+            'women.wider': 'SEX_F, HHT_AGGREGATE_E,',
           },
           ' 2025',
         ),

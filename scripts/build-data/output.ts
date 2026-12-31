@@ -55,7 +55,7 @@ function numbersOf(cells: Cells): Pick<MethodRecord, 'numbersMath' | 'values'> {
   const wanted = [...tex.matchAll(/⟨([^⟩]+)⟩/g)].map(([, symbol]) => symbol!);
   const missing = wanted.filter(symbol => !values.some(one => one.symbol === symbol));
   if (missing.length > 0) {
-    throw new Error(`data/formulas: no value for ${missing.join(', ')} in ${cells.method_id}`);
+    throw new Error(`model/methods.ts: no value for ${missing.join(', ')} in ${cells.method_id}`);
   }
   // The formula and the line with the numbers in one block, so that their equals signs stand under each other.
   const formula = cells.formula_tex ?? '';
@@ -302,11 +302,11 @@ export function writeApp(data: Data, coverage: Coverage, folder: string, root: s
   );
 }
 
-/** Reads a row of data/ties. A tie of an effect that doesn't exist, or a loading outside its own range, stops the build. */
+/** Reads a row of the ties. A tie of an effect that doesn't exist, or a loading outside its own range, stops the build. */
 function toTie(cells: Readonly<Record<string, string>>, effects: readonly Row[]): PackedTie {
   const effect = text(cells, 'effect_id');
   if (!effects.some(row => row.cells.effect_id === effect)) {
-    throw new Error(`data/ties: no effect ${effect}`);
+    throw new Error(`model/effects/ties.ts: no effect ${effect}`);
   }
   const [loading, low, high] = ['rho', 'rho_low', 'rho_high'].map(column =>
     Number(text(cells, column)),
@@ -317,7 +317,7 @@ function toTie(cells: Readonly<Record<string, string>>, effects: readonly Row[])
     !(0 <= low! && low! <= loading! && loading! <= high! && high! <= 1)
   ) {
     throw new Error(
-      `data/ties: ${effect} needs direction 1 or -1 and 0 <= rho_low <= rho <= rho_high <= 1`,
+      `model/effects/ties.ts: ${effect} needs direction 1 or -1 and 0 <= rho_low <= rho <= rho_high <= 1`,
     );
   }
   return {

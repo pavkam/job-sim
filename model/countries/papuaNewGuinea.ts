@@ -31,7 +31,7 @@ export const papuaNewGuinea = countryModel({
     }),
     deathsOfWorkingAge: estimatedBy(method.workingAgeDeathsFromAdultMortality),
     suicides: by.population.suicides.of(1.82, 2021),
-    beliefs: by.population.beliefs.of({ christian: 0.956, other: 0.045 }, 2011, {
+    beliefs: by.population.beliefs.of({ other: 0.045, christian: 0.956 }, 2011, {
       at: 'The World Factbook, edition of January 2026, east-n-southeast-asia/pp, People and Society: Religions',
       note: 'The Factbook lists: Protestant 64.3% (Evangelical Lutheran 18.4%, Seventh Day Adventist 12.9%, Pentecostal 10.4%, United Church 10.3%, Evangelical Alliance 5.9%, Anglican 3.2%, Baptist 2.8%, Salvation Army 0.4%), Roman Catholic 26%, other Christian 5.3%, non-Christian 1.4%, unspecified 3.1% (2011 est.). We add up the groups it names into seven.',
     }),
@@ -114,7 +114,7 @@ export const papuaNewGuinea = countryModel({
       ),
       estimatedBy(method.occupationSplitOwn, method.detailPublishedNurses, method.detailSplitUs),
     ),
-    pay: estimatedBy(method.healthPayRelation, method.payByOccupationUsSpread),
+    pay: estimatedBy(method.payByOccupationUsSpread, method.healthPayRelation),
     byIsco: by.jobs.byIsco.of(
       {
         '1': 81_605,
@@ -201,7 +201,7 @@ export const papuaNewGuinea = countryModel({
     yearsUntilRepaid: estimatedBy(method.fillMedian),
     trusted: estimatedBy(method.gapMedianPeers),
     stateOwesTo: by.state.stateOwesTo.imfMfs.of(
-      { abroad: 0.4869, central_bank: 0.02942, banks: 0.2448, funds: 0.1503, others: 0.08862 },
+      { abroad: 0.4869, banks: 0.2448, central_bank: 0.02942, funds: 0.1503, others: 0.08862 },
       2025,
       {
         at: 'IMF MFS_CBS, MFS_ODC, MFS_OFC, PNG, 2025, claims on central (S1311MIXED) and on state and local government (S13M1), over WEO GGXWDG_NGDP x NGDP. Abroad: public_debt_held_abroad 2024',
@@ -213,28 +213,28 @@ export const papuaNewGuinea = countryModel({
       },
     ),
     invests: estimatedBy(method.fillMedian),
-    stateOwesIn: by.state.stateOwesIn.wbPublicDebtCurrency.of({ own: 0.5131, other: 0.4869 }, 2024),
+    stateOwesIn: by.state.stateOwesIn.wbPublicDebtCurrency.of({ other: 0.4869, own: 0.5131 }, 2024),
   },
 
   taxation: normalTaxation.adjusted({
     brings: by.taxation.brings.oecdTaxes.of(
       {
-        income: 0.0376133,
-        social: 0,
-        profit: 0.0681611,
-        consumption: 0.0448106,
-        property: 0.000631901,
-        trade: 0.00659646,
         other: 0.00000234669,
+        consumption: 0.0448106,
+        income: 0.0376133,
+        profit: 0.0681611,
+        property: 0.000631901,
+        social: 0,
+        trade: 0.00659646,
       },
       2025,
       {
         at: words(
           'OECD Global Revenue Statistics (DF_RSGLOBAL), sector S1311, 2024, 15.54% of GDP; this kind is ',
           {
+            consumption: '28.4%',
             income: '23.8%',
             profit: '43.2%',
-            consumption: '28.4%',
             property: '0.4%',
             trade: '4.2%',
             rest: '0.0%',
@@ -309,47 +309,47 @@ export const papuaNewGuinea = countryModel({
     sentHome: by.abroad.sentHome.of(0.000263141, 2025),
     sentAway: by.abroad.sentAway.of(0.00054046, 2025),
     exportsBilledIn: by.abroad.exportsBilledIn.of(
-      { USD: 0.539, EUR: 0.0026, own: 0.2724, other: 0.186 },
+      { other: 0.186, EUR: 0.0026, own: 0.2724, USD: 0.539 },
       2024,
     ),
     importsBilledIn: by.abroad.importsBilledIn.of(
-      { USD: 0.4929, EUR: 0.0199, own: 0.0206, other: 0.4666 },
+      { other: 0.4666, EUR: 0.0199, own: 0.0206, USD: 0.4929 },
       2024,
     ),
     soldAtWorldPrice: by.abroad.soldAtWorldPrice.of(
-      { fuel: 0.4304, metals: 0.3048, food: 0.1824 },
+      { food: 0.1824, fuel: 0.4304, metals: 0.3048 },
       2024,
       {
         at: words(
           'World Bank ',
-          { fuel: 'TX.VAL.FUEL.ZS.UN', metals: 'TX.VAL.MMTL.ZS.UN', food: 'TX.VAL.FOOD.ZS.UN' },
+          { food: 'TX.VAL.FOOD.ZS.UN', fuel: 'TX.VAL.FUEL.ZS.UN', metals: 'TX.VAL.MMTL.ZS.UN' },
           ' x TX.VAL.MRCH.CD.WT / BX.GSR.GNFS.CD, mean of 2022, 2023, 2024',
         ),
       },
     ),
     boughtAtWorldPrice: by.abroad.boughtAtWorldPrice.of(
-      { fuel: 0.1104, metals: 0.0068, food: 0.1172 },
+      { food: 0.1172, fuel: 0.1104, metals: 0.0068 },
       2024,
       {
         at: words(
           'World Bank ',
-          { fuel: 'TM.VAL.FUEL.ZS.UN', metals: 'TM.VAL.MMTL.ZS.UN', food: 'TM.VAL.FOOD.ZS.UN' },
+          { food: 'TM.VAL.FOOD.ZS.UN', fuel: 'TM.VAL.FUEL.ZS.UN', metals: 'TM.VAL.MMTL.ZS.UN' },
           ' x TM.VAL.MRCH.CD.WT / BM.GSR.GNFS.CD, mean of 2022, 2023, 2024',
         ),
       },
     ),
     countryOwnsAbroad: by.abroad.countryOwnsAbroad.wbReserves.of({ reserves: 0.1249 }, 2025),
     earns: by.abroad.earns.of(
-      { all: 0.002617, direct: 0.000003056, shares: 0, bonds: 0, loans: 0.002614, reserves: 0 },
+      { all: 0.002617, bonds: 0, direct: 0.000003056, loans: 0.002614, reserves: 0, shares: 0 },
       2025,
     ),
     pays: by.abroad.pays.of(
-      { all: 0.03138, direct: 0.02575, shares: 0, bonds: 0, loans: 0.005638 },
+      { all: 0.03138, bonds: 0, direct: 0.02575, loans: 0.005638, shares: 0 },
       2025,
     ),
     rateOfOtherBanks: estimatedBy(method.policyRateAbroad),
     stateDebtAbroadIn: by.abroad.stateDebtAbroadIn.of(
-      { USD: 0.5735, EUR: 0.01543, other: 0.411 },
+      { other: 0.411, EUR: 0.01543, USD: 0.5735 },
       2025,
       {
         note: words(
@@ -363,20 +363,20 @@ export const papuaNewGuinea = countryModel({
       },
     ),
     agreements: by.abroad.agreements.wtoRta.of(
-      { rta_1111: 2021, rta_139: 1977, rta_582: 2003, rta_759: 2009, rta_98: 1994 },
+      { rta_98: 1994, rta_139: 1977, rta_582: 2003, rta_759: 2009, rta_1111: 2021 },
       2026,
       {
         at: words(
           'Export of all agreements, sheet 1, RTA ID ',
-          { rta_1111: '1111,', rta_139: '139,', rta_582: '582,', rta_759: '759,', rta_98: '98,' },
+          { rta_98: '98,', rta_139: '139,', rta_582: '582,', rta_759: '759,', rta_1111: '1111,' },
           ' columns Current signatories, Type and Entry into Force',
         ),
         note: {
-          rta_1111: 'United Kingdom - Pacific States: free trade in goods.',
+          rta_98: 'Melanesian Spearhead Group (MSG): lower customs on some goods.',
           rta_139: 'Australia - Papua New Guinea (PATCRA): free trade in goods.',
           rta_582: 'Pacific Island Countries Trade Agreement (PICTA): free trade in goods.',
           rta_759: 'EU - Pacific States: free trade in goods.',
-          rta_98: 'Melanesian Spearhead Group (MSG): lower customs on some goods.',
+          rta_1111: 'United Kingdom - Pacific States: free trade in goods.',
         },
       },
     ),
@@ -385,12 +385,12 @@ export const papuaNewGuinea = countryModel({
   links: {
     sellsTo: table.links.sellsTo.PNG,
     ownsCompaniesIn: joined(
-      by.links.ownsCompaniesIn.imfDip.of({ SLB: 260_300_000 }, 2025, {
+      by.links.ownsCompaniesIn.imfDip.of({ other: 31_880_000 }, 2025, {
+        at: 'IMF DIP, reported by partners, INWD_D_NETLA_FALL_ALL, counterpart PNG, sum of 67 small pairs',
+      }),
+      by.links.ownsCompaniesIn.imfDipMeasured.of({ SLB: 260_300_000 }, 2025, {
         at: 'IMF DIP, SLB, reported, INWD_D_NETLA_FALL_ALL, counterpart PNG, 2025',
         note: 'PNG does not report, so this is what SLB reports.',
-      }),
-      by.links.ownsCompaniesIn.imfDipCompaniesOther.of({ other: 31_880_000 }, 2025, {
-        at: 'IMF DIP, reported by partners, INWD_D_NETLA_FALL_ALL, counterpart PNG, sum of 67 small pairs',
       }),
     ),
   },
@@ -468,7 +468,7 @@ export const papuaNewGuinea = countryModel({
     workForThemselves: estimatedBy(method.fillMedian),
     workers: estimatedBy(method.sectorSplitOwn),
     soldToHouseholds: estimatedBy(method.fillMedian),
-    soldAbroad: estimatedBy(method.miningExportShare, method.fillMedian),
+    soldAbroad: estimatedBy(method.fillMedian, method.miningExportShare),
     groups: estimatedBy(method.groupBySector, method.groupBySectorCluster),
     buildsFor: estimatedBy(method.constructionShareFill),
     capital: estimatedBy(method.capitalFill),
@@ -606,8 +606,8 @@ export const papuaNewGuinea = countryModel({
     livesAs: by.households.livesAs.of(
       {
         alone: 0.02112,
-        couple: 0.03386,
         couple_children: 0.502,
+        couple: 0.03386,
         parent_alone: 0.03498,
         wider: 0.4081,
       },
@@ -617,8 +617,8 @@ export const papuaNewGuinea = countryModel({
           'GED_TWAP_HHT_NB, BX:16221, ',
           {
             alone: 'HHT_AGGREGATE_O,',
-            couple: 'HHT_AGGREGATE_C,',
             couple_children: 'HHT_AGGREGATE_K,',
+            couple: 'HHT_AGGREGATE_C,',
             parent_alone: 'HHT_AGGREGATE_L,',
             wider: 'HHT_AGGREGATE_E,',
           },
@@ -628,19 +628,19 @@ export const papuaNewGuinea = countryModel({
     ),
     atWorkByHousehold: by.households.atWorkByHousehold.of(
       {
-        women: {
-          alone: 0.7111,
-          couple: 0.6284,
-          couple_children: 0.6188,
-          parent_alone: 0.6975,
-          wider: 0.5962,
-        },
         men: {
           alone: 0.655,
-          couple: 0.6963,
           couple_children: 0.6851,
+          couple: 0.6963,
           parent_alone: 0.7764,
           wider: 0.637,
+        },
+        women: {
+          alone: 0.7111,
+          couple_children: 0.6188,
+          couple: 0.6284,
+          parent_alone: 0.6975,
+          wider: 0.5962,
         },
       },
       2022,
@@ -648,16 +648,16 @@ export const papuaNewGuinea = countryModel({
         at: words(
           'GED_PEPR_SEX_HHT_CHL_RT, BX:16221, ',
           {
-            'women.alone': 'SEX_F, HHT_AGGREGATE_O,',
             'men.alone': 'SEX_M, HHT_AGGREGATE_O,',
-            'women.couple': 'SEX_F, HHT_AGGREGATE_C,',
-            'men.couple': 'SEX_M, HHT_AGGREGATE_C,',
-            'women.couple_children': 'SEX_F, HHT_AGGREGATE_K,',
             'men.couple_children': 'SEX_M, HHT_AGGREGATE_K,',
-            'women.parent_alone': 'SEX_F, HHT_AGGREGATE_L,',
+            'men.couple': 'SEX_M, HHT_AGGREGATE_C,',
             'men.parent_alone': 'SEX_M, HHT_AGGREGATE_L,',
-            'women.wider': 'SEX_F, HHT_AGGREGATE_E,',
             'men.wider': 'SEX_M, HHT_AGGREGATE_E,',
+            'women.alone': 'SEX_F, HHT_AGGREGATE_O,',
+            'women.couple_children': 'SEX_F, HHT_AGGREGATE_K,',
+            'women.couple': 'SEX_F, HHT_AGGREGATE_C,',
+            'women.parent_alone': 'SEX_F, HHT_AGGREGATE_L,',
+            'women.wider': 'SEX_F, HHT_AGGREGATE_E,',
           },
           ' 2022',
         ),

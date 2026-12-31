@@ -1,7 +1,8 @@
 // Basic income support after unemployment benefits end: how much a single jobless adult gets, and who gets it.
 // Writes data/facts/support.csv, data/sources/support.csv, data/methods/support.csv, data/checks/support.csv.
-import { mkdir, readFile, writeFile } from 'node:fs/promises';
+import { mkdir } from 'node:fs/promises';
 import { fetchOpen } from './lib/download.mjs';
+import { readFile, save, writeFile } from './lib/tables.mjs';
 
 const UA = 'Mozilla/5.0 (compatible; open-data-research/1.0)';
 const RAW = 'data/raw/support';
@@ -179,3 +180,4 @@ async function main(): Promise<void> {
   console.log('facts', facts.length, 'replacement', facts.filter((f) => f.indicator === 'assistance_replacement').length, 'coverage', facts.filter((f) => f.indicator === 'assistance_coverage').length, 'poorest', poorest.map(([p]) => p).join(' '), 'fallback', fallback.toFixed(3));
 }
 await main();
+await save();

@@ -2,9 +2,10 @@
 // See docs/research/life_years.md. Run: node scripts/data/life_years.mjs. Reads 64 MB from the United Nations.
 // Writes data/{facts,checks,sources,methods}/life_years.csv.
 import { execFileSync, spawn } from 'node:child_process';
-import { mkdirSync, readFileSync } from 'node:fs';
+import { mkdirSync } from 'node:fs';
 import { createInterface } from 'node:readline';
-import { parseLine, readTable, writeTable } from './lib/csv.mjs';
+import { parseLine } from './lib/csv.mjs';
+import { readFileSync, readTable, save, writeTable } from './lib/tables.mjs';
 import { curl } from './lib/download.mjs';
 import { donors, median } from './lib/fill.mjs';
 
@@ -168,3 +169,4 @@ It says how long people would live if those of each age went on dying as often a
 ]);
 console.log({ places: places.length, known: ages.size, filled: places.filter((c) => !ages.has(c.iso3)).map((c) => c.iso3).join(' '), checked: gaps.length, half: median(gaps.map(([, g]) => Math.abs(g))), worst: gaps.sort((a, b) => Math.abs(b[1]) - Math.abs(a[1])).slice(0, 6) });
 console.log(['USA', 'DEU', 'JPN', 'ITA', 'CHN', 'IND', 'BRA', 'TUR', 'MEX', 'NGA', 'ZAF', 'WLD'].map((c) => c + ' ' + ages.get(c)?.toFixed(1) + ' + ' + lives.get(c)?.toFixed(1)).join(' | '));
+await save();

@@ -33,7 +33,6 @@ const shared6 = list.of(0.60587, 2025, {
 });
 
 export const informal = {
-  USA: list.of(0.04435, 2025, { note: note.informalShare2 }),
   ALB: shared,
   AUS: list.of(0.04435, 2025, { note: note.informalShare2 }),
   AZE: shared,
@@ -76,6 +75,7 @@ export const informal = {
   TTO: list.of(0.04435, 2025, { note: note.informalShare2 }),
   TWN: list.of(0.04435, 2025, { note: note.informalShare2 }),
   UKR: list.of(0.26591, 2021, { at: 'median of 7 countries (income+region) of EMP_NIFL_SEX_RT_A' }),
+  USA: list.of(0.04435, 2025, { note: note.informalShare2 }),
   UZB: list.of(0.841715, 2025, {
     at: 'median of 38 countries (income) of EMP_NIFL_SEX_RT_A',
     note: 'No published value for this country since 2012; median of countries with the same income level.',

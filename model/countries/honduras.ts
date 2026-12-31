@@ -33,7 +33,7 @@ export const honduras = countryModel({
     deathsOfWorkingAge: estimatedBy(method.workingAgeDeathsFromAdultMortality),
     suicides: by.population.suicides.of(2.97, 2021),
     beliefs: by.population.beliefs.of(
-      { christian: 0.884, unaffiliated: 0.101, other: 0.015 },
+      { other: 0.015, christian: 0.884, unaffiliated: 0.101 },
       2023,
       {
         at: 'The World Factbook, edition of January 2026, central-america-n-caribbean/ho, People and Society: Religions',
@@ -103,7 +103,7 @@ export const honduras = countryModel({
       at: 'ILR_CBCT_NOC_RT_A (BX:504), 2016',
     }),
     workplaces: by.work.workplaces.iloWorkplaceSize.of(
-      { small: 0.88, middle: 0.06655, large: 0.05345 },
+      { large: 0.05345, middle: 0.06655, small: 0.88 },
       2025,
       {
         at: 'EMP_TEMP_SEX_ECO_EST_NB, BX:504, making, building, mines and power, and market services, 2025',
@@ -125,7 +125,7 @@ export const honduras = countryModel({
       ),
       estimatedBy(method.occupationSplitOwn, method.detailPublishedNurses, method.detailSplitUs),
     ),
-    pay: estimatedBy(method.healthPayRelation, method.payByOccupationUsSpread),
+    pay: estimatedBy(method.payByOccupationUsSpread, method.healthPayRelation),
     byIsco: by.jobs.byIsco.of(
       {
         '1': 92_274,
@@ -222,12 +222,12 @@ export const honduras = countryModel({
       note: 'End of 2025. loans and deposits 0.1, bonds 0.0, shares 0.0 billion dollars. A fund that the country counts outside the state is not in it, nor are the reserves of the central bank.',
     }),
     stateOwesTo: by.state.stateOwesTo.imfMfs.of(
-      { abroad: 0.5766, central_bank: 0.1669, banks: 0.1808, funds: 0.07359, others: 0.002105 },
+      { abroad: 0.5766, banks: 0.1808, central_bank: 0.1669, funds: 0.07359, others: 0.002105 },
       2025,
     ),
     invests: by.state.invests.wbInvestmentByOwner.of(0.03496, 2025),
     stateOwesIn: by.state.stateOwesIn.wbPublicDebtCurrency.of(
-      { own: 0.2981, other: 0.7019 },
+      { other: 0.7019, own: 0.2981 },
       2026,
       { at: 'Quarterly Public Sector Debt, DP.DOD.DECN.CR.GG.CD and DP.DOD.DECF.CR.GG.CD, 2026Q1' },
     ),
@@ -236,26 +236,26 @@ export const honduras = countryModel({
   taxation: normalTaxation.adjusted({
     brings: by.taxation.brings.oecdTaxes.of(
       {
-        income: 0.0217175,
-        social: 0,
-        profit: 0.0346818,
-        consumption: 0.0943752,
-        property: 0.00625211,
-        trade: 0.00857939,
         other: 0.00155453,
+        consumption: 0.0943752,
+        income: 0.0217175,
+        profit: 0.0346818,
+        property: 0.00625211,
+        social: 0,
+        trade: 0.00857939,
       },
       2025,
       {
         at: words(
           'OECD Global Revenue Statistics (DF_RSGLOBAL), sector S1311, 2024, 17.17% of GDP; this kind is ',
           {
-            income: '13.0%',
-            social: '0.0%',
-            profit: '20.7%',
-            consumption: '56.5%',
-            property: '3.7%',
-            trade: '5.1%',
             other: '0.9%',
+            consumption: '56.5%',
+            income: '13.0%',
+            profit: '20.7%',
+            property: '3.7%',
+            social: '0.0%',
+            trade: '5.1%',
           },
           ' of the taxes, applied to tax_revenue',
         ),
@@ -320,23 +320,23 @@ export const honduras = countryModel({
     exportsBilledIn: estimatedBy(method.billedFill),
     importsBilledIn: estimatedBy(method.billedFill),
     soldAtWorldPrice: by.abroad.soldAtWorldPrice.of(
-      { fuel: 0.0004, metals: 0.0308, food: 0.5707 },
+      { food: 0.5707, fuel: 0.0004, metals: 0.0308 },
       2024,
       {
         at: words(
           'World Bank ',
-          { fuel: 'TX.VAL.FUEL.ZS.UN', metals: 'TX.VAL.MMTL.ZS.UN', food: 'TX.VAL.FOOD.ZS.UN' },
+          { food: 'TX.VAL.FOOD.ZS.UN', fuel: 'TX.VAL.FUEL.ZS.UN', metals: 'TX.VAL.MMTL.ZS.UN' },
           ' x TX.VAL.MRCH.CD.WT / BX.GSR.GNFS.CD, mean of 2022, 2023, 2024',
         ),
       },
     ),
     boughtAtWorldPrice: by.abroad.boughtAtWorldPrice.of(
-      { fuel: 0.1715, metals: 0.0035, food: 0.1907 },
+      { food: 0.1907, fuel: 0.1715, metals: 0.0035 },
       2024,
       {
         at: words(
           'World Bank ',
-          { fuel: 'TM.VAL.FUEL.ZS.UN', metals: 'TM.VAL.MMTL.ZS.UN', food: 'TM.VAL.FOOD.ZS.UN' },
+          { food: 'TM.VAL.FOOD.ZS.UN', fuel: 'TM.VAL.FUEL.ZS.UN', metals: 'TM.VAL.MMTL.ZS.UN' },
           ' x TM.VAL.MRCH.CD.WT / BM.GSR.GNFS.CD, mean of 2022, 2023, 2024',
         ),
       },
@@ -344,43 +344,43 @@ export const honduras = countryModel({
     countryOwnsAbroad: by.abroad.countryOwnsAbroad.imfIipKinds.of(
       {
         all: 0.5137,
-        direct: 0.1483,
-        shares: 0.00496,
         bonds: 0.02561,
+        derivatives: 0,
+        direct: 0.1483,
         loans: 0.07711,
         reserves: 0.2577,
-        derivatives: 0,
+        shares: 0.00496,
       },
       2025,
     ),
     countryOwesAbroad: by.abroad.countryOwesAbroad.of(
-      { all: 0.8375, direct: 0.378, shares: 0, bonds: 0.07141, loans: 0.388, derivatives: 0 },
+      { all: 0.8375, bonds: 0.07141, derivatives: 0, direct: 0.378, loans: 0.388, shares: 0 },
       2025,
     ),
     earns: by.abroad.earns.of(
-      { all: 0.01649, direct: 0.004167, shares: 0, bonds: 0.005809, loans: 0.006513 },
+      { all: 0.01649, bonds: 0.005809, direct: 0.004167, loans: 0.006513, shares: 0 },
       2025,
       {
         at: words(
           'IMF BOP, HND, CD_T, ',
           {
             all: '_T_F_D4P,',
-            direct: 'D_F_D4P,',
-            shares: 'P_F5_D4S,',
             bonds: 'P_F3_D41,',
+            direct: 'D_F_D4P,',
             loans: 'O_F_D4P,',
+            shares: 'P_F5_D4S,',
           },
           ' US dollars, 2025',
         ),
       },
     ),
     pays: by.abroad.pays.of(
-      { all: 0.08261, direct: 0.06421, shares: 0, bonds: 0.004071, loans: 0.01432 },
+      { all: 0.08261, bonds: 0.004071, direct: 0.06421, loans: 0.01432, shares: 0 },
       2025,
     ),
     rateOfOtherBanks: estimatedBy(method.policyRateAbroad),
     stateDebtAbroadIn: by.abroad.stateDebtAbroadIn.of(
-      { USD: 0.9396, EUR: 0.02003, other: 0.04032 },
+      { other: 0.04032, EUR: 0.02003, USD: 0.9396 },
       2025,
       {
         note: words(
@@ -397,9 +397,8 @@ export const honduras = countryModel({
     countryOwesAbroadIn: estimatedBy(method.currencySharesFilled),
     agreements: by.abroad.agreements.wtoRta.of(
       {
-        rta_1098: 2021,
-        rta_151: 1962,
         rta_27: 2006,
+        rta_151: 1962,
         rta_416: 2009,
         rta_511: 2008,
         rta_676: 2013,
@@ -409,15 +408,15 @@ export const honduras = countryModel({
         rta_863: 2013,
         rta_901: 2019,
         rta_911: 2014,
+        rta_1098: 2021,
       },
       2026,
       {
         at: words(
           'Export of all agreements, sheet 1, RTA ID ',
           {
-            rta_1098: '1098,',
-            rta_151: '151,',
             rta_27: '27,',
+            rta_151: '151,',
             rta_416: '416,',
             rta_511: '511,',
             rta_676: '676,',
@@ -427,14 +426,14 @@ export const honduras = countryModel({
             rta_863: '863,',
             rta_901: '901,',
             rta_911: '911,',
+            rta_1098: '1098,',
           },
           ' columns Current signatories, Type and Entry into Force',
         ),
         note: {
-          rta_1098: 'United Kingdom - Central America: free trade in goods.',
-          rta_151: 'Central American Common Market (CACM): a customs union.',
           rta_27:
             'Dominican Republic - Central America - United States Free Trade Agreement (CAFTA-DR): free trade in goods.',
+          rta_151: 'Central American Common Market (CACM): a customs union.',
           rta_416: 'Panama - Honduras (Panama - Central America): free trade in goods.',
           rta_511: 'Chile - Honduras (Chile - Central America): free trade in goods.',
           rta_676: 'EU - Central America: free trade in goods.',
@@ -445,6 +444,7 @@ export const honduras = countryModel({
           rta_863: 'Mexico - Central America: free trade in goods.',
           rta_901: 'Korea, Republic of - Central America: free trade in goods.',
           rta_911: 'Canada - Honduras: free trade in goods.',
+          rta_1098: 'United Kingdom - Central America: free trade in goods.',
         },
       },
     ),
@@ -453,14 +453,18 @@ export const honduras = countryModel({
   links: {
     sellsTo: table.links.sellsTo.HND,
     holdsStateBondsOf: joined(
-      by.links.holdsStateBondsOf.imfHoldings.of({ CRI: 40_290_000 }, 2025, {
+      by.links.holdsStateBondsOf.imfHoldings.of({ other: 33_700_000 }, 2025),
+      by.links.holdsStateBondsOf.imfHoldingsMeasured.of({ CRI: 40_290_000 }, 2025, {
         at: 'IMF PIP (formerly CPIS), HND on CRI, debt securities, issuer general government (S13), end of 2025',
         note: 'Bonds of the state of CRI held by residents of HND, end of 2025, as HND reports them.',
       }),
-      by.links.holdsStateBondsOf.imfHoldingsPairsFloor.of({ other: 33_700_000 }, 2025),
     ),
     holdsBondsOf: joined(
-      by.links.holdsBondsOf.imfHoldings.of(
+      by.links.holdsBondsOf.imfHoldings.of({ other: 72_660_000 }, 2025, {
+        at: 'Sum of 222 smaller pairs of the same source',
+        note: 'All partners each below 0.1% of the GDP of HND, 222 of them, added up.',
+      }),
+      by.links.holdsBondsOf.imfHoldingsMeasured.of(
         { CRI: 42_290_000, PAN: 65_330_000, SLV: 211_000_000, USA: 314_700_000 },
         2025,
         {
@@ -472,19 +476,18 @@ export const honduras = countryModel({
           }),
         },
       ),
-      by.links.holdsBondsOf.imfHoldingsPairsFloor.of({ other: 72_660_000 }, 2025, {
-        at: 'Sum of 222 smaller pairs of the same source',
-        note: 'All partners each below 0.1% of the GDP of HND, 222 of them, added up.',
-      }),
     ),
     holdsSharesOf: joined(
+      by.links.holdsSharesOf.imfHoldings.of({ other: 7_903_000 }, 2025),
       by.links.holdsSharesOf.imfHoldingsMeasured.of({ USA: 92_550_000 }, 2025, {
         at: 'IMF PIP (formerly CPIS), HND on USA, equity and investment fund shares, all issuers, end of 2025',
       }),
-      by.links.holdsSharesOf.imfHoldings.of({ other: 7_903_000 }, 2025),
     ),
     ownsCompaniesIn: joined(
-      by.links.ownsCompaniesIn.imfDip.of(
+      by.links.ownsCompaniesIn.imfDip.of({ other: 12_530_000 }, 2025, {
+        note: 'All pairs come to 3 billion dollars, and the total of direct investment abroad in the record by kind to 5.9 billion dollars (2025), a difference of -2.9 billion dollars. Two things make that total larger: it leaves in the loans that companies abroad gave to their owners here, which this table takes off, and some countries value companies there at market prices and here by the books, as the USA does.',
+      }),
+      by.links.ownsCompaniesIn.imfDipMeasured.of(
         {
           CRI: 227_100_000,
           GTM: 524_900_000,
@@ -503,9 +506,6 @@ export const honduras = countryModel({
           },
         },
       ),
-      by.links.ownsCompaniesIn.imfDipCompaniesOther.of({ other: 12_530_000 }, 2025, {
-        note: 'All pairs come to 3 billion dollars, and the total of direct investment abroad in the record by kind to 5.9 billion dollars (2025), a difference of -2.9 billion dollars. Two things make that total larger: it leaves in the loans that companies abroad gave to their owners here, which this table takes off, and some countries value companies there at market prices and here by the books, as the USA does.',
-      }),
     ),
   },
 
@@ -597,7 +597,7 @@ export const honduras = countryModel({
   farms: {
     capitalPerWorker: estimatedBy(method.farmCapital),
     workers: by.farms.workers.of(
-      { employees: 0.6133, employers: 0.0746, alone: 0.2396, helping: 0.07248 },
+      { alone: 0.2396, employees: 0.6133, employers: 0.0746, helping: 0.07248 },
       2025,
       { at: 'EMP_TEMP_SEX_STE_ECO_NB, BX:504, ECO_AGGREGATE_AGR, 2025' },
     ),
@@ -669,8 +669,8 @@ export const honduras = countryModel({
     livesAs: by.households.livesAs.of(
       {
         alone: 0.02218,
-        couple: 0.05223,
         couple_children: 0.4594,
+        couple: 0.05223,
         parent_alone: 0.0798,
         wider: 0.3864,
       },
@@ -680,8 +680,8 @@ export const honduras = countryModel({
           'GED_TWAP_HHT_NB, BX:504, ',
           {
             alone: 'HHT_AGGREGATE_O,',
-            couple: 'HHT_AGGREGATE_C,',
             couple_children: 'HHT_AGGREGATE_K,',
+            couple: 'HHT_AGGREGATE_C,',
             parent_alone: 'HHT_AGGREGATE_L,',
             wider: 'HHT_AGGREGATE_E,',
           },
@@ -691,19 +691,19 @@ export const honduras = countryModel({
     ),
     atWorkByHousehold: by.households.atWorkByHousehold.of(
       {
-        women: {
-          alone: 0.5834,
-          couple: 0.5133,
-          couple_children: 0.3904,
-          parent_alone: 0.6707,
-          wider: 0.5307,
-        },
         men: {
           alone: 0.7774,
-          couple: 0.9123,
           couple_children: 0.9301,
+          couple: 0.9123,
           parent_alone: 0.947,
           wider: 0.8331,
+        },
+        women: {
+          alone: 0.5834,
+          couple_children: 0.3904,
+          couple: 0.5133,
+          parent_alone: 0.6707,
+          wider: 0.5307,
         },
       },
       2024,
@@ -711,16 +711,16 @@ export const honduras = countryModel({
         at: words(
           'GED_PEPR_SEX_HHT_CHL_RT, BX:504, ',
           {
-            'women.alone': 'SEX_F, HHT_AGGREGATE_O,',
             'men.alone': 'SEX_M, HHT_AGGREGATE_O,',
-            'women.couple': 'SEX_F, HHT_AGGREGATE_C,',
-            'men.couple': 'SEX_M, HHT_AGGREGATE_C,',
-            'women.couple_children': 'SEX_F, HHT_AGGREGATE_K,',
             'men.couple_children': 'SEX_M, HHT_AGGREGATE_K,',
-            'women.parent_alone': 'SEX_F, HHT_AGGREGATE_L,',
+            'men.couple': 'SEX_M, HHT_AGGREGATE_C,',
             'men.parent_alone': 'SEX_M, HHT_AGGREGATE_L,',
-            'women.wider': 'SEX_F, HHT_AGGREGATE_E,',
             'men.wider': 'SEX_M, HHT_AGGREGATE_E,',
+            'women.alone': 'SEX_F, HHT_AGGREGATE_O,',
+            'women.couple_children': 'SEX_F, HHT_AGGREGATE_K,',
+            'women.couple': 'SEX_F, HHT_AGGREGATE_C,',
+            'women.parent_alone': 'SEX_F, HHT_AGGREGATE_L,',
+            'women.wider': 'SEX_F, HHT_AGGREGATE_E,',
           },
           ' 2024',
         ),

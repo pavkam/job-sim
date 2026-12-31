@@ -33,13 +33,13 @@ export const libya = countryModel({
     suicides: by.population.suicides.of(5, 2021),
     beliefs: by.population.beliefs.of(
       {
-        christian: 0.027,
-        muslim: 0.966,
-        unaffiliated: 0.005,
+        other: 0.01,
         buddhist: 0.005,
+        christian: 0.027,
         hindu: 0.005,
         jewish: 0.005,
-        other: 0.01,
+        muslim: 0.966,
+        unaffiliated: 0.005,
       },
       2020,
       {
@@ -119,7 +119,7 @@ export const libya = countryModel({
       method.detailPublishedNurses,
       method.detailSplitUs,
     ),
-    pay: estimatedBy(method.healthPayRelation, method.payByOccupationUsSpread),
+    pay: estimatedBy(method.payByOccupationUsSpread, method.healthPayRelation),
     byIsco: by.jobs.byIsco.of(
       {
         '1': 129_759,
@@ -213,19 +213,19 @@ export const libya = countryModel({
   taxation: normalTaxation.adjusted({
     brings: by.taxation.brings.imfWorld.of(
       {
-        income: 0,
-        social: 0,
-        profit: 0,
-        consumption: 0,
-        property: 0,
-        trade: 0.0015376,
         other: 0.0108895,
+        consumption: 0,
+        income: 0,
+        profit: 0,
+        property: 0,
+        social: 0,
+        trade: 0.0015376,
       },
       2025,
       {
         at: words(
           'IMF WoRLD, sector S1311MIXED, 2024: taxes G11 + social security contributions G121, 1.22% of GDP; this kind is ',
-          { trade: '12.4%', other: '87.6%', rest: '0.0%' },
+          { other: '87.6%', trade: '12.4%', rest: '0.0%' },
           ' of the taxes, applied to tax_revenue',
         ),
         note: {
@@ -289,24 +289,24 @@ export const libya = countryModel({
     exportsBilledIn: estimatedBy(method.billedFill),
     importsBilledIn: estimatedBy(method.billedFill),
     soldAtWorldPrice: by.abroad.soldAtWorldPrice.of(
-      { fuel: 0.9287, metals: 0.0088, food: 0.0017 },
+      { food: 0.0017, fuel: 0.9287, metals: 0.0088 },
       2019,
       {
         at: words(
           'World Bank ',
-          { fuel: 'TX.VAL.FUEL.ZS.UN', metals: 'TX.VAL.MMTL.ZS.UN', food: 'TX.VAL.FOOD.ZS.UN' },
+          { food: 'TX.VAL.FOOD.ZS.UN', fuel: 'TX.VAL.FUEL.ZS.UN', metals: 'TX.VAL.MMTL.ZS.UN' },
           ' x TX.VAL.MRCH.CD.WT / BX.GSR.GNFS.CD, mean of 2017, 2018, 2019',
         ),
         note: 'Old: the country has not reported its trade since 2019.',
       },
     ),
     boughtAtWorldPrice: by.abroad.boughtAtWorldPrice.of(
-      { fuel: 0.0999, metals: 0.0092, food: 0.17 },
+      { food: 0.17, fuel: 0.0999, metals: 0.0092 },
       2019,
       {
         at: words(
           'World Bank ',
-          { fuel: 'TM.VAL.FUEL.ZS.UN', metals: 'TM.VAL.MMTL.ZS.UN', food: 'TM.VAL.FOOD.ZS.UN' },
+          { food: 'TM.VAL.FOOD.ZS.UN', fuel: 'TM.VAL.FUEL.ZS.UN', metals: 'TM.VAL.MMTL.ZS.UN' },
           ' x TM.VAL.MRCH.CD.WT / BM.GSR.GNFS.CD, mean of 2017, 2018, 2019',
         ),
         note: 'Old: the country has not reported its trade since 2019.',
@@ -314,21 +314,21 @@ export const libya = countryModel({
     ),
     countryOwnsAbroad: by.abroad.countryOwnsAbroad.wbReserves.of({ reserves: 2.349 }, 2025),
     earns: by.abroad.earns.of(
-      { all: 0.09178, direct: 0.01274, shares: 0.01466, bonds: 0, loans: 0.06438, reserves: 0 },
+      { all: 0.09178, bonds: 0, direct: 0.01274, loans: 0.06438, reserves: 0, shares: 0.01466 },
       2023,
     ),
-    pays: by.abroad.pays.of({ all: 0.04161, direct: 0.04161, shares: 0, bonds: 0, loans: 0 }, 2023),
+    pays: by.abroad.pays.of({ all: 0.04161, bonds: 0, direct: 0.04161, loans: 0, shares: 0 }, 2023),
     rateOfOtherBanks: estimatedBy(method.policyRateAbroad),
-    agreements: by.abroad.agreements.wtoRta.of({ rta_146: 1989, rta_16: 1998 }, 2026, {
+    agreements: by.abroad.agreements.wtoRta.of({ rta_16: 1998, rta_146: 1989 }, 2026, {
       at: words(
         'Export of all agreements, sheet 1, RTA ID ',
-        { rta_146: '146,', rta_16: '16,' },
+        { rta_16: '16,', rta_146: '146,' },
         ' columns Current signatories, Type and Entry into Force',
       ),
       note: {
+        rta_16: 'Pan-Arab Free Trade Area (PAFTA): free trade in goods.',
         rta_146:
           'Global System of Trade Preferences among Developing Countries (GSTP): lower customs on some goods.',
-        rta_16: 'Pan-Arab Free Trade Area (PAFTA): free trade in goods.',
       },
     }),
   },
@@ -336,7 +336,10 @@ export const libya = countryModel({
   links: {
     sellsTo: estimatedBy(method.tradeScaled),
     ownsCompaniesIn: joined(
-      by.links.ownsCompaniesIn.imfDip.of(
+      by.links.ownsCompaniesIn.imfDip.of({ other: 231_300_000 }, 2025, {
+        at: 'IMF DIP, reported by partners, INWD_D_NETLA_FALL_ALL, counterpart LBY, sum of 67 small pairs',
+      }),
+      by.links.ownsCompaniesIn.imfDipMeasured.of(
         {
           BHR: 3_609_000_000,
           CHN: 46_170_000,
@@ -351,9 +354,6 @@ export const libya = countryModel({
         },
         2025,
       ),
-      by.links.ownsCompaniesIn.imfDipCompaniesOther.of({ other: 231_300_000 }, 2025, {
-        at: 'IMF DIP, reported by partners, INWD_D_NETLA_FALL_ALL, counterpart LBY, sum of 67 small pairs',
-      }),
     ),
   },
 
@@ -398,7 +398,7 @@ export const libya = countryModel({
     }),
     imports: by.economy.imports.unSnaMainAggregates.of(0.291667, 2024, {
       at: 'UNdata, National Accounts Estimates of Main Aggregates, GDP by type of expenditure, US dollars: share of GDP, year 2024',
-      note: note.imports3,
+      note: note.imports2,
     }),
     goesToWorkers: by.economy.goesToWorkers.of(0.4428, 2025),
     wearsOutWithoutHomes: estimatedBy(method.wearWithoutHomes),
@@ -419,7 +419,7 @@ export const libya = countryModel({
     workForThemselves: estimatedBy(method.fillMedian),
     workers: estimatedBy(method.sectorSplitCluster),
     soldToHouseholds: estimatedBy(method.fillMedian),
-    soldAbroad: estimatedBy(method.miningExportShare, method.fillMedian),
+    soldAbroad: estimatedBy(method.fillMedian, method.miningExportShare),
     groups: estimatedBy(method.groupBySectorCluster),
     buildsFor: estimatedBy(method.constructionShareFill),
     capital: estimatedBy(method.capitalFill),

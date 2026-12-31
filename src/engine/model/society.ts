@@ -60,7 +60,7 @@ export interface SocietySetup {
 /**
  * Babies born in a year, girls and boys, and how many more of each thousand die before their first birthday for each 1% that
  * income per person is below its usual path (Baird, Friedman and Schady). Only for the countries of their study: those are the
- * countries with infant mortality by sex in data/facts (scripts/data/infant_deaths.mjs). Elsewhere undefined, and nothing moves.
+ * countries with infant mortality by sex (scripts/data/infant_deaths.mjs). Elsewhere undefined, and nothing moves.
  */
 export interface Infants {
   readonly girlsBorn: number;

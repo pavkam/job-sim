@@ -12,11 +12,17 @@ export const ages = measures(
   { '0_14': 'SP.POP.0014.TO.ZS', '15_64': 'SP.POP.1564.TO.ZS', '65_plus': 'SP.POP.65UP.TO.ZS' },
   { error: noneKnown },
 );
-export const netMigration = models(
-  'a year',
-  from.wbNetMigration,
-  'World Bank SM.POP.NETM over SP.POP.TOTL, mean of 2015-{year} (10 years)',
-  { error: noneKnown, note: note.netMigrationRate, method: method.netMigrationRate },
+export const suicides = models(
+  'per 100,000',
+  from.wbWdiSuicide,
+  'World Bank WDI indicator SH.STA.SUIC.P5',
+  { error: noneKnown, note: note.suicideRate2 },
+);
+export const yearsOfLife = models(
+  'years',
+  from.wbWdiLifeExpectancy,
+  'World Bank WDI indicator SP.DYN.LE00.IN',
+  { error: noneKnown, note: note.lifeExpectancy },
 );
 export const middleAgeOfAdults = models(
   'years',
@@ -30,22 +36,10 @@ export const yearsLeftAtMiddleAge = models(
   'World Population Prospects 2024, medium variant, {year}, both sexes: life expectancy at exact age, between the two nearest fifth birthdays',
   { error: noneKnown, note: note.yearsLeftAtMiddleAge, method: method.lifeYears },
 );
-export const yearsOfLife = models(
-  'years',
-  from.wbWdiLifeExpectancy,
-  'World Bank WDI indicator SP.DYN.LE00.IN',
-  { error: noneKnown, note: note.lifeExpectancy },
-);
-export const suicides = models(
-  'per 100,000',
-  from.wbWdiSuicide,
-  'World Bank WDI indicator SH.STA.SUIC.P5',
-  { error: noneKnown, note: note.suicideRate4 },
-);
 export const beliefs = models(
   'share',
   from.ciaFactbook2026,
-  'The World Factbook, edition of January 2026, north-america/us, People and Society: Religions',
+  'The World Factbook, edition of January 2026, south-asia/af, People and Society: Religions',
   {
     error: noneKnown,
     note: 'The Factbook lists: Evangelical 55%, Roman Catholic 33.4%, none 10.1%, unspecified 1.5% ({year} est.). We add up the groups it names into seven.',
@@ -60,6 +54,12 @@ export const cameFrom = models(
     error: noneKnown,
     note: 'Share of the people born abroad who live here that were born in {cell}',
   },
+);
+export const netMigration = models(
+  'a year',
+  from.wbNetMigration,
+  'World Bank SM.POP.NETM over SP.POP.TOTL, mean of 2015-{year} (10 years)',
+  { error: noneKnown, note: note.netMigrationRate, method: method.netMigrationRate },
 );
 export const girlsLostInFirstYear = models(
   'share',

@@ -31,7 +31,7 @@ export const republicOfTheCongo = countryModel({
     deathsOfWorkingAge: estimatedBy(method.workingAgeDeathsFromAdultMortality),
     suicides: by.population.suicides.of(6.71, 2021),
     beliefs: by.population.beliefs.of(
-      { christian: 0.768, muslim: 0.016, unaffiliated: 0.113, other: 0.103 },
+      { other: 0.103, christian: 0.768, muslim: 0.016, unaffiliated: 0.113 },
       2007,
       {
         at: 'The World Factbook, edition of January 2026, africa/cf, People and Society: Religions',
@@ -98,7 +98,7 @@ export const republicOfTheCongo = countryModel({
         method.detailSplitUs,
       ),
     ),
-    pay: estimatedBy(method.healthPayRelation, method.payByOccupationUsSpread),
+    pay: estimatedBy(method.payByOccupationUsSpread, method.healthPayRelation),
     byIsco: by.jobs.byIsco.of(
       {
         '1': 1797,
@@ -194,26 +194,26 @@ export const republicOfTheCongo = countryModel({
   taxation: normalTaxation.adjusted({
     brings: by.taxation.brings.oecdTaxes.of(
       {
-        income: 0.0228311,
-        social: 0,
-        profit: 0.0119338,
-        consumption: 0.0466344,
-        property: 0.00287956,
-        trade: 0.0207987,
         other: 0.00147121,
+        consumption: 0.0466344,
+        income: 0.0228311,
+        profit: 0.0119338,
+        property: 0.00287956,
+        social: 0,
+        trade: 0.0207987,
       },
       2025,
       {
         at: words(
           'OECD Global Revenue Statistics (DF_RSGLOBAL), sector S1311, 2024, 11.04% of GDP; this kind is ',
           {
-            income: '21.4%',
-            social: '0.0%',
-            profit: '11.2%',
-            consumption: '43.8%',
-            property: '2.7%',
-            trade: '19.5%',
             other: '1.4%',
+            consumption: '43.8%',
+            income: '21.4%',
+            profit: '11.2%',
+            property: '2.7%',
+            social: '0.0%',
+            trade: '19.5%',
           },
           ' of the taxes, applied to tax_revenue',
         ),
@@ -271,31 +271,31 @@ export const republicOfTheCongo = countryModel({
     sentHome: by.abroad.sentHome.of(0.0029651, 2021),
     sentAway: by.abroad.sentAway.of(0.00528298, 2021),
     exportsBilledIn: by.abroad.exportsBilledIn.of(
-      { USD: 0.2514, EUR: 0.005, own: 0.7435, other: 0.0001 },
+      { other: 0.0001, EUR: 0.005, own: 0.7435, USD: 0.2514 },
       2023,
     ),
     importsBilledIn: by.abroad.importsBilledIn.of(
-      { USD: 0.5604, EUR: 0.3304, own: 0.105, other: 0.0042 },
+      { other: 0.0042, EUR: 0.3304, own: 0.105, USD: 0.5604 },
       2023,
     ),
     soldAtWorldPrice: by.abroad.soldAtWorldPrice.of(
-      { fuel: 0.627, metals: 0.0215, food: 0.0048 },
+      { food: 0.0048, fuel: 0.627, metals: 0.0215 },
       2021,
       {
         at: words(
           'World Bank ',
-          { fuel: 'TX.VAL.FUEL.ZS.UN', metals: 'TX.VAL.MMTL.ZS.UN', food: 'TX.VAL.FOOD.ZS.UN' },
+          { food: 'TX.VAL.FOOD.ZS.UN', fuel: 'TX.VAL.FUEL.ZS.UN', metals: 'TX.VAL.MMTL.ZS.UN' },
           ' x TX.VAL.MRCH.CD.WT / BX.GSR.GNFS.CD, mean of 2019, 2020, 2021',
         ),
       },
     ),
     boughtAtWorldPrice: by.abroad.boughtAtWorldPrice.of(
-      { fuel: 0.02, metals: 0.0055, food: 0.154 },
+      { food: 0.154, fuel: 0.02, metals: 0.0055 },
       2021,
       {
         at: words(
           'World Bank ',
-          { fuel: 'TM.VAL.FUEL.ZS.UN', metals: 'TM.VAL.MMTL.ZS.UN', food: 'TM.VAL.FOOD.ZS.UN' },
+          { food: 'TM.VAL.FOOD.ZS.UN', fuel: 'TM.VAL.FUEL.ZS.UN', metals: 'TM.VAL.MMTL.ZS.UN' },
           ' x TM.VAL.MRCH.CD.WT / BM.GSR.GNFS.CD, mean of 2019, 2020, 2021',
         ),
       },
@@ -303,22 +303,22 @@ export const republicOfTheCongo = countryModel({
     countryOwnsAbroad: by.abroad.countryOwnsAbroad.wbReserves.of({ reserves: 0.04825 }, 2024),
     rateOfOtherBanks: estimatedBy(method.policyRateAbroad),
     stateDebtAbroadIn: by.abroad.stateDebtAbroadIn.of(
-      { USD: 0.7947, EUR: 0.05727, other: 0.1481 },
+      { other: 0.1481, EUR: 0.05727, USD: 0.7947 },
       2025,
     ),
     agreements: by.abroad.agreements.wtoRta.of(
-      { rta_1086: 2019, rta_1365: 2026, rta_95: 1999 },
+      { rta_95: 1999, rta_1086: 2019, rta_1365: 2026 },
       2026,
       {
         at: words(
           'Export of all agreements, sheet 1, RTA ID ',
-          { rta_1086: '1086,', rta_1365: '1365,', rta_95: '95,' },
+          { rta_95: '95,', rta_1086: '1086,', rta_1365: '1365,' },
           ' columns Current signatories, Type and Entry into Force',
         ),
         note: {
+          rta_95: 'Economic and Monetary Community of Central Africa (CEMAC): a customs union.',
           rta_1086: 'African Continental Free Trade Area (AfCFTA): free trade in goods.',
           rta_1365: 'China - Congo: free trade in goods.',
-          rta_95: 'Economic and Monetary Community of Central Africa (CEMAC): a customs union.',
         },
       },
     ),
@@ -378,7 +378,7 @@ export const republicOfTheCongo = countryModel({
     workForThemselves: estimatedBy(method.fillMedian),
     workers: estimatedBy(method.sectorSplitCluster),
     soldToHouseholds: estimatedBy(method.fillMedian),
-    soldAbroad: estimatedBy(method.miningExportShare, method.fillMedian),
+    soldAbroad: estimatedBy(method.fillMedian, method.miningExportShare),
     groups: estimatedBy(method.groupBySectorCluster),
     buildsFor: estimatedBy(method.constructionShareFill),
     capital: estimatedBy(method.capitalFill),

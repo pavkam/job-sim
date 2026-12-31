@@ -32,7 +32,7 @@ export const iraq = countryModel({
     }),
     deathsOfWorkingAge: estimatedBy(method.workingAgeDeathsFromAdultMortality),
     suicides: by.population.suicides.of(2.97, 2021),
-    beliefs: by.population.beliefs.of({ christian: 0.01, muslim: 0.965, other: 0.025 }, 2015, {
+    beliefs: by.population.beliefs.of({ other: 0.025, christian: 0.01, muslim: 0.965 }, 2015, {
       at: 'The World Factbook, edition of January 2026, middle-east/iz, People and Society: Religions',
       note: 'The Factbook lists: Muslim (official) 95-98% (Shia 61-64%, Sunni 29-34%), Christian 1% (includes Catholic, Orthodox, Protestant, Assyrian Church of the East), other 1-4% (2015 est.). We add up the groups it names into seven.',
     }),
@@ -120,7 +120,7 @@ export const iraq = countryModel({
       by.jobs.workers.of({ doctors: 0.004258 }, 2022),
       estimatedBy(method.occupationSplitOwn, method.detailPublishedNurses, method.detailSplitUs),
     ),
-    pay: estimatedBy(method.healthPayRelation, method.payByOccupationUsSpread),
+    pay: estimatedBy(method.payByOccupationUsSpread, method.healthPayRelation),
     byIsco: by.jobs.byIsco.of(
       {
         '1': 93_937,
@@ -222,26 +222,26 @@ export const iraq = countryModel({
   taxation: normalTaxation.adjusted({
     brings: by.taxation.brings.imfWorld.of(
       {
-        income: 0.00182953,
-        social: 0,
-        profit: 0.00691538,
-        consumption: 0.000221437,
-        property: 0.000802892,
-        trade: 0.00514724,
         other: 0.000614958,
+        consumption: 0.000221437,
+        income: 0.00182953,
+        profit: 0.00691538,
+        property: 0.000802892,
+        social: 0,
+        trade: 0.00514724,
       },
       2025,
       {
         at: words(
           'IMF WoRLD, sector S1311MIXED, 2024: taxes G11 + social contributions as revenue G1 less taxes G11, grants G13 and other revenue G14, 1.66% of GDP; this kind is ',
           {
-            income: '11.8%',
-            social: '0.0%',
-            profit: '44.5%',
-            consumption: '1.4%',
-            property: '5.2%',
-            trade: '33.1%',
             other: '4.0%',
+            consumption: '1.4%',
+            income: '11.8%',
+            profit: '44.5%',
+            property: '5.2%',
+            social: '0.0%',
+            trade: '33.1%',
           },
           ' of the taxes, applied to tax_revenue',
         ),
@@ -306,23 +306,23 @@ export const iraq = countryModel({
     exportsBilledIn: estimatedBy(method.billedFill),
     importsBilledIn: estimatedBy(method.billedFill),
     soldAtWorldPrice: by.abroad.soldAtWorldPrice.of(
-      { fuel: 0.9135, metals: 0.0002, food: 0.0034 },
+      { food: 0.0034, fuel: 0.9135, metals: 0.0002 },
       2024,
       {
         at: words(
           'World Bank ',
-          { fuel: 'TX.VAL.FUEL.ZS.UN', metals: 'TX.VAL.MMTL.ZS.UN', food: 'TX.VAL.FOOD.ZS.UN' },
+          { food: 'TX.VAL.FOOD.ZS.UN', fuel: 'TX.VAL.FUEL.ZS.UN', metals: 'TX.VAL.MMTL.ZS.UN' },
           ' x TX.VAL.MRCH.CD.WT / BX.GSR.GNFS.CD, mean of 2022, 2023, 2024',
         ),
       },
     ),
     boughtAtWorldPrice: by.abroad.boughtAtWorldPrice.of(
-      { fuel: 0.1268, metals: 0.0129, food: 0.1271 },
+      { food: 0.1271, fuel: 0.1268, metals: 0.0129 },
       2024,
       {
         at: words(
           'World Bank ',
-          { fuel: 'TM.VAL.FUEL.ZS.UN', metals: 'TM.VAL.MMTL.ZS.UN', food: 'TM.VAL.FOOD.ZS.UN' },
+          { food: 'TM.VAL.FOOD.ZS.UN', fuel: 'TM.VAL.FUEL.ZS.UN', metals: 'TM.VAL.MMTL.ZS.UN' },
           ' x TM.VAL.MRCH.CD.WT / BM.GSR.GNFS.CD, mean of 2022, 2023, 2024',
         ),
       },
@@ -331,21 +331,21 @@ export const iraq = countryModel({
     earns: by.abroad.earns.of(
       {
         all: 0.01305,
-        direct: 0.0004565,
-        shares: 0,
         bonds: 0.000006814,
+        direct: 0.0004565,
         loans: 0.000756,
         reserves: 0.01183,
+        shares: 0,
       },
       2025,
     ),
     pays: by.abroad.pays.of(
-      { all: 0.0136, direct: 0.01193, shares: 0, bonds: 0, loans: 0.00167 },
+      { all: 0.0136, bonds: 0, direct: 0.01193, loans: 0.00167, shares: 0 },
       2025,
     ),
     rateOfOtherBanks: estimatedBy(method.policyRateAbroad),
     stateDebtAbroadIn: by.abroad.stateDebtAbroadIn.of(
-      { USD: 0.4841, EUR: 0.08567, other: 0.4303 },
+      { other: 0.4303, EUR: 0.08567, USD: 0.4841 },
       2025,
       {
         note: words(
@@ -358,16 +358,16 @@ export const iraq = countryModel({
         ),
       },
     ),
-    agreements: by.abroad.agreements.wtoRta.of({ rta_146: 1989, rta_16: 1998 }, 2026, {
+    agreements: by.abroad.agreements.wtoRta.of({ rta_16: 1998, rta_146: 1989 }, 2026, {
       at: words(
         'Export of all agreements, sheet 1, RTA ID ',
-        { rta_146: '146,', rta_16: '16,' },
+        { rta_16: '16,', rta_146: '146,' },
         ' columns Current signatories, Type and Entry into Force',
       ),
       note: {
+        rta_16: 'Pan-Arab Free Trade Area (PAFTA): free trade in goods.',
         rta_146:
           'Global System of Trade Preferences among Developing Countries (GSTP): lower customs on some goods.',
-        rta_16: 'Pan-Arab Free Trade Area (PAFTA): free trade in goods.',
       },
     }),
   },
@@ -375,12 +375,12 @@ export const iraq = countryModel({
   links: {
     sellsTo: estimatedBy(method.tradeScaled),
     ownsCompaniesIn: joined(
-      by.links.ownsCompaniesIn.imfDip.of({ NLD: -394800000 }, 2025, {
+      by.links.ownsCompaniesIn.imfDip.of({ other: 484_200_000 }, 2025, {
+        at: 'IMF DIP, reported by partners, INWD_D_NETLA_FALL_ALL, counterpart IRQ, sum of 80 small pairs',
+      }),
+      by.links.ownsCompaniesIn.imfDipMeasured.of({ NLD: -394800000 }, 2025, {
         at: 'IMF DIP, NLD, reported, INWD_D_NETLA_FALL_ALL, counterpart IRQ, 2025',
         note: 'IRQ does not report, so this is what NLD reports. Below zero: the companies there lent more to their owners than the stake is worth. Many companies there only pass the money on to other countries.',
-      }),
-      by.links.ownsCompaniesIn.imfDipCompaniesOther.of({ other: 484_200_000 }, 2025, {
-        at: 'IMF DIP, reported by partners, INWD_D_NETLA_FALL_ALL, counterpart IRQ, sum of 80 small pairs',
       }),
     ),
   },
@@ -440,7 +440,7 @@ export const iraq = countryModel({
     ),
     workers: estimatedBy(method.sectorSplitOwn),
     soldToHouseholds: estimatedBy(method.fillMedian),
-    soldAbroad: estimatedBy(method.miningExportShare, method.fillMedian),
+    soldAbroad: estimatedBy(method.fillMedian, method.miningExportShare),
     groups: estimatedBy(method.groupBySector),
     buildsFor: estimatedBy(method.constructionShareFill),
     capital: estimatedBy(method.capitalFill),
@@ -473,7 +473,7 @@ export const iraq = countryModel({
   farms: {
     capitalPerWorker: estimatedBy(method.farmCapital),
     workers: by.farms.workers.of(
-      { employees: 0.1632, employers: 0.06375, alone: 0.4241, helping: 0.349 },
+      { alone: 0.4241, employees: 0.1632, employers: 0.06375, helping: 0.349 },
       2021,
       { at: 'EMP_TEMP_SEX_STE_ECO_NB, BA:16073, ECO_AGGREGATE_AGR, 2021' },
     ),
@@ -576,8 +576,8 @@ export const iraq = countryModel({
     livesAs: by.households.livesAs.of(
       {
         alone: 0.001832,
-        couple: 0.03011,
         couple_children: 0.5851,
+        couple: 0.03011,
         parent_alone: 0.01612,
         wider: 0.3669,
       },
@@ -587,8 +587,8 @@ export const iraq = countryModel({
           'GED_TWAP_HHT_NB, BA:16073, ',
           {
             alone: 'HHT_AGGREGATE_O,',
-            couple: 'HHT_AGGREGATE_C,',
             couple_children: 'HHT_AGGREGATE_K,',
+            couple: 'HHT_AGGREGATE_C,',
             parent_alone: 'HHT_AGGREGATE_L,',
             wider: 'HHT_AGGREGATE_E,',
           },
@@ -598,19 +598,19 @@ export const iraq = countryModel({
     ),
     atWorkByHousehold: by.households.atWorkByHousehold.of(
       {
-        women: {
-          alone: 0.04231,
-          couple: 0.1543,
-          couple_children: 0.09941,
-          parent_alone: 0.1705,
-          wider: 0.1128,
-        },
         men: {
           alone: 0.6309,
-          couple: 0.7855,
           couple_children: 0.885,
+          couple: 0.7855,
           parent_alone: 0.6762,
           wider: 0.7828,
+        },
+        women: {
+          alone: 0.04231,
+          couple_children: 0.09941,
+          couple: 0.1543,
+          parent_alone: 0.1705,
+          wider: 0.1128,
         },
       },
       2021,
@@ -618,16 +618,16 @@ export const iraq = countryModel({
         at: words(
           'GED_PEPR_SEX_HHT_CHL_RT, BA:16073, ',
           {
-            'women.alone': 'SEX_F, HHT_AGGREGATE_O,',
             'men.alone': 'SEX_M, HHT_AGGREGATE_O,',
-            'women.couple': 'SEX_F, HHT_AGGREGATE_C,',
-            'men.couple': 'SEX_M, HHT_AGGREGATE_C,',
-            'women.couple_children': 'SEX_F, HHT_AGGREGATE_K,',
             'men.couple_children': 'SEX_M, HHT_AGGREGATE_K,',
-            'women.parent_alone': 'SEX_F, HHT_AGGREGATE_L,',
+            'men.couple': 'SEX_M, HHT_AGGREGATE_C,',
             'men.parent_alone': 'SEX_M, HHT_AGGREGATE_L,',
-            'women.wider': 'SEX_F, HHT_AGGREGATE_E,',
             'men.wider': 'SEX_M, HHT_AGGREGATE_E,',
+            'women.alone': 'SEX_F, HHT_AGGREGATE_O,',
+            'women.couple_children': 'SEX_F, HHT_AGGREGATE_K,',
+            'women.couple': 'SEX_F, HHT_AGGREGATE_C,',
+            'women.parent_alone': 'SEX_F, HHT_AGGREGATE_L,',
+            'women.wider': 'SEX_F, HHT_AGGREGATE_E,',
           },
           ' 2021',
         ),

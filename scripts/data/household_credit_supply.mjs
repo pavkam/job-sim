@@ -5,8 +5,9 @@
 // World Bank's bad loans; checks the quote of Ciccarelli, Maddaloni and Peydro. Writes data/effects/household_lending.csv
 // and data/sources/household_lending.csv. RESUME=1 reuses the downloads in data/raw. Downloads are data: parsed, never executed.
 import { execFileSync } from 'node:child_process';
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { mkdirSync } from 'node:fs';
 import { curl } from './lib/download.mjs';
+import { existsSync, readFileSync, save, writeFileSync } from './lib/tables.mjs';
 
 const READ = '2026-12-29';
 const UA = 'Mozilla/5.0 (data research)';
@@ -203,3 +204,4 @@ mkdirSync('data/effects', { recursive: true });
 writeFileSync('data/effects/household_lending.csv', 'effect_id,cause,outcome,form,default,low,high,unit,lag_months,applies_to,source_ids,locator,confidence,note\n' + effects.map((e) => e.map(q).join(',')).join('\n') + '\n');
 writeFileSync('data/sources/household_lending.csv', 'source_id,title,publisher,url,accessed,licence\n' + SOURCES.map(([id, title, pub, url, lic]) => [id, title, pub, url, READ, lic].map(q).join(',')).join('\n') + '\n');
 console.log('supply', r3(supplyAll), supplyRange.map(r3), 'n', supplyRows.length, 'demand sum', r3(demandAll), '| tightening', r2(tightAll), tightRange.map(r2), 'n', tightRows.length);
+await save();

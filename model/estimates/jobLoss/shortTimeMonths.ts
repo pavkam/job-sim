@@ -19,15 +19,6 @@ const listMissoc = guesses(
 );
 
 export const shortTimeMonths = {
-  USA: estimated(
-    months(5.984),
-    method.shortTime,
-    from.lawUsaWeeks.at(
-      '"Most states provide up to a maximum of 26 weeks of UC benefits."',
-      2026,
-      '26 weeks in months, the longest that most states pay unemployment benefits. Only in some states',
-    ),
-  ),
   AFG: listOurFill.of(0, 2026),
   AGO: listOurFill.of(0, 2026),
   ALB: listOurFill.of(0, 2026),
@@ -227,6 +218,15 @@ export const shortTimeMonths = {
   UGA: listOurFill.of(0, 2026),
   UKR: listOurFill.of(0, 2026),
   URY: listOurFill.of(0, 2026),
+  USA: estimated(
+    months(5.984),
+    method.shortTime,
+    from.lawUsaWeeks.at(
+      '"Most states provide up to a maximum of 26 weeks of UC benefits."',
+      2026,
+      '26 weeks in months, the longest that most states pay unemployment benefits. Only in some states',
+    ),
+  ),
   UZB: listOurFill.of(0, 2026),
   VCT: listOurFill.of(0, 2026),
   VEN: listOurFill.of(0, 2026),

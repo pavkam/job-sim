@@ -80,7 +80,7 @@ export const sudan = countryModel({
     withoutCitizenshipByGroup: estimatedBy(method.migrantsByGroup),
     ageWithoutCitizenship: estimatedBy(method.noncitizenAge),
     workplaces: by.work.workplaces.iloWorkplaceSize.of(
-      { small: 0.8741, middle: 0.09164, large: 0.03424 },
+      { large: 0.03424, middle: 0.09164, small: 0.8741 },
       2022,
       {
         at: 'EMP_TEMP_SEX_ECO_EST_NB, BA:1603, making, building, mines and power, and market services, 2022',
@@ -106,7 +106,7 @@ export const sudan = countryModel({
         method.detailSplitUs,
       ),
     ),
-    pay: estimatedBy(method.healthPayRelation, method.payByOccupationUsSpread),
+    pay: estimatedBy(method.payByOccupationUsSpread, method.healthPayRelation),
     byIsco: by.jobs.byIsco.of(
       {
         '1': 143_845,
@@ -192,19 +192,19 @@ export const sudan = countryModel({
   taxation: normalTaxation.adjusted({
     brings: by.taxation.brings.imfWorld.of(
       {
-        income: 0.000423398,
-        social: 0,
-        profit: 0.001828,
-        consumption: 0.00978669,
-        property: 0.00000240417,
-        trade: 0.00306079,
         other: 0.00000722399,
+        consumption: 0.00978669,
+        income: 0.000423398,
+        profit: 0.001828,
+        property: 0.00000240417,
+        social: 0,
+        trade: 0.00306079,
       },
       2025,
       {
         at: words(
           'IMF WoRLD, sector S1311MIXED, 2024: taxes G11 + social contributions as revenue G1 less taxes G11, grants G13 and other revenue G14, 1.95% of GDP; this kind is ',
-          { income: '2.8%', profit: '12.1%', consumption: '64.8%', trade: '20.3%', rest: '0.0%' },
+          { consumption: '64.8%', income: '2.8%', profit: '12.1%', trade: '20.3%', rest: '0.0%' },
           ' of the taxes, applied to tax_revenue',
         ),
       },
@@ -274,24 +274,24 @@ export const sudan = countryModel({
     exportsBilledIn: estimatedBy(method.billedFill),
     importsBilledIn: estimatedBy(method.billedFill),
     soldAtWorldPrice: by.abroad.soldAtWorldPrice.of(
-      { fuel: 0.0869, metals: 0.0085, food: 0.3287 },
+      { food: 0.3287, fuel: 0.0869, metals: 0.0085 },
       2018,
       {
         at: words(
           'World Bank ',
-          { fuel: 'TX.VAL.FUEL.ZS.UN', metals: 'TX.VAL.MMTL.ZS.UN', food: 'TX.VAL.FOOD.ZS.UN' },
+          { food: 'TX.VAL.FOOD.ZS.UN', fuel: 'TX.VAL.FUEL.ZS.UN', metals: 'TX.VAL.MMTL.ZS.UN' },
           ' x TX.VAL.MRCH.CD.WT / BX.GSR.GNFS.CD, mean of 2016, 2017, 2018',
         ),
         note: 'Old: the country has not reported its trade since 2018.',
       },
     ),
     boughtAtWorldPrice: by.abroad.boughtAtWorldPrice.of(
-      { fuel: 0.088, metals: 0.0067, food: 0.2736 },
+      { food: 0.2736, fuel: 0.088, metals: 0.0067 },
       2018,
       {
         at: words(
           'World Bank ',
-          { fuel: 'TM.VAL.FUEL.ZS.UN', metals: 'TM.VAL.MMTL.ZS.UN', food: 'TM.VAL.FOOD.ZS.UN' },
+          { food: 'TM.VAL.FOOD.ZS.UN', fuel: 'TM.VAL.FUEL.ZS.UN', metals: 'TM.VAL.MMTL.ZS.UN' },
           ' x TM.VAL.MRCH.CD.WT / BM.GSR.GNFS.CD, mean of 2016, 2017, 2018',
         ),
         note: note.worldPriceShareImports2,
@@ -300,37 +300,37 @@ export const sudan = countryModel({
     earns: by.abroad.earns.of(
       {
         all: 0.00002831,
-        direct: 0.000006788,
-        shares: 0.000001602,
         bonds: 0,
+        direct: 0.000006788,
         loans: 0.00001992,
         reserves: 0,
+        shares: 0.000001602,
       },
       2025,
     ),
     pays: by.abroad.pays.of(
-      { all: 0.04016, direct: 4.357e-7, shares: 0.04016, bonds: 0, loans: 2.025e-7 },
+      { all: 0.04016, bonds: 0, direct: 4.357e-7, loans: 2.025e-7, shares: 0.04016 },
       2025,
     ),
     rateOfOtherBanks: estimatedBy(method.policyRateAbroad),
     stateDebtAbroadIn: by.abroad.stateDebtAbroadIn.of(
-      { USD: 0.4809, EUR: 0.06242, other: 0.4567 },
+      { other: 0.4567, EUR: 0.06242, USD: 0.4809 },
       2025,
     ),
     agreements: by.abroad.agreements.wtoRta.of(
-      { rta_121: 1994, rta_146: 1989, rta_16: 1998 },
+      { rta_16: 1998, rta_121: 1994, rta_146: 1989 },
       2026,
       {
         at: words(
           'Export of all agreements, sheet 1, RTA ID ',
-          { rta_121: '121,', rta_146: '146,', rta_16: '16,' },
+          { rta_16: '16,', rta_121: '121,', rta_146: '146,' },
           ' columns Current signatories, Type and Entry into Force',
         ),
         note: {
+          rta_16: 'Pan-Arab Free Trade Area (PAFTA): free trade in goods.',
           rta_121: 'Common Market for Eastern and Southern Africa (COMESA): a customs union.',
           rta_146:
             'Global System of Trade Preferences among Developing Countries (GSTP): lower customs on some goods.',
-          rta_16: 'Pan-Arab Free Trade Area (PAFTA): free trade in goods.',
         },
       },
     ),
@@ -339,13 +339,13 @@ export const sudan = countryModel({
   links: {
     sellsTo: estimatedBy(method.tradeScaled),
     ownsCompaniesIn: joined(
-      by.links.ownsCompaniesIn.imfDip.of({ BHR: 106_800_000, CIV: 81_830_000 }, 2025),
-      by.links.ownsCompaniesIn.imfDip.of({ SAU: 122_100_000 }, 2023, {
+      by.links.ownsCompaniesIn.imfDip.of({ other: 36_020_000 }, 2025, {
+        at: 'IMF DIP, reported by partners, INWD_D_NETLA_FALL_ALL, counterpart SDN, sum of 72 small pairs',
+      }),
+      by.links.ownsCompaniesIn.imfDipMeasured.of({ BHR: 106_800_000, CIV: 81_830_000 }, 2025),
+      by.links.ownsCompaniesIn.imfDipMeasured.of({ SAU: 122_100_000 }, 2023, {
         at: 'IMF DIP, SAU, reported, INWD_D_NETLA_FALL_ALL, counterpart SDN, 2023',
         note: 'SDN does not report, so this is what SAU reports.',
-      }),
-      by.links.ownsCompaniesIn.imfDipCompaniesOther.of({ other: 36_020_000 }, 2025, {
-        at: 'IMF DIP, reported by partners, INWD_D_NETLA_FALL_ALL, counterpart SDN, sum of 72 small pairs',
       }),
     ),
   },
@@ -405,7 +405,7 @@ export const sudan = countryModel({
     ),
     workers: estimatedBy(method.sectorSplitCluster),
     soldToHouseholds: estimatedBy(method.fillMedian),
-    soldAbroad: estimatedBy(method.miningExportShare, method.fillMedian),
+    soldAbroad: estimatedBy(method.fillMedian, method.miningExportShare),
     groups: estimatedBy(method.groupBySectorCluster),
     buildsFor: estimatedBy(method.constructionShareFill),
     capital: estimatedBy(method.capitalFill),
@@ -437,7 +437,7 @@ export const sudan = countryModel({
 
   farms: {
     workers: by.farms.workers.of(
-      { employees: 0.2743, employers: 0.08255, alone: 0.4158, helping: 0.2274 },
+      { alone: 0.4158, employees: 0.2743, employers: 0.08255, helping: 0.2274 },
       2022,
       { at: 'EMP_TEMP_SEX_STE_ECO_NB, BA:1603, ECO_AGGREGATE_AGR, 2022' },
     ),
@@ -544,8 +544,8 @@ export const sudan = countryModel({
     livesAs: by.households.livesAs.of(
       {
         alone: 0.001183,
-        couple: 0.03206,
         couple_children: 0.587,
+        couple: 0.03206,
         parent_alone: 0.02476,
         wider: 0.355,
       },
@@ -555,8 +555,8 @@ export const sudan = countryModel({
           'GED_TWAP_HHT_NB, BA:1603, ',
           {
             alone: 'HHT_AGGREGATE_O,',
-            couple: 'HHT_AGGREGATE_C,',
             couple_children: 'HHT_AGGREGATE_K,',
+            couple: 'HHT_AGGREGATE_C,',
             parent_alone: 'HHT_AGGREGATE_L,',
             wider: 'HHT_AGGREGATE_E,',
           },
@@ -566,19 +566,19 @@ export const sudan = countryModel({
     ),
     atWorkByHousehold: by.households.atWorkByHousehold.of(
       {
-        women: {
-          alone: 0.6903,
-          couple: 0.201,
-          couple_children: 0.2245,
-          parent_alone: 0.613,
-          wider: 0.2648,
-        },
         men: {
           alone: 1,
-          couple: 0.9326,
           couple_children: 0.9216,
+          couple: 0.9326,
           parent_alone: 0.734,
           wider: 0.7794,
+        },
+        women: {
+          alone: 0.6903,
+          couple_children: 0.2245,
+          couple: 0.201,
+          parent_alone: 0.613,
+          wider: 0.2648,
         },
       },
       2011,
@@ -586,16 +586,16 @@ export const sudan = countryModel({
         at: words(
           'GED_PEPR_SEX_HHT_CHL_RT, BA:1603, ',
           {
-            'women.alone': 'SEX_F, HHT_AGGREGATE_O,',
             'men.alone': 'SEX_M, HHT_AGGREGATE_O,',
-            'women.couple': 'SEX_F, HHT_AGGREGATE_C,',
-            'men.couple': 'SEX_M, HHT_AGGREGATE_C,',
-            'women.couple_children': 'SEX_F, HHT_AGGREGATE_K,',
             'men.couple_children': 'SEX_M, HHT_AGGREGATE_K,',
-            'women.parent_alone': 'SEX_F, HHT_AGGREGATE_L,',
+            'men.couple': 'SEX_M, HHT_AGGREGATE_C,',
             'men.parent_alone': 'SEX_M, HHT_AGGREGATE_L,',
-            'women.wider': 'SEX_F, HHT_AGGREGATE_E,',
             'men.wider': 'SEX_M, HHT_AGGREGATE_E,',
+            'women.alone': 'SEX_F, HHT_AGGREGATE_O,',
+            'women.couple_children': 'SEX_F, HHT_AGGREGATE_K,',
+            'women.couple': 'SEX_F, HHT_AGGREGATE_C,',
+            'women.parent_alone': 'SEX_F, HHT_AGGREGATE_L,',
+            'women.wider': 'SEX_F, HHT_AGGREGATE_E,',
           },
           ' 2011',
         ),

@@ -29,7 +29,7 @@ export const antiguaAndBarbuda = placeOnMap({
     deathsOfWorkingAge: estimatedBy(method.workingAgeDeathsFromAdultMortality),
     suicides: by.population.suicides.of(1.46, 2021),
     beliefs: by.population.beliefs.of(
-      { christian: 0.765, unaffiliated: 0.059, other: 0.177 },
+      { other: 0.177, christian: 0.765, unaffiliated: 0.059 },
       2011,
       {
         at: 'The World Factbook, edition of January 2026, central-america-n-caribbean/ac, People and Society: Religions',
@@ -53,7 +53,7 @@ export const antiguaAndBarbuda = placeOnMap({
     ageWithoutCitizenship: estimatedBy(method.noncitizenAge),
     lowestPay: estimatedBy(method.minimumToMiddle),
     workplaces: by.work.workplaces.iloWorkplaceSize.of(
-      { small: 0.3777, middle: 0.2134, large: 0.4089 },
+      { large: 0.4089, middle: 0.2134, small: 0.3777 },
       2018,
       {
         at: 'EMP_TEMP_SEX_ECO_EST_NB, BA:16714, making, building, mines and power, and market services, 2018',
@@ -131,23 +131,23 @@ export const antiguaAndBarbuda = placeOnMap({
   taxation: {
     brings: by.taxation.brings.oecdTaxes.of(
       {
-        income: 0.0000374425,
-        social: 0.0311712,
-        profit: 0.020066,
-        consumption: 0.117069,
-        property: 0.014478,
-        trade: 0.0228816,
         other: 0,
+        consumption: 0.117069,
+        income: 0.0000374425,
+        profit: 0.020066,
+        property: 0.014478,
+        social: 0.0311712,
+        trade: 0.0228816,
       },
       2025,
       {
         at: words(
           'OECD Global Revenue Statistics (DF_RSGLOBAL), sector S13, 2024, 19.79% of GDP; this kind is ',
           {
-            social: '15.2%',
-            profit: '9.8%',
             consumption: '56.9%',
+            profit: '9.8%',
             property: '7.0%',
+            social: '15.2%',
             trade: '11.1%',
             rest: '0.0%',
           },
@@ -200,38 +200,38 @@ export const antiguaAndBarbuda = placeOnMap({
     countryOwnsAbroad: by.abroad.countryOwnsAbroad.imfIipKinds.of(
       {
         all: 0.7496,
-        direct: 0.05046,
-        shares: 0.04659,
         bonds: 0.1847,
+        derivatives: 0,
+        direct: 0.05046,
         loans: 0.3129,
         reserves: 0.1548,
-        derivatives: 0,
+        shares: 0.04659,
       },
       2025,
     ),
     countryOwesAbroad: by.abroad.countryOwesAbroad.of(
-      { all: 1.927, direct: 1.278, shares: 0.01067, bonds: 0.05809, loans: 0.5797, derivatives: 0 },
+      { all: 1.927, bonds: 0.05809, derivatives: 0, direct: 1.278, loans: 0.5797, shares: 0.01067 },
       2025,
     ),
     earns: by.abroad.earns.of(
       {
         all: 0.012,
-        direct: 0.0001637,
-        shares: 0.0006244,
         bonds: 0.007747,
+        direct: 0.0001637,
         loans: 0.003467,
         reserves: 0,
+        shares: 0.0006244,
       },
       2025,
     ),
     pays: by.abroad.pays.of(
-      { all: 0.045, direct: 0.03029, shares: 0, bonds: 0.002431, loans: 0.01228 },
+      { all: 0.045, bonds: 0.002431, direct: 0.03029, loans: 0.01228, shares: 0 },
       2025,
     ),
     countryOwnsAbroadIn: estimatedBy(method.currencySharesFilled),
     countryOwesAbroadIn: estimatedBy(method.currencySharesFilled),
     agreements: by.abroad.agreements.wtoRta.of(
-      { rta_1097: 2021, rta_141: 1974, rta_605: 2008 },
+      { rta_141: 1974, rta_605: 2008, rta_1097: 2021 },
       2026,
     ),
   },
@@ -239,7 +239,11 @@ export const antiguaAndBarbuda = placeOnMap({
   links: {
     sellsTo: table.links.sellsTo.ATG,
     ownsCompaniesIn: joined(
-      by.links.ownsCompaniesIn.imfDip.of(
+      by.links.ownsCompaniesIn.imfDip.of({ other: 7_473_000 }, 2025, {
+        at: 'IMF DIP, reported by partners, INWD_D_NETLA_FALL_ALL, counterpart ATG, sum of 57 small pairs',
+        note: 'All pairs come to 0.2 billion dollars, and the total of direct investment abroad in the record by kind to 0.1 billion dollars (2025), a difference of 0.1 billion dollars. Two things make that total larger: it leaves in the loans that companies abroad gave to their owners here, which this table takes off, and some countries value companies there at market prices and here by the books, as the USA does.',
+      }),
+      by.links.ownsCompaniesIn.imfDipMeasured.of(
         {
           BGR: 12_610_000,
           CAN: 12_400_000,
@@ -268,10 +272,6 @@ export const antiguaAndBarbuda = placeOnMap({
           }),
         },
       ),
-      by.links.ownsCompaniesIn.imfDipCompaniesOther.of({ other: 7_473_000 }, 2025, {
-        at: 'IMF DIP, reported by partners, INWD_D_NETLA_FALL_ALL, counterpart ATG, sum of 57 small pairs',
-        note: 'All pairs come to 0.2 billion dollars, and the total of direct investment abroad in the record by kind to 0.1 billion dollars (2025), a difference of 0.1 billion dollars. Two things make that total larger: it leaves in the loans that companies abroad gave to their owners here, which this table takes off, and some countries value companies there at market prices and here by the books, as the USA does.',
-      }),
     ),
   },
 
@@ -366,8 +366,8 @@ export const antiguaAndBarbuda = placeOnMap({
     livesAs: by.households.livesAs.of(
       {
         alone: 0.1397,
-        couple: 0.08843,
         couple_children: 0.2516,
+        couple: 0.08843,
         parent_alone: 0.1177,
         wider: 0.4025,
       },
@@ -377,8 +377,8 @@ export const antiguaAndBarbuda = placeOnMap({
           'GED_TWAP_HHT_NB, BA:16714, ',
           {
             alone: 'HHT_AGGREGATE_O,',
-            couple: 'HHT_AGGREGATE_C,',
             couple_children: 'HHT_AGGREGATE_K,',
+            couple: 'HHT_AGGREGATE_C,',
             parent_alone: 'HHT_AGGREGATE_L,',
             wider: 'HHT_AGGREGATE_E,',
           },
@@ -388,19 +388,19 @@ export const antiguaAndBarbuda = placeOnMap({
     ),
     atWorkByHousehold: by.households.atWorkByHousehold.of(
       {
-        women: {
-          alone: 0.877,
-          couple: 0.7762,
-          couple_children: 0.8793,
-          parent_alone: 0.931,
-          wider: 0.8542,
-        },
         men: {
           alone: 0.9159,
-          couple: 0.9456,
           couple_children: 0.9672,
+          couple: 0.9456,
           parent_alone: 0.8552,
           wider: 0.9123,
+        },
+        women: {
+          alone: 0.877,
+          couple_children: 0.8793,
+          couple: 0.7762,
+          parent_alone: 0.931,
+          wider: 0.8542,
         },
       },
       2023,
@@ -408,16 +408,16 @@ export const antiguaAndBarbuda = placeOnMap({
         at: words(
           'GED_PEPR_SEX_HHT_CHL_RT, BA:16714, ',
           {
-            'women.alone': 'SEX_F, HHT_AGGREGATE_O,',
             'men.alone': 'SEX_M, HHT_AGGREGATE_O,',
-            'women.couple': 'SEX_F, HHT_AGGREGATE_C,',
-            'men.couple': 'SEX_M, HHT_AGGREGATE_C,',
-            'women.couple_children': 'SEX_F, HHT_AGGREGATE_K,',
             'men.couple_children': 'SEX_M, HHT_AGGREGATE_K,',
-            'women.parent_alone': 'SEX_F, HHT_AGGREGATE_L,',
+            'men.couple': 'SEX_M, HHT_AGGREGATE_C,',
             'men.parent_alone': 'SEX_M, HHT_AGGREGATE_L,',
-            'women.wider': 'SEX_F, HHT_AGGREGATE_E,',
             'men.wider': 'SEX_M, HHT_AGGREGATE_E,',
+            'women.alone': 'SEX_F, HHT_AGGREGATE_O,',
+            'women.couple_children': 'SEX_F, HHT_AGGREGATE_K,',
+            'women.couple': 'SEX_F, HHT_AGGREGATE_C,',
+            'women.parent_alone': 'SEX_F, HHT_AGGREGATE_L,',
+            'women.wider': 'SEX_F, HHT_AGGREGATE_E,',
           },
           ' 2023',
         ),

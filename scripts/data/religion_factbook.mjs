@@ -5,9 +5,10 @@
 // Raw: one profile per country to data/raw/factbook/ (not in Git), parsed as JSON, never executed.
 // Writes data/facts/society_religion.csv, data/checks/society_religion.csv, data/sources/society_religion.csv
 // and data/methods/society_religion.csv. Run: node scripts/data/religion_factbook.mjs
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
-import { readTable, toCsv } from './lib/csv.mjs';
+import { mkdirSync } from 'node:fs';
+import { toCsv } from './lib/csv.mjs';
 import { fetchOpen } from './lib/download.mjs';
+import { existsSync, readFileSync, readTable, save, writeFileSync } from './lib/tables.mjs';
 
 const UA = 'Mozilla/5.0 (X11; Linux x86_64) research-data-reader';
 const COMMIT = '144d6977b2';
@@ -169,3 +170,4 @@ writeFileSync('data/methods/society_religion.csv', toCsv(['method_id', 'title', 
     formula: 'share(group) = sum of the Factbook shares of the religions in that group', inputs: 'religion' },
 ]));
 console.warn('facts', facts.length, 'countries', new Set(facts.map((f) => f.iso3)).size, 'gaps', gaps.length, 'unmatched', unmatched.join('; '));
+await save();

@@ -37,7 +37,7 @@ export const nicaragua = countryModel({
     deathsOfWorkingAge: estimatedBy(method.workingAgeDeathsFromAdultMortality),
     suicides: by.population.suicides.of(4.24, 2021),
     beliefs: by.population.beliefs.of(
-      { christian: 0.846, unaffiliated: 0.141, other: 0.014 },
+      { other: 0.014, christian: 0.846, unaffiliated: 0.141 },
       2020,
       {
         at: 'The World Factbook, edition of January 2026, central-america-n-caribbean/nu, People and Society: Religions',
@@ -114,7 +114,7 @@ export const nicaragua = countryModel({
         method.detailSplitUs,
       ),
     ),
-    pay: estimatedBy(method.healthPayRelation, method.payByOccupationUsSpread),
+    pay: estimatedBy(method.payByOccupationUsSpread, method.healthPayRelation),
     byIsco: by.jobs.byIsco.of(
       {
         '1': 59_352,
@@ -206,7 +206,7 @@ export const nicaragua = countryModel({
     trusted: estimatedBy(method.gapMedianPeers),
     fund: by.state.fund.usIcs2025Measured.of(0, 2025),
     stateOwesTo: by.state.stateOwesTo.imfMfs.of(
-      { abroad: 0.852, central_bank: 0.117, banks: 0.02184, funds: 0.009171, others: 0 },
+      { abroad: 0.852, banks: 0.02184, central_bank: 0.117, funds: 0.009171, others: 0 },
       2024,
       {
         note: {
@@ -220,7 +220,7 @@ export const nicaragua = countryModel({
     ),
     invests: by.state.invests.wbInvestmentByOwner.of(0.09504, 2025),
     stateOwesIn: by.state.stateOwesIn.wbPublicDebtCurrency.of(
-      { own: 0.06221, other: 0.93779 },
+      { other: 0.93779, own: 0.06221 },
       2026,
       { at: 'Quarterly Public Sector Debt, DP.DOD.DECN.CR.GG.CD and DP.DOD.DECF.CR.GG.CD, 2026Q1' },
     ),
@@ -229,26 +229,26 @@ export const nicaragua = countryModel({
   taxation: normalTaxation.adjusted({
     brings: by.taxation.brings.oecdTaxes.of(
       {
-        income: 0.017118,
-        social: 0.0586982,
-        profit: 0.0530009,
-        consumption: 0.115084,
-        property: 0.003445,
-        trade: 0.0078183,
         other: 0.0224625,
+        consumption: 0.115084,
+        income: 0.017118,
+        profit: 0.0530009,
+        property: 0.003445,
+        social: 0.0586982,
+        trade: 0.0078183,
       },
       2025,
       {
         at: words(
           'OECD Global Revenue Statistics (DF_RSGLOBAL), sector S13, 2024, 27.61% of GDP; this kind is ',
           {
-            income: '6.2%',
-            social: '21.1%',
-            profit: '19.1%',
-            consumption: '41.5%',
-            property: '1.2%',
-            trade: '2.8%',
             other: '8.1%',
+            consumption: '41.5%',
+            income: '6.2%',
+            profit: '19.1%',
+            property: '1.2%',
+            social: '21.1%',
+            trade: '2.8%',
           },
           ' of the taxes, applied to tax_revenue',
         ),
@@ -315,23 +315,23 @@ export const nicaragua = countryModel({
     exportsBilledIn: estimatedBy(method.billedFill),
     importsBilledIn: estimatedBy(method.billedFill),
     soldAtWorldPrice: by.abroad.soldAtWorldPrice.of(
-      { fuel: 0.0067, metals: 0.0089, food: 0.4015 },
+      { food: 0.4015, fuel: 0.0067, metals: 0.0089 },
       2024,
       {
         at: words(
           'World Bank ',
-          { fuel: 'TX.VAL.FUEL.ZS.UN', metals: 'TX.VAL.MMTL.ZS.UN', food: 'TX.VAL.FOOD.ZS.UN' },
+          { food: 'TX.VAL.FOOD.ZS.UN', fuel: 'TX.VAL.FUEL.ZS.UN', metals: 'TX.VAL.MMTL.ZS.UN' },
           ' x TX.VAL.MRCH.CD.WT / BX.GSR.GNFS.CD, mean of 2022, 2023, 2024',
         ),
       },
     ),
     boughtAtWorldPrice: by.abroad.boughtAtWorldPrice.of(
-      { fuel: 0.1441, metals: 0.0066, food: 0.1563 },
+      { food: 0.1563, fuel: 0.1441, metals: 0.0066 },
       2024,
       {
         at: words(
           'World Bank ',
-          { fuel: 'TM.VAL.FUEL.ZS.UN', metals: 'TM.VAL.MMTL.ZS.UN', food: 'TM.VAL.FOOD.ZS.UN' },
+          { food: 'TM.VAL.FOOD.ZS.UN', fuel: 'TM.VAL.FUEL.ZS.UN', metals: 'TM.VAL.MMTL.ZS.UN' },
           ' x TM.VAL.MRCH.CD.WT / BM.GSR.GNFS.CD, mean of 2022, 2023, 2024',
         ),
       },
@@ -339,11 +339,11 @@ export const nicaragua = countryModel({
     countryOwnsAbroad: by.abroad.countryOwnsAbroad.imfIipKinds.of(
       {
         all: 0.5203,
-        direct: 0.04608,
-        shares: 0.00009139,
         bonds: 0.01134,
+        direct: 0.04608,
         loans: 0.1673,
         reserves: 0.2955,
+        shares: 0.00009139,
       },
       2024,
       {
@@ -351,37 +351,37 @@ export const nicaragua = countryModel({
           'IMF IIP, NIC, A_P, ',
           {
             all: 'IIP,',
-            direct: 'D,',
-            shares: 'P_F5_MV,',
             bonds: 'P_F3_MV,',
+            direct: 'D,',
             loans: 'O,',
             reserves: 'R,',
+            shares: 'P_F5_MV,',
           },
           ' US dollars, 2024',
         ),
       },
     ),
     countryOwesAbroad: by.abroad.countryOwesAbroad.of(
-      { all: 1.415, direct: 0.7481, shares: 0.00007108, bonds: 0.0008631, loans: 0.6665 },
+      { all: 1.415, bonds: 0.0008631, direct: 0.7481, loans: 0.6665, shares: 0.00007108 },
       2024,
       {
         at: words(
           'IMF IIP, NIC, L_P, ',
-          { all: 'IIP,', direct: 'D,', shares: 'P_F5_MV,', bonds: 'P_F3_MV,', loans: 'O,' },
+          { all: 'IIP,', bonds: 'P_F3_MV,', direct: 'D,', loans: 'O,', shares: 'P_F5_MV,' },
           ' US dollars, 2024',
         ),
       },
     ),
     earns: by.abroad.earns.of(
-      { all: 0.01903, direct: 0.0008783, bonds: 0.0004722, loans: 0.00527, reserves: 0.01241 },
+      { all: 0.01903, bonds: 0.0004722, direct: 0.0008783, loans: 0.00527, reserves: 0.01241 },
       2024,
       {
         at: words(
           'IMF BOP, NIC, CD_T, ',
           {
             all: '_T_F_D4P,',
-            direct: 'D_F_D4P,',
             bonds: 'P_F3_D41,',
+            direct: 'D_F_D4P,',
             loans: 'O_F_D4P,',
             reserves: 'R_F_D4P,',
           },
@@ -390,70 +390,70 @@ export const nicaragua = countryModel({
       },
     ),
     pays: by.abroad.pays.of(
-      { all: 0.06933, direct: 0.05045, bonds: 0.00005077, loans: 0.01883 },
+      { all: 0.06933, bonds: 0.00005077, direct: 0.05045, loans: 0.01883 },
       2024,
       {
         at: words(
           'IMF BOP, NIC, DB_T, ',
-          { all: '_T_F_D4P,', direct: 'D_F_D4P,', bonds: 'P_F3_D41,', loans: 'O_F_D4P,' },
+          { all: '_T_F_D4P,', bonds: 'P_F3_D41,', direct: 'D_F_D4P,', loans: 'O_F_D4P,' },
           ' US dollars, 2024',
         ),
       },
     ),
     rateOfOtherBanks: estimatedBy(method.policyRateAbroad),
     stateDebtAbroadIn: by.abroad.stateDebtAbroadIn.of(
-      { USD: 0.9004, EUR: 0.03409, other: 0.06547 },
+      { other: 0.06547, EUR: 0.03409, USD: 0.9004 },
       2025,
     ),
     countryOwnsAbroadIn: estimatedBy(method.currencySharesFilled),
     countryOwesAbroadIn: estimatedBy(method.currencySharesFilled),
     agreements: by.abroad.agreements.wtoRta.of(
       {
-        rta_1098: 2021,
-        rta_1209: 2024,
+        rta_27: 2006,
         rta_146: 1989,
         rta_151: 1961,
-        rta_27: 2006,
         rta_417: 2009,
         rta_646: 2012,
         rta_676: 2013,
         rta_764: 2002,
         rta_863: 2012,
         rta_901: 2019,
+        rta_1098: 2021,
+        rta_1209: 2024,
       },
       2026,
       {
         at: words(
           'Export of all agreements, sheet 1, RTA ID ',
           {
-            rta_1098: '1098,',
-            rta_1209: '1209,',
+            rta_27: '27,',
             rta_146: '146,',
             rta_151: '151,',
-            rta_27: '27,',
             rta_417: '417,',
             rta_646: '646,',
             rta_676: '676,',
             rta_764: '764,',
             rta_863: '863,',
             rta_901: '901,',
+            rta_1098: '1098,',
+            rta_1209: '1209,',
           },
           ' columns Current signatories, Type and Entry into Force',
         ),
         note: {
-          rta_1098: 'United Kingdom - Central America: free trade in goods.',
-          rta_1209: 'China - Nicaragua: free trade in goods.',
+          rta_27:
+            'Dominican Republic - Central America - United States Free Trade Agreement (CAFTA-DR): free trade in goods.',
           rta_146:
             'Global System of Trade Preferences among Developing Countries (GSTP): lower customs on some goods.',
           rta_151: 'Central American Common Market (CACM): a customs union.',
-          rta_27:
-            'Dominican Republic - Central America - United States Free Trade Agreement (CAFTA-DR): free trade in goods.',
           rta_417: 'Panama - Nicaragua (Panama - Central America): free trade in goods.',
           rta_646: 'Chile - Nicaragua (Chile - Central America): free trade in goods.',
           rta_676: 'EU - Central America: free trade in goods.',
           rta_764: 'Dominican Republic - Central America: free trade in goods.',
           rta_863: 'Mexico - Central America: free trade in goods.',
           rta_901: 'Korea, Republic of - Central America: free trade in goods.',
+          rta_1098: 'United Kingdom - Central America: free trade in goods.',
+          rta_1209: 'China - Nicaragua: free trade in goods.',
         },
       },
     ),
@@ -462,7 +462,11 @@ export const nicaragua = countryModel({
   links: {
     sellsTo: table.links.sellsTo.NIC,
     ownsCompaniesIn: joined(
-      by.links.ownsCompaniesIn.imfDip.of(
+      by.links.ownsCompaniesIn.imfDip.of({ other: 15_700_000 }, 2025, {
+        at: 'IMF DIP, reported by partners, INWD_D_NETLA_FALL_ALL, counterpart NIC, sum of 66 small pairs',
+        note: 'All pairs come to 1.7 billion dollars, and the total of direct investment abroad in the record by kind to 1 billion dollars (2024), a difference of 0.6 billion dollars. Two things make that total larger: it leaves in the loans that companies abroad gave to their owners here, which this table takes off, and some countries value companies there at market prices and here by the books, as the USA does.',
+      }),
+      by.links.ownsCompaniesIn.imfDipMeasured.of(
         {
           CRI: 420_300_000,
           GTM: 515_100_000,
@@ -485,10 +489,6 @@ export const nicaragua = countryModel({
           }),
         },
       ),
-      by.links.ownsCompaniesIn.imfDipCompaniesOther.of({ other: 15_700_000 }, 2025, {
-        at: 'IMF DIP, reported by partners, INWD_D_NETLA_FALL_ALL, counterpart NIC, sum of 66 small pairs',
-        note: 'All pairs come to 1.7 billion dollars, and the total of direct investment abroad in the record by kind to 1 billion dollars (2024), a difference of 0.6 billion dollars. Two things make that total larger: it leaves in the loans that companies abroad gave to their owners here, which this table takes off, and some countries value companies there at market prices and here by the books, as the USA does.',
-      }),
     ),
   },
 
@@ -578,7 +578,7 @@ export const nicaragua = countryModel({
   farms: {
     capitalPerWorker: estimatedBy(method.farmCapital),
     workers: by.farms.workers.of(
-      { employees: 0.3999, employers: 0.1015, alone: 0.2832, helping: 0.2154 },
+      { alone: 0.2832, employees: 0.3999, employers: 0.1015, helping: 0.2154 },
       2014,
       { at: 'EMP_TEMP_SEX_STE_ECO_NB, BB:5868, ECO_AGGREGATE_AGR, 2014' },
     ),
@@ -651,8 +651,8 @@ export const nicaragua = countryModel({
     livesAs: by.households.livesAs.of(
       {
         alone: 0.01552,
-        couple: 0.03127,
         couple_children: 0.4548,
+        couple: 0.03127,
         parent_alone: 0.05312,
         wider: 0.4453,
       },
@@ -662,8 +662,8 @@ export const nicaragua = countryModel({
           'GED_TWAP_HHT_NB, BB:5868, ',
           {
             alone: 'HHT_AGGREGATE_O,',
-            couple: 'HHT_AGGREGATE_C,',
             couple_children: 'HHT_AGGREGATE_K,',
+            couple: 'HHT_AGGREGATE_C,',
             parent_alone: 'HHT_AGGREGATE_L,',
             wider: 'HHT_AGGREGATE_E,',
           },
@@ -673,19 +673,19 @@ export const nicaragua = countryModel({
     ),
     atWorkByHousehold: by.households.atWorkByHousehold.of(
       {
-        women: {
-          alone: 0.572,
-          couple: 0.6924,
-          couple_children: 0.5157,
-          parent_alone: 0.7937,
-          wider: 0.6133,
-        },
         men: {
           alone: 0.968,
-          couple: 0.9346,
           couple_children: 0.9687,
+          couple: 0.9346,
           parent_alone: 0.9134,
           wider: 0.8685,
+        },
+        women: {
+          alone: 0.572,
+          couple_children: 0.5157,
+          couple: 0.6924,
+          parent_alone: 0.7937,
+          wider: 0.6133,
         },
       },
       2014,
@@ -693,16 +693,16 @@ export const nicaragua = countryModel({
         at: words(
           'GED_PEPR_SEX_HHT_CHL_RT, BB:5868, ',
           {
-            'women.alone': 'SEX_F, HHT_AGGREGATE_O,',
             'men.alone': 'SEX_M, HHT_AGGREGATE_O,',
-            'women.couple': 'SEX_F, HHT_AGGREGATE_C,',
-            'men.couple': 'SEX_M, HHT_AGGREGATE_C,',
-            'women.couple_children': 'SEX_F, HHT_AGGREGATE_K,',
             'men.couple_children': 'SEX_M, HHT_AGGREGATE_K,',
-            'women.parent_alone': 'SEX_F, HHT_AGGREGATE_L,',
+            'men.couple': 'SEX_M, HHT_AGGREGATE_C,',
             'men.parent_alone': 'SEX_M, HHT_AGGREGATE_L,',
-            'women.wider': 'SEX_F, HHT_AGGREGATE_E,',
             'men.wider': 'SEX_M, HHT_AGGREGATE_E,',
+            'women.alone': 'SEX_F, HHT_AGGREGATE_O,',
+            'women.couple_children': 'SEX_F, HHT_AGGREGATE_K,',
+            'women.couple': 'SEX_F, HHT_AGGREGATE_C,',
+            'women.parent_alone': 'SEX_F, HHT_AGGREGATE_L,',
+            'women.wider': 'SEX_F, HHT_AGGREGATE_E,',
           },
           ' 2014',
         ),

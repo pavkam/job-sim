@@ -269,8 +269,8 @@ const listUndataAccounts = guesses(
     'UNdata, National Accounts Official Country Data, Table 2.4, series 1000, ISIC rev. 4 ',
     {
       'wholesale retail': 'G',
-      'hotels food_service': 'I',
       'transport logistics': 'H',
+      'hotels food_service': 'I',
       'banking insurance': 'K',
       'legal_account prof_other': 'M',
       'health social_care': 'Q',
@@ -285,8 +285,8 @@ const listUndataAccounts = guesses(
       'The country reports ',
       {
         'wholesale retail': 'trade as 8.9%',
-        'hotels food_service': 'hotels and restaurants as 2.0%',
         'transport logistics': 'transport and storage as 2.9%',
+        'hotels food_service': 'hotels and restaurants as 2.0%',
         'banking insurance': 'finance and insurance as 1.5%',
         'legal_account prof_other admin_support arts_sport personal_household':
           'professional services, support services, other services as 0.4%',
@@ -308,8 +308,8 @@ const listEurostatNama = guesses(
   'of GDP',
   from.eurostatNama,
   words('Eurostat nama_10_a64 (B1G, current prices) over nama_10_gdp (B1GQ): NACE ', {
-    prof_other: 'M71 + M72 + M73 + M74_M75 + part of M69_M70',
     legal_account: 'M69_M70',
+    prof_other: 'M71 + M72 + M73 + M74_M75 + part of M69_M70',
     rest: 'I',
   }),
   { error: noneKnown, note: note.sectorValueAdded, method: method.sectorSplit },
@@ -388,8 +388,8 @@ export const valueAdded = {
         'UNdata, National Accounts Official Country Data, Table 2.4, series 1100, ISIC rev. 4 ',
         {
           'wholesale retail': 'G',
-          'hotels food_service': 'I',
           'transport logistics': 'H',
+          'hotels food_service': 'I',
           'banking insurance': 'K',
           'legal_account prof_other admin_support arts_sport personal_household': 'M+N+R+S+T',
           'health social_care': 'Q',
@@ -411,8 +411,8 @@ export const valueAdded = {
         'UNdata, National Accounts Official Country Data, Table 2.4, series 1000, ISIC rev. 4 ',
         {
           'wholesale retail': 'G',
-          'hotels food_service': 'I',
           'transport logistics': 'H',
+          'hotels food_service': 'I',
           'banking insurance': 'K',
           'legal_account prof_other admin_support': 'M+N',
           'public_admin education health social_care': 'O+P+Q',
@@ -425,8 +425,8 @@ export const valueAdded = {
         'The country reports ',
         {
           'wholesale retail': 'trade as 19.3%',
-          'hotels food_service': 'hotels and restaurants as 1.5%',
           'transport logistics': 'transport and storage as 2.8%',
+          'hotels food_service': 'hotels and restaurants as 1.5%',
           'banking insurance': 'finance and insurance as 1.7%',
           'legal_account prof_other admin_support':
             'professional services, support services as 6.0%',
@@ -455,8 +455,8 @@ export const valueAdded = {
         'UNdata, National Accounts Official Country Data, Table 2.4, series 1100, ISIC rev. 4 ',
         {
           'wholesale retail': 'G',
-          'hotels food_service': 'I',
           'transport logistics': 'H',
+          'hotels food_service': 'I',
           'banking insurance': 'K',
           'legal_account prof_other admin_support': 'M+N',
           'health social_care': 'Q',
@@ -469,8 +469,8 @@ export const valueAdded = {
         'The country reports ',
         {
           'wholesale retail': 'trade as 12.9%',
-          'hotels food_service': 'hotels and restaurants as 2.5%',
           'transport logistics': 'transport and storage as 7.2%',
+          'hotels food_service': 'hotels and restaurants as 2.5%',
           'banking insurance': 'finance and insurance as 10.8%',
           'legal_account prof_other admin_support':
             'professional services, support services as 5.3%',
@@ -501,8 +501,8 @@ export const valueAdded = {
         'The country reports ',
         {
           'wholesale retail': 'trade as 14.4%',
-          'hotels food_service': 'hotels and restaurants as 2.2%',
           'transport logistics': 'transport and storage as 3.7%',
+          'hotels food_service': 'hotels and restaurants as 2.2%',
           'banking insurance': 'finance and insurance as 9.7%',
           'legal_account prof_other': 'professional services as 1.9%',
           'health social_care': 'health and social work as 4.8%',
@@ -521,7 +521,7 @@ export const valueAdded = {
     },
   ),
   AUT: listEurostatNama.of(
-    { prof_other: 0.04465, hotels: 0.013738, food_service: 0.02591, legal_account: 0.0066152 },
+    { hotels: 0.013738, food_service: 0.02591, legal_account: 0.0066152, prof_other: 0.04465 },
     2025,
   ),
   AZE: listUnAmaBranches.of(
@@ -554,7 +554,7 @@ export const valueAdded = {
     },
   ),
   BEL: listEurostatNama.of(
-    { prof_other: 0.077519, hotels: 0.0028294, food_service: 0.015532, legal_account: 0.01796 },
+    { hotels: 0.0028294, food_service: 0.015532, legal_account: 0.01796, prof_other: 0.077519 },
     2024,
   ),
   BEN: listUndataAccounts.of(
@@ -569,8 +569,8 @@ export const valueAdded = {
         'The country reports ',
         {
           'wholesale retail': 'trade as 13.0%',
-          'hotels food_service': 'hotels and restaurants as 2.8%',
           'transport logistics': 'transport and storage as 8.8%',
+          'hotels food_service': 'hotels and restaurants as 2.8%',
           'banking insurance': 'finance and insurance as 1.6%',
           'legal_account prof_other': 'professional services as 1.4%',
           'health social_care': 'health and social work as 1.0%',
@@ -593,8 +593,8 @@ export const valueAdded = {
         'The country reports ',
         {
           'wholesale retail': 'trade as 10.8%',
-          'hotels food_service': 'hotels and restaurants as 1.5%',
           'transport logistics': 'transport and storage as 1.2%',
+          'hotels food_service': 'hotels and restaurants as 1.5%',
           'banking insurance': 'finance and insurance as 1.6%',
           'legal_account prof_other': 'professional services as 0.5%',
           'health social_care': 'health and social work as 2.6%',
@@ -624,8 +624,8 @@ export const valueAdded = {
         'UNdata, National Accounts Official Country Data, Table 2.4, series 100, ISIC rev. 4 ',
         {
           'wholesale retail': 'G',
-          'hotels food_service': 'I',
           'transport logistics': 'H',
+          'hotels food_service': 'I',
           'banking insurance': 'K',
           'legal_account prof_other': 'M',
           'health social_care': 'Q',
@@ -638,8 +638,8 @@ export const valueAdded = {
         'The country reports ',
         {
           'wholesale retail': 'trade as 3.3%',
-          'hotels food_service': 'hotels and restaurants as 1.6%',
           'transport logistics': 'transport and storage as 4.2%',
+          'hotels food_service': 'hotels and restaurants as 1.6%',
           'banking insurance': 'finance and insurance as 16.5%',
           'legal_account prof_other': 'professional services as 2.0%',
           'health social_care': 'health and social work as 2.8%',
@@ -662,8 +662,8 @@ export const valueAdded = {
         'The country reports ',
         {
           'wholesale retail': 'trade as 11.1%',
-          'hotels food_service': 'hotels and restaurants as 12.4%',
           'transport logistics': 'transport and storage as 4.5%',
+          'hotels food_service': 'hotels and restaurants as 12.4%',
           'banking insurance': 'finance and insurance as 8.2%',
           'legal_account prof_other': 'professional services as 3.3%',
           'health social_care': 'health and social work as 2.0%',
@@ -686,8 +686,8 @@ export const valueAdded = {
         'UNdata, National Accounts Official Country Data, Table 2.4, series 1100, ISIC rev. 4 ',
         {
           'wholesale retail': 'G',
-          'hotels food_service': 'I',
           'transport logistics': 'H',
+          'hotels food_service': 'I',
           'banking insurance': 'K',
           'legal_account prof_other': 'M',
           'health social_care': 'Q',
@@ -700,8 +700,8 @@ export const valueAdded = {
         'The country reports ',
         {
           'wholesale retail': 'trade as 15.1%',
-          'hotels food_service': 'hotels and restaurants as 2.1%',
           'transport logistics': 'transport and storage as 3.5%',
+          'hotels food_service': 'hotels and restaurants as 2.1%',
           'banking insurance': 'finance and insurance as 3.7%',
           'legal_account prof_other': 'professional services as 3.1%',
           'health social_care': 'health and social work as 4.9%',
@@ -724,8 +724,8 @@ export const valueAdded = {
         'UNdata, National Accounts Official Country Data, Table 2.4, series 1100, ISIC rev. 4 ',
         {
           'wholesale retail': 'G',
-          'hotels food_service': 'I',
           'transport logistics': 'H',
+          'hotels food_service': 'I',
           'banking insurance': 'K',
           'legal_account prof_other': 'M',
           'health social_care': 'Q',
@@ -738,8 +738,8 @@ export const valueAdded = {
         'The country reports ',
         {
           'wholesale retail': 'trade as 9.5%',
-          'hotels food_service': 'hotels and restaurants as 1.3%',
           'transport logistics': 'transport and storage as 5.2%',
+          'hotels food_service': 'hotels and restaurants as 1.3%',
           'banking insurance': 'finance and insurance as 3.6%',
           'legal_account prof_other': 'professional services as 2.6%',
           'health social_care': 'health and social work as 4.3%',
@@ -762,8 +762,8 @@ export const valueAdded = {
         'The country reports ',
         {
           'wholesale retail': 'trade as 13.8%',
-          'hotels food_service': 'hotels and restaurants as 7.6%',
           'transport logistics': 'transport and storage as 4.5%',
+          'hotels food_service': 'hotels and restaurants as 7.6%',
           'banking insurance': 'finance and insurance as 8.2%',
           'legal_account prof_other': 'professional services as 0.7%',
           'health social_care': 'health and social work as 1.8%',
@@ -786,8 +786,8 @@ export const valueAdded = {
         'UNdata, National Accounts Official Country Data, Table 2.4, series 1000, ISIC rev. 4 ',
         {
           'wholesale retail': 'G',
-          'hotels food_service': 'I',
           'transport logistics': 'H',
+          'hotels food_service': 'I',
           'banking insurance': 'K',
           'legal_account prof_other admin_support': 'M+N',
           'health social_care': 'Q',
@@ -800,8 +800,8 @@ export const valueAdded = {
         'The country reports ',
         {
           'wholesale retail': 'trade as 8.1%',
-          'hotels food_service': 'hotels and restaurants as 5.0%',
           'transport logistics': 'transport and storage as 4.5%',
+          'hotels food_service': 'hotels and restaurants as 5.0%',
           'banking insurance': 'finance and insurance as 4.7%',
           'legal_account prof_other admin_support':
             'professional services, support services as 3.1%',
@@ -835,8 +835,8 @@ export const valueAdded = {
         'UNdata, National Accounts Official Country Data, Table 2.4, series 1100, ISIC rev. 4 ',
         {
           'wholesale retail': 'G',
-          'hotels food_service': 'I',
           'transport logistics': 'H',
+          'hotels food_service': 'I',
           'banking insurance': 'K',
           'legal_account prof_other admin_support': 'M+N',
           'health social_care': 'Q',
@@ -849,8 +849,8 @@ export const valueAdded = {
         'The country reports ',
         {
           'wholesale retail': 'trade as 15.5%',
-          'hotels food_service': 'hotels and restaurants as 11.2%',
           'transport logistics': 'transport and storage as 5.4%',
+          'hotels food_service': 'hotels and restaurants as 11.2%',
           'banking insurance': 'finance and insurance as 6.2%',
           'legal_account prof_other admin_support':
             'professional services, support services as 5.9%',
@@ -874,8 +874,8 @@ export const valueAdded = {
         'The country reports ',
         {
           'wholesale retail': 'trade as 6.0%',
-          'hotels food_service': 'hotels and restaurants as 1.4%',
           'transport logistics': 'transport and storage as 1.8%',
+          'hotels food_service': 'hotels and restaurants as 1.4%',
           'banking insurance': 'finance and insurance as 6.1%',
           'legal_account prof_other': 'professional services as 1.6%',
           'health social_care': 'health and social work as 1.7%',
@@ -898,8 +898,8 @@ export const valueAdded = {
         'UNdata, National Accounts Official Country Data, Table 2.4, series 1000, ISIC rev. 4 ',
         {
           'wholesale retail': 'G',
-          'hotels food_service': 'I',
           'transport logistics': 'H',
+          'hotels food_service': 'I',
           'banking insurance': 'K',
           'legal_account prof_other admin_support': 'M+N',
           'health social_care': 'Q',
@@ -912,8 +912,8 @@ export const valueAdded = {
         'The country reports ',
         {
           'wholesale retail': 'trade as 11.4%',
-          'hotels food_service': 'hotels and restaurants as 2.0%',
           'transport logistics': 'transport and storage as 7.1%',
+          'hotels food_service': 'hotels and restaurants as 2.0%',
           'banking insurance': 'finance and insurance as 5.6%',
           'legal_account prof_other admin_support':
             'professional services, support services as 1.9%',
@@ -937,8 +937,8 @@ export const valueAdded = {
         'The country reports ',
         {
           'wholesale retail': 'trade as 13.6%',
-          'hotels food_service': 'hotels and restaurants as 1.8%',
           'transport logistics': 'transport and storage as 2.3%',
+          'hotels food_service': 'hotels and restaurants as 1.8%',
           'banking insurance': 'finance and insurance as 6.4%',
           'legal_account prof_other': 'professional services as 2.1%',
           'health social_care': 'health and social work as 3.0%',
@@ -1133,15 +1133,15 @@ export const valueAdded = {
     },
   ),
   CYP: listEurostatNama.of(
-    { prof_other: 0.043935, hotels: 0.023477, food_service: 0.033641, legal_account: 0.023369 },
+    { hotels: 0.023477, food_service: 0.033641, legal_account: 0.023369, prof_other: 0.043935 },
     2024,
   ),
   CZE: listEurostatNama.of(
-    { prof_other: 0.043484, hotels: 0.0045731, food_service: 0.012903, legal_account: 0.005053 },
+    { hotels: 0.0045731, food_service: 0.012903, legal_account: 0.005053, prof_other: 0.043484 },
     2025,
   ),
   DEU: listEurostatNama.of(
-    { prof_other: 0.054106, hotels: 0.003612, food_service: 0.012407, legal_account: 0.0088936 },
+    { hotels: 0.003612, food_service: 0.012407, legal_account: 0.0088936, prof_other: 0.054106 },
     2024,
   ),
   DJI: listUnAmaBranches.of(
@@ -1166,7 +1166,7 @@ export const valueAdded = {
     },
   ),
   DNK: listEurostatNama.of(
-    { prof_other: 0.057397, hotels: 0.002657, food_service: 0.011224, legal_account: 0.0047856 },
+    { hotels: 0.002657, food_service: 0.011224, legal_account: 0.0047856, prof_other: 0.057397 },
     2025,
   ),
   DOM: listUndataAccounts.of(
@@ -1181,8 +1181,8 @@ export const valueAdded = {
         'UNdata, National Accounts Official Country Data, Table 2.4, series 1100, ISIC rev. 4 ',
         {
           'wholesale retail': 'G',
-          'hotels food_service': 'I',
           'transport logistics': 'H',
+          'hotels food_service': 'I',
           'banking insurance': 'K',
           'legal_account prof_other admin_support arts_sport personal_household': 'M+N+R+S+T',
           'health social_care': 'Q',
@@ -1194,8 +1194,8 @@ export const valueAdded = {
         'The country reports ',
         {
           'wholesale retail': 'trade as 11.8%',
-          'hotels food_service': 'hotels and restaurants as 8.3%',
           'transport logistics': 'transport and storage as 7.4%',
+          'hotels food_service': 'hotels and restaurants as 8.3%',
           'banking insurance': 'finance and insurance as 4.3%',
           'legal_account prof_other admin_support arts_sport personal_household':
             'professional services, support services, other services as 7.0%',
@@ -1239,8 +1239,8 @@ export const valueAdded = {
         'UNdata, National Accounts Official Country Data, Table 2.4, series 1100, ISIC rev. 4 ',
         {
           'wholesale retail': 'G',
-          'hotels food_service': 'I',
           'transport logistics': 'H',
+          'hotels food_service': 'I',
           'banking insurance': 'K',
           'legal_account prof_other admin_support': 'M+N',
           'health social_care': 'Q',
@@ -1253,8 +1253,8 @@ export const valueAdded = {
         'The country reports ',
         {
           'wholesale retail': 'trade as 14.7%',
-          'hotels food_service': 'hotels and restaurants as 1.3%',
           'transport logistics': 'transport and storage as 4.3%',
+          'hotels food_service': 'hotels and restaurants as 1.3%',
           'banking insurance': 'finance and insurance as 4.9%',
           'legal_account prof_other admin_support':
             'professional services, support services as 6.9%',
@@ -1274,11 +1274,11 @@ export const valueAdded = {
     2022,
   ),
   ESP: listEurostatNama.of(
-    { prof_other: 0.043045, hotels: 0.01544, food_service: 0.044161, legal_account: 0.0069857 },
+    { hotels: 0.01544, food_service: 0.044161, legal_account: 0.0069857, prof_other: 0.043045 },
     2024,
   ),
   EST: listEurostatNama.of(
-    { prof_other: 0.049088, hotels: 0.0039616, food_service: 0.012566, legal_account: 0.0067597 },
+    { hotels: 0.0039616, food_service: 0.012566, legal_account: 0.0067597, prof_other: 0.049088 },
     2025,
   ),
   ETH: listUnAmaBranches.of(
@@ -1304,7 +1304,7 @@ export const valueAdded = {
     },
   ),
   FIN: listEurostatNama.of(
-    { prof_other: 0.043801, hotels: 0.0024201, food_service: 0.012975, legal_account: 0.0032614 },
+    { hotels: 0.0024201, food_service: 0.012975, legal_account: 0.0032614, prof_other: 0.043801 },
     2025,
   ),
   FJI: listUndataAccounts.of(
@@ -1319,8 +1319,8 @@ export const valueAdded = {
         'The country reports ',
         {
           'wholesale retail': 'trade as 10.1%',
-          'hotels food_service': 'hotels and restaurants as 5.0%',
           'transport logistics': 'transport and storage as 6.7%',
+          'hotels food_service': 'hotels and restaurants as 5.0%',
           'banking insurance': 'finance and insurance as 6.1%',
           'legal_account prof_other': 'professional services as 1.4%',
           'health social_care': 'health and social work as 3.0%',
@@ -1332,7 +1332,7 @@ export const valueAdded = {
     },
   ),
   FRA: listEurostatNama.of(
-    { prof_other: 0.06733, hotels: 0.0052225, food_service: 0.01819, legal_account: 0.0076087 },
+    { hotels: 0.0052225, food_service: 0.01819, legal_account: 0.0076087, prof_other: 0.06733 },
     2024,
   ),
   GAB: listUnAmaBranches.of(
@@ -1382,8 +1382,8 @@ export const valueAdded = {
         'UNdata, National Accounts Official Country Data, Table 2.4, series 1000, ISIC rev. 4 ',
         {
           'wholesale retail': 'G',
-          'hotels food_service': 'I',
           'transport logistics': 'H',
+          'hotels food_service': 'I',
           'banking insurance': 'K',
           'legal_account prof_other admin_support': 'M+N',
           'health social_care': 'Q',
@@ -1396,8 +1396,8 @@ export const valueAdded = {
         'The country reports ',
         {
           'wholesale retail': 'trade as 20.5%',
-          'hotels food_service': 'hotels and restaurants as 1.5%',
           'transport logistics': 'transport and storage as 5.3%',
+          'hotels food_service': 'hotels and restaurants as 1.5%',
           'banking insurance': 'finance and insurance as 3.4%',
           'legal_account prof_other admin_support':
             'professional services, support services as 1.0%',
@@ -1421,8 +1421,8 @@ export const valueAdded = {
         'The country reports ',
         {
           'wholesale retail': 'trade as 8.6%',
-          'hotels food_service': 'hotels and restaurants as 0.6%',
           'transport logistics': 'transport and storage as 2.5%',
+          'hotels food_service': 'hotels and restaurants as 0.6%',
           'banking insurance': 'finance and insurance as 3.1%',
           'legal_account prof_other': 'professional services as 0.9%',
           'health social_care': 'health and social work as 0.9%',
@@ -1445,8 +1445,8 @@ export const valueAdded = {
         'The country reports ',
         {
           'wholesale retail': 'trade as 33.8%',
-          'hotels food_service': 'hotels and restaurants as 2.0%',
           'transport logistics': 'transport and storage as 1.9%',
+          'hotels food_service': 'hotels and restaurants as 2.0%',
           'banking insurance': 'finance and insurance as 2.7%',
           'legal_account prof_other': 'professional services as 0.1%',
           'health social_care': 'health and social work as 1.0%',
@@ -1480,7 +1480,7 @@ export const valueAdded = {
     },
   ),
   GRC: listEurostatNama.of(
-    { prof_other: 0.031103, hotels: 0.018932, food_service: 0.048847, legal_account: 0.0068555 },
+    { hotels: 0.018932, food_service: 0.048847, legal_account: 0.0068555, prof_other: 0.031103 },
     2025,
   ),
   GTM: listUndataAccounts.of(
@@ -1495,8 +1495,8 @@ export const valueAdded = {
         'The country reports ',
         {
           'wholesale retail': 'trade as 21.0%',
-          'hotels food_service': 'hotels and restaurants as 3.4%',
           'transport logistics': 'transport and storage as 3.1%',
+          'hotels food_service': 'hotels and restaurants as 3.4%',
           'banking insurance': 'finance and insurance as 4.6%',
           'legal_account prof_other': 'professional services as 2.2%',
           'health social_care': 'health and social work as 2.8%',
@@ -1527,14 +1527,14 @@ export const valueAdded = {
             '28 countries with their own figure,',
           'wholesale retail': '32 countries with their own figure,',
           'transport logistics health social_care': '31 countries with their own figure,',
-          'prof_other legal_account': '5 countries with their own figure,',
           'hotels food_service': '8 countries with their own figure,',
+          'legal_account prof_other': '5 countries with their own figure,',
           rest: '33 countries with their own figure,',
         },
         ' High income: this kind of business was not told apart in the source tables',
       ),
       2022,
-      note.sectorValueAdded15,
+      'The source shows no value added for this kind of business, which cannot be true for a whole economy. Scaled with the other kinds of business so that all of them add up to 0.90 of GDP, the median of the countries with their own figures',
     ),
   ),
   GUY: listUndataAccounts.of(
@@ -1549,8 +1549,8 @@ export const valueAdded = {
         'The country reports ',
         {
           'wholesale retail': 'trade as 2.5%',
-          'hotels food_service': 'hotels and restaurants as 0.2%',
           'transport logistics': 'transport and storage as 1.1%',
+          'hotels food_service': 'hotels and restaurants as 0.2%',
           'banking insurance': 'finance and insurance as 1.7%',
           'legal_account prof_other': 'professional services as 0.3%',
           'health social_care': 'health and social work as 0.6%',
@@ -1590,7 +1590,7 @@ export const valueAdded = {
     },
   ),
   HRV: listEurostatNama.of(
-    { prof_other: 0.040344, hotels: 0.018371, food_service: 0.041465, legal_account: 0.0047925 },
+    { hotels: 0.018371, food_service: 0.041465, legal_account: 0.0047925, prof_other: 0.040344 },
     2025,
   ),
   HTI: listUndataAccounts.of(
@@ -1605,8 +1605,8 @@ export const valueAdded = {
         'The country reports ',
         {
           'wholesale retail': 'trade as 20.0%',
-          'hotels food_service': 'hotels and restaurants as 2.1%',
           'transport logistics': 'transport and storage as 3.3%',
+          'hotels food_service': 'hotels and restaurants as 2.1%',
           'banking insurance': 'finance and insurance as 2.4%',
           'legal_account prof_other': 'professional services as 1.3%',
           'health social_care': 'health and social work as 3.8%',
@@ -1618,7 +1618,7 @@ export const valueAdded = {
     },
   ),
   HUN: listEurostatNama.of(
-    { prof_other: 0.0461, hotels: 0.0046032, food_service: 0.016264, legal_account: 0.0080876 },
+    { hotels: 0.0046032, food_service: 0.016264, legal_account: 0.0080876, prof_other: 0.0461 },
     2025,
   ),
   IDN: listUndataAccounts.of(
@@ -1633,8 +1633,8 @@ export const valueAdded = {
         'UNdata, National Accounts Official Country Data, Table 2.4, series 1000, ISIC rev. 4 ',
         {
           'wholesale retail': 'G',
-          'hotels food_service': 'I',
           'transport logistics': 'H',
+          'hotels food_service': 'I',
           'banking insurance': 'K',
           'legal_account prof_other admin_support': 'M+N',
           'health social_care': 'Q',
@@ -1647,8 +1647,8 @@ export const valueAdded = {
         'The country reports ',
         {
           'wholesale retail': 'trade as 13.2%',
-          'hotels food_service': 'hotels and restaurants as 2.7%',
           'transport logistics': 'transport and storage as 6.2%',
+          'hotels food_service': 'hotels and restaurants as 2.7%',
           'banking insurance': 'finance and insurance as 4.1%',
           'legal_account prof_other admin_support':
             'professional services, support services as 2.0%',
@@ -1720,8 +1720,8 @@ export const valueAdded = {
         'The country reports ',
         {
           'wholesale retail': 'trade as 13.8%',
-          'hotels food_service': 'hotels and restaurants as 0.8%',
           'transport logistics': 'transport and storage as 8.9%',
+          'hotels food_service': 'hotels and restaurants as 0.8%',
           'banking insurance': 'finance and insurance as 2.2%',
           'legal_account prof_other': 'professional services as 0.9%',
           'health social_care': 'health and social work as 2.5%',
@@ -1754,7 +1754,7 @@ export const valueAdded = {
     },
   ),
   ISL: listEurostatNama.of(
-    { prof_other: 0.035122, hotels: 0.011372, food_service: 0.023642, legal_account: 0.0028431 },
+    { hotels: 0.011372, food_service: 0.023642, legal_account: 0.0028431, prof_other: 0.035122 },
     2025,
   ),
   ISR: listUndataAccounts.of(
@@ -1769,8 +1769,8 @@ export const valueAdded = {
         'UNdata, National Accounts Official Country Data, Table 2.4, series 1100, ISIC rev. 4 ',
         {
           'wholesale retail': 'G',
-          'hotels food_service': 'I',
           'transport logistics': 'H',
+          'hotels food_service': 'I',
           'banking insurance': 'K',
           'legal_account prof_other': 'M',
           'health social_care': 'Q',
@@ -1783,8 +1783,8 @@ export const valueAdded = {
         'The country reports ',
         {
           'wholesale retail': 'trade as 8.6%',
-          'hotels food_service': 'hotels and restaurants as 2.0%',
           'transport logistics': 'transport and storage as 3.2%',
+          'hotels food_service': 'hotels and restaurants as 2.0%',
           'banking insurance': 'finance and insurance as 4.9%',
           'legal_account prof_other': 'professional services as 6.5%',
           'health social_care': 'health and social work as 5.6%',
@@ -1796,7 +1796,7 @@ export const valueAdded = {
     },
   ),
   ITA: listEurostatNama.of(
-    { prof_other: 0.052233, hotels: 0.0071707, food_service: 0.028255, legal_account: 0.012177 },
+    { hotels: 0.0071707, food_service: 0.028255, legal_account: 0.012177, prof_other: 0.052233 },
     2024,
   ),
   JAM: listUndataAccounts.of(
@@ -1811,8 +1811,8 @@ export const valueAdded = {
         'The country reports ',
         {
           'wholesale retail': 'trade as 14.2%',
-          'hotels food_service': 'hotels and restaurants as 6.2%',
           'transport logistics': 'transport and storage as 4.1%',
+          'hotels food_service': 'hotels and restaurants as 6.2%',
           'banking insurance': 'finance and insurance as 6.4%',
           'legal_account prof_other': 'professional services as 0.6%',
           'health social_care': 'health and social work as 2.5%',
@@ -1887,8 +1887,8 @@ export const valueAdded = {
         'The country reports ',
         {
           'wholesale retail': 'trade as 17.9%',
-          'hotels food_service': 'hotels and restaurants as 2.1%',
           'transport logistics': 'transport and storage as 3.1%',
+          'hotels food_service': 'hotels and restaurants as 2.1%',
           'banking insurance': 'finance and insurance as 7.1%',
           'legal_account prof_other': 'professional services as 1.4%',
           'health social_care': 'health and social work as 2.0%',
@@ -1991,8 +1991,8 @@ export const valueAdded = {
         'UNdata, National Accounts Official Country Data, Table 2.4, series 1000, ISIC rev. 4 ',
         {
           'wholesale retail': 'G',
-          'hotels food_service': 'I',
           'transport logistics': 'H',
+          'hotels food_service': 'I',
           'banking insurance': 'K',
           'legal_account prof_other admin_support': 'M+N',
           'health social_care': 'Q',
@@ -2005,8 +2005,8 @@ export const valueAdded = {
         'The country reports ',
         {
           'wholesale retail': 'trade as 12.2%',
-          'hotels food_service': 'hotels and restaurants as 1.8%',
           'transport logistics': 'transport and storage as 1.8%',
+          'hotels food_service': 'hotels and restaurants as 1.8%',
           'banking insurance': 'finance and insurance as 1.9%',
           'legal_account prof_other admin_support':
             'professional services, support services as 1.4%',
@@ -2030,8 +2030,8 @@ export const valueAdded = {
         'The country reports ',
         {
           'wholesale retail': 'trade as 15.1%',
-          'hotels food_service': 'hotels and restaurants as 2.0%',
           'transport logistics': 'transport and storage as 3.1%',
+          'hotels food_service': 'hotels and restaurants as 2.0%',
           'banking insurance': 'finance and insurance as 9.1%',
           'legal_account prof_other': 'professional services as 4.3%',
           'health social_care': 'health and social work as 1.9%',
@@ -2054,8 +2054,8 @@ export const valueAdded = {
         'The country reports ',
         {
           'wholesale retail': 'trade as 26.6%',
-          'hotels food_service': 'hotels and restaurants as 2.8%',
           'transport logistics': 'transport and storage as 1.1%',
+          'hotels food_service': 'hotels and restaurants as 2.8%',
           'banking insurance': 'finance and insurance as 2.8%',
           'legal_account prof_other': 'professional services as 0.5%',
           'health social_care': 'health and social work as 1.0%',
@@ -2099,8 +2099,8 @@ export const valueAdded = {
         'The country reports ',
         {
           'wholesale retail': 'trade as 12.6%',
-          'hotels food_service': 'hotels and restaurants as 20.9%',
           'transport logistics': 'transport and storage as 4.9%',
+          'hotels food_service': 'hotels and restaurants as 20.9%',
           'banking insurance': 'finance and insurance as 5.7%',
           'legal_account prof_other': 'professional services as 0.8%',
           'health social_care': 'health and social work as 2.4%',
@@ -2123,8 +2123,8 @@ export const valueAdded = {
         'The country reports ',
         {
           'wholesale retail': 'trade as 12.4%',
-          'hotels food_service': 'hotels and restaurants as 2.5%',
           'transport logistics': 'transport and storage as 11.3%',
+          'hotels food_service': 'hotels and restaurants as 2.5%',
           'banking insurance': 'finance and insurance as 6.6%',
           'legal_account prof_other': 'professional services as 1.3%',
           'health social_care': 'health and social work as 2.0%',
@@ -2147,8 +2147,8 @@ export const valueAdded = {
         'UNdata, National Accounts Official Country Data, Table 2.4, series 300, ISIC rev. 4 ',
         {
           'wholesale retail': 'G',
-          'hotels food_service': 'I',
           'transport logistics': 'H',
+          'hotels food_service': 'I',
           'banking insurance': 'K',
           'legal_account prof_other': 'M',
           'health social_care': 'Q',
@@ -2161,8 +2161,8 @@ export const valueAdded = {
         'The country reports ',
         {
           'wholesale retail': 'trade as 7.9%',
-          'hotels food_service': 'hotels and restaurants as 0.4%',
           'transport logistics': 'transport and storage as 1.7%',
+          'hotels food_service': 'hotels and restaurants as 0.4%',
           'banking insurance': 'finance and insurance as 14.0%',
           'legal_account prof_other': 'professional services as 0.5%',
           'health social_care': 'health and social work as 1.3%',
@@ -2225,7 +2225,7 @@ export const valueAdded = {
     },
   ),
   LVA: listEurostatNama.of(
-    { prof_other: 0.037202, hotels: 0.0026547, food_service: 0.014636, legal_account: 0.0053225 },
+    { hotels: 0.0026547, food_service: 0.014636, legal_account: 0.0053225, prof_other: 0.037202 },
     2024,
   ),
   MAC: listUnAmaBranches.of(
@@ -2268,8 +2268,8 @@ export const valueAdded = {
         'The country reports ',
         {
           'wholesale retail': 'trade as 15.2%',
-          'hotels food_service': 'hotels and restaurants as 1.7%',
           'transport logistics': 'transport and storage as 4.2%',
+          'hotels food_service': 'hotels and restaurants as 1.7%',
           'banking insurance': 'finance and insurance as 3.2%',
           'legal_account prof_other': 'professional services as 1.8%',
           'health social_care': 'health and social work as 6.0%',
@@ -2313,8 +2313,8 @@ export const valueAdded = {
         'UNdata, National Accounts Official Country Data, Table 2.4, series 1000, ISIC rev. 4 ',
         {
           'wholesale retail': 'G',
-          'hotels food_service': 'I',
           'transport logistics': 'H',
+          'hotels food_service': 'I',
           'banking insurance': 'K',
           'legal_account prof_other': 'M',
           'health social_care': 'Q',
@@ -2327,8 +2327,8 @@ export const valueAdded = {
         'The country reports ',
         {
           'wholesale retail': 'trade as 8.8%',
-          'hotels food_service': 'hotels and restaurants as 20.3%',
           'transport logistics': 'transport and storage as 5.3%',
+          'hotels food_service': 'hotels and restaurants as 20.3%',
           'banking insurance': 'finance and insurance as 6.9%',
           'legal_account prof_other': 'professional services as 1.0%',
           'health social_care': 'health and social work as 3.4%',
@@ -2396,8 +2396,8 @@ export const valueAdded = {
         'UNdata, National Accounts Official Country Data, Table 2.4, series 1000, ISIC rev. 4 ',
         {
           'wholesale retail': 'G',
-          'hotels food_service': 'I',
           'transport logistics': 'H',
+          'hotels food_service': 'I',
           'banking insurance': 'K',
           'legal_account prof_other admin_support': 'M+N',
           'health social_care': 'Q',
@@ -2410,8 +2410,8 @@ export const valueAdded = {
         'The country reports ',
         {
           'wholesale retail': 'trade as 9.9%',
-          'hotels food_service': 'hotels and restaurants as 0.1%',
           'transport logistics': 'transport and storage as 0.8%',
+          'hotels food_service': 'hotels and restaurants as 0.1%',
           'banking insurance': 'finance and insurance as 1.7%',
           'legal_account prof_other admin_support':
             'professional services, support services as 1.9%',
@@ -2435,8 +2435,8 @@ export const valueAdded = {
         'The country reports ',
         {
           'wholesale retail': 'trade as 7.2%',
-          'hotels food_service': 'hotels and restaurants as 4.7%',
           'transport logistics': 'transport and storage as 4.7%',
+          'hotels food_service': 'hotels and restaurants as 4.7%',
           'banking insurance': 'finance and insurance as 7.7%',
           'legal_account prof_other': 'professional services as 9.2%',
           'health social_care': 'health and social work as 5.0%',
@@ -2479,7 +2479,7 @@ export const valueAdded = {
       at: words(
         'UNdata, National Accounts Official Country Data, Table 2.4, series 1000, ISIC rev. 4 ',
         {
-          'wholesale retail hotels food_service transport logistics': 'G+H+I',
+          'wholesale retail transport logistics hotels food_service': 'G+H+I',
           'banking insurance': 'K',
           'legal_account prof_other admin_support': 'M+N',
           'public_admin education health social_care': 'O+P+Q',
@@ -2491,7 +2491,7 @@ export const valueAdded = {
       note: words(
         'The country reports ',
         {
-          'wholesale retail hotels food_service transport logistics':
+          'wholesale retail transport logistics hotels food_service':
             'trade, transport and storage, hotels and restaurants as 25.9%',
           'banking insurance': 'finance and insurance as 4.1%',
           'legal_account prof_other admin_support':
@@ -2517,8 +2517,8 @@ export const valueAdded = {
         'UNdata, National Accounts Official Country Data, Table 2.4, series 1100, ISIC rev. 4 ',
         {
           'wholesale retail': 'G',
-          'hotels food_service': 'I',
           'transport logistics': 'H',
+          'hotels food_service': 'I',
           'banking insurance': 'K',
           'legal_account prof_other': 'M',
           'health social_care': 'Q',
@@ -2531,8 +2531,8 @@ export const valueAdded = {
         'The country reports ',
         {
           'wholesale retail': 'trade as 10.0%',
-          'hotels food_service': 'hotels and restaurants as 1.2%',
           'transport logistics': 'transport and storage as 4.8%',
+          'hotels food_service': 'hotels and restaurants as 1.2%',
           'banking insurance': 'finance and insurance as 5.8%',
           'legal_account prof_other': 'professional services as 1.5%',
           'health social_care': 'health and social work as 2.4%',
@@ -2555,8 +2555,8 @@ export const valueAdded = {
         'The country reports ',
         {
           'wholesale retail': 'trade as 7.1%',
-          'hotels food_service': 'hotels and restaurants as 0.7%',
           'transport logistics': 'transport and storage as 6.0%',
+          'hotels food_service': 'hotels and restaurants as 0.7%',
           'banking insurance': 'finance and insurance as 5.7%',
           'legal_account prof_other': 'professional services as 0.5%',
           'health social_care': 'health and social work as 2.5%',
@@ -2579,8 +2579,8 @@ export const valueAdded = {
         'The country reports ',
         {
           'wholesale retail': 'trade as 12.0%',
-          'hotels food_service': 'hotels and restaurants as 0.6%',
           'transport logistics': 'transport and storage as 4.4%',
+          'hotels food_service': 'hotels and restaurants as 0.6%',
           'banking insurance': 'finance and insurance as 3.6%',
           'legal_account prof_other': 'professional services as 1.0%',
           'health social_care': 'health and social work as 1.4%',
@@ -2603,8 +2603,8 @@ export const valueAdded = {
         'UNdata, National Accounts Official Country Data, Table 2.4, series 1100, ISIC rev. 4 ',
         {
           'wholesale retail': 'G',
-          'hotels food_service': 'I',
           'transport logistics': 'H',
+          'hotels food_service': 'I',
           'banking insurance': 'K',
           'legal_account prof_other': 'M',
           'health social_care': 'Q',
@@ -2617,8 +2617,8 @@ export const valueAdded = {
         'The country reports ',
         {
           'wholesale retail': 'trade as 9.7%',
-          'hotels food_service': 'hotels and restaurants as 6.6%',
           'transport logistics': 'transport and storage as 4.8%',
+          'hotels food_service': 'hotels and restaurants as 6.6%',
           'banking insurance': 'finance and insurance as 10.7%',
           'legal_account prof_other': 'professional services as 5.1%',
           'health social_care': 'health and social work as 4.2%',
@@ -2641,8 +2641,8 @@ export const valueAdded = {
         'The country reports ',
         {
           'wholesale retail': 'trade as 9.2%',
-          'hotels food_service': 'hotels and restaurants as 1.0%',
           'transport logistics': 'transport and storage as 3.8%',
+          'hotels food_service': 'hotels and restaurants as 1.0%',
           'banking insurance': 'finance and insurance as 5.7%',
           'legal_account prof_other': 'professional services as 0.2%',
           'health social_care': 'health and social work as 5.1%',
@@ -2672,8 +2672,8 @@ export const valueAdded = {
         'The country reports ',
         {
           'wholesale retail': 'trade as 11.7%',
-          'hotels food_service': 'hotels and restaurants as 1.6%',
           'transport logistics': 'transport and storage as 3.2%',
+          'hotels food_service': 'hotels and restaurants as 1.6%',
           'banking insurance': 'finance and insurance as 8.5%',
           'legal_account prof_other': 'professional services as 0.4%',
           'health social_care': 'health and social work as 3.6%',
@@ -2717,8 +2717,8 @@ export const valueAdded = {
         'UNdata, National Accounts Official Country Data, Table 2.4, series 1100, ISIC rev. 4 ',
         {
           'wholesale retail': 'G',
-          'hotels food_service': 'I',
           'transport logistics': 'H',
+          'hotels food_service': 'I',
           'banking insurance': 'K',
           'legal_account prof_other': 'M',
           'health social_care': 'Q',
@@ -2731,8 +2731,8 @@ export const valueAdded = {
         'The country reports ',
         {
           'wholesale retail': 'trade as 12.0%',
-          'hotels food_service': 'hotels and restaurants as 0.6%',
           'transport logistics': 'transport and storage as 2.4%',
+          'hotels food_service': 'hotels and restaurants as 0.6%',
           'banking insurance': 'finance and insurance as 1.0%',
           'legal_account prof_other': 'professional services as 0.5%',
           'health social_care': 'health and social work as 1.2%',
@@ -2755,8 +2755,8 @@ export const valueAdded = {
         'UNdata, National Accounts Official Country Data, Table 2.4, series 1100, ISIC rev. 4 ',
         {
           'wholesale retail': 'G',
-          'hotels food_service': 'I',
           'transport logistics': 'H',
+          'hotels food_service': 'I',
           'banking insurance': 'K',
           'legal_account prof_other': 'M',
           'health social_care': 'Q',
@@ -2769,8 +2769,8 @@ export const valueAdded = {
         'The country reports ',
         {
           'wholesale retail': 'trade as 18.2%',
-          'hotels food_service': 'hotels and restaurants as 0.7%',
           'transport logistics': 'transport and storage as 1.0%',
+          'hotels food_service': 'hotels and restaurants as 0.7%',
           'banking insurance': 'finance and insurance as 2.8%',
           'legal_account prof_other': 'professional services as 2.9%',
           'health social_care': 'health and social work as 1.5%',
@@ -2803,7 +2803,7 @@ export const valueAdded = {
     },
   ),
   NLD: listEurostatNama.of(
-    { prof_other: 0.06981, hotels: 0.0035862, food_service: 0.014132, legal_account: 0.012224 },
+    { hotels: 0.0035862, food_service: 0.014132, legal_account: 0.012224, prof_other: 0.06981 },
     2025,
   ),
   NOR: listOecdSupplyUse.of(
@@ -2827,8 +2827,8 @@ export const valueAdded = {
         'The country reports ',
         {
           'wholesale retail': 'trade as 12.8%',
-          'hotels food_service': 'hotels and restaurants as 2.2%',
           'transport logistics': 'transport and storage as 6.3%',
+          'hotels food_service': 'hotels and restaurants as 2.2%',
           'banking insurance': 'finance and insurance as 5.9%',
           'legal_account prof_other': 'professional services as 0.9%',
           'health social_care': 'health and social work as 1.7%',
@@ -2879,8 +2879,8 @@ export const valueAdded = {
         'UNdata, National Accounts Official Country Data, Table 2.4, series 1100, ISIC rev. 4 ',
         {
           'wholesale retail': 'G',
-          'hotels food_service': 'I',
           'transport logistics': 'H',
+          'hotels food_service': 'I',
           'banking insurance': 'K',
           'legal_account prof_other': 'M',
           'health social_care': 'Q',
@@ -2893,8 +2893,8 @@ export const valueAdded = {
         'The country reports ',
         {
           'wholesale retail': 'trade as 17.5%',
-          'hotels food_service': 'hotels and restaurants as 1.5%',
           'transport logistics': 'transport and storage as 8.7%',
+          'hotels food_service': 'hotels and restaurants as 1.5%',
           'banking insurance': 'finance and insurance as 1.9%',
           'legal_account prof_other': 'professional services as 6.1%',
           'health social_care': 'health and social work as 1.6%',
@@ -2917,8 +2917,8 @@ export const valueAdded = {
         'The country reports ',
         {
           'wholesale retail': 'trade as 20.2%',
-          'hotels food_service': 'hotels and restaurants as 1.9%',
           'transport logistics': 'transport and storage as 14.0%',
+          'hotels food_service': 'hotels and restaurants as 1.9%',
           'banking insurance': 'finance and insurance as 5.7%',
           'legal_account prof_other': 'professional services as 3.0%',
           'health social_care': 'health and social work as 3.3%',
@@ -2955,8 +2955,8 @@ export const valueAdded = {
         'The country reports ',
         {
           'wholesale retail': 'trade as 9.3%',
-          'hotels food_service': 'hotels and restaurants as 1.8%',
           'transport logistics': 'transport and storage as 2.2%',
+          'hotels food_service': 'hotels and restaurants as 1.8%',
           'banking insurance': 'finance and insurance as 2.6%',
           'legal_account prof_other': 'professional services as 0.8%',
           'health social_care': 'health and social work as 1.9%',
@@ -2996,7 +2996,7 @@ export const valueAdded = {
     },
   ),
   PRT: listEurostatNama.of(
-    { prof_other: 0.035707, hotels: 0.015203, food_service: 0.039532, legal_account: 0.0098083 },
+    { hotels: 0.015203, food_service: 0.039532, legal_account: 0.0098083, prof_other: 0.035707 },
     2024,
   ),
   PRY: listUndataAccounts.of(
@@ -3011,8 +3011,8 @@ export const valueAdded = {
         'UNdata, National Accounts Official Country Data, Table 2.4, series 1000, ISIC rev. 4 ',
         {
           'wholesale retail': 'G',
-          'hotels food_service': 'I',
           'transport logistics': 'H',
+          'hotels food_service': 'I',
           'banking insurance': 'K',
           'legal_account prof_other admin_support': 'M+N',
           'public_admin education health social_care': 'O+P+Q',
@@ -3025,8 +3025,8 @@ export const valueAdded = {
         'The country reports ',
         {
           'wholesale retail': 'trade as 11.7%',
-          'hotels food_service': 'hotels and restaurants as 2.7%',
           'transport logistics': 'transport and storage as 4.0%',
+          'hotels food_service': 'hotels and restaurants as 2.7%',
           'banking insurance': 'finance and insurance as 5.6%',
           'legal_account prof_other admin_support':
             'professional services, support services as 2.4%',
@@ -3051,8 +3051,8 @@ export const valueAdded = {
         'The country reports ',
         {
           'wholesale retail': 'trade as 17.8%',
-          'hotels food_service': 'hotels and restaurants as 0.8%',
           'transport logistics': 'transport and storage as 0.7%',
+          'hotels food_service': 'hotels and restaurants as 0.8%',
           'banking insurance': 'finance and insurance as 5.2%',
           'legal_account prof_other': 'professional services as 0.7%',
           'health social_care': 'health and social work as 8.0%',
@@ -3096,8 +3096,8 @@ export const valueAdded = {
         'UNdata, National Accounts Official Country Data, Table 2.4, series 100, ISIC rev. 4 ',
         {
           'wholesale retail': 'G',
-          'hotels food_service': 'I',
           'transport logistics': 'H',
+          'hotels food_service': 'I',
           'banking insurance': 'K',
           'legal_account prof_other admin_support': 'M+N',
           'health social_care': 'Q',
@@ -3110,8 +3110,8 @@ export const valueAdded = {
         'The country reports ',
         {
           'wholesale retail': 'trade as 7.4%',
-          'hotels food_service': 'hotels and restaurants as 0.9%',
           'transport logistics': 'transport and storage as 4.9%',
+          'hotels food_service': 'hotels and restaurants as 0.9%',
           'banking insurance': 'finance and insurance as 10.2%',
           'legal_account prof_other admin_support':
             'professional services, support services as 3.0%',
@@ -3124,10 +3124,14 @@ export const valueAdded = {
     },
   ),
   ROU: listEurostatNama.of(
-    { prof_other: 0.039099, hotels: 0.0029059, food_service: 0.011231, legal_account: 0.010953 },
+    { hotels: 0.0029059, food_service: 0.011231, legal_account: 0.010953, prof_other: 0.039099 },
     2025,
   ),
   RUS: joined(
+    listUnAmaBranches.of({ mining: 0.076103, utilities: 0.034827 }, 2024, {
+      at: 'UNdata, National Accounts Estimates of Main Aggregates, value added by economic activity, US dollars: ISIC rev. 3 C-E less D, over GDP, 2024',
+      note: 'Mining and utilities together are 11.1% of GDP. What the ground earns is 12.4% of GDP (World Bank, mean of 2019 to 2021); utilities of this size would usually add 5.7%. The branch is too small for both, so each was cut to 61%.',
+    }),
     estimated(
       ofGdp(
         row(columns2)([
@@ -3154,10 +3158,6 @@ export const valueAdded = {
         'Group value added is measured; the split between the kinds of business inside the group follows employment',
       ),
     ),
-    listUnAmaBranches.of({ mining: 0.076103, utilities: 0.034827 }, 2024, {
-      at: 'UNdata, National Accounts Estimates of Main Aggregates, value added by economic activity, US dollars: ISIC rev. 3 C-E less D, over GDP, 2024',
-      note: 'Mining and utilities together are 11.1% of GDP. What the ground earns is 12.4% of GDP (World Bank, mean of 2019 to 2021); utilities of this size would usually add 5.7%. The branch is too small for both, so each was cut to 61%.',
-    }),
   ),
   RWA: listUndataAccounts.of(
     row(columns3)([
@@ -3171,8 +3171,8 @@ export const valueAdded = {
         'The country reports ',
         {
           'wholesale retail': 'trade as 10.3%',
-          'hotels food_service': 'hotels and restaurants as 3.8%',
           'transport logistics': 'transport and storage as 8.6%',
+          'hotels food_service': 'hotels and restaurants as 3.8%',
           'banking insurance': 'finance and insurance as 2.5%',
           'legal_account prof_other': 'professional services as 3.2%',
           'health social_care': 'health and social work as 1.3%',
@@ -3184,6 +3184,10 @@ export const valueAdded = {
     },
   ),
   SAU: joined(
+    listUnAmaBranches.of({ mining: 0.20068, utilities: 0.013873 }, 2024, {
+      at: 'UNdata, National Accounts Estimates of Main Aggregates, value added by economic activity, US dollars: ISIC rev. 3 C-E less D, over GDP, 2024',
+      note: 'Mining and utilities together are 21.5% of GDP. What the ground earns is 22.8% of GDP (World Bank, mean of 2019 to 2021); utilities of this size would usually add 1.6%. The branch is too small for both, so each was cut to 88%.',
+    }),
     estimated(
       ofGdp(
         row(columns2)([
@@ -3210,10 +3214,6 @@ export const valueAdded = {
         'Group value added is measured; the split between the kinds of business inside the group follows employment',
       ),
     ),
-    listUnAmaBranches.of({ mining: 0.20068, utilities: 0.013873 }, 2024, {
-      at: 'UNdata, National Accounts Estimates of Main Aggregates, value added by economic activity, US dollars: ISIC rev. 3 C-E less D, over GDP, 2024',
-      note: 'Mining and utilities together are 21.5% of GDP. What the ground earns is 22.8% of GDP (World Bank, mean of 2019 to 2021); utilities of this size would usually add 1.6%. The branch is too small for both, so each was cut to 88%.',
-    }),
   ),
   SDN: listUnAmaBranches.of(
     row(columns5)([
@@ -3283,8 +3283,8 @@ export const valueAdded = {
         'UNdata, National Accounts Official Country Data, Table 2.4, series 1000, ISIC rev. 4 ',
         {
           'wholesale retail': 'G',
-          'hotels food_service': 'I',
           'transport logistics': 'H',
+          'hotels food_service': 'I',
           'banking insurance': 'K',
           'legal_account prof_other admin_support': 'M+N',
           'health social_care': 'Q',
@@ -3297,8 +3297,8 @@ export const valueAdded = {
         'The country reports ',
         {
           'wholesale retail': 'trade as 24.4%',
-          'hotels food_service': 'hotels and restaurants as 1.4%',
           'transport logistics': 'transport and storage as 2.6%',
+          'hotels food_service': 'hotels and restaurants as 1.4%',
           'banking insurance': 'finance and insurance as 2.1%',
           'legal_account prof_other admin_support':
             'professional services, support services as 1.5%',
@@ -3322,8 +3322,8 @@ export const valueAdded = {
         'The country reports ',
         {
           'wholesale retail': 'trade as 10.9%',
-          'hotels food_service': 'hotels and restaurants as 3.3%',
           'transport logistics': 'transport and storage as 4.3%',
+          'hotels food_service': 'hotels and restaurants as 3.3%',
           'banking insurance': 'finance and insurance as 7.5%',
           'legal_account prof_other': 'professional services as 2.2%',
           'health social_care': 'health and social work as 3.5%',
@@ -3382,8 +3382,8 @@ export const valueAdded = {
         'UNdata, National Accounts Official Country Data, Table 2.4, series 1000, ISIC rev. 4 ',
         {
           'wholesale retail': 'G',
-          'hotels food_service': 'I',
           'transport logistics': 'H',
+          'hotels food_service': 'I',
           'banking insurance': 'K',
           'legal_account prof_other admin_support': 'M+N',
           'health social_care': 'Q',
@@ -3396,8 +3396,8 @@ export const valueAdded = {
         'The country reports ',
         {
           'wholesale retail': 'trade as 23.4%',
-          'hotels food_service': 'hotels and restaurants as 1.5%',
           'transport logistics': 'transport and storage as 2.8%',
+          'hotels food_service': 'hotels and restaurants as 1.5%',
           'banking insurance': 'finance and insurance as 8.4%',
           'legal_account prof_other admin_support':
             'professional services, support services as 1.7%',
@@ -3410,11 +3410,11 @@ export const valueAdded = {
     },
   ),
   SVK: listEurostatNama.of(
-    { prof_other: 0.040366, hotels: 0.0070117, food_service: 0.016346, legal_account: 0.012379 },
+    { hotels: 0.0070117, food_service: 0.016346, legal_account: 0.012379, prof_other: 0.040366 },
     2025,
   ),
   SVN: listEurostatNama.of(
-    { prof_other: 0.060337, hotels: 0.0071152, food_service: 0.015965, legal_account: 0.0036434 },
+    { hotels: 0.0071152, food_service: 0.015965, legal_account: 0.0036434, prof_other: 0.060337 },
     2025,
   ),
   SWE: listOecdSupplyUse.of(
@@ -3436,8 +3436,8 @@ export const valueAdded = {
         'The country reports ',
         {
           'wholesale retail': 'trade as 15.1%',
-          'hotels food_service': 'hotels and restaurants as 0.9%',
           'transport logistics': 'transport and storage as 4.3%',
+          'hotels food_service': 'hotels and restaurants as 0.9%',
           'banking insurance': 'finance and insurance as 5.6%',
           'legal_account prof_other': 'professional services as 1.9%',
           'health social_care': 'health and social work as 2.3%',
@@ -3460,8 +3460,8 @@ export const valueAdded = {
         'The country reports ',
         {
           'wholesale retail': 'trade as 9.5%',
-          'hotels food_service': 'hotels and restaurants as 1.1%',
           'transport logistics': 'transport and storage as 2.8%',
+          'hotels food_service': 'hotels and restaurants as 1.1%',
           'banking insurance': 'finance and insurance as 0.7%',
           'legal_account prof_other': 'professional services as 1.7%',
           'health social_care': 'health and social work as 1.4%',
@@ -3484,8 +3484,8 @@ export const valueAdded = {
         'The country reports ',
         {
           'wholesale retail': 'trade as 5.8%',
-          'hotels food_service': 'hotels and restaurants as 2.3%',
           'transport logistics': 'transport and storage as 7.7%',
+          'hotels food_service': 'hotels and restaurants as 2.3%',
           'banking insurance': 'finance and insurance as 2.9%',
           'legal_account prof_other': 'professional services as 2.8%',
           'health social_care': 'health and social work as 1.8%',
@@ -3515,8 +3515,8 @@ export const valueAdded = {
         'The country reports ',
         {
           'wholesale retail': 'trade as 10.6%',
-          'hotels food_service': 'hotels and restaurants as 2.9%',
           'transport logistics': 'transport and storage as 4.1%',
+          'hotels food_service': 'hotels and restaurants as 2.9%',
           'banking insurance': 'finance and insurance as 3.8%',
           'legal_account prof_other': 'professional services as 0.4%',
           'health social_care': 'health and social work as 2.2%',
@@ -3596,8 +3596,8 @@ export const valueAdded = {
         'The country reports ',
         {
           'wholesale retail': 'trade as 9.2%',
-          'hotels food_service': 'hotels and restaurants as 1.4%',
           'transport logistics': 'transport and storage as 3.3%',
+          'hotels food_service': 'hotels and restaurants as 1.4%',
           'banking insurance': 'finance and insurance as 4.9%',
           'legal_account prof_other': 'professional services as 0.2%',
           'health social_care': 'health and social work as 2.1%',
@@ -3620,8 +3620,8 @@ export const valueAdded = {
         'The country reports ',
         {
           'wholesale retail': 'trade as 25.3%',
-          'hotels food_service': 'hotels and restaurants as 1.6%',
           'transport logistics': 'transport and storage as 4.4%',
+          'hotels food_service': 'hotels and restaurants as 1.6%',
           'banking insurance': 'finance and insurance as 7.5%',
           'legal_account prof_other': 'professional services as 2.2%',
           'health social_care': 'health and social work as 0.5%',
@@ -3678,8 +3678,8 @@ export const valueAdded = {
         'UNdata, National Accounts Official Country Data, Table 2.4, series 1100, ISIC rev. 4 ',
         {
           'wholesale retail': 'G',
-          'hotels food_service': 'I',
           'transport logistics': 'H',
+          'hotels food_service': 'I',
           'banking insurance': 'K',
           'legal_account prof_other': 'M',
           'health social_care': 'Q',
@@ -3692,8 +3692,8 @@ export const valueAdded = {
         'The country reports ',
         {
           'wholesale retail': 'trade as 8.6%',
-          'hotels food_service': 'hotels and restaurants as 1.8%',
           'transport logistics': 'transport and storage as 8.3%',
+          'hotels food_service': 'hotels and restaurants as 1.8%',
           'banking insurance': 'finance and insurance as 4.3%',
           'legal_account prof_other': 'professional services as 0.3%',
           'health social_care': 'health and social work as 1.6%',
@@ -3716,8 +3716,8 @@ export const valueAdded = {
         'UNdata, National Accounts Official Country Data, Table 2.4, series 1100, ISIC rev. 4 ',
         {
           'wholesale retail': 'G',
-          'hotels food_service': 'I',
           'transport logistics': 'H',
+          'hotels food_service': 'I',
           'banking insurance': 'K',
           'legal_account prof_other': 'M',
           'health social_care': 'Q',
@@ -3730,8 +3730,8 @@ export const valueAdded = {
         'The country reports ',
         {
           'wholesale retail': 'trade as 9.8%',
-          'hotels food_service': 'hotels and restaurants as 2.5%',
           'transport logistics': 'transport and storage as 3.7%',
+          'hotels food_service': 'hotels and restaurants as 2.5%',
           'banking insurance': 'finance and insurance as 2.7%',
           'legal_account prof_other': 'professional services as 1.9%',
           'health social_care': 'health and social work as 2.9%',
@@ -3761,8 +3761,8 @@ export const valueAdded = {
         'The country reports ',
         {
           'wholesale retail': 'trade as 12.0%',
-          'hotels food_service': 'hotels and restaurants as 2.0%',
           'transport logistics': 'transport and storage as 4.6%',
+          'hotels food_service': 'hotels and restaurants as 2.0%',
           'banking insurance': 'finance and insurance as 4.9%',
           'legal_account prof_other': 'professional services as 5.2%',
           'health social_care': 'health and social work as 7.2%',
@@ -3785,8 +3785,8 @@ export const valueAdded = {
         'The country reports ',
         {
           'wholesale retail': 'trade as 5.8%',
-          'hotels food_service': 'hotels and restaurants as 5.8%',
           'transport logistics': 'transport and storage as 5.3%',
+          'hotels food_service': 'hotels and restaurants as 5.8%',
           'banking insurance': 'finance and insurance as 4.2%',
           'legal_account prof_other': 'professional services as 1.2%',
           'health social_care': 'health and social work as 2.3%',
@@ -3809,8 +3809,8 @@ export const valueAdded = {
         'The country reports ',
         {
           'wholesale retail': 'trade as 11.0%',
-          'hotels food_service': 'hotels and restaurants as 4.8%',
           'transport logistics': 'transport and storage as 8.6%',
+          'hotels food_service': 'hotels and restaurants as 4.8%',
           'banking insurance': 'finance and insurance as 7.1%',
           'legal_account prof_other': 'professional services as 1.1%',
           'health social_care': 'health and social work as 2.9%',
@@ -3855,8 +3855,8 @@ export const valueAdded = {
         'UNdata, National Accounts Official Country Data, Table 2.4, series 300, ISIC rev. 4 ',
         {
           'wholesale retail': 'G',
-          'hotels food_service': 'I',
           'transport logistics': 'H',
+          'hotels food_service': 'I',
           'banking insurance': 'K',
           'legal_account prof_other': 'M',
           'health social_care': 'Q',
@@ -3869,8 +3869,8 @@ export const valueAdded = {
         'The country reports ',
         {
           'wholesale retail': 'trade as 9.7%',
-          'hotels food_service': 'hotels and restaurants as 2.6%',
           'transport logistics': 'transport and storage as 5.3%',
+          'hotels food_service': 'hotels and restaurants as 2.6%',
           'banking insurance': 'finance and insurance as 4.8%',
           'legal_account prof_other': 'professional services as 2.0%',
           'health social_care': 'health and social work as 2.9%',
@@ -3914,8 +3914,8 @@ export const valueAdded = {
         'UNdata, National Accounts Official Country Data, Table 2.4, series 1100, ISIC rev. 4 ',
         {
           'wholesale retail': 'G',
-          'hotels food_service': 'I',
           'transport logistics': 'H',
+          'hotels food_service': 'I',
           'banking insurance': 'K',
           'legal_account prof_other admin_support': 'M+N',
           'public_admin education health social_care': 'O+P+Q',
@@ -3928,8 +3928,8 @@ export const valueAdded = {
         'The country reports ',
         {
           'wholesale retail': 'trade as 25.0%',
-          'hotels food_service': 'hotels and restaurants as 2.2%',
           'transport logistics': 'transport and storage as 2.8%',
+          'hotels food_service': 'hotels and restaurants as 2.2%',
           'banking insurance': 'finance and insurance as 12.4%',
           'legal_account prof_other admin_support':
             'professional services, support services as 3.9%',
@@ -3982,8 +3982,8 @@ export const valueAdded = {
         'The country reports ',
         {
           'wholesale retail': 'trade as 19.3%',
-          'hotels food_service': 'hotels and restaurants as 0.8%',
           'transport logistics': 'transport and storage as 12.1%',
+          'hotels food_service': 'hotels and restaurants as 0.8%',
           'banking insurance': 'finance and insurance as 6.4%',
           'legal_account prof_other': 'professional services as 1.0%',
           'health social_care': 'health and social work as 2.3%',
@@ -4027,8 +4027,8 @@ export const valueAdded = {
         'UNdata, National Accounts Official Country Data, Table 2.4, series 1000, ISIC rev. 4 ',
         {
           'wholesale retail': 'G',
-          'hotels food_service': 'I',
           'transport logistics': 'H',
+          'hotels food_service': 'I',
           'banking insurance': 'K',
           'legal_account prof_other': 'M',
           'health social_care': 'Q',
@@ -4041,8 +4041,8 @@ export const valueAdded = {
         'The country reports ',
         {
           'wholesale retail': 'trade as 9.4%',
-          'hotels food_service': 'hotels and restaurants as 19.2%',
           'transport logistics': 'transport and storage as 4.4%',
+          'hotels food_service': 'hotels and restaurants as 19.2%',
           'banking insurance': 'finance and insurance as 7.2%',
           'legal_account prof_other': 'professional services as 1.7%',
           'health social_care': 'health and social work as 3.9%',
@@ -4065,8 +4065,8 @@ export const valueAdded = {
         'The country reports ',
         {
           'wholesale retail': 'trade as 6.0%',
-          'hotels food_service': 'hotels and restaurants as 20.9%',
           'transport logistics': 'transport and storage as 6.7%',
+          'hotels food_service': 'hotels and restaurants as 20.9%',
           'banking insurance': 'finance and insurance as 5.2%',
           'legal_account prof_other': 'professional services as 2.5%',
           'health social_care': 'health and social work as 2.6%',
@@ -4089,8 +4089,8 @@ export const valueAdded = {
         'UNdata, National Accounts Official Country Data, Table 2.4, series 1100, ISIC rev. 4 ',
         {
           'wholesale retail': 'G',
-          'hotels food_service': 'I',
           'transport logistics': 'H',
+          'hotels food_service': 'I',
           'banking insurance': 'K',
           'legal_account prof_other admin_support': 'M+N',
           'public_admin education health social_care': 'O+P+Q',
@@ -4103,8 +4103,8 @@ export const valueAdded = {
         'The country reports ',
         {
           'wholesale retail': 'trade as 14.3%',
-          'hotels food_service': 'hotels and restaurants as 6.5%',
           'transport logistics': 'transport and storage as 1.9%',
+          'hotels food_service': 'hotels and restaurants as 6.5%',
           'banking insurance': 'finance and insurance as 11.8%',
           'legal_account prof_other admin_support':
             'professional services, support services as 8.2%',
@@ -4129,8 +4129,8 @@ export const valueAdded = {
         'The country reports ',
         {
           'wholesale retail': 'trade as 14.8%',
-          'hotels food_service': 'hotels and restaurants as 11.7%',
           'transport logistics': 'transport and storage as 9.0%',
+          'hotels food_service': 'hotels and restaurants as 11.7%',
           'banking insurance': 'finance and insurance as 9.5%',
           'legal_account prof_other': 'professional services as 1.0%',
           'health social_care': 'health and social work as 4.5%',
@@ -4153,8 +4153,8 @@ export const valueAdded = {
         'UNdata, National Accounts Official Country Data, Table 2.4, series 1000, ISIC rev. 4 ',
         {
           'wholesale retail': 'G',
-          'hotels food_service': 'I',
           'transport logistics': 'H',
+          'hotels food_service': 'I',
           'banking insurance': 'K',
           'legal_account prof_other': 'M',
           'health social_care': 'Q',
@@ -4167,8 +4167,8 @@ export const valueAdded = {
         'The country reports ',
         {
           'wholesale retail': 'trade as 5.2%',
-          'hotels food_service': 'hotels and restaurants as 3.5%',
           'transport logistics': 'transport and storage as 2.2%',
+          'hotels food_service': 'hotels and restaurants as 3.5%',
           'banking insurance': 'finance and insurance as 15.2%',
           'legal_account prof_other': 'professional services as 5.8%',
           'health social_care': 'health and social work as 5.0%',
@@ -4212,8 +4212,8 @@ export const valueAdded = {
         'UNdata, National Accounts Official Country Data, Table 2.4, series 1000, ISIC rev. 4 ',
         {
           'wholesale retail': 'G',
-          'hotels food_service': 'I',
           'transport logistics': 'H',
+          'hotels food_service': 'I',
           'banking insurance': 'K',
           'legal_account prof_other': 'M',
           'health social_care': 'Q',
@@ -4226,8 +4226,8 @@ export const valueAdded = {
         'The country reports ',
         {
           'wholesale retail': 'trade as 17.0%',
-          'hotels food_service': 'hotels and restaurants as 18.9%',
           'transport logistics': 'transport and storage as 7.7%',
+          'hotels food_service': 'hotels and restaurants as 18.9%',
           'banking insurance': 'finance and insurance as 4.1%',
           'legal_account prof_other': 'professional services as 3.4%',
           'health social_care': 'health and social work as 3.3%',
@@ -4250,8 +4250,8 @@ export const valueAdded = {
         'UNdata, National Accounts Official Country Data, Table 2.4, series 1000, ISIC rev. 4 ',
         {
           'wholesale retail': 'G',
-          'hotels food_service': 'I',
           'transport logistics': 'H',
+          'hotels food_service': 'I',
           'banking insurance': 'K',
           'legal_account prof_other': 'M',
           'health social_care': 'Q',
@@ -4264,8 +4264,8 @@ export const valueAdded = {
         'The country reports ',
         {
           'wholesale retail': 'trade as 6.0%',
-          'hotels food_service': 'hotels and restaurants as 8.0%',
           'transport logistics': 'transport and storage as 5.2%',
+          'hotels food_service': 'hotels and restaurants as 8.0%',
           'banking insurance': 'finance and insurance as 19.7%',
           'legal_account prof_other': 'professional services as 2.0%',
           'health social_care': 'health and social work as 3.3%',
@@ -4288,8 +4288,8 @@ export const valueAdded = {
         'The country reports ',
         {
           'wholesale retail': 'trade as 6.0%',
-          'hotels food_service': 'hotels and restaurants as 5.0%',
           'transport logistics': 'transport and storage as 3.0%',
+          'hotels food_service': 'hotels and restaurants as 5.0%',
           'banking insurance': 'finance and insurance as 28.4%',
           'legal_account prof_other': 'professional services as 15.0%',
           'health social_care': 'health and social work as 4.9%',
@@ -4312,8 +4312,8 @@ export const valueAdded = {
         'UNdata, National Accounts Official Country Data, Table 2.4, series 1000, ISIC rev. 4 ',
         {
           'wholesale retail': 'G',
-          'hotels food_service': 'I',
           'transport logistics': 'H',
+          'hotels food_service': 'I',
           'banking insurance': 'K',
           'legal_account prof_other admin_support': 'M+N',
           'health social_care': 'Q',
@@ -4326,8 +4326,8 @@ export const valueAdded = {
         'The country reports ',
         {
           'wholesale retail': 'trade as 8.5%',
-          'hotels food_service': 'hotels and restaurants as 2.4%',
           'transport logistics': 'transport and storage as 9.3%',
+          'hotels food_service': 'hotels and restaurants as 2.4%',
           'banking insurance': 'finance and insurance as 6.4%',
           'legal_account prof_other admin_support':
             'professional services, support services as 5.0%',
@@ -4372,8 +4372,8 @@ export const valueAdded = {
         'The country reports ',
         {
           'wholesale retail': 'trade as 7.2%',
-          'hotels food_service': 'hotels and restaurants as 1.3%',
           'transport logistics': 'transport and storage as 7.5%',
+          'hotels food_service': 'hotels and restaurants as 1.3%',
           'banking insurance': 'finance and insurance as 3.4%',
           'legal_account prof_other': 'professional services as 2.5%',
           'health social_care': 'health and social work as 10.1%',
@@ -4459,8 +4459,8 @@ export const valueAdded = {
         'UNdata, National Accounts Official Country Data, Table 2.4, series 100, ISIC rev. 4 ',
         {
           'wholesale retail': 'G',
-          'hotels food_service': 'I',
           'transport logistics': 'H',
+          'hotels food_service': 'I',
           'banking insurance': 'K',
           'legal_account prof_other admin_support': 'M+N',
           'health social_care': 'Q',
@@ -4473,8 +4473,8 @@ export const valueAdded = {
         'The country reports ',
         {
           'wholesale retail': 'trade as 9.4%',
-          'hotels food_service': 'hotels and restaurants as 1.8%',
           'transport logistics': 'transport and storage as 7.5%',
+          'hotels food_service': 'hotels and restaurants as 1.8%',
           'banking insurance': 'finance and insurance as 1.3%',
           'legal_account prof_other admin_support':
             'professional services, support services as 3.9%',
@@ -4498,8 +4498,8 @@ export const valueAdded = {
         'UNdata, National Accounts Official Country Data, Table 2.4, series 300, ISIC rev. 4 ',
         {
           'wholesale retail': 'G',
-          'hotels food_service': 'I',
           'transport logistics': 'H',
+          'hotels food_service': 'I',
           'banking insurance': 'K',
           'legal_account prof_other admin_support': 'M+N',
           'health social_care': 'Q',
@@ -4512,8 +4512,8 @@ export const valueAdded = {
         'The country reports ',
         {
           'wholesale retail': 'trade as 13.6%',
-          'hotels food_service': 'hotels and restaurants as 3.1%',
           'transport logistics': 'transport and storage as 4.7%',
+          'hotels food_service': 'hotels and restaurants as 3.1%',
           'banking insurance': 'finance and insurance as 5.1%',
           'legal_account prof_other admin_support':
             'professional services, support services as 1.0%',
@@ -4558,8 +4558,8 @@ export const valueAdded = {
         'The country reports ',
         {
           'wholesale retail': 'trade as 6.6%',
-          'hotels food_service': 'hotels and restaurants as 0.9%',
           'transport logistics': 'transport and storage as 1.4%',
+          'hotels food_service': 'hotels and restaurants as 0.9%',
           'banking insurance': 'finance and insurance as 9.8%',
           'legal_account prof_other': 'professional services as 14.8%',
           'health social_care': 'health and social work as 2.4%',
@@ -4603,8 +4603,8 @@ export const valueAdded = {
         'UNdata, National Accounts Official Country Data, Table 2.4, series 200, ISIC rev. 4 ',
         {
           'wholesale retail': 'G',
-          'hotels food_service': 'I',
           'transport logistics': 'H',
+          'hotels food_service': 'I',
           'banking insurance': 'K',
           'legal_account prof_other': 'M',
           'health social_care': 'Q',
@@ -4617,8 +4617,8 @@ export const valueAdded = {
         'The country reports ',
         {
           'wholesale retail': 'trade as 12.9%',
-          'hotels food_service': 'hotels and restaurants as 1.7%',
           'transport logistics': 'transport and storage as 8.0%',
+          'hotels food_service': 'hotels and restaurants as 1.7%',
           'banking insurance': 'finance and insurance as 5.7%',
           'legal_account prof_other': 'professional services as 0.5%',
           'health social_care': 'health and social work as 4.8%',
@@ -4641,8 +4641,8 @@ export const valueAdded = {
         'The country reports ',
         {
           'wholesale retail': 'trade as 11.3%',
-          'hotels food_service': 'hotels and restaurants as 2.1%',
           'transport logistics': 'transport and storage as 5.0%',
+          'hotels food_service': 'hotels and restaurants as 2.1%',
           'banking insurance': 'finance and insurance as 4.8%',
           'legal_account prof_other': 'professional services as 0.6%',
           'health social_care': 'health and social work as 4.3%',
@@ -4686,8 +4686,8 @@ export const valueAdded = {
         'The country reports ',
         {
           'wholesale retail': 'trade as 13.8%',
-          'hotels food_service': 'hotels and restaurants as 7.4%',
           'transport logistics': 'transport and storage as 6.0%',
+          'hotels food_service': 'hotels and restaurants as 7.4%',
           'banking insurance': 'finance and insurance as 3.1%',
           'legal_account prof_other': 'professional services as 1.7%',
           'health social_care': 'health and social work as 3.6%',
@@ -4731,8 +4731,8 @@ export const valueAdded = {
         'UNdata, National Accounts Official Country Data, Table 2.4, series 100, ISIC rev. 4 ',
         {
           'wholesale retail': 'G',
-          'hotels food_service': 'I',
           'transport logistics': 'H',
+          'hotels food_service': 'I',
           'banking insurance': 'K',
           'legal_account prof_other': 'M',
           'health social_care': 'Q',
@@ -4745,8 +4745,8 @@ export const valueAdded = {
         'The country reports ',
         {
           'wholesale retail': 'trade as 13.7%',
-          'hotels food_service': 'hotels and restaurants as 1.7%',
           'transport logistics': 'transport and storage as 2.0%',
+          'hotels food_service': 'hotels and restaurants as 1.7%',
           'banking insurance': 'finance and insurance as 3.6%',
           'legal_account prof_other': 'professional services as 7.0%',
           'health social_care': 'health and social work as 1.0%',
@@ -4811,8 +4811,8 @@ export const valueAdded = {
         'UNdata, National Accounts Official Country Data, Table 2.4, series 1000, ISIC rev. 4 ',
         {
           'wholesale retail': 'G',
-          'hotels food_service': 'I',
           'transport logistics': 'H',
+          'hotels food_service': 'I',
           'banking insurance': 'K',
           'legal_account prof_other': 'M',
           'health social_care': 'Q',
@@ -4825,8 +4825,8 @@ export const valueAdded = {
         'The country reports ',
         {
           'wholesale retail': 'trade as 5.1%',
-          'hotels food_service': 'hotels and restaurants as 12.1%',
           'transport logistics': 'transport and storage as 5.7%',
+          'hotels food_service': 'hotels and restaurants as 12.1%',
           'banking insurance': 'finance and insurance as 5.4%',
           'legal_account prof_other': 'professional services as 1.7%',
           'health social_care': 'health and social work as 4.4%',
@@ -4891,8 +4891,8 @@ export const valueAdded = {
         'UNdata, National Accounts Official Country Data, Table 2.4, series 1000, ISIC rev. 4 ',
         {
           'wholesale retail': 'G',
-          'hotels food_service': 'I',
           'transport logistics': 'H',
+          'hotels food_service': 'I',
           'banking insurance': 'K',
           'legal_account prof_other admin_support': 'M+N',
           'health social_care': 'Q',
@@ -4905,8 +4905,8 @@ export const valueAdded = {
         'The country reports ',
         {
           'wholesale retail': 'trade as 12.3%',
-          'hotels food_service': 'hotels and restaurants as 1.8%',
           'transport logistics': 'transport and storage as 3.2%',
+          'hotels food_service': 'hotels and restaurants as 1.8%',
           'banking insurance': 'finance and insurance as 7.9%',
           'legal_account prof_other admin_support':
             'professional services, support services as 2.0%',
@@ -4930,8 +4930,8 @@ export const valueAdded = {
         'UNdata, National Accounts Official Country Data, Table 2.4, series 1100, ISIC rev. 4 ',
         {
           'wholesale retail': 'G',
-          'hotels food_service': 'I',
           'transport logistics': 'H',
+          'hotels food_service': 'I',
           'banking insurance': 'K',
           'legal_account prof_other': 'M',
           'health social_care': 'Q',
@@ -4944,8 +4944,8 @@ export const valueAdded = {
         'The country reports ',
         {
           'wholesale retail': 'trade as 8.2%',
-          'hotels food_service': 'hotels and restaurants as 6.6%',
           'transport logistics': 'transport and storage as 3.7%',
+          'hotels food_service': 'hotels and restaurants as 6.6%',
           'banking insurance': 'finance and insurance as 33.0%',
           'legal_account prof_other': 'professional services as 10.5%',
           'health social_care': 'health and social work as 6.9%',

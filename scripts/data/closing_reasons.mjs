@@ -1,8 +1,9 @@
 // Why companies with employees stopped, by kind of business: too little cash or sales, sold, the owner retired. And our estimate of the part that closed for money.
 // Run: node scripts/data/closing_reasons.mjs (RESUME=1 reuses the downloads in data/raw/closing_reasons)
 import { execFileSync } from 'node:child_process';
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { mkdirSync } from 'node:fs';
 import { quote } from './lib/csv.mjs';
+import { existsSync, readFileSync, save, writeFileSync } from './lib/tables.mjs';
 import { curl } from './lib/download.mjs';
 
 const READ = '2026-12-30';
@@ -140,3 +141,4 @@ console.log(facts.length, 'numbers', JSON.stringify(checks.reduce((all, c) => ({
 const all = forMoney('00');
 console.log('all kinds', [all.value, all.low, all.high, all.before].map((x) => x.toFixed(2)).join(' '));
 console.log(shown.join('\n'));
+await save();

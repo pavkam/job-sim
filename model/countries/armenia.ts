@@ -35,24 +35,24 @@ export const armenia = countryModel({
     }),
     deathsOfWorkingAge: estimatedBy(method.workingAgeDeathsFromAdultMortality),
     suicides: by.population.suicides.of(2.46, 2021),
-    beliefs: by.population.beliefs.of({ christian: 0.957, other: 0.017 }, 2022, {
+    beliefs: by.population.beliefs.of({ other: 0.017, christian: 0.957 }, 2022, {
       at: 'The World Factbook, edition of January 2026, central-asia/am, People and Society: Religions',
       note: "The Factbook lists: Armenian Apostolic 95.2%, not stated 1.7%; less than 1%: Catholic, no religion, Evangelical, Shar-fadinian, other, Armenian Orthodox, Jehovah's Witness, Pagan, Molokan (2022 est.). We add up the groups it names into seven.",
     }),
     cameFrom: by.population.cameFrom.of(
       {
         AZE: 0.6824,
+        DEU: 0.0019,
         GEO: 0.1128,
-        RUS: 0.0704,
-        SYR: 0.0255,
         IRN: 0.0247,
-        UKR: 0.0097,
         IRQ: 0.0049,
-        UZB: 0.0029,
-        TKM: 0.0026,
         KAZ: 0.0026,
         LBN: 0.0025,
-        DEU: 0.0019,
+        RUS: 0.0704,
+        SYR: 0.0255,
+        TKM: 0.0026,
+        UKR: 0.0097,
+        UZB: 0.0029,
       },
       2024,
     ),
@@ -141,7 +141,7 @@ export const armenia = countryModel({
         method.detailSplitUs,
       ),
     ),
-    pay: estimatedBy(method.healthPayRelation, method.payByOccupationUsSpread),
+    pay: estimatedBy(method.payByOccupationUsSpread, method.healthPayRelation),
     byIsco: by.jobs.byIsco.of(
       {
         '1': 77_751,
@@ -231,18 +231,18 @@ export const armenia = countryModel({
     trusted: estimatedBy(method.gapMedianPeers),
     assetsAbroad: by.state.assetsAbroad.of(2.454e-7, 2025),
     stateOwesTo: by.state.stateOwesTo.imfMfs.of(
-      { abroad: 0.4789, central_bank: 0.001466, banks: 0.3342, funds: 0.02575, others: 0.1597 },
+      { abroad: 0.4789, banks: 0.3342, central_bank: 0.001466, funds: 0.02575, others: 0.1597 },
       2025,
     ),
     invests: estimatedBy(method.fillMedian),
     stateOwesIn: by.state.stateOwesIn.wbPublicDebtCurrency.of(
-      { own: 0.5403, other: 0.4597 },
+      { other: 0.4597, own: 0.5403 },
       2026,
       {
         at: 'Quarterly Public Sector Debt, DP.DOD.DECN.CR.CG.CD and DP.DOD.DECF.CR.CG.CD, 2026Q2',
         note: words(
           '',
-          { own: 'Debt', other: 'All foreign money together: the source does not split it. Debt' },
+          { other: 'All foreign money together: the source does not split it. Debt', own: 'Debt' },
           ' of the central government only.',
         ),
       },
@@ -256,24 +256,24 @@ export const armenia = countryModel({
   taxation: normalTaxation.adjusted({
     brings: by.taxation.brings.oecdTaxes.of(
       {
-        income: 0.0641453,
-        social: 0,
-        profit: 0.0331255,
-        consumption: 0.104966,
-        property: 0,
-        trade: 0.00751542,
         other: 0.00801996,
+        consumption: 0.104966,
+        income: 0.0641453,
+        profit: 0.0331255,
+        property: 0,
+        social: 0,
+        trade: 0.00751542,
       },
       2025,
       {
         at: words(
           'OECD Global Revenue Statistics (DF_RSGLOBAL), sector S1311, 2024, 21.65% of GDP; this kind is ',
           {
+            other: '3.7%',
+            consumption: '48.2%',
             income: '29.5%',
             profit: '15.2%',
-            consumption: '48.2%',
             trade: '3.5%',
-            other: '3.7%',
             rest: '0.0%',
           },
           ' of the taxes, applied to tax_revenue',
@@ -350,62 +350,62 @@ export const armenia = countryModel({
     sentHome: by.abroad.sentHome.of(0.0536927, 2025),
     sentAway: by.abroad.sentAway.of(0.0215143, 2025),
     exportsBilledIn: by.abroad.exportsBilledIn.of(
-      { USD: 0.6131, EUR: 0.06639, own: 0.04904, other: 0.2715 },
+      { other: 0.2715, EUR: 0.06639, own: 0.04904, USD: 0.6131 },
       2023,
     ),
     importsBilledIn: by.abroad.importsBilledIn.of(
-      { USD: 0.5325, EUR: 0.1688, own: 0.006133, other: 0.2925 },
+      { other: 0.2925, EUR: 0.1688, own: 0.006133, USD: 0.5325 },
       2023,
     ),
     soldAtWorldPrice: by.abroad.soldAtWorldPrice.of(
-      { fuel: 0.0053, metals: 0.1009, food: 0.0824 },
+      { food: 0.0824, fuel: 0.0053, metals: 0.1009 },
       2025,
     ),
     boughtAtWorldPrice: by.abroad.boughtAtWorldPrice.of(
-      { fuel: 0.0651, metals: 0.0314, food: 0.0871 },
+      { food: 0.0871, fuel: 0.0651, metals: 0.0314 },
       2025,
     ),
     countryOwnsAbroad: by.abroad.countryOwnsAbroad.imfIipKinds.of(
       {
         all: 0.4185,
-        direct: 0.03305,
-        shares: 0.04323,
         bonds: 0.03374,
+        derivatives: 0.00006485,
+        direct: 0.03305,
         loans: 0.1348,
         reserves: 0.1736,
-        derivatives: 0.00006485,
+        shares: 0.04323,
       },
       2025,
     ),
     countryOwesAbroad: by.abroad.countryOwesAbroad.of(
       {
         all: 0.8582,
-        direct: 0.2768,
-        shares: 0.0007627,
         bonds: 0.07288,
-        loans: 0.5076,
         derivatives: 0.0001027,
+        direct: 0.2768,
+        loans: 0.5076,
+        shares: 0.0007627,
       },
       2025,
     ),
     earns: by.abroad.earns.of(
       {
         all: 0.007849,
-        direct: 0.000253,
-        shares: 0.0004356,
         bonds: 0.002479,
+        direct: 0.000253,
         loans: 0.004681,
         reserves: 0,
+        shares: 0.0004356,
       },
       2025,
     ),
     pays: by.abroad.pays.of(
-      { all: 0.05647, direct: 0.03537, shares: 0.000113, bonds: 0.005073, loans: 0.01592 },
+      { all: 0.05647, bonds: 0.005073, direct: 0.03537, loans: 0.01592, shares: 0.000113 },
       2025,
     ),
     rateOfOtherBanks: estimatedBy(method.policyRateAbroad),
     stateDebtAbroadIn: by.abroad.stateDebtAbroadIn.of(
-      { USD: 0.7156, EUR: 0.2032, other: 0.08117 },
+      { other: 0.08117, EUR: 0.2032, USD: 0.7156 },
       2025,
       {
         note: words(
@@ -422,50 +422,50 @@ export const armenia = countryModel({
     countryOwesAbroadIn: estimatedBy(method.currencySharesFilled),
     agreements: by.abroad.agreements.wtoRta.of(
       {
-        rta_1149: 2021,
-        rta_1316: 2025,
         rta_47: 1996,
         rta_49: 1995,
         rta_50: 2002,
         rta_51: 1996,
-        rta_762: 2012,
         rta_82: 1998,
         rta_90: 1995,
+        rta_762: 2012,
         rta_909: 2015,
         rta_973: 2016,
+        rta_1149: 2021,
+        rta_1316: 2025,
       },
       2026,
       {
         at: words(
           'Export of all agreements, sheet 1, RTA ID ',
           {
-            rta_1149: '1149,',
-            rta_1316: '1316,',
             rta_47: '47,',
             rta_49: '49,',
             rta_50: '50,',
             rta_51: '51,',
-            rta_762: '762,',
             rta_82: '82,',
             rta_90: '90,',
+            rta_762: '762,',
             rta_909: '909,',
             rta_973: '973,',
+            rta_1149: '1149,',
+            rta_1316: '1316,',
           },
           ' columns Current signatories, Type and Entry into Force',
         ),
         note: {
-          rta_1149: 'EAEU - Serbia: free trade in goods.',
-          rta_1316: 'EAEU - Iran: free trade in goods.',
           rta_47: 'Armenia - Turkmenistan: free trade in goods.',
           rta_49: 'Armenia - Moldova, Republic of: free trade in goods.',
           rta_50: 'Armenia - Kazakhstan: free trade in goods.',
           rta_51: 'Armenia - Ukraine: free trade in goods.',
-          rta_762:
-            'Treaty on a Free Trade Area between members of the Commonwealth of Independent States (CIS): free trade in goods.',
           rta_82: 'Georgia - Armenia: free trade in goods.',
           rta_90: 'Kyrgyz Republic - Armenia: free trade in goods.',
+          rta_762:
+            'Treaty on a Free Trade Area between members of the Commonwealth of Independent States (CIS): free trade in goods.',
           rta_909: 'Eurasian Economic Union (EAEU): a customs union.',
           rta_973: 'EAEU - Viet Nam: free trade in goods.',
+          rta_1149: 'EAEU - Serbia: free trade in goods.',
+          rta_1316: 'EAEU - Iran: free trade in goods.',
         },
       },
     ),
@@ -474,7 +474,10 @@ export const armenia = countryModel({
   links: {
     sellsTo: estimatedBy(method.tradeScaled),
     ownsCompaniesIn: joined(
-      by.links.ownsCompaniesIn.imfDip.of(
+      by.links.ownsCompaniesIn.imfDip.of({ other: 138_200_000 }, 2025, {
+        note: 'All pairs come to 0.6 billion dollars, and the total of direct investment abroad in the record by kind to 1 billion dollars (2025), a difference of -0.4 billion dollars. Two things make that total larger: it leaves in the loans that companies abroad gave to their owners here, which this table takes off, and some countries value companies there at market prices and here by the books, as the USA does.',
+      }),
+      by.links.ownsCompaniesIn.imfDipMeasured.of(
         { BGR: 36_250_000, CHE: 128_800_000, GEO: 197_800_000, LVA: 56_300_000, RUS: 34_340_000 },
         2025,
         {
@@ -485,9 +488,6 @@ export const armenia = countryModel({
           },
         },
       ),
-      by.links.ownsCompaniesIn.imfDipCompaniesOther.of({ other: 138_200_000 }, 2025, {
-        note: 'All pairs come to 0.6 billion dollars, and the total of direct investment abroad in the record by kind to 1 billion dollars (2025), a difference of -0.4 billion dollars. Two things make that total larger: it leaves in the loans that companies abroad gave to their owners here, which this table takes off, and some countries value companies there at market prices and here by the books, as the USA does.',
-      }),
     ),
   },
 
@@ -574,7 +574,7 @@ export const armenia = countryModel({
     ),
     workers: estimatedBy(method.sectorSplitOwn),
     soldToHouseholds: estimatedBy(method.fillMedian),
-    soldAbroad: estimatedBy(method.miningExportShare, method.fillMedian),
+    soldAbroad: estimatedBy(method.fillMedian, method.miningExportShare),
     groups: estimatedBy(method.groupBySectorCluster),
     buildsFor: estimatedBy(method.constructionShareFill),
     capital: estimatedBy(method.capitalFill),
@@ -608,7 +608,7 @@ export const armenia = countryModel({
   farms: {
     capitalPerWorker: estimatedBy(method.farmCapital),
     workers: by.farms.workers.of(
-      { employees: 0.03443, employers: 0.001691, alone: 0.8961, helping: 0.0678 },
+      { alone: 0.8961, employees: 0.03443, employers: 0.001691, helping: 0.0678 },
       2017,
       {
         at: 'EMP_TEMP_SEX_STE_ECO_NB, BA:867, ECO_AGGREGATE_AGR, 2017',
@@ -716,8 +716,8 @@ export const armenia = countryModel({
     livesAs: by.households.livesAs.of(
       {
         alone: 0.01941,
-        couple: 0.04101,
         couple_children: 0.294,
+        couple: 0.04101,
         parent_alone: 0.0246,
         wider: 0.621,
       },
@@ -727,8 +727,8 @@ export const armenia = countryModel({
           'GED_TWAP_HHT_NB, BB:173, ',
           {
             alone: 'HHT_AGGREGATE_O,',
-            couple: 'HHT_AGGREGATE_C,',
             couple_children: 'HHT_AGGREGATE_K,',
+            couple: 'HHT_AGGREGATE_C,',
             parent_alone: 'HHT_AGGREGATE_L,',
             wider: 'HHT_AGGREGATE_E,',
           },
@@ -738,19 +738,19 @@ export const armenia = countryModel({
     ),
     atWorkByHousehold: by.households.atWorkByHousehold.of(
       {
-        women: {
-          alone: 0.9091,
-          couple: 0.7032,
-          couple_children: 0.621,
-          parent_alone: 0.668,
-          wider: 0.6199,
-        },
         men: {
           alone: 0.7675,
-          couple: 0.8742,
           couple_children: 0.8918,
+          couple: 0.8742,
           parent_alone: 0.7511,
           wider: 0.8474,
+        },
+        women: {
+          alone: 0.9091,
+          couple_children: 0.621,
+          couple: 0.7032,
+          parent_alone: 0.668,
+          wider: 0.6199,
         },
       },
       2023,
@@ -758,16 +758,16 @@ export const armenia = countryModel({
         at: words(
           'GED_PEPR_SEX_HHT_CHL_RT, BB:173, ',
           {
-            'women.alone': 'SEX_F, HHT_AGGREGATE_O,',
             'men.alone': 'SEX_M, HHT_AGGREGATE_O,',
-            'women.couple': 'SEX_F, HHT_AGGREGATE_C,',
-            'men.couple': 'SEX_M, HHT_AGGREGATE_C,',
-            'women.couple_children': 'SEX_F, HHT_AGGREGATE_K,',
             'men.couple_children': 'SEX_M, HHT_AGGREGATE_K,',
-            'women.parent_alone': 'SEX_F, HHT_AGGREGATE_L,',
+            'men.couple': 'SEX_M, HHT_AGGREGATE_C,',
             'men.parent_alone': 'SEX_M, HHT_AGGREGATE_L,',
-            'women.wider': 'SEX_F, HHT_AGGREGATE_E,',
             'men.wider': 'SEX_M, HHT_AGGREGATE_E,',
+            'women.alone': 'SEX_F, HHT_AGGREGATE_O,',
+            'women.couple_children': 'SEX_F, HHT_AGGREGATE_K,',
+            'women.couple': 'SEX_F, HHT_AGGREGATE_C,',
+            'women.parent_alone': 'SEX_F, HHT_AGGREGATE_L,',
+            'women.wider': 'SEX_F, HHT_AGGREGATE_E,',
           },
           ' 2023',
         ),

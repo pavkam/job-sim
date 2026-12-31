@@ -18,7 +18,7 @@ export const falklandIslandsMalvinas = placeOnMap({
       note: 'At the age of 49.7, if people of each age go on dying as often as now',
     }),
     beliefs: by.population.beliefs.of(
-      { christian: 0.571, unaffiliated: 0.354, other: 0.076 },
+      { other: 0.076, christian: 0.571, unaffiliated: 0.354 },
       2016,
       {
         at: 'The World Factbook, edition of January 2026, south-america/fk, People and Society: Religions',
@@ -26,7 +26,7 @@ export const falklandIslandsMalvinas = placeOnMap({
       },
     ),
     cameFrom: by.population.cameFrom.of(
-      { GBR: 0.5568, SHN: 0.2053, CHL: 0.1252, AUS: 0.0261, ARG: 0.0159, NZL: 0.0159, USA: 0.0116 },
+      { ARG: 0.0159, AUS: 0.0261, CHL: 0.1252, GBR: 0.5568, NZL: 0.0159, SHN: 0.2053, USA: 0.0116 },
       2024,
     ),
   },
@@ -52,13 +52,16 @@ export const falklandIslandsMalvinas = placeOnMap({
 
   links: {
     ownsCompaniesIn: joined(
-      by.links.ownsCompaniesIn.imfDip.of({ ESP: 28_200_000, EST: 1_009_000, USA: 6_000_000 }, 2025),
-      by.links.ownsCompaniesIn.imfDip.of({ GBR: 1_255_000 }, 2024, {
+      by.links.ownsCompaniesIn.imfDip.of({ other: 27_270 }, 2025, {
+        at: 'IMF DIP, reported by partners, INWD_D_NETLA_FALL_ALL, counterpart FLK, sum of 63 small pairs',
+      }),
+      by.links.ownsCompaniesIn.imfDipMeasured.of(
+        { ESP: 28_200_000, EST: 1_009_000, USA: 6_000_000 },
+        2025,
+      ),
+      by.links.ownsCompaniesIn.imfDipMeasured.of({ GBR: 1_255_000 }, 2024, {
         at: 'IMF DIP, GBR, reported, INWD_D_NETLA_FALL_ALL, counterpart FLK, 2024',
         note: 'FLK does not report, so this is what GBR reports.',
-      }),
-      by.links.ownsCompaniesIn.imfDipCompaniesOther.of({ other: 27_270 }, 2025, {
-        at: 'IMF DIP, reported by partners, INWD_D_NETLA_FALL_ALL, counterpart FLK, sum of 63 small pairs',
       }),
     ),
   },

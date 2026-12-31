@@ -5,23 +5,17 @@ import * as method from '../methods';
 import * as note from '../notes';
 import * as from from '../sources';
 
-export const employed = models(
-  'people',
-  from.iloModel,
-  'EMP_2EMP_SEX_AGE_NB_A; sex=SEX_T; classif1=AGE_YTHADULT_YGE15',
-  { error: noneKnown, note: note.employment },
-);
 export const force = models(
   'people',
   from.iloModel,
   'EAP_2EAP_SEX_AGE_NB_A; sex=SEX_T; classif1=AGE_YTHADULT_YGE15',
   { error: noneKnown, note: note.workforce },
 );
-export const takePart = models(
-  'share',
+export const employed = models(
+  'people',
   from.iloModel,
-  'EAP_2WAP_SEX_AGE_RT_A; sex=SEX_T; classif1=AGE_YTHADULT_YGE15',
-  { error: noneKnown, note: note.participationRate },
+  'EMP_2EMP_SEX_AGE_NB_A; sex=SEX_T; classif1=AGE_YTHADULT_YGE15',
+  { error: noneKnown, note: note.employment },
 );
 export const unemployed = models(
   'share',
@@ -29,41 +23,23 @@ export const unemployed = models(
   'EAP_2EAP_SEX_AGE_NB_A and EMP_2EMP_SEX_AGE_NB_A; sex=SEX_T; AGE_YTHADULT_YGE15',
   { error: noneKnown, note: note.unemploymentRate, method: method.unemploymentFromModelled },
 );
-export const averagePay = measures(
-  'dollars a year',
-  from.ilostatEarnings,
-  'EAR_EMTA_SEX_ECO_CUR_NB_A; ECO_SECTOR_TOTAL; CUR_TYPE_USD; survey BA:453 (monthly average of employees times 12)',
-  { error: noneKnown, note: note.averagePay },
-);
-export const readyForAi = models(
-  'index',
-  from.imfAipi,
-  'IMF AI_HUB_AI_INFRASTRUCTURE, indicator AIPI, {year}',
-  { error: noneKnown },
-);
-export const bornAbroad = measures(
-  'share',
-  from.ilostatForeignBorn,
-  'ILOSTAT EMP_TEMP_SEX_OCU_CBR_NB_A, {year}, survey BA:453, OCU_ISCO08_TOTAL, CBR_BIR_FOREIGN / CBR_BIR_TOTAL',
-  { error: noneKnown, note: note.foreignBornWorkerShare2 },
-);
-export const withoutCitizenship = measures(
-  'share',
-  from.ilostatNoncitizen,
-  'ILOSTAT EMP_TEMP_SEX_OCU_CCT_NB_A, {year}, survey BA:453, OCU_ISCO08_TOTAL, CCT_CIT_NONCIT / CCT_CIT_TOTAL',
-  { error: noneKnown, note: note.noncitizenWorkerShare2 },
-);
-export const forTheState = measures(
-  'share',
-  from.workSurveys,
-  'EMP_TEMP_SEX_AGE_INS_NB_A; sex=SEX_T; survey BA:453',
-  { error: noneKnown, note: note.publicSectorShare3 },
-);
 export const outForAYear = measures(
   'share',
   from.workSurveys,
-  'UNE_TUNE_SEX_AGE_DUR_NB_A; sex=SEX_T; DUR_AGGREGATE_MGE12 / the sum of all durations given; survey BA:453',
+  'UNE_TUNE_SEX_AGE_DUR_NB_A; sex=SEX_T; DUR_AGGREGATE_MGE12 / the sum of all durations given; survey BA:15715',
   { error: noneKnown, note: note.longTermUnemployedShare3, method: method.longTermShare },
+);
+export const takePart = models(
+  'share',
+  from.iloModel,
+  'EAP_2WAP_SEX_AGE_RT_A; sex=SEX_T; classif1=AGE_YTHADULT_YGE15',
+  { error: noneKnown, note: note.participationRate },
+);
+export const informal = measures(
+  'share',
+  from.workSurveys,
+  'EMP_NIFL_SEX_RT_A; sex=SEX_T; survey BA:15715',
+  { error: noneKnown, note: note.informalShare },
 );
 export const selfEmployed = models(
   'share',
@@ -71,41 +47,12 @@ export const selfEmployed = models(
   'EMP_2EMP_SEX_STE_NB_A; sex=SEX_T; STE_AGGREGATE_SLF / STE_AGGREGATE_TOTAL',
   { error: noneKnown, note: note.selfEmployedShare },
 );
-export const lowestPay = {
-  oecdMinimumWage: measures(
-    'ratio',
-    from.oecdMinimumWage,
-    'DSD_EARNINGS@MIN2AVE, {code}, median, {year}',
-    { error: noneKnown, note: note.minimumWageToMiddlePay3 },
-  ),
-  iloMinimumWageGuide: measures(
-    'ratio',
-    from.iloMinimumWageGuide,
-    'Minimum Wage Policy Guide, 1.2, 3 December {year}',
-    {
-      error: noneKnown,
-      note: 'No legal minimum wage in {year}. The ILO has no amount for it in later years either',
-    },
-  ),
-  eurostatMinimumWageNotes: measures(
-    'ratio',
-    from.eurostatMinimumWageNotes,
-    'Reference metadata of minimum wages: countries without a national minimum wage',
-    { error: noneKnown, note: note.minimumWageToMiddlePay4 },
-  ),
-};
-export const agreementsCover = {
-  oecdAgreements: measures('share', from.oecdAgreements, 'DSD_TUD_CBC@DF_CBC, {code}, {year}', {
-    error: noneKnown,
-    note: note.agreementCoverage,
-  }),
-  ilostatAgreements: measures(
-    'share',
-    from.ilostatAgreements,
-    'ILR_CBCT_NOC_RT_A (FX:7131), {year}',
-    { error: noneKnown, note: note.agreementCoverage },
-  ),
-};
+export const forTheState = measures(
+  'share',
+  from.workSurveys,
+  'EMP_TEMP_SEX_AGE_INS_NB_A; sex=SEX_T; survey BA:15715',
+  { error: noneKnown, note: note.publicSectorShare3 },
+);
 export const payOfTenths = models(
   'share',
   from.iloLabourIncomeTenths,
@@ -130,7 +77,7 @@ export const payOfTenths = models(
 export const payMedian = measures(
   'ratio',
   from.iloPaySpread,
-  'EAR_EMTM_SEX_NB_A / EAR_EMTA_SEX_NB_A; SEX_T; survey BA:453',
+  'EAR_EMTM_SEX_NB_A / EAR_EMTA_SEX_NB_A; SEX_T; survey BA:15715',
   { error: noneKnown, note: note.payMedian, method: method.payMedian },
 );
 export const workplaces = {
@@ -157,33 +104,86 @@ export const workplaces = {
     },
   ),
 };
-export const findWorkInAMonth = measures(
-  'share',
-  from.eurostatLfsiLongQ,
-  'Eurostat lfsi_long_q, wstatus=UNE_EMP, unit=PC_UNE, s_adj=SA, sex=T, mean of last 4 quarters (quarterly 30.3%)',
-  { error: noneKnown, note: note.jobFindingRate3, method: method.jobFindingQuarterToMonth },
-);
 export const informalOutsideFarms = measures(
   'share',
   from.ilostatSdgInformal,
   'SDG_0831_SEX_ECO_RT_A; sex=SEX_T; classif1=ECO_SECTOR_NAG; survey BA:15715',
   { error: noneKnown, note: note.informalShareNonfarm },
 );
-export const informal = measures(
+export const bornAbroad = measures(
   'share',
-  from.workSurveys,
-  'EMP_NIFL_SEX_RT_A; sex=SEX_T; survey BA:15715',
-  { error: noneKnown, note: note.informalShare },
+  from.ilostatForeignBorn,
+  'ILOSTAT EMP_TEMP_SEX_OCU_CBR_NB_A, {year}, survey BA:13951, OCU_ISCO08_TOTAL, CBR_BIR_FOREIGN / CBR_BIR_TOTAL',
+  { error: noneKnown, note: note.foreignBornWorkerShare2 },
 );
-export const yearsInTheJob = measures(
-  'years',
-  from.oecdJobTenure,
-  'DSD_TENURE@DF_TENURE_AVE, {code}, TENURE_EMP_DEP, all ages, both sexes, {year}',
-  { error: noneKnown, note: note.jobTenureYears },
+export const withoutCitizenship = measures(
+  'share',
+  from.ilostatNoncitizen,
+  'ILOSTAT EMP_TEMP_SEX_OCU_CCT_NB_A, {year}, survey BB:16199, OCU_ISCO08_TOTAL, CCT_CIT_NONCIT / CCT_CIT_TOTAL',
+  { error: noneKnown, note: note.noncitizenWorkerShare2 },
+);
+export const readyForAi = models(
+  'index',
+  from.imfAipi,
+  'IMF AI_HUB_AI_INFRASTRUCTURE, indicator AIPI, {year}',
+  { error: noneKnown },
+);
+export const averagePay = measures(
+  'dollars a year',
+  from.ilostatEarnings,
+  'EAR_EMTA_SEX_ECO_CUR_NB_A; ECO_SECTOR_TOTAL; CUR_TYPE_USD; survey FA:13364 (monthly average of employees times 12)',
+  { error: noneKnown, note: note.averagePay },
+);
+export const agreementsCover = {
+  ilostatAgreements: measures(
+    'share',
+    from.ilostatAgreements,
+    'ILR_CBCT_NOC_RT_A (FX:7131), {year}',
+    { error: noneKnown, note: note.agreementCoverage },
+  ),
+  oecdAgreements: measures('share', from.oecdAgreements, 'DSD_TUD_CBC@DF_CBC, {code}, {year}', {
+    error: noneKnown,
+    note: note.agreementCoverage,
+  }),
+};
+export const lowestPay = {
+  iloMinimumWageGuide: measures(
+    'ratio',
+    from.iloMinimumWageGuide,
+    'Minimum Wage Policy Guide, 1.2, 3 December {year}',
+    {
+      error: noneKnown,
+      note: 'No legal minimum wage in {year}. The ILO has no amount for it in later years either',
+    },
+  ),
+  oecdMinimumWage: measures(
+    'ratio',
+    from.oecdMinimumWage,
+    'DSD_EARNINGS@MIN2AVE, {code}, median, {year}',
+    { error: noneKnown, note: note.minimumWageToMiddlePay3 },
+  ),
+  eurostatMinimumWageNotes: measures(
+    'ratio',
+    from.eurostatMinimumWageNotes,
+    'Reference metadata of minimum wages: countries without a national minimum wage',
+    { error: noneKnown, note: note.minimumWageToMiddlePay4 },
+  ),
+};
+export const findWorkInAMonth = measures(
+  'share',
+  from.eurostatLfsiLongQ,
+  'Eurostat lfsi_long_q, wstatus=UNE_EMP, unit=PC_UNE, s_adj=SA, sex=T, mean of last 4 quarters (quarterly 30.3%)',
+  { error: noneKnown, note: note.jobFindingRate3, method: method.jobFindingQuarterToMonth },
 );
 export const worry = measures(
   'share',
   from.eurostatEiBscoM,
   'BS-UE-NY, seasonally adjusted balance, mean of 2025-12 to {year}-11',
   { error: noneKnown, method: method.worryMean12m },
+);
+export const yearsInTheJob = measures(
+  'years',
+  from.oecdJobTenure,
+  'DSD_TENURE@DF_TENURE_AVE, {code}, TENURE_EMP_DEP, all ages, both sexes, {year}',
+  { error: noneKnown, note: note.jobTenureYears },
 );

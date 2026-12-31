@@ -1,2 +1,0 @@
-method_id,title,explanation,formula,inputs
-m_customs_usa,American customs today,The United States raised its customs in 2025 and changed them several times since. Tables of rates are too old for that. So we take the customs that were counted at the border in one month and divide them by what the goods were worth.,rate = customs counted in the month / worth of the goods,

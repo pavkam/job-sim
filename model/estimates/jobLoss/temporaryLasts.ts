@@ -21,7 +21,6 @@ const europeAndCentralAsiaHighIncome = list.of(6.62, 2025, {
 });
 
 export const temporaryLasts = {
-  USA: list.of(6.62, 2025, { at: 'Median of 30 countries: High income' }),
   AFG: list.of(6.49, 2025),
   AGO: list.of(6.49, 2025),
   ALB: upperMiddleIncome,
@@ -158,6 +157,7 @@ export const temporaryLasts = {
   UGA: list.of(6.49, 2025),
   UKR: upperMiddleIncome,
   URY: list.of(6.62, 2025, { at: 'Median of 30 countries: High income' }),
+  USA: list.of(6.62, 2025, { at: 'Median of 30 countries: High income' }),
   UZB: list.of(6.49, 2025),
   VCT: upperMiddleIncome,
   VEN: list.of(6.49, 2025),

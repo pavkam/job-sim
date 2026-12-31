@@ -37,7 +37,7 @@ export const nepal = countryModel({
     deathsOfWorkingAge: estimatedBy(method.workingAgeDeathsFromAdultMortality),
     suicides: by.population.suicides.of(10.14, 2021),
     beliefs: by.population.beliefs.of(
-      { christian: 0.018, muslim: 0.051, buddhist: 0.082, hindu: 0.812, other: 0.037 },
+      { other: 0.037, buddhist: 0.082, christian: 0.018, hindu: 0.812, muslim: 0.051 },
       2021,
       {
         at: 'The World Factbook, edition of January 2026, south-asia/np, People and Society: Religions',
@@ -45,7 +45,7 @@ export const nepal = countryModel({
       },
     ),
     cameFrom: by.population.cameFrom.of(
-      { IND: 0.8757, BTN: 0.0564, CHN: 0.0398, PAK: 0.0025 },
+      { BTN: 0.0564, CHN: 0.0398, IND: 0.8757, PAK: 0.0025 },
       2024,
     ),
     netMigration: by.population.netMigration.of(-0.00675, 2024),
@@ -121,7 +121,7 @@ export const nepal = countryModel({
         method.detailSplitUs,
       ),
     ),
-    pay: estimatedBy(method.healthPayRelation, method.payByOccupationUsSpread),
+    pay: estimatedBy(method.payByOccupationUsSpread, method.healthPayRelation),
     byIsco: by.jobs.byIsco.of(
       {
         '1': 590_123,
@@ -213,26 +213,26 @@ export const nepal = countryModel({
   taxation: normalTaxation.adjusted({
     brings: by.taxation.brings.imfWorld.of(
       {
-        income: 0.0174651,
-        social: 0.00166593,
-        profit: 0.0264026,
-        consumption: 0.08782,
-        property: 9.33229e-8,
-        trade: 0.0279907,
         other: 0.00666463,
+        consumption: 0.08782,
+        income: 0.0174651,
+        profit: 0.0264026,
+        property: 9.33229e-8,
+        social: 0.00166593,
+        trade: 0.0279907,
       },
       2025,
       {
         at: words(
           'IMF WoRLD, sector S13, 2024: taxes G11 + social security contributions G121, 16.54% of GDP; this kind is ',
           {
-            income: '10.4%',
-            social: '1.0%',
-            profit: '15.7%',
-            consumption: '52.3%',
-            property: '0.0%',
-            trade: '16.7%',
             other: '4.0%',
+            consumption: '52.3%',
+            income: '10.4%',
+            profit: '15.7%',
+            property: '0.0%',
+            social: '1.0%',
+            trade: '16.7%',
           },
           ' of the taxes, applied to tax_revenue',
         ),
@@ -299,33 +299,33 @@ export const nepal = countryModel({
     sentHome: by.abroad.sentHome.of(0.323122, 2025),
     sentAway: by.abroad.sentAway.of(0.00230318, 2025),
     exportsBilledIn: by.abroad.exportsBilledIn.of(
-      { USD: 0.2898, EUR: 0.03996, other: 0.6702 },
+      { other: 0.6702, EUR: 0.03996, USD: 0.2898 },
       2023,
       { note: note.exportsBilledIn7 },
     ),
     importsBilledIn: by.abroad.importsBilledIn.of(
-      { USD: 0.4328, EUR: 0.01552, other: 0.5517 },
+      { other: 0.5517, EUR: 0.01552, USD: 0.4328 },
       2023,
       { note: note.importsBilledIn6 },
     ),
     soldAtWorldPrice: by.abroad.soldAtWorldPrice.of(
-      { fuel: 0, metals: 0.0067, food: 0.2534 },
+      { food: 0.2534, fuel: 0, metals: 0.0067 },
       2022,
       {
         at: words(
           'World Bank ',
-          { fuel: 'TX.VAL.FUEL.ZS.UN', metals: 'TX.VAL.MMTL.ZS.UN', food: 'TX.VAL.FOOD.ZS.UN' },
+          { food: 'TX.VAL.FOOD.ZS.UN', fuel: 'TX.VAL.FUEL.ZS.UN', metals: 'TX.VAL.MMTL.ZS.UN' },
           ' x TX.VAL.MRCH.CD.WT / BX.GSR.GNFS.CD, mean of 2018, 2021, 2022',
         ),
       },
     ),
     boughtAtWorldPrice: by.abroad.boughtAtWorldPrice.of(
-      { fuel: 0.1597, metals: 0.0261, food: 0.1885 },
+      { food: 0.1885, fuel: 0.1597, metals: 0.0261 },
       2022,
       {
         at: words(
           'World Bank ',
-          { fuel: 'TM.VAL.FUEL.ZS.UN', metals: 'TM.VAL.MMTL.ZS.UN', food: 'TM.VAL.FOOD.ZS.UN' },
+          { food: 'TM.VAL.FOOD.ZS.UN', fuel: 'TM.VAL.FUEL.ZS.UN', metals: 'TM.VAL.MMTL.ZS.UN' },
           ' x TM.VAL.MRCH.CD.WT / BM.GSR.GNFS.CD, mean of 2020, 2021, 2022',
         ),
       },
@@ -353,16 +353,16 @@ export const nepal = countryModel({
       },
     ),
     earns: by.abroad.earns.of(
-      { all: 0.01703, direct: 0, shares: 0, bonds: 0, loans: 0.0007654, reserves: 0.01626 },
+      { all: 0.01703, bonds: 0, direct: 0, loans: 0.0007654, reserves: 0.01626, shares: 0 },
       2025,
     ),
     pays: by.abroad.pays.of(
-      { all: 0.007699, direct: 0.00407, shares: 0, bonds: 0, loans: 0.00363 },
+      { all: 0.007699, bonds: 0, direct: 0.00407, loans: 0.00363, shares: 0 },
       2025,
     ),
     rateOfOtherBanks: estimatedBy(method.policyRateAbroad),
     stateDebtAbroadIn: by.abroad.stateDebtAbroadIn.of(
-      { USD: 0.761, EUR: 0.002643, other: 0.2364 },
+      { other: 0.2364, EUR: 0.002643, USD: 0.761 },
       2025,
       {
         note: words(
@@ -399,12 +399,12 @@ export const nepal = countryModel({
   links: {
     sellsTo: table.links.sellsTo.NPL,
     ownsCompaniesIn: joined(
-      by.links.ownsCompaniesIn.imfDip.of({ NLD: 153_900_000, SGP: 156_500_000 }, 2025, {
-        note: 'NPL does not report, so this is what {cell} reports. Many companies there only pass the money on to other countries.',
-      }),
-      by.links.ownsCompaniesIn.imfDipCompaniesOther.of({ other: 82_060_000 }, 2025, {
+      by.links.ownsCompaniesIn.imfDip.of({ other: 82_060_000 }, 2025, {
         at: 'IMF DIP, reported by partners, INWD_D_NETLA_FALL_ALL, counterpart NPL, sum of 73 small pairs',
         note: 'All pairs come to 0.4 billion dollars, and the total of direct investment abroad in the record by kind to 0 billion dollars (2025), a difference of 0.4 billion dollars. Two things make that total larger: it leaves in the loans that companies abroad gave to their owners here, which this table takes off, and some countries value companies there at market prices and here by the books, as the USA does.',
+      }),
+      by.links.ownsCompaniesIn.imfDipMeasured.of({ NLD: 153_900_000, SGP: 156_500_000 }, 2025, {
+        note: 'NPL does not report, so this is what {cell} reports. Many companies there only pass the money on to other countries.',
       }),
     ),
   },
@@ -512,7 +512,7 @@ export const nepal = countryModel({
   farms: {
     capitalPerWorker: estimatedBy(method.farmCapital),
     workers: by.farms.workers.of(
-      { employees: 0.3092, employers: 0.08056, alone: 0.4126, helping: 0.1977 },
+      { alone: 0.4126, employees: 0.3092, employers: 0.08056, helping: 0.1977 },
       2017,
       {
         at: 'EMP_TEMP_SEX_STE_ECO_NB, BA:1510, ECO_AGGREGATE_AGR, 2017',
@@ -620,8 +620,8 @@ export const nepal = countryModel({
     livesAs: by.households.livesAs.of(
       {
         alone: 0.0506,
-        couple: 0.08207,
         couple_children: 0.3849,
+        couple: 0.08207,
         parent_alone: 0.1072,
         wider: 0.3753,
       },
@@ -631,8 +631,8 @@ export const nepal = countryModel({
           'GED_TWAP_HHT_NB, BA:1510, ',
           {
             alone: 'HHT_AGGREGATE_O,',
-            couple: 'HHT_AGGREGATE_C,',
             couple_children: 'HHT_AGGREGATE_K,',
+            couple: 'HHT_AGGREGATE_C,',
             parent_alone: 'HHT_AGGREGATE_L,',
             wider: 'HHT_AGGREGATE_E,',
           },
@@ -642,19 +642,19 @@ export const nepal = countryModel({
     ),
     atWorkByHousehold: by.households.atWorkByHousehold.of(
       {
-        women: {
-          alone: 0.4515,
-          couple: 0.3574,
-          couple_children: 0.3592,
-          parent_alone: 0.2818,
-          wider: 0.301,
-        },
         men: {
           alone: 0.7978,
-          couple: 0.6366,
           couple_children: 0.7143,
+          couple: 0.6366,
           parent_alone: 0.5679,
           wider: 0.6189,
+        },
+        women: {
+          alone: 0.4515,
+          couple_children: 0.3592,
+          couple: 0.3574,
+          parent_alone: 0.2818,
+          wider: 0.301,
         },
       },
       2017,
@@ -662,16 +662,16 @@ export const nepal = countryModel({
         at: words(
           'GED_PEPR_SEX_HHT_CHL_RT, BA:1510, ',
           {
-            'women.alone': 'SEX_F, HHT_AGGREGATE_O,',
             'men.alone': 'SEX_M, HHT_AGGREGATE_O,',
-            'women.couple': 'SEX_F, HHT_AGGREGATE_C,',
-            'men.couple': 'SEX_M, HHT_AGGREGATE_C,',
-            'women.couple_children': 'SEX_F, HHT_AGGREGATE_K,',
             'men.couple_children': 'SEX_M, HHT_AGGREGATE_K,',
-            'women.parent_alone': 'SEX_F, HHT_AGGREGATE_L,',
+            'men.couple': 'SEX_M, HHT_AGGREGATE_C,',
             'men.parent_alone': 'SEX_M, HHT_AGGREGATE_L,',
-            'women.wider': 'SEX_F, HHT_AGGREGATE_E,',
             'men.wider': 'SEX_M, HHT_AGGREGATE_E,',
+            'women.alone': 'SEX_F, HHT_AGGREGATE_O,',
+            'women.couple_children': 'SEX_F, HHT_AGGREGATE_K,',
+            'women.couple': 'SEX_F, HHT_AGGREGATE_C,',
+            'women.parent_alone': 'SEX_F, HHT_AGGREGATE_L,',
+            'women.wider': 'SEX_F, HHT_AGGREGATE_E,',
           },
           ' 2017',
         ),

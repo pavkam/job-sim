@@ -36,7 +36,7 @@ export const kenya = countryModel({
     deathsOfWorkingAge: estimatedBy(method.workingAgeDeathsFromAdultMortality),
     suicides: by.population.suicides.of(4.58, 2021),
     beliefs: by.population.beliefs.of(
-      { christian: 0.855, muslim: 0.109, unaffiliated: 0.016, other: 0.02 },
+      { other: 0.02, christian: 0.855, muslim: 0.109, unaffiliated: 0.016 },
       2019,
       {
         at: 'The World Factbook, edition of January 2026, africa/ke, People and Society: Religions',
@@ -45,16 +45,16 @@ export const kenya = countryModel({
     ),
     cameFrom: by.population.cameFrom.of(
       {
-        SOM: 0.405,
-        UGA: 0.2767,
-        SSD: 0.1157,
-        COD: 0.0415,
-        TZA: 0.0331,
-        ETH: 0.0306,
         BDI: 0.0144,
-        SDN: 0.0095,
-        RWA: 0.0052,
+        COD: 0.0415,
         ERI: 0.0018,
+        ETH: 0.0306,
+        RWA: 0.0052,
+        SDN: 0.0095,
+        SOM: 0.405,
+        SSD: 0.1157,
+        TZA: 0.0331,
+        UGA: 0.2767,
       },
       2024,
     ),
@@ -138,7 +138,7 @@ export const kenya = countryModel({
       }),
       estimatedBy(method.occupationSplitOwn, method.detailPublishedNurses, method.detailSplitUs),
     ),
-    pay: estimatedBy(method.healthPayRelation, method.payByOccupationUsSpread),
+    pay: estimatedBy(method.payByOccupationUsSpread, method.healthPayRelation),
     byIsco: by.jobs.byIsco.of(
       {
         '1': 2_097_939,
@@ -225,7 +225,7 @@ export const kenya = countryModel({
     trusted: estimatedBy(method.gapMedianPeers),
     assetsAbroad: by.state.assetsAbroad.of(0, 2025),
     stateOwesTo: by.state.stateOwesTo.imfMfs.of(
-      { abroad: 0.4717, central_bank: 0.0513, banks: 0.2143, funds: 0, others: 0.2626 },
+      { abroad: 0.4717, banks: 0.2143, central_bank: 0.0513, funds: 0, others: 0.2626 },
       2025,
       {
         at: 'IMF MFS_CBS, MFS_ODC, MFS_OFC, KEN, 2025, claims on central (S1311MIXED) and on state and local government (S13M1), over WEO GGXWDG_NGDP x NGDP. Abroad: public_debt_held_abroad 2025',
@@ -240,7 +240,7 @@ export const kenya = countryModel({
     ),
     invests: estimatedBy(method.fillMedian),
     stateOwesIn: by.state.stateOwesIn.wbPublicDebtCurrency.of(
-      { own: 0.54702, other: 0.45298 },
+      { other: 0.45298, own: 0.54702 },
       2025,
       { at: 'Quarterly Public Sector Debt, DP.DOD.DECN.CR.GG.CD and DP.DOD.DECF.CR.GG.CD, 2025Q4' },
     ),
@@ -263,24 +263,24 @@ export const kenya = countryModel({
   taxation: normalTaxation.adjusted({
     brings: by.taxation.brings.oecdTaxes.of(
       {
-        income: 0.0379881,
-        social: 0,
-        profit: 0.0185268,
-        consumption: 0.0711249,
-        property: 0.00000738968,
-        trade: 0.0147666,
         other: 0.0165769,
+        consumption: 0.0711249,
+        income: 0.0379881,
+        profit: 0.0185268,
+        property: 0.00000738968,
+        social: 0,
+        trade: 0.0147666,
       },
       2025,
       {
         at: words(
           'OECD Global Revenue Statistics (DF_RSGLOBAL), sector S1311, 2024, 15.27% of GDP; this kind is ',
           {
+            other: '10.4%',
+            consumption: '44.7%',
             income: '23.9%',
             profit: '11.7%',
-            consumption: '44.7%',
             trade: '9.3%',
-            other: '10.4%',
             rest: '0.0%',
           },
           ' of the taxes, applied to tax_revenue',
@@ -347,63 +347,63 @@ export const kenya = countryModel({
     sentHome: by.abroad.sentHome.of(0.037617, 2025),
     sentAway: by.abroad.sentAway.of(0.0000117882, 2025),
     exportsBilledIn: by.abroad.exportsBilledIn.of(
-      { USD: 0.8284, EUR: 0.03587, own: 0.1042, other: 0.0316 },
+      { other: 0.0316, EUR: 0.03587, own: 0.1042, USD: 0.8284 },
       2023,
     ),
     importsBilledIn: by.abroad.importsBilledIn.of(
-      { USD: 0.6965, EUR: 0.05081, own: 0.2192, other: 0.03347 },
+      { other: 0.03347, EUR: 0.05081, own: 0.2192, USD: 0.6965 },
       2023,
     ),
     soldAtWorldPrice: by.abroad.soldAtWorldPrice.of(
-      { fuel: 0.0071, metals: 0.0185, food: 0.2 },
+      { food: 0.2, fuel: 0.0071, metals: 0.0185 },
       2025,
     ),
     boughtAtWorldPrice: by.abroad.boughtAtWorldPrice.of(
-      { fuel: 0.17, metals: 0.0116, food: 0.1244 },
+      { food: 0.1244, fuel: 0.17, metals: 0.0116 },
       2025,
     ),
     countryOwnsAbroad: by.abroad.countryOwnsAbroad.imfIipKinds.of(
       {
         all: 0.2611,
-        direct: 0.02761,
-        shares: 0.04185,
         bonds: 0.02455,
+        derivatives: 0.00003943,
+        direct: 0.02761,
         loans: 0.07587,
         reserves: 0.09119,
-        derivatives: 0.00003943,
+        shares: 0.04185,
       },
       2025,
     ),
     countryOwesAbroad: by.abroad.countryOwesAbroad.of(
       {
         all: 0.7356,
-        direct: 0.08955,
-        shares: 0.004707,
         bonds: 0.0824,
-        loans: 0.5589,
         derivatives: 0.000002716,
+        direct: 0.08955,
+        loans: 0.5589,
+        shares: 0.004707,
       },
       2025,
     ),
     earns: by.abroad.earns.of(
       {
         all: 0.002953,
-        direct: 0.0002098,
-        shares: 0,
         bonds: 0,
+        direct: 0.0002098,
         loans: 0.00003277,
         reserves: 0.002711,
+        shares: 0,
       },
       2025,
     ),
     pays: by.abroad.pays.of(
-      { all: 0.01866, direct: 0.006671, shares: 0.0001081, bonds: 0.004448, loans: 0.007431 },
+      { all: 0.01866, bonds: 0.004448, direct: 0.006671, loans: 0.007431, shares: 0.0001081 },
       2025,
     ),
     rateOfOtherBanks: estimatedBy(method.policyRateAbroad),
     sellsMachines: estimatedBy(method.machineExportSplit),
     stateDebtAbroadIn: by.abroad.stateDebtAbroadIn.of(
-      { USD: 0.6622, EUR: 0.08039, other: 0.2574 },
+      { other: 0.2574, EUR: 0.08039, USD: 0.6622 },
       2025,
       {
         note: words(
@@ -419,26 +419,26 @@ export const kenya = countryModel({
     countryOwnsAbroadIn: estimatedBy(method.currencySharesFilled),
     countryOwesAbroadIn: estimatedBy(method.currencySharesFilled),
     agreements: by.abroad.agreements.wtoRta.of(
-      { rta_1086: 2019, rta_1134: 2021, rta_121: 1994, rta_1220: 2024, rta_94: 2000 },
+      { rta_94: 2000, rta_121: 1994, rta_1086: 2019, rta_1134: 2021, rta_1220: 2024 },
       2026,
       {
         at: words(
           'Export of all agreements, sheet 1, RTA ID ',
           {
+            rta_94: '94,',
+            rta_121: '121,',
             rta_1086: '1086,',
             rta_1134: '1134,',
-            rta_121: '121,',
             rta_1220: '1220,',
-            rta_94: '94,',
           },
           ' columns Current signatories, Type and Entry into Force',
         ),
         note: {
+          rta_94: 'East African Community (EAC): a customs union.',
+          rta_121: 'Common Market for Eastern and Southern Africa (COMESA): a customs union.',
           rta_1086: 'African Continental Free Trade Area (AfCFTA): free trade in goods.',
           rta_1134: 'United Kingdom - Kenya: free trade in goods.',
-          rta_121: 'Common Market for Eastern and Southern Africa (COMESA): a customs union.',
           rta_1220: 'EU - Kenya: free trade in goods.',
-          rta_94: 'East African Community (EAC): a customs union.',
         },
       },
     ),
@@ -447,7 +447,11 @@ export const kenya = countryModel({
   links: {
     sellsTo: table.links.sellsTo.KEN,
     ownsCompaniesIn: joined(
-      by.links.ownsCompaniesIn.imfDip.of(
+      by.links.ownsCompaniesIn.imfDip.of({ other: 456_100_000 }, 2025, {
+        at: 'IMF DIP, reported by partners, INWD_D_NETLA_FALL_ALL, counterpart KEN, sum of 69 small pairs',
+        note: 'All pairs come to 7.3 billion dollars, and the total of direct investment abroad in the record by kind to 3.8 billion dollars (2025), a difference of 3.6 billion dollars. Two things make that total larger: it leaves in the loans that companies abroad gave to their owners here, which this table takes off, and some countries value companies there at market prices and here by the books, as the USA does.',
+      }),
+      by.links.ownsCompaniesIn.imfDipMeasured.of(
         { MUS: 3_883_000_000, RWA: 600_500_000, UGA: 1_498_000_000, ZAF: 296_400_000 },
         2025,
         {
@@ -459,13 +463,9 @@ export const kenya = countryModel({
           }),
         },
       ),
-      by.links.ownsCompaniesIn.imfDip.of({ TZA: 574_400_000 }, 2023, {
+      by.links.ownsCompaniesIn.imfDipMeasured.of({ TZA: 574_400_000 }, 2023, {
         at: 'IMF DIP, TZA, reported, INWD_D_NETLA_FALL_ALL, counterpart KEN, 2023',
         note: 'KEN does not report, so this is what TZA reports.',
-      }),
-      by.links.ownsCompaniesIn.imfDipCompaniesOther.of({ other: 456_100_000 }, 2025, {
-        at: 'IMF DIP, reported by partners, INWD_D_NETLA_FALL_ALL, counterpart KEN, sum of 69 small pairs',
-        note: 'All pairs come to 7.3 billion dollars, and the total of direct investment abroad in the record by kind to 3.8 billion dollars (2025), a difference of 3.6 billion dollars. Two things make that total larger: it leaves in the loans that companies abroad gave to their owners here, which this table takes off, and some countries value companies there at market prices and here by the books, as the USA does.',
       }),
     ),
   },
@@ -573,7 +573,7 @@ export const kenya = countryModel({
   farms: {
     capitalPerWorker: estimatedBy(method.farmCapital),
     workers: by.farms.workers.of(
-      { employees: 0.1634, employers: 0.006946, alone: 0.3381, helping: 0.4915 },
+      { alone: 0.3381, employees: 0.1634, employers: 0.006946, helping: 0.4915 },
       2021,
       { at: 'EMP_TEMP_SEX_STE_ECO_NB, BX:3465, ECO_AGGREGATE_AGR, 2021' },
     ),
@@ -675,8 +675,8 @@ export const kenya = countryModel({
     livesAs: by.households.livesAs.of(
       {
         alone: 0.07471,
-        couple: 0.03139,
         couple_children: 0.4782,
+        couple: 0.03139,
         parent_alone: 0.09407,
         wider: 0.3216,
       },
@@ -686,8 +686,8 @@ export const kenya = countryModel({
           'GED_TWAP_HHT_NB, BX:3465, ',
           {
             alone: 'HHT_AGGREGATE_O,',
-            couple: 'HHT_AGGREGATE_C,',
             couple_children: 'HHT_AGGREGATE_K,',
+            couple: 'HHT_AGGREGATE_C,',
             parent_alone: 'HHT_AGGREGATE_L,',
             wider: 'HHT_AGGREGATE_E,',
           },
@@ -697,19 +697,19 @@ export const kenya = countryModel({
     ),
     atWorkByHousehold: by.households.atWorkByHousehold.of(
       {
-        women: {
-          alone: 0.8094,
-          couple: 0.3762,
-          couple_children: 0.633,
-          parent_alone: 0.8705,
-          wider: 0.7236,
-        },
         men: {
           alone: 0.9062,
-          couple: 0.8989,
           couple_children: 0.9472,
+          couple: 0.8989,
           parent_alone: 0.8683,
           wider: 0.7923,
+        },
+        women: {
+          alone: 0.8094,
+          couple_children: 0.633,
+          couple: 0.3762,
+          parent_alone: 0.8705,
+          wider: 0.7236,
         },
       },
       2021,
@@ -717,16 +717,16 @@ export const kenya = countryModel({
         at: words(
           'GED_PEPR_SEX_HHT_CHL_RT, BX:3465, ',
           {
-            'women.alone': 'SEX_F, HHT_AGGREGATE_O,',
             'men.alone': 'SEX_M, HHT_AGGREGATE_O,',
-            'women.couple': 'SEX_F, HHT_AGGREGATE_C,',
-            'men.couple': 'SEX_M, HHT_AGGREGATE_C,',
-            'women.couple_children': 'SEX_F, HHT_AGGREGATE_K,',
             'men.couple_children': 'SEX_M, HHT_AGGREGATE_K,',
-            'women.parent_alone': 'SEX_F, HHT_AGGREGATE_L,',
+            'men.couple': 'SEX_M, HHT_AGGREGATE_C,',
             'men.parent_alone': 'SEX_M, HHT_AGGREGATE_L,',
-            'women.wider': 'SEX_F, HHT_AGGREGATE_E,',
             'men.wider': 'SEX_M, HHT_AGGREGATE_E,',
+            'women.alone': 'SEX_F, HHT_AGGREGATE_O,',
+            'women.couple_children': 'SEX_F, HHT_AGGREGATE_K,',
+            'women.couple': 'SEX_F, HHT_AGGREGATE_C,',
+            'women.parent_alone': 'SEX_F, HHT_AGGREGATE_L,',
+            'women.wider': 'SEX_F, HHT_AGGREGATE_E,',
           },
           ' 2021',
         ),

@@ -5,9 +5,9 @@
  * Run: node scripts/data/labour_worry.mjs  (RESUME=1 reuses data/raw/worry/)
  */
 import { execFileSync } from 'node:child_process';
-import { existsSync } from 'node:fs';
-import { mkdir, readFile, writeFile } from 'node:fs/promises';
+import { mkdir } from 'node:fs/promises';
 import { fetchOpen } from './lib/download.mjs';
+import { existsSync, readFile, save, writeFile } from './lib/tables.mjs';
 
 const RAW = 'data/raw/worry';
 const UA = 'Mozilla/5.0 (compatible; open-data-research/1.0)';
@@ -243,3 +243,4 @@ const SPANS = [
 await mkdir('data/spans', { recursive: true });
 await writeFile('data/spans/labour_worry.csv', 'effect_id,input,low,high,unit,source_ids,locator,note\n' + SPANS.map((s) => s.map((v, i) => ([6, 7].includes(i) ? q(v) : v)).join(',')).join('\n') + '\n');
 console.log(SPANS.map((s) => s[0] + ' ' + s[1] + ' ' + s[2] + ' to ' + s[3]).join('\n'));
+await save();

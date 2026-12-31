@@ -32,20 +32,20 @@ export const lebanon = countryModel({
     }),
     deathsOfWorkingAge: estimatedBy(method.workingAgeDeathsFromAdultMortality),
     suicides: by.population.suicides.of(0.7, 2021),
-    beliefs: by.population.beliefs.of({ christian: 0.324, muslim: 0.678, other: 0.045 }, 2020, {
+    beliefs: by.population.beliefs.of({ other: 0.045, christian: 0.324, muslim: 0.678 }, 2020, {
       at: 'The World Factbook, edition of January 2026, middle-east/le, People and Society: Religions',
       note: "The Factbook lists: Muslim 67.8% (31.9% Sunni, 31.2% Shia, smaller percentages of Alawites and Ismailis), Christian 32.4% (Maronite Catholics are the largest Christian group), Druze 4.5%, very small numbers of Jews, Baha'is, Buddhists, and Hindus (2020 est.). We add up the groups it names into seven.",
     }),
     cameFrom: by.population.cameFrom.of(
       {
-        SYR: 0.5517,
-        PSE: 0.3449,
-        ETH: 0.0355,
         BGD: 0.0214,
-        SDN: 0.0081,
         EGY: 0.0075,
-        PHL: 0.0048,
+        ETH: 0.0355,
         IRQ: 0.0036,
+        PHL: 0.0048,
+        PSE: 0.3449,
+        SDN: 0.0081,
+        SYR: 0.5517,
       },
       2024,
     ),
@@ -92,7 +92,7 @@ export const lebanon = countryModel({
     ageWithoutCitizenship: estimatedBy(method.noncitizenAge),
     lowestPay: estimatedBy(method.minimumToMiddle),
     workplaces: by.work.workplaces.iloWorkplaceSize.of(
-      { small: 0.7279, middle: 0.1727, large: 0.09938 },
+      { large: 0.09938, middle: 0.1727, small: 0.7279 },
       2019,
       {
         at: 'EMP_TEMP_SEX_ECO_EST_NB, BA:14074, making, building, mines and power, and market services, 2019',
@@ -114,7 +114,7 @@ export const lebanon = countryModel({
       ),
       estimatedBy(method.occupationSplitOwn, method.detailPublishedNurses, method.detailSplitUs),
     ),
-    pay: estimatedBy(method.healthPayRelation, method.payByOccupationUsSpread),
+    pay: estimatedBy(method.payByOccupationUsSpread, method.healthPayRelation),
     byIsco: by.jobs.byIsco.of(
       {
         '1': 132_629,
@@ -198,7 +198,7 @@ export const lebanon = countryModel({
     stateOwesTo: estimatedBy(method.debtHoldersFill),
     invests: by.state.invests.wbInvestmentByOwner.of(0.13844, 2025),
     stateOwesIn: by.state.stateOwesIn.wbPublicDebtCurrency.of(
-      { own: 0.02286, other: 0.97714 },
+      { other: 0.97714, own: 0.02286 },
       2024,
       { at: 'Quarterly Public Sector Debt, DP.DOD.DECN.CR.GG.CD and DP.DOD.DECF.CR.GG.CD, 2024Q1' },
     ),
@@ -207,26 +207,26 @@ export const lebanon = countryModel({
   taxation: normalTaxation.adjusted({
     brings: by.taxation.brings.imfWorld.of(
       {
-        income: 0.000229293,
-        social: 7.03068e-9,
-        profit: 0.00893655,
-        consumption: 0.0826413,
-        property: 0.0063323,
-        trade: 0.0148213,
         other: 0.00744824,
+        consumption: 0.0826413,
+        income: 0.000229293,
+        profit: 0.00893655,
+        property: 0.0063323,
+        social: 7.03068e-9,
+        trade: 0.0148213,
       },
       2025,
       {
         at: words(
           'IMF WoRLD, sector S1311MIXED, 2024: taxes G11 + social contributions as revenue G1 less taxes G11, grants G13 and other revenue G14, 10.28% of GDP; this kind is ',
           {
-            income: '0.2%',
-            social: '0.0%',
-            profit: '7.4%',
-            consumption: '68.6%',
-            property: '5.3%',
-            trade: '12.3%',
             other: '6.2%',
+            consumption: '68.6%',
+            income: '0.2%',
+            profit: '7.4%',
+            property: '5.3%',
+            social: '0.0%',
+            trade: '12.3%',
           },
           ' of the taxes, applied to tax_revenue',
         ),
@@ -288,70 +288,70 @@ export const lebanon = countryModel({
     exportsBilledIn: estimatedBy(method.billedFill),
     importsBilledIn: estimatedBy(method.billedFill),
     soldAtWorldPrice: by.abroad.soldAtWorldPrice.of(
-      { fuel: 0.0226, metals: 0.0356, food: 0.0694 },
+      { food: 0.0694, fuel: 0.0226, metals: 0.0356 },
       2024,
       {
         at: words(
           'World Bank ',
-          { fuel: 'TX.VAL.FUEL.ZS.UN', metals: 'TX.VAL.MMTL.ZS.UN', food: 'TX.VAL.FOOD.ZS.UN' },
+          { food: 'TX.VAL.FOOD.ZS.UN', fuel: 'TX.VAL.FUEL.ZS.UN', metals: 'TX.VAL.MMTL.ZS.UN' },
           ' x TX.VAL.MRCH.CD.WT / BX.GSR.GNFS.CD, mean of 2022, 2023, 2024',
         ),
       },
     ),
     boughtAtWorldPrice: by.abroad.boughtAtWorldPrice.of(
-      { fuel: 0.2196, metals: 0.0121, food: 0.1296 },
+      { food: 0.1296, fuel: 0.2196, metals: 0.0121 },
       2024,
       {
         at: words(
           'World Bank ',
-          { fuel: 'TM.VAL.FUEL.ZS.UN', metals: 'TM.VAL.MMTL.ZS.UN', food: 'TM.VAL.FOOD.ZS.UN' },
+          { food: 'TM.VAL.FOOD.ZS.UN', fuel: 'TM.VAL.FUEL.ZS.UN', metals: 'TM.VAL.MMTL.ZS.UN' },
           ' x TM.VAL.MRCH.CD.WT / BM.GSR.GNFS.CD, mean of 2022, 2023, 2024',
         ),
       },
     ),
     countryOwnsAbroad: by.abroad.countryOwnsAbroad.wbReserves.of({ reserves: 1.092 }, 2024),
     earns: by.abroad.earns.of(
-      { all: 0.02228, direct: 0.009378, shares: 0.0001976, bonds: 0.00006589, loans: 0.01263 },
+      { all: 0.02228, bonds: 0.00006589, direct: 0.009378, loans: 0.01263, shares: 0.0001976 },
       2025,
       {
         at: words(
           'IMF BOP, LBN, CD_T, ',
           {
             all: '_T_F_D4P,',
-            direct: 'D_F_D4P,',
-            shares: 'P_F5_D4S,',
             bonds: 'P_F3_D41,',
+            direct: 'D_F_D4P,',
             loans: 'O_F_D4P,',
+            shares: 'P_F5_D4S,',
           },
           ' US dollars, 2025',
         ),
       },
     ),
     pays: by.abroad.pays.of(
-      { all: 0.03272, direct: 0.009653, shares: 0.00002514, bonds: 0.0193, loans: 0.003745 },
+      { all: 0.03272, bonds: 0.0193, direct: 0.009653, loans: 0.003745, shares: 0.00002514 },
       2025,
     ),
     rateOfOtherBanks: estimatedBy(method.policyRateAbroad),
     stateDebtAbroadIn: by.abroad.stateDebtAbroadIn.of(
-      { USD: 0.973, EUR: 0.004761, other: 0.02221 },
+      { other: 0.02221, EUR: 0.004761, USD: 0.973 },
       2025,
     ),
     agreements: by.abroad.agreements.wtoRta.of(
-      { rta_1108: 2021, rta_15: 2007, rta_16: 1998, rta_63: 2003 },
+      { rta_15: 2007, rta_16: 1998, rta_63: 2003, rta_1108: 2021 },
       2026,
       {
         at: words(
           'Export of all agreements, sheet 1, RTA ID ',
-          { rta_1108: '1108,', rta_15: '15,', rta_16: '16,', rta_63: '63,' },
+          { rta_15: '15,', rta_16: '16,', rta_63: '63,', rta_1108: '1108,' },
           ' columns Current signatories, Type and Entry into Force',
         ),
         note: words(
           '',
           {
-            rta_1108: 'United Kingdom - Lebanon:',
             rta_15: 'EFTA - Lebanon:',
             rta_16: 'Pan-Arab Free Trade Area (PAFTA):',
             rta_63: 'EU - Lebanon:',
+            rta_1108: 'United Kingdom - Lebanon:',
           },
           ' free trade in goods.',
         ),
@@ -362,7 +362,11 @@ export const lebanon = countryModel({
   links: {
     sellsTo: table.links.sellsTo.LBN,
     holdsBondsOf: joined(
-      by.links.holdsBondsOf.imfHoldings.of(
+      by.links.holdsBondsOf.imfHoldings.of({ other: 173_100_000 }, 2025, {
+        at: 'Sum of 70 smaller pairs of the same source',
+        note: 'All partners each below 0.1% of the GDP of LBN, 70 of them, added up.',
+      }),
+      by.links.holdsBondsOf.imfHoldingsMeasured.of(
         { CHE: 119_500_000, FRA: 136_900_000, GBR: 364_200_000, NLD: 95_710_000, USA: 377_700_000 },
         2025,
         {
@@ -375,12 +379,12 @@ export const lebanon = countryModel({
           }),
         },
       ),
-      by.links.holdsBondsOf.imfHoldingsPairsFloor.of({ other: 173_100_000 }, 2025, {
-        at: 'Sum of 70 smaller pairs of the same source',
-        note: 'All partners each below 0.1% of the GDP of LBN, 70 of them, added up.',
-      }),
     ),
     holdsSharesOf: joined(
+      by.links.holdsSharesOf.imfHoldings.of({ other: 226_200_000 }, 2025, {
+        at: 'Sum of 71 smaller pairs of the same source',
+        note: 'All partners each below 0.1% of the GDP of LBN, 71 of them, added up.',
+      }),
       by.links.holdsSharesOf.imfHoldingsMeasured.of(
         { GBR: 47_570_000, JOR: 58_700_000, LUX: 50_580_000, USA: 220_600_000 },
         2025,
@@ -393,13 +397,10 @@ export const lebanon = countryModel({
           }),
         },
       ),
-      by.links.holdsSharesOf.imfHoldings.of({ other: 226_200_000 }, 2025, {
-        at: 'Sum of 71 smaller pairs of the same source',
-        note: 'All partners each below 0.1% of the GDP of LBN, 71 of them, added up.',
-      }),
     ),
     ownsCompaniesIn: joined(
-      by.links.ownsCompaniesIn.imfDip.of(
+      by.links.ownsCompaniesIn.imfDip.of({ other: 108_200_000 }, 2025),
+      by.links.ownsCompaniesIn.imfDipMeasured.of(
         {
           ARE: 452_300_000,
           AUS: 224_700_000,
@@ -422,7 +423,6 @@ export const lebanon = countryModel({
           }),
         },
       ),
-      by.links.ownsCompaniesIn.imfDipCompaniesOther.of({ other: 108_200_000 }, 2025),
     ),
   },
 
@@ -511,7 +511,7 @@ export const lebanon = countryModel({
   farms: {
     capitalPerWorker: estimatedBy(method.farmCapital),
     workers: by.farms.workers.of(
-      { employees: 0.2916, employers: 0.175, alone: 0.4933, helping: 0.04011 },
+      { alone: 0.4933, employees: 0.2916, employers: 0.175, helping: 0.04011 },
       2019,
       { at: 'EMP_TEMP_SEX_STE_ECO_NB, BA:14074, ECO_AGGREGATE_AGR, 2019' },
     ),
@@ -615,8 +615,8 @@ export const lebanon = countryModel({
     livesAs: by.households.livesAs.of(
       {
         alone: 0.02865,
-        couple: 0.05241,
         couple_children: 0.6726,
+        couple: 0.05241,
         parent_alone: 0.02852,
         wider: 0.2178,
       },
@@ -626,8 +626,8 @@ export const lebanon = countryModel({
           'GED_TWAP_HHT_NB, BA:14074, ',
           {
             alone: 'HHT_AGGREGATE_O,',
-            couple: 'HHT_AGGREGATE_C,',
             couple_children: 'HHT_AGGREGATE_K,',
+            couple: 'HHT_AGGREGATE_C,',
             parent_alone: 'HHT_AGGREGATE_L,',
             wider: 'HHT_AGGREGATE_E,',
           },
@@ -637,19 +637,19 @@ export const lebanon = countryModel({
     ),
     atWorkByHousehold: by.households.atWorkByHousehold.of(
       {
-        women: {
-          alone: 0.5457,
-          couple: 0.3079,
-          couple_children: 0.196,
-          parent_alone: 0.3363,
-          wider: 0.3006,
-        },
         men: {
           alone: 0.8955,
-          couple: 0.911,
           couple_children: 0.9041,
+          couple: 0.911,
           parent_alone: 0.8675,
           wider: 0.8237,
+        },
+        women: {
+          alone: 0.5457,
+          couple_children: 0.196,
+          couple: 0.3079,
+          parent_alone: 0.3363,
+          wider: 0.3006,
         },
       },
       2019,
@@ -657,16 +657,16 @@ export const lebanon = countryModel({
         at: words(
           'GED_PEPR_SEX_HHT_CHL_RT, BA:14074, ',
           {
-            'women.alone': 'SEX_F, HHT_AGGREGATE_O,',
             'men.alone': 'SEX_M, HHT_AGGREGATE_O,',
-            'women.couple': 'SEX_F, HHT_AGGREGATE_C,',
-            'men.couple': 'SEX_M, HHT_AGGREGATE_C,',
-            'women.couple_children': 'SEX_F, HHT_AGGREGATE_K,',
             'men.couple_children': 'SEX_M, HHT_AGGREGATE_K,',
-            'women.parent_alone': 'SEX_F, HHT_AGGREGATE_L,',
+            'men.couple': 'SEX_M, HHT_AGGREGATE_C,',
             'men.parent_alone': 'SEX_M, HHT_AGGREGATE_L,',
-            'women.wider': 'SEX_F, HHT_AGGREGATE_E,',
             'men.wider': 'SEX_M, HHT_AGGREGATE_E,',
+            'women.alone': 'SEX_F, HHT_AGGREGATE_O,',
+            'women.couple_children': 'SEX_F, HHT_AGGREGATE_K,',
+            'women.couple': 'SEX_F, HHT_AGGREGATE_C,',
+            'women.parent_alone': 'SEX_F, HHT_AGGREGATE_L,',
+            'women.wider': 'SEX_F, HHT_AGGREGATE_E,',
           },
           ' 2019',
         ),

@@ -3,11 +3,12 @@
 // From the World Trade Organization's list of regional agreements. Blocs are written out as their members, so between two
 // countries the deepest agreement counts: a customs union before free trade before a partial agreement.
 // RESUME=1 uses the saved downloads. Downloads are parsed, never executed.
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
-import { readTable, toCsv } from './lib/csv.mjs';
+import { mkdirSync } from 'node:fs';
+import { toCsv } from './lib/csv.mjs';
 import { readXlsx } from './lib/office.mjs';
 import { pdfText } from './lib/pdf.mjs';
 import { curl } from './lib/download.mjs';
+import { existsSync, readFileSync, readTable, save, writeFileSync } from './lib/tables.mjs';
 
 const RAW = 'data/raw/trade_agreements';
 const READ = '2026-12-30';
@@ -257,3 +258,4 @@ for (const f of facts) {
     throw new Error('Year out of range: ' + JSON.stringify(f));
   }
 }
+await save();

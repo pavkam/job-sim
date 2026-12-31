@@ -9,7 +9,7 @@ import type { ByCountry } from '../../kit/estimate';
 const listCpsDws2026 = guesses(
   'share',
   from.cpsDws2026,
-  'US shares by age at job loss (CPS DWS 2020-2026, PEMLR 6) weighted by employment by age, EMP_TEMP_SEX_AGE_NB_A, survey BA:453, {year}',
+  'US shares by age at job loss (CPS DWS 2020-2026, PEMLR 6) weighted by employment by age, EMP_TEMP_SEX_AGE_NB_A, survey BA:15715, {year}',
   { error: noneKnown, note: note.earlyExitDisabledShare5, method: method.earlyExitAgeMix },
 );
 const listOurFill = guesses('share', from.ourFill, 'Median of 66 countries: High income', {
@@ -32,9 +32,7 @@ const asiaAndThePacificHighIncome = listOurFill.of(0.0202, 2025, {
 });
 
 export const leaveIll = {
-  USA: listCpsDws2026.of(0.0197, 2025, { note: note.earlyExitDisabledShare13 }),
   AFG: listCpsDws2026.of(0.0164, 2021, {
-    at: 'US shares by age at job loss (CPS DWS 2020-2026, PEMLR 6) weighted by employment by age, EMP_TEMP_SEX_AGE_NB_A, survey BA:15715, 2021',
     note: '9% of workers are 55 or older. US pathways: where early pensions or long benefits for older people are open the share is higher (Tatsiramos 2010).',
   }),
   AGO: listCpsDws2026.of(0.017, 2025, {
@@ -652,6 +650,10 @@ export const leaveIll = {
   URY: listCpsDws2026.of(0.0198, 2025, {
     at: 'US shares by age at job loss (CPS DWS 2020-2026, PEMLR 6) weighted by employment by age, EMP_TEMP_SEX_AGE_NB_A, survey BA:348, 2025',
     note: note.earlyExitDisabledShare9,
+  }),
+  USA: listCpsDws2026.of(0.0197, 2025, {
+    at: 'US shares by age at job loss (CPS DWS 2020-2026, PEMLR 6) weighted by employment by age, EMP_TEMP_SEX_AGE_NB_A, survey BA:453, 2025',
+    note: note.earlyExitDisabledShare13,
   }),
   UZB: listCpsDws2026.of(0.018, 2020, {
     at: 'US shares by age at job loss (CPS DWS 2020-2026, PEMLR 6) weighted by employment by age, EMP_TEMP_SEX_AGE_NB_A, survey BA:15965, 2020',

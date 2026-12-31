@@ -1,11 +1,12 @@
 // Who works on the farms of a country, how much of their crop farm households eat themselves, and how much capital stands behind each worker.
 // Run: node scripts/data/farming.mjs (RESUME=1 reuses the downloads in data/raw/farming)
 import { execFileSync } from 'node:child_process';
-import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
+import { mkdirSync } from 'node:fs';
 import { gunzipSync } from 'node:zlib';
-import { parseLine, quote, readTable } from './lib/csv.mjs';
+import { parseLine, quote } from './lib/csv.mjs';
 import { pdfText } from './lib/pdf.mjs';
 import { curl } from './lib/download.mjs';
+import { existsSync, readFileSync, readTable, readdirSync, save, writeFileSync } from './lib/tables.mjs';
 
 const READ = '2026-12-30';
 const WHO = 'researcher-2';
@@ -309,3 +310,4 @@ writeFileSync(
 const show = (iso) => iso + ' ' + facts.filter((f) => f[0] === iso).map((f) => (f[2] || f[1]) + ' ' + f[3] + (f[8] === 'estimated' ? '*' : '')).join(', ');
 console.log(JSON.stringify({ status: count('farm_workers_by_status'), eaten: count('farm_eaten_share'), capital: count('farm_capital_per_worker'), skipped, spread: Object.entries(status).filter(([, s]) => s.left > 0.05).map(([i, s]) => i + ' ' + s.left.toFixed(2)), old: Object.entries(status).filter(([, s]) => s.key < '2018').map(([i, s]) => i + ' ' + s.key.slice(0, 4)), open: checks.filter((c) => c[7] === 'differs_open').map((c) => [c[0], c[4], c[5]].join(' ')), hidden, agree: checks.filter((c) => c[7] === 'agrees').length }));
 console.log(['BRA', 'IND', 'USA', 'DEU', 'ROU', 'NGA', 'MWI', 'NPL', 'ZAF', 'AUT'].map(show).join('\n'));
+await save();

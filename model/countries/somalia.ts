@@ -31,7 +31,7 @@ export const somalia = countryModel({
     }),
     deathsOfWorkingAge: estimatedBy(method.workingAgeDeathsFromAdultMortality),
     suicides: by.population.suicides.of(7.96, 2021),
-    beliefs: by.population.beliefs.of({ muslim: 0.999, other: 0.001 }, 2020, {
+    beliefs: by.population.beliefs.of({ other: 0.001, muslim: 0.999 }, 2020, {
       at: 'The World Factbook, edition of January 2026, africa/so, People and Society: Religions',
       note: 'The Factbook lists: Muslim 99.9% (Sunni Muslim 98.1%, Shia Muslim 1.2%, Islamic schismatic 0.6%), ethnic religionist 0.1% (2020 est.). We add up the groups it names into seven.',
     }),
@@ -114,7 +114,7 @@ export const somalia = countryModel({
     ageWithoutCitizenship: estimatedBy(method.noncitizenAge),
     lowestPay: by.work.lowestPay.iloMinimumWageGuide.of(0, 2015),
     workplaces: by.work.workplaces.iloWorkplaceSize.of(
-      { small: 0.7427, middle: 0.1603, large: 0.09705 },
+      { large: 0.09705, middle: 0.1603, small: 0.7427 },
       2019,
       {
         at: 'EMP_TEMP_SEX_ECO_EST_NB, BA:15656, making, building, mines and power, and market services, 2019',
@@ -130,7 +130,7 @@ export const somalia = countryModel({
       by.jobs.workers.of({ doctors: 0.000212 }, 2014),
       estimatedBy(method.occupationSplitOwn, method.detailPublishedNurses, method.detailSplitUs),
     ),
-    pay: estimatedBy(method.healthPayRelation, method.payByOccupationUsSpread),
+    pay: estimatedBy(method.payByOccupationUsSpread, method.healthPayRelation),
     byIsco: by.jobs.byIsco.of(
       {
         '1': 328_938,
@@ -224,26 +224,26 @@ export const somalia = countryModel({
   taxation: normalTaxation.adjusted({
     brings: by.taxation.brings.oecdTaxes.of(
       {
-        income: 0.00194317,
-        social: 0,
-        profit: 0.000331652,
-        consumption: 0.0040147,
-        property: 0.000153344,
-        trade: 0.0121357,
         other: 0.00130786,
+        consumption: 0.0040147,
+        income: 0.00194317,
+        profit: 0.000331652,
+        property: 0.000153344,
+        social: 0,
+        trade: 0.0121357,
       },
       2025,
       {
         at: words(
           'OECD Global Revenue Statistics (DF_RSGLOBAL), sector S1311, 2024, 2.12% of GDP; this kind is ',
           {
-            income: '9.8%',
-            social: '0.0%',
-            profit: '1.7%',
-            consumption: '20.2%',
-            property: '0.8%',
-            trade: '61.0%',
             other: '6.6%',
+            consumption: '20.2%',
+            income: '9.8%',
+            profit: '1.7%',
+            property: '0.8%',
+            social: '0.0%',
+            trade: '61.0%',
           },
           ' of the taxes, applied to tax_revenue',
         ),
@@ -304,12 +304,12 @@ export const somalia = countryModel({
     soldAtWorldPrice: estimatedBy(method.worldPriceShareFill),
     boughtAtWorldPrice: estimatedBy(method.worldPriceShareFill),
     rateOfOtherBanks: estimatedBy(method.policyRateAbroad),
-    stateDebtAbroadIn: by.abroad.stateDebtAbroadIn.of({ USD: 0.1232, EUR: 0, other: 0.8768 }, 2025),
+    stateDebtAbroadIn: by.abroad.stateDebtAbroadIn.of({ other: 0.8768, EUR: 0, USD: 0.1232 }, 2025),
   },
 
   links: {
     sellsTo: table.links.sellsTo.SOM,
-    ownsCompaniesIn: by.links.ownsCompaniesIn.imfDipCompaniesOther.of({ other: 12_910_000 }, 2025, {
+    ownsCompaniesIn: by.links.ownsCompaniesIn.imfDip.of({ other: 12_910_000 }, 2025, {
       at: 'IMF DIP, reported by partners, INWD_D_NETLA_FALL_ALL, counterpart SOM, sum of 66 small pairs',
     }),
   },
@@ -397,7 +397,7 @@ export const somalia = countryModel({
   farms: {
     capitalPerWorker: estimatedBy(method.farmCapital),
     workers: by.farms.workers.of(
-      { employees: 0.2527, employers: 0.04171, alone: 0.4369, helping: 0.2687 },
+      { alone: 0.4369, employees: 0.2527, employers: 0.04171, helping: 0.2687 },
       2019,
       {
         at: 'EMP_TEMP_SEX_STE_ECO_NB, BA:15656, ECO_AGGREGATE_AGR, 2019',

@@ -89,7 +89,7 @@ export const mauritania = countryModel({
     ageWithoutCitizenship: estimatedBy(method.noncitizenAge),
     lowestPay: estimatedBy(method.minimumToMiddle),
     workplaces: by.work.workplaces.iloWorkplaceSize.of(
-      { small: 0.9256, middle: 0.04518, large: 0.02921 },
+      { large: 0.02921, middle: 0.04518, small: 0.9256 },
       2017,
       {
         at: 'EMP_TEMP_SEX_ECO_EST_NB, BA:3506, making, building, mines and power, and market services, 2017',
@@ -113,7 +113,7 @@ export const mauritania = countryModel({
         method.detailSplitUs,
       ),
     ),
-    pay: estimatedBy(method.healthPayRelation, method.payByOccupationUsSpread),
+    pay: estimatedBy(method.payByOccupationUsSpread, method.healthPayRelation),
     byIsco: by.jobs.byIsco.of(
       {
         '1': 27_890,
@@ -205,26 +205,26 @@ export const mauritania = countryModel({
   taxation: normalTaxation.adjusted({
     brings: by.taxation.brings.oecdTaxes.of(
       {
-        income: 0.0231924,
-        social: 0,
-        profit: 0.0303633,
-        consumption: 0.0516532,
-        property: 0.00017311,
-        trade: 0.0295954,
         other: 0.00190697,
+        consumption: 0.0516532,
+        income: 0.0231924,
+        profit: 0.0303633,
+        property: 0.00017311,
+        social: 0,
+        trade: 0.0295954,
       },
       2025,
       {
         at: words(
           'OECD Global Revenue Statistics (DF_RSGLOBAL), sector S1311, 2024, 14.17% of GDP; this kind is ',
           {
-            income: '16.9%',
-            social: '0.0%',
-            profit: '22.2%',
-            consumption: '37.7%',
-            property: '0.1%',
-            trade: '21.6%',
             other: '1.4%',
+            consumption: '37.7%',
+            income: '16.9%',
+            profit: '22.2%',
+            property: '0.1%',
+            social: '0.0%',
+            trade: '21.6%',
           },
           ' of the taxes, applied to tax_revenue',
         ),
@@ -295,23 +295,23 @@ export const mauritania = countryModel({
     exportsBilledIn: estimatedBy(method.billedFill),
     importsBilledIn: estimatedBy(method.billedFill),
     soldAtWorldPrice: by.abroad.soldAtWorldPrice.of(
-      { fuel: 0.0052, metals: 0.3596, food: 0.2373 },
+      { food: 0.2373, fuel: 0.0052, metals: 0.3596 },
       2024,
       {
         at: words(
           'World Bank ',
-          { fuel: 'TX.VAL.FUEL.ZS.UN', metals: 'TX.VAL.MMTL.ZS.UN', food: 'TX.VAL.FOOD.ZS.UN' },
+          { food: 'TX.VAL.FOOD.ZS.UN', fuel: 'TX.VAL.FUEL.ZS.UN', metals: 'TX.VAL.MMTL.ZS.UN' },
           ' x TX.VAL.MRCH.CD.WT / BX.GSR.GNFS.CD, mean of 2022, 2023, 2024',
         ),
       },
     ),
     boughtAtWorldPrice: by.abroad.boughtAtWorldPrice.of(
-      { fuel: 0.3297, metals: 0.0028, food: 0.2191 },
+      { food: 0.2191, fuel: 0.3297, metals: 0.0028 },
       2024,
       {
         at: words(
           'World Bank ',
-          { fuel: 'TM.VAL.FUEL.ZS.UN', metals: 'TM.VAL.MMTL.ZS.UN', food: 'TM.VAL.FOOD.ZS.UN' },
+          { food: 'TM.VAL.FOOD.ZS.UN', fuel: 'TM.VAL.FUEL.ZS.UN', metals: 'TM.VAL.MMTL.ZS.UN' },
           ' x TM.VAL.MRCH.CD.WT / BM.GSR.GNFS.CD, mean of 2022, 2023, 2024',
         ),
       },
@@ -336,7 +336,7 @@ export const mauritania = countryModel({
     }),
     rateOfOtherBanks: estimatedBy(method.policyRateAbroad),
     stateDebtAbroadIn: by.abroad.stateDebtAbroadIn.of(
-      { USD: 0.5491, EUR: 0.02848, other: 0.4225 },
+      { other: 0.4225, EUR: 0.02848, USD: 0.5491 },
       2025,
     ),
     agreements: by.abroad.agreements.wtoRta.of({ rta_1086: 2019 }, 2026, {
@@ -348,7 +348,10 @@ export const mauritania = countryModel({
   links: {
     sellsTo: table.links.sellsTo.MRT,
     ownsCompaniesIn: joined(
-      by.links.ownsCompaniesIn.imfDip.of(
+      by.links.ownsCompaniesIn.imfDip.of({ other: 46_190_000 }, 2025, {
+        at: 'IMF DIP, reported by partners, INWD_D_NETLA_FALL_ALL, counterpart MRT, sum of 69 small pairs',
+      }),
+      by.links.ownsCompaniesIn.imfDipMeasured.of(
         {
           FRA: 29_020_000,
           GHA: 20_090_000,
@@ -369,12 +372,9 @@ export const mauritania = countryModel({
           }),
         },
       ),
-      by.links.ownsCompaniesIn.imfDip.of({ GNB: 15_440_000 }, 2023, {
+      by.links.ownsCompaniesIn.imfDipMeasured.of({ GNB: 15_440_000 }, 2023, {
         at: 'IMF DIP, GNB, reported, INWD_D_NETLA_FALL_ALL, counterpart MRT, 2023',
         note: 'MRT does not report, so this is what GNB reports.',
-      }),
-      by.links.ownsCompaniesIn.imfDipCompaniesOther.of({ other: 46_190_000 }, 2025, {
-        at: 'IMF DIP, reported by partners, INWD_D_NETLA_FALL_ALL, counterpart MRT, sum of 69 small pairs',
       }),
     ),
   },
@@ -445,7 +445,7 @@ export const mauritania = countryModel({
     ),
     workers: estimatedBy(method.sectorSplitOwn),
     soldToHouseholds: estimatedBy(method.fillMedian),
-    soldAbroad: estimatedBy(method.miningExportShare, method.fillMedian),
+    soldAbroad: estimatedBy(method.fillMedian, method.miningExportShare),
     groups: estimatedBy(method.groupBySectorCluster),
     buildsFor: estimatedBy(method.constructionShareFill),
     capital: estimatedBy(method.capitalFill),
@@ -481,7 +481,7 @@ export const mauritania = countryModel({
   farms: {
     capitalPerWorker: estimatedBy(method.farmCapital),
     workers: by.farms.workers.of(
-      { employees: 0.1127, employers: 0.06331, alone: 0.5385, helping: 0.2854 },
+      { alone: 0.5385, employees: 0.1127, employers: 0.06331, helping: 0.2854 },
       2019,
       {
         at: 'EMP_TEMP_SEX_STE_ECO_NB, BB:16077, ECO_AGGREGATE_AGR, 2019',
@@ -588,8 +588,8 @@ export const mauritania = countryModel({
     livesAs: by.households.livesAs.of(
       {
         alone: 0.01577,
-        couple: 0.02427,
         couple_children: 0.3684,
+        couple: 0.02427,
         parent_alone: 0.09776,
         wider: 0.4938,
       },
@@ -599,8 +599,8 @@ export const mauritania = countryModel({
           'GED_TWAP_HHT_NB, BA:3506, ',
           {
             alone: 'HHT_AGGREGATE_O,',
-            couple: 'HHT_AGGREGATE_C,',
             couple_children: 'HHT_AGGREGATE_K,',
+            couple: 'HHT_AGGREGATE_C,',
             parent_alone: 'HHT_AGGREGATE_L,',
             wider: 'HHT_AGGREGATE_E,',
           },
@@ -610,19 +610,19 @@ export const mauritania = countryModel({
     ),
     atWorkByHousehold: by.households.atWorkByHousehold.of(
       {
-        women: {
-          alone: 0.4921,
-          couple: 0.281,
-          couple_children: 0.3208,
-          parent_alone: 0.4367,
-          wider: 0.33,
-        },
         men: {
           alone: 0.9397,
-          couple: 0.8945,
           couple_children: 0.8692,
+          couple: 0.8945,
           parent_alone: 0.6857,
           wider: 0.6855,
+        },
+        women: {
+          alone: 0.4921,
+          couple_children: 0.3208,
+          couple: 0.281,
+          parent_alone: 0.4367,
+          wider: 0.33,
         },
       },
       2017,
@@ -630,16 +630,16 @@ export const mauritania = countryModel({
         at: words(
           'GED_PEPR_SEX_HHT_CHL_RT, BA:3506, ',
           {
-            'women.alone': 'SEX_F, HHT_AGGREGATE_O,',
             'men.alone': 'SEX_M, HHT_AGGREGATE_O,',
-            'women.couple': 'SEX_F, HHT_AGGREGATE_C,',
-            'men.couple': 'SEX_M, HHT_AGGREGATE_C,',
-            'women.couple_children': 'SEX_F, HHT_AGGREGATE_K,',
             'men.couple_children': 'SEX_M, HHT_AGGREGATE_K,',
-            'women.parent_alone': 'SEX_F, HHT_AGGREGATE_L,',
+            'men.couple': 'SEX_M, HHT_AGGREGATE_C,',
             'men.parent_alone': 'SEX_M, HHT_AGGREGATE_L,',
-            'women.wider': 'SEX_F, HHT_AGGREGATE_E,',
             'men.wider': 'SEX_M, HHT_AGGREGATE_E,',
+            'women.alone': 'SEX_F, HHT_AGGREGATE_O,',
+            'women.couple_children': 'SEX_F, HHT_AGGREGATE_K,',
+            'women.couple': 'SEX_F, HHT_AGGREGATE_C,',
+            'women.parent_alone': 'SEX_F, HHT_AGGREGATE_L,',
+            'women.wider': 'SEX_F, HHT_AGGREGATE_E,',
           },
           ' 2017',
         ),

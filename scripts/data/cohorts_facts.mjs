@@ -1,7 +1,6 @@
 // Facts by cohort for the United States (data/facts/cohorts.csv once checked) and their methods (data/methods/cohorts.csv), from
 // data/build/cohorts_dws.json (CPS) and data/build/cohorts_scf.json (SCF). Run cohorts_dws.mjs and cohorts_scf.mjs first.
-import { readFileSync, writeFileSync } from 'node:fs';
-import { readTable } from './lib/csv.mjs';
+import { readFileSync, readTable, save, writeFileSync } from './lib/tables.mjs';
 
 const dws = JSON.parse(readFileSync('data/build/cohorts_dws.json', 'utf8'));
 const scf = JSON.parse(readFileSync('data/build/cohorts_scf.json', 'utf8'));
@@ -65,3 +64,4 @@ const methods = [
 ];
 writeFileSync('data/methods/cohorts.csv', 'method_id,title,explanation,formula,inputs\n' + methods.map((r) => r.map(q).join(',')).join('\n') + '\n');
 console.error(rows.length, 'facts');
+await save();

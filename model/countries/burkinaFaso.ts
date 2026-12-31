@@ -33,7 +33,7 @@ export const burkinaFaso = countryModel({
     deathsOfWorkingAge: estimatedBy(method.workingAgeDeathsFromAdultMortality),
     suicides: by.population.suicides.of(8.5, 2021),
     beliefs: by.population.beliefs.of(
-      { christian: 0.263, muslim: 0.638, unaffiliated: 0.007, other: 0.092 },
+      { other: 0.092, christian: 0.263, muslim: 0.638, unaffiliated: 0.007 },
       2019,
       {
         at: 'The World Factbook, edition of January 2026, africa/uv, People and Society: Religions',
@@ -42,14 +42,14 @@ export const burkinaFaso = countryModel({
     ),
     cameFrom: by.population.cameFrom.of(
       {
+        BEN: 0.006,
         CIV: 0.7764,
-        MLI: 0.0512,
         GHA: 0.0463,
-        TGO: 0.0221,
+        MLI: 0.0512,
         NER: 0.0183,
         NGA: 0.0074,
-        BEN: 0.006,
         SEN: 0.0058,
+        TGO: 0.0221,
       },
       2024,
     ),
@@ -111,7 +111,7 @@ export const burkinaFaso = countryModel({
     ageWithoutCitizenship: estimatedBy(method.noncitizenAge),
     lowestPay: estimatedBy(method.minimumToMiddle),
     workplaces: by.work.workplaces.iloWorkplaceSize.of(
-      { small: 0.9617, middle: 0.02862, large: 0.009725 },
+      { large: 0.009725, middle: 0.02862, small: 0.9617 },
       2023,
       {
         at: 'EMP_TEMP_SEX_ECO_EST_NB, BA:15678, making, building, mines and power, and market services, 2023',
@@ -133,7 +133,7 @@ export const burkinaFaso = countryModel({
       ),
       estimatedBy(method.occupationSplitOwn, method.detailPublishedNurses, method.detailSplitUs),
     ),
-    pay: estimatedBy(method.healthPayRelation, method.payByOccupationUsSpread),
+    pay: estimatedBy(method.payByOccupationUsSpread, method.healthPayRelation),
     byIsco: by.jobs.byIsco.of(
       {
         '1': 172_780,
@@ -217,7 +217,7 @@ export const burkinaFaso = countryModel({
     trusted: estimatedBy(method.gapMedianPeers),
     assetsAbroad: by.state.assetsAbroad.of(0.0004645, 2024),
     stateOwesTo: by.state.stateOwesTo.imfMfs.of(
-      { abroad: 0.4685, central_bank: 0.04113, banks: 0.218, funds: 0, others: 0.2724 },
+      { abroad: 0.4685, banks: 0.218, central_bank: 0.04113, funds: 0, others: 0.2724 },
       2025,
       {
         at: 'IMF MFS_CBS, MFS_ODC, MFS_OFC, BFA, 2025, claims on central (S1311MIXED) and on state and local government (S13M1), over WEO GGXWDG_NGDP x NGDP. Abroad: World Bank external debt statistics DT.DOD.DECT.CD.GG.AR.US over WEO debt, end of 2025',
@@ -240,26 +240,26 @@ export const burkinaFaso = countryModel({
   taxation: normalTaxation.adjusted({
     brings: by.taxation.brings.oecdTaxes.of(
       {
-        income: 0.0186801,
-        social: 0,
-        profit: 0.039478,
-        consumption: 0.0971347,
-        property: 0.00200516,
-        trade: 0.0249863,
         other: 0.00319548,
+        consumption: 0.0971347,
+        income: 0.0186801,
+        profit: 0.039478,
+        property: 0.00200516,
+        social: 0,
+        trade: 0.0249863,
       },
       2025,
       {
         at: words(
           'OECD Global Revenue Statistics (DF_RSGLOBAL), sector S1311, 2024, 17.17% of GDP; this kind is ',
           {
-            income: '10.1%',
-            social: '0.0%',
-            profit: '21.3%',
-            consumption: '52.4%',
-            property: '1.1%',
-            trade: '13.5%',
             other: '1.7%',
+            consumption: '52.4%',
+            income: '10.1%',
+            profit: '21.3%',
+            property: '1.1%',
+            social: '0.0%',
+            trade: '13.5%',
           },
           ' of the taxes, applied to tax_revenue',
         ),
@@ -309,33 +309,33 @@ export const burkinaFaso = countryModel({
     sentHome: by.abroad.sentHome.of(0.0257275, 2024),
     sentAway: by.abroad.sentAway.of(0.00877553, 2024),
     exportsBilledIn: by.abroad.exportsBilledIn.of(
-      { USD: 0.1468, EUR: 0.8523, other: 0.0009095 },
+      { other: 0.0009095, EUR: 0.8523, USD: 0.1468 },
       2023,
       { note: note.exportsBilledIn7 },
     ),
     importsBilledIn: by.abroad.importsBilledIn.of(
-      { USD: 0.5349, EUR: 0.4562, other: 0.008912 },
+      { other: 0.008912, EUR: 0.4562, USD: 0.5349 },
       2023,
       { note: note.importsBilledIn6 },
     ),
     soldAtWorldPrice: by.abroad.soldAtWorldPrice.of(
-      { fuel: 0.0001, metals: 0.0052, food: 0.0633 },
+      { food: 0.0633, fuel: 0.0001, metals: 0.0052 },
       2024,
       {
         at: words(
           'World Bank ',
-          { fuel: 'TX.VAL.FUEL.ZS.UN', metals: 'TX.VAL.MMTL.ZS.UN', food: 'TX.VAL.FOOD.ZS.UN' },
+          { food: 'TX.VAL.FOOD.ZS.UN', fuel: 'TX.VAL.FUEL.ZS.UN', metals: 'TX.VAL.MMTL.ZS.UN' },
           ' x TX.VAL.MRCH.CD.WT / BX.GSR.GNFS.CD, mean of 2022, 2023, 2024',
         ),
       },
     ),
     boughtAtWorldPrice: by.abroad.boughtAtWorldPrice.of(
-      { fuel: 0.3351, metals: 0.004, food: 0.0961 },
+      { food: 0.0961, fuel: 0.3351, metals: 0.004 },
       2024,
       {
         at: words(
           'World Bank ',
-          { fuel: 'TM.VAL.FUEL.ZS.UN', metals: 'TM.VAL.MMTL.ZS.UN', food: 'TM.VAL.FOOD.ZS.UN' },
+          { food: 'TM.VAL.FOOD.ZS.UN', fuel: 'TM.VAL.FUEL.ZS.UN', metals: 'TM.VAL.MMTL.ZS.UN' },
           ' x TM.VAL.MRCH.CD.WT / BM.GSR.GNFS.CD, mean of 2022, 2023, 2024',
         ),
       },
@@ -343,64 +343,64 @@ export const burkinaFaso = countryModel({
     countryOwnsAbroad: by.abroad.countryOwnsAbroad.imfIipKinds.of(
       {
         all: 0.5975,
-        direct: 0.01108,
-        shares: 0.0244,
         bonds: 0.2035,
+        derivatives: 0,
+        direct: 0.01108,
         loans: 0.2961,
         reserves: 0.06245,
-        derivatives: 0,
+        shares: 0.0244,
       },
       2024,
     ),
     countryOwesAbroad: by.abroad.countryOwesAbroad.of(
-      { all: 1.07, direct: 0.16, shares: 0.04786, bonds: 0.2167, loans: 0.6455, derivatives: 0 },
+      { all: 1.07, bonds: 0.2167, derivatives: 0, direct: 0.16, loans: 0.6455, shares: 0.04786 },
       2024,
     ),
     earns: by.abroad.earns.of(
       {
         all: 0.009741,
-        direct: 0.0009924,
-        shares: 0.0000789,
         bonds: 0.007572,
+        direct: 0.0009924,
         loans: 0.001097,
         reserves: 0,
+        shares: 0.0000789,
       },
       2024,
     ),
     pays: by.abroad.pays.of(
-      { all: 0.05958, direct: 0.04369, shares: 0.002506, bonds: 0.008032, loans: 0.005352 },
+      { all: 0.05958, bonds: 0.008032, direct: 0.04369, loans: 0.005352, shares: 0.002506 },
       2024,
     ),
     rateOfOtherBanks: estimatedBy(method.policyRateAbroad),
     countryOwnsAbroadIn: estimatedBy(method.currencySharesFilled),
     countryOwesAbroadIn: estimatedBy(method.currencySharesFilled),
     agreements: joined(
-      by.abroad.agreements.wtoRta.of({ rta_1086: 2019, rta_97: 2000 }, 2026, {
+      by.abroad.agreements.ecowasWithdrawal.of({ rta_36: 1995 }, 2026),
+      by.abroad.agreements.wtoRta.of({ rta_97: 2000, rta_1086: 2019 }, 2026, {
         at: words(
           'Export of all agreements, sheet 1, RTA ID ',
-          { rta_1086: '1086,', rta_97: '97,' },
+          { rta_97: '97,', rta_1086: '1086,' },
           ' columns Current signatories, Type and Entry into Force',
         ),
         note: {
-          rta_1086: 'African Continental Free Trade Area (AfCFTA): free trade in goods.',
           rta_97: 'West African Economic and Monetary Union (WAEMU): a customs union.',
+          rta_1086: 'African Continental Free Trade Area (AfCFTA): free trade in goods.',
         },
       }),
-      by.abroad.agreements.ecowasWithdrawal.of({ rta_36: 1995 }, 2026),
     ),
   },
 
   links: {
     sellsTo: estimatedBy(method.tradeScaled),
     ownsCompaniesIn: joined(
-      by.links.ownsCompaniesIn.imfDip.of(
+      by.links.ownsCompaniesIn.imfDip.of({ other: 58_320_000 }, 2024, {
+        note: 'All pairs come to 0.2 billion dollars, and the total of direct investment abroad in the record by kind to 0.3 billion dollars (2024), a difference of -0.1 billion dollars. Two things make that total larger: it leaves in the loans that companies abroad gave to their owners here, which this table takes off, and some countries value companies there at market prices and here by the books, as the USA does.',
+      }),
+      by.links.ownsCompaniesIn.imfDipMeasured.of(
         { BEN: 35_530_000, CIV: 79_120_000, TGO: 58_020_000 },
         2024,
         { at: 'IMF DIP, BFA, reported, OTWD_D_NETAL_FALL_ALL, counterpart {cell}, 2024', note: '' },
       ),
-      by.links.ownsCompaniesIn.imfDipCompaniesOther.of({ other: 58_320_000 }, 2024, {
-        note: 'All pairs come to 0.2 billion dollars, and the total of direct investment abroad in the record by kind to 0.3 billion dollars (2024), a difference of -0.1 billion dollars. Two things make that total larger: it leaves in the loans that companies abroad gave to their owners here, which this table takes off, and some countries value companies there at market prices and here by the books, as the USA does.',
-      }),
     ),
   },
 
@@ -487,7 +487,7 @@ export const burkinaFaso = countryModel({
     ),
     workers: estimatedBy(method.sectorSplitOwn),
     soldToHouseholds: estimatedBy(method.fillMedian),
-    soldAbroad: estimatedBy(method.miningExportShare, method.fillMedian),
+    soldAbroad: estimatedBy(method.fillMedian, method.miningExportShare),
     groups: estimatedBy(method.groupBySector, method.groupBySectorCluster),
     buildsFor: estimatedBy(method.constructionShareFill),
     capital: estimatedBy(method.capitalFill),
@@ -520,7 +520,7 @@ export const burkinaFaso = countryModel({
   farms: {
     capitalPerWorker: estimatedBy(method.farmCapital),
     workers: by.farms.workers.of(
-      { employees: 0.04228, employers: 0.05707, alone: 0.5485, helping: 0.3521 },
+      { alone: 0.5485, employees: 0.04228, employers: 0.05707, helping: 0.3521 },
       2023,
       { at: 'EMP_TEMP_SEX_STE_ECO_NB, BA:15678, ECO_AGGREGATE_AGR, 2023' },
     ),
@@ -625,8 +625,8 @@ export const burkinaFaso = countryModel({
     livesAs: by.households.livesAs.of(
       {
         alone: 0.01865,
-        couple: 0.0205,
         couple_children: 0.4643,
+        couple: 0.0205,
         parent_alone: 0.07551,
         wider: 0.421,
       },
@@ -636,8 +636,8 @@ export const burkinaFaso = countryModel({
           'GED_TWAP_HHT_NB, BA:904, ',
           {
             alone: 'HHT_AGGREGATE_O,',
-            couple: 'HHT_AGGREGATE_C,',
             couple_children: 'HHT_AGGREGATE_K,',
+            couple: 'HHT_AGGREGATE_C,',
             parent_alone: 'HHT_AGGREGATE_L,',
             wider: 'HHT_AGGREGATE_E,',
           },
@@ -647,19 +647,19 @@ export const burkinaFaso = countryModel({
     ),
     atWorkByHousehold: by.households.atWorkByHousehold.of(
       {
-        women: {
-          alone: 0.9501,
-          couple: 0.625,
-          couple_children: 0.808,
-          parent_alone: 0.8715,
-          wider: 0.7207,
-        },
         men: {
           alone: 0.9582,
-          couple: 0.9386,
           couple_children: 0.9464,
+          couple: 0.9386,
           parent_alone: 0.9636,
           wider: 0.8488,
+        },
+        women: {
+          alone: 0.9501,
+          couple_children: 0.808,
+          couple: 0.625,
+          parent_alone: 0.8715,
+          wider: 0.7207,
         },
       },
       2024,
@@ -667,16 +667,16 @@ export const burkinaFaso = countryModel({
         at: words(
           'GED_PEPR_SEX_HHT_CHL_RT, BA:904, ',
           {
-            'women.alone': 'SEX_F, HHT_AGGREGATE_O,',
             'men.alone': 'SEX_M, HHT_AGGREGATE_O,',
-            'women.couple': 'SEX_F, HHT_AGGREGATE_C,',
-            'men.couple': 'SEX_M, HHT_AGGREGATE_C,',
-            'women.couple_children': 'SEX_F, HHT_AGGREGATE_K,',
             'men.couple_children': 'SEX_M, HHT_AGGREGATE_K,',
-            'women.parent_alone': 'SEX_F, HHT_AGGREGATE_L,',
+            'men.couple': 'SEX_M, HHT_AGGREGATE_C,',
             'men.parent_alone': 'SEX_M, HHT_AGGREGATE_L,',
-            'women.wider': 'SEX_F, HHT_AGGREGATE_E,',
             'men.wider': 'SEX_M, HHT_AGGREGATE_E,',
+            'women.alone': 'SEX_F, HHT_AGGREGATE_O,',
+            'women.couple_children': 'SEX_F, HHT_AGGREGATE_K,',
+            'women.couple': 'SEX_F, HHT_AGGREGATE_C,',
+            'women.parent_alone': 'SEX_F, HHT_AGGREGATE_L,',
+            'women.wider': 'SEX_F, HHT_AGGREGATE_E,',
           },
           ' 2024',
         ),

@@ -264,7 +264,7 @@ export const WORK_FACTS = {
 export const WORK_EVIDENCE: readonly string[] = [
   'job_multiplier',
   'lasting_pay_loss_high_unemployment',
-  // Our old rule for jobs that follow sales, replaced by jobs_per_output_*. It leaves data/effects/model.csv.
+  // Our old rule for jobs that follow sales, replaced by jobs_per_output_*. It leaves model/effects/model.ts.
   'jobs_per_sales',
   // How many who lost formal jobs work informally some years later, in Brazil. The run lets people choose what leaves them more
   // (src/engine/model/choice.ts), and this is what it is held against.
@@ -272,7 +272,7 @@ export const WORK_EVIDENCE: readonly string[] = [
   // How much newcomers to informal work add, for a slump in Brazil. The run has its customers pay for it: what those who were there
   // before lose and what companies add less come to all that newcomers earn, so this would count it a second time.
   'informal_entry_added_output',
-  // The rule of the team for who retires after a layoff, replaced by early_exit_retire_share. It leaves data/effects/model.csv.
+  // The rule of the team for who retires after a layoff, replaced by early_exit_retire_share. It leaves model/effects/model.ts.
   'early_retirement',
   // Shares by age at the layoff. The model reads them through early_exit_*, weighted by the age of each country's workers.
   ...['y15_44', 'y45_54', 'y55_59', 'y60_64', 'y65'].flatMap(band => [

@@ -227,7 +227,7 @@ export const COMPANIES_FACTS = {
 
 /** What studies found on questions that the model answers in another way. The reader sees them, no run changes with them. */
 export const COMPANIES_EVIDENCE: readonly string[] = [
-  // A check on cost_price_pass_through, not a force of its own (data/effects/costs_technology.csv).
+  // A check on cost_price_pass_through, not a force of its own (model/effects/costsTechnology.ts).
   'cost_disease_relative_price',
   // How much investment fell with GDP: our judgement, then measured in Europe as a cut for good and a waiting part. The run builds
   // up capital instead, and these are what its investment is held against.

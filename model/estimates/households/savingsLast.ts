@@ -6,17 +6,11 @@ import * as note from '../../notes';
 import * as from from '../../sources';
 import type { ByCountry } from '../../kit/estimate';
 
-const listOecdWealth = guesses(
-  'months',
-  from.oecdWealth,
-  'OECD Wealth Distribution Database, DF_WEALTH, MEASURE=SH_LFA_B, THRESHOLD=PL_25 (46.3%) and PL_50 (57.3%)',
-  { error: noneKnown, note: note.savingsMonths2, method: method.savingsMonthsOecd },
-);
 const listWbFindex = guesses(
   'months',
   from.wbFindex,
   'median of 12 countries with the same region and income level: BFA TCD COD ETH GMB LBR MDG MWI MLI NER SLE UGA',
-  { error: noneKnown, note: note.savingsMonths10, method: method.gapMedianPeers },
+  { error: noneKnown, note: note.savingsMonths9, method: method.gapMedianPeers },
 );
 const listWbFindexSavingsMonthsFindex = guesses(
   'months',
@@ -24,11 +18,17 @@ const listWbFindexSavingsMonthsFindex = guesses(
   'World Bank Global Findex, fin24ba|fin24bb|fin24bc|fin24bd (shares 29.5, 24.1, 16.2, 22.1 %)',
   { error: noneKnown, note: note.savingsMonths, method: method.savingsMonthsFindex },
 );
-const listOecdWealthGapMedianPeers = guesses(
+const listOecdWealth = guesses(
   'months',
   from.oecdWealth,
   'median of 4 countries with the same region and income level: AUS NZL KOR JPN',
   { error: noneKnown, note: note.savingsMonths3, method: method.gapMedianPeers },
+);
+const listOecdWealthSavingsMonthsOecd = guesses(
+  'months',
+  from.oecdWealth,
+  'OECD Wealth Distribution Database, DF_WEALTH, MEASURE=SH_LFA_B, THRESHOLD=PL_25 (39.4%) and PL_50 (50.9%)',
+  { error: noneKnown, note: note.savingsMonths2, method: method.savingsMonthsOecd },
 );
 
 const shared = listWbFindex.of(1.55, 2024, {
@@ -39,29 +39,29 @@ const shared2 = listWbFindex.of(1.92, 2024, {
   at: 'median of 18 countries with the same region and income level: BEN CMR COM COG CIV SWZ GHA GIN KEN LSO MRT NAM NGA SEN TZA TGO ZMB ZWE',
   note: 'No published figure for this country. Estimated from similar countries (Sub-Saharan Africa, lower middle income).',
 });
-const shared3 = listOecdWealthGapMedianPeers.of(2.41, 2024, {
+const shared3 = listOecdWealth.of(2.41, 2024, {
   at: 'median of 37 countries with the same income level: BGR CRI OMN PAN ROU SAU PRT AUS CAN BEL AUT DEU FRA FIN EST DNK CZE CHL POL NOR NZL NLD LUX LTU LVA KOR JPN ITA IRL HUN GRC HRV ESP SVN SVK USA GBR; their figures come from oecd_wealth (31), wb_findex (6)',
-  note: note.savingsMonths9,
+  note: note.savingsMonths8,
 });
 const shared4 = listWbFindex.of(1.74, 2024, {
   at: 'median of 3 countries with the same region and income level: CRI PAN CHL; their figures come from wb_findex (2), oecd_wealth (1)',
-  note: note.savingsMonths7,
+  note: note.savingsMonths6,
 });
 const shared5 = listWbFindex.of(1.3, 2024, {
   at: 'median of 12 countries with the same region and income level: ALB ARM AZE BIH GEO KAZ MDA MNE MKD SRB TUR UKR',
   note: 'No published figure for this country. Estimated from similar countries (Europe & Central Asia, upper middle income).',
 });
-const shared6 = listOecdWealthGapMedianPeers.of(2.855, 2024, {
+const shared6 = listOecdWealth.of(2.855, 2024, {
   at: 'median of 26 countries with the same region and income level: BGR ROU PRT BEL AUT DEU FRA FIN EST DNK CZE POL NOR NLD LUX LTU LVA ITA IRL HUN GRC HRV ESP SVN SVK GBR; their figures come from oecd_wealth (24), wb_findex (2)',
-  note: note.savingsMonths6,
+  note: note.savingsMonths5,
 });
 const shared7 = listWbFindex.of(1.57, 2024, {
   at: 'median of 11 countries with the same region and income level: ARG BLZ BRA COL DOM ECU SLV GTM MEX PRY PER',
-  note: note.savingsMonths8,
+  note: note.savingsMonths7,
 });
 const shared8 = listWbFindex.of(2.02, 2024, {
   at: 'median of 7 countries with the same region and income level: CHN IDN MYS MNG PHL THA VNM',
-  note: note.savingsMonths5,
+  note: 'No published figure for this country. Estimated from similar countries (East Asia & Pacific, upper middle income).',
 });
 const shared9 = listWbFindex.of(1.415, 2024, {
   at: 'median of 36 countries with the same income level: BGD BEN BOL KHM CMR COM COG CIV EGY SWZ GHA GIN HND IND KEN KGZ LAO LBN LSO MRT MAR NAM NPL NIC NGA PAK SEN TJK TZA TGO TUN UZB VEN PSE ZMB ZWE',
@@ -69,7 +69,6 @@ const shared9 = listWbFindex.of(1.415, 2024, {
 });
 
 export const savingsLast = {
-  USA: listOecdWealth.of(2, 2022),
   AFG: shared,
   AGO: shared2,
   ALB: listWbFindexSavingsMonthsFindex.of(1.18, 2024),
@@ -80,17 +79,15 @@ export const savingsLast = {
   ARM: listWbFindexSavingsMonthsFindex.of(1.23, 2024, {
     at: 'World Bank Global Findex, fin24ba|fin24bb|fin24bc|fin24bd (shares 23.0, 28.3, 12.5, 23.5 %)',
   }),
-  AUS: listOecdWealth.of(2.88, 2020, {
-    at: 'OECD Wealth Distribution Database, DF_WEALTH, MEASURE=SH_LFA_B, THRESHOLD=PL_25 (39.4%) and PL_50 (50.9%)',
-  }),
-  AUT: listOecdWealth.of(3.6, 2021, {
+  AUS: listOecdWealthSavingsMonthsOecd.of(2.88, 2020),
+  AUT: listOecdWealthSavingsMonthsOecd.of(3.6, 2021, {
     at: 'OECD Wealth Distribution Database, DF_WEALTH, MEASURE=SH_LFA_B, THRESHOLD=PL_25 (23.8%) and PL_50 (37.5%)',
   }),
   AZE: listWbFindexSavingsMonthsFindex.of(1.05, 2024, {
     at: 'World Bank Global Findex, fin24ba|fin24bb|fin24bc|fin24bd (shares 27.0, 28.3, 16.6, 13.2 %)',
   }),
   BDI: listWbFindex.of(1.55, 2024),
-  BEL: listOecdWealth.of(3.25, 2020, {
+  BEL: listOecdWealthSavingsMonthsOecd.of(3.25, 2020, {
     at: 'OECD Wealth Distribution Database, DF_WEALTH, MEASURE=SH_LFA_B, THRESHOLD=PL_25 (34.5%) and PL_50 (45.5%)',
   }),
   BEN: listWbFindexSavingsMonthsFindex.of(1.33, 2024, {
@@ -121,7 +118,7 @@ export const savingsLast = {
     at: 'World Bank Global Findex, fin24ba|fin24bb|fin24bc|fin24bd (shares 10.8, 23.4, 15.3, 40.9 %)',
   }),
   BRB: shared4,
-  BRN: listOecdWealthGapMedianPeers.of(3.395, 2023),
+  BRN: listOecdWealth.of(3.395, 2023),
   BTN: listWbFindex.of(1.22, 2024, {
     at: 'median of 3 countries with the same region and income level: BGD IND NPL',
     note: 'No published figure for this country. Estimated from similar countries (South Asia, lower middle income).',
@@ -129,11 +126,11 @@ export const savingsLast = {
   BWA: listWbFindexSavingsMonthsFindex.of(2.34, 2024, {
     at: 'World Bank Global Findex, fin24ba|fin24bb|fin24bc|fin24bd (shares 10.9, 19.6, 16.2, 41.3 %)',
   }),
-  CAN: listOecdWealth.of(3.17, 2023, {
+  CAN: listOecdWealthSavingsMonthsOecd.of(3.17, 2023, {
     at: 'OECD Wealth Distribution Database, DF_WEALTH, MEASURE=SH_LFA_B, THRESHOLD=PL_25 (35.0%) and PL_50 (47.0%)',
   }),
   CHE: shared6,
-  CHL: listOecdWealth.of(1.35, 2021, {
+  CHL: listOecdWealthSavingsMonthsOecd.of(1.35, 2021, {
     at: 'OECD Wealth Distribution Database, DF_WEALTH, MEASURE=SH_LFA_B, THRESHOLD=PL_25 (55.7%) and PL_50 (60.5%)',
   }),
   CHN: listWbFindexSavingsMonthsFindex.of(2.26, 2024, {
@@ -166,17 +163,17 @@ export const savingsLast = {
   }),
   CUB: shared7,
   CYP: shared6,
-  CZE: listOecdWealth.of(3.06, 2021, {
+  CZE: listOecdWealthSavingsMonthsOecd.of(3.06, 2021, {
     at: 'OECD Wealth Distribution Database, DF_WEALTH, MEASURE=SH_LFA_B, THRESHOLD=PL_25 (30.9%) and PL_50 (48.9%)',
   }),
-  DEU: listOecdWealth.of(3.18, 2021, {
+  DEU: listOecdWealthSavingsMonthsOecd.of(3.18, 2021, {
     at: 'OECD Wealth Distribution Database, DF_WEALTH, MEASURE=SH_LFA_B, THRESHOLD=PL_25 (34.5%) and PL_50 (46.8%)',
   }),
   DJI: listWbFindex.of(1.105, 2024, {
     at: 'median of 6 countries with the same region and income level: EGY LBN MAR PAK TUN PSE',
     note: 'No published figure for this country. Estimated from similar countries (Middle East, North Africa, Afghanistan & Pakistan, lower middle income).',
   }),
-  DNK: listOecdWealth.of(3.52, 2022, {
+  DNK: listOecdWealthSavingsMonthsOecd.of(3.52, 2022, {
     at: 'OECD Wealth Distribution Database, DF_WEALTH, MEASURE=SH_LFA_B, THRESHOLD=PL_25 (25.0%) and PL_50 (39.5%)',
   }),
   DOM: listWbFindexSavingsMonthsFindex.of(1.74, 2024, {
@@ -191,26 +188,26 @@ export const savingsLast = {
   EGY: listWbFindexSavingsMonthsFindex.of(1.09, 2024, {
     at: 'World Bank Global Findex, fin24ba|fin24bb|fin24bc|fin24bd (shares 33.3, 24.5, 11.5, 26.4 %)',
   }),
-  ESP: listOecdWealth.of(3.16, 2021, {
+  ESP: listOecdWealthSavingsMonthsOecd.of(3.16, 2021, {
     at: 'OECD Wealth Distribution Database, DF_WEALTH, MEASURE=SH_LFA_B, THRESHOLD=PL_25 (36.7%) and PL_50 (47.2%)',
   }),
-  EST: listOecdWealth.of(2.41, 2021, {
+  EST: listOecdWealthSavingsMonthsOecd.of(2.41, 2021, {
     at: 'OECD Wealth Distribution Database, DF_WEALTH, MEASURE=SH_LFA_B, THRESHOLD=PL_25 (41.9%) and PL_50 (55.2%)',
   }),
   ETH: listWbFindexSavingsMonthsFindex.of(1.46, 2024, {
     at: 'World Bank Global Findex, fin24ba|fin24bb|fin24bc|fin24bd (shares 18.0, 27.0, 14.8, 27.9 %)',
   }),
-  FIN: listOecdWealth.of(3.01, 2019, {
+  FIN: listOecdWealthSavingsMonthsOecd.of(3.01, 2019, {
     at: 'OECD Wealth Distribution Database, DF_WEALTH, MEASURE=SH_LFA_B, THRESHOLD=PL_25 (37.4%) and PL_50 (49.8%)',
   }),
   FJI: shared8,
-  FRA: listOecdWealth.of(3.17, 2020, {
+  FRA: listOecdWealthSavingsMonthsOecd.of(3.17, 2020, {
     at: 'OECD Wealth Distribution Database, DF_WEALTH, MEASURE=SH_LFA_B, THRESHOLD=PL_25 (35.9%) and PL_50 (47.0%)',
   }),
   GAB: listWbFindexSavingsMonthsFindex.of(2.14, 2024, {
     at: 'World Bank Global Findex, fin24ba|fin24bb|fin24bc|fin24bd (shares 14.6, 24.5, 14.7, 43.3 %)',
   }),
-  GBR: listOecdWealth.of(2.92, 2017, {
+  GBR: listOecdWealthSavingsMonthsOecd.of(2.92, 2017, {
     at: 'OECD Wealth Distribution Database, DF_WEALTH, MEASURE=SH_LFA_B, THRESHOLD=PL_25 (40.0%) and PL_50 (50.6%)',
   }),
   GEO: listWbFindexSavingsMonthsFindex.of(1.21, 2024, {
@@ -226,26 +223,26 @@ export const savingsLast = {
     at: 'World Bank Global Findex, fin24ba|fin24bb|fin24bc|fin24bd (shares 23.1, 23.6, 13.1, 22.8 %)',
   }),
   GNB: listWbFindex.of(1.55, 2024),
-  GRC: listOecdWealth.of(1.44, 2021, {
+  GRC: listOecdWealthSavingsMonthsOecd.of(1.44, 2021, {
     at: 'OECD Wealth Distribution Database, DF_WEALTH, MEASURE=SH_LFA_B, THRESHOLD=PL_25 (52.0%) and PL_50 (65.4%)',
   }),
   GTM: listWbFindexSavingsMonthsFindex.of(1.75, 2024, {
     at: 'World Bank Global Findex, fin24ba|fin24bb|fin24bc|fin24bd (shares 10.7, 28.7, 15.3, 31.7 %)',
   }),
-  GUM: listOecdWealthGapMedianPeers.of(3.395, 2023),
+  GUM: listOecdWealth.of(3.395, 2023),
   GUY: shared4,
-  HKG: listOecdWealthGapMedianPeers.of(3.395, 2023),
+  HKG: listOecdWealth.of(3.395, 2023),
   HND: listWbFindexSavingsMonthsFindex.of(1.45, 2024, {
     at: 'World Bank Global Findex, fin24ba|fin24bb|fin24bc|fin24bd (shares 16.2, 29.9, 14.2, 28.8 %)',
   }),
-  HRV: listOecdWealth.of(0.93, 2020, {
+  HRV: listOecdWealthSavingsMonthsOecd.of(0.93, 2020, {
     at: 'OECD Wealth Distribution Database, DF_WEALTH, MEASURE=SH_LFA_B, THRESHOLD=PL_25 (81.0%) and PL_50 (86.0%)',
   }),
   HTI: listWbFindex.of(1.49, 2024, {
     at: 'median of 4 countries with the same region and income level: BOL HND NIC VEN',
     note: 'No published figure for this country. Estimated from similar countries (Latin America & Caribbean, lower middle income).',
   }),
-  HUN: listOecdWealth.of(1.49, 2020, {
+  HUN: listOecdWealthSavingsMonthsOecd.of(1.49, 2020, {
     at: 'OECD Wealth Distribution Database, DF_WEALTH, MEASURE=SH_LFA_B, THRESHOLD=PL_25 (50.3%) and PL_50 (64.4%)',
   }),
   IDN: listWbFindexSavingsMonthsFindex.of(2.06, 2024, {
@@ -254,7 +251,7 @@ export const savingsLast = {
   IND: listWbFindexSavingsMonthsFindex.of(1.15, 2024, {
     at: 'World Bank Global Findex, fin24ba|fin24bb|fin24bc|fin24bd (shares 28.4, 32.3, 16.0, 22.0 %)',
   }),
-  IRL: listOecdWealth.of(1.82, 2020, {
+  IRL: listOecdWealthSavingsMonthsOecd.of(1.82, 2020, {
     at: 'OECD Wealth Distribution Database, DF_WEALTH, MEASURE=SH_LFA_B, THRESHOLD=PL_25 (47.0%) and PL_50 (61.2%)',
   }),
   IRN: listWbFindexSavingsMonthsFindex.of(2.3, 2024, {
@@ -265,14 +262,14 @@ export const savingsLast = {
   }),
   ISL: shared6,
   ISR: shared3,
-  ITA: listOecdWealth.of(3.27, 2020, {
+  ITA: listOecdWealthSavingsMonthsOecd.of(3.27, 2020, {
     at: 'OECD Wealth Distribution Database, DF_WEALTH, MEASURE=SH_LFA_B, THRESHOLD=PL_25 (32.5%) and PL_50 (45.1%)',
   }),
   JAM: shared7,
   JOR: listWbFindexSavingsMonthsFindex.of(1.28, 2024, {
     at: 'World Bank Global Findex, fin24ba|fin24bb|fin24bc|fin24bd (shares 27.1, 24.6, 12.1, 28.7 %)',
   }),
-  JPN: listOecdWealth.of(3.91, 2019, {
+  JPN: listOecdWealthSavingsMonthsOecd.of(3.91, 2019, {
     at: 'OECD Wealth Distribution Database, DF_WEALTH, MEASURE=SH_LFA_B, THRESHOLD=PL_25 (21.5%) and PL_50 (28.1%)',
   }),
   KAZ: listWbFindexSavingsMonthsFindex.of(1.35, 2024, {
@@ -287,7 +284,7 @@ export const savingsLast = {
   KHM: listWbFindexSavingsMonthsFindex.of(1.05, 2024, {
     at: 'World Bank Global Findex, fin24ba|fin24bb|fin24bc|fin24bd (shares 29.2, 34.2, 11.7, 20.8 %)',
   }),
-  KOR: listOecdWealth.of(3.94, 2023, {
+  KOR: listOecdWealthSavingsMonthsOecd.of(3.94, 2023, {
     at: 'OECD Wealth Distribution Database, DF_WEALTH, MEASURE=SH_LFA_B, THRESHOLD=PL_25 (17.0%) and PL_50 (27.3%)',
   }),
   KWT: shared3,
@@ -310,16 +307,16 @@ export const savingsLast = {
   LSO: listWbFindexSavingsMonthsFindex.of(2, 2024, {
     at: 'World Bank Global Findex, fin24ba|fin24bb|fin24bc|fin24bd (shares 12.9, 21.2, 15.7, 34.0 %)',
   }),
-  LTU: listOecdWealth.of(1.03, 2021, {
+  LTU: listOecdWealthSavingsMonthsOecd.of(1.03, 2021, {
     at: 'OECD Wealth Distribution Database, DF_WEALTH, MEASURE=SH_LFA_B, THRESHOLD=PL_25 (73.1%) and PL_50 (86.6%)',
   }),
-  LUX: listOecdWealth.of(3.37, 2021, {
+  LUX: listOecdWealthSavingsMonthsOecd.of(3.37, 2021, {
     at: 'OECD Wealth Distribution Database, DF_WEALTH, MEASURE=SH_LFA_B, THRESHOLD=PL_25 (34.0%) and PL_50 (42.9%)',
   }),
-  LVA: listOecdWealth.of(1.31, 2020, {
+  LVA: listOecdWealthSavingsMonthsOecd.of(1.31, 2020, {
     at: 'OECD Wealth Distribution Database, DF_WEALTH, MEASURE=SH_LFA_B, THRESHOLD=PL_25 (57.4%) and PL_50 (68.8%)',
   }),
-  MAC: listOecdWealthGapMedianPeers.of(3.395, 2023),
+  MAC: listOecdWealth.of(3.395, 2023),
   MAR: listWbFindexSavingsMonthsFindex.of(0.97, 2024, {
     at: 'World Bank Global Findex, fin24ba|fin24bb|fin24bc|fin24bd (shares 28.1, 23.2, 10.0, 16.8 %)',
   }),
@@ -366,7 +363,7 @@ export const savingsLast = {
   NAM: listWbFindexSavingsMonthsFindex.of(2.23, 2024, {
     at: 'World Bank Global Findex, fin24ba|fin24bb|fin24bc|fin24bd (shares 9.6, 22.2, 22.4, 42.0 %)',
   }),
-  NCL: listOecdWealthGapMedianPeers.of(3.395, 2023),
+  NCL: listOecdWealth.of(3.395, 2023),
   NER: listWbFindexSavingsMonthsFindex.of(1.47, 2024, {
     at: 'World Bank Global Findex, fin24ba|fin24bb|fin24bc|fin24bd (shares 27.2, 21.7, 18.9, 28.6 %)',
   }),
@@ -376,16 +373,16 @@ export const savingsLast = {
   NIC: listWbFindexSavingsMonthsFindex.of(1.28, 2024, {
     at: 'World Bank Global Findex, fin24ba|fin24bb|fin24bc|fin24bd (shares 18.5, 34.6, 18.2, 20.0 %)',
   }),
-  NLD: listOecdWealth.of(3.97, 2023, {
+  NLD: listOecdWealthSavingsMonthsOecd.of(3.97, 2023, {
     at: 'OECD Wealth Distribution Database, DF_WEALTH, MEASURE=SH_LFA_B, THRESHOLD=PL_25 (11.0%) and PL_50 (26.0%)',
   }),
-  NOR: listOecdWealth.of(3.71, 2022, {
+  NOR: listOecdWealthSavingsMonthsOecd.of(3.71, 2022, {
     at: 'OECD Wealth Distribution Database, DF_WEALTH, MEASURE=SH_LFA_B, THRESHOLD=PL_25 (23.1%) and PL_50 (34.5%)',
   }),
   NPL: listWbFindexSavingsMonthsFindex.of(1.41, 2024, {
     at: 'World Bank Global Findex, fin24ba|fin24bb|fin24bc|fin24bd (shares 15.2, 36.8, 21.2, 24.6 %)',
   }),
-  NZL: listOecdWealth.of(1.51, 2018, {
+  NZL: listOecdWealthSavingsMonthsOecd.of(1.51, 2018, {
     at: 'OECD Wealth Distribution Database, DF_WEALTH, MEASURE=SH_LFA_B, THRESHOLD=PL_25 (49.9%) and PL_50 (62.2%)',
   }),
   OMN: listWbFindexSavingsMonthsFindex.of(1.3, 2024, {
@@ -404,11 +401,11 @@ export const savingsLast = {
     at: 'World Bank Global Findex, fin24ba|fin24bb|fin24bc|fin24bd (shares 12.8, 24.6, 20.4, 38.2 %)',
   }),
   PNG: shared9,
-  POL: listOecdWealth.of(1.79, 2016, {
+  POL: listOecdWealthSavingsMonthsOecd.of(1.79, 2016, {
     at: 'OECD Wealth Distribution Database, DF_WEALTH, MEASURE=SH_LFA_B, THRESHOLD=PL_25 (47.8%) and PL_50 (59.2%)',
   }),
   PRI: shared4,
-  PRT: listOecdWealth.of(2.79, 2020, {
+  PRT: listOecdWealthSavingsMonthsOecd.of(2.79, 2020, {
     at: 'OECD Wealth Distribution Database, DF_WEALTH, MEASURE=SH_LFA_B, THRESHOLD=PL_25 (40.3%) and PL_50 (51.6%)',
   }),
   PRY: listWbFindexSavingsMonthsFindex.of(1.34, 2024, {
@@ -417,7 +414,7 @@ export const savingsLast = {
   PSE: listWbFindexSavingsMonthsFindex.of(1.2, 2024, {
     at: 'World Bank Global Findex, fin24ba|fin24bb|fin24bc|fin24bd (shares 26.4, 29.0, 13.3, 24.9 %)',
   }),
-  PYF: listOecdWealthGapMedianPeers.of(3.395, 2023),
+  PYF: listOecdWealth.of(3.395, 2023),
   QAT: shared3,
   ROU: listWbFindexSavingsMonthsFindex.of(1.49, 2024, {
     at: 'World Bank Global Findex, fin24ba|fin24bb|fin24bc|fin24bd (shares 16.8, 28.9, 15.9, 29.4 %)',
@@ -431,7 +428,7 @@ export const savingsLast = {
   SEN: listWbFindexSavingsMonthsFindex.of(0.98, 2024, {
     at: 'World Bank Global Findex, fin24ba|fin24bb|fin24bc|fin24bd (shares 33.9, 31.5, 17.1, 15.3 %)',
   }),
-  SGP: listOecdWealthGapMedianPeers.of(3.395, 2023),
+  SGP: listOecdWealth.of(3.395, 2023),
   SLB: shared9,
   SLE: listWbFindexSavingsMonthsFindex.of(2.03, 2024, {
     at: 'World Bank Global Findex, fin24ba|fin24bb|fin24bc|fin24bd (shares 16.8, 16.6, 20.3, 34.6 %)',
@@ -445,10 +442,10 @@ export const savingsLast = {
   }),
   STP: shared2,
   SUR: shared7,
-  SVK: listOecdWealth.of(1.98, 2021, {
+  SVK: listOecdWealthSavingsMonthsOecd.of(1.98, 2021, {
     at: 'OECD Wealth Distribution Database, DF_WEALTH, MEASURE=SH_LFA_B, THRESHOLD=PL_25 (45.2%) and PL_50 (60.2%)',
   }),
-  SVN: listOecdWealth.of(1.23, 2021, {
+  SVN: listOecdWealthSavingsMonthsOecd.of(1.23, 2021, {
     at: 'OECD Wealth Distribution Database, DF_WEALTH, MEASURE=SH_LFA_B, THRESHOLD=PL_25 (60.9%) and PL_50 (70.0%)',
   }),
   SWE: shared6,
@@ -496,6 +493,9 @@ export const savingsLast = {
     at: 'World Bank Global Findex, fin24ba|fin24bb|fin24bc|fin24bd (shares 16.2, 24.5, 17.0, 34.6 %)',
   }),
   URY: shared4,
+  USA: listOecdWealthSavingsMonthsOecd.of(2, 2022, {
+    at: 'OECD Wealth Distribution Database, DF_WEALTH, MEASURE=SH_LFA_B, THRESHOLD=PL_25 (46.3%) and PL_50 (57.3%)',
+  }),
   UZB: listWbFindexSavingsMonthsFindex.of(1.44, 2024, {
     at: 'World Bank Global Findex, fin24ba|fin24bb|fin24bc|fin24bd (shares 13.5, 31.1, 14.4, 26.6 %)',
   }),

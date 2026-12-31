@@ -19,7 +19,7 @@ export const ownersAskForRisk: readonly Check[] = [
     '2026-12-30',
     'Tried on 173 countries as if we did not know them: half are off by less than 1.8 points, nine in ten by less than 5.8',
   ).of({
-    'AFG BDI BTN COM DJI GUM LCA LSO MRT NCL PRI PSE PYF STP TCD TKM TLS TON VUT WSM WLD': 'whole',
+    'AFG BDI BTN COM DJI GUM LCA LSO MRT NCL PRI PSE PYF STP TCD TKM TLS TON VUT WLD WSM': 'whole',
   }),
   check(
     'second_source',

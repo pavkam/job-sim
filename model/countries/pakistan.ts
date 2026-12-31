@@ -36,7 +36,7 @@ export const pakistan = countryModel({
     deathsOfWorkingAge: estimatedBy(method.workingAgeDeathsFromAdultMortality),
     suicides: by.population.suicides.of(5.64, 2021),
     beliefs: by.population.beliefs.of(
-      { christian: 0.014, muslim: 0.964, hindu: 0.016, other: 0.005 },
+      { other: 0.005, christian: 0.014, hindu: 0.016, muslim: 0.964 },
       2020,
       {
         at: 'The World Factbook, edition of January 2026, south-asia/pk, People and Society: Religions',
@@ -102,7 +102,7 @@ export const pakistan = countryModel({
     ageWithoutCitizenship: estimatedBy(method.noncitizenAge),
     lowestPay: estimatedBy(method.minimumToMiddle),
     workplaces: by.work.workplaces.iloWorkplaceSize.of(
-      { small: 0.9464, middle: 0.04745, large: 0.006156 },
+      { large: 0.006156, middle: 0.04745, small: 0.9464 },
       2025,
       {
         at: 'EMP_TEMP_SEX_ECO_EST_NB, BA:538, making, building, mines and power, and market services, 2025',
@@ -118,7 +118,7 @@ export const pakistan = countryModel({
       by.jobs.workers.of({ doctors: 0.003335 }, 2021),
       estimatedBy(method.occupationSplitOwn, method.detailPublishedNurses, method.detailSplitUs),
     ),
-    pay: estimatedBy(method.healthPayRelation, method.payByOccupationUsSpread),
+    pay: estimatedBy(method.payByOccupationUsSpread, method.healthPayRelation),
     byIsco: by.jobs.byIsco.of(
       {
         '1': 1_917_953,
@@ -213,7 +213,7 @@ export const pakistan = countryModel({
       note: 'End of 2025. loans and deposits 0.2, bonds 0.0, shares 0.0 billion dollars. A fund that the country counts outside the state is not in it, nor are the reserves of the central bank.',
     }),
     stateOwesTo: by.state.stateOwesTo.imfMfs.of(
-      { abroad: 0.3342, central_bank: 0.05113, banks: 0.4938, funds: 0.03106, others: 0.08982 },
+      { abroad: 0.3342, banks: 0.4938, central_bank: 0.05113, funds: 0.03106, others: 0.08982 },
       2025,
       {
         at: 'IMF MFS_CBS, MFS_ODC, MFS_OFC, PAK, 2025, claims on central (S1311MIXED) and on state and local government (S13M1), over WEO GGXWDG_NGDP x NGDP. Abroad: public_debt_held_abroad 2023',
@@ -226,13 +226,13 @@ export const pakistan = countryModel({
     ),
     invests: by.state.invests.wbInvestmentByOwner.of(0.02663, 2025),
     stateOwesIn: by.state.stateOwesIn.wbPublicDebtCurrency.of(
-      { own: 0.66581, other: 0.33419 },
+      { other: 0.33419, own: 0.66581 },
       2023,
       {
         at: 'Quarterly Public Sector Debt, DP.DOD.DECN.CR.CG.CD and DP.DOD.DECF.CR.CG.CD, 2023Q2',
         note: words(
           '',
-          { own: 'Debt', other: 'All foreign money together: the source does not split it. Debt' },
+          { other: 'All foreign money together: the source does not split it. Debt', own: 'Debt' },
           ' of the central government only.',
         ),
       },
@@ -245,19 +245,19 @@ export const pakistan = countryModel({
   taxation: normalTaxation.adjusted({
     brings: by.taxation.brings.oecdTaxes.of(
       {
-        income: 0,
-        social: 0,
-        profit: 0,
-        consumption: 0.0513238,
-        property: 0.000531008,
-        trade: 0.00996475,
         other: 0.0916451,
+        consumption: 0.0513238,
+        income: 0,
+        profit: 0,
+        property: 0.000531008,
+        social: 0,
+        trade: 0.00996475,
       },
       2025,
       {
         at: words(
           'OECD Global Revenue Statistics (DF_RSGLOBAL), sector S13, 2024, 12.28% of GDP; this kind is ',
-          { consumption: '33.4%', property: '0.3%', trade: '6.5%', other: '59.7%', rest: '0.0%' },
+          { other: '59.7%', consumption: '33.4%', property: '0.3%', trade: '6.5%', rest: '0.0%' },
           ' of the taxes, applied to tax_revenue',
         ),
       },
@@ -333,62 +333,62 @@ export const pakistan = countryModel({
     travellersSpend: by.abroad.travellersSpend.of(0.00726821, 2025),
     sentHome: by.abroad.sentHome.of(0.0990581, 2025),
     sentAway: by.abroad.sentAway.of(0.000778212, 2025),
-    exportsBilledIn: by.abroad.exportsBilledIn.of({ USD: 0.894, EUR: 0.069, other: 0.037 }, 2003, {
+    exportsBilledIn: by.abroad.exportsBilledIn.of({ other: 0.037, EUR: 0.069, USD: 0.894 }, 2003, {
       note: 'Trade in goods. The newest figure there is, and old. The share of its own money is not reported and sits inside other.',
     }),
-    importsBilledIn: by.abroad.importsBilledIn.of({ USD: 0.828, EUR: 0.09, other: 0.082 }, 2003, {
+    importsBilledIn: by.abroad.importsBilledIn.of({ other: 0.082, EUR: 0.09, USD: 0.828 }, 2003, {
       note: 'Trade in goods. The newest figure there is, and old. The share of its own money is not reported and sits inside other.',
     }),
     soldAtWorldPrice: by.abroad.soldAtWorldPrice.of(
-      { fuel: 0.0122, metals: 0.0348, food: 0.1682 },
+      { food: 0.1682, fuel: 0.0122, metals: 0.0348 },
       2025,
     ),
     boughtAtWorldPrice: by.abroad.boughtAtWorldPrice.of(
-      { fuel: 0.2671, metals: 0.0351, food: 0.1303 },
+      { food: 0.1303, fuel: 0.2671, metals: 0.0351 },
       2025,
     ),
     countryOwnsAbroad: by.abroad.countryOwnsAbroad.imfIipKinds.of(
       {
         all: 0.09151,
-        direct: 0.00737,
-        shares: 0.0003814,
         bonds: 0.0006415,
+        derivatives: 0.00003836,
+        direct: 0.00737,
         loans: 0.01826,
         reserves: 0.06482,
-        derivatives: 0.00003836,
+        shares: 0.0003814,
       },
       2025,
     ),
     countryOwesAbroad: by.abroad.countryOwesAbroad.of(
       {
         all: 0.4237,
-        direct: 0.09368,
-        shares: 0.006629,
         bonds: 0.01765,
-        loans: 0.3057,
         derivatives: 0.00000456,
+        direct: 0.09368,
+        loans: 0.3057,
+        shares: 0.006629,
       },
       2025,
     ),
     earns: by.abroad.earns.of(
       {
         all: 0.001948,
-        direct: 0.0004998,
-        shares: 0.00000735,
         bonds: 0.0004851,
+        direct: 0.0004998,
         loans: 0.0002009,
         reserves: 0.0007546,
+        shares: 0.00000735,
       },
       2025,
     ),
     pays: by.abroad.pays.of(
-      { all: 0.02424, direct: 0.01185, shares: 0.0002965, bonds: 0.001321, loans: 0.01078 },
+      { all: 0.02424, bonds: 0.001321, direct: 0.01185, loans: 0.01078, shares: 0.0002965 },
       2025,
     ),
     rateOfOtherBanks: estimatedBy(method.policyRateAbroad),
     sellsMachines: estimatedBy(method.machineExportSplit),
     stateDebtAbroadIn: by.abroad.stateDebtAbroadIn.of(
-      { USD: 0.8392, EUR: 0.02592, other: 0.1349 },
+      { other: 0.1349, EUR: 0.02592, USD: 0.8392 },
       2025,
       {
         note: words(
@@ -454,15 +454,11 @@ export const pakistan = countryModel({
 
   links: {
     sellsTo: table.links.sellsTo.PAK,
-    holdsStateBondsOf: by.links.holdsStateBondsOf.imfHoldingsPairsFloor.of(
-      { other: 167_200_000 },
-      2025,
-      {
-        at: 'Sum of 4 smaller pairs of the same source',
-        note: 'All partners each below 0.1% of the GDP of PAK, 4 of them, added up.',
-      },
-    ),
-    holdsBondsOf: by.links.holdsBondsOf.imfHoldingsPairsFloor.of({ other: 262_000_000 }, 2025, {
+    holdsStateBondsOf: by.links.holdsStateBondsOf.imfHoldings.of({ other: 167_200_000 }, 2025, {
+      at: 'Sum of 4 smaller pairs of the same source',
+      note: 'All partners each below 0.1% of the GDP of PAK, 4 of them, added up.',
+    }),
+    holdsBondsOf: by.links.holdsBondsOf.imfHoldings.of({ other: 262_000_000 }, 2025, {
       at: 'Sum of 6 smaller pairs of the same source',
       note: 'All partners each below 0.1% of the GDP of PAK, 6 of them, added up.',
     }),
@@ -471,12 +467,12 @@ export const pakistan = countryModel({
       note: 'All partners each below 0.1% of the GDP of PAK, 9 of them, added up.',
     }),
     ownsCompaniesIn: joined(
-      by.links.ownsCompaniesIn.imfDip.of({ ARE: 701_300_000, JEY: 682_000_000 }, 2025, {
+      by.links.ownsCompaniesIn.imfDip.of({ other: 1_609_000_000 }, 2025, {
+        note: 'All pairs come to 3 billion dollars, and the total of direct investment abroad in the record by kind to 3 billion dollars (2025), a difference of -0 billion dollars. Two things make that total larger: it leaves in the loans that companies abroad gave to their owners here, which this table takes off, and some countries value companies there at market prices and here by the books, as the USA does.',
+      }),
+      by.links.ownsCompaniesIn.imfDipMeasured.of({ ARE: 701_300_000, JEY: 682_000_000 }, 2025, {
         at: 'IMF DIP, PAK, reported, OTWD_D_NETAL_FALL_ALL, counterpart {cell}, 2025',
         note: { ARE: '', JEY: 'Many companies there only pass the money on to other countries.' },
-      }),
-      by.links.ownsCompaniesIn.imfDipCompaniesOther.of({ other: 1_609_000_000 }, 2025, {
-        note: 'All pairs come to 3 billion dollars, and the total of direct investment abroad in the record by kind to 3 billion dollars (2025), a difference of -0 billion dollars. Two things make that total larger: it leaves in the loans that companies abroad gave to their owners here, which this table takes off, and some countries value companies there at market prices and here by the books, as the USA does.',
       }),
     ),
   },
@@ -599,7 +595,7 @@ export const pakistan = countryModel({
   farms: {
     capitalPerWorker: estimatedBy(method.farmCapital),
     workers: by.farms.workers.of(
-      { employees: 0.08703, employers: 0.0002518, alone: 0.4632, helping: 0.4495 },
+      { alone: 0.4632, employees: 0.08703, employers: 0.0002518, helping: 0.4495 },
       2021,
       {
         at: 'EMP_TEMP_SEX_STE_ECO_NB, BA:538, ECO_AGGREGATE_AGR, 2021',
@@ -707,8 +703,8 @@ export const pakistan = countryModel({
     livesAs: by.households.livesAs.of(
       {
         alone: 0.003922,
-        couple: 0.02899,
         couple_children: 0.53,
+        couple: 0.02899,
         parent_alone: 0.02265,
         wider: 0.4145,
       },
@@ -718,8 +714,8 @@ export const pakistan = countryModel({
           'GED_TWAP_HHT_NB, BA:538, ',
           {
             alone: 'HHT_AGGREGATE_O,',
-            couple: 'HHT_AGGREGATE_C,',
             couple_children: 'HHT_AGGREGATE_K,',
+            couple: 'HHT_AGGREGATE_C,',
             parent_alone: 'HHT_AGGREGATE_L,',
             wider: 'HHT_AGGREGATE_E,',
           },
@@ -729,19 +725,19 @@ export const pakistan = countryModel({
     ),
     atWorkByHousehold: by.households.atWorkByHousehold.of(
       {
-        women: {
-          alone: 0.3991,
-          couple: 0.2487,
-          couple_children: 0.2665,
-          parent_alone: 0.3391,
-          wider: 0.2603,
-        },
         men: {
           alone: 0.7908,
-          couple: 0.9394,
           couple_children: 0.9572,
+          couple: 0.9394,
           parent_alone: 0.905,
           wider: 0.9206,
+        },
+        women: {
+          alone: 0.3991,
+          couple_children: 0.2665,
+          couple: 0.2487,
+          parent_alone: 0.3391,
+          wider: 0.2603,
         },
       },
       2021,
@@ -749,16 +745,16 @@ export const pakistan = countryModel({
         at: words(
           'GED_PEPR_SEX_HHT_CHL_RT, BA:538, ',
           {
-            'women.alone': 'SEX_F, HHT_AGGREGATE_O,',
             'men.alone': 'SEX_M, HHT_AGGREGATE_O,',
-            'women.couple': 'SEX_F, HHT_AGGREGATE_C,',
-            'men.couple': 'SEX_M, HHT_AGGREGATE_C,',
-            'women.couple_children': 'SEX_F, HHT_AGGREGATE_K,',
             'men.couple_children': 'SEX_M, HHT_AGGREGATE_K,',
-            'women.parent_alone': 'SEX_F, HHT_AGGREGATE_L,',
+            'men.couple': 'SEX_M, HHT_AGGREGATE_C,',
             'men.parent_alone': 'SEX_M, HHT_AGGREGATE_L,',
-            'women.wider': 'SEX_F, HHT_AGGREGATE_E,',
             'men.wider': 'SEX_M, HHT_AGGREGATE_E,',
+            'women.alone': 'SEX_F, HHT_AGGREGATE_O,',
+            'women.couple_children': 'SEX_F, HHT_AGGREGATE_K,',
+            'women.couple': 'SEX_F, HHT_AGGREGATE_C,',
+            'women.parent_alone': 'SEX_F, HHT_AGGREGATE_L,',
+            'women.wider': 'SEX_F, HHT_AGGREGATE_E,',
           },
           ' 2021',
         ),

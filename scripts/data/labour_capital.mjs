@@ -7,8 +7,9 @@
  * Writes data/{facts,checks,sources,methods}/labour_capital.csv.
  * Run: node scripts/data/labour_capital.mjs  (RESUME=1 reuses data/raw/capital/)
  */
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { mkdirSync } from 'node:fs';
 import { curl } from './lib/download.mjs';
+import { existsSync, readFileSync, save, writeFileSync } from './lib/tables.mjs';
 
 const RAW = 'data/raw/capital';
 const UA = 'Mozilla/5.0 (compatible; open-data-research/1.0)';
@@ -372,3 +373,4 @@ for (const id of sectorIds) {
 for (const c of ['DEU', 'POL', 'ROU', 'USA', 'IND', 'BRA']) {
   console.log(c, facts.filter((f) => f.startsWith(c + ',')).map((f) => f.split(',').slice(1, 4).join(' ')).filter((s) => /business|mfg_metal|retail|real_estate|info/.test(s)).join(' | '));
 }
+await save();

@@ -5,10 +5,11 @@
 // Pairs below 0.1% of the owner's GDP, and what the owner keeps confidential, are in one row 'other', so that an owner's
 // pairs add up to its total. The kind direct of foreign_assets_share_gdp is the frame, and the note on 'other' says how far
 // the pairs are from it. RESUME=1 uses the saved downloads. Downloads are parsed, never executed.
-import { createReadStream, existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { createReadStream, mkdirSync } from 'node:fs';
 import { createInterface } from 'node:readline';
-import { readTable, toCsv } from './lib/csv.mjs';
+import { toCsv } from './lib/csv.mjs';
 import { curl } from './lib/download.mjs';
+import { existsSync, readFileSync, readTable, save, writeFileSync } from './lib/tables.mjs';
 
 const RAW = 'data/raw/positions';
 const READ = '2026-12-30';
@@ -118,3 +119,4 @@ out('methods', ['method_id', 'title', 'explanation', 'formula', 'inputs'], [
 console.log(facts.length, 'facts', JSON.stringify(tally));
 console.log(report.sort((a, b) => b.total - a.total).slice(0, 45).map((r) => r.iso3 + (r.own ? ' ' + r.own : ' partners') + ' ' + r.n + ' ' + (r.total / 1e9).toFixed(0) + (r.all ? ' of ' + (r.all / 1e9).toFixed(0) : '')).join(' | '));
 console.log('nothing', nothing.join(' '));
+await save();

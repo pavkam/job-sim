@@ -32,7 +32,7 @@ export const suriname = countryModel({
     deathsOfWorkingAge: estimatedBy(method.workingAgeDeathsFromAdultMortality),
     suicides: by.population.suicides.of(22.26, 2021),
     beliefs: by.population.beliefs.of(
-      { christian: 0.496, muslim: 0.138, unaffiliated: 0.075, hindu: 0.223, other: 0.067 },
+      { other: 0.067, christian: 0.496, hindu: 0.223, muslim: 0.138, unaffiliated: 0.075 },
       2012,
       {
         at: 'The World Factbook, edition of January 2026, south-america/ns, People and Society: Religions',
@@ -40,7 +40,7 @@ export const suriname = countryModel({
       },
     ),
     cameFrom: by.population.cameFrom.of(
-      { GUY: 0.2836, BRA: 0.1165, CHN: 0.1139, NLD: 0.0727 },
+      { BRA: 0.1165, CHN: 0.1139, GUY: 0.2836, NLD: 0.0727 },
       2024,
     ),
     netMigration: by.population.netMigration.of(-0.00121, 2024),
@@ -141,7 +141,7 @@ export const suriname = countryModel({
       ),
       estimatedBy(method.occupationSplitOwn, method.detailPublishedNurses, method.detailSplitUs),
     ),
-    pay: estimatedBy(method.healthPayRelation, method.payByOccupationUsSpread),
+    pay: estimatedBy(method.payByOccupationUsSpread, method.healthPayRelation),
     byIsco: by.jobs.byIsco.of(
       {
         '1': 8597,
@@ -238,13 +238,13 @@ export const suriname = countryModel({
     stateOwesTo: estimatedBy(method.debtHoldersFill),
     invests: estimatedBy(method.fillMedian),
     stateOwesIn: by.state.stateOwesIn.wbPublicDebtCurrency.of(
-      { own: 0.13581, other: 0.86419 },
+      { other: 0.86419, own: 0.13581 },
       2026,
       {
         at: 'Quarterly Public Sector Debt, DP.DOD.DECN.CR.CG.CD and DP.DOD.DECF.CR.CG.CD, 2026Q2',
         note: words(
           '',
-          { own: 'Debt', other: 'All foreign money together: the source does not split it. Debt' },
+          { other: 'All foreign money together: the source does not split it. Debt', own: 'Debt' },
           ' of the central government only.',
         ),
       },
@@ -254,24 +254,24 @@ export const suriname = countryModel({
   taxation: normalTaxation.adjusted({
     brings: by.taxation.brings.oecdTaxes.of(
       {
-        income: 0.0355675,
-        social: 0,
-        profit: 0.0576237,
-        consumption: 0.0686383,
-        property: 0.000101064,
-        trade: 0.0403315,
         other: 0.00817168,
+        consumption: 0.0686383,
+        income: 0.0355675,
+        profit: 0.0576237,
+        property: 0.000101064,
+        social: 0,
+        trade: 0.0403315,
       },
       2025,
       {
         at: words(
           'OECD Global Revenue Statistics (DF_RSGLOBAL), sector S1311, 2024, 19.16% of GDP; this kind is ',
           {
+            other: '3.9%',
+            consumption: '32.6%',
             income: '16.9%',
             profit: '27.4%',
-            consumption: '32.6%',
             trade: '19.2%',
-            other: '3.9%',
             rest: '0.0%',
           },
           ' of the taxes, applied to tax_revenue',
@@ -339,36 +339,36 @@ export const suriname = countryModel({
     sentHome: by.abroad.sentHome.of(0.0371171, 2025),
     sentAway: by.abroad.sentAway.of(0.0224211, 2025),
     exportsBilledIn: by.abroad.exportsBilledIn.of(
-      { USD: 0.9928, EUR: 0.006969, own: 0.0001028, other: 0.0001016 },
+      { other: 0.0001016, EUR: 0.006969, own: 0.0001028, USD: 0.9928 },
       2023,
     ),
     importsBilledIn: by.abroad.importsBilledIn.of(
-      { USD: 0.8537, EUR: 0.138, own: 0, other: 0.008289 },
+      { other: 0.008289, EUR: 0.138, own: 0, USD: 0.8537 },
       2023,
     ),
     soldAtWorldPrice: by.abroad.soldAtWorldPrice.of(
-      { fuel: 0.042, metals: 0.0134, food: 0.0351 },
+      { food: 0.0351, fuel: 0.042, metals: 0.0134 },
       2024,
       {
         at: words(
           'World Bank ',
-          { fuel: 'TX.VAL.FUEL.ZS.UN', metals: 'TX.VAL.MMTL.ZS.UN', food: 'TX.VAL.FOOD.ZS.UN' },
+          { food: 'TX.VAL.FOOD.ZS.UN', fuel: 'TX.VAL.FUEL.ZS.UN', metals: 'TX.VAL.MMTL.ZS.UN' },
           ' x TX.VAL.MRCH.CD.WT / BX.GSR.GNFS.CD, mean of 2021, 2022, 2024',
         ),
       },
     ),
     boughtAtWorldPrice: by.abroad.boughtAtWorldPrice.of(
-      { fuel: 0.063, metals: 0.0036, food: 0.0796 },
+      { food: 0.0796, fuel: 0.063, metals: 0.0036 },
       2025,
     ),
     countryOwnsAbroad: by.abroad.countryOwnsAbroad.imfIipKinds.of(
       {
         all: 1.063,
-        direct: 0.04286,
-        shares: 0.001616,
         bonds: 0.1132,
+        direct: 0.04286,
         loans: 0.5645,
         reserves: 0.341,
+        shares: 0.001616,
       },
       2025,
       {
@@ -376,44 +376,44 @@ export const suriname = countryModel({
           'IMF IIP, SUR, A_P, ',
           {
             all: 'IIP,',
-            direct: 'D,',
-            shares: 'P_F5_MV,',
             bonds: 'P_F3_MV,',
+            direct: 'D,',
             loans: 'O,',
             reserves: 'R,',
+            shares: 'P_F5_MV,',
           },
           ' US dollars, 2025',
         ),
       },
     ),
     countryOwesAbroad: by.abroad.countryOwesAbroad.of(
-      { all: 2.463, direct: 1.375, bonds: 0.4134, loans: 0.6752 },
+      { all: 2.463, bonds: 0.4134, direct: 1.375, loans: 0.6752 },
       2025,
       {
         at: words(
           'IMF IIP, SUR, L_P, ',
-          { all: 'IIP,', direct: 'D,', bonds: 'P_F3_MV,', loans: 'O,' },
+          { all: 'IIP,', bonds: 'P_F3_MV,', direct: 'D,', loans: 'O,' },
           ' US dollars, 2025',
         ),
       },
     ),
     earns: by.abroad.earns.of(
-      { all: 0.01302, direct: 0, shares: 0, bonds: 0.001021, loans: 0.01199, reserves: 0 },
+      { all: 0.01302, bonds: 0.001021, direct: 0, loans: 0.01199, reserves: 0, shares: 0 },
       2025,
     ),
     pays: by.abroad.pays.of(
-      { all: 0.07689, direct: 0.03858, shares: 0, bonds: 0.01959, loans: 0.01871 },
+      { all: 0.07689, bonds: 0.01959, direct: 0.03858, loans: 0.01871, shares: 0 },
       2025,
     ),
     rateOfOtherBanks: estimatedBy(method.policyRateAbroad),
     stateDebtAbroadIn: by.abroad.stateDebtAbroadIn.of(
-      { USD: 0.8957, EUR: 0.0242, other: 0.08009 },
+      { other: 0.08009, EUR: 0.0242, USD: 0.8957 },
       2025,
     ),
     countryOwnsAbroadIn: estimatedBy(method.currencySharesFilled),
     countryOwesAbroadIn: estimatedBy(method.currencySharesFilled),
     agreements: by.abroad.agreements.wtoRta.of(
-      { rta_1097: 2021, rta_141: 1995, rta_605: 2008 },
+      { rta_141: 1995, rta_605: 2008, rta_1097: 2021 },
       2026,
     ),
   },
@@ -421,15 +421,15 @@ export const suriname = countryModel({
   links: {
     sellsTo: table.links.sellsTo.SUR,
     ownsCompaniesIn: joined(
-      by.links.ownsCompaniesIn.imfDip.of({ MEX: 24_030_000, NLD: 525_200_000 }, 2025, {
+      by.links.ownsCompaniesIn.imfDip.of({ other: 9_997_000 }, 2025, {
+        at: 'IMF DIP, reported by partners, INWD_D_NETLA_FALL_ALL, counterpart SUR, sum of 64 small pairs',
+        note: 'All pairs come to 0.6 billion dollars, and the total of direct investment abroad in the record by kind to 0.2 billion dollars (2025), a difference of 0.4 billion dollars. Two things make that total larger: it leaves in the loans that companies abroad gave to their owners here, which this table takes off, and some countries value companies there at market prices and here by the books, as the USA does.',
+      }),
+      by.links.ownsCompaniesIn.imfDipMeasured.of({ MEX: 24_030_000, NLD: 525_200_000 }, 2025, {
         note: words('SUR does not report, so this is what ', {
           MEX: 'MEX reports.',
           NLD: 'NLD reports. Many companies there only pass the money on to other countries.',
         }),
-      }),
-      by.links.ownsCompaniesIn.imfDipCompaniesOther.of({ other: 9_997_000 }, 2025, {
-        at: 'IMF DIP, reported by partners, INWD_D_NETLA_FALL_ALL, counterpart SUR, sum of 64 small pairs',
-        note: 'All pairs come to 0.6 billion dollars, and the total of direct investment abroad in the record by kind to 0.2 billion dollars (2025), a difference of 0.4 billion dollars. Two things make that total larger: it leaves in the loans that companies abroad gave to their owners here, which this table takes off, and some countries value companies there at market prices and here by the books, as the USA does.',
       }),
     ),
   },
@@ -517,7 +517,7 @@ export const suriname = countryModel({
     ),
     workers: estimatedBy(method.sectorSplitOwn),
     soldToHouseholds: estimatedBy(method.fillMedian),
-    soldAbroad: estimatedBy(method.miningExportShare, method.fillMedian),
+    soldAbroad: estimatedBy(method.fillMedian, method.miningExportShare),
     groups: estimatedBy(method.groupBySectorCluster),
     buildsFor: estimatedBy(method.constructionShareFill),
     capital: estimatedBy(method.capitalFill),
@@ -550,7 +550,7 @@ export const suriname = countryModel({
   farms: {
     capitalPerWorker: estimatedBy(method.farmCapital),
     workers: by.farms.workers.of(
-      { employees: 0.5195, employers: 0.04793, alone: 0.2573, helping: 0.1753 },
+      { alone: 0.2573, employees: 0.5195, employers: 0.04793, helping: 0.1753 },
       2022,
       {
         at: 'EMP_TEMP_SEX_STE_ECO_NB, BB:15691, ECO_AGGREGATE_AGR, 2022',
@@ -657,8 +657,8 @@ export const suriname = countryModel({
     livesAs: by.households.livesAs.of(
       {
         alone: 0.06029,
-        couple: 0.09139,
         couple_children: 0.4069,
+        couple: 0.09139,
         parent_alone: 0.04926,
         wider: 0.3922,
       },
@@ -668,8 +668,8 @@ export const suriname = countryModel({
           'GED_TWAP_HHT_NB, BB:15691, ',
           {
             alone: 'HHT_AGGREGATE_O,',
-            couple: 'HHT_AGGREGATE_C,',
             couple_children: 'HHT_AGGREGATE_K,',
+            couple: 'HHT_AGGREGATE_C,',
             parent_alone: 'HHT_AGGREGATE_L,',
             wider: 'HHT_AGGREGATE_E,',
           },
@@ -679,19 +679,19 @@ export const suriname = countryModel({
     ),
     atWorkByHousehold: by.households.atWorkByHousehold.of(
       {
-        women: {
-          alone: 0.6177,
-          couple: 0.5021,
-          couple_children: 0.5781,
-          parent_alone: 0.7055,
-          wider: 0.5804,
-        },
         men: {
           alone: 0.7722,
-          couple: 0.8632,
           couple_children: 0.9054,
+          couple: 0.8632,
           parent_alone: 0.9126,
           wider: 0.7817,
+        },
+        women: {
+          alone: 0.6177,
+          couple_children: 0.5781,
+          couple: 0.5021,
+          parent_alone: 0.7055,
+          wider: 0.5804,
         },
       },
       2016,
@@ -699,16 +699,16 @@ export const suriname = countryModel({
         at: words(
           'GED_PEPR_SEX_HHT_CHL_RT, BB:15691, ',
           {
-            'women.alone': 'SEX_F, HHT_AGGREGATE_O,',
             'men.alone': 'SEX_M, HHT_AGGREGATE_O,',
-            'women.couple': 'SEX_F, HHT_AGGREGATE_C,',
-            'men.couple': 'SEX_M, HHT_AGGREGATE_C,',
-            'women.couple_children': 'SEX_F, HHT_AGGREGATE_K,',
             'men.couple_children': 'SEX_M, HHT_AGGREGATE_K,',
-            'women.parent_alone': 'SEX_F, HHT_AGGREGATE_L,',
+            'men.couple': 'SEX_M, HHT_AGGREGATE_C,',
             'men.parent_alone': 'SEX_M, HHT_AGGREGATE_L,',
-            'women.wider': 'SEX_F, HHT_AGGREGATE_E,',
             'men.wider': 'SEX_M, HHT_AGGREGATE_E,',
+            'women.alone': 'SEX_F, HHT_AGGREGATE_O,',
+            'women.couple_children': 'SEX_F, HHT_AGGREGATE_K,',
+            'women.couple': 'SEX_F, HHT_AGGREGATE_C,',
+            'women.parent_alone': 'SEX_F, HHT_AGGREGATE_L,',
+            'women.wider': 'SEX_F, HHT_AGGREGATE_E,',
           },
           ' 2016',
         ),

@@ -11,12 +11,12 @@
 // (3) Mining is told from electricity and water by what the ground earns there: the World Bank's rents of oil, gas, coal and ores.
 // Run: node scripts/data/economy_sectors_un.mjs, after economy_sectors.mjs and economy_sectors_tiva.mjs, which go first
 // where they have figures of the country. RESUME=1 uses the saved downloads. Downloads are parsed, never executed.
-import { readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { readAma } from './lib/ama.mjs';
-import { readTable, toCsv } from './lib/csv.mjs';
+import { toCsv } from './lib/csv.mjs';
 import { median } from './lib/fill.mjs';
 import { readRents, wdi } from './lib/rents.mjs';
 import { readAccounts } from './lib/undata.mjs';
+import { readFileSync, readTable, readdirSync, save, writeFileSync } from './lib/tables.mjs';
 
 const READ = '2026-12-30';
 const CHK = { checked_by: 'researcher-3', checked_on: READ };
@@ -412,3 +412,4 @@ console.log('accounts against UN, year at most 2 apart, over 4%: ' + far.filter(
 console.log('OECD against UN, same year: ' + apart.join(', '));
 console.log('second choice tried on ' + tried.length + ': mining ' + middle('mining') + ', banks ' + middle('banks') + ', homes ' + middle('homes') + ' points off');
 console.log('open: ' + checks.filter((c) => c.result === 'differs_open').map((c) => c.iso3 + ' ' + (c.category || 'total') + ' ' + c.compared_value + '/' + c.second_value).join(', '));
+await save();

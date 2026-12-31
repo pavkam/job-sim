@@ -1,10 +1,11 @@
 // What unemployment insurance pays and for how long, read in the laws of countries that the OECD's table doesn't have, and its steps by month.
 // Run: node scripts/data/benefit_laws.mjs (RESUME=1 reuses the downloads in data/raw/benefit_laws). Then node scripts/data/economy_fill.mjs.
 import { execFileSync } from 'node:child_process';
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
-import { quote, readTable, streamTable } from './lib/csv.mjs';
+import { mkdirSync } from 'node:fs';
+import { quote, streamTable } from './lib/csv.mjs';
 import { pdfText, quoteFrom } from './lib/pdf.mjs';
 import { curl } from './lib/download.mjs';
+import { existsSync, readFileSync, readTable, save, writeFileSync } from './lib/tables.mjs';
 
 const READ = '2026-12-30';
 const WHO = 'researcher-2';
@@ -346,3 +347,4 @@ for (const [iso, law] of Object.entries(LAWS)) {
   console.log(iso, note4(rate), months, law.steps.map(([m, v]) => m + ':' + note4(v)).join(' '));
 }
 console.log(facts.length, 'records.', table.size, 'countries of the OECD,', same, 'with the same rate in month 2 as with social assistance');
+await save();
