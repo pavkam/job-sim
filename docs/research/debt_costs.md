@@ -19,3 +19,15 @@ Without a currency of one's own (euro members, pegs, debt in dollars) no study w
 IMF Fiscal Monitor, April 2026, Tables A23 and A24: the average term to maturity of government securities in 2026, weighted by amount, for 73 countries (36 advanced, 37 emerging and middle-income). Examples: US 5.8 years, Germany 7.1, Japan 8.6, UK 13.3, Brazil 5.4, India 12.3. Re-read against the October 2025 edition: 68 within 15%, 5 further apart, from debt issued or repaid in between. That is not an independent source. The OECD and the national debt offices refused our downloads. The world, 7.1 years, is the GDP-weighted mean of the 73, covering 95% of world GDP. Other countries get the median of the same region and income level, marked estimated.
 
 What it can't say: only securities are counted, not loans. Low-income countries are not in the IMF tables. Their debt is mostly long concessional loans, so the median of richer neighbours probably makes it fall due too soon there. One year's average also hides how much falls due in each year.
+
+## How much of the debt pays the rate of the day (`state_debt_floating`)
+Made by `scripts/data/state_floating.mjs`. Four countries, each from its own debt office or central bank, 2026:
+
+| | Share | What is counted as debt |
+| --- | --- | --- |
+| United States | 2.1% | all that the public holds. Bills aren't in it, they fall due within a year |
+| Poland | 23.6% | the State Treasury, without 3.6 points of bonds tied to prices |
+| Turkey | 29.3% | central government. Half of it is in foreign money or gold |
+| Brazil | 58.5% | all parts of the state. Ours, worked out from the central bank's "one point for a year moves the debt by 0.49% of GDP" |
+
+All others are empty, and that doesn't mean zero. The ECB has a table for the whole European Union, but it can't be compared: Italy reports 16.5% and seems to count bonds tied to prices, France reports 0.2% and has about 11% in such bonds. The debt offices of Italy, Cyprus and Mexico and the Treasury of Brazil don't let programs read their pages. A person could add them.

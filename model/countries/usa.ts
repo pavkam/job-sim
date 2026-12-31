@@ -310,6 +310,15 @@ export const usa = countryModel({
       at: 'IMF Fiscal Monitor April 2026, Methodological and Statistical Appendix, Table A23, Average Term to Maturity, 2026 (years), United States',
       note: note.debtMaturity,
     }),
+    owesAtRateOfTheDay: measured(
+      share(0.021),
+      from.usTreasuryMspd.at(
+        'Summary of Treasury Securities Outstanding, 30 November 2026, held by the public: Floating Rate Notes against Total Public Debt Outstanding',
+        2026,
+        'Without bills. They are due within a year and are sold anew at the new rate, which the years until debt falls due already hold',
+      ),
+      method.stateDebtFloating,
+    ),
     rateOnNewDebt: by.state.rateOnNewDebt.of(0.0429167, 2025),
     trusted: estimatedBy(method.gapMedianPeers),
     fund: measured(

@@ -37,9 +37,9 @@ export const costInterest = {
   USA: measured(
     share(
       row(columns)([
-        0.0196, 0.0185, 0.0287, 0.0219, 0.0284, 0.0185, 0.0517, 0.0551, 0.00546, 0.00748, 0.00707,
+        0.0196, 0.0185, 0.0287, 0.0219, 0.0284, 0.0185, 0.0517, 0.0551, 0.00546, 0.00748, 0.00711,
         0.0192, 0.0115, 0.0547, 0.0124, 0.0359, 0.0162, 0.19, 0.00817, 0.0157, 0.0198, 0.0116,
-        0.00763, 0.0165, 0.0119,
+        0.00763, 0.0165, 0.0137,
       ]),
     ),
     from.irsCorporations.at(
@@ -55,7 +55,7 @@ export const costInterest = {
         utilities: 'Utilities, total; Waste management',
         construction: 'Construction, total',
         wholesale: 'Wholesale, total',
-        retail: 'Retail, total',
+        retail: 'Retail, total; Automotive repair',
         transport: 'Air transportation to Pipeline transportation',
         logistics: 'Other transportation and support to Warehousing',
         hotels: 'Accommodation',
@@ -71,7 +71,7 @@ export const costInterest = {
         education: 'Educational, total',
         health: 'Offices of physicians to Outpatient care',
         arts_sport: 'Arts, total',
-        personal_household: 'Other services, total',
+        personal_household: 'Other repair to Religious',
       }),
       2023,
     ),

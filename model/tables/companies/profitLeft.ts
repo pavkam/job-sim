@@ -37,9 +37,9 @@ export const profitLeft = {
   USA: measured(
     share(
       row(columns)([
-        0.0424, 0.127, 0.0704, 0.0681, 0.1, 0.099, 0.111, 0.0498, 0.0648, 0.0477, 0.0457, 0.0379,
+        0.0424, 0.127, 0.0704, 0.0681, 0.1, 0.099, 0.111, 0.0498, 0.0648, 0.0477, 0.0458, 0.0379,
         0.0519, 0.0963, 0.0646, 0.194, 0.0592, 0.293, 0.152, 0.0588, 0.0658, 0.0779, 0.0597, 0.0819,
-        0.0696,
+        0.0808,
       ]),
     ),
     from.irsCorporations.at(
@@ -57,7 +57,7 @@ export const profitLeft = {
           utilities: 'Utilities, total; Waste management',
           construction: 'Construction, total',
           wholesale: 'Wholesale, total',
-          retail: 'Retail, total',
+          retail: 'Retail, total; Automotive repair',
           transport: 'Air transportation to Pipeline transportation',
           logistics: 'Other transportation and support to Warehousing',
           hotels: 'Accommodation',
@@ -73,7 +73,7 @@ export const profitLeft = {
           education: 'Educational, total',
           health: 'Offices of physicians to Outpatient care',
           arts_sport: 'Arts, total',
-          personal_household: 'Other services, total',
+          personal_household: 'Other repair to Religious',
         },
       ),
       2023,
@@ -96,6 +96,8 @@ export const profitLeft = {
           'The middle. Small lines are kept back in some branches, so it lies between 0.0657 and 0.0659',
         education:
           'The middle. Small lines are kept back in some branches, so it lies between 0.0776 and 0.0781',
+        personal_household:
+          'The middle. Small lines are kept back in some branches, so it lies between 0.0807 and 0.0809',
         rest: '',
       },
     ),

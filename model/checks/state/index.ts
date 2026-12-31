@@ -23,6 +23,7 @@ export { onPolice } from './onPolice';
 export { onPrisons } from './onPrisons';
 export { onUnemployment } from './onUnemployment';
 export { onWelfare } from './onWelfare';
+export { owesAtRateOfTheDay } from './owesAtRateOfTheDay';
 export { rateOnNewDebt } from './rateOnNewDebt';
 export { ruleLimits } from './ruleLimits';
 export { ruleYears } from './ruleYears';

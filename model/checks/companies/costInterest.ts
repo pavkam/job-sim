@@ -22,7 +22,7 @@ export const costInterest: readonly Check[] = [
         utilities: [0.0404, 36.5, 2022],
         construction: [0.00427, 28, 2022],
         wholesale: [0.00601, 24.5, 2022],
-        retail: [0.00502, 40.8, 2022],
+        retail: [0.00507, 40.2, 2022],
         transport: [0.0134, 43.4, 2022],
         logistics: [0.00932, 22.8, 2022],
         hotels: [0.0437, 25.2, 2022],
@@ -34,7 +34,7 @@ export const costInterest: readonly Check[] = [
         admin_support: [0.0161, 23.1, 2022],
         health: [0.00634, 20.3, 2022],
         arts_sport: [0.013, 27, 2022],
-        personal_household: [0.00956, 24, 2022],
+        personal_household: [0.0109, 26.1, 2022],
       },
     }),
   check(

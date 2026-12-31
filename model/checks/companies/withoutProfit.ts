@@ -19,7 +19,7 @@ export const withoutProfit: readonly Check[] = [
         mfg_process: [0.362, 1.18, 2022],
         construction: [0.311, -2.12, 2022],
         wholesale: [0.387, -3.96, 2022],
-        retail: [0.376, 3.66, 2022],
+        retail: [0.364, 3.72, 2022],
         logistics: [0.401, 9.81, 2022],
         hotels: [0.455, 5.38, 2022],
         food_service: [0.423, -9.47, 2022],
@@ -33,7 +33,7 @@ export const withoutProfit: readonly Check[] = [
         education: [0.394, -5.18, 2022],
         health: [0.291, -5.99, 2022],
         arts_sport: [0.361, 11.2, 2022],
-        personal_household: [0.345, 1.03, 2022],
+        personal_household: [0.356, 0.0799, 2022],
       },
     }),
   check(

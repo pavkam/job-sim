@@ -341,6 +341,8 @@ export interface State {
   readonly interestPaid: Known<'share'>;
   /** Average time until the state's debt falls due, in years: government securities, weighted by amount. */
   readonly yearsUntilRepaid: Known<'years'>;
+  /** Share of its debt whose interest follows the rate of the day, without debt tied to prices. No number means that none was found. */
+  readonly owesAtRateOfTheDay?: Known<'share'>;
   /** Yearly interest the market asks on the state's 10-year bonds: what new long-term debt costs. */
   readonly rateOnNewDebt?: Known<'share'>;
   /** Share who trust their government. */

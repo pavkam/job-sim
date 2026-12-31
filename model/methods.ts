@@ -5736,7 +5736,7 @@ export const companyCosts: Method = {
   id: 'm_company_costs',
   title: 'What companies pay for goods, people, rooms, loans and wear',
   explanation:
-    'Each cost is divided by the sales of all companies of a kind, from their tax returns. Large companies weigh more than small ones.\n\nThe cost of goods holds what a shop buys to sell again. In a factory or a building company it also holds a part of the pay, so pay alone looks too small there. Who owns the building pays no rent. What is missing to the whole are other costs, such as insurance, taxes and services.\n\nWhat is left also holds income beside the sales, such as interest or the gain from a building sold. So all parts together can be more than the sales. Banks are left out, since they live from interest and not from sales.',
+    'Each cost is divided by the sales of all companies of a kind, from their tax returns. Large companies weigh more than small ones.\n\nThe cost of goods holds what a shop buys to sell again. In a factory or a building company it also holds a part of the pay, so pay alone looks too small there. Rent is what is paid for rooms, land and vehicles. Who owns the building pays none. What is missing to the whole are other costs, such as insurance, taxes and services.\n\nWhat is left also holds income beside the sales, such as interest or the gain from a building sold. So all parts together can be more than the sales. Banks are left out, since they live from interest and not from sales.',
   formula: 'cost / sales of the companies',
   inputs: [],
   maths: {
@@ -5792,6 +5792,39 @@ export const householdWealth: Method = {
       'w: what households own, in years of GDP [household_wealth]',
       'A_k: what they own of one kind, before debts',
       'Y: GDP of the same year',
+    ],
+  },
+};
+export const stateDebtFloating: Method = {
+  id: 'm_state_debt_floating',
+  title: 'How much of what the state owes pays the rate of the day',
+  explanation:
+    "Most states borrow at a rate that stays the same until the loan falls due. Some of the debt pays a rate that is set anew every few months or even every day. When the central bank moves its rate, that part costs more or less almost at once.\n\nWe take the figure of the debt office itself and leave out bonds whose interest follows prices, since that is another matter. Countries count different things as debt of the state, so the note at each number says what is in it.\n\nMost countries have no number here. That doesn't mean zero: we found no figure that says the same thing.",
+  formula: 'share = debt with a rate that is set anew, without what follows prices / all debt',
+  inputs: [],
+  maths: {
+    tex: String.raw`f = \dfrac{V - P}{D}`,
+    where: [
+      'f: part that pays the rate of the day [state_debt_floating]',
+      'V: debt whose rate is set anew',
+      'P: of that, what follows prices',
+      'D: all debt counted',
+    ],
+  },
+};
+export const stateDebtFloatingBrazil: Method = {
+  id: 'm_state_debt_floating_brazil',
+  title: 'How much of the debt of Brazil pays the rate of the day',
+  explanation:
+    'The central bank of Brazil says what one point less on its rate, held for twelve months, takes off the debt of the state: 0.49% of GDP. If all debt paid the rate of the day it would be a hundredth of the debt, 0.84% of GDP. So 58.5% of it does.\n\nThis leaves out that some debt falls due within these twelve months and is replaced at the new rate. If the central bank counts that, the true share is somewhat lower.',
+  formula: 'share = what one point for a year does to the debt / one hundredth of the debt',
+  inputs: [],
+  maths: {
+    tex: String.raw`f = \dfrac{\Delta D}{0.01\,D}`,
+    where: [
+      'f: part that pays the rate of the day [state_debt_floating]',
+      '\\Delta D: what one point less for twelve months takes off the debt',
+      'D: the debt',
     ],
   },
 };

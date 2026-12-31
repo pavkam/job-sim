@@ -74,7 +74,7 @@ export function readXls(path) {
   }
   const cells = new Map(); let maxR = 0; let maxC = 0; let sheetNo = 0;
   const put = (r, c, v) => { cells.set(r + ':' + c, v); maxR = Math.max(maxR, r); maxC = Math.max(maxC, c); };
-  const rk = (v) => { let x; if (v & 2) { x = v >> 2; } else { const b = Buffer.alloc(8); b.writeUInt32LE(v & 0xfffffffc, 4); x = b.readDoubleLE(0); } return v & 1 ? x / 100 : x; };
+  const rk = (v) => { let x; if (v & 2) { x = v >> 2; } else { const b = Buffer.alloc(8); b.writeUInt32LE((v & 0xfffffffc) >>> 0, 4); x = b.readDoubleLE(0); } return v & 1 ? x / 100 : x; };
   for (const { id, data } of recs) {
     if (id === 0x0809 && data.readUInt16LE(2) === 0x0010) { sheetNo++; }
     if (sheetNo > 1 && id === 0x0809) { break; }

@@ -182,6 +182,7 @@ export const SECTIONS = {
     debtHeldAbroad: 'public_debt_held_abroad',
     interestPaid: 'interest_rate_debt',
     yearsUntilRepaid: 'debt_maturity',
+    owesAtRateOfTheDay: 'state_debt_floating',
     rateOnNewDebt: 'government_bond_yield_10y',
     trusted: 'trust_in_government',
     fund: 'swf_assets_share_gdp',

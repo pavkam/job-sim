@@ -37,8 +37,8 @@ export const costGoods = {
   USA: measured(
     share(
       row(columns)([
-        0.503, 0.531, 0.691, 0.63, 0.745, 0.682, 0.703, 0.516, 0.718, 0.817, 0.718, 0.345, 0.273,
-        0.13, 0.409, 0.205, 0.715, 0.0756, 0.0432, 0.376, 0.394, 0.165, 0.366, 0.209, 0.377,
+        0.503, 0.531, 0.691, 0.63, 0.745, 0.682, 0.703, 0.516, 0.718, 0.817, 0.713, 0.345, 0.273,
+        0.13, 0.409, 0.205, 0.715, 0.0756, 0.0432, 0.376, 0.394, 0.165, 0.366, 0.209, 0.313,
       ]),
     ),
     from.irsCorporations.at(
@@ -54,7 +54,7 @@ export const costGoods = {
         utilities: 'Utilities, total; Waste management',
         construction: 'Construction, total',
         wholesale: 'Wholesale, total',
-        retail: 'Retail, total',
+        retail: 'Retail, total; Automotive repair',
         transport: 'Air transportation to Pipeline transportation',
         logistics: 'Other transportation and support to Warehousing',
         hotels: 'Accommodation',
@@ -70,7 +70,7 @@ export const costGoods = {
         education: 'Educational, total',
         health: 'Offices of physicians to Outpatient care',
         arts_sport: 'Arts, total',
-        personal_household: 'Other services, total',
+        personal_household: 'Other repair to Religious',
       }),
       2023,
     ),

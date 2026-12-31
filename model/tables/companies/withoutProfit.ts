@@ -38,8 +38,8 @@ export const withoutProfit = {
   USA: measured(
     share(
       row(columns)([
-        0.439, 0.435, 0.439, 0.418, 0.366, 0.312, 0.415, 0.335, 0.304, 0.371, 0.389, 0.378, 0.44,
-        0.479, 0.383, 0.454, 0.348, 0.252, 0.593, 0.274, 0.372, 0.336, 0.374, 0.273, 0.402, 0.348,
+        0.439, 0.435, 0.439, 0.418, 0.366, 0.312, 0.415, 0.335, 0.304, 0.371, 0.378, 0.378, 0.44,
+        0.479, 0.383, 0.454, 0.348, 0.252, 0.593, 0.274, 0.372, 0.336, 0.374, 0.273, 0.402, 0.357,
       ]),
     ),
     from.irsCorporations.at(
@@ -55,7 +55,7 @@ export const withoutProfit = {
         utilities: 'Utilities, total; Waste management',
         construction: 'Construction, total',
         wholesale: 'Wholesale, total',
-        retail: 'Retail, total',
+        retail: 'Retail, total; Automotive repair',
         transport: 'Air transportation to Pipeline transportation',
         logistics: 'Other transportation and support to Warehousing',
         hotels: 'Accommodation',
@@ -72,7 +72,7 @@ export const withoutProfit = {
         education: 'Educational, total',
         health: 'Offices of physicians to Outpatient care',
         arts_sport: 'Arts, total',
-        personal_household: 'Other services, total',
+        personal_household: 'Other repair to Religious',
       }),
       2023,
       {

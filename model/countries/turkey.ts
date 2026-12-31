@@ -257,6 +257,15 @@ export const turkey = countryModel({
     yearsUntilRepaid: by.state.yearsUntilRepaid.of(4.4, 2026, {
       at: 'IMF Fiscal Monitor April 2026, Methodological and Statistical Appendix, Table A24, Average Term to Maturity, 2026 (years), Türkiye',
     }),
+    owesAtRateOfTheDay: measured(
+      share(0.293),
+      from.trDebtReport.at(
+        'June 2026, p. 14, currency and interest composition of central government debt, end of May 2026: floating 29.3%, tied to prices 5.0%',
+        2026,
+        'Half of it is in foreign money or gold, where the rate is not that of the central bank of the country: 14.2 of the 29.3 points',
+      ),
+      method.stateDebtFloating,
+    ),
     rateOnNewDebt: estimatedBy(method.yieldTurNewBorrowing),
     trusted: estimatedBy(method.gapMedianPeers),
     stateOwesTo: by.state.stateOwesTo.imfMfs.of(

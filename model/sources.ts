@@ -9079,3 +9079,53 @@ export const kvwWp2014 = source({
   read: '2026-12-31',
   licence: 'quoted for a finding; the authors keep all rights',
 });
+export const irsSoleOwners = source({
+  id: 'irs_sole_owners',
+  title: 'Nonfarm Sole Proprietorships, returns by branch',
+  publisher: 'U.S. Internal Revenue Service, Statistics of Income',
+  url: 'https://www.irs.gov/statistics/soi-tax-stats-nonfarm-sole-proprietorship-statistics',
+  read: '2026-12-31',
+  licence:
+    'Not subject to copyright, may be freely copied, credit requested (irs.gov, Use of content)',
+});
+export const irsPartnerships = source({
+  id: 'irs_partnerships',
+  title: 'Partnership Returns, income and costs by section',
+  publisher: 'U.S. Internal Revenue Service, Statistics of Income',
+  url: 'https://www.irs.gov/statistics/soi-tax-stats-partnership-statistics-by-sector-or-industry',
+  read: '2026-12-31',
+  licence:
+    'Not subject to copyright, may be freely copied, credit requested (irs.gov, Use of content)',
+});
+export const usTreasuryMspd = source({
+  id: 'us_treasury_mspd',
+  title: 'Monthly Statement of the Public Debt: summary of Treasury securities outstanding',
+  publisher: 'U.S. Department of the Treasury',
+  url: 'https://fiscaldata.treasury.gov/datasets/monthly-statement-public-debt/summary-of-treasury-securities-outstanding',
+  read: '2026-12-30',
+  licence: 'Free for any use, also commercial (fiscaldata.treasury.gov, About)',
+});
+export const plMfDebtNewsletter = source({
+  id: 'pl_mf_debt_newsletter',
+  title: 'State Treasury debt, newsletter, September 2026',
+  publisher: 'Ministry of Finance of Poland',
+  url: 'https://www.gov.pl/attachment/9ea6fa87-66f1-4118-a3a3-082eef413770',
+  read: '2026-12-30',
+  licence: 'quoted for a single figure; texts of gov.pl are under CC BY-SA 4.0',
+});
+export const trDebtReport = source({
+  id: 'tr_debt_report',
+  title: 'Public Debt Management Report, June 2026',
+  publisher: 'Ministry of Treasury and Finance of Turkey',
+  url: 'https://ms.hmb.gov.tr/uploads/sites/2/2026/07/Web_Public_Debt_Management_Report_June_2026-cd97c732d17a32a0.pdf',
+  read: '2026-12-31',
+  licence: 'quoted for a single figure; the ministry keeps all rights',
+});
+export const bcbFiscal202611 = source({
+  id: 'bcb_fiscal_2026_11',
+  title: 'Estatísticas fiscais, press note of 30 November 2026',
+  publisher: 'Banco Central do Brasil',
+  url: 'https://www.bcb.gov.br/content/estatisticas/hist_estatisticasfiscais/202611_Texto_de_estatisticas_fiscais.pdf',
+  read: '2026-12-31',
+  licence: 'quoted for a single figure; the central bank keeps all rights',
+});

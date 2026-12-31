@@ -21,7 +21,7 @@ export const costWear: readonly Check[] = [
         mfg_elec_veh: [0.0454, -2.79, 2022],
         utilities: [0.0851, 11.3, 2022],
         wholesale: [0.0124, 3.84, 2022],
-        retail: [0.0212, -10.4, 2022],
+        retail: [0.0214, -10.6, 2022],
         transport: [0.0795, 3.04, 2022],
         logistics: [0.0335, -6.95, 2022],
         hotels: [0.0578, -13.6, 2022],
@@ -30,7 +30,7 @@ export const costWear: readonly Check[] = [
         admin_support: [0.0866, -1.57, 2022],
         education: [0.0213, -2.35, 2022],
         arts_sport: [0.0433, 3.57, 2022],
-        personal_household: [0.0285, -13.6, 2022],
+        personal_household: [0.0288, -11.2, 2022],
       },
     }),
   check(

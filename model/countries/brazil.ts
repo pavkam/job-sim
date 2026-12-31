@@ -272,6 +272,7 @@ export const brazil = countryModel({
       note: "Interest paid by the central government, 9.6% of GDP over all gross debt. Taken because it is higher than the IMF's bill after interest received (7.82% in 2025), which hides what debt costs where the state earns interest itself. What regions and towns pay is not in it",
     }),
     yearsUntilRepaid: by.state.yearsUntilRepaid.of(5.4, 2026),
+    owesAtRateOfTheDay: estimatedBy(method.stateDebtFloatingBrazil),
     rateOnNewDebt: by.state.rateOnNewDebt.of(0.086625, 2025),
     trusted: estimatedBy(method.gapMedianPeers),
     assetsAbroad: by.state.assetsAbroad.of(0.0004255, 2025, {

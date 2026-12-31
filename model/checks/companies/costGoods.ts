@@ -23,7 +23,7 @@ export const costGoods: readonly Check[] = [
         utilities: [0.577, -10.4, 2022],
         construction: [0.727, -1.19, 2022],
         wholesale: [0.822, -0.577, 2022],
-        retail: [0.726, -1.1, 2022],
+        retail: [0.721, -1.17, 2022],
         transport: [0.362, -4.54, 2022],
         food_service: [0.418, -2.07, 2022],
         info_comms: [0.206, -0.864, 2022],
@@ -31,7 +31,7 @@ export const costGoods: readonly Check[] = [
         education: [0.161, 2.26, 2022],
         health: [0.351, 4.12, 2022],
         arts_sport: [0.204, 2.16, 2022],
-        personal_household: [0.388, -2.92, 2022],
+        personal_household: [0.321, -2.41, 2022],
       },
     }),
   check(

@@ -3,20 +3,22 @@
 import { existsSync, mkdirSync } from 'node:fs';
 import { keep, records } from '../world/records.mjs';
 import { curl } from './lib/download.mjs';
-import { readXlsx } from './lib/office.mjs';
+import { readXls, readXlsx } from './lib/office.mjs';
 
 const READ = '2026-12-30';
+const LATER = '2026-12-31';
+const FREE = 'Not subject to copyright, may be freely copied, credit requested (irs.gov, Use of content)';
 const RAW = 'data/raw/company_costs/';
 const YEAR = 2023;
 const BEFORE = 2022;
 mkdirSync(RAW, { recursive: true });
-const sheet = (year, table) => {
-  const name = String(year).slice(2) + 'co' + table + 'ccr.xlsx';
+const book = (name) => {
   if (!(process.env.RESUME === '1' && existsSync(RAW + name))) {
     curl(['-sS', '-L', '--fail', '--max-time', '300', '-A', 'Mozilla/5.0 (data research)', '-o', RAW + name, 'https://www.irs.gov/pub/irs-soi/' + name]);
   }
-  return readXlsx(RAW + name);
+  return (name.endsWith('.xls') ? readXls : readXlsx)(RAW + name);
 };
+const sheet = (year, table) => book(String(year).slice(2) + 'co' + table + 'ccr.xlsx');
 const clean = (cell) => String(cell ?? '').replace(/\s+/g, ' ').trim();
 /** The name of a branch. Table 5.1 misspells two of them. */
 const branch = (cell) => clean(cell).replace(/^Sounds recording/, 'Sound recording').replace(/^Boradcasting/, 'Broadcasting');
@@ -43,7 +45,8 @@ const KINDS = {
   utilities: ['Utilities', ['Waste management', 'Waste management']],
   construction: ['Construction'],
   wholesale: ['Wholesale'],
-  retail: ['Retail'],
+  // Repairing cars belongs to the car trade in our list of kinds.
+  retail: ['Retail', ['Automotive repair', 'Automotive repair']],
   transport: [['Air transportation', 'Pipeline transportation']],
   logistics: [['Other transportation and support', 'Warehousing']],
   hotels: [['Accommodation', 'Accommodation']],
@@ -64,7 +67,7 @@ const KINDS = {
   education: ['Educational'],
   health: [['Offices of physicians', 'Outpatient care']],
   arts_sport: ['Arts'],
-  personal_household: ['Other services'],
+  personal_household: [['Other repair', 'Religious']],
 };
 const COSTS = {
   company_cost_goods: ['Cost of goods sold'],
@@ -188,6 +191,42 @@ const NO_COSTS = new Set(['banking']);
 // The national accounts, for rent: what a kind buys from real estate, as a part of what it makes. A shop makes its margin, not its sales.
 const bought = new Map((await records('facts')).filter((r) => r.iso3 === 'USA' && r.indicator === 'sector_inputs' && r.category.endsWith('|real_estate')).map((r) => [r.category.split('|')[0], r]));
 const MARGIN = new Set(['wholesale', 'retail']);
+// The rent of others than companies, from their own tax returns: partnerships by whole section, and people who own a business alone.
+// Each is the lines that make the kind, and the lines to take off.
+const ALONE = {
+  construction: [['Construction']],
+  wholesale: [['Wholesale trade']],
+  retail: [['Retail trade', 'Auto repair and maintenance']],
+  hotels: [['Accommodation']],
+  food_service: [['Accommodation, food services'], ['Accommodation']],
+  legal_account: [['Legal services', 'Offices of certified public accountants', 'Other accounting services']],
+  education: [['Educational services']],
+  health: [['Ambulatory health care services']],
+  arts_sport: [['Arts, entertainment, and recreation']],
+  personal_household: [['Miscellaneous repairs', 'Personal and laundry services']],
+};
+const alone = book(String(YEAR).slice(2) + 'sp01br.xls');
+const rentAlone = ([add, off = []]) => {
+  const line = (name) => {
+    const found = alone.find((r) => clean(r[0]) === name) ?? alone.find((r) => clean(r[0]).startsWith(name));
+    const cells = found && [2, 4, 5].map((i) => number(found[i]));
+    if (!cells || cells.includes(undefined)) {
+      throw new Error('Sole owners: no line ' + name);
+    }
+    return cells;
+  };
+  const [sales, machines, rooms] = [0, 1, 2].map((i) => sum(add.map((n) => line(n)[i])) - sum(off.map((n) => line(n)[i])));
+  return (machines + rooms) / sales;
+};
+const TOGETHER = { construction: 'Construction', wholesale: 'Wholesale trade', arts_sport: 'Arts, entertainment, and recreation' };
+const together = book(String(YEAR).slice(2) + 'pa01.xlsx');
+const rentTogether = (section) => {
+  const at = together.find((r) => clean(r[0]) === 'Item').findIndex((x) => clean(x) === section);
+  const [rent, sales] = ['Rent paid', 'Business receipts'].map((words) => number(together.find((r) => clean(r[0]).startsWith(words))[at]));
+  return rent / sales;
+};
+const HOTELS =
+  'Probably too high for what a hotel pays to others: people who own a hotel alone pay 4.6% of their sales, hotels in Canada 3.8% of their costs in 2023 (Statistics Canada, table 33-10-0103). We think that American hotel companies let their buildings to a sister company, but we found no source that says how much. Take 0.03 to 0.05 for rent to others';
 const check = (indicator, category, rest) => ({
   iso3: 'USA',
   indicator,
@@ -204,9 +243,12 @@ const compare = (value, other) => {
   const gap = (100 * (value - other)) / Math.abs(other);
   return { second_value: round(other), difference_pct: round(gap), result: Math.abs(gap) <= 15 ? 'agrees' : 'differs_open' };
 };
-const noteOf = (indicator, hidden, { low, high }) => {
+const noteOf = (kind, indicator, hidden, { low, high }) => {
   if (indicator === 'companies_without_profit' && hidden > 0) {
     return 'Without ' + hidden + ' companies in branches where the count of those with a profit is kept back';
+  }
+  if (indicator === 'company_cost_rent' && kind === 'hotels') {
+    return HOTELS;
   }
   return indicator === 'company_profit_left' && high - low >= 0.00005 ? 'The middle. Small lines are kept back in some branches, so it lies between ' + round(low) + ' and ' + round(high) : '';
 };
@@ -231,7 +273,7 @@ for (const [kind, { values, hidden, rest }] of Object.entries(now.kinds)) {
       locator: 'Publication 16, ' + lines + ', ' + parts,
       quality: 'measured',
       method_id: lost ? 'm_companies_without_profit' : 'm_company_costs',
-      note: noteOf(indicator, hidden, rest),
+      note: noteOf(kind, indicator, hidden, rest),
     });
     const other = before.kinds[kind].values[indicator];
     checks.push(
@@ -243,6 +285,30 @@ for (const [kind, { values, hidden, rest }] of Object.entries(now.kinds)) {
           : { check: 'range', second_source_id: 'irs_corporations', ...compare(value, other), second_year: BEFORE, note: 'The same tables a year before. Not an independent source' },
       ),
     );
+    if (indicator === 'company_cost_rent' && ALONE[kind]) {
+      checks.push(
+        check(indicator, kind, {
+          check: 'second_source',
+          second_source_id: 'irs_sole_owners',
+ checked_on: LATER,
+          ...compare(value, rentAlone(ALONE[kind])),
+          second_year: YEAR,
+          note: 'Rent of rooms and of machines that people who own a business alone pay, as a part of their sales. Other and far smaller businesses, counted by the same office',
+        }),
+      );
+    }
+    if (indicator === 'company_cost_rent' && TOGETHER[kind]) {
+      checks.push(
+        check(indicator, kind, {
+          check: 'second_source',
+          second_source_id: 'irs_partnerships',
+ checked_on: LATER,
+          ...compare(value, rentTogether(TOGETHER[kind])),
+          second_year: YEAR,
+          note: 'Rent that partnerships pay, as a part of their sales. Other businesses, counted by the same office',
+        }),
+      );
+    }
     const accounts = bought.get(kind);
     if (indicator === 'company_cost_rent' && accounts && kind !== 'real_estate') {
       const ours = MARGIN.has(kind) ? value / (1 - values.company_cost_goods) : value;
@@ -254,7 +320,7 @@ for (const [kind, { values, hidden, rest }] of Object.entries(now.kinds)) {
           second_year: accounts.year,
           compared_value: MARGIN.has(kind) ? round(ours) : '',
           note:
-            'What the kind buys from real estate in the national accounts, as a part of what it makes. That counts all owners, not only companies, and fees of agents, but no rented machines' +
+            'What the kind buys from real estate in the national accounts, as a part of what it makes. That counts all owners, not only companies, and fees of agents, but no rented machines. In 7 of 10 kinds the rent of people who own a business alone is nearer to the tax returns of companies than to the accounts' +
             (MARGIN.has(kind) ? '. Trade makes its margin there, so our rent is taken as a part of sales less goods' : ''),
         }),
       );
@@ -275,7 +341,7 @@ const methods = [
     method_id: 'm_company_costs',
     title: 'What companies pay for goods, people, rooms, loans and wear',
     explanation:
-      'Each cost is divided by the sales of all companies of a kind, from their tax returns. Large companies weigh more than small ones.\n\nThe cost of goods holds what a shop buys to sell again. In a factory or a building company it also holds a part of the pay, so pay alone looks too small there. Who owns the building pays no rent. What is missing to the whole are other costs, such as insurance, taxes and services.\n\nWhat is left also holds income beside the sales, such as interest or the gain from a building sold. So all parts together can be more than the sales. Banks are left out, since they live from interest and not from sales.',
+      'Each cost is divided by the sales of all companies of a kind, from their tax returns. Large companies weigh more than small ones.\n\nThe cost of goods holds what a shop buys to sell again. In a factory or a building company it also holds a part of the pay, so pay alone looks too small there. Rent is what is paid for rooms, land and vehicles. Who owns the building pays none. What is missing to the whole are other costs, such as insurance, taxes and services.\n\nWhat is left also holds income beside the sales, such as interest or the gain from a building sold. So all parts together can be more than the sales. Banks are left out, since they live from interest and not from sales.',
     formula: 'cost / sales of the companies',
     inputs: '',
   },
@@ -291,7 +357,23 @@ const sources = [
     publisher: 'U.S. Internal Revenue Service, Statistics of Income',
     url: 'https://www.irs.gov/statistics/soi-tax-stats-corporation-income-tax-returns-complete-report-publication-16',
     accessed: READ,
-    licence: 'Not subject to copyright, may be freely copied, credit requested (irs.gov, Use of content)',
+    licence: FREE,
+  },
+  {
+    source_id: 'irs_sole_owners',
+    title: 'Nonfarm Sole Proprietorships, returns by branch',
+    publisher: 'U.S. Internal Revenue Service, Statistics of Income',
+    url: 'https://www.irs.gov/statistics/soi-tax-stats-nonfarm-sole-proprietorship-statistics',
+    accessed: LATER,
+    licence: FREE,
+  },
+  {
+    source_id: 'irs_partnerships',
+    title: 'Partnership Returns, income and costs by section',
+    publisher: 'U.S. Internal Revenue Service, Statistics of Income',
+    url: 'https://www.irs.gov/statistics/soi-tax-stats-partnership-statistics-by-sector-or-industry',
+    accessed: LATER,
+    licence: FREE,
   },
 ];
 const IDS = new Set(facts.map((f) => f.indicator));
@@ -307,7 +389,7 @@ console.log('all'.padEnd(19) + show(now.whole.values) + '  |' + show(before.whol
 console.log(facts.length, 'numbers,', checks.filter((c) => c.result === 'agrees').length, 'agree with the year before; companies in the kinds', sum(Object.values(now.kinds).map((k) => k.companies)), 'of', now.whole.companies);
 console.log('what is left compared with the published line in', now.compared, 'and', before.compared, 'branches');
 for (const c of checks.filter((x) => x.check === 'second_source' && x.second_value !== '')) {
-  console.log('rent', c.category, 'ours', c.compared_value || facts.find((f) => f.indicator === c.indicator && f.category === c.category).value, 'accounts', c.second_value, c.result);
+  console.log('rent', c.category, c.second_source_id, 'ours', c.compared_value || facts.find((f) => f.indicator === c.indicator && f.category === c.category).value, 'accounts', c.second_value, c.result);
 }
 if (process.env.DRY !== '1') {
   await keep({ by: 'researcher-2', mine: (row) => IDS.has(row.indicator), facts, checks, sources, methods, formulas });

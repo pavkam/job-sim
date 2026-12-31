@@ -115,6 +115,14 @@ export const STATE = [
     what: "Average time until the state's debt falls due, in years: government securities, weighted by amount",
   },
   {
+    id: 'state_debt_floating',
+    unit: 'share',
+    by: '',
+    topic: 'economy',
+    need: 'app',
+    what: "Share of the state's debt whose interest follows the rate of the day. Without debt tied to prices. No number means that none was found",
+  },
+  {
     id: 'state_investment_share_gdp',
     unit: 'share_of_gdp',
     by: '',

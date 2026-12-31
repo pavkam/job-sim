@@ -21,7 +21,7 @@ export const costRent: readonly Check[] = [
         utilities: [0.00851, 2, 2022],
         construction: [0.0158, 1.82, 2022],
         wholesale: [0.00777, 9.3, 2022],
-        retail: [0.018, 2.13, 2022],
+        retail: [0.0186, 2.39, 2022],
         transport: [0.041, 9.86, 2022],
         hotels: [0.105, -0.379, 2022],
         food_service: [0.0668, -2.02, 2022],
@@ -34,7 +34,7 @@ export const costRent: readonly Check[] = [
         education: [0.0555, 3.71, 2022],
         health: [0.0266, -2.09, 2022],
         arts_sport: [0.0619, -5.65, 2022],
-        personal_household: [0.0562, 0.052, 2022],
+        personal_household: [0.061, -1.81, 2022],
       },
     }),
   check(
@@ -42,7 +42,7 @@ export const costRent: readonly Check[] = [
     'differs_open',
     'researcher-2',
     '2026-12-30',
-    'What the kind buys from real estate in the national accounts, as a part of what it makes. That counts all owners, not only companies, and fees of agents, but no rented machines',
+    'What the kind buys from real estate in the national accounts, as a part of what it makes. That counts all owners, not only companies, and fees of agents, but no rented machines. In 7 of 10 kinds the rent of people who own a business alone is nearer to the tax returns of companies than to the accounts',
     from.oecdNasuUse,
   )
     .own()
@@ -67,7 +67,7 @@ export const costRent: readonly Check[] = [
         education: [0.0333, 73.2, 2024],
         health: [0.0693, -62.4, 2024],
         arts_sport: [0.0998, -41.5, 2024],
-        personal_household: [0.137, -59, 2024],
+        personal_household: [0.137, -56.4, 2024],
       },
     }),
   check(
@@ -91,7 +91,7 @@ export const costRent: readonly Check[] = [
     'agrees',
     'researcher-2',
     '2026-12-30',
-    'What the kind buys from real estate in the national accounts, as a part of what it makes. That counts all owners, not only companies, and fees of agents, but no rented machines',
+    'What the kind buys from real estate in the national accounts, as a part of what it makes. That counts all owners, not only companies, and fees of agents, but no rented machines. In 7 of 10 kinds the rent of people who own a business alone is nearer to the tax returns of companies than to the accounts',
     from.oecdNasuUse,
   )
     .own()
@@ -102,8 +102,40 @@ export const costRent: readonly Check[] = [
     'second_source',
     'agrees',
     'researcher-2',
+    '2026-12-31',
+    'Rent of rooms and of machines that people who own a business alone pay, as a part of their sales. Other and far smaller businesses, counted by the same office',
+    from.irsSoleOwners,
+  )
+    .own()
+    .with(['value', 'off', 'year'], {
+      USA: {
+        construction: [0.0147, 9.27, 2023],
+        food_service: [0.0628, 4.15, 2023],
+        legal_account: [0.0366, -14.1, 2023],
+      },
+    }),
+  check(
+    'second_source',
+    'differs_open',
+    'researcher-2',
+    '2026-12-31',
+    'Rent that partnerships pay, as a part of their sales. Other businesses, counted by the same office',
+    from.irsPartnerships,
+  )
+    .own()
+    .with(['value', 'off', 'year'], {
+      USA: {
+        construction: [0.00584, 175, 2023],
+        wholesale: [0.00693, 22.5, 2023],
+        arts_sport: [0.0453, 29, 2023],
+      },
+    }),
+  check(
+    'second_source',
+    'agrees',
+    'researcher-2',
     '2026-12-30',
-    'What the kind buys from real estate in the national accounts, as a part of what it makes. That counts all owners, not only companies, and fees of agents, but no rented machines. Trade makes its margin there, so our rent is taken as a part of sales less goods',
+    'What the kind buys from real estate in the national accounts, as a part of what it makes. That counts all owners, not only companies, and fees of agents, but no rented machines. In 7 of 10 kinds the rent of people who own a business alone is nearer to the tax returns of companies than to the accounts. Trade makes its margin there, so our rent is taken as a part of sales less goods',
     from.oecdNasuUse,
   )
     .own()
@@ -114,10 +146,30 @@ export const costRent: readonly Check[] = [
     'second_source',
     'differs_open',
     'researcher-2',
+    '2026-12-31',
+    'Rent of rooms and of machines that people who own a business alone pay, as a part of their sales. Other and far smaller businesses, counted by the same office',
+    from.irsSoleOwners,
+  )
+    .own()
+    .with(['value', 'off', 'year'], {
+      USA: {
+        wholesale: [0.0187, -54.7, 2023],
+        retail: [0.0383, -50.2, 2023],
+        hotels: [0.0456, 130, 2023],
+        education: [0.0747, -22.9, 2023],
+        health: [0.0479, -45.7, 2023],
+        arts_sport: [0.0492, 18.7, 2023],
+        personal_household: [0.0886, -32.4, 2023],
+      },
+    }),
+  check(
+    'second_source',
+    'differs_open',
+    'researcher-2',
     '2026-12-30',
-    'What the kind buys from real estate in the national accounts, as a part of what it makes. That counts all owners, not only companies, and fees of agents, but no rented machines. Trade makes its margin there, so our rent is taken as a part of sales less goods',
+    'What the kind buys from real estate in the national accounts, as a part of what it makes. That counts all owners, not only companies, and fees of agents, but no rented machines. In 7 of 10 kinds the rent of people who own a business alone is nearer to the tax returns of companies than to the accounts. Trade makes its margin there, so our rent is taken as a part of sales less goods',
     from.oecdNasuUse,
   )
     .own()
-    .with(['value', 'off', 'year', 'compared'], { USA: { retail: [0.0951, -31.4, 2024, 0.0652] } }),
+    .with(['value', 'off', 'year', 'compared'], { USA: { retail: [0.0951, -30.1, 2024, 0.0664] } }),
 ];

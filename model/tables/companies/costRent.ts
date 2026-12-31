@@ -37,9 +37,9 @@ export const costRent = {
   USA: measured(
     share(
       row(columns)([
-        0.0545, 0.0117, 0.0116, 0.0166, 0.00768, 0.0117, 0.0064, 0.00868, 0.0161, 0.0085, 0.0184,
+        0.0545, 0.0117, 0.0116, 0.0166, 0.00768, 0.0117, 0.0064, 0.00868, 0.0161, 0.0085, 0.0191,
         0.045, 0.0355, 0.105, 0.0654, 0.0204, 0.00514, 0.0722, 0.0315, 0.0227, 0.0214, 0.0576,
-        0.026, 0.0584, 0.0562,
+        0.026, 0.0584, 0.0599,
       ]),
     ),
     from.irsCorporations.at(
@@ -55,7 +55,7 @@ export const costRent = {
         utilities: 'Utilities, total; Waste management',
         construction: 'Construction, total',
         wholesale: 'Wholesale, total',
-        retail: 'Retail, total',
+        retail: 'Retail, total; Automotive repair',
         transport: 'Air transportation to Pipeline transportation',
         logistics: 'Other transportation and support to Warehousing',
         hotels: 'Accommodation',
@@ -71,9 +71,14 @@ export const costRent = {
         education: 'Educational, total',
         health: 'Offices of physicians to Outpatient care',
         arts_sport: 'Arts, total',
-        personal_household: 'Other services, total',
+        personal_household: 'Other repair to Religious',
       }),
       2023,
+      {
+        hotels:
+          'Probably too high for what a hotel pays to others: people who own a hotel alone pay 4.6% of their sales, hotels in Canada 3.8% of their costs in 2023 (Statistics Canada, table 33-10-0103). We think that American hotel companies let their buildings to a sister company, but we found no source that says how much. Take 0.03 to 0.05 for rent to others',
+        rest: '',
+      },
     ),
     method.companyCosts,
   ),

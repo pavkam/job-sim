@@ -37,9 +37,9 @@ export const costWear = {
   USA: measured(
     share(
       row(columns)([
-        0.0645, 0.0692, 0.0248, 0.0302, 0.0249, 0.0272, 0.0441, 0.0947, 0.0166, 0.0129, 0.019,
+        0.0645, 0.0692, 0.0248, 0.0302, 0.0249, 0.0272, 0.0441, 0.0947, 0.0166, 0.0129, 0.0191,
         0.0819, 0.0311, 0.05, 0.0262, 0.0606, 0.00538, 0.159, 0.00896, 0.0135, 0.0852, 0.0208,
-        0.00753, 0.0448, 0.0246,
+        0.00753, 0.0448, 0.0256,
       ]),
     ),
     from.irsCorporations.at(
@@ -55,7 +55,7 @@ export const costWear = {
         utilities: 'Utilities, total; Waste management',
         construction: 'Construction, total',
         wholesale: 'Wholesale, total',
-        retail: 'Retail, total',
+        retail: 'Retail, total; Automotive repair',
         transport: 'Air transportation to Pipeline transportation',
         logistics: 'Other transportation and support to Warehousing',
         hotels: 'Accommodation',
@@ -71,7 +71,7 @@ export const costWear = {
         education: 'Educational, total',
         health: 'Offices of physicians to Outpatient care',
         arts_sport: 'Arts, total',
-        personal_household: 'Other services, total',
+        personal_household: 'Other repair to Religious',
       }),
       2023,
     ),

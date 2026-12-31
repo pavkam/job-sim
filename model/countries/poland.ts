@@ -229,6 +229,15 @@ export const poland = countryModel({
       note: "Interest bill 2.5% of GDP over gross debt, general government, after the interest the state receives. The World Bank's interest payments of the central government give less (3.64% in 2024)",
     }),
     yearsUntilRepaid: by.state.yearsUntilRepaid.of(5.3, 2026),
+    owesAtRateOfTheDay: measured(
+      share(0.236),
+      from.plMfDebtNewsletter.at(
+        'September 2026, p. 9: floating rate instruments 27.2% of State Treasury debt, of which 3.6 points have coupons that follow prices',
+        2026,
+        'Debt of the State Treasury, without towns and funds',
+      ),
+      method.stateDebtFloating,
+    ),
     rateOnNewDebt: by.state.rateOnNewDebt.of(0.054975, 2025),
     trusted: estimatedBy(method.gapMedianPeers),
     assetsAbroad: by.state.assetsAbroad.of(0.04307, 2025, {
