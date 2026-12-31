@@ -257,8 +257,26 @@ export const officeLoans: readonly Check[] = [
   check(
     'range',
     'no_second_source',
+    'researcher-1',
+    '2026-12-31',
+    'from 4 peers, between 0.1812 and 0.3528',
+  )
+    .own()
+    .of({ TWN: 'whole' }),
+  check(
+    'range',
+    'no_second_source',
     'researcher-3',
     '2026-12-30',
+    'between the lowest (0.0047) and highest (0.3645) country; no published world figure read',
+  )
+    .own()
+    .of({ WLD: 'whole' }),
+  check(
+    'range',
+    'no_second_source',
+    'researcher-1',
+    '2026-12-31',
     'between the lowest (0.0047) and highest (0.3645) country; no published world figure read',
   )
     .own()

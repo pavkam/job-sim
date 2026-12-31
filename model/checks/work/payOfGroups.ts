@@ -139,4 +139,24 @@ export const payOfGroups: readonly Check[] = [
         care: [0.853704, 4.61797],
       },
     }),
+  check(
+    'range',
+    'no_second_source',
+    'researcher-1',
+    '2026-12-31',
+    'between the lowest ({a}) and highest ({b}) country; no published world figure read',
+  )
+    .own()
+    .with(['a', 'b'], {
+      WLD: {
+        farming: [0.173343, 1.50066],
+        factory: [0.346148, 2.66704],
+        trades: [0.341335, 1.86184],
+        services: [0.353207, 1.68296],
+        office: [0.466881, 5.41312],
+        knowledge: [0.789606, 5.05136],
+        executive: [0.491673, 10.0175],
+        care: [0.853704, 4.61797],
+      },
+    }),
 ];

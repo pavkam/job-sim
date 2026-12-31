@@ -240,8 +240,26 @@ export const thefts: readonly Check[] = [
   check(
     'range',
     'no_second_source',
+    'researcher-1',
+    '2026-12-31',
+    'from 4 peers, between 1017.1 and 1017.1',
+  )
+    .own()
+    .of({ TWN: 'whole' }),
+  check(
+    'range',
+    'no_second_source',
     'researcher-3',
     '2026-12-30',
+    'between the lowest (109.2) and highest (3473) country; no published world figure read',
+  )
+    .own()
+    .of({ WLD: 'whole' }),
+  check(
+    'range',
+    'no_second_source',
+    'researcher-1',
+    '2026-12-31',
     'between the lowest (109.2) and highest (3473) country; no published world figure read',
   )
     .own()

@@ -3981,6 +3981,14 @@ export const eurostatHicpRents = source({
   read: '2026-12-30',
   licence: 'CC BY 4.0',
 });
+export const eurostatHicpWeights = source({
+  id: 'eurostat_hicp_weights',
+  title: 'Harmonised index of consumer prices, weights: child care services',
+  publisher: 'Eurostat',
+  url: 'https://ec.europa.eu/eurostat/databrowser/view/prc_hicp_inw/default/table',
+  read: '2026-12-31',
+  licence: 'Eurostat reuse policy: free with attribution',
+});
 export const usCensusMobility = source({
   id: 'us_census_mobility',
   title: 'Annual Geographic Mobility by Tenure, 1988 to 2023',
@@ -8384,6 +8392,14 @@ export const eurostatCausesOfDeath = source({
   url: 'https://ec.europa.eu/eurostat/databrowser/view/hlth_cd_acdr2/default/table',
   read: '2026-12-29',
   licence: 'Eurostat reuse policy, free with attribution',
+});
+export const eurostatChildDayCare = source({
+  id: 'eurostat_child_day_care',
+  title: 'What the state spends on families and children, by kind: child day care',
+  publisher: 'Eurostat',
+  url: 'https://ec.europa.eu/eurostat/databrowser/view/spr_exp_ffa/default/table',
+  read: '2026-12-31',
+  licence: 'Eurostat reuse policy: free with attribution',
 });
 export const oecdCausesOfDeath = source({
   id: 'oecd_causes_of_death',

@@ -165,7 +165,7 @@ const rows = [
     },
   },
 ];
-/** What the state pays differs too much to be lent: a first look has it at about four fifths in the European Union. */
+/** What the state pays differs too much to be lent: see child_care_europe.mjs. */
 const ONLY_HERE = 'child_care_paid_by_state';
 const facts = [];
 const checks = [];
@@ -182,7 +182,8 @@ for (const { check, value, note, ...row } of rows) {
 const indicators = rows.map(({ indicator }) => indicator);
 await keep({
   by: ME,
-  mine: ({ indicator }) => indicators.includes(indicator),
+  // Europe has its own script.
+  mine: ({ iso3, indicator }) => ['USA', 'WLD'].includes(iso3) && indicators.includes(indicator),
   facts,
   checks,
   sources: [
@@ -202,7 +203,7 @@ await keep({
       method_id: 'm_child_care_lent',
       title: 'Child care in countries where we have no figure of our own',
       explanation:
-        'So far we worked these figures out for the United States alone. Every other country borrows them until it has its own.\n\nThis can be far off, as poor and rich countries look after children in different ways.\n\nWhat the state pays is not borrowed. A first look at figures of Eurostat says that it pays about four fifths of child care in the European Union, though preschool may be in that. In the United States it is about a quarter.',
+        'So far we worked these figures out for the United States alone. Every other country borrows them until it has its own.\n\nThis can be far off, as poor and rich countries look after children in different ways.\n\nWhat the state pays is not borrowed. In the United States it is about a quarter, in thirteen countries of Europe that we worked out it is between two fifths and nearly all.',
       formula: 'value = value of the United States',
       inputs: indicators.filter(one => one !== ONLY_HERE).join('|'),
     },

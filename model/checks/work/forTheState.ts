@@ -223,4 +223,13 @@ export const forTheState: readonly Check[] = [
   )
     .own()
     .of({ WLD: 'whole' }),
+  check(
+    'range',
+    'no_second_source',
+    'researcher-1',
+    '2026-12-31',
+    'between the lowest (0.017857) and highest (0.822574) country; no published world figure read',
+  )
+    .own()
+    .of({ WLD: 'whole' }),
 ];

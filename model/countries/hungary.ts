@@ -629,6 +629,7 @@ export const hungary = countryModel({
     buysFrom: table.industries.buysFrom.HUN,
     soldToHouseholds: table.industries.soldToHouseholds.HUN,
     soldToTheState: table.industries.soldToTheState.HUN,
+    childCareByState: estimatedBy(method.childCareEurope),
     soldAsInvestment: table.industries.soldAsInvestment.HUN,
     soldAbroad: table.industries.soldAbroad.HUN,
     groups: estimatedBy(method.groupBySectorCluster),

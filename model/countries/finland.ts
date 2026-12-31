@@ -596,6 +596,7 @@ export const finland = countryModel({
     buysFrom: table.industries.buysFrom.FIN,
     soldToHouseholds: table.industries.soldToHouseholds.FIN,
     soldToTheState: table.industries.soldToTheState.FIN,
+    childCareByState: estimatedBy(method.childCareEurope),
     soldAsInvestment: table.industries.soldAsInvestment.FIN,
     soldAbroad: table.industries.soldAbroad.FIN,
     groups: estimatedBy(method.groupBySectorCluster),

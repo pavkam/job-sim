@@ -1149,11 +1149,54 @@ export const workers: readonly Check[] = [
   check('total', 'agrees', 'researcher-3', '2026-12-30', 'sector shares add up to 1')
     .own()
     .with(['off'], { WLD: [0.000102] }),
+  check('total', 'agrees', 'researcher-1', '2026-12-31', 'sector shares add up to 1')
+    .own()
+    .with(['off'], { WLD: [0.000102] }),
   check(
     'range',
     'no_second_source',
     'researcher-3',
     '2026-12-30',
+    'between the lowest ({a}) and highest ({b}) country; no published world figure read',
+  )
+    .own()
+    .with(['a', 'b'], {
+      WLD: {
+        agri: [0.000367, 0.851675],
+        mining: [0.000163, 0.080798],
+        mfg_food: [0.000118, 0.073567],
+        mfg_light: [0.002872, 0.143503],
+        mfg_process: [0, 0.046132],
+        mfg_metal: [0.00055, 0.071645],
+        mfg_elec_veh: [0, 0.10493],
+        utilities: [0.000345, 0.058221],
+        construction: [0.011619, 0.311806],
+        wholesale: [0, 0.130235],
+        retail: [0.006714, 0.329755],
+        transport: [0.012414, 0.115779],
+        logistics: [0, 0.051143],
+        hotels: [0, 0.102497],
+        food_service: [0, 0.152188],
+        info_comms: [0.000954, 0.074134],
+        banking: [0.000648, 0.096126],
+        insurance: [0, 0.012696],
+        real_estate: [0.000109, 0.050992],
+        legal_account: [0, 0.077023],
+        prof_other: [0.000258, 0.112127],
+        admin_support: [0.002717, 0.112515],
+        public_admin: [0.000608, 0.358004],
+        education: [0.007485, 0.133631],
+        health: [0.003526, 0.19396],
+        social_care: [0, 0.114809],
+        arts_sport: [0.00021, 0.059412],
+        personal_household: [0.010386, 0.267036],
+      },
+    }),
+  check(
+    'range',
+    'no_second_source',
+    'researcher-1',
+    '2026-12-31',
     'between the lowest ({a}) and highest ({b}) country; no published world figure read',
   )
     .own()

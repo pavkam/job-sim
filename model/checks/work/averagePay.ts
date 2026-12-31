@@ -402,6 +402,15 @@ export const averagePay: readonly Check[] = [
     .own()
     .of({ TWN: 'whole' }),
   check(
+    'range',
+    'no_second_source',
+    'researcher-1',
+    '2026-12-31',
+    'from 4 peers, between 26330.4 and 53224.4',
+  )
+    .own()
+    .of({ TWN: 'whole' }),
+  check(
     'source_reread',
     'agrees',
     'reviewer-2',
@@ -414,6 +423,15 @@ export const averagePay: readonly Check[] = [
     'no_second_source',
     'researcher-3',
     '2026-12-30',
+    'between the lowest (172.348) and highest (109796) country; no published world figure read',
+  )
+    .own()
+    .of({ WLD: 'whole' }),
+  check(
+    'range',
+    'no_second_source',
+    'researcher-1',
+    '2026-12-31',
     'between the lowest (172.348) and highest (109796) country; no published world figure read',
   )
     .own()

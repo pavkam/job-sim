@@ -575,6 +575,7 @@ export const belgium = countryModel({
     buysFrom: table.industries.buysFrom.BEL,
     soldToHouseholds: table.industries.soldToHouseholds.BEL,
     soldToTheState: table.industries.soldToTheState.BEL,
+    childCareByState: estimatedBy(method.childCareEurope),
     soldAsInvestment: table.industries.soldAsInvestment.BEL,
     soldAbroad: table.industries.soldAbroad.BEL,
     groups: estimatedBy(method.groupBySectorCluster),

@@ -7,6 +7,7 @@ import { existsSync, mkdirSync } from 'node:fs';
 import { keep, records } from '../world/records.mjs';
 import { curl } from './lib/download.mjs';
 import { readXlsx } from './lib/office.mjs';
+import { tells } from './lib/per-worker.mjs';
 import { readTable } from './lib/tables.mjs';
 
 /** The day the file was fetched. */
@@ -62,13 +63,11 @@ const BRANCHES = [
     section: 'M',
   },
 ];
-/**
- * Kinds of business whose value added Japan reports as one sum each. Professional and support services are a third one. It is left as it was:
- * what a worker of a law firm adds is too low in our figures of Europe, and has to be mended there first.
- */
+/** Kinds of business whose value added Japan reports as one sum each. */
 const SUMS = [
   ['wholesale', 'retail', 'transport', 'logistics', 'hotels', 'food_service'],
   ['banking', 'insurance'],
+  ['legal_account', 'prof_other', 'admin_support'],
 ];
 /** Rich countries whose own survey tells the kinds of business apart. */
 const rich = new Set(
@@ -144,7 +143,7 @@ const middle = numbers => {
 };
 const perWorker = kind => {
   const rows = added.filter(({ category, source_id: from }) => category === kind && (from === 'eurostat_nama' || from === 'oecd_nasu'));
-  const measured = rows.filter(({ quality }) => quality === 'measured');
+  const measured = rows.filter(tells);
   return middle((measured.length > 0 ? measured : rows).map(({ iso3, value }) => Number(value) / (people0.get(`${iso3}|${kind}`) || NaN)).filter(one => Number.isFinite(one) && one > 0));
 };
 for (const kinds of SUMS) {

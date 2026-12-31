@@ -1572,11 +1572,29 @@ export const childCare: Method = {
     ],
   },
 };
+export const childCareEurope: Method = {
+  id: 'm_child_care_europe',
+  title: 'How much of child care the state pays in Europe',
+  explanation:
+    'Child care is paid by the state and by parents. The part of the state is what it pays, divided by what both pay.\n\nThe state\nThe OECD publishes what the state spends on child care, apart from preschool, as a part of GDP.\n\nParents\nTo measure prices, Eurostat needs to know what households spend their money on. Child care is one line of that. We take its part and multiply it by all that households spend.\n\nHow sure this is\nWhat parents pay can hold fees for kindergartens that the OECD counts as preschool. So the part of the state is rather too low here, most of all in Denmark. Each figure says what it would be with the money for preschool. The truth lies between the two.\n\nCountries where one of the two is missing have no figure.',
+  formula:
+    'paid by state = public spending on child care, of GDP / (the same + weight of child care in prices x consumption without imputed rents / GDP)',
+  inputs: ['child_care_paid_by_state'],
+  maths: {
+    tex: String.raw`p = \dfrac{g}{g + w \, c}`,
+    where: [
+      'p: part that the state pays',
+      'g: public spending on child care, of GDP',
+      'w: child care in what households spend',
+      'c: what households spend, of GDP, without the rent of owners',
+    ],
+  },
+};
 export const childCareLent: Method = {
   id: 'm_child_care_lent',
   title: 'Child care in countries where we have no figure of our own',
   explanation:
-    'So far we worked these figures out for the United States alone. Every other country borrows them until it has its own.\n\nThis can be far off, as poor and rich countries look after children in different ways.\n\nWhat the state pays is not borrowed. A first look at figures of Eurostat says that it pays about four fifths of child care in the European Union, though preschool may be in that. In the United States it is about a quarter.',
+    'So far we worked these figures out for the United States alone. Every other country borrows them until it has its own.\n\nThis can be far off, as poor and rich countries look after children in different ways.\n\nWhat the state pays is not borrowed. In the United States it is about a quarter, in thirteen countries of Europe that we worked out it is between two fifths and nearly all.',
   formula: 'value = value of the United States',
   inputs: [
     'child_care_part_of_care_jobs',
@@ -2785,7 +2803,7 @@ export const sectorAccounts: Method = {
   id: 'm_sector_accounts',
   title: 'Kinds of business inside a section of the country’s own accounts',
   explanation:
-    'The country reports its value added by section, such as trade, finance or manufacturing. A section can hold more than one of our kinds of business: trade holds wholesale and shops, finance holds banks and insurers. The section keeps the size that the country reports.\n\nInside a section\nThe kinds of business share it by how many people work in each, times what a worker in that kind adds in the countries that tell them apart (the middle country). Where we have no count of the workers, the usual size of each kind counts instead.\n\nWhere a country gives only one sum for mining, electricity and water, mining is told by what oil, gas, coal and ores earn there, as the World Bank estimates it.',
+    'The country reports its value added by section, such as trade, finance or manufacturing. A section can hold more than one of our kinds of business: trade holds wholesale and shops, finance holds banks and insurers. The section keeps the size that the country reports.\n\nInside a section\nThe kinds of business share it by how many people work in each, times what a worker in that kind adds in the countries that tell them apart (the middle country). Where we have no count of the workers, the usual size of each kind counts instead. Where the newest labour survey finds nobody in a kind of business, its older surveys count too. If none of them finds anybody, we take no more than half of the smallest kind that the survey does count. If there is only one survey and nearly every country with a similar income has people there, we take their part of the section.\n\nWhere a country gives only one sum for mining, electricity and water, mining is told by what oil, gas, coal and ores earn there, as the World Bank estimates it.',
   formula:
     'value added of a kind = section / GDP * (workers of the kind * what one of them adds elsewhere) / the same summed over the section',
   inputs: ['employment_by_sector', 'sector_value_added'],
@@ -2804,7 +2822,7 @@ export const sectorUn: Method = {
   id: 'm_sector_un',
   title: 'Kinds of business from the seven branches of the UN',
   explanation:
-    'This country does not report its sections. The UN publishes for every country how much farming, mining with electricity and water, manufacturing, building, trade with hotels and restaurants, transport with communication, and all other services add to GDP. Each branch keeps that size.\n\nInside a branch\nThe kinds of business share the branch by how many people work in each, times what a worker in that kind adds in the countries that tell them apart (the middle country). Where we have no count of the workers, the usual size of each kind counts instead.\n\nMining, electricity and water\nAn oil well adds a lot with few workers, so workers say little here. The World Bank estimates what oil, gas, coal and ores earn above their cost. Utilities take what this many workers usually add there. What is left of the branch is mining where the ground earns 1% of GDP or more, and power from rivers and the like where it earns less.\n\nWhat it can’t say\nSplits inside a branch are a reasoned guess. We tried it on the 78 countries that report each section themselves. The middle one is 0.5 points of GDP off in mining, 1.6 in banks and insurers and 2.4 in real estate. A place that lives from banks is further off.',
+    'This country does not report its sections. The UN publishes for every country how much farming, mining with electricity and water, manufacturing, building, trade with hotels and restaurants, transport with communication, and all other services add to GDP. Each branch keeps that size.\n\nInside a branch\nThe kinds of business share the branch by how many people work in each, times what a worker in that kind adds in the countries that tell them apart (the middle country). Where we have no count of the workers, the usual size of each kind counts instead. Where the newest labour survey finds nobody in a kind of business, its older surveys count too. If none of them finds anybody, we take no more than half of the smallest kind that the survey does count. If there is only one survey and nearly every country with a similar income has people there, we take their part of the section.\n\nMining, electricity and water\nAn oil well adds a lot with few workers, so workers say little here. The World Bank estimates what oil, gas, coal and ores earn above their cost. Utilities take what this many workers usually add there. What is left of the branch is mining where the ground earns 1% of GDP or more, and power from rivers and the like where it earns less.\n\nWhat it can’t say\nSplits inside a branch are a reasoned guess. We tried it on the 78 countries that report each section themselves. The middle one is 0.5 points of GDP off in mining, 1.6 in banks and insurers and 2.4 in real estate. A place that lives from banks is further off.',
   formula:
     'value added of a kind = branch / GDP * (workers of the kind * what one of them adds elsewhere) / the same summed over the branch; in mining, what the ground earns takes the place of the workers',
   inputs: ['employment_by_sector', 'sector_value_added', 'resource_rents_share_gdp'],
@@ -5847,7 +5865,7 @@ export const worldWeightedMean: Method = {
   id: 'world_weighted_mean',
   title: 'The world from its countries',
   explanation:
-    'For the world as a whole we average the countries that have the number. Big countries count more: by people at work for job and pay figures, by population for crime, savings and trust, by output for money figures.',
+    'For the world as a whole we average the countries that have the number. Big countries count more: by people at work for job and pay figures, by population for crime, savings and trust, by output for money figures.\n\nWhich countries\nCountries that we simulate always count, also with an estimate. Small places that are only on the map count where they have a figure of their own. We guess nothing for them, as a guess would only repeat what the others say. Each figure says how many countries are in it and what part of the world they are.',
   formula: 'sum(weight x value) / sum(weight)',
   inputs: ['employment', 'workforce', 'population', 'gdp'],
   maths: {

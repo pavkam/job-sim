@@ -551,6 +551,7 @@ export const france = countryModel({
     buysFrom: table.industries.buysFrom.FRA,
     soldToHouseholds: table.industries.soldToHouseholds.FRA,
     soldToTheState: table.industries.soldToTheState.FRA,
+    childCareByState: estimatedBy(method.childCareEurope),
     soldAsInvestment: table.industries.soldAsInvestment.FRA,
     soldAbroad: table.industries.soldAbroad.FRA,
     groups: estimatedBy(method.groupBySector),

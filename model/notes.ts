@@ -810,18 +810,20 @@ export const sectorValueAdded12 =
 export const sectorValueAdded13 =
   'The country reports other services as 2.7% of GDP; inside it split by workers and what a worker adds in this kind of business elsewhere.';
 export const sectorValueAdded14 =
-  'The country reports professional services as 0.5% of GDP; inside it split by workers and what a worker adds in this kind of business elsewhere.';
+  'The country reports professional services as 0.5% of GDP; inside it split by workers and what a worker adds in this kind of business elsewhere. One worker here counts as 0.71 of the average one, the middle of 33 countries';
 export const sectorValueAdded15 =
-  'TiVA gives G as one group; split by the number of people who work in each part.';
+  'The country reports professional services as 0.5% of GDP; inside it split by workers and what a worker adds in this kind of business elsewhere. One worker here counts as 1.09 of the average one, the middle of 33 countries';
 export const sectorValueAdded16 =
-  'TiVA gives I as one group; split by the number of people who work in each part.';
+  'TiVA gives G as one group; split by the number of people who work in each part.';
 export const sectorValueAdded17 =
-  'TiVA gives K as one group; split by the number of people who work in each part.';
+  'TiVA gives I as one group; split by the number of people who work in each part.';
 export const sectorValueAdded18 =
-  'TiVA gives M as one group; split by the number of people who work in each part.';
+  'TiVA gives K as one group; split by the number of people who work in each part.';
 export const sectorValueAdded19 =
-  'TiVA gives Q as one group; split by the number of people who work in each part.';
+  'TiVA gives M as one group; split by the number of people who work in each part.';
 export const sectorValueAdded20 =
+  'TiVA gives Q as one group; split by the number of people who work in each part.';
+export const sectorValueAdded21 =
   'TiVA tables are OECD estimates that bring national accounts and trade together.';
 export const suicideRate =
   'No published figure for this country. Estimated from similar countries (East Asia & Pacific, high income).';

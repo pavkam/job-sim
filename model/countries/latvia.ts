@@ -539,6 +539,7 @@ export const latvia = countryModel({
     buysFrom: table.industries.buysFrom.LVA,
     soldToHouseholds: table.industries.soldToHouseholds.LVA,
     soldToTheState: table.industries.soldToTheState.LVA,
+    childCareByState: estimatedBy(method.childCareEurope),
     soldAsInvestment: table.industries.soldAsInvestment.LVA,
     soldAbroad: table.industries.soldAbroad.LVA,
     groups: estimatedBy(method.groupBySectorCluster),

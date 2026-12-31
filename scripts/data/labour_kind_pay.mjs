@@ -16,7 +16,8 @@ const RAW = 'data/raw/kind_pay';
 const UA = 'Mozilla/5.0 (X11; Linux x86_64; rv:140.0) Gecko/20100101 Firefox/140.0';
 const ME = 'researcher-1';
 const NAME = 'labour_kind_pay';
-const today = new Date().toISOString().slice(0, 10);
+/** The day the tables were read, not the day this runs. */
+const today = '2026-12-30';
 const YEARS = [2015, 2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024];
 const EUROSTAT = 'https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nama_10_a64?format=JSON&unit=CP_MNAC&na_item=D1&na_item=B1G&sinceTimePeriod=2019';
 const ILO = (id) => 'https://rplumber.ilo.org/data/indicator/?id=' + id + '&type=code&sex=SEX_T&timefrom=2015&format=.csv.gz';
@@ -230,7 +231,10 @@ const known = (indicator) => {
   return out;
 };
 const [added, workers, gdp, workforce, labourShare] = ['sector_value_added', 'employment_by_sector', 'gdp', 'workforce', 'labour_share'].map(known);
-const places = countries.map((c) => c.iso3).filter((iso) => iso !== 'WLD' && labourShare.has(iso + '|') && gdp.has(iso + '|') && KINDS.some((k) => added.has(iso + '|' + k.id)));
+const places = countries.map((c) => c.iso3).filter((iso) => iso !== 'WLD' && gdp.has(iso + '|') && KINDS.some((k) => added.has(iso + '|' + k.id)));
+
+/** Places that are only on the map have no part of pay in GDP. They keep what their own accounts say, and nothing is guessed for them. */
+const simulated = places.filter((iso) => labourShare.has(iso + '|'));
 
 const HEAD = {
   facts: ['iso3', 'indicator', 'category', 'value', 'unit', 'year', 'source_id', 'locator', 'quality', 'method_id', 'note'],
@@ -296,7 +300,7 @@ for (const iso of places) {
 for (const indicator of [PAY, OWN]) {
   for (const kind of KINDS) {
     const values = direct[indicator].get(kind.id);
-    for (const iso of places.filter((p) => !values.has(p))) {
+    for (const iso of simulated.filter((p) => !values.has(p))) {
       const from = donors(iso, values, meta);
       tally[indicator === PAY ? 'fill' : 'filledOwn']++;
       record(iso, indicator, kind.id, median(from.d.map((d) => d.v)), Number(today.slice(0, 4)), 'ours_fill', 'Median of ' + from.d.length + ' countries: ' + from.label, 'estimated', 'm_fill_median', '');
@@ -304,12 +308,13 @@ for (const indicator of [PAY, OWN]) {
     }
     // The world: all pay over all that is added, and all who work for themselves over all workers.
     let [top, bottom] = [0, 0];
-    for (const iso of places) {
+    const counted = places.filter((iso) => records.has([iso, indicator, kind.id].join('|')));
+    for (const iso of counted) {
       const weight = indicator === PAY ? (added.get(iso + '|' + kind.id) ?? 0) * gdp.get(iso + '|') : (workers.get(iso + '|' + kind.id) ?? 0) * (workforce.get(iso + '|') ?? 0);
       top += weight * records.get([iso, indicator, kind.id].join('|')).value;
       bottom += weight;
     }
-    record('WLD', indicator, kind.id, top / bottom, Number(today.slice(0, 4)), 'ours_kind_sum', 'All ' + places.length + ' countries together', 'estimated', 'm_kind_pay_world', '');
+    record('WLD', indicator, kind.id, top / bottom, Number(today.slice(0, 4)), 'ours_kind_sum', 'All ' + counted.length + ' countries together', 'estimated', 'm_kind_pay_world', '');
     check('WLD', indicator, kind.id, 'second_source', 'no_second_source', 'Our own sum over countries');
   }
 }

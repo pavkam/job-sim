@@ -577,6 +577,7 @@ export const slovakia = countryModel({
     buysFrom: table.industries.buysFrom.SVK,
     soldToHouseholds: table.industries.soldToHouseholds.SVK,
     soldToTheState: table.industries.soldToTheState.SVK,
+    childCareByState: estimatedBy(method.childCareEurope),
     soldAsInvestment: table.industries.soldAsInvestment.SVK,
     soldAbroad: table.industries.soldAbroad.SVK,
     groups: estimatedBy(method.groupBySector),

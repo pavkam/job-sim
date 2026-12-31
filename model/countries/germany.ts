@@ -680,6 +680,7 @@ export const germany = countryModel({
     buysFrom: table.industries.buysFrom.DEU,
     soldToHouseholds: table.industries.soldToHouseholds.DEU,
     soldToTheState: table.industries.soldToTheState.DEU,
+    childCareByState: estimatedBy(method.childCareEurope),
     soldAsInvestment: table.industries.soldAsInvestment.DEU,
     soldAbroad: table.industries.soldAbroad.DEU,
     groups: estimatedBy(method.groupBySectorCluster),

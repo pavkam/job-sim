@@ -587,6 +587,7 @@ export const denmark = countryModel({
     buysFrom: table.industries.buysFrom.DNK,
     soldToHouseholds: table.industries.soldToHouseholds.DNK,
     soldToTheState: table.industries.soldToTheState.DNK,
+    childCareByState: estimatedBy(method.childCareEurope),
     soldAsInvestment: table.industries.soldAsInvestment.DNK,
     soldAbroad: table.industries.soldAbroad.DNK,
     groups: estimatedBy(method.groupBySectorCluster),

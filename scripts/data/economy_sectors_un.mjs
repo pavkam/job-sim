@@ -13,8 +13,11 @@
 // where they have figures of the country. RESUME=1 uses the saved downloads. Downloads are parsed, never executed.
 import { readAma } from './lib/ama.mjs';
 import { toCsv } from './lib/csv.mjs';
+import { fewPeople } from './lib/few-people.mjs';
 import { median } from './lib/fill.mjs';
+import { tells } from './lib/per-worker.mjs';
 import { readRents, wdi } from './lib/rents.mjs';
+import { partIn, surveysOf } from './lib/surveys.mjs';
 import { readAccounts } from './lib/undata.mjs';
 import { readFileSync, readTable, readdirSync, save, writeFileSync } from './lib/tables.mjs';
 
@@ -55,12 +58,12 @@ for (const f of ['labour_more', 'labour_japan', 'economy_sectors_tiva']) {
     (jobs.get(r.iso3) ?? jobs.set(r.iso3, {}).get(r.iso3))[r.category] = Number(r.value);
   }
 }
-const own = va.filter((r) => r.quality === 'measured');
+const own = va.filter(tells);
 const perWorker = {};
 const usual = {};
 for (const s of SECTORS) {
   const mine = va.filter((r) => r.category === s && (r.source_id === 'eurostat_nama' || r.source_id === 'oecd_nasu'));
-  const list = own.some((r) => r.category === s) ? mine.filter((r) => r.quality === 'measured') : mine;
+  const list = own.some((r) => r.category === s) ? mine.filter(tells) : mine;
   perWorker[s] = median(list.map((r) => Number(r.value) / (jobs.get(r.iso3)?.[s] ?? NaN)).filter((x) => Number.isFinite(x) && x > 0));
   usual[s] = median(list.map((r) => Number(r.value)).filter((x) => x > 0));
 }
@@ -209,7 +212,21 @@ for (const [iso, list] of accounts) {
 }
 
 const meta = new Map(readTable('data/taxonomy/countries.csv').map((r) => [r.iso3, r]));
-const weightIn = (iso) => (s) => (jobs.get(iso)?.[s] > 0 ? jobs.get(iso)[s] * perWorker[s] : usual[s]);
+const surveyed = new Set(readTable('data/facts/labour_more.csv').filter((r) => r.indicator === 'employment_by_sector' && r.method_id === 'm_sector_split_own').map((r) => r.iso3));
+/** People in a kind of business in which the newest survey of the country finds nobody. */
+const few = (iso, s) => {
+  const { sectors } = Object.values(SECTION).find((one) => one.sectors.includes(s));
+  const all = (where) => sectors.reduce((a, k) => a + (jobs.get(where)[k] ?? 0), 0);
+  const similar = [...surveyed].filter((other) => other !== iso && meta.get(other)?.income_level === meta.get(iso)?.income_level && all(other) > 0);
+  return fewPeople({
+    surveys: surveysOf(iso).map((survey) => ({ year: survey.year, part: partIn(survey, s, sectors) })).filter(({ part }) => part !== undefined),
+    similar: similar.map((other) => (jobs.get(other)[s] ?? 0) / all(other)),
+    section: all(iso),
+    smallest: Math.min(...Object.values(jobs.get(iso)).filter((x) => x > 0)),
+  }).people;
+};
+/** The usual size counts only for places without any survey. A survey that finds nobody means few people, not the car plants of a rich country. */
+const weightIn = (iso) => (s) => (jobs.has(iso) ? (jobs.get(iso)[s] || few(iso, s)) * perWorker[s] : usual[s]);
 
 /** The first choice: the sections that the country reports. Returns the shares and how each came about. */
 const byAccounts = (iso, { parts, year, series }) => {
@@ -378,11 +395,11 @@ writeFileSync('data/sources/economy_sectors_un.csv', toCsv(['source_id', 'title'
 ]));
 writeFileSync('data/methods/economy_sectors_un.csv', toCsv(['method_id', 'title', 'explanation', 'formula', 'inputs'], [
   { method_id: 'm_sector_accounts', title: 'Kinds of business inside a section of the country\u2019s own accounts',
-    explanation: 'The country reports its value added by section, such as trade, finance or manufacturing. A section can hold more than one of our kinds of business: trade holds wholesale and shops, finance holds banks and insurers. The section keeps the size that the country reports.\n\nInside a section\nThe kinds of business share it by how many people work in each, times what a worker in that kind adds in the countries that tell them apart (the middle country). Where we have no count of the workers, the usual size of each kind counts instead.\n\nWhere a country gives only one sum for mining, electricity and water, mining is told by what oil, gas, coal and ores earn there, as the World Bank estimates it.',
+    explanation: 'The country reports its value added by section, such as trade, finance or manufacturing. A section can hold more than one of our kinds of business: trade holds wholesale and shops, finance holds banks and insurers. The section keeps the size that the country reports.\n\nInside a section\nThe kinds of business share it by how many people work in each, times what a worker in that kind adds in the countries that tell them apart (the middle country). Where we have no count of the workers, the usual size of each kind counts instead. Where the newest labour survey finds nobody in a kind of business, its older surveys count too. If none of them finds anybody, we take no more than half of the smallest kind that the survey does count. If there is only one survey and nearly every country with a similar income has people there, we take their part of the section.\n\nWhere a country gives only one sum for mining, electricity and water, mining is told by what oil, gas, coal and ores earn there, as the World Bank estimates it.',
     formula: 'value added of a kind = section / GDP * (workers of the kind * what one of them adds elsewhere) / the same summed over the section',
     inputs: 'employment_by_sector|sector_value_added' },
   { method_id: 'm_sector_un', title: 'Kinds of business from the seven branches of the UN',
-    explanation: 'This country does not report its sections. The UN publishes for every country how much farming, mining with electricity and water, manufacturing, building, trade with hotels and restaurants, transport with communication, and all other services add to GDP. Each branch keeps that size.\n\nInside a branch\nThe kinds of business share the branch by how many people work in each, times what a worker in that kind adds in the countries that tell them apart (the middle country). Where we have no count of the workers, the usual size of each kind counts instead.\n\nMining, electricity and water\nAn oil well adds a lot with few workers, so workers say little here. The World Bank estimates what oil, gas, coal and ores earn above their cost. Utilities take what this many workers usually add there. What is left of the branch is mining where the ground earns 1% of GDP or more, and power from rivers and the like where it earns less.\n\nWhat it can\u2019t say\nSplits inside a branch are a reasoned guess. We tried it on the ' + tried.length + ' countries that report each section themselves. The middle one is ' + middle('mining') + ' points of GDP off in mining, ' + middle('banks') + ' in banks and insurers and ' + middle('homes') + ' in real estate. A place that lives from banks is further off.',
+    explanation: 'This country does not report its sections. The UN publishes for every country how much farming, mining with electricity and water, manufacturing, building, trade with hotels and restaurants, transport with communication, and all other services add to GDP. Each branch keeps that size.\n\nInside a branch\nThe kinds of business share the branch by how many people work in each, times what a worker in that kind adds in the countries that tell them apart (the middle country). Where we have no count of the workers, the usual size of each kind counts instead. Where the newest labour survey finds nobody in a kind of business, its older surveys count too. If none of them finds anybody, we take no more than half of the smallest kind that the survey does count. If there is only one survey and nearly every country with a similar income has people there, we take their part of the section.\n\nMining, electricity and water\nAn oil well adds a lot with few workers, so workers say little here. The World Bank estimates what oil, gas, coal and ores earn above their cost. Utilities take what this many workers usually add there. What is left of the branch is mining where the ground earns 1% of GDP or more, and power from rivers and the like where it earns less.\n\nWhat it can\u2019t say\nSplits inside a branch are a reasoned guess. We tried it on the ' + tried.length + ' countries that report each section themselves. The middle one is ' + middle('mining') + ' points of GDP off in mining, ' + middle('banks') + ' in banks and insurers and ' + middle('homes') + ' in real estate. A place that lives from banks is further off.',
     formula: 'value added of a kind = branch / GDP * (workers of the kind * what one of them adds elsewhere) / the same summed over the branch; in mining, what the ground earns takes the place of the workers',
     inputs: 'employment_by_sector|sector_value_added|resource_rents_share_gdp' },
 ]));

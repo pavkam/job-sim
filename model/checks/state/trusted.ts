@@ -238,8 +238,26 @@ export const trusted: readonly Check[] = [
   check(
     'range',
     'no_second_source',
+    'researcher-1',
+    '2026-12-31',
+    'from 4 peers, between 0.24 and 0.415',
+  )
+    .own()
+    .of({ TWN: 'whole' }),
+  check(
+    'range',
+    'no_second_source',
     'researcher-3',
     '2026-12-30',
+    'between the lowest (0.186) and highest (0.619) country; no published world figure read',
+  )
+    .own()
+    .of({ WLD: 'whole' }),
+  check(
+    'range',
+    'no_second_source',
+    'researcher-1',
+    '2026-12-31',
     'between the lowest (0.186) and highest (0.619) country; no published world figure read',
   )
     .own()

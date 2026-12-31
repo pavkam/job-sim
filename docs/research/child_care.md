@@ -2,7 +2,7 @@
 
 2026-12-31. Our kind of business `social_care` (ISIC 87 and 88) holds care homes, help for old and disabled people, and child care. They live by different rules. Who needs a place for a child depends on whether the parents work ([the rule](../model/need.md)), and [in the American slump of 2008](care_work.md) child care stood still while care for the old grew.
 
-**In short.** In the United States one in five people in social care looks after children. They bring in 12% of what social care sells. The state pays about 23% of child care, or about 41% if Head Start counts. A third of those who look after children work alone. No other country is worked out yet. The others borrow the American figures, marked as estimates, except for what the state pays: there we have no number, because the American one would be far too low for Europe.
+**In short.** In the United States one in five people in social care looks after children. They bring in 12% of what social care sells. The state pays about 23% of child care, or about 41% if Head Start counts. A third of those who look after children work alone. Other countries borrow the American figures, marked as estimates, except for what the state pays. That is worked out for thirteen countries of Europe, from 38% in Italy to 96% in Iceland. Elsewhere we have no number.
 
 Made by `scripts/data/child_care.mjs`.
 
@@ -20,10 +20,25 @@ Made by `scripts/data/child_care.mjs`.
 - **Who pays is the weaker figure.** The OECD says that it may miss what single states and towns spend. Lower taxes for parents aren't in it. And 2021 was a year of the pandemic, with extra money for child care.
 - **Head Start** had a budget of 10.6 billion dollars in 2022 ([Administration for Children and Families](https://acf.gov/sites/default/files/documents/olab/fy-2024-congressional-justification.pdf), PDF p. 148). The OECD counts it as preschool. Many of its centres are child care in the list of industries. So 23% is the low end and 41% the high one.
 
-## Europe: a first look, not entered
-Eurostat has what the state spends on child day care (ESSPROS) and how much of their budget households spend on it (weights of consumer prices). Together they put the part of the state at 80% in the European Union in 2024, 83% in Germany, 84% in France, 58% in the Netherlands and 33% in Italy.
+## Europe: who pays
+Made by `scripts/data/child_care_europe.mjs`. The state’s part is what it pays, over what it and the parents pay. The OECD has the state’s spending on child care, apart from preschool. What parents pay follows from the weight of child care in Eurostat’s price index, times all that households spend. All for 2021.
 
-We didn't enter them, for three reasons:
-- **Preschool may be in it.** Child day care is "shelter and board provided to pre-school children during the day", with an age limit by the law of each country ([ESSPROS manual 2019](https://ec.europa.eu/eurostat/web/products-manuals-and-guidelines/-/ks-gq-19-014), paragraph 58). For Germany in 2021 the OECD has 0.20% of GDP for child care and 0.63% for preschool. Eurostat has 1.04% for child day care alone.
-- **Compared with what social care makes, it comes out too large in some countries,** in Romania at several times all of it. So the money goes to businesses that are counted elsewhere.
-- **Zeros look like gaps.** Spain, Malta and Estonia show no spending by households.
+| Country | State pays | With preschool | By Eurostat’s own count of day care |
+| --- | --- | --- | --- |
+| Iceland | 96% | 98% | 96% |
+| France | 87% | 93% | 87% |
+| Lithuania | 85% | 97% | 84% |
+| Sweden | 80% | 87% | 81% |
+| Latvia | 79% | 96% | 81% |
+| Hungary | 78% | 94% | 78% |
+| Finland | 73% | 83% | 82% |
+| Slovakia | 66% | 92% | 16% |
+| Belgium | 65% | 92% | 65% |
+| Netherlands | 62% | 76% | 61% |
+| Germany | 57% | 84% | 87% |
+| Denmark | 53% | 65% | 65% |
+| Italy | 38% | 79% | 40% |
+
+- **We use the first column, the low end.** Parents’ part can hold fees for kindergartens that the OECD counts as preschool. The state’s part doesn’t hold that money. The second column is the high end.
+- **Eurostat agrees within a tenth in nine of thirteen.** Its count (ESSPROS, child day care) holds preschool in some countries, so it is higher in Germany, Denmark and Finland. In Slovakia it is far lower, and we did not find out why.
+- **No figure** for Spain and Greece, where one of the two sides is empty or nearly so, for Norway and Switzerland, whose households’ part is missing, and for those where the OECD doesn’t tell child care from preschool, such as Austria, Poland and Portugal.

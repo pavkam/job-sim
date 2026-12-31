@@ -228,4 +228,13 @@ export const informal: readonly Check[] = [
   )
     .own()
     .of({ WLD: 'whole' }),
+  check(
+    'range',
+    'no_second_source',
+    'researcher-1',
+    '2026-12-31',
+    'between the lowest (0.00857) and highest (0.9847) country; no published world figure read',
+  )
+    .own()
+    .of({ WLD: 'whole' }),
 ];

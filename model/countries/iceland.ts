@@ -648,6 +648,7 @@ export const iceland = countryModel({
     ),
     workers: estimatedBy(method.sectorSplitOwn),
     soldToHouseholds: estimatedBy(method.fillMedian),
+    childCareByState: estimatedBy(method.childCareEurope),
     soldAbroad: table.industries.soldAbroad.ISL,
     groups: estimatedBy(method.groupBySectorCluster),
     buildsFor: withRest(

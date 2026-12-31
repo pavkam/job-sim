@@ -253,4 +253,13 @@ export const deathsOfWorkingAge: readonly Check[] = [
   )
     .own()
     .of({ TWN: 'whole' }),
+  check(
+    'range',
+    'no_second_source',
+    'researcher-1',
+    '2026-12-31',
+    'from 4 peers, between 83.7 and 115.3',
+  )
+    .own()
+    .of({ TWN: 'whole' }),
 ];

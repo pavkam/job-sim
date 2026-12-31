@@ -270,7 +270,7 @@ export const wholeWorld: World = {
       from.workSurveys.at(
         'mean of 180 countries weighted by employment (153 of them published, the rest our estimates)',
         2025,
-        'The world as the weighted average of the countries in this project',
+        'The average of 180 countries, with 99.2% of the world’s people at work',
       ),
     ),
     findWorkInAMonth: estimated(
@@ -279,7 +279,7 @@ export const wholeWorld: World = {
       from.teamLabourGroups.at(
         'mean of 180 countries weighted by employment (35 of them published, the rest our estimates)',
         2026,
-        'The world as the weighted average of the countries in this project',
+        'The average of 180 countries, with 99.2% of the world’s people at work',
       ),
     ),
     takePart: modelled(
@@ -296,7 +296,7 @@ export const wholeWorld: World = {
       from.workSurveys.at(
         'mean of 180 countries weighted by employment (129 of them published, the rest our estimates)',
         2025,
-        'The world as the weighted average of the countries in this project',
+        'The average of 180 countries, with 99.2% of the world’s people at work',
       ),
     ),
     informal: estimated(
@@ -305,7 +305,7 @@ export const wholeWorld: World = {
       from.workSurveys.at(
         'mean of 180 countries weighted by employment (135 of them published, the rest our estimates)',
         2025,
-        'The world as the weighted average of the countries in this project',
+        'The average of 180 countries, with 99.2% of the world’s people at work',
       ),
     ),
     averagePay: estimated(
@@ -314,7 +314,7 @@ export const wholeWorld: World = {
       from.ilostatEarnings.at(
         'mean of 180 countries weighted by employment (96 of them published, the rest our estimates)',
         2025,
-        'The world as the weighted average of the countries in this project',
+        'The average of 180 countries, with 99.2% of the world’s people at work',
       ),
     ),
     readyForAi: estimated(
@@ -341,13 +341,24 @@ export const wholeWorld: World = {
     ),
     payOfGroups: estimated(
       ratio(
-        row(GROUPS)([0.725533, 0.991864, 0.880235, 0.828639, 1.48044, 1.19501, 1.6275, 2.48344]),
+        row(GROUPS)([0.733619, 1.00345, 0.889538, 0.829768, 1.46591, 1.20349, 1.61828, 2.48728]),
       ),
       method.worldWeightedMean,
       from.ilostatEarnings.at(
         'mean of 180 countries weighted by employment (0 of them published, the rest our estimates)',
         2025,
-        'The world as the weighted average of the countries in this project',
+        words('The average of 180 countries, with 99.2% of the world’s people at ', {
+          farming:
+            'work. Before 2026-12-31 it was 0.725533, the mean of 180 countries weighted by employment',
+          factory:
+            'work. Before 2026-12-31 it was 0.991864, the mean of 180 countries weighted by employment',
+          trades:
+            'work. Before 2026-12-31 it was 0.880235, the mean of 180 countries weighted by employment',
+          knowledge:
+            'work. Before 2026-12-31 it was 1.6275, the mean of 180 countries weighted by employment',
+          care: 'work. Before 2026-12-31 it was 1.48044, the mean of 180 countries weighted by employment',
+          rest: 'work',
+        }),
       ),
     ),
   },
@@ -419,7 +430,7 @@ export const wholeWorld: World = {
       from.ourFill.at(
         'mean of 180 countries weighted by employment (50 of them published, the rest our estimates)',
         2026,
-        'The world as the weighted average of the countries in this project',
+        'The average of 180 countries, with 99.2% of the world’s people at work',
       ),
     ),
     benefitReaches: estimated(
@@ -639,12 +650,12 @@ export const wholeWorld: World = {
       ),
     ),
     trusted: estimated(
-      share(0.37784),
+      share(0.377794),
       method.worldWeightedMean,
       from.oecdTrustSurvey.at(
-        'mean of 218 countries weighted by population (32 of them published, the rest our estimates)',
+        'mean of 180 countries weighted by population (32 of them published, the rest our estimates)',
         2023,
-        'The world as the weighted average of the countries in this project',
+        'The average of 180 countries, with 99.0% of the world’s people',
       ),
     ),
     stateOwesTo: estimated(
@@ -738,12 +749,12 @@ export const wholeWorld: World = {
       ),
     ),
     officeLoans: estimated(
-      ofGdp(0.13338),
+      ofGdp(0.133433),
       method.worldWeightedMean,
       from.worldBank.at(
-        'mean of 215 countries weighted by gdp (0 of them published, the rest our estimates)',
+        'mean of 193 countries weighted by gdp (0 of them published, the rest our estimates)',
         2026,
-        'The world as the weighted average of the countries in this project',
+        'The average of 193 countries, with 99.7% of the world’s GDP',
       ),
     ),
     officesEmpty: estimated(
@@ -932,8 +943,9 @@ export const wholeWorld: World = {
         ofGdp(
           row(columns2)([
             0.02642, 0.025633, 0.022821, 0.035953, 0.038542, 0.025299, 0.026261, 0.054251, 0.062124,
-            0.026402, 0.019579, 0.0055366, 0.01607, 0.04763, 0.041777, 0.007145, 0.099581,
-            0.0098392, 0.03421, 0.034456, 0.06223, 0.052224, 0.047167, 0.010636, 0.012374, 0.013872,
+            0.026402, 0.019579, 0.0055366, 0.01607, 0.04763, 0.040552, 0.0069356, 0.096662,
+            0.011757, 0.043473, 0.033446, 0.060406, 0.050693, 0.045785, 0.010324, 0.012011,
+            0.013465,
           ]),
         ),
         method.sectorUn,
@@ -959,6 +971,10 @@ export const wholeWorld: World = {
               'The branch, trade, hotels and restaurants, is 13.8% of GDP; inside it split by workers and what a worker adds in this kind of business elsewhere.',
             'transport logistics info_comms':
               'The branch, transport and communication, is 9.3% of GDP; inside it split by workers and what a worker adds in this kind of business elsewhere.',
+            legal_account:
+              'The branch, all other services, is 42.5% of GDP; inside it split by workers and what a worker adds in this kind of business elsewhere. Nobody counted the workers, so it counts as 1.06% of GDP, the middle of 33 countries',
+            prof_other:
+              'The branch, all other services, is 42.5% of GDP; inside it split by workers and what a worker adds in this kind of business elsewhere. Nobody counted the workers, so it counts as 3.91% of GDP, the middle of 33 countries',
             rest: 'The branch, all other services, is 42.5% of GDP; inside it split by workers and what a worker adds in this kind of business elsewhere.',
           }),
         ),
@@ -967,24 +983,43 @@ export const wholeWorld: World = {
     paysEmployees: estimated(
       ratio(
         row(INDUSTRIES)([
-          0.1637, 0.1682, 0.3966, 0.4015, 0.344, 0.4582, 0.4486, 0.3104, 0.5502, 0.4716, 0.4528,
-          0.4251, 0.5671, 0.4968, 0.5755, 0.4883, 0.4492, 0.3912, 0.05277, 0.5563, 0.6443, 0.5932,
-          0.7591, 0.8338, 0.7582, 0.8698, 0.5421, 0.6406,
+          0.1637, 0.1682, 0.3962, 0.4012, 0.3439, 0.4581, 0.4491, 0.3104, 0.5502, 0.4736, 0.4513,
+          0.4252, 0.5673, 0.4969, 0.5754, 0.4883, 0.4494, 0.3915, 0.05277, 0.5559, 0.6445, 0.5944,
+          0.7591, 0.8338, 0.7581, 0.8703, 0.5421, 0.6405,
         ]),
       ),
       method.kindPayWorld,
-      from.oursKindSum.at('All 214 countries together', 2026),
+      from.oursKindSum.at(
+        words(
+          'All ',
+          {
+            utilities: '189',
+            'mining admin_support': '190',
+            rest: '191',
+            personal_household: '192',
+          },
+          ' countries together',
+        ),
+        2026,
+      ),
     ),
     workForThemselves: estimated(
       share(
         row(INDUSTRIES)([
-          0.8675, 0.2104, 0.3939, 0.4162, 0.1956, 0.2587, 0.1011, 0.1035, 0.3604, 0.3606, 0.5811,
-          0.4853, 0.1378, 0.1165, 0.4526, 0.1211, 0.07273, 0.06758, 0.3314, 0.273, 0.2592, 0.1639,
+          0.8675, 0.2104, 0.3939, 0.4162, 0.1956, 0.2587, 0.1011, 0.1035, 0.3604, 0.3537, 0.5844,
+          0.4853, 0.1378, 0.1165, 0.4526, 0.1211, 0.0733, 0.06468, 0.3314, 0.2731, 0.2591, 0.1639,
           0.008942, 0.05378, 0.08816, 0.05611, 0.2611, 0.3879,
         ]),
       ),
       method.kindPayWorld,
-      from.oursKindSum.at('All 214 countries together', 2026),
+      from.oursKindSum.at(
+        words(
+          'All ',
+          { 'mining real_estate': '190', 'utilities arts_sport': '191', rest: '192' },
+          ' countries together',
+        ),
+        2026,
+      ),
     ),
     workers: estimated(
       share(
@@ -1008,7 +1043,7 @@ export const wholeWorld: World = {
           ' of them published, the rest our estimates)',
         ),
         2026,
-        'The world as the weighted average of the countries in this project',
+        'The average of 180 countries, with 99.2% of the world’s people at work',
       ),
     ),
     buysFrom: worldSupply,
@@ -1387,21 +1422,21 @@ export const wholeWorld: World = {
       ),
     ),
     lostToCrime: estimated(
-      ofGdp(0.0000636382),
+      ofGdp(0.0000636381),
       method.worldWeightedMean,
       from.bkaPks2024T07.at(
-        'mean of 215 countries weighted by gdp (0 of them published, the rest our estimates)',
+        'mean of 182 countries weighted by gdp (0 of them published, the rest our estimates)',
         2024,
-        'The world as the weighted average of the countries in this project',
+        'The average of 182 countries, with 99.7% of the world’s GDP',
       ),
     ),
     theftInsured: estimated(
       ofGdp(0.000106858),
       method.worldWeightedMean,
       from.bkaPks2024T07.at(
-        'mean of 215 countries weighted by gdp (0 of them published, the rest our estimates)',
+        'mean of 182 countries weighted by gdp (0 of them published, the rest our estimates)',
         2024,
-        'The world as the weighted average of the countries in this project',
+        'The average of 182 countries, with 99.7% of the world’s GDP',
       ),
     ),
     capital: estimated(
@@ -1901,12 +1936,12 @@ export const wholeWorld: World = {
       ),
     ),
     savingsLast: estimated(
-      months(1.86875),
+      months(1.87157),
       method.worldWeightedMean,
       from.wbFindex.at(
-        'mean of 218 countries weighted by population (0 of them published, the rest our estimates)',
+        'mean of 180 countries weighted by population (0 of them published, the rest our estimates)',
         2024,
-        'The world as the weighted average of the countries in this project',
+        'The average of 180 countries, with 99.0% of the world’s people',
       ),
     ),
     mortgages: estimated(
@@ -1987,12 +2022,12 @@ export const wholeWorld: World = {
       from.fedScfPanel2009.at('The United States, 2007 to 2009', 2009, note.becomesShortOfMoney),
     ),
     mortgagesUnpaid: estimated(
-      share(0.0268779),
+      share(0.026828),
       method.worldWeightedMean,
       from.worldBank.at(
-        'mean of 218 countries weighted by population (30 of them published, the rest our estimates)',
+        'mean of 194 countries weighted by population (30 of them published, the rest our estimates)',
         2026,
-        'The world as the weighted average of the countries in this project',
+        'The average of 194 countries, with 99.2% of the world’s people',
       ),
     ),
     eatOutCheaply: estimated(
@@ -2144,12 +2179,12 @@ export const wholeWorld: World = {
       from.wbWdiHomicide.at('World Bank WDI indicator VC.IHR.PSRC.P5', 2023, note.homicideRate3),
     ),
     thefts: estimated(
-      per100k(692.739),
+      per100k(691.149),
       method.worldWeightedMean,
       from.eurostatCrimOffCat.at(
-        'mean of 218 countries weighted by population (33 of them published, the rest our estimates)',
+        'mean of 182 countries weighted by population (33 of them published, the rest our estimates)',
         2024,
-        'The world as the weighted average of the countries in this project',
+        'The average of 182 countries, with 99.1% of the world’s people',
       ),
     ),
   },

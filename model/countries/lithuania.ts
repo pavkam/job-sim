@@ -535,6 +535,7 @@ export const lithuania = countryModel({
       estimatedBy(method.fillMedian),
     ),
     soldToTheState: table.industries.soldToTheState.LTU,
+    childCareByState: estimatedBy(method.childCareEurope),
     soldAsInvestment: table.industries.soldAsInvestment.LTU,
     soldAbroad: table.industries.soldAbroad.LTU,
     groups: estimatedBy(method.groupBySectorCluster),
