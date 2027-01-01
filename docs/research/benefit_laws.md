@@ -2,6 +2,8 @@
 
 Script: `scripts/data/benefit_laws.mjs`, then `scripts/data/economy_fill.mjs`. Read on 30 December 2026. Indicators: `benefit_replacement`, `benefit_months` (both read by the engine) and `benefit_steps` (new, not read yet).
 
+The [1 January 2027 comparison](checking_benefits.md) identifies later changes in Oman, Russia and Thailand. The table below describes the edition used for the calculation. The OECD duration column counts months at or above 90% of the second month's rate. Payment can continue at a lower rate.
+
 ## Why
 
 The OECD's tax-benefit model covers 39 countries. The other 198 places had the middle value of others: 59% of the pay for 9 months. In about 57 of them anybody has a right to a benefit, so only there the guess matters. We now read the rules of 27 countries. In Egypt and Indonesia they change nothing in a run yet, because the ILO counts nobody there who gets a benefit. For Indonesia that is out of date: the ILO's figure is of 2022, and the first benefits were paid in 2023.

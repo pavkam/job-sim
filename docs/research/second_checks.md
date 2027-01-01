@@ -11,6 +11,8 @@ On 1 January 2027 the build contained 340,914 facts. A different agent had compa
 
 The [build](../../scripts/build-data/coverage.ts) counts an independent comparison even if the two values disagree. An entry saying that no second source was found is useful information, but cannot count as a comparison. Among the 24,607 measured figures still to check, 10,497 have such an entry. Another search may yet find a source. The absence of that entry tells us nothing about whether one exists.
 
+The [assignment register](check_register.md) separates the two drafts, unsupported rents and expired checks so that each remaining figure has one review group. The rereads and calculations there leave the published count unchanged.
+
 ## Where to start
 
 Group the published country records by the table they came from. Check the [list of contributors](../../scripts/data/lib/entered.mjs) and the signature on later records before assigning work. Where two people wrote a table and the rows cannot be separated, neither can supply the independent check.
