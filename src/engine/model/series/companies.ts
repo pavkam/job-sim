@@ -26,6 +26,11 @@ export const COMPANIES_CAUSES = {
       ],
     },
     {
+      id: 'capital',
+      up: 'Banks have more capital to support new lending',
+      down: 'Banks lack capital and lend less to companies and home buyers',
+    },
+    {
       id: 'credit',
       up: 'Banks lend more',
       down: 'Banks lend less',

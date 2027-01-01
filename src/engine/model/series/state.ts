@@ -237,6 +237,11 @@ export const STATE_CAUSES = {
   // The central bank lends no more when the state borrows more. So these can get more while all the interest together falls.
   interestHere: [
     {
+      id: 'abroad',
+      up: 'Lenders here receive more interest from governments abroad',
+      down: 'Lenders here receive less interest from governments abroad',
+    },
+    {
       id: 'banks',
       up: 'Banks here get more on what the state owes them',
       down: 'Banks here get less on what the state owes them',

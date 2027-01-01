@@ -52,7 +52,7 @@ export interface PeopleNow {
   /** What owners have got so far of a change in profits after tax. Written by society. */
   readonly payoutMoved: number;
   /** What those who hold the state's debt here have more to spend from its interest, after tax, dollars a year. Written by that debt. */
-  readonly interestHere: number;
+  readonly interestHere: (month: number) => number;
   /** What a change in rents moves between tenants, landlords and the state. Written by tenants.ts. */
   readonly rent: Pick<RentNow, 'tenantsSpend' | 'landlordsCut' | 'taxLost'>;
   /** What is stolen from companies more than at the start, dollars a year. Those who steal have it. Written by theft. */

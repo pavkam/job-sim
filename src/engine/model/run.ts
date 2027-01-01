@@ -194,7 +194,7 @@ export function beginRun(
         { ...definition, money: { ...definition.money, currency } },
       ),
   });
-  const homes = beginHomes(setting, labour, () => prices.last()?.pricesAgainstLoans ?? 0);
+  const homes = beginHomes(setting, labour, prices);
   const companies = beginCompanies(setting, labour, prices, households);
   const books = beginStateBooks(setting, labour, households, prices, companies.production);
   const now = peopleNow(labour, households, books);
@@ -247,9 +247,11 @@ export function beginRun(
     importsLost: () => -books.state.importsMoved(),
     away: () => prices.pull.away(),
     profitsSent: () => households.society.profitsSent(),
+    ...(probe?.newRules?.payments && { payments: probe.newRules.payments }),
+    ...(probe?.newRules?.payments?.interest && { interestSent: () => books.state.interestSent() }),
     machinesPaid: books.machinesPaid,
     finish: (until = months) =>
-      finishRun({ setting, labour, households, companies, prices, jobsPerSales }, until),
+      finishRun({ setting, labour, households, companies, prices, homes, jobsPerSales }, until),
     earn: run => households.earnings.finish(run.occupations),
     market: () => labour.market,
     whoSells: sector => labour.whoSells(sector),

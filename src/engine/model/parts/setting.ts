@@ -39,6 +39,7 @@ import { lettingLacks, lettingOf } from '../lettingOf';
 import { beginStateStaff, madeByState } from '../stateStaff';
 import { beginGroupPay } from '../groupPay';
 import { payOfWorkLacks } from '../payOfWorkOf';
+import { beginLending } from '../lending';
 import { beginLoansHere } from '../loansHere';
 import { beginOwnersHere } from '../ownersHere';
 
@@ -75,7 +76,14 @@ export function settingOf(given: Given) {
     inputs,
   );
   const { taxes } = start;
-  const book = new Book(atStart.base, months);
+  const bankTerms = probe?.newRules?.lending;
+  const base = bankTerms
+    ? {
+        ...atStart.base,
+        bankLosses: bankTerms.credit * gdp0 * atStart.base.badLoans * bankTerms.yearlyLoss,
+      }
+    : atStart.base;
+  const book = new Book(base, months);
   const groupPay = GROUP_IDS.map((_, g) =>
     new Float64Array(months + 1).fill(income[g]! * start.payPart),
   );
@@ -261,6 +269,9 @@ export function settingOf(given: Given) {
     payOfWork &&
     startingHere({
       inputs,
+      workLeft:
+        starts.cheaper?.workLeft === 'as estimated' ? effects.of('ai_start_work_left') : undefined,
+      consumption: start.consumption / gdp0,
       country,
       ids: taxonomy.sectors.map(({ id }) => id),
       occupations: taxonomy.occupations,
@@ -365,12 +376,21 @@ export function settingOf(given: Given) {
     : undefined;
   /** Under the new rules only: people who aren't short of money. */
   const bonds = probe?.newRules?.owners;
+  if (probe?.newRules?.borrowers && !bonds) {
+    throw new Error('Indirect loan payments need owners to value them');
+  }
+  if (probe?.newRules?.borrowers === 'companies and taxpayers' && stateActs) {
+    throw new Error(
+      'Future taxes and the immediate state response would count the same interest saving twice',
+    );
+  }
   const ownersHere = bonds
     ? beginOwnersHere({
         country,
         months,
         consumption0: start.consumption,
         moves: effects.of('spending_put_off'),
+        borrowers: probe?.newRules?.borrowers,
         bonds,
       })
     : undefined;
@@ -380,6 +400,10 @@ export function settingOf(given: Given) {
     ...given,
     inputs,
     ...atStart,
+    base,
+    banks:
+      bankTerms &&
+      beginLending(bankTerms, inputs, gdp0, months, atStart.allDebts, e.bankLoss, doors),
     fact,
     months,
     total,

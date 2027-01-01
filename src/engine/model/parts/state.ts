@@ -55,7 +55,10 @@ export function beginStateBooks(
   const rate = probe?.newRules?.rate ? last : (): undefined => undefined;
   const bankMoved = (): number => rate()?.rateMoved ?? 0;
   const expectedMoved = (): number => rate()?.expectedMoved(debtYears) ?? 0;
+  const interestReceived = (month: number): number =>
+    setting.abroad?.interestReceived?.[month] ?? 0;
   const state = beginState({
+    interestReceived,
     undelivered,
     start,
     taxes: taxesAtWork,
@@ -91,12 +94,12 @@ export function beginStateBooks(
     state,
     machinesPaid: (): number => machinesPaid,
     /** What those who hold its debt here have more to spend from the interest, after tax, dollars a year. */
-    interestHere: (): number => {
+    interestHere: (month: number): number => {
       const { toSpend, taxed } = stateDebt.interest(bankMoved());
-      return toSpend - taxesAtWork.onInterest(taxed, start.labourIncome);
+      const received = interestReceived(month);
+      return toSpend + received - taxesAtWork.onInterest(taxed + received, start.labourIncome);
     },
     keepTheBooks: (month: number, work: Work, wanted: Wanted, now: PeopleNow): void => {
-      dealings.weighAgain(month, last());
       // What it owed before it borrows: that is what prices and growth take from this month.
       const owed = stateDebt.toHere();
       state.step(month, work, wanted, now, book);
@@ -106,7 +109,10 @@ export function beginStateBooks(
         worn: 12 * stateDebt.wornAway(),
       });
       machinesPaid = machinesHaveMakers ? 0 - book.part('gdp', 'machines', month) : 0;
-      dealings.trade(month, wanted.lostAbroad, machinesPaid);
+      const interest = setting.abroad?.interestReceived
+        ? interestReceived(month) - state.interestSent()
+        : 0;
+      dealings.trade(month, wanted.lostAbroad, machinesPaid, interest);
     },
   };
 }

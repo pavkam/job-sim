@@ -25,7 +25,7 @@ export function beginRescue(effects: Effects, badLoans0: number): Rescue {
     step(month, book) {
       highest = Math.max(highest, book.series.badLoans.values[month]!);
       // What was paid isn't paid back when loans recover.
-      book.add('bankRescue', month, { loans: costOf(highest) - before });
+      book.add('bankRescue', month, { loans: costOf(highest) - before, capital: 0 });
     },
   };
 }

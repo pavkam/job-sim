@@ -4,6 +4,7 @@
  * the switch `starting`. Design: docs/model/own-business.md, "The tie-in".
  */
 import { sumOf } from './numbers';
+import { savedOf } from './cheaperStart';
 import { costOf } from './startCost';
 import { beginTastes, type Tastes } from './tastes';
 import { beginTrying, type TryingSetup } from './trying';
@@ -197,6 +198,11 @@ export function beginStarting(
     };
   });
   return {
+    /** Share of the initial cost saved at the threshold for each industry. */
+    saved: (part: number) =>
+      Float64Array.from(kinds, kind =>
+        kind ? savedOf({ money: kind.cost, months: kind.months }, kind.without, part) : 0,
+      ),
     /** Ends a month. */
     month(now: StartingMonth): StartingNow {
       const { looking, looking0, earned, could, idle = could, must, workLeft, held } = now;
@@ -375,7 +381,11 @@ export function beginStarting(
      * By group, the part of those who came that is still there after some found a job, fell ill or died, and of those who gave up, the part
      * that still has no job. All of these without it.
      */
-    keep(part: ArrayLike<number>, without?: ArrayLike<number>): void {
+    keep(
+      part: ArrayLike<number>,
+      without?: ArrayLike<number>,
+      fromJobs: ArrayLike<number> = part,
+    ): void {
       kinds.forEach(kind => {
         if (kind && without) {
           kind.tried = kind.tried.map((one, g) => one * without[g]!);
@@ -385,9 +395,11 @@ export function beginStarting(
         const inNeed = kind ? sumOf(kind.cameMust) : 0;
         const before = kind ? sumOf(kind.came) - inNeed : 0;
         if (kind && before + inNeed > 0) {
-          kind.came = kind.came.map((one, g) => one * part[g]!);
+          kind.came = kind.came.map(
+            (one, g) => one * part[g]! + kind.cameHeld[g]! * (fromJobs[g]! - part[g]!),
+          );
           kind.cameMust = kind.cameMust.map((one, g) => one * part[g]!);
-          kind.cameHeld = kind.cameHeld.map((one, g) => one * part[g]!);
+          kind.cameHeld = kind.cameHeld.map((one, g) => one * fromJobs[g]!);
           const inNeedNow = sumOf(kind.cameMust);
           kind.trying.keep(
             before > 0 ? (sumOf(kind.came) - inNeedNow) / before : 1,

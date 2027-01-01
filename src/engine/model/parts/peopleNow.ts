@@ -59,9 +59,7 @@ export function peopleNow(
     get stolen() {
       return theft.stolen();
     },
-    get interestHere() {
-      return books.interestHere();
-    },
+    interestHere: books.interestHere,
     get rent() {
       return tenants?.now() ?? NO_RENT;
     },

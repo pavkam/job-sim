@@ -2,7 +2,7 @@
  * Lets countries that run together feel each other, month by month: what one no longer buys is missing in the sales of the others in the
  * next month, profits that leave arrive elsewhere, and prices, moneys and banks are heard. The order of the countries doesn't matter.
  */
-import type { Country } from '../contract';
+import { factOf, type Country } from '../contract';
 import { linkBanks } from './banks';
 import type { Currency } from './model/currency';
 import type { BankAbroad, MoneyTold } from './model/money';
@@ -11,6 +11,7 @@ import type { Abroad, Simulation } from './model/simulation';
 import { NOTHING_MOVED, sumOfWorth, type WorthTold } from './model/worth';
 import { linkMakers } from './makers';
 import { linkMoneys } from './moneys';
+import { linkPayments } from './payments';
 import { linkOwners } from './owners';
 import { linkPrices, linkTrade, type Trader } from './trade';
 
@@ -20,6 +21,7 @@ export interface Told {
   readonly importsInSlump: number;
   readonly away: Away;
   readonly profitsSent: number;
+  readonly interestSent?: number;
   readonly machinesPaid: number;
   readonly worth: WorthTold;
   readonly money: MoneyTold;
@@ -27,6 +29,7 @@ export interface Told {
 
 /** A country as the others see it. */
 export interface Neighbour extends Trader {
+  readonly payments?: Simulation['payments'];
   readonly currency: Currency;
 }
 
@@ -42,6 +45,7 @@ const wordsOf = (one: Simulation): Told => ({
   importsInSlump: one.importsInSlump(),
   away: one.away(),
   profitsSent: one.profitsSent(),
+  ...(one.interestSent && { interestSent: one.interestSent() }),
   machinesPaid: one.machinesPaid(),
   worth: one.worthTold(),
   money: one.moneyTold(),
@@ -52,6 +56,7 @@ const asNeighbour = (country: Country, one: Simulation): Neighbour => ({
   exports: one.exports,
   imports: one.imports,
   currency: one.currency,
+  ...(one.payments && { payments: one.payments }),
 });
 
 export interface Links {
@@ -77,6 +82,8 @@ function beginHearing(count: number, months: number) {
       exportsLost: line(),
       exportsInSlump: line(),
       profitsReceived: line(),
+      interestReceived: undefined as Float64Array | undefined,
+      recipients: undefined as Abroad['recipients'],
       moved: { exports: line(), replaced: line() },
       worth: Array.from({ length: months + 1 }, () => NOTHING_MOVED),
       bank: undefined as BankAbroad | undefined,
@@ -94,7 +101,30 @@ function beginPassing(
   const everybody = [...traders, ...others];
   const passOn = linkTrade(everybody, traders.length);
   const byPrices = linkPrices(everybody);
-  const passProfits = linkOwners(everybody.map(({ country }) => country));
+  const payments = traders[0]?.payments;
+  if (
+    traders.some(
+      one =>
+        one.payments?.profits !== payments?.profits ||
+        one.payments?.interest !== payments?.interest,
+    )
+  ) {
+    throw new Error('All countries in a world must use the same rules for cross-border payments');
+  }
+  const countries = everybody.map(({ country }) => country);
+  const routes = payments && linkPayments(countries, payments);
+  const passProfits = routes?.profits?.pass ?? linkOwners(countries);
+  if (routes) {
+    abroad.forEach((one, c) => {
+      one.recipients = {
+        ...(routes.profits && { profits: routes.profits.recipients[c]! }),
+        ...(routes.interest && { interest: routes.interest.recipients[c]! }),
+      };
+      if (routes.interest) {
+        one.interestReceived = new Float64Array(months + 1);
+      }
+    });
+  }
   const payMakers = linkMakers(everybody.map(({ country }) => country));
   /** What those that are run say, and for each of the others the mean of it. */
   const withOthers = meanOf(traders, others);
@@ -122,7 +152,13 @@ function beginPassing(
     const away = told.map(one => one.away);
     const moves = byPrices([...away, ...withOthers.away(away)]);
     const received = passProfits(withOthers.sent(told.map(one => one.profitsSent)));
-    abroad.forEach(({ moved, profitsReceived }, c) => {
+    const interest = routes?.interest?.pass(
+      withOthers.interest(told.map(one => one.interestSent ?? 0)),
+    );
+    abroad.forEach(({ moved, profitsReceived, interestReceived }, c) => {
+      if (interestReceived && interest) {
+        interestReceived[next] = interest[c]!;
+      }
       moved.exports[next] = moves.exports[c]!;
       moved.replaced[next] = moves.replaced[c]!;
       profitsReceived[next] = received[c]!;
@@ -229,6 +265,22 @@ function meanOf(traders: readonly Trader[], others: readonly Trader[]) {
     paid(told: readonly number[]): number[] {
       const perDollar = all > 0 ? told.reduce((a, b) => a + b, 0) / all : 0;
       return [...told, ...others.map(one => Math.max(0, one.imports) * perDollar)];
+    },
+    /** In a short run that leaves some countries out, use their stock of debt to lenders abroad. */
+    interest(told: readonly number[]): number[] {
+      if (!others.length) {
+        return [...told];
+      }
+      const owes = ({ country }: Trader) =>
+        Math.max(
+          0,
+          (factOf(country, 'public_debt_held_by', 'abroad')?.value ?? 0) *
+            (factOf(country, 'public_debt')?.value ?? 0) *
+            (factOf(country, 'gdp')?.value ?? 0),
+        );
+      const debt = traders.reduce((sum, one) => sum + owes(one), 0);
+      const perDollar = debt > 0 ? told.reduce((a, b) => a + b, 0) / debt : 0;
+      return [...told, ...others.map(one => owes(one) * perDollar)];
     },
     /** Profits go by what companies export: that is the size which a trader brings along. */
     sent(told: readonly number[]): number[] {

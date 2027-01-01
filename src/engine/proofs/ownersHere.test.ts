@@ -222,3 +222,58 @@ describe('what people spend who own something, in a run', () => {
     }
   });
 });
+
+describe('owners as indirect borrowers', () => {
+  it('a dollar of company debt and a dollar lent to it cancel, as do an equal public bond and future tax bill', async () => {
+    const usa = without(await library.country('USA'), 'loans_in_foreign_currency_by_borrower');
+    const base = withValues(without(usa, 'state_debt_in_currency'), {
+      bank_loans_companies: 0,
+      company_loans_moving_rate: 1,
+      company_loans_rate_by_law: 0,
+      profit_owned_abroad: 0,
+      short_of_money_part_of_wealth: 0,
+      short_of_money_part_of_income: 0,
+      public_debt: 0,
+      state_debt_floating: 1,
+      'state_debt_in_currency:USD': 1,
+    });
+    const loan = 0.2;
+    const wealth = factOf(base, 'household_wealth')!.value;
+    const add = Object.fromEntries(
+      Object.keys(base.facts)
+        .filter(k => k.startsWith('wealth_by_asset:'))
+        .map(k => [
+          k,
+          (base.facts[k]!.value * wealth + (k.endsWith(':deposits') ? loan : 0)) / (wealth + loan),
+        ]),
+    );
+    const withDeposit = withValues(base, { ...add, household_wealth: wealth + loan });
+    const plans = [
+      base,
+      withValues(withDeposit, { bank_loans_companies: loan }),
+      withValues(withDeposit, { public_debt: loan }),
+    ].map(one => {
+      const result = ownersOf(one, MOVES, 'bonds run for years', 'companies and taxpayers');
+      if (!('setup' in result)) {
+        throw new Error(result.missing.join(','));
+      }
+      return beginOwnersSpend(result.setup);
+    });
+    for (const direction of [-0.02, 0.02]) {
+      const spending = plans.map(
+        plan =>
+          plan({ rateMoved: years => direction / (1 + years), inflationMoved: () => 0 }).spending,
+      );
+      expect(spending[1]).toBeCloseTo(spending[0]!, 12);
+      expect(spending[2]).toBeCloseTo(spending[0]!, 12);
+    }
+  });
+  it('reaches spending once through value, without adding interest receipts a second time', async () => {
+    const scenario = aiStory('USA');
+    const off = await runOf(scenario, undefined, RULES);
+    const on = await runOf(scenario, undefined, { ...RULES, borrowers: 'companies and taxpayers' });
+    expect(on.ownersMoved!.missing).toEqual([]);
+    expect(on.ownersMoved!.spending).not.toEqual(off.ownersMoved!.spending);
+    await expect(runOf(scenario, undefined, { borrowers: 'companies' })).rejects.toThrow('owners');
+  });
+});

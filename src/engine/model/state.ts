@@ -11,6 +11,7 @@ import type { StateDebt } from './stateDebt';
 import type { TaxesAtWork } from './taxation';
 
 export interface StateSetup {
+  readonly interestReceived?: (month: number) => number;
   /** For experiments only: what the state no longer buys in a month, a share of GDP at the start a year. */
   readonly stateCut?: (month: number) => number;
   /** Of what it ordered this month, what never came, dollars a year (output.ts). */
@@ -44,6 +45,7 @@ export interface StateSetup {
 }
 
 export interface State {
+  interestSent(): number;
   step(month: number, work: Work, wanted: Wanted, now: PeopleNow, book: Book): void;
   /** Share by which the country buys less from abroad than at the start, after the last step. */
   importsMoved(): number;
@@ -53,6 +55,7 @@ export interface State {
 
 export function beginState(setup: StateSetup): State {
   const state = {
+    interestSent: 0,
     importsMoved: 0,
     byDemand: 0,
     instead: 0,
@@ -122,6 +125,7 @@ export function beginState(setup: StateSetup): State {
     const { byHolder, onReserves } = interest;
     const holding = setup.holding?.();
     book.add('interestHere', month, {
+      abroad: setup.interestReceived?.(month) ?? 0,
       banks: byHolder.banks,
       funds: byHolder.funds,
       others: byHolder.others,
@@ -130,6 +134,7 @@ export function beginState(setup: StateSetup): State {
     // Who lends in foreign money is taken to live abroad. What the state owes them weighs more when its own money falls.
     const inOtherMoney = book.part('debtOwed', 'moneys', month - 1) * setup.rateOnDebt;
     const toLenders = byHolder.abroad + inOtherMoney;
+    state.interestSent = toLenders;
     // What the central bank earns on the money of others comes from abroad, and goes to the state and to those here who hold its paper.
     book.add('interestAbroad', month, {
       lenders: holding ? toLenders - holding.brings - holding.paidHere : toLenders,
@@ -245,6 +250,7 @@ export function beginState(setup: StateSetup): State {
 
   return {
     step,
+    interestSent: () => state.interestSent,
     importsMoved: () => state.importsMoved,
     importsLost: () => ({ byDemand: state.byDemand, inAll: state.byDemand + state.instead }),
   };

@@ -4,18 +4,22 @@ import { beginFinance } from '../finance';
 import { beginHousing } from '../housing';
 import type { Labour } from '../labour';
 import type { Work } from '../month';
+import { beginRepayment } from '../repayment';
+import type { Prices } from './money';
 import { beginRescue } from '../rescue';
 import type { Setting } from './setting';
 
 const OFFICE_GROUPS = (['office', 'knowledge', 'executive'] as const).map(nodeIndex);
 
-/** `pricesAgainstLoans`: prices against those that people reckoned with when they borrowed, 0 where all came as expected. */
-export function beginHomes(setting: Setting, { jobs }: Labour, pricesAgainstLoans: () => number) {
+export function beginHomes(setting: Setting, labour: Labour, { last, dealings }: Prices) {
+  const { jobs } = labour;
+  const repayment = beginRepayment(setting, labour);
   const { definition, effects, jobs0, e, debts, allDebts, vacancy0, base, book } = setting;
 
   const housing = beginHousing(definition.housing, e, {
     mortgageDefaults0: base.mortgageDefaults,
-    pricesAgainstLoans,
+    pricesAgainstLoans: () => last()?.pricesAgainstLoans ?? 0,
+    ...(repayment && { repayment }),
   });
   const finance = beginFinance(e, {
     jobs,
@@ -25,12 +29,28 @@ export function beginHomes(setting: Setting, { jobs }: Labour, pricesAgainstLoan
     badLoans0: base.badLoans,
     debts,
     allDebts,
+    capital: !!setting.banks,
+    ...(repayment && { repayment }),
   });
   const rescue = beginRescue(effects, base.badLoans);
 
   return {
-    moveHomes: (month: number, work: Work): void => housing.step(month, work, book),
-    moveDebts: (month: number, work: Work): number => finance.step(month, work, book),
-    rescueBanks: (month: number): void => rescue.step(month, book),
+    repayment,
+    moveHomes: (month: number, work: Work): void => {
+      dealings.weighAgain(month, last());
+      repayment?.step(month, dealings.weigh(), work.payLost);
+      housing.step(month, work, book);
+    },
+    moveDebts: (month: number, work: Work): number => {
+      const bad = finance.step(month, work, book);
+      setting.banks?.step(month, bad, book, repayment?.business(month) ?? 0);
+      return bad;
+    },
+    rescueBanks: (month: number): void => {
+      if (!setting.banks) {
+        rescue.step(month, book);
+      }
+    },
   };
 }
+export type Homes = ReturnType<typeof beginHomes>;

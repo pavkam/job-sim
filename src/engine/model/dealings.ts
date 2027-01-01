@@ -228,7 +228,12 @@ export function beginDealings({
     const missing = -(allMakeWhatTheyCan ? (fromUsual ?? unsold) : unsold);
     return start.imports > 0 && kept > 0 ? (missing * gdp0 * (1 - kept)) / kept / start.imports : 0;
   };
-  const trade = (month: number, lostAbroad: number, machinesPaid: number): void => {
+  const trade = (
+    month: number,
+    lostAbroad: number,
+    machinesPaid: number,
+    interestFromAbroad: number,
+  ): void => {
     const exportsLost =
       missing && start.exports > 0
         ? (-missing.exports[month]! * gdp0) / start.exports
@@ -244,6 +249,7 @@ export function beginDealings({
       exportsLostInAll: lostAbroad,
       importsLostInAll: inAll,
       machinesPaid,
+      interestFromAbroad,
       profitsFromAbroad: (abroad?.profitsReceived?.[month] ?? 0) - profitsSent(),
       byMoney: gained,
       weigh: weighNow,

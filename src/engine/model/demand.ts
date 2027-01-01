@@ -67,6 +67,7 @@ export interface DemandSetup {
   readonly byBenefits?: (month: number, now: PeopleNow) => number;
   /** What owners spend of a change in profits. Without it, a fixed part of what dividends were measured to be. */
   readonly ownersSpending?: OwnersSpending;
+  readonly banks?: { readonly lending: Float64Array; readonly kept: Float64Array };
   /** What people at work spend of a change in their pay. Without it, the same part whether it lasts or not. */
   readonly workersSpending?: WorkersSpending;
   /**
@@ -191,7 +192,8 @@ export function beginDemand(e: Rules, setup: DemandSetup): Demand {
       afterTax:
         book.change('profits', month - 1) -
         book.change('taxOnProfits', month - 1) -
-        book.change('taxOnSpending', month - 1),
+        book.change('taxOnSpending', month - 1) -
+        (setup.banks?.kept[month - 1] ?? 0),
       invested: investedMore,
       upkeep,
       fromAbroad,
@@ -205,7 +207,7 @@ export function beginDemand(e: Rules, setup: DemandSetup): Demand {
     const byOwnersAbroad = byThem?.ownersAbroad ?? -setup.ownedAbroad * byOwners;
     const byProfitsAbroad = byThem?.profitsAbroad ?? fromAbroad * perDollar;
     // Interest is income from what someone owns, as dividends are, and is spent alike.
-    const byInterest = now.interestHere * e.dividendsSpent;
+    const byInterest = now.interestHere(month) * e.dividendsSpent;
     const byTheft = now.stolen * setup.spentByPoorest;
     const byHomes = e.wealth * book.change('housePrices', month) * setup.start.consumption;
     const byPolicy = now.levy * setup.spentOfMore;
@@ -280,7 +282,10 @@ export function beginDemand(e: Rules, setup: DemandSetup): Demand {
     }
     const bySales = (capital.want(made) - 1) * invested;
     // Banks and taxes take a share of what companies still want to invest, so it never falls below nothing.
-    const pushByBanks = -e.credit * 100 * Math.max(0, badLoans - e.creditFrom);
+    // The part banks can still finance multiplies orders after taxes and income. No credit means no financed purchases.
+    const financed = setup.banks?.lending[month];
+    const pushByBanks =
+      financed === undefined ? -e.credit * 100 * Math.max(0, badLoans - e.creditFrom) : 0;
     const push = pushByBanks + now.taxPush;
     const perPush = push === 0 ? 0 : ((invested + bySales) * Math.expm1(push)) / push;
     const byTax = now.taxPush * perPush;
@@ -300,10 +305,18 @@ export function beginDemand(e: Rules, setup: DemandSetup): Demand {
     const homes0 = homesNew0 + homesRepair0;
     const given = missing && homes0 > 0 ? Math.max(-1, (missing.homes[month]! * gdp) / homes0) : 0;
     const byHomesNew = missing ? homesNew0 * given : pushIncome * perPushNew;
-    const byBanksHomes = missing ? 0 : pushByBanks * perPushNew;
+    const byBanksHomes = missing
+      ? 0
+      : financed === undefined
+        ? pushByBanks * perPushNew
+        : (financed - 1) * Math.max(0, homesNew0 + byHomesNew);
     const byHomesRepair = homesRepair0 * (missing ? given : Math.expm1(e.homesRepair * homes.push));
-    const byBanks = pushByBanks * perPush + byBanksHomes;
-    const atUsualRate = bySales + byTax + pushByBanks * perPush;
+    const forFirms =
+      financed === undefined
+        ? pushByBanks * perPush
+        : (financed - 1) * Math.max(0, invested + bySales + byTax);
+    const byBanks = forFirms + byBanksHomes;
+    const atUsualRate = bySales + byTax + forFirms;
     const byRateInvesting = perPlace
       ? Math.max(0, invested + atUsualRate) * (perPlace(money) - 1)
       : money.investmentPush;

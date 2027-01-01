@@ -1,4 +1,6 @@
 /** A run from the outside: what it is given by other countries and by proofs, and what it hands out month by month. */
+import type { ForeignLoans } from './repayment';
+import type { BankTerms } from './bankCapital';
 import type { Buyers } from './ownEarnings';
 import type { Run } from '../../contract';
 import type { StaysHome } from './careBought';
@@ -22,6 +24,8 @@ export interface Abroad {
   readonly exportsLost: ArrayLike<number>;
   /** What owners here get from companies abroad, compared with the start, dollars a year. */
   readonly profitsReceived?: ArrayLike<number>;
+  readonly interestReceived?: ArrayLike<number>;
+  readonly recipients?: Run['recipients'];
   /** What its central bank hears from others. */
   readonly bank?: BankAbroad;
   /** Why its money is worth more or less than at the start, by month. Absent where the others aren't run. */
@@ -47,6 +51,8 @@ export interface Simulation {
   away(): Away;
   /** What leaves for owners abroad, compared with the start, dollars a year, after the last step. */
   profitsSent(): number;
+  readonly payments?: NewRules['payments'];
+  readonly interestSent?: () => number;
   /** What companies here pay abroad for machines that took over work, dollars a year, after the last step. 0 under today's rules. */
   machinesPaid(): number;
   /** Its money, and what others hear of it after the last step. */
@@ -79,6 +85,9 @@ export interface Simulation {
       | 'ownStill'
       | 'outOfWork'
       | 'started'
+      | 'leftToStart'
+      | 'ownGone'
+      | 'waitingToFill'
       | 'benefits'
       | 'support'
       | 'neither'
@@ -111,6 +120,15 @@ export interface Missing {
  * set is live.
  */
 export interface NewRules {
+  readonly arrears?: 'savings first';
+  readonly foreignLoans?: ForeignLoans;
+  /** Bank accounts. Requires a scenario for the lending terms that aren't in the country data yet. */
+  readonly lending?: BankTerms;
+  /** Pass profits and interest by country in a linked world. Each can be tried separately. */
+  readonly payments?: {
+    readonly profits?: 'by owner' | 'by owner and shares';
+    readonly interest?: 'by lender';
+  };
   /**
    * What people expect of the bank's rate: to come back as the gap closes, to stay as it is today, or the first at the start and more and
    * more of the second the longer the gap is there.
@@ -176,6 +194,8 @@ export interface NewRules {
    * No fact says how many of the bonds that people own pay the rate of the day, so those are worth no more after a cut: none, or all. Only with `rate`, whose path it reads, and `interest`, which takes out the line that would move the same spending a second time.
    */
   readonly owners?: 'bonds run for years' | 'bonds pay the rate of the day';
+  /** Include what owners owe indirectly and, at the other end, the state's future bill for taxpayers. */
+  readonly borrowers?: 'companies' | 'companies and taxpayers';
   /** Who was on benefits before the shock and finds work no longer spends them (paidBefore.ts). */
   readonly endedBenefits?: 'not spent';
   /**

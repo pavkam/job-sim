@@ -16,6 +16,7 @@ import { basicPartOf, splitTiers, type Tier, type TierSales } from './tiers';
 const GROUPS = 8;
 
 export interface OutputSetup {
+  readonly byCapital?: boolean;
   readonly start: Start;
   readonly sectors: Start['sectors'];
   readonly industries: readonly Industry[];
@@ -48,6 +49,8 @@ export interface OutputSetup {
   readonly newJobs: Float64Array;
   /** New places open where customers wait (openDoors.ts). */
   readonly placesOpen: boolean;
+  /** Household orders moved to industries that are cheaper to enter. Their value added sums to zero. */
+  readonly shiftedOrders?: Float64Array | undefined;
   /** Sales weighted by people as in `jobSales`, by month, for what each sector makes. */
   readonly sectorJobSales: readonly Float64Array[];
   /** Under the rule for hiring: where those are whom companies hired or let go. Told here what the shock took of each kind. */
@@ -238,7 +241,9 @@ export function beginOutput(setup: OutputSetup): Output {
     /** What is asked for in a kind of business against the start: of all, of households, and of those who sell without a company. */
     const askedOf = (s: number) => {
       // Each buyer cuts its own way: extras first.
-      let bought = 0;
+      let bought = setup.shiftedOrders
+        ? setup.shiftedOrders[s]! * Math.max(0, 1 + wanted.wantedSpending / setup.start.consumption)
+        : 0;
       for (let b = 0; b < BUYERS; b++) {
         bought += wanted.byBuyer[b]! * setup.start.byBuyer[b]![s]!;
       }
@@ -489,7 +494,8 @@ export function beginOutput(setup: OutputSetup): Output {
     book.add('investment', month, {
       sales: bySales,
       homes,
-      credit: byBanks,
+      credit: setup.byCapital ? 0 : byBanks,
+      capital: setup.byCapital ? byBanks : 0,
       policy: byTax,
       rate: byRateInvesting,
       shortage: (-missingGoods * forInvestment) / buyers,

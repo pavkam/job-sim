@@ -6,6 +6,10 @@
  * rate moves".
  */
 import { factOf, type Country, type IndicatorId, type RunOwners } from '../../contract';
+import { sharesOf } from './claims';
+import { ownCode } from './currency';
+import { definitionOf } from './define';
+import { holdersOf } from './stateDebt';
 import { loansOf } from './loansHere';
 import type { MoneyNow } from './month';
 import type { NewRules } from './simulation';
@@ -25,12 +29,12 @@ export type OwnersOf =
  * the lender has less. Loans that follow the bank's rate are like money at the bank. The others are signed evenly over time, so half of
  * the years between two resets are still to run. Where nobody knows how fast those get a new rate, or where the law sets it, they are left in what pays for good.
  */
-const owedOf = (country: Country): Owned[] =>
+const owedOf = (country: Country, byCompanies?: number): Owned[] =>
   loansOf(country, 1).flatMap(({ kind, byShort }) => {
-    if (kind.owedBy !== 'households') {
+    if (kind.owedBy !== 'households' && byCompanies === undefined) {
       return [];
     }
-    const owed = kind.owed0 * (1 - byShort);
+    const owed = kind.owed0 * (kind.owedBy === 'households' ? 1 - byShort : byCompanies!);
     return [
       { amount0: -owed * kind.follows, years: 0 },
       { amount0: -owed * (1 - kind.follows - kind.byLaw), years: kind.years / 2 },
@@ -47,6 +51,7 @@ export function ownersOf(
   country: Country,
   moves: number,
   bonds: NonNullable<NewRules['owners']>,
+  borrowers?: NewRules['borrowers'],
 ): OwnersOf {
   const missing = new Set<IndicatorId>();
   const known = (id: IndicatorId, category?: string): number => {
@@ -80,7 +85,30 @@ export function ownersOf(
   if (missing.size > 0) {
     return { missing: [...missing] };
   }
-  owned.push(...owedOf(country));
+  // The value of a lower bill belongs to the owners here. Loans set by law and loans in foreign money stay out, as in loansHere.
+  const partOfFirms = borrowers
+    ? (1 - known('profit_owned_abroad')) * (1 - known('short_of_money_part_of_wealth'))
+    : undefined;
+  owned.push(...owedOf(country, partOfFirms));
+  if (borrowers === 'companies and taxpayers') {
+    // This end assumes a later change in taxes. There is no new cash transfer today. The state's book already carries the saving.
+    // The part the central bank holds returns to the state but pays the current rate on reserves instead.
+    const currency = ownCode(definitionOf(country).money.currency);
+    const home = sharesOf(country, 'state_debt_in_currency', currency);
+    if (!(home.own + home.dollar + home.euro + home.other > 0)) {
+      missing.add('state_debt_in_currency');
+    }
+    const owed = known('public_debt') * home.own * (1 - known('short_of_money_part_of_income'));
+    const central = holdersOf(country).central_bank;
+    const floating = central + (1 - central) * known('state_debt_floating');
+    owned.push(
+      { amount0: -owed * floating, years: 0 },
+      { amount0: -owed * (1 - floating), years: known('debt_maturity') },
+    );
+  }
+  if (missing.size) {
+    return { missing: [...missing] };
+  }
   const toCome = spend / asked - owned.reduce((sum, { amount0 }) => sum + amount0, 0);
   if (toCome < 0) {
     throw new Error(
@@ -106,6 +134,7 @@ export interface OwnersHereSetup {
   readonly consumption0: number;
   readonly moves: number;
   readonly bonds: NonNullable<NewRules['owners']>;
+  readonly borrowers?: NewRules['borrowers'];
 }
 
 export interface OwnersHere {
@@ -121,8 +150,9 @@ export function beginOwnersHere({
   consumption0,
   moves,
   bonds,
+  borrowers,
 }: OwnersHereSetup): OwnersHere {
-  const owners = ownersOf(country, moves, bonds);
+  const owners = ownersOf(country, moves, bonds, borrowers);
   const run: RunOwners = {
     spending: new Float64Array(months + 1),
     awayAtEnd: new Float64Array(months + 1),

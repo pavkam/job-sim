@@ -103,6 +103,7 @@ export function beginCompanies(
     GROUP_IDS.reduce((sum, _, g) => sum + jobs0[g]! * start.mpc[g]!, 0) / working0;
 
   const production = beginOutput({
+    byCapital: !!setting.banks,
     start,
     sectors,
     industries: industriesOf(
@@ -127,6 +128,7 @@ export function beginCompanies(
     left,
     newJobs,
     placesOpen: doors !== undefined,
+    shiftedOrders: setting.starting?.cheaper?.orders,
     sectorJobSales,
     outputKept: scenario.outputKept,
     lostFrom: probe?.lostFrom,
@@ -147,6 +149,7 @@ export function beginCompanies(
   });
   const takesOfProfit = profits0 > 0 ? start.taxes.profit / profits0 : 0;
   const demand = beginDemand(e, {
+    ...(setting.banks && { banks: setting.banks }),
     healthPerIll: setting.healthPerIll,
     policing: setting.policing,
     theftRise: () => theft.rise(),

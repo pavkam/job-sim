@@ -9,6 +9,7 @@ import { clamp } from './numbers';
 import type { Rules } from './rules';
 
 export interface HousingSetup {
+  readonly repayment?: { home(month: number): number | undefined; foreign(month: number): number };
   /** Share of mortgages unpaid at the start. */
   readonly mortgageDefaults0: number;
   /**
@@ -31,7 +32,12 @@ function mortgageMarket(e: Rules, setup: HousingSetup): Housing {
       const homesBefore = book.change('housePrices', month - 1);
       const homes = homesBefore + (-e.homes * without - homesBefore) / e.homeMonths;
       book.add('housePrices', month, { jobless: Math.max(-0.95, homes) });
-      const missed = Math.max(-setup.mortgageDefaults0, e.arrears * incomeLost);
+      const bySavings = setup.repayment?.home(month);
+      const missed =
+        bySavings === undefined
+          ? Math.max(-setup.mortgageDefaults0, e.arrears * incomeLost)
+          : bySavings * (1 - setup.mortgageDefaults0);
+      const currency = (setup.repayment?.foreign(month) ?? 0) * (1 - setup.mortgageDefaults0);
       // So large a fall in what is theirs does as much as losing the job. It counts for the income that is lost, and of the others
       // for those who would walk away: many where a bank can't ask for more than the home, few where they still owe the rest.
       // The loan stays as it was in money while the home is worth its price of the day, so falling prices sink a home under its
@@ -39,18 +45,25 @@ function mortgageMarket(e: Rules, setup: HousingSetup): Housing {
       const prices = 1 + (setup.pricesAgainstLoans?.() ?? 0);
       const deepAtStart = Math.min(1, Math.max(0, -homes) / e.equity);
       const deep = Math.min(1, Math.max(0, 1 - (1 + homes) * prices) / e.equity);
-      const out = clamp(incomeLost, 0, 1);
+      const out = clamp(bySavings === undefined ? incomeLost : bySavings + currency, 0, 1);
       const sunk = (fell: number) =>
-        e.arrears * fell * out + e.arrears * fell * e.walkAway * (1 - out);
-      const bothTogether = e.arrears * deepAtStart * out;
+        (bySavings === undefined ? e.arrears * fell * out : 0) +
+        e.arrears * fell * e.walkAway * (1 - out);
+      const bothTogether = bySavings === undefined ? e.arrears * deepAtStart * out : 0;
       const underwater = e.arrears * deepAtStart * e.walkAway * (1 - out);
       const byPrices = sunk(deep) - sunk(deepAtStart);
       book.set(
         'mortgageDefaults',
         month,
-        clamp(setup.mortgageDefaults0 + missed + bothTogether + underwater + byPrices, 0, 1),
+        clamp(
+          setup.mortgageDefaults0 + missed + bothTogether + underwater + byPrices + currency,
+          0,
+          1,
+        ),
         {
-          jobless: missed + bothTogether,
+          jobless: bySavings === undefined ? missed + bothTogether : 0,
+          bills: bySavings === undefined ? 0 : missed,
+          currency,
           homes: underwater,
           prices: byPrices,
         },

@@ -16,7 +16,7 @@ import { lostToLenders } from './lostToLenders';
 type OfLenders = Pick<RunUnpaid, 'closed' | 'runOn' | 'writtenDown'>;
 
 /** Of all that companies owe, the part that they owe to banks here, or the facts that leave it open. */
-function owedToBanks(country: Country): number | readonly IndicatorId[] {
+export function owedToBanks(country: Country): number | readonly IndicatorId[] {
   const [banks, all] = (['bank_loans_companies', 'company_debt'] as const).map(
     id => factOf(country, id)?.value,
   );

@@ -483,6 +483,32 @@ function lawAtLine(
 /** −0.1 as "−0.10". */
 const sayEffect = (value: number) => value.toFixed(2).replace('-', '−');
 
+function destinations(
+  what: string,
+  route: NonNullable<Run['recipients']>['profits'],
+): string | undefined {
+  if (!route) {
+    return undefined;
+  }
+  const destinations = route.to
+    .filter(one => one.reported > 0)
+    .sort((a, b) => b.reported - a.reported)
+    .slice(0, 3)
+    .map(one => one.iso3 + ' ' + (100 * one.reported).toFixed(1) + '%');
+  const top = destinations.length
+    ? ' The largest reported shares go to ' + destinations.join(', ') + '.'
+    : '';
+  return (
+    what +
+    ' is distributed by ' +
+    route.basis +
+    '. Published figures cover ' +
+    (100 * route.known).toFixed(1) +
+    '% of the payment. The rest is estimated.' +
+    top
+  );
+}
+
 export function explainRun(
   country: Country,
   run: Run,
@@ -587,6 +613,22 @@ export function explainRun(
           ...(tier === undefined ? [] : WHO_BUYS),
           ...(figure.of === 'earn' ? [] : FACTS[metric]),
           ...(hasArriving ? [ARRIVING] : []),
+          ...(run.recipients?.profits && (figure.id === 'profits' || figure.id === 'consumption')
+            ? ['foreign_profit_owner' as const]
+            : []),
+          ...(run.privateLoans && (figure.id === 'badLoans' || figure.id === 'mortgageDefaults')
+            ? ([
+                'loans_in_foreign_currency_by_borrower',
+                'foreign_debt_in_currency',
+                'savings_months',
+                'poverty_line',
+                'household_debt_service_ratio',
+                'company_debt_service_ratio',
+              ] as const)
+            : []),
+          ...(run.banks && (figure.id === 'bankLosses' || figure.id === 'bankRescue')
+            ? (['bank_capital_to_risk_assets', 'bank_loans_companies'] as const)
+            : []),
           ...(isPrices ? USUAL_PRICES : []),
           // The level is the sum of the lines where they are known.
           ...(isPrices && run.money?.kinds !== undefined ? [...WHAT_PEOPLE_BUY, ...TRADE] : []),
@@ -620,6 +662,12 @@ export function explainRun(
     }),
     limits: [
       OF_A_PLACE[figure.id],
+      figure.id === 'profits' || figure.id === 'consumption'
+        ? destinations('Profit sent abroad', run.recipients?.profits)
+        : undefined,
+      figure.id === 'interestAbroad' || figure.id === 'interestCost'
+        ? destinations('Interest paid abroad', run.recipients?.interest)
+        : undefined,
       figure.of === 'earn'
         ? figure.id === 'povertyLine' &&
           worked?.records.some(({ method }) => method === TAX_BY_STEPS)

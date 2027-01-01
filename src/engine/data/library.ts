@@ -105,6 +105,7 @@ export const LENT: ReadonlySet<string> = new Set([
   'business_lease_years',
   'company_cost_rent',
   'company_cost_interest',
+  'own_business_start_work',
 ]);
 
 /** What a country lacks of the shared tables and of the lent numbers, from the same kind of file of WORLD. */
@@ -127,8 +128,11 @@ export function withShared<T>(
   return all ?? own;
 }
 
-/** The part of a key before its category. Empty for a number that belongs to no table. */
-export const tableOf = (key: FactKey): string => key.slice(0, Math.max(0, key.indexOf(':')));
+/** Indicator shared by the app and model packer. A scalar has no category separator. */
+export const tableOf = (key: FactKey): string => {
+  const end = key.indexOf(':');
+  return end < 0 ? key : key.slice(0, end);
+};
 
 /** No country has none of these. Where a publisher says 0 it has no figure, as the World Bank for Venezuela. */
 const NEVER_ZERO: ReadonlySet<FactKey> = new Set([

@@ -5,6 +5,12 @@ import { clamp, sumOf } from './numbers';
 import type { Rules } from './rules';
 
 export interface FinanceSetup {
+  readonly repayment?: {
+    home(month: number): number | undefined;
+    foreign(month: number): number;
+    business(month: number): number;
+  };
+  readonly capital?: boolean;
   /** Jobs by group now, and at the start. The first is the labour market's own array, read only. */
   readonly jobs: Float64Array;
   readonly jobs0: Float64Array;
@@ -33,9 +39,14 @@ export function beginFinance(e: Rules, setup: FinanceSetup): Finance {
       book.add('officeVacancy', month, {
         desks: clamp(emptyBefore + (emptied - emptyBefore) / 12, -vacancy0, 1 - vacancy0),
       });
+      const missed = setup.repayment?.home(month);
+      const currency = setup.repayment?.foreign(month) ?? 0;
+      const companies = setup.repayment?.business(month) ?? 0;
       const failing = {
+        companies: companies / allDebts,
+        bills: (((missed ?? 0) + currency) * debts.other) / allDebts,
         homes: (book.change('mortgageDefaults', month) * debts.homes) / allDebts,
-        other: (e.loans * incomeLost * debts.other) / allDebts,
+        other: missed === undefined ? (e.loans * incomeLost * debts.other) / allDebts : 0,
         offices: (e.officeLoans * book.change('officeVacancy', month) * debts.offices) / allDebts,
       };
       book.set(
@@ -45,8 +56,11 @@ export function beginFinance(e: Rules, setup: FinanceSetup): Finance {
         failing,
       );
       const badLoans = book.change('badLoans', month);
-      book.add('bankLosses', month, { loans: e.bankLoss * allDebts * badLoans });
-      return badLoans;
+      if (!setup.capital) {
+        book.add('bankLosses', month, { loans: e.bankLoss * allDebts * badLoans, companies: 0 });
+      }
+      // Separate the company stock before applying the bank share of household and office debt.
+      return setup.capital ? badLoans - book.part('badLoans', 'companies', month) : badLoans;
     },
   };
 }

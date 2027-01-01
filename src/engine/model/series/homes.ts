@@ -13,6 +13,16 @@ export const HOMES_CAUSES = {
   ],
   mortgageDefaults: [
     {
+      id: 'bills',
+      up: 'More borrowers exhaust their savings and miss payments',
+      down: 'More borrowers can cover their payments again',
+    },
+    {
+      id: 'currency',
+      up: 'Loans in foreign money cost more to repay',
+      down: 'Loans in foreign money cost less to repay',
+    },
+    {
       id: 'jobless',
       up: 'People who lost their income miss payments',
       down: 'More people have an income and can pay',
@@ -46,6 +56,16 @@ export const HOMES_CAUSES = {
   ],
   badLoans: [
     {
+      id: 'companies',
+      up: 'Companies fall behind on loans in foreign money',
+      down: 'Companies catch up on loans in foreign money',
+    },
+    {
+      id: 'bills',
+      up: 'Other household loans go unpaid after savings run out',
+      down: 'More households can meet their bills',
+    },
+    {
       id: 'homes',
       up: 'More home loans fail',
       down: 'Fewer home loans fail',
@@ -71,6 +91,12 @@ export const HOMES_CAUSES = {
   ],
   bankLosses: [
     {
+      id: 'companies',
+      up: 'Banks lose more on loans to businesses that shut or changed hands',
+      down: 'Banks lose less on loans to businesses that shut or changed hands',
+      effects: ['bank_loss_given_default'],
+    },
+    {
       id: 'loans',
       up: 'More loans fail',
       down: 'Fewer loans fail',
@@ -80,6 +106,12 @@ export const HOMES_CAUSES = {
     },
   ],
   bankRescue: [
+    {
+      id: 'capital',
+      up: 'The state makes up the shortfall in bank capital',
+      down: 'The state makes up the shortfall in bank capital',
+      only: true,
+    },
     {
       id: 'loans',
       up: 'So many loans failed that the state helps the banks',

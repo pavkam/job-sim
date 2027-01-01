@@ -1,7 +1,7 @@
 /**
  * What changes for a kind of business when its start takes less work: how much cheaper it gets, and what customers spend there. No dollar is
  * new, so what they spend more on it they spend less on everything. Two controls stand for what nobody has measured, and neither is a finding.
- * A pure part, not in a run yet. Design: docs/model/cheaper-start.md.
+ * Design: docs/model/cheaper-start.md.
  */
 import { sumOf } from './numbers';
 import { costOf, type StartCost } from './startCost';

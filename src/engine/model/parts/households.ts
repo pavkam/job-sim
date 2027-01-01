@@ -100,6 +100,7 @@ export function beginHouseholds(setting: Setting, labour: Labour, priceLevel: ()
   const draw = random(hash(`${country.iso3} ${scenario.seed}`));
 
   const society = beginSociety(societyAt, e, {
+    ...(setting.banks && { keptByBanks: setting.banks.kept }),
     start,
     benefitsPart: benefits.part,
     incomes,

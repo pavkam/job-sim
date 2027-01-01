@@ -389,7 +389,36 @@ export interface FactGap {
   readonly instead: number | string;
 }
 
+export interface Recipients {
+  /** Share accounted for by a named owner or a reported holding. What is left is allocated as an estimate. */
+  readonly known: number;
+  readonly to: readonly {
+    readonly iso3: string;
+    readonly share: number;
+    readonly reported: number;
+  }[];
+  readonly basis: string;
+}
+
 export interface Run {
+  readonly privateLoans?: {
+    /** Change in principal due to exchange rates, and extra company loans in arrears, dollars. */
+    readonly householdsOwe: Float64Array;
+    readonly companiesOwe: Float64Array;
+    readonly unpaid: Float64Array;
+    /** Share of household payments missed, and how much the currency adds to it. */
+    readonly missed: Float64Array;
+    readonly foreignMissed: Float64Array;
+  };
+  /** Bank capital as a fraction of GDP, lending relative to the start, earnings retained in dollars a year. */
+  readonly banks?: {
+    readonly capital: Float64Array;
+    readonly lending: Float64Array;
+    readonly kept: Float64Array;
+    readonly companies: boolean;
+  };
+  /** Only for a world that passes these payments by country. */
+  readonly recipients?: { readonly profits?: Recipients; readonly interest?: Recipients };
   readonly factGaps?: readonly FactGap[];
   readonly scenario: Scenario;
   readonly months: number;

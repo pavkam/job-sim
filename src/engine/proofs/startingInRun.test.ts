@@ -468,3 +468,92 @@ describe('starting for want of a job, in a run', () => {
     }
   });
 });
+
+describe('a business that takes less time to start', () => {
+  const base = CASES.find(({ on }) => on.starting.taste === 'as a part')!.on;
+  function setup(workLeft: number | 'as estimated', more: number, fromJobs = true): NewRules {
+    return { ...base, starting: { ...base.starting, cheaper: { workLeft, more, fromJobs } } };
+  }
+  async function run(story: Scenario, rules: NewRules) {
+    const simulation = beginRun(
+      await library.country('USA'),
+      story,
+      await library.effects(),
+      TAXONOMY,
+      undefined,
+      { newRules: rules },
+    );
+    for (let month = 1; month <= monthCount(story); month++) {
+      simulation.step(month);
+    }
+    return { results: simulation.finish(), market: simulation.market() };
+  }
+
+  it('keeps quiet jobs unchanged when no work is saved', async () => {
+    const quiet = loses(0);
+    const { market, results } = await run(quiet, setup(1, 1));
+    expect(sumOf(market.leftToStart.map(sumOf))).toBe(0);
+    const without = await runOf(quiet, undefined, base);
+    expect(results.metrics).toEqual(without.metrics);
+  });
+
+  it('lets employees start without a layoff, a second job or a new workplace', async () => {
+    const { market, results } = await run(loses(0), setup('as estimated', 0));
+    const first = sum(market.leftToStart, 1);
+    expect(first).toBeGreaterThan(0);
+    expect(sum(market.waitingToFill, 1)).toBeCloseTo(first, 5);
+    // Incumbent owners who can no longer cover their costs leave. Changing
+    // directly from an employee to an owner changes no headcount.
+    const displaced = sum(market.ownGone, 1);
+    expect(sum(market.begun, 1)).toBeCloseTo(first, 5);
+    expect(
+      Math.abs(results.metrics.employed.values[1]! - results.metrics.employed.baseline + displaced),
+    ).toBeLessThan(1);
+    for (const id of ['jobsCreated', 'jobsLostShock'] as const) {
+      expect(Math.max(...results.metrics[id].values)).toBe(0);
+    }
+    expect(sumOf(market.waitingToFill.map(row => row[results.months]!))).toBeLessThan(
+      sumOf(market.leftToStart.map(sumOf)),
+    );
+  });
+
+  it('uses the recorded preparation time, keeps local estimates, and names the input when unavailable', async () => {
+    const usa = await library.country('USA');
+    const duration = factOf(usa, 'own_business_start_work');
+    expect(duration?.quality).toBe('estimated');
+    const facts = { ...usa.facts };
+    delete facts.own_business_start_work;
+    await expect(runOf(loses(0), { ...usa, facts }, setup('as estimated', 0))).rejects.toThrow(
+      'USA has no own_business_start_work',
+    );
+    const noTime = {
+      ...usa,
+      facts: { ...facts, own_business_start_work: { ...duration!, value: 0 } },
+    };
+    const result = await runOf(loses(0), noTime, setup(0.45, 1));
+    expect(
+      result.metrics.employed.values.every(value => value === result.metrics.employed.baseline),
+    ).toBe(true);
+  });
+
+  it('counts those who leave a job once and those who cannot find one once, with and without a shift in spending', async () => {
+    for (const more of [0, 1]) {
+      const { market, results } = await run(loses(0.03), setup(0.45, more));
+      for (let m = 1; m <= results.months; m++) {
+        const total = sum(results.people, m);
+        expect(total).toBe(results.total);
+        expect(Math.min(...results.people.map(row => row[m]!))).toBeGreaterThanOrEqual(0);
+        const net = sum(market.begun, m) - sum(market.waitingToFill, m);
+        expect(Math.round(net)).toBe(cause(results, 'employed', 'informal')[m]);
+        const withPay = market.usual.paid[m]! + sum(market.benefits, m) + sum(market.support, m);
+        const nothing = market.usual.neither[m]! + sum(market.neither, m);
+        expect(Math.abs(withPay - results.people[nodeIndex('benefits')]![m]!)).toBeLessThan(
+          1e-6 * results.total,
+        );
+        expect(Math.abs(nothing - results.people[nodeIndex('noIncome')]![m]!)).toBeLessThan(
+          1e-6 * results.total,
+        );
+      }
+    }
+  });
+});

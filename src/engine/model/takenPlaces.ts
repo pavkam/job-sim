@@ -73,6 +73,20 @@ export function beginTaken(lost: number) {
     add(month: number, kind: OwedByKind, taken: TakenLeave, building: boolean): void {
       claims.push({ month, owed: owedByTaken(kind, taken), building });
     },
+    /** Claims are recorded in month order. Only this month's non-property debts reach banks. */
+    lostNow(month: number, byBanks: number, first: PaidFirst): number {
+      let total = 0;
+      for (let k = claims.length - 1; k >= 0; k--) {
+        const claim = claims[k]!;
+        if (claim.month < month) {
+          break;
+        }
+        if (claim.month === month && !claim.building) {
+          total += byBanks * lossesOfTaken(claim.owed, lost, first).lenders;
+        }
+      }
+      return total;
+    },
     told(until: number, byBanks: number): RunTaken {
       const series = () => new Float64Array(until + 1);
       const owed = series();

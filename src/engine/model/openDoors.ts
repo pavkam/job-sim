@@ -15,7 +15,8 @@ import { clamp } from './numbers';
 import { unpaidOf, type OwedByKind, type Unpaid } from './leftUnpaid';
 import { owedHere, type OwedHere } from './leftUnpaidHere';
 import { beginTaken } from './takenPlaces';
-import { lostInRun } from './lostInRun';
+import { lostInRun, owedToBanks } from './lostInRun';
+import { lostToLenders } from './lostToLenders';
 import {
   NoSuchPlaces,
   openPlacesOf,
@@ -101,6 +102,8 @@ export interface OpenDoors {
   served(sector: number, month: number): Served | undefined;
   /** Of a kind whose places nobody counts, whether it takes staff back after a loss. */
   refills(sector: number): Refills | undefined;
+  /** Only businesses outside the property sector, whose debts do not also figure as office loans. */
+  lostThisMonth(month: number, first: 'staff' | 'lenders'): number | undefined;
   /** For the run, up to a month that is done. */
   told(until: number): RunPlaces;
   /** Child care places that are open, against the start. Undefined where they aren't followed. */
@@ -305,6 +308,16 @@ function beginUnpaid({ lenders, staff }: OwedHere, months: number) {
         usual[k]![month]! += quiet[who] * still;
       });
     },
+    lostThisMonth(month: number, lost: number, byBanks: number): number {
+      const due = (series: Float64Array[]) => ({
+        closed: series[WHO.indexOf('closed')]![month]!,
+        runOn: series[WHO.indexOf('runOn')]![month]!,
+        writtenDown: series[WHO.indexOf('writtenDown')]![month]!,
+        staff: 0,
+        landlord: 0,
+      });
+      return lostToLenders(due(values), due(usual), { lost, byBanks }).banks;
+    },
     told: (until: number): RunUnpaid => {
       const of = (who: (typeof WHO)[number]) => {
         const k = WHO.indexOf(who);
@@ -359,6 +372,7 @@ export function beginOpenDoors(setup: OpenDoorsSetup): OpenDoors {
   const taken = found.owed.staff && found.owed.lenders ? beginTaken(setup.lostOfDebt) : undefined;
   const ofLarge = beginUnpaid(found.owed, months);
   const ofLandlords = beginUnpaid(found.owed, months);
+  const byBanks = owedToBanks(setup.country);
   const beginSort = (
     places: PlacesOf,
     owed: OwedByKind,
@@ -538,6 +552,16 @@ export function beginOpenDoors(setup: OpenDoorsSetup): OpenDoors {
         : setup.uncounted && 'where it pays';
     },
     childCareOpen: until => care?.open.slice(0, until + 1),
+    lostThisMonth(month, first) {
+      if (typeof byBanks !== 'number' || !found.owed.lenders) {
+        return undefined;
+      }
+      return (
+        unpaid.lostThisMonth(month, setup.lostOfDebt, byBanks) -
+        ofLandlords.lostThisMonth(month, setup.lostOfDebt, byBanks) +
+        (taken?.lostNow(month, byBanks, first) ?? 0)
+      );
+    },
     told: until => ({
       lost: lostInRun(
         setup.country,

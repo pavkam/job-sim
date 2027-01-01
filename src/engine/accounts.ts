@@ -136,6 +136,7 @@ export function lendingOf(run: Run, month: number, bought: BoughtAtStart): Lendi
     part(run, 'gdp', 'health', month) +
     part(run, 'gdp', 'policing', month);
   const both = forState + soldAbroad;
+  const interestReceived = part(run, 'interestHere', 'abroad', month);
   const undelivered = both > 0 ? (-part(run, 'gdp', 'missing', month) * forState) / both : 0;
   return {
     households:
@@ -153,7 +154,7 @@ export function lendingOf(run: Run, month: number, bought: BoughtAtStart): Lendi
     abroad: ['abroad', 'imports', 'machines', 'missing'].reduce(
       (sum, cause) => sum + part(run, 'gdp', cause, month),
       // What lenders abroad get in interest leaves the country, as what is bought there does.
-      undelivered - of('interestAbroad') + part(run, 'profits', 'moneys', month),
+      undelivered + interestReceived - of('interestAbroad') + part(run, 'profits', 'moneys', month),
     ),
     nobodyGets: {
       health:
@@ -166,7 +167,8 @@ export function lendingOf(run: Run, month: number, bought: BoughtAtStart): Lendi
         part(run, 'policingCost', 'missing', month),
       // What the state pays, less what lenders here and abroad get and what comes back to it from its central bank.
       interest:
-        of('interestCost') -
+        of('interestCost') +
+        interestReceived -
         of('interestHere') -
         of('interestAbroad') -
         part(run, 'budgetBalance', 'centralBank', month),

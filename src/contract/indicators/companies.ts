@@ -17,7 +17,7 @@ export const COMPANIES = [
     by: 'country',
     topic: 'economy',
     need: 'app',
-    what: 'Of the profits of companies here that owners abroad control: the part of each country, by the last owner. Not read yet',
+    what: 'Of the profits of companies here that owners abroad control: the part of each country, by the last owner',
   },
   {
     id: 'profit_received_abroad',

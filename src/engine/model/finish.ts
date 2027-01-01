@@ -18,6 +18,7 @@ import { beyondSpans } from './spans';
 import { tierSeries } from './tiers';
 import type { Labour } from './labour';
 import type { Companies } from './parts/companies';
+import type { Homes } from './parts/homes';
 import type { Households } from './parts/households';
 import type { Prices } from './parts/money';
 import type { Setting } from './parts/setting';
@@ -29,6 +30,7 @@ export interface Parts {
   readonly setting: Setting;
   readonly labour: Labour;
   readonly households: Households;
+  readonly homes: Homes;
   readonly companies: Companies;
   readonly prices: Prices;
   readonly jobsPerSales: ReturnType<typeof jobsPerSalesOf>;
@@ -36,7 +38,7 @@ export interface Parts {
 
 /** The run up to a month that is done. Only reads, and copies what it hands out before the end, so that the months can go on after it. */
 export function finishRun(
-  { setting, labour, households, companies, prices, jobsPerSales }: Parts,
+  { setting, labour, households, companies, prices, homes, jobsPerSales }: Parts,
   until: number,
 ): Run {
   const {
@@ -154,6 +156,7 @@ export function finishRun(
     scenario,
     months: until,
     ...(factGaps.length && { factGaps }),
+    ...(setting.abroad?.recipients && { recipients: setting.abroad.recipients }),
     total,
     people,
     flows: ledger.flows().map(flow => ({ ...flow, people: cut(flow.people) })),
@@ -183,6 +186,8 @@ export function finishRun(
       },
     }),
     ...(doors && { places: doors.told(until) }),
+    ...(homes.repayment && { privateLoans: homes.repayment.told(until) }),
+    ...(setting.banks && { banks: setting.banks.told(until) }),
     ...(stateActs && { state: cannotPay <= until ? { cannotPayFrom: cannotPay } : {} }),
     ...(setting.ownHere && {
       owned: {

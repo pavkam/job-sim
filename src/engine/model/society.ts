@@ -28,6 +28,7 @@ export interface Owners {
 }
 
 export interface SocietySetup {
+  readonly keptByBanks?: Float64Array;
   readonly start: Start;
   readonly incomes: Distribution;
   /** Pay of each group, by month. */
@@ -190,7 +191,10 @@ export function beginSociety(at: SocietyStart, e: Rules, setup: SocietySetup): S
   function step(month: number, { without, payLost }: Work, now: PeopleNow, book: Book): void {
     const profitsBefore = book.change('profits', month - 1);
     // Owners get and spend a change in profits little by little.
-    const keptProfits = profitsBefore - book.change('taxOnProfits', month - 1);
+    const keptProfits =
+      profitsBefore -
+      book.change('taxOnProfits', month - 1) -
+      (setup.keptByBanks?.[month - 1] ?? 0);
     state.payoutMoved += (keptProfits - state.payoutMoved) / e.payoutMonths;
     const payout =
       (1 - setup.owners.abroad) * (setup.profits0 - setup.profitTax + state.payoutMoved) +

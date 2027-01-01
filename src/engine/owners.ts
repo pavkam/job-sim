@@ -26,7 +26,7 @@ export function passBy(weights: readonly number[]): PassMoney {
  * How much of what leaves the others arrives in each country: by the profits its owners get from abroad today. What belongs to
  * owners abroad isn't counted, because it would only pass through, as in a financial centre.
  */
-function weightsOf(countries: readonly Country[]): readonly number[] {
+export function weightsOf(countries: readonly Country[]): readonly number[] {
   const of = (country: Country, id: IndicatorId) => Math.max(0, needFact(country, id));
   return countries.map(
     country =>
