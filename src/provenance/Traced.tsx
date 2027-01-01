@@ -61,6 +61,24 @@ export function Traced({ traced }: { readonly traced: Calculation }) {
       <section>
         <h3>How far off it may be</h3>
         <p>{errorWords(traced, amounts[last.name]!.unit)}</p>
+        {traced.alternatives && (
+          <>
+            <h4>With a different source</h4>
+            <p>
+              We change one figure at a time. This shows how the choice of source matters. The two
+              sources may share a survey.
+            </p>
+            <ul>
+              {traced.alternatives.map(({ label, publisher, value, unit, result }) => (
+                <li key={label + publisher}>
+                  Using {sayAmount({ value, unit })} for {label.toLowerCase()} from {publisher}{' '}
+                  gives{' '}
+                  <strong>{sayAmount({ value: result, unit: amounts[last.name]!.unit })}</strong>.
+                </li>
+              ))}
+            </ul>
+          </>
+        )}
       </section>
     </>
   );

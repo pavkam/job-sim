@@ -134,6 +134,7 @@ export function beginPrices(
     },
     importsLost,
     profitsSent: () => society.profitsSent(),
+    ...(setting.migration && { sentHome: setting.migration.received }),
     paidNormally:
       Math.max(0, setting.profits0 - setting.taxes.profit) * setting.ownedAbroad * e.paidAbroad,
     likeThis: () => alike(ownCurrency(rateAbroad ?? setting.inputs.or(0, 'policy_rate_abroad'))),

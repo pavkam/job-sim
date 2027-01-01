@@ -11,6 +11,7 @@ import {
   type Run,
   type Series,
 } from '../../contract';
+import { townsOf } from './towns';
 import { beyondLimits, beyondReal } from './beyond';
 import { heldMoneyLacks } from './define';
 import { sumOf } from './numbers';
@@ -234,6 +235,20 @@ export function finishRun(
       ]),
     ) as Record<GroupId, GroupSeries>,
     ...(households.sharing && { sharing: households.sharing }),
+    ...(setting.migration && { migration: setting.migration.told(until) }),
+    ...(labour.entrants && { entrants: labour.entrants.told(until) }),
+    ...(setting.partners && { partners: setting.partners.told(until, setting.income) }),
+    ...(setting.probe?.newRules?.towns && {
+      towns: townsOf({
+        plan: setting.probe.newRules.towns,
+        start: setting.start,
+        taxonomy,
+        employment: inSectors,
+        sales: sectorSales,
+        pay: groupMarketPay,
+        metrics,
+      }),
+    }),
     fifths: incomes.fifths.map(cut),
     ...(society.giniAll && { giniAll: cutSeries(society.giniAll) }),
     ...(setting.loansHere && {

@@ -3,6 +3,7 @@
  * formula, every step and the error as the number itself knows them.
  */
 import type { FactKey, FactRecord, SourceRecord, Traced, Unit } from '../contract';
+import { sourceGap } from '../contract/sourceGap';
 import { povertyLineAsPay } from '../../model/figures/povertyLine';
 import {
   estimated,
@@ -138,29 +139,73 @@ export function tracePovertyLine(
   startYear?: number,
 ): { readonly traced: Traced; readonly records: readonly FactRecord[] } | undefined {
   const records: FactRecord[] = [];
-  const read = reading(key => (key === law?.part.key ? law.part : recordOf(key)), records);
+  const lookup = (key: FactKey) => (key === law?.part.key ? law.part : recordOf(key));
+  const read = reading(lookup, records);
   try {
-    const result = povertyLineAsPay(
-      {
-        everyone: read('population', 'people'),
-        old: read('population_by_age:65_plus', 'share'),
-        oldWithPension: read('pension_coverage', 'share'),
-        line: read('poverty_line', 'dollars a year each'),
-        gdp: read('gdp', 'dollars a year'),
-        pay: read('labour_share', 'of GDP'),
-        taxes: law
-          ? { partOfThisPay: read(law.part.key, 'share') }
-          : {
-              incomeTax: read('tax_by_type:income', 'of GDP'),
-              contributions: read('tax_by_type:social', 'of GDP'),
+    const calculate = (read: Read) =>
+      povertyLineAsPay(
+        {
+          everyone: read('population', 'people'),
+          old: read('population_by_age:65_plus', 'share'),
+          oldWithPension: read('pension_coverage', 'share'),
+          line: read('poverty_line', 'dollars a year each'),
+          gdp: read('gdp', 'dollars a year'),
+          pay: read('labour_share', 'of GDP'),
+          taxes: law
+            ? { partOfThisPay: read(law.part.key, 'share') }
+            : {
+                incomeTax: read('tax_by_type:income', 'of GDP'),
+                contributions: read('tax_by_type:social', 'of GDP'),
+              },
+          averagePay: read('average_pay', 'dollars a year each'),
+        },
+        startYear?.toString(),
+      );
+    const result = calculate(read);
+    if (!(Math.abs(result.value / inRun - 1) < SAME)) {
+      return undefined;
+    }
+    const alternatives = records.flatMap(record => {
+      const gap = sourceGap(record);
+      if (
+        !gap ||
+        gap.other < 0 ||
+        (gap.other === 0 &&
+          ['average_pay', 'gdp', 'labour_share', 'population'].includes(record.key))
+      ) {
+        return [];
+      }
+      const changed = reading(
+        key => (key === record.key ? { ...record, value: gap.other } : lookup(key)),
+        [],
+      );
+      // A comparison that leaves nothing to live on after tax cannot be used as the denominator.
+      if (
+        !law &&
+        ['labour_share', 'tax_by_type:income', 'tax_by_type:social'].includes(record.key)
+      ) {
+        const value = (key: string) => (key === record.key ? gap.other : lookup(key)!.value);
+        if (value('labour_share') <= value('tax_by_type:income') + value('tax_by_type:social')) {
+          return [];
+        }
+      }
+      const result = calculate(changed).value;
+      return Number.isFinite(result) && result >= 0
+        ? [
+            {
+              label: record.label,
+              publisher: gap.source.publisher,
+              value: gap.other,
+              unit: record.unit,
+              result,
             },
-        averagePay: read('average_pay', 'dollars a year each'),
-      },
-      startYear?.toString(),
-    );
-    return Math.abs(result.value / inRun - 1) < SAME
-      ? { traced: tracedFrom(result), records: [...records, ...(law?.behind ?? [])] }
-      : undefined;
+          ]
+        : [];
+    });
+    return {
+      traced: { ...tracedFrom(result), ...(alternatives.length > 0 && { alternatives }) },
+      records: [...records, ...(law?.behind ?? [])],
+    };
   } catch (error) {
     if (error instanceof Missing) {
       return undefined;

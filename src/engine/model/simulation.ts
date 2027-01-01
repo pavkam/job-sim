@@ -1,5 +1,9 @@
 import type { ByMaterial, MaterialRules, MaterialTrade } from '../commodities';
 /** A run from the outside: what it is given by other countries and by proofs, and what it hands out month by month. */
+import type { PartnerPlan } from './partners';
+import type { EntryPlan } from './entrants';
+import type { TownPlan } from './towns';
+import type { MigrationPlan } from './migration';
 import type { SharingPlan } from './sharedPay';
 import type { BusinessTerms } from './placeContracts';
 import type { MarketPlan } from './markets';
@@ -262,6 +266,10 @@ export interface NewRules {
   readonly businessTerms?: BusinessTerms;
   /** Pool the actual incomes of two earners, including after a layoff. */
   readonly sharing?: SharingPlan;
+  readonly migration?: MigrationPlan;
+  readonly towns?: TownPlan;
+  readonly entrants?: EntryPlan;
+  readonly partners?: PartnerPlan;
   /**
    * Whom companies let go when customers stay away: who leaves by themselves, whose contract runs out, then who was told, after the notice of
    * the law (letting.ts). In the end all for whom there is no work, where studies of five years kept half of them for good. Only with

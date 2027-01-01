@@ -43,6 +43,7 @@ export interface OutputSetup {
   readonly shock: Float64Array;
   readonly filled: Float64Array;
   readonly filledPay: Float64Array;
+  readonly extraTime?: Float64Array;
   readonly lostToSales: Float64Array;
   /** Written here: sales of each sector against the start, and what each sector makes by month. */
   readonly sales: Float64Array;
@@ -378,7 +379,10 @@ export function beginOutput(setup: OutputSetup): Output {
             (Math.min(1, outputKept) * value * gone * machineCostNow[g]!) / setup.jobs0[g]!;
           // New jobs come where the group's employees are, as lost ones go there.
           extra +=
-            (value * setup.filledPay[g]! * (employed?.takesMore(s, g) ?? 1)) / setup.jobs0[g]!;
+            (value *
+              (setup.filledPay[g]! + (setup.extraTime?.[g] ?? 0)) *
+              (employed?.takesMore(s, g) ?? 1)) /
+            setup.jobs0[g]!;
           // Below zero, more people came back than had left: companies grow because they sell more. Hiring because pay fell
           // adds nothing, those people stand in for machines.
           if (hiring) {

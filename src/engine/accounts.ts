@@ -145,6 +145,7 @@ export function lendingOf(run: Run, month: number, bought: BoughtAtStart): Lendi
   const interestReceived = part(run, 'interestHere', 'abroad', month);
   const border = run.markets?.border;
   const paidAway = border && typeof border !== 'string' ? border.premium[month]! : 0;
+  const sentHome = run.migration?.received[month] ?? 0;
   const mining = part(run, 'taxRevenue', 'materials', month);
   const fund = part(run, 'budgetBalance', 'fund', month);
   const propertyHere = run.distributions?.fromHere[month] ?? 0;
@@ -152,6 +153,7 @@ export function lendingOf(run: Run, month: number, bought: BoughtAtStart): Lendi
   const undelivered = both > 0 ? (-part(run, 'gdp', 'missing', month) * forState) / both : 0;
   return {
     households:
+      sentHome +
       of('interestHere') -
       propertyHere +
       of('labourIncome') +
@@ -171,6 +173,7 @@ export function lendingOf(run: Run, month: number, bought: BoughtAtStart): Lendi
       // What lenders abroad get in interest leaves the country, as what is bought there does.
       undelivered +
         propertyAway +
+        sentHome +
         interestReceived -
         of('interestAbroad') +
         part(run, 'profits', 'moneys', month) +

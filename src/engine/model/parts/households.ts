@@ -1,6 +1,5 @@
 /** Those who live here: what they have, whether they rent, what they fear, and what becomes of trust, theft and unrest. */
 import { hash, random } from '../../random';
-import { sharingHere } from '../sharedPay';
 import { beginBenefits } from '../benefitsNow';
 import { Distribution } from '../distribution';
 import { beginEarnings } from '../earnings';
@@ -75,8 +74,7 @@ export function beginHouseholds(setting: Setting, labour: Labour, priceLevel: ()
    * that is paid out. What was measured against published figures, such as unrest, goes by the second.
    */
   const theirs = ownersSpending && { atStart: ownersHave(), paidOut: paidOut() };
-  const plan = setting.probe?.newRules?.sharing;
-  const sharing = plan && sharingHere(setting.inputs, taxonomy.occupations, plan);
+  const { sharing } = setting;
   const atFirst = {
     jobs: jobs0,
     pay: Float64Array.from(afterTax),

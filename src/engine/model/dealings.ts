@@ -49,6 +49,7 @@ export interface DealingsSetup {
   readonly importsLost: () => { readonly byDemand: number; readonly inAll: number };
   /** What leaves for owners abroad, compared with the start, dollars a year. */
   readonly profitsSent: () => number;
+  readonly sentHome?: ArrayLike<number>;
   readonly paidNormally: number;
   /** A country like this one in which the same happens, to ask what its bank does. */
   readonly likeThis: () => Simulation;
@@ -70,6 +71,7 @@ export function beginDealings({
   atSettlement,
   importsLost,
   profitsSent,
+  sentHome,
   paidNormally,
   likeThis,
 }: DealingsSetup) {
@@ -273,6 +275,7 @@ export function beginDealings({
       importsLostInAll: inAll,
       machinesPaid,
       interestFromAbroad,
+      sentHome: sentHome?.[month] ?? 0,
       profitsFromAbroad: (abroad?.profitsReceived?.[month] ?? 0) - profitsSent(),
       ...(allMakeWhatTheyCan && {
         profitsReturning: (abroad?.profitsInSlump?.[month] ?? 0) - withheld(),

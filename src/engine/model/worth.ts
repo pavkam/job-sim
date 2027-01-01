@@ -139,6 +139,7 @@ export interface TradeNow {
   readonly machinesPaid: number;
   /** What people here get from companies abroad, less what owners abroad get from here, against the start, dollars a year. */
   readonly profitsFromAbroad: number;
+  readonly sentHome?: number;
   /** What those receipts net of payments will recover when the slump ends. No payment today. */
   readonly profitsReturning?: number;
   /** Net interest on government debt in a linked world, against the start. */
@@ -223,6 +224,7 @@ export function beginAccount(setup: AccountSetup): Account {
       importsLostInAll,
       machinesPaid,
       profitsFromAbroad,
+      sentHome = 0,
       interestFromAbroad = 0,
       profitsReturning = 0,
       byMoney,
@@ -241,6 +243,7 @@ export function beginAccount(setup: AccountSetup): Account {
           byMoney +
           rawGain +
           profitsFromAbroad +
+          sentHome +
           interestFromAbroad +
           lessGrowth * at.saved +
           (setup.earnsLessGrowth * at.ownsMore - setup.paysLessGrowth * at.owesMore)) /
@@ -253,6 +256,7 @@ export function beginAccount(setup: AccountSetup): Account {
         extraTrade +
         toExchange +
         profitsFromAbroad +
+        sentHome +
         profitsReturning +
         interestFromAbroad +
         brings();

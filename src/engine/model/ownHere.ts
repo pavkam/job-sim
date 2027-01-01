@@ -15,6 +15,7 @@ export interface OwnHereSetup extends OwnedSetup {
   readonly abroad: number;
   /** What owners here get from companies abroad more than at the start, by month, dollars a year. */
   readonly fromAbroad: ArrayLike<number> | undefined;
+  readonly sentHome?: ArrayLike<number>;
   readonly holders?: IncomeHolders;
   /** The part of a home that wears out in a year. */
   readonly homesWear: number;
@@ -73,7 +74,8 @@ export function beginOwnHere(setup: OwnHereSetup) {
         upkeep -
         wear -
         abroad * ofOwners +
-        (fromAbroad?.[month] ?? 0) -
+        (fromAbroad?.[month] ?? 0) +
+        (setup.sentHome?.[month] ?? 0) -
         (setup.holders?.state[month] ?? 0) +
         (setup.holders?.stateInterest[month] ?? 0);
       const forHomes =

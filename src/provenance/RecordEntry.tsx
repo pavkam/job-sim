@@ -1,7 +1,7 @@
 import type { FactRecord, FactStep, StepReference } from '../contract';
 import { CheckList } from './CheckList';
 import { Formula } from './Formula';
-import { checkLines, mainCheck, sayFact, sentence, sentenceCase } from './checks';
+import { checkLines, mainCheck, sayFact, sentence, sentenceCase, sourceGap } from './checks';
 import { shortSteps } from './methodParts';
 import { MethodText } from './MethodText';
 import { isOwn, isSplit, kindWords, originName, plainText } from './plain';
@@ -33,6 +33,7 @@ export function RecordEntry({ record, name }: Props) {
   const said = sentence(note);
   const kind = kindWords(record);
   const howFar = rangeWords(record);
+  const gap = sourceGap(record);
   return (
     <li className={styles.entry}>
       <p className={styles.top}>
@@ -62,6 +63,12 @@ export function RecordEntry({ record, name }: Props) {
         <span>{check.brief}</span>
       </p>
       {howFar && <p className={styles.range}>{howFar}</p>}
+      {gap && (
+        <p className={styles.range}>
+          No published margin of error. Our assumption is to try a change of {gap.span}, the gap
+          between the two figures.
+        </p>
+      )}
       <details className={styles.more}>
         <summary>Exact place and checks</summary>
         <div className={styles.inside}>
@@ -74,6 +81,21 @@ export function RecordEntry({ record, name }: Props) {
             {locator && (
               <Property icon="place" name="Place in it">
                 {locator}
+              </Property>
+            )}
+            {!error && !range && (
+              <Property icon="note" name="Margin of error" long={!!gap}>
+                {gap ? (
+                  <>
+                    The publisher gives none. <SourceLink source={gap.source} /> reports{' '}
+                    {sayFact(record, gap.other)} for {year}. We use the largest gap we can compare
+                    for that year to see how much the result could change. Both sources may use the
+                    same survey, so the true error could be larger. No confidence level follows from
+                    this comparison.
+                  </>
+                ) : (
+                  'Not stated.'
+                )}
               </Property>
             )}
             {error && (

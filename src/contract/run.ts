@@ -454,6 +454,52 @@ export interface RunLost {
   readonly missing: readonly IndicatorId[];
 }
 
+/** A local allocation of the country totals. All sums in dollars a year, house prices an index at one. */
+export interface RunTown {
+  readonly id: string;
+  readonly residents: number;
+  readonly employed: Float64Array;
+  readonly earnings: Float64Array;
+  readonly spending: Float64Array;
+  readonly homePrices: Float64Array;
+  readonly taxRevenue: Float64Array;
+  readonly budgetBalance: Float64Array;
+  readonly industries: readonly {
+    readonly id: string;
+    readonly people: Float64Array;
+    readonly sales: Float64Array;
+  }[];
+}
+
+export interface RunPartners {
+  /** Extra work sought in full jobs, and new starters, by group. */
+  readonly offered: readonly Float64Array[];
+  readonly starts: readonly Float64Array[];
+  /** Extra hours as full jobs. The jobs covered this way can be filled next month. */
+  readonly hours: readonly Float64Array[];
+  /** Earnings from new starts and extra hours this month, at an annual rate. Continuing jobs enter ordinary pay. */
+  readonly extraPay: readonly Float64Array[];
+}
+
+export interface RunEntrants {
+  /** New workers replacing retiring employees, and those whose pay has yet to catch up, by kind of work. */
+  readonly entered: readonly Float64Array[];
+  readonly earningLess: readonly Float64Array[];
+  /** Part of a starter's first wage lost this month, and total foregone pay across cohorts, dollars a year before tax. */
+  readonly loss: Float64Array;
+  readonly missed: readonly Float64Array[];
+}
+
+export interface RunMigration {
+  /** Citizens who went this month, those abroad and receipts by their former group. A subset of those outside the workforce here. */
+  readonly leaving: readonly Float64Array[];
+  readonly abroad: readonly Float64Array[];
+  readonly citizens: readonly number[];
+  /** New money sent to households here. Dollars a year as for other household income. */
+  readonly paid: readonly Float64Array[];
+  readonly received: Float64Array;
+}
+
 export interface RunSharing {
   /** Fraction deliberately matched within the same group of workers. A scenario choice. */
   readonly sameWork: number;
@@ -537,6 +583,10 @@ export interface RunMaterials {
 
 export interface Run {
   readonly sharing?: RunSharing;
+  readonly migration?: RunMigration;
+  readonly entrants?: RunEntrants;
+  readonly partners?: RunPartners;
+  readonly towns?: readonly RunTown[];
   readonly materials?: RunMaterials;
   readonly fund?: RunFund;
   readonly customers?: Customers;

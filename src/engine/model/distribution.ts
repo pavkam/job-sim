@@ -4,6 +4,7 @@ import { poolPay, type FamilyIncome } from './sharedPay';
 
 interface Incomes {
   readonly jobs: Float64Array;
+  readonly sentHome?: Float64Array;
   /** Workers who left their job, by the work they did. Excludes people out of work at the start. */
   readonly formerly?: {
     readonly support: Float64Array;
@@ -156,6 +157,24 @@ export class Distribution {
     income[2 * GROUPS + 3] = start.supportPay * paid;
     people[2 * GROUPS + 4] = who.hiredByState?.count ?? 0;
     income[2 * GROUPS + 4] = who.hiredByState?.pay ?? 0;
+    if (who.sentHome) {
+      // The family stays here. Spread its transfer among residents from the same kind of work.
+      let elsewhere = 0;
+      for (let g = 0; g < GROUPS; g++) {
+        const residents = people[g]! + people[GROUPS + g]!;
+        if (residents > 0) {
+          const each = who.sentHome[g]! / residents;
+          income[g]! += each;
+          income[GROUPS + g]! += each;
+        } else {
+          elsewhere += who.sentHome[g]!;
+        }
+      }
+      const residents = people.reduce((sum, count) => sum + count, 0);
+      if (residents > 0) {
+        alike += elsewhere / residents;
+      }
+    }
     if (alike > 0) {
       for (let k = 0; k < people.length; k++) {
         income[k]! += alike;

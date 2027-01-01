@@ -234,6 +234,7 @@ export function beginSociety(at: SocietyStart, e: Rules, setup: SocietySetup): S
     const who = {
       jobs: now.atWork,
       pay: netPay,
+      ...(now.sentHome && { sentHome: now.sentHome }),
       onBenefits: onAny,
       ...(setup.incomes.pools && {
         formerly: {

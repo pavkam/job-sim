@@ -6,6 +6,7 @@ import type { RentNow } from '../tenants';
  */
 export interface PeopleNow {
   readonly atWork: Float64Array;
+  readonly sentHome?: Float64Array;
   readonly onBenefits: Float64Array;
   /** On benefits that an answer pays for longer. */
   readonly onLonger: Float64Array;

@@ -149,6 +149,14 @@ export interface ExplanationStep {
 
 /** How a number was worked out before a run, read back from the number itself. */
 export interface Traced {
+  /** Recomputed with one comparable source changed at a time. Separate from the publisher's stated error. */
+  readonly alternatives?: readonly {
+    readonly label: string;
+    readonly publisher: string;
+    readonly value: number;
+    readonly unit: Unit;
+    readonly result: number;
+  }[];
   /** What was worked out on the way, each after what it needs. The number itself is last. */
   readonly steps: readonly {
     /** What it is. It stands under this name in the formulas after it. */

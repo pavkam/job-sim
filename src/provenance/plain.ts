@@ -1,4 +1,5 @@
 /** Takes names of files, codes and variables out of what a person reads. The exact codes stand in "Exact place and checks". */
+import { isOwn } from '../contract/sourceGap';
 import { INDICATORS, type FactRecord, type SourceRecord } from '../contract';
 
 const WHAT = new Map<string, string>(
@@ -71,8 +72,7 @@ export function originName({
 export const isSplit = ({ method }: Pick<FactRecord, 'method'>) =>
   method?.id === 'm_quintile_to_decile';
 
-export const isOwn = ({ publisher }: Pick<SourceRecord, 'publisher'>) =>
-  publisher.startsWith('If AI Works');
+export { isOwn } from '../contract/sourceGap';
 
 /** One plain name: "World Bank, World Development Indicators". Codes stand in the exact place. */
 export function sourceName({

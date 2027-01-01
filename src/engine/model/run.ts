@@ -170,6 +170,7 @@ export function beginRun(
     : perSales;
   const labour = beginLabour({
     linksOnly: !!probe?.linksOnly,
+    entrants: probe?.newRules?.entrants,
     priceFixedWork: !!probe?.newRules?.plans,
     ...setting,
     jobsPerSales,

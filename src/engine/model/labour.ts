@@ -26,6 +26,9 @@ import type { Work } from './month';
 import { clamp, sumOf } from './numbers';
 import type { WhoSells } from './customersOfPlaces';
 import type { OpenDoors } from './openDoors';
+import { beginEntrants, type EntryPlan } from './entrants';
+import type { Partners } from './partners';
+import type { Migration } from './migration';
 import type { OwnIncome } from './ownIncome';
 import type { StartingNow } from './startingOwn';
 import type { StartingHere } from './startingOwnOf';
@@ -45,6 +48,9 @@ const MOST_HIGHER = 2;
 const zeros = (): Float64Array => new Float64Array(GROUPS);
 
 export interface LabourInput {
+  readonly migration?: Migration | undefined;
+  readonly partners?: Partners | undefined;
+  readonly entrants?: EntryPlan | undefined;
   readonly linksOnly?: boolean;
   readonly priceFixedWork?: boolean;
   readonly lessPressure?: boolean;
@@ -133,7 +139,10 @@ export function beginLabour(input: LabourInput) {
     book,
     groupPay,
   } = input;
-  const { starting } = input;
+  const { starting, migration, partners } = input;
+  if (migration && migration.afterMonths >= BINS - 1) {
+    throw new Error('Emigration needs a wait before the last pooled unemployment period');
+  }
   /** What those who started for want of a job are and earn this month, and what they take from others. */
   let started: StartingNow | undefined;
   /** Of those who started and are still there, the ones who had no choice. */
@@ -483,6 +492,7 @@ export function beginLabour(input: LabourInput) {
   const withEmployer = (g: number, atWork: number): number =>
     employed ? Math.max(0, atWork - (employed.forThemselves[g]! - leftOwn[g]!)) : atWork;
   const staffAtStart = GROUP_IDS.map((_, g) => withEmployer(g, jobs0[g]!));
+  const entrants = input.entrants && beginEntrants(input.entrants, months, staffAtStart);
 
   /** So many give up their own work, or below 0 so many more go on. What they earned was never pay of a company. */
   function leaveOwn(g: number, count: number): void {
@@ -575,6 +585,7 @@ export function beginLabour(input: LabourInput) {
   function takeOffTheBooks(g: number, amount: number): void {
     const employees = jobs[g]! - ownHeads[g]!;
     const stays = 1 - (employees > 0 ? Math.min(1, amount / employees) : 0);
+    entrants?.retain(g, stays);
     payMass[g] = ownPay[g]! + (payMass[g]! - ownPay[g]!) * stays;
     agreedPay[g] = ownPay[g]! + (agreedPay[g]! - ownPay[g]!) * stays;
     jobs[g]! -= amount;
@@ -1487,8 +1498,19 @@ export function beginLabour(input: LabourInput) {
       let savingsGoneOnBenefits = 0;
       for (let d = 0; d < BINS; d++) {
         const at = g * BINS + d;
-        const c = covered[at]!;
-        const o = others[at]!;
+        let c = covered[at]!;
+        let o = others[at]!;
+        // One opportunity after a given wait. A departure precedes this month's benefits and cannot also be a domestic exit.
+        const leaving = migration?.part(g, d) ?? 0;
+        if (migration && leaving > 0) {
+          const moved = (c + o) * leaving;
+          const withPay = (c * onMoney[d]! + o * reached) * leaving;
+          ledger.add('benefits', 'leftWorkforce', withPay);
+          ledger.add('noIncome', 'leftWorkforce', Math.max(0, moved - withPay));
+          migration.go(month, g, moved);
+          c *= 1 - leaving;
+          o *= 1 - leaving;
+        }
         covered[at] = carriedCovered;
         others[at] = carriedOthers;
         carriedCovered = 0;
@@ -1664,6 +1686,7 @@ export function beginLabour(input: LabourInput) {
         paused,
       });
     }
+    migration?.settle(month);
     lookAgain();
     if (scenario.policy === 'benefits' && sumOf(shock) > 0) {
       payLonger();
@@ -1677,6 +1700,26 @@ export function beginLabour(input: LabourInput) {
     }
     if (scenario.policy === 'cheaperHiring' && sumOf(shock) > 0) {
       payForHires();
+    }
+    if (partners) {
+      // Only positions still unfilled after ordinary hiring and measures such as training.
+      const offeredPay = open.map((count, g) => (count > 0 ? openPay[g]! / count : 0));
+      partners.step(
+        month,
+        GROUP_IDS.map((_, g) => outOfWork(g)),
+        jobs.map((count, g) => withEmployer(g, count)),
+        allBefore(),
+        open.map((count, g) => Math.max(0, count - leftToFill[g]!)),
+        offeredPay,
+        finding,
+        (g, count) => {
+          moveBefore(g, count);
+          takeNewJobs(g, count, offeredPay[g]!);
+          if (detailed) {
+            market.filled[g]![month]! += count;
+          }
+        },
+      );
     }
     for (let g = 0; g < GROUPS; g++) {
       const { onSavings, savingsGone, savingsGoneOnSupport, paused } = money[g]!;
@@ -1704,6 +1747,31 @@ export function beginLabour(input: LabourInput) {
         leftForGood.onPension[g]! * start.spending[g]! * dropWith(pensionRate) +
         onDisability * start.spending[g]! * dropWith(disabilityRate) +
         away.diedEarly[g]! * start.spending[g]!;
+      if (partners) {
+        // Observed spending cuts already include help from partners. For responding couples, use the actual gap
+        // after benefits instead. Pay for the added work reaches spending once, in exactly the same way as other pay.
+        const count = outOfWork(g);
+        const replacement =
+          (onBenefits[g]! * rate + onLonger[g]! * e.benefitFloor + onSupport[g]! * supportPart) *
+          input.benefitsPart(month);
+        const gap =
+          Math.max(0, count - replacement) *
+          Math.min(start.spending[g]!, afterTax[g]! * start.mpc[g]!);
+        const measured =
+          onBenefits[g]! * start.spending[g]! * dropWith(rate) +
+          onLonger[g]! * start.spending[g]! * dropWith(e.benefitFloor) +
+          (onSupport[g]! - savingsGoneOnSupport) * onSupportLost +
+          savingsGoneOnSupport * Math.max(onSupportLost, lasting * (1 - supportPart)) +
+          Math.max(0, count - onBenefits[g]! - onLonger[g]! - onSupport[g]!) *
+            start.spending[g]! *
+            e.dropNoIncome;
+        spendingLost[g]! += partners.responding(g) * (gap - measured);
+      }
+      if (migration) {
+        // The worker no longer buys here. Only the part the family spends comes back into demand.
+        spendingLost[g]! +=
+          migration.away[g]! * start.spending[g]! - migration.receipts[g]! * start.mpc[g]!;
+      }
       if (input.ofLasting !== undefined) {
         // Savings pay for a while for what is missing. Without them, and with a pension for good, people live on what comes in.
         const cutMore = (part: number): number =>
@@ -2104,8 +2172,18 @@ export function beginLabour(input: LabourInput) {
       // Whose earnings follow their own customers has no wage: the rest of the group's pay moves with it.
       const following = (input.ownIncome?.start[h] ?? 0) * stillOwn[h]!;
       const theirs = following > 0 ? following * input.ownIncome!.now(h) : 0;
-      const now =
+      const usualContracts =
         following > 0 ? (payMass[h]! - following) * wage[h]! + theirs : payMass[h]! * wage[h]!;
+      const missed =
+        entrants?.step(
+          month,
+          h,
+          rate - base.unemploymentRate,
+          employeePay[h]! * wage[h]!,
+          (payMass[h]! - ownPay[h]!) * wage[h]!,
+        ) ?? 0;
+      const extraPay = (partners?.timePay[h] ?? 0) * income[h]!;
+      const now = usualContracts - missed + extraPay;
       ownMoved += theirs - following;
       const usual = jobs[h]! * income[h]!;
       // At usual pay to the last digit, so that without a shock nothing moves.
@@ -2150,9 +2228,9 @@ export function beginLabour(input: LabourInput) {
       // Only employees come and go. Where they earn more than who works alone, more pay goes with their jobs, and nobody's pay fell.
       const mix = (jobs[h]! - jobs0[h]!) * (employeePay[h]! - income[h]!);
       jobsPart += (jobs[h]! - jobs0[h]!) * income[h]! + mix;
-      crowdPart += now - agreedPay[h]!;
+      crowdPart += usualContracts - agreedPay[h]!;
       overallPart += (payMass[h]! - following) * (wageOverall - 1);
-      newPart += agreedPay[h]! - usual - mix;
+      newPart += agreedPay[h]! - usual - mix - missed + extraPay;
       const own = (ownPay[h]! - following) * wage[h]! + theirs;
       ownShared += Math.min(othersLose, Math.max(0, own));
       ownEarned += own;
@@ -2188,7 +2266,12 @@ export function beginLabour(input: LabourInput) {
       }
       stillLooking[h] = pool;
       const gone =
-        away.leftWorkforce[h]! + away.ill[h]! + away.crime[h]! + away.diedEarly[h]! + pool;
+        away.leftWorkforce[h]! +
+        away.ill[h]! +
+        away.crime[h]! +
+        away.diedEarly[h]! +
+        pool +
+        (migration?.away[h] ?? 0);
       stillAtWork += (jobs0[h]! - gone) * afterTax[h]!;
       keptPart[h] = earned + savedPay > 0 ? has / (earned + savedPay) : kept0[h]!;
       const market =
@@ -2382,6 +2465,8 @@ export function beginLabour(input: LabourInput) {
   }
 
   return {
+    migration,
+    entrants,
     jobSavings,
     laidOff,
     spells: () => ({ covered, others, months: BINS, paid, supported: reached }),

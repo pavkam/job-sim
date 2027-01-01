@@ -33,6 +33,9 @@ import type { Abroad, Probe } from '../simulation';
 import type { Start } from '../start';
 import { beginOwnersSpending } from '../ownersSpending';
 import { spentAtFirst } from '../ownBook';
+import { beginPartners } from '../partners';
+import { sharingHere } from '../sharedPay';
+import { beginMigration } from '../migration';
 import { beginOwnHere } from '../ownHere';
 import { wantsLack, wantsToOwn } from '../wantsToOwn';
 import { ofLastingDollar } from './ends';
@@ -407,6 +410,17 @@ export function settingOf(given: Given) {
       : lasting && ofLastingDollar(lasting, atStart.partSpent());
   const passThrough = probe?.newRules?.passThrough;
   const holders = passThrough && beginHolders(passThrough, months);
+  const plan = probe?.newRules?.sharing;
+  const sharing = plan && sharingHere(inputs, taxonomy.occupations, plan);
+  if (probe?.newRules?.partners && !sharing) {
+    throw new Error('Work taken by partners needs household sharing');
+  }
+  const partners =
+    probe?.newRules?.partners &&
+    sharing &&
+    beginPartners(probe.newRules.partners, sharing, inputs, months);
+  const migration =
+    probe?.newRules?.migration && beginMigration(probe.newRules.migration, months, inputs, start);
   const ownHere =
     owning &&
     beginOwnHere({
@@ -414,6 +428,7 @@ export function settingOf(given: Given) {
       months,
       abroad: atStart.ownedAbroad,
       fromAbroad: given.abroad?.profitsReceived,
+      ...(migration && { sentHome: migration.received }),
       ...(holders && { holders }),
       homesWear: fact('dwellings_wear'),
     });
@@ -466,6 +481,9 @@ export function settingOf(given: Given) {
 
   return {
     ...given,
+    sharing,
+    partners,
+    migration,
     fund,
     inputs,
     ...atStart,

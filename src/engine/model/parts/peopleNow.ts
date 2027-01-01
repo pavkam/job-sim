@@ -25,6 +25,7 @@ export function peopleNow(
     keptPart,
   } = labour;
   return {
+    ...(labour.migration && { sentHome: labour.migration.receipts }),
     atWork,
     onBenefits,
     onLonger,

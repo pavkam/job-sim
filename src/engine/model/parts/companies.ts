@@ -123,6 +123,7 @@ export function beginCompanies(
     shock,
     filled,
     filledPay,
+    ...(setting.partners && { extraTime: setting.partners.timePay }),
     lostToSales,
     sales,
     sectorSales,
