@@ -2,7 +2,7 @@
 
 2026-12-31. The rule for [pay by kind of work](../model/pay-by-kind.md) asks who can take which job, and how soon. This page brings three facts for it.
 
-**In short.** A carer in the United States needs 75 hours of training, about two weeks. A nurse needs two years or more nearly everywhere. That is why a crowd from closed shops can reach care work and not nursing. In Europe a nursing assistant needs a certificate in 21 of 31 countries, so care there is **half closed**. Hiring costs from less than one month of pay for simple work to about 3.6 months for trained work. In the United States the state pays 58% of care at home and 60% of nursing homes, where our tables of buyers said 0.1%.
+The shortest way into paid care depends on the work, the employer and the country. [The check of six European occupations and US training routes](care_qualifications.md) shows why a rule for a named job cannot be assigned to everybody in care.
 
 ## Closed work
 
@@ -31,7 +31,7 @@ Doctors and nurses: [Directive 2005/36/EC](https://www.legislation.gov.uk/eudr/2
 | Nursing and care assistants | 21 | a certificate or less in 16, a diploma of a year or more in 5 |
 | Child care workers | 14 | a certificate or less in 7, a year or more in 7 |
 
-The list has no line for helping old people at home. So the crowd from the shops reaches care at home first, and nursing homes and child care later, through a course. They are not in the model yet: nobody whose numbers we may read says how many carers in each country need the paper.
+[The comparison of the six listings](care_qualifications.md) also finds nursery teachers in 22 countries. A missing listing leaves the rule unknown. [Separate worker counts](care_occupations.md) for Finland and Norway let us estimate how many work with children and how many care for old or sick people.
 
 ### Outside Europe
 
@@ -74,7 +74,7 @@ Laws on children and laws on old and sick people differ. So the group of carers 
 
 So of these eight only Japan gets a number, for children. Where the state itself says that anybody may begin, `work_open_by_law` holds a 1: for children in England and Kenya, for old and sick people in England, Japan and Mexico. In Türkiye the certificate binds nurseries and care homes, and we don't know how many carers work elsewhere.
 
-**Carers in the United States: 75 hours.** So says [federal law](https://www.ecfr.gov/current/title-42/chapter-IV/subchapter-G/part-484/subpart-C/section-484.80) for aides of agencies that Medicare or Medicaid pays, and the [same for nursing homes](https://www.ecfr.gov/current/title-42/chapter-IV/subchapter-G/part-483/subpart-D/section-483.152). Families may hire anybody.
+**US aides.** The 75-hour federal requirement is for particular training programmes. Some aides can qualify by examination, and states may set higher course requirements. The [US record needs a narrower scope](care_qualifications.md).
 
 ## What it costs to hire somebody
 
@@ -92,6 +92,8 @@ By level the last study gives dollars: $7,051 for professionals and managers, $1
 - **Not found:** a study of care homes that we may read.
 
 ## Who pays for care in the United States
+
+[The 2025 update and the two definitions of public funding](care_providers.md) reproduce the 2024 figures below. Coverage varies by type of service.
 
 [Accounts of the health agency](https://www.cms.gov/data-research/statistics-trends-and-reports/national-health-expenditure-data/historical), 2024, part of all spending that comes from public programmes:
 

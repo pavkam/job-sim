@@ -19,6 +19,8 @@ Across both earnings groups, 7.8% of those with little else moved to another job
 
 Of 3,395 eligible person-years, 1,904 could be followed. About 44% were lost. The rates use December weights from the first year of each pair. The [Census Bureau distinguishes these from longitudinal weights](https://www2.census.gov/programs-surveys/sipp/tech-documentation/source-accuracy-statements/2024/SIPP-2024-SA.pdf#page=11). People can contribute more than one pair. Treat these as descriptive results for respondents we could follow.
 
+Reweighting the four rows in order with the [two-year files](self_employed_income.md#what-happened-to-the-same-people) gives 23.3%, 15.8%, 10.0% and 9.7%. One person-year in the last group lacks this weight, leaving 1,903. Both calculations show a larger raw gap for those earning less than the threshold.
+
 The odds ratio for leaving was 1.37, with an approximate 95% interval of 0.91–2.06, allowing for earnings bands, age, schooling, sex, hours and year, with errors grouped by sample unit. A stricter definition excluding support and requiring low other income gave 1.11 (0.70–1.78). Neither comparison settles the direction. Earnings bands still allow differences within each band.
 
 ## Why someone started

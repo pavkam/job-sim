@@ -7,9 +7,12 @@ Asked for by the model architect, for two kinds of farming: the farm that hires 
 | `farm_workers_by_status` (hired, employers, on their own, helping family) | 170 | ILO, for India its own survey | The split of farming into the two kinds |
 | `farm_eaten_share` | 29 | FAO, from household surveys | How a rural household lives when prices or work change |
 | `farm_capital_per_worker` | 175 | FAO, divided by the people who work there | Wanted for the kind that runs on machines. No rule reads it yet |
-| `farm_family_output_share` | about 30 | Eurostat, IBGE, USDA | No rule. A check |
+| `farm_family_output_share` | 32 | Eurostat, IBGE, USDA | A comparison returned by the farm rule |
 
 ## What we found
+
+The [family labour check](farm_output.md) compares the model with farms using only family labour. Of 27 countries with a reported 2023 share above the survey threshold, 24 pass a second check of the output total. The model keeps its equal-output scenario unless another share is specified.
+
 - **"Family farm" doesn't tell the two kinds apart.** In the USA families own the farms that grow 84% of the output, and these hire, sell everything and run on machines. In Brazil, where the law only counts small ones, it is 23%. So the split goes by who does the work.
 - **India's day labourers are missing in the ILO's table.** It shows 1.5% of India's farm workers as employees. India's own report has 1.2% with regular pay and 17.9% day labourers, so 19.1% work for others. We take India's table. Whoever takes the ILO's number would think that nobody on India's farms can be laid off. In the [2025 labour force survey](https://www.mospi.gov.in/uploads/latestReleases/latest_release_1774607827733_3e8964a9-268b-4cc9-ad65-cfc8a9e32f08_Press_note_AR_PLFS_2025_23032025_V2.1_26032026_final.pdf), casual workers made up 20.2% of workers across industries and construction accounted for 12.0% of all employment. Neither total tells us how many casual workers were in construction. Check employment status within the industry before applying the same correction there.
 - **Nine more countries may have the same trouble as India:** Angola, the Bahamas, Burkina Faso, Ghana, Liberia, Nigeria, Sierra Leone, Tanzania and Tonga. They have as many farm employers as people whom these employ, or more. Somebody must work for them, so day labourers may stand among those on their own. We found no table that tells, and their share of hired hands has an open check. It is rather too low: for Tanzania the ILO has 3%, a survey of households read by the FAO 18%.

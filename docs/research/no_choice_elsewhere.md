@@ -1,6 +1,6 @@
 # Who has no choice when their job goes, outside the United States
 
-2026-12-31. The United States were [counted](no_choice.md). Here is what we can say about others: Germany, Brazil and India so far.
+The [US survey](no_choice.md) counts workers without another earner or enough savings. Germany, Brazil and India have different evidence. The [comparison across Europe](sole_earners_europe.md) checks how far the German method can travel. Updated 1 January 2027.
 
 ## Germany
 

@@ -1,6 +1,6 @@
 # Households: who else at home earns when a job is lost
 
-Asked for by the model architect, for the budget of a household: when one loses the job, spending falls by the lost pay, less benefits, less what others at home still earn, less what savings carry. No rule reads it yet. Script: `scripts/data/households.mjs`.
+The shared-pay rule can use the estimated share living with another earner. The partner and child care rules read household groups and employment directly. The [household comparison](household_comparison.md) checks which measures can be used together. See `scripts/data/households.mjs`.
 
 | Fact | Countries | Quality |
 | --- | --- | --- |

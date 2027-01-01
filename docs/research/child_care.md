@@ -13,8 +13,10 @@ Made by `scripts/data/child_care.mjs`.
 | `child_care_part_of_care_sales` | 11.8% | 2022 | Census: 69.1 of 584.0 billion dollars |
 | `child_care_paid_by_state` | 23.3% | 2021 | OECD: 0.0596% of GDP on child care, against 60.9 billion dollars sold |
 
+[The newer provider comparison](care_providers.md) checks the US counts for 2023, adds a 2024 comparison, and measures the reach of the European business surveys. [Counting people aged 80 and over](care_at_eighty.md) helps distinguish ageing from who pays for long-term care.
+
 ## What to know
-- **Working alone matters.** Among employees child care is only 14.9%. A third of those who look after children for pay have no employees and no employer. In all of social care it is about a tenth. A place with staff can close and let people go, who works alone earns less instead. Each such business counts as one person, though for some it is a job on the side.
+- **Working alone matters.** Among employees child care is only 14.9%. Businesses without employees account for a third of the job proxy in child care. In all of social care it is about a tenth. A place with staff can close and let people go, who works alone earns less instead. Each such business counts as one person, though for some it is a job on the side.
 - **Schools are not in it.** Preschool classes in schools are education (ISIC 85.1). Day care centres that also teach are child care in the American list.
 - **Two sources agree on the size.** The national accounts have 71.0 billion dollars for child care, day care and nursery schools in 2022, we have 69.1. In 2021 it is 62.6 against 60.9.
 - **Who pays is the weaker figure.** The OECD says that it may miss what single states and towns spend. Lower taxes for parents aren't in it. And 2021 was a year of the pandemic, with extra money for child care.
