@@ -1,5 +1,5 @@
 /** Facts that several series start from, so that the (i) names the same ones everywhere. */
-import type { IndicatorId } from '../../../contract';
+import { TAX_STEPS, type IndicatorId } from '../../../contract';
 
 export const JOBS: readonly IndicatorId[] = [
   'workforce',
@@ -47,12 +47,6 @@ export const WHAT_PEOPLE_BUY: readonly IndicatorId[] = [
   'consumption_share_by_band',
   'consumption_import_share',
 ];
-/** What people at work pay out of their pay: from which pay on, and how much of it. Only where somebody read the law. */
-export const TAX_STEPS = [
-  ['income_tax_from', 'income_tax_rate'],
-  ['worker_contribution_from', 'worker_contribution_rate'],
-  ['company_contribution_from', 'company_contribution_rate'],
-] as const satisfies readonly (readonly [IndicatorId, IndicatorId])[];
 export const TAX_LAW: readonly IndicatorId[] = ['tax_average_pay', ...TAX_STEPS.flat()];
 /** Who pays rent, how much of their budget it is, and how fast it follows what people can pay. */
 export const WHO_RENTS: readonly IndicatorId[] = [

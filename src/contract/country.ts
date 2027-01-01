@@ -65,6 +65,20 @@ export function factKey(indicator: IndicatorId, ...category: readonly string[]):
   return category.length === 0 ? indicator : `${indicator}:${category.join('|')}`;
 }
 
+/** What people at work pay out of their pay: from which pay on, and how much of it. Only where somebody read the law. */
+export const TAX_STEPS = [
+  ['income_tax_from', 'income_tax_rate'],
+  ['worker_contribution_from', 'worker_contribution_rate'],
+  ['company_contribution_from', 'company_contribution_rate'],
+] as const satisfies readonly (readonly [IndicatorId, IndicatorId])[];
+/** All three schedules must be present for tax on pay to follow the law. */
+export function hasTaxLaw({ facts }: Pick<Country, 'facts'>): boolean {
+  return TAX_STEPS.every(
+    ([from, rate]) =>
+      facts[factKey(from, 's1')] !== undefined && facts[factKey(rate, 's1')] !== undefined,
+  );
+}
+
 export function factOf(
   country: Country,
   indicator: IndicatorId,

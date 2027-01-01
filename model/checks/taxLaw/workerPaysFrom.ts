@@ -64,4 +64,20 @@ export const workerPaysFrom: readonly Check[] = [
   )
     .own()
     .with(['value', 'off', 'year', 'compared'], { ROU: [0.35, 0, 2025, 0.35] }),
+  check(
+    'source_reread',
+    'no_second_source',
+    'job-shock-lead',
+    '2027-01-01',
+    'Read against the published schedule and the 2025 budget guide. Tax and contributions checked at each threshold.',
+  )
+    .own()
+    .of({ ZAF: 'whole' }),
+  check(
+    'recalculated',
+    'agrees',
+    'job-shock-research',
+    '2027-01-01',
+    'Recalculated the cap from R17712 a month and R351336 annual earnings. The employer case assumes the skills levy is due.',
+  ).of({ ZAF: 'whole' }),
 ];

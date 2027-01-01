@@ -7,7 +7,14 @@
  */
 import { equation } from './named';
 import { readFacts, type ReadFacts } from './readFacts';
-import { GROUP_IDS, type Country, type IndicatorId, type Taxonomy } from '../../contract';
+import {
+  GROUP_IDS,
+  STEP_IDS,
+  TAX_STEPS,
+  type Country,
+  type IndicatorId,
+  type Taxonomy,
+} from '../../contract';
 import { belowNormal, sumOf } from './numbers';
 
 export interface Step {
@@ -56,29 +63,43 @@ export const bySteps = (steps: readonly Step[], mean: number, spread: number): n
     0,
   );
 
-const MOST_STEPS = 30;
-
 function stepsOf(inputs: ReadFacts, from: IndicatorId, rate: IndicatorId): Step[] | undefined {
   const steps: Step[] = [];
-  for (let k = 1; k <= MOST_STEPS; k++) {
-    const [begins, takes] = [from, rate].map(id => inputs.optionalFact(id, 's' + String(k)));
+  for (const id of STEP_IDS) {
+    const begins = inputs.optionalFact(from, id);
+    const takes = inputs.optionalFact(rate, id);
+    // Look past an empty pair. A later bracket means the schedule has a hole.
+    if (begins === undefined && takes === undefined) {
+      continue;
+    }
     if (begins === undefined || takes === undefined) {
-      // The next empty pair ends a complete schedule. A missing half of
-      // a bracket must never turn a progressive schedule into a shorter one.
-      if (begins !== undefined || takes !== undefined) {
-        throw new Error(
-          'An incomplete tax step ' + String(k) + ' lacks ' + (begins === undefined ? from : rate),
-        );
-      }
-      if (k === 1) {
-        inputs.missing(from, 'taxes by the effective rates on pay');
-        inputs.missing(rate, 'taxes by the effective rates on pay');
-      }
-      break;
+      throw new Error(
+        'An incomplete tax step ' + id.slice(1) + ' lacks ' + (begins === undefined ? from : rate),
+      );
+    }
+    if (id !== STEP_IDS[steps.length]) {
+      throw new Error('Missing tax step ' + STEP_IDS[steps.length] + ' in ' + from);
+    }
+    const previous = steps.at(-1);
+    if (
+      !Number.isFinite(begins) ||
+      begins < 0 ||
+      (previous !== undefined && begins <= previous.from)
+    ) {
+      throw new Error('Invalid tax threshold ' + from + ':' + id);
+    }
+    // A credit may run out, or contributions stop at a ceiling. Rates can fall.
+    if (!Number.isFinite(takes) || takes < 0 || takes > 1) {
+      throw new Error('Invalid marginal rate ' + rate + ':' + id);
     }
     steps.push({ from: begins, rate: takes });
   }
-  return steps.length > 0 ? steps : undefined;
+  if (steps.length === 0) {
+    inputs.missing(from, 'taxes by the effective rates on pay');
+    inputs.missing(rate, 'taxes by the effective rates on pay');
+    return undefined;
+  }
+  return steps;
 }
 
 export interface PayTaxSetup {
@@ -105,9 +126,9 @@ export function payTaxOf(setup: PayTaxSetup): PayTax {
   const allPay = income.reduce((sum, own, g) => sum + own * jobs[g]!, 0);
   const cap = Math.min(1, (MOST * allPay) / Math.max(1, brings.income + brings.social));
   const inputs = setup.inputs ?? readFacts(country);
-  const onPay = stepsOf(inputs, 'income_tax_from', 'income_tax_rate');
-  const worker = stepsOf(inputs, 'worker_contribution_from', 'worker_contribution_rate');
-  const company = stepsOf(inputs, 'company_contribution_from', 'company_contribution_rate');
+  const onPay = stepsOf(inputs, ...TAX_STEPS[0]);
+  const worker = stepsOf(inputs, ...TAX_STEPS[1]);
+  const company = stepsOf(inputs, ...TAX_STEPS[2]);
   if (onPay === undefined || worker === undefined || company === undefined || allPay <= 0) {
     const [byIncome, bySocial] = [brings.income, brings.social].map(
       one => (cap * one) / Math.max(1, allPay),
@@ -124,6 +145,9 @@ export function payTaxOf(setup: PayTaxSetup): PayTax {
   }
 
   const known = inputs.whenKnown('tax_average_pay', 'the average across all workers');
+  if (known !== undefined && (!Number.isFinite(known) || known <= 0)) {
+    throw new Error('Invalid tax_average_pay');
+  }
   const spread = inputs.or(0, 'pay_spread_within');
   const inside = GROUP_IDS.map(group => kindsOf(inputs, taxonomy, group));
   /**

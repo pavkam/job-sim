@@ -105,6 +105,26 @@ const paidByAll = (tax: ReturnType<typeof taxOf>): number =>
   sumOf(GROUP_IDS.map((_, g) => JOBS[g]! * tax.owed(g, INCOME[g]!)));
 
 describe('what people at work pay', () => {
+  it('rejects holes, duplicate cutoffs and invalid rates without forbidding a taper', () => {
+    const hole = { ...LAW };
+    delete hole['income_tax_rate:s2'];
+    delete hole['income_tax_from:s2'];
+    expect(() => taxOf(hole, 300, 400)).toThrow('s2 in income_tax_from');
+    for (const bad of [0, -0.5, NaN, Infinity]) {
+      expect(() => taxOf({ ...LAW, 'income_tax_from:s2': bad }, 300, 400)).toThrow(
+        'income_tax_from:s2',
+      );
+      expect(() => taxOf({ ...LAW, tax_average_pay: bad }, 300, 400)).toThrow('tax_average_pay');
+    }
+    for (const bad of [-0.01, 1.01, NaN, Infinity]) {
+      expect(() => taxOf({ ...LAW, 'worker_contribution_rate:s2': bad }, 300, 400)).toThrow(
+        'worker_contribution_rate:s2',
+      );
+    }
+    const last = taxOf({ ...LAW, 'income_tax_rate:s3': 0.1 }, 300, 400);
+    expect(paidByAll(last)).toBeCloseTo(last.total, 7);
+  });
+
   it('comes to what is collected at the start, or to all that the law asks', () => {
     const little = taxOf(LAW, 100_000, 100_000);
     expect(little.total).toBeCloseTo(200_000, 4);

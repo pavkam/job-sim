@@ -204,4 +204,13 @@ export const incomeTaxFrom = {
       at: 'DSD_TAX_PIT@DF_PIT_CENT and DF_PIT_SUB_NON_PROG with DF_PIT_AV, USA, 2025, over the average wage 73520',
     },
   ),
+  ZAF: estimated(
+    ratio(row(columns3)([0, 0.272531, 0.674853, 1.054546, 1.459571, 1.915545, 2.441822, 5.171688])),
+    method.taxLaws,
+    from.taxLawZaf.at(
+      'Act 3 of 2026, schedule I, paragraph 1, p. 12. Primary rebate in the 2025 budget guide. Annual reference pay R351336',
+      2025,
+      'One employee below 65. The primary rebate of R17235 leaves the first R95750 free. No medical credits, retirement deductions or other income.',
+    ),
+  ),
 } satisfies ByCountry;

@@ -299,6 +299,24 @@ export const southAfrica = countryModel({
     ),
   }),
 
+  taxLaw: {
+    fullTimePay: estimatedBy(method.taxAveragePay),
+    incomeTaxFrom: estimatedBy(method.taxLaws),
+    incomeTaxTakes: estimatedBy(method.taxLaws),
+    workerPaysFrom: estimatedBy(method.contributionSteps),
+    workerPays: measured(
+      share({ s1: 0.01, s2: 0 }),
+      from.taxGuideZaf.at(
+        'Budget tax guide, unemployment insurance and skills development. Gazette 44641, notice 475(b), page 3. R17712 a month over R351336 a year',
+        2025,
+        'Unemployment insurance takes 1% up to R17712 each month. Pay is spread evenly over the year.',
+      ),
+      method.contributionSteps,
+    ),
+    companyPaysFrom: estimatedBy(method.contributionSteps),
+    companyPays: estimatedBy(method.contributionSteps),
+  },
+
   // Money and banks
 
   currency: rand,

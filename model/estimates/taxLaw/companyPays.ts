@@ -1,5 +1,5 @@
 /** What the company pays on top of each further unit of pay. A last step at 0 is a ceiling. */
-import { noneKnown } from '../../kit/number';
+import { estimated, noneKnown, share } from '../../kit/number';
 import { guesses } from '../../kit/series';
 import { row } from '../../kit/table';
 import * as method from '../../methods';
@@ -62,4 +62,13 @@ export const companyPays = {
   SVK: list.of({ s1: 0.322, s2: 0.118 }, 2025, {
     at: 'DSD_TAX_SSC@DF_SSC_EMPLOYER and DF_PIT_AV, SVK, 2025, over the average wage 19590',
   }),
+  ZAF: estimated(
+    share({ s1: 0.02, s2: 0.01 }),
+    method.contributionSteps,
+    from.taxGuideZaf.at(
+      'Budget tax guide, unemployment insurance and skills development. Gazette 44641, notice 475(b), page 3. R17712 a month over R351336 a year',
+      2025,
+      'We assume an employer liable for the 1% skills levy. Small payrolls up to R500000 a year are exempt. Employer unemployment insurance is 1% up to R17712 a month.',
+    ),
+  ),
 } satisfies ByCountry;

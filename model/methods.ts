@@ -6216,7 +6216,7 @@ export const taxAveragePay: Method = {
   id: 'm_tax_average_pay',
   title: 'The average pay behind the tax steps',
   explanation:
-    'The limits of the tax steps are multiples of this pay. It is what the OECD counts as the pay of an average worker: full-time, in the private economy. We turn it into dollars at the average market rate of the year.\n\nIt is not the average pay of all employees, which counts part-time work and the state too. To use the steps for somebody, divide their pay by this one.',
+    'To apply the tax brackets, divide annual pay by this reference wage. The OECD and Eurostat use a full-time employee in the private economy. South Africa uses a proxy from formal jobs outside farming, including part-time jobs, bonuses and overtime. Three months at each of the four reported pay levels give a year.\n\nWe use the annual average exchange rate to convert pay to dollars. The same wage scales both the brackets and the pay compared with them.',
   formula: 'pay in local money / local money for a dollar',
   inputs: ['tax_average_pay'],
   maths: {

@@ -22,4 +22,20 @@ export const fullTimePay: readonly Check[] = [
   )
     .own()
     .of({ ROU: 'whole' }),
+  check(
+    'source_reread',
+    'no_second_source',
+    'job-shock-lead',
+    '2027-01-01',
+    'The four earnings figures and the annual currency conversion were read again. They are a proxy for full-time pay.',
+  )
+    .own()
+    .of({ ZAF: 'whole' }),
+  check(
+    'recalculated',
+    'agrees',
+    'job-shock-research',
+    '2027-01-01',
+    'The four observations, annual total and conversion agree. The survey includes part-time jobs.',
+  ).of({ ZAF: 'whole' }),
 ];

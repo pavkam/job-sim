@@ -62,4 +62,20 @@ export const incomeTaxTakes: readonly Check[] = [
   )
     .own()
     .with(['value', 'off', 'year', 'compared'], { ROU: [0.065, 0, 2025, 0.065] }),
+  check(
+    'source_reread',
+    'no_second_source',
+    'job-shock-lead',
+    '2027-01-01',
+    'Read against the published schedule and the 2025 budget guide. Tax and contributions checked at each threshold.',
+  )
+    .own()
+    .of({ ZAF: 'whole' }),
+  check(
+    'recalculated',
+    'agrees',
+    'job-shock-research',
+    '2027-01-01',
+    'Recalculated at eight pay levels with the primary rebate for an employee below 65. The results agree with the 2025 schedule.',
+  ).of({ ZAF: 'whole' }),
 ];

@@ -72,7 +72,7 @@ export const TAXES = [
     by: '',
     topic: 'economy',
     need: 'app',
-    what: 'Average yearly pay of a full-time employee, in which the steps of taxes and contributions are measured',
+    what: 'Annual reference pay for tax and contribution brackets, usually the pay of a full-time employee',
   },
   {
     id: 'company_loss_ends',

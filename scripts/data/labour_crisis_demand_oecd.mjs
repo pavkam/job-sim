@@ -1,6 +1,7 @@
 /**
  * What set the crises of the USA (2007 to 2009) and Brazil (2014 to 2016) off, as labour_crisis_demand.mjs does for three countries of
  * Europe: what others bought less of, what pay and profits did, and who worked in which kind of business. Only to test the engine.
+ * For the loan comparison only, follow the three US demand series through 2012.
  * OECD, annual national accounts. Writes data/episodes/{,checks/}labour_crisis_demand_oecd.csv and data/{sources,methods}/ of that name.
  * Run: node scripts/data/labour_crisis_demand_oecd.mjs  (RESUME=1 reuses data/raw/crisis_demand/)
  */
@@ -107,7 +108,8 @@ for (const [iso3, from, to] of CRISES) {
   const gdp0 = main('B1GQ', 'V', from);
   const home = (base, year) => at(assets, year, { INSTR_ASSET: 'N111G', PRICE_BASE: base });
   const ownPrices = home('LR', from) !== undefined;
-  for (let year = from + 1; year <= to; year++) {
+  const demandThrough = iso3 === 'USA' ? 2012 : to;
+  for (let year = from + 1; year <= demandThrough; year++) {
     const against = ', ' + year + ' against ' + from;
     const put3 = (id, value, locator, note, estimated = false) => put(iso3, id, '', value, 'share_of_gdp', year, 'OECD ' + locator + against, 'm_crisis_demand', estimated, note, [-0.25, 0.25], 'Less than a quarter of GDP');
     const moved = (item, more) => (main(item, 'V', from, more) / gdp0) * (main(item, 'LR', year, more) / main(item, 'LR', from, more) - 1);
@@ -117,6 +119,9 @@ for (const [iso3, from, to] of CRISES) {
     put3('crisis_state_buys', moved('P3', { SECTOR: 'S13' }) + (invests(year) - invests(from)) / gdp0, 'Table 1, P3 of S13, and Table 12, P51G of S13', 'What the state uses and invests. Its investment in the prices of all investment');
     const built = (y) => must(home('V', y), iso3 + ' homes ' + y) / (ownPrices ? home('V', y) / home('LR', y) / (home('V', from) / home('LR', from)) : price('P51G', y, FIXED) / price('P51G', from, FIXED));
     put3('crisis_homes_built', (built(year) - built(from)) / gdp0, 'Table 1 by asset, N111G', ownPrices ? 'Homes built new and repaired' : 'Homes built new and repaired. No prices of their own are published, so those of all investment stand in', !ownPrices);
+    if (year > to) {
+      continue;
+    }
     for (const [id, item, note] of [['crisis_pay', 'D1', 'Pay of employees with what employers pay for them'], ['crisis_profits', 'B2A3G', 'Profits, with what people earn who work for themselves']]) {
       const real = (y) => must(at(income, y, { TRANSACTION: item, PRICE_BASE: 'V', ACTIVITY: item === 'D1' ? '_T' : '_Z' }) ?? at(income, y, { TRANSACTION: item, PRICE_BASE: 'V', ACTIVITY: '_T' }), iso3 + ' ' + item + ' ' + y) / price('B1GQ', y);
       put(iso3, id, '', real(year) / real(from) - 1, 'share', year, 'OECD Table 1 by income, ' + item + ' over the prices of GDP' + against, 'm_crisis_income', false, note, [-0.5, 0.5], 'At most half');

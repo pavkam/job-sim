@@ -1,5 +1,5 @@
 /** From which pay on this step of the contributions of the worker holds, against the average pay of a full-time employee. */
-import { noneKnown } from '../../kit/number';
+import { estimated, noneKnown, ratio } from '../../kit/number';
 import { guesses } from '../../kit/series';
 import * as method from '../../methods';
 import * as note from '../../notes';
@@ -45,4 +45,13 @@ export const workerPaysFrom = {
   SVN: list.of({ s1: 0, s2: 0.67 }, 2025, {
     at: 'DSD_TAX_SSC@DF_SSC_EMPLOYEE and DF_PIT_AV, SVN, 2025, over the average wage 30135',
   }),
+  ZAF: estimated(
+    ratio({ s1: 0, s2: 0.604959 }),
+    method.contributionSteps,
+    from.taxGuideZaf.at(
+      'Budget tax guide, unemployment insurance and skills development. Gazette 44641, notice 475(b), page 3. R17712 a month over R351336 a year',
+      2025,
+      'Unemployment insurance takes 1% up to R17712 each month. Pay is spread evenly over the year.',
+    ),
+  ),
 } satisfies ByCountry;

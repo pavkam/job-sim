@@ -42,7 +42,9 @@ export const numbers: readonly Then[] = [
     from.oecdCrisisAccounts,
     'OECD Table 1 by asset, N111G, {year} against 2007',
     { note: 'Homes built new and repaired', method: method.crisisDemand },
-  ).of({ USA: { 2008: -0.011471, 2009: -0.019276 } }),
+  ).of({
+    USA: { 2008: -0.011471, 2009: -0.019276, 2010: -0.020197, 2011: -0.020403, 2012: -0.017038 },
+  }),
 ];
 export const checks: readonly Check[] = [
   check(
@@ -53,5 +55,21 @@ export const checks: readonly Check[] = [
     'Less than a quarter of GDP; no second source for this year',
   )
     .own()
-    .of({ 'BRA USA': every(2), DEU: '2009', ESP: every(6), GRC: every(5) }),
+    .of({ BRA: every(2), USA: '2008 2009', DEU: '2009', ESP: every(6), GRC: every(5) }),
+  check(
+    'range',
+    'agrees',
+    'job-shock-lead',
+    '2027-01-01',
+    'Less than a quarter of 2007 GDP. The same calculation also reproduces 2008 and 2009. No second source for this year.',
+  )
+    .own()
+    .of({ USA: '2010 2011 2012' }),
+  check(
+    'recalculated',
+    'agrees',
+    'job-shock-research',
+    '2027-01-01',
+    'Independently recomputed from the same OECD extract. No separate check of the underlying series.',
+  ).of({ USA: '2010 2011 2012' }),
 ];

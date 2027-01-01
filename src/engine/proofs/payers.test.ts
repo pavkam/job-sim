@@ -13,6 +13,8 @@ import {
   factOf,
   GROUP_IDS,
   NODE_IDS,
+  STEP_IDS,
+  TAX_STEPS,
   type Country,
   type Fact,
   type FactKey,
@@ -180,6 +182,84 @@ describe('incomes with a payer', () => {
       }
     }
     expect(byLaw).toBeGreaterThan(30);
+  });
+
+  // Check a separate bill by taxing each slice of pay between two thresholds.
+  // This includes ceilings and the falling rate after a tax allowance runs out.
+  it('W8 bills both sides of each published threshold, including the final open bracket', async () => {
+    const effects = await library.effects();
+    const covered = new Set<string>();
+    for (const { iso3 } of await library.all()) {
+      const country = await library.country(iso3);
+      const full = factOf(country, 'tax_average_pay')?.value;
+      const schedules = TAX_STEPS.map(([from, rate]) =>
+        STEP_IDS.flatMap(id => {
+          const start = factOf(country, from, id)?.value;
+          const part = factOf(country, rate, id)?.value;
+          expect(start === undefined, iso3 + ' ' + from + ' ' + id).toBe(part === undefined);
+          return start === undefined || part === undefined ? [] : [{ start, part }];
+        }),
+      );
+      if (schedules.every(list => list.length === 0)) {
+        continue;
+      }
+      expect(
+        schedules.every(list => list.length > 0),
+        iso3,
+      ).toBe(true);
+      const { payTax } = prepare(country, readEffects(effects, country), TAXONOMY);
+      const scale = payTax.inSteps!(1);
+      expect(full, iso3).toBeGreaterThan(0);
+      covered.add(iso3);
+      const collect = payTax.collected!;
+      const thresholds = new Set(schedules.flat().map(({ start }) => start));
+      for (const point of thresholds) {
+        for (const multiple of [Math.max(0, point - 0.0001), point, point + 0.0001, point + 1]) {
+          const bill = schedules.reduce((sum, list, index) => {
+            const paid = list.reduce((total, { start, part }, i) => {
+              const end = Math.min(multiple, list[i + 1]?.start ?? multiple);
+              return total + Math.max(0, end - start) * part;
+            }, 0);
+            return sum + paid * (index === 0 ? collect.income : collect.social);
+          }, 0);
+          expect(payTax.ofOne!(multiple / scale) / full!, iso3 + ' at ' + multiple).toBeCloseTo(
+            bill,
+            9,
+          );
+        }
+      }
+    }
+    expect(covered.size).toBeGreaterThanOrEqual(40);
+    expect(covered.has('ZAF')).toBe(true);
+    expect(covered.has('ROU')).toBe(true);
+  });
+
+  it('W8 bills a South African employee below 65 and an employer liable for the skills levy', async () => {
+    const country = await library.country('ZAF');
+    const { payTax } = prepare(country, readEffects(await library.effects(), country), TAXONOMY);
+    const annual = factOf(country, 'tax_average_pay')!;
+    expect(annual.year).toBe(2025);
+    expect(annual.quality).toBe('estimated');
+    expect(annual.value).toBe(19_640);
+    const { income, social } = payTax.collected!;
+    // Act 3 of 2026, Schedule I. The base amounts here come straight from the next
+    // bracket. Check the primary rebate, the cap and the last open bracket in rand.
+    for (const [pay, tax] of [
+      [95_750, 0],
+      [100_000, 765],
+      [212_544, 212_544 * 0.18 - 17_235],
+      [237_100, 42_678 - 17_235],
+      [370_500, 77_362 - 17_235],
+      [512_800, 121_475 - 17_235],
+      [673_000, 179_147 - 17_235],
+      [857_900, 251_258 - 17_235],
+      [1_817_000, 644_489 - 17_235],
+      [2_000_000, 644_489 + 0.45 * 183_000 - 17_235],
+    ] as const) {
+      const inRand = (payTax.ofOne!(pay / 351_336 / payTax.inSteps!(1)) * 351_336) / annual.value;
+      const contributions = 0.02 * Math.min(pay, 212_544) + 0.01 * pay;
+      expect(Math.abs(inRand - tax * income - contributions * social), String(pay)).toBeLessThan(1);
+    }
   });
 
   // Theory: training that the state buys is made by schools and paid at cost, as H1 (H9). It was finding F14: nobody earned it.

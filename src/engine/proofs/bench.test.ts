@@ -19,6 +19,7 @@ import { DRAWS, worldDrawsOf } from '../range';
 import { TAXONOMY } from '../taxonomy';
 import { tiesFrom } from '../ties';
 import { brazilLoans } from './brazilLoans';
+import { companyLoansThen } from './companyLoansThen';
 import { openProofs } from './cases';
 import {
   against,
@@ -83,6 +84,35 @@ async function crises(): Promise<Row[]> {
         ...base,
         figure: `${figure.id} (${figure.kind}, output kept)`,
         engine: figure.modelOutputKept,
+      });
+    }
+  }
+  return rows;
+}
+
+/** Compare bank losses above the usual with the matching series where one exists. */
+async function companyLoans(): Promise<Row[]> {
+  const kinds = JSON.parse(
+    readFileSync(join(ROOT, 'public/data/crisis-kinds.json'), 'utf8'),
+  ) as PackedKind[];
+  const rows: Row[] = [];
+  for (const iso3 of ['USA', 'ESP'] as const) {
+    const { years, acrossLenders } = await companyLoansThen(library, kinds, iso3);
+    for (const { year, bankPoints, above2007 } of years) {
+      rows.push({
+        bench: 'company loans',
+        case: iso3 + ' ' + year,
+        figure: 'extra losses at banks, points of loans',
+        engine: bankPoints,
+        ...(above2007 !== undefined && { real: above2007 }),
+      });
+    }
+    if (acrossLenders !== undefined) {
+      rows.push({
+        bench: 'company loans',
+        case: 'ESP 2010 Q3 to 2012 Q4',
+        figure: 'extra losses of all lenders, points of opening GDP',
+        engine: acrossLenders,
       });
     }
   }
@@ -348,6 +378,7 @@ describe.runIf(process.env.BENCH === '1')('the test bench', () => {
       ...(await bothForms()),
       ...(await prices()),
       ...(await runningLoans()),
+      ...(await companyLoans()),
       ...(await lasting('budget cut for good, 1% of GDP', () => ({ probe: { stateCut: 0.01 } }))),
       ...(await lasting('exports lost for good, 1% of GDP', (_, months, share) => ({
         lost: new Float64Array(months + 1).fill(share),
@@ -394,6 +425,10 @@ describe.runIf(process.env.BENCH === '1')('the test bench', () => {
         r =>
           `| ${r.bench} | ${r.case} | ${r.figure} | ${show(r.engine)} | ${show(r.real)} | ${r.low === undefined ? '' : `${r.low} to ${r.high}`} | ${distance(r)} | ${r.fitted ? 'fitted' : ''} |`,
       ),
+      '',
+      'Company loans use the demand path alone. The engine divides losses above the usual by the opening book, using recent loan shares. A negative number means lenders lost less than usual. The [Federal Reserve](https://www.federalreserve.gov/releases/chargeoff/chgallsa.htm) reports net charge-offs on a changing book of US business loans. We average four annualised rates and subtract the 2007 average.',
+      '',
+      'For Spain there is no matching bank series here. The [Banco de España](https://www.bde.es/f/webbde/SES/Secciones/Publicaciones/InformesBoletinesRevistas/BoletinEconomico/13/Nov/Files/be1311e.pdf#page=22) attributes a 5.5 percentage point fall in corporate debt relative to GDP to write-offs over the last 30 months. That wider measure includes transfers to Sareb. See [the scope of the comparison](../lost-loans.md).',
       '',
       ...WAITING.map(([what, why]) => `- ${what}: ${why}.`),
       '',

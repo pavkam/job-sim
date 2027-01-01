@@ -3,6 +3,8 @@ import {
   WORLD,
   BUYER_NAMES,
   biggestCut,
+  TAX_STEPS,
+  hasTaxLaw,
   factKey,
   factOf,
   BAND_NAMES,
@@ -51,7 +53,6 @@ import {
   SUPPORT,
   WHO_BUYS,
   WHAT_PEOPLE_BUY,
-  TAX_STEPS,
   TAX_LAW,
   WHO_RENTS,
   TRADE,
@@ -153,8 +154,6 @@ const OF_TAX_LAW =
 const WORKERS_FROM_ABROAD =
   'Many who work in Luxembourg live abroad and aren’t counted among its workers, so pay per person looks higher than it is, and tax with it.';
 const ON_PAY: readonly string[] = ['taxOnPay', 'taxRevenue', 'otherStateIncome'];
-const hasTaxLaw = (country: Country): boolean =>
-  factOf(country, 'income_tax_from', 's1') !== undefined;
 const OF_THE_WORLD =
   'Some effects were studied only in richer countries. In poorer ones they may be weaker than the ranges here say, or not there at all. What companies pay for AI and robots bought abroad doesn’t yet arrive in the countries that make them, so the world loses it.';
 /** What someone may take for a mistake in one place. */
@@ -656,7 +655,9 @@ export function explainRun(
           ...(isPrices && run.money?.kinds !== undefined ? [...WHAT_PEOPLE_BUY, ...TRADE] : []),
           ...(isPrices && causes.some(({ cause }) => cause.id === 'rents') ? WHO_RENTS : []),
         ]),
-      ].flatMap(id => recordsOf(country, id, sources)),
+      ]
+        .filter(id => !TAX_LAW.includes(id) || hasTaxLaw(country))
+        .flatMap(id => recordsOf(country, id, sources)),
     ],
     effects: [...new Set([...own.effects, ...behind, ...ofAnswer])]
       .flatMap(id => effectRows(effects, id, country))
@@ -720,6 +721,9 @@ export function explainRun(
         ? 'We lack the age split or pension coverage needed to count pensioners. We assume everyone lives from pay, which can raise the pay needed to reach the poverty line.'
         : undefined,
       hasTaxLaw(country) && ON_PAY.includes(figure.id) ? OF_TAX_LAW : undefined,
+      country.iso3 === 'ZAF' && hasTaxLaw(country) && ON_PAY.includes(figure.id)
+        ? 'South Africa uses formal jobs outside farming as a proxy for full-time pay. The calculation assumes someone under 65 and an employer who pays the skills levy. Small payrolls can be exempt.'
+        : undefined,
       country.iso3 === 'LUX' && [...ON_PAY, 'povertyLine'].includes(figure.id)
         ? WORKERS_FROM_ABROAD
         : undefined,

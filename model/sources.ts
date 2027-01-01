@@ -1811,6 +1811,30 @@ export const tatsiramos2010 = source({
   read: '2026-12-29',
   licence: 'quoted for findings; the author keeps all rights',
 });
+export const taxCeilingZaf = source({
+  id: 'tax_ceiling_zaf',
+  title: 'Notice 475, limit on remuneration for unemployment insurance',
+  publisher: 'National Treasury of South Africa',
+  url: 'https://archive.treasury.gov.za/comm_media/press/2021/Determination%20of%20limit%20on%20amount%20of%20remuneration%20for%20purposes%20of%20determination%20of%20contributions%20in%20terms%20of%20section%206%20of%20the%20Unemployment%20Insurance%20Contribution%20Act%2C%202002-Government%20Gazette%204461.pdf',
+  read: '2027-01-01',
+  licence: 'Official legislation, Copyright Act 98 of 1978, section 12(8)(a)',
+});
+export const taxExchangeZaf = source({
+  id: 'tax_exchange_zaf',
+  title: 'Official exchange rate, rand per US dollar, period average',
+  publisher: 'World Bank, World Development Indicators',
+  url: 'https://api.worldbank.org/v2/country/ZAF/indicator/PA.NUS.FCRF?format=json&date=2025',
+  read: '2027-01-01',
+  licence: 'World Bank, CC BY 4.0',
+});
+export const taxGuideZaf = source({
+  id: 'tax_guide_zaf',
+  title: 'Budget tax guide, May 2025, individuals and payroll',
+  publisher: 'National Treasury and South African Revenue Service',
+  url: 'https://www.treasury.gov.za/documents/National%20Budget/2025May/sars/Budget%202025%20Tax%20guide.pdf',
+  read: '2027-01-01',
+  licence: 'Individual figures quoted for verification',
+});
 export const ilzetzkiMendozaVegh2013 = source({
   id: 'ilzetzki_mendoza_vegh_2013',
   title:
@@ -10470,6 +10494,23 @@ export const taxLawRouMinimum = source({
   url: 'https://static.anaf.ro/static/10/Anaf/legislatie/OUG_156_2024.pdf',
   read: '2026-12-30',
   licence: 'quoted for figures',
+});
+export const taxLawZaf = source({
+  id: 'tax_law_zaf',
+  title: 'Rates and Monetary Amounts and Amendment of Revenue Laws Act 3 of 2026, Schedule I',
+  publisher: 'Parliament of South Africa',
+  url: 'https://www.parliament.gov.za/storage/app/media/Acts/2026/Act_3_of_2026_Rates_and_Monetary_Amounts_and_Amendment_of_Revenue_Laws_Act.pdf',
+  read: '2027-01-01',
+  licence: 'Official legislation, Copyright Act 98 of 1978, section 12(8)(a)',
+});
+export const taxPayZaf = source({
+  id: 'tax_pay_zaf',
+  title: 'Quarterly employment statistics, September 2026, P0277',
+  publisher: 'Statistics South Africa',
+  url: 'https://www.statssa.gov.za/publications/P0277/P0277September2026.pdf',
+  read: '2027-01-01',
+  licence:
+    'Stats SA permits reuse with attribution. Annual pay and conversions are our own calculations.',
 });
 export const eurostatAverageWorker = source({
   id: 'eurostat_average_worker',

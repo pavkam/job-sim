@@ -1,4 +1,4 @@
-/** What each publisher asks of those who use its numbers, as their own pages said on 29 December 2026. docs/research/licences.md has the details. */
+/** What each publisher asks of those who use its numbers, as checked between 29 December 2026 and 1 January 2027. docs/research/licences.md has the details. */
 import type { SourceUse } from './file';
 
 export interface Terms {
@@ -354,6 +354,39 @@ export const TERMS: readonly Terms[] = [
     credit:
       'Adapted from Statistics Canada, the name of the table, its date. This does not constitute an endorsement by Statistics Canada of this product.',
     changed: CHANGED,
+  },
+  {
+    id: 'stats-sa',
+    name: 'Statistics South Africa (Stats SA)',
+    publisher: /^Statistics South Africa$/,
+    licence: 'Use with credit to Stats SA',
+    url: 'https://www.statssa.gov.za/publications/P0277/P0277September2026.pdf',
+    asks: 'Name Stats SA as the source of the original figures and say who analysed them.',
+    credit:
+      'Statistics South Africa, Quarterly employment statistics, September 2026, P0277, table 10.1',
+    changed:
+      'We estimated annual pay from four months of earnings in 2025 and converted it into US dollars.',
+  },
+  {
+    id: 'za-law',
+    name: 'South African legislation',
+    publisher: /^(?:Parliament|National Treasury) of South Africa$/,
+    licence: 'Copyright Act 98 of 1978, section 12(8)(a)',
+    url: 'https://www.thedtic.gov.za/wp-content/uploads/copyright_act.pdf',
+    asks: 'The Act excludes official legislative texts from copyright.',
+    credit:
+      'Parliament of South Africa, Act 3 of 2026, schedule I. National Treasury of South Africa, notice 475 of 2021.',
+    changed: 'We applied the bands, rebate and contribution ceiling to earnings in the model.',
+  },
+  {
+    id: 'za-guide',
+    name: 'South African tax guide',
+    publisher: /^National Treasury and South African Revenue Service$/,
+    licence: 'Individual figures from the guide',
+    url: 'https://www.treasury.gov.za/documents/National%20Budget/2025May/sars/Budget%202025%20Tax%20guide.pdf',
+    asks: 'We cite the guide for the rates and allowances. Its tables and text stay with the publisher.',
+    credit: 'National Treasury and South African Revenue Service, Budget tax guide, May 2025',
+    note: 'We used the figures to check the tax calculation and to work out contributions on pay.',
   },
   {
     id: 'us',

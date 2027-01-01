@@ -9,6 +9,7 @@ import {
   type IndicatorId,
   type Run,
 } from '../../contract';
+import { explainRun } from '../explain';
 import { beginRun } from '../model/run';
 import { TAXONOMY } from '../taxonomy';
 import { NEW_RULES, openProofs, aiStory, PAY_ENDS } from './cases';
@@ -129,6 +130,37 @@ it('an incomplete bracket cannot silently remove the rest of the tax schedule', 
   await expect(runOf(scenario, without(country, 'income_tax_rate', 's2'))).rejects.toThrow(
     'income_tax_rate',
   );
+});
+
+it('uses and describes effective rates when a whole contribution schedule is absent', async () => {
+  const full = await library.country('USA');
+  const facts = Object.fromEntries(
+    Object.entries(full.facts).filter(([key]) => !key.startsWith('company_contribution_')),
+  );
+  const country = { ...full, facts };
+  const effects = await library.effects();
+  const sources = { records: await library.records('USA'), library: await library.sources() };
+  for (const where of [country, full]) {
+    const run = await runOf(scenario, where);
+    const why = explainRun(
+      where,
+      run,
+      {
+        kind: 'simulated',
+        scenario,
+        month: 12,
+        figure: { of: 'metric', id: 'taxOnPay' },
+      },
+      effects,
+      sources,
+    );
+    expect(run.factGaps?.some(gap => gap.indicator === 'company_contribution_from') ?? false).toBe(
+      where === country,
+    );
+    expect(why.facts.some(row => row.indicator === 'income_tax_from')).toBe(where === full);
+    expect(why.limits.includes('steps of the law')).toBe(where === full);
+    expect(why.effects.some(row => row.id === 'tax_elasticity')).toBe(where === country);
+  }
 });
 
 it('a missing pay share cannot keep the search for viable companies running indefinitely', async () => {

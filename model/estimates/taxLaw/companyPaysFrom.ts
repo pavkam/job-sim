@@ -1,5 +1,5 @@
 /** From which pay on this step of the contributions of the company holds, against the average pay of a full-time employee. */
-import { noneKnown } from '../../kit/number';
+import { estimated, noneKnown, ratio } from '../../kit/number';
 import { guesses } from '../../kit/series';
 import { row } from '../../kit/table';
 import * as method from '../../methods';
@@ -62,4 +62,13 @@ export const companyPaysFrom = {
   SVK: list.of({ s1: 0, s2: 9.6353 }, 2025, {
     at: 'DSD_TAX_SSC@DF_SSC_EMPLOYER and DF_PIT_AV, SVK, 2025, over the average wage 19590',
   }),
+  ZAF: estimated(
+    ratio({ s1: 0, s2: 0.604959 }),
+    method.contributionSteps,
+    from.taxGuideZaf.at(
+      'Budget tax guide, unemployment insurance and skills development. Gazette 44641, notice 475(b), page 3. R17712 a month over R351336 a year',
+      2025,
+      'We assume an employer liable for the 1% skills levy. Small payrolls up to R500000 a year are exempt. Employer unemployment insurance is 1% up to R17712 a month.',
+    ),
+  ),
 } satisfies ByCountry;

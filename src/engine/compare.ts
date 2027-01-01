@@ -245,6 +245,8 @@ export function withKindsOf(country: Country, year: number, kinds: readonly Pack
 type AnnualPath = Readonly<Record<number, number>>;
 
 export interface CrisisMeasures {
+  /** Test one rule under the observed demand path without changing ordinary comparisons. */
+  readonly newRules?: Probe['newRules'];
   /** Change relative to the original rate, e.g. 0.1 for a rate that rose from 20% to 22%. */
   readonly taxesHigher?: Partial<Record<'consumption' | 'customs' | 'pay' | 'profits', AnnualPath>>;
   /** Part of desired spending that can get finance, between 0 and 1. A series for new
@@ -334,6 +336,7 @@ export function followDemand(
     {
       alone: true,
       missing: missingIn(crisis, history, measures?.financed),
+      ...(measures?.newRules && { newRules: measures.newRules }),
       ...(given && { taxesHigher: taxes }),
     },
   );

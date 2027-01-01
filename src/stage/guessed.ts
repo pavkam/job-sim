@@ -1,5 +1,11 @@
 /** Which numbers on Watch begin with an estimate of ours. They carry the ≈ where they stand, like every estimate in the app. */
-import type { Country, FactKey, MetricId, SimulatedFigure } from '../contract';
+import {
+  hasTaxLaw,
+  type Country,
+  type FactKey,
+  type MetricId,
+  type SimulatedFigure,
+} from '../contract';
 
 export type EarnId = Extract<SimulatedFigure, { of: 'earn' }>['id'];
 
@@ -37,7 +43,7 @@ export function isGuessed({ facts }: Pick<Country, 'facts'>, id: MetricId | Earn
   // Counting everyone as living from pay because pension data are missing is also ours.
   if (
     id === 'povertyLine' &&
-    (facts['income_tax_from:s1'] !== undefined ||
+    (hasTaxLaw({ facts }) ||
       (facts.poverty_line !== undefined &&
         (facts['population_by_age:65_plus'] === undefined || facts.pension_coverage === undefined)))
   ) {

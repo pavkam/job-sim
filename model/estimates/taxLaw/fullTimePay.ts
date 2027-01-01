@@ -135,4 +135,13 @@ export const fullTimePay = {
   USA: list.of(73_520, 2025, {
     at: 'DSD_TAX_PIT@DF_PIT_TOP_EARN_THRESH, WGE 73520 / PA.NUS.FCRF 1, 2025',
   }),
+  ZAF: estimated(
+    dollarsAYear(19_640),
+    method.taxAveragePay,
+    from.taxPayZaf.at(
+      'P0277, table 10.1, February, May, August and November 2025. R351336 / PA.NUS.FCRF 17.88875',
+      2025,
+      'Our proxy for full-time pay uses three months at each reported level. Stats SA includes part-time jobs, bonuses and overtime in the formal non-agricultural sector. We use the World Bank annual exchange rate.',
+    ),
+  ),
 } satisfies ByCountry;
