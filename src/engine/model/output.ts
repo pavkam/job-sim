@@ -480,6 +480,8 @@ export function beginOutput(setup: OutputSetup): Output {
       interest: wanted.byInterest,
       theft: wanted.byTheft,
       homes: byHomes,
+      homeTax: wanted.byHomeTax ?? 0,
+      shop: wanted.byShop ?? 0,
       rents: wanted.byRents,
       policy: byPolicy,
       rate: byRate,
@@ -493,7 +495,8 @@ export function beginOutput(setup: OutputSetup): Output {
     });
     book.add('investment', month, {
       sales: bySales,
-      homes,
+      homes: homes - (wanted.buildByValue ?? 0),
+      newHomes: wanted.buildByValue ?? 0,
       credit: setup.byCapital ? 0 : byBanks,
       capital: setup.byCapital ? byBanks : 0,
       policy: byTax,

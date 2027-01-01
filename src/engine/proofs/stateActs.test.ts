@@ -137,6 +137,11 @@ describe('a state that answers, in a run', () => {
     settles,
   );
 
+  it.each(LEARNED.filter(({ where }) => where === 'BRA'))(
+    'SA10 once added debt has been paid back, counting the lasting interest saving brings debt to rest in $where, $name',
+    one => settles({ ...one, rules: { ...one.rules, debtFalls: 'interest counts' } }),
+  );
+
   // Identity: what the state takes and pays differently in a month is what its rule decides from the books of the month before, read here
   // from the run alone, with its own answer left out of what it lost. The bank is held, so no loan costs more by its rate.
   it.each(RULES)('SA6 it does what its rule decides, no more and no less: $name', async one => {

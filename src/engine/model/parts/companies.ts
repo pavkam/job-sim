@@ -149,6 +149,9 @@ export function beginCompanies(
   });
   const takesOfProfit = profits0 > 0 ? start.taxes.profit / profits0 : 0;
   const demand = beginDemand(e, {
+    ...(setting.shopPrices && { shopPrices: setting.shopPrices }),
+    ...(setting.homeMarket && { homeMarket: setting.homeMarket }),
+    ...(setting.holders && { holders: setting.holders }),
     ...(setting.banks && { banks: setting.banks }),
     healthPerIll: setting.healthPerIll,
     policing: setting.policing,
@@ -234,6 +237,16 @@ export function beginCompanies(
     makeAndSell: (month: number, wanted: Wanted, now: PeopleNow): void => {
       const gained = dealings.gain(wanted.lostAbroad, pull.onBills());
       production.step(month, wanted, now, book, gained);
+      const stock = setting.homeMarket?.building;
+      if (stock) {
+        const newAtStart = sectors.building[0]! * gdp0;
+        const delivered = Math.max(0, book.series.investment.values[month]!);
+        const shortage =
+          book.part('investment', 'shortage', month) + book.part('investment', 'unrest', month);
+        const asked = delivered - shortage;
+        const fill = asked > 0 ? Math.min(1, delivered / asked) : 0;
+        stock.deliver((newAtStart + wanted.byHomesNew + wanted.byBanksHomes) * fill - newAtStart);
+      }
     },
   };
 }

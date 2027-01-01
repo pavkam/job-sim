@@ -13,6 +13,7 @@ const YEAR = 12;
 const FORGOTTEN = 60;
 
 export interface WorrySetup {
+  readonly reserve?: (month: number, group: number, people: number, pay: number) => number;
   /** Pay of each group by month, as the run shows it, and what part of labour income it is. */
   readonly groupPay: readonly Float64Array[];
   readonly payPart: number;
@@ -72,7 +73,13 @@ export function beginWorry(effects: Effects, setup: WorrySetup): Worry {
     // By the rise, not by the level: within a country, saving is no higher where unemployment has long been high.
     const part = clamp(savedPerRise * rise + savedLater * riseBefore, 0, mostSaved);
     for (let g = 0; g < GROUPS; g++) {
-      const pay = (setup.groupPay[g]![month]! / setup.payPart) * now.atWork[g]!;
+      const each = setup.groupPay[g]![month]! / setup.payPart;
+      if (setup.reserve) {
+        const jobs = Math.max(0, now.atWork[g]! - now.informal[g]!);
+        saved[g] = setup.reserve(month, g, jobs, each * now.keptPart[g]!);
+        continue;
+      }
+      const pay = each * now.atWork[g]!;
       saved[g] = part * (pay * now.keptPart[g]! + now.hiredByState[g]! * setup.stateKept);
     }
     state.lessDone = lessAtWorst * worry;

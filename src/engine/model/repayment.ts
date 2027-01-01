@@ -2,6 +2,7 @@
 import { byMoneys, sharesOf, type ByMoney } from './claims';
 import { ownCode } from './currency';
 import type { Labour } from './labour';
+import { basicNeeds } from './jobSavings';
 import { clamp } from './numbers';
 import type { Setting } from './parts/setting';
 
@@ -42,7 +43,7 @@ interface Spells {
   readonly supported: number;
 }
 
-function balances(savings: number) {
+export function balances(savings: number) {
   const buckets = new Map<number, Float64Array>();
   return (
     key: number,
@@ -51,14 +52,15 @@ function balances(savings: number) {
     earnings: number,
     needs: number,
     due: number,
+    extra: number,
   ): number => {
     let cash = buckets.get(key);
     if (!cash) {
       cash = new Float64Array(months).fill(savings);
       buckets.set(key, cash);
     }
-    // From oldest to youngest, so the next younger balance still holds last month's savings.
-    const before = d === 0 ? savings : cash[d - 1]!;
+    // The labour market ages spells before bills are paid. A new spell is in bin one.
+    const before = d === 1 ? savings + extra : cash[d - 1]!;
     const bill = settleBill(earnings, needs, due, before);
     cash[d] = bill.cash;
     return bill.missed;
@@ -67,13 +69,7 @@ function balances(savings: number) {
 
 function householdsAt(setting: Setting, labour: Labour, service: number) {
   const { inputs, working0 } = setting;
-  const pensioners = clamp(
-    inputs.or(0, 'population_by_age', '65_plus') * inputs.or(0, 'pension_coverage'),
-    0,
-    0.9,
-  );
-  const basics =
-    (inputs.need('poverty_line') * inputs.need('population') * (1 - pensioners)) / working0;
+  const basics = basicNeeds(inputs, working0);
   const savings = inputs.need('savings_months');
   const bill = balances(savings);
   const total = labour.afterTax.reduce((sum, pay, g) => sum + pay * setting.jobs0[g]!, 0);
@@ -92,8 +88,9 @@ function householdsAt(setting: Setting, labour: Labour, service: number) {
       const support = Math.min(1, labour.supportPay / pay) * still;
       const spent = settleBill(1 - payLost, needs, due, employedCash[g]!);
       employedCash[g] = spent.cash;
+      const extra = labour.jobSavings?.extra(g, month) ?? 0;
       let seeking = 0;
-      for (let d = spells.months - 1; d >= 0; d--) {
+      for (let d = spells.months - 1; d >= 1; d--) {
         const at = g * spells.months + d;
         const covered = spells.covered[at]!;
         const others = spells.others[at]!;
@@ -103,7 +100,7 @@ function householdsAt(setting: Setting, labour: Labour, service: number) {
           const helped = status % 2 === 1;
           const entitled = withRight ? spells.paid[d]! : 0;
           const has = entitled * labour.rate * still + (helped ? (1 - entitled) * support : 0);
-          const unpaid = bill(g * 4 + status, d, spells.months, has, needs, due);
+          const unpaid = bill(g * 4 + status, d, spells.months, has, needs, due, extra);
           const people =
             (withRight ? covered : others) * (helped ? spells.supported : 1 - spells.supported);
           missed += people * pay * unpaid;

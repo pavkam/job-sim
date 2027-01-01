@@ -56,12 +56,15 @@ export function beginStateBooks(
   const bankMoved = (): number => rate()?.rateMoved ?? 0;
   const expectedMoved = (): number => rate()?.expectedMoved(debtYears) ?? 0;
   const interestReceived = (month: number): number =>
-    setting.abroad?.interestReceived?.[month] ?? 0;
+    setting.holders?.privateInterest[month] ?? setting.abroad?.interestReceived?.[month] ?? 0;
   const state = beginState({
     interestReceived,
+    property: month => setting.holders?.state[month] ?? 0,
     undelivered,
     start,
-    taxes: taxesAtWork,
+    taxes: setting.homeMarket?.tax
+      ? { ...taxesAtWork, onHomes: setting.homeMarket.tax }
+      : taxesAtWork,
     kept,
     priceLevel: () => last()?.homePrice ?? 1,
     owes: timesOf(
@@ -97,7 +100,8 @@ export function beginStateBooks(
     interestHere: (month: number): number => {
       const { toSpend, taxed } = stateDebt.interest(bankMoved());
       const received = interestReceived(month);
-      return toSpend + received - taxesAtWork.onInterest(taxed + received, start.labourIncome);
+      const paid = setting.holders?.interest[month] ?? received;
+      return toSpend + paid - taxesAtWork.onInterest(taxed + received, start.labourIncome);
     },
     keepTheBooks: (month: number, work: Work, wanted: Wanted, now: PeopleNow): void => {
       // What it owed before it borrows: that is what prices and growth take from this month.
@@ -110,7 +114,7 @@ export function beginStateBooks(
       });
       machinesPaid = machinesHaveMakers ? 0 - book.part('gdp', 'machines', month) : 0;
       const interest = setting.abroad?.interestReceived
-        ? interestReceived(month) - state.interestSent()
+        ? (setting.abroad.interestReceived[month] ?? 0) - state.interestSent()
         : 0;
       dealings.trade(month, wanted.lostAbroad, machinesPaid, interest);
     },

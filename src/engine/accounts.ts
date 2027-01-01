@@ -42,13 +42,17 @@ export interface PayGoes {
 /** What companies have less because more is stolen than at the start. */
 const stolenFrom = (run: Run, month: number): number => -part(run, 'profits', 'theft', month);
 
+// The additional tax in the shop was paid directly from the buyer's budget. GDP already counts the smaller volume.
+const fromSellers = (run: Run, month: number) =>
+  change(run, 'taxOnSpending', month) -
+  part(run, 'taxOnSpending', 'changed', month) -
+  part(run, 'taxOnSpending', 'duties', month);
+
 /** What is left of a change in profits for the owners, after the taxes on profits and on what companies sell. */
 export function leftForOwners(run: Run, month: number): number {
   // Profits are GDP less pay and what is stolen, and GDP counts goods at what buyers pay for them. The tax in that price is never the owners'.
   return (
-    change(run, 'profits', month) -
-    change(run, 'taxOnProfits', month) -
-    change(run, 'taxOnSpending', month)
+    change(run, 'profits', month) - change(run, 'taxOnProfits', month) - fromSellers(run, month)
   );
 }
 
@@ -64,7 +68,7 @@ export function wherePayGoes(run: Run, month: number, ownedAbroad: number): PayG
     cheaper,
     notMade: -change(run, 'gdp', month) - machinesAbroad,
     machinesAbroad,
-    taxes: change(run, 'taxOnProfits', month) + change(run, 'taxOnSpending', month),
+    taxes: change(run, 'taxOnProfits', month) + fromSellers(run, month),
     ownersAbroad: ownedAbroad * owners,
     ownersSpend: spent,
     ownersKeep: (1 - ownedAbroad) * owners - spent,
@@ -137,10 +141,13 @@ export function lendingOf(run: Run, month: number, bought: BoughtAtStart): Lendi
     part(run, 'gdp', 'policing', month);
   const both = forState + soldAbroad;
   const interestReceived = part(run, 'interestHere', 'abroad', month);
+  const propertyHere = run.distributions?.fromHere[month] ?? 0;
+  const propertyAway = part(run, 'budgetBalance', 'property', month) - propertyHere;
   const undelivered = both > 0 ? (-part(run, 'gdp', 'missing', month) * forState) / both : 0;
   return {
     households:
-      of('interestHere') +
+      of('interestHere') -
+      propertyHere +
       of('labourIncome') +
       of('profits') +
       stolenFrom(run, month) -
@@ -154,7 +161,11 @@ export function lendingOf(run: Run, month: number, bought: BoughtAtStart): Lendi
     abroad: ['abroad', 'imports', 'machines', 'missing'].reduce(
       (sum, cause) => sum + part(run, 'gdp', cause, month),
       // What lenders abroad get in interest leaves the country, as what is bought there does.
-      undelivered + interestReceived - of('interestAbroad') + part(run, 'profits', 'moneys', month),
+      undelivered +
+        propertyAway +
+        interestReceived -
+        of('interestAbroad') +
+        part(run, 'profits', 'moneys', month),
     ),
     nobodyGets: {
       health:

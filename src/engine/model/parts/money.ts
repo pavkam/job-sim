@@ -142,6 +142,7 @@ export function beginPrices(
     ...(probe?.newRules?.bankCounts && { unmade: () => made.unmade() }),
     seesInformal: probe?.newRules?.bankSees !== undefined,
     looksAhead: probe?.newRules?.bankPrices !== undefined,
+    ...(setting.shopPrices && { shopPrices: setting.shopPrices }),
     ...(probe?.pricesTimes !== undefined && { pricesTimes: probe.pricesTimes }),
   });
   const pull = beginPull(e, {

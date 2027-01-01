@@ -6,6 +6,8 @@
 import { beginLastingIncome } from './lastingIncome';
 
 export interface StateLaw {
+  /** Experiment for a permanent primary balance limit only. While debt exceeds the starting path, use savings to pay it down. */
+  readonly afterPayingBack?: boolean;
   /**
    * Its limit counts spending without interest, so less interest gives no room to spend more or tax less. Then how many years pass until
    * a new plan does give that room, Infinity where none does. Without it, interest counts like everything else.
@@ -151,6 +153,9 @@ export function beginStateAnswers<Tax extends string, Kind extends string>(
     const byInterest = interestLasting + onNewDebt;
     if (planMonths === 0 || (Number.isFinite(planMonths) && month % planMonths === 0)) {
       roomInPlan = Math.min(0, byInterest);
+    }
+    if (law.afterPayingBack && planMonths === Infinity) {
+      roomInPlan = owesMore <= 0 ? Math.min(0, byInterest) : 0;
     }
     const lacks = taxesLost + paysMore;
     const needs = lastingLack.step(lacks) + Math.max(roomInPlan, byInterest);

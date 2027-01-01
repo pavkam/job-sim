@@ -1,4 +1,6 @@
 /** A run from the outside: what it is given by other countries and by proofs, and what it hands out month by month. */
+import type { HousingPlan } from './homeMarket';
+import type { PaymentPlan } from './incomeHolders';
 import type { ForeignLoans } from './repayment';
 import type { BankTerms } from './bankCapital';
 import type { Buyers } from './ownEarnings';
@@ -120,6 +122,11 @@ export interface Missing {
  * set is live.
  */
 export interface NewRules {
+  /** Extra liquid savings to cover the expected uninsured part of a spell without work. */
+  readonly savings?: 'by job risk';
+  readonly housing?: HousingPlan;
+  /** Distribution inside each country. Shares and payment dates must be supplied by the scenario. */
+  readonly passThrough?: PaymentPlan;
   readonly arrears?: 'savings first';
   readonly foreignLoans?: ForeignLoans;
   /** Bank accounts. Requires a scenario for the lending terms that aren't in the country data yet. */
@@ -162,6 +169,8 @@ export interface NewRules {
    * already. Without it a country in which they are many never gets its customers back (F37). Only with `bankCounts` and `hiring`.
    */
   readonly bankSees?: 'informal work too';
+  /** Informal earnings reduce how much a job would improve pay. Hiring still counts people. */
+  readonly payPressure?: 'by what a job adds';
   /**
    * Which prices the bank answers: those that people expect to go on rising or falling, and not all of last year's. Once its rate works
    * the gap is closed, and what cheaper goods or a gap did to prices before is over by then.
@@ -284,6 +293,8 @@ export interface NewRules {
    * the years of parts/ends.ts (stateActs.ts). Without it, it borrows for ever. Only with `rate`, since it goes by what its loans will cost.
    */
   readonly state?: Closes;
+  /** Alternative primary balance rule once added debt has been repaid. */
+  readonly debtFalls?: 'interest counts';
 }
 
 /** For proofs and tests only, never for the app: moves something that nobody draws in a scenario. */
@@ -300,6 +311,8 @@ export interface Probe {
   readonly benefitsLower?: (month: number) => number;
   /** By which part the state sets its taxes higher, by who pays them and by month. Below 0 they are lower. For proofs, as benefitsLower. */
   readonly taxesHigher?: {
+    readonly consumption?: (month: number) => number;
+    readonly customs?: (month: number) => number;
     readonly pay?: (month: number) => number;
     readonly profits?: (month: number) => number;
   };

@@ -27,6 +27,8 @@ export interface OwnersSetup {
 }
 /** All against the start, dollars a year. */
 export interface ProfitsNow {
+  /** How much more or less of this month's domestic income reached people after intermediaries. */
+  readonly passed?: number;
   /** After the taxes on profits and on what is sold. */
   readonly afterTax: number;
   /** What companies here put into their places and machines. */
@@ -77,15 +79,15 @@ export function beginOwnersSpending({
       const theirsOf = (afterTax: number): number =>
         afterTax - (ownWhatIsBuilt ? (now.upkeep ?? 0) : keptToBuild({ ...now, afterTax }));
       const theirs = theirsOf(now.afterTax);
-      have = (1 - abroad) * theirs + now.fromAbroad;
+      have = (1 - abroad) * theirs + now.fromAbroad + (now.passed ?? 0);
       // What comes once may be what the company builds with, so it is left out before that is taken off.
       const goesOn = theirsOf(now.afterTax - (now.once ?? 0));
-      const planned = (1 - abroad) * goesOn + now.fromAbroad;
+      const planned = (1 - abroad) * goesOn + now.fromAbroad + (now.passed ?? 0);
       const spent = all.step(planned);
       const ofEach = planned === 0 ? 0 : spent / planned;
       const owners = ofEach * goesOn;
       return {
-        owners,
+        owners: now.passed ? owners + ofEach * now.passed : owners,
         ownersAbroad: -abroad * owners,
         profitsAbroad: ofEach * now.fromAbroad,
       };

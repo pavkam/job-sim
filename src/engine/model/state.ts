@@ -11,6 +11,7 @@ import type { StateDebt } from './stateDebt';
 import type { TaxesAtWork } from './taxation';
 
 export interface StateSetup {
+  readonly property?: (month: number) => number;
   readonly interestReceived?: (month: number) => number;
   /** For experiments only: what the state no longer buys in a month, a share of GDP at the start a year. */
   readonly stateCut?: (month: number) => number;
@@ -105,7 +106,10 @@ export function beginState(setup: StateSetup): State {
       pay: setup.taxes.onPay(taxOnPay),
       changed: taxOnPayHigher,
     });
+    const bought = Math.max(0, book.series.consumption.values[month]!);
     book.add('taxOnSpending', month, {
+      changed: (built.atShop?.sales ?? 0) * bought,
+      duties: (built.atShop?.customs ?? 0) * bought,
       spending:
         setup.taxes.onSpending(book.change('consumption', month), setup.start.consumption) +
         customs * wantedSpending,
@@ -149,7 +153,9 @@ export function beginState(setup: StateSetup): State {
     const onDebt = byHolder.central_bank - onReserves;
     const fromCentralBank = holding ? onDebt + holding.brings : onDebt;
     const rentsTax = -now.rent.taxLost;
+    const property = setup.property?.(month) ?? 0;
     book.add('otherStateIncome', month, {
+      property,
       homes: homesTax,
       interest: taxOnInterest,
       centralBank: fromCentralBank,
@@ -186,6 +192,7 @@ export function beginState(setup: StateSetup): State {
       missing: -setup.undelivered(),
     });
     book.add('budgetBalance', month, {
+      property,
       tax: book.change('taxRevenue', month),
       centralBank: fromCentralBank,
       welfare: -book.change('welfareCost', month),

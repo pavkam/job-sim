@@ -114,6 +114,10 @@ export function beginHouseholds(setting: Setting, labour: Labour, priceLevel: ()
     profitTax: taxes.profit,
     owners: { abroad: ownedAbroad, paidOut: e.paidAbroad },
     fromAbroad: abroad?.profitsReceived,
+    ...(setting.holders && {
+      holders: setting.holders,
+      interestAbroad: () => abroad?.interestReceived,
+    }),
     ...(theirs &&
       allIncomes && {
         owned: {
@@ -149,7 +153,12 @@ export function beginHouseholds(setting: Setting, labour: Labour, priceLevel: ()
     landlordsLose: new Float64Array(months + 1),
     taxLost: new Float64Array(months + 1),
   };
+  const { jobSavings, laidOff, market } = labour;
   const worry = beginWorry(effects, {
+    ...(jobSavings && {
+      reserve: (month: number, g: number, jobs: number, pay: number) =>
+        jobSavings.save(month, g, jobs, laidOff[g]![month]!, pay),
+    }),
     groupPay,
     payPart: start.payPart,
     stateKept,
@@ -172,7 +181,10 @@ export function beginHouseholds(setting: Setting, labour: Labour, priceLevel: ()
     rents,
     worry,
     theft,
-    moveWorry: (month: number, now: PeopleNow): void => worry.step(month, now, book),
+    moveWorry: (month: number, now: PeopleNow): void => {
+      jobSavings?.before(month, market);
+      worry.step(month, now, book);
+    },
     moveSociety: (month: number, work: Work, now: PeopleNow): void => {
       theft.step(month, work.without, book);
       society.step(month, work, now, book);

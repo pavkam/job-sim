@@ -179,6 +179,7 @@ export interface MoneySetup {
   };
   /** For proofs only: every price this much of what it is, from the start, and nothing else. Nothing real may change by it. */
   readonly pricesTimes?: number;
+  readonly shopPrices?: (month: number) => { readonly perDollar: number };
 }
 
 export interface Money {
@@ -257,6 +258,11 @@ const RATE_CAUSES = {
   },
 } as const;
 const PRICE_CAUSES = {
+  shop: {
+    up: 'Taxes raise the price buyers pay',
+    down: 'Tax cuts lower the price buyers pay',
+    effects: [],
+  },
   slack: {
     up: 'Companies are asked for more than they can make, so they ask higher prices',
     down: 'Companies can’t sell all they could make, so they ask lower prices',
@@ -401,6 +407,7 @@ function moving(
     imports: line(),
     level: line(),
     rents: line(),
+    shop: line(),
   };
   const sums = { slack: 0, expectations: 0, pay: 0, costs: 0, imports: 0, level: 0 };
   let told = QUIET;
@@ -552,6 +559,11 @@ function moving(
     if (month <= months) {
       rates[month] = policyRate;
       prices[month] = at.priceLevel * withRents * (setup.pricesTimes ?? 1);
+      // A step in a tax changes the price at the till. It is not expected to repeat in wages or next year's inflation.
+      if (setup.shopPrices) {
+        parts.shop[month] = prices[month] * setup.shopPrices(month).perDollar;
+        prices[month] += parts.shop[month];
+      }
       parts.prices[month] = forPrices;
       parts.sales[month] = forGap;
       // What the floor adds: the rest, so that the parts add up to the rate's change.
@@ -787,6 +799,7 @@ function moving(
           ...(kind === 'target' || kind === 'unknown'
             ? []
             : [cause('level', PRICE_CAUSES.level, parts.level)]),
+          ...(setup.shopPrices ? [cause('shop', PRICE_CAUSES.shop, parts.shop)] : []),
           ...(setup.savedOnRent ? [cause('rents', PRICE_CAUSES.rents, parts.rents)] : []),
         ],
       },

@@ -44,12 +44,17 @@ const byPrices = ({ metrics }: Run) =>
     .filter(({ id }) => id === 'prices' || id === 'inflation' || id === 'moneys')
     .reduce((sum, { values }) => sum + (values.at(-1) ?? 0), 0);
 
-/** Taxes already include rent, property and interest. The transfer from the central bank is the only other revenue. */
 function receipts(run: Run) {
-  const transfers = run.metrics.budgetBalance.causes.find(cause => cause.id === 'centralBank');
+  const other = run.metrics.budgetBalance.causes.filter(
+    cause => cause.id === 'centralBank' || cause.id === 'property',
+  );
   return (
     overRun(run, 'taxRevenue') +
-    (transfers?.values.reduce((sum, value, m) => (m > 0 ? sum + value / 12 : sum), 0) ?? 0)
+    other.reduce(
+      (total, cause) =>
+        total + cause.values.reduce((sum, value, m) => (m > 0 ? sum + value / 12 : sum), 0),
+      0,
+    )
   );
 }
 

@@ -5,6 +5,7 @@
  * books of the run, so whatever people spend for any reason is in it once. See docs/model/lasting-shortage.md, "The rule, before any code".
  */
 import type { RunOwned } from '../../contract';
+import type { IncomeHolders } from './incomeHolders';
 import type { Book } from './book';
 import { beginOwned, type OwnedSetup, type OwedByState } from './ownBook';
 
@@ -14,6 +15,7 @@ export interface OwnHereSetup extends OwnedSetup {
   readonly abroad: number;
   /** What owners here get from companies abroad more than at the start, by month, dollars a year. */
   readonly fromAbroad: ArrayLike<number> | undefined;
+  readonly holders?: IncomeHolders;
   /** The part of a home that wears out in a year. */
   readonly homesWear: number;
 }
@@ -58,7 +60,9 @@ export function beginOwnHere(setup: OwnHereSetup) {
       const ofOwners =
         of.change('profits', month) -
         of.change('taxOnProfits', month) -
-        of.change('taxOnSpending', month) -
+        of.change('taxOnSpending', month) +
+        of.part('taxOnSpending', 'changed', month) +
+        of.part('taxOnSpending', 'duties', month) -
         upkeep;
       // Where growth is counted, homes need it too to keep step, as companies do.
       const wear = (homesWear + grows) * homes;
@@ -69,8 +73,11 @@ export function beginOwnHere(setup: OwnHereSetup) {
         upkeep -
         wear -
         abroad * ofOwners +
-        (fromAbroad?.[month] ?? 0);
-      const forHomes = of.part('investment', 'homes', month);
+        (fromAbroad?.[month] ?? 0) -
+        (setup.holders?.state[month] ?? 0) +
+        (setup.holders?.stateInterest[month] ?? 0);
+      const forHomes =
+        of.part('investment', 'homes', month) + of.part('investment', 'newHomes', month);
       homes += (forHomes - wear) / 12;
       companies += (of.change('investment', month) - forHomes - upkeep) / 12;
       book.close(saved, state, stands);

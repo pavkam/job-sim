@@ -6,6 +6,8 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { emptyScenario, type MetricId, type Run, type Scenario } from '../../contract';
+import { leftForOwners, lendingOf } from '../accounts';
+import { factOf } from '../../contract';
 import { simulate } from '../model/run';
 import type { Probe } from '../model/simulation';
 import { TAXONOMY } from '../taxonomy';
@@ -284,5 +286,68 @@ describe.each([
       );
       expect(more!.metrics.welfareCost.values[1], where).toBe(as!.metrics.welfareCost.values[1]);
     }
+  });
+});
+
+describe('sales taxes in the price people pay', () => {
+  it('TX6 only delivered goods are taxed, never twice, and the price changes once', async () => {
+    for (const where of PLACES) {
+      const country = await library.country(where);
+      const bought = {
+        state: factOf(country, 'government_consumption')!.value,
+        exports: factOf(country, 'exports')!.value,
+      };
+      const rise = (m: number) => (m < 3 ? 0.2 : m < 8 ? -0.2 : 0);
+      const run = await runOf(
+        quiet(where),
+        { taxesHigher: { consumption: rise, customs: rise } },
+        true,
+      );
+      const prices = run.money!.priceLevel;
+      const { consumption, gdp, taxOnProfits, taxOnSpending, profits } = run.metrics;
+      const price = prices.causes.find(c => c.id === 'shop')!.values;
+      expect(price[1], where).toBeGreaterThan(0);
+      expect(price[3], where).toBeLessThan(0);
+      expect(price[8], where).toBe(0);
+      const base = gdp.baseline;
+      for (const m of months(run)) {
+        const tax =
+          part(run, 'taxOnSpending', 'changed', m) + part(run, 'taxOnSpending', 'duties', m);
+        const perDollar = price[m]! / (prices.values[m]! - price[m]!);
+        const delivered = consumption.values[m]!;
+        expect((tax - delivered * perDollar) / base, where).toBeCloseTo(0, 11);
+        const asked =
+          delivered -
+          part(run, 'consumption', 'shortage', m) -
+          part(run, 'consumption', 'unrest', m);
+        expect((part(run, 'consumption', 'shop', m) + asked * perDollar) / base, where).toBeCloseTo(
+          0,
+          11,
+        );
+        const seller =
+          profits.values[m]! -
+          profits.baseline -
+          (taxOnProfits.values[m]! - taxOnProfits.baseline) -
+          (taxOnSpending.values[m]! - taxOnSpending.baseline - tax);
+        expect((leftForOwners(run, m) - seller) / base, where).toBeCloseTo(0, 11);
+        const { households, state, abroad } = lendingOf(run, m, bought);
+        expect((households + state - abroad) / base, where).toBeCloseTo(0, 10);
+      }
+    }
+  });
+  it('TX7 an unchanged rate is identical and the bank looks through a tax on impact', async () => {
+    const country = await library.country('USA');
+    const simulateTax = (probe: Probe) =>
+      simulate(country, quiet('USA'), effects, TAXONOMY, undefined, undefined, probe);
+    const effects = await library.effects();
+    const off = simulateTax({});
+    const unchanged = simulateTax({ taxesHigher: { consumption: () => 0, customs: () => 0 } });
+    const rise = simulateTax({ taxesHigher: { consumption: () => 0.3 } });
+    expect(unchanged.metrics).toEqual(off.metrics);
+    expect(unchanged.money!.priceLevel.values).toEqual(off.money!.priceLevel.values);
+    expect(rise.money!.priceLevel.values[1]).toBeGreaterThan(off.money!.priceLevel.values[1]!);
+    expect(rise.money!.policyRate!.values[1]).toBe(off.money!.policyRate!.values[1]);
+    expect(rise.money!.costLevel[1]).toBe(off.money!.costLevel[1]);
+    expect(rise.metrics.investment.values[1]).toBe(off.metrics.investment.values[1]);
   });
 });

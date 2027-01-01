@@ -19,6 +19,9 @@ import { sumOf } from './numbers';
 import type { WorkersSpending } from './workersSpending';
 import type { OwnHere } from './ownHere';
 import type { ComesOnce } from './comesOnce';
+import type { ShopTax } from './taxation';
+import type { HomeMarket } from './homeMarket';
+import type { IncomeHolders } from './incomeHolders';
 import type { OwnersSpending } from './ownersSpending';
 import type { Rules } from './rules';
 import type { Start } from './start';
@@ -26,6 +29,8 @@ import type { Start } from './start';
 const GROUPS = 8;
 
 export interface DemandSetup {
+  readonly shopPrices?: (month: number) => ShopTax;
+  readonly homeMarket?: HomeMarket;
   readonly start: Start;
   readonly gdp0: number;
   readonly healthPerIll: number;
@@ -67,6 +72,7 @@ export interface DemandSetup {
   readonly byBenefits?: (month: number, now: PeopleNow) => number;
   /** What owners spend of a change in profits. Without it, a fixed part of what dividends were measured to be. */
   readonly ownersSpending?: OwnersSpending;
+  readonly holders?: IncomeHolders;
   readonly banks?: { readonly lending: Float64Array; readonly kept: Float64Array };
   /** What people at work spend of a change in their pay. Without it, the same part whether it lasts or not. */
   readonly workersSpending?: WorkersSpending;
@@ -186,29 +192,39 @@ export function beginDemand(e: Rules, setup: DemandSetup): Demand {
     // Of a dollar more profit, households get a part as dividends and spend a part of that. What belongs to owners abroad isn't
     // spent here, and what comes from companies abroad is.
     const perDollar = e.dividends * e.dividendsSpent * e.perOwnedHere;
-    const fromAbroad = setup.abroad?.profitsReceived?.[month] ?? 0;
+    const fromAbroad =
+      setup.holders?.received[month] ?? setup.abroad?.profitsReceived?.[month] ?? 0;
+    const passed = setup.holders
+      ? setup.holders.paidHere[month]! - (1 - setup.ownedAbroad) * now.payoutMoved
+      : 0;
     const byOwned = setup.ownHere?.spend() ?? 0;
     const byThem = setup.ownersSpending?.step({
       afterTax:
         book.change('profits', month - 1) -
         book.change('taxOnProfits', month - 1) -
-        book.change('taxOnSpending', month - 1) -
+        book.change('taxOnSpending', month - 1) +
+        book.part('taxOnSpending', 'changed', month - 1) +
+        book.part('taxOnSpending', 'duties', month - 1) -
         (setup.banks?.kept[month - 1] ?? 0),
       invested: investedMore,
       upkeep,
       fromAbroad,
+      passed,
       // Profits are those of last month, and so is what companies paid who had to go.
       ...((once ?? paidToLeave > 0) && {
         once: (once?.profit ?? 0) - paidToLeave * (1 - (setup.takesOfProfit ?? 0)),
       }),
     });
     paidToLeave = severance?.paid ?? 0;
-    const byOwners = byThem?.owners ?? now.payoutMoved * perDollar;
-    const byOwnersAbroad = byThem?.ownersAbroad ?? -setup.ownedAbroad * byOwners;
+    const gross = now.payoutMoved * perDollar;
+    const byOwners = byThem?.owners ?? gross + passed * perDollar;
+    const byOwnersAbroad = byThem?.ownersAbroad ?? -setup.ownedAbroad * gross;
     const byProfitsAbroad = byThem?.profitsAbroad ?? fromAbroad * perDollar;
     // Interest is income from what someone owns, as dividends are, and is spent alike.
     const byInterest = now.interestHere(month) * e.dividendsSpent;
     const byTheft = now.stolen * setup.spentByPoorest;
+    const byHomeTax =
+      -(setup.homeMarket?.tax?.(book.change('housePrices', month)) ?? 0) * e.dividendsSpent;
     const byHomes = e.wealth * book.change('housePrices', month) * setup.start.consumption;
     const byPolicy = now.levy * setup.spentOfMore;
     // The same by who cuts it, for what each kind of business loses. Owners and everyone shared alike are buyers of their own.
@@ -221,7 +237,7 @@ export function beginDemand(e: Rules, setup: DemandSetup): Demand {
     // The prices behind byPrices are those of everything but rent (kindPrices.ts), so tenants get this gain once.
     const byRents = now.rent.tenantsSpend - now.rent.landlordsCut;
     byBuyer[OWNERS] =
-      byOwners + byOwnersAbroad + byProfitsAbroad + byInterest - now.rent.landlordsCut;
+      byHomeTax + byOwners + byOwnersAbroad + byProfitsAbroad + byInterest - now.rent.landlordsCut;
     // The rate comes last, so that the sum of today's terms keeps its order.
     const byLoans = setup.byLoans?.(month, money) ?? money.spendingPush;
     let byRate = byLoans;
@@ -237,7 +253,7 @@ export function beginDemand(e: Rules, setup: DemandSetup): Demand {
     // Debts are owed in money. When prices are lower than people expected when they borrowed, those who owe pay more of what they
     // have and cut more than those owed to them spend more: Auclert's measure of the whole, per share of the price level.
     const byDebts = e.fisher * money.pricesAgainstLoans * setup.start.consumption;
-    const wantedSpending =
+    const budget =
       byJobless +
       byPay +
       byOwners +
@@ -246,6 +262,7 @@ export function beginDemand(e: Rules, setup: DemandSetup): Demand {
       byInterest +
       byTheft +
       byHomes +
+      byHomeTax +
       byRents +
       byPolicy +
       byRate +
@@ -254,8 +271,12 @@ export function beginDemand(e: Rules, setup: DemandSetup): Demand {
       byDebts +
       byBenefits +
       byOwned;
+    const atShop = setup.shopPrices?.(month);
+    const byShop = atShop?.volume(setup.start.consumption + budget) ?? 0;
+    const wantedSpending = budget + byShop;
     byBuyer[EVERYONE] =
       byWhere +
+      byShop +
       byTheft +
       byHomes +
       now.rent.tenantsSpend +
@@ -297,18 +318,25 @@ export function beginDemand(e: Rules, setup: DemandSetup): Demand {
     homes.push += (Math.log(Math.max(0.01, 1 + earned)) - homes.push) / e.homesMonths;
     // In step with income for good, and more for as long as income stands below its own slow average: who waits builds later.
     homes.average += (homes.push - homes.average) / e.homesWaitMonths;
-    const pushIncome = e.homesNew * homes.push + e.homesWait * (homes.push - homes.average);
+    const market = setup.homeMarket?.building;
+    const pushIncome = market
+      ? 0
+      : e.homesNew * homes.push + e.homesWait * (homes.push - homes.average);
     const pushNew = pushIncome + pushByBanks;
     const perPushNew = pushNew === 0 ? 0 : (homesNew0 * Math.expm1(pushNew)) / pushNew;
     // Given for both together, so both move alike, and never by more than all of them.
     const { missing } = setup;
     const homes0 = homesNew0 + homesRepair0;
     const given = missing && homes0 > 0 ? Math.max(-1, (missing.homes[month]! * gdp) / homes0) : 0;
-    const byHomesNew = missing ? homesNew0 * given : pushIncome * perPushNew;
+    const buildByValue =
+      !missing && market ? market.order(book.series.housePrices.values[month]!, homesNew0) : 0;
+    const byHomesNew = missing ? homesNew0 * given : pushIncome * perPushNew + buildByValue;
     const byBanksHomes = missing
       ? 0
       : financed === undefined
-        ? pushByBanks * perPushNew
+        ? market
+          ? Math.expm1(pushByBanks) * Math.max(0, homesNew0 + byHomesNew)
+          : pushByBanks * perPushNew
         : (financed - 1) * Math.max(0, homesNew0 + byHomesNew);
     const byHomesRepair = homesRepair0 * (missing ? given : Math.expm1(e.homesRepair * homes.push));
     const forFirms =
@@ -355,11 +383,14 @@ export function beginDemand(e: Rules, setup: DemandSetup): Demand {
       byInterest,
       byTheft,
       byHomes,
+      byHomeTax,
+      buildByValue,
       byRents,
       byPolicy,
       byRate,
       byWorry,
       wantedSpending,
+      ...(atShop && { atShop, byShop }),
       bySales,
       byBanks,
       byHomesNew,

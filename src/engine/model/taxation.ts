@@ -48,3 +48,61 @@ export const normalTaxation: Taxation = ({ brings, onPay }) => ({
   // As pay is taxed on average, without social contributions.
   onInterest: (change, pay) => (pay > 0 ? (brings.income * change) / pay : 0),
 });
+
+export interface ShopChanges {
+  /** Change in the rate as a share of the old rate. A cut passes through as fully as a rise. */
+  readonly consumption?: (month: number) => number;
+  readonly customs?: (month: number) => number;
+}
+
+export interface ShopTax {
+  readonly sales: number;
+  readonly customs: number;
+  readonly perDollar: number;
+  /** Extra volume that fits in today's budget (less for a tax rise). */
+  volume(budget: number): number;
+}
+
+/** All rates are per dollar of the basket at the old price including its old taxes.
+ * Duties apply only to the imported part of household purchases. Exporters and investors reclaim the charge.
+ * The state does not tax itself. Who pays less or more still spends the same amount in money.
+ */
+export function shopTaxes(
+  brings: TaxSetup['brings'],
+  consumption: number,
+  imports: number,
+  imported: number,
+  changes: ShopChanges,
+) {
+  if (!(consumption > 0 && imported >= 0 && imported <= 1)) {
+    throw new Error(
+      'A shopping basket needs positive spending and an import share between zero and one',
+    );
+  }
+  const bySale = higherBy(changes.consumption);
+  const byBorder = higherBy(changes.customs);
+  const onBasket = brings.consumption / consumption;
+  const onImports =
+    imports > 0 ? (Math.min(imported, imports / consumption) * brings.trade) / imports : 0;
+  let previous: { month: number; tax: ShopTax } | undefined;
+  return (month: number): ShopTax => {
+    if (previous?.month === month) {
+      return previous.tax;
+    }
+    const sales = bySale(month) * onBasket,
+      customs = byBorder(month) * onImports;
+    const perDollar = sales + customs;
+    if (!(perDollar > -1 && Number.isFinite(perDollar))) {
+      throw new Error('A tax change must leave a positive, finite price');
+    }
+    const tax = {
+      sales,
+      customs,
+      perDollar,
+      volume: (budget: number) =>
+        perDollar === 0 ? 0 : (-Math.max(0, budget) * perDollar) / (1 + perDollar),
+    };
+    previous = { month, tax };
+    return tax;
+  };
+}

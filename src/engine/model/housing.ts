@@ -9,6 +9,7 @@ import { clamp } from './numbers';
 import type { Rules } from './rules';
 
 export interface HousingSetup {
+  readonly pricesSet?: boolean;
   readonly repayment?: { home(month: number): number | undefined; foreign(month: number): number };
   /** Share of mortgages unpaid at the start. */
   readonly mortgageDefaults0: number;
@@ -29,9 +30,19 @@ type Begin = (e: Rules, setup: HousingSetup) => Housing;
 function mortgageMarket(e: Rules, setup: HousingSetup): Housing {
   return {
     step(month, { without, incomeLost }, book) {
-      const homesBefore = book.change('housePrices', month - 1);
-      const homes = homesBefore + (-e.homes * without - homesBefore) / e.homeMonths;
-      book.add('housePrices', month, { jobless: Math.max(-0.95, homes) });
+      let homes: number;
+      if (setup.pricesSet) {
+        homes = book.change('housePrices', month);
+      } else {
+        const homesBefore = book.change('housePrices', month - 1);
+        homes = homesBefore + (-e.homes * without - homesBefore) / e.homeMonths;
+        book.add('housePrices', month, {
+          jobless: Math.max(-0.95, homes),
+          rent: 0,
+          rate: 0,
+          credit: 0,
+        });
+      }
       const bySavings = setup.repayment?.home(month);
       const missed =
         bySavings === undefined

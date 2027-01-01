@@ -1,5 +1,9 @@
+import type { ShopTax } from '../taxation';
+
 /** Changes in what is asked for, US dollars a year: spending of households by reason, then investment. */
 export interface Wanted {
+  readonly atShop?: ShopTax;
+  readonly byShop?: number;
   /** Extra annual orders for care and public safety. The state pays only for the part delivered. */
   readonly health: number;
   readonly policing: number;
@@ -17,6 +21,8 @@ export interface Wanted {
   /** What those who steal use of it. They live on it, so they use as much of it as people with the least income. */
   readonly byTheft: number;
   readonly byHomes: number;
+  readonly byHomeTax?: number;
+  readonly buildByValue?: number;
   /** What tenants spend more on other things because they pay less rent, less what their landlords cut. */
   readonly byRents: number;
   readonly wantedSpending: number;

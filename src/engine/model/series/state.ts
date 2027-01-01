@@ -21,6 +21,16 @@ export const STATE_CAUSES = {
   ],
   taxOnSpending: [
     {
+      id: 'changed',
+      up: 'Buyers pay a higher tax at the shop',
+      down: 'Buyers pay a lower tax at the shop',
+    },
+    {
+      id: 'duties',
+      up: 'Buyers pay more duty on imported goods',
+      down: 'Buyers pay less duty on imported goods',
+    },
+    {
       id: 'spending',
       up: 'Households spend more',
       down: 'Households spend less',
@@ -68,6 +78,11 @@ export const STATE_CAUSES = {
     },
   ],
   otherStateIncome: [
+    {
+      id: 'property',
+      up: 'The state receives more income from its investments',
+      down: 'The state receives less income from its investments',
+    },
     {
       id: 'homes',
       up: 'Homes are worth more',
@@ -292,6 +307,11 @@ export const STATE_CAUSES = {
     },
   ],
   budgetBalance: [
+    {
+      id: 'property',
+      up: 'The state receives more income from its investments',
+      down: 'The state receives less income from its investments',
+    },
     {
       id: 'spending',
       up: 'The state buys less',

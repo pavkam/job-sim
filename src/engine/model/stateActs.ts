@@ -72,7 +72,10 @@ export function beginStateActs(setup: StateActsSetup): StateActs {
         book.part('interestCost', 'bank', month) -
         book.part('otherStateIncome', 'centralBank', month);
       const { taxesMore, spendsLess, needs } = answer({
-        taxesLost: ownTaxes - book.change('taxRevenue', month),
+        taxesLost:
+          ownTaxes -
+          book.change('taxRevenue', month) -
+          book.part('otherStateIncome', 'property', month),
         paysMore:
           book.change('welfareCost', month) +
           ownCut +

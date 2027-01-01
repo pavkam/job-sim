@@ -41,3 +41,16 @@ export function informalBooks(earned: number, others: number, left: number): Inf
   const fromOthers = others * (1 - left);
   return { earned, fromOthers, fromCompanies: earned - fromOthers };
 }
+
+/** How much a job improves on working informally, against the gain from being out of work.
+ * Everyone can still apply. An alternative as good as the job gives no reason to underbid an employee.
+ */
+export function informalPressure(pay: number, earns: number, benefits: number): number {
+  if (pay <= earns) {
+    return 0;
+  }
+  if (benefits >= earns) {
+    return 1;
+  }
+  return (pay - earns) / (pay - benefits);
+}

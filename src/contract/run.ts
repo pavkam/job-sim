@@ -401,6 +401,29 @@ export interface Recipients {
 }
 
 export interface Run {
+  /** Cash above usual savings held by workers, new saving and amounts taken away on leaving, in dollars each month. */
+  readonly jobSavings?: {
+    readonly held: Float64Array;
+    readonly wanted: Float64Array;
+    readonly saved: Float64Array;
+    readonly taken: Float64Array;
+  };
+  readonly housing?: {
+    /** Price, rent on a new contract and purchasing power against the start. Stock excludes land, in dollars of the start. */
+    readonly worth?: Float64Array;
+    readonly newLease?: Float64Array;
+    readonly ceiling?: Float64Array;
+    readonly stock?: Float64Array;
+  };
+  /** Income that reaches people and the state, dollars a year, and the change in savings held on their behalf, dollars. */
+  readonly distributions?: {
+    readonly paidHere: Float64Array;
+    readonly received: Float64Array;
+    readonly interest: Float64Array;
+    readonly state: Float64Array;
+    readonly fromHere: Float64Array;
+    readonly held: Float64Array;
+  };
   readonly privateLoans?: {
     /** Change in principal due to exchange rates, and extra company loans in arrears, dollars. */
     readonly householdsOwe: Float64Array;
@@ -465,7 +488,9 @@ export interface Run {
   readonly unrestRange: { readonly low: Float64Array; readonly high: Float64Array };
   /** People out of work because of the shock for a year or longer. They are among those in 'benefits' and 'noIncome'. */
   readonly longOut: Float64Array;
-  /** People who lost their job and took informal work for less pay. They count as working. What they earn is `metrics.informalIncome`. */
+  /** Workers who fell back on informal earnings and could take a vacancy at the start of the month, and how many did. */
+  readonly fromInformal?: { readonly seeking: Float64Array; readonly hired: Float64Array };
+  /** People who lost their job and took informal work for less pay. They count as working. What they earn is in informalIncome. */
   readonly informal: Float64Array;
   /** What informal work outside farming pays against the start, since more people share the same customers: 0.9 is a tenth less. The world has none. */
   readonly informalPay?: Float64Array;

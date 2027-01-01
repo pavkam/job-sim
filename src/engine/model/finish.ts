@@ -74,11 +74,32 @@ export function finishRun(
   });
   const isWhole = until === months;
   const people = ledger.people.map(cut);
-  const metrics = isWhole
+  const measured = isWhole
     ? book.series
     : (Object.fromEntries(
         Object.entries(book.series).map(([id, series]) => [id, cutSeries(series)]),
       ) as Record<MetricId, Series>);
+  // The earlier split by purchaser is the complete account until a tax rate actually changes.
+  // Leave the live book alone so that an early result cannot drop the causes of a later tax change.
+  const atShop = (id: string) => id === 'changed' || id === 'duties';
+  const taxesMove =
+    setting.shopPrices &&
+    measured.taxOnSpending.causes.some(c => atShop(c.id) && c.values.some(amount => amount !== 0));
+  const metrics = taxesMove
+    ? measured
+    : {
+        ...measured,
+        taxOnSpending: {
+          ...measured.taxOnSpending,
+          causes: measured.taxOnSpending.causes.filter(c => !atShop(c.id)),
+        },
+        consumption: {
+          ...measured.consumption,
+          causes: measured.consumption.causes.filter(
+            c => c.id !== 'shop' || c.values.some(amount => amount !== 0),
+          ),
+        },
+      };
   const informal = cut(informalOut);
   // Whole people by kind of business: the jobs of each group there, moved by its own sales
   const inSectors = sectorSales.map(() => new Float64Array(entries));
@@ -186,6 +207,9 @@ export function finishRun(
       },
     }),
     ...(doors && { places: doors.told(until) }),
+    ...(labour.jobSavings && { jobSavings: labour.jobSavings.told(until) }),
+    ...(setting.homeMarket && { housing: setting.homeMarket.told(until) }),
+    ...(setting.holders && { distributions: setting.holders.told(until) }),
     ...(homes.repayment && { privateLoans: homes.repayment.told(until) }),
     ...(setting.banks && { banks: setting.banks.told(until) }),
     ...(stateActs && { state: cannotPay <= until ? { cannotPayFrom: cannotPay } : {} }),
@@ -218,6 +242,12 @@ export function finishRun(
     unrestRange: { low: cut(society.unrestRange.low), high: cut(society.unrestRange.high) },
     longOut: cut(longOut),
     informal,
+    ...(labour.fromInformal && {
+      fromInformal: {
+        seeking: cut(labour.fromInformal.seeking),
+        hired: cut(labour.fromInformal.hired),
+      },
+    }),
     informalPay: cut(informalPay),
     occupations: splitOccupations(country, taxonomy, people, scenario, employed?.ofGroup),
     sectors: taxonomy.sectors.map(({ id }, s) => {

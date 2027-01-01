@@ -13,6 +13,13 @@ export const COMPANIES_CAUSES = {
       effects: ['sales_expected_months', 'capital_gap_months'],
     },
     {
+      id: 'newHomes',
+      up: 'Homes are worth more than they cost to build, so builders start more',
+      down: 'Existing homes meet more of the demand, so builders start fewer',
+      from: 'housePrices',
+      effects: ['capital_gap_months'],
+    },
+    {
       id: 'homes',
       up: 'Households earn more, so they build and repair more homes',
       down: 'Households earn less, so they build and repair fewer homes',

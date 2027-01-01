@@ -5,19 +5,26 @@ import { beginHousing } from '../housing';
 import type { Labour } from '../labour';
 import type { Work } from '../month';
 import { beginRepayment } from '../repayment';
+import type { Households } from './households';
 import type { Prices } from './money';
 import { beginRescue } from '../rescue';
 import type { Setting } from './setting';
 
 const OFFICE_GROUPS = (['office', 'knowledge', 'executive'] as const).map(nodeIndex);
 
-export function beginHomes(setting: Setting, labour: Labour, { last, dealings }: Prices) {
+export function beginHomes(
+  setting: Setting,
+  labour: Labour,
+  { last, dealings }: Prices,
+  { incomes }: Households,
+) {
   const { jobs } = labour;
   const repayment = beginRepayment(setting, labour);
   const { definition, effects, jobs0, e, debts, allDebts, vacancy0, base, book } = setting;
 
   const housing = beginHousing(definition.housing, e, {
     mortgageDefaults0: base.mortgageDefaults,
+    pricesSet: !!setting.homeMarket?.byRents,
     pricesAgainstLoans: () => last()?.pricesAgainstLoans ?? 0,
     ...(repayment && { repayment }),
   });
@@ -39,6 +46,7 @@ export function beginHomes(setting: Setting, labour: Labour, { last, dealings }:
     moveHomes: (month: number, work: Work): void => {
       dealings.weighAgain(month, last());
       repayment?.step(month, dealings.weigh(), work.payLost);
+      setting.homeMarket?.step(month, work, book, incomes.incomes(month - 1), last());
       housing.step(month, work, book);
     },
     moveDebts: (month: number, work: Work): number => {

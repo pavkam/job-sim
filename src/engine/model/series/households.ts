@@ -60,6 +60,19 @@ export const HOUSEHOLDS_CAUSES = {
       effects: ['crime_property_unemployment', 'mpc_by_band'],
     },
     {
+      id: 'shop',
+      up: 'A tax cut lets the same money buy more',
+      down: 'A higher tax leaves less to buy goods and services',
+    },
+    {
+      id: 'homeTax',
+      up: 'Homeowners spend some of their tax saving',
+      down: 'Homeowners pay more tax and spend less',
+      from: 'housePrices',
+      moves: 'opposite',
+      effects: ['mpc_dividends'],
+    },
+    {
       id: 'homes',
       up: 'Homes are worth more, so their owners spend more',
       down: 'Homes are worth less, so their owners spend less',

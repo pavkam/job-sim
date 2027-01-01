@@ -124,6 +124,23 @@ export const HOMES_CAUSES = {
   ],
   housePrices: [
     {
+      id: 'rent',
+      up: 'Buyers expect a home to bring or save more rent',
+      down: 'Buyers expect a home to bring or save less rent',
+      effects: ['rent_new_contract_income'],
+    },
+    {
+      id: 'rate',
+      up: 'Lower rates make future rents worth more today',
+      down: 'Higher rates make future rents worth less today',
+    },
+    {
+      id: 'credit',
+      up: 'Buyers can pay less than the rents are worth',
+      down: 'Buyers can pay less than the rents are worth',
+      only: true,
+    },
+    {
       id: 'jobless',
       up: 'More people can buy',
       down: 'Fewer people can buy',

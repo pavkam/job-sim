@@ -1,4 +1,5 @@
 /** Inequality, resentment and unrest, and what owners get of a change in profits. */
+import type { IncomeHolders } from './incomeHolders';
 import type { Series } from '../../contract';
 import { seriesOf, setSeries, type Book } from './book';
 import type { Distribution } from './distribution';
@@ -28,6 +29,8 @@ export interface Owners {
 }
 
 export interface SocietySetup {
+  readonly holders?: IncomeHolders;
+  readonly interestAbroad?: () => ArrayLike<number> | undefined;
   readonly keptByBanks?: Float64Array;
   readonly start: Start;
   readonly incomes: Distribution;
@@ -196,9 +199,18 @@ export function beginSociety(at: SocietyStart, e: Rules, setup: SocietySetup): S
       book.change('taxOnProfits', month - 1) -
       (setup.keptByBanks?.[month - 1] ?? 0);
     state.payoutMoved += (keptProfits - state.payoutMoved) / e.payoutMonths;
+    const domestic = (1 - setup.owners.abroad) * state.payoutMoved;
+    setup.holders?.step(
+      month,
+      domestic,
+      setup.fromAbroad?.[month] ?? 0,
+      setup.interestAbroad?.()?.[month] ?? 0,
+    );
+    const adjustment = setup.holders ? setup.holders.paidHere[month]! - domestic : 0;
     const payout =
       (1 - setup.owners.abroad) * (setup.profits0 - setup.profitTax + state.payoutMoved) +
-      (setup.fromAbroad?.[month] ?? 0);
+      adjustment +
+      (setup.holders?.received[month] ?? setup.fromAbroad?.[month] ?? 0);
     for (let g = 0; g < GROUPS; g++) {
       netPay[g] = (setup.groupPay[g]![month]! / setup.start.payPart) * now.keptPart[g]!;
     }

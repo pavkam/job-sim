@@ -194,7 +194,7 @@ export function beginRun(
         { ...definition, money: { ...definition.money, currency } },
       ),
   });
-  const homes = beginHomes(setting, labour, prices);
+  const homes = beginHomes(setting, labour, prices, households);
   const companies = beginCompanies(setting, labour, prices, households);
   const books = beginStateBooks(setting, labour, households, prices, companies.production);
   const now = peopleNow(labour, households, books);

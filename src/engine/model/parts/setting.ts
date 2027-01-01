@@ -26,7 +26,7 @@ import { employedOf, splitOwnWork } from '../ownWork';
 import { readRules } from '../rules';
 import { beginStateActs } from '../stateActs';
 import { stateAnswersLack, stateAnswersOf } from '../stateAnswersOf';
-import { higherBy } from '../taxation';
+import { higherBy, shopTaxes } from '../taxation';
 import type { Abroad, Probe } from '../simulation';
 import type { Start } from '../start';
 import { beginOwnersSpending } from '../ownersSpending';
@@ -39,6 +39,8 @@ import { lettingLacks, lettingOf } from '../lettingOf';
 import { beginStateStaff, madeByState } from '../stateStaff';
 import { beginGroupPay } from '../groupPay';
 import { payOfWorkLacks } from '../payOfWorkOf';
+import { beginHomeMarket } from '../homeMarket';
+import { beginHolders } from '../incomeHolders';
 import { beginLending } from '../lending';
 import { beginLoansHere } from '../loansHere';
 import { beginOwnersHere } from '../ownersHere';
@@ -292,6 +294,9 @@ export function settingOf(given: Given) {
   }
   const childCareMissing = probe?.newRules?.childCare ? childCareLacks(country) : undefined;
   const closes = probe?.newRules?.state;
+  if (probe?.newRules?.debtFalls && !closes) {
+    throw new Error('Counting interest as debt falls needs a state that answers');
+  }
   const answers = closes && stateAnswersOf(country, closes);
   if (closes && (!answers || !probe?.newRules?.rate)) {
     throw new Error(
@@ -301,7 +306,9 @@ export function settingOf(given: Given) {
   /** Under the new rules only: a state that closes its books. */
   const stateActs = answers
     ? beginStateActs({
-        here: answers,
+        here: probe?.newRules?.debtFalls
+          ? { ...answers, law: { ...answers.law, afterPayingBack: true } }
+          : answers,
         takes: { pay: atStart.taxOnPay, profits: start.taxes.profit },
         spends: {
           people: atStart.base.welfareCost,
@@ -344,6 +351,8 @@ export function settingOf(given: Given) {
           owners: spentAtFirst(years.profit, owning),
         }
       : lasting && ofLastingDollar(lasting, atStart.partSpent());
+  const passThrough = probe?.newRules?.passThrough;
+  const holders = passThrough && beginHolders(passThrough, months);
   const ownHere =
     owning &&
     beginOwnHere({
@@ -351,6 +360,7 @@ export function settingOf(given: Given) {
       months,
       abroad: atStart.ownedAbroad,
       fromAbroad: given.abroad?.profitsReceived,
+      ...(holders && { holders }),
       homesWear: fact('dwellings_wear'),
     });
   /** One for spending and for the gap between rich and poor, so that both read one amount. */
@@ -400,6 +410,21 @@ export function settingOf(given: Given) {
     ...given,
     inputs,
     ...atStart,
+    saving: probe?.newRules?.savings ? inputs : undefined,
+    homeMarket:
+      probe?.newRules?.housing &&
+      beginHomeMarket(
+        country,
+        inputs,
+        probe.newRules.housing,
+        probe.newRules.rate,
+        months,
+        gdp0,
+        e.capitalGapMonths,
+        effects.of('rent_new_contract_income'),
+        taxes.property,
+      ),
+    holders,
     base,
     banks:
       bankTerms &&
@@ -426,6 +451,18 @@ export function settingOf(given: Given) {
     /** How fast the country grows without the shock, where the state goes by it. */
     stateGrows: answers?.grows,
     benefitsPart: partPaid(withAnswer(probe?.benefitsLower, stateActs?.benefitsLower)),
+    shopPrices:
+      probe?.taxesHigher && (probe.taxesHigher.consumption || probe.taxesHigher.customs)
+        ? shopTaxes(
+            taxes,
+            start.consumption,
+            start.imports,
+            probe.taxesHigher.customs
+              ? Math.max(0, Math.min(1, inputs.or(1 - kept, 'consumption_import_share')))
+              : 0,
+            probe.taxesHigher,
+          )
+        : undefined,
     payTaxHigher: higherBy(withAnswer(probe?.taxesHigher?.pay, stateActs?.payTaxHigher)),
     profitTaxHigher: higherBy(withAnswer(probe?.taxesHigher?.profits, stateActs?.profitTaxHigher)),
     spentOfLasting,
@@ -444,6 +481,8 @@ export function settingOf(given: Given) {
     letting,
     stateStaff,
     payOfWork,
+    lessPressure: !!probe?.newRules?.payPressure,
+    hearFallback: !!(probe?.newRules?.bankSees ?? probe?.newRules?.payPressure),
     ownLeaves,
     starting,
     childCare,
