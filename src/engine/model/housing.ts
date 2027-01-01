@@ -2,6 +2,7 @@
  * Homes: what they are worth and how many mortgages go unpaid. A country picks how its people are housed in its definition;
  * mortgage_market is the model as it was.
  */
+import { equation } from './named';
 import type { Book } from './book';
 import type { Implementation, Mix } from './define';
 import type { Work } from './month';
@@ -66,10 +67,18 @@ function mortgageMarket(e: Rules, setup: HousingSetup): Housing {
       book.set(
         'mortgageDefaults',
         month,
-        clamp(
-          setup.mortgageDefaults0 + missed + bothTogether + underwater + byPrices + currency,
-          0,
-          1,
+        equation(
+          'mortgageDefaults',
+          clamp(
+            equation('defaultsBefore', setup.mortgageDefaults0) +
+              equation('missing', missed) +
+              equation('drop', bothTogether) +
+              equation('walk', underwater) +
+              equation('eroded', byPrices) +
+              equation('revalued', currency),
+            0,
+            1,
+          ),
         ),
         {
           jobless: bySavings === undefined ? missed + bothTogether : 0,

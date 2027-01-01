@@ -1,4 +1,5 @@
 /** What a state owes, in dollars at the prices of the start, and the same against the GDP of its month. */
+import { equation } from './named';
 import type { MetricId, Series } from '../../contract';
 
 interface Parts {
@@ -25,7 +26,7 @@ export const againstGdp = (
   moneys: moneys / gdp0,
   inflation: inflation / gdp0,
   rescue: rescue / gdp0,
-  gdp: owed / gdp - owed / gdp0,
+  gdp: equation('debtShare', equation('totalDebt', owed) / equation('output', gdp)) - owed / gdp0,
 });
 
 /** For many countries together: all they owe against all their GDP. An average of their shares would be another number. */

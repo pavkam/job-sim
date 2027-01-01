@@ -1,4 +1,5 @@
 /** The state's books: taxes, what it pays, interest and debt. Today's rules, the standard implementation. */
+import { equation } from './named';
 import type { FundHere } from './fundHere';
 import type { MaterialsNow } from './materials';
 import type { Benefits } from './benefitsNow';
@@ -118,10 +119,13 @@ export function beginState(setup: StateSetup): State {
     const customsInstead =
       setup.taxes.onImports(imports - instead + extra) - setup.taxes.onImports(imports);
     book.add('taxOnPay', month, {
-      pay: setup.taxes.onPay(
-        taxOnPay + (setup.localSales?.selfEmployed[month] ?? 0) * setup.start.taxOnPay,
+      pay: equation(
+        'taxMove',
+        setup.taxes.onPay(
+          taxOnPay + (setup.localSales?.selfEmployed[month] ?? 0) * setup.start.taxOnPay,
+        ),
       ),
-      changed: taxOnPayHigher,
+      changed: equation('extraTax', taxOnPayHigher),
     });
     const paidExtra = setup.localSales?.households[month] ?? 0;
     const bought = Math.max(0, book.series.consumption.values[month]! + paidExtra);
@@ -250,19 +254,24 @@ export function beginState(setup: StateSetup): State {
     const byPricesBefore = state.debtByPrices;
     state.debtByPrices += owed;
     const parts = {
-      balance:
+      balance: equation(
+        'balances',
         book.change('debtOwed', month - 1) -
-        byPricesBefore -
-        moneysBefore +
-        wornBefore -
-        book.change('bankRescue', month - 1) * setup.gdp0 -
-        book.change('budgetBalance', month) / 12,
-      prices: state.debtByPrices,
-      inflation: -state.wornAway,
+          byPricesBefore -
+          moneysBefore +
+          wornBefore -
+          book.change('bankRescue', month - 1) * setup.gdp0 -
+          equation('newDebt', equation('balanceChange', book.change('budgetBalance', month)) / 12),
+      ),
+      prices: equation('pricesDebt', state.debtByPrices),
+      inflation: equation('inflationDebt', -state.wornAway),
       // The old debt in foreign money. New debt is taken to be made in its own.
-      moneys: setup.owes && setup.weigh ? byMoneys(setup.owes, setup.weigh()) : 0,
+      moneys: equation(
+        'foreignDebt',
+        setup.owes && setup.weigh ? byMoneys(setup.owes, setup.weigh()) : 0,
+      ),
       // Paid at once, so it isn't part of the yearly balance. Its interest is, and what falling prices add to it is in `prices`.
-      rescue: book.change('bankRescue', month) * setup.gdp0,
+      rescue: equation('bankDebt', book.change('bankRescue', month) * setup.gdp0),
     };
     book.add('debtOwed', month, parts);
     // Against the GDP of the same month, as statistics do. Both are in prices of the start, so prices are in it only once.

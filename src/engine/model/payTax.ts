@@ -5,6 +5,7 @@
  * Nobody earns the average of their group. So each step takes its part of what the people of each occupation earn above it, with pay
  * inside an occupation spread like a lognormal curve (pay_spread_within), as in earnings.ts.
  */
+import { equation } from './named';
 import { readFacts, type ReadFacts } from './readFacts';
 import { GROUP_IDS, type Country, type IndicatorId, type Taxonomy } from '../../contract';
 import { belowNormal, sumOf } from './numbers';
@@ -114,7 +115,9 @@ export function payTaxOf(setup: PayTaxSetup): PayTax {
     return {
       owed: (g, pay) => {
         const own = income[g]!;
-        return own > 0 && pay > 0 ? byIncome * own * (pay / own) ** onIncome + bySocial * pay : 0;
+        return own > 0 && pay > 0
+          ? equation('noSteps', byIncome * own * (pay / own) ** onIncome + bySocial * pay)
+          : 0;
       },
       total: cap * (brings.income + brings.social),
     };
@@ -158,8 +161,14 @@ export function payTaxOf(setup: PayTaxSetup): PayTax {
   return {
     owed: (g, own) =>
       own > 0
-        ? collected.income * asked(onPay, g, own, scale) +
-          collected.social * (asked(worker, g, own, scale) + asked(company, g, own, scale))
+        ? equation(
+            'perWorkerTax',
+            equation('incomeCollected', collected.income) *
+              equation('lawIncome', asked(onPay, g, own, scale)) +
+              equation('otherCollected', collected.social) *
+                (equation('lawWorker', asked(worker, g, own, scale)) +
+                  equation('lawCompany', asked(company, g, own, scale))),
+          )
         : 0,
     ofOne: own => {
       const takes = (steps: readonly Step[]): number => bySteps(steps, inSteps(own), 0);

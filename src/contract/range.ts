@@ -1,9 +1,12 @@
 /** How far the lines of a run may be off, because nobody knows the strength of the effects exactly. */
 import type { GroupId, PlaceId } from './ids';
 import type { MetricId } from './metrics';
+import type { KindLine } from './run';
 import type { Scenario } from './scenario';
 
 /** The chance of unrest has its own range in the run, `unrestRange`. */
+export type RangedDetail =
+  KindLine | 'priceLevel' | 'policyRate' | 'medianPay' | 'topTenthPay' | 'belowPovertyLine';
 export type RangedMetricId = Exclude<MetricId, 'unrestChance'>;
 
 /** One effect that moves a series, and where the series goes if only this effect is at one of its ends. */
@@ -47,6 +50,8 @@ export interface Ranges {
   readonly fifthsRatio: SeriesRange;
   /** Of the average pay in each kind of work, `run.groups`. */
   readonly pay: Readonly<Record<GroupId, SeriesRange>>;
+  /** Country figures available in all the draws, with the same effects and months as the headline series. */
+  readonly details?: Readonly<Partial<Record<RangedDetail, SeriesRange>>>;
 }
 
 export interface Band {

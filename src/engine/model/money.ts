@@ -1,3 +1,4 @@
+import { equation } from './named';
 import { MATERIAL_EFFECTS } from '../commodities';
 /**
  * Money: prices, and what the rate of the central bank does. A country's currency is an object that brings its bank's rule along
@@ -543,7 +544,11 @@ function moving(
     const inflation = at.expected + pushed + follows + byPay + costs + imports + materials;
     const before = at.priceLevel;
     const allBefore = before * at.withRents;
-    at.priceLevel *= (1 + inflation) ** (1 / 12);
+    at.priceLevel = equation(
+      'beforeRent',
+      equation('previousPrices', at.priceLevel) *
+        equation('monthFactor', (1 + equation('inflation', inflation)) ** (1 / 12)),
+    );
     // What people and the bank see holds the rents too. Those of this month come after prices, so it is last month's.
     const withRents = Math.max(0.01, 1 - (setup.savedOnRent?.() ?? 0));
     at.inflation = (1 + inflation) * (withRents / at.withRents) ** 12 - 1;
@@ -605,15 +610,26 @@ function moving(
     // less room above the floor. Only for a bank of its own: the path of one member says nothing of a union's bank.
     const usual = kind === 'target' ? (setup.calming?.usualRate(month) ?? 0) : 0;
     const floor = Math.max(e.floor, Math.min(rate0, e.floor - usual));
-    const policyRate = Math.max(floor, wished);
+    const policyRate = equation(
+      'interest',
+      Math.max(equation('floor', floor), equation('wish', wished)),
+    );
     atFloor = wished < floor;
     if (month <= months) {
       rates[month] = policyRate;
-      prices[month] = at.priceLevel * withRents * (setup.pricesTimes ?? 1);
+      prices[month] = equation(
+        'priceLevel',
+        at.priceLevel *
+          equation('rentFactor', withRents) *
+          equation('baseFactor', setup.pricesTimes ?? 1),
+      );
       // A step in a tax changes the price at the till. It is not expected to repeat in wages or next year's inflation.
       if (setup.shopPrices) {
         parts.shop[month] = prices[month] * setup.shopPrices(month).perDollar;
-        prices[month] += parts.shop[month];
+        prices[month] = equation(
+          'priceWithTax',
+          prices[month] + equation('shopPrices', parts.shop[month]),
+        );
       }
       parts.prices[month] = forPrices;
       parts.sales[month] = forGap;

@@ -2,6 +2,7 @@
  * Worry about jobs: how much more people fear unemployment than before the shock, and how much less they get done because of it.
  * And what those who still have work save more while unemployment rises. No shock, neither of them: all of it counts from the start.
  */
+import { equation } from './named';
 import type { Book } from './book';
 import type { Effects } from './effects';
 import type { PeopleNow } from './month';
@@ -68,7 +69,14 @@ export function beginWorry(effects: Effects, setup: WorrySetup): Worry {
       speed: perRise * rise,
       level: perLevel * (withoutTheirJob[month] - setup.unemployment0),
     };
-    const worry = clamp(pushes.speed + pushes.level, 0, 1);
+    const worry = equation(
+      'worry',
+      clamp(
+        equation('unemploymentRise', pushes.speed) + equation('lastingJobLoss', pushes.level),
+        0,
+        1,
+      ),
+    );
     book.set('worry', month, worry, pushes);
     // By the rise, not by the level: within a country, saving is no higher where unemployment has long been high.
     const part = clamp(savedPerRise * rise + savedLater * riseBefore, 0, mostSaved);

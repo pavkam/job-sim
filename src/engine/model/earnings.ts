@@ -6,6 +6,7 @@
  * occupation pay is spread like a lognormal curve around its average (pay_spread_within). So nothing here moves the run: it only
  * reads what the labour market came to.
  */
+import { equation } from './named';
 import { readFacts, type ReadFacts } from './readFacts';
 import {
   factOf,
@@ -300,14 +301,40 @@ export function beginEarnings(setup: EarningsSetup): Earnings {
     const average =
       sumOf(kinds(occupations, 0).working.map(({ count, pay }) => count * pay)) / setup.working0;
     const moved = (published: number, model: Float64Array): Series => ({
-      values: model.map(value => (published * value) / model[0]!),
+      values: model.map((value, month) =>
+        model === middle
+          ? equation(
+              'middle',
+              (published * equation('middleNow', value, month)) /
+                equation('middleBefore', model[0]!, month),
+              month,
+            )
+          : equation(
+              'high',
+              (published * equation('highNow', value, month)) /
+                equation('highBefore', model[0]!, month),
+              month,
+            ),
+      ),
       baseline: published,
       causes: [],
     });
     const startOff = poor[0]! - (belowLine ?? 0);
     return {
-      medianPay: moved(median * average, middle),
-      topTenthPay: moved(topTenth * average, best),
+      medianPay: moved(
+        equation(
+          'publishedMiddle',
+          equation('middleShare', median) * equation('measuredAverage', average),
+        ),
+        middle,
+      ),
+      topTenthPay: moved(
+        equation(
+          'publishedHigh',
+          equation('highShare', topTenth) * equation('measuredAverage', average),
+        ),
+        best,
+      ),
       // Who needs just this much pays the tax of low pay, not that of the average.
       povertyLine: still(
         (needed * start.payPart) / (1 - (takenOf(start.payTax, needed) ?? start.taxOnPay)),
@@ -317,8 +344,19 @@ export function beginEarnings(setup: EarningsSetup): Earnings {
       ...(belowLine !== undefined &&
         Math.abs(startOff) <= MOST_OFF && {
           belowPovertyLine: {
-            values: poor.map(share =>
-              clamp(belowLine + (1 - pensioners) * (share - poor[0]!), 0, 1),
+            values: poor.map((share, month) =>
+              equation(
+                'poverty',
+                clamp(
+                  equation('povertyStart', belowLine, month) +
+                    equation('nonPensioners', 1 - pensioners, month) *
+                      (equation('povertyToday', share, month) -
+                        equation('povertyBase', poor[0]!, month)),
+                  0,
+                  1,
+                ),
+                month,
+              ),
             ),
             baseline: belowLine,
             causes: [],

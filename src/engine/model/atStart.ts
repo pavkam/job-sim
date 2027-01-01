@@ -1,4 +1,5 @@
 /** What a country's money and people come to before anything happens: the value that every series starts from, and what they share. */
+import { equation } from './named';
 import type { ReadFacts } from './readFacts';
 import { BAND_IDS, type Country, type IndicatorId, type MetricId } from '../../contract';
 import type { Effects } from './effects';
@@ -55,7 +56,11 @@ export function valuesAtStart(
     jobsLostShock: 0,
     jobsLostKnockOn: 0,
     jobsCreated: 0,
-    averagePay: (start.labourIncome / working0) * start.payPart,
+    averagePay: equation(
+      'startingPay',
+      (equation('totalAtStart', start.labourIncome) / equation('atWorkAtStart', working0)) *
+        equation('wagePart', start.payPart),
+    ),
     labourIncome: start.labourIncome,
     informalIncome: 0,
     consumption: start.consumption,
@@ -64,7 +69,7 @@ export function valuesAtStart(
     gdp: gdp0,
     profits: profits0,
     taxRevenue: sumOf(Object.values(taxes)),
-    taxOnPay,
+    taxOnPay: equation('startingTax', taxOnPay),
     taxOnSpending,
     taxOnProfits: taxes.profit,
     otherStateIncome: stateIncome - taxOnPay - taxOnSpending - taxes.profit,
@@ -84,7 +89,7 @@ export function valuesAtStart(
       debtInterest,
     policyCost: 0,
     budgetBalance: share('government_balance'),
-    debtOwed: share('public_debt'),
+    debtOwed: equation('startingDebt', share('public_debt')),
     publicDebt: fact('public_debt'),
     crimeCost: share('business_crime_cost'),
     insuranceLosses: share('insured_theft_losses'),
@@ -155,7 +160,7 @@ export function valuesAtStart(
     debts,
     allDebts,
     heldAtStart,
-    taxOnPay,
+    taxOnPay: equation('startingTax', taxOnPay),
     policing,
     societyAt,
     healthPerIll,

@@ -3,6 +3,7 @@
  * still part of it; it moves out to answers of its own in the next step.
  * People are worked out in fractions and handed to the Ledger, which moves whole people. Money is a yearly rate.
  */
+import { equation } from './named';
 import {
   effectiveShares,
   GROUP_IDS,
@@ -2090,8 +2091,11 @@ export function beginLabour(input: LabourInput) {
     for (let g = 0; g < GROUPS; g++) {
       hiring?.settle(month, g, -lostToSales[g]!, input.letting && letGo[g]!);
     }
-    const employed = GROUP_IDS.reduce((sum, id) => sum + ledger.count(id), 0);
-    const seeking = ledger.count('benefits') + ledger.count('noIncome');
+    const employed = equation(
+      'employed',
+      GROUP_IDS.reduce((sum, id) => sum + ledger.count(id), 0),
+    );
+    const seeking = equation('seeking', ledger.count('benefits') + ledger.count('noIncome'));
     const stillSaved = (from: readonly Float64Array[]): number =>
       sumOf(onHours) > 0 ? sumOf(from.map(sumOf)) : 0;
     const shockTotal = Math.round(sumOf(shock) - stillSaved(saved.drawn));
@@ -2125,7 +2129,10 @@ export function beginLabour(input: LabourInput) {
       trained: byTraining,
       hiring: byHiring,
     });
-    const rate = seeking / Math.max(1, seeking + employed);
+    const rate = equation(
+      'unemployment',
+      seeking / equation('active', Math.max(1, seeking + employed)),
+    );
     const byJobs = (working0 - employed) / total;
     book.add('unemploymentRate', month, {
       jobs: byJobs,
@@ -2278,7 +2285,10 @@ export function beginLabour(input: LabourInput) {
         (atWork[h]! > 1e-6 ? (earned + savedPay) / atWork[h]! : income[h]! * wage[h]!) *
         start.payPart;
       input.groupMarketPay[h]![month] = market;
-      groupPay[h]![month] = market * (1 + groupPricesFell);
+      groupPay[h]![month] = equation(
+        'groupPay',
+        equation('groupBefore', market) * equation('groupPower', 1 + groupPricesFell),
+      );
     }
     if (detailed) {
       GROUP_IDS.forEach((_, h) => {
@@ -2342,22 +2352,29 @@ export function beginLabour(input: LabourInput) {
     aloneOut[month] = sumOf(ownHeads);
     fellBackOut[month] = earnedInformally * (1 + pricesFell);
     informalPay[month] = started ? 1 - othersLess / Math.max(1, othersHad) : left;
-    const paidNow = sumOf(atWork) + sumOf(hiredByState);
+    const paidNow = equation('paid', sumOf(atWork) + sumOf(hiredByState));
     const average =
       paidNow > 0
-        ? (labourIncome - companiesOwe - ofInformal + informalAsPay + paidByState + byLaw) / paidNow
+        ? equation(
+            'payPerWorker',
+            equation(
+              'payroll',
+              labourIncome - companiesOwe - ofInformal + informalAsPay + paidByState + byLaw,
+            ) / paidNow,
+          )
         : 0;
     const crowdEach = paidNow > 0 ? (crowdPart / paidNow) * start.payPart : 0;
     // The rest of it is where people compete: out of work, many end up looking for low-paid work, few for well-paid work.
     const overallEach = paidNow > 0 ? (overallPart / paidNow) * start.payPart : 0;
     const newEach = paidNow > 0 ? ((newPart - informalShort) / paidNow) * start.payPart : 0;
+    const quote = equation('quotedPay', average * equation('wagePart', start.payPart));
     book.add('averagePay', month, {
       market: 0,
       crowding: overallEach,
       where: crowdEach - overallEach,
       newJobs: newEach,
-      mix: average * start.payPart - base.averagePay - crowdEach - newEach,
-      prices: average * start.payPart * pricesFell,
+      mix: quote - base.averagePay - crowdEach - newEach,
+      prices: equation('pricesPay', quote * equation('power', pricesFell)),
     });
     /** Share of the starting workforce that lost its place at work, wherever it is now. Informal work makes up for a part. */
     const without =
@@ -2378,7 +2395,13 @@ export function beginLabour(input: LabourInput) {
       ...(skillLoss && { skillLoss: skillLoss[month]! }),
       incomeLost,
       labourIncome: labourIncome + pricesGain + paidToLeave,
-      taxOnPay: taxed + taxedMore + taxedByState + taxedToLeave,
+      taxOnPay: equation(
+        payTax.ofOne ? 'payTax' : 'payTaxFallback',
+        equation('payTaxes', taxed) +
+          equation('revaluedTaxes', taxedMore) +
+          equation('stateTaxes', taxedByState) +
+          equation('severanceTaxes', taxedToLeave),
+      ),
       taxOnPayHigher: taxedHigher + higher * (taxedMore + taxedToLeave),
       ...(paidToLeave > 0 && {
         severance: { paid: paidToLeave, kept: paidToLeave - (1 + higher) * taxedToLeave },

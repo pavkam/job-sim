@@ -1,4 +1,5 @@
 /** Offices, loans and banks: how many loans go bad, from homes, from people who lost income and from empty offices. */
+import { equation } from './named';
 import type { Book } from './book';
 import type { Work } from './month';
 import { clamp, sumOf } from './numbers';
@@ -52,13 +53,26 @@ export function beginFinance(e: Rules, setup: FinanceSetup): Finance {
       book.set(
         'badLoans',
         month,
-        clamp(setup.badLoans0 + sumOf(Object.values(failing)), 0, 1),
+        equation(
+          'badLoans',
+          clamp(
+            equation('loansBefore', setup.badLoans0) +
+              equation('loanPush', sumOf(Object.values(failing))),
+            0,
+            1,
+          ),
+        ),
         failing,
       );
       const badLoans = book.change('badLoans', month);
       if (!setup.capital) {
         book.add('bankLosses', month, {
-          loans: e.bankLoss * allDebts * badLoans,
+          loans: equation(
+            'lostOnLoans',
+            equation('lossRate', e.bankLoss) *
+              equation('valueAtRisk', allDebts) *
+              equation('moreFailed', badLoans),
+          ),
           companies: 0,
           currency: 0,
         });

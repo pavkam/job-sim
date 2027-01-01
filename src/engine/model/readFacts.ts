@@ -1,10 +1,13 @@
 /** Keep missing inputs distinct from reported zeros. A run owns its notes, even when it shares the initial accounts with other runs. */
+import { recordedFact } from './named';
 import { factOf, type Country, type FactGap, type IndicatorId } from '../../contract';
 
 export function readFacts(country: Country, earlier: readonly FactGap[] = []) {
   const gaps = new Map(earlier.map(gap => [gap.indicator, gap]));
-  const optionalFact = (indicator: IndicatorId, ...category: string[]): number | undefined =>
-    factOf(country, indicator, ...category)?.value;
+  const optionalFact = (indicator: IndicatorId, ...category: string[]): number | undefined => {
+    const value = factOf(country, indicator, ...category)?.value;
+    return value === undefined ? undefined : recordedFact(indicator, value, category);
+  };
   const need = (indicator: IndicatorId, ...category: string[]): number =>
     needFact(country, indicator, ...category);
   const missing = (indicator: IndicatorId, instead: number | string): void => {
@@ -49,5 +52,5 @@ export function needFact(country: Country, indicator: IndicatorId, ...category: 
   if (!fact) {
     throw new Error(country.iso3 + ' has no ' + [indicator, ...category].join(' '));
   }
-  return fact.value;
+  return recordedFact(indicator, fact.value, category);
 }

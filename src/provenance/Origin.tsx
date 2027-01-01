@@ -13,6 +13,7 @@ import { Method } from './Method';
 import { richestWords } from './richest';
 import { roughChange, roughMoney } from '../stage/rough';
 import { useInformal, useRough, useStudies } from './studies';
+import { MonthlyCalculation } from './MonthlyCalculation';
 import { Traced } from './Traced';
 import {
   baselineOf,
@@ -112,9 +113,16 @@ export function Origin({ question, what, explanation }: Props) {
 
       {!simulated && steps.length > 0 && <Method steps={steps} />}
       {explanation.traced && <Traced traced={explanation.traced} />}
+      {question.kind === 'simulated' && explanation.calculation && (
+        <MonthlyCalculation
+          question={question}
+          explanation={explanation}
+          calculation={explanation.calculation}
+        />
+      )}
       {simulated && !explanation.traced && steps.length > 0 && (
         <section>
-          <h3>How it was worked out</h3>
+          <h3>{explanation.calculation ? 'What changed' : 'How it was worked out'}</h3>
           <ol className={styles.steps}>
             {steps.map((step, index) => {
               const amount = step.value !== undefined && step.unit ? step.value : undefined;

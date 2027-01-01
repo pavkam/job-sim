@@ -43,6 +43,10 @@ export function rangeIn(ranges: Ranges, figure: SimulatedFigure): SeriesRange | 
       return figure.id === 'unrestChance' ? undefined : ranges.metrics[figure.id];
     case 'pay':
       return ranges.pay[figure.id];
+    case 'earn':
+      return figure.id === 'povertyLine' ? undefined : ranges.details?.[figure.id];
+    case 'money':
+      return ranges.details?.[figure.id];
     case 'gap':
       return ranges.fifthsRatio;
     default:
@@ -52,7 +56,11 @@ export function rangeIn(ranges: Ranges, figure: SimulatedFigure): SeriesRange | 
 
 /** Whether `rangeIn` has one, before the ranges are there. */
 export const hasRange = ({ of, id }: SimulatedFigure) =>
-  (of === 'metric' && id !== 'unrestChance') || of === 'pay' || of === 'gap';
+  (of === 'metric' && id !== 'unrestChance') ||
+  of === 'pay' ||
+  of === 'gap' ||
+  of === 'money' ||
+  (of === 'earn' && id !== 'povertyLine');
 
 /** Changes against the line without the shock, in the measure that the headline of the sheet uses. */
 function measureFor({ baseline, unit, inPoints = false }: Place) {

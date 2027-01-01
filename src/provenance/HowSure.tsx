@@ -72,6 +72,10 @@ export function HowSure({ question, ranges, sure, failed, isMissing, wanted, set
         <p role="alert">This could not be worked out. Close this and try again.</p>
       ) : ranges && sure ? (
         <Answer ranges={ranges} sure={sure} />
+      ) : ranges ? (
+        <p className={styles.soft}>
+          This figure was unavailable in some runs, so there is no comparable range.
+        </p>
       ) : (
         <p className={styles.soft}>
           {isWorld

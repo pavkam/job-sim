@@ -1,4 +1,5 @@
 /** Inequality, resentment and unrest, and what owners get of a change in profits. */
+import { equation } from './named';
 import type { IncomeHolders } from './incomeHolders';
 import type { Series } from '../../contract';
 import { seriesOf, setSeries, type Book } from './book';
@@ -11,9 +12,11 @@ import { GINI_ALL_CAUSES } from './series/households';
 import type { Start } from './start';
 
 /** Chance of unrest from its starting chance and pushes in log odds. */
-const CHANCE_OF = (first: number, push: number): number => {
+const CHANCE_OF = (first: number, push: number, central = false): number => {
   const known = clamp(first, 0.0001, 0.9);
-  return 1 / (1 + ((1 - known) / known) * Math.exp(-push));
+  const base = central ? equation('priorUnrest', known) : known;
+  const change = central ? equation('logOdds', push) : push;
+  return 1 / (1 + ((1 - base) / base) * Math.exp(-change));
 };
 
 const GROUPS = 8;
@@ -168,7 +171,10 @@ export function resentmentOf<Id extends string>(
   const parts = Object.fromEntries(
     Object.entries<number>(reasons).map(([id, reason]) => [id, reason * each]),
   ) as Record<Id, number>;
-  return [distrust + moved, parts];
+  return [
+    equation('resentment', equation('troubleBefore', distrust) + equation('shift', moved)),
+    parts,
+  ];
 }
 
 export function beginSociety(at: SocietyStart, e: Rules, setup: SocietySetup): Society {
@@ -277,7 +283,15 @@ export function beginSociety(at: SocietyStart, e: Rules, setup: SocietySetup): S
       const { total, ...parts } = owned.allIncomes.at(month, { ...who, payout: have });
       setSeries(giniAll, month, clamp(giniAll.baseline + total, 0, 1), parts);
     }
-    book.set('gini', month, clamp(gini0 + spread.total, 0, 1), spread);
+    book.set(
+      'gini',
+      month,
+      equation(
+        'gini',
+        clamp(equation('giniBefore', gini0) + equation('spread', spread.total), 0, 1),
+      ),
+      spread,
+    );
     const gap = book.change('gini', month);
     const anger = {
       jobless: e.angerWork * without,
@@ -290,7 +304,10 @@ export function beginSociety(at: SocietyStart, e: Rules, setup: SocietySetup): S
       jobless: unrestWork.default * work,
       inequality: unrestGap.default * inequality,
     };
-    const unrestChance = chanceOf(unrestBase.default, sumOf(Object.values(odds)));
+    const unrestChance = equation(
+      'unrest',
+      chanceOf(unrestBase.default, sumOf(Object.values(odds)), true),
+    );
     // Each rule at the end that makes unrest least or most likely. Which end that is depends on the direction of the change.
     const ends = [
       [unrestWork.low * work, unrestWork.high * work],

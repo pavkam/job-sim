@@ -10,6 +10,8 @@ import {
   type Taxonomy,
 } from '../../contract';
 
+import { allocation, equation } from './named';
+
 const sumOf = (values: readonly number[]): number => values.reduce((all, value) => all + value, 0);
 
 /** Part of the group's starting jobs that the drawn losses have left, by month. `employed` is the part of it that can be laid off. */
@@ -100,14 +102,23 @@ export function splitOccupations(
       const count = people[g]![m]!;
       const same = m > 0 && count === people[g]![m - 1]! && !moves(m, m - 1);
       if (same) {
-        list.forEach(k => (series[k]!.people[m] = series[k]!.people[m - 1]!));
+        list.forEach(
+          k =>
+            (series[k]!.people[m] = equation(
+              'sameJobs',
+              equation('previousJobs', series[k]!.people[m - 1]!, m),
+              m,
+            )),
+        );
       } else {
         const now = list.map(k => weightAt(k, m));
         // With every job of the group drawn away, those who are left are shared as at the start.
         const parts = sumOf(now) > 0 ? now : list.map(k => weights[k]!);
         const before = m === 0 ? undefined : list.map(k => series[k]!.people[m - 1]!);
         const next = before === undefined ? shareOut(parts, count) : follow(before, parts, count);
-        next.forEach((part, j) => (series[list[j]!]!.people[m] = part));
+        next.forEach(
+          (part, j) => (series[list[j]!]!.people[m] = allocation(count, parts, j, part, m)),
+        );
       }
     }
     for (const k of list) {
@@ -118,7 +129,13 @@ export function splitOccupations(
         const all = Math.max(sumOf(now), weightAt(k, m));
         details.forEach((d, j) => {
           const part = all > 0 ? now[j]! / all : 0;
-          series[d]!.people[m] = Math.floor(series[k]!.people[m]! * part);
+          series[d]!.people[m] = equation(
+            'detail',
+            Math.floor(
+              equation('parentJobs', series[k]!.people[m]!, m) * equation('jobShare', part, m),
+            ),
+            m,
+          );
         });
       }
     }

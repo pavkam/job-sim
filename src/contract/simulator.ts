@@ -177,7 +177,30 @@ export interface Traced {
   readonly withoutError: number;
 }
 
+export interface CalculationTerm {
+  readonly name: string;
+  readonly value: number;
+  readonly unit: Unit;
+}
+
+export interface CalculationStep extends CalculationTerm {
+  /** Plain arithmetic symbols and indexes into the terms, in evaluation order. */
+  readonly formula: readonly (string | number)[];
+  readonly terms: readonly CalculationTerm[];
+  readonly rule?: string;
+}
+
+export interface Calculation {
+  readonly month: number;
+  readonly steps: readonly CalculationStep[];
+  readonly note: string;
+  readonly world?: boolean;
+  /** A particular group's tax shows how the brackets feed into the sum over all workers. */
+  readonly example?: CalculationStep;
+}
+
 export interface Explanation {
+  readonly calculation?: Calculation;
   readonly title: string;
   /** What this number is, in plain words. */
   readonly what: string;

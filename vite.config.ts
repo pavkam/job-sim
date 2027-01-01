@@ -4,6 +4,7 @@ import react from '@vitejs/plugin-react';
 import type { Plugin } from 'vite';
 import { defineConfig } from 'vitest/config';
 import { effectsRead } from './scripts/build-data/effectsRead.ts';
+import { notedEngine } from './scripts/build-data/noted.ts';
 import { offline, OFFLINE } from './scripts/build-data/offline.ts';
 import { site } from './scripts/build-data/site.ts';
 import { stampOf } from './scripts/build-data/stamp.ts';
@@ -34,7 +35,7 @@ const freshCoverage: Plugin = {
 export default defineConfig({
   // The build runs from any folder and on any static host.
   base: './',
-  plugins: [react(), offline(), freshCoverage, site(process.env.SITE_URL)],
+  plugins: [notedEngine(), react(), offline(), freshCoverage, site(process.env.SITE_URL)],
   build: {
     rollupOptions: {
       input: { index: 'index.html', offline: 'src/offline/serviceWorker.ts' },
@@ -50,7 +51,7 @@ export default defineConfig({
   },
   server: { port: 5180, strictPort: true, watch: { ignored: UNWATCHED } },
   preview: { port: 5190 },
-  worker: { format: 'es' },
+  worker: { format: 'es', plugins: () => [notedEngine()] },
   test: {
     passWithNoTests: true,
     // A test that hangs still fails, but one on a busy computer gets its time.

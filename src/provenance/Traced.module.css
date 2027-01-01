@@ -55,3 +55,33 @@
     font-variant-numeric: tabular-nums;
   }
 }
+
+.monthly {
+  container-type: inline-size;
+  overflow-wrap: anywhere;
+}
+.rule,
+.rounded,
+.band p {
+  color: var(--ink-soft);
+  font-size: var(--text-s);
+  line-height: var(--lead-s);
+}
+.rule {
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.monthly details,
+.band {
+  margin-top: var(--space-2);
+}
+.band h4,
+.band p {
+  margin: var(--space-1) 0;
+}
+@container (max-width: 22rem) {
+  .monthly .steps li {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: var(--space-1);
+  }
+}

@@ -73,6 +73,9 @@ export interface Host {
 export function createHost(load: Load, saved?: SavedStory): Host {
   const library = openLibrary(load);
   const buyers = storyBuyers(library, saved);
+  // A quick result, a saved story and the finished world can coexist. Keep the actual inputs of each
+  // result until it is evicted. Looking up the latest buyers on a later click could change the answer.
+  const heardBy = new WeakMap<Run, Abroad>();
   /** The strengths of every draw of the world, the same for every scenario. */
   let worldDraws: ReturnType<typeof worldDrawsOf> | undefined;
   const linked = keepLast<LinkedWorld, Progress | WorldRun>(async (scenario, tell, pace) => {
@@ -105,7 +108,7 @@ export function createHost(load: Load, saved?: SavedStory): Host {
     }
     const heard = await buyers.of(scenario, report, pace);
     await pace(0);
-    return simulatePaced(
+    const result = await simulatePaced(
       country,
       { ...scenario, buyers: heard.buyers },
       effects,
@@ -114,6 +117,10 @@ export function createHost(load: Load, saved?: SavedStory): Host {
       pace,
       heard.abroad,
     );
+    if (heard.abroad) {
+      heardBy.set(result, heard.abroad);
+    }
+    return result;
   }, 5);
   const ranged = keepLast(async (scenario: Scenario): Promise<RangeWork> => {
     const [country, effects, ties] = await Promise.all([
@@ -126,7 +133,7 @@ export function createHost(load: Load, saved?: SavedStory): Host {
       country,
       scenario,
       effects,
-      records => simulateForRange(country, scenario, records, TAXONOMY, abroad),
+      records => simulate(country, scenario, records, TAXONOMY, abroad),
       tiesFrom(ties),
     );
   });
@@ -198,7 +205,12 @@ export function createHost(load: Load, saved?: SavedStory): Host {
       return all.total;
     }
     const [country, effects] = await Promise.all([library.country(iso3), library.effects()]);
-    return simulate(country, scenarioIn(scenario, iso3), effects, TAXONOMY, abroad.get(iso3));
+    const inputs = abroad.get(iso3);
+    const result = simulate(country, scenarioIn(scenario, iso3), effects, TAXONOMY, inputs);
+    if (inputs) {
+      heardBy.set(result, inputs);
+    }
+    return result;
   };
   const sourcesOf = async (iso3: string): Promise<Sources> => {
     const [records, file] = await Promise.all([library.records(iso3), library.sources()]);
@@ -293,7 +305,57 @@ export function createHost(load: Load, saved?: SavedStory): Host {
         library.effects(),
         inWorld === undefined ? run(scenario) : runInWorld(scenario, inWorld),
       ]);
-      return explainRun(country, result, question, effects, sources);
+      const explanation = explainRun(country, result, question, effects, sources);
+      if (
+        explanation.traced ||
+        explanation.value === undefined ||
+        question.month < 0 ||
+        question.month > result.months
+      ) {
+        return explanation;
+      }
+      const { figure, month } = question;
+      try {
+        const { describe } = await import('./trace/describe');
+        const abroad = heardBy.get(result);
+        const context =
+          iso3 === WORLD || inWorld !== undefined || result.scenario.buyers === 'world';
+        const noted =
+          iso3 === WORLD
+            ? { result, named: new Map<never, never>() }
+            : (await import('./trace/replay')).replay(
+                {
+                  country,
+                  scenario: result.scenario,
+                  effects,
+                  taxonomy: TAXONOMY,
+                  abroad,
+                },
+                month,
+                figure.of === 'earn',
+              );
+        const calculation = describe(
+          noted.result,
+          figure,
+          month,
+          explanation,
+          noted.named,
+          context,
+        );
+        if (calculation) {
+          return { ...explanation, calculation };
+        }
+      } catch {
+        // A missing offline chunk must not hide the original figure, its causes or the sources.
+        return {
+          ...explanation,
+          limits: [
+            ...explanation.limits,
+            'The monthly calculation could not be loaded. The original result is shown.',
+          ],
+        };
+      }
+      return explanation;
     },
   };
 }

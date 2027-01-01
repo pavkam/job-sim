@@ -10,6 +10,7 @@ import {
   type DifferenceRanges,
   type Driver,
   type RangedMetricId,
+  type RangedDetail,
   type Ranges,
   type Run,
   type Scenario,
@@ -225,7 +226,47 @@ export function beginRange(
   ties: readonly Tie[] = [],
 ): RangeWork {
   const { known, varied, records: recordsOf } = drawsOf(country, records, DRAWS, ties);
-  const main = seriesOf(simulate(records));
+  const first = simulate(records);
+  const ordinary = seriesOf(first);
+  const detail = (run: Run, id: RangedDetail): Float64Array | undefined => {
+    switch (id) {
+      case 'medianPay':
+      case 'topTenthPay':
+      case 'belowPovertyLine':
+        return run.earn?.[id]?.values;
+      case 'priceLevel':
+      case 'policyRate':
+        return run.money?.[id]?.values;
+      default:
+        return run.money?.kinds?.[id]?.values;
+    }
+  };
+  const names: RangedDetail[] = [
+    'priceLevel',
+    'policyRate',
+    'necessities',
+    'homes',
+    'goods',
+    'services',
+    'medianPay',
+    'topTenthPay',
+    'belowPovertyLine',
+  ];
+  const present = names.filter(id => detail(first, id) !== undefined);
+  const lacking = new Set<RangedDetail>();
+  const series = (run: Run) => [
+    ...seriesOf(run),
+    ...present.map(id => {
+      const values = detail(run, id);
+      if (!values) {
+        // Keep every column aligned but never offer an incomplete band.
+        lacking.add(id);
+        return detail(first, id)!;
+      }
+      return values;
+    }),
+  ];
+  const main = series(first);
   const entries = main[0]!.length;
   const drawn = main.map(() => new Float32Array(entries * DRAWS));
   const drivers = main.map((): (Driver & { readonly spread: number })[] => []);
@@ -234,7 +275,7 @@ export function beginRange(
   const moving = new Set<string>();
 
   function draw(k: number): void {
-    seriesOf(simulate(recordsOf(k))).forEach((values, i) => {
+    series(simulate(recordsOf(k))).forEach((values, i) => {
       for (let m = 0; m < entries; m++) {
         drawn[i]![m * DRAWS + k] = values[m]!;
       }
@@ -243,7 +284,7 @@ export function beginRange(
 
   function moveAlone(effect: string): void {
     const alone = (end: 'low' | 'high'): readonly Float64Array[] =>
-      seriesOf(
+      series(
         simulate(
           known.map(record =>
             record.id === effect ? { ...record, default: record[end] } : record,
@@ -308,6 +349,13 @@ export function beginRange(
         effects: varied.filter(id => moving.has(id)),
         metrics: Object.fromEntries(RANGED.map((id, i) => [id, finished[i]!])) as Ranges['metrics'],
         fifthsRatio: finished[RANGED.length]!,
+        ...(present.length > 0 && {
+          details: Object.fromEntries(
+            present.flatMap((id, k) =>
+              lacking.has(id) ? [] : [[id, finished[ordinary.length + k]!] as const],
+            ),
+          ),
+        }),
         pay: Object.fromEntries(
           GROUP_IDS.map((id, i) => [id, finished[RANGED.length + 1 + i]!]),
         ) as Ranges['pay'],

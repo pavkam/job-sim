@@ -11,6 +11,7 @@ import {
   type Run,
   type Series,
 } from '../../contract';
+import { allocation } from './named';
 import { townsOf } from './towns';
 import { beyondLimits, beyondReal } from './beyond';
 import { heldMoneyLacks } from './define';
@@ -170,7 +171,8 @@ export function finishRun(
       return Math.max(0, there) * Math.max(0, 1 + moved);
     });
     shareOut(weights, metrics.employed.values[m]!).forEach(
-      (count, s) => (inSectors[s]![m] = count),
+      (count, s) =>
+        (inSectors[s]![m] = allocation(metrics.employed.values[m]!, weights, s, count, m)),
     );
   }
   const plain = (values: Float64Array): Series => ({ values, baseline: values[0]!, causes: [] });
