@@ -1,6 +1,6 @@
 # What gets cheaper with technology, and what does not
 
-2026-12-29. Made by `scripts/data/economy_costs.mjs` from downloads in `data/raw/costs/` (not in Git). Facts in `data/facts/economy_costs.csv`, effects in `data/effects/costs_technology.csv`.
+2026-12-29. Made by `scripts/data/economy_costs.mjs` from downloads in `data/raw/costs/` (not in Git). Facts in [`model/world.ts`](../../model/world.ts), effects in [`model/effects/costsTechnology.ts`](../../model/effects/costsTechnology.ts).
 
 ## Two shares for each kind of business
 For each euro a kind of business sells, from the EU27 input-output table of 2022 (Eurostat `naio_10_cp1700`, imports included):

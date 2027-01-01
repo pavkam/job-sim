@@ -1,9 +1,8 @@
-# Five crises outside the rich West, to test the country rules
+# Testing the country rules against past crises
 
-The model is compared today only with the US 2007-09, Greece and Spain. This file adds Germany 2008-10, Brazil 2014-17, Thailand 1997-99, Nigeria 2015-17 and Saudi Arabia 2015-17. Each has a year before and a year after.
-- **Records:** `data/episodes/labour_crises.csv`, 336 rows.
-- **Checks:** `data/episodes/checks/crises.csv`. Every record has a range check, and 84 have a second source.
-- **Script:** `scripts/data/labour_crises.mjs`. Nothing reads these records until the comparison (`src/engine/compare.ts`) lists the countries.
+The [seven comparisons](../../src/engine/crises.ts) cover Greece, Spain, the United States, Germany, Brazil, Thailand and Saudi Arabia. The five additional case histories below include Nigeria. Jobs grew in every observed Nigerian year, so that episode gives the job-loss rule no shock to follow. The original cases and industry breakdowns remain in [the historical records](../../model/past/).
+
+The tables below record the original experiments. See [the latest comparison](../model/bench/latest.md) for the current model.
 
 ## What happened, by year
 
@@ -92,8 +91,14 @@ The app gives the model the jobs that were really lost, and sales follow. Then p
 - **What it gets right:** profits fall before pay as soon as customers are missing, and Germany comes out close.
 - **What it gets wrong is jobs.** Far too few are lost in Greece, Spain, the USA and Brazil, a little too many in Germany. In the model jobs follow sales at the same speed everywhere.
 - **The USA and Brazil:** before the first run we expected GDP to fall by 2% to 4% in the USA, more than it really did, and jobs by about 1%. They fell by 2.0% and 0.5%, less than in reality. For Brazil we expected 1% to 3%, and got 1.8%. What companies stopped investing is no input of this form, the model works it out itself. Brazil publishes no prices for homes built, so those of all investment stand in.
-- **What isn't given:** changed taxes and credit that dried up. So the slump in Greece comes out too small. All euro countries sold less at once and their central bank cut its rate for all of them; in these runs it answers to one country's part only.
+- **Taxes and access to credit.** The ordinary comparison leaves these unchanged. A [separate test](../../src/engine/compare.ts) accepts annual changes relative to the starting tax rates on pay, profits, consumption and imports. It also accepts the share of firms' or households' desired spending that can get finance. A path for home credit replaces the observed building path, which already reflects credit conditions.
 - **Read with care:** homes built are partly a result of the slump and not only its cause. Profits include what people earn who work for themselves. Jobs are those of the labour survey: by the national accounts, where pay and profits come from, Greece lost only 11.6%.
+
+### What Greece's programme documents tell us
+
+The [European Commission, March 2012, table 9](https://ec.europa.eu/economy_finance/publications/occasional_paper/2012/pdf/ocp94_en.pdf#page=33) estimated the combined impact of measures agreed in June and October 2011 at 3.1% of GDP in 2011 and projected 8.9% in 2012. The package includes spending cuts. Feeding either total into tax rates would also count some government purchases twice. Even the revenue estimates combine changes of rates, bases and collection. The second year includes effects of earlier decisions.
+
+The [same report, p. 27](https://ec.europa.eu/economy_finance/publications/occasional_paper/2012/pdf/ocp94_en.pdf#page=27) records a 3.8% contraction in domestic private credit in 2011, with loans to households down 4.6% and those to firms down 2.8%. Balances also fall when borrowers repay loans or ask for fewer. The share of desired spending denied finance remains unknown. We left these paths unset.
 
 ## Which businesses lost the jobs
 

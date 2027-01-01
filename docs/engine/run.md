@@ -41,9 +41,15 @@ Every service runs the same month: a run, the band, the world, a crisis, a compa
 
 **Stopping.** A long run or world stops now and then, after about a hundred months of one country's work, so that the worker hears its messages. Where nobody waits for its answer any more, it stops there. The pause goes by work done, not by the clock, which the engine never reads. While it works, `run` and `world` tell how far they are: months first, then countries.
 
-The host keeps the newest answers: two runs, one world, one band. The (i) asks several questions about the run on screen, and about the same run without an answer, and gets them without a new run.
+[The host](../../src/engine/host.ts) keeps up to five recent runs, one linked world and one range. A quick estimate and a later linked result can coexist. Each result keeps the foreign inputs that went into it so that [the calculation for a month](explain.md#the-arithmetic-for-a-selected-month) can be replayed.
 
-**Why.** A drag sends a new curve about every frame. Running all of them would fall behind; dropping all but the last would show nothing until the mouse stops. One running and one waiting shows a result every 10 to 30 ms and always ends on the newest curve.
+**Why.** Dragging a curve can request a new run at every screen refresh. One running call and one waiting call let the visitor see results while dragging and finish with the newest curve.
+
+## A country with buyers abroad
+
+The [buyer calculation](../../src/engine/storyBuyers.ts) puts the same story in every country. When the request keeps foreign demand unchanged, the country runs on its own. Otherwise an exact matching world or saved story can supply the orders immediately. The first estimate can use a smaller set of trading partners. If those files are missing offline, the first estimate leaves foreign demand unchanged.
+
+A request for the full world waits for the linked countries. As the months arrive, the worker can return the early part of the run. [The test](../../src/engine/parts.test.ts) compares those months with the completed result. Cancelling an old request prevents it from replacing an edited story. An explanation uses the orders attached to its own result, even if a different story has since finished.
 
 ## What stays the same for a country
 

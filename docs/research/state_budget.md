@@ -4,9 +4,9 @@ Facts for the plan of the state's budget. Written on 30 December 2026. Script: `
 
 | Fact | For | Which rule reads it |
 | --- | --- | --- |
-| `income_tax_from`, `income_tax_rate` | 38 countries | What the state loses when pay falls: less than in proportion or more, by the step |
-| `worker_contribution_from`, `_rate` and `company_contribution_from`, `_rate` | 38 countries | What insurance loses, and what a job costs the company. Pay above a ceiling brings nothing |
-| `tax_average_pay` | those with an exchange rate | Turns the steps into dollars |
+| `income_tax_from`, `income_tax_rate` | 40 countries | What the state loses when pay falls: less than in proportion or more, by the step |
+| `worker_contribution_from`, `_rate` and `company_contribution_from`, `_rate` | 40 countries | What insurance loses, and what a job costs the company. Pay above a ceiling brings nothing |
+| `tax_average_pay` | 40 countries | Turns the steps into dollars |
 | `trend_growth_real`, `trend_growth_prices` | 190 countries each | How fast GDP grows under a debt when nothing happens |
 | `bond_extra_currency_union`, `bond_extra_foreign_money` (effects) | all | What lenders ask more for added debt, by the kind of money |
 
@@ -18,7 +18,9 @@ Three rates in the table had a slipped digit: Greece 90 for 9%, Portugal 0.244 f
 
 The table doesn't say whether a ceiling holds for a week, a month or a year. Only one of them gives back the published contributions, and we take that one.
 
-Nothing published tests pay below 67% of the average. There we draw one line from the amount that the law leaves free.
+The four OECD comparison points do not test pay below 67% of the average. There we draw one line from the amount that the law leaves free.
+
+[Two countries outside the OECD](tax_laws.md) bring the total to 40. Romania was checked against Eurostat at six levels of pay. South Africa uses a 2025 earnings estimate and the under-65 rebate, with a separate check against the annual tax tables. A country needs a full set of income tax and both payroll schedules. If any one is missing, the model uses effective rates and explains that choice.
 
 ## Trend growth
 
@@ -42,7 +44,7 @@ Script: `scripts/data/budget_rules.mjs`. The rule of the engine that reads them:
 - **Romania.** Steps by the level of debt: above 50% of GDP public pay is frozen, above 55% social assistance too, above 60% debt must be brought down. The law names no end and allows an exception in extraordinary times. The government wrote in 2026 that it is changing parts of it.
 - **Germany.** 0.35% of GDP for the federal state and the same for its regions together, without the business cycle. Defence above 1% of GDP doesn't count.
 - **India and Nigeria** allow a deficit of 3% of GDP, India plans more. **Kenya** limits debt to 55% in present value and is above it.
-- **Norway, the United Kingdom and the USA** have a rule without a number of this kind. Norway spends 3% of its fund a year over time, the United Kingdom must balance its current budget in the third year, the USA has a limit in dollars.
+- **Norway, the United Kingdom and the USA** have a rule without a number of this kind. Norway spends 3% of its fund a year over time, the United Kingdom must balance its current budget in the third year, the USA has a limit in dollars. [Public Law 119-21, section 72001](https://www.govinfo.gov/content/pkg/PLAW-119publ21/html/PLAW-119publ21.htm) increased that limit by $5 trillion in July 2025. The section gives the increase. A total ceiling also needs the amount in force before that increase.
 - **Two unions with a central bank of their own:** CEMAC in Central Africa (debt 70%, deficit 1.5%) and the Eastern Caribbean (debt 60% by 2035).
 
 59 more countries had a rule on the IMF's list of 2021, but we haven't read the numbers. The West African union signed a new pact in October 2026 whose text we couldn't find. A country missing from the list may still have a rule.

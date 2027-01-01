@@ -29,6 +29,20 @@ Nothing reads the clock or `Math.random`. A scenario with the same seed gives ex
 | Golden | Results of many countries, scenarios and answers, every number hashed as raw 64-bit floats, are the same to the last bit before and after a change that only moves code. Run by hand: `GOLDEN=save` on the commit before, `GOLDEN=check` on the commit after. |
 | Documentation | Every link in these pages reaches a file that still has the function it names. |
 
+## Repeating a check
+
+Run these from the root of a checkout with the dependencies installed. After an input changes, run `npm run data` before invoking Vitest or the example script directly. The generated inputs belong to that checkout.
+
+| Question | Command | What to look for |
+| --- | --- | --- |
+| Can a click reproduce this month? | `npx vitest run --project logic src/engine/proofs/recording.test.ts` | Actual operands, starting records, two versions of a story and a country in a world. Each click keeps its own month. |
+| Does incomplete tax data choose the right rule? | `npx vitest run --project logic src/engine/model/payTax.test.ts src/engine/proofs/missingFacts.test.ts` | Values around thresholds and consistent sources, limits and effects after removing a schedule. |
+| Do partial results reach the same final month? | `npx vitest run --project logic src/engine/parts.test.ts` | The first part of the world remains the same once the rest arrives. |
+| Can a visitor use the monthly figures? | `npm run e2e -- tests/e2e/firstLook.spec.ts tests/e2e/routes.spec.ts` | Playwright opens the built app. The Watch route covers each place in one of six groups per browser. The work-split layout uses injected example arrays while the corresponding engine options are off. |
+| Are the worked examples current? | `node scripts/docs/examples.mjs --check` | A stale example fails the check. Run the same command without `--check` to rewrite the marked blocks and review the surrounding claims. |
+
+For a historical comparison, `npm run bench` writes [the current results](../model/bench/latest.md) and appends to the history. `BENCH_DRAWS=1 npm run bench:score` also computes the [crisis ranges](../model/bench/crises.md). These are checks against observations. A large miss stays visible. Passing an accounting test does not imply a close historical fit.
+
 ## In the code
 
 - Chance: [`random`](../../src/engine/random.ts) and [`hash`](../../src/engine/random.ts).

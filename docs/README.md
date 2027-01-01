@@ -4,6 +4,12 @@ If AI Works is a teaching app. You draw how many jobs disappear in a country, or
 
 These pages explain how the simulation works: what each step does, the formula behind it, why we chose that formula, and what it leaves out. The aim is that each rule comes from economic theory or accounting and its size from the country's own facts, with studies and real crises only as tests ([why](decisions/theory-first.md)). Many of the strongest links aren't there yet, and [this page](model/effects-by-kind.md) says which. They don't list data. Where the numbers come from is in [research](research/).
 
+## Reading a result
+
+Start with the [ordinary run and optional rules](MODEL.md#which-rules-am-i-seeing). To check a figure, open its information button and [follow the month you selected](engine/explain.md). A [run with customers abroad](engine/run.md#a-country-with-buyers-abroad) can differ from one in which foreign orders stay the same.
+
+For the limits of an answer, compare the [checks on the inputs](research/second_checks.md), [results for seven crises](model/bench/crises.md) and [open questions](LATER.md). A calculation can add up even when the evidence for one of its assumptions is weak.
+
 ## Follow one job loss
 
 How a job loss becomes lower state income, step by step, with the page that explains each step.
@@ -11,12 +17,12 @@ How a job loss becomes lower state income, step by step, with the page that expl
 <!-- example:ghana -->
 Ghana, where 90% of work is informal. 10% of the jobs in shops, food and hotels end in 2027, spread over the year, 80% of output kept. After one year, from the engine:
 
-1. **Jobs end.** 372,913 jobs are drawn as lost, and companies cut 48,806 more because they sell less. [Losing and finding work](model/work.md#jobs-that-end)
-2. **Little to live on.** Nobody who loses a job has a right to unemployment benefits, and basic support replaces 7% of pay, too little to count as income. People without work and without benefits: 473,702 at the start, 786,447 now. [Benefits, support or nothing](model/work.md#benefits-support-or-nothing)
-3. **Informal work.** Many fall back on informal work, at lower pay: 35,817 people after a year. So unemployment rises only from 3.2% to 5.4%. [Leaving](model/work.md#leaving)
-4. **Pay falls.** All pay together changes by −$2,082 million a year: −$1,232 million because there are fewer jobs, −$910 million because pay is lower, in informal work and where people crowd in. [Pay](model/pay.md)
-5. **Spending falls.** Household spending changes by −$1,724 million a year. [Spending and the loop to jobs](model/spending.md)
-6. **The state collects less.** Its income changes by −$270 million a year: −$134 million in tax on pay, −$135 million in tax on spending and +$2 million in tax on profits, which rise when companies pay less. [The state](model/state.md#taxes)
+1. **Jobs end.** 372,913 jobs are drawn as lost, and companies cut 48,634 more because they sell less. [Losing and finding work](model/work.md#jobs-that-end)
+2. **Little to live on.** Nobody who loses a job has a right to unemployment benefits, and basic support replaces 7% of pay, too little to count as income. People without work and without benefits: 473,702 at the start, 786,318 now. [Benefits, support or nothing](model/work.md#benefits-support-or-nothing)
+3. **Informal work.** Many fall back on informal work, at lower pay: 35,805 people after a year. So unemployment rises only from 3.2% to 5.4%. [Leaving](model/work.md#leaving)
+4. **Pay falls.** All pay together changes by −$2,080 million a year: −$1,230 million because there are fewer jobs, −$909 million because pay is lower, in informal work and where people crowd in. [Pay](model/pay.md)
+5. **Spending falls.** Household spending changes by −$1,742 million a year. [Spending and the loop to jobs](model/spending.md)
+6. **The state collects less.** Its income changes by −$270 million a year: −$134 million in tax on pay, −$136 million in tax on spending and +$3 million in tax on profits, which rise when companies pay less. [The state](model/state.md#taxes)
 <!-- /example -->
 
 Each step happens every month, in the order on [The month](model/month.md), and each feeds the next month: less spending means fewer sales, which costs more jobs.
@@ -57,8 +63,8 @@ Each step happens every month, in the order on [The month](model/month.md), and 
 | Your question | Read |
 | --- | --- |
 | How does the app get a run, and why does it stay smooth? | [How a run is computed](engine/run.md) |
-| Where do the texts of the (i) come from? | [How the (i) gets its explanation](engine/explain.md) |
-| Why is a run always the same, and what do the tests prove? | [Determinism and tests](engine/tests.md) |
+| Where do the operands, records and causes for one month come from? | [How the (i) gets its explanation](engine/explain.md) |
+| How do I reproduce a result and check the worked examples? | [Determinism and tests](engine/tests.md) |
 | How do the curves I draw become job losses? | [From curves to monthly losses](app/curves.md) |
 | How many people is one figure, and when does it walk? | [People as figures](app/figures.md) |
 | How does a link carry a whole run, and does the app work offline? | [Links, offline use and the way back](app/links.md) |

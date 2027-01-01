@@ -46,6 +46,12 @@ Scripts: `scripts/data/economy*.mjs` (read the live sources, run in the order: `
 | House prices (episodes) | OECD national house price index | measured | USA, ESP, GRC |
 | Wealth, income sources and income tax by tenth | OECD wealth and distributional accounts, tenths by stated method | modelled, estimated | 27 / 17 / 16 |
 
+### Age and pensions in Taiwan
+
+The IMF population in this release is **23,400,220 in 2024**. That is exactly the [household register total for December 2024, points 2 and 10](https://www.ris.gov.tw/info-liferay/app/channel/newsDetail/25010858). The register counts 2,742,386 children under 15, 16,169,127 people aged 15–64 and 4,488,707 aged 65 or over. They sum to that total, giving 11.72%, 69.10% and 19.18%. [Taiwan's national report](https://ws.mofa.gov.tw/001/Upload/402/relfile/20/1217/88666274-860e-4eab-aa5f-8dc213cc8fc4.pdf#page=13) reproduces those counts. The two publications draw on the same register. [The Department of Household Registration](https://www.ris.gov.tw/app/portal/133) permits reuse with credit.
+
+The older share reached 20.06% in [December 2025](https://www.ris.gov.tw/info-liferay/app/channel/newsDetail/26007114) and 20.88% in [November 2026](https://www.ris.gov.tw/info-liferay/app/channel/newsDetail/26337285). Those shares use later populations. Keep the 2024 denominator for the present comparison. The register measures registration, which can differ from residence. The simulation still lacks the age breakdown. Where it counts everyone as living on earnings it shows that assumption. Pension coverage of 99.3% is a separate 2023 observation.
+
 ## Still to do
 Office vacancy and loans, crime costs for businesses, savings buffer and mortgage defaults. Household shares and input tables are measured for 22 European countries (Eurostat), 11 others (OECD supply-use: USA, GBR, CAN, AUS, CHL, KAZ and more) and 14 more from the World Input-Output Database, year 2014 (JPN, KOR, MEX, BRA, IND, CHN, CHE, RUS, IDN, TWN, NOR, BGR, ROU, IRL); the rest are medians (estimated). China's value added by kind of business also comes from that database. Tax and wealth by tenth, and income sources, are measured for 16 to 27 OECD countries and estimated for the rest (economy_band_fill.mjs). Pensions are inside benefits in the income sources, and income sources by labour group are not done.
 

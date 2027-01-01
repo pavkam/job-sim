@@ -12,6 +12,8 @@
 - **Most take in little.** The USA counts 32 million businesses without employees. The middle one takes in about $17,000 a year, before any cost, and many are a second job. In software, media and telecoms it is $14,600, in shops $11,600, in building $27,100, in property $47,100.
 - **Most start with little.** Of the US owners without employees who named an amount in 2012, 58% had begun with less than $5,000. With employees the middle one had about $22,000, but restaurants and hotels $82,000. **Software was cheap to start long before AI:** the middle one-person business in information had $3,800.
 
+- **Survival after a forced start.** [The US and German comparisons](need_lasts.md) distinguish why people started from the resources they have today. We reproduced the US count. Among people with low earnings, 21.4% of those with little else and 15.2% of others left self-employment by the following December. The comparison after allowing for earnings and other characteristics remains uncertain.
+
 ## What is known about AI and new businesses
 
 | Finding | Source | Weak |

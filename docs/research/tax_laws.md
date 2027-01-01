@@ -1,6 +1,6 @@
 # Income tax and contributions outside the OECD
 
-Script: `scripts/data/tax_laws.mjs`. State of 30 December 2026: Romania is done, six countries are begun and have no rows yet.
+Outside the 38 OECD countries we have schedules for Romania and South Africa. Checked on 1 January 2027. The [Romanian calculation](../../scripts/data/tax_laws.mjs) and the [South African calculation](../../scripts/data/tax_south_africa.mjs) both express each threshold as a multiple of local annual pay.
 
 ## Romania
 
@@ -10,17 +10,22 @@ Income tax, over average pay: nothing up to 0.125, then 6.5%, 10.55% from 0.406 
 
 **Left out:** the 300 lei free of tax at exactly the minimum wage, and higher contributions of companies for dangerous work.
 
-## Begun: what was read and what is missing
+## South Africa
 
-| | Read in the source | Not read yet |
+For a worker below 65, [Schedule I, p. 12](https://www.parliament.gov.za/storage/app/media/Acts/2026/Act_3_of_2026_Rates_and_Monetary_Amounts_and_Amendment_of_Revenue_Laws_Act.pdf) and the [May 2025 tax guide](https://www.treasury.gov.za/documents/National%20Budget/2025May/sars/Budget%202025%20Tax%20guide.pdf) give seven positive rates. The primary rebate of R17,235 cancels the 18% tax on the first R95,750. We leave out medical credits, retirement deductions and other income. The worker and employer each pay [1% for unemployment insurance](https://www.sars.gov.za/types-of-tax/unemployment-insurance-fund/) up to [R17,712 a month](https://archive.treasury.gov.za/comm_media/press/2021/Determination%20of%20limit%20on%20amount%20of%20remuneration%20for%20purposes%20of%20determination%20of%20contributions%20in%20terms%20of%20section%206%20of%20the%20Unemployment%20Insurance%20Contribution%20Act%2C%202002-Government%20Gazette%204461.pdf). Pay is spread evenly over the year. We assume the employer owes the extra [1% skills levy](https://www.sars.gov.za/types-of-tax/skills-development-levy/). Small payrolls up to R500,000 a year are exempt.
+
+[Stats SA, P0277, table 10.1](https://www.statssa.gov.za/publications/P0277/P0277September2026.pdf) reports average monthly earnings of R28,322, R29,402, R29,650 and R29,738 in February, May, August and November 2025. Three months at each rate give R351,336, or $19,640 at the [World Bank annual exchange rate](https://api.worldbank.org/v2/country/ZAF/indicator/PA.NUS.FCRF?format=json&date=2025). This is our **estimate** of full-time pay. The survey includes part-time jobs, bonuses and overtime in the formal sector outside agriculture.
+
+The [same tax rates](https://www.sars.gov.za/tax-rates/income-tax/rates-of-tax-for-individuals/) held throughout 2025. At the midpoint of one pay interval per positive band, the calculation is within one rand of the annual withholding tables for both [2025–26](https://www.sars.gov.za/wp-content/uploads/tables2025/PAYE-GEN-01-G01-A04-2026-Annual-Tax-Deduction-Tables-External-Annexure.pdf) and [2026–27](https://www.sars.gov.za/wp-content/uploads/Docs/PAYE/Tables/tables2026/PAYE-GEN-01-G01-A04-Annual-Tax-Deduction-Tables-2027-External-Annexure.pdf), using each year's own rules. The latter rebate is R17,820. That year still lacks a full year of earnings and exchange rates. The latest survey revised May 2026 to R30,614 and gave R30,858 for August. Run `node scripts/data/tax_south_africa.mjs --check` to check the published 2025 rows.
+
+## Countries still missing a complete schedule
+
+| Country | What the source settles | What still needs checking |
 | --- | --- | --- |
-| South Africa | Tax year March 2025 to February 2026 (tax office): 18% to 237,100 rand, 26% to 370,500, 31% to 512,800, 36% to 673,000, 39% to 857,900, 41% to 1,817,000, then 45%. Less 17,235 for everybody below 65. Unemployment insurance 1% each (treasury's tax guide) | The ceiling of that insurance in a tax source (17,712 a month stands in `benefit_laws.mjs`), the skills levy, a recent average pay: the newest at the ILO is of 2020 |
-| Indonesia | 5% up to 60 million rupiah, 15% on the next step, 35% above 5 billion, 54 million free for a single person. Worker 2% and 1% for old age, company 3.7% and 2%, plus 0.3% and 0.24 to 1.74%. The 1% and 2% count pay up to 10,547,000 a month | The limits of the 15, 25 and 30% steps, health insurance, whether the law lets a worker deduct anything for costs |
-| Brazil | Tax from May 2025, a month: free to 2,428.80 reais, 7.5% to 2,826.65, 15% to 3,751.05, 22.5% to 4,664.68, then 27.5%. A quarter of the free step may be deducted instead of contributions. Contributions of 2026: 7.5% to 1,621.00, 9% to 2,902.84, 12% to 4,354.27, 14% to 8,475.55 | Both for the same year: the tax table is of 2025, the contributions of 2026. The tax of 2026. What companies pay |
-| India | Default rates for income of 2025-26 (memorandum to the budget): free to 400,000 rupees, then 5, 10, 15, 20 and 25% for each further 400,000, 30% above 2,400,000 | The rebate for low incomes and the standard deduction, which decide at average pay. Provident fund: every official page refused or was gone |
-| Nigeria | From 2026 (an accounting firm on the act): free to 800,000 naira, 15% to 3 million, 18% to 12 million, 21% to 25 million, 23% to 50 million, then 25% | The act itself. Pension contributions and whether they lower the tax |
-| China | 60,000 yuan a year stay free, rates from 3 to 45% (law). Companies pay 16% for pensions (State Council 2019) | The steps between 3 and 45%, what the worker pays, floor and ceiling of the contributions |
+| Indonesia | The [tax office](https://www.pajak.go.id/en/press-releases/gaji-rp5-juta-kini-kena-pajak) gives a single person's allowance of 54 million rupiah. The five rates rise from 5% to 35% with breaks at 60, 250, 500 and 5,000 million of taxable income. | Employment expenses, health insurance and the year of each pension ceiling. |
+| Brazil | The [2026 tax table](https://www.gov.br/receitafederal/pt-br/assuntos/meu-imposto-de-renda/tabelas/2026) permits a simplified monthly deduction of R$607.20. Above R$5,000 and up to R$7,350 the reduction is R$978.62 less 0.133145 times monthly taxable receipts. [Employee contributions](https://www.gov.br/inss/pt-br/direitos-e-deveres/inscricao-e-contribuicao/tabela-de-contribuicao-mensal) rise from 7.5% to 14% up to R$8,475.55. [Article 22](https://www.planalto.gov.br/ccivil_03/leis/l8212cons.htm) gives the employer's ordinary 20% and a risk charge. | Annual reconciliation, smaller levies and alternative employer regimes. |
+| India | Under the [default regime for 2025–26](https://www.incometax.gov.in/iec/foportal/help/individual/return-applicable-1), a resident with ordinary income can claim a rebate up to ₹60,000 at taxable income up to ₹1,200,000. For salary alone, the [₹75,000 deduction](https://www.pib.gov.in/Pressreleaseshare.aspx?PRID=2098406&lang=2&reg=3) takes the limit to ₹1,275,000. | Marginal relief, surcharge, the 4% cess and which parts of pay count towards the provident fund. The [labour survey](https://www.mospi.gov.in/uploads/latestReleases/latest_release_1774607827733_3e8964a9-268b-4cc9-ad65-cfc8a9e32f08_Press_note_AR_PLFS_2025_23032025_V2.1_26032026_final.pdf) covers a different population. |
+| Nigeria | A secondary account reports a first tax-free band of ₦800,000 from 2026. | Verify the Act, covered workers and pension deductions. |
+| China | [Shanghai's 2023 summary](https://english.shanghai.gov.cn/en-PersonalIncomeTaxPolicies/20231215/a47eca3fa1384bffb8c991809d2a4c4e.html) shows the progressive schedule from 3% to 45% after deductions. The annual basic deduction is 60,000 yuan. | Check the law for the chosen year and each locality's payroll rates, floors and ceilings. |
 
-**Average pay.** Only Eurostat's countries have the OECD's average worker. For the others there is the ILO's pay of all employees, a lower figure. A row with it must say so.
-
-**An easy next step.** Eurostat's table `earn_nt_net` may also have Bulgaria, Croatia, Cyprus and Malta, which the OECD's rows lack. Not looked at yet.
+[Eurostat's net earnings table](https://ec.europa.eu/eurostat/databrowser/view/earn_nt_net/default/table) also offers pay points for Bulgaria, Croatia, Cyprus and Malta. Use the same employee type and check the series break before comparing years. A single observed tax bill cannot tell us the marginal rate either side of it.

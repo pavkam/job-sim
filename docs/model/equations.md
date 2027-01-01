@@ -92,17 +92,17 @@ The state's own purchases stay as at the start, so $G$ adds nothing.
 
 **C9. Causes add up.** Every series $Z$ is its start plus the parts that pushed it: $Z_m - Z^0 = \sum_c \Delta Z_{c,m}$.
 
-**C10. Taxes move with their kinds**: $T_m - T^0 = \sum_k (T^k_m - T^{k,0})$ + the change of other income, but for what the central bank hands to the state, which is no tax.
+**C10. Taxes move with their kinds.** $T_m - T^0 = \sum_k (T^k_m - T^{k,0})$. The budget also receives the state's share of mining income, property income, the central bank's net payment and any net transfer from the fund. Keep those flows separate from taxes on work, purchases and profits.
 
-**C11. The balance is income less spending**: $B_m = R_m - X_m$, with $R$ the taxes and what the central bank hands over, and $X$ the sum of welfare, health, police and prisons, interest, the rest and the cost of a policy.
+**C11. The balance is income less spending.** $B_m = R_m - X_m$. $R$ includes taxes and the other receipts in C10. $X$ includes welfare, health, police and prisons, interest, policy costs and the remaining purchases. Count only purchases that arrive, once. A bank rescue is a financial transaction, separate from this yearly balance.
 
-**C12. The deficit is the change in debt.** The balance is a yearly rate, so a month adds a twelfth of its change:
+**C12. The deficit adds to debt.** This equation isolates the budget effect on debt in units of starting GDP. A month adds one twelfth of the change in the yearly deficit.
 
 $$
 D_m - D_{m-1} = -\frac{B_m - B^0}{12\,Y^0}, \qquad D_0 = D^0.
 $$
 
-Only the change in the balance moves the debt: the baseline is held still, so a deficit at the start is part of the start. What prices take from it is apart: those that move by the shock (D2p), and those that rise as people expect, which take $\frac{\pi^e}{1 + \pi^e}\,(D_{m-1} - D^0)$ a year from what was borrowed since the start. So is what the worth of moneys does to the debt in foreign money, $F_m = \sum_c D^0_c\,(w^c_m - w_m)$, $D^0_c$ the debt of the start in money $c$, $w^c_m$ and $w_m$ what one unit of $c$ and of its own money buys here against the start.
+The baseline holds the original deficit still. The [full change in debt](state.md#balance-and-debt) also includes rescues (R3), revaluation of foreign debt and changes in domestic prices (D2p). The optional budget rule also allows for trend growth. In an ordinary run expected price increases take $\frac{\pi^e}{1 + \pi^e}\,(D_{m-1} - D^0)$ a year from what was borrowed since the start. The extra value of the original foreign debt is $F_m = \sum_c D^0_c\,(w^c_m - w_m)$, $D^0_c$ the debt of the start in money $c$, $w^c_m$ and $w_m$ what one unit of $c$ and of its own money buys here against the start.
 
 **C12b. Shown is the debt against the GDP of the same month**, as statistics do: $d_m = D_m\,Y^0 / Y_m$. Its causes are those of $D_m$, and what GDP does by itself, $D_m\,(Y^0/Y_m - 1)$. Both are in prices of the start, so prices are in it only once, through what is owed (D2p). The world's is what all states owe over the GDP of all. Identity.
 
@@ -112,7 +112,7 @@ $$
 X^{\text{interest}}_m - X^{\text{interest},0} = r\,(D_{m-1} - D^0)\,Y^0 + \sum_{\text{loans}} L\,\Delta r_L.
 $$
 
-$r$ is the rate in money, and inflation takes its part from the debt (C12), not from the interest. Each loan keeps the rate of its day until it falls due ([The state](state.md#what-the-debt-costs-and-who-gets-it)). In a run the sum is 0 for now, because the rule for what lenders expect of the bank isn't there yet. The loans are proved to carry it: a cut reaches two thirds of the debt once the loans have run their mean time, and no new loan costs less than nothing ([stateDebt.test.ts](../../src/engine/model/stateDebt.test.ts)). Identity; that lenders don't ask for more when the debt grows is a gap until states save.
+$r$ is the starting nominal rate. Inflation changes the real value of debt (C12). A loan keeps its original rate until it falls due. In an ordinary run the sum is zero. With the optional rate path, lenders use the expected central bank rate over each new loan's life, with a floor of zero on the loan rate. [The state](state.md#what-the-debt-costs-and-who-gets-it) gives the calculation and [the refinancing tests](../../src/engine/model/stateDebt.test.ts) check how fast the stock reprices. There is no separate premium for a rise in debt.
 
 **C14. Fifths share all income**: $f_{q,m} \ge 0$ and $\sum_q f_{q,m} = 1$.
 
@@ -222,7 +222,7 @@ Direction and bounds of jobs, pay and benefits ([Losing and finding work](work.m
 
 **W7. Where crowding cuts informal pay more, fewer fall back on it**: for $\kappa_1 < \kappa_2 \le 0$, $I_m(\kappa_1) \le I_m(\kappa_2)$. The fall of pay is evidence (Dix-Carneiro and Kovak 2019); that it slows entry follows from C20.
 
-**W8. Everyone at work pays tax on their pay by the steps of the law.** Each step takes its rate of what somebody earns above it ([The state](state.md#taxes)):
+**W8. Where the full schedule is available, a worker pays tax in steps.** The [tax calculation](state.md#taxes) requires reference earnings and complete steps for income tax and for both worker and employer contributions. Each rate applies within its band.
 
 $$
 T^{\text{pay}}_m = \sum_g n_{g,m}\, \tau_g(y_{g,m}), \qquad \tau_g(y_g) = c_T\, F_T \sum_k (q_k - q_{k-1}) \max\Big(0,\ \frac{\lambda_T\, y_g}{F_T} - f_k\Big)
@@ -230,7 +230,7 @@ $$
 
 The same for income tax and for contributions, each with its own steps and its own $c_T \le 1$. Inside a group the maximum is taken on average over its occupations and the spread of pay in them. $\tau_g$ never falls with pay and takes at most the highest rate $\bar q$ of one more dollar, so of a group whose people and pay are both at or below the start the state loses between nothing and $\bar q$ times the pay that the group loses. Identity, proved for every country and group. For a country as a whole it doesn't follow: people can move to better paid groups, and more tax could be paid while fewer have work. There it is checked on drawn cases, with $\bar q = 1$. Informal pay is taxed by nobody and left out.
 
-**W8b. Where nobody has read the law, income tax follows pay with an elasticity**, and contributions follow pay one for one:
+**W8b. If reference pay or any schedule is missing or invalid, use effective rates throughout.** Income tax follows pay with an elasticity. Contributions follow pay one for one.
 
 $$
 T^{\text{pay}}_m = \sum_g n_{g,m}\, y^0_g \big(s_I\, w_{g,m}^{\,\eta_T} + s_S\, w_{g,m}\big)

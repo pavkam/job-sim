@@ -44,7 +44,7 @@ The United States, 10% of office jobs drawn as lost in 2027, spread evenly over 
 | | Main run | Band |
 | --- | --- | --- |
 | GDP, change | −0.17% | −0.21% to −0.15% |
-| Household spending, change | −0.10% | −0.15% to −0.05% |
+| Household spending, change | −0.11% | −0.16% to −0.06% |
 | Unemployment rate | 4.70% | 4.58% to 4.81% |
 | Chance of unrest within a year | 2.1% | 0.5% to 5.4%, its three rules at their ends |
 

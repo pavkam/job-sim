@@ -35,6 +35,8 @@ that saves money cuts the pay of teachers itself, but reaches most carers only t
 - For the other countries there is no second source. In the five that we could hold against the accounts of the EU (France, Poland, Slovakia,
   Switzerland, Greece), the state's part of the pay in education is 3 to 16 points above its part of the people. In health the two are up to 30 points apart.
 
+- **Public administration.** In [Eurostat's 2024 national accounts](https://ec.europa.eu/eurostat/databrowser/view/nama_10_a64_e/default/table), section O, domestic employment in persons (`EMP_DC`) equals employees (`SAL_DC`) in Austria, Italy and Portugal. The self-employed series explicitly reports zero for all three. Section O classifies the activity, whereas public ownership classifies the employer. A blank cell in either source would leave the question open.
+
 ## What the numbers can't say
 
 - **Djibouti is open.** Only 33% of those in public administration work for the state there, and we did not find out how its survey asks.

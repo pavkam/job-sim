@@ -23,6 +23,19 @@ Where there is no survey we take the middle one of at least five places of the s
 
 Places where more than half of the workers come from abroad, such as Qatar, Kuwait and the Emirates, stay empty where they have no survey: most of these workers live without their family, and no other country tells about them.
 
+### A check on four countries
+
+In [Eurostat's household labour table](https://ec.europa.eu/eurostat/databrowser/view/lfst_hhindws/default/table), take people aged 25–54 in a couple with resident children (`A_CPL_CH`). Divide employment by population within the same sex and household type. Our estimates from the published thousands for 2025 are below.
+
+| Country | Women employed | Men employed |
+| --- | ---: | ---: |
+| Denmark | 87.0% | 95.2% |
+| Finland | 80.9% | 90.3% |
+| Norway | 87.5% | 93.8% |
+| Sweden | 85.2% | 94.0% |
+
+These are shares of adults. They cannot tell us how often both adults in the same home work. Check lone parents and the shares in each household type separately before replacing any estimate.
+
 ## What the numbers can't say
 - They count people aged 25 to 54, not the young and the old.
 - Wider households can have three or four who earn. We count two.

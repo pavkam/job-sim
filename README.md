@@ -11,20 +11,20 @@
 
 It is made for teaching: someone who never studied economics should understand it within a minute.
 
-> **A simulation, not a forecast.** It shows how things hang together, not what will happen. Compared with seven real crises, <!-- n:crises-fit -->6 of 46 numbers fit, and 2 of those were used to set the model<!-- /n -->. A number fits when the real one lies between two runs of the model, one in which a lost job takes its output with it and one in which it doesn't. *How it works* in the app says what fits, what doesn't and what is our own judgement.
+> **How to read a run.** Each result depends on the assumptions you choose. Historical comparisons show how far the simulation can miss. Compared with seven real crises, <!-- n:crises-fit -->7 of 46 numbers fit, and 2 of those were used to set the model<!-- /n -->. A number fits when the real one lies between two runs of the model, one in which a lost job takes its output with it and one in which it doesn't. *How it works* in the app says what fits, what doesn't and what is our own judgement.
 
 ## What you can do
 
 - **Look at a country as 100 people:** what they do, what they earn, who pays the tax and who owns the wealth.
 - **Draw the shock** for eight kinds of work, by pulling curves with the mouse. Ready-made stories are there to start from.
 - **Watch it move.** Each small figure stands for thousands of people and walks from work to unemployment, to other work, or out.
-- **Ask why.** Every number has a small (i) with the records, the steps and the studies behind it. Estimates are marked with ≈.
+- **Ask why.** Open (i) for the sources and what changed. For supported figures, follow [the calculation for that month](docs/engine/explain.md). An ≈ marks an estimate.
 - **Compare** two futures, two countries, or answers such as longer benefits, training and shorter hours.
 - **See it spread** from one country to the others through trade.
 - **Guess first:** six questions in which you draw your guess before the model shows its own.
 - **Share a run** with a link that holds the curves, the settings and the month. Works offline after the first visit.
 
-181 places can be simulated. 59 more only show what is known about them.
+You can run a simulation for 180 countries and for the world. The data also cover 56 places with too little evidence for a simulation.
 
 ## Start
 
@@ -85,13 +85,13 @@ The engine is plain TypeScript, runs in a Web Worker and gives the same result e
 | Where the data comes from and what it can't say | [docs/research/](docs/research) |
 | How it should look and speak | [DESIGN.md](DESIGN.md) |
 
-**What comes next:** each country, industry and kind of worker defined as code, because Singapore and Ghana don't differ only in numbers. After that tourism, wealth and money that moves between countries. Prices, interest rates and central banks are built, except for exchange rates and what home loans cost.
+**Which rules run?** The app uses a common set of rules with [country-specific inputs](docs/engine/countries.md). Some alternatives can be run in controlled comparisons, including how businesses close, how banks rebuild capital and how a state adjusts spending. [The model overview](docs/MODEL.md) separates these from the rules visitors see. See [the latest results](docs/model/bench/latest.md) and [the open questions](docs/LATER.md).
 
 ## The data
 
 About 341,000 numbers from the ILO, World Bank, OECD, IMF, Eurostat, the UN and others, as code in `model/`: one file for each country, and beside them the sources, the methods (how estimates were made), the checks (the second look at each number) and the effects (how strongly one thing pulls on another, with the studies). A number without a source doesn't compile. [How it is laid out](docs/engine/countries.md#countries-as-code).
 
-**The data was collected and checked by AI agents, not by economists.** Of about 341,000 numbers, about 287,000 were checked by an agent that hadn't entered them, some of them only by total or range. Where we don't know who entered a number, or it was changed after the check, it counts as not checked. For an estimate of ours the check says that it follows its own rule, not that the guess is right. The other 54,000, most of them estimates, still wait for that check, and the app says so at each one. For about 2,000 published numbers another source differs and we found no reason. The app shows both. If you find a mistake, please [tell us](https://github.com/pavkam/job-sim/issues/new/choose).
+**AI agents collected and checked the data.** Of about 341,000 numbers, about 287,000 were checked by an agent that hadn't entered them. Some checks cover only a range or total. The other 54,000, most of them estimates, still need a current check from a different agent. They include 21,900 estimates of ours and 7,762 from publishers' models. A second calculation can confirm the arithmetic even when the underlying assumption is weak. For about 2,000 published numbers another source differs for reasons we have yet to explain. The app shows both. See the [exact counts and methods](docs/research/second_checks.md) for 1 January 2027. If you find a mistake, please [tell us](https://github.com/pavkam/job-sim/issues/new/choose).
 
 **Refresh it**
 

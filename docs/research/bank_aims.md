@@ -23,6 +23,15 @@ what a bank says about itself. We read that in the laws and on the banks' own pa
   government by about 2%. What people expect is a third thing. None of these stands in `inflation_target`, which a run reads as what people expect.
 - **Morocco holds its money to 60% euro and 40% dollar**, Botswana to half rand and half the drawing rights of the IMF, which are a basket themselves.
 
+- [Iceland's central bank](https://cb.is/monetary-policy/inflation-target/) aims for a 2.5% annual rise in consumer prices on average. [Kazakhstan's](https://nationalbank.kz/en/page/policy_framework) has aimed for inflation close to 5% over the medium term since 2023.
+- [Banco de México's report for January–March 2026](https://www.banxico.org.mx/TablasWeb/informes-trimestrales/enero-marzo-2026/CF98BFC7-DA76-4F79-B57F-D306709E18E7.html) includes informal employment. The seasonally adjusted three-month average for March was 54.96%, with a trend value of 54.95%. This shows the bank can see the aggregate. It does not identify which informal workers lost a formal job.
+
+## When a bank acts and when borrowers feel it
+
+Take the [WHO declaration of 30 January 2020](https://www.who.int/Europe/emergencies/situations/covid-19) as a common starting date. The [UK](https://www.bankofengland.co.uk/news/2020/march/boe-measures-to-respond-to-the-economic-shock-from-covid-19) cut its rate by 0.50 percentage points at a meeting ending 10 March, [Kenya](https://www.centralbank.go.ke/uploads/weekly_bulletin/1937066587_Weekly%20Report%20March%2027%2C%202020.pdf#page=1) by one point on 23 March and [India](https://rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=49581) by 0.75 points on 27 March. These decisions came 40, 53 and 57 days after that date. Local conditions differed, and the health emergency was an unusual shock. These intervals cannot establish a typical response time.
+
+The [Bank of England](https://www.bankofengland.co.uk/monetary-policy) puts the full effect of a decision at around 18 to 24 months. That describes how policy reaches the economy. The [model's 18 months](../model/bench/new-rules.md) describe the period over which the bank tries to close a gap. A bank may decide today even if it expects prices to take two years to respond.
+
 ## What the facts can't say
 
 - A law says what a bank is told, not what it does. For that we have `currency_arrangement` and `policy_steers`, see

@@ -19,6 +19,21 @@ The chain is found like this: start with the series asked for; for each cause at
 
 **Why.** Three lists are kept by hand: which causes a series has (with their words and effects), which facts each series starts from, and which effects decide each place. Tests fail when a run reads a fact that no list names, or when an effect that moves a run is named by no cause and in no page of the model. So adding a mechanism means adding it to these lists, and the (i) can't silently miss it. [ARCHITECTURE.md](../ARCHITECTURE.md) plans to let each block declare its own.
 
+## The arithmetic for a selected month
+
+The reasons a figure changed and the arithmetic that produced it answer different questions. For example, a decline in payroll tax may follow a fall in earnings. To reproduce the amount we also need the earnings distribution and the applicable bands.
+
+1. [The host](../../src/engine/host.ts) gets the original result, causes, records and limits. It uses an existing calculation when a figure already has one. Otherwise, when asked for arithmetic, it loads [the replay](../../src/engine/trace/replay.ts) on demand.
+2. The worker starts from the same country, scenario and effects. In a linked world it reuses the orders, prices and rates received by this particular result. A newer run cannot change the inputs of a number already on screen. The world total uses the combined accounts.
+3. For a country it runs up to the selected month, then records that month. For month zero it prepares a separate starting state so that cached numbers from another click cannot replace the calculation. Earnings are worked out when the question needs them.
+4. [The description](../../src/engine/trace/describe.ts) names the operands and units. A short formula must end at the value shown, to within rounding. For a metric the starting amount and booked changes can also explain the total. If neither agrees, no calculation is attached. If an offline browser lacks the recording module, the original number and its sources remain available.
+
+For tax on pay, a complete income tax schedule and both contribution schedules give [W8](../model/state.md#taxes). Without them the explanation gives W8b, omits unused bands and shows the elasticity when it contributes to the change. A missing age breakdown in the poverty calculation is identified as an assumption.
+
+### How recording stays separate
+
+The import `./model/run?noted` selects [a Vite transform](../../scripts/build-data/noted.ts). Only the model modules reached through that import keep [arithmetic and operands](../../src/engine/trace/runtime.ts). In the ordinary model the helpers in [named.ts](../../src/engine/model/named.ts) return the number unchanged. In a replay they attach a rule, source record or allocation to it. One synchronous recording owns the notes for that month. The [dialog](../../src/provenance/Origin.tsx) shows the calculation separately from the account of changes.
+
 ## In the code
 
 - Facts: [`explainFacts`](../../src/engine/explain.ts). Simulated numbers: [`explainRun`](../../src/engine/explain.ts), with the chain of effects in [`effectsBehind`](../../src/engine/explain.ts).

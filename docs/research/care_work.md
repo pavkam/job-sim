@@ -29,6 +29,8 @@ Source: [O*NET 31.1](https://www.onetcenter.org/database.html), job zones, by th
 - **Moving costs more than learning.** Between most pairs of occupations in the USA, different tasks explain at most 15% of what holds people back. The rest is the hurdle of the new occupation itself ([Cortes and Gallipoli](https://econpapers.repec.org/RePEc:oup:jeurec:v:16:y:2018:i:2:p:275-315.), abstract).
 - **Few leave care for other work:** of US carers, 7 of 100 a year, 3 lose work and 8 stop looking ([PHI](https://phinational.org/wp-content/uploads/2025/02/PHI-DCW-Mobility-Brief-2.26.25.pdf), PDF p. 4).
 
+The US [federal minimum for a state-approved nurse aide course](https://www.law.cornell.edu/cfr/text/42/483.152) is 75 hours including at least 16 hours of supervised practical training. States can require more. The rule applies to that programme. It gives no general entry time for someone caring for children or helping in a private home.
+
 ## What happened when more hands came
 
 | Case | Pay | Source |
@@ -58,6 +60,8 @@ The US Census Bureau counts from the records of employers who works where and wh
 - **Where more other jobs were lost, pay of the newly hired rose less, but not only in care.** For each 1% of other jobs lost it is 1.0% in care at home (0.1 to 2.0), 0.5% in child care (0.1 to 0.8), 0.5% in shops (0.1 to 0.9) and 0.5% in restaurants (0.1 to 0.8). In homes for the old and in hospitals nothing can be seen (0.1, from −0.3 to 0.6). So it looks like the work that one can start soon, not like care as such.
 - **Child care lost jobs with the rest:** 1.4% for each 1% of other jobs lost (0.5 to 2.3). In care at home nothing of the kind is seen.
 - **Don't build on these slopes.** The ranges hold 95 of 100 cases, and 24 states are few. From 2009 to 2013 only restaurants still show it. The legal minimum pay rose in those years too, which we haven't taken out, and with so many comparisons one or two come out by chance.
+
+The 2007 and 2011 levels show which services added jobs. Even an industry that added jobs could have grown more slowly than before the slump. That question needs the same states, industries and employer coverage over the preceding four years.
 
 ## What the state does to it
 

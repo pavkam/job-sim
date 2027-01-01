@@ -48,6 +48,8 @@ Counted by what it buys, a worker in Qatar would have about a third of the avera
 
 Bijwaard, Schluter and Wahba (IZA DP 5722) follow everybody who came to the Netherlands to work between 1999 and 2007. Being out of work raises the chance of leaving in a month by exp(0.64) = 1.9 times for people from the old EU, and 1.6 to 2.0 times for the others. Of those who left, 41 to 54% had no job at that time. The engine is not built from these numbers. It should come near them.
 
+[Statistics Netherlands, tables 3.3.1–3.3.4](https://www.cbs.nl/nl-nl/longread/statistische-trends/2025/komen-en-gaan-van-arbeidsmigranten-in-de-periode-2005-2021?onepage=true) counts departures whatever the reason. Of workers who arrived in 2013–16, 66.6% from the EU or EFTA and 62.0% of skilled migrants from elsewhere left within five years. Across arrivals in 2005–16, 80.5% of the lowest-paid fifth from the EU or EFTA left within five years. Those cohorts include workers who kept a job. Leaving the Netherlands may also mean moving to a third country.
+
 ## What the numbers can't say
 
 - In nine EU countries there are more permits than the survey finds workers. There the share is set to 1, which is a little too high: some workers are from the EU.

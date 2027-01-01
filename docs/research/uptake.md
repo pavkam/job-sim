@@ -1,7 +1,7 @@
 # Uptake: how fast new technology spreads
 
 **What this is.** For the scenario builder: how many years a technology needs to spread, and where AI stands today.
-- **Effects:** `use_half_years`, `robots_half_years`, `ai_use_firms_start` and `use_lag_years_*` in `data/effects/labour_uptake.csv`.
+- **Effects:** `use_half_years`, `robots_half_years`, `ai_use_firms_start` and `use_lag_years_*` in [`model/effects/labourUptake.ts`](../../model/effects/labourUptake.ts).
 - **Script:** `scripts/data/labour_uptake.mjs`.
 
 ## Method
@@ -22,6 +22,10 @@
   - **Lags by income level today:** rich 4.0, upper-middle 11.0, lower-middle 16.5, low 21.4 years.
   - **Low end:** mobile phones, which spread faster: 2.7, 7.3, 11.0, 12.4.
   - **Bias:** countries not yet at 10% are left out, so the lag of poor countries is if anything longer.
+
+## A break in the US survey
+
+Until 16 November 2025 the Census Bureau asked about AI used to produce goods or services. On 17 November it widened the question to any business function. [Census started a new series](https://www.census.gov/hfp/btos/downloads/AI%20Question%20Wording%20Updates.pdf) with the 4 December release. A firm using AI only for administration could change its answer without changing its work. Keep growth comparisons within one wording, with the same weights. The share of firms and the share of workers in those firms answer different questions.
 
 ## What it shows
 

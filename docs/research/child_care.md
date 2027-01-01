@@ -20,6 +20,8 @@ Made by `scripts/data/child_care.mjs`.
 - **Who pays is the weaker figure.** The OECD says that it may miss what single states and towns spend. Lower taxes for parents aren't in it. And 2021 was a year of the pandemic, with extra money for child care.
 - **Head Start** had a budget of 10.6 billion dollars in 2022 ([Administration for Children and Families](https://acf.gov/sites/default/files/documents/olab/fy-2024-congressional-justification.pdf), PDF p. 148). The OECD counts it as preschool. Many of its centres are child care in the list of industries. So 23% is the low end and 41% the high one.
 
+- **Which workers are counted.** [Eurostat's business survey](https://ec.europa.eu/eurostat/databrowser/view/sbs_ovw_act/default/table) reports people employed in residential care (Q87), non-residential assistance for older and disabled people (Q881) and child day care (Q8891). For Germany in 2023 it found 1,026,976, 595,737 and 46,418 respectively. The corresponding child day-care counts for Spain, France and Sweden were 8,132, 80,418 and 2,505. The [coverage](https://ec.europa.eu/eurostat/cache/metadata/en/sbs_esms.htm) is market activity. Public non-market providers, care classified as education and unpaid care at home fall outside those three rows. The split among these businesses cannot stand for the split of all care, its cost or who pays.
+
 ## Europe: who pays
 Made by `scripts/data/child_care_europe.mjs`. The state’s part is what it pays, over what it and the parents pay. The OECD has the state’s spending on child care, apart from preschool. What parents pay follows from the weight of child care in Eurostat’s price index, times all that households spend. All for 2021.
 

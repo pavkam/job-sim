@@ -151,7 +151,7 @@ To all who come a month without the business is then worth $x_s + \ell w_s$. As 
 
 **Who has no money for a start stays out** for good, and not for a month. That is an assumption: what is short this month mostly still is next month, but nobody has followed the same people. Who has no choice is let in all the same, though most of them have no money either ([no choice](../research/no_choice.md)). So their number is an upper end.
 
-**Who has no choice gives up as soon as others.** The first idea was that they go on for whatever it brings, since any earnings beat none. A count in the American survey says no: of those whose business brings less than the poverty line 21 of 100 with nothing else to live on stop within a year, and 15 of 100 others, also without a job to go to. So what a month without the business is worth to them is a number of its own, `inNeed`, as a part of what it is worth to somebody who can choose. It is 1, from 0.23 to 1, counted in normal times and by nobody a second time. They begin as long as a try is worth its cost to them, before anybody who has a choice.
+**How long people with little else stay.** The experiment uses `inNeed` for the value of a month outside the business, relative to someone who can choose. The default of 1 gives both the same threshold for leaving. Zero would mean staying for any return. In the [US survey comparison](../research/need_lasts.md) some people stopped even when they had little else. The survey does not measure their reason for starting or the value of time outside the business. The tables use 0.23 as an alternative assumption. Those who need to start still get the first chance when a try is worth its cost.
 
 **Everybody out of work is counted once**: on benefits, on support, on neither but able to wait, on neither and not, or begun. Three times this count was wrong before it had proofs of its own.
 
@@ -205,7 +205,7 @@ Proofs: **TN8. The more people differ, the longer those from before put up with 
 | by taste | 0.0 / 0.0 / 0.0 / 0.0 | −0.1 / −1.1 / −1.2 / −1.0 | 22.8 / 20.4 / 19.2 | −9.0 / −2.6 / −1.7 |
 | by taste, with people three times as alike | 0.1 / 0.1 / 0.1 / 0.0 | −0.2 / −1.7 / −1.9 / −1.6 | 23.2 / 20.6 / 19.4 | −9.1 / −2.7 / −1.7 |
 | **by taste, and who has no choice** | 0.9 / 1.7 / 2.0 / 1.5 | −0.1 / −1.1 / −1.2 / −1.0 | 22.0 / 19.4 / 18.4 | −8.9 / −2.3 / −1.5 |
-| the same, if they hold on longest by what was measured (0.23) | 1.2 / 4.8 / 4.7 / 4.3 | −0.2 / −1.2 / −1.4 / −1.2 | 20.5 / 18.0 / 17.1 | −8.6 / −1.9 / −1.1 |
+| the same, with the lower value of time outside the business (0.23) | 1.2 / 4.8 / 4.7 / 4.3 | −0.2 / −1.2 / −1.4 / −1.2 | 20.5 / 18.0 / 17.1 | −8.6 / −1.9 / −1.1 |
 | with no choice, and people three times as alike | 0.9 / 1.7 / 2.1 / 1.6 | −0.2 / −1.7 / −1.9 / −1.6 | 22.4 / 19.6 / 18.7 | −9.0 / −2.4 / −1.5 |
 | with no choice, but only customers of others who work alone | 0.5 / 0.4 / 0.7 / 0.4 | −0.1 / −0.6 / −0.6 / −0.4 | 22.4 / 19.7 / 18.8 | −8.8 / −2.4 / −1.6 |
 | no choice for all in whose home nobody else earns | 1.6 / 2.6 / 2.7 / 2.2 | −0.1 / −1.1 / −1.3 / −1.0 | 21.6 / 19.0 / 18.1 | −8.9 / −2.2 / −1.4 |
@@ -214,7 +214,7 @@ Proofs: **TN8. The more people differ, the longer those from before put up with 
 | by taste | 0.0 / 0.2 / 0.2 / 0.2 | +0.1 / 0.0 / +0.5 / +1.6 | 20.5 / 18.2 / 17.2 | −8.9 / −3.4 / −1.8 |
 | by taste, with people three times as alike | 0.2 / 0.8 / 0.7 / 0.7 | +0.1 / 0.0 / +0.9 / +2.7 | 20.2 / 17.8 / 16.4 | −8.9 / −3.3 / −1.6 |
 | **by taste, and who has no choice** | 0.9 / 2.8 / 2.0 / 2.2 | +0.1 / 0.0 / +0.5 / +1.6 | 19.1 / 17.3 / 16.2 | −8.7 / −3.1 / −1.4 |
-| the same, if they hold on longest by what was measured (0.23) | 1.1 / 4.3 / 4.3 / 3.8 | +0.1 / −0.1 / +0.4 / +1.5 | 18.4 / 16.1 / 15.3 | −8.6 / −2.8 / −1.3 |
+| the same, with the lower value of time outside the business (0.23) | 1.1 / 4.3 / 4.3 / 3.8 | +0.1 / −0.1 / +0.4 / +1.5 | 18.4 / 16.1 / 15.3 | −8.6 / −2.8 / −1.3 |
 | with no choice, and people three times as alike | 1.0 / 3.4 / 2.6 / 2.6 | +0.1 / 0.0 / +0.9 / +2.7 | 18.8 / 16.8 / 15.5 | −8.7 / −2.9 / −1.2 |
 | with no choice, but only customers of others who work alone | 0.8 / 2.5 / 2.0 / 2.1 | 0.0 / 0.0 / +0.3 / +0.9 | 19.2 / 17.3 / 16.4 | −8.7 / −3.3 / −1.9 |
 | no choice for all in whose home nobody else earns | 1.6 / 4.3 / 2.9 / 3.1 | +0.1 / 0.0 / +0.5 / +1.6 | 18.4 / 16.9 / 15.7 | −8.7 / −3.0 / −1.3 |
@@ -238,7 +238,7 @@ The same, but places close as a whole and companies hire where customers wait. T
 | by taste | 0.0 / 0.0 / 0.0 / 0.0 | 0.0 / −0.8 / −1.0 / −1.2 | 23.2 / 17.5 / 11.8 | −6.9 / +2.0 / +7.9 | 0.97 / 1.02 / 1.14 |
 | by taste, with people three times as alike | 0.1 / 0.1 / 0.1 / 0.0 | −0.1 / −1.2 / −1.5 / −1.9 | 23.4 / 17.7 / 11.9 | −7.0 / +1.9 / +8.0 | 0.97 / 1.02 / 1.14 |
 | **by taste, and who has no choice** | 0.9 / 2.3 / 1.0 / 0.3 | 0.0 / −0.7 / −1.0 / −1.2 | 22.1 / 17.1 / 11.7 | −6.7 / +2.0 / +7.9 | 0.97 / 1.02 / 1.14 |
-| the same, if they hold on longest by what was measured (0.23) | 1.2 / 5.0 / 3.9 / 2.0 | −0.1 / −0.8 / −1.1 / −1.3 | 20.8 / 15.9 / 11.1 | −6.5 / +2.3 / +7.9 | 0.96 / 1.02 / 1.13 |
+| the same, with the lower value of time outside the business (0.23) | 1.2 / 5.0 / 3.9 / 2.0 | −0.1 / −0.8 / −1.1 / −1.3 | 20.8 / 15.9 / 11.1 | −6.5 / +2.3 / +7.9 | 0.96 / 1.02 / 1.13 |
 | with no choice, and people three times as alike | 0.9 / 2.3 / 1.0 / 0.3 | −0.1 / −1.2 / −1.6 / −2.0 | 22.4 / 17.3 / 11.8 | −6.8 / +2.0 / +8.0 | 0.97 / 1.02 / 1.14 |
 | with no choice, but only customers of others who work alone | 0.6 / 0.6 / 0.4 / 0.2 | 0.0 / −0.4 / −0.5 / −0.5 | 22.6 / 17.1 / 11.6 | −6.8 / +2.1 / +7.8 | 0.97 / 1.02 / 1.13 |
 | no choice for all in whose home nobody else earns | 1.6 / 3.5 / 1.4 / 0.4 | 0.0 / −0.8 / −1.0 / −1.2 | 21.7 / 17.0 / 11.6 | −6.7 / +2.0 / +7.9 | 0.96 / 1.02 / 1.14 |
@@ -247,7 +247,7 @@ The same, but places close as a whole and companies hire where customers wait. T
 | by taste | 0.0 / 0.2 / 0.2 / 0.2 | +0.1 / 0.0 / +0.6 / +1.6 | 22.1 / 19.2 / 16.2 | −9.0 / −3.6 / −0.1 | 0.95 / 0.96 / 1.02 |
 | by taste, with people three times as alike | 0.2 / 1.0 / 0.7 / 0.6 | +0.1 / +0.1 / +1.0 / +2.7 | 21.8 / 18.8 / 15.7 | −9.0 / −3.5 / −0.1 | 0.95 / 0.96 / 1.02 |
 | **by taste, and who has no choice** | 0.8 / 3.2 / 2.1 / 2.0 | +0.1 / +0.1 / +0.6 / +1.6 | 20.8 / 18.4 / 15.5 | −8.9 / −3.5 / 0.0 | 0.95 / 0.96 / 1.01 |
-| the same, if they hold on longest by what was measured (0.23) | 1.0 / 4.8 / 4.7 / 3.6 | +0.1 / 0.0 / +0.5 / +1.5 | 20.1 / 17.2 / 14.8 | −8.9 / −3.2 / 0.0 | 0.95 / 0.95 / 1.01 |
+| the same, with the lower value of time outside the business (0.23) | 1.0 / 4.8 / 4.7 / 3.6 | +0.1 / 0.0 / +0.5 / +1.5 | 20.1 / 17.2 / 14.8 | −8.9 / −3.2 / 0.0 | 0.95 / 0.95 / 1.01 |
 | with no choice, and people three times as alike | 0.9 / 4.0 / 2.7 / 2.5 | +0.1 / +0.1 / +1.1 / +2.7 | 20.4 / 18.0 / 15.0 | −8.9 / −3.4 / 0.0 | 0.95 / 0.95 / 1.01 |
 | with no choice, but only customers of others who work alone | 0.8 / 2.8 / 2.0 / 1.9 | +0.1 / 0.0 / +0.3 / +0.8 | 20.6 / 18.1 / 15.4 | −8.8 / −3.4 / 0.0 | 0.96 / 0.96 / 1.02 |
 | no choice for all in whose home nobody else earns | 1.5 / 4.9 / 3.0 / 3.0 | +0.1 / +0.1 / +0.6 / +1.6 | 20.0 / 18.0 / 15.1 | −8.8 / −3.3 / +0.1 | 0.95 / 0.95 / 1.01 |

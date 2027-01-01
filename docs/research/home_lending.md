@@ -17,9 +17,9 @@ Length and homes sold are filled for the 33 countries where we know what homes e
 
 Each number is what its own central bank, supervisor or statistics office says of new loans: France, Ireland, Italy, Latvia, Portugal, Slovenia and the United States for the price, and Finland, Spain and Japan too for the length. They are averages of what is lent, not the most that a law allows. From 67% (Slovenia) to 81% (United States) of the price is lent, for 18 (Slovenia) to 32 years (Japan).
 
-**Germany, the United Kingdom, Spain, Greece and Japan have no number for the price**, and they matter most for the past crises that test the rule of homes.
+**Germany, Spain, Greece and Japan** still lack comparable figures. For the UK, the [Office for National Statistics, section 4](https://www.ons.gov.uk/peoplepopulationandcommunity/housing/bulletins/mortgagestatisticsuk/2025) reports a median loan-to-value ratio of 80.3% on all new mortgage sales in 2025, up from 79.6% in 2024. The median for first-time buyers alone was 85.6%. We keep both separate from the mean used for the other countries.
 
-- The Bundesbank publishes how much is lent above 90% of the price, and the British supervisor how much is lent in each of four bands. Neither gives an average.
+- The Bundesbank publishes how much is lent above 90% of the price, and the British supervisor how much is lent in each of four bands. Those bands give no exact mean or median.
 - The Bank of Greece and the Bank of Lithuania refuse programs. A person would have to fetch their reports.
 - Norway's supervisor publishes a survey every year. We haven't read it yet.
 
@@ -40,6 +40,8 @@ In England and Wales the middle case takes 49 weeks from the claim to the day wh
 The OECD lists the tax of households alone for 36 countries. Elsewhere we gave homes 49% of the tax that all owners pay, the middle share of those 36.
 
 Whether that tax falls when prices do depends on how often taxed values are renewed. The OECD has a table of it for 2014 on its web pages, which refuse programs, so we don't use it until a person has fetched it. The laws themselves are the better source.
+
+[Germany's federal valuation law, §221](https://www.gesetze-im-internet.de/bewg/__221.html) sets a seven-year cycle, with separate rules in some states. In [Ireland](https://www.revenue.ie/en/property/local-property-tax/valuing-your-property/index.aspx) owners value their home as of 1 November 2025 for the years 2026–30. [Spain's article 28](https://www.boe.es/buscar/act.php?id=BOE-A-2004-4163) permits a general reassessment after five years and requires one from ten years on. To date an actual tax change we still need the local valuation and the year it entered the bill.
 
 ## What these numbers can't say
 

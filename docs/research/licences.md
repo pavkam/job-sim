@@ -2,6 +2,10 @@
 
 Read on 29 December 2026. The app is public, free, carries no advertising, and its code is open. What each publisher asks is shown on the Sources page, from `src/sources/terms.ts`. The licence column of `data/sources` names the same terms per source.
 
+## South African payroll sources checked on 1 January 2027
+
+[Statistics South Africa, P0277](https://www.statssa.gov.za/publications/P0277/P0277September2026.pdf) permits use with acknowledgement of Stats SA as the data source and an indication of who processed the data. The annual pay estimate and currency conversion are ours. [Copyright Act 98 of 1978, section 12(8)(a)](https://www.thedtic.gov.za/wp-content/uploads/copyright_act.pdf) excludes official legislative texts. For the [Treasury and SARS tax guide](https://www.treasury.gov.za/documents/National%20Budget/2025May/sars/Budget%202025%20Tax%20guide.pdf) we cite individual figures. We reproduce neither the guide nor its tables. See [the calculation and limits](tax_laws.md).
+
 ## What each publisher allows
 
 | Publisher | Terms read | Allows | Non-commercial matters? | Asks to be named as | Changes |

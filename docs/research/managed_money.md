@@ -26,6 +26,8 @@ The IMF's table answers the first three. Its notes mark which currency each coun
 
 15 of the 42 have no rate: Afghanistan, Haiti, Liberia, Madagascar, Mauritania, Samoa, Seychelles, Somalia, South Sudan, Sudan, Suriname, Tonga, Venezuela, Yemen and Zimbabwe. Some have one that we couldn't read: Madagascar's page didn't answer, and those of Mauritania and Suriname refuse programs.
 
+**A more recent decision in Nigeria.** The [central bank, communiqué 165](https://www.cbn.gov.ng/Out/2026/CCD/MPC%20Communique%20No%20165%20of%20November%202026.pdf) kept the policy rate at 23% on 23–24 November 2026. Inflation over the year to October was 14.06%. The [BIS release](https://data.bis.org/topics/CBPOL) was updated on 23 December. A release date alone says nothing about the day a new rate took effect.
+
 ## How far loans follow
 
 For each country with both series since 2014 we compare how much the two rates changed over twelve months. South Africa and the USA pass on all of it, Romania 0.8, Nigeria 0.4, Rwanda and Congo nearly nothing.

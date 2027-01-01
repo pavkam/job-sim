@@ -1,7 +1,7 @@
 # Evidence under the scenario builder
 
 Some laws of the builder (`src/scenario/draw.ts`) were only our judgement until now: how fast AI gets better, the part of the time saved that costs jobs, and the new work that follows.
-- **Effects:** `ai_ability_growth`, `jobs_per_time_saved`, `new_work_per_job_lost`, `new_work_years_later` and `new_work_pay` in `data/effects/labour_builder.csv`.
+- **Effects:** `ai_ability_growth`, `jobs_per_time_saved`, `new_work_per_job_lost`, `new_work_years_later` and `new_work_pay` in [`model/effects/labourBuilder.ts`](../../model/effects/labourBuilder.ts).
 - **Script:** `scripts/data/labour_builder.mjs`.
 
 ## How fast AI gets better
@@ -15,7 +15,7 @@ The builder's unit is **ability**. What AI reaches of a job is 1 − (1 − toda
 | GDPval: deliverables as good as or better than an expert's, 44 digital occupations | 13.7% (GPT-4o, May 2024) to 47.6% (Claude Opus 4.1, Aug 2025); about 74% for the top model at ICLR 2026 | +226% |
 
 - **The index is reproduced.** From Anthropic's first data we get 36.2% of 974 jobs with a quarter of their tasks seen and 4.1% with three quarters. Anthropic published 36% and 4%. Reaching 49% under the builder's law takes an ability of 1.87.
-- **What a doubling of the horizon did.** Over the same months, each doubling of METR's horizon raised the ability by 19% in use, and by 33% on GDPval.
+- **When the horizon doubled.** Over those months, each doubling of METR's horizon coincided with a 19% rise in ability inferred from observed use and a 33% rise in ability inferred from GDPval. The comparison alone cannot establish cause.
 - **Proposal.**
   - Default +77% a year: the index, including the quiet months up to February 2026.
   - Low +35%: the rise per doubling, at the slower pace of 2019-2025.
@@ -24,7 +24,7 @@ The builder's unit is **ability**. What AI reaches of a job is 1 − (1 − toda
 - **The honest limit.**
   - The index counts tasks seen in use, so it also grows with more people using it and with every new sample.
   - GDPval covers chosen digital tasks.
-  - METR measures software tasks.
+  - [METR's original series](https://metr.org/time-horizons/) measures software tasks. Its last update was 8 September 2026. METR flags measurements above 16 hours as unreliable with that set of tasks. The [November report](https://metr.org/blog/2026-11-20-q4-2026-capability-update/) combines the old tasks with a harder set. It finds about 3.6 months per doubling on the combined set. The same models score lower when the harder tasks are included. Joining the two levels would confuse a change of test with a change of ability.
   - Each says how fast things went in 2024-2026, not that they go on.
 
 ## The part of the time saved that costs jobs

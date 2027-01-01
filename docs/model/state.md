@@ -8,14 +8,14 @@ When people lose their job, the state collects less tax and pays more: benefits,
 
 The taxes of each country are split by type, as the OECD and IMF publish them, and each type follows its own base.
 
-**Taxes on pay** are what each person at work owes by the law of their country ([W8](equations.md)):
+**Taxes on pay** use one of two rules. The explanation on a result shows which one applied that month.
 
-- **Steps.** `income_tax_from`, `income_tax_rate` and the same for the contributions of the worker and of the company. A step takes its rate of what somebody earns above it. Steps are amounts of money, measured in the pay of a full-time employee (`tax_average_pay`). They are known for 39 countries, for one person without children.
+- **Tax bands ([W8](equations.md)).** A rate applies to the part of pay within that band. Each schedule requires matching thresholds and rates starting at zero pay, for income tax (`income_tax_from`, `income_tax_rate`), worker contributions and employer contributions. The thresholds are multiples of annual reference pay (`tax_average_pay`). We have all three schedules for 40 countries, the 38 members of the OECD plus [Romania and South Africa](../research/tax_laws.md). They represent one worker without children. South Africa's earnings measure includes part-time jobs, and the calculation assumes a worker below 65 and an employer liable for the skills levy.
 - **Pay** is labour income per person at work less what the company pays on top by its own steps, in dollars. We don't use `average_pay` here: it comes from surveys of different kinds and years. Two limits: insurance that companies pay for is in it, though it isn't taxed in the United States, and Luxembourg's workers from abroad aren't counted among those at work, so pay per person comes out 1.7 times that of a full-time employee.
 - **Nobody earns the average of their group.** Pay differs between the occupations of a group, and inside each it is spread like a lognormal curve (`pay_spread_within`), as for what people earn.
 - **What is collected.** Where the state collects less than the law asks of all pay, everyone pays less by the same part: people deduct costs, are taxed as couples, don't report all, or the data count only the central government. Where it collects more, everyone pays what the law asks, and the rest is tax on pensions, rents and shares. That rest stands still when pay falls. This is a simplification of ours.
 - **One sum for both sides.** What the state takes, people at work no longer have ([H18](equations.md)). The steps hold in money. Informal pay is taxed by nobody.
-- **Other countries**, until somebody reads their law: income tax follows the pay of each group with the elasticity `tax_elasticity` $\eta_T$, contributions one for one ([W8b](equations.md)).
+- **Effective rates ([W8b](equations.md)).** Where the reference pay or part of any schedule is missing or invalid, the entire calculation switches to this rule. Income tax follows earnings in each group with the elasticity `tax_elasticity`. Contributions move in proportion to earnings. A missing threshold cannot turn into a zero tax rate.
 
 - **Taxes on spending** follow household spending. Customs follow what is imported, and never fall by more than there was.
 - **Taxes on profits** follow profits, and never fall below zero.
@@ -31,11 +31,11 @@ The taxes of each country are split by type, as the OECD and IMF publish them, a
 - **Police and prisons** follow crime (see [Society](society.md)).
 - **Interest**: see [What the debt costs, and who gets it](#what-the-debt-costs-and-who-gets-it).
 
-- **Everything else** the state buys and pays stays as at the start.
+- **Other purchases** start at their usual level. A spending change alters the order. The state pays only for what arrives. Goods that cannot be delivered reduce the bill once, separately from any cut in the order.
 
 ## What the debt costs, and who gets it
 
-Every loan keeps the rate of the day it was taken. A part falls due each month, and the state borrows it again at the rate of that day. **For now that rate stays where it was at the start**: a cut of the central bank doesn't reach the state yet, see below.
+Each loan keeps its original rate until it falls due. In an ordinary run the state refinances at the starting rate. A run with the optional `rate` rule uses what lenders expect the central bank to do over the life of each new loan.
 
 $$
 \Delta\text{interest} = r\,(D - D^0) + \sum_{\text{loans}} L\,\Delta r_L, \qquad \Delta r_{\text{new}} = \max\big(\Delta i^e,\ -r\big), \qquad \text{due} = \frac{1}{12\,\tau}
@@ -51,19 +51,27 @@ $$
 - **The central bank belongs to the state.** What it earns on the debt comes back as income of the state. It made the money for those bonds, and banks hold that money with it, so it pays them its own rate on it. This income is no tax.
 - **Who holds the debt here pays tax on the interest** at the rate of income tax on average, and funds and other holders spend a part of what is left after inflation, as of dividends (`mpc_dividends`). What banks get stays with the banks. What the central bank's rate brings or costs them isn't counted as spending here: `rate_on_gdp` was measured with it.
 
-**Not built yet: a rate that moves.** New loans don't get cheaper here when the central bank cuts its rate, so $\Delta r_L$ is 0 in every run. The loans can carry it, but the rule for what lenders expect can't yet: they would take each cut to last for ever. A ten-year rate is the average of what is expected over ten years, so it needs a rule for how soon the rate comes back. In studies 0.44 (0.33 to 0.52) of a move of the short rate reached new ten-year loans ([debt_costs.md](../research/debt_costs.md)). That number is only a test: the rule should come near it by itself.
+**What lenders expect.** They can expect a rate change to fade, last, or last longer the longer it persists. [The expected path](expected-path.md) changes the interest on new borrowing and the portion refinanced each month. Older loans reprice gradually. With no path selected, the rate change on new loans is zero.
 
-**Not built yet: lenders who ask for more.** In real life they ask for a higher rate when a state owes more. That belongs together with a state that answers by saving. With the first and without the second the debt would feed itself without end. Until then the page says so at the interest.
+**How the budget responds.** In an ordinary run the state borrows to cover an extra deficit. The optional [budget response](state-answers.md) needs the rate path, trend growth, expected inflation and the usual length of a slump. Where a fund matters it needs the fund's payments too. Each month the state distinguishes a lasting loss from a temporary one. It can change purchases, benefits or taxes on pay and profits starting the following month. A union's statutory plan sets the period where known. Otherwise the two tests use one or seven years. A plan excluding interest can postpone the response to a rate cut. The model still lacks a separate premium for a government that owes more.
 
 ## Balance and debt
 
+Measure the change in the yearly balance $B_m$ against the start. In the equation below $T$ includes taxes and the state's share of mining income, $I$ covers property income and the central bank's net payment, and $F$ is the fund's net transfer to the budget. $G$ includes benefits, health, policing, interest, policy costs and other purchases delivered.
+
 $$
-\text{balance} = \Delta T - \Delta\text{benefits} - \Delta\text{health} - \Delta\text{police} - \Delta\text{interest} + \Delta\text{central bank} - \text{policy}, \qquad
-D_m = D_{m-1} - \frac{\Delta\text{balance}_m}{12\,\text{GDP}^0} - \frac{\pi^e}{1 + \pi^e}\,\frac{D_{m-1} - D_0}{12} + R_m - R_{m-1}
+B_m = \Delta T_m + \Delta I_m + \Delta F_m - \Delta G_m
 $$
 
-- $D$: what the state owes, in points of the first year's GDP. The balance is a yearly rate, so a twelfth of it is added each month. The app shows it in dollars, and as a share against the GDP of the same month, as statistics do ($D_m\,\text{GDP}^0 / \text{GDP}_m$). So the share also rises when GDP falls.
-- $R$: what the state has paid so far to rescue banks, in points of the first year's GDP, see below. We model it as a financial deal, as when a state buys a part of a bank: it raises the debt at once and stays out of the yearly balance. Its interest is part of the balance.
+Let $D_m$ be the amount owed in dollars at starting prices. $P_m$ is this month's change in the value of the debt caused by domestic prices, $X_m$ is the extra value of the original foreign-currency debt against the start, and $W_m$ is the monthly reduction in the burden of debt added since the start.
+
+$$
+D_m = D_{m-1} - \frac{B_m}{12} + P_m - W_m + (X_m-X_{m-1}) + (R_m-R_{m-1})\,\text{GDP}^0
+$$
+
+- A deficit adds to debt. The yearly rate is divided by twelve. The app divides the amount owed by that month's GDP to show the debt ratio, which can rise even when only GDP falls.
+- Revalue the foreign part once, separately from the price change on the rest. New borrowing is in domestic currency. Expected inflation reduces the burden of added debt. Runs with the budget response also count underlying real growth.
+- $R$ is the cumulative rescue as a share of starting annual GDP. A payment to restore bank capital raises the amount owed at once. Only the interest enters the yearly budget balance.
 
 ## Rescuing banks
 
@@ -78,9 +86,11 @@ $$
 - **Our rule: a slope, not a line.** The state pays nothing up to half of $\beta$, half of the cost at $\beta$ and all of it from one and a half times $\beta$ on. So no single loan decides whether there is a rescue. In a rich country that is nothing up to 5.5% bad loans, 3.1% of GDP at 11% and 9.3% at 16.5%.
 - $K(B_0)$: with the bad loans that banks had before the shock they have lived without a rescue, so only what comes on top counts.
 - **Prices can rise faster than its interest.** The state pays interest on what it borrowed for the rescue, and inflation takes a part of that debt each year. In Germany or Japan people expect prices to rise faster than that interest, so the debt from a rescue shrinks a little over the years.
-- **One way it could go.** No state follows such a rule. Rescues begin when banks run out of capital or cash, which these numbers don't know, and the link between bad loans and cost was loose in past crises.
+- **Limits of this rule.** The link between bad loans and rescue costs was loose in historical crises. A bank may need capital or cash before loan losses reach these levels.
 - **It doesn't undo the cut in lending.** Investment falls by `credit_tightening` as before.
 - **Nothing comes back.** In rich countries states got about half of it back later. The model leaves that out, so the debt is too high in the years after.
+
+The optional [bank balance sheet](lost-loans.md#when-it-reaches-a-bank) replaces that rescue calculation. The state supplies only a shortfall remaining below the capital floor after retained earnings and changes to lending. It never pays both rescue calculations.
 
 ## Example
 
@@ -89,32 +99,32 @@ The United States, 10% of office jobs drawn as lost in 2027, spread evenly over 
 
 | | Month 12 | Month 60 |
 | --- | --- | --- |
-| Tax on pay | −58.1 | −58.6 |
-| Tax on profits | +2.2 | +5.9 |
+| Tax on pay | −57.9 | −58.6 |
+| Tax on profits | +2.4 | +5.9 |
 | Tax on property | −4.5 | −7.2 |
 | Tax on rents | −0.5 | −0.5 |
-| Tax on spending | −6.6 | −1.2 |
-| Tax on the interest it pays | +0.2 | +2.6 |
+| Tax on spending | −6.7 | −1.3 |
+| Tax on the interest it pays | +0.2 | +2.5 |
 | Benefits and support | +10.3 | +5.3 |
 | Health care | +0.7 | +0.7 |
 | Police and prisons | +3.2 | +1.9 |
-| Interest | +1.7 | +19.8 |
-| of that: to lenders here | +1.2 | +13.8 |
-| of that: to lenders abroad | +0.5 | +6.1 |
-| Balance, change | −83 | −87 |
-| Debt, points of GDP | +0.81 | +2.34 |
+| Interest | +1.7 | +19.5 |
+| of that: to lenders here | +1.2 | +13.5 |
+| of that: to lenders abroad | +0.5 | +6.0 |
+| Balance, change | −82 | −82 |
+| Debt, points of GDP | +0.80 | +2.30 |
 
 Lower pay costs the state more than the benefits it pays. Profits change by +113 billion, and the tax on them by +5.9 billion.
 <!-- /example -->
 
 ## What it leaves out
 
-- Except for rescuing banks the state doesn't react by itself: no cuts, no stimulus.
+- The ordinary run has no automatic spending cuts or stimulus. The optional rule can flag the first month when even its largest changes cannot cover the budget. What lenders do after that remains open.
 - What states get back from the banks they rescued.
 - People too ill to work get no income in the model: the state pays only their health care.
 - Lenders don't ask for more when the state owes more, see above.
 - Holders are banks, funds and others as groups: which households stand behind them isn't known, so the interest moves nobody's place in the spread of incomes.
-- What a state pays to lenders abroad arrives in no other country, also in a run of the world.
+- Only a linked world with [interest paid by lender](../../src/engine/payments.ts) sends payments on to the countries holding the debt.
 
 ## In the code
 
@@ -122,5 +132,5 @@ Lower pay costs the state more than the benefits it pays. Profits change by +113
 - Taxes by type at the start: [`prepare`](../../src/engine/model/start.ts).
 - How each tax moves with the economy: [`normalTaxation`](../../src/engine/model/taxation.ts), an object in the country's definition, so a country can bring its own.
 - Taxes, benefits, health, police, interest, balance and debt: [`beginState`](../../src/engine/model/state.ts).
-- What the debt costs and who gets it: [`beginStateDebt`](../../src/engine/model/stateDebt.ts). The plan for what comes next: [The state's budget](state-budget-plan.md).
+- What the debt costs and who gets it is in [stateDebt.ts](../../src/engine/model/stateDebt.ts). The monthly response is in [stateActs.ts](../../src/engine/model/stateActs.ts).
 - Bank rescues: [`beginRescue`](../../src/engine/model/rescue.ts).

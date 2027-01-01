@@ -9,6 +9,12 @@
 - *Tenants who move in a year*: 12%, the middle of 32 countries, nearly all in Europe.
 - *Running rents*: they follow prices, the most usual rule among 30 countries.
 
+## Estimates with no current spending table
+
+On 1 January 2027 the records still contained 80 rent shares by income fifth and 16 totals for places shown only on the map. All 16 have an estimate of the share of tenants. None has the rent entries in `spending_share_by_band` used to select places and cap the amount for each fifth in [the original calculation](../../scripts/data/economy_rent_fill.mjs). Only Kiribati has the separate weights in `consumption_share_by_band`. [The calculation of the total](../../scripts/data/economy_rent_total.mjs) can substitute typical weights, but that cannot supply the missing cap.
+
+Treat those figures as unsupported until they can be rebuilt or removed. The places are Åland, Anguilla, Antigua and Barbuda, Aruba, Bermuda, Cayman Islands, Cook Islands, Guernsey, Kiribati, Liechtenstein, Monaco, Niue, Saint Martin, Saint Pierre and Miquelon, Seychelles and Sint Maarten. They do not enter a simulated country run.
+
 **Who gets the rents**, as shares of rented homes, not of money. It isn't in the data yet.
 - USA, 2021: persons 38%, partnerships and limited companies 40%, real estate companies and trusts 4%, others 18% (Rental Housing Finance Survey, in report R47332 for Congress).
 - Germany, 2022: persons and owners' communities 63.5% of 23.06 million homes (Bundestag, paper 21/8329, page 3). Its total of 14,461,925 homes has two digits swapped: its own list of states adds up to 14,640,925, which fits the 63.5%.

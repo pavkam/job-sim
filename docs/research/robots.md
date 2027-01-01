@@ -1,7 +1,7 @@
 # Robots: how much of each occupation's work they could do
 
 **What this is.** For the scenario builder's robots: the share of an occupation's working time in tasks that robots shown today can do. The ILO's `automation_exposure` covers generative AI only.
-- **Records:** `robot_exposure` (0 to 1, by occupation, world) in `data/facts/labour_robots.csv`.
+- **Records:** `robot_exposure` (0 to 1, by occupation, world) in [`model/work/exposure.ts`](../../model/work/exposure.ts).
 - **Script:** `scripts/data/labour_robots.mjs`.
 
 ## Source and method
