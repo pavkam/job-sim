@@ -324,7 +324,18 @@ export interface RunFarms {
   readonly familyOutput?: number;
 }
 
+export interface WorkTaken {
+  /** Share with an employer at the start, in GROUP_IDS order. Applies to both lines. */
+  readonly employees: Float64Array;
+  /** Work taken over, measured in starting jobs, including the self-employed. */
+  readonly drawn: Float64Array;
+  /** Of that, the work of people without an employer. These are exposed earnings, not a count of layoffs. */
+  readonly alone: Float64Array;
+}
+
 export interface RunOwnWork {
+  /** Only where both employment and earnings distinguish those who work for themselves. */
+  readonly workTaken?: WorkTaken;
   /** People who work for themselves at the start. Nobody can lay them off. */
   readonly people: number;
   /** How many of them still do, by month. Absent where none of them can leave: then they are as many in every month. */
@@ -443,8 +454,33 @@ export interface RunLost {
   readonly missing: readonly IndicatorId[];
 }
 
+export interface RunSharing {
+  /** Fraction deliberately matched within the same group of workers. A scenario choice. */
+  readonly sameWork: number;
+  /** Of workers in each group, who has another earner, and how much is known by schooling. */
+  readonly paired: readonly {
+    readonly group: GroupId;
+    readonly withOther: number;
+    readonly bySchool: number;
+  }[];
+}
+
+/** Rent changes and losses on invoices, separate from loans and lost orders. */
+export interface RunContracts {
+  /** Terms of a new lease and of the leases in force, relative to the start. */
+  readonly asking: Float64Array;
+  readonly paying: Float64Array;
+  /** Dollars saved by tenants this month, also lost to landlords. Negative for a rise. */
+  readonly rentSaved: Float64Array;
+  /** Extra bills left unpaid by customers after recovery, and losses on sales to other businesses. Dollars this month. */
+  readonly leftUnpaid: Float64Array;
+  readonly lostOnBills: Float64Array;
+}
+
 /** Shops, workshops and offices that close or open as a whole, by kind of business. */
 export interface RunPlaces {
+  /** The same bills seen from both sides, by kind of business. */
+  readonly contracts?: Readonly<Record<string, RunContracts>>;
   /** Places with open doors against the start, by month: 0.9 is a tenth fewer. */
   readonly open: Readonly<Record<string, Float64Array>>;
   /** The kinds whose jobs still follow what is sold by one strength for all, and why. */
@@ -478,7 +514,31 @@ export interface Recipients {
   readonly basis: string;
 }
 
+export interface RunFund {
+  readonly abroad: number;
+  readonly rule: 'part of fund' | 'same sum' | 'what is missing' | 'loans' | 'nothing';
+  readonly size: Float64Array;
+  readonly holdsLess: Float64Array;
+  readonly goesInLess: Float64Array;
+  readonly comesOutMore: Float64Array;
+  readonly earnsLess: Float64Array;
+  readonly budgetFeels: Float64Array;
+}
+
+export interface RunMaterials {
+  /** World prices relative to the start, then domestic receipts in dollars a year. */
+  readonly prices: Readonly<Record<'fuel' | 'metals' | 'food', Float64Array>>;
+  readonly net: Float64Array;
+  readonly stateLoses: Float64Array;
+  readonly makersLose: Float64Array;
+  readonly usersSave: Float64Array;
+  readonly householdsSave: Float64Array;
+}
+
 export interface Run {
+  readonly sharing?: RunSharing;
+  readonly materials?: RunMaterials;
+  readonly fund?: RunFund;
   readonly customers?: Customers;
   readonly markets?: RunMarkets;
   /** Cash above usual savings held by workers, new saving and amounts taken away on leaving, in dollars each month. */

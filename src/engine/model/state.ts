@@ -1,4 +1,6 @@
 /** The state's books: taxes, what it pays, interest and debt. Today's rules, the standard implementation. */
+import type { FundHere } from './fundHere';
+import type { MaterialsNow } from './materials';
 import type { Benefits } from './benefitsNow';
 import { byMoneys, type ByMoney } from './claims';
 import { againstGdp } from './debt';
@@ -11,6 +13,9 @@ import type { StateDebt } from './stateDebt';
 import type { TaxesAtWork } from './taxation';
 
 export interface StateSetup {
+  readonly raw?: () => MaterialsNow;
+  readonly fund?: FundHere;
+
   readonly localSales?: {
     readonly households: Float64Array;
     readonly selfEmployed: Float64Array;
@@ -133,8 +138,12 @@ export function beginState(setup: StateSetup): State {
       abroad: -customs * lostAbroad * setup.start.exports,
       instead: customsInstead,
     });
+    const raw = setup.raw?.();
+    // Mining royalties and profit tax on producers are already in the state's share.
     const onProfits = setup.taxes.onProfits(
-      setup.profits0 > 0 ? book.change('profits', month) / setup.profits0 : 0,
+      setup.profits0 > 0
+        ? (book.change('profits', month) + (raw?.makersLose ?? 0)) / setup.profits0
+        : 0,
     );
     book.add('taxOnProfits', month, {
       profits: onProfits,
@@ -170,14 +179,9 @@ export function beginState(setup: StateSetup): State {
     const fromCentralBank = holding ? onDebt + holding.brings : onDebt;
     const rentsTax = -now.rent.taxLost;
     const property = setup.property?.(month) ?? 0;
-    book.add('otherStateIncome', month, {
-      property,
-      homes: homesTax,
-      interest: taxOnInterest,
-      centralBank: fromCentralBank,
-      rents: rentsTax,
-    });
+    const materials = 0 - (raw?.stateLoses ?? 0);
     book.add('taxRevenue', month, {
+      materials,
       pay: book.change('taxOnPay', month),
       spending: book.change('taxOnSpending', month),
       profits: book.change('taxOnProfits', month),
@@ -207,7 +211,7 @@ export function beginState(setup: StateSetup): State {
       bought: -(setup.stateCut?.(month) ?? 0) * setup.gdp0,
       missing: -setup.undelivered(),
     });
-    book.add('budgetBalance', month, {
+    const beforeFund = {
       property,
       tax: book.change('taxRevenue', month),
       centralBank: fromCentralBank,
@@ -217,7 +221,21 @@ export function beginState(setup: StateSetup): State {
       interest: -book.change('interestCost', month),
       policy: -book.change('policyCost', month),
       spending: -book.change('otherStateSpending', month),
+    };
+    // Receipts of the budget and those of the fund together still equal gross
+    // mining income. The fund settles only after every other bill is known.
+    const fund =
+      setup.fund?.settle(month, -materials, materials - sumOf(Object.values(beforeFund))) ?? 0;
+    book.add('otherStateIncome', month, {
+      property,
+      homes: homesTax,
+      interest: taxOnInterest,
+      centralBank: fromCentralBank,
+      rents: rentsTax,
+      materials,
+      fund,
     });
+    book.add('budgetBalance', month, { ...beforeFund, fund });
     // The debt is owed in money: when prices fall, what was owed last month weighs more in prices of the start.
     const prices = setup.priceLevel?.() ?? 1;
     const weighsMore = state.pricesBefore / prices;

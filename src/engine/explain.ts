@@ -529,6 +529,7 @@ export function explainRun(
           value,
           key => recordOf(country, key, sources),
           lawAtLine(country, value, effects, sources),
+          run.scenario.from,
         )
       : undefined;
   const own =
@@ -683,6 +684,24 @@ export function explainRun(
     }),
     limits: [
       OF_A_PLACE[figure.id],
+      figure.id === 'profits' || figure.id === 'taxRevenue' || figure.id === 'priceLevel'
+        ? run.materials
+          ? 'Fuel, ores and food have a common world price. It changes with the orders of the countries in this run.'
+          : 'Here the world prices of fuel, ores and food stay at their starting level.'
+        : undefined,
+      run.fund && (figure.id === 'budgetBalance' || figure.id === 'publicDebt')
+        ? 'The state can meet part of the loss through its fund. Money left invested abroad does not enter the currency market.'
+        : undefined,
+      run.scenario.buyers === 'unchanged'
+        ? 'Orders from abroad stay at their starting level because the other countries could not be loaded.'
+        : run.scenario.buyers === 'first'
+          ? 'This story happens everywhere. Orders from abroad are estimated using the 24 largest buyers.'
+          : run.scenario.buyers === 'world'
+            ? 'This story happens everywhere. Buyers abroad place orders according to their own income and prices.'
+            : undefined,
+      run.scenario.buyers && run.scenario.policy !== undefined
+        ? 'Buyers abroad keep the orders they placed before this country changed its policy.'
+        : undefined,
       figure.id === 'profits' || figure.id === 'consumption'
         ? destinations('Profit sent abroad', run.recipients?.profits)
         : undefined,

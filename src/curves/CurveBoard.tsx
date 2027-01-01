@@ -16,6 +16,7 @@ interface Props {
   readonly curves: History;
   readonly dispatch: Dispatch<HistoryAction>;
   /** People working in each group today. */
+  readonly employees?: Float64Array | undefined;
   readonly workers?: Readonly<Record<GroupId, number>> | undefined;
   /** The country they work in, to say where the numbers come from. */
   readonly where?: Where | undefined;
@@ -29,6 +30,7 @@ interface Props {
 export function CurveBoard({
   curves,
   dispatch,
+  employees,
   workers,
   where,
   focusOn,
@@ -117,8 +119,8 @@ export function CurveBoard({
           label="Line to shape"
           value={which}
           options={[
-            ['lost', 'Jobs lost'],
-            ['created', 'New jobs'],
+            ['lost', employees ? 'Work taken over' : 'Jobs lost'],
+            ['created', employees ? 'New work' : 'New jobs'],
           ]}
           onChange={next => {
             setWhich(next);
@@ -181,7 +183,7 @@ export function CurveBoard({
           setShown(GROUP_IDS[Math.round((scrollLeft / scrollWidth) * GROUP_IDS.length)] ?? first)
         }
       >
-        {GROUP_IDS.map(id => (
+        {GROUP_IDS.map((id, g) => (
           <CurveGraph
             key={id}
             group={id}
@@ -190,6 +192,7 @@ export function CurveBoard({
             from={draft.from}
             to={draft.to}
             scale={scale}
+            employed={employees?.[g]}
             workers={workers?.[id]}
             where={where}
             onGrab={grab}

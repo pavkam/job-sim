@@ -144,7 +144,9 @@ test('a difference is never hidden', () => {
     record([cost], { indicator: 'average_pay', key: 'average_pay', value: 10_000 }),
   );
   expect(line?.sign).toBe('explained');
-  expect(line?.brief).toMatch(/^Differs from a second source by 26%: it is what a worker costs/);
+  expect(line?.brief).toMatch(
+    /^Differs from a second source by 26%\. The second source counts the full cost/,
+  );
 
   const agrees = check({ secondSource: imf, secondValue: 30.8e12, differencePct: 0.1 });
   const open = check({

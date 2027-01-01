@@ -65,8 +65,9 @@ export function simulateForRange(
   scenario: Scenario,
   records: readonly PackedEffect[],
   taxonomy: Taxonomy,
+  abroad?: Abroad,
 ): Run {
-  const simulation = beginRun(country, scenario, records, taxonomy);
+  const simulation = beginRun(country, scenario, records, taxonomy, abroad);
   const months = yearCount(scenario) * 12;
   for (let month = 1; month <= months; month++) {
     simulation.step(month);
@@ -82,8 +83,9 @@ export async function simulatePaced(
   taxonomy: Taxonomy,
   report: (progress: Progress) => void,
   pace: Pace,
+  abroad?: Abroad,
 ): Promise<Run> {
-  const simulation = beginRun(country, scenario, records, taxonomy);
+  const simulation = beginRun(country, scenario, records, taxonomy, abroad);
   const months = yearCount(scenario) * 12;
   for (let month = 1; month <= months; month++) {
     simulation.step(month);
@@ -167,6 +169,7 @@ export function beginRun(
     ? (s, monthsDown) => employed.ofKind[s]! * perSales(s, monthsDown)
     : perSales;
   const labour = beginLabour({
+    linksOnly: !!probe?.linksOnly,
     priceFixedWork: !!probe?.newRules?.plans,
     ...setting,
     jobsPerSales,
@@ -261,8 +264,16 @@ export function beginRun(
     ...(probe?.newRules?.payments && { payments: probe.newRules.payments }),
     ...(probe?.newRules?.payments?.interest && { interestSent: () => books.state.interestSent() }),
     machinesPaid: books.machinesPaid,
-    finish: (until = months) =>
-      finishRun({ setting, labour, households, companies, prices, homes, jobsPerSales }, until),
+    ...(prices.materialMarket && { materials: prices.materialMarket }),
+    finish: (until = months) => {
+      if (probe?.linksOnly) {
+        throw new Error('Trading partners have no charts');
+      }
+      return finishRun(
+        { setting, labour, households, companies, prices, homes, jobsPerSales },
+        until,
+      );
+    },
     earn: run => households.earnings.finish(run.occupations),
     market: () => labour.market,
     whoSells: sector => labour.whoSells(sector),

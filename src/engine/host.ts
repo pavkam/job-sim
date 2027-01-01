@@ -32,7 +32,10 @@ import {
 import { TAXONOMY } from './taxonomy';
 import { tiesFrom } from './ties';
 import { roughSeriesOf, WORLD_DRAWS } from './rough';
-import { paceFor, type Pace } from './pace';
+import { storyBuyers, type SavedStory } from './storyBuyers';
+import type { Abroad } from './model/simulation';
+import { keepLast } from './keepLast';
+import { paceFor } from './pace';
 import { runWorldPaced, scenarioIn, type LinkedWorld, type OnPart, type Report } from './world';
 
 export interface Host {
@@ -67,70 +70,14 @@ export interface Host {
   readonly cancel: (scenario: Scenario) => void;
 }
 
-/**
- * Remembers the newest answers, because the (i) asks several questions about the run on screen, and about the same run without
- * an answer to the job losses. All who wait hear what is told on the way: progress, and from the world its first months too.
- */
-function keepLast<T, Heard = Progress>(
-  work: (scenario: Scenario, tell: (heard: Heard) => void, pace: Pace) => Promise<T>,
-  most = 1,
-): ((scenario: Scenario, hear?: (heard: Heard) => void) => Promise<T>) & {
-  forget(key: string): void;
-} {
-  interface Kept {
-    readonly answer: Promise<T>;
-    readonly listeners: Set<(heard: Heard) => void>;
-    readonly stop: { cancelled: boolean };
-  }
-  const kept = new Map<string, Kept>();
-  const begin = (scenario: Scenario, key: string): Kept => {
-    const listeners = new Set<(heard: Heard) => void>();
-    const stop = { cancelled: false };
-    const answer = work(
-      scenario,
-      heard => listeners.forEach(hear => hear(heard)),
-      paceFor(() => stop.cancelled),
-    );
-    answer.catch(() => {
-      // A failed download may work the next time.
-      if (kept.get(key)?.answer === answer) {
-        kept.delete(key);
-      }
-    });
-    return { answer, listeners, stop };
-  };
-  const ask = (scenario: Scenario, hear?: (heard: Heard) => void): Promise<T> => {
-    const key = JSON.stringify(scenario);
-    const one = kept.get(key) ?? begin(scenario, key);
-    // The last one asked for is the last one to go.
-    kept.delete(key);
-    kept.set(key, one);
-    const [oldest] = kept.keys();
-    if (kept.size > most && oldest !== undefined) {
-      kept.delete(oldest);
-    }
-    if (hear !== undefined) {
-      one.listeners.add(hear);
-    }
-    return one.answer;
-  };
-  /** The work stops at its next pause, and the next call begins again. */
-  const forget = (key: string): void => {
-    const one = kept.get(key);
-    if (one !== undefined) {
-      one.stop.cancelled = true;
-      kept.delete(key);
-    }
-  };
-  return Object.assign(ask, { forget });
-}
-
-export function createHost(load: Load): Host {
+export function createHost(load: Load, saved?: SavedStory): Host {
   const library = openLibrary(load);
+  const buyers = storyBuyers(library, saved);
   /** The strengths of every draw of the world, the same for every scenario. */
   let worldDraws: ReturnType<typeof worldDrawsOf> | undefined;
   const linked = keepLast<LinkedWorld, Progress | WorldRun>(async (scenario, tell, pace) => {
     const [effects, countries] = await Promise.all([library.effects(), library.all()]);
+    await pace(0);
     return runWorldPaced(
       scenario,
       countries,
@@ -152,19 +99,34 @@ export function createHost(load: Load): Host {
       library.country(scenario.where),
       library.effects(),
     ]);
-    return simulatePaced(country, scenario, effects, TAXONOMY, report, pace);
-  }, 2);
+    await pace(0);
+    if (!scenario.buyers) {
+      return simulatePaced(country, scenario, effects, TAXONOMY, report, pace);
+    }
+    const heard = await buyers.of(scenario, report, pace);
+    await pace(0);
+    return simulatePaced(
+      country,
+      { ...scenario, buyers: heard.buyers },
+      effects,
+      TAXONOMY,
+      () => undefined,
+      pace,
+      heard.abroad,
+    );
+  }, 5);
   const ranged = keepLast(async (scenario: Scenario): Promise<RangeWork> => {
     const [country, effects, ties] = await Promise.all([
       library.country(scenario.where),
       library.effects(),
       library.ties(),
     ]);
+    const { abroad } = await buyers.of(scenario);
     return beginRange(
       country,
       scenario,
       effects,
-      records => simulateForRange(country, scenario, records, TAXONOMY),
+      records => simulateForRange(country, scenario, records, TAXONOMY, abroad),
       tiesFrom(ties),
     );
   });
@@ -174,16 +136,28 @@ export function createHost(load: Load): Host {
       library.effects(),
       library.ties(),
     ]);
+    const foreign = new Map<string, Abroad | undefined>();
+    foreign.set(JSON.stringify(other), (await buyers.of(other)).abroad);
     const begin = differencesFrom(
       country,
       other,
       effects,
-      (scenario, records) => simulateForRange(country, scenario, records, TAXONOMY),
+      (scenario, records) =>
+        simulateForRange(
+          country,
+          scenario,
+          records,
+          TAXONOMY,
+          foreign.get(JSON.stringify(scenario)),
+        ),
       tiesFrom(ties),
     );
     const works = new Map<string, DifferenceWork>();
-    return (scenario: Scenario): DifferenceWork => {
+    return async (scenario: Scenario): Promise<DifferenceWork> => {
       const key = JSON.stringify(scenario);
+      if (!foreign.has(key)) {
+        foreign.set(key, (await buyers.of(scenario)).abroad);
+      }
       const work = works.get(key) ?? begin(scenario);
       works.set(key, work);
       return work;
@@ -197,9 +171,17 @@ export function createHost(load: Load): Host {
         library.country(scenario.where),
         library.country(other),
         library.effects(),
-      ]).then(([here, there, effects]) =>
+        buyers.of(scenario),
+        buyers.of({ ...scenario, where: other }),
+      ]).then(([here, there, effects, home, away]) =>
         beginContrast(here, there, effects, (country, records) =>
-          simulateForRange(country, { ...scenario, where: country.iso3 }, records, TAXONOMY),
+          simulateForRange(
+            country,
+            { ...scenario, where: country.iso3 },
+            records,
+            TAXONOMY,
+            country.iso3 === other ? away.abroad : home.abroad,
+          ),
         ),
       );
       contrasted = { key, work };
@@ -250,7 +232,7 @@ export function createHost(load: Load): Host {
       if (scenario.where !== other.where) {
         throw new Error('A difference needs two runs of the same country');
       }
-      return other.where === WORLD ? undefined : (await compared(other))(scenario).next();
+      return other.where === WORLD ? undefined : (await (await compared(other))(scenario)).next();
     },
     contrastPart: async (scenario, other) =>
       [scenario.where, other].includes(WORLD)
@@ -260,6 +242,9 @@ export function createHost(load: Load): Host {
     runInWorld,
     cancel: scenario => {
       const key = JSON.stringify(scenario);
+      buyers.forget(key);
+      ranged.forget(key);
+      compared.forget(key);
       run.forget(key);
       linked.forget(key);
     },

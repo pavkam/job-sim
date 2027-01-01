@@ -6,7 +6,9 @@ import type { Goods } from './gapSeen';
 import type { HiringNow } from './hiringNow';
 import type { Industry, Made, SectorWork } from './industries';
 import { BUYERS, EVERYONE, type PeopleNow, type Wanted } from './month';
-import { sumOf } from './numbers';
+import { clamp, sumOf } from './numbers';
+import type { ByMaterial } from '../commodities';
+import type { MaterialsNow } from './materials';
 import type { Employed } from './ownWork';
 import type { Start } from './start';
 import { beyondNormal } from './staffing';
@@ -18,6 +20,12 @@ import type { Markets } from './markets';
 const GROUPS = 8;
 
 export interface OutputSetup {
+  readonly raw?: () => MaterialsNow;
+  readonly rawOrders?: {
+    readonly mining: number;
+    readonly farming: number;
+    note(orders: ByMaterial): void;
+  };
   readonly markets?: Markets | undefined;
   readonly buysAbroad: () => number;
   readonly byCapital?: boolean;
@@ -166,6 +174,12 @@ export function beginOutput(setup: OutputSetup): Output {
       informal: 0,
     },
   };
+  const { rawOrders } = setup;
+  const eaten =
+    rawOrders && rawOrders.farming >= 0
+      ? setup.sectors.behind(setup.sectors.household)[rawOrders.farming]!
+      : 0;
+  let food = 0;
   const savedBy = new Float64Array(setup.sectors.count);
   /** For each kind of business, its place in setup.tiers, where it has tiers. */
   const tierAt = new Map(setup.tiers.map(({ sector }, t) => [sector, t]));
@@ -311,6 +325,9 @@ export function beginOutput(setup: OutputSetup): Output {
         ? [asked.move + besides, asked.bought + besides]
         : [asked.move, asked.bought];
       const ofCare = s === setup.childCare?.sector ? care : undefined;
+      if (s === rawOrders?.farming) {
+        food = eaten > 0 ? clamp(-bought / eaten, -1, 1) : 0;
+      }
       setup.sales[s] = ofCare?.sales ?? Math.max(0, 1 + move);
       setup.orders[s]![month] = setup.sales[s]!;
       const t = tierAt.get(s) ?? -1;
@@ -523,6 +540,17 @@ export function beginOutput(setup: OutputSetup): Output {
     const forHomes = Math.max(0, household + (sale?.volume.households ?? 0));
     const forInvestment = Math.max(0, capital + (sale?.volume.investors ?? 0));
     // What the machines cost is no saving: it is paid to those who make and run them, at home or abroad.
+    if (rawOrders) {
+      // Mines sell inputs to the rest. Counting their own response here
+      // would make the price fall a second time for the same lost orders.
+      const other = 1 - (setup.sectors.valueAdded[rawOrders.mining] ?? 0);
+      const lost = setup.sectors.valueAdded.reduce(
+        (sum, part, s) => (s === rawOrders.mining ? sum : sum + part * (1 - output[s]!)),
+        0,
+      );
+      const less = other > 0 ? lost / other : 0;
+      rawOrders.note({ fuel: less, metals: less, food });
+    }
     state.gap = gap;
     state.unmade = {
       goods: unmade,
@@ -641,7 +669,10 @@ export function beginOutput(setup: OutputSetup): Output {
       training,
       machines: -setup.machinesImported * (machines + machinesMore),
     });
+    const materials = setup.raw?.();
     book.add('profits', month, {
+      makers: 0 - (materials?.makersLose ?? 0),
+      materials: materials?.usersSave ?? 0,
       // The rest of the price payment was earned by people who work for themselves.
       market: setup.markets?.companies[month] ?? 0,
       sales: book.change('gdp', month) - madeForState - wanted.informalNet,

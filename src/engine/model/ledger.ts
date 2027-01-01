@@ -1,5 +1,7 @@
 import { NODE_COUNT, nodeIndex, type Flow, type NodeId } from '../../contract';
 
+const NO_HISTORY = new Float64Array(0);
+
 interface Route extends Flow {
   /** Everything that should have moved so far, with fractions. */
   due: number;
@@ -16,6 +18,7 @@ export class Ledger {
   private readonly now: number[];
   private readonly months: number;
 
+  /** With zero months only keep current counts, for readers abroad. */
   constructor(start: readonly number[], months: number) {
     this.months = months;
     this.now = start.slice();
@@ -35,7 +38,13 @@ export class Ledger {
     const key = a * NODE_COUNT + b;
     let route = this.routes.get(key);
     if (route === undefined) {
-      route = { from: a, to: b, people: new Float64Array(this.months + 1), due: 0, moved: 0 };
+      route = {
+        from: a,
+        to: b,
+        people: this.months === 0 ? NO_HISTORY : new Float64Array(this.months + 1),
+        due: 0,
+        moved: 0,
+      };
       this.routes.set(key, route);
     }
     route.due += amount;
@@ -51,11 +60,15 @@ export class Ledger {
           this.now[route.from]! -= moving;
           this.now[route.to]! += moving;
           route.moved += moving;
-          route.people[month]! += moving;
+          if (this.months > 0) {
+            route.people[month]! += moving;
+          }
         }
       }
     }
-    this.now.forEach((count, node) => (this.people[node]![month] = count));
+    if (this.months > 0) {
+      this.now.forEach((count, node) => (this.people[node]![month] = count));
+    }
   }
 
   /** The most people on one route who should have moved by now and couldn't, as the place they leave was empty. Rounding at most. */

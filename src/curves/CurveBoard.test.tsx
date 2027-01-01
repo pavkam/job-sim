@@ -4,11 +4,12 @@ import { useEffect, useReducer } from 'react';
 import { CurveBoard } from './CurveBoard';
 import { historyReducer, startHistory } from './history';
 import type { CurveDraft } from './shape';
+import { GROUP_IDS } from '../contract';
 import { FIRST_STORY } from './stories';
 
-function Board() {
+function Board({ employees }: { readonly employees?: Float64Array } = {}) {
   const [curves, dispatch] = useReducer(historyReducer, FIRST_STORY.draft, startHistory);
-  return <CurveBoard curves={curves} dispatch={dispatch} />;
+  return <CurveBoard employees={employees} curves={curves} dispatch={dispatch} />;
 }
 
 beforeEach(() => {
@@ -45,6 +46,18 @@ test('a line can be shaped with the keyboard, and undone', () => {
   expect(percentIn(officeLosses().getAttribute('aria-valuetext'))).toBe(5);
   fireEvent.click(screen.getByRole('button', { name: 'Undo' }));
   expect(officeLosses().getAttribute('aria-valuetext')).toBe(before);
+});
+
+test('a drawing separates jobs from own work only with the starting split', () => {
+  render(<Board employees={new Float64Array(GROUP_IDS.length).fill(0.6)} />);
+  const office = screen.getByRole('slider', { name: /^Work taken over, Office and clerical\./ });
+  expect(office.getAttribute('aria-valuetext')).toContain('of work taken over');
+  fireEvent.keyDown(office, { key: 'Delete' });
+  fireEvent.keyDown(office, { key: 'ArrowUp', shiftKey: true });
+  const group = office.closest('section')!;
+  expect(group.textContent).toContain('risk lower earnings');
+  expect(group.textContent).toContain('in new jobs');
+  expect(group.textContent).not.toContain('of its jobs lost');
 });
 
 test('a shape keeps the scale it was drawn at, and all graphs grow together when it needs more', () => {

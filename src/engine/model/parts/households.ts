@@ -1,5 +1,6 @@
 /** Those who live here: what they have, whether they rent, what they fear, and what becomes of trust, theft and unrest. */
 import { hash, random } from '../../random';
+import { sharingHere } from '../sharedPay';
 import { beginBenefits } from '../benefitsNow';
 import { Distribution } from '../distribution';
 import { beginEarnings } from '../earnings';
@@ -74,6 +75,8 @@ export function beginHouseholds(setting: Setting, labour: Labour, priceLevel: ()
    * that is paid out. What was measured against published figures, such as unrest, goes by the second.
    */
   const theirs = ownersSpending && { atStart: ownersHave(), paidOut: paidOut() };
+  const plan = setting.probe?.newRules?.sharing;
+  const sharing = plan && sharingHere(setting.inputs, taxonomy.occupations, plan);
   const atFirst = {
     jobs: jobs0,
     pay: Float64Array.from(afterTax),
@@ -84,7 +87,8 @@ export function beginHouseholds(setting: Setting, labour: Labour, priceLevel: ()
     onSupport: support0,
     supportPay,
     noIncome: start.noIncome - support0,
-    sharing: effects.of('household_sharing'),
+    sharing: sharing ? 1 : effects.of('household_sharing'),
+    ...(sharing && { families: sharing }),
     profitsSeen: ownersSpending ? 1 : effects.of('profits_in_inequality'),
     // Where companies belong to owners abroad, fewer owners live here, each as rich as elsewhere.
     owners: effects.of('owners_share') * total * ownedHere,
@@ -175,6 +179,7 @@ export function beginHouseholds(setting: Setting, labour: Labour, priceLevel: ()
   });
 
   return {
+    sharing,
     benefits,
     benefitPayBefore,
     incomes,
@@ -199,7 +204,9 @@ export function beginHouseholds(setting: Setting, labour: Labour, priceLevel: ()
         rents.landlordsLose[month] = rent.landlordsLose;
         rents.taxLost[month] = rent.taxLost;
       }
-      earnings.record(month, now);
+      if (!setting.probe?.linksOnly) {
+        earnings.record(month, now);
+      }
     },
   };
 }

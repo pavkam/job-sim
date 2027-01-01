@@ -1,11 +1,5 @@
 /** Loads the files of public/data once each and gives them the shape of the contract. */
-import {
-  SUMMARY_INDICATORS,
-  WORLD,
-  type Country,
-  type Fact,
-  type FactKey,
-} from '../../contract';
+import { SUMMARY_INDICATORS, WORLD, type Country, type Fact, type FactKey } from '../../contract';
 import type {
   AllCountriesFile,
   CountryFile,
@@ -45,11 +39,11 @@ export function openLibrary(load: Load): Library {
     return found as Promise<T>;
   };
   const countries = new Map<string, Promise<Country>>();
+  // Successive edits to a story combine the same large tables.
+  let together: Promise<readonly Country[]> | undefined;
   const list = async (): Promise<readonly PackedCountry[]> => {
     const all = await get<PackedCountry[]>('countries.json');
-    return all
-      .filter(canRun)
-      .sort((a, b) => Number(b.iso3 === WORLD) - Number(a.iso3 === WORLD));
+    return all.filter(canRun).sort((a, b) => Number(b.iso3 === WORLD) - Number(a.iso3 === WORLD));
   };
   const open = async (iso3: string): Promise<Country> => {
     const [all, own, world] = await Promise.all([
@@ -71,11 +65,18 @@ export function openLibrary(load: Load): Library {
       found.catch(() => countries.delete(iso3));
       return found;
     },
-    all: async () => {
-      const [places, files] = await Promise.all([list(), get<AllCountriesFile>(ALL_COUNTRIES)]);
-      return places
-        .filter(({ iso3 }) => iso3 !== WORLD)
-        .map(one => toCountry(one, withShared(files[one.iso3]!, files[WORLD]!)));
+    all: () => {
+      together ??= Promise.all([list(), get<AllCountriesFile>(ALL_COUNTRIES)])
+        .then(([places, files]) =>
+          places
+            .filter(({ iso3 }) => iso3 !== WORLD)
+            .map(one => toCountry(one, withShared(files[one.iso3]!, files[WORLD]!))),
+        )
+        .catch((error: unknown) => {
+          together = undefined;
+          throw error;
+        });
+      return together;
     },
     effects: () => get('effects.json'),
     ties: () => get('ties.json'),

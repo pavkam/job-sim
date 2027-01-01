@@ -1,4 +1,5 @@
 /** What companies make, build and earn: what moves each series, which facts it starts from, and which studies it is only held against. */
+import { MATERIAL_EFFECTS } from '../../commodities';
 import type { Causes, Facts } from './cause';
 import { TRADE, WORTH } from './facts';
 
@@ -190,6 +191,18 @@ export const COMPANIES_CAUSES = {
     },
   ],
   profits: [
+    {
+      id: 'makers',
+      up: 'Producers earn more from fuel, ores and food',
+      down: 'Producers earn less from fuel, ores and food',
+      effects: MATERIAL_EFFECTS,
+    },
+    {
+      id: 'materials',
+      up: 'Companies pay less for fuel, ores and food',
+      down: 'Companies pay more for fuel, ores and food',
+      effects: MATERIAL_EFFECTS,
+    },
     {
       id: 'market',
       up: 'Buyers pay extra for goods in short supply',

@@ -3,6 +3,7 @@
  * next month, profits that leave arrive elsewhere, and prices, moneys and banks are heard. The order of the countries doesn't matter.
  */
 import { factOf, type Country } from '../contract';
+import { linkMaterials, MATERIALS, netSales, type ByMaterial } from './commodities';
 import { linkBanks } from './banks';
 import type { Currency } from './model/currency';
 import type { BankAbroad, MoneyTold } from './model/money';
@@ -24,12 +25,14 @@ export interface Told {
   readonly withheld?: number;
   readonly interestSent?: number;
   readonly machinesPaid: number;
+  readonly materials?: ByMaterial;
   readonly worth: WorthTold;
   readonly money: MoneyTold;
 }
 
 /** A country as the others see it. */
 export interface Neighbour extends Trader {
+  readonly materials?: Pick<NonNullable<Simulation['materials']>, 'used' | 'rules'>;
   readonly payments?: Simulation['payments'];
   readonly currency: Currency;
 }
@@ -49,6 +52,7 @@ const wordsOf = (one: Simulation): Told => ({
   ...(one.withheld && { withheld: one.withheld() }),
   ...(one.interestSent && { interestSent: one.interestSent() }),
   machinesPaid: one.machinesPaid(),
+  ...(one.materials && { materials: one.materials.wanted() }),
   worth: one.worthTold(),
   money: one.moneyTold(),
 });
@@ -57,6 +61,7 @@ const asNeighbour = (country: Country, one: Simulation): Neighbour => ({
   country,
   exports: one.exports,
   imports: one.imports,
+  ...(one.materials && { materials: { used: one.materials.used, rules: one.materials.rules } }),
   currency: one.currency,
   ...(one.payments && { payments: one.payments }),
 });
@@ -74,12 +79,24 @@ export interface Links {
 }
 
 /** What countries hear, by month. It is there before they begin, and fills as they tell. */
-function beginHearing(count: number, months: number) {
+function beginHearing(countries: readonly Country[], months: number) {
+  const count = countries.length;
   const line = (): Float64Array => new Float64Array(months + 1);
   const moneys = { dollar: line().fill(1), euro: line().fill(1) };
+  // No world market in an isolated country or a fixture without commodity accounts.
+  const trades =
+    count > 1 &&
+    countries.every(c => factOf(c, 'imports') && factOf(c, 'exports') && factOf(c, 'gdp')) &&
+    countries.some(c => MATERIALS.some(id => factOf(c, 'world_price_share_exports', id)));
+  const net = trades ? netSales(countries) : undefined;
+  const fall = { fuel: line(), metals: line(), food: line() };
+  const prices = { fuel: line().fill(1), metals: line().fill(1), food: line().fill(1) };
   return {
     moneys,
-    abroad: Array.from({ length: count }, () => ({
+    fall,
+    prices,
+    abroad: Array.from({ length: count }, (_, i) => ({
+      ...(net && { materials: { net: net[i]!, fall, prices } }),
       moneys,
       exportsLost: line(),
       exportsInSlump: line(),
@@ -96,7 +113,7 @@ function beginHearing(count: number, months: number) {
 
 /** Turns what everybody told after a month into what each hears in the next. */
 function beginPassing(
-  { moneys, abroad }: ReturnType<typeof beginHearing>,
+  { moneys, abroad, fall, prices }: ReturnType<typeof beginHearing>,
   traders: readonly Neighbour[],
   others: readonly Trader[],
   months: number,
@@ -104,6 +121,18 @@ function beginPassing(
   const everybody = [...traders, ...others];
   const passOn = linkTrade(everybody, traders.length);
   const byPrices = linkPrices(everybody);
+  const market = traders[0]?.materials;
+  const materials =
+    market &&
+    linkMaterials(
+      traders.map(({ materials: here }) => {
+        if (!here) {
+          throw new Error('Countries in the same market need the same price rules');
+        }
+        return here.used;
+      }),
+      market.rules,
+    );
   const payments = traders[0]?.payments;
   if (
     traders.some(
@@ -143,6 +172,13 @@ function beginPassing(
   const banks = linkBanks(currencies, months);
   banks.heard.forEach((bank, c) => (abroad[c]!.bank = bank));
   const pass = (told: readonly Told[], next: number): void => {
+    if (materials) {
+      const news = materials.step(told.map(one => one.materials!));
+      for (const id of MATERIALS) {
+        fall[id][next] = news.fall[id];
+        prices[id][next] = news.prices[id];
+      }
+    }
     const lost = passOn(told.map(one => one.importsLost));
     // What others pay for its machines is a sale abroad like any other, on top of what they no longer buy.
     const forMachines = payMakers(withOthers.paid(told.map(one => one.machinesPaid)));
@@ -197,8 +233,9 @@ export function linkCountries(
   months: number,
   begin: (country: Country, abroad: Abroad) => Simulation,
   others: readonly Trader[] = [],
+  history: 'keep' | 'discard' = 'keep',
 ): Links {
-  const hearing = beginHearing(countries.length, months);
+  const hearing = beginHearing(countries, months);
   const running = countries.map((country, c) => begin(country, hearing.abroad[c]!));
   const traders = running.map((one, c) => asNeighbour(countries[c]!, one));
   const { known, pass } = beginPassing(hearing, traders, others, months);
@@ -207,7 +244,9 @@ export function linkCountries(
     running.forEach(one => one.step(month));
     if (month < months) {
       const now = running.map(wordsOf);
-      told[month] = now;
+      if (history === 'keep') {
+        told[month] = now;
+      }
       pass(now, month + 1);
     }
   };
@@ -216,7 +255,12 @@ export function linkCountries(
     abroad: hearing.abroad,
     known,
     step,
-    keep: () => ({ countries: traders, months, told }),
+    keep: () => {
+      if (history === 'discard') {
+        throw new Error('Messages were discarded after delivery');
+      }
+      return { countries: traders, months, told };
+    },
   };
 }
 
@@ -239,7 +283,10 @@ export function beginInWorld(
   if (at < 0) {
     throw new Error(`${iso3} isn't in this world`);
   }
-  const hearing = beginHearing(world.countries.length, world.months);
+  const hearing = beginHearing(
+    world.countries.map(one => one.country),
+    world.months,
+  );
   const run = begin(world.countries[at]!.country, hearing.abroad[at]!);
   const { pass } = beginPassing(hearing, world.countries, [], world.months);
   return {

@@ -135,25 +135,29 @@ export function tracePovertyLine(
   inRun: number,
   recordOf: (key: FactKey) => FactRecord | undefined,
   law?: LawAtPay,
+  startYear?: number,
 ): { readonly traced: Traced; readonly records: readonly FactRecord[] } | undefined {
   const records: FactRecord[] = [];
   const read = reading(key => (key === law?.part.key ? law.part : recordOf(key)), records);
   try {
-    const result = povertyLineAsPay({
-      everyone: read('population', 'people'),
-      old: read('population_by_age:65_plus', 'share'),
-      oldWithPension: read('pension_coverage', 'share'),
-      line: read('poverty_line', 'dollars a year each'),
-      gdp: read('gdp', 'dollars a year'),
-      pay: read('labour_share', 'of GDP'),
-      taxes: law
-        ? { partOfThisPay: read(law.part.key, 'share') }
-        : {
-            incomeTax: read('tax_by_type:income', 'of GDP'),
-            contributions: read('tax_by_type:social', 'of GDP'),
-          },
-      averagePay: read('average_pay', 'dollars a year each'),
-    });
+    const result = povertyLineAsPay(
+      {
+        everyone: read('population', 'people'),
+        old: read('population_by_age:65_plus', 'share'),
+        oldWithPension: read('pension_coverage', 'share'),
+        line: read('poverty_line', 'dollars a year each'),
+        gdp: read('gdp', 'dollars a year'),
+        pay: read('labour_share', 'of GDP'),
+        taxes: law
+          ? { partOfThisPay: read(law.part.key, 'share') }
+          : {
+              incomeTax: read('tax_by_type:income', 'of GDP'),
+              contributions: read('tax_by_type:social', 'of GDP'),
+            },
+        averagePay: read('average_pay', 'dollars a year each'),
+      },
+      startYear?.toString(),
+    );
     return Math.abs(result.value / inRun - 1) < SAME
       ? { traced: tracedFrom(result), records: [...records, ...(law?.behind ?? [])] }
       : undefined;

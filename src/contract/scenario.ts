@@ -55,6 +55,9 @@ export interface Scenario {
   readonly benefits: number;
   /** What the state does about it, one of POLICIES. Absent: nothing new. Compare it with the same scenario without it. */
   readonly policy?: PolicyId;
+  /** A story told everywhere. First try the saved world or the largest buyers, then use the whole world.
+   * Absent for a run on its own, in particular a historical crisis. */
+  readonly buyers?: 'first' | 'world' | 'unchanged';
   /** Same scenario, same data and same seed give exactly the same run. */
   readonly seed: number;
 }

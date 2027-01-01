@@ -2,7 +2,7 @@
  * What the fund of a state does when the state loses income: how much of the loss its budget feels, and how much the fund carries. That
  * follows from two rules of the fund, not from its size alone: what goes in, and what may come out. Two books are kept, one with the
  * story and one without, and what is told is the difference. So nothing moves without a loss, and a fund that grows or shrinks anyway
- * doesn't look like an effect. Not tied into a run yet. See docs/model/state-answers.md, "The fund".
+ * doesn't look like an effect. See docs/model/state-answers.md, "The fund".
  */
 
 export interface FundSetup {

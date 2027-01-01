@@ -35,6 +35,7 @@ import { profitsReceived } from '../../model/effects/profitsReceived';
 import { rateGap } from '../../model/effects/rateGap';
 import { spending } from '../../model/effects/spending';
 import { spendingTiers } from '../../model/effects/spendingTiers';
+import { commodityElasticities } from '../../model/effects/commodityElasticities';
 import { tradePrices } from '../../model/effects/tradePrices';
 import { packed } from '../../model/kit/effect';
 import { withExampleFacts } from './exampleFacts';
@@ -78,6 +79,7 @@ const sourced = [
   ...debtService,
   ...earlyExit,
   ...tradePrices,
+  ...commodityElasticities,
   ...rateGap,
   ...debtAbroad,
   ...economyRents,

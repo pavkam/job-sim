@@ -13,12 +13,19 @@ export interface Question {
 const stopped = new WeakMap<Simulator, Set<string>>();
 const keyOf = ({ kind, scenario }: Question) => `${kind} ${JSON.stringify(scenario)}`;
 
+export function cancel(simulator: Simulator, scenario: Scenario): void {
+  simulator.cancel(scenario);
+  if (scenario.buyers === 'first') {
+    simulator.cancel({ ...scenario, buyers: 'world' });
+  }
+}
+
 export function stop(simulator: Simulator, questions: readonly Question[]): void {
   const keys = stopped.get(simulator) ?? new Set<string>();
   stopped.set(simulator, keys);
   // All first: whoever waits for one of them may ask for the next at once.
   questions.forEach(question => keys.add(keyOf(question)));
-  questions.forEach(({ scenario }) => simulator.cancel(scenario));
+  questions.forEach(({ scenario }) => cancel(simulator, scenario));
 }
 
 export const isStopped = (simulator: Simulator, question: Question): boolean =>

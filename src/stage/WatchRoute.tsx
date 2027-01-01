@@ -9,6 +9,7 @@ import {
 import { Navigate, useLocation, useParams } from 'react-router';
 import { withArticle } from '../app/names';
 import { useCountries, useCountry, useLoaded, useSimulator } from '../app/simulator';
+import { refine } from './runs';
 import { WORLD } from '../contract';
 import type { Run, WorldRun } from '../contract';
 import { spokenName } from '../curves/futures';
@@ -59,6 +60,34 @@ interface Picture {
 const NEXT = 'Working out the new numbers';
 
 /** Watch for the country in the address, with the curves from Shape, beside the future that was watched before. */
+const NOT_REFINING = Promise.resolve(undefined);
+
+/** A slow or failed world can never take away the first answer. A different question gets its own promise. */
+function useBuyers(first: Run | undefined) {
+  const simulator = useSimulator();
+  const work = useMemo(
+    () => (first?.scenario.buyers === 'first' ? refine(simulator, first) : NOT_REFINING),
+    [first, simulator],
+  );
+  const result = useLoaded(work);
+  return {
+    run: result.value ?? first,
+    failed: result.failed ?? (work !== NOT_REFINING && 'value' in result && !result.value),
+  };
+}
+
+function buyersNote(first: Run, other: Run | undefined, failed: boolean) {
+  if ([first.scenario.buyers, other?.scenario.buyers].includes('unchanged')) {
+    return 'Figures for buyers abroad are unavailable. Their orders stay at the starting level.';
+  }
+  if ([first.scenario.buyers, other?.scenario.buyers].includes('first')) {
+    return failed
+      ? 'What other countries buy is only a rough estimate.'
+      : 'Still working out what other countries buy. Numbers may still change.';
+  }
+  return undefined;
+}
+
 export function WatchRoute() {
   const { iso3 = WORLD } = useParams();
   const address = useLocation();
@@ -111,7 +140,7 @@ export function WatchRoute() {
   const otherCountry = besideFor(watched);
   const otherPlace = countries?.find(one => one.iso3 === otherCountry)?.name ?? otherCountry ?? '';
   const {
-    value: wholeRun,
+    value: preview,
     failed,
     reason,
     times,
@@ -123,7 +152,7 @@ export function WatchRoute() {
   );
   const isPair = within === null && (other !== null || policy !== null || otherCountry !== null);
   const {
-    value: otherRun,
+    value: otherPreview,
     failed: otherFailed,
     promise: second,
   } = useAsked(
@@ -131,6 +160,8 @@ export function WatchRoute() {
     isPair,
     isStopped,
   );
+  const { run: wholeRun, failed: incomplete } = useBuyers(preview);
+  const { run: otherRun, failed: otherIncomplete } = useBuyers(otherPreview);
   const both = useMemo(() => inTurn(isPair ? [first, second] : [first]), [isPair, first, second]);
   const { job, firstMonths } = useMemo(
     () => ({
@@ -204,6 +235,10 @@ export function WatchRoute() {
     picture === null,
     address.key === 'default' || iso3 === WORLD ? SIGN_AFTER : 0,
   );
+  const note =
+    picture && !signed
+      ? buyersNote(picture.run, picture.beside?.run, incomplete || otherIncomplete)
+      : undefined;
   const isNext = useWaitSign(picture !== null && next === null);
   const [waitedFor, setWaitedFor] = useState('');
   if (signed && waitedFor !== key) {
@@ -241,6 +276,11 @@ export function WatchRoute() {
               ? 'The first months play. The later ones are still being worked out'
               : ''}
       </p>
+      {note && (
+        <p className={styles.buyers} role="status">
+          {note}
+        </p>
+      )}
       {isNext && (
         <p className={waiting.again} aria-hidden="true">
           {NEXT}

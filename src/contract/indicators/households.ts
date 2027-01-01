@@ -40,7 +40,7 @@ export const HOUSEHOLDS = [
     by: '',
     topic: 'labour',
     need: 'app',
-    what: 'Of all who work, how many live with somebody else who works. For the household budget, not read yet',
+    what: 'Of all who work, how many live with somebody else who works',
   },
   {
     id: 'electricity_access',

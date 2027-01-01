@@ -235,6 +235,23 @@ export function beginSociety(at: SocietyStart, e: Rules, setup: SocietySetup): S
       jobs: now.atWork,
       pay: netPay,
       onBenefits: onAny,
+      ...(setup.incomes.pools && {
+        formerly: {
+          support: now.onSupport,
+          hired: now.hiredByState,
+          without: now.stillLooking.map((people, g) =>
+            Math.max(
+              0,
+              people -
+                onAny[g]! -
+                now.onSupport[g]! +
+                now.away.leftWorkforce[g]! +
+                now.away.ill[g]! +
+                now.away.crime[g]!,
+            ),
+          ),
+        },
+      }),
       ...((now.paidOut > 0 || leftWithPay > 0) && { benefitPay: paidEach }),
       benefitsPart: setup.benefitsPart(month),
       benefitsBefore: now.before.benefits,

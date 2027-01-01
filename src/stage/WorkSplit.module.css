@@ -1,0 +1,44 @@
+.label {
+  padding: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  border: 0;
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+  cursor: pointer;
+}
+.sheet {
+  box-sizing: border-box;
+  width: min(24rem, calc(100vw - 2rem));
+  max-height: calc(100dvh - 2rem);
+  margin: auto;
+  padding: var(--space-4);
+  color: var(--ink);
+  border-radius: var(--radius);
+  border: 0;
+  background: var(--plate);
+  white-space: normal;
+  font-size: var(--text-m);
+  font-weight: var(--weight-text);
+  line-height: 1.45;
+  text-align: left;
+}
+.sheet::backdrop {
+  background: rgb(0 0 0 / 40%);
+}
+.sheet h3 {
+  margin-top: 0;
+}
+.sheet small {
+  font-weight: var(--weight-text);
+}
+.sheet button {
+  background: var(--ink);
+  color: var(--plate);
+  border-radius: var(--radius);
+  border: 0;
+  font: inherit;
+  cursor: pointer;
+  padding: var(--space-2) var(--space-3);
+}

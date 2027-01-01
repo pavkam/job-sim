@@ -5,11 +5,14 @@ import { describe, expect, it } from 'vitest';
 import {
   emptyScenario,
   METRICS,
+  METRIC_IDS,
   WORLD,
   type Country,
   type PolicyId,
   type Scenario,
 } from '../../contract';
+import { savedStories, writeStory } from '../data/stories';
+import { hearWorld, storyKey, storyBuyers } from '../storyBuyers';
 import { beginAmongBuyers, tradersOf } from '../amongBuyers';
 import type { PackedEffect } from '../files';
 import { beginInWorld, type KeptWorld } from '../links';
@@ -32,7 +35,7 @@ const open = async (places: readonly string[] = PLACES) => {
     library.effects(),
     ...places.map(iso3 => library.country(iso3)),
   ]);
-  return { effects, countries, traders: tradersOf(countries, effects, TAXONOMY) };
+  return { effects, countries, traders: tradersOf(countries) };
 };
 
 /** 3% of every group in each of three years, everywhere. */
@@ -205,5 +208,100 @@ describe('a story that happens everywhere, for one country', () => {
     expect(apart('USA', ({ moved }) => moved!.exports)).toBeGreaterThan(1e-6);
     // The bank that Germany shares hears it from Germany itself.
     expect(apart('DEU', ({ bank }) => bank!.together!.outputGap)).toBeGreaterThan(1e-6);
+  });
+});
+
+describe('replaying a story from the build', () => {
+  it('every month is identical to the whole world, also for a shared currency or a peg', async () => {
+    const { countries, effects } = await open([...PLACES, ...FOLLOWERS]);
+    const story = everywhere();
+    const key = storyKey(story);
+    const exact = runWorld(story, countries, begins(effects));
+    const heard = await hearWorld(
+      { ...library, all: () => Promise.resolve(countries) },
+      story,
+      () => undefined,
+      () => Promise.resolve(),
+    );
+    for (const country of countries) {
+      const iso3 = country.iso3;
+      const scenario = { ...story, where: iso3 };
+      const file = writeStory({ stamp: 'abc', key, iso3, heard: heard.get(iso3)! });
+      const saved = savedStories(
+        path =>
+          Promise.resolve(
+            path.endsWith('/index.json') ? { [key]: 'desk' } : (JSON.parse(file) as unknown),
+          ),
+        'abc',
+      );
+      const read = await saved(scenario);
+      expect(read, iso3).toBeDefined();
+      const fromDisk = simulate(country, scenario, effects, TAXONOMY, read);
+      const full = simulate(country, scenario, effects, TAXONOMY, exact.abroad.get(iso3));
+      for (const id of METRIC_IDS) {
+        expect(fromDisk.metrics[id].values, iso3 + ' ' + id).toEqual(full.metrics[id].values);
+      }
+      expect(fromDisk.money?.worth).toEqual(full.money?.worth);
+      expect(fromDisk.earn).toEqual(full.earn);
+    }
+  });
+
+  it('drops a changed story, old data or rules and incomplete downloads, and holds other plans fixed for local policies', async () => {
+    const scenario = { ...everywhere(), where: 'USA' };
+    const key = storyKey(scenario);
+    expect(storyKey({ ...scenario, where: 'DEU', policy: 'benefits', buyers: 'world' })).toBe(key);
+    for (const change of [{ seed: 42 }, { to: 2036 }, { benefits: 1.6 }, { outputKept: 0.222 }]) {
+      expect(storyKey({ ...scenario, ...change })).not.toBe(key);
+    }
+    const file = { key, stamp: 'older', iso3: 'USA', heard: { exportsLost: [] } };
+    const load = savedStories(
+      path => Promise.resolve(path.endsWith('index.json') ? { [key]: 'desk' } : file),
+      'today',
+    );
+    expect(await load(scenario)).toBeUndefined();
+    file.stamp = 'today';
+    expect(await load(scenario)).toBeUndefined();
+    const missing = savedStories(() => Promise.reject(new Error('offline')), 'today');
+    expect(await missing(scenario)).toBeUndefined();
+  });
+
+  it('can cancel either of two countries sharing a running world without stopping the other', async () => {
+    const { countries } = await open();
+    let starts = 0;
+    const buyers = storyBuyers({
+      ...library,
+      all: () => {
+        starts++;
+        return Promise.resolve(countries);
+      },
+    });
+    const one: Scenario = { ...everywhere(), where: 'USA', buyers: 'world' };
+    const other = { ...one, where: 'DEU' };
+    const first = buyers.of(one);
+    const second = buyers.of(other);
+    await Promise.resolve();
+    buyers.forget(JSON.stringify(one));
+    const [a, b] = await Promise.all([first, second]);
+    expect(a.abroad).toBeDefined();
+    expect(b.abroad).toBeDefined();
+    expect(starts).toBe(1);
+    expect((await buyers.of({ ...other, buyers: 'first' })).abroad).toBe(b.abroad);
+    expect(starts).toBe(1);
+  });
+
+  it('stops the calculation after a change and starts again when asked', async () => {
+    const { countries } = await open();
+    const buyers = storyBuyers({ ...library, all: () => Promise.resolve(countries) });
+    for (const size of ['first', 'world'] as const) {
+      const scenario = { ...everywhere(), where: 'USA', buyers: size };
+      let steps = 0;
+      const one = buyers.of(scenario, () => {
+        steps++;
+        buyers.forget(JSON.stringify(scenario));
+      });
+      await expect(one).rejects.toThrow('Cancelled');
+      expect(steps).toBe(1);
+      expect((await buyers.of(scenario)).buyers).toBe(size);
+    }
   });
 });

@@ -265,7 +265,7 @@ export interface KindPrices {
     lowerPay: number,
   ): { readonly machines: number; readonly pay: number };
   /** Notes the month: `passed` of each saving reaches the shops, a part each month. */
-  note(month: number, importsDearer: number): void;
+  note(month: number, importsDearer: number, materials?: Readonly<Record<KindLine, number>>): void;
   /** The homes line only where the run knows what tenants pay: a cause `rents` in the price level. */
   finish(
     priceLevel: Series,
@@ -291,6 +291,7 @@ export function beginKindPrices(
     asked: { machines: 0, pay: 0 } satisfies Fallen,
     machines: new Float64Array(setup.months + 1),
     pay: new Float64Array(setup.months + 1),
+    materials: new Float64Array(setup.months + 1),
   }));
   const savedIn = ({ byCost }: Basket, saved: ArrayLike<number>): number =>
     byCost.reduce(
@@ -307,9 +308,14 @@ export function beginKindPrices(
     return { machines: Math.max(0, machines), pay: budgets.all.pay * lowerPay };
   }
   const dearer = new Float64Array(setup.months + 1);
-  function note(month: number, importsDearer: number): void {
+  function note(
+    month: number,
+    importsDearer: number,
+    cheaper?: Readonly<Record<KindLine, number>>,
+  ): void {
     dearer[month] = importsDearer;
-    for (const { now, asked, machines, pay } of lines) {
+    for (const { id, basket, now, asked, machines, pay, materials } of lines) {
+      materials[month] = basket.weight > 0 ? (cheaper?.[id] ?? 0) / basket.weight : 0;
       now.machines += (setup.passOn * asked.machines - now.machines) / setup.within;
       now.pay += (setup.passOn * asked.pay - now.pay) / setup.within;
       machines[month] = now.machines;
@@ -320,7 +326,7 @@ export function beginKindPrices(
     const total = (id: string): Cause => priceLevel.causes.find(cause => cause.id === id)!;
     const slack = total('slack');
     const rents = priceLevel.causes.find(({ id }) => id === 'rents');
-    const series = ({ id, basket, machines, pay }: (typeof lines)[number]): Series => {
+    const series = ({ id, basket, machines, pay, materials }: (typeof lines)[number]): Series => {
       const values = new Float64Array(priceLevel.values.length);
       const line = () => new Float64Array(values.length);
       const by = {
@@ -329,6 +335,7 @@ export function beginKindPrices(
         expectations: line(),
         costs: line(),
         imports: line(),
+        materials: line(),
       };
       /** What tenants pay more or less is all in the homes line, so a dollar of it moves by more than the whole basket does. */
       const byRents =
@@ -337,11 +344,13 @@ export function beginKindPrices(
         by.costs[m] = -machines[m]!;
         by.pay[m] = -pay[m]!;
         by.imports[m] = basket.abroad * dearer[m]!;
-        const cost = Math.max(0.01, 1 + by.costs[m] + by.pay[m] + by.imports[m]);
+        by.materials[m] = -materials[m]!;
+        const cost = Math.max(0.01, 1 + by.costs[m] + by.pay[m] + by.imports[m] + by.materials[m]);
         // What moves all prices alike: goods that nobody buys, and what people expect.
         values[m] = (cost * (priceLevel.values[m]! - (rents?.values[m] ?? 0))) / costLevel[m]!;
         by.slack[m] = slack.values[m]! * cost;
-        by.expectations[m] = values[m] - 1 - by.costs[m] - by.pay[m] - by.imports[m] - by.slack[m];
+        by.expectations[m] =
+          values[m] - 1 - by.costs[m] - by.pay[m] - by.imports[m] - by.materials[m] - by.slack[m];
         values[m] += byRents?.[m] ?? 0;
       });
       return {
@@ -353,6 +362,9 @@ export function beginKindPrices(
           { ...total('expectations'), values: by.expectations },
           { ...total('costs'), values: by.costs },
           { ...total('imports'), values: by.imports },
+          ...(priceLevel.causes.some(c => c.id === 'materials')
+            ? [{ ...total('materials'), values: by.materials }]
+            : []),
           ...(rents && byRents ? [{ ...rents, values: byRents }] : []),
         ],
       };

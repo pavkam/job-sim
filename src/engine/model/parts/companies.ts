@@ -21,7 +21,7 @@ import type { Setting } from './setting';
 export function beginCompanies(
   setting: Setting,
   labour: Labour,
-  { pull, dealings }: Pick<Prices, 'pull' | 'dealings'>,
+  { pull, dealings, raw, rawOrders }: Pick<Prices, 'pull' | 'dealings' | 'raw' | 'rawOrders'>,
   {
     benefits,
     benefitPayBefore,
@@ -106,6 +106,7 @@ export function beginCompanies(
     GROUP_IDS.reduce((sum, _, g) => sum + jobs0[g]! * start.mpc[g]!, 0) / working0;
 
   const production = beginOutput({
+    ...(rawOrders && { rawOrders, raw }),
     markets: setting.markets,
     buysAbroad: dealings.buysAbroad,
     byCapital: !!setting.banks,

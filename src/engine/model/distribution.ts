@@ -1,8 +1,15 @@
 import { needFact } from './readFacts';
-import type { Country } from '../../contract';
+import type { Country, RunSharing } from '../../contract';
+import { poolPay, type FamilyIncome } from './sharedPay';
 
 interface Incomes {
   readonly jobs: Float64Array;
+  /** Workers who left their job, by the work they did. Excludes people out of work at the start. */
+  readonly formerly?: {
+    readonly support: Float64Array;
+    readonly without: Float64Array;
+    readonly hired: Float64Array;
+  };
   /** Income of one worker after tax, by group. */
   readonly pay: Float64Array;
   readonly onBenefits: Float64Array;
@@ -27,6 +34,7 @@ interface Fixed extends Incomes {
   readonly supportPay: number;
   /** Part of a change in what people earn that is left once households have shared it. */
   readonly sharing: number;
+  readonly families?: RunSharing;
   /** Part of a change in profits that shows up in published inequality. */
   readonly profitsSeen: number;
   readonly owners: number;
@@ -47,8 +55,13 @@ export class Distribution {
   readonly gini0: number;
   private readonly fifths0: readonly number[];
   private readonly published: readonly number[];
-  private readonly people = new Float64Array(KINDS);
-  private readonly income = new Float64Array(KINDS);
+  private readonly counts = new Float64Array(KINDS);
+  private readonly values = new Float64Array(KINDS);
+  private people: Float64Array = this.counts;
+  private income: Float64Array = this.values;
+  get pools(): boolean {
+    return this.start.families !== undefined;
+  }
   /** What all people together have after tax, at the start and now, dollars a year in the model's own figures. */
   private readonly total0: number;
   private total: number;
@@ -125,7 +138,7 @@ export class Distribution {
   }
 
   private measure(who: Incomes, pay: Float64Array, payout: number, alike = 0): number {
-    const { people, income, start } = this;
+    const { counts: people, values: income, start } = this;
     const paid = who.benefitsPart ?? 1;
     for (let g = 0; g < GROUPS; g++) {
       people[g] = who.jobs[g]!;
@@ -144,11 +157,40 @@ export class Distribution {
     people[2 * GROUPS + 4] = who.hiredByState?.count ?? 0;
     income[2 * GROUPS + 4] = who.hiredByState?.pay ?? 0;
     if (alike > 0) {
-      for (let k = 0; k < KINDS; k++) {
+      for (let k = 0; k < people.length; k++) {
         income[k]! += alike;
       }
     }
-    return gini(people, income);
+    if (start.families) {
+      const rows: FamilyIncome[] = [];
+      for (let k = 0; k < 2 * GROUPS; k++) {
+        rows.push({ count: people[k]!, pay: income[k]!, group: k % GROUPS });
+      }
+      const add = (k: number, fromWork?: Float64Array): void => {
+        let left = people[k]!;
+        const pay = income[k]!;
+        if (fromWork) {
+          const all = fromWork.reduce((sum, one) => sum + one, 0);
+          const scale = all > left && all > 0 ? left / all : 1;
+          fromWork.forEach((value, group) => {
+            const count = scale * value;
+            rows.push({ count, pay, group });
+            left -= count;
+          });
+        }
+        // The original jobless and owners have no former group in this run.
+        rows.push({ count: Math.max(0, left), pay });
+      };
+      add(2 * GROUPS);
+      add(2 * GROUPS + 1, who.formerly?.without);
+      add(2 * GROUPS + 2);
+      add(2 * GROUPS + 3, who.formerly?.support);
+      add(2 * GROUPS + 4, who.formerly?.hired);
+      const measured = poolPay(start.families, rows);
+      this.people = measured.people;
+      this.income = measured.income;
+    }
+    return gini(this.people, this.income);
   }
 
   /** Income shares of the five fifths, of the people last measured. They are still sorted by income. */
@@ -156,13 +198,13 @@ export class Distribution {
     const { people, income } = this;
     let all = 0;
     let total = 0;
-    for (let k = 0; k < KINDS; k++) {
+    for (let k = 0; k < people.length; k++) {
       all += people[k]!;
       total += people[k]! * income[k]!;
     }
     const shares = [0, 0, 0, 0, 0];
     let below = 0;
-    for (let k = 0; k < KINDS; k++) {
+    for (let k = 0; k < people.length; k++) {
       const above = below + people[k]!;
       for (let fifth = 0; fifth < 5; fifth++) {
         const from = Math.max(below, (all * fifth) / 5);

@@ -42,6 +42,7 @@ interface Following {
 
 /** Work in many small pieces that waits behind everything else. */
 interface Background {
+  readonly stop: (key: string) => void;
   /** Asks for the next piece: a number says how much is done, anything else is the answer. */
   readonly ask: () => Promise<unknown>;
   /** Whether a newer call took its place. */
@@ -284,13 +285,22 @@ export function createSimulator(port: Port, spares?: Spares): Simulator {
     askForPart: () => Promise<unknown>,
     stale: () => boolean,
     first: boolean,
+    ...scenarios: readonly Scenario[]
   ): Promise<T | undefined> =>
     new Promise((resolve, reject) => {
       // One piece at a time, and the world's takes long. What it has done is kept.
       pool?.stop();
+      const keys = scenarios.map(scenario => JSON.stringify(scenario));
+      let stopped = false;
       const job: Background = {
         ask: askForPart,
-        stale,
+        stale: () => stopped || stale(),
+        stop: key => {
+          if (keys.includes(key)) {
+            stopped = true;
+            resolve(undefined);
+          }
+        },
         resolve: value => resolve(value as T | undefined),
         reject,
       };
@@ -315,7 +325,11 @@ export function createSimulator(port: Port, spares?: Spares): Simulator {
     taxonomy: () => ask('taxonomy'),
     countries: () => ask('countries'),
     country: iso3 => ask('country', iso3),
-    run: (scenario, onProgress) => run(scenario, { onProgress }) as ReturnType<Simulator['run']>,
+    // A refinement may run for seconds in the background. It must not hold up the next foreground question.
+    run: (scenario, onProgress) =>
+      scenario.buyers === 'world'
+        ? askAndFollow({ onProgress }, 'run', scenario)
+        : (run(scenario, { onProgress }) as ReturnType<Simulator['run']>),
     world: (scenario, onProgress, onPart) => {
       const key = JSON.stringify(scenario);
       if (newestWorld?.key !== key) {
@@ -358,6 +372,7 @@ export function createSimulator(port: Port, spares?: Spares): Simulator {
               () => worldPart(scenario, () => mine !== newestRange),
               () => mine !== newestRange,
               true,
+              scenario,
             );
       }
       // The lines on screen come before any comparison.
@@ -365,6 +380,7 @@ export function createSimulator(port: Port, spares?: Spares): Simulator {
         () => ask('rangePart', scenario),
         () => mine !== newestRange,
         true,
+        scenario,
       );
     },
     rangeOfDifference: (scenario, other) => {
@@ -374,6 +390,8 @@ export function createSimulator(port: Port, spares?: Spares): Simulator {
         () => ask('differencePart', scenario, other),
         () => mine !== newestOther,
         false,
+        scenario,
+        other,
       );
     },
     contrast: (scenario, other) => {
@@ -382,12 +400,18 @@ export function createSimulator(port: Port, spares?: Spares): Simulator {
         () => ask('contrastPart', scenario, other),
         () => mine !== newestContrast,
         true,
+        scenario,
       );
     },
     runInWorld: (scenario, iso3, onProgress) =>
       askAndFollow({ onProgress }, 'runInWorld', scenario, iso3),
     cancel: scenario => {
       const key = JSON.stringify(scenario);
+      // A stopped graph stops requesting further range draws and comparisons too.
+      background.forEach(job => job.stop(key));
+      if (pool?.isFor(key)) {
+        pool.stop();
+      }
       // The worker stops the work at its next pause.
       ask('cancel', scenario).catch(() => undefined);
       run.drop(key);

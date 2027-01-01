@@ -18,7 +18,7 @@
     "pree2e": "npm run data --silent",
     "start": "npm run build --silent && vite preview --open",
     "dev": "vite",
-    "build": "vite build",
+    "build": "vite build && node scripts/build-data/prepareStories.ts",
     "preview": "vite preview",
     "types": "tsc -b",
     "lint": "node --max-old-space-size=6144 node_modules/eslint/bin/eslint.js . --max-warnings 0",

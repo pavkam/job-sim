@@ -47,6 +47,7 @@ interface Props {
   /** Shared by all graphs, so that they compare. */
   readonly scale: number;
   readonly workers: number | undefined;
+  readonly employed?: number | undefined;
   readonly where: Where | undefined;
   /** Someone came to change this curve, so it has the focus from the start. */
   readonly asked: boolean;
@@ -118,15 +119,28 @@ const LINE_NAMES: Readonly<Record<CurveId, string>> = {
   pay: 'Pay of new jobs',
 };
 
+const WORK_NAMES: typeof LINE_NAMES = {
+  lost: 'Work taken over',
+  created: 'New work',
+  pay: 'Pay of new work',
+};
+
 /** What the year shown does alone, and what the whole line comes to, or the year is taken for the total. */
-function describe(curves: GroupCurves, curve: CurveId, k: number): readonly [string, string?] {
+function describe(
+  curves: GroupCurves,
+  curve: CurveId,
+  k: number,
+  work: boolean,
+): readonly [string, string?] {
   if (curve === 'pay') {
-    return [`new jobs pay ${Math.round(curves.pay[k]! * 100)}% of the old pay`];
+    return [
+      `${work ? 'new work pays' : 'new jobs pay'} ${Math.round(curves.pay[k]! * 100)}% of the old pay`,
+    ];
   }
   const { values } = curves[curve];
   const all = totalOf(curve === 'lost' ? possibleLosses(values) : values);
   return [
-    `${sayPercent(values[k]!)} ${curve === 'lost' ? 'of jobs' : 'new jobs'}`,
+    `${sayPercent(values[k]!)} ${curve === 'lost' ? (work ? 'of work taken over' : 'of jobs') : work ? 'new work' : 'new jobs'}`,
     `All years: ${sayWhole(all)}`,
   ];
 }
@@ -139,23 +153,28 @@ interface CurveRow {
 }
 
 /** What can be set for one year. New jobs have number and pay together, because the line of a few jobs is too thin to hit. */
-function rowsOf(curves: GroupCurves, curve: CurveId, k: number): readonly CurveRow[] {
+function rowsOf(
+  curves: GroupCurves,
+  curve: CurveId,
+  k: number,
+  work: boolean,
+): readonly CurveRow[] {
   if (curve === 'lost') {
     return [
       {
         curve,
-        words: `${sayPercent(curves.lost.values[k]!)} of jobs`,
-        less: 'fewer jobs lost',
-        more: 'more jobs lost',
+        words: `${sayPercent(curves.lost.values[k]!)} ${work ? 'of work' : 'of jobs'}`,
+        less: work ? 'less work taken over' : 'fewer jobs lost',
+        more: work ? 'more work taken over' : 'more jobs lost',
       },
     ];
   }
   const jobs = curves.created.values[k]!;
   const created: CurveRow = {
     curve: 'created',
-    words: `${sayPercent(jobs)} new jobs`,
-    less: 'fewer new jobs',
-    more: 'more new jobs',
+    words: `${sayPercent(jobs)} ${work ? 'new work' : 'new jobs'}`,
+    less: work ? 'less new work' : 'fewer new jobs',
+    more: work ? 'more new work' : 'more new jobs',
   };
   return jobs === 0
     ? [created]
@@ -177,7 +196,9 @@ function averagePay({ created, pay }: GroupCurves): number {
 }
 
 function CurveGraphInner(props: Props) {
-  const { group, curves, from, to, scale, workers, where, asked } = props;
+  const { group, curves, from, to, scale, workers, where, asked, employed } = props;
+  const work = employed !== undefined;
+  const names = work ? WORK_NAMES : LINE_NAMES;
   const { onGrab, onChange, onRelease } = props;
   const span: Span = useMemo(() => ({ from, to }), [from, to]);
   const years = lengthOf(span);
@@ -498,7 +519,7 @@ function CurveGraphInner(props: Props) {
   const pointed = pulled ?? (drag ? null : (focus ?? kept ?? hover));
   const pointedAt = pointed && pointed.year >= from && pointed.year <= to ? pointed : null;
   const [pointedWords, allYears] = pointedAt
-    ? describe(curves, pointedAt.curve, pointedAt.year - from)
+    ? describe(curves, pointedAt.curve, pointedAt.year - from, work)
     : [];
   const chosen = pointedAt !== null && pointedAt === kept ? kept : null;
   const gridAt = wanted / 2;
@@ -515,11 +536,11 @@ function CurveGraphInner(props: Props) {
         data-line={curve}
         role="slider"
         tabIndex={0}
-        aria-label={`${LINE_NAMES[curve]}, ${name}. Left and right change the year, up and down the value of that year alone.`}
+        aria-label={`${names[curve]}, ${name}. Left and right change the year, up and down the value of that year alone.`}
         aria-valuemin={0}
         aria-valuemax={100}
         aria-valuenow={Math.round(value * 1000) / 10}
-        aria-valuetext={`${year}${curve === 'pay' ? '' : ' alone'}: ${describe(curves, curve, year - from).join('. ')}`}
+        aria-valuetext={`${year}${curve === 'pay' ? '' : ' alone'}: ${describe(curves, curve, year - from, work).join('. ')}`}
         onKeyDown={event => keyOnLine(event, curve)}
         onFocus={event => {
           if (event.currentTarget.matches(':focus-visible')) {
@@ -554,7 +575,7 @@ function CurveGraphInner(props: Props) {
         transform={`translate(${at} 0)`}
         role="slider"
         tabIndex={0}
-        aria-label={`${LINE_NAMES[curve]}, ${name}: ${edge === 'start' ? 'first' : 'last'} year. With Shift the whole line moves.`}
+        aria-label={`${names[curve]}, ${name}: ${edge === 'start' ? 'first' : 'last'} year. With Shift the whole line moves.`}
         aria-valuemin={from}
         aria-valuemax={to}
         aria-valuenow={year}
@@ -641,6 +662,7 @@ function CurveGraphInner(props: Props) {
           </span>
         )}
         <PresetMenu
+          labels={names}
           name={name}
           values={lost.values}
           onPick={(which, preset) => {
@@ -768,11 +790,19 @@ function CurveGraphInner(props: Props) {
       <footer>
         <p>
           <i className={styles.lostKey} />
-          <b>{sayWhole(lostTotal)}</b> of its jobs lost by {goneIn ?? lost.end}
+          <b>{sayWhole(lostTotal)}</b> {work ? 'of work taken over' : 'of its jobs lost'} by{' '}
+          {goneIn ?? lost.end}
         </p>
+        {work && (
+          <p>
+            <b>{sayPercent(lostTotal * employed)}</b> lose jobs,{' '}
+            <b>{sayPercent(lostTotal * (1 - employed))}</b> risk lower earnings
+          </p>
+        )}
         <p>
           <i className={styles.createdKey} />
-          <b>{sayWhole(createdTotal)}</b> new by {created.end}
+          <b>{work ? sayPercent(createdTotal * employed) : sayWhole(createdTotal)}</b>{' '}
+          {work ? 'in new jobs' : 'new'} by {created.end}
           {createdTotal > 0 && (
             <>
               , at <b>{Math.round(averagePay(curves) * 100)}%</b> of old pay
@@ -784,7 +814,7 @@ function CurveGraphInner(props: Props) {
         <YearLabel
           year={chosen.year}
           head={width < ROOM_FOR_ALONE ? String(chosen.year) : `${chosen.year} alone`}
-          rows={rowsOf(curves, chosen.curve, chosen.year - from).map(({ curve, ...row }) => ({
+          rows={rowsOf(curves, chosen.curve, chosen.year - from, work).map(({ curve, ...row }) => ({
             ...row,
             onStep: (by, first) => step(curve, chosen.year, by, { first }),
           }))}

@@ -1,4 +1,6 @@
 /** Prices, the bank that sets the rate, what the money is worth, and how buyers follow all that. */
+import { readMaterialRules, type ByMaterial } from '../../commodities';
+import { beginMaterials, materialsOf, MATERIALS_AS_BEFORE } from '../materials';
 import { factOf } from '../../../contract';
 import { calmingOf } from '../calming';
 import { ownCode, ownCurrency, type Currency } from '../currency';
@@ -57,6 +59,26 @@ export function beginPrices(
   // Where FIGARO has no table, the share of all goods used that is made abroad stands in, as for machines.
   const madeAbroad = clamp(setting.inputs.or(1 - kept, 'consumption_import_share'), 0, 1);
   const budgets = budgetsOf(country, start, taxonomy, madeAbroad, tenants?.pay, setting.inputs);
+  const trade = abroad?.materials;
+  const materialsHere =
+    trade && materialsOf(country, start, taxonomy, trade.net, budgets, setting.inputs);
+  const materials =
+    materialsHere &&
+    beginMaterials(materialsHere, {
+      consumption: start.consumption,
+      passOn: effects.of('cost_price_pass_through'),
+      within: PASSED_WITHIN,
+    });
+  const line = () => new Float64Array(months + 1);
+  const goods = trade && {
+    net: line(),
+    stateLoses: line(),
+    makersLose: line(),
+    usersSave: line(),
+    householdsSave: line(),
+  };
+  let current = MATERIALS_AS_BEFORE;
+  let wanted: ByMaterial = { fuel: 0, metals: 0, food: 0 };
   const kindPrices =
     budgets &&
     beginKindPrices(budgets, {
@@ -134,7 +156,27 @@ export function beginPrices(
     );
   }
   const goal = probe?.newRules?.priceGoal;
+  // Relative prices abroad are quoted in world goods. The money the country
+  // had at the end of the last month converts them to domestic prices once.
+  const settleMaterials = (month: number) => {
+    if (!trade || !materials || !goods) {
+      return;
+    }
+    const { fall } = trade;
+    const here = 1 / dealings.buysAbroad();
+    current = materials.step({
+      fuel: fall.fuel[month]! * here,
+      metals: fall.metals[month]! * here,
+      food: fall.food[month]! * here,
+    });
+    goods.net[month] = current.gain;
+    goods.stateLoses[month] = current.stateLoses;
+    goods.makersLose[month] = current.makersLose;
+    goods.usersSave[month] = current.usersSave;
+    goods.householdsSave[month] = current.cheaper * start.consumption;
+  };
   const currency = beginMoney(definition.money.currency, {
+    ...(materials && { materials: () => current.cheaper }),
     ...(probe?.newRules?.trust && { aim: inflationAim(country, scenario.from, setting.inputs) }),
     ...(goal?.where === country.iso3 && { priceGoal: { by: goal.by, believed: goal.believed } }),
     abroad: () => abroad?.bank,
@@ -195,6 +237,20 @@ export function beginPrices(
 
   return {
     kindPrices,
+    goods,
+    raw: () => current,
+    rawOrders: materialsHere && {
+      mining: taxonomy.sectors.findIndex(({ id }) => id === 'mining'),
+      farming: taxonomy.sectors.findIndex(({ id }) => id === 'agri'),
+      note: (orders: ByMaterial) => {
+        wanted = orders;
+      },
+    },
+    materialMarket: materialsHere && {
+      used: materialsHere.used,
+      rules: readMaterialRules(id => effects.of(id)),
+      wanted: () => wanted,
+    },
     currency,
     dealings,
     pull,
@@ -205,8 +261,9 @@ export function beginPrices(
         ownIncome?.buyers === 'one price'
           ? (work.paySaved * start.labourIncome) / (start.labourIncome - sumOf(ownIncome.start))
           : work.paySaved;
+      settleMaterials(month);
       last = currency.step(month, ownIncome ? { ...work, paySaved } : work, book);
-      kindPrices?.note(month, last.importsDearer);
+      kindPrices?.note(month, last.importsDearer, current.cheaperBy);
       return last;
     },
   };

@@ -75,7 +75,8 @@ export function beginStateActs(setup: StateActsSetup): StateActs {
         taxesLost:
           ownTaxes -
           book.change('taxRevenue', month) -
-          book.part('otherStateIncome', 'property', month),
+          book.part('otherStateIncome', 'property', month) -
+          book.part('otherStateIncome', 'fund', month),
         paysMore:
           book.change('welfareCost', month) +
           ownCut +

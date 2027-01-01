@@ -1,6 +1,6 @@
 /** Who sells to whom, so that what one country no longer buys is missing in the sales of the others. */
 import { needFact } from './model/readFacts';
-import { type Country } from '../contract';
+import { factOf, type Country } from '../contract';
 import { billedIn, oneWorldPrice, throughCosts, type Away } from './model/pull';
 
 export interface Trader {
@@ -21,16 +21,17 @@ export type PassOn = (importsLost: readonly number[]) => number[];
  * others import beyond that, in proportion.
  */
 function whoBuys(traders: readonly Trader[]): { sold: Float64Array[]; bought: number[] } {
-  const place = new Map(traders.map(({ country }, k) => [country.iso3, k]));
   const sold = traders.map(({ country, exports }) => {
     const known = new Float64Array(traders.length);
     const gdp = needFact(country, 'gdp');
-    for (const [key, { value }] of Object.entries(country.facts)) {
-      const buyer = key.startsWith('exports_to:') ? place.get(key.slice(11)) : undefined;
-      if (buyer !== undefined && traders[buyer]!.country !== country) {
-        known[buyer] = Math.max(0, value) * gdp;
+    traders.forEach(({ country: partner }, buyer) => {
+      if (partner !== country) {
+        const value = factOf(country, 'exports_to', partner.iso3)?.value;
+        if (value !== undefined) {
+          known[buyer] = Math.max(0, value) * gdp;
+        }
       }
-    }
+    });
     // Goods that only pass through a country can be more than what it counts as its own exports.
     const sum = known.reduce((a, b) => a + b, 0);
     return sum > exports ? known.map(value => (value * exports) / sum) : known;

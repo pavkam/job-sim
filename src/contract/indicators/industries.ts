@@ -183,7 +183,7 @@ export const INDUSTRIES = [
     unit: 'share',
     by: '',
     topic: 'economy',
-    need: 'app',
+    need: 'engine',
     what: 'How much of what mines and wells make is oil, gas and coal. The rest is ores, stone and sand',
   },
   {
@@ -191,7 +191,7 @@ export const INDUSTRIES = [
     unit: 'share',
     by: '',
     topic: 'economy',
-    need: 'app',
+    need: 'engine',
     what: 'What the state gets of all that mines and wells make, through taxes, fees, its own share and its companies',
   },
   {

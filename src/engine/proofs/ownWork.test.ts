@@ -112,6 +112,27 @@ describe('who works for themselves is laid off by nobody', () => {
     expect(failed).toEqual([]);
   });
 
+  it('the work taken over covers employees and the self-employed in every month', async () => {
+    for (const where of ['USA', 'DEU', 'BRA', 'IDN', 'IND', 'ETH']) {
+      const story = losing(where, 0.05);
+      const country = await library.country(where);
+      const { jobs0, employed } = await atStart(country);
+      const run = await runOf(story, country, { ...RULES, ownEarns: 'one price' });
+      const taken = run.ownWork!.workTaken!;
+      expect(taken.employees, where).toEqual(employed.ofGroup);
+      const all = jobs0.reduce((a, b) => a + b, 0);
+      for (let m = 0; m <= run.months; m++) {
+        const expected = all * 0.05 * Math.min(1, m / 12);
+        expect(taken.drawn[m], where).toBeCloseTo(expected, 5);
+        // The ledger reports whole employees. Nobody has had a job saved by a policy here.
+        expect(
+          Math.abs(run.metrics.jobsLostShock.values[m]! + taken.alone[m]! - expected),
+          where,
+        ).toBeLessThan(1);
+      }
+    }
+  });
+
   // Accounting: the jobs that a group loses are those that its kinds of business lose.
   it('W17 what the kinds of business lose adds up to what the group loses, in every country', async () => {
     for (const where of await places()) {

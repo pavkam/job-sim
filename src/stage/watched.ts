@@ -13,7 +13,7 @@ import type { Future } from '../curves/futures';
 import { scenarioFor } from '../curves/useScenario';
 import type { Setup } from '../share/code';
 import { passOn, withProgress, type Job } from '../world/progress';
-import { runFor, runInWorldFor, worldFor, type FirstMonths } from './runs';
+import { runFor, runInWorldFor, worldFor, storyIn, type FirstMonths } from './runs';
 import { isStopped, stop, type Question } from './stopped';
 
 export interface Watched {
@@ -45,7 +45,7 @@ function firstQuestion(watched: Watched): Question {
   const { iso3, setup } = watched;
   return iso3 === WORLD
     ? { kind: 'world', scenario: scenarioFor(iso3, setup) }
-    : { kind: 'run', scenario: scenarioFor(iso3, setup, setup.draft, policyFor(watched)) };
+    : { kind: 'run', scenario: storyIn(scenarioFor(iso3, setup, setup.draft, policyFor(watched))) };
 }
 
 /** The one beside it: another country, the same without the answer, or another future. */
@@ -53,12 +53,14 @@ function secondQuestion(watched: Watched): Question | null {
   const { iso3, within, setup, other } = watched;
   const country = besideFor(watched);
   if (country) {
-    return { kind: 'run', scenario: scenarioFor(country, setup) };
+    return { kind: 'run', scenario: storyIn(scenarioFor(country, setup)) };
   }
   if (policyFor(watched)) {
-    return { kind: 'run', scenario: scenarioFor(iso3, setup) };
+    return { kind: 'run', scenario: storyIn(scenarioFor(iso3, setup)) };
   }
-  return other && !within ? { kind: 'run', scenario: scenarioFor(iso3, other, setup.draft) } : null;
+  return other && !within
+    ? { kind: 'run', scenario: storyIn(scenarioFor(iso3, other, setup.draft)) }
+    : null;
 }
 
 /** Whether someone went back while it was worked out. */

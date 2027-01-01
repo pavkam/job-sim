@@ -37,6 +37,7 @@ export interface PayGoes {
   readonly stolen: number;
   /** The same for what companies gain on what they buy and sell abroad when the country's money is worth more. */
   readonly moneys: number;
+  readonly materials: number;
 }
 
 /** What companies have less because more is stolen than at the start. */
@@ -75,6 +76,7 @@ export function wherePayGoes(run: Run, month: number, ownedAbroad: number): PayG
     subsidies: -part(run, 'profits', 'policy', month),
     stolen: stolenFrom(run, month),
     moneys: 0 - part(run, 'profits', 'moneys', month),
+    materials: -part(run, 'profits', 'materials', month) - part(run, 'profits', 'makers', month),
   };
 }
 
@@ -143,6 +145,8 @@ export function lendingOf(run: Run, month: number, bought: BoughtAtStart): Lendi
   const interestReceived = part(run, 'interestHere', 'abroad', month);
   const border = run.markets?.border;
   const paidAway = border && typeof border !== 'string' ? border.premium[month]! : 0;
+  const mining = part(run, 'taxRevenue', 'materials', month);
+  const fund = part(run, 'budgetBalance', 'fund', month);
   const propertyHere = run.distributions?.fromHere[month] ?? 0;
   const propertyAway = part(run, 'budgetBalance', 'property', month) - propertyHere;
   const undelivered = both > 0 ? (-part(run, 'gdp', 'missing', month) * forState) / both : 0;
@@ -153,7 +157,7 @@ export function lendingOf(run: Run, month: number, bought: BoughtAtStart): Lendi
       of('labourIncome') +
       of('profits') +
       stolenFrom(run, month) -
-      of('taxRevenue') +
+      (of('taxRevenue') - mining) +
       of('welfareCost') +
       levy +
       transfers -
@@ -161,7 +165,7 @@ export function lendingOf(run: Run, month: number, bought: BoughtAtStart): Lendi
       of('investment') -
       (run.markets?.households[month] ?? 0) -
       (run.markets?.investors[month] ?? 0),
-    state: of('budgetBalance'),
+    state: of('budgetBalance') - fund,
     abroad: ['abroad', 'imports', 'machines', 'missing'].reduce(
       (sum, cause) => sum + part(run, 'gdp', cause, month),
       // What lenders abroad get in interest leaves the country, as what is bought there does.
@@ -170,6 +174,9 @@ export function lendingOf(run: Run, month: number, bought: BoughtAtStart): Lendi
         interestReceived -
         of('interestAbroad') +
         part(run, 'profits', 'moneys', month) +
+        mining +
+        part(run, 'profits', 'materials', month) +
+        part(run, 'profits', 'makers', month) +
         (run.markets?.abroad[month] ?? 0) -
         paidAway,
     ),

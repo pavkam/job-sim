@@ -80,7 +80,7 @@ export const ABROAD = [
     // fuel, metals (ores and metals other than steel, without gold) and food. Add them up for all of it.
     by: 'good',
     topic: 'economy',
-    need: 'app',
+    need: 'engine',
     what: 'Share of everything sold abroad, services too, that is fuel, metal or food, which have one price in the whole world',
   },
   {
@@ -88,7 +88,7 @@ export const ABROAD = [
     unit: 'share',
     by: 'good',
     topic: 'economy',
-    need: 'app',
+    need: 'engine',
     what: 'Share of everything bought abroad, services too, that is fuel, metal or food, which have one price in the whole world',
   },
   {

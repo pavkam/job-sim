@@ -1303,6 +1303,24 @@
   padding-top: var(--bar-height);
 }
 
+.route:has(> .buyers) {
+  display: flex;
+  flex-direction: column;
+}
+.route:has(> .buyers) .watch {
+  height: auto;
+  flex: 1;
+}
+.buyers {
+  margin: 0;
+  padding: var(--space-1) var(--space-2);
+  background: var(--plate);
+  color: var(--ink);
+  text-align: center;
+  text-wrap: balance;
+  font-size: var(--text-s);
+}
+
 /* After a wait the picture fades in. A quick run changes over with its screen (src/app/Travel.tsx). */
 .route[data-waited='true'] .watch {
   animation: appear var(--medium) both;

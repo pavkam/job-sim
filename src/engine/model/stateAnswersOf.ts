@@ -10,10 +10,14 @@ import type { StateLaw } from './stateAnswers';
 const NEEDS = ['trend_growth_real', 'inflation_expected', 'slump_months'] as const;
 
 /** What this country lacks, in facts or in rules of ours. Empty where the rule can be turned on. */
-export function stateAnswersLack(country: Country): string[] {
+export function stateAnswersLack(country: Country, fundKnown = false): string[] {
   const facts = NEEDS.filter(id => factOf(country, id) === undefined);
-  // What a fund carries has a rule (stateFund.ts) that no run uses yet. Without it a state with one would cut what its fund pays.
-  const fund = Object.keys(country.facts).some(key => key.startsWith('swf_in_rule'));
+  // Without a linked market and known fund a state would cut what its fund pays.
+  const fund =
+    !fundKnown &&
+    Object.keys(country.facts).some(
+      key => key.startsWith('swf_in_rule:') && key !== 'swf_in_rule:none',
+    );
   return [...facts, ...(fund ? ['what its fund pays'] : [])];
 }
 
@@ -26,8 +30,12 @@ export interface StateAnswersHere {
 }
 
 /** Undefined where something is missing. */
-export function stateAnswersOf(country: Country, closes: Closes): StateAnswersHere | undefined {
-  if (stateAnswersLack(country).length > 0) {
+export function stateAnswersOf(
+  country: Country,
+  closes: Closes,
+  fundKnown = false,
+): StateAnswersHere | undefined {
+  if (stateAnswersLack(country, fundKnown).length > 0) {
     return undefined;
   }
   const value = (id: (typeof NEEDS)[number]): number => factOf(country, id)!.value;

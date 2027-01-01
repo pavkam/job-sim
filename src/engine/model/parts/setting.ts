@@ -24,6 +24,8 @@ import { startingHere, startingLacks } from '../startingOwnOf';
 import { splitHere } from '../closingOf';
 import { employedOf } from '../ownWork';
 import { readRules } from '../rules';
+import { fundHere } from '../fundHere';
+import { productionOf } from '../materials';
 import { beginStateActs } from '../stateActs';
 import { stateAnswersLack, stateAnswersOf } from '../stateAnswersOf';
 import { higherBy, shopTaxes } from '../taxation';
@@ -178,6 +180,9 @@ export function settingOf(given: Given) {
         })
       : undefined;
   /** Under the new rules only: the places of each kind of business, open and shut. */
+  if (probe?.newRules?.businessTerms && !(probe.newRules.closing && employed)) {
+    throw new Error('Commercial leases and supplier credit need whole places and ownWork');
+  }
   const doors =
     probe?.newRules?.closing && employed
       ? beginOpenDoors({
@@ -192,6 +197,9 @@ export function settingOf(given: Given) {
           uncounted: probe.newRules.uncounted,
           debtsBySize: probe.newRules.debtsBySize,
           lostOfDebt: e.bankLoss,
+          ...(probe.newRules.businessTerms && {
+            contracts: { terms: probe.newRules.businessTerms, vacancy: atStart.vacancy0 },
+          }),
         })
       : undefined;
   /** Under the new rules only: the part of what a kind of business makes that needs its people. */
@@ -322,7 +330,17 @@ export function settingOf(given: Given) {
   if (probe?.newRules?.debtFalls && !closes) {
     throw new Error('Counting interest as debt falls needs a state that answers');
   }
-  const answers = closes && stateAnswersOf(country, closes);
+  const extraction =
+    given.abroad?.materials && productionOf(start, taxonomy, given.abroad.materials.net, inputs);
+  const fund =
+    extraction &&
+    fundHere(
+      inputs,
+      gdp0,
+      extraction.state * (extraction.made.fuel + extraction.made.metals),
+      months,
+    );
+  const answers = closes && stateAnswersOf(country, closes, !!fund);
   if (
     answers &&
     Object.keys(country.facts).some(key => key.startsWith('budget_rule_years:union|'))
@@ -336,7 +354,7 @@ export function settingOf(given: Given) {
   }
   if (closes && (!answers || !probe?.newRules?.rate)) {
     throw new Error(
-      `${country.iso3} lacks what the state's answer goes by: ${stateAnswersLack(country).join(', ') || 'what lenders expect of the rate'}`,
+      `${country.iso3} lacks what the state's answer goes by: ${stateAnswersLack(country, !!fund).join(', ') || 'what lenders expect of the rate'}`,
     );
   }
   /** Under the new rules only: a state that closes its books. */
@@ -448,6 +466,7 @@ export function settingOf(given: Given) {
 
   return {
     ...given,
+    fund,
     inputs,
     ...atStart,
     markets:

@@ -22,6 +22,7 @@ import { rememberView } from '../deep/memory';
 import { groupShortName } from '../design/tokens';
 import { Chance, ChangeBar, Level, mostOf, sayLeft, sayPercent, Share } from '../design/values';
 import { useSheet, useSheetState } from '../provenance/openSheet';
+import { WorkSplit } from './WorkSplit';
 import { Caption } from './Caption';
 import { StageClock } from './clock';
 import { CountryGround } from './CountryGround';
@@ -564,7 +565,10 @@ function Mood({
   return (
     <dl className={styles.mood} data-stacked={stacked} data-tight={tight}>
       <div data-spoken={employed} data-informal={informal}>
-        <dt>Working people{info('employed', 'Working people')}</dt>
+        <dt>
+          <WorkSplit run={run} entry={entry} />
+          {info('employed', 'Working people')}
+        </dt>
         <dd>
           {other?.iso3 === undefined ? (
             <Share

@@ -65,6 +65,7 @@ test.each([
         kept === byAverage ||
         !(['tax_by_type', 'tax_average_pay'].includes(indicator) || /^s\d+$/.test(category)),
     );
+    expect(traced.steps.at(-1)?.formula).toContain('average pay at the start (2027)');
     expect(named.length > facts.length).toBe(kept === byLaw);
     expect(traced.steps.map(({ name }) => name)).toEqual([
       'People who live from a pension',

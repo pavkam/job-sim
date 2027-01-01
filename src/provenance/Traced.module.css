@@ -37,3 +37,21 @@
 .whole {
   margin: var(--space-2) 0 0;
 }
+
+.complete {
+  container-type: inline-size;
+}
+.compact {
+  display: none;
+}
+@container (max-width: 27rem) {
+  .display {
+    display: none;
+  }
+  .compact {
+    display: block;
+    line-height: var(--lead-m);
+    overflow-wrap: anywhere;
+    font-variant-numeric: tabular-nums;
+  }
+}

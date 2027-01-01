@@ -22,6 +22,7 @@ const breathe = (): Promise<void> =>
     const channel = new MessageChannel();
     channel.port1.onmessage = () => {
       channel.port1.close();
+      channel.port2.close();
       resolve();
     };
     channel.port2.postMessage(undefined);
@@ -30,6 +31,9 @@ const breathe = (): Promise<void> =>
 export function paceFor(cancelled: () => boolean, between = BETWEEN): Pace {
   let done = 0;
   return async work => {
+    if (cancelled()) {
+      throw new Cancelled();
+    }
     done += work;
     if (done < between) {
       return;

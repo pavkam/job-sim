@@ -162,7 +162,7 @@ const REASONS: Readonly<Record<string, string>> = {
   'average_pay ilostat_earnings':
     'It is a survey that can leave out informal work or count part-time and net pay. Which of these it is here, we haven’t found out',
   'average_pay team_labour_groups':
-    'It is what a worker costs the company, which is more than the pay',
+    'The second source counts the full cost of employing a worker, including what the company pays on top of wages',
   'suicide_rate eurostat_causes_of_death': 'It counts only the deaths registered as suicide',
   'participation_rate worldbank_wdi_via_data360': 'It is an earlier edition of the same estimates',
   'employment worldbank_wdi_via_data360': 'It is an earlier edition of the same estimates',
@@ -184,7 +184,6 @@ const SIGNS: Readonly<Record<CheckRecord['result'], Sign>> = {
 };
 
 export const sentenceCase = (value: string) => value.charAt(0).toUpperCase() + value.slice(1);
-const small = (value: string) => value.charAt(0).toLowerCase() + value.slice(1);
 
 /** Our notes begin with a small letter or end without a point here and there. */
 export function sentence(text: string): string {
@@ -411,7 +410,7 @@ function lineOf(record: FactRecord, check: CheckRecord): CheckLine {
             known === 'open'
               ? ', reason not found'
               : reason
-                ? `: ${small(reason)}`
+                ? '. ' + reason
                 : known === 'agrees'
                   ? ', within what this check allows'
                   : ', for a known reason'

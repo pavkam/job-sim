@@ -7,15 +7,13 @@ import type { LineId, ReadyId } from './shape';
 
 interface Props {
   readonly name: string;
+  readonly labels?: Readonly<Record<LineId, string>>;
   /** Jobs lost in each year. The button shows this shape. */
   readonly values: readonly number[];
   readonly onPick: (which: LineId, preset: ReadyId) => void;
 }
 
-const LINES: readonly (readonly [LineId, string])[] = [
-  ['lost', 'Jobs lost'],
-  ['created', 'New jobs'],
-];
+const LINES: readonly LineId[] = ['lost', 'created'];
 
 /** The shape of a curve, 20 wide, whatever its height. */
 function shapeOf(values: readonly number[]): string {
@@ -28,7 +26,12 @@ function shapeOf(values: readonly number[]): string {
 }
 
 /** Ready-made curves for one group. */
-export function PresetMenu({ name, values, onPick }: Props) {
+export function PresetMenu({
+  name,
+  values,
+  onPick,
+  labels = { lost: 'Jobs lost', created: 'New jobs' },
+}: Props) {
   const [open, setOpen] = useState<'down' | 'up' | null>(null);
   const boxRef = useRef<HTMLDivElement>(null);
   const buttonRef = useRef<HTMLButtonElement>(null);
@@ -79,10 +82,10 @@ export function PresetMenu({ name, values, onPick }: Props) {
       </button>
       {open && (
         <div className={styles.menuSheet} data-opens={open}>
-          {LINES.map(([which, label]) => (
-            <div key={which} role="group" aria-label={label}>
+          {LINES.map(which => (
+            <div key={which} role="group" aria-label={labels[which]}>
               <div className={styles.menuHead}>
-                <h4>{label}</h4>
+                <h4>{labels[which]}</h4>
                 <PresetButton preset="none" which={which} onPick={id => onPick(which, id)} />
               </div>
               <div className={styles.presets}>

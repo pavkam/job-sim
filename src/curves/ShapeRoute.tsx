@@ -19,7 +19,7 @@ export function ShapeRoute() {
       : undefined;
   }, [country]);
 
-  const { busy, watch } = useWatch(iso3);
+  const { busy, watch, employees } = useWatch(iso3);
 
   if (country?.cannotRun) {
     // Nobody knows how many people work there. Its own page shows what is known.
@@ -30,6 +30,7 @@ export function ShapeRoute() {
       focusOn={asked !== undefined && isGroup(asked) ? asked : undefined}
       startWith={state?.line === 'created' ? 'created' : 'lost'}
       busy={busy}
+      employees={employees}
       workers={workers}
       where={country}
       onWatch={watch}

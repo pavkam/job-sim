@@ -12,6 +12,7 @@ import { StoryMenu } from './StoryMenu';
 import { useScenario } from './useScenario';
 
 interface Props {
+  readonly employees?: Float64Array | undefined;
   readonly workers?: Readonly<Record<GroupId, number>> | undefined;
   readonly where?: Country | undefined;
   /** The run is being computed, and the next screen comes as soon as it is there. */
@@ -26,7 +27,15 @@ interface Props {
 const SHORTEST = 3;
 
 /** Shape the shock: eight curves, three dials, and the button that starts it. Fills its parent. */
-export function ShapeScreen({ workers, where, busy = false, focusOn, startWith, onWatch }: Props) {
+export function ShapeScreen({
+  employees,
+  workers,
+  where,
+  busy = false,
+  focusOn,
+  startWith,
+  onWatch,
+}: Props) {
   const { curves, dispatch, outputKept, setOutputKept, benefits, setBenefits } = useScenario();
   const { from, to } = curves.draft;
   const output = outputWords(outputKept);
@@ -48,8 +57,11 @@ export function ShapeScreen({ workers, where, busy = false, focusOn, startWith, 
           </button>
           <StoryMenu curves={curves} iso3={where?.iso3 ?? WORLD} workers={workers} />
           <p>
-            The dark area is the jobs lost in each year: pull it down, or draw along it. Yellow is
-            new jobs: pull it up. Solid yellow is what they pay. Click a year to set only that one.
+            This story happens everywhere.{' '}
+            {employees
+              ? 'Pull down for work machines take over. Employees lose jobs. People who work for themselves can earn less. Pull yellow up for new work.'
+              : 'Pull the dark area down for jobs lost, yellow up for new jobs.'}{' '}
+            Solid yellow shows their pay. Click a year to change it alone.
           </p>
         </header>
         <CurveBoard
@@ -57,6 +69,7 @@ export function ShapeScreen({ workers, where, busy = false, focusOn, startWith, 
           startWith={startWith}
           curves={curves}
           dispatch={dispatch}
+          employees={employees}
           workers={workers}
           where={where}
         />

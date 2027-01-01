@@ -147,6 +147,10 @@ export interface TradeNow {
   readonly exportsLostInAll: number;
   /** Extra receipts on local sales to foreign buyers, less missing deliveries and extra purchases abroad. */
   readonly extraTrade?: number;
+  /** Terms of trade enter national wealth in full, even if a fund saves them abroad. */
+  readonly rawGain?: number;
+  /** The lasting part that is actually converted into domestic money. */
+  readonly toExchange?: number;
   readonly importsLostInAll: number;
   /** What the worth of the money alone saves on all that is bought abroad and adds to what is sold there, see `gainByMoney`. */
   readonly byMoney: number;
@@ -214,6 +218,8 @@ export function beginAccount(setup: AccountSetup): Account {
       importsInSlump,
       exportsLostInAll,
       extraTrade = 0,
+      rawGain = 0,
+      toExchange = 0,
       importsLostInAll,
       machinesPaid,
       profitsFromAbroad,
@@ -233,6 +239,7 @@ export function beginAccount(setup: AccountSetup): Account {
           paid -
           machinesPaid +
           byMoney +
+          rawGain +
           profitsFromAbroad +
           interestFromAbroad +
           lessGrowth * at.saved +
@@ -244,6 +251,7 @@ export function beginAccount(setup: AccountSetup): Account {
         setup.exports * (exportsLost - exportsInSlump) -
         machinesPaid +
         extraTrade +
+        toExchange +
         profitsFromAbroad +
         profitsReturning +
         interestFromAbroad +

@@ -1,3 +1,4 @@
+import { MATERIAL_EFFECTS } from '../commodities';
 /**
  * Money: prices, and what the rate of the central bank does. A country's currency is an object that brings its bank's rule along
  * (currency.ts, centralBank.ts). Prices move along a flat Phillips curve, the bank says what rate it wishes, and spending and
@@ -156,6 +157,7 @@ export interface MoneySetup {
    * By how much of its price a dollar of what households buy costs less to make than at the start, before companies keep a part:
    * because fewer people make it, and because pay is lower by `paySaved` dollars a year in all. Without it, by the size of GDP.
    */
+  readonly materials?: () => number;
   readonly inPrices?: (paySaved: number) => { readonly machines: number; readonly pay: number };
   /** Of what households buy, the share made at home, 1 without it. Only that part gets cheaper when costs here fall. */
   readonly madeAtHome?: number;
@@ -262,6 +264,11 @@ const RATE_CAUSES = {
   },
 } as const;
 const PRICE_CAUSES = {
+  materials: {
+    up: 'Fuel, ores and food cost more in the world',
+    down: 'Fuel, ores and food cost less in the world',
+    effects: [...MATERIAL_EFFECTS, 'cost_price_pass_through'],
+  },
   shop: {
     up: 'Taxes raise the price buyers pay',
     down: 'Tax cuts lower the price buyers pay',
@@ -360,6 +367,7 @@ function moving(
     dearer: 0,
     /** The same because pay is lower. */
     cheaperByPay: 0,
+    materials: 0,
     /** Whether a floor has made this bank and the others differ. */
     parted: false,
   };
@@ -409,11 +417,12 @@ function moving(
     pay: line(),
     costs: line(),
     imports: line(),
+    materials: line(),
     level: line(),
     rents: line(),
     shop: line(),
   };
-  const sums = { slack: 0, expectations: 0, pay: 0, costs: 0, imports: 0, level: 0 };
+  const sums = { slack: 0, expectations: 0, pay: 0, costs: 0, imports: 0, materials: 0, level: 0 };
   let told = QUIET;
   let previousPay = 1;
   const proposal = kind === 'target' && bank.moves ? setup.priceGoal : undefined;
@@ -486,7 +495,7 @@ function moving(
     const home = setup.madeAtHome ?? 1;
     const levelAt = (cheaper: number, dearer = 0): number =>
       Math.max(0.01, 1 - cheaper + (1 - home) * dearer);
-    const levelNow = (): number => levelAt(at.cheaper + at.cheaperByPay, at.dearer);
+    const levelNow = (): number => levelAt(at.cheaper + at.cheaperByPay + at.materials, at.dearer);
     const share = (dollars: number): number => (gdp0 > 0 ? (home * dollars) / gdp0 : 0);
     const less = setup.inPrices?.(paySaved) ?? {
       machines: share(Math.max(0, setup.savedPay?.() ?? 0)),
@@ -523,12 +532,15 @@ function moving(
     // What prices did here is in its worth too, and those are paid with money of the same worth, so only the rest counts.
     const buysAbroad = setup.buysAbroad?.() ?? value;
     at.dearer += (e.passOn * (1 / buysAbroad - 1) - at.dearer) / PASSED_WITHIN;
+    const withImports = levelNow();
+    const imports = (withImports / costsNow) ** 12 - 1;
+    at.materials = setup.materials?.() ?? 0;
     const costLevel = levelNow();
-    const imports = (costLevel / costsNow) ** 12 - 1;
+    const materials = (costLevel / withImports) ** 12 - 1;
     /** What is made here alone costs this much of the start to make. */
     const homeCost = levelAt(at.cheaper + at.cheaperByPay);
     /** The rise of everything but rent. */
-    const inflation = at.expected + pushed + follows + byPay + costs + imports;
+    const inflation = at.expected + pushed + follows + byPay + costs + imports + materials;
     const before = at.priceLevel;
     const allBefore = before * at.withRents;
     at.priceLevel *= (1 + inflation) ** (1 / 12);
@@ -550,6 +562,7 @@ function moving(
       sums.pay += (rise * byPay) / inflation;
       sums.costs += (rise * costs) / inflation;
       sums.imports += (rise * imports) / inflation;
+      sums.materials += (rise * materials) / inflation;
       sums.level += (rise * follows) / inflation;
     }
     const { together, anchor } = setup.abroad?.() ?? {};
@@ -612,6 +625,7 @@ function moving(
       parts.pay[month] = sums.pay;
       parts.costs[month] = sums.costs;
       parts.imports[month] = sums.imports;
+      parts.materials[month] = sums.materials;
       parts.level[month] = sums.level;
       parts.rents[month] = at.priceLevel * (withRents - 1) * (setup.pricesTimes ?? 1);
       costLevels[month] = costLevel;
@@ -685,9 +699,9 @@ function moving(
     // Where a money goes by the path, everybody also knows that what lenders pay for its interest comes down again.
     const expectedReal = inGoods(
       tradeMonths === undefined
-        ? { byCosts: follows + byPay + costs + imports }
+        ? { byCosts: follows + byPay + costs + imports + materials }
         : {
-            byCosts: follows + byPay + costs,
+            byCosts: follows + byPay + costs + materials,
             byImports: importsAhead({
               buysAbroad,
               forInterest: setup.forInterest?.() ?? 0,
@@ -732,7 +746,9 @@ function moving(
       if (lowest === undefined) {
         // Against what is made here. What imports do to prices follows from the money: counted here, a dearer money would make itself
         // dearer still.
-        const { rateMoved, inflationMoved } = inGoods({ byCosts: follows + byPay + costs })!;
+        const { rateMoved, inflationMoved } = inGoods({
+          byCosts: follows + byPay + costs + materials,
+        })!;
         const upTo = (month: number): number =>
           month === 0 ? 0 : month * (rateMoved(month / 12) - inflationMoved(month / 12));
         interest = gapAhead(
@@ -842,6 +858,7 @@ function moving(
           cause('expectations', PRICE_CAUSES.expectations, parts.expectations),
           cause('costs', PRICE_CAUSES.costs, parts.costs),
           cause('imports', PRICE_CAUSES.imports, parts.imports),
+          ...(setup.materials ? [cause('materials', PRICE_CAUSES.materials, parts.materials)] : []),
           // A country with a money for itself has nobody to be level with.
           ...(kind === 'target' || kind === 'unknown'
             ? []

@@ -237,6 +237,8 @@ export function beginDealings({
     machinesPaid: number,
     interestFromAbroad: number,
     extraTrade = 0,
+    rawGain = 0,
+    fundReleases = 0,
   ): void => {
     const exportsLost =
       missing && start.exports > 0
@@ -255,11 +257,16 @@ export function beginDealings({
       owedLater += (paidNormally * missingImports - owedLater) / e.payoutMonths;
     }
     const parts = start.imports > 0 ? (start.exports * (1 - kept)) / start.imports : 0;
+    const slump = abroad?.exportsInSlump?.[month] ?? 0;
+    const lasts = exportsLost > 0 ? clamp(1 - slump / exportsLost, 0, 1) : 1;
     account.step({
+      rawGain,
+      // Receipts kept in foreign assets never pass through the currency market.
+      toExchange: (rawGain + fundReleases) * lasts,
       exportsLost,
       // The parts from abroad in what is sold more or less because of prices.
       importsLost: byDemand + (exportsLost - lostAbroad) * parts,
-      exportsInSlump: abroad?.exportsInSlump?.[month] ?? 0,
+      exportsInSlump: slump,
       importsInSlump: importsInSlump(),
       exportsLostInAll: lostAbroad,
       extraTrade,

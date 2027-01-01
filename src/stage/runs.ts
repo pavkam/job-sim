@@ -1,5 +1,14 @@
 /** Runs that were computed a moment ago: Shape begins before Watch opens, and two futures are shown side by side. */
-import type { Contrast, Iso3, Ranges, Run, Scenario, Simulator, WorldRun } from '../contract';
+import {
+  WORLD,
+  type Contrast,
+  type Iso3,
+  type Ranges,
+  type Run,
+  type Scenario,
+  type Simulator,
+  type WorldRun,
+} from '../contract';
 import { countryShape } from '../map/countryShape';
 import { tellsLike, withProgress, type Job, type Tell } from '../world/progress';
 
@@ -50,6 +59,14 @@ export const runFor = remembering<Run>(async (tell, simulator, scenario) => {
   await Promise.all([run, outline]);
   return run;
 });
+
+export const storyIn = (scenario: Scenario): Scenario =>
+  scenario.where === WORLD ? scenario : { ...scenario, buyers: 'first' };
+
+/** The complete answer replaces the quick one in place. The same promise may already be under way from Shape. */
+export function refine(simulator: Simulator, run: Run): Promise<Run | undefined> {
+  return runFor(simulator, { ...run.scenario, buyers: 'world' });
+}
 
 /** How far the lines of a run may be off. It takes seconds, and the simulator puts everything else first. */
 export const rangeFor = remembering<Ranges>((_, simulator, scenario) => simulator.range(scenario));

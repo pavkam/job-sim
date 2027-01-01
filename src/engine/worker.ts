@@ -1,9 +1,15 @@
+import { savedStories } from './data/stories';
+import { STAMP } from '../share/stamp';
 import { download } from './data/download';
 import { createHost } from './host';
 import type { Progress, WorldRun } from '../contract';
 import type { Call, Request, Response } from './messages';
 
-const host = createHost(path => download(path, name => fetch(new URL(name, self.name))));
+const get = (name: string) => fetch(new URL(name, self.name));
+const host = createHost(
+  path => download(path, get),
+  import.meta.env.PROD ? savedStories(path => download(path, get, []), STAMP) : undefined,
+);
 
 /** How many arguments come before the report, for the calls that have one. */
 const FOLLOWED: Partial<Record<Call, number>> = { run: 1, world: 1, runInWorld: 2 };

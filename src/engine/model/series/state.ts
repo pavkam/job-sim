@@ -1,4 +1,5 @@
 /** What the state takes in, spends and owes: what moves each series, which facts it starts from, and which studies it is only held against. */
+import { MATERIAL_EFFECTS } from '../../commodities';
 import type { Causes, Facts } from './cause';
 import { SUPPORT, LEFT_FOR_GOOD, TAX_LAW, WHO_RENTS, STATE_DEBT } from './facts';
 import { PLACE_EFFECTS } from './places';
@@ -79,6 +80,17 @@ export const STATE_CAUSES = {
   ],
   otherStateIncome: [
     {
+      id: 'materials',
+      up: 'The state receives more from mines and wells',
+      down: 'The state receives less from mines and wells',
+      effects: MATERIAL_EFFECTS,
+    },
+    {
+      id: 'fund',
+      up: 'The state keeps more for its budget through its fund',
+      down: 'The state sets more aside in its fund',
+    },
+    {
       id: 'property',
       up: 'The state receives more income from its investments',
       down: 'The state receives less income from its investments',
@@ -110,6 +122,12 @@ export const STATE_CAUSES = {
     },
   ],
   taxRevenue: [
+    {
+      id: 'materials',
+      up: 'The state receives more from mines and wells',
+      down: 'The state receives less from mines and wells',
+      effects: MATERIAL_EFFECTS,
+    },
     {
       id: 'pay',
       up: 'More tax comes from pay',
@@ -307,6 +325,11 @@ export const STATE_CAUSES = {
     },
   ],
   budgetBalance: [
+    {
+      id: 'fund',
+      up: 'The state keeps more for its budget through its fund',
+      down: 'The state sets more aside in its fund',
+    },
     {
       id: 'property',
       up: 'The state receives more income from its investments',

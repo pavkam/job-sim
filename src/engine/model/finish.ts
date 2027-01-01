@@ -1,6 +1,9 @@
 /** What a run hands out: whole people, series with their causes, and what lies beyond what anyone has seen. */
 import {
+  effectiveShares,
   GROUP_IDS,
+  type WorkTaken,
+  type Scenario,
   shareOut,
   type GroupId,
   type GroupSeries,
@@ -26,6 +29,34 @@ import type { Setting } from './parts/setting';
 const GROUPS = GROUP_IDS.length;
 
 /** The parts of a run, which keep what they did by month: index 0 is the start. */
+/** Read the same capped annual curves as the labour market. A job saved by
+ * shorter hours remains in the drawing but never counts as a dismissal. */
+function workTaken(
+  scenario: Scenario,
+  jobs: Float64Array,
+  employees: Float64Array,
+  until: number,
+): WorkTaken {
+  const drawn = new Float64Array(until + 1);
+  const alone = new Float64Array(until + 1);
+  GROUP_IDS.forEach((id, g) => {
+    const shares = effectiveShares(scenario, id, 'lost');
+    let share = 0;
+    for (let m = 1; m <= until; m++) {
+      const year = Math.floor((m - 1) / 12);
+      const inYear = shares[year]!;
+      const month = ((m - 1) % 12) + 1;
+      const here = jobs[g]! * (share + (inYear * month) / 12);
+      drawn[m]! += here;
+      alone[m]! += here * (1 - employees[g]!);
+      if (month === 12) {
+        share += inYear;
+      }
+    }
+  });
+  return { employees: employees.slice(), drawn, alone };
+}
+
 export interface Parts {
   readonly setting: Setting;
   readonly labour: Labour;
@@ -145,6 +176,7 @@ export function finishRun(
   const ownWork = ownPay &&
     employed && {
       people: sumOf(employed.forThemselves),
+      ...(setting.ownIncome && { workTaken: workTaken(scenario, jobs0, employed.ofGroup, until) }),
       ...((setting.ownLeaves || setting.starting) && { still: cut(labour.aloneOut) }),
       earned: plain(cut(ownOut)),
       employees: plain(
@@ -201,6 +233,7 @@ export function finishRun(
         { pay: cut(groupPay[g]!), marketPay: cut(groupMarketPay[g]!) } satisfies GroupSeries,
       ]),
     ) as Record<GroupId, GroupSeries>,
+    ...(households.sharing && { sharing: households.sharing }),
     fifths: incomes.fifths.map(cut),
     ...(society.giniAll && { giniAll: cutSeries(society.giniAll) }),
     ...(setting.loansHere && {
@@ -213,6 +246,32 @@ export function finishRun(
     }),
     ...(setting.start.farms && { farms: setting.start.farms }),
     ...(ownWork && { ownWork }),
+    ...(setting.fund && {
+      fund: {
+        ...setting.fund.record,
+        size: cut(setting.fund.record.size),
+        holdsLess: cut(setting.fund.record.holdsLess),
+        goesInLess: cut(setting.fund.record.goesInLess),
+        comesOutMore: cut(setting.fund.record.comesOutMore),
+        earnsLess: cut(setting.fund.record.earnsLess),
+        budgetFeels: cut(setting.fund.record.budgetFeels),
+      },
+    }),
+    ...(prices.goods &&
+      setting.abroad?.materials && {
+        materials: {
+          prices: {
+            fuel: cut(Float64Array.from(setting.abroad.materials.prices.fuel)),
+            metals: cut(Float64Array.from(setting.abroad.materials.prices.metals)),
+            food: cut(Float64Array.from(setting.abroad.materials.prices.food)),
+          },
+          net: cut(prices.goods.net),
+          stateLoses: cut(prices.goods.stateLoses),
+          makersLose: cut(prices.goods.makersLose),
+          usersSave: cut(prices.goods.usersSave),
+          householdsSave: cut(prices.goods.householdsSave),
+        },
+      }),
     ...(setting.childCareMissing && {
       childCare: {
         ...setting.childCare?.told(until),

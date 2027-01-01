@@ -46,7 +46,7 @@ const byPrices = ({ metrics }: Run) =>
 
 function receipts(run: Run) {
   const other = run.metrics.budgetBalance.causes.filter(
-    cause => cause.id === 'centralBank' || cause.id === 'property',
+    cause => cause.id === 'centralBank' || cause.id === 'property' || cause.id === 'fund',
   );
   return (
     overRun(run, 'taxRevenue') +

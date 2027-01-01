@@ -46,7 +46,17 @@ export function Traced({ traced }: { readonly traced: Calculation }) {
           <span>All in one formula</span>
           <strong>{sayAmount(amounts[last.name]!)}</strong>
         </p>
-        <Formula formula={filled(whole.text)} math={filledIn(['math', {}, whole.math], filled)} />
+        <div className={styles.complete}>
+          <div className={styles.display}>
+            <Formula
+              formula={filled(whole.text)}
+              math={filledIn(['math', {}, whole.math], filled)}
+            />
+          </div>
+          <div className={styles.compact}>
+            <Formula formula={filled(whole.text)} />
+          </div>
+        </div>
       </section>
       <section>
         <h3>How far off it may be</h3>

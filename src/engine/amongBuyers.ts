@@ -3,26 +3,21 @@
  * buy most in the world. All others trade, but aren't run: they do what those that are run do on average (links.ts).
  * With all countries among the buyers it is the world run (world.ts), to nine digits: the order in which countries are summed differs.
  */
-import { yearCount, type Country, type Run, type Scenario, type Taxonomy } from '../contract';
-import type { PackedEffect } from './files';
+import { yearCount, type Country, type Run, type Scenario } from '../contract';
 import { linkCountries } from './links';
 import type { Currency } from './model/currency';
 import { definitionOf } from './model/define';
-import { readEffects } from './model/effects';
+import { readFacts } from './model/readFacts';
 import type { Abroad, Simulation } from './model/simulation';
-import { prepare } from './model/start';
+import { spendingAtStart } from './model/start';
 import type { Trader } from './trade';
 import { scenarioIn } from './world';
 
 /** What each country sells and buys abroad at the start, the largest buyers first. */
-export function tradersOf(
-  countries: readonly Country[],
-  effects: readonly PackedEffect[],
-  taxonomy: Taxonomy,
-): readonly Trader[] {
+export function tradersOf(countries: readonly Country[]): readonly Trader[] {
   return countries
     .map(country => {
-      const { exports, imports } = prepare(country, readEffects(effects, country), taxonomy);
+      const { exports, imports } = spendingAtStart(readFacts(country));
       return { country, exports, imports: Math.max(0, imports) };
     })
     .sort((a, b) => b.imports - a.imports);
@@ -80,6 +75,7 @@ export function beginAmongBuyers(
     months,
     (one, abroad) => begin(one, scenarioIn({ ...scenario, where: one.iso3 }, one.iso3), abroad),
     traders.filter(one => !here.has(one.country.iso3)),
+    'discard',
   );
   return {
     months,

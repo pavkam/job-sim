@@ -4,7 +4,7 @@ import type { Run, Simulator } from '../contract';
 import { scenarioFor } from '../curves/useScenario';
 import { FIRST_READY } from '../scenario/ready';
 import { drawnFor } from '../scenario/useBuilder';
-import { runFor } from './runs';
+import { runFor, storyIn } from './runs';
 
 export const STORY_WHERE = 'USA';
 export const STORY_ANSWERS = FIRST_READY.answers;
@@ -17,5 +17,8 @@ export async function storyRun(simulator: Simulator): Promise<Run | undefined> {
     taxonomyOf(simulator),
   ]);
   const { draft } = drawnFor(STORY_ANSWERS, country, taxonomy);
-  return runFor(simulator, scenarioFor(STORY_WHERE, { draft, outputKept: 1, benefits: 1 }));
+  return runFor(
+    simulator,
+    storyIn(scenarioFor(STORY_WHERE, { draft, outputKept: 1, benefits: 1 })),
+  );
 }

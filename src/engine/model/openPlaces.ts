@@ -47,6 +47,9 @@ export interface PlacesNews {
   readonly price: number;
   readonly dearer: PlaceCosts;
   readonly setUp: number;
+  /** Price of a new lease, and old bills the place cannot collect this month, per dollar of normal sales. */
+  readonly asking?: number;
+  readonly shortfall?: number;
   /**
    * Part of the places with a lease that something else takes this month, whatever they sell: a flood, or a story in which places go with
    * what they made. Their leases go with them. 0 where nothing is said.
@@ -542,11 +545,12 @@ export function openPlacesOf(kind: PlaceKind, finer = 1): PlacesOf {
     expected: number,
     now: Terms,
     overYears = paysOver(now, row.year),
+    shortfall = 0,
   ): Chances {
     const reserves = 12 * kind.reserves * (now.door + now.rent);
-    const pays = now.door + now.rent;
+    const pays = now.door + now.rent + shortfall;
     const owes = pays + now.debts;
-    const whenShut = Math.min(1, (now.rent + now.debts) / reserves);
+    const whenShut = Math.min(1, (now.rent + now.debts + shortfall) / reserves);
     const willPay = lineOf(row, overYears, expected, now);
     const brings = now.perSale * each;
     // Who loses more in a month than there is money closes in that month. Above that line it goes by what is missing.
@@ -732,7 +736,17 @@ export function openPlacesOf(kind: PlaceKind, finer = 1): PlacesOf {
     }
 
     return {
-      step({ customers, expected, price, dearer, setUp, gone = 0, unstaffed = 0 }) {
+      step({
+        customers,
+        expected,
+        price,
+        dearer,
+        setUp,
+        gone = 0,
+        unstaffed = 0,
+        asking,
+        shortfall,
+      }) {
         const now = termsOf(costs, price, dearer);
         if (unstaffed > 0) {
           // They never opened, so nobody signed a lease or a loan for them. The gap stays, and is tried again.
@@ -768,8 +782,17 @@ export function openPlacesOf(kind: PlaceKind, finer = 1): PlacesOf {
         const later = openDoors(places, row, expected, now, near.later);
         [near.now, near.later] = [each, later.each];
         const overYears = paysOver(now, row.year);
-        const chances = chancesOf(row, each, later.each, now, overYears);
-        const enough = enoughFor(now, setUp, overYears);
+        // An old customer failing now depletes cash once. A new company has no such bill to collect.
+        const chances = chancesOf(row, each, later.each, now, overYears, shortfall);
+        const entry =
+          asking !== undefined && asking !== dearer.rent
+            ? termsOf(costs, price, { ...dearer, rent: asking })
+            : now;
+        const enough = enoughFor(
+          entry,
+          setUp,
+          entry === now ? overYears : paysOver(entry, row.year),
+        );
 
         const before = places;
         const lease = sumOf(before, chances.lease);

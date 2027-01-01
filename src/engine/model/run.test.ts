@@ -942,6 +942,54 @@ describe('the way to the worker', () => {
     expect(again.total.scenario).toEqual(scenario);
   });
 
+  it('does not keep drawing ranges and comparisons after leaving', async () => {
+    const calls: string[] = [];
+    const { port, answer } = examplePort(request => calls.push(request.call));
+    const simulator = createSimulator(port);
+    const scenario = shocked({ lost: 0.03 });
+    const pending = [
+      simulator.range(scenario),
+      simulator.contrast(scenario, 'ZAF'),
+      simulator.rangeOfDifference(shocked({}), scenario),
+    ];
+    simulator.cancel(scenario);
+    expect(await Promise.all(pending)).toEqual([undefined, undefined, undefined]);
+    answer({ id: 0, ok: true, value: 1 });
+    answer({ id: 1, ok: true, value: undefined });
+    await Promise.resolve();
+    expect(calls).toEqual(['rangePart', 'cancel']);
+    simulator.dispose();
+  });
+
+  it('cancels while country facts load, even after other requests have displaced the first one', async () => {
+    const host = exampleHost();
+    const scenario = shocked({ lost: 0.06 });
+    const heard: Progress[] = [];
+    const first = host.run(scenario, progress => heard.push(progress));
+    const other = [0.07, 0.08].map(lost => host.run(shocked({ lost })));
+    host.cancel(scenario);
+    const retry = host.run(scenario);
+    await expect(first).rejects.toThrow('Cancelled');
+    expect(heard).toHaveLength(0);
+    expect((await Promise.all([...other, retry])).map(run => run.scenario)).toEqual([
+      shocked({ lost: 0.07 }),
+      shocked({ lost: 0.08 }),
+      scenario,
+    ]);
+  });
+
+  it('stops at the next month when the person leaves during a report', async () => {
+    const host = exampleHost();
+    const scenario = shocked({ lost: 0.09 });
+    const heard: Progress[] = [];
+    const first = host.run(scenario, progress => {
+      heard.push(progress);
+      host.cancel(scenario);
+    });
+    await expect(first).rejects.toThrow('Cancelled');
+    expect(heard).toHaveLength(1);
+  });
+
   it('answers a run asked while the world runs before the world is done', async () => {
     const host = exampleHost();
     const order: string[] = [];

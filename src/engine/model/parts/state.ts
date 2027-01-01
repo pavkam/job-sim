@@ -14,7 +14,7 @@ export function beginStateBooks(
   setting: Setting,
   labour: Labour,
   { benefits }: Households,
-  { dealings, last }: Prices,
+  { dealings, last, raw }: Prices,
   { undelivered }: Pick<Output, 'undelivered'>,
 ) {
   const {
@@ -58,6 +58,8 @@ export function beginStateBooks(
   const interestReceived = (month: number): number =>
     setting.holders?.privateInterest[month] ?? setting.abroad?.interestReceived?.[month] ?? 0;
   const state = beginState({
+    raw,
+    ...(setting.fund && { fund: setting.fund }),
     ...(setting.markets && {
       localSales: {
         households: setting.markets.buyers.households,
@@ -129,6 +131,8 @@ export function beginStateBooks(
         machinesPaid,
         interest,
         setting.markets?.trade[month],
+        raw().gain,
+        setting.fund?.releasedAbroad(month),
       );
     },
   };

@@ -1,4 +1,7 @@
+import type { ByMaterial, MaterialRules, MaterialTrade } from '../commodities';
 /** A run from the outside: what it is given by other countries and by proofs, and what it hands out month by month. */
+import type { SharingPlan } from './sharedPay';
+import type { BusinessTerms } from './placeContracts';
 import type { MarketPlan } from './markets';
 import type { HousingPlan } from './homeMarket';
 import type { PaymentPlan } from './incomeHolders';
@@ -24,6 +27,8 @@ import type { WorthNow, WorthTold } from './worth';
 
 /** What other countries do to this one, month by month. Used by the world run. */
 export interface Abroad {
+  /** Terms of trade at a single world price. Shared monthly paths have one entry per material. */
+  readonly materials?: MaterialTrade;
   /** Demand from abroad that is lost, as a share of starting exports. */
   readonly exportsLost: ArrayLike<number>;
   /** What owners here get from companies abroad, compared with the start, dollars a year. */
@@ -46,6 +51,11 @@ export interface Abroad {
 
 /** A run that goes one month at a time, so that countries can go together and feel each other's losses. */
 export interface Simulation {
+  readonly materials?: {
+    readonly used: ByMaterial;
+    readonly rules: MaterialRules;
+    wanted(): ByMaterial;
+  };
   /** Months in order, from 1. */
   step(month: number): void;
   /** Dollars a year at the start. */
@@ -248,6 +258,10 @@ export interface NewRules {
    * or their money ends (openDoors.ts). Only with `ownWork`, since who works alone has no such place.
    */
   readonly closing?: 'whole places';
+  /** Commercial leases and bills owed to suppliers. Requires whole places. */
+  readonly businessTerms?: BusinessTerms;
+  /** Pool the actual incomes of two earners, including after a layoff. */
+  readonly sharing?: SharingPlan;
   /**
    * Whom companies let go when customers stay away: who leaves by themselves, whose contract runs out, then who was told, after the notice of
    * the law (letting.ts). In the end all for whom there is no work, where studies of five years kept half of them for good. Only with
@@ -324,6 +338,8 @@ export interface NewRules {
 
 /** For proofs and tests only, never for the app: moves something that nobody draws in a scenario. */
 export interface Probe {
+  /** A trading partner. Keep only the history needed by future months, without building detail views. */
+  readonly linksOnly?: true;
   readonly newRules?: NewRules;
   /** Every price this much of what it is, from the start. Nothing in prices of the start may change by it. */
   readonly pricesTimes?: number;

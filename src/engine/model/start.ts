@@ -71,6 +71,8 @@ export interface SectorStart {
   readonly valueAdded: Float64Array;
   /** Sales at the start, as a share of GDP. */
   readonly sales: Float64Array;
+  /** Which businesses buy from each seller. Same shares as in behind(), before indirect purchases. */
+  readonly customers?: readonly (readonly number[])[];
   /** Jobs by kind of business s and group g at `s * 8 + g`. Adds up to the jobs of each group. */
   readonly jobs: Float64Array;
   /**
@@ -133,6 +135,18 @@ export interface Oversold {
 }
 
 const GROUPS = GROUP_IDS.length;
+/** The first trade shares need only the national accounts, even when 180 countries are sorted. */
+export function spendingAtStart({ need: fact }: ReadFacts) {
+  const gdp = fact('gdp');
+  const consumption = fact('household_consumption') * gdp;
+  const investment = fact('investment') * gdp;
+  const state = fact('government_consumption') * gdp;
+  const exports = fact('exports') * gdp;
+  // The published parts rarely add up to GDP exactly. Imports take the difference, so that ours do.
+  const imports = consumption + investment + state + exports - gdp;
+  return { consumption, investment, state, exports, imports };
+}
+
 export function prepare(
   country: Country,
   effects: Effects,
@@ -193,12 +207,7 @@ export function prepare(
   const taxOnPay = payTax.total / labourIncome;
   const afterTax = income.map((own, g) => own - payTax.owed(g, own));
 
-  const consumption = fact('household_consumption') * gdp;
-  const investment = fact('investment') * gdp;
-  const state = fact('government_consumption') * gdp;
-  const exports = fact('exports') * gdp;
-  // The published parts rarely add up to GDP exactly. Imports take the difference, so that ours do.
-  const imports = consumption + investment + state + exports - gdp;
+  const { consumption, investment, state, exports, imports } = spendingAtStart(inputs);
 
   const bands = BAND_IDS.filter(id => id !== 'top1');
   const bandOf = (relative: number): string =>
@@ -539,11 +548,29 @@ function prepareSectors(
   };
 
   const behind = (first: ArrayLike<number>): Float64Array => {
+    // Use the same order of addition in every round. A fixed point is final only
+    // when the next round would take exactly the same inputs.
     let reaction = Float64Array.from(first);
+    let next = new Float64Array(first.length);
     for (let round = 0; round < 60; round++) {
-      reaction = Float64Array.from(first, (own, s) =>
-        toBusiness[s]!.reduce((sum, weight, t) => sum + weight * reaction[t]!, own),
-      );
+      let same = true;
+      for (let s = 0; s < toBusiness.length; s++) {
+        const weights = toBusiness[s]!;
+        let sum = first[s]!;
+        for (let buyer = 0; buyer < weights.length; buyer++) {
+          sum += weights[buyer]! * reaction[buyer]!;
+        }
+        next[s] = sum;
+        if (!Object.is(sum, reaction[s])) {
+          same = false;
+        }
+      }
+      if (same) {
+        break;
+      }
+      const old = reaction;
+      reaction = next;
+      next = old;
     }
     return reaction;
   };
@@ -596,6 +623,7 @@ function prepareSectors(
     valueAdded,
     factGaps: inputs.gaps(),
     sales: Float64Array.from(sales),
+    customers: toBusiness,
     jobs,
     pay,
     paid,

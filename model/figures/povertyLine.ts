@@ -32,7 +32,10 @@ function keptOf(pay: Known<'of GDP'>, taxes: TaxesOnPay): Known<'of GDP'> {
     .annotate('Pay after tax, as a part of GDP');
 }
 
-export function povertyLineAsPay(of: LivingFromPay): Known<'dollars a year each'> {
+export function povertyLineAsPay(
+  of: LivingFromPay,
+  startYear?: string,
+): Known<'dollars a year each'> {
   const everyone = of.everyone.annotate('Everyone');
   const pensioners = everyone
     .multiply(of.old.annotate('share aged 65 and over'))
@@ -49,6 +52,10 @@ export function povertyLineAsPay(of: LivingFromPay): Known<'dollars a year each'
   return needed
     .divide(kept)
     .annotate('The part of all pay that they need')
-    .multiply(of.averagePay.annotate('average pay'))
+    .multiply(
+      of.averagePay.annotate(
+        startYear ? 'average pay at the start (' + startYear + ')' : 'average pay at the start',
+      ),
+    )
     .annotate('Poverty line, as pay before tax');
 }

@@ -46,6 +46,6 @@ export default defineConfig({
     command: `npm run build && npm run preview -- --port ${port}`,
     port,
     reuseExistingServer: false,
-    timeout: 120_000,
+    timeout: 600_000,
   },
 });
