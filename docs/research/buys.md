@@ -52,6 +52,9 @@ Somebody who did not enter the shares worked them out again from a fresh downloa
 **Rent is too small in five countries.** The surveys of Czechia, Malta, the United Kingdom and North Macedonia hold no rent that owners save, and most others do. In Kosovo the parts of housing add up to 86 of its 296 per mille. These numbers are marked as open. North Macedonia and Kosovo are two of the five countries that stand in for all poorer ones.
 
 ## How each half cuts
+
+The figures in brackets describe variation across spending steps. [Resampling by country](spending_uncertainty.md) gives a separate interval for each median.
+
 When a household's total spending is 1% lower, by how many percent each kind is lower. The value is measured between neighbouring fifths of the same country and year: median over 33 countries, with the middle half as the range. Lower is fifths 1 to 3, upper is 3 to 5.
 
 | Kind | Poorer half | Richer half |

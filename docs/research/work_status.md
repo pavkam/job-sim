@@ -1,0 +1,27 @@
+# Who counts as an employee
+
+Checked on 1 January 2027. A share of workers counts people. A share of value added counts money. They can differ even with the same definitions.
+
+## Public administration
+
+[Eurostat's annual accounts by industry](https://ec.europa.eu/eurostat/databrowser/view/nama_10_a64_e/default/table) count people working in the [domestic economy](https://ec.europa.eu/eurostat/cache/metadata/en/tipsna60_esms.htm). For NACE O, compare all people (EMP_DC) with employees (SAL_DC) and read SELF_DC separately, in thousands of people. The accounts cover public administration, defence and compulsory social security. A teacher at a state school belongs in education.
+
+- **Austria, Italy and Portugal** report zero self-employed every year from 2019 to 2025. All people and employees agree in each of the 21 pairs. Their 2025 totals were 281,610, 1,220,700 and 323,950 respectively. Portugal's figures are provisional.
+- **34 of 37** country series have both totals. Use 2025 except for Albania (2024). Twenty-six show an explicit zero, including provisional figures and an estimate for Albania. Four report a positive number of people working for themselves, Denmark 50, Ireland 1,660, Latvia 30 and Slovenia 80.
+- **Four leave SELF_DC blank.** Subtraction gives about 40 people in Estonia and zero in Finland, Hungary and Lithuania at published precision. These are residuals. Liechtenstein, North Macedonia and Kosovo have no pair in this extract.
+
+The [ILO survey](https://ilostat.ilo.org/data/) used here combines ISIC O84 with [U99, international organisations and similar bodies](https://unstats.un.org/unsd/classifications/Econ/Structure/Detail/en/27/9900) where available. To check the 17 shares over 5%, read EMP_TEMP_SEX_STE_EC2_NB_A for both sexes in each country's recorded year. Divide SLF by SLF plus EES, leaving unclassified people out. Where SLF is missing, the residual from the total is **at most** the number who could work for themselves.
+
+In Austria, even O84 alone has 1,422 out of 290,385 in 2020, then 87,482 out of 305,769 in 2021 and 81,244 out of 334,823 in 2025. The jump coincides with the [2021 survey redesign](https://www.statistik.at/fileadmin/publications/Mikrozensus-Arbeitsmarkt-2021.pdf). The cause is uncertain. Use the national accounts to compare against public administration pay and keep the break visible.
+
+**Outside Europe**, dropping U99 changes Burkina Faso from 54.36% to 7.50%. Even counting everyone outside the published employee count as self-employed, Somalia falls to at most 0.47%, Malawi 1.42%, Grenada 3.25%, Burundi 0.82% and Senegal 1.49%. Most of the apparent self-employment in those five is outside O84.
+
+Ten other O84 shares remain above 5%. In decreasing order they are Timor-Leste 38.97%, Colombia 35.92%, Liberia 14.66%, Eswatini 10.70%, Mali 10.66%, Tajikistan 9.90%, Côte d'Ivoire 9.14%, Botswana 8.02%, Bangladesh 7.96% and Namibia 5.23%. Survey coding and how a contractor reports their workplace both merit checking. The aggregate cells cannot distinguish those explanations. No blanket zero is warranted.
+
+## Day labour on Indian construction sites
+
+[India's 2025 labour force report](https://mospi.gov.in/uploads/publications_reports/publications_reports1780040415321_0624fb13-fb47-40bc-b470-7c7e9635c3ef_PLFS_2025_F_REV_29052026.pdf), table 20 for all persons, rural and urban, gives **14.1% self-employed** in construction (NIC 41–43) in usual principal and subsidiary status. The other 85.9% consists of 5.8% with regular pay and 80.1% in casual labour. Definitions 2.12–2.14 place day labourers working for someone else in paid work. The same distinction explains [the farm comparison](farming.md).
+
+The ILO extract for 2025 (source BA:14121, F41 through F43, both sexes) gives 49.826 million in SLF and 5.926 million in EES. Excluding about 459,000 unclassified people puts **89.37%** in SLF. The 75.27 percentage point discrepancy is close to the size of the casual workforce. The aggregates do not show where individual workers were coded. Subtracting all casual workers from the ILO percentage would give the wrong answer.
+
+The [OECD use table](https://sdmx.oecd.org/public/rest/data/OECD.SDD.NAD,DSD_NASU@DF_USEVA_T1600/) for 2021 has 12.592 trillion rupees of employee compensation on 18.357 trillion of value added in construction, or 68.6%. That ratio measures different things in a different year. Keep it separate. The national survey's 14.1% is the appropriate comparison for an employment count that treats day labourers as hired. The model still uses the ILO figure. Any replacement needs its own source record, check and updated totals.

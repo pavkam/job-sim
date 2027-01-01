@@ -22,6 +22,24 @@ Each published section keeps its size, so what one kind loses the others in its 
 | Madagascar, insurance and pensions | 2.74% | 0.05% | older surveys |
 | Gabon, fuels, chemicals and building materials | 1.79% | 1.24% | similar countries |
 
+## Which zeros are real
+
+On 1 January 2027 we matched all 78 zero employment shares in 44 countries to the recorded survey, year and both-sex total in [ILOSTAT](https://ilostat.ilo.org/data/bulk/) (EMP_TEMP_SEX_EC2_NB_A). All 78 totals exist. **No division behind these zeros has a published numeric count, including an explicit zero.** A blank or an absent row tells us neither that nobody answered nor that nobody works there.
+
+Of the **73** estimates above, 59 have at least one division with a blank value flagged U. For the other 14, none of the relevant divisions has a row in that survey.
+
+| Country | Kinds without a row |
+| --- | --- |
+| Afghanistan | Insurance, law and accounting, logistics |
+| Bahamas, Gabon, Guinea-Bissau, Mozambique, Togo | Electronics and vehicles |
+| Laos | Social care |
+| Papua New Guinea | Insurance |
+| Timor-Leste | Hotels, insurance, logistics, chemicals and building materials |
+
+For value added, 32 of the 73 use older surveys, nine use similar countries and 32 use the smallest group as a limit. The division rows are also blank with U in the five cases outside this adjustment. Estonia reports output in insurance and Iceland in electronics and vehicles. Laos and Côte d’Ivoire use trade data for those manufactures. In Ivorian social care the recorded output share is also zero. That leaves **77** with positive value added.
+
+[Japan's census](japan_kinds.md) separates three industries that had been grouped with others. None of those three is among the 78.
+
 ## What to know
 - **Every one of these is an estimate** and marked as one.
 - **The people themselves still stand at zero** in our figures of jobs. They come next, with the same numbers.

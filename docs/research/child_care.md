@@ -20,7 +20,20 @@ Made by `scripts/data/child_care.mjs`.
 - **Who pays is the weaker figure.** The OECD says that it may miss what single states and towns spend. Lower taxes for parents aren't in it. And 2021 was a year of the pandemic, with extra money for child care.
 - **Head Start** had a budget of 10.6 billion dollars in 2022 ([Administration for Children and Families](https://acf.gov/sites/default/files/documents/olab/fy-2024-congressional-justification.pdf), PDF p. 148). The OECD counts it as preschool. Many of its centres are child care in the list of industries. So 23% is the low end and 41% the high one.
 
-- **Which workers are counted.** [Eurostat's business survey](https://ec.europa.eu/eurostat/databrowser/view/sbs_ovw_act/default/table) reports people employed in residential care (Q87), non-residential assistance for older and disabled people (Q881) and child day care (Q8891). For Germany in 2023 it found 1,026,976, 595,737 and 46,418 respectively. The corresponding child day-care counts for Spain, France and Sweden were 8,132, 80,418 and 2,505. The [coverage](https://ec.europa.eu/eurostat/cache/metadata/en/sbs_esms.htm) is market activity. Public non-market providers, care classified as education and unpaid care at home fall outside those three rows. The split among these businesses cannot stand for the split of all care, its cost or who pays.
+- **Which workers are counted.** The business statistics omit non-market providers. [The labour force comparison](#jobs-in-the-two-surveys) shows how much the two counts differ.
+
+## Jobs in the two surveys
+
+Rechecked on 1 January 2027 for 2023. Read [Eurostat business statistics](https://ec.europa.eu/eurostat/databrowser/view/sbs_ovw_act/default/table) by country, indicator EMP_NR. The last two columns are [labour force survey](https://ec.europa.eu/eurostat/databrowser/view/lfsa_egan22d/default/table) counts for both sexes aged 15–74, converted from thousands to people. Q87 covers residential care. Q88 covers social work without accommodation and includes both Q881 (older and disabled people) and Q8891 (child day care). Do not add these parts to Q88.
+
+| Country | Business Q87 | Business Q88 | Of Q88, Q881 | Of Q88, Q8891 | Survey Q87 | Survey Q88 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Germany | 1,026,976 | 1,039,569 | 595,737 | 46,418 | 1,044,800 | 1,651,600 |
+| Spain | 222,580 | 151,885 | 97,657 | 8,132 | 364,900 | 285,500 |
+| France | 157,363 | 231,015 | 141,691 | 80,418 | 775,500 | 1,252,400 |
+| Sweden | 64,284 | 100,316 | 94,675 | 2,505 | 188,200 | 188,900 |
+
+The [business survey](https://ec.europa.eu/eurostat/cache/metadata/en/sbs_esms.htm) covers market producers. The labour survey counts employed people and flags a different definition for both Spanish and French rows. Its two-digit groups do not separate child day care. Employment in education, carers employed directly by households and unpaid family care cannot be recovered by subtracting one column from the other. The difference cannot tell us how much child care the public sector supplies or pays for. Use spending sources for that question.
 
 ## Europe: who pays
 Made by `scripts/data/child_care_europe.mjs`. The state’s part is what it pays, over what it and the parents pay. The OECD has the state’s spending on child care, apart from preschool. What parents pay follows from the weight of child care in Eurostat’s price index, times all that households spend. All for 2021.

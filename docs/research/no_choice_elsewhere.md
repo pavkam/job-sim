@@ -30,6 +30,26 @@ No survey that we may read asks the same Germans what they have at the bank and 
 
 Benefits. By the OECD's reckoning somebody alone with an average wage gets 60% of it for 12 months in Germany, and with basic support 31% after that (`benefit_replacement`, `benefit_months`, `assistance_replacement`). About 59 insurance benefits are paid for each 100 people out of work. Whoever gets support has something to live on. The numbers say who would have nothing without it.
 
+## Where several adults share a home
+
+Recalculated on 1 January 2027 using [employment by household type](https://ec.europa.eu/eurostat/databrowser/view/lfst_hhindws/default/table) at ages 18 and up and [employment within the home](https://ec.europa.eu/eurostat/databrowser/view/lfst_hhwhnpt/default/table), Eurostat 2025. All counts are thousands of people. The last three columns are the share of workers who could be the only earner.
+
+| Country | Employed | Known sole earners | Workers in other mixed homes | Non-workers there | Lower | Three adults | Upper |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Germany | 42186.7 | 13621.0 | 4912.5 | 3880.9 | 32.3% | 34.5% | 41.5% |
+| Greece | 4333.7 | 751.3 | 1570.4 | 1490.4 | 17.3% | 28.2% | 51.7% |
+| Spain | 22190.1 | 4409.9 | 7983.4 | 7310.5 | 19.9% | 29.8% | 52.8% |
+| Croatia | 1700.9 | 219.0 | 743.8 | 635.7 | 12.9% | 23.2% | 50.3% |
+| Netherlands | 9483.2 | 2883.5 | 745.5 | 508.6 | 30.4% | 31.4% | 35.8% |
+
+A worker living without another adult counts as a sole earner. So does one of each pair of adults in a couple with exactly one working. Counting both earners in couples where both work and half the adults in mixed couples reproduces the separate count of employed partners within 100 people in each country in both 2024 and 2025.
+
+For other mixed homes the lower bound adds nobody. The upper adds at most one worker for each non-worker, capped by the number working. If those homes have three adults each, the number to add is twice the non-workers less the workers, divided by three, with a floor at zero. This assumption drives much of the result for Greece, Spain and Croatia. These are bounds on missing household detail. They say nothing about sampling error.
+
+**The Dutch nine-point miss concerns savings.** In the [OECD wealth database](https://data-explorer.oecd.org/vis?df%5Bds%5D=dsDisseminateFinalDMZ&df%5Bid%5D=DSD_WEALTH%40DF_WEALTH&df%5Bag%5D=OECD.WISE.INE), SH_LFA_B at PL_25 and PL_50 gives 11% and 26% in 2023. Moving 11% by the US 2022 step from 46.3% to 57.3% on the normal curve gives 17.1%. That misses the six-month figure by 8.9 points.
+
+[UWV](https://www.uwv.nl/en/individuals/unemployment-benefit/about) gives three to 24 months of unemployment benefit depending on work history. The model's 16 months is the last month at or above 90% of the second month's replacement rate for a single average earner in the OECD's 2024 case. Neither the benefit period nor the liquid savings test changes who else at home works.
+
 ## Brazil and India
 
 Here people were asked directly. In 2024 the World Bank asked how long their home could pay its expenses if its main income went (Global Findex). Script: `scripts/data/no_choice_findex.mjs`.

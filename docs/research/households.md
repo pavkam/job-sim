@@ -23,18 +23,28 @@ Where there is no survey we take the middle one of at least five places of the s
 
 Places where more than half of the workers come from abroad, such as Qatar, Kuwait and the Emirates, stay empty where they have no survey: most of these workers live without their family, and no other country tells about them.
 
-### A check on four countries
+### Four Nordic countries and a check against Germany
 
-In [Eurostat's household labour table](https://ec.europa.eu/eurostat/databrowser/view/lfst_hhindws/default/table), take people aged 25–54 in a couple with resident children (`A_CPL_CH`). Divide employment by population within the same sex and household type. Our estimates from the published thousands for 2025 are below.
+[Eurostat's household labour table](https://ec.europa.eu/eurostat/databrowser/view/lfst_hhindws/default/table) supplies all 200 cells checked on 1 January 2027. For 2024 and 2025 take population and employment by sex at ages 25–54 for a single adult or a couple with or without resident children and for other households. The five population groups add to the published total within 200 people in each country and year, consistent with rounding to hundreds.
 
-| Country | Women employed | Men employed |
-| --- | ---: | ---: |
-| Denmark | 87.0% | 95.2% |
-| Finland | 80.9% | 90.3% |
-| Norway | 87.5% | 93.8% |
-| Sweden | 85.2% | 94.0% |
+Each group share below is a percentage of all people aged 25–54. Employment is the percentage working among women or men in the group. These are individuals. We cannot tell which partners both work.
 
-These are shares of adults. They cannot tell us how often both adults in the same home work. Check lone parents and the shares in each household type separately before replacing any estimate.
+| Country and year | In a couple with children | Working, women / men | Lone parents | Working, women / men |
+| --- | ---: | ---: | ---: | ---: |
+| Germany 2024 | 33.42 | 78.4 / 93.1 | 3.89 | 72.7 / 87.5 |
+| Denmark 2024 | 31.37 | 86.6 / 94.9 | 5.94 | 73.4 / 91.7 |
+| Finland 2024 | 33.56 | 82 / 91.5 | 3.47 | 75.4 / 86.3 |
+| Norway 2024 | 35.39 | 87.5 / 93.6 | 4.3 | 60.3 / 90.1 |
+| Sweden 2024 | 41.73 | 88 / 95.4 | 1.96 | 81.3 / 89.6 |
+| Germany 2025 | 33.51 | 78.5 / 93 | 3.87 | 74.5 / 84.7 |
+| Denmark 2025 | 25.15 | 87 / 95.2 | 5.46 | 72.4 / 91.2 |
+| Finland 2025 | 33.44 | 80.9 / 90.3 | 3.66 | 75.5 / 82.3 |
+| Norway 2025 | 35.95 | 87.5 / 93.8 | 3.85 | 62.9 / 68.6 |
+| Sweden 2025 | 40.11 | 85.2 / 94 | 2.18 | 79.6 / 85.6 |
+
+**The groups do not match closely enough to substitute one source for the other.** In Germany in 2024, employment among women in couples with children is 78.4% here and 79.5% in the ILO series. But the proportion of adults in those couples is 33.4% here and 46.3% in our table. The [ILO's household definitions](https://ilostat.ilo.org/databases/gend/description/) distinguish household heads and partners from other members. Check where adult children were counted. Denmark's share in other households jumps from 16.4% to 30.6% in one year. Check that change before using the Danish split.
+
+**Australia** reports [families by parental employment and the age of the youngest dependant](https://www.abs.gov.au/statistics/labour/employment-and-unemployment/labour-force-status-families/jun-2025), including dependent students aged 15–24. Tables 7 and 9 cannot cover people living alone. The [TableBuilder file](https://www.abs.gov.au/statistics/microdata-tablebuilder/available-microdata-tablebuilder/labour-force-status-families) describes family members, but the family unit by itself cannot supply the five person-level denominators.
 
 ## What the numbers can't say
 - They count people aged 25 to 54, not the young and the old.
