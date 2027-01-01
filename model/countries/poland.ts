@@ -379,6 +379,10 @@ export const poland = countryModel({
     inflationThisYear: by.money.inflationThisYear.of(0.03247, 2026, {
       note: 'From December to December: 4.1%',
     }),
+    aim: by.money.aim.bisPaper73.of({ market: 1 }, 2013, {
+      at: '“the National Bank of Poland does not target any particular exchange rate level”',
+      note: 'Written in 2013 for the Bank for International Settlements, page 281. The bank may see it in another way today. It keeps the right to step in',
+    }),
   },
 
   banks: {

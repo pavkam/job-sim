@@ -35,7 +35,7 @@ export const kazakhstan = countryModel({
     deathsOfWorkingAge: estimatedBy(method.workingAgeDeathsFromAdultMortality),
     suicides: by.population.suicides.of(14.6, 2021),
     beliefs: by.population.beliefs.of(
-      { other: 0.134, buddhist: 0.001, christian: 0.172, muslim: 0.693 },
+      { other: 0.111, buddhist: 0.001, christian: 0.172, muslim: 0.693, unaffiliated: 0.023 },
       2021,
       {
         at: 'The World Factbook, edition of January 2026, central-asia/kz, People and Society: Religions',

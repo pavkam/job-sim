@@ -5,10 +5,10 @@ import {
   GROUP_IDS,
   yearCount,
   type Country,
-  type IndicatorId,
   type Scenario,
   type Taxonomy,
 } from '../../../contract';
+import { readFacts } from '../readFacts';
 import { valuesAtStart } from '../atStart';
 import { Book } from '../book';
 import type { CountryDefinition } from '../define';
@@ -55,13 +55,8 @@ export interface Given {
 
 export function settingOf(given: Given) {
   const { country, scenario, taxonomy, definition, effects, start, probe } = given;
-  const fact = (indicator: IndicatorId, ...category: readonly string[]): number => {
-    const found = factOf(country, indicator, ...category);
-    if (found === undefined) {
-      throw new Error(`${country.iso3} has no ${[indicator, ...category].join(' ')}`);
-    }
-    return found.value;
-  };
+  const inputs = readFacts(country, start.factGaps);
+  const fact = inputs.need;
   const months = yearCount(scenario) * 12;
   const { total, income, gdp: gdp0, sectors } = start;
   const jobs0 = Float64Array.from(start.jobs);
@@ -77,6 +72,7 @@ export function settingOf(given: Given) {
     effects,
     fact,
     definition.money.currency.rate ?? 0,
+    inputs,
   );
   const { taxes } = start;
   const book = new Book(atStart.base, months);
@@ -199,7 +195,7 @@ export function settingOf(given: Given) {
   }
   /** Under the new rules only: by what law companies let each group go. */
   const toFill = probe?.newRules?.letting && costToFill(country, taxonomy.occupations, effects);
-  const lettingBy = toFill && lettingOf(country, id => toFill[GROUP_IDS.indexOf(id)]!);
+  const lettingBy = toFill && lettingOf(country, id => toFill[GROUP_IDS.indexOf(id)]!, inputs);
   if (probe?.newRules?.letting && !lettingBy) {
     throw new Error(
       `${country.iso3} lacks what letting people go hangs on: ${lettingLacks(country).join(', ')}`,
@@ -264,6 +260,7 @@ export function settingOf(given: Given) {
     ownIncome &&
     payOfWork &&
     startingHere({
+      inputs,
       country,
       ids: taxonomy.sectors.map(({ id }) => id),
       occupations: taxonomy.occupations,
@@ -300,7 +297,7 @@ export function settingOf(given: Given) {
           // Of all it spends without interest, what it buys and what its staff earns. What it pays companies is no lever yet.
           buys: Math.max(0, start.state),
         },
-        years: factOf(country, 'debt_maturity')?.value ?? 1,
+        years: inputs.or(1, 'debt_maturity'),
       })
     : undefined;
   const cutOutside = (month: number): number =>
@@ -357,6 +354,7 @@ export function settingOf(given: Given) {
   /** Under the new rules only: the loans that people and companies already have. */
   const loansHere = probe?.newRules?.interest
     ? beginLoansHere({
+        inputs,
         country,
         from: scenario.from,
         months,
@@ -380,6 +378,7 @@ export function settingOf(given: Given) {
 
   return {
     ...given,
+    inputs,
     ...atStart,
     fact,
     months,

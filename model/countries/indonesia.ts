@@ -327,6 +327,10 @@ export const indonesia = countryModel({
     inflationThisYear: by.money.inflationThisYear.of(0.0332, 2026, {
       note: note.inflationThisYear2,
     }),
+    aim: by.money.aim.bisPaper73.of({ level: 1 }, 2013, {
+      at: '“stabilizing the exchange rate along its fundamental”',
+      note: 'Written in 2013 for the Bank for International Settlements, page 177. The bank may see it in another way today. It works out itself which rate would be right',
+    }),
   },
 
   banks: {

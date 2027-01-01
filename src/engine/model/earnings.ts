@@ -6,6 +6,7 @@
  * occupation pay is spread like a lognormal curve around its average (pay_spread_within). So nothing here moves the run: it only
  * reads what the labour market came to.
  */
+import { readFacts, type ReadFacts } from './readFacts';
 import {
   factOf,
   GROUP_IDS,
@@ -83,6 +84,7 @@ export function payAt(kinds: readonly Kind[], spread: number, part: number, near
 }
 
 export interface EarningsSetup {
+  readonly inputs?: ReadFacts;
   readonly country: Country;
   readonly taxonomy: Taxonomy;
   readonly start: Start;
@@ -149,8 +151,9 @@ export function beginEarnings(setup: EarningsSetup): Earnings {
    * People who get an old-age pension live on it, not on someone's pay, and the shock doesn't touch it. Everyone else lives from
    * someone at work at the start.
    */
+  const inputs = setup.inputs ?? readFacts(country);
   const pensioners = clamp(
-    (factOf(country, 'population_by_age', '65_plus')?.value ?? 0) * (own('pension_coverage') ?? 0),
+    inputs.or(0, 'population_by_age', '65_plus') * inputs.or(0, 'pension_coverage'),
     0,
     0.9,
   );

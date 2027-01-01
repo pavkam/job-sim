@@ -33,11 +33,11 @@ export const saoTomeAndPrincipe = countryModel({
     deathsOfWorkingAge: estimatedBy(method.workingAgeDeathsFromAdultMortality),
     suicides: by.population.suicides.of(0.86, 2021),
     beliefs: by.population.beliefs.of(
-      { other: 0.149, christian: 0.639, unaffiliated: 0.212 },
+      { other: 0.095, christian: 0.693, unaffiliated: 0.212 },
       2012,
       {
         at: 'The World Factbook, edition of January 2026, africa/tp, People and Society: Religions',
-        note: "The Factbook lists: Catholic 55.7%, Adventist 4.1%, Assembly of God 3.4%, New Apostolic 2.9%, Mana 2.3%, Universal Kingdom of God 2%, Jehovah's Witness 1.2%, other 6.2%, none 21.2%, unspecified 1% (2012 est.). We add up the groups it names into seven.",
+        note: "The Factbook lists: Catholic 55.7%, Adventist 4.1%, Assembly of God 3.4%, New Apostolic 2.9%, Mana 2.3%, Universal Kingdom of God 2%, Jehovah's Witness 1.2%, other 6.2%, none 21.2%, unspecified 1% (2012 est.). We add up the groups it names into seven. Mana stays in other, because its name doesn’t say what it is.",
       },
     ),
     cameFrom: by.population.cameFrom.of(

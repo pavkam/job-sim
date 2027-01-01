@@ -193,6 +193,12 @@ export const STATE_CAUSES = {
       from: 'employed',
       effects: [...PLACE_EFFECTS.ill, 'illness_cost'],
     },
+    {
+      id: 'missing',
+      up: 'Some of the extra medical care can’t be provided',
+      down: 'Some of the extra medical care can’t be provided',
+      only: true,
+    },
   ],
   policingCost: [
     {
@@ -205,6 +211,12 @@ export const STATE_CAUSES = {
         'crime_violent_unemployment',
         'violence_in_policing',
       ],
+    },
+    {
+      id: 'missing',
+      up: 'Some of the extra police work can’t be provided',
+      down: 'Some of the extra police work can’t be provided',
+      only: true,
     },
   ],
   interestCost: [
@@ -256,8 +268,16 @@ export const STATE_CAUSES = {
       from: 'interestCost',
     },
   ],
-  // Only in past crises that are drawn by the demand that went missing. No scenario reaches it.
-  otherStateSpending: [{ id: 'bought', up: 'The state buys more', down: 'The state buys less' }],
+  otherStateSpending: [
+    // Only in past crises that are drawn by the demand that went missing. No scenario reaches it.
+    { id: 'bought', up: 'The state buys more', down: 'The state buys less' },
+    {
+      id: 'missing',
+      up: 'Part of what the state orders can’t be delivered, and it doesn’t pay for that',
+      down: 'Part of what the state orders can’t be delivered, and it doesn’t pay for that',
+      only: true,
+    },
+  ],
   policyCost: [
     {
       id: 'policy',

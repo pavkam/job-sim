@@ -1,5 +1,6 @@
 /** What a country's money and people come to before anything happens: the value that every series starts from, and what they share. */
-import { BAND_IDS, factOf, type Country, type IndicatorId, type MetricId } from '../../contract';
+import type { ReadFacts } from './readFacts';
+import { BAND_IDS, type Country, type IndicatorId, type MetricId } from '../../contract';
 import type { Effects } from './effects';
 import { clamp, sumOf } from './numbers';
 import { paidOutToOwners } from './paidOutToOwners';
@@ -17,6 +18,7 @@ export function valuesAtStart(
   fact: (indicator: IndicatorId, ...category: readonly string[]) => number,
   /** The rate of the bank that decides about this country's money, a share a year. */
   bankRate: number,
+  inputs: ReadFacts,
 ) {
   const { total, gdp: gdp0 } = start;
   const working0 = sumOf(start.jobs);
@@ -39,7 +41,7 @@ export function valuesAtStart(
   const stateIncome = stateSpending + share('government_balance');
   const { taxes } = start;
   const debtInterest = share('public_debt') * fact('interest_rate_debt');
-  const heldAtStart = holdersOf(country);
+  const heldAtStart = holdersOf(country, inputs);
   const taxOnPay = start.payTax.total;
   const taxOnSpending = taxes.consumption + taxes.trade;
   const policing = share('police_spending') + share('prison_spending');
@@ -99,8 +101,8 @@ export function valuesAtStart(
     unrestCost: unrest0 * e.unrestDamage * gdp0,
     infantDeaths: 0,
   };
-  // A few small countries publish no wear or no money sent home. Then it counts as none.
-  const known = (indicator: IndicatorId): number => factOf(country, indicator)?.value ?? 0;
+  // Missing wear and cross-border flows are left out and marked in the run. Only read these for the rules that use them.
+  const known = (indicator: IndicatorId): number => inputs.or(0, indicator);
   const wearOfCompanies = (): number =>
     gdp0 * known('depreciation_rate') * known('business_capital_to_gdp');
   /** What owners here have after tax, less what their machines and buildings lose in a year. Under the new rules only, as below. */
@@ -114,8 +116,8 @@ export function valuesAtStart(
   const paidOut = (): number =>
     paidOutToOwners(
       BAND_IDS.filter(id => id !== 'top1').map(id => ({
-        share: factOf(country, 'income_share_by_band', id)?.value ?? 0,
-        fromOwning: factOf(country, 'income_source_by_band', `${id}|capital`)?.value ?? 0,
+        share: inputs.or(0, 'income_share_by_band', id),
+        fromOwning: inputs.or(0, 'income_source_by_band', `${id}|capital`),
       })),
       start.labourIncome - taxOnPay + base.welfareCost,
       ownersHave(),

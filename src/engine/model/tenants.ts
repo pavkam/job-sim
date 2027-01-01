@@ -3,6 +3,7 @@
  * after tax, and the state gets less tax on it. The homes are there all the same, so no work and no output goes with it. Owners who
  * live in their own home pay nobody. See docs/model/equations.md, Rents.
  */
+import { readFacts } from './readFacts';
 import { factOf, type Country } from '../../contract';
 import type { Effects } from './effects';
 import { sumOf } from './numbers';
@@ -155,11 +156,31 @@ function leasesAtStart(country: Country): Settled | undefined {
 }
 
 /** The tenants of a country, or undefined where its facts don't say who rents. Then no rent moves there, and nobody is said to gain. */
-export function tenantsOf(country: Country, start: Start, effects: Effects): Tenants | undefined {
+export function tenantsOf(
+  country: Country,
+  start: Start,
+  effects: Effects,
+  inputs = readFacts(country),
+): Tenants | undefined {
   const leases = leasesAtStart(country);
+  if (!leases) {
+    // Without terms for leases none of the market-rent channel is active.
+    if (inputs.optionalFact('tenants_moved_share') === undefined) {
+      inputs.missing('tenants_moved_share', 'market rents do not change');
+    } else {
+      inputs.missing('rent_running_rule', 'market rents do not change');
+    }
+    return undefined;
+  }
+  if (inputs.optionalFact('rent_contract_months') === undefined) {
+    inputs.missing('rent_contract_months', YEAR);
+  }
+  if (inputs.optionalFact('rent_level_months') === undefined) {
+    inputs.missing('rent_level_months', 0);
+  }
   const share = (
     ...at: Parameters<typeof factOf> extends [Country, ...infer Rest] ? Rest : never
-  ) => Math.max(0, factOf(country, ...at)?.value ?? 0);
+  ) => Math.max(0, inputs.or(0, ...at));
   const bandsOf = (q: number): [string, string] => [`d${2 * q + 1}`, `d${2 * q + 2}`];
   // The national accounts say how much rent the country pays, as they do for all it spends. Surveys count less spending, so they only
   // say how it falls on the fifths.
@@ -178,7 +199,7 @@ export function tenantsOf(country: Country, start: Start, effects: Effects): Ten
     const byMarket = market > 0 ? market / (market + reduced) : 0;
     return sum > 0 ? (all * parts[q]! * byMarket) / sum : 0;
   });
-  if (!leases || !paid.some(one => one > 0)) {
+  if (!paid.some(one => one > 0)) {
     return undefined;
   }
   return beginTenants({

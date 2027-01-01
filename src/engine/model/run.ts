@@ -134,7 +134,12 @@ export function beginRun(
       `Nobody has counted the people at work in ${country.name}, so nothing can be simulated`,
     );
   }
-  const currency = byItsPlan(given.money.currency, probe?.newRules?.plans);
+  const currency = byItsPlan(
+    given.money.currency,
+    probe?.newRules?.plans,
+    probe?.newRules?.heldClose !== undefined,
+    probe?.newRules?.bankWatches !== undefined,
+  );
   const definition = { ...given, money: { ...given.money, currency } };
   const { effects, start } = preparedFor(country, records, taxonomy);
   const setting = settingOf({
@@ -191,7 +196,7 @@ export function beginRun(
   });
   const homes = beginHomes(setting, labour, () => prices.last()?.pricesAgainstLoans ?? 0);
   const companies = beginCompanies(setting, labour, prices, households);
-  const books = beginStateBooks(setting, labour, households, prices);
+  const books = beginStateBooks(setting, labour, households, prices, companies.production);
   const now = peopleNow(labour, households, books);
   let work: Work | undefined;
   /** Of all pay at the start, what doesn't follow the customers of who earns it. */

@@ -104,8 +104,6 @@ export interface Lending {
     readonly policing: number;
     readonly interest: number;
     readonly policy: number;
-    /** Paid for goods that could not be made or were destroyed. */
-    readonly undelivered: number;
   };
 }
 
@@ -122,10 +120,21 @@ export function lendingOf(run: Run, month: number, bought: BoughtAtStart): Lendi
   const training = part(run, 'gdp', 'training', month);
   const made = part(run, 'gdp', 'policy', month) + training;
   const subsidies = part(run, 'profits', 'policy', month);
-  // Goods that are missing are missing for the state and for buyers abroad alike. Those abroad don't pay for them, the state does.
+  // Extra benefits and short-time pay are transfers to households outside ordinary welfare and wages.
+  const transfers =
+    run.scenario.policy === 'benefits' || run.scenario.policy === 'shortTime'
+      ? of('policyCost')
+      : 0;
+  // Goods that are missing are missing for the state and for buyers abroad alike, and neither pays for them. The state's part is worked
+  // out here once more and not read from its books, so that these accounts only close where it paid for just what came.
   const soldAbroad = bought.exports * run.metrics.gdp.baseline + part(run, 'gdp', 'abroad', month);
   // Training is bought like all else, from schools. What the state makes with people it hired itself is always delivered.
-  const forState = bought.state * run.metrics.gdp.baseline + training;
+  const forState =
+    bought.state * run.metrics.gdp.baseline +
+    part(run, 'gdp', 'state', month) +
+    training +
+    part(run, 'gdp', 'health', month) +
+    part(run, 'gdp', 'policing', month);
   const both = forState + soldAbroad;
   const undelivered = both > 0 ? (-part(run, 'gdp', 'missing', month) * forState) / both : 0;
   return {
@@ -136,7 +145,8 @@ export function lendingOf(run: Run, month: number, bought: BoughtAtStart): Lendi
       stolenFrom(run, month) -
       of('taxRevenue') +
       of('welfareCost') +
-      levy -
+      levy +
+      transfers -
       of('consumption') -
       of('investment'),
     state: of('budgetBalance'),
@@ -146,16 +156,21 @@ export function lendingOf(run: Run, month: number, bought: BoughtAtStart): Lendi
       undelivered - of('interestAbroad') + part(run, 'profits', 'moneys', month),
     ),
     nobodyGets: {
-      health: of('healthCost'),
-      policing: of('policingCost'),
+      health:
+        of('healthCost') -
+        part(run, 'gdp', 'health', month) -
+        part(run, 'healthCost', 'missing', month),
+      policing:
+        of('policingCost') -
+        part(run, 'gdp', 'policing', month) -
+        part(run, 'policingCost', 'missing', month),
       // What the state pays, less what lenders here and abroad get and what comes back to it from its central bank.
       interest:
         of('interestCost') -
         of('interestHere') -
         of('interestAbroad') -
         part(run, 'budgetBalance', 'centralBank', month),
-      policy: of('policyCost') - levy - made - subsidies,
-      undelivered,
+      policy: of('policyCost') - levy - made - subsidies - transfers,
     },
   };
 }

@@ -290,7 +290,7 @@ export const unitedArabEmirates = countryModel({
       from.cbuaeFramework.at(
         '“the overriding monetary policy objective of maintaining the UAE Dirham peg to the US Dollar”',
         2026,
-        note.moneyAim3,
+        note.moneyAim4,
       ),
       method.moneyAim,
     ),

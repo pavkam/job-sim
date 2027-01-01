@@ -173,8 +173,8 @@ describe('child care in a run', () => {
     });
     for (const month of [12, 60, 120]) {
       const keeps = spent * start.gdp * care.statePays * childCare!.atHome![month]!;
-      const { values, baseline } = metrics.otherStateSpending;
-      expect((baseline - values[month]!) / keeps).toBeCloseTo(1, 6);
+      const { causes } = metrics.otherStateSpending;
+      expect(-causes.find(({ id }) => id === 'bought')!.values[month]! / keeps).toBeCloseTo(1, 6);
       expect(
         -metrics.gdp.causes.find(({ id }) => id === 'state')!.values[month]! / keeps,
       ).toBeCloseTo(1, 6);

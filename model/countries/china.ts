@@ -321,6 +321,15 @@ export const china = countryModel({
       ),
       method.moneyAim,
     ),
+    mayLeave: measured(
+      share({ permit: 1 }),
+      from.safeIndividuals2007.at(
+        '“any transfers of foreign exchange items under the capital account shall be subject to examination and verification”',
+        2007,
+        'People may also buy 50,000 dollars a year for what they spend abroad. An old text, but the report of 2025 says the same',
+      ),
+      method.moneyMayLeave,
+    ),
     priceGoal: measured(
       share(0.02),
       from.chinaPlan2026.at(

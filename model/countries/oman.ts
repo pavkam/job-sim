@@ -333,7 +333,7 @@ export const oman = countryModel({
       from.cboPeg.at(
         '“the fixed peg has remained unchanged at USD 2.6008 per RO”',
         2026,
-        note.moneyAim3,
+        note.moneyAim4,
       ),
       method.moneyAim,
     ),

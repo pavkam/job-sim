@@ -2,6 +2,7 @@
  * Starting for want of a job in a country, from its own facts: what a start costs by kind of business, what people earn there and what jobs
  * pay. startingOwn.ts holds the rule, labour.ts moves the people. Design: docs/model/own-business.md, "The tie-in".
  */
+import { readFacts, type ReadFacts } from './readFacts';
 import { factOf, GROUP_IDS, type Country, type Occupation } from '../../contract';
 import { cantWaitHere, cantWaitLacks, type CantWait, type WhoCantWait } from './cantWait';
 import { sumOf } from './numbers';
@@ -25,6 +26,11 @@ export interface StartingEnd {
   readonly spread: number;
   /** Who can't wait for a job comes whatever they like: whom neither benefits nor support reach (cantWait.ts). Without it all go by what they like. */
   readonly noChoice?: WhoCantWait;
+  /**
+   * What a month without the business is worth to them, a part of what it is worth to who can choose. 1: they give up like all others, as
+   * people in the United States do by a survey (0.23 to 1). 0: they would go on for whatever it brings. 1 without it.
+   */
+  readonly inNeed?: number;
 }
 
 export interface StartingHere {
@@ -52,6 +58,7 @@ export const startingLacks = (
 
 /** Undefined where the country lacks a fact for it. Nobody starts in a kind of business for which nobody knows what a start costs. */
 export function startingHere(setup: {
+  readonly inputs?: ReadFacts;
   readonly country: Country;
   readonly ids: readonly string[];
   readonly occupations: readonly Occupation[];
@@ -69,14 +76,20 @@ export function startingHere(setup: {
     return undefined;
   }
   const nobody = GROUP_IDS.map(() => 0);
+  const inputs = setup.inputs ?? readFacts(country);
   const kinds = ids.map((id, s) => {
     const kind = ownIncome.kinds.find(one => one.s === s);
     const count = kind ? sumOf(kind.people) : 0;
+    const cost = inputs.optionalFact('own_business_start_money', id);
+    if (cost === undefined && count > 0) {
+      inputs.missing('own_business_start_money', 'no new businesses in industries without a cost');
+    }
     return {
       people: kind?.people ?? nobody,
       earns: kind && count > 0 ? sumOf(kind.own) / count / 12 : 0,
       job: GROUP_IDS.map((_, g) => sectors.pay[s * GROUP_IDS.length + g]! / 12),
-      cost: factOf(country, 'own_business_start_money', id)?.value ?? 0,
+      // A zero cost excludes the industry from beginStarting.
+      cost: cost ?? 0,
       places: kind && kind.sells > 0 ? (1 - kind.sells) / kind.sells : 0,
     };
   });
@@ -86,10 +99,14 @@ export function startingHere(setup: {
     return all > 0 ? sumOf(kinds.map(({ people }) => people[g]!)) / all : 0;
   });
   return {
-    rule: beginStarting({ differ, finds, stops, asked }, end.shared, kinds, end.taste, {
-      spread,
-      alone,
-    }),
+    rule: beginStarting(
+      { differ, finds, stops, asked },
+      end.shared,
+      kinds,
+      end.taste,
+      { spread, alone },
+      end.inNeed,
+    ),
     able: 1 - short,
     could: end.could === 'all at once' ? 1 : finding,
     noChoice,

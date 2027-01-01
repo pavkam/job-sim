@@ -97,6 +97,15 @@ export const MONEY = [
     what: 'What the central bank says that it does about the exchange rate, or what a law or treaty makes it do: 1 for its kind. No answer means that we have not read it. Not read by the engine yet',
   },
   {
+    id: 'money_may_leave',
+    unit: 'share',
+    // For a bank without a goal for prices of its own: only where money leaves freely is its rate the one of the bank that it follows.
+    by: 'leaving',
+    topic: 'economy',
+    need: 'app',
+    what: 'Whether people and companies may take money out of the country: 1 for the answer. No answer means that we have not read it. Not read by the engine yet',
+  },
+  {
     id: 'price_goal',
     unit: 'share',
     // Nobody has to believe it. A bank that is bound to an aim for prices has inflation_target.

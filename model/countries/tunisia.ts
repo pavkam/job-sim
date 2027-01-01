@@ -315,6 +315,15 @@ export const tunisia = countryModel({
     inflationThisYear: by.money.inflationThisYear.of(0.0547, 2026, {
       note: 'From December to December: 6.0%',
     }),
+    mayLeave: measured(
+      share({ permit: 1 }),
+      from.usStateClimateTun.at(
+        '“capital transfer abroad is tightly controlled by the Central Bank”',
+        2025,
+        'We have not read its law, whose page is closed to programs',
+      ),
+      method.moneyMayLeave,
+    ),
   },
 
   banks: {

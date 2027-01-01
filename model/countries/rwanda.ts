@@ -1,6 +1,6 @@
 import { countryModel } from '../kit/country';
 import { estimatedBy, withRest } from '../kit/estimate';
-import { joined, words } from '../kit/number';
+import { joined, measured, share, words } from '../kit/number';
 import * as method from '../methods';
 import { stillCurrency } from '../money/currency';
 import * as note from '../notes';
@@ -324,6 +324,15 @@ export const rwanda = countryModel({
     inflationThisYear: by.money.inflationThisYear.of(0.123, 2026, {
       note: 'From December to December: 12.0%',
     }),
+    mayLeave: measured(
+      share({ limit: 1 }),
+      from.usStateClimateRwa.at(
+        '“regulations specify limits for sending money outside the country; the BNR must approve any transaction exceeding these limits”',
+        2025,
+        'The report does not name the sum',
+      ),
+      method.moneyMayLeave,
+    ),
   },
 
   banks: {

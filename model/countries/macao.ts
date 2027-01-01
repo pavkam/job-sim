@@ -262,7 +262,7 @@ export const macao = countryModel({
     }),
     aim: measured(
       share({ promise: 1 }),
-      from.macaoLink.at('“As the pataca is linked to the Hong Kong dollar”', 2022, note.moneyAim3),
+      from.macaoLink.at('“As the pataca is linked to the Hong Kong dollar”', 2022, note.moneyAim4),
       method.moneyAim,
     ),
   },

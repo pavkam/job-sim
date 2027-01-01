@@ -1,5 +1,6 @@
 /** Who sells to whom, so that what one country no longer buys is missing in the sales of the others. */
-import { factOf, type Country } from '../contract';
+import { needFact } from './model/readFacts';
+import { type Country } from '../contract';
 import { billedIn, oneWorldPrice, throughCosts, type Away } from './model/pull';
 
 export interface Trader {
@@ -23,7 +24,7 @@ function whoBuys(traders: readonly Trader[]): { sold: Float64Array[]; bought: nu
   const place = new Map(traders.map(({ country }, k) => [country.iso3, k]));
   const sold = traders.map(({ country, exports }) => {
     const known = new Float64Array(traders.length);
-    const gdp = factOf(country, 'gdp')?.value ?? 0;
+    const gdp = needFact(country, 'gdp');
     for (const [key, { value }] of Object.entries(country.facts)) {
       const buyer = key.startsWith('exports_to:') ? place.get(key.slice(11)) : undefined;
       if (buyer !== undefined && traders[buyer]!.country !== country) {
@@ -188,7 +189,7 @@ export function linkPrices(traders: readonly Trader[]): (away: readonly Away[]) 
     return row.map(value => value * priced);
   });
   const inBills = billing(traders);
-  const gdp = traders.map(({ country }) => Math.max(0, factOf(country, 'gdp')?.value ?? 0));
+  const gdp = traders.map(({ country }) => Math.max(0, needFact(country, 'gdp')));
   const scale = traders.map(({ imports }, buyer) =>
     bought[buyer]! > 0 ? Math.max(0, imports) / bought[buyer]! : 0,
   );

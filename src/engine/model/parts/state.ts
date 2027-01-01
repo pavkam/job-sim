@@ -1,9 +1,9 @@
 /** The state's books and its debt. */
-import { factOf } from '../../../contract';
 import { sharesOf, timesOf } from '../claims';
 import { ownCode } from '../currency';
 import type { Labour } from '../labour';
 import type { PeopleNow, Wanted, Work } from '../month';
+import type { Output } from '../output';
 import { beginState } from '../state';
 import { beginStateDebt } from '../stateDebt';
 import type { Households } from './households';
@@ -13,8 +13,9 @@ import type { Setting } from './setting';
 export function beginStateBooks(
   setting: Setting,
   labour: Labour,
-  { benefits, theft }: Households,
+  { benefits }: Households,
   { dealings, last }: Prices,
+  { undelivered }: Pick<Output, 'undelivered'>,
 ) {
   const {
     country,
@@ -22,12 +23,9 @@ export function beginStateBooks(
     start,
     fact,
     gdp0,
-    e,
     profits0,
     heldAtStart,
     taxOnPay,
-    policing,
-    healthPerIll,
     base,
     taxes,
     kept,
@@ -43,11 +41,11 @@ export function beginStateBooks(
   const { savedCost, statePay } = labour;
 
   const taxesAtWork = definition.taxation.rule({ brings: taxes, onPay: taxOnPay });
-  const debtYears = factOf(country, 'debt_maturity')?.value ?? 1;
+  const debtYears = setting.inputs.or(1, 'debt_maturity');
   const stateDebt = beginStateDebt({
     owed0: base.debtOwed,
     rate0: fact('interest_rate_debt'),
-    inflation: factOf(country, 'inflation_expected')?.value ?? 0,
+    inflation: setting.inputs.or(0, 'inflation_expected'),
     years: debtYears,
     grows: stateGrows,
     heldBy: heldAtStart,
@@ -57,26 +55,30 @@ export function beginStateBooks(
   const rate = probe?.newRules?.rate ? last : (): undefined => undefined;
   const bankMoved = (): number => rate()?.rateMoved ?? 0;
   const expectedMoved = (): number => rate()?.expectedMoved(debtYears) ?? 0;
-  const state = beginState(e, {
+  const state = beginState({
+    undelivered,
     start,
     taxes: taxesAtWork,
     kept,
     priceLevel: () => last()?.homePrice ?? 1,
     owes: timesOf(
-      (factOf(country, 'public_debt')?.value ?? 0) * gdp0,
-      sharesOf(country, 'state_debt_in_currency', ownCode(definition.money.currency)),
+      fact('public_debt') * gdp0,
+      sharesOf(
+        country,
+        'state_debt_in_currency',
+        ownCode(definition.money.currency),
+        setting.inputs,
+      ),
     ),
     weigh: dealings.weigh,
     gdp0,
     profits0,
     benefits,
-    healthPerIll,
-    policing,
-    theft,
     debt: stateDebt,
     bankMoved,
     expectedMoved,
     rateOnDebt: fact('interest_rate_debt'),
+    holding: dealings.holding,
     stateCut: month => stateCut(month) + (childCare?.stateKeeps(month) ?? 0),
     profitTaxHigher,
     statePay,

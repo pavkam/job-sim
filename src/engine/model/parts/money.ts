@@ -53,8 +53,8 @@ export function beginPrices(
   /** This month's, undefined before the first. */
   let last: MoneyNow | undefined;
   // Where FIGARO has no table, the share of all goods used that is made abroad stands in, as for machines.
-  const madeAbroad = clamp(factOf(country, 'consumption_import_share')?.value ?? 1 - kept, 0, 1);
-  const budgets = budgetsOf(country, start, taxonomy, madeAbroad, tenants?.pay);
+  const madeAbroad = clamp(setting.inputs.or(1 - kept, 'consumption_import_share'), 0, 1);
+  const budgets = budgetsOf(country, start, taxonomy, madeAbroad, tenants?.pay, setting.inputs);
   const kindPrices =
     budgets &&
     beginKindPrices(budgets, {
@@ -66,6 +66,7 @@ export function beginPrices(
   const moneyCode = ownCode(definition.money.currency);
   const rateAbroad = factOf(country, 'policy_rate_abroad')?.value;
   const dealings = beginDealings({
+    inputs: setting.inputs,
     country,
     start,
     e,
@@ -79,7 +80,7 @@ export function beginPrices(
     told: () => currency.told(),
     importsLost,
     profitsSent: () => society.profitsSent(),
-    likeThis: () => alike(ownCurrency(rateAbroad ?? 0)),
+    likeThis: () => alike(ownCurrency(rateAbroad ?? setting.inputs.or(0, 'policy_rate_abroad'))),
   });
   const { onePrice, wishedAbroad, bankAbroad, priceAbroad } = dealings;
   const byThePath = probe?.newRules?.moneys === 'by the path';
@@ -117,6 +118,10 @@ export function beginPrices(
     worth: dealings.worth,
     buysAbroad: dealings.buysAbroad,
     pricesApart: () => dealings.worthNow().pricesApart ?? 0,
+    forInterest: () => {
+      const { interest = 0, held = 0 } = dealings.worthNow();
+      return interest + held;
+    },
     // Read from the month before: output runs after money.
     savedPay: () => made.savedPay(),
     gap: () => made.gap(),

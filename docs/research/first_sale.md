@@ -54,6 +54,8 @@ Time for the same work, where 1 is without AI:
 
 ## What to put in
 
+In the model as `own_business_start_work` and `ai_start_work_left`, both marked as our estimates. Script: `scripts/data/first_sale.mjs`.
+
 | | Value | From | To | How sure |
 | --- | --- | --- | --- | --- |
 | Months of work before the first sale | 2.5 | 1 | 9 | Low. Hard preparation in Germany. The upper end is the whole time from the idea for a full-time business there |

@@ -63,14 +63,16 @@ export function linkBanks(currencies: readonly Currency[], months: number): Link
     ]),
   );
   return {
-    heard: currencies.map(({ code, weight, follows }) => {
+    heard: currencies.map(({ code, weight, follows, heldTo }) => {
       const union = weight === undefined || code === undefined ? undefined : together.get(code);
       const anchor = follows === undefined ? undefined : anchors.get(follows);
       return union !== undefined
         ? { together: union }
         : anchor !== undefined
           ? { anchor }
-          : undefined;
+          : heldTo !== undefined && anchors.has(heldTo)
+            ? { heldTo: anchors.get(heldTo)! }
+            : undefined;
     }),
     pass: (told, month) => {
       for (const {

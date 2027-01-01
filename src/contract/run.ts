@@ -151,6 +151,8 @@ export interface RunRents {
 }
 
 export interface RunMoney {
+  /** Facts needed to decide whose rate to follow or how to set it. */
+  readonly missing?: readonly IndicatorId[];
   readonly regime: MoneyRegime;
   /** Who sets the rate, in plain words: "the European Central Bank". Absent where nobody at home or abroad sets it, as when dollarised. */
   readonly decidedBy?: string;
@@ -326,11 +328,34 @@ export interface RunUnpaid {
   readonly bySize?: RunBySize;
 }
 
+/** If work disappears in whole places, the extra claims in the month they go. */
+export interface RunTaken {
+  readonly owed: Float64Array;
+  readonly reserves: Float64Array;
+  readonly staffFirst: TakenByPriority;
+  readonly lendersFirst: TakenByPriority;
+}
+
+export interface TakenByPriority {
+  /** Reserves paid to creditors, reserves left, and proceeds of selling the assets. */
+  readonly paid: Float64Array;
+  readonly kept: Float64Array;
+  readonly things: Float64Array;
+  /** Losses after both recoveries. Loans on buildings are separate as in RunLost. */
+  readonly banks: Float64Array;
+  readonly others: Float64Array;
+  readonly onBuildings: Float64Array;
+  readonly staff: Float64Array;
+  readonly landlord: Float64Array;
+}
+
 /**
  * What lenders lose on what places can't pay, dollars of the month beyond the usual, by who lent it. Below 0 they lose less.
  * The usual losses on the loans that are still there are in the interest that these pay, so nobody is poorer for them.
  */
 export interface RunLost {
+  /** Upper end only. Kept apart from ordinary losses since each business could instead shrink. Absent without staff or lender facts. */
+  readonly taken?: RunTaken;
   /** Banks here, and all others: funds, who holds bonds, other companies and lenders abroad. Absent where facts are missing. */
   readonly banks?: Float64Array;
   readonly others?: Float64Array;
@@ -358,7 +383,14 @@ export interface RunState {
   readonly cannotPayFrom?: number;
 }
 
+/** An absent input, and what the calculation used instead. A table is named once even when many rows are missing. */
+export interface FactGap {
+  readonly indicator: IndicatorId;
+  readonly instead: number | string;
+}
+
 export interface Run {
+  readonly factGaps?: readonly FactGap[];
   readonly scenario: Scenario;
   readonly months: number;
   /** People in the model. The same in every month. */

@@ -91,6 +91,7 @@ export const DEPENDS_ON: Readonly<Record<string, string>> = {
   ai_setup_cost: 'What an AI system costs to build',
   ai_upkeep_cost: 'What an AI system costs a year',
   ai_system_life: 'How long an AI system lasts',
+  ai_start_work_left: 'How much of the work before a first sale AI leaves',
   ai_seat_price: 'What AI by subscription costs',
   software_rollout_multiple: 'What learning new software costs',
   robot_system_cost: 'What a robot costs, built in',

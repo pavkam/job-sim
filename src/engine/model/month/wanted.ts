@@ -1,5 +1,8 @@
 /** Changes in what is asked for, US dollars a year: spending of households by reason, then investment. */
 export interface Wanted {
+  /** Extra annual orders for care and public safety. The state pays only for the part delivered. */
+  readonly health: number;
+  readonly policing: number;
   /** Spending of what the chosen answer pays to everyone, and investment that its tax on profits prevents. */
   readonly byPolicy: number;
   readonly byTax: number;

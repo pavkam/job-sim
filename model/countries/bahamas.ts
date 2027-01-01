@@ -296,7 +296,7 @@ export const bahamas = countryModel({
       from.bahamasPeg.at(
         '“we have a commitment to maintain a fixed exchange rate, at one to one against the US dollar”',
         2018,
-        note.moneyAim3,
+        note.moneyAim4,
       ),
       method.moneyAim,
     ),

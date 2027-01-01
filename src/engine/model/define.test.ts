@@ -1,8 +1,18 @@
 import { describe, expect, it } from 'vitest';
 import * as sources from '../../../model/sources';
 import { exampleCountry } from '../example';
-import { definitionOf, fromFacts, writtenDefinitions, type CountryDefinition } from './define';
+import { follows } from './centralBank';
+import { byItsPlan } from './currency';
+import {
+  definitionOf,
+  fromFacts,
+  heldMoneyLacks,
+  writtenDefinitions,
+  type CountryDefinition,
+} from './define';
+import { BY_PLAN } from './moneyPlan';
 
+const PLAN = { plan: 'what is made', holding: BY_PLAN } as const;
 const sourceIds = new Set(Object.values(sources).map(({ id }) => id));
 
 describe('definitions of countries', () => {
@@ -54,6 +64,51 @@ describe('definitions of countries', () => {
       ['peg|USD|none', 'basket|composite|none', 'dollarised|USD|none'].map(one => kindOf(one)),
     ).toEqual(['peg', 'basket', 'dollarised']);
     expect(kindOf('none|none|none')).toBe('none');
+  });
+
+  it('ask at the border who sets the rate of a money that is held close to another', () => {
+    const moneyOf = (leaves: string | undefined, more: Record<string, number> = {}) => {
+      const facts = {
+        'monetary_regime:none|none|none': 1,
+        'managed_against:USD': 1,
+        policy_rate: 0.03,
+        ...(leaves !== undefined && { [`money_may_leave:${leaves}`]: 1 }),
+        ...more,
+      };
+      const { currency } = definitionOf(exampleCountry('FRA', facts)).money;
+      expect(byItsPlan(currency, PLAN), 'off').toEqual(currency);
+      return byItsPlan(currency, PLAN, true);
+    };
+    const money = { 'policy_steers:money': 1 };
+    const goal = { bank_price_target: 0.05 };
+    // Whoever may leave goes where the rate is higher, so there is nothing left to decide.
+    for (const more of [{}, money, goal]) {
+      const free = moneyOf('free', more);
+      expect(free).toMatchObject({ kind: 'peg', follows: 'USD', rate: 0.03 });
+      expect(free.bank).toBe(follows);
+    }
+    for (const leaves of ['permit', 'limit', 'rationed']) {
+      const planned = moneyOf(leaves, money);
+      expect(planned).toMatchObject({ kind: 'none', heldTo: 'USD', rate: 0.03 });
+      expect(planned.bank).not.toBe(follows);
+      expect(moneyOf(leaves, goal)).toMatchObject({ kind: 'target', heldTo: 'USD', rate: 0.03 });
+      // It watches several signs: its rate stands still, as today.
+      const still = moneyOf(leaves);
+      expect(still).toMatchObject({ kind: 'none', heldTo: 'USD' });
+      expect(still.bank).toBe(follows);
+    }
+    // Nobody has read it, so nothing is made up, and it is named.
+    expect(moneyOf(undefined, money).heldTo).toBeUndefined();
+    const held = { 'monetary_regime:none|none|none': 1, 'managed_against:USD': 1 };
+    const lacks = (more: Record<string, number>) => heldMoneyLacks(exampleCountry('FRA', more));
+    expect(lacks(held)).toEqual(['money_may_leave']);
+    expect(lacks({ ...held, 'money_may_leave:free': 1 })).toEqual([]);
+    const shut = { ...held, 'money_may_leave:permit': 1 };
+    expect(lacks(shut)).toEqual([]);
+    expect(lacks({ ...shut, ...goal })).toEqual(['policy_rate']);
+    expect(lacks({ ...shut, ...money })).toEqual(['policy_rate']);
+    expect(lacks({ ...shut, ...money, policy_rate: 0.03 })).toEqual([]);
+    expect(lacks({ 'monetary_regime:target|none|none': 1, 'managed_against:USD': 1 })).toEqual([]);
   });
 
   it('are the standard rules where nobody wrote one', () => {

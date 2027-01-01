@@ -1,6 +1,6 @@
 import { countryModel } from '../kit/country';
 import { estimatedBy, withRest } from '../kit/estimate';
-import { joined, words } from '../kit/number';
+import { joined, measured, share, words } from '../kit/number';
 import * as method from '../methods';
 import { stillCurrency } from '../money/currency';
 import * as note from '../notes';
@@ -284,6 +284,15 @@ export const sierraLeone = countryModel({
     inflationThisYear: by.money.inflationThisYear.of(0.13808, 2026, {
       note: 'From December to December: 19.0%',
     }),
+    mayLeave: measured(
+      share({ free: 1 }),
+      from.usStateClimateSle.at(
+        '“There are no restrictions on converting or transferring funds associated with investments”',
+        2025,
+        'Our reading, and not a certain one: for large sums the report also speaks of an approval by the central bank',
+      ),
+      method.moneyMayLeave,
+    ),
   },
 
   banks: {

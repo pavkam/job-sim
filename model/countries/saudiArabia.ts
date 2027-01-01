@@ -32,9 +32,9 @@ export const saudiArabia = countryModel({
     }),
     deathsOfWorkingAge: estimatedBy(method.workingAgeDeathsFromAdultMortality),
     suicides: by.population.suicides.of(0.95, 2021),
-    beliefs: by.population.beliefs.of({ muslim: 0.875 }, 2020, {
+    beliefs: by.population.beliefs.of({ muslim: 0.985 }, 2020, {
       at: 'The World Factbook, edition of January 2026, middle-east/sa, People and Society: Religions',
-      note: 'The Factbook lists: Muslim (official; citizens are 85-90% Sunni and 10-12% Shia), other (includes Eastern Orthodox, Protestant, Roman Catholic, Jewish, Hindu, Buddhist, and Sikh) (2020 est.). We add up the groups it names into seven.',
+      note: 'The Factbook lists: Muslim (official; citizens are 85-90% Sunni and 10-12% Shia), other (includes Eastern Orthodox, Protestant, Roman Catholic, Jewish, Hindu, Buddhist, and Sikh) (2020 est.). We add up the groups it names into seven. The two shares are of the citizens. More than 30% of the people there are foreigners, and the Factbook gives no share for them.',
     }),
     cameFrom: table.population.cameFrom.SAU,
     netMigration: by.population.netMigration.of(-0.00011, 2024),
@@ -328,7 +328,7 @@ export const saudiArabia = countryModel({
       from.samaPeg.at(
         '“committed to maintaining the exchange rate at the official rate of 3.75 riyals to the dollar”',
         2020,
-        note.moneyAim3,
+        note.moneyAim4,
       ),
       method.moneyAim,
     ),

@@ -4,9 +4,11 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { emptyScenario, factOf, type Run } from '../../contract';
+import { emptyScenario, factOf, type MetricId, type Run } from '../../contract';
 import { keptByOwners, lendingOf, wherePayGoes, type BoughtAtStart } from '../accounts';
-import { apart, openProofs, told, type Case } from './cases';
+import { simulate } from '../model/run';
+import { TAXONOMY } from '../taxonomy';
+import { aiStory, apart, openProofs, told, type Case } from './cases';
 
 const ROOT = join(import.meta.dirname, '../../..');
 const { library, drawCases, runOf } = openProofs(path =>
@@ -28,6 +30,8 @@ const runs = () =>
   (made ??= drawCases(24, 901).then(cases =>
     Promise.all(cases.map(async one => ({ one, run: await runOf(one.scenario) }))),
   ));
+const causeOf = (run: Run, id: MetricId, cause: string, m: number): number =>
+  run.metrics[id].causes.find(one => one.id === cause)!.values[m]!;
 /** The first month in which something is off, or -1. */
 const firstMonth = (run: Run, isFine: (m: number) => boolean): number => {
   for (let m = 1; m <= run.months; m++) {
@@ -93,12 +97,99 @@ describe('what a country lends', () => {
     }
   });
 
-  // The goal. Open until those who treat the ill and police earn what the state pays them (F16).
-  it.fails('H17 every payment of the state has a receiver', async () => {
-    const { one, run } = (await runs())[0]!;
-    const { nobodyGets } = lendingOf(run, run.months, await boughtIn(one.scenario.where));
-    for (const gone of Object.values(nobodyGets)) {
-      expect(Math.abs(gone) / run.metrics.gdp.baseline).toBeLessThan(EXACT);
+  // Accounting: every buyer lacks the same part of what they ordered, and nobody pays for what never came. H16 holds the size to the dollar.
+  it('H17c the state pays for just what comes, and lacks the same part of it as people do', async () => {
+    let short = 0;
+    for (const { one, run } of await runs()) {
+      const { state } = await boughtIn(one.scenario.where);
+      const { baseline } = run.metrics.gdp;
+      const m = firstMonth(run, k => {
+        const unpaid = -causeOf(run, 'otherStateSpending', 'missing', k);
+        const ordered =
+          state * baseline +
+          causeOf(run, 'gdp', 'state', k) +
+          causeOf(run, 'gdp', 'training', k) +
+          Math.min(0, causeOf(run, 'gdp', 'policing', k));
+        const homesLack = -(
+          causeOf(run, 'consumption', 'shortage', k) + causeOf(run, 'consumption', 'unrest', k)
+        );
+        const homesWant = run.metrics.consumption.values[k]! + homesLack;
+        short += Number(unpaid > EXACT * baseline);
+        return (
+          unpaid >= 0 &&
+          unpaid <= ordered &&
+          apart(unpaid * homesWant, homesLack * ordered, baseline * baseline) < EXACT
+        );
+      });
+      expect(m, told(one, `month ${m}`)).toBe(-1);
     }
+    expect(short).toBeGreaterThan(0);
+  });
+
+  // Accounting: where all that is ordered comes, the state pays for all of it, to the last bit.
+  it('H17d where nothing is missing the state pays what it did', async () => {
+    let whole = 0;
+    for (const { run } of await runs()) {
+      const { values, baseline } = run.metrics.otherStateSpending;
+      for (let m = 1; m <= run.months; m++) {
+        if (causeOf(run, 'gdp', 'missing', m) === 0) {
+          whole += 1;
+          expect(values[m]).toBe(baseline);
+        }
+      }
+    }
+    expect(whole).toBeGreaterThan(0);
+  });
+
+  it('a change in care costs reaches hospitals and their suppliers in the same month', async () => {
+    const country = await library.country('USA');
+    const effects = await library.effects();
+    const scenario = aiStory('USA');
+    const without = simulate(
+      country,
+      scenario,
+      effects.map(effect => (effect.id === 'illness_cost' ? { ...effect, default: 0 } : effect)),
+      TAXONOMY,
+    );
+    const withCare = await runOf(scenario);
+    const order = withCare.metrics.gdp.causes.find(c => c.id === 'health')!.values;
+    const month = order.findIndex(value => value > 0);
+    expect(month).toBeGreaterThan(0);
+    expect(causeOf(without, 'gdp', 'health', month)).toBe(0);
+    const sales = (run: Run) => run.sectors.find(sector => sector.id === 'health')!.sales[month]!;
+    expect(sales(withCare)).toBeGreaterThan(sales(without));
+  });
+
+  it('H17 every payment of the state has a receiver in every month', async () => {
+    let extra = 0;
+    let missing = 0;
+    for (const { one, run } of await runs()) {
+      const bought = await boughtIn(one.scenario.where);
+      const gdp = run.metrics.gdp.baseline;
+      const m = firstMonth(run, k => {
+        const { households, state, abroad, nobodyGets } = lendingOf(run, k, bought);
+        const services = (['health', 'policing'] as const).every(service => {
+          const order = causeOf(run, 'gdp', service, k);
+          const cost = service === 'health' ? 'healthCost' : 'policingCost';
+          const paid = run.metrics[cost].values[k]! - run.metrics[cost].baseline;
+          const notMade = -causeOf(run, cost, 'missing', k);
+          extra += Number(paid > EXACT * gdp);
+          missing += Number(notMade > EXACT * gdp);
+          return (
+            notMade >= 0 &&
+            notMade <= Math.max(order, 0) &&
+            apart(paid + notMade, order, gdp) < EXACT
+          );
+        });
+        return (
+          services &&
+          Object.values(nobodyGets).every(gone => Math.abs(gone) < EXACT * gdp) &&
+          apart(households + state, abroad, gdp) < EXACT
+        );
+      });
+      expect(m, told(one, `month ${m}`)).toBe(-1);
+    }
+    expect(extra).toBeGreaterThan(0);
+    expect(missing).toBeGreaterThan(0);
   });
 });

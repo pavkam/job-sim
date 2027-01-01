@@ -138,6 +138,18 @@ export const COMPANIES_CAUSES = {
     { id: 'abroad', up: 'Other countries buy more', down: 'Other countries buy less' },
     { id: 'state', up: 'The state buys more', down: 'The state buys less' },
     {
+      id: 'health',
+      up: 'More medical care is needed',
+      down: 'Less medical care is needed',
+      from: 'healthCost',
+    },
+    {
+      id: 'policing',
+      up: 'More police work is needed',
+      down: 'Less police work is needed',
+      from: 'policingCost',
+    },
+    {
       id: 'policy',
       up: 'Work in jobs from the state',
       down: 'Work in jobs from the state',

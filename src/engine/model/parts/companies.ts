@@ -1,14 +1,14 @@
 /** Who buys what, and what companies make, invest and sell. */
-import { BAND_IDS, factOf, GROUP_IDS } from '../../../contract';
+import { BAND_IDS, GROUP_IDS } from '../../../contract';
 import { capitalPerPlaceOf } from '../capitalPerPlace';
 import { beginBenefitsSpending } from '../benefitsNow';
-import { comesOnceOf } from '../comesOnce';
+import { beginComesOnce } from '../comesOnce';
 import { beginDemand } from '../demand';
 import { industriesOf } from '../industries';
 import type { Labour } from '../labour';
 import { machineCostOf } from '../machines';
-import type { MoneyNow, PeopleNow, Wanted, Work } from '../month';
-import { clamp } from '../numbers';
+import { EVERYONE, type MoneyNow, type PeopleNow, type Wanted, type Work } from '../month';
+import { clamp, sumOf } from '../numbers';
 import { beginOutput } from '../output';
 import { paidBefore } from '../paidBefore';
 import { tierSalesOf, tiersOf } from '../tiers';
@@ -21,7 +21,11 @@ export function beginCompanies(
   setting: Setting,
   labour: Labour,
   { pull, dealings }: Pick<Prices, 'pull' | 'dealings'>,
-  { benefits, benefitPayBefore }: Pick<Households, 'benefits' | 'benefitPayBefore'>,
+  {
+    benefits,
+    benefitPayBefore,
+    theft,
+  }: Pick<Households, 'benefits' | 'benefitPayBefore' | 'theft'>,
 ) {
   const {
     country,
@@ -134,7 +138,7 @@ export function beginCompanies(
     ),
     // Software and computer services, computers and machines: what of them is bought abroad (FIGARO).
     // Where FIGARO has no row (or a test country lacks it), the import share of all that is bought here.
-    machinesImported: clamp(factOf(country, 'machine_import_share')?.value ?? 1 - kept, 0, 1),
+    machinesImported: clamp(setting.inputs.or(1 - kept, 'machine_import_share'), 0, 1),
     statePay,
     cheaperHiring: scenario.policy === 'cheaperHiring',
     buysTraining: scenario.policy === 'training',
@@ -143,6 +147,9 @@ export function beginCompanies(
   });
   const takesOfProfit = profits0 > 0 ? start.taxes.profit / profits0 : 0;
   const demand = beginDemand(e, {
+    healthPerIll: setting.healthPerIll,
+    policing: setting.policing,
+    theftRise: () => theft.rise(),
     start,
     gdp0,
     spentOfMore,
@@ -179,13 +186,16 @@ export function beginCompanies(
     // Who owns what is built saves up for it. Without that book, what a company keeps to build is no income of its owners at all.
     ...(ownHere &&
       hiring && {
-        comesOnce: comesOnceOf({
+        comesOnce: beginComesOnce({
           sectors,
           gdp: gdp0,
           takes: {
             pay: start.taxOnPay,
             profit: takesOfProfit,
+            spending: start.consumption > 0 ? start.taxes.consumption / start.consumption : 0,
           },
+          everyone: start.byBuyer[EVERYONE]!,
+          spentAtOnce: sumOf(start.mpc) / start.mpc.length,
         }),
       }),
     ...(loansHere && { byLoans: loansHere.spend }),

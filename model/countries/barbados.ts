@@ -315,7 +315,7 @@ export const barbados = countryModel({
       from.cbbarbadosPeg.at(
         '“it’s one US dollar equals two Barbados dollars, every day”',
         2021,
-        note.moneyAim3,
+        note.moneyAim4,
       ),
       method.moneyAim,
     ),

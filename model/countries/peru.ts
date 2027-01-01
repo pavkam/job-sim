@@ -318,6 +318,10 @@ export const peru = countryModel({
     inflationThisYear: by.money.inflationThisYear.of(0.03832, 2026, {
       note: note.inflationThisYear7,
     }),
+    aim: by.money.aim.bisPaper73.of({ calm: 1 }, 2013, {
+      at: '“The main purpose of foreign exchange intervention in Peru is to reduce the volatility of the exchange rate and to accumulate international reserves”',
+      note: 'Written in 2013 for the Bank for International Settlements, page 246. The bank may see it in another way today. Many loans there are in dollars',
+    }),
   },
 
   banks: {

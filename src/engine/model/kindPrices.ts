@@ -3,8 +3,9 @@
  * all suppliers, and the price level of the run is their sum. A rent doesn't: it follows what tenants can pay and the law
  * (tenants.ts). See docs/model/money.md, What things cost.
  */
+import { readFacts } from './readFacts';
 import {
-  factOf,
+  type IndicatorId,
   type Cause,
   type Country,
   type KindLine,
@@ -84,11 +85,12 @@ export function budgetsOf(
   madeAbroad: number,
   /** What tenants pay at the market, dollars a year. */
   tenantsPay = 0,
+  inputs = readFacts(country),
 ): Budgets | undefined {
   const { sectors, gdp } = start;
   const ids = taxonomy.sectors.map(({ id }) => id);
-  const at = (indicator: Parameters<typeof factOf>[1], ...category: string[]): number =>
-    Math.max(0, factOf(country, indicator, ...category)?.value ?? 0);
+  const at = (indicator: IndicatorId, ...category: string[]): number =>
+    Math.max(0, inputs.or(0, indicator, ...category));
   /** Of all that households spend, by what they spend it on: in all, and with each kind of business. */
   const empty = () => ({ spent: 0, from: new Float64Array(ids.length) });
   const lines = { necessities: empty(), homes: empty(), goods: empty(), services: empty() };

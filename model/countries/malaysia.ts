@@ -312,6 +312,10 @@ export const malaysia = countryModel({
       at: 'Appendix II.9, pp. 19-23: Malaysia, row "Floating", column "Other"',
     }),
     inflationThisYear: by.money.inflationThisYear.of(0.02206, 2026),
+    aim: by.money.aim.bisPaper73.of({ calm: 1 }, 2013, {
+      at: '“limited to maintaining orderly foreign exchange market conditions with a view to avoiding extreme movements in the ringgit exchange rate”',
+      note: 'Written in 2013 for the Bank for International Settlements, page 217. The bank may see it in another way today',
+    }),
   },
 
   banks: {

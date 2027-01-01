@@ -36,7 +36,7 @@ export const colombia = countryModel({
     deathsOfWorkingAge: estimatedBy(method.workingAgeDeathsFromAdultMortality),
     suicides: by.population.suicides.of(4.96, 2021),
     beliefs: by.population.beliefs.of(
-      { other: 0.021, christian: 0.815, unaffiliated: 0.154 },
+      { other: 0.023, christian: 0.815, unaffiliated: 0.162 },
       2023,
       {
         at: 'The World Factbook, edition of January 2026, south-america/co, People and Society: Religions',

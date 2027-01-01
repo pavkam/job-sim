@@ -31,7 +31,7 @@ export const republicOfTheCongo = countryModel({
     deathsOfWorkingAge: estimatedBy(method.workingAgeDeathsFromAdultMortality),
     suicides: by.population.suicides.of(6.71, 2021),
     beliefs: by.population.beliefs.of(
-      { other: 0.103, christian: 0.768, muslim: 0.016, unaffiliated: 0.113 },
+      { other: 0.081, christian: 0.79, muslim: 0.016, unaffiliated: 0.113 },
       2007,
       {
         at: 'The World Factbook, edition of January 2026, africa/cf, People and Society: Religions',

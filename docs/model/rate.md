@@ -51,9 +51,24 @@ If a cut of 10 points stayed for good, owners in Brazil, the United States and G
 
 ## What the bank believes
 
-The bank works out how far to go from what its rate does to GDP. With the line gone, it asks the engine: before the run, the same country at rest with a point more, along a path that is set beforehand, over the two or three years that a bank looks ahead (36 months, our assumption, 24 to 36). A point *less* at rest does nothing: companies already make all they can, so more demand only makes goods short. In a slump, with people and machines idle, a cut is taken to do what a rise does at rest, the other way round. What the bank reads off is how many more or fewer are idle, the same people that it counts as its gap, not GDP. One run for each central bank, for a union with all its members together. So each bank knows its own country, and no number is given. That also says how long an answer takes. Until now two lengths of time were the lag of `rate_on_gdp`: how long the bank gives itself, and how fast people expect the rate to come back. The answer is that of a country at rest. In a slump it may be larger or smaller, and `rate_on_gdp_slump` goes with the line.
+The bank works out how far to go from what its rate does to GDP. With the line gone, it asks the engine: before the run, the same country at rest with a point more, along a path that is set beforehand, over the two or three years that a bank looks ahead (36 months, our assumption, 24 to 36). A point *less* at rest does nothing: companies already make all they can, so more demand only makes goods short. We took a cut in a slump, with people and machines idle, to do what a rise does at rest, the other way round. [That is wrong](#asked-in-a-slump-the-answer-is-another-one) for the people that a bank counts. What the bank reads off is how many more or fewer are idle, the same people that it counts as its gap, not GDP. One run for each central bank, for a union with all its members together. So each bank knows its own country, and no number is given. That also says how long an answer takes. Until now two lengths of time were the lag of `rate_on_gdp`: how long the bank gives itself, and how fast people expect the rate to come back. The answer is that of a country at rest. In a slump it may be larger or smaller, and `rate_on_gdp_slump` goes with the line.
 
 What it can't know is that the answer changes during the story. It sees that a gap stays open and goes on, as today. Where its rate does little, it would go very far. What stops it then is its floor, a money that loses worth, and prices, and all three are there already.
+
+### Asked in a slump, the answer is another one
+
+One point of rate, held, moves so many people at work, in % of all (new rules, "stays", each country alone, its bank held). The slump is that of the story "AI stops improving", and the cut comes in year 3:
+
+| | A rise at rest, after 18 months | A cut in the slump, after 18 months | After 5 years | After 10 years |
+| --- | --- | --- | --- | --- |
+| India | 0.13 | 0.47 | 0.83 | 1.09 |
+| Mexico | 0.16 | 0.62 | 1.13 | 1.01 |
+| United States | 1.53 | 2.51 | 3.32 | 3.07 |
+
+We think that at rest a rise sends people to informal work, and in a slump a cut brings in people who wait. So a bank should ask in a slump of its own country, for as long as the answer still grows. It isn't tied in, for two reasons:
+
+- **How deep the slump of the question is would be a choice of ours.** Asked with sales abroad down by 5% of GDP and not by 2%, a point does 2.4 times as much after a year in Brazil, Japan and Kenya, and the same in Germany. Such a slump is also over after two or three years in most countries. Then goods are short, and the bank's gap no longer counts people.
+- **It doesn't calm India.** With the answer from the table, month by month, and with its own help counted, India still goes from boom to slump and back, between 0 and +7% of GDP. So a wrong belief of its bank isn't the cause. A much smaller belief, a tenth, does calm it. That is no reason to take it, since it isn't true.
 
 ## What a cut from 13.75% to almost 0 does in Brazil
 

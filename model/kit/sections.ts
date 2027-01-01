@@ -30,6 +30,7 @@ import type {
   Agreement,
   Arrangement,
   MoneyAim,
+  MoneyLeaving,
   LawfulAim,
   Decider,
   Lever,
@@ -575,6 +576,8 @@ export interface Companies {
   readonly ownBusinessTakings?: Known<'dollars a year', Partial<By<Industry>>>;
   /** Money with which the middle business of this kind without employees was started. Not read yet. */
   readonly ownBusinessStartMoney?: Known<'dollars', Partial<By<Industry>>>;
+  /** Months of work before a new business sells something for the first time. */
+  readonly ownBusinessStartWork?: Known<'months'>;
   /** Money with which the middle business of this kind that has employees was started. Not read yet. */
   readonly employerStartMoney?: Known<'dollars', Partial<By<Industry>>>;
   /** How many people work in one place of this kind: one shop, one workshop, one school. Not read yet. */
@@ -878,6 +881,8 @@ export interface Money {
   readonly targetSince?: Known<'calendar year'>;
   /** What the central bank says that it does about the exchange rate, or what a law or treaty makes it do: 1 for its kind. */
   readonly aim?: Known<'share', Partial<By<MoneyAim>>>;
+  /** Whether people and companies may take money out of the country: 1 for the answer. No answer means that we have not read it. */
+  readonly mayLeave?: Known<'share', Partial<By<MoneyLeaving>>>;
   /** Which part each currency has in the mix that the central bank holds its money to, as the bank publishes it. */
   readonly mixWeights?: Known<'share', Partial<By<CurrencyCode>>>;
   /** The rise in prices that a government names in its yearly plan where the central bank has no target of its own. */

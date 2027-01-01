@@ -14,6 +14,7 @@ import { bySize } from './debtsBySize';
 import { clamp } from './numbers';
 import { unpaidOf, type OwedByKind, type Unpaid } from './leftUnpaid';
 import { owedHere, type OwedHere } from './leftUnpaidHere';
+import { beginTaken } from './takenPlaces';
 import { lostInRun } from './lostInRun';
 import {
   NoSuchPlaces,
@@ -268,7 +269,7 @@ function followPlaces(places: PlacesOf) {
         ...STEADY,
         customers: each * here,
         expected,
-        gone: clamp((before - here) / (leased - unstaffed), 0, 1),
+        gone: leased > unstaffed ? clamp((before - here) / (leased - unstaffed), 0, 1) : 0,
         unstaffed,
       });
       leased0 ||= now.leased + now.closed.taken;
@@ -355,6 +356,7 @@ export function beginOpenDoors(setup: OpenDoorsSetup): OpenDoors {
   const split = setup.debtsBySize && sizesOf(setup, found, setup.debtsBySize);
   /** Places that share their customers. `staffed`: of all people in the kind, those who work there. `sellHere`: of what is sold, what they sell. */
   const unpaid = beginUnpaid(found.owed, months);
+  const taken = found.owed.staff && found.owed.lenders ? beginTaken(setup.lostOfDebt) : undefined;
   const ofLarge = beginUnpaid(found.owed, months);
   const ofLandlords = beginUnpaid(found.owed, months);
   const beginSort = (
@@ -370,7 +372,7 @@ export function beginOpenDoors(setup: OpenDoorsSetup): OpenDoors {
       const all = unpaidOf(owed, now);
       return sizes ? { ...NOTHING, staff: all.staff, landlord: all.landlord } : all;
     };
-    const followed = { places, large: false, of: leavesOf };
+    const followed = { places, owed, large: false, of: leavesOf };
     const [kind, ...ofSizes] = [
       followed,
       ...(sizes ?? []).map(one => ({
@@ -429,8 +431,16 @@ export function beginOpenDoors(setup: OpenDoorsSetup): OpenDoors {
         open[month] = now.open;
         sold[month] = each;
         add(month, kind!, kind!.of(now));
+        // A kind split by size is settled by size only. Do not count the same claims twice.
+        if (ofSizes.length === 0 && now.closed.taken > 0) {
+          taken?.add(month, owed, now.takenLeave, onBuildings);
+        }
         for (const one of ofSizes) {
-          add(month, one, one.of(one.run.step(news)));
+          const size = one.run.step(news);
+          add(month, one, one.of(size));
+          if (size.closed.taken > 0) {
+            taken?.add(month, one.owed, size.takenLeave, onBuildings);
+          }
         }
       },
       jobsMoved(month: number): JobsMoved {
@@ -533,6 +543,7 @@ export function beginOpenDoors(setup: OpenDoorsSetup): OpenDoors {
         setup.country,
         { all: unpaid.told(until), landlords: ofLandlords.told(until) },
         setup.lostOfDebt,
+        taken && (byBanks => taken.told(until, byBanks)),
       ),
       open: Object.fromEntries(
         taxonomy.sectors.flatMap(({ id }, s) =>

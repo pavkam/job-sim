@@ -12,17 +12,24 @@ export interface Tastes {
   readonly spread: number;
   /** By group, the part of all at work who work alone at the start. */
   readonly alone: readonly number[];
+  /** The same for those who work alone already, when they would give up. A number of its own, since nobody says that both are one. */
+  readonly ofThose?: number;
 }
 
-/** By group, some who could come: how many have no job, how many of them came already, and which part of those without a job thinks of it now. */
+/** By group, some who could come: how many have no job, how many of them came already, and how many of these gave up again. They know what they sell. */
 export interface Come {
   readonly idle: ArrayLike<number>;
   readonly came: ArrayLike<number>;
+  readonly tried?: ArrayLike<number>;
 }
-/** Who can choose, and who has nothing else and so comes whatever they like. */
+/** For so many there is room, and of those who came before this part stays. All of them without it. */
+export interface Room {
+  readonly there: number;
+  readonly stay?: number;
+}
+/** Who can choose. Who has nothing else isn't asked what they like (startingOwn.ts). */
 export interface From {
   readonly choose: Come;
-  readonly must: Come;
   /** By group, the part of those without a job who have the thought and the money this month. */
   readonly could: ArrayLike<number>;
   /** Who has a job. Nobody of them without it. */
@@ -57,9 +64,9 @@ export function lineAbove(part: number): number {
   return (low + high) / 2;
 }
 
-export function beginTastes({ spread, alone }: Tastes) {
-  if (!(spread >= 0)) {
-    throw new RangeError(`People can't be ${spread} apart`);
+export function beginTastes({ spread, alone, ofThose = spread }: Tastes) {
+  if (!(spread >= 0 && ofThose >= 0)) {
+    throw new RangeError(`People can't be ${Math.min(spread, ofThose)} apart`);
   }
   const lines = alone.map(part => (part > 0 && part < 1 ? lineAbove(part) : undefined));
   /**
@@ -73,42 +80,77 @@ export function beginTastes({ spread, alone }: Tastes) {
     }
     return spread > 0 ? 1 - belowAt(line - less / spread) / belowAt(line) : 1;
   }
-  /** Who comes this month in a group, if it is worth `less` to the last one: without a choice, and because they like it enough. Below 0 who goes. */
-  function comes({ choose, must, could, held }: From, g: number, less: number) {
+  /**
+   * Who comes this month in a group, if it is worth `less` to the last one: because they like it enough. Below 0 who goes.
+   * Whoever came and gave up doesn't come again, so for the next one it goes further down the line.
+   */
+  function comes({ choose, could, held }: From, g: number, less: number) {
     const like = (from: Come, by: number, able: number): number => {
-      const more = (from.idle[g]! + from.came[g]!) * part(g, by) - from.came[g]!;
-      return more > 0 ? able * more : more;
+      const were = from.came[g]! + (from.tried?.[g] ?? 0);
+      const more = (from.idle[g]! + were) * part(g, by) - were;
+      return more > 0 ? able * more : Math.max(more, -from.came[g]!);
     };
     return {
-      must: could[g]! * must.idle[g]!,
       choose: like(choose, less, could[g]!),
       held: held ? like(held, less - held.further, held.could[g]!) : 0,
     };
   }
   /** How many are there then, all groups together. */
-  function wouldCome(from: From, less: number): number {
+  function wouldCome(from: From, less: number, stay = 1): number {
     let sum = 0;
     for (let g = 0; g < from.could.length; g++) {
       const now = comes(from, g, less);
-      sum += from.must.came[g]! + from.choose.came[g]! + now.must + now.choose;
+      sum += stay * from.choose.came[g]! + now.choose;
       if (from.held) {
-        sum += from.held.came[g]! + now.held;
+        sum += stay * from.held.came[g]! + now.held;
       }
     }
     return sum;
   }
+  /**
+   * Those who work alone already stand above the last one of them. In so many equal parts, the last ones first: how much more it is worth to
+   * them than to that one, a part of what a job pays. Nothing where all are alike, or where nobody or everybody works alone.
+   */
+  function moreThanLast(group: number, parts: number): number[] {
+    const line = lines[group];
+    if (line === undefined || !(ofThose > 0)) {
+      return Array.from({ length: parts }, () => 0);
+    }
+    const share = belowAt(-line);
+    const high = (x: number): number => Math.exp((-x * x) / 2) / Math.sqrt(2 * Math.PI);
+    const heights = Array.from({ length: parts }, (_, i) =>
+      high(lineAbove(share * (1 - i / parts))),
+    );
+    return heights.map(
+      (one, i) => ofThose * (((one - (heights[i + 1] ?? 0)) * parts) / share - line),
+    );
+  }
+  /** Of those who work alone already, the part to whom it is worth no more than `by` more than to the last one. */
+  function within(group: number, by: number): number {
+    const line = lines[group];
+    if (!(by > 0) || line === undefined) {
+      return 0;
+    }
+    return ofThose > 0 ? 1 - belowAt(-line - by / ofThose) / belowAt(-line) : 1;
+  }
   return {
     part,
     comes,
+    moreThanLast,
+    within,
     wouldCome,
     /** Whether nobody differs from anybody. */
     alike: !(spread > 0),
     /**
      * How much less it is worth to the last one who comes than to who works alone already, a part of what a job pays. `there`: how many
-     * there is room for if it is worth so much less to all who come. `last`: what it was a month ago, where the search begins.
+     * there is room for if it is worth so much less to all who come, and which part of those who came before stays then. `last`: what it was
+     * a month ago, where the search begins.
      */
-    lessOf(from: From, there: (less: number) => number, last = 0): number {
-      const over = (less: number): number => there(less) - wouldCome(from, less);
+    lessOf(from: From, room: (less: number) => Room, last = 0): number {
+      const over = (less: number): number => {
+        const { there, stay } = room(less);
+        return there - wouldCome(from, less, stay);
+      };
       if (
         !(spread > 0) ||
         !(sumOf(from.choose.idle) + sumOf(from.choose.came) + anyOf(from.held) > 0) ||

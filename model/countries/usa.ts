@@ -506,6 +506,15 @@ export const usa = countryModel({
         '2% since January 2012',
       ),
     ),
+    aim: measured(
+      share({ calm: 1 }),
+      from.nyfedFx.at(
+        '“may intervene in the FX market when required to counter disorderly market conditions”',
+        2026,
+        'Both the central bank and the finance ministry may decide it, each with money of its own',
+      ),
+      method.moneyAim,
+    ),
     heldDown: by.money.heldDown.imfInterventions.of({ no: 1 }, 2022, {
       note: 'Its rate was near zero from 2008-12 to 2016-11 and from 2020-03 to 2022-04. It bought 0% and 0% of GDP a year',
     }),

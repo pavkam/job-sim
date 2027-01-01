@@ -164,6 +164,7 @@ export const FACTS: Readonly<Record<ContrastCause, readonly IndicatorId[]>> = {
     // What a bank steers of which nobody knows how it decides.
     'policy_steers',
     'managed_against',
+    'money_may_leave',
     'bank_price_target',
   ],
 };

@@ -320,6 +320,7 @@ export const estonia = countryModel({
       note: note.inflationThisYear6,
     }),
     targetSince: by.money.targetSince.of(2011, 2011),
+    aim: by.money.aim.ecbFx.of({ market: 1 }, 2026),
     heldDown: by.money.heldDown.ecbInterventions.of({ no: 1 }, 2022),
   },
 

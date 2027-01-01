@@ -79,7 +79,8 @@ export function beginStateActs(setup: StateActsSetup): StateActs {
           book.change('healthCost', month) +
           book.change('policingCost', month) +
           book.change('policyCost', month) +
-          // What it buys less for any other reason is saved already. Only its own cut is left out.
+          // Leave out only its own choice. The same learning rule as for care and taxes separates
+          // temporary delivery failures from orders that go unfilled year after year.
           book.change('otherStateSpending', month) +
           now.buys,
         interest,

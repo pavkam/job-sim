@@ -116,6 +116,11 @@ export const SOCIETY_CAUSES = {
       from: 'unrestChance',
       effects: ['unrest_output'],
     },
+    {
+      id: 'orders',
+      up: 'Less damage can only help fill orders still waiting',
+      down: 'There is less output to lose',
+    },
   ],
 } as const satisfies Causes;
 

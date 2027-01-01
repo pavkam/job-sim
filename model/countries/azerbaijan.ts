@@ -340,6 +340,15 @@ export const azerbaijan = countryModel({
     inflationThisYear: by.money.inflationThisYear.of(0.058, 2026, {
       note: 'From December to December: 6.0%',
     }),
+    mayLeave: measured(
+      share({ free: 1 }),
+      from.usStateClimateAze.at(
+        '“Azerbaijan does not impose any statutory restrictions on converting, transferring, or repatriating funds associated with investments”',
+        2025,
+        'Whoever sends money has to say where it comes from',
+      ),
+      method.moneyMayLeave,
+    ),
   },
 
   banks: {

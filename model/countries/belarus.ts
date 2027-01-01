@@ -31,10 +31,14 @@ export const belarus = countryModel({
     }),
     deathsOfWorkingAge: estimatedBy(method.workingAgeDeathsFromAdultMortality),
     suicides: by.population.suicides.of(15.61, 2021),
-    beliefs: by.population.beliefs.of({ other: 0.446, christian: 0.554 }, 2011, {
-      at: 'The World Factbook, edition of January 2026, europe/bo, People and Society: Religions',
-      note: 'The Factbook lists: Orthodox 48.3%, Catholic 7.1%, other 3.5%, non-believers 41.1% (2011 est.). We add up the groups it names into seven.',
-    }),
+    beliefs: by.population.beliefs.of(
+      { other: 0.035, christian: 0.554, unaffiliated: 0.411 },
+      2011,
+      {
+        at: 'The World Factbook, edition of January 2026, europe/bo, People and Society: Religions',
+        note: 'The Factbook lists: Orthodox 48.3%, Catholic 7.1%, other 3.5%, non-believers 41.1% (2011 est.). We add up the groups it names into seven.',
+      },
+    ),
     cameFrom: table.population.cameFrom.BLR,
     netMigration: by.population.netMigration.of(-0.00083, 2024),
   },

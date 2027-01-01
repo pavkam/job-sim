@@ -321,6 +321,7 @@ export const croatia = countryModel({
       note: 'From December to December: 4.3%',
     }),
     targetSince: by.money.targetSince.of(2023, 2023),
+    aim: by.money.aim.ecbFx.of({ market: 1 }, 2026),
     heldDown: by.money.heldDown.ecbInterventions.of({ no: 1 }, 2022),
   },
 

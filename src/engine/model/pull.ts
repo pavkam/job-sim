@@ -5,6 +5,7 @@
  * Each buyer moves away from a seller by how much dearer that seller became than all the buyer buys from. Those moves add up to
  * nothing for each buyer: what one seller gains, the others lose.
  */
+import { readFacts } from './readFacts';
 import { factOf, type Country } from '../../contract';
 import type { Rules } from './rules';
 
@@ -43,8 +44,9 @@ const ONE_PRICE = ['fuel', 'metals', 'food'] as const;
 export function oneWorldPrice(
   country: Country,
   indicator: 'world_price_share_exports' | 'world_price_share_imports',
+  inputs = readFacts(country),
 ): number {
-  const all = ONE_PRICE.reduce((sum, id) => sum + (factOf(country, indicator, id)?.value ?? 0), 0);
+  const all = ONE_PRICE.reduce((sum, id) => sum + inputs.or(0, indicator, id), 0);
   return Math.min(1, Math.max(0, all));
 }
 

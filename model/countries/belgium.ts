@@ -31,7 +31,7 @@ export const belgium = countryModel({
     deathsOfWorkingAge: estimatedBy(method.workingAgeDeathsFromAdultMortality),
     suicides: by.population.suicides.of(18.36, 2021),
     beliefs: by.population.beliefs.of(
-      { other: 0.045, christian: 0.594, muslim: 0.068, unaffiliated: 0.293 },
+      { other: 0.017, christian: 0.622, muslim: 0.068, unaffiliated: 0.293 },
       2018,
       {
         at: 'The World Factbook, edition of January 2026, europe/be, People and Society: Religions',
@@ -337,6 +337,7 @@ export const belgium = countryModel({
       note: note.inflationThisYear7,
     }),
     targetSince: by.money.targetSince.of(1999, 1999),
+    aim: by.money.aim.ecbFx.of({ market: 1 }, 2026),
     heldDown: by.money.heldDown.ecbInterventions.of({ no: 1 }, 2022),
   },
 

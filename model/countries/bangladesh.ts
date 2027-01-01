@@ -298,6 +298,15 @@ export const bangladesh = countryModel({
     inflationThisYear: by.money.inflationThisYear.of(0.0868, 2026, {
       note: 'From December to December: 9.2%',
     }),
+    mayLeave: measured(
+      share({ permit: 1 }),
+      from.usStateClimateBgd.at(
+        '“Outward foreign direct investment is generally restricted by Bangladesh Bank, under the Foreign Exchange Regulation Act (1947)”',
+        2025,
+        'We have not read the law itself, whose pages are closed to programs',
+      ),
+      method.moneyMayLeave,
+    ),
   },
 
   banks: {

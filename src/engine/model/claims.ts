@@ -3,6 +3,7 @@
  * makes, and what it owns in dollars is worth more in them. Nobody chooses that: it follows from the bills. See
  * docs/model/exchange-rates.md.
  */
+import { readFacts } from './readFacts';
 import { factOf, type Country, type IndicatorId } from '../../contract';
 
 /** One number for each money: the country's own, the dollar, the euro, and all others together. */
@@ -16,8 +17,13 @@ const MONEYS = ['own', 'dollar', 'euro', 'other'] as const;
 export const NO_CLAIMS: ByMoney = { own: 0, dollar: 0, euro: 0, other: 0 };
 
 /** Shares by money. Where the country pays in dollars or euros at home, those are its own. Without a record nothing is known of it. */
-export function sharesOf(country: Country, id: IndicatorId, code: string | undefined): ByMoney {
-  const share = (money: string): number => factOf(country, id, money)?.value ?? 0;
+export function sharesOf(
+  country: Country,
+  id: IndicatorId,
+  code: string | undefined,
+  inputs = readFacts(country),
+): ByMoney {
+  const share = (money: string): number => inputs.or(0, id, money);
   const [dollar, euro] = [share('USD'), share('EUR')];
   return {
     own: share('own') + (code === 'USD' ? dollar : 0) + (code === 'EUR' ? euro : 0),
@@ -45,6 +51,7 @@ export function yieldLessGrowth(
   country: Country,
   claims: 'foreign_assets_share_gdp' | 'foreign_liabilities_share_gdp',
   shares: ByMoney,
+  inputs = readFacts(country),
 ): number | undefined {
   const of = (id: IndicatorId, category?: string): number | undefined =>
     factOf(country, id, ...(category === undefined ? [] : [category]))?.value;
@@ -58,10 +65,10 @@ export function yieldLessGrowth(
   if (all === undefined || paid === undefined || all <= 0) {
     return undefined;
   }
-  const pricesHere = of('trend_growth_prices') ?? PRICES_ABROAD;
+  const pricesHere = inputs.or(PRICES_ABROAD, 'trend_growth_prices');
   return (
     paid / all -
-    (of('trend_growth_real') ?? 0) -
+    inputs.or(0, 'trend_growth_real') -
     shares.own * pricesHere -
     (1 - shares.own) * PRICES_ABROAD
   );

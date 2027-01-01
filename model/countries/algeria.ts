@@ -310,6 +310,15 @@ export const algeria = countryModel({
     inflationThisYear: by.money.inflationThisYear.of(0.06177, 2026, {
       note: note.inflationThisYear8,
     }),
+    mayLeave: measured(
+      share({ permit: 1 }),
+      from.algeriaRule201404.at(
+        '“sont soumis à l’autorisation préalable du Conseil de la monnaie et du Crédit”',
+        2014,
+        'Article 3, for companies that invest abroad. Article 4 leaves out money that only looks for a return',
+      ),
+      method.moneyMayLeave,
+    ),
     lawfulAim: measured(
       share({ prices: 1 }),
       from.algeriaMission.at(

@@ -114,6 +114,9 @@ describe('who loses in a run what companies can not pay', () => {
         doors.step(month, left, left);
       }
       const { lost, unpaid } = doors.told(240);
+      const taken = lost.taken!;
+      expect(taken.owed[1]).toBeGreaterThan(0);
+      expect(taken.owed.slice(2).every(value => value === 0)).toBe(true);
       const { values, usual, normal } = unpaid.closed!;
       expect(usual.at(-1)! / normal).toBeCloseTo(0.8, 5);
       expect(values.at(-1)! / usual.at(-1)!).toBeCloseTo(1, 5);
@@ -121,6 +124,29 @@ describe('who loses in a run what companies can not pay', () => {
         // It takes years until all is at rest: companies get used to fewer customers, and new places open where some closed.
         by.slice(120).forEach((value, m) => {
           expect(Math.abs(value) / normal, `month ${m + 120}`).toBeLessThan(1e-5);
+        });
+      }
+    }
+  });
+
+  it('counts extra claims only when output goes, and splits every dollar of them once', async () => {
+    for (const rules of [CLOSING, BY_SIZE]) {
+      const shock = machines('USA');
+      const kept = (await places({ ...shock, outputKept: 1 }, rules)).lost.taken!;
+      expect(kept.owed.every(value => value === 0)).toBe(true);
+      const { owed, reserves, staffFirst, lendersFirst } = (
+        await places({ ...shock, outputKept: 0 }, rules)
+      ).lost.taken!;
+      expect(owed.some(value => value > 0)).toBe(true);
+      for (const order of [staffFirst, lendersFirst]) {
+        owed.forEach((value, m) => {
+          const { paid, kept, things, banks, others, onBuildings, staff, landlord } = order;
+          const lost = banks[m]! + others[m]! + onBuildings[m]! + staff[m]! + landlord[m]!;
+          expect((paid[m]! + things[m]! + lost - value) / Math.max(value, 1)).toBeCloseTo(0, 12);
+          expect((paid[m]! + kept[m]! - reserves[m]!) / Math.max(reserves[m]!, 1)).toBeCloseTo(
+            0,
+            12,
+          );
         });
       }
     }

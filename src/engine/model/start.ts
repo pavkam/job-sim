@@ -1,13 +1,13 @@
 import {
   BAND_IDS,
-  factOf,
+  type FactGap,
   GROUP_IDS,
   shareOut,
   TAX_IDS,
   type Country,
-  type IndicatorId,
   type Taxonomy,
 } from '../../contract';
+import { readFacts, type ReadFacts } from './readFacts';
 import { RENT, SPENDING_KINDS } from '../spendingKinds';
 import { askedAtStart } from './capitalCost';
 import type { Effects } from './effects';
@@ -17,6 +17,7 @@ import { payTaxOf, type PayTax } from './payTax';
 
 /** Everything about a country that stays the same during a run. Money is a yearly rate in dollars. */
 export interface Start {
+  readonly factGaps?: readonly FactGap[];
   readonly total: number;
   readonly jobs: readonly number[];
   readonly onBenefits: number;
@@ -59,6 +60,7 @@ export interface Start {
 }
 
 export interface SectorStart {
+  readonly factGaps?: readonly FactGap[];
   readonly count: number;
   /** Share of GDP. Adds up to 1. */
   readonly valueAdded: Float64Array;
@@ -110,6 +112,9 @@ export interface SectorStart {
   readonly stateBuys: number;
   /** By how much sales rise per 1 of GDP more that is bought from schools, all suppliers included. */
   readonly byTraining: Float64Array;
+  /** The same for extra orders from hospitals and from public administration. */
+  readonly byHealth: Float64Array;
+  readonly byPolicing: Float64Array;
   /** Where the data give a kind of business less to sell than goes abroad, see placeExports. Absent where all fits. */
   readonly oversold?: Oversold;
 }
@@ -124,16 +129,8 @@ export interface Oversold {
 
 const GROUPS = GROUP_IDS.length;
 export function prepare(country: Country, effects: Effects, taxonomy: Taxonomy): Start {
-  const maybe = (indicator: IndicatorId, ...category: string[]): number | undefined =>
-    factOf(country, indicator, ...category)?.value;
-  const fact = (indicator: IndicatorId, ...category: string[]): number => {
-    const value = maybe(indicator, ...category);
-    if (value === undefined) {
-      throw new Error(`${country.iso3} has no ${[indicator, ...category].join(' ')}`);
-    }
-    return value;
-  };
-
+  const inputs = readFacts(country);
+  const { optionalFact, need: fact } = inputs;
   const total = Math.round(fact('workforce'));
   const unemployed = Math.round(total * fact('unemployment_rate'));
   const onBenefits = Math.round(unemployed * fact('benefit_coverage'));
@@ -146,8 +143,8 @@ export function prepare(country: Country, effects: Effects, taxonomy: Taxonomy):
   const labourIncome = fact('labour_share') * gdp;
   // Most farmers work for themselves and can't earn more than their work makes, compared with everybody's. The tables do the same.
   const [made, farmed] = [
-    maybe('sector_value_added', 'agri'),
-    maybe('employment_by_sector', 'agri'),
+    optionalFact('sector_value_added', 'agri'),
+    optionalFact('employment_by_sector', 'agri'),
   ];
   const mostFarmers = made !== undefined && farmed ? made / farmed : Infinity;
   const ratio = GROUP_IDS.map(id =>
@@ -157,12 +154,13 @@ export function prepare(country: Country, effects: Effects, taxonomy: Taxonomy):
   const income = ratio.map(own => (own / average) * (labourIncome / working));
 
   const taxTotal = fact('tax_revenue') * gdp;
-  const byType = TAX_IDS.map(id => maybe('tax_by_type', id) ?? 0);
+  const byType = TAX_IDS.map(id => inputs.or(0, 'tax_by_type', id));
   const typed = byType.reduce((a, b) => a + b, 0);
   const taxes = Object.fromEntries(
     TAX_IDS.map((id, k) => [id, typed > 0 ? (taxTotal * byType[k]!) / typed : taxTotal / 7]),
   ) as Start['taxes'];
   const payTax = payTaxOf({
+    inputs,
     country,
     taxonomy,
     jobs,
@@ -201,7 +199,7 @@ export function prepare(country: Country, effects: Effects, taxonomy: Taxonomy):
     prepareSectors(
       taxonomy,
       jobs,
-      maybe,
+      readFacts(country),
       {
         consumption: consumption / gdp,
         investment: investment / gdp,
@@ -234,7 +232,8 @@ export function prepare(country: Country, effects: Effects, taxonomy: Taxonomy):
     imports,
     taxes,
     sectors,
-    ...buyersOf(country, taxonomy, effects, sectors, gdp, groupBands),
+    ...buyersOf(inputs, taxonomy, effects, sectors, gdp, groupBands),
+    factGaps: [...inputs.gaps(), ...(sectors.factGaps ?? [])],
   };
 }
 
@@ -249,7 +248,7 @@ export function prepare(country: Country, effects: Effects, taxonomy: Taxonomy):
  * loses the sales changes.
  */
 function buyersOf(
-  country: Country,
+  inputs: ReadFacts,
   { sectors: kinds }: Taxonomy,
   effects: Effects,
   sectors: SectorStart,
@@ -260,13 +259,8 @@ function buyersOf(
   const bands: readonly string[] = BAND_IDS.filter(id => id !== 'top1');
   /** The tenth's budget in the kinds of the cuts, adding up to 1. Undefined where none is known. */
   const budgetOf = (band: string): Map<string, number> | undefined => {
-    const share = (kind: string) =>
-      factOf(country, 'spending_share_by_band', band, kind)?.value ?? 0;
-    const cheap = clamp(
-      factOf(country, 'eating_out_cheap_share_by_band', band)?.value ?? 0.5,
-      0,
-      1,
-    );
+    const share = (kind: string) => inputs.or(0, 'spending_share_by_band', band, kind);
+    const cheap = clamp(inputs.or(0.5, 'eating_out_cheap_share_by_band', band), 0, 1);
     const budget = new Map<string, number>();
     for (const kind of SPENDING_KINDS.keys()) {
       budget.set(
@@ -310,7 +304,7 @@ function buyersOf(
     }
     return out;
   };
-  const weights = bands.map(band => factOf(country, 'income_share_by_band', band)?.value ?? 0.1);
+  const weights = bands.map(band => inputs.or(0.1, 'income_share_by_band', band));
   const total = weights.reduce((a, b) => a + b, 0);
   const budgets = new Map(bands.map(band => [band, budgetOf(band)]));
   const lost = new Map(
@@ -422,21 +416,20 @@ const NEVER_INVESTED: ReadonlySet<string> = new Set([
 function prepareSectors(
   { sectors }: Taxonomy,
   groupJobs: readonly number[],
-  maybe: (indicator: IndicatorId, ...category: string[]) => number | undefined,
+  inputs: ReadFacts,
   demand: Demand,
   { income, gdp }: { readonly income: readonly number[]; readonly gdp: number },
 ): SectorStart {
+  const { optionalFact, or } = inputs;
   const count = sectors.length;
   const ids = sectors.map(({ id }) => id);
-  const valueAdded = Float64Array.from(ids, id =>
-    Math.max(0, maybe('sector_value_added', id) ?? 0),
-  );
+  const valueAdded = Float64Array.from(ids, id => Math.max(0, or(0, 'sector_value_added', id)));
   const all = valueAdded.reduce((a, b) => a + b, 0);
   valueAdded.forEach((value, s) => (valueAdded[s] = all > 0 ? value / all : 1 / count));
 
   // What each kind of business buys from each other, and how large its sales are.
   const buys = ids.map(buyer =>
-    ids.map(seller => Math.max(0, maybe('sector_inputs', buyer, seller) ?? 0)),
+    ids.map(seller => Math.max(0, or(0, 'sector_inputs', buyer, seller))),
   );
   const sales = buys.map((row, s) => {
     const inputs = Math.min(
@@ -447,8 +440,8 @@ function prepareSectors(
   });
 
   // Who buys: households, abroad, other businesses, and the rest is split between investment and the state.
-  const household = ids.map(id => Math.max(0, maybe('sector_household_share', id) ?? 0));
-  const abroad = ids.map(id => Math.max(0, maybe('sector_export_share', id) ?? 0));
+  const household = ids.map(id => Math.max(0, or(0, 'sector_household_share', id)));
+  const abroad = ids.map(id => Math.max(0, or(0, 'sector_export_share', id)));
   const toBusiness = ids.map((_, seller) =>
     ids.map((_, buyer) =>
       sales[seller]! > 0 ? (buys[buyer]![seller]! * sales[buyer]!) / sales[seller]! : 0,
@@ -464,7 +457,7 @@ function prepareSectors(
   // Builders' rest goes to their four buyers. Where the shares are missing, builders are a business like the others.
   const builders = ids.indexOf(BUILDING);
   const shares = BUILDERS_BUYERS.map(buyer =>
-    Math.max(0, maybe('construction_share_by_buyer', buyer) ?? 0),
+    Math.max(0, or(0, 'construction_share_by_buyer', buyer)),
   );
   const shared = shares.reduce((a, b) => a + b, 0);
   const building = new Float64Array(BUILDERS_BUYERS.length);
@@ -523,10 +516,18 @@ function prepareSectors(
     return reaction.map(value => (found > 0 ? (value * wanted) / found : wanted));
   };
 
-  const jobs = jobsBySector(ids, groupJobs, maybe);
+  const service = (sector: string) =>
+    passOn(
+      ids.map(id => (id === sector ? 1 : 0)),
+      1,
+    );
+  const jobs = jobsBySector(ids, groupJobs, inputs);
   const ofGroup = income.map((own, g) => (own * groupJobs[g]!) / gdp);
   const hasPeople = (s: number) => jobs.subarray(s * GROUPS, (s + 1) * GROUPS).some(n => n > 0);
-  const accounts = ids.map(id => maybe('sector_pay_share', id));
+  const accounts = ids.map(id => optionalFact('sector_pay_share', id));
+  if (accounts.some(share => share === undefined)) {
+    inputs.missing('sector_pay_share', 'the same pay in each industry for a given group');
+  }
   // Without accounts every worker of a group earns the same everywhere.
   const paid = valueAdded.map((value, s) => (hasPeople(s) ? value * (accounts[s] ?? 0) : 0));
   const pay = accounts.every(share => share !== undefined)
@@ -537,11 +538,11 @@ function prepareSectors(
           employees: accounts,
           ownWork: ids.map(
             (id, s) =>
-              ((maybe('sector_self_employed_share', id) ?? 0) *
+              (or(0, 'sector_self_employed_share', id) *
                 income.reduce((sum, own, g) => sum + own * jobs[s * GROUPS + g]!, 0)) /
               gdp,
           ),
-          capital: costOfCapital(ids, valueAdded, maybe),
+          capital: costOfCapital(ids, valueAdded, inputs),
           all: ofGroup.reduce((a, b) => a + b, 0),
         }),
         ofGroup,
@@ -551,6 +552,7 @@ function prepareSectors(
   return {
     count,
     valueAdded,
+    factGaps: inputs.gaps(),
     sales: Float64Array.from(sales),
     jobs,
     pay,
@@ -572,10 +574,9 @@ function prepareSectors(
       demand.state + building[BUILT_BY_STATE]!,
     ),
     stateBuys: demand.state + building[BUILT_BY_STATE]!,
-    byTraining: passOn(
-      ids.map(id => (id === SCHOOLS ? 1 : 0)),
-      1,
-    ),
+    byTraining: service(SCHOOLS),
+    byHealth: service('health'),
+    byPolicing: service('public_admin'),
     ...placeExports(
       ids,
       valueAdded,
@@ -650,15 +651,19 @@ function placeExports(
 function jobsBySector(
   ids: readonly string[],
   groupJobs: readonly number[],
-  maybe: (indicator: IndicatorId, ...category: string[]) => number | undefined,
+  inputs: ReadFacts,
 ): Float64Array {
+  const { optionalFact, or } = inputs;
   const working = groupJobs.reduce((a, b) => a + b, 0);
-  const wanted = ids.map(id => (maybe('employment_by_sector', id) ?? 0) * working);
+  const wanted = ids.map(id => or(0, 'employment_by_sector', id) * working);
   const table = new Float64Array(ids.length * GROUPS);
   ids.forEach((id, s) => {
-    const found = GROUP_IDS.map(group => maybe('group_by_sector', id, group));
+    const found = GROUP_IDS.map(group => optionalFact('group_by_sector', id, group));
     // A survey has no record for a group it didn't find. Only a business it says nothing about gets the mix of the country.
     const unknown = found.every(share => share === undefined);
+    if (unknown && wanted[s]! > 0) {
+      inputs.missing('group_by_sector', 'the country’s overall mix of jobs');
+    }
     found.forEach((share, g) => {
       // A trace everywhere, so that each group finds a place even if the table leaves it out.
       table[s * GROUPS + g] =
@@ -686,24 +691,32 @@ function jobsBySector(
 
 /**
  * What the machines and buildings of each kind of business cost a year, a share of GDP: what wears out, and what owners and lenders ask.
- * Capital by kind is scaled to all that companies have. Nothing where a country lacks the facts. A few small countries publish no wear,
- * and there it counts as none, as in atStart.ts.
+ * Capital by kind is scaled to all that companies have. Missing wear gives a lower bound on costs, also used in atStart.ts.
  */
 function costOfCapital(
   ids: readonly string[],
   valueAdded: Float64Array,
-  maybe: (indicator: IndicatorId, ...category: string[]) => number | undefined,
+  inputs: ReadFacts,
 ): Float64Array {
+  const { optionalFact, or } = inputs;
   const capital = valueAdded.map(
-    (value, s) => value * (maybe('capital_per_value_added', ids[s]!) ?? 0),
+    (value, s) => value * inputs.need('capital_per_value_added', ids[s]!),
   );
   const all = sumOf(capital);
-  const [safeReturn, ownersForRisk, lendersForRisk, borrowed] = [
-    maybe('safe_return'),
-    maybe('owners_ask_for_risk'),
-    maybe('lenders_ask_for_risk'),
-    maybe('company_capital_borrowed'),
-  ];
+  const [safeReturn, ownersForRisk, lendersForRisk, borrowed] = (
+    [
+      'safe_return',
+      'owners_ask_for_risk',
+      'lenders_ask_for_risk',
+      'company_capital_borrowed',
+    ] as const
+  ).map(id => {
+    const value = optionalFact(id);
+    if (value === undefined) {
+      inputs.missing(id, 'capital costs left out');
+    }
+    return value;
+  });
   if (
     !(all > 0) ||
     safeReturn === undefined ||
@@ -714,7 +727,7 @@ function costOfCapital(
     return new Float64Array(ids.length);
   }
   const asked = askedAtStart({ safeReturn, ownersForRisk, lendersForRisk, borrowed });
-  const aYear = (maybe('depreciation_rate') ?? 0) + asked;
-  const scale = (maybe('business_capital_to_gdp') ?? all) / all;
+  const aYear = or(0, 'depreciation_rate') + asked;
+  const scale = inputs.need('business_capital_to_gdp') / all;
   return capital.map(value => value * scale * aYear);
 }

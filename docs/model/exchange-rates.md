@@ -92,7 +92,60 @@ The world hardly changes, but who gets what does. In the first three years littl
 - **One part is a fault, and it is in the app today.** Sweden's rate is 2.0%, but the engine lets its bank cut by only 1.3 points. It takes it that the usual rate comes down as prices calm down, and counts from the 18th month. In Sweden the IMF expects prices to rise by 1.1% in 2026, 2.7% in 2028 and 2% after that. So nothing calms down there, prices only pass a bump. The same takes room from the banks of Poland and Czechia. Without it Sweden loses about half as much.
 - **Selling its own money helps Sweden and not Japan.** Japan sells too little abroad for it to pay by our rule, and what the others sell lifts the yen. The rule counts only what the country sells more. Who earns that spends a part of it at home, and that is a gain too. A trial with half as much gain again leaves Japan at −14.2 after ten years, so that doesn't settle it.
 
-**Still open:** lenders pay for years in which the money comes down again, and people here should then expect what they buy abroad to get dearer. The path of prices doesn't know that yet. And whether real moneys did as the rule says: the krona, the yen and others from 2008 to 2016 are to be the test, held apart, with what the rule expects written down before anybody looks.
+**Dearer imports to come.** Lenders pay more for a money for years in which it comes down again, so people here expect what they buy abroad to get dearer. That is in the rule now ([importsAhead.ts](../../src/engine/model/importsAhead.ts), proofs [IA1 to IA5](../../src/engine/proofs/importsAhead.test.ts)). Of what lenders pay for interest, one part in $N$ goes each month. If shops passed everything on at once, imports would get dearer in each month by just what lenders earned in it. For a gap that is believed to pass sooner this is too slow, since a country doesn't hear the paths of all others. The other way round, lenders now set the rate against the prices of what is made here, without imports. Before, a dearer money made imports cheaper, that made its interest worth more, and the money dearer still. People see the interest of last month, so in the first month after a jump of the rate they don't see the way back yet. Among 25 countries, all this together takes Japan's year 10 from −14.9 to −13.6 and Sweden's from −8.8 to −7.4.
+
+**What the banks can do about it, with all 181 countries.** The same story and rules, the bump mended, dearer imports expected. GDP in % after 10 and 19 years, and in the worst year:
+
+| | left to rise | sold while it pays | sold as it takes |
+| --- | --- | --- | --- |
+| Japan | −14.5, −3.9, worst −14.5 | −21.3, −5.8, worst −21.3 | +0.1, +3.4, worst −3.1 |
+| Sweden | −7.8, −4.9, worst −7.8 | −0.4, −0.1, worst −0.4 | +2.4, +4.0, worst −0.3 |
+| Taiwan | −31.1, −23.6, worst −31.4 | −8.0, −7.7, worst −8.2 | −4.7, −2.2, worst −4.8 |
+| Thailand | −28.5, −27.4, worst −30.3 | −25.3, −24.6, worst −27.6 | −13.5, −15.2, worst −16.5 |
+| Germany | −2.7, −1.0, worst −2.7 | +2.5, +3.6, worst −0.6 | +3.3, +5.2, worst −0.6 |
+| United States | +15.0, +21.1 | +12.5, +17.6 | +11.9, +17.9 |
+| China | −16.0, −16.0, worst −17.0 | −18.5, −18.6, worst −19.6 | −21.5, −23.0, worst −23.8 |
+| India | 0.0, −9.2, worst −9.2 | −2.0, −14.2, worst −14.2 | −5.2, −11.8, worst −13.2 |
+| World | −0.8, +2.3 | −1.0, +1.6 | −0.7, +1.8 |
+
+- **Why Japan does worst where banks sell only while it pays.** Two limits hold it. By that rule selling pays up to 10% of what the yen is worth, since Japan sells little abroad for its size. And what the other banks sell lifts the yen by about 6 again, so 4 are left. In the first column Japan's bank does what it did in the past, and that is 10, while hardly anybody else sells. In the last column it sells for 20.
+- **Nothing is won from nowhere.** What banks sell lifts other moneys by as much, and each sale that a cheaper country wins another loses, in every month, also when all sell at once (BH1, BH5, GP8). The world as a whole gains nothing by it. The bill goes to who has room or doesn't sell: the United States, China and India.
+- **The ends that we show:** left to rise, and sold as it takes for banks that decide on their own rate. A goal for prices gives a bank the reason, and since it makes the money itself, it can't run out. It never sells for more than the cut that its floor holds back. The years in which the yen went up and came down again stand beside them as a test and set no number.
+- **Whether banks take this road.** Switzerland's did: from 2011 to 2015 it bought foreign money "in unlimited quantities" to keep a euro above 1.20 francs. Japan's took another. Its state sold yen for the last time in 2011, before the fall. In 2013 the bank doubled its goal for prices to 2% and bought far more bonds, and said that this "by no means intends to maneuver the exchange rate" ([its own releases](../research/beside_the_rate.md)). So for Japan the last column is a stand-in: it says how much room there is, not how the bank uses it. The road that Japan took is people who expect prices to rise faster. Here a goal that is only announced does nothing, and that is a mechanism we lack.
+- **Still open:** how soon a bank does it.
+
+**A test held apart: the krona and the yen from 2007 to 2016.** What the rule expects, written down on 2026-12-31 before we looked at any exchange rate. From nothing but the banks' own rates (BIS, middle and end of each year), a money gets dearer by the change of its gap to the other, in points, times the years that people expect it to last. That is 20 months if they take it for passing (1.67 years) and 102 once they have come to take it for lasting (8.5 years). Prices and the purchases of bonds are left out.
+
+| | the gap moves by | expected if passing | if lasting |
+| --- | --- | --- | --- |
+| Yen in dollars, June 2007 to December 2009 | +4.7 | +8% | +40% |
+| Yen in euros, June 2008 to December 2009 | +2.6 | +4% | +22% |
+| Krona in euros, June 2008 to December 2009 | −1.0 | −2% | −9% |
+| Krona in euros, December 2009 to June 2011 | +1.25 | +2% | +11% |
+| Krona in euros, June 2011 to June 2015 | −0.8 | −1% | −7% |
+| Yen in dollars, December 2009 to December 2012 | 0 | −8% | 0, or up to +32% if it is only learned now |
+| Yen in dollars, December 2012 to December 2015 | −0.2 | 0 | −2% |
+
+- **What would speak for the engine's way:** the yen goes on getting dearer from 2009 to 2012, though no rate moves, since people learn that the gap has gone for good.
+- **What would speak against it:** a yen that gives back most of its rise in those years, or one that never rises by more than some 10 to 15%.
+- What the last line leaves out may be large: what Japan's bank did beside its rate. The rule counts the purchase of bonds for 1.2 points at most, so for at most 10%.
+
+**What came** ([krona and yen by month](../research/krona_yen.md), 100 times the logarithm):
+
+| | passing to lasting | it was |
+| --- | --- | --- |
+| Yen in dollars, June 2007 to December 2009 | +8 to +40 | **+31** |
+| Yen in euros, June 2008 to December 2009 | +4 to +22 | **+24** |
+| Krona in euros, June 2008 to December 2009 | −2 to −9 | **−11** |
+| Krona in euros, December 2009 to June 2011 | +2 to +11 | **+13** |
+| Krona in euros, June 2011 to June 2015 | −1 to −7 | **−2** |
+| Yen in dollars, December 2009 to December 2012 | −8, or 0 to +32 | **+7**, and +16 by October 2011 |
+| Yen in dollars, December 2012 to December 2015 | 0 to −2 | **−38** |
+
+- **For five years it is as the rule says, and rather its upper end.** All signs are right, and three of the first four moves are a little larger than the largest that we expected. The yen went on getting dearer while no rate moved. At its height, in October 2011, it was 47% above June 2007.
+- **After that the rule fails.** The yen gave all of it back in three years, though the gap to the dollar's bank was still gone. In December 2015 it was worth in dollars what it was in June 2007. Our rule would have it a third dearer.
+- **So a money doesn't stay dear for good because its bank has no room left.** In our runs the yen stays 17% dearer until the end, after ten years at the floor. That is the part that Japan's own history speaks against, and with it goes most of its loss.
+- **What it can't tell.** Two moneys and one slump are few. What prices did at home and abroad isn't in it, so it doesn't say how much dearer the goods got. And a rate says nothing of fear, of trade or of what the bank did beside it. That needs its own sources.
 
 **What is missing: a bank can always keep its own money from rising.** (The table below was run with the bonds as they were at first too.) It makes that money itself, so at a rate of zero it can sell as much of it as anybody wants. Here it can only where it did so before, and no more a year than it bought then. That is a line through old data and not theory. Thailand, Sweden and Korea are down as never having done it, for Taiwan nobody knows. As a trial, each bank at its floor sold as much as it took:
 

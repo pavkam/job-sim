@@ -9,6 +9,7 @@ import {
   type Series,
 } from '../../contract';
 import { beyondLimits, beyondReal } from './beyond';
+import { heldMoneyLacks } from './define';
 import { sumOf } from './numbers';
 import { splitOccupations } from './occupations';
 import type { jobsPerSalesOf } from './rules';
@@ -112,7 +113,7 @@ export function finishRun(
   const ownWork = ownPay &&
     employed && {
       people: sumOf(employed.forThemselves),
-      ...(setting.ownLeaves && { still: cut(labour.aloneOut) }),
+      ...((setting.ownLeaves || setting.starting) && { still: cut(labour.aloneOut) }),
       earned: plain(cut(ownOut)),
       employees: plain(
         cut(ownOut).map((own, m) => metrics.labourIncome.values[m]! - own - fellBackOut[m]!),
@@ -122,8 +123,14 @@ export function finishRun(
     };
   const all = currency.finish?.();
   const kinds = all && kindPrices?.finish(all.priceLevel, all.costLevel);
+  const rules = setting.probe?.newRules;
+  const missing =
+    rules?.heldClose || rules?.plans || rules?.bankWatches
+      ? heldMoneyLacks(country, rules.bankWatches !== undefined, rules.heldClose !== undefined)
+      : [];
   const money = all && {
     ...all,
+    ...(missing.length && { missing }),
     ...(all.policyRate && { policyRate: cutSeries(all.policyRate) }),
     priceLevel: cutSeries(all.priceLevel),
     costLevel: cut(all.costLevel),
@@ -142,9 +149,11 @@ export function finishRun(
   const beyond = beyondReal(pieces);
   const beyondAll = beyondLimits(pieces);
   const beyondStudies = beyondSpans(pieces);
+  const factGaps = setting.inputs.gaps();
   return {
     scenario,
     months: until,
+    ...(factGaps.length && { factGaps }),
     total,
     people,
     flows: ledger.flows().map(flow => ({ ...flow, people: cut(flow.people) })),

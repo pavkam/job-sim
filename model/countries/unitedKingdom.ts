@@ -403,6 +403,15 @@ export const unitedKingdom = countryModel({
     inflationThisYear: by.money.inflationThisYear.of(0.03255, 2026, {
       note: note.inflationThisYear4,
     }),
+    aim: measured(
+      share({ market: 1 }),
+      from.boeWhoSets.at(
+        '“We do not set the exchange rate”',
+        2026,
+        'The foreign money of the country belongs to the finance ministry, and the bank looks after it. So a loss is the state’s',
+      ),
+      method.moneyAim,
+    ),
     heldDown: by.money.heldDown.imfInterventions.of({ no: 1 }, 2022, {
       note: 'Its rate was near zero from 2009-03 to 2018-07 and from 2020-03 to 2022-02. It bought 0% and 0% of GDP a year',
     }),

@@ -284,6 +284,7 @@ export function beginSociety(at: SocietyStart, e: Rules, setup: SocietySetup): S
     });
     book.add('unrestCost', month, {
       chance: (unrestChance - unrest0) * e.unrestDamage * setup.gdp0,
+      orders: 0,
     });
     const added = Math.max(0, unrestChance - unrest0);
     const luck = setup.draw();

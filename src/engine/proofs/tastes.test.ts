@@ -1,6 +1,7 @@
 /** Who comes next when jobs get worse, by how differently people like to be their own master (tastes.ts). Design: docs/model/own-business.md. */
 import { describe, expect, it } from 'vitest';
 import { bellBelow } from '../model/bell';
+import { sumOf } from '../model/numbers';
 import { beginTastes, lineAbove } from '../model/tastes';
 import { random } from '../random';
 
@@ -15,7 +16,6 @@ const CASES = Array.from({ length: 200 }, (_, k) => {
     tastes: { spread: between(0.1, 2), alone },
     from: {
       choose: { idle: people(), came: people() },
-      must: { idle: people(), came: people() },
       could: alone.map(() => between(0.05, 1)),
     },
     room: between(0, 1.6e7),
@@ -66,7 +66,7 @@ describe('how differently people like to be their own master', () => {
     for (const { tastes, from, room, falls, seen } of CASES) {
       const rule = beginTastes(tastes);
       const there = (less: number): number => room * (1 - falls * less);
-      const less = rule.lessOf(from, there);
+      const less = rule.lessOf(from, less => ({ there: there(less) }));
       if (room <= rule.wouldCome(from, 0)) {
         // Who has no choice fills it alone, so nobody else has to like it.
         expect(less, seen).toBe(0);
@@ -75,7 +75,10 @@ describe('how differently people like to be their own master', () => {
       shared += 1;
       expect(Math.abs(there(less) - rule.wouldCome(from, less)) / room, seen).toBeLessThan(1e-3);
       for (const last of [less / 3, less, 5 * less]) {
-        expect(Math.abs(rule.lessOf(from, there, last) - less) / less, seen).toBeLessThan(1e-3);
+        expect(
+          Math.abs(rule.lessOf(from, less => ({ there: there(less) }), last) - less) / less,
+          seen,
+        ).toBeLessThan(1e-3);
       }
     }
     expect(shared).toBeGreaterThan(40);
@@ -87,8 +90,7 @@ describe('how differently people like to be their own master', () => {
       const { comes } = beginTastes(tastes);
       tastes.alone.forEach((_, g) => {
         for (const less of [0, 0.1, 1, 80]) {
-          const { must, choose } = comes(from, g, less);
-          expect(must, seen).toBe(from.could[g]! * from.must.idle[g]!);
+          const { choose } = comes(from, g, less);
           expect(choose, seen).toBeGreaterThanOrEqual(-from.choose.came[g]!);
           expect(choose, seen).toBeLessThanOrEqual(from.could[g]! * from.choose.idle[g]! + 1e-6);
         }
@@ -101,5 +103,25 @@ describe('how differently people like to be their own master', () => {
     expect(() => lineAbove(1)).toThrow('Some of them');
     expect(beginTastes({ spread: 1, alone: [0] }).part(0, 3)).toBe(0);
     expect(() => beginTastes({ spread: -1, alone: [] })).toThrow('apart');
+  });
+
+  // Identity: the parts are of equal size, so their mean is the mean of all, which the other function adds up in small steps.
+  it('TA7 those who work alone already stand above the last one, by as much as the line says', () => {
+    for (const spread of [0.3, 1, 2]) {
+      for (const alone of [0.01, 0.1, 0.5]) {
+        const rule = beginTastes({ spread, alone: [alone] });
+        const parts = rule.moreThanLast(0, 5);
+        expect(parts[0]!).toBeGreaterThan(0);
+        parts.slice(1).forEach((one, i) => expect(one).toBeGreaterThan(parts[i]!));
+        expect(rule.within(0, 0)).toBe(0);
+        expect(rule.within(0, 20 * spread)).toBeCloseTo(1, 9);
+        let mean = 0;
+        for (let by = 0; by < 12 * spread; by += 0.001 * spread) {
+          mean += 0.001 * spread * (1 - rule.within(0, by + 0.0005 * spread));
+        }
+        expect(sumOf(parts) / parts.length / mean).toBeCloseTo(1, 4);
+      }
+    }
+    expect(beginTastes({ spread: 0, alone: [0.1] }).moreThanLast(0, 5)).toEqual([0, 0, 0, 0, 0]);
   });
 });

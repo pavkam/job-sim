@@ -9,6 +9,7 @@ export { heldDownIn } from './heldDownIn';
 export { inflationThisYear } from './inflationThisYear';
 export { lawfulAim } from './lawfulAim';
 export { loansFollowTheRate } from './loansFollowTheRate';
+export { mayLeave } from './mayLeave';
 export { mixWeights } from './mixWeights';
 export { ownTarget } from './ownTarget';
 export { priceGoal } from './priceGoal';

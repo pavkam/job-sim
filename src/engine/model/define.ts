@@ -125,19 +125,85 @@ const decidedBy = (bank: string | undefined, used: string | undefined): Decides 
   ...(used !== undefined && { members: used }),
 });
 
+const HELD_FACT = 'managed_against:';
+/** How a border holds money back, as money_may_leave names it: with leave only, up to a sum, or because there are too few dollars. */
+const HELD_BACK = ['permit', 'limit', 'rationed'] as const;
+/** What is missing to determine a managed currency or the rate for a bank that plans its money supply. */
+export function heldMoneyLacks(country: Country, watches = false, holds = true): IndicatorId[] {
+  const held = Object.keys(BANKS).some(bank => factOf(country, 'managed_against', bank));
+  const unknown = factOf(country, 'monetary_regime', 'none|none|none');
+  if (!unknown) {
+    return [];
+  }
+  const plans = factOf(country, 'policy_steers', 'money');
+  const signs = watches && factOf(country, 'policy_steers', 'indicators');
+  if (factOf(country, 'managed_against', 'none')) {
+    return (plans || signs) && !factOf(country, 'policy_rate') ? ['policy_rate'] : [];
+  }
+  if (!held || !holds || factOf(country, 'money_may_leave', 'free')) {
+    return [];
+  }
+  if (!HELD_BACK.some(way => factOf(country, 'money_may_leave', way))) {
+    return ['money_may_leave'];
+  }
+  // With a goal or a plan its bank moves a rate of its own, and that needs to begin somewhere.
+  const decides = factOf(country, 'bank_price_target') ?? plans ?? signs;
+  return decides && !factOf(country, 'policy_rate') ? ['policy_rate'] : [];
+}
+
 /**
- * Nobody knows how the bank decides, but a fact may say that it plans how much money there is. Only where no fact ties the money to another
- * and the bank names no goal for prices: what those two do is another rule (docs/model/managed-money.md).
+ * Nobody knows how the bank decides, but facts may say that it plans how much money there is, or that it holds its money close to another
+ * (docs/model/managed-money.md). A money that is held needs to be known at its border too:
+ *
+ * - Where money leaves freely, everybody would take it to the bank that pays more. So the rate is the one of the other bank, also where
+ *   this one names a goal.
+ * - Where the border holds it back, the bank has a rate of its own: by its goal for prices if it names one, else by its plan.
+ * - Where nobody has read it, everything stays as it is.
  */
 const withPlan = (country: Country, currency: Currency): Currency => {
+  const against = Object.keys(country.facts)
+    .find(one => one.startsWith(HELD_FACT))
+    ?.slice(HELD_FACT.length);
+  if (
+    currency.kind !== 'none' ||
+    against === undefined ||
+    !factOf(country, 'monetary_regime', 'none|none|none')
+  ) {
+    return currency;
+  }
   const rate = factOf(country, 'policy_rate')?.value;
-  return currency.kind === 'none' &&
-    rate !== undefined &&
-    factOf(country, 'policy_steers', 'money') &&
-    factOf(country, 'managed_against', 'none') &&
-    !factOf(country, 'bank_price_target')
-    ? { ...currency, plans: { rate } }
-    : currency;
+  const planned = factOf(country, 'policy_steers', 'money') && rate;
+  const goal = factOf(country, 'bank_price_target') !== undefined;
+  const managed = (now: NonNullable<Currency['managed']>): Currency => ({
+    ...currency,
+    managed: now,
+  });
+  const watches = factOf(country, 'policy_steers', 'indicators') && rate;
+  const own = {
+    ...(planned !== undefined && { rate: planned }),
+    ...(watches !== undefined && { bySigns: watches }),
+  };
+  if (against === 'none') {
+    return goal || (planned === undefined && watches === undefined) ? currency : managed(own);
+  }
+  // Held against several at once, nobody knows by which parts.
+  const bank = BANKS[against];
+  if (bank === undefined) {
+    return currency;
+  }
+  if (factOf(country, 'money_may_leave', 'free')) {
+    const as = followingCurrency('peg', rate, { decidedBy: bank }, { follows: against });
+    return managed({ heldTo: against, as: { ...as, pullsAtOther: true } });
+  }
+  if (!HELD_BACK.some(way => factOf(country, 'money_may_leave', way))) {
+    return currency;
+  }
+  if (goal) {
+    return rate === undefined
+      ? currency
+      : managed({ heldTo: against, as: { ...ownCurrency(rate), heldTo: against } });
+  }
+  return managed({ heldTo: against, ...own });
 };
 
 /**

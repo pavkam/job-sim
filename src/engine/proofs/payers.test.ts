@@ -498,12 +498,18 @@ describe('incomes and payments with one side only', () => {
         partMoved(little, much, 'consumption', 'shortage', m) +
         partMoved(little, much, 'investment', 'shortage', m) +
         partMoved(little, much, 'gdp', 'missing', m);
+      // A change in the pay of informal workers also changes how much police work is needed.
+      // Remove only the domestic part of that separate order from the comparison.
+      const start = prepare(country, readEffects(effects, country), TAXONOMY);
+      const publicOrders =
+        partMoved(little, much, 'gdp', 'health', m) + partMoved(little, much, 'gdp', 'policing', m);
+      const madeHere = (publicOrders * start.gdp) / (start.gdp + Math.max(0, start.imports));
       at.informal.push({
         where,
         earned,
         sold: made(much) - made(little),
-        expected: filled - earned,
-        grown: moved(little, much, 'gdp', m) - filled,
+        expected: filled + madeHere - earned,
+        grown: moved(little, much, 'gdp', m) - filled - madeHere,
       });
     }
   });

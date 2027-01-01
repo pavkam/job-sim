@@ -1,4 +1,5 @@
-import { factOf, type Country } from '../../contract';
+import { needFact } from './readFacts';
+import type { Country } from '../../contract';
 
 interface Incomes {
   readonly jobs: Float64Array;
@@ -58,8 +59,7 @@ export class Distribution {
     this.fifths0 = this.shares();
     this.total0 = this.sum();
     this.total = this.total0;
-    const tenth = (k: number): number =>
-      factOf(country, 'income_share_by_band', `d${k}`)?.value ?? 0.1;
+    const tenth = (k: number): number => needFact(country, 'income_share_by_band', `d${k}`);
     // Published shares are rounded and seldom add up to exactly 1: they are read as parts of their sum, from the start on.
     const fifths = [0, 1, 2, 3, 4].map(k => tenth(2 * k + 1) + tenth(2 * k + 2));
     const all = fifths.reduce((a, b) => a + b, 0);

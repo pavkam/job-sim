@@ -23,15 +23,15 @@ const PLACES = ['USA', 'DEU', 'BRA', 'IND'] as const;
 const RULES = NEW_RULES.flatMap(rules =>
   (['soon', 'late'] as const).map(state => ({ name: `${rules.lasting}, ${state}`, rules, state })),
 );
-/** 2% of all jobs go in each of three years, and all that they made is still made. */
-const losing = (where: string, to: number): Scenario => {
+/** Jobs go in each of three years, and all that they made is still made. */
+const losing = (where: string, to: number, loss = 0.02): Scenario => {
   const quiet = emptyScenario(where, 2027, to);
   return {
     ...quiet,
     outputKept: 1,
     groups: byGroup(id => ({
       ...quiet.groups[id],
-      lost: quiet.groups[id].lost.map((_, year) => (year < 3 ? 0.02 : 0)),
+      lost: quiet.groups[id].lost.map((_, year) => (year < 3 ? loss : 0)),
     })),
   };
 };
@@ -67,16 +67,19 @@ describe('a state that answers, in a run', () => {
   // by less than a quarter of what it moves when it only borrows.
   it.each(RULES)('SA2 its debt comes to rest: $name', async ({ rules, state }) => {
     for (const where of PLACES) {
-      const [never, answers] = await Promise.all([
-        runOf(losing(where, 2066), rules),
-        runOf(losing(where, 2066), { ...rules, state }),
-      ]);
+      // With spending limited to deliveries, some countries can absorb the smaller loss with little debt.
+      // Test both sizes and require a material gap in the control before judging the adjustment.
       const late = (run: Run): number => owesMore(run, 480) - owesMore(run, 420);
-      // So that there is something to answer. In India it is 2.3 to 2.7% of GDP since the runs count who works for themselves, before it
-      // was more than 3.
-      expect(late(never), `${where} without an answer`).toBeGreaterThan(0.02);
-      expect(Math.abs(late(answers)), where).toBeLessThan(late(never) / 4);
-      expect(answers.state).toEqual({});
+      const controls = [];
+      for (const loss of [0.02, 0.03]) {
+        const story = losing(where, 2066, loss);
+        const never = await runOf(story, rules);
+        const answers = await runOf(story, { ...rules, state });
+        controls.push(late(never));
+        expect(Math.abs(late(answers)), `${where}, ${loss}`).toBeLessThan(late(never) / 4);
+        expect(answers.state).toEqual({});
+      }
+      expect(Math.max(...controls), `${where} without an answer`).toBeGreaterThan(0.02);
     }
   });
 
@@ -142,8 +145,9 @@ describe('a state that answers, in a run', () => {
       const { metrics } = await runOf(losing(where, 2046), { ...one.rules, state: one.state });
       const change = (id: MetricId, m: number): number =>
         metrics[id].values[m]! - metrics[id].baseline;
-      const own = (id: MetricId, m: number): number =>
-        metrics[id].causes.find(cause => cause.id === 'changed')!.values[m]!;
+      const part = (id: MetricId, which: string, m: number): number =>
+        metrics[id].causes.find(cause => cause.id === which)!.values[m]!;
+      const own = (id: MetricId, m: number): number => part(id, 'changed', m);
       const share = (id: MetricId, m: number): number =>
         own(id, m) / (metrics[id].values[m]! - own(id, m));
       // What it buys and what its staff earns, care too, which its books count apart.
@@ -188,7 +192,7 @@ describe('a state that answers, in a run', () => {
           -spendsLess.people / byLaw('welfareCost'),
           6,
         );
-        expect(-change('otherStateSpending', m + 1) / buys, say).toBeCloseTo(
+        expect(-part('otherStateSpending', 'bought', m + 1) / buys, say).toBeCloseTo(
           spendsLess.buys / buys,
           6,
         );

@@ -423,6 +423,7 @@ export const brazil = countryModel({
     inflationThisYear: by.money.inflationThisYear.of(0.04359, 2026, {
       note: note.inflationThisYear8,
     }),
+    aim: by.money.aim.bisPaper73.of({ calm: 1 }, 2013),
   },
 
   banks: {

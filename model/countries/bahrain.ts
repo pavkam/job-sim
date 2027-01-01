@@ -310,7 +310,7 @@ export const bahrain = countryModel({
       from.cbbPolicy.at(
         '“Bahrain maintains an exchange rate peg at 0.376 Bahraini dinars to the US dollar”',
         2026,
-        note.moneyAim3,
+        note.moneyAim4,
       ),
       method.moneyAim,
     ),

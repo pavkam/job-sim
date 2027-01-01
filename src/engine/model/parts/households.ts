@@ -125,6 +125,7 @@ export function beginHouseholds(setting: Setting, labour: Labour, priceLevel: ()
     infants: infantsAt(indicator => factOf(country, indicator)?.value, effects),
   });
   const earnings = beginEarnings({
+    inputs: setting.inputs,
     benefitsPart: benefits.part,
     country,
     taxonomy,
@@ -140,7 +141,7 @@ export function beginHouseholds(setting: Setting, labour: Labour, priceLevel: ()
     informal,
     informalEarned,
   });
-  const tenants = tenantsOf(country, start, effects);
+  const tenants = tenantsOf(country, start, effects, setting.inputs);
   const rents: RentsByMonth | undefined = tenants && {
     fifths: FIFTHS.map(() => new Float64Array(months + 1).fill(1)),
     saved: new Float64Array(months + 1),

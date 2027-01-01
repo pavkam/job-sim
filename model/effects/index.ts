@@ -56,6 +56,7 @@ import { tradeAgreements } from './tradeAgreements';
 import { tradePrices } from './tradePrices';
 import { wealth } from './wealth';
 import { hiringCosts } from './hiringCosts';
+import { starting } from './starting';
 
 export { spans } from './spans';
 export { ties } from './ties';
@@ -116,6 +117,7 @@ export const TOPICS = {
   tradePrices,
   wealth,
   hiringCosts,
+  starting,
 } satisfies Readonly<Record<string, readonly Effect[]>>;
 export const EFFECTS: readonly Effect[] = Object.values(TOPICS).flat();
 /** Rules of ours. One gives way as soon as a study gives an effect with the same ID. */

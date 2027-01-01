@@ -297,7 +297,7 @@ export const bruneiDarussalam = countryModel({
       from.bdcbFramework.at(
         '“the local currency is pegged to the Singapore dollar at par”',
         2026,
-        note.moneyAim3,
+        note.moneyAim4,
       ),
       method.moneyAim,
     ),

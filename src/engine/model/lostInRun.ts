@@ -7,6 +7,7 @@ import {
   type Country,
   type IndicatorId,
   type RunLost,
+  type RunTaken,
   type RunUnpaid,
   type UnpaidByMonth,
 } from '../../contract';
@@ -63,6 +64,7 @@ export function lostInRun(
   country: Country,
   { all, landlords }: { readonly all: OfLenders; readonly landlords: OfLenders },
   lost: number,
+  taken?: (byBanks: number) => RunTaken,
 ): RunLost {
   const byBanks = owedToBanks(country);
   if (typeof byBanks !== 'number') {
@@ -76,6 +78,7 @@ export function lostInRun(
   const less = (who: 'banks' | 'others') =>
     whole[who].map((value, m) => value - onBuildings[who][m]!);
   return {
+    ...(taken && { taken: taken(byBanks) }),
     banks: less('banks'),
     others: less('others'),
     onBuildings: onBuildings.banks.map((value, m) => value + onBuildings.others[m]!),

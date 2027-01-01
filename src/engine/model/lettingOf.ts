@@ -2,6 +2,7 @@
  * By what law and habits the companies of a country let people go, from its facts, for the rule in letting.ts. What a country lacks is named
  * and never guessed here. Design: docs/model/letting-go.md.
  */
+import { readFacts } from './readFacts';
 import { factOf, type Country, type GroupId, type IndicatorId } from '../../contract';
 import { jobsEnd } from './staffing';
 import type { ByYears, LettingLaw } from './letting';
@@ -42,6 +43,7 @@ export function lettingLacks(country: Country): string[] {
 export function lettingOf(
   country: Country,
   again: (group: GroupId) => number,
+  inputs = readFacts(country),
 ): ((group: GroupId) => LettingLaw) | undefined {
   if (lettingLacks(country).length > 0) {
     return undefined;
@@ -59,7 +61,7 @@ export function lettingOf(
     // At rest as many jobs end as people out of work find one. Who goes straight from one job to the next comes on top, and no fact says how many.
     leave: jobsEnd(of('job_finding_rate'), of('unemployment_rate')),
   };
-  const months = hoursLast(country);
+  const months = inputs.or(0, 'short_time_months');
   const hours =
     months > 0
       ? {
@@ -68,7 +70,7 @@ export function lettingOf(
           toPerson: of('short_time_company_pay'),
           companyPays: of('short_time_company_pay') + of('short_time_company_contributions'),
           away: of('slump_months'),
-          reach: factOf(country, 'short_time_reach')?.value ?? 1,
+          reach: inputs.or(1, 'short_time_reach'),
         }
       : undefined;
   return group => ({

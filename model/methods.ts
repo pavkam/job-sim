@@ -2665,6 +2665,21 @@ export const startMoney: Method = {
     ],
   },
 };
+export const startWork: Method = {
+  id: 'm_start_work',
+  title: 'Months of work before the first sale',
+  explanation:
+    'Nobody measures how much work goes into a business before it sells something. The nearest is a survey in Germany. It asked people who had just started how long they had prepared hard for it, and we take their average.\n\nWhat to keep in mind\nThe survey is of 2012 and of one country. It ends at the start of the business, and the first sale can come before or after. People who gave up weren’t asked. So the range is wide: from one month to nine.',
+  formula: 'months of work = months of hard preparation in Germany',
+  inputs: [],
+  maths: {
+    tex: String.raw`T = P`,
+    where: [
+      'T: months of work before the first sale [own_business_start_work]',
+      'P: months of hard preparation, average of founders in Germany',
+    ],
+  },
+};
 export const safeReturn: Method = {
   id: 'm_safe_return',
   title: 'What a safe loan pays after inflation',
@@ -5717,6 +5732,15 @@ export const moneyHeldDownBought: Method = {
       'T: number of months',
     ],
   },
+};
+export const moneyMayLeave: Method = {
+  id: 'm_money_may_leave',
+  title: 'Who may take money out of a country',
+  explanation:
+    'We read a law, a rule of the central bank or a report of the US State Department on the climate for investment, and keep the sentence that says whether people and companies may take money out. Then we sort it.\n\nThe four answers\nOnly if the central bank says yes. Freely up to a sum a year or a day. Free by law, but there are too few dollars, so people and companies wait for them. Freely.\n\nWhat to keep in mind\nWhich answer fits is our reading of the text. The reports are written for foreign companies and say more about profits taken home than about the savings of residents. How strictly a rule is kept, and how much leaves by other ways, no text shows.',
+  formula: '1 = the answer that the text gives',
+  inputs: [],
+  maths: { tex: String.raw`a_k = 1`, where: ['a_k: the text gives answer k'] },
 };
 export const jobTiedStay: Method = {
   id: 'm_job_tied_stay',

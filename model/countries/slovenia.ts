@@ -351,6 +351,7 @@ export const slovenia = countryModel({
       note: 'From December to December: 3.9%',
     }),
     targetSince: by.money.targetSince.of(2007, 2007),
+    aim: by.money.aim.ecbFx.of({ market: 1 }, 2026),
     heldDown: by.money.heldDown.ecbInterventions.of({ no: 1 }, 2022),
   },
 

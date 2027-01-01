@@ -11,11 +11,13 @@ import { CLOSE_WITHIN, FELT_WITHIN, type BankRule } from './centralBank';
 import type { Currency } from './currency';
 import type { Effects } from './effects';
 import { gapAhead } from './gapAhead';
+import { importsAhead } from './importsAhead';
 import { gapSeen, withFellBack } from './gapSeen';
 import { againstUsual } from './usualOutput';
 import type { MoneyNow, Work } from './month';
 import type { Output } from './output';
-import { inWhatItBuys, type ExpectPrices } from './pricePath';
+import type { ExpectedNow } from './capitalCost';
+import { inWhatItBuys, type ExpectPrices, type PricesNow } from './pricePath';
 import { learnsToStay, type ExpectRate, type RateNow, type RatePath } from './ratePath';
 
 /**
@@ -45,6 +47,8 @@ export interface BankAbroad {
     /** What people expect of its rate. Nothing where they go by `lasts`. */
     readonly paths?: readonly (RatePath | undefined)[];
   };
+  /** The bank whose money this one holds its own close to, with a rate of its own. */
+  readonly heldTo?: { readonly rate?: number; readonly change: ArrayLike<number> };
 }
 /** What a country's money tells other countries after a month. */
 export interface MoneyTold {
@@ -157,6 +161,8 @@ export interface MoneySetup {
   readonly buysAbroad?: () => number;
   /** How far prices here moved from those where the money is decided, as a logarithm, as of last month. 0 where they are the same. */
   readonly pricesApart?: () => number;
+  /** What lenders pay more for the money for what it earns more, as a logarithm, less what its bank sells of it against that. */
+  readonly forInterest?: () => number;
   /**
    * What tenants pay less, after inflation, as of last month: a share of all that households spend. Undefined where nobody knows what
    * they pay.
@@ -596,7 +602,8 @@ function moving(
           expectedMean(years, policyRate - rate0, lasts) - Math.max(e.floor, rate0)
         : Math.max(lowestOwn - rate0, path.moved(years));
     // Against the same month without the shock, in which prices may still calm down, and the bank's usual rate with them.
-    const expectedReal =
+    const { tradeMonths } = setup;
+    const inGoods = (prices: Pick<PricesNow, 'byCosts' | 'byImports'>): ExpectedNow | undefined =>
       path &&
       setup.expects &&
       inWhatItBuys(
@@ -614,10 +621,28 @@ function moving(
         })({
           expected: at.expected,
           byGap: pushed,
-          byCosts: follows + byPay + costs + imports,
           gapLasts: pushed === 0 ? 0 : pushStays.lasting(pushed) / pushed,
+          ...prices,
         }),
       );
+    // Where a money goes by the path, everybody also knows that what lenders pay for its interest comes down again.
+    const expectedReal = inGoods(
+      tradeMonths === undefined
+        ? { byCosts: follows + byPay + costs + imports }
+        : {
+            byCosts: follows + byPay + costs,
+            byImports: importsAhead({
+              buysAbroad,
+              forInterest: setup.forInterest?.() ?? 0,
+              tradeMonths,
+              passOn: e.passOn,
+              passedWithin: PASSED_WITHIN,
+              reached: at.dearer,
+              part: (1 - home) / costLevel,
+              push: imports,
+            }),
+          },
+    );
     pushStays.step(pushed);
     // Where the same happens everywhere, others cut as this bank does, from their own rate down to the floor. Only what is left
     // between them moves money.
@@ -638,7 +663,6 @@ function moving(
           bonds -
           rate0 -
           (Math.max(others, lowest) - Math.min(Math.max(0, lowest - others), e.bonds));
-    const { tradeMonths } = setup;
     let interest = (apart * e.gapLasts) / 12;
     let heldBack = (Math.max(0, floor - wished - bonds) * e.gapLasts) / 12;
     if (tradeMonths !== undefined && path && expectedReal) {
@@ -649,7 +673,9 @@ function moving(
         way.away(ahead) - byBonds(way, ahead);
       heldBack = gapAhead(ahead => held(path, ahead) - byBonds(path, ahead), tradeMonths);
       if (lowest === undefined) {
-        const { rateMoved, inflationMoved } = expectedReal;
+        // Against what is made here. What imports do to prices follows from the money: counted here, a dearer money would make itself
+        // dearer still.
+        const { rateMoved, inflationMoved } = inGoods({ byCosts: follows + byPay + costs })!;
         const upTo = (month: number): number =>
           month === 0 ? 0 : month * (rateMoved(month / 12) - inflationMoved(month / 12));
         interest = gapAhead(

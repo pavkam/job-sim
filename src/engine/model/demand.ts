@@ -28,6 +28,9 @@ const GROUPS = 8;
 export interface DemandSetup {
   readonly start: Start;
   readonly gdp0: number;
+  readonly healthPerIll: number;
+  readonly policing: number;
+  readonly theftRise: () => number;
   /** Part of what an answer pays to everyone that is spent. */
   readonly spentOfMore: number;
   /** The same for people with the least income. */
@@ -134,6 +137,7 @@ export function beginDemand(e: Rules, setup: DemandSetup): Demand {
   function askFor(
     month: number,
     {
+      without,
       payGap,
       payGapBy,
       shortBy,
@@ -157,7 +161,10 @@ export function beginDemand(e: Rules, setup: DemandSetup): Demand {
     const benefitsBefore = setup.paidBefore?.(now);
     // What companies got last month beyond what the capital that they added needs to stay as it is.
     const upkeep = setup.ownHere?.upkeep() ?? 0;
-    const once = setup.comesOnce?.(investedMore - upkeep);
+    // Of what was asked for last month, all buyers got the same part.
+    const delivered = Math.max(0, setup.start.investment + book.change('investment', month - 1));
+    const got = month > 1 && asked.all > 0 ? delivered / asked.all : 1;
+    const once = setup.comesOnce?.step(investedMore - upkeep, got);
     const severanceKept = severance?.kept ?? 0;
     const byWorkers = setup.workersSpending?.({
       shortBy,
@@ -256,10 +263,9 @@ export function beginDemand(e: Rules, setup: DemandSetup): Demand {
       byDebts +
       byBenefits +
       byOwned;
-    // Of what was asked for last month, all buyers got the same part. That part went into the capital.
+    // What companies got of what they asked for went into the capital.
     if (month > 1 && asked.all > 0) {
-      const delivered = Math.max(0, setup.start.investment + book.change('investment', month - 1));
-      const part = invested > 0 ? delivered / asked.all / invested : 0;
+      const part = invested > 0 ? got / invested : 0;
       // Places with less capital in them make as much, so then the capital counts by the places that were built.
       capital.build(
         (perPlace ? asked.atUsualRate : asked.capital) * part,
@@ -269,7 +275,8 @@ export function beginDemand(e: Rules, setup: DemandSetup): Demand {
     }
     // Each kind of business goes by what it sells itself: it replaces what wears out and closes the gap to what it needs.
     for (let s = 0; s < sectors.count; s++) {
-      made[s] = setup.sectorSales[s]![month - 1]!;
+      const sold = setup.sectorSales[s]![month - 1]!;
+      made[s] = setup.comesOnce?.staying(s, sold) ?? sold;
     }
     const bySales = (capital.want(made) - 1) * invested;
     // Banks and taxes take a share of what companies still want to invest, so it never falls below nothing.
@@ -320,6 +327,13 @@ export function beginDemand(e: Rules, setup: DemandSetup): Demand {
     const replaced = Math.min(1, setup.pull.replaced(month)) * Math.max(0, setup.start.imports);
 
     return {
+      health: sumOf(now.away.ill) * setup.healthPerIll,
+      policing:
+        setup.policing *
+        Math.max(
+          -1,
+          (1 - e.violenceWeight) * setup.theftRise() + e.violenceWeight * e.violence * without,
+        ),
       byJobless,
       byPay,
       byOwners,

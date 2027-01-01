@@ -1,6 +1,6 @@
 # Banks without a goal for prices
 
-**In the engine behind a switch, `plans`, for three countries** (task 1776, `src/engine/model/moneyPlan.ts`). Those that hold their money close to another come next. 40 countries have a central bank that neither aims at a rise in prices nor ties its money to another. They make 19% of what the world makes, China alone 16.5%. Today their rate stands still whatever happens. Facts: [managed_money.md](../research/managed_money.md).
+**In the engine behind a switch, `plans`, for three countries** (task 1776, `src/engine/model/moneyPlan.ts`). Behind another, `heldClose`, a money that is held close to another goes with it: [what that does](#what-holding-the-money-does). 40 countries have a central bank that neither aims at a rise in prices nor ties its money to another. They make 19% of what the world makes, China alone 16.5%. Today their rate stands still whatever happens. Facts: [managed_money.md](../research/managed_money.md).
 
 ## Which of three things such a bank does
 
@@ -67,6 +67,47 @@ China holds its money close to the dollar, steers by an amount and a rate, and t
 1. the planned amount, with the plan that follows what is made, since the government's plan for 2026 lets money "rise in step with projected economic growth and CPI levels" and names growth of 4.5 to 5% and a rise in prices of about 2%,
 2. a bank that answers prices and work, as those with a goal do.
 
+## What holding the money does
+
+**The rule.** Such a money is worth what the other one is. Its bank buys the other money instead of letting its own rise, so what the country sells abroad beyond what it buys there pulls at both moneys together, as in a union. The same holds for whoever ties its money to another by a promise. Interest moves the two only by the other bank's rate, since lenders can't move what a bank holds. Proofs: [HC1 to HC7](../../src/engine/proofs/heldClose.test.ts), in whole runs [HC8 and HC9](../../src/engine/proofs/heldCloseHere.test.ts).
+
+**It matters far more than the plan.** The app's own story "AI stops improving", everywhere at once, all 181 countries, all new rules, one end of what owners spend. GDP after 5, 10 and 19 years in %, banks at their floor selling as it takes:
+
+| | money floats by trade, as today | held close | held close, and nobody else sells |
+| --- | --- | --- | --- |
+| China | −9.9, −21.5, −23.0 | −3.1, −6.4, −2.7 | −0.7, −1.5, −0.6 |
+| Bangladesh | −5.6, −17.2, −22.4 | −0.9, −6.4, −6.6 | 0.4, −2.3, −4.6 |
+| Algeria | −3.3, −11.8, −14.7 | −0.8, −4.6, −7.8 | 0.0, −3.2, −7.3 |
+| Saudi Arabia (tied) | −2.1, −4.3, −1.9 | −3.3, −8.8, −9.0 | −2.3, −6.8, −7.6 |
+| United States | 7.4, 11.9, 17.9 | 6.2, 7.3, 10.5 | 7.1, 10.0, 11.8 |
+| India | −0.6, −5.2, −11.8 | −1.0, −9.8, −15.2 | −0.4, 0.1, −6.9 |
+| Mexico | 0.2, −1.3, −1.7 | 0.1, −7.8, −6.9 | 0.3, 3.6, 3.0 |
+| all | 0.2, −0.7, 1.8 | 0.9, −0.5, 1.7 | 0.5, −0.3, 2.0 |
+
+Among 25 countries we held the money with the rate still, and then with the plan as well: no country moves by more than 0.1 points. Today China's money rises by 23% in ten years there, since prices fall, it buys less abroad, and nothing holds it. That was a fault of the model and not of China. The plan moves its rate by half a point.
+
+**Others carry it, and here is the road.** All together gain next to nothing. We ran India and Mexico again by themselves, hearing the world in which China's money floats, and swapped in one thing at a time from the world in which it is held. GDP in year 10, 25 countries:
+
+| | India | Mexico |
+| --- | --- | --- |
+| China's money floats | −3.4 | 0.4 |
+| others buy less in all | −3.3 | −1.8 |
+| China and the United States sell cheaper | −12.3 | −8.5 |
+| what their own money buys | −2.4 | 2.9 |
+| all of it | −10.2 | −8.0 |
+
+So it is the price: buyers move to China and to the United States, whose money no longer falls alone. India sells 10% less abroad for that and not 4%. That is theory. **The size is not only that.** Their own banks have no cut left by then and can't answer. And India's boom, which ends in both worlds, ends two years earlier and goes 3.5 points deeper. Why it ends so suddenly is open (task 1845). Until that is settled we don't trust the size for India.
+
+**What it costs China's bank** is in the run now ([reserves.ts](../../src/engine/model/reserves.ts)). It buys the dollars that trade leaves over, 2.2 to 3.4% of a year's GDP each year after ten years. After 19 years that has added 26 to 38% of GDP to the 19% that it holds today. It pays 2.6% on what it issues for that and gets the 0.2% of the American bank, a loss of 0.2 to 0.5% of GDP a year after ten years and 0.6 to 0.9% after 19. The two ends are other banks that sell their money, and other banks that don't. The state gets that much less, who holds the bank's paper here gets their interest, and what the other bank pays comes from abroad. It moves GDP by less than 0.1 points, since the state borrows it. Whether a country goes on for so long is its choice, and no theory tells us.
+
+**Not in it:**
+
+- On the 19% that it holds already, China's bank also earns less once the American rate falls. No country's income from abroad follows the rates there yet.
+- Where nobody publishes the bank's own rate, the cost isn't known and nothing is booked.
+- Where people may take their money out freely, the rate is the other bank's. Five countries by [research's record](../research/money_leaving.md), next step. Until then they are held with a rate of their own.
+
+**Who else might be held and floats here?** Thailand no: its bank lets the money float and only calms wild days. Taiwan no: its bank speaks of a managed float "to contain sharp exchange rate fluctuations". And 15 banks with a goal for prices let theirs move so little that the IMF doesn't call it floating, India and Turkey among them. They say themselves that they have a goal, so they keep its rule. That is a judgement, and where it is wrong, their money moves too much here.
+
 ## Who has no rate
 
 15 of the 40, among them Venezuela and Sudan: $i/i_0$ is known and $i_0$ isn't. They stay as they are, and the page of the country says so. Whoever says it watches several signs gets the second rule of China, as far as its law names prices and work.
@@ -109,7 +150,20 @@ These runs have none of the other new rules but the path of the rate. What follo
 6. The rate doesn't turn round from month to month (R14).
 7. A bank that takes its rate from another moves only with that one. Money held close to the dollar moves with the dollar.
 8. What a bank loses by holding its money, the state gets less, and somebody abroad or at home gets it.
-9. **Test, never a source:** what the rates of such banks did in 2008 to 2010 and 2020, once research has them.
+9. **Test, never a source:** what the rates of such banks did in 2008 to 2010 and 2020: [below](#a-test-the-rates-of-2008-and-2020).
+
+## A test: the rates of 2008 and 2020
+
+The rule was written before research looked these up. Output and prices are held against going on as in the year before ([sources](../research/managed_money.md)), pay is left out, since we don't have it, and the plan never follows. Change of the rate as a part of itself, in %:
+
+| | output | prices | by plan | by chance | what it did |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| China, 2008 and 2009 | −8 | −4 | −16 | −19 to −26 | −29 |
+| China, 2020 | −4 | 0 | −5 | −5 to −8 | −7 |
+| Nigeria, 2020 | −8 | +2 | −5 | −4 to −12 | −15 |
+| Argentina, 2020 | −8 | −8 | −22 | −28 to −34 | −35 |
+
+Right in direction and order in all four, also in Nigeria, where prices rose faster and the rate fell all the same. Mostly too little: these banks went further than even the largest end, except China in 2020. Lower pay would close a part of that, and so would a government that plans more money in a slump. Four cases prove little. Argentina's bank watches several signs, so it doesn't get this rule at all. We don't choose an end by this table.
 
 ## What it leaves out
 

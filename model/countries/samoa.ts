@@ -1,6 +1,6 @@
 import { countryModel } from '../kit/country';
 import { estimatedBy, withRest } from '../kit/estimate';
-import { joined, words } from '../kit/number';
+import { joined, measured, share, words } from '../kit/number';
 import * as method from '../methods';
 import { stillCurrency } from '../money/currency';
 import * as note from '../notes';
@@ -32,7 +32,7 @@ export const samoa = countryModel({
     deathsOfWorkingAge: estimatedBy(method.workingAgeDeathsFromAdultMortality),
     suicides: by.population.suicides.of(12, 2021),
     beliefs: by.population.beliefs.of(
-      { other: 0.057, christian: 0.942, unaffiliated: 0.002 },
+      { other: 0.029, christian: 0.97, unaffiliated: 0.002 },
       2016,
       {
         at: 'The World Factbook, edition of January 2026, australia-oceania/ws, People and Society: Religions',
@@ -290,6 +290,15 @@ export const samoa = countryModel({
     inflationThisYear: by.money.inflationThisYear.of(0.014, 2026, {
       note: note.inflationThisYear9,
     }),
+    mayLeave: measured(
+      share({ permit: 1 }),
+      from.usStateClimateWsm.at(
+        '“controls all foreign exchange transactions as well as matters relating to monetary stability and supply of money within the country”',
+        2025,
+        'Our least certain reading: the report also says that the government does not seem to restrict investing abroad',
+      ),
+      method.moneyMayLeave,
+    ),
   },
 
   banks: {

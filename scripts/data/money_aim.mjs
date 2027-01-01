@@ -23,6 +23,10 @@ mkdirSync(RAW, { recursive: true });
 const FRANCS = ['BEN', 'BFA', 'CIV', 'CMR', 'CAF', 'COG', 'GAB', 'GNB', 'GNQ', 'MLI', 'NER', 'SEN', 'TCD', 'TGO'];
 const CARIBBEAN = ['ATG', 'DMA', 'GRD', 'KNA', 'LCA', 'VCT'];
 const BIS = 'https://www.bis.org/';
+/** Paper 73 of 2013: central banks write there themselves why they buy or sell foreign money. */
+const PAPER = 'bis_paper_73';
+const written = (page, more = '') => `Written in 2013 for the Bank for International Settlements, page ${page}. The bank may see it in another way today${more}`;
+const EURO = (await records('facts')).filter(row => row.indicator === 'monetary_regime' && /^union\|.*\|EMU$/.test(row.category)).map(row => row.iso3);
 const LAW_UNREAD = 'We have not read its law, which may say the same';
 /** Countries, kind, year of the page, source, publisher, title, address, sentence, and what to keep in mind. */
 const FOUND = [
@@ -60,6 +64,20 @@ const FOUND = [
   [['HUN'], 'market', 2026, 'mnb_regime', 'Magyar Nemzeti Bank', 'Exchange rate regime', 'https://mnb.hu/en/monetary-policy/monetary-policy-framework/exchange-rate-regime', 'the forint exchange rate has been floating freely', 'Since February 2008. The government chooses how the rate is made, together with the bank'],
   [['MEX'], 'market', 2025, 'banxico_speech', 'Bank for International Settlements', 'Speech of a deputy governor of Banco de México, 8 October 2025', `${BIS}speeches/20251106-monetary-and-exchange-rate-regimes-mexico1925-2025`, 'a free-floating exchange rate regime was adopted', 'Since the 1990s'],
   [['NOR'], 'market', 2023, 'norges_speech', 'Norges Bank', 'The role of the krone exchange rate under flexible inflation targeting, speech of 2 February 2023', 'https://www.norges-bank.no/en/news-events/news/Speeches/2023/2023-02-02-bech-moen/', 'A floating krone exchange rate is what enables us to some extent to choose our own path', ''],
+  [EURO, 'market', 2026, 'ecb_fx', 'European Central Bank', 'ECB foreign exchange interventions', 'https://www.ecb.europa.eu/stats/balance_of_payments_and_external/international_reserves/fx_interventions/html/index.en.html', 'The exchange rate of the euro is not a policy target for the ECB', 'One bank for all countries with the euro. It has stepped in twice, in 2000 and 2011'],
+  [['GBR'], 'market', 2026, 'boe_who_sets', 'Bank of England', 'Who sets exchange rates?', 'https://www.bankofengland.co.uk/explainers/who-sets-exchange-rates', 'We do not set the exchange rate', 'The foreign money of the country belongs to the finance ministry, and the bank looks after it. So a loss is the state’s'],
+  [['SWE'], 'market', 2019, 'riksbank_floating', 'Sveriges Riksbank', 'Inflation target and floating exchange rate have worked well in Sweden, 27 March 2019', 'https://www.riksbank.se/en-gb/press-and-published/notices-and-press-releases/notices/2019/ingves-inflation-target-and-floating-exchange-rate-have-worked-well-in-sweden/', 'a floating exchange rate means that its value is freely determined on the market', 'In January 2016 it made ready to step in, because a dearer krona would have held prices down'],
+  [['NGA'], 'market', 2026, 'cbn_fx_market', 'Central Bank of Nigeria', 'FX structure and management', 'https://www.cbn.gov.ng/IntOps/FXStructureAndManagement.html', 'strengthening the role of demand and supply in exchange rate formation process', 'Since June 2023. Before that it held several rates side by side'],
+  [['USA'], 'calm', 2026, 'nyfed_fx', 'Federal Reserve Bank of New York', 'Foreign exchange operations', 'https://www.newyorkfed.org/markets/international-market-operations/foreign-exchange-operations', 'may intervene in the FX market when required to counter disorderly market conditions', 'Both the central bank and the finance ministry may decide it, each with money of its own'],
+  [['BRA'], 'calm', 2013, PAPER, 'Bank for International Settlements', 'Paper 73: Market volatility and foreign exchange intervention in emerging market economies', 'https://www.bis.org/publications/paper-73-market-volatility-and-foreign-exchange-intervention-emes-what-has-changed.pdf', 'preserving the smooth adjustment of the exchange rate to economic fundamentals while resisting a disorderly currency depreciation and excessive volatility', written(75)],
+  [['CHL'], 'calm', 2013, PAPER, '', '', '', 'has intervened the exchange market on a few exceptional occasions', written(81, '. It wanted to build up reserves and to calm the market')],
+  [['IDN'], 'level', 2013, PAPER, '', '', '', 'stabilizing the exchange rate along its fundamental', written(177, '. It works out itself which rate would be right')],
+  [['IND'], 'calm', 2013, PAPER, '', '', '', 'intervenes occasionally, only for maintaining orderly conditions in the market by curbing excessive volatility', written(170)],
+  [['MYS'], 'calm', 2013, PAPER, '', '', '', 'limited to maintaining orderly foreign exchange market conditions with a view to avoiding extreme movements in the ringgit exchange rate', written(217)],
+  [['PER'], 'calm', 2013, PAPER, '', '', '', 'The main purpose of foreign exchange intervention in Peru is to reduce the volatility of the exchange rate and to accumulate international reserves', written(246, '. Many loans there are in dollars')],
+  [['PHL'], 'calm', 2013, PAPER, '', '', '', 'The role of the BSP in the FX market is principally to ensure orderly conditions in the market', written(266)],
+  [['POL'], 'market', 2013, PAPER, '', '', '', 'the National Bank of Poland does not target any particular exchange rate level', written(281, '. It keeps the right to step in')],
+  [['ZAF'], 'calm', 2013, PAPER, '', '', '', 'stands ready to become involved in the foreign exchange market to smooth out abrupt adjustments', written(323)],
 ];
 
 const ENTITIES = { nbsp: ' ', amp: '&', rsquo: '’', lsquo: '‘', ldquo: '“', rdquo: '”', quot: '"', eacute: 'é', agrave: 'à', egrave: 'è', ndash: '–', lrm: '' };

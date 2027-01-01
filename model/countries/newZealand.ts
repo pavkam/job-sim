@@ -32,7 +32,14 @@ export const newZealand = countryModel({
     deathsOfWorkingAge: estimatedBy(method.workingAgeDeathsFromAdultMortality),
     suicides: by.population.suicides.of(11.92, 2021),
     beliefs: by.population.beliefs.of(
-      { other: 0.109, buddhist: 0.011, christian: 0.373, hindu: 0.027, unaffiliated: 0.486 },
+      {
+        other: 0.096,
+        buddhist: 0.011,
+        christian: 0.373,
+        hindu: 0.027,
+        muslim: 0.013,
+        unaffiliated: 0.486,
+      },
       2018,
       {
         at: 'The World Factbook, edition of January 2026, australia-oceania/nz, People and Society: Religions',

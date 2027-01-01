@@ -1441,6 +1441,22 @@ $$
 
 At $b^{*}$ the last bit of foreign money costs the bank as much as the country wins by it. Derived from $\rho$ and $h$ above. It is the upper end, since $h$ comes only with the years ([how far a bank keeps its money from rising](exchange-rates.md#how-far-a-bank-keeps-its-money-from-rising)). The other end is $B_m = 0$. That a bank counts what its whole country wins and loses is **our assumption**, and that $\rho$, measured on net debts, holds for what a bank swaps. Its loss is in no book yet. **X14.** What all of them sell adds up to nothing, members of a union move as one, and one that sells nothing changes nothing. **X13. Where a border lies changes nothing**: two halves of a country with the same news move as the whole. Accounting.
 
+**A money held close to another**, behind the switch `heldClose` and off. With $j$ the country of the other money and $\mathcal H_j$ all that hold or tie theirs to it, $S$, $D$ and the prices are those of $j$, and trade is that of all of them together:
+
+$$
+v_c = v_j \quad (c \in \mathcal H_j), \qquad L_j = \frac{\sum_{c \in \{j\} \cup \mathcal H_j} s_c}{\sum_{c \in \{j\} \cup \mathcal H_j} h_c}\quad\text{(with the limit of X7).}
+$$
+
+Accounting: a bank that keeps its money from rising buys the other one. What it buys is a stock $R$ in dollars, with $w_c$ how much dearer what is made there is for others, $g$ the growth of GDP in money, $i_c$ and $i_j$ the two banks' rates:
+
+$$
+R_m = R_{m-1} + \tfrac{1}{12}\big(s_c - h_c \ln w_c - g\,R_{m-1}\big), \qquad \underbrace{R\,(i_j - i_c)}_{\text{the state gets}} + \underbrace{R\,i_c}_{\text{holders of its paper get}} = \underbrace{R\,i_j}_{\text{from abroad}} .
+$$
+
+That lenders bring nothing is **our assumption**: it fits where the border is closed or dollars are handed out. **HC1. It is worth what the other one is. HC2. Trade moves the two as one, interest only by the other bank. HC3. What its bank buys lifts the other money. HC4. All moneys still add up to nothing** (X1). **HC5. What the bank bought is what trade left over. HC6. Against growth it settles at a year of it over $g$. HC7. At equal rates holding costs nothing. HC8. In a run it goes with the dollar in every month. HC9. Every payment of it has a payer and a receiver.** Identities, but for HC3, which is theory.
+
+**Dearer imports to come**, with `moneys` 'by the path'. Of what lenders pay for interest, $S + B$, one part in $N$ goes each month, with $N$ the lag of `trade_price_years`. So $k$ months from now a unit of money buys $w\,e^{(S+B)((1-1/N)^k - 1)}$ abroad, and imports add to the rise of prices what that adds to their cost, at the pace and in the part that shops pass on. Proofs [IA1 to IA5](../../src/engine/proofs/importsAhead.test.ts). Theory: interest parity read the other way round.
+
 **X7. Where a cheaper money wouldn't help trade, trade doesn't move it**: with $\kappa$ the part of what is sold that is made here, $\eta$ how far buyers move in the end, $X^0$ and $M^0$ trade at the start,
 
 $$

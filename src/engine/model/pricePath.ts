@@ -26,6 +26,8 @@ export interface PricesNow {
   readonly byGap: number;
   /** What lower pay, machines and dearer imports do. */
   readonly byCosts: number;
+  /** What imports do in the months to come, where a money is expected to come back (importsAhead.ts). Then they aren't in `byCosts`. */
+  readonly byImports?: PricePath;
   /** The part of the gap that people take for lasting, 0 to 1 (`learnsToStay` in ratePath.ts). Read only where it is learned. */
   readonly gapLasts?: number;
 }
@@ -47,14 +49,15 @@ function pathOf(
   let { expected, byCosts } = now;
   const stays = now.byGap * lasts;
   let passing = now.byGap - stays;
-  const path = [expected + now.byGap + byCosts];
+  const { byImports } = now;
+  const path = [expected + now.byGap + byCosts + (byImports?.(0) ?? 0)];
   return months => {
     while (path.length <= months) {
       // What people expect follows as it does in the run (money.ts), within about a year.
       expected += ((1 - anchoring) * path.at(-1)! - expected) / YEAR;
       passing *= gapLeft;
       byCosts *= costsLeft;
-      path.push(expected + (stays + passing) + byCosts);
+      path.push(expected + (stays + passing) + byCosts + (byImports?.(path.length) ?? 0));
     }
     return path[months]!;
   };

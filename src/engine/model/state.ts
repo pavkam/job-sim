@@ -5,15 +5,16 @@ import { againstGdp } from './debt';
 import type { Book } from './book';
 import type { PeopleNow, Wanted, Work } from './month';
 import { sumOf } from './numbers';
-import type { Rules } from './rules';
 import type { Start } from './start';
-import type { Theft } from './theft';
+import type { HoldingNow } from './reserves';
 import type { StateDebt } from './stateDebt';
 import type { TaxesAtWork } from './taxation';
 
 export interface StateSetup {
   /** For experiments only: what the state no longer buys in a month, a share of GDP at the start a year. */
   readonly stateCut?: (month: number) => number;
+  /** Of what it ordered this month, what never came, dollars a year (output.ts). */
+  readonly undelivered: () => number;
   readonly start: Start;
   readonly taxes: TaxesAtWork;
   /** Part of what is bought that is made at home. */
@@ -29,15 +30,14 @@ export interface StateSetup {
   readonly profitTaxHigher: (month: number) => number;
   /** What it pays people, as those who get it read it too. */
   readonly benefits: Benefits;
-  readonly healthPerIll: number;
-  readonly policing: number;
-  readonly theft: Theft;
   /** What the state owes, to whom and at what rate, and the rate on it at the start. */
   readonly debt: StateDebt;
   readonly rateOnDebt: number;
   /** How far the central bank's rate, and what lenders expect of it over the years of a loan, stand from the start. */
   readonly bankMoved: () => number;
   readonly expectedMoved: () => number;
+  /** What the central bank brings and pays by holding its money close to another. Absent where it holds none. */
+  readonly holding?: () => HoldingNow | undefined;
   readonly statePay: number;
   /** What a place on short hours costs the state, by group. */
   readonly savedCost: (g: number) => number;
@@ -51,7 +51,7 @@ export interface State {
   importsLost(): { readonly byDemand: number; readonly inAll: number };
 }
 
-export function beginState(e: Rules, setup: StateSetup): State {
+export function beginState(setup: StateSetup): State {
   const state = {
     importsMoved: 0,
     byDemand: 0,
@@ -63,7 +63,7 @@ export function beginState(e: Rules, setup: StateSetup): State {
 
   function step(
     month: number,
-    { without, taxOnPay, taxOnPayHigher, forShorterHours }: Work,
+    { taxOnPay, taxOnPayHigher, forShorterHours }: Work,
     {
       wantedSpending,
       bySales,
@@ -120,22 +120,29 @@ export function beginState(e: Rules, setup: StateSetup): State {
     });
     const interest = setup.debt.interest(setup.bankMoved());
     const { byHolder, onReserves } = interest;
+    const holding = setup.holding?.();
     book.add('interestHere', month, {
       banks: byHolder.banks,
       funds: byHolder.funds,
       others: byHolder.others,
-      reserves: onReserves,
+      reserves: holding ? onReserves + holding.paidHere : onReserves,
     });
     // Who lends in foreign money is taken to live abroad. What the state owes them weighs more when its own money falls.
     const inOtherMoney = book.part('debtOwed', 'moneys', month - 1) * setup.rateOnDebt;
-    book.add('interestAbroad', month, { lenders: byHolder.abroad + inOtherMoney });
+    const toLenders = byHolder.abroad + inOtherMoney;
+    // What the central bank earns on the money of others comes from abroad, and goes to the state and to those here who hold its paper.
+    book.add('interestAbroad', month, {
+      lenders: holding ? toLenders - holding.brings - holding.paidHere : toLenders,
+    });
     const taxOnInterest = setup.taxes.onInterest(
       book.change('interestHere', month),
       setup.start.labourIncome,
     );
     const homesTax = setup.taxes.onHomes(book.change('housePrices', month));
-    // The central bank belongs to the state: what it earns on the state's debt, less what it pays banks, comes back.
-    const fromCentralBank = byHolder.central_bank - onReserves;
+    // The central bank belongs to the state: what it earns on the state's debt, less what it pays banks, comes back. So does what it earns
+    // on the money of others that it bought to hold its own, less what it pays for that.
+    const onDebt = byHolder.central_bank - onReserves;
+    const fromCentralBank = holding ? onDebt + holding.brings : onDebt;
     const rentsTax = -now.rent.taxLost;
     book.add('otherStateIncome', month, {
       homes: homesTax,
@@ -158,15 +165,6 @@ export function beginState(e: Rules, setup: StateSetup): State {
       ...(forShorterHours && { benefits: paid.more.benefits + forShorterHours }),
       changed: 0 - paid.less,
     });
-    book.add('healthCost', month, { ill: sumOf(now.away.ill) * setup.healthPerIll });
-    book.add('policingCost', month, {
-      crime:
-        setup.policing *
-        Math.max(
-          -1,
-          (1 - e.violenceWeight) * setup.theft.rise() + e.violenceWeight * e.violence * without,
-        ),
-    });
     book.add('interestCost', month, {
       debt: book.change('debtOwed', month - 1) * setup.rateOnDebt,
       bank: interest.byBank,
@@ -180,6 +178,7 @@ export function beginState(e: Rules, setup: StateSetup): State {
     });
     book.add('otherStateSpending', month, {
       bought: -(setup.stateCut?.(month) ?? 0) * setup.gdp0,
+      missing: -setup.undelivered(),
     });
     book.add('budgetBalance', month, {
       tax: book.change('taxRevenue', month),

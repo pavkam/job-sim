@@ -1003,6 +1003,23 @@ export const companyLossesZaf = source({
   read: '2026-12-30',
   licence: 'quoted for figures',
 });
+export const copilotCompanies2025 = source({
+  id: 'copilot_companies_2025',
+  title:
+    'The Effects of Generative AI on High-Skilled Work: Evidence from Three Field Experiments with Software Developers',
+  publisher: 'Cui; Demirer; Jaffe; Musolff; Peng; Salz',
+  url: 'https://economics.mit.edu/sites/default/files/inline-files/draft_copilot_experiments.pdf',
+  read: '2026-12-31',
+  licence: 'quoted for findings; the authors keep all rights',
+});
+export const copilotTrial2023 = source({
+  id: 'copilot_trial_2023',
+  title: 'The Impact of AI on Developer Productivity: Evidence from GitHub Copilot',
+  publisher: 'Peng; Kalliamvakou; Cihon; Demirer',
+  url: 'https://www.microsoft.com/en-us/research/publication/the-impact-of-ai-on-developer-productivity-evidence-from-github-copilot/',
+  read: '2026-12-31',
+  licence: 'quoted for findings; the authors keep all rights',
+});
 export const companyLossesPhl = source({
   id: 'company_losses_phl',
   title: 'Tax reform act of 1997, section 34(D)(3)',
@@ -1438,6 +1455,14 @@ export const cbnEr2025 = source({
   url: 'https://www.cbn.gov.ng/Out/2026/RSD/Fourth%20Quarter%20Economic%20Report%202025.pdf',
   read: '2026-12-29',
   licence: 'quoted for figures; central bank publication, source named',
+});
+export const cbnFxMarket = source({
+  id: 'cbn_fx_market',
+  title: 'FX structure and management',
+  publisher: 'Central Bank of Nigeria',
+  url: 'https://www.cbn.gov.ng/IntOps/FXStructureAndManagement.html',
+  read: '2026-12-31',
+  licence: 'quoted for single findings, one sentence of an official text',
 });
 export const cboPeg = source({
   id: 'cbo_peg',
@@ -2222,6 +2247,15 @@ export const bisLbs = source({
   licence:
     'Terms of permitted use of BIS statistics (https://data.bis.org/help/legal): free to use with the BIS named, no extra charge for it in a commercial work',
 });
+export const bisPaper73 = source({
+  id: 'bis_paper_73',
+  title:
+    'Paper 73: Market volatility and foreign exchange intervention in emerging market economies',
+  publisher: 'Bank for International Settlements',
+  url: 'https://www.bis.org/publications/paper-73-market-volatility-and-foreign-exchange-intervention-emes-what-has-changed.pdf',
+  read: '2026-12-31',
+  licence: 'quoted for single findings, one sentence of an official text',
+});
 export const ecbMirSavings = source({
   id: 'ecb_mir_savings',
   title:
@@ -2684,6 +2718,15 @@ export const gnaSsnit2025 = source({
   url: 'https://gna.org.gh/2025/10/digitalisation-spurs-ssnit-active-membership-to-2-1-million/',
   read: '2026-12-29',
   licence: 'quoted for figures; News agency report quoting the SSNIT Director-General',
+});
+export const googleTrial2024 = source({
+  id: 'google_trial_2024',
+  title:
+    'How much does AI impact development speed? An enterprise-based randomized controlled trial',
+  publisher: 'Google engineers, on arXiv',
+  url: 'https://arxiv.org/abs/2410.12944',
+  read: '2026-12-31',
+  licence: 'quoted for findings; the authors keep all rights',
 });
 export const mofepLeapIndexing2023 = source({
   id: 'mofep_leap_indexing_2023',
@@ -4305,6 +4348,182 @@ export const usRealBond = source({
   read: '2026-12-30',
   licence: 'Public domain (work of the US government)',
 });
+export const usStateClimateAgo = source({
+  id: 'us_state_climate_ago',
+  title: 'Investment climate statement 2025: Angola',
+  publisher: 'US Department of State',
+  url: 'https://www.state.gov/reports/2025-investment-climate-statements/angola/',
+  read: '2026-12-31',
+  licence: 'quoted for single findings, single sentences of an official text',
+});
+export const usStateClimateAze = source({
+  id: 'us_state_climate_aze',
+  title: 'Investment climate statement 2025: Azerbaijan',
+  publisher: 'US Department of State',
+  url: 'https://www.state.gov/reports/2025-investment-climate-statements/azerbaijan/',
+  read: '2026-12-31',
+  licence: 'quoted for single findings, single sentences of an official text',
+});
+export const usStateClimateBdi = source({
+  id: 'us_state_climate_bdi',
+  title: 'Investment climate statement 2025: Burundi',
+  publisher: 'US Department of State',
+  url: 'https://www.state.gov/reports/2025-investment-climate-statements/burundi/',
+  read: '2026-12-31',
+  licence: 'quoted for single findings, single sentences of an official text',
+});
+export const usStateClimateBgd = source({
+  id: 'us_state_climate_bgd',
+  title: 'Investment climate statement 2025: Bangladesh',
+  publisher: 'US Department of State',
+  url: 'https://www.state.gov/reports/2025-investment-climate-statements/bangladesh/',
+  read: '2026-12-31',
+  licence: 'quoted for single findings, single sentences of an official text',
+});
+export const usStateClimateBol = source({
+  id: 'us_state_climate_bol',
+  title: 'Investment climate statement 2025: Bolivia',
+  publisher: 'US Department of State',
+  url: 'https://www.state.gov/reports/2025-investment-climate-statements/bolivia/',
+  read: '2026-12-31',
+  licence: 'quoted for single findings, single sentences of an official text',
+});
+export const usStateClimateChn = source({
+  id: 'us_state_climate_chn',
+  title: 'Investment climate statement 2025: China',
+  publisher: 'US Department of State',
+  url: 'https://www.state.gov/reports/2025-investment-climate-statements/china/',
+  read: '2026-12-31',
+  licence: 'quoted for single findings, single sentences of an official text',
+});
+export const usStateClimateDza = source({
+  id: 'us_state_climate_dza',
+  title: 'Investment climate statement 2025: Algeria',
+  publisher: 'US Department of State',
+  url: 'https://www.state.gov/reports/2025-investment-climate-statements/algeria/',
+  read: '2026-12-31',
+  licence: 'quoted for single findings, single sentences of an official text',
+});
+export const usStateClimateGin = source({
+  id: 'us_state_climate_gin',
+  title: 'Investment climate statement 2025: Guinea',
+  publisher: 'US Department of State',
+  url: 'https://www.state.gov/reports/2025-investment-climate-statements/guinea/',
+  read: '2026-12-31',
+  licence: 'quoted for single findings, single sentences of an official text',
+});
+export const usStateClimateGmb = source({
+  id: 'us_state_climate_gmb',
+  title: 'Investment climate statement 2025: The Gambia',
+  publisher: 'US Department of State',
+  url: 'https://www.state.gov/reports/2025-investment-climate-statements/the-gambia/',
+  read: '2026-12-31',
+  licence: 'quoted for single findings, single sentences of an official text',
+});
+export const usStateClimateHti = source({
+  id: 'us_state_climate_hti',
+  title: 'Investment climate statement 2025: Haiti',
+  publisher: 'US Department of State',
+  url: 'https://www.state.gov/reports/2025-investment-climate-statements/haiti/',
+  read: '2026-12-31',
+  licence: 'quoted for single findings, single sentences of an official text',
+});
+export const usStateClimateKgz = source({
+  id: 'us_state_climate_kgz',
+  title: 'Investment climate statement 2025: Kyrgyz Republic',
+  publisher: 'US Department of State',
+  url: 'https://www.state.gov/reports/2025-investment-climate-statements/kyrgyz-republic/',
+  read: '2026-12-31',
+  licence: 'quoted for single findings, single sentences of an official text',
+});
+export const usStateClimateLao = source({
+  id: 'us_state_climate_lao',
+  title: 'Investment climate statement 2025: Laos',
+  publisher: 'US Department of State',
+  url: 'https://www.state.gov/reports/2025-investment-climate-statements/laos/',
+  read: '2026-12-31',
+  licence: 'quoted for single findings, single sentences of an official text',
+});
+export const usStateClimateMmr = source({
+  id: 'us_state_climate_mmr',
+  title: 'Investment climate statement 2025: Burma',
+  publisher: 'US Department of State',
+  url: 'https://www.state.gov/reports/2025-investment-climate-statements/burma/',
+  read: '2026-12-31',
+  licence: 'quoted for single findings, single sentences of an official text',
+});
+export const usStateClimateMoz = source({
+  id: 'us_state_climate_moz',
+  title: 'Investment climate statement 2025: Mozambique',
+  publisher: 'US Department of State',
+  url: 'https://www.state.gov/reports/2025-investment-climate-statements/mozambique/',
+  read: '2026-12-31',
+  licence: 'quoted for single findings, single sentences of an official text',
+});
+export const usStateClimateMrt = source({
+  id: 'us_state_climate_mrt',
+  title: 'Investment climate statement 2025: Mauritania',
+  publisher: 'US Department of State',
+  url: 'https://www.state.gov/reports/2025-investment-climate-statements/mauritania/',
+  read: '2026-12-31',
+  licence: 'quoted for single findings, single sentences of an official text',
+});
+export const usStateClimateMwi = source({
+  id: 'us_state_climate_mwi',
+  title: 'Investment climate statement 2025: Malawi',
+  publisher: 'US Department of State',
+  url: 'https://www.state.gov/reports/2025-investment-climate-statements/malawi/',
+  read: '2026-12-31',
+  licence: 'quoted for single findings, single sentences of an official text',
+});
+export const usStateClimatePng = source({
+  id: 'us_state_climate_png',
+  title: 'Investment climate statement 2025: Papua New Guinea',
+  publisher: 'US Department of State',
+  url: 'https://www.state.gov/reports/2025-investment-climate-statements/papua-new-guinea/',
+  read: '2026-12-31',
+  licence: 'quoted for single findings, single sentences of an official text',
+});
+export const usStateClimateRwa = source({
+  id: 'us_state_climate_rwa',
+  title: 'Investment climate statement 2025: Rwanda',
+  publisher: 'US Department of State',
+  url: 'https://www.state.gov/reports/2025-investment-climate-statements/rwanda/',
+  read: '2026-12-31',
+  licence: 'quoted for single findings, single sentences of an official text',
+});
+export const usStateClimateSle = source({
+  id: 'us_state_climate_sle',
+  title: 'Investment climate statement 2025: Sierra Leone',
+  publisher: 'US Department of State',
+  url: 'https://www.state.gov/reports/2025-investment-climate-statements/sierra-leone/',
+  read: '2026-12-31',
+  licence: 'quoted for single findings, single sentences of an official text',
+});
+export const usStateClimateTjk = source({
+  id: 'us_state_climate_tjk',
+  title: 'Investment climate statement 2025: Tajikistan',
+  publisher: 'US Department of State',
+  url: 'https://www.state.gov/reports/2025-investment-climate-statements/tajikistan/',
+  read: '2026-12-31',
+  licence: 'quoted for single findings, single sentences of an official text',
+});
+export const usStateClimateTun = source({
+  id: 'us_state_climate_tun',
+  title: 'Investment climate statement 2025: Tunisia',
+  publisher: 'US Department of State',
+  url: 'https://www.state.gov/reports/2025-investment-climate-statements/tunisia/',
+  read: '2026-12-31',
+  licence: 'quoted for single findings, single sentences of an official text',
+});
+export const usStateClimateWsm = source({
+  id: 'us_state_climate_wsm',
+  title: 'Investment climate statement 2025: Samoa',
+  publisher: 'US Department of State',
+  url: 'https://www.state.gov/reports/2025-investment-climate-statements/samoa/',
+  read: '2026-12-31',
+  licence: 'quoted for single findings, single sentences of an official text',
+});
 export const eurostatSbsPlaces = source({
   id: 'eurostat_sbs_places',
   title: 'Structural business statistics by region: places and the people who work in them',
@@ -5378,6 +5597,14 @@ export const rege2019 = source({
   read: '2026-12-28',
   licence: 'copyright of the publisher; abstract cited',
 });
+export const riksbankFloating = source({
+  id: 'riksbank_floating',
+  title: 'Inflation target and floating exchange rate have worked well in Sweden, 27 March 2019',
+  publisher: 'Sveriges Riksbank',
+  url: 'https://www.riksbank.se/en-gb/press-and-published/notices-and-press-releases/notices/2019/ingves-inflation-target-and-floating-exchange-rate-have-worked-well-in-sweden/',
+  read: '2026-12-31',
+  licence: 'quoted for single findings, one sentence of an official text',
+});
 export const raphael2001 = source({
   id: 'raphael_2001',
   title:
@@ -5775,6 +6002,14 @@ export const algeriaMission = source({
   read: '2026-12-31',
   licence: 'quoted for single findings, single sentences of an official text',
 });
+export const algeriaRule201404 = source({
+  id: 'algeria_rule_2014_04',
+  title: 'Règlement 2014-04: transfers of capital for investing abroad (in French)',
+  publisher: 'Banque d’Algérie',
+  url: 'https://www.bank-of-algeria.dz/stoodroa/2021/03/reglement201404.pdf',
+  read: '2026-12-31',
+  licence: 'quoted for single findings, single sentences of an official text',
+});
 export const muralidharan2023 = source({
   id: 'muralidharan_2023',
   title:
@@ -5936,6 +6171,14 @@ export const saezSchoeferSeim2021 = source({
   read: '2026-12-29',
   licence: 'abstract and introduction read',
 });
+export const safeIndividuals2007 = source({
+  id: 'safe_individuals_2007',
+  title: 'Press conference on the rules for the foreign money of individuals, 5 January 2007',
+  publisher: 'State Administration of Foreign Exchange (China)',
+  url: 'https://www.safe.gov.cn/en/2007/0105/819.html',
+  read: '2026-12-31',
+  licence: 'quoted for single findings, single sentences of an official text',
+});
 export const safeManaged = source({
   id: 'safe_managed',
   title: 'Statement of 6 August 2019',
@@ -6096,6 +6339,14 @@ export const mozambiqueBankLaw = source({
   title: 'Organic law of the bank (in English)',
   publisher: 'Banco de Moçambique',
   url: 'https://www.bancomoc.mz/media/fuqbhbzc/organic-law-of-the-banco-de-mo%C3%A7ambique.pdf',
+  read: '2026-12-31',
+  licence: 'quoted for single findings, single sentences of an official text',
+});
+export const mozambiqueNotice202404 = source({
+  id: 'mozambique_notice_2024_04',
+  title: 'Aviso 4/GBM/2024: which transfers of capital are free (in Portuguese)',
+  publisher: 'Banco de Moçambique',
+  url: 'https://www.bancomoc.mz/media/4hpn3emd/aviso-n-%C2%BA-4-gbm-2024-liberaliza%C3%A7%C3%A3o-de-opera%C3%A7%C3%B5es-de-capitais-e-outras-e-aviso-n-%C2%BA-5-gbm-2024-repatriamento-e-convers%C3%A3o-de-receitas-de-exporta%C3%A7%C3%A3o.pdf',
   read: '2026-12-31',
   licence: 'quoted for single findings, single sentences of an official text',
 });
@@ -6293,6 +6544,14 @@ export const nyfedCi192 = source({
   url: 'https://www.newyorkfed.org/research/current_issues/ci19-2.pdf',
   read: '2026-12-29',
   licence: 'quoted for figures; working paper or article, free to read',
+});
+export const nyfedFx = source({
+  id: 'nyfed_fx',
+  title: 'Foreign exchange operations',
+  publisher: 'Federal Reserve Bank of New York',
+  url: 'https://www.newyorkfed.org/markets/international-market-operations/foreign-exchange-operations',
+  read: '2026-12-31',
+  licence: 'quoted for single findings, one sentence of an official text',
 });
 export const bisHouseholdCredit = source({
   id: 'bis_household_credit',
@@ -7025,6 +7284,22 @@ export const metrTimeHorizons = source({
   url: 'https://arxiv.org/abs/2503.14499',
   read: '2026-12-29',
   licence: 'quoted for findings',
+});
+export const metrTrial2025 = source({
+  id: 'metr_trial_2025',
+  title: 'Measuring the Impact of Early-2025 AI on Experienced Open-Source Developer Productivity',
+  publisher: 'METR',
+  url: 'https://metr.org/blog/2025-07-10-early-2025-ai-experienced-os-dev-study/',
+  read: '2026-12-31',
+  licence: 'quoted for findings; the authors keep all rights',
+});
+export const metrTrial2026 = source({
+  id: 'metr_trial_2026',
+  title: 'We are Changing our Developer Productivity Experiment Design',
+  publisher: 'METR',
+  url: 'https://metr.org/blog/2026-02-24-uplift-update/',
+  read: '2026-12-31',
+  licence: 'quoted for findings; the authors keep all rights',
 });
 export const mexCareNorm = source({
   id: 'mex_care_norm',
@@ -8751,6 +9026,14 @@ export const ecbEb20233 = source({
   licence:
     'ECB disclaimer and copyright (https://www.ecb.europa.eu/services/using-our-site/disclaimer/html/index.en.html): free use of the information when it appears accurately and the ECB is cited',
 });
+export const ecbFx = source({
+  id: 'ecb_fx',
+  title: 'ECB foreign exchange interventions',
+  publisher: 'European Central Bank',
+  url: 'https://www.ecb.europa.eu/stats/balance_of_payments_and_external/international_reserves/fx_interventions/html/index.en.html',
+  read: '2026-12-31',
+  licence: 'quoted for single findings, one sentence of an official text',
+});
 export const iacovielloNavarro2019 = source({
   id: 'iacoviello_navarro_2019',
   title:
@@ -8959,6 +9242,14 @@ export const boeOvergroundSmall2024 = source({
   url: 'https://www.bankofengland.co.uk/bank-overground/2024/how-are-higher-borrowing-costs-affecting-debt-servicing-pressures-for-small-businesses',
   read: '2026-12-31',
   licence: 'quoted for a single figure; the central bank keeps all rights',
+});
+export const boeWhoSets = source({
+  id: 'boe_who_sets',
+  title: 'Who sets exchange rates?',
+  publisher: 'Bank of England',
+  url: 'https://www.bankofengland.co.uk/explainers/who-sets-exchange-rates',
+  read: '2026-12-31',
+  licence: 'quoted for single findings, one sentence of an official text',
 });
 export const dmoQr2026q3 = source({
   id: 'dmo_qr_2026q3',
@@ -9359,6 +9650,15 @@ export const kennanWalker2003 = source({
   url: 'https://www.nber.org/papers/w9585',
   read: '2026-12-30',
   licence: 'quoted for findings; the authors keep all rights',
+});
+export const kfwStarts2013 = source({
+  id: 'kfw_starts_2013',
+  title:
+    'KfW-Gründungsmonitor 2013 (in German): how long founders prepare, and how many hours they work',
+  publisher: 'KfW, Germany',
+  url: 'https://www.kfw.de/PDF/Download-Center/Konzernthemen/Research/PDF-Dokumente-Gr%C3%BCndungsmonitor/Gr%C3%BCndungsmonitor-2013.pdf',
+  read: '2026-12-31',
+  licence: 'quoted for single findings; no terms found',
 });
 export const masPallais2019 = source({
   id: 'mas_pallais_2019',
@@ -9983,6 +10283,14 @@ export const angolaBankLaw = source({
   read: '2026-12-31',
   licence: 'quoted for single findings, single sentences of an official text',
 });
+export const angolaNotice202604 = source({
+  id: 'angola_notice_2026_04',
+  title: 'Aviso 4/26 of the Banco Nacional de Angola (in Portuguese)',
+  publisher: 'Lex.ao',
+  url: 'https://lex.ao/docs/banco-nacional-de-angola/2026/aviso-n-o-4-26-de-25-de-maio/',
+  read: '2026-12-31',
+  licence: 'quoted for single findings, single sentences of an official text',
+});
 export const ansdAccounts2024 = source({
   id: 'ansd_accounts_2024',
   title: 'Note d’analyse des comptes nationaux, June 2026',
@@ -10087,6 +10395,14 @@ export const pamies2021 = source({
   url: 'https://economy-finance.ec.europa.eu/system/files/2022-01/ip168_en_chapter_iv.pdf',
   read: '2026-12-30',
   licence: 'quoted for findings; the authors and the publisher keep all rights',
+});
+export const patentTrial2026 = source({
+  id: 'patent_trial_2026',
+  title: 'Trial of an AI assistant for drafting patents with 133 lawyers, Working Paper 35720',
+  publisher: 'National Bureau of Economic Research',
+  url: 'https://www.nber.org/papers/w35720',
+  read: '2026-12-31',
+  licence: 'quoted for findings; the authors keep all rights',
 });
 export const plante2025 = source({
   id: 'plante_2025',

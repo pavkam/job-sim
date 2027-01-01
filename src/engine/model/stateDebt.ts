@@ -5,7 +5,8 @@
  * Everything here is what the shock changes: without one no loan costs more or less than at the start, and nobody lends more.
  */
 
-import { factOf, type Country } from '../../contract';
+import { readFacts } from './readFacts';
+import { type Country } from '../../contract';
 
 /** Who holds the debt, as public_debt_held_by names them. */
 export const HOLDERS = ['abroad', 'central_bank', 'banks', 'funds', 'others'] as const;
@@ -14,10 +15,11 @@ export type Holder = (typeof HOLDERS)[number];
 export const HOLDERS_HERE = ['banks', 'funds', 'others'] as const satisfies readonly Holder[];
 
 /** Who holds the debt of this country at the start. Where nobody knows, all of it counts as held abroad: nobody here is said to get it. */
-export function holdersOf(country: Country): Readonly<Record<Holder, number>> {
-  const parts = HOLDERS.map(id =>
-    Math.max(0, factOf(country, 'public_debt_held_by', id)?.value ?? 0),
-  );
+export function holdersOf(
+  country: Country,
+  inputs = readFacts(country),
+): Readonly<Record<Holder, number>> {
+  const parts = HOLDERS.map(id => Math.max(0, inputs.or(0, 'public_debt_held_by', id)));
   const all = parts.reduce((sum, part) => sum + part, 0);
   return Object.fromEntries(
     HOLDERS.map((id, k) => [id, all > 0 ? parts[k]! / all : Number(id === 'abroad')]),

@@ -327,6 +327,15 @@ export const laoPDR = countryModel({
     inflationThisYear: by.money.inflationThisYear.of(0.09209, 2026, {
       note: 'From December to December: 12.7%',
     }),
+    mayLeave: measured(
+      share({ rationed: 1 }),
+      from.usStateClimateLao.at(
+        '“Banks often require individuals to provide documentation or proof that the funds are for specific purposes”',
+        2025,
+        'Our reading. The report says that investing abroad is not restricted, but names formal limits on changing money',
+      ),
+      method.moneyMayLeave,
+    ),
     priceGoal: measured(
       share(0.07),
       from.laosGoal2026.at(

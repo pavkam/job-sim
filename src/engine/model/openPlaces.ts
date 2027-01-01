@@ -68,6 +68,17 @@ export interface PlaceBooks {
   readonly left: number;
 }
 
+/** What places had and owed that something else took whole. Dollars for each dollar that the kind sold in a year at the start. */
+export interface TakenLeave {
+  /** Part of all debts of the kind at the start. */
+  readonly debts: number;
+  /** Rent until their leases end, and the money that they had for bad times. */
+  readonly rent: number;
+  readonly reserves: number;
+  /** Those with open doors, against the open places at the start, and what they sold in a year. Shut ones have no staff. */
+  readonly withStaff: { readonly places: number; readonly sold: number };
+}
+
 export interface OpenPlacesNow {
   /** Places with open doors, against those at the start. */
   readonly open: number;
@@ -103,6 +114,8 @@ export interface OpenPlacesNow {
     readonly runOn: number;
     readonly writtenDown: number;
   };
+  /** What the places leave behind that the news of the month took. All 0 where it took none. */
+  readonly takenLeave: TakenLeave;
   readonly books: PlaceBooks;
 }
 
@@ -677,6 +690,8 @@ export function openPlacesOf(kind: PlaceKind, finer = 1): PlacesOf {
     let places = rest.places;
     /** Those of them that owe only what they can bear, after their loans failed. */
     let light = light0;
+    let lastDoor = chances0.door;
+    let lastBears = loans0.bears;
     /** What each sold last month, where the search for this month begins. */
     const near = { now: 1, later: 1 };
     // Leases that nobody pays run on until they end, also in normal times.
@@ -712,7 +727,26 @@ export function openPlacesOf(kind: PlaceKind, finer = 1): PlacesOf {
           places = places.map((count, k) => Math.max(0, count - unstaffed * open0 * drawn[k]!));
           light = light.map((few, k) => Math.min(few, places[k]!));
         }
+        // The claims predate the shock. There may be nobody left to sell after it.
         const taken = gone > 0 ? gone * places.reduce((sum, one) => sum + one, 0) : 0;
+        const takenLeave: TakenLeave = {
+          debts:
+            taken > 0
+              ? (gone *
+                  places.reduce(
+                    (sum, count, k) => sum + count - light[k]! * (1 - lastBears[k]!),
+                    0,
+                  )) /
+                debts0
+              : 0,
+          // A lease ends by chance, so each runs as long on average as a new one.
+          rent: now.rent * kind.leaseYears * taken,
+          reserves: kind.reserves * (now.door + now.rent) * taken,
+          withStaff: {
+            places: taken > 0 ? (gone * sumOf(places, lastDoor.part)) / open0 : 0,
+            sold: taken > 0 ? gone * near.now * sumOf(places, lastDoor.sold) : 0,
+          },
+        };
         if (gone > 0) {
           // Good and bad ones alike.
           places = places.map(count => count * (1 - gone));
@@ -743,6 +777,8 @@ export function openPlacesOf(kind: PlaceKind, finer = 1): PlacesOf {
         );
         leftBehind = leftBehind * (1 - leaseEnds) + money;
         const { fails, bears } = loansOf(chances, later.each, now);
+        lastBears = bears;
+        lastDoor = chances.door;
         const debtsFail = { closed: 0, runOn: 0, writtenDown: 0 };
         light = light.map((few, k) => {
           const failed = (before[k]! - few) * fails[k]!;
@@ -772,6 +808,7 @@ export function openPlacesOf(kind: PlaceKind, finer = 1): PlacesOf {
           },
           opened: opened / open0,
           debtsFail,
+          takenLeave,
           books: {
             sales: price * sold,
             followsSales: costs.followsSales * dearer.followsSales * sold,

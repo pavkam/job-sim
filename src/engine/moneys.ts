@@ -28,14 +28,15 @@ export function linkMoneys(currencies: readonly Currency[], trade: readonly numb
     }
   });
   /** The country that stands for its money: itself, the first member of its union, or the one whose money it holds on to. */
-  const standsFor = currencies.map(({ code, weight, follows }, k) => {
+  const standsFor = currencies.map(({ code, weight, follows, heldTo }, k) => {
     const seen = new Set<number>([k]);
     let at = weight !== undefined && code !== undefined ? issuers.get(code)! : k;
-    let next = follows === undefined ? undefined : issuers.get(follows);
+    const with_ = follows ?? heldTo;
+    let next = with_ === undefined ? undefined : issuers.get(with_);
     while (next !== undefined && !seen.has(next)) {
       seen.add(next);
       at = next;
-      const on: string | undefined = currencies[next]!.follows;
+      const on: string | undefined = currencies[next]!.follows ?? currencies[next]!.heldTo;
       next = on === undefined ? undefined : issuers.get(on);
     }
     return at;
@@ -49,21 +50,39 @@ export function linkMoneys(currencies: readonly Currency[], trade: readonly numb
     }
   });
 
+  /**
+   * Who holds its money close to that of another, by the country that stands for both. Where more is sold abroad than bought, its bank buys
+   * the other money instead of letting its own rise. So trade moves the two by what it leaves for both together.
+   */
+  const holders = new Map<number, number[]>();
+  currencies.forEach(({ heldTo, pullsAtOther }, k) => {
+    const at = standsFor[k]!;
+    if ((pullsAtOther || heldTo !== undefined) && at !== k) {
+      holders.set(at, [...(holders.get(at) ?? []), k]);
+    }
+  });
+
   const last = currencies.map(() => 0);
   return told => {
     const worth = new Map(
       [...members].map(([at, who]) => {
         const { kind, answersRate = kind !== 'none' } = currencies[at]!;
+        const close = holders.get(at) ?? [];
         return [
           at,
           // Held to several moneys at once, or to one that nobody names: it goes with the average.
           kind !== 'target' && kind !== 'union' && kind !== 'none'
             ? undefined
-            : worthOf(
-                who.map(k => told[k]!),
-                // Where nothing is known of how the bank decides, or the state steers the value, lenders don't move it.
-                answersRate,
-              ),
+            : {
+                ...worthOf(
+                  who.map(k => told[k]!),
+                  // Where nothing is known of how the bank decides, or the state steers the value, lenders don't move it.
+                  answersRate,
+                ),
+                ...(close.length > 0 && {
+                  trade: worthOf([...who, ...close].map(k => told[k]!)).trade,
+                }),
+              },
         ] as const;
       }),
     );

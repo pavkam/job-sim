@@ -31,7 +31,7 @@ export const spain = countryModel({
     deathsOfWorkingAge: estimatedBy(method.workingAgeDeathsFromAdultMortality),
     suicides: by.population.suicides.of(8.72, 2021),
     beliefs: by.population.beliefs.of(
-      { other: 0.149, christian: 0.582, unaffiliated: 0.27 },
+      { other: 0.044, christian: 0.582, unaffiliated: 0.375 },
       2021,
       {
         at: 'The World Factbook, edition of January 2026, europe/sp, People and Society: Religions',
@@ -338,6 +338,7 @@ export const spain = countryModel({
       note: 'From December to December: 3.9%',
     }),
     targetSince: by.money.targetSince.of(1999, 1999),
+    aim: by.money.aim.ecbFx.of({ market: 1 }, 2026),
     heldDown: by.money.heldDown.ecbInterventions.of({ no: 1 }, 2022),
   },
 

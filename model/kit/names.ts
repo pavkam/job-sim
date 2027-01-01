@@ -647,8 +647,10 @@ export const ARRANGEMENTS = [
   'band',
 ] as const;
 export type Arrangement = (typeof ARRANGEMENTS)[number];
-export const MONEY_AIMS = ['promise', 'law', 'steered', 'level', 'calm', 'market'] as const;
+export const MONEY_AIMS = ['promise', 'market', 'law', 'calm', 'steered', 'level'] as const;
 export type MoneyAim = (typeof MONEY_AIMS)[number];
+export const MONEY_LEAVINGS = ['limit', 'free', 'rationed', 'permit'] as const;
+export type MoneyLeaving = (typeof MONEY_LEAVINGS)[number];
 export const LAWFUL_AIMS = ['prices', 'worth', 'several', 'prices_first'] as const;
 export type LawfulAim = (typeof LAWFUL_AIMS)[number];
 export const DECIDERS = ['government', 'bank'] as const;
@@ -778,6 +780,7 @@ export type AnyName =
   | Agreement
   | Arrangement
   | MoneyAim
+  | MoneyLeaving
   | LawfulAim
   | Decider
   | Lever

@@ -283,6 +283,14 @@ export const theGambia = countryModel({
     inflationThisYear: by.money.inflationThisYear.of(0.07002, 2026, {
       note: 'From December to December: 6.0%',
     }),
+    mayLeave: measured(
+      share({ free: 1 }),
+      from.usStateClimateGmb.at(
+        '“Domestic investors have no limitations on investing abroad”',
+        2025,
+      ),
+      method.moneyMayLeave,
+    ),
     ownTarget: measured(
       share(0.05),
       from.gambiaStatement202608.at(

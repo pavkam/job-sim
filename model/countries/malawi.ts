@@ -1,6 +1,6 @@
 import { countryModel } from '../kit/country';
 import { estimatedBy, withRest } from '../kit/estimate';
-import { joined, words } from '../kit/number';
+import { joined, measured, share, words } from '../kit/number';
 import * as method from '../methods';
 import { stillCurrency } from '../money/currency';
 import * as note from '../notes';
@@ -304,6 +304,15 @@ export const malawi = countryModel({
     inflationThisYear: by.money.inflationThisYear.of(0.21938, 2026, {
       note: 'From December to December: 22.9%',
     }),
+    mayLeave: measured(
+      share({ rationed: 1 }),
+      from.usStateClimateMwi.at(
+        '“Forex scarcity is delaying forex remittances and wait times can be several months long”',
+        2025,
+        'Pension funds may not invest abroad at all',
+      ),
+      method.moneyMayLeave,
+    ),
   },
 
   banks: {

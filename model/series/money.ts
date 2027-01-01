@@ -34,11 +34,27 @@ export const targetSince = measures(
   { error: noneKnown, note: note.inflationTargetSince },
 );
 export const aim = {
+  ecbFx: measures(
+    'share',
+    from.ecbFx,
+    '“The exchange rate of the euro is not a policy target for the ECB”',
+    { error: noneKnown, note: note.moneyAim3, method: method.moneyAim },
+  ),
   bdfFrancs: measures(
     'share',
     from.bdfFrancs,
     '“pegged at 1 euro = 655.957 CFA francs (XAF/XOF)”',
     { error: noneKnown, note: note.moneyAim, method: method.moneyAim },
+  ),
+  bisPaper73: measures(
+    'share',
+    from.bisPaper73,
+    '“preserving the smooth adjustment of the exchange rate to economic fundamentals while resisting a disorderly currency depreciation and excessive volatility”',
+    {
+      error: noneKnown,
+      note: 'Written in {year} for the Bank for International Settlements, page 75. The bank may see it in another way today',
+      method: method.moneyAim,
+    },
   ),
   eccbPeg: measures(
     'share',

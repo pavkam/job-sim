@@ -32,7 +32,7 @@ export const iceland = countryModel({
     deathsOfWorkingAge: estimatedBy(method.workingAgeDeathsFromAdultMortality),
     suicides: by.population.suicides.of(11.91, 2021),
     beliefs: by.population.beliefs.of(
-      { other: 0.261, christian: 0.586, unaffiliated: 0.077 },
+      { other: 0.216, christian: 0.669, unaffiliated: 0.077 },
       2024,
       {
         at: 'The World Factbook, edition of January 2026, europe/ic, People and Society: Religions',

@@ -361,6 +361,7 @@ export const greece = countryModel({
       note: note.inflationThisYear8,
     }),
     targetSince: by.money.targetSince.of(2001, 2001),
+    aim: by.money.aim.ecbFx.of({ market: 1 }, 2026),
     heldDown: by.money.heldDown.ecbInterventions.of({ no: 1 }, 2022),
   },
 

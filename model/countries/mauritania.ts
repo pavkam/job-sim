@@ -1,6 +1,6 @@
 import { countryModel } from '../kit/country';
 import { estimatedBy, withRest } from '../kit/estimate';
-import { joined, words } from '../kit/number';
+import { joined, measured, share, words } from '../kit/number';
 import * as method from '../methods';
 import { stillCurrency } from '../money/currency';
 import * as note from '../notes';
@@ -262,6 +262,15 @@ export const mauritania = countryModel({
     inflationThisYear: by.money.inflationThisYear.of(0.08, 2026, {
       note: 'From December to December: 9.0%',
     }),
+    mayLeave: measured(
+      share({ rationed: 1 }),
+      from.usStateClimateMrt.at(
+        '“shortages may require recourse to the Central Bank, which prioritizes government transfers and may introduce delays”',
+        2025,
+        'Our reading, and not a certain one: the report also says that banks mostly have foreign money',
+      ),
+      method.moneyMayLeave,
+    ),
   },
 
   banks: {

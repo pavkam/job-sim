@@ -73,7 +73,8 @@ describe('starting for want of a job, by group and kind of business', () => {
           earned: usual,
           could: same.map(() => 1000),
         });
-        for (const each of [now.came, now.left, now.earn, now.fromOthers]) {
+        const { came, left, stayed, began, gaveUp, earn, fromOthers } = now;
+        for (const each of [came, left, stayed, began, gaveUp, earn, fromOthers]) {
           expect(sumOf(each), seen).toBe(0);
         }
         expect(now.fromPlaces, seen).toBe(0);
@@ -82,71 +83,152 @@ describe('starting for want of a job, by group and kind of business', () => {
   });
 
   // Accounting: limit 2 of the design.
+  // Those from before lose what those lose who are gone, and all who are still there share the same customers.
   it('ST3 every dollar that newcomers earn is one that somebody else loses', () => {
     for (const { setup, kinds, shared, seen } of EACH) {
       const starting = beginStarting(setup, shared, kinds);
       let most = 0;
       for (let month = 1; month <= 120; month++) {
-        const { earn, fromOthers, fromPlaces, fromPlacesIn, came } = starting.month(
-          slump(month, 200),
-        );
+        const { earn, fromOthers, fromPlaces, came } = starting.month(slump(month, 200));
         const all = sumOf(earn);
         most = Math.max(most, sumOf(came));
         expect(Math.abs(all - sumOf(fromOthers) - fromPlaces), seen).toBeLessThan(1e-6 * (1 + all));
-        // Nobody who came earns less than nothing, and nobody gains because they came.
-        for (const one of [...earn, ...fromOthers, ...fromPlacesIn]) {
-          expect(one, seen).toBeGreaterThanOrEqual(-1e-6 * (1 + all));
-        }
+        expect(Math.min(...earn), seen).toBeGreaterThanOrEqual(0);
+        // Places get customers of those who are gone, and lose some to those who came. Neither where only others who work alone share them.
         if (shared === 'who works alone') {
           expect(Math.abs(fromPlaces), seen).toBeLessThan(1e-6 * (1 + all));
-        } else {
-          expect(fromPlaces, seen).toBeGreaterThanOrEqual(-1e-6 * (1 + all));
         }
       }
       expect(most, seen).toBeGreaterThan(100);
     }
   });
 
-  // Accounting: limit 8. Nobody comes who had not looked for work.
-  // Fewer give up in a slump as well. They would have looked for work, so they count among those who come.
-  it('ST4 no more come in a month than could start, in each group', () => {
+  // Accounting: limit 8. Nobody comes who had not looked for work, also not in place of somebody who gave up.
+  it('ST4 no more begin in a month than could start, in each group', () => {
     for (const { setup, kinds, shared, seen } of EACH) {
       const starting = beginStarting(setup, shared, kinds);
-      let before: ArrayLike<number> = new Float64Array(GROUPS);
       for (let month = 1; month <= 120; month++) {
-        const { came } = starting.month(slump(month, 150));
+        const { came, began } = starting.month(slump(month, 150));
         came.forEach((one, g) => {
           expect(one, seen).toBeGreaterThanOrEqual(0);
-          expect(one - before[g]!, `${seen}, group ${g}, month ${month}`).toBeLessThanOrEqual(
-            150 + 1e-6,
-          );
+          expect(began[g]!, `${seen}, group ${g}, month ${month}`).toBeLessThanOrEqual(150 + 1e-6);
         });
-        before = came;
       }
     }
   });
 
-  // Theory: who likes it most works alone already. A part of the idle have no choice and come whatever they like.
+  // Theory: people learn by trying how good they are, so nobody tries the same twice as long as nothing changed for them.
+  it('ST14 nobody begins twice: all who began by any month are no more than there are people', () => {
+    const PEOPLE = 4000;
+    for (const { setup, kinds, shared, seen } of EACH) {
+      for (const [spread, noChoice] of [
+        [0, 0],
+        [1, 0],
+        [1, 0.4],
+      ] as const) {
+        const alone = same.map(() => 0.1);
+        const must = same.map(() => noChoice);
+        const starting = beginStarting(setup, shared, kinds, 'in dollars', { spread, alone });
+        const began = new Float64Array(GROUPS);
+        let idle: ArrayLike<number> = same.map(() => PEOPLE);
+        let gave = 0;
+        for (let month = 1; month <= 240; month++) {
+          const could = Array.from(idle, one => 0.2 * one);
+          const now = starting.month({ ...slump(month, 0), idle, could, must });
+          for (let g = 0; g < GROUPS; g++) {
+            expect(now.needed[g]!, seen).toBeLessThanOrEqual(now.came[g]! * (1 + 1e-9));
+            expect(now.triedNeeded[g]!, seen).toBeLessThanOrEqual(now.tried[g]! * (1 + 1e-9));
+          }
+          idle = now.came.map((one, g) => Math.max(0, PEOPLE - one - now.tried[g]!));
+          now.began.forEach((one, g) => (began[g]! += one));
+          gave += sumOf(now.gaveUp);
+        }
+        expect(
+          Math.max(...began),
+          `${seen}, ${spread} apart, ${noChoice} in need`,
+        ).toBeLessThanOrEqual(PEOPLE * (1 + 1e-9));
+        expect(gave, seen).toBeGreaterThan(0);
+      }
+    }
+  });
+
+  // Accounting. Who found a job, fell ill or died has left before the month, and the rule hears it.
+  it('ST12 who is there now was there before or began, and has not given up, in each group', () => {
+    for (const { setup, kinds, shared, seen } of EACH) {
+      const starting = beginStarting(setup, shared, kinds);
+      const stay = same.map((_, g) => 1 - 0.01 * g);
+      let before: ArrayLike<number> = new Float64Array(GROUPS);
+      let gave = 0;
+      for (let month = 1; month <= 120; month++) {
+        starting.keep(stay);
+        const { came, began, gaveUp } = starting.month(slump(month, 300));
+        came.forEach((one, g) => {
+          const were = before[g]! * stay[g]!;
+          expect(gaveUp[g]!, seen).toBeGreaterThanOrEqual(0);
+          expect(gaveUp[g]!, seen).toBeLessThanOrEqual(were * (1 + 1e-9));
+          expect(Math.abs(one - (were + began[g]! - gaveUp[g]!)), seen).toBeLessThan(1e-6);
+          gave += gaveUp[g]!;
+        });
+        before = came;
+      }
+      expect(gave, seen).toBeGreaterThan(0);
+    }
+  });
+
+  // Theory: free entry works both ways. Who isn't better off than others gives up first, and nobody takes the place.
+  it('ST13 where jobs get better, some from before go and nobody comes, and once jobs are as they were, all are back', () => {
+    for (const { setup, kinds, shared, seen } of EACH) {
+      const starting = beginStarting(setup, shared, kinds);
+      const month = (better: number) =>
+        starting.month({ ...slump(1, 300), earned: usual, looking: same.map(() => better) });
+      let now = month(0.05);
+      for (let m = 1; m < 60; m++) {
+        now = month(0.05);
+      }
+      const gone = sumOf(now.left);
+      expect(gone, seen).toBeGreaterThan(0);
+      expect(gone, seen).toBeLessThan(sumOf(kinds.map(({ people }) => sumOf(people))));
+      expect(sumOf(now.came), seen).toBeLessThan(1e-6 * gone);
+      // Their customers go to everybody who is left.
+      if (shared === 'everybody') {
+        expect(now.fromPlaces, seen).toBeLessThan(0);
+      }
+      const back = Math.ceil(8 / setup.stops);
+      for (let m = 0; m < back; m++) {
+        now = month(0);
+      }
+      expect(sumOf(now.left), seen).toBeLessThan(0.01 * gone);
+    }
+  });
+
+  // Theory: who likes it most works alone already. A part of the idle have no choice and come whatever they like. Those count too who stay
+  // longer and those who are gone, since they take room and leave it.
   it('ST11 fewer come the more people differ, and between the two are those who have no choice', () => {
     const [idle, some] = [same.map(() => 4000), same.map(() => 0.4)];
-    let apartNow = 0;
+    let [apartNow, came] = [0, 0];
     for (const { setup, kinds, shared, seen } of EACH) {
       const comes = (spread: number, must?: readonly number[]): number[] => {
         const alone = same.map(() => 0.1);
         const starting = beginStarting(setup, shared, kinds, 'in dollars', { spread, alone });
-        return Array.from({ length: 60 }, (_, m) =>
-          sumOf(starting.month({ ...slump(m + 1, 300), idle, ...(must && { must }) }).came),
-        );
+        return Array.from({ length: 60 }, (_, m) => {
+          const now = starting.month({ ...slump(m + 1, 300), idle, ...(must && { must }) });
+          came = sumOf(now.came);
+          return came + sumOf(now.stayed) - sumOf(now.left);
+        });
       };
-      const [alike, near, far, must] = [comes(0), comes(0.3), comes(1), comes(1, some)];
+      const [alike, near, far] = [comes(0), comes(0.3), comes(1)];
+      const byTaste = came;
+      const must = comes(1, some);
       alike.forEach((all, m) => {
         const where = `${seen}, month ${m + 1}`;
-        expect(near[m]!, where).toBeLessThanOrEqual(all + 1e-3);
-        expect(far[m]!, where).toBeLessThanOrEqual(near[m]! + 1e-3);
-        expect(must[m]!, where).toBeLessThanOrEqual(all + 1e-3);
-        expect(must[m]!, where).toBeGreaterThanOrEqual(far[m]! - 1e-3);
+        // All share the same customers, so where better ones came fewer have room: by less than a hundredth here.
+        const near0 = 1e-3 + 0.01 * Math.abs(all);
+        expect(near[m]!, where).toBeLessThanOrEqual(all + near0);
+        expect(far[m]!, where).toBeLessThanOrEqual(near[m]! + near0);
+        expect(must[m]!, where).toBeLessThanOrEqual(all + near0);
+        expect(must[m]!, where).toBeGreaterThanOrEqual(far[m]! - near0);
       });
-      apartNow += Number(must.at(-1)! > 2 * far.at(-1)!);
+      apartNow += Number(came > 2 * byTaste);
     }
     expect(apartNow).toBeGreaterThan(EACH.length / 2);
   });

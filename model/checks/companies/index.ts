@@ -48,6 +48,7 @@ export { marketValue } from './marketValue';
 export { newCapitalTax } from './newCapitalTax';
 export { ownBusinessSmall } from './ownBusinessSmall';
 export { ownBusinessStartMoney } from './ownBusinessStartMoney';
+export { ownBusinessStartWork } from './ownBusinessStartWork';
 export { ownBusinessTakings } from './ownBusinessTakings';
 export { ownersAskForRisk } from './ownersAskForRisk';
 export { peoplePerPlace } from './peoplePerPlace';

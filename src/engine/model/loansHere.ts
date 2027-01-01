@@ -4,6 +4,7 @@
  * people who are short of money change what they spend: owners and savers with something put aside answer to the rate itself
  * (ownersSpend.ts), and must not lower their spending a second time. Equations: docs/model/equations.md, "Loans that are running".
  */
+import { readFacts, type ReadFacts } from './readFacts';
 import { factOf, type Country, type IndicatorId, type RunInterest } from '../../contract';
 import { calmingOf } from './calming';
 import type { MoneyNow } from './month';
@@ -53,9 +54,9 @@ function kindOf(
  * What people here owe to every lender, and companies to banks. A kind of which nobody knows what follows the bank is left out. Where
  * nobody knows how much is in foreign money, all of it counts as home money.
  */
-export function loansOf(country: Country, gdp0: number): LoansOf[] {
+export function loansOf(country: Country, gdp0: number, inputs = readFacts(country)): LoansOf[] {
   const known = (id: IndicatorId): number | undefined => factOf(country, id)?.value;
-  const owed = (id: IndicatorId): number => Math.max(0, known(id) ?? 0) * gdp0;
+  const owed = (id: IndicatorId): number => Math.max(0, inputs.or(0, id)) * gdp0;
   const [homes, other, companies] = [
     owed('mortgage_debt'),
     owed('consumer_debt'),
@@ -63,9 +64,9 @@ export function loansOf(country: Country, gdp0: number): LoansOf[] {
   ];
   // Nobody looked for such loans in most countries, so none are taken out there.
   const byLaw = {
-    homes: clamp(known('home_loans_rate_by_law') ?? 0, 0, 1),
-    other: clamp(known('other_household_loans_rate_by_law') ?? 0, 0, 1),
-    companies: clamp(known('company_loans_rate_by_law') ?? 0, 0, 1),
+    homes: clamp(inputs.or(0, 'home_loans_rate_by_law'), 0, 1),
+    other: clamp(inputs.or(0, 'other_household_loans_rate_by_law'), 0, 1),
+    companies: clamp(inputs.or(0, 'company_loans_rate_by_law'), 0, 1),
   };
   const ofPeople = known('household_loans_moving_rate');
   // How much gets a new rate in a year. With loans by law in it the average is too slow for the rest, so theirs is taken where it is known.
@@ -81,7 +82,7 @@ export function loansOf(country: Country, gdp0: number): LoansOf[] {
       : clamp((ofPeople * (homes + other) - ofHomes * homes) / other, 0, 1);
   const ofCompanies = known('company_loans_moving_rate');
   const inForeignMoney = (owedBy: Borrower): number =>
-    clamp(factOf(country, 'loans_in_foreign_currency_by_borrower', owedBy)?.value ?? 0, 0, 1);
+    clamp(inputs.or(0, 'loans_in_foreign_currency_by_borrower', owedBy), 0, 1);
   const loans: LoansOf[] = [];
   const add = (
     owedBy: Borrower,
@@ -133,6 +134,7 @@ export function loansOf(country: Country, gdp0: number): LoansOf[] {
 }
 
 export interface LoansHereSetup {
+  readonly inputs?: ReadFacts;
   readonly country: Country;
   readonly from: number;
   readonly months: number;
@@ -154,7 +156,7 @@ export interface LoansHere {
 
 export function beginLoansHere(setup: LoansHereSetup): LoansHere {
   const { country, from, months, gdp0, usualRise, spentByShort } = setup;
-  const loans = loansOf(country, gdp0);
+  const loans = loansOf(country, gdp0, setup.inputs);
   const running = beginRunningLoans(
     loans.map(({ kind }) => kind),
     [],

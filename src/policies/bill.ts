@@ -8,7 +8,7 @@ import type { DifferenceRanges, MetricId, Run } from '../contract';
 export interface Bill {
   /** What the answer paid out, all months together, dollars. For the profit tax: what companies paid. */
   readonly paid: number;
-  /** More tax and less for welfare, health and police than without the answer. The rest of the sum, so it always adds up. */
+  /** More revenue and less spending on services and transfers than without the answer. */
   readonly back: number;
   /** More interest than without the answer. */
   readonly interest: number;
@@ -38,21 +38,39 @@ export const debtAtEnd = ({ metrics }: Run) => lastOf(metrics.debtOwed.values);
 /** What banks cost until the end, in dollars: the share is of a year's GDP before the shock. */
 const banksAtEnd = ({ metrics }: Run) => lastOf(metrics.bankRescue.values) * metrics.gdp.baseline;
 
-/** The part of the debt at the end that comes from prices, in dollars: from those that moved, and from those that rise as expected. */
+/** Revaluation of debt, from inflation and from what debt in another currency now costs. */
 const byPrices = ({ metrics }: Run) =>
   metrics.debtOwed.causes
-    .filter(({ id }) => id === 'prices' || id === 'inflation')
+    .filter(({ id }) => id === 'prices' || id === 'inflation' || id === 'moneys')
     .reduce((sum, { values }) => sum + (values.at(-1) ?? 0), 0);
 
+/** Taxes already include rent, property and interest. The transfer from the central bank is the only other revenue. */
+function receipts(run: Run) {
+  const transfers = run.metrics.budgetBalance.causes.find(cause => cause.id === 'centralBank');
+  return (
+    overRun(run, 'taxRevenue') +
+    (transfers?.values.reduce((sum, value, m) => (m > 0 ? sum + value / 12 : sum), 0) ?? 0)
+  );
+}
+
+function usualSpending(run: Run) {
+  return (
+    overRun(run, 'welfareCost') +
+    overRun(run, 'healthCost') +
+    overRun(run, 'policingCost') +
+    overRun(run, 'otherStateSpending')
+  );
+}
+
 export function billOf(run: Run, without: Run): Bill {
-  const paid = overRun(run, 'policyCost');
+  const paid = overRun(run, 'policyCost') - overRun(without, 'policyCost');
   const interest = overRun(run, 'interestCost') - overRun(without, 'interestCost');
   const debt = debtAtEnd(run) - debtAtEnd(without);
   const banks = banksAtEnd(run) - banksAtEnd(without);
   const prices = byPrices(run) - byPrices(without);
   return {
     paid,
-    back: paid + interest + banks + prices - debt,
+    back: receipts(run) - receipts(without) + (usualSpending(without) - usualSpending(run)),
     interest,
     banks,
     prices,
@@ -98,8 +116,7 @@ const roundTo3 = (value: number) => {
 
 export function billParts(run: Run, without: Run): BillParts {
   const bill = billOf(run, without);
-  // Other income of the state, as from homes, is already part of it.
-  const tax = overRun(run, 'taxRevenue') - overRun(without, 'taxRevenue');
+  const tax = receipts(run) - receipts(without);
   const saved = bill.back - tax;
   const largest = Math.max(
     Math.abs(bill.paid),

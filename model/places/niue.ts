@@ -18,7 +18,7 @@ export const niue = placeOnMap({
       note: 'At the age of 48.7, if people of each age go on dying as often as now',
     }),
     beliefs: by.population.beliefs.of(
-      { other: 0.837, christian: 0.125, unaffiliated: 0.037 },
+      { other: 0.133, christian: 0.829, unaffiliated: 0.037 },
       2017,
       {
         at: 'The World Factbook, edition of January 2026, australia-oceania/ne, People and Society: Religions',

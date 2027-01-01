@@ -118,9 +118,16 @@ export interface NewRules {
   readonly rate?: 'comes back' | 'stays' | 'is learned';
   /**
    * What the rate does where the bank plans how much money there is: it is the one at which people want to hold just that much
-   * (moneyPlan.ts). Without it the rate stands still. Only where the money floats, no other country changes.
+   * (moneyPlan.ts). A held currency needs heldClose too.
    */
   readonly plans?: PlanEnd;
+  /** Alternative to a still rate or a money plan where the central bank can set its own rate but publishes no target. */
+  readonly bankWatches?: 'prices and work';
+  /**
+   * What a money is worth whose bank holds it close to another without a promise: what that other one is worth. Its bank buys and sells for
+   * it, so its trade counts for both together. Without it that money moves with its own trade, as if it floated.
+   */
+  readonly heldClose?: 'goes with the other';
   /**
    * Which imports come back with the work of people here: all that they would buy abroad if everybody made what they can, and not only for
    * the goods that stay unsold next to a machine (lasting-shortage.md, question 2). Only with `bankCounts` and `hiring`.

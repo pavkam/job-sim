@@ -454,6 +454,7 @@ describe('what an answer costs in the end', () => {
         over('welfareCost') +
         over('healthCost') +
         over('policingCost') +
+        over('otherStateSpending') +
         over('interestCost') -
         over('taxRevenue') +
         // Kept as a share of a year of GDP.

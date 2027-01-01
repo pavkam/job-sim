@@ -1,6 +1,6 @@
+import { needFact } from './model/readFacts';
 import {
   emptyScenario,
-  factOf,
   GROUP_IDS,
   METRICS,
   NODE_IDS,
@@ -302,7 +302,7 @@ function ofAllPeople(average: Series, people: readonly Float64Array[]): Series {
 }
 
 function weightOf(country: Country, indicator: 'workforce' | 'gdp'): number {
-  return factOf(country, indicator)?.value ?? 0;
+  return needFact(country, indicator);
 }
 
 function add(into: Float64Array, from: Float64Array, weight: number): void {

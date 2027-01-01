@@ -2,6 +2,7 @@
 import { describe, expect, it } from 'vitest';
 import { debtsByKind, lossesOf, monthsByLaw, unpaidOf, type OwedByKind } from '../model/leftUnpaid';
 import { beginOpenPlaces, type OpenPlacesNow, type PlaceKind } from '../model/openPlaces';
+import { beginTaken, lossesOfTaken, owedByTaken } from '../model/takenPlaces';
 import { random } from '../random';
 
 const SEED = 20261231;
@@ -173,5 +174,68 @@ describe('who loses what when a place closes', () => {
       expect(runOn, seen).toBeLessThan(come);
       expect(unpaidOf(owed, now).runOn, seen).toBeCloseTo(owed.debts * runOn, 3);
     }
+  });
+});
+
+describe('debts of places taken whole', () => {
+  it('counts loans and staff in place before the shock even if every door shuts', () => {
+    const dearer = { followsSales: 1, endsWithDoor: 1, rent: 1, debts: 1 };
+    for (const { kind, owed, seen } of drawn(20)) {
+      for (const gone of [0, 0.2, 1]) {
+        const run = beginOpenPlaces(kind);
+        const news = { customers: 1 - gone, expected: 1 - gone, price: 1, dearer, setUp: 1 };
+        const now = run.step({ ...news, gone });
+        const due = owedByTaken(owed, now.takenLeave);
+        expect(due.lenders / owed.debts, seen).toBeCloseTo(gone, 11);
+        expect(due.staff / ((owed.staffPay * owed.lawMonths) / 12), seen).toBeCloseTo(gone, 6);
+        expect(due.landlord / owed.sales, seen).toBeCloseTo(
+          kind.costs.rent * kind.leaseYears * gone,
+          10,
+        );
+        expect(now.debtsFail.closed, seen).toBeCloseTo(
+          (1 - gone) * follow(kind, 1, 1)[0]!.debtsFail.closed,
+          6,
+        );
+        expect(run.step(news).takenLeave.debts, seen).toBe(0);
+        for (const first of FIRST) {
+          const all = due.lenders + due.staff + due.landlord;
+          const { paid, kept, things, lenders, staff, landlord } = lossesOfTaken(due, 0.4, first);
+          expect((paid + kept - due.reserves) / owed.sales, seen).toBeCloseTo(0, 12);
+          expect((paid + things + lenders + staff + landlord - all) / owed.sales, seen).toBeCloseTo(
+            0,
+            12,
+          );
+          expect(
+            Math.min(paid, kept, things, lenders, staff, landlord),
+            seen,
+          ).toBeGreaterThanOrEqual(0);
+          expect(lossesOfTaken({ ...due, reserves: 0 }, 0.4, first), seen).toEqual({
+            ...lossesOf({ ...due, closed: due.lenders }, 0.4, first),
+            paid: 0,
+            kept: 0,
+          });
+          const rich = lossesOfTaken({ ...due, reserves: 2 * all }, 0.4, first);
+          expect(rich.lenders + rich.staff + rich.landlord + rich.things, seen).toBe(0);
+          expect((rich.kept - all) / owed.sales, seen).toBeCloseTo(0, 12);
+        }
+      }
+    }
+  });
+
+  it('pays by priority without sharing reserves with another place or a later month', () => {
+    const sum = beginTaken(0.5);
+    const kind = { debts: 10, staffPay: 6, sales: 1, smallestStaff: 0.5, lawMonths: 12 };
+    const taken = { debts: 1, rent: 3, reserves: 4, withStaff: { places: 1, sold: 1 } };
+    sum.add(1, kind, taken, false);
+    sum.add(1, kind, { ...taken, reserves: 50 }, true);
+    sum.add(2, kind, taken, true);
+    const { owed, staffFirst, lendersFirst } = sum.told(1, 0.6);
+    expect([...owed]).toEqual([0, 38]);
+    expect(staffFirst.banks[1]).toBe(3);
+    expect(staffFirst.staff[1]).toBe(0);
+    expect(lendersFirst.others[1]).toBeCloseTo(1.2, 12);
+    expect(lendersFirst.staff[1]).toBe(6);
+    expect(lendersFirst.kept[1]).toBe(31);
+    expect(sum.told(2, 0.6).lendersFirst.onBuildings[2]).toBe(3);
   });
 });

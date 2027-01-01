@@ -377,6 +377,13 @@ export const stateByIsic: readonly Check[] = [
     .own()
     .of({ CHN: 'P' }),
   check(
+    'recalculated',
+    'agrees',
+    'researcher-2',
+    '2026-12-31',
+    'Sums from tables 21-1 and 21-3, read again from the pages of the yearbook. The census of 2023 counts fewer people in education and is no second source for the owner',
+  ).with(['value', 'off'], { CHN: { P: [0.67, 0] } }),
+  check(
     'range',
     'no_second_source',
     'researcher-1',
@@ -385,6 +392,13 @@ export const stateByIsic: readonly Check[] = [
   )
     .own()
     .of({ 'CHN HKG': 'Q', 'IND RUS UZB ZAF': 'P', 'KAZ NZL TWN': every(2) }),
+  check(
+    'recalculated',
+    'agrees',
+    'researcher-2',
+    '2026-12-31',
+    'Worked out again from both notes of the census and the beds in the health bulletin',
+  ).with(['value', 'off'], { CHN: { Q: [0.55, 0] } }),
   check(
     'range',
     'differs_open',
@@ -395,6 +409,13 @@ export const stateByIsic: readonly Check[] = [
     .own()
     .of({ DJI: 'whole' }),
   check(
+    'recalculated',
+    'agrees',
+    'researcher-2',
+    '2026-12-31',
+    'Worked out again from tables 4.2, 4.3 and 4.20',
+  ).with(['value', 'off'], { IND: { P: [0.38, 0] } }),
+  check(
     'range',
     'no_second_source',
     'researcher-1',
@@ -403,6 +424,13 @@ export const stateByIsic: readonly Check[] = [
   )
     .own()
     .of({ IND: 'Q' }),
+  check(
+    'recalculated',
+    'agrees',
+    'researcher-2',
+    '2026-12-31',
+    'Worked out again from table 2 of the study. It contradicts itself on traditional healers: with the state as their only employer it would be 46 to 47%',
+  ).with(['value', 'off'], { IND: { Q: [0.35, 0] } }),
   check(
     'total',
     'differs_open',
@@ -415,4 +443,18 @@ export const stateByIsic: readonly Check[] = [
       ITA: { P: [5.9, 106], Q: [5.9, 106] },
       PRT: { P: [8.5, 108], Q: [8.5, 108] },
     }),
+  check(
+    'recalculated',
+    'agrees',
+    'researcher-2',
+    '2026-12-31',
+    'Worked out again from tables 8.1.1, 8.2.1, 8.3.1 and 8.4.1',
+  ).with(['value', 'off'], { RUS: { P: [0.8, 0] } }),
+  check(
+    'recalculated',
+    'agrees',
+    'researcher-2',
+    '2026-12-31',
+    'Worked out again from table 2. Only teachers are counted',
+  ).with(['value', 'off'], { ZAF: { P: [0.63, 0] } }),
 ];

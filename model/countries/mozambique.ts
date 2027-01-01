@@ -36,7 +36,7 @@ export const mozambique = countryModel({
     deathsOfWorkingAge: estimatedBy(method.workingAgeDeathsFromAdultMortality),
     suicides: by.population.suicides.of(10.61, 2021),
     beliefs: by.population.beliefs.of(
-      { other: 0.218, christian: 0.457, muslim: 0.191, unaffiliated: 0.135 },
+      { other: 0.055, christian: 0.62, muslim: 0.191, unaffiliated: 0.135 },
       2017,
       {
         at: 'The World Factbook, edition of January 2026, africa/mz, People and Society: Religions',
@@ -304,6 +304,15 @@ export const mozambique = countryModel({
     inflationThisYear: by.money.inflationThisYear.of(0.05617, 2026, {
       note: 'From December to December: 8.0%',
     }),
+    mayLeave: measured(
+      share({ limit: 1 }),
+      from.mozambiqueNotice202404.at(
+        '“investimento no estrangeiro, no valor máximo equivalente a USD 1.000.000,00”',
+        2024,
+        'Article 4: up to a million dollars a year no approval is needed',
+      ),
+      method.moneyMayLeave,
+    ),
     lawfulAim: measured(
       share({ worth: 1 }),
       from.mozambiqueBankLaw.at(

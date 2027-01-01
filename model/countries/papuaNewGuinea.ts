@@ -1,6 +1,6 @@
 import { countryModel } from '../kit/country';
 import { estimatedBy, withRest } from '../kit/estimate';
-import { joined, words } from '../kit/number';
+import { joined, measured, share, words } from '../kit/number';
 import * as method from '../methods';
 import { stillCurrency } from '../money/currency';
 import * as note from '../notes';
@@ -277,6 +277,15 @@ export const papuaNewGuinea = countryModel({
     inflationThisYear: by.money.inflationThisYear.of(0.048, 2026, {
       note: 'From December to December: 6.3%',
     }),
+    mayLeave: measured(
+      share({ limit: 1 }),
+      from.usStateClimatePng.at(
+        '“BPNG needs to approve annual remittances over K500,000 ($123,000)”',
+        2025,
+        'The report also says that foreign companies wait months for foreign money',
+      ),
+      method.moneyMayLeave,
+    ),
   },
 
   banks: {

@@ -285,6 +285,15 @@ export const tajikistan = countryModel({
     inflationThisYear: by.money.inflationThisYear.of(0.041, 2026, {
       note: 'From December to December: 4.7%',
     }),
+    mayLeave: measured(
+      share({ rationed: 1 }),
+      from.usStateClimateTjk.at(
+        '“investors find it difficult in practice to conduct large currency transactions due to limited availability of foreign currency in the domestic financial market”',
+        2025,
+        'The report names no legal limit on transfers',
+      ),
+      method.moneyMayLeave,
+    ),
     ownTarget: measured(
       share(0.05),
       from.tajikistanGoal.at(

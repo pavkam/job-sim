@@ -1,5 +1,6 @@
 /** Whom companies belong to, so that a profit that leaves one country arrives in the others. */
-import { factOf, type Country, type IndicatorId } from '../contract';
+import { needFact } from './model/readFacts';
+import { type Country, type IndicatorId } from '../contract';
 
 /** Turns what each country sends abroad into what each gets, dollars a year. */
 export type PassMoney = (sent: readonly number[]) => number[];
@@ -26,7 +27,7 @@ export function passBy(weights: readonly number[]): PassMoney {
  * owners abroad isn't counted, because it would only pass through, as in a financial centre.
  */
 function weightsOf(countries: readonly Country[]): readonly number[] {
-  const of = (country: Country, id: IndicatorId) => Math.max(0, factOf(country, id)?.value ?? 0);
+  const of = (country: Country, id: IndicatorId) => Math.max(0, needFact(country, id));
   return countries.map(
     country =>
       of(country, 'gdp') *

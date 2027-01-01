@@ -9,7 +9,8 @@ what a bank says about itself. We read that in the laws and on the banks' own pa
 | `bank_price_target`: the rise in prices that a bank itself names as its goal, where the IMF's list has none | Tajikistan, Kyrgyz Republic, Gambia | `bank_laws.mjs` |
 | `price_goal`: the rise in prices that the government or parliament wants | China, Vietnam, Belarus, Laos | `bank_laws.mjs` |
 | `bank_decided_by` and `bank_moves`: who has the last word, and whether the bank moves a rate, an amount of money or both | 3 and 4 countries | `bank_laws.mjs` |
-| `money_aim`: whether the exchange rate is held by law, by a promise, steered, or left to the market | 52 places | `money_aim.mjs` |
+| `money_aim`: whether the exchange rate is held by law, by a promise, steered, or left to the market | 86 places | `money_aim.mjs` |
+| `money_may_leave`: whether people and companies may take money out: [only with a yes, up to a sum, for lack of dollars hardly, or freely](money_leaving.md) | 22 countries | `money_may_leave.mjs` |
 | `basket_weight`: which currencies a basket is made of | Morocco, Botswana | `currency_mixes.mjs` |
 
 ## What we found

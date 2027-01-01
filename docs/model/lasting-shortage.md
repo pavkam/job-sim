@@ -180,26 +180,49 @@ GDP of the United States, Germany and Japan alone in a world, in %, over 40 year
 | **What comes once isn't planned on** | +21.7, then +15.7 | +17.0 | +18.2, then +10.3 | +12.3 |
 | All of it | +20.9, then +18.1 | +18.1 | +15.6, then +13.0 | +13.0 |
 
-**In a world of the 40 largest economies**, over 40 years:
+**In a world of the 40 largest economies**, over 40 years, with the rule and with [the customers who leave too](#customers-who-leave-with-the-order), highest and then lowest after it:
 
-| | Before: highest, then lowest after it | With the rule |
-| --- | --- | --- |
-| United States, profit by surveys | +22.9, then −1.3 | +19.6, then +13.3 |
-| Japan, profit by surveys | +22.3, then −1.3 | +17.8, then +12.0 |
-| All 40, profit by who owns | +7.5, then +5.2 | +7.3, then +6.1 |
-| All 40, rate comes back, profit by surveys | +9.8, then +6.4 | +8.8, then +7.2 |
+| | Before | Orders come once | **Their customers too** |
+| --- | --- | --- | --- |
+| United States, profit by surveys | +22.9, then −1.3 | +19.6, then +13.3 | **+19.3, then +14.2** |
+| Japan, profit by surveys | +22.3, then −1.3 | +17.8, then +12.0 | **+17.5, then +12.8** |
+| All 40, profit by who owns | +7.5, then +5.2 | +7.3, then +6.1 | **+7.1, then +6.1** |
+| All 40, rate comes back, profit by surveys | +9.8, then +6.4 | +8.8, then +7.2 | **+8.7, then +7.2** |
 
-So the crash of the whole world was one of profit by surveys with a rate that stays. With profit by who owns, small worlds crash and the large one only dips.
+So the crash of the whole world was one of profit by surveys with a rate that stays. With profit by who owns, small worlds crash and the large one only dips. India still swings there, from +5.8 in year 21 to −3.7 in year 25.
 
-**A second cause stays.** The crash is gone and slower waves are left. They come from what workers who are short of money spend at once of their pay on such orders: if they spent nothing of it, the three countries above would rise to +22.5 and then only sink slowly to +17.6, and with every bank still they would come to rest. That they spend it is right. Likely the mistake is with companies: they leave out orders that end, but not the customers who only come because somebody earns on those orders, and they build for them. Whether that is it is still to be tested, by taking those customers out too. CO4 is the proof of what should hold, and it fails: with every bank still these three don't come to rest within 40 years. It is a wave of the kind that the page on companies [names as a known miss](companies.md#investment).
+#### Customers who leave with the order
 
-**India and Mexico.** As a world of two they go up to +5 and in year 33 down to −14. If companies there don't build for what they sell, nothing of that is left. What stays is slow: from +2 in year 14 to −3 in year 40, with both rates at zero. Mexico's state owes 60% of GDP less by then and India's 26%, so people own less and spend less to get it back. That is what the rule says, in runs where the state answers nothing. If only what workers spend at once of their pay on orders is left out, the fall is smaller but stays, from +6 in year 18 to −7 in year 40. All of them count imports [at usual output](#question-2-what-brings-a-money-back). With today's count for imports and without this rule about orders the fall is −32.
+The crash was gone with this, and slower waves were left. Workers spend a part of their pay on such an order at once. That brings companies sales, others earn on these and spend a part again. All of it ends with the order, but companies took those sales for customers who stay and built for them. Now they leave them out, and what is earned on them comes once as well:
 
-**India by itself goes up and down for ever for another reason: its bank.** It does so without this whole rule too, between 0 and +7, while its rate goes from 0 to 6% and back in eight or nine years. Without this rule and with the rate held still it comes to rest. If companies don't build for what they sell it doesn't. That its bank goes too far is still open.
+$$
+x_t = m\,(p_o\,o_{t-1} + p_x\,g_{t-1}\,x_{t-1}), \qquad x \to \frac{m\,p_o}{1 - m\,p_x}\,o
+$$
+
+$x$ is what people want to buy with that pay, $m$ what workers spend of a dollar that may pass (the plain average of the groups, as for all their pay that may pass. Weighted by who is paid for an order it would be 5% lower in the three countries here, 2% higher in India, and from 13% lower to 15% higher in all. With 5% less the first number below is 0.143 and not 0.138), $p_o$ and $p_x$ the pay after tax that comes with a dollar of orders and with a dollar that people spend, $g$ the part that they really got. Where goods are short, only what was sold is left out. No new number is needed. The rule was written down before the first run. Beside it ran a trial that stops after the first round. That each round takes a month, and that only what was sold is left out, came after the first run, for the sake of the books. It moved the first number below from 0.137 to 0.138. That companies then build as if neither the orders nor their customers were there is CO6, the sum of all rounds is CO5.
+
+| | Taken for customers who stay | First round left out | **All rounds left out** |
+| --- | --- | --- | --- |
+| The three above, every bank still, small shock: moves in years 30 to 40 against years 0 to 20 (CO4, below 0.20) | 0.28 | 0.21 | **0.14** |
+| The three above, banks as they are, profit by surveys: highest, lowest after it, end | +21.7, +15.7, +17.0 | +22.6, +15.0, +17.1 | **+22.7, +16.9, +17.6** |
+| The same: points moved in years 30 to 40 | 4.6 | 4.2 | **2.1** |
+| India and Mexico as a world of two: highest, lowest after it | +5.3, −14.3 | +5.4, −11.8 | **+5.6, −8.6** |
+
+- *A country that settles ends the same.* Yes: with the bank still and a twentieth of the shock, scaled up to the whole shock. Each as the only country in its world ends at the same as in 1 above: the United States +1.8, Germany +0.7, Japan −1.4. With the rest of the world as at the start they end higher, with and without the rule: +15.2 and +15.1, +6.9 and +6.9, +10.5 and +10.5.
+- *Waves die down.* Yes for the three (CO4), but slowly. A seventh is left after 30 years. The United States and Germany alone move as much as before. Without the whole wealth rule the three reach 0.37 by the same measure, so what is left isn't of its making alone.
+- *India and Mexico don't swing any more.* No, as expected before the run.
+
+#### What still turns, and what is weak
+
+**India and Mexico still fall.** If companies there don't build for what they sell, no swing is left. What stays then is slow: from +2 in year 14 to −3 in year 40, with both rates at zero. Mexico's state owes 60% of GDP less by then and India's 26%, so people own less and spend less to get it back. That is what the wealth rule says, in runs where the state answers nothing. All of them count imports [at usual output](#question-2-what-brings-a-money-back).
+
+**India by itself goes up and down for ever for another reason: its bank.** It does so without this whole rule too, between 0 and +7, while its rate goes from 0 to 6% and back in eight or nine years. Without the wealth rule and with the rate held still it comes to rest. If companies don't build for what they sell it doesn't. With the wealth rule it turns even with the rate held still, down to −9% in year 36, scaled up to the whole shock.
+
+That its bank believes something wrong about its rate isn't the cause: [with the true answer it turns as well](rate.md#asked-in-a-slump-the-answer-is-another-one). What happens is this. A rate of 0 lifts GDP to +7%. Then nobody is idle, so the bank takes its help back within three years, though without it India rests at −2.5%. For a while nothing shows, since more is asked for than can be made. When nobody waits any more, GDP falls by 10 points in three years, and the bank begins again. A trial shows that there is one resting state and no trap: if the state buys 1% of GDP more for good, GDP ends at −0.7%, whether that begins before the fall or after it. Before the fall it only delays it by a year. In the engine nobody waits in line. Who finds no goods keeps the money, and a company earns as much less, since the good was never made. So all together have no more to spend later, and next month everybody asks anew by what they earn then. In life some would still want what they didn't get, and prices would rise more. Neither is in the engine yet.
 
 **The facts aren't the reason, but India's are weak.** What people in Mexico own is published. For India the homes are a guess, and they are six tenths of all that people own there ([what was read](../research/wealth_large.md)). The three countries that turn have published numbers.
 
-**What is weak here.** The split into pay and profit is that of the start. While a company fills an order with people who have time to spare, nobody earns more pay on it, so workers then learn a loss that they never had, and owners a gain. Homes that are built to close a gap still count as if they went on. And what owners spend is split by reason in the parts of what they plan with: if these nearly cancel out, the parts could get large while their sum stays right.
+**What is weak here.** In a run the pay on such orders mostly comes to people who were out of work and are hired back, and they spend by a rule of their own. So what companies leave out needn't be just what such customers buy. How far the two lie apart isn't measured. The split into pay and profit is that of the start. While a company fills an order with people who have time to spare, nobody earns more pay on it, so workers then learn a loss that they never had, and owners a gain. Homes that are built to close a gap still count as if they went on. And what owners spend is split by reason in the parts of what they plan with: if these nearly cancel out, the parts could get large while their sum stays right.
 
 ### What came
 

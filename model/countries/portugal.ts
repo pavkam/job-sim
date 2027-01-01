@@ -342,6 +342,7 @@ export const portugal = countryModel({
       note: 'From December to December: 6.4%',
     }),
     targetSince: by.money.targetSince.of(1999, 1999),
+    aim: by.money.aim.ecbFx.of({ market: 1 }, 2026),
     heldDown: by.money.heldDown.ecbInterventions.of({ no: 1 }, 2022),
   },
 

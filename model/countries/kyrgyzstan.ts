@@ -335,6 +335,15 @@ export const kyrgyzstan = countryModel({
     inflationThisYear: by.money.inflationThisYear.of(0.12662, 2026, {
       note: 'From December to December: 15.0%',
     }),
+    mayLeave: measured(
+      share({ free: 1 }),
+      from.usStateClimateKgz.at(
+        '“Post is not aware of the government restricting domestic investors from investing abroad”',
+        2025,
+        'Only cash is limited, to 10,000 dollars for citizens',
+      ),
+      method.moneyMayLeave,
+    ),
     ownTarget: measured(
       share(0.06),
       from.kyrgyzReport2025.at(

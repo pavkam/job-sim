@@ -35,9 +35,9 @@ export const morocco = countryModel({
     }),
     deathsOfWorkingAge: estimatedBy(method.workingAgeDeathsFromAdultMortality),
     suicides: by.population.suicides.of(2.91, 2021),
-    beliefs: by.population.beliefs.of({ other: 0.01, jewish: 0.03, muslim: 0.99 }, 2020, {
+    beliefs: by.population.beliefs.of({ other: 0.01, muslim: 0.99 }, 2020, {
       at: 'The World Factbook, edition of January 2026, africa/mo, People and Society: Religions',
-      note: "The Factbook lists: Muslim 99% (official; virtually all Sunni, <0.1% Shia), other 1% (includes Christian, Jewish, and Baha'i); note - Jewish about 3,000-3,500 (2020 est.). We add up the groups it names into seven.",
+      note: "The Factbook lists: Muslim 99% (official; virtually all Sunni, <0.1% Shia), other 1% (includes Christian, Jewish, and Baha'i); note - Jewish about 3,000-3,500 (2020 est.). We add up the groups it names into seven. It also names about 3,000 to 3,500 Jews. They are in other here, because the Factbook counts them there.",
     }),
     cameFrom: table.population.cameFrom.MAR,
     netMigration: by.population.netMigration.of(-0.00156, 2024),

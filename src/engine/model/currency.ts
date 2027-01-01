@@ -24,8 +24,20 @@ export interface Currency {
   readonly follows?: string;
   /** Where several countries share it, this one's part of their GDP. */
   readonly weight?: number;
-  /** Its bank plans how much money there is and lets it float, and this is its rate today. Read only by `byItsPlan`. */
-  readonly plans?: { readonly rate: number };
+  /** The currency that its bank holds it close to. It is worth what that one is, and the rate here is its own. */
+  readonly heldTo?: string;
+  /** Whether the trade of a country that follows another's money pulls at that money too. */
+  readonly pullsAtOther?: boolean;
+  /** What is known of a bank without a goal for prices. Read only by `byItsPlan`. */
+  readonly managed?: {
+    /** Its rate today, where it plans how much money there is. */
+    readonly rate?: number;
+    /** Its rate today where it watches several signs without a published target. */
+    readonly bySigns?: number;
+    readonly heldTo?: string;
+    /** What it is where its bank holds it close to another and that leaves no choice, or where the bank names a goal for prices. */
+    readonly as?: Currency;
+  };
   /** Whether lenders move it by its rate, for a kind that doesn't say so. */
   readonly answersRate?: boolean;
 }
@@ -82,17 +94,53 @@ export interface PlanEnd {
   readonly plan: Plan;
   readonly holding: Holding;
 }
-/** The same money, with the rate that goes with the plan of its bank. Any other stays as it is. */
-export const byItsPlan = (currency: Currency, end: PlanEnd | undefined): Currency =>
-  end === undefined || currency.plans === undefined
-    ? currency
-    : {
+/**
+ * The same money by the rules for banks without a goal for prices: the rate that goes with its plan, and the worth of the money that it is
+ * held close to. A plan alone says nothing of a money that is held, so it needs the second too. Of a money that is
+ * tied to another by a promise the second says that its trade counts for both. Any other stays as it is.
+ */
+export function byItsPlan(
+  currency: Currency,
+  end: PlanEnd | undefined,
+  heldClose = false,
+  watches = false,
+): Currency {
+  if (heldClose && currency.follows !== undefined) {
+    return { ...currency, pullsAtOther: true };
+  }
+  const { rate, heldTo, as, bySigns } = currency.managed ?? {};
+  if (as !== undefined) {
+    return heldClose ? as : currency;
+  }
+  const held = heldClose ? heldTo : undefined;
+  // The other end for a bank with discretion. Apply the same response to prices
+  // and idle capacity as at a bank with a target, without claiming it has one.
+  const from = bySigns ?? rate;
+  if (watches && from !== undefined && heldTo === held) {
+    return {
+      ...currency,
+      rate: from,
+      bank: leansAgainst(1),
+      decides: { decidedBy: 'the country’s own central bank' },
+      answersRate: held === undefined,
+      ...(held !== undefined && { heldTo: held }),
+    };
+  }
+  const plans = end !== undefined && rate !== undefined && heldTo === held;
+  return plans || held !== undefined
+    ? {
         ...currency,
-        rate: currency.plans.rate,
-        bank: plansMoney(currency.plans.rate, end.holding, end.plan),
-        decides: { decidedBy: 'the country’s own central bank' },
-        answersRate: true,
-      };
+        ...(plans && {
+          rate,
+          bank: plansMoney(rate, end.holding, end.plan),
+          decides: { decidedBy: 'the country’s own central bank' },
+          // Lenders don't move what a bank holds.
+          answersRate: held === undefined,
+        }),
+        ...(held !== undefined && { heldTo: held }),
+      }
+    : currency;
+}
 
 /** What people here pay with, where it is known by a code: a debt or a bill in it is one in their own money. */
 export const ownCode = ({ code, paysIn }: Currency): string | undefined => paysIn ?? code;

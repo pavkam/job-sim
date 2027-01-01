@@ -31,3 +31,22 @@ The IMF's table answers the first three. Its notes mark which currency each coun
 For each country with both series since 2014 we compare how much the two rates changed over twelve months. South Africa and the USA pass on all of it, Romania 0.8, Nigeria 0.4, Rwanda and Congo nearly nothing.
 
 It measures what happened and not a law. Loans in it are of all kinds and lengths, as each country reports them. Where loans follow later than a year it is too low. In Brazil, Chile and Trinidad and Tobago it is above 1: the rate on loans moved more than the central bank's. In Azerbaijan and Tanzania it went the other way, and we take 0. In 12 countries the number since 2020 differs by more than 0.2 from the whole time, and their check says so.
+
+## What such rates did in two slumps
+
+A test for the [rule on banks without a goal](../model/managed-money.md), held apart: no number of the rule comes from here. Read on 31 December 2026.
+
+| | The rate, from its highest to its lowest | Change, as a part of itself | Growth of GDP | Rise in prices |
+| --- | --- | ---: | --- | --- |
+| China, 2008 | 7.47% in August, 5.31% in December | -29% | 14.2% in 2007, 9.7% in 2008, 9.4% in 2009 | 4.8%, 5.9%, -0.7% |
+| China, 2020 | 4.15% in January, 3.85% in April | -7% | 6.1% in 2019, 2.3% in 2020 | 2.9%, 2.4% |
+| Nigeria, 2020 | 13.5% in March, 11.5% in September | -15% | 2.2% in 2019, -6.4% in 2020 | 11.4%, 13.2% |
+| Argentina, 2020 | 55% in December 2019, 36% in October | -35% | -2.0% in 2019, -9.9% in 2020 | 54%, 42% |
+
+China stayed at 5.31% until October 2010 and then raised its rate twice, to 5.81%, while GDP grew by 10.6% and prices by 3.2%.
+
+- **Sources.** China and Argentina: the Bank for International Settlements, data set WS_CBPOL, end of month. Nigeria: the [decisions of its central bank](https://www.cbn.gov.ng/MonetaryPolicy/decisions.html). Growth and prices: World Bank, NY.GDP.MKTP.KD.ZG and FP.CPI.TOTL.ZG.
+- **China's is the rate on a loan for a year**, not one at which the bank lends to banks: until August 2019 the official one, since then the Loan Prime Rate, by the notes of the data set.
+- **Argentina's rate changed its kind** in January 2020, and in 2009 too, so its years 2008 to 2010 say nothing.
+- **Four cases are few**, and they differ in more than the slump: Argentina's prices doubled in these two years.
+- **Not here:** Pakistan, whose bank has a full list but turns programs away. Nigeria before 2016, Bangladesh and the others: we found no list of their own that a program can read.

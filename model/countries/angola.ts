@@ -306,6 +306,15 @@ export const angola = countryModel({
     inflationThisYear: by.money.inflationThisYear.of(0.10561, 2026, {
       note: 'From December to December: 9.3%',
     }),
+    mayLeave: measured(
+      share({ limit: 1 }),
+      from.angolaNotice202604.at(
+        '“o valor das transferências bancárias unilaterais não pode exceder USD 150.000,00”',
+        2026,
+        'For each person and year. Before May 2026 it was 250,000',
+      ),
+      method.moneyMayLeave,
+    ),
     lawfulAim: measured(
       share({ prices: 1 }),
       from.angolaBankLaw.at(

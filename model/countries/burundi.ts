@@ -266,6 +266,15 @@ export const burundi = countryModel({
     inflationThisYear: by.money.inflationThisYear.of(0.10501, 2026, {
       note: 'From December to December: 12.6%',
     }),
+    mayLeave: measured(
+      share({ rationed: 1 }),
+      from.usStateClimateBdi.at(
+        '“companies report receiving only a fraction of what they have requested”',
+        2025,
+        'The central bank hands foreign money to some industries first',
+      ),
+      method.moneyMayLeave,
+    ),
   },
 
   banks: {

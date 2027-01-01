@@ -183,4 +183,33 @@ describe('a money goes by the path of the rate (1472)', () => {
     expect(sumOfWorth(pays('THA', 60))).toBeLessThan(sumOfWorth(left('THA', 60)));
     expect(pays('BRA', 60).held).toBeGreaterThan(0);
   });
+
+  // Accounting: whoever sells a money buys another, and who buys from a cheaper seller leaves another. Two banks that both sell gain nothing
+  // on each other (BH5).
+  it('GP8 where all banks at their floor sell at once, moneys and sales abroad still add up to nothing', () => {
+    const { abroad, kept } = world(0.03, {
+      ...NEW_RULES[0],
+      rate: 'is learned',
+      moneys: 'by the path',
+      ownMoney: 'sold as it takes',
+    });
+    const all = kept.countries.map(({ country, exports, imports }) => ({
+      ...abroad.get(country.iso3)!,
+      exports,
+      imports,
+    }));
+    const sum = (of: (one: (typeof all)[0]) => number): number =>
+      all.reduce((so, one) => so + of(one), 0);
+    for (const month of [24, 60, kept.months]) {
+      const held = (one: (typeof all)[0]): number =>
+        (one.exports + one.imports) * (one.worth![month]!.held ?? 0);
+      const moved = ({ moved, exports, imports }: (typeof all)[0]): number =>
+        exports * moved!.exports[month]! + imports * moved!.replaced[month]!;
+      for (const of of [held, moved]) {
+        const size = sum(one => Math.abs(of(one)));
+        expect(size, `month ${month}`).toBeGreaterThan(0);
+        expect(sum(of) / size, `month ${month}`).toBeCloseTo(0, 9);
+      }
+    }
+  });
 });

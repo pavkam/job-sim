@@ -80,6 +80,8 @@ export interface Output {
   savedPay(): number;
   /** The same by kind of business. */
   savedBy(): Float64Array;
+  /** Of what the state ordered last month, what could not be made or was destroyed, dollars a year. Nobody is paid for it. */
+  undelivered(): number;
   /** What companies made last month against what they could make in normal times, a share of GDP at the start (gapOf). */
   gap(): number;
   /**
@@ -134,6 +136,7 @@ export function beginOutput(setup: OutputSetup): Output {
   const made: Made = { output: 1, less: 0, more: 0, growth: 0, undone: 0 };
   const state = {
     savedPay: 0,
+    undelivered: 0,
     machines: 0,
     gap: 0,
     unmade: {
@@ -254,7 +257,9 @@ export function beginOutput(setup: OutputSetup): Output {
           : 0) -
         (lostAbroad - instead0) * setup.sectors.byExports[s]! +
         stateMove * setup.sectors.byState[s]! +
-        (training / setup.gdp0) * setup.sectors.byTraining[s]!;
+        (training / setup.gdp0) * setup.sectors.byTraining[s]! +
+        (wanted.health / setup.gdp0) * sectors.byHealth[s]! +
+        (wanted.policing / setup.gdp0) * sectors.byPolicing[s]!;
       return { move, bought, instead };
     };
     const inCare = setup.childCare && askedOf(setup.childCare.sector);
@@ -443,17 +448,24 @@ export function beginOutput(setup: OutputSetup): Output {
     state.savedPay = saved - machines;
     state.machines = machines;
     const stateBuysLess = care ? stateCut + care.stateKeeps : stateCut;
-    const forState = setup.start.state - stateBuysLess * setup.gdp0 + training;
+    const forState =
+      setup.start.state - stateBuysLess * setup.gdp0 + training + wanted.health + wanted.policing;
     const buyers = Math.max(
       1,
       forHomes + forInvestment + forState + setup.start.exports * (1 - lostAbroad),
     );
-    const missingGoods = shortage * setup.gdp0;
-    // Unrest can't destroy more than is made.
-    const damage = Math.min(
-      book.change('unrestCost', month),
-      Math.max(0, setup.gdp0 * (1 + demandGdp) - missingGoods),
+    const missingGoods = Math.min(buyers, shortage * setup.gdp0);
+    // Less damage than usual lets suppliers fill outstanding orders, never sell more than was ordered.
+    const atRisk = book.change('unrestCost', month);
+    const damage = Math.max(
+      -missingGoods,
+      Math.min(atRisk, Math.max(0, Math.min(buyers, setup.gdp0 * (1 + demandGdp)) - missingGoods)),
     );
+    if (damage !== atRisk) {
+      // The cost shown is the output actually lost. Preserve the change in risk separately.
+      const chance = book.part('unrestCost', 'chance', month);
+      book.add('unrestCost', month, { chance, orders: damage - chance });
+    }
     book.add('consumption', month, {
       jobless: byJobless,
       pay: byPay,
@@ -485,11 +497,20 @@ export function beginOutput(setup: OutputSetup): Output {
     });
     // GDP is what is made. The same change by who buys it, so that each part is the number shown elsewhere.
     const notDelivered = (missingGoods + damage) / buyers;
+    // A cut in orders has already saved the entire amount. Only additional purchases can fall short.
+    state.undelivered = notDelivered * (forState - wanted.health - Math.max(0, wanted.policing));
+    book.add('healthCost', month, { ill: wanted.health, missing: -notDelivered * wanted.health });
+    book.add('policingCost', month, {
+      crime: wanted.policing,
+      missing: -notDelivered * Math.max(0, wanted.policing),
+    });
     const byBuyer = {
       consumption: book.change('consumption', month),
       investment: book.change('investment', month),
       abroad: -setup.start.exports * lostAbroad,
       state: -stateBuysLess * setup.gdp0,
+      health: wanted.health,
+      policing: wanted.policing,
       missing: -notDelivered * (forState + setup.start.exports * (1 - lostAbroad)),
     };
     // What the state makes with the people it hired.
@@ -520,6 +541,7 @@ export function beginOutput(setup: OutputSetup): Output {
   return {
     step,
     savedPay: () => state.savedPay,
+    undelivered: () => state.undelivered,
     savedBy: () => savedBy,
     gap: () => state.gap,
     unmade: () => state.unmade,

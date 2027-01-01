@@ -292,6 +292,15 @@ export const myanmar = countryModel({
     inflationThisYear: by.money.inflationThisYear.of(0.2, 2026, {
       note: 'From December to December: 20.0%',
     }),
+    mayLeave: measured(
+      share({ permit: 1 }),
+      from.usStateClimateMmr.at(
+        '“particularly in the form of license requirements to purchase dollars from private banks, make official outward investment from Burma exceedingly difficult”',
+        2025,
+        'The report also names a lack of dollars',
+      ),
+      method.moneyMayLeave,
+    ),
     lawfulAim: measured(
       share({ prices_first: 1 }),
       from.myanmarBankLaw.at(

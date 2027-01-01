@@ -4,6 +4,7 @@
  * from one rule. A pure part, not in a run yet. Design: docs/model/own-business.md. Proofs: trying.test.ts.
  */
 import { areaBelow, belowAt } from './bell.ts';
+import { where } from './where.ts';
 
 export interface TryingSetup {
   /** How far apart people are in how much they sell, as a part of what the average one sells. */
@@ -82,11 +83,7 @@ export function beginTrying({ differ, finds, stops, asked }: TryingSetup) {
     while (brings(high, without) < cost) {
       [low, high] = [high, high * 2];
     }
-    for (let i = 0; i < 60; i++) {
-      const middle = (low + high) / 2;
-      [low, high] = brings(middle, without) < cost ? [middle, high] : [low, middle];
-    }
-    return high;
+    return where(average => cost - brings(average, without), 0, low, high);
   }
 
   return {
@@ -94,6 +91,12 @@ export function beginTrying({ differ, finds, stops, asked }: TryingSetup) {
     worth: (ratio: number): number => Math.max(0, brings(ratio, 1)),
     goesOn: (ratio: number) => goesOnAt(ratio, 1),
     averageAt,
+    /** What one of them sells on average, against an average seller, if all go by `without`. The less it is, the less good ones stay too. */
+    eachSells(average: number, without: number): number {
+      const { part, sells } = goesOnAt(average, without);
+      const sure = ((1 - stops) * finds * part) / stops;
+      return (1 + sure * sells) / (1 + sure);
+    },
     /** More start as long as a try is worth more than it costs, and share the same customers. */
     settle({ cost, without, customers, beside = 0 }: TryingNow): Settled {
       const average = averageAt({ cost, without });

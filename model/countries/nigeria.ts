@@ -415,6 +415,15 @@ export const nigeria = countryModel({
     inflationThisYear: by.money.inflationThisYear.of(0.15574, 2026, {
       note: 'From December to December: 15.4%',
     }),
+    aim: measured(
+      share({ market: 1 }),
+      from.cbnFxMarket.at(
+        '“strengthening the role of demand and supply in exchange rate formation process”',
+        2026,
+        'Since June 2023. Before that it held several rates side by side',
+      ),
+      method.moneyAim,
+    ),
     lawfulAim: measured(
       share({ several: 1 }),
       from.nigeriaBankLaw.at(

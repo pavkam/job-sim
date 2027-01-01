@@ -195,6 +195,12 @@ const LEVER_NAMES: Readonly<Record<string, string>> = {
   amount: 'The amount of money and loans',
   both: 'A rate and an amount',
 };
+const LEAVING_NAMES: Readonly<Record<string, string>> = {
+  permit: 'Only if the central bank says yes',
+  limit: 'Freely up to a sum',
+  rationed: 'Free by law, but there are too few dollars',
+  free: 'Freely',
+};
 const AIM_NAMES: Readonly<Record<string, string>> = {
   law: 'Held at a rate by a law or a treaty',
   promise: 'Held at a rate by a promise of its own',
@@ -297,6 +303,7 @@ export const PART_NAMES: Readonly<Partial<Record<string, Readonly<Record<string,
   loans_in_foreign_currency_by_borrower: BORROWER_NAMES,
   foreign_owed_in_currency: MONEY_NAMES,
   money_aim: AIM_NAMES,
+  money_may_leave: LEAVING_NAMES,
   bank_aim_by_law: LAWFUL_NAMES,
   bank_decided_by: DECIDER_NAMES,
   bank_moves: LEVER_NAMES,

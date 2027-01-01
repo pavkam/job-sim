@@ -20,16 +20,17 @@ with $M$ the money, as before, $T$ the months of work before the first sale and 
 
 So far only people without a job. Here people with one may start too, by the same rule and on [the same line](own-business.md#who-likes-it-and-who-has-no-choice). At the start of a run the last one who works alone likes it just enough, and all with a job like it less. If a start costs less, the business is worth more than that, by $\ell$ of what a job pays, and $p_g(\ell)$ of those with a job are no further away.
 
-How far that goes, worked out for a group of whom one in ten works alone. Five months less, spread over a business that lasts five years, is worth 8% of pay:
+How far that goes, worked out for a group of whom one in ten works alone. Half a month less, spread over a business that lasts five years, is worth 0.8% of pay. [What was measured](../research/first_sale.md) comes to just that: about 2.5 months of work before the first sale, of which AI leaves 0.8 in trials. The five months in the table are the far end of both (9 months, 0.45 left), and ten months are beyond it:
 
 | Work saved before the first sale | The business lasts | Worth, % of pay | More people in own work, $\sigma = 1$ (2 to a third) |
 | --- | --- | --- | --- |
+| **half a month, as measured** | **5 years** | **0.8%** | **+1.5% (0.7 to 4.5)** |
 | 5 months | 3 years | 14% | +27% (13 to 94) |
 | 5 months | 5 years | 8% | +15% (8 to 51) |
 | 10 months | 5 years | 17% | +32% (15 to 117) |
 | 5 months | 10 years | 4% | +8% (4 to 24) |
 
-That is how many want to, at today's earnings. **How many find room is another question**, and customers answer it.
+**So through time alone AI has brought hardly anybody into own work so far.** That is how many want to, at today's earnings. **How many find room is another question**, and customers answer it.
 
 - **Whoever leaves a job for it leaves a place that somebody else can fill**, in the line that the run has for places that change hands. So with many out of work it costs hardly any jobs.
 - During $T$ they earn nothing from it. Who has less than that in money can't. `households_short_of_money` says it for one month only, so for longer it is too few who can't.
@@ -53,7 +54,16 @@ Invented numbers for one kind of business, once all has settled: all are alike i
 
 ## Two controls, for what nobody has measured
 
-How much of the work before the first sale is left, from all of it to a tenth. How much more people spend on what gets cheap, from nothing to twice as much. Both say that nobody has measured them, and both stand at "no change" in every story until somebody moves them.
+How much of the work before the first sale is left, from all of it to a tenth. How much more people spend on what gets cheap, from nothing to twice as much. Both stand at "no change" in every story until somebody moves them. For the first there are trials with programmers: 0.8 left, from 0.45 to 1. Less than that is a "what if" that no trial supports. For the second there is nothing.
+
+## Who has the skill
+
+Everybody in those trials was a programmer. What AI does for people who couldn't build software at all isn't in them, and it is another road: not a shorter $T$, but **more people who can start**. In the United States applications for information businesses grew by half in two years, which half a month less can't explain.
+
+- **Where it goes in the rule.** Who can start is the part of a group that has the thought and the money. A kind of business may ask for a skill on top. Today the rule takes it that people start where others of their group work alone, so the skill is in who works there now. With this road a part of the other groups can start there too.
+- **Nothing else changes.** They have to like it enough, or have no choice, and they pay for the start and share the same customers. So more people who can start bring more starts at once, but no more who are there for good than customers feed.
+- **How many: not measured.** A third control, from nobody to everybody, off until somebody moves it, and marked.
+- *Limits.* At "nobody" every run is the same to the last bit. More who can start never leave fewer there. Where all who want to are there already nothing happens. A group that has the skill already gains nothing and shares its customers with more.
 
 ## Limits, written before any code
 
@@ -66,6 +76,7 @@ How much of the work before the first sale is left, from all of it to a tenth. H
 7. Where people with a job may start, never more do than are on the line up to $\ell$, and those without a job come first.
 8. Without a shock, and with less work before the first sale, some start. Places that sell to the same customers sell less by as much.
 9. The lives in the EU and the United States are held against it and choose nothing.
+10. Held apart as a test: about twice as many new apps come out each month since early 2025, and all new ones together aren't used more. The rule says the same where customers spend no more: many more starts, hardly more who are there, and each sells less.
 
 ## What is there so far
 
@@ -76,7 +87,7 @@ The cost of a start, in [startCost.ts](../../src/engine/model/startCost.ts), rea
 - **CH3. Less work: more start, each earns less, fewer last, and the number there grows less than the starts.** Theory, limits 2 and 8. For limit 8 only so far as people without a job.
 - **CH4. The smaller the part of work in what a start costs, the fewer come once it is saved.** Theory, limit 5.
 - **CH5. When jobs get worse more come where a start costs work than where it costs as much money**, if there are enough people who can. Theory.
-- **CH6. Where only starting gets cheaper, never are fewer there than before**, however slowly others think of it. Theory: who comes brings each seller's takings down to where a start is just worth it, never up, and who works alone already likes it better than all who come. It showed that the rule for starting had judged the first by the taste of the last.
+- **CH6. Where only starting gets cheaper, all who work alone never sell less than before**, however slowly others think of it. Heads may be a few less, since better ones take the place of weaker ones. Theory: who comes brings each seller's takings down to where a start is just worth it, never up, and who works alone already likes it better than all who come. It showed that the rule for starting had judged the first by the taste of the last.
 
 - **CH7. Nobody leaves a job for it as long as nothing changes, to the last bit.** Identity, limit 1.
 - **CH8. Once a start takes less work people leave their job for it**, as readily as those come who have none, as long as a job is worth as much more than looking for one as before. Theory, limits 7 and 8.
@@ -94,11 +105,11 @@ People with a job need no second search. One threshold holds for all, and they a
 - **CH13. The larger the part of work in what a start costs, the more customers come. Kinds that save nothing lose the same part each.** Theory, limit 5.
 - **CH14. Where customers spend more, more are there, who each earn and last as if nobody had.** Theory of free entry, limit 3.
 
-Next: both counts, then a run.
+Next: both counts, then a run, then who has the skill.
 
 ## What is missing
 
-- **$T$ by kind of business**: how many months from the idea to the first sale. To be asked from research. Until then one month to a year, marked.
-- **Beside a job.** Many of the businesses without staff in the United States are a second job. Who builds in the evening gives up free time and no pay, so it costs them less and takes longer. Left out at first, so too few start.
+- **$T$ by kind of business.** Nobody publishes it, so all kinds get the same 2.5 months (1 to 9), marked.
+- **Beside a job.** Most starts are: 70% in Germany in 2025. Who builds in the evening gives up free time and no pay, so it costs them less. It doesn't take them longer: from the idea it was 6 months on average in Germany, and 9 for a full-time business. They work 13 hours a week in it and not 48, and few live from it later. Left out at first, so too few start, and those who are missing earn little from it.
 - **What the price does.** If software costs less to make, more sellers push its price down until each earns what a try is worth. Here that is in what each earns, and the buyers' gain is in no book yet.
 - **Money for more than a month** by household, so that who can't wait $T$ months stays out.

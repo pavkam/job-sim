@@ -3,6 +3,7 @@
  * country, what the others do about the same.
  */
 import { factOf, type Country, type IndicatorId } from '../../contract';
+import { readFacts, type ReadFacts } from './readFacts';
 import { sharesOf, timesOf, weighs, yieldLessGrowth } from './claims';
 import { ownCode, type Currency } from './currency';
 import type { Effects } from './effects';
@@ -15,6 +16,7 @@ import type { RateNow } from './ratePath';
 import type { Rules } from './rules';
 import type { Abroad, Probe, Simulation } from './simulation';
 import type { Start } from './start';
+import { beginReserves, holdingNow, NOTHING_HELD, type HoldingNow } from './reserves';
 import {
   beginAccount,
   gainByMoney,
@@ -27,6 +29,7 @@ import {
 } from './worth';
 
 export interface DealingsSetup {
+  readonly inputs?: ReadFacts;
   readonly country: Country;
   readonly start: Start;
   readonly e: Rules;
@@ -51,6 +54,7 @@ export interface DealingsSetup {
 
 export function beginDealings({
   country,
+  inputs = readFacts(country),
   start,
   e,
   effects,
@@ -77,8 +81,8 @@ export function beginDealings({
   const buysAbroad = (): number =>
     Math.exp(sumOfWorth({ ...worthNow, prices: 0 }) + (worthNow.pricesApart ?? 0));
   const onePrice = {
-    exports: oneWorldPrice(country, 'world_price_share_exports'),
-    imports: oneWorldPrice(country, 'world_price_share_imports'),
+    exports: oneWorldPrice(country, 'world_price_share_exports', inputs),
+    imports: oneWorldPrice(country, 'world_price_share_imports', inputs),
   };
   /** What companies gain this month because its money is worth more, dollars a year. */
   let gained = 0;
@@ -104,8 +108,8 @@ export function beginDealings({
       ? homePrice
       : Math.exp(others.worthTold().prices + (whenParted?.prices ?? 0));
   const rateOnDebt = clamp(fact('interest_rate_debt'), 0, 1);
-  const ownedIn = sharesOf(country, 'foreign_owned_in_currency', moneyCode);
-  const owedIn = sharesOf(country, 'foreign_owed_in_currency', moneyCode);
+  const ownedIn = sharesOf(country, 'foreign_owned_in_currency', moneyCode, inputs);
+  const owedIn = sharesOf(country, 'foreign_owed_in_currency', moneyCode, inputs);
   const account = beginAccount({
     gdp: gdp0,
     exports: start.exports,
@@ -113,19 +117,26 @@ export function beginDealings({
     kept,
     onePrice,
     moves: e.tradeInTheEnd,
-    earnsLessGrowth: yieldLessGrowth(country, 'foreign_assets_share_gdp', ownedIn) ?? 0,
+    earnsLessGrowth: yieldLessGrowth(country, 'foreign_assets_share_gdp', ownedIn, inputs) ?? 0,
     // Where nobody publishes what foreigners get, what the state pays on its debt stands for it.
     paysLessGrowth:
-      yieldLessGrowth(country, 'foreign_liabilities_share_gdp', owedIn) ??
-      rateOnDebt -
-        (factOf(country, 'trend_growth_real')?.value ?? 0) -
-        (factOf(country, 'trend_growth_prices')?.value ?? 0),
-    owns: timesOf((factOf(country, 'foreign_assets_share_gdp', 'all')?.value ?? 0) * gdp0, ownedIn),
-    owes: timesOf(
-      (factOf(country, 'foreign_liabilities_share_gdp', 'all')?.value ?? 0) * gdp0,
-      owedIn,
-    ),
+      yieldLessGrowth(country, 'foreign_liabilities_share_gdp', owedIn, inputs) ??
+      rateOnDebt - inputs.or(0, 'trend_growth_real') - inputs.or(0, 'trend_growth_prices'),
+    owns: timesOf(inputs.or(0, 'foreign_assets_share_gdp', 'all') * gdp0, ownedIn),
+    owes: timesOf(inputs.or(0, 'foreign_liabilities_share_gdp', 'all') * gdp0, owedIn),
   });
+  const { heldTo } = currency;
+  const reserves =
+    heldTo === undefined
+      ? undefined
+      : beginReserves(inputs.or(0, 'trend_growth_real') + inputs.or(0, 'trend_growth_prices'));
+  /** What the other bank pays: as the run says, else as it stands today. */
+  const rateThere = (month: number): number | undefined => {
+    const there = abroad?.bank?.heldTo;
+    const today = there?.rate ?? factOf(country, 'policy_rate_abroad')?.value;
+    return today === undefined ? undefined : today + (there?.change[month] ?? 0);
+  };
+  let holding: HoldingNow | undefined;
   const worthTold = (): WorthTold => {
     const { interest, homePrices, heldBack } = told();
     const asks =
@@ -155,8 +166,10 @@ export function beginDealings({
   };
   const { kind: moneyKind } = currency;
   // Only a bank that is known to have done it when its rate was near zero, and no more a year than it bought then.
-  const bought = factOf(country, 'money_held_down_bought')?.value ?? 0;
-  const soldToHold = factOf(country, 'money_held_down', 'yes') === undefined ? 0 : bought;
+  const soldToHold =
+    factOf(country, 'money_held_down', 'yes') === undefined
+      ? 0
+      : inputs.or(0, 'money_held_down_bought');
   /**
    * What happens everywhere moves the prices, the trade and the debts of the others alike. Only what came between this country and them
    * since their banks could no longer do the same moves its money.
@@ -181,7 +194,11 @@ export function beginDealings({
     };
   };
   const worthAlone = (): WorthNow => {
-    if (probe?.others || (moneyKind !== 'target' && moneyKind !== 'none')) {
+    if (
+      probe?.others ||
+      currency.heldTo !== undefined ||
+      (moneyKind !== 'target' && moneyKind !== 'none')
+    ) {
       return NOTHING_MOVED;
     }
     const ours = alone ? worthTold() : againstOthers(worthTold());
@@ -231,6 +248,19 @@ export function beginDealings({
       byMoney: gained,
       weigh: weighNow,
     });
+    if (reserves !== undefined) {
+      reserves.step({
+        surplus: account.surplus(),
+        room: account.room,
+        dearer: Math.log(buysAbroad()),
+      });
+      const there = rateThere(month);
+      // Where nobody publishes its own rate, what holding costs isn't known, and nothing is booked.
+      holding =
+        currency.rate === undefined || there === undefined
+          ? NOTHING_HELD
+          : holdingNow(reserves.bought(), { here: currency.rate + told().change, there });
+    }
   };
 
   return {
@@ -242,6 +272,9 @@ export function beginDealings({
     worthTold,
     importsInSlump,
     trade,
+    /** What the bank brings the state by holding its money, and pays here for it, after the last month. Absent where it holds none. */
+    holding: (): HoldingNow | undefined => holding,
+    bought: (): number => reserves?.bought() ?? 0,
     worthNow: (): WorthNow => worthNow,
     /** What the money is worth this month. In a run of the world it is held against all others, else against others that stand still. */
     worth: (month: number): number => {

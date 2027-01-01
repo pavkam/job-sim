@@ -276,6 +276,11 @@ export const guinea = countryModel({
     inflationThisYear: by.money.inflationThisYear.of(0.06333, 2026, {
       note: 'From December to December: 6.9%',
     }),
+    mayLeave: measured(
+      share({ rationed: 1 }),
+      from.usStateClimateGin.at('“it is difficult to obtain foreign exchange in Guinea”', 2025),
+      method.moneyMayLeave,
+    ),
   },
 
   banks: {

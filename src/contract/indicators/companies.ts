@@ -420,6 +420,14 @@ export const COMPANIES = [
     what: 'Money with which the middle business of this kind without employees was started',
   },
   {
+    id: 'own_business_start_work',
+    unit: 'months',
+    by: '',
+    topic: 'economy',
+    need: 'app',
+    what: 'Months of work before a new business sells something for the first time',
+  },
+  {
     id: 'employer_start_money',
     unit: 'usd',
     by: 'sector',

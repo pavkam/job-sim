@@ -348,6 +348,7 @@ export const slovakia = countryModel({
     }),
     inflationThisYear: by.money.inflationThisYear.of(0.03644, 2026),
     targetSince: by.money.targetSince.of(2009, 2009),
+    aim: by.money.aim.ecbFx.of({ market: 1 }, 2026),
     heldDown: by.money.heldDown.ecbInterventions.of({ no: 1 }, 2022),
   },
 

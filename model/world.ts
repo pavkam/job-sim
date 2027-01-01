@@ -1817,6 +1817,18 @@ export const wholeWorld: World = {
         ),
       ),
     ),
+    ownBusinessStartWork: estimated(
+      months(2.5),
+      method.startWork,
+      from.kfwStarts2013.at(
+        'Page 8 of the file: founders prepare hard for just under two and a half months on average',
+        2012,
+        'Asked in Germany, of people who did start. The same for every country and every kind of business, because nobody publishes it by either',
+      ),
+    ).between(
+      { low: 1, high: 9 },
+      'Low: most founders in Germany (56%) prepare hard for a month at most. High: from the first idea to the start of a full-time business it takes nine months there on average',
+    ),
     costRent: joined(
       estimated(
         share(

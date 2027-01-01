@@ -371,6 +371,15 @@ export const sweden = countryModel({
     inflationThisYear: by.money.inflationThisYear.of(0.011, 2026, {
       note: 'From December to December: 1.7%',
     }),
+    aim: measured(
+      share({ market: 1 }),
+      from.riksbankFloating.at(
+        '“a floating exchange rate means that its value is freely determined on the market”',
+        2019,
+        'In January 2016 it made ready to step in, because a dearer krona would have held prices down',
+      ),
+      method.moneyAim,
+    ),
     heldDown: by.money.heldDown.imfInterventionsMoneyHeldDown.of({ no: 1 }, 2022, {
       note: 'Its rate was near zero from 2009-04 to 2010-08 and from 2014-07 to 2022-06. It bought 0.9% and -0.3% of GDP a year. In January 2016 it took the decision that would have let it buy',
     }),

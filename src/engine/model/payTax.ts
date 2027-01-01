@@ -5,6 +5,7 @@
  * Nobody earns the average of their group. So each step takes its part of what the people of each occupation earn above it, with pay
  * inside an occupation spread like a lognormal curve (pay_spread_within), as in earnings.ts.
  */
+import { readFacts, type ReadFacts } from './readFacts';
 import { factOf, GROUP_IDS, type Country, type IndicatorId, type Taxonomy } from '../../contract';
 import { belowNormal, sumOf } from './numbers';
 
@@ -69,6 +70,7 @@ function stepsOf(country: Country, from: IndicatorId, rate: IndicatorId): Step[]
 }
 
 export interface PayTaxSetup {
+  readonly inputs?: ReadFacts;
   readonly country: Country;
   readonly taxonomy: Taxonomy;
   /** People at work and the labour income of one of them, by group. */
@@ -107,8 +109,9 @@ export function payTaxOf(setup: PayTaxSetup): PayTax {
     };
   }
 
-  const spread = factOf(country, 'pay_spread_within')?.value ?? 0;
-  const inside = GROUP_IDS.map(group => kindsOf(country, taxonomy, group));
+  const inputs = setup.inputs ?? readFacts(country);
+  const spread = inputs.or(0, 'pay_spread_within');
+  const inside = GROUP_IDS.map(group => kindsOf(inputs, taxonomy, group));
   /**
    * Labour income holds what companies pay on top of pay, and the rates are for pay without it. `pay` is that part of labour income,
    * the same for everybody. The steps are measured in the pay of a full-time employee, `full`. Where nobody says how much that is,
@@ -178,13 +181,22 @@ export function takenOf({ ofOne }: PayTax, kept: number): number | undefined {
 }
 
 /** The occupations of a group as at the start. All together they get the pay of the group. */
-function kindsOf(country: Country, taxonomy: Taxonomy, group: string): Kind[] {
+function kindsOf(inputs: ReadFacts, taxonomy: Taxonomy, group: string): Kind[] {
   const known = taxonomy.occupations.flatMap(({ id, group: own, parent }) => {
-    const people = factOf(country, 'employment_by_occupation', id)?.value ?? 0;
-    const ratio = factOf(country, 'pay_by_occupation', id)?.value ?? 0;
-    return own === group && parent === undefined && people > 0 && ratio > 0
-      ? [{ people, ratio }]
-      : [];
+    if (own !== group || parent !== undefined) {
+      return [];
+    }
+    // Surveys list only occupations they found. No record contributes no weight.
+    const people = inputs.optionalFact('employment_by_occupation', id) ?? 0;
+    if (!(people > 0)) {
+      return [];
+    }
+    const ratio = inputs.optionalFact('pay_by_occupation', id);
+    if (ratio === undefined) {
+      inputs.missing('pay_by_occupation', 'other occupations in the group');
+      return [];
+    }
+    return ratio > 0 ? [{ people, ratio }] : [];
   });
   const all = sumOf(known.map(({ people }) => people));
   const paid = sumOf(known.map(({ people, ratio }) => people * ratio));

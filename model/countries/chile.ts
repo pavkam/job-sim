@@ -361,6 +361,10 @@ export const chile = countryModel({
     inflationThisYear: by.money.inflationThisYear.of(0.03707, 2026, {
       note: note.inflationThisYear6,
     }),
+    aim: by.money.aim.bisPaper73.of({ calm: 1 }, 2013, {
+      at: '“has intervened the exchange market on a few exceptional occasions”',
+      note: 'Written in 2013 for the Bank for International Settlements, page 81. The bank may see it in another way today. It wanted to build up reserves and to calm the market',
+    }),
   },
 
   banks: {

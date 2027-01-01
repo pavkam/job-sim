@@ -302,6 +302,15 @@ export const bolivia = countryModel({
     inflationThisYear: by.money.inflationThisYear.of(0.12698, 2026, {
       note: 'From December to December: 14.2%',
     }),
+    mayLeave: measured(
+      share({ rationed: 1 }),
+      from.usStateClimateBol.at(
+        '“severe dollar shortages that began in early 2023 have made this increasingly difficult in practice”',
+        2025,
+        'The report describes the spring of 2025',
+      ),
+      method.moneyMayLeave,
+    ),
     lawfulAim: measured(
       share({ prices: 1 }),
       from.boliviaBankLaw.at(

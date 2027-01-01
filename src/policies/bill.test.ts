@@ -63,7 +63,22 @@ test.each(OFFERED.map(answer => answer.id))(
     const largest = Math.max(parts.paid, Math.abs(parts.tax), Math.abs(parts.prices));
     const near = (shown: number, real: number) =>
       expect(Math.abs(shown - real)).toBeLessThan(largest * 0.03);
-    near(parts.tax, delta('taxRevenue'));
-    near(parts.saved, -delta('welfareCost') - delta('healthCost') - delta('policingCost'));
+    const transfers = (run: typeof withIt) =>
+      run.metrics.budgetBalance.causes
+        .find(({ id }) => id === 'centralBank')!
+        .values.reduce((sum, v) => sum + v, 0) / 12;
+    near(parts.tax, delta('taxRevenue') + transfers(withIt) - transfers(without));
+    const bill = billOf(withIt, without);
+    expect(
+      Math.abs(bill.debt - (bill.paid - bill.back + bill.interest + bill.banks + bill.prices)) /
+        withIt.metrics.gdp.baseline,
+    ).toBeLessThan(1e-10);
+    near(
+      parts.saved,
+      -delta('welfareCost') -
+        delta('healthCost') -
+        delta('policingCost') -
+        delta('otherStateSpending'),
+    );
   },
 );

@@ -1,6 +1,6 @@
 import { countryModel } from '../kit/country';
 import { estimatedBy, withRest } from '../kit/estimate';
-import { joined, words } from '../kit/number';
+import { joined, measured, share, words } from '../kit/number';
 import * as method from '../methods';
 import { stillCurrency } from '../money/currency';
 import * as note from '../notes';
@@ -251,6 +251,15 @@ export const haiti = countryModel({
     inflationThisYear: by.money.inflationThisYear.of(0.21525, 2026, {
       note: 'From December to December: 16.0%',
     }),
+    mayLeave: measured(
+      share({ free: 1 }),
+      from.usStateClimateHti.at(
+        '“nor is there a cap on the amount that residents can transfer overseas”',
+        2025,
+        'Banks ask where large sums come from. Only cash is short',
+      ),
+      method.moneyMayLeave,
+    ),
   },
 
   banks: {

@@ -82,7 +82,7 @@ export function BillPanel({ run, policy, place, question }: Props) {
           {Math.abs(parts.tax) > 0 && (
             <tr>
               <th scope="row">
-                {parts.tax >= 0 ? 'Comes back as more tax' : 'Less tax'}
+                {parts.tax >= 0 ? 'More tax and other revenue' : 'Less tax and other revenue'}
                 {policy === 'profitTax' && ', the profit tax included'}
               </th>
               <td>{`${parts.tax >= 0 ? '−' : '+'}${money(parts.tax)}`}</td>
@@ -113,7 +113,9 @@ export function BillPanel({ run, policy, place, question }: Props) {
           {Math.abs(parts.prices) > 0 && (
             <tr>
               <th scope="row">
-                {parts.prices >= 0 ? 'Prices make debt weigh more' : 'Prices make debt weigh less'}
+                {parts.prices >= 0
+                  ? 'Prices and exchange rates make debt weigh more'
+                  : 'Prices and exchange rates make debt weigh less'}
               </th>
               <td>{`${parts.prices >= 0 ? '+' : '−'}${money(parts.prices)}`}</td>
             </tr>

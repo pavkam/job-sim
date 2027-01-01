@@ -308,6 +308,7 @@ export const cyprus = countryModel({
       note: 'From December to December: 5.0%',
     }),
     targetSince: by.money.targetSince.of(2008, 2008),
+    aim: by.money.aim.ecbFx.of({ market: 1 }, 2026),
     heldDown: by.money.heldDown.ecbInterventions.of({ no: 1 }, 2022),
   },
 

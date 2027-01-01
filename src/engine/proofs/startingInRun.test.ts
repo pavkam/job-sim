@@ -111,7 +111,9 @@ describe('starting for want of a job, in a run', () => {
   });
 
   // Accounting: limit 2 of the design. Where only the customers of others who work alone are shared, no company loses a dollar.
-  it('SR3 what newcomers earn, others who work alone and companies lose', async () => {
+  // Those from before are fewer or more than they would be. Where some gave up, what they earned is lost to them and companies may gain it.
+  // Where more go on, companies lose it and those from before may gain it. So never do both gain.
+  it('SR3 what newcomers earn, others who work alone and companies lose together', async () => {
     for (const { on, alone, seen } of CASES) {
       const run = await runOf(aiStory('USA'), undefined, on);
       const { values } = run.metrics.informalIncome;
@@ -121,12 +123,17 @@ describe('starting for want of a job, in a run', () => {
       for (let m = 1; m <= run.months; m++) {
         const all = values[m]!;
         expect(Math.abs(all - others![m]! - companies![m]!), `${seen}, month ${m}`).toBeLessThan(
-          1e-9 * (1 + all),
+          1e-9 * (1 + Math.abs(others![m]!) + Math.abs(companies![m]!)),
         );
-        expect(others![m]!, seen).toBeGreaterThanOrEqual(-1e-6 * all);
-        expect(companies![m]!, seen).toBeGreaterThanOrEqual(-1e-6 * all);
+        const more = run.ownWork!.still![m]! - run.ownWork!.people;
+        const loser = more > 0 ? companies![m]! : others![m]!;
+        expect(loser, `${seen}, month ${m}, ${more} more`).toBeGreaterThanOrEqual(
+          -1e-6 * (1 + all),
+        );
         if (alone) {
-          expect(Math.abs(companies![m]!), `${seen}, month ${m}`).toBeLessThan(1e-6 * (1 + all));
+          expect(Math.abs(companies![m]!), `${seen}, month ${m}`).toBeLessThan(
+            1e-6 * (1 + Math.abs(others![m]!)),
+          );
         }
       }
       // At any time, not at the end: by then none of them may be left.
@@ -143,9 +150,10 @@ describe('starting for want of a job, in a run', () => {
         own.push(run.ownWork!.earned.values[1]!);
         taken.push(cause(run, 'informalIncome', 'others')[1]!);
       }
-      // More or fewer may start than fall back on informal work by today's rule. Some have to, or this proves nothing.
-      expect(taken[0], seen).toBeGreaterThan(0);
-      expect(apart(own[1]! - own[0]!, taken[0]! - taken[1]!, taken[0]), seen).toBeLessThan(1e-6);
+      // More or fewer may start than fall back on informal work by today's rule. Something has to move, or this proves nothing.
+      const moved = Math.abs(taken[0]!);
+      expect(moved, seen).toBeGreaterThan(0);
+      expect(apart(own[1]! - own[0]!, taken[0]! - taken[1]!, moved), seen).toBeLessThan(1e-6);
     }
   });
 
@@ -337,6 +345,7 @@ describe('starting for want of a job, in a run', () => {
       const { neither, cantWait, benefits } = run.market();
       // Nobody has been without money for longer than since the benefits of the first ended, and the part only grows with the months.
       const most = cantWaitHere(country, TAXONOMY.occupations, 'as surveyed')!;
+      // But for those few who gave up their own work: nobody insured them.
       expect(sum(benefits, ends), seen).toBeGreaterThan(100 * sum(neither, ends - 1));
       GROUP_IDS.forEach((id, g) => {
         for (const after of [1, 3, 6, 12]) {
@@ -427,6 +436,35 @@ describe('starting for want of a job, in a run', () => {
       }
       // Where newcomers share only with others who work alone, no place sees them.
       expect(most > 1e-3, seen).toBe(!alone);
+    }
+  });
+
+  // Theory: free entry works both ways. The rule says how many go, and the run moves just these: they look for a job, so they are out of work
+  // until they find one. SR2, SR10 and SR12 hold for them too.
+  it('SR15 where jobs get better, people give up their own work and nobody begins', async () => {
+    const effects = await library.effects();
+    const country = await library.country('USA');
+    const quiet = emptyScenario('USA', 2027, 2036);
+    const story: Scenario = {
+      ...quiet,
+      groups: byGroup(id => ({
+        ...quiet.groups[id],
+        created: quiet.groups[id].created.map((_, year) => (year < 3 ? 0.02 : 0)),
+      })),
+    };
+    for (const { on, seen } of CASES) {
+      const run = beginRun(country, story, effects, TAXONOMY, undefined, { newRules: on });
+      for (let month = 1; month <= 48; month++) {
+        run.step(month);
+      }
+      const { ownStill, begun } = run.market();
+      const { ownWork, metrics } = run.finish(48);
+      const gone = ownWork!.people - ownWork!.still![48]!;
+      expect(gone, seen).toBeGreaterThan(0.001 * ownWork!.people);
+      expect(gone, seen).toBeLessThan(ownWork!.people);
+      expect(sum(begun, 48), seen).toBeLessThan(0.01 * gone);
+      expect(Math.min(...ownStill.map(still => still[48]!)), seen).toBeGreaterThan(0);
+      expect(metrics.employed.values[48]!, seen).toBeGreaterThan(metrics.employed.baseline);
     }
   });
 });

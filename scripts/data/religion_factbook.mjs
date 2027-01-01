@@ -5,6 +5,7 @@
 // Raw: one profile per country to data/raw/factbook/ (not in Git), parsed as JSON, never executed.
 // Writes data/facts/society_religion.csv, data/checks/society_religion.csv, data/sources/society_religion.csv
 // and data/methods/society_religion.csv. Run: node scripts/data/religion_factbook.mjs
+// It put some religions of sixteen countries in the wrong group: religion_names.mjs corrects them and has to run after it.
 import { mkdirSync } from 'node:fs';
 import { toCsv } from './lib/csv.mjs';
 import { fetchOpen } from './lib/download.mjs';

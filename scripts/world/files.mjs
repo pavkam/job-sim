@@ -137,6 +137,7 @@ export function filesOf(given, tools, tell = () => {}) {
     agreement: 'Agreement',
     arrangement: 'Arrangement',
     aim: 'MoneyAim',
+    leaving: 'MoneyLeaving',
     lawful: 'LawfulAim',
     decider: 'Decider',
     lever: 'Lever',

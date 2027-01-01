@@ -212,7 +212,7 @@ export const METRICS = [
     better: 'more',
     combine: 'sum',
     name: 'Everything else the state pays for',
-    what: 'Schools, roads, defence and the rest. The model keeps it as it is',
+    what: 'Schools, roads, defence and the rest. It stays as it is, but for what can’t be delivered',
   },
   {
     id: 'policyCost',

@@ -35,7 +35,7 @@ export const philippines = countryModel({
     }),
     deathsOfWorkingAge: estimatedBy(method.workingAgeDeathsFromAdultMortality),
     suicides: by.population.suicides.of(3.49, 2021),
-    beliefs: by.population.beliefs.of({ other: 0.108, christian: 0.827, muslim: 0.064 }, 2020, {
+    beliefs: by.population.beliefs.of({ other: 0.082, christian: 0.853, muslim: 0.064 }, 2020, {
       at: 'The World Factbook, edition of January 2026, east-n-southeast-asia/rp, People and Society: Religions',
       note: 'The Factbook lists: Roman Catholic 78.8%, Muslim 6.4%, Iglesia ni Cristo 2.6%, other Christian 3.9%, other 8.2%, none/unspecified <0.1 (2020 est.). We add up the groups it names into seven.',
     }),
@@ -304,6 +304,10 @@ export const philippines = countryModel({
     loansFollowTheRate: estimatedBy(method.loanRateFollows),
     inflationThisYear: by.money.inflationThisYear.of(0.05648, 2026, {
       note: 'From December to December: 6.7%',
+    }),
+    aim: by.money.aim.bisPaper73.of({ calm: 1 }, 2013, {
+      at: '“The role of the BSP in the FX market is principally to ensure orderly conditions in the market”',
+      note: 'Written in 2013 for the Bank for International Settlements, page 266. The bank may see it in another way today',
     }),
   },
 

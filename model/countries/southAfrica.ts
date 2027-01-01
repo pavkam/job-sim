@@ -35,10 +35,14 @@ export const southAfrica = countryModel({
     }),
     deathsOfWorkingAge: estimatedBy(method.workingAgeDeathsFromAdultMortality),
     suicides: by.population.suicides.of(22.3, 2021),
-    beliefs: by.population.beliefs.of({ other: 0.121, christian: 0.86, muslim: 0.019 }, 2015, {
-      at: 'The World Factbook, edition of January 2026, africa/sf, People and Society: Religions',
-      note: 'The Factbook lists: Christian 86%, ancestral, tribal, animist, or other traditional African religions 5.4%, Muslim 1.9%, other 1.5%, nothing in particular 5.2% (2015 est.). We add up the groups it names into seven.',
-    }),
+    beliefs: by.population.beliefs.of(
+      { other: 0.069, christian: 0.86, muslim: 0.019, unaffiliated: 0.052 },
+      2015,
+      {
+        at: 'The World Factbook, edition of January 2026, africa/sf, People and Society: Religions',
+        note: 'The Factbook lists: Christian 86%, ancestral, tribal, animist, or other traditional African religions 5.4%, Muslim 1.9%, other 1.5%, nothing in particular 5.2% (2015 est.). We add up the groups it names into seven.',
+      },
+    ),
     cameFrom: table.population.cameFrom.ZAF,
     netMigration: by.population.netMigration.of(0.00368, 2024),
   },
@@ -304,6 +308,10 @@ export const southAfrica = countryModel({
     loansFollowTheRate: estimatedBy(method.loanRateFollows),
     inflationThisYear: by.money.inflationThisYear.of(0.04402, 2026, {
       note: 'From December to December: 5.4%',
+    }),
+    aim: by.money.aim.bisPaper73.of({ calm: 1 }, 2013, {
+      at: '“stands ready to become involved in the foreign exchange market to smooth out abrupt adjustments”',
+      note: 'Written in 2013 for the Bank for International Settlements, page 323. The bank may see it in another way today',
     }),
   },
 

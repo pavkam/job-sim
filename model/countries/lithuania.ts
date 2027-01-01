@@ -306,6 +306,7 @@ export const lithuania = countryModel({
       note: 'From December to December: 7.7%',
     }),
     targetSince: by.money.targetSince.of(2015, 2015),
+    aim: by.money.aim.ecbFx.of({ market: 1 }, 2026),
     heldDown: by.money.heldDown.ecbInterventions.of({ no: 1 }, 2022),
   },
 

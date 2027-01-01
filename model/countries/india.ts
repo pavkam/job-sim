@@ -365,6 +365,10 @@ export const india = countryModel({
         'In the law since 2016',
       ),
     ),
+    aim: by.money.aim.bisPaper73.of({ calm: 1 }, 2013, {
+      at: '“intervenes occasionally, only for maintaining orderly conditions in the market by curbing excessive volatility”',
+      note: 'Written in 2013 for the Bank for International Settlements, page 170. The bank may see it in another way today',
+    }),
   },
 
   banks: {

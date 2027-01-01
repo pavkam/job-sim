@@ -1976,7 +1976,9 @@ export const moneyAim =
   'Held by the agreements of the countries with France, whose treasury guarantees that the francs can be changed into euros without limit';
 export const moneyAim2 =
   'One bank for all countries of the Eastern Caribbean dollar. We have not read their agreement, which may say the same';
-export const moneyAim3 = 'We have not read its law, which may say the same';
+export const moneyAim3 =
+  'One bank for all countries with the euro. It has stepped in twice, in 2000 and 2011';
+export const moneyAim4 = 'We have not read its law, which may say the same';
 export const foreignAssetsShareGdp =
   'A financial centre: much of this belongs to companies and funds that only pass money through.';
 export const foreignAssetsShareGdp2 =
