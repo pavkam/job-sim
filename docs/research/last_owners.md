@@ -25,6 +25,27 @@ Of what companies under foreign control earn in a country, the part that belongs
 - **Some chains end in a holding or a fund.** Luxembourg, the Netherlands and others are the last owner in the books more often than in life. Their rows say so.
 - **What is secret** is in "other": 31% in Cyprus, 28% in Portugal, 15% in Switzerland, under 13% elsewhere.
 
+## A test of looking through the first owner
+
+On 1 January 2027 we set aside the last-owner shares of all 37 countries and used only the [IMF direct investment positions](https://api.imf.org/external/sdmx/2.1/data/IMF.STA,DIP/) already in the country files. The country on each row is the **investor**. Collect the rows pointing into a host, then divide each positive position by their sum. The investor's residual for unnamed destinations cannot be assigned to any host. Negative positions describe debt in the other direction and cannot be weights. There are 2,950 positive named pairs, 2,802 from 2025 and the rest from 2023–24.
+
+Use the 20 intermediaries already identified in `scripts/data/economy_direct_investment.mjs`. For each such investor, pass its share on once in proportion to the positive positions pointing into it. Leave all other investors alone. Put a share that comes back to the host in the residual, as in the last-owner comparison. One step avoids following circles forever. This assumes all the intermediary's stake passes through, an extreme assumption.
+
+For each host, compare the two distributions over all named owners and the residual after normalising rounding. Half the sum of absolute differences is the fraction attributed to the wrong owner. No target shares enter either prediction.
+
+| Check | Immediate owners, median error | One step, median error | Hosts closer |
+| --- | ---: | ---: | ---: |
+| 32 profit comparisons | 48.2% | 36.9% | 28 |
+| 5 investment comparisons | 26.8% | 35.2% | 4 |
+| All 37 | 47.7% | 36.5% | 32 |
+| Treat every unreported name as part of the residual | 41.5% | 31.7% | 31 |
+
+The five that get worse are Bosnia and Herzegovina, Japan, Latvia, Poland and Spain. The median for the five investment comparisons also worsens, even though four individual errors fall. In Ireland the US share moves from 35.7% to 47.3%, still far below 82.25% of profits.
+
+**How wide a range?** Take each host's largest absolute error for any one owner. The 35th of the 37 ordered errors is 30.2 percentage points after the extra step. As a sensitivity check, put that much on each side of an estimate, bounded by 0% and 100%. For example, the US share of inward positions in India after one step is 17.7%, with a range from zero to 47.9%. This is an empirical allowance. The test countries are mostly European, so a 95% guarantee elsewhere would be unwarranted.
+
+The comparison supports testing this as an estimate for the 66 other hosts with at least seven named positive investors, the minimum in the reference set. The other 74 have fewer, and 38 have at most two. A missing inward position, a holding company's own business, different years and the gap between profits and asset values can all matter.
+
 ## Still open
-- **Singapore, Hong Kong, the United Kingdom, Korea, Mexico, China, India and others** publish no last owner that we may read. Their first owners stand in `owns_companies_in`, from the IMF.
+- **Singapore, Hong Kong, the United Kingdom, Korea, Mexico, China, India and others** have no matching last-owner distribution in our records. Their first owners stand in `owns_companies_in`, from the IMF.
 - **The American bureau (BEA)** has both sides of American ownership. Its table server refuses programs, so a person has to fetch those tables.

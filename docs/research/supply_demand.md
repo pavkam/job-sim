@@ -40,7 +40,7 @@ For each kind of business apart, see [demand_by_kind.md](demand_by_kind.md).
 | **What stops it falling?** | Minimum pay, contracts, pay set by the state | Few cuts in money (`pay_never_cut`). No minimum pay by law, no pay set by the state | missing |
 | **What does lower pay do?** | More care is bought, and carers spend less | Carers spend less, and all kinds hire more by one number. No kind gets cheaper to buy by itself | missing |
 
-What is known about care is in [care_work.md](care_work.md).
+[The evidence on care](care_work.md) covers hiring, pay and out-of-pocket prices. Separate checks compare [how purchases change when prices rise](food_prices.md) and [what nearby competitors do to prices](local_prices.md).
 
 ## The whole economy: markets and decisions that are nowhere
 

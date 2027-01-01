@@ -37,6 +37,8 @@ What it can't say: only securities are counted, not loans. Low-income countries 
 
 So a change of rates reaches Portugal's or Austria's budget faster in the first year than the model says, and Poland's or Czechia's more slowly. Two reasons are possible and we can't tell them apart: the IMF's years are of securities only, while states also owe loans and savings certificates, and an average doesn't say how the dates are spread. No number was changed for it. The part that falls due would be the better number for the first year where it is published. Of the countries whose years are our estimate, Rwanda, Honduras and Costa Rica have much less falling due than estimated (6%, 7% and 5% against 14%), Mauritius more (27% against 13%). Korea and Bangladesh are left out: the securities and loans they report are less than 60% of their public debt.
 
+[Which public debt falls due in the first year?](debt_due.md) reconciles the 44 comparisons, identifies the eight missing checks and separates renewals of the starting balance from renewals of new loans.
+
 ## How much of the debt pays the rate of the day (`state_debt_floating`)
 Made by `scripts/data/state_floating.mjs`. Four countries, each from its own debt office or central bank, 2026:
 
