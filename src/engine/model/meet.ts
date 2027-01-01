@@ -61,6 +61,15 @@ function mend(undo: Table, moved: readonly number[], closed: readonly number[]):
   });
 }
 
+/** The last finite trial allows a caller with a more specific bracket to retry a difficult corner. */
+export class DidNotMeet extends Error {
+  readonly trial: readonly number[];
+  constructor(trial: readonly number[], distance: number) {
+    super("What is believed and what comes out don't meet, " + String(distance) + ' apart');
+    this.trial = trial;
+  }
+}
+
 /** What one search leaves to the next: which step closes which gap. */
 export interface Kept {
   undo?: Table;
@@ -113,7 +122,7 @@ export function meet(
     }
   }
   if (!(size(gap) <= NEAR)) {
-    throw new Error(`What is believed and what comes out don't meet, ${size(gap)} apart`);
+    throw new DidNotMeet(x, size(gap));
   }
   return x;
 }

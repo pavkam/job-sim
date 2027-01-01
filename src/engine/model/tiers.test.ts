@@ -1,5 +1,15 @@
 import { expect, test } from 'vitest';
-import { GROUP_IDS, causesAt, emptyScenario, yearCount, type Run } from '../../contract';
+import { salesOf } from './tiers';
+import { explainRun } from '../explain';
+import {
+  biggestCut,
+  BUYER_NAMES,
+  GROUP_IDS,
+  causesAt,
+  emptyScenario,
+  yearCount,
+  type Run,
+} from '../../contract';
 import { EXAMPLE_EFFECTS, exampleCountry, exampleRun } from '../example';
 
 /** A tenth of all jobs over four years. */
@@ -52,4 +62,62 @@ test('in a slump expensive restaurants lose more than cheap ones, and the reason
   const names = causesAt(higher, usa!.months).map(({ name }) => name);
   expect(names).toContain('Buyers go to the cheap places instead');
   expect(names).toContain('Professionals spend less here');
+});
+
+test('delivered sales and all their causes agree in each industry and across the two price tiers', () => {
+  let limited = 0;
+  let error = 0;
+  const constrained = exampleRun(exampleCountry('USA'), { ...runs[0]!.scenario, outputKept: 0 });
+  for (const run of [...runs, constrained]) {
+    for (const sector of run.sectors) {
+      const orders = salesOf(run, sector.id)!;
+      const share = EXAMPLE_EFFECTS.find(
+        one => one.id === 'tier_basic_share_' + sector.id,
+      )?.default;
+      for (let m = 0; m <= run.months; m++) {
+        const sum = orders.causes.reduce((total, row) => total + row.values[m]!, 1);
+        error = Math.max(error, Math.abs(sum - sector.sales[m]!));
+        if (sector.tiers && share !== undefined) {
+          const { basic, higher } = sector.tiers;
+          const together = basic.values[m]! * share + higher.values[m]! * (1 - share);
+          error = Math.max(error, Math.abs(together - sector.sales[m]!));
+          if (run.customers!.orders[run.sectors.indexOf(sector)]![m]! > sector.sales[m]! + 1e-8) {
+            limited++;
+          }
+        }
+      }
+    }
+  }
+  expect(error).toBeLessThan(1e-10);
+  expect(limited).toBeGreaterThan(0);
+});
+
+test('the explanation of sales and employment names the group that cut the most at those businesses', () => {
+  const run = runs[0]!;
+  const country = exampleCountry('USA');
+  const month = run.months;
+  const sources = { records: {}, library: { sources: {}, methods: {}, equations: {} } };
+  const id = 'food_service';
+  const buyer = biggestCut(run, month, { sector: id })!;
+  const why = explainRun(
+    country,
+    run,
+    { kind: 'simulated', scenario: run.scenario, month, figure: { of: 'sectorSales', id } },
+    EXAMPLE_EFFECTS,
+    sources,
+  );
+  expect(why.what).toContain(BUYER_NAMES[buyer]);
+  expect(why.causes.find(c => c.cause.id === buyer)!.amount).toBeLessThan(0);
+  expect(why.effects.some(effect => effect.id.startsWith('spending_cut_'))).toBe(true);
+  const group = biggestCut(run, month, { group: 'services' })!;
+  const jobs = explainRun(
+    country,
+    run,
+    { kind: 'simulated', scenario: run.scenario, month, figure: { of: 'people', id: 'services' } },
+    EXAMPLE_EFFECTS,
+    sources,
+  );
+  expect(jobs.what).toContain(BUYER_NAMES[group]);
+  expect(biggestCut(run, 0)).toBeUndefined();
+  expect(biggestCut(run, month, { sector: 'missing' })).toBeUndefined();
 });

@@ -13,9 +13,13 @@ import { beyondNormal } from './staffing';
 import type { StateStaff } from './stateStaff';
 import { basicPartOf, splitTiers, type Tier, type TierSales } from './tiers';
 
+import type { Markets } from './markets';
+
 const GROUPS = 8;
 
 export interface OutputSetup {
+  readonly markets?: Markets | undefined;
+  readonly buysAbroad: () => number;
   readonly byCapital?: boolean;
   readonly start: Start;
   readonly sectors: Start['sectors'];
@@ -35,6 +39,8 @@ export interface OutputSetup {
   /** Written here: sales of each sector against the start, and what each sector makes by month. */
   readonly sales: Float64Array;
   readonly sectorSales: readonly Float64Array[];
+  readonly orders: readonly Float64Array[];
+  readonly changes: readonly Float64Array[];
   /** Cheap and dear places where they are known. Written here: their sales by month, each against its own at the start. */
   readonly tiers: readonly Tier[];
   readonly tierSales: readonly { readonly basic: TierSales; readonly higher: TierSales }[];
@@ -78,7 +84,13 @@ export interface OutputSetup {
 
 export interface Output {
   /** `byMoney`: what companies gain on what they buy and sell abroad because the country's money is worth more. */
-  step(month: number, wanted: Wanted, now: PeopleNow, book: Book, byMoney?: number): void;
+  step(
+    month: number,
+    wanted: Wanted,
+    now: PeopleNow,
+    book: Book,
+    byMoney: (lost: number) => number,
+  ): void;
   /** Pay that companies saved last month on what they still made, less what the machines cost them, dollars a year. */
   savedPay(): number;
   /** The same by kind of business. */
@@ -135,6 +147,7 @@ export const gapOf = (people: number, capital: number, made: number): number =>
 export function beginOutput(setup: OutputSetup): Output {
   const { industries, outputKept } = setup;
   const output = new Float64Array(setup.sectors.count).fill(1);
+  const potential = setup.markets && { available: output.slice(), usual: output.slice() };
   const at: SectorWork = { work: 0, missing: 0, extra: 0, grown: 0, perPerson: 1, lessDone: 0 };
   const made: Made = { output: 1, less: 0, more: 0, growth: 0, undone: 0 };
   const state = {
@@ -174,7 +187,13 @@ export function beginOutput(setup: OutputSetup): Output {
       ? lostFrom[s]![month]! / wentFrom[g]!
       : (employed?.takesMore(s, g) ?? 1);
 
-  function step(month: number, wanted: Wanted, now: PeopleNow, book: Book, byMoney = 0): void {
+  function step(
+    month: number,
+    wanted: Wanted,
+    now: PeopleNow,
+    book: Book,
+    byMoney: (lost: number) => number,
+  ): void {
     lostFrom?.forEach((gone, s) => {
       for (let g = 0; g < GROUPS; g++) {
         wentFrom[g] = s === 0 ? 0 : wentFrom[g]!;
@@ -183,11 +202,16 @@ export function beginOutput(setup: OutputSetup): Output {
         }
       }
     });
+    setup.changes.forEach((line, b) => {
+      line[month] = wanted.byBuyer[b]!;
+    });
     const toInformal = madeHere > 0 ? wanted.informalNet / (setup.gdp0 * madeHere) : 0;
     const { byJobless, byPay, byHomes, byPolicy, byRate, wantedSpending } = wanted;
     const { bySales, byBanks, byTax, lostAbroad, byRateInvesting, byHomesNew, byHomesRepair } =
       wanted;
     const { byPrices, byDebts } = wanted;
+    const border = setup.markets?.border;
+    const absent = border?.order(month, 1 - lostAbroad, setup.buysAbroad()) ?? 0;
     // Goods made here instead of bought abroad are those that cross borders, so they are taken to be of the kinds sold abroad.
     const instead0 = setup.start.exports > 0 ? wanted.replaced / setup.start.exports : 0;
     let saved = 0;
@@ -265,7 +289,9 @@ export function beginOutput(setup: OutputSetup): Output {
         (training / setup.gdp0) * setup.sectors.byTraining[s]! +
         (wanted.health / setup.gdp0) * sectors.byHealth[s]! +
         (wanted.policing / setup.gdp0) * sectors.byPolicing[s]!;
-      return { move, bought, instead };
+      const value = gdp * setup.sectors.valueAdded[s]!;
+      const gone = border && value > 0 ? border.records[s]!.away[month]! / value : 0;
+      return { move: move - gone, bought, instead };
     };
     const inCare = setup.childCare && askedOf(setup.childCare.sector);
     const care =
@@ -286,6 +312,7 @@ export function beginOutput(setup: OutputSetup): Output {
         : [asked.move, asked.bought];
       const ofCare = s === setup.childCare?.sector ? care : undefined;
       setup.sales[s] = ofCare?.sales ?? Math.max(0, 1 + move);
+      setup.orders[s]![month] = setup.sales[s]!;
       const t = tierAt.get(s) ?? -1;
       const tier = setup.tiers[t];
       if (tier) {
@@ -405,6 +432,10 @@ export function beginOutput(setup: OutputSetup): Output {
       const rebuilt = setup.placesOpen ? Math.min(less, growth) : 0;
       capacityRebuilt += setup.sectors.valueAdded[s]! * rebuilt;
       const people = 1 - less + rebuilt + more - undone;
+      if (potential) {
+        potential.available[s] = Math.max(0, 1 - less + growth + more - undone);
+        potential.usual[s] = people;
+      }
       gap += setup.sectors.valueAdded[s]! * gapOf(people, wanted.capital[s]!, output[s]!);
       unmade += setup.sectors.valueAdded[s]! * (setup.sales[s]! - people);
       spare +=
@@ -417,6 +448,62 @@ export function beginOutput(setup: OutputSetup): Output {
         setup.sales[s]! > 0 ? (output[s]! * setup.jobSales[s]!) / setup.sales[s]! : output[s]!;
     }
     // Who moved on can't also fill the old place. Only places without customers are empty, so what is made doesn't change.
+    const stateBuysLess = care ? stateCut + care.stateKeeps : stateCut;
+    const government =
+      setup.start.state - stateBuysLess * setup.gdp0 + training + wanted.health + wanted.policing;
+    const household = Math.max(0, setup.start.consumption + wantedSpending);
+    const capital = Math.max(0, investment + homes + bySales + byBanks + byTax + byRateInvesting);
+    const exportOrders = setup.start.exports * (1 - lostAbroad);
+    // Keep the orders at the regular price in sales and jobSales. These are the customers
+    // who would return if a place opened or hired one more person.
+    const sale =
+      potential &&
+      setup.markets?.clear(month, setup.sales, potential.available, {
+        households: household,
+        investors: capital,
+        state: Math.max(0, government),
+        abroad: Math.max(0, exportOrders - absent),
+      });
+    if (sale && potential) {
+      for (let s = 0; s < sectors.count; s++) {
+        const share = sectors.valueAdded[s]!;
+        if (!(share > 0)) {
+          continue;
+        }
+        const regular = setup.sales[s]!;
+        const actual = sale.wanted[s]! / (share * gdp);
+        const before = output[s]!;
+        const after = Math.min(actual, potential.available[s]!);
+        const change = share * (actual - regular);
+        demandGdp += change;
+        unmade += change;
+        shortage += change - share * (after - before);
+        spare += share * (before - after);
+        const normal = potential.usual[s]!;
+        gap +=
+          share *
+          (gapOf(normal, wanted.capital[s]!, after) - gapOf(normal, wanted.capital[s]!, before));
+        output[s] = after;
+        setup.sectorSales[s]![month] = after;
+        setup.sectorJobSales[s]![month] =
+          regular > 0 ? (after * setup.jobSales[s]!) / regular : after;
+      }
+      shortage = Math.max(0, shortage);
+      spare = Math.max(0, spare);
+    }
+    const replacement = setup.markets?.replace(
+      month,
+      exportOrders - absent + (sale?.volume.abroad ?? 0),
+      sale,
+    );
+    if (replacement) {
+      // The buyer gets the order from an exporter here or a seller abroad. Neither adds
+      // output here. Only the unmet orders left after both can be seen as queues.
+      const less = Math.min(shortage, replacement.replaced / gdp);
+      shortage -= less;
+      demandGdp -= less;
+      unmade -= less;
+    }
     const moved =
       emptyPlaces > 0
         ? Math.min(
@@ -433,11 +520,8 @@ export function beginOutput(setup: OutputSetup): Output {
       worry: -(capacityUndone - now.lessDone * moved) * setup.gdp0,
     });
     // What can't be made or is destroyed is missing for all buyers, in proportion to what they still want.
-    const forHomes = Math.max(0, setup.start.consumption + wantedSpending);
-    const forInvestment = Math.max(
-      0,
-      investment + homes + bySales + byBanks + byTax + byRateInvesting,
-    );
+    const forHomes = Math.max(0, household + (sale?.volume.households ?? 0));
+    const forInvestment = Math.max(0, capital + (sale?.volume.investors ?? 0));
     // What the machines cost is no saving: it is paid to those who make and run them, at home or abroad.
     state.gap = gap;
     state.unmade = {
@@ -452,13 +536,10 @@ export function beginOutput(setup: OutputSetup): Output {
     };
     state.savedPay = saved - machines;
     state.machines = machines;
-    const stateBuysLess = care ? stateCut + care.stateKeeps : stateCut;
-    const forState =
-      setup.start.state - stateBuysLess * setup.gdp0 + training + wanted.health + wanted.policing;
-    const buyers = Math.max(
-      1,
-      forHomes + forInvestment + forState + setup.start.exports * (1 - lostAbroad),
-    );
+    const forState = government + (sale?.volume.state ?? 0);
+    const lostExports = border?.lostExports[month] ?? 0;
+    const forExports = exportOrders + (sale?.volume.abroad ?? 0) - lostExports;
+    const buyers = Math.max(1, forHomes + forInvestment + forState + forExports);
     const missingGoods = Math.min(buyers, shortage * setup.gdp0);
     // Less damage than usual lets suppliers fill outstanding orders, never sell more than was ordered.
     const atRisk = book.change('unrestCost', month);
@@ -472,6 +553,7 @@ export function beginOutput(setup: OutputSetup): Output {
       book.add('unrestCost', month, { chance, orders: damage - chance });
     }
     book.add('consumption', month, {
+      market: sale?.volume.households ?? 0,
       jobless: byJobless,
       pay: byPay,
       owners: wanted.byOwners,
@@ -494,6 +576,7 @@ export function beginOutput(setup: OutputSetup): Output {
       unrest: (-damage * forHomes) / buyers,
     });
     book.add('investment', month, {
+      market: sale?.volume.investors ?? 0,
       sales: bySales,
       homes: homes - (wanted.buildByValue ?? 0),
       newHomes: wanted.buildByValue ?? 0,
@@ -507,7 +590,28 @@ export function beginOutput(setup: OutputSetup): Output {
     // GDP is what is made. The same change by who buys it, so that each part is the number shown elsewhere.
     const notDelivered = (missingGoods + damage) / buyers;
     // A cut in orders has already saved the entire amount. Only additional purchases can fall short.
-    state.undelivered = notDelivered * (forState - wanted.health - Math.max(0, wanted.policing));
+    // Damage can also destroy priced goods. Return the extra money for that part to its buyer.
+    const filled =
+      damage > 0 && buyers > missingGoods ? Math.max(0, 1 - damage / (buyers - missingGoods)) : 1;
+    if (sale && setup.markets) {
+      setup.markets.settle(month, sale, filled, book.series.consumption.values[month]!);
+      const own = setup.markets.selfEmployed[month]!;
+      book.creditSale('labourIncome', month, own);
+      const people = sumOf(now.atWork) + sumOf(now.hiredByState);
+      book.creditSale('averagePay', month, people > 0 ? (own * setup.start.payPart) / people : 0);
+    }
+    if (setup.markets) {
+      // These orders never entered pull. Only exports delivered and paid for reach the foreign account.
+      setup.markets.trade[month] =
+        forExports * (1 - notDelivered) -
+        exportOrders +
+        setup.markets.buyers.abroad[month]! -
+        (border?.extraImports[month] ?? 0) -
+        (border?.premium[month] ?? 0);
+    }
+    state.undelivered =
+      notDelivered * (forState - wanted.health - Math.max(0, wanted.policing)) +
+      (sale?.paid.state ?? 0) * (1 - filled);
     book.add('healthCost', month, { ill: wanted.health, missing: -notDelivered * wanted.health });
     book.add('policingCost', month, {
       crime: wanted.policing,
@@ -516,11 +620,11 @@ export function beginOutput(setup: OutputSetup): Output {
     const byBuyer = {
       consumption: book.change('consumption', month),
       investment: book.change('investment', month),
-      abroad: -setup.start.exports * lostAbroad,
-      state: -stateBuysLess * setup.gdp0,
+      abroad: -setup.start.exports * lostAbroad + (sale?.volume.abroad ?? 0) - lostExports,
+      state: -stateBuysLess * setup.gdp0 + (sale?.volume.state ?? 0),
       health: wanted.health,
       policing: wanted.policing,
-      missing: -notDelivered * (forState + setup.start.exports * (1 - lostAbroad)),
+      missing: -notDelivered * (forState + forExports),
     };
     // What the state makes with the people it hired.
     const madeForState = sumOf(now.hiredByState) * setup.statePay;
@@ -538,12 +642,18 @@ export function beginOutput(setup: OutputSetup): Output {
       machines: -setup.machinesImported * (machines + machinesMore),
     });
     book.add('profits', month, {
+      // The rest of the price payment was earned by people who work for themselves.
+      market: setup.markets?.companies[month] ?? 0,
       sales: book.change('gdp', month) - madeForState - wanted.informalNet,
-      pay: madeForState + wanted.informalNet - book.change('labourIncome', month),
+      pay:
+        madeForState +
+        wanted.informalNet -
+        book.change('labourIncome', month) +
+        (setup.markets?.selfEmployed[month] ?? 0),
       policy: setup.cheaperHiring ? now.paidOut : 0,
       theft: -now.stolen,
       // Nobody here made it, so it isn't in GDP: it comes from those abroad.
-      moneys: byMoney,
+      moneys: byMoney(lostExports),
     });
   }
 

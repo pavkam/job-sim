@@ -6,6 +6,7 @@ export * from './policies';
 export * from './scenario';
 export * from './metrics';
 export * from './run';
+export * from './customers';
 export * from './prices';
 export * from './range';
 export * from './figures';

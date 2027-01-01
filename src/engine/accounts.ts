@@ -141,6 +141,8 @@ export function lendingOf(run: Run, month: number, bought: BoughtAtStart): Lendi
     part(run, 'gdp', 'policing', month);
   const both = forState + soldAbroad;
   const interestReceived = part(run, 'interestHere', 'abroad', month);
+  const border = run.markets?.border;
+  const paidAway = border && typeof border !== 'string' ? border.premium[month]! : 0;
   const propertyHere = run.distributions?.fromHere[month] ?? 0;
   const propertyAway = part(run, 'budgetBalance', 'property', month) - propertyHere;
   const undelivered = both > 0 ? (-part(run, 'gdp', 'missing', month) * forState) / both : 0;
@@ -156,7 +158,9 @@ export function lendingOf(run: Run, month: number, bought: BoughtAtStart): Lendi
       levy +
       transfers -
       of('consumption') -
-      of('investment'),
+      of('investment') -
+      (run.markets?.households[month] ?? 0) -
+      (run.markets?.investors[month] ?? 0),
     state: of('budgetBalance'),
     abroad: ['abroad', 'imports', 'machines', 'missing'].reduce(
       (sum, cause) => sum + part(run, 'gdp', cause, month),
@@ -165,7 +169,9 @@ export function lendingOf(run: Run, month: number, bought: BoughtAtStart): Lendi
         propertyAway +
         interestReceived -
         of('interestAbroad') +
-        part(run, 'profits', 'moneys', month),
+        part(run, 'profits', 'moneys', month) +
+        (run.markets?.abroad[month] ?? 0) -
+        paidAway,
     ),
     nobodyGets: {
       health:

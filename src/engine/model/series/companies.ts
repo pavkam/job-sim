@@ -5,6 +5,12 @@ import { TRADE, WORTH } from './facts';
 export const COMPANIES_CAUSES = {
   investment: [
     {
+      id: 'market',
+      up: 'Lower prices buy more machines and buildings',
+      down: 'Higher prices buy fewer machines and buildings',
+      effects: ['spending_put_off'],
+    },
+    {
       id: 'sales',
       // It can go up while sales are still down: capital that wore out in the slump is built up again.
       up: 'Companies build up machines and buildings that they lack',
@@ -184,6 +190,12 @@ export const COMPANIES_CAUSES = {
     },
   ],
   profits: [
+    {
+      id: 'market',
+      up: 'Buyers pay extra for goods in short supply',
+      down: 'Sellers discount goods left on their hands',
+      effects: ['spending_put_off'],
+    },
     {
       id: 'sales',
       up: 'Companies sell more',

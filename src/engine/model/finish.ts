@@ -153,7 +153,11 @@ export function finishRun(
       fellBack: plain(cut(fellBackOut)),
       alike: ownAlike,
     };
-  const all = currency.finish?.();
+  const baseMoney = currency.finish?.();
+  const all =
+    baseMoney && setting.markets
+      ? { ...baseMoney, priceLevel: setting.markets.prices(baseMoney.priceLevel) }
+      : baseMoney;
   const kinds = all && kindPrices?.finish(all.priceLevel, all.costLevel);
   const rules = setting.probe?.newRules;
   const missing =
@@ -222,6 +226,7 @@ export function finishRun(
     ...(setting.holders && { distributions: setting.holders.told(until) }),
     ...(homes.repayment && { privateLoans: homes.repayment.told(until) }),
     ...(setting.banks && { banks: setting.banks.told(until) }),
+    ...(setting.markets && { markets: setting.markets.told(until) }),
     ...(stateActs && { state: cannotPay <= until ? { cannotPayFrom: cannotPay } : {} }),
     ...(setting.ownHere && {
       owned: {
@@ -260,6 +265,19 @@ export function finishRun(
     }),
     informalPay: cut(informalPay),
     occupations: splitOccupations(country, taxonomy, people, scenario, employed?.ofGroup),
+    customers: {
+      changes: companies.changes.map(cut),
+      orders: companies.orders.map(cut),
+      // The starting arrays may be cached for another run. A worker can hand out only its own copies.
+      perDollar: setting.start.byBuyer.map(row => row.slice()),
+      nearJobs: setting.start.byBuyer.map(row =>
+        Float64Array.from(jobs0, (total, g) =>
+          total > 0
+            ? row.reduce((sum, part, s) => sum + part * (sectors.jobs[s * GROUPS + g]! / total), 0)
+            : 0,
+        ),
+      ),
+    },
     sectors: taxonomy.sectors.map(({ id }, s) => {
       const t = tiers.findIndex(({ sector }) => sector === s);
       const [tier, its] = [tiers[t], tierSales[t]];
@@ -269,8 +287,15 @@ export function finishRun(
         ...(tier &&
           its && {
             tiers: {
-              basic: tierSeries(tier, true, its.basic, cut),
-              higher: tierSeries(tier, false, its.higher, cut),
+              basic: tierSeries(tier, true, its.basic, cut, companies.orders[s]!, sectorSales[s]!),
+              higher: tierSeries(
+                tier,
+                false,
+                its.higher,
+                cut,
+                companies.orders[s]!,
+                sectorSales[s]!,
+              ),
             },
           }),
         people: inSectors[s]!,

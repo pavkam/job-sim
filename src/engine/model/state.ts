@@ -11,6 +11,11 @@ import type { StateDebt } from './stateDebt';
 import type { TaxesAtWork } from './taxation';
 
 export interface StateSetup {
+  readonly localSales?: {
+    readonly households: Float64Array;
+    readonly selfEmployed: Float64Array;
+    readonly imports: Float64Array | undefined;
+  };
   readonly property?: (month: number) => number;
   readonly interestReceived?: (month: number) => number;
   /** For experiments only: what the state no longer buys in a month, a share of GDP at the start a year. */
@@ -100,18 +105,29 @@ export function beginState(setup: StateSetup): State {
     state.instead = instead;
     state.importsMoved =
       imports + (setup.start.imports > 0 ? replaced / setup.start.imports - instead : 0);
+    // Replacement imports and the parts saved on cancelled exports enter the foreign
+    // account together with the missing export invoices. Do not book them again in byDemand.
+    const extra =
+      setup.start.imports > 0 ? (setup.localSales?.imports?.[month] ?? 0) / setup.start.imports : 0;
+    state.importsMoved += extra;
     const customsInstead =
-      setup.taxes.onImports(imports - instead) - setup.taxes.onImports(imports);
+      setup.taxes.onImports(imports - instead + extra) - setup.taxes.onImports(imports);
     book.add('taxOnPay', month, {
-      pay: setup.taxes.onPay(taxOnPay),
+      pay: setup.taxes.onPay(
+        taxOnPay + (setup.localSales?.selfEmployed[month] ?? 0) * setup.start.taxOnPay,
+      ),
       changed: taxOnPayHigher,
     });
-    const bought = Math.max(0, book.series.consumption.values[month]!);
+    const paidExtra = setup.localSales?.households[month] ?? 0;
+    const bought = Math.max(0, book.series.consumption.values[month]! + paidExtra);
     book.add('taxOnSpending', month, {
       changed: (built.atShop?.sales ?? 0) * bought,
       duties: (built.atShop?.customs ?? 0) * bought,
       spending:
-        setup.taxes.onSpending(book.change('consumption', month), setup.start.consumption) +
+        setup.taxes.onSpending(
+          book.change('consumption', month) + paidExtra,
+          setup.start.consumption,
+        ) +
         customs * wantedSpending,
       investment: customs * (homes + bySales + byBanks + byTax + byRateInvesting),
       abroad: -customs * lostAbroad * setup.start.exports,

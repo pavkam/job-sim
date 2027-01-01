@@ -40,6 +40,7 @@ import { lettingLacks, lettingOf } from '../lettingOf';
 import { beginStateStaff, madeByState } from '../stateStaff';
 import { beginGroupPay } from '../groupPay';
 import { payOfWorkLacks } from '../payOfWorkOf';
+import { beginMarkets } from '../markets';
 import { beginHomeMarket } from '../homeMarket';
 import { beginHolders } from '../incomeHolders';
 import { beginLending } from '../lending';
@@ -86,7 +87,7 @@ export function settingOf(given: Given) {
         bankLosses: bankTerms.credit * gdp0 * atStart.base.badLoans * bankTerms.yearlyLoss,
       }
     : atStart.base;
-  const book = new Book(base, months);
+  const book = new Book(base, months, !!probe?.newRules?.markets);
   const groupPay = GROUP_IDS.map((_, g) =>
     new Float64Array(months + 1).fill(income[g]! * start.payPart),
   );
@@ -417,6 +418,23 @@ export function settingOf(given: Given) {
     ...given,
     inputs,
     ...atStart,
+    markets:
+      probe?.newRules?.markets &&
+      beginMarkets(
+        {
+          country,
+          taxonomy,
+          start,
+          effects,
+          e,
+          inputs,
+          months,
+          care: childCare?.sector,
+          kept,
+          isolated: alone && given.abroad === undefined,
+        },
+        probe.newRules.markets,
+      ),
     saving: probe?.newRules?.savings ? inputs : undefined,
     homeMarket:
       probe?.newRules?.housing &&

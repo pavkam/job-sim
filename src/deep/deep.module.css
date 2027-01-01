@@ -318,6 +318,13 @@
   margin: 0;
 }
 
+.buyer {
+  margin: 0;
+  color: var(--on-deep);
+  font-size: var(--text-s);
+}
+
+.shown .buyer,
 .shown .theft {
   flex: 1;
   color: var(--on-deep);
@@ -359,6 +366,15 @@
     container: closer / size;
   }
 
+  .body:has(.business) {
+    padding-block: var(--space-2);
+    gap: var(--space-1);
+  }
+
+  .body:has(.business) .reason {
+    min-height: auto;
+  }
+
   .business {
     --row: clamp(
       18px,
@@ -369,6 +385,7 @@
 }
 
 .business ol {
+  height: 100%;
   margin: 0;
   padding: 0;
   list-style: none;

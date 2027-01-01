@@ -225,6 +225,9 @@ export function beginRun(
     askFor: (month, work, badLoans, money) => companies.askFor(month, work, badLoans, money, now),
     makeAndSell: (month, wanted) => {
       companies.makeAndSell(month, wanted, now);
+      if (setting.markets) {
+        labour.ownOut[month]! += setting.markets.selfEmployed[month]!;
+      }
       const started = soldByNewcomers(work?.informalNetIn, start);
       ownIncome?.step({
         // Newcomers sell to customers of this kind too, so for who shares them nothing is lost by that.

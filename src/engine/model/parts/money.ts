@@ -144,6 +144,7 @@ export function beginPrices(
     ...(probe?.newRules?.bankCounts && { unmade: () => made.unmade() }),
     seesInformal: probe?.newRules?.bankSees !== undefined,
     looksAhead: probe?.newRules?.bankPrices !== undefined,
+    ...(setting.markets && { marketInflation: setting.markets.inflation }),
     ...(setting.shopPrices && { shopPrices: setting.shopPrices }),
     ...(probe?.pricesTimes !== undefined && { pricesTimes: probe.pricesTimes }),
   });

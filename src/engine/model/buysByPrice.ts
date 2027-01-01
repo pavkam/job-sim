@@ -1,9 +1,9 @@
 /**
- * What households buy when each kind of purchase has a price of its own, what sellers ask, and the price where too little is made. A pure
- * part, not tied into a run yet. All against the start. The design: docs/model/price-by-kind.md. Equations: docs/model/equations.md,
+ * What households buy when each kind of purchase has a price of its own, what sellers ask, and the price where too little is made.
+ * All against the start. The design: docs/model/price-by-kind.md. Equations: docs/model/equations.md,
  * "Prices by kind".
  */
-import { meet } from './meet.ts';
+import { DidNotMeet, meet } from './meet.ts';
 
 export interface Purchase {
   /** The part of all spending but rent that goes to this kind at the start. */
@@ -104,12 +104,66 @@ export function pricesThatClear(
   least: readonly number[],
   made: readonly number[],
   wants: (prices: readonly number[]) => readonly number[],
+  /** How much a dollar extra on this input adds to the price its buyers see. */
+  weight?: readonly number[],
 ): readonly number[] {
+  // Search in the change to the final bill. A tiny supplier may need a large change in its
+  // own price to move that bill even a little. Only the units of the search change.
   const priceAt = (above: readonly number[]): number[] =>
-    above.map((one, k) => least[k]! * Math.exp(one));
-  const above = meet(
-    now => wants(priceAt(now)).map((want, k) => Math.max(0, now[k]! + Math.log(want / made[k]!))),
-    least.map(() => 0),
-  );
-  return priceAt(above);
+    above.map((one, k) =>
+      weight
+        ? least[k]! * Math.exp(Math.asinh(one / (least[k]! * weight[k]!)))
+        : least[k]! * Math.exp(one),
+    );
+  const next = (now: readonly number[]) =>
+    wants(priceAt(now)).map((want, k) => Math.max(0, now[k]! + Math.log(want / made[k]!)));
+  try {
+    return priceAt(
+      meet(
+        next,
+        least.map(() => 0),
+      ),
+    );
+  } catch (error) {
+    if (!(error instanceof DidNotMeet)) {
+      throw error;
+    }
+    // A very small supplier can reach every buyer through the same finished goods as a large one.
+    // The gradients then point almost the same way. Bracket each binding price in turn with the
+    // others held still, then solve together again with the same accuracy as the first time.
+    const above = error.trial.map(one => (Number.isFinite(one) ? Math.max(0, one) : 0));
+    for (let round = 0; round < 3; round++) {
+      for (let k = 0; k < above.length; k++) {
+        if (Math.abs(next(above)[k]! - above[k]!) <= NEAR) {
+          continue;
+        }
+        const tooLow = (by: number) => {
+          above[k] = by;
+          return wants(priceAt(above))[k]! > made[k]!;
+        };
+        let low = 0;
+        let high = Math.max(1, above[k]!);
+        if (!tooLow(0)) {
+          continue;
+        }
+        while (tooLow(high)) {
+          low = high;
+          high *= 2;
+          if (!Number.isFinite(Math.exp(high))) {
+            throw error;
+          }
+        }
+        while (high - low > NEAR * (1 + high)) {
+          const middle = (low + high) / 2;
+          if (tooLow(middle)) {
+            low = middle;
+          } else {
+            high = middle;
+          }
+        }
+        above[k] = high;
+      }
+    }
+    return priceAt(meet(next, above));
+  }
 }

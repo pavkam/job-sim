@@ -58,6 +58,13 @@ export function beginStateBooks(
   const interestReceived = (month: number): number =>
     setting.holders?.privateInterest[month] ?? setting.abroad?.interestReceived?.[month] ?? 0;
   const state = beginState({
+    ...(setting.markets && {
+      localSales: {
+        households: setting.markets.buyers.households,
+        selfEmployed: setting.markets.selfEmployed,
+        imports: setting.markets.border?.extraImports,
+      },
+    }),
     interestReceived,
     property: month => setting.holders?.state[month] ?? 0,
     undelivered,
@@ -116,7 +123,13 @@ export function beginStateBooks(
       const interest = setting.abroad?.interestReceived
         ? (setting.abroad.interestReceived[month] ?? 0) - state.interestSent()
         : 0;
-      dealings.trade(month, wanted.lostAbroad, machinesPaid, interest);
+      dealings.trade(
+        month,
+        wanted.lostAbroad,
+        machinesPaid,
+        interest,
+        setting.markets?.trade[month],
+      );
     },
   };
 }

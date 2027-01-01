@@ -5,6 +5,7 @@
  */
 import { existsSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
+import { asText } from '../data/lib/csv.mjs';
 import { findProblems, oldIn, OLD_YEARS, placesThatRun, uncheckedIn } from './check.ts';
 import { coverageOf } from './coverage.ts';
 import { readLists } from './data.ts';
@@ -42,7 +43,17 @@ function leftOver(): string[] {
   ];
   return [...folders, 'effects', 'ties', 'spans'].filter(name => {
     const folder = join(root, 'data', name);
-    return existsSync(folder) && readdirSync(folder).some(file => file.endsWith('.csv'));
+    return (
+      existsSync(folder) &&
+      readdirSync(folder).some(file => {
+        // The public occupation download must be a byte-for-byte export. Even a single
+        // independent edit is a stale table and must still fail the build.
+        if (name === 'taxonomy' && file === 'occupations.csv') {
+          return readFileSync(join(folder, file), 'utf8') !== asText('occupations');
+        }
+        return file.endsWith('.csv');
+      })
+    );
   });
 }
 

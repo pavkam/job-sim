@@ -54,6 +54,8 @@ export interface Start {
    * most (spending_elasticity_*), and each row moves GDP as much as before: only who loses the sales changes.
    */
   readonly byBuyer: readonly Float64Array[];
+  /** A change of each final purchase for a one percent change in household spending. */
+  readonly cuts: Float64Array;
   /**
    * By buyer as in byBuyer: how much more its lost dollar at restaurants falls on the cheap places than on those with table
    * service, against the average household (1 = alike). Above 1 a buyer gives up mostly cheap meals out, below 1 mostly the
@@ -276,7 +278,7 @@ function buyersOf(
   sectors: SectorStart,
   gdp: number,
   groupBands: readonly string[],
-): { byBuyer: readonly Float64Array[]; eatingOutTilt: readonly number[] } {
+): Pick<Start, 'byBuyer' | 'eatingOutTilt' | 'cuts'> {
   const ids = kinds.map(({ id }) => id);
   const bands: readonly string[] = BAND_IDS.filter(id => id !== 'top1');
   /** The tenth's budget in the kinds of the cuts, adding up to 1. Undefined where none is known. */
@@ -369,7 +371,12 @@ function buyersOf(
   };
   const top = bands.at(-1)!;
   const dollars = [...groupBands.map(band => lost.get(band)), lost.get(top), mixOf(lost)];
-  return { byBuyer: dollars.map(rowOf), eatingOutTilt: dollars.map(tiltOf) };
+  const allCuts = dollars.at(-1);
+  const changes = allCuts && bySector(allCuts);
+  const cuts = Float64Array.from(ids, (_, s) =>
+    average && changes && average[s]! > 0 ? changes[s]! / average[s]! : 1,
+  );
+  return { byBuyer: dollars.map(rowOf), eatingOutTilt: dollars.map(tiltOf), cuts };
 }
 
 /**

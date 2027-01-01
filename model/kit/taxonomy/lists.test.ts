@@ -1,3 +1,5 @@
+import { readFileSync } from 'node:fs';
+import { asText } from '../../../scripts/data/lib/csv.mjs';
 import { expect, it } from 'vitest';
 import { GROUP_IDS, GROUP_NAMES } from '../../../src/contract/ids';
 import { INDUSTRIES, OCCUPATIONS } from '../names';
@@ -47,4 +49,10 @@ it('each split of a budget balances to the precision of the recorded shares', ()
       0.0005 * parts.length + 1e-14,
     );
   }
+});
+
+it('the public occupation download is an exact export of the typed list', () => {
+  expect(
+    readFileSync(new URL('../../../data/taxonomy/occupations.csv', import.meta.url), 'utf8'),
+  ).toBe(asText('occupations'));
 });

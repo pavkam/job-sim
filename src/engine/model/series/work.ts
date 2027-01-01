@@ -129,6 +129,12 @@ export const WORK_CAUSES = {
   ],
   averagePay: [
     {
+      id: 'market',
+      up: 'People working for themselves earn more on each sale',
+      down: 'People working for themselves earn less on each sale',
+      effects: ['spending_put_off'],
+    },
+    {
       id: 'crowding',
       up: 'Fewer people compete for the same jobs',
       down: 'More people compete for the same jobs',
@@ -168,6 +174,12 @@ export const WORK_CAUSES = {
     },
   ],
   labourIncome: [
+    {
+      id: 'market',
+      up: 'People working for themselves receive higher prices',
+      down: 'People working for themselves discount what they sell',
+      effects: ['spending_put_off'],
+    },
     {
       id: 'jobs',
       up: 'More people have work',

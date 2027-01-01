@@ -1,6 +1,8 @@
 /** Everything behind a number, for the (i). */
 import {
   WORLD,
+  BUYER_NAMES,
+  biggestCut,
   factKey,
   factOf,
   BAND_NAMES,
@@ -56,6 +58,7 @@ import {
   USUAL_PRICES,
 } from './model/series/facts';
 import { prepare } from './model/start';
+import { salesOf } from './model/tiers';
 import { movesAt } from './moves';
 import { TAXONOMY } from './taxonomy';
 import { tracePovertyLine, type LawAtPay } from './traced';
@@ -539,7 +542,24 @@ export function explainRun(
       : isPriceLine(figure.id)
         ? run.money?.kinds?.[figure.id]
         : run.money?.[figure.id];
-  const tier = tierOf(run, figure);
+  const tier = figure.of === 'sectorSales' ? salesOf(run, figure.id) : tierOf(run, figure);
+  const group = figure.of === 'people' && isGroup(figure.id) ? figure.id : undefined;
+  const buyer = group
+    ? biggestCut(run, month, { group })
+    : figure.of === 'sectorSales'
+      ? biggestCut(run, month, { sector: figure.id })
+      : figure.of === 'metric' && figure.id === 'consumption'
+        ? biggestCut(run, month)
+        : undefined;
+  const customer = buyer
+    ? ' ' +
+      BUYER_NAMES[buyer] +
+      (group
+        ? ' account for the largest cut in household orders among working groups at the businesses where these workers started. This comparison weights each industry by how many of the group worked there.'
+        : figure.of === 'sectorSales'
+          ? ' cut their spending here the most of any working group.'
+          : ' cut their spending the most of any working group.')
+    : '';
   const causes =
     figure.of === 'metric'
       ? causesAt(run.metrics[figure.id], month)
@@ -594,7 +614,7 @@ export function explainRun(
     what: hasBill
       ? `${what.replace(/\.$/, '')}. What the chosen answer itself costs isn’t in it, that stands in its own bill`
       : since === undefined
-        ? what
+        ? what + customer
         : `${what} ${since}`,
     value,
     unit,
@@ -611,7 +631,7 @@ export function explainRun(
       ...[
         ...new Set([
           ...(worked === undefined ? own.facts : []),
-          ...(tier === undefined ? [] : WHO_BUYS),
+          ...(tier === undefined && !buyer ? [] : WHO_BUYS),
           ...(figure.of === 'earn' ? [] : FACTS[metric]),
           ...(hasArriving ? [ARRIVING] : []),
           ...(run.recipients?.profits && (figure.id === 'profits' || figure.id === 'consumption')
@@ -1004,7 +1024,7 @@ function pick(run: Run, figure: SimulatedFigure, isWorld: boolean): Picked {
     case 'sectorSales':
       return of(
         `Sales: ${nameOf(figure.id)}`,
-        'Yearly sales compared with the start, which is 100.',
+        'Yearly sales compared with the start, which is 100. What each working group cuts depends on how households with that income divide their spending. Orders include the work of suppliers.',
         'index',
         'gdp',
         run.sectors.find(({ id }) => id === figure.id)?.sales,

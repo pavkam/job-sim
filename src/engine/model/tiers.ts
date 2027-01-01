@@ -3,7 +3,7 @@
  * places pays more people (tier_jobs_ratio_*), so the same sales can keep fewer jobs when buyers move to cheap places
  * (trading_down_*), and fewer still when those who cut give up mostly the dearer meals out (Start.eatingOutTilt).
  */
-import { GROUP_IDS, type Cause, type GroupId, type Series } from '../../contract';
+import { GROUP_IDS, BUYER_NAMES, type Cause, type Run, type Series } from '../../contract';
 import { RENT, SPENDING_KINDS } from '../spendingKinds';
 import type { Effects } from './effects';
 import { BUYERS, EVERYONE, OWNERS } from './month';
@@ -95,22 +95,78 @@ export const tierSalesOf = (months: number): TierSales => ({
   toInformal: new Float64Array(months + 1),
 });
 
-const WHO: Readonly<Record<GroupId, string>> = {
-  farming: 'People in farming and fishing',
-  factory: 'People in factories',
-  trades: 'People in building and transport',
-  services: 'People in shops, food and hotels',
-  care: 'People in care, health and teaching',
-  office: 'People in office work',
-  knowledge: 'Professionals',
-  executive: 'Managers and lawmakers',
-};
-
 /** What households cut first, of the kinds of spending that reach this kind of business. */
 const cutsAt = (id: string): string[] =>
   [...SPENDING_KINDS]
     .filter(([kind, parts]) => kind !== RENT && parts.some(({ sector }) => sector === id))
     .flatMap(([kind]) => [`spending_cut_${kind}_lower`, `spending_cut_${kind}_upper`]);
+
+function purchases(
+  id: string,
+  by: readonly Float64Array[],
+  cut: (values: Float64Array) => Float64Array,
+): Cause[] {
+  const effects = cutsAt(id);
+  const spend = (who: string, key: string, b: number): Cause => ({
+    id: key,
+    up: who + ' spend more here',
+    down: who + ' spend less here',
+    values: cut(by[b]!),
+    effects,
+    from: 'consumption',
+    moves: 'same',
+  });
+  return [
+    ...GROUP_IDS.map((group, g) => spend(BUYER_NAMES[group], group, g)),
+    spend('Owners of companies', 'owners', OWNERS),
+    {
+      id: 'everyone',
+      up: 'Prices, interest and what homes and debts are worth leave everyone more to spend',
+      down: 'Prices, interest and what homes and debts are worth leave everyone less to spend',
+      values: cut(by[EVERYONE]!),
+      from: 'consumption',
+      moves: 'same',
+      effects: [],
+    },
+  ];
+}
+
+const filled = (values: Float64Array): Cause => ({
+  id: 'delivered',
+  up: 'Buyers switch to these goods as prices change',
+  down: 'Some orders could not be filled or buyers switched as prices changed',
+  values,
+  effects: [],
+});
+
+/** Put the causes together only when a reader asks, from the very dollars and shares
+ * used by the monthly calculation. Orders that cannot be met are not a cut by a buyer. */
+export function salesOf(run: Run, id: string): Series | undefined {
+  const c = run.customers;
+  const s = run.sectors.findIndex(row => row.id === id);
+  if (!c || s < 0) {
+    return undefined;
+  }
+  const values = run.sectors[s]!.sales;
+  const orders = c.orders[s]!;
+  const by = c.changes.map((line, b) => line.map(dollars => dollars * c.perDollar[b]![s]!));
+  const others = orders.map((order, m) => order - 1 - by.reduce((sum, row) => sum + row[m]!, 0));
+  return {
+    values,
+    baseline: 1,
+    causes: [
+      ...purchases(id, by, v => v),
+      {
+        id: 'others',
+        up: 'Other orders and switches between sellers add sales',
+        down: 'Other orders and switches between sellers take away sales',
+        values: others,
+        effects: [],
+      },
+      filled(values.map((value, m) => value - orders[m]!)),
+    ],
+  };
+}
 
 /** The sales of one tier with their causes, which add up to its change. */
 export function tierSeries(
@@ -118,7 +174,14 @@ export function tierSeries(
   isCheap: boolean,
   { values, by, moved, toInformal }: TierSales,
   cut: (values: Float64Array) => Float64Array,
+  orders: Float64Array,
+  actual: Float64Array,
 ): Series {
+  // The employment calculation already divides deliveries in the same proportion as
+  // orders. Apply that proportion to the sales displayed for the two price tiers too.
+  const sold = cut(values).map((value, m) =>
+    orders[m]! > 0 ? (value * actual[m]!) / orders[m]! : 0,
+  );
   const rest = values.map(
     (value, month) =>
       value -
@@ -143,22 +206,11 @@ export function tierSeries(
     ...(moves && { from: 'consumption' as const, moves }),
     values: cut(own),
   });
-  const spends = (who: string, name: string, own: Float64Array) =>
-    cause(name, `${who} spend more here`, `${who} spend less here`, own, cutsAt(id), 'same');
   return {
-    values: cut(values),
+    values: sold,
     baseline: 1,
     causes: [
-      ...GROUP_IDS.map((group, g) => spends(WHO[group], group, by[g]!)),
-      spends('Owners of companies', 'owners', by[OWNERS]!),
-      cause(
-        'everyone',
-        'Prices, interest and what homes and debts are worth leave everyone more to spend',
-        'Prices, interest and what homes and debts are worth leave everyone less to spend',
-        by[EVERYONE]!,
-        [],
-        'same',
-      ),
+      ...purchases(id, by, cut),
       cause(
         'moved',
         isCheap
@@ -185,6 +237,7 @@ export function tierSeries(
         rest,
         [],
       ),
+      filled(sold.map((v, m) => v - values[m]!)),
     ],
   };
 }

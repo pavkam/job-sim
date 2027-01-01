@@ -1,0 +1,54 @@
+id,name,group,isco08,level,parent,big_own,description
+farm_market,Crop and livestock farmers,farming,61,2,,0,Skilled farmers selling to the market.
+forest_fish,Forestry and fishing workers,farming,62,2,,0,"Skilled forestry, fishing and hunting for sale."
+subsistence,Subsistence farmers and fishers,farming,63,2,,0,Growing or catching food mainly for their own household.
+farm_labour,"Farm, forest and fishing labourers",farming,92,2,,0,"Unskilled hired work on farms, forests and boats."
+metal_mach,Metal and machinery workers,factory,72,2,,0,"Welders, machinists, mechanics, toolmakers and fitters."
+craft_print,Craft and printing workers,factory,73,2,,0,"Potters, glass makers, printers, precision instrument makers."
+food_garment,"Food, wood and garment trades",factory,75,2,,0,"Butchers, bakers, carpenters in workshops, tailors, upholsterers."
+plant_ops,Factory plant and machine operators,factory,81,2,,1,People who run machines in factories and processing plants.
+assemblers,Assemblers,factory,82,2,,1,People who assemble products on production lines.
+build_trades,Building trades,trades,71,2,,1,"Bricklayers, carpenters on site, roofers, plumbers, painters."
+elec_trades,Electricians and electronics fitters,trades,74,2,,0,"Electrical installers, line workers, electronics and telecom repairers."
+drivers,Drivers and delivery,trades,83,2,,1,"Lorry, van, taxi, bus, train and ship drivers and mobile plant operators."
+labourers,"Labourers in building, mining, factories and transport",trades,93,2,,1,"Unskilled labour: loading, packing, site labour, warehouse hands."
+refuse_other,Refuse collectors and other elementary workers,trades,96,2,,0,"Waste collectors, odd-job workers, meter readers."
+sales,Shop floor and sales workers,services,52;95,2,,1,"Shop assistants, cashiers, market and street sellers."
+personal_serv,"Cooks, waiters, hairdressers and other personal services",services,51,2,,1,"Chefs, waiters, bartenders, hairdressers, beauticians, travel attendants."
+fast_food,Fast food and kitchen helpers,services,94,2,,1,Food preparation assistants: fast food counters and kitchen help.
+cleaners,Cleaners and helpers,services,91,2,,1,"Cleaners in homes, offices, hotels and hospitals."
+health_pro,"Doctors, nurses and other health professionals",care,22,2,,1,"Medical doctors, nurses and midwives, dentists, pharmacists, therapists."
+health_assoc,Health technicians and assistants,care,32,2,,0,"Medical technicians, nursing associates, dental assistants, community health workers."
+teachers,Teachers,care,23,2,,1,"University, secondary, primary and early-years teachers."
+care_personal,Care workers and childcare,care,53,2,,1,"Childcare workers, teaching aides, home and health care assistants."
+protect,"Police, fire and security workers",care,54,2,,0,"Firefighters, police officers, prison guards, security guards."
+armed,Armed forces,care,01;02;03,2,,0,Officers and other ranks in the armed forces.
+clerks_gen,Office clerks and secretaries,office,41,2,,1,"Secretaries, data-entry and general office clerks."
+clerks_cust,Customer service and call-centre clerks,office,42,2,,1,"Bank tellers, call-centre agents, receptionists, travel and survey clerks."
+clerks_num,"Accounting, stock and logistics clerks",office,43,2,,0,"Bookkeeping clerks, stores clerks, production and transport clerks."
+clerks_other,Other clerical workers,office,44,2,,0,"Library, mail-room, coding and filing clerks."
+sci_eng,Engineers and scientists,knowledge,21,2,,1,"Engineers, architects, designers, physical and life scientists, mathematicians."
+ict_pro,Software and IT professionals,knowledge,25,2,,1,"Software and application developers, analysts, database and network professionals."
+bus_pro,"Accountants, finance and business professionals",knowledge,24,2,,1,"Accountants, financial analysts, HR, marketing, sales and PR professionals."
+legal_culture,"Legal, social and creative professionals",knowledge,26;34,2,,1,"Lawyers, judges, social workers, journalists, artists, and associate roles such as sports coaches."
+tech_sci,Science and engineering technicians,knowledge,31,2,,0,"Draughtspeople, lab and engineering technicians, process controllers, ship and aircraft controllers."
+bus_assoc,Finance and business associates,knowledge,33,2,,1,"Brokers, insurance and sales agents, buyers, administrative secretaries, clerks of court."
+ict_tech,IT technicians,knowledge,35,2,,0,"IT support, network and broadcast technicians."
+mgr_top,"Chief executives, senior officials and legislators",executive,11,2,,0,"Heads of government, senior officials, chief executives."
+mgr_admin,Administrative and commercial managers,executive,12,2,,0,"Finance, HR, sales, marketing and policy managers."
+mgr_prod,Production and specialist services managers,executive,13,2,,0,"Managers in farming, factories, construction, IT, education, health and care."
+mgr_hosp,"Hospitality, retail and other service managers",executive,14,2,,0,"Managers of shops, restaurants, hotels and similar."
+doctors,Medical doctors,care,221,3,health_pro,0,
+nurses,Nurses and midwives,care,222,3,health_pro,0,
+child_carers,Childcare workers and teaching aides,care,531,3,care_personal,0,
+health_carers,Carers of old and sick people,care,532,3,care_personal,0,
+software,Software and applications developers,knowledge,251,3,ict_pro,0,
+accountants,Accountants,knowledge,2411,3,bus_pro,0,
+lawyers,Lawyers and judges,knowledge,261,3,legal_culture,0,
+shop_assist,Shop sales assistants,services,5223,3,sales,0,
+cashiers,Cashiers and ticket clerks,services,523,3,sales,0,
+fastfood,Fast food preparers,services,9411,3,fast_food,0,
+delivery,"Car, taxi and van drivers",trades,832,3,drivers,0,
+lorry,Lorry and bus drivers,trades,833,3,drivers,0,
+callcentre,Call-centre agents,office,4222,3,clerks_cust,0,
+primary_teach,Primary school and early years teachers,care,234,3,teachers,0,

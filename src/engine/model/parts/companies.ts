@@ -9,6 +9,7 @@ import type { Labour } from '../labour';
 import { machineCostOf } from '../machines';
 import { EVERYONE, type MoneyNow, type PeopleNow, type Wanted, type Work } from '../month';
 import { clamp, sumOf } from '../numbers';
+import { BUYERS } from '../month';
 import { beginOutput } from '../output';
 import { paidBefore } from '../paidBefore';
 import { tierSalesOf, tiersOf } from '../tiers';
@@ -90,6 +91,8 @@ export function beginCompanies(
   const sectorSales = Array.from({ length: sectors.count }, () =>
     new Float64Array(months + 1).fill(1),
   );
+  const orders = sectorSales.map(values => values.slice());
+  const changes = Array.from({ length: BUYERS }, () => new Float64Array(months + 1));
   const sectorJobSales = Array.from({ length: sectors.count }, () =>
     new Float64Array(months + 1).fill(1),
   );
@@ -103,6 +106,8 @@ export function beginCompanies(
     GROUP_IDS.reduce((sum, _, g) => sum + jobs0[g]! * start.mpc[g]!, 0) / working0;
 
   const production = beginOutput({
+    markets: setting.markets,
+    buysAbroad: dealings.buysAbroad,
     byCapital: !!setting.banks,
     start,
     sectors,
@@ -120,6 +125,8 @@ export function beginCompanies(
     lostToSales,
     sales,
     sectorSales,
+    changes,
+    orders,
     tiers,
     tierSales,
     jobSales,
@@ -222,6 +229,8 @@ export function beginCompanies(
   });
 
   return {
+    changes,
+    orders,
     sectorSales,
     sectorJobSales,
     tiers,
@@ -235,8 +244,9 @@ export function beginCompanies(
       now: PeopleNow,
     ): Wanted => demand.askFor(month, work, badLoans, money, now, book),
     makeAndSell: (month: number, wanted: Wanted, now: PeopleNow): void => {
-      const gained = dealings.gain(wanted.lostAbroad, pull.onBills());
-      production.step(month, wanted, now, book, gained);
+      production.step(month, wanted, now, book, lost =>
+        dealings.gain(wanted.lostAbroad, pull.onBills(), lost),
+      );
       const stock = setting.homeMarket?.building;
       if (stock) {
         const newAtStart = sectors.building[0]! * gdp0;

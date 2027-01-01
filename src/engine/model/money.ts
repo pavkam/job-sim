@@ -148,6 +148,8 @@ export interface MoneySetup {
    * Without it, it answers how they moved in the last month, a part of which it has ended already.
    */
   readonly looksAhead?: boolean;
+  /** A one-off change in the price on local sales last month. */
+  readonly marketInflation?: (month: number) => number;
   readonly priceGoal?: PriceGoal;
   /**
    * By how much of its price a dollar of what households buy costs less to make than at the start, before companies keep a part:
@@ -534,7 +536,10 @@ function moving(
     }
     const { together, anchor } = setup.abroad?.() ?? {};
     rate0 = known ?? anchor?.rate ?? 0;
-    const pricesForBank = setup.looksAhead ? at.expected : at.inflation;
+    // A premium reflects a shortage that has already cleared. It enters today's price news only.
+    const pricesForBank = setup.looksAhead
+      ? at.expected
+      : at.inflation + (setup.marketInflation?.(month) ?? 0);
     // A bank of several countries looks at all of them. Each country has a copy of that bank, and all copies see the same, so they
     // set one rate.
     const above =

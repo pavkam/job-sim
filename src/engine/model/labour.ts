@@ -2161,6 +2161,7 @@ export function beginLabour(input: LabourInput) {
       companies: paidByBuyers.fromCompanies,
     });
     book.add('labourIncome', month, {
+      market: 0,
       jobs: jobsPart,
       pay: crowdPart + newPart + paidToLeave - companiesSave,
       informal: ofInformal,
@@ -2182,6 +2183,7 @@ export function beginLabour(input: LabourInput) {
     const overallEach = paidNow > 0 ? (overallPart / paidNow) * start.payPart : 0;
     const newEach = paidNow > 0 ? ((newPart - informalShort) / paidNow) * start.payPart : 0;
     book.add('averagePay', month, {
+      market: 0,
       crowding: overallEach,
       where: crowdEach - overallEach,
       newJobs: newEach,

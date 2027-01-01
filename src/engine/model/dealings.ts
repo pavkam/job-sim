@@ -233,6 +233,7 @@ export function beginDealings({
     lostAbroad: number,
     machinesPaid: number,
     interestFromAbroad: number,
+    extraTrade = 0,
   ): void => {
     const exportsLost =
       missing && start.exports > 0
@@ -247,6 +248,7 @@ export function beginDealings({
       exportsInSlump: abroad?.exportsInSlump?.[month] ?? 0,
       importsInSlump: importsInSlump(),
       exportsLostInAll: lostAbroad,
+      extraTrade,
       importsLostInAll: inAll,
       machinesPaid,
       interestFromAbroad,
@@ -288,11 +290,11 @@ export function beginDealings({
       return Math.exp(sumOfWorth(worthNow));
     },
     /** What companies gain this month by what the money is worth, dollars a year. */
-    gain(lostAbroad: number, onBills: number): number {
+    gain(lostAbroad: number, onBills: number, lostSales = 0): number {
       gained = gainByMoney({
         // The books of the state count what is bought abroad after this, so it is last month's.
-        bought: Math.max(0, start.imports) * (1 - importsLost().inAll),
-        sold: start.exports * (1 - lostAbroad),
+        bought: Math.max(0, start.imports) * (1 - importsLost().inAll) - (1 - kept) * lostSales,
+        sold: start.exports * (1 - lostAbroad) - lostSales,
         kept,
         buysAbroad: buysAbroad(),
         onBills,

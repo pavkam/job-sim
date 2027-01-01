@@ -39,10 +39,17 @@ export class Book {
   readonly series: Readonly<Record<MetricId, Series>>;
   private readonly base: Readonly<Record<MetricId, number>>;
 
-  constructor(base: Readonly<Record<MetricId, number>>, months: number) {
+  constructor(base: Readonly<Record<MetricId, number>>, months: number, markets = false) {
     this.base = base;
     this.series = Object.fromEntries(
-      METRIC_IDS.map(id => [id, seriesOf(base[id], CAUSES[id], months)]),
+      METRIC_IDS.map(id => [
+        id,
+        seriesOf(
+          base[id],
+          markets ? CAUSES[id] : CAUSES[id].filter(c => c.id !== 'market'),
+          months,
+        ),
+      ]),
     ) as unknown as Record<MetricId, Series>;
   }
 
@@ -66,6 +73,20 @@ export class Book {
       sum += amount;
     }
     values[month] = this.base[id] + sum;
+  }
+
+  /** A payment known only after the goods have changed hands, on a line already closed this month. */
+  creditSale(id: 'labourIncome' | 'averagePay', month: number, amount: number): void {
+    if (amount === 0) {
+      return;
+    }
+    const { causes, values } = this.series[id];
+    const reason = causes.find(c => c.id === 'market');
+    if (!reason) {
+      throw new Error('A price payment needs a market');
+    }
+    reason.values[month]! += amount;
+    values[month]! += amount;
   }
 
   /** A value that isn't a plain sum. The change is shared out in proportion to the pushes. */

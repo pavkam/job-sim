@@ -1,7 +1,7 @@
 import { Fragment, use, useMemo, useState, type CSSProperties } from 'react';
 import { formatMoney } from '../app/format';
 import { withArticle } from '../app/names';
-import type { Run } from '../contract';
+import { biggestCut, BUYER_NAMES, type Run } from '../contract';
 import { ChangeBar, sayPercent } from '../design/values';
 import { useAsked } from '../stage/asked';
 import { Explain } from '../stage/Explain';
@@ -63,14 +63,25 @@ export function BusinessView({ run, entry }: Props) {
   const place = use(PlaceContext);
   // Only inside a world run do other countries buy less.
   const oversold = inWorld === undefined ? undefined : oversoldWords(run, withArticle(place));
+  const buyer = shown === 'sales' ? biggestCut(run, entry) : undefined;
+  const customers = buyer && (
+    <p className={styles.buyer}>
+      <strong>{BUYER_NAMES[buyer]}</strong> cut spending most among working groups.{' '}
+      <Explain
+        run={run}
+        entry={entry}
+        figure={{ of: 'metric', id: 'consumption' }}
+        name="Household spending"
+      />
+    </p>
+  );
   const theft = run.metrics.crimeCost;
   const theftNow = theft.values[entry] ?? 0;
   const crime = (
     <p className={styles.theft}>
-      Theft and other crime cost companies <strong>{formatMoney(theftNow)}</strong> a year
+      Crime costs companies <strong>{formatMoney(theftNow)}</strong> a year
       {theftNow > theft.baseline * 1.0005 &&
-        `, ${formatMoney(theftNow - theft.baseline)} more than without the job losses`}
-      .{' '}
+        `, ${formatMoney(theftNow - theft.baseline)} more`}.{' '}
       <Explain
         run={run}
         entry={entry}
@@ -90,8 +101,10 @@ export function BusinessView({ run, entry }: Props) {
           ))}
         </div>
         <p>against the start</p>
+        {!inOne && customers}
         {!inOne && crime}
       </div>
+      {inOne && customers}
       <div className={styles.business} style={{ '--rows': rows } as CSSProperties}>
         <ol aria-label={`Kinds of business, most ${shown} lost first`}>
           {sectors.map(sector => {

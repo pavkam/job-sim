@@ -143,6 +143,8 @@ export interface TradeNow {
   readonly interestFromAbroad?: number;
   /** The same two with what prices moved. */
   readonly exportsLostInAll: number;
+  /** Extra receipts on local sales to foreign buyers, less missing deliveries and extra purchases abroad. */
+  readonly extraTrade?: number;
   readonly importsLostInAll: number;
   /** What the worth of the money alone saves on all that is bought abroad and adds to what is sold there, see `gainByMoney`. */
   readonly byMoney: number;
@@ -209,6 +211,7 @@ export function beginAccount(setup: AccountSetup): Account {
       exportsInSlump,
       importsInSlump,
       exportsLostInAll,
+      extraTrade = 0,
       importsLostInAll,
       machinesPaid,
       profitsFromAbroad,
@@ -217,7 +220,7 @@ export function beginAccount(setup: AccountSetup): Account {
       weigh,
     }) {
       const paid = -setup.imports * importsLostInAll;
-      const earned = -setup.exports * exportsLostInAll;
+      const earned = -setup.exports * exportsLostInAll + extraTrade;
       at.ownsMore = heavier(setup.owns, weigh);
       at.owesMore = heavier(setup.owes, weigh);
       at.foreign = inForeign(setup.owns, weigh) - inForeign(setup.owes, weigh);
@@ -237,6 +240,7 @@ export function beginAccount(setup: AccountSetup): Account {
         setup.imports * (importsLost - importsInSlump) -
         setup.exports * (exportsLost - exportsInSlump) -
         machinesPaid +
+        extraTrade +
         profitsFromAbroad +
         interestFromAbroad +
         brings();

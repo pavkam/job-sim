@@ -1,4 +1,5 @@
 /** A run from the outside: what it is given by other countries and by proofs, and what it hands out month by month. */
+import type { MarketPlan } from './markets';
 import type { HousingPlan } from './homeMarket';
 import type { PaymentPlan } from './incomeHolders';
 import type { ForeignLoans } from './repayment';
@@ -147,6 +148,8 @@ export interface NewRules {
    * (moneyPlan.ts). A held currency needs heldClose too.
    */
   readonly plans?: PlanEnd;
+  /** Prices by industry, behind a switch. Unavailable public services remain in a queue. */
+  readonly markets?: MarketPlan;
   /** Alternative to a still rate or a money plan where the central bank can set its own rate but publishes no target. */
   readonly bankWatches?: 'prices and work';
   /** Once a cut is blocked by its floor, this bank announces a higher goal from the next month on. */

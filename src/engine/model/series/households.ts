@@ -6,6 +6,12 @@ import { SUPPORT, WHO_SAVES, WHO_RENTS } from './facts';
 export const HOUSEHOLDS_CAUSES = {
   consumption: [
     {
+      id: 'market',
+      up: 'Lower prices let households buy more',
+      down: 'Higher prices leave households with fewer goods',
+      effects: ['spending_put_off'],
+    },
+    {
       id: 'jobless',
       up: 'People who found work spend more',
       down: 'People without work spend less',

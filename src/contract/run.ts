@@ -12,6 +12,7 @@
  * 'benefits' and 'noIncome' from the start. The other places start empty: they count only what the job losses add.
  */
 import { factOf, type Country, type Taxonomy } from './country';
+import type { Customers } from './customers';
 import type { GroupId } from './ids';
 import type { IndicatorId } from './indicators';
 import type { MetricId, WorldMetricId } from './metrics';
@@ -154,6 +155,56 @@ export interface PriceGoal {
   /** Increase in the annual inflation goal, as a share. */
   readonly by: number;
   readonly believed: 'nobody' | 'everybody';
+}
+
+export interface MarketKind {
+  /** Orders at the regular price, orders at the clearing price, supply, and how much is delivered. Dollars a year at starting prices. */
+  readonly asked: Float64Array;
+  readonly wanted: Float64Array;
+  readonly capacity: Float64Array;
+  readonly delivered: Float64Array;
+  /** Price of the value added in this industry, relative to its usual price. */
+  readonly price: Float64Array;
+  /** Price of the finished product, including all inputs. A small input can be dear even when the product is not. */
+  readonly finalPrice: Float64Array;
+  /** Money above the usual price kept by local sellers after imported inputs. Negative for a discount or loss. */
+  readonly received: Float64Array;
+}
+/** Goods available elsewhere when a shortage is confined to one country. All amounts are annual. */
+export interface ShortTrade {
+  /** Domestic value added at starting prices. An export of this kind goes first. */
+  readonly diverted: Float64Array;
+  /** Earlier customers who still buy elsewhere, at starting prices, domestic part only. */
+  readonly away: Float64Array;
+  /** Substitutes bought from abroad after the orders for export of this kind ran out. */
+  readonly imported: Float64Array;
+}
+export interface RunBorder {
+  readonly kinds: Readonly<Record<string, ShortTrade>>;
+  /** Export invoices lost including parts bought abroad. The saved parts are in imports. */
+  readonly lostExports: Float64Array;
+  /** Net change in imports at starting prices, including what was saved on parts of exports. */
+  readonly extraImports: Float64Array;
+  /** The additional money paid to foreign suppliers above the cost at starting prices. */
+  readonly premium: Float64Array;
+  /** Price of a traded good at home relative to its price at the start. */
+  readonly price: Float64Array;
+}
+export interface RunMarkets {
+  /** Only a country hit by itself can count on other countries having the goods that are missing. */
+  readonly border?: RunBorder | 'others also affected';
+
+  readonly kinds: Readonly<Record<string, MarketKind>>;
+  readonly households: Float64Array;
+  readonly investors: Float64Array;
+  readonly state: Float64Array;
+  readonly abroad: Float64Array;
+  readonly selfEmployed: Float64Array;
+  readonly companies: Float64Array;
+  /** Price of the household basket against its cost without premiums, less 1. */
+  readonly basket: Float64Array;
+  /** Industries without a measured running-cost floor keep the usual price while there is room. */
+  readonly noCost: readonly string[];
 }
 
 export interface RunMoney {
@@ -420,6 +471,8 @@ export interface Recipients {
 }
 
 export interface Run {
+  readonly customers?: Customers;
+  readonly markets?: RunMarkets;
   /** Cash above usual savings held by workers, new saving and amounts taken away on leaving, in dollars each month. */
   readonly jobSavings?: {
     readonly held: Float64Array;
