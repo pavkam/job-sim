@@ -29,6 +29,14 @@ Sources: Eurostat `sbs_r_nuts2021` for 2023, [County Business Patterns](https://
 2. **The average hides two worlds.** Where many places are tiny and a few are large, small ones close often and cost few jobs. One rule for the average place would let too many jobs go at each closing. The share of jobs in small places says how much.
 3. **How coarse it is depends on the size of the country.** In a large country thousands of places make a smooth line. In a small one, or in one region, a single factory is a step.
 
+## Lesotho in 2024
+
+The [ILOSTAT series](https://rplumber.ilo.org/data/indicator/?id=EMP_TEMP_SEX_ECO_EST_NB_A&ref_area=LSO&sex=SEX_T&timefrom=2024&format=.csv) reports employment in thousands. In survey BA:13, both sexes, add manufacturing, construction, mining and utilities, and market services. The four groups contain 271,648 workers. Workplace size is missing for 66,997, or 24.7%. Among the other 204,651, workplaces of 1–4 account for 145,565 workers, those of 5–49 for 39,682 and those of 50 or more for 19,404.
+
+The detailed counts for 10–19 and 20–49 already sum to 39,682. The file gives no separate 5–9 observation. These lines could reflect the survey's coding. They cannot establish that nobody works in a place of 5–9 people.
+
+The current small-workplace figure of 71.13% counts only the first four sizes. Allocating 40% of the broad middle group to 5–9, as in the existing rule for incomplete surveys, gives **78.88% small, 11.63% middle and 9.48% large** among workers with known workplace size. The first two shares are estimates. Allocating none or all of that group to small workplaces would give 71.13% or 90.52%. These are limits on that allocation alone. The unknown sizes could move the population share further.
+
 ## How it was checked
 
 Each number stands beside the same one a year before: 704 of 775 are within 15%, 19 moved more and stay open, 52 have no earlier year. That is the same office twice and not an independent source. The kinds together hold 99.9% of the employees and 99.6% of the places of the American count.

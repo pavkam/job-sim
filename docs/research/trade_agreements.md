@@ -24,9 +24,11 @@ The new years were compared with the old ones. For the USA and New Zealand all 6
 - **Haiti** is not in the British agreement with its neighbours. **Madagascar** is, since 2024.
 - **Kosovo** was missing with the European Union.
 
-### A date to check before using historical coverage
+## Which year applies to a new EU member?
 
-The [current table](../../model/tables/abroad/agreements.ts) gives four later entrants the 1958 start of the founding members. [The European Commission's chronology](https://enlargement.ec.europa.eu/enlargement-policy/history-enlargement-6-27-members_en) places Czechia's entry on 1 May 2004, Bulgaria's and Romania's on 1 January 2007 and Croatia's on 1 July 2013. Do not treat those countries as members before accession. For each trade partner, check when the agreement took effect for that country, including any protocols extending coverage. Earlier bilateral preferences can have their own dates.
+The [current table](../../model/tables/abroad/agreements.ts) gives four later entrants the 1958 start of the founding members. [The European Commission's chronology](https://enlargement.ec.europa.eu/enlargement-policy/history-enlargement-6-27-members_en) places Czechia's entry on 1 May 2004, Bulgaria's and Romania's on 1 January 2007 and Croatia's on 1 July 2013.
+
+A first comparison used the later of accession and the first year of the recorded agreement. Of 45 entries per country it moved 13 starts for Czechia, 17 each for Bulgaria and Romania and 23 for Croatia. This catches impossible starts. The [agreement checks](trade_dates.md) show why some dates need a separate protocol and why a country's average tariff cannot replace an agreement between two partners.
 
 ## What the numbers can't say
 

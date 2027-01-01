@@ -163,5 +163,20 @@ test('another country in Watch stays at the same month, paused', async ({ page }
   await expect(page).toHaveURL(/ESP\/watch/);
   await expect(page.getByRole('heading', { name: /in Spain$/ })).toBeAttached();
   await expect(month).toHaveAttribute('aria-valuetext', held);
-  await expect(page.getByRole('button', { name: 'Play', exact: true })).toBeVisible();
+  const play = page.getByRole('button', { name: 'Play', exact: true });
+  await expect(play).toBeVisible();
+
+  // An intentional pause at the very beginning also survives a country change.
+  await month.press('Home');
+  await expect(month).toHaveValue('0');
+  await page.getByRole('button', { name: /^Spain\./ }).click();
+  await page.keyboard.type('Portugal');
+  await page
+    .getByRole('option', { name: /Portugal/ })
+    .first()
+    .click();
+  await expect(page).toHaveURL(/PRT\/watch/);
+  await expect(page.getByRole('heading', { name: /in Portugal$/ })).toBeAttached();
+  await expect(play).toBeVisible();
+  await expect(month).toHaveValue('0');
 });

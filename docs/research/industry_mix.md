@@ -27,6 +27,8 @@ Jobs by industry didn't change. They come from the surveys.
 
 It is done where oil, gas, coal and ores earn 1% of GDP or more, or where mining makes 2% of GDP or more. The second part is for diamonds, which the World Bank's figure of what the ground earns leaves out. Before it, four places had the middle value of similar countries: Botswana 35% (now 95%), Sierra Leone 23% (95%), Lesotho 19% (95%) and Serbia 24% (56%). In the first three, trade records show 1.2 to 1.7 times what mining sells by its value added, so they stand at the most, 95%.
 
+**Which lines can be separated?** A [review of 19 national accounts](industry_footnotes.md) checks section totals, missing lines and footnotes against the current data. Paraguay reports electricity together with water and mining together with agriculture. Treating all four industries alike would lose information. In the Cook Islands, setting a loss to zero changes the total.
+
 **What it can't say**
 - Kuwait, Iraq, Libya, Algeria and Azerbaijan report no complete set of sections, so their banks and homes are still a guess.
 - In Nigeria, Laos, Kyrgyzstan, Suriname, Armenia and others, more is sold abroad than mining can make by its value added. The share stands at 95% there, so the model shows too little of what these countries lose when the world buys less.

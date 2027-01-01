@@ -1,6 +1,6 @@
 # Who owes the loans, and how often each size of company closes
 
-Most companies are tiny, and tiny ones close most often. Most debt is owed by large ones, which hardly ever close. If debts fail at the rate at which companies close, far too many fail.
+Counts of closures give each business the same weight. To measure loans at risk, we also need the share of debt held by firms of each size and how much lenders recover. A closure alone cannot tell us whether a bank lost money.
 
 ## What we have
 
@@ -47,10 +47,25 @@ Script: `scripts/data/large_companies.mjs`.
 - The Census also has a table by average size. In it 0.6% of companies with 100 to 499 people close, by size at the start of the year 1.9%. A company that closes has half its size on average over the year, so the first table is wrong for this. We took the second.
 - **Eurostat's older table disagrees for companies with 10 people or more.** From 2017 to 2019 it has two to four times as many of them closing in Germany, France, the Netherlands and Austria. Eurostat began a new table with 2021, and we did not find out which of the two is right. These records are open. For all sizes together the two mostly agree.
 
+## A check within manufacturing
+
+The [US Census Bureau's Quarterly Financial Report, third quarter 2026](https://www2.census.gov/econ/qfr/pubs/qfr26q3.pdf) gives a balance sheet by industry and assets. Sum short-term bank loans, the part of long-term bank loans due within a year and the remaining long-term bank loans. Exclude trade payables and loans from other lenders. Divide the sum for corporations with assets below $50 million by the sum for all asset sizes in that industry.
+
+| Manufacturing corporations | QFR table | Share of bank debt below $50 million in assets |
+| --- | --- | ---: |
+| All manufacturing | 1.1 | 4.81% |
+| Nondurable goods | 2.1 | 3.38% |
+| Durable goods | 15.1 | 6.20% |
+| Pharmaceuticals and medicines | 12.1 | 0.59% |
+| Fabricated metal products | 22.1 | 16.00% |
+
+For manufacturing as a whole, the numerator is $36,470 million and the denominator $758,369 million. Durable and nondurable goods sum to both. The smaller asset brackets in tables 34.1 and 35.1 give $36,471 million after rounding. The last two examples in the table are parts of wider industries. Do not add them to the totals.
+
+The survey selects manufacturers with at least $5 million in assets and tabulates them by assets in the quarter. Missing smaller companies, a corporate balance sheet and an asset cutoff make this a poor substitute for a closure rate by staff. [BACH](https://www.eccbso.org/wba/databases) offers European accounts by industry and size. Access is free but the prior attempt required registration. No account or restricted table was used. [Lesotho's missing size group](place_sizes.md#lesotho-in-2024) illustrates another problem with treating workplace sizes as company sizes.
+
 ## What the numbers can't say
 
 - **Each country says for itself what "small" is**, some by staff, some by sales, some by the size of the loan. The list is on pages of the OECD that refuse programs, so somebody has to open them by hand. Until then don't hold one country against another.
 - A large company can stop paying and stay open: its lenders take a loss and it goes on. Closings miss that, so for large ones they are the least that fails.
 - That debts follow staff within a class is our assumption. Companies with much property and few people owe more.
 - In Europe closing also means that the last employee left while the owner goes on alone.
-- The database of company accounts by size that the central banks of Europe share (BACH) asks for a registration, so it wasn't read.

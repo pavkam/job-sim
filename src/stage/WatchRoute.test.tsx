@@ -1,5 +1,5 @@
 import { act, cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
-import { useEffect, useState, type ComponentProps } from 'react';
+import { useLayoutEffect, useState, type ComponentProps } from 'react';
 import { Link, MemoryRouter, Route, Routes } from 'react-router';
 import { afterEach, beforeEach, expect, test, vi } from 'vitest';
 import { SimulatorContext } from '../app/simulator';
@@ -7,7 +7,7 @@ import { POLICY_IDS, type Scenario, type Simulator, type WorldRun } from '../con
 import { STORIES } from '../curves/stories';
 import { useScenario } from '../curves/useScenario';
 import { exampleCountry, exampleHost } from '../engine/example';
-import { SAME_MONTH } from '../share/arrival';
+import { SAME_MONTH, useArrival } from '../share/arrival';
 import { WatchRoute } from './WatchRoute';
 import type { WatchScreen } from './WatchScreen';
 
@@ -17,7 +17,10 @@ vi.mock('./WatchScreen', () => ({
     const [mount] = useState(() => ++mounted);
     const [before] = useState(() => resume?.());
     // As the real one does, it says where it begins.
-    useEffect(() => onMonth?.(before?.month ?? 0, before?.playing ?? true), [before, onMonth]);
+    useLayoutEffect(
+      () => onMonth?.(before?.month ?? 0, before?.playing ?? true),
+      [before, onMonth],
+    );
     return (
       <>
         <p>
@@ -41,6 +44,7 @@ vi.mock('../map/countryShape', () => ({ countryShape: () => Promise.resolve(null
 const start = useScenario.getState();
 beforeEach(() => {
   mounted = 0;
+  useArrival.setState(useArrival.getInitialState(), true);
   useScenario.setState(start, true);
 });
 afterEach(cleanup);
@@ -102,6 +106,7 @@ test(
     openWatch(simulatorWith(Promise.resolve()));
     await see(() => screen.getByText('USA from month 0'));
     fireEvent.click(screen.getByRole('button', { name: 'Pause in month 37' }));
+    expect(useArrival.getState().kept).toMatchObject({ month: 37, playing: false });
     fireEvent.click(screen.getByRole('link', { name: 'Germany beside it' }));
     await see(() => screen.getByText('DEU from month 37, paused'));
     fireEvent.click(screen.getByRole('link', { name: 'Shape' }));

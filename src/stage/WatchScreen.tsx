@@ -163,15 +163,14 @@ export function WatchScreen({ run, playing = false, clock: given, start, resume,
       return given;
     }
     const before = start === undefined ? resume?.() : null;
-    const goesOn = before && before.month > 0 ? before : null;
     const made = new StageClock(wholeMonths(run), {
       ready: run.months,
       calm: wantsCalm(),
-      playing: goesOn ? goesOn.playing : playing && start === undefined,
+      playing: before?.playing ?? (playing && start === undefined),
       quiet,
     });
-    if (goesOn) {
-      made.seek(goesOn.month);
+    if (before && before.month > 0) {
+      made.seek(before.month);
     }
     return made;
   });
@@ -190,7 +189,8 @@ export function WatchScreen({ run, playing = false, clock: given, start, resume,
     }
   }, [clock, start]);
 
-  useEffect(() => {
+  // Publish the starting month and listen for a pause before the controls become interactive.
+  useLayoutEffect(() => {
     if (!onMonth) {
       return;
     }
