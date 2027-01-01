@@ -1,6 +1,6 @@
 # How a business closes as a whole
 
-2026-12-30. Which economic models let a business shut its doors instead of shrinking a little, and which form suits our engine. It is a proposal: nothing here is built. The facts it needs come next. Page numbers are those of the PDF.
+2026-12-30. Which economic models let a business shut its doors instead of shrinking a little, and which form suits our engine. This was the original proposal. See [the implemented model](../model/closing.md) and [the country evidence on unpaid claims](employee_claims.md) for what has since changed. Page numbers are those of the PDF.
 
 **In short.** Today a kind of business that sells 10% less makes 10% less and has about as many jobs less, a little everywhere. In reality most places stay whole and some close with everybody in them. We propose to count **places** for each kind of business, and to let three things decide in a month: how many places sell too little to pay for their smallest staff and their rent, when their lease ends, and when their reserves are gone. In the end the number of places follows sales, as today. What changes is when it happens, that a deep fall closes far more at once, who is left with the bill, and that places come back slowly.
 
@@ -59,7 +59,7 @@ Tried apart from the engine, for one kind of business with **invented numbers** 
 ## Who is left with the bill
 
 - **Landlord:** rent for the rest of the lease, or an empty room. **Lender:** what the closed place owed. **Staff:** notice and severance by law, if there is money left. **Owner:** what was put in.
-- **Pay owed to staff.** A guarantee fund and the order in which creditors are paid are different protections. [EU Directive 2008/94, articles 3–4](https://eur-lex.europa.eu/eli/dir/2008/94/oj/eng) requires a guarantee for unpaid claims. The usual minimum is three months. With a reference period of at least 18 months a country may cover eight weeks instead, and national ceilings can apply. In the US, [11 USC §507(a)(4)](https://www.law.cornell.edu/uscode/text/11/507) gives priority among unsecured claims to eligible pay earned within 180 days before filing or the business closing, whichever came first. The [limit per person](https://www.uscourts.gov/sites/default/files/2025-04/instructions-individuals-2025-04v2-instructions.pdf#page=26) is $17,150 for cases filed from 1 April 2025. Neither rule by itself gives staff first claim on collateral pledged to the bank.
+- **Pay owed to staff.** [The country comparison](employee_claims.md) separates priority, guarantee funds and cash reaching the household. [Bank enforcement](creditor_losses.md) and the [hotel insolvency case](recovery_by_country.md) measure lender recoveries after other claims have been settled.
 - **One rule for closing and for debts.** A separate calculation of company failure would use a spread of its own, for what companies earn against what they owe. Two spreads would close the same business twice. Debts due belong into the money test above, as one more bill, and bad loans are the debts of those that close or can't pay. A place that earns its running costs but not its debts may go on under a new owner. How often is open.
 
 ## Proofs to ask for

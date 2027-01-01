@@ -1,0 +1,62 @@
+# Which employee claims can take priority in Africa?
+
+1 January 2027. Evidence for [the insolvency study](employee_claims.md). See the [separate comparison for South Africa](employee_claims_elsewhere.md). The national rules for North Africa and Mauritania are in [the regional comparison](employee_claims_middle_east.md).
+
+Each row records the claim or the remaining uncertainty. Unless the entry identifies a fund, its existence, ceiling and timing are unresolved. Keep notice and severance separate from old pay when the source names wages alone. Historical acts and translated texts below are evidence of the rule at their date. They need a current consolidation and a check of local exceptions before use.
+
+## Fifteen places share a court procedure
+
+[OHADA member states](https://www.ohada.org/presentation-generale/) in this simulation are Benin, Burkina Faso, Cameroon, Chad, Comoros, Congo, Côte d'Ivoire, DR Congo, Gabon, Guinea, Guinea-Bissau, Mali, Niger, Senegal and Togo.
+
+[Articles 95–96](https://www.ohada.org/wp-content/uploads/2016/11/jo-ohada-se-nov2016-official-translation-2.pdf#page=391) use domestic labour law and security provisions to identify the protected part of the wage claim. [The 2015 act](https://senlii.org/fr/akn/aa-ohada/act/2015/organisation-des-proc%C3%A9dures-collectives-d-apurement-du-passif/fra%402015-09-25) directs the trustee, with the judge's decision, to pay that part within ten days after opening, net of advances. If cash is short, the first available receipts go to it. An advance can transfer the worker's rights to the payer. The separate distribution orders for land and movables also matter. The ten days are a legal instruction with a cash exception. They cannot supply a measured delay, a country wage cap or proof of a funded guarantee. Check the national amount and the assets securing the loan separately.
+
+The amount protected varies under each country's employment law.
+
+| Place | Domestic scope to check before applying the common procedure |
+| --- | --- |
+| Benin | [Art. 228](https://www.travail.gouv.bj/download-data/docs/2411050055-881pdf.pdf/loi-n-98-004-du-27-janvier-1998-portant-code-du-travail-en-republique-du-benin-code-social-et-jurisprudence#page=50) gives the part of pay protected from seizure priority over other privileges. |
+| Burkina Faso | [Art. 203 of the 2008 code](https://legitrack.africa/?p=1802) includes wages and other claims from the employment contract. Verify the current version. |
+| Cameroon | [Art. 70](https://www.ilo.org/sites/default/files/wcmsp5/groups/public/%40africa/%40ro-abidjan/%40sro-yaounde/documents/genericdocument/wcms_323616.pdf#page=26) distinguishes the part of pay protected from seizure. |
+| Chad | [ILO observations on art. 268](https://normlex.ilo.org/dyn/nrmlx_fr/f?p=NORMLEXPUB%3A13101%3A0%3A%3ANO%3A%3AP13101_COMMENT_ID%3A2289180) identify preference over movables and real estate and specifically flag missing detail on rank. |
+| Comoros | [Art. 113](https://www.africa-laws.org/Comores/Employment%20law/Loi%20du%2028%20juin%202012%20abrogeant%2C%20modifiant%20et%20compl%C3%A9tant%20certaines%20dispositions%20de%20la%20loi%20n%C2%B0%2084-108PR%20portant%20Code%20du%20travail..pdf#page=30) protects wages on the employer's property. [Wrongful termination claims](https://www.warnathgroup.com/wp-content/uploads/2017/11/Comores-Code-1984-du-travail.pdf#page=23) can share that treatment. |
+| Republic of the Congo | [Labour Code](https://fonction-publique.gouv.cg/sites/default/files/2021-07/Congo%20-%20Code%20du%20travail.pdf#page=21) refers to the protected portion of pay under art. 101. |
+| Côte d'Ivoire | [Arts. 33.2–33.4](https://www.famille.gouv.ci/public/front/docs/RCI-Code-2015-travail.pdf#page=17) specify 12 months on movables and real estate, expressly include notice and dismissal compensation in priority, and give a separate period for certain claims on movables. |
+| DR Congo | [Labour Code](https://www.annuairetravail.gouv.cd/detail?slug=code-du-travail-2002-1) deals with wage preference in bankruptcy or liquidation. The exact window needs confirmation. |
+| Gabon | [Labour Code](https://journal-officiel.ga/18784-x/) extends the wage preference across the employer's assets. |
+| Guinea | [The pay interval matters](https://droitguineen.com/lois/code-l-2014-072-cnt-code-du-travail/livre-2/titre-iv/chapitre-ii/section-ii). Six months for intervals up to a fortnight and 12 for monthly pay. |
+| Guinea-Bissau | [Earlier art. 106](https://natlex.ilo.org/dyn/natlex2/natlex2/files/download/4325/GNB4325.pdf#page=18) prefers employment claims except against the state and social security. Check later legislation before using the exception. |
+| Mali | [Art. L.113](https://sgg-mali.ml/JO/1992/mali-jo-1992-08-sp.pdf#page=13) protects 12 months of pay on movables and real estate. |
+| Niger | [Art. 176](https://ambassadeniger-fr.org/uploads/textes-de-reference/Loi%20_Code%20du%20Travail.pdf#page=26) locates wage protection on movables and real estate. Confirm the limits and distinct protection against seizure. |
+| Senegal | [Labour Code](https://drh.finances.gouv.sn/wp-content/uploads/2024/12/Code-du-Travail.pdf#page=31) references the part protected from seizure under art. L.118. |
+| Togo | [Art. 168](https://jo.gouv.tg/sites/default/files/JO/JOS_18_06_2021%20-66E%20ANNEE%20N%C2%B0%2026%20TER.pdf#page=27) covers movables and real estate and lists prior costs including judicial fees. |
+
+## National rules
+
+| Place | What the source supports |
+| --- | --- |
+| Angola | [General Labour Law](https://inej.ao/wp-content/uploads/2025/12/LEI-GERAL-DO-TRABALHO.pdf#page=133) gives wage and compensation claims preferences on movables and real estate, including over public claims, subject to limits. The pay window covers the six months before opening. |
+| Botswana | [Employment law §207](https://elaws.gov.bw/principal-legislation/employment-and-labour-relations/) places employment claims ahead of ordinary creditors. Check commencement for the relevant year. |
+| Burundi | [Labour Code](https://amategeko.gov.bi/wp-content/uploads/2021/01/BOB_No11Ter-2020.pdf#page=33) has a section on guarantees and privileges for wage debt. The text reviewed does not resolve competition with collateral. |
+| Cabo Verde | [Employment claims](https://sigt-cms.gov.cv/media/igt-site/Codigo_Laboral_Cabo_Verdiano_92caaebb81.pdf#page=15) have property-specific privileges. Check the real estate to which the special right attaches. |
+| Djibouti | [Art. 153](https://cnss.dj/storage/2016/10/CODE_TRAVAIL.pdf#page=29) gives wage debts a strong preference over general and special privileges. Do not infer the treatment of every termination amount. |
+| Eswatini | [Insolvency Act](https://www.osall.org.za/docs/2011/03/Swaziland-Insolvency-Act-81-of-1955.pdf#page=52) addresses former employees' wages. The enforceable limit, current amendments and place in the order remain open. |
+| Ethiopia | [Labour Proclamation 1156/2019](https://chilot.wordpress.com/labour-proclamation-no-1156-2019/) gives employment claims priority. The [published text](https://ambaddisabeba.esteri.it/wp-content/uploads/2023/09/ethiopia_labour_proclamation_1156__2019.pdf#page=89) should be read alongside the proceeding-specific distribution order. |
+| Gambia | [Labour Act](https://faolex.fao.org/docs/pdf/gam231810.pdf#page=58) gives covered worker claims priority with an exception for government taxes. |
+| Ghana | [Corporate Insolvency and Restructuring Act](https://orc.gov.gh/legislation/1015.pdf#page=62) includes employment remuneration among preferential debts. Apply the class rules to the distribution in question. |
+| Kenya | [Insolvency Act](https://brs.go.ke/wp-content/uploads/2023/03/InsolvencyAct18of2015.pdf#page=311) puts four months of wages and eligible holiday pay in the second priority. Separately, [Employment Act §§66–69](https://www.labour.go.ke/sites/default/files/law/The_Employment_Act_2007.pdf#page=64) provides for claims including up to six months of arrears and [notice pay](https://mwakili.com/resources/legal-docs-plain-text/EmploymentAct2007). The [published §69 text](https://www.ubutabera.com/public-laws/kenya/employment-act) limits a month to the higher of KSh 10,000 and half monthly pay. Confirm amendments, funding and operation before counting a transfer. |
+| Lesotho | [Labour Act 2024](https://mps.gov.ls/wp-content/uploads/2025/01/Labour-Act-2024.pdf#page=126) protects up to four months' wages in the priority provision. |
+| Liberia | The [summary of commercial code §8.53](https://securedtransactionslawreformproject.org/reform-in-other-jurisdictions/africa/liberia/) identifies unpaid employee wages ahead of ordinary unsecured debt. Check security and administration costs separately. |
+| Madagascar | [Labour Code 2024](https://assemblee-nationale.mg/wp-content/uploads/2024/07/Loi-n%C2%B0-2024-014-Code-de-travail.doc.pdf#page=28) gives wage claims of employees and apprentices preference on movables and immovables, with conditions. |
+| Malawi | [Insolvency Act](https://media.malawilii.org/media/legislation/11997/source_file/24b277243a5c294d/2016-9.pdf#page=134) identifies employee pay and other contractual or statutory entitlements. A person financing a payment can take over a claim. |
+| Mauritius | [Workers' Rights Act](https://labour.govmu.org/Documents/Legislations/THE%20WORKERS%20RIGHTS%20Act%202019/A%20Consolidated%20Version%20of%20the%20Workers%27%20Rights%20Act%202019%20as%20at%202%20August%202023.pdf#page=55) provides a wage guarantee covering up to three months of basic pay, notice indemnity and specified year-end pay. The [fund provision](https://lawsofmauritius.govmu.org/portal/viewlegislationdocument/web/?docnumber=&doctitle=V29ya2VycycgUmlnaHRzIEFjdCAyMDE5&doctype=act#page=55) lists Rs 50,000 for remuneration. Verify the operative ceiling and complaint requirements. |
+| Mozambique | [The insolvency schedule](https://www.mic.gov.mz/por/content/download/7372/51955/version/1/file/Decreto-Lei%2B1%2B2013%2Bde%2B04%2Bde%2BJulho%2B-%2BRegime%2BJuridico%2Bda%2BInsolvencia%2Be%2Bde%2BRecuperacao%2Bde%2BEmpresas%2Bcomerciais.pdf#page=13) lists labour and work injury credits ahead of secured claims subject to its own conditions. Check the limits before treating all arrears alike. |
+| Namibia | [Insolvency Act §100](https://namiblii.org/akn/na/act/1936/24/eng%402026-05-01) has a provision for former employees' salaries and wages. No verified current cap or allocation of notice or severance here. |
+| Rwanda | [The recovery and insolvency law available from the development board](https://businessprocedures.rdb.rw/media/Law_relating_to_commercial_recovery_and_settling_of_issues_arising_from_insolvency.pdf#page=61) includes six months of arrears. Treat it as historical pending confirmation under the applicable statute. |
+| São Tomé and Príncipe | [Labour Code](https://dgrn.gov.st/leis/Lei/Dr_2019_n_22_C%C3%B3digo_Trabalho.pdf#page=52) gives specified claims for the previous six months preference including over state and social security debt. |
+| Sierra Leone | [Employment Act 2023](https://moelss.gov.sl/storage/2024/09/Employment-Act-2023.pdf#page=38) prioritises covered employee claims after judicial fees. |
+| Somalia | [1972 Labour Code](https://www.vertic.org/media/National%20Legislation/Somalia/SO_Labour_Code_1972.pdf#page=14) describes general wage priority. Current applicability and enforcement remain unverified. |
+| Sudan | [1997 Labour Act](https://www.hcwpolicylab.org/wp-content/uploads/2024/03/1997_Sudan_Labour-Act-eng-version.pdf#page=27) describes priority after legal expenses. Current territorial reach and enforcement remain unverified. |
+| Tanzania | [Companies Act](https://tanzlii.org/en/akn/tz/act/2002/12/eng%402026-10-02) includes four months of employees' wages and salaries, excluding directors. Check the applicable territory. |
+| Uganda | [Insolvency Act](https://ulii.org/sw/akn/ug/act/2011/14/eng%402023-12-31) includes four months of wages or basic salary in the preferential order. |
+| Zambia | [Corporate Insolvency Act](https://media.zambialii.org/media/legislation/20806/source_file/42f5eaf59b79a534/zm-act-2017-9-publication-document.pdf#page=88) specifies pay accrued within three months before winding up. |
+| Zimbabwe | [Insolvency Act](https://www.rbz.co.zw/documents/acts/insolvency%20act.pdf#page=72) covers up to three months of wages and provides separately for leave and severance or retrenchment. Verify the current monetary ceilings. |
