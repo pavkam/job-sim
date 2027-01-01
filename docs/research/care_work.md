@@ -1,8 +1,8 @@
 # Work in care: who can do it, who pays, and what more hands do to pay
 
-2026-12-30. The user expects that elder care loses the fewest jobs and that pay there falls, because more people look for work. This page tests that and says what the engine needs for it.
+First checked 30 December 2026 and repeated 1 January 2027. Do paid care jobs survive a slump, and does an influx of applicants lower pay?
 
-**In short.** The first half holds in the American records of 2007 to 2011: other jobs fell by 7%, jobs in care at home grew by a quarter. The second half has theory and some studies behind it. Our own look at that slump neither shows nor refutes it. Carers can start within weeks or months, and buyers of care hardly react to its price. Both make pay fall when many come. Pay that the state sets and legal minimum pay hold against it.
+Home health jobs grew by a quarter between 2007 and 2011. They had been growing faster before the slump. Monthly earnings among people who kept a new job long enough to be counted rose slightly in cash terms. The records cannot isolate what a larger supply of workers did to pay.
 
 ## What theory says
 
@@ -41,27 +41,23 @@ The US [federal minimum for a state-approved nurse aide course](https://www.law.
 
 They disagree on aides. One reading of the last: where places were empty first, more hands fill them and pay stays.
 
-## Our own look at the slump of 2008
+## Jobs and earnings in the US slump
 
-The US Census Bureau counts from the records of employers who works where and what the newly hired earn, by state and branch ([Quarterly Workforce Indicators](https://lehd.ces.census.gov/data/), private employers). We took 24 of the 25 states with the most people, chosen before looking, and 2007 against 2011. Massachusetts has records only from 2010.
+[The repeated comparison](care_states.md) uses US Census Bureau employment records and matches new hires' earnings to the number who reached a full quarter in the job. The 2007–11 comparison covers 24 states. For hospitals and work outside care it omits Minnesota because some counts there are withheld. These are private employers and monthly dollars of the time.
 
-| Branch | Jobs | Monthly pay of the newly hired, in dollars of the time |
-| --- | --- | --- |
-| Care at home by health services (6216) | +25% | 1,640 to 1,697, +3% |
-| Other help for old and disabled people and families (6241) | +20% | 1,502 to 1,456, −3% |
-| Homes for the old and sick (6231, 6233) | +8% | 1,796 to 1,899, +6% |
-| Hospitals (622) | +3% | 3,098 to 3,480, +12% |
-| Child care (6244) | +2% | 1,161 to 1,247, +7% |
-| Restaurants (722) | +1% | 972 to 1,035, +6% |
-| All that isn't care | −7% | |
+| Industry | Jobs | Earnings in 2007 | Earnings in 2011 | Change |
+| --- | ---: | ---: | ---: | ---: |
+| Home health (6216) | +25.4% | $1,647 | $1,694 | +2.8% |
+| Individual and family services (6241) | +20.2% | $1,502 | $1,449 | −3.5% |
+| Nursing facilities and residential care for older people (6231, 6233) | +8.1% | $1,804 | $1,903 | +5.5% |
+| Hospitals (622) | +3.3% | $3,124 | $3,497 | +11.9% |
+| Child day care (6244) | +2.5% | $1,180 | $1,252 | +6.1% |
+| Restaurants (7225) | +1.3% | $973 | $1,033 | +6.1% |
+| All other jobs outside the five care rows | −6.7% | | | |
 
-- **Care for the old grew right through the slump. Child care stood still,** since it hangs on parents who work. So care is not one thing.
-- **Pay rose least where most people came in.** That doesn't contradict the user, but it doesn't prove it. By the rule above cheaper care alone brings few new places. So the 25% came mostly from more people who needed care, or from those who pay for it. Hours a month and who was hired may have changed too.
-- **Where more other jobs were lost, pay of the newly hired rose less, but not only in care.** For each 1% of other jobs lost it is 1.0% in care at home (0.1 to 2.0), 0.5% in child care (0.1 to 0.8), 0.5% in shops (0.1 to 0.9) and 0.5% in restaurants (0.1 to 0.8). In homes for the old and in hospitals nothing can be seen (0.1, from −0.3 to 0.6). So it looks like the work that one can start soon, not like care as such.
-- **Child care lost jobs with the rest:** 1.4% for each 1% of other jobs lost (0.5 to 2.3). In care at home nothing of the kind is seen.
-- **Don't build on these slopes.** The ranges hold 95 of 100 cases, and 24 states are few. From 2009 to 2013 only restaurants still show it. The legal minimum pay rose in those years too, which we haven't taken out, and with so many comparisons one or two come out by chance.
+In the same 23 states with earlier records, growth in home health jobs slowed from 29.3% in 2003–07 to 25.1% in 2007–11. Child care slowed from 7.8% to 2.9%. Jobs in nursing and residential facilities grew faster. Individual and family services also include services for people outside elder care.
 
-The 2007 and 2011 levels show which services added jobs. Even an industry that added jobs could have grown more slowly than before the slump. That question needs the same states, industries and employer coverage over the preceding four years.
+Where other jobs fell further, monthly earnings for new stable hires tended to rise less in home health and child care. This relationship weakens when the starting and ending years shift by two years. Monthly earnings can change with hours or the mix of jobs. A finding about people who kept their new jobs for a full quarter need not hold for all applicants.
 
 ## What the state does to it
 
@@ -73,7 +69,7 @@ The state buys 86% of care homes, child care and social work in the Netherlands,
 2. **Who can move where:** down or level in preparation at once, up only after the time it takes. O\*NET has the preparation for each American occupation. To put it on ours, somebody has to fetch the table that matches their codes with ours by hand, because that site refuses programs.
 3. **Need by age and by number of children,** and a part of it that doesn't follow income.
 4. **Pay set by the state** where the state buys, and the minimum pay of the law as a floor.
-5. **A test held apart:** care jobs and care pay in the American states after 2008.
+5. **A fresh test.** Reserve a new period or geography for the next comparison. The US observations from 2003 to 2013 have already informed this review.
 
 ## What the numbers can't say
 

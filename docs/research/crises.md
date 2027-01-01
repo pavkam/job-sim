@@ -100,6 +100,10 @@ The [European Commission, March 2012, table 9](https://ec.europa.eu/economy_fina
 
 The [same report, p. 27](https://ec.europa.eu/economy_finance/publications/occasional_paper/2012/pdf/ocp94_en.pdf#page=27) records a 3.8% contraction in domestic private credit in 2011, with loans to households down 4.6% and those to firms down 2.8%. Balances also fall when borrowers repay loans or ask for fewer. The share of desired spending denied finance remains unknown. We left these paths unset.
 
+[Greece from 2009 to 2013](greek_taxes_and_credit.md) separates measures from actual receipts and compares year-end loans with the transactions in each year.
+
+There is a separate gap in [investment in homes](../../model/past/crisisHomesBuilt.ts) for the Thai and Saudi comparisons. The [Thai central bank's figure, p. 7](https://www.bot.or.th/content/dam/bot/documents/th/research-and-publications/seminars/symposium/2547/2004-02-paper.pdf#page=7) shows private residential construction through 1996–98 alongside permits. It lacks a complete set of annual amounts covering public building and major repairs at the same prices. [Saudi Arabia's national accounts, p. 35](https://www.stats.gov.sa/sites/default/files/nat-acc-2014%20%281%29.pdf#page=35) distinguish residential construction in an earlier edition. The [annual methodology](https://www.stats.gov.sa/documents/20117/2435133/Methodology%2Band%2BQuality%2BReport%2Bof%2BAnnual%2BNational%2BAccounts_EN.pdf/c3455728-fb1c-6e0f-48d5-4b69d4bf00a5?t=1746007224556#page=10) alone supplies no corresponding 2016–18 series. Keep both gaps visible. Rents imputed to existing owners and floor area permitted would answer different questions.
+
 ## Which businesses lost the jobs
 
 The first form takes the same share of jobs from every kind of business. That isn't what happened: in Spain, building went from 13 to 6 of 100 jobs. So the test bench has a third line, which takes each year's lost jobs from the kinds of business that lost them (`lostByKind` in `src/engine/compare.ts`, the same accounts). How many jobs went in all is still from the labour survey, and what kinds of business won is drawn as new jobs.

@@ -2,16 +2,18 @@
 
 **In short:** in most of Europe, Canada and Japan a place stays empty for one to two and a half months until somebody starts. In health and care it is longer than elsewhere: two and a half months in Canada, two in Japan and three in England’s elder care. In the United States it was six weeks, but that figure is twenty years old.
 
+[The comparison outside Europe](vacancy_comparison.md) reproduces the Canadian and Japanese estimates, checks Japan's 2025 release and shows why we leave other countries without an estimate.
+
 ## Why it matters
 When shops and offices lose jobs, more people look for work in elder care. How much that lowers pay there depends on how fast an empty place finds somebody anyway.
 
 ## How it is worked out
-If 100 places are open at any moment and 50 people start in a month, a place stays empty for two months.
+With steady hiring, 100 open places and 50 starts a month imply an average wait of two months if the hires fill the kinds of jobs counted.
 
 | Where | From what | Years |
 | --- | --- | --- |
 | 30 countries of Europe | Eurostat: open places (`jvs_q_r21`) over a third of the people who started in the last three months (`lfsi_sta_q`) | every quarter from 2015 to 2026 |
-| Canada, all work and 20 kinds of business | Statistics Canada: open places (14-10-0372) over a third of the people in their job for one to three months (14-10-0054) | every month from 2015 to 2026 |
+| Canada, all work and 20 kinds of business | Statistics Canada: open places (14-10-0372) over a third of the people in their job for one to three months (14-10-0054) | matching months from April 2015 to October 2026 |
 | Japan, all work, and health and care | Survey on Employment Trends: places not filled at the end of June over a twelfth of the people who started in the year | 2017 to 2024, health and care from 2021 |
 | United States | Davis, Faberman and Haltiwanger, NBER 16265, table 3: 20.0 working days, and 35.4 in health, care and education | 2001 to 2006 |
 | Elder and other adult care in England | Skills for Care: part of places empty, part of staff who started in a year | 2019/20 to 2025/26 |

@@ -26,4 +26,6 @@ What moves buyers besides income, who can offer more, and what is lost if nobody
 
 **What stands out.** Three kinds need a rule of their own: farming and mining, whose price is made in the world, and banks. Four hang on something else first and on income second: schools and child care on the number of children, care on age and illness, public offices on the budget. And where what isn't sold is lost for good, a bad month can't be made up later: restaurants, travel, transport, care, child care, personal services. There we expect places to close first.
 
-**How sure.** It is a reading of theory and of daily life by one of us, checked by nobody yet. Speeds are orders of size. Nothing here is a number for the engine.
+[US employment records](care_states.md) show that child day care and home health both added jobs more slowly in 2007–11 than in 2003–07, while growth in nursing and residential facilities accelerated. The table groups care for older people with doctors. Split those services before using the table to test a hiring delay. Employment records identify industries, and the time it takes to enter a particular occupation requires separate evidence.
+
+The other speeds are judgements about scale. The table supplies no measured hiring delays for the engine.

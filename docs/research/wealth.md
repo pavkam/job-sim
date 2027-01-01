@@ -39,6 +39,8 @@ Facts: `data/facts/wealth.csv` (178 rows), with first checks in `data/checks/wea
 
 The [2025 Survey of Consumer Finances](https://www.federalreserve.gov/publications/october-2026-changes-in-us-family-finances-from-2022-to-2025.htm) reports that 56% of US families owned shares, down from 58% in 2022. Ownership was 31% in the lower half of usual income, 77% in the next four tenths and 97% in the top tenth. Median real net worth rose 2% overall to $215,900 but fell 23% to $33,000 among families under 35. These groups cannot replace individual tenths. The [figures by occupation](cohorts.md) and this table still use 2022. Update both from the same survey release.
 
+[The 2025 survey check](us_finances_2025.md) reproduces the 2022 tenths and reports the newer ones alongside the employee calculation. It also checks how much ties in reported income matter.
+
 **Effects:**
 - `wealth_effect_housing`: 0.03, range 0.024 to 0.072, high-income countries, confidence medium.
   - Guren, McKay, Nakamura and Steinsson (NBER w24729, PDF p. 6): 2.4 cents a year per dollar of housing wealth, or 3.3 cents without the years before 1990.

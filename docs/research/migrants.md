@@ -41,7 +41,7 @@ Elsewhere we start from the UN's count for the country itself, the share of its 
 - **Singapore** counts work passes. Permanent residents aren't citizens either, but may stay when a job ends, so they aren't in its share.
 - **The UN counts differently**: all people, not only workers. In 25 of the 124 countries the two are too far apart to explain by that, and the check says `differs_open`. South Africa, Türkiye, Russia and Ukraine are among them.
 - **More without citizenship than born abroad** in Estonia, Latvia, Brunei and Côte d'Ivoire: people born there without the citizenship, or different survey years. Recorded as `differs_explained`.
-- **How long people have stayed** and **the law on staying after a job loss** are not in this file yet. The US rule (8 CFR 214.1(l)(2), up to 60 days) and the EU rule (Directive 2004/38 Art. 7(3), at least six months) are read. The Gulf and Singapore come next, with the cost of moving.
+- [The rules on staying and cost of moving](moving_home.md) include the Gulf and Singapore. [Dutch records](migrant_departures.md) show how five-year departures vary with earnings and nationality. Individual time on a permit is still missing.
 - **The net flow is not a forecast.** The engine keeps a country still without a shock and counts only the change from it.
 
 **Not used.** The Gulf Labour Markets and Migration programme copies the registers of the Gulf states, but its terms say that improving a website with information from its site isn't fair use. No figure in this file comes from it.

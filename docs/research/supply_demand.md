@@ -66,7 +66,7 @@ By how much depends on it, and by what is ready. The order is our judgement.
 
 ## How to test it
 
-Each has a case in which it can fail. For 1: closings by kind in 2009 and 2020, which no rule has seen. For 2: care pay in American states after 2008. For 3: prices of restaurants against food at home in a slump. For 4: care jobs in countries that age fast against others.
+Each has a case in which it can fail. For 1: closings by kind in 2009 and 2020, which no rule has seen. For 2, reserve a different geography or later period. The [US state comparison](care_states.md) has already been used to check the idea. It measures earnings among stable new hires and cannot identify the hourly wage offered to unsuccessful applicants. For 3: prices of restaurants against food at home in a slump. For 4: care jobs in countries that age fast against others.
 
 ## What this page can't say
 

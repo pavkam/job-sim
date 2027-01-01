@@ -108,6 +108,8 @@ The US ratios stay in the US, since nothing shows that they travel; elsewhere th
   - that savings differ within an SCF class;
   - that the 2023-25 tech layoffs are over (the 2026 survey stops at December 2025).
 
+[A repeat using the 2025 survey](us_finances_2025.md) checks the three employee classes and the separate ownership calculation by income. The figures on this page still describe the earlier calculation.
+
 ## How sure, and what is weak
 
 - Samples are small: 60 to 958 laid-off people per cohort over four surveys. Intervals are wide for farm cohorts, cashiers, police and armed forces.

@@ -65,6 +65,8 @@ Our usual way takes the middle value of similar countries. We tested it, and a s
 - **Outside the euro** we tested from the euro countries alone, since nearly all gaps are outside. People: 35 points off, companies 13, and what is set anew in a year 52.
 - **So these stay without a figure**: people outside Europe, companies everywhere, and what is set anew. Brazil isn't among the countries, since the licence of its central bank doesn't allow it.
 
+[A repeat of both tests](wealth_and_rates_test.md) reports the errors for every method, including the test outside the euro area. Only total household assets passed.
+
 ## What the numbers can't say
 - Loans for consumption aren't in the sum, though the fact is about all loans of people.
 - A rate that is fixed for some years and moves later counts as fixed.

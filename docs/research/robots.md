@@ -31,6 +31,8 @@
 
 The order is the reverse of the ILO's generative AI scores: offices and professions are exposed to software, hands-on work to robots. Sartor, Seamans and Thompson (2026, abstract) find the same with a different method. Their robotics exposure is highest in construction, farming, transport and production, and in lower-paid work with less schooling.
 
+[Which factories use robots?](robots_in_factories.md) compares 21 US manufacturing industries, the number of machines per worker and the payback of one installation.
+
 ## What it can't say
 
 - **Can, not will.** "A robot shown today can do it" is not "it pays to buy one". Robot costs and the speed of uptake are separate dials.

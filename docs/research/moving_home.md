@@ -11,7 +11,7 @@ What we need to know to let people go back when they lose their work: who may st
 | `noncitizen_mean_age` | 111 countries by citizenship, elsewhere all workers | ILO surveys |
 | `moving_cost`: what a move costs once, in months of pay | one number, 8, from 5 to 24 | two studies |
 
-**A missing row means that we have not read the law. It never means that everybody may stay.** The engine then lets people choose, and the (i) says so.
+**A missing row means that we have not read the law.** Permission to stay and an actual departure are separate. See [the Dutch check of permits, benefits and observed moves](migrant_departures.md).
 
 ## The laws
 
@@ -46,7 +46,7 @@ Counted by what it buys, a worker in Qatar would have about a third of the avera
 
 ## What we keep apart as a test
 
-Bijwaard, Schluter and Wahba (IZA DP 5722) follow everybody who came to the Netherlands to work between 1999 and 2007. Being out of work raises the chance of leaving in a month by exp(0.64) = 1.9 times for people from the old EU, and 1.6 to 2.0 times for the others. Of those who left, 41 to 54% had no job at that time. The engine is not built from these numbers. It should come near them.
+[Bijwaard, Schluter and Wahba, table 4](https://docs.iza.org/dp5722.pdf#page=17) find a higher rate of departure during unemployment in Dutch records for 1999–2007. The [comparisons by origin and earnings](migrant_departures.md) give the size and limits of this check.
 
 [Statistics Netherlands, tables 3.3.1–3.3.4](https://www.cbs.nl/nl-nl/longread/statistische-trends/2025/komen-en-gaan-van-arbeidsmigranten-in-de-periode-2005-2021?onepage=true) counts departures whatever the reason. Of workers who arrived in 2013–16, 66.6% from the EU or EFTA and 62.0% of skilled migrants from elsewhere left within five years. Across arrivals in 2005–16, 80.5% of the lowest-paid fifth from the EU or EFTA left within five years. Those cohorts include workers who kept a job. Leaving the Netherlands may also mean moving to a third country.
 
