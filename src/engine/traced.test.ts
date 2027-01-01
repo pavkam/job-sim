@@ -40,12 +40,31 @@ test('the formula of the poverty line gives the number of the run', async () => 
     // The kinds of tax are published with six digits, and add up to all taxes only as far.
     expect(Math.abs(value / line.value! - 1), iso3).toBeLessThan(1e-4);
     // The ≈ beside the number and its records say the same.
-    const isGuess = line.facts.some(({ quality }) => quality === 'estimated');
+    const isGuess =
+      line.facts.some(({ quality }) => quality === 'estimated') ||
+      line.limits.includes('assume everyone lives from pay');
+    for (const row of line.traced.alternatives ?? []) {
+      expect(row.result, iso3).toBeGreaterThan(0);
+      expect(Number.isFinite(row.result), iso3).toBe(true);
+    }
     expect(isGuessed(await host.country(iso3), 'povertyLine'), iso3).toBe(isGuess);
   }
   expect(shown).toBeGreaterThan(150);
-  expect(without).toBeLessThan(5);
+  expect(without).toBe(0);
 }, 120_000);
+
+test('when the age split is missing the formula counts everyone and labels the assumption', async () => {
+  const line = await lineOf('TWN');
+  expect(line?.limits).toContain('assume everyone lives from pay');
+  expect(line?.facts.some(fact => fact.key === 'population_by_age:65_plus')).toBe(false);
+  const population = line!.facts.find(fact => fact.key === 'population')!;
+  expect(line?.traced?.amounts['Everyone (number of pensioners unknown)']?.value).toBe(
+    population.value,
+  );
+  expect(line?.traced?.amounts['People who live from a pension']).toBeUndefined();
+  expect(line?.traced?.inputs).toBe(7);
+  expect(line?.traced?.alternatives).toBeUndefined();
+});
 
 const byLaw = ['Taxes, if all pay paid this part', 'All pay less these taxes, as a part of GDP'];
 const byAverage = ['Pay after tax, as a part of GDP'];

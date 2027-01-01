@@ -34,7 +34,13 @@ export const STARTS_FROM: Partial<Readonly<Record<MetricId | EarnId, readonly Fa
 
 export function isGuessed({ facts }: Pick<Country, 'facts'>, id: MetricId | EarnId): boolean {
   // What the law takes from so low a pay is worked out by us.
-  if (id === 'povertyLine' && facts['income_tax_from:s1'] !== undefined) {
+  // Counting everyone as living from pay because pension data are missing is also ours.
+  if (
+    id === 'povertyLine' &&
+    (facts['income_tax_from:s1'] !== undefined ||
+      (facts.poverty_line !== undefined &&
+        (facts['population_by_age:65_plus'] === undefined || facts.pension_coverage === undefined)))
+  ) {
     return true;
   }
   const from = STARTS_FROM[id] ?? [];

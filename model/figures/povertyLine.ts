@@ -3,8 +3,11 @@ import type { Known } from '../kit/number';
 
 export interface LivingFromPay {
   readonly everyone: Known<'people'>;
-  readonly old: Known<'share'>;
-  readonly oldWithPension: Known<'share'>;
+  /** Without both shares the engine keeps everyone in the count of people living from pay. */
+  readonly pensions?: {
+    readonly old: Known<'share'>;
+    readonly oldWithPension: Known<'share'>;
+  };
   /** What one person lives on at the line, after tax. */
   readonly line: Known<'dollars a year each'>;
   readonly gdp: Known<'dollars a year'>;
@@ -37,13 +40,17 @@ export function povertyLineAsPay(
   startYear?: string,
 ): Known<'dollars a year each'> {
   const everyone = of.everyone.annotate('Everyone');
-  const pensioners = everyone
-    .multiply(of.old.annotate('share aged 65 and over'))
-    .multiply(of.oldWithPension.annotate('share of them with a pension'))
-    .annotate('People who live from a pension');
-  const needed = everyone
-    .minus(pensioners)
-    .annotate('People who live from pay')
+  const livingFromPay = of.pensions
+    ? everyone
+        .minus(
+          everyone
+            .multiply(of.pensions.old.annotate('share aged 65 and over'))
+            .multiply(of.pensions.oldWithPension.annotate('share of them with a pension'))
+            .annotate('People who live from a pension'),
+        )
+        .annotate('People who live from pay')
+    : everyone.annotate('Everyone (number of pensioners unknown)');
+  const needed = livingFromPay
     .multiply(of.line.annotate('poverty line for one person'))
     .annotate('What they need in a year');
   const kept = keptOf(of.pay, of.taxes)

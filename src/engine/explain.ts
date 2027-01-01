@@ -714,6 +714,11 @@ export function explainRun(
           ? LINE_BY_LAW
           : OF_EARNINGS[figure.id]
         : undefined,
+      figure.of === 'earn' &&
+      (figure.id === 'povertyLine' || figure.id === 'belowPovertyLine') &&
+      (!factOf(country, 'population_by_age', '65_plus') || !factOf(country, 'pension_coverage'))
+        ? 'We lack the age split or pension coverage needed to count pensioners. We assume everyone lives from pay, which can raise the pay needed to reach the poverty line.'
+        : undefined,
       hasTaxLaw(country) && ON_PAY.includes(figure.id) ? OF_TAX_LAW : undefined,
       country.iso3 === 'LUX' && [...ON_PAY, 'povertyLine'].includes(figure.id)
         ? WORKERS_FROM_ABROAD

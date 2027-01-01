@@ -141,13 +141,21 @@ export function tracePovertyLine(
   const records: FactRecord[] = [];
   const lookup = (key: FactKey) => (key === law?.part.key ? law.part : recordOf(key));
   const read = reading(lookup, records);
+  // beginEarnings uses the whole population when either pension input is absent.
+  // Leave the deduction out of the formula too. No source reports zero.
+  const pensionsKnown =
+    lookup('population_by_age:65_plus') !== undefined && lookup('pension_coverage') !== undefined;
   try {
     const calculate = (read: Read) =>
       povertyLineAsPay(
         {
           everyone: read('population', 'people'),
-          old: read('population_by_age:65_plus', 'share'),
-          oldWithPension: read('pension_coverage', 'share'),
+          ...(pensionsKnown && {
+            pensions: {
+              old: read('population_by_age:65_plus', 'share'),
+              oldWithPension: read('pension_coverage', 'share'),
+            },
+          }),
           line: read('poverty_line', 'dollars a year each'),
           gdp: read('gdp', 'dollars a year'),
           pay: read('labour_share', 'of GDP'),

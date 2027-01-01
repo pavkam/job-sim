@@ -25,6 +25,11 @@ test('the poverty line names its starting pay, and the full calculation fits a p
   const sheet = page.getByRole('dialog').last();
   await expect(sheet).toContainText('average pay at the start (2027)');
   await expect(sheet).toContainText('All in one formula');
+  await expect(sheet.getByRole('heading', { name: 'With a different source' })).toBeVisible();
+  await expect(sheet).toContainText('We change one figure at a time');
+  await expect(sheet).toContainText('International Monetary Fund');
+  await expect(sheet).toContainText('United Nations Department of Economic and Social Affairs');
+  await expect(sheet).not.toContainText(/NaN|Infinity|undefined/);
   await page.evaluate(() => document.fonts.ready);
   const wide = await sheet.evaluate(element =>
     [element, ...element.querySelectorAll('[data-formula]')]

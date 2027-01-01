@@ -74,12 +74,12 @@ export function Costs({ run, clock, size = 'wide' }: Props) {
         {
           id: 'without',
           sign: 'no shock',
-          inWords: 'Against the same month without the shock',
+          inWords: 'No shock, prices in the same month',
         },
         {
           id: 'start',
           sign: String(from),
-          inWords: `Against ${from}, with the usual rise of prices`,
+          inWords: `${from}, with the usual rise in prices`,
         },
       ] as const,
     [from],

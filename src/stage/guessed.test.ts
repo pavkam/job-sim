@@ -19,6 +19,16 @@ test('a number that begins with an estimate is marked, and one that only uses it
     Object.entries(facts).map(([key, fact]) => [key, { ...fact, quality: 'measured' as const }]),
   );
   expect(metrics.filter(id => isGuessed({ facts: known }, id))).toEqual([]);
+  // The example has no poverty line and no age split. Give it a line, then a reported zero.
+  const measured = known.average_pay!;
+  const poverty = {
+    ...known,
+    poverty_line: measured,
+    pension_coverage: { ...measured, value: 0.9 },
+  };
+  expect(isGuessed({ facts: poverty }, 'povertyLine')).toBe(true);
+  const nobodyOld = { ...poverty, 'population_by_age:65_plus': { ...measured, value: 0 } };
+  expect(isGuessed({ facts: nobodyOld }, 'povertyLine')).toBe(false);
   const pay = { ...known, average_pay: { ...known.average_pay!, quality: 'estimated' as const } };
   expect(metrics.filter(id => isGuessed({ facts: pay }, id))).toEqual([
     'averagePay',

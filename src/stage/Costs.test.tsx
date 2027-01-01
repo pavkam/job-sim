@@ -84,7 +84,11 @@ test('says how much cheaper or dearer each is than in the same month without the
 
 test('against the first year prices rise as usual too, and it says how far they would have come', async () => {
   await show(run);
+  const noShock = await screen.findByRole('button', { name: /^No shock,/i });
+  expect(noShock.textContent).toBe('no shock');
+  expect(noShock.getAttribute('aria-pressed')).toBe('true');
   fireEvent.click(await screen.findByText(String(run.scenario.from)));
+  expect(noShock.getAttribute('aria-pressed')).toBe('false');
   const { now, without } = pricesSinceStart(run, country, MONTH, 'services')!;
   expect(row('Services').textContent).toContain(sinceWords(now - 1));
   expect(row('No shock').textContent).toContain(`${Math.round((without - 1) * 100)}% higher`);
