@@ -154,11 +154,21 @@ describe('what things cost', () => {
     for (const where of await places()) {
       const country = await library.country(where);
       const start = prepare(country, readEffects(await library.effects(), country), TAXONOMY);
-      const budgets = budgetsOf(country, start, TAXONOMY, 0.2);
+      const abroad = factOf(country, 'consumption_import_share')?.value ?? 0.2;
+      const budgets = budgetsOf(country, start, TAXONOMY, abroad);
       if (budgets === undefined) {
         continue;
       }
       checked++;
+      expect(budgets.spending, where).toBe(start.consumption);
+      expect(budgets.all.abroad, where).toBeCloseTo(abroad, 12);
+      for (const rows of [budgets.fifths, Object.values(budgets.lines)]) {
+        const full = rows.reduce((n, x) => n + x.weight, 0);
+        expect(
+          rows.reduce((n, x) => n + x.weight * x.abroad, 0),
+          where,
+        ).toBeCloseTo(full * abroad, 11);
+      }
       const { sales, valueAdded } = start.sectors;
       budgets.all.byCost.forEach((part, s) => {
         const said = `${where}, ${TAXONOMY.sectors[s]!.id}`;
@@ -167,12 +177,12 @@ describe('what things cost', () => {
         );
       });
       const baskets = [...KIND_LINES.map(id => budgets.lines[id]), ...budgets.fifths, budgets.all];
-      for (const { byCost, pay } of baskets) {
+      for (const { byCost, pay, abroad: foreign } of baskets) {
         const made = byCost.reduce(
           (sum, part, s) => sum + (sales[s]! > 0 ? (part * valueAdded[s]!) / sales[s]! : 0),
           0,
         );
-        expect(made, where).toBeLessThanOrEqual(1 + 1e-9);
+        expect(made + foreign, where).toBeLessThanOrEqual(1 + 1e-9);
         expect(pay, where).toBeLessThanOrEqual(made + 1e-9);
       }
     }

@@ -5,7 +5,6 @@
  */
 import {
   effectiveShares,
-  factOf,
   GROUP_IDS,
   type Country,
   type IndicatorId,
@@ -20,7 +19,7 @@ import type { WhereNow } from './kindPayNow';
 import type { HiringHere } from './hiringHere';
 import { beginHiringNow } from './hiringNow';
 import { basicNeeds, beginJobSavings } from './jobSavings';
-import type { ReadFacts } from './readFacts';
+import { readFacts, type ReadFacts } from './readFacts';
 import { Ledger } from './ledger';
 import type { LettingLaw } from './letting';
 import type { Work } from './month';
@@ -46,10 +45,13 @@ const MOST_HIGHER = 2;
 const zeros = (): Float64Array => new Float64Array(GROUPS);
 
 export interface LabourInput {
+  readonly priceFixedWork?: boolean;
   readonly lessPressure?: boolean;
+  readonly skillLoss?: 'none' | 'as fewer offers' | undefined;
   readonly hearFallback?: boolean;
   readonly saving?: ReadFacts | undefined;
   readonly country: Country;
+  readonly inputs?: ReadFacts;
   readonly scenario: Scenario;
   readonly start: Start;
   readonly fact: (indicator: IndicatorId) => number;
@@ -144,9 +146,11 @@ export function beginLabour(input: LabourInput) {
   const finding = clamp(fact('job_finding_rate'), 0.005, 0.95);
   // Of those who have just lost a job more have a right to benefits than of all the unemployed, who include people out of work
   // for long and those who never had a job. Where that share is not known it is taken as the share of all.
+  const inputs = input.inputs ?? readFacts(country);
   const coverage =
     scenario.benefits > 0
-      ? (factOf(country, 'benefit_right_after_job_loss')?.value ?? fact('benefit_coverage'))
+      ? (inputs.whenKnown('benefit_right_after_job_loss', 'coverage among all unemployed people') ??
+        fact('benefit_coverage'))
       : 0;
   const benefitMonths = Math.min(BINS - 1, fact('benefit_months') * scenario.benefits);
   const savingsMonths = fact('savings_months');
@@ -167,7 +171,10 @@ export function beginLabour(input: LabourInput) {
    * times the workers outside farming. Where it isn't published, farm work is taken as all informal and the rest is what is left.
    */
   const farmJobs = jobs0[GROUP_IDS.indexOf('farming')] ?? 0;
-  const nonFarmShare = factOf(country, 'informal_share_nonfarm')?.value;
+  const nonFarmShare = inputs.whenKnown(
+    'informal_share_nonfarm',
+    'informal workers left after counting work on farms',
+  );
   const nonFarm =
     nonFarmShare === undefined
       ? Math.max(0, informal0 - farmJobs)
@@ -323,6 +330,17 @@ export function beginLabour(input: LabourInput) {
   );
   const covered = new Float64Array(GROUPS * BINS);
   const others = new Float64Array(GROUPS * BINS);
+  // A returner gets the same offers and support as someone a year out. We have no
+  // evidence of a year spent looking for work. Within a bin the exit rates are proportional.
+  // Keep the share who just returned until they really have been out for a year.
+  const recent = new Float64Array(others.length);
+  const recentPaused = new Float64Array(others.length);
+  function addReturners(g: number, count: number): void {
+    const at = g * BINS + 12;
+    const before = others[at]!;
+    others[at]! += count;
+    recent[at] = others[at]! > 0 ? (recent[at]! * before + count) / others[at]! : 0;
+  }
   const away = { leftWorkforce: zeros(), ill: zeros(), crime: zeros(), diedEarly: zeros() };
   /** Everyone whose job ended because of the shock, by month. Those who only trade places in normal turnover don't count. */
   const laidOff = Array.from({ length: GROUPS }, () => new Float64Array(months + 1));
@@ -339,6 +357,12 @@ export function beginLabour(input: LabourInput) {
   const pausedOthers = new Float64Array(GROUPS * BINS);
   /** People out of work because of the shock for a year or longer. */
   const longOut = new Float64Array(months + 1);
+  // Only the explicit loss end attributes the existing fall in offers to skills. Do
+  // not lower the chance of an offer again, or take anyone off the unemployment list.
+  const lostSkill = input.skillLoss === 'as fewer offers' ? clamp(1 - e.longRatio, 0, 1) : 0;
+  const skillLoss = input.skillLoss ? new Float64Array(months + 1) : undefined;
+  const bySkill = lostSkill > 0 ? zeros() : undefined;
+  const reduced = bySkill ? zeros() : undefined;
   const informalOut = new Float64Array(months + 1);
   const returnToJobs = input.hearFallback
     ? { seeking: new Float64Array(months + 1), hired: new Float64Array(months + 1) }
@@ -806,7 +830,7 @@ export function beginLabour(input: LabourInput) {
         fromInformal[g]! -= toInformal;
         informal[g]! += toInformal;
         ledger.add('care', GROUP_IDS[g]!, toInformal);
-        others[g * BINS + 12]! += over;
+        addReturners(g, over);
         ledger.add('care', 'benefits', over * reached);
         ledger.add('care', 'noIncome', over * (1 - reached));
       }
@@ -973,6 +997,9 @@ export function beginLabour(input: LabourInput) {
       pool.reduce((sum, row, g) => sum + looking[g]! * row[h]!, 0);
     const met = rule.meet(month, {
       pool: Array.from(looking),
+      ...(bySkill && {
+        poolForPay: Array.from(looking, (count, g) => Math.max(0, count - bySkill[g]!)),
+      }),
       atHome: Array.from(informal, (_, g) =>
         input.lessPressure ? competing(g, month) : fellBack(g),
       ),
@@ -1021,18 +1048,30 @@ export function beginLabour(input: LabourInput) {
   /** Who applies where, and how many openings are filled from which side. Returns the chance that someone else's place comes free. */
   function fillOpenings(month: number): number {
     applicants.fill(0);
+    reduced?.fill(0);
     for (let g = 0; g < GROUPS; g++) {
       let count = 0;
+      let long = 0;
       for (let d = g * BINS; d < (g + 1) * BINS; d++) {
-        count += covered[d]! + others[d]!;
+        const people = covered[d]! + others[d]!;
+        count += people;
+        if (bySkill && d - g * BINS >= 12) {
+          long += covered[d]! + others[d]! * (1 - recent[d]!);
+        }
       }
       looking[g] = count;
+      if (bySkill) {
+        bySkill[g] = long * lostSkill;
+      }
     }
     const stillBefore = allBefore();
     const calm = input.payOfWork && meetPay(input.payOfWork, month, stillBefore);
     for (let g = 0; g < GROUPS; g++) {
       for (let h = 0; h < GROUPS; h++) {
         applicants[h]! += looking[g]! * where[g]![h]!;
+        if (bySkill && reduced) {
+          reduced[h]! += bySkill[g]! * where[g]![h]!;
+        }
       }
     }
     const allLooking = sumOf(looking) + sumOf(ownLook);
@@ -1318,7 +1357,7 @@ export function beginLabour(input: LabourInput) {
       const more = started!.came[g]! - informal[g]!;
       if (more < 0) {
         informal[g]! += more;
-        others[g * BINS + 12]! -= more;
+        addReturners(g, -more);
         ledger.add(id, 'benefits', -more * reached);
         ledger.add(id, 'noIncome', -more * (1 - reached));
       }
@@ -1346,7 +1385,7 @@ export function beginLabour(input: LabourInput) {
     for (let g = 0; g < GROUPS; g++) {
       const back = informal[g]! * part;
       informal[g]! -= back;
-      others[g * BINS + 12]! += back;
+      addReturners(g, back);
       ledger.add(GROUP_IDS[g]!, 'benefits', back * reached);
       ledger.add(GROUP_IDS[g]!, 'noIncome', back * (1 - reached));
     }
@@ -1374,6 +1413,8 @@ export function beginLabour(input: LabourInput) {
       let carriedOthers = 0;
       let carriedPausedCovered = 0;
       let carriedPausedOthers = 0;
+      let nextRecent = 0;
+      let nextPaused = 0;
       let backOnPay = 0;
       let backOnNothing = 0;
       // The studies follow everyone laid off on one day, whether they find work again or not. So do we.
@@ -1433,6 +1474,12 @@ export function beginLabour(input: LabourInput) {
         carriedOthers = 0;
         const pc = pausedCovered[at]!;
         const po = pausedOthers[at]!;
+        const returning = recent[at]!;
+        const returningPaused = recentPaused[at]!;
+        recent[at] = nextRecent;
+        recentPaused[at] = nextPaused;
+        nextRecent = 0;
+        nextPaused = 0;
         pausedCovered[at] = carriedPausedCovered;
         pausedOthers[at] = carriedPausedOthers;
         carriedPausedCovered = 0;
@@ -1501,9 +1548,25 @@ export function beginLabour(input: LabourInput) {
             pausedCovered[at] += pc2;
             pausedOthers[at] += po2;
           }
+          // Those who entered at month 12 reach a full year at 24. A pause
+          // preserves the same duration as it does for the other job seekers.
+          if (d >= 12 && next < 24) {
+            nextRecent =
+              o2 > 0
+                ? clamp((returning * othersStill + returningPaused * backOthers) / o2, 0, 1)
+                : 0;
+            nextPaused =
+              po2 > 0
+                ? clamp((returningPaused * (po - backOthers) + returning * o * e.exit) / po2, 0, 1)
+                : 0;
+          }
           paused += pc2 + po2;
           if (next >= 12) {
-            longOut[month]! += c2 + o2;
+            const out = c2 + o2 * (1 - nextRecent);
+            longOut[month]! += out;
+            if (skillLoss) {
+              skillLoss[month]! += out * lostSkill;
+            }
           }
           onBenefits[g]! += c2 * paid[next]!;
           // These workers left with what they had put aside by the start of their first month without work.
@@ -1562,7 +1625,7 @@ export function beginLabour(input: LabourInput) {
       away.leftWorkforce[g]! -= backOnPay + backOnNothing;
       away.ill[g]! -= recovered;
       away.crime[g]! -= freed;
-      others[g * BINS + 12]! += recovered + freed;
+      addReturners(g, recovered + freed);
       ledger.add('leftWorkforce', 'benefits', backOnPay);
       ledger.add('leftWorkforce', 'noIncome', backOnNothing);
       for (const [place, back] of [
@@ -1903,8 +1966,9 @@ export function beginLabour(input: LabourInput) {
       return;
     }
     const pressing = input.lessPressure ? informal.map((_, g) => competing(g, month)) : undefined;
+    const forPay = reduced ? applicants.map((n, g) => Math.max(0, n - reduced[g]!)) : applicants;
     const seekingAll =
-      sumOf(applicants) +
+      sumOf(forPay) +
       (pressing ? sumOf(pressing) : e.informalLooking * sumOf(informal)) +
       allBefore();
     wageOverall += payStep(
@@ -1917,7 +1981,7 @@ export function beginLabour(input: LabourInput) {
       const usual = (unemployed0 * jobs0[h]!) / working0;
       // Who took informal work still looks for one of these jobs, so they hold pay down too.
       const seeking =
-        applicants[h]! +
+        forPay[h]! +
         (pressing?.[h] ?? e.informalLooking * informal[h]!) +
         (allBefore() * jobs0[h]!) / working0;
       const heads = wageFor(seeking, jobs[h]!, usual, jobs0[h]!);
@@ -2206,6 +2270,7 @@ export function beginLabour(input: LabourInput) {
     const payLost = base.averagePay > 0 ? -(crowdEach + newEach + ownEach) / base.averagePay : 0;
     return {
       without,
+      ...(skillLoss && { skillLoss: skillLoss[month]! }),
       incomeLost,
       labourIncome: labourIncome + pricesGain + paidToLeave,
       taxOnPay: taxed + taxedMore + taxedByState + taxedToLeave,
@@ -2225,6 +2290,15 @@ export function beginLabour(input: LabourInput) {
       informalNet: paidByBuyers.fromCompanies,
       informalNetIn: takenIn,
       paySaved: ownMoved - crowdPart,
+      // Price the same hours in the same occupations as at the start. In
+      // particular a switch to low-paid jobs is not a cut to anyone's rate.
+      ...(input.priceFixedWork &&
+        start.labourIncome > 0 && {
+          payIndex:
+            1 +
+            jobs0.reduce((sum, n, g) => sum + n * income[g]! * (wage[g]! - 1), 0) /
+              start.labourIncome,
+        }),
     };
   }
   /**
@@ -2297,6 +2371,7 @@ export function beginLabour(input: LabourInput) {
     away,
     leftForGood,
     longOut,
+    skillLoss,
     informalOut,
     fromInformal: returnToJobs,
     informalPay,

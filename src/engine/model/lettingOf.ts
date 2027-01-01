@@ -77,7 +77,10 @@ export function lettingOf(
     ...law,
     hours: hours && { ...hours, again: again(group) },
     runOut:
-      (factOf(country, 'temporary_share_by_group', group)?.value ?? of('temporary_share')) /
-      Math.max(1, of('temporary_months')),
+      (inputs.whenKnown(
+        'temporary_share_by_group',
+        'the national share on temporary contracts',
+        group,
+      ) ?? of('temporary_share')) / Math.max(1, of('temporary_months')),
   });
 }

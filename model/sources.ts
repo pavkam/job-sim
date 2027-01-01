@@ -4962,6 +4962,14 @@ export const ecbMirSigned = source({
   read: '2026-12-30',
   licence: 'ECB reuse: free with the source named',
 });
+export const bcbReferenceRate = source({
+  id: 'bcb_reference_rate',
+  title: 'Resolução nº 4.624, articles 5 and 6',
+  publisher: 'Banco Central do Brasil',
+  url: 'https://normativos.bcb.gov.br/Lists/Normativos/Attachments/50511/Res_4624_v2_P.pdf',
+  read: '2026-12-30',
+  licence: 'quoted for single figures from a law or an official report',
+});
 export const bcbScrData = source({
   id: 'bcb_scr_data',
   title: 'SCR.data: loans in the credit register of Brazil, October 2026',

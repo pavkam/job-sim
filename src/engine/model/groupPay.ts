@@ -11,6 +11,7 @@ import {
 } from './kindPayNow';
 import { sumOf } from './numbers';
 import { spreadInGroups } from './occupations';
+import type { ReadFacts } from './readFacts';
 import type { Start } from './start';
 
 export interface GroupPay {
@@ -29,6 +30,7 @@ export interface GroupPay {
 
 /** Undefined where the country lacks a fact for it. */
 export function beginGroupPay({
+  inputs,
   country,
   scenario,
   taxonomy,
@@ -41,6 +43,7 @@ export function beginGroupPay({
   own,
 }: {
   readonly country: Country;
+  readonly inputs?: ReadFacts;
   readonly scenario: Scenario;
   readonly taxonomy: Taxonomy;
   readonly start: Start;
@@ -80,6 +83,7 @@ export function beginGroupPay({
     );
   };
   const kinds = beginKindPay({
+    inputs,
     country,
     start,
     occupations,

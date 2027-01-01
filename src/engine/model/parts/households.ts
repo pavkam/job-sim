@@ -1,5 +1,4 @@
 /** Those who live here: what they have, whether they rent, what they fear, and what becomes of trust, theft and unrest. */
-import { factOf } from '../../../contract';
 import { hash, random } from '../../random';
 import { beginBenefits } from '../benefitsNow';
 import { Distribution } from '../distribution';
@@ -127,7 +126,11 @@ export function beginHouseholds(setting: Setting, labour: Labour, priceLevel: ()
         },
       }),
     draw,
-    infants: infantsAt(indicator => factOf(country, indicator)?.value, effects),
+    infants: infantsAt(
+      indicator =>
+        setting.inputs.whenKnown(indicator, 'no estimate of the change in infant deaths'),
+      effects,
+    ),
   });
   const earnings = beginEarnings({
     inputs: setting.inputs,

@@ -4,7 +4,7 @@
  * docs/model/exchange-rates.md.
  */
 import { readFacts } from './readFacts';
-import { factOf, type Country, type IndicatorId } from '../../contract';
+import { type Country, type IndicatorId } from '../../contract';
 
 /** One number for each money: the country's own, the dollar, the euro, and all others together. */
 export interface ByMoney {
@@ -54,7 +54,11 @@ export function yieldLessGrowth(
   inputs = readFacts(country),
 ): number | undefined {
   const of = (id: IndicatorId, category?: string): number | undefined =>
-    factOf(country, id, ...(category === undefined ? [] : [category]))?.value;
+    inputs.whenKnown(
+      id,
+      'no estimate of returns net of growth',
+      ...(category === undefined ? [] : [category]),
+    );
   const all = of(claims, 'all');
   const paid = of(
     claims === 'foreign_assets_share_gdp'

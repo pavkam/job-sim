@@ -746,7 +746,17 @@ describe('the host', () => {
 
   it('names every fact that a run reads, and no other', () => {
     const read = new Set<string>();
-    const facts = new Proxy(country.facts, {
+    // Tax steps are absent from this example. Supply a complete schedule so the
+    // run also reads the pay at which each of its thresholds is expressed.
+    const withLaw = exampleCountry(country.iso3, {
+      'income_tax_from:s1': 0,
+      'income_tax_rate:s1': 0.1,
+      'worker_contribution_from:s1': 0,
+      'worker_contribution_rate:s1': 0.05,
+      'company_contribution_from:s1': 0,
+      'company_contribution_rate:s1': 0.05,
+    });
+    const facts = new Proxy(withLaw.facts, {
       get: (all, key) => {
         read.add(String(key).split(':')[0]!);
         return all[String(key)];

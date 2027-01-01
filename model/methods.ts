@@ -6797,6 +6797,22 @@ export const stateStaffEnds: Method = {
     ],
   },
 };
+export const homeReferenceShare: Method = {
+  id: 'm_home_reference_share',
+  title: 'Home loans linked to a reference rate',
+  explanation:
+    'The loan register identifies outstanding balances by index. The reference-rate category is a proxy for the statutory rate on home loans. A few contracts follow prices.',
+  formula: 'share = outstanding home loans tied to a reference rate / all outstanding home loans',
+  inputs: ['home_loans_on_reference'],
+  maths: {
+    tex: String.raw`f = \dfrac{R}{L}`,
+    where: [
+      'f: share linked to a reference rate [home_loans_on_reference]',
+      'R: home loans tied to a reference rate',
+      'L: all home loans in home money',
+    ],
+  },
+};
 export const loansRateByLaw: Method = {
   id: 'm_loans_rate_by_law',
   title: 'Which part of running loans has a rate that the law or a program sets',

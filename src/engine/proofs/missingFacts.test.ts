@@ -1,10 +1,17 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { expect, it } from 'vitest';
-import { emptyScenario, factKey, type Country, type IndicatorId } from '../../contract';
+import {
+  emptyScenario,
+  factKey,
+  METRIC_IDS,
+  type Country,
+  type IndicatorId,
+  type Run,
+} from '../../contract';
 import { beginRun } from '../model/run';
 import { TAXONOMY } from '../taxonomy';
-import { NEW_RULES, openProofs } from './cases';
+import { NEW_RULES, openProofs, aiStory, PAY_ENDS } from './cases';
 
 const { library, runOf } = openProofs(path =>
   Promise.resolve(
@@ -38,6 +45,19 @@ it('each missing input either stops the calculation by name or names what replac
     'USA has no capital_per_value_added agri',
   );
   for (const [id, ...category] of [
+    ['policy_rate'],
+    ['policy_rate_abroad'],
+    ['benefit_right_after_job_loss'],
+    ['employment_by_occupation', 'farm_market'],
+    ['tax_average_pay'],
+    ['household_loans_moving_rate'],
+    ['home_loans_set_anew'],
+    ['short_of_money_owe_home_loans'],
+    ['short_of_money_owe_other_loans'],
+    ['group_by_sector', 'agri', 'farming'],
+    ['exports_billed_in', 'USD'],
+    ['investment_income_received_share_gdp', 'all'],
+    ['investment_income_paid_share_gdp', 'all'],
     ['depreciation_rate'],
     ['dwellings_stock'],
     ['dwellings_wear'],
@@ -95,3 +115,77 @@ it('a cached start keeps its missing data without leaking the assumptions of a d
   expect(gaps).not.toContain('remittances_in_share_gdp');
   expect(next.factGaps?.map(gap => gap.indicator)).toContain('remittances_in_share_gdp');
 });
+
+it('an incomplete bracket cannot silently remove the rest of the tax schedule', async () => {
+  const country = await library.country('USA');
+  for (const id of [
+    'income_tax_from',
+    'income_tax_rate',
+    'worker_contribution_rate',
+    'company_contribution_from',
+  ] as const) {
+    await expect(runOf(scenario, without(country, id, 's1'))).rejects.toThrow(id);
+  }
+  await expect(runOf(scenario, without(country, 'income_tax_rate', 's2'))).rejects.toThrow(
+    'income_tax_rate',
+  );
+});
+
+it('a missing pay share cannot keep the search for viable companies running indefinitely', async () => {
+  const br = without(await library.country('BRA'), 'sector_pay_share', 'agri');
+  const run = await runOf({ ...aiStory('BRA'), to: 2027 }, br, {
+    ...NEW_RULES[0],
+    skillLoss: 'as fewer offers',
+    trust: 'stated aim',
+    state: 'late',
+    hiring: 'where customers wait',
+    closing: 'whole places',
+    letting: 'by the law',
+    payOfWork: PAY_ENDS[0]!,
+    housing: { value: 'rents and rates', building: 'stock and value' },
+    homeReference: 'by law',
+  });
+  expect(run.factGaps?.some(gap => gap.indicator === 'sector_pay_share')).toBe(true);
+  expect(run.metrics.gdp.values.every(Number.isFinite)).toBe(true);
+}, 30000);
+
+it('removing a record for each indicator read by a live run leaves no unexplained change', async () => {
+  const country = await library.country('USA');
+  const story = { ...aiStory('USA'), to: 2027 };
+  const touched = new Map<string, string>();
+  const facts = new Proxy(country.facts, {
+    get(target, key: string) {
+      const value = target[key];
+      const id = key.split(':')[0]!;
+      if (value !== undefined && !touched.has(id)) {
+        touched.set(id, key);
+      }
+      return value;
+    },
+  });
+  const reference = await runOf(story, { ...country, facts });
+  expect(touched.size).toBeGreaterThan(100);
+  const differs = (a: Float64Array, b: Float64Array) => a.some((n, i) => n !== b[i]);
+  for (const [id, key] of touched) {
+    const missing = { ...country.facts };
+    delete missing[key];
+    let actual: Run;
+    try {
+      actual = await runOf(story, { ...country, facts: missing });
+    } catch (error) {
+      expect(String(error), key).toContain(id);
+      continue;
+    }
+    if (
+      actual.factGaps?.some(gap => gap.indicator === id) ||
+      actual.money?.missing?.some(fact => fact === id)
+    ) {
+      continue;
+    }
+    const moved = METRIC_IDS.filter(metric =>
+      differs(actual.metrics[metric].values, reference.metrics[metric].values),
+    );
+    expect(moved, key).toEqual([]);
+    expect(actual.money?.priceLevel.values, key).toEqual(reference.money?.priceLevel.values);
+  }
+}, 60000);

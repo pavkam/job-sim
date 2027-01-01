@@ -1,6 +1,6 @@
 import { countryModel } from '../kit/country';
 import { estimatedBy, withRest } from '../kit/estimate';
-import { joined, measured, months, ofGdp, share, words, years } from '../kit/number';
+import { joined, measured, months, ofGdp, ratio, share, words, years } from '../kit/number';
 import * as method from '../methods';
 import { floatingCurrency } from '../money/currency';
 import * as note from '../notes';
@@ -809,6 +809,35 @@ export const brazil = countryModel({
     ),
     loansSetAnew: estimatedBy(method.loansSetAnewDue),
     homeLoansRateByLaw: estimatedBy(method.loansRateByLaw),
+    homeLoansOnReference: measured(
+      share(0.961),
+      from.bcbScrData.at(
+        'scrdata_202610.csv, cliente PF, modalidade Financiamentos imobiliários, loans tied to a reference rate as a share of all home loans',
+        2026,
+        'The share reported under home loans at a rate set by law. A few follow prices.',
+      ),
+      method.homeReferenceShare,
+    ),
+    referenceStarts: measured(
+      months(7),
+      from.bcbReferenceRate.at('Article 6, first month of the five ranges', 2024),
+    ),
+    referenceBase: measured(
+      share(0.93),
+      from.bcbReferenceRate.at('Article 5, share of the monthly market rate', 2024),
+    ),
+    referenceFrom: measured(
+      share({ s1: 0, s2: 0.007323, s3: 0.008462, s4: 0.009856, s5: 0.013134 }),
+      from.bcbReferenceRate.at('Article 6, monthly thresholds from July', 2024),
+    ),
+    referenceConstant: measured(
+      ratio({ s1: 1.005, s2: 1.00010877, s3: 1.005, s4: 0.9986913, s5: 1.005 }),
+      from.bcbReferenceRate.at('Article 6, coefficient a from July', 2024),
+    ),
+    referenceSlope: measured(
+      ratio({ s1: 0.23, s2: 0.89838243, s3: 0.32, s4: 0.96034591, s5: 0.48 }),
+      from.bcbReferenceRate.at('Article 6, coefficient b from July', 2024),
+    ),
     otherLoansRateByLaw: estimatedBy(method.loansRateByLaw),
     otherFreeLoansSetAnew: estimatedBy(method.loansSetAnewDue),
     shortOfMoney: estimatedBy(method.shortOfMoneyLink),

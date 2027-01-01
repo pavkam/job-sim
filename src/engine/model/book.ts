@@ -39,7 +39,14 @@ export class Book {
   readonly series: Readonly<Record<MetricId, Series>>;
   private readonly base: Readonly<Record<MetricId, number>>;
 
-  constructor(base: Readonly<Record<MetricId, number>>, months: number, markets = false) {
+  private readonly place: string;
+  constructor(
+    base: Readonly<Record<MetricId, number>>,
+    months: number,
+    markets = false,
+    place = 'Run',
+  ) {
+    this.place = place;
     this.base = base;
     this.series = Object.fromEntries(
       METRIC_IDS.map(id => [
@@ -51,6 +58,22 @@ export class Book {
         ),
       ]),
     ) as unknown as Record<MetricId, Series>;
+  }
+
+  /** A path that overflows must stop before an invalid account goes to other
+   * countries in the next month. Keep the first affected country and account. */
+  private checked(id: MetricId, month: number, value: number): number {
+    if (!Number.isFinite(value)) {
+      throw new RangeError(
+        this.place +
+          ' cannot calculate ' +
+          id +
+          ' in month ' +
+          String(month) +
+          '. The simulated path went outside the range of finite numbers.',
+      );
+    }
+    return value;
   }
 
   /** Change since the start. */
@@ -72,7 +95,7 @@ export class Book {
       cause.values[month] = amount;
       sum += amount;
     }
-    values[month] = this.base[id] + sum;
+    values[month] = this.checked(id, month, this.base[id] + sum);
   }
 
   /** A payment known only after the goods have changed hands, on a line already closed this month. */
@@ -86,12 +109,12 @@ export class Book {
       throw new Error('A price payment needs a market');
     }
     reason.values[month]! += amount;
-    values[month]! += amount;
+    values[month] = this.checked(id, month, values[month]! + amount);
   }
 
   /** A value that isn't a plain sum. The change is shared out in proportion to the pushes. */
   set<M extends MetricId>(id: M, month: number, value: number, pushes: Amounts<M>): void {
-    setSeries(this.series[id], month, value, pushes);
+    setSeries(this.series[id], month, this.checked(id, month, value), pushes);
   }
 }
 

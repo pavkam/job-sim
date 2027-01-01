@@ -4,6 +4,7 @@
  * it has less room above the floor. See docs/model/money.md.
  */
 import { factOf, type Country } from '../../contract';
+import type { ReadFacts } from './readFacts';
 import { CLOSE_WITHIN } from './centralBank';
 
 /** Years before and after the start of a run in which a published path is looked for. */
@@ -25,7 +26,7 @@ export interface Calming {
  * that. Month 0 is the start of `from`. A run of a past crisis begins before that path: there prices are taken to go on rising as fast
  * as they did, against what is expected for the years ahead. Nothing where neither is known.
  */
-export function calmingOf(country: Country, from: number): Calming | undefined {
+export function calmingOf(country: Country, from: number, inputs?: ReadFacts): Calming | undefined {
   const path: { middle: number; value: number }[] = [];
   for (let year = from - AROUND; year <= from + AROUND; year++) {
     const value = factOf(country, 'inflation_expected_by_year', String(year))?.value;
@@ -35,11 +36,21 @@ export function calmingOf(country: Country, from: number): Calming | undefined {
   }
   const [first, last] = [path[0], path.at(-1)];
   if (first === undefined || last === undefined || first.middle > 6) {
+    inputs?.missing(
+      'inflation_expected_by_year',
+      'current inflation and the long-run expectation where available',
+    );
     const now = factOf(country, 'inflation')?.value;
     const expected = factOf(country, 'inflation_expected')?.value;
     return now === undefined || expected === undefined
       ? undefined
       : { inflation: () => now, above: () => now - expected, usualRate: () => 0 };
+  }
+  if (first.middle === 6 || path.some((p, i) => i && p.middle - path[i - 1]!.middle > 12)) {
+    inputs?.missing(
+      'inflation_expected_by_year',
+      'interpolation between known years and the nearest rate outside them',
+    );
   }
   const inflation = (month: number): number => {
     const next = path.findIndex(({ middle }) => middle >= month);

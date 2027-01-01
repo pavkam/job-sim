@@ -156,7 +156,7 @@ function ratesOf(holding: Holding, plan: Plan, moved: (month: number) => Moved) 
     },
   );
   for (let month = 1; month <= MONTHS; month++) {
-    money.step(month, { paySaved: 0 } as Work, book);
+    money.step(month, { paySaved: 0, payIndex: 1 + moved(month).pay } as Work, book);
   }
   const { policyRate, priceLevel } = money.finish!();
   return { rate: policyRate!, prices: priceLevel.values };

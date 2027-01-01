@@ -218,10 +218,15 @@ function solved(f: (x: Three) => Three, from: Three): Three | undefined {
     }) as [Three, Three, Three];
     const [a, b, c] = slope;
     const all = volume(a, b, c);
-    if (all === 0) {
+    if (all === 0 || !Number.isFinite(all)) {
       return undefined;
     }
     const step: Three = [volume(off, b, c) / all, volume(a, off, c) / all, volume(a, b, off) / all];
+    // A flat or inconsistent account can yield an undefined gradient.
+    // Halving a non-finite step never reaches the stopping condition.
+    if (!step.every(Number.isFinite)) {
+      return undefined;
+    }
     let part = Math.min(1, 0.5 / farthest(step));
     for (;;) {
       const next: Three = [x[0] - part * step[0], x[1] - part * step[1], x[2] - part * step[2]];

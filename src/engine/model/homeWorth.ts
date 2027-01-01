@@ -5,6 +5,7 @@
  * the return before and after, so it falls out. All amounts are after inflation, and the price at the start is 1.
  */
 
+import { readFacts } from './readFacts';
 import { factOf, type Country } from '../../contract';
 import type { ExpectedNow } from './capitalCost';
 import { RENT } from '../spendingKinds';
@@ -81,14 +82,14 @@ export interface Homes {
 }
 
 /** What is known of the homes of a country, or undefined where nobody says what they bring in rent or what their upkeep takes. */
-export function homesOf(country: Country): Homes | undefined {
+export function homesOf(country: Country, inputs = readFacts(country)): Homes | undefined {
   const rentYield = factOf(country, 'home_rent_yield')?.value;
   const upkeep = factOf(country, 'home_upkeep_share')?.value;
   if (rentYield === undefined || upkeep === undefined || rentYield <= upkeep) {
     return undefined;
   }
   const share = (...at: ['consumption_share_by_band' | 'spending_share_by_band', string]): number =>
-    Math.max(0, factOf(country, ...at)?.value ?? 0);
+    Math.max(0, inputs.or(0, ...at));
   // How much of all homes each fifth lives in: by what it spends on housing.
   const parts = FIFTHS.map((_, q) =>
     [`d${2 * q + 1}`, `d${2 * q + 2}`].reduce(

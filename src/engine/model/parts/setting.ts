@@ -1,7 +1,6 @@
 /** What all parts of a run read and none of them changes: the country at its start, the rules, and the series that they write to. */
 import {
   BAND_IDS,
-  factOf,
   GROUP_IDS,
   yearCount,
   type Country,
@@ -87,20 +86,37 @@ export function settingOf(given: Given) {
         bankLosses: bankTerms.credit * gdp0 * atStart.base.badLoans * bankTerms.yearlyLoss,
       }
     : atStart.base;
-  const book = new Book(base, months, !!probe?.newRules?.markets);
+  const book = new Book(base, months, !!probe?.newRules?.markets, country.iso3);
   const groupPay = GROUP_IDS.map((_, g) =>
     new Float64Array(months + 1).fill(income[g]! * start.payPart),
   );
   const groupMarketPay = groupPay.map(pay => Float64Array.from(pay));
   /** How much prices, and pay with them, usually rise a year. */
   const usualRise =
-    factOf(country, 'inflation_expected')?.value ??
-    factOf(country, 'inflation_target')?.value ??
-    factOf(country, 'inflation')?.value ??
-    0;
+    inputs.whenKnown(
+      'inflation_expected',
+      'the inflation target or the observed rate for usual price changes',
+    ) ??
+    inputs.optionalFact('inflation_target') ??
+    inputs.or(0, 'inflation');
   /** Part of what is bought that is made at home. */
   const kept = start.gdp / (start.gdp + Math.max(0, start.imports));
   const missing = probe?.missing;
+  if (missing?.financed) {
+    if (missing.homes && missing.financed.homes) {
+      throw new Error('Either give actual home building or give credit for new homes');
+    }
+    for (const [kind, path] of Object.entries(missing.financed)) {
+      for (let month = 1; month <= months; month++) {
+        const share = path[month]!;
+        if (!(share >= 0 && share <= 1)) {
+          throw new Error(
+            'Missing or invalid financing for ' + kind + ' in month ' + String(month),
+          );
+        }
+      }
+    }
+  }
   /** Under the new rules only: who has an employer who could lay them off. */
   const forThemselves = probe?.newRules?.ownWork
     ? taxonomy.sectors.map(({ id }, s) =>
@@ -113,7 +129,7 @@ export function settingOf(given: Given) {
     : undefined;
   /** What who works alone earns at the start, by kind of business and by group. Nothing where nobody does. */
   const ownWork = forThemselves?.some(part => part > 0)
-    ? splitHere(country, start, taxonomy)
+    ? splitHere(country, start, taxonomy, undefined, inputs)
     : undefined;
   const employed = forThemselves && employedOf(sectors.jobs, forThemselves, jobs0, ownWork);
   if (probe?.newRules?.ownEarns && !probe.newRules.ownWork) {
@@ -217,7 +233,7 @@ export function settingOf(given: Given) {
   }
   const letting = lettingBy ? GROUP_IDS.map(lettingBy) : undefined;
   /** Whom the state employs goes with what it buys. */
-  const stateStaff = beginStateStaff(() => madeByState(country, taxonomy, sectors), months);
+  const stateStaff = beginStateStaff(() => madeByState(country, taxonomy, sectors, inputs), months);
   const leaves = probe?.newRules?.ownLeaves;
   const ownLeaves = leaves !== undefined;
   if (ownLeaves && !(probe?.newRules?.payOfWork && ownIncome)) {
@@ -237,6 +253,7 @@ export function settingOf(given: Given) {
   /** Under the new rules only: what each kind of work pays, and who does it now, as far as the shock is drawn. */
   const payOfWork = probe?.newRules?.payOfWork
     ? beginGroupPay({
+        inputs,
         country,
         scenario,
         taxonomy,
@@ -306,6 +323,17 @@ export function settingOf(given: Given) {
     throw new Error('Counting interest as debt falls needs a state that answers');
   }
   const answers = closes && stateAnswersOf(country, closes);
+  if (
+    answers &&
+    Object.keys(country.facts).some(key => key.startsWith('budget_rule_years:union|'))
+  ) {
+    inputs.whenKnown(
+      'budget_rule_years',
+      'the scenario’s years to balance the budget',
+      'union',
+      closes === 'soon' ? 'plan' : 'plan_longest',
+    );
+  }
   if (closes && (!answers || !probe?.newRules?.rate)) {
     throw new Error(
       `${country.iso3} lacks what the state's answer goes by: ${stateAnswersLack(country).join(', ') || 'what lenders expect of the rate'}`,
@@ -381,8 +409,12 @@ export function settingOf(given: Given) {
       ownWhatIsBuilt: ownHere !== undefined,
     });
   /** Under the new rules only: the loans that people and companies already have. */
+  if (probe?.newRules?.homeReference && !probe.newRules.interest) {
+    throw new Error('The statutory home loan rate needs interest on running loans');
+  }
   const loansHere = probe?.newRules?.interest
     ? beginLoansHere({
+        byLaw: probe.newRules.homeReference === 'by law',
         inputs,
         country,
         from: scenario.from,
@@ -507,6 +539,7 @@ export function settingOf(given: Given) {
     stateStaff,
     payOfWork,
     lessPressure: !!probe?.newRules?.payPressure,
+    skillLoss: probe?.newRules?.skillLoss,
     hearFallback: !!(probe?.newRules?.bankSees ?? probe?.newRules?.payPressure),
     ownLeaves,
     starting,

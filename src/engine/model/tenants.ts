@@ -172,6 +172,15 @@ export function tenantsOf(
     }
     return undefined;
   }
+  // Lease tables are sparse. If the reported shares fail to cover the
+  // stock, the reported rules are normalized over the leases observed.
+  const shareKnown = Object.keys(RULES).reduce(
+    (sum, id) => sum + (inputs.optionalFact('rent_running_rule', id) ?? 0),
+    0,
+  );
+  if (shareKnown < 1) {
+    inputs.missing('rent_running_rule', 'the mix of rules among leases reported');
+  }
   if (inputs.optionalFact('rent_contract_months') === undefined) {
     inputs.missing('rent_contract_months', YEAR);
   }

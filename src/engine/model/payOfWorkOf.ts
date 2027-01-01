@@ -3,6 +3,7 @@
  * fact can't turn the rule on. Whom the state employs is still asked for and comes from outside until then. See docs/model/pay-by-kind.md.
  */
 import { factOf, GROUP_IDS, type Country, type IndicatorId, type Occupation } from '../../contract';
+import { readFacts } from './readFacts';
 import { workHere, type WorkHere } from './kindsOfWork';
 import type { KindOfWork, PaySetup } from './payOfWork';
 import { jobsEnd } from './staffing';
@@ -180,10 +181,41 @@ export function payOfWorkHere(
   { empty, hiring, freeTime }: PayGiven,
   /** The part of all people at work who have an employer. Only their jobs end and are filled. */
   staff = 1,
+  inputs = readFacts(country),
 ): PayHere | undefined {
   const work = workHere(country, occupations);
   if (work === undefined || payOfWorkLacks(country, occupations).length > 0) {
     return undefined;
+  }
+  for (const { id, parent, isco08 } of occupations) {
+    // Training laws list restricted occupations only. An absent row means
+    // this model has no entry barrier for that occupation.
+    inputs.whenKnown(TRAINING, 'only named occupations have a legal entry requirement', id);
+    if (parent !== undefined) {
+      continue;
+    }
+    const staff = inputs.whenKnown(
+      'employment_by_occupation',
+      'unlisted occupations carry no survey weight',
+      id,
+    );
+    if (staff && staff > 0) {
+      inputs.whenKnown(
+        'pay_by_occupation',
+        'pay of other occupations in the same kind of work',
+        id,
+      );
+      inputs.whenKnown(
+        HOURS,
+        'other occupations of that kind, or unit hours if no hours were reported',
+        id,
+      );
+      inputs.whenKnown(
+        'informal_employees_by_isco',
+        'other occupations of that kind, otherwise no measured informal employees',
+        isco08.charAt(0),
+      );
+    }
   }
   const of = (id: (typeof NEEDED)[number]): number => factOf(country, id)!.value;
   const finding = of('job_finding_rate');

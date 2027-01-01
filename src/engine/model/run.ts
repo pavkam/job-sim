@@ -167,6 +167,7 @@ export function beginRun(
     ? (s, monthsDown) => employed.ofKind[s]! * perSales(s, monthsDown)
     : perSales;
   const labour = beginLabour({
+    priceFixedWork: !!probe?.newRules?.plans,
     ...setting,
     jobsPerSales,
     // Last month's: money runs after the labour market. The same pay buys 1/P - 1 more where prices are P of what they were.
@@ -256,6 +257,7 @@ export function beginRun(
     importsLost: () => -books.state.importsMoved(),
     away: () => prices.pull.away(),
     profitsSent: () => households.society.profitsSent(),
+    ...(prices.dealings.withheld && { withheld: prices.dealings.withheld }),
     ...(probe?.newRules?.payments && { payments: probe.newRules.payments }),
     ...(probe?.newRules?.payments?.interest && { interestSent: () => books.state.interestSent() }),
     machinesPaid: books.machinesPaid,

@@ -44,10 +44,12 @@ export interface DealingsSetup {
   readonly probe: Probe | undefined;
   /** What the country's bank tells of the last month. */
   readonly told: () => MoneyTold;
+  readonly atSettlement: (month: number, normal: boolean) => number;
   /** Share by which the country buys less abroad: because people buy less, and in all (state.ts). */
   readonly importsLost: () => { readonly byDemand: number; readonly inAll: number };
   /** What leaves for owners abroad, compared with the start, dollars a year. */
   readonly profitsSent: () => number;
+  readonly paidNormally: number;
   /** A country like this one in which the same happens, to ask what its bank does. */
   readonly likeThis: () => Simulation;
 }
@@ -65,8 +67,10 @@ export function beginDealings({
   abroad,
   probe,
   told,
+  atSettlement,
   importsLost,
   profitsSent,
+  paidNormally,
   likeThis,
 }: DealingsSetup) {
   const { gdp: gdp0 } = start;
@@ -223,11 +227,10 @@ export function beginDealings({
     );
   }
   // Of each dollar that people and companies ask for, the part that isn't kept is bought abroad.
-  const importsInSlump = (): number => {
-    const { unsold, fromUsual } = told();
-    const missing = -(allMakeWhatTheyCan ? (fromUsual ?? unsold) : unsold);
-    return start.imports > 0 && kept > 0 ? (missing * gdp0 * (1 - kept)) / kept / start.imports : 0;
-  };
+  let waiting = 0;
+  let owedLater = 0;
+  const withheld = () => Math.min(Math.max(0, owedLater), Math.max(0, -profitsSent()));
+  const importsInSlump = () => waiting;
   const trade = (
     month: number,
     lostAbroad: number,
@@ -240,6 +243,17 @@ export function beginDealings({
         ? (-missing.exports[month]! * gdp0) / start.exports
         : (abroad?.exportsLost[month] ?? 0);
     const { byDemand, inAll } = importsLost();
+    const missingImports = -atSettlement(month, allMakeWhatTheyCan);
+    waiting =
+      start.imports > 0 && kept > 0
+        ? (missingImports * gdp0 * (1 - kept)) / kept / start.imports
+        : 0;
+    // Lost sales also temporarily reduce the profits paid to owners abroad.
+    // Carry the normal after-tax share on the payout schedule. Never assume
+    // more comes back than actually went missing. Cash still moves in full.
+    if (allMakeWhatTheyCan) {
+      owedLater += (paidNormally * missingImports - owedLater) / e.payoutMonths;
+    }
     const parts = start.imports > 0 ? (start.exports * (1 - kept)) / start.imports : 0;
     account.step({
       exportsLost,
@@ -253,6 +267,9 @@ export function beginDealings({
       machinesPaid,
       interestFromAbroad,
       profitsFromAbroad: (abroad?.profitsReceived?.[month] ?? 0) - profitsSent(),
+      ...(allMakeWhatTheyCan && {
+        profitsReturning: (abroad?.profitsInSlump?.[month] ?? 0) - withheld(),
+      }),
       byMoney: gained,
       weigh: weighNow,
     });
@@ -279,6 +296,7 @@ export function beginDealings({
     priceAbroad,
     worthTold,
     importsInSlump,
+    ...(allMakeWhatTheyCan && { withheld }),
     trade,
     /** What the bank brings the state by holding its money, and pays here for it, after the last month. Absent where it holds none. */
     holding: (): HoldingNow | undefined => holding,

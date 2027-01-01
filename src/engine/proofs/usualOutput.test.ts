@@ -7,6 +7,7 @@ import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { emptyScenario, GROUP_IDS, type Run } from '../../contract';
 import type { PackedEffect } from '../files';
+import { beginAccount } from '../model/worth';
 import { beginRun } from '../model/run';
 import type { NewRules } from '../model/simulation';
 import { againstUsual } from '../model/usualOutput';
@@ -89,6 +90,62 @@ describe('imports at usual output', () => {
     for (const { trade, missing } of await where('THA', 0, NOW)) {
       expect(Math.abs(trade)).toBeLessThan(1e-9);
       expect(Math.abs(missing)).toBeLessThan(1e-9);
+    }
+  });
+
+  it('settles imports against the orders of this month even while the bank sees the last month', async () => {
+    const country = await library.country('USA');
+    const run = beginRun(
+      country,
+      emptyScenario(country.iso3, 2027, 2028),
+      await library.effects(),
+      TAXONOMY,
+      undefined,
+      {
+        alone: true,
+        // Exports use parts from abroad, unlike the state's local services.
+        missing: {
+          state: new Float64Array(25),
+          exports: Float64Array.from({ length: 25 }, (_, m) => (m === 1 ? -0.03 : 0)),
+        },
+      },
+    );
+    run.step(1);
+    expect(run.moneyTold().unsold).toBe(0);
+    expect(run.importsInSlump()).toBeGreaterThan(0);
+    expect(run.importsLost()).toBeGreaterThan(0);
+  });
+
+  it('profit payments lost only in a slump change the bills today but not the permanent surplus', () => {
+    const none = { own: 0, dollar: 0, euro: 0, other: 0 };
+    for (const profitsFromAbroad of [-6, 6]) {
+      const account = beginAccount({
+        gdp: 100,
+        exports: 20,
+        imports: 20,
+        kept: 0.8,
+        moves: 2,
+        earnsLessGrowth: 0,
+        paysLessGrowth: 0,
+        onePrice: { exports: 0, imports: 0 },
+        owns: none,
+        owes: none,
+      });
+      account.step({
+        exportsLost: 0,
+        importsLost: 0,
+        exportsInSlump: 0,
+        importsInSlump: 0,
+        profitsFromAbroad,
+        profitsReturning: -profitsFromAbroad,
+        exportsLostInAll: 0,
+        importsLostInAll: 0,
+        byMoney: 0,
+        machinesPaid: 0,
+        weigh: { own: 1, dollar: 1, euro: 1, other: 1 },
+      });
+      expect(account.owned()).toBe(profitsFromAbroad / 12);
+      expect(account.surplus()).toBe(0);
     }
   });
 

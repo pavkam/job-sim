@@ -256,6 +256,7 @@ export function finishRun(
       .map(({ from, to }) => ({ from, to: Math.min(to, until) })),
     unrestRange: { low: cut(society.unrestRange.low), high: cut(society.unrestRange.high) },
     longOut: cut(longOut),
+    ...(labour.skillLoss && { skillLoss: cut(labour.skillLoss) }),
     informal,
     ...(labour.fromInformal && {
       fromInformal: {

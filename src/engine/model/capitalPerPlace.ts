@@ -3,7 +3,8 @@
  * places with less of it. Places that stand keep the mix they were built with. This is the only way in which the central bank reaches
  * what companies invest. Read only under the new rules. See docs/model/rate.md, part 3.
  */
-import { factOf, type Country } from '../../contract';
+import { readFacts } from './readFacts';
+import type { Country } from '../../contract';
 import { beginCapitalCost, cheapestMix } from './capitalCost';
 import type { Effects } from './effects';
 import type { MoneyNow } from './month';
@@ -20,6 +21,7 @@ export function capitalPerPlaceOf(
   effects: Effects,
   payShare: number,
   wear: number,
+  inputs = readFacts(country),
 ): CapitalPerPlace {
   const [safeReturn, ownersForRisk, lendersForRisk, borrowed, tax, taxOnReturn] = (
     [
@@ -30,7 +32,7 @@ export function capitalPerPlaceOf(
       'profit_tax_rate',
       'new_capital_tax',
     ] as const
-  ).map(indicator => factOf(country, indicator)?.value);
+  ).map(indicator => inputs.whenKnown(indicator, 'no price response in capital per workplace'));
   if (
     safeReturn === undefined ||
     ownersForRisk === undefined ||

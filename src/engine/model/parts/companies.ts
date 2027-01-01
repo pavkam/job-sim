@@ -215,7 +215,7 @@ export function beginCompanies(
     ...(ownersHere && { byOwning: ownersHere.spend }),
     ...(probe?.newRules?.investment && {
       capitalPerPlace: (wear: number) =>
-        capitalPerPlaceOf(country, effects, start.labourIncome / gdp0, wear),
+        capitalPerPlaceOf(country, effects, start.labourIncome / gdp0, wear, setting.inputs),
     }),
     ...(probe?.newRules?.endedBenefits && {
       paidBefore: ({ before }: PeopleNow) =>

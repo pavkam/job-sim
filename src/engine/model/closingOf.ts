@@ -5,6 +5,7 @@
  * Only reads facts. A country that lacks one can't use the rule, and closingLacks names it. Not tied into the run yet. See
  * docs/model/closing.md.
  */
+import { readFacts } from './readFacts';
 import { factOf, GROUP_IDS, type Country, type IndicatorId, type Taxonomy } from '../../contract';
 import { farmSplit } from './farmMix';
 import { askedAtStart } from './capitalCost';
@@ -73,14 +74,13 @@ export const splitHere = (
   { sectors, gdp, farms }: Pick<Start, 'sectors' | 'gdp' | 'farms'>,
   taxonomy: Taxonomy,
   ownCapital?: OwnCapital,
+  inputs = readFacts(country),
 ) => {
   const split = splitOwnWork(
     sectors,
     gdp,
     taxonomy.sectors.map(({ id }) =>
-      farms && id === 'agri'
-        ? 1 - farms.hired
-        : (factOf(country, 'sector_self_employed_share', id)?.value ?? 0),
+      farms && id === 'agri' ? 1 - farms.hired : inputs.or(0, 'sector_self_employed_share', id),
     ),
     ownCapital,
   );

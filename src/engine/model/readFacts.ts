@@ -20,7 +20,27 @@ export function readFacts(country: Country, earlier: readonly FactGap[] = []) {
     missing(indicator, instead);
     return instead;
   };
-  return { need, optionalFact, missing, or, gaps: (): readonly FactGap[] => [...gaps.values()] };
+  /** A missing observation switches off a rule or sends it to another source.
+   * Keep the distinction between an observed zero and no record. */
+  const whenKnown = (
+    indicator: IndicatorId,
+    otherwise: string,
+    ...category: string[]
+  ): number | undefined => {
+    const value = optionalFact(indicator, ...category);
+    if (value === undefined) {
+      missing(indicator, otherwise);
+    }
+    return value;
+  };
+  return {
+    need,
+    optionalFact,
+    whenKnown,
+    missing,
+    or,
+    gaps: (): readonly FactGap[] => [...gaps.values()],
+  };
 }
 export type ReadFacts = ReturnType<typeof readFacts>;
 

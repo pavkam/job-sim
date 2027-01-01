@@ -4,6 +4,7 @@ import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { emptyScenario, factOf, type Country, type IndicatorId, type Run } from '../../contract';
 import { calmingOf } from '../model/calming';
+import { referenceSchedule } from '../model/referenceRate';
 import { loansOf } from '../model/loansHere';
 import type { NewRules } from '../model/simulation';
 import { openProofs } from './cases';
@@ -31,16 +32,23 @@ const without = (country: Country, ...missing: readonly IndicatorId[]): Country 
  * The books of a lender of all of it, kept loan by loan: what each month signed, at which rate, and what is still owed of it. A
  * rate that is held a point higher for good is a point higher on every new loan.
  */
-function booksOfLender(country: Country, run: Run): number[] {
+function booksOfLender(
+  country: Country,
+  run: Run,
+  movement = POINT,
+  borrower?: 'households' | 'companies',
+): number[] {
   const usual = calmingOf(country, run.scenario.from);
   const level = run.money!.priceLevel.values;
   const rises =
     factOf(country, 'inflation_expected')?.value ?? factOf(country, 'inflation_target')?.value ?? 0;
-  const books = loansOf(country, run.metrics.gdp.baseline).map(({ kind }) => ({
-    kind,
-    /** Owed on loans of the start, and by month since. */
-    signed: [kind.owed0 * (1 - kind.follows - kind.byLaw)],
-  }));
+  const books = loansOf(country, run.metrics.gdp.baseline)
+    .filter(({ kind }) => !borrower || kind.owedBy === borrower)
+    .map(({ kind }) => ({
+      kind,
+      /** Owed on loans of the start, and by month since. */
+      signed: [kind.owed0 * (1 - kind.follows - kind.byLaw)],
+    }));
   return Array.from({ length: run.months }, (_, k) => {
     const month = k + 1;
     const dearer =
@@ -50,7 +58,7 @@ function booksOfLender(country: Country, run: Run): number[] {
       const left = signed.reduce((all, owed) => all + owed, 0);
       signed.push(kind.owed0 * (1 - kind.follows - kind.byLaw) - left);
       const ofNew = signed.slice(1).reduce((all, owed) => all + owed, 0);
-      return sum + POINT * (kind.owed0 * kind.follows + ofNew);
+      return sum + movement * (kind.owed0 * kind.follows + ofNew);
     }, 0);
   });
 }
@@ -231,4 +239,62 @@ describe('interest on running loans in a run', () => {
       runOf(emptyScenario('USA', 2027, 2028), undefined, { ...(interest && { interest }) }),
     ).rejects.toThrow('rate');
   });
+});
+
+describe('home loans at a statutory reference rate', () => {
+  const move = { ...RULES, homeReference: 'by law' as const };
+  it('uses the five ranges from July 2024 and matches the stated monthly and annual examples', async () => {
+    const country = await library.country('BRA');
+    const law = referenceSchedule(country, 2024)!;
+    expect(law.share).toBe(0.961);
+    expect(law.monthly(0.011854)).toBeCloseTo(0.001761, 6);
+    for (const [market, tr, digits] of [
+      [5, 0, 9],
+      [8, 0, 9],
+      [10, 0.8, 1],
+      [12, 1.2, 1],
+      [13.75, 2.05, 2],
+      [17, 2.15, 2],
+    ] as const) {
+      expect(100 * law.annual(market / 100)).toBeCloseTo(tr, digits);
+    }
+    expect(law.monthly(0.013134)).toBeCloseTo(1.013134 / (1.005 + 0.48 * 0.013134) - 1, 12);
+    expect(law.change(6, 0, -0.1)).toBe(0);
+    expect(law.change(7, 0, -0.1)).toBeCloseTo(-law.annual(0.1375), 12);
+    expect(law.change(8, -0.01, 0)).toBe(0);
+    const facts = { ...country.facts };
+    delete facts['reference_slope:s3'];
+    expect(() => referenceSchedule({ ...country, facts }, 2024)).toThrow('reference_slope s3');
+  });
+  it('passes the movement only to the indexed share, once to households and once to lenders', async () => {
+    const country = await library.country('BRA');
+    for (const above of [-0.08, 0, 0.01]) {
+      const now = await heldAt(country, above, move, 1);
+      const gdp = now.metrics.gdp.baseline;
+      const mortgage = loansOf(country, gdp)[0]!.kind;
+      const initial = calmingOf(country, 2027);
+      const law = referenceSchedule(country, 2027)!;
+      const current = now.interestMoved!;
+      // Rollover depends on inflation. Use the same price path for the rest
+      // of the loans since the change in interest itself changes spending.
+      const plain = booksOfLender(country, now, above, 'households');
+      const firms = booksOfLender(country, now, above, 'companies');
+      for (let m = 1; m <= 12; m++) {
+        const change = law.change(m, initial?.usualRate(m) ?? 0, above);
+        const first = current.paid.households![m]! - plain[m - 1]!;
+        expect(current.paid.companies![m]! / gdp).toBeCloseTo(firms[m - 1]! / gdp, 11);
+        expect(first / gdp).toBeCloseTo((change * 0.961 * mortgage.owed0) / gdp, 11);
+        expect(
+          (current.got.lenders[m]! - current.paid.households![m]! - current.paid.companies![m]!) /
+            gdp,
+        ).toBeCloseTo(0, 12);
+      }
+    }
+    const usa = await library.country('USA');
+    const before = await heldAt(usa, -0.01, RULES, 1);
+    expect((await heldAt(usa, -0.01, move, 1)).interestMoved).toEqual(before.interestMoved);
+    await expect(heldAt(country, -0.01, { homeReference: 'by law' })).rejects.toThrow(
+      'needs interest',
+    );
+  }, 30000);
 });

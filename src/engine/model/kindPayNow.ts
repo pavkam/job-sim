@@ -3,6 +3,7 @@
  * whoever only looks at a run (payBeside.ts). The rule: payOfWork.ts. The design: docs/model/pay-by-kind.md.
  */
 import { GROUP_IDS, type Country, type Occupation } from '../../contract';
+import type { ReadFacts } from './readFacts';
 import type { Effects } from './effects';
 import { sumOf } from './numbers';
 import {
@@ -31,6 +32,8 @@ export interface PayEnd {
 export interface WorkNow {
   /** Out of work since the shock, by the group they did work of. The run knows it. */
   readonly pool: readonly number[];
+  /** Pressure on pay only. Actual people remain in the pool and in moves between kinds. */
+  readonly poolForPay?: readonly number[];
   /** Who would take a place in their own group only. */
   readonly atHome?: readonly number[];
   /** Out of work as in normal times. What they did before nobody but this rule keeps. */
@@ -102,6 +105,7 @@ export interface OwnAtStart {
 
 /** Undefined where the country lacks a fact for it. `jobs0`: people at work at the start who have an employer, by kind of work, and `staff` the part of all that they are. */
 export function beginKindPay({
+  inputs,
   country,
   start,
   occupations,
@@ -113,6 +117,7 @@ export function beginKindPay({
   end,
 }: {
   readonly country: Country;
+  readonly inputs?: ReadFacts | undefined;
   readonly start: Start;
   readonly occupations: readonly Occupation[];
   readonly effects: Pick<Effects, 'of'>;
@@ -136,6 +141,7 @@ export function beginKindPay({
       },
     },
     staff,
+    inputs,
   );
   if (here === undefined) {
     return undefined;
@@ -240,7 +246,7 @@ export function beginKindPay({
         return sum + count;
       }, 0);
     },
-    step({ pool, atHome, before, filled, jobs, alone }) {
+    step({ pool, poolForPay, atHome, before, filled, jobs, alone }) {
       const allBefore = sumOf(beforeIn);
       const calm = beforeIn.map(one => (allBefore > 0 ? (one * before) / allBefore : 0));
       // Whoever belongs to a kind is at work there or looks for work. So who looks is who belonged there, and came in since, less who works.
@@ -286,7 +292,9 @@ export function beginKindPay({
           const places = filled(whereAt(parts), look ? byGroup(k => look[k]!) : nobody).all;
           return work.map((_, k) => places[group[k]!]! * part(h => jobs[h]!, k));
         },
-        looking: work.map((_, k) => calm[k]! + lost[k]!),
+        looking: work.map(
+          (_, k) => calm[k]! + (poolForPay ? poolForPay[group[k]!]! * part(since, k) : lost[k]!),
+        ),
         atHome: home,
       });
       const parts = finds.map(row => row.map((one, h) => (chance[h]! > 0 ? one / chance[h]! : 0)));

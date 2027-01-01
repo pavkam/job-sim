@@ -6,7 +6,7 @@
  * inside an occupation spread like a lognormal curve (pay_spread_within), as in earnings.ts.
  */
 import { readFacts, type ReadFacts } from './readFacts';
-import { factOf, GROUP_IDS, type Country, type IndicatorId, type Taxonomy } from '../../contract';
+import { GROUP_IDS, type Country, type IndicatorId, type Taxonomy } from '../../contract';
 import { belowNormal, sumOf } from './numbers';
 
 export interface Step {
@@ -57,11 +57,22 @@ export const bySteps = (steps: readonly Step[], mean: number, spread: number): n
 
 const MOST_STEPS = 30;
 
-function stepsOf(country: Country, from: IndicatorId, rate: IndicatorId): Step[] | undefined {
+function stepsOf(inputs: ReadFacts, from: IndicatorId, rate: IndicatorId): Step[] | undefined {
   const steps: Step[] = [];
   for (let k = 1; k <= MOST_STEPS; k++) {
-    const [begins, takes] = [from, rate].map(id => factOf(country, id, `s${k}`)?.value);
+    const [begins, takes] = [from, rate].map(id => inputs.optionalFact(id, 's' + String(k)));
     if (begins === undefined || takes === undefined) {
+      // The next empty pair ends a complete schedule. A missing half of
+      // a bracket must never turn a progressive schedule into a shorter one.
+      if (begins !== undefined || takes !== undefined) {
+        throw new Error(
+          'An incomplete tax step ' + String(k) + ' lacks ' + (begins === undefined ? from : rate),
+        );
+      }
+      if (k === 1) {
+        inputs.missing(from, 'taxes by the effective rates on pay');
+        inputs.missing(rate, 'taxes by the effective rates on pay');
+      }
       break;
     }
     steps.push({ from: begins, rate: takes });
@@ -92,10 +103,10 @@ export function payTaxOf(setup: PayTaxSetup): PayTax {
   const { country, taxonomy, jobs, income, brings, onIncome } = setup;
   const allPay = income.reduce((sum, own, g) => sum + own * jobs[g]!, 0);
   const cap = Math.min(1, (MOST * allPay) / Math.max(1, brings.income + brings.social));
-  const onPay = stepsOf(country, 'income_tax_from', 'income_tax_rate');
-  const worker = stepsOf(country, 'worker_contribution_from', 'worker_contribution_rate');
-  const company = stepsOf(country, 'company_contribution_from', 'company_contribution_rate');
-  const known = factOf(country, 'tax_average_pay')?.value;
+  const inputs = setup.inputs ?? readFacts(country);
+  const onPay = stepsOf(inputs, 'income_tax_from', 'income_tax_rate');
+  const worker = stepsOf(inputs, 'worker_contribution_from', 'worker_contribution_rate');
+  const company = stepsOf(inputs, 'company_contribution_from', 'company_contribution_rate');
   if (onPay === undefined || worker === undefined || company === undefined || allPay <= 0) {
     const [byIncome, bySocial] = [brings.income, brings.social].map(
       one => (cap * one) / Math.max(1, allPay),
@@ -109,7 +120,7 @@ export function payTaxOf(setup: PayTaxSetup): PayTax {
     };
   }
 
-  const inputs = setup.inputs ?? readFacts(country);
+  const known = inputs.whenKnown('tax_average_pay', 'the average across all workers');
   const spread = inputs.or(0, 'pay_spread_within');
   const inside = GROUP_IDS.map(group => kindsOf(inputs, taxonomy, group));
   /**
@@ -187,7 +198,12 @@ function kindsOf(inputs: ReadFacts, taxonomy: Taxonomy, group: string): Kind[] {
       return [];
     }
     // Surveys list only occupations they found. No record contributes no weight.
-    const people = inputs.optionalFact('employment_by_occupation', id) ?? 0;
+    const people =
+      inputs.whenKnown(
+        'employment_by_occupation',
+        'occupations left out of the survey get no weight',
+        id,
+      ) ?? 0;
     if (!(people > 0)) {
       return [];
     }

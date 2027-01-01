@@ -3,12 +3,14 @@ import { factOf } from '../../../contract';
 import { calmingOf } from '../calming';
 import { ownCode, ownCurrency, type Currency } from '../currency';
 import { beginDealings } from '../dealings';
+import { inflationAim } from '../inflationAim';
 import { beginKindPrices, budgetsOf } from '../kindPrices';
 import { beginMoney, PASSED_WITHIN } from '../money';
 import type { MoneyNow, Work } from '../month';
 import { clamp, sumOf } from '../numbers';
 import type { Output } from '../output';
 import { beginPull, billedAtHome } from '../pull';
+import { againstUsual } from '../usualOutput';
 import { WAYS } from '../pricePath';
 import type { Simulation } from '../simulation';
 import type { State } from '../state';
@@ -64,7 +66,19 @@ export function beginPrices(
       within: PASSED_WITHIN,
     });
   const moneyCode = ownCode(definition.money.currency);
-  const rateAbroad = factOf(country, 'policy_rate_abroad')?.value;
+  if (definition.money.currency.rate === undefined && !factOf(country, 'policy_rate')) {
+    setting.inputs.missing(
+      'policy_rate',
+      'the rate of the currency area when available, otherwise no own rate',
+    );
+  }
+  if (Object.keys(country.facts).some(key => key.startsWith('monetary_regime:union|none|'))) {
+    setting.inputs.whenKnown('union_gdp_weight', 'no rate response from a shared bank');
+  }
+  const rateAbroad = setting.inputs.whenKnown(
+    'policy_rate_abroad',
+    'no comparison with an independent foreign rate',
+  );
   const dealings = beginDealings({
     inputs: setting.inputs,
     country,
@@ -78,8 +92,28 @@ export function beginPrices(
     abroad,
     probe,
     told: () => currency.told(),
+    // At settlement we know this month's output. The bank moved before
+    // production, when only last month's missing orders were available.
+    atSettlement: (month, normal) => {
+      if (!normal) {
+        return made.gap();
+      }
+      const output = made.unmade();
+      return againstUsual(
+        {
+          ...output,
+          people: -book.change('unemploymentRate', month) / (1 - base.unemploymentRate),
+        },
+        {
+          people: book.part('employed', 'informal', month) / book.series.employed.baseline,
+          sells: output.informal,
+        },
+      );
+    },
     importsLost,
     profitsSent: () => society.profitsSent(),
+    paidNormally:
+      Math.max(0, setting.profits0 - setting.taxes.profit) * setting.ownedAbroad * e.paidAbroad,
     likeThis: () => alike(ownCurrency(rateAbroad ?? setting.inputs.or(0, 'policy_rate_abroad'))),
   });
   const { onePrice, wishedAbroad, bankAbroad, priceAbroad } = dealings;
@@ -101,6 +135,7 @@ export function beginPrices(
   }
   const goal = probe?.newRules?.priceGoal;
   const currency = beginMoney(definition.money.currency, {
+    ...(probe?.newRules?.trust && { aim: inflationAim(country, scenario.from, setting.inputs) }),
     ...(goal?.where === country.iso3 && { priceGoal: { by: goal.by, believed: goal.believed } }),
     abroad: () => abroad?.bank,
     effects,
@@ -108,7 +143,7 @@ export function beginPrices(
     gdp0,
     consumption0: start.consumption,
     investment0: start.investment,
-    calming: probe?.others ? undefined : calmingOf(country, scenario.from),
+    calming: probe?.others ? undefined : calmingOf(country, scenario.from, setting.inputs),
     ...(abroad === undefined &&
       !alone &&
       !probe?.others &&
@@ -151,7 +186,7 @@ export function beginPrices(
   const pull = beginPull(e, {
     kept,
     onePrice,
-    billedAtHome: billedAtHome(country, moneyCode),
+    billedAtHome: billedAtHome(country, moneyCode, setting.inputs),
     moved: abroad?.moved,
     // The world run compares the prices of all countries itself. In a run of one, others go through the same until their banks can do
     // what this one can't.

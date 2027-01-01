@@ -4,6 +4,7 @@
  * sales as everywhere. See docs/model/work.md.
  */
 import { factOf, type Country, type Taxonomy } from '../../contract';
+import { readFacts } from './readFacts';
 import type { Start } from './start';
 
 /** Its offices, police and army live from its budget by what they are, whoever employs the people there. */
@@ -30,10 +31,11 @@ export function madeByState(
   country: Country,
   { sectors }: Pick<Taxonomy, 'sectors'>,
   { byState, stateBuys }: Pick<Start['sectors'], 'byState' | 'stateBuys'>,
+  inputs = readFacts(country),
 ): Float64Array {
   return Float64Array.from(sectors, ({ id }, s) => {
     const section = BESIDE_OTHERS[id];
-    const counted = section === undefined ? 0 : (factOf(country, EMPLOYED, section)?.value ?? 0);
+    const counted = section === undefined ? 0 : inputs.or(0, EMPLOYED, section);
     const employs = id === ITS_OFFICES ? 1 : counted;
     // If the state bought nothing at all, sales would fall by `byState`.
     return stateBuys > 0 ? Math.min(employs, byState[s]!) : 0;

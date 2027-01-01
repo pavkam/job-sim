@@ -208,6 +208,14 @@ export interface RunMarkets {
 }
 
 export interface RunMoney {
+  /** The evidence for expecting the bank to bring inflation back to its target. */
+  readonly aim?:
+    | { readonly basis: 'observed prices' }
+    | {
+        readonly basis: 'published target' | 'start of target';
+        readonly year: number;
+        readonly month: number;
+      };
   /** The first month in which the higher goal is in force. Only a bank that sets its own rate can announce one. */
   readonly priceGoal?: PriceGoal & { readonly month: number };
   /** Facts needed to decide whose rate to follow or how to set it. */
@@ -568,6 +576,9 @@ export interface Run {
   readonly unrestRange: { readonly low: Float64Array; readonly high: Float64Array };
   /** People out of work because of the shock for a year or longer. They are among those in 'benefits' and 'noIncome'. */
   readonly longOut: Float64Array;
+  /** How much less work the long-term unemployed could take up at once, in people.
+   * A reduction in immediate capacity only. Everyone still seeks work. */
+  readonly skillLoss?: Float64Array;
   /** Workers who fell back on informal earnings and could take a vacancy at the start of the month, and how many did. */
   readonly fromInformal?: { readonly seeking: Float64Array; readonly hired: Float64Array };
   /** People who lost their job and took informal work for less pay. They count as working. What they earn is in informalIncome. */

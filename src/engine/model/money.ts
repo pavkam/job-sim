@@ -151,6 +151,7 @@ export interface MoneySetup {
   /** A one-off change in the price on local sales last month. */
   readonly marketInflation?: (month: number) => number;
   readonly priceGoal?: PriceGoal;
+  readonly aim?: NonNullable<RunMoney['aim']>;
   /**
    * By how much of its price a dollar of what households buy costs less to make than at the start, before companies keep a part:
    * because fewer people make it, and because pay is lower by `paySaved` dollars a year in all. Without it, by the size of GDP.
@@ -414,6 +415,7 @@ function moving(
   };
   const sums = { slack: 0, expectations: 0, pay: 0, costs: 0, imports: 0, level: 0 };
   let told = QUIET;
+  let previousPay = 1;
   const proposal = kind === 'target' && bank.moves ? setup.priceGoal : undefined;
   if (proposal && (!Number.isFinite(proposal.by) || proposal.by < 0)) {
     throw new Error('The rise in the price goal must be a non-negative annual share');
@@ -421,7 +423,9 @@ function moving(
   let announced: RunMoney['priceGoal'];
   let atFloor = false;
 
-  function step(month: number, { paySaved }: Work, book: Book): MoneyNow {
+  function step(month: number, { paySaved, skillLoss, payIndex }: Work, book: Book): MoneyNow {
+    const fixedPay = previousPay;
+    previousPay = payIndex ?? 1;
     const gap = book.change('unemploymentRate', month);
     // Two gaps. A company asks less for goods that it could really make and can't sell. A bank looks at people (gapSeen.ts).
     const outputGap = month > 1 ? (setup.gap?.() ?? 0) : 0;
@@ -442,8 +446,15 @@ function moving(
       sells: wantedOfPeople.informal,
     });
     const asSeen = { ...wantedOfPeople, people };
+    const counted = setup.seesInformal ? withFellBack(asSeen, fellBack()) : asSeen;
+    // At most the extra idle people. Skill loss by itself never makes the economy overheat.
+    const unavailable =
+      skillLoss && book.series.employed.baseline > 0
+        ? Math.min(Math.max(0, -counted.people), skillLoss / book.series.employed.baseline)
+        : 0;
     const { gap: forBank, short } = gapSeen({
-      ...(setup.seesInformal ? withFellBack(asSeen, fellBack()) : asSeen),
+      ...counted,
+      people: unavailable > 0 ? counted.people + unavailable : counted.people,
       unsure: e.gapUnsure,
       idleCanMakeIt: setup.unmade !== undefined,
     });
@@ -452,7 +463,14 @@ function moving(
     // The announcement follows the first blocked cut. A credible change shifts the anchor immediately,
     // just once. Later surprises matter only relative to the new anchor.
     const previous = announced?.believed === 'everybody' ? announced.by : 0;
-    at.expected += ((1 - e.anchoring) * at.inflation + e.anchoring * previous - at.expected) / 12;
+    const aim = setup.aim;
+    const anchoring =
+      aim &&
+      (aim.basis === 'observed prices' || month < aim.month) &&
+      announced?.believed !== 'everybody'
+        ? 0
+        : e.anchoring;
+    at.expected += ((1 - anchoring) * at.inflation + anchoring * previous - at.expected) / 12;
     if (proposal && proposal.by > 0 && !announced && atFloor) {
       announced = { ...proposal, month };
       if (proposal.believed === 'everybody') {
@@ -555,14 +573,8 @@ function moving(
             levels: () => ({
               prices: allBefore,
               output: 1 + (month > 1 ? book.change('gdp', month - 1) / gdp0 : 0),
-              // Pay for the same work: where mostly low-paid jobs go, the average rises and nobody's hour costs more.
-              realPay:
-                1 +
-                (month > 1
-                  ? (book.change('averagePay', month - 1) -
-                      book.part('averagePay', 'mix', month - 1)) /
-                    book.series.averagePay.baseline
-                  : 0),
+              // What last month's pay for the starting mix of jobs bought at last month's prices.
+              realPay: fixedPay / before0,
             }),
           }
         : {
@@ -659,7 +671,7 @@ function moving(
         },
         path,
         setup.expects.prices({
-          anchoring: e.anchoring,
+          anchoring,
           gapFades: setup.expects.gapFades,
           costsReach: PASSED_WITHIN,
         })({
@@ -797,6 +809,7 @@ function moving(
     });
     return {
       regime: kind,
+      ...(setup.aim && { aim: setup.aim }),
       ...(announced && { priceGoal: announced }),
       ...decides,
       ...(known !== undefined && {

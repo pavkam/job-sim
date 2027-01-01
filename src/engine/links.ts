@@ -21,6 +21,7 @@ export interface Told {
   readonly importsInSlump: number;
   readonly away: Away;
   readonly profitsSent: number;
+  readonly withheld?: number;
   readonly interestSent?: number;
   readonly machinesPaid: number;
   readonly worth: WorthTold;
@@ -45,6 +46,7 @@ const wordsOf = (one: Simulation): Told => ({
   importsInSlump: one.importsInSlump(),
   away: one.away(),
   profitsSent: one.profitsSent(),
+  ...(one.withheld && { withheld: one.withheld() }),
   ...(one.interestSent && { interestSent: one.interestSent() }),
   machinesPaid: one.machinesPaid(),
   worth: one.worthTold(),
@@ -82,6 +84,7 @@ function beginHearing(count: number, months: number) {
       exportsLost: line(),
       exportsInSlump: line(),
       profitsReceived: line(),
+      profitsInSlump: undefined as Float64Array | undefined,
       interestReceived: undefined as Float64Array | undefined,
       recipients: undefined as Abroad['recipients'],
       moved: { exports: line(), replaced: line() },
@@ -152,6 +155,13 @@ function beginPassing(
     const away = told.map(one => one.away);
     const moves = byPrices([...away, ...withOthers.away(away)]);
     const received = passProfits(withOthers.sent(told.map(one => one.profitsSent)));
+    if (told.some(one => one.withheld !== undefined)) {
+      const returns = passProfits(withOthers.sent(told.map(one => one.withheld ?? 0)));
+      abroad.forEach((one, c) => {
+        one.profitsInSlump ??= new Float64Array(months + 1);
+        one.profitsInSlump[next] = returns[c]!;
+      });
+    }
     const interest = routes?.interest?.pass(
       withOthers.interest(told.map(one => one.interestSent ?? 0)),
     );

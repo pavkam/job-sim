@@ -277,6 +277,18 @@ export interface Households {
   readonly homeLoansSetAnew?: Known<'share'>;
   /** Part of all home loans owed whose rate the law or a program of the state sets. No number means that none was found. */
   readonly homeLoansRateByLaw?: Known<'share'>;
+  /** Part of home loans tied to the statutory reference rate. */
+  readonly homeLoansOnReference?: Known<'share'>;
+  /** First calendar month of the statutory reference rate schedule. */
+  readonly referenceStarts?: Known<'months'>;
+  /** Share of the monthly market rate used as the basis of the reference rate. */
+  readonly referenceBase?: Known<'share'>;
+  /** Monthly base rate at which this step begins. */
+  readonly referenceFrom?: Known<'share', Partial<By<TaxStep>>>;
+  /** Fixed part of the divisor at this step of the reference rate. */
+  readonly referenceConstant?: Known<'ratio', Partial<By<TaxStep>>>;
+  /** Part of the monthly base rate added to the divisor at this step. */
+  readonly referenceSlope?: Known<'ratio', Partial<By<TaxStep>>>;
   /** The same for all else that people owe. */
   readonly otherLoansRateByLaw?: Known<'share'>;
   /** Part of all else that people owe, at a rate that stays and that no law sets, which gets a new rate within a year. */

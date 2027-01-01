@@ -8,7 +8,7 @@ import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { emptyScenario, factOf, GROUP_IDS } from '../../contract';
 import { keptByOwners, lendingOf, wherePayGoes } from '../accounts';
-import { followJobs, lostByKind } from '../compare';
+import { followDemand, followJobs, lostByKind, missingIn } from '../compare';
 import type { PackedKind } from '../files';
 import { simulate } from '../model/run';
 import type { Missing } from '../model/simulation';
@@ -57,6 +57,88 @@ describe('a crisis drawn by missing demand', () => {
         ).toBeLessThan(EXACT);
       }
     }
+  });
+
+  it('can enter tax measures and each type of credit separately for any of the five crises', async () => {
+    const effects = await library.effects();
+    for (const { country, crisis, history, run } of await runs()) {
+      // Hypothetical schedules exercise the accounting, without assuming these crises had equal measures.
+      const path = (n: number) =>
+        Object.fromEntries(
+          Array.from({ length: crisis.to - crisis.from }, (_, i) => [crisis.from + i + 1, n]),
+        );
+      const unchanged = followDemand(country, crisis, history, effects, {
+        taxesHigher: { pay: path(0), profits: path(0) },
+      });
+      expect(unchanged.metrics.gdp.values).toEqual(run.metrics.gdp.values);
+      const full = path(1);
+      const none = path(0);
+      const build = missingIn(crisis, history, { homes: full });
+      expect(build.homes).toBeUndefined();
+      expect(missingIn(crisis, history, { companies: full }).homes).toEqual(
+        missingIn(crisis, history).homes,
+      );
+      const financed = followDemand(country, crisis, history, effects, {
+        financed: { companies: full, homes: full },
+      });
+      const firms = followDemand(country, crisis, history, effects, {
+        financed: { companies: none, homes: full },
+      });
+      const homes = followDemand(country, crisis, history, effects, {
+        financed: { companies: full, homes: none },
+      });
+      const credit = (trial: typeof run) =>
+        trial.metrics.investment.causes.find(c => c.id === 'credit')!.values[1]!;
+      expect(credit(financed)).toBe(0);
+      expect(credit(firms)).toBeLessThan(0);
+      expect(credit(homes)).toBeLessThan(0);
+      const both = followDemand(country, crisis, history, effects, {
+        financed: { companies: none, homes: none },
+      });
+      const gdp = run.metrics.gdp.baseline;
+      expect((credit(both) - credit(firms) - credit(homes)) / gdp).toBeCloseTo(0, 12);
+      const policy = followDemand(country, crisis, history, effects, {
+        taxesHigher: { consumption: path(0.1), pay: path(0.1), profits: path(0.1) },
+        financed: { companies: path(0.95), homes: path(0.9) },
+      });
+      expect(policy.metrics.taxOnPay.values[1]!).toBeGreaterThan(run.metrics.taxOnPay.values[1]!);
+      const bought = {
+        state: factOf(country, 'government_consumption')!.value,
+        exports: factOf(country, 'exports')!.value,
+      };
+      for (let m = 1; m <= run.months; m++) {
+        const lending = lendingOf(policy, m, bought);
+        const gone = Object.values(lending.nobodyGets).reduce((a, b) => a + b, 0);
+        expect(apart(lending.households + lending.state + gone, lending.abroad, gdp)).toBeLessThan(
+          EXACT,
+        );
+      }
+    }
+  }, 30000);
+
+  it('starts measures in January, refuses a missing year and never counts a freeze in lending twice', async () => {
+    const { country, crisis, history, run } = (await runs()).find(c => c.country.iso3 === 'GRC')!;
+    const effects = await library.effects();
+    const higher = { 2009: 0, 2010: 0.1, 2011: 0.1, 2012: 0, 2013: 0 };
+    const step = followDemand(country, crisis, history, effects, { taxesHigher: { pay: higher } });
+    expect(step.metrics.taxOnPay.values.slice(0, 13)).toEqual(
+      run.metrics.taxOnPay.values.slice(0, 13),
+    );
+    expect(step.metrics.taxOnPay.values[13]!).toBeGreaterThan(run.metrics.taxOnPay.values[13]!);
+    expect(() =>
+      followDemand(country, crisis, history, effects, { taxesHigher: { pay: { 2009: 0 } } }),
+    ).toThrow('pay tax for 2010');
+    expect(() =>
+      followDemand(country, crisis, history, effects, {
+        financed: { companies: { ...higher, 2010: 1.5 } },
+      }),
+    ).toThrow('companies in month 13');
+    const missing = missingIn(crisis, history);
+    expect(() =>
+      simulate(country, emptyScenario('GRC', 2009, 2013), effects, TAXONOMY, undefined, undefined, {
+        missing: { ...missing, financed: { homes: new Float64Array(61) } },
+      }),
+    ).toThrow('Either give actual home building');
   });
 
   // Theory: where nothing goes missing, nothing moves.

@@ -706,6 +706,12 @@ function jobsBySector(
     if (unknown && wanted[s]! > 0) {
       inputs.missing('group_by_sector', 'the country’s overall mix of jobs');
     }
+    if (!unknown && wanted[s]! > 0 && found.some(share => share === undefined)) {
+      inputs.missing(
+        'group_by_sector',
+        'unlisted survey groups have no measured share. A small weight lets the totals balance',
+      );
+    }
     found.forEach((share, g) => {
       // A trace everywhere, so that each group finds a place even if the table leaves it out.
       table[s * GROUPS + g] =

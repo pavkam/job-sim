@@ -129,10 +129,16 @@ export function budgetsOf(
   }
   const sales = sectors.sales.map(share => share * gdp);
   const atHome = sumOf(sectors.household.map((share, s) => share * sales[s]!));
-  const spending = Math.max(start.consumption, atHome);
-  /** Of what they spend beyond what is made here, the part that is made abroad. */
-  const imported =
-    spending > atHome ? Math.min(1, (madeAbroad * spending) / (spending - atHome)) : 0;
+  // Sector shares come from other years or similar economies. Reconcile them to
+  // what households spent before splitting rent from the rest of the basket.
+  const spending = start.consumption;
+  if (!(spending > 0)) {
+    return undefined;
+  }
+  const firstAtHome =
+    atHome > spending
+      ? sectors.household.map(part => (part * spending) / atHome)
+      : sectors.household;
   const pay = ids.map((_, s) => {
     let sum = 0;
     for (let g = 0; g < GROUPS; g++) {
@@ -168,7 +174,7 @@ export function budgetsOf(
     const beyond = bought.map(({ part, here }) =>
       Math.max(0, (part.spent / spent) * whole.dollars - here),
     );
-    const left = whole.dollars - madeHere(whole.first);
+    const left = Math.max(0, whole.dollars - madeHere(whole.first));
     const tooMuch = sumOf(beyond) > 0 ? left / sumOf(beyond) : 0;
     return bought.map(({ part, first, here }, p) => ({
       part,
@@ -177,18 +183,32 @@ export function budgetsOf(
     }));
   };
   const basketOf = ({ first, dollars }: Bought): Basket => {
+    const domestic = shareHere === 1 ? first : first.map(x => x * shareHere);
     const byCost = sectors
-      .behind(first)
+      .behind(domestic)
       .map((share, s) => (dollars > 0 ? (share * sales[s]!) / dollars : 0));
     return {
       weight: dollars / spending,
-      abroad: dollars > 0 ? ((dollars - madeHere(first)) * imported) / dollars : 0,
+      abroad: dollars > 0 ? (Math.max(0, dollars - madeHere(domestic)) * imported) / dollars : 0,
       byCost,
       pay: sumOf(byCost.map((part, s) => (sales[s]! > 0 ? (part * pay[s]!) / sales[s]! : 0))),
     };
   };
-  const everything: Bought = { part: all, first: sectors.household, dollars: spending };
-  const [rents, made] = split(everything, [rent, rest], p => p) as [Bought, Bought];
+  const everything: Bought = { part: all, first: firstAtHome, dollars: spending };
+  const [rents, nonRent] = split(everything, [rent, rest], p => p) as [Bought, Bought];
+  // Rent is priced separately. For common changes it moves as a dollar of the rest,
+  // so the remainder must carry the import share observed for the whole basket.
+  // Reserve that share within the orders at each seller. Even an industry table
+  // assigning all spending to domestic firms cannot erase imported inputs.
+  const dollars = spending - rents.dollars;
+  const local = madeHere(nonRent.first);
+  const ceiling = dollars * (1 - madeAbroad);
+  // The split of spending between goods and services (and between income
+  // groups) is independent of the import content within each purchase.
+  const shareHere = local > ceiling ? ceiling / local : 1;
+  const made: Bought = { ...nonRent, dollars };
+  const beyond = dollars - shareHere * local;
+  const imported = beyond > 0 ? Math.min(1, (madeAbroad * dollars) / beyond) : 0;
   const byLine = split(
     made,
     KIND_LINES.map(id => lines[id]),

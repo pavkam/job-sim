@@ -5,7 +5,8 @@
  * (ownersSpend.ts), and must not lower their spending a second time. Equations: docs/model/equations.md, "Loans that are running".
  */
 import { readFacts, type ReadFacts } from './readFacts';
-import { factOf, type Country, type IndicatorId, type RunInterest } from '../../contract';
+import { type Country, type IndicatorId, type RunInterest } from '../../contract';
+import { referenceSchedule } from './referenceRate';
 import { calmingOf } from './calming';
 import type { MoneyNow } from './month';
 import { clamp } from './numbers';
@@ -31,14 +32,16 @@ function kindOf(
   follows: number,
   byLaw: number,
   aYear: number | undefined,
+  indexed = 0,
 ): LoanKind {
   const known = aYear !== undefined && aYear > 0;
   const atHome = owed0 * (1 - inForeignMoney);
   return {
     owedBy,
-    owed0: known ? atHome : atHome * follows,
-    follows: known ? follows : 1,
-    byLaw: known ? byLaw : 0,
+    // If renewal is unknown, the indexed contracts still move by their law.
+    owed0: known || indexed > 0 ? atHome : atHome * follows,
+    follows: known || indexed > 0 ? follows : 1,
+    byLaw: known || indexed > 0 ? byLaw : 0,
     setAnew: known ? Math.min(1, aYear / 12) : 0,
     // A part 1/n of loans whose rate is set for n years comes due in a year.
     years: known ? 1 / aYear : 0,
@@ -54,8 +57,16 @@ function kindOf(
  * What people here owe to every lender, and companies to banks. A kind of which nobody knows what follows the bank is left out. Where
  * nobody knows how much is in foreign money, all of it counts as home money.
  */
-export function loansOf(country: Country, gdp0: number, inputs = readFacts(country)): LoansOf[] {
-  const known = (id: IndicatorId): number | undefined => factOf(country, id)?.value;
+export function loansOf(
+  country: Country,
+  gdp0: number,
+  inputs = readFacts(country),
+  onReference = 0,
+): LoansOf[] {
+  const known = (
+    id: IndicatorId,
+    why = 'the movement of rates on this class of loans is left out',
+  ): number | undefined => inputs.whenKnown(id, why);
   const owed = (id: IndicatorId): number => Math.max(0, inputs.or(0, id)) * gdp0;
   const [homes, other, companies] = [
     owed('mortgage_debt'),
@@ -70,10 +81,10 @@ export function loansOf(country: Country, gdp0: number, inputs = readFacts(count
   };
   const ofPeople = known('household_loans_moving_rate');
   // How much gets a new rate in a year. With loans by law in it the average is too slow for the rest, so theirs is taken where it is known.
-  const anew = known('household_loans_set_anew');
+  const anew = known('household_loans_set_anew', 'only known household rate changes are counted');
   // A home loan whose rate the law sets doesn't follow the bank, so where nearly all are such, few are left that can.
   const ofHomes =
-    known('home_loans_owed_moving_rate') ??
+    known('home_loans_owed_moving_rate', 'the household share, excluding mortgages set by law') ??
     (ofPeople !== undefined && byLaw.homes > 0 ? Math.min(ofPeople, 1 - byLaw.homes) : undefined);
   // Where home loans have a part of their own, the other loans have the rest of what follows.
   const ofOther =
@@ -91,19 +102,24 @@ export function loansOf(country: Country, gdp0: number, inputs = readFacts(count
     setByLaw: number,
     aYear: number | undefined,
     byShort: number | undefined,
+    indexed = 0,
   ): void => {
     if (follows !== undefined && byShort !== undefined) {
-      loans.push({
-        kind: kindOf(
-          owedBy,
-          owed0,
-          inForeignMoney(owedBy),
-          follows,
-          Math.min(setByLaw, 1 - follows),
-          aYear,
-        ),
-        byShort,
-      });
+      const kind = kindOf(
+        owedBy,
+        owed0,
+        inForeignMoney(owedBy),
+        follows,
+        Math.min(setByLaw, 1 - follows),
+        aYear,
+        indexed,
+      );
+      if (indexed > kind.byLaw) {
+        throw new Error(
+          country.iso3 + ' has more indexed home loans than loans at a rate set by law',
+        );
+      }
+      loans.push({ kind: indexed > 0 ? { ...kind, indexed } : kind, byShort });
     }
   };
   add(
@@ -111,15 +127,16 @@ export function loansOf(country: Country, gdp0: number, inputs = readFacts(count
     homes,
     ofHomes ?? ofPeople,
     byLaw.homes,
-    known('home_loans_set_anew') ?? anew,
+    known('home_loans_set_anew', 'the household renewal rate, where known') ?? anew,
     known('short_of_money_owe_home_loans'),
+    onReference,
   );
   add(
     'households',
     other,
     ofOther,
     byLaw.other,
-    known('other_household_loans_free_set_anew') ?? anew,
+    known('other_household_loans_free_set_anew', 'the household renewal rate, where known') ?? anew,
     known('short_of_money_owe_other_loans'),
   );
   add(
@@ -127,13 +144,15 @@ export function loansOf(country: Country, gdp0: number, inputs = readFacts(count
     companies,
     ofCompanies,
     byLaw.companies,
-    known('company_loans_free_set_anew') ?? known('company_loans_set_anew'),
+    known('company_loans_free_set_anew', 'the company renewal rate, where known') ??
+      known('company_loans_set_anew'),
     0,
   );
   return loans;
 }
 
 export interface LoansHereSetup {
+  readonly byLaw?: boolean;
   readonly inputs?: ReadFacts;
   readonly country: Country;
   readonly from: number;
@@ -156,7 +175,8 @@ export interface LoansHere {
 
 export function beginLoansHere(setup: LoansHereSetup): LoansHere {
   const { country, from, months, gdp0, usualRise, spentByShort } = setup;
-  const loans = loansOf(country, gdp0, setup.inputs);
+  const schedule = setup.byLaw ? referenceSchedule(country, from, setup.inputs) : undefined;
+  const loans = loansOf(country, gdp0, setup.inputs, schedule?.share);
   const running = beginRunningLoans(
     loans.map(({ kind }) => kind),
     [],
@@ -177,6 +197,9 @@ export function beginLoansHere(setup: LoansHereSetup): LoansHere {
       const usual = calming?.inflation(month) ?? usualRise;
       const { paid, got, byKind } = running.step({
         bankMoved: rateMoved,
+        ...(schedule && {
+          referenceMoved: schedule.change(month, calming?.usualRate(month) ?? 0, rateMoved),
+        }),
         expectedMoved,
         weighsMore: ((1 + usual) * (1 + inflation)) ** (-1 / 12),
         owed,

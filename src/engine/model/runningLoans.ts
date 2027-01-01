@@ -19,6 +19,8 @@ export interface LoanKind {
   readonly follows: number;
   /** Part of it whose rate the law or a program of the state sets, whatever the bank does. */
   readonly byLaw: number;
+  /** Of all loans in this class, the share within byLaw linked to a statutory index. */
+  readonly indexed?: number;
   /** Part of the others whose rate is set anew each month: 0 never, 1 every month. */
   readonly setAnew: number;
   /** Years for which such a new rate is set. */
@@ -46,6 +48,8 @@ export interface Savings {
 export interface LoansMonth {
   /** How far the central bank's rate stands from its start, a share a year. */
   readonly bankMoved: number;
+  /** How far the statutory index moved, relative to the same month without the shock. */
+  readonly referenceMoved?: number;
   /** The same for its mean over the coming years, as everybody expects it (ratePath.ts). */
   readonly expectedMoved: (years: number) => number;
   /** Prices of the month before over those of this month: loans are owed in money. */
@@ -105,7 +109,7 @@ export function beginRunningLoans(
   }));
 
   return {
-    step({ bankMoved, expectedMoved, weighsMore, owed, held }) {
+    step({ bankMoved, referenceMoved = 0, expectedMoved, weighsMore, owed, held }) {
       const paid = { households: 0, companies: 0 };
       const savers = { households: 0, companies: 0, abroad: 0 };
       let [funds, lendersAbroad, banks] = [0, 0, 0];
@@ -120,7 +124,10 @@ export function beginRunningLoans(
         }
         book.isSet = isSet;
         // The margin of a loan that follows the bank stands in the contract, so its rate moves one for one.
-        const more = owed[k]! * kind.follows * bankMoved + isSet * book.moved;
+        const more =
+          owed[k]! * kind.follows * bankMoved +
+          isSet * book.moved +
+          owed[k]! * (kind.indexed ?? 0) * referenceMoved;
         paid[kind.owedBy] += more;
         funds += more * kind.byFunds;
         lendersAbroad += more * kind.fromAbroad;

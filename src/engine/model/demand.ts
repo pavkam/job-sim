@@ -304,9 +304,14 @@ export function beginDemand(e: Rules, setup: DemandSetup): Demand {
     const bySales = (capital.want(made) - 1) * invested;
     // Banks and taxes take a share of what companies still want to invest, so it never falls below nothing.
     // The part banks can still finance multiplies orders after taxes and income. No credit means no financed purchases.
-    const financed = setup.banks?.lending[month];
-    const pushByBanks =
-      financed === undefined ? -e.credit * 100 * Math.max(0, badLoans - e.creditFrom) : 0;
+    const { missing } = setup;
+    const bank = setup.banks?.lending[month];
+    const firmsGiven = missing?.financed?.companies?.[month];
+    const financed = firmsGiven ?? bank;
+    const forHomes = missing?.financed?.homes?.[month] ?? bank;
+    const byDefaults = -e.credit * 100 * Math.max(0, badLoans - e.creditFrom);
+    const pushByBanks = financed === undefined ? byDefaults : 0;
+    const pushLoans = forHomes === undefined ? byDefaults : 0;
     const push = pushByBanks + now.taxPush;
     const perPush = push === 0 ? 0 : ((invested + bySales) * Math.expm1(push)) / push;
     const byTax = now.taxPush * perPush;
@@ -322,23 +327,24 @@ export function beginDemand(e: Rules, setup: DemandSetup): Demand {
     const pushIncome = market
       ? 0
       : e.homesNew * homes.push + e.homesWait * (homes.push - homes.average);
-    const pushNew = pushIncome + pushByBanks;
+    const pushNew = pushIncome + pushLoans;
     const perPushNew = pushNew === 0 ? 0 : (homesNew0 * Math.expm1(pushNew)) / pushNew;
     // Given for both together, so both move alike, and never by more than all of them.
-    const { missing } = setup;
+    const observed = missing?.homes;
     const homes0 = homesNew0 + homesRepair0;
-    const given = missing && homes0 > 0 ? Math.max(-1, (missing.homes[month]! * gdp) / homes0) : 0;
+    const given = observed && homes0 > 0 ? Math.max(-1, (observed[month]! * gdp) / homes0) : 0;
     const buildByValue =
-      !missing && market ? market.order(book.series.housePrices.values[month]!, homesNew0) : 0;
-    const byHomesNew = missing ? homesNew0 * given : pushIncome * perPushNew + buildByValue;
-    const byBanksHomes = missing
+      !observed && market ? market.order(book.series.housePrices.values[month]!, homesNew0) : 0;
+    const byHomesNew = observed ? homesNew0 * given : pushIncome * perPushNew + buildByValue;
+    const byBanksHomes = observed
       ? 0
-      : financed === undefined
+      : forHomes === undefined
         ? market
-          ? Math.expm1(pushByBanks) * Math.max(0, homesNew0 + byHomesNew)
-          : pushByBanks * perPushNew
-        : (financed - 1) * Math.max(0, homesNew0 + byHomesNew);
-    const byHomesRepair = homesRepair0 * (missing ? given : Math.expm1(e.homesRepair * homes.push));
+          ? Math.expm1(pushLoans) * Math.max(0, homesNew0 + byHomesNew)
+          : pushLoans * perPushNew
+        : (forHomes - 1) * Math.max(0, homesNew0 + byHomesNew);
+    const byHomesRepair =
+      homesRepair0 * (observed ? given : Math.expm1(e.homesRepair * homes.push));
     const forFirms =
       financed === undefined
         ? pushByBanks * perPush
@@ -347,7 +353,8 @@ export function beginDemand(e: Rules, setup: DemandSetup): Demand {
     const atUsualRate = bySales + byTax + forFirms;
     const byRateInvesting = perPlace
       ? Math.max(0, invested + atUsualRate) * (perPlace(money) - 1)
-      : money.investmentPush;
+      : // Only orders that can get finance respond to a lower rate.
+        money.investmentPush * (firmsGiven ?? 1);
     const businesses = atUsualRate + byRateInvesting;
     const businessMove = allInvested > 0 ? businesses / allInvested : 0;
     building[0] = byHomesNew + byBanksHomes;

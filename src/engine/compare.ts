@@ -20,7 +20,7 @@ import type { Crisis } from './crises';
 import type { LibraryFile, PackedEffect, PackedEpisode, PackedKind } from './files';
 import { readEffects } from './model/effects';
 import { simulate } from './model/run';
-import type { Missing } from './model/simulation';
+import type { Missing, Probe } from './model/simulation';
 import { prepare } from './model/start';
 import { TAXONOMY } from './taxonomy';
 
@@ -242,8 +242,42 @@ export function withKindsOf(country: Country, year: number, kinds: readonly Pack
   return { ...country, facts };
 }
 
+type AnnualPath = Readonly<Record<number, number>>;
+
+export interface CrisisMeasures {
+  /** Change relative to the original rate, e.g. 0.1 for a rate that rose from 20% to 22%. */
+  readonly taxesHigher?: Partial<Record<'consumption' | 'customs' | 'pay' | 'profits', AnnualPath>>;
+  /** Part of desired spending that can get finance, between 0 and 1. A series for new
+   * homes replaces the observed building path, which already includes credit conditions. */
+  readonly financed?: Partial<Record<'companies' | 'homes', AnnualPath>>;
+}
+
+/** Repeat each year's observations over its twelve months. A missing year is not a zero. */
+function annual(
+  { from, to }: Pick<Crisis, 'from' | 'to'>,
+  name: string,
+  path: AnnualPath,
+  start: number,
+): Float64Array {
+  const values = new Float64Array(12 * (to - from) + 1);
+  values[0] = start;
+  for (let year = from + 1; year <= to; year++) {
+    const value = path[year]!;
+    if (!Number.isFinite(value) || value < -1) {
+      throw new Error('Missing or invalid ' + name + ' for ' + String(year));
+    }
+    const month = 1 + 12 * (year - from - 1);
+    values.fill(value, month, month + 12);
+  }
+  return values;
+}
+
 /** What others bought more or less of in a crisis, by month: every month of a year has the number of that year. */
-export function missingIn({ from, to }: Pick<Crisis, 'from' | 'to'>, history: History): Missing {
+export function missingIn(
+  { from, to }: Pick<Crisis, 'from' | 'to'>,
+  history: History,
+  credit?: CrisisMeasures['financed'],
+): Missing {
   const path = (id: IndicatorId): Float64Array =>
     Float64Array.from({ length: 12 * (to - from) + 1 }, (_, month) =>
       month === 0 ? 0 : history.get(id, from + Math.ceil(month / 12)),
@@ -251,7 +285,15 @@ export function missingIn({ from, to }: Pick<Crisis, 'from' | 'to'>, history: Hi
   return {
     exports: path('crisis_exports'),
     state: path('crisis_state_buys'),
-    homes: path('crisis_homes_built'),
+    ...(!credit?.homes && { homes: path('crisis_homes_built') }),
+    ...(credit && {
+      financed: {
+        ...(credit.companies && {
+          companies: annual({ from, to }, 'company financing', credit.companies, 1),
+        }),
+        ...(credit.homes && { homes: annual({ from, to }, 'home financing', credit.homes, 1) }),
+      },
+    }),
   };
 }
 
@@ -269,7 +311,19 @@ export function followDemand(
   crisis: Pick<Crisis, 'iso3' | 'from' | 'to'>,
   history: History,
   effects: readonly PackedEffect[],
+  measures?: CrisisMeasures,
 ): Run {
+  const given = measures?.taxesHigher;
+  const higher = (kind: keyof NonNullable<CrisisMeasures['taxesHigher']>, path: AnnualPath) => {
+    const byMonth = annual(crisis, kind + ' tax', path, 0);
+    return (month: number) => byMonth[month]!;
+  };
+  const taxes: Probe['taxesHigher'] = {
+    ...(given?.consumption && { consumption: higher('consumption', given.consumption) }),
+    ...(given?.customs && { customs: higher('customs', given.customs) }),
+    ...(given?.pay && { pay: higher('pay', given.pay) }),
+    ...(given?.profits && { profits: higher('profits', given.profits) }),
+  };
   return simulate(
     country,
     emptyScenario(crisis.iso3, crisis.from + 1, crisis.to),
@@ -277,7 +331,11 @@ export function followDemand(
     TAXONOMY,
     undefined,
     undefined,
-    { alone: true, missing: missingIn(crisis, history) },
+    {
+      alone: true,
+      missing: missingIn(crisis, history, measures?.financed),
+      ...(given && { taxesHigher: taxes }),
+    },
   );
 }
 

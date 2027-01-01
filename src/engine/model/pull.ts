@@ -22,18 +22,29 @@ export interface Billed {
 }
 
 /** Where nobody tells in what money a country bills, its own is taken. */
-export function billedIn(country: Country): Billed {
+export function billedIn(country: Country, inputs?: ReturnType<typeof readFacts>): Billed {
   const share = (money: string): number | undefined =>
     factOf(country, 'exports_billed_in', money)?.value;
   const [own, dollar, euro] = [share('own'), share('USD'), share('EUR')];
+  // Among currencies with no separate entry the residual is billed elsewhere.
+  // A totally unknown split is different: all invoices use home money.
+  if (own === undefined && dollar === undefined && euro === undefined) {
+    inputs?.missing('exports_billed_in', 'all export invoices use home money');
+  } else if (own === undefined || dollar === undefined || euro === undefined) {
+    inputs?.missing('exports_billed_in', 'only named currencies carry a measured share');
+  }
   return own === undefined && dollar === undefined && euro === undefined
     ? { own: 1, dollar: 0, euro: 0 }
     : { own: own ?? 0, dollar: dollar ?? 0, euro: euro ?? 0 };
 }
 
 /** The part billed in what people at home pay with, which may be the dollar or the euro. `money`: its code. */
-export function billedAtHome(country: Country, money: string | undefined): number {
-  const { own, dollar, euro } = billedIn(country);
+export function billedAtHome(
+  country: Country,
+  money: string | undefined,
+  inputs?: ReturnType<typeof readFacts>,
+): number {
+  const { own, dollar, euro } = billedIn(country, inputs);
   return own + (money === 'USD' ? dollar : 0) + (money === 'EUR' ? euro : 0);
 }
 

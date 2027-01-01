@@ -262,6 +262,54 @@ describe('the way back from a lasting fall of demand', () => {
     }
   });
 
+  // Unlimited borrowing couples the stock of state debt back to spending through
+  // interest. Use the same price and labour rules on both sides to isolate it.
+  it.each(['CRI', 'MEX', 'ISL', 'BRA', 'HUN', 'ISR'])(
+    '%s after temporary losses a fiscal response damps the interest received by households',
+    async where => {
+      const country = await library.country(where);
+      const effects = await library.effects();
+      const quiet = emptyScenario(where, 2027, 2086);
+      const groups = byGroup(id => ({
+        ...quiet.groups[id],
+        lost: quiet.groups[id].lost.map((_, y) => (y < 2 ? 0.02 : 0)),
+      }));
+      const money = {
+        rate: 'is learned',
+        bankCounts: 'all idle, though nobody hires them',
+        trust: 'stated aim',
+      } as const;
+      const change = (run: Run) => {
+        const received = run.metrics.consumption.causes.find(c => c.id === 'interest')!;
+        return Math.abs(received.values[720]! - received.values[600]!) / run.metrics.gdp.baseline;
+      };
+      for (const outputKept of [0, 1]) {
+        const story = { ...quiet, groups, outputKept };
+        const balance = simulate(country, story, effects, TAXONOMY, undefined, undefined, {
+          newRules: { ...money, state: 'late', debtFalls: 'interest counts' },
+        });
+        expect(balance.metrics.debtOwed.values.every(Number.isFinite)).toBe(true);
+        const passive = () =>
+          simulate(country, story, effects, TAXONOMY, undefined, undefined, { newRules: money });
+        // An open-ended rise of interest can exceed the numeric range. The stop
+        // must report the affected country, month and account, never pass NaN on.
+        let control: Run;
+        try {
+          control = passive();
+        } catch (e) {
+          expect(e).toBeInstanceOf(RangeError);
+          expect(String(e)).toMatch(
+            new RegExp(where + ' cannot calculate [a-zA-Z]+ in month [0-9]+'),
+          );
+          continue;
+        }
+        expect(Number.isFinite(change(control))).toBe(true);
+        expect(change(balance)).toBeLessThan(change(control));
+      }
+    },
+    30000,
+  );
+
   // Theory: a loss that ends leaves an economy that comes to rest, whatever its money. Weak sales push prices down, and three things
   // could make that push itself on for ever: debts that weigh more and more, a rate that is dearer after inflation, and a pay that
   // falls behind. The first ends, because loans are repaid and new ones are made at the prices of the day; the others are felt once.

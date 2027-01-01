@@ -107,7 +107,7 @@ export function beginHomeMarket(
   if (plan.credit && !plan.value) {
     throw new Error('A credit ceiling needs the rental value of a home');
   }
-  const rents = plan.value && homesOf(country);
+  const rents = plan.value && homesOf(country, inputs);
   const credit = plan.credit && lendingOf(plan.credit, inputs);
   if (plan.value && !rents) {
     const why =
@@ -120,7 +120,7 @@ export function beginHomeMarket(
   }
   const years = rents
     ? (credit?.buyer.years ??
-      inputs.optionalFact('home_loan_years') ??
+      inputs.whenKnown('home_loan_years', 'the years left at middle age') ??
       inputs.need('years_left_at_middle_age'))
     : 0;
   const fades = rents ? inputs.need('slump_months') : 1;

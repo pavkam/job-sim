@@ -28,6 +28,8 @@ export interface Abroad {
   readonly exportsLost: ArrayLike<number>;
   /** What owners here get from companies abroad, compared with the start, dollars a year. */
   readonly profitsReceived?: ArrayLike<number>;
+  /** Foreign profits missing only in the slump, in dollars a year. */
+  readonly profitsInSlump?: ArrayLike<number>;
   readonly interestReceived?: ArrayLike<number>;
   readonly recipients?: Run['recipients'];
   /** What its central bank hears from others. */
@@ -55,6 +57,8 @@ export interface Simulation {
   away(): Away;
   /** What leaves for owners abroad, compared with the start, dollars a year, after the last step. */
   profitsSent(): number;
+  /** How much less leaves because of the slump, in dollars a year. */
+  readonly withheld?: () => number;
   readonly payments?: NewRules['payments'];
   readonly interestSent?: () => number;
   /** What companies here pay abroad for machines that took over work, dollars a year, after the last step. 0 under today's rules. */
@@ -112,8 +116,14 @@ export interface Simulation {
 export interface Missing {
   readonly exports: ArrayLike<number>;
   readonly state: ArrayLike<number>;
-  /** Homes built new and repaired. */
-  readonly homes: ArrayLike<number>;
+  /** Observed changes in building and repairs. Omit for a crisis where orders respond to income and credit. */
+  readonly homes?: ArrayLike<number>;
+  /** Share of desired orders that can be financed each month, 1 for full credit. */
+  readonly financed?: {
+    readonly companies?: ArrayLike<number>;
+    /** For new homes only. Mutually exclusive with observed building. */
+    readonly homes?: ArrayLike<number>;
+  };
 }
 
 /**
@@ -154,6 +164,8 @@ export interface NewRules {
   readonly bankWatches?: 'prices and work';
   /** Once a cut is blocked by its floor, this bank announces a higher goal from the next month on. */
   readonly priceGoal?: PriceGoal & { readonly where: string };
+  /** Trust the bank's aim only from a year in which it was public. */
+  readonly trust?: 'stated aim';
   /**
    * What a money is worth whose bank holds it close to another without a promise: what that other one is worth. Its bank buys and sells for
    * it, so its trade counts for both together. Without it that money moves with its own trade, as if it floated.
@@ -177,6 +189,9 @@ export interface NewRules {
   readonly bankSees?: 'informal work too';
   /** Informal earnings reduce how much a job would improve pay. Hiring still counts people. */
   readonly payPressure?: 'by what a job adds';
+  /** At one end, fewer offers after a year reflect a loss of immediately usable skills.
+   * At the other, all can do the work and the difference is in hiring alone. */
+  readonly skillLoss?: 'none' | 'as fewer offers';
   /**
    * Which prices the bank answers: those that people expect to go on rising or falling, and not all of last year's. Once its rate works
    * the gap is closed, and what cheaper goods or a gap did to prices before is over by then.
@@ -199,6 +214,8 @@ export interface NewRules {
    * `rate`, whose path it reads. What people spend who aren't short of money isn't in it: they answer by `owners`, and without that not at all.
    */
   readonly interest?: 'from who pays to who gets it';
+  /** Apply the law to indexed mortgages only where the schedule has been read. Requires interest. */
+  readonly homeReference?: 'by law';
   /**
    * What people who are short of money do with a dollar less of interest: spend all of it. Without it, as much as the poorest tenth spends
    * of a dollar that comes once. The two are the ends of what they may do. Only with `interest`.
@@ -327,7 +344,7 @@ export interface Probe {
   /**
    * What others buy more or less of than at the start, by month, as a share of GDP at the start: below 0 is less. For real crises, where
    * it is known from the accounts. What is given here is not worked out by the model: what is sold abroad doesn't answer to prices, and
-   * homes don't answer to what people earn or to what banks lend. What the state buys comes on top of stateCut.
+   * where observed, homes don't answer to what people earn or what banks lend. What the state buys comes on top of stateCut.
    */
   readonly missing?: Missing;
   /**
