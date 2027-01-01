@@ -1,4 +1,5 @@
 // Small CSV helpers without dependencies: one-line parser, quoting writer, streaming reader.
+import {lists,taxonomyRows} from '../../../model/kit/taxonomy/index.ts';
 import { createReadStream } from 'node:fs';
 import { readFileSync, writeFileSync } from 'node:fs';
 import { createInterface } from 'node:readline';
@@ -32,6 +33,17 @@ export function toCsv(header, rows) {
   return lines.join('\n') + '\n';
 }
 
+// The data scripts address the lists by their historic names. All cells come from the typed objects.
+export function listAt(path){
+  const name=/(?:^|[/\\])data[/\\]taxonomy[/\\](\w+)\.csv$/.exec(String(path))?.[1];
+  return name&&Object.hasOwn(lists,name)?name:undefined;
+}
+
+export function asText(name){
+  const rows=taxonomyRows(name);
+  return toCsv(Object.keys(rows[0]),rows);
+}
+
 /** The text of each record. A cell in quotes may go on over several lines, as the explanation of a method does. */
 function recordsOf(text) {
   const out = [];
@@ -48,10 +60,12 @@ function recordsOf(text) {
 }
 
 /** `wanted` may pass over lines before they are taken apart, which is what takes the time. */
-export function readTable(path, wanted = () => true, read = readFileSync) {
-  const lines = recordsOf(read(path, 'utf8'));
+export function readTable(path, wanted, read = readFileSync) {
+  const list=listAt(path);
+  if(list&&wanted===undefined){return taxonomyRows(list);}
+  const lines = recordsOf(list?asText(list):read(path, 'utf8'));
   const header = parseLine(lines[0]);
-  return lines.slice(1).filter((l) => wanted(l)).map((l) => {
+  return lines.slice(1).filter((l) => !wanted||wanted(l)).map((l) => {
     const cells = parseLine(l);
     return Object.fromEntries(header.map((h, i) => [h, cells[i] ?? '']));
   });

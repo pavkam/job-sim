@@ -1,6 +1,8 @@
 /** The world as a whole: sums and means of all countries, and what is only known of all together. */
 import type { World } from './kit/country';
-import { GROUPS, INCOME_KINDS, INDUSTRIES, SPENDINGS, TAXES, TENTHS } from './kit/names';
+import { middle } from './kit/estimate';
+import { worldMiddle } from './kit/medians';
+import { GROUPS, INDUSTRIES, SPENDINGS, TAXES, TENTHS } from './kit/names';
 import {
   dollarsAYear,
   estimated,
@@ -442,40 +444,40 @@ export const wholeWorld: World = {
         'Calculated by us, not published for the world',
       ),
     ),
-    notice: estimated(
-      months({ y1: 1, y5: 1, y10: 1 }),
-      method.fillMedian,
-      from.wbEmployingWorkers.at(
-        'Median of 187 countries: all with a figure',
-        2019,
-        note.noticeMonths,
+    notice: worldMiddle(
+      middle('notice_months', 'months', ['y1', 'y5', 'y10'], (value, where) =>
+        estimated(
+          value,
+          method.fillMedian,
+          from.wbEmployingWorkers.at(where, 2019, note.noticeMonths),
+        ),
       ),
     ),
-    severance: estimated(
-      months({ y1: 0.495, y5: 2, y10: 3.846 }),
-      method.fillMedian,
-      from.wbEmployingWorkers.at(
-        'Median of 187 countries: all with a figure',
-        2019,
-        note.severanceMonths,
+    severance: worldMiddle(
+      middle('severance_months', 'months', ['y1', 'y5', 'y10'], (value, where) =>
+        estimated(
+          value,
+          method.fillMedian,
+          from.wbEmployingWorkers.at(where, 2019, note.severanceMonths),
+        ),
       ),
     ),
-    temporary: estimated(
-      share(0.1901),
-      method.fillMedian,
-      from.ilostatContracts.at(
-        'Median of 145 countries: all with a figure',
-        2025,
-        note.temporaryShare,
+    temporary: worldMiddle(
+      middle('temporary_share', 'share', [''], (value, where) =>
+        estimated(
+          value,
+          method.fillMedian,
+          from.ilostatContracts.at(where, 2025, note.temporaryShare),
+        ),
       ),
     ),
-    temporaryLasts: estimated(
-      months(6.49),
-      method.fillMedian,
-      from.eurostatContractLength.at(
-        'Median of 33 countries: all with a figure',
-        2025,
-        note.temporaryMonths,
+    temporaryLasts: worldMiddle(
+      middle('temporary_months', 'months', [''], (value, where) =>
+        estimated(
+          value,
+          method.fillMedian,
+          from.eurostatContractLength.at(where, 2025, note.temporaryMonths),
+        ),
       ),
     ),
     shortTimeMonths: estimated(
@@ -671,13 +673,13 @@ export const wholeWorld: World = {
         ),
       ),
     ),
-    invests: estimated(
-      ofGdp(0.04514),
-      method.fillMedian,
-      from.oecdGovernmentAccounts.at(
-        'Median of 109 countries: all countries',
-        2024,
-        note.stateInvestmentShareGdp3,
+    invests: worldMiddle(
+      middle('state_investment_share_gdp', 'of GDP', [''], (value, where) =>
+        estimated(
+          value,
+          method.fillMedian,
+          from.oecdGovernmentAccounts.at(where, 2024, note.stateInvestmentShareGdp3),
+        ),
       ),
     ),
   },
@@ -771,13 +773,13 @@ export const wholeWorld: World = {
   // Trade, and what is owned abroad
 
   abroad: {
-    inWhatHouseholdsBuy: estimated(
-      share(0.3466),
-      method.fillMedian,
-      from.ourFill.at(
-        'Median of 49 countries: all countries with a FIGARO table',
-        2024,
-        note.consumptionImportShare,
+    inWhatHouseholdsBuy: worldMiddle(
+      middle('consumption_import_share', 'share', [''], (value, where) =>
+        estimated(
+          value,
+          method.fillMedian,
+          from.ourFill.at(where, 2024, note.consumptionImportShare),
+        ),
       ),
     ),
     sentHome: measured(
@@ -889,10 +891,10 @@ export const wholeWorld: World = {
         'Calculated by us, not published for the world',
       ),
     ),
-    wearsOutWithoutHomes: estimated(
-      ofGdp(0.102),
-      method.fillMedian,
-      from.wbWear.at('Median of 196 countries: all countries', 2021, note.wearWithoutHomes),
+    wearsOutWithoutHomes: worldMiddle(
+      middle('wear_without_homes', 'of GDP', [''], (value, where) =>
+        estimated(value, method.fillMedian, from.wbWear.at(where, 2021, note.wearWithoutHomes)),
+      ),
     ),
     homes: estimated(
       ofGdp(1.2237),
@@ -912,10 +914,10 @@ export const wholeWorld: World = {
         note.dwellingsWear,
       ),
     ),
-    slumpsLast: estimated(
-      months(36),
-      method.fillMedian,
-      from.wbGrowthHistory.at('Median of 203 countries: all with a figure', 2025, note.slumpMonths),
+    slumpsLast: worldMiddle(
+      middle('slump_months', 'months', [''], (value, where) =>
+        estimated(value, method.fillMedian, from.wbGrowthHistory.at(where, 2025, note.slumpMonths)),
+      ),
     ),
     miningIsFuel: modelled(
       share(0.752),
@@ -1073,27 +1075,46 @@ export const wholeWorld: World = {
       ),
     ),
     buysFrom: worldSupply,
-    soldToHouseholds: estimated(
-      share(
-        row(INDUSTRIES)([
-          0.1905, 0.0061618, 0.43624, 0.12, 0.063648, 0.0121, 0.063296, 0.2684, 0.0054678, 0.19958,
-          0.66177, 0.17979, 0.043061, 0.72449, 0.80185, 0.156, 0.25293, 0.57483, 0.70448, 0.026069,
-          0.02317, 0.099426, 0.013574, 0.1694, 0.20053, 0.24996, 0.48571, 0.50043,
-        ]),
-      ),
-      method.fillMedian,
-      from.ourFill.at(
-        words(
-          'Median of ',
-          {
-            'mining mfg_light mfg_process mfg_elec_veh utilities retail transport logistics real_estate personal_household':
-              '46 countries: all 46',
-            rest: '47 countries: all 47',
-          },
-          ' countries with an input-output table',
-        ),
-        2020,
-        note.sectorHouseholdShare,
+    soldToHouseholds: worldMiddle(
+      middle(
+        'sector_household_share',
+        'share',
+        [
+          'agri',
+          'mining',
+          'mfg_food',
+          'mfg_light',
+          'mfg_process',
+          'mfg_metal',
+          'mfg_elec_veh',
+          'utilities',
+          'construction',
+          'wholesale',
+          'retail',
+          'transport',
+          'logistics',
+          'hotels',
+          'food_service',
+          'info_comms',
+          'banking',
+          'insurance',
+          'real_estate',
+          'legal_account',
+          'prof_other',
+          'admin_support',
+          'public_admin',
+          'education',
+          'health',
+          'social_care',
+          'arts_sport',
+          'personal_household',
+        ],
+        (value, where) =>
+          estimated(
+            value,
+            method.fillMedian,
+            from.ourFill.at(where, 2020, note.sectorHouseholdShare),
+          ),
       ),
     ),
     childCareJobs: estimated(
@@ -1123,19 +1144,42 @@ export const wholeWorld: World = {
         'Lent from the United States, because no other country is worked out yet',
       ),
     ),
-    soldAbroad: estimated(
-      share(
-        row(INDUSTRIES)([
-          0.13644, 0.24441, 0.24778, 0.31445, 0.34219, 0.39454, 0.38733, 0.013896, 0.0019147,
-          0.18262, 0.18262, 0.28617, 0.19119, 0.1396, 0.1396, 0.17702, 0.082368, 0.082368, 0.015217,
-          0.19829, 0.19829, 0.19829, 0.0027519, 0.018244, 0.0056659, 0.0056659, 0.091648, 0.020706,
-        ]),
-      ),
-      method.fillMedian,
-      from.ourFill.at(
-        words('Median of ', { mining: '77', rest: '83' }, ' countries: all countries'),
-        2022,
-        note.sectorExportShare,
+    soldAbroad: worldMiddle(
+      middle(
+        'sector_export_share',
+        'share',
+        [
+          'agri',
+          'mining',
+          'mfg_food',
+          'mfg_light',
+          'mfg_process',
+          'mfg_metal',
+          'mfg_elec_veh',
+          'utilities',
+          'construction',
+          'wholesale',
+          'retail',
+          'transport',
+          'logistics',
+          'hotels',
+          'food_service',
+          'info_comms',
+          'banking',
+          'insurance',
+          'real_estate',
+          'legal_account',
+          'prof_other',
+          'admin_support',
+          'public_admin',
+          'education',
+          'health',
+          'social_care',
+          'arts_sport',
+          'personal_household',
+        ],
+        (value, where) =>
+          estimated(value, method.fillMedian, from.ourFill.at(where, 2022, note.sectorExportShare)),
       ),
     ),
     buildsFor: estimated(
@@ -1429,13 +1473,13 @@ export const wholeWorld: World = {
         note.safeReturn,
       ),
     ),
-    ownersAskForRisk: estimated(
-      share(0.0813),
-      method.fillMedian,
-      from.damodaranCountryRisk.at(
-        'Median of 173 countries: all countries',
-        2026,
-        note.ownersAskForRisk,
+    ownersAskForRisk: worldMiddle(
+      middle('owners_ask_for_risk', 'share', [''], (value, where) =>
+        estimated(
+          value,
+          method.fillMedian,
+          from.damodaranCountryRisk.at(where, 2026, note.ownersAskForRisk),
+        ),
       ),
     ),
     lendersAskForRisk: estimated(
@@ -1474,19 +1518,23 @@ export const wholeWorld: World = {
         note.businessCapitalToGdp,
       ),
     ),
-    borrowed: estimated(
-      share(0.313),
-      method.fillMedian,
-      from.oecdCompanySheets.at(
-        'Median of 42 countries: all countries',
-        2025,
-        note.companyCapitalBorrowed,
+    borrowed: worldMiddle(
+      middle('company_capital_borrowed', 'share', [''], (value, where) =>
+        estimated(
+          value,
+          method.fillMedian,
+          from.oecdCompanySheets.at(where, 2025, note.companyCapitalBorrowed),
+        ),
       ),
     ),
-    profitTax: estimated(
-      share(0.24),
-      method.fillMedian,
-      from.oecdProfitTaxLaw.at('Median of 145 countries: all countries', 2025, note.profitTaxRate),
+    profitTax: worldMiddle(
+      middle('profit_tax_rate', 'share', [''], (value, where) =>
+        estimated(
+          value,
+          method.fillMedian,
+          from.oecdProfitTaxLaw.at(where, 2025, note.profitTaxRate),
+        ),
+      ),
     ),
     newCapitalTax: estimated(
       ratio(0.189),
@@ -1917,18 +1965,13 @@ export const wholeWorld: World = {
         'Calculated by us, not published for the world',
       ),
     ),
-    wealth: estimated(
-      share(
-        row(TENTHS)([
-          0.0045883, 0.0070761, 0.010913, 0.017704, 0.028881, 0.046403, 0.071596, 0.12123, 0.1959,
-          0.49571,
-        ]),
-      ),
-      method.fillMedian,
-      from.ourFill.at(
-        'Median share of this tenth over 27 measured countries: all countries',
-        2025,
-        note.wealthShareByBand,
+    wealth: worldMiddle(
+      middle(
+        'wealth_share_by_band',
+        'share',
+        ['d1', 'd2', 'd3', 'd4', 'd5', 'd6', 'd7', 'd8', 'd9', 'd10'],
+        (value, where) =>
+          estimated(value, method.fillMedian, from.ourFill.at(where, 2025, note.wealthShareByBand)),
       ),
     ),
     spend: estimated(
@@ -2185,26 +2228,58 @@ export const wholeWorld: World = {
         'No survey by income band read and no income level known: the median of all measured countries',
       ),
     ),
-    incomeFrom: estimated(
-      share(
-        grid(INCOME_KINDS)({
-          d1: [0.43093, 0.16242, 0.066092, 0.34056],
-          d2: [0.43093, 0.16242, 0.066092, 0.34056],
-          d3: [0.3172, 0.1463, 0.073512, 0.46299],
-          d4: [0.3172, 0.1463, 0.073512, 0.46299],
-          d5: [0.22353, 0.12652, 0.079714, 0.57024],
-          d6: [0.22353, 0.12652, 0.079714, 0.57024],
-          d7: [0.14552, 0.12899, 0.081022, 0.64447],
-          d8: [0.14552, 0.12899, 0.081022, 0.64447],
-          d9: [0.092903, 0.19363, 0.12149, 0.59198],
-          d10: [0.092903, 0.19363, 0.12149, 0.59198],
-        }),
-      ),
-      method.fillMedian,
-      from.ourFill.at(
-        'Median over 16 measured countries: all countries',
-        2025,
-        note.incomeSourceByBand,
+    incomeFrom: worldMiddle(
+      middle(
+        'income_source_by_band',
+        'share',
+        [
+          'd1|benefits',
+          'd1|capital',
+          'd1|self_employment',
+          'd1|wages',
+          'd2|benefits',
+          'd2|capital',
+          'd2|self_employment',
+          'd2|wages',
+          'd3|benefits',
+          'd3|capital',
+          'd3|self_employment',
+          'd3|wages',
+          'd4|benefits',
+          'd4|capital',
+          'd4|self_employment',
+          'd4|wages',
+          'd5|benefits',
+          'd5|capital',
+          'd5|self_employment',
+          'd5|wages',
+          'd6|benefits',
+          'd6|capital',
+          'd6|self_employment',
+          'd6|wages',
+          'd7|benefits',
+          'd7|capital',
+          'd7|self_employment',
+          'd7|wages',
+          'd8|benefits',
+          'd8|capital',
+          'd8|self_employment',
+          'd8|wages',
+          'd9|benefits',
+          'd9|capital',
+          'd9|self_employment',
+          'd9|wages',
+          'd10|benefits',
+          'd10|capital',
+          'd10|self_employment',
+          'd10|wages',
+        ],
+        (value, where) =>
+          estimated(
+            value,
+            method.fillMedian,
+            from.ourFill.at(where, 2025, note.incomeSourceByBand),
+          ),
       ),
     ),
   },

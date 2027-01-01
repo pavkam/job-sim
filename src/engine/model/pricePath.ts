@@ -22,6 +22,8 @@ export interface PriceRule {
 export interface PricesNow {
   /** What people expect anyway. */
   readonly expected: number;
+  /** A change in the goal that people believe will last. */
+  readonly goal?: number;
   /** What companies take off, since they can't sell all they could make, or add where goods are short. */
   readonly byGap: number;
   /** What lower pay, machines and dearer imports do. */
@@ -54,7 +56,7 @@ function pathOf(
   return months => {
     while (path.length <= months) {
       // What people expect follows as it does in the run (money.ts), within about a year.
-      expected += ((1 - anchoring) * path.at(-1)! - expected) / YEAR;
+      expected += ((1 - anchoring) * path.at(-1)! + anchoring * (now.goal ?? 0) - expected) / YEAR;
       passing *= gapLeft;
       byCosts *= costsLeft;
       path.push(expected + (stays + passing) + byCosts + (byImports?.(path.length) ?? 0));

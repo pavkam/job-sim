@@ -1,4 +1,4 @@
-import type { FactRecord } from '../contract';
+import type { FactRecord, FactStep, StepReference } from '../contract';
 import { CheckList } from './CheckList';
 import { Formula } from './Formula';
 import { checkLines, mainCheck, sayFact, sentence, sentenceCase } from './checks';
@@ -9,7 +9,7 @@ import { CheckSign, Properties, Property } from './Properties';
 import { QualityMark } from './QualityMark';
 import { rangeWords } from './rangeWords';
 import { SourceLink } from './SourceLink';
-import { day, QUALITY_WORDS } from './words';
+import { day, webAddress, QUALITY_WORDS } from './words';
 import styles from './RecordEntry.module.css';
 
 interface Props {
@@ -104,6 +104,11 @@ export function RecordEntry({ record, name }: Props) {
                 </Property>
               </>
             )}
+            {record.working && record.working.length > 0 && (
+              <Property icon="method" name="Calculation" long>
+                <Steps steps={record.working} />
+              </Property>
+            )}
             {method && (
               <Property
                 icon="method"
@@ -134,5 +139,62 @@ export function RecordEntry({ record, name }: Props) {
         </div>
       </details>
     </li>
+  );
+}
+
+function Reference({ source }: { readonly source: StepReference }) {
+  const address = webAddress(source.url);
+  return (
+    <>
+      {address ? (
+        <a href={address} target="_blank" rel="noreferrer">
+          {source.title}
+        </a>
+      ) : (
+        source.title
+      )}
+      , {source.at}, read on {day(source.read)}
+    </>
+  );
+}
+
+const KINDS = {
+  statistic: 'Published figure',
+  assumption: 'Our assumption',
+  definition: 'Definition',
+  calculated: 'Calculation',
+};
+
+function Steps({ steps }: { readonly steps: readonly FactStep[] }) {
+  return (
+    <ol className={styles.working}>
+      {steps.map(step => (
+        <li key={step.number}>
+          <strong>
+            {step.name} · {step.value}
+          </strong>
+          <div>
+            {KINDS[step.kind]}. Standard error {step.error}.
+          </div>
+          {step.countries && <div>Countries in the calculation. {step.countries.join(', ')}.</div>}
+          {step.source && (
+            <div>
+              <Reference source={step.source} />
+            </div>
+          )}
+          {step.errorSource && (
+            <div>
+              Source of the error estimate. <Reference source={step.errorSource} />
+            </div>
+          )}
+          {step.formula && (
+            <Formula formula={step.formula} {...(step.math && { math: step.math.formula })} />
+          )}
+          {step.numbers && (
+            <Formula formula={step.numbers} {...(step.math && { math: step.math.numbers })} />
+          )}
+        </li>
+      ))}
+    </ol>
   );
 }

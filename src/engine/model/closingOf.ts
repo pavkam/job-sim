@@ -6,6 +6,7 @@
  * docs/model/closing.md.
  */
 import { factOf, GROUP_IDS, type Country, type IndicatorId, type Taxonomy } from '../../contract';
+import { farmSplit } from './farmMix';
 import { askedAtStart } from './capitalCost';
 import type { PlaceKind } from './openPlaces';
 import { splitOwnWork, type OwnCapital } from './ownWork';
@@ -69,16 +70,28 @@ export function closingLacks(
 /** Of each kind of business, what belongs to people who work alone and what to places with staff. */
 export const splitHere = (
   country: Country,
-  { sectors, gdp }: Pick<Start, 'sectors' | 'gdp'>,
+  { sectors, gdp, farms }: Pick<Start, 'sectors' | 'gdp' | 'farms'>,
   taxonomy: Taxonomy,
   ownCapital?: OwnCapital,
-) =>
-  splitOwnWork(
+) => {
+  const split = splitOwnWork(
     sectors,
     gdp,
-    taxonomy.sectors.map(({ id }) => factOf(country, 'sector_self_employed_share', id)?.value ?? 0),
+    taxonomy.sectors.map(({ id }) =>
+      farms && id === 'agri'
+        ? 1 - farms.hired
+        : (factOf(country, 'sector_self_employed_share', id)?.value ?? 0),
+    ),
     ownCapital,
   );
+  if (farms) {
+    const at = taxonomy.sectors.findIndex(({ id }) => id === 'agri');
+    if (at >= 0 && farms.hired < 1) {
+      split[at] = farmSplit(farms, split[at]!);
+    }
+  }
+  return split;
+};
 
 /**
  * For each kind of business what one place of it costs, as parts of what it sells. Undefined where the rule doesn't hold, or where a fact
@@ -86,13 +99,18 @@ export const splitHere = (
  */
 export function closingOf(
   country: Country,
-  { sectors, gdp }: Pick<Start, 'sectors' | 'gdp'>,
+  { sectors, gdp, farms }: Pick<Start, 'sectors' | 'gdp' | 'farms'>,
   taxonomy: Taxonomy,
   assumed: ClosingAssumed,
 ): (PlaceKind | undefined)[] {
   const { smallestStaff, newLuck, lasts, buildMonths } = assumed;
   const lacks = closingLacks(country, taxonomy);
-  const split = splitHere(country, { sectors, gdp }, taxonomy, assumed.ownCapital);
+  const split = splitHere(
+    country,
+    { sectors, gdp, ...(farms && { farms }) },
+    taxonomy,
+    assumed.ownCapital,
+  );
   return taxonomy.sectors.map(({ id }, s) => {
     if (NOT_BY_SALES.includes(id) || lacks[id] !== undefined || !(sectors.sales[s]! > 0)) {
       return undefined;

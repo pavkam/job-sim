@@ -1,6 +1,6 @@
 /** Of what this kind of business adds, the part that it pays its employees. */
-import { INDUSTRIES } from '../../kit/names';
-import { joined, noneKnown, words } from '../../kit/number';
+import { asEstimated, middle } from '../../kit/estimate';
+import { estimated, joined, noneKnown, words } from '../../kit/number';
 import { guesses } from '../../kit/series';
 import { row } from '../../kit/table';
 import * as method from '../../methods';
@@ -78,20 +78,22 @@ const columns4 = [
   'utilities',
 ] as const;
 const columns5 = [
+  'mfg_food',
+  'mfg_light',
+  'mfg_process',
+  'mfg_metal',
+  'mfg_elec_veh',
+  'utilities',
   'wholesale',
   'retail',
   'transport',
   'logistics',
   'hotels',
   'food_service',
-  'info_comms',
   'banking',
   'insurance',
-  'real_estate',
   'legal_account',
   'prof_other',
-  'admin_support',
-  'education',
   'health',
   'social_care',
   'arts_sport',
@@ -116,10 +118,19 @@ const columns6 = [
   'prof_other',
   'health',
   'social_care',
-  'arts_sport',
   'personal_household',
 ] as const;
 const columns7 = [
+  'retail',
+  'logistics',
+  'banking',
+  'insurance',
+  'legal_account',
+  'prof_other',
+  'health',
+  'social_care',
+] as const;
+const columns8 = [
   'mfg_food',
   'mfg_light',
   'mfg_process',
@@ -136,19 +147,7 @@ const columns7 = [
   'insurance',
   'legal_account',
   'prof_other',
-  'health',
-  'social_care',
-  'personal_household',
-] as const;
-const columns8 = [
-  'retail',
-  'logistics',
-  'banking',
-  'insurance',
-  'legal_account',
-  'prof_other',
-  'health',
-  'social_care',
+  'arts_sport',
 ] as const;
 const columns9 = [
   'mfg_food',
@@ -156,6 +155,65 @@ const columns9 = [
   'mfg_process',
   'mfg_metal',
   'mfg_elec_veh',
+  'transport',
+  'logistics',
+  'hotels',
+  'food_service',
+  'legal_account',
+  'prof_other',
+] as const;
+const columns10 = [
+  'mfg_light',
+  'mfg_process',
+  'mfg_metal',
+  'mfg_elec_veh',
+  'wholesale',
+  'retail',
+  'transport',
+  'logistics',
+  'hotels',
+  'food_service',
+  'banking',
+  'insurance',
+  'legal_account',
+  'prof_other',
+  'health',
+  'social_care',
+] as const;
+const columns11 = [
+  'mfg_elec_veh',
+  'wholesale',
+  'retail',
+  'hotels',
+  'food_service',
+  'banking',
+  'insurance',
+  'legal_account',
+  'prof_other',
+] as const;
+const columns12 = [
+  'mfg_light',
+  'mfg_metal',
+  'mfg_elec_veh',
+  'legal_account',
+  'prof_other',
+  'health',
+  'social_care',
+] as const;
+const columns13 = [
+  'mfg_metal',
+  'mfg_elec_veh',
+  'retail',
+  'transport',
+  'health',
+  'social_care',
+] as const;
+const columns14 = [
+  'mfg_food',
+  'mfg_light',
+  'mfg_process',
+  'mfg_metal',
+  'mfg_elec_veh',
   'utilities',
   'wholesale',
   'retail',
@@ -167,66 +225,10 @@ const columns9 = [
   'insurance',
   'legal_account',
   'prof_other',
+  'admin_support',
+  'health',
+  'social_care',
   'arts_sport',
-] as const;
-const columns10 = [
-  'mfg_food',
-  'mfg_light',
-  'mfg_process',
-  'mfg_metal',
-  'mfg_elec_veh',
-  'transport',
-  'logistics',
-  'hotels',
-  'food_service',
-  'legal_account',
-  'prof_other',
-] as const;
-const columns11 = [
-  'mfg_light',
-  'mfg_process',
-  'mfg_metal',
-  'mfg_elec_veh',
-  'wholesale',
-  'retail',
-  'transport',
-  'logistics',
-  'hotels',
-  'food_service',
-  'banking',
-  'insurance',
-  'legal_account',
-  'prof_other',
-  'health',
-  'social_care',
-] as const;
-const columns12 = [
-  'mfg_elec_veh',
-  'wholesale',
-  'retail',
-  'hotels',
-  'food_service',
-  'banking',
-  'insurance',
-  'legal_account',
-  'prof_other',
-] as const;
-const columns13 = [
-  'mfg_light',
-  'mfg_metal',
-  'mfg_elec_veh',
-  'legal_account',
-  'prof_other',
-  'health',
-  'social_care',
-] as const;
-const columns14 = [
-  'mfg_metal',
-  'mfg_elec_veh',
-  'retail',
-  'transport',
-  'health',
-  'social_care',
 ] as const;
 const columns15 = [
   'mfg_food',
@@ -234,50 +236,14 @@ const columns15 = [
   'mfg_process',
   'mfg_metal',
   'mfg_elec_veh',
-  'utilities',
   'wholesale',
   'retail',
   'transport',
   'logistics',
-  'hotels',
-  'food_service',
   'banking',
   'insurance',
-  'legal_account',
-  'prof_other',
-  'admin_support',
-  'health',
-  'social_care',
-  'arts_sport',
 ] as const;
 const columns16 = [
-  'mfg_food',
-  'mfg_light',
-  'mfg_process',
-  'mfg_metal',
-  'mfg_elec_veh',
-  'wholesale',
-  'retail',
-  'transport',
-  'logistics',
-  'banking',
-  'insurance',
-] as const;
-const columns17 = [
-  'utilities',
-  'hotels',
-  'food_service',
-  'info_comms',
-  'real_estate',
-  'legal_account',
-  'prof_other',
-  'admin_support',
-  'health',
-  'social_care',
-  'arts_sport',
-  'personal_household',
-] as const;
-const columns18 = [
   'mining',
   'mfg_food',
   'mfg_light',
@@ -299,7 +265,7 @@ const columns18 = [
   'health',
   'social_care',
 ] as const;
-const columns19 = [
+const columns17 = [
   'mfg_elec_veh',
   'wholesale',
   'retail',
@@ -311,7 +277,7 @@ const columns19 = [
   'health',
   'social_care',
 ] as const;
-const columns20 = [
+const columns18 = [
   'mfg_food',
   'mfg_light',
   'mfg_process',
@@ -322,7 +288,7 @@ const columns20 = [
   'legal_account',
   'prof_other',
 ] as const;
-const columns21 = [
+const columns19 = [
   'mfg_food',
   'mfg_light',
   'mfg_process',
@@ -343,7 +309,7 @@ const columns21 = [
   'arts_sport',
   'personal_household',
 ] as const;
-const columns22 = [
+const columns20 = [
   'mining',
   'mfg_food',
   'mfg_light',
@@ -369,7 +335,7 @@ const columns22 = [
   'arts_sport',
   'personal_household',
 ] as const;
-const columns23 = [
+const columns21 = [
   'mfg_food',
   'mfg_light',
   'mfg_process',
@@ -382,7 +348,7 @@ const columns23 = [
   'health',
   'social_care',
 ] as const;
-const columns24 = [
+const columns22 = [
   'wholesale',
   'retail',
   'hotels',
@@ -390,7 +356,7 @@ const columns24 = [
   'legal_account',
   'prof_other',
 ] as const;
-const columns25 = [
+const columns23 = [
   'mfg_food',
   'mfg_light',
   'mfg_process',
@@ -408,26 +374,44 @@ const columns25 = [
   'social_care',
   'personal_household',
 ] as const;
+const columns24 = [
+  'mfg_food',
+  'mfg_light',
+  'mfg_process',
+  'mfg_metal',
+  'mfg_elec_veh',
+  'wholesale',
+  'retail',
+  'transport',
+  'logistics',
+  'hotels',
+  'food_service',
+  'legal_account',
+  'prof_other',
+] as const;
+const columns25 = [
+  'wholesale',
+  'retail',
+  'hotels',
+  'food_service',
+  'banking',
+  'insurance',
+  'legal_account',
+  'prof_other',
+  'health',
+  'social_care',
+] as const;
 const columns26 = [
   'mfg_food',
   'mfg_light',
   'mfg_process',
   'mfg_metal',
   'mfg_elec_veh',
+  'utilities',
   'wholesale',
   'retail',
   'transport',
   'logistics',
-  'hotels',
-  'food_service',
-  'legal_account',
-  'prof_other',
-] as const;
-const columns27 = [
-  'wholesale',
-  'retail',
-  'hotels',
-  'food_service',
   'banking',
   'insurance',
   'legal_account',
@@ -435,7 +419,23 @@ const columns27 = [
   'health',
   'social_care',
 ] as const;
+const columns27 = [
+  'mfg_elec_veh',
+  'wholesale',
+  'retail',
+  'banking',
+  'legal_account',
+  'prof_other',
+] as const;
 const columns28 = [
+  'transport',
+  'logistics',
+  'hotels',
+  'food_service',
+  'legal_account',
+  'prof_other',
+] as const;
+const columns29 = [
   'mfg_food',
   'mfg_light',
   'mfg_process',
@@ -446,25 +446,10 @@ const columns28 = [
   'retail',
   'transport',
   'logistics',
-  'banking',
-  'insurance',
-  'legal_account',
-  'prof_other',
-  'health',
-  'social_care',
-] as const;
-const columns29 = [
-  'utilities',
-  'wholesale',
-  'retail',
-  'transport',
-  'logistics',
   'hotels',
   'food_service',
-  'info_comms',
   'banking',
   'insurance',
-  'real_estate',
   'legal_account',
   'prof_other',
   'admin_support',
@@ -476,95 +461,24 @@ const columns29 = [
   'personal_household',
 ] as const;
 const columns30 = [
+  'mfg_food',
+  'mfg_light',
+  'mfg_process',
+  'mfg_metal',
   'mfg_elec_veh',
+  'utilities',
   'wholesale',
   'retail',
+  'transport',
+  'logistics',
+  'hotels',
+  'food_service',
   'banking',
-  'legal_account',
-  'prof_other',
+  'insurance',
+  'health',
+  'social_care',
 ] as const;
 const columns31 = [
-  'transport',
-  'logistics',
-  'hotels',
-  'food_service',
-  'legal_account',
-  'prof_other',
-] as const;
-const columns32 = [
-  'mfg_food',
-  'mfg_light',
-  'mfg_process',
-  'mfg_metal',
-  'mfg_elec_veh',
-  'utilities',
-  'wholesale',
-  'retail',
-  'transport',
-  'logistics',
-  'hotels',
-  'food_service',
-  'banking',
-  'insurance',
-  'legal_account',
-  'prof_other',
-  'admin_support',
-  'public_admin',
-  'education',
-  'health',
-  'social_care',
-  'arts_sport',
-  'personal_household',
-] as const;
-const columns33 = [
-  'agri',
-  'wholesale',
-  'retail',
-  'transport',
-  'logistics',
-  'hotels',
-  'food_service',
-  'info_comms',
-  'banking',
-  'insurance',
-  'real_estate',
-  'legal_account',
-  'prof_other',
-  'admin_support',
-  'public_admin',
-  'education',
-  'health',
-  'social_care',
-  'arts_sport',
-  'personal_household',
-] as const;
-const columns34 = [
-  'mfg_food',
-  'mfg_light',
-  'mfg_process',
-  'mfg_metal',
-  'mfg_elec_veh',
-  'utilities',
-  'wholesale',
-  'retail',
-  'transport',
-  'logistics',
-  'hotels',
-  'food_service',
-  'banking',
-  'insurance',
-  'health',
-  'social_care',
-] as const;
-const columns35 = [
-  'real_estate',
-  'legal_account',
-  'prof_other',
-  'admin_support',
-  'arts_sport',
-  'personal_household',
-] as const;
-const columns36 = [
   'mining',
   'mfg_food',
   'mfg_light',
@@ -585,7 +499,7 @@ const columns36 = [
   'health',
   'social_care',
 ] as const;
-const columns37 = [
+const columns32 = [
   'mfg_food',
   'mfg_light',
   'mfg_process',
@@ -598,7 +512,7 @@ const columns37 = [
   'hotels',
   'food_service',
 ] as const;
-const columns38 = [
+const columns33 = [
   'banking',
   'insurance',
   'legal_account',
@@ -606,7 +520,7 @@ const columns38 = [
   'health',
   'social_care',
 ] as const;
-const columns39 = [
+const columns34 = [
   'mfg_food',
   'mfg_light',
   'mfg_process',
@@ -623,22 +537,6 @@ const columns39 = [
   'health',
   'social_care',
 ] as const;
-const listOurFill = guesses(
-  'ratio',
-  from.ourFill,
-  words(
-    'Median of ',
-    {
-      admin_support: '14',
-      'real_estate legal_account prof_other arts_sport personal_household': '15',
-      rest: '16',
-      'agri public_admin': '17',
-      'mining mfg_food mfg_light mfg_process mfg_metal mfg_elec_veh utilities construction': '18',
-    },
-    ' countries: Low income or Lower-middle income',
-  ),
-  { error: noneKnown, method: method.fillMedian },
-);
 const listOecdSupplyUse = guesses(
   'ratio',
   from.oecdSupplyUse,
@@ -708,155 +606,47 @@ const listEurostatNamaPay = guesses(
   },
 );
 
-const lowIncome = listOurFill.of(
-  row(INDUSTRIES)([
-    0.05556, 0.18, 0.2095, 0.2379, 0.2379, 0.2379, 0.2379, 0.2453, 0.3531, 0.1842, 0.1842, 0.3166,
-    0.3341, 0.2927, 0.2856, 0.367, 0.3767, 0.3539, 0.02453, 0.4417, 0.4417, 0.3735, 0.7935, 0.8722,
-    0.698, 0.6915, 0.4072, 0.3945,
-  ]),
-  2026,
-);
-const africaLowerMiddleIncome = listOurFill.of(
-  row(INDUSTRIES)([
-    0.057, 0.1731, 0.2379, 0.2536, 0.252, 0.2455, 0.2536, 0.309, 0.3768, 0.2531, 0.2531, 0.3022,
-    0.3634, 0.3078, 0.292, 0.3876, 0.4368, 0.3679, 0.02293, 0.4087, 0.4087, 0.4394, 0.7932, 0.8769,
-    0.6407, 0.6407, 0.4072, 0.461,
-  ]),
-  2026,
-  {
-    at: words(
-      'Median of ',
-      {
-        'real_estate legal_account prof_other admin_support arts_sport personal_household': '7',
-        rest: '8',
-        'agri public_admin': '9',
-        'mining mfg_food mfg_light mfg_process mfg_metal mfg_elec_veh utilities construction': '10',
-      },
-      ' countries: Africa, Lower-middle income',
-    ),
-  },
-);
-const americasUpperMiddleIncome = listOurFill.of(
-  row(INDUSTRIES)([
-    0.2712, 0.1547, 0.3006, 0.3343, 0.3006, 0.3343, 0.3079, 0.2059, 0.3704, 0.3701, 0.3701, 0.3034,
-    0.3172, 0.3757, 0.3425, 0.2653, 0.348, 0.348, 0.02463, 0.3789, 0.3913, 0.5162, 0.9098, 0.8354,
-    0.7509, 0.7509, 0.5274, 0.4142,
-  ]),
-  2026,
-  {
-    at: words(
-      'Median of ',
-      { utilities: '9', rest: '10' },
-      ' countries: Americas, Upper-middle income',
-    ),
-  },
-);
-const lowerMiddleIncome = listOurFill.of(
-  row(INDUSTRIES)([
-    0.06814, 0.1731, 0.232, 0.2439, 0.2439, 0.2439, 0.2439, 0.2871, 0.3817, 0.2141, 0.2141, 0.2814,
-    0.323, 0.2943, 0.2802, 0.399, 0.3581, 0.3438, 0.0281, 0.441, 0.441, 0.3814, 0.832, 0.8726,
-    0.6852, 0.6852, 0.4925, 0.3704,
-  ]),
-  2026,
-  {
-    at: words(
-      'Median of ',
-      {
-        admin_support: '11',
-        'real_estate legal_account prof_other arts_sport personal_household': '12',
-        rest: '13',
-        'agri public_admin': '14',
-        'mining mfg_food mfg_light mfg_process mfg_metal mfg_elec_veh utilities construction': '15',
-      },
-      ' countries: Lower-middle income',
-    ),
-  },
-);
-const americasHighIncome = listOurFill.of(
-  row(INDUSTRIES)([
-    0.2964, 0.3046, 0.5391, 0.5686, 0.4595, 0.577, 0.5616, 0.3141, 0.6186, 0.5368, 0.5429, 0.5126,
-    0.5654, 0.5266, 0.5707, 0.5013, 0.4091, 0.4144, 0.04562, 0.5805, 0.6123, 0.5887, 0.921, 0.8613,
-    0.7804, 0.8142, 0.587, 0.6839,
-  ]),
-  2026,
-  {
-    at: words(
-      'Median of ',
-      { 'utilities admin_support': '9', rest: '10', personal_household: '11' },
-      ' countries: Americas, High income',
-    ),
-  },
-);
-const asiaAndThePacificUpperMiddleIncome = listOurFill.of(
-  row(INDUSTRIES)([
-    0.1454, 0.1237, 0.3219, 0.3219, 0.3219, 0.3219, 0.3219, 0.3456, 0.5402, 0.3571, 0.3742, 0.3201,
-    0.3376, 0.3646, 0.3692, 0.3861, 0.3616, 0.3616, 0.04452, 0.5046, 0.4809, 0.6018, 0.8589, 0.8478,
-    0.745, 0.7865, 0.4801, 0.5279,
-  ]),
-  2026,
-  {
-    at: words(
-      'Median of ',
-      {
-        'agri mining mfg_food mfg_light mfg_process mfg_metal mfg_elec_veh construction':
-          '4 countries: Asia and the Pacific,',
-        utilities: '28 countries:',
-        'wholesale retail transport logistics banking insurance public_admin education':
-          '32 countries:',
-        rest: '31 countries:',
-      },
-      ' Upper-middle income',
-    ),
-  },
-);
-const africaUpperMiddleIncome = listOurFill.of(
-  row(INDUSTRIES)([
-    0.1525, 0.3309, 0.336, 0.3522, 0.3522, 0.3522, 0.3522, 0.3456, 0.4376, 0.2921, 0.2845, 0.2211,
-    0.3625, 0.3486, 0.416, 0.3714, 0.3194, 0.3459, 0.06932, 0.5042, 0.5047, 0.4362, 0.8021, 0.8346,
-    0.7127, 0.7127, 0.2703, 0.5188,
-  ]),
-  2026,
-  {
-    at: words(
-      'Median of ',
-      {
-        utilities: '28 countries:',
-        'hotels food_service info_comms real_estate legal_account prof_other admin_support health social_care arts_sport personal_household':
-          '4 countries: Africa,',
-        rest: '5 countries: Africa,',
-      },
-      ' Upper-middle income',
-    ),
-  },
-);
-const asiaAndThePacificHighIncome = listOurFill.of(
-  row(INDUSTRIES)([
-    0.4298, 0.2948, 0.4839, 0.4876, 0.4839, 0.4876, 0.4876, 0.2314, 0.7014, 0.5251, 0.5251, 0.4599,
-    0.4454, 0.5254, 0.6746, 0.4666, 0.3822, 0.3287, 0.06652, 0.6372, 0.6726, 0.6906, 0.798, 0.8247,
-    0.8086, 0.8791, 0.5004, 0.8028,
-  ]),
-  2026,
-  {
-    at: words(
-      'Median of ',
-      { 'utilities personal_household': '5', 'mining admin_support arts_sport': '6', rest: '7' },
-      ' countries: Asia and the Pacific, High income',
-    ),
-  },
-);
-const arabStatesHighIncome = listOurFill.of(
-  row(INDUSTRIES)([
-    0.2649, 0.04969, 0.2178, 0.2178, 0.2178, 0.2178, 0.2178, 0.1175, 0.3897, 0.2984, 0.2984, 0.41,
-    0.41, 0.3804, 0.3804, 0.2949, 0.1817, 0.1817, 0.07081, 0.4054, 0.4054, 0.4545, 0.7643, 0.7374,
-    0.7677, 0.7677, 0.6144, 0.5778,
-  ]),
-  2026,
-  { at: 'Median of 4 countries: Arab States, High income' },
+const lowIncome = asEstimated(
+  middle(
+    'sector_pay_share',
+    'ratio',
+    [
+      'agri',
+      'mining',
+      'mfg_food',
+      'mfg_light',
+      'mfg_process',
+      'mfg_metal',
+      'mfg_elec_veh',
+      'utilities',
+      'construction',
+      'wholesale',
+      'retail',
+      'transport',
+      'logistics',
+      'hotels',
+      'food_service',
+      'info_comms',
+      'banking',
+      'insurance',
+      'real_estate',
+      'legal_account',
+      'prof_other',
+      'admin_support',
+      'public_admin',
+      'education',
+      'health',
+      'social_care',
+      'arts_sport',
+      'personal_household',
+    ],
+    (value, where) => estimated(value, method.fillMedian, from.ourFill.at(where, 2026)),
+  ),
 );
 
 export const paysEmployees = {
   AFG: lowIncome,
-  AGO: africaLowerMiddleIncome,
+  AGO: lowIncome,
   ALB: listOecdSupplyUse.of(
     { hotels: 0.3331, food_service: 0.3331, legal_account: 0.254, prof_other: 0.3475 },
     2024,
@@ -896,7 +686,7 @@ export const paysEmployees = {
       }),
     },
   ),
-  ARG: americasUpperMiddleIncome,
+  ARG: lowIncome,
   ARM: listUndataPay.of(
     row(columns2)([
       0.3926, 0.3926, 0.3926, 0.3926, 0.3926, 0.4098, 0.3531, 0.3531, 0.3221, 0.3221, 0.2364,
@@ -912,7 +702,7 @@ export const paysEmployees = {
     { hotels: 0.5736, food_service: 0.5736, legal_account: 0.7053, prof_other: 0.6211 },
     2025,
   ),
-  AZE: joined(
+  AZE: asEstimated(
     listUndataPay.of(
       row(columns3)([
         0.331, 0.331, 0.331, 0.331, 0.331, 0.3013, 0.3013, 0.2181, 0.2181, 0.2504, 0.2504, 0.5306,
@@ -944,9 +734,9 @@ export const paysEmployees = {
         }),
       },
     ),
-    listOurFill.of({ utilities: 0.487 }, 2026, {
-      at: 'Median of 12 countries: Europe and Central Asia, Upper-middle income',
-    }),
+    middle('sector_pay_share', 'ratio', ['utilities'], (value, where) =>
+      estimated(value, method.fillMedian, from.ourFill.at(where, 2026)),
+    ),
   ),
   BDI: lowIncome,
   BEL: listEurostatNamaPay.of(
@@ -965,7 +755,7 @@ export const paysEmployees = {
       }),
     },
   ),
-  BEN: joined(
+  BEN: asEstimated(
     listUndataPay.of(row(columns4)([0.09866, 0.09866, 0.09866, 0.09866, 0.09866, 0.1519]), 2016, {
       at: words(
         'UNdata, National Accounts Official Country Data, Table 2.6, D.1 over B.1g, ISIC rev. 4 ',
@@ -974,22 +764,30 @@ export const paysEmployees = {
       ),
       note: words('Published only for a wider group: ', { utilities: 'B+C+D+E', rest: 'C' }),
     }),
-    listOurFill.of(
-      row(columns5)([
-        0.2531, 0.2531, 0.3022, 0.3634, 0.3078, 0.292, 0.3876, 0.4368, 0.3679, 0.02293, 0.4087,
-        0.4087, 0.4394, 0.8769, 0.6407, 0.6407, 0.4072, 0.461,
-      ]),
-      2026,
-      {
-        at: words(
-          'Median of ',
-          {
-            'real_estate legal_account prof_other admin_support arts_sport personal_household': '7',
-            rest: '8',
-          },
-          ' countries: Africa, Lower-middle income',
-        ),
-      },
+    middle(
+      'sector_pay_share',
+      'ratio',
+      [
+        'wholesale',
+        'retail',
+        'transport',
+        'logistics',
+        'hotels',
+        'food_service',
+        'info_comms',
+        'banking',
+        'insurance',
+        'real_estate',
+        'legal_account',
+        'prof_other',
+        'admin_support',
+        'education',
+        'health',
+        'social_care',
+        'arts_sport',
+        'personal_household',
+      ],
+      (value, where) => estimated(value, method.fillMedian, from.ourFill.at(where, 2026)),
     ),
   ),
   BFA: listUndataPay.of(
@@ -999,7 +797,7 @@ export const paysEmployees = {
     ]),
     2022,
   ),
-  BGD: lowerMiddleIncome,
+  BGD: lowIncome,
   BHR: listUndataPay.of(
     row(columns2)([
       0.2155, 0.2155, 0.2155, 0.2155, 0.2155, 0.1344, 0.3197, 0.3197, 0.3724, 0.3724, 0.221, 0.221,
@@ -1008,7 +806,7 @@ export const paysEmployees = {
     2024,
   ),
   BHS: listUndataPay.of(
-    row(columns6)([
+    row(columns5)([
       1.093, 1.093, 1.093, 1.093, 1.093, 0.2455, 0.3861, 0.3861, 0.2371, 0.2371, 0.3274, 0.3274,
       0.2278, 0.2278, 0.4589, 0.4589, 0.7792, 0.7792, 0.1979, 0.1979,
     ]),
@@ -1053,10 +851,10 @@ export const paysEmployees = {
     ]),
     2024,
   ),
-  BLZ: americasUpperMiddleIncome,
-  BOL: joined(
+  BLZ: lowIncome,
+  BOL: asEstimated(
     listUndataPay.of(
-      row(columns7)([
+      row(columns6)([
         0.3375, 0.3375, 0.3375, 0.3375, 0.3375, 0.2871, 0.4552, 0.4552, 0.1887, 0.1887, 0.2943,
         0.2943, 0.3953, 0.3953, 0.3275, 0.3275, 0.8923, 0.8923, 0.3211,
       ]),
@@ -1090,12 +888,12 @@ export const paysEmployees = {
         }),
       },
     ),
-    listOurFill.of({ admin_support: 0.3814 }, 2026, {
-      at: 'Median of 11 countries: Lower-middle income',
-    }),
+    middle('sector_pay_share', 'ratio', ['admin_support'], (value, where) =>
+      estimated(value, method.fillMedian, from.ourFill.at(where, 2026)),
+    ),
   ),
   BRA: listOecdSupplyUse.of(
-    row(columns8)([0.4885, 0.5207, 0.45, 0.45, 0.4107, 0.424, 0.7142, 0.7142]),
+    row(columns7)([0.4885, 0.5207, 0.45, 0.45, 0.4107, 0.424, 0.7142, 0.7142]),
     2021,
     {
       at: words(
@@ -1120,10 +918,10 @@ export const paysEmployees = {
       }),
     },
   ),
-  BRB: americasHighIncome,
+  BRB: lowIncome,
   BRN: joined(
     listUndataPay.of(
-      row(columns9)([
+      row(columns8)([
         0.08343, 0.08343, 0.08343, 0.08343, 0.08343, 0.08754, 0.3694, 0.3694, 0.4235, 0.4235, 0.516,
         0.516, 0.177, 0.177, 0.5301, 0.5301, 0.3107,
       ]),
@@ -1160,8 +958,8 @@ export const paysEmployees = {
       note: note.sectorPayShare12,
     }),
   ),
-  BTN: lowerMiddleIncome,
-  BWA: joined(
+  BTN: lowIncome,
+  BWA: asEstimated(
     listUndataPay.of(
       row(columns3)([
         0.2825, 0.2825, 0.2825, 0.2825, 0.2825, 0.2795, 0.2795, 0.1841, 0.1841, 0.3182, 0.3182,
@@ -1193,12 +991,12 @@ export const paysEmployees = {
         }),
       },
     ),
-    listOurFill.of({ utilities: 0.3456 }, 2026, {
-      at: 'Median of 28 countries: Upper-middle income',
-    }),
+    middle('sector_pay_share', 'ratio', ['utilities'], (value, where) =>
+      estimated(value, method.fillMedian, from.ourFill.at(where, 2026)),
+    ),
   ),
   CHE: listEurostatNamaPay.of(
-    row(columns10)([
+    row(columns9)([
       0.4509, 0.4509, 0.4509, 0.4509, 0.4509, 0.714, 0.714, 0.8403, 0.8403, 0.6551, 0.7367,
     ]),
     2024,
@@ -1235,10 +1033,10 @@ export const paysEmployees = {
       note: words('Published only for a wider group: ', { 'health social_care': 'Q', rest: 'M' }),
     },
   ),
-  CHN: asiaAndThePacificUpperMiddleIncome,
-  CIV: africaLowerMiddleIncome,
+  CHN: lowIncome,
+  CIV: lowIncome,
   CMR: listOecdSupplyUse.of(
-    row(columns11)([
+    row(columns10)([
       0.2256, 0.2256, 0.2256, 0.2256, 0.2922, 0.2922, 0.09508, 0.09508, 0.1214, 0.1214, 0.4873,
       0.4873, 0.5185, 0.5185, 0.6022, 0.6022,
     ]),
@@ -1269,9 +1067,9 @@ export const paysEmployees = {
     },
   ),
   COD: lowIncome,
-  COG: africaLowerMiddleIncome,
+  COG: lowIncome,
   COL: listOecdSupplyUse.of(
-    row(columns12)([0.3104, 0.4296, 0.4296, 0.2845, 0.2845, 0.4417, 0.4417, 0.337, 0.3991]),
+    row(columns11)([0.3104, 0.4296, 0.4296, 0.2845, 0.2845, 0.4417, 0.4417, 0.337, 0.3991]),
     2023,
     {
       at: words(
@@ -1296,9 +1094,9 @@ export const paysEmployees = {
       }),
     },
   ),
-  COM: africaLowerMiddleIncome,
+  COM: lowIncome,
   CPV: listOecdSupplyUse.of(
-    row(columns13)([0.3981, 0.3981, 0.3981, 0.5284, 0.5284, 0.7865, 0.7865]),
+    row(columns12)([0.3981, 0.3981, 0.3981, 0.5284, 0.5284, 0.7865, 0.7865]),
     2023,
     {
       at: words(
@@ -1313,7 +1111,7 @@ export const paysEmployees = {
       }),
     },
   ),
-  CRI: listOecdSupplyUse.of(row(columns14)([0.3375, 0.3375, 0.419, 0.3027, 0.7373, 0.7373]), 2021, {
+  CRI: listOecdSupplyUse.of(row(columns13)([0.3375, 0.3375, 0.419, 0.3027, 0.7373, 0.7373]), 2021, {
     at: words(
       'OECD DF_USEVA_T1600 (supply-and-use tables), D1 over B1G at current prices, activities ',
       { retail: 'G,', transport: 'H,', 'health social_care': 'Q,', rest: 'C,' },
@@ -1326,7 +1124,7 @@ export const paysEmployees = {
       rest: 'C',
     }),
   }),
-  CUB: americasUpperMiddleIncome,
+  CUB: lowIncome,
   CYP: listEurostatNamaPay.of(
     {
       mfg_elec_veh: 0.5892,
@@ -1364,9 +1162,9 @@ export const paysEmployees = {
       }),
     },
   ),
-  DJI: africaLowerMiddleIncome,
+  DJI: lowIncome,
   DOM: listUndataPay.of(
-    row(columns15)([
+    row(columns14)([
       0.1991, 0.1991, 0.1991, 0.1991, 0.1991, 0.1987, 0.2295, 0.2295, 0.08687, 0.08687, 0.4085,
       0.4085, 0.5025, 0.5025, 0.3471, 0.3471, 0.3471, 0.4055, 0.4055, 0.4446,
     ]),
@@ -1400,9 +1198,9 @@ export const paysEmployees = {
       }),
     },
   ),
-  DZA: joined(
+  DZA: asEstimated(
     listUndataPay.of(
-      row(columns16)([
+      row(columns15)([
         0.1549, 0.1549, 0.1549, 0.1549, 0.1549, 0.1802, 0.1802, 0.1448, 0.1448, 0.1177, 0.1177,
       ]),
       2024,
@@ -1425,19 +1223,24 @@ export const paysEmployees = {
         }),
       },
     ),
-    listOurFill.of(
-      row(columns17)([
-        0.3456, 0.3486, 0.416, 0.3714, 0.06932, 0.5042, 0.5047, 0.4362, 0.7127, 0.7127, 0.2703,
-        0.5188,
-      ]),
-      2026,
-      {
-        at: words(
-          'Median of ',
-          { utilities: '28 countries:', rest: '4 countries: Africa,' },
-          ' Upper-middle income',
-        ),
-      },
+    middle(
+      'sector_pay_share',
+      'ratio',
+      [
+        'utilities',
+        'hotels',
+        'food_service',
+        'info_comms',
+        'real_estate',
+        'legal_account',
+        'prof_other',
+        'admin_support',
+        'health',
+        'social_care',
+        'arts_sport',
+        'personal_household',
+      ],
+      (value, where) => estimated(value, method.fillMedian, from.ourFill.at(where, 2026)),
     ),
   ),
   ECU: listUndataPay.of(
@@ -1477,7 +1280,7 @@ export const paysEmployees = {
       }),
     },
   ),
-  EGY: africaLowerMiddleIncome,
+  EGY: lowIncome,
   ESP: listEurostatNamaPay.of(
     { hotels: 0.4265, food_service: 0.4265, legal_account: 0.6495, prof_other: 0.6495 },
     2025,
@@ -1502,8 +1305,8 @@ export const paysEmployees = {
     { hotels: 0.7399, food_service: 0.7399, legal_account: 0.7176, prof_other: 0.7285 },
     2025,
   ),
-  FJI: asiaAndThePacificUpperMiddleIncome,
-  GAB: africaUpperMiddleIncome,
+  FJI: lowIncome,
+  GAB: lowIncome,
   GBR: listOecdSupplyUse.of(
     { hotels: 0.7451, food_service: 0.7451, legal_account: 0.6714, prof_other: 0.628 },
     2024,
@@ -1512,8 +1315,8 @@ export const paysEmployees = {
     { hotels: 0.2725, food_service: 0.2725, legal_account: 0.8644, prof_other: 0.6421 },
     2023,
   ),
-  GHA: africaLowerMiddleIncome,
-  GIN: africaLowerMiddleIncome,
+  GHA: lowIncome,
+  GIN: lowIncome,
   GMB: lowIncome,
   GNB: lowIncome,
   GRC: listEurostatNamaPay.of(
@@ -1527,11 +1330,11 @@ export const paysEmployees = {
     ]),
     2024,
   ),
-  GUM: asiaAndThePacificHighIncome,
-  GUY: americasHighIncome,
-  HKG: joined(
+  GUM: lowIncome,
+  GUY: lowIncome,
+  HKG: asEstimated(
     listUndataPay.of(
-      row(columns18)([
+      row(columns16)([
         0.5282, 0.7867, 0.7867, 0.7867, 0.7867, 0.7867, 0.5282, 0.4179, 0.4179, 0.4454, 0.4454,
         0.9839, 0.9839, 0.3287, 0.3287, 0.916, 0.916, 0.916, 0.7893, 0.7893,
       ]),
@@ -1565,19 +1368,15 @@ export const paysEmployees = {
         }),
       },
     ),
-    listOurFill.of({ arts_sport: 0.5004, personal_household: 0.8028 }, 2026, {
-      at: words(
-        'Median of ',
-        { personal_household: '5', arts_sport: '6' },
-        ' countries: Asia and the Pacific, High income',
-      ),
-    }),
+    middle('sector_pay_share', 'ratio', ['arts_sport', 'personal_household'], (value, where) =>
+      estimated(value, method.fillMedian, from.ourFill.at(where, 2026)),
+    ),
   ),
-  HND: lowerMiddleIncome,
-  HTI: lowerMiddleIncome,
-  IDN: asiaAndThePacificUpperMiddleIncome,
+  HND: lowIncome,
+  HTI: lowIncome,
+  IDN: lowIncome,
   IND: listOecdSupplyUse.of(
-    row(columns19)([
+    row(columns17)([
       0.2531, 0.1496, 0.1496, 0.3089, 0.3463, 0.3463, 0.3438, 0.3656, 0.6309, 0.6309,
     ]),
     2021,
@@ -1607,7 +1406,7 @@ export const paysEmployees = {
     },
   ),
   IRL: listEurostatNamaPay.of(
-    row(columns20)([0.1104, 0.1104, 0.1104, 0.1104, 0.1104, 0.7659, 0.7659, 0.3969, 0.4911]),
+    row(columns18)([0.1104, 0.1104, 0.1104, 0.1104, 0.1104, 0.7659, 0.7659, 0.3969, 0.4911]),
     2025,
     {
       at: words(
@@ -1635,36 +1434,17 @@ export const paysEmployees = {
     ]),
     2024,
   ),
-  IRQ: listOurFill.of(
-    row(INDUSTRIES)([
-      0.1611, 0.2868, 0.3351, 0.3823, 0.334, 0.3537, 0.3522, 0.3456, 0.4371, 0.3571, 0.3742, 0.3201,
-      0.3376, 0.3646, 0.3692, 0.3861, 0.3616, 0.3616, 0.04452, 0.5046, 0.4809, 0.6018, 0.8589,
-      0.8478, 0.745, 0.7865, 0.4801, 0.5279,
-    ]),
-    2026,
-    {
-      at: words(
-        'Median of ',
-        {
-          utilities: '28',
-          rest: '31',
-          'wholesale retail transport logistics banking insurance public_admin education': '32',
-          'agri mining mfg_food mfg_light mfg_process mfg_metal mfg_elec_veh construction': '33',
-        },
-        ' countries: Upper-middle income',
-      ),
-    },
-  ),
+  IRQ: lowIncome,
   ISL: listEurostatNamaPay.of(
     { hotels: 0.8031, food_service: 0.8031, legal_account: 0.7439, prof_other: 0.7304 },
     2025,
   ),
-  ISR: joined(
-    listOurFill.of({ mining: 0.4351, utilities: 0.3438 }, 2026, {
-      at: 'Median of 32 countries: Europe and Central Asia, High income',
-    }),
+  ISR: asEstimated(
+    middle('sector_pay_share', 'ratio', ['mining', 'utilities'], (value, where) =>
+      estimated(value, method.fillMedian, from.ourFill.at(where, 2026)),
+    ),
     listUndataPay.of(
-      row(columns21)([
+      row(columns19)([
         0.441, 0.441, 0.441, 0.441, 0.441, 0.4429, 0.4429, 0.4285, 0.4285, 0.5146, 0.5146, 0.3401,
         0.3401, 0.5761, 0.5761, 0.7451, 0.7451, 0.6539, 0.6539,
       ]),
@@ -1721,7 +1501,7 @@ export const paysEmployees = {
     2023,
   ),
   JOR: listUndataPay.of(
-    row(columns22)([
+    row(columns20)([
       0.2689, 0.2689, 0.2689, 0.2689, 0.2689, 0.2689, 0.2689, 0.3692, 0.3692, 0.3692, 0.3692,
       0.3692, 0.3692, 0.2682, 0.2682, 0.6105, 0.6105, 0.6105, 0.8631, 0.8631, 0.8631, 0.8631,
       0.9449, 0.9449,
@@ -1750,9 +1530,9 @@ export const paysEmployees = {
       }),
     },
   ),
-  JPN: joined(
+  JPN: asEstimated(
     listOecdSupplyUse.of(
-      row(columns11)([
+      row(columns10)([
         0.4876, 0.4876, 0.4876, 0.4876, 0.5618, 0.5618, 0.7359, 0.7359, 0.5254, 0.5254, 0.4037,
         0.4037, 0.6726, 0.6726, 0.8102, 0.8102,
       ]),
@@ -1782,13 +1562,12 @@ export const paysEmployees = {
         }),
       },
     ),
-    listOurFill.of({ utilities: 0.2314, admin_support: 0.6906, personal_household: 0.8028 }, 2026, {
-      at: words(
-        'Median of ',
-        { rest: '5', admin_support: '6' },
-        ' countries: Asia and the Pacific, High income',
-      ),
-    }),
+    middle(
+      'sector_pay_share',
+      'ratio',
+      ['utilities', 'admin_support', 'personal_household'],
+      (value, where) => estimated(value, method.fillMedian, from.ourFill.at(where, 2026)),
+    ),
   ),
   KEN: listUndataPay.of(
     row(columns2)([
@@ -1804,10 +1583,10 @@ export const paysEmployees = {
     ]),
     2024,
   ),
-  KHM: lowerMiddleIncome,
-  KOR: joined(
+  KHM: lowIncome,
+  KOR: asEstimated(
     listUndataPay.of(
-      row(columns23)([
+      row(columns21)([
         0.4839, 0.4839, 0.4839, 0.4839, 0.4839, 0.4599, 0.4599, 0.3822, 0.3822, 0.7111, 0.7111,
       ]),
       2023,
@@ -1830,10 +1609,10 @@ export const paysEmployees = {
         }),
       },
     ),
-    listOurFill.of({ utilities: 0.2314 }, 2026, {
-      at: 'Median of 5 countries: Asia and the Pacific, High income',
-    }),
-    listUndataPay.of(row(columns24)([0.5251, 0.5251, 0.6043, 0.6043, 0.6372, 0.6372]), 2022, {
+    middle('sector_pay_share', 'ratio', ['utilities'], (value, where) =>
+      estimated(value, method.fillMedian, from.ourFill.at(where, 2026)),
+    ),
+    listUndataPay.of(row(columns22)([0.5251, 0.5251, 0.6043, 0.6043, 0.6372, 0.6372]), 2022, {
       at: words(
         'UNdata, National Accounts Official Country Data, Table 2.6, D.1 over B.1g, ISIC rev. 4 ',
         { 'hotels food_service': 'I,', 'legal_account prof_other': 'M,', rest: 'G,' },
@@ -1846,12 +1625,12 @@ export const paysEmployees = {
       }),
     }),
   ),
-  KWT: arabStatesHighIncome,
-  LAO: lowerMiddleIncome,
-  LBN: lowerMiddleIncome,
+  KWT: lowIncome,
+  LAO: lowIncome,
+  LBN: lowIncome,
   LBR: lowIncome,
-  LBY: africaUpperMiddleIncome,
-  LCA: americasUpperMiddleIncome,
+  LBY: lowIncome,
+  LCA: lowIncome,
   LKA: listUndataPay.of(
     row(columns2)([
       0.334, 0.334, 0.334, 0.334, 0.334, 0.338, 0.1538, 0.1538, 0.1613, 0.1613, 0.2762, 0.2762,
@@ -1861,7 +1640,7 @@ export const paysEmployees = {
   ),
   LSO: joined(
     listUndataPay.of(
-      row(columns25)([
+      row(columns23)([
         0.3266, 0.3266, 0.3266, 0.3266, 0.3266, 0.2028, 0.2028, 0.6366, 0.6366, 1.34, 1.34, 0.2428,
         0.2428, 0.1198, 0.1198, 0.6062,
       ]),
@@ -1915,7 +1694,7 @@ export const paysEmployees = {
     },
   ),
   LUX: listEurostatNamaPay.of(
-    row(columns26)([
+    row(columns24)([
       0.6169, 0.6169, 0.6169, 0.6169, 0.6169, 0.5543, 0.5543, 0.729, 0.729, 0.789, 0.789, 0.58,
       0.58,
     ]),
@@ -1956,9 +1735,9 @@ export const paysEmployees = {
       }),
     },
   ),
-  MAC: asiaAndThePacificHighIncome,
+  MAC: lowIncome,
   MAR: listOecdSupplyUse.of(
-    row(columns27)([
+    row(columns25)([
       0.2141, 0.2141, 0.1433, 0.1433, 0.2644, 0.2644, 0.4733, 0.4733, 0.7322, 0.7322,
     ]),
     2024,
@@ -1991,8 +1770,8 @@ export const paysEmployees = {
     2024,
   ),
   MDG: lowIncome,
-  MDV: asiaAndThePacificUpperMiddleIncome,
-  MEX: joined(
+  MDV: lowIncome,
+  MEX: asEstimated(
     listUndataPay.of(
       row(columns3)([
         0.3055, 0.3055, 0.3055, 0.3055, 0.3055, 0.2719, 0.2719, 0.2948, 0.2948, 0.3421, 0.3421,
@@ -2024,9 +1803,9 @@ export const paysEmployees = {
         }),
       },
     ),
-    listOurFill.of({ utilities: 0.2059 }, 2026, {
-      at: 'Median of 9 countries: Americas, Upper-middle income',
-    }),
+    middle('sector_pay_share', 'ratio', ['utilities'], (value, where) =>
+      estimated(value, method.fillMedian, from.ourFill.at(where, 2026)),
+    ),
   ),
   MKD: listEurostatNamaPay.of(
     { hotels: 0.8432, food_service: 0.8432, legal_account: 0.5046, prof_other: 0.5959 },
@@ -2054,7 +1833,7 @@ export const paysEmployees = {
       },
     ),
   ),
-  MMR: lowerMiddleIncome,
+  MMR: lowIncome,
   MNE: listEurostatNamaPay.of(
     row(columns3)([
       0.587, 0.587, 0.587, 0.587, 0.587, 0.5735, 0.5735, 0.5818, 0.5818, 0.5186, 0.5186, 0.3864,
@@ -2095,7 +1874,7 @@ export const paysEmployees = {
   ),
   MOZ: joined(
     listUndataPay.of(
-      row(columns28)([
+      row(columns26)([
         0.3648, 0.3648, 0.3648, 0.3648, 0.3648, 0.1773, 0.1657, 0.1657, 0.7349, 0.7349, 0.4662,
         0.4662, 0.7159, 0.7159, 0.7971, 0.7971,
       ]),
@@ -2130,7 +1909,7 @@ export const paysEmployees = {
       note: note.sectorPayShare5,
     }),
   ),
-  MRT: africaLowerMiddleIncome,
+  MRT: lowIncome,
   MUS: listUndataPay.of(
     row(columns2)([
       0.3522, 0.3522, 0.3522, 0.3522, 0.3522, 0.3544, 0.2921, 0.2921, 0.3625, 0.3625, 0.3439,
@@ -2139,7 +1918,7 @@ export const paysEmployees = {
     2024,
   ),
   MWI: lowIncome,
-  MYS: joined(
+  MYS: asEstimated(
     listUndataPay.of(
       {
         mfg_food: 0.3351,
@@ -2154,23 +1933,32 @@ export const paysEmployees = {
         note: note.sectorPayShare2,
       },
     ),
-    listOurFill.of(
-      row(columns29)([
-        0.3456, 0.3571, 0.3742, 0.3201, 0.3376, 0.3646, 0.3692, 0.3861, 0.3616, 0.3616, 0.04452,
-        0.5046, 0.4809, 0.6018, 0.8589, 0.8478, 0.745, 0.7865, 0.4801, 0.5279,
-      ]),
-      2026,
-      {
-        at: words(
-          'Median of ',
-          {
-            utilities: '28',
-            rest: '31',
-            'wholesale retail transport logistics banking insurance public_admin education': '32',
-          },
-          ' countries: Upper-middle income',
-        ),
-      },
+    middle(
+      'sector_pay_share',
+      'ratio',
+      [
+        'utilities',
+        'wholesale',
+        'retail',
+        'transport',
+        'logistics',
+        'hotels',
+        'food_service',
+        'info_comms',
+        'banking',
+        'insurance',
+        'real_estate',
+        'legal_account',
+        'prof_other',
+        'admin_support',
+        'public_admin',
+        'education',
+        'health',
+        'social_care',
+        'arts_sport',
+        'personal_household',
+      ],
+      (value, where) => estimated(value, method.fillMedian, from.ourFill.at(where, 2026)),
     ),
   ),
   NAM: listUndataPay.of(
@@ -2180,9 +1968,9 @@ export const paysEmployees = {
     ]),
     2024,
   ),
-  NCL: asiaAndThePacificHighIncome,
+  NCL: lowIncome,
   NER: listUndataPay.of(
-    row(columns7)([
+    row(columns6)([
       0.1061, 0.1061, 0.1061, 0.1061, 0.1061, 0.151, 0.1021, 0.1021, 0.3219, 0.3219, 0.2911, 0.2911,
       0.583, 0.583, 0.4417, 0.4417, 0.7287, 0.7287, 0.3042,
     ]),
@@ -2223,13 +2011,13 @@ export const paysEmployees = {
     ]),
     2024,
   ),
-  NIC: lowerMiddleIncome,
+  NIC: lowIncome,
   NLD: listEurostatNamaPay.of(
     { hotels: 0.584, food_service: 0.584, legal_account: 0.565, prof_other: 0.5947 },
     2025,
   ),
   NOR: listEurostatNamaPay.of(
-    row(columns20)([0.626, 0.626, 0.626, 0.626, 0.626, 0.6963, 0.6963, 0.6865, 0.6737]),
+    row(columns18)([0.626, 0.626, 0.626, 0.626, 0.626, 0.6963, 0.6963, 0.6865, 0.6737]),
     2025,
     {
       at: words(
@@ -2250,7 +2038,7 @@ export const paysEmployees = {
       }),
     },
   ),
-  NPL: lowerMiddleIncome,
+  NPL: lowIncome,
   NZL: listOecdSupplyUse.of({ mfg_elec_veh: 0.5542, prof_other: 0.5143 }, 2019, {
     at: words(
       'OECD DF_USEVA_T1600 (supply-and-use tables), D1 over B1G at current prices, activities ',
@@ -2260,7 +2048,7 @@ export const paysEmployees = {
     note: words('Published only for a wider group: ', { mfg_elec_veh: 'C', prof_other: 'M' }),
   }),
   OMN: listUndataPay.of(
-    row(columns15)([
+    row(columns14)([
       0.2202, 0.2202, 0.2202, 0.2202, 0.2202, 0.1006, 0.277, 0.277, 0.176, 0.176, 0.2476, 0.2476,
       0.2019, 0.2019, 0.3283, 0.3283, 0.3283, 0.8104, 0.8104, 0.6108,
     ]),
@@ -2296,7 +2084,7 @@ export const paysEmployees = {
       }),
     },
   ),
-  PAK: lowerMiddleIncome,
+  PAK: lowIncome,
   PAN: listUndataPay.of(
     row(columns2)([
       0.2131, 0.2131, 0.2131, 0.2131, 0.2131, 0.2458, 0.1568, 0.1568, 0.1859, 0.1859, 0.3378,
@@ -2304,7 +2092,7 @@ export const paysEmployees = {
     ]),
     2023,
   ),
-  PER: listOecdSupplyUse.of(row(columns30)([0.2386, 0.2565, 0.2565, 0.292, 0.4145, 0.3835]), 2024, {
+  PER: listOecdSupplyUse.of(row(columns27)([0.2386, 0.2565, 0.2565, 0.292, 0.4145, 0.3835]), 2024, {
     at: words(
       'OECD DF_USEVA_T1600 (supply-and-use tables), D1 over B1G at current prices, activities ',
       { mfg_elec_veh: 'C,', banking: 'K,', legal_account: 'M69_70,', prof_other: 'M,', rest: 'G,' },
@@ -2318,10 +2106,10 @@ export const paysEmployees = {
       rest: 'G',
     }),
   }),
-  PHL: asiaAndThePacificUpperMiddleIncome,
-  PNG: lowerMiddleIncome,
+  PHL: lowIncome,
+  PNG: lowIncome,
   POL: listEurostatNamaPay.of(
-    row(columns31)([0.4358, 0.4358, 0.3771, 0.3771, 0.4582, 0.4582]),
+    row(columns28)([0.4358, 0.4358, 0.3771, 0.3771, 0.4582, 0.4582]),
     2025,
     {
       at: words(
@@ -2336,7 +2124,7 @@ export const paysEmployees = {
       }),
     },
   ),
-  PRI: americasHighIncome,
+  PRI: lowIncome,
   PRT: listEurostatNamaPay.of(
     { hotels: 0.5263, food_service: 0.5263, legal_account: 0.6578, prof_other: 0.6578 },
     2025,
@@ -2353,7 +2141,7 @@ export const paysEmployees = {
     },
   ),
   PRY: listUndataPay.of(
-    row(columns32)([
+    row(columns29)([
       0.1969, 0.1969, 0.1969, 0.1969, 0.1969, 0.2059, 0.3611, 0.3611, 0.318, 0.318, 0.3429, 0.3429,
       0.2615, 0.2615, 0.3205, 0.3205, 0.3205, 0.9942, 0.9942, 0.9942, 0.9942, 0.5315, 0.5315,
     ]),
@@ -2387,10 +2175,10 @@ export const paysEmployees = {
       }),
     },
   ),
-  PSE: lowerMiddleIncome,
-  PYF: asiaAndThePacificHighIncome,
+  PSE: lowIncome,
+  PYF: lowIncome,
   QAT: listUndataPay.of(
-    row(columns7)([
+    row(columns6)([
       0.1682, 0.1682, 0.1682, 0.1682, 0.1682, 0.07749, 0.2559, 0.2559, 0.4805, 0.4805, 0.519, 0.519,
       0.1379, 0.1379, 0.4825, 0.4825, 0.785, 0.785, 0.7463,
     ]),
@@ -2424,23 +2212,9 @@ export const paysEmployees = {
       }),
     },
   ),
-  RUS: listOurFill.of(
-    row(INDUSTRIES)([
-      0.2796, 0.4351, 0.5824, 0.611, 0.4818, 0.611, 0.5496, 0.3438, 0.5889, 0.5321, 0.6115, 0.6052,
-      0.5539, 0.6067, 0.6484, 0.5694, 0.3961, 0.3934, 0.05394, 0.5745, 0.5878, 0.6009, 0.7401,
-      0.8345, 0.7796, 0.9041, 0.5953, 0.6626,
-    ]),
-    2026,
-    {
-      at: words(
-        'Median of ',
-        { 'mining utilities': '32', rest: '34' },
-        ' countries: Europe and Central Asia, High income',
-      ),
-    },
-  ),
+  RUS: lowIncome,
   RWA: lowIncome,
-  SAU: arabStatesHighIncome,
+  SAU: lowIncome,
   SDN: lowIncome,
   SEN: listOecdSupplyUse.of(
     { mfg_metal: 0.1635, legal_account: 0.4087, prof_other: 0.4087 },
@@ -2454,16 +2228,16 @@ export const paysEmployees = {
       note: words('Published only for a wider group: ', { mfg_metal: 'C', rest: 'M' }),
     },
   ),
-  SGP: joined(
-    listOurFill.of({ mining: 0.2948 }, 2026, {
-      at: 'Median of 6 countries: Asia and the Pacific, High income',
-    }),
+  SGP: asEstimated(
+    middle('sector_pay_share', 'ratio', ['mining'], (value, where) =>
+      estimated(value, method.fillMedian, from.ourFill.at(where, 2026)),
+    ),
     listOecdSupplyUse.of({ wholesale: 0.209, retail: 0.209 }, 2022, {
       at: 'OECD DF_USEVA_T1600 (supply-and-use tables), D1 over B1G at current prices, activities G, 2022',
       note: note.sectorPayShare3,
     }),
   ),
-  SLB: lowerMiddleIncome,
+  SLB: lowIncome,
   SLE: lowIncome,
   SLV: listUndataPay.of(
     row(columns2)([
@@ -2477,8 +2251,8 @@ export const paysEmployees = {
     { hotels: 0.7656, food_service: 0.7656, legal_account: 0.512, prof_other: 0.5176 },
     2025,
   ),
-  STP: africaLowerMiddleIncome,
-  SUR: americasUpperMiddleIncome,
+  STP: lowIncome,
+  SUR: lowIncome,
   SVN: listEurostatNamaPay.of(
     { hotels: 0.6684, food_service: 0.6684, legal_account: 0.5666, prof_other: 0.5665 },
     2025,
@@ -2498,24 +2272,33 @@ export const paysEmployees = {
       }),
     },
   ),
-  SWZ: joined(
-    listOurFill.of(
-      row(columns33)([
-        0.057, 0.2531, 0.2531, 0.3022, 0.3634, 0.3078, 0.292, 0.3876, 0.4368, 0.3679, 0.02293,
-        0.4087, 0.4087, 0.4394, 0.7932, 0.8769, 0.6407, 0.6407, 0.4072, 0.461,
-      ]),
-      2026,
-      {
-        at: words(
-          'Median of ',
-          {
-            'real_estate legal_account prof_other admin_support arts_sport personal_household': '7',
-            rest: '8',
-            'agri public_admin': '9',
-          },
-          ' countries: Africa, Lower-middle income',
-        ),
-      },
+  SWZ: asEstimated(
+    middle(
+      'sector_pay_share',
+      'ratio',
+      [
+        'agri',
+        'wholesale',
+        'retail',
+        'transport',
+        'logistics',
+        'hotels',
+        'food_service',
+        'info_comms',
+        'banking',
+        'insurance',
+        'real_estate',
+        'legal_account',
+        'prof_other',
+        'admin_support',
+        'public_admin',
+        'education',
+        'health',
+        'social_care',
+        'arts_sport',
+        'personal_household',
+      ],
+      (value, where) => estimated(value, method.fillMedian, from.ourFill.at(where, 2026)),
     ),
     listUndataPay.of(row(columns4)([0.2439, 0.2439, 0.2439, 0.2439, 0.2439, 0.2439]), 2024, {
       at: words(
@@ -2527,30 +2310,16 @@ export const paysEmployees = {
     }),
   ),
   TCD: lowIncome,
-  TGO: africaLowerMiddleIncome,
-  THA: asiaAndThePacificUpperMiddleIncome,
-  TJK: lowerMiddleIncome,
-  TKM: listOurFill.of(
-    row(INDUSTRIES)([
-      0.195, 0.3443, 0.459, 0.5653, 0.3926, 0.4438, 0.5804, 0.487, 0.3948, 0.3653, 0.468, 0.5106,
-      0.5462, 0.5186, 0.3976, 0.5496, 0.403, 0.4478, 0.04874, 0.5811, 0.5811, 0.6132, 0.8551,
-      0.8558, 0.797, 0.8663, 0.4801, 0.5333,
-    ]),
-    2026,
-    {
-      at: words(
-        'Median of ',
-        { utilities: '12', rest: '13' },
-        ' countries: Europe and Central Asia, Upper-middle income',
-      ),
-    },
-  ),
-  TLS: lowerMiddleIncome,
-  TON: asiaAndThePacificUpperMiddleIncome,
-  TTO: americasHighIncome,
-  TUN: joined(
+  TGO: lowIncome,
+  THA: lowIncome,
+  TJK: lowIncome,
+  TKM: lowIncome,
+  TLS: lowIncome,
+  TON: lowIncome,
+  TTO: lowIncome,
+  TUN: asEstimated(
     listUndataPay.of(
-      row(columns34)([
+      row(columns30)([
         0.4668, 0.4668, 0.4668, 0.4668, 0.4668, 0.4497, 0.4309, 0.4309, 0.4539, 0.4539, 0.3038,
         0.3038, 0.5453, 0.5453, 0.5857, 0.5857,
       ]),
@@ -2580,9 +2349,19 @@ export const paysEmployees = {
         }),
       },
     ),
-    listOurFill.of(row(columns35)([0.02293, 0.4087, 0.4087, 0.4394, 0.4072, 0.461]), 2026, {
-      at: 'Median of 7 countries: Africa, Lower-middle income',
-    }),
+    middle(
+      'sector_pay_share',
+      'ratio',
+      [
+        'real_estate',
+        'legal_account',
+        'prof_other',
+        'admin_support',
+        'arts_sport',
+        'personal_household',
+      ],
+      (value, where) => estimated(value, method.fillMedian, from.ourFill.at(where, 2026)),
+    ),
   ),
   TUR: listEurostatNamaPay.of(
     { hotels: 0.3976, food_service: 0.3976, legal_account: 0.4126, prof_other: 0.4126 },
@@ -2599,8 +2378,8 @@ export const paysEmployees = {
       }),
     },
   ),
-  TWN: asiaAndThePacificHighIncome,
-  TZA: africaLowerMiddleIncome,
+  TWN: lowIncome,
+  TZA: lowIncome,
   UGA: lowIncome,
   UKR: listUndataPay.of(
     row(columns2)([
@@ -2609,7 +2388,7 @@ export const paysEmployees = {
     ]),
     2024,
   ),
-  URY: americasHighIncome,
+  URY: lowIncome,
   UZB: listUndataPay.of(
     row(columns2)([
       0.1798, 0.1798, 0.1798, 0.1798, 0.1798, 0.186, 0.2489, 0.2489, 0.189, 0.189, 0.042, 0.042,
@@ -2617,7 +2396,7 @@ export const paysEmployees = {
     ]),
     2024,
   ),
-  VCT: americasUpperMiddleIncome,
+  VCT: lowIncome,
   VEN: listUndataPay.of(
     row(columns2)([
       0.1499, 0.1499, 0.1499, 0.1499, 0.1499, 0.1071, 0.1042, 0.1042, 0.1569, 0.1569, 0.0727,
@@ -2625,9 +2404,9 @@ export const paysEmployees = {
     ]),
     2016,
   ),
-  VNM: asiaAndThePacificUpperMiddleIncome,
-  VUT: lowerMiddleIncome,
-  WSM: asiaAndThePacificUpperMiddleIncome,
+  VNM: lowIncome,
+  VUT: lowIncome,
+  WSM: lowIncome,
   YEM: lowIncome,
   ZAF: listOecdSupplyUse.of(
     { mfg_metal: 0.4867, legal_account: 0.5274, prof_other: 0.5896 },
@@ -2645,10 +2424,10 @@ export const paysEmployees = {
       }),
     },
   ),
-  ZMB: africaLowerMiddleIncome,
-  ZWE: africaLowerMiddleIncome,
+  ZMB: lowIncome,
+  ZWE: lowIncome,
   BMU: listUndataPay.of(
-    row(columns36)([
+    row(columns31)([
       0.475, 0.6197, 0.6197, 0.6197, 0.6197, 0.6197, 0.475, 0.6727, 0.6727, 0.523, 0.523, 0.7924,
       0.7924, 0.3233, 0.3233, 0.7219, 0.7219, 0.8875, 0.8875,
     ]),
@@ -2681,7 +2460,7 @@ export const paysEmployees = {
     },
   ),
   CUW: listUndataPay.of(
-    row(columns36)([
+    row(columns31)([
       0.5133, 0.5473, 0.5473, 0.5473, 0.5473, 0.5473, 0.5133, 0.8069, 0.8069, 1.003, 1.003, 0.5577,
       0.5577, 0.701, 0.701, 0.8542, 0.8542, 0.9199, 0.9199,
     ]),
@@ -2729,7 +2508,7 @@ export const paysEmployees = {
   ),
   GRL: joined(
     listUndataPay.of(
-      row(columns37)([
+      row(columns32)([
         0.6139, 0.6139, 0.6139, 0.6139, 0.6139, 0.5398, 0.5398, 0.6078, 0.6078, 0.6982, 0.6982,
       ]),
       2021,
@@ -2752,7 +2531,7 @@ export const paysEmployees = {
         }),
       },
     ),
-    listUndataPay.of(row(columns38)([0.4002, 0.4002, 0.6083, 0.6083, 0.9096, 0.9096]), 2019, {
+    listUndataPay.of(row(columns33)([0.4002, 0.4002, 0.6083, 0.6083, 0.9096, 0.9096]), 2019, {
       at: words(
         'UNdata, National Accounts Official Country Data, Table 2.6, D.1 over B.1g, ISIC rev. 4 ',
         { 'legal_account prof_other': 'M,', 'health social_care': 'Q,', rest: 'K,' },
@@ -2767,7 +2546,7 @@ export const paysEmployees = {
   ),
   SMR: joined(
     listUndataPay.of(
-      row(columns39)([
+      row(columns34)([
         0.5475, 0.5475, 0.5475, 0.5475, 0.5475, 0.4386, 0.4386, 0.607, 0.607, 0.682, 0.682, 0.2895,
         0.2895, 0.4661, 0.4661,
       ]),

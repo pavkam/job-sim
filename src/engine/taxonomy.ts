@@ -1,20 +1,14 @@
-import { isGroup, type Taxonomy } from '../contract';
-import occupationsCsv from '../../data/taxonomy/occupations.csv?raw';
-import sectorsCsv from '../../data/taxonomy/sectors.csv?raw';
-import { parseCsv } from './csv';
+import type { Taxonomy } from '../contract';
+import { occupations } from '../../model/kit/taxonomy/occupations';
+import { sectors } from '../../model/kit/taxonomy/sectors';
 
-function readTaxonomy(): Taxonomy {
-  return {
-    occupations: parseCsv(occupationsCsv).map(
-      ({ id = '', name = '', group = '', isco08 = '', parent = '' }) => {
-        if (!isGroup(group)) {
-          throw new Error(`Occupation ${id} is in unknown group ${group}`);
-        }
-        return { id, name, group, isco08, ...(parent !== '' && { parent }) };
-      },
-    ),
-    sectors: parseCsv(sectorsCsv).map(({ id = '', name = '' }) => ({ id, name })),
-  };
-}
-
-export const TAXONOMY: Taxonomy = readTaxonomy();
+export const TAXONOMY: Taxonomy = {
+  occupations: occupations.map(({ id, name, group, isco08, parent }) => ({
+    id,
+    name,
+    group,
+    isco08: isco08.join(';'),
+    ...(parent !== '' && { parent }),
+  })),
+  sectors: sectors.map(({ id, name }) => ({ id, name })),
+};

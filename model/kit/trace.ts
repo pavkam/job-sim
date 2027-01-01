@@ -1,5 +1,5 @@
 /** Reads a number back: the formula it came from, each step with its source and error, and the same calculation with other inputs. */
-import type { MathNode } from '../../src/contract';
+import type { FactStep, StepReference, MathNode } from '../../src/contract';
 import {
   standardError,
   worked,
@@ -131,29 +131,21 @@ export function formulaOf(
   return { text, math };
 }
 
-export interface Step {
-  readonly name: string;
-  /** The number itself. */
+export interface Step extends FactStep {
   readonly of: Single;
-  /** What stands behind it: somebody's publication, a guess of ours with its reason, a definition, or the steps before. */
-  readonly kind: 'statistic' | 'assumption' | 'definition' | 'calculated';
-  readonly value: string;
-  /** One standard error, or that nobody states one. */
-  readonly error: string;
-  /** The formula with names and with numbers. Only for what was worked out. */
-  readonly formula?: string;
-  readonly numbers?: string;
-  readonly math?: { readonly formula: MathNode; readonly numbers: MathNode };
-  /** Where a number that was given comes from, and where its error stands. */
-  readonly source?: StepSource;
-  readonly errorSource?: StepSource;
 }
-export interface StepSource {
-  readonly title: string;
-  readonly url: string;
-  readonly at: string;
-  readonly read: string;
+export type StepSource = StepReference;
+
+/** Steps that can cross the boundary to a browser. The number objects and their functions stay in the model. */
+export function recordSteps(one: Single): readonly FactStep[] {
+  return stepsOf(one).map(({ of, ...step }) => {
+    if (!Number.isFinite(of.value)) {
+      throw new Error('A calculation has no finite value');
+    }
+    return step;
+  });
 }
+
 const sourceOf = ({ source: { title, url, read }, at }: Place): StepSource => ({
   title,
   url,
@@ -207,6 +199,7 @@ export function stepsOf(
     const [formula, numbers] = [written(one, byName), written(one, byValue(saying))];
     const said = given?.said;
     steps.push({
+      number: steps.length + 1,
       name: nameOf(one),
       of: one,
       kind: worksOut

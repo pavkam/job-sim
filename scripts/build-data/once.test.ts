@@ -12,7 +12,7 @@ const put = (path: string, text: string): void => {
 
 beforeEach(() => {
   root = mkdtempSync(join(tmpdir(), 'once-'));
-  put('data/taxonomy/a.csv', 'one');
+  put('model/kit/taxonomy/a.ts', 'one');
   put('src/engine/run.ts', 'two');
   put('package-lock.json', '{}');
 });
@@ -23,7 +23,7 @@ afterEach(() => {
 
 test('the mark changes with a record, with the code, with the libraries and with the year', () => {
   const marks = [markOf(root, 2026), markOf(root, 2027)];
-  put('data/taxonomy/a.csv', 'other');
+  put('model/kit/taxonomy/a.ts', 'other');
   marks.push(markOf(root, 2026));
   put('src/engine/run.ts', 'other');
   marks.push(markOf(root, 2026));

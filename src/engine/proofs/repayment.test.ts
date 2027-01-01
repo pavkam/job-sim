@@ -3,7 +3,13 @@ import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { emptyScenario, factOf, type Country, type Scenario } from '../../contract';
 import { beginRun } from '../model/run';
-import { settleBill, extraUnpaid, revalued } from '../model/repayment';
+import {
+  bankExchange,
+  type BankPosition,
+  settleBill,
+  extraUnpaid,
+  revalued,
+} from '../model/repayment';
 import { TAXONOMY } from '../taxonomy';
 import { byGroup, openProofs } from './cases';
 
@@ -35,6 +41,25 @@ describe('loan payments once savings and basic needs are counted', () => {
     expect(settleBill(0.3, 0.4, 0.3, 0).missed).toBe(1);
     expect(settleBill(0.7, 0.4, 0.3, 0).missed).toBeCloseTo(0, 12);
     expect(settleBill(0, 0.4, 0, 0).missed).toBe(0);
+  });
+  it('values bank assets, funding and hedges once, reversing a loss when the currency recovers', () => {
+    for (const [assets, funding, covered, expected] of [
+      [0.1, 0.2, 0, 10],
+      [0.2, 0.1, 0, -10],
+      [0.2, 0.2, 0, 0],
+      [0.1, 0.2, 1, 0],
+      [0.1, 0.2, 0.5, 5],
+    ] as const) {
+      const book = bankExchange({ assets, funding, covered }, 100, 3);
+      book.step(1, 1);
+      book.step(2, 1);
+      book.step(3, 0);
+      expect(book.loss(1)).toBeCloseTo(expected);
+      expect(book.loss(2)).toBe(0);
+      expect(book.loss(3)).toBeCloseTo(-expected);
+      expect(book.told(1).net).toHaveLength(2);
+    }
+    expect(() => bankExchange({ assets: 0, funding: 0, covered: 2 }, 100, 3)).toThrow(/coverage/);
   });
   it('uses the foreign part of the currency basket and charges only the extra unpaid bill', () => {
     expect(
@@ -77,7 +102,7 @@ describe('loan payments once savings and basic needs are counted', () => {
     };
     const effects = await library.effects();
     const scenario = emptyScenario('GBR', 2027, 2032);
-    const run = (matched: number) => {
+    const run = (matched: number, banks?: BankPosition) => {
       const one = beginRun(
         country,
         scenario,
@@ -94,7 +119,17 @@ describe('loan payments once savings and basic needs are counted', () => {
         {
           newRules: {
             rate: 'comes back',
-            foreignLoans: { companies: matched, households: matched },
+            foreignLoans: { companies: matched, households: matched, ...(banks && { banks }) },
+            ...(banks && {
+              lending: {
+                credit: 1.118,
+                riskPerLoan: 0.4678,
+                profitPerLoan: 0.006142,
+                yearlyLoss: 0.1057,
+                legalRatio: 0.08,
+                gapMonths: 17,
+              },
+            }),
           },
         },
       );
@@ -113,6 +148,19 @@ describe('loan payments once savings and basic needs are counted', () => {
       covered.metrics.bankLosses.values[1]!,
     );
     expect(short.privateLoans!.unpaid[2]).toBe(0);
+    const open = run(1, { assets: 0.01, funding: 0.02, covered: 0 });
+    const hedged = run(1, { assets: 0.01, funding: 0.02, covered: 1 });
+    const balance = open.privateLoans!.banks!;
+    expect(balance.loss[1]).toBeGreaterThan(0);
+    expect(hedged.privateLoans!.banks!.loss[1]).toBeCloseTo(0);
+    expect(open.banks!.capital[1]).toBeLessThan(hedged.banks!.capital[1]!);
+    const fx = open.metrics.bankLosses.causes.find(c => c.id === 'currency')!;
+    expect(fx.values[1]).toBe(balance.loss[1]! * 12);
+    expect((balance.loss[1]! + balance.loss[2]!) / open.metrics.gdp.baseline).toBeCloseTo(
+      balance.net[2]! / open.metrics.gdp.baseline,
+      12,
+    );
+    expect(open.privateLoans!.unpaid[1]).toBe(0);
   });
   it('flags missing service ratios without replacing a reported zero', async () => {
     const pol = await library.country('POL');

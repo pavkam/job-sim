@@ -1,9 +1,18 @@
 /**
- * When people who work for themselves leave that work. A pure part, not tied into a run yet. All money is a share of what a job paid there at
+ * When people who work for themselves leave that work. A decision taken before jobs are filled. All money is a share of what a job paid there at
  * the start, after prices. Equations: docs/model/equations.md, "When people stop working for themselves".
  */
 
+export interface EarningsHere {
+  /** People working for themselves in one industry, in this group. */
+  readonly people: number;
+  /** Their earnings per person relative to a job in the group. */
+  readonly earned: number;
+}
+
 export interface OwnLeavesSetup {
+  /** Where there is more than one kind of business, take the decision to look before averaging. */
+  readonly industries?: readonly EarningsHere[];
   /** What one of them earns at the start. */
   readonly earned: number;
   /** What looking for work was worth at the start, with the chance to find a job in it. */
@@ -64,7 +73,15 @@ export function beginOwnLeaves(setup: OwnLeavesSetup): (news: OwnLeavesNews) => 
     throw new Error('Who earns nothing from their own work has none to leave');
   }
   // Who earns less than in a job has something else from it: their own hours, a home to look after.
-  const atStart = Math.max(earned, worthOfJob(1, setup.looking, setup));
+  const job = worthOfJob(1, setup.looking, setup);
+  const atStart = Math.max(earned, job);
+  const kinds = setup.industries ?? [{ people: 1, earned }];
+  const all = kinds.reduce((sum, kind) => sum + kind.people, 0);
+  const choices = kinds.map(kind => ({
+    part: kind.people / all,
+    before: Math.max(kind.earned, job),
+    income: kind.earned,
+  }));
   return ({ earns, pays, looking, without, left }) => {
     // Nobody goes on for nothing, however much they like the work.
     if (earns <= 0) {
@@ -74,8 +91,18 @@ export function beginOwnLeaves(setup: OwnLeavesSetup): (news: OwnLeavesNews) => 
     const least = 1 - (atStart - without) / earned;
     const stay = least > 0 ? Math.min(1, earns / least) : 1;
     const each = stay < 1 ? least : earns;
-    const better = worthOfJob(pays, looking, setup) - (atStart - earned * (1 - each));
-    const wants = better > SEEN ? 1 - Math.exp(-turn * better) : 0;
+    // A group may earn more on average working for itself even where a job is worth more
+    // in some industries. Apply the same change in earnings to each. Vacancies and previous
+    // departures are shared across the group, so count those who left only once, below.
+    const offer = worthOfJob(pays, looking, setup);
+    let wants = 0;
+    for (const { part, before, income } of choices) {
+      const better = offer - (before - income * (1 - each));
+      if (better > SEEN) {
+        wants += part * (1 - Math.exp(-turn * better));
+      }
+    }
+    wants = Math.min(1, wants);
     return { stop: 1 - stay, look: wants > left ? (wants - left) / (1 - left) : 0, earns: each };
   };
 }

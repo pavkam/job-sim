@@ -22,7 +22,8 @@ import { childCareLacks, childCareOf } from '../childCareOf';
 import { PASSED_WITHIN } from '../money';
 import { beginOwnIncome } from '../ownIncome';
 import { startingHere, startingLacks } from '../startingOwnOf';
-import { employedOf, splitOwnWork } from '../ownWork';
+import { splitHere } from '../closingOf';
+import { employedOf } from '../ownWork';
 import { readRules } from '../rules';
 import { beginStateActs } from '../stateActs';
 import { stateAnswersLack, stateAnswersOf } from '../stateAnswersOf';
@@ -103,13 +104,15 @@ export function settingOf(given: Given) {
   const forThemselves = probe?.newRules?.ownWork
     ? taxonomy.sectors.map(({ id }, s) =>
         GROUP_IDS.some((_, g) => sectors.jobs[s * GROUP_IDS.length + g]! > 0)
-          ? fact('sector_self_employed_share', id)
+          ? start.farms && id === 'agri'
+            ? 1 - start.farms.hired
+            : fact('sector_self_employed_share', id)
           : 0,
       )
     : undefined;
   /** What who works alone earns at the start, by kind of business and by group. Nothing where nobody does. */
   const ownWork = forThemselves?.some(part => part > 0)
-    ? splitOwnWork(sectors, gdp0, forThemselves)
+    ? splitHere(country, start, taxonomy)
     : undefined;
   const employed = forThemselves && employedOf(sectors.jobs, forThemselves, jobs0, ownWork);
   if (probe?.newRules?.ownEarns && !probe.newRules.ownWork) {
@@ -248,12 +251,16 @@ export function settingOf(given: Given) {
             own: {
               turn: leaves.turn,
               people: ownIncome.people,
-              earned: GROUP_IDS.map((_, g) => {
-                const people = ownIncome.people[g]!;
+              industries: GROUP_IDS.map((_, g) => {
                 const staff = jobs0[g]! - employed.forThemselves[g]!;
                 const aJob =
                   staff > 0 ? (jobs0[g]! * income[g]! - (ownPay?.[g] ?? 0)) / staff : income[g]!;
-                return people > 0 && aJob > 0 ? ownIncome.start[g]! / people / aJob : 0;
+                return ownIncome.kinds.flatMap(kind => {
+                  const people = kind.people[g]!;
+                  return people > 0 && aJob > 0
+                    ? [{ people, earned: kind.own[g]! / people / aJob }]
+                    : [];
+                });
               }),
             },
           }),

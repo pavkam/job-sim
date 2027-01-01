@@ -152,6 +152,7 @@ export function writeApp(data: Data, coverage: Coverage, folder: string, root: s
       const counts = countsSpending(cells) ? 'spending' : isLowered(cells) ? 'lowered' : undefined;
       own[key] = counts ? [fact[0], fact[1], fact[2], counts] : fact;
       records[key] = {
+        ...(row.working && { working: row.working }),
         source: text(cells, 'source_id'),
         locator: text(cells, 'locator'),
         ...(text(cells, 'method_id') === '' ? {} : { method: text(cells, 'method_id') }),

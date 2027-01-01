@@ -30,7 +30,16 @@ function lastWords(): string | undefined {
 
 /** Tables that somebody still brings along from before 2026-12-30. Nothing reads them, so their numbers would be lost unseen. */
 function leftOver(): string[] {
-  const folders = ['facts', 'checks', 'errors', 'episodes', 'sources', 'methods', 'formulas'];
+  const folders = [
+    'taxonomy',
+    'facts',
+    'checks',
+    'errors',
+    'episodes',
+    'sources',
+    'methods',
+    'formulas',
+  ];
   return [...folders, 'effects', 'ties', 'spans'].filter(name => {
     const folder = join(root, 'data', name);
     return existsSync(folder) && readdirSync(folder).some(file => file.endsWith('.csv'));
@@ -45,7 +54,7 @@ async function build(): Promise<void> {
     );
     process.exit(1);
   }
-  const data = { ...readLists(join(root, 'data')), tables: await loadTables(root) };
+  const data = { ...readLists(), tables: await loadTables(root) };
   const unchecked = uncheckedIn(data);
   const aged = oldIn(data, new Date().getFullYear());
   const problems = [

@@ -3,6 +3,7 @@
  * that source and a year, and an estimate also needs its method. Only the functions here can make one. What is worked out from such
  * numbers is one too, and keeps the whole calculation: `poor.divide(everyone).annotate('Share of people who are poor')`.
  */
+import type { FactStep } from '../../src/contract';
 import type { AnyName } from './names';
 import { productOf, quotientOf, type Product, type Quotient, type Unit } from './units';
 
@@ -94,6 +95,9 @@ export interface Quantity<U extends Unit, V = number> {
 }
 /** A part of a number with one origin. A single number has one part, a table can have several. */
 export interface Part {
+  /** Calculation before it received the source, method and year for use as a country fact. */
+  readonly working?: Single;
+  readonly steps?: Readonly<Record<string, readonly FactStep[]>>;
   readonly quality: 'measured' | 'modelled' | 'estimated';
   readonly from: Place;
   readonly method?: Method;
@@ -557,6 +561,14 @@ export function withWords(known: Sealed, change: (words: string) => string): Sea
     ? known
     : make({ unit: known.unit, value: known.value, parts, said: saidIn(parts) });
 }
+export function withCalculation<U extends Unit, V>(
+  fact: Known<U, V>,
+  steps: NonNullable<Part['steps']>,
+): Known<U, V> {
+  const parts = fact.parts.map(part => ({ ...part, steps }));
+  return make({ unit: fact.unit, value: fact.value, parts, said: saidIn(parts) });
+}
+
 /** The same number in a country that uses it as its own, with what that means there. */
 export const lent = <U extends Unit>(known: Known<U>, note: string, method: Method): Known<U> =>
   make({
@@ -636,6 +648,22 @@ export const estimated = <U extends Unit, V>(
   method: Method,
   from: Place,
 ): Known<U, V> => known('estimated')(is, from, method);
+
+/**
+ * Record an assumption or a result under the method and year of an estimate.
+ * Keep the original inputs, including their common sources of error, if the estimate enters another calculation.
+ */
+export function estimateFrom<U extends Unit>(one: Known<U>, method: Method, from: Place): Known<U> {
+  return make({
+    unit: one.unit,
+    value: one.value,
+    parts: [{ quality: 'estimated', value: one.value, from, method, working: one }],
+    made: { how: 'named', of: [one] },
+    what: one.what ?? wordsAt(from.at, ''),
+    slopes: one.slopes(),
+    reach: one.reach(),
+  });
+}
 
 /** A number that somebody published, with its error, the place where it stands, and what it is. */
 export const statistic = <U extends Unit>(

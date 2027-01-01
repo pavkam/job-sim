@@ -5,6 +5,7 @@ import type {
   Country,
   EffectRecord,
   Fact,
+  FactStep,
   IndicatorId,
   Iso3,
   MethodRecord,
@@ -55,6 +56,7 @@ export interface PackedCheck extends Pick<
 
 /** records/ISO.json: where each fact of a country comes from. Loaded when someone opens an (i). */
 export interface PackedRecord {
+  readonly working?: readonly FactStep[];
   readonly source: string;
   readonly locator: string;
   readonly method?: string;

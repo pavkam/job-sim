@@ -57,7 +57,11 @@ export function beginFinance(e: Rules, setup: FinanceSetup): Finance {
       );
       const badLoans = book.change('badLoans', month);
       if (!setup.capital) {
-        book.add('bankLosses', month, { loans: e.bankLoss * allDebts * badLoans, companies: 0 });
+        book.add('bankLosses', month, {
+          loans: e.bankLoss * allDebts * badLoans,
+          companies: 0,
+          currency: 0,
+        });
       }
       // Separate the company stock before applying the bank share of household and office debt.
       return setup.capital ? badLoans - book.part('badLoans', 'companies', month) : badLoans;

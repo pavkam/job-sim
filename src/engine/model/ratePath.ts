@@ -26,6 +26,8 @@ export interface RateNow {
   /** How far the bank has gone for it. */
   readonly forGap: number;
   readonly forPrices: number;
+  /** The part of the change in the rate due to a lasting rise in the inflation goal. */
+  readonly normal?: number;
   /** Of `needed`, what people take for lasting (`learnsToStay`). Read only where it is learned. */
   readonly lasting?: number;
 }
@@ -94,7 +96,10 @@ const wayBack =
       const want = forGap + forPrices;
       passing *= left;
       forGap += (lasting + passing - forGap) / closesWithin;
-      forPrices *= smoothing;
+      forPrices =
+        now.normal === undefined
+          ? forPrices * smoothing
+          : now.normal + (forPrices - now.normal) * smoothing;
       return want;
     });
   };

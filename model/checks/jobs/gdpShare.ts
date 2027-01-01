@@ -821,16 +821,7 @@ export const gdpShare: readonly Check[] = [
       executive: [0.01907, 0],
       care: [0.117, 0],
     },
-    GUM: {
-      farming: [0.01322, 0],
-      factory: [0.1217, 0],
-      trades: [0.1423, 0],
-      services: [0.08037, 0],
-      office: [0.08604, 0],
-      knowledge: [0.3415, 0],
-      executive: [0.1481, 0],
-      care: [0.06667, 0],
-    },
+    GUM: { executive: [0.1481, 0] },
     GUY: {
       farming: [0.07919, 0],
       factory: [0.331, 0],
@@ -2525,5 +2516,22 @@ export const gdpShare: readonly Check[] = [
     JOR: 'farming',
     PRT: 'farming factory knowledge executive',
     'TUR USA': 'factory trades services office knowledge executive care',
+  }),
+  check(
+    'recalculated',
+    'agrees',
+    'researcher-2',
+    '2026-12-31',
+    'Worked out again from the words of its method and the numbers of today, with other code. This says that the sum is right, not that the rule is',
+  ).with(['value', 'off', 'saw'], {
+    GUM: {
+      farming: [0.01322, 0, 0.013223],
+      factory: [0.1217, 0, 0.121747],
+      trades: [0.1423, 0, 0.142344],
+      services: [0.08037, 0, 0.080374],
+      office: [0.08604, 0, 0.086043],
+      knowledge: [0.3415, 0, 0.341516],
+      care: [0.06667, 0, 0.066671],
+    },
   }),
 ];

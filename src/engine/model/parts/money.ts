@@ -99,7 +99,9 @@ export function beginPrices(
       'Who fell back on informal work comes back only where companies hire: turn on `hiring` and `bankCounts` with `bankSees`',
     );
   }
+  const goal = probe?.newRules?.priceGoal;
   const currency = beginMoney(definition.money.currency, {
+    ...(goal?.where === country.iso3 && { priceGoal: { by: goal.by, believed: goal.believed } }),
     abroad: () => abroad?.bank,
     effects,
     alone,

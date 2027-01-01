@@ -1,6 +1,6 @@
 /** Taxes and social contributions, by type. */
-import { TAXES } from '../../kit/names';
-import { joined, noneKnown, words } from '../../kit/number';
+import { asEstimated, middle } from '../../kit/estimate';
+import { estimated, joined, noneKnown, words } from '../../kit/number';
 import { guesses } from '../../kit/series';
 import { row } from '../../kit/table';
 import * as method from '../../methods';
@@ -57,16 +57,15 @@ const listOecdTaxes = guesses(
     method: method.taxUnsplit,
   },
 );
-const listOurFill = guesses(
-  'of GDP',
-  from.ourFill,
-  'Median share of the total tax in 11 countries: Asia and the Pacific, High income',
-  { error: noneKnown, note: note.taxByType, method: method.fillMedian },
-);
 
-const asiaAndThePacificHighIncome = listOurFill.of(
-  row(TAXES)([0.0120164, 0.0715731, 0.0566735, 0.0498868, 0.0217792, 4.58955e-9, 0.00553706]),
-  2025,
+const asiaAndThePacificHighIncome = asEstimated(
+  middle(
+    'tax_by_type',
+    'of GDP',
+    ['other', 'consumption', 'income', 'profit', 'property', 'social', 'trade'],
+    (value, where) =>
+      estimated(value, method.fillMedian, from.ourFill.at(where, 2025, note.taxByType)),
+  ),
 );
 
 export const brings = {
@@ -132,16 +131,8 @@ export const brings = {
     ),
     note: 'The OECD gives only the sum of the income taxes of people and companies here, 41.4% of all taxes. People pay 37.7% of such taxes in the middle one of 10 countries (Asia and the Pacific, Lower-middle income)',
   }),
-  PRI: listOurFill.of(
-    row(TAXES)([0.00544455, 0.0922418, 0.0325374, 0.03093, 0.0147168, 0.0129777, 0.0168558]),
-    2025,
-    { at: 'Median share of the total tax in 13 countries: Americas, High income' },
-  ),
-  PSE: listOurFill.of(
-    row(TAXES)([0.00582441, 0.0798979, 0.020744, 0.0272576, 0.00111196, 0, 0.0165541]),
-    2025,
-    { at: 'Median share of the total tax in 46 countries: Lower-middle income' },
-  ),
+  PRI: asiaAndThePacificHighIncome,
+  PSE: asiaAndThePacificHighIncome,
   PYF: asiaAndThePacificHighIncome,
   TKM: listImfWorldStateTaxCoverage.of({ social: 0.0252592 }, 2025, {
     at: 'IMF WoRLD, sector S13, 2024: taxes G11 + social contributions estimated as 29% of taxes, the median of the countries in the same coverage that publish them, at most the revenue besides taxes, 14.44% of GDP; this kind is 17.8% of the taxes, applied to tax_revenue',

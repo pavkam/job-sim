@@ -10,7 +10,7 @@ import { beginOwnEarnings, type Buyers } from './ownEarnings';
 import type { OwnSplit } from './ownWork';
 import type { SectorStart } from './start';
 
-/** Nobody has counted yet how much of a harvest households make (task 1323), so what they earn in farming moves with pay as before. */
+/** With no separate harvest scenario, farm income continues to move with pay. */
 const WAITS: readonly string[] = ['agri'];
 
 export interface OwnMonth {
@@ -70,8 +70,10 @@ export function beginOwnIncome(setup: {
 }): OwnIncome {
   const { sectors, ids, gdp, split, alone, buyers, passOn, within } = setup;
   const groups = GROUP_IDS.length;
-  const kinds = split.flatMap(({ ofPay, ofSales, added, standing }, s) => {
-    if (!(ofPay > 0) || WAITS.includes(ids[s]!)) {
+  const waits = (s: number) => !split[s]?.farmHouseholds && WAITS.includes(ids[s]!);
+  const kinds = split.flatMap(({ ofPay, ofSales, added, standing, farmHouseholds }, s) => {
+    const share = farmHouseholds?.pay ?? ofPay;
+    if (!(share > 0) || waits(s)) {
       return [];
     }
     const pay = GROUP_IDS.map(
@@ -82,8 +84,10 @@ export function beginOwnIncome(setup: {
     return [
       {
         s,
-        own: pay.map(one => one * ofPay),
-        people: GROUP_IDS.map((_, g) => sectors.jobs[s * groups + g]! * alone[s]!),
+        own: pay.map(one => one * share),
+        people: GROUP_IDS.map(
+          (_, g) => sectors.jobs[s * groups + g]! * (farmHouseholds?.people ?? alone[s]!),
+        ),
         sells: ofSales,
         byPlaces,
         // Of a dollar that places sell, what their staff gets.
@@ -98,7 +102,7 @@ export function beginOwnIncome(setup: {
     kinds.reduce((sum, { own }) => sum + own[g]!, 0),
   );
   const gain = split.map(({ ofSales }, s) =>
-    buyers === 'one price' && ofSales < 1 && !WAITS.includes(ids[s]!) ? 1 / (1 - ofSales) : 1,
+    buyers === 'one price' && ofSales < 1 && !waits(s) ? 1 / (1 - ofSales) : 1,
   );
   const people = Float64Array.from({ length: groups }, (_, g) =>
     kinds.reduce((sum, kind) => sum + kind.people[g]!, 0),

@@ -2,7 +2,15 @@
  * A country of the graph as the engine and the app read it: one flat list of facts, each with its year, its origin and its method.
  * Functions can't travel to the worker of the app, so the build ships these facts, and the engine makes the same objects from them.
  */
-import { detailOf, type Country as EngineCountry, type Fact, type OwnRange } from '../src/contract';
+import { cellsOf } from './kit/cells';
+import { recordSteps } from './kit/trace';
+import {
+  type FactStep,
+  detailOf,
+  type Country as EngineCountry,
+  type Fact,
+  type OwnRange,
+} from '../src/contract';
 import { LENT, tableOf } from '../src/engine/data/library';
 import { CHECKED, SECTIONS, type Section } from './bridge';
 import * as checks from './checks';
@@ -24,6 +32,7 @@ import { worldSupply } from './work/supply';
 import { wholeWorld } from './world';
 
 export interface Packed {
+  readonly working?: readonly FactStep[];
   readonly value: number;
   readonly year: number;
   readonly quality: Part['quality'];
@@ -54,27 +63,16 @@ const under = (table: unknown, names: readonly string[]): unknown =>
     table,
   );
 
-/** Every number of a value, by the names of its cell. */
-function* cellsOf(value: unknown, names: readonly string[] = []): Generator<[string[], number]> {
-  if (typeof value === 'number') {
-    yield [[...names], value];
-    return;
-  }
-  for (const [name, own] of Object.entries(value as Readonly<Record<string, unknown>>)) {
-    yield* cellsOf(own, [...names, name]);
-  }
-}
-
 export function factsOf(country: Country | OnlyOnMap | World): ReadonlyMap<string, Packed> {
   const facts = new Map<string, Packed>();
   const add = (indicator: string, known: Sealed): void => {
     if (known.parts.length === 0) {
       // The app shows one source for each fact. A number that was worked out has several, and an assumption has none.
       throw new Error(
-        `${country.code}: ${indicator} is an assumption or worked out, and the app can't show that yet`,
+        `${country.code}: ${indicator} needs a method and a dated origin. Use estimateFrom with the assumption or calculation`,
       );
     }
-    for (const { quality, from, method, value, error, range } of known.parts) {
+    for (const { quality, from, method, value, error, range, working, steps } of known.parts) {
       for (const [names, one] of cellsOf(value)) {
         const said = under(error?.said, names);
         const ends = under(range?.ends, names) as Pick<OwnRange, 'low' | 'high'> | undefined;
@@ -88,6 +86,8 @@ export function factsOf(country: Country | OnlyOnMap | World): ReadonlyMap<strin
           year: from.year,
           quality,
           source: from.source,
+          ...(working && { working: recordSteps(working) }),
+          ...(steps?.[cell] && { working: steps[cell] }),
           at: wordsAt(from.at, cell),
           note: wordsAt(from.note, cell),
           ...(method && { method }),

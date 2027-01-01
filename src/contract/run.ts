@@ -150,7 +150,15 @@ export interface RunRents {
   readonly taxLost: Float64Array;
 }
 
+export interface PriceGoal {
+  /** Increase in the annual inflation goal, as a share. */
+  readonly by: number;
+  readonly believed: 'nobody' | 'everybody';
+}
+
 export interface RunMoney {
+  /** The first month in which the higher goal is in force. Only a bank that sets its own rate can announce one. */
+  readonly priceGoal?: PriceGoal & { readonly month: number };
   /** Facts needed to decide whose rate to follow or how to set it. */
   readonly missing?: readonly IndicatorId[];
   readonly regime: MoneyRegime;
@@ -246,6 +254,17 @@ export interface RunOwned {
  * What work earns, by who earns it: US dollars a year before tax, in prices of the start. The three add up to `metrics.labourIncome` in
  * every month. They have no causes of their own yet.
  */
+/** People and output may have quite different shares. The reported ownership of farms has a separate definition. */
+export interface RunFarms {
+  readonly source: 'farm_workers_by_status' | 'sector_self_employed_share';
+  readonly hired: number;
+  readonly employers: number;
+  readonly households: number;
+  readonly householdOutput: number;
+  readonly basis: 'same output per worker' | 'scenario';
+  readonly familyOutput?: number;
+}
+
 export interface RunOwnWork {
   /** People who work for themselves at the start. Nobody can lay them off. */
   readonly people: number;
@@ -428,6 +447,13 @@ export interface Run {
     /** Change in principal due to exchange rates, and extra company loans in arrears, dollars. */
     readonly householdsOwe: Float64Array;
     readonly companiesOwe: Float64Array;
+    /** Currency changes in dollars since the start. Loss is the change in the uncovered net debt this month. */
+    readonly banks?: {
+      readonly owed: Float64Array;
+      readonly held: Float64Array;
+      readonly net: Float64Array;
+      readonly loss: Float64Array;
+    };
     readonly unpaid: Float64Array;
     /** Share of household payments missed, and how much the currency adds to it. */
     readonly missed: Float64Array;
@@ -467,6 +493,7 @@ export interface Run {
   /** What people own more than at the start. Absent in a run of today's rules, which counts it nowhere. */
   readonly owned?: RunOwned;
   /** What people earn who work for themselves. Absent in a run of today's rules, and where nobody does. */
+  readonly farms?: RunFarms;
   readonly ownWork?: RunOwnWork;
   /** Places in child care that families and the state pay for. Absent in a run of today's rules. */
   readonly childCare?: RunChildCare;

@@ -6,7 +6,7 @@
 import * as fs from 'node:fs';
 import { COLUMNS as CELLS, keepEach, model } from '../../world/records.mjs';
 import { partOf } from '../../world/whose.mjs';
-import { readTable as rowsIn, toCsv } from './csv.mjs';
+import { readTable as rowsIn, toCsv, listAt, asText } from './csv.mjs';
 import { PARTS } from './parts.mjs';
 
 const { rows } = await model();
@@ -48,6 +48,8 @@ function rowsAt({ kind, name }) {
 }
 
 export function readFileSync(path, ...how) {
+  const list=listAt(path);
+  if(list){return asText(list);}
   const table = tableAt(path);
   if (!table) {
     return fs.readFileSync(path, ...how);
@@ -63,6 +65,7 @@ export function writeFileSync(path, text, ...how) {
   }
 }
 export function existsSync(path) {
+  if(listAt(path)){return true;}
   const table = tableAt(path);
   return table ? !(table.kind in PARTS) || table.name in PARTS[table.kind] : fs.existsSync(path);
 }
@@ -72,7 +75,7 @@ export function readdirSync(path, ...how) {
   return kind === 'checks' ? ['all.csv'] : kind ? Object.keys(PARTS[kind]).map(name => `${name}.csv`) : fs.readdirSync(path, ...how);
 }
 export const readFile = async (path, ...how) =>
-  tableAt(path) ? readFileSync(path) : fs.promises.readFile(path, ...how);
+  tableAt(path)||listAt(path) ? readFileSync(path) : fs.promises.readFile(path, ...how);
 export const writeFile = async (path, text, ...how) =>
   tableAt(path) ? writeFileSync(path, text) : fs.promises.writeFile(path, text, ...how);
 export const readdir = async (path, ...how) => readdirSync(path, ...how);

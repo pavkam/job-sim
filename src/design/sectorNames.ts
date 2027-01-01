@@ -1,4 +1,6 @@
-/** Names of the kinds of business that fit in 176 px at 14 px. Keys are the IDs of data/taxonomy/sectors.csv. */
+import type { Industry } from '../../model/kit/names';
+
+/** Names of the kinds of business that fit in 176 px at 14 px. */
 export const sectorShortName: Readonly<Record<string, string>> = {
   agri: 'Farming and fishing',
   mining: 'Mining',
@@ -28,4 +30,4 @@ export const sectorShortName: Readonly<Record<string, string>> = {
   social_care: 'Care homes, social work',
   arts_sport: 'Sport and entertainment',
   personal_household: 'Hairdressers, repairs',
-};
+} satisfies Record<Industry, string>;

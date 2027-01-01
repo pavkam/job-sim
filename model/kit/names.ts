@@ -1,4 +1,4 @@
-/** The names of the world. From the lists in data/taxonomy, by scripts/world/files.mjs. */
+/** The names of the world. From the lists in model/kit/taxonomy, by scripts/world/files.mjs. */
 export const GROUPS = [
   'farming',
   'factory',

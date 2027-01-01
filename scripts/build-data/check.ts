@@ -146,7 +146,7 @@ export function findProblems(data: Data): string[] {
 
   const groups = [...(data.codes.group ?? [])];
   if (groups.join() !== GROUP_IDS.join()) {
-    problems.push(`taxonomy/groups.csv: expected the groups ${GROUP_IDS.join(', ')}`);
+    problems.push(`model/kit/taxonomy/groups.ts: expected the groups ${GROUP_IDS.join(', ')}`);
   }
 
   const sourceIds = unique(sources, 'source_id', say);

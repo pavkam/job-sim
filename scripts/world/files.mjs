@@ -5,15 +5,15 @@
  * about each of its numbers (model/series/), tables of more than 12 numbers (model/tables/), and what our methods gave
  * (model/estimates/).
  */
-import { readFileSync } from 'node:fs';
+import { taxonomyRows } from '../../model/kit/taxonomy/index.ts';
 import { writeChecks } from './checks.mjs';
 import { writeEffects, writePast } from './studies.mjs';
 
 /** Paths and texts, not yet formatted. `given` are rows by the name of their table, `tools` what load.mjs reads of the app. */
 export function filesOf(given, tools, tell = () => {}) {
-  const { parseCsv, INDICATORS, SECTIONS, CHECKED, listOf, toEffect, isOwnCheck } = tools;
+  const { INDICATORS, SECTIONS, CHECKED, listOf, toEffect, isOwnCheck } = tools;
   const order = ['groups', 'occupations', 'sectors', 'spending_kinds'].flatMap(f =>
-    parseCsv(readFileSync(`data/taxonomy/${f}.csv`, 'utf8')).map(one => Object.values(one)[0]),
+    taxonomyRows(f).map(one => Object.values(one)[0]),
   );
   /** By place, fact, year and cell, each in the order of its list, so that the files don't depend on the order of the rows. */
   const rankOf = new Map([...INDICATORS.map(({ id }) => id), ...order].map((id, k) => [id, k + 1]));
@@ -46,9 +46,7 @@ export function filesOf(given, tools, tell = () => {}) {
   const errors = Object.fromEntries(
     read('errors').map(one => [[one.iso3, one.indicator, one.category].join('~'), one]),
   );
-  const places = Object.fromEntries(
-    parseCsv(readFileSync('data/taxonomy/countries.csv', 'utf8')).map(one => [one.iso3, one]),
-  );
+  const places = Object.fromEntries(taxonomyRows('countries').map(one => [one.iso3, one]));
   const byId = (list, id) => Object.fromEntries(list.map(one => [one[id], one]));
   const sources = byId(read('sources'), 'source_id');
   const methods = byId(read('methods'), 'method_id');
@@ -189,7 +187,7 @@ export function filesOf(given, tools, tell = () => {}) {
       .replace(/X$/, 'XE') + 'S';
   save(
     'model/kit/names.ts',
-    `/** The names of the world. From the lists in data/taxonomy, by scripts/world/files.mjs. */
+    `/** The names of the world. From the lists in model/kit/taxonomy, by scripts/world/files.mjs. */
 ${Object.entries(AXIS)
   .filter(([axis]) => axes[axis])
   .map(
@@ -441,7 +439,8 @@ ${Object.entries(methods)
         : '';
     return [
       from(['countryModel', 'placeOnMap'], 'kit/country'),
-      from(['estimatedBy', 'withRest'], 'kit/estimate'),
+      from(['estimatedBy', 'withRest', 'middle', 'asEstimated'], 'kit/estimate'),
+      from(['worldMiddle'], 'kit/medians'),
       from(Object.values(AXIS).map(constOf), 'kit/names'),
       from(
         [
@@ -728,18 +727,44 @@ ${Object.entries(methods)
   };
   const together = said => (said.length > 1 ? `joined(${said.join(', ')})` : said[0]);
   const isGuess = ({ quality }) => quality === 'estimated';
+  const byMiddle = part => part.method === 'fillMedian';
+  // Save the question and its dated source. The build looks up the donors and writes their result and locator.
+  const question = part => {
+    const note = part.note === '' ? '' : ', ' + noteCode(part.note, part.indicator);
+    const origin = 'from.' + part.source + '.at(where, ' + part.year + note + ')';
+    const answer =
+      '(value, where) => estimated(value, method.fillMedian, ' + origin + ')' + part.error;
+    return (
+      'middle(' +
+      [
+        q(part.indicator),
+        q(part.unit[1]),
+        JSON.stringify(part.cells.map(c => c.category)),
+        answer,
+      ].join(', ') +
+      ')'
+    );
+  };
   /** What the tables of a fact hold in all, so that a large one stands whole in one place. */
   const isWide = found => found.reduce((sum, { cells }) => sum + cells.length, 0) > WIDE;
 
   /** A file with a line for each country. What several countries share stands once above them. */
   function perCountry(folder, section, fact, lines) {
     const found = Object.values(lines).flat();
-    const lists = listsOf(found);
+    const lists = listsOf(found.filter(part => !byMiddle(part)));
     const held = {};
     const columns = columnsIn(held);
     const said = Object.entries(lines).map(([iso, all]) => [
       iso,
-      all.map(part => say(part, lists, inFile, columns)),
+      all.some(byMiddle)
+        ? [
+            'asEstimated(' +
+              all
+                .map(part => (byMiddle(part) ? question(part) : say(part, lists, inFile, columns)))
+                .join(', ') +
+              ')',
+          ]
+        : all.map(part => say(part, lists, inFile, columns)),
       all,
     ]);
     const count = {};
@@ -1121,7 +1146,11 @@ robots: ${ofWorld('robot_exposure')},
       partsOf(
         world.filter(({ indicator }) => indicator === id),
         'WLD',
-      ).map(part => say(part, {}, inFile, worldColumns)),
+      ).map(part =>
+        byMiddle(part)
+          ? 'worldMiddle(' + question(part) + ')'
+          : say(part, {}, inFile, worldColumns),
+      ),
     );
   const known = new Set(world.map(({ indicator }) => indicator));
   const worldBody = READ.map(([heading, sections]) => {

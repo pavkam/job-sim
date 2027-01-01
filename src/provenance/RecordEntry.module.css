@@ -131,3 +131,12 @@
   font-size: var(--text-s);
   line-height: var(--lead-s);
 }
+
+.working {
+  padding-inline-start: var(--space-4);
+  overflow-wrap: anywhere;
+}
+
+.working li + li {
+  margin-top: var(--space-3);
+}

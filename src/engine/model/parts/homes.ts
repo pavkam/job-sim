@@ -51,7 +51,13 @@ export function beginHomes(
     },
     moveDebts: (month: number, work: Work): number => {
       const bad = finance.step(month, work, book);
-      setting.banks?.step(month, bad, book, repayment?.business(month) ?? 0);
+      setting.banks?.step(
+        month,
+        bad,
+        book,
+        repayment?.business(month) ?? 0,
+        repayment?.exchange(month) ?? 0,
+      );
       return bad;
     },
     rescueBanks: (month: number): void => {

@@ -1,8 +1,9 @@
-// Which kinds of business each kind of household spending goes to: data/taxonomy/spending_kinds.csv, which the engine reads.
+// Which kinds of business each kind of household spending goes to: model/kit/taxonomy/spending_kinds.ts, which the engine reads.
 // The groups of the European household budget survey, handed to businesses by lib/buying.mjs, and weighted by what the fifths of
 // the measured countries spend on each. A country counts in the newest year that has every kind for every fifth, as in labour_buys.mjs.
 // Reads data/raw/spending/hbs_str_t223.json and hbs_exp_t133.json, which it fetches from Eurostat unless RESUME=1.
-import { existsSync, readFileSync, writeFileSync } from 'node:fs';
+import { writeList } from './lib/taxonomy.mjs';
+import { existsSync, readFileSync } from 'node:fs';
 import { COICOP, KIND_CODES } from './lib/buying.mjs';
 import { curl } from './lib/download.mjs';
 
@@ -73,8 +74,8 @@ const lines = kinds.flatMap(([kind, codes]) => {
   return (kind === 'eat_out' ? ['eat_out_cheap', 'eat_out_full'] : [kind]).flatMap(name =>
     Object.entries(parts)
       .sort(([, a], [, b]) => b - a)
-      .map(([business, spent]) => `${name},${business},${round(spent / total)},"${codes.join(' ')}"`),
+      .map(([sector,spent])=>({kind:name,sector,share:round(spent/total),coicop:codes.join(' ')})),
   );
 });
-writeFileSync('data/taxonomy/spending_kinds.csv', ['kind,sector,share,coicop', ...lines].join('\n') + '\n');
+await writeList('spending_kinds',lines);
 console.log(`${measured.length} countries, ${lines.length} parts`);

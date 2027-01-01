@@ -9,6 +9,8 @@ import type { PlanSees } from './moneyPlan';
 export interface BankSees {
   /** Inflation now, a year, as a change since the start. */
   readonly inflation: number;
+  /** A change of the announced goal. The normal nominal rate rises with the goal. */
+  readonly goal?: number;
   /** Below 0 the part of the people who are out of work beyond the usual, above 0 fewer than usual or, where goods are short, those. */
   readonly outputGap: number;
   /** What is asked for beyond what can be made, over GDP at the start, 0 where nothing is short. */
@@ -74,10 +76,13 @@ export const leansAgainst =
     };
     return {
       moves: weight !== 0,
-      wish({ inflation, outputGap, short, weight: seen = weight, above }) {
+      wish({ inflation, goal = 0, outputGap, short, weight: seen = weight, above }) {
         // Smoothed. Below the floor it is kept as a wish, so the rate stays low for longer after.
         at.forPrices =
-          e.smoothing * at.forPrices + (1 - e.smoothing) * seen * e.onInflation * inflation;
+          e.smoothing * at.forPrices +
+          (goal === 0
+            ? (1 - e.smoothing) * seen * e.onInflation * inflation
+            : (1 - e.smoothing) * seen * (goal + e.onInflation * (inflation - goal)));
         // Where inflation stands well above what people expect, a bank that cut for a slump would lose its word: it leans on the
         // output gap in full up to fade above, and not at all from twice that (Brazil 2015-2017).
         // Smoothly, so that a country near either end doesn't jump when prices move a little.

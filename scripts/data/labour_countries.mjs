@@ -1,7 +1,7 @@
-// Builds data/taxonomy/countries.csv: every country with labour facts, every country on the map, and WLD.
+// Builds model/kit/taxonomy/countries.ts: every country with labour facts, every country on the map, and WLD.
 // Name: the map's plain name, else the ILOSTAT label. Region and income level: the ILOSTAT country table (World Bank income group, ILO region).
-import { quote } from './lib/csv.mjs';
-import { readFileSync, readTable, writeFileSync } from './lib/tables.mjs';
+import { writeList } from './lib/taxonomy.mjs';
+import { readFileSync, readTable } from './lib/tables.mjs';
 
 const ilo = new Map();
 for (const r of readTable('data/raw/ilo_ref_area_toc.csv')) {
@@ -30,7 +30,6 @@ for (const iso of [...all].sort()) {
   });
 }
 rows.push({ iso3: 'WLD', name: 'World', region: '', income_level: '', source_id: '', locator: '' });
-const head = ['iso3', 'name', 'region', 'income_level', 'source_id', 'locator'];
-writeFileSync('data/taxonomy/countries.csv', head.join(',') + '\n' + rows.map((r) => head.map((h) => quote(r[h])).join(',')).join('\n') + '\n');
+await writeList('countries',rows);
 const noGroup = rows.filter((r) => !r.region && r.iso3 !== 'WLD').map((r) => r.iso3 + ' ' + r.name);
 console.warn('countries', rows.length, 'without region/income:', noGroup.length, noGroup.join('; '));

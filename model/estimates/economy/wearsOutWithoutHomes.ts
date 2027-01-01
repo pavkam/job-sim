@@ -1,5 +1,6 @@
 /** Machines, buildings, roads and software that wear out in a year, homes left out, as a part of GDP. */
-import { noneKnown } from '../../kit/number';
+import { asEstimated, middle } from '../../kit/estimate';
+import { estimated, noneKnown } from '../../kit/number';
 import { guesses } from '../../kit/series';
 import * as method from '../../methods';
 import * as note from '../../notes';
@@ -26,26 +27,34 @@ const listOecdWear = guesses(
     method: method.wearWithoutHomes,
   },
 );
-const listWbWearFillMedian = guesses(
-  'of GDP',
-  from.wbWear,
-  'Median of 10 countries: Asia and the Pacific, High income',
-  { error: noneKnown, note: note.wearWithoutHomes, method: method.fillMedian },
-);
 
 const shared = listWbWear.of(0.088, 2021, {
   note: 'Everything that wears out is 10.5% of GDP, homes 1.7%, a guess: 16.0% of the total, as in the middle of 28 countries that measure it',
 });
-const asiaAndThePacificLowerMiddleIncome = listWbWearFillMedian.of(0.0653, 2021, {
-  at: 'Median of 10 countries: Asia and the Pacific, Lower-middle income',
-  note: 'The total of the World Bank for this place jumps within a year, so it is not used',
-});
+const asiaAndThePacificLowerMiddleIncome = asEstimated(
+  middle('wear_without_homes', 'of GDP', [''], (value, where) =>
+    estimated(
+      value,
+      method.fillMedian,
+      from.wbWear.at(
+        where,
+        2021,
+        'The total of the World Bank for this place jumps within a year, so it is not used',
+      ),
+    ),
+  ),
+);
 const shared2 = listWbWear.of(0.103, 2021, {
   note: 'Everything that wears out is 12.2% of GDP, homes 2.0%, a guess: 16.0% of the total, as in the middle of 28 countries that measure it',
 });
 const shared3 = listWbWear.of(0.0934, 2021, {
   note: 'Everything that wears out is 11.1% of GDP, homes 1.8%, a guess: 16.0% of the total, as in the middle of 28 countries that measure it',
 });
+const asiaAndThePacificHighIncome = asEstimated(
+  middle('wear_without_homes', 'of GDP', [''], (value, where) =>
+    estimated(value, method.fillMedian, from.wbWear.at(where, 2021, note.wearWithoutHomes)),
+  ),
+);
 const shared4 = listWbWear.of(0.0512, 2021, {
   note: 'Everything that wears out is 6.1% of GDP, homes 1.0%, a guess: 16.0% of the total, as in the middle of 28 countries that measure it',
 });
@@ -202,7 +211,7 @@ export const wearsOutWithoutHomes = {
     note: 'Everything that wears out is 4.6% of GDP, homes 0.7%, a guess: 16.0% of the total, as in the middle of 28 countries that measure it',
   }),
   GTM: listWbWear.of(0.0959, 2021),
-  GUM: listWbWearFillMedian.of(0.139, 2021),
+  GUM: asiaAndThePacificHighIncome,
   GUY: listWbWear.of(0.0244, 2021, {
     note: 'Everything that wears out is 2.9% of GDP, homes 0.5%, a guess: 16.0% of the total, as in the middle of 28 countries that measure it',
   }),
@@ -326,7 +335,7 @@ export const wearsOutWithoutHomes = {
     note: 'Everything that wears out is 20.7% of GDP, homes 3.3%, a guess: 16.0% of the total, as in the middle of 28 countries that measure it',
   }),
   NAM: shared2,
-  NCL: listWbWearFillMedian.of(0.139, 2021),
+  NCL: asiaAndThePacificHighIncome,
   NER: listWbWear.of(0.0297, 2021, {
     note: 'Everything that wears out is 3.5% of GDP, homes 0.6%, a guess: 16.0% of the total, as in the middle of 28 countries that measure it',
   }),
@@ -344,10 +353,7 @@ export const wearsOutWithoutHomes = {
   NZL: listOecdWear.of(0.13, 2024, {
     note: 'Everything that wears out is 15.5% of GDP, homes 2.5%, a guess: 16.0% of the total, as in the middle of 28 countries that measure it',
   }),
-  OMN: listWbWearFillMedian.of(0.0786, 2021, {
-    at: 'Median of 5 countries: Arab States, High income',
-    note: 'The total of the World Bank for this place jumps within a year, so it is not used',
-  }),
+  OMN: asiaAndThePacificLowerMiddleIncome,
   PAK: listWbWear.of(0.0331, 2021, {
     note: 'Everything that wears out is 3.9% of GDP, homes 0.6%, a guess: 16.0% of the total, as in the middle of 28 countries that measure it',
   }),
@@ -368,7 +374,7 @@ export const wearsOutWithoutHomes = {
   PSE: listWbWear.of(0.0925, 2021, {
     note: 'Everything that wears out is 11.0% of GDP, homes 1.8%, a guess: 16.0% of the total, as in the middle of 28 countries that measure it',
   }),
-  PYF: listWbWearFillMedian.of(0.139, 2021),
+  PYF: asiaAndThePacificHighIncome,
   QAT: listWbWear.of(0.148, 2021, {
     note: 'Everything that wears out is 17.6% of GDP, homes 2.8%, a guess: 16.0% of the total, as in the middle of 28 countries that measure it',
   }),
@@ -432,7 +438,7 @@ export const wearsOutWithoutHomes = {
   TUR: listOecdWear.of(0.162, 2024, {
     note: 'Everything that wears out is 19.2% of GDP, homes 3.1%, a guess: 16.0% of the total, as in the middle of 28 countries that measure it',
   }),
-  TWN: listWbWearFillMedian.of(0.139, 2021),
+  TWN: asiaAndThePacificHighIncome,
   TZA: listWbWear.of(0.0755, 2021, {
     note: 'Everything that wears out is 9.0% of GDP, homes 1.4%, a guess: 16.0% of the total, as in the middle of 28 countries that measure it',
   }),
@@ -452,9 +458,7 @@ export const wearsOutWithoutHomes = {
   VCT: listWbWear.of(0.137, 2021, {
     note: 'Everything that wears out is 16.4% of GDP, homes 2.6%, a guess: 16.0% of the total, as in the middle of 28 countries that measure it',
   }),
-  VEN: listWbWearFillMedian.of(0.0598, 2021, {
-    at: 'Median of 4 countries: Americas, Lower-middle income',
-  }),
+  VEN: asiaAndThePacificHighIncome,
   VNM: listWbWear.of(0.114, 2021, {
     note: 'Everything that wears out is 13.5% of GDP, homes 2.2%, a guess: 16.0% of the total, as in the middle of 28 countries that measure it',
   }),

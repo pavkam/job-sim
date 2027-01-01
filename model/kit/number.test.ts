@@ -10,11 +10,14 @@ import { usa } from '../countries/usa';
 import { povertyIn } from '../figures/poverty';
 import * as method from '../methods';
 import * as from from '../sources';
+import { factsOf } from '../pack';
 import {
   assumption,
   definition,
   dollarsAYear,
   estimated,
+  estimateFrom,
+  ofGdp,
   joined,
   measured,
   monthsAYear,
@@ -314,4 +317,29 @@ describe('a result reads back', () => {
       ['calculated', '± 0.408'],
     ]);
   });
+});
+
+it('an estimate carries its measured inputs, assumptions and arithmetic to the source record', () => {
+  const total = statistic(ofGdp(0.25), 0.01, here, 'Investment before costs');
+  const kept = assumption(ratio(0.8), 0.03, 'Share left after costs');
+  const part = total.multiply(kept).annotate('After costs');
+  const origin = from.ourFill.at('Calculation for this test', 2025);
+  const investment = estimateFrom(part, method.fillMedian, origin);
+  expect(investment.error()).toEqual(part.error());
+  const fact = factsOf({ ...usa, economy: { ...usa.economy, investment } }).get('investment');
+  expect(fact).toMatchObject({
+    value: 0.2,
+    year: 2025,
+    quality: 'estimated',
+    method: method.fillMedian,
+    working: [
+      { kind: 'statistic', source: { at: 'A.CODE' }, errorSource: { at: 'A.CODE' } },
+      { kind: 'assumption', name: 'Share left after costs' },
+      { kind: 'calculated', name: 'After costs' },
+    ],
+  });
+  expect(fact?.working?.at(-1)?.formula).toBeTruthy();
+  expect(fact?.working?.at(-1)?.numbers).toBeTruthy();
+  expect(JSON.parse(JSON.stringify(fact?.working))).toEqual(fact?.working);
+  expect(fact?.working?.some(step => 'of' in step)).toBe(false);
 });

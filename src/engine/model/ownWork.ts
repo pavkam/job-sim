@@ -61,6 +61,7 @@ export type OwnCapital = (typeof OWN_CAPITAL)[number];
 
 /** Who works alone in one kind of business at the start, and what places with a staff have there. */
 export interface OwnSplit {
+  readonly farmHouseholds?: { readonly people: number; readonly pay: number };
   /** Of all that is earned by work in the kind, the part that they earn. */
   readonly ofPay: number;
   /** Of all that the kind sells, the part that they sell. */

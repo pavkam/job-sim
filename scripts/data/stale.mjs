@@ -79,7 +79,7 @@ function touchedSince(branch) {
   };
   return Object.keys(DERIVED).filter(
     script =>
-      files.some(path => path.startsWith('data/taxonomy/') || path === `scripts/data/${script}.mjs`) ||
+      files.some(path => path.startsWith('data/taxonomy/') || path.startsWith('model/kit/taxonomy/') || path === `scripts/data/${script}.mjs`) ||
       Object.values(DERIVED[script]).some(ids => ids.split(' ').filter(Boolean).some(isTouched)),
   );
 }

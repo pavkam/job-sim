@@ -29,6 +29,23 @@ function drawn(count: number) {
 const CASES = drawn(300);
 
 describe('when people stop working for themselves', () => {
+  it('a better offer can attract people in one industry even when the average earns more already', () => {
+    const setup = { earned: 1.25, looking: 1, asked: 0.01, ends: 0.01, turn: 2 };
+    const news = { earns: 1, pays: 1.1, looking: 1, without: 0, left: 0 };
+    const mixed = beginOwnLeaves({
+      ...setup,
+      industries: [
+        { people: 1, earned: 0.5 },
+        { people: 3, earned: 1.5 },
+      ],
+    });
+    expect(beginOwnLeaves(setup)(news).look).toBe(0);
+    const willing = beginOwnLeaves({ ...setup, earned: 0.5 })(news).look / 4;
+    expect(willing).toBeGreaterThan(0);
+    expect(mixed(news).look).toBeCloseTo(willing, 14);
+    expect(mixed({ ...news, left: willing }).look).toBe(0);
+    expect(mixed({ ...news, pays: 1 }).look).toBe(0);
+  });
   // Identity: to the last bit, or people would leak out of own work in every quiet run.
   it('OL1 at the start nobody leaves, whatever they earn against a job', () => {
     for (const { setup, quiet, seen } of CASES) {

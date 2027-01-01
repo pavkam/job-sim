@@ -4,7 +4,7 @@
  * investment feel the change in the real rate. Every number is a change from the start, so a run without a shock moves nothing and no
  * neutral rate is needed. See docs/model/money.md and docs/MONEY.md.
  */
-import type { Cause, RunMoney } from '../../contract';
+import type { Cause, PriceGoal, RunMoney } from '../../contract';
 import type { Book } from './book';
 import type { Calming } from './calming';
 import { CLOSE_WITHIN, FELT_WITHIN, type BankRule } from './centralBank';
@@ -148,6 +148,7 @@ export interface MoneySetup {
    * Without it, it answers how they moved in the last month, a part of which it has ended already.
    */
   readonly looksAhead?: boolean;
+  readonly priceGoal?: PriceGoal;
   /**
    * By how much of its price a dollar of what households buy costs less to make than at the start, before companies keep a part:
    * because fewer people make it, and because pay is lower by `paySaved` dollars a year in all. Without it, by the size of GDP.
@@ -386,12 +387,12 @@ function moving(
   const learnsOver = setup.expects?.gapFades ?? 1;
   const rateStays = learnsToStay(learnsOver);
   const pushStays = learnsToStay(learnsOver);
-  function expectedMean(years: number, away: number, lasts: number): number {
+  function expectedMean(years: number, away: number, lasts: number, normal: number): number {
     const months = Math.max(1, Math.round(years * 12));
     let sum = 0;
     for (let t = 0; t < months; t++) {
       const back = t < lasts ? 1 : Math.max(0, 1 - (t - lasts) / CLOSE_WITHIN);
-      sum += away * back;
+      sum += normal + (away - normal) * back;
     }
     return Math.max(e.floor, rate0 + sum / months);
   }
@@ -411,6 +412,12 @@ function moving(
   };
   const sums = { slack: 0, expectations: 0, pay: 0, costs: 0, imports: 0, level: 0 };
   let told = QUIET;
+  const proposal = kind === 'target' && bank.moves ? setup.priceGoal : undefined;
+  if (proposal && (!Number.isFinite(proposal.by) || proposal.by < 0)) {
+    throw new Error('The rise in the price goal must be a non-negative annual share');
+  }
+  let announced: RunMoney['priceGoal'];
+  let atFloor = false;
 
   function step(month: number, { paySaved }: Work, book: Book): MoneyNow {
     const gap = book.change('unemploymentRate', month);
@@ -440,7 +447,18 @@ function moving(
     });
     const fromUsual = wantedOfPeople.hires ? againstUsual(asSeen, fellBack()) : undefined;
     // Expectations hold most of a change in inflation at the target, and follow the rest within about a year.
-    at.expected += ((1 - e.anchoring) * at.inflation - at.expected) / 12;
+    // The announcement follows the first blocked cut. A credible change shifts the anchor immediately,
+    // just once. Later surprises matter only relative to the new anchor.
+    const previous = announced?.believed === 'everybody' ? announced.by : 0;
+    at.expected += ((1 - e.anchoring) * at.inflation + e.anchoring * previous - at.expected) / 12;
+    if (proposal && proposal.by > 0 && !announced && atFloor) {
+      announced = { ...proposal, month };
+      if (proposal.believed === 'everybody') {
+        at.expected += proposal.by;
+      }
+    }
+    const goal = announced?.by ?? 0;
+    const believed = announced?.believed === 'everybody' ? goal : 0;
     // Companies that make the same with fewer people pass a part of the pay they save on to their buyers, over some years. Where more
     // people look for work, pay is lower for all, and that gets to prices the same way. Prices fall by both against what is made, and
     // the fall is inflation like any other for those who buy and for the bank.
@@ -519,11 +537,13 @@ function moving(
     const pricesForBank = setup.looksAhead ? at.expected : at.inflation;
     // A bank of several countries looks at all of them. Each country has a copy of that bank, and all copies see the same, so they
     // set one rate.
-    const above = setup.calming === undefined ? 0 : setup.calming.above(month) + at.inflation;
+    const above =
+      setup.calming === undefined ? 0 : setup.calming.above(month) + at.inflation - goal;
     const seen =
       together === undefined
         ? {
             inflation: pricesForBank,
+            ...(goal && { goal }),
             outputGap: forBank,
             short,
             above,
@@ -556,6 +576,7 @@ function moving(
     const usual = kind === 'target' ? (setup.calming?.usualRate(month) ?? 0) : 0;
     const floor = Math.max(e.floor, Math.min(rate0, e.floor - usual));
     const policyRate = Math.max(floor, wished);
+    atFloor = wished < floor;
     if (month <= months) {
       rates[month] = policyRate;
       prices[month] = at.priceLevel * withRents * (setup.pricesTimes ?? 1);
@@ -596,7 +617,13 @@ function moving(
     // Who follows another bank reads that bank's path, a month later like all that comes from there. Outside a run of the world it
     // stands still.
     const lowestOwn = Math.min(rate0, floor);
-    const bankNow: RateNow = { needed, forGap, forPrices, lasting: rateStays.lasting(needed) };
+    const bankNow: RateNow = {
+      needed,
+      forGap,
+      forPrices,
+      lasting: rateStays.lasting(needed),
+      ...(believed && { normal: believed }),
+    };
     /** The path of a bank that goes by the same rule, from its own rate and floor. */
     const pathFrom = (from: number, lowestRate: number, now: RateNow): RatePath | undefined =>
       setup.expects?.rate({
@@ -611,7 +638,7 @@ function moving(
     const expectedMoved = (years: number): number =>
       path === undefined
         ? // The larger of the two, so that a rate below the floor at the start isn't expected to rise for that.
-          expectedMean(years, policyRate - rate0, lasts) - Math.max(e.floor, rate0)
+          expectedMean(years, policyRate - rate0, lasts, believed) - Math.max(e.floor, rate0)
         : Math.max(lowestOwn - rate0, path.moved(years));
     // Against the same month without the shock, in which prices may still calm down, and the bank's usual rate with them.
     const { tradeMonths } = setup;
@@ -632,6 +659,7 @@ function moving(
           costsReach: PASSED_WITHIN,
         })({
           expected: at.expected,
+          ...(believed && { goal: believed }),
           byGap: pushed,
           gapLasts: pushed === 0 ? 0 : pushStays.lasting(pushed) / pushed,
           ...prices,
@@ -741,7 +769,7 @@ function moving(
         (known ?? anchor?.rate) === undefined
           ? undefined
           : path === undefined
-            ? expectedMean(years, policyRate - rate0, lasts)
+            ? expectedMean(years, policyRate - rate0, lasts, believed)
             : rate0 + expectedMoved(years),
       rateMoved: policyRate - rate0,
       expectedMoved,
@@ -764,6 +792,7 @@ function moving(
     });
     return {
       regime: kind,
+      ...(announced && { priceGoal: announced }),
       ...decides,
       ...(known !== undefined && {
         policyRate: {

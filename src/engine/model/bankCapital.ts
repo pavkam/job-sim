@@ -42,10 +42,10 @@ export function beginBankCapital(terms: BankTerms, ratio: number) {
   return {
     target,
     /** Figures in parts of GDP. Extra bad debt is a stock. A settled company failure is a loss this month only. */
-    step(bad: number, lossOnDefault: number, companies: number) {
+    step(bad: number, lossOnDefault: number, companies: number, exchange = 0) {
       const onLoans = (bad - badBefore) * lossOnDefault + (bad * yearlyLoss) / 12;
       badBefore = bad;
-      const lost = companies + onLoans;
+      const lost = companies + onLoans + exchange;
       capital -= lost;
       const short = Math.max(0, target * lending - capital) / gapMonths;
       // Retain earnings first. A release of excess reserves goes to the owners.

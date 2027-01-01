@@ -1,6 +1,7 @@
-// Builds data/taxonomy/isco08.csv and isic4.csv from the titles ILOSTAT publishes with its data.
+// Builds model/kit/taxonomy/isco08.ts and isic4.ts from the titles ILOSTAT publishes with its data.
 // Reads data/raw/ilo_EMP_2EMP_SEX_OCU_NB_A.csv, ..._ECO_..., EMP_TEMP_SEX_OC2/EC2 (download them first).
-import { streamTable, writeTable } from './lib/csv.mjs';
+import { writeList } from './lib/taxonomy.mjs';
+import { streamTable } from './lib/csv.mjs';
 
 const clean = (s) => s.replace(/^[^:]*: /, '');
 async function collect(path, col, keep) {
@@ -29,7 +30,7 @@ for (const [k, v] of oc2) {
   iscoRows.push({ isco08_code: code, level: 'submajor', title: clean(v).replace(/^\d+ - /, ''), ilostat_code: k });
 }
 iscoRows.sort((a, b) => (a.level === 'submajor') - (b.level === 'submajor') || a.isco08_code.localeCompare(b.isco08_code));
-writeTable('data/taxonomy/isco08.csv', ['isco08_code', 'level', 'title', 'ilostat_code'], iscoRows);
+await writeList('isco08',iscoRows);
 
 const isicRows = [];
 for (const [k, v] of eco) {
@@ -41,5 +42,5 @@ for (const [k, v] of ec2) {
   isicRows.push({ isic4_code: code, level: 'division', title: clean(v).replace(/^\d+ - /, ''), ilostat_code: k });
 }
 isicRows.sort((a, b) => (a.level === 'division') - (b.level === 'division') || a.isic4_code.localeCompare(b.isic4_code));
-writeTable('data/taxonomy/isic4.csv', ['isic4_code', 'level', 'title', 'ilostat_code'], isicRows);
+await writeList('isic4',isicRows);
 console.log('isco08', iscoRows.length, 'isic4', isicRows.length);

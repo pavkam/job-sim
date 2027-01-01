@@ -12,6 +12,7 @@ import {
 } from './currency';
 import { beginMoney, PUSH_PER_EFFECT, type Money, type MoneySetup } from './money';
 import type { Work } from './month';
+import { WAYS } from './pricePath';
 
 /** All the bank reads of the labour market itself. */
 const NOBODY_INFORMAL = { paySaved: 0 } as Work;
@@ -91,6 +92,85 @@ const run = (use: keyof typeof CURRENCIES | Currency, gap: number, months: numbe
   }
   return now;
 };
+
+describe('a higher goal at the floor', () => {
+  const by = 0.01;
+  const start = (believed: 'nobody' | 'everybody', which: Currency = ownCurrency(0)) =>
+    begin(which, {
+      ...setup,
+      months: 240,
+      priceGoal: { by, believed },
+      expects: { ...WAYS['comes back'], gapFades: 24 },
+      tradeMonths: 36,
+    });
+
+  it('only a blocked cut by a bank of its own triggers the announcement', () => {
+    for (const [which, idle] of [
+      [ownCurrency(0), 0],
+      [CURRENCIES.target, 0],
+      [CURRENCIES.peg, 0.2],
+      [CURRENCIES.union, 0.2],
+    ] as const) {
+      const money = start('everybody', which);
+      for (let month = 1; month <= 36; month++) {
+        money.step(month, NOBODY_INFORMAL, bookWith(idle));
+      }
+      expect(money.finish!().priceGoal).toBeUndefined();
+    }
+    expect(() =>
+      begin(ownCurrency(0), { ...setup, priceGoal: { by: -1, believed: 'everybody' } }),
+    ).toThrow('price goal');
+  });
+  it('belief reduces the real cost of borrowing while the same floor holds the nominal rate', () => {
+    const yes = start('everybody');
+    const no = start('nobody');
+    const tick = (money: Money, month: number) => money.step(month, NOBODY_INFORMAL, bookWith(0.1));
+    // The first observation of lost sales is at the start of the second month.
+    expect(tick(yes, 1).realRate).toBe(tick(no, 1).realRate);
+    expect(tick(yes, 2).realRate).toBe(tick(no, 2).realRate);
+    expect(yes.told().wished).toBeLessThan(0);
+    expect(yes.finish!().priceGoal).toBeUndefined();
+    const [trusted, ignored] = [tick(yes, 3), tick(no, 3)];
+    expect(yes.finish!().priceGoal).toEqual({ by, believed: 'everybody', month: 3 });
+    expect(no.finish!().priceGoal).toEqual({ by, believed: 'nobody', month: 3 });
+    expect(trusted.policyRate).toBe(0);
+    expect(ignored.policyRate).toBe(0);
+    expect(trusted.inflation - ignored.inflation).toBeCloseTo(by, 12);
+    expect(trusted.realRate).toBeLessThan(ignored.realRate);
+    expect(trusted.expectedReal!.inflationMoved(1)).toBeGreaterThan(
+      ignored.expectedReal!.inflationMoved(1),
+    );
+    expect(yes.told().interest).toBeLessThan(no.told().interest);
+  });
+  it('a change of goal enters once and both nominal rates and expected inflation keep it on recovery', () => {
+    const money = start('everybody');
+    for (let m = 1; m <= 240; m++) {
+      // At zero idle the bank still sees the help it gave in the jobs it saved. A recovery that
+      // temporarily takes employment above normal ends that help too.
+      const idle = m <= 2 ? 0.1 : m <= 12 ? -0.02 : 0;
+      const now = money.step(m, NOBODY_INFORMAL, bookWith(idle));
+      if (m === 240) {
+        expect(now.inflation).toBeCloseTo(by, 6);
+        expect(now.policyRate).toBeCloseTo(by, 5);
+        const { rateMoved, inflationMoved } = now.expectedReal!;
+        // Price the same loan at the two ends of the run, including the usual rise without a shock.
+        expect(rateMoved(10) - inflationMoved(10)).toBeCloseTo(
+          (1 + by) / (1 + setup.usualRise + by) - 1 / (1 + setup.usualRise),
+          6,
+        );
+      }
+    }
+    const result = money.finish!();
+    for (const series of [result.policyRate!, result.priceLevel]) {
+      series.values.forEach((value, i) => {
+        expect(series.causes.reduce((sum, c) => sum + c.values[i]!, series.baseline)).toBeCloseTo(
+          value,
+          10,
+        );
+      });
+    }
+  });
+});
 
 describe('money', () => {
   it('passes a part of the pay companies save on to prices over some years, and counts it as inflation', () => {

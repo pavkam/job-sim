@@ -3,7 +3,17 @@
  * the method is a function that works it out.
  */
 import type { By, Code } from './names';
-import { joined, type Known, type Method, type Sealed, type Unit } from './number';
+import {
+  joined,
+  withCalculation,
+  type Part,
+  type Quantity,
+  type Text,
+  type Known,
+  type Method,
+  type Sealed,
+  type Unit,
+} from './number';
 
 /** A fact that a method gives. */
 export interface Estimate<in Gives = unknown> {
@@ -28,8 +38,40 @@ export const withRest = <U extends Unit, V>(
   { methods }: Estimate,
 ): Completed<U> => ({ known, methods });
 
+/** A method with no stored result. Only the cells to be filled and the dated origin are in the file. */
+export interface Middle<U extends Unit = Unit> {
+  readonly indicator: string;
+  readonly unit: U;
+  readonly make: (value: unknown, at: Text, steps: NonNullable<Part['steps']>) => Sealed;
+  readonly categories: readonly string[];
+}
+export function middle<U extends Unit>(
+  indicator: string,
+  unit: U,
+  categories: readonly string[],
+  give: (value: Quantity<U, unknown>, at: Text) => Known<U, unknown>,
+): Middle<U> {
+  return {
+    indicator,
+    unit,
+    categories,
+    make: (value, at, steps) => withCalculation(give({ unit, value }, at), steps),
+  };
+}
+export interface Recipe {
+  readonly partsToMake: readonly (Middle | Sealed)[];
+}
+export const asEstimated = (...partsToMake: readonly (Middle | Sealed)[]): Recipe => ({
+  partsToMake,
+});
+export type Result = Sealed | Recipe;
+export const pending = (one: Result): one is Recipe => 'partsToMake' in one;
+export type Resolve = (country: Code, plan: Middle) => Sealed;
+export const knownPart = (one: Result): readonly Sealed[] =>
+  pending(one) ? one.partsToMake.filter((p): p is Sealed => 'parts' in p) : [one];
+
 /** One fact of many countries. */
-export type ByCountry = Readonly<Partial<By<Code, Sealed>>>;
+export type ByCountry = Readonly<Partial<By<Code, Result>>>;
 /** The results, by section, fact and country. */
 export type Results = Readonly<Record<string, Readonly<Record<string, ByCountry>>>>;
 export const isEstimate = (said: unknown): said is Estimate & { readonly known?: Sealed } =>
@@ -38,12 +80,23 @@ export const isEstimate = (said: unknown): said is Estimate & { readonly known?:
 /** What the methods that a country names give for one of its facts. */
 export function resultOf(
   results: Results,
+  resolve: Resolve,
   [section, fact, country]: readonly [string, string, Code],
   { methods, known }: Estimate & { readonly known?: Sealed },
 ): Sealed {
-  const found = results[section]?.[fact]?.[country];
-  if (found === undefined) {
+  const answer = results[section]?.[fact]?.[country];
+  if (answer === undefined) {
     throw new Error(`${country}: nobody has worked out ${section}.${fact} yet`);
+  }
+  let found: Sealed;
+  if (pending(answer)) {
+    const [first, ...rest] = answer.partsToMake.map(p => ('parts' in p ? p : resolve(country, p)));
+    if (!first) {
+      throw new Error('Empty estimate for ' + country + ' ' + section + '.' + fact);
+    }
+    found = rest.length > 0 ? joined(first, ...rest) : first;
+  } else {
+    found = answer;
   }
   const used = new Set(found.parts.map(({ method }) => method));
   if (used.size !== methods.length || !methods.every(one => used.has(one))) {

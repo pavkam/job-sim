@@ -616,9 +616,16 @@ export function openPlacesOf(kind: PlaceKind, finer = 1): PlacesOf {
     ];
     return { costs, start, rest, off };
   };
-  const found = [0.1, 0.2, 0.4, 0.8]
-    .map(spread => solved(at => normalYear(at).off, [Math.log(spread), 0, 0]))
-    .find(answer => answer !== undefined);
+  // A nearly flat closing curve can give a singular Newton step even when a solution exists.
+  // Keep the first solution and try the half steps in log spread only if the coarse grid missed it.
+  const coarse = [0.1, 0.2, 0.4, 0.8];
+  let found: Three | undefined;
+  for (const spread of [...coarse, ...coarse.map(x => x * Math.SQRT2)]) {
+    found = solved(at => normalYear(at).off, [Math.log(spread), 0, 0]);
+    if (found) {
+      break;
+    }
+  }
   if (!found) {
     throw new NoSuchPlaces(
       `With these costs, leases and reserves no spread of places closes ${kind.closing} of them in a normal year`,

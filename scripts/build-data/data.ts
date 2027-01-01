@@ -1,10 +1,9 @@
-/** The columns of each table of records, and the lists of data/taxonomy as they stand. check.ts judges them. */
-import { existsSync, readFileSync } from 'node:fs';
-import { join } from 'node:path';
-import { parseCsv } from '../../src/engine/csv.ts';
+import type { FactStep } from '../../src/contract/provenance.ts';
+import { taxonomyRows, type ListName } from '../../model/kit/taxonomy/index.ts';
 
 /** A row with the file and line it came from, so that a problem can be found. */
 export interface Row {
+  readonly working?: readonly FactStep[];
   readonly at: string;
   readonly cells: Readonly<Record<string, string>>;
 }
@@ -140,22 +139,6 @@ export interface Data {
   readonly problems: readonly string[];
 }
 
-function readFile(
-  root: string,
-  path: string,
-  columns: readonly string[],
-  problems: string[],
-): Row[] {
-  const text = readFileSync(join(root, path), 'utf8');
-  const rows = parseCsv(text).map((cells, k): Row => new Read(path, k + 1, cells));
-  const found = Object.keys(rows[0]?.cells ?? {});
-  const missing = rows.length === 0 ? [] : columns.filter(column => !found.includes(column));
-  if (missing.length > 0) {
-    problems.push(`${path}: missing columns ${missing.join(', ')}`);
-  }
-  return rows;
-}
-
 /** A rule of ours gives way as soon as a study gives an effect with the same ID. */
 export function inForce(effects: readonly Row[]): Row[] {
   const sourced = new Set(
@@ -169,12 +152,12 @@ export function inForce(effects: readonly Row[]): Row[] {
 }
 
 /** The names of places, groups and kinds of work. */
-export function readLists(root: string): Omit<Data, 'tables'> {
+export function readLists(): Omit<Data, 'tables'> {
   const problems: string[] = [];
-  const readTaxonomy = (name: string): Row[] =>
-    existsSync(join(root, 'taxonomy', `${name}.csv`))
-      ? readFile(root, `taxonomy/${name}.csv`, [], problems)
-      : [];
+  const readTaxonomy = (name: ListName): Row[] =>
+    taxonomyRows(name).map(
+      (cells, k) => new Read('model/kit/taxonomy/' + name + '.ts', k + 1, cells),
+    );
   const first = (rows: readonly Row[]): Set<string> =>
     new Set(rows.map(({ cells }) => Object.values(cells)[0] ?? ''));
 

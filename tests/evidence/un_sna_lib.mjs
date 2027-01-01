@@ -1,7 +1,6 @@
 // Reads the UN national accounts Excel file (GDP and its breakdown at current prices in US dollars) without running anything in it.
 import { execFileSync } from 'node:child_process';
-import { readFileSync } from 'node:fs';
-import { parseCsv } from './lib.mjs';
+import { readCsv } from './lib.mjs';
 
 export function loadUn(file) {
   const unzip = name =>
@@ -50,7 +49,7 @@ export function loadUn(file) {
       }
     }
   }
-  const countries = parseCsv(readFileSync('data/taxonomy/countries.csv', 'utf8'));
+  const countries = readCsv('data/taxonomy/countries.csv');
   const alias = {
     "Côte d'Ivoire": 'CIV',
     Czechia: 'CZE',

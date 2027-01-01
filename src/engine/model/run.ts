@@ -141,7 +141,13 @@ export function beginRun(
     probe?.newRules?.bankWatches !== undefined,
   );
   const definition = { ...given, money: { ...given.money, currency } };
-  const { effects, start } = preparedFor(country, records, taxonomy);
+  const farms = probe?.newRules?.farms;
+  if (farms && !(probe?.newRules?.ownWork && probe.newRules.ownEarns)) {
+    throw new Error('Farms need ownWork and ownEarns');
+  }
+  const standard = farms ? undefined : preparedFor(country, records, taxonomy);
+  const effects = standard?.effects ?? readEffects(records, country);
+  const start = standard?.start ?? prepare(country, effects, taxonomy, farms);
   const setting = settingOf({
     country,
     scenario,

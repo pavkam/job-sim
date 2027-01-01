@@ -1,4 +1,5 @@
 /** Share of the people at work in this industry whom the state employs. Not read yet. */
+import { asEstimated, middle } from '../../kit/estimate';
 import { estimated, joined, noneKnown, share, words } from '../../kit/number';
 import { guesses } from '../../kit/series';
 import * as method from '../../methods';
@@ -6,7 +7,7 @@ import * as note from '../../notes';
 import * as from from '../../sources';
 import type { ByCountry } from '../../kit/estimate';
 
-const listOecdStatePay = guesses(
+const list = guesses(
   'share',
   from.oecdStatePay,
   words(
@@ -19,80 +20,106 @@ const listOecdStatePay = guesses(
   ),
   { error: noneKnown, note: note.stateEmployedByIsic, method: method.stateEmploysAccounts },
 );
-const listIlostatStateEmploys = guesses(
-  'share',
-  from.ilostatStateEmploys,
-  'Median of 54 countries: High income',
-  { error: noneKnown, note: note.stateEmployedByIsic2, method: method.fillMedian },
+
+const europeAndCentralAsiaUpperMiddleIncome = asEstimated(
+  middle('state_employed_by_isic', 'share', ['P', 'Q'], (value, where) =>
+    estimated(
+      value,
+      method.fillMedian,
+      from.ilostatStateEmploys.at(where, 2025, note.stateEmployedByIsic2),
+    ).between(
+      { P: { low: 0.68, high: 1 }, Q: { low: 0.43, high: 0.95 } },
+      'In eight of ten countries whose number is known, this way comes that close to it',
+    ),
+  ),
+);
+const highIncome = asEstimated(
+  middle('state_employed_by_isic', 'share', ['P', 'Q'], (value, where) =>
+    estimated(
+      value,
+      method.fillMedian,
+      from.ilostatStateEmploys.at(where, 2025, note.stateEmployedByIsic2),
+    ).between(
+      { P: { low: 0.59, high: 0.98 }, Q: { low: 0.27, high: 0.79 } },
+      'In eight of ten countries whose number is known, this way comes that close to it',
+    ),
+  ),
+);
+const europeAndCentralAsiaHighIncome = asEstimated(
+  middle('state_employed_by_isic', 'share', ['P', 'Q'], (value, where) =>
+    estimated(
+      value,
+      method.fillMedian,
+      from.ilostatStateEmploys.at(where, 2025, note.stateEmployedByIsic2),
+    ).between(
+      { P: { low: 0.62, high: 1 }, Q: { low: 0.32, high: 0.84 } },
+      'In eight of ten countries whose number is known, this way comes that close to it',
+    ),
+  ),
+);
+const africaUpperMiddleIncome = asEstimated(
+  middle('state_employed_by_isic', 'share', ['P', 'Q'], (value, where) =>
+    estimated(
+      value,
+      method.fillMedian,
+      from.ilostatStateEmploys.at(where, 2025, note.stateEmployedByIsic2),
+    ).between(
+      { P: { low: 0.47, high: 0.85 }, Q: { low: 0.4, high: 0.92 } },
+      'In eight of ten countries whose number is known, this way comes that close to it',
+    ),
+  ),
+);
+const asiaAndThePacificHighIncome = asEstimated(
+  middle('state_employed_by_isic', 'share', ['P', 'Q'], (value, where) =>
+    estimated(
+      value,
+      method.fillMedian,
+      from.ilostatStateEmploys.at(where, 2025, note.stateEmployedByIsic2),
+    ).between(
+      { P: { low: 0.45, high: 0.84 }, Q: { low: 0.09, high: 0.61 } },
+      'In eight of ten countries whose number is known, this way comes that close to it',
+    ),
+  ),
+);
+const lowerMiddleIncome = asEstimated(
+  middle('state_employed_by_isic', 'share', ['P', 'Q'], (value, where) =>
+    estimated(
+      value,
+      method.fillMedian,
+      from.ilostatStateEmploys.at(where, 2025, note.stateEmployedByIsic2),
+    ).between(
+      { P: { low: 0.51, high: 0.9 }, Q: { low: 0.3, high: 0.83 } },
+      'In eight of ten countries whose number is known, this way comes that close to it',
+    ),
+  ),
+);
+const americasHighIncome = asEstimated(
+  middle('state_employed_by_isic', 'share', ['P', 'Q'], (value, where) =>
+    estimated(
+      value,
+      method.fillMedian,
+      from.ilostatStateEmploys.at(where, 2025, note.stateEmployedByIsic2),
+    ).between(
+      { P: { low: 0.51, high: 0.9 }, Q: { low: 0.2, high: 0.72 } },
+      'In eight of ten countries whose number is known, this way comes that close to it',
+    ),
+  ),
+);
+const americasUpperMiddleIncome = asEstimated(
+  middle('state_employed_by_isic', 'share', ['P', 'Q'], (value, where) =>
+    estimated(
+      value,
+      method.fillMedian,
+      from.ilostatStateEmploys.at(where, 2025, note.stateEmployedByIsic2),
+    ).between(
+      { P: { low: 0.47, high: 0.85 }, Q: { low: 0.22, high: 0.75 } },
+      'In eight of ten countries whose number is known, this way comes that close to it',
+    ),
+  ),
 );
 
-const europeAndCentralAsiaUpperMiddleIncome = listIlostatStateEmploys
-  .of({ P: 0.8749, Q: 0.6864 }, 2025, {
-    at: 'Median of 10 countries: Europe and Central Asia, Upper-middle income',
-  })
-  .between(
-    { P: { low: 0.68, high: 1 }, Q: { low: 0.43, high: 0.95 } },
-    'In eight of ten countries whose number is known, this way comes that close to it',
-  );
-const highIncome = listIlostatStateEmploys
-  .of({ P: 0.785, Q: 0.53 }, 2025)
-  .between(
-    { P: { low: 0.59, high: 0.98 }, Q: { low: 0.27, high: 0.79 } },
-    'In eight of ten countries whose number is known, this way comes that close to it',
-  );
-const europeAndCentralAsiaHighIncome = listIlostatStateEmploys
-  .of({ P: 0.81, Q: 0.58 }, 2025, {
-    at: words(
-      'Median of ',
-      { Q: '30', P: '31' },
-      ' countries: Europe and Central Asia, High income',
-    ),
-  })
-  .between(
-    { P: { low: 0.62, high: 1 }, Q: { low: 0.32, high: 0.84 } },
-    'In eight of ten countries whose number is known, this way comes that close to it',
-  );
-const africaUpperMiddleIncome = listIlostatStateEmploys
-  .of({ P: 0.6605, Q: 0.6593 }, 2025, {
-    at: words('Median of ', { Q: '5', P: '6' }, ' countries: Africa, Upper-middle income'),
-  })
-  .between(
-    { P: { low: 0.47, high: 0.85 }, Q: { low: 0.4, high: 0.92 } },
-    'In eight of ten countries whose number is known, this way comes that close to it',
-  );
-const asiaAndThePacificHighIncome = listIlostatStateEmploys
-  .of({ P: 0.6478, Q: 0.35 }, 2025, {
-    at: words('Median of ', { P: '12', Q: '13' }, ' countries: Asia and the Pacific, High income'),
-  })
-  .between(
-    { P: { low: 0.45, high: 0.84 }, Q: { low: 0.09, high: 0.61 } },
-    'In eight of ten countries whose number is known, this way comes that close to it',
-  );
-const lowerMiddleIncome = listIlostatStateEmploys
-  .of({ P: 0.7067, Q: 0.5655 }, 2025, {
-    at: words('Median of ', { Q: '42', P: '43' }, ' countries: Lower-middle income'),
-  })
-  .between(
-    { P: { low: 0.51, high: 0.9 }, Q: { low: 0.3, high: 0.83 } },
-    'In eight of ten countries whose number is known, this way comes that close to it',
-  );
-const americasHighIncome = listIlostatStateEmploys
-  .of({ P: 0.7019, Q: 0.4566 }, 2025, { at: 'Median of 9 countries: Americas, High income' })
-  .between(
-    { P: { low: 0.51, high: 0.9 }, Q: { low: 0.2, high: 0.72 } },
-    'In eight of ten countries whose number is known, this way comes that close to it',
-  );
-const americasUpperMiddleIncome = listIlostatStateEmploys
-  .of({ P: 0.6593, Q: 0.4859 }, 2025, {
-    at: 'Median of 14 countries: Americas, Upper-middle income',
-  })
-  .between(
-    { P: { low: 0.47, high: 0.85 }, Q: { low: 0.22, high: 0.75 } },
-    'In eight of ten countries whose number is known, this way comes that close to it',
-  );
-
 export const stateByIsic = {
-  AUS: listOecdStatePay
+  AUS: list
     .of({ P: 0.63, Q: 0.46 }, 2024, {
       note: 'From the national accounts. People who work for themselves are not taken off, since nobody publishes how many they are',
     })
@@ -100,14 +127,14 @@ export const stateByIsic = {
       { P: { low: 0.45, high: 0.81 }, Q: { low: 0.22, high: 0.71 } },
       'In nine of ten countries that have a survey too, this way comes that close to it',
     ),
-  AUT: listOecdStatePay
+  AUT: list
     .of({ P: 0.78, Q: 0.52 }, 2025)
     .between(
       { P: { low: 0.59, high: 0.96 }, Q: { low: 0.27, high: 0.77 } },
       'In nine of ten countries that have a survey too, this way comes that close to it',
     ),
   AZE: europeAndCentralAsiaUpperMiddleIncome,
-  BEL: listOecdStatePay
+  BEL: list
     .of({ P: 0.88, Q: 0.13 }, 2024, {
       note: words('From the national ', {
         P: 'accounts',
@@ -118,7 +145,7 @@ export const stateByIsic = {
       { P: { low: 0.7, high: 1 }, Q: { low: 0, high: 0.38 } },
       'In nine of ten countries that have a survey too, this way comes that close to it',
     ),
-  BGR: listOecdStatePay
+  BGR: list
     .of({ P: 0.93, Q: 0.49 }, 2024)
     .between(
       { P: { low: 0.75, high: 1 }, Q: { low: 0.24, high: 0.73 } },
@@ -152,28 +179,38 @@ export const stateByIsic = {
       'The state’s staff over everybody at work in the industry, and over the staff that was counted',
     ),
   ),
-  COD: listIlostatStateEmploys
-    .of({ P: 0.7195, Q: 0.6005 }, 2025, { at: 'Median of 17 countries: Africa, Low income' })
-    .between(
-      { P: { low: 0.53, high: 0.91 }, Q: { low: 0.34, high: 0.86 } },
-      'In eight of ten countries whose number is known, this way comes that close to it',
+  COD: asEstimated(
+    middle('state_employed_by_isic', 'share', ['P', 'Q'], (value, where) =>
+      estimated(
+        value,
+        method.fillMedian,
+        from.ilostatStateEmploys.at(where, 2025, note.stateEmployedByIsic2),
+      ).between(
+        { P: { low: 0.53, high: 0.91 }, Q: { low: 0.34, high: 0.86 } },
+        'In eight of ten countries whose number is known, this way comes that close to it',
+      ),
     ),
-  COG: listIlostatStateEmploys
-    .of({ P: 0.6742, Q: 0.5623 }, 2025, {
-      at: 'Median of 23 countries: Africa, Lower-middle income',
-    })
-    .between(
-      { P: { low: 0.48, high: 0.87 }, Q: { low: 0.3, high: 0.82 } },
-      'In eight of ten countries whose number is known, this way comes that close to it',
+  ),
+  COG: asEstimated(
+    middle('state_employed_by_isic', 'share', ['P', 'Q'], (value, where) =>
+      estimated(
+        value,
+        method.fillMedian,
+        from.ilostatStateEmploys.at(where, 2025, note.stateEmployedByIsic2),
+      ).between(
+        { P: { low: 0.48, high: 0.87 }, Q: { low: 0.3, high: 0.82 } },
+        'In eight of ten countries whose number is known, this way comes that close to it',
+      ),
     ),
+  ),
   CYP: europeAndCentralAsiaHighIncome,
-  CZE: listOecdStatePay
+  CZE: list
     .of({ P: 0.85, Q: 0.58 }, 2024)
     .between(
       { P: { low: 0.67, high: 1 }, Q: { low: 0.34, high: 0.83 } },
       'In nine of ten countries that have a survey too, this way comes that close to it',
     ),
-  DEU: listOecdStatePay
+  DEU: list
     .of({ P: 0.66, Q: 0.12 }, 2024, {
       note: words('From the national ', {
         P: 'accounts',
@@ -184,26 +221,26 @@ export const stateByIsic = {
       { P: { low: 0.48, high: 0.84 }, Q: { low: 0, high: 0.37 } },
       'In nine of ten countries that have a survey too, this way comes that close to it',
     ),
-  DNK: listOecdStatePay
+  DNK: list
     .of({ P: 0.71, Q: 0.72 }, 2024)
     .between(
       { P: { low: 0.53, high: 0.9 }, Q: { low: 0.47, high: 0.96 } },
       'In nine of ten countries that have a survey too, this way comes that close to it',
     ),
   DZA: africaUpperMiddleIncome,
-  ESP: listOecdStatePay
+  ESP: list
     .of({ P: 0.62, Q: 0.57 }, 2024)
     .between(
       { P: { low: 0.44, high: 0.81 }, Q: { low: 0.33, high: 0.82 } },
       'In nine of ten countries that have a survey too, this way comes that close to it',
     ),
-  EST: listOecdStatePay
+  EST: list
     .of({ P: 0.91, Q: 0.63 }, 2024)
     .between(
       { P: { low: 0.73, high: 1 }, Q: { low: 0.38, high: 0.88 } },
       'In nine of ten countries that have a survey too, this way comes that close to it',
     ),
-  FIN: listOecdStatePay
+  FIN: list
     .of({ P: 0.81, Q: 0.54 }, 2024)
     .between(
       { P: { low: 0.62, high: 0.99 }, Q: { low: 0.3, high: 0.79 } },
@@ -222,13 +259,13 @@ export const stateByIsic = {
     { Q: { low: 0.27, high: 0.42 } },
     'Low: the staff of the public hospitals over everybody at work in the industry. High: the part of the doctors who work for these hospitals or the government',
   ),
-  HRV: listOecdStatePay
+  HRV: list
     .of({ P: 0.82, Q: 0.89 }, 2024)
     .between(
       { P: { low: 0.64, high: 1 }, Q: { low: 0.65, high: 1 } },
       'In nine of ten countries that have a survey too, this way comes that close to it',
     ),
-  HUN: listOecdStatePay
+  HUN: list
     .of({ P: 0.73, Q: 0.67 }, 2024)
     .between(
       { P: { low: 0.54, high: 0.91 }, Q: { low: 0.43, high: 0.92 } },
@@ -260,19 +297,19 @@ export const stateByIsic = {
       'Low: nobody else in the industry works for the state. High: the part among nurses, the highest of all kinds',
     ),
   ),
-  IRL: listOecdStatePay
+  IRL: list
     .of({ P: 0.82, Q: 0.62 }, 2024)
     .between(
       { P: { low: 0.64, high: 1 }, Q: { low: 0.37, high: 0.86 } },
       'In nine of ten countries that have a survey too, this way comes that close to it',
     ),
-  ISL: listOecdStatePay
+  ISL: list
     .of({ P: 0.87, Q: 0.82 }, 2024)
     .between(
       { P: { low: 0.69, high: 1 }, Q: { low: 0.57, high: 1 } },
       'In nine of ten countries that have a survey too, this way comes that close to it',
     ),
-  ITA: listOecdStatePay
+  ITA: list
     .of({ P: 0.85, Q: 0.52 }, 2024)
     .between(
       { P: { low: 0.66, high: 1 }, Q: { low: 0.27, high: 0.77 } },
@@ -306,41 +343,51 @@ export const stateByIsic = {
   ),
   KWT: highIncome,
   LBY: africaUpperMiddleIncome,
-  LTU: listOecdStatePay
+  LTU: list
     .of({ P: 0.88, Q: 0.66 }, 2024)
     .between(
       { P: { low: 0.7, high: 1 }, Q: { low: 0.41, high: 0.9 } },
       'In nine of ten countries that have a survey too, this way comes that close to it',
     ),
-  LUX: listOecdStatePay
+  LUX: list
     .of({ P: 0.83, Q: 0.32 }, 2025)
     .between(
       { P: { low: 0.65, high: 1 }, Q: { low: 0.07, high: 0.56 } },
       'In nine of ten countries that have a survey too, this way comes that close to it',
     ),
-  LVA: listOecdStatePay
+  LVA: list
     .of({ P: 0.95, Q: 0.61 }, 2024)
     .between(
       { P: { low: 0.76, high: 1 }, Q: { low: 0.37, high: 0.86 } },
       'In nine of ten countries that have a survey too, this way comes that close to it',
     ),
-  MAC: listIlostatStateEmploys
-    .of({ Q: 0.35 }, 2025, { at: 'Median of 13 countries: Asia and the Pacific, High income' })
-    .between(
-      { Q: { low: 0.09, high: 0.61 } },
-      'In eight of ten countries whose number is known, this way comes that close to it',
+  MAC: asEstimated(
+    middle('state_employed_by_isic', 'share', ['Q'], (value, where) =>
+      estimated(
+        value,
+        method.fillMedian,
+        from.ilostatStateEmploys.at(where, 2025, note.stateEmployedByIsic2),
+      ).between(
+        { Q: { low: 0.09, high: 0.61 } },
+        'In eight of ten countries whose number is known, this way comes that close to it',
+      ),
     ),
+  ),
   MLT: europeAndCentralAsiaHighIncome,
-  MYS: listIlostatStateEmploys
-    .of({ P: 0.7954, Q: 0.6703 }, 2025, {
-      at: 'Median of 16 countries: Asia and the Pacific, Upper-middle income',
-    })
-    .between(
-      { P: { low: 0.6, high: 0.99 }, Q: { low: 0.41, high: 0.93 } },
-      'In eight of ten countries whose number is known, this way comes that close to it',
+  MYS: asEstimated(
+    middle('state_employed_by_isic', 'share', ['P', 'Q'], (value, where) =>
+      estimated(
+        value,
+        method.fillMedian,
+        from.ilostatStateEmploys.at(where, 2025, note.stateEmployedByIsic2),
+      ).between(
+        { P: { low: 0.6, high: 0.99 }, Q: { low: 0.41, high: 0.93 } },
+        'In eight of ten countries whose number is known, this way comes that close to it',
+      ),
     ),
+  ),
   NIC: lowerMiddleIncome,
-  NLD: listOecdStatePay
+  NLD: list
     .of({ P: 0.78, Q: 0.1 }, 2024, {
       note: words('From the national ', {
         P: 'accounts',
@@ -351,7 +398,7 @@ export const stateByIsic = {
       { P: { low: 0.59, high: 0.96 }, Q: { low: 0, high: 0.35 } },
       'In nine of ten countries that have a survey too, this way comes that close to it',
     ),
-  NOR: listOecdStatePay
+  NOR: list
     .of({ P: 0.81, Q: 0.62 }, 2024)
     .between(
       { P: { low: 0.63, high: 1 }, Q: { low: 0.38, high: 0.87 } },
@@ -374,16 +421,20 @@ export const stateByIsic = {
     'What we think possible. Lower: the state’s staff is counted by job, and people with two jobs count once among those at work. Higher: some of those at work may name another industry',
   ),
   OMN: highIncome,
-  PNG: listIlostatStateEmploys
-    .of({ P: 0.8299, Q: 0.5214 }, 2025, {
-      at: 'Median of 12 countries: Asia and the Pacific, Lower-middle income',
-    })
-    .between(
-      { P: { low: 0.64, high: 1 }, Q: { low: 0.26, high: 0.78 } },
-      'In eight of ten countries whose number is known, this way comes that close to it',
+  PNG: asEstimated(
+    middle('state_employed_by_isic', 'share', ['P', 'Q'], (value, where) =>
+      estimated(
+        value,
+        method.fillMedian,
+        from.ilostatStateEmploys.at(where, 2025, note.stateEmployedByIsic2),
+      ).between(
+        { P: { low: 0.64, high: 1 }, Q: { low: 0.26, high: 0.78 } },
+        'In eight of ten countries whose number is known, this way comes that close to it',
+      ),
     ),
+  ),
   PRI: americasHighIncome,
-  PRT: listOecdStatePay
+  PRT: list
     .of({ P: 0.74, Q: 0.58 }, 2024)
     .between(
       { P: { low: 0.56, high: 0.92 }, Q: { low: 0.33, high: 0.83 } },
@@ -392,13 +443,13 @@ export const stateByIsic = {
   PRY: americasUpperMiddleIncome,
   PYF: asiaAndThePacificHighIncome,
   QAT: highIncome,
-  ROU: listOecdStatePay
+  ROU: list
     .of({ P: 0.95, Q: 0.67 }, 2024)
     .between(
       { P: { low: 0.77, high: 1 }, Q: { low: 0.43, high: 0.92 } },
       'In nine of ten countries that have a survey too, this way comes that close to it',
     ),
-  RUS: joined(
+  RUS: asEstimated(
     estimated(
       share({ P: 0.8 }),
       method.stateStaffEnds,
@@ -411,21 +462,25 @@ export const stateByIsic = {
       { P: { low: 0.62, high: 0.97 } },
       'The state’s staff over everybody at work in the industry, and over the staff that was counted',
     ),
-    listIlostatStateEmploys
-      .of({ Q: 0.58 }, 2025, { at: 'Median of 30 countries: Europe and Central Asia, High income' })
-      .between(
+    middle('state_employed_by_isic', 'share', ['Q'], (value, where) =>
+      estimated(
+        value,
+        method.fillMedian,
+        from.ilostatStateEmploys.at(where, 2025, note.stateEmployedByIsic2),
+      ).between(
         { Q: { low: 0.32, high: 0.84 } },
         'In eight of ten countries whose number is known, this way comes that close to it',
       ),
+    ),
   ),
   SAU: highIncome,
-  SVN: listOecdStatePay
+  SVN: list
     .of({ P: 0.79, Q: 0.68 }, 2024)
     .between(
       { P: { low: 0.61, high: 0.97 }, Q: { low: 0.44, high: 0.93 } },
       'In nine of ten countries that have a survey too, this way comes that close to it',
     ),
-  SWE: listOecdStatePay
+  SWE: list
     .of({ P: 0.79, Q: 0.6 }, 2024)
     .between(
       { P: { low: 0.6, high: 0.97 }, Q: { low: 0.35, high: 0.84 } },
@@ -460,7 +515,7 @@ export const stateByIsic = {
     ),
   ),
   UKR: europeAndCentralAsiaUpperMiddleIncome,
-  UZB: joined(
+  UZB: asEstimated(
     estimated(
       share({ P: 0.75 }),
       method.stateStaffEnds,
@@ -473,22 +528,32 @@ export const stateByIsic = {
       { P: { low: 0.54, high: 0.97 } },
       'The state’s staff over everybody at work in the industry, and over the staff that was counted',
     ),
-    listIlostatStateEmploys
-      .of({ Q: 0.5655 }, 2025, { at: 'Median of 42 countries: Lower-middle income' })
-      .between(
+    middle('state_employed_by_isic', 'share', ['Q'], (value, where) =>
+      estimated(
+        value,
+        method.fillMedian,
+        from.ilostatStateEmploys.at(where, 2025, note.stateEmployedByIsic2),
+      ).between(
         { Q: { low: 0.3, high: 0.83 } },
         'In eight of ten countries whose number is known, this way comes that close to it',
       ),
+    ),
   ),
   VCT: americasUpperMiddleIncome,
   VEN: lowerMiddleIncome,
-  YEM: listIlostatStateEmploys
-    .of({ P: 0.7276, Q: 0.5927 }, 2025, { at: 'Median of 18 countries: Low income' })
-    .between(
-      { P: { low: 0.53, high: 0.92 }, Q: { low: 0.33, high: 0.85 } },
-      'In eight of ten countries whose number is known, this way comes that close to it',
+  YEM: asEstimated(
+    middle('state_employed_by_isic', 'share', ['P', 'Q'], (value, where) =>
+      estimated(
+        value,
+        method.fillMedian,
+        from.ilostatStateEmploys.at(where, 2025, note.stateEmployedByIsic2),
+      ).between(
+        { P: { low: 0.53, high: 0.92 }, Q: { low: 0.33, high: 0.85 } },
+        'In eight of ten countries whose number is known, this way comes that close to it',
+      ),
     ),
-  ZAF: joined(
+  ),
+  ZAF: asEstimated(
     estimated(
       share({ P: 0.63 }),
       method.stateStaffEnds,
@@ -501,11 +566,15 @@ export const stateByIsic = {
       { P: { low: 0.38, high: 0.89 } },
       'The state’s staff over everybody at work in the industry, and over the staff that was counted',
     ),
-    listIlostatStateEmploys
-      .of({ Q: 0.6593 }, 2025, { at: 'Median of 5 countries: Africa, Upper-middle income' })
-      .between(
+    middle('state_employed_by_isic', 'share', ['Q'], (value, where) =>
+      estimated(
+        value,
+        method.fillMedian,
+        from.ilostatStateEmploys.at(where, 2025, note.stateEmployedByIsic2),
+      ).between(
         { Q: { low: 0.4, high: 0.92 } },
         'In eight of ten countries whose number is known, this way comes that close to it',
       ),
+    ),
   ),
 } satisfies ByCountry;

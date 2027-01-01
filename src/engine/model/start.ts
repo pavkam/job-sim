@@ -1,12 +1,14 @@
 import {
   BAND_IDS,
   type FactGap,
+  type RunFarms,
   GROUP_IDS,
   shareOut,
   TAX_IDS,
   type Country,
   type Taxonomy,
 } from '../../contract';
+import { farmMix, type Farms } from './farmMix';
 import { readFacts, type ReadFacts } from './readFacts';
 import { RENT, SPENDING_KINDS } from '../spendingKinds';
 import { askedAtStart } from './capitalCost';
@@ -17,6 +19,7 @@ import { payTaxOf, type PayTax } from './payTax';
 
 /** Everything about a country that stays the same during a run. Money is a yearly rate in dollars. */
 export interface Start {
+  readonly farms?: RunFarms;
   readonly factGaps?: readonly FactGap[];
   readonly total: number;
   readonly jobs: readonly number[];
@@ -128,8 +131,14 @@ export interface Oversold {
 }
 
 const GROUPS = GROUP_IDS.length;
-export function prepare(country: Country, effects: Effects, taxonomy: Taxonomy): Start {
+export function prepare(
+  country: Country,
+  effects: Effects,
+  taxonomy: Taxonomy,
+  mix?: Farms,
+): Start {
   const inputs = readFacts(country);
+  const farms = mix === undefined ? undefined : farmMix(inputs, mix);
   const { optionalFact, need: fact } = inputs;
   const total = Math.round(fact('workforce'));
   const unemployed = Math.round(total * fact('unemployment_rate'));
@@ -147,9 +156,20 @@ export function prepare(country: Country, effects: Effects, taxonomy: Taxonomy):
     optionalFact('employment_by_sector', 'agri'),
   ];
   const mostFarmers = made !== undefined && farmed ? made / farmed : Infinity;
-  const ratio = GROUP_IDS.map(id =>
-    Math.min(fact('pay_by_group', id), id === 'farming' ? mostFarmers : Infinity),
-  );
+  const ratio = GROUP_IDS.map(id => {
+    const pay = fact('pay_by_group', id);
+    if (id !== 'farming') {
+      return pay;
+    }
+    if (!farms) {
+      return Math.min(pay, mostFarmers);
+    }
+    // Pay surveys see a job. Divide the staff's total by its share of output to include the households' work.
+    if (farms.householdOutput === 1 || farms.householdOutput === farms.households) {
+      return pay;
+    }
+    return (pay * (1 - farms.households)) / (1 - farms.householdOutput);
+  });
   const average = jobs.reduce((sum, count, g) => sum + count * ratio[g]!, 0) / working;
   const income = ratio.map(own => (own / average) * (labourIncome / working));
 
@@ -195,7 +215,7 @@ export function prepare(country: Country, effects: Effects, taxonomy: Taxonomy):
   const fit = Math.min(1, consumption / allSpending);
   const spending = wanted.map(one => one * fit);
 
-  const sectors = sectorsOf(country, taxonomy, () =>
+  const buildSectors = () =>
     prepareSectors(
       taxonomy,
       jobs,
@@ -207,10 +227,12 @@ export function prepare(country: Country, effects: Effects, taxonomy: Taxonomy):
         exports: exports / gdp,
         kept: gdp / (gdp + Math.max(0, imports)),
       },
-      { income, gdp },
-    ),
-  );
+      { income, gdp, farms },
+    );
+  // A scenario can change the initial split and pay. It must not change later runs of the country.
+  const sectors = farms ? buildSectors() : sectorsOf(country, taxonomy, buildSectors);
   return {
+    ...(farms && { farms }),
     total,
     jobs,
     onBenefits,
@@ -418,14 +440,24 @@ function prepareSectors(
   groupJobs: readonly number[],
   inputs: ReadFacts,
   demand: Demand,
-  { income, gdp }: { readonly income: readonly number[]; readonly gdp: number },
+  {
+    income,
+    gdp,
+    farms,
+  }: {
+    readonly income: readonly number[];
+    readonly gdp: number;
+    readonly farms: RunFarms | undefined;
+  },
 ): SectorStart {
   const { optionalFact, or } = inputs;
   const count = sectors.length;
   const ids = sectors.map(({ id }) => id);
-  const valueAdded = Float64Array.from(ids, id => Math.max(0, or(0, 'sector_value_added', id)));
-  const all = valueAdded.reduce((a, b) => a + b, 0);
-  valueAdded.forEach((value, s) => (valueAdded[s] = all > 0 ? value / all : 1 / count));
+  // Pay shares are compensation per dollar of value added at basic prices. Only the weights
+  // used to distribute GDP include net product taxes. Reweighting pay too would pay them out as wages.
+  const basic = Float64Array.from(ids, id => Math.max(0, or(0, 'sector_value_added', id)));
+  const all = basic.reduce((a, b) => a + b, 0);
+  const valueAdded = basic.map(value => (all > 0 ? value / all : 1 / count));
 
   // What each kind of business buys from each other, and how large its sales are.
   const buys = ids.map(buyer =>
@@ -529,16 +561,19 @@ function prepareSectors(
     inputs.missing('sector_pay_share', 'the same pay in each industry for a given group');
   }
   // Without accounts every worker of a group earns the same everywhere.
-  const paid = valueAdded.map((value, s) => (hasPeople(s) ? value * (accounts[s] ?? 0) : 0));
+  const added = (all > 0 ? basic : valueAdded).map((value, s) => (hasPeople(s) ? value : 0));
+  const paid = added.map((value, s) => value * (accounts[s] ?? 0));
   const pay = accounts.every(share => share !== undefined)
     ? payOfWorkers(
         jobs,
         payOfKinds({
-          added: valueAdded.map((value, s) => (hasPeople(s) ? value : 0)),
+          added,
           employees: accounts,
           ownWork: ids.map(
             (id, s) =>
-              (or(0, 'sector_self_employed_share', id) *
+              ((farms && id === 'agri'
+                ? 1 - farms.hired
+                : or(0, 'sector_self_employed_share', id)) *
                 income.reduce((sum, own, g) => sum + own * jobs[s * GROUPS + g]!, 0)) /
               gdp,
           ),

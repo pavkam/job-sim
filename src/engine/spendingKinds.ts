@@ -1,18 +1,17 @@
-/** What households spend on, in research's kinds, and which kinds of business each kind buys from. data/taxonomy/spending_kinds.csv */
-import kindsCsv from '../../data/taxonomy/spending_kinds.csv?raw';
-import { parseCsv } from './csv';
+import { spending_kinds } from '../../model/kit/taxonomy/spending_kinds';
+import type { Industry } from '../../model/kit/names';
 
 export interface KindPart {
-  readonly sector: string;
+  readonly sector: Industry;
   /** Share of the kind's spending that goes to this kind of business. The parts of a kind add up to 1. */
   readonly share: number;
 }
 
 function readKinds(): ReadonlyMap<string, readonly KindPart[]> {
   const kinds = new Map<string, KindPart[]>();
-  for (const { kind = '', sector = '', share = '' } of parseCsv(kindsCsv)) {
+  for (const { kind, sector, share } of spending_kinds) {
     const parts = kinds.get(kind) ?? [];
-    parts.push({ sector, share: Number(share) });
+    parts.push({ sector, share });
     kinds.set(kind, parts);
   }
   return kinds;

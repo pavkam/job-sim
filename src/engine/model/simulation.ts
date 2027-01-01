@@ -3,8 +3,9 @@ import type { HousingPlan } from './homeMarket';
 import type { PaymentPlan } from './incomeHolders';
 import type { ForeignLoans } from './repayment';
 import type { BankTerms } from './bankCapital';
+import type { Farms } from './farmMix';
 import type { Buyers } from './ownEarnings';
-import type { Run } from '../../contract';
+import type { PriceGoal, Run } from '../../contract';
 import type { StaysHome } from './careBought';
 import type { WhoSells } from './customersOfPlaces';
 import type { Currency, PlanEnd } from './currency';
@@ -148,6 +149,8 @@ export interface NewRules {
   readonly plans?: PlanEnd;
   /** Alternative to a still rate or a money plan where the central bank can set its own rate but publishes no target. */
   readonly bankWatches?: 'prices and work';
+  /** Once a cut is blocked by its floor, this bank announces a higher goal from the next month on. */
+  readonly priceGoal?: PriceGoal & { readonly where: string };
   /**
    * What a money is worth whose bank holds it close to another without a promise: what that other one is worth. Its bank buys and sells for
    * it, so its trade counts for both together. Without it that money moves with its own trade, as if it floated.
@@ -218,6 +221,8 @@ export interface NewRules {
    * pay of employees does. No fact says how readily buyers change to a cheaper place, so there are two ends. Only with `ownWork`.
    */
   readonly ownEarns?: Buyers;
+  /** Household farming alongside staffed farms, with a stated share of production or equal output per worker. */
+  readonly farms?: Farms;
   /**
    * How jobs follow what is sold: a part of the staff stays as long as the doors are open, and places close as a whole when their lease
    * or their money ends (openDoors.ts). Only with `ownWork`, since who works alone has no such place.

@@ -85,7 +85,7 @@ export function finishRun(
   const taxesMove =
     setting.shopPrices &&
     measured.taxOnSpending.causes.some(c => atShop(c.id) && c.values.some(amount => amount !== 0));
-  const metrics = taxesMove
+  const withTax = taxesMove
     ? measured
     : {
         ...measured,
@@ -98,6 +98,15 @@ export function finishRun(
           causes: measured.consumption.causes.filter(
             c => c.id !== 'shop' || c.values.some(amount => amount !== 0),
           ),
+        },
+      };
+  const metrics = setting.probe?.newRules?.foreignLoans?.banks
+    ? withTax
+    : {
+        ...withTax,
+        bankLosses: {
+          ...withTax.bankLosses,
+          causes: withTax.bankLosses.causes.filter(c => c.id !== 'currency'),
         },
       };
   const informal = cut(informalOut);
@@ -198,6 +207,7 @@ export function finishRun(
         got: { lenders: cut(setting.loansHere.interest.got.lenders) },
       },
     }),
+    ...(setting.start.farms && { farms: setting.start.farms }),
     ...(ownWork && { ownWork }),
     ...(setting.childCareMissing && {
       childCare: {

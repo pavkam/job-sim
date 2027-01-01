@@ -12,6 +12,7 @@ import type { Country, OnlyOnMap, World } from './kit/country';
 import type { Source } from './kit/number';
 import * as methods from './methods';
 import { factsOf } from './pack';
+import { surveySteps } from './kit/surveyFills';
 import { PAST } from './past';
 import * as places from './places';
 import * as sources from './sources';
@@ -22,8 +23,12 @@ import type { Data, Row } from '../scripts/build-data/data';
 class Said implements Row {
   readonly #where: () => string;
   readonly cells: Row['cells'];
+  readonly working?: NonNullable<Row['working']>;
 
-  constructor(where: () => string, cells: Row['cells']) {
+  constructor(where: () => string, cells: Row['cells'], working?: Row['working']) {
+    if (working) {
+      this.working = working;
+    }
     this.#where = where;
     this.cells = cells;
   }
@@ -66,17 +71,21 @@ function placeRows(
     cells.set(indicator, said);
     const where = () => `model/ ${place.name}, ${key}`;
     facts!.push(
-      new Said(where, {
-        ...{ iso3, indicator, category },
-        value: String(own.value),
-        unit: UNITS.get(indicator) ?? '',
-        year: String(own.year),
-        source_id: own.source.id,
-        locator: own.at,
-        quality: own.quality,
-        method_id: own.method?.id ?? '',
-        note: own.note,
-      }),
+      new Said(
+        where,
+        {
+          ...{ iso3, indicator, category },
+          value: String(own.value),
+          unit: UNITS.get(indicator) ?? '',
+          year: String(own.year),
+          source_id: own.source.id,
+          locator: own.at,
+          quality: own.quality,
+          method_id: own.method?.id ?? '',
+          note: own.note,
+        },
+        own.working,
+      ),
     );
     if (own.error) {
       const { low, high, covers } = own.error.said as Readonly<Record<string, number>>;
@@ -165,8 +174,13 @@ function pastRows(): Pick<Data['tables'], 'episodes' | 'episode_checks'> {
 export function tablesOfModel(): Data['tables'] & { readonly spans: readonly Row[] } {
   const all = [...Object.values(countries), ...Object.values(places), wholeWorld].map(placeRows);
   const at = (where: string) => (cells: Row['cells']) => new Said(() => where, cells);
+  const facts = all.flatMap(own => own.facts);
+  const surveyed = surveySteps(facts.map(row => row.cells));
   return {
-    facts: all.flatMap(own => own.facts),
+    facts: facts.map(row => {
+      const steps = surveyed.get(row.cells);
+      return steps ? new Said(() => row.at, row.cells, steps) : row;
+    }),
     checks: all.flatMap(own => own.checks),
     errors: all.flatMap(own => own.errors),
     ...pastRows(),

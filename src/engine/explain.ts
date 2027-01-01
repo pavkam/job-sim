@@ -240,6 +240,7 @@ function recordOf(
     unit: indicator.unit,
     ...(source && { source }),
     locator: packed?.locator ?? '',
+    ...(packed?.working && { working: packed.working }),
     ...(method && { method }),
     checks: checksOf(packed?.checks ?? [], library),
     note: packed?.note ?? '',

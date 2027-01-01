@@ -122,8 +122,31 @@ export interface OwnRange {
   readonly why: string;
 }
 
+export interface StepReference {
+  readonly title: string;
+  readonly url: string;
+  readonly at: string;
+  readonly read: string;
+}
+
+/** One step of an estimate. Values and formulas use the units in which it was worked out. */
+export interface FactStep {
+  readonly countries?: readonly string[];
+  readonly number: number;
+  readonly name: string;
+  readonly kind: 'statistic' | 'assumption' | 'definition' | 'calculated';
+  readonly value: string;
+  readonly error: string;
+  readonly source?: StepReference;
+  readonly errorSource?: StepReference;
+  readonly formula?: string;
+  readonly numbers?: string;
+  readonly math?: { readonly formula: MathNode; readonly numbers: MathNode };
+}
+
 /** The full record behind a Fact. */
 export interface FactRecord extends Fact {
+  readonly working?: readonly FactStep[];
   readonly iso3: Iso3;
   readonly key: FactKey;
   readonly indicator: string;

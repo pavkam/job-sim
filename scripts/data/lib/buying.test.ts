@@ -1,11 +1,8 @@
-import { readFileSync } from 'node:fs';
+import { lists } from '../../../model/kit/taxonomy';
 import { expect, test } from 'vitest';
-import { parseCsv } from '../../../src/engine/csv';
 import { CE, COICOP, notWhole } from './buying.mjs';
 
-const businesses = new Set(
-  parseCsv(readFileSync('data/taxonomy/sectors.csv', 'utf8')).map(row => Object.values(row)[0]),
-);
+const businesses = new Set<string>(lists.sectors.map(row=>row.id));
 
 test.each([
   ['Europe', COICOP],
@@ -32,8 +29,8 @@ test('a table that loses or doubles a part is named', () => {
 
 test('what the engine reads: the parts of every kind of spending add up to 1', () => {
   const sums = new Map<string, number>();
-  for (const { kind = '', share = '' } of parseCsv(readFileSync('data/taxonomy/spending_kinds.csv', 'utf8'))) {
-    sums.set(kind, (sums.get(kind) ?? 0) + Number(share));
+  for (const {kind,share} of lists.spending_kinds) {
+    sums.set(kind, (sums.get(kind) ?? 0) + share);
   }
   expect(sums.size).toBeGreaterThan(10);
   for (const [kind, sum] of sums) {

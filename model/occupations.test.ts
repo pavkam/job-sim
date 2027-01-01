@@ -1,9 +1,7 @@
 /** Two occupations with exactly the same share may be one figure given to both by mistake, and parts never exceed their whole. */
-import { readFileSync } from 'node:fs';
-import { join } from 'node:path';
 import { expect, it } from 'vitest';
 import { rowsBy } from '../scripts/build-data/check';
-import { parseCsv } from '../src/engine/csv';
+import { occupations } from './kit/taxonomy/occupations';
 import { tablesOfModel } from './rows';
 
 const shares = tablesOfModel().facts.filter(
@@ -37,10 +35,9 @@ it('no two occupations have the same share from the same source and method, unle
 });
 
 it('the parts of an occupation never add up to more than the whole', () => {
-  const list = parseCsv(
-    readFileSync(join(import.meta.dirname, '../data/taxonomy/occupations.csv'), 'utf8'),
+  const parentOf = new Map<string, string>(
+    occupations.filter(row => row.level === 3).map(row => [row.id, row.parent]),
   );
-  const parentOf = new Map(list.filter(({ parent }) => parent).map(row => [row.id!, row.parent!]));
   const own = new Map(
     shares.map(({ cells }) => [`${cells.iso3!} ${cells.category!}`, Number(cells.value)]),
   );

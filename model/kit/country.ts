@@ -7,6 +7,8 @@ import type { Outward } from './link';
 import type { Code } from './names';
 import { isKnown, withWords, type Known, type Sealed } from './number';
 import type * as part from './sections';
+import { remember } from './declared';
+import { resolveMedian } from './medians';
 
 export interface Country {
   readonly name: string;
@@ -70,26 +72,40 @@ function complete(said: {
     withWords(known, words =>
       words.replaceAll('{country}', said.name).replaceAll('{code}', said.code),
     );
-  return Object.fromEntries(
+  // The method may need a survey from a country declared after this one.
+  // Read a method only when someone reads the fact, then keep the answer.
+  const completeSection = (section: string, own: object) => {
+    const entries: Record<string, unknown> = {};
+    for (const [fact, one] of Object.entries(own) as [string, unknown][]) {
+      if (isEstimate(one)) {
+        let answer: Sealed | undefined;
+        Object.defineProperty(entries, fact, {
+          enumerable: true,
+          get: () =>
+            (answer ??= inWords(
+              resultOf(ESTIMATES, resolveMedian, [section, fact, said.code], one),
+            )),
+        });
+      } else {
+        entries[fact] = isKnown(one) ? inWords(one) : one;
+      }
+    }
+    return entries;
+  };
+  const made = Object.fromEntries(
     Object.entries(said).map(([section, own]: [string, unknown]) => [
       section,
       typeof own !== 'object' || own === null || section === 'currency'
         ? own
-        : Object.fromEntries(
-            Object.entries(own).map(([fact, one]: [string, unknown]) => [
-              fact,
-              isEstimate(one)
-                ? inWords(resultOf(ESTIMATES, [section, fact, said.code], one))
-                : isKnown(one)
-                  ? inWords(one)
-                  : one,
-            ]),
-          ),
+        : completeSection(section, own),
     ]),
   );
+  remember(made, said);
+  return made;
 }
-export const countryModel = <const C extends Code>(said: CountrySaid<C>): Country =>
-  complete(said) as unknown as Country;
+export function countryModel<const C extends Code>(said: CountrySaid<C>): Country {
+  return complete(said) as unknown as Country;
+}
 
 type Name = 'name' | 'code' | 'region' | 'incomeLevel';
 /** Any of the facts of a section may be missing, and a table may have only some of its names. */
@@ -115,8 +131,9 @@ export type PlaceSaid<C extends Code> = {
       ? OnlyOnMap[S]
       : SaidIn<OnlyOnMap[S], S, C>;
 };
-export const placeOnMap = <const C extends Code>(said: PlaceSaid<C>): OnlyOnMap =>
-  complete(said) as unknown as OnlyOnMap;
+export function placeOnMap<const C extends Code>(said: PlaceSaid<C>): OnlyOnMap {
+  return complete(said) as unknown as OnlyOnMap;
+}
 
 /** The world as a whole, for the page of the world. It has no money and no bank of its own. */
 export type World = Omit<OnlyOnMap, 'code' | 'currency'> & {

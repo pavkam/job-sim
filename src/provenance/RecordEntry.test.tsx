@@ -125,3 +125,51 @@ test('a range of somebody else than the publisher of the number says whose it is
   ).toBeDefined();
   expect(screen.getByRole('link', { name: /Observatory/, hidden: true })).toBeDefined();
 });
+
+test('shows the dated inputs and the arithmetic of an estimate in the record', () => {
+  const source = {
+    title: 'Investment survey',
+    url: 'https://example.org/investment',
+    at: 'Table 3',
+    read: '2026-12-28',
+  };
+  render(
+    <RecordEntry
+      record={{
+        ...record([]),
+        quality: 'estimated',
+        working: [
+          {
+            number: 1,
+            name: 'Before costs',
+            kind: 'statistic',
+            value: '25%',
+            error: '± 1%',
+            source,
+            errorSource: { ...source, title: 'Appendix', at: 'Table 9', url: 'javascript:bad()' },
+          },
+          { number: 2, name: 'What remains', kind: 'assumption', value: '80%', error: '± 3%' },
+          {
+            number: 3,
+            name: 'After costs',
+            countries: ['CAN', 'MEX'],
+            kind: 'calculated',
+            value: '20%',
+            error: '± 1.1%',
+            formula: 'total × kept',
+            numbers: '25% × 0.8',
+          },
+        ],
+      }}
+    />,
+  );
+  expect(
+    screen.getByRole('link', { name: 'Investment survey', hidden: true }).getAttribute('href'),
+  ).toBe(source.url);
+  expect(screen.getByText(/Table 9/)).toBeDefined();
+  expect(screen.queryByRole('link', { name: 'Appendix', hidden: true })).toBeNull();
+  expect(screen.getByText(/Our assumption. Standard error ± 3%/)).toBeDefined();
+  expect(screen.getByText(/CAN, MEX/)).toBeDefined();
+  expect(screen.getByText(/After costs · 20%/)).toBeDefined();
+  expect(screen.getByText(/25% × 0.8/)).toBeDefined();
+});

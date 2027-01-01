@@ -1,5 +1,6 @@
 /** Households with less in cash, deposits, shares and bonds than a month of their own income. */
-import { noneKnown } from '../../kit/number';
+import { asEstimated, middle } from '../../kit/estimate';
+import { estimated, noneKnown } from '../../kit/number';
 import { guesses } from '../../kit/series';
 import * as method from '../../methods';
 import * as note from '../../notes';
@@ -24,11 +25,15 @@ const listOecdWealth = guesses(
   'OECD DF_WEALTH, SH_LFA_B, PL_25, {code}, {year}: 35%, moved by the gap in the United States',
   { error: noneKnown, note: 'A guess. Between 26% and 39%', method: method.shortOfMoneyLink },
 );
-const listWbGdpPersonPppFillMedian = guesses(
-  'share',
-  from.wbGdpPersonPpp,
-  'Median of 10 countries: Asia and the Pacific, High income',
-  { error: noneKnown, note: note.householdsShortOfMoney7, method: method.fillMedian },
+
+const americasUpperMiddleIncome = asEstimated(
+  middle('households_short_of_money', 'share', [''], (value, where) =>
+    estimated(
+      value,
+      method.fillMedian,
+      from.wbGdpPersonPpp.at(where, 2024, note.householdsShortOfMoney7),
+    ),
+  ),
 );
 
 export const shortOfMoney = {
@@ -84,9 +89,7 @@ export const shortOfMoney = {
   COM: listWbGdpPersonPpp.of(0.957, 2025, { note: note.householdsShortOfMoney3 }),
   CPV: listWbGdpPersonPpp.of(0.821, 2025, { note: 'A guess. Between 52% and 98%' }),
   CRI: listWbGdpPersonPpp.of(0.557, 2025, { note: 'A guess. Between 26% and 85%' }),
-  CUB: listWbGdpPersonPppFillMedian.of(0.683, 2024, {
-    at: 'Median of 17 countries: Americas, Upper-middle income',
-  }),
+  CUB: americasUpperMiddleIncome,
   CYP: listEurostatSilcBill.of(0.384, 2025, {
     at: 'Eurostat ilc_mdes04, CYP, 2025: 32%, moved by the usual gap to the countries that have both',
     note: 'A guess. Between 32% and 60%',
@@ -141,7 +144,7 @@ export const shortOfMoney = {
     note: 'A guess. Between 47% and 52%',
   }),
   GTM: listWbGdpPersonPpp.of(0.774, 2025, { note: 'A guess. Between 48% and 98%' }),
-  GUM: listWbGdpPersonPppFillMedian.of(0.286, 2024),
+  GUM: americasUpperMiddleIncome,
   GUY: listWbGdpPersonPpp.of(0.254, 2025, { note: 'A guess. Between 0% and 55%' }),
   HKG: listWbGdpPersonPpp.of(0.304, 2025, { note: 'A guess. Between 1% and 60%' }),
   HND: listWbGdpPersonPpp.of(0.894, 2025, { note: 'A guess. Between 60% and 98%' }),
@@ -228,7 +231,7 @@ export const shortOfMoney = {
   MWI: listWbGdpPersonPpp.of(0.99, 2025),
   MYS: listWbGdpPersonPpp.of(0.495, 2025, { note: 'A guess. Between 20% and 79%' }),
   NAM: listWbGdpPersonPpp.of(0.824, 2025, { note: 'A guess. Between 53% and 98%' }),
-  NCL: listWbGdpPersonPppFillMedian.of(0.286, 2024),
+  NCL: americasUpperMiddleIncome,
   NER: listWbGdpPersonPpp.of(0.987, 2025),
   NGA: listWbGdpPersonPpp.of(0.865, 2025, { note: 'A guess. Between 57% and 98%' }),
   NIC: listWbGdpPersonPpp.of(0.87, 2025, { note: 'A guess. Between 57% and 98%' }),
@@ -262,7 +265,7 @@ export const shortOfMoney = {
   }),
   PRY: listWbGdpPersonPpp.of(0.704, 2025, { note: note.householdsShortOfMoney }),
   PSE: listWbGdpPersonPpp.of(0.944, 2025, { note: 'A guess. Between 65% and 98%' }),
-  PYF: listWbGdpPersonPppFillMedian.of(0.286, 2024),
+  PYF: americasUpperMiddleIncome,
   QAT: listWbGdpPersonPpp.of(0.185, 2025, { note: 'A guess. Between 0% and 48%' }),
   ROU: listEurostatSilcBill.of(0.445, 2025, {
     at: 'Eurostat ilc_mdes04, ROU, 2025: 38%, moved by the usual gap to the countries that have both',
@@ -307,20 +310,18 @@ export const shortOfMoney = {
     at: 'Eurostat ilc_mdes04, TUR, 2025: 25%, moved by the usual gap to the countries that have both',
     note: 'A guess. Between 25% and 52%',
   }),
-  TWN: listWbGdpPersonPppFillMedian.of(0.286, 2024),
+  TWN: americasUpperMiddleIncome,
   TZA: listWbGdpPersonPpp.of(0.953, 2025, { note: note.householdsShortOfMoney3 }),
   UGA: listWbGdpPersonPpp.of(0.969, 2025, { note: note.householdsShortOfMoney4 }),
   UKR: listWbGdpPersonPpp.of(0.721, 2025, { note: 'A guess. Between 42% and 98%' }),
   URY: listWbGdpPersonPpp.of(0.52, 2025, { note: 'A guess. Between 22% and 82%' }),
   UZB: listWbGdpPersonPpp.of(0.767, 2025, { note: 'A guess. Between 47% and 98%' }),
   VCT: listWbGdpPersonPpp.of(0.673, 2025, { note: 'A guess. Between 38% and 97%' }),
-  VEN: listWbGdpPersonPppFillMedian.of(0.882, 2024, {
-    at: 'Median of 4 countries: Americas, Lower-middle income',
-  }),
+  VEN: americasUpperMiddleIncome,
   VNM: listWbGdpPersonPpp.of(0.732, 2025, { note: 'A guess. Between 44% and 98%' }),
   VUT: listWbGdpPersonPpp.of(0.952, 2025, { note: note.householdsShortOfMoney3 }),
   WSM: listWbGdpPersonPpp.of(0.869, 2025, { note: 'A guess. Between 57% and 98%' }),
-  YEM: listWbGdpPersonPppFillMedian.of(0.986, 2024, { at: 'Median of 21 countries: Low income' }),
+  YEM: americasUpperMiddleIncome,
   ZAF: listWbGdpPersonPpp.of(0.754, 2025, { note: 'A guess. Between 46% and 98%' }),
   ZMB: listWbGdpPersonPpp.of(0.954, 2025, { note: note.householdsShortOfMoney3 }),
   ZWE: listWbGdpPersonPpp.of(0.919, 2025, { note: 'A guess. Between 62% and 98%' }),

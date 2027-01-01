@@ -46,17 +46,21 @@ describe('companies', () => {
           `${iso3} group ${g}`,
         ).toBeLessThan(1e-9);
       });
-      const accounts = TAXONOMY.sectors.map(({ id }, s) =>
-        paid[s]! > 0 ? factOf(country, 'sector_pay_share', id)!.value * sectors.valueAdded[s]! : 0,
+      const basic = TAXONOMY.sectors.map(({ id }) =>
+        Math.max(0, factOf(country, 'sector_value_added', id)!.value),
       );
+      const accounts = TAXONOMY.sectors.map(({ id }, s) => {
+        const people = jobs.some((_, g) => sectors.jobs[s * GROUPS + g]! > 0);
+        const wages = people ? factOf(country, 'sector_pay_share', id)!.value * basic[s]! : 0;
+        expect(sectors.paid[s], iso3 + ' ' + id).toBeCloseTo(wages, 12);
+        return wages;
+      });
       // Where the accounts hold more pay than all income from work, all kinds pay less in the same proportion.
       const part = Math.min(1, labourIncome / gdp / accounts.reduce((a, b) => a + b, 0));
       accounts.forEach((own, s) => {
         const { id } = TAXONOMY.sectors[s]!;
         expect(paid[s]! / gdp, `${iso3} ${id}`).toBeGreaterThan(own * part - 1e-4);
-        expect(paid[s]! / gdp, `${iso3} ${id}`).toBeLessThan(
-          Math.max(own, sectors.valueAdded[s]!) + 1e-4,
-        );
+        expect(paid[s]! / gdp, `${iso3} ${id}`).toBeLessThan(Math.max(own, basic[s]!) + 1e-4);
       });
     }
   }, 60_000);
@@ -99,7 +103,7 @@ describe('companies', () => {
           alike:
             (of('sector_self_employed_share', id) ?? 0) *
             people((at, g) => sectors.jobs[at]! * income[g]!),
-          left: sectors.valueAdded[s]! - sectors.paid[s]!,
+          left: Math.max(0, of('sector_value_added', id)!) - sectors.paid[s]!,
           cost: capital[s]! * scale * ((of('depreciation_rate') ?? 0) + asked),
         };
       });

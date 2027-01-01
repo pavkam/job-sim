@@ -185,7 +185,11 @@ export function beginLabour(input: LabourInput) {
   const cityInformal = working0 > farmJobs ? clamp(nonFarm / (working0 - farmJobs), 0, 1) : 0;
   /** The part of the people of a group who are in the informal work that newcomers crowd: outside farming. */
   const informalThere = GROUP_IDS.map(id => (id === 'farming' ? 0 : cityInformal));
-  const places = GROUP_IDS.map(id => finding * (id === 'farming' ? farmInformal : cityInformal));
+  // A hired farm worker who loses a job can seek the same outside work as other employees.
+  // Existing family helpers are already counted in their household, never as an extra opening.
+  const places = GROUP_IDS.map(
+    id => finding * (id === 'farming' && !start.farms ? farmInformal : cityInformal),
+  );
   /**
    * What someone who fell back earns, as a share of the group's usual pay, before crowding. Two things: losing a job costs
    * `lasting_pay_loss` whatever comes next, as for those hired again; and informal work pays the same person `informal_pay_gap`

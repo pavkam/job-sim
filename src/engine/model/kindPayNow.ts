@@ -13,7 +13,7 @@ import {
   type Agreed,
   type FromTo,
 } from './payOfWork';
-import { beginOwnLeaves } from './ownLeaves';
+import { beginOwnLeaves, type EarningsHere } from './ownLeaves';
 import { payOfWorkHere, setupOf, type PayHere } from './payOfWorkOf';
 import type { Start } from './start';
 
@@ -95,7 +95,7 @@ export interface KindPayNow {
 /** Who works alone at the start, by group: people, and what each earns, a part of what a job pays there. */
 export interface OwnAtStart {
   readonly people: ArrayLike<number>;
-  readonly earned: readonly number[];
+  readonly industries: readonly (readonly EarningsHere[])[];
   /** How strongly they turn to a job that is worth more. */
   readonly turn: number;
 }
@@ -167,10 +167,16 @@ export function beginKindPay({
   const leaves =
     alone0 &&
     work.map((_, k) => {
-      const earned = alone0.earned[group[k]!]!;
+      const industries = alone0.industries[group[k]!]!;
+      const total = alone0.people[group[k]!]!;
+      const earned =
+        total > 0
+          ? industries.reduce((sum, kind) => sum + kind.earned * kind.people, 0) / total
+          : 0;
       return earned > 0
         ? beginOwnLeaves({
             earned,
+            industries,
             looking: without0[k]!,
             ends: here.ends,
             asked: here.asked,

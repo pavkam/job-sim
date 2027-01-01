@@ -1,5 +1,5 @@
 /** What this kind of business adds to GDP. */
-import { INDUSTRIES } from '../../kit/names';
+import { asEstimated, middle } from '../../kit/estimate';
 import { estimated, joined, noneKnown, ofGdp, words } from '../../kit/number';
 import { guesses } from '../../kit/series';
 import { row } from '../../kit/table';
@@ -2367,34 +2367,50 @@ export const valueAdded = {
       }),
     },
   ),
-  GUM: estimated(
-    ofGdp(
-      row(INDUSTRIES)([
-        0.018373, 0.0044644, 0.018533, 0.017579, 0.028288, 0.028854, 0.020851, 0.029064, 0.065488,
-        0.048573, 0.056385, 0.026408, 0.021518, 0.0061288, 0.016402, 0.047894, 0.040813, 0.007856,
-        0.12607, 0.010248, 0.032568, 0.036925, 0.057186, 0.049281, 0.04496, 0.014115, 0.011946,
-        0.012428,
-      ]),
-    ),
-    method.fillMedian,
-    from.ourFill.at(
-      words(
-        'Median of ',
-        {
-          'agri construction info_comms real_estate':
-            '4 countries with their own figure, Asia and the Pacific,',
-          'mfg_food mfg_light mfg_process mfg_metal mfg_elec_veh':
-            '28 countries with their own figure,',
-          'wholesale retail': '32 countries with their own figure,',
-          'transport logistics health social_care': '31 countries with their own figure,',
-          'hotels food_service': '8 countries with their own figure,',
-          'legal_account prof_other': '5 countries with their own figure,',
-          rest: '33 countries with their own figure,',
-        },
-        ' High income: this kind of business was not told apart in the source tables',
-      ),
-      2022,
-      'The source shows no value added for this kind of business, which cannot be true for a whole economy. Scaled with the other kinds of business so that all of them add up to 0.90 of GDP, the median of the countries with their own figures',
+  GUM: asEstimated(
+    middle(
+      'sector_value_added',
+      'of GDP',
+      [
+        'agri',
+        'mining',
+        'mfg_food',
+        'mfg_light',
+        'mfg_process',
+        'mfg_metal',
+        'mfg_elec_veh',
+        'utilities',
+        'construction',
+        'wholesale',
+        'retail',
+        'transport',
+        'logistics',
+        'hotels',
+        'food_service',
+        'info_comms',
+        'banking',
+        'insurance',
+        'real_estate',
+        'legal_account',
+        'prof_other',
+        'admin_support',
+        'public_admin',
+        'education',
+        'health',
+        'social_care',
+        'arts_sport',
+        'personal_household',
+      ],
+      (value, where) =>
+        estimated(
+          value,
+          method.fillMedian,
+          from.ourFill.at(
+            where,
+            2022,
+            'The source shows no value added for this kind of business, which cannot be true for a whole economy. Scaled with the other kinds of business to the median total of countries with their own figures',
+          ),
+        ),
     ),
   ),
   GUY: listUndataAccounts.of(

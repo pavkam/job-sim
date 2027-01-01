@@ -91,6 +91,11 @@ export const HOMES_CAUSES = {
   ],
   bankLosses: [
     {
+      id: 'currency',
+      up: 'Banks owe more in foreign money than their assets and hedges cover',
+      down: 'Banks gain on their holdings and debts in foreign money',
+    },
+    {
       id: 'companies',
       up: 'Banks lose more on loans to businesses that shut or changed hands',
       down: 'Banks lose less on loans to businesses that shut or changed hands',

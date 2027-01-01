@@ -31,13 +31,17 @@ export function beginLending(
   return {
     kept,
     lending,
-    step(month: number, bad: number, book: Book, foreign: number): void {
+    step(month: number, bad: number, book: Book, foreign: number, exchange = 0): void {
       const firms = doors?.lostThisMonth(month, first) ?? 0;
-      const now = bank.step(held * bad + foreign / gdp, lossOnDefault, firms / gdp);
+      const now = bank.step(held * bad + foreign / gdp, lossOnDefault, firms / gdp, exchange / gdp);
       capital[month] = now.capital;
       lending[month] = now.lending;
       kept[month] = now.kept * gdp * 12;
-      book.add('bankLosses', month, { loans: now.onLoans * gdp * 12, companies: firms * 12 });
+      book.add('bankLosses', month, {
+        loans: now.onLoans * gdp * 12,
+        companies: firms * 12,
+        currency: exchange * 12,
+      });
       book.add('bankRescue', month, { loans: 0, capital: now.paidIn });
     },
     told: (until: number) => ({

@@ -6,10 +6,48 @@ import { basicNeeds } from './jobSavings';
 import { clamp } from './numbers';
 import type { Setting } from './parts/setting';
 
+/** Bank assets (including the loans above) and funding in foreign currencies, as fractions of GDP.
+ * The reported country total includes all sectors, so it cannot identify either number for banks. */
+export interface BankPosition {
+  readonly assets: number;
+  readonly funding: number;
+  /** Share of the net open position hedged. */
+  readonly covered: number;
+}
 export interface ForeignLoans {
+  readonly banks?: BankPosition;
   /** Fraction of debt in foreign currency matched by earnings in the same currency. */
   readonly households: number;
   readonly companies: number;
+}
+
+/** An outstanding balance is revalued each month. Only the difference from last month reaches capital. */
+export function bankExchange(position: BankPosition, gdp: number, months: number) {
+  const { assets, funding, covered } = position;
+  if (![assets, funding, covered].every(n => Number.isFinite(n) && n >= 0) || covered > 1) {
+    throw new Error(
+      'Foreign assets and funding must be nonnegative and hedge coverage between zero and one',
+    );
+  }
+  const owe = new Float64Array(months + 1);
+  const hold = new Float64Array(months + 1);
+  const net = new Float64Array(months + 1);
+  const loss = new Float64Array(months + 1);
+  return {
+    step(month: number, change: number) {
+      owe[month] = gdp * funding * change;
+      hold[month] = gdp * assets * change;
+      net[month] = (owe[month] - hold[month]) * (1 - covered);
+      loss[month] = net[month] - net[month - 1]!;
+    },
+    loss: (month: number) => loss[month]!,
+    told: (until: number) => ({
+      owed: owe.slice(0, until + 1),
+      held: hold.slice(0, until + 1),
+      net: net.slice(0, until + 1),
+      loss: loss.slice(0, until + 1),
+    }),
+  };
 }
 
 /** All terms in months of the borrower's ordinary net income. Reserves belong to this borrower alone. */
@@ -125,6 +163,10 @@ export function beginRepayment(setting: Setting, labour: Labour) {
   ) {
     throw new Error('The share of loans matched by foreign earnings must be between zero and one');
   }
+  if (foreign?.banks && !setting.banks) {
+    throw new Error('A bank currency position needs the lending rule and its capital account');
+  }
+  const banks = foreign?.banks && bankExchange(foreign.banks, gdp0, months);
   const mix =
     foreign &&
     sharesOf(country, 'foreign_debt_in_currency', ownCode(definition.money.currency), inputs);
@@ -156,6 +198,7 @@ export function beginRepayment(setting: Setting, labour: Labour) {
   return {
     step(month: number, now: ByMoney, payLost: number) {
       const change = mix ? revalued(mix, now) : 0;
+      banks?.step(month, change);
       householdsOwe[month] = (debts.homes + debts.other) * people * change;
       companiesOwe[month] = companies * firms * change;
       const income =
@@ -186,7 +229,9 @@ export function beginRepayment(setting: Setting, labour: Labour) {
     home: (month: number) => (domestic && bySavings ? missed[month] : undefined),
     foreign: (month: number) => foreignMissed[month]!,
     business: (month: number) => unpaid[month]!,
+    exchange: (month: number) => banks?.loss(month) ?? 0,
     told: (until: number) => ({
+      ...(banks && { banks: banks.told(until) }),
       householdsOwe: householdsOwe.slice(0, until + 1),
       companiesOwe: companiesOwe.slice(0, until + 1),
       unpaid: unpaid.slice(0, until + 1),
