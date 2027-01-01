@@ -248,6 +248,9 @@ export const WORK_FACTS = {
   jobsCreated: [...JOBS, 'job_finding_rate'],
   averagePay: [
     'average_pay',
+    'workforce',
+    'gdp',
+    'labour_share',
     'pay_by_group',
     'sector_value_added',
     'employment_by_sector',

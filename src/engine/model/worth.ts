@@ -150,7 +150,7 @@ export interface TradeNow {
   readonly extraTrade?: number;
   /** Terms of trade enter national wealth in full, even if a fund saves them abroad. */
   readonly rawGain?: number;
-  /** The lasting part that is actually converted into domestic money. */
+  /** Lasting receipts sold on the exchange market, in the same starting dollars as export orders. */
   readonly toExchange?: number;
   readonly importsLostInAll: number;
   /** What the worth of the money alone saves on all that is bought abroad and adds to what is sold there, see `gainByMoney`. */

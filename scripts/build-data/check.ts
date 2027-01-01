@@ -53,7 +53,7 @@ const WHOLES = [
 /** Tables that the world lends to every place without one of its own. */
 const LENT: readonly string[] = ['sector_inputs', 'automation_exposure'];
 const NEEDED = INDICATORS.filter(({ id, need }) => need === 'engine' && !LENT.includes(id));
-/** Support and rents differ so much between countries that nobody gives one for the world, and its runs, the sum of theirs, never read it. */
+/** A world run sums country results. It has no single benefit system, rental law or state share of mining revenues. */
 const NOT_OF_THE_WORLD: readonly string[] = [
   'assistance_replacement',
   'assistance_coverage',
@@ -62,6 +62,7 @@ const NOT_OF_THE_WORLD: readonly string[] = [
   'home_tenure_by_income',
   'tenants_moved_share',
   'rent_running_rule',
+  'mining_state_share',
 ];
 
 /** How much of all cases an interval holds, as publishers give it. */

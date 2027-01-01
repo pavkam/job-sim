@@ -2,6 +2,7 @@
  * What a country has to do with all others: what its money is worth, what it sells, buys, owns and owes there, and, in a run of one
  * country, what the others do about the same.
  */
+import { outsideCountry } from './named';
 import { factOf, type Country, type IndicatorId } from '../../contract';
 import { readFacts, type ReadFacts } from './readFacts';
 import { sharesOf, timesOf, weighs, yieldLessGrowth } from './claims';
@@ -98,13 +99,13 @@ export function beginDealings({
   let othersDone = 0;
   /** How far this country and the others were apart when they parted: they count from there. */
   let whenParted: WorthTold | undefined;
-  const wishedAbroad = (month: number): number => {
+  const wishedAbroad = outsideCountry((month: number): number => {
     others ??= likeThis();
     while (othersDone < month) {
       others.step(++othersDone);
     }
     return others.moneyTold().wished;
-  };
+  });
   const bankAbroad = (month: number): RateNow => {
     wishedAbroad(month);
     return others!.moneyTold().bankNow;
@@ -241,6 +242,7 @@ export function beginDealings({
     extraTrade = 0,
     rawGain = 0,
     fundReleases = 0,
+    materialRate = 1,
   ): void => {
     const exportsLost =
       missing && start.exports > 0
@@ -263,8 +265,10 @@ export function beginDealings({
     const lasts = exportsLost > 0 ? clamp(1 - slump / exportsLost, 0, 1) : 1;
     account.step({
       rawGain,
-      // Receipts kept in foreign assets never pass through the currency market.
-      toExchange: (rawGain + fundReleases) * lasts,
+      // Wealth is booked at home prices. The supply of foreign currency depends on
+      // the original foreign invoices, less savings kept abroad. Undo the conversion
+      // at the rate used on those invoices, before this month's bank decision.
+      toExchange: (rawGain + fundReleases) * materialRate * lasts,
       exportsLost,
       // The parts from abroad in what is sold more or less because of prices.
       importsLost: byDemand + (exportsLost - lostAbroad) * parts,

@@ -63,6 +63,8 @@ const openersOn = (part: Locator): Promise<Opener[]> =>
 
 /** The text of a sheet that is still being worked out changes, so it is read until it stays the same. */
 async function settled(sheet: Locator): Promise<string> {
+  // A waiting heading can be stable while the worker is preparing this month's figures.
+  await sheet.locator('#sheet-body[aria-busy="true"]').waitFor({ state: 'hidden', timeout: 60000 });
   let before = '';
   await expect(async () => {
     const now = await sheet.innerText();

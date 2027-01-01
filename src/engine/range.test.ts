@@ -10,6 +10,7 @@ import {
   type Ranges,
   type Scenario,
 } from '../contract';
+import { MATERIAL_EFFECTS, readMaterialRules } from './commodities';
 import { createSimulator } from './client';
 import { openLibrary } from './data/library';
 import { EXAMPLE_EFFECTS, exampleCountry, exampleHost, examplePort } from './example';
@@ -58,8 +59,16 @@ readMoneyRules({
   lag: id => (READ_BY_MONEY.add(id), 0),
 });
 
+// The single-country example has no world market. Read the actual world-price rules
+// too, and check that every effect named for the information panel is used.
+const READ_BY_TRADE = new Set<string>();
+readMaterialRules(id => {
+  READ_BY_TRADE.add(id);
+  return 1;
+});
 it('leaves out exactly the effects that no run reads', () => {
   const scenario = losing(0.05);
+  expect(READ_BY_TRADE).toEqual(new Set(MATERIAL_EFFECTS));
   // Without a row that it reads, the model says so. These may be missing: the infant deaths are read only in the countries of
   // their study, and this example isn't one.
   const reads = (id: string): boolean => {
@@ -75,7 +84,13 @@ it('leaves out exactly the effects that no run reads', () => {
   };
   const ids = new Set(EXAMPLE_EFFECTS.filter(({ form }) => form !== 'note').map(({ id }) => id));
   expect(
-    [...ids].filter(id => !reads(id) && !EVIDENCE_ONLY.includes(id) && !READ_BY_MONEY.has(id)),
+    [...ids].filter(
+      id =>
+        !reads(id) &&
+        !EVIDENCE_ONLY.includes(id) &&
+        !READ_BY_MONEY.has(id) &&
+        !READ_BY_TRADE.has(id),
+    ),
   ).toEqual([]);
   expect(EVIDENCE_ONLY.filter(id => ids.has(id) && reads(id))).toEqual([]);
 });
@@ -291,4 +306,51 @@ describe('the range of a difference', { timeout: 30_000 }, () => {
       await simulator.rangeOfDifference(losing(0.05, WORLD), losing(0.04, WORLD)),
     ).toBeUndefined();
   });
+});
+
+it('keeps price and earnings ranges aligned with the same draws and withholds an incomplete series', async () => {
+  const library = openLibrary(path =>
+    Promise.resolve(JSON.parse(readFileSync('public/data/' + path, 'utf8')) as unknown),
+  );
+  const usa = await library.country('USA');
+  const records = await library.effects();
+  const scenario = losing(0.03);
+  const base = simulate(usa, scenario, records, TAXONOMY);
+  expect(base.earn?.medianPay.values[12]).toBeGreaterThan(0);
+  expect(base.money?.priceLevel.values[12]).toBeGreaterThan(0);
+  let i = 0;
+  const work = beginRange(usa, scenario, records, () => {
+    i++;
+    if (i === 2) {
+      const { money, ...other } = base;
+      expect(money).toBeDefined();
+      return other;
+    }
+    const earn = base.earn!;
+    const medianPay = earn.medianPay;
+    return {
+      ...base,
+      earn: {
+        ...earn,
+        medianPay: {
+          ...medianPay,
+          values: medianPay.values.map(v => v * (i === 1 ? 1 : i % 2 === 0 ? 0.9 : 1.1)),
+        },
+      },
+    };
+  });
+  let result = work.next();
+  while (typeof result === 'number') {
+    result = work.next();
+  }
+  expect(result.details?.priceLevel).toBeUndefined();
+  expect(result.details?.policyRate).toBeUndefined();
+  const middle = result.details!.medianPay!;
+  const normal = base.earn!.medianPay.values[12]!;
+  expect(middle.low[12]).toBe(Math.fround(normal * 0.9));
+  expect(middle.high[12]).toBe(Math.fround(normal * 1.1));
+  expect(result.details!.topTenthPay!.high[12]).toBe(
+    Math.fround(base.earn!.topTenthPay.values[12]!),
+  );
+  expect(result.metrics.averagePay.low[12]).toBe(Math.fround(base.metrics.averagePay.values[12]!));
 });

@@ -46,8 +46,8 @@ export function noteArithmetic(code: string, fileName: string, runtime: string):
       body,
     );
   const transformer: ts.TransformerFactory<ts.SourceFile> = context => root => {
-    const child = (node: ts.Expression) => ts.visitNode(node, visit, ts.isExpression)!;
-    const branch = (node: ts.Statement) => ts.visitNode(node, visit, ts.isStatement)!;
+    const child = (node: ts.Expression) => ts.visitNode(node, visit, ts.isExpression);
+    const branch = (node: ts.Statement) => ts.visitNode(node, visit, ts.isStatement);
     const test = (node: ts.Expression) => call('plain', child(node));
     const visit = (node: ts.Node): ts.Node => {
       if (
@@ -60,11 +60,12 @@ export function noteArithmetic(code: string, fileName: string, runtime: string):
         return node;
       }
       if (ts.isForStatement(node)) {
-        // Loop counters and array offsets select a term. They are never themselves its calculation.
+        // A counter updated in the body can carry a recorded zero (for instance the number
+        // of unassigned jobs). Compare its value, including in strict equality checks.
         return f.updateForStatement(
           node,
           node.initializer,
-          node.condition,
+          node.condition && test(node.condition),
           node.incrementor,
           branch(node.statement),
         );
@@ -179,7 +180,8 @@ export function noteArithmetic(code: string, fileName: string, runtime: string):
         if (
           node.expression.text === 'equation' ||
           node.expression.text === 'recordedFact' ||
-          node.expression.text === 'allocation'
+          node.expression.text === 'allocation' ||
+          node.expression.text === 'outsideCountry'
         ) {
           return call(node.expression.text, ...node.arguments.map(child));
         }

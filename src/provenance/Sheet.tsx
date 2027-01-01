@@ -5,6 +5,7 @@ import { useLoaded, useSimulator } from '../app/simulator';
 import { useWaitSign } from '../stage/useWaitSign';
 import { Origin } from './Origin';
 import type { SheetRequest } from './openSheet';
+import { whenOf } from './words';
 import { Why } from './Why';
 import styles from './Sheet.module.css';
 
@@ -28,11 +29,20 @@ export function Sheet({ request, onPoint, onClosed }: Props) {
   const dialogRef = useRef<HTMLDialogElement>(null);
   const [tab, setTab] = useState(request.question.kind === 'facts' ? 'origin' : request.tab);
   const [leaving, setLeaving] = useState(false);
-  const { question, name, what, beside = false, known, derive, lead } = request;
+  const { question: original, name, what, beside = false, known, derive, lead } = request;
+  // A previous month's inputs belong to the same country and story. Inspect them
+  // inside this sheet without moving the chart or changing where Close returns focus.
+  const [question, setQuestion] = useState(original);
+  const previousRef = useRef<HTMLButtonElement>(null);
+  const [hasMoved, setHasMoved] = useState(false);
   const promise = useMemo(() => {
-    const found = known ? Promise.resolve(known) : simulator.explain(question);
+    const asked =
+      question.kind === 'simulated' && tab === 'origin' && !derive
+        ? { ...question, calculation: true as const }
+        : question;
+    const found = known ? Promise.resolve(known) : simulator.explain(asked);
     return derive ? found.then(derive) : found;
-  }, [simulator, question, known, derive]);
+  }, [simulator, question, known, derive, tab]);
   const { value: explanation, failed } = useLoaded(promise);
   // The numbers of a world that still plays its first months wait for its last one.
   const isLong = useWaitSign(!explanation && !failed);
@@ -150,12 +160,49 @@ export function Sheet({ request, onPoint, onClosed }: Props) {
         </div>
         <div
           id="sheet-body"
+          aria-busy={tab === 'origin' && !explanation && !failed}
           className={styles.body}
           {...(question.kind === 'simulated' && {
             role: 'tabpanel',
             'aria-labelledby': `sheet-${tab}`,
           })}
         >
+          {tab === 'origin' &&
+            original.kind === 'simulated' &&
+            question.kind === 'simulated' &&
+            original.month > 0 &&
+            !known &&
+            !derive &&
+            !lead &&
+            (explanation?.calculation !== undefined || hasMoved) && (
+              <div className={styles.months} role="group" aria-label="Calculation month">
+                <button
+                  type="button"
+                  ref={previousRef}
+                  aria-disabled={!question.month || (!explanation && !failed)}
+                  onClick={() => {
+                    if (!question.month || (!explanation && !failed)) {
+                      return;
+                    }
+                    setHasMoved(true);
+                    setQuestion({ ...question, month: question.month - 1 });
+                  }}
+                >
+                  Previous month
+                </button>
+                {question.month !== original.month && (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      previousRef.current?.focus();
+                      setQuestion(original);
+                    }}
+                  >
+                    Back to {whenOf(original)}
+                  </button>
+                )}
+              </div>
+            )}
           {failed && tab === 'origin' && (
             <p role="alert">
               The records behind {name} could not be loaded. Close this and try again.
@@ -166,7 +213,13 @@ export function Sheet({ request, onPoint, onClosed }: Props) {
           )}
           {/* It has to be there before the words come, or a screen reader may miss them. */}
           <p className={styles.working} role="status">
-            {isLong && !explanation ? 'Working it out' : ''}
+            {isLong && !explanation ? (
+              'Working it out'
+            ) : explanation && hasMoved && tab === 'origin' ? (
+              <span className={styles.announced}>{whenOf(question)}</span>
+            ) : (
+              ''
+            )}
           </p>
           {explanation && tab === 'origin' && (
             <Origin question={question} what={what} explanation={explanation} />

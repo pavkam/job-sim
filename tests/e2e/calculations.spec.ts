@@ -49,26 +49,48 @@ for (const iso of ['USA', 'DEU', 'IND', 'NGA', 'BRA']) {
         .getByRole('button', { name: /^Where this comes from/ })
         .evaluateAll(nodes => nodes.map(node => node.getAttribute('aria-label') ?? ''));
       let checked = 0;
+      let monthly = 0;
       const skipped: string[] = [];
       for (const name of names) {
         await page.getByRole('button', { name, exact: true }).click();
         const dialog = page.getByRole('dialog').first();
         await expect(dialog).toBeVisible();
-        // A sheet that is still loading would look as if it had no steps, so wait until its text stops changing.
-        let text = await dialog.innerText();
-        for (let tries = 0; tries < 40; tries++) {
-          await page.waitForTimeout(250);
-          const again = await dialog.innerText();
-          if (again === text) {
-            break;
+        // Wait for the worker result itself. The range arrives separately, and doesn't change the calculation.
+        const article = dialog.getByRole('article').first();
+        await expect(article).toBeVisible({ timeout: 60000 });
+        const text = await article.innerText();
+        const calculation = article.getByRole('region', { name: 'Monthly calculation' });
+        if (await calculation.count()) {
+          const answer = await calculation
+            .locator(':scope > ol > li:last-child strong')
+            .innerText();
+          const title = await article.locator(':scope > p').first().innerText();
+          if (NUMBER.test(title) && NUMBER.test(answer)) {
+            const [low, high] = asRange(title);
+            const [lo, hi] = asRange(answer);
+            expect(signed(title), name + ' sign').toBe(signed(answer));
+            expect(
+              low <= hi && lo <= high,
+              name + ' result ' + answer + ' and headline ' + title,
+            ).toBe(true);
+          } else {
+            const total = article.locator('[data-result=true] > span:first-child');
+            if (await total.count()) {
+              await expect(total, name).toHaveText(answer);
+            } else {
+              expect(answer, name).toBe(title);
+            }
           }
-          text = again;
+          monthly++;
         }
         const lines = text
           .split('\n')
           .map(line => line.trim())
           .filter(Boolean);
-        const from = lines.indexOf('How it was worked out');
+        // The monthly equation and the changes since the start both give the answer. Count each only once.
+        const from = lines.indexOf(
+          lines.includes('What changed') ? 'What changed' : 'How it was worked out',
+        );
         // The steps end where the formula under them did, or where the records begin when a sheet has none.
         const end = lines.findIndex(
           (line, i) =>
@@ -175,6 +197,10 @@ for (const iso of ['USA', 'DEU', 'IND', 'NGA', 'BRA']) {
         checked,
         'panels with a calculation that was checked; skipped for having no plain steps: ' +
           skipped.join(' | '),
+      ).toBeGreaterThanOrEqual(8);
+      expect(
+        monthly,
+        'monthly calculations checked against their own results',
       ).toBeGreaterThanOrEqual(8);
       expect(problems()).toEqual([]);
     },

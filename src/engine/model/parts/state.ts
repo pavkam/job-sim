@@ -14,7 +14,7 @@ export function beginStateBooks(
   setting: Setting,
   labour: Labour,
   { benefits }: Households,
-  { dealings, last, raw }: Prices,
+  { dealings, last, raw, materialRate }: Prices,
   { undelivered }: Pick<Output, 'undelivered'>,
 ) {
   const {
@@ -133,6 +133,7 @@ export function beginStateBooks(
         setting.markets?.trade[month],
         raw().gain,
         setting.fund?.releasedAbroad(month),
+        materialRate(),
       );
     },
   };

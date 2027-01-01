@@ -71,6 +71,16 @@ describe('the data rules', () => {
     expect(problems.join()).not.toContain('sector_inputs');
   });
 
+  it('needs mining receipts for each producer and no second share on the world aggregate', () => {
+    const workforce = { ...fact, indicator: 'workforce', unit: 'people' };
+    const problems = findProblems(
+      dataWith({ facts: rows(workforce, { ...workforce, iso3: 'WLD' }) }),
+    );
+    expect(problems).toContain('facts, ABC can be simulated, but has no mining_state_share');
+    expect(problems).not.toContain('facts, WLD can be simulated, but has no mining_state_share');
+    expect(problems).toContain('facts, WLD can be simulated, but has no gdp');
+  });
+
   it('accept a complete record', () => {
     expect(problemsOf({})).toEqual([]);
   });

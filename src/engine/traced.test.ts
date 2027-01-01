@@ -114,3 +114,35 @@ test('an error that a publisher states goes through the formula, and the other n
   expect(shown!.traced.error / line!.value!).toBeCloseTo(0.01, 4);
   expect(shown!.traced.withoutError).toBe(shown!.traced.inputs - 1);
 });
+
+test('changing one starting pay record shows a separate sensitivity, never a published error', async () => {
+  const line = await lineOf('USA');
+  const facts = new Map(line!.facts.map(fact => [fact.key, fact]));
+  const pay = facts.get('average_pay')!;
+  const secondSource = { ...pay.source!, id: 'comparison', publisher: 'Separate survey' };
+  const other = {
+    ...pay,
+    checks: [
+      {
+        check: 'second_source',
+        result: 'differs_open',
+        checkedBy: '',
+        checkedOn: '2026-12-29',
+        note: 'Same year',
+        secondSource,
+        secondValue: pay.value * 1.05,
+        secondYear: pay.year,
+      },
+    ],
+  } as const;
+  const traced = tracePovertyLine(
+    line!.value!,
+    key => (key === 'average_pay' ? other : facts.get(key)),
+    { part: facts.get('tax_at_this_pay')!, behind: [] },
+  )!.traced;
+  const changed = traced.alternatives?.find(row => row.publisher === secondSource.publisher);
+  expect(changed?.value).toBe(pay.value * 1.05);
+  expect(changed!.result / line!.value!).toBeCloseTo(1.05, 4);
+  expect(traced.withoutError).toBe(traced.inputs);
+  expect(traced.error).toBe(0);
+});

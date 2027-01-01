@@ -56,7 +56,7 @@ export function beginEntrants(plan: EntryPlan, months: number, staff: readonly n
       for (const cohort of now) {
         cohort.count *= 1 - replace;
       }
-      if (loss[month]! > 0 && incoming > 0) {
+      if (loss[month] > 0 && incoming > 0) {
         now.push({ since: month, count: incoming });
       }
       let lower = 0;

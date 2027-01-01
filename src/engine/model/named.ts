@@ -1,24 +1,25 @@
 import type { StepId } from '../trace/steps';
 
 /** The recording build replaces these identity functions at the call site. */
-export function equation(_id: StepId, amount: number, _month?: number): number {
-  return amount;
-}
+export const equation: (id: StepId, amount: number, month?: number) => number = (_id, amount) =>
+  amount;
 
-export function recordedFact(
-  _indicator: string,
+export const recordedFact: (
+  indicator: string,
   value: number,
-  _categories: readonly string[],
-): number {
-  return value;
-}
+  categories: readonly string[],
+) => number = (_indicator, value) => value;
 
-export function allocation(
-  _count: number,
-  _weights: readonly number[],
-  _index: number,
+export const allocation: (
+  count: number,
+  weights: readonly number[],
+  index: number,
   assigned: number,
-  _month: number,
-): number {
-  return assigned;
+  month: number,
+) => number = (_count, _weights, _index, assigned) => assigned;
+
+/** A comparison country may run inside the current one. Its intermediate calculations
+ * belong to its own accounts, even if they use the same equations. */
+export function outsideCountry<T>(calculate: T): T {
+  return calculate;
 }

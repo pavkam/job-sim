@@ -3,8 +3,12 @@
 import type { Country, Run, Scenario, Taxonomy } from '../../contract';
 import type { PackedEffect } from '../files';
 import type { Abroad, Simulation } from '../model/simulation';
-import { beginRun } from '../model/run?noted';
+import type { beginRun as ordinary } from '../model/run';
+import { beginRun as compiled } from '../model/run?noted';
 import { record } from './runtime';
+
+// The Vite transform keeps the module's original exports and call signatures.
+const beginRun = compiled as typeof ordinary;
 
 export interface ReplaySetup {
   readonly country: Country;
@@ -35,7 +39,10 @@ export function replay(setup: ReplaySetup, month: number, earnings = false) {
     return earn ? { ...run, earn } : run;
   };
   if (month === 0) {
-    return record(0, () => close(startReplay(setup)));
+    // A prepared country is cached by identity. Neither read an unrecorded setup on a
+    // later click nor keep the recorded starting graph in that cache after this one.
+    const country = { ...setup.country };
+    return record(0, () => close(startReplay({ ...setup, country })));
   }
   const own = startReplay(setup);
   for (let m = 1; m < month; m++) {

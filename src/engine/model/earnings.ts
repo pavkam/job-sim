@@ -142,7 +142,8 @@ const still = (value: number, entries: number): Series => ({
 
 export function beginEarnings(setup: EarningsSetup): Earnings {
   const { country, taxonomy, start, groupPay, groupMarketPay, afterTax } = setup;
-  const own = (id: Parameters<typeof factOf>[1]): number | undefined => factOf(country, id)?.value;
+  const inputs = setup.inputs ?? readFacts(country);
+  const own = inputs.optionalFact;
   const spread = own('pay_spread_within');
   const median = own('pay_median');
   const topTenth = own('pay_top_tenth_from');
@@ -152,7 +153,6 @@ export function beginEarnings(setup: EarningsSetup): Earnings {
    * People who get an old-age pension live on it, not on someone's pay, and the shock doesn't touch it. Everyone else lives from
    * someone at work at the start.
    */
-  const inputs = setup.inputs ?? readFacts(country);
   const pensioners = clamp(
     inputs.or(0, 'population_by_age', '65_plus') * inputs.or(0, 'pension_coverage'),
     0,

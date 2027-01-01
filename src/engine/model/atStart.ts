@@ -89,7 +89,7 @@ export function valuesAtStart(
       debtInterest,
     policyCost: 0,
     budgetBalance: share('government_balance'),
-    debtOwed: equation('startingDebt', share('public_debt')),
+    debtOwed: equation('startingDebt', equation('initialDebtShare', fact('public_debt')) * gdp0),
     publicDebt: fact('public_debt'),
     crimeCost: share('business_crime_cost'),
     insuranceLosses: share('insured_theft_losses'),

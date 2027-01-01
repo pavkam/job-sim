@@ -159,12 +159,14 @@ export function beginPrices(
   const goal = probe?.newRules?.priceGoal;
   // Relative prices abroad are quoted in world goods. The money the country
   // had at the end of the last month converts them to domestic prices once.
+  let materialRate = 1;
   const settleMaterials = (month: number) => {
     if (!trade || !materials || !goods) {
       return;
     }
     const { fall } = trade;
-    const here = 1 / dealings.buysAbroad();
+    materialRate = dealings.buysAbroad();
+    const here = 1 / materialRate;
     current = materials.step({
       fuel: fall.fuel[month]! * here,
       metals: fall.metals[month]! * here,
@@ -240,6 +242,7 @@ export function beginPrices(
     kindPrices,
     goods,
     raw: () => current,
+    materialRate: () => materialRate,
     rawOrders: materialsHere && {
       mining: taxonomy.sectors.findIndex(({ id }) => id === 'mining'),
       farming: taxonomy.sectors.findIndex(({ id }) => id === 'agri'),

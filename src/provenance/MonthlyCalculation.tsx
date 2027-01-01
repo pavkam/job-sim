@@ -4,16 +4,22 @@ import {
   type CalculationStep,
   type CalculationTerm,
   type Explanation,
+  type FactRecord,
+  type MetricId,
 } from '../contract';
 import { sayWhole } from '../design/values';
 import type { Simulated } from './chain';
 import { rangeIn } from './sure';
 import { useSure } from './useSure';
-import { said100, sayValue } from './words';
+import { SourceLink } from './SourceLink';
+import { onOwnScale, QUALITY_WORDS, said100, sayValue } from './words';
 import styles from './Traced.module.css';
 
-function numberIn({ value, unit }: CalculationTerm): string {
+function numberIn({ value, unit }: CalculationTerm, id: MetricId | undefined): string {
   const fine = (amount: number) => amount.toLocaleString('en-US', { maximumSignificantDigits: 6 });
+  if (id === 'gini' && unit === 'share') {
+    return fine(100 * value);
+  }
   if (unit === 'ratio') {
     return fine(value);
   }
@@ -21,13 +27,28 @@ function numberIn({ value, unit }: CalculationTerm): string {
     return fine(value * 100) + '%';
   }
   if (unit === 'index') {
-    return fine(value * 100);
+    return fine(value * 100) + (onOwnScale(id) ? '%' : '');
   }
   return sayValue(value, unit, undefined);
 }
 
 /** The same arithmetic in words and with the inputs inserted. Numbers are never evaluated as code. */
-function Step({ row }: { readonly row: CalculationStep }) {
+function Step({
+  row,
+  id,
+  facts,
+}: {
+  readonly row: CalculationStep;
+  readonly id?: MetricId | undefined;
+  readonly facts: readonly FactRecord[];
+}) {
+  const sources = row.terms.flatMap(term => {
+    if (!term.fact) {
+      return [];
+    }
+    const match = facts.find(r => r.key === term.fact && r.value === term.value);
+    return match ? [{ term, match }] : [];
+  });
   const render = (numbers: boolean) =>
     row.formula
       .map(token => {
@@ -38,7 +59,7 @@ function Step({ row }: { readonly row: CalculationStep }) {
         if (!numbers) {
           return term.name;
         }
-        const printed = numberIn(term);
+        const printed = numberIn(term, id);
         return term.value < 0 ? '(' + printed + ')' : printed;
       })
       .join('');
@@ -47,9 +68,20 @@ function Step({ row }: { readonly row: CalculationStep }) {
       <span>
         {row.name} {row.rule && <small className={styles.rule}>{row.rule}</small>}
       </span>
-      <strong>{sayValue(row.value, row.unit, undefined)}</strong>
+      <strong>{sayValue(row.value, row.unit, id)}</strong>
       <span className={styles.formula}>{render(false)}</span>
       <span className={styles.numbers}>{render(true)}</span>
+      {sources.map(({ term, match }) => (
+        <span className={styles.operand} key={match.key}>
+          {term.name} · {QUALITY_WORDS[match.quality]}, {match.year}
+          {match.source && (
+            <>
+              {' '}
+              · <SourceLink source={match.source} short />
+            </>
+          )}
+        </span>
+      ))}
     </li>
   );
 }
@@ -96,7 +128,7 @@ function MonthlyRange({ question, explanation }: Omit<Props, 'calculation'>) {
 export function MonthlyCalculation({ question, explanation, calculation }: Props) {
   const { steps, note, example, world } = calculation;
   return (
-    <section className={styles.monthly}>
+    <section className={styles.monthly} aria-label="Monthly calculation">
       <h3>How it was worked out</h3>
       <p>{note}</p>
       {world && (
@@ -108,14 +140,14 @@ export function MonthlyCalculation({ question, explanation, calculation }: Props
       )}
       <ol className={styles.steps}>
         {steps.map(row => (
-          <Step key={row.name} row={row} />
+          <Step key={row.name} row={row} id={said100(question)} facts={explanation.facts} />
         ))}
       </ol>
       {example && (
         <details>
           <summary>How the tax brackets enter one group’s bill</summary>
           <ol className={styles.steps}>
-            <Step row={example} />
+            <Step row={example} facts={explanation.facts} />
           </ol>
         </details>
       )}

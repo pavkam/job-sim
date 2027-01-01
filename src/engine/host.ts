@@ -307,6 +307,7 @@ export function createHost(load: Load, saved?: SavedStory): Host {
       ]);
       const explanation = explainRun(country, result, question, effects, sources);
       if (
+        !question.calculation ||
         explanation.traced ||
         explanation.value === undefined ||
         question.month < 0 ||
@@ -350,9 +351,11 @@ export function createHost(load: Load, saved?: SavedStory): Host {
         return {
           ...explanation,
           limits: [
-            ...explanation.limits,
+            explanation.limits,
             'The monthly calculation could not be loaded. The original result is shown.',
-          ],
+          ]
+            .filter(Boolean)
+            .join(' '),
         };
       }
       return explanation;

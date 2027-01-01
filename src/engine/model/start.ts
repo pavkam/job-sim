@@ -8,6 +8,7 @@ import {
   type Country,
   type Taxonomy,
 } from '../../contract';
+import { equation } from './named';
 import { farmMix, type Farms } from './farmMix';
 import { readFacts, type ReadFacts } from './readFacts';
 import { RENT, SPENDING_KINDS } from '../spendingKinds';
@@ -156,16 +157,22 @@ export function prepare(
   const inputs = readFacts(country);
   const farms = mix === undefined ? undefined : farmMix(inputs, mix);
   const { optionalFact, need: fact } = inputs;
-  const total = Math.round(fact('workforce'));
-  const unemployed = Math.round(total * fact('unemployment_rate'));
+  const total = equation('labourForce', Math.round(equation('workforceSurvey', fact('workforce'))));
+  const unemployed = equation(
+    'lookingAtStart',
+    Math.round(total * equation('initialUnemployment', fact('unemployment_rate'))),
+  );
   const onBenefits = Math.round(unemployed * fact('benefit_coverage'));
   const jobs = shareOut(
     GROUP_IDS.map(id => fact('employment_by_group', id)),
     total - unemployed,
   );
-  const working = total - unemployed;
-  const gdp = fact('gdp');
-  const labourIncome = fact('labour_share') * gdp;
+  const working = equation('initialWorkers', total - unemployed);
+  const gdp = equation('initialGdp', fact('gdp'));
+  const labourIncome = equation(
+    'initialIncome',
+    equation('initialLabourShare', fact('labour_share')) * gdp,
+  );
   // Most farmers work for themselves and can't earn more than their work makes, compared with everybody's. The tables do the same.
   const [made, farmed] = [
     optionalFact('sector_value_added', 'agri'),
@@ -249,7 +256,10 @@ export function prepare(
     onBenefits,
     noIncome: unemployed - onBenefits,
     income,
-    payPart: fact('average_pay') / (labourIncome / working),
+    payPart: equation(
+      'initialWagePart',
+      equation('observedPay', fact('average_pay')) / (labourIncome / working),
+    ),
     labourIncome,
     taxOnPay,
     afterTax,

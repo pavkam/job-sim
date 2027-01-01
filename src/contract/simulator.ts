@@ -100,6 +100,8 @@ export type Question =
   /** A number out of a run at a month. `inWorld` when it is shown as part of a world run. */
   | {
       readonly kind: 'simulated';
+      /** Replay just the figure the reader opened. Other questions may follow many causes or collect records. */
+      readonly calculation?: true;
       readonly scenario: Scenario;
       readonly inWorld?: Iso3;
       readonly month: number;
@@ -178,6 +180,8 @@ export interface Traced {
 }
 
 export interface CalculationTerm {
+  /** Present only for an operand read directly from this country's data. */
+  readonly fact?: FactKey;
   readonly name: string;
   readonly value: number;
   readonly unit: Unit;

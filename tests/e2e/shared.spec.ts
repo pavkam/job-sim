@@ -38,11 +38,18 @@ function whereDifferent(a: string, b: string) {
   );
 }
 
-/** The range ("less sure") is worked out once, a few seconds after the run arrives. */
+// The range key also exists while it is hidden. Wait for the final buyers, then the
+// visible range belonging to that run, before comparing it with a different browser.
 async function rangeReady(page: Page) {
-  await expect(page.locator('main').first())
-    .toContainText(/\b(less|more) sure\b/, { timeout: 40_000 })
-    .catch(() => undefined);
+  await expect(
+    page.getByText('Still working out what other countries buy.', { exact: false }),
+  ).toBeHidden({ timeout: 120000 });
+  await expect(page.getByText(/only a rough estimate|buyers abroad are unavailable/)).toHaveCount(
+    0,
+  );
+  await expect(page.getByRole('button', { name: 'less sure', exact: true })).toBeVisible({
+    timeout: 120000,
+  });
 }
 
 async function pause(page: Page) {
@@ -78,6 +85,12 @@ test('a shared link shows the same run in another browser', async ({ browser }) 
   await other.goto(link);
   await other.getByRole('slider', { name: 'Month' }).waitFor({ timeout: 90_000 });
   await pause(other);
+  // Only the guest has this banner. It takes a row away from the canvas and changes
+  // how many people a mark represents. Compare every word, including its scale, at equal heights.
+  const banner = other.getByRole('status').filter({ hasText: 'This link shows' });
+  await expect(banner).toContainText('someone’s own scenario');
+  await banner.getByRole('button', { name: 'Close' }).click();
+  await expect(banner).toBeHidden();
   await rangeReady(other);
   const guestA = await screen(other, 24);
   expect(

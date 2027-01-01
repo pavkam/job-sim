@@ -1,5 +1,6 @@
 import { expect, test } from 'vitest';
 import type { CheckRecord, FactRecord, SourceRecord } from '../contract';
+import { sourceGap } from '../contract/sourceGap';
 import { checkLines, compare, mainCheck, rangeWords, sentence, yearOf } from './checks';
 
 const source = (id: string, title = id): SourceRecord => ({
@@ -299,4 +300,56 @@ test('a check of a number that was changed since says so and hides behind nothin
   // Somebody else has looked at the number that stands here now.
   const now = check({ check: 'source_reread' });
   expect(mainCheck(checkLines(record([none, old, now], months))).sign).toBe('agrees');
+});
+
+test('takes the largest comparable difference, independent of check order and excludes repetitions of one survey', () => {
+  const basis = { value: 100, source: un };
+  const largest = check({ secondValue: 109, secondSource: imf, result: 'differs_open' });
+  const small = check({ secondValue: 99, secondSource: source('other') });
+  const comparisons = [
+    small,
+    largest,
+    check({ secondValue: 150, secondSource: imf, secondYear: 2024 }),
+    check({ secondValue: 150, secondSource: imf, note: 'Second source year 2024' }),
+    check({ secondValue: 150, secondSource: source('un_other', 'United Nations') }),
+    check({ secondValue: 150, secondSource: imf, note: 'A reprint of the same survey.' }),
+    check({ secondValue: 150, secondSource: imf, note: 'Different definition of income' }),
+    check({ secondValue: 150, secondSource: imf, comparedValue: 110 }),
+    check({ secondValue: 150, secondSource: imf, result: 'differs_explained' }),
+    check({ secondValue: 150, secondSource: source('team', 'If AI Works') }),
+  ];
+  const found = sourceGap(record(comparisons, basis));
+  expect(found).toMatchObject({ source: imf, other: 109, difference: 9, size: { in: '%' } });
+  expect(sourceGap(record([...comparisons].reverse(), basis))).toEqual(found);
+  expect(sourceGap(record([largest], { ...basis, quality: 'estimated' }))).toBeUndefined();
+  expect(
+    sourceGap(
+      record([largest], {
+        ...basis,
+        error: { low: 95, high: 105, covers: 0.9, locator: 'Survey' },
+      }),
+    ),
+  ).toBeUndefined();
+  expect(sourceGap(record([largest], { ...basis, indicator: 'tax_revenue' }))).toBeUndefined();
+  expect(
+    sourceGap(record([check({ secondValue: 100, secondSource: imf })], basis)),
+  ).toBeUndefined();
+});
+
+test('scales percentages to shares for comparison and never substitutes an unscaled percentage', () => {
+  const basis = { value: 0.25, source: un, unit: 'share', indicator: 'unemployment_rate' } as const;
+  const other = check({
+    secondSource: imf,
+    secondValue: 27,
+    differencePct: 2,
+    note: 'Percentage points',
+  });
+  const found = sourceGap(record([other], basis));
+  expect(found?.other).toBe(0.27);
+  expect(found?.size.in).toBe('points');
+  expect(found?.size.amount).toBeCloseTo(2);
+  expect(sourceGap(record([check({ secondSource: imf, secondValue: 27 })], basis))).toBeUndefined();
+  expect(
+    sourceGap(record([check({ secondSource: imf, secondValue: 27, differencePct: 2675 })], basis)),
+  ).toBeUndefined();
 });

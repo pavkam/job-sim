@@ -180,7 +180,11 @@ export function sourceGap(record: FactRecord): SourceGap | undefined {
       theirs === undefined ||
       !Number.isFinite(theirs) ||
       !Number.isFinite(size.amount) ||
-      (isShare(record) && Math.abs(theirs) > 1 && check.differencePct === undefined)
+      // A recorded difference can also match an unconverted percentage. A part
+      // of a whole cannot exceed one. A ratio to GDP can.
+      (Math.abs(theirs) > 1 &&
+        (record.unit === 'share' ||
+          (record.unit === 'share_of_gdp' && check.differencePct === undefined)))
     ) {
       continue;
     }

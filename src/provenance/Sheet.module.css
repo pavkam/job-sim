@@ -170,3 +170,33 @@
   flex: none;
   overflow: visible;
 }
+
+.months {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0 var(--space-2);
+  margin-top: calc(-1 * var(--space-1));
+  margin-bottom: var(--space-1);
+}
+.months button {
+  min-height: var(--target);
+  background: none;
+  padding: 0;
+  border: 0;
+  font-size: var(--text-s);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+.announced {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.months button[aria-disabled='true'] {
+  text-decoration: none;
+  color: var(--ink-soft);
+}

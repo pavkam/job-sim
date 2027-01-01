@@ -35,7 +35,9 @@ const amount = (name: string, value: Value, unit: Unit): CalculationTerm => ({
 
 function definition(name: StepId, value: Value): CalculationTerm {
   const [title, unit] = STEPS[name];
-  return amount(title, value, unit);
+  const operand = value instanceof Note && value.operation === 'equation' ? value.terms[0] : value;
+  const fact = operand instanceof Note && operand.operation === 'fact' ? operand.key : undefined;
+  return { ...amount(title, value, unit), ...(fact && { fact }) };
 }
 
 export function rowOf(step: Note): CalculationStep | undefined {
@@ -56,6 +58,20 @@ export function rowOf(step: Note): CalculationStep | undefined {
     }
     const parts: Tokens[] = [];
     for (const arg of value.terms) {
+      // A printed limit must use the same scale as the components on the other side.
+      if (
+        (value.operation === 'Math.min' || value.operation === 'Math.max') &&
+        typeof arg === 'number' &&
+        (arg === 0 || arg === 1) &&
+        (step.name === 'worry' ||
+          step.name === 'gini' ||
+          step.name === 'mortgageDefaults' ||
+          step.name === 'badLoans')
+      ) {
+        terms.push(amount(arg === 1 ? 'Upper limit' : 'Lower limit', arg, STEPS[step.name][1]));
+        parts.push([terms.length - 1]);
+        continue;
+      }
       const printed = text(arg, depth + 1);
       if (!printed) {
         return undefined;
@@ -69,6 +85,9 @@ export function rowOf(step: Note): CalculationStep | undefined {
     if (op in symbol) {
       const operation = [...parts[0]!, symbol[op as keyof typeof symbol], ...parts[1]!];
       return depth ? ['(', ...operation, ')'] : operation;
+    }
+    if (op === 'Math.round') {
+      return ['round(', ...parts[0]!, ')'];
     }
     if (op === 'Math.floor' || op === 'Math.ceil') {
       return [op === 'Math.floor' ? 'round down(' : 'round up(', ...parts[0]!, ')'];
@@ -267,7 +286,10 @@ export function describe(
           : accounts('debtOwed', 'Debt owed', 'usd', 'C12'),
       );
     } else {
-      steps.push(accounts('debtOwed', 'Debt owed', 'usd', 'C12'));
+      include('startingDebt');
+      if (!steps.length) {
+        steps.push(accounts('debtOwed', 'Debt owed', 'usd', 'C12'));
+      }
     }
   };
   if (figure.of === 'metric') {
@@ -283,7 +305,7 @@ export function describe(
       case 'resentment':
       case 'gini':
         include(figure.id);
-        note = 'The calculation keeps the answer within the possible range from zero to one.';
+        note = 'The calculation keeps the answer within the limits of the scale.';
         break;
       case 'bankLosses':
         include('lostOnLoans');
@@ -294,7 +316,15 @@ export function describe(
         note =
           'The wage share converts the full cost of work to the pay people see before tax. A change in prices affects what that pay buys.';
         if (month === 0) {
-          include('startingPay');
+          include(
+            'lookingAtStart',
+            'initialWorkers',
+            'initialIncome',
+            'initialWagePart',
+            'startingPay',
+          );
+          note =
+            'The starting pay comes from the country’s records. We divide it by labour income per worker to find the wage share used in later months. People are counted in whole numbers.';
         } else {
           include('payPerWorker', 'quotedPay', 'pricesPay');
           const quote = named.get('quotedPay');
@@ -416,7 +446,7 @@ export function describe(
       }
       note = middle
         ? 'Half of the people at work earn less and half earn more. The starting figure follows the survey. Its change follows the middle of the simulated wages.'
-        : 'One person in ten earns more. The starting cutoff follows the survey and moves with the simulated cutoff.';
+        : 'The highest paid 10% earn more. The starting cutoff follows the survey and moves with the simulated cutoff.';
     }
   } else if (figure.of === 'money') {
     if (figure.id === 'priceLevel') {
@@ -426,6 +456,13 @@ export function describe(
     } else if (figure.id === 'policyRate') {
       include('interest');
       note = 'The lower limit applies after the bank responds to prices and employment.';
+      if (!steps.length && run.money?.policyRate) {
+        steps.push(account(run.money.policyRate, month, title, unit, 'C9'));
+        note =
+          month === 0
+            ? 'The starting interest rate is the rate in force before the shock.'
+            : 'The bank’s rate includes the changes since the start.';
+      }
     } else {
       const series = run.money?.kinds?.[figure.id];
       if (series) {

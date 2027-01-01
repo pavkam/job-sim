@@ -4,9 +4,12 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { emptyScenario, factOf, type MetricId, type Run } from '../../contract';
+import { emptyScenario, factOf, yearCount, type MetricId, type Run } from '../../contract';
 import { keptByOwners, lendingOf, wherePayGoes, type BoughtAtStart } from '../accounts';
-import { simulate } from '../model/run';
+import { MATERIALS, netOf } from '../commodities';
+import { beginRun, simulate } from '../model/run';
+import type { Abroad } from '../model/simulation';
+import { sumOfWorth } from '../model/worth';
 import { TAXONOMY } from '../taxonomy';
 import { aiStory, apart, openProofs, told, type Case } from './cases';
 
@@ -69,6 +72,93 @@ describe('where lost pay goes', () => {
 });
 
 describe('what a country lends', () => {
+  it('H18 what companies, the state and people lose or gain is what trade does, in every month', async () => {
+    for (const where of ['SAU', 'NOR', 'CHL', 'IND', 'JPN']) {
+      const country = await library.country(where);
+      const scenario = emptyScenario(where, 2027, 2032);
+      const months = yearCount(scenario) * 12;
+      const falls = (most: number) =>
+        Float64Array.from({ length: months + 1 }, (_, m) => most * Math.min(1, m / 24));
+      const net = netOf(country);
+      const fall = { fuel: falls(0.3), metals: falls(0.2), food: falls(0.1) };
+      const abroad: Abroad = {
+        exportsLost: new Float64Array(months + 1),
+        materials: {
+          net,
+          fall,
+          prices: {
+            fuel: fall.fuel.map(value => 1 - value),
+            metals: fall.metals.map(value => 1 - value),
+            food: fall.food.map(value => 1 - value),
+          },
+        },
+      };
+      const steps = beginRun(country, scenario, await library.effects(), TAXONOMY, abroad);
+      const inOwnMoney = new Float64Array(months + 1).fill(1);
+      for (let month = 1; month <= months; month++) {
+        const previous = steps.worthNow();
+        inOwnMoney[month] =
+          1 / Math.exp(sumOfWorth({ ...previous, prices: 0 }) + (previous.pricesApart ?? 0));
+        steps.step(month);
+      }
+      const run = steps.finish();
+      const [owned, bought] = [await abroadOf(where), await boughtIn(where)];
+      const { gdp, labourIncome, profits } = run.metrics;
+      const goods = run.materials!;
+      if (where === 'NOR') {
+        expect(run.fund?.rule).toBe('part of fund');
+        expect(run.fund!.holdsLess[months]).toBeGreaterThan(0);
+        expect(run.fund!.goesInLess[months]).toBeGreaterThan(0);
+        expect(run.fund!.comesOutMore[months]).toBeLessThan(0);
+      }
+      const m = firstMonth(run, k => {
+        const { lost, ...parts } = wherePayGoes(run, k, owned);
+        const kept = Object.values(parts).reduce((a, b) => a + b, 0);
+        const lent = lendingOf(run, k, bought);
+        const gone = Object.values(lent.nobodyGets).reduce((a, b) => a + b, 0);
+        const byCause = (id: 'profits' | 'taxRevenue', cause: string) =>
+          run.metrics[id].causes.find(one => one.id === cause)?.values[k] ?? 0;
+        const byMoney = byCause('profits', 'moneys');
+        const companies = byCause('profits', 'materials') + byCause('profits', 'makers');
+        const trade =
+          -MATERIALS.reduce((sum, id) => sum + net[id] * fall[id][k]!, 0) * inOwnMoney[k]!;
+        const near = (a: number, b: number) => apart(a, b, gdp.baseline) < EXACT;
+        const fund = run.fund;
+        if (fund) {
+          const moved = fund.goesInLess[k]! + fund.comesOutMore[k]!;
+          const release = causeOf(run, 'budgetBalance', 'fund', k);
+          if (
+            fund.size[k]! < 0 ||
+            !near(release, moved) ||
+            !near(fund.holdsLess[k]! - fund.holdsLess[k - 1]!, (moved + fund.earnsLess[k]!) / 12) ||
+            !near(
+              fund.budgetFeels[k]!,
+              run.metrics.budgetBalance.baseline - run.metrics.budgetBalance.values[k]!,
+            )
+          ) {
+            return false;
+          }
+        }
+        return (
+          near(goods.net[k]!, trade) &&
+          near(goods.usersSave[k]! - goods.makersLose[k]! - goods.stateLoses[k]!, trade) &&
+          near(goods.stateLoses[k]!, -byCause('taxRevenue', 'materials')) &&
+          near(companies + byCause('taxRevenue', 'materials'), trade) &&
+          near(
+            labourIncome.values[k]! + profits.values[k]! - companies - byMoney,
+            gdp.values[k]!,
+          ) &&
+          near(kept, lost) &&
+          near(lent.households + lent.state + gone, lent.abroad)
+        );
+      });
+      expect(m, where).toBe(-1);
+      expect(run.metrics.budgetBalance.values[months], where).not.toBe(
+        run.metrics.budgetBalance.baseline,
+      );
+    }
+  });
+
   // Identity: income less spending, summed over everyone here, is what is sold abroad less what is bought there. It joins GDP by
   // income (C7), GDP by spending (C8) and the books of the state (C11), so a payment with one side only shows here.
   it('H16 what everyone here lends is what is lent abroad, but for the payments nobody gets', async () => {

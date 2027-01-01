@@ -71,6 +71,18 @@ interface Recorder {
 
 let active: Recorder | undefined;
 
+export function outsideCountry<A extends unknown[], R>(calculate: (...args: A) => R) {
+  return (...args: A): R => {
+    const current = active;
+    try {
+      active = undefined;
+      return calculate(...args);
+    } finally {
+      active = current;
+    }
+  };
+}
+
 export function record<T>(month: number, calculate: () => T) {
   const prior = active;
   const recorder: Recorder = { named: new Map(), month, made: 0 };
@@ -102,7 +114,7 @@ export function allocation(
   assigned: Value,
   month: Value,
 ): Value {
-  if (!active || numberOf(month) !== active.month) {
+  if (numberOf(month) !== active?.month) {
     return assigned;
   }
   const i = numberOf(index);
@@ -173,8 +185,9 @@ export function update(
 
 type MathFunction = (...args: number[]) => number;
 const maths = Math as unknown as Record<string, MathFunction | number>;
-export const math: Record<string, number | ((...args: Value[]) => Value)> = Object.fromEntries(
-  Object.getOwnPropertyNames(Math).map(key => {
+type RecordedMath = number | ((...args: Value[]) => Value);
+export const math: Record<string, RecordedMath> = Object.fromEntries(
+  Object.getOwnPropertyNames(Math).map((key): [string, RecordedMath] => {
     const fn = maths[key]!;
     if (typeof fn !== 'function') {
       return [key, fn];

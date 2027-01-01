@@ -49,8 +49,12 @@ const record = (checks: readonly CheckRecord[]): FactRecord => ({
 test('a record lists its properties, and each check with its source, value and year', () => {
   render(<RecordEntry record={record([second, range('2026-12-29'), range('2026-12-29')])} />);
   const names = screen.getAllByRole('term', { hidden: true }).map(term => term.textContent);
-  expect(names).toEqual(['Source', 'Place in it', 'Year', 'Read on', 'Licence']);
-  expect(screen.getByRole('link', { name: 'IMF', hidden: true })).toBeDefined();
+  expect(names).toEqual(['Source', 'Place in it', 'Margin of error', 'Year', 'Read on', 'Licence']);
+  expect(screen.getByText(/No published margin of error/)).toBeDefined();
+  expect(screen.getByText(/No confidence level follows/)).toBeDefined();
+  const imf = screen.getAllByRole('link', { name: 'IMF', hidden: true });
+  expect(imf).toHaveLength(2);
+  expect(imf.every(link => link.getAttribute('href') === second.secondSource?.url)).toBe(true);
   expect(screen.getByText('Agrees: 1 percentage point higher than ours.')).toBeDefined();
   expect(screen.getByText('21%')).toBeDefined();
   expect(screen.getAllByText('Between 0 and 100%.')).toHaveLength(1);
