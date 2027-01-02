@@ -1,4 +1,4 @@
-/** What each publisher asks of those who use its numbers, as checked between 29 December 2026 and 1 January 2027. docs/research/licences.md has the details. */
+/** What each publisher asks of those who use its numbers, as checked between 29 December 2026 and 2 January 2027. docs/research/licences.md has the details. */
 import type { SourceUse } from './file';
 
 export interface Terms {
@@ -388,6 +388,18 @@ export const TERMS: readonly Terms[] = [
     asks: 'We cite the guide for the rates and allowances. Its tables and text stay with the publisher.',
     credit: 'National Treasury and South African Revenue Service, Budget tax guide, May 2025',
     note: 'We used the figures to check the tax calculation and to work out contributions on pay.',
+  },
+  {
+    id: 'yuan-payments',
+    name: 'Yuan payments for goods trade',
+    publisher:
+      /^(?:Soochow Securities, quoting the Chinese settlement statistics|China Daily Asia, reporting the same aggregate)$/,
+    licence: 'Individual figure from two reports',
+    asks: 'We cite one finding and leave the reports and tables with the publishers.',
+    credit: 'Soochow Securities, section 2.3, page 9, and China Daily Asia, 7 January 2026, page 1',
+    changed:
+      'We use the share paid in yuan to estimate what share of invoices was in yuan in each direction.',
+    note: 'Both reports give the same figure for exports and imports together.',
   },
   {
     id: 'us',

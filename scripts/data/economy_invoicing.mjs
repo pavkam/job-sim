@@ -8,7 +8,7 @@ import { mkdirSync } from 'node:fs';
 import { toCsv } from './lib/csv.mjs';
 import { donors, median } from './lib/fill.mjs';
 import { readXlsx } from './lib/office.mjs';
-import { pdfText, quoteFrom } from './lib/pdf.mjs';
+import {locator,method as chinaMethod,noteFor,reports,settlement} from './lib/yuan-settlement.mjs';
 import { curl } from './lib/download.mjs';
 import { existsSync, readFileSync, readTable, readdirSync, save, writeFileSync } from './lib/tables.mjs';
 
@@ -24,7 +24,6 @@ const get = (name, url) => {
   return path;
 };
 const DATA = 'https://globalcurrenciesdatabase.com/wp-content/uploads/2025/09/16.-Patterns-of-invoicing-currency-in-global-trade-in-a-fragmenting-world-economy.xlsx';
-const PBC = 'https://www.pbc.gov.cn/en/3688241/3688636/3828468/5624529/2025123116494089198/2025123116480428858.pdf';
 const EU = 'https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/ext_lt_invcur?format=JSON&lang=EN&sinceTimePeriod=2023';
 
 const SIDES = [
@@ -88,8 +87,7 @@ for (const [k, v] of Object.entries(json.value)) {
   }
 }
 const ISO2 = { AUT: 'AT', BEL: 'BE', BGR: 'BG', HRV: 'HR', CYP: 'CY', CZE: 'CZ', DNK: 'DK', EST: 'EE', FIN: 'FI', FRA: 'FR', DEU: 'DE', GRC: 'EL', HUN: 'HU', IRL: 'IE', ITA: 'IT', LVA: 'LV', LTU: 'LT', LUX: 'LU', MLT: 'MT', NLD: 'NL', POL: 'PL', PRT: 'PT', ROU: 'RO', SVK: 'SK', SVN: 'SI', ESP: 'ES', SWE: 'SE' };
-quoteFrom(pdfText(get('pboc_rmb_2025.pdf', PBC)), 'The central bank of China', 'accounting for 27.2% of the total cross-border settlement of trade in goods during the same period');
-const YUAN = 0.272;
+const YUAN = settlement.share;
 
 const facts = [];
 const checks = [];
@@ -185,11 +183,11 @@ for (const s of SIDES) {
     put(iso3, s.indicator, parts, {
       year: china ? '2024' : '2023',
       source_id: china ? 'pboc_rmb_2025' : 'invoicing_2025',
-      locator: china ? 'Part one, section I, Trade in goods: 27.2% of the settlement in 2024' : 'median of ' + from.d.length + ' countries: ' + from.label,
+      locator: china ? locator : 'median of ' + from.d.length + ' countries: ' + from.label,
       quality: 'estimated',
       method_id: china ? 'm_billed_china' : 'm_billed_fill',
       note: china
-        ? 'Very unsure. China publishes only how much of its trade in goods is paid in yuan, 27.2% in 2024, exports and imports together. How the rest is shared among dollars, euros and others is taken from similar countries.'
+        ? noteFor(s.word)
         : 'Trade in goods. No figure for this country was found: this is what is usual in similar ones.' + (own ? ' Its own money is the ' + (own === 'EUR' ? 'euro.' : 'US dollar.') : ''),
     });
     for (const category of Object.keys(parts)) {
@@ -203,14 +201,14 @@ out('facts', ['iso3', 'indicator', 'category', 'value', 'unit', 'year', 'source_
 out('checks', ['iso3', 'indicator', 'category', 'check', 'second_source_id', 'second_value', 'difference_pct', 'result', 'checked_by', 'checked_on', 'note', 'second_year'], checks);
 out('sources', ['source_id', 'title', 'publisher', 'url', 'accessed', 'licence'], [
   { source_id: 'invoicing_2025', title: 'Patterns of invoicing currency in global trade in a fragmenting world economy, data set of 29 August 2025, by E. Boz, A. Brüggen, C. Casas, G. Georgiadis, G. Gopinath and A. Mehl', publisher: 'Global Currencies Database', url: 'https://globalcurrenciesdatabase.com/publications-datasets/', accessed: READ, licence: 'CC BY-NC-SA 4.0' },
-  { source_id: 'pboc_rmb_2025', title: 'RMB Internationalization Report 2025', publisher: "People's Bank of China", url: PBC, accessed: READ, licence: 'quoted for a single figure' },
+  ...reports,
   { source_id: 'eurostat_invoicing', title: 'Trade shares by invoicing currency', publisher: 'Eurostat', url: 'https://ec.europa.eu/eurostat/databrowser/view/ext_lt_invcur/default/table', accessed: READ, licence: 'Reuse allowed with the source named' },
 ]);
 const WHY = 'The money on the bill decides who feels a change of the exchange rate. When a country sells in dollars and its own money falls, each sale brings in more of its own money, while buyers abroad see the same price. What it buys in dollars gets dearer at home at once.';
 out('methods', ['method_id', 'title', 'explanation', 'formula', 'inputs'], [
   { method_id: 'm_billed_other', title: 'What trade is billed in', explanation: WHY + '\n\nThe data set gives the shares of the dollar, the euro and the own money, from customs offices, central banks and statistical offices. What is left to 100% is other money. Where a country does not report the share of its own money, it sits in the rest, and the note says so.', formula: 'other = 1 - dollar - euro - own money', inputs: 'exports_billed_in; imports_billed_in' },
   { method_id: 'm_billed_fill', title: 'What trade is billed in, from similar countries', explanation: WHY + '\n\nFor this country no figure was found. We take the middle value of countries in the same region and with the same income level, at least four, else of all with that income level, and scale the shares so that they add up to 100%. Countries whose own money is the dollar or the euro are left out, as they bill far more in it. A country that uses the euro is filled from other euro countries. Where the dollar is the own money, the share that others bill in theirs is added to the dollar.', formula: 'share of a currency = median over similar countries; scaled to sum 1', inputs: 'exports_billed_in; imports_billed_in' },
-  { method_id: 'm_billed_china', title: "What China's trade is billed in", explanation: WHY + "\n\nChina does not publish the money on its bills, only the money in which trade in goods is paid: 27.2% in yuan in 2024, exports and imports together, says its central bank. Paid and billed are nearly the same thing, but not always. The rest is split among dollars, euros and others as in similar countries. China is never used to fill the gaps of others.", formula: 'yuan = 0.272; others = (1 - 0.272) * share in similar countries / their sum', inputs: 'exports_billed_in; imports_billed_in' },
+  chinaMethod,
 ]);
 const by = {};
 for (const c of checks) {

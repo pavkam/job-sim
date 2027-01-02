@@ -4214,11 +4214,11 @@ export const invoicing2025 = source({
 });
 export const pbocRmb2025 = source({
   id: 'pboc_rmb_2025',
-  title: 'RMB Internationalization Report 2025',
-  publisher: "People's Bank of China",
-  url: 'https://www.pbc.gov.cn/en/3688241/3688636/3828468/5624529/2025123116494089198/2025123116480428858.pdf',
-  read: '2026-12-30',
-  licence: 'quoted for a single figure',
+  title: 'RMB settlement of cross-border trade in goods, section 2.3, page 9',
+  publisher: 'Soochow Securities, quoting the Chinese settlement statistics',
+  url: 'https://pdf.dfcfw.com/pdf/H3_AP202601151817055319_1.pdf?1768503957000.pdf=#page=9',
+  read: '2027-01-02',
+  licence: 'One published aggregate with attribution. Both reports repeat the same statistic.',
 });
 export const eurostatInvoicing = source({
   id: 'eurostat_invoicing',
@@ -10602,6 +10602,14 @@ export const chinaBankLaw = source({
   url: 'http://www.npc.gov.cn/zgrdw/englishnpc/Law/2007-12/12/content_1383712.htm',
   read: '2026-12-31',
   licence: 'quoted for single findings, single sentences of an official text',
+});
+export const chinaDailyRmb = source({
+  id: 'china_daily_rmb',
+  title: 'RMB settlement in goods trade, 7 January 2026, page 1',
+  publisher: 'China Daily Asia, reporting the same aggregate',
+  url: 'https://www.chinadailyasia.com/upload/main/pdf/2026/01/07/82e77a0739896650f54796c88e69360b.pdf#page=1',
+  read: '2027-01-02',
+  licence: 'One published aggregate with attribution. Both reports repeat the same statistic.',
 });
 export const chinaHealthBulletin2023 = source({
   id: 'china_health_bulletin_2023',

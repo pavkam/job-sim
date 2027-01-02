@@ -48,6 +48,26 @@ describe('what a script of research puts into model/', () => {
     const after = rowsAfter(rows, { by: 'someone', mine, facts: changed() });
     expect(outdated(rows, after)[0]).toContain('looked at the old number');
     expect(outdated(rows, rows)).toEqual([]);
+    const current = changed().find(c => c.iso3 === 'BRA')!;
+    const sample = after.checks!.find(
+      ({ cells }) => mine(cells) && cells.iso3 === 'BRA' && cells.seen_value,
+    )!;
+    const fresh = {
+      ...sample,
+      cells: {
+        ...sample.cells,
+        checked_by: 'just updated',
+        seen_value: current.value!,
+        seen_year: current.year!,
+      },
+    };
+    expect(outdated(rows, { ...after, checks: [...after.checks!, fresh] })).toEqual(
+      outdated(rows, after),
+    );
+    const prior = { ...fresh, cells: { ...fresh.cells, seen_year: '1900' } };
+    expect(outdated(rows, { ...after, checks: [prior] })).toEqual([
+      'BRA/unemployment_rate/: just updated looked at the old number',
+    ]);
   });
 
   it('tells which numbers a script would change, without writing: not one that is only rounded, and not one that is only new', () => {

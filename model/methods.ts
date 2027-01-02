@@ -2493,11 +2493,18 @@ export const billedFill: Method = {
 };
 export const billedChina: Method = {
   id: 'm_billed_china',
-  title: "What China's trade is billed in",
+  title: 'How we estimate the currencies on China’s invoices',
   explanation:
-    'The money on the bill decides who feels a change of the exchange rate. When a country sells in dollars and its own money falls, each sale brings in more of its own money, while buyers abroad see the same price. What it buys in dollars gets dearer at home at once.\n\nChina does not publish the money on its bills, only the money in which trade in goods is paid: 27.2% in yuan in 2024, exports and imports together, says its central bank. Paid and billed are nearly the same thing, but not always. The rest is split among dollars, euros and others as in similar countries. China is never used to fill the gaps of others.',
-  formula: 'yuan = 0.272; others = (1 - 0.272) * share in similar countries / their sum',
-  inputs: ['exports_billed_in', 'imports_billed_in'],
+    'In 2024, 27.2% of payments for Chinese goods trade across borders were in yuan. Soochow Securities reports an increase of 2.4 percentage points, which implies 24.8% in 2023. China Daily Asia repeats the 2024 figure. The two accounts refer to one observation.\n\nPayments and invoices\nThe statistic covers exports and imports together. We assume the same yuan share on invoices in each direction. Neither that split nor the currency on the invoices was directly observed.\n\nOther currencies\nWe divide the remaining 72.8% in proportion to the median shares of dollars, euros and other currencies among similar countries. We use export data for exports and import data for imports. These shares come from the Global Currencies Database, under CC BY-NC-SA 4.0.',
+  formula:
+    'Yuan share = 0.272. Share of each other currency = 0.728 × its median share / sum of the three median shares.',
+  inputs: [
+    'pboc_rmb_2025',
+    'china_daily_rmb',
+    'invoicing_2025',
+    'exports_billed_in',
+    'imports_billed_in',
+  ],
   maths: {
     tex: String.raw`b_{\text{yuan}} = 0.272 \;\text{ and }\; b_k = (1 - 0.272)\; \dfrac{\tilde b_k}{\sum_k \tilde b_k}`,
     where: [
@@ -6496,10 +6503,11 @@ export const travelShareGdp: Method = {
 };
 export const customsUsa: Method = {
   id: 'm_customs_usa',
-  title: 'American customs today',
+  title: 'US customs rates in August 2026',
   explanation:
-    'The United States raised its customs in 2025 and changed them several times since. Tables of rates are too old for that. So we take the customs that were counted at the border in one month and divide them by what the goods were worth.',
-  formula: 'rate = customs counted in the month / worth of the goods',
+    'USAFacts reports duties as a share of the value of goods imported from each partner. The base includes goods that entered duty free. Dividing by the value of goods subject to duty alone would give a different rate.\n\nThe rate covers August 2026. The comparison covers all of 2025. A blank cell means the figure is missing. A reported zero remains zero.',
+  formula:
+    'Rate = duties in August 2026 / value of all goods imported from the partner in August 2026',
   inputs: [],
   maths: {
     tex: String.raw`r = \dfrac{T}{m}`,

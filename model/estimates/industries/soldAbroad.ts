@@ -187,8 +187,9 @@ export const soldAbroad = {
       (value, where) =>
         estimated(value, method.fillMedian, from.ourFill.at(where, 2022, note.sectorExportShare)),
     ),
-    listCepiiBaci.of({ mining: 0.7323 }, 2024, {
-      at: 'BACI HS22, version 202601, 2024: HS 2501-2519, 2524-2530, 2601-2617, 2701-2703, 2709, 2711, 7108 and rough gems sold abroad, 29.1% of GDP; sales of mining: 39.8% of GDP',
+    listCepiiBaci.of({ mining: 0.8079 }, 2024, {
+      at: 'BACI HS22, version 202601, 2024: HS 2501-2519, 2524-2530, 2601-2617, 2701-2703, 2709, 2711, 7108 and rough gems sold abroad, 29.1% of GDP; sales of mining: 36.1% of GDP',
+      note: 'Recalculated after updating mining value added from national accounts. The previous share was 73.23%. The numerator and the 2024 GDP series did not change.',
     }),
   ),
   BDI: lowIncome,
@@ -522,8 +523,9 @@ export const soldAbroad = {
       (value, where) =>
         estimated(value, method.fillMedian, from.ourFill.at(where, 2022, note.sectorExportShare)),
     ),
-    listCepiiBaci.of({ mining: 0.8175 }, 2024, {
-      at: 'BACI HS22, version 202601, 2024: HS 2501-2519, 2524-2530, 2601-2617, 2701-2703, 2709, 2711, 7108 and rough gems sold abroad, 13.1% of GDP; sales of mining: 16.0% of GDP',
+    listCepiiBaci.of({ mining: 0.7658 }, 2024, {
+      at: 'BACI HS22, version 202601, 2024: HS 2501-2519, 2524-2530, 2601-2617, 2701-2703, 2709, 2711, 7108 and rough gems sold abroad, 13.1% of GDP; sales of mining: 17.1% of GDP',
+      note: 'Recalculated after updating mining value added from national accounts. The previous share was 81.75%. The numerator and the 2024 GDP series did not change.',
     }),
   ),
   ECU: asEstimated(
@@ -1364,8 +1366,9 @@ export const soldAbroad = {
       (value, where) =>
         estimated(value, method.fillMedian, from.ourFill.at(where, 2022, note.sectorExportShare)),
     ),
-    listCepiiBaci.of({ mining: 0.7666 }, 2024, {
-      at: 'BACI HS22, version 202601, 2024: HS 2501-2519, 2524-2530, 2601-2617, 2701-2703, 2709, 2711, 7108 and rough gems sold abroad, 38.1% of GDP; sales of mining: 49.7% of GDP',
+    listCepiiBaci.of({ mining: 0.7729 }, 2024, {
+      at: 'BACI HS22, version 202601, 2024: HS 2501-2519, 2524-2530, 2601-2617, 2701-2703, 2709, 2711, 7108 and rough gems sold abroad, 38.1% of GDP; sales of mining: 49.3% of GDP',
+      note: 'Recalculated after updating mining value added from national accounts. The previous share was 76.66%. The numerator and the 2024 GDP series did not change.',
     }),
   ),
   PAK: listCepiiBaci.of({ mining: 0.08009 }, 2024, {
@@ -2157,8 +2160,9 @@ export const soldAbroad = {
       (value, where) =>
         estimated(value, method.fillMedian, from.ourFill.at(where, 2022, note.sectorExportShare)),
     ),
-    listCepiiBaci.of({ mining: 0.3972 }, 2024, {
-      at: 'BACI HS22, version 202601, 2024: HS 2501-2519, 2524-2530, 2601-2617, 2701-2703, 2709, 2711, 7108 and rough gems sold abroad, 9.2% of GDP; sales of mining: 23.1% of GDP',
+    listCepiiBaci.of({ mining: 0.4092 }, 2024, {
+      at: 'BACI HS22, version 202601, 2024: HS 2501-2519, 2524-2530, 2601-2617, 2701-2703, 2709, 2711, 7108 and rough gems sold abroad, 9.2% of GDP; sales of mining: 22.4% of GDP',
+      note: 'Recalculated after updating mining value added from national accounts. The previous share was 39.72%. The numerator and the 2024 GDP series did not change.',
     }),
   ),
   ERI: listCepiiBaci.of({ mining: 0.95 }, 2024, {

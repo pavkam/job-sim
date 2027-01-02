@@ -57,6 +57,16 @@ export const sellsMachines: readonly Check[] = [
     'Not in the tables of the OECD',
   ).of({ 'ALB MKD MNE SRB': 'whole' }),
   check(
+    'recalculated',
+    'agrees',
+    'lead',
+    '2027-01-02',
+    'FIGARO 2023, C26, C28 and J62_63. Added foreign destinations for AL across all uses and divided by all cross-border sales in the 50 tables. Includes sales to and from the rest of the world. Compared at six decimals.',
+    from.eurostatFigaroIi,
+  ).with(['value', 'off', 'year', 'saw', 'sawYear'], {
+    ALB: [0.000011484155122838935, 4.401410207626677, 2023, 0.000011, 2023],
+  }),
+  check(
     'second_source',
     'agrees',
     'job-shock-research-2',
@@ -118,5 +128,35 @@ export const sellsMachines: readonly Check[] = [
     NOR: [0.001574, -31.9, 2023],
     SAU: [0.000266, -37.1, 2023],
     ZAF: [0.001836, 159, 2023],
+  }),
+  check(
+    'recalculated',
+    'agrees',
+    'lead',
+    '2027-01-02',
+    'FIGARO 2023, C26, C28 and J62_63. Added foreign destinations for MK across all uses and divided by all cross-border sales in the 50 tables. Includes sales to and from the rest of the world. Compared at six decimals.',
+    from.eurostatFigaroIi,
+  ).with(['value', 'off', 'year', 'saw', 'sawYear'], {
+    MKD: [0.0007737548540412429, -0.03167260449057352, 2023, 0.000774, 2023],
+  }),
+  check(
+    'recalculated',
+    'agrees',
+    'lead',
+    '2027-01-02',
+    'FIGARO 2023, C26, C28 and J62_63. Added foreign destinations for ME across all uses and divided by all cross-border sales in the 50 tables. Includes sales to and from the rest of the world. Compared at six decimals.',
+    from.eurostatFigaroIi,
+  ).with(['value', 'off', 'year', 'saw', 'sawYear'], {
+    MNE: [0.000017759339942191882, -1.337000321156212, 2023, 0.000018, 2023],
+  }),
+  check(
+    'recalculated',
+    'agrees',
+    'lead',
+    '2027-01-02',
+    'FIGARO 2023, C26, C28 and J62_63. Added foreign destinations for RS across all uses and divided by all cross-border sales in the 50 tables. Includes sales to and from the rest of the world. Compared at six decimals.',
+    from.eurostatFigaroIi,
+  ).with(['value', 'off', 'year', 'saw', 'sawYear'], {
+    SRB: [0.0010179787870461274, -0.0020837872173551375, 2023, 0.001018, 2023],
   }),
 ];

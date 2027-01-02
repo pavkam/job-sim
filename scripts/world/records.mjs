@@ -11,7 +11,7 @@ import { spawnSync } from 'node:child_process';
 import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { isAnother } from '../build-data/check.ts';
+import { isAnother, outlivedAt } from '../build-data/check.ts';
 import { OPTIONAL, TABLES } from '../build-data/data.ts';
 import { readTable } from '../data/lib/csv.mjs';
 import { ENTERED } from '../data/lib/entered.mjs';
@@ -359,8 +359,18 @@ export function outdated(before, after) {
     }
     const ofPast = name === 'episode_checks';
     const was = changedNumbers(before, after, name);
+    const present = new Map(
+      after[CHECKS[name]].map(({ cells }) => [numberOf(cells, ofPast), cells]),
+    );
     return after[name]
-      .filter(({ cells }) => (cells.seen_value ?? '') !== '' && was.has(numberOf(cells, ofPast)))
+      .filter(row => {
+        const id = numberOf(row.cells, ofPast);
+        if (!was.has(id) || !row.cells.seen_value) {
+          return false;
+        }
+        const current = present.get(id);
+        return outlivedAt(row, Number(current.value), current.year) !== undefined;
+      })
       .map(
         ({ cells }) => `${numberOf(cells, ofPast)}: ${cells.checked_by} looked at the old number`,
       );

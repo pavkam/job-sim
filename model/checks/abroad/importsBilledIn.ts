@@ -218,6 +218,20 @@ export const importsBilledIn: readonly Check[] = [
       ZWE: { other: [72], EUR: [72], own: [72], USD: [72] },
     }),
   check(
+    'recalculated',
+    'agrees',
+    'lead',
+    '2027-01-02',
+    'Global Currencies Database, 29 August 2025, sheet 2. Latest ImportUSD_20 entry for AGO in 2024 and its imports columns. Group home currency with the dollar or euro where used. Other is the rest. Compared at four significant digits.',
+    from.invoicing2025,
+  ).with(['value', 'off', 'year', 'saw', 'sawYear'], {
+    AGO: {
+      other: [0.061846981048583986, -0.004881085555397124, 2024, 0.06185, 2024],
+      EUR: [0.2942460823059082, 0.0156635982012876, 2024, 0.2942, 2024],
+      USD: [0.6439069366455078, 0.0010772861481322948, 2024, 0.6439, 2024],
+    },
+  }),
+  check(
     'range',
     'agrees',
     'researcher-3',
@@ -358,6 +372,138 @@ export const importsBilledIn: readonly Check[] = [
         'USD',
     }),
   check(
+    'recalculated',
+    'agrees',
+    'lead',
+    '2027-01-02',
+    'Global Currencies Database, 29 August 2025, sheet 2. Latest ImportUSD_20 entry for ALB in 2023 and its imports columns. Group home currency with the dollar or euro where used. Other is the rest. Compared at four significant digits.',
+    from.invoicing2025,
+  ).with(['value', 'off', 'year', 'saw', 'sawYear'], {
+    ALB: {
+      other: [0.014320257902145386, 0.0018009926353812489, 2023, 0.01432, 2023],
+      EUR: [0.7478076934814453, 0.0010288153844850711, 2023, 0.7478, 2023],
+      own: [0.002902089357376099, 0.00307916526873786, 2023, 0.002902, 2023],
+      USD: [0.2349699592590332, -0.012783294028428926, 2023, 0.235, 2023],
+    },
+  }),
+  check(
+    'recalculated',
+    'agrees',
+    'lead',
+    '2027-01-02',
+    'Global Currencies Database, 29 August 2025, sheet 2. Latest ImportUSD_20 entry for AND in 2023 and its imports columns. Group home currency with the dollar or euro where used. Other is the rest. Compared at four significant digits.',
+    from.invoicing2025,
+  ).with(['value', 'off', 'year', 'saw', 'sawYear'], {
+    AND: {
+      other: [0.0009828314185142517, 0.003196837021945953, 2023, 0.0009828, 2023],
+      EUR: [0.996773452758789, -0.0026632465099263314, 2023, 0.9968, 2023],
+      USD: [0.002243715822696686, -0.012663872696705436, 2023, 0.002244, 2023],
+    },
+  }),
+  check(
+    'recalculated',
+    'agrees',
+    'lead',
+    '2027-01-02',
+    'Global Currencies Database, 29 August 2025, sheet 2. Latest ImportUSD_20 entry for ARG in 2023 and its imports columns. Group home currency with the dollar or euro where used. Other is the rest. Compared at four significant digits.',
+    from.invoicing2025,
+  ).with(['value', 'off', 'year', 'saw', 'sawYear'], {
+    ARG: {
+      other: [0.0895546019077301, 0.005138925438408215, 2023, 0.08955, 2023],
+      EUR: [0.06602908134460449, -0.001391269719097643, 2023, 0.06603, 2023],
+      own: [0.018914684057235717, 0.024770265656881563, 2023, 0.01891, 2023],
+      USD: [0.8255016326904296, 0.00019778200237574595, 2023, 0.8255, 2023],
+    },
+  }),
+  check(
+    'recalculated',
+    'agrees',
+    'lead',
+    '2027-01-02',
+    'Global Currencies Database, 29 August 2025, sheet 2. Latest ImportUSD_20 entry for ARM in 2023 and its imports columns. Group home currency with the dollar or euro where used. Other is the rest. Compared at four significant digits.',
+    from.invoicing2025,
+  ).with(['value', 'off', 'year', 'saw', 'sawYear'], {
+    ARM: {
+      other: [0.2925101059675217, 0.0034550316313497476, 2023, 0.2925, 2023],
+      EUR: [0.16882854461669922, 0.016910317949769826, 2023, 0.1688, 2023],
+      own: [0.006132777333259582, -0.003630633302109665, 2023, 0.006133, 2023],
+      USD: [0.5325285720825196, 0.00536564929944916, 2023, 0.5325, 2023],
+    },
+  }),
+  check(
+    'recalculated',
+    'agrees',
+    'lead',
+    '2027-01-02',
+    'Global Currencies Database, 29 August 2025, sheet 2. Latest ImportUSD_20 entry for AUS in 2023 and its imports columns. Group home currency with the dollar or euro where used. Other is the rest. Compared at four significant digits.',
+    from.invoicing2025,
+  ).with(['value', 'off', 'year', 'saw', 'sawYear'], {
+    AUS: {
+      other: [0.05462808609008789, -0.003503404561799872, 2023, 0.05463, 2023],
+      EUR: [0.0692158317565918, -0.006021732748062725, 2023, 0.06922, 2023],
+      own: [0.3141339874267578, 0.010820575217396211, 2023, 0.3141, 2023],
+      USD: [0.5620220947265625, 0.003931446007543471, 2023, 0.562, 2023],
+    },
+  }),
+  check(
+    'recalculated',
+    'agrees',
+    'lead',
+    '2027-01-02',
+    'Global Currencies Database, 29 August 2025, sheet 2. Latest ImportUSD_20 entry for AUT in 2023 and its imports columns. Group home currency with the dollar or euro where used. Other is the rest. Compared at four significant digits.',
+    from.invoicing2025,
+  ).with(['value', 'off', 'year', 'saw', 'sawYear'], {
+    AUT: {
+      other: [0.011300253868103027, 0.002246620380774722, 2023, 0.0113, 2023],
+      EUR: [0.9260969543457032, -0.0003288688367186765, 2023, 0.9261, 2023],
+      USD: [0.06260279178619385, 0.004459722354388518, 2023, 0.0626, 2023],
+    },
+  }),
+  check(
+    'recalculated',
+    'agrees',
+    'lead',
+    '2027-01-02',
+    'Global Currencies Database, 29 August 2025, sheet 2. Latest ImportUSD_20 entry for AZE in 2023 and its imports columns. Group home currency with the dollar or euro where used. Other is the rest. Compared at four significant digits.',
+    from.invoicing2025,
+  ).with(['value', 'off', 'year', 'saw', 'sawYear'], {
+    AZE: {
+      other: [0.0967880218848586, -0.0020437185054178464, 2023, 0.09679, 2023],
+      EUR: [0.1583966827392578, -0.0020942302665472035, 2023, 0.1584, 2023],
+      own: [0.0004227477684617043, 0.011300795293189836, 2023, 0.0004227, 2023],
+      USD: [0.7443925476074219, -0.0010011274285348648, 2023, 0.7444, 2023],
+    },
+  }),
+  check(
+    'recalculated',
+    'agrees',
+    'lead',
+    '2027-01-02',
+    'Global Currencies Database, 29 August 2025, sheet 2. Latest ImportUSD_20 entry for BDI in 2023 and its imports columns. Group home currency with the dollar or euro where used. Other is the rest. Compared at four significant digits.',
+    from.invoicing2025,
+  ).with(['value', 'off', 'year', 'saw', 'sawYear'], {
+    BDI: {
+      other: [0.012912845611572266, 0.022041917678272682, 2023, 0.01291, 2023],
+      EUR: [0.0840389060974121, -0.0013016451545722063, 2023, 0.08404, 2023],
+      own: [0, null, 2023, 0, 2023],
+      USD: [0.9030482482910156, 0.005343110854427735, 2023, 0.903, 2023],
+    },
+  }),
+  check(
+    'recalculated',
+    'agrees',
+    'lead',
+    '2027-01-02',
+    'Global Currencies Database, 29 August 2025, sheet 2. Latest ImportUSD_20 entry for BEL in 2023 and its imports columns. Group home currency with the dollar or euro where used. Other is the rest. Compared at four significant digits.',
+    from.invoicing2025,
+  ).with(['value', 'off', 'year', 'saw', 'sawYear'], {
+    BEL: {
+      other: [0.0054117774963378905, -0.004111301960640912, 2023, 0.005412, 2023],
+      EUR: [0.7115158081054688, 0.0022217997847961968, 2023, 0.7115, 2023],
+      USD: [0.28307241439819336, -0.00974411932415098, 2023, 0.2831, 2023],
+    },
+  }),
+  check(
     'second_source',
     'differs_explained',
     'researcher-3',
@@ -388,6 +534,20 @@ export const importsBilledIn: readonly Check[] = [
       SVN: { USD: [0.161, 95.7, 2023] },
     }),
   check(
+    'recalculated',
+    'agrees',
+    'lead',
+    '2027-01-02',
+    'Global Currencies Database, 29 August 2025, sheet 2. Latest ImportUSD_20 entry for BEN in 2023 and its imports columns. Group home currency with the dollar or euro where used. Other is the rest. Compared at four significant digits.',
+    from.invoicing2025,
+  ).with(['value', 'off', 'year', 'saw', 'sawYear'], {
+    BEN: {
+      other: [9.5367431640625e-9, -0.002693047472990262, 2023, 9.537e-9, 2023],
+      EUR: [0.9470402526855469, 0.004250547576245545, 2023, 0.947, 2023],
+      USD: [0.05295973777770996, -0.0004951327228885916, 2023, 0.05296, 2023],
+    },
+  }),
+  check(
     'range',
     'differs_explained',
     'researcher-3',
@@ -407,4 +567,1725 @@ export const importsBilledIn: readonly Check[] = [
       TGO: { USD: [0.1837, -68.2, 2022] },
       UGA: { USD: [0.8079, 17.6, 2023] },
     }),
+  check(
+    'recalculated',
+    'agrees',
+    'lead',
+    '2027-01-02',
+    'Global Currencies Database, 29 August 2025, sheet 2. Latest ImportUSD_20 entry for BFA in 2023 and its imports columns. Group home currency with the dollar or euro where used. Other is the rest. Compared at four significant digits.',
+    from.invoicing2025,
+  ).with(['value', 'off', 'year', 'saw', 'sawYear'], {
+    BFA: {
+      other: [0.008912200927734376, 0.0022545751164226857, 2023, 0.008912, 2023],
+      EUR: [0.45620365142822267, 0.0008004007502560029, 2023, 0.4562, 2023],
+      USD: [0.534884147644043, -0.00296361113423238, 2023, 0.5349, 2023],
+    },
+  }),
+  check(
+    'recalculated',
+    'agrees',
+    'lead',
+    '2027-01-02',
+    'Global Currencies Database, 29 August 2025, sheet 2. Latest ImportUSD_20 entry for BGD in 2023 and its imports columns. Group home currency with the dollar or euro where used. Other is the rest. Compared at four significant digits.',
+    from.invoicing2025,
+  ).with(['value', 'off', 'year', 'saw', 'sawYear'], {
+    BGD: {
+      other: [0.13028971195220948, -0.0078956621569648, 2023, 0.1303, 2023],
+      EUR: [0.03874265193939209, 0.00684548113600858, 2023, 0.03874, 2023],
+      USD: [0.8309676361083984, -0.0038945717932059587, 2023, 0.831, 2023],
+    },
+  }),
+  check(
+    'recalculated',
+    'agrees',
+    'lead',
+    '2027-01-02',
+    'Global Currencies Database, 29 August 2025, sheet 2. Latest ImportUSD_20 entry for BGR in 2023 and its imports columns. Group home currency with the dollar or euro where used. Other is the rest. Compared at four significant digits.',
+    from.invoicing2025,
+  ).with(['value', 'off', 'year', 'saw', 'sawYear'], {
+    BGR: {
+      other: [0.0008456802368164062, -0.0023369023996466787, 2023, 0.0008457, 2023],
+      EUR: [0.83086669921875, -0.004007796515825834, 2023, 0.8309, 2023],
+      USD: [0.16828762054443358, -0.007355588571855698, 2023, 0.1683, 2023],
+    },
+  }),
+  check(
+    'recalculated',
+    'agrees',
+    'lead',
+    '2027-01-02',
+    'Global Currencies Database, 29 August 2025, sheet 2. Latest ImportUSD_20 entry for BHR in 2023 and its imports columns. Group home currency with the dollar or euro where used. Other is the rest. Compared at four significant digits.',
+    from.invoicing2025,
+  ).with(['value', 'off', 'year', 'saw', 'sawYear'], {
+    BHR: {
+      other: [0.21928894758224488, -0.005039862177436127, 2023, 0.2193, 2023],
+      EUR: [0.06536211967468261, 0.0032430763197810464, 2023, 0.06536, 2023],
+      own: [0.022320215702056886, 0.0009664070649062495, 2023, 0.02232, 2023],
+      USD: [0.6930287170410157, 0.004143873162432143, 2023, 0.693, 2023],
+    },
+  }),
+  check(
+    'recalculated',
+    'agrees',
+    'lead',
+    '2027-01-02',
+    'Global Currencies Database, 29 August 2025, sheet 2. Latest ImportUSD_20 entry for BHS in 2023 and its imports columns. Group home currency with the dollar or euro where used. Other is the rest. Compared at four significant digits.',
+    from.invoicing2025,
+  ).with(['value', 'off', 'year', 'saw', 'sawYear'], {
+    BHS: {
+      other: [0.7091960971057415, -0.0005503234995152262, 2023, 0.7092, 2023],
+      EUR: [0.002002919465303421, -0.00402070377328867, 2023, 0.002003, 2023],
+      own: [0, null, 2023, 0, 2023],
+      USD: [0.2888009834289551, 0.00034052249138216695, 2023, 0.2888, 2023],
+    },
+  }),
+  check(
+    'recalculated',
+    'agrees',
+    'lead',
+    '2027-01-02',
+    'Global Currencies Database, 29 August 2025, sheet 2. Latest ImportUSD_20 entry for BIH in 2023 and its imports columns. Group home currency with the dollar or euro where used. Other is the rest. Compared at four significant digits.',
+    from.invoicing2025,
+  ).with(['value', 'off', 'year', 'saw', 'sawYear'], {
+    BIH: {
+      other: [0.0076371049880981446, 0.0013747295815713656, 2023, 0.007637, 2023],
+      EUR: [0.8970987701416016, -0.00013709267623340793, 2023, 0.8971, 2023],
+      own: [0.022360653877258302, 0.0029243168975900957, 2023, 0.02236, 2023],
+      USD: [0.072903470993042, 0.004761307327827424, 2023, 0.0729, 2023],
+    },
+  }),
+  check(
+    'recalculated',
+    'agrees',
+    'lead',
+    '2027-01-02',
+    'Global Currencies Database, 29 August 2025, sheet 2. Latest ImportUSD_20 entry for BLR in 2023 and its imports columns. Group home currency with the dollar or euro where used. Other is the rest. Compared at four significant digits.',
+    from.invoicing2025,
+  ).with(['value', 'off', 'year', 'saw', 'sawYear'], {
+    BLR: {
+      other: [0.647536643743515, 0.005659265407742531, 2023, 0.6475, 2023],
+      EUR: [0.17216367721557618, -0.021093370745528528, 2023, 0.1722, 2023],
+      own: [0.008742691278457641, -0.003531071055240531, 2023, 0.008743, 2023],
+      USD: [0.17155698776245118, -0.025065406496982412, 2023, 0.1716, 2023],
+    },
+  }),
+  check(
+    'recalculated',
+    'agrees',
+    'lead',
+    '2027-01-02',
+    'Global Currencies Database, 29 August 2025, sheet 2. Latest ImportUSD_20 entry for BLZ in 2023 and its imports columns. Group home currency with the dollar or euro where used. Other is the rest. Compared at four significant digits.',
+    from.invoicing2025,
+  ).with(['value', 'off', 'year', 'saw', 'sawYear'], {
+    BLZ: {
+      other: [0.0012786203622817992, -0.029682386098572877, 2023, 0.001279, 2023],
+      EUR: [0.005240926146507263, -0.0014091488787837392, 2023, 0.005241, 2023],
+      own: [0, null, 2023, 0, 2023],
+      USD: [0.993480453491211, -0.001967439233929724, 2023, 0.9935, 2023],
+    },
+  }),
+  check(
+    'recalculated',
+    'agrees',
+    'lead',
+    '2027-01-02',
+    'Global Currencies Database, 29 August 2025, sheet 2. Latest ImportUSD_20 entry for BRA in 2023 and its imports columns. Group home currency with the dollar or euro where used. Other is the rest. Compared at four significant digits.',
+    from.invoicing2025,
+  ).with(['value', 'off', 'year', 'saw', 'sawYear'], {
+    BRA: {
+      other: [0.028058261871337892, -0.00619432880295534, 2023, 0.02806, 2023],
+      EUR: [0.09678572654724121, -0.004415180038008781, 2023, 0.09679, 2023],
+      own: [0.07175330162048339, 0.004601561649342223, 2023, 0.07175, 2023],
+      USD: [0.8034027099609375, 0.00033731154314153855, 2023, 0.8034, 2023],
+    },
+  }),
+  check(
+    'recalculated',
+    'agrees',
+    'lead',
+    '2027-01-02',
+    'Global Currencies Database, 29 August 2025, sheet 2. Latest ImportUSD_20 entry for BRN in 2023 and its imports columns. Group home currency with the dollar or euro where used. Other is the rest. Compared at four significant digits.',
+    from.invoicing2025,
+  ).with(['value', 'off', 'year', 'saw', 'sawYear'], {
+    BRN: {
+      other: [0.1507988965511322, -0.0007317300184217501, 2023, 0.1508, 2023],
+      EUR: [0.01586617112159729, -0.024126517975486816, 2023, 0.01587, 2023],
+      own: [0.04120259284973145, 0.006293324590900262, 2023, 0.0412, 2023],
+      USD: [0.792132339477539, 0.004082751867051648, 2023, 0.7921, 2023],
+    },
+  }),
+  check(
+    'recalculated',
+    'agrees',
+    'lead',
+    '2027-01-02',
+    'Global Currencies Database, 29 August 2025, sheet 2. Latest ImportUSD_20 entry for BWA in 2023 and its imports columns. Group home currency with the dollar or euro where used. Other is the rest. Compared at four significant digits.',
+    from.invoicing2025,
+  ).with(['value', 'off', 'year', 'saw', 'sawYear'], {
+    BWA: {
+      other: [0.6279542231559754, -0.007289306373348126, 2023, 0.628, 2023],
+      EUR: [0.02474708080291748, -0.011794735686954105, 2023, 0.02475, 2023],
+      own: [0.03669837713241577, -0.004421982518343359, 2023, 0.0367, 2023],
+      USD: [0.3106003189086914, 0.0001026750455324077, 2023, 0.3106, 2023],
+    },
+  }),
+  check(
+    'recalculated',
+    'agrees',
+    'lead',
+    '2027-01-02',
+    'Global Currencies Database, 29 August 2025, sheet 2. Latest ImportUSD_20 entry for CHE in 2023 and its imports columns. Group home currency with the dollar or euro where used. Other is the rest. Compared at four significant digits.',
+    from.invoicing2025,
+  ).with(['value', 'off', 'year', 'saw', 'sawYear'], {
+    CHE: {
+      other: [0.027683982849121092, 0.014388905784290529, 2023, 0.02768, 2023],
+      EUR: [0.4159271240234375, 0.006521765673839219, 2023, 0.4159, 2023],
+      own: [0.19331192016601562, 0.0061666663298654, 2023, 0.1933, 2023],
+      USD: [0.36307697296142577, -0.006341789747787985, 2023, 0.3631, 2023],
+    },
+  }),
+  check(
+    'recalculated',
+    'agrees',
+    'lead',
+    '2027-01-02',
+    'Global Currencies Database, 29 August 2025, sheet 2. Latest ImportUSD_20 entry for CHL in 2023 and its imports columns. Group home currency with the dollar or euro where used. Other is the rest. Compared at four significant digits.',
+    from.invoicing2025,
+  ).with(['value', 'off', 'year', 'saw', 'sawYear'], {
+    CHL: {
+      other: [0.02063669204711914, -0.016026903492527556, 2023, 0.02064, 2023],
+      EUR: [0.08286808013916015, -0.0023167139373114765, 2023, 0.08287, 2023],
+      own: [0.0631877326965332, -0.0035880732185411546, 2023, 0.06319, 2023],
+      USD: [0.8333074951171875, 0.0008994500404924111, 2023, 0.8333, 2023],
+    },
+  }),
+  check(
+    'recalculated',
+    'agrees',
+    'lead',
+    '2027-01-02',
+    'Calculation only. The reported 2024 share of goods payments in yuan is 27.2%, up 2.4 points from 2023. Both reports describe the same payments. Applied to imports as an assumption, with the other 72.8% divided using 9 Global Currencies Database peers. It gives no separate observation of invoice currencies.',
+    from.pbocRmb2025,
+  ).with(['value', 'off', 'year', 'saw', 'sawYear'], {
+    CHN: {
+      other: [0.09085502010585304, -0.0054808432169872745, 2024, 0.09086, 2024],
+      EUR: [0.0293828997506329, 0.009869811548335328, 2024, 0.02938, 2024],
+      own: [0.272, 0, 2024, 0.272, 2024],
+      USD: [0.6077620801435141, -0.006238870761099413, 2024, 0.6078, 2024],
+    },
+  }),
+  check(
+    'recalculated',
+    'agrees',
+    'lead',
+    '2027-01-02',
+    'Global Currencies Database, 29 August 2025, sheet 2. Latest ImportUSD_20 entry for CIV in 2023 and its imports columns. Group home currency with the dollar or euro where used. Other is the rest. Compared at four significant digits.',
+    from.invoicing2025,
+  ).with(['value', 'off', 'year', 'saw', 'sawYear'], {
+    CIV: {
+      other: [1.9073486328125e-8, 0.018281741609849078, 2023, 1.907e-8, 2023],
+      EUR: [0.869718017578125, 0.002071700370809282, 2023, 0.8697, 2023],
+      USD: [0.13028196334838868, -0.013842403385511126, 2023, 0.1303, 2023],
+    },
+  }),
+  check(
+    'recalculated',
+    'agrees',
+    'lead',
+    '2027-01-02',
+    'Global Currencies Database, 29 August 2025, sheet 2. Latest ImportUSD_20 entry for CMR in 2024 and its imports columns. Group home currency with the dollar or euro where used. Other is the rest. Compared at four significant digits.',
+    from.invoicing2025,
+  ).with(['value', 'off', 'year', 'saw', 'sawYear'], {
+    CMR: {
+      other: [0.010621728897094727, 0.016279633660332138, 2024, 0.01062, 2024],
+      EUR: [0.4940564727783203, -0.008809395199282921, 2024, 0.4941, 2024],
+      own: [0.36946807861328124, -0.008639076243233124, 2024, 0.3695, 2024],
+      USD: [0.1258537197113037, -0.03675956210984488, 2024, 0.1259, 2024],
+    },
+  }),
+  check(
+    'recalculated',
+    'agrees',
+    'lead',
+    '2027-01-02',
+    'Global Currencies Database, 29 August 2025, sheet 2. Latest ImportUSD_20 entry for COD in 2019 and its imports columns. Group home currency with the dollar or euro where used. Other is the rest. Compared at four significant digits.',
+    from.invoicing2025,
+  ).with(['value', 'off', 'year', 'saw', 'sawYear'], {
+    COD: {
+      other: [0.4817733001708984, -0.005541683084597793, 2019, 0.4818, 2019],
+      EUR: [0, null, 2019, 0, 2019],
+      USD: [0.5182266998291015, 0.005152417811959964, 2019, 0.5182, 2019],
+    },
+  }),
+  check(
+    'recalculated',
+    'agrees',
+    'lead',
+    '2027-01-02',
+    'Global Currencies Database, 29 August 2025, sheet 2. Latest ImportUSD_20 entry for COG in 2023 and its imports columns. Group home currency with the dollar or euro where used. Other is the rest. Compared at four significant digits.',
+    from.invoicing2025,
+  ).with(['value', 'off', 'year', 'saw', 'sawYear'], {
+    COG: {
+      other: [0.004199981689453125, -0.00043596540177937015, 2023, 0.0042, 2023],
+      EUR: [0.33040000915527346, 0.0000027709665229025404, 2023, 0.3304, 2023],
+      own: [0.105, 0, 2023, 0.105, 2023],
+      USD: [0.5604000091552734, 0.000001633703328174363, 2023, 0.5604, 2023],
+    },
+  }),
+  check(
+    'recalculated',
+    'agrees',
+    'lead',
+    '2027-01-02',
+    'Global Currencies Database, 29 August 2025, sheet 2. Latest ImportUSD_20 entry for CRI in 2023 and its imports columns. Group home currency with the dollar or euro where used. Other is the rest. Compared at four significant digits.',
+    from.invoicing2025,
+  ).with(['value', 'off', 'year', 'saw', 'sawYear'], {
+    CRI: {
+      other: [0.004364418983459473, 0.009600904204232208, 2023, 0.004364, 2023],
+      EUR: [0.02530571460723877, -0.016931618969695528, 2023, 0.02531, 2023],
+      own: [0.005084428787231445, 0.008434052546135717, 2023, 0.005084, 2023],
+      USD: [0.9652454376220703, 0.004707586207031156, 2023, 0.9652, 2023],
+    },
+  }),
+  check(
+    'recalculated',
+    'agrees',
+    'lead',
+    '2027-01-02',
+    'Global Currencies Database, 29 August 2025, sheet 2. Latest ImportUSD_20 entry for CUW in 2023 and its imports columns. Group home currency with the dollar or euro where used. Other is the rest. Compared at four significant digits.',
+    from.invoicing2025,
+  ).with(['value', 'off', 'year', 'saw', 'sawYear'], {
+    CUW: {
+      other: [0.01100002646446228, 0.0002405860207499444, 2023, 0.011, 2023],
+      EUR: [0.2560000038146973, 0.0000014901161193847656, 2023, 0.256, 2023],
+      own: [0.01600000023841858, 0.0000014901161193847656, 2023, 0.016, 2023],
+      USD: [0.7169999694824218, -0.000004256287045034668, 2023, 0.717, 2023],
+    },
+  }),
+  check(
+    'recalculated',
+    'agrees',
+    'lead',
+    '2027-01-02',
+    'Global Currencies Database, 29 August 2025, sheet 2. Latest ImportUSD_20 entry for CYP in 2023 and its imports columns. Group home currency with the dollar or euro where used. Other is the rest. Compared at four significant digits.',
+    from.invoicing2025,
+  ).with(['value', 'off', 'year', 'saw', 'sawYear'], {
+    CYP: {
+      other: [0.1068499755859375, 0.04679361979167407, 2023, 0.1068, 2023],
+      EUR: [0.49684207916259765, 0.008470040780528265, 2023, 0.4968, 2023],
+      USD: [0.39630794525146484, 0.0020048578008635687, 2023, 0.3963, 2023],
+    },
+  }),
+  check(
+    'recalculated',
+    'agrees',
+    'lead',
+    '2027-01-02',
+    'Global Currencies Database, 29 August 2025, sheet 2. Latest ImportUSD_20 entry for CZE in 2023 and its imports columns. Group home currency with the dollar or euro where used. Other is the rest. Compared at four significant digits.',
+    from.invoicing2025,
+  ).with(['value', 'off', 'year', 'saw', 'sawYear'], {
+    CZE: {
+      other: [0.1759999656677246, -0.00001950697464669915, 2023, 0.176, 2023],
+      EUR: [0.6680000305175782, 0.00000456849971186557, 2023, 0.668, 2023],
+      USD: [0.15600000381469725, 0.0000024453187474904325, 2023, 0.156, 2023],
+    },
+  }),
+  check(
+    'recalculated',
+    'agrees',
+    'lead',
+    '2027-01-02',
+    'Global Currencies Database, 29 August 2025, sheet 2. Latest ImportUSD_20 entry for DEU in 2023 and its imports columns. Group home currency with the dollar or euro where used. Other is the rest. Compared at four significant digits.',
+    from.invoicing2025,
+  ).with(['value', 'off', 'year', 'saw', 'sawYear'], {
+    DEU: {
+      other: [0.056586990356445314, -0.005318331073844718, 2023, 0.05659, 2023],
+      EUR: [0.7425425720214843, 0.005733605587110446, 2023, 0.7425, 2023],
+      USD: [0.20087043762207032, -0.014714971592666437, 2023, 0.2009, 2023],
+    },
+  }),
+  check(
+    'recalculated',
+    'agrees',
+    'lead',
+    '2027-01-02',
+    'Global Currencies Database, 29 August 2025, sheet 2. Latest ImportUSD_20 entry for DNK in 2022 and its imports columns. Group home currency with the dollar or euro where used. Other is the rest. Compared at four significant digits.',
+    from.invoicing2025,
+  ).with(['value', 'off', 'year', 'saw', 'sawYear'], {
+    DNK: {
+      other: [0.2544289779663086, 0.01139071002695946, 2022, 0.2544, 2022],
+      EUR: [0.43760536193847654, 0.0012253058675915085, 2022, 0.4376, 2022],
+      USD: [0.30796566009521487, -0.011149319735437313, 2022, 0.308, 2022],
+    },
+  }),
+  check(
+    'recalculated',
+    'agrees',
+    'lead',
+    '2027-01-02',
+    'Global Currencies Database, 29 August 2025, sheet 2. Latest ImportUSD_20 entry for DZA in 2010 and its imports columns. Group home currency with the dollar or euro where used. Other is the rest. Compared at four significant digits.',
+    from.invoicing2025,
+  ).with(['value', 'off', 'year', 'saw', 'sawYear'], {
+    DZA: {
+      other: [0.06900001525878906, 0.000022114187037125532, 2010, 0.069, 2010],
+      EUR: [0.43959999084472656, -0.0000020826372626459033, 2010, 0.4396, 2010],
+      USD: [0.49139999389648437, -0.0000012420666717360973, 2010, 0.4914, 2010],
+    },
+  }),
+  check(
+    'recalculated',
+    'agrees',
+    'lead',
+    '2027-01-02',
+    'Global Currencies Database, 29 August 2025, sheet 2. Latest ImportUSD_20 entry for ECU in 2023 and its imports columns. Group home currency with the dollar or euro where used. Other is the rest. Compared at four significant digits.',
+    from.invoicing2025,
+  ).with(['value', 'off', 'year', 'saw', 'sawYear'], {
+    ECU: {
+      other: [0.008283019065856934, 0.00023018057386803292, 2023, 0.008283, 2023],
+      EUR: [0.04218924045562744, -0.0018002947915540801, 2023, 0.04219, 2023],
+      USD: [0.9495277404785156, 0.0029215880479771528, 2023, 0.9495, 2023],
+    },
+  }),
+  check(
+    'recalculated',
+    'agrees',
+    'lead',
+    '2027-01-02',
+    'Global Currencies Database, 29 August 2025, sheet 2. Latest ImportUSD_20 entry for ESP in 2023 and its imports columns. Group home currency with the dollar or euro where used. Other is the rest. Compared at four significant digits.',
+    from.invoicing2025,
+  ).with(['value', 'off', 'year', 'saw', 'sawYear'], {
+    ESP: {
+      other: [0.055049896240234375, -0.00018848277134608793, 2023, 0.05505, 2023],
+      EUR: [0.6115248870849609, 0.004069842184928341, 2023, 0.6115, 2023],
+      USD: [0.3334252166748047, 0.007563489743467322, 2023, 0.3334, 2023],
+    },
+  }),
+  check(
+    'recalculated',
+    'agrees',
+    'lead',
+    '2027-01-02',
+    'Global Currencies Database, 29 August 2025, sheet 2. Latest ImportUSD_20 entry for EST in 2023 and its imports columns. Group home currency with the dollar or euro where used. Other is the rest. Compared at four significant digits.',
+    from.invoicing2025,
+  ).with(['value', 'off', 'year', 'saw', 'sawYear'], {
+    EST: {
+      other: [0.011999969482421874, -0.00025431315104906815, 2023, 0.012, 2023],
+      EUR: [0.9230000305175782, 0.0000033063464854876656, 2023, 0.923, 2023],
+      USD: [0.065, 0, 2023, 0.065, 2023],
+    },
+  }),
+  check(
+    'recalculated',
+    'agrees',
+    'lead',
+    '2027-01-02',
+    'Global Currencies Database, 29 August 2025, sheet 2. Latest ImportUSD_20 entry for FIN in 2023 and its imports columns. Group home currency with the dollar or euro where used. Other is the rest. Compared at four significant digits.',
+    from.invoicing2025,
+  ).with(['value', 'off', 'year', 'saw', 'sawYear'], {
+    FIN: {
+      other: [0.07584232330322266, 0.003063427245053596, 2023, 0.07584, 2023],
+      EUR: [0.5755533981323242, -0.008096224405107488, 2023, 0.5756, 2023],
+      USD: [0.34860427856445314, 0.0012273564122589065, 2023, 0.3486, 2023],
+    },
+  }),
+  check(
+    'recalculated',
+    'agrees',
+    'lead',
+    '2027-01-02',
+    'Global Currencies Database, 29 August 2025, sheet 2. Latest ImportUSD_20 entry for FJI in 2023 and its imports columns. Group home currency with the dollar or euro where used. Other is the rest. Compared at four significant digits.',
+    from.invoicing2025,
+  ).with(['value', 'off', 'year', 'saw', 'sawYear'], {
+    FJI: {
+      other: [0.005682901442050934, -0.0017342591776547955, 2023, 0.005683, 2023],
+      EUR: [0.004244404733181, 0.009536597101766908, 2023, 0.004244, 2023],
+      own: [0.9558528900146485, -0.004928338252063735, 2023, 0.9559, 2023],
+      USD: [0.03421980381011963, -0.0005733193464863007, 2023, 0.03422, 2023],
+    },
+  }),
+  check(
+    'recalculated',
+    'agrees',
+    'lead',
+    '2027-01-02',
+    'Global Currencies Database, 29 August 2025, sheet 2. Latest ImportUSD_20 entry for FRA in 2023 and its imports columns. Group home currency with the dollar or euro where used. Other is the rest. Compared at four significant digits.',
+    from.invoicing2025,
+  ).with(['value', 'off', 'year', 'saw', 'sawYear'], {
+    FRA: {
+      other: [0.006917724609375, -0.003980783824797385, 2023, 0.006918, 2023],
+      EUR: [0.7879449462890625, 0.0057045677195777245, 2023, 0.7879, 2023],
+      USD: [0.2051373291015625, 0.018200439572146898, 2023, 0.2051, 2023],
+    },
+  }),
+  check(
+    'recalculated',
+    'agrees',
+    'lead',
+    '2027-01-02',
+    'Global Currencies Database, 29 August 2025, sheet 2. Latest ImportUSD_20 entry for GBR in 2023 and its imports columns. Group home currency with the dollar or euro where used. Other is the rest. Compared at four significant digits.',
+    from.invoicing2025,
+  ).with(['value', 'off', 'year', 'saw', 'sawYear'], {
+    GBR: {
+      other: [0.18, 0, 2023, 0.18, 2023],
+      EUR: [0.19700000762939454, 0.000003872789111625252, 2023, 0.197, 2023],
+      own: [0.2720000076293945, 0.0000028049244482630797, 2023, 0.272, 2023],
+      USD: [0.3509999847412109, -0.0000043472333510763406, 2023, 0.351, 2023],
+    },
+  }),
+  check(
+    'recalculated',
+    'agrees',
+    'lead',
+    '2027-01-02',
+    'Global Currencies Database, 29 August 2025, sheet 2. Latest ImportUSD_20 entry for GEO in 2023 and its imports columns. Group home currency with the dollar or euro where used. Other is the rest. Compared at four significant digits.',
+    from.invoicing2025,
+  ).with(['value', 'off', 'year', 'saw', 'sawYear'], {
+    GEO: {
+      other: [0.058872095346450805, 0.003559277137421546, 2023, 0.05887, 2023],
+      EUR: [0.21077884674072267, -0.010034752977849948, 2023, 0.2108, 2023],
+      own: [0.007162793874740601, -0.0028776386904794116, 2023, 0.007163, 2023],
+      USD: [0.723186264038086, -0.0018993310168746724, 2023, 0.7232, 2023],
+    },
+  }),
+  check(
+    'recalculated',
+    'agrees',
+    'lead',
+    '2027-01-02',
+    'Global Currencies Database, 29 August 2025, sheet 2. Latest ImportUSD_20 entry for GHA in 2019 and its imports columns. Group home currency with the dollar or euro where used. Other is the rest. Compared at four significant digits.',
+    from.invoicing2025,
+  ).with(['value', 'off', 'year', 'saw', 'sawYear'], {
+    GHA: {
+      other: [0.026199965104460717, -0.00013318908124171358, 2019, 0.0262, 2019],
+      EUR: [0.07860000133514404, 0.0000016986565265497688, 2019, 0.0786, 2019],
+      own: [0.00039999999105930326, -0.0000022351741901793787, 2019, 0.0004, 2019],
+      USD: [0.8948000335693359, 0.0000037516021400563204, 2019, 0.8948, 2019],
+    },
+  }),
+  check(
+    'recalculated',
+    'agrees',
+    'lead',
+    '2027-01-02',
+    'Global Currencies Database, 29 August 2025, sheet 2. Latest ImportUSD_20 entry for GNB in 2023 and its imports columns. Group home currency with the dollar or euro where used. Other is the rest. Compared at four significant digits.',
+    from.invoicing2025,
+  ).with(['value', 'off', 'year', 'saw', 'sawYear'], {
+    GNB: {
+      other: [0, null, 2023, 0, 2023],
+      EUR: [0.8020738983154296, -0.003254168379307476, 2023, 0.8021, 2023],
+      USD: [0.1979261016845703, 0.01318933025280522, 2023, 0.1979, 2023],
+    },
+  }),
+  check(
+    'recalculated',
+    'agrees',
+    'lead',
+    '2027-01-02',
+    'Global Currencies Database, 29 August 2025, sheet 2. Latest ImportUSD_20 entry for GRC in 2023 and its imports columns. Group home currency with the dollar or euro where used. Other is the rest. Compared at four significant digits.',
+    from.invoicing2025,
+  ).with(['value', 'off', 'year', 'saw', 'sawYear'], {
+    GRC: {
+      other: [0.005663185119628906, 0.0032689321721068865, 2023, 0.005663, 2023],
+      EUR: [0.6587798309326172, -0.003061485637956274, 2023, 0.6588, 2023],
+      USD: [0.3355569839477539, -0.01281765561564896, 2023, 0.3356, 2023],
+    },
+  }),
+  check(
+    'recalculated',
+    'agrees',
+    'lead',
+    '2027-01-02',
+    'Global Currencies Database, 29 August 2025, sheet 2. Latest ImportUSD_20 entry for GUY in 2019 and its imports columns. Group home currency with the dollar or euro where used. Other is the rest. Compared at four significant digits.',
+    from.invoicing2025,
+  ).with(['value', 'off', 'year', 'saw', 'sawYear'], {
+    GUY: {
+      other: [0.009749626517295837, -0.0038305918375725057, 2019, 0.00975, 2019],
+      EUR: [0.0059683662652969365, 0.006137153098806358, 2019, 0.005968, 2019],
+      own: [0.10383774757385254, 0.036365678085292785, 2019, 0.1038, 2019],
+      USD: [0.8804442596435547, 0.005027219849473852, 2019, 0.8804, 2019],
+    },
+  }),
+  check(
+    'recalculated',
+    'agrees',
+    'lead',
+    '2027-01-02',
+    'Global Currencies Database, 29 August 2025, sheet 2. Latest ImportUSD_20 entry for HRV in 2023 and its imports columns. Group home currency with the dollar or euro where used. Other is the rest. Compared at four significant digits.',
+    from.invoicing2025,
+  ).with(['value', 'off', 'year', 'saw', 'sawYear'], {
+    HRV: {
+      other: [0.003783931732177734, -0.0018041179245753547, 2023, 0.003784, 2023],
+      EUR: [0.9054144287109375, 0.0015936283341622115, 2023, 0.9054, 2023],
+      USD: [0.09080163955688476, 0.001805679388500181, 2023, 0.0908, 2023],
+    },
+  }),
+  check(
+    'recalculated',
+    'agrees',
+    'lead',
+    '2027-01-02',
+    'Global Currencies Database, 29 August 2025, sheet 2. Latest ImportUSD_20 entry for HUN in 2023 and its imports columns. Group home currency with the dollar or euro where used. Other is the rest. Compared at four significant digits.',
+    from.invoicing2025,
+  ).with(['value', 'off', 'year', 'saw', 'sawYear'], {
+    HUN: {
+      other: [0.08566673278808594, -0.0038137176538555195, 2023, 0.08567, 2023],
+      EUR: [0.7418697357177735, -0.0040792940054656945, 2023, 0.7419, 2023],
+      USD: [0.17246353149414062, -0.021141162817028825, 2023, 0.1725, 2023],
+    },
+  }),
+  check(
+    'recalculated',
+    'agrees',
+    'lead',
+    '2027-01-02',
+    'Global Currencies Database, 29 August 2025, sheet 2. Latest ImportUSD_20 entry for IDN in 2023 and its imports columns. Group home currency with the dollar or euro where used. Other is the rest. Compared at four significant digits.',
+    from.invoicing2025,
+  ).with(['value', 'off', 'year', 'saw', 'sawYear'], {
+    IDN: {
+      other: [0.12381645679473877, 0.013293049062013118, 2023, 0.1238, 2023],
+      EUR: [0.04264129638671875, 0.0030403065636841475, 2023, 0.04264, 2023],
+      own: [0.03223540782928467, -0.014243705692706943, 2023, 0.03224, 2023],
+      USD: [0.8013068389892578, 0.0008534867412590685, 2023, 0.8013, 2023],
+    },
+  }),
+  check(
+    'recalculated',
+    'agrees',
+    'lead',
+    '2027-01-02',
+    'Global Currencies Database, 29 August 2025, sheet 2. Latest ImportUSD_20 entry for IND in 2014 and its imports columns. Group home currency with the dollar or euro where used. Other is the rest. Compared at four significant digits.',
+    from.invoicing2025,
+  ).with(['value', 'off', 'year', 'saw', 'sawYear'], {
+    IND: {
+      other: [0.03469997406005859, -0.00007475487437957895, 2014, 0.0347, 2014],
+      EUR: [0.07159999847412109, -0.000002131115794945515, 2014, 0.0716, 2014],
+      USD: [0.8937000274658203, 0.0000030732707045899588, 2014, 0.8937, 2014],
+    },
+  }),
+  check(
+    'recalculated',
+    'agrees',
+    'lead',
+    '2027-01-02',
+    'Global Currencies Database, 29 August 2025, sheet 2. Latest ImportUSD_20 entry for IRL in 2023 and its imports columns. Group home currency with the dollar or euro where used. Other is the rest. Compared at four significant digits.',
+    from.invoicing2025,
+  ).with(['value', 'off', 'year', 'saw', 'sawYear'], {
+    IRL: {
+      other: [0.18154342651367186, 0.023926453813705173, 2023, 0.1815, 2023],
+      EUR: [0.4336630630493164, -0.008516705253303058, 2023, 0.4337, 2023],
+      USD: [0.3847935104370117, -0.0016864768680568964, 2023, 0.3848, 2023],
+    },
+  }),
+  check(
+    'recalculated',
+    'agrees',
+    'lead',
+    '2027-01-02',
+    'Global Currencies Database, 29 August 2025, sheet 2. Latest ImportUSD_20 entry for ISL in 2023 and its imports columns. Group home currency with the dollar or euro where used. Other is the rest. Compared at four significant digits.',
+    from.invoicing2025,
+  ).with(['value', 'off', 'year', 'saw', 'sawYear'], {
+    ISL: {
+      other: [0.20310225009918212, 0.0011078774899697663, 2023, 0.2031, 2023],
+      EUR: [0.3981392288208008, 0.009854011756038616, 2023, 0.3981, 2023],
+      own: [0.05457299709320068, 0.00549219937819867, 2023, 0.05457, 2023],
+      USD: [0.3441855239868164, -0.004205698193959773, 2023, 0.3442, 2023],
+    },
+  }),
+  check(
+    'recalculated',
+    'agrees',
+    'lead',
+    '2027-01-02',
+    'Global Currencies Database, 29 August 2025, sheet 2. Latest ImportUSD_20 entry for ISR in 2023 and its imports columns. Group home currency with the dollar or euro where used. Other is the rest. Compared at four significant digits.',
+    from.invoicing2025,
+  ).with(['value', 'off', 'year', 'saw', 'sawYear'], {
+    ISR: {
+      other: [0.04, 0, 2023, 0.04, 2023],
+      EUR: [0.24, 0, 2023, 0.24, 2023],
+      own: [0.05, 0, 2023, 0.05, 2023],
+      USD: [0.67, 0, 2023, 0.67, 2023],
+    },
+  }),
+  check(
+    'recalculated',
+    'agrees',
+    'lead',
+    '2027-01-02',
+    'Global Currencies Database, 29 August 2025, sheet 2. Latest ImportUSD_20 entry for ITA in 2023 and its imports columns. Group home currency with the dollar or euro where used. Other is the rest. Compared at four significant digits.',
+    from.invoicing2025,
+  ).with(['value', 'off', 'year', 'saw', 'sawYear'], {
+    ITA: {
+      other: [0.006021614074707031, -0.0064085900526089645, 2023, 0.006022, 2023],
+      EUR: [0.7613423919677734, 0.005568365660502117, 2023, 0.7613, 2023],
+      USD: [0.23263599395751952, 0.015474616302468824, 2023, 0.2326, 2023],
+    },
+  }),
+  check(
+    'recalculated',
+    'agrees',
+    'lead',
+    '2027-01-02',
+    'Global Currencies Database, 29 August 2025, sheet 2. Latest ImportUSD_20 entry for JOR in 2023 and its imports columns. Group home currency with the dollar or euro where used. Other is the rest. Compared at four significant digits.',
+    from.invoicing2025,
+  ).with(['value', 'off', 'year', 'saw', 'sawYear'], {
+    JOR: {
+      other: [0.30537705421447753, -0.007513354787980209, 2023, 0.3054, 2023],
+      EUR: [0.06070596694946289, -0.006643140400441894, 2023, 0.06071, 2023],
+      own: [0.1331380558013916, 0.028591886845674708, 2023, 0.1331, 2023],
+      USD: [0.500778923034668, -0.004208659211668575, 2023, 0.5008, 2023],
+    },
+  }),
+  check(
+    'recalculated',
+    'agrees',
+    'lead',
+    '2027-01-02',
+    'Global Currencies Database, 29 August 2025, sheet 2. Latest ImportUSD_20 entry for JPN in 2023 and its imports columns. Group home currency with the dollar or euro where used. Other is the rest. Compared at four significant digits.',
+    from.invoicing2025,
+  ).with(['value', 'off', 'year', 'saw', 'sawYear'], {
+    JPN: {
+      other: [0.037000038623809815, 0.00010438867517059691, 2023, 0.037, 2023],
+      EUR: [0.03299999952316284, -0.0000014449610952205205, 2023, 0.033, 2023],
+      own: [0.23549999237060548, -0.0000032396579641158496, 2023, 0.2355, 2023],
+      USD: [0.6944999694824219, -0.000004394179720090818, 2023, 0.6945, 2023],
+    },
+  }),
+  check(
+    'recalculated',
+    'agrees',
+    'lead',
+    '2027-01-02',
+    'Global Currencies Database, 29 August 2025, sheet 2. Latest ImportUSD_20 entry for KAZ in 2023 and its imports columns. Group home currency with the dollar or euro where used. Other is the rest. Compared at four significant digits.',
+    from.invoicing2025,
+  ).with(['value', 'off', 'year', 'saw', 'sawYear'], {
+    KAZ: {
+      other: [0.2977671200921759, -0.011040936139739, 2023, 0.2978, 2023],
+      EUR: [0.1918140983581543, 0.007350551696716501, 2023, 0.1918, 2023],
+      own: [0.00006966045591980219, 0.0006544929689766832, 2023, 0.00006966, 2023],
+      USD: [0.51034912109375, 0.009625924701150979, 2023, 0.5103, 2023],
+    },
+  }),
+  check(
+    'recalculated',
+    'agrees',
+    'lead',
+    '2027-01-02',
+    'Global Currencies Database, 29 August 2025, sheet 2. Latest ImportUSD_20 entry for KEN in 2023 and its imports columns. Group home currency with the dollar or euro where used. Other is the rest. Compared at four significant digits.',
+    from.invoicing2025,
+  ).with(['value', 'off', 'year', 'saw', 'sawYear'], {
+    KEN: {
+      other: [0.03347163677215576, 0.004890266375157104, 2023, 0.03347, 2023],
+      EUR: [0.05080944538116455, -0.0010915544881862083, 2023, 0.05081, 2023],
+      own: [0.2191705322265625, -0.01344332729813491, 2023, 0.2192, 2023],
+      USD: [0.6965483856201172, 0.006946966276699662, 2023, 0.6965, 2023],
+    },
+  }),
+  check(
+    'recalculated',
+    'agrees',
+    'lead',
+    '2027-01-02',
+    'Global Currencies Database, 29 August 2025, sheet 2. Latest ImportUSD_20 entry for KGZ in 2023 and its imports columns. Group home currency with the dollar or euro where used. Other is the rest. Compared at four significant digits.',
+    from.invoicing2025,
+  ).with(['value', 'off', 'year', 'saw', 'sawYear'], {
+    KGZ: {
+      other: [0.25877479553222654, -0.009738975182937981, 2023, 0.2588, 2023],
+      EUR: [0.08874031066894532, 0.00035008896248633903, 2023, 0.08874, 2023],
+      own: [0, null, 2023, 0, 2023],
+      USD: [0.6524848937988281, -0.0023151266163701223, 2023, 0.6525, 2023],
+    },
+  }),
+  check(
+    'recalculated',
+    'agrees',
+    'lead',
+    '2027-01-02',
+    'Global Currencies Database, 29 August 2025, sheet 2. Latest ImportUSD_20 entry for KHM in 2023 and its imports columns. Group home currency with the dollar or euro where used. Other is the rest. Compared at four significant digits.',
+    from.invoicing2025,
+  ).with(['value', 'off', 'year', 'saw', 'sawYear'], {
+    KHM: {
+      other: [0.09570998311042786, -0.000017646611794042144, 2023, 0.09571, 2023],
+      EUR: [0.018114479780197142, 0.02473650026031393, 2023, 0.01811, 2023],
+      own: [0, null, 2023, 0, 2023],
+      USD: [0.886175537109375, -0.002760425482395412, 2023, 0.8862, 2023],
+    },
+  }),
+  check(
+    'recalculated',
+    'agrees',
+    'lead',
+    '2027-01-02',
+    'Global Currencies Database, 29 August 2025, sheet 2. Latest ImportUSD_20 entry for KOR in 2023 and its imports columns. Group home currency with the dollar or euro where used. Other is the rest. Compared at four significant digits.',
+    from.invoicing2025,
+  ).with(['value', 'off', 'year', 'saw', 'sawYear'], {
+    KOR: {
+      other: [0.06900001525878906, 0.000022114187037125532, 2023, 0.069, 2023],
+      EUR: [0.058000001907348636, 0.0000032885321354925168, 2023, 0.058, 2023],
+      own: [0.06699999809265136, -0.0000028467890156314013, 2023, 0.067, 2023],
+      USD: [0.8059999847412109, -0.0000018931500145313862, 2023, 0.806, 2023],
+    },
+  }),
+  check(
+    'recalculated',
+    'agrees',
+    'lead',
+    '2027-01-02',
+    'Global Currencies Database, 29 August 2025, sheet 2. Latest ImportUSD_20 entry for KWT in 2023 and its imports columns. Group home currency with the dollar or euro where used. Other is the rest. Compared at four significant digits.',
+    from.invoicing2025,
+  ).with(['value', 'off', 'year', 'saw', 'sawYear'], {
+    KWT: {
+      other: [0.10695914268493652, -0.03818440660138256, 2023, 0.107, 2023],
+      EUR: [0.04380661964416504, -0.007715945754305231, 2023, 0.04381, 2023],
+      USD: [0.8492342376708985, 0.004031755875932852, 2023, 0.8492, 2023],
+    },
+  }),
+  check(
+    'recalculated',
+    'agrees',
+    'lead',
+    '2027-01-02',
+    'Global Currencies Database, 29 August 2025, sheet 2. Latest ImportUSD_20 entry for LBR in 2023 and its imports columns. Group home currency with the dollar or euro where used. Other is the rest. Compared at four significant digits.',
+    from.invoicing2025,
+  ).with(['value', 'off', 'year', 'saw', 'sawYear'], {
+    LBR: {
+      other: [0, null, 2023, 0, 2023],
+      EUR: [0, null, 2023, 0, 2023],
+      own: [0, null, 2023, 0, 2023],
+      USD: [1, 0, 2023, 1, 2023],
+    },
+  }),
+  check(
+    'recalculated',
+    'agrees',
+    'lead',
+    '2027-01-02',
+    'Global Currencies Database, 29 August 2025, sheet 2. Latest ImportUSD_20 entry for LTU in 2023 and its imports columns. Group home currency with the dollar or euro where used. Other is the rest. Compared at four significant digits.',
+    from.invoicing2025,
+  ).with(['value', 'off', 'year', 'saw', 'sawYear'], {
+    LTU: {
+      other: [0.0087005615234375, -0.00503938124928327, 2023, 0.008701, 2023],
+      EUR: [0.6404094696044922, 0.0014787015134576365, 2023, 0.6404, 2023],
+      USD: [0.3508899688720703, -0.0028586856453904907, 2023, 0.3509, 2023],
+    },
+  }),
+  check(
+    'recalculated',
+    'agrees',
+    'lead',
+    '2027-01-02',
+    'Global Currencies Database, 29 August 2025, sheet 2. Latest ImportUSD_20 entry for LUX in 2022 and its imports columns. Group home currency with the dollar or euro where used. Other is the rest. Compared at four significant digits.',
+    from.invoicing2025,
+  ).with(['value', 'off', 'year', 'saw', 'sawYear'], {
+    LUX: {
+      other: [0.005695333480834961, 0.005855677523447511, 2022, 0.005695, 2022],
+      EUR: [0.95262939453125, 0.003085716066553168, 2022, 0.9526, 2022],
+      USD: [0.04167527198791504, -0.011343599052204834, 2022, 0.04168, 2022],
+    },
+  }),
+  check(
+    'recalculated',
+    'agrees',
+    'lead',
+    '2027-01-02',
+    'Global Currencies Database, 29 August 2025, sheet 2. Latest ImportUSD_20 entry for LVA in 2023 and its imports columns. Group home currency with the dollar or euro where used. Other is the rest. Compared at four significant digits.',
+    from.invoicing2025,
+  ).with(['value', 'off', 'year', 'saw', 'sawYear'], {
+    LVA: {
+      other: [0.016582350730895996, 0.014178111556062412, 2023, 0.01658, 2023],
+      EUR: [0.9215530395507813, -0.0050955348544601264, 2023, 0.9216, 2023],
+      USD: [0.061864609718322756, 0.007451856325180195, 2023, 0.06186, 2023],
+    },
+  }),
+  check(
+    'recalculated',
+    'agrees',
+    'lead',
+    '2027-01-02',
+    'Global Currencies Database, 29 August 2025, sheet 2. Latest ImportUSD_20 entry for MAC in 2023 and its imports columns. Group home currency with the dollar or euro where used. Other is the rest. Compared at four significant digits.',
+    from.invoicing2025,
+  ).with(['value', 'off', 'year', 'saw', 'sawYear'], {
+    MAC: {
+      other: [0.5140179109573364, 0.0034846220498874203, 2023, 0.514, 2023],
+      EUR: [0.04552259922027588, 0.005710062117492143, 2023, 0.04552, 2023],
+      own: [0.2896173667907715, 0.005996820017761806, 2023, 0.2896, 2023],
+      USD: [0.1508421230316162, 0.027933044838346355, 2023, 0.1508, 2023],
+    },
+  }),
+  check(
+    'recalculated',
+    'agrees',
+    'lead',
+    '2027-01-02',
+    'Global Currencies Database, 29 August 2025, sheet 2. Latest ImportUSD_20 entry for MAR in 2023 and its imports columns. Group home currency with the dollar or euro where used. Other is the rest. Compared at four significant digits.',
+    from.invoicing2025,
+  ).with(['value', 'off', 'year', 'saw', 'sawYear'], {
+    MAR: {
+      other: [0.011886765956878662, -0.027199689834633833, 2023, 0.01189, 2023],
+      EUR: [0.5288773345947265, -0.004285385757896165, 2023, 0.5289, 2023],
+      own: [0.018345739841461182, -0.02321612282735197, 2023, 0.01835, 2023],
+      USD: [0.4408901596069336, -0.002231887744708061, 2023, 0.4409, 2023],
+    },
+  }),
+  check(
+    'recalculated',
+    'agrees',
+    'lead',
+    '2027-01-02',
+    'Global Currencies Database, 29 August 2025, sheet 2. Latest ImportUSD_20 entry for MDA in 2023 and its imports columns. Group home currency with the dollar or euro where used. Other is the rest. Compared at four significant digits.',
+    from.invoicing2025,
+  ).with(['value', 'off', 'year', 'saw', 'sawYear'], {
+    MDA: {
+      other: [0.03, 0, 2023, 0.03, 2023],
+      EUR: [0.53, 0, 2023, 0.53, 2023],
+      own: [0.02, 0, 2023, 0.02, 2023],
+      USD: [0.42, 0, 2023, 0.42, 2023],
+    },
+  }),
+  check(
+    'recalculated',
+    'agrees',
+    'lead',
+    '2027-01-02',
+    'Global Currencies Database, 29 August 2025, sheet 2. Latest ImportUSD_20 entry for MDG in 2023 and its imports columns. Group home currency with the dollar or euro where used. Other is the rest. Compared at four significant digits.',
+    from.invoicing2025,
+  ).with(['value', 'off', 'year', 'saw', 'sawYear'], {
+    MDG: {
+      other: [0.00953994993120432, -0.0005248301434002123, 2023, 0.00954, 2023],
+      EUR: [0.2061527442932129, -0.022917413572787204, 2023, 0.2062, 2023],
+      own: [0.0003812956437468529, -0.0011424739436383113, 2023, 0.0003813, 2023],
+      USD: [0.7839260101318359, 0.0033180420762723983, 2023, 0.7839, 2023],
+    },
+  }),
+  check(
+    'recalculated',
+    'agrees',
+    'lead',
+    '2027-01-02',
+    'Global Currencies Database, 29 August 2025, sheet 2. Latest ImportUSD_20 entry for MDV in 2024 and its imports columns. Group home currency with the dollar or euro where used. Other is the rest. Compared at four significant digits.',
+    from.invoicing2025,
+  ).with(['value', 'off', 'year', 'saw', 'sawYear'], {
+    MDV: {
+      other: [0.053125650864094494, -0.008185838331453699, 2024, 0.05313, 2024],
+      EUR: [0.040124669075012206, 0.011637774207895468, 2024, 0.04012, 2024],
+      own: [0.000026962775737047197, 0.010295760560818934, 2024, 0.00002696, 2024],
+      USD: [0.9067227172851563, 0.0025054908080246463, 2024, 0.9067, 2024],
+    },
+  }),
+  check(
+    'recalculated',
+    'agrees',
+    'lead',
+    '2027-01-02',
+    'Global Currencies Database, 29 August 2025, sheet 2. Latest ImportUSD_20 entry for MKD in 2023 and its imports columns. Group home currency with the dollar or euro where used. Other is the rest. Compared at four significant digits.',
+    from.invoicing2025,
+  ).with(['value', 'off', 'year', 'saw', 'sawYear'], {
+    MKD: {
+      other: [0.009000015258789063, 0.00016954210071418174, 2023, 0.009, 2023],
+      EUR: [0.8959999847412109, -0.0000017029898602416438, 2023, 0.896, 2023],
+      own: [0, null, 2023, 0, 2023],
+      USD: [0.095, 0, 2023, 0.095, 2023],
+    },
+  }),
+  check(
+    'recalculated',
+    'agrees',
+    'lead',
+    '2027-01-02',
+    'Global Currencies Database, 29 August 2025, sheet 2. Latest ImportUSD_20 entry for MLI in 2023 and its imports columns. Group home currency with the dollar or euro where used. Other is the rest. Compared at four significant digits.',
+    from.invoicing2025,
+  ).with(['value', 'off', 'year', 'saw', 'sawYear'], {
+    MLI: {
+      other: [0, null, 2023, 0, 2023],
+      EUR: [0.877193832397461, -0.0007031010646363356, 2023, 0.8772, 2023],
+      USD: [0.12280616760253907, 0.005022477637672829, 2023, 0.1228, 2023],
+    },
+  }),
+  check(
+    'recalculated',
+    'agrees',
+    'lead',
+    '2027-01-02',
+    'Global Currencies Database, 29 August 2025, sheet 2. Latest ImportUSD_20 entry for MLT in 2023 and its imports columns. Group home currency with the dollar or euro where used. Other is the rest. Compared at four significant digits.',
+    from.invoicing2025,
+  ).with(['value', 'off', 'year', 'saw', 'sawYear'], {
+    MLT: {
+      other: [0.04399299621582031, 0.006811129393757831, 2023, 0.04399, 2023],
+      EUR: [0.8091151428222656, 0.001871563745581284, 2023, 0.8091, 2023],
+      USD: [0.14689186096191406, -0.005540529670489125, 2023, 0.1469, 2023],
+    },
+  }),
+  check(
+    'recalculated',
+    'agrees',
+    'lead',
+    '2027-01-02',
+    'Global Currencies Database, 29 August 2025, sheet 2. Latest ImportUSD_20 entry for MNE in 2023 and its imports columns. Group home currency with the dollar or euro where used. Other is the rest. Compared at four significant digits.',
+    from.invoicing2025,
+  ).with(['value', 'off', 'year', 'saw', 'sawYear'], {
+    MNE: {
+      other: [0.008837885856628418, -0.001291506806777587, 2023, 0.008838, 2023],
+      EUR: [0.9279813385009765, -0.002010937394780754, 2023, 0.928, 2023],
+      USD: [0.06318077564239502, 0.0012276707740177528, 2023, 0.06318, 2023],
+    },
+  }),
+  check(
+    'recalculated',
+    'agrees',
+    'lead',
+    '2027-01-02',
+    'Global Currencies Database, 29 August 2025, sheet 2. Latest ImportUSD_20 entry for MNG in 2023 and its imports columns. Group home currency with the dollar or euro where used. Other is the rest. Compared at four significant digits.',
+    from.invoicing2025,
+  ).with(['value', 'off', 'year', 'saw', 'sawYear'], {
+    MNG: {
+      other: [0.35799999140203, -0.000002401667598128654, 2023, 0.358, 2023],
+      EUR: [0.07400000095367432, 0.0000012887490852264705, 2023, 0.074, 2023],
+      own: [0.0010000000149011613, 0.0000014901161193847656, 2023, 0.001, 2023],
+      USD: [0.5670000076293945, 0.0000013455722314148488, 2023, 0.567, 2023],
+    },
+  }),
+  check(
+    'recalculated',
+    'agrees',
+    'lead',
+    '2027-01-02',
+    'Global Currencies Database, 29 August 2025, sheet 2. Latest ImportUSD_20 entry for MOZ in 2023 and its imports columns. Group home currency with the dollar or euro where used. Other is the rest. Compared at four significant digits.',
+    from.invoicing2025,
+  ).with(['value', 'off', 'year', 'saw', 'sawYear'], {
+    MOZ: {
+      other: [0.1599999837577343, -0.000010151416063308716, 2023, 0.16, 2023],
+      EUR: [0.05900000095367432, 0.0000016163971494620455, 2023, 0.059, 2023],
+      own: [0.0020000000298023225, 0.0000014901161193847656, 2023, 0.002, 2023],
+      USD: [0.779000015258789, 0.0000019587662380970983, 2023, 0.779, 2023],
+    },
+  }),
+  check(
+    'recalculated',
+    'agrees',
+    'lead',
+    '2027-01-02',
+    'Global Currencies Database, 29 August 2025, sheet 2. Latest ImportUSD_20 entry for MUS in 2023 and its imports columns. Group home currency with the dollar or euro where used. Other is the rest. Compared at four significant digits.',
+    from.invoicing2025,
+  ).with(['value', 'off', 'year', 'saw', 'sawYear'], {
+    MUS: {
+      other: [0.09163846969604492, -0.001669908287960098, 2023, 0.09164, 2023],
+      EUR: [0.22533243179321288, 0.014394937067407909, 2023, 0.2253, 2023],
+      USD: [0.6830290985107422, 0.004260396887589835, 2023, 0.683, 2023],
+    },
+  }),
+  check(
+    'recalculated',
+    'agrees',
+    'lead',
+    '2027-01-02',
+    'Global Currencies Database, 29 August 2025, sheet 2. Latest ImportUSD_20 entry for MWI in 2019 and its imports columns. Group home currency with the dollar or euro where used. Other is the rest. Compared at four significant digits.',
+    from.invoicing2025,
+  ).with(['value', 'off', 'year', 'saw', 'sawYear'], {
+    MWI: {
+      other: [0.056475385427474975, -0.008170277133545678, 2019, 0.05648, 2019],
+      EUR: [0.011024233102798462, 0.038412911056817656, 2019, 0.01102, 2019],
+      USD: [0.9325003814697266, 0.00004090828167324645, 2019, 0.9325, 2019],
+    },
+  }),
+  check(
+    'recalculated',
+    'agrees',
+    'lead',
+    '2027-01-02',
+    'Global Currencies Database, 29 August 2025, sheet 2. Latest ImportUSD_20 entry for MYS in 2023 and its imports columns. Group home currency with the dollar or euro where used. Other is the rest. Compared at four significant digits.',
+    from.invoicing2025,
+  ).with(['value', 'off', 'year', 'saw', 'sawYear'], {
+    MYS: {
+      other: [0.1175, 0, 2023, 0.1175, 2023],
+      EUR: [0.05, 0, 2023, 0.05, 2023],
+      own: [0.03, 0, 2023, 0.03, 2023],
+      USD: [0.8025, 0, 2023, 0.8025, 2023],
+    },
+  }),
+  check(
+    'recalculated',
+    'agrees',
+    'lead',
+    '2027-01-02',
+    'Global Currencies Database, 29 August 2025, sheet 2. Latest ImportUSD_20 entry for NAM in 2023 and its imports columns. Group home currency with the dollar or euro where used. Other is the rest. Compared at four significant digits.',
+    from.invoicing2025,
+  ).with(['value', 'off', 'year', 'saw', 'sawYear'], {
+    NAM: {
+      other: [0.6413396883010865, 0.006188726194689131, 2023, 0.6413, 2023],
+      EUR: [0.06012258052825928, 0.004292295840446769, 2023, 0.06012, 2023],
+      USD: [0.2985377311706543, 0.012640258175644625, 2023, 0.2985, 2023],
+    },
+  }),
+  check(
+    'recalculated',
+    'agrees',
+    'lead',
+    '2027-01-02',
+    'Global Currencies Database, 29 August 2025, sheet 2. Latest ImportUSD_20 entry for NER in 2023 and its imports columns. Group home currency with the dollar or euro where used. Other is the rest. Compared at four significant digits.',
+    from.invoicing2025,
+  ).with(['value', 'off', 'year', 'saw', 'sawYear'], {
+    NER: {
+      other: [0.0000067901611328125, 0.002373090022089741, 2023, 0.00000679, 2023],
+      EUR: [0.7842694854736328, -0.0038906701985363945, 2023, 0.7843, 2023],
+      USD: [0.21572372436523438, 0.01099877850456732, 2023, 0.2157, 2023],
+    },
+  }),
+  check(
+    'recalculated',
+    'agrees',
+    'lead',
+    '2027-01-02',
+    'Global Currencies Database, 29 August 2025, sheet 2. Latest ImportUSD_20 entry for NLD in 2023 and its imports columns. Group home currency with the dollar or euro where used. Other is the rest. Compared at four significant digits.',
+    from.invoicing2025,
+  ).with(['value', 'off', 'year', 'saw', 'sawYear'], {
+    NLD: {
+      other: [0.09679710388183593, -0.002991857607503867, 2023, 0.0968, 2023],
+      EUR: [0.5672447967529297, 0.007897876045426244, 2023, 0.5672, 2023],
+      USD: [0.33595809936523435, -0.012470427013588914, 2023, 0.336, 2023],
+    },
+  }),
+  check(
+    'recalculated',
+    'agrees',
+    'lead',
+    '2027-01-02',
+    'Global Currencies Database, 29 August 2025, sheet 2. Latest ImportUSD_20 entry for NOR in 2023 and its imports columns. Group home currency with the dollar or euro where used. Other is the rest. Compared at four significant digits.',
+    from.invoicing2025,
+  ).with(['value', 'off', 'year', 'saw', 'sawYear'], {
+    NOR: {
+      other: [0.10730001449584961, 0.000013509645491183164, 2023, 0.1073, 2023],
+      EUR: [0.35259998321533204, -0.000004760257510394439, 2023, 0.3526, 2023],
+      own: [0.2680999946594238, -0.0000019920090243985555, 2023, 0.2681, 2023],
+      USD: [0.2720000076293945, 0.0000028049244482630797, 2023, 0.272, 2023],
+    },
+  }),
+  check(
+    'recalculated',
+    'agrees',
+    'lead',
+    '2027-01-02',
+    'Global Currencies Database, 29 August 2025, sheet 2. Latest ImportUSD_20 entry for NPL in 2023 and its imports columns. Group home currency with the dollar or euro where used. Other is the rest. Compared at four significant digits.',
+    from.invoicing2025,
+  ).with(['value', 'off', 'year', 'saw', 'sawYear'], {
+    NPL: {
+      other: [0.5516719162464142, -0.0050904030425513724, 2023, 0.5517, 2023],
+      EUR: [0.015523556470870972, 0.02291540509646861, 2023, 0.01552, 2023],
+      USD: [0.43280452728271485, 0.001046044989561068, 2023, 0.4328, 2023],
+    },
+  }),
+  check(
+    'recalculated',
+    'agrees',
+    'lead',
+    '2027-01-02',
+    'Global Currencies Database, 29 August 2025, sheet 2. Latest ImportUSD_20 entry for NZL in 2023 and its imports columns. Group home currency with the dollar or euro where used. Other is the rest. Compared at four significant digits.',
+    from.invoicing2025,
+  ).with(['value', 'off', 'year', 'saw', 'sawYear'], {
+    NZL: {
+      other: [0.18336959838867187, -0.016576669208367978, 2023, 0.1834, 2023],
+      EUR: [0.08455795288085938, -0.0024209072145398025, 2023, 0.08456, 2023],
+      own: [0.20543430328369142, 0.016700722342455343, 2023, 0.2054, 2023],
+      USD: [0.5266381454467773, 0.007243723277139402, 2023, 0.5266, 2023],
+    },
+  }),
+  check(
+    'recalculated',
+    'agrees',
+    'lead',
+    '2027-01-02',
+    'Global Currencies Database, 29 August 2025, sheet 2. Latest ImportUSD_20 entry for PAK in 2003 and its imports columns. Group home currency with the dollar or euro where used. Other is the rest. Compared at four significant digits.',
+    from.invoicing2025,
+  ).with(['value', 'off', 'year', 'saw', 'sawYear'], {
+    PAK: {
+      other: [0.08199996948242187, -0.00003721655870148055, 2003, 0.082, 2003],
+      EUR: [0.09, 0, 2003, 0.09, 2003],
+      USD: [0.8280000305175781, 0.0000036856978358201786, 2003, 0.828, 2003],
+    },
+  }),
+  check(
+    'recalculated',
+    'agrees',
+    'lead',
+    '2027-01-02',
+    'Global Currencies Database, 29 August 2025, sheet 2. Latest ImportUSD_20 entry for PER in 2023 and its imports columns. Group home currency with the dollar or euro where used. Other is the rest. Compared at four significant digits.',
+    from.invoicing2025,
+  ).with(['value', 'off', 'year', 'saw', 'sawYear'], {
+    PER: {
+      other: [0.012240254878997802, 0.0020823447532958284, 2023, 0.01224, 2023],
+      EUR: [0.04538958549499512, -0.0009132077657736382, 2023, 0.04539, 2023],
+      own: [0.02735001802444458, 0.00006590290522190401, 2023, 0.02735, 2023],
+      USD: [0.9150201416015625, 0.002201267930335149, 2023, 0.915, 2023],
+    },
+  }),
+  check(
+    'recalculated',
+    'agrees',
+    'lead',
+    '2027-01-02',
+    'Global Currencies Database, 29 August 2025, sheet 2. Latest ImportUSD_20 entry for PHL in 2023 and its imports columns. Group home currency with the dollar or euro where used. Other is the rest. Compared at four significant digits.',
+    from.invoicing2025,
+  ).with(['value', 'off', 'year', 'saw', 'sawYear'], {
+    PHL: {
+      other: [0.06855271935462952, 0.003966965177992776, 2023, 0.06855, 2023],
+      EUR: [0.023713550567626952, 0.01497497944729087, 2023, 0.02371, 2023],
+      own: [0.015672191381454467, 0.013984565759206369, 2023, 0.01567, 2023],
+      USD: [0.892061538696289, -0.004311322016703478, 2023, 0.8921, 2023],
+    },
+  }),
+  check(
+    'recalculated',
+    'agrees',
+    'lead',
+    '2027-01-02',
+    'Global Currencies Database, 29 August 2025, sheet 2. Latest ImportUSD_20 entry for PNG in 2024 and its imports columns. Group home currency with the dollar or euro where used. Other is the rest. Compared at four significant digits.',
+    from.invoicing2025,
+  ).with(['value', 'off', 'year', 'saw', 'sawYear'], {
+    PNG: {
+      other: [0.4665999913215637, -0.000001859930631731288, 2024, 0.4666, 2024],
+      EUR: [0.01990000009536743, 4.792333196945719e-7, 2024, 0.0199, 2024],
+      own: [0.02059999942779541, -0.000002777692176270108, 2024, 0.0206, 2024],
+      USD: [0.49290000915527343, 0.0000018574301874352273, 2024, 0.4929, 2024],
+    },
+  }),
+  check(
+    'recalculated',
+    'agrees',
+    'lead',
+    '2027-01-02',
+    'Global Currencies Database, 29 August 2025, sheet 2. Latest ImportUSD_20 entry for POL in 2023 and its imports columns. Group home currency with the dollar or euro where used. Other is the rest. Compared at four significant digits.',
+    from.invoicing2025,
+  ).with(['value', 'off', 'year', 'saw', 'sawYear'], {
+    POL: {
+      other: [0.16100061416625977, 0.0003814697265625, 2023, 0.161, 2023],
+      EUR: [0.546883430480957, -0.0030297164094084117, 2023, 0.5469, 2023],
+      USD: [0.29211595535278323, 0.005462291264368702, 2023, 0.2921, 2023],
+    },
+  }),
+  check(
+    'recalculated',
+    'agrees',
+    'lead',
+    '2027-01-02',
+    'Global Currencies Database, 29 August 2025, sheet 2. Latest ImportUSD_20 entry for PRT in 2023 and its imports columns. Group home currency with the dollar or euro where used. Other is the rest. Compared at four significant digits.',
+    from.invoicing2025,
+  ).with(['value', 'off', 'year', 'saw', 'sawYear'], {
+    PRT: {
+      other: [0.011195068359375, -0.044032505580360315, 2023, 0.0112, 2023],
+      EUR: [0.8134346008300781, 0.004253851743074577, 2023, 0.8134, 2023],
+      USD: [0.17537033081054687, -0.016915159323338536, 2023, 0.1754, 2023],
+    },
+  }),
+  check(
+    'recalculated',
+    'agrees',
+    'lead',
+    '2027-01-02',
+    'Global Currencies Database, 29 August 2025, sheet 2. Latest ImportUSD_20 entry for PRY in 2024 and its imports columns. Group home currency with the dollar or euro where used. Other is the rest. Compared at four significant digits.',
+    from.invoicing2025,
+  ).with(['value', 'off', 'year', 'saw', 'sawYear'], {
+    PRY: {
+      other: [0.02416777692735195, -0.009197652660530853, 2024, 0.02417, 2024],
+      EUR: [0.03413281440734863, 0.008246139316225864, 2024, 0.03413, 2024],
+      own: [0.000815085545182228, -0.0017733796800367685, 2024, 0.0008151, 2024],
+      USD: [0.9408843231201172, -0.0016661579214316546, 2024, 0.9409, 2024],
+    },
+  }),
+  check(
+    'recalculated',
+    'agrees',
+    'lead',
+    '2027-01-02',
+    'Global Currencies Database, 29 August 2025, sheet 2. Latest ImportUSD_20 entry for ROU in 2023 and its imports columns. Group home currency with the dollar or euro where used. Other is the rest. Compared at four significant digits.',
+    from.invoicing2025,
+  ).with(['value', 'off', 'year', 'saw', 'sawYear'], {
+    ROU: {
+      other: [0.02474473476409912, 0.019138092559090047, 2023, 0.02474, 2023],
+      EUR: [0.6685035705566407, 0.0005341146807280595, 2023, 0.6685, 2023],
+      own: [0.07329372882843017, 0.005087772452139205, 2023, 0.07329, 2023],
+      USD: [0.2334579658508301, -0.018001776946430237, 2023, 0.2335, 2023],
+    },
+  }),
+  check(
+    'recalculated',
+    'agrees',
+    'lead',
+    '2027-01-02',
+    'Global Currencies Database, 29 August 2025, sheet 2. Latest ImportUSD_20 entry for RUS in 2023 and its imports columns. Group home currency with the dollar or euro where used. Other is the rest. Compared at four significant digits.',
+    from.invoicing2025,
+  ).with(['value', 'off', 'year', 'saw', 'sawYear'], {
+    RUS: {
+      other: [0.37077041625976564, -0.007978354971516222, 2023, 0.3708, 2023],
+      EUR: [0.16230007171630859, 0.00004418749759427243, 2023, 0.1623, 2023],
+      own: [0.29923315048217775, 0.011079706610206408, 2023, 0.2992, 2023],
+      USD: [0.16769636154174805, -0.0021696232867851606, 2023, 0.1677, 2023],
+    },
+  }),
+  check(
+    'recalculated',
+    'agrees',
+    'lead',
+    '2027-01-02',
+    'Global Currencies Database, 29 August 2025, sheet 2. Latest ImportUSD_20 entry for RWA in 2023 and its imports columns. Group home currency with the dollar or euro where used. Other is the rest. Compared at four significant digits.',
+    from.invoicing2025,
+  ).with(['value', 'off', 'year', 'saw', 'sawYear'], {
+    RWA: {
+      other: [0.08025777220726013, -0.0027757198353683954, 2023, 0.08026, 2023],
+      EUR: [0.08108549118041992, -0.005560265852844193, 2023, 0.08109, 2023],
+      own: [0.005726209878921509, 0.0036653671237951713, 2023, 0.005726, 2023],
+      USD: [0.8329305267333984, 0.0036651138670240613, 2023, 0.8329, 2023],
+    },
+  }),
+  check(
+    'recalculated',
+    'agrees',
+    'lead',
+    '2027-01-02',
+    'Global Currencies Database, 29 August 2025, sheet 2. Latest ImportUSD_20 entry for SAU in 2024 and its imports columns. Group home currency with the dollar or euro where used. Other is the rest. Compared at four significant digits.',
+    from.invoicing2025,
+  ).with(['value', 'off', 'year', 'saw', 'sawYear'], {
+    SAU: {
+      other: [0.03792695999145508, -0.008014786567145382, 2024, 0.03793, 2024],
+      EUR: [0.046186242103576663, -0.008135735924097443, 2024, 0.04619, 2024],
+      own: [0.044096789360046386, -0.0072803627066075904, 2024, 0.0441, 2024],
+      USD: [0.8717900085449218, -0.0011460719291367383, 2024, 0.8718, 2024],
+    },
+  }),
+  check(
+    'recalculated',
+    'agrees',
+    'lead',
+    '2027-01-02',
+    'Global Currencies Database, 29 August 2025, sheet 2. Latest ImportUSD_20 entry for SEN in 2023 and its imports columns. Group home currency with the dollar or euro where used. Other is the rest. Compared at four significant digits.',
+    from.invoicing2025,
+  ).with(['value', 'off', 'year', 'saw', 'sawYear'], {
+    SEN: {
+      other: [0.0000067901611328125, 0.002373090022089741, 2023, 0.00000679, 2023],
+      EUR: [0.7842694854736328, -0.0038906701985363945, 2023, 0.7843, 2023],
+      USD: [0.21572372436523438, 0.01099877850456732, 2023, 0.2157, 2023],
+    },
+  }),
+  check(
+    'recalculated',
+    'agrees',
+    'lead',
+    '2027-01-02',
+    'Global Currencies Database, 29 August 2025, sheet 2. Latest ImportUSD_20 entry for SLB in 2023 and its imports columns. Group home currency with the dollar or euro where used. Other is the rest. Compared at four significant digits.',
+    from.invoicing2025,
+  ).with(['value', 'off', 'year', 'saw', 'sawYear'], {
+    SLB: {
+      other: [0.3400041961669922, 0.00123416676238719, 2023, 0.34, 2023],
+      EUR: [0, null, 2023, 0, 2023],
+      USD: [0.6599958038330078, -0.0006357828776115682, 2023, 0.66, 2023],
+    },
+  }),
+  check(
+    'recalculated',
+    'agrees',
+    'lead',
+    '2027-01-02',
+    'Global Currencies Database, 29 August 2025, sheet 2. Latest ImportUSD_20 entry for SLE in 2023 and its imports columns. Group home currency with the dollar or euro where used. Other is the rest. Compared at four significant digits.',
+    from.invoicing2025,
+  ).with(['value', 'off', 'year', 'saw', 'sawYear'], {
+    SLE: {
+      other: [0.06016667127609253, -0.005532198616375883, 2023, 0.06017, 2023],
+      EUR: [0.02059993028640747, -0.00033841549772484214, 2023, 0.0206, 2023],
+      own: [0, null, 2023, 0, 2023],
+      USD: [0.9192333984375, 0.003633424445159683, 2023, 0.9192, 2023],
+    },
+  }),
+  check(
+    'recalculated',
+    'agrees',
+    'lead',
+    '2027-01-02',
+    'Global Currencies Database, 29 August 2025, sheet 2. Latest ImportUSD_20 entry for SRB in 2023 and its imports columns. Group home currency with the dollar or euro where used. Other is the rest. Compared at four significant digits.',
+    from.invoicing2025,
+  ).with(['value', 'off', 'year', 'saw', 'sawYear'], {
+    SRB: {
+      other: [0.014021873474121094, 0.013362868196109545, 2023, 0.01402, 2023],
+      EUR: [0.8408744049072265, -0.003043773667910088, 2023, 0.8409, 2023],
+      own: [0.03649588584899902, -0.011271646578014938, 2023, 0.0365, 2023],
+      USD: [0.10860783576965333, 0.0072152575076644965, 2023, 0.1086, 2023],
+    },
+  }),
+  check(
+    'recalculated',
+    'agrees',
+    'lead',
+    '2027-01-02',
+    'Global Currencies Database, 29 August 2025, sheet 2. Latest ImportUSD_20 entry for STP in 2023 and its imports columns. Group home currency with the dollar or euro where used. Other is the rest. Compared at four significant digits.',
+    from.invoicing2025,
+  ).with(['value', 'off', 'year', 'saw', 'sawYear'], {
+    STP: {
+      other: [0.05269374310970307, 0.007104022970327861, 2023, 0.05269, 2023],
+      EUR: [0.4795608901977539, -0.008154671027138516, 2023, 0.4796, 2023],
+      own: [0.009821706414222718, -0.0029890630959150677, 2023, 0.009822, 2023],
+      USD: [0.4579236602783203, 0.005167127827121476, 2023, 0.4579, 2023],
+    },
+  }),
+  check(
+    'recalculated',
+    'agrees',
+    'lead',
+    '2027-01-02',
+    'Global Currencies Database, 29 August 2025, sheet 2. Latest ImportUSD_20 entry for SUR in 2023 and its imports columns. Group home currency with the dollar or euro where used. Other is the rest. Compared at four significant digits.',
+    from.invoicing2025,
+  ).with(['value', 'off', 'year', 'saw', 'sawYear'], {
+    SUR: {
+      other: [0.008288764953613281, -0.0028356422574371543, 2023, 0.008289, 2023],
+      EUR: [0.13804058074951173, 0.02940634022587929, 2023, 0.138, 2023],
+      own: [0, null, 2023, 0, 2023],
+      USD: [0.853670654296875, -0.003437472545975151, 2023, 0.8537, 2023],
+    },
+  }),
+  check(
+    'recalculated',
+    'agrees',
+    'lead',
+    '2027-01-02',
+    'Global Currencies Database, 29 August 2025, sheet 2. Latest ImportUSD_20 entry for SVK in 2023 and its imports columns. Group home currency with the dollar or euro where used. Other is the rest. Compared at four significant digits.',
+    from.invoicing2025,
+  ).with(['value', 'off', 'year', 'saw', 'sawYear'], {
+    SVK: {
+      other: [0.020714282989501953, 0.02068077982595451, 2023, 0.02071, 2023],
+      EUR: [0.9191046905517578, 0.0005103418298180173, 2023, 0.9191, 2023],
+      USD: [0.06018102645874023, 0.0017056476241839036, 2023, 0.06018, 2023],
+    },
+  }),
+  check(
+    'recalculated',
+    'agrees',
+    'lead',
+    '2027-01-02',
+    'Global Currencies Database, 29 August 2025, sheet 2. Latest ImportUSD_20 entry for SVN in 2023 and its imports columns. Group home currency with the dollar or euro where used. Other is the rest. Compared at four significant digits.',
+    from.invoicing2025,
+  ).with(['value', 'off', 'year', 'saw', 'sawYear'], {
+    SVN: {
+      other: [0.03576737403869629, -0.007341239317071313, 2023, 0.03577, 2023],
+      EUR: [0.8819676971435547, -0.003662455379283003, 2023, 0.882, 2023],
+      USD: [0.08226492881774902, 0.005991755104584051, 2023, 0.08226, 2023],
+    },
+  }),
+  check(
+    'recalculated',
+    'agrees',
+    'lead',
+    '2027-01-02',
+    'Global Currencies Database, 29 August 2025, sheet 2. Latest ImportUSD_20 entry for SWE in 2023 and its imports columns. Group home currency with the dollar or euro where used. Other is the rest. Compared at four significant digits.',
+    from.invoicing2025,
+  ).with(['value', 'off', 'year', 'saw', 'sawYear'], {
+    SWE: {
+      other: [0.1069002914428711, 0.000272631310660465, 2023, 0.1069, 2023],
+      EUR: [0.5874347686767578, 0.005919080142624544, 2023, 0.5874, 2023],
+      USD: [0.3056649398803711, -0.01146879935522982, 2023, 0.3057, 2023],
+    },
+  }),
+  check(
+    'recalculated',
+    'agrees',
+    'lead',
+    '2027-01-02',
+    'Global Currencies Database, 29 August 2025, sheet 2. Latest ImportUSD_20 entry for SWZ in 2023 and its imports columns. Group home currency with the dollar or euro where used. Other is the rest. Compared at four significant digits.',
+    from.invoicing2025,
+  ).with(['value', 'off', 'year', 'saw', 'sawYear'], {
+    SWZ: {
+      other: [0.911862154006958, -0.004150235008448799, 2023, 0.9119, 2023],
+      EUR: [0.00594308853149414, 0.0014896768322447684, 2023, 0.005943, 2023],
+      own: [0, null, 2023, 0, 2023],
+      USD: [0.08219475746154785, 0.005788370297898915, 2023, 0.08219, 2023],
+    },
+  }),
+  check(
+    'recalculated',
+    'agrees',
+    'lead',
+    '2027-01-02',
+    'Global Currencies Database, 29 August 2025, sheet 2. Latest ImportUSD_20 entry for SXM in 2023 and its imports columns. Group home currency with the dollar or euro where used. Other is the rest. Compared at four significant digits.',
+    from.invoicing2025,
+  ).with(['value', 'off', 'year', 'saw', 'sawYear'], {
+    SXM: {
+      other: [0.0020000267028808592, 0.00133514404296875, 2023, 0.002, 2023],
+      EUR: [0.075, 0, 2023, 0.075, 2023],
+      own: [0.10100000381469726, 0.0000037769279703780967, 2023, 0.101, 2023],
+      USD: [0.8219999694824218, -0.000003712600749050665, 2023, 0.822, 2023],
+    },
+  }),
+  check(
+    'recalculated',
+    'agrees',
+    'lead',
+    '2027-01-02',
+    'Global Currencies Database, 29 August 2025, sheet 2. Latest ImportUSD_20 entry for SYC in 2023 and its imports columns. Group home currency with the dollar or euro where used. Other is the rest. Compared at four significant digits.',
+    from.invoicing2025,
+  ).with(['value', 'off', 'year', 'saw', 'sawYear'], {
+    SYC: {
+      other: [0.10248262405395508, -0.01695214248284005, 2023, 0.1025, 2023],
+      EUR: [0.13485700607299805, -0.03187096145436108, 2023, 0.1349, 2023],
+      USD: [0.7626603698730469, -0.005196030805454388, 2023, 0.7627, 2023],
+    },
+  }),
+  check(
+    'recalculated',
+    'agrees',
+    'lead',
+    '2027-01-02',
+    'Global Currencies Database, 29 August 2025, sheet 2. Latest ImportUSD_20 entry for TGO in 2023 and its imports columns. Group home currency with the dollar or euro where used. Other is the rest. Compared at four significant digits.',
+    from.invoicing2025,
+  ).with(['value', 'off', 'year', 'saw', 'sawYear'], {
+    TGO: {
+      other: [0.0017993927001953125, 0.021828804631041088, 2023, 0.001799, 2023],
+      EUR: [0.4197513198852539, -0.01159602542785132, 2023, 0.4198, 2023],
+      USD: [0.5784492874145508, 0.008521337232147985, 2023, 0.5784, 2023],
+    },
+  }),
+  check(
+    'recalculated',
+    'agrees',
+    'lead',
+    '2027-01-02',
+    'Global Currencies Database, 29 August 2025, sheet 2. Latest ImportUSD_20 entry for THA in 2023 and its imports columns. Group home currency with the dollar or euro where used. Other is the rest. Compared at four significant digits.',
+    from.invoicing2025,
+  ).with(['value', 'off', 'year', 'saw', 'sawYear'], {
+    THA: {
+      other: [0.09300001382827759, 0.000014869115694260415, 2023, 0.093, 2023],
+      EUR: [0.03799999952316284, -0.0000012548346361995755, 2023, 0.038, 2023],
+      own: [0.08300000190734863, 0.0000022980103819847386, 2023, 0.083, 2023],
+      USD: [0.7859999847412109, -0.0000019413217700048335, 2023, 0.786, 2023],
+    },
+  }),
+  check(
+    'recalculated',
+    'agrees',
+    'lead',
+    '2027-01-02',
+    'Global Currencies Database, 29 August 2025, sheet 2. Latest ImportUSD_20 entry for TLS in 2023 and its imports columns. Group home currency with the dollar or euro where used. Other is the rest. Compared at four significant digits.',
+    from.invoicing2025,
+  ).with(['value', 'off', 'year', 'saw', 'sawYear'], {
+    TLS: {
+      other: [0, null, 2023, 0, 2023],
+      EUR: [0, null, 2023, 0, 2023],
+      USD: [1, 0, 2023, 1, 2023],
+    },
+  }),
+  check(
+    'recalculated',
+    'agrees',
+    'lead',
+    '2027-01-02',
+    'Global Currencies Database, 29 August 2025, sheet 2. Latest ImportUSD_20 entry for TON in 2024 and its imports columns. Group home currency with the dollar or euro where used. Other is the rest. Compared at four significant digits.',
+    from.invoicing2025,
+  ).with(['value', 'off', 'year', 'saw', 'sawYear'], {
+    TON: {
+      other: [0.486481333533302, -0.0038368893521045777, 2024, 0.4865, 2024],
+      EUR: [0.0023743414878845213, 0.014384493872010573, 2024, 0.002374, 2024],
+      own: [0.00006488009355962277, 0.00014420410414661688, 2024, 0.00006488, 2024],
+      USD: [0.5110794448852539, -0.00402174031424174, 2024, 0.5111, 2024],
+    },
+  }),
+  check(
+    'recalculated',
+    'agrees',
+    'lead',
+    '2027-01-02',
+    'Global Currencies Database, 29 August 2025, sheet 2. Latest ImportUSD_20 entry for TUN in 2024 and its imports columns. Group home currency with the dollar or euro where used. Other is the rest. Compared at four significant digits.',
+    from.invoicing2025,
+  ).with(['value', 'off', 'year', 'saw', 'sawYear'], {
+    TUN: {
+      other: [0.06321269989013673, 0.004271302225467011, 2024, 0.06321, 2024],
+      EUR: [0.5211491775512695, 0.009437257967670476, 2024, 0.5211, 2024],
+      USD: [0.4156381225585937, 0.00917289667798915, 2024, 0.4156, 2024],
+    },
+  }),
+  check(
+    'recalculated',
+    'agrees',
+    'lead',
+    '2027-01-02',
+    'Global Currencies Database, 29 August 2025, sheet 2. Latest ImportUSD_20 entry for TUR in 2024 and its imports columns. Group home currency with the dollar or euro where used. Other is the rest. Compared at four significant digits.',
+    from.invoicing2025,
+  ).with(['value', 'off', 'year', 'saw', 'sawYear'], {
+    TUR: {
+      other: [0.023485774993896483, -0.0179864031652488, 2024, 0.02349, 2024],
+      EUR: [0.3095559501647949, -0.014227982947367934, 2024, 0.3096, 2024],
+      own: [0.06939579010009765, -0.006066138187832415, 2024, 0.0694, 2024],
+      USD: [0.597562484741211, -0.0062776537464892535, 2024, 0.5976, 2024],
+    },
+  }),
+  check(
+    'recalculated',
+    'agrees',
+    'lead',
+    '2027-01-02',
+    'Global Currencies Database, 29 August 2025, sheet 2. Latest ImportUSD_20 entry for TWN in 2023 and its imports columns. Group home currency with the dollar or euro where used. Other is the rest. Compared at four significant digits.',
+    from.invoicing2025,
+  ).with(['value', 'off', 'year', 'saw', 'sawYear'], {
+    TWN: {
+      other: [0.08432039260864257, 0.0004656174603434593, 2023, 0.08432, 2023],
+      EUR: [0.07672902584075927, -0.0012695936931206298, 2023, 0.07673, 2023],
+      own: [0.053538517951965334, -0.002768113624695978, 2023, 0.05354, 2023],
+      USD: [0.7854120635986328, 0.0015359814913296077, 2023, 0.7854, 2023],
+    },
+  }),
+  check(
+    'recalculated',
+    'agrees',
+    'lead',
+    '2027-01-02',
+    'Global Currencies Database, 29 August 2025, sheet 2. Latest ImportUSD_20 entry for TZA in 2019 and its imports columns. Group home currency with the dollar or euro where used. Other is the rest. Compared at four significant digits.',
+    from.invoicing2025,
+  ).with(['value', 'off', 'year', 'saw', 'sawYear'], {
+    TZA: {
+      other: [0.04993992686271667, -0.00014645030702586936, 2019, 0.04994, 2019],
+      EUR: [0.05773901462554932, -0.0017065716153119581, 2019, 0.05774, 2019],
+      own: [0.0031343519687652586, 0.011230656198413236, 2019, 0.003134, 2019],
+      USD: [0.8891867065429687, -0.001494990669281826, 2019, 0.8892, 2019],
+    },
+  }),
+  check(
+    'recalculated',
+    'agrees',
+    'lead',
+    '2027-01-02',
+    'Global Currencies Database, 29 August 2025, sheet 2. Latest ImportUSD_20 entry for UGA in 2024 and its imports columns. Group home currency with the dollar or euro where used. Other is the rest. Compared at four significant digits.',
+    from.invoicing2025,
+  ).with(['value', 'off', 'year', 'saw', 'sawYear'], {
+    UGA: {
+      other: [0.2713399797677994, 0.014736368521717225, 2024, 0.2713, 2024],
+      EUR: [0.03939347267150879, 0.008816124673249881, 2024, 0.03939, 2024],
+      own: [0.0025185006856918335, -0.019821925691398956, 2024, 0.002519, 2024],
+      USD: [0.686748046875, 0.006996778069034981, 2024, 0.6867, 2024],
+    },
+  }),
+  check(
+    'recalculated',
+    'agrees',
+    'lead',
+    '2027-01-02',
+    'Global Currencies Database, 29 August 2025, sheet 2. Latest ImportUSD_20 entry for UKR in 2023 and its imports columns. Group home currency with the dollar or euro where used. Other is the rest. Compared at four significant digits.',
+    from.invoicing2025,
+  ).with(['value', 'off', 'year', 'saw', 'sawYear'], {
+    UKR: {
+      other: [0.01799996942281723, -0.00016987323759876105, 2023, 0.018, 2023],
+      EUR: [0.47900001525878905, 0.000003185550956352756, 2023, 0.479, 2023],
+      own: [0.004000000059604645, 0.0000014901161193847656, 2023, 0.004, 2023],
+      USD: [0.49900001525878906, 0.0000030578735543684843, 2023, 0.499, 2023],
+    },
+  }),
+  check(
+    'recalculated',
+    'agrees',
+    'lead',
+    '2027-01-02',
+    'Global Currencies Database, 29 August 2025, sheet 2. Latest ImportUSD_20 entry for URY in 2023 and its imports columns. Group home currency with the dollar or euro where used. Other is the rest. Compared at four significant digits.',
+    from.invoicing2025,
+  ).with(['value', 'off', 'year', 'saw', 'sawYear'], {
+    URY: {
+      other: [0.2496168112754822, 0.006735286651515793, 2023, 0.2496, 2023],
+      EUR: [0.03202608346939087, -0.012227694689770363, 2023, 0.03203, 2023],
+      own: [0.2323991584777832, -0.0003621007817589117, 2023, 0.2324, 2023],
+      USD: [0.4859579467773438, -0.008652926472474398, 2023, 0.486, 2023],
+    },
+  }),
+  check(
+    'recalculated',
+    'agrees',
+    'lead',
+    '2027-01-02',
+    'Global Currencies Database, 29 August 2025, sheet 2. Latest ImportUSD_20 entry for USA in 2023 and its imports columns. Group home currency with the dollar or euro where used. Other is the rest. Compared at four significant digits.',
+    from.invoicing2025,
+  ).with(['value', 'off', 'year', 'saw', 'sawYear'], {
+    USA: {
+      other: [0.021899991035461426, -0.00004093396608340072, 2023, 0.0219, 2023],
+      EUR: [0.030199999809265136, -6.315724054850591e-7, 2023, 0.0302, 2023],
+      USD: [0.9479000091552734, 9.658480237817457e-7, 2023, 0.9479, 2023],
+    },
+  }),
+  check(
+    'recalculated',
+    'agrees',
+    'lead',
+    '2027-01-02',
+    'Global Currencies Database, 29 August 2025, sheet 2. Latest ImportUSD_20 entry for UZB in 2023 and its imports columns. Group home currency with the dollar or euro where used. Other is the rest. Compared at four significant digits.',
+    from.invoicing2025,
+  ).with(['value', 'off', 'year', 'saw', 'sawYear'], {
+    UZB: {
+      other: [0.15057374864816667, -0.017431176516169433, 2023, 0.1506, 2023],
+      EUR: [0.10706799507141113, -0.02988321997093868, 2023, 0.1071, 2023],
+      own: [0.0018961438536643982, 0.007587218586402322, 2023, 0.001896, 2023],
+      USD: [0.7404621124267579, -0.005116485245404423, 2023, 0.7405, 2023],
+    },
+  }),
+  check(
+    'recalculated',
+    'agrees',
+    'lead',
+    '2027-01-02',
+    'Global Currencies Database, 29 August 2025. Normalised medians of the latest imports shares of 73 economies with their own currency and full shares. The year labels the estimate. The donor years vary.',
+    from.invoicing2025,
+  ).with(['value', 'off', 'year', 'saw', 'sawYear'], {
+    WLD: {
+      other: [0.071498061710687, -0.002710894144053455, 2023, 0.0715, 2023],
+      EUR: [0.08793666863333764, -0.003788226816425766, 2023, 0.08794, 2023],
+      own: [0.024479666218694067, -0.001363485726846303, 2023, 0.02448, 2023],
+      USD: [0.8160856034372813, -0.001764068462040136, 2023, 0.8161, 2023],
+    },
+  }),
+  check(
+    'recalculated',
+    'agrees',
+    'lead',
+    '2027-01-02',
+    'Global Currencies Database, 29 August 2025, sheet 2. Latest ImportUSD_20 entry for WSM in 2023 and its imports columns. Group home currency with the dollar or euro where used. Other is the rest. Compared at four significant digits.',
+    from.invoicing2025,
+  ).with(['value', 'off', 'year', 'saw', 'sawYear'], {
+    WSM: {
+      other: [0.35604934811592104, 0.013861830314909618, 2023, 0.356, 2023],
+      EUR: [0.005468310117721558, 0.005671501857307248, 2023, 0.005468, 2023],
+      own: [0.2216795539855957, -0.00922237907275969, 2023, 0.2217, 2023],
+      USD: [0.41680278778076174, 0.000668853349750087, 2023, 0.4168, 2023],
+    },
+  }),
+  check(
+    'recalculated',
+    'agrees',
+    'lead',
+    '2027-01-02',
+    'Global Currencies Database, 29 August 2025, sheet 2. Latest ImportUSD_20 entry for XKX in 2023 and its imports columns. Group home currency with the dollar or euro where used. Other is the rest. Compared at four significant digits.',
+    from.invoicing2025,
+  ).with(['value', 'off', 'year', 'saw', 'sawYear'], {
+    XKX: {
+      other: [0.008231620788574218, -0.004606552791319718, 2023, 0.008232, 2023],
+      EUR: [0.827969970703125, -0.003626726675720615, 2023, 0.828, 2023],
+      USD: [0.16379840850830077, -0.0009716066539877666, 2023, 0.1638, 2023],
+    },
+  }),
+  check(
+    'recalculated',
+    'agrees',
+    'lead',
+    '2027-01-02',
+    'Global Currencies Database, 29 August 2025, sheet 2. Latest ImportUSD_20 entry for ZMB in 2023 and its imports columns. Group home currency with the dollar or euro where used. Other is the rest. Compared at four significant digits.',
+    from.invoicing2025,
+  ).with(['value', 'off', 'year', 'saw', 'sawYear'], {
+    ZMB: {
+      other: [0.15910306692123413, 0.001927668908940916, 2023, 0.1591, 2023],
+      EUR: [0.019082415103912353, 0.01265777731840334, 2023, 0.01908, 2023],
+      own: [0.13216463088989258, -0.026754243651616605, 2023, 0.1322, 2023],
+      USD: [0.6896498870849609, 0.0072342060558172605, 2023, 0.6896, 2023],
+    },
+  }),
+  check(
+    'recalculated',
+    'agrees',
+    'lead',
+    '2027-01-02',
+    'Global Currencies Database, 29 August 2025, sheet 2. Latest ImportUSD_20 entry for ZWE in 2023 and its imports columns. Group home currency with the dollar or euro where used. Other is the rest. Compared at four significant digits.',
+    from.invoicing2025,
+  ).with(['value', 'off', 'year', 'saw', 'sawYear'], {
+    ZWE: {
+      other: [0.283005987405777, 0.002115691087278826, 2023, 0.283, 2023],
+      EUR: [0.06578304767608642, 0.004633134822773499, 2023, 0.06578, 2023],
+      own: [0.01100230097770691, 0.020917979153733945, 2023, 0.011, 2023],
+      USD: [0.6402086639404296, 0.0013533177803282115, 2023, 0.6402, 2023],
+    },
+  }),
 ];

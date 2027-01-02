@@ -10,7 +10,8 @@
 // figaro.mjs. Changes in inventories (P5M) are left out. Only for FIGARO countries: elsewhere no row.
 // Writes data/facts, checks, methods/economy_consumption_imports.csv. RESUME=1 uses the saved downloads. Downloads are parsed, never executed.
 import { mkdirSync } from 'node:fs';
-import { parseLine, toCsv } from './lib/csv.mjs';
+import { worldDemand } from './lib/tiva-demand.mjs';
+import { readTable as csv, toCsv } from './lib/csv.mjs';
 import { donors, median } from './lib/fill.mjs';
 import { curl } from './lib/download.mjs';
 import { existsSync, readFileSync, readTable, save, writeFileSync } from './lib/tables.mjs';
@@ -137,14 +138,7 @@ for (const [iso2, iso3] of Object.entries(ISO3)) {
 }
 
 // TiVA: foreign value added in all domestic final demand, 2022
-const tiva = new Map();
-{
-  const L = readFileSync('data/raw/tiva/dfd_fva.csv', 'utf8').split(/\r?\n/);
-  const h = parseLine(L[0]); const c = (k) => h.indexOf(k);
-  const v = {};
-  for (const l of L.slice(1)) { if (!l) { continue; } const r = parseLine(l); if (r[c('ACTIVITY')] !== '_T' || r[c('OBS_VALUE')] === '') { continue; } (v[r[c('REF_AREA')]] ??= {})[r[c('MEASURE')]] = Number(r[c('OBS_VALUE')]); }
-  for (const [iso, o] of Object.entries(v)) { if (o.DFD_FVA > 0 && o.FD_VA > 0 && /^[A-Z]{3}$/.test(iso)) { tiva.set(iso, o.DFD_FVA / o.FD_VA); } }
-}
+const tiva = worldDemand(csv('data/raw/tiva/dfd_fva.csv'));
 for (const [iso3, share] of figaro) {
   const t = tiva.get(iso3);
   if (t === undefined) { checks.push({ iso3, indicator: 'consumption_import_share', category: '', check: 'second_source', second_source_id: '', second_value: '', difference_pct: '', result: 'no_second_source', ...CHK, note: 'The OECD trade tables have no figure for this country.' }); continue; }
@@ -160,7 +154,7 @@ for (const iso3 of [...meta.keys()].sort()) {
   const t = tiva.get(iso3);
   if (t !== undefined) {
     nT++;
-    facts.push({ iso3, indicator: 'consumption_import_share', category: '', value: sig(t), unit: 'share', year: '2022', source_id: 'oecd_tiva_2026', locator: 'OECD TiVA 2026, DF_MAINLV: DFD_FVA over FD_VA, ACTIVITY _T, 2022', quality: 'modelled', method_id: 'm_consumption_import_tiva',
+    facts.push({ iso3, indicator: 'consumption_import_share', category: '', value: sig(t), unit: 'share', year: '2022', source_id: 'oecd_tiva_2026', locator: 'OECD TiVA 2026, DF_MAINLV: DFD_FVA over FD_VA, ACTIVITY _T, COUNTERPART_AREA W, 2022', quality: 'modelled', method_id: 'm_consumption_import_tiva',
       note: 'The foreign share of all that is bought in the country, by the state and for investment too: no table of households alone. Likely on the low side for households.' });
     checks.push({ iso3, indicator: 'consumption_import_share', category: '', check: 'second_source', second_source_id: '', second_value: '', difference_pct: '', result: 'no_second_source', ...CHK, note: 'FIGARO does not cover this country.' });
     continue;

@@ -67,9 +67,9 @@ export const importsBilledIn = {
     share({ other: 0.09086, EUR: 0.02938, own: 0.272, USD: 0.6078 }),
     method.billedChina,
     from.pbocRmb2025.at(
-      'Part one, section I, Trade in goods: 27.2% of the settlement in 2024',
+      'Soochow Securities, section 2.3, page 9, and China Daily Asia, 7 January 2026, page 1. One share of cross-border goods payments in 2024.',
       2024,
-      'Very unsure. China publishes only how much of its trade in goods is paid in yuan, 27.2% in 2024, exports and imports together. How the rest is shared among dollars, euros and others is taken from similar countries.',
+      'Estimated invoice currencies for imports. The two reports give one combined share of payments in yuan for exports and imports. We apply that share to both directions. The currency on an invoice can differ from the one used to pay it. We divide the rest using the imports of similar countries in the Global Currencies Database (CC BY-NC-SA 4.0).',
     ),
   ),
   COL: americasUpperMiddleIncome,
