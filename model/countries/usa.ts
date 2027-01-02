@@ -131,9 +131,9 @@ export const usa = countryModel({
     mustLeaveWithin: measured(
       months(1.97),
       from.ecfr2141.at(
-        '8 CFR 214.1(l)(2): up to 60 days in a row, or until the permit ends if that is sooner',
-        2026,
-        'For the classes of visa that the paragraph names. Seasonal workers are not among them',
+        '8 CFR 214.1(l)(2), 1 January 2025 edition. Up to 60 consecutive days once per authorised validity period.',
+        2025,
+        'Applies to E-1, E-2, E-3, H-1B, H-1B1, L-1, O-1 and TN holders and their dependants when the qualifying employment ends. Remaining validity can shorten the period. DHS may shorten or deny it. Separate authority is needed to work.',
       ),
       method.mustLeave,
     ),
@@ -426,9 +426,9 @@ export const usa = countryModel({
     budgetRule: measured(
       share({ no_number: 1 }),
       from.usaDebtLimit.at(
-        'Summary: "$41.1 trillion"',
+        'Daily Treasury Statement, 8 July 2025, p. 4. Statutory debt limit of $41,103,995,660,231.06 from 4 July 2025.',
         2026,
-        'A limit in dollars that parliament raises or lifts when debt reaches it. It is no share of GDP',
+        'Section 72001 of Public Law 119-21 raised the ceiling by $5 trillion. The Treasury gives the resulting dollar amount. The rule sets no percentage of GDP.',
       ),
       method.budgetRules,
     ),

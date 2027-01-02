@@ -123,6 +123,15 @@ export function countryIn(
       ofToday.push(id);
     } else {
       facts[id] = { value: found.value, year, quality: found.quality };
+      // A present-day schedule would silently override the historical record.
+      if (id === 'benefit_months' || id === 'benefit_replacement') {
+        delete facts.benefit_paid_months;
+        for (const key of Object.keys(facts)) {
+          if (key.startsWith('benefit_steps:')) {
+            delete facts[key];
+          }
+        }
+      }
     }
   }
   return { country: { ...today, facts }, ofToday };

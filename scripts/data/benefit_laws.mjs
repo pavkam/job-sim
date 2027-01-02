@@ -4,6 +4,8 @@ import { execFileSync } from 'node:child_process';
 import { mkdirSync } from 'node:fs';
 import { quote, streamTable } from './lib/csv.mjs';
 import { pdfText, quoteFrom } from './lib/pdf.mjs';
+import { currentLawFacts, readOn } from './lib/benefit-edition.mjs';
+import { refreshedLaws } from './lib/benefit-schedules.mjs';
 import { curl } from './lib/download.mjs';
 import { existsSync, readFileSync, readTable, save, writeFileSync } from './lib/tables.mjs';
 
@@ -243,6 +245,14 @@ const SECOND = {
   CHL: { file: 'CHL_second', url: 'https://www.chileatiende.gob.cl/fichas/62932-solicitud-del-pago-del-seguro-de-cesantia', id: 'benefit_law_second_chl', title: 'Asking for the unemployment insurance to be paid', publisher: 'ChileAtiende', words: ['Segundo mes: 60%', 'Tercer mes: 45%'], rate: 0.6, months: 2 },
 };
 for (const [iso, law] of Object.entries(LAWS)) {
+  // Three superseded editions are kept as dated examples, with their checks in renew_benefits.mjs.
+  if (refreshedLaws[iso]) {
+    for (const f of currentLawFacts(iso)) {
+      facts.push([iso, f.indicator, f.category, f.value, f.unit, f.year, f.source_id, f.locator, f.quality, f.method_id, f.note]);
+      checks.push([iso, f.indicator, f.category, 'source_reread', '', '', '', 'no_second_source', 'lead', readOn, 'Recalculated in the January 2027 insurance update. A different reader must check the result.', '', '']);
+    }
+    continue;
+  }
   const text = textOf(fetchTo(law.url, law.shared?.toUpperCase() ?? iso));
   [law.words, ...(law.also ?? [])].forEach((w) => quoteFrom(text, iso, w));
   if (law.at !== undefined && (law.cap < law.steps[0][1] * law.at || (law.floor ?? 0) > law.steps[0][1] * law.at)) {
@@ -265,6 +275,8 @@ for (const [iso, law] of Object.entries(LAWS)) {
   add('benefit_months', '', months, 'months', law.own && !law.ourLength ? 'measured' : 'estimated');
   const changes = law.steps.filter(([, value], i) => i === 0 || note4(value) !== note4(law.steps[i - 1][1]));
   changes.forEach(([from, value]) => add('benefit_steps', 'm' + from, value, 'share', (value === 0 ? !law.ourLength : law.own) ? 'measured' : 'estimated'));
+  const end = changes.find(([, v]) => v === 0)?.[0];
+  if (!end) {throw new Error('Missing end of the insurance schedule for ' + iso);}
   const second = SECOND[iso];
   if (second) {
     const words = textOf(fetchTo(second.url, second.file));
@@ -282,6 +294,9 @@ for (const [iso, law] of Object.entries(LAWS)) {
     }
     checks.push([iso, f[1], f[2], 'second_source', second.id, theirs, 0, 'agrees', WHO, READ, '"' + second.words.join('", "') + '"', '', '']);
   }
+  // Keep the separate comparison with the full schedule, including partially paid months.
+  facts.push([iso, 'benefit_paid_months', '', end-1, 'months', law.year, id, 'Complete schedule ends at month ' + end + ' with zero. ' + law.note, 'estimated', 'm_last_payment', law.note]);
+  checks.push([iso, 'benefit_paid_months', '', 'source_reread', '', '', '', 'no_second_source', 'lead', readOn, 'Recalculated in the January 2027 insurance update. A different reader must check the result.', '', '']);
 }
 
 // The steps of the countries in the OECD's table, for the same case. Without social assistance, which is a fact of its own.
@@ -343,6 +358,10 @@ writeFileSync('data/checks/economy_benefit_laws.csv', csv([['iso3', 'indicator',
 writeFileSync('data/methods/benefit_laws.csv', csv([['method_id', 'title', 'explanation', 'formula', 'inputs'], ...methods]));
 writeFileSync('data/sources/benefit_laws.csv', csv([['source_id', 'title', 'publisher', 'url', 'accessed', 'licence'], ...sources]));
 for (const [iso, law] of Object.entries(LAWS)) {
+  if (refreshedLaws[iso]) {
+    console.log(iso, currentLawFacts(iso).map(f=>[f.indicator,f.category,f.value]));
+    continue;
+  }
   const { rate, months } = byRule(law.steps);
   console.log(iso, note4(rate), months, law.steps.map(([m, v]) => m + ':' + note4(v)).join(' '));
 }

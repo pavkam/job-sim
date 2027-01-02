@@ -2,11 +2,12 @@
 // are, and what a move home costs. The laws are quoted, never copied from a collection; a law we could not open has no row, which
 // means "not read", never "no limit".
 // (1) Valid permits for work: Eurostat migr_resvalid, 31 December; workers without citizenship by age: ILOSTAT EMP_TEMP_SEX_AGE_CCT_NB_A.
-// (2) The laws: Directive (EU) 2024/1233, 8 CFR 214.1, Oman's Labour Law, the government portals of Bahrain and Singapore, and for
+// (2) The laws: Directive (EU) 2024/1233, 8 CFR 214.1, Oman's Labour Law, the transfer rules of Bahrain and the Singapore ministry, and for
 //     Qatar, Saudi Arabia and Kuwait what newspapers and advisers quote from the ministry or the law.
 // (3) The cost of a move: Bayer and Juessen (2012); Kennan and Walker (NBER WP 9585).
 // Usage: node scripts/data/moving_home.mjs. RESUME=1 reuses data/raw/moving_home. Run migrants.mjs first.
 import { execFileSync } from 'node:child_process';
+import { descriptionEU, permitRules, permitSources } from './lib/work-rules.mjs';
 import { mkdirSync } from 'node:fs';
 import { parseLine, quote } from './lib/csv.mjs';
 import { pdfText, quoteFrom } from './lib/pdf.mjs';
@@ -101,8 +102,6 @@ for (const iso of COUNTRIES) {
 // ---- who may stay only because of the job
 const tied = (iso, share, year, source, locator, note, method = 'm_job_tied_stay') => facts.push([iso, 'job_tied_stay_share', '', r4(share), 'share', year, source, locator, 'estimated', method, note]);
 const GEO = { EL: 'GRC', AT: 'AUT', BE: 'BEL', BG: 'BGR', CH: 'CHE', CY: 'CYP', CZ: 'CZE', DE: 'DEU', DK: 'DNK', EE: 'EST', ES: 'ESP', FI: 'FIN', FR: 'FRA', HR: 'HRV', HU: 'HUN', IE: 'IRL', IS: 'ISL', IT: 'ITA', LT: 'LTU', LU: 'LUX', LV: 'LVA', MT: 'MLT', NL: 'NLD', NO: 'NOR', PL: 'POL', PT: 'PRT', RO: 'ROU', SE: 'SWE', SI: 'SVN', SK: 'SVK' };
-const NOT_EU = ['CHE', 'ISL', 'NOR'];
-const NOT_BOUND = ['DNK', 'IRL'];
 const j = JSON.parse(readFileSync(fetchTo('https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/migr_resvalid?format=JSON&lang=EN&citizen=TOTAL&duration=TOTAL&reason=EMP&unit=PER&sinceTimePeriod=2023', 'eurostat_permits.json'), 'utf8'));
 const [geos, times] = ['geo', 'time'].map((d) => Object.entries(j.dimension[d].category.index).sort((a, b) => a[1] - b[1]).map(([k]) => k));
 if (j.size.reduce((a, b) => a * b, 1) !== geos.length * times.length || j.id.indexOf('time') !== j.id.length - 1) {
@@ -123,20 +122,14 @@ for (const [geo, iso] of Object.entries(GEO)) {
 // ---- how long they may stay without a job
 const limit = (iso, value, year, source, locator, quality, method, note) => facts.push([iso, 'must_leave_months', '', value, 'months', year, source, locator, quality, method, note]);
 const single = (iso, note) => checks.push([iso, 'must_leave_months', '', 'source_reread', '', '', '', 'no_second_source', WHO, READ, note, '', '']);
-const eu = page('http://publications.europa.eu/resource/celex/32024L1233', 'eu_2024_1233.html', ['-H', 'Accept: application/xhtml+xml', '-H', 'Accept-Language: eng']);
-quoteFrom(eu, 'Directive (EU) 2024/1233, Article 11(4)', 'the total period of unemployment does not exceed three months during the period of validity of a single permit, or six months if the third-country national has been a holder of the single permit for more than two years');
-for (const iso of Object.values(GEO).filter((c) => !NOT_EU.includes(c) && !NOT_BOUND.includes(c))) {
-  limit(iso, 3, 2026, 'eu_single_permit', 'Directive (EU) 2024/1233, Article 11(4)(a), in national law by 21 May 2026 (Article 18)', 'estimated', 'm_must_leave_eu', 'The least that EU law allows: three months without a job, six after two years with the permit. A country may allow longer; its own law was not read');
-  single(iso, 'The words of the directive are looked up on every run. The national law was not read');
+for(const row of permitRules()){
+  limit(...row);
+  single(row[0], row[5]==='estimated'?'European Parliament and Commission records describe the directive. National implementation is unconfirmed.':'The cited legal provision gives the conditional period.');
 }
 const omn = page('https://decree.om/2023/rd20230053/', 'omn_labour_law.html');
 quoteFrom(omn, 'Labour Law of Oman, Article 14', 'after the end of the employment contract within a maximum period of 60 (sixty) days');
 limit('OMN', months(60), 2023, 'omn_labour_law', 'Royal Decree 53/2023, Labour Law, Article 14: 60 days', 'measured', 'm_must_leave', 'The employer has to send the worker home within 60 days after the contract ends');
 single('OMN', 'Read in the English text of the law only');
-const bhr = page('https://www.bahrain.bh/wps/portal/en/BNP/ServicesCatalogue/GSX-UI-PServiceDetails?psID=2770', 'bhr_transfer.html');
-quoteFrom(bhr, 'Bahrain', 'the expatriate employee has 30 days from the cancellation or expiry date in order to obtain a new work permit');
-limit('BHR', months(30), 2026, 'bhr_portal', 'Service "expatriate employee transfer": 30 days from the cancellation or expiry of the permit', 'measured', 'm_must_leave', 'Then a new permit with another employer, or the worker has to travel out');
-single('BHR', 'Law 19 of 2006 leaves the length of this time to the board of the authority; the portal of the state gives it');
 const qa = page('https://www.gulf-times.com/article/727575/qatar/if-residence-permit-cancelled-people-have-to-leave-the-country-within-14-days/amp', 'qat_gulf_times.html');
 quoteFrom(qa, 'Gulf Times', 'One should leave the country within 14 days from the date of the residency permit cancellation');
 const qk = page('https://kpmg.com/xx/en/our-insights/gms-flash-alert/2026/flash-alert-2026-167.html', 'qat_kpmg.html');
@@ -153,10 +146,6 @@ const kw = page('https://www.arabtimesonline.com/news/kuwait-approves-new-law-on
 quoteFrom(kw, 'Arab Times', 'they must leave Kuwait within a period set by the Ministry of Interior, not exceeding six months');
 limit('KWT', 6, 2024, 'arab_times_kuwait', 'Decree-Law 114/2024, Article 15, as printed by Arab Times: a time set by the ministry, at most six months', 'estimated', 'm_must_leave', 'The longest time the law allows. What the ministry sets was not found, so the real time may be shorter');
 single('KWT', 'Only the longest time is known');
-const cfr = page('https://www.ecfr.gov/api/renderer/v1/content/enhanced/current/title-8?part=214&section=214.1', 'usa_cfr_214_1.html');
-quoteFrom(cfr, '8 CFR 214.1(l)(2)', 'for up to 60 consecutive days or until the end of the authorized validity period, whichever is shorter');
-limit('USA', months(60), 2026, 'ecfr_214_1', '8 CFR 214.1(l)(2): up to 60 days in a row, or until the permit ends if that is sooner', 'measured', 'm_must_leave', 'For the classes of visa that the paragraph names. Seasonal workers are not among them');
-single('USA', 'The words of the rule are looked up on every run');
 
 // Outside the directive of the EU, each country's own rule.
 const irl = page('https://www.enterprise.gov.ie/en/what-we-do/workplace-and-skills/employment-permits/redundancy/', 'irl_redundancy.html');
@@ -205,7 +194,6 @@ single('SGP', 'All three times and the numbers are from the same ministry');
 // without citizenship in Singapore; in the Gulf a few investors and holders of long permits are in it.
 for (const [iso, source, locator] of [
   ['SGP', 'mom_sgp_passes', 'The share without citizenship counts only people who hold a pass for work; permanent residents are not in it'],
-  ['BHR', 'bhr_portal', 'A worker from abroad needs a permit with an employer, or has to leave'],
   ['KWT', 'arab_times_kuwait', 'Decree-Law 114/2024, Article 15: permits for employees are given at the request of the employer'],
   ['OMN', 'omn_labour_law', 'Labour Law, Article 14: the employer sends the worker home when the contract ends'],
   ['QAT', 'gulf_times_qatar', 'Who has no permit any more has to leave'],
@@ -243,15 +231,12 @@ const effects = [
 const SOURCES = [
   ['ilostat_age_citizenship', 'Employment by sex, age and citizenship (EMP_TEMP_SEX_AGE_CCT_NB_A)', 'International Labour Organization, ILOSTAT', 'https://ilostat.ilo.org/data/', 'CC BY 4.0'],
   ['ilostat_age', 'Employment by sex and age (EMP_TEMP_SEX_AGE_NB_A)', 'International Labour Organization, ILOSTAT', 'https://ilostat.ilo.org/data/', 'CC BY 4.0'],
-  ['eu_single_permit', 'Directive (EU) 2024/1233 on a single permit for people from outside the EU to live and work in a member state', 'European Union', 'https://eur-lex.europa.eu/eli/dir/2024/1233/oj', 'quoted for one rule; law of the European Union, CC BY 4.0'],
   ['omn_labour_law', 'Labour Law of Oman, Royal Decree 53/2023, English translation', 'Decree (Oman)', 'https://decree.om/2023/rd20230053/', 'quoted for one article; the translators keep all rights'],
-  ['bhr_portal', 'Service of the state: transfer of an employee from abroad to another employer', 'Government of Bahrain', 'https://www.bahrain.bh/wps/portal/en/BNP/ServicesCatalogue/GSX-UI-PServiceDetails?psID=2770', 'quoted for one rule; the state keeps all rights'],
   ['gulf_times_qatar', 'If residence permit cancelled, people have to leave the country within 14 days (16 June 2026)', 'Gulf Times', 'https://www.gulf-times.com/article/727575/', 'quoted for one rule; the newspaper keeps all rights'],
   ['kpmg_qatar', 'Qatar: Government Reduces Post-Cancellation Residence Permit Grace Period to 14 Days (7 July 2026)', 'KPMG', 'https://kpmg.com/xx/en/our-insights/gms-flash-alert/2026/flash-alert-2026-167.html', 'quoted for one rule; KPMG keeps all rights'],
   ['ajel_qiwa', 'What Qiwa says about workers from abroad whose contract ends', 'Ajel', 'https://english.ajel.sa/news/xonmts3q9', 'quoted for one rule; the newspaper keeps all rights'],
   ['gulf_news_saudi', 'Saudi Arabia grants expat workers 60 days to avoid being classified as absconders (2025)', 'Gulf News', 'https://gulfnews.com/world/gulf/saudi/saudi-arabia-grants-expat-workers-60-days-to-avoid-being-classified-as-absconders-1.500217793', 'quoted for one rule; the newspaper keeps all rights'],
   ['arab_times_kuwait', 'Kuwait approves new law on foreign residency with strict penalties (2024)', 'Arab Times', 'https://www.arabtimesonline.com/news/kuwait-approves-new-law-on-foreign-residency-with-strict-penalties', 'quoted for one rule; the newspaper keeps all rights'],
-  ['ecfr_214_1', 'Code of Federal Regulations, title 8, section 214.1: requirements for admission, extension and maintenance of status', 'United States Government', 'https://www.ecfr.gov/current/title-8/section-214.1', 'quoted for one rule; US federal law is in the public domain'],
   ['irl_redundancy', 'Employment permit holders who are made redundant', 'Department of Enterprise, Tourism and Employment, Ireland', 'https://www.enterprise.gov.ie/en/what-we-do/workplace-and-skills/employment-permits/redundancy/', 'quoted for one rule; the state keeps all rights'],
   ['nor_udi', 'Renewing a residence permit as a skilled worker', 'Norwegian Directorate of Immigration (UDI)', 'https://udi.no/en/want-to-renew/work-immigration/skilled-worker', 'quoted for one rule; the state keeps all rights'],
   ['aus_f2024l00776', 'Migration Amendment (Work Related Visa Conditions) Regulations 2024, explanatory statement', 'Australian Government', 'https://www.legislation.gov.au/F2024L00776/asmade/text/explanatory-statement', 'quoted for one rule; Commonwealth of Australia'],
@@ -263,19 +248,19 @@ const SOURCES = [
   ['kennan_walker_2003', 'The Effect of Expected Income on Individual Migration Decisions. J. Kennan and J. Walker, Working Paper 9585 (2003, revised)', 'National Bureau of Economic Research', 'https://www.nber.org/papers/w9585', 'quoted for findings; the authors keep all rights'],
 ];
 const METHODS = [
-  ['m_job_tied_stay', 'Who may stay only because of the job', 'Many people from abroad may live in a country only as long as they work there. Others have settled, are from the EU or came with their family, and may stay without a job.\n\nEurope\nWe divide the valid permits for work by all workers without citizenship. People from the EU need no permit, so they are not among them. Where there are more permits than the survey finds workers, we take all.\n\nThe Gulf and Singapore\nThe law ties every worker from abroad to an employer, so we take all.\n\nThe United States\nWe take the adults among the temporary workers and their families. Husbands and wives without a job are still in it, so the share is rather too high.\n\nWhere we have not read the law, there is no number. That does not mean that everybody may stay.',
+  ['m_job_tied_stay', 'Who may stay only because of the job', 'Many people from abroad may live in a country only as long as they work there. Others have settled, are from the EU or came with their family, and may stay without a job.\n\nEurope\nWe divide the valid permits for work by all workers without citizenship. People from the EU need no permit, so they are not among them. Where there are more permits than the survey finds workers, we take all.\n\nThe Gulf and Singapore\nIn Singapore and the four Gulf estimates we use all as an upper bound. Bahrain has no estimate. The transfer rule alone cannot tell us how many workers qualify.\n\nThe United States\nWe take the adults among the temporary workers and their families. Husbands and wives without a job are still in it, so the share is rather too high.\n\nWhere we have not read the law, there is no number. That does not mean that everybody may stay.',
     'job_tied_stay_share = min(1, work_permits / noncitizen_workers)', 'migr_resvalid|EMP_TEMP_SEX_AGE_CCT_NB_A'],
-  ['m_must_leave', 'How long people from abroad may stay without a job', 'The law gives a number of days after the job or the permit ends. We turn it into months of 30.4 days. In Singapore three kinds of permit have three limits, and we take the mean over all who hold one. In Kuwait we only know the longest time that the ministry may set.\n\nThis holds only for those who may stay because of their job. A country without a number is one whose law we have not read.',
+  ['m_must_leave', 'How long a permit holder may have to find another job', 'The rule for the permit class gives a period after the job or permit ends. We divide days by 30.4375 and round to two decimals. A deadline alone does not establish that someone leaves. In Singapore three kinds of permit have three limits, and we take the mean over all who hold one. In Kuwait we only know the longest time that the ministry may set.\n\nThis holds only for those who may stay because of their job. A country without a number is one whose law we have not read.',
     'must_leave_months = days / 30.4375', ''],
-  ['m_must_leave_eu', 'How long people with a permit for work may stay without a job in the EU', 'A law of the EU says that a country may not take the permit away for three months without a job, or six when the person has had it for more than two years. We take the three months. Countries may allow longer, and we have not read their own laws. Denmark and Ireland are not bound by it.',
+  ['m_must_leave_eu', 'Estimated protection against withdrawal of an EU single permit', descriptionEU,
     'must_leave_months = 3', ''],
   ['m_noncitizen_age', 'How old workers from abroad are', "Surveys give the ages of workers without citizenship in four wide bands. Within each band we take the mean age of all workers of the country, from bands of five years. Workers over 64 count as 68. Where no survey asks for citizenship, the mean age of all workers stands in.",
     'noncitizen_mean_age = sum over bands of (noncitizen_workers_in_band x mean_age_in_band) / noncitizen_workers', 'EMP_TEMP_SEX_AGE_CCT_NB_A|EMP_TEMP_SEX_AGE_NB_A'],
 ];
 const TEX = [
   ['m_job_tied_stay', String.raw`t = \min\left(1, \dfrac{P}{N}\right)`, 't: share who may stay only because of the job [job_tied_stay_share] | P: valid permits for work [work_permits] | N: workers without citizenship [noncitizen_workers]', '', ''],
-  ['m_must_leave', String.raw`m = \dfrac{d}{30.4375}`, 'm: months without a job until they have to leave [must_leave_months] | d: days that the law gives [days]', '', ''],
-  ['m_must_leave_eu', String.raw`m = 3`, 'm: months without a job until they have to leave [must_leave_months]', '', ''],
+  ['m_must_leave', String.raw`m = \dfrac{d}{30.4375}`, 'm: months under the stated rule for eligible workers [must_leave_months] | d: days that the law gives [days]', '', ''],
+  ['m_must_leave_eu', String.raw`m = 3`, 'm: months under the stated rule for eligible workers [must_leave_months]', '', ''],
   ['m_noncitizen_age', String.raw`a = \dfrac{\sum_b N_b\, a_b}{\sum_b N_b}`, 'a: mean age of the workers without citizenship [noncitizen_mean_age] | N_b: workers without citizenship in age band b [noncitizen_workers_in_band] | a_b: mean age of all workers in that band [mean_age_in_band]', '', ''],
 ];
 const csv = (head, rows) => head + '\n' + rows.map((r) => r.map(quote).join(',')).join('\n') + '\n';
@@ -284,7 +269,7 @@ facts.sort((a, b) => order.indexOf(a[1]) - order.indexOf(b[1]) || (a[0] < b[0] ?
 writeFileSync('data/facts/labour_moving_home.csv', csv('iso3,indicator,category,value,unit,year,source_id,locator,quality,method_id,note', facts));
 writeFileSync('data/checks/labour_moving_home.csv', csv('iso3,indicator,category,check,second_source_id,second_value,difference_pct,result,checked_by,checked_on,note,second_year,compared_value', checks));
 writeFileSync('data/methods/moving_home.csv', csv('method_id,title,explanation,formula,inputs', METHODS));
-writeFileSync('data/sources/moving_home.csv', csv('source_id,title,publisher,url,accessed,licence', SOURCES.map(([id, t, p, u, l]) => [id, t, p, u, READ, l])));
+writeFileSync('data/sources/moving_home.csv', csv('source_id,title,publisher,url,accessed,licence', [...SOURCES.map(([id, t, p, u, l]) => [id, t, p, u, READ, l]), ...permitSources.map(s=>[s.source_id,s.title,s.publisher,s.url,s.accessed,s.licence])]));
 writeFileSync('data/effects/moving_home.csv', csv('effect_id,cause,outcome,form,default,low,high,unit,lag_months,applies_to,source_ids,locator,confidence,note', effects));
 const formulas = readFileSync('data/formulas/methods.csv', 'utf8').split('\n').filter(Boolean);
 const have = new Set(formulas.map((l) => l.split(',')[0]));

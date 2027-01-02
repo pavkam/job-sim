@@ -4,6 +4,7 @@
 // Run: node scripts/data/budget_rules.mjs (RESUME=1 reuses the downloads in data/raw/budget_rules)
 import { execFileSync } from 'node:child_process';
 import { mkdirSync } from 'node:fs';
+import { budgetSources, debtRule } from './lib/work-rules.mjs';
 import { quote } from './lib/csv.mjs';
 import { pdfText } from './lib/pdf.mjs';
 import { readStata } from './lib/stata.mjs';
@@ -44,7 +45,6 @@ const SOURCES = {
   ken_senate_2025: ['Report on the 2025 Medium Term Debt Management Strategy', 'Parliament of Kenya, Senate, Committee on Finance and Budget', 'https://www.parliament.go.ke/sites/default/files/2025-03/Standing%20Committee%20on%20Finance%20and%20Budget%20Report%20on%20the%202025%20Medium%20Term%20Debt%20Management%20Strategy.pdf', 'ken.pdf'],
   cemac_2024: ['Rapport de Surveillance Multilatérale 2024 et Perspectives 2025 et 2026', 'Commission de la CEMAC', 'https://cemac.int/wp-content/uploads/2025/12/Rapport-de-Surveillance-Multilaterale-2024-et-Perspectives-2025-et-2026.pdf', 'cemac.pdf'],
   eccb_2026: ['Economic and Financial Review, June 2026: Antigua and Barbuda', 'Eastern Caribbean Central Bank', 'https://cdn.eccb-centralbank.org/documents/2026-09-02-17-49-15-New-ECCU-EFR-June-2026-Antigua-and-Barbuda-2.PDF', 'eccb.pdf'],
-  usa_debt_limit: ['The Debt Limit, CRS In Focus IF10292', 'Congressional Research Service', 'https://www.congress.gov/crs_external_products/IF/PDF/IF10292/IF10292.21.pdf', 'usa.pdf'],
 };
 const entity = (s) => s.replace(/&#(\d+);/g, (_, n) => String.fromCodePoint(Number(n))).replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&').replace(/&quot;/g, '"');
 const texts = {};
@@ -123,9 +123,9 @@ const state = (iso, kind, year, id, locator, note, method = 'm_budget_rules') =>
   facts.push([iso, 'budget_rule_state', kind, 1, 'share', year, id, locator, 'measured', method, note]);
   checks.push([iso, 'budget_rule_state', kind, 'range', '', '', '', 'no_second_source', WHO, READ, 'Read once', '', '']);
 };
+state(...debtRule());
 const WITHOUT = {
   GBR: ['gbr_charter', 'Paragraph 3.6', 'the current budget must then remain in balance or in surplus from the third year of the rolling forecast periods', 'Day-to-day spending must be covered by revenue in the third year ahead, and debt must fall as a share of the economy by then. No number for debt'],
-  USA: ['usa_debt_limit', 'Summary', '$41.1 trillion', 'A limit in dollars that parliament raises or lifts when debt reaches it. It is no share of GDP'],
   NOR: ['nor_innst_418', 'Summary', 'Handlingsregelen knytter bruken av fondsmidler over tid til forventet realavkastning av SPU', "No limit on debt or deficit as a share of GDP. Over time the state may take from its fund what the fund earns above prices, put at 3% a year: see the fund's rule (swf_withdrawal_rate)"],
 };
 for (const iso of [...numbered].sort()) {
@@ -177,6 +177,7 @@ writeFileSync(
   'data/sources/budget_rules.csv',
   csv([
     ['source_id', 'title', 'publisher', 'url', 'accessed', 'licence'],
+    ...budgetSources.map(s=>[s.source_id,s.title,s.publisher,s.url,s.accessed,s.licence]),
     ...Object.entries(SOURCES).map(([id, [title, publisher, url]]) => [id, title, publisher, url, READ, 'quoted for single figures from a law or an official report']),
     ['imf_fiscal_rules_wb', "Fiscal Rules during Global Crises: copy of the IMF's Fiscal Rules Dataset 1985-2021", 'World Bank, Reproducible Research Repository', 'https://reproducibility.worldbank.org/catalog/111', READ, 'quoted for the yes or no of each kind of rule'],
   ]),

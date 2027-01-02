@@ -51,7 +51,8 @@ export function beginBenefits(setup: BenefitsSetup): Benefits {
       const { onPension, pensionPay, onDisability, disabilityPay } = people.leftForGood;
       let benefits = 0;
       for (let g = 0; g < setup.benefitPay.length; g++) {
-        benefits += people.onBenefits[g]! * setup.benefitPay[g]!;
+        benefits +=
+          people.onBenefits[g]! * (people.payments?.ordinaryPay[g] ?? setup.benefitPay[g]!);
       }
       const more = {
         benefits,

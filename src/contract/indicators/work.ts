@@ -192,7 +192,7 @@ export const WORK = [
     by: '',
     topic: 'labour',
     need: 'app',
-    what: 'Months that a worker from abroad whose stay depends on the job may stay after losing it',
+    what: 'Months of job search or protection for eligible permit holders under the stated rule',
   },
   {
     id: 'noncitizen_mean_age',

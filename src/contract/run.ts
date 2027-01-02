@@ -12,6 +12,7 @@
  * 'benefits' and 'noIncome' from the start. The other places start empty: they count only what the job losses add.
  */
 import { factOf, type Country, type Taxonomy } from './country';
+import type { WorkerResidence } from './workerResidence';
 import type { Customers } from './customers';
 import type { GroupId } from './ids';
 import type { IndicatorId } from './indicators';
@@ -584,6 +585,8 @@ export interface RunMaterials {
 export interface Run {
   readonly sharing?: RunSharing;
   readonly migration?: RunMigration;
+  /** Individually observed noncitizen spells. Unweighted and separate from citizen flows. */
+  readonly permitCases?: readonly WorkerResidence[];
   readonly entrants?: RunEntrants;
   readonly partners?: RunPartners;
   readonly towns?: readonly RunTown[];

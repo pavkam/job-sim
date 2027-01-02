@@ -19,6 +19,7 @@ import type { GroupPay } from './groupPay';
 import type { WhereNow } from './kindPayNow';
 import type { HiringHere } from './hiringHere';
 import { beginHiringNow } from './hiringNow';
+import { benefitSchedule, groupedPayments } from './benefitSchedule';
 import { basicNeeds, beginJobSavings } from './jobSavings';
 import { readFacts, type ReadFacts } from './readFacts';
 import { Ledger } from './ledger';
@@ -163,7 +164,9 @@ export function beginLabour(input: LabourInput) {
       ? (inputs.whenKnown('benefit_right_after_job_loss', 'coverage among all unemployed people') ??
         fact('benefit_coverage'))
       : 0;
-  const benefitMonths = Math.min(BINS - 1, fact('benefit_months') * scenario.benefits);
+  const schedule = benefitSchedule(inputs, scenario.benefits, BINS - 1);
+  const benefitMonths =
+    schedule?.months ?? Math.min(BINS - 1, fact('benefit_months') * scenario.benefits);
   const savingsMonths = fact('savings_months');
   const replaced = Math.min(1, fact('benefit_replacement') * scenario.benefits);
   /** Basic income support for those without unemployment benefits. Where it is only food help it is no income. */
@@ -228,6 +231,7 @@ export function beginLabour(input: LabourInput) {
     clamp(e.dropNoIncome - e.dropPerPay * part, 0, e.dropNoIncome);
   /** Pay after tax. The published rates of benefits and support are shares of it. */
   const { afterTax, payTax } = start;
+  const payments = schedule && groupedPayments(schedule, afterTax, e.benefitFloor);
   const jobSavings =
     input.saving &&
     beginJobSavings({
@@ -236,7 +240,8 @@ export function beginLabour(input: LabourInput) {
       without: unemployed0,
       working: working0,
       finding,
-      covered: coverage * replaced,
+      covered: schedule ? coverage : coverage * replaced,
+      ...(schedule && { schedule }),
       benefitMonths,
       usualPay: afterTax,
       basics: basicNeeds(input.saving, working0),
@@ -290,7 +295,9 @@ export function beginLabour(input: LabourInput) {
     starting ? startedEarn(g) : afterTax[g]! * informalPaid * crowded();
 
   /** Part of the people with a right to benefits who still get them after so many months. */
-  const paid = Float64Array.from({ length: BINS + 1 }, (_, d) => clamp(benefitMonths - d, 0, 1));
+  const paid =
+    schedule?.fraction ??
+    Float64Array.from({ length: BINS + 1 }, (_, d) => clamp(benefitMonths - d, 0, 1));
   paid[BINS] = paid[BINS - 1]!;
   /** Part of them who get any money from the state, benefits or support. */
   const onMoney = paid.map(part => part + (1 - part) * supported);
@@ -306,8 +313,11 @@ export function beginLabour(input: LabourInput) {
   );
   const brokeOthers = Float64Array.from({ length: BINS }, (_, d) => clamp(d - savingsMonths, 0, 1));
   /** The same for those still on benefits: savings only have to cover what is missing, so they last longer. */
-  const brokeOnBenefits = Float64Array.from({ length: BINS }, (_, d) =>
-    replaced < 1 ? clamp(d - savingsMonths / (1 - replaced), 0, 1) : 0,
+  const brokeOnBenefits = Float64Array.from(
+    { length: BINS },
+    (_, d) =>
+      schedule?.broke(d, savingsMonths) ??
+      (replaced < 1 ? clamp(d - savingsMonths / (1 - replaced), 0, 1) : 0),
   );
 
   // People, in fractions
@@ -777,6 +787,8 @@ export function beginLabour(input: LabourInput) {
   let levy = 0;
   /** What someone on unemployment benefits gets, as a share of former pay. */
   let rate = replaced;
+  const rateFor = (g: number) => payments?.rates[g] ?? rate;
+  const rateAt = (d: number) => payments?.rateAt(d) ?? rate;
   /** Jobs saved by shorter hours: by group and the month it began, and all that are left. */
   const saved = {
     drawn: GROUP_IDS.map(() => new Float64Array(months + 1)),
@@ -1006,7 +1018,11 @@ export function beginLabour(input: LabourInput) {
     const hand = afterTax[g]!;
     return (
       fellBack(g) *
-      informalPressure(hand, informalInHand(g), hand * coverage * rate * input.benefitsPart(month))
+      informalPressure(
+        hand,
+        informalInHand(g),
+        hand * coverage * rateAt(1) * input.benefitsPart(month),
+      )
     );
   };
   /** Where people look goes by what work pays, and pay by who looks. Both are settled before anybody is hired. */
@@ -1265,7 +1281,7 @@ export function beginLabour(input: LabourInput) {
         places[g]! * beyond * takes(offer, has, ownTime[g]!);
       const support = chanceWith(Math.min(supportPay, own) * still);
       return {
-        benefits: chanceWith(own * rate * still),
+        benefits: (d: number) => chanceWith(own * rateAt(d) * still),
         // Of those whom the state reaches without unemployment benefits, some have the answer's longer benefits, some support.
         reached:
           reached > 0
@@ -1400,7 +1416,7 @@ export function beginLabour(input: LabourInput) {
       // How many the rule finds room for. A few of them retire, fall ill or die in the same month instead.
       market.started[g]![month] = more;
       const part = more > 0 && byOffers[g]! > 0 ? Math.min(1, more / byOffers[g]!) : 0;
-      return { benefits: part, reached: part, nothing: part };
+      return { benefits: () => part, reached: part, nothing: part };
     });
   }
 
@@ -1426,6 +1442,7 @@ export function beginLabour(input: LabourInput) {
   /** Some leave for good or for a while. For the rest it is one more month out of work. */
   function leaveOrWait(month: number): void {
     onBenefits.fill(0);
+    payments?.reset();
     onSupport.fill(0);
     spendingLost.fill(0);
     const waiting = waitingNow();
@@ -1551,7 +1568,7 @@ export function beginLabour(input: LabourInput) {
               ? Math.min(
                   most,
                   (offers *
-                    (paid[d]! * falls.benefits + (1 - paid[d]!) * reached * falls.reached)) /
+                    (paid[d]! * falls.benefits(d) + (1 - paid[d]!) * reached * falls.reached)) /
                     onMoney[d]!,
                 )
               : 0;
@@ -1613,12 +1630,13 @@ export function beginLabour(input: LabourInput) {
             }
           }
           onBenefits[g]! += c2 * paid[next]!;
+          payments?.include(g, next, c2 * paid[next]!);
           // These workers left with what they had put aside by the start of their first month without work.
           const extra = jobSavings?.extra(g, month - next + 1) ?? 0;
-          const brokeWithPay =
-            extra && replaced < 1
-              ? clamp(next - (savingsMonths + extra) / (1 - replaced), 0, 1)
-              : brokeOnBenefits[next]!;
+          const brokeWithPay = extra
+            ? (schedule?.broke(next, savingsMonths + extra) ??
+              (replaced < 1 ? clamp(next - (savingsMonths + extra) / (1 - replaced), 0, 1) : 0))
+            : brokeOnBenefits[next]!;
           savingsGoneOnBenefits += c2 * paid[next]! * brokeWithPay;
           const unpaid = c2 * (1 - paid[next]!) + o2;
           money[g]!.unpaid += unpaid;
@@ -1679,6 +1697,7 @@ export function beginLabour(input: LabourInput) {
         ledger.add(place, 'benefits', back * reached);
         ledger.add(place, 'noIncome', back * (1 - reached));
       }
+      payments?.average(g, onBenefits[g]!);
       Object.assign(money[g]!, {
         onSavings,
         savingsGone,
@@ -1734,7 +1753,7 @@ export function beginLabour(input: LabourInput) {
       const supportPart = afterTax[g]! > 0 ? Math.min(1, supportPay / afterTax[g]!) : 0;
       const onSupportLost = start.spending[g]! * dropWith(supportPart);
       spendingLost[g] =
-        onBenefits[g]! * start.spending[g]! * dropWith(rate) +
+        onBenefits[g]! * start.spending[g]! * dropWith(rateFor(g)) +
         onLonger[g]! * start.spending[g]! * dropWith(e.benefitFloor) +
         (onSupport[g]! - savingsGoneOnSupport) * onSupportLost +
         savingsGoneOnSupport * Math.max(onSupportLost, lasting * (1 - supportPart)) +
@@ -1753,13 +1772,15 @@ export function beginLabour(input: LabourInput) {
         // after benefits instead. Pay for the added work reaches spending once, in exactly the same way as other pay.
         const count = outOfWork(g);
         const replacement =
-          (onBenefits[g]! * rate + onLonger[g]! * e.benefitFloor + onSupport[g]! * supportPart) *
+          (onBenefits[g]! * rateFor(g) +
+            onLonger[g]! * e.benefitFloor +
+            onSupport[g]! * supportPart) *
           input.benefitsPart(month);
         const gap =
           Math.max(0, count - replacement) *
           Math.min(start.spending[g]!, afterTax[g]! * start.mpc[g]!);
         const measured =
-          onBenefits[g]! * start.spending[g]! * dropWith(rate) +
+          onBenefits[g]! * start.spending[g]! * dropWith(rateFor(g)) +
           onLonger[g]! * start.spending[g]! * dropWith(e.benefitFloor) +
           (onSupport[g]! - savingsGoneOnSupport) * onSupportLost +
           savingsGoneOnSupport * Math.max(onSupportLost, lasting * (1 - supportPart)) +
@@ -1778,7 +1799,7 @@ export function beginLabour(input: LabourInput) {
         const cutMore = (part: number): number =>
           Math.max(0, lasting * (1 - Math.min(1, part)) - start.spending[g]! * dropWith(part));
         spendingLost[g]! +=
-          onBenefits[g]! * money[g]!.brokeOnBenefits * cutMore(rate) +
+          onBenefits[g]! * money[g]!.brokeOnBenefits * cutMore(rateFor(g)) +
           leftForGood.onPension[g]! * cutMore(pensionRate) +
           onDisability * cutMore(disabilityRate);
       }
@@ -1799,12 +1820,13 @@ export function beginLabour(input: LabourInput) {
     let forHigher = 0;
     for (let g = 0; g < GROUPS; g++) {
       forLonger += money[g]!.unpaid * each(g);
-      forHigher += onBenefits[g]! * afterTax[g]! * raise;
+      forHigher += onBenefits[g]! * afterTax[g]! * (payments?.raises[g] ?? raise);
     }
     const part = forLonger > 0 ? Math.min(1, budget / forLonger) : 0;
     const left = budget - part * forLonger;
     const higher = forHigher > 0 ? Math.min(1, left / forHigher) : 0;
     rate = replaced + higher * raise;
+    payments?.raise(higher);
     paidOut = part * forLonger + higher * forHigher;
     supportInLonger = 0;
 
@@ -1835,10 +1857,22 @@ export function beginLabour(input: LabourInput) {
    * shorter as the studies say.
    */
   function search(month: number): void {
+    const beforeRaise = payments
+      ? onBenefits.reduce(
+          (sum, n, g) => sum + n * (afterTax[g]! > 0 ? payments.ordinaryPay[g]! / afterTax[g]! : 0),
+          0,
+        )
+      : replaced;
+    const afterRaise = payments
+      ? onBenefits.reduce((sum, n, g) => sum + (afterTax[g]! > 0 ? n * rateFor(g) : 0), 0)
+      : rate;
     const byPay =
-      replaced > 0
-        ? clamp((rate * input.benefitsPart(month)) / replaced, 1 / MOST_HIGHER, MOST_HIGHER) **
-          -e.searchPerPay
+      beforeRaise > 0
+        ? clamp(
+            (afterRaise * input.benefitsPart(month)) / beforeRaise,
+            1 / MOST_HIGHER,
+            MOST_HIGHER,
+          ) ** -e.searchPerPay
         : 1;
     const byTime = 1 / (1 + e.searchPerMonth);
     const [withBenefits, longer] = [sumOf(onBenefits), sumOf(onLonger)];
@@ -2447,7 +2481,7 @@ export function beginLabour(input: LabourInput) {
         continue;
       }
       const fromState =
-        onBenefits[g]! * rate +
+        onBenefits[g]! * rateFor(g) +
         onLonger[g]! * e.benefitFloor +
         onSupport[g]! * Math.min(1, supportPay / own) +
         leftForGood.onPension[g]! * pensionRate +
@@ -2493,6 +2527,7 @@ export function beginLabour(input: LabourInput) {
     jobSavings,
     laidOff,
     spells: () => ({ covered, others, months: BINS, paid, supported: reached }),
+    payments,
     replaced,
     afterTax,
     averageAfterTax,

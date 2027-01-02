@@ -1,17 +1,17 @@
 # Workers from abroad who lose their job
 
-What we need to know to let people go back when they lose their work: who may stay only because of the job, for how long, how old they are, and what a move costs. Written on 30 December 2026. Script: `scripts/data/moving_home.mjs`.
+A worker may be allowed to look for a job, qualify for benefits or leave the country. Each has its own evidence. The 2 January 2027 update uses `scripts/data/moving_home.mjs` and `node scripts/data/work_rules.mjs --verify`.
 
 ## What we have
 
 | Fact | For | How |
 | --- | --- | --- |
-| `job_tied_stay_share`: of the workers without citizenship, how many may stay only because of their job | 37 countries | Europe: valid permits for work (Eurostat) over workers without citizenship (ILO). The Gulf and Singapore: all, by law. USA: adults among temporary workers and their families |
-| `must_leave_months`: how long those may stay without a job | 37 countries | the law |
+| `job_tied_stay_share` measures dependence on work among noncitizen workers | 36 countries | Valid work permits over workers without citizenship in Europe. An upper bound of all in Singapore and four Gulf countries. Adults among temporary workers and their families in the US. No share for Bahrain. |
+| `must_leave_months` gives a conditional period for a covered worker | 37 countries | Includes 25 estimates under EU law. The start and purpose differ across permits. |
 | `noncitizen_mean_age` | 111 countries by citizenship, elsewhere all workers | ILO surveys |
 | `moving_cost`: what a move costs once, in months of pay | one number, 8, from 5 to 24 | two studies |
 
-**A missing row means that we have not read the law.** Permission to stay and an actual departure are separate. See [the Dutch check of permits, benefits and observed moves](migrant_departures.md).
+A missing row means we lack evidence for a number. Permission to stay and an actual departure are separate. See [the Dutch check of permits, benefits and observed moves](migrant_departures.md).
 
 ## The laws
 
@@ -19,16 +19,16 @@ What we need to know to let people go back when they lose their work: who may st
 | --- | --- | --- |
 | Qatar | 14 days, 30 until June 2026 | an official of the ministry in Gulf Times, 16 June 2026; KPMG says the same |
 | Singapore | 14 days for a work permit, up to 30 for an S Pass, up to 90 for an Employment Pass; 25 days on average | Ministry of Manpower |
-| Bahrain | 30 days | portal of the state |
+| Bahrain | 30 days without work for [eligible transfers](source_replacements.md#bahrain) | Decision 79/2009, articles 7–8 and Law 19/2006, article 25 |
 | Oman | 60 days, by then the employer has to have sent the worker home | Labour Law, Article 14 |
 | Saudi Arabia | 60 days | the ministry's platform Qiwa, as quoted by two newspapers |
-| United States | up to 60 days, for the visas that the rule names. Seasonal workers are not among them | 8 CFR 214.1(l)(2) |
+| United States | Shorter of 60 days or remaining validity, once per authorised period, subject to discretion | [8 CFR 214.1(l)(2), January 2025 edition](us_source_checks.md) |
 | Kuwait | set by the ministry, at most 6 months; we know only this limit | Decree-Law 114/2024, Article 15, in Arab Times |
 | South Korea | 3 months from the application for another workplace, which is due within one month | Act on the Employment of Foreign Workers, Article 25(3) |
 | Ireland, Norway | up to 6 months | the ministry; the immigration office |
 | Australia | 180 days in a row, 365 in all | F2024L00776 |
 | United Kingdom | 60 days, read for the case that the employer loses its licence, not for a layoff | gov.uk |
-| EU without Denmark and Ireland | at least 3 months, 6 after two years with the permit | Directive 2024/1233, Article 11(4) |
+| EU without Denmark and Ireland | Three months in total during validity, six after more than two years holding the permit. Notice and national conditions apply. | [Directive 2024/1233, article 11(4) and implementation notice](collective_sources.md) |
 
 An older Qatari law speaks of 90 days. Whoever reads only that is wrong by a factor of six.
 

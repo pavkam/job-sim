@@ -1,6 +1,6 @@
 import { expect, it } from 'vitest';
 import { emptyScenario, GROUP_IDS } from '../contract';
-import { compareCrisis } from './compare';
+import { compareCrisis, countryIn, History } from './compare';
 import { EXAMPLE_EFFECTS, exampleCountry } from './example';
 import type { PackedEpisode } from './files';
 import { simulate } from './model/run';
@@ -66,6 +66,22 @@ const episodes = [
   record('public_debt', 2029, publicDebt.values[36]!),
 ];
 const source = { id: 'known', title: 'Known', publisher: '', url: '', accessed: '', licence: '' };
+it('prefers a historical benefit amount over a current monthly schedule', () => {
+  const today = exampleCountry('USA', {
+    benefit_paid_months: 6,
+    'benefit_steps:m1': 0.65,
+    'benefit_steps:m7': 0,
+  });
+  const past = new History('USA', [record('benefit_replacement', 2010, 0.3)], {
+    sources: { known: source },
+    methods: {},
+  });
+  const then = countryIn(today, 2010, past).country;
+  expect(then.facts.benefit_replacement?.value).toBe(0.3);
+  expect(then.facts.benefit_paid_months).toBeUndefined();
+  expect(then.facts['benefit_steps:m7']).toBeUndefined();
+  expect(countryIn(today, 2011, past).country.facts.benefit_paid_months?.value).toBe(6);
+});
 const result = compareCrisis(country, crisis, episodes, EXAMPLE_EFFECTS, {
   sources: { known: source },
   methods: {},

@@ -154,27 +154,27 @@ export const benefitMonths: readonly Check[] = [
     'developer-2',
     '2026-12-29',
     'Worked out again from the words of the method by someone who did not enter it',
-  ).with(['value', 'off', 'saw'], {
-    ARG: [9, 0, 9],
-    BRA: [9, 0, 9],
-    CHL: [9, 0, 9],
-    CHN: [9, 0, 9],
-    COL: [9, 0, 9],
-    CPV: [9, 0, 9],
-    EGY: [9, 0, 9],
-    IDN: [9, 0, 9],
-    IRN: [9, 0, 9],
-    LAO: [9, 0, 9],
-    OMN: [9, 0, 9],
-    PHL: [9, 0, 9],
-    RUS: [10.5, 0, 10.5],
-    THA: [9, 0, 9],
-    TUN: [9, 0, 9],
-    UKR: [9, 0, 9],
-    UZB: [9, 0, 9],
-    VNM: [9, 0, 9],
-    WLD: [10.1251, 0, 10.1251],
-    ZAF: [9, 0, 9],
+  ).with(['value', 'off', 'saw', 'sawYear'], {
+    ARG: [9, 0, 9, null],
+    BRA: [9, 0, 9, null],
+    CHL: [9, 0, 9, null],
+    CHN: [9, 0, 9, null],
+    COL: [9, 0, 9, null],
+    CPV: [9, 0, 9, null],
+    EGY: [9, 0, 9, null],
+    IDN: [9, 0, 9, null],
+    IRN: [9, 0, 9, null],
+    LAO: [9, 0, 9, null],
+    OMN: [9, 0, 9, 2023],
+    PHL: [9, 0, 9, null],
+    RUS: [10.5, 0, 10.5, 2023],
+    THA: [9, 0, 9, 2025],
+    TUN: [9, 0, 9, null],
+    UKR: [9, 0, 9, null],
+    UZB: [9, 0, 9, null],
+    VNM: [9, 0, 9, null],
+    WLD: [10.1251, 0, 10.1251, null],
+    ZAF: [9, 0, 9, null],
   }),
   check(
     'source_reread',
@@ -185,6 +185,14 @@ export const benefitMonths: readonly Check[] = [
   )
     .own()
     .of({ 'ARG BHR BRA CHN COL CPV DZA EGY IDN IRN LAO OMN PHL RUS THA TUN UZB ZAF': 'whole' }),
+  check(
+    'recalculated',
+    'agrees',
+    'lead',
+    '2027-01-02',
+    '2024 minimum wage / pay binds before reductions to 85% and 70% in months 5 and 9. Last month paying at least 90% of month two.',
+    from.benefitLawArg,
+  ).with(['value', 'off', 'year', 'saw', 'sawYear'], { ARG: [4, 0, 2024, 4, 2024] }),
   check(
     'source_reread',
     'agrees',
@@ -247,6 +255,14 @@ export const benefitMonths: readonly Check[] = [
     'Worked out again from the words of the method by someone who did not enter it',
   ).with(['value', 'off'], { BHR: [9, 0], DZA: [9, 0] }),
   check(
+    'recalculated',
+    'agrees',
+    'lead',
+    '2027-01-02',
+    'Second 2026 band, 1,777.74 plus half the excess over 2,222.17 at 2025 earnings. Last month paying at least 90% of month two.',
+    from.benefitLawBra,
+  ).with(['value', 'off', 'year', 'saw', 'sawYear'], { BRA: [5, 0, 2026, 5, 2026] }),
+  check(
     'source_reread',
     'differs_explained',
     'developer-3',
@@ -276,6 +292,87 @@ export const benefitMonths: readonly Check[] = [
     .own()
     .with(['value', 'off'], { CHL: [2, 0] }),
   check(
+    'recalculated',
+    'agrees',
+    'lead',
+    '2027-01-02',
+    'March 2026 shared fund, five monthly bands against 2024 earnings. Month two uses 859,762 pesos. Last month paying at least 90% of month two.',
+    from.benefitLawChl,
+  ).with(['value', 'off', 'year', 'saw', 'sawYear'], { CHL: [2, 0, 2026, 2, 2026] }),
+  check(
+    'recalculated',
+    'agrees',
+    'lead',
+    '2027-01-02',
+    '2022 provincial target at nine tenths of the ILO minimum, a proxy for the national payment. Last month paying at least 90% of month two.',
+    from.benefitLawChn,
+  ).with(['value', 'off', 'year', 'saw', 'sawYear'], { CHN: [24, 0, 2022, 24, 2022] }),
+  check(
+    'recalculated',
+    'agrees',
+    'lead',
+    '2027-01-02',
+    '2024 earnings and minimum. Four declining pieces of 1.5 minima, 30% in month two. Last month paying at least 90% of month two.',
+    from.benefitLawCol,
+  ).with(['value', 'off', 'year', 'saw', 'sawYear'], { COL: [2, 0, 2024, 2, 2024] }),
+  check(
+    'recalculated',
+    'agrees',
+    'lead',
+    '2027-01-02',
+    'Age 35–49 after more than two insured years. The 2024 case assumes the ceiling does not bind. Last month paying at least 90% of month two.',
+    from.benefitLawCpv,
+  ).with(['value', 'off', 'year', 'saw', 'sawYear'], { CPV: [4, 0, 2024, 4, 2024] }),
+  check(
+    'recalculated',
+    'agrees',
+    'lead',
+    '2027-01-02',
+    '2019 law, first insured claim. Integrate 28, 28, 28 and 112 days at 75, 65, 55 and 45% over 365/12 day months. Last month paying at least 90% of month two.',
+    from.benefitLawEgy,
+  ).with(['value', 'off', 'year', 'saw', 'sawYear'], { EGY: [2, 0, 2019, 2, 2019] }),
+  check(
+    'recalculated',
+    'agrees',
+    'lead',
+    '2027-01-02',
+    '2025 rule, insured wage limited to five million rupiah using 2024 pay. Last month paying at least 90% of month two.',
+    from.benefitLawIdn,
+  ).with(['value', 'off', 'year', 'saw', 'sawYear'], { IDN: [6, 0, 2025, 6, 2025] }),
+  check(
+    'recalculated',
+    'agrees',
+    'lead',
+    '2027-01-02',
+    'Single worker insured over 20 years, 1990 text. The effect of the minimum is unknown. Last month paying at least 90% of month two.',
+    from.benefitLawIrn,
+  ).with(['value', 'off', 'year', 'saw', 'sawYear'], { IRN: [36, 0, 1990, 36, 1990] }),
+  check(
+    'recalculated',
+    'agrees',
+    'lead',
+    '2027-01-02',
+    'Historical 2013 law, at least 145 insured months. Last month paying at least 90% of month two.',
+    from.benefitLawLao,
+  ).with(['value', 'off', 'year', 'saw', 'sawYear'], { LAO: [12, 0, 2013, 12, 2013] }),
+  check(
+    'source_reread',
+    'no_second_source',
+    'lead',
+    '2027-01-02',
+    'Recalculated in the January 2027 insurance update. A different reader must check the result.',
+  )
+    .own()
+    .of({ 'OMN RUS THA': 'whole' }),
+  check(
+    'recalculated',
+    'agrees',
+    'lead',
+    '2027-01-02',
+    '2025 earnings below the 35,000 peso credit ceiling, after at least 36 contributions. Last month paying at least 90% of month two.',
+    from.benefitLawPhl,
+  ).with(['value', 'off', 'year', 'saw', 'sawYear'], { PHL: [2, 0, 2025, 2, 2025] }),
+  check(
     'second_source',
     'differs_open',
     'researcher-2',
@@ -284,7 +381,15 @@ export const benefitMonths: readonly Check[] = [
     from.tillekeThaUi2025,
   )
     .own()
-    .with(['value', 'off', 'saw'], { THA: [6, -33.33, 9] }),
+    .with(['value', 'off', 'saw', 'sawYear'], { THA: [6, -33.33, 9, 2025] }),
+  check(
+    'recalculated',
+    'agrees',
+    'lead',
+    '2027-01-02',
+    '2019 minimum divided by 2019 earnings, after economic dismissal. Last month paying at least 90% of month two.',
+    from.benefitLawTun,
+  ).with(['value', 'off', 'year', 'saw', 'sawYear'], { TUN: [12, 0, 2019, 12, 2019] }),
   check(
     'second_source',
     'agrees',
@@ -296,6 +401,14 @@ export const benefitMonths: readonly Check[] = [
     .own()
     .with(['value', 'off'], { UKR: [3, 0] }),
   check(
+    'recalculated',
+    'agrees',
+    'lead',
+    '2027-01-02',
+    '2022 martial law example. The minimum wage cap binds for a 90-day claim, counted as three months. Last month paying at least 90% of month two.',
+    from.benefitLawUkr,
+  ).with(['value', 'off', 'year', 'saw', 'sawYear'], { UKR: [3, 0, 2022, 3, 2022] }),
+  check(
     'second_source',
     'agrees',
     'researcher-2',
@@ -306,6 +419,14 @@ export const benefitMonths: readonly Check[] = [
     .own()
     .with(['value', 'off'], { USA: [6, 0] }),
   check(
+    'recalculated',
+    'agrees',
+    'lead',
+    '2027-01-02',
+    '2025 case. First month 75%, then two at 50%, both under 3,813,000 at 2022 earnings. Last month paying at least 90% of month two.',
+    from.benefitLawUzb,
+  ).with(['value', 'off', 'year', 'saw', 'sawYear'], { UZB: [3, 0, 2025, 3, 2025] }),
+  check(
     'second_source',
     'agrees',
     'researcher-2',
@@ -315,6 +436,14 @@ export const benefitMonths: readonly Check[] = [
   )
     .own()
     .with(['value', 'off'], { VNM: [12, 0] }),
+  check(
+    'recalculated',
+    'agrees',
+    'lead',
+    '2027-01-02',
+    '2026 case after 12 years, 2024 earnings and five times the minimum wage. Last month paying at least 90% of month two.',
+    from.benefitLawVnm,
+  ).with(['value', 'off', 'year', 'saw', 'sawYear'], { VNM: [12, 0, 2026, 12, 2026] }),
   check(
     'range',
     'no_second_source',
@@ -343,4 +472,12 @@ export const benefitMonths: readonly Check[] = [
   ).with(['value', 'off', 'year', 'saw', 'sawYear'], {
     WLD: [11.986977556471569, -0.00018723223852434856, 2026, 11.987, 2026],
   }),
+  check(
+    'recalculated',
+    'agrees',
+    'lead',
+    '2027-01-02',
+    '2020 earnings in the curve at a 2021 ceiling of 17,712. Weight the first 238 days and remaining 127 by overlap with 365/12 day months. Last month paying at least 90% of month two.',
+    from.benefitLawZaf,
+  ).with(['value', 'off', 'year', 'saw', 'sawYear'], { ZAF: [8, 0, 2021, 8, 2021] }),
 ];

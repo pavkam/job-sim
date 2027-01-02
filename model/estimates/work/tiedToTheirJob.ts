@@ -22,15 +22,6 @@ export const tiedToTheirJob = {
     at: '29359 valid permits for work on 31 December 2025 (Eurostat migr_resvalid, EMP) / 3026 workers without citizenship (ILOSTAT EMP_TEMP_SEX_AGE_CCT_NB_A, 2020)',
     note: note.jobTiedStayShare2,
   }),
-  BHR: estimated(
-    share(1),
-    method.jobTiedStay,
-    from.bhrPortal.at(
-      'A worker from abroad needs a permit with an employer, or has to leave',
-      2026,
-      note.jobTiedStayShare,
-    ),
-  ),
   CHE: list.of(0.0241, 2025, {
     at: '33524 valid permits for work on 31 December 2025 (Eurostat migr_resvalid, EMP) / 1391561 workers without citizenship (ILOSTAT EMP_TEMP_SEX_AGE_CCT_NB_A, 2025)',
   }),

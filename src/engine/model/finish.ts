@@ -12,6 +12,7 @@ import {
   type Series,
 } from '../../contract';
 import { allocation } from './named';
+import { workerResidence } from './permitLoss';
 import { townsOf } from './towns';
 import { beyondLimits, beyondReal } from './beyond';
 import { heldMoneyLacks } from './define';
@@ -238,6 +239,11 @@ export function finishRun(
     ) as Record<GroupId, GroupSeries>,
     ...(households.sharing && { sharing: households.sharing }),
     ...(setting.migration && { migration: setting.migration.told(until) }),
+    ...(rules?.permitCases && {
+      permitCases: rules.permitCases
+        .filter(item => item.iso3 === country.iso3)
+        .map(workerResidence),
+    }),
     ...(labour.entrants && { entrants: labour.entrants.told(until) }),
     ...(setting.partners && { partners: setting.partners.told(until, setting.income) }),
     ...(setting.probe?.newRules?.towns && {

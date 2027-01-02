@@ -176,6 +176,7 @@ export const colombia = countryModel({
   jobLoss: {
     benefit: estimatedBy(method.benefitLaws),
     benefitMonths: estimatedBy(method.benefitLaws),
+    benefitPaidMonths: estimatedBy(method.lastPayment),
     benefitReaches: by.jobLoss.benefitReaches.of(0.05, 2024, { note: '' }),
     assistance: estimatedBy(method.assistancePoorestPeers),
     assistanceReaches: estimatedBy(method.assistanceCoverage),

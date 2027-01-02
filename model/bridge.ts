@@ -90,6 +90,7 @@ export const SECTIONS = {
   jobLoss: {
     benefit: 'benefit_replacement',
     benefitMonths: 'benefit_months',
+    benefitPaidMonths: 'benefit_paid_months',
     benefitReaches: 'benefit_coverage',
     supportMonthsByLaw: 'jobless_support_months',
     severanceMonthsPerYear: 'severance_months_per_year',

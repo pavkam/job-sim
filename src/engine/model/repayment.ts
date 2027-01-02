@@ -137,7 +137,9 @@ function householdsAt(setting: Setting, labour: Labour, service: number) {
           const withRight = status >= 2;
           const helped = status % 2 === 1;
           const entitled = withRight ? spells.paid[d]! : 0;
-          const has = entitled * labour.rate * still + (helped ? (1 - entitled) * support : 0);
+          const has =
+            entitled * (labour.payments?.rateAt(d) ?? labour.rate) * still +
+            (helped ? (1 - entitled) * support : 0);
           const unpaid = bill(g * 4 + status, d, spells.months, has, needs, due, extra);
           const people =
             (withRight ? covered : others) * (helped ? spells.supported : 1 - spells.supported);

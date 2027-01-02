@@ -16,7 +16,7 @@ export const JOB_LOSS = [
     by: '',
     topic: 'economy',
     need: 'app',
-    what: 'Share of people who have just lost a job who have a right to unemployment benefits',
+    what: 'Share estimated to receive unemployment benefits just after losing a job',
   },
   {
     id: 'benefit_replacement',
@@ -32,7 +32,15 @@ export const JOB_LOSS = [
     by: '',
     topic: 'economy',
     need: 'engine',
-    what: 'How long unemployment benefits last',
+    what: 'Last month paying at least 90% of the second month’s unemployment benefit',
+  },
+  {
+    id: 'benefit_paid_months',
+    unit: 'months',
+    by: '',
+    topic: 'economy',
+    need: 'app',
+    what: 'Last month with any unemployment insurance payment, including reduced and partial months',
   },
   {
     id: 'benefit_steps',

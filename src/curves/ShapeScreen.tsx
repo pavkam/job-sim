@@ -99,7 +99,19 @@ export function ShapeScreen({
                 question={{
                   kind: 'facts',
                   iso3: where.iso3,
-                  keys: ['benefit_replacement', 'benefit_months', 'benefit_coverage'],
+                  keys: [
+                    'benefit_replacement',
+                    'benefit_months',
+                    'benefit_coverage',
+                    ...(where.facts.benefit_paid_months
+                      ? [
+                          'benefit_paid_months',
+                          ...Object.keys(where.facts)
+                            .filter(k => k.startsWith('benefit_steps:'))
+                            .sort((a, b) => Number(a.split(':m')[1]) - Number(b.split(':m')[1])),
+                        ]
+                      : []),
+                  ],
                 }}
               />
             )

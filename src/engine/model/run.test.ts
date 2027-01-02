@@ -756,13 +756,26 @@ describe('the host', () => {
       'company_contribution_from:s1': 0,
       'company_contribution_rate:s1': 0.05,
     });
-    const facts = new Proxy(withLaw.facts, {
-      get: (all, key) => {
-        read.add(String(key).split(':')[0]!);
-        return all[String(key)];
-      },
-    });
+    const record = (input: typeof withLaw.facts) =>
+      new Proxy(input, {
+        get: (all, key) => {
+          read.add(String(key).split(':')[0]!);
+          return all[String(key)];
+        },
+      });
+    const facts = record(withLaw.facts);
     exampleRun({ ...country, facts }, { ...shocked({ created: 0.01 }), lossesWithin: 'exposure' });
+    // Both branches matter. The monthly schedule replaces the single rate only
+    // when the country supplies a final payment and the following zero.
+    expect(read.has('benefit_steps')).toBe(false);
+    const scheduled = exampleCountry(country.iso3, {
+      benefit_paid_months: 6,
+      'benefit_steps:m1': 0.6,
+      'benefit_steps:m4': 0.45,
+      'benefit_steps:m7': 0,
+    });
+    exampleRun({ ...country, facts: record(scheduled.facts) }, shocked({ created: 0.01 }));
+    expect(read.has('benefit_steps')).toBe(true);
     // Read only where all countries run together.
     linkOwners([{ ...country, facts }]);
     // A rate is read only where the kind of money is known, and this country says nothing of it.

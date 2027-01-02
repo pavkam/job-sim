@@ -6,6 +6,7 @@
 //      node scripts/data/countries_ind_chn_bra.mjs --land   writes data/facts/countries_ind_chn_bra.csv
 // Needs pdftotext for the PDFs. Downloads are data: they are parsed, never executed.
 import { execFileSync } from 'node:child_process';
+import { chinaRule } from './lib/work-rules.mjs';
 import { mkdirSync } from 'node:fs';
 import { readFileSync, save, writeFileSync } from './lib/tables.mjs';
 
@@ -76,13 +77,8 @@ fact('IND', 'severance_min_service_years', '', 1, 'years', 2025, 'ind_ir_code_20
 // ---------------- China ----------------
 const CHN = 'countries_chn';
 
-// Severance: Labour Contract Law 2007, art. 47 (NPC Standing Committee translation).
-has(`${CHN}/lcl_2007.pdf`, /Article 47 Financial compensation shall be paid on the basis of the number of years a person works in a unit, the rate being one month’s salary for the work of one full year/);
-has(`${CHN}/lcl_2007.pdf`, /three times the average monthly salary of the workers, and the number of years involved shall not exceed 12 years/);
-has(`${CHN}/lcl_2007.pdf`, /shall go into effect as of January 1, 2008/);
-fact('CHN', 'severance_months_per_year', '', 1, 'months', 2008, 'chn_lcl_2007',
-  'Labour Contract Law 2007, art. 47: one month of pay for each full year worked', 'measured', '',
-  'Six months to a year count as a year; under six months, half a month. Above three times the local average pay, the pay counted is capped at three times that average and at 12 years. In force since 1 January 2008.');
+// The Chinese text is primary. A previous comparison used a separate English translation.
+fact(...chinaRule());
 
 // Unemployment insurance: Regulations on Unemployment Insurance 1999, arts. 14, 17 and 18.
 has(`${CHN}/ui_regs_1999.html`, /累计缴费时间满1年不足5年的，领取失业保险金的期限最长为12个月；累计缴费时间满5年不足10年的，领取失业保险金的期限最长为18个月；累计缴费时间10年以上的，领取失业保险金的期限最长为24个月/);

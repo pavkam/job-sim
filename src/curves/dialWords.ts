@@ -45,8 +45,11 @@ export function benefitWords(benefits: number, country: Country | undefined): Di
   if (benefits === 0) {
     return { value: 'None', meaning: 'Nobody who loses work gets any' };
   }
-  const pay = country && factOf(country, 'benefit_replacement');
-  const months = country && factOf(country, 'benefit_months');
+  const paid = country && factOf(country, 'benefit_paid_months');
+  const pay =
+    country &&
+    (paid ? factOf(country, 'benefit_steps', 'm1') : factOf(country, 'benefit_replacement'));
+  const months = paid ?? (country && factOf(country, 'benefit_months'));
   const covered = country && factOf(country, 'benefit_coverage');
   const ofToday = `${Math.round(benefits * 100)}%`;
   if (!pay || !months || country.iso3 === WORLD) {
@@ -67,6 +70,13 @@ export function benefitWords(benefits: number, country: Country | undefined): Di
     covered && covered.value < FEW_COVERED
       ? `Only ${Math.max(1, Math.round(covered.value * 100))}% get them`
       : undefined;
+  if (paid) {
+    return {
+      value: `${share(benefits)} at first`,
+      isGuess: pay.quality === 'estimated',
+      meaning: `Payments for ${long(benefits)}. ${few ?? 'The amount can change.'}`,
+    };
+  }
   return {
     value: `${share(benefits)} of pay`,
     isGuess: pay.quality === 'estimated',

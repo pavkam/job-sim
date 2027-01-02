@@ -181,6 +181,7 @@ export const uzbekistan = countryModel({
       ),
       method.benefitLaws,
     ),
+    benefitPaidMonths: estimatedBy(method.lastPayment),
     benefitReaches: by.jobLoss.benefitReaches.of(0.06, 2022, { note: '' }),
     assistance: estimatedBy(method.assistancePoorestPeers),
     assistanceReaches: estimatedBy(method.assistanceCoverage),

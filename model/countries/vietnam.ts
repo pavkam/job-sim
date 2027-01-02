@@ -191,6 +191,7 @@ export const vietnam = countryModel({
       ),
       method.benefitLaws,
     ),
+    benefitPaidMonths: estimatedBy(method.lastPayment),
     benefitReaches: by.jobLoss.benefitReaches.of(0.666, 2019, {
       note: 'ILO also has 2021 (59.2%), a pandemic year, not used',
     }),

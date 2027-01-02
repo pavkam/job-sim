@@ -171,6 +171,7 @@ export const philippines = countryModel({
       ),
       method.benefitLaws,
     ),
+    benefitPaidMonths: estimatedBy(method.lastPayment),
     benefitReaches: by.jobLoss.benefitReaches.of(0.056, 2021, {
       note: "2021 is a pandemic year, when many countries paid people they normally do not: probably higher than in a normal year. Unemployment benefits began with the Social Security Act of 2018 (Republic Act 11199, Section 14-B, approved 7 February 2019); ILO's 0 for 2019 is from before it paid out, so the newer year is used",
     }),

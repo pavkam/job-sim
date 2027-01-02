@@ -83,6 +83,18 @@ test('the reasons are what the runs with facts of the other country say, and nea
   }
 });
 
+test('moves the entire payment schedule with the other benefit rules', async () => {
+  const library = openLibrary(load);
+  const [oman, elsewhere] = await Promise.all([library.country('OMN'), library.country('BHR')]);
+  const mixed = withFactsOf(elsewhere, oman, 'benefits');
+  expect(mixed.facts.benefit_paid_months?.value).toBe(12);
+  expect(mixed.facts['benefit_steps:m7']?.value).toBe(oman.facts['benefit_steps:m7']?.value);
+  expect(mixed.facts['benefit_steps:m13']?.value).toBe(0);
+  expect(withFactsOf(oman, elsewhere, 'benefits').facts.benefit_paid_months).toEqual(
+    elsewhere.facts.benefit_paid_months,
+  );
+});
+
 test('benefits decide how many need informal work, by what the law of each country pays', async () => {
   const library = openLibrary(load);
   const effects = await library.effects();

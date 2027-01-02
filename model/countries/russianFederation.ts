@@ -169,26 +169,16 @@ export const russianFederation = countryModel({
   // Who loses a job, and who leaves work
 
   jobLoss: {
-    benefit: estimatedBy(method.benefitLaws),
-    benefitMonths: estimatedBy(method.benefitLaws),
+    benefit: estimatedBy(method.insuranceSchedule),
+    benefitMonths: estimatedBy(method.insuranceSchedule),
+    benefitPaidMonths: estimatedBy(method.insuranceSchedule),
     benefitReaches: by.jobLoss.benefitReaches.of(0.827, 2017, {
       note: 'ILO also has 2021 (61.9%), a pandemic year, not used',
     }),
     assistance: by.jobLoss.assistance.of(0.11, 2018),
     assistanceReaches: estimatedBy(method.assistanceCoverage),
     haveARight: estimatedBy(method.benefitRightAfterJobLoss),
-    benefitSteps: withRest(
-      measured(
-        share({ m7: 0 }),
-        from.benefitLawRus.at(
-          '"в первые три месяца — 75 процентов от его размера; еще три месяца — 60 процентов"; "максимальная — 12 792 рубля"; "5000 рублей в месяц"',
-          2023,
-          'The paper of the Russian parliament. The limits of June 2023 decide, not the shares. Set against average pay of 2021, the newest at the ILO, so rather too high. The same at five years',
-        ),
-        method.benefitLaws,
-      ),
-      estimatedBy(method.benefitLaws),
-    ),
+    benefitSteps: estimatedBy(method.insuranceSchedule),
     notice: by.jobLoss.notice.of({ y1: 2, y5: 2, y10: 2 }, 2019, {
       at: words(
         'Panel 2003-2019, EW2020, Russian Federation Moscow, Notice period for redundancy dismissal, ',

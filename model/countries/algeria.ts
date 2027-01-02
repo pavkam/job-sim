@@ -147,6 +147,7 @@ export const algeria = countryModel({
   jobLoss: {
     benefit: estimatedBy(method.benefitLaws),
     benefitMonths: estimatedBy(method.benefitLaws),
+    benefitPaidMonths: estimatedBy(method.lastPayment),
     benefitReaches: by.jobLoss.benefitReaches.of(0.131, 2020, {
       note: 'Only a pandemic year (2020) is published, when many countries paid people they normally do not: probably higher than in a normal year',
     }),

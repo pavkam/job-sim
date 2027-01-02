@@ -327,6 +327,15 @@ export const assistanceReaches: readonly Check[] = [
   check(
     'source_reread',
     'no_second_source',
+    'lead',
+    '2027-01-02',
+    'Recalculated in the January 2027 insurance update. A different reader must check the result.',
+  )
+    .own()
+    .of({ FIN: 'whole' }),
+  check(
+    'source_reread',
+    'no_second_source',
     'researcher-3',
     '2026-12-29',
     'take-up 66% re-read in DREES Les Dossiers 94, p. 24 (34% non-take-up per quarter, 20% lasting)',

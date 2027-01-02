@@ -418,10 +418,10 @@ export const wholeWorld: World = {
 
   jobLoss: {
     benefit: estimated(
-      share(0.445232),
+      share(0.444214),
       method.worldWeighted,
       from.ourFill.at(
-        'Mean weighted by GDP of 236 countries covering 100% of world GDP, filled countries counted; 86% has a published figure',
+        'Mean weighted by GDP of 180 countries covering 100% of world GDP. Countries with a figure before filling account for 86% of world GDP.',
         2025,
         'Calculated by us, not published for the world',
       ),
@@ -436,10 +436,10 @@ export const wholeWorld: World = {
       ),
     ),
     benefitReaches: estimated(
-      share(0.345835),
+      share(0.34629),
       method.worldWeighted,
       from.ourFill.at(
-        'Mean weighted by GDP of 236 countries covering 100% of world GDP, filled countries counted; 99% has a published figure',
+        'Mean weighted by GDP of 203 countries covering 100% of world GDP. Countries with a figure before filling account for 99% of world GDP.',
         2025,
         'Calculated by us, not published for the world',
       ),

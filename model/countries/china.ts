@@ -151,6 +151,7 @@ export const china = countryModel({
   jobLoss: {
     benefit: estimatedBy(method.benefitLaws),
     benefitMonths: estimatedBy(method.benefitLaws),
+    benefitPaidMonths: estimatedBy(method.lastPayment),
     benefitReaches: by.jobLoss.benefitReaches.of(0.241, 2019, {
       note: 'ILO also has 2021 (21.9%), a pandemic year, not used',
     }),
@@ -164,10 +165,10 @@ export const china = countryModel({
     ),
     severanceMonthsPerYear: measured(
       months(1),
-      from.chnLcl2007.at(
-        'Labour Contract Law 2007, art. 47: one month of pay for each full year worked',
+      from.chnLabourContractLaw.at(
+        'Labour Contract Law, arts 38–41, 46–47 and 97–98, in effect from 1 January 2008. One month per full year.',
         2008,
-        'Six months to a year count as a year; under six months, half a month. Above three times the local average pay, the pay counted is capped at three times that average and at 12 years. In force since 1 January 2008.',
+        'Applies to lawful redundancy, employer-proposed agreement, a qualifying employer breach or non-fault dismissal and qualifying fixed-term expiry. Excludes misconduct and refusing renewal on equivalent or better terms. A partial year pays half a month below six months, otherwise one. Use the previous 12 months’ average pay. Only above three times the local monthly average for the prior year are both pay and service capped, at that multiple and 12 years. Earlier service needs separate rules.',
       ),
     ),
     assistance: estimatedBy(method.assistancePoorestPeers),

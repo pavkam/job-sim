@@ -268,6 +268,40 @@ export const benefitReaches: readonly Check[] = [
     ZAF: [0.141],
   }),
   check(
+    'source_reread',
+    'agrees',
+    'lead',
+    '2027-01-02',
+    'ILO SDG_0131_SEX_SOC_RT_A XA:{a} in {b}, both sexes, SOC_CONTIG_UNE {c}% divided by 100. Kept the year of the recorded scheme.',
+    from.iloSiq,
+  ).with(['value', 'off', 'year', 'saw', 'sawYear', 'a', 'b', 'c'], {
+    ARG: [0.10800000000000001, 2.220446049250313e-14, 2019, 0.108, 2019, 6531, 2019, 10.8],
+    AUT: [1, 0, 2019, 1, 2019, 6500, 2019, 100],
+    BHS: [0.301, 0, 2019, 0.301, 2019, 6571, 2019, 30.1],
+    BRA: [0.17600000000000002, 2.220446049250313e-14, 2019, 0.176, 2019, 6619, 2019, 17.6],
+    BRB: [0.94, 0, 2019, 0.94, 2019, 6508, 2019, 94],
+    CHE: [0.62, 0, 2019, 0.62, 2019, 6535, 2019, 62],
+    CHN: [0.24100000000000002, 2.220446049250313e-14, 2019, 0.241, 2019, 6543, 2019, 24.1],
+    CZE: [0.457, 0, 2019, 0.457, 2019, 6599, 2019, 45.7],
+    ECU: [0.027999999999999997, -1.1102230246251565e-14, 2019, 0.028, 2019, 6514, 2019, 2.8],
+    JPN: [0.22399999999999998, -1.1102230246251565e-14, 2019, 0.224, 2019, 6609, 2019, 22.4],
+    KGZ: [0.027000000000000003, 2.220446049250313e-14, 2019, 0.027, 2019, 6502, 2019, 2.7],
+    KOR: [0.45399999999999996, -1.1102230246251565e-14, 2018, 0.454, 2018, 6506, 2018, 45.4],
+    KWT: [0.044000000000000004, 2.220446049250313e-14, 2019, 0.044, 2019, 6420, 2019, 4.4],
+    LAO: [0.076, 0, 2019, 0.076, 2019, 6629, 2019, 7.6],
+    MLT: [0.49700000000000005, 2.220446049250313e-14, 2018, 0.497, 2018, 6459, 2018, 49.7],
+    MNG: [0.28800000000000003, 2.220446049250313e-14, 2019, 0.288, 2019, 6532, 2019, 28.8],
+    NCL: [0.16, 0, 2018, 0.16, 2018, 6467, 2018, 16],
+    POL: [0.165, 0, 2018, 0.165, 2018, 6402, 2018, 16.5],
+    RUS: [0.8270000000000001, 2.220446049250313e-14, 2017, 0.827, 2017, 6481, 2017, 82.7],
+    SRB: [0.066, 0, 2019, 0.066, 2019, 6415, 2019, 6.6],
+    SVN: [0.297, 0, 2018, 0.297, 2018, 6592, 2018, 29.7],
+    TZA: [0.086, 0, 2019, 0.086, 2019, 6501, 2019, 8.6],
+    URY: [0.31, 0, 2019, 0.31, 2019, 6503, 2019, 31],
+    VNM: [0.6659999999999999, -2.220446049250313e-14, 2019, 0.666, 2019, 6624, 2019, 66.6],
+    ZAF: [0.11900000000000001, 2.220446049250313e-14, 2019, 0.119, 2019, 6632, 2019, 11.9],
+  }),
+  check(
     'range',
     'differs_open',
     'researcher-2',
@@ -319,7 +353,6 @@ export const benefitReaches: readonly Check[] = [
     .with(['value', 'off'], {
       CRI: [0.017, 0],
       GUM: [0.096, 0],
-      ISL: [0.567, 0],
       MAR: [0, 0],
       PYF: [0.096, 0],
       TKM: [0.053, 0],
@@ -347,7 +380,7 @@ export const benefitReaches: readonly Check[] = [
     .with(['value', 'off'], { DEU: [0.6091, 2.57] }),
   check('range', 'agrees', 'researcher-2', '2026-12-29', 'Share between 0 and 1')
     .own()
-    .of({ 'DEU FIN': 'whole' }),
+    .of({ DEU: 'whole' }),
   check(
     'second_source',
     'differs_explained',
@@ -357,7 +390,30 @@ export const benefitReaches: readonly Check[] = [
     from.iloSiq,
   )
     .own()
-    .with(['value', 'off'], { DEU: [1, 68.38], FIN: [1, 78.64] }),
+    .with(['value', 'off'], { DEU: [1, 68.38] }),
+  check(
+    'recalculated',
+    'agrees',
+    'lead',
+    '2027-01-02',
+    '2025 mean of 999,000 insurance recipients, excluding Bürgergeld, over 44,265,222 × 3.8% (ILO, 2025).',
+    from.deuBaAmr2025,
+  ).with(['value', 'off', 'year', 'saw', 'sawYear'], {
+    DEU: [0.5939080952584068, 0.0013630675882891907, 2025, 0.5939, 2025],
+  }),
+  check('range', 'agrees', 'researcher-2', '2026-12-29', 'Share between 0 and 1')
+    .own()
+    .with(['saw'], { FIN: [0.5598] }),
+  check(
+    'second_source',
+    'differs_explained',
+    'researcher-2',
+    '2026-12-29',
+    'ILO counts means-tested support too (UN SDG metadata 1.3.1a: recipients of unemployment cash benefits, contributory or not, over the unemployed)',
+    from.iloSiq,
+  )
+    .own()
+    .with(['value', 'off', 'saw'], { FIN: [1, 78.64, 0.5598] }),
   check(
     'source_reread',
     'agrees',
@@ -366,7 +422,25 @@ export const benefitReaches: readonly Check[] = [
     'Re-read: 122,512 earnings-related and 33,760 basic allowance recipients at the end of 2024; over 279,141 unemployed in 2025 (the years differ)',
   )
     .own()
-    .of({ FIN: 'whole' }),
+    .with(['saw'], { FIN: [0.5598] }),
+  check(
+    'source_reread',
+    'no_second_source',
+    'lead',
+    '2027-01-02',
+    'Recalculated in the January 2027 insurance update. A different reader must check the result.',
+  )
+    .own()
+    .of({ 'FIN ISL WLD': 'whole' }),
+  check(
+    'recalculated',
+    'agrees',
+    'developer-2',
+    '2026-12-29',
+    'Worked out again from the words of the method by someone who did not enter it',
+  )
+    .own()
+    .with(['value', 'off', 'saw'], { ISL: [0.567, 0, 0.5598] }),
   check(
     'second_source',
     'differs_explained',
@@ -377,6 +451,14 @@ export const benefitReaches: readonly Check[] = [
   )
     .own()
     .with(['value', 'off'], { USA: [0.505, 87.04] }),
+  check(
+    'source_reread',
+    'agrees',
+    'lead',
+    '2027-01-02',
+    'July 2025 UI brief p. 1, 2024 national recipients as a percentage of unemployed workers, 27%.',
+    from.nelpUi2025,
+  ).with(['value', 'off', 'year', 'saw', 'sawYear'], { USA: [0.27, 0, 2024, 0.27, 2024] }),
   check(
     'second_source',
     'no_second_source',

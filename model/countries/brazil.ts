@@ -194,6 +194,7 @@ export const brazil = countryModel({
   jobLoss: {
     benefit: estimatedBy(method.benefitLaws),
     benefitMonths: estimatedBy(method.benefitLaws),
+    benefitPaidMonths: estimatedBy(method.lastPayment),
     benefitReaches: by.jobLoss.benefitReaches.of(0.176, 2019, {
       note: 'ILO also has 2021 (13.9%), a pandemic year, not used',
     }),

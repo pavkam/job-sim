@@ -189,6 +189,7 @@ export const laoPDR = countryModel({
       ),
       method.benefitLaws,
     ),
+    benefitPaidMonths: estimatedBy(method.lastPayment),
     benefitReaches: by.jobLoss.benefitReaches.of(0.076, 2019, {
       note: 'ILO also has 2021 (30.8%), a pandemic year, not used',
     }),

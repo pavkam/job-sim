@@ -40,7 +40,7 @@ export const tiedToTheirJob: readonly Check[] = [
     'Taken from the rule, not counted. The real share is a little lower',
   )
     .own()
-    .of({ 'BHR KWT OMN QAT SAU SGP': 'whole' }),
+    .of({ 'KWT OMN QAT SAU SGP': 'whole' }),
   check(
     'range',
     'no_second_source',

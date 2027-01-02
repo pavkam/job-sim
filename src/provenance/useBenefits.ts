@@ -69,7 +69,7 @@ export async function benefitsWords(
 
 function reasonIn(country: Country, month: number): string {
   const covered = country.facts.benefit_coverage?.value;
-  const months = country.facts.benefit_months?.value;
+  const months = country.facts.benefit_paid_months?.value ?? country.facts.benefit_months?.value;
   const support = country.facts.assistance_coverage?.value ?? 0;
   if (covered !== undefined && covered < FEW_COVERED) {
     const few = Math.round(covered * 100);

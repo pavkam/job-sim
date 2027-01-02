@@ -496,6 +496,8 @@ export const STATE_FACTS = {
     'benefit_right_after_job_loss',
     'benefit_replacement',
     'benefit_months',
+    'benefit_paid_months',
+    'benefit_steps',
     ...SUPPORT,
     ...LEFT_FOR_GOOD,
     'labour_share',

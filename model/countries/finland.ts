@@ -171,15 +171,7 @@ export const finland = countryModel({
   jobLoss: {
     benefit: by.jobLoss.benefit.of(0.43, 2025),
     benefitMonths: by.jobLoss.benefitMonths.of(18, 2025),
-    benefitReaches: measured(
-      share(0.5598),
-      from.finUnemploymentYearbook2024.at(
-        'Statistical Yearbook on Unemployment Protection in Finland 2024, key figures: 122,512 on earnings-related and 33,760 on basic unemployment allowance at year-end; 176,133 on the means-tested labour market subsidy; over 279142 unemployed (ILO modelled labour force x unemployment rate, 2025)',
-        2024,
-        'Insurance only. ILO figure 1.0000 (2019) also counts means-tested support; insurance ratio 0.5598. earnings-related and basic unemployment allowance, both time-limited. Benefit recipients are counted by the agency, the unemployed by survey: they are not quite the same people',
-      ),
-      method.benefitInsuranceOnly,
-    ),
+    benefitReaches: estimatedBy(method.decemberInsurance),
     assistance: by.jobLoss.assistance.of(0.41, 2025),
     assistanceReaches: estimatedBy(method.assistanceCoverageSplit),
     haveARight: estimatedBy(method.benefitRightAfterJobLoss),

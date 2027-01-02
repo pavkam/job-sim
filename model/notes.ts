@@ -836,6 +836,8 @@ export const benefitReplacement =
   'Calculated by the OECD tax-benefit model from the rules in force';
 export const benefitReplacement2 =
   'Estimated, not measured; donors have values from different years, reference year 2025';
+export const benefitReplacement3 =
+  'Insurance schedules reviewed in January 2027. Median of the listed countries at their recorded dates, with 2025 as reference year.';
 export const benefitMonths =
   'Estimated, not measured; donors have values from different years, reference year 2025';
 export const benefitMonths2 = 'Every month the OECD gives, from 1 to 60';
@@ -1810,10 +1812,14 @@ export const benefitCoverage2 =
 export const benefitCoverage3 =
   'Zero means no unemployment benefit scheme or none paying out, as reported to ILO. ILO also has 2020 (0.0%), a pandemic year, not used';
 export const benefitRightAfterJobLoss =
-  'Nobody out of work gets unemployment benefits here, so nobody who loses a job does';
+  'Duration estimated from similar countries. Estimated receipt after a layoff is a proxy for eligibility.';
 export const benefitRightAfterJobLoss2 =
-  'Tested where it is measured, the formula runs 14% (USA) and 21% (Germany) high';
+  'Last month with any payment for the reference worker. Estimated receipt after a layoff is a proxy for eligibility.';
 export const benefitRightAfterJobLoss3 =
+  'The survey records zero recipients. We use zero as a proxy for take-up after job loss. Some workers may have a legal right to claim.';
+export const benefitRightAfterJobLoss4 =
+  'Tested where it is measured, the formula runs 14% (USA) and 21% (Germany) high';
+export const benefitRightAfterJobLoss5 =
   'The duration of benefits is itself estimated. Tested where it is measured, the formula runs 14% (USA) and 21% (Germany) high';
 export const temporaryShareByGroup =
   'Share of all workers of this group, the self-employed among them, whose job has an end date';
@@ -2011,7 +2017,9 @@ export const budgetRuleLimit7 =
   'The reference balance, which evens out what comes in from oil over the years. For the Central African Republic the balance with grants';
 export const budgetRuleLimit8 = 'To be met by 2035';
 export const mustLeaveMonths =
-  'The least that EU law allows: three months without a job, six after two years with the permit. A country may allow longer; its own law was not read';
+  'The Commission reported incomplete notification by 21 May 2026. Estimated protection for eligible holders during permit validity. Count unemployment cumulatively, notify the authorities and allow six months after more than two years holding a permit. National protection may last longer. No departure is implied.';
+export const mustLeaveMonths2 =
+  'We have no national confirmation on file. Estimated protection for eligible holders during permit validity. Count unemployment cumulatively, notify the authorities and allow six months after more than two years holding a permit. National protection may last longer. No departure is implied.';
 export const householdWealth = 'Before debts';
 export const householdWealth2 =
   'Homes without the land under them, which is not published, so the true number is higher';

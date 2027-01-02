@@ -143,4 +143,14 @@ export const budgetRule: readonly Check[] = [
   )
     .own()
     .with(['value', 'off', 'year'], { USA: { no_number: [1, 0, 2021] } }),
+  check(
+    'second_source',
+    'agrees',
+    'lead',
+    '2027-01-02',
+    'The Act gives the dollar increase, Treasury the resulting level. Both support the classification only.',
+    from.usaDebtIncrease2025,
+  )
+    .own()
+    .with(['value', 'off', 'year'], { USA: { no_number: [1, 0, 2025] } }),
 ];

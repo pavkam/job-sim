@@ -2,6 +2,7 @@
 // Run: node scripts/data/economy_ilo.mjs. Reads the live ILOSTAT bulk files, writes data/facts/economy_ilo.csv and data/checks/economy_ilo.csv.
 import { mkdirSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
+import { finnishUnemployed, finnishCountSource } from './lib/benefit-edition.mjs';
 import { curl } from './lib/download.mjs';
 import { readFileSync, save, writeFileSync } from './lib/tables.mjs';
 
@@ -180,10 +181,10 @@ for (const [iso, o] of [...best2].sort()) {
   }
   const ins = INSURANCE[iso];
   if (ins) {
-    const unemployed = unemployedOf(iso);
+    const unemployed = iso === 'FIN' ? finnishUnemployed : unemployedOf(iso);
     const share = +Math.min(1, ins.recipients / unemployed).toFixed(4);
     insuranceRatio.set(iso, share);
-    facts.push([iso, 'benefit_coverage', '', share, 'share', ins.year, ins.source, ins.locator + '; over ' + Math.round(unemployed) + ' unemployed (ILO modelled labour force x unemployment rate, 2025)', 'measured', 'm_benefit_insurance_only',
+    facts.push([iso, 'benefit_coverage', '', share, 'share', ins.year, ins.source, iso === 'FIN' ? ins.locator + '. ' + finnishCountSource : ins.locator + '; over ' + Math.round(unemployed) + ' unemployed (ILO modelled labour force x unemployment rate, 2025)', iso === 'FIN' ? 'estimated' : 'measured', iso === 'FIN' ? 'm_december_insurance' : 'm_benefit_insurance_only',
       'Insurance only. ILO figure ' + (o.v / 100).toFixed(4) + ' (' + o.y + ') also counts means-tested support; insurance ratio ' + share + '. ' + ins.what + '. Benefit recipients are counted by the agency, the unemployed by survey: they are not quite the same people'].map(q).join(','));
     checks.push(chk(iso, 'benefit_coverage', 'range', share >= 0 && share <= 1 ? 'agrees' : 'differs_open', 'Share between 0 and 1'));
     checks.push([iso, 'benefit_coverage', '', 'second_source', 'ilo_siq', (o.v / 100).toFixed(4), (100 * (o.v / 100 - share) / share).toFixed(2), 'differs_explained', 'researcher-2', today, 'ILO counts means-tested support too (UN SDG metadata 1.3.1a: recipients of unemployment cash benefits, contributory or not, over the unemployed)'].map(q).join(','));
@@ -197,6 +198,7 @@ for (const [iso, o] of [...best2].sort()) {
 
 // 2c. Rule (c): where ILO is 0.9 or more, OECD's benefit is time-limited and no national count was opened, ILO stays and is flagged.
 const oecdMonths = new Map(readFacts('data/facts/economy_oecd.csv').filter((r) => r[1] === 'benefit_months' && r[2] === '').map((r) => [r[0], Number(r[3])]));
+const paidMonths = new Map(readFacts('data/facts/economy_benefit_laws.csv').filter(r=>r[1]==='benefit_paid_months').map(r=>[r[0],Number(r[3])]));
 const filledMonths = new Map(readFacts('data/facts/economy_filled.csv').filter((r) => r[1] === 'benefit_months' && r[2] === '').map((r) => [r[0], Number(r[3])]));
 for (const [iso, v] of stockOf) {
   if (v >= 0.9 && !INSURANCE[iso] && (oecdMonths.get(iso) ?? 60) < 60) {
@@ -307,12 +309,12 @@ for (const [iso, v0] of [...stockOf].sort()) {
     continue;
   }
   if (stock === 0) {
-    facts.push([iso, 'benefit_right_after_job_loss', '', 0, 'share', best2.get(iso).y, 'ilo_siq', 'ILOSTAT SDG_0131_SEX_SOC_RT_A, classif1=SOC_CONTIG_UNE: 0', 'estimated', 'm_benefit_right_after_job_loss', 'Nobody out of work gets unemployment benefits here, so nobody who loses a job does'].map(q).join(','));
+    facts.push([iso, 'benefit_right_after_job_loss', '', 0, 'share', best2.get(iso).y, 'ilo_siq', 'ILOSTAT SDG_0131_SEX_SOC_RT_A, classif1=SOC_CONTIG_UNE: 0', 'estimated', 'm_benefit_right_after_job_loss', 'The survey records zero recipients. We use zero as a proxy for take-up after job loss. Some workers may have a legal right to claim.'].map(q).join(','));
     checks.push(chk(iso, 'benefit_right_after_job_loss', 'range', 'agrees', 'Zero, like the share of all unemployed on benefits'));
     rightCount++;
     continue;
   }
-  const months = oecdMonths.get(iso) ?? filledMonths.get(iso);
+  const months = paidMonths.get(iso) ?? oecdMonths.get(iso) ?? filledMonths.get(iso);
   const w = months === undefined ? undefined : within(iso, months);
   const p = workedBefore(iso);
   if (!w || !p || w.v * p.v <= 0) {
@@ -322,7 +324,7 @@ for (const [iso, v0] of [...stockOf].sort()) {
   const capped = raw > 1;
   const v = Math.max(stock, capped ? CAP : raw);
   facts.push([iso, 'benefit_right_after_job_loss', '', +v.toFixed(4), 'share', Math.max(w.y, p.y), 'ilostat_une',
-    'Benefit share of all unemployed ' + stock + ' / (worked before ' + p.v.toFixed(3) + ' (' + p.y + ', UNE_TUNE_SEX_CAT_NB_A) x out of work under ' + months + ' months ' + w.v.toFixed(3) + ' (' + w.y + ', UNE_TUNE_SEX_AGE_DUR_NB_A))',
+    (iso === 'FIN' ? 'December 2024 insurance ratio ' : 'Benefit share of all unemployed ') + stock + ' / (worked before ' + p.v.toFixed(3) + ' (' + p.y + ', UNE_TUNE_SEX_CAT_NB_A) x out of work under ' + months + ' months ' + w.v.toFixed(3) + ' (' + w.y + ', UNE_TUNE_SEX_AGE_DUR_NB_A))',
     'estimated', 'm_benefit_right_after_job_loss',
     (capped ? 'The formula gives ' + raw.toFixed(2) + ', more than everyone: the count of recipients and the survey count of the unemployed do not match here. Set to the highest measured value, ' + CAP.toFixed(2) + '. ' : '') +
     (oecdMonths.has(iso) ? '' : 'The duration of benefits is itself estimated. ') + 'Tested where it is measured, the formula runs 14% (USA) and 21% (Germany) high'].map(q).join(','));

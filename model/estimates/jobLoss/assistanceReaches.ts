@@ -170,7 +170,7 @@ export const assistanceReaches = {
     share(0.83),
     method.assistanceCoverageSplit,
     from.iloSiq.at(
-      'ILO SDG_0131_SEX_SOC_RT SOC_CONTIG_UNE 100% (2019) less the insurance ratio 0.5598 (fin_unemployment_yearbook_2024, see benefit_coverage)',
+      'ILO SDG_0131_SEX_SOC_RT SOC_CONTIG_UNE 100% (2019) less the insurance ratio 0.6915 (fin_unemployment_yearbook_2024, see benefit_coverage)',
       2019,
       "The split gives 1, everyone, but ILO's count of recipients is an upper bound. The middle of 0.66 (take-up in France) and 1 is used. Studies of all eligible households find lower take-up: 44% in Germany (DIW 2019), 50 to 60% in Finland (IZA 2007), but most of those households are not out of work",
     ),

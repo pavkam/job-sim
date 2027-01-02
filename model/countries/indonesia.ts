@@ -191,6 +191,7 @@ export const indonesia = countryModel({
       ),
       method.benefitLaws,
     ),
+    benefitPaidMonths: estimatedBy(method.lastPayment),
     benefitReaches: by.jobLoss.benefitReaches.of(0, 2022),
     assistance: estimatedBy(method.assistancePoorestPeers),
     assistanceReaches: estimatedBy(method.assistanceCoverage),

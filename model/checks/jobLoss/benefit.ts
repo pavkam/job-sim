@@ -132,33 +132,45 @@ export const benefit: readonly Check[] = [
         'whole',
     }),
   check(
+    'source_reread',
+    'no_second_source',
+    'lead',
+    '2027-01-02',
+    'Recalculated in the January 2027 insurance update. A different reader must check the result.',
+  )
+    .own()
+    .of({
+      'ALB ARM AZE BIH BLR BLZ BWA CUB DOM ECU FJI GAB GEO GTM IRQ JAM JOR KAZ LBY LCA LKA MDA MDV MEX MKD MNE MNG MUS MYS OMN PER PRY RUS SLV SRB SUR THA TKM TON VCT WLD WSM':
+        'whole',
+    }),
+  check(
     'recalculated',
     'agrees',
     'developer-2',
     '2026-12-29',
     'Worked out again from the words of the method by someone who did not enter it',
-  ).with(['value', 'off', 'saw'], {
-    ARG: [0.59, 0, 0.59],
-    BHR: [0.59, 0, 0.59],
-    BRA: [0.59, 0, 0.59],
-    CHL: [0.59, 0, 0.59],
-    CHN: [0.59, 0, 0.59],
-    COL: [0.59, 0, 0.59],
-    CPV: [0.59, 0, 0.59],
-    DZA: [0.59, 0, 0.59],
-    EGY: [0.59, 0, 0.59],
-    IDN: [0.59, 0, 0.59],
-    IRN: [0.59, 0, 0.59],
-    LAO: [0.59, 0, 0.59],
-    OMN: [0.59, 0, 0.59],
-    PHL: [0.59, 0, 0.59],
-    RUS: [0.61, 0, 0.61],
-    THA: [0.59, 0, 0.59],
-    TUN: [0.59, 0, 0.59],
-    UKR: [0.59, 0, 0.59],
-    UZB: [0.59, 0, 0.59],
-    VNM: [0.59, 0, 0.59],
-    ZAF: [0.59, 0, 0.59],
+  ).with(['value', 'off', 'saw', 'sawYear'], {
+    ARG: [0.59, 0, 0.59, null],
+    BHR: [0.59, 0, 0.59, null],
+    BRA: [0.59, 0, 0.59, null],
+    CHL: [0.59, 0, 0.59, null],
+    CHN: [0.59, 0, 0.59, null],
+    COL: [0.59, 0, 0.59, null],
+    CPV: [0.59, 0, 0.59, null],
+    DZA: [0.59, 0, 0.59, null],
+    EGY: [0.59, 0, 0.59, null],
+    IDN: [0.59, 0, 0.59, null],
+    IRN: [0.59, 0, 0.59, null],
+    LAO: [0.59, 0, 0.59, null],
+    OMN: [0.59, 0, 0.59, 2023],
+    PHL: [0.59, 0, 0.59, null],
+    RUS: [0.61, 0, 0.61, 2023],
+    THA: [0.59, 0, 0.59, 2025],
+    TUN: [0.59, 0, 0.59, null],
+    UKR: [0.59, 0, 0.59, null],
+    UZB: [0.59, 0, 0.59, null],
+    VNM: [0.59, 0, 0.59, null],
+    ZAF: [0.59, 0, 0.59, null],
   }),
   check(
     'source_reread',
@@ -169,6 +181,16 @@ export const benefit: readonly Check[] = [
   )
     .own()
     .of({ 'ARG BHR BRA CHN COL CPV DZA EGY IDN IRN LAO OMN PHL RUS THA TUN UKR UZB ZAF': 'whole' }),
+  check(
+    'recalculated',
+    'agrees',
+    'lead',
+    '2027-01-02',
+    '2024 minimum wage / pay binds before reductions to 85% and 70% in months 5 and 9. Recalculated month two before rounding.',
+    from.benefitLawArg,
+  ).with(['value', 'off', 'year', 'saw', 'sawYear'], {
+    ARG: [0.45833804997123034, 0.008302415716854306, 2024, 0.4583, 2024],
+  }),
   check(
     'source_reread',
     'agrees',
@@ -236,6 +258,24 @@ export const benefit: readonly Check[] = [
   check(
     'recalculated',
     'agrees',
+    'lead',
+    '2027-01-02',
+    '2019 ordinary case. 60% of 2020 earnings falls between 200 and 1,000 dinars. Recalculated month two before rounding.',
+    from.benefitLawBhr,
+  ).with(['value', 'off', 'year', 'saw', 'sawYear'], { BHR: [0.6, 0, 2019, 0.6, 2019] }),
+  check(
+    'recalculated',
+    'agrees',
+    'lead',
+    '2027-01-02',
+    'Second 2026 band, 1,777.74 plus half the excess over 2,222.17 at 2025 earnings. Recalculated month two before rounding.',
+    from.benefitLawBra,
+  ).with(['value', 'off', 'year', 'saw', 'sawYear'], {
+    BRA: [0.6964705993302985, -0.004221201680043585, 2026, 0.6965, 2026],
+  }),
+  check(
+    'recalculated',
+    'agrees',
     'developer-2',
     '2026-12-29',
     'Worked out again from the words of the method by someone who did not enter it',
@@ -262,6 +302,42 @@ export const benefit: readonly Check[] = [
     .own()
     .with(['value', 'off'], { CHL: [0.6, 0] }),
   check(
+    'recalculated',
+    'agrees',
+    'lead',
+    '2027-01-02',
+    'March 2026 shared fund, five monthly bands against 2024 earnings. Month two uses 859,762 pesos. Recalculated month two before rounding.',
+    from.benefitLawChl,
+  ).with(['value', 'off', 'year', 'saw', 'sawYear'], { CHL: [0.6, 0, 2026, 0.6, 2026] }),
+  check(
+    'recalculated',
+    'agrees',
+    'lead',
+    '2027-01-02',
+    '2022 provincial target at nine tenths of the ILO minimum, a proxy for the national payment. Recalculated month two before rounding.',
+    from.benefitLawChn,
+  ).with(['value', 'off', 'year', 'saw', 'sawYear'], {
+    CHN: [0.3195364238410596, 0.011400263242444808, 2022, 0.3195, 2022],
+  }),
+  check(
+    'recalculated',
+    'agrees',
+    'lead',
+    '2027-01-02',
+    '2024 earnings and minimum. Four declining pieces of 1.5 minima, 30% in month two. Recalculated month two before rounding.',
+    from.benefitLawCol,
+  ).with(['value', 'off', 'year', 'saw', 'sawYear'], {
+    COL: [0.30365213762265236, -0.01575975546515007, 2024, 0.3037, 2024],
+  }),
+  check(
+    'recalculated',
+    'agrees',
+    'lead',
+    '2027-01-02',
+    'Age 35–49 after more than two insured years. The 2024 case assumes the ceiling does not bind. Recalculated month two before rounding.',
+    from.benefitLawCpv,
+  ).with(['value', 'off', 'year', 'saw', 'sawYear'], { CPV: [0.65, 0, 2024, 0.65, 2024] }),
+  check(
     'second_source',
     'agrees',
     'researcher-2',
@@ -272,6 +348,58 @@ export const benefit: readonly Check[] = [
     .own()
     .with(['value', 'off'], { DEU: [0.6, 0] }),
   check(
+    'recalculated',
+    'agrees',
+    'lead',
+    '2027-01-02',
+    '2026 rule, mean of monthly 2025 pay at the WDI official exchange rate and the 2024 minimum. Recalculated month two before rounding.',
+    from.benefitLawDza,
+  ).with(['value', 'off', 'year', 'saw', 'sawYear'], {
+    DZA: [0.6920141348199063, 0.00204260403269263, 2026, 0.692, 2026],
+  }),
+  check(
+    'recalculated',
+    'agrees',
+    'lead',
+    '2027-01-02',
+    '2019 law, first insured claim. Integrate 28, 28, 28 and 112 days at 75, 65, 55 and 45% over 365/12 day months. Recalculated month two before rounding.',
+    from.benefitLawEgy,
+  ).with(['value', 'off', 'year', 'saw', 'sawYear'], {
+    EGY: [0.6341095890410959, 0.0015122285279778325, 2019, 0.6341, 2019],
+  }),
+  check(
+    'recalculated',
+    'agrees',
+    'lead',
+    '2027-01-02',
+    '2025 rule, insured wage limited to five million rupiah using 2024 pay. Recalculated month two before rounding.',
+    from.benefitLawIdn,
+  ).with(['value', 'off', 'year', 'saw', 'sawYear'], { IDN: [0.6, 0, 2025, 0.6, 2025] }),
+  check(
+    'recalculated',
+    'agrees',
+    'lead',
+    '2027-01-02',
+    'Single worker insured over 20 years, 1990 text. The effect of the minimum is unknown. Recalculated month two before rounding.',
+    from.benefitLawIrn,
+  ).with(['value', 'off', 'year', 'saw', 'sawYear'], { IRN: [0.55, 0, 1990, 0.55, 1990] }),
+  check(
+    'recalculated',
+    'agrees',
+    'lead',
+    '2027-01-02',
+    'Historical 2013 law, at least 145 insured months. Recalculated month two before rounding.',
+    from.benefitLawLao,
+  ).with(['value', 'off', 'year', 'saw', 'sawYear'], { LAO: [0.6, 0, 2013, 0.6, 2013] }),
+  check(
+    'recalculated',
+    'agrees',
+    'lead',
+    '2027-01-02',
+    '2025 earnings below the 35,000 peso credit ceiling, after at least 36 contributions. Recalculated month two before rounding.',
+    from.benefitLawPhl,
+  ).with(['value', 'off', 'year', 'saw', 'sawYear'], { PHL: [0.5, 0, 2025, 0.5, 2025] }),
+  check(
     'second_source',
     'agrees',
     'researcher-2',
@@ -280,7 +408,35 @@ export const benefit: readonly Check[] = [
     from.tillekeThaUi2025,
   )
     .own()
-    .with(['value', 'off', 'saw'], { THA: [0.6, 1.69, 0.59] }),
+    .with(['value', 'off', 'saw', 'sawYear'], { THA: [0.6, 1.69, 0.59, 2025] }),
+  check(
+    'recalculated',
+    'agrees',
+    'lead',
+    '2027-01-02',
+    '2019 minimum divided by 2019 earnings, after economic dismissal. Recalculated month two before rounding.',
+    from.benefitLawTun,
+  ).with(['value', 'off', 'year', 'saw', 'sawYear'], {
+    TUN: [0.437271353210451, -0.00655083227738551, 2019, 0.4373, 2019],
+  }),
+  check(
+    'recalculated',
+    'agrees',
+    'lead',
+    '2027-01-02',
+    '2022 martial law example. The minimum wage cap binds for a 90-day claim, counted as three months. Recalculated month two before rounding.',
+    from.benefitLawUkr,
+  ).with(['value', 'off', 'year', 'saw', 'sawYear'], {
+    UKR: [0.43779888192900923, -0.000255383963176925, 2022, 0.4378, 2022],
+  }),
+  check(
+    'recalculated',
+    'agrees',
+    'lead',
+    '2027-01-02',
+    '2025 case. First month 75%, then two at 50%, both under 3,813,000 at 2022 earnings. Recalculated month two before rounding.',
+    from.benefitLawUzb,
+  ).with(['value', 'off', 'year', 'saw', 'sawYear'], { UZB: [0.5, 0, 2025, 0.5, 2025] }),
   check(
     'second_source',
     'agrees',
@@ -292,6 +448,14 @@ export const benefit: readonly Check[] = [
     .own()
     .with(['value', 'off'], { VNM: [0.6, 0] }),
   check(
+    'recalculated',
+    'agrees',
+    'lead',
+    '2027-01-02',
+    '2026 case after 12 years, 2024 earnings and five times the minimum wage. Recalculated month two before rounding.',
+    from.benefitLawVnm,
+  ).with(['value', 'off', 'year', 'saw', 'sawYear'], { VNM: [0.6, 0, 2026, 0.6, 2026] }),
+  check(
     'second_source',
     'no_second_source',
     'researcher-2',
@@ -300,4 +464,14 @@ export const benefit: readonly Check[] = [
   )
     .own()
     .of({ WLD: 'whole' }),
+  check(
+    'recalculated',
+    'agrees',
+    'lead',
+    '2027-01-02',
+    '2020 earnings in the curve at a 2021 ceiling of 17,712. Weight the first 238 days and remaining 127 by overlap with 365/12 day months. Recalculated month two before rounding.',
+    from.benefitLawZaf,
+  ).with(['value', 'off', 'year', 'saw', 'sawYear'], {
+    ZAF: [0.43684639017508864, 0.010620461329802211, 2021, 0.4368, 2021],
+  }),
 ];

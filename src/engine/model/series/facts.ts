@@ -21,6 +21,8 @@ export const LEFT_FOR_GOOD: readonly IndicatorId[] = [
 export const WHO_SAVES: readonly IndicatorId[] = [
   'benefit_replacement',
   'benefit_months',
+  'benefit_paid_months',
+  'benefit_steps',
   ...SUPPORT,
   'savings_months',
   'saving_rate_by_band',
@@ -33,6 +35,8 @@ export const WHO_TAKES_INFORMAL: readonly IndicatorId[] = [
   'benefit_right_after_job_loss',
   'benefit_replacement',
   'benefit_months',
+  'benefit_paid_months',
+  'benefit_steps',
   ...SUPPORT,
 ];
 /** Who buys at cheap and at expensive places: what people of each income spend, and where they eat out. */

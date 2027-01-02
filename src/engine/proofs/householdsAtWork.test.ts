@@ -41,6 +41,28 @@ const shock = (iso3: string): Scenario => {
     })),
   };
 };
+it('keeps observed noncitizen spells outside the population totals and citizen flows', async () => {
+  const story = shock('NLD');
+  const permitCases = ['NLD', 'BHR'].map(iso3 => ({
+    iso3,
+    lostOn: '2027-01-15',
+    observedOn: '2027-07-15',
+    basis: { kind: 'unknown' as const },
+    departed: { on: '2027-05-11', destination: 'third-country' as const },
+  }));
+  const baseline = await runOf(story, undefined, { migration });
+  const withCases = await runOf(story, undefined, { migration, permitCases });
+  expect(baseline.permitCases).toBeUndefined();
+  expect(withCases.permitCases).toHaveLength(1);
+  expect(withCases.permitCases?.[0]).toMatchObject({
+    iso3: 'NLD',
+    departed: permitCases[0]!.departed,
+    protection: { decision: 'unknown' },
+  });
+  expect(withCases.migration).toEqual(baseline.migration);
+  expect(withCases.people).toEqual(baseline.people);
+});
+
 const migration = { afterMonths: 3, share: 0.45, delay: 2, sentHome: 0.3, citizens: 0.8 };
 const sharing = { sameWork: 0.25 };
 const entrants = { annualShare: 0.08, lossPerPoint: 0.5, recoverMonths: 12 };

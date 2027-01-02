@@ -166,6 +166,7 @@ export const argentina = countryModel({
   jobLoss: {
     benefit: estimatedBy(method.benefitLaws),
     benefitMonths: estimatedBy(method.benefitLaws),
+    benefitPaidMonths: estimatedBy(method.lastPayment),
     benefitReaches: by.jobLoss.benefitReaches.of(0.108, 2019, {
       note: 'ILO also has 2021 (14.3%), a pandemic year, not used',
     }),

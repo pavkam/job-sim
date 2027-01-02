@@ -37,6 +37,7 @@ export function peopleNow(
     away,
     leftForGood: labour.leftForGood,
     before,
+    ...(labour.payments && { payments: labour.payments }),
     get benefitRate() {
       return labour.rate;
     },

@@ -3,6 +3,7 @@
  * fact can't turn the rule on. Whom the state employs is still asked for and comes from outside until then. See docs/model/pay-by-kind.md.
  */
 import { factOf, GROUP_IDS, type Country, type IndicatorId, type Occupation } from '../../contract';
+import { benefitSchedule, valueOfBenefits, type BenefitSchedule } from './benefitSchedule';
 import { readFacts } from './readFacts';
 import { workHere, type WorkHere } from './kindsOfWork';
 import type { KindOfWork, PaySetup } from './payOfWork';
@@ -116,11 +117,18 @@ function openPart(
  * What people have without a job, a part of their pay. Benefits end after some months, so they count for the part of a usual search that
  * they last, and support for whoever has no benefits, or no longer.
  */
-function withoutJob(of: (id: (typeof NEEDED)[number]) => number, covered: number): number {
+function withoutJob(
+  of: (id: (typeof NEEDED)[number]) => number,
+  covered: number,
+  schedule?: BenefitSchedule,
+): number {
   const stays = (1 - of('job_finding_rate')) / (1 + of('safe_return') / 12);
-  const lasts = covered * (1 - stays ** of('benefit_months'));
+  const lasts = covered * (1 - stays ** (schedule?.months ?? of('benefit_months')));
   const support = of('assistance_replacement') * of('assistance_coverage');
-  return lasts * of('benefit_replacement') + (1 - lasts) * support;
+  const payments = schedule
+    ? covered * valueOfBenefits(schedule, stays)
+    : lasts * of('benefit_replacement');
+  return payments + (1 - lasts) * support;
 }
 
 /** By group: all that its places earn and don't pay out, as a part of pay, over the kinds of business where the group works. */
@@ -222,7 +230,7 @@ export function payOfWorkHere(
   const ends = jobsEnd(finding, of('unemployment_rate')) / staff;
   const asked = of('safe_return') / 12;
   const covered = factOf(country, 'benefit_right_after_job_loss')?.value ?? of('benefit_coverage');
-  const byLaw = withoutJob(of, covered);
+  const byLaw = withoutJob(of, covered, benefitSchedule(inputs));
   const support = of('assistance_replacement') * of('assistance_coverage');
   const most = notPay(start);
   // For an hour: the minimum is set for a full week, and pay is what people get for the hours that they work.

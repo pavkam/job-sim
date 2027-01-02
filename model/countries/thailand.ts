@@ -181,8 +181,9 @@ export const thailand = countryModel({
   // Who loses a job, and who leaves work
 
   jobLoss: {
-    benefit: estimatedBy(method.benefitLaws),
-    benefitMonths: estimatedBy(method.benefitLaws),
+    benefit: estimatedBy(method.insuranceSchedule),
+    benefitMonths: estimatedBy(method.insuranceSchedule),
+    benefitPaidMonths: estimatedBy(method.insuranceSchedule),
     benefitReaches: by.jobLoss.benefitReaches.of(0.628, 2019, { note: '' }),
     supportMonthsByLaw: measured(
       months(6),
@@ -203,18 +204,7 @@ export const thailand = countryModel({
         'Severance rises in steps, not per year: 30 days of pay after 120 days, 90 after 1 year, 180 after 3, 240 after 6, 300 after 10 (Section 118 of the 1998 Act; a 2019 amendment, not opened, adds a step for 20 years).',
       ),
     ),
-    benefitSteps: withRest(
-      measured(
-        share({ m7: 0 }),
-        from.benefitLawTha.at(
-          '"ฐานเงินสมทบสูงสุดไม่เกิน 15,000 บาท"; "ไม่เกิน 180 วัน"',
-          2025,
-          'A public broadcaster on the regulation of June 2025. 60% of pay up to 15,000 baht, which is less than average pay. Newspapers report a higher limit from 2026 on, which we have not read in the law. The same at five years',
-        ),
-        method.benefitLaws,
-      ),
-      estimatedBy(method.benefitLaws),
-    ),
+    benefitSteps: estimatedBy(method.insuranceSchedule),
     notice: by.jobLoss.notice.of({ y1: 1, y5: 1, y10: 1 }, 2019),
     severance: by.jobLoss.severance.of({ y1: 3.462, y5: 6.923, y10: 11.538 }, 2019, {
       at: words(

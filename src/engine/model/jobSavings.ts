@@ -1,4 +1,5 @@
 /** Extra pay put aside by people who still have a job. Amounts in prices of the start. */
+import { valueOfBenefits, type BenefitSchedule } from './benefitSchedule';
 import { clamp } from './numbers';
 import type { ReadFacts } from './readFacts';
 
@@ -17,6 +18,7 @@ export interface Risk {
   readonly finding: number;
   /** How much pay is covered when a job ends and for how long. */
   readonly covered: number;
+  readonly schedule?: BenefitSchedule;
   readonly months: number;
 }
 
@@ -24,7 +26,7 @@ export interface Risk {
  * The chance of being dismissed within this time is one less the chance of keeping the job every month.
  * Waiting time is geometric. Benefits can run out before the next job turns up.
  */
-export function expectedGap({ losing, finding, covered, months }: Risk): number {
+export function expectedGap({ losing, finding, covered, months, schedule }: Risk): number {
   if (!(
     finding > 0 &&
     finding <= 1 &&
@@ -37,6 +39,9 @@ export function expectedGap({ losing, finding, covered, months }: Risk): number 
     throw new Error('Invalid job chances or benefit terms');
   }
   const risk = 1 - Math.pow(1 - losing, 1 / finding);
+  if (schedule) {
+    return (risk * (1 - covered * valueOfBenefits(schedule, 1 - finding))) / finding;
+  }
   const afterBenefits = Math.pow(1 - finding, months);
   return (risk * (1 - covered * (1 - afterBenefits))) / finding;
 }
@@ -52,6 +57,7 @@ export interface RiskSetup {
   readonly working: number;
   readonly finding: number;
   readonly covered: number;
+  readonly schedule?: BenefitSchedule;
   readonly benefitMonths: number;
   readonly usualPay: readonly number[];
   readonly basics: number;
@@ -71,7 +77,13 @@ export function beginJobSavings(setup: RiskSetup) {
   const previous = jobs.slice();
   const balances = new Float64Array(jobs.length);
   const usualLoss = working > 0 ? Math.min(1, (finding * without) / working) : 0;
-  const usual = { losing: usualLoss, finding, covered, months: benefitMonths };
+  const usual = {
+    losing: usualLoss,
+    finding,
+    covered,
+    months: benefitMonths,
+    ...(setup.schedule && { schedule: setup.schedule }),
+  };
   const normal = expectedGap(usual);
   // A persistent slump leaves more time without pay. With no openings now the wait is the slump plus the normal search.
   const recovers = 1 / Math.max(1, setup.slumpMonths);

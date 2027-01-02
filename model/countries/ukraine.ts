@@ -113,6 +113,7 @@ export const ukraine = countryModel({
   jobLoss: {
     benefit: estimatedBy(method.benefitLaws),
     benefitMonths: estimatedBy(method.benefitLaws),
+    benefitPaidMonths: estimatedBy(method.lastPayment),
     benefitReaches: by.jobLoss.benefitReaches.of(0.17, 2018, { note: '' }),
     assistance: estimatedBy(method.assistancePoorestPeers),
     assistanceReaches: estimatedBy(method.assistanceCoverage),

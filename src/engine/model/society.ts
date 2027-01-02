@@ -228,7 +228,8 @@ export function beginSociety(at: SocietyStart, e: Rules, setup: SocietySetup): S
     const paidEach = onAny.map((count, g) =>
       count > 0
         ? (setup.afterTax[g]! *
-            (now.onBenefits[g]! * now.benefitRate + now.onLonger[g]! * e.benefitFloor) +
+            (now.onBenefits[g]! * (now.payments?.rates[g] ?? now.benefitRate) +
+              now.onLonger[g]! * e.benefitFloor) +
             onPension[g]! * pensionPay[g]! +
             onDisability[g]! * disabilityPay[g]!) /
           count
@@ -259,7 +260,9 @@ export function beginSociety(at: SocietyStart, e: Rules, setup: SocietySetup): S
           ),
         },
       }),
-      ...((now.paidOut > 0 || leftWithPay > 0) && { benefitPay: paidEach }),
+      ...((now.payments !== undefined || now.paidOut > 0 || leftWithPay > 0) && {
+        benefitPay: paidEach,
+      }),
       benefitsPart: setup.benefitsPart(month),
       benefitsBefore: now.before.benefits,
       onSupport: now.before.support + sumOf(now.onSupport),

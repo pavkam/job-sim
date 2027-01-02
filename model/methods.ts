@@ -1057,6 +1057,36 @@ export const inputMedian: Method = {
     ],
   },
 };
+export const insuranceSchedule: Method = {
+  id: 'm_insurance_schedule',
+  title: 'Insurance payments through the last paid month',
+  explanation:
+    'For a first involuntary layoff after a long insured spell, calculate each payment from insured earnings and the applicable minimum and maximum. Measure a partial month using 365 / 12 days. The last month paying at least nine tenths of the second month’s rate measures how long the initial protection lasts. The last month with any payment can be later. Oman uses two years of pay and caps the minimum at prior pay. Thailand uses the three highest insured months in the preceding fifteen. Russia applies its district multiplier to both limits.',
+  formula:
+    'rate(m) = payment(m) / prior pay, threshold = last m with rate(m) >= 0.9 rate(2), paid = last m with rate(m) > 0',
+  inputs: [
+    'oman_spf_2026',
+    'benefit_law_omn',
+    'thai_sso_2026',
+    'thai_ceiling_2026',
+    'thai_eligibility',
+    'thai_earnings_window',
+    'thai_pay_q2_2026',
+    'benefit_law_tha',
+    'mintrud_2026',
+    'rosstat_pay_2026',
+  ],
+  maths: {
+    tex: String.raw`r_m=\frac{P_m}{W},\quad n=\max\{m:r_m\geq0.9r_2\},\quad L=\max\{m:r_m>0\}`,
+    where: [
+      'r_m: payment as a share of prior pay in month m',
+      'P_m: amount after floors, ceilings and partial months',
+      'W: prior pay',
+      'n: last month close to the initial rate',
+      'L: last month with a payment',
+    ],
+  },
+};
 export const naioSplit: Method = {
   id: 'm_naio_split',
   title: 'What kinds of business buy from each other, where Eurostat puts two in one code',
@@ -1964,17 +1994,23 @@ export const benefitRightAfterJobLoss: Method = {
   id: 'm_benefit_right_after_job_loss',
   title: 'Who gets unemployment benefits right after losing a job',
   explanation:
-    'Many of the unemployed have no right to benefits any more, because they have been out of work too long, or never had one, because they never worked. Those who have just lost a job get benefits more often. Where nobody measures this, we take the share of all unemployed on benefits and divide it by the share who worked before and have been out of work for less time than the benefit lasts (ILO labour force surveys). The result lies between the share of all unemployed and 1. Where it comes out above 1, the counts do not fit together, and we use the highest measured value (Germany 0.83). Tested where it is measured, it runs 14% (USA) to 21% (Germany) high.',
+    'Many of the unemployed have no right to benefits any more, because they have been out of work too long, or never had one, because they never worked. Those who have just lost a job get benefits more often. Where nobody measures this, we take the share of all unemployed on benefits and divide it by the share who worked before and have been out of work for less time than the benefit lasts (ILO labour force surveys). We use the last paid month where we have a complete national schedule and the comparison duration elsewhere. The result lies between the share of all unemployed and 1. Where it comes out above 1, the counts do not fit together, and we use the highest measured value (Germany 0.83). Tested where it is measured, it runs 14% (USA) to 21% (Germany) high.',
   formula:
-    'max(stock, stock / (worked before x out of work shorter than benefit_months)); above 1: highest measured value',
-  inputs: ['benefit_coverage', 'benefit_months', 'UNE_TUNE_SEX_CAT_NB', 'UNE_TUNE_SEX_AGE_DUR_NB'],
+    'max(stock, stock / (worked before x out of work shorter than the paid duration)); above 1: highest measured value',
+  inputs: [
+    'benefit_coverage',
+    'benefit_paid_months',
+    'benefit_months',
+    'UNE_TUNE_SEX_CAT_NB',
+    'UNE_TUNE_SEX_AGE_DUR_NB',
+  ],
   maths: {
     tex: String.raw`c = \max\!\left(c_0,\; \dfrac{c_0}{w\, s}\right)`,
     where: [
       'c: share paid benefits right after losing a job',
       'c_0: share of all the unemployed paid benefits',
       'w: share who worked before',
-      's: share out of work for less than the benefit months [benefit_months]; above 1, the highest measured value',
+      's: share still within the paid period [benefit_paid_months] or comparison period [benefit_months]',
     ],
   },
 };
@@ -2064,6 +2100,23 @@ export const debtHoldersWorld: Method = {
     where: [
       's_{hi}: share of the debt of country i that this group holds',
       'D_i: debt of the state of country i in dollars',
+    ],
+  },
+};
+export const decemberInsurance: Method = {
+  id: 'm_december_insurance',
+  title: 'Insurance recipients at the end of December',
+  explanation:
+    'Kela and the unemployment funds count recipients at year-end. Divide earnings-related and basic allowance recipients by the number aged 15–74 looking for work in the December labour force survey. Exclude the labour market subsidy. Survey and administrative definitions differ. The bounds reflect sampling uncertainty in the denominator only.',
+  formula: 'ratio = min(1, (earnings-related + basic) / December unemployed)',
+  inputs: ['fin_unemployment_yearbook_2024', 'statfi_december_2024'],
+  maths: {
+    tex: String.raw`c=\min\left(1,\frac{E+B}{U}\right)`,
+    where: [
+      'c: insurance coverage',
+      'E: earnings-related recipients at year-end',
+      'B: basic allowance recipients at year-end',
+      'U: unemployed people in December',
     ],
   },
 };
@@ -5119,6 +5172,18 @@ export const largePlacesClosing: Method = {
     ],
   },
 };
+export const lastPayment: Method = {
+  id: 'm_last_payment',
+  title: 'Last payment of unemployment insurance',
+  explanation:
+    'Start with the complete monthly payment schedule of the reference worker in the law. Include the last month with any part paid, even if the payment has fallen below the threshold used for comparisons. Stop before the first full month with no payment.',
+  formula: 'paid = last m with rate(m) > 0',
+  inputs: ['benefit_steps'],
+  maths: {
+    tex: String.raw`L=\max\{m:r_m>0\}`,
+    where: ['L: last paid month', 'r_m: rate from the schedule in month m [benefit_steps]'],
+  },
+};
 export const lawFirms: Method = {
   id: 'm_law_firms',
   title: 'Law and accounting firms, and head offices with consultants',
@@ -5850,7 +5915,7 @@ export const jobTiedStay: Method = {
   id: 'm_job_tied_stay',
   title: 'Who may stay only because of the job',
   explanation:
-    'Many people from abroad may live in a country only as long as they work there. Others have settled, are from the EU or came with their family, and may stay without a job.\n\nEurope\nWe divide the valid permits for work by all workers without citizenship. People from the EU need no permit, so they are not among them. Where there are more permits than the survey finds workers, we take all.\n\nThe Gulf and Singapore\nThe law ties every worker from abroad to an employer, so we take all.\n\nThe United States\nWe take the adults among the temporary workers and their families. Husbands and wives without a job are still in it, so the share is rather too high.\n\nWhere we have not read the law, there is no number. That does not mean that everybody may stay.',
+    'Many people from abroad may live in a country only as long as they work there. Others have settled, are from the EU or came with their family, and may stay without a job.\n\nEurope\nWe divide the valid permits for work by all workers without citizenship. People from the EU need no permit, so they are not among them. Where there are more permits than the survey finds workers, we take all.\n\nThe Gulf and Singapore\nIn Singapore and the four Gulf estimates we use all as an upper bound. Bahrain has no estimate. The transfer rule alone cannot tell us how many workers qualify.\n\nThe United States\nWe take the adults among the temporary workers and their families. Husbands and wives without a job are still in it, so the share is rather too high.\n\nWhere we have not read the law, there is no number. That does not mean that everybody may stay.',
   formula: 'job_tied_stay_share = min(1, work_permits / noncitizen_workers)',
   inputs: ['migr_resvalid', 'EMP_TEMP_SEX_AGE_CCT_NB_A'],
   maths: {
@@ -5864,29 +5929,29 @@ export const jobTiedStay: Method = {
 };
 export const mustLeave: Method = {
   id: 'm_must_leave',
-  title: 'How long people from abroad may stay without a job',
+  title: 'How long a permit holder may have to find another job',
   explanation:
-    'The law gives a number of days after the job or the permit ends. We turn it into months of 30.4 days. In Singapore three kinds of permit have three limits, and we take the mean over all who hold one. In Kuwait we only know the longest time that the ministry may set.\n\nThis holds only for those who may stay because of their job. A country without a number is one whose law we have not read.',
+    'The rule for the permit class gives a period after the job or permit ends. We divide days by 30.4375 and round to two decimals. A deadline alone does not establish that someone leaves. In Singapore three kinds of permit have three limits, and we take the mean over all who hold one. In Kuwait we only know the longest time that the ministry may set.\n\nThis holds only for those who may stay because of their job. A country without a number is one whose law we have not read.',
   formula: 'must_leave_months = days / 30.4375',
   inputs: [],
   maths: {
     tex: String.raw`m = \dfrac{d}{30.4375}`,
     where: [
-      'm: months without a job until they have to leave [must_leave_months]',
+      'm: months under the stated rule for eligible workers [must_leave_months]',
       'd: days that the law gives [days]',
     ],
   },
 };
 export const mustLeaveEu: Method = {
   id: 'm_must_leave_eu',
-  title: 'How long people with a permit for work may stay without a job in the EU',
+  title: 'Estimated protection against withdrawal of an EU single permit',
   explanation:
-    'A law of the EU says that a country may not take the permit away for three months without a job, or six when the person has had it for more than two years. We take the three months. Countries may allow longer, and we have not read their own laws. Denmark and Ireland are not bound by it.',
+    'For eligible workers, the ordinary protection against withdrawal solely for unemployment lasts three months in total during a valid permit. It rises to six after more than two years holding the permit. Report the start and end under national procedures. Longer periods may apply, including three extra months for credible evidence of particularly exploitative conditions. Resources may be required after three months. Denmark and Ireland are outside this rule. Each country figure is an estimate.',
   formula: 'must_leave_months = 3',
   inputs: [],
   maths: {
     tex: String.raw`m = 3`,
-    where: ['m: months without a job until they have to leave [must_leave_months]'],
+    where: ['m: months under the stated rule for eligible workers [must_leave_months]'],
   },
 };
 export const noncitizenAge: Method = {

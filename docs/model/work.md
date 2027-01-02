@@ -68,7 +68,11 @@ The typical miss over the 20 numbers goes from 5.1 to 4.9 points. Profits in Gre
 
 ## Benefits, support or nothing
 
-Of those who lose a job, `benefit_right_after_job_loss` have a right to unemployment benefits, where it is known; elsewhere `benefit_coverage`, the share of all who are out of work. With the benefits slider at 0 nobody has a right. People who have just lost a job have a right more often than all the unemployed, who include people out of work for long and people who never had a job. At the start of a run the share of all, `benefit_coverage`, sets who already gets benefits. They get them for $B$ months:
+The starting count uses `benefit_coverage`, the share of all unemployed people receiving insurance. For new layoffs we use `benefit_right_after_job_loss` where available. This estimates receipt from inflows or surveys and can differ from legal eligibility. Elsewhere we use the starting share. The dial at zero switches new payments off.
+
+For the 21 complete national schedules, `benefit_paid_months` is the last paid month and `benefit_steps` gives the rate from each change. The first payment belongs to month one after a layoff. A partly paid final month uses its average amount, including the days with no payment. Oman pays 60% through month six, then 50% through month nine and 40% through month twelve. The comparison duration `benefit_months` remains six months, the last month paying at least nine tenths of month two.
+
+With a complete schedule the dial scales the dates of the changes and their rates. A month crossing a change uses the time on each side. Each group gets the mean of what its recipients receive. A policy floor applies per recipient before taking the mean and only the extra amount counts against the policy budget. Without a complete schedule we use the summary duration and rate as before
 
 $$
 B = \texttt{benefit\_months} \times \text{dial}, \qquad p_d = \min\big(1, \max(0,\, B - d)\big)
@@ -77,7 +81,7 @@ $$
 - $p_d$: share of them still paid after $d$ months (`paid`). The last month can be paid in part.
 - The dial is the benefits slider in the app (`scenario.benefits`): 0 is none, 1 is as today, 2 is twice as long and twice as high (up to all of the pay). $B$ is at most 60 months, the longest that the model tracks.
 
-Benefits pay `benefit_replacement` × dial of pay after tax, as the OECD measures them.
+The summary rate pays `benefit_replacement` × dial of pay after tax. Domestic legal rates often refer to gross pay, so applying them to net pay can understate protection.
 
 **Basic income support.** Of those without unemployment benefits, whether they never had them or they ran out, a share $\sigma$ gets support for as long as they need it:
 

@@ -180,36 +180,13 @@ export const oman = countryModel({
   // Who loses a job, and who leaves work
 
   jobLoss: {
-    benefit: measured(
-      share(0.6),
-      from.benefitLawOmn.at(
-        '"for a maximum period of 6 (six) consecutive or intermittent months at the rate of 60% (sixty percent) of the average of the wages for the last 2 (two) years"; "apply compulsorily to all Omanis working in the Sultanate of Oman"',
-        2023,
-        'Omanis only. At least 115 rials. How long one has to be insured is left to a regulation that we have not read',
-      ),
-      method.benefitLaws,
-    ),
-    benefitMonths: measured(
-      months(6),
-      from.benefitLawOmn.at(
-        '"for a maximum period of 6 (six) consecutive or intermittent months at the rate of 60% (sixty percent) of the average of the wages for the last 2 (two) years"; "apply compulsorily to all Omanis working in the Sultanate of Oman"',
-        2023,
-        'Omanis only. At least 115 rials. How long one has to be insured is left to a regulation that we have not read',
-      ),
-      method.benefitLaws,
-    ),
+    benefit: estimatedBy(method.insuranceSchedule),
+    benefitMonths: estimatedBy(method.insuranceSchedule),
+    benefitPaidMonths: estimatedBy(method.insuranceSchedule),
     benefitReaches: by.jobLoss.benefitReaches.of(0.258, 2022, { note: '' }),
     assistance: estimatedBy(method.assistanceNone),
     assistanceReaches: estimatedBy(method.assistanceCoverage),
-    benefitSteps: measured(
-      share({ m1: 0.6, m7: 0 }),
-      from.benefitLawOmn.at(
-        '"for a maximum period of 6 (six) consecutive or intermittent months at the rate of 60% (sixty percent) of the average of the wages for the last 2 (two) years"; "apply compulsorily to all Omanis working in the Sultanate of Oman"',
-        2023,
-        'Omanis only. At least 115 rials. How long one has to be insured is left to a regulation that we have not read',
-      ),
-      method.benefitLaws,
-    ),
+    benefitSteps: estimatedBy(method.insuranceSchedule),
     notice: estimatedBy(method.highestOfSimilar),
     severance: estimatedBy(method.highestOfSimilar),
     temporary: estimatedBy(method.fillMedian),

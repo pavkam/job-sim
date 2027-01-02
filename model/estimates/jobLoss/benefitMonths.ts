@@ -138,6 +138,15 @@ export const benefitMonths = {
   NGA: lowIncome,
   NIC: lowIncome,
   NPL: lowIncome,
+  OMN: estimated(
+    months(6),
+    method.insuranceSchedule,
+    from.omanSpf2026.at(
+      'ILO and Social Protection Fund, June 2026, p. 72, notes 58 and 59. From January 2026 the three rates apply to the mean of the last 24 months. Social Protection Law arts. 115 and 119 for the earlier six months.',
+      2026,
+      'Omani national laid off by the employer, first claim after at least 12 insured months in 36. The monthly minimum of 115 rials cannot exceed usual pay. Even at 325 rials (2024 ILO minimum) the floor never binds. Six months pay 60%, three pay 50% and three pay 40%.',
+    ),
+  ),
   PAK: lowIncome,
   PAN: lowIncome,
   PER: lowIncome,
@@ -149,11 +158,11 @@ export const benefitMonths = {
   QAT: lowIncome,
   RUS: estimated(
     months(3),
-    method.benefitLaws,
-    from.benefitLawRus.at(
-      '"в первые три месяца — 75 процентов от его размера; еще три месяца — 60 процентов"; "максимальная — 12 792 рубля"; "5000 рублей в месяц"',
-      2023,
-      'The paper of the Russian parliament. The limits of June 2023 decide, not the shares. Set against average pay of 2021, the newest at the ILO, so rather too high. The same at five years',
+    method.insuranceSchedule,
+    from.mintrud2026.at(
+      'Ministry of Labour, regular claims from 1 February 2026, first and second three-month periods. Rosstat wages and earnings, August 2026, 103,014 roubles a month.',
+      2026,
+      'Under 50, employed at least 26 weeks in the prior year. At national average pay the maxima of 15,886 and 6,209 roubles bind at 75% and 60%. The minimum is 1,863. The national example uses a district coefficient of one. Regional coefficients raise both limits.',
     ),
   ),
   RWA: lowIncome,
@@ -173,11 +182,11 @@ export const benefitMonths = {
   TGO: lowIncome,
   THA: estimated(
     months(6),
-    method.benefitLaws,
-    from.benefitLawTha.at(
-      '"ฐานเงินสมทบสูงสุดไม่เกิน 15,000 บาท"; "ไม่เกิน 180 วัน"',
-      2025,
-      'A public broadcaster on the regulation of June 2025. 60% of pay up to 15,000 baht, which is less than average pay. Newspapers report a higher limit from 2026 on, which we have not read in the law. The same at five years',
+    method.insuranceSchedule,
+    from.thaiSso2026.at(
+      'SSO, unemployment, p. 18. July 2026 layoff at 15,853 baht a month (NSO Q2 Labour Force Survey, Table 18, whole kingdom). Section 57 uses the three highest insured months in the preceding 15 divided by 90.',
+      2026,
+      'Six contributions in 15 months. The ceiling rose from 15,000 to 17,500 baht in January 2026. All three highest months qualify at the new base. 60% of the daily base for 180 days, expressed in 30-day pays and averaged over months of 365 / 12 days.',
     ),
   ),
   TJK: lowIncome,

@@ -201,7 +201,11 @@ export function beginEarnings(setup: EarningsSetup): Earnings {
     const { onPension, onDisability, pensionPay, disabilityPay } = now.leftForGood;
     const still = setup.benefitsPart(month);
     const out = GROUP_IDS.flatMap((_, group) => [
-      { group, count: now.onBenefits[group]!, pay: afterTax[group]! * now.benefitRate * still },
+      {
+        group,
+        count: now.onBenefits[group]!,
+        pay: afterTax[group]! * (now.payments?.rates[group] ?? now.benefitRate) * still,
+      },
       { group, count: now.onLonger[group]!, pay: afterTax[group]! * setup.benefitFloor * still },
       { group, count: onPension[group]!, pay: pensionPay[group]! * still },
       { group, count: onDisability[group]!, pay: disabilityPay[group]! * still },

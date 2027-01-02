@@ -13,7 +13,7 @@ import type { ForeignLoans } from './repayment';
 import type { BankTerms } from './bankCapital';
 import type { Farms } from './farmMix';
 import type { Buyers } from './ownEarnings';
-import type { PriceGoal, Run } from '../../contract';
+import type { PriceGoal, Run, WorkerLoss } from '../../contract';
 import type { StaysHome } from './careBought';
 import type { WhoSells } from './customersOfPlaces';
 import type { Currency, PlanEnd } from './currency';
@@ -267,6 +267,7 @@ export interface NewRules {
   /** Pool the actual incomes of two earners, including after a layoff. */
   readonly sharing?: SharingPlan;
   readonly migration?: MigrationPlan;
+  readonly permitCases?: readonly WorkerLoss[];
   readonly towns?: TownPlan;
   readonly entrants?: EntryPlan;
   readonly partners?: PartnerPlan;

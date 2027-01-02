@@ -654,11 +654,11 @@ export const eccbPeg = source({
 });
 export const usaDebtLimit = source({
   id: 'usa_debt_limit',
-  title: 'The Debt Limit, CRS In Focus IF10292',
-  publisher: 'Congressional Research Service',
-  url: 'https://www.congress.gov/crs_external_products/IF/PDF/IF10292/IF10292.21.pdf',
-  read: '2026-12-30',
-  licence: 'quoted for single figures from a law or an official report',
+  title: 'Daily Treasury Statement for 8 July 2025, page 4. Statutory debt limit in dollars',
+  publisher: 'US Department of the Treasury',
+  url: 'https://fiscaldata.treasury.gov/static-data/published-reports/dts/DailyTreasuryStatement_20250708.pdf#page=4',
+  read: '2027-01-02',
+  licence: 'quoted for individual provisions or findings only. No table reproduced.',
 });
 export const imfFiscalRulesWb = source({
   id: 'imf_fiscal_rules_wb',
@@ -1191,6 +1191,14 @@ export const chnGdHrss2024 = source({
   url: 'https://hrss.gd.gov.cn/attachment/0/590/590380/4763529.pdf',
   read: '2026-12-29',
   licence: 'quoted for figures; the publisher keeps all rights',
+});
+export const chnLabourContractLaw = source({
+  id: 'chn_labour_contract_law',
+  title: 'Labour Contract Law, articles 38–41, 46–47 and 97–98 (Chinese text as amended in 2012)',
+  publisher: 'State Administration for Market Regulation of China',
+  url: 'https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_0abfdd261c03417b949df19d869add8d.html',
+  read: '2027-01-02',
+  licence: 'quoted for individual provisions or findings only. No table reproduced.',
 });
 export const brazilLaw7998 = source({
   id: 'bra_lei_7998',
@@ -2875,6 +2883,46 @@ export const thaLpa1998 = source({
   read: '2026-12-29',
   licence: 'quoted for figures; the publisher keeps its rights',
 });
+export const thaiCeiling2026 = source({
+  id: 'thai_ceiling_2026',
+  title: 'Contribution ceiling from January 2026',
+  publisher: 'Social Security Office of Thailand',
+  url: 'https://www.sso.go.th/wpr/assets/upload/files_storage/sso_th/fdee2cf5a334a37e16dc922821587b8a.pdf#page=1',
+  read: '2027-01-02',
+  licence: 'quoted for figures, rights retained by the publisher',
+});
+export const thaiEarningsWindow = source({
+  id: 'thai_earnings_window',
+  title: 'Social Security Act section 57, calculation of daily wages',
+  publisher: 'Thai Financial Planners Association',
+  url: 'https://www.tfpa.or.th/upload/558b0d47-621f-49d1-aa59-114c3c9fdeb7.pdf#page=50',
+  read: '2027-01-02',
+  licence: 'quoted for figures, rights retained by the publisher',
+});
+export const thaiEligibility = source({
+  id: 'thai_eligibility',
+  title: 'Unemployment insurance contribution period',
+  publisher: 'Social Security Office of Thailand',
+  url: 'https://www.sso.go.th/wpr/assets/upload/files_storage/sso_th/c16eed6b1ef6ee5fdd5f42c9a979d63c.pdf#page=32',
+  read: '2027-01-02',
+  licence: 'quoted for figures, rights retained by the publisher',
+});
+export const thaiPayQ22026 = source({
+  id: 'thai_pay_q2_2026',
+  title: 'Labour Force Survey Q2 2026, Table 18',
+  publisher: 'National Statistical Office of Thailand',
+  url: 'https://www.nso.go.th/nsoweb/storage/survey_detail/2026/20260819112824_18928.pdf#page=172',
+  read: '2027-01-02',
+  licence: 'quoted for figures, rights retained by the publisher',
+});
+export const thaiSso2026 = source({
+  id: 'thai_sso_2026',
+  title: 'Unemployment insurance, p. 18',
+  publisher: 'Social Security Office of Thailand',
+  url: 'https://www.sso.go.th/wpr/assets/upload/files_storage/sso_th/b6b4812ec67d4c0d3237cb0f66c3e375.pdf#page=18',
+  read: '2027-01-02',
+  licence: 'quoted for figures, rights retained by the publisher',
+});
 export const nsoLfs2025q4 = source({
   id: 'nso_lfs_2025q4',
   title: 'The Labor Force Survey, Whole Kingdom, Quarter 4: October to December 2025',
@@ -3027,9 +3075,9 @@ export const nelpUi2025 = source({
   title:
     'Boosting Economic Resilience: Seven Ways States Can Support More Workers with Unemployment Insurance (July 2025)',
   publisher: 'National Employment Law Project',
-  url: 'https://www.nelp.org/app/uploads/2025/07/Boosting-Economic-Resilience-Brief-2025.pdf',
-  read: '2026-12-29',
-  licence: 'quoted for figures; the publisher keeps its rights',
+  url: 'https://www.nelp.org/app/uploads/2025/07/Boosting-Economic-Resilience-UI-Brief-2025.pdf#page=1',
+  read: '2027-01-02',
+  licence: 'quoted for figures, rights retained by the publisher',
 });
 export const censusP60288 = source({
   id: 'census_p60_288',
@@ -5520,6 +5568,14 @@ export const roelfs2011 = source({
   read: '2026-12-28',
   licence: 'copyright of the publisher; abstract cited',
 });
+export const rosstatPay2026 = source({
+  id: 'rosstat_pay_2026',
+  title: 'Average monthly accrued wages of employees, August 2026',
+  publisher: 'Rosstat',
+  url: 'https://eng.rosstat.gov.ru/folder/160366',
+  read: '2027-01-02',
+  licence: 'quoted for figures, rights retained by the publisher',
+});
 export const eliasonStorrie2009 = source({
   id: 'eliason_storrie_2009',
   title:
@@ -5555,6 +5611,14 @@ export const milner2013 = source({
   url: 'https://doi.org/10.1371/journal.pone.0051333',
   read: '2026-12-28',
   licence: 'CC BY 4.0',
+});
+export const mintrud2026 = source({
+  id: 'mintrud_2026',
+  title: 'Minimum and maximum unemployment payments from February 2026',
+  publisher: 'Ministry of Labour and Social Protection of the Russian Federation',
+  url: 'https://mintrud.gov.ru/reception/help',
+  read: '2027-01-02',
+  licence: 'quoted for figures, rights retained by the publisher',
 });
 export const stuckler2009 = source({
   id: 'stuckler_2009',
@@ -6566,6 +6630,38 @@ export const bhp2020W27026 = source({
   url: 'https://www.nber.org/system/files/working_papers/w27026/w27026.pdf',
   read: '2026-12-29',
   licence: 'quoted for figures; working paper or article, free to read',
+});
+export const bhrAmendment15 = source({
+  id: 'bhr_amendment_15',
+  title: 'Law 15 of 2011. Amendment of article 25(a) of Law 19 of 2006 (Arabic)',
+  publisher: 'Legislation and Legal Opinion Commission of Bahrain',
+  url: 'https://www.lloc.gov.bh/PDF/K1511.pdf',
+  read: '2027-01-02',
+  licence: 'quoted for individual provisions or findings only. No table reproduced.',
+});
+export const bhrEmployeesGuide = source({
+  id: 'bhr_employees_guide',
+  title: 'Foreign Employees’ Guide, version 5. Transfer after expiry or cancellation',
+  publisher: 'Labour Market Regulatory Authority of Bahrain',
+  url: 'https://www.lmra.gov.bh/files/cms/shared/employee-guide/lmra-expatriate-guide-english.pdf',
+  read: '2027-01-02',
+  licence: 'quoted for individual provisions or findings only. No table reproduced.',
+});
+export const bhrEmployer76 = source({
+  id: 'bhr_employer_76',
+  title: 'Decision 76 of 2008, article 12. New application by the employer',
+  publisher: 'Labour Market Regulatory Authority of Bahrain',
+  url: 'https://lmra.gov.bh/en/legal/show/14',
+  read: '2027-01-02',
+  licence: 'quoted for individual provisions or findings only. No table reproduced.',
+});
+export const bhrMarket19 = source({
+  id: 'bhr_market_19',
+  title: 'Law 19 of 2006, article 25. Transfer and exclusions (Arabic)',
+  publisher: 'Legislation and Legal Opinion Commission of Bahrain',
+  url: 'https://www.lloc.gov.bh/Legislation/HTM/K1906',
+  read: '2027-01-02',
+  licence: 'quoted for individual provisions or findings only. No table reproduced.',
 });
 export const hop2019W26354 = source({
   id: 'hop_2019_w26354',
@@ -9550,11 +9646,11 @@ export const ilostatAge = source({
 export const euSinglePermit = source({
   id: 'eu_single_permit',
   title:
-    'Directive (EU) 2024/1233 on a single permit for people from outside the EU to live and work in a member state',
-  publisher: 'European Union',
-  url: 'https://eur-lex.europa.eu/eli/dir/2024/1233/oj',
-  read: '2026-12-30',
-  licence: 'quoted for one rule; law of the European Union, CC BY 4.0',
+    'Recast Single Permit Directive, 2022/0131(COD), 13 March 2024, page 2. Unemployment and notice',
+  publisher: 'European Parliament',
+  url: 'https://oeil.europarl.europa.eu/oeil/en/procedure-document-summary/pdf?id=1780548#page=2',
+  read: '2027-01-02',
+  licence: 'quoted for individual provisions or findings only. No table reproduced.',
 });
 export const omnLabourLaw = source({
   id: 'omn_labour_law',
@@ -9566,11 +9662,11 @@ export const omnLabourLaw = source({
 });
 export const bhrPortal = source({
   id: 'bhr_portal',
-  title: 'Service of the state: transfer of an employee from abroad to another employer',
-  publisher: 'Government of Bahrain',
-  url: 'https://www.bahrain.bh/wps/portal/en/BNP/ServicesCatalogue/GSX-UI-PServiceDetails?psID=2770',
-  read: '2026-12-30',
-  licence: 'quoted for one rule; the state keeps all rights',
+  title: 'Decision 79 of 2009, articles 7 and 8. Transfer to another employer (Arabic)',
+  publisher: 'Legislation and Legal Opinion Commission of Bahrain',
+  url: 'https://www.lloc.gov.bh/Legislation/HTM/RLMKT7909',
+  read: '2027-01-02',
+  licence: 'quoted for individual provisions or findings only. No table reproduced.',
 });
 export const gulfTimesQatar = source({
   id: 'gulf_times_qatar',
@@ -9616,12 +9712,11 @@ export const arabTimesKuwait = source({
 });
 export const ecfr2141 = source({
   id: 'ecfr_214_1',
-  title:
-    'Code of Federal Regulations, title 8, section 214.1: requirements for admission, extension and maintenance of status',
-  publisher: 'United States Government',
-  url: 'https://www.ecfr.gov/current/title-8/section-214.1',
-  read: '2026-12-30',
-  licence: 'quoted for one rule; US federal law is in the public domain',
+  title: '8 CFR 214.1(l)(2), 1 January 2025 edition. Maintaining status after employment ends',
+  publisher: 'US Government Publishing Office',
+  url: 'https://www.govinfo.gov/content/pkg/CFR-2025-title8-vol1/xhtml/CFR-2025-title8-vol1-sec214-1.html',
+  read: '2027-01-02',
+  licence: 'quoted for individual provisions or findings only. No table reproduced.',
 });
 export const irlRedundancy = source({
   id: 'irl_redundancy',
@@ -9680,6 +9775,14 @@ export const ohssNonimmigrants = source({
   url: 'https://ohss.dhs.gov/topics/immigration/nonimmigrant/population-estimates/fy24-nonimmigrant-pop-est',
   read: '2026-12-30',
   licence: 'quoted for figures; US federal statistics are in the public domain',
+});
+export const omanSpf2026 = source({
+  id: 'oman_spf_2026',
+  title: 'Social protection in Oman, employment security, p. 72',
+  publisher: 'International Labour Organization and Oman Social Protection Fund',
+  url: 'https://www.ilo.org/sites/default/files/2026-06/20260602-Oman_summary-report-ILO-SPF-web.pdf#page=72',
+  read: '2027-01-02',
+  licence: 'quoted for figures, rights retained by the publisher',
 });
 export const bayerJuessen2012 = source({
   id: 'bayer_juessen_2012',
@@ -11007,6 +11110,22 @@ export const euMembers = source({
   read: '2026-12-31',
   licence: 'CC BY 4.0',
 });
+export const euPermitNotice = source({
+  id: 'eu_permit_notice',
+  title: 'Infringement decisions INF/26/1380. Incomplete notification by the 21 May 2026 deadline',
+  publisher: 'European Commission',
+  url: 'https://ec.europa.eu/commission/presscorner/detail/lv/inf_26_1380',
+  read: '2027-01-02',
+  licence: 'quoted for individual provisions or findings only. No table reproduced.',
+});
+export const euPermitParticipation = source({
+  id: 'eu_permit_participation',
+  title: 'Single permit for residence and work. Participating countries and exclusions',
+  publisher: 'European Commission',
+  url: 'https://home-affairs.ec.europa.eu/policies/migration-and-asylum/legal-migration-and-resettlement/work/single-permit-residence-and-work_en',
+  read: '2027-01-02',
+  licence: 'quoted for individual provisions or findings only. No table reproduced.',
+});
 export const euRegulatedProfessions = source({
   id: 'eu_regulated_professions',
   title: 'Regulated professions database',
@@ -11014,6 +11133,14 @@ export const euRegulatedProfessions = source({
   url: 'https://ec.europa.eu/growth/tools-databases/regprof/index.cfm?action=homepage',
   read: '2026-12-31',
   licence: 'European Commission reuse policy: CC BY 4.0, source named',
+});
+export const euRetainedWorker = source({
+  id: 'eu_retained_worker',
+  title: 'Residence rights when working abroad. Involuntary unemployment and registration',
+  publisher: 'European Union, Your Europe',
+  url: 'https://europa.eu/youreurope/citizens/residence/residence-rights/workers/index_en.htm',
+  read: '2027-01-02',
+  licence: 'quoted for individual provisions or findings only. No table reproduced.',
 });
 export const braMedicine2014 = source({
   id: 'bra_medicine_2014',
@@ -11078,6 +11205,14 @@ export const usaCustomsAgreements = source({
   url: 'https://www.cbp.gov/trade/priority-issues/trade-agreements/free-trade-agreements',
   read: '2026-12-31',
   licence: 'Public domain: a work of the federal government of the United States',
+});
+export const usaDebtIncrease2025 = source({
+  id: 'usa_debt_increase_2025',
+  title: 'Public Law 119-21, section 72001. Increase in the public debt limit, 4 July 2025',
+  publisher: 'US Government Publishing Office',
+  url: 'https://www.govinfo.gov/content/pkg/PLAW-119publ21/html/PLAW-119publ21.htm',
+  read: '2027-01-02',
+  licence: 'quoted for individual provisions or findings only. No table reproduced.',
 });
 export const cmsHealthAccounts = source({
   id: 'cms_health_accounts',
@@ -11213,6 +11348,14 @@ export const statcanServiceCosts = source({
   read: '2026-12-31',
   licence: 'Statistics Canada Open Licence: free to use, adapt and pass on, source named',
 });
+export const statfiDecember2024 = source({
+  id: 'statfi_december_2024',
+  title: 'Labour Force Survey, December 2024',
+  publisher: 'Statistics Finland',
+  url: 'https://stat.fi/en/publication/cm0xjna1i7d8a07vwumbn4ap0',
+  read: '2027-01-02',
+  licence: 'CC BY 4.0',
+});
 export const fraLeasePage = source({
   id: 'fra_lease_page',
   title: 'Ending a commercial lease',
@@ -11228,6 +11371,22 @@ export const nldLeasePage = source({
   url: 'https://ondernemersplein.overheid.nl/bedrijfsruimte-huren/',
   read: '2026-12-31',
   licence: 'quoted for single figures from a law or an official page',
+});
+export const nldSearchPeriod = source({
+  id: 'nld_search_period',
+  title: 'Highly skilled migrant. Looking for a new job after 22 May 2026',
+  publisher: 'Immigration and Naturalisation Service of the Netherlands',
+  url: 'https://ind.nl/en/residence-permits/work/highly-skilled-migrant',
+  read: '2027-01-02',
+  licence: 'quoted for individual provisions or findings only. No table reproduced.',
+});
+export const nldWwConditions = source({
+  id: 'nld_ww_conditions',
+  title: 'Unemployment benefit (WW). Eligibility, loss of working hours and duration',
+  publisher: 'Employee Insurance Agency of the Netherlands',
+  url: 'https://www.uwv.nl/en/individuals/unemployment-benefit/about',
+  read: '2027-01-02',
+  licence: 'quoted for individual provisions or findings only. No table reproduced.',
 });
 export const itaLeaseLaw = source({
   id: 'ita_lease_law',

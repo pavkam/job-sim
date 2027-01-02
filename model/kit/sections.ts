@@ -140,7 +140,7 @@ export interface Work {
   readonly artisanalMining?: Known<'share'>;
   /** Share of the workers without citizenship whose right to stay depends on their job. */
   readonly tiedToTheirJob?: Known<'share'>;
-  /** Months that a worker from abroad whose stay depends on the job may stay after losing it. */
+  /** Months of job search or protection for eligible permit holders under the stated rule. */
   readonly mustLeaveWithin?: Known<'months'>;
   /** Average age of the workers who are not citizens of the country. */
   readonly ageWithoutCitizenship?: Known<'years'>;
@@ -163,8 +163,10 @@ export interface Work {
 export interface JobLoss {
   /** Benefits as a share of earlier pay. */
   readonly benefit: Known<'share'>;
-  /** How long unemployment benefits last. */
+  /** Last month paying at least 90% of the second month's benefit. */
   readonly benefitMonths: Known<'months'>;
+  /** Last month with a payment, even at a lower rate, in a complete schedule. */
+  readonly benefitPaidMonths?: Known<'months'>;
   /** Share of the unemployed who receive unemployment benefits. */
   readonly benefitReaches: Known<'share'>;
   /** How long support for those who lose their job lasts at most. */
@@ -175,7 +177,7 @@ export interface JobLoss {
   readonly assistance?: Known<'share'>;
   /** Share of people without work and without unemployment benefits who get basic income support. */
   readonly assistanceReaches?: Known<'share'>;
-  /** Share of people who have just lost a job who have a right to unemployment benefits. */
+  /** Share estimated to receive unemployment benefits just after losing a job. */
   readonly haveARight?: Known<'share'>;
   /** Years of service before a worker gets severance pay. */
   readonly severanceAfterYears?: Known<'years'>;

@@ -41,6 +41,36 @@ test('benefits are said as this country pays them, never above the whole pay or 
   expect(benefitWords(0, country()).value).toBe('None');
 });
 
+test('shows the starting rate and full duration when payment steps are known', () => {
+  const estimated = exampleCountry('OMN', {
+    benefit_paid_months: 12,
+    benefit_months: 6,
+    benefit_replacement: 0.5,
+    benefit_coverage: 1,
+    'benefit_steps:m1': 0.6,
+    'benefit_steps:m7': 0.5,
+    'benefit_steps:m13': 0,
+  });
+  expect(benefitWords(1, estimated)).toMatchObject({
+    meaning: 'Payments for ≈ 12 months. The amount can change.',
+    isGuess: true,
+  });
+  const stepped: Country = {
+    ...estimated,
+    facts: {
+      ...estimated.facts,
+      benefit_paid_months: { ...estimated.facts.benefit_paid_months!, quality: 'measured' },
+      'benefit_steps:m1': { ...estimated.facts['benefit_steps:m1']!, quality: 'measured' },
+    },
+  };
+  expect(benefitWords(1, stepped)).toMatchObject({
+    isGuess: false,
+    value: '60% at first',
+    meaning: 'Payments for 12 months. The amount can change.',
+  });
+  expect(benefitWords(2, stepped).meaning).toContain('24 months');
+});
+
 test('where nobody gets benefits the dial says that it changes little, and in the world it counts from today', () => {
   expect(benefitWords(1.5, country(0)).meaning).toMatch(/changes little/);
   expect(benefitWords(1.5, { ...country(), iso3: 'WLD' }).value).toBe('150%');

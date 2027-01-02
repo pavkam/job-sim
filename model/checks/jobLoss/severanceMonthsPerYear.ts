@@ -32,6 +32,15 @@ export const severanceMonthsPerYear: readonly Check[] = [
   ).of({ CHN: 'whole' }),
   check(
     'source_reread',
+    'no_second_source',
+    'lead',
+    '2027-01-02',
+    'Re-read in the dated primary text. A different reader must check the revised citation.',
+  )
+    .own()
+    .of({ CHN: 'whole' }),
+  check(
+    'source_reread',
     'agrees',
     'researcher-2',
     '2026-12-29',

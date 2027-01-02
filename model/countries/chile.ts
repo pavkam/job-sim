@@ -191,6 +191,7 @@ export const chile = countryModel({
       ),
       method.benefitLaws,
     ),
+    benefitPaidMonths: estimatedBy(method.lastPayment),
     benefitReaches: by.jobLoss.benefitReaches.of(0.246, 2022, { note: '' }),
     assistance: by.jobLoss.assistance.of(0, 2015, {
       note: 'No minimum income for a single adult of working age in the OECD model of this country',

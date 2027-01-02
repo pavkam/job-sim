@@ -39,6 +39,11 @@ export interface PeopleNow {
   };
   /** Share of pay after tax that benefits replace now. */
   readonly benefitRate: number;
+  /** Means over recipients in a group. Ordinary pay excludes the policy top-up, rates include it. */
+  readonly payments?: {
+    readonly ordinaryPay: Float64Array;
+    readonly rates: Float64Array;
+  };
   /** What the chosen answer pays out this month, and takes in as a levy, dollars a year. */
   readonly paidOut: number;
   readonly levy: number;

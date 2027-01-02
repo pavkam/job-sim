@@ -2,6 +2,7 @@ export { assistance } from './assistance';
 export { assistanceReaches } from './assistanceReaches';
 export { benefit } from './benefit';
 export { benefitMonths } from './benefitMonths';
+export { benefitPaidMonths } from './benefitPaidMonths';
 export { benefitReaches } from './benefitReaches';
 export { benefitSteps } from './benefitSteps';
 export { haveARight } from './haveARight';

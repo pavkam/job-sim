@@ -46,6 +46,16 @@ export const severance: readonly Check[] = [
   check(
     'second_source',
     'agrees',
+    'lead',
+    '2027-01-02',
+    'Article 47, ordinary pay under the cap, qualifying redundancy and full years since 2008. This reproduces the World Bank example. The comparison cannot settle exceptional cases.',
+    from.chnLabourContractLaw,
+  ).with(['value', 'off', 'year'], {
+    CHN: { y1: [1, 0, 2008], y5: [5, 0, 2008], y10: [10, 0, 2008] },
+  }),
+  check(
+    'second_source',
+    'agrees',
     'researcher-2',
     '2026-12-30',
     'The law as we read it: 1 months for each year, five times',

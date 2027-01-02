@@ -171,6 +171,7 @@ export const southAfrica = countryModel({
   jobLoss: {
     benefit: estimatedBy(method.benefitLaws),
     benefitMonths: estimatedBy(method.benefitLaws),
+    benefitPaidMonths: estimatedBy(method.lastPayment),
     benefitReaches: by.jobLoss.benefitReaches.of(0.119, 2019, {
       note: 'ILO also has 2020 (14.1%), a pandemic year, not used',
     }),

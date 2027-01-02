@@ -42,6 +42,8 @@ export const FACTS: Readonly<Record<ContrastCause, readonly IndicatorId[]>> = {
     'benefit_right_after_job_loss',
     'benefit_replacement',
     'benefit_months',
+    'benefit_paid_months',
+    'benefit_steps',
     'assistance_coverage',
     'assistance_replacement',
     // Who leaves work for good after a job loss, and what they then get.
@@ -360,6 +362,17 @@ function mainFacts(cause: ContrastCause, own: Country, other: Country): Contrast
     ];
   }
   return (SAID[cause] ?? FACTS[cause]).flatMap(indicator => {
+    if (
+      indicator === 'benefit_months' &&
+      (own.facts.benefit_paid_months || other.facts.benefit_paid_months)
+    ) {
+      const here = own.facts.benefit_paid_months;
+      const there = other.facts.benefit_paid_months;
+      // A replacement threshold cannot be compared to the last actual payment.
+      return here && there
+        ? [{ indicator: 'benefit_paid_months' as const, own: here.value, other: there.value }]
+        : [];
+    }
     const [here, there] = [own.facts[indicator], other.facts[indicator]];
     return here && there ? [{ indicator, own: here.value, other: there.value }] : [];
   });

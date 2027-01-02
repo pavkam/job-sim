@@ -1,6 +1,6 @@
 # What the law pays those who lose their job
 
-Script: `scripts/data/benefit_laws.mjs`, then `scripts/data/economy_fill.mjs`. Read on 30 December 2026. Indicators: `benefit_replacement`, `benefit_months` (both read by the engine) and `benefit_steps` (new, not read yet).
+This table is the **30 December 2026 edition** from `scripts/data/benefit_laws.mjs`. See [the January update](checking_benefits.md#january-2027-update) for current figures and replay instructions. The simulation now reads `benefit_steps` for complete national schedules identified by `benefit_paid_months`. Other countries use `benefit_replacement` and `benefit_months`.
 
 The [1 January 2027 comparison](checking_benefits.md) identifies later changes in Oman, Russia and Thailand. The table below describes the edition used for the calculation. The OECD duration column counts months at or above 90% of the second month's rate. Payment can continue at a lower rate.
 

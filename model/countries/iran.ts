@@ -177,6 +177,7 @@ export const iran = countryModel({
       ),
       method.benefitLaws,
     ),
+    benefitPaidMonths: estimatedBy(method.lastPayment),
     benefitReaches: by.jobLoss.benefitReaches.of(0.053, 2023, { note: '' }),
     assistance: estimatedBy(method.assistancePoorestPeers),
     assistanceReaches: estimatedBy(method.assistanceCoverage),
