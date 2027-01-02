@@ -48,3 +48,9 @@ Also read there, not records of the app:
 - The total for households is the IMF's edition of 2024 for most countries. For Brazil it is 36.3% of GDP; the BIS has 37.6% at the end of 2025.
 - Companies in Brazil are all legal persons, so a few that work in finance are among them.
 - The IMF's own site refuses programs, so its total isn't refreshed.
+
+## Household loan splits checked on 2 January
+
+The [independent calculation](../../scripts/data/lib/debt-checks.mjs) matched 82 consumer debt and 77 mortgage amounts. OECD table 7HH also supplies annual data for two sectors. We use only quarterly S1M, household and non-profit institutions serving households, and require the same quarter for F4B long-term and F4 total. The ECB alternative needs the same month for A22 and A20. Norway's [table 08101](https://www.ssb.no/en/statbank/table/08101/) provides secured credit lines and repayment loans. [The Bank of Korea amounts reported on 18 November](https://www.koreatimes.co.kr/economy/20261118/household-credit-growth-slows-in-q3-amid-high-market-rate) cover total credit, which includes card purchases.
+
+The 39 donors exclude [Brazil](https://dadosabertos.bcb.gov.br/dataset/20541-saldo-da-carteira-de-credito---pessoas-fisicas---total). Of 90 amounts based on medians, **76** rely on just Mexico and Türkiye. For each country the two amounts use one household debt total in the same year. The loan mix generally comes from a different date. The totals are the amounts already recorded from the Global Debt Database. The original source file was unavailable for a separate reading.

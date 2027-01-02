@@ -1,4 +1,5 @@
 import { check, type Check } from '../../kit/check';
+import * as from from '../../sources';
 
 export const theftInsured: readonly Check[] = [
   check(
@@ -47,6 +48,14 @@ export const theftInsured: readonly Check[] = [
     .own()
     .of({ TWN: 'whole' }),
   check(
+    'recalculated',
+    'agrees',
+    'lead',
+    '2027-01-02',
+    'Hong Kong, Japan, South Korea and Singapore all have the same value for this series. The median recovers the Taiwan estimate and provides no independent evidence about actual losses.',
+    from.bkaPks2024T07,
+  ).with(['value', 'off', 'year', 'saw', 'sawYear'], { TWN: [0.000114, 0, 2024, 0.000114, 2024] }),
+  check(
     'range',
     'no_second_source',
     'researcher-3',
@@ -64,4 +73,14 @@ export const theftInsured: readonly Check[] = [
   )
     .own()
     .of({ WLD: 'whole' }),
+  check(
+    'recalculated',
+    'agrees',
+    'lead',
+    '2027-01-02',
+    'Rebuilt the world mean from 182 countries with positive GDP weights. Divided the weighted total by the sum of those weights. Includes estimates. Compared the 1 January and current calculations separately.',
+    from.bkaPks2024T07,
+  ).with(['value', 'off', 'year', 'saw', 'sawYear'], {
+    WLD: [0.0001068576781945215, -0.00030115244390449547, 2024, 0.000106858, 2024],
+  }),
 ];

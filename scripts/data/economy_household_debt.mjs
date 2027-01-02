@@ -39,7 +39,8 @@ const oecd = new Map();
 const byQuarter = {};
 for (const r of readTable(load('t7hh.csv', 'https://sdmx.oecd.org/public/rest/data/OECD.SDD.NAD,DSD_NASEC20@DF_T7HH_Q,/all?startPeriod=2025-Q1&dimensionAtObservation=AllDimensions', '-H', 'Accept: application/vnd.sdmx.data+csv; charset=utf-8'))) {
   const item = r.INSTR_ASSET + r.MATURITY;
-  if (r.ACCOUNTING_ENTRY === 'L' && r.TRANSACTION === 'LE' && r.UNIT_MEASURE === 'USD' && (item === 'F4BL' || item === 'F4T') && r.OBS_VALUE !== '') {
+  // The download also includes annual rows for two sectors. Keep the quarterly household and NPISH series together.
+  if (r.FREQ === 'Q' && r.SECTOR === 'S1M' && r.ACCOUNTING_ENTRY === 'L' && r.TRANSACTION === 'LE' && r.UNIT_MEASURE === 'USD' && (item === 'F4BL' || item === 'F4T') && r.OBS_VALUE !== '') {
     ((byQuarter[r.REF_AREA] ??= {})[r.TIME_PERIOD] ??= {})[item] = Number(r.OBS_VALUE);
   }
 }

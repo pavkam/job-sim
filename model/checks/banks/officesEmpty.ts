@@ -29,6 +29,16 @@ export const officesEmpty: readonly Check[] = [
     .own()
     .of({ HKG: 'whole' }),
   check(
+    'source_reread',
+    'agrees',
+    'lead',
+    '2027-01-02',
+    'Hong Kong Rating and Valuation Department, private offices by grade, end of 2025. 2385700 vacant square metres over 13545400 in stock. The grades add to both totals and the printed rate is 17.6%.',
+    from.hkRvdOffices,
+  ).with(['value', 'off', 'year', 'saw', 'sawYear'], {
+    HKG: [0.17612621258877553, 0.014885058929881012, 2025, 0.1761, 2025],
+  }),
+  check(
     'range',
     'no_second_source',
     'researcher-1',
@@ -37,6 +47,14 @@ export const officesEmpty: readonly Check[] = [
   )
     .own()
     .of({ SGP: 'whole' }),
+  check(
+    'source_reread',
+    'agrees',
+    'lead',
+    '2027-01-02',
+    'Urban Redevelopment Authority, office space, end of September 2026. The current quarter is 10.0%. The previous quarter was 11%.',
+    from.uraRelease2026Q3,
+  ).with(['value', 'off', 'year', 'saw', 'sawYear'], { SGP: [0.1, 0, 2026, 0.1, 2026] }),
   check(
     'range',
     'no_second_source',

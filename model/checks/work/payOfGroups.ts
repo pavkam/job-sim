@@ -171,6 +171,23 @@ export const payOfGroups: readonly Check[] = [
   check(
     'recalculated',
     'agrees',
+    'lead',
+    '2027-01-02',
+    'Rebuilt the world mean from 180 countries with positive employment weights. Divided the weighted total by the sum of those weights. Includes estimates. Compared the 1 January and current calculations separately.',
+    from.ilostatEarnings,
+  ).with(['value', 'off', 'year', 'saw', 'sawYear'], {
+    WLD: {
+      farming: [0.7336194819720551, 0.00006569786974441882, 2025, 0.733619, 2025],
+      factory: [1.0034520486058107, 0.00020415624204517258, 2025, 1.00345, 2025],
+      trades: [0.8895381428675743, 0.000016060873653245267, 2025, 0.889538, 2025],
+      office: [1.2034881605707208, -0.00015284125992609532, 2025, 1.20349, 2025],
+      knowledge: [1.6182849933529977, 0.0003085592726659314, 2025, 1.61828, 2025],
+      care: [1.4659078047742584, -0.00014975174066345076, 2025, 1.46591, 2025],
+    },
+  }),
+  check(
+    'recalculated',
+    'agrees',
     'developer-2',
     '2026-12-29',
     '8 numbers worked out again from the words of the method by someone who did not enter them, largest difference 0.00%',

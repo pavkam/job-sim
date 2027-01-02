@@ -313,6 +313,16 @@ export const onHealth: readonly Check[] = [
   check(
     'source_reread',
     'agrees',
+    'lead',
+    '2027-01-02',
+    'WHO domestic general government spending on health, WDI source 2 dated 16 December 2026. SH.XPD.GHED.GD.ZS for AFG in 2023 reports 0.24774949% of GDP. Divided by 100.',
+    from.worldBank,
+  ).with(['value', 'off', 'year', 'saw', 'sawYear'], {
+    AFG: [0.0024774949, 0, 2023, 0.0024774949, 2023],
+  }),
+  check(
+    'source_reread',
+    'agrees',
     'reviewer-1',
     '2026-12-29',
     'Fresh read of SH.XPD.GHED.GD.ZS through Data360 (separate fetch path), same year; unit converted by a factor of 100.',
@@ -497,6 +507,16 @@ export const onHealth: readonly Check[] = [
       ZAF: [0.0463099, -0.86, 0.0434327],
     }),
   check(
+    'source_reread',
+    'agrees',
+    'lead',
+    '2027-01-02',
+    'WHO domestic general government spending on health, WDI source 2 dated 16 December 2026. SH.XPD.GHED.GD.ZS for ALB in 2023 reports 3.49766994% of GDP. Divided by 100.',
+    from.worldBank,
+  ).with(['value', 'off', 'year', 'saw', 'sawYear'], {
+    ALB: [0.034976699400000005, 2.220446049250313e-14, 2023, 0.0349766994, 2023],
+  }),
+  check(
     'second_source',
     'differs_open',
     'researcher-2',
@@ -520,6 +540,46 @@ export const onHealth: readonly Check[] = [
       TUR: [0.0511264, 1.87, 0.0561802],
       USA: [0.100453, 1.04, 0.102787],
     }),
+  check(
+    'source_reread',
+    'agrees',
+    'lead',
+    '2027-01-02',
+    'WHO domestic general government spending on health, WDI source 2 dated 16 December 2026. SH.XPD.GHED.GD.ZS for AND in 2023 reports 5.45127535% of GDP. Divided by 100.',
+    from.worldBank,
+  ).with(['value', 'off', 'year', 'saw', 'sawYear'], {
+    AND: [0.054512753500000004, 2.220446049250313e-14, 2023, 0.0545127535, 2023],
+  }),
+  check(
+    'source_reread',
+    'agrees',
+    'lead',
+    '2027-01-02',
+    'WHO domestic general government spending on health, WDI source 2 dated 16 December 2026. SH.XPD.GHED.GD.ZS for ARE in 2023 reports 3.31956935% of GDP. Divided by 100.',
+    from.worldBank,
+  ).with(['value', 'off', 'year', 'saw', 'sawYear'], {
+    ARE: [0.0331956935, 0, 2023, 0.0331956935, 2023],
+  }),
+  check(
+    'source_reread',
+    'agrees',
+    'lead',
+    '2027-01-02',
+    'WHO domestic general government spending on health, WDI source 2 dated 16 December 2026. SH.XPD.GHED.GD.ZS for ARM in 2023 reports 1.46441019% of GDP. Divided by 100.',
+    from.worldBank,
+  ).with(['value', 'off', 'year', 'saw', 'sawYear'], {
+    ARM: [0.0146441019, 0, 2023, 0.0146441019, 2023],
+  }),
+  check(
+    'source_reread',
+    'agrees',
+    'lead',
+    '2027-01-02',
+    'WHO domestic general government spending on health, WDI source 2 dated 16 December 2026. SH.XPD.GHED.GD.ZS for AUS in 2023 reports 7.65963793% of GDP. Divided by 100.',
+    from.worldBank,
+  ).with(['value', 'off', 'year', 'saw', 'sawYear'], {
+    AUS: [0.0765963793, 0, 2023, 0.0765963793, 2023],
+  }),
   check(
     'second_source',
     'agrees',
@@ -556,6 +616,46 @@ export const onHealth: readonly Check[] = [
     SWE: [0.0969, 0.9, 0.073517, 0.096, 0.0969, 0],
   }),
   check(
+    'source_reread',
+    'agrees',
+    'lead',
+    '2027-01-02',
+    'WHO domestic general government spending on health, WDI source 2 dated 16 December 2026. SH.XPD.GHED.GD.ZS for AUT in 2023 reports 8.532197% of GDP. Divided by 100.',
+    from.worldBank,
+  ).with(['value', 'off', 'year', 'saw', 'sawYear'], {
+    AUT: [0.08532197, 0, 2023, 0.08532197, 2023],
+  }),
+  check(
+    'source_reread',
+    'agrees',
+    'lead',
+    '2027-01-02',
+    'WHO domestic general government spending on health, WDI source 2 dated 16 December 2026. SH.XPD.GHED.GD.ZS for AZE in 2023 reports 1.39353979% of GDP. Divided by 100.',
+    from.worldBank,
+  ).with(['value', 'off', 'year', 'saw', 'sawYear'], {
+    AZE: [0.0139353979, 0, 2023, 0.0139353979, 2023],
+  }),
+  check(
+    'source_reread',
+    'agrees',
+    'lead',
+    '2027-01-02',
+    'WHO domestic general government spending on health, WDI source 2 dated 16 December 2026. SH.XPD.GHED.GD.ZS for BEL in 2023 reports 7.95761585% of GDP. Divided by 100.',
+    from.worldBank,
+  ).with(['value', 'off', 'year', 'saw', 'sawYear'], {
+    BEL: [0.0795761585, 0, 2023, 0.0795761585, 2023],
+  }),
+  check(
+    'source_reread',
+    'agrees',
+    'lead',
+    '2027-01-02',
+    'WHO domestic general government spending on health, WDI source 2 dated 16 December 2026. SH.XPD.GHED.GD.ZS for BGR in 2023 reports 4.97369862% of GDP. Divided by 100.',
+    from.worldBank,
+  ).with(['value', 'off', 'year', 'saw', 'sawYear'], {
+    BGR: [0.049736986200000007, 2.220446049250313e-14, 2023, 0.0497369862, 2023],
+  }),
+  check(
     'second_source',
     'agrees',
     'researcher-3',
@@ -567,6 +667,36 @@ export const onHealth: readonly Check[] = [
     IRL: [0.0491, 2.5, 0.0504, 0.0491],
     LIE: [0.0381, 3.4, 0.0395, 0.0381],
     MNE: [0.066, 1.4, 0.0669, 0.066],
+  }),
+  check(
+    'source_reread',
+    'agrees',
+    'lead',
+    '2027-01-02',
+    'WHO domestic general government spending on health, WDI source 2 dated 16 December 2026. SH.XPD.GHED.GD.ZS for BLR in 2023 reports 4.7274251% of GDP. Divided by 100.',
+    from.worldBank,
+  ).with(['value', 'off', 'year', 'saw', 'sawYear'], {
+    BLR: [0.047274250999999996, -1.1102230246251565e-14, 2023, 0.047274251, 2023],
+  }),
+  check(
+    'source_reread',
+    'agrees',
+    'lead',
+    '2027-01-02',
+    'WHO domestic general government spending on health, WDI source 2 dated 16 December 2026. SH.XPD.GHED.GD.ZS for BRA in 2023 reports 4.29392195% of GDP. Divided by 100.',
+    from.worldBank,
+  ).with(['value', 'off', 'year', 'saw', 'sawYear'], {
+    BRA: [0.042939219499999993, -1.1102230246251565e-14, 2023, 0.0429392195, 2023],
+  }),
+  check(
+    'source_reread',
+    'agrees',
+    'lead',
+    '2027-01-02',
+    'WHO domestic general government spending on health, WDI source 2 dated 16 December 2026. SH.XPD.GHED.GD.ZS for CAN in 2024 reports 7.93846798% of GDP. Divided by 100.',
+    from.worldBank,
+  ).with(['value', 'off', 'year', 'saw', 'sawYear'], {
+    CAN: [0.07938467980000001, 2.220446049250313e-14, 2024, 0.0793846798, 2024],
   }),
   check(
     'second_source',
@@ -581,6 +711,126 @@ export const onHealth: readonly Check[] = [
     NLD: [0.0829, 23.3, 0.0713491, 23, 0.0672, 0.0829, 0.0508],
   }),
   check(
+    'source_reread',
+    'agrees',
+    'lead',
+    '2027-01-02',
+    'WHO domestic general government spending on health, WDI source 2 dated 16 December 2026. SH.XPD.GHED.GD.ZS for CHE in 2023 reports 3.8676703% of GDP. Divided by 100.',
+    from.worldBank,
+  ).with(['value', 'off', 'year', 'saw', 'sawYear'], {
+    CHE: [0.038676703, 0, 2023, 0.038676703, 2023],
+  }),
+  check(
+    'source_reread',
+    'agrees',
+    'lead',
+    '2027-01-02',
+    'WHO domestic general government spending on health, WDI source 2 dated 16 December 2026. SH.XPD.GHED.GD.ZS for CHN in 2023 reports 3.39381886% of GDP. Divided by 100.',
+    from.worldBank,
+  ).with(['value', 'off', 'year', 'saw', 'sawYear'], {
+    CHN: [0.0339381886, 0, 2023, 0.0339381886, 2023],
+  }),
+  check(
+    'source_reread',
+    'agrees',
+    'lead',
+    '2027-01-02',
+    'WHO domestic general government spending on health, WDI source 2 dated 16 December 2026. SH.XPD.GHED.GD.ZS for CRI in 2023 reports 4.61124086% of GDP. Divided by 100.',
+    from.worldBank,
+  ).with(['value', 'off', 'year', 'saw', 'sawYear'], {
+    CRI: [0.046112408599999995, -1.1102230246251565e-14, 2023, 0.0461124086, 2023],
+  }),
+  check(
+    'source_reread',
+    'agrees',
+    'lead',
+    '2027-01-02',
+    'WHO domestic general government spending on health, WDI source 2 dated 16 December 2026. SH.XPD.GHED.GD.ZS for CYP in 2023 reports 6.23445129% of GDP. Divided by 100.',
+    from.worldBank,
+  ).with(['value', 'off', 'year', 'saw', 'sawYear'], {
+    CYP: [0.0623445129, 0, 2023, 0.0623445129, 2023],
+  }),
+  check(
+    'source_reread',
+    'agrees',
+    'lead',
+    '2027-01-02',
+    'WHO domestic general government spending on health, WDI source 2 dated 16 December 2026. SH.XPD.GHED.GD.ZS for CZE in 2023 reports 7.10716867% of GDP. Divided by 100.',
+    from.worldBank,
+  ).with(['value', 'off', 'year', 'saw', 'sawYear'], {
+    CZE: [0.0710716867, 0, 2023, 0.0710716867, 2023],
+  }),
+  check(
+    'source_reread',
+    'agrees',
+    'lead',
+    '2027-01-02',
+    'WHO domestic general government spending on health, WDI source 2 dated 16 December 2026. SH.XPD.GHED.GD.ZS for DEU in 2023 reports 9.29177761% of GDP. Divided by 100.',
+    from.worldBank,
+  ).with(['value', 'off', 'year', 'saw', 'sawYear'], {
+    DEU: [0.0929177761, 0, 2023, 0.0929177761, 2023],
+  }),
+  check(
+    'source_reread',
+    'agrees',
+    'lead',
+    '2027-01-02',
+    'WHO domestic general government spending on health, WDI source 2 dated 16 December 2026. SH.XPD.GHED.GD.ZS for DNK in 2024 reports 7.83290672% of GDP. Divided by 100.',
+    from.worldBank,
+  ).with(['value', 'off', 'year', 'saw', 'sawYear'], {
+    DNK: [0.0783290672, 0, 2024, 0.0783290672, 2024],
+  }),
+  check(
+    'source_reread',
+    'agrees',
+    'lead',
+    '2027-01-02',
+    'WHO domestic general government spending on health, WDI source 2 dated 16 December 2026. SH.XPD.GHED.GD.ZS for DOM in 2023 reports 2.94757152% of GDP. Divided by 100.',
+    from.worldBank,
+  ).with(['value', 'off', 'year', 'saw', 'sawYear'], {
+    DOM: [0.0294757152, 0, 2023, 0.0294757152, 2023],
+  }),
+  check(
+    'source_reread',
+    'agrees',
+    'lead',
+    '2027-01-02',
+    'WHO domestic general government spending on health, WDI source 2 dated 16 December 2026. SH.XPD.GHED.GD.ZS for EGY in 2023 reports 1.57523489% of GDP. Divided by 100.',
+    from.worldBank,
+  ).with(['value', 'off', 'year', 'saw', 'sawYear'], {
+    EGY: [0.0157523489, 0, 2023, 0.0157523489, 2023],
+  }),
+  check(
+    'source_reread',
+    'agrees',
+    'lead',
+    '2027-01-02',
+    'WHO domestic general government spending on health, WDI source 2 dated 16 December 2026. SH.XPD.GHED.GD.ZS for ESP in 2023 reports 6.74802351% of GDP. Divided by 100.',
+    from.worldBank,
+  ).with(['value', 'off', 'year', 'saw', 'sawYear'], {
+    ESP: [0.06748023510000001, 2.220446049250313e-14, 2023, 0.0674802351, 2023],
+  }),
+  check(
+    'source_reread',
+    'agrees',
+    'lead',
+    '2027-01-02',
+    'WHO domestic general government spending on health, WDI source 2 dated 16 December 2026. SH.XPD.GHED.GD.ZS for EST in 2023 reports 5.66041517% of GDP. Divided by 100.',
+    from.worldBank,
+  ).with(['value', 'off', 'year', 'saw', 'sawYear'], {
+    EST: [0.0566041517, 0, 2023, 0.0566041517, 2023],
+  }),
+  check(
+    'source_reread',
+    'agrees',
+    'lead',
+    '2027-01-02',
+    'WHO domestic general government spending on health, WDI source 2 dated 16 December 2026. SH.XPD.GHED.GD.ZS for FIN in 2023 reports 8.49943733% of GDP. Divided by 100.',
+    from.worldBank,
+  ).with(['value', 'off', 'year', 'saw', 'sawYear'], {
+    FIN: [0.0849943733, 0, 2023, 0.0849943733, 2023],
+  }),
+  check(
     'second_source',
     'differs_explained',
     'researcher-3',
@@ -588,6 +838,16 @@ export const onHealth: readonly Check[] = [
     'HF1 without compulsory private insurance, 0.0868, is within 10% of ours: the WHO counts that insurance as private, Eurostat as compulsory. ours (WHO, domestic general government) 0.0789, Eurostat HF1 0.0944, of which compulsory private insurance (HF122) 0.0076, share of GDP; same year.',
     from.eurostatShaHf1,
   ).with(['value', 'off', 'saw'], { FRA: [0.0944, 19.6, 0.0882185] }),
+  check(
+    'source_reread',
+    'agrees',
+    'lead',
+    '2027-01-02',
+    'WHO domestic general government spending on health, WDI source 2 dated 16 December 2026. SH.XPD.GHED.GD.ZS for FRA in 2024 reports 7.89331961% of GDP. Divided by 100.',
+    from.worldBank,
+  ).with(['value', 'off', 'year', 'saw', 'sawYear'], {
+    FRA: [0.07893319609999999, -2.220446049250313e-14, 2024, 0.0789331961, 2024],
+  }),
   check(
     'second_source',
     'differs_open',
@@ -598,6 +858,46 @@ export const onHealth: readonly Check[] = [
   ).with(['value', 'off', 'saw', 'a', 'b', 'c', 'd'], {
     GBR: [0.0797, 11.3, 0.0875892, 11, 0.0899, 0.0797, 2019],
     NOR: [0.0655, 19.3, 0.0819433, 19, 0.0812, 0.0655, 2022],
+  }),
+  check(
+    'source_reread',
+    'agrees',
+    'lead',
+    '2027-01-02',
+    'WHO domestic general government spending on health, WDI source 2 dated 16 December 2026. SH.XPD.GHED.GD.ZS for GBR in 2023 reports 8.98766613% of GDP. Divided by 100.',
+    from.worldBank,
+  ).with(['value', 'off', 'year', 'saw', 'sawYear'], {
+    GBR: [0.0898766613, 0, 2023, 0.0898766613, 2023],
+  }),
+  check(
+    'source_reread',
+    'agrees',
+    'lead',
+    '2027-01-02',
+    'WHO domestic general government spending on health, WDI source 2 dated 16 December 2026. SH.XPD.GHED.GD.ZS for GEO in 2023 reports 2.30926275% of GDP. Divided by 100.',
+    from.worldBank,
+  ).with(['value', 'off', 'year', 'saw', 'sawYear'], {
+    GEO: [0.023092627499999997, -1.1102230246251565e-14, 2023, 0.0230926275, 2023],
+  }),
+  check(
+    'source_reread',
+    'agrees',
+    'lead',
+    '2027-01-02',
+    'WHO domestic general government spending on health, WDI source 2 dated 16 December 2026. SH.XPD.GHED.GD.ZS for GRC in 2023 reports 4.24943686% of GDP. Divided by 100.',
+    from.worldBank,
+  ).with(['value', 'off', 'year', 'saw', 'sawYear'], {
+    GRC: [0.042494368600000006, 2.220446049250313e-14, 2023, 0.0424943686, 2023],
+  }),
+  check(
+    'source_reread',
+    'agrees',
+    'lead',
+    '2027-01-02',
+    'WHO domestic general government spending on health, WDI source 2 dated 16 December 2026. SH.XPD.GHED.GD.ZS for GTM in 2023 reports 2.43609333% of GDP. Divided by 100.',
+    from.worldBank,
+  ).with(['value', 'off', 'year', 'saw', 'sawYear'], {
+    GTM: [0.0243609333, 0, 2023, 0.0243609333, 2023],
   }),
   check(
     'recalculated',
@@ -626,6 +926,36 @@ export const onHealth: readonly Check[] = [
     .own()
     .of({ 'GUM HKG MAC NCL PRI PYF TWN': 'whole' }),
   check(
+    'source_reread',
+    'agrees',
+    'lead',
+    '2027-01-02',
+    'WHO domestic general government spending on health, WDI source 2 dated 16 December 2026. SH.XPD.GHED.GD.ZS for HRV in 2023 reports 6.00462341% of GDP. Divided by 100.',
+    from.worldBank,
+  ).with(['value', 'off', 'year', 'saw', 'sawYear'], {
+    HRV: [0.0600462341, 0, 2023, 0.0600462341, 2023],
+  }),
+  check(
+    'source_reread',
+    'agrees',
+    'lead',
+    '2027-01-02',
+    'WHO domestic general government spending on health, WDI source 2 dated 16 December 2026. SH.XPD.GHED.GD.ZS for HUN in 2023 reports 4.67247677% of GDP. Divided by 100.',
+    from.worldBank,
+  ).with(['value', 'off', 'year', 'saw', 'sawYear'], {
+    HUN: [0.0467247677, 0, 2023, 0.0467247677, 2023],
+  }),
+  check(
+    'source_reread',
+    'agrees',
+    'lead',
+    '2027-01-02',
+    'WHO domestic general government spending on health, WDI source 2 dated 16 December 2026. SH.XPD.GHED.GD.ZS for IDN in 2023 reports 1.44882917% of GDP. Divided by 100.',
+    from.worldBank,
+  ).with(['value', 'off', 'year', 'saw', 'sawYear'], {
+    IDN: [0.0144882917, 0, 2023, 0.0144882917, 2023],
+  }),
+  check(
     'second_source',
     'agrees',
     'researcher-2',
@@ -635,4 +965,444 @@ export const onHealth: readonly Check[] = [
   )
     .own()
     .with(['value', 'off'], { IRL: [0.0502586, -0.01] }),
+  check(
+    'source_reread',
+    'agrees',
+    'lead',
+    '2027-01-02',
+    'WHO domestic general government spending on health, WDI source 2 dated 16 December 2026. SH.XPD.GHED.GD.ZS for ISL in 2023 reports 7.27967358% of GDP. Divided by 100.',
+    from.worldBank,
+  ).with(['value', 'off', 'year', 'saw', 'sawYear'], {
+    ISL: [0.0727967358, 0, 2023, 0.0727967358, 2023],
+  }),
+  check(
+    'source_reread',
+    'agrees',
+    'lead',
+    '2027-01-02',
+    'WHO domestic general government spending on health, WDI source 2 dated 16 December 2026. SH.XPD.GHED.GD.ZS for ISR in 2023 reports 4.63090897% of GDP. Divided by 100.',
+    from.worldBank,
+  ).with(['value', 'off', 'year', 'saw', 'sawYear'], {
+    ISR: [0.0463090897, 0, 2023, 0.0463090897, 2023],
+  }),
+  check(
+    'source_reread',
+    'agrees',
+    'lead',
+    '2027-01-02',
+    'WHO domestic general government spending on health, WDI source 2 dated 16 December 2026. SH.XPD.GHED.GD.ZS for ITA in 2023 reports 6.14251709% of GDP. Divided by 100.',
+    from.worldBank,
+  ).with(['value', 'off', 'year', 'saw', 'sawYear'], {
+    ITA: [0.0614251709, 0, 2023, 0.0614251709, 2023],
+  }),
+  check(
+    'source_reread',
+    'agrees',
+    'lead',
+    '2027-01-02',
+    'WHO domestic general government spending on health, WDI source 2 dated 16 December 2026. SH.XPD.GHED.GD.ZS for JPN in 2023 reports 9.11008263% of GDP. Divided by 100.',
+    from.worldBank,
+  ).with(['value', 'off', 'year', 'saw', 'sawYear'], {
+    JPN: [0.0911008263, 0, 2023, 0.0911008263, 2023],
+  }),
+  check(
+    'source_reread',
+    'agrees',
+    'lead',
+    '2027-01-02',
+    'WHO domestic general government spending on health, WDI source 2 dated 16 December 2026. SH.XPD.GHED.GD.ZS for KAZ in 2023 reports 2.47987461% of GDP. Divided by 100.',
+    from.worldBank,
+  ).with(['value', 'off', 'year', 'saw', 'sawYear'], {
+    KAZ: [0.0247987461, 0, 2023, 0.0247987461, 2023],
+  }),
+  check(
+    'source_reread',
+    'agrees',
+    'lead',
+    '2027-01-02',
+    'WHO domestic general government spending on health, WDI source 2 dated 16 December 2026. SH.XPD.GHED.GD.ZS for KEN in 2023 reports 1.95431077% of GDP. Divided by 100.',
+    from.worldBank,
+  ).with(['value', 'off', 'year', 'saw', 'sawYear'], {
+    KEN: [0.0195431077, 0, 2023, 0.0195431077, 2023],
+  }),
+  check(
+    'source_reread',
+    'agrees',
+    'lead',
+    '2027-01-02',
+    'WHO domestic general government spending on health, WDI source 2 dated 16 December 2026. SH.XPD.GHED.GD.ZS for KGZ in 2023 reports 2.40183544% of GDP. Divided by 100.',
+    from.worldBank,
+  ).with(['value', 'off', 'year', 'saw', 'sawYear'], {
+    KGZ: [0.0240183544, 0, 2023, 0.0240183544, 2023],
+  }),
+  check(
+    'source_reread',
+    'agrees',
+    'lead',
+    '2027-01-02',
+    'WHO domestic general government spending on health, WDI source 2 dated 16 December 2026. SH.XPD.GHED.GD.ZS for KIR in 2023 reports 8.58790588% of GDP. Divided by 100.',
+    from.worldBank,
+  ).with(['value', 'off', 'year', 'saw', 'sawYear'], {
+    KIR: [0.08587905879999999, -1.1102230246251565e-14, 2023, 0.0858790588, 2023],
+  }),
+  check(
+    'source_reread',
+    'agrees',
+    'lead',
+    '2027-01-02',
+    'WHO domestic general government spending on health, WDI source 2 dated 16 December 2026. SH.XPD.GHED.GD.ZS for LTU in 2023 reports 4.75854826% of GDP. Divided by 100.',
+    from.worldBank,
+  ).with(['value', 'off', 'year', 'saw', 'sawYear'], {
+    LTU: [0.047585482600000006, 2.220446049250313e-14, 2023, 0.0475854826, 2023],
+  }),
+  check(
+    'source_reread',
+    'agrees',
+    'lead',
+    '2027-01-02',
+    'WHO domestic general government spending on health, WDI source 2 dated 16 December 2026. SH.XPD.GHED.GD.ZS for LUX in 2024 reports 5.12085199% of GDP. Divided by 100.',
+    from.worldBank,
+  ).with(['value', 'off', 'year', 'saw', 'sawYear'], {
+    LUX: [0.0512085199, 0, 2024, 0.0512085199, 2024],
+  }),
+  check(
+    'source_reread',
+    'agrees',
+    'lead',
+    '2027-01-02',
+    'WHO domestic general government spending on health, WDI source 2 dated 16 December 2026. SH.XPD.GHED.GD.ZS for LVA in 2023 reports 4.32704115% of GDP. Divided by 100.',
+    from.worldBank,
+  ).with(['value', 'off', 'year', 'saw', 'sawYear'], {
+    LVA: [0.0432704115, 0, 2023, 0.0432704115, 2023],
+  }),
+  check(
+    'source_reread',
+    'agrees',
+    'lead',
+    '2027-01-02',
+    'WHO domestic general government spending on health, WDI source 2 dated 16 December 2026. SH.XPD.GHED.GD.ZS for MDA in 2023 reports 4.68608952% of GDP. Divided by 100.',
+    from.worldBank,
+  ).with(['value', 'off', 'year', 'saw', 'sawYear'], {
+    MDA: [0.0468608952, 0, 2023, 0.0468608952, 2023],
+  }),
+  check(
+    'source_reread',
+    'agrees',
+    'lead',
+    '2027-01-02',
+    'WHO domestic general government spending on health, WDI source 2 dated 16 December 2026. SH.XPD.GHED.GD.ZS for MLT in 2023 reports 5.83802271% of GDP. Divided by 100.',
+    from.worldBank,
+  ).with(['value', 'off', 'year', 'saw', 'sawYear'], {
+    MLT: [0.058380227099999994, -1.1102230246251565e-14, 2023, 0.0583802271, 2023],
+  }),
+  check(
+    'source_reread',
+    'agrees',
+    'lead',
+    '2027-01-02',
+    'WHO domestic general government spending on health, WDI source 2 dated 16 December 2026. SH.XPD.GHED.GD.ZS for MMR in 2023 reports 0.49524543% of GDP. Divided by 100.',
+    from.worldBank,
+  ).with(['value', 'off', 'year', 'saw', 'sawYear'], {
+    MMR: [0.0049524543, 0, 2023, 0.0049524543, 2023],
+  }),
+  check(
+    'source_reread',
+    'agrees',
+    'lead',
+    '2027-01-02',
+    'WHO domestic general government spending on health, WDI source 2 dated 16 December 2026. SH.XPD.GHED.GD.ZS for MNG in 2023 reports 2.72985005% of GDP. Divided by 100.',
+    from.worldBank,
+  ).with(['value', 'off', 'year', 'saw', 'sawYear'], {
+    MNG: [0.0272985005, 0, 2023, 0.0272985005, 2023],
+  }),
+  check(
+    'source_reread',
+    'agrees',
+    'lead',
+    '2027-01-02',
+    'WHO domestic general government spending on health, WDI source 2 dated 16 December 2026. SH.XPD.GHED.GD.ZS for MUS in 2023 reports 2.46710205% of GDP. Divided by 100.',
+    from.worldBank,
+  ).with(['value', 'off', 'year', 'saw', 'sawYear'], {
+    MUS: [0.024671020499999998, -1.1102230246251565e-14, 2023, 0.0246710205, 2023],
+  }),
+  check(
+    'source_reread',
+    'agrees',
+    'lead',
+    '2027-01-02',
+    'WHO domestic general government spending on health, WDI source 2 dated 16 December 2026. SH.XPD.GHED.GD.ZS for NAM in 2023 reports 5.54813719% of GDP. Divided by 100.',
+    from.worldBank,
+  ).with(['value', 'off', 'year', 'saw', 'sawYear'], {
+    NAM: [0.0554813719, 0, 2023, 0.0554813719, 2023],
+  }),
+  check(
+    'source_reread',
+    'agrees',
+    'lead',
+    '2027-01-02',
+    'WHO domestic general government spending on health, WDI source 2 dated 16 December 2026. SH.XPD.GHED.GD.ZS for NLD in 2023 reports 6.72162485% of GDP. Divided by 100.',
+    from.worldBank,
+  ).with(['value', 'off', 'year', 'saw', 'sawYear'], {
+    NLD: [0.0672162485, 0, 2023, 0.0672162485, 2023],
+  }),
+  check(
+    'source_reread',
+    'agrees',
+    'lead',
+    '2027-01-02',
+    'WHO domestic general government spending on health, WDI source 2 dated 16 December 2026. SH.XPD.GHED.GD.ZS for NOR in 2023 reports 8.11916542% of GDP. Divided by 100.',
+    from.worldBank,
+  ).with(['value', 'off', 'year', 'saw', 'sawYear'], {
+    NOR: [0.0811916542, 0, 2023, 0.0811916542, 2023],
+  }),
+  check(
+    'source_reread',
+    'agrees',
+    'lead',
+    '2027-01-02',
+    'WHO domestic general government spending on health, WDI source 2 dated 16 December 2026. SH.XPD.GHED.GD.ZS for NPL in 2023 reports 1.92793751% of GDP. Divided by 100.',
+    from.worldBank,
+  ).with(['value', 'off', 'year', 'saw', 'sawYear'], {
+    NPL: [0.0192793751, 0, 2023, 0.0192793751, 2023],
+  }),
+  check(
+    'source_reread',
+    'agrees',
+    'lead',
+    '2027-01-02',
+    'WHO domestic general government spending on health, WDI source 2 dated 16 December 2026. SH.XPD.GHED.GD.ZS for NRU in 2023 reports 15.23276997% of GDP. Divided by 100.',
+    from.worldBank,
+  ).with(['value', 'off', 'year', 'saw', 'sawYear'], {
+    NRU: [0.15232769969999999, -2.220446049250313e-14, 2023, 0.1523276997, 2023],
+  }),
+  check(
+    'source_reread',
+    'agrees',
+    'lead',
+    '2027-01-02',
+    'WHO domestic general government spending on health, WDI source 2 dated 16 December 2026. SH.XPD.GHED.GD.ZS for NZL in 2023 reports 7.86917591% of GDP. Divided by 100.',
+    from.worldBank,
+  ).with(['value', 'off', 'year', 'saw', 'sawYear'], {
+    NZL: [0.0786917591, 0, 2023, 0.0786917591, 2023],
+  }),
+  check(
+    'source_reread',
+    'agrees',
+    'lead',
+    '2027-01-02',
+    'WHO domestic general government spending on health, WDI source 2 dated 16 December 2026. SH.XPD.GHED.GD.ZS for PAN in 2023 reports 4.26657534% of GDP. Divided by 100.',
+    from.worldBank,
+  ).with(['value', 'off', 'year', 'saw', 'sawYear'], {
+    PAN: [0.0426657534, 0, 2023, 0.0426657534, 2023],
+  }),
+  check(
+    'source_reread',
+    'agrees',
+    'lead',
+    '2027-01-02',
+    'WHO domestic general government spending on health, WDI source 2 dated 16 December 2026. SH.XPD.GHED.GD.ZS for POL in 2023 reports 5.50431299% of GDP. Divided by 100.',
+    from.worldBank,
+  ).with(['value', 'off', 'year', 'saw', 'sawYear'], {
+    POL: [0.0550431299, 0, 2023, 0.0550431299, 2023],
+  }),
+  check(
+    'source_reread',
+    'agrees',
+    'lead',
+    '2027-01-02',
+    'WHO domestic general government spending on health, WDI source 2 dated 16 December 2026. SH.XPD.GHED.GD.ZS for PRT in 2023 reports 6.16079521% of GDP. Divided by 100.',
+    from.worldBank,
+  ).with(['value', 'off', 'year', 'saw', 'sawYear'], {
+    PRT: [0.0616079521, 0, 2023, 0.0616079521, 2023],
+  }),
+  check(
+    'source_reread',
+    'agrees',
+    'lead',
+    '2027-01-02',
+    'WHO domestic general government spending on health, WDI source 2 dated 16 December 2026. SH.XPD.GHED.GD.ZS for ROU in 2023 reports 4.3310914% of GDP. Divided by 100.',
+    from.worldBank,
+  ).with(['value', 'off', 'year', 'saw', 'sawYear'], {
+    ROU: [0.043310914, 0, 2023, 0.043310914, 2023],
+  }),
+  check(
+    'source_reread',
+    'agrees',
+    'lead',
+    '2027-01-02',
+    'WHO domestic general government spending on health, WDI source 2 dated 16 December 2026. SH.XPD.GHED.GD.ZS for RUS in 2023 reports 4.93410778% of GDP. Divided by 100.',
+    from.worldBank,
+  ).with(['value', 'off', 'year', 'saw', 'sawYear'], {
+    RUS: [0.049341077799999994, -1.1102230246251565e-14, 2023, 0.0493410778, 2023],
+  }),
+  check(
+    'source_reread',
+    'agrees',
+    'lead',
+    '2027-01-02',
+    'WHO domestic general government spending on health, WDI source 2 dated 16 December 2026. SH.XPD.GHED.GD.ZS for SGP in 2023 reports 2.62583375% of GDP. Divided by 100.',
+    from.worldBank,
+  ).with(['value', 'off', 'year', 'saw', 'sawYear'], {
+    SGP: [0.0262583375, 0, 2023, 0.0262583375, 2023],
+  }),
+  check(
+    'source_reread',
+    'agrees',
+    'lead',
+    '2027-01-02',
+    'WHO domestic general government spending on health, WDI source 2 dated 16 December 2026. SH.XPD.GHED.GD.ZS for SLV in 2023 reports 5.62305593% of GDP. Divided by 100.',
+    from.worldBank,
+  ).with(['value', 'off', 'year', 'saw', 'sawYear'], {
+    SLV: [0.056230559299999996, -1.1102230246251565e-14, 2023, 0.0562305593, 2023],
+  }),
+  check(
+    'source_reread',
+    'agrees',
+    'lead',
+    '2027-01-02',
+    'WHO domestic general government spending on health, WDI source 2 dated 16 December 2026. SH.XPD.GHED.GD.ZS for SMR in 2023 reports 5.74314785% of GDP. Divided by 100.',
+    from.worldBank,
+  ).with(['value', 'off', 'year', 'saw', 'sawYear'], {
+    SMR: [0.057431478499999994, -1.1102230246251565e-14, 2023, 0.0574314785, 2023],
+  }),
+  check(
+    'source_reread',
+    'agrees',
+    'lead',
+    '2027-01-02',
+    'WHO domestic general government spending on health, WDI source 2 dated 16 December 2026. SH.XPD.GHED.GD.ZS for SOM in 2023 reports 0.5303756% of GDP. Divided by 100.',
+    from.worldBank,
+  ).with(['value', 'off', 'year', 'saw', 'sawYear'], {
+    SOM: [0.005303756, 0, 2023, 0.005303756, 2023],
+  }),
+  check(
+    'source_reread',
+    'agrees',
+    'lead',
+    '2027-01-02',
+    'WHO domestic general government spending on health, WDI source 2 dated 16 December 2026. SH.XPD.GHED.GD.ZS for SRB in 2023 reports 5.26416254% of GDP. Divided by 100.',
+    from.worldBank,
+  ).with(['value', 'off', 'year', 'saw', 'sawYear'], {
+    SRB: [0.0526416254, 0, 2023, 0.0526416254, 2023],
+  }),
+  check(
+    'source_reread',
+    'agrees',
+    'lead',
+    '2027-01-02',
+    'WHO domestic general government spending on health, WDI source 2 dated 16 December 2026. SH.XPD.GHED.GD.ZS for SVK in 2023 reports 5.80455589% of GDP. Divided by 100.',
+    from.worldBank,
+  ).with(['value', 'off', 'year', 'saw', 'sawYear'], {
+    SVK: [0.058045558899999995, -1.1102230246251565e-14, 2023, 0.0580455589, 2023],
+  }),
+  check(
+    'source_reread',
+    'agrees',
+    'lead',
+    '2027-01-02',
+    'WHO domestic general government spending on health, WDI source 2 dated 16 December 2026. SH.XPD.GHED.GD.ZS for SVN in 2023 reports 6.80327797% of GDP. Divided by 100.',
+    from.worldBank,
+  ).with(['value', 'off', 'year', 'saw', 'sawYear'], {
+    SVN: [0.0680327797, 0, 2023, 0.0680327797, 2023],
+  }),
+  check(
+    'source_reread',
+    'agrees',
+    'lead',
+    '2027-01-02',
+    'WHO domestic general government spending on health, WDI source 2 dated 16 December 2026. SH.XPD.GHED.GD.ZS for SWE in 2023 reports 9.60061646% of GDP. Divided by 100.',
+    from.worldBank,
+  ).with(['value', 'off', 'year', 'saw', 'sawYear'], {
+    SWE: [0.0960061646, 0, 2023, 0.0960061646, 2023],
+  }),
+  check(
+    'source_reread',
+    'agrees',
+    'lead',
+    '2027-01-02',
+    'WHO domestic general government spending on health, WDI source 2 dated 16 December 2026. SH.XPD.GHED.GD.ZS for THA in 2023 reports 3.5342176% of GDP. Divided by 100.',
+    from.worldBank,
+  ).with(['value', 'off', 'year', 'saw', 'sawYear'], {
+    THA: [0.035342175999999996, -2.220446049250313e-14, 2023, 0.035342176, 2023],
+  }),
+  check(
+    'source_reread',
+    'agrees',
+    'lead',
+    '2027-01-02',
+    'WHO domestic general government spending on health, WDI source 2 dated 16 December 2026. SH.XPD.GHED.GD.ZS for TJK in 2023 reports 1.90488744% of GDP. Divided by 100.',
+    from.worldBank,
+  ).with(['value', 'off', 'year', 'saw', 'sawYear'], {
+    TJK: [0.0190488744, 0, 2023, 0.0190488744, 2023],
+  }),
+  check(
+    'source_reread',
+    'agrees',
+    'lead',
+    '2027-01-02',
+    'WHO domestic general government spending on health, WDI source 2 dated 16 December 2026. SH.XPD.GHED.GD.ZS for TLS in 2023 reports 7.4576478% of GDP. Divided by 100.',
+    from.worldBank,
+  ).with(['value', 'off', 'year', 'saw', 'sawYear'], {
+    TLS: [0.074576478, 0, 2023, 0.074576478, 2023],
+  }),
+  check(
+    'source_reread',
+    'agrees',
+    'lead',
+    '2027-01-02',
+    'WHO domestic general government spending on health, WDI source 2 dated 16 December 2026. SH.XPD.GHED.GD.ZS for TUR in 2023 reports 3.24591351% of GDP. Divided by 100.',
+    from.worldBank,
+  ).with(['value', 'off', 'year', 'saw', 'sawYear'], {
+    TUR: [0.0324591351, 0, 2023, 0.0324591351, 2023],
+  }),
+  check(
+    'source_reread',
+    'agrees',
+    'lead',
+    '2027-01-02',
+    'WHO domestic general government spending on health, WDI source 2 dated 16 December 2026. SH.XPD.GHED.GD.ZS for UKR in 2021 reports 4.27551651% of GDP. Divided by 100.',
+    from.worldBank,
+  ).with(['value', 'off', 'year', 'saw', 'sawYear'], {
+    UKR: [0.0427551651, 0, 2021, 0.0427551651, 2021],
+  }),
+  check(
+    'source_reread',
+    'agrees',
+    'lead',
+    '2027-01-02',
+    'WHO domestic general government spending on health, WDI source 2 dated 16 December 2026. SH.XPD.GHED.GD.ZS for USA in 2023 reports 9.00711727% of GDP. Divided by 100.',
+    from.worldBank,
+  ).with(['value', 'off', 'year', 'saw', 'sawYear'], {
+    USA: [0.09007117270000001, 2.220446049250313e-14, 2023, 0.0900711727, 2023],
+  }),
+  check(
+    'source_reread',
+    'agrees',
+    'lead',
+    '2027-01-02',
+    'WHO domestic general government spending on health, WDI source 2 dated 16 December 2026. SH.XPD.GHED.GD.ZS for UZB in 2023 reports 2.38440657% of GDP. Divided by 100.',
+    from.worldBank,
+  ).with(['value', 'off', 'year', 'saw', 'sawYear'], {
+    UZB: [0.0238440657, 0, 2023, 0.0238440657, 2023],
+  }),
+  check(
+    'source_reread',
+    'agrees',
+    'lead',
+    '2027-01-02',
+    'WHO domestic general government spending on health, WDI source 2 dated 16 December 2026. SH.XPD.GHED.GD.ZS for YEM in 2023 reports 0.81872302% of GDP. Divided by 100.',
+    from.worldBank,
+  ).with(['value', 'off', 'year', 'saw', 'sawYear'], {
+    YEM: [0.0081872302, 0, 2023, 0.0081872302, 2023],
+  }),
+  check(
+    'source_reread',
+    'agrees',
+    'lead',
+    '2027-01-02',
+    'WHO domestic general government spending on health, WDI source 2 dated 16 December 2026. SH.XPD.GHED.GD.ZS for ZAF in 2023 reports 5.48956871% of GDP. Divided by 100.',
+    from.worldBank,
+  ).with(['value', 'off', 'year', 'saw', 'sawYear'], {
+    ZAF: [0.05489568710000001, 2.220446049250313e-14, 2023, 0.0548956871, 2023],
+  }),
 ];

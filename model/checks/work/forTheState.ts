@@ -464,4 +464,14 @@ export const forTheState: readonly Check[] = [
   )
     .own()
     .of({ WLD: 'whole' }),
+  check(
+    'recalculated',
+    'agrees',
+    'lead',
+    '2027-01-02',
+    'Rebuilt the world mean from 180 countries with positive employment weights. Divided the weighted total by the sum of those weights. Includes estimates. Compared the 1 January and current calculations separately.',
+    from.workSurveys,
+  ).with(['value', 'off', 'year', 'saw', 'sawYear'], {
+    WLD: [0.12191280388371468, -0.0001608657692830917, 2025, 0.121913, 2025],
+  }),
 ];

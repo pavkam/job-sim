@@ -144,6 +144,16 @@ export const stateOwesIn: readonly Check[] = [
       SWE: { own: [0.96412, 0.3, 2026, 2026, 2] },
     }),
   check(
+    'recalculated',
+    'agrees',
+    'lead',
+    '2027-01-02',
+    'Eurostat gov_10dd_dcur, Greece, S13, GD, 2025. Five million euros issued in dollars, divided by 362,319.3 million in national and 675 million in foreign currency. Round the ratio to five decimal places.',
+    from.eurostatDebtCurrency,
+  ).with(['value', 'off', 'year', 'saw', 'sawYear'], {
+    GRC: { USD: [0.000013774320974186097, 37.74320974186096, 2025, 0.00001, 2025] },
+  }),
+  check(
     'second_source',
     'differs_open',
     'researcher-3',

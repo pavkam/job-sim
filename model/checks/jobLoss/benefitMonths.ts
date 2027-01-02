@@ -333,4 +333,14 @@ export const benefitMonths: readonly Check[] = [
   )
     .own()
     .of({ WLD: 'whole' }),
+  check(
+    'recalculated',
+    'agrees',
+    'lead',
+    '2027-01-02',
+    'Rebuilt the world mean from 180 countries with positive employment weights. Divided the weighted total by the sum of those weights. Includes estimates. Compared the 1 January and current calculations separately.',
+    from.ourFill,
+  ).with(['value', 'off', 'year', 'saw', 'sawYear'], {
+    WLD: [11.986977556471569, -0.00018723223852434856, 2026, 11.987, 2026],
+  }),
 ];
