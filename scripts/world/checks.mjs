@@ -6,6 +6,7 @@ const NUMBERS = {
   year: 'second_year',
   compared: 'compared_value',
   saw: 'seen_value',
+  sawYear: 'seen_year',
 };
 const LETTERS = 'abcdefghijklmnopqrstuvwxyz';
 /** A number inside words. The point or comma at the end of a sentence isn't part of it. */

@@ -457,8 +457,8 @@ export const colombia = countryModel({
     countryOwesAbroadIn: estimatedBy(method.currencySharesFilled),
     agreements: joined(
       by.abroad.agreements.ecTradeAgreements.of({ eu_colombia_ecuador_and_peru: 2013 }, 2026, {
-        at: 'Table "Agreements in place"; policy.trade.ec.europa.eu/eu-trade-relationships-country-and-region/countries-and-regions/andean-community_en, "has been provisionally applied since 1 January 2017"',
-        note: 'EU - Colombia, Ecuador and Peru: free trade in goods.',
+        at: 'Table "Agreements in place"; policy.trade.ec.europa.eu/eu-trade-relationships-country-and-region/countries-and-regions/andean-community_en, "with Colombia since 1 August 2013"; policy.trade.ec.europa.eu/eu-trade-relationships-country-and-region/countries-and-regions/andean-community_en, "has been provisionally applied since 1 January 2017"; policy.trade.ec.europa.eu/eu-trade-relationships-country-and-region/countries-and-regions/andean-community_en, "with Peru since 1 March 2013"',
+        note: 'EU - Colombia, Ecuador and Peru: free trade in goods. The first pair applied from March 2013. For each partner use the later of the two dates. Peru joined on 1 March 2013, Colombia on 1 August 2013 and Ecuador on 1 January 2017.',
       }),
       by.abroad.agreements.ukPreferentialTariffs.of({ uk_colombia_ecuador_and_peru: 2021 }, 2026, {
         note: 'United Kingdom - Colombia, Ecuador and Peru: free trade in goods. Lower customs that began on 1 January 2021 are in the law since the evening before.',

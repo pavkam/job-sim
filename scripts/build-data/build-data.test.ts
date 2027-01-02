@@ -124,6 +124,9 @@ describe('the data rules', () => {
     expect(findProblems(checked({ second_value: fact.value }))).toEqual([]);
     const second = { second_value: fact.value, second_year: '2024', compared_value: fact.value };
     expect(findProblems(checked(second))).toEqual([]);
+    expect(findProblems(checked({ seen_year: '2023' }))).toHaveLength(1);
+    expect(findProblems(checked({ seen_year: '2023', seen_value: '8' }))).toEqual([]);
+    expect(findProblems(checked({ seen_year: 'now', seen_value: '8' }))).toHaveLength(1);
     expect(findProblems(checked({ ...second, second_year: 'last' }))).toHaveLength(1);
     expect(findProblems(checked({ ...second, compared_value: 'ours' }))).toHaveLength(1);
   });
@@ -136,6 +139,9 @@ describe('the data rules', () => {
     expect(at({ seen_value: '9' }, 7.5)).toBe(9);
     // Rounded, or back where it was.
     expect(at({ seen_value: '9' }, 9.004)).toBeUndefined();
+    const earlier = { at: '', cells: { ...look, seen_value: '9', seen_year: '2025' } };
+    expect(outlivedAt(earlier, 9, '2024')).toBe(9);
+    expect(outlivedAt(earlier, 9.004, '2025')).toBeUndefined();
     // Worked out again and "0% apart", yet far off: that was said of another number.
     const again = { check: 'recalculated', second_value: '0.129', difference_pct: '0' };
     expect(at(again, 0.1176)).toBe(0.129);

@@ -18,6 +18,21 @@ These 1,920 entries are part of the [register for 1 January 2027](check_register
 - **30 partner shares.** The archived IMF IMTS 2025 FOB dollar amounts for Guyana and Tuvalu, divided by 2025 GDP and rounded to five significant digits, summed to 0.844179 and 0.10100482 respectively across the selected partners. Scaling the 15 partners in each to the recorded **2024** export ratios, 0.833018 and 0.0646875, reproduced every entry. The year difference matters, particularly in Tuvalu.
 - **Nine export weights.** Averaging the [WDI merchandise percentages](https://databank.worldbank.org/source/world-development-indicators) over the named years after multiplying by merchandise exports divided by the greater of merchandise and total exports reproduced each weight.
 
+### Partner exports reviewed on 2 January
+
+The [offline calculation](../../scripts/data/align_trade.mjs) checks the December 2026 IMF IMTS file by its SHA-256 digest. It ranks the destinations by annual merchandise exports in dollars, verifies all 30 earlier published shares against 2025 GDP, then reads 2024 GDP and exports from the same [UN national accounts](https://data.un.org/Data.aspx?d=SNAAMA&f=grID%3A101%3BcurrID%3AUSD%3BpcFlag%3A0). Goods and services exports for 2025 were missing from both of the [World Bank series](https://api.worldbank.org/v2/country/GUY;TUV/indicator/NE.EXP.GNFS.CD?date=2024:2025&format=json) we checked, including the [balance of payments](https://api.worldbank.org/v2/country/GUY;TUV/indicator/BX.GSR.GNFS.CD?date=2024:2025&format=json).
+
+| Exporter | 2024 top 15 before any limit, % of GDP | 2024 total exports, % of GDP | Factor on every destination | Different buyers from 2025 |
+| --- | ---: | ---: | ---: | ---: |
+| Guyana | 74.8340 | 83.3018 | 1 | 4 |
+| Tuvalu | 9.6624 | 6.46875 | 0.669476 | 11 |
+
+Using a single year removes the conflict for Guyana. Tuvalu's range shows each share with and without the national limit. The calculation keeps the order and weights of the 15 biggest destinations. Run `node scripts/data/align_trade.mjs` to check the stored estimates and `--apply` to refresh them. The 2025 comparison remains in the reader. A change of year now expires an earlier review even when the reported figures are close. That matters for the Guyana to Italy entry. The 30 replacement estimates still need another reader.
+
+We compared six stories each for Taiwan, Guyana, the four EU members and the three Andean partners. All 54 national comparisons matched. Tuvalu is on the map only. All nine world stories completed with 180 economies and 43 finite series. The largest change in final GDP was 0.000071% of starting GDP or less.
+
+[The commodity reader](../../scripts/data/check_export_weights.mjs) reproduces six fuel weights, two metal weights and one food weight using three years per country in WDI dated 16 December 2026. All nine agree at four decimal places. The checks keep the unrounded differences as well as the current estimates.
+
 ## Other changes
 
 [Hong Kong's vacancies](https://data.gov.hk/en-data/dataset/hk-rvd-tsinfo_rvd-property-market-statistics/resource/910afbe2-a4d6-470e-9d29-03d9280194dc) divided by [stock](https://data.gov.hk/en-data/dataset/hk-rvd-tsinfo_rvd-property-market-statistics/resource/85c0c1c2-52a5-43a4-bca9-36399a5b94e0) were 2,385,700 / 13,545,400 square metres in 2025, or 17.61%. [Singapore's office release](https://www.ura.gov.sg/news/media/pr26-73/) gives 10.0% at the end of the third quarter of 2026. Both match.

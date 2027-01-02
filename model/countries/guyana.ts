@@ -422,7 +422,7 @@ export const guyana = countryModel({
   },
 
   links: {
-    sellsTo: estimatedBy(method.tradeScaled),
+    sellsTo: estimatedBy(method.tradeCommonYear),
     ownsCompaniesIn: joined(
       by.links.ownsCompaniesIn.imfDip.of({ other: 13_090_000 }, 2025, {
         at: 'IMF DIP, reported by partners, INWD_D_NETLA_FALL_ALL, counterpart GUY, sum of 67 small pairs',

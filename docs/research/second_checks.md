@@ -1,5 +1,15 @@
 # Which figures still need another check?
 
+## Comparisons recovered on 2 January
+
+We compared two drafts against the current values, units, dates, methods and sources and checked who entered each figure. The two sets have no overlapping keys. The first adds 7,612 checks, including 54 comparisons of religious affiliation. The 25 figures dated 2026 use the publication year of the edition where a survey year was unavailable. [The offline readers](../../scripts/data/verify_reviewed.mjs) reproduce the comparisons.
+
+The other 860 checks include 336 exact matches, 520 others within half a percent and four estimates of the fuel share of mining (Armenia, Ethiopia, Honduras and Nicaragua) that agree to three decimal places. We kept the unrounded calculation and its difference. These drafts account for 8,472 additional figures compared by someone else. The [live totals](https://pavkam.dev/job-sim/data/coverage.json) count only comparisons that still apply to the value in use.
+
+A review applies to the observation year as well as the value. When a refresh moves the record to a different year, the check keeps the old observation year and number. The year of a second publication can be different again. The build leaves superseded reviews out of the coverage total and shows their original year with the earlier value.
+
+## Starting point
+
 On 1 January 2027 the build contained 340,914 facts. A different agent had compared, read again or recalculated 282,332. Another 4,313 had only a check against a total or range. For 54,269 there was no current check by someone else. These are counts of figures, so a table check can cover many of them. Two agents can use the same source.
 
 | What the figure represents | No qualifying check on record | Only checks of earlier values by others | Total still to check |

@@ -107,13 +107,16 @@ const UNITS = [1, 100, 1e3, 1e6, 1e9];
  * Where nobody wrote it down, a number worked out or read again tells it: "0% apart" beside a number that lies far off was said of
  * another one. Who read it again may have noted it in the unit of the source, so it counts in the unit that brings it nearest to ours.
  */
-export function outlivedAt({ cells }: Row, value: number): number | undefined {
+export function outlivedAt({ cells }: Row, value: number, year?: string): number | undefined {
   if (cells.result === 'no_second_source') {
     return undefined;
   }
   if ((cells.seen_value ?? '') !== '') {
     const seen = Number(cells.seen_value);
-    return isAnother(seen, value) ? seen : undefined;
+    // The same rounded number in another year still needs another comparison.
+    return (cells.seen_year && cells.seen_year !== year) || isAnother(seen, value)
+      ? seen
+      : undefined;
   }
   const { second_value: again = '', difference_pct: said = '' } = cells;
   const isReread = cells.check === 'source_reread';
@@ -282,6 +285,9 @@ export function findProblems(data: Data): string[] {
     const { seen_value: seen = '' } = row.cells;
     if (seen !== '' && !isNumber(seen)) {
       say(row, 'seen_value must be a number');
+    }
+    if (row.cells.seen_year && (seen === '' || !/^\d{4}$/.test(row.cells.seen_year))) {
+      say(row, 'seen_year needs a four-digit year and the corresponding seen_value');
     }
     if (year !== '' && !/^(?:19|20)\d{2}$/.test(year)) {
       say(row, `second_year must be a year, not "${year}"`);

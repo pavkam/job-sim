@@ -452,8 +452,6 @@ export const kiribati = placeOnMap({
     shortOfMoneySpending: estimatedBy(method.shortOfMoneyLoans),
     shortOfMoneyOwns: estimatedBy(method.shortOfMoneyLoans),
     becomesShortOfMoney: estimatedBy(method.becomesShortElsewhere),
-    rent: estimatedBy(method.actualRentTotal),
-    rentByIncome: estimatedBy(method.actualRentFilled),
     homes: estimatedBy(method.tenantsFilled),
     povertyLine: by.households.povertyLine.of(1471, 2025, {
       at: 'PIP pip endpoint, year 2025, fill_gaps, column spl: 5.451 international dollars of 2021 a day',

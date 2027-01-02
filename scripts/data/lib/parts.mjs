@@ -74,8 +74,9 @@ export const PARTS = {
         'investment|un_sna_main_aggregates',
         'investment|wb_wdi_2',
         'population|wb_wdi_2',
+        'population_by_age|wb_wdi_2',
       ],
-      indicator: ['gdp_growth', 'gdp_ppp', 'population_by_age'],
+      indicator: ['gdp_growth', 'gdp_ppp'],
       'by place': { 'gdp|imf_weo|': 'ERI SSD YEM' },
     },
     economy_band_fill: {

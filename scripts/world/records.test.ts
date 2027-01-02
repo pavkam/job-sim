@@ -77,6 +77,19 @@ describe('what a script of research puts into model/', () => {
     expect(looks(looked).find(one => one.checked_by === 'someone')!.seen_value).toBe('');
   });
 
+  it('keeps the original observation year across imports even if the new value rounds to the same number', () => {
+    const at = (row: Cells) => row.iso3 === 'BRA' && mine(row);
+    const old = rates.find(at)!;
+    const move = (year: string) => rates.map(row => (at(row) ? { ...row, year } : row));
+    const one = rowsAfter(rows, { by: 'someone', mine, facts: move('2001') });
+    const two = rowsAfter(one, { by: 'someone', mine, facts: move('2002') });
+    const held = two
+      .checks!.map(r => r.cells)
+      .filter(c => at(c) && c.result !== 'no_second_source');
+    expect(held.length).toBeGreaterThan(0);
+    expect(held.every(c => c.seen_year === old.year && c.seen_value === old.value)).toBe(true);
+  });
+
   it('puts a new source behind the one that comes before it by name, so that two people rarely change one line', () => {
     const names = (all: Rows) => all.sources!.map(({ cells }) => cells.source_id!);
     const old = names(rows);

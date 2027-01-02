@@ -95,7 +95,7 @@ const bySurvey = (iso3) => {
   const weight = FIFTHS.map((_, i) => b['d' + (2 * i + 1)] + b['d' + (2 * i + 2)]);
   return FIFTHS.reduce((a, q, i) => a + paid.get(iso3).is[q] * weight[i], 0) / weight.reduce((a, x) => a + x, 0);
 };
-const places = [...paid.keys()].filter((c) => c !== 'WLD').sort();
+const places = [...paid.keys()].filter((c) => c !== 'WLD' && FIFTHS.every((q) => Number.isFinite(paid.get(c).is[q]))).sort();
 const known = new Map(places.map((c) => [c, [byOecd(c), byEurostat(c)].filter(Boolean).sort((a, b) => b.year - a.year)[0]]).filter(([, k]) => k));
 const both = [...known.keys()].filter((c) => paid.get(c).measured);
 const ratio = (c) => known.get(c).v / bySurvey(c);

@@ -43,6 +43,7 @@ export interface PackedCheck extends Pick<
   | 'secondYear'
   | 'comparedValue'
   | 'seenValue'
+  | 'seenYear'
   | 'differencePct'
   | 'note'
   | 'own'

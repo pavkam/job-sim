@@ -604,7 +604,7 @@ export const inTradeAgreement12 =
 export const inTradeAgreement13 =
   'EU - Chile: free trade in goods. A member of the union is in it since it joined the union, or since the agreement began.';
 export const inTradeAgreement14 =
-  'EU - Colombia, Ecuador and Peru: free trade in goods. A member of the union is in it since it joined the union, or since the agreement began.';
+  'EU - Colombia, Ecuador and Peru: free trade in goods. A member of the union is in it since it joined the union, or since the agreement began. The first pair applied from March 2013. For each partner use the later of the two dates. Peru joined on 1 March 2013, Colombia on 1 August 2013 and Ecuador on 1 January 2017.';
 export const inTradeAgreement15 =
   "EU - Côte d'Ivoire: free trade in goods. A member of the union is in it since it joined the union, or since the agreement began.";
 export const inTradeAgreement16 = 'EU - Eastern and Southern Africa States: free trade in goods.';
@@ -2156,8 +2156,6 @@ export const foreignLiabilitiesShareGdp =
 export const badLoans =
   'Estimated, not measured; donors have values from different years, reference year 2025';
 export const miningFuelShare = 'What mining there is digs stone, sand or salt.';
-export const actualRentShareByIncome =
-  'Cut to all that this fifth spends on rent, with the rent that owners save.';
 export const anchorCurrency =
   'In 34 months one unit of the anchor cost 1 of its own money, never more than 0.00% away from that.';
 export const healthSpending =

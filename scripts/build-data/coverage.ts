@@ -51,7 +51,9 @@ export function coverageOf(data: Data): Coverage {
     const checks = rowsBy(checksOf.get(iso3) ?? [], factId);
     for (const row of facts) {
       const all = checkIds(row).flatMap(id => checks.get(id) ?? []);
-      const own = all.filter(check => outlivedAt(check, Number(row.cells.value)) === undefined);
+      const own = all.filter(
+        check => outlivedAt(check, Number(row.cells.value), row.cells.year) === undefined,
+      );
       const byOthers = (check: Row): boolean =>
         check.cells.result !== 'no_second_source' && !isOwnCheck(row, check);
       const done = own.filter(byOthers);

@@ -3,7 +3,7 @@
 // Exporters that do not report are filled from what their partners say they imported (mirror data, import values include insurance and freight, so they run a few percent high).
 import { mkdirSync } from 'node:fs';
 import { curl } from './lib/download.mjs';
-import { existsSync, readFileSync, save, writeFileSync } from './lib/tables.mjs';
+import { existsSync, readFileSync, readTable, save, writeFileSync } from './lib/tables.mjs';
 
 const UA = 'Mozilla/5.0 (compatible; open-data-research/1.0)';
 const today = new Date().toISOString().slice(0, 10);
@@ -56,13 +56,19 @@ for (const f of ['data/facts/economy.csv', 'data/facts/economy_taiwan.csv']) {
     }
   }
 }
-const facts = [];
+// The matched-year reader ranks its own partners and uses GDP from the same
+// national accounts as the ceiling. Keep those complete series across a broader import.
+const aligned = readTable('data/facts/economy_trade.csv').filter(r=>r.method_id==='m_trade_common_year');
+const matched = new Set(aligned.map(r=>r.iso3));
+for(const iso of matched) {if(aligned.filter(r=>r.iso3===iso).length!==15) {throw new Error('Review '+iso+' with align_trade.mjs before replacing partners');}}
+const facts = aligned.map(r=>[r.iso3,r.indicator,r.category,r.value,r.unit,r.year,r.source_id,r.locator,r.quality,r.method_id,r.note].map(q).join(','));
 const checks = [];
 const src = 'imf_imts';
 const exporters = [...keep].sort();
 let nDirect = 0;
 let nMirror = 0;
 for (const iso of exporters) {
+  if (matched.has(iso)) {continue;}
   const base = gdp.get(iso);
   if (!base) {
     continue;

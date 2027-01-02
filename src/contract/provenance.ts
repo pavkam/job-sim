@@ -96,6 +96,8 @@ export interface CheckRecord {
   readonly comparedValue?: number;
   /** Our number when somebody looked, only where it is another one now: then the check no longer holds and counts for nothing. */
   readonly seenValue?: number;
+  /** Observation year behind a superseded value. */
+  readonly seenYear?: number;
   readonly differencePct?: number;
   /** Done by the person who entered the number, so it is no second pair of eyes. */
   readonly own?: true;

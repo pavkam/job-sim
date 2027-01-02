@@ -66,8 +66,6 @@ export const saintPierreAndMiquelon = placeOnMap({
   // Households and homes
 
   households: {
-    rent: estimatedBy(method.actualRentTotal),
-    rentByIncome: estimatedBy(method.actualRentFilled),
     homes: estimatedBy(method.tenantsFilled),
   },
 

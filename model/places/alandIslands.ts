@@ -17,8 +17,6 @@ export const alandIslands = placeOnMap({
   // Households and homes
 
   households: {
-    rent: estimatedBy(method.actualRentTotal),
-    rentByIncome: estimatedBy(method.actualRentFilled),
     homes: estimatedBy(method.tenantsFilled),
   },
 

@@ -506,6 +506,14 @@ export const taiwanPayByOccupation = source({
   read: '2026-12-31',
   licence: 'Open Government Data License, version 1.0 (Taiwan): free to use with attribution',
 });
+export const taiwanRegister2024 = source({
+  id: 'taiwan_register_2024',
+  title: 'Household registration statistics for December 2024, issued 10 January 2025',
+  publisher: 'Department of Household Registration, Ministry of the Interior, Taiwan',
+  url: 'https://www.ris.gov.tw/info-liferay/app/channel/newsDetail/25010858',
+  read: '2027-01-02',
+  licence: 'Three published counts and the total, with attribution',
+});
 export const tajikistanGoal = source({
   id: 'tajikistan_goal',
   title: 'Objective of monetary policy',
@@ -1880,6 +1888,14 @@ export const edwardsLevyyeyati2005 = source({
   url: 'https://www.nber.org/papers/w9867',
   read: '2026-12-29',
   licence: 'copyright of the publisher; abstract cited',
+});
+export const eeaEnlargement = source({
+  id: 'eea_enlargement',
+  title: 'EEA Legal Texts, enlargements of the European Economic Area',
+  publisher: 'European Free Trade Association',
+  url: 'https://www.efta.int/about-efta/legal-documents/eea-legal-texts',
+  read: '2027-01-02',
+  licence: 'Effective dates, with attribution',
 });
 export const cespedesVelasco2012 = source({
   id: 'cespedes_velasco_2012',
@@ -10966,6 +10982,14 @@ export const euDirective200536 = source({
   url: 'https://www.legislation.gov.uk/eudr/2005/36/title/III/chapter/III',
   read: '2026-12-31',
   licence: 'quoted for single figures from a law or an official report',
+});
+export const euKoreaProtocolHrv = source({
+  id: 'eu_korea_protocol_hrv',
+  title: 'Additional protocol to the EU–Korea agreement on the accession of Croatia, Article 9',
+  publisher: 'Official Journal of the European Union',
+  url: 'https://eur-lex.europa.eu/eli/prot/2014/257/oj/eng',
+  read: '2027-01-02',
+  licence: 'Effective dates, with attribution',
 });
 export const euMembers = source({
   id: 'eu_members',

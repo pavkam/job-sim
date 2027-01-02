@@ -913,4 +913,20 @@ export const ages: readonly Check[] = [
   check('range', 'differs_open', 'researcher-2', '2026-12-29', 'Plausible range 0 to 0.75 (15_64)')
     .own()
     .of({ 'ARE BHR KWT MDV QAT VGB': '15_64' }),
+  check(
+    'total',
+    'agrees',
+    'lead',
+    '2027-01-02',
+    'All three counts sum to the 2024 population. The calculated percentage rounds to {a}%, as printed in point 10 of the same bulletin.',
+    from.taiwanRegister2024,
+  )
+    .own()
+    .with(['value', 'off', 'year', 'compared', 'saw', 'a'], {
+      TWN: {
+        '0_14': [0.11720000000000001, 0, 2024, 0.11720000000000001, 0.11719488107376769, 11.72],
+        '15_64': [0.691, 0, 2024, 0.691, 0.6909818369229007, '69.10'],
+        '65_plus': [0.1918, 0, 2024, 0.1918, 0.1918232820033316, 19.18],
+      },
+    }),
 ];

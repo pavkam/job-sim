@@ -297,6 +297,8 @@ test('a check of a number that was changed since says so and hides behind nothin
     brief: 'Not checked again since it was changed',
   });
   expect(lines.find(({ outlived }) => outlived)!.text).toContain('9 months');
+  const older = check({ ...old, seenYear: 2025 });
+  expect(checkLines(record([older], months))[0]?.text).toContain('9 months for 2025');
   // Somebody else has looked at the number that stands here now.
   const now = check({ check: 'source_reread' });
   expect(mainCheck(checkLines(record([none, old, now], months))).sign).toBe('agrees');

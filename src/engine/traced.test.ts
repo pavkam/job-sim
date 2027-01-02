@@ -8,12 +8,12 @@ import { tracePovertyLine } from './traced';
 const host = createHost(
   async path => JSON.parse(await readFile(`public/data/${path}`, 'utf8')) as unknown,
 );
-const lineOf = async (iso3: string) => {
+const lineOf = async (iso3: string, reader = host) => {
   // The line stands still, so a year without a shock tells it as well as any run.
-  const run = await host.run(emptyScenario(iso3, 2027, 2027));
+  const run = await reader.run(emptyScenario(iso3, 2027, 2027));
   return (
     run.earn &&
-    (await host.explain({
+    (await reader.explain({
       kind: 'simulated',
       scenario: run.scenario,
       month: 0,
@@ -53,8 +53,34 @@ test('the formula of the poverty line gives the number of the run', async () => 
   expect(without).toBe(0);
 }, 120_000);
 
-test('when the age split is missing the formula counts everyone and labels the assumption', async () => {
+test('Taiwan uses registered seniors in 2024 with the separately dated pension rate', async () => {
   const line = await lineOf('TWN');
+  const seniors = line?.facts.find(f => f.key === 'population_by_age:65_plus');
+  expect(seniors?.year).toBe(2024);
+  expect(seniors?.value).toBeCloseTo(4488707 / 23400220, 10);
+  expect((100 * seniors!.value).toFixed(4)).toBe('19.1823');
+  expect(line?.facts.find(f => f.key === 'pension_coverage')).toMatchObject({
+    value: 0.993,
+    year: 2023,
+  });
+  expect(line?.limits).not.toContain('assume everyone lives from pay');
+  expect(line?.traced?.amounts['People who live from a pension']?.value).toBeCloseTo(
+    4488707 * 0.993,
+    3,
+  );
+});
+
+test('when the age split is missing the formula counts everyone and labels the assumption', async () => {
+  const withoutAges = createHost(async path => {
+    const data: unknown = JSON.parse(await readFile(`public/data/${path}`, 'utf8'));
+    if (path === 'country/TWN.json' && data !== null && typeof data === 'object') {
+      return Object.fromEntries(
+        Object.entries(data).filter(([k]) => !k.startsWith('population_by_age:')),
+      );
+    }
+    return data;
+  });
+  const line = await lineOf('TWN', withoutAges);
   expect(line?.limits).toContain('assume everyone lives from pay');
   expect(line?.facts.some(fact => fact.key === 'population_by_age:65_plus')).toBe(false);
   const population = line!.facts.find(fact => fact.key === 'population')!;

@@ -157,7 +157,10 @@ function lineOf(record: FactRecord, check: CheckRecord): CheckLine {
       ...base,
       sign: 'none',
       title,
-      text: `When somebody looked, this number was ${sayFact(record, check.seenValue)}.`,
+      text:
+        check.seenYear === undefined
+          ? `When somebody looked, this number was ${sayFact(record, check.seenValue)}.`
+          : `This check covered ${sayFact(record, check.seenValue)} for ${check.seenYear}.`,
       brief: title,
       notes: [],
       outlived: true,

@@ -172,8 +172,6 @@ export const cookIslands = placeOnMap({
   // Households and homes
 
   households: {
-    rent: estimatedBy(method.actualRentTotal),
-    rentByIncome: estimatedBy(method.actualRentFilled),
     homes: estimatedBy(method.tenantsFilled),
     livesAs: by.households.livesAs.of(
       {

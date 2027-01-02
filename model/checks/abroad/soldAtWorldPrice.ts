@@ -906,7 +906,43 @@ export const soldAtWorldPrice: readonly Check[] = [
       ZMB: { metals: [0.7211, 8.3088, 2025, 0.6657] },
       ZWE: { metals: [0.2573, 13.3104, 2025, 0.2271] },
     }),
+  check(
+    'recalculated',
+    'agrees',
+    'lead',
+    '2027-01-02',
+    'WDI, 16 December 2026. In {a}, {b}, {c}, multiply TX.VAL.FUEL.ZS.UN divided by 100 by merchandise exports over the larger of merchandise and total exports (BX.GSR.GNFS.CD). The mean agrees at four decimals. The percentage gap uses the unrounded mean.',
+    from.wbWorldPriceGoods,
+  ).with(['value', 'off', 'year', 'saw', 'a', 'b', 'c'], {
+    BFA: { fuel: [0.00012535649739910752, 25.356497399107525, 2024, 0.0001, 2022, 2023, 2024] },
+    COM: { fuel: [0.00006271640402178319, -37.28359597821681, 2023, 0.0001, 2021, 2022, 2023] },
+    HND: { fuel: [0.00044557156334684234, 11.392890836710578, 2024, 0.0004, 2022, 2023, 2024] },
+    LUX: { fuel: [0.0001141435947434717, 14.143594743471688, 2025, 0.0001, 2023, 2024, 2025] },
+    NCL: { fuel: [0.00006013000901665152, -39.86999098334848, 2015, 0.0001, 2013, 2014, 2015] },
+    VCT: { fuel: [0.00008932688733754874, -10.673112662451267, 2023, 0.0001, 2021, 2022, 2023] },
+  }),
   check('second_source', 'no_second_source', 'researcher-3', '2026-12-30', 'Our estimate.')
     .own()
     .of({ 'CPV GNB GUM PRI PSE SOM SRB TCD TKM TWN': every(3) }),
+  check(
+    'recalculated',
+    'agrees',
+    'lead',
+    '2027-01-02',
+    'WDI, 16 December 2026. In {a}, {b}, {c}, multiply TX.VAL.MMTL.ZS.UN divided by 100 by merchandise exports over the larger of merchandise and total exports (BX.GSR.GNFS.CD). The mean agrees at four decimals. The percentage gap uses the unrounded mean.',
+    from.wbWorldPriceGoods,
+  ).with(['value', 'off', 'year', 'saw', 'a', 'b', 'c'], {
+    IRQ: { metals: [0.000233255399450161, 16.62769972508049, 2024, 0.0002, 2022, 2023, 2024] },
+    TLS: { metals: [0.00007812772417794423, -21.872275822055766, 2023, 0.0001, 2021, 2022, 2023] },
+  }),
+  check(
+    'recalculated',
+    'agrees',
+    'lead',
+    '2027-01-02',
+    'WDI, 16 December 2026. In 2011, 2012, 2013, multiply TX.VAL.FOOD.ZS.UN divided by 100 by merchandise exports over the larger of merchandise and total exports (BX.GSR.GNFS.CD). The mean agrees at four decimals. The percentage gap uses the unrounded mean.',
+    from.wbWorldPriceGoods,
+  ).with(['value', 'off', 'year', 'saw'], {
+    VEN: { food: [0.0003345044460536417, 11.501482017880571, 2013, 0.0003] },
+  }),
 ];

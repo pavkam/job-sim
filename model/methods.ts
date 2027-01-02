@@ -3220,6 +3220,24 @@ export const tivaSplit: Method = {
     where: [],
   },
 };
+export const tradeCommonYear: Method = {
+  id: 'm_trade_common_year',
+  title: 'Partner exports and the national total in the same year',
+  explanation:
+    'We use the latest year for which both sources reported the amounts we need. Divide the value of goods sold to each of the 15 largest destinations by GDP from the same national accounts as total exports. If the combined share exceeds all goods and services exported, reduce it to that total. The same factor applies to every destination, so their weights stay in proportion. An export through a port may be recorded differently in customs and national accounts.',
+  formula:
+    'Partner share = goods to this destination / GDP × the smaller of 1 and total export share / sum of partner shares',
+  inputs: ['imf_imts', 'un_sna_main_aggregates', 'exports'],
+  maths: {
+    tex: String.raw`x_j=\frac{d_j}{Y}\min\left(1,\frac{X Y}{\sum_k d_k}\right)`,
+    where: [
+      'x_j: partner exports as a share of GDP [exports_to]',
+      'd_j: goods sold to this destination in US dollars',
+      'Y: GDP in US dollars in the same national accounts',
+      'X: all exports as a share of GDP [exports]',
+    ],
+  },
+};
 export const timShare: Method = {
   id: 'm_tim_share',
   title: 'Jobs by kind of business from the OECD trade tables',

@@ -45,8 +45,6 @@ export const saintMartin = placeOnMap({
   // Households and homes
 
   households: {
-    rent: estimatedBy(method.actualRentTotal),
-    rentByIncome: estimatedBy(method.actualRentFilled),
     homes: estimatedBy(method.tenantsFilled),
     electricity: by.households.electricity.of(1, 2024),
   },

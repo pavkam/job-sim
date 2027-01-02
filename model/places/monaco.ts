@@ -135,8 +135,6 @@ export const monaco = placeOnMap({
 
   households: {
     mortgagesUnpaid: estimatedBy(method.mortgageNplFromBankNpl),
-    rent: estimatedBy(method.actualRentTotal),
-    rentByIncome: estimatedBy(method.actualRentFilled),
     homes: estimatedBy(method.tenantsFilled),
     online: by.households.online.of(0.9904, 2024),
     electricity: by.households.electricity.of(1, 2024),

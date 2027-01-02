@@ -8,7 +8,7 @@ import type { ByCountry } from '../../kit/estimate';
 const list = guesses(
   'share',
   from.ourFill,
-  'Rent by fifth of income, all fifths together 2.9% of spending, times 0.82',
+  'Rent by fifth of income, all fifths together 2.2% of spending, times 0.82',
   { error: noneKnown, method: method.actualRentTotal },
 );
 
@@ -21,47 +21,44 @@ const shared2 = list.of(0.0399, 2024, {
 const shared3 = list.of(0.0117, 2024, {
   at: 'Rent by fifth of income, all fifths together 1.4% of spending, times 0.82',
 });
-const shared4 = list.of(0.0546, 2024, {
+const shared4 = list.of(0.0236, 2024, {
+  at: 'Rent by fifth of income, all fifths together 2.9% of spending, times 0.82',
+});
+const shared5 = list.of(0.0546, 2024, {
   at: 'Rent by fifth of income, all fifths together 6.7% of spending, times 0.82',
 });
-const shared5 = list.of(0.0196, 2024, {
+const shared6 = list.of(0.0196, 2024, {
   at: 'Rent by fifth of income, all fifths together 2.4% of spending, times 0.82',
 });
-const shared6 = list.of(0.027, 2024, {
+const shared7 = list.of(0.027, 2024, {
   at: 'Rent by fifth of income, all fifths together 3.3% of spending, times 0.82',
 });
-const shared7 = list.of(0.0224, 2024, {
+const shared8 = list.of(0.0224, 2024, {
   at: 'Rent by fifth of income, all fifths together 2.7% of spending, times 0.82',
 });
-const shared8 = list.of(0.0243, 2024, {
+const shared9 = list.of(0.0243, 2024, {
   at: 'Rent by fifth of income, all fifths together 3.0% of spending, times 0.82',
 });
-const shared9 = list.of(0.0177, 2024, {
-  at: 'Rent by fifth of income, all fifths together 2.2% of spending, times 0.82',
+const shared10 = list.of(0.0234, 2024, {
+  at: 'Rent by fifth of income, all fifths together 2.9% of spending, times 0.82',
 });
-const shared10 = list.of(0.0226, 2024, {
+const shared11 = list.of(0.0226, 2024, {
   at: 'Rent by fifth of income, all fifths together 2.8% of spending, times 0.82',
 });
-const shared11 = list.of(0.0185, 2024, {
+const shared12 = list.of(0.0185, 2024, {
   at: 'Rent by fifth of income, all fifths together 2.3% of spending, times 0.82',
 });
-const shared12 = list.of(0.0189, 2024, {
-  at: 'Rent by fifth of income, all fifths together 2.3% of spending, times 0.82',
-});
-const shared13 = list.of(0.0178, 2024, {
-  at: 'Rent by fifth of income, all fifths together 2.2% of spending, times 0.82',
-});
-const shared14 = list.of(0.0304, 2024, {
+const shared13 = list.of(0.0304, 2024, {
   at: 'Rent by fifth of income, all fifths together 3.7% of spending, times 0.82',
 });
-const shared15 = list.of(0.0052, 2024, {
+const shared14 = list.of(0.0052, 2024, {
   at: 'Rent by fifth of income, all fifths together 0.6% of spending, times 0.82',
 });
-const shared16 = list.of(0.0207, 2024, {
+const shared15 = list.of(0.0207, 2024, {
   at: 'Rent by fifth of income, all fifths together 2.5% of spending, times 0.82',
 });
-const shared17 = list.of(0.0383, 2024, {
-  at: 'Rent by fifth of income, all fifths together 4.7% of spending, times 0.82',
+const shared16 = list.of(0.0239, 2024, {
+  at: 'Rent by fifth of income, all fifths together 2.9% of spending, times 0.82',
 });
 
 export const rent = {
@@ -80,7 +77,7 @@ export const rent = {
     at: 'Rent by fifth of income, all fifths together 0.3% of spending, times 0.82',
   }),
   BDI: shared3,
-  BEN: list.of(0.0236, 2024),
+  BEN: shared4,
   BFA: list.of(0.0129, 2024, {
     at: 'Rent by fifth of income, all fifths together 1.6% of spending, times 0.82',
   }),
@@ -88,9 +85,9 @@ export const rent = {
     at: 'Rent by fifth of income, all fifths together 3.0% of spending, times 0.82',
   }),
   BHR: shared2,
-  BHS: shared4,
-  BLR: shared5,
-  BLZ: shared6,
+  BHS: shared5,
+  BLR: shared6,
+  BLZ: shared7,
   BOL: list.of(0.0228, 2024, {
     at: 'Rent by fifth of income, all fifths together 2.8% of spending, times 0.82',
   }),
@@ -116,20 +113,22 @@ export const rent = {
   CHN: list.of(0.0165, 2024, {
     at: 'Rent by fifth of income, all fifths together 2.0% of spending, times 0.82',
   }),
-  CIV: list.of(0.0235, 2024),
-  CMR: shared7,
+  CIV: list.of(0.0235, 2024, {
+    at: 'Rent by fifth of income, all fifths together 2.9% of spending, times 0.82',
+  }),
+  CMR: shared8,
   COD: list.of(0.0191, 2024, {
     at: 'Rent by fifth of income, all fifths together 2.3% of spending, times 0.82',
   }),
   COG: list.of(0.0215, 2024, {
     at: 'Rent by fifth of income, all fifths together 2.6% of spending, times 0.82',
   }),
-  COL: shared4,
-  COM: shared8,
+  COL: shared5,
+  COM: shared9,
   CPV: list.of(0.0174, 2024, {
     at: 'Rent by fifth of income, all fifths together 2.1% of spending, times 0.82',
   }),
-  CUB: shared9,
+  CUB: list.of(0.0177, 2024),
   DJI: list.of(0.0225, 2024, {
     at: 'Rent by fifth of income, all fifths together 2.8% of spending, times 0.82',
   }),
@@ -151,23 +150,21 @@ export const rent = {
   FJI: list.of(0.0188, 2024, {
     at: 'Rent by fifth of income, all fifths together 2.3% of spending, times 0.82',
   }),
-  GAB: list.of(0.0179, 2024, {
-    at: 'Rent by fifth of income, all fifths together 2.2% of spending, times 0.82',
-  }),
+  GAB: list.of(0.0179, 2024),
   GEO: list.of(0.0016, 2024, {
     at: 'Rent by fifth of income, all fifths together 0.2% of spending, times 0.82',
   }),
   GHA: list.of(0.0408, 2024, {
     at: 'Rent by fifth of income, all fifths together 5.0% of spending, times 0.82',
   }),
-  GIN: shared8,
+  GIN: shared9,
   GMB: list.of(0.0198, 2024, {
     at: 'Rent by fifth of income, all fifths together 2.4% of spending, times 0.82',
   }),
   GNB: list.of(0.0298, 2024, {
     at: 'Rent by fifth of income, all fifths together 3.6% of spending, times 0.82',
   }),
-  GTM: shared9,
+  GTM: list.of(0.0177, 2024),
   GUM: list.of(0.0777, 2024, {
     at: 'Rent by fifth of income, all fifths together 9.5% of spending, times 0.82',
   }),
@@ -175,25 +172,25 @@ export const rent = {
   HKG: list.of(0.0745, 2024, {
     at: 'Rent by fifth of income, all fifths together 9.1% of spending, times 0.82',
   }),
-  HND: list.of(0.0234, 2024),
-  HTI: shared10,
+  HND: shared10,
+  HTI: shared11,
   IDN: list.of(0.0084, 2024, {
     at: 'Rent by fifth of income, all fifths together 1.0% of spending, times 0.82',
   }),
   IND: list.of(0.0197, 2024, {
     at: 'Rent by fifth of income, all fifths together 2.4% of spending, times 0.82',
   }),
-  IRN: list.of(0.0182, 2024, {
-    at: 'Rent by fifth of income, all fifths together 2.2% of spending, times 0.82',
-  }),
+  IRN: list.of(0.0182, 2024),
   IRQ: list.of(0.019, 2024, {
     at: 'Rent by fifth of income, all fifths together 2.3% of spending, times 0.82',
   }),
   JAM: list.of(0.0273, 2024, {
     at: 'Rent by fifth of income, all fifths together 3.3% of spending, times 0.82',
   }),
-  JOR: shared11,
-  KAZ: shared12,
+  JOR: shared12,
+  KAZ: list.of(0.0189, 2024, {
+    at: 'Rent by fifth of income, all fifths together 2.3% of spending, times 0.82',
+  }),
   KEN: list.of(0.0528, 2024, {
     at: 'Rent by fifth of income, all fifths together 6.5% of spending, times 0.82',
   }),
@@ -209,24 +206,24 @@ export const rent = {
   KWT: list.of(0.0888, 2024, {
     at: 'Rent by fifth of income, all fifths together 10.9% of spending, times 0.82',
   }),
-  LAO: list.of(0.0236, 2024),
-  LBN: list.of(0.0234, 2024),
+  LAO: shared4,
+  LBN: shared10,
   LBR: list.of(0.0227, 2024, {
     at: 'Rent by fifth of income, all fifths together 2.8% of spending, times 0.82',
   }),
-  LBY: shared13,
+  LBY: list.of(0.0178, 2024),
   LCA: list.of(0.021, 2024, {
     at: 'Rent by fifth of income, all fifths together 2.6% of spending, times 0.82',
   }),
   LKA: shared3,
-  LSO: shared8,
-  MAC: shared14,
+  LSO: shared9,
+  MAC: shared13,
   MAR: list.of(0.0252, 2024, {
     at: 'Rent by fifth of income, all fifths together 3.1% of spending, times 0.82',
   }),
-  MDA: shared15,
+  MDA: shared14,
   MDG: shared,
-  MDV: shared16,
+  MDV: shared15,
   MLI: list.of(0.0202, 2024, {
     at: 'Rent by fifth of income, all fifths together 2.5% of spending, times 0.82',
   }),
@@ -236,30 +233,26 @@ export const rent = {
   MNE: list.of(0.0071, 2024, {
     at: 'Rent by fifth of income, all fifths together 0.9% of spending, times 0.82',
   }),
-  MNG: shared15,
-  MOZ: shared11,
-  MRT: list.of(0.0239, 2024),
+  MNG: shared14,
+  MOZ: shared12,
+  MRT: shared16,
   MUS: list.of(0.009, 2024, {
     at: 'Rent by fifth of income, all fifths together 1.1% of spending, times 0.82',
   }),
   MWI: list.of(0.0157, 2024, {
     at: 'Rent by fifth of income, all fifths together 1.9% of spending, times 0.82',
   }),
-  MYS: list.of(0.0183, 2024, {
-    at: 'Rent by fifth of income, all fifths together 2.2% of spending, times 0.82',
-  }),
+  MYS: list.of(0.0183, 2024),
   NAM: list.of(0.0254, 2024, {
     at: 'Rent by fifth of income, all fifths together 3.1% of spending, times 0.82',
   }),
   NCL: shared2,
-  NER: shared16,
+  NER: shared15,
   NGA: list.of(0.0319, 2024, {
     at: 'Rent by fifth of income, all fifths together 3.9% of spending, times 0.82',
   }),
-  NIC: list.of(0.0234, 2024),
-  NPL: list.of(0.0184, 2024, {
-    at: 'Rent by fifth of income, all fifths together 2.2% of spending, times 0.82',
-  }),
+  NIC: shared10,
+  NPL: list.of(0.0184, 2024),
   NZL: list.of(0.0672, 2024, {
     at: 'Rent by fifth of income, all fifths together 8.2% of spending, times 0.82',
   }),
@@ -276,11 +269,11 @@ export const rent = {
   PHL: list.of(0.0152, 2024, {
     at: 'Rent by fifth of income, all fifths together 1.9% of spending, times 0.82',
   }),
-  PNG: shared7,
+  PNG: shared8,
   PRI: list.of(0.0444, 2024, {
     at: 'Rent by fifth of income, all fifths together 5.4% of spending, times 0.82',
   }),
-  PRY: shared9,
+  PRY: list.of(0.0177, 2024),
   PSE: list.of(0.0122, 2024, {
     at: 'Rent by fifth of income, all fifths together 1.5% of spending, times 0.82',
   }),
@@ -293,30 +286,28 @@ export const rent = {
   RUS: list.of(0.0403, 2024, {
     at: 'Rent by fifth of income, all fifths together 4.9% of spending, times 0.82',
   }),
-  RWA: shared14,
+  RWA: shared13,
   SAU: list.of(0.0722, 2024, {
     at: 'Rent by fifth of income, all fifths together 8.8% of spending, times 0.82',
   }),
   SDN: list.of(0.0204, 2024, {
     at: 'Rent by fifth of income, all fifths together 2.5% of spending, times 0.82',
   }),
-  SEN: list.of(0.0234, 2024),
-  SGP: list.of(0.0181, 2024, {
-    at: 'Rent by fifth of income, all fifths together 2.2% of spending, times 0.82',
-  }),
+  SEN: shared10,
+  SGP: list.of(0.0181, 2024),
   SLB: list.of(0.0232, 2024, {
     at: 'Rent by fifth of income, all fifths together 2.8% of spending, times 0.82',
   }),
   SLE: list.of(0.0203, 2024, {
     at: 'Rent by fifth of income, all fifths together 2.5% of spending, times 0.82',
   }),
-  SLV: shared9,
+  SLV: list.of(0.0177, 2024),
   SOM: list.of(0.02, 2024, {
     at: 'Rent by fifth of income, all fifths together 2.5% of spending, times 0.82',
   }),
-  STP: shared5,
-  SUR: shared13,
-  SWZ: shared10,
+  STP: shared6,
+  SUR: list.of(0.0178, 2024),
+  SWZ: shared11,
   TCD: list.of(0.02, 2024, {
     at: 'Rent by fifth of income, all fifths together 2.4% of spending, times 0.82',
   }),
@@ -326,8 +317,8 @@ export const rent = {
   THA: list.of(0.0245, 2024, {
     at: 'Rent by fifth of income, all fifths together 3.0% of spending, times 0.82',
   }),
-  TJK: list.of(0.0234, 2024),
-  TKM: shared9,
+  TJK: shared10,
+  TKM: list.of(0.0177, 2024),
   TLS: list.of(0.0044, 2024, {
     at: 'Rent by fifth of income, all fifths together 0.5% of spending, times 0.82',
   }),
@@ -335,10 +326,14 @@ export const rent = {
     at: 'Rent by fifth of income, all fifths together 0.8% of spending, times 0.82',
   }),
   TTO: shared2,
-  TUN: list.of(0.0237, 2024),
-  TUR: shared17,
+  TUN: list.of(0.0237, 2024, {
+    at: 'Rent by fifth of income, all fifths together 2.9% of spending, times 0.82',
+  }),
+  TUR: list.of(0.0383, 2024, {
+    at: 'Rent by fifth of income, all fifths together 4.7% of spending, times 0.82',
+  }),
   TWN: shared2,
-  TZA: shared6,
+  TZA: shared7,
   UGA: list.of(0.0199, 2024, {
     at: 'Rent by fifth of income, all fifths together 2.4% of spending, times 0.82',
   }),
@@ -348,15 +343,15 @@ export const rent = {
   URY: list.of(0.0324, 2024, {
     at: 'Rent by fifth of income, all fifths together 4.0% of spending, times 0.82',
   }),
-  UZB: list.of(0.0234, 2024),
-  VCT: shared9,
+  UZB: shared10,
+  VCT: list.of(0.0177, 2024),
   VEN: list.of(0.0145, 2024, {
     at: 'Rent by fifth of income, all fifths together 1.8% of spending, times 0.82',
   }),
   VNM: list.of(0.0158, 2024, {
     at: 'Rent by fifth of income, all fifths together 1.9% of spending, times 0.82',
   }),
-  VUT: list.of(0.0239, 2024),
+  VUT: shared16,
   WSM: list.of(0.0032, 2024, {
     at: 'Rent by fifth of income, all fifths together 0.4% of spending, times 0.82',
   }),
@@ -369,47 +364,5 @@ export const rent = {
   }),
   ZWE: list.of(0.0282, 2024, {
     at: 'Rent by fifth of income, all fifths together 3.4% of spending, times 0.82',
-  }),
-  ABW: list.of(0.0451, 2024, {
-    at: 'Rent by fifth of income, all fifths together 5.5% of spending, times 0.82',
-  }),
-  AIA: list.of(0.0477, 2024, {
-    at: 'Rent by fifth of income, all fifths together 5.8% of spending, times 0.82',
-  }),
-  ALA: list.of(0.0407, 2024, {
-    at: 'Rent by fifth of income, all fifths together 5.0% of spending, times 0.82',
-  }),
-  ATG: list.of(0.0519, 2024, {
-    at: 'Rent by fifth of income, all fifths together 6.3% of spending, times 0.82',
-  }),
-  BMU: list.of(0.0742, 2024, {
-    at: 'Rent by fifth of income, all fifths together 9.1% of spending, times 0.82',
-  }),
-  COK: list.of(0.0236, 2024),
-  CYM: list.of(0.0822, 2024, {
-    at: 'Rent by fifth of income, all fifths together 10.1% of spending, times 0.82',
-  }),
-  GGY: shared17,
-  KIR: list.of(0.0125, 2024, {
-    at: 'Rent by fifth of income, all fifths together 1.5% of spending, times 0.82',
-  }),
-  LIE: list.of(0.0816, 2024, {
-    at: 'Rent by fifth of income, all fifths together 10.0% of spending, times 0.82',
-  }),
-  MAF: list.of(0.0885, 2024, {
-    at: 'Rent by fifth of income, all fifths together 10.8% of spending, times 0.82',
-  }),
-  MCO: list.of(0.0977, 2024, {
-    at: 'Rent by fifth of income, all fifths together 12.0% of spending, times 0.82',
-  }),
-  NIU: shared12,
-  SPM: list.of(0.0302, 2024, {
-    at: 'Rent by fifth of income, all fifths together 3.7% of spending, times 0.82',
-  }),
-  SXM: list.of(0.0829, 2024, {
-    at: 'Rent by fifth of income, all fifths together 10.1% of spending, times 0.82',
-  }),
-  SYC: list.of(0.0305, 2024, {
-    at: 'Rent by fifth of income, all fifths together 3.7% of spending, times 0.82',
   }),
 } satisfies ByCountry;

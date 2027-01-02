@@ -83,7 +83,7 @@ function packCheck(check: Row, record: Row): PackedCheck {
   const difference = text(cells, 'difference_pct');
   const year = text(cells, 'second_year');
   const compared = text(cells, 'compared_value');
-  const seen = outlivedAt(check, Number(text(record.cells, 'value')));
+  const seen = outlivedAt(check, Number(text(record.cells, 'value')), record.cells.year);
   return {
     check: text(cells, 'check') as PackedCheck['check'],
     result: text(cells, 'result') as PackedCheck['result'],
@@ -93,6 +93,7 @@ function packCheck(check: Row, record: Row): PackedCheck {
     ...(compared === '' ? {} : { comparedValue: Number(compared) }),
     ...(difference === '' ? {} : { differencePct: Number(difference) }),
     ...(seen !== undefined && { seenValue: seen }),
+    ...(seen !== undefined && cells.seen_year && { seenYear: Number(cells.seen_year) }),
     ...(isOwnCheck(record, check) && { own: true }),
     by: text(cells, 'checked_by'),
     on: text(cells, 'checked_on'),
@@ -348,6 +349,7 @@ const NUMBERS = [
   'second_year',
   'compared_value',
   'seen_value',
+  'seen_year',
   'default',
   'low',
   'high',

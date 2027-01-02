@@ -212,7 +212,7 @@ export const tuvalu = placeOnMap({
   },
 
   links: {
-    sellsTo: estimatedBy(method.tradeScaled),
+    sellsTo: estimatedBy(method.tradeCommonYear),
     ownsCompaniesIn: by.links.ownsCompaniesIn.imfDip.of({ other: 50_570 }, 2025, {
       at: 'IMF DIP, reported by partners, INWD_D_NETLA_FALL_ALL, counterpart TUV, sum of 67 small pairs',
     }),

@@ -268,14 +268,21 @@ export function rowsAfter(before, { by, mine, topic, ...own }) {
 }
 
 /** The numbers of a table that are another one now, each with what it was. */
-function changedNumbers(before, after, name) {
+function changedNumbers(before, after, name, changedYears = new Map()) {
   const table = CHECKS[name];
   const ofPast = name === 'episode_checks';
-  const now = new Map(after[table].map(({ cells }) => [numberOf(cells, ofPast), cells.value]));
+  const now = new Map(after[table].map(({ cells }) => [numberOf(cells, ofPast), cells]));
   return new Map(
     before[table].flatMap(({ cells }) => {
       const id = numberOf(cells, ofPast);
-      return now.has(id) && isAnother(Number(cells.value), Number(now.get(id)))
+      const current = now.get(id);
+      if (!current) {
+        return [];
+      }
+      if (cells.year && cells.year !== current.year) {
+        changedYears.set(id, cells.year);
+      }
+      return changedYears.has(id) || isAnother(Number(cells.value), Number(current.value))
         ? [[id, cells.value]]
         : [];
     }),
@@ -318,7 +325,14 @@ function withOldNumbers(before, after) {
     if (after[table] === before[table]) {
       continue;
     }
-    const was = changedNumbers(before, after, name);
+    const years = new Map();
+    const was = changedNumbers(before, after, name, years);
+    const dated = row => {
+      const year = years.get(numberOf(row.cells, name === 'episode_checks'));
+      return year && !row.cells.seen_year
+        ? { at: row.at, cells: { ...row.cells, seen_year: year } }
+        : row;
+    };
     const stood = new Set(before[name]);
     const partsOf = parted(name, table, was);
     marked[name] = after[name].flatMap(row => {
@@ -326,11 +340,11 @@ function withOldNumbers(before, after) {
       const parts =
         stood.has(row) && row.cells.result !== 'no_second_source' ? partsOf(row) : undefined;
       if (parts) {
-        return lookByNumber(row, parts);
+        return lookByNumber(row, parts).map(dated);
       }
       const isOld = old !== undefined && stood.has(row) && row.cells.result !== 'no_second_source';
       return isOld
-        ? { at: row.at, cells: { ...row.cells, seen_value: row.cells.seen_value || old } }
+        ? dated({ at: row.at, cells: { ...row.cells, seen_value: row.cells.seen_value || old } })
         : row;
     });
   }

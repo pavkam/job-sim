@@ -5,6 +5,7 @@
 import { execFileSync } from 'node:child_process';
 import { mkdirSync } from 'node:fs';
 import { toCsv } from './lib/csv.mjs';
+import { rentCaps } from './lib/rent-caps.mjs';
 import { curl } from './lib/download.mjs';
 import { existsSync, readFileSync, readTable, save, writeFileSync } from './lib/tables.mjs';
 
@@ -93,7 +94,7 @@ const paidOf = new Map();
 for (const r of paid) {
   (paidOf.get(r.iso3) ?? paidOf.set(r.iso3, {}).get(r.iso3))[r.category] = Number(r.value);
 }
-const kind = new Map(readTable('data/facts/labour_buys.csv').filter((r) => r.indicator === 'spending_share_by_band' && r.category.endsWith('|rent')).map((r) => [r.iso3 + r.category.split('|')[0], Number(r.value)]));
+const kind = new Map(readTable('data/facts/labour_buys.csv').filter((r) => r.indicator === 'spending_share_by_band' && r.category.endsWith('|rent') && r.value.trim() !== '').map((r) => [r.iso3 + r.category.split('|')[0], Number(r.value)]));
 const places = [...new Set([...kind.keys()].map((k) => k.slice(0, 3)))].filter((c) => c !== 'WLD').sort();
 
 const rich = (c) => level.get(c) === 'High income';
@@ -147,10 +148,11 @@ for (const c of places) {
   if (!tenants.has(c)) {
     FIFTHS.forEach((q, i) => put({ iso3: c, indicator: 'home_tenure_by_income', category: q + '|rent_market', value: r4(at(i)), year, locator: 'Filled: ' + pct(share) + ' of all households, from ' + from + ', times ' + PROFILE[rich(c)].at[i].toFixed(2) + ' in this fifth', method_id: 'm_tenants_filled', note: '' }, 'Between 0 and 100%. An estimate has no second source.'));
   }
-  if (!paidOf.has(c)) {
+  const limits = rentCaps(kind, c);
+  if (!paidOf.has(c) && limits) {
     FIFTHS.forEach((q, i) => {
       const t = tenants.get(c)?.[q] ?? at(i);
-      const cap = kind.get(c + 'd' + 2 * (i + 1)) ?? 1;
+      const cap = limits[i];
       const want = t * COST[i];
       if (want > cap) {
         count.cut.push(c + q);

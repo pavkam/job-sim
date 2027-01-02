@@ -474,8 +474,6 @@ export const seychelles = placeOnMap({
     shortOfMoneyOwns: estimatedBy(method.shortOfMoneyLoans),
     becomesShortOfMoney: estimatedBy(method.becomesShortElsewhere),
     mortgagesUnpaid: estimatedBy(method.mortgageNplFromBankNpl),
-    rent: estimatedBy(method.actualRentTotal),
-    rentByIncome: estimatedBy(method.actualRentFilled),
     homes: estimatedBy(method.tenantsFilled),
     povertyLine: by.households.povertyLine.of(3031, 2025, {
       at: 'PIP pip endpoint, year 2025, fill_gaps, column spl: 12.17 international dollars of 2021 a day',

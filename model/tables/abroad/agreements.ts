@@ -123,7 +123,7 @@ const listEcTradeAgreements = measures(
   from.ecTradeAgreements,
   words('Table "Agreements in ', {
     eu_colombia_ecuador_and_peru:
-      'place"; policy.trade.ec.europa.eu/eu-trade-relationships-country-and-region/countries-and-regions/andean-community_en, "has been provisionally applied since 1 January 2017"',
+      'place"; policy.trade.ec.europa.eu/eu-trade-relationships-country-and-region/countries-and-regions/andean-community_en, "with Colombia since 1 August 2013"; policy.trade.ec.europa.eu/eu-trade-relationships-country-and-region/countries-and-regions/andean-community_en, "has been provisionally applied since 1 January 2017"; policy.trade.ec.europa.eu/eu-trade-relationships-country-and-region/countries-and-regions/andean-community_en, "with Peru since 1 March 2013"',
     eu_georgia:
       'place"; policy.trade.ec.europa.eu/eu-trade-relationships-country-and-region/countries-and-regions/georgia_en, "The DCFTA has been provisionally applied since 1 September 2014"',
     eu_kenya:
@@ -160,7 +160,7 @@ const listEcTradeAgreements = measures(
       eu_chile:
         'EU - Chile: free trade in goods. A member of the union is in it since it joined the union, or since the agreement began.',
       eu_colombia_ecuador_and_peru:
-        'EU - Colombia, Ecuador and Peru: free trade in goods. A member of the union is in it since it joined the union, or since the agreement began.',
+        'EU - Colombia, Ecuador and Peru: free trade in goods. A member of the union is in it since it joined the union, or since the agreement began. The first pair applied from March 2013. For each partner use the later of the two dates. Peru joined on 1 March 2013, Colombia on 1 August 2013 and Ecuador on 1 January 2017.',
       eu_cote_d_ivoire:
         "EU - Côte d'Ivoire: free trade in goods. A member of the union is in it since it joined the union, or since the agreement began.",
       eu_eastern_and_southern_africa_states:
@@ -270,6 +270,129 @@ const shared2 = joined(
 const shared3 = joined(
   listEcTradeAgreements.of(
     row(columns)([
+      2009, 2007, 2026, 2008, 2007, 2015, 2014, 2017, 2013, 2025, 2013, 2016, 2012, 2007, 2007,
+      2014, 2016, 2007, 2019, 2007, 2024, 2011, 2016, 2007, 2007, 2014, 2010, 2007, 2024, 2007,
+      2009, 2007, 2016, 2007, 2013, 2019, 2007, 2007, 2007, 2021, 2016, 2020, 2007,
+    ]),
+    2026,
+    {
+      at: words('Table "Agreements in ', {
+        eu_colombia_ecuador_and_peru:
+          'place"; policy.trade.ec.europa.eu/eu-trade-relationships-country-and-region/countries-and-regions/andean-community_en, "with Colombia since 1 August 2013"; policy.trade.ec.europa.eu/eu-trade-relationships-country-and-region/countries-and-regions/andean-community_en, "has been provisionally applied since 1 January 2017"; policy.trade.ec.europa.eu/eu-trade-relationships-country-and-region/countries-and-regions/andean-community_en, "with Peru since 1 March 2013", EU accession 2007',
+        eu_georgia:
+          'place"; policy.trade.ec.europa.eu/eu-trade-relationships-country-and-region/countries-and-regions/georgia_en, "The DCFTA has been provisionally applied since 1 September 2014", EU accession 2007',
+        eu_kenya:
+          'place"; policy.trade.ec.europa.eu/eu-trade-relationships-country-and-region/countries-and-regions/east-african-community-eac_en, "entered into force on 1 July 2024", EU accession 2007',
+        eu_korea:
+          'place"; policy.trade.ec.europa.eu/eu-trade-relationships-country-and-region/countries-and-regions/south-korea_en, "provisionally applied since July 2011", EU accession 2007',
+        eu_moldova:
+          'place"; policy.trade.ec.europa.eu/eu-trade-relationships-country-and-region/countries-and-regions/moldova_en, "Since the Agreement\'s provisional application since September 2014", EU accession 2007',
+        eu_pacific_states:
+          'place"; policy.trade.ec.europa.eu/eu-trade-relationships-country-and-region/countries-and-regions/pacific_en, "the entry into force of the agreement with Papua New Guinea in 2009", EU accession 2007',
+        eu_ukraine:
+          'place"; policy.trade.ec.europa.eu/eu-trade-relationships-country-and-region/countries-and-regions/ukraine_en, "The DCFTA has provisionally applied since 1 January 2016", EU accession 2007',
+        european_economic_area:
+          'place", EU accession 2007 EFTA, EEA enlargement. Provisional application from 1 August 2007.',
+        rest: 'place", EU accession 2007',
+      }),
+      note: {
+        eu_albania:
+          'EU - Albania: free trade in goods. A member of the union is in it since it joined the union, or since the agreement began.',
+        eu_algeria:
+          'EU - Algeria: free trade in goods. A member of the union is in it since it joined the union, or since the agreement began.',
+        eu_andorra:
+          'EU - Andorra: a customs union. A member of the union is in it since it joined the union, or since the agreement began.',
+        eu_bosnia_and_herzegovina:
+          'EU - Bosnia and Herzegovina: free trade in goods. A member of the union is in it since it joined the union, or since the agreement began.',
+        eu_cameroon:
+          'EU - Cameroon: free trade in goods. A member of the union is in it since it joined the union, or since the agreement began.',
+        eu_canada:
+          'EU - Canada: free trade in goods. A member of the union is in it since it joined the union, or since the agreement began.',
+        eu_cariforum_states:
+          'EU - CARIFORUM States: free trade in goods. A member of the union is in it since it joined the union, or since the agreement began.',
+        eu_central_america:
+          'EU - Central America: free trade in goods. A member of the union is in it since it joined the union, or since the agreement began.',
+        eu_chile:
+          'EU - Chile: free trade in goods. A member of the union is in it since it joined the union, or since the agreement began.',
+        eu_colombia_ecuador_and_peru:
+          'EU - Colombia, Ecuador and Peru: free trade in goods. A member of the union is in it since it joined the union, or since the agreement began. The first pair applied from March 2013. For each partner use the later of the two dates. Peru joined on 1 March 2013, Colombia on 1 August 2013 and Ecuador on 1 January 2017.',
+        eu_cote_d_ivoire:
+          "EU - Côte d'Ivoire: free trade in goods. A member of the union is in it since it joined the union, or since the agreement began.",
+        eu_eastern_and_southern_africa_states:
+          'EU - Eastern and Southern Africa States: free trade in goods. A member of the union is in it since it joined the union, or since the agreement began.',
+        eu_egypt:
+          'EU - Egypt: free trade in goods. A member of the union is in it since it joined the union, or since the agreement began.',
+        eu_faroe_islands:
+          'EU - Faroe Islands: free trade in goods. A member of the union is in it since it joined the union, or since the agreement began.',
+        eu_georgia:
+          'EU - Georgia: free trade in goods. A member of the union is in it since it joined the union, or since the agreement began.',
+        eu_ghana:
+          'EU - Ghana: free trade in goods. A member of the union is in it since it joined the union, or since the agreement began.',
+        eu_israel:
+          'EU - Israel: free trade in goods. A member of the union is in it since it joined the union, or since the agreement began.',
+        eu_japan:
+          'EU - Japan: free trade in goods. A member of the union is in it since it joined the union, or since the agreement began.',
+        eu_jordan:
+          'EU - Jordan: free trade in goods. A member of the union is in it since it joined the union, or since the agreement began.',
+        eu_kenya:
+          'EU - Kenya: free trade in goods. A member of the union is in it since it joined the union, or since the agreement began.',
+        eu_korea:
+          'EU - Korea: free trade in goods. A member of the union is in it since it joined the union, or since the agreement began.',
+        eu_kosovo:
+          'EU - Kosovo: free trade in goods. A member of the union is in it since it joined the union, or since the agreement began.',
+        eu_lebanon:
+          'EU - Lebanon: free trade in goods. A member of the union is in it since it joined the union, or since the agreement began.',
+        eu_mercosur:
+          'EU - MERCOSUR (interim agreement): free trade in goods. A member of the union is in it since it joined the union, or since the agreement began. Applied for the time being, until every member state has agreed. Most customs fall in steps over years, so little has changed yet.',
+        eu_mexico:
+          'EU - Mexico: free trade in goods. A member of the union is in it since it joined the union, or since the agreement began.',
+        eu_moldova:
+          'EU - Moldova: free trade in goods. A member of the union is in it since it joined the union, or since the agreement began.',
+        eu_montenegro:
+          'EU - Montenegro: free trade in goods. A member of the union is in it since it joined the union, or since the agreement began.',
+        eu_morocco:
+          'EU - Morocco: free trade in goods. A member of the union is in it since it joined the union, or since the agreement began.',
+        eu_new_zealand:
+          'EU - New Zealand: free trade in goods. A member of the union is in it since it joined the union, or since the agreement began.',
+        eu_north_macedonia:
+          'EU - North Macedonia: free trade in goods. A member of the union is in it since it joined the union, or since the agreement began.',
+        eu_pacific_states:
+          'EU - Pacific States: free trade in goods. A member of the union is in it since it joined the union, or since the agreement began.',
+        eu_palestine:
+          'EU - Palestine: free trade in goods. A member of the union is in it since it joined the union, or since the agreement began.',
+        eu_sadc:
+          'EU - SADC: free trade in goods. A member of the union is in it since it joined the union, or since the agreement began.',
+        eu_san_marino:
+          'EU - San Marino: a customs union. A member of the union is in it since it joined the union, or since the agreement began.',
+        eu_serbia:
+          'EU - Serbia: free trade in goods. A member of the union is in it since it joined the union, or since the agreement began.',
+        eu_singapore:
+          'EU - Singapore: free trade in goods. A member of the union is in it since it joined the union, or since the agreement began.',
+        eu_switzerland:
+          'EU - Switzerland: free trade in goods. A member of the union is in it since it joined the union, or since the agreement began.',
+        eu_tunisia:
+          'EU - Tunisia: free trade in goods. A member of the union is in it since it joined the union, or since the agreement began.',
+        eu_turkey:
+          'EU - Türkiye: a customs union. A member of the union is in it since it joined the union, or since the agreement began.',
+        eu_uk:
+          'EU - United Kingdom: free trade in goods. A member of the union is in it since it joined the union, or since the agreement began.',
+        eu_ukraine:
+          'EU - Ukraine: free trade in goods. A member of the union is in it since it joined the union, or since the agreement began.',
+        eu_vietnam:
+          'EU - Vietnam: free trade in goods. A member of the union is in it since it joined the union, or since the agreement began.',
+        european_economic_area:
+          'European Economic Area: free trade in goods. EFTA, EEA enlargement. Provisional application from 1 August 2007.',
+      },
+    },
+  ),
+  listEcOverseasTerritories.of({ eu_oct: 2021 }, 2026, {
+    at: '"As of 1 February 2020, they are", and the decision of 5 October 2021 that holds now, EU accession 2007',
+  }),
+  listEuMembers.of({ european_union: 2007 }, 2026),
+);
+const shared4 = joined(
+  listEcTradeAgreements.of(
+    row(columns)([
       2009, 2004, 2026, 2008, 2005, 2015, 2014, 2017, 2013, 2025, 2013, 2016, 2012, 2004, 2004,
       2014, 2016, 2004, 2019, 2004, 2024, 2011, 2016, 2006, 2004, 2014, 2010, 2004, 2024, 2004,
       2009, 2004, 2016, 2004, 2013, 2019, 2004, 2004, 2004, 2021, 2016, 2020, 2004,
@@ -279,7 +402,7 @@ const shared3 = joined(
   listEcOverseasTerritories.of({ eu_oct: 2021 }, 2026),
   listEuMembers.of({ european_union: 2004 }, 2026),
 );
-const shared4 = joined(
+const shared5 = joined(
   listEcTradeAgreements.of(
     row(columns)([
       2009, 1991, 2026, 2008, 2005, 2015, 2014, 2017, 2013, 2025, 2013, 2016, 2012, 2004, 1997,
@@ -291,7 +414,7 @@ const shared4 = joined(
   listEcOverseasTerritories.of({ eu_oct: 2021 }, 2026),
   listEuMembers.of({ european_union: 1973 }, 2026),
 );
-const shared5 = joined(
+const shared6 = joined(
   listEcTradeAgreements.of(
     row(columns)([
       2009, 1991, 2026, 2008, 2005, 2015, 2014, 2017, 2013, 2025, 2013, 2016, 2012, 2004, 1997,
@@ -307,13 +430,135 @@ const shared5 = joined(
 export const agreements = {
   AUT: shared,
   BEL: shared2,
-  BGR: shared2,
-  CYP: shared3,
-  CZE: shared2,
+  BGR: shared3,
+  CYP: shared4,
+  CZE: joined(
+    listEcTradeAgreements.of(
+      row(columns)([
+        2009, 2004, 2026, 2008, 2005, 2015, 2014, 2017, 2013, 2025, 2013, 2016, 2012, 2004, 2004,
+        2014, 2016, 2004, 2019, 2004, 2024, 2011, 2016, 2006, 2004, 2014, 2010, 2004, 2024, 2004,
+        2009, 2004, 2016, 2004, 2013, 2019, 2004, 2004, 2004, 2021, 2016, 2020, 2004,
+      ]),
+      2026,
+      {
+        at: words('Table "Agreements in ', {
+          eu_colombia_ecuador_and_peru:
+            'place"; policy.trade.ec.europa.eu/eu-trade-relationships-country-and-region/countries-and-regions/andean-community_en, "with Colombia since 1 August 2013"; policy.trade.ec.europa.eu/eu-trade-relationships-country-and-region/countries-and-regions/andean-community_en, "has been provisionally applied since 1 January 2017"; policy.trade.ec.europa.eu/eu-trade-relationships-country-and-region/countries-and-regions/andean-community_en, "with Peru since 1 March 2013", EU accession 2004',
+          eu_georgia:
+            'place"; policy.trade.ec.europa.eu/eu-trade-relationships-country-and-region/countries-and-regions/georgia_en, "The DCFTA has been provisionally applied since 1 September 2014", EU accession 2004',
+          eu_kenya:
+            'place"; policy.trade.ec.europa.eu/eu-trade-relationships-country-and-region/countries-and-regions/east-african-community-eac_en, "entered into force on 1 July 2024", EU accession 2004',
+          eu_korea:
+            'place"; policy.trade.ec.europa.eu/eu-trade-relationships-country-and-region/countries-and-regions/south-korea_en, "provisionally applied since July 2011", EU accession 2004',
+          eu_moldova:
+            'place"; policy.trade.ec.europa.eu/eu-trade-relationships-country-and-region/countries-and-regions/moldova_en, "Since the Agreement\'s provisional application since September 2014", EU accession 2004',
+          eu_pacific_states:
+            'place"; policy.trade.ec.europa.eu/eu-trade-relationships-country-and-region/countries-and-regions/pacific_en, "the entry into force of the agreement with Papua New Guinea in 2009", EU accession 2004',
+          eu_ukraine:
+            'place"; policy.trade.ec.europa.eu/eu-trade-relationships-country-and-region/countries-and-regions/ukraine_en, "The DCFTA has provisionally applied since 1 January 2016", EU accession 2004',
+          european_economic_area:
+            'place", EU accession 2004 EFTA, EEA enlargement. Provisional application from 1 May 2004.',
+          rest: 'place", EU accession 2004',
+        }),
+        note: {
+          eu_albania:
+            'EU - Albania: free trade in goods. A member of the union is in it since it joined the union, or since the agreement began.',
+          eu_algeria:
+            'EU - Algeria: free trade in goods. A member of the union is in it since it joined the union, or since the agreement began.',
+          eu_andorra:
+            'EU - Andorra: a customs union. A member of the union is in it since it joined the union, or since the agreement began.',
+          eu_bosnia_and_herzegovina:
+            'EU - Bosnia and Herzegovina: free trade in goods. A member of the union is in it since it joined the union, or since the agreement began.',
+          eu_cameroon:
+            'EU - Cameroon: free trade in goods. A member of the union is in it since it joined the union, or since the agreement began.',
+          eu_canada:
+            'EU - Canada: free trade in goods. A member of the union is in it since it joined the union, or since the agreement began.',
+          eu_cariforum_states:
+            'EU - CARIFORUM States: free trade in goods. A member of the union is in it since it joined the union, or since the agreement began.',
+          eu_central_america:
+            'EU - Central America: free trade in goods. A member of the union is in it since it joined the union, or since the agreement began.',
+          eu_chile:
+            'EU - Chile: free trade in goods. A member of the union is in it since it joined the union, or since the agreement began.',
+          eu_colombia_ecuador_and_peru:
+            'EU - Colombia, Ecuador and Peru: free trade in goods. A member of the union is in it since it joined the union, or since the agreement began. The first pair applied from March 2013. For each partner use the later of the two dates. Peru joined on 1 March 2013, Colombia on 1 August 2013 and Ecuador on 1 January 2017.',
+          eu_cote_d_ivoire:
+            "EU - Côte d'Ivoire: free trade in goods. A member of the union is in it since it joined the union, or since the agreement began.",
+          eu_eastern_and_southern_africa_states:
+            'EU - Eastern and Southern Africa States: free trade in goods. A member of the union is in it since it joined the union, or since the agreement began.',
+          eu_egypt:
+            'EU - Egypt: free trade in goods. A member of the union is in it since it joined the union, or since the agreement began.',
+          eu_faroe_islands:
+            'EU - Faroe Islands: free trade in goods. A member of the union is in it since it joined the union, or since the agreement began.',
+          eu_georgia:
+            'EU - Georgia: free trade in goods. A member of the union is in it since it joined the union, or since the agreement began.',
+          eu_ghana:
+            'EU - Ghana: free trade in goods. A member of the union is in it since it joined the union, or since the agreement began.',
+          eu_israel:
+            'EU - Israel: free trade in goods. A member of the union is in it since it joined the union, or since the agreement began.',
+          eu_japan:
+            'EU - Japan: free trade in goods. A member of the union is in it since it joined the union, or since the agreement began.',
+          eu_jordan:
+            'EU - Jordan: free trade in goods. A member of the union is in it since it joined the union, or since the agreement began.',
+          eu_kenya:
+            'EU - Kenya: free trade in goods. A member of the union is in it since it joined the union, or since the agreement began.',
+          eu_korea:
+            'EU - Korea: free trade in goods. A member of the union is in it since it joined the union, or since the agreement began.',
+          eu_kosovo:
+            'EU - Kosovo: free trade in goods. A member of the union is in it since it joined the union, or since the agreement began.',
+          eu_lebanon:
+            'EU - Lebanon: free trade in goods. A member of the union is in it since it joined the union, or since the agreement began.',
+          eu_mercosur:
+            'EU - MERCOSUR (interim agreement): free trade in goods. A member of the union is in it since it joined the union, or since the agreement began. Applied for the time being, until every member state has agreed. Most customs fall in steps over years, so little has changed yet.',
+          eu_mexico:
+            'EU - Mexico: free trade in goods. A member of the union is in it since it joined the union, or since the agreement began.',
+          eu_moldova:
+            'EU - Moldova: free trade in goods. A member of the union is in it since it joined the union, or since the agreement began.',
+          eu_montenegro:
+            'EU - Montenegro: free trade in goods. A member of the union is in it since it joined the union, or since the agreement began.',
+          eu_morocco:
+            'EU - Morocco: free trade in goods. A member of the union is in it since it joined the union, or since the agreement began.',
+          eu_new_zealand:
+            'EU - New Zealand: free trade in goods. A member of the union is in it since it joined the union, or since the agreement began.',
+          eu_north_macedonia:
+            'EU - North Macedonia: free trade in goods. A member of the union is in it since it joined the union, or since the agreement began.',
+          eu_pacific_states:
+            'EU - Pacific States: free trade in goods. A member of the union is in it since it joined the union, or since the agreement began.',
+          eu_palestine:
+            'EU - Palestine: free trade in goods. A member of the union is in it since it joined the union, or since the agreement began.',
+          eu_sadc:
+            'EU - SADC: free trade in goods. A member of the union is in it since it joined the union, or since the agreement began.',
+          eu_san_marino:
+            'EU - San Marino: a customs union. A member of the union is in it since it joined the union, or since the agreement began.',
+          eu_serbia:
+            'EU - Serbia: free trade in goods. A member of the union is in it since it joined the union, or since the agreement began.',
+          eu_singapore:
+            'EU - Singapore: free trade in goods. A member of the union is in it since it joined the union, or since the agreement began.',
+          eu_switzerland:
+            'EU - Switzerland: free trade in goods. A member of the union is in it since it joined the union, or since the agreement began.',
+          eu_tunisia:
+            'EU - Tunisia: free trade in goods. A member of the union is in it since it joined the union, or since the agreement began.',
+          eu_turkey:
+            'EU - Türkiye: a customs union. A member of the union is in it since it joined the union, or since the agreement began.',
+          eu_uk:
+            'EU - United Kingdom: free trade in goods. A member of the union is in it since it joined the union, or since the agreement began.',
+          eu_ukraine:
+            'EU - Ukraine: free trade in goods. A member of the union is in it since it joined the union, or since the agreement began.',
+          eu_vietnam:
+            'EU - Vietnam: free trade in goods. A member of the union is in it since it joined the union, or since the agreement began.',
+          european_economic_area:
+            'European Economic Area: free trade in goods. EFTA, EEA enlargement. Provisional application from 1 May 2004.',
+        },
+      },
+    ),
+    listEcOverseasTerritories.of({ eu_oct: 2021 }, 2026, {
+      at: '"As of 1 February 2020, they are", and the decision of 5 October 2021 that holds now, EU accession 2004',
+    }),
+    listEuMembers.of({ european_union: 2004 }, 2026),
+  ),
   DEU: shared2,
-  DNK: shared4,
-  ESP: shared5,
-  EST: shared3,
+  DNK: shared5,
+  ESP: shared6,
+  EST: shared4,
   FIN: shared,
   FRA: shared2,
   GBR: joined(
@@ -430,14 +675,136 @@ export const agreements = {
     listEcOverseasTerritories.of({ eu_oct: 2021 }, 2026),
     listEuMembers.of({ european_union: 1981 }, 2026),
   ),
-  HRV: shared2,
-  HUN: shared3,
-  IRL: shared4,
+  HRV: joined(
+    listEcTradeAgreements.of(
+      row(columns)([
+        2013, 2013, 2026, 2013, 2013, 2015, 2014, 2017, 2013, 2025, 2013, 2016, 2013, 2013, 2013,
+        2014, 2016, 2013, 2019, 2013, 2024, 2013, 2016, 2013, 2013, 2014, 2013, 2013, 2024, 2013,
+        2013, 2013, 2016, 2013, 2013, 2019, 2013, 2013, 2013, 2021, 2016, 2020, 2014,
+      ]),
+      2026,
+      {
+        at: words('Table "Agreements in ', {
+          eu_colombia_ecuador_and_peru:
+            'place"; policy.trade.ec.europa.eu/eu-trade-relationships-country-and-region/countries-and-regions/andean-community_en, "with Colombia since 1 August 2013"; policy.trade.ec.europa.eu/eu-trade-relationships-country-and-region/countries-and-regions/andean-community_en, "has been provisionally applied since 1 January 2017"; policy.trade.ec.europa.eu/eu-trade-relationships-country-and-region/countries-and-regions/andean-community_en, "with Peru since 1 March 2013", EU accession 2013',
+          eu_georgia:
+            'place"; policy.trade.ec.europa.eu/eu-trade-relationships-country-and-region/countries-and-regions/georgia_en, "The DCFTA has been provisionally applied since 1 September 2014", EU accession 2013',
+          eu_kenya:
+            'place"; policy.trade.ec.europa.eu/eu-trade-relationships-country-and-region/countries-and-regions/east-african-community-eac_en, "entered into force on 1 July 2024", EU accession 2013',
+          eu_korea:
+            'place"; policy.trade.ec.europa.eu/eu-trade-relationships-country-and-region/countries-and-regions/south-korea_en, "provisionally applied since July 2011", EU accession 2013 Accession protocol, Article 9. Applied provisionally in May 2014 with effect from 1 July 2013.',
+          eu_moldova:
+            'place"; policy.trade.ec.europa.eu/eu-trade-relationships-country-and-region/countries-and-regions/moldova_en, "Since the Agreement\'s provisional application since September 2014", EU accession 2013',
+          eu_pacific_states:
+            'place"; policy.trade.ec.europa.eu/eu-trade-relationships-country-and-region/countries-and-regions/pacific_en, "the entry into force of the agreement with Papua New Guinea in 2009", EU accession 2013',
+          eu_ukraine:
+            'place"; policy.trade.ec.europa.eu/eu-trade-relationships-country-and-region/countries-and-regions/ukraine_en, "The DCFTA has provisionally applied since 1 January 2016", EU accession 2013',
+          european_economic_area:
+            'place", EU accession 2013 EFTA, EEA enlargement. Provisional application from 12 April 2014.',
+          rest: 'place", EU accession 2013',
+        }),
+        note: {
+          eu_albania:
+            'EU - Albania: free trade in goods. A member of the union is in it since it joined the union, or since the agreement began.',
+          eu_algeria:
+            'EU - Algeria: free trade in goods. A member of the union is in it since it joined the union, or since the agreement began.',
+          eu_andorra:
+            'EU - Andorra: a customs union. A member of the union is in it since it joined the union, or since the agreement began.',
+          eu_bosnia_and_herzegovina:
+            'EU - Bosnia and Herzegovina: free trade in goods. A member of the union is in it since it joined the union, or since the agreement began.',
+          eu_cameroon:
+            'EU - Cameroon: free trade in goods. A member of the union is in it since it joined the union, or since the agreement began.',
+          eu_canada:
+            'EU - Canada: free trade in goods. A member of the union is in it since it joined the union, or since the agreement began.',
+          eu_cariforum_states:
+            'EU - CARIFORUM States: free trade in goods. A member of the union is in it since it joined the union, or since the agreement began.',
+          eu_central_america:
+            'EU - Central America: free trade in goods. A member of the union is in it since it joined the union, or since the agreement began.',
+          eu_chile:
+            'EU - Chile: free trade in goods. A member of the union is in it since it joined the union, or since the agreement began.',
+          eu_colombia_ecuador_and_peru:
+            'EU - Colombia, Ecuador and Peru: free trade in goods. A member of the union is in it since it joined the union, or since the agreement began. The first pair applied from March 2013. For each partner use the later of the two dates. Peru joined on 1 March 2013, Colombia on 1 August 2013 and Ecuador on 1 January 2017.',
+          eu_cote_d_ivoire:
+            "EU - Côte d'Ivoire: free trade in goods. A member of the union is in it since it joined the union, or since the agreement began.",
+          eu_eastern_and_southern_africa_states:
+            'EU - Eastern and Southern Africa States: free trade in goods. A member of the union is in it since it joined the union, or since the agreement began.',
+          eu_egypt:
+            'EU - Egypt: free trade in goods. A member of the union is in it since it joined the union, or since the agreement began.',
+          eu_faroe_islands:
+            'EU - Faroe Islands: free trade in goods. A member of the union is in it since it joined the union, or since the agreement began.',
+          eu_georgia:
+            'EU - Georgia: free trade in goods. A member of the union is in it since it joined the union, or since the agreement began.',
+          eu_ghana:
+            'EU - Ghana: free trade in goods. A member of the union is in it since it joined the union, or since the agreement began.',
+          eu_israel:
+            'EU - Israel: free trade in goods. A member of the union is in it since it joined the union, or since the agreement began.',
+          eu_japan:
+            'EU - Japan: free trade in goods. A member of the union is in it since it joined the union, or since the agreement began.',
+          eu_jordan:
+            'EU - Jordan: free trade in goods. A member of the union is in it since it joined the union, or since the agreement began.',
+          eu_kenya:
+            'EU - Kenya: free trade in goods. A member of the union is in it since it joined the union, or since the agreement began.',
+          eu_korea:
+            'EU - Korea: free trade in goods. Accession protocol, Article 9. Applied provisionally in May 2014 with effect from 1 July 2013.',
+          eu_kosovo:
+            'EU - Kosovo: free trade in goods. A member of the union is in it since it joined the union, or since the agreement began.',
+          eu_lebanon:
+            'EU - Lebanon: free trade in goods. A member of the union is in it since it joined the union, or since the agreement began.',
+          eu_mercosur:
+            'EU - MERCOSUR (interim agreement): free trade in goods. A member of the union is in it since it joined the union, or since the agreement began. Applied for the time being, until every member state has agreed. Most customs fall in steps over years, so little has changed yet.',
+          eu_mexico:
+            'EU - Mexico: free trade in goods. A member of the union is in it since it joined the union, or since the agreement began.',
+          eu_moldova:
+            'EU - Moldova: free trade in goods. A member of the union is in it since it joined the union, or since the agreement began.',
+          eu_montenegro:
+            'EU - Montenegro: free trade in goods. A member of the union is in it since it joined the union, or since the agreement began.',
+          eu_morocco:
+            'EU - Morocco: free trade in goods. A member of the union is in it since it joined the union, or since the agreement began.',
+          eu_new_zealand:
+            'EU - New Zealand: free trade in goods. A member of the union is in it since it joined the union, or since the agreement began.',
+          eu_north_macedonia:
+            'EU - North Macedonia: free trade in goods. A member of the union is in it since it joined the union, or since the agreement began.',
+          eu_pacific_states:
+            'EU - Pacific States: free trade in goods. A member of the union is in it since it joined the union, or since the agreement began.',
+          eu_palestine:
+            'EU - Palestine: free trade in goods. A member of the union is in it since it joined the union, or since the agreement began.',
+          eu_sadc:
+            'EU - SADC: free trade in goods. A member of the union is in it since it joined the union, or since the agreement began.',
+          eu_san_marino:
+            'EU - San Marino: a customs union. A member of the union is in it since it joined the union, or since the agreement began.',
+          eu_serbia:
+            'EU - Serbia: free trade in goods. A member of the union is in it since it joined the union, or since the agreement began.',
+          eu_singapore:
+            'EU - Singapore: free trade in goods. A member of the union is in it since it joined the union, or since the agreement began.',
+          eu_switzerland:
+            'EU - Switzerland: free trade in goods. A member of the union is in it since it joined the union, or since the agreement began.',
+          eu_tunisia:
+            'EU - Tunisia: free trade in goods. A member of the union is in it since it joined the union, or since the agreement began.',
+          eu_turkey:
+            'EU - Türkiye: a customs union. A member of the union is in it since it joined the union, or since the agreement began.',
+          eu_uk:
+            'EU - United Kingdom: free trade in goods. A member of the union is in it since it joined the union, or since the agreement began.',
+          eu_ukraine:
+            'EU - Ukraine: free trade in goods. A member of the union is in it since it joined the union, or since the agreement began.',
+          eu_vietnam:
+            'EU - Vietnam: free trade in goods. A member of the union is in it since it joined the union, or since the agreement began.',
+          european_economic_area:
+            'European Economic Area: free trade in goods. EFTA, EEA enlargement. Provisional application from 12 April 2014.',
+        },
+      },
+    ),
+    listEcOverseasTerritories.of({ eu_oct: 2021 }, 2026, {
+      at: '"As of 1 February 2020, they are", and the decision of 5 October 2021 that holds now, EU accession 2013',
+    }),
+    listEuMembers.of({ european_union: 2013 }, 2026),
+  ),
+  HUN: shared4,
+  IRL: shared5,
   ITA: shared2,
-  LTU: shared3,
+  LTU: shared4,
   LUX: shared2,
-  LVA: shared3,
-  MLT: shared3,
+  LVA: shared4,
+  MLT: shared4,
   NLD: shared2,
   NZL: joined(
     measured(
@@ -503,11 +870,11 @@ export const agreements = {
       ),
     ),
   ),
-  POL: shared3,
-  PRT: shared5,
-  ROU: shared2,
-  SVK: shared3,
-  SVN: shared3,
+  POL: shared4,
+  PRT: shared6,
+  ROU: shared3,
+  SVK: shared4,
+  SVN: shared4,
   SWE: shared,
   USA: joined(
     measured(

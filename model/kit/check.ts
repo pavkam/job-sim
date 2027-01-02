@@ -29,6 +29,8 @@ export interface Look {
   readonly compared?: number;
   /** Our number when somebody looked, where it is another one now. The check doesn't hold any more. */
   readonly saw?: number;
+  /** Year of the record seen, if a later import changed the year. */
+  readonly sawYear?: number;
 }
 
 /**
@@ -56,7 +58,7 @@ export interface Check {
   readonly columns: readonly string[];
   readonly rows: Rows;
 }
-const NUMBERS = new Set(['value', 'off', 'year', 'compared', 'saw']);
+const NUMBERS = new Set(['value', 'off', 'year', 'compared', 'saw', 'sawYear']);
 
 interface Unplaced {
   /** The same words and numbers for every cell that it covers. */

@@ -26,6 +26,26 @@ export const taiwan = countryModel({
         'Taiwan is not covered by the World Bank',
       ),
     ),
+    ages: measured(
+      share({
+        '0_14': 0.11719488107376769,
+        '15_64': 0.6909818369229007,
+        '65_plus': 0.1918232820033316,
+      }),
+      from.taiwanRegister2024.at(
+        words(
+          'December 2024, points 2 and 10. ',
+          {
+            '0_14': '2,742,386 people under 15',
+            '15_64': '16,169,127 people aged 15 to 64',
+            '65_plus': '4,488,707 people aged 65 or over',
+          },
+          ' out of 23,400,220.',
+        ),
+        2024,
+        'The register measures registered population. A person may live elsewhere. We use counts before rounding the shares.',
+      ),
+    ),
     middleAgeOfAdults: by.population.middleAgeOfAdults.of(50.5, 2026),
     yearsLeftAtMiddleAge: by.population.yearsLeftAtMiddleAge.of(32.7, 2026, {
       note: note.yearsLeftAtMiddleAge4,

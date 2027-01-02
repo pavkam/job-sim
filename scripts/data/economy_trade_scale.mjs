@@ -7,12 +7,14 @@ import { readFileSync, save, writeFileSync } from './lib/tables.mjs';
 const q = (s) => (/[",\n]/.test(String(s)) ? '"' + String(s).replace(/"/g, '""') + '"' : String(s));
 const parse = (l) => [...l.matchAll(/("(?:[^"]|"")*"|[^,]*)(?:,|$)/g)].slice(0, 11).map((m) => (m[1] ?? '').replace(/^"|"$/g, '').replace(/""/g, '"'));
 const exp = new Map();
+const years = new Map();
 // Taiwan's figures stand in a file of their own.
 for (const file of ['economy.csv', 'economy_taiwan.csv']) {
   for (const l of readFileSync('data/facts/' + file, 'utf8').split('\n').slice(1).filter(Boolean)) {
     const c = parse(l);
     if (c[1] === 'exports' && c[2] === '') {
       exp.set(c[0], Number(c[3]));
+      years.set(c[0], c[5]);
     }
   }
 }
@@ -40,6 +42,10 @@ const out = lines.map((l, i) => {
   const c = parse(l);
   const e = exp.get(c[0] ?? '');
   const s = sum.get(c[0] ?? '');
+  if (c[1] === 'exports_to' && c[9] === 'm_trade_common_year') {
+    if (years.get(c[0]) !== c[5] || !(s <= e + 1e-12)) {throw new Error('Refresh '+c[0]+' in align_trade.mjs after changing the national accounts');}
+    return l;
+  }
   if (c[1] === 'exports_to' && done.has(c[0])) {
     return l.replace(/(; scaled)+/, '; scaled'); // earlier runs wrote it more than once
   }
@@ -47,8 +53,9 @@ const out = lines.map((l, i) => {
     return l;
   }
   scaled.add(c[0]);
-  const v = +((Number(c[3]) * e) / s).toPrecision(5);
-  return [c[0], c[1], c[2], v, c[4], c[5], c[6], c[7] + '; scaled', 'estimated', 'm_trade_scaled', (c[10] ?? '') + '. The partners add up to ' + s.toFixed(2) + ' of GDP, more than all exports of goods and services (' + e.toFixed(2) + '): scaled down by ' + (e / s).toFixed(2) + ', mix of partners kept'].map(q).join(',');
+  const v = Number(c[3]) * e / s;
+  const year=years.get(c[0]);
+  return [c[0], c[1], c[2], v, c[4], c[5], c[6], c[7] + '; scaled to total exports in ' + year, 'estimated', 'm_trade_scaled', (c[10] ?? '') + '. The partners in ' + c[5] + ' add up to ' + s.toPrecision(6) + ' of GDP, more than all exports of goods and services in ' + year + ' (' + e.toPrecision(6) + '). Each share was multiplied by ' + (e / s).toPrecision(6) + ' to preserve the mix. ' + (c[5]===year ? 'Customs and the national accounts can cover different goods.' : 'The different years add uncertainty about the size and mix of exports.')].map(q).join(',');
 });
 writeFileSync('data/facts/economy_trade.csv', out.join('\n'));
 console.log('scaled countries', scaled.size, [...scaled].join(' '));

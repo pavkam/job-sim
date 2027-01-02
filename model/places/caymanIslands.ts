@@ -204,8 +204,6 @@ export const caymanIslands = placeOnMap({
     shortOfMoneySpending: estimatedBy(method.shortOfMoneyLoans),
     shortOfMoneyOwns: estimatedBy(method.shortOfMoneyLoans),
     becomesShortOfMoney: estimatedBy(method.becomesShortElsewhere),
-    rent: estimatedBy(method.actualRentTotal),
-    rentByIncome: estimatedBy(method.actualRentFilled),
     homes: estimatedBy(method.tenantsFilled),
     povertyLine: estimatedBy(method.povertyLineGdp),
     belowPovertyLine: by.households.belowPovertyLine.of(0.2113, 2025, {
