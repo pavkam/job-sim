@@ -27,7 +27,7 @@ add('UZB', uzb.foreign / uzb.all, 'cbu_fsr_2025', 'Loans of companies in foreign
 
 // Billions of tenge, end of October 2026
 const kaz = { foreign: 5924.2, business: 18208.6 };
-add('KAZ', kaz.foreign / kaz.business, 'nbk_bank_loans', 'Loans to economy from second-tier banks, end of October 2026: foreign currency 5,924 billion tenge, business 18,209 billion', 'estimated', 'm_loans_foreign_money_parts', 'The file doesn’t say who owes the loans in foreign money. We count all as loans of companies, so the true part can’t be higher. People without income in foreign money can’t get a home loan in it', {
+add('KAZ', kaz.foreign / kaz.business, 'nbk_bank_loans', 'Loans to economy from second-tier banks, end of November 2026: foreign currency 5,924 billion tenge, business 18,209 billion', 'estimated', 'm_loans_foreign_money_parts', 'The file doesn’t say who owes the loans in foreign money. We count all as loans of companies, so the true part can’t be higher. People without income in foreign money can’t get a home loan in it', {
   check: 'range',
   result: 'no_second_source',
   note: 'At most this. No second publisher has it',

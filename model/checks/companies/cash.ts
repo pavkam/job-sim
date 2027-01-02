@@ -1,4 +1,5 @@
 import { check, type Check } from '../../kit/check';
+import * as from from '../../sources';
 
 export const cash: readonly Check[] = [
   check(
@@ -168,7 +169,7 @@ export const cash: readonly Check[] = [
   )
     .own()
     .of({
-      'ALB AUT BEL BGR CAN CHE CHL COL CYP CZE DEU DNK ESP EST FIN FRA GBR GRC HRV HUN IRL ISL ISR ITA JPN KOR LTU LUX LVA MEX MKD MLT NLD NOR NZL POL PRT ROU SVK SVN SWE TUR USA':
+      'ALB AUT BEL BGR CAN CHE CHL CYP CZE DEU DNK ESP EST FIN FRA GBR GRC HRV HUN IRL ISL ISR ITA JPN KOR LTU LUX LVA MEX MKD MLT NLD NOR NZL POL PRT ROU SVK SVN SWE TUR USA':
         'whole',
     }),
   check(
@@ -209,4 +210,25 @@ export const cash: readonly Check[] = [
     SVN: [0.18781, 0, 0.1878],
     SWE: [0.2849, 0, 0.2849],
   }),
+  check(
+    'range',
+    'agrees',
+    'researcher-1',
+    '2026-12-31',
+    'Between 2% and 150% of GDP; no second source for this country',
+  )
+    .own()
+    .with(['saw'], { COL: [0.0927] }),
+  check(
+    'recalculated',
+    'agrees',
+    'lead',
+    '2027-01-02',
+    'Recomputed all-currency cash over GDP. The national-currency-only component was smaller.',
+    from.oecdFinBs,
+  )
+    .own()
+    .with(['value', 'off', 'year', 'saw', 'sawYear'], {
+      COL: [0.12254506582014066, 0.03678842460461684, 2025, 0.1225, 2025],
+    }),
 ];

@@ -707,7 +707,7 @@ export const hungary = countryModel({
     capital: by.companies.capital.eurostatNfaIndustry.of(3.2644, 2023, {
       note: 'All fixed capital but homes, as years of GDP. High for Europe: 2.4 years of it are roads and buildings other than homes, against 1.1 in the European Union (same table, N112N)',
     }),
-    borrowed: by.companies.borrowed.of(0.175, 2025),
+    borrowed: by.companies.borrowed.of(0.351, 2025),
     profitTax: by.companies.profitTax.of(0.09, 2026),
     newCapitalTax: by.companies.newCapitalTax.of(0.18984, 2025),
     businessesClose: table.companies.businessesClose.HUN,

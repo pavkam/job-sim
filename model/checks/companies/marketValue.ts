@@ -133,4 +133,12 @@ export const marketValue: readonly Check[] = [
   )
     .own()
     .with(['value', 'off'], { IND: [2.70138, -50] }),
+  check(
+    'source_reread',
+    'agrees',
+    'lead',
+    '2027-01-02',
+    'NSE table 1.2. End of 2025, 135% of four quarters of nominal GDP, using a three-month average of capitalisation. The 138% column is a year earlier.',
+    from.nseMarketPulse,
+  ).with(['value', 'off', 'year', 'saw', 'sawYear'], { IND: [1.35, 0, 2025, 1.35, 2025] }),
 ];

@@ -638,7 +638,7 @@ export const colombia = countryModel({
     bankLoans: estimatedBy(method.bankLoansCompaniesCredit),
     bankLoansOfSmall: by.companies.bankLoansOfSmall.of(0.2298, 2025),
     loanRate: by.companies.loanRate.wbLendingRate.of(0.1431, 2025),
-    cash: by.companies.cash.oecdFinBs.of(0.0927, 2025),
+    cash: by.companies.cash.oecdFinBs.of(0.1225, 2025),
     profitsOwnedAbroad: by.companies.profitsOwnedAbroad.of(0.0653, 2023, {
       at: 'IMF BOP, debit: D_F5_D4S (direct investment income on equity, with reinvested earnings) + P_F5_D4S (portfolio equity income) when reported for every year, 2021, 2022, 2023, 0.0323 of GDP (World Bank NY.GDP.MKTP.CD); over GDP times one minus the labour share (0.4946 of GDP)',
     }),
@@ -654,7 +654,7 @@ export const colombia = countryModel({
     lostToCrime: estimatedBy(method.gapMedianPeers),
     theftInsured: estimatedBy(method.gapMedianPeers),
     capital: estimatedBy(method.capitalFill),
-    borrowed: by.companies.borrowed.of(0.22, 2024),
+    borrowed: by.companies.borrowed.of(0.249, 2024),
     profitTax: by.companies.profitTax.of(0.35, 2025),
     newCapitalTax: by.companies.newCapitalTax.of(0.32592, 2025),
     employersCloseBySize: estimatedBy(method.largeClosingElsewhere),

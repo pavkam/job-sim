@@ -117,6 +117,16 @@ export const loansInForeignMoney: readonly Check[] = [
     .own()
     .of({ KAZ: 'companies' }),
   check(
+    'recalculated',
+    'agrees',
+    'lead',
+    '2027-01-02',
+    'STB, 11.26, published 25 December. The November row matches both cited amounts. October gives 27.9%. Assigning all foreign lending to businesses including sole proprietors sets an upper bound.',
+    from.nbkBankLoans,
+  ).with(['value', 'off', 'year', 'saw', 'sawYear'], {
+    KAZ: { companies: [0.3253549124055358, 0.10920381708794391, 2026, 0.325, 2026] },
+  }),
+  check(
     'second_source',
     'differs_explained',
     'researcher-1',
@@ -127,6 +137,16 @@ export const loansInForeignMoney: readonly Check[] = [
     .own()
     .with(['value', 'off'], { TUR: { companies: [0.3552, 37.7] } }),
   check(
+    'recalculated',
+    'agrees',
+    'lead',
+    '2027-01-02',
+    'Read the last share column of table III.2.1, August 2026, page 19. Bank rows only, leaving out securities, nonbanks and creditors abroad.',
+    from.tcmbFsr20262,
+  ).with(['value', 'off', 'year', 'saw', 'sawYear'], {
+    TUR: { companies: [0.4892703862660944, 0.05529371494774615, 2026, 0.489, 2026] },
+  }),
+  check(
     'range',
     'no_second_source',
     'researcher-1',
@@ -135,6 +155,14 @@ export const loansInForeignMoney: readonly Check[] = [
   )
     .own()
     .of({ TUR: 'households' }),
+  check(
+    'recalculated',
+    'agrees',
+    'lead',
+    '2027-01-02',
+    'Articles 17 and 17/A, paragraph 6. The restriction on resident individuals covers lenders at home and abroad. This is a legal proxy for the stock.',
+    from.turDecree32,
+  ).with(['value', 'year', 'saw', 'sawYear'], { TUR: { households: [0, 2026, 0, 2026] } }),
   check(
     'total',
     'agrees',
@@ -145,4 +173,14 @@ export const loansInForeignMoney: readonly Check[] = [
   )
     .own()
     .with(['value', 'off', 'compared'], { UZB: { companies: [383.7, 0, 383.7] } }),
+  check(
+    'recalculated',
+    'agrees',
+    'lead',
+    '2027-01-02',
+    'The two currency amounts sum to the 383.7 trillion soum corporate balance at 1 January 2026. State enterprises are included.',
+    from.cbuFsr2025,
+  ).with(['value', 'off', 'year', 'saw', 'sawYear'], {
+    UZB: { companies: [0.617148814177743, 0.024118991530475142, 2026, 0.617, 2026] },
+  }),
 ];

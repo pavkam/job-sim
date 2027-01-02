@@ -52,7 +52,7 @@ export const loansInForeignMoney = {
     share({ companies: 0.325 }),
     method.loansForeignMoneyParts,
     from.nbkBankLoans.at(
-      'Loans to economy from second-tier banks, end of October 2026: foreign currency 5,924 billion tenge, business 18,209 billion',
+      'Loans to economy from second-tier banks, end of November 2026: foreign currency 5,924 billion tenge, business 18,209 billion',
       2026,
       'The file doesn’t say who owes the loans in foreign money. We count all as loans of companies, so the true part can’t be higher. People without income in foreign money can’t get a home loan in it',
     ),

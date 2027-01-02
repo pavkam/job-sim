@@ -1,6 +1,7 @@
 // What a year of capital costs a company, by country: what tax does to a new investment, the rate on profits in the law, and which part
 // of companies is paid for with loans and bonds. All from the OECD. See docs/research/capital_cost.md.
 // Run: node scripts/data/capital_cost.mjs. Writes data/{facts,checks,sources,methods}/economy_capital_cost.csv.
+import { allCurrencyBalance } from './lib/company-balances.mjs';
 import { mkdirSync } from 'node:fs';
 import { curl } from './lib/download.mjs';
 import { readTable, save, writeTable } from './lib/tables.mjs';
@@ -73,7 +74,7 @@ for (const [iso3, r] of law) {
 const NATIONAL = 'OECD.SDD.NAD';
 const LAST = '2025-Q4';
 const sheet = (name, flow, freq) =>
-  oecd(name, 'DSD_NASEC20@' + flow + ',1.1', freq === 'A' ? '2023' : '2025-Q1', freq + '...W.S11.S1..L.LE.F3+F4+F5...........', NATIONAL).filter((r) => r.UNIT_MEASURE === 'XDC' && r.MATURITY === (r.INSTR_ASSET === 'F5' ? '_Z' : 'T') && (freq === 'A' || r.TIME_PERIOD === LAST));
+  oecd(name, 'DSD_NASEC20@' + flow + ',1.1', freq === 'A' ? '2023' : '2025-Q1', freq + '...W.S11.S1..L.LE.F3+F4+F5...........', NATIONAL).filter((r) => allCurrencyBalance(r) && r.MATURITY === (r.INSTR_ASSET === 'F5' ? '_Z' : 'T') && (freq === 'A' || r.TIME_PERIOD === LAST));
 const TABLES = [
   ['DF_T710R_A', 'A', ''],
   ['DF_T710R_Q', 'Q', ''],

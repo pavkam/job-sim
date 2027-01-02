@@ -9,6 +9,7 @@
  * Writes data/{facts,checks,sources,methods}/labour_banks.csv.
  * Run: node scripts/data/labour_banks.mjs  (RESUME=1 reuses data/raw/banks/)
  */
+import { allCurrencyBalance } from './lib/company-balances.mjs';
 import { mkdirSync } from 'node:fs';
 import { curl } from './lib/download.mjs';
 import { existsSync, readFileSync, save, writeFileSync } from './lib/tables.mjs';
@@ -266,7 +267,7 @@ for (const geo of fbs.geos) {
 // Outside the EU: OECD financial balance sheets of companies, in national currency, over GDP in national currency
 const oecd = {};
 for (const r of parseCsv(readFileSync(RAW + '/oecd.csv', 'utf8'))) {
-  if (r.UNIT_MEASURE !== 'XDC' || r.MATURITY !== 'T' || r.CONSOLIDATION !== 'N') {
+  if (!allCurrencyBalance(r) || r.MATURITY !== 'T' || r.CONSOLIDATION !== 'N') {
     continue;
   }
   const k = r.ACCOUNTING_ENTRY + r.INSTR_ASSET;

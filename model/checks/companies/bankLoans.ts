@@ -253,6 +253,16 @@ export const bankLoans: readonly Check[] = [
     .own()
     .of({ 'BRA GBR': 'whole' }),
   check(
+    'recalculated',
+    'agrees',
+    'lead',
+    '2027-01-02',
+    'Canadian nonfinancial corporate loan liabilities in all currencies over national GDP. Recomputed the bank fraction from December 2025 ECB stocks and the Eurostat balance sheets, retaining the difference in years.',
+    from.oecdFinBs,
+  ).with(['value', 'off', 'year', 'saw', 'sawYear'], {
+    CAN: [0.3356432143580553, 0.012876745546863688, 2025, 0.3356, 2025],
+  }),
+  check(
     'second_source',
     'differs_explained',
     'researcher-1',
