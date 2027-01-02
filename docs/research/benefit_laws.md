@@ -48,6 +48,11 @@ The OECD's tax-benefit model covers 39 countries. The other 198 places had the m
 
 **Who may claim.** Oman, Indonesia and Algeria pay their own citizens only. In Bahrain workers from abroad may claim while they live there legally.
 
+### Contribution histories checked on 2 January 2027
+
+- [Viet Nam, articles 38–39](https://congbao.chinhphu.vn/tai-ve-van-ban-so-74-2025-qh15-45562-57700?format=pdf#page=20). The 2025 law applies from 1 January 2026. A qualifying worker ordinarily needs 12 months in 24, or in 36 for a contract of one to under twelve months. The rate is 60% of the last six contribution months, subject to five times the regional minimum. We tested the cap with 2024 earnings. Contributions for 12–36 months earn three months, then one per additional full year. After twelve years payment stops at month 13.
+- [Iran, ISSA profile, page 16](https://www.issa.int/sites/default/files/documents/2025-10/Iran%20%28Islamic%20Republic%20of%29_0.pdf#page=16). The 1990 case uses 55% of average covered daily earnings in the previous 90 days. The unskilled minimum wage can raise the amount. Reference earnings are capped at seven times the minimum and the payment at 80% of reference pay. A single worker under 55 needs at least 241 insured months for the 36-month maximum. Payment falls to zero in month 37. Dependants can raise the amount and maximum duration, and payment can extend to retirement at 55 or older.
+
 ## How sure
 
 - **Test.** Read the same way, the laws of Spain, Germany and Croatia end after 24, 12 and 14 months, as the OECD has them. We didn't test the shares.

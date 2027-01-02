@@ -1,5 +1,5 @@
 /** Share of households that own their home outright, own it with a mortgage, rent at the market price, rent at a reduced price, or other. */
-import { noneKnown } from '../../kit/number';
+import { estimated, noneKnown, share } from '../../kit/number';
 import { guesses } from '../../kit/series';
 import * as method from '../../methods';
 import * as from from '../../sources';
@@ -49,6 +49,18 @@ export const tenure = {
   GUY: shared2,
   HND: list.of({ rent_market: 0.1688 }, 2024),
   HTI: list.of({ rent_market: 0.1688 }, 2024),
+  IND: estimated(
+    share({ rent_market: 0.131 }),
+    method.indHired,
+    from.nss76Report584.at(
+      'NSS 76th round, July–December 2018, report 584, Statement 20, file page 69. Hired dwellings among households, 2.8% rural, 32.8% urban and 13.1% nationally.',
+      2018,
+      'We use all hired dwellings as a proxy for market rent. This includes any reduced rents. The survey gives no separate market share.',
+    ),
+  ).between(
+    { rent_market: { low: 0, high: 0.131 } },
+    'Definition bounds. None to all of the 13.1% in hired dwellings might pay market rent. The survey does not separate reduced rents.',
+  ),
   IRN: shared3,
   IRQ: shared3,
   JOR: shared3,

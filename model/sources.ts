@@ -166,11 +166,12 @@ export const benefitLawBraLaw = source({
 });
 export const benefitLawVnm = source({
   id: 'benefit_law_vnm',
-  title: 'Law on employment, article 39, consolidated text of 2026',
-  publisher: 'Government of Viet Nam',
-  url: 'https://datafiles.chinhphu.vn/cpp/files/vbpq/2026/12/217-vbhn-vpqh.signed.pdf',
-  read: '2026-12-30',
-  licence: 'quoted for figures',
+  title: 'Employment Law 74/2025/QH15, articles 38–39. Effective 1 January 2026',
+  publisher: 'National Assembly of Viet Nam',
+  url: 'https://congbao.chinhphu.vn/tai-ve-van-ban-so-74-2025-qh15-45562-57700?format=pdf#page=20',
+  read: '2027-01-02',
+  licence:
+    'quoted for provisions of the law. This reference includes no commentary or compilation.',
 });
 export const benefitLawSecondVnm = source({
   id: 'benefit_law_second_vnm',
@@ -214,11 +215,11 @@ export const benefitLawArgLaw = source({
 });
 export const benefitLawIrn = source({
   id: 'benefit_law_irn',
-  title: 'Unemployment insurance law, article 7',
-  publisher: 'Research Center of the Islamic Parliament of Iran',
-  url: 'https://rc.majlis.ir/fa/law/show/91821',
-  read: '2026-12-30',
-  licence: 'quoted for figures',
+  title: 'Iran, unemployment insurance. Country profile, page 16, October 2025 edition',
+  publisher: 'International Social Security Association',
+  url: 'https://www.issa.int/sites/default/files/documents/2025-10/Iran%20%28Islamic%20Republic%20of%29_0.pdf#page=16',
+  read: '2027-01-02',
+  licence: 'quoted for an individual finding. The publisher retains rights to the publication.',
 });
 export const benefitLawOmn = source({
   id: 'benefit_law_omn',
@@ -581,11 +582,11 @@ export const indFrbm2026 = source({
 });
 export const ngaFra2007 = source({
   id: 'nga_fra_2007',
-  title: 'Fiscal Responsibility Act, 2007',
-  publisher: 'National Assembly of Nigeria (copy of the Natural Resource Governance Institute)',
-  url: 'https://s3.amazonaws.com/rgi-documents/5ebfe9fed1a293a5261b0d44dff4c46d1a359aa4.pdf',
-  read: '2026-12-30',
-  licence: 'quoted for single figures from a law or an official report',
+  title: 'Fiscal Responsibility Act 2007, section 12(1). Annual report 2021, printed page 37',
+  publisher: 'Fiscal Responsibility Commission, Nigeria',
+  url: 'https://fiscalresponsibility.ng/wp-content/uploads/2023/04/Updated-FRC-2021-Annual-Report.pdf#page=53',
+  read: '2027-01-02',
+  licence: 'quoted for an individual finding. The publisher retains rights to the publication.',
 });
 export const ngaMedicalStandards = source({
   id: 'nga_medical_standards',
@@ -917,11 +918,13 @@ export const companyLossesFra = source({
 });
 export const companyLossesIta = source({
   id: 'company_losses_ita',
-  title: 'Circolare 53/E of 6 December 2011 on the carrying forward of losses',
-  publisher: 'Agenzia delle Entrate',
-  url: 'https://www.agenziaentrate.gov.it/portale/documents/20143/299711/Circolare+53+del+06+12+2011_Cir53e+del+6+12+11.pdf/59b7f541-ec2a-cd71-22da-65994321e32c',
-  read: '2026-12-30',
-  licence: 'quoted for figures',
+  title:
+    'Income tax code (TUIR), article 84(1) and (2), as reproduced in the legislation of 28 December 2018',
+  publisher: 'Italian Republic, Normattiva',
+  url: 'https://www.normattiva.it/atto/caricaDettaglioAtto?atto.codiceRedazionale=18G00168&atto.dataPubblicazioneGazzetta=2018-12-28&bloccoAggiornamentoBreadCrumb=true&classica=true&dataVigenza=&generaTabId=true&qId=&tabID=&tipoDettaglio=multivigenza&title=lbl.dettaglioAtto',
+  read: '2027-01-02',
+  licence:
+    'quoted for provisions of the law. This reference includes no commentary or compilation.',
 });
 export const companyLossesEsp = source({
   id: 'company_losses_esp',
@@ -1099,11 +1102,13 @@ export const indPrsVbgramg2025 = source({
 });
 export const rbiRemittances2025 = source({
   id: 'rbi_remittances_2025',
-  title: "India's inward remittances survey 2023-24 (RBI Bulletin article)",
+  title:
+    'Gajbhiye and colleagues, Changing Dynamics of India’s Remittances. Sixth survey, 2023–24. Bulletin of 19 March 2025',
   publisher: 'Reserve Bank of India',
   url: 'https://www.rbi.org.in/scripts/BS_ViewBulletin.aspx?Id=23260',
   read: '2026-12-29',
-  licence: 'quoted for figures; the publisher keeps all rights',
+  licence:
+    'quoted for individual findings with attribution. Publication reference only. The bank retains rights. No modified table or third-party material is licensed here.',
 });
 export const indNss76Housing = source({
   id: 'ind_nss76_housing',
@@ -1424,11 +1429,12 @@ export const nbsYearbookSchools = source({
 });
 export const lagosTenancy2011 = source({
   id: 'lagos_tenancy_2011',
-  title: 'The new chaotic tenancy laws of Lagos State (on the Lagos State Tenancy Law 2011)',
-  publisher: 'JD Supra, article by a Nigerian law firm',
-  url: 'https://s3.amazonaws.com/documents.jdsupra.com/1e0873ca-430e-4db2-b136-92543387c681.pdf',
-  read: '2026-12-29',
-  licence: 'quoted for facts; law firm article quoting the law, source named',
+  title: 'Lagos State Tenancy Law 2011, sections 1 and 4',
+  publisher: 'Lagos State Ministry of Justice',
+  url: 'https://lagosstatemoj.org/wp-content/uploads/2020/12/Tenancy-Law-2011.pdf#page=4',
+  read: '2027-01-02',
+  licence:
+    'quoted for provisions of the law. This reference includes no commentary or compilation.',
 });
 export const laosGoal2026 = source({
   id: 'laos_goal_2026',
@@ -2976,6 +2982,16 @@ export const nsoLfs2025q4 = source({
   read: '2026-12-29',
   licence: 'quoted for figures; the publisher keeps its rights',
 });
+export const nss76Report584 = source({
+  id: 'nss76_report_584',
+  title:
+    'Drinking Water, Sanitation, Hygiene and Housing Condition in India. NSS 76th round, report 584, Statement 20',
+  publisher:
+    'National Statistical Office, Ministry of Statistics and Programme Implementation, India',
+  url: 'https://www.mospi.gov.in/sites/default/files/NSS7612dws/Report_584_final.pdf#page=69',
+  read: '2027-01-02',
+  licence: 'quoted for an individual finding. The publisher retains rights to the publication.',
+});
 export const nsoInformal2025 = source({
   id: 'nso_informal_2025',
   title: 'The Informal Employment Survey 2025',
@@ -3333,11 +3349,13 @@ export const ukDmoHolders = source({
 });
 export const rbiHolders = source({
   id: 'rbi_holders',
-  title: 'Bulletin of November 2026, ownership pattern of central and state government securities',
+  title:
+    'Bulletin, 25 November 2026. Series 47, Ownership Pattern of Central and State Governments Securities',
   publisher: 'Reserve Bank of India',
   url: 'https://rbi.org.in/Scripts/BS_ViewBulletin.aspx?Id=24642',
   read: '2026-12-30',
-  licence: 'quoted for single figures; free to reproduce accurately with the source named',
+  licence:
+    'quoted for individual findings with attribution. Publication reference only. The bank retains rights. No modified table or third-party material is licensed here.',
 });
 export const wbQedsState = source({
   id: 'wb_qeds_state',
@@ -3463,6 +3481,14 @@ export const norBudget2026 = source({
   read: '2026-12-30',
   licence: 'quoted for single figures; a public document of the state of Norway',
 });
+export const norBudgetCommentary = source({
+  id: 'nor_budget_commentary',
+  title: 'Norway credit opinion, 2026 budget assumptions, page 6',
+  publisher: 'Moody’s Ratings, via Norges Bank',
+  url: 'https://www.norges-bank.no/contentassets/65ed68bc853049f7bb671568e77a1489/moodys-2026.pdf?v=29042026102746#page=6',
+  read: '2027-01-02',
+  licence: 'quoted for an individual finding. The publisher retains rights to the publication.',
+});
 export const ifswfKwt = source({
   id: 'ifswf_kwt',
   title: 'Self-assessment 2022: Kuwait Investment Authority',
@@ -3550,6 +3576,14 @@ export const sgpNirc = source({
   url: 'https://www.mof.gov.sg/policies/reserves/net-investment-returns-contribution/',
   read: '2026-12-30',
   licence: 'quoted for single sentences; the ministry keeps the copyright',
+});
+export const sgpNircNews = source({
+  id: 'sgp_nirc_news',
+  title: 'Budget 2026, revised FY2025 contribution, 12 February 2026',
+  publisher: 'The Straits Times',
+  url: 'https://www.straitstimes.com/singapore/budget-2026-govt-expects-to-end-fy2025-with-a-surplus-of-15-1b-more-than-double-estimated',
+  read: '2027-01-02',
+  licence: 'quoted for an individual finding. The publisher retains rights to the publication.',
 });
 export const kwtDecree2026 = source({
   id: 'kwt_decree_2026',
@@ -4074,11 +4108,12 @@ export const cbTargetHun = source({
 });
 export const cbTargetInd = source({
   id: 'cb_target_ind',
-  title: 'Inflation target of the Reserve Bank of India',
+  title: 'Inflation targeting in India, the past, the present and the future. Speech of 5 May 2026',
   publisher: 'Reserve Bank of India',
   url: 'https://www.rbi.org.in/Scripts/BS_SpeechesView.aspx?Id=1557',
   read: '2026-12-29',
-  licence: 'quoted for a single figure; the central bank keeps all rights',
+  licence:
+    'quoted for individual findings with attribution. Publication reference only. The bank retains rights. No modified table or third-party material is licensed here.',
 });
 export const cbTargetIsl = source({
   id: 'cb_target_isl',
@@ -4811,15 +4846,6 @@ export const ibgePnadHomes = source({
   read: '2026-12-30',
   licence: 'quoted for one figure; its terms of use could not be opened from here',
 });
-export const nss76Delhi = source({
-  id: 'nss_76_delhi',
-  title:
-    'Drinking Water, Sanitation, Hygiene and Housing Condition in Delhi, based on the 76th round of the National Sample Survey',
-  publisher: 'Government of Delhi, Directorate of Economics and Statistics',
-  url: 'https://des.delhi.gov.in/sites/default/files/survey_on_drinking_water_sanititation_hygiene_and_housing_condition.pdf',
-  read: '2026-12-30',
-  licence: 'quoted for one figure',
-});
 export const iwIndexLeases2025 = source({
   id: 'iw_index_leases_2025',
   title: 'Index leases stay rare, except in new buildings and big cities (in German)',
@@ -5481,6 +5507,14 @@ export const ausFutureFund = source({
   licence:
     'quoted for a single figure; its site allows copies in unaltered form, but not passing them on',
 });
+export const ausPortfolioNews = source({
+  id: 'aus_portfolio_news',
+  title: 'Future Fund returns for the year to September 2026, 6 November 2026',
+  publisher: 'InvestorDaily',
+  url: 'https://www.investordaily.com.au/future-fund-return-adds-28-7bn-over-year/',
+  read: '2027-01-02',
+  licence: 'quoted for an individual finding. The publisher retains rights to the publication.',
+});
 export const kicAssets = source({
   id: 'kic_assets',
   title: 'Assets under management at the end of 2025',
@@ -6090,6 +6124,14 @@ export const vietnamPolicy = source({
   read: '2026-12-31',
   licence: 'quoted for single findings, single sentences of an official text',
 });
+export const vnmEmployment2026 = source({
+  id: 'vnm_employment_2026',
+  title: 'Unemployment benefit conditions from 2026, 16 January 2026',
+  publisher: 'Government of Viet Nam',
+  url: 'https://baochinhphu.vn/bon-dieu-kien-huong-tro-cap-that-nghiep-tu-2026-102260116155112955.htm',
+  read: '2027-01-02',
+  licence: 'quoted for an individual finding. The publisher retains rights to the publication.',
+});
 export const lichter2014 = source({
   id: 'lichter_2014',
   title:
@@ -6319,6 +6361,16 @@ export const neumarkGrijalva2015 = source({
   url: 'https://doi.org/10.2139/ssrn.2655095',
   read: '2026-12-29',
   licence: 'abstract cited',
+});
+export const ngaFinance2020 = source({
+  id: 'nga_finance_2020',
+  title:
+    'Finance Act 2020, section 61. Substitution of section 12(2) of the Fiscal Responsibility Act',
+  publisher: 'National Assembly of Nigeria',
+  url: 'https://nigerialawcheck.com/laws/finance-act-2020-official-gazette/61',
+  read: '2027-01-02',
+  licence:
+    'quoted for provisions of the law. This reference includes no commentary or compilation.',
 });
 export const saezSchoeferSeim2021 = source({
   id: 'saez_schoefer_seim_2021',
@@ -7009,11 +7061,12 @@ export const aimNbg = source({
 });
 export const aimRbi = source({
   id: 'aim_rbi',
-  title: 'Annual Report, monetary policy operations',
+  title: 'Annual Report 2015–16, 29 August 2016. Chapter III, Monetary Policy Operations',
   publisher: 'Reserve Bank of India',
   url: 'https://rbi.org.in/Scripts/AnnualReportPublications.aspx?Id=1176',
   read: '2026-12-30',
-  licence: 'quoted for figures',
+  licence:
+    'quoted for individual findings with attribution. Publication reference only. The bank retains rights. No modified table or third-party material is licensed here.',
 });
 export const aimJamaica = source({
   id: 'aim_jamaica',
@@ -9831,6 +9884,14 @@ export const korForeignWorkersAct = source({
   read: '2026-12-30',
   licence: 'quoted for one article; the institute keeps all rights',
 });
+export const korKicNews = source({
+  id: 'kor_kic_news',
+  title: 'Korea Investment Corporation assets, 20 October 2026',
+  publisher: 'Aju Press',
+  url: 'https://m.ajupress.com/view/20261020123445255',
+  read: '2027-01-02',
+  licence: 'quoted for an individual finding. The publisher retains rights to the publication.',
+});
 export const govUkSponsor = source({
   id: 'gov_uk_sponsor',
   title: 'Employees: if your visa sponsor loses their licence',
@@ -11501,6 +11562,14 @@ export const itaLeaseLaw = source({
   url: 'https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:legge:1978-07-27;392~art27',
   read: '2026-12-31',
   licence: 'quoted for single figures from a law or an official page',
+});
+export const itaLoss2011 = source({
+  id: 'ita_loss_2011',
+  title: '2011 change to the treatment of tax losses, Decree Law 98/2011, article 23(9)',
+  publisher: 'Chamber of Deputies, Italy',
+  url: 'https://documenti.camera.it/leg16/dossier/Testi/d11098.htm',
+  read: '2027-01-02',
+  licence: 'quoted for an individual finding. The publisher retains rights to the publication.',
 });
 export const argCivilCode = source({
   id: 'arg_civil_code',

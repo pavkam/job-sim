@@ -179,6 +179,7 @@ export const rent = {
   }),
   IND: list.of(0.0197, 2024, {
     at: 'Rent by fifth of income, all fifths together 2.4% of spending, times 0.82',
+    note: 'Based on the 2018 national share of hired dwellings (13.1%, NSS report 584, Statement 20), including any reduced rents. Counted once.',
   }),
   IRN: list.of(0.0182, 2024),
   IRQ: list.of(0.019, 2024, {

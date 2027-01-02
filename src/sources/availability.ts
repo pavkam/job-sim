@@ -1,5 +1,7 @@
 import type { SourceRecord } from '../contract/provenance';
 
+import { publicationOnly } from '../provenance/publication';
+
 // Result of the January review of the public links for reports, comparisons and legislation.
 // These are separate from the services that supply the data. A later review must date its own evidence.
 const REVIEWED: Readonly<Record<string, 'unknown' | 'page' | 'blocked'>> = {
@@ -45,6 +47,9 @@ const REVIEWED: Readonly<Record<string, 'unknown' | 'page' | 'blocked'>> = {
 export function accessNote(source: Pick<SourceRecord, 'url' | 'id'>): string | undefined {
   if (!URL.canParse(source.url)) {
     return undefined;
+  }
+  if (publicationOnly(source.url)) {
+    return 'The Reserve Bank of India requires permission for links to its publications. We give the publication details here.';
   }
   const { hostname } = new URL(source.url);
   const review = 'On 1 January 2027';

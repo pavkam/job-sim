@@ -360,9 +360,9 @@ export const india = countryModel({
     targetSince: measured(
       calendarYear(2015),
       from.aimRbi.at(
-        '"With the signing of the MPFA between the Government of India and the Reserve Bank on February 20, 2015, flexible inflation targeting (FIT) has been formally adopted in India"',
+        'Annual Report 2015–16, chapter III. Monetary Policy Framework Agreement of 20 February 2015.',
         2015,
-        'In the law since 2016',
+        'The government and the Reserve Bank adopted the framework by agreement in 2015. The law followed in 2016.',
       ),
     ),
     aim: by.money.aim.bisPaper73.of({ calm: 1 }, 2013, {
@@ -870,14 +870,7 @@ export const india = countryModel({
   },
 
   homes: {
-    tenure: measured(
-      share({ rent_market: 0.131 }),
-      from.nss76Delhi.at(
-        'Summary, type of dwelling, i: at all India level, 13.1% having hired dwelling unit',
-        2018,
-        'Reduced rents are not told apart. India’s own report wasn’t readable from here, so this is its figure as the statistical office of Delhi repeats it.',
-      ),
-    ),
+    tenure: estimatedBy(method.indHired),
   },
 
   baskets: {

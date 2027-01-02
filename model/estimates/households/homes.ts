@@ -528,6 +528,7 @@ export const homes = {
         { q1: '1.08', 'q2 q5': '0.95', q3: '1.02', q4: '1.00' },
         ' in this fifth',
       ),
+      note: 'Based on the 2018 national share of hired dwellings (13.1%, NSS report 584, Statement 20), including any reduced rents. Counted once.',
     },
   ),
   IRN: shared4,

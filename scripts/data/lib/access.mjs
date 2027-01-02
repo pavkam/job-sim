@@ -24,6 +24,9 @@ export function priorHold(url) {
   if (username || password) {
     return { state: 'refused', reason: 'no credentials in a request' };
   }
+  if (/(^|\.)rbi\.org\.in$/.test(domain)) {
+    return {state:'rights', reason:'Reserve Bank of India, publication reference only. Use the saved edition.'};
+  }
   if (REFUSE.has(domain)) {
     return { state: 'refused', reason: 'this site turns programs away' };
   }

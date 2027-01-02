@@ -359,9 +359,9 @@ export const norway = countryModel({
     fundGivesPerIncome: measured(
       ratio(0.8674),
       from.norBudget2026.at(
-        'Table 3.5: "Net cash flow from petroleum activities 702,2 663,6 521,3"; "+ Transfer from the Government Pension Fund Global 346,5 487,6 452,2"',
+        'Norwegian Ministry of Finance, original National Budget 2026, chapter 3.1, table 3.5. Planned transfer from the Government Pension Fund Global of NOK 452.2 billion divided by net petroleum cash flow of NOK 521.3 billion.',
         2026,
-        'Billion kroner, planned. In 2025 it was 0.73.',
+        'We calculated this ratio from the original budget. A later forecast of oil and gas receipts and the final accounts answer different questions.',
       ),
       method.fundOutIn,
     ),

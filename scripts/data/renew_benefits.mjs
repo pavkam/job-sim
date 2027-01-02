@@ -7,6 +7,7 @@ import { key, review, middle, total } from './lib/review-edition.mjs';
 import { readTable } from './lib/csv.mjs';
 import { pdfText, quoteFrom } from './lib/pdf.mjs';
 import { reviewEntries, reviewEligibility, reviewOECD } from './lib/benefit-eligibility.mjs';
+import { laws, lawFacts } from './lib/national-cases.mjs';
 import { archive, previous } from './lib/benefit-archive.mjs';
 import { describeSchedule, fourPlaces, refreshedLaws } from './lib/benefit-schedules.mjs';
 import {
@@ -212,6 +213,12 @@ for (const [iso, [rates, note]] of Object.entries(history)) {
   for (const [m, v] of dated.steps) {
     const row = known(iso, steps, 'm' + m);
     add(row, rates[m - 1] ?? 0, note + ' Month ' + m + ' of the full schedule.', { rounded: v });
+  }
+  if (laws[iso]) {
+    const final = lawFacts(iso).find(f=>f.indicator===last);
+    assert.equal(dated.paid, final.value);
+    put(final);
+    continue;
   }
   put({
     ...duration,

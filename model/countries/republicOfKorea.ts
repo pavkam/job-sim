@@ -285,9 +285,9 @@ export const republicOfKorea = countryModel({
     fund: measured(
       ofGdp(0.1233),
       from.kicAssets.at(
-        'front page: "KIC manages assets of approximately USD 232.0 billion"',
+        'Korea Investment Corporation, assets at end-2025, about US$232 billion. IMF WEO, Korea, NGDPD, 2025, US$1,881,747,653,000.',
         2025,
-        'Korea Investment Corporation. It invests for the state and for the central bank, so a part may stand in the reserves too.',
+        'We divided the year-end value by annual GDP in US dollars. The corporation also manages central bank assets, so adding its whole value to reserves could count some assets twice. Aju Press distinguished the 2025 value from August 2026.',
       ),
       method.swfShareGdp,
     ),

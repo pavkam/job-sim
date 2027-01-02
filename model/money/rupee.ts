@@ -20,9 +20,9 @@ export const rupee = floatingCurrency({
     target: measured(
       share(0.04),
       cbTargetInd.at(
-        'Central bank page: "renewing the existing inflation target of 4 per cent with ±2 per cent tolerance band for five more years"',
+        'Speech of 5 May 2026 on inflation targeting in India. Government renewal of 25 March 2026.',
         2026,
-        'Band 2% to 6%. CPI. Government notification of 25 March 2026, valid to 31 March 2031. Speech page; https://www.rbi.org.in/Scripts/FS_Overview.aspx?fn=2752 gives the same target and the renewal.',
+        'From April 2026 through March 2031 the aim for annual consumer price inflation is 4%. The tolerance limits are 2% and 6%.',
       ),
     ),
   },

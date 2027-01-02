@@ -176,18 +176,18 @@ export const vietnam = countryModel({
     benefit: measured(
       share(0.6),
       from.benefitLawVnm.at(
-        '"bằng 60% mức bình quân tiền lương tháng đóng bảo hiểm thất nghiệp"; "thời gian hưởng trợ cấp thất nghiệp tối đa 12 tháng"',
+        'Employment Law 74/2025/QH15, articles 38–39, effective 1 January 2026. Eligible claimant with 144 contribution months. Government explanation of 16 January 2026. First payment in month 1. Zero from month 13.',
         2026,
-        'After 12 years of insurance. After five years: 5 months. Never more than five times the minimum wage, which average pay does not reach',
+        '60% of the average of the last six contribution months, capped at five times the regional monthly minimum. The example uses 2024 pay and minimum wage as a check on the cap. Ordinarily 12 contributions in 24 months are required, or in 36 for contracts of one to under twelve months. After 12 to 36 contributions the benefit lasts three months, then one more per full year up to 12. Five years gives five months.',
       ),
       method.benefitLaws,
     ),
     benefitMonths: measured(
       months(12),
       from.benefitLawVnm.at(
-        '"bằng 60% mức bình quân tiền lương tháng đóng bảo hiểm thất nghiệp"; "thời gian hưởng trợ cấp thất nghiệp tối đa 12 tháng"',
+        'Employment Law 74/2025/QH15, articles 38–39, effective 1 January 2026. Eligible claimant with 144 contribution months. Government explanation of 16 January 2026. First payment in month 1. Zero from month 13.',
         2026,
-        'After 12 years of insurance. After five years: 5 months. Never more than five times the minimum wage, which average pay does not reach',
+        '60% of the average of the last six contribution months, capped at five times the regional monthly minimum. The example uses 2024 pay and minimum wage as a check on the cap. Ordinarily 12 contributions in 24 months are required, or in 36 for contracts of one to under twelve months. After 12 to 36 contributions the benefit lasts three months, then one more per full year up to 12. Five years gives five months.',
       ),
       method.benefitLaws,
     ),
@@ -201,9 +201,9 @@ export const vietnam = countryModel({
     benefitSteps: measured(
       share({ m1: 0.6, m13: 0 }),
       from.benefitLawVnm.at(
-        '"bằng 60% mức bình quân tiền lương tháng đóng bảo hiểm thất nghiệp"; "thời gian hưởng trợ cấp thất nghiệp tối đa 12 tháng"',
+        'Employment Law 74/2025/QH15, articles 38–39, effective 1 January 2026. Eligible claimant with 144 contribution months. Government explanation of 16 January 2026. First payment in month 1. Zero from month 13.',
         2026,
-        'After 12 years of insurance. After five years: 5 months. Never more than five times the minimum wage, which average pay does not reach',
+        '60% of the average of the last six contribution months, capped at five times the regional monthly minimum. The example uses 2024 pay and minimum wage as a check on the cap. Ordinarily 12 contributions in 24 months are required, or in 36 for contracts of one to under twelve months. After 12 to 36 contributions the benefit lasts three months, then one more per full year up to 12. Five years gives five months.',
       ),
       method.benefitLaws,
     ),

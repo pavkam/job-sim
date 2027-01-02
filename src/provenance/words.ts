@@ -14,6 +14,7 @@ import {
 } from '../contract';
 import { formatChange, formatValue } from '../app/format';
 import { sayLevel, sayPercent } from '../design/values';
+import { publicationOnly } from './publication';
 
 export const QUALITY_WORDS: Readonly<Record<Quality, string>> = {
   measured: 'Published',
@@ -60,7 +61,7 @@ export function changeWords(value: number, baseline: number, isShare: boolean): 
 
 /** Links to sources open in a new tab. Anything but a web address stays plain text. */
 export function webAddress(url: string): string | undefined {
-  return /^https?:\/\//i.test(url) ? url : undefined;
+  return /^https?:\/\//i.test(url) && URL.canParse(url) && !publicationOnly(url) ? url : undefined;
 }
 
 /** "people_without_work" of an effect as "people without work". */

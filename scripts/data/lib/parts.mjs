@@ -542,7 +542,7 @@ export const PARTS = {
         'actual_rent_share_by_income|ours_fill',
         'home_tenure_by_income|ours_fill',
         'home_tenure_share|ibge_pnad_homes',
-        'home_tenure_share|nss_76_delhi',
+        'home_tenure_share|nss76_report_584',
         'home_tenure_share|ours_fill',
         'home_tenure_share|undata_census_homes',
         'rent_running_rule|ours_fill',

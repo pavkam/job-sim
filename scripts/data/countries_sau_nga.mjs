@@ -6,6 +6,7 @@
 //      node scripts/data/countries_sau_nga.mjs --land   writes data/facts/countries_sau_nga.csv
 // Downloads are data: they are parsed, never executed.
 import { mkdirSync } from 'node:fs';
+import { nigeria, lagosAdvance } from './lib/national-cases.mjs';
 import { saudiRegisters } from './lib/gulf.mjs';
 import { pdfText } from './lib/pdf.mjs';
 import { readFileSync, save, writeFileSync } from './lib/tables.mjs';
@@ -142,11 +143,9 @@ fact('NGA', 'home_ownership_rate', '', ngaOwn / 100, 'share', 2024,
   'nbs_ghs_w5', 'General Household Survey panel wave 5, summary of housing: 70.4 percent of households own their homes', 'measured', '',
   'Rural 80.1%, urban 49.1%.');
 
-// Rent in advance, Lagos State Tenancy Law 2011, section 4 (1), quoted in a law firm's article.
-has(`${NGA}/jdsupra_lagos_tenancy.pdf`, /rent in excess of six \(6\) months for a monthly tenant and one \(1\) year for a yearly tenant/);
-fact('NGA', 'rent_advance_months_max', '', 12, 'months', 2011,
-  'lagos_tenancy_2011', 'Lagos State Tenancy Law 2011, section 4 (1), as quoted: at most one year of rent from a sitting yearly tenant, six months from a monthly one', 'measured', '',
-  'Lagos State only, and not in the districts the law leaves out, such as Ikoyi. The limit is for sitting tenants. Other states were not opened.');
+// This is an example of a local law. It cannot provide a national ceiling.
+fact('NGA', 'rent_advance_months_max', '', lagosAdvance(true, 'sitting yearly'), 'months', 2011,
+  nigeria.lagos.source_id, nigeria.rentAt, 'measured', '', nigeria.rentNote);
 
 // Crude oil in goods sold abroad, 2025 (foreign trade statistics of the statistics bureau, as reported).
 const [crude, nonCrude, nonOilGoods] = readAll(`${NGA}/nairametrics_trade_2025.html`,

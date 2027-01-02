@@ -5,6 +5,7 @@
 // on the day is reported and left out, never filled. Run: node scripts/data/economy_inflation_target.mjs (RESUME=1 reuses
 // data/raw/money/targets). Writes data/facts, data/checks, data/sources and data/methods economy_inflation_target.csv.
 // Downloads are parsed, never executed. Needs pdftotext.
+import { rbi, referenceCells, objective } from './lib/india-bulletin.mjs';
 import { sourceCells, targets } from './lib/bank-publications.mjs';
 import { execFileSync } from 'node:child_process';
 import { mkdirSync } from 'node:fs';
@@ -33,7 +34,6 @@ const TARGETS = [
   ["GHA", 8, 6, 10, "band", "https://www.bog.gov.gh/monetary-policy/revised-monetary-policy-framework/", "The current target is 8 percent with a symmetric band of ±2 percentage points", "Medium-term target, set jointly with the Government."],
   ["GTM", 4, 3, 5, "band", "https://www.banguat.gob.gt/en/preguntas-frecuentes", "La meta de inflación vigente es de 4.0% anual, con un rango de +/- 1 punto porcentual", "Spanish text (FAQ page). The September 2026 policy report repeats 4.00% +/- 1 point."],
   ["HUN", 3, 2, 4, "band", "https://www.mnb.hu/en/monetary-policy/monetary-policy-framework/inflation-targeting", "Regular reviews maintained the medium-term inflation target at 3 per cent, however, a ±1 percentage point tolerance band has been designated around the inflation target in 2015", "CPI. In force until the end of 2027: the same page says the target becomes 2.5% (same band) from 1 January 2028."],
-  ["IND", 4, 2, 6, "band", "https://www.rbi.org.in/Scripts/BS_SpeechesView.aspx?Id=1557", "renewing the existing inflation target of 4 per cent with ±2 per cent tolerance band for five more years", "CPI. Government notification of 25 March 2026, valid to 31 March 2031. Speech page; https://www.rbi.org.in/Scripts/FS_Overview.aspx?fn=2752 gives the same target and the renewal."],
   ["ISR", null, 1, 3, "range", "https://boi.org.il/en/economic-roles/monetary-policy/conducting-monetary-policy/", "The current target is between 1 percent and 3 percent a year", "CPI. In effect since 2003, set by the Government. No centre stated."],
   ["JAM", null, 4, 6, "range", "https://boj.org.jm/wp-content/uploads/2026/11/November-2026-QMPR.pdf", "to achieve an inflation target of 4 to 6 per cent per annum over the current three-year period", "Annual point-to-point CPI. PDF, November 2026 report. No centre stated."],
   ["JPN", 2, null, null, "point", "https://www.boj.or.jp/en/mopo/outline/target.htm", "at 2 percent in terms of the year-on-year rate of change in the consumer price index (CPI) in January 2013", "CPI, since January 2013."],
@@ -93,6 +93,10 @@ for (const [iso, [share, locator, note]] of Object.entries(targets)) {
   facts.push([iso, 'inflation_target', '', String(share), 'share', '2026', id, locator, 'measured', '', note].map(q).join(','));
   checks.push([iso, 'inflation_target', '', 'range', '', '', '', 'no_second_source', 'lead', '2027-01-02', 'Dated price objective. The 2026 observation is kept separately from interest rates.'].map(q).join(','));
 }
+// The renewal in 2026 is separate from the agreement in 2015. Cite the speech without republishing its text.
+sources.push(referenceCells(rbi.target));
+facts.push(['IND', 'inflation_target', '', '0.04', 'share', '2026', rbi.target.source_id, objective.locator, 'measured', '', objective.note].map(q).join(','));
+checks.push(['IND', 'inflation_target', '', 'range', '', '', '', 'no_second_source', 'lead', '2027-01-02', 'Renewed in March 2026. A second publication of the same speech is not a second observation.'].map(q).join(','));
 for (const [iso, c, lo, hi, , url, quote, note] of TARGETS) {
   const text = pageText(iso, url);
   if (!text || !text.includes(norm(quote))) {

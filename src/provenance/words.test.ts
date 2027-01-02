@@ -31,6 +31,11 @@ test('a simulated number names its month', () => {
 test('only web addresses become links', () => {
   expect(webAddress('https://ilostat.ilo.org/')).toBeDefined();
   expect(webAddress('javascript:alert(1)')).toBeUndefined();
+  for (const host of ['rbi.org.in', 'www.rbi.org.in', 'www.RBI.org.in.']) {
+    expect(webAddress('https://' + host + '/Scripts/BS_ViewBulletin.aspx')).toBeUndefined();
+  }
+  expect(webAddress('https://example.org/rbi.org.in')).toBeDefined();
+  expect(webAddress('https://examplerbi.org.in/')).toBeDefined();
 });
 
 test('a change stands in its own unit, and a tiny one says so', () => {

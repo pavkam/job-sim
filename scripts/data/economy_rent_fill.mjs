@@ -2,6 +2,7 @@
 // The share of households that rent comes from the census where the country reported it to the UN (UNdata, demographic statistics,
 // table 304). The rest is filled: tenants by fifth, rent as a share of spending, tenants who moved, the rule for running contracts.
 // RESUME=1 uses the saved download. It is parsed, never executed.
+import { nationalRent, traceRent } from './lib/national-cases.mjs';
 import { execFileSync } from 'node:child_process';
 import { mkdirSync } from 'node:fs';
 import { toCsv } from './lib/csv.mjs';
@@ -62,7 +63,7 @@ for (const [key, v] of counts) {
 // Two large countries that are missing there, or old: their own surveys of households
 const SURVEY = {
   BRA: { source_id: 'ibge_pnad_homes', locator: 'IBGE, PNAD Contínua, table 6821, 2025, share of homes: Alugado' },
-  IND: { source_id: 'nss_76_delhi', locator: 'Summary, type of dwelling, i: at all India level, 13.1% having hired dwelling unit', year: 2018, rent: 0.131, note: 'India\u2019s own report wasn\u2019t readable from here, so this is its figure as the statistical office of Delhi repeats it.' },
+  IND: { source_id: nationalRent.source.source_id, locator: nationalRent.locator, year: 2018, rent: 0.131, note: nationalRent.note },
 };
 const pnad = RAW + '/pnad_6821.json';
 if (process.env.RESUME !== '1' || !existsSync(pnad)) {
@@ -123,7 +124,9 @@ const facts = [];
 const checks = [];
 const none = { second_source_id: '', second_value: '', difference_pct: '', second_year: '', compared_value: '' };
 const put = (row, note) => {
-  facts.push({ unit: 'share', quality: 'estimated', source_id: 'ours_fill', ...row });
+  const hired = row.iso3 === 'IND' && row.indicator === 'home_tenure_share';
+  const extra = hired ? {quality:'estimated',method_id:nationalRent.method.method_id,note:nationalRent.note} : {note:traceRent(row.iso3,row.indicator,row.note)};
+  facts.push({ unit: 'share', quality: 'estimated', source_id: 'ours_fill', ...row, ...extra });
   checks.push({ iso3: row.iso3, indicator: row.indicator, category: row.category, check: 'range', ...none, result: row.value >= 0 && row.value <= 1 ? 'agrees' : 'differs_open', ...CHK, note });
 };
 const count = { census: 0, middle: 0, cut: [] };
@@ -175,10 +178,11 @@ writeFileSync('data/checks/economy_rent_fill.csv', toCsv(CH, checks));
 writeFileSync('data/sources/economy_rent_fill.csv', toCsv(['source_id', 'title', 'publisher', 'url', 'accessed', 'licence'], [
   { source_id: 'undata_census_homes', title: 'Households in housing units by type of housing unit, tenure and urban or rural area', publisher: 'United Nations Statistics Division, as reported by each country', url: PAGE, accessed: READ, licence: 'UNdata terms of use: may be copied and distributed with UNdata named as the source' },
   { source_id: 'ibge_pnad_homes', title: 'Homes and the people in them, by who owns the home, continuous household survey', publisher: 'Brazilian Institute of Geography and Statistics (IBGE)', url: 'https://sidra.ibge.gov.br/tabela/6821', accessed: READ, licence: 'quoted for one figure; its terms of use could not be opened from here' },
-  { source_id: 'nss_76_delhi', title: 'Drinking Water, Sanitation, Hygiene and Housing Condition in Delhi, based on the 76th round of the National Sample Survey', publisher: 'Government of Delhi, Directorate of Economics and Statistics', url: 'https://des.delhi.gov.in/sites/default/files/survey_on_drinking_water_sanititation_hygiene_and_housing_condition.pdf', accessed: READ, licence: 'quoted for one figure' },
+  nationalRent.source,
 ]));
 const names = [...tenants.keys()].filter((c) => !rich(c)).map((c) => countries.find((r) => r.iso3 === c).name);
 writeFileSync('data/methods/economy_rent_fill.csv', toCsv(['method_id', 'title', 'explanation', 'formula', 'inputs'], [
+  nationalRent.method,
   { method_id: 'm_tenants_filled', title: 'Tenants by fifth of income, filled', explanation: 'For this country nobody publishes how many households rent in each fifth of income. We begin with the share of all households that rent. It comes from the last census that the country reported to the UN, for Brazil and India from surveys of their own. Where there is none, we take the middle census of countries at the same level of income.\n\nWho rents\nIn rich countries the poor rent more often than the rich. In poorer ones this hardly differs, since tenants there live mostly in cities, where people earn more. So a rich country gets the pattern of the middle one of ' + PROFILE.true.n + ' rich countries, and a poorer one that of ' + names.join(', ') + '. Three countries are few, so take the split between the fifths as rough.', formula: 'tenants in a fifth = tenants among all households * how many times the average this fifth has elsewhere', inputs: 'home_tenure_share|home_tenure_by_income' },
   { method_id: 'm_actual_rent_filled', title: 'Rent that tenants pay, filled', explanation: 'No survey that we know shows this for the country. The more households rent, the more of all spending is rent. So we take the share of tenants in each fifth, times what rent takes for each tenant in the middle one of ' + both.length + ' countries that publish both. We tried it on those ' + both.length + ', each time without the country itself: the middle error is ' + pct(off).replace('%', '') + ' points of spending. Nearly all of them are rich, so elsewhere it can be further off.', formula: 'rent share = tenants in the fifth * rent share for each tenant elsewhere', inputs: 'home_tenure_by_income|actual_rent_share_by_income' },
   { method_id: 'm_tenants_moved_filled', title: 'Tenants who move in a year, filled', explanation: 'Nobody publishes it for this country, so it gets the middle value of the ' + moved.length + ' countries that do. Nearly all of them are in Europe.', formula: 'middle value of the countries that are known', inputs: 'tenants_moved_share' },

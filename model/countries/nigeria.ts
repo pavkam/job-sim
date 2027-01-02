@@ -319,18 +319,18 @@ export const nigeria = countryModel({
     budgetRule: measured(
       share({ number: 1 }),
       from.ngaFra2007.at(
-        'Section 12(1): "a deficit, not exceeding three per cent of the estimated Gross Domestic Product or any sustainable percentage as may be determined by the national Assembly"',
+        'Fiscal Responsibility Act 2007, section 12(1). Commission annual report 2021, page 37. Finance Act 2020, section 61, replacing section 12(2).',
         2007,
-        note.budgetRuleState7,
+        'The federal baseline is 3% of estimated GDP. The National Assembly can set another sustainable percentage for the year. Since the 2020 amendment, exceptions include war or invasion risk, a serious threat to public order, a pandemic, disaster or other danger to the federation. They require the specified presidential or legislative action.',
       ),
       method.budgetRules,
     ),
     ruleLimits: measured(
       ofGdp({ national: { deficit: 0.03 } }),
       from.ngaFra2007.at(
-        'Section 12(1): "a deficit, not exceeding three per cent of the estimated Gross Domestic Product or any sustainable percentage as may be determined by the national Assembly"',
+        'Fiscal Responsibility Act 2007, section 12(1). Commission annual report 2021, page 37. Finance Act 2020, section 61, replacing section 12(2).',
         2007,
-        'The federal government. Parliament may set another share, and the president may go above it for national security',
+        'The federal baseline is 3% of estimated GDP. The National Assembly can set another sustainable percentage for the year. Since the 2020 amendment, exceptions include war or invasion risk, a serious threat to public order, a pandemic, disaster or other danger to the federation. They require the specified presidential or legislative action.',
       ),
       method.budgetRules,
     ),
@@ -797,9 +797,9 @@ export const nigeria = countryModel({
     rentAdvance: measured(
       months(12),
       from.lagosTenancy2011.at(
-        'Lagos State Tenancy Law 2011, section 4 (1), as quoted: at most one year of rent from a sitting yearly tenant, six months from a monthly one',
+        'Lagos State Tenancy Law 2011, sections 1 and 4(1)–(4). Sitting yearly tenant or new tenant in covered premises.',
         2011,
-        'Lagos State only, and not in the districts the law leaves out, such as Ikoyi. The limit is for sitting tenants. Other states were not opened.',
+        'Local example only. Advance rent in Lagos under the 2011 law is limited to six months for sitting monthly tenants and a year for sitting yearly tenants and new tenants. It exempts Apapa, Ikeja GRA, Ikoyi, Victoria Island and specified staff and student housing, emergency, care, hospital and treatment premises. We could not verify assent and commencement of a replacement by 2 January 2027.',
       ),
     ),
     rent: estimatedBy(method.actualRentTotal),

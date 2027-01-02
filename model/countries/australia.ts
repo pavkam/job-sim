@@ -231,9 +231,9 @@ export const australia = countryModel({
     fund: measured(
       ofGdp(0.09682),
       from.ausFutureFund.at(
-        'portfolio update at 30 September 2026: "to grow the fund to $289.9 billion"',
+        'Future Fund portfolio update, 30 September 2026, A$289.9 billion. IMF WEO, Australia, NGDP, 2026 forecast, A$2,994,326,857,000.',
         2026,
-        'Future Fund. Australian dollars, end of September 2026, over the GDP that the IMF expects for 2026.',
+        'We divided the value on 30 September by forecast GDP for the whole year. InvestorDaily reported the same fund value on 6 November 2026.',
       ),
       method.swfShareGdp,
     ),

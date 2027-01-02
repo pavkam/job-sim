@@ -23,12 +23,12 @@ const textOf = (path) => {
 // Where the law of a country says one thing only by saying nothing (no end, no limit), the record is ours and marked so.
 // years: 0 is no end. end and share: the words of the source, all are checked. alsoIn: words of a second page behind the note.
 // The rule is the general one: for a company that is neither small nor among the largest.
+import { cells, laws } from './lib/national-cases.mjs';
 const LAWS = {
   USA: { years: 0, share: 0.8, year: 2026, end: 'shall be a net operating loss carryover to each taxable year following the taxable year of the loss', cap: '80 percent of the excess', title: '26 U.S. Code 172, net operating loss deduction', publisher: 'Legal Information Institute, Cornell Law School', url: 'https://www.law.cornell.edu/uscode/text/26/172', note: 'For losses since 2018' },
   DEU: { years: 0, share: 0.7, year: 2026, end: 'sind in den folgenden Veranlagungszeitr', silentEnd: true, cap: 'bis zu 70 Prozent des 1 Million Euro', title: 'Einkommensteuergesetz, § 10d Verlustabzug', publisher: 'Federal Ministry of Justice, Germany', url: 'https://www.gesetze-im-internet.de/estg/__10d.html', note: 'The first million euros of profit in full. For the tax on companies. The local trade tax stops at 60%', alsoIn: [['DEUtrade', 'https://www.gesetze-im-internet.de/gewstg/__10a.html', 'bis zu 60 Prozent'], ['DEUcompanies', 'https://www.gesetze-im-internet.de/kstg_1977/__8.html', 'bestimmt sich nach den Vorschriften des Einkommensteuergesetzes']] },
   GBR: { years: 0, share: 0.5, year: 2026, end: 'it will be carried forward to be set off against the profit for future periods', silentEnd: true, cap: 'plus 50% of remaining trading profits after deduction of the allowance', title: 'Corporation Tax: calculating and claiming a loss', publisher: 'HM Revenue and Customs', url: 'https://www.gov.uk/guidance/corporation-tax-calculating-and-claiming-a-loss', note: 'The first 5 million pounds of profit in full' },
   FRA: { years: 0, share: 0.5, year: 2026, end: 'peut être reporté sans limitation de durée', cap: 'majoré d\'un montant de 50 % du bénéfice imposable', title: 'Bulletin officiel des finances publiques, report en avant des déficits', publisher: 'Direction générale des Finances publiques', url: 'https://bofip.impots.gouv.fr/bofip/2103-PGP.html', note: 'The first million euros of profit in full' },
-  ITA: { years: 0, share: 0.8, year: 2011, end: 'è venuto meno il limite temporale quinquennale', cap: 'in misura non superiore all’ottanta per cento del reddito imponibile', title: 'Circolare 53/E of 6 December 2011 on the carrying forward of losses', publisher: 'Agenzia delle Entrate', url: 'https://www.agenziaentrate.gov.it/portale/documents/20143/299711/Circolare+53+del+06+12+2011_Cir53e+del+6+12+11.pdf/59b7f541-ec2a-cd71-22da-65994321e32c', note: 'Losses of the first three years of a company have a rule of their own' },
   ESP: { years: 0, share: 0.7, year: 2026, end: 'Unlimited compensation over time is therefore permitted', cap: 'subject to a limit of 70 per cent of the taxable base', title: 'Offsetting negative tax bases', publisher: 'Agencia Tributaria', url: 'https://sede.agenciatributaria.gob.es/Sede/en_gb/impuesto-sobre-sociedades/que-base-imponible-se-determina-sociedades/compensacion-bases-imponibles-negativas.html', note: 'With sales of 20 million euros or more it is 50%, with 60 million or more 25% (Ley 27/2014, additional provision 15)', alsoIn: [['ESPlaw', 'https://www.boe.es/buscar/act.php?id=BOE-A-2014-12328', 'El 25 por ciento, cuando en los referidos 12 meses el importe neto de la cifra de negocios sea al menos de 60 millones de euros']] },
   NLD: { years: 0, share: 0.5, year: 2026, end: 'onbeperkt voorwaarts verrekenbaar', cap: 'Van de resterende winst mag u 50% gebruiken voor verliesverrekening', title: 'Verrekenen van verliezen, vennootschapsbelasting', publisher: 'Belastingdienst', url: 'https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/zakelijk/winst/vennootschapsbelasting/verrekenen_van_verliezen', note: 'The first million euros of profit in full' },
   POL: { years: 5, share: 1, year: 2026, end: 'pięciu latach podatkowych', cap: 'nie może przekroczyć 50% wysokości tej straty', silentShare: true, title: 'Corporate income tax act, article 7', publisher: 'LexLege, text of the act', url: 'https://lexlege.pl/ustawa-o-podatku-dochodowym-od-osob-prawnych/art-7/', note: 'The limit is on the loss, not on the profit: at most half of a loss in one year, or once up to 5 million zloty' },
@@ -44,7 +44,11 @@ const LAWS = {
 };
 const facts = [];
 const checks = [];
-const sources = [];
+const sources = [cells(laws.ITA.source),cells(laws.ITA.account)];
+for (const [indicator, category, value] of [['company_loss_ends','no',1],['company_loss_share','',0.8]]) {
+  facts.push(['ITA',indicator,category,value,'share',2011,laws.ITA.source.source_id,laws.ITA.locator,'measured','',laws.ITA.note]);
+  checks.push(['ITA',indicator,category,'source_reread','','','','no_second_source','lead',laws.ITA.source.accessed,laws.ITA.locator,'','']);
+}
 for (const [iso, { years, share, year, end, cap, silentEnd, silentShare, title, publisher, url, note, alsoIn = [] }] of Object.entries(LAWS)) {
   const text = textOf(fetchTo(url, iso));
   [end, cap].filter(Boolean).forEach((w) => quoteFrom(text, iso, w));
@@ -67,5 +71,5 @@ writeFileSync('data/facts/economy_company_losses.csv', csv([['iso3', 'indicator'
 writeFileSync('data/checks/economy_company_losses.csv', csv([['iso3', 'indicator', 'category', 'check', 'second_source_id', 'second_value', 'difference_pct', 'result', 'checked_by', 'checked_on', 'note', 'second_year', 'compared_value'], ...checks]));
 writeFileSync('data/methods/company_losses.csv', csv([['method_id', 'title', 'explanation', 'formula', 'inputs'], method]));
 writeFileSync('data/sources/company_losses.csv', csv([['source_id', 'title', 'publisher', 'url', 'accessed', 'licence'], ...sources]));
-console.log(Object.keys(LAWS).length, 'countries,', facts.length, 'records');
+console.log(Object.keys(LAWS).length + 1, 'countries,', facts.length, 'records');
 await save();

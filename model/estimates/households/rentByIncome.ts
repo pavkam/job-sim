@@ -491,6 +491,7 @@ export const rentByIncome = {
       },
       ' of spending',
     ),
+    note: 'Based on the 2018 national share of hired dwellings (13.1%, NSS report 584, Statement 20), including any reduced rents. Counted once.',
   }),
   IRN: shared3,
   IRQ: shared3,

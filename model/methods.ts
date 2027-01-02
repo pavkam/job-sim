@@ -4574,6 +4574,21 @@ export const incomeSourceByGroup: Method = {
     ],
   },
 };
+export const indHired: Method = {
+  id: 'm_ind_hired',
+  title: 'Hired dwellings in India as a proxy for market rent',
+  explanation:
+    'The national survey reports hired dwellings without separating market and reduced rents. We count those households once among tenants. The fraction paying market rent could be smaller.',
+  formula: 'Market proxy = hired dwellings per hundred households / 100',
+  inputs: [],
+  maths: {
+    tex: String.raw`r=h/100`,
+    where: [
+      'r: proxy for the share at market rent',
+      'h: hired dwellings per hundred households in Statement 20',
+    ],
+  },
+};
 export const industriesWorld: Method = {
   id: 'm_industries_world',
   title: 'How countries divide the seven world industry totals',

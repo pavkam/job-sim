@@ -772,4 +772,13 @@ export const tenure: readonly Check[] = [
       NZL: { rent_market: [0.3197, 29.5284, 2018, 0.4141, 41.4, '32.0'] },
       POL: { rent_market: [0.2549, -75.1121, 2021, 0.0634, 6.3, 25.5] },
     }),
+  check(
+    'source_reread',
+    'no_second_source',
+    'lead',
+    '2027-01-02',
+    'Report 584, Statement 20. The national share of hired dwellings is an upper bound on the market-rate share. The Delhi summary is drawn from the same survey.',
+  )
+    .own()
+    .with(['saw', 'sawYear'], { IND: { rent_market: [0.131, 2018] } }),
 ];

@@ -15,6 +15,7 @@
 // RESUME=1 uses the saved downloads. Downloads are parsed, never executed.
 import { execFileSync } from 'node:child_process';
 import { mkdirSync } from 'node:fs';
+import { rbi, readIndianDebt } from './lib/india-bulletin.mjs';
 import { toCsv } from './lib/csv.mjs';
 import { donors, median } from './lib/fill.mjs';
 import { pdfText } from './lib/pdf.mjs';
@@ -46,7 +47,7 @@ const put = (iso3, parts, o) => {
   for (const h of HOLDERS) {
     facts.push({ iso3, indicator: 'public_debt_held_by', category: h, value: sig(parts[h]), unit: 'share', year: o.year, source_id: o.source, locator: o.locator, quality: o.estimated ? 'estimated' : 'measured', method_id: o.method, note: o.note?.[h] ?? o.note?.all ?? '' });
     const sum = HOLDERS.reduce((a, k) => a + parts[k], 0);
-    check(iso3, h, { check: 'total', result: Math.abs(sum - 1) < 0.002 ? 'agrees' : 'differs_open', note: 'The five holders add up to ' + sum.toFixed(3) + '.' });
+    check(iso3, h, { check: 'total', result: Math.abs(sum - 1) < 0.002 ? 'agrees' : 'differs_open', note: 'The five holders add up to ' + (o.rounded !== undefined ? o.rounded.toFixed(5) + ' after rounding' : sum.toFixed(3)) + '.' });
   }
 };
 const known = new Map(); // public_debt_held_abroad
@@ -227,35 +228,8 @@ const abroadOf = (iso3, year) => {
 
 // 5. India: central bonds, state bonds and treasury bills, each with its own total
 {
-  const t = readFileSync(get('rbi_owner.html', 'https://rbi.org.in/Scripts/BS_ViewBulletin.aspx?Id=24642'), 'utf8').replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>/g, ' ').replace(/<[^>]+>/g, ' ').replace(/&nbsp;/g, ' ').replace(/\s+/g, ' ');
-  if (!t.includes('Date : Nov 25, 2026') || !t.includes('Mar. Jun. 1 2 3 4 5 (A) Total')) {
-    throw new Error('Reserve Bank of India: another table now');
-  }
-  const LINES = { banks: ['Commercial Banks', 'Co-operative Banks', 'Non-Bank PDs'], funds: ['Insurance Companies', 'Mutual Funds', 'Provident Funds', 'Pension Funds', 'Financial Institutions'], abroad: ['Foreign Portfolio Investors'], central_bank: ['RBI'], others: ['Corporates', 'Others'] };
-  const sum = { all: 0 };
-  for (const [from, to] of [['(A) Total', '(B) Total'], ['(B) Total', '(C) Total'], ['(C) Total', 'Notes:']]) {
-    const part = t.slice(t.indexOf(from), t.indexOf(to));
-    const last = (name) => {
-      const m = part.match(new RegExp(name.replace(/[()]/g, '\\$&') + '(?: \\(in ₹ Crore\\))?((?: [\\d.]+){5})'));
-      if (!m) {
-        throw new Error('Reserve Bank of India: no row ' + name);
-      }
-      return Number(m[1].trim().split(' ')[4]);
-    };
-    const total = last(from);
-    sum.all += total;
-    for (const [h, names] of Object.entries(LINES)) {
-      sum[h] = (sum[h] ?? 0) + (total * names.reduce((a, n) => a + last('\\d\\. ' + n), 0)) / 100;
-    }
-  }
-  const foreign = abroadOf('IND', '2025');
-  const abroad = foreign.v;
-  const parts = { abroad };
-  for (const h of ['central_bank', 'banks', 'funds', 'others']) {
-    parts[h] = ((1 - abroad) * sum[h]) / (sum.all - sum.abroad);
-  }
-  put('IND', parts, { year: '2026', source: 'rbi_holders', method: 'm_debt_holders_home', estimated: true, locator: 'Bulletin of November 2026, table 45, ownership pattern of central and state government securities, June 2026: (A), (B) and (C) together. Abroad: ' + foreign.from,
-    note: { abroad: foreign.note, funds: 'Insurers (about a quarter of the bonds), provident, pension and mutual funds.', others: 'Companies, public bodies, trusts, small savers and foreign central banks, which the table does not tell apart.', all: 'Bonds and treasury bills of the centre and the states.' } });
+  const { parts, locator, note, rounded } = readIndianDebt(RAW);
+  put('IND', parts, { year: '2026', source: rbi.debt.source_id, method: 'm_debt_holders_home', estimated: true, locator, note, rounded });
   for (const h of ['central_bank', 'banks']) {
     const v = mfs('IND', h, '2025');
     check('IND', h, { check: 'second_source', second_source_id: 'imf_mfs', second_value: sig(v), second_year: '2025', difference_pct: +((v / parts[h] - 1) * 100).toFixed(1), result: Math.abs(v - parts[h]) <= 0.05 ? 'agrees' : 'differs_explained', note: 'What the state owes them by their own books, as the IMF has it, over all its debt: ' + pct(v) + '. That debt also holds small savings and other debts that are not bonds, so these shares are lower.' });
@@ -379,7 +353,7 @@ const src = (source_id, title, publisher, url, licence) => ({ source_id, title, 
 out('sources', ['source_id', 'title', 'publisher', 'url', 'accessed', 'licence'], [
   src('imf_mfs', 'Monetary and Financial Statistics, claims of central banks, banks and other finance on the state', 'International Monetary Fund', IMF + 'IMF.STA,MFS_CBS/', 'IMF data terms: free to use with attribution'),
   src('uk_dmo_holders', 'Quarterly Review, July to September 2026, holders of government bonds', 'United Kingdom Debt Management Office', 'https://www.dmo.gov.uk/media/rtfb2i0z/jul-sep26.pdf', 'quoted for single figures; no terms found on its site'),
-  src('rbi_holders', 'Bulletin of November 2026, ownership pattern of central and state government securities', 'Reserve Bank of India', 'https://rbi.org.in/Scripts/BS_ViewBulletin.aspx?Id=24642', 'quoted for single figures; free to reproduce accurately with the source named'),
+  rbi.debt,
   src('wb_qeds_state', 'Quarterly External Debt Statistics, what states owe abroad', 'World Bank', 'https://databank.worldbank.org/source/quarterly-external-debt-statistics-sdds', 'CC BY 4.0'),
   src('tw_cbc_external_debt', 'External debt by year', 'Central Bank of the Republic of China (Taiwan)', 'https://www.cbc.gov.tw/public/data/economic/statistics/bop/english/hist_eDebt1.pdf', 'quoted for a single figure; the publisher keeps all rights'),
   src('us_fed_z1', 'Financial Accounts of the United States, holders of Treasury and municipal securities', 'Board of Governors of the Federal Reserve System', 'https://www.federalreserve.gov/releases/z1/', 'Public domain (work of the US government)'),

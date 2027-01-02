@@ -1,6 +1,7 @@
 // Since which year each central bank in data/facts/economy_inflation_target.csv has stated an aim for inflation. For the tests with past crises.
 // Run: node scripts/data/inflation_aim_since.mjs (RESUME=1 reuses the downloads in data/raw/inflation_aim)
 import { mkdirSync } from 'node:fs';
+import { rbi, referenceCells, agreement } from './lib/india-bulletin.mjs';
 import { quote } from './lib/csv.mjs';
 import { pdfText, quoteFrom } from './lib/pdf.mjs';
 import { curl } from './lib/download.mjs';
@@ -29,7 +30,6 @@ const OWN = {
   EMU: [1998, 'ecb', 'Price stability shall be defined as a year-on-year increase in the Harmonised Index of Consumer Prices (HICP) for the euro area of below 2%', 'Announced on 13 October 1998, in force with the euro from January 1999. A definition of price stability, "below 2%"; 2% as a target since July 2021'],
   CHE: [2000, 'snb', 'It has been in place since 2000', 'A definition of price stability, below 2%. The bank does not call it a target'],
   GEO: [2009, 'nbg', 'The NBG embarked on inflation targeting in 2009', ''],
-  IND: [2015, 'rbi', 'With the signing of the MPFA between the Government of India and the Reserve Bank on February 20, 2015, flexible inflation targeting (FIT) has been formally adopted in India', 'In the law since 2016'],
   JAM: [2017, 'jamaica', 'In September 2017, the Minister of Finance and the Public Service set a continuous medium-term inflation target of 4.0 per cent to 6.0 per cent', 'To be kept from April 2018 on'],
   KAZ: [2015, 'nbk', 'In 2015, the National Bank of Kazakhstan started to implement a set of measures to adopt the inflation targeting regime', ''],
   LKA: [2023, 'cbsl', 'the enactment of the Central Bank of Sri Lanka Act in September 2023 was a milestone achievement, enabling the formal recognition of Flexible Inflation Targeting', 'Some papers of the bank count from 2020'],
@@ -49,7 +49,6 @@ const PAGES = {
   euro: ['Our money: the euro and the countries that use it', 'European Central Bank', 'https://www.ecb.europa.eu/euro/intro/html/index.en.html'],
   snb: ['Monetary policy strategy', 'Swiss National Bank', 'https://www.snb.ch/en/the-snb/mandates-goals/monetary-policy/strategy'],
   nbg: ['Inflation targeting', 'National Bank of Georgia', 'https://nbg.gov.ge/en/page/inflation-targeting'],
-  rbi: ['Annual Report, monetary policy operations', 'Reserve Bank of India', 'https://rbi.org.in/Scripts/AnnualReportPublications.aspx?Id=1176'],
   jamaica: ['Report to the Minister of Finance on the breach of the inflation target, August 2018', 'Bank of Jamaica', 'https://www.mof.gov.jm/wp-content/uploads/report-to-hmfps-breach-of-inflation-070818.pdf'],
   nbk: ['Inflation report, third quarter of 2015', 'National Bank of Kazakhstan', 'https://nationalbank.kz/file/download/12461'],
   cbsl: ["Speech of the governor on Sri Lanka's economy, October 2024", 'Bank for International Settlements', 'https://bis.org/review/r241009b.htm'],
@@ -87,7 +86,9 @@ for (const iso of wanted) {
     alone(iso);
     continue;
   }
-  if (OWN[iso]) {
+  if (iso === 'IND') {
+    add(iso, 2015, 'rbi', agreement.locator, agreement.note);
+  } else if (OWN[iso]) {
     const [year, id, words, note] = OWN[iso];
     quoteFrom(page(id), iso, words);
     add(iso, year, id, '"' + words + '"', note);
@@ -103,7 +104,7 @@ if (facts.length < 55) {
 const csv = (list) => list.map((r) => r.map((x) => quote(String(x))).join(',')).join('\n') + '\n';
 writeFileSync('data/facts/economy_inflation_aim_since.csv', csv([['iso3', 'indicator', 'category', 'value', 'unit', 'year', 'source_id', 'locator', 'quality', 'method_id', 'note'], ...facts]));
 writeFileSync('data/checks/economy_inflation_aim_since.csv', csv([['iso3', 'indicator', 'category', 'check', 'second_source_id', 'second_value', 'difference_pct', 'result', 'checked_by', 'checked_on', 'note', 'second_year', 'compared_value'], ...checks]));
-writeFileSync('data/sources/inflation_aim_since.csv', csv([['source_id', 'title', 'publisher', 'url', 'accessed', 'licence'], ...[...used].map((id) => ['aim_' + id, ...PAGES[id], READ, 'quoted for figures'])]));
+writeFileSync('data/sources/inflation_aim_since.csv', csv([['source_id', 'title', 'publisher', 'url', 'accessed', 'licence'], ...[...used].map((id) => id === 'rbi' ? referenceCells(rbi.agreement) : ['aim_' + id, ...PAGES[id], READ, 'quoted for figures'])]));
 console.log(facts.length, 'records, empty:', empty.join(' '));
 console.log(checks.filter((c) => c[7] !== 'agrees').map((c) => c[0] + ' ' + facts.find((f) => f[0] === c[0])[3] + '/' + c[5] + ' ' + c[7]).join(', '));
 console.log(facts.filter((f) => f[6] === 'aim_euro').map((f) => f[0] + ' ' + f[3]).join(' '));

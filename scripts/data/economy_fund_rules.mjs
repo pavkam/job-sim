@@ -3,6 +3,7 @@
 //   swf_out_per_in: what the budget took out for each dollar of oil income that went in. swf_abroad_share: how much is held abroad.
 // Each record stands with the words of its source, and every run checks that the source still says them.
 // RESUME=1 uses the saved downloads. Downloads are parsed, never executed.
+import { fundCases, fundValue } from './lib/national-cases.mjs';
 import { mkdirSync } from 'node:fs';
 import { toCsv } from './lib/csv.mjs';
 import { pdfText } from './lib/pdf.mjs';
@@ -78,7 +79,7 @@ const says = (id, words) => {
 const facts = [];
 const checks = [];
 const put = (iso3, indicator, category, value, year, source_id, place, words, note, more = {}) => {
-  const locator = place + ': ' + [words].flat().map((w) => says(source_id, w)).join('; ') + (more.also ? '; ' + SOURCES[more.also[0]][1] + ': ' + says(...more.also) : '');
+  const locator = more.fixed ? place : place + ': ' + [words].flat().map((w) => says(source_id, w)).join('; ') + (more.also ? '; ' + SOURCES[more.also[0]][1] + ': ' + says(...more.also) : '');
   facts.push({ iso3, indicator, category, value: Number(value.toPrecision(4)), unit: more.unit ?? 'share', year, source_id, locator, quality: more.quality ?? 'measured', method_id: more.method ?? 'm_fund_rule', note });
   checks.push({ iso3, indicator, category, check: more.second ? 'second_source' : 'source_reread', second_source_id: '', second_value: '', difference_pct: '', result: 'no_second_source', checked_by: 'researcher-3', checked_on: READ, note: 'Read once, by one person.', second_year: '', ...more.second });
 };
@@ -135,7 +136,7 @@ put('OMN', 'swf_abroad_share', '', 8.57 / 23, 2025, 'omn_oia_2025', 'Text', ['as
 
 // What came out for each dollar of oil income that went in
 const flow = (iso3, year, out, into, ...rest) => put(iso3, 'swf_out_per_in', '', out / into, year, ...rest);
-flow('NOR', 2026, 452.2, 521.3, 'nor_budget_2026', 'Table 3.5', ['Net cash flow from petroleum activities 702,2 663,6 521,3', '+ Transfer from the Government Pension Fund Global 346,5 487,6 452,2'], 'Billion kroner, planned. In 2025 it was 0.73.', { unit: 'ratio', method: 'm_fund_out_in' });
+put('NOR', 'swf_out_per_in', '', fundValue('NOR'), 2026, 'nor_budget_2026', fundCases.NOR.locator, [], fundCases.NOR.note, {fixed:true,unit:'ratio',method:'m_fund_out_in'});
 flow('AZE', 2025, 14481.0, 10266.3, 'sofaz_2025', 'Budget revenues and expenditures', ['revenue from oil and gas agreements totaled 10 266.3 million manats', 'a total of 14 481.0 million manats were transferred into the state budget'], 'More went out than oil brought in. What the fund earns covered the rest.', { unit: 'ratio', method: 'm_fund_out_in' });
 flow('KAZ', 2027, 4.4, 3.78, 'kaz_plan_2027', 'Text', ['will amount to KZT 2.4 trillion annually in 2027 and 2028', 'in the amount of KZT 2 trillion in 2027'], 'Trillion tenge, planned.', { unit: 'ratio', method: 'm_fund_out_in', also: ['kaz_oil_2027', 'expects to receive nearly 3.78 trillion tenge'],
   second: (says('kaz_transfers', 'received 784 billion tenge'), says('kaz_transfers', '800 billion tenge withdrawn from the fund'), { second_source_id: 'kaz_transfers', second_value: 1.02, second_year: 2026, difference_pct: -12.3, result: 'differs_explained', note: 'What happened in the first three months of 2026: 800 billion tenge out, 784 billion in. Ours is the plan for all of 2027.' }) });

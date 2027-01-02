@@ -99,9 +99,9 @@ export const benefitPaidMonths = {
     months(36),
     method.lastPayment,
     from.benefitLawIrn.at(
-      'Complete schedule ends at month 37 with zero. Single worker insured over 20 years, 1990 text. The effect of the minimum is unknown.',
+      'Unemployment Insurance Law of 1990, article 7. ISSA country profile, page 16, October 2025 file. Single claimant under 55, at least 241 insured months. First payment in month 1. Zero from month 37.',
       1990,
-      'Single, insured for more than 20 years. After five years: 12 months. Never less than the minimum wage, so it can be more than this share. We found no average pay to set it against. Text of 1990; we found no later change of this article',
+      'An eligible registered worker needs six insured months. The rate is 55% of average covered daily earnings over the preceding 90 days. The unskilled minimum wage is a floor and 80% of reference pay a ceiling. We cannot test the floor at average pay. A single worker with five years gets up to 12 months. Dependants can raise the payment and maximum duration. At 55 or older, payment can extend to retirement.',
     ),
   ),
   LAO: estimated(
@@ -180,9 +180,9 @@ export const benefitPaidMonths = {
     months(12),
     method.lastPayment,
     from.benefitLawVnm.at(
-      'Complete schedule ends at month 13 with zero. 2026 case after 12 years, 2024 earnings and five times the minimum wage.',
+      'Employment Law 74/2025/QH15, articles 38–39, effective 1 January 2026. Eligible claimant with 144 contribution months. Government explanation of 16 January 2026. First payment in month 1. Zero from month 13.',
       2026,
-      'After 12 years of insurance. After five years: 5 months. Never more than five times the minimum wage, which average pay does not reach',
+      '60% of the average of the last six contribution months, capped at five times the regional monthly minimum. The example uses 2024 pay and minimum wage as a check on the cap. Ordinarily 12 contributions in 24 months are required, or in 36 for contracts of one to under twelve months. After 12 to 36 contributions the benefit lasts three months, then one more per full year up to 12. Five years gives five months.',
     ),
   ),
   ZAF: estimated(

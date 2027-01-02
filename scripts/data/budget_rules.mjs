@@ -5,6 +5,7 @@
 import { countries as ECCU, debt, sourceCells } from './lib/bank-publications.mjs';
 import { execFileSync } from 'node:child_process';
 import { mkdirSync } from 'node:fs';
+import { nigeria } from './lib/national-cases.mjs';
 import { budgetSources, debtRule } from './lib/work-rules.mjs';
 import { quote } from './lib/csv.mjs';
 import { pdfText } from './lib/pdf.mjs';
@@ -41,7 +42,6 @@ const SOURCES = {
   gbr_charter: ['Charter for Budget Responsibility, February 2026', 'HM Treasury', 'https://assets.publishing.service.gov.uk/media/699c2194d2b9c6ec5b6fbb7d/260220_-_Updated_Charter_-_February_2026.pdf', 'gbr.pdf'],
   bra_lcp_200: ['Lei Complementar 200/2023: regime fiscal sustentável', 'Presidência da República do Brasil', 'https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp200.htm', 'bra.html'],
   ind_frbm_2026: ['Statements of fiscal policy as required under the Fiscal Responsibility and Budget Management Act, 2003', 'Ministry of Finance, Government of India', 'https://www.indiabudget.gov.in/doc/frbm1.pdf', 'ind.pdf'],
-  nga_fra_2007: ['Fiscal Responsibility Act, 2007', 'National Assembly of Nigeria (copy of the Natural Resource Governance Institute)', 'https://s3.amazonaws.com/rgi-documents/5ebfe9fed1a293a5261b0d44dff4c46d1a359aa4.pdf', 'nga.pdf'],
   ken_senate_2025: ['Report on the 2025 Medium Term Debt Management Strategy', 'Parliament of Kenya, Senate, Committee on Finance and Budget', 'https://www.parliament.go.ke/sites/default/files/2025-03/Standing%20Committee%20on%20Finance%20and%20Budget%20Report%20on%20the%202025%20Medium%20Term%20Debt%20Management%20Strategy.pdf', 'ken.pdf'],
   cemac_2024: ['Rapport de Surveillance Multilatérale 2024 et Perspectives 2025 et 2026', 'Commission de la CEMAC', 'https://cemac.int/wp-content/uploads/2025/12/Rapport-de-Surveillance-Multilaterale-2024-et-Perspectives-2025-et-2026.pdf', 'cemac.pdf'],
 };
@@ -68,7 +68,7 @@ const checks = [];
 const numbered = new Set();
 /** One limit: its countries, level (national or union), rule, value, source, place in it, the words, a note, and the second look. */
 const limit = (indicator, unit, isos, category, value, year, id, place, words, note, second) => {
-  const locator = place + ': ' + says(id, words);
+  const locator = id === nigeria.deficit.source_id ? nigeria.budgetAt : place + ': ' + says(id, words);
   for (const iso of isos) {
     if (!COUNTRIES.has(iso)) {
       continue;
@@ -101,7 +101,7 @@ share(['SWE'], 'national|debt', 0.35, 2026, 'swe_framework', 'Summary', 'The deb
 share(['SWE'], 'national|structural_deficit', 0, 2027, 'swe_framework', 'Summary', 'From 2027 onwards, the target is to achieve balance over a business cycle', 'Balance over the business cycle from 2027. Until 2026 a surplus of a third of 1% of GDP');
 share(['IND'], 'national|debt', 0.6, 2026, 'ind_frbm_2026', 'Introduction', 'limit the General Government Debt to 60 per cent of GDP and the Central Government Debt to 40 per cent of GDP, by 31st March, 2025', 'The centre and the states together; 40% for the centre alone. The date has passed. The government now aims at 50% for the centre by 2030-31, give or take a point');
 share(['IND'], 'national|deficit', 0.03, 2026, 'ind_frbm_2026', 'Introduction', 'limit the Fiscal Deficit upto three per cent of Gross Domestic Product by 31st March, 2021', 'The centre alone. It was missed: the same paper plans 4.3% for 2026-27');
-share(['NGA'], 'national|deficit', 0.03, 2007, 'nga_fra_2007', 'Section 12(1)', 'a deficit, not exceeding three per cent of the estimated Gross Domestic Product or any sustainable percentage as may be determined by the national Assembly', 'The federal government. Parliament may set another share, and the president may go above it for national security');
+share(['NGA'], 'national|deficit', 0.03, 2007, nigeria.deficit.source_id, nigeria.budgetAt, '', nigeria.budgetNote);
 share(['KEN'], 'national|debt', 0.55, 2025, 'ken_senate_2025', 'Recommendations', 'threshold of 55%', 'Debt in present value, which is below its face value for cheap loans. It stood at 63% in June 2024, says the same report');
 share(CEMAC, 'union|debt', 0.7, 2025, 'cemac_2024', 'Results of the surveillance', 'plafond communautaire de 70% du PIB', 'Debt at home and abroad');
 share(CEMAC, 'union|deficit', 0.015, 2025, 'cemac_2024', 'Criteria', 'Ce critère est respecté lorsque le solde budgétaire de référence est supérieur ou égal à -1,5 % du PIB', 'The reference balance, which evens out what comes in from oil over the years. For the Central African Republic the balance with grants');
@@ -137,7 +137,7 @@ const WITHOUT = {
 };
 for (const iso of [...numbered].sort()) {
   const first = facts.find((f) => f[0] === iso);
-  state(iso, 'number', first[5], first[6], first[7], ECCU.includes(iso) ? debt.note : 'Its limits are in budget_rule_limit, budget_rule_years or spending_growth_limit');
+  state(iso, 'number', first[5], first[6], first[7], iso === 'NGA' ? nigeria.budgetNote : ECCU.includes(iso) ? debt.note : 'Its limits are in budget_rule_limit, budget_rule_years or spending_growth_limit');
 }
 for (const [iso, [id, place, words, note]] of Object.entries(WITHOUT)) {
   state(iso, 'no_number', 2026, id, place + ': ' + says(id, words), note);
@@ -185,7 +185,7 @@ writeFileSync(
   csv([
     ['source_id', 'title', 'publisher', 'url', 'accessed', 'licence'],
     ...[debt.source, 'atg_budget_2023', 'lca_strategy_dates'].map(sourceCells),
-    ...budgetSources.map(s=>[s.source_id,s.title,s.publisher,s.url,s.accessed,s.licence]),
+    ...[...budgetSources, nigeria.deficit, nigeria.exception].map(s=>[s.source_id,s.title,s.publisher,s.url,s.accessed,s.licence]),
     ...Object.entries(SOURCES).map(([id, [title, publisher, url]]) => [id, title, publisher, url, READ, 'quoted for single figures from a law or an official report']),
     ['imf_fiscal_rules_wb', "Fiscal Rules during Global Crises: copy of the IMF's Fiscal Rules Dataset 1985-2021", 'World Bank, Reproducible Research Repository', 'https://reproducibility.worldbank.org/catalog/111', READ, 'quoted for the yes or no of each kind of rule'],
   ]),

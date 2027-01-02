@@ -325,9 +325,9 @@ export const singapore = countryModel({
     fundPays: measured(
       share(0.174),
       from.mofFy2026Are.at(
-        'Section 1.6, p. 7: revised FY2025 NIRC of S$27.53 billion is 17.4% of Total Revenue',
+        'Ministry of Finance, Analysis of Revenue and Expenditure FY2026, section 1.6, page 7. Revised FY2025 Net Investment Returns Contribution, S$27.53 billion or 17.4% of total revenue.',
         2025,
-        'Net Investment Returns Contribution: up to half of the expected long-term real return on the reserves managed by GIC, MAS and Temasek goes into the budget.',
+        'The ministry published this share in the revision for fiscal year 2025. It is separate from the initial estimate, the FY2026 forecast and the permitted share of long-term returns.',
       ),
     ),
     stateOwesTo: estimatedBy(method.debtHoldersFill),

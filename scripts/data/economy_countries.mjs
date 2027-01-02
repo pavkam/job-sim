@@ -4,6 +4,7 @@
 // finds each number in the publisher's own text, checks it and writes data/facts/economy_countries.csv.
 // Run: node scripts/data/economy_countries.mjs   (needs pdftotext for the PDFs)
 // Downloads are data: they are parsed, never executed.
+import { fundCases, fundValue } from './lib/national-cases.mjs';
 import { execFileSync } from 'node:child_process';
 import { readFileSync, save, writeFileSync } from './lib/tables.mjs';
 
@@ -116,10 +117,8 @@ fact('SGP', 'pension_contribution_rate', '', expect('CPF', cpf, 30, 40) / 100, '
   'cpf_contribution_rates', 'Contribution rates from 1 January 2026, employee aged 55 and below, monthly wages above $750: employer 17%, employee 20%', 'measured', '',
   'Into the Central Provident Fund, which members use for their home (Ordinary Account), health and old age. Lower above age 55. Foreigners pay none.');
 
-const nirc = read('mof_fy2025_analysis2.pdf', /Revised FY2025 NIRC makes up ([\d.]+)% of Total Revenue/);
-fact('SGP', 'fund_returns_share_revenue', '', nirc / 100, 'share', 2025,
-  'mof_fy2026_are', 'Section 1.6, p. 7: revised FY2025 NIRC of S$27.53 billion is 17.4% of Total Revenue', 'measured', '',
-  'Net Investment Returns Contribution: up to half of the expected long-term real return on the reserves managed by GIC, MAS and Temasek goes into the budget.');
+fact('SGP', 'fund_returns_share_revenue', '', fundValue('SGP'), 'share', 2025,
+  'mof_fy2026_are', fundCases.SGP.locator, 'measured', '', fundCases.SGP.note);
 
 // ---------------- Ghana ----------------
 const tenure = text('gss_vol3k_housing.pdf');

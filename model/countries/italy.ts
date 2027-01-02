@@ -596,17 +596,17 @@ export const italy = countryModel({
     lossesEnd: measured(
       share({ no: 1 }),
       from.companyLossesIta.at(
-        '"è venuto meno il limite temporale quinquennale"',
+        'TUIR article 84(1)–(2). 2011 reform, Decree Law 98/2011 article 23(9). Text reproduced in the legislation published on 28 December 2018.',
         2011,
-        'Losses of the first three years of a company have a rule of their own',
+        'The 2011 reform removed the five-year limit. Ordinary losses can offset up to 80% of taxable income in each later period. Losses of a new productive activity in the first three tax periods from incorporation may offset the full taxable income of a later period.',
       ),
     ),
     lossesCount: measured(
       share(0.8),
       from.companyLossesIta.at(
-        '"in misura non superiore all’ottanta per cento del reddito imponibile"',
+        'TUIR article 84(1)–(2). 2011 reform, Decree Law 98/2011 article 23(9). Text reproduced in the legislation published on 28 December 2018.',
         2011,
-        'Losses of the first three years of a company have a rule of their own',
+        'The 2011 reform removed the five-year limit. Ordinary losses can offset up to 80% of taxable income in each later period. Losses of a new productive activity in the first three tax periods from incorporation may offset the full taxable income of a later period.',
       ),
     ),
     businessesClose: table.companies.businessesClose.ITA,

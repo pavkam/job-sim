@@ -3,6 +3,7 @@
 // which count less spending. So the total stands here, and the fifths only split it.
 // Measured for places that publish rents paid (COICOP 04.1), else filled. Run after economy_rent_fill.mjs.
 // RESUME=1 uses the saved downloads. Downloads are parsed, never executed.
+import { traceRent } from './lib/national-cases.mjs';
 import { mkdirSync } from 'node:fs';
 import { toCsv } from './lib/csv.mjs';
 import { median } from './lib/fill.mjs';
@@ -113,7 +114,7 @@ for (const c of places) {
   const k = known.get(c);
   if (!k) {
     const survey = bySurvey(c);
-    facts.push({ ...base, value: r4(survey * TIMES), unit: 'share', year: '2024', source_id: 'ours_fill', locator: 'Rent by fifth of income, all fifths together ' + pct(survey) + ' of spending, times ' + TIMES.toFixed(2), quality: 'estimated', method_id: 'm_actual_rent_total', note: '' });
+    facts.push({ ...base, value: r4(survey * TIMES), unit: 'share', year: '2024', source_id: 'ours_fill', locator: 'Rent by fifth of income, all fifths together ' + pct(survey) + ' of spending, times ' + TIMES.toFixed(2), quality: 'estimated', method_id: 'm_actual_rent_total', note: traceRent(c,'actual_rent_share') });
     checks.push({ ...base, check: 'range', ...none, result: 'agrees', ...CHK, note: 'Between 0 and 100%. An estimate has no second source.' });
     continue;
   }

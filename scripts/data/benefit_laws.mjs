@@ -4,6 +4,7 @@ import { execFileSync } from 'node:child_process';
 import { mkdirSync } from 'node:fs';
 import { quote, streamTable } from './lib/csv.mjs';
 import { pdfText, quoteFrom } from './lib/pdf.mjs';
+import { cells, laws, lawFacts } from './lib/national-cases.mjs';
 import { currentLawFacts, readOn } from './lib/benefit-edition.mjs';
 import { refreshedLaws } from './lib/benefit-schedules.mjs';
 import { curl } from './lib/download.mjs';
@@ -94,12 +95,7 @@ const LAWS = {
     more: [{ file: 'BRA_law', encoding: 'latin1', url: 'https://www.planalto.gov.br/ccivil_03/leis/l7998.htm', title: 'Law 7998 of 1990 on the unemployment benefit', publisher: 'Presidency of the Republic, Brazil', words: '5 (cinco) parcelas, se o trabalhador comprovar' }],
     note: 'Bands of 2026 set against average pay of 2025. Five months from 24 months of work on, so the same at five years',
   },
-  VNM: {
-    year: 2026, own: true, steps: flat(0.6, 12), cap: 5 * minimum('VNM', 2024), at: pay('VNM', 2024),
-    title: 'Law on employment, article 39, consolidated text of 2026', publisher: 'Government of Viet Nam', url: 'https://datafiles.chinhphu.vn/cpp/files/vbpq/2026/12/217-vbhn-vpqh.signed.pdf',
-    words: 'bằng 60% mức bình quân tiền lương tháng đóng bảo hiểm thất nghiệp', also: ['thời gian hưởng trợ cấp thất nghiệp tối đa 12 tháng'],
-    note: 'After 12 years of insurance. After five years: 5 months. Never more than five times the minimum wage, which average pay does not reach',
-  },
+  VNM: laws.VNM,
   PHL: {
     year: 2025, own: true, steps: flat(0.5, 2), cap: 0.5 * 35000, at: pay('PHL', 2025),
     title: 'Republic Act 11199, Social Security Act of 2018, section 14-B', publisher: 'The LawPhil Project', url: 'https://lawphil.net/statutes/repacts/ra2019/ra_11199_2019.html',
@@ -119,12 +115,7 @@ const LAWS = {
     more: [{ file: 'ARG_law', url: 'https://www.argentina.gob.ar/normativa/nacional/ley-24013-412/actualizacion', title: 'Law 24013 on employment, articles 117 and 118', publisher: 'Government of Argentina', words: 'Del quinto al octavo mes la prestación será equivalente al 85 por ciento de la de los primeros cuatro meses. Del noveno al duodécimo mes la prestación será equivalente al 70 por ciento' }],
     note: '75% of pay after deductions, but never more than the minimum wage, which decides at average pay. Minimum wage and average pay both of 2024. Twelve months from three years of work on, so the same at five years',
   },
-  IRN: {
-    year: 1990, own: true, steps: flat(0.55, 36),
-    title: 'Unemployment insurance law, article 7', publisher: 'Research Center of the Islamic Parliament of Iran', url: 'https://rc.majlis.ir/fa/law/show/91821',
-    words: 'بیمه شده بیکار معادل (55%) متوسط مزد', also: ['برای مجردین حداکثر(36) ماه'],
-    note: 'Single, insured for more than 20 years. After five years: 12 months. Never less than the minimum wage, so it can be more than this share. We found no average pay to set it against. Text of 1990; we found no later change of this article',
-  },
+  IRN: laws.IRN,
   OMN: {
     year: 2023, own: true, steps: flat(0.6, 6),
     title: 'Social Protection Law, articles 115 and 119', publisher: 'Decree', url: 'https://decree.om/2023/rd20230052/',
@@ -240,11 +231,20 @@ const byRule = (steps) => {
   return { rate: second, months };
 };
 const SECOND = {
-  VNM: { file: 'VNM_second', url: 'https://english.luatvietnam.vn/legal-updates/changes-to-unemployment-allowance-entitlements-from-january-1-2026-892-102953-article.html', id: 'benefit_law_second_vnm', title: 'Changes to unemployment allowance entitlements from January 1, 2026', publisher: 'LuatVietnam', words: ['equal to 60% of the average monthly wage', 'Maximum duration: 12 months'], rate: 0.6, months: 12 },
   UKR: { file: 'UKR_second', url: 'https://news.dtkt.ua/society/community/87611-iakii-maksimalnii-termin-nadannia-dopomogi-po-bezrobittiu-pid-cas-diyi-vs', id: 'benefit_law_second_ukr', title: 'The longest time of unemployment benefits under martial law', publisher: 'Debet-Kredit', words: ['не може перевищувати 90 календарних днів'], months: 3 },
   CHL: { file: 'CHL_second', url: 'https://www.chileatiende.gob.cl/fichas/62932-solicitud-del-pago-del-seguro-de-cesantia', id: 'benefit_law_second_chl', title: 'Asking for the unemployment insurance to be paid', publisher: 'ChileAtiende', words: ['Segundo mes: 60%', 'Tercer mes: 45%'], rate: 0.6, months: 2 },
 };
 for (const [iso, law] of Object.entries(LAWS)) {
+  if (iso === 'VNM' || iso === 'IRN') {
+    sources.push(cells(law.source));
+    if (law.account) {sources.push(cells(law.account));}
+    if (iso === 'VNM' && 5 * minimum('VNM',2024) < law.rate * pay('VNM',2024)) {throw new Error('Review Viet Nam’s wage limit');}
+    for (const f of lawFacts(iso)) {
+      facts.push([iso,f.indicator,f.category,f.value,f.unit,f.year,f.source_id,f.locator,f.quality,f.method_id,f.note]);
+      checks.push([iso,f.indicator,f.category,'source_reread','','','','no_second_source','lead',readOn,f.locator,'','']);
+    }
+    continue;
+  }
   // Three superseded editions are kept as dated examples, with their checks in renew_benefits.mjs.
   if (refreshedLaws[iso]) {
     for (const f of currentLawFacts(iso)) {

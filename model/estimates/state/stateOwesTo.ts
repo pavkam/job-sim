@@ -370,15 +370,18 @@ export const stateOwesTo = {
     share({ abroad: 0.05123, banks: 0.3565, central_bank: 0.1033, funds: 0.4186, others: 0.07026 }),
     method.debtHoldersHome,
     from.rbiHolders.at(
-      'Bulletin of November 2026, table 45, ownership pattern of central and state government securities, June 2026: (A), (B) and (C) together. Abroad: World Bank external debt statistics DT.DOD.DECT.CD.GG.AR.US over WEO debt, end of 2025',
+      'Reserve Bank of India, Bulletin of 25 November 2026, series 47. June 2026, column 5. A central dated securities, B state securities and C treasury bills, weighted by their totals in crore rupees. World Bank QEDS, DT.DOD.DECT.CD.GG.AR.US, 2025 Q4, $168,741,501,200.521. IMF WEO, 2025 general government debt (GGXWDG_NGDP) 84.260729% of GDP (NGDPD) $3,908,963,671,000.',
       2026,
       {
         abroad:
-          'What the state owes abroad at the end of 2025, from external debt statistics, over all its debt.',
-        funds: 'Insurers (about a quarter of the bonds), provident, pension and mutual funds.',
+          'We use external government debt over gross government debt at the end of 2025 in place of the portfolio investor share of 2.0393%. The five estimates sum to 0.99989 after rounding in the source and in our estimates.',
+        banks:
+          'Commercial and cooperative banks plus non-bank primary dealers. We keep the domestic proportions after allowing for debt owed abroad.',
+        central_bank: 'Holdings of the Reserve Bank of India, in the domestic proportions.',
+        funds:
+          'Insurers, mutual funds, provident funds, pension funds and other financial institutions.',
         others:
-          'Companies, public bodies, trusts, small savers and foreign central banks, which the table does not tell apart.',
-        rest: 'Bonds and treasury bills of the centre and the states.',
+          'Companies and other holders. The state governments in row 12.1 are already in row 12.',
       },
     ),
   ),

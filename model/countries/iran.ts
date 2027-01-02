@@ -162,18 +162,18 @@ export const iran = countryModel({
     benefit: measured(
       share(0.55),
       from.benefitLawIrn.at(
-        '"بیمه شده بیکار معادل (55%) متوسط مزد"; "برای مجردین حداکثر(36) ماه"',
+        'Unemployment Insurance Law of 1990, article 7. ISSA country profile, page 16, October 2025 file. Single claimant under 55, at least 241 insured months. First payment in month 1. Zero from month 37.',
         1990,
-        'Single, insured for more than 20 years. After five years: 12 months. Never less than the minimum wage, so it can be more than this share. We found no average pay to set it against. Text of 1990; we found no later change of this article',
+        'An eligible registered worker needs six insured months. The rate is 55% of average covered daily earnings over the preceding 90 days. The unskilled minimum wage is a floor and 80% of reference pay a ceiling. We cannot test the floor at average pay. A single worker with five years gets up to 12 months. Dependants can raise the payment and maximum duration. At 55 or older, payment can extend to retirement.',
       ),
       method.benefitLaws,
     ),
     benefitMonths: measured(
       months(36),
       from.benefitLawIrn.at(
-        '"بیمه شده بیکار معادل (55%) متوسط مزد"; "برای مجردین حداکثر(36) ماه"',
+        'Unemployment Insurance Law of 1990, article 7. ISSA country profile, page 16, October 2025 file. Single claimant under 55, at least 241 insured months. First payment in month 1. Zero from month 37.',
         1990,
-        'Single, insured for more than 20 years. After five years: 12 months. Never less than the minimum wage, so it can be more than this share. We found no average pay to set it against. Text of 1990; we found no later change of this article',
+        'An eligible registered worker needs six insured months. The rate is 55% of average covered daily earnings over the preceding 90 days. The unskilled minimum wage is a floor and 80% of reference pay a ceiling. We cannot test the floor at average pay. A single worker with five years gets up to 12 months. Dependants can raise the payment and maximum duration. At 55 or older, payment can extend to retirement.',
       ),
       method.benefitLaws,
     ),
@@ -185,9 +185,9 @@ export const iran = countryModel({
     benefitSteps: measured(
       share({ m1: 0.55, m37: 0 }),
       from.benefitLawIrn.at(
-        '"بیمه شده بیکار معادل (55%) متوسط مزد"; "برای مجردین حداکثر(36) ماه"',
+        'Unemployment Insurance Law of 1990, article 7. ISSA country profile, page 16, October 2025 file. Single claimant under 55, at least 241 insured months. First payment in month 1. Zero from month 37.',
         1990,
-        'Single, insured for more than 20 years. After five years: 12 months. Never less than the minimum wage, so it can be more than this share. We found no average pay to set it against. Text of 1990; we found no later change of this article',
+        'An eligible registered worker needs six insured months. The rate is 55% of average covered daily earnings over the preceding 90 days. The unskilled minimum wage is a floor and 80% of reference pay a ceiling. We cannot test the floor at average pay. A single worker with five years gets up to 12 months. Dependants can raise the payment and maximum duration. At 55 or older, payment can extend to retirement.',
       ),
       method.benefitLaws,
     ),

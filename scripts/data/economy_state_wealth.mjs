@@ -8,6 +8,7 @@
 // Every figure and every "no fund" is found again in the saved page. RESUME=1 uses the saved pages, which are parsed, never executed.
 import { mkdirSync } from 'node:fs';
 import { toCsv } from './lib/csv.mjs';
+import { fundCases, fundValue } from './lib/national-cases.mjs';
 import { readXlsx } from './lib/office.mjs';
 import { pdfText } from './lib/pdf.mjs';
 import { curl } from './lib/download.mjs';
@@ -114,8 +115,8 @@ const has = new Set(first.filter((r) => r.indicator === 'swf_assets_share_gdp').
 // 3. Funds with a size. `say` has to stand in the page word for word, and holds the value.
 const page = (iso3) => ({ source: 'us_ics_2025', text: statement.get(iso3).all, place: 'section 6, Sovereign Wealth Funds, ' + iso3 });
 const OWN = {
-  AUS: { source: 'aus_future_fund', text: words(get('ff_sep2026.pdf', 'https://content.futurefund.gov.au/Portfolio-update-period-ending-30-September-2026_05112026.pdf')), place: 'portfolio update at 30 September 2026' },
-  KOR: { source: 'kic_assets', text: words(get('kic.html', 'https://www.kic.kr/en/')), place: 'front page' },
+  AUS: { source: 'aus_future_fund', place: fundCases.AUS.locator },
+  KOR: { source: 'kic_assets', place: fundCases.KOR.locator },
   CHN: { source: 'cic_ar_2025', text: words(get('cic_ar2025.html', 'http://www.china-inv.cn/chinainven/Media/2026-12/1003040.shtml')), place: 'release of 14 December 2026' },
   USA: { source: 'apfc_fy26', text: words(get('apfc_fy26.html', 'https://apfc.org/fund-news/fy26-audit-and-budget-proposal/')), place: 'audited statements, 30 June 2026' },
   CAN: { source: 'alberta_heritage', text: words(get('alberta.html', 'https://www.alberta.ca/heritage-savings-trust-fund')), place: 'annual report update' },
@@ -132,8 +133,8 @@ function russia() {
 }
 const GUESS = 'The fund does not publish its size: this is an estimate of others. The true size may well be half as large or half as large again, which is our own judgement.';
 const FUNDS = [
-  { iso3: 'AUS', fund: 'Future Fund', say: 'to grow the fund to $289.9 billion', value: 289.9, money: 'own', year: 2026, note: 'Australian dollars, end of September 2026, over the GDP that the IMF expects for 2026.' },
-  { iso3: 'KOR', fund: 'Korea Investment Corporation', say: 'KIC manages assets of approximately USD 232.0 billion', value: 232, year: 2025, note: 'It invests for the state and for the central bank, so a part may stand in the reserves too.' },
+  { iso3: 'AUS', value: fundCases.AUS.amount / 1e9, year: fundCases.AUS.year, money: 'own' },
+  { iso3: 'KOR', value: fundCases.KOR.amount / 1e9, year: fundCases.KOR.year, money: 'usd' },
   { iso3: 'CHN', fund: 'China Investment Corporation', say: 'with net assets of USD 1.56 trillion', value: 1560, year: 2025, note: "Net assets. They also hold the state's stakes in China's own banks and insurers, so much of it is not abroad." },
   { iso3: 'USA', fund: 'Alaska Permanent Fund', say: 'had an audited total Fund balance of $91.9 billion', value: 91.9, year: 2026, note: 'The fund of one state of the USA, set against the GDP of the whole country. Funds of other states are not counted.' },
   { iso3: 'CAN', fund: 'Alberta Heritage Savings Trust Fund', say: 'the fair value of Heritage Fund net assets was $32.0 billion', value: 32, money: 'own', year: 2026, note: 'The fund of one province, in Canadian dollars, set against the GDP of the whole country. The federal state has no fund, says the US State Department, and other provinces have some.' },
@@ -170,8 +171,13 @@ for (const f of FUNDS) {
   const v = (f.value * 1e9) / g;
   has.add(f.iso3);
   const guess = f.guess !== undefined;
+  const dated = fundCases[f.iso3];
+  if (dated?.code) {
+    fact(f.iso3, 'swf_assets_share_gdp', {value:fundValue(f.iso3,g), year:dated.year, source_id:p.source, locator:dated.locator, note:dated.note, method_id:'m_swf_share_gdp'});
+  } else {
   fact(f.iso3, 'swf_assets_share_gdp', { value: sig(v), year: f.year, source_id: p.source, locator: p.place + ': "' + f.say + '"' + (f.also ? ' and "' + f.also + '"' : ''), quality: guess ? 'estimated' : 'measured', method_id: guess ? 'm_swf_outside_estimate' : 'm_swf_share_gdp',
     note: [f.fund + '.', f.note, f.guess, guess ? GUESS : '', !guess && p.source === 'us_ics_2025' ? 'As the US State Department reports it.' : ''].filter(Boolean).join(' ') });
+  }
   if (f.abroad) {
     fact(f.iso3, 'swf_abroad_share', { value: 1, unit: 'share', year: f.year, source_id: p.source, locator: p.place + ': "' + f.abroad + '"', note: f.fund + '.' });
     check(f.iso3, 'swf_abroad_share', { check: 'source_reread', result: 'no_second_source', note: 'Found again word for word in the saved page.' });

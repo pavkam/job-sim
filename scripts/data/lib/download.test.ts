@@ -119,6 +119,16 @@ test('a copy that an archive kept is judged by the site it was made from', () =>
   expect(originalOf('https://www.example.org/web/2025/file.csv')).toBeNull();
 });
 
+test('a missing or open policy cannot release a held Reserve Bank publication', async () => {
+  for (const host of ['rbi.org.in','www.rbi.org.in','www.rbi.org.in.']) {
+    const url='https://'+host+'/Scripts/BS_ViewBulletin.aspx?Id=24642';
+    expect(verdict(url,{status:404,text:''})).toMatch(/publication reference only/);
+    expect(verdict(url,{status:200,text:'User-agent: *\nAllow: /'})).toMatch(/publication reference only/);
+    await expect(fetchOpen(url)).rejects.toThrow(/publication reference only/);
+    expect(()=>curl(['-s','https://reader.example.com/proxy?url='+encodeURIComponent(url)])).toThrow(/publication reference only/);
+  }
+});
+
 test('no policy lookup or copy can give permission to refresh an IMF series', async () => {
   const events: Decision[] = [];
   for (const host of ['www.imf.org', 'api.imf.org', 'data.imf.org']) {
