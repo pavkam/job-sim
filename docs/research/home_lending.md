@@ -15,13 +15,13 @@
 
 ## What banks really lend
 
-The [source check](mortgage_observations.md) covers the original figures for France, Portugal, Slovenia and Ireland, the dates behind them and the discrepancy between the two Irish releases. Italy, Latvia and the United States bring the list of loan ratios to seven. Finland, Spain and Japan also contribute to loan terms.
+The [source check](mortgage_observations.md) covers the original figures for France, Portugal, Slovenia and Ireland, the dates behind them and the discrepancy between the two Irish releases. Italy, Latvia and the United States bring the list of loan ratios to seven. Finland, Spain and Japan also contribute to loan terms. [Japan’s buyer surveys](japan_home_loans.md) show how the loan term and cash estimate differ from a ratio for mortgage borrowers.
 
-Spain now has separate observations for price and appraisal. Norway includes other collateral and Hungary reports a quarterly flow. The UK figures are medians, German bands leave the mean unknown and the Greek report requires a permitted reading. Compare like quantities before filling any gaps.
+Spain now has separate observations for price and appraisal. Norway includes other collateral and Hungary reports a quarterly flow. The UK figures are medians, German bands leave the mean unknown and the Greek report requires a permitted reading. Compare like quantities before filling any gaps. The [country limits and exceptions](mortgage_limits.md) explain how the rules at origination differ from these observations.
 
 ## Limits on reuse
 
-Hypostat, the yearly review of the European Mortgage Federation, reserves all rights. The European Central Bank lets anyone use its site, but not the papers that name their authors, and its survey of home loans is one of those. The National Association of Realtors, ATTOM and Redfin in America, the Japan Housing Finance Agency and the central bank of Hungary reserve their rights too. We took no number from any of them and built no estimate on them.
+Hypostat, the yearly review of the European Mortgage Federation, reserves all rights. The European Central Bank lets anyone use its site, but not the papers that name their authors, and its survey of home loans is one of those. The National Association of Realtors, ATTOM and Redfin in America, the Japan Housing Finance Agency and the central bank of Hungary reserve their rights too. The model takes no values from these sources. The research notes cite individual findings to explain what each survey covers.
 
 ## Homes sold
 
@@ -29,7 +29,7 @@ Eurostat counts the homes that households buy in a year, and the census of 2021 
 
 ## Forced sales
 
-In England and Wales the middle case takes 49 weeks from the claim to the day when the home is taken back. The sale comes later, and several missed payments come before.
+[The time from claim to repossession](mortgage_sale.md) in England and Wales was 49.1 weeks at the median in April–June 2026 and 52.0 in July–September. The stored figure uses the earlier quarter. A forced sale also takes time before the claim and after repossession. The US and Spanish rules on starting proceedings and the Japanese examples give no single number of missed payments to add.
 
 ## The tax on homes
 
