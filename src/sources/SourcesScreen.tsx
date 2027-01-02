@@ -3,6 +3,7 @@ import { useLocation } from 'react-router';
 import { INDICATORS } from '../contract';
 import { useLoaded } from '../app/simulator';
 import { isOwn } from '../provenance/plain';
+import { accessNote } from './availability';
 import { SourceLink } from '../provenance/SourceLink';
 import { day } from '../provenance/words';
 import type { SourceUse } from './file';
@@ -55,10 +56,11 @@ export function SourcesScreen() {
       </p>
       {failed && <p role="alert">The list of sources could not be loaded. Try again.</p>}
       <p className={styles.notice}>
-        We read the terms of each publisher on 29 December 2026; what they allow and how they want
-        to be named stands beside them. Where the terms forbid what this app does, we took the
-        numbers out: the prison figures of the UN Office on Drugs and Crime, and the religion table
-        of Pew Research Center, whose place the CIA World Factbook took.
+        Reading dates refer to the editions used here. On 1 January 2027 we checked which links a
+        program could read again. An unavailable link leaves an earlier comparison in place. A
+        change to the figure makes the earlier check expire. A failed request never counts as a new
+        check. We removed the UN Office on Drugs and Crime prison figures and replaced Pew’s
+        religion table with the CIA World Factbook because of the terms of reuse.
       </p>
 
       {publishers.length > 0 && (
@@ -91,7 +93,7 @@ export function SourcesScreen() {
           <List>
             {onlyChecks.map(source => (
               <li key={source.id}>
-                <SourceLink source={source} />
+                <Citation source={source} />
                 <span className={styles.soft}>
                   {' '}
                   {amount(source.checks, 'check')}, read on {day(source.accessed)}.{' '}
@@ -114,7 +116,7 @@ export function SourcesScreen() {
           <List>
             {studies.map(source => (
               <li key={source.id}>
-                <SourceLink source={source} />
+                <Citation source={source} />
               </li>
             ))}
           </List>
@@ -131,7 +133,7 @@ export function SourcesScreen() {
           <List>
             {own.map(source => (
               <li key={source.id}>
-                <SourceLink source={source} />
+                <Citation source={source} />
                 <span className={styles.soft}>
                   {' '}
                   {[
@@ -241,7 +243,7 @@ function Table({ sources }: { readonly sources: readonly SourceUse[] }) {
           {sources.map(source => (
             <tr key={source.id}>
               <th scope="row">
-                <SourceLink source={source} />
+                <Citation source={source} />
               </th>
               <td>
                 <Taken indicators={source.indicators} />
@@ -266,6 +268,32 @@ function Table({ sources }: { readonly sources: readonly SourceUse[] }) {
         </tbody>
       </table>
     </div>
+  );
+}
+
+function Citation({ source }: { readonly source: SourceUse }) {
+  const note = accessNote(source);
+  const route = source.retrieval;
+  return (
+    <>
+      <SourceLink source={source} />
+      {note && <span className={styles.access}>{note}</span>}
+      {route && (
+        <details className={styles.access}>
+          <summary>Data service and series</summary>
+          <p>{route.service}</p>
+          <p>{route.codes.join(', ')}</p>
+          <p>
+            Edition read on {day(source.accessed)}. {route.rights}
+          </p>
+          {route.archived && (
+            <p>
+              We have the earlier reading only. No automatic update is available for this entry.
+            </p>
+          )}
+        </details>
+      )}
+    </>
   );
 }
 

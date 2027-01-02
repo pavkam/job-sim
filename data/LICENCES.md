@@ -12,7 +12,7 @@ Looked up on 2026-12-29 and 2026-12-30. This is a guide, not legal advice. If yo
 | --- | --- | --- |
 | ILO, World Bank, Eurostat, University of Groningen (WIOD) | CC BY 4.0, or free reuse with the source named | Some World Bank series belong to others, who are named in the source |
 | OECD | Free to use and pass on with the source named, CC BY 4.0 for what appeared since July 2024 | Known to us from the OECD's announcement. Its page of terms refuses programs |
-| IMF | May be copied, changed, published and passed on. Name the IMF, say what you changed, and point your own users to [its terms](https://www.imf.org/en/about/copyright-and-terms) | **For commercial use the IMF asks you to write to copyright@imf.org first** |
+| IMF | For the [edition on record](../docs/research/source_routes.md), name the IMF, database and link, identify changes and pass on [its terms](https://www.imf.org/en/about/copyright-and-terms). | Commercial reuse and automated bulk collection require separate permission. Automated updates are on hold. |
 | CIA, The World Factbook (religion) | Public domain, as a work of the US government | The CIA ended the Factbook on 4 February 2026. We read its last edition, of January 2026, from a weekly copy |
 | BIS (interest rates of central banks) | [Free to use](https://data.bis.org/help/legal) with the BIS named, also in something that is sold if it doesn't cost more for it | Nothing may look as if the BIS stood behind it |
 | US Census Bureau, Bureau of Labor Statistics, Federal Reserve, Centers for Medicare & Medicaid Services | Public domain | |

@@ -6,11 +6,25 @@
 // It stops at 100 MB, also where the site names no size, and leaves no part behind. A larger file needs its limit in MB, which the lead
 // allows: --max 400 URL FILE by hand, curl(['--max', '400', ...]) or fetchOpen(url, { max: 400 }) in a script.
 import { execFileSync } from 'node:child_process';
-import { existsSync, mkdirSync, mkdtempSync, readFileSync, renameSync, rmSync, statfsSync, statSync, writeFileSync } from 'node:fs';
+import {
+  closeSync,
+  openSync,
+  readSync,
+  existsSync,
+  mkdirSync,
+  mkdtempSync,
+  readFileSync,
+  renameSync,
+  rmSync,
+  statfsSync,
+  statSync,
+  writeFileSync,
+} from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { closedBy, pause } from './robots.mjs';
+import { pause } from './robots.mjs';
+import { dataRejection, priorHold, policyDecision, publicPath, report } from './access.mjs';
 
 export const UA = 'Mozilla/5.0 (compatible; research-data-reader/1.0)';
 const ROOT = fileURLToPath(new URL('../../../', import.meta.url));
@@ -23,65 +37,101 @@ export const MAX = 100;
 const FREE = 10;
 const MB = 1e6;
 
-/** Sites that turned programs away when we came, whatever their robots.txt says. Not to be read through a copy elsewhere either. */
-const REFUSE = new Set(['www.oecd.org', 'lovdata.no', 'www.coe.int', 'oui.doleta.gov', 'laws-lois.justice.gc.ca', 'www.canada.ca', 'www.cbpp.org']);
+const LOG = join(ROOT, 'data/raw/access');
+const sleep = ms => Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, ms);
 
-const sleep = (ms) => Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, ms);
-
-/** The robots.txt of a site and the status it came with, read once a day. */
+/** Keep the date of the policy read, including when a second process uses the cache. */
 const seen = new Map();
 export function rulesOf(url) {
-  const { origin, host } = new URL(url);
-  if (!seen.has(origin)) {
-    const path = join(STORE, host.replace(':', '_') + '.json');
-    if (!existsSync(path) || Date.now() - statSync(path).mtimeMs > DAY) {
-      mkdirSync(STORE, { recursive: true });
-      const dir = mkdtempSync(join(tmpdir(), 'robots-'));
-      let status = 0;
-      try {
-        status = Number(execFileSync('curl', ['-sS', '-L', '--max-redirs', '5', '-m', '60', '-A', UA, '-o', join(dir, 'r'), '-w', '%{http_code}', origin + '/robots.txt']));
-      } catch {
-        // No answer: closed for now.
-      }
-      const text = existsSync(join(dir, 'r')) ? readFileSync(join(dir, 'r'), 'utf8') : '';
-      rmSync(dir, { recursive: true });
-      // A broken or a silent site is asked again next time.
-      if (status < 200 || status >= 500) {
-        return { status, text };
-      }
-      writeFileSync(path, JSON.stringify({ status, text }));
-    }
-    seen.set(origin, JSON.parse(readFileSync(path, 'utf8')));
+  const { origin, host, protocol } = new URL(url);
+  if (priorHold(url)) {
+    return { status: 0, text: '' };
   }
-  return seen.get(origin);
+  const path = join(
+    STORE,
+    host.replace(':', '_') + (protocol === 'http:' ? '-http' : '') + '.json',
+  );
+  const prev = seen.get(origin);
+  if (prev && Date.now() - Date.parse(prev.read) < DAY) {
+    return prev;
+  }
+  if (existsSync(path)) {
+    const mtime = statSync(path).mtimeMs;
+    if (Date.now() - mtime < DAY) {
+      const cached = JSON.parse(readFileSync(path, 'utf8'));
+      const rules = { ...cached, read: cached.read ?? new Date(mtime).toISOString() };
+      if (Date.now() - Date.parse(rules.read) < DAY) {
+        seen.set(origin, rules);
+        return rules;
+      }
+    }
+  }
+  mkdirSync(STORE, { recursive: true });
+  const dir = mkdtempSync(join(tmpdir(), 'robots-'));
+  const read = new Date().toISOString();
+  try {
+    // A redirect to a sign-in page or a different site is not a rules file.
+    const response = execFileSync(
+      'curl',
+      [
+        '-q',
+        '-gsS',
+        '-m',
+        '60',
+        '--max-filesize',
+        '2000000',
+        '-A',
+        UA,
+        '-o',
+        join(dir, 'r'),
+        '-w',
+        '%{http_code}\n%{content_type}',
+        origin + '/robots.txt',
+      ],
+      { encoding: 'utf8' },
+    );
+    const [code, type] = response.split('\n');
+    const rules = { status: Number(code), text: readFileSync(join(dir, 'r'), 'utf8'), type, read };
+    if (rules.status >= 200 && rules.status < 500) {
+      const part = path + '.' + process.pid;
+      writeFileSync(part, JSON.stringify(rules));
+      renameSync(part, path);
+      seen.set(origin, rules);
+    }
+    return rules;
+  } catch {
+    return { status: 0, text: '', read };
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
 }
 
 /** The address that a kept copy was made from, or null when this isn't an address of a copy. */
 export function originalOf(url) {
   const { host, pathname, search } = new URL(url);
-  const kept = /(^|\.)archive\.org$/.test(host) && /^\/web\/(?:[^/]+\/)?((?:https?:\/|[\w-]+\.)[^]*)$/.exec(pathname + search);
-  const inside = kept?.[1] ?? /^\/.*?(https?:\/[^]*)$/.exec(pathname + search)?.[1];
+  const nested = (pathname + search).replace(/https?%3A%2F%2F[^&]*/gi, s => {
+    try {
+      return decodeURIComponent(s);
+    } catch {
+      return s;
+    }
+  });
+  const kept =
+    /(^|\.)archive\.org$/.test(host) &&
+    /^\/web\/(?:[^/]+\/)?((?:https?:\/|[\w-]+\.)[^]*)$/.exec(nested);
+  const inside = kept?.[1] ?? /^\/.*?(https?:\/[^]*)$/.exec(nested)?.[1];
   if (!inside) {
     return null;
   }
-  const address = /^https?:\//.test(inside) ? inside.replace(/^(https?:)\/+/, '$1//') : 'https://' + inside;
+  const address = /^https?:\//.test(inside)
+    ? inside.replace(/^(https?:)\/+/, '$1//')
+    : 'https://' + inside;
   return URL.canParse(address) ? address : null;
 }
 
 /** Why an address is closed to programs, or null when it is open. */
-export function verdict(url, { status, text }) {
-  const { protocol, host, pathname, search } = new URL(url);
-  if (protocol !== 'https:' && protocol !== 'http:') {
-    return 'only web addresses';
-  }
-  if (REFUSE.has(host)) {
-    return 'this site turns programs away';
-  }
-  if (status === 200) {
-    return closedBy(text, pathname + search);
-  }
-  // No such file means no rules. Everything else means that we don't know them.
-  return status === 404 || status === 410 ? null : 'its robots.txt answers ' + (status || 'nothing') + ', so its rules are not known';
+export function verdict(url, rules) {
+  return policyDecision(url, rules).reason ?? null;
 }
 
 /** The licences that model/sources.ts names for a site, read as text: a download needn't wait for all of model/. None means that nobody has read its terms yet. */
@@ -91,7 +141,9 @@ export function termsOf(host) {
     licences = new Map();
     const register = readFileSync(join(ROOT, 'model/sources.ts'), 'utf8');
     for (const [, own] of register.matchAll(/= source\(\{([\s\S]*?)\n\}\);/g)) {
-      const [url, licence] = ['url', 'licence'].map((name) => own.match(new RegExp('^ {2}' + name + ':\\s*([\'"])(.*)\\1,', 'm'))?.[2]);
+      const [url, licence] = ['url', 'licence'].map(
+        name => own.match(new RegExp('^ {2}' + name + ':\\s*([\'"])(.*)\\1,', 'm'))?.[2],
+      );
       if (URL.canParse(url) && licence) {
         const at = new URL(url).host;
         licences.set(at, (licences.get(at) ?? new Set()).add(licence));
@@ -103,22 +155,49 @@ export function termsOf(host) {
 
 const told = new Set();
 /** Throws when an address is closed. Else says once for each site what we know of its terms. */
-function check(url) {
-  const { host } = new URL(url);
-  // A copy elsewhere is open only where the site that it was made from is open too.
-  const original = originalOf(url);
-  if (original) {
-    check(original);
+function check(url, onDecision, depth = 0) {
+  if (depth > HOPS) {
+    throw new Error('Too many nested copies');
   }
-  const why = verdict(url, rulesOf(url));
-  if (why) {
-    console.error(host + ': REFUSED, ' + why);
-    throw new Error('Closed to programs: ' + url + '\n  ' + host + ': ' + why + '\n  Look for another source, or ask a person to fetch it. Do not go round it.');
+  const { host } = new URL(url);
+  const original = originalOf(url);
+  const hold = priorHold(url);
+  if (hold) {
+    report(LOG, url, { stage: 'policy', state: hold.state, status: 0 }, onDecision);
+    throw new Error('Closed to programs: ' + hold.reason);
+  }
+  if (original) {
+    check(original, onDecision, depth + 1);
+  }
+  const rules = rulesOf(url);
+  const result = policyDecision(url, rules);
+  report(
+    LOG,
+    url,
+    { stage: 'policy', state: result.state, status: rules.status, policyDate: rules.read },
+    onDecision,
+  );
+  if (result.reason) {
+    throw new Error(
+      'Closed to programs: ' +
+        publicPath(url) +
+        '\n  ' +
+        host +
+        ': ' +
+        result.reason +
+        '\n  Wait for a permitted release. Do not use a copy.',
+    );
   }
   if (!told.has(host)) {
     told.add(host);
     const terms = termsOf(host);
-    console.error(host + ': ' + (terms.length ? 'terms on record, ' + terms[0].slice(0, 100) : 'NO TERMS ON RECORD. Read the page of terms before you take a table.'));
+    console.error(
+      host +
+        ': ' +
+        (terms.length
+          ? 'terms on record, ' + terms[0].slice(0, 100)
+          : 'NO TERMS ON RECORD. Read the page of terms before you take a table.'),
+    );
   }
 }
 
@@ -133,12 +212,21 @@ function turn(url) {
   return mine - now;
 }
 
-const tooLarge = (max) => 'Larger than ' + max + ' MB, so it was stopped and nothing is kept. Look for a smaller part of it, or ask the lead for a larger limit: --max';
+const tooLarge = max =>
+  'Larger than ' +
+  max +
+  ' MB, so it was stopped and nothing is kept. Look for a smaller part of it, or ask the lead for a larger limit: --max';
 
 /** Why nothing of this size may be written to a disk with so many bytes free, or null when it may. */
 export function noRoom(free, max) {
   const left = (free - max * MB) / 1e9;
-  return left < FREE ? 'Only ' + left.toFixed(1) + ' GB would be left on this disk, and ' + FREE + ' GB stay free. Make room first.' : null;
+  return left < FREE
+    ? 'Only ' +
+        left.toFixed(1) +
+        ' GB would be left on this disk, and ' +
+        FREE +
+        ' GB stay free. Make room first.'
+    : null;
 }
 function checkRoom(folder, max) {
   const { bavail, bsize } = statfsSync(folder);
@@ -157,35 +245,107 @@ let fits = false;
 function checkCurl() {
   fits ||= stops(execFileSync('curl', ['--version'], { encoding: 'utf8' }));
   if (!fits) {
-    throw new Error('This curl is older than 8.4 and would not stop at the limit. Download on a computer with a newer one.');
+    throw new Error(
+      'This curl is older than 8.4 and would not stop at the limit. Download on a computer with a newer one.',
+    );
   }
 }
 
 /** Where the arguments of curl name the file to write, or 0 when they name none. */
 function placeOf(args) {
-  const at = args.findIndex((a) => a === '-o' || a === '--output') + 1;
+  const at = args.findIndex(a => a === '-o' || a === '--output') + 1;
   return args[at] === '/dev/null' ? 0 : at;
 }
 
-/** Runs curl for one open address. A file is there whole or not at all. */
+const REDIRECT = new Set([301, 302, 303, 307, 308]);
+const PEEK = 16384;
+
+function prefix(file) {
+  const fd = openSync(file, 'r');
+  try {
+    const sample = Buffer.alloc(PEEK);
+    return sample.toString('utf8', 0, readSync(fd, sample, 0, PEEK, 0));
+  } finally {
+    closeSync(fd);
+  }
+}
+
+function inspect(url, status, type, text, file, onDecision) {
+  const why = dataRejection(status, text, type, url, file);
+  report(LOG, url, { stage: 'data', state: why ? 'rejected' : 'response', status }, onDecision);
+  if (why) {
+    throw new Error(publicPath(url) + ': ' + why);
+  }
+}
+
+/** Even a direct load must pass the same checks as curl. */
 export function load(url, args, max = MAX, options = {}) {
+  return curl([...args, '--max', String(max), url], options);
+}
+
+/** Check the final response before replacing a good file. Redirect bodies are never kept. */
+function transfer(url, args, head, max, { onDecision, ...options }) {
   const at = placeOf(args);
   const file = at ? args[at] : null;
-  const part = file + '.part';
+  const part = file + '.' + process.pid + '.part';
   checkCurl();
   try {
-    const out = execFileSync('curl', [...args.map((a, i) => (file && i === at ? part : a)), '--max-filesize', String(max * MB), url], options);
-    if (file && existsSync(part)) {
+    let out;
+    try {
+      out = execFileSync(
+        'curl',
+        [
+          '-q',
+          '-g',
+          ...args.map((a, i) => (file && i === at ? part : a)),
+          '--max-filesize',
+          String(max * MB),
+          '-D',
+          head,
+          url,
+        ],
+        options,
+      );
+    } catch (error) {
+      report(
+        LOG,
+        url,
+        {
+          stage: 'data',
+          state: 'failed',
+          status: existsSync(head) ? responseHead(head).status : 0,
+        },
+        onDecision,
+      );
+      throw error.status === 63 ? new Error(tooLarge(max) + '\n  ' + publicPath(url)) : error;
+    }
+    const { status, to, type } = responseHead(head);
+    if (REDIRECT.has(status) && to) {
+      return { to, status };
+    }
+    const text = file ? prefix(part) : String(out?.slice(0, PEEK) ?? '');
+    inspect(url, status, type, text, file, onDecision);
+    if (file) {
       renameSync(part, file);
     }
-    return out;
-  } catch (error) {
-    throw error.status === 63 ? new Error(tooLarge(max) + '\n  ' + url) : error;
+    return { out };
   } finally {
     if (file) {
       rmSync(part, { force: true });
     }
   }
+}
+
+function responseHead(path) {
+  const head = readFileSync(path, 'utf8')
+    .trim()
+    .split(/\r?\n\r?\n/)
+    .pop();
+  return {
+    status: Number(/^HTTP\S* (\d{3})/.exec(head)?.[1] ?? 0),
+    to: /^location:[ \t]*(\S+)/im.exec(head)?.[1],
+    type: /^content-type:[ \t]*([^\r\n]+)/im.exec(head)?.[1] ?? '',
+  };
 }
 
 /** The same answer, whose body stops at the limit. */
@@ -211,7 +371,8 @@ export function limited(answer, max = MAX) {
 }
 
 /** Options of curl that are followed by a value. */
-const VALUED = /^(-[AeHmoXdwbcuK]|--(max-time|retry|retry-delay|connect-timeout|data|data-binary|header|output|user-agent|referer|request))$/;
+const VALUED =
+  /^(-[AeHmoXd]|--(max-time|retry|retry-delay|connect-timeout|data|data-binary|header|output|user-agent|referer|request))$/;
 
 /** Splits the arguments of curl into the address, whether to follow redirects, how many megabytes it may have, and all others. */
 export function split(args) {
@@ -224,17 +385,25 @@ export function split(args) {
     if (a === '--max') {
       max = Number(args[++i]);
     } else if (VALUED.test(a)) {
+      if (i + 1 >= args.length) {
+        throw new Error(a + ' needs a value');
+      }
+      if (['--output', '-o'].includes(a) && (rest.includes('-o') || rest.includes('--output'))) {
+        throw new Error('One output file at a time');
+      }
       rest.push(a, String(args[++i]));
     } else if (a === '--location') {
       follow = true;
-    } else if (/^-[a-zA-Z]+$/.test(a)) {
+    } else if (/^-[gsSfLq]+$/.test(a)) {
       follow ||= a.includes('L');
       const left = a.replaceAll('L', '');
       if (left !== '-') {
         rest.push(left);
       }
-    } else if (a.startsWith('-')) {
+    } else if (/^--(?:fail|compressed|silent|show-error|globoff)$/.test(a)) {
       rest.push(a);
+    } else if (a.startsWith('-')) {
+      throw new Error('Unsupported request option ' + a);
     } else {
       urls.push(a);
     }
@@ -242,15 +411,24 @@ export function split(args) {
   if (urls.length !== 1) {
     throw new Error('One address at a time, not ' + urls.length);
   }
-  if (!(max > 0)) {
+  if (!(max > 0) || !Number.isFinite(max)) {
     throw new Error('--max needs a number of megabytes');
   }
   return { url: urls[0], follow, max, rest };
 }
 
-const next = (from, to) => new URL(to, from).href;
+function redirect(url, to, status, onDecision) {
+  const target = new URL(to, url).href;
+  report(
+    LOG,
+    url,
+    { stage: 'data', state: 'redirect', status, to: publicPath(target) },
+    onDecision,
+  );
+  return target;
+}
 
-/** Runs curl with these arguments once the address is known to be open. Gives back what curl prints. */
+/** Runs curl for one approved address, handling every redirect here. */
 export function curl(args, options = {}) {
   const { follow, max, rest, ...first } = split(args);
   let { url } = first;
@@ -261,39 +439,99 @@ export function curl(args, options = {}) {
   const dir = mkdtempSync(join(tmpdir(), 'door-'));
   try {
     for (let hop = 0; hop < HOPS; hop++) {
-      check(url);
+      check(url, options.onDecision);
       sleep(turn(url));
-      const head = join(dir, 'head');
       const agent = rest.includes('-A') ? [] : ['-A', UA];
-      const out = load(url, [...rest, ...agent, '-D', head], max, options);
-      // The last answer counts: curl may have tried again.
-      const answer = readFileSync(head, 'utf8').trim().split(/\r?\n\r?\n/).pop();
-      const to = /^HTTP\S* 30[12378]/.test(answer) && /^location:\s*(\S+)/im.exec(answer)?.[1];
-      if (!follow || !to) {
+      const { out, to, status } = transfer(
+        url,
+        [...rest, ...agent],
+        join(dir, 'head'),
+        max,
+        options,
+      );
+      if (!to) {
         return out;
       }
-      url = next(url, to);
+      if (!follow) {
+        throw new Error('Redirect without --location at ' + publicPath(url));
+      }
+      url = redirect(url, to, status, options.onDecision);
     }
   } finally {
     rmSync(dir, { recursive: true });
   }
-  throw new Error('More than ' + HOPS + ' redirects: ' + url);
+  throw new Error('More than ' + HOPS + ' redirects: ' + publicPath(url));
+}
+
+/** Read a bounded prefix, then replay each byte exactly once without buffering a large release. */
+async function inspected(answer, url, onDecision) {
+  const reader = answer.body?.getReader();
+  const chunks = [];
+  let size = 0;
+  try {
+    if (reader && answer.status === 200) {
+      while (size < PEEK) {
+        const { done, value } = await reader.read();
+        if (done) {
+          break;
+        }
+        chunks.push(value);
+        size += value.byteLength;
+      }
+    }
+    const sample = Buffer.concat(chunks, Math.min(PEEK, size)).toString('utf8');
+    inspect(url, answer.status, answer.headers.get('content-type') ?? '', sample, null, onDecision);
+  } catch (error) {
+    await reader?.cancel().catch(() => {});
+    throw error;
+  }
+  if (!reader) {
+    return answer;
+  }
+  return new Response(
+    new ReadableStream({
+      async pull(controller) {
+        if (chunks.length) {
+          return controller.enqueue(chunks.shift());
+        }
+        const { done, value } = await reader.read();
+        if (done) {
+          controller.close();
+        } else {
+          controller.enqueue(value);
+        }
+      },
+      cancel: reason => reader.cancel(reason),
+    }),
+    answer,
+  );
 }
 
 /** Like fetch, through the same door. */
-export async function fetchOpen(address, { max = MAX, ...init } = {}) {
+export async function fetchOpen(address, { max = MAX, onDecision, ...init } = {}) {
+  if (!(max > 0) || !Number.isFinite(max)) {
+    throw new Error('Expected a positive size limit');
+  }
   let url = String(address);
   for (let hop = 0; hop < HOPS; hop++) {
-    check(url);
-    await new Promise((done) => setTimeout(done, turn(url)));
-    const answer = await fetch(url, { ...init, headers: { 'User-Agent': UA, ...init.headers }, redirect: 'manual' });
+    check(url, onDecision);
+    await new Promise(done => setTimeout(done, turn(url)));
+    const answer = await fetch(url, {
+      ...init,
+      headers: { 'User-Agent': UA, ...init.headers },
+      redirect: 'manual',
+    }).catch(error => {
+      report(LOG, url, { stage: 'data', state: 'failed', status: 0 }, onDecision);
+      throw error;
+    });
     const to = answer.headers.get('location');
-    if (answer.status < 300 || answer.status > 399 || !to) {
-      return limited(answer, max);
+    if (!REDIRECT.has(answer.status) || !to) {
+      return inspected(limited(answer, max), url, onDecision);
     }
-    url = next(url, to);
+    await answer.body?.cancel();
+    url = redirect(url, to, answer.status, onDecision);
   }
-  throw new Error('More than ' + HOPS + ' redirects: ' + url);
+  throw new Error('More than ' + HOPS + ' redirects: ' + publicPath(url));
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
@@ -304,7 +542,16 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
     for (const url of [b, originalOf(b)].filter(Boolean)) {
       const rules = rulesOf(url);
       console.log(rules.text.slice(0, 20000));
-      console.log('---\n' + new URL(url).host + ': robots.txt answers ' + rules.status + '. Verdict: ' + (verdict(url, rules) ?? 'open') + '\nTerms on record: ' + (termsOf(new URL(url).host).join(' | ') || 'none, read them first'));
+      console.log(
+        '---\n' +
+          new URL(url).host +
+          ': robots.txt answers ' +
+          rules.status +
+          '. Verdict: ' +
+          (verdict(url, rules) ?? policyDecision(url, rules).state) +
+          '\nTerms on record: ' +
+          (termsOf(new URL(url).host).join(' | ') || 'none, read them first'),
+      );
     }
   } else if (a && b) {
     try {
@@ -315,6 +562,8 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
       process.exitCode = 1;
     }
   } else {
-    console.log('node scripts/data/lib/download.mjs --rules URL\nnode scripts/data/lib/download.mjs [--max MB] URL FILE');
+    console.log(
+      'node scripts/data/lib/download.mjs --rules URL\nnode scripts/data/lib/download.mjs [--max MB] URL FILE',
+    );
   }
 }

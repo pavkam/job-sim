@@ -177,3 +177,17 @@ test('shows the dated inputs and the arithmetic of an estimate in the record', (
   expect(screen.getByText(/After costs · 20%/)).toBeDefined();
   expect(screen.getByText(/25% × 0.8/)).toBeDefined();
 });
+
+test('unavailable sources keep the original citations and the comparison date', () => {
+  const law = { ...bank, title: 'Act', url: 'https://www.legislation.gov.uk/act' };
+  const survey = { ...bank, title: 'Survey', url: 'https://portal.census.gov/pulse/data/' };
+  const item = { ...record([{ ...second, secondSource: survey }]), source: law };
+  render(<RecordEntry record={item} />);
+  expect(screen.getByText(/could not read this site’s access rules/)).toBeDefined();
+  expect(screen.getByText(/in place of its access rules/)).toBeDefined();
+  expect(screen.getByText('29 December 2026')).toBeDefined();
+  expect(screen.getByText('Agrees: 1 percentage point higher than ours.')).toBeDefined();
+  expect(
+    screen.getAllByRole('link', { hidden: true }).some(a => a.getAttribute('href') === survey.url),
+  ).toBe(true);
+});

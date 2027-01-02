@@ -2,6 +2,7 @@
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import type { SourceUse, SourcesFile } from '../../src/sources/file.ts';
+import { serviceOf } from '../sources/series.ts';
 import { listOf } from '../../src/engine/files.ts';
 import type { Data } from './data.ts';
 
@@ -61,6 +62,7 @@ export function sourcesOf(data: Data, root: string): SourcesFile {
           url: cells.url ?? '',
           accessed: cells.accessed ?? '',
           licence: cells.licence ?? '',
+          retrieval: serviceOf(id),
           indicators: [...use.indicators],
           places: use.places.size,
           guessed: [...use.guessed].filter(iso3 => !use.places.has(iso3)).length,

@@ -98,9 +98,10 @@ export const TERMS: readonly Terms[] = [
     publisher: /^International Monetary Fund/,
     licence: 'IMF copyright and usage, special terms for data',
     url: 'https://www.imf.org/en/About/copyright-and-terms',
-    asks: 'Their data may be downloaded, copied, changed, published and passed on when the IMF is named. A material change has to be said with the source. Whoever passes them on points others to these terms. For any commercial reuse they want to be asked; this app is free.',
+    asks: 'Name the IMF and database, link to the edition and its terms, and describe material changes. Commercial reuse needs separate permission. Automated bulk collection also needs explicit permission. We have no such grant on record, so automatic updates are on hold.',
     credit: 'Source: International Monetary Fund, name of the database, address of the data set',
-    changed: CHANGED,
+    changed:
+      'We converted units and currencies, computed ratios and shares, and estimated missing observations where marked. See each figure for its dates, inputs and calculation.',
   },
   {
     id: 'bis',

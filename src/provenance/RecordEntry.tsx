@@ -8,6 +8,7 @@ import { isOwn, isSplit, kindWords, originName, plainText } from './plain';
 import { CheckSign, Properties, Property } from './Properties';
 import { QualityMark } from './QualityMark';
 import { rangeWords } from './rangeWords';
+import { accessNote } from '../sources/availability';
 import { SourceLink } from './SourceLink';
 import { day, webAddress, QUALITY_WORDS } from './words';
 import styles from './RecordEntry.module.css';
@@ -76,6 +77,11 @@ export function RecordEntry({ record, name }: Props) {
             {source && (
               <Property icon="source" name="Source">
                 {isOwn(source) ? ownTitle(source.title) : <SourceLink source={source} />}
+              </Property>
+            )}
+            {source && accessNote(source) && (
+              <Property icon="note" name="Source access" long>
+                {accessNote(source)}
               </Property>
             )}
             {locator && (

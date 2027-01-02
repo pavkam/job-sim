@@ -3,6 +3,13 @@ import type { SourceRecord } from '../contract/provenance';
 
 export interface SourceUse extends SourceRecord {
   /** What the numbers taken from it say. */
+  /** Data service behind the public definition, for sources reviewed in January. */
+  readonly retrieval?: {
+    readonly service: string;
+    readonly codes: readonly string[];
+    readonly rights: string;
+    readonly archived?: boolean;
+  };
   readonly indicators: readonly string[];
   /** Countries for which it has a figure itself, with the world as one of them. */
   readonly places: number;

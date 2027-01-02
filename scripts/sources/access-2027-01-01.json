@@ -1,0 +1,600 @@
+{
+  "api.bls.gov": {
+    "group": "Labour",
+    "policy": "Disallow: /",
+    "paths": [
+      "https://api.bls.gov/publicAPI/v1/timeseries/data/",
+      "https://api.bls.gov/publicAPI/v1/timeseries/data/CMU2013000000000D",
+      "https://api.bls.gov/publicAPI/v1/timeseries/data/LNS17100000",
+      "https://api.bls.gov/publicAPI/v1/timeseries/data/LNS13000000"
+    ]
+  },
+  "api.imf.org": {
+    "group": "Fund",
+    "policy": "policy 502",
+    "paths": [
+      "https://api.imf.org/external/sdmx/2.1/data/IMF.STA,FSIC/",
+      "https://api.imf.org/external/sdmx/2.1/data/IMF.FAD,GDD/*.F3T4_S11_POGDP_PT.A?startPeriod=2015",
+      "https://api.imf.org/external/sdmx/2.1/data/IMF.STA,MFS_IR/",
+      "https://api.imf.org/external/sdmx/2.1/data/IMF.STA,IIP/",
+      "https://api.imf.org/external/sdmx/2.1/data/IMF.STA,IIPCC/",
+      "https://api.imf.org/external/sdmx/2.1/data/IMF.STA,PIP/",
+      "https://api.imf.org/external/sdmx/2.1/data/IMF.STA,DIP/",
+      "https://api.imf.org/external/sdmx/2.1/data/IMF.STA,COFER/",
+      "https://api.imf.org/external/sdmx/2.1/data/IMF.STA,GFS_COFOG/",
+      "https://api.imf.org/external/sdmx/2.1/data/IMF.STA,IMTS/",
+      "https://api.imf.org/external/sdmx/2.1/data/IMF.FAD,GDD/",
+      "https://api.imf.org/external/sdmx/2.1/data/IMF.RES,WEO/",
+      "https://api.imf.org/external/sdmx/2.1/data/IMF.STA,MFS_CBS/",
+      "https://api.imf.org/external/sdmx/2.1/data/IMF.STA,BOP/",
+      "https://api.imf.org/external/sdmx/2.1/data/IMF.STA,ER/",
+      "https://api.imf.org/external/sdmx/2.1/data/IMF.STA,BOP/*.CD_T+DB_T.D752_S1W+D1.USD.A",
+      "https://api.imf.org/external/sdmx/2.1/data/IMF.STA,COFER/G001.*.*.*.Q",
+      "https://api.imf.org/external/sdmx/2.1/data/IMF.STA,WPFXI/",
+      "https://api.imf.org/external/sdmx/2.1/dataflow/IMF.RES/WEO",
+      "https://api.imf.org/external/sdmx/2.1/data/IMF.STA,BOP/*.CD_T+DB_T.SD.USD.A",
+      "https://api.imf.org/external/sdmx/2.1/data/IMF.RES,WEO/TWN.NGDPD+LP.A?startPeriod=2024&endPeriod=2024",
+      "https://api.imf.org/external/sdmx/2.1/data/IMF.STA,IMTS/*.XG_FOB_USD+MG_CIF_USD.*.A?startPeriod=2021&endPeriod=2025",
+      "https://api.imf.org/external/sdmx/2.1/data/IMF.STA",
+      "https://api.imf.org/external/sdmx/2.1/data/IMF.RES,WEO/*",
+      "https://api.imf.org/external/sdmx/2.1/data/IMF.STA,GFS_COFOG/*.S13.G2MF",
+      "https://api.imf.org/external/sdmx/2.1/data/IMF.STA,PIP/*.*.P_TOTINV_P_USD+P_F3_P_USD+P_F51_P_USD.S1.*.*.A?startPeriod=2024",
+      "https://api.imf.org/external/sdmx/2.1/data/",
+      "https://api.imf.org/external/sdmx/2.1/data/IMF.RES,WEO/*.NGDPD.A?startPeriod=2010&endPeriod=2025",
+      "https://api.imf.org/external/sdmx/2.1/data/IMF.RES,WEO/*.PCPIPCH.A?startPeriod=",
+      "https://api.imf.org/external/sdmx/2.1/data/IMF.RES,WEO/*.GGXONLB_NGDP+GGXCNL_NGDP+GGXWDG_NGDP+NGDP.A?startPeriod=2019&endPeriod=2025",
+      "https://api.imf.org/external/sdmx/2.1/data/IMF.MCD,MCDREO/all?format=csvfile",
+      "https://api.imf.org/external/sdmx/2.1/data/IMF.RES,WEO/TWN.NGDPD.A?startPeriod=2020&endPeriod=2024",
+      "https://api.imf.org/external/sdmx/2.1/data/IMF.STA,IIP/*.A_P+L_P+NETAL_P.IIP+NIIP+R+P_F3_S13_MV+P_F5_S13_MV+O_FL1_S13.USD.A?startPeriod=2022",
+      "https://api.imf.org/external/sdmx/2.1/data/IMF.RES,WEO/TWN.NGDPD+LP+NGDP+GGX_NGDP+GGXWDG_NGDP+GGXCNL_NGDP.A?startPeriod=2024&endPeriod=2024",
+      "https://api.imf.org/external/sdmx/2.1/data/IMF.RES,WEO/TWN.PCPIPCH.A?startPeriod=2023&endPeriod=2026",
+      "https://api.imf.org/external/sdmx/2.1/data/IMF.STA,BOP/*.CD_T+DB_T.D752_S1W+D1.USD.A?startPeriod=2015",
+      "https://api.imf.org/external/sdmx/2.1/data/IMF.STA,COFER/G001.*.*.*.Q?startPeriod=2025-Q1",
+      "https://api.imf.org/external/sdmx/2.1/data/IMF.RES,WEO/*.PCPIPCH.A?startPeriod=2026&endPeriod=2031",
+      "https://api.imf.org/external/sdmx/3.0/data/dataflow/IMF.STA/",
+      "https://api.imf.org/external/sdmx/2.1/data/IMF",
+      "https://api.imf.org/external/sdmx/2.1/data/IMF.STA,BOP/*.DB_T.D_F5_D4S+D_F5_D42S+D_F5_D43S+P_F5_D4S+IN1.USD.A?startPeriod=2018",
+      "https://api.imf.org/external/sdmx/2.1/data/IMF.STA,BOP/*.CD_T.D_F5_D4S+P_F5_D4S+IN1.USD.A?startPeriod=2018",
+      "https://api.imf.org/external/sdmx/2.1/data/IMF.RES,WEO/.NGDP_RPCH+NGDP_D.A?startPeriod=2025",
+      "https://api.imf.org/external/sdmx/2.1/data/IMF.FAD,WORLD/*",
+      "https://api.imf.org/external/sdmx/2.1/data/IMF.STA,BOP/*.CD_T+DB_T.SD.USD.A?startPeriod=2015"
+    ]
+  },
+  "apps.bea.gov": {
+    "group": "Accounts",
+    "policy": "Disallow: /",
+    "paths": ["https://apps.bea.gov/national/Release/TXT/NipaDataA.txt"]
+  },
+  "archive.treasury.gov.za": {
+    "group": "Review",
+    "policy": "200 HTML",
+    "paths": [
+      "https://archive.treasury.gov.za/comm_media/press/2021/Determination%20of%20limit%20on%20amount%20of%20remuneration%20for%20purposes%20of%20determination%20of%20contributions%20in%20terms%20of%20section%206%20of%20the%20Unemployment%20Insurance%20Contribution%20Act%2C%202002-Government%20Gazette%204461.pdf"
+    ]
+  },
+  "argaamplus.s3.amazonaws.com": {
+    "group": "Records",
+    "policy": "policy 403",
+    "paths": ["https://argaamplus.s3.amazonaws.com/e5356774-2477-4d2d-8f33-e9fb165446b6.pdf"]
+  },
+  "asiasociety.org": {
+    "group": "Facts",
+    "policy": "Disallow: / (for claude-user)",
+    "paths": [
+      "https://asiasociety.org/sites/default/files/inline-files/2007_Standing%20Committee_Labor%20Contract%20Law%20of%20the%20People%27s%20Republic%20of%20China_E.pdf"
+    ]
+  },
+  "blmi.lmra.gov.bh": {
+    "group": "Review",
+    "policy": "200 HTML",
+    "paths": ["https://blmi.lmra.gov.bh/2023/06/data/lmr/Table_A.pdf"]
+  },
+  "bofip.impots.gouv.fr": {
+    "group": "Records",
+    "policy": "policy no response",
+    "paths": ["https://bofip.impots.gouv.fr/bofip/2103-PGP.html"]
+  },
+  "boi.org.il": {
+    "group": "Review",
+    "policy": "200 HTML",
+    "paths": [
+      "https://boi.org.il/en/economic-roles/financial-markets/monetary-instruments/activity-in-the-foreign-exchange-market/",
+      "https://boi.org.il/en/economic-roles/monetary-policy/conducting-monetary-policy/",
+      "https://boi.org.il/en/communication-and-publications/press-releases/the-committee-declares-in-advance-a-plan-to-purchase-30-billion-over-2021/",
+      "https://boi.org.il/en/communication-and-publications/press-releases/the-immediate-and-persistent-effect-of-the-bank-of-israel-s-foreign-exchange-purchases-on-the-exchange-rate/"
+    ]
+  },
+  "bou.or.ug": {
+    "group": "Review",
+    "policy": "200 HTML",
+    "paths": [
+      "https://bou.or.ug/uploads/MPS_November_2026_e6a59d9364.pdf",
+      "https://bou.or.ug/uploads/Monetary_Policy_Report_August_2026_03a6ef2e65.pdf"
+    ]
+  },
+  "bulks-faostat.fao.org": {
+    "group": "Farms",
+    "policy": "policy 403",
+    "paths": ["https://bulks-faostat.fao.org/production/"]
+  },
+  "cdn.bancentral.gov.do": {
+    "group": "Small",
+    "policy": "policy 400",
+    "paths": [
+      "https://cdn.bancentral.gov.do/documents/publicaciones-economicas/informe-de-politica-monetaria/documents/IPoM-septiembre-2026.pdf"
+    ]
+  },
+  "cdn.eccb-centralbank.org": {
+    "group": "Unions",
+    "policy": "policy 403",
+    "paths": [
+      "https://cdn.eccb-centralbank.org/documents/2026-09-02-17-49-15-New-ECCU-EFR-June-2026-Antigua-and-Barbuda-2.PDF"
+    ]
+  },
+  "cep.lse.ac.uk": {
+    "group": "Papers",
+    "policy": "200 HTML",
+    "paths": [
+      "https://cep.lse.ac.uk/pubs/download/dp1585.pdf",
+      "https://cep.lse.ac.uk/pubs/download/dp1335.pdf"
+    ]
+  },
+  "content.futurefund.gov.au": {
+    "group": "Small",
+    "policy": "policy 403",
+    "paths": [
+      "https://content.futurefund.gov.au/Portfolio-update-period-ending-30-September-2026_05112026.pdf"
+    ]
+  },
+  "data.bls.gov": {
+    "group": "Labour",
+    "policy": "Disallow: /",
+    "paths": ["https://data.bls.gov/timeseries/CMU2013000000000D"]
+  },
+  "data.imf.org": {
+    "group": "Fund",
+    "policy": "policy 403",
+    "paths": [
+      "https://data.imf.org/en/datasets/IMF.FAD:WORLD",
+      "https://data.imf.org/",
+      "https://data.imf.org/en/datasets/IMF.STA:BOP"
+    ]
+  },
+  "data.nber.org": {
+    "group": "Papers",
+    "policy": "Disallow: /",
+    "paths": ["https://data.nber.org/cps/cpsjan04.zip", "https://data.nber.org/cps/cpsjan02.zip"]
+  },
+  "data.ssb.no": {
+    "group": "Script",
+    "policy": "200 HTML",
+    "paths": [
+      "https://data.ssb.no/api/pxwebapi/v2/tables/08101/data?lang=en&outputFormat=json-stat2&valueCodes%5BFinansForetak%5D=02,03,04,05&valueCodes%5BUtlanstype%5D=00b,30,70&valueCodes%5BLantaker2%5D=E_HUSH&valueCodes%5BContentsCode%5D=*&valueCodes%5BTid%5D=2025M12",
+      "https://data.ssb.no/api/pxwebapi/v2/tables/08101/data?lang=en&outputFormat=json-stat2&valueCodes%5BFinansForetak%5D=02,03,04,05&valueCodes%5BUtlanstype%5D=00b&valueCodes%5BLantaker2%5D=A_IKKE-FIN&valueCodes%5BContentsCode%5D=*&valueCodes%5BTid%5D=2025M12",
+      "https://data.ssb.no/api/pxwebapi/v2/tables"
+    ]
+  },
+  "data.worldbank.org": {
+    "group": "Service",
+    "policy": "policy 403",
+    "paths": [
+      "https://data.worldbank.org/indicator/FI.RES.TOTL.CD",
+      "https://data.worldbank.org/indicator/DT.DOD.DSTC.CD",
+      "https://data.worldbank.org/indicator/FS.AST.PRVT.GD.ZS",
+      "https://data.worldbank.org/indicator/FB.AST.NPER.ZS",
+      "https://data.worldbank.org/indicator/NY.GDP.MKTP.KD.ZG",
+      "https://data.worldbank.org/",
+      "https://data.worldbank.org/indicator/NV.MNF.FBTO.ZS.UN",
+      "https://data.worldbank.org/indicator/NY.GDP.TOTL.RT.ZS",
+      "https://data.worldbank.org/indicator/BX.TRF.PWKR.DT.GD.ZS?locations=NG",
+      "https://data.worldbank.org/indicator/FR.INR.DPST",
+      "https://data.worldbank.org/indicator/NV.IND.MANF.ZS",
+      "https://data.worldbank.org/indicator/NY.GDP.PCAP.PP.CD",
+      "https://data.worldbank.org/indicator/NY.ADJ.DKAP.GN.ZS",
+      "https://data.worldbank.org/indicator/SM.POP.TOTL.ZS",
+      "https://data.worldbank.org/indicator/SP.DYN.IMRT.IN",
+      "https://data.worldbank.org/indicator/FR.INR.LEND",
+      "https://data.worldbank.org/indicator/FB.BNK.CAPA.ZS",
+      "https://data.worldbank.org/indicator/FD.AST.PRVT.GD.ZS",
+      "https://data.worldbank.org/indicator/NY.GDP.MKTP.CN",
+      "https://data.worldbank.org/indicator/NE.GDI.FPRV.ZS",
+      "https://data.worldbank.org/indicator/SM.POP.NETM",
+      "https://data.worldbank.org/indicator/SL.UEM.TOTL.NE.ZS",
+      "https://data.worldbank.org/indicator/NY.GDP.MKTP.CD",
+      "https://data.worldbank.org/indicator/VC.IHR.PSRC.P5",
+      "https://data.worldbank.org/indicator/SH.STA.SUIC.P5",
+      "https://data.worldbank.org/indicator/GC.TAX.YPKG.RV.ZS",
+      "https://data.worldbank.org/indicator/SP.DYN.LE00.IN",
+      "https://data.worldbank.org/indicator/SP.DYN.AMRT.MA",
+      "https://data.worldbank.org/indicator/EG.ELC.ACCS.ZS",
+      "https://data.worldbank.org/indicator/IT.NET.USER.ZS",
+      "https://data.worldbank.org/indicator/"
+    ]
+  },
+  "databank.worldbank.org": {
+    "group": "Service",
+    "policy": "200 HTML",
+    "paths": [
+      "https://databank.worldbank.org/source/quarterly-external-debt-statistics-sdds",
+      "https://databank.worldbank.org/source/international-debt-statistics",
+      "https://databank.worldbank.org/source/quarterly-public-sector-debt",
+      "https://databank.worldbank.org/source/world-development-indicators"
+    ]
+  },
+  "datafiles.chinhphu.vn": {
+    "group": "Laws",
+    "policy": "policy 403",
+    "paths": ["https://datafiles.chinhphu.vn/cpp/files/vbpq/2026/12/217-vbhn-vpqh.signed.pdf"]
+  },
+  "dataverse.nl": {
+    "group": "Groningen",
+    "policy": "Disallow: /",
+    "paths": [
+      "https://dataverse.nl/api/access/datafile/199099",
+      "https://dataverse.nl/api/access/datafile/354098",
+      "https://dataverse.nl/api/access/datafile/554105"
+    ]
+  },
+  "des.delhi.gov.in": {
+    "group": "Small",
+    "policy": "policy 403",
+    "paths": [
+      "https://des.delhi.gov.in/sites/default/files/survey_on_drinking_water_sanititation_hygiene_and_housing_condition.pdf"
+    ]
+  },
+  "download.bls.gov": {
+    "group": "Labour",
+    "policy": "policy 403",
+    "paths": ["https://download.bls.gov/pub/time.series/cx/"]
+  },
+  "english.www.gov.cn": {
+    "group": "Review",
+    "policy": "200 HTML",
+    "paths": ["https://english.www.gov.cn/news/202603/13/content_WS69b4b144c6d00ca5f9a09dfd.html"]
+  },
+  "eprints.lse.ac.uk": {
+    "group": "Papers",
+    "policy": "Disallow: / (for claude-user)",
+    "paths": [
+      "https://eprints.lse.ac.uk/49648/1/__lse.ac.uk_storage_LIBRARY_Secondary_libfile_shared_repository_Content_De%20Grauwe,%20P_Self-fulfilling%20crises_De%20Grauwe_Self-fulfilling%20crises_2014.pdf"
+    ]
+  },
+  "eur-lex.europa.eu": {
+    "group": "Unions",
+    "policy": "policy 202",
+    "paths": ["https://eur-lex.europa.eu/eli/dir/2024/1233/oj"]
+  },
+  "fred.stlouisfed.org": {
+    "group": "Records",
+    "policy": "policy no response",
+    "paths": [
+      "https://fred.stlouisfed.org/series/UNRATE",
+      "https://fred.stlouisfed.org/series/CE16OV"
+    ]
+  },
+  "ilostat.ilo.org": {
+    "group": "Service",
+    "policy": "policy 403",
+    "paths": ["https://ilostat.ilo.org/data/"]
+  },
+  "isomer-user-content.by.gov.sg": {
+    "group": "Small",
+    "policy": "policy 403",
+    "paths": [
+      "https://isomer-user-content.by.gov.sg/153/b25a4bb9-db1b-428d-ab48-4528e0ee0d37/fy2026_analysis_of_revenue_and_expenditure_2026.pdf"
+    ]
+  },
+  "kpl.gov.la": {
+    "group": "Review",
+    "policy": "200 HTML",
+    "paths": ["https://kpl.gov.la/detail.aspx?id=102019"]
+  },
+  "laws.e-gov.go.jp": {
+    "group": "Review",
+    "policy": "200 HTML",
+    "paths": [
+      "https://laws.e-gov.go.jp/api/1/lawdata/323AC0000000203",
+      "https://laws.e-gov.go.jp/api/1/lawdata/323M40000100063",
+      "https://laws.e-gov.go.jp/api/1/lawdata/322AC0000000026",
+      "https://laws.e-gov.go.jp/api/1/lawdata/324AC0000000147",
+      "https://laws.e-gov.go.jp/api/1/lawdata/"
+    ]
+  },
+  "link.springer.com": {
+    "group": "Papers",
+    "policy": "200 HTML",
+    "paths": ["https://link.springer.com/article/10.1186/s12909-015-0410-6"]
+  },
+  "lmis.csb.gov.kw": {
+    "group": "Review",
+    "policy": "200 HTML",
+    "paths": [
+      "https://lmis.csb.gov.kw/",
+      "https://lmis.csb.gov.kw/Default.aspx",
+      "https://lmis.csb.gov.kw/MainDashBoard.aspx"
+    ]
+  },
+  "mpra.ub.uni-muenchen.de": {
+    "group": "Papers",
+    "policy": "Disallow: / (for claude-user)",
+    "paths": [
+      "https://mpra.ub.uni-muenchen.de/110364/1/MPRA_paper_110364.pdf",
+      "https://mpra.ub.uni-muenchen.de/112442/1/MPRA_paper_112442.pdf"
+    ]
+  },
+  "nationalbank.kz": {
+    "group": "Facts",
+    "policy": "Disallow: /en/links/dkp",
+    "paths": ["https://nationalbank.kz/en/links/dkp"]
+  },
+  "nsearchives.nseindia.com": {
+    "group": "Review",
+    "policy": "200 HTML",
+    "paths": [
+      "https://nsearchives.nseindia.com//web/pressrelease/2026-01/PR_cc_01012026_20260101194417.pdf"
+    ]
+  },
+  "nstatdb.dgbas.gov.tw": {
+    "group": "Review",
+    "policy": "200 HTML",
+    "paths": [
+      "https://nstatdb.dgbas.gov.tw/dgbasall/webMain.aspx?k=dgmain",
+      "https://nstatdb.dgbas.gov.tw/dgbasall/webMain.aspx",
+      "https://nstatdb.dgbas.gov.tw/dgbasall/webMain.aspx?sdmx/A018102030/1.1.1.Q&startTime=2024-Q1&endTime=2024-Q4"
+    ]
+  },
+  "pib.gov.in": {
+    "group": "Review",
+    "policy": "200 HTML",
+    "paths": ["https://pib.gov.in/PressReleasePage.aspx?PRID=2192463"]
+  },
+  "portal.census.gov": {
+    "group": "Review",
+    "policy": "200 HTML",
+    "paths": [
+      "https://portal.census.gov/pulse/data/",
+      "https://portal.census.gov/pulse/data/downloads/"
+    ]
+  },
+  "rc.majlis.ir": {
+    "group": "Laws",
+    "policy": "policy no response",
+    "paths": ["https://rc.majlis.ir/fa/law/show/91821"]
+  },
+  "red-files-public.s3.amazonaws.com": {
+    "group": "Papers",
+    "policy": "policy 403",
+    "paths": ["https://red-files-public.s3.amazonaws.com/meetpapers/2016/paper_672.pdf"]
+  },
+  "researchonline.lse.ac.uk": {
+    "group": "Papers",
+    "policy": "Disallow: / (for claude-user)",
+    "paths": ["https://researchonline.lse.ac.uk/id/eprint/69214"]
+  },
+  "s3.amazonaws.com": {
+    "group": "Laws",
+    "policy": "policy 403",
+    "paths": [
+      "https://s3.amazonaws.com/rgi-documents/5ebfe9fed1a293a5261b0d44dff4c46d1a359aa4.pdf",
+      "https://s3.amazonaws.com/documents.jdsupra.com/1e0873ca-430e-4db2-b136-92543387c681.pdf"
+    ]
+  },
+  "sama.gov.sa": {
+    "group": "Review",
+    "policy": "200 HTML",
+    "paths": [
+      "https://sama.gov.sa/en-US/Publications/FinanceReports/Financial%20Stability%20Report/Financial_Stability_Report_2026_EN.pdf",
+      "https://sama.gov.sa/en-US/MediaCenter/News/Pages/news-557.aspx"
+    ]
+  },
+  "sbu.edu.tr": {
+    "group": "Review",
+    "policy": "200 HTML",
+    "paths": [
+      "https://sbu.edu.tr/uploads/3d06468d-523d-f67a-3a3f-3a0814c819c9/hemfakultemevzuatasegitimkosul.pdf"
+    ]
+  },
+  "statdb.mol.gov.tw": {
+    "group": "Records",
+    "policy": "policy no response",
+    "paths": ["https://statdb.mol.gov.tw/html/woman/113/113genst10.pdf"]
+  },
+  "subsitio.bcu.gub.uy": {
+    "group": "Records",
+    "policy": "policy no response",
+    "paths": [
+      "https://subsitio.bcu.gub.uy/2025t1-ipom/",
+      "https://subsitio.bcu.gub.uy/2026T2-Ipom-TPM/"
+    ]
+  },
+  "www.agenziaentrate.gov.it": {
+    "group": "Laws",
+    "policy": "policy 403",
+    "paths": [
+      "https://www.agenziaentrate.gov.it/portale/documents/20143/299711/Circolare+53+del+06+12+2011_Cir53e+del+6+12+11.pdf/59b7f541-ec2a-cd71-22da-65994321e32c"
+    ]
+  },
+  "www.bahrain.bh": {
+    "group": "Facts",
+    "policy": "Disallow: /",
+    "paths": [
+      "https://www.bahrain.bh/wps/portal/en/BNP/ServicesCatalogue/GSX-UI-PServiceDetails?psID=2770"
+    ]
+  },
+  "www.bankofcanada.ca": {
+    "group": "Small",
+    "policy": "policy 403",
+    "paths": [
+      "https://www.bankofcanada.ca/2026/11/joint-statement-of-the-government-of-canada-and-the-bank-of-canada-on-the-renewal-of-the-monetary-policy-framework-2026/"
+    ]
+  },
+  "www.bb.org.bd": {
+    "group": "Review",
+    "policy": "200 HTML",
+    "paths": ["https://www.bb.org.bd/en/index.php"]
+  },
+  "www.bct.gov.tn": {
+    "group": "Small",
+    "policy": "policy 500",
+    "paths": ["https://www.bct.gov.tn/bct/siteprod/index.jsp?la=AN"]
+  },
+  "www.bcu.gub.uy": {
+    "group": "Records",
+    "policy": "policy no response",
+    "paths": ["https://www.bcu.gub.uy/Acerca-de-BCU/Paginas/Comites.aspx"]
+  },
+  "www.bls.gov": {
+    "group": "Labour",
+    "policy": "policy 403",
+    "paths": [
+      "https://www.bls.gov/news.release/archives/disp_08262010.htm",
+      "https://www.bls.gov/cex/tables/calendar-year/mean-item-share-average-standard-error/cu-income-deciles-before-taxes-2023.xlsx",
+      "https://www.bls.gov/cps/cpsaat11b.htm",
+      "https://www.bls.gov/emp/tables/educational-attainment.htm",
+      "https://www.bls.gov/news.release/archives/disp_08272026.htm",
+      "https://www.bls.gov/news.release/archives/empsit_05082020.htm",
+      "https://www.bls.gov/oes/special-requests/oesm25nat.zip",
+      "https://www.bls.gov/soc/ISCO_SOC_Crosswalk.xls",
+      "https://www.bls.gov/cex/tables/calendar-year/mean-item-share-average-standard-error/cu-income-quintiles-before-taxes-2023.xlsx",
+      "https://www.bls.gov/cps/cps_flows.htm"
+    ]
+  },
+  "www.boz.zm": {
+    "group": "Review",
+    "policy": "200 HTML",
+    "paths": [
+      "https://www.boz.zm/sites/default/files/2026-03/February%202026%20Monetary%20Policy%20Report.pdf"
+    ]
+  },
+  "www.cb.is": {
+    "group": "Facts",
+    "policy": "Disallow: /library",
+    "paths": ["https://www.cb.is/library?itemid=391735d2-e7f9-4974-942a-debafc264a6e&type=pdf"]
+  },
+  "www.cba.am": {
+    "group": "Review",
+    "policy": "200 HTML",
+    "paths": ["https://www.cba.am/en/our-price-stability-objective/"]
+  },
+  "www.cbc.gov.tw": {
+    "group": "Review",
+    "policy": "200 HTML",
+    "paths": [
+      "https://www.cbc.gov.tw/public/data/economic/statistics/bop/english/hist_eDebt1.pdf",
+      "https://www.cbc.gov.tw/dl-225846-905d3e594a524e47987afb5abb5bf0ee.html",
+      "https://www.cbc.gov.tw/en/mp-2.html",
+      "https://www.cbc.gov.tw/tw/cp-971-197348-21d56-1.html"
+    ]
+  },
+  "www.cbm.gov.mm": {
+    "group": "Small",
+    "policy": "policy 503",
+    "paths": ["https://www.cbm.gov.mm/"]
+  },
+  "www.congress.gov": {
+    "group": "Facts",
+    "policy": "Disallow: / (for claude-user)",
+    "paths": ["https://www.congress.gov/crs_external_products/IF/PDF/IF10292/IF10292.21.pdf"]
+  },
+  "www.ecfr.gov": {
+    "group": "Script",
+    "policy": "Disallow: /api/renderer/v1/content/",
+    "paths": [
+      "https://www.ecfr.gov/api/renderer/v1/content/enhanced/current/title-8?part=214&section=214.1"
+    ]
+  },
+  "www.gov.pl": {
+    "group": "Records",
+    "policy": "policy no response",
+    "paths": ["https://www.gov.pl/attachment/9ea6fa87-66f1-4118-a3a3-082eef413770"]
+  },
+  "www.ieom.fr": {
+    "group": "Records",
+    "policy": "policy 503",
+    "paths": ["https://www.ieom.fr/"]
+  },
+  "www.imf.org": {
+    "group": "Fund",
+    "policy": "policy 403",
+    "paths": [
+      "https://www.imf.org/en/Publications/WP/Issues/2018/09/14/Systemic-Banking-Crises-Revisited-46232",
+      "https://www.imf.org/-/media/files/publications/fiscal-monitor/2026/april/english/msa.pdf",
+      "https://www.imf.org/-/media/files/publications/fiscal-monitor/2025/october/english/msa.pdf",
+      "https://www.imf.org/-/media/files/publications/cr/2025/english/1sgpea2025001-source-pdf.pdf.md",
+      "https://www.imf.org/-/media/files/publications/cr/2025/english/1ghaea2025002-source-pdf.pdf.md",
+      "https://www.imf.org/en/publications/cr/issues/2026/02/13/thailand-2025-article-iv-consultation-press-release-staff-report-and-statement-by-the-573944",
+      "https://www.imf.org/annual-report/2026/pdfs/imf-annual-report-2026-appendices.pdf",
+      "https://www.imf.org/-/media/websites/imf/imported-flagship-issues/external/pubs/ft/weo/2013/01/pdf/_c3pdf.pdf",
+      "https://www.imf.org/-/media/files/publications/wp/2018/wp18241.pdf",
+      "https://www.imf.org/-/media/Files/Publications/WP/2018/wp18206.ashx"
+    ]
+  },
+  "www.insee.fr": {
+    "group": "Script",
+    "policy": "Disallow: *.zip Disallow: *.csv",
+    "paths": [
+      "https://www.insee.fr/fr/statistiques/fichier/9034119/FD_csv_EEC_2025.zip",
+      "https://www.insee.fr/fr/statistiques/fichier/9034119/Varmod_EEC_2025.csv"
+    ]
+  },
+  "www.kic.kr": {
+    "group": "Small",
+    "policy": "policy no response",
+    "paths": ["https://www.kic.kr/en/"]
+  },
+  "www.legislation.gov.uk": {
+    "group": "Records",
+    "policy": "policy 503",
+    "paths": [
+      "https://www.legislation.gov.uk/eut/teu/attachment/13/data.htm?view=plain",
+      "https://www.legislation.gov.uk/ukpga/1983/54/section/5",
+      "https://www.legislation.gov.uk/uksi/2003/1662/schedule/2",
+      "https://www.legislation.gov.uk/uksi/2020/1457/schedules",
+      "https://www.legislation.gov.uk/eudr/2005/36/title/III/chapter/III"
+    ]
+  },
+  "www.mma.gov.mv": {
+    "group": "Papers",
+    "policy": "Disallow: /",
+    "paths": ["https://www.mma.gov.mv/documents/Monthly%20Statistics/2026/MS-Nov-2026.pdf"]
+  },
+  "www.ndrc.gov.cn": {
+    "group": "Records",
+    "policy": "policy 403",
+    "paths": ["https://www.ndrc.gov.cn/fggz/jyysr/jysrsbxf/202206/t20220627_1328819.html"]
+  },
+  "www.pbc.gov.cn": {
+    "group": "Facts",
+    "policy": "Disallow: /",
+    "paths": [
+      "https://www.pbc.gov.cn/en/3688241/3688636/3828468/5624529/2025123116494089198/2025123116480428858.pdf"
+    ]
+  },
+  "www.regjeringen.no": {
+    "group": "Small",
+    "policy": "policy 403",
+    "paths": [
+      "https://www.regjeringen.no/contentassets/6b87b3bf3f2d43cc813e09630547cc9c/engelsk_kap_3.1.pdf"
+    ]
+  },
+  "www.sas.upenn.edu": {
+    "group": "Papers",
+    "policy": "Disallow: /*.pdf$",
+    "paths": [
+      "https://www.sas.upenn.edu/%7Eegme/pp/JMEprintout.pdf",
+      "https://www.sas.upenn.edu/%7Eegme/pp/w16782.pdf"
+    ]
+  },
+  "www.sbp.org.pk": {
+    "group": "Small",
+    "policy": "policy 403",
+    "paths": ["https://www.sbp.org.pk/assets/documents/press-release/PR-14-December-2026.pdf"]
+  },
+  "www.zawya.com": {
+    "group": "Facts",
+    "policy": "Disallow: / (for claude-user)",
+    "paths": [
+      "https://www.zawya.com/en/press-release/cbb-raises-overnight-deposit-interest-rate-by-25-basis-points-2901019"
+    ]
+  }
+}

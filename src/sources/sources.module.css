@@ -116,6 +116,18 @@
   cursor: pointer;
 }
 
+.access {
+  display: block;
+  margin-top: var(--space-half);
+  font-weight: normal;
+  color: var(--ink-soft);
+  overflow-wrap: anywhere;
+}
+
+.access summary {
+  cursor: pointer;
+}
+
 .list {
   max-width: 60rem;
   margin: var(--space-1) 0 0;

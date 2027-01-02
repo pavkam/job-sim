@@ -1,5 +1,6 @@
 import type { CheckLine } from './checks';
 import { CheckSign } from './Properties';
+import { accessNote } from '../sources/availability';
 import { SourceLink } from './SourceLink';
 import { day } from './words';
 import styles from './CheckList.module.css';
@@ -29,6 +30,7 @@ export function CheckList({ lines }: { readonly lines: readonly CheckLine[] }) {
                   )}
                 </p>
                 {text && <p>{text}</p>}
+                {source && accessNote(source) && <p>{accessNote(source)}</p>}
                 {!shared && <p>{`Checked on ${line.days.map(day).join(' and ')}`}</p>}
               </div>
               {(value !== undefined || year !== undefined) && (
