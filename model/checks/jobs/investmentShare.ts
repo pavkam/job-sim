@@ -1,4 +1,5 @@
 import { check, type Check } from '../../kit/check';
+import * as from from '../../sources';
 
 export const investmentShare: readonly Check[] = [
   check(
@@ -3352,5 +3353,19 @@ export const investmentShare: readonly Check[] = [
     JOR: 'farming',
     PRT: 'farming factory knowledge executive',
     'TUR USA': 'factory trades services office knowledge executive care',
+  }),
+  check(
+    'recalculated',
+    'agrees',
+    'lead',
+    '2027-01-02',
+    'Guam, 40 rounds fitting jobs by industry and group, ending with industries. Divided each industry’s value added by the fitted wage weights and limited farming to agricultural output. The investment distribution is assumed to follow these output shares. Compared at six decimals.',
+    from.teamLabourGroups,
+  ).with(['value', 'off', 'year', 'saw', 'sawYear'], {
+    GUM: {
+      trades: [0.1389885108515843, -0.0003519331858603536, 2025, 0.138989, 2025],
+      office: [0.08668406142632137, 0.00007086235218611847, 2025, 0.086684, 2025],
+      care: [0.06856270601491392, -0.0004287809548642052, 2025, 0.068563, 2025],
+    },
   }),
 ];

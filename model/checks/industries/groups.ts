@@ -1,4 +1,5 @@
 import { check, type Check } from '../../kit/check';
+import * as from from '../../sources';
 
 export const groups: readonly Check[] = [
   check(
@@ -2643,6 +2644,21 @@ export const groups: readonly Check[] = [
       'insurance.care': [0.01017, 161],
       'social_care.knowledge': [0.09908, 161],
       'social_care.care': [0.90092, 161],
+    },
+  }),
+  check(
+    'recalculated',
+    'agrees',
+    'lead',
+    '2027-01-02',
+    'Bhutan BA:625, 2024. Used two-digit occupations and major groups by ISIC division. Assigned care jobs in groups 2, 3 and 5 to four social industries first, in proportion to places in each. The order is an assumption. Compared at six decimals.',
+    from.workSurveys,
+  ).with(['value', 'off', 'year', 'saw', 'sawYear'], {
+    BTN: {
+      'public_admin.care': [0.4640746215317656, -0.0000815532477327352, 2024, 0.464075, 2024],
+      'education.care': [0.6272617743428335, -0.000035974946110961525, 2024, 0.627262, 2024],
+      'health.care': [0.4204109161484736, -0.000019945131402021588, 2024, 0.420411, 2024],
+      'social_care.care': [0.7462755881296601, -0.000055190082481892944, 2024, 0.746276, 2024],
     },
   }),
   check(

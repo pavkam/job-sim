@@ -20,3 +20,11 @@ For 27 places use the ratio of M69 to M69 plus M70 from [Eurostat business stati
 - **Four** entries in Russia and Saudi Arabia divide mining and utilities. The 2019–21 mean of oil, gas, coal and mineral rents and an earlier utilities output weight of 1.847973 times employment together exceed the available total. Scaling both down proportionately reproduces the recorded shares. The total is the 2024 UN mining, manufacturing and utilities branch less manufacturing.
 
 Keep the year of the division weights alongside the total. The 95% limit on [mining exports](checking_amounts.md) is a separate constraint and cannot validate the amount mined.
+
+## Replaying the January register
+
+Use `node scripts/data/renew_industries.mjs --verify` with the archived UN, Eurostat, ILO and World Bank releases. The [reader](../../scripts/data/lib/industry-checks.mjs) computes **448** historical shares, including every industry in the groups needed to reconcile them. The 73 manufacturing totals changed by at most 0.00000497 of GDP after rounding. For Kuwait the sum of the UN branches exceeds GDP. The original calculation scaled every branch down in the same proportion before assigning output to hotels.
+
+The [starting values](../../scripts/sources/industry-bases.json) preserve the earlier accounts. Each vector follows the industry names alongside it. They come from the editions immediately before the food adjustment, before the split of M69 and M70 and before the enlargement of the professional services sample. For each industry the output weight is the median of value added as a share of GDP divided by the employment share across reporting countries in Eurostat and OECD. The professional weights distinguish the six initial observations from the 33 with business statistics. The later January register supplies revised employment in DR Congo and Luxembourg. Archived results serve only as comparisons.
+
+Of the 337 factory shares, 300 still have the same value and method. Of 111 business services and other shares, 96 still do. The other **52** have been replaced. Thirty come from the [new accounts](industry_footnotes.md) and 22 from balancing the entire employment split in DR Congo and Luxembourg. These newer estimates need a different reader. The historical comparison cannot count for them.

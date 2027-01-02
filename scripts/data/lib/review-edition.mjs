@@ -43,6 +43,10 @@ export function reviewOf({ rows }, reviewer, date, indicators) {
     return other.length ? 'expired' : 'open';
   };
   const checks = [];
+  const needsReader = [];
+  const eligible = fact =>
+    !samePerson({ ...fact, checked_by: reviewer }) &&
+    !history(fact).some(r => r.cells.checked_by === reviewer && r.cells.own === 'yes');
   const corrected = new Map();
   const done = new Set();
   const sources = [];
@@ -85,12 +89,13 @@ export function reviewOf({ rows }, reviewer, date, indicators) {
         'Missing replacement details ' + id,
       );
       corrected.set(id, { ...fact, ...options.replacement });
-    } else {
-      assert(
-        !samePerson(c) &&
-          !history(fact).some(r => r.cells.checked_by === reviewer && r.cells.own === 'yes'),
-        'Ineligible reviewer on ' + id,
-      );
+    } else if (!eligible(fact)) {
+      if (!options.auditOnlyIfOwn) {
+        throw new Error('Ineligible reviewer on ' + id);
+      }
+      done.add(id);
+      needsReader.push(c);
+      return;
     }
     done.add(id);
     checks.push(c);
@@ -125,7 +130,11 @@ export function reviewOf({ rows }, reviewer, date, indicators) {
     history,
     state,
     checks,
+    needsReader,
+    eligible,
     add,
+    audit: (fact, second, note, options = {}) =>
+      add(fact, second, note, { ...options, auditOnlyIfOwn: true }),
     sources,
     compare,
     save: async () => {

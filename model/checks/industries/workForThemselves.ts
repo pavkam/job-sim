@@ -5953,6 +5953,33 @@ export const workForThemselves: readonly Check[] = [
     .own()
     .with(['value', 'year', 'saw'], { ALB: { public_admin: [0, 2024, 0.002116] } }),
   check(
+    'recalculated',
+    'agrees',
+    'lead',
+    '2027-01-02',
+    'ILOSTAT, BA:{a}, {b}, both sexes, O84 U99. Reconstructed 2 missing status cells from total employment less unknown status and the reported class. Added the division counts before taking the self-employed share. Compared at four significant digits.',
+    from.ilostatStatusKind,
+  ).with(['value', 'off', 'year', 'saw', 'sawYear', 'a', 'b'], {
+    ARG: {
+      public_admin: [0.00020444588010889346, 0.02244623722771344, 2025, 0.0002044, 2025, 150, 2025],
+    },
+    IDN: {
+      public_admin: [
+        0.000014762726084998912, 0.018469410561738897, 2024, 0.00001476, 2024, 510, 2024,
+      ],
+    },
+    LKA: {
+      public_admin: [
+        0.0007404336635726591, 0.004546673778915711, 2025, 0.0007404, 2025, 1359, 2025,
+      ],
+    },
+    PHL: {
+      public_admin: [
+        0.0000019978243692146317, -0.00879032959801851, 2025, 0.000001998, 2025, 629, 2025,
+      ],
+    },
+  }),
+  check(
     'second_source',
     'differs_open',
     'researcher-2',
@@ -7048,6 +7075,26 @@ export const workForThemselves: readonly Check[] = [
       CHE: { public_admin: [0, null, 2025, 0.0002916, '205,790', '205,730', 2024, 60, '0.00'] },
     }),
   check(
+    'recalculated',
+    'agrees',
+    'lead',
+    '2027-01-02',
+    'ILOSTAT, BA:13362, 2025, both sexes, Q86. Reconstructed 1 missing status cells from total employment less unknown status and the reported class. Added the division counts before taking the self-employed share. Compared at four significant digits.',
+    from.ilostatStatusKind,
+  ).with(['value', 'off', 'year', 'saw', 'sawYear'], {
+    BLR: { health: [0.0005320681282373553, -0.005989806924389107, 2025, 0.0005321, 2025] },
+  }),
+  check(
+    'recalculated',
+    'agrees',
+    'lead',
+    '2027-01-02',
+    'ILOSTAT, BX:6355, 2025, both sexes, O84 U99. Reconstructed 2 missing status cells from total employment less unknown status and the reported class. Added the division counts before taking the self-employed share. Compared at four significant digits.',
+    from.ilostatStatusKind,
+  ).with(['value', 'off', 'year', 'saw', 'sawYear'], {
+    BRA: { public_admin: [0.00012092326050178576, 0.019239455571340436, 2025, 0.0001209, 2025] },
+  }),
+  check(
     'second_source',
     'agrees',
     'researcher-2',
@@ -7120,6 +7167,16 @@ export const workForThemselves: readonly Check[] = [
       MNE: { public_admin: [0, null, 2025, 0, '23,210', '23,210', 0, '0.00'] },
       POL: { public_admin: [0, null, 2025, 0, '1,240,500', '1,240,500', 0, '0.00'] },
     }),
+  check(
+    'recalculated',
+    'agrees',
+    'lead',
+    '2027-01-02',
+    'ILOSTAT, BA:582, 2024, both sexes, O84. Reconstructed 1 missing status cells from total employment less unknown status and the reported class. Added the division counts before taking the self-employed share. Compared at four significant digits.',
+    from.ilostatStatusKind,
+  ).with(['value', 'off', 'year', 'saw', 'sawYear'], {
+    EGY: { public_admin: [0.0009648437628740495, 0.0045359529487365435, 2024, 0.0009648, 2024] },
+  }),
   check(
     'second_source',
     'agrees',
@@ -7209,6 +7266,26 @@ export const workForThemselves: readonly Check[] = [
       IND: { construction: [0.8937, -84.22, 2025, 0.141] },
     }),
   check(
+    'recalculated',
+    'agrees',
+    'lead',
+    '2027-01-02',
+    'ILOSTAT, BA:706, 2025, both sexes, K65. Reconstructed 1 missing status cells from total employment less unknown status and the reported class. Added the division counts before taking the self-employed share. Compared at four significant digits.',
+    from.ilostatStatusKind,
+  ).with(['value', 'off', 'year', 'saw', 'sawYear'], {
+    ISR: { insurance: [0.0007809051709503171, 0.0006621782964622014, 2025, 0.0007809, 2025] },
+  }),
+  check(
+    'recalculated',
+    'agrees',
+    'lead',
+    '2027-01-02',
+    'ILOSTAT, BA:682, 2025, both sexes, K64 K66. Reconstructed 2 missing status cells from total employment less unknown status and the reported class. Added the division counts before taking the self-employed share. Compared at four significant digits.',
+    from.ilostatStatusKind,
+  ).with(['value', 'off', 'year', 'saw', 'sawYear'], {
+    JOR: { banking: [0.000530160226201697, -0.007501659430964036, 2025, 0.0005302, 2025] },
+  }),
+  check(
     'second_source',
     'agrees',
     'lead',
@@ -7222,6 +7299,16 @@ export const workForThemselves: readonly Check[] = [
       NLD: { public_admin: [0.01225, -100, 2025, 0, '684,000', '684,000', 1.22] },
     }),
   check(
+    'recalculated',
+    'agrees',
+    'lead',
+    '2027-01-02',
+    'ILOSTAT, BA:571, 2025, both sexes, D E. Reconstructed 2 missing status cells from total employment less unknown status and the reported class. Added the division counts before taking the self-employed share. Compared at four significant digits.',
+    from.ilostatStatusKind,
+  ).with(['value', 'off', 'year', 'saw', 'sawYear'], {
+    MDA: { utilities: [0.0015616341746007157, -0.023420320056610766, 2025, 0.001562, 2025] },
+  }),
+  check(
     'second_source',
     'agrees',
     'lead',
@@ -7234,6 +7321,48 @@ export const workForThemselves: readonly Check[] = [
       NOR: { public_admin: [0.00102, -100, 2025, 0, '215,000', '215,000', 0, '0.10'] },
       SVN: { public_admin: [0.004084, -61.92, 2025, 0.001555, '51,450', '51,370', 80, 0.41] },
     }),
+  check(
+    'recalculated',
+    'agrees',
+    'lead',
+    '2027-01-02',
+    'ILOSTAT, BA:629, 2025, both sexes, D35 E36 E37 E38 E39. Reconstructed 5 missing status cells from total employment less unknown status and the reported class. Added the division counts before taking the self-employed share. Compared at four significant digits.',
+    from.ilostatStatusKind,
+  ).with(['value', 'off', 'year', 'saw', 'sawYear'], {
+    PHL: { utilities: [0.0010249440810895238, -0.0054555034610936914, 2025, 0.001025, 2025] },
+  }),
+  check(
+    'recalculated',
+    'agrees',
+    'lead',
+    '2027-01-02',
+    'ILOSTAT, BA:629, 2025, both sexes, Q87 Q88. Reconstructed 2 missing status cells from total employment less unknown status and the reported class. Added the division counts before taking the self-employed share. Compared at four significant digits.',
+    from.ilostatStatusKind,
+  ).with(['value', 'off', 'year', 'saw', 'sawYear'], {
+    PHL: { social_care: [0.0007217238890607552, 0.0033101095683996107, 2025, 0.0007217, 2025] },
+  }),
+  check(
+    'recalculated',
+    'agrees',
+    'lead',
+    '2027-01-02',
+    'ILOSTAT, BA:696, 2024, both sexes, S T. Reconstructed 2 missing status cells from total employment less unknown status and the reported class. Added the division counts before taking the self-employed share. Compared at four significant digits.',
+    from.ilostatStatusKind,
+  ).with(['value', 'off', 'year', 'saw', 'sawYear'], {
+    QAT: {
+      personal_household: [0.00017143928638397058, 0.02292087746242899, 2024, 0.0001714, 2024],
+    },
+  }),
+  check(
+    'recalculated',
+    'agrees',
+    'lead',
+    '2027-01-02',
+    'ILOSTAT, BA:475, 2021, both sexes, B05 B06 B07 B08 B09. Reconstructed 5 missing status cells from total employment less unknown status and the reported class. Added the division counts before taking the self-employed share. Compared at four significant digits.',
+    from.ilostatStatusKind,
+  ).with(['value', 'off', 'year', 'saw', 'sawYear'], {
+    UKR: { mining: [0.00048369610541239126, -0.0008051659311059112, 2021, 0.0004837, 2021] },
+  }),
   check(
     'second_source',
     'no_second_source',

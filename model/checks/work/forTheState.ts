@@ -224,6 +224,28 @@ export const forTheState: readonly Check[] = [
   check(
     'recalculated',
     'agrees',
+    'lead',
+    '2027-01-02',
+    'OECD national accounts {a}, EMP in thousands of persons. Table 3, S13 alone, divided by whole economy S1. Compared at four decimal places.',
+    from.oecdPeopleBySector,
+  ).with(['value', 'off', 'year', 'saw', 'sawYear', 'a'], {
+    AUT: [0.17301761649275485, 0.010182943788938914, 2025, 0.173, 2025, 2025],
+    BEL: [0.18542865502779673, 0.015455786298135266, 2025, 0.1854, 2025, 2025],
+    CZE: [0.17581024805359405, 0.005829382021627083, 2025, 0.1758, 2025, 2025],
+    DEU: [0.12221544095209033, 0.012635803674565516, 2025, 0.1222, 2025, 2025],
+    DNK: [0.2724191063174114, 0.007014066597443858, 2025, 0.2724, 2025, 2025],
+    EST: [0.23479778876927554, -0.0009417507344400278, 2025, 0.2348, 2025, 2025],
+    FIN: [0.25691411935953423, 0.005496052757569814, 2024, 0.2569, 2024, 2024],
+    IRL: [0.2053610713132288, -0.01895262257604058, 2025, 0.2054, 2025, 2025],
+    ITA: [0.1355497671363745, 0.03672851392952925, 2025, 0.1355, 2025, 2025],
+    LUX: [0.15692661429392607, 0.016962583764223993, 2025, 0.1569, 2025, 2025],
+    LVA: [0.2330837820017379, -0.006957528211970487, 2025, 0.2331, 2025, 2025],
+    PRT: [0.14835799422599516, -0.028305777631298934, 2025, 0.1484, 2025, 2025],
+    ROU: [0.1796472608084907, 0.026314481342248897, 2025, 0.1796, 2025, 2025],
+  }),
+  check(
+    'recalculated',
+    'agrees',
     'model-architect-1',
     '2026-12-29',
     '1 numbers worked out again from the words of the method and what it starts from, with a script of its own. All agree within half a percent or rounding.',
@@ -299,6 +321,38 @@ export const forTheState: readonly Check[] = [
     .own()
     .of({ 'BGR BHR CYP IND ISL KWT MLT NOR OMN PNG QAT RUS SAU UZB WLD': 'whole' }),
   check(
+    'recalculated',
+    'agrees',
+    'lead',
+    '2027-01-02',
+    'Median of {a} measured labour surveys with matching income and region. Excluded the OECD government accounts, which can omit public enterprises. Donor years vary. Compared at six decimal places.',
+    from.workSurveys,
+  ).with(['value', 'off', 'year', 'saw', 'sawYear', 'a'], {
+    BGR: [0.2309115, 0.0002165336428161524, 2025, 0.230911, 2025, 8],
+    CYP: [0.2309115, 0.0002165336428161524, 2025, 0.230911, 2025, 8],
+    IND: [0.1018985, -0.0004906819497718651, 2025, 0.101899, 2025, 10],
+    ISL: [0.2309115, 0.0002165336428161524, 2025, 0.230911, 2025, 8],
+    MLT: [0.2309115, 0.0002165336428161524, 2025, 0.230911, 2025, 8],
+    NOR: [0.2309115, 0.0002165336428161524, 2025, 0.230911, 2025, 8],
+    PNG: [0.1018985, -0.0004906819497718651, 2025, 0.101899, 2025, 10],
+    RUS: [0.2309115, 0.0002165336428161524, 2025, 0.230911, 2025, 8],
+  }),
+  check(
+    'recalculated',
+    'agrees',
+    'lead',
+    '2027-01-02',
+    'Median of {a} measured labour surveys with matching income. Excluded the OECD government accounts, which can omit public enterprises. Donor years vary. Compared at six decimal places.',
+    from.workSurveys,
+  ).with(['value', 'off', 'year', 'saw', 'sawYear', 'a'], {
+    BHR: [0.202396, 0, 2025, 0.202396, 2025, 25],
+    KWT: [0.202396, 0, 2025, 0.202396, 2025, 25],
+    OMN: [0.202396, 0, 2025, 0.202396, 2025, 25],
+    QAT: [0.202396, 0, 2025, 0.202396, 2025, 25],
+    SAU: [0.202396, 0, 2025, 0.202396, 2025, 25],
+    UZB: [0.09429599999999999, -1.1102230246251565e-14, 2025, 0.094296, 2025, 42],
+  }),
+  check(
     'source_reread',
     'agrees',
     'reviewer-2',
@@ -326,6 +380,21 @@ export const forTheState: readonly Check[] = [
     .own()
     .with(['a', 'b'], { BTN: [4, 99], MNE: [2, 100] }),
   check(
+    'recalculated',
+    'agrees',
+    'lead',
+    '2027-01-02',
+    'ILOSTAT, BA:{a}, {b}. Both sexes across all ISIC 4 sections. Public employment {c} divided by {d} thousand persons. Compared at four decimal places.',
+    from.ilostatStateEmploys,
+  ).with(['value', 'off', 'year', 'saw', 'sawYear', 'a', 'b', 'c', 'd'], {
+    BTN: [
+      0.22840861521841876, 0.0037719870485064533, 2024, 0.2284, 2024, 625, 2024, 84.574, 370.275,
+    ],
+    MNE: [
+      0.31141240671259046, 0.003984172315485424, 2020, 0.3114, 2020, 14129, 2020, 68.308, 219.349,
+    ],
+  }),
+  check(
     'source_reread',
     'agrees',
     'reviewer-2',
@@ -347,6 +416,29 @@ export const forTheState: readonly Check[] = [
   )
     .own()
     .with(['value', 'off', 'year'], { DEU: [0.12, -1.8, 2024] }),
+  check(
+    'recalculated',
+    'agrees',
+    'lead',
+    '2027-01-02',
+    'OECD national accounts 2025, EMP in thousands of persons. Table 3, S13 plus reported public enterprises, divided by whole economy S1. Compared at four decimal places.',
+    from.oecdPeopleBySector,
+  ).with(['value', 'off', 'year', 'saw', 'sawYear'], {
+    HRV: [0.2924912167052638, -0.0030028358072420325, 2025, 0.2925, 2025],
+    SVN: [0.23116337658000394, -0.015840579583070724, 2025, 0.2312, 2025],
+  }),
+  check(
+    'recalculated',
+    'agrees',
+    'lead',
+    '2027-01-02',
+    'OECD national accounts 2025, EMP in thousands of persons. Table 3, S13 alone, divided by Table 7 total employment. Compared at four decimal places.',
+    from.oecdPeopleBySector,
+  ).with(['value', 'off', 'year', 'saw', 'sawYear'], {
+    HUN: [0.19168011977566293, -0.010370487395450212, 2025, 0.1917, 2025],
+    NLD: [0.12816058675931288, -0.030743557478252193, 2025, 0.1282, 2025],
+    SWE: [0.28884388807069217, 0.015196700378172778, 2025, 0.2888, 2025],
+  }),
   check(
     'recalculated',
     'agrees',
