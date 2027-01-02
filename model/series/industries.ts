@@ -114,7 +114,20 @@ export const workForThemselves = {
   ilostatStatusKindStatusByRest: measures(
     'share',
     from.ilostatStatusKind,
-    'EMP_TEMP_SEX_STE_ECO_NB_A; sex=SEX_T; STE_AGGREGATE_SLF over SLF and EES, ISIC rev. 4 B, {year}',
+    words(
+      'EMP_TEMP_SEX_STE_ECO_NB_A; sex=SEX_T; STE_AGGREGATE_SLF over SLF and EES, ISIC rev. 4 ',
+      { mining: 'B,', utilities: 'D E,' },
+      ' {year}',
+    ),
     { error: noneKnown, note: note.sectorSelfEmployedShare11, method: method.statusByRest },
+  ),
+  eurostatNamaEmp: measures(
+    'share',
+    from.eurostatNamaEmp,
+    'Eurostat nama_10_a64_e, THS_PER, EMP_DC, SAL_DC and SELF_DC, NACE O U, {year}',
+    {
+      error: noneKnown,
+      note: 'Employment and pay both cover public administration alone. The domestic accounts count 217,770 people at work and 217,770 employees in {year}. They report 0 people working for themselves. The labour survey gives 0.00% for O in 2025. It uses a different way of counting workers.',
+    },
   ),
 };

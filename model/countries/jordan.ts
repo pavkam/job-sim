@@ -125,7 +125,7 @@ export const jordan = countryModel({
       2019,
       {
         at: 'EMP_TEMP_SEX_ECO_EST_NB, BA:682, making, building, mines and power, and market services, 2019',
-        note: 'Everyone at work, by the size of the place where they work, so a branch of a large company can count as small. Without farms and the state. 24% did not know the size and are left out',
+        note: 'Workers by the size of their workplace, outside farming and government. A branch of a large company can be small. We exclude 305,218 with unknown size. The shares cover 956,784 with a known size.',
       },
     ),
     payWhereTheyCameFrom: estimatedBy(method.migrantsHome),

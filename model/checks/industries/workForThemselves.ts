@@ -1215,7 +1215,6 @@ export const workForThemselves: readonly Check[] = [
       legal_account: [0.2756, 0],
       prof_other: [0.2756, 0],
       admin_support: [0.1576, 0],
-      public_admin: [0.007, 0],
       education: [0.0483, 0],
       health: [0.0585, 0],
       social_care: [0.0585, 0],
@@ -1258,7 +1257,6 @@ export const workForThemselves: readonly Check[] = [
       mfg_metal: [0.3797, 0],
       mfg_elec_veh: [0.0762, 0],
       utilities: [0.2774, 0],
-      construction: [0.8937, 0],
       wholesale: [0.6101, 0],
       retail: [0.7235, 0],
       transport: [0.6659, 0],
@@ -3158,7 +3156,6 @@ export const workForThemselves: readonly Check[] = [
       legal_account: [0.2499, 0],
       prof_other: [0.2491, 0],
       admin_support: [0.1245, 0],
-      public_admin: [0.002865, 0],
       education: [0.04085, 0],
       health: [0.06405, 0],
       social_care: [0.07101, 0],
@@ -3462,7 +3459,6 @@ export const workForThemselves: readonly Check[] = [
       mfg_metal: [0.5028, 0],
       mfg_elec_veh: [0.4471, 0],
       utilities: [0.1802, 0],
-      construction: [0.3278, 0],
       wholesale: [0.6185, 0],
       retail: [0.8113, 0],
       transport: [0.5079, 0],
@@ -3536,7 +3532,6 @@ export const workForThemselves: readonly Check[] = [
       legal_account: [0.2499, 0],
       prof_other: [0.2491, 0],
       admin_support: [0.1245, 0],
-      public_admin: [0.002865, 0],
       education: [0.04085, 0],
       health: [0.06405, 0],
       social_care: [0.07101, 0],
@@ -3674,7 +3669,6 @@ export const workForThemselves: readonly Check[] = [
       mfg_metal: [0.5028, 0],
       mfg_elec_veh: [0.4471, 0],
       utilities: [0.1802, 0],
-      construction: [0.3278, 0],
       wholesale: [0.6185, 0],
       retail: [0.8113, 0],
       transport: [0.5079, 0],
@@ -3748,7 +3742,6 @@ export const workForThemselves: readonly Check[] = [
       legal_account: [0.2499, 0],
       prof_other: [0.2491, 0],
       admin_support: [0.1245, 0],
-      public_admin: [0.002865, 0],
       education: [0.04085, 0],
       health: [0.06405, 0],
       social_care: [0.07101, 0],
@@ -3898,7 +3891,6 @@ export const workForThemselves: readonly Check[] = [
       legal_account: [0.2499, 0],
       prof_other: [0.2491, 0],
       admin_support: [0.1245, 0],
-      public_admin: [0.002865, 0],
       education: [0.04085, 0],
       health: [0.06405, 0],
       social_care: [0.07101, 0],
@@ -4057,7 +4049,6 @@ export const workForThemselves: readonly Check[] = [
       mfg_metal: [0.5028, 0],
       mfg_elec_veh: [0.4471, 0],
       utilities: [0.1802, 0],
-      construction: [0.3278, 0],
       wholesale: [0.6185, 0],
       retail: [0.8113, 0],
       transport: [0.5079, 0],
@@ -4246,7 +4237,6 @@ export const workForThemselves: readonly Check[] = [
       mfg_process: [0.0343, 0],
       utilities: [0.04, 0],
       transport: [0.1206, 0],
-      public_admin: [0.2385, 0],
       arts_sport: [0.3144, 0],
       personal_household: [0.2805, 0],
     },
@@ -4325,7 +4315,6 @@ export const workForThemselves: readonly Check[] = [
       insurance: [0.035, 0],
       real_estate: [0.1179, 0],
       prof_other: [0.1949, 0],
-      public_admin: [0.009, 0],
       social_care: [0.0152, 0],
       arts_sport: [0.029, 0],
       personal_household: [0.3829, 0],
@@ -4443,7 +4432,6 @@ export const workForThemselves: readonly Check[] = [
       transport: [0.106, 0],
       info_comms: [0.1461, 0],
       insurance: [0.0056, 0],
-      public_admin: [0, null],
       arts_sport: [0.1538, 0],
     },
     CHL: {
@@ -4519,7 +4507,6 @@ export const workForThemselves: readonly Check[] = [
       banking: [0.0392, 0],
       prof_other: [0.1704, 0],
       admin_support: [0.2128, 0],
-      public_admin: [0.0097, 0],
       social_care: [0.0765, 0],
       arts_sport: [0.1642, 0],
       personal_household: [0.1387, 0],
@@ -4538,7 +4525,6 @@ export const workForThemselves: readonly Check[] = [
       info_comms: [0.2405, 0],
       prof_other: [0.4355, 0],
       admin_support: [0.1382, 0],
-      public_admin: [0.0029, 0],
       social_care: [0.0221, 0],
       arts_sport: [0.2515, 0],
     },
@@ -4566,7 +4552,7 @@ export const workForThemselves: readonly Check[] = [
       arts_sport: [0.0747, 0],
       personal_household: [0.0966, 0],
     },
-    DNK: { mining: [0, null], utilities: [0.0082, 0], public_admin: [0.0061, 0] },
+    DNK: { mining: [0, null], utilities: [0.0082, 0] },
     DOM: {
       agri: [0.7763, 0],
       mfg_food: [0.1201, 0],
@@ -4640,12 +4626,7 @@ export const workForThemselves: readonly Check[] = [
       admin_support: [0.0406, 0],
       arts_sport: [0.3412, 0],
     },
-    FIN: {
-      mining: [0.0664, 0],
-      utilities: [0.037, 0],
-      public_admin: [0.0009, 0],
-      personal_household: [0.2561, 0],
-    },
+    FIN: { mining: [0.0664, 0], utilities: [0.037, 0], personal_household: [0.2561, 0] },
     FJI: {
       mining: [0.0158, 0],
       mfg_food: [0.0742, 0],
@@ -4670,7 +4651,6 @@ export const workForThemselves: readonly Check[] = [
       utilities: [0.0122, 0],
       transport: [0.1057, 0],
       info_comms: [0.1675, 0],
-      public_admin: [0.0005, 0],
       arts_sport: [0.2299, 0],
     },
     GAB: {
@@ -4769,7 +4749,6 @@ export const workForThemselves: readonly Check[] = [
       utilities: [0.0486, 0],
       transport: [0.2728, 0],
       info_comms: [0.0981, 0],
-      public_admin: [0.0041, 0],
       arts_sport: [0.2585, 0],
     },
     GRD: {
@@ -4873,7 +4852,6 @@ export const workForThemselves: readonly Check[] = [
       utilities: [0.0308, 0],
       banking: [0.0448, 0],
       insurance: [0.0448, 0],
-      public_admin: [0.0123, 0],
     },
     ISR: {
       agri: [0.3391, 0],
@@ -5107,7 +5085,6 @@ export const workForThemselves: readonly Check[] = [
       legal_account: [0.1592, 0],
       prof_other: [0.1592, 0],
       admin_support: [0.1319, 0],
-      public_admin: [0.0137, 0],
       education: [0.0491, 0],
     },
     LVA: {
@@ -5115,7 +5092,6 @@ export const workForThemselves: readonly Check[] = [
       utilities: [0.0327, 0],
       banking: [0.0786, 0],
       insurance: [0.0786, 0],
-      public_admin: [0.0026, 0],
     },
     MDA: {
       mining: [0, null],
@@ -5207,7 +5183,7 @@ export const workForThemselves: readonly Check[] = [
       real_estate: [0.366, 0],
       legal_account: [0.0205, 0],
     },
-    MLT: { mining: [0.431, 0], utilities: [0.0497, 0], public_admin: [0.0159, 0] },
+    MLT: { mining: [0.431, 0], utilities: [0.0497, 0] },
     MMR: {
       mining: [0.3247, 0],
       mfg_light: [0.4937, 0],
@@ -5354,7 +5330,7 @@ export const workForThemselves: readonly Check[] = [
       admin_support: [0.3085, 0],
       arts_sport: [0.5756, 0],
     },
-    NLD: { mining: [0.0759, 0], public_admin: [0.0122, 0], personal_household: [0.3701, 0] },
+    NLD: { mining: [0.0759, 0], personal_household: [0.3701, 0] },
     NOR: {
       mining: [0.0015, 0],
       mfg_food: [0.0184, 0],
@@ -5368,7 +5344,6 @@ export const workForThemselves: readonly Check[] = [
       banking: [0.0214, 0],
       insurance: [0.0214, 0],
       real_estate: [0.0714, 0],
-      public_admin: [0.001, 0],
       education: [0.0201, 0],
     },
     NPL: {
@@ -5495,7 +5470,6 @@ export const workForThemselves: readonly Check[] = [
       utilities: [0.0339, 0],
       transport: [0.1419, 0],
       admin_support: [0.1057, 0],
-      public_admin: [0.0031, 0],
     },
     PSE: {
       mfg_food: [0.2177, 0],
@@ -5682,7 +5656,6 @@ export const workForThemselves: readonly Check[] = [
       banking: [0.0385, 0],
       insurance: [0.0385, 0],
       real_estate: [0.178, 0],
-      public_admin: [0.0041, 0],
     },
     SWE: { mining: [0, null], utilities: [0.0028, 0], public_admin: [0, null] },
     SWZ: {
@@ -5971,6 +5944,16 @@ export const workForThemselves: readonly Check[] = [
   }),
   check(
     'second_source',
+    'differs_explained',
+    'lead',
+    '2027-01-02',
+    'The domestic accounts count 68,150 people at work and 68,150 employees in 2024. They report 0 people working for themselves. Eurostat marks these figures as estimates. These counts cover administration alone. Pay includes international bodies, whose headcounts are missing. We retain the survey share.',
+    from.eurostatNamaEmp,
+  )
+    .own()
+    .with(['value', 'year', 'saw'], { ALB: { public_admin: [0, 2024, 0.002116] } }),
+  check(
+    'second_source',
     'differs_open',
     'researcher-2',
     '2026-12-31',
@@ -5981,7 +5964,6 @@ export const workForThemselves: readonly Check[] = [
       agri: [0.7778, -9.8],
       logistics: [0.0287, 271.6],
       real_estate: [0.2001, 31],
-      public_admin: [0, null],
       education: [0.0481, 160.2],
       arts_sport: [0.2381, 32],
     },
@@ -6232,7 +6214,6 @@ export const workForThemselves: readonly Check[] = [
       personal_household: [0.345, 10.7],
     },
     CHE: {
-      public_admin: [0, null],
       education: [0.0412, 22.3],
       arts_sport: [0.1482, 3.8],
       personal_household: [0.2259, -1.4],
@@ -6262,7 +6243,6 @@ export const workForThemselves: readonly Check[] = [
       logistics: [0.0197, 65.5],
       banking: [0.2304, 13],
       admin_support: [0.1091, 26.7],
-      public_admin: [0, null],
       education: [0.0348, 36.3],
       health: [0.0374, 52.4],
       social_care: [0.0204, 8.8],
@@ -6318,7 +6298,6 @@ export const workForThemselves: readonly Check[] = [
       legal_account: [0.1178, 36.7],
       prof_other: [0.1178, 36.7],
       admin_support: [0.0743, 58.7],
-      public_admin: [0.0003, 1899],
       education: [0.0209, 16.5],
       health: [0.028, 57.9],
       social_care: [0.028, 57.9],
@@ -6408,7 +6387,6 @@ export const workForThemselves: readonly Check[] = [
       mfg_food: [0.0569, 22.4],
       utilities: [0.0304, -60],
       construction: [0.2036, 10.4],
-      public_admin: [0, null],
       education: [0.0694, -10.9],
       personal_household: [0.2454, 19.2],
     },
@@ -6445,7 +6423,6 @@ export const workForThemselves: readonly Check[] = [
       transport: [0.2987, -8.7],
       logistics: [0.0887, 21.3],
       admin_support: [0.1223, 36.5],
-      public_admin: [0, null],
       education: [0.0748, 17.9],
       health: [0.2332, -9.4],
       social_care: [0.0536, 88.5],
@@ -6535,7 +6512,6 @@ export const workForThemselves: readonly Check[] = [
       utilities: [0.0006, 4817.1],
       banking: [0.0058, 669.9],
       insurance: [0.0058, 669.9],
-      public_admin: [0.0001, 18452.2],
       education: [0.0282, -18.7],
       health: [0.039, 112.2],
       social_care: [0.039, 112.2],
@@ -6640,7 +6616,6 @@ export const workForThemselves: readonly Check[] = [
       insurance: [0.001, 3203.4],
       legal_account: [0.1322, 20.4],
       prof_other: [0.1322, 20.4],
-      public_admin: [0, null],
       education: [0.0634, -22.5],
       health: [0.1357, 18.1],
       social_care: [0.1357, 18.1],
@@ -6658,7 +6633,6 @@ export const workForThemselves: readonly Check[] = [
       transport: [0.0888, -9.8],
       logistics: [0.0888, -9.8],
       admin_support: [0.0673, 61.1],
-      public_admin: [0.0004, 585.7],
       education: [0.0256, 29.2],
       health: [0.0333, 140.4],
       social_care: [0.0333, 140.4],
@@ -6678,7 +6652,6 @@ export const workForThemselves: readonly Check[] = [
       logistics: [0.1002, 15.3],
       hotels: [0.1187, 7.7],
       food_service: [0.1187, 7.7],
-      public_admin: [0, null],
       education: [0.0998, 11.9],
       health: [0.1427, -25],
       social_care: [0.1427, -25],
@@ -6708,7 +6681,6 @@ export const workForThemselves: readonly Check[] = [
       legal_account: [0.0732, 40.2],
       prof_other: [0.0732, 40.2],
       admin_support: [0.0305, 89.5],
-      public_admin: [0, null],
       education: [0.0126, 60.4],
       health: [0.0333, -7.5],
       social_care: [0.0333, -7.5],
@@ -6748,7 +6720,6 @@ export const workForThemselves: readonly Check[] = [
       mining: [0.0934, -41.9],
       utilities: [0.0051, 559.5],
       info_comms: [0.0845, 28.3],
-      public_admin: [0, null],
       education: [0.0641, -35.3],
       arts_sport: [0.2848, -4.8],
       personal_household: [0.3249, 2.5],
@@ -6814,7 +6785,6 @@ export const workForThemselves: readonly Check[] = [
       banking: [0.0545, -29.3],
       insurance: [0.0545, -29.3],
       admin_support: [0.1812, -18.1],
-      public_admin: [0.0016, 159.4],
       education: [0.0892, -45.1],
       health: [0.0864, -54.9],
       social_care: [0.0864, -54.9],
@@ -6841,14 +6811,73 @@ export const workForThemselves: readonly Check[] = [
     },
   }),
   check(
+    'source_reread',
+    'agrees',
+    'researcher-2',
+    '2026-12-31',
+    'The same table read again, within 2 points. An empty cell is worked out from the total of the ILO',
+    from.ilostatStatusKind,
+  ).with(['value', 'off', 'saw'], {
+    AUT: { public_admin: [0.2385, 0, 0.2385] },
+    BIH: { public_admin: [0.009, 0, 0.009001] },
+    CHE: { public_admin: [0, null, 0] },
+    CYP: { public_admin: [0.0097, 0, 0.009674] },
+    CZE: { public_admin: [0.0029, 0, 0.002866] },
+    DNK: { public_admin: [0.0061, 0, 0.006102] },
+    FIN: { public_admin: [0.0009, 0, 0.0009473] },
+    FRA: { public_admin: [0.0005, 0, 0.000463] },
+    GRC: { public_admin: [0.0041, 0, 0.004065] },
+    ISL: { public_admin: [0.0123, 0, 0.01227] },
+    LUX: { public_admin: [0.0137, 0, 0.01371] },
+    LVA: { public_admin: [0.0026, 0, 0.002636] },
+    MLT: { public_admin: [0.0159, 0, 0.01588] },
+    NLD: { public_admin: [0.0122, 0, 0.01225] },
+    NOR: { public_admin: [0.001, 0, 0.00102] },
+    PRT: { public_admin: [0.0031, 0, 0.003143] },
+    SVN: { public_admin: [0.0041, 0, 0.004084] },
+  }),
+  check(
+    'second_source',
+    'differs_open',
+    'researcher-2',
+    '2026-12-31',
+    'The national accounts say something else, and we did not find out why',
+    from.oecdAccountsByIndustry,
+  ).with(['value', 'saw'], { AUT: { public_admin: [0, 0.2385] } }),
+  check(
     'range',
     'differs_open',
     'researcher-2',
     '2026-12-31',
     'Nobody can work for themselves as a public authority, so the survey probably counts some people in the wrong place',
-  ).of({
-    'AUT BDI BFA BGD BWA CIV COL GRD LAO LBR MLI MWI NAM SEN SOM SWZ TJK TLS': 'public_admin',
-  }),
+  ).with(['saw'], { AUT: { public_admin: [0.2385] } }),
+  check(
+    'second_source',
+    'differs_explained',
+    'lead',
+    '2027-01-02',
+    'Employment and pay both cover public administration alone. The domestic accounts count 281,610 people at work and 281,610 employees in 2025. They report 0 people working for themselves. The labour survey gives 23.85% for O84 + U99 in 2025. It uses a different way of counting workers. The Austrian survey changed in 2021. Its public administration figures rose sharply at that point. The reason is uncertain.',
+    from.ilostatStatusKind,
+  )
+    .own()
+    .with(['value', 'off', 'year', 'saw'], { AUT: { public_admin: [0.2385, -100, 2025, 0] } }),
+  check(
+    'range',
+    'differs_open',
+    'researcher-2',
+    '2026-12-31',
+    'Nobody can work for themselves as a public authority, so the survey probably counts some people in the wrong place',
+  ).of({ 'BDI BFA BGD BWA CIV COL GRD LAO LBR MLI MWI NAM SEN SOM SWZ TJK TLS': 'public_admin' }),
+  check(
+    'second_source',
+    'differs_explained',
+    'lead',
+    '2027-01-02',
+    'The domestic accounts count 465,300 people at work and 465,300 employees in 2025. They report 0 people working for themselves. These figures are provisional. These counts cover administration alone. Pay includes international bodies, whose headcounts are missing. We retain the survey share.',
+    from.eurostatNamaEmp,
+  )
+    .own()
+    .with(['value', 'year', 'saw'], { BEL: { public_admin: [0, 2025, 0.004319] } }),
   check(
     'second_source',
     'differs_open',
@@ -6975,6 +7004,238 @@ export const workForThemselves: readonly Check[] = [
   }),
   check(
     'second_source',
+    'agrees',
+    'lead',
+    '2027-01-02',
+    'Employment and pay both cover public administration alone. The domestic accounts count {a} people at work and {b} employees in {c}. They report {d} people working for themselves. The labour survey gives {e}% for O in 2025. It uses a different way of counting workers.',
+    from.ilostatStatusKind,
+  )
+    .own()
+    .with(['value', 'off', 'year', 'saw', 'a', 'b', 'c', 'd', 'e'], {
+      BGR: { public_admin: [0, null, 2025, 0, '217,770', '217,770', 2024, 0, '0.00'] },
+      IRL: {
+        public_admin: [0.01122, -0.18, 2025, 0.0112, '148,160', '146,500', 2025, '1,660', 1.12],
+      },
+      LVA: { public_admin: [0.002636, -82.5, 2025, 0.0004613, '65,030', '65,000', 2025, 30, 0.26] },
+      SWE: { public_admin: [0, null, 2025, 0, '265,000', '265,000', 2025, 0, '0.00'] },
+    }),
+  check(
+    'recalculated',
+    'agrees',
+    'researcher-2',
+    '2026-12-31',
+    'Worked out again by its own rule from the numbers of today, with other code. This says that the sum is right, not that the guess is',
+  ).with(['value', 'off', 'saw'], {
+    BHR: { public_admin: [0.002865, 0, 0.002865] },
+    HTI: { construction: [0.3278, 0, 0.3278] },
+    KWT: { public_admin: [0.002865, 0, 0.002865] },
+    NIC: { construction: [0.3278, 0, 0.3278] },
+    OMN: { public_admin: [0.002865, 0, 0.002865] },
+    SAU: { public_admin: [0.002865, 0, 0.002865] },
+    VEN: { construction: [0.3278, 0, 0.3278] },
+  }),
+  check(
+    'second_source',
+    'agrees',
+    'lead',
+    '2027-01-02',
+    'Employment and pay both cover public administration alone. The domestic accounts count {a} people at work and {b} employees in {c}. They report {d} people working for themselves. The labour survey gives {e}% for O84 + U99 in 2025. It uses a different way of counting workers.',
+    from.ilostatStatusKind,
+  )
+    .own()
+    .with(['value', 'off', 'year', 'saw', 'a', 'b', 'c', 'd', 'e'], {
+      BIH: { public_admin: [0.009001, -100, 2025, 0, '85,890', '85,890', 2023, 0, '0.90'] },
+      CHE: { public_admin: [0, null, 2025, 0.0002916, '205,790', '205,730', 2024, 60, '0.00'] },
+    }),
+  check(
+    'second_source',
+    'agrees',
+    'researcher-2',
+    '2026-12-31',
+    'National accounts, within 5 points',
+    from.oecdAccountsByIndustry,
+  ).with(['value', 'off', 'saw'], {
+    CHE: { public_admin: [0, null, 0] },
+    CZE: { public_admin: [0, null, 0.002866] },
+    DNK: { public_admin: [0.0003, 1899, 0.006102] },
+    FRA: { public_admin: [0, null, 0.000463] },
+    GRC: { public_admin: [0, null, 0.004065] },
+    ISL: { public_admin: [0.0001, 18452.2, 0.01227] },
+    LUX: { public_admin: [0, null, 0.01371] },
+    LVA: { public_admin: [0.0004, 585.7, 0.002636] },
+    NLD: { public_admin: [0, null, 0.01225] },
+    NOR: { public_admin: [0, null, 0.00102] },
+    PRT: { public_admin: [0, null, 0.003143] },
+    SVN: { public_admin: [0.0016, 159.4, 0.004084] },
+  }),
+  check(
+    'second_source',
+    'agrees',
+    'lead',
+    '2027-01-02',
+    'Employment and pay both cover public administration and international bodies. The domestic accounts count {a} people at work and {b} employees in 2025. They report 0 people working for themselves. The labour survey gives {c}% for O84 + U99 in {d}. It uses a different way of counting workers.',
+    from.ilostatStatusKind,
+  )
+    .own()
+    .with(['value', 'off', 'year', 'saw', 'a', 'b', 'c', 'd'], {
+      CYP: { public_admin: [0.009674, -100, 2024, 0, '36,960', '36,960', 0.97, 2024] },
+      ITA: { public_admin: [0, null, 2020, 0, '1,220,700', '1,220,700', '0.00', 2020] },
+      SVK: { public_admin: [0, null, 2024, 0, '170,120', '170,120', '0.00', 2024] },
+    }),
+  check(
+    'second_source',
+    'agrees',
+    'lead',
+    '2027-01-02',
+    'Employment and pay both cover public administration and international bodies. The domestic accounts count 327,840 people at work and 327,840 employees in 2025. They report 0 people working for themselves. The labour survey gives 0.29% for O84 in 2024. It uses a different way of counting workers.',
+    from.ilostatStatusKind,
+  )
+    .own()
+    .with(['value', 'off', 'year', 'saw'], { CZE: { public_admin: [0.002866, -100, 2024, 0] } }),
+  check(
+    'second_source',
+    'agrees',
+    'lead',
+    '2027-01-02',
+    'Employment and pay both cover public administration alone. The domestic accounts count {a} people at work and {b} employees in 2025. They report 0 people working for themselves. These figures are provisional. The labour survey gives {c}% for O in 2025. It uses a different way of counting workers.',
+    from.ilostatStatusKind,
+  )
+    .own()
+    .with(['value', 'off', 'year', 'saw', 'a', 'b', 'c'], {
+      DEU: { public_admin: [0, null, 2025, 0, '2,969,000', '2,969,000', '0.00'] },
+      ISL: { public_admin: [0.01227, -100, 2025, 0, '15,120', '15,120', 1.23] },
+    }),
+  check(
+    'second_source',
+    'agrees',
+    'lead',
+    '2027-01-02',
+    'Employment and pay both cover public administration and international bodies. The domestic accounts count {a} people at work and {b} employees in 2025. They report {c} people working for themselves. The labour survey gives {d}% for O + U in 2025. It uses a different way of counting workers.',
+    from.ilostatStatusKind,
+  )
+    .own()
+    .with(['value', 'off', 'year', 'saw', 'a', 'b', 'c', 'd'], {
+      DNK: { public_admin: [0.006102, -95.19, 2025, 0.0002935, '170,350', '170,300', 50, 0.61] },
+      MLT: { public_admin: [0.01588, -100, 2025, 0, '20,950', '20,950', 0, 1.59] },
+      MNE: { public_admin: [0, null, 2025, 0, '23,210', '23,210', 0, '0.00'] },
+      POL: { public_admin: [0, null, 2025, 0, '1,240,500', '1,240,500', 0, '0.00'] },
+    }),
+  check(
+    'second_source',
+    'agrees',
+    'lead',
+    '2027-01-02',
+    'Employment and pay both cover public administration and international bodies. The domestic accounts count {a} people at work and {b} employees in 2025. They report 0 people working for themselves. These figures are provisional. The labour survey gives 0.00% for O in 2025. It uses a different way of counting workers.',
+    from.ilostatStatusKind,
+  )
+    .own()
+    .with(['value', 'year', 'saw', 'a', 'b'], {
+      ESP: { public_admin: [0, 2025, 0, '1,745,300', '1,745,300'] },
+      HRV: { public_admin: [0, 2025, 0, '113,870', '113,870'] },
+      ROU: { public_admin: [0, 2025, 0, '422,400', '422,400'] },
+    }),
+  check(
+    'second_source',
+    'differs_explained',
+    'lead',
+    '2027-01-02',
+    'The domestic accounts count 42,700 people at work and 42,660 employees in 2025. The self-employed count is blank. The difference gives an estimated 40 people at published precision. These counts cover administration alone. Pay includes international bodies, whose headcounts are missing. We retain the survey share.',
+    from.eurostatNamaEmp,
+  )
+    .own()
+    .with(['value', 'off', 'year', 'saw'], {
+      EST: { public_admin: [0.0009368, 14.75, 2025, 0.001075] },
+    }),
+  check(
+    'second_source',
+    'agrees',
+    'lead',
+    '2027-01-02',
+    'Employment and pay both cover public administration alone. The domestic accounts count {a} people at work and {b} employees in 2025. The self-employed count is blank. The difference gives an estimated 0 people at published precision. The labour survey gives {c}% for O in 2025. It uses a different way of counting workers.',
+    from.ilostatStatusKind,
+  )
+    .own()
+    .with(['value', 'off', 'year', 'saw', 'a', 'b', 'c'], {
+      FIN: { public_admin: [0.0009473, -100, 2025, 0, '152,700', '152,700', 0.09] },
+      HUN: { public_admin: [0.007035, -100, 2025, 0, '348,350', '348,350', '0.70'] },
+      LTU: { public_admin: [0, null, 2025, 0, '101,580', '101,580', '0.00'] },
+    }),
+  check(
+    'second_source',
+    'agrees',
+    'lead',
+    '2027-01-02',
+    'Employment and pay both cover public administration and international bodies. The domestic accounts count {a} people at work and {b} employees in 2025. They report 0 people working for themselves. These figures are provisional. The labour survey gives {c}% for O84 + U99 in {d}. It uses a different way of counting workers.',
+    from.ilostatStatusKind,
+  )
+    .own()
+    .with(['value', 'off', 'year', 'saw', 'a', 'b', 'c', 'd'], {
+      FRA: { public_admin: [0.000463, -100, 2025, 0, '2,531,100', '2,531,100', 0.05, 2025] },
+      GRC: { public_admin: [0.004065, -100, 2025, 0, '402,600', '402,600', 0.41, 2025] },
+      PRT: { public_admin: [0.003143, -100, 2025, 0, '323,950', '323,950', 0.31, 2025] },
+      SRB: { public_admin: [0, null, 2019, 0, '159,410', '159,410', '0.00', 2019] },
+    }),
+  check(
+    'source_reread',
+    'agrees',
+    'researcher-2',
+    '2026-12-31',
+    'The same table read again, within 2 points',
+    from.ilostatStatusKind,
+  ).with(['value', 'off', 'saw'], {
+    HUN: { public_admin: [0.007, 0, 0.007035] },
+    IND: { construction: [0.8937, 0, 0.8937] },
+  }),
+  check(
+    'total',
+    'agrees',
+    'lead',
+    '2027-01-02',
+    'Subtracting the two paid groups from the whole gives the published self-employed share. The independently coded ILO comparison disagrees.',
+    from.mospiPlfs2025,
+  )
+    .own()
+    .with(['value', 'off', 'year', 'saw'], { IND: { construction: [0.141, 0, 2025, 0.141] } }),
+  check(
+    'second_source',
+    'differs_explained',
+    'lead',
+    '2027-01-02',
+    'India’s labour survey counts casual workers paid by someone else as hired. That leaves 14.1% working for themselves. The ILO status extract gives 89.37% after excluding workers whose status is unknown. The tables cannot tell us how individuals were classified. The OECD pay ratio for 2021 measures a share of value added, in money.',
+    from.ilostatStatusKind,
+  )
+    .own()
+    .with(['value', 'off', 'year', 'saw'], {
+      IND: { construction: [0.8937, -84.22, 2025, 0.141] },
+    }),
+  check(
+    'second_source',
+    'agrees',
+    'lead',
+    '2027-01-02',
+    'Employment and pay both cover public administration and international bodies. The domestic accounts count {a} people at work and {b} employees in 2025. They report 0 people working for themselves. These figures are provisional. The labour survey gives {c}% for O + U in 2025. It uses a different way of counting workers.',
+    from.ilostatStatusKind,
+  )
+    .own()
+    .with(['value', 'off', 'year', 'saw', 'a', 'b', 'c'], {
+      LUX: { public_admin: [0.01371, -100, 2025, 0, '33,560', '33,560', 1.37] },
+      NLD: { public_admin: [0.01225, -100, 2025, 0, '684,000', '684,000', 1.22] },
+    }),
+  check(
+    'second_source',
+    'agrees',
+    'lead',
+    '2027-01-02',
+    'Employment and pay both cover public administration and international bodies. The domestic accounts count {a} people at work and {b} employees in 2025. They report {c} people working for themselves. The labour survey gives {d}% for O in 2025. It uses a different way of counting workers.',
+    from.ilostatStatusKind,
+  )
+    .own()
+    .with(['value', 'off', 'year', 'saw', 'a', 'b', 'c', 'd'], {
+      NOR: { public_admin: [0.00102, -100, 2025, 0, '215,000', '215,000', 0, '0.10'] },
+      SVN: { public_admin: [0.004084, -61.92, 2025, 0.001555, '51,450', '51,370', 80, 0.41] },
+    }),
+  check(
+    'second_source',
     'no_second_source',
     'researcher-1',
     '2026-12-30',
@@ -6998,7 +7259,6 @@ export const workForThemselves: readonly Check[] = [
       mfg_metal: [0.26, 0],
       mfg_elec_veh: [0.114, 0],
       utilities: [0.1076, 0],
-      construction: [0.3608, 0],
       wholesale: [0.3559, 0],
       retail: [0.5873, 0],
       transport: [0.4878, 0],
@@ -7012,12 +7272,20 @@ export const workForThemselves: readonly Check[] = [
       legal_account: [0.2827, 0],
       prof_other: [0.2629, 0],
       admin_support: [0.1661, 0],
-      public_admin: [0.008522, 0],
       education: [0.05383, 0],
       health: [0.08933, 0],
       social_care: [0.06115, 0],
       arts_sport: [0.2614, 0],
       personal_household: [0.3877, 0],
     },
+  }),
+  check(
+    'recalculated',
+    'agrees',
+    'researcher-2',
+    '2026-12-31',
+    'Worked out again from the words of its method and the numbers of today, with other code. This says that the sum is right, not that the rule is',
+  ).with(['value', 'off', 'saw'], {
+    WLD: { construction: [0.3608, 0, 0.3608], public_admin: [0.008522, 0, 0.008522] },
   }),
 ];

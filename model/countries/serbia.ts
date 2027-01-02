@@ -108,7 +108,10 @@ export const serbia = countryModel({
     workplaces: by.work.workplaces.eurostatCompanySize.of(
       { large: 0.534, middle: 0.1778, small: 0.2882 },
       2024,
-      { at: 'sbs_sc_ovw, EMP_NR, B-S_X_O_S94, RS, 2024' },
+      {
+        at: 'sbs_sc_ovw, EMP_NR, B-S_X_O_S94, RS, 2024',
+        note: 'Everyone who works in a company, by the size of the whole company. Without farms and the state. The comparison survey BA:467 (2020) counts workplaces. Workers by the size of their workplace, outside farming and government. A branch of a large company can be small. We exclude 70,897 with unknown size. The shares cover 1,671,018 with a known size.',
+      },
     ),
     payWhereTheyCameFrom: estimatedBy(method.migrantsHome),
     workWhereTheyCameFrom: estimatedBy(method.migrantsHome),

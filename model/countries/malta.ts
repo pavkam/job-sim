@@ -550,18 +550,19 @@ export const malta = countryModel({
             ),
           },
         ),
-        by.industries.workForThemselves.ilostatStatusKindStatusByRest.of({ mining: 0.431 }, 2020),
+        by.industries.workForThemselves.ilostatStatusKindStatusByRest.of({ mining: 0.431 }, 2020, {
+          at: 'EMP_TEMP_SEX_STE_ECO_NB_A; sex=SEX_T; STE_AGGREGATE_SLF over SLF and EES, ISIC rev. 4 B, 2020',
+        }),
         by.industries.workForThemselves.ilostatStatusKindStatusByRest.of(
-          { utilities: 0.0497, public_admin: 0.01588 },
+          { utilities: 0.0497 },
           2025,
           {
-            at: words(
-              'EMP_TEMP_SEX_STE_ECO_NB_A; sex=SEX_T; STE_AGGREGATE_SLF over SLF and EES, ISIC rev. 4 ',
-              { utilities: 'D E,', public_admin: 'O U,' },
-              ' 2025',
-            ),
+            at: 'EMP_TEMP_SEX_STE_ECO_NB_A; sex=SEX_T; STE_AGGREGATE_SLF over SLF and EES, ISIC rev. 4 D E, 2025',
           },
         ),
+        by.industries.workForThemselves.eurostatNamaEmp.of({ public_admin: 0 }, 2025, {
+          note: 'Employment and pay both cover public administration and international bodies. The domestic accounts count 20,950 people at work and 20,950 employees in 2025. They report 0 people working for themselves. The labour survey gives 1.59% for O + U in 2025. It uses a different way of counting workers.',
+        }),
       ),
       estimatedBy(method.kindPayGroup),
     ),

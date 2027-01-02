@@ -98,13 +98,12 @@ export const lesotho = countryModel({
     ageWithoutCitizenship: estimatedBy(method.noncitizenAge),
     lowestPay: estimatedBy(method.minimumToMiddle),
     fullTimeHours: estimatedBy(method.fullTimeHoursByBands),
-    workplaces: by.work.workplaces.iloWorkplaceSize.of(
-      { large: 0.09482, middle: 0.1939, small: 0.7113 },
-      2024,
-      {
+    workplaces: withRest(
+      by.work.workplaces.iloWorkplaceSize.of({ large: 0.09482 }, 2024, {
         at: 'EMP_TEMP_SEX_ECO_EST_NB, BA:13, making, building, mines and power, and market services, 2024',
-        note: 'Everyone at work, by the size of the place where they work, so a branch of a large company can count as small. Without farms and the state. 25% did not know the size and are left out',
-      },
+        note: 'Workers by the size of their workplace, outside farming and government. A branch of a large company can be small. Reported counts are 145,565 in places with 1–4 people, 39,682 with 5–49 and 19,404 with 50 or more. Only the large share is observed. All four activities lack the 5–9 count. The earlier 71.13% used only 1–4 for the smallest band. We allocate 40.15% of the middle group to 5–9, the median of 77 surveys. Allocating none or all puts the 1–9 share between 71.13% and 90.52%, and 10–49 between 0% and 19.39%. We exclude 66,997 with unknown size. The shares cover 204,651 with a known size. ILO flags 10–19, 20–49 in mining and utilities as unreliable (U).',
+      }),
+      estimatedBy(method.workplaceSizeSplit),
     ),
     payWhereTheyCameFrom: estimatedBy(method.migrantsHome),
     workWhereTheyCameFrom: estimatedBy(method.migrantsHome),

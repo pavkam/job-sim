@@ -127,6 +127,7 @@ export const malawi = countryModel({
       2024,
       {
         at: 'EMP_TEMP_SEX_ECO_EST_NB, BA:1448, making, building, mines and power, and market services, 2024',
+        note: 'Workers by the size of their workplace, outside farming and government. A branch of a large company can be small. ILO flags 10–19 in manufacturing as unreliable (U).',
       },
     ),
     payWhereTheyCameFrom: estimatedBy(method.migrantsHome),
@@ -488,7 +489,7 @@ export const malawi = countryModel({
     paysEmployees: estimatedBy(method.fillMedian),
     workForThemselves: withRest(
       table.industries.workForThemselves.MWI,
-      estimatedBy(method.kindPayGroup),
+      estimatedBy(method.kindPayGroup, method.statusByRest),
     ),
     workers: estimatedBy(method.sectorSplitCluster),
     soldToHouseholds: estimatedBy(method.fillMedian),

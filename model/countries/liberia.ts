@@ -108,7 +108,7 @@ export const liberia = countryModel({
       2017,
       {
         at: 'EMP_TEMP_SEX_ECO_EST_NB, BA:16, making, building, mines and power, and market services, 2017',
-        note: 'Everyone at work, by the size of the place where they work, so a branch of a large company can count as small. Without farms and the state. 5% did not know the size and are left out',
+        note: 'Workers by the size of their workplace, outside farming and government. A branch of a large company can be small. We exclude 10,326 with unknown size. The shares cover 216,317 with a known size. The survey lacks these sizes in manufacturing — 20–49 (blank, U). In manufacturing the total differs from the counts shown by 521 people. We leave that difference unassigned. ILO flags 5–9, 10–19, 50 or more, unknown size in manufacturing as unreliable (U). The survey lacks these sizes in construction — 5–9 (blank, U), 10–19 (blank, U), 20–49 (blank, U). In construction the total differs from the counts shown by 1,763 people. We leave that difference unassigned. ILO flags 2–4, 50 or more, unknown size in construction as unreliable (U). The survey lacks these sizes in mining and utilities — 20–49 (blank, U). In mining and utilities the total differs from the counts shown by 594 people. We leave that difference unassigned. ILO flags 5–9, 10–19, 50 or more, unknown size in mining and utilities as unreliable (U).',
       },
     ),
     payWhereTheyCameFrom: estimatedBy(method.migrantsHome),

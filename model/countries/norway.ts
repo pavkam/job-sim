@@ -661,28 +661,19 @@ export const norway = countryModel({
           },
         ),
         by.industries.workForThemselves.ilostatStatusKindStatusByRest.of(
-          {
-            mining: 0.001476,
-            utilities: 0.007927,
-            real_estate: 0.07142,
-            public_admin: 0.00102,
-            education: 0.02013,
-          },
+          { mining: 0.001476, utilities: 0.007927, real_estate: 0.07142, education: 0.02013 },
           2025,
           {
             at: words(
               'EMP_TEMP_SEX_STE_ECO_NB_A; sex=SEX_T; STE_AGGREGATE_SLF over SLF and EES, ISIC rev. 4 ',
-              {
-                mining: 'B,',
-                utilities: 'D E,',
-                real_estate: 'L,',
-                public_admin: 'O,',
-                education: 'P,',
-              },
+              { mining: 'B,', utilities: 'D E,', real_estate: 'L,', education: 'P,' },
               ' 2025',
             ),
           },
         ),
+        by.industries.workForThemselves.eurostatNamaEmp.of({ public_admin: 0 }, 2025, {
+          note: 'Employment and pay both cover public administration and international bodies. The domestic accounts count 215,000 people at work and 215,000 employees in 2025. They report 0 people working for themselves. The labour survey gives 0.10% for O in 2025. It uses a different way of counting workers.',
+        }),
       ),
       estimatedBy(method.kindPayGroup),
     ),

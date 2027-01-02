@@ -535,18 +535,11 @@ export const lithuania = countryModel({
           2025,
         ),
         by.industries.workForThemselves.ilostatStatusKindStatusByRest.of(
-          { mining: 0, utilities: 0.002275, public_admin: 0 },
+          { mining: 0, utilities: 0.002275 },
           2025,
-          {
-            at: words(
-              'EMP_TEMP_SEX_STE_ECO_NB_A; sex=SEX_T; STE_AGGREGATE_SLF over SLF and EES, ISIC rev. 4 ',
-              { mining: 'B,', utilities: 'D E,', public_admin: 'O,' },
-              ' 2025',
-            ),
-          },
         ),
       ),
-      estimatedBy(method.kindPayGroup),
+      estimatedBy(method.kindPayGroup, method.domesticStatusResidual),
     ),
     peopleInLarge: table.industries.peopleInLarge.LTU,
     salesOfLarge: table.industries.salesOfLarge.LTU,

@@ -475,7 +475,7 @@ export const senegal = countryModel({
     paysEmployees: withRest(table.industries.paysEmployees.SEN, estimatedBy(method.kindPayGroup)),
     workForThemselves: withRest(
       table.industries.workForThemselves.SEN,
-      estimatedBy(method.kindPayGroup),
+      estimatedBy(method.kindPayGroup, method.statusByRest),
     ),
     workers: estimatedBy(method.sectorSplitOwn),
     soldToHouseholds: estimatedBy(method.fillMedian),

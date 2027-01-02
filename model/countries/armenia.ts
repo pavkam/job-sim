@@ -121,7 +121,7 @@ export const armenia = countryModel({
     workplaces: withRest(
       by.work.workplaces.iloWorkplaceSize.of({ large: 0.3016 }, 2017, {
         at: 'EMP_TEMP_SEX_ECO_EST_NB, BA:867, making, building, mines and power, and market services, 2017',
-        note: note.peopleByWorkplaceSize4,
+        note: 'Workers by the size of their workplace, outside farming and government. A branch of a large company can be small. Reported counts are 126,964 in places with 1–4 people, 103,497 with 5–49 and 99,508 with 50 or more. Only the large share is observed. We allocate 40.15% of the middle group to 5–9, the median of 77 surveys. Allocating none or all puts the 1–9 share between 38.48% and 69.84%, and 10–49 between 0% and 31.37%. We exclude 72,437 with unknown size. The shares cover 329,969 with a known size. ILO flags 1–4 in mining and utilities as unreliable (U).',
       }),
       estimatedBy(method.workplaceSizeSplit),
     ),

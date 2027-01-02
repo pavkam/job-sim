@@ -595,23 +595,18 @@ export const finland = countryModel({
           },
         ),
         by.industries.workForThemselves.ilostatStatusKindStatusByRest.of(
-          {
-            mining: 0.06645,
-            utilities: 0.03704,
-            public_admin: 0.0009473,
-            personal_household: 0.2561,
-          },
+          { mining: 0.06645, utilities: 0.03704, personal_household: 0.2561 },
           2025,
           {
             at: words(
               'EMP_TEMP_SEX_STE_ECO_NB_A; sex=SEX_T; STE_AGGREGATE_SLF over SLF and EES, ISIC rev. 4 ',
-              { mining: 'B,', utilities: 'D E,', public_admin: 'O,', personal_household: 'S T,' },
+              { mining: 'B,', utilities: 'D E,', personal_household: 'S T,' },
               ' 2025',
             ),
           },
         ),
       ),
-      estimatedBy(method.kindPayGroup),
+      estimatedBy(method.kindPayGroup, method.domesticStatusResidual),
     ),
     peopleInLarge: table.industries.peopleInLarge.FIN,
     salesOfLarge: table.industries.salesOfLarge.FIN,

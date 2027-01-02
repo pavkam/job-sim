@@ -101,6 +101,7 @@ export const djibouti = countryModel({
       2025,
       {
         at: 'EMP_TEMP_SEX_ECO_EST_NB, BA:16955, making, building, mines and power, and market services, 2025',
+        note: 'Workers by the size of their workplace, outside farming and government. A branch of a large company can be small. ILO flags 2–4, 5–9, 10–19, 20–49 in manufacturing as unreliable (U). ILO flags 1, 2–4, 5–9, 10–19, 20–49 in mining and utilities as unreliable (U).',
       },
     ),
     payWhereTheyCameFrom: estimatedBy(method.migrantsHome),

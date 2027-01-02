@@ -587,6 +587,14 @@ export const belgium = countryModel({
               { mining: 'B,', utilities: 'D E,', public_admin: 'O U,', personal_household: 'S T,' },
               ' 2025',
             ),
+            note: words(
+              'So few are in one of the two that the survey leaves the number out. It is the total less the ',
+              {
+                public_admin:
+                  'others. The domestic accounts count 465,300 people at work and 465,300 employees in 2025. They report 0 people working for themselves. These figures are provisional. These counts cover administration alone. Pay includes international bodies, whose headcounts are missing. We retain the survey share.',
+                rest: 'others',
+              },
+            ),
           },
         ),
       ),

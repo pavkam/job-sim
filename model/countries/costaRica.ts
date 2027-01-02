@@ -106,6 +106,7 @@ export const costaRica = countryModel({
       2025,
       {
         at: 'EMP_TEMP_SEX_ECO_EST_NB, BA:12883, making, building, mines and power, and market services, 2025',
+        note: 'Workers by the size of their workplace, outside farming and government. A branch of a large company can be small. We exclude 6,105 with unknown size. The shares cover 1,356,224 with a known size. ILO flags unknown size in manufacturing as unreliable (U). In mining and utilities the total differs from the counts shown by 45 people and the unknown group is blank. We leave that difference unassigned.',
       },
     ),
     payWhereTheyCameFrom: estimatedBy(method.migrantsHome),

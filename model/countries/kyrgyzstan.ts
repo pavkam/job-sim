@@ -116,7 +116,7 @@ export const kyrgyzstan = countryModel({
     workplaces: withRest(
       by.work.workplaces.iloWorkplaceSize.of({ large: 0.07116 }, 2023, {
         at: 'EMP_TEMP_SEX_ECO_EST_NB, BA:496, making, building, mines and power, and market services, 2023',
-        note: note.peopleByWorkplaceSize4,
+        note: 'Workers by the size of their workplace, outside farming and government. A branch of a large company can be small. Reported counts are 757,069 in places with 1–4 people, 736,440 with 5–49 and 114,427 with 50 or more. Only the large share is observed. We allocate 40.15% of the middle group to 5–9, the median of 77 surveys. Allocating none or all puts the 1–9 share between 47.08% and 92.88%, and 10–49 between 0% and 45.80%.',
       }),
       estimatedBy(method.workplaceSizeSplit),
     ),

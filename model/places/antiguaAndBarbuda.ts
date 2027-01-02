@@ -57,7 +57,7 @@ export const antiguaAndBarbuda = placeOnMap({
       2018,
       {
         at: 'EMP_TEMP_SEX_ECO_EST_NB, BA:16714, making, building, mines and power, and market services, 2018',
-        note: 'Everyone at work, by the size of the place where they work, so a branch of a large company can count as small. Without farms and the state. 4% did not know the size and are left out',
+        note: 'Workers by the size of their workplace, outside farming and government. A branch of a large company can be small. We exclude 1,253 with unknown size. The shares cover 28,345 with a known size. In manufacturing the total differs from the counts shown by 39 people and the unknown group is blank. We leave that difference unassigned. ILO flags 5–9, 10–19, 20–49, 50 or more in manufacturing as unreliable (U). ILO flags unknown size in construction as unreliable (U). The survey lacks these sizes in mining and utilities — 1 (blank, U), 2–4 (blank, U), 20–49 (blank, U). In mining and utilities the total differs from the counts shown by 120 people. We leave that difference unassigned. ILO flags 5–9, 10–19 in mining and utilities as unreliable (U).',
       },
     ),
     payWhereTheyCameFrom: estimatedBy(method.migrantsHome),

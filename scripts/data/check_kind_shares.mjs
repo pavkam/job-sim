@@ -102,7 +102,8 @@ function again(f) {
   }
   return { value: own / (own + staff), empty };
 }
-for (const f of facts.filter((row) => row.indicator === OWN)) {
+// The domestic accounts and the Indian survey have different definitions. Preserve their explicit comparisons.
+for (const f of facts.filter((row) => row.indicator === OWN && row.source_id === 'ilostat_status_kind')) {
   const { value, empty } = again(f);
   const same = points(f.value, value) <= 2;
   look(f, 'source_reread', same ? 'agrees' : 'differs_open', (same ? 'The same table read again, within 2 points' : 'The ILO publishes no number here for the self-employed or for the employees, and ours takes that for nobody') + (empty ? '. An empty cell is worked out from the total of the ILO' : ''), { source: 'ilostat_status_kind', value });

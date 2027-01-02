@@ -98,6 +98,9 @@ export const albania = countryModel({
     workplaces: by.work.workplaces.eurostatCompanySize.of(
       { large: 0.5182, middle: 0.275, small: 0.2068 },
       2024,
+      {
+        note: 'Everyone who works in a company, by the size of the whole company. Without farms and the state. The comparison survey BA:480 (2024) counts workplaces. Workers by the size of their workplace, outside farming and government. A branch of a large company can be small.',
+      },
     ),
     payWhereTheyCameFrom: estimatedBy(method.migrantsHome),
     workWhereTheyCameFrom: estimatedBy(method.migrantsHome),

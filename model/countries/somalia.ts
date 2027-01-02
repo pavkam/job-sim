@@ -119,7 +119,7 @@ export const somalia = countryModel({
       2019,
       {
         at: 'EMP_TEMP_SEX_ECO_EST_NB, BA:15656, making, building, mines and power, and market services, 2019',
-        note: 'Everyone at work, by the size of the place where they work, so a branch of a large company can count as small. Without farms and the state. 4% did not know the size and are left out',
+        note: 'Workers by the size of their workplace, outside farming and government. A branch of a large company can be small. We exclude 15,770 with unknown size. The shares cover 347,153 with a known size. ILO flags 20–49, 50 or more in manufacturing as unreliable (U). The survey lacks these sizes in construction — 20–49 (blank, U). In construction the total differs from the counts shown by 259 people. We leave that difference unassigned. ILO flags 50 or more in construction as unreliable (U). The survey lacks these sizes in mining and utilities — 20–49 (blank, U). In mining and utilities the total differs from the counts shown by 1,133 people. We leave that difference unassigned. ILO flags 10–19, 50 or more, unknown size in mining and utilities as unreliable (U).',
       },
     ),
     payWhereTheyCameFrom: estimatedBy(method.migrantsHome),
@@ -373,7 +373,7 @@ export const somalia = countryModel({
     paysEmployees: estimatedBy(method.fillMedian),
     workForThemselves: withRest(
       table.industries.workForThemselves.SOM,
-      estimatedBy(method.kindPayGroup),
+      estimatedBy(method.kindPayGroup, method.statusByRest),
     ),
     workers: estimatedBy(method.sectorSplitOwn),
     soldToHouseholds: estimatedBy(method.fillMedian),

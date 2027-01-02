@@ -2,8 +2,9 @@
 // Run: node scripts/data/workplaces.mjs (RESUME=1 reuses the downloads in data/raw/workplaces)
 import { mkdirSync } from 'node:fs';
 import { parseLine, quote } from './lib/csv.mjs';
+import { allocationRange, coverage, formula, splitDescription, splitMaths, workplaceSurvey } from './lib/workplace-bands.mjs';
 import { curl } from './lib/download.mjs';
-import { existsSync, readFileSync, readTable, save, writeFileSync } from './lib/tables.mjs';
+import { existsSync, readFileSync, readTable, save, writeTable, writeFileSync } from './lib/tables.mjs';
 
 const READ = '2026-12-30';
 const WHO = 'researcher-2';
@@ -97,69 +98,30 @@ const usMiddle = us(['10-14', '15-19', '20-24', '25-29', '30-34', '35-39', '40-4
 offer('USA', '2022', { small: usSmall, middle: usMiddle, large: susb.Total - usSmall - usMiddle }, 'census_susb', 'us_state_naics_detailedsizes_2022, United States, Total, EMPL', 'Employees, by the size of the whole company. Without most farms, the state and people who work alone, so the small places are too few here beside other countries');
 
 // ILO: everyone at work outside farming and the state, by the size of the workplace
-const MARKET = ['ECO_AGGREGATE_MAN', 'ECO_AGGREGATE_CON', 'ECO_AGGREGATE_MEL', 'ECO_AGGREGATE_MKT'];
-const PART = { S1: 'small', 'S2-4': 'small', 'S5-9': 'small', 'S10-19': 'middle', 'S20-49': 'middle', SGE50: 'large', X: 'unknown' };
-// Some surveys only have 1 to 4, 5 to 49, and 50 and more.
-const WIDE = { 'S1-4': 'small', 'S5-49': 'middle', SGE50: 'large', X: 'unknown' };
-const ilo = {};
-const wide = {};
-const [ih, ...ir] = fetchTo('https://rplumber.ilo.org/data/indicator/?id=EMP_TEMP_SEX_ECO_EST_NB_A&format=.csv&timefrom=2015', 'ilo_size.csv').trim().split(/\r?\n/);
-const at = Object.fromEntries(parseLine(ih).map((h, i) => [h, i]));
-for (const line of ir) {
-  if (line.includes('SEX_T,ECO_AGGREGATE') && line.includes(',EST_')) {
-    const r = parseLine(line);
-    const [, set, band] = /^EST_([A-Z]+)_(.+)$/.exec(r[at.classif2]);
-    const part = (set === 'DETAILS' ? PART : WIDE)[band];
-    if (MARKET.includes(r[at.classif1]) && part && r[at.obs_value]) {
-      const iso = r[at.ref_area] === 'KOS' ? 'XKX' : r[at.ref_area];
-      const by = (((set === 'DETAILS' ? ilo : wide)[iso] ??= {})[r[at.time] + '|' + r[at.source]] ??= { small: 0, middle: 0, large: 0, unknown: 0 });
-      by[part] += Number(r[at.obs_value]);
-      if (set === 'DETAILS' && band === 'S5-9') {
-        by.five = (by.five ?? 0) + Number(r[at.obs_value]);
-      }
-    }
-  }
-}
-const unclear = [];
-for (const [iso, by] of Object.entries(ilo)) {
-  let done = false;
-  for (const key of Object.keys(by).sort().reverse()) {
-    const v = by[key];
-    const known = v.small + v.middle + v.large;
-    if (!done && v.small > 0 && v.middle > 0 && v.large > 0 && v.unknown <= known / 3) {
-      done = true;
-      const [year, survey] = key.split('|');
-      offer(iso, year, v, 'ilo_workplace_size', 'EMP_TEMP_SEX_ECO_EST_NB, ' + survey + ', making, building, mines and power, and market services, ' + year, 'Everyone at work, by the size of the place where they work, so a branch of a large company can count as small. Without farms and the state' + (v.unknown / (known + v.unknown) > 0.005 ? '. ' + Math.round((100 * v.unknown) / (known + v.unknown)) + '% did not know the size and are left out' : ''));
-    }
-  }
-  if (!done) {
-    unclear.push(iso);
-  }
-}
-// Of those in places with 5 to 49 people, how many are in places with 5 to 9: the middle of the countries that tell.
-const fives = Object.values(ilo).map((by) => by[Object.keys(by).sort().at(-1)]).filter((v) => v.five > 0 && v.middle > 0).map((v) => v.five / (v.five + v.middle)).sort((a, b) => a - b);
-const five = fives[Math.floor(fives.length / 2)];
-const split = [];
-for (const [iso, by] of Object.entries(wide)) {
-  const key = Object.keys(by).sort().reverse().find((k) => by[k].small > 0 && by[k].middle > 0 && by[k].large > 0 && by[k].unknown <= (by[k].small + by[k].middle + by[k].large) / 3);
-  if (key && !sizes[iso]) {
-    const v = by[key];
-    const [year, survey] = key.split('|');
-    offer(iso, year, { small: v.small + five * v.middle, middle: (1 - five) * v.middle, large: v.large }, 'ilo_workplace_size', 'EMP_TEMP_SEX_ECO_EST_NB, ' + survey + ', making, building, mines and power, and market services, ' + year, 'The survey has places with 1 to 4, 5 to 49 and 50 or more. We split the middle one as in the middle country of ' + fives.length);
-    if (sizes[iso]) {
-      sizes[iso][0].filled = true;
-      split.push(iso);
-    }
+const {all,pool,median,choices}=workplaceSurvey(fetchTo('https://rplumber.ilo.org/data/indicator/?id=EMP_TEMP_SEX_ECO_EST_NB_A&format=.csv&timefrom=2015', 'ilo_size.csv'));
+const unclear=Object.keys(all).filter(iso=>!choices[iso]);
+const five=median.ratio;
+const split=[];
+for(const [iso,choice] of Object.entries(choices)){
+  const {year,survey,shares}=choice;
+  if(choice.split&&sizes[iso]){continue;}
+  offer(iso, year, shares, 'ilo_workplace_size', 'EMP_TEMP_SEX_ECO_EST_NB, ' + survey + ', making, building, mines and power, and market services, ' + year, coverage(choice,pool,median));
+  if (choice.split && sizes[iso]) {
+    sizes[iso][0].filled=true;
+    split.push(iso);
   }
 }
 for (const [iso, list] of Object.entries(sizes).sort()) {
   // Company statistics first, as they count companies; the survey of workers is the second look.
   const [first, second] = list;
+  if (second?.source==='ilo_workplace_size'){
+    first.note=first.note.replace(/\.$/,'')+'. The comparison survey '+choices[iso].survey+' ('+second.year+') counts workplaces. '+second.note;
+  }
   for (const b of BANDS) {
     facts.push([iso, 'people_by_workplace_size', b, round(first.shares[b]), 'share', first.year, first.source, first.locator, first.filled && b !== 'large' ? 'estimated' : 'measured', first.filled && b !== 'large' ? 'm_workplace_size_split' : 'm_workplace_size', first.note]);
     if (second) {
       const gap = first.shares[b] - second.shares[b];
-      checks.push([iso, 'people_by_workplace_size', b, 'second_source', second.source, round(second.shares[b]), round((100 * gap) / second.shares[b], 3), Math.abs(gap) <= 0.1 ? 'agrees' : 'differs_explained', WHO, READ, 'The survey asks workers for the size of the place where they work, company statistics count the whole company', second.year, '']);
+      checks.push([iso, 'people_by_workplace_size', b, 'second_source', second.source, round(second.shares[b]), round((100 * gap) / second.shares[b], 3), Math.abs(gap) <= 0.1 ? 'agrees' : 'differs_explained', WHO, READ, 'The survey asks workers for the size of the place where they work, company statistics count the whole company. ' + second.note, second.year, '']);
     } else {
       checks.push([iso, 'people_by_workplace_size', b, 'total', '', '', '', 'agrees', WHO, READ, 'The three sizes add up to 1. We found no second source', '', '']);
     }
@@ -183,17 +145,21 @@ writeFileSync(
   ]),
 );
 const method = ['m_workplace_size', 'How many people work together', "Of all who work outside farming and the state, the shares in places with 1 to 9, 10 to 49, and 50 or more people.\n\nA machine or a program has a price to set up that hardly depends on how many use it. Spread over many people it is cheap, for a shop with two it isn't. So the size decides who buys first.\n\nIn Europe, the USA and a few more countries the size is that of the whole company. Elsewhere workers were asked for the size of the place where they work, so a branch of a large company can count as small.", 'people in places of this size / people in places of known size', ''];
-const splitMethod = ['m_workplace_size_split', 'How many people work together, with one band split', 'Some surveys only tell places with 1 to 4, 5 to 49, and 50 or more people. We divide the band from 5 to 49 at ten people, as it is in the middle one of the countries that tell both parts: ' + Math.round(100 * five) + '% of it goes to the small places.', 'places with 1 to 4 + part of 5 to 49 / people in places of known size', ''];
+const splitMethod = ['m_workplace_size_split', 'How many people work together, with one band split', splitDescription(pool,median),formula,''];
 writeFileSync('data/methods/workplaces.csv', csv([['method_id', 'title', 'explanation', 'formula', 'inputs'], method, splitMethod]));
 const FORMULAS = 'data/formulas/methods.csv';
 const have = readFileSync(FORMULAS, 'utf8');
 const formulas = [
   ['m_workplace_size', 's_b = \\dfrac{N_b}{\\sum_k N_k}', 's_b: share of people in places of size b [people_by_workplace_size] | N_b: people who work in places of size b', '', ''],
-  ['m_workplace_size_split', 's_1 = \\dfrac{N_{1-4} + a N_{5-49}}{\\sum_k N_k}', 's_1: share of people in places with 1 to 9 [people_by_workplace_size] | N_k: people who work in places of size k | a: part of the band from 5 to 49 that is below 10', '', ''],
+  [splitMaths.method_id, splitMaths.formula_tex, splitMaths.where, '', ''],
 ].filter((m) => !have.includes('\n' + m[0] + ','));
 if (formulas.length > 0) {
   writeFileSync(FORMULAS, have + csv(formulas));
 }
+const errors = 'data/errors/published.csv';
+const kept = readTable(errors).filter(r=>r.indicator!=='people_by_workplace_size'||r.covers);
+const ranges = split.flatMap(iso=>['middle','small'].map(category=>allocationRange(iso,category,choices[iso])));
+writeTable(errors,['iso3','indicator','category','low','high','covers','source_id','locator'],[...kept,...ranges]);
 const count = {};
 for (const f of facts) {
   count[f[1] + ' ' + f[6]] = (count[f[1] + ' ' + f[6]] ?? 0) + (f[2] === '' || f[2] === 'small' ? 1 : 0);

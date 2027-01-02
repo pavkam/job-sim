@@ -48,7 +48,7 @@ export const kosovo = placeOnMap({
       2015,
       {
         at: 'EMP_TEMP_SEX_ECO_EST_NB, BA:700, making, building, mines and power, and market services, 2015',
-        note: 'Everyone at work, by the size of the place where they work, so a branch of a large company can count as small. Without farms and the state. 24% did not know the size and are left out',
+        note: 'Workers by the size of their workplace, outside farming and government. A branch of a large company can be small. We exclude 44,852 with unknown size. The shares cover 142,564 with a known size. ILO flags 5–9 in mining and utilities as unreliable (U).',
       },
     ),
   },

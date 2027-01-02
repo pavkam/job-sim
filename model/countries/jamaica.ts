@@ -99,7 +99,7 @@ export const jamaica = countryModel({
     workplaces: withRest(
       by.work.workplaces.iloWorkplaceSize.of({ large: 0.2254 }, 2024, {
         at: 'EMP_TEMP_SEX_ECO_EST_NB, BA:65, making, building, mines and power, and market services, 2024',
-        note: note.peopleByWorkplaceSize4,
+        note: 'Workers by the size of their workplace, outside farming and government. A branch of a large company can be small. Reported counts are 386,818 in places with 1–4 people, 263,598 with 5–49 and 189,309 with 50 or more. Only the large share is observed. We allocate 40.15% of the middle group to 5–9, the median of 77 surveys. Allocating none or all puts the 1–9 share between 46.06% and 77.46%, and 10–49 between 0% and 31.39%. We exclude 61,319 with unknown size. The shares cover 839,725 with a known size.',
       }),
       estimatedBy(method.workplaceSizeSplit),
     ),

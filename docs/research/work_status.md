@@ -35,4 +35,29 @@ Ten other O84 shares remain above 5%. In decreasing order they are Timor-Leste 3
 
 The ILO extract for 2025 (source BA:14121, F41 through F43, both sexes) gives 49.826 million in SLF and 5.926 million in EES. Excluding about 459,000 unclassified people puts **89.37%** in SLF. The 75.27 percentage point discrepancy is close to the size of the casual workforce. The aggregates do not show where individual workers were coded. Subtracting all casual workers from the ILO percentage would give the wrong answer.
 
-The [OECD use table](https://sdmx.oecd.org/public/rest/data/OECD.SDD.NAD,DSD_NASU@DF_USEVA_T1600/) for 2021 has 12.592 trillion rupees of employee compensation on 18.357 trillion of value added in construction, or 68.6%. That ratio measures different things in a different year. Keep it separate. The national survey's 14.1% is the appropriate comparison for an employment count that treats day labourers as hired. The model still uses the ILO figure. Any replacement needs its own source record, check and updated totals.
+The [OECD use table](https://sdmx.oecd.org/public/rest/data/OECD.SDD.NAD,DSD_NASU@DF_USEVA_T1600/) for 2021 has 12.592 trillion rupees of employee compensation on 18.357 trillion of value added in construction, or 68.6%. That ratio measures different things in a different year. Keep it separate. The national survey's 14.1% is the appropriate comparison for an employment count that treats day labourers as hired. On 2 January 2027 the model switched to that single finding from the cited report. Subtracting both groups of hired workers from 100% gives the same answer. The ILO comparison and the earlier reading remain visible.
+
+## Replaying the changes
+
+Run `node scripts/data/labour_kind_pay.mjs --review-status --detail` with the original inputs saved under `data/raw/kind_pay`. This offline check requires the cited report as `plfs_2025.pdf` and the [Eurostat extract](https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nama_10_a64_e?format=JSON&unit=THS_PER&nace_r2=O&nace_r2=U&na_item=EMP_DC&na_item=SAL_DC&na_item=SELF_DC&sinceTimePeriod=2019&untilTimePeriod=2025) as `public_workers.json`. The latter contains 237 usable annual pairs for O from 2019 to 2025. The check returns both activities and all three series, including blank cells and flags. The narrower write command `--apply-status` checks the existing country list, survey definitions and donor sets before updating these two industries.
+
+- Pay and domestic headcounts match in 31 countries. We use the pay year, so Switzerland uses 2024 and its 60 self-employed workers even though the latest 2025 accounts report zero. In Poland the denominator includes 1,500 people working for international bodies.
+- Albania, Belgium and Estonia include U in pay but lack those headcounts. Their survey shares remain in place. The O-only comparisons show what we can check. In Finland, Hungary and Lithuania subtraction yields zero at the available precision. All three are estimates.
+- Each of the 16 surveys discussed above keeps its own scope. The five bound calculations stay separate from the published O84 counts. Including U99 produces an estimate when a missing status is obtained by subtraction.
+- The calculation uses the 66 recorded sets of donor countries and their published shares. Seven medians change. Weighting industry shares by employment in the 180 countries with the necessary inputs changes the world construction share from 36.08% to 19.02% and administration from 0.8522% to 0.7835%. All 5,233 ratios of employee pay to value added stay the same.
+
+## Effects in the examples
+
+We compared six examples in 84 countries. In India, the largest difference in final GDP was an increase of 0.0400% of starting GDP in *The slow drain*. The largest change in final unemployment was a drop of 0.00289 percentage points in *Robots in the factories*. These are differences between model runs with the same assumptions.
+
+A separate run used O84 alone for each of the six surveys where U99 accounts for much of the difference. The numbers below show the largest absolute change in final GDP across those examples, as a percentage of starting GDP. Where the self-employed count is blank we repeated the exercise at both limits. Neither run changes the published inputs.
+
+| Survey | O84 count or upper limit | O84 lower limit |
+| --- | ---: | ---: |
+| Burkina Faso | 0.003705% | Reported, flagged U |
+| Somalia | 0.000557% | 0.000586% |
+| Malawi | 0.000365% | 0.000388% |
+| Burundi | 0.000124% | 0.000129% |
+| Senegal | 0.000260% | 0.000307% |
+
+Grenada has a survey record and no country simulation. We compared its two shares directly.

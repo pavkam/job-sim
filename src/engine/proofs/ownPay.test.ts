@@ -2,7 +2,14 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { emptyScenario, factOf, GROUP_IDS, type Country, type Scenario } from '../../contract';
+import {
+  emptyScenario,
+  factKey,
+  factOf,
+  GROUP_IDS,
+  type Country,
+  type Scenario,
+} from '../../contract';
 import { readEffects } from '../model/effects';
 import { BUYERS } from '../model/ownEarnings';
 import { employedOf, OWN_CAPITAL, splitOwnWork } from '../model/ownWork';
@@ -171,8 +178,18 @@ describe('what people earn who work for themselves', () => {
       });
     }
     expect(named).toBeGreaterThan(0);
-    const { ownWork } = await runOf(emptyScenario('IND', 2027, 2027), undefined, RULES);
-    expect(ownWork!.alike).toContain('construction');
+    // The older ILO worker count puts paid day labour in own work. The
+    // all-persons share from PLFS 2025 table 20 clears this conflict.
+    const india = await library.country('IND');
+    const key = factKey('sector_self_employed_share', 'construction');
+    const workers = india.facts[key]!;
+    expect(workers.value).toBe(0.141);
+    const scenario = emptyScenario('IND', 2027, 2027);
+    const earlier = { ...india, facts: { ...india.facts, [key]: { ...workers, value: 0.8937 } } };
+    expect((await runOf(scenario, earlier, RULES)).ownWork!.alike).toContain('construction');
+    const { ownWork } = await runOf(scenario, india, RULES);
+    expect(ownWork!.alike).not.toContain('construction');
+    expect(ownWork!.alike).toContain('hotels');
     expect(
       (await runOf(emptyScenario('USA', 2027, 2027), undefined, RULES)).ownWork!.alike,
     ).toEqual([]);

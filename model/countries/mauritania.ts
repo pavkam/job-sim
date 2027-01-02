@@ -94,7 +94,7 @@ export const mauritania = countryModel({
       2017,
       {
         at: 'EMP_TEMP_SEX_ECO_EST_NB, BA:3506, making, building, mines and power, and market services, 2017',
-        note: 'Everyone at work, by the size of the place where they work, so a branch of a large company can count as small. Without farms and the state. 11% did not know the size and are left out',
+        note: 'Workers by the size of their workplace, outside farming and government. A branch of a large company can be small. We exclude 41,566 with unknown size. The shares cover 335,318 with a known size. The survey lacks these sizes in construction — 50 or more (blank, U). In construction the total differs from the counts shown by 535 people. We leave that difference unassigned. ILO flags 10–19, 20–49 in construction as unreliable (U). ILO flags 5–9 in mining and utilities as unreliable (U).',
       },
     ),
     payWhereTheyCameFrom: estimatedBy(method.migrantsHome),

@@ -516,16 +516,12 @@ export const croatia = countryModel({
           2025,
         ),
         by.industries.workForThemselves.ilostatStatusKindStatusByRest.of(
-          { mining: 0, utilities: 0.0175, public_admin: 0 },
+          { mining: 0, utilities: 0.0175 },
           2025,
-          {
-            at: words(
-              'EMP_TEMP_SEX_STE_ECO_NB_A; sex=SEX_T; STE_AGGREGATE_SLF over SLF and EES, ISIC rev. 4 ',
-              { mining: 'B,', utilities: 'D E,', public_admin: 'O,' },
-              ' 2025',
-            ),
-          },
         ),
+        by.industries.workForThemselves.eurostatNamaEmp.of({ public_admin: 0 }, 2025, {
+          note: 'Employment and pay both cover public administration and international bodies. The domestic accounts count 113,870 people at work and 113,870 employees in 2025. They report 0 people working for themselves. These figures are provisional. The labour survey gives 0.00% for O in 2025. It uses a different way of counting workers.',
+        }),
       ),
       estimatedBy(method.kindPayGroup),
     ),

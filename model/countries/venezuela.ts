@@ -104,7 +104,7 @@ export const venezuela = countryModel({
       2017,
       {
         at: 'EMP_TEMP_SEX_ECO_EST_NB, BA:382, making, building, mines and power, and market services, 2017',
-        note: 'Everyone at work, by the size of the place where they work, so a branch of a large company can count as small. Without farms and the state. 1% did not know the size and are left out',
+        note: 'Workers by the size of their workplace, outside farming and government. A branch of a large company can be small. We exclude 51,907 with unknown size. The shares cover 8,438,732 with a known size. In mining and utilities the total differs from the counts shown by 1,138 people and the unknown group is blank. We leave that difference unassigned. ILO flags 2–4, 10–19 in mining and utilities as unreliable (U).',
       },
     ),
     payWhereTheyCameFrom: estimatedBy(method.migrantsHome),

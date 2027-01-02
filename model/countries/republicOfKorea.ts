@@ -126,6 +126,9 @@ export const republicOfKorea = countryModel({
     workplaces: by.work.workplaces.oecdCompanySize.of(
       { large: 0.3337, middle: 0.2268, small: 0.4395 },
       2020,
+      {
+        note: 'Everyone who works in a company, by the size of the whole company. Without farms, banks and the state. The comparison survey BB:14110 (2019) counts workplaces. Workers by the size of their workplace, outside farming and government. A branch of a large company can be small. We exclude 4,045,300 with unknown size. The shares cover 13,827,742 with a known size. The survey lacks these sizes in mining and utilities — 1 (no row), 2–4 (blank, U). In mining and utilities the total differs from the counts shown by 4,257 people. We leave that difference unassigned. ILO flags 5–9, 10–19 in mining and utilities as unreliable (U).',
+      },
     ),
     payWhereTheyCameFrom: estimatedBy(method.migrantsHome),
     workWhereTheyCameFrom: estimatedBy(method.migrantsHome),

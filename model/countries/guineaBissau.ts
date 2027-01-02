@@ -116,7 +116,7 @@ export const guineaBissau = countryModel({
       2018,
       {
         at: 'EMP_TEMP_SEX_ECO_EST_NB, BA:15635, making, building, mines and power, and market services, 2018',
-        note: 'Everyone at work, by the size of the place where they work, so a branch of a large company can count as small. Without farms and the state. 12% did not know the size and are left out',
+        note: 'Workers by the size of their workplace, outside farming and government. A branch of a large company can be small. We exclude 17,797 with unknown size. The shares cover 129,178 with a known size. ILO flags 10–19, 20–49, 50 or more in manufacturing as unreliable (U). The survey lacks these sizes in construction — 50 or more (blank, U). In construction the total differs from the counts shown by 95 people. We leave that difference unassigned. ILO flags 20–49 in construction as unreliable (U). The survey lacks these sizes in mining and utilities — 5–9 (blank, U), 10–19 (no row), 20–49 (blank, U), 50 or more (blank, U). In mining and utilities the total differs from the counts shown by 330 people. We leave that difference unassigned. ILO flags unknown size in mining and utilities as unreliable (U).',
       },
     ),
     payWhereTheyCameFrom: estimatedBy(method.migrantsHome),

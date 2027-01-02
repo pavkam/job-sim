@@ -107,6 +107,7 @@ export const elSalvador = countryModel({
       2025,
       {
         at: 'EMP_TEMP_SEX_ECO_EST_NB, BX:461, making, building, mines and power, and market services, 2025',
+        note: 'Workers by the size of their workplace, outside farming and government. A branch of a large company can be small. We exclude 1,329 with unknown size. The shares cover 2,010,717 with a known size. ILO flags 1, 10–19 in mining and utilities as unreliable (U). ILO flags unknown size in market services as unreliable (U).',
       },
     ),
     payWhereTheyCameFrom: estimatedBy(method.migrantsHome),

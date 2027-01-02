@@ -114,7 +114,7 @@ export const paraguay = countryModel({
       2025,
       {
         at: 'EMP_TEMP_SEX_ECO_EST_NB, BX:14043, making, building, mines and power, and market services, 2025',
-        note: note.peopleByWorkplaceSize2,
+        note: 'Workers by the size of their workplace, outside farming and government. A branch of a large company can be small. We exclude 125,798 with unknown size. The shares cover 1,825,150 with a known size. The survey lacks these sizes in mining and utilities — 1 (no row). ILO flags 2–4, 5–9, 10–19, unknown size in mining and utilities as unreliable (U).',
       },
     ),
     payWhereTheyCameFrom: estimatedBy(method.migrantsHome),

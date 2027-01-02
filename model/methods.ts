@@ -3214,14 +3214,20 @@ export const timShare: Method = {
 };
 export const timSplit: Method = {
   id: 'm_tim_split',
-  title: 'Jobs inside an OECD group',
+  title: 'How manufacturing and transport jobs divide between industries',
   explanation:
-    'Where the OECD keeps kinds of business together, we split the group with the shares its parts had in the figures we built from ILO surveys.',
-  formula: 'jobs(group) x earlier share(kind) / earlier share(group)',
-  inputs: ['oecd_tim_2025', 'employment_by_sector'],
+    'We keep the share of all jobs in each section from the earlier ILO figures for 2025. Within manufacturing and within transport and storage, the OECD tells us how many people worked in each industry in 2022. These counts include employees and people working for themselves. We divide each section’s share in proportion to those counts.',
+  formula:
+    'Industry share of jobs = ILO share of jobs in the section × OECD workers in the industry / OECD workers in the section.',
+  inputs: ['employment_by_sector', 'oecd_tim_2025'],
   maths: {
-    tex: String.raw`\begin{aligned} \text{jobs}(\text{kind}) &= \text{earlier share}(\text{section}) \\ &\quad \times \dfrac{\text{persons engaged}(\text{kind})}{\text{persons engaged}(\text{section})} \end{aligned}`,
-    where: [],
+    tex: String.raw`s_i = S_g^{\mathrm{ILO}} \times \dfrac{N_i^{\mathrm{OECD}}}{\sum_{j\in g} N_j^{\mathrm{OECD}}}`,
+    where: [
+      's_i: share of all jobs in industry i [employment_by_sector]',
+      'S_g: earlier ILO share of all jobs in section g',
+      'N_i: OECD count of people working in industry i',
+      'j: industry within the same section',
+    ],
   },
 };
 export const sectorAccounts: Method = {
@@ -4306,6 +4312,22 @@ export const detailSplitUs: Method = {
       's_d: share of the detailed occupation',
       's_o: share of its parent occupation',
       'J_d, J_o: their jobs in the US (US_jobs)',
+    ],
+  },
+};
+export const domesticStatusResidual: Method = {
+  id: 'm_domestic_status_residual',
+  title: 'When the accounts leave self-employment blank',
+  explanation:
+    'The domestic accounts count everyone working in an industry and the employees in that industry. Where they leave self-employment blank, the difference between the two headcounts gives an estimate. It can round to zero even if a few people work for themselves. Both counts cover the same activities and year as pay.',
+  formula: 'Self-employed share = (people at work − employees) / people at work',
+  inputs: ['eurostat_nama_emp'],
+  maths: {
+    tex: String.raw`s = \dfrac{N - E}{N}`,
+    where: [
+      's: share of people working for themselves [sector_self_employed_share]',
+      'N: people at work in the domestic economy',
+      'E: employees in the same industries and year',
     ],
   },
 };
@@ -6496,15 +6518,18 @@ export const workplaceSizeSplit: Method = {
   id: 'm_workplace_size_split',
   title: 'How many people work together, with one band split',
   explanation:
-    'Some surveys only tell places with 1 to 4, 5 to 49, and 50 or more people. We divide the band from 5 to 49 at ten people, as it is in the middle one of the countries that tell both parts: 40% of it goes to the small places.',
-  formula: 'places with 1 to 4 + part of 5 to 49 / people in places of known size',
+    'The survey counts workers in places with 1–4, 5–49 and 50 or more people. For the first two shares we estimate how the middle band divides. Among 77 surveys giving both parts, the middle ratio comes from Tonga in 2023 (BA:1712). It puts 2,789 of 6,946 workers in places with 5–9 people. We add this fraction to the smallest band and leave the rest in 10–49. We divide each count by the workers with a reported size. The share in places with at least 50 people comes directly from the survey.',
+  formula:
+    '1–9 share = (workers in 1–4 + fraction × workers in 5–49) / known workers. 10–49 share = (1 − fraction) × workers in 5–49 / known workers.',
   inputs: [],
   maths: {
-    tex: String.raw`s_1 = \dfrac{N_{1-4} + a N_{5-49}}{\sum_k N_k}`,
+    tex: String.raw`\begin{aligned}s_1 &= \dfrac{N_{1-4} + a N_{5-49}}{K} \\ s_2 &= \dfrac{(1-a)N_{5-49}}{K}\end{aligned}`,
     where: [
-      's_1: share of people in places with 1 to 9 [people_by_workplace_size]',
-      'N_k: people who work in places of size k',
-      'a: part of the band from 5 to 49 that is below 10',
+      's_1: share in workplaces with 1 to 9 people [people_by_workplace_size]',
+      's_2: share in workplaces with 10 to 49 people [people_by_workplace_size]',
+      'N_b: workers in a reported size band b',
+      'K: workers with a known workplace size',
+      'a: fraction of workers in the 5 to 49 band assigned to 5 to 9',
     ],
   },
 };

@@ -575,7 +575,7 @@ export const botswana = countryModel({
     ),
     workForThemselves: withRest(
       table.industries.workForThemselves.BWA,
-      estimatedBy(method.kindPayGroup),
+      estimatedBy(method.kindPayGroup, method.statusByRest),
     ),
     workers: estimatedBy(method.sectorSplitOwn),
     soldToHouseholds: estimatedBy(method.fillMedian),

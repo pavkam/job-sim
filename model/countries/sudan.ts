@@ -85,7 +85,7 @@ export const sudan = countryModel({
       2022,
       {
         at: 'EMP_TEMP_SEX_ECO_EST_NB, BA:1603, making, building, mines and power, and market services, 2022',
-        note: 'Everyone at work, by the size of the place where they work, so a branch of a large company can count as small. Without farms and the state. 8% did not know the size and are left out',
+        note: 'Workers by the size of their workplace, outside farming and government. A branch of a large company can be small. We exclude 263,140 with unknown size. The shares cover 2,995,350 with a known size. ILO flags 10–19, 20–49 in manufacturing as unreliable (U). ILO flags 20–49, 50 or more in construction as unreliable (U). ILO flags 20–49, 50 or more in mining and utilities as unreliable (U).',
       },
     ),
     payWhereTheyCameFrom: estimatedBy(method.migrantsHome),

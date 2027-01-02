@@ -109,6 +109,7 @@ export const zambia = countryModel({
       2017,
       {
         at: 'EMP_TEMP_SEX_ECO_EST_NB, BA:2212, making, building, mines and power, and market services, 2017',
+        note: 'Workers by the size of their workplace, outside farming and government. A branch of a large company can be small. We exclude 1,500 with unknown size. The shares cover 1,608,952 with a known size. In manufacturing the total differs from the counts shown by 216 people and the unknown group is blank. We leave that difference unassigned. The survey lacks these sizes in mining and utilities — 2–4 (blank, U). In mining and utilities the total differs from the counts shown by 1,630 people. We leave that difference unassigned. ILO flags 1, 5–9, 10–19 in mining and utilities as unreliable (U). ILO flags unknown size in market services as unreliable (U).',
       },
     ),
     payWhereTheyCameFrom: estimatedBy(method.migrantsHome),

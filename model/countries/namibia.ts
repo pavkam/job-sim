@@ -111,7 +111,7 @@ export const namibia = countryModel({
     workplaces: withRest(
       by.work.workplaces.iloWorkplaceSize.of({ large: 0.1975 }, 2016, {
         at: 'EMP_TEMP_SEX_ECO_EST_NB, BA:1468, making, building, mines and power, and market services, 2016',
-        note: note.peopleByWorkplaceSize4,
+        note: 'Workers by the size of their workplace, outside farming and government. A branch of a large company can be small. Reported counts are 63,705 in places with 1–4 people, 137,232 with 5–49 and 49,460 with 50 or more. Only the large share is observed. We allocate 40.15% of the middle group to 5–9, the median of 77 surveys. Allocating none or all puts the 1–9 share between 25.44% and 80.25%, and 10–49 between 0% and 54.81%. We exclude 82,204 with unknown size. The shares cover 250,397 with a known size.',
       }),
       estimatedBy(method.workplaceSizeSplit),
     ),
@@ -557,7 +557,7 @@ export const namibia = countryModel({
     ),
     workForThemselves: withRest(
       table.industries.workForThemselves.NAM,
-      estimatedBy(method.kindPayGroup),
+      estimatedBy(method.kindPayGroup, method.statusByRest),
     ),
     workers: estimatedBy(method.sectorSplitOwn),
     soldToHouseholds: estimatedBy(method.fillMedian),

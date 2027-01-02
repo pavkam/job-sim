@@ -112,7 +112,10 @@ export const bosniaAndHerzegovina = countryModel({
     workplaces: by.work.workplaces.eurostatCompanySize.of(
       { large: 0.519, middle: 0.2179, small: 0.2631 },
       2024,
-      { at: 'sbs_sc_ovw, EMP_NR, B-S_X_O_S94, BA, 2024' },
+      {
+        at: 'sbs_sc_ovw, EMP_NR, B-S_X_O_S94, BA, 2024',
+        note: 'Everyone who works in a company, by the size of the whole company. Without farms and the state. The comparison survey BA:493 (2025) counts workplaces. Workers by the size of their workplace, outside farming and government. A branch of a large company can be small. We exclude 195,826 with unknown size. The shares cover 667,243 with a known size.',
+      },
     ),
     payWhereTheyCameFrom: estimatedBy(method.migrantsHome),
     workWhereTheyCameFrom: estimatedBy(method.migrantsHome),

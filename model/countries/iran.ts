@@ -116,7 +116,7 @@ export const iran = countryModel({
     workplaces: withRest(
       by.work.workplaces.iloWorkplaceSize.of({ large: 0.06332 }, 2024, {
         at: 'EMP_TEMP_SEX_ECO_EST_NB, BA:675, making, building, mines and power, and market services, 2024',
-        note: note.peopleByWorkplaceSize4,
+        note: 'Workers by the size of their workplace, outside farming and government. A branch of a large company can be small. Reported counts are 11,841,852 in places with 1–4 people, 3,256,332 with 5–49 and 1,020,716 with 50 or more. Only the large share is observed. We allocate 40.15% of the middle group to 5–9, the median of 77 surveys. Allocating none or all puts the 1–9 share between 73.47% and 93.67%, and 10–49 between 0% and 20.20%. We exclude 851,586 with unknown size. The shares cover 16,118,900 with a known size.',
       }),
       estimatedBy(method.workplaceSizeSplit),
     ),

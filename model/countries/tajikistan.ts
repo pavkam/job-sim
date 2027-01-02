@@ -495,7 +495,7 @@ export const tajikistan = countryModel({
     paysEmployees: estimatedBy(method.fillMedian),
     workForThemselves: withRest(
       table.industries.workForThemselves.TJK,
-      estimatedBy(method.kindPayGroup, method.fillMedian),
+      estimatedBy(method.kindPayGroup, method.fillMedian, method.statusByRest),
     ),
     workers: estimatedBy(method.sectorSplitOwn),
     soldToHouseholds: estimatedBy(method.fillMedian),

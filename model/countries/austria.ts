@@ -108,7 +108,10 @@ export const austria = countryModel({
     workplaces: by.work.workplaces.eurostatCompanySize.of(
       { large: 0.5154, middle: 0.2013, small: 0.2832 },
       2024,
-      { at: 'sbs_sc_ovw, EMP_NR, B-S_X_O_S94, AT, 2024' },
+      {
+        at: 'sbs_sc_ovw, EMP_NR, B-S_X_O_S94, AT, 2024',
+        note: 'Everyone who works in a company, by the size of the whole company. Without farms and the state. The comparison survey BA:103 (2025) counts workplaces. Workers by the size of their workplace, outside farming and government. A branch of a large company can be small.',
+      },
     ),
     payWhereTheyCameFrom: estimatedBy(method.migrantsHome),
     workWhereTheyCameFrom: estimatedBy(method.migrantsHome),

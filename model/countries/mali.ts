@@ -107,7 +107,7 @@ export const mali = countryModel({
       2024,
       {
         at: 'EMP_TEMP_SEX_ECO_EST_NB, BA:219, making, building, mines and power, and market services, 2024',
-        note: 'Everyone at work, by the size of the place where they work, so a branch of a large company can count as small. Without farms and the state. 2% did not know the size and are left out',
+        note: 'Workers by the size of their workplace, outside farming and government. A branch of a large company can be small. We exclude 63,848 with unknown size. The shares cover 2,512,515 with a known size. ILO flags 50 or more in manufacturing as unreliable (U). The survey lacks these sizes in construction — 20–49 (no row), 50 or more (blank, U). In construction the total differs from the counts shown by 673 people. We leave that difference unassigned. ILO flags unknown size in construction as unreliable (U). The survey lacks these sizes in mining and utilities — 20–49 (blank, U). In mining and utilities the total differs from the counts shown by 952 people. We leave that difference unassigned.',
       },
     ),
     payWhereTheyCameFrom: estimatedBy(method.migrantsHome),

@@ -121,7 +121,7 @@ export const ghana = countryModel({
       2015,
       {
         at: 'EMP_TEMP_SEX_ECO_EST_NB, BA:1163, making, building, mines and power, and market services, 2015',
-        note: 'Everyone at work, by the size of the place where they work, so a branch of a large company can count as small. Without farms and the state. 3% did not know the size and are left out',
+        note: 'Workers by the size of their workplace, outside farming and government. A branch of a large company can be small. We exclude 141,141 with unknown size. The shares cover 4,200,205 with a known size. ILO flags 10–19, 20–49, unknown size in manufacturing as unreliable (U). In construction the total differs from the counts shown by 2,100 people and the unknown group is blank. We leave that difference unassigned. ILO flags 50 or more in construction as unreliable (U). ILO flags 2–4, 5–9, 10–19, 20–49, unknown size in mining and utilities as unreliable (U).',
       },
     ),
     payWhereTheyCameFrom: estimatedBy(method.migrantsHome),

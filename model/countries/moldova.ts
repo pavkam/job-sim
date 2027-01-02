@@ -108,7 +108,7 @@ export const moldova = countryModel({
       2025,
       {
         at: 'EMP_TEMP_SEX_ECO_EST_NB, BA:571, making, building, mines and power, and market services, 2025',
-        note: note.peopleByWorkplaceSize2,
+        note: 'Workers by the size of their workplace, outside farming and government. A branch of a large company can be small. We exclude 27,725 with unknown size. The shares cover 402,982 with a known size. The survey lacks these sizes in mining and utilities — 1 (blank, U). In mining and utilities the total differs from the counts shown by 33 people. We leave that difference unassigned. ILO flags 2–4, 5–9, unknown size in mining and utilities as unreliable (U).',
       },
     ),
     payWhereTheyCameFrom: estimatedBy(method.migrantsHome),

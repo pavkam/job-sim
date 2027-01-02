@@ -561,16 +561,19 @@ export const slovenia = countryModel({
           },
         ),
         by.industries.workForThemselves.ilostatStatusKindStatusByRest.of(
-          { mining: 0.02681, utilities: 0.0183, real_estate: 0.178, public_admin: 0.004084 },
+          { mining: 0.02681, utilities: 0.0183, real_estate: 0.178 },
           2025,
           {
             at: words(
               'EMP_TEMP_SEX_STE_ECO_NB_A; sex=SEX_T; STE_AGGREGATE_SLF over SLF and EES, ISIC rev. 4 ',
-              { mining: 'B,', utilities: 'D E,', real_estate: 'L,', public_admin: 'O,' },
+              { mining: 'B,', utilities: 'D E,', real_estate: 'L,' },
               ' 2025',
             ),
           },
         ),
+        by.industries.workForThemselves.eurostatNamaEmp.of({ public_admin: 0.001555 }, 2025, {
+          note: 'Employment and pay both cover public administration and international bodies. The domestic accounts count 51,450 people at work and 51,370 employees in 2025. They report 80 people working for themselves. The labour survey gives 0.41% for O in 2025. It uses a different way of counting workers.',
+        }),
       ),
       estimatedBy(method.kindPayGroup),
     ),

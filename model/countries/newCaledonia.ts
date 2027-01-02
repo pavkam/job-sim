@@ -115,7 +115,7 @@ export const newCaledonia = countryModel({
     workplaces: withRest(
       by.work.workplaces.iloWorkplaceSize.of({ large: 0.3119 }, 2020, {
         at: 'EMP_TEMP_SEX_ECO_EST_NB, BA:15961, making, building, mines and power, and market services, 2020',
-        note: note.peopleByWorkplaceSize4,
+        note: 'Workers by the size of their workplace, outside farming and government. A branch of a large company can be small. Reported counts are 11,857 in places with 1–4 people, 16,190 with 5–49 and 12,713 with 50 or more. Only the large share is observed. We allocate 40.15% of the middle group to 5–9, the median of 77 surveys. Allocating none or all puts the 1–9 share between 29.09% and 68.81%, and 10–49 between 0% and 39.72%. We exclude 2,051 with unknown size. The shares cover 40,760 with a known size. ILO flags unknown size in manufacturing as unreliable (U). ILO flags unknown size in construction as unreliable (U). ILO flags 1–4, unknown size in mining and utilities as unreliable (U).',
       }),
       estimatedBy(method.workplaceSizeSplit),
     ),

@@ -589,18 +589,28 @@ export const ireland = countryModel({
             ),
           },
         ),
-        by.industries.workForThemselves.ilostatStatusKindStatusByRest.of({ mining: 0.02863 }, 2024),
         by.industries.workForThemselves.ilostatStatusKindStatusByRest.of(
-          { utilities: 0.05052, real_estate: 0.3225, public_admin: 0.01122 },
+          { mining: 0.02863 },
+          2024,
+          {
+            at: 'EMP_TEMP_SEX_STE_ECO_NB_A; sex=SEX_T; STE_AGGREGATE_SLF over SLF and EES, ISIC rev. 4 B, 2024',
+          },
+        ),
+        by.industries.workForThemselves.ilostatStatusKindStatusByRest.of(
+          { utilities: 0.05052, real_estate: 0.3225 },
           2025,
           {
             at: words(
               'EMP_TEMP_SEX_STE_ECO_NB_A; sex=SEX_T; STE_AGGREGATE_SLF over SLF and EES, ISIC rev. 4 ',
-              { utilities: 'D E,', real_estate: 'L,', public_admin: 'O,' },
+              { utilities: 'D E,', real_estate: 'L,' },
               ' 2025',
             ),
           },
         ),
+        by.industries.workForThemselves.eurostatNamaEmp.of({ public_admin: 0.0112 }, 2025, {
+          at: 'Eurostat nama_10_a64_e, THS_PER, EMP_DC, SAL_DC and SELF_DC, NACE O, 2025',
+          note: 'Employment and pay both cover public administration alone. The domestic accounts count 148,160 people at work and 146,500 employees in 2025. They report 1,660 people working for themselves. The labour survey gives 1.12% for O in 2025. It uses a different way of counting workers.',
+        }),
       ),
       estimatedBy(method.kindPayGroup),
     ),

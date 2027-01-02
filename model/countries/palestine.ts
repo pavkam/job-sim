@@ -86,6 +86,7 @@ export const palestine = countryModel({
       2025,
       {
         at: 'EMP_TEMP_SEX_ECO_EST_NB, BA:592, making, building, mines and power, and market services, 2025',
+        note: 'Workers by the size of their workplace, outside farming and government. A branch of a large company can be small. In manufacturing the total differs from the counts shown by 32 people and the unknown group is blank. We leave that difference unassigned. ILO flags 1, 5–9 in mining and utilities as unreliable (U).',
       },
     ),
     payWhereTheyCameFrom: estimatedBy(method.migrantsHome),

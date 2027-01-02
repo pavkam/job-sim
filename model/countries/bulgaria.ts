@@ -559,16 +559,19 @@ export const bulgaria = countryModel({
           },
         ),
         by.industries.workForThemselves.ilostatStatusKindStatusByRest.of(
-          { mining: 0.005108, utilities: 0.009533, public_admin: 0, education: 0.01135 },
+          { mining: 0.005108, utilities: 0.009533, education: 0.01135 },
           2025,
           {
             at: words(
               'EMP_TEMP_SEX_STE_ECO_NB_A; sex=SEX_T; STE_AGGREGATE_SLF over SLF and EES, ISIC rev. 4 ',
-              { mining: 'B,', utilities: 'D E,', public_admin: 'O,', education: 'P,' },
+              { mining: 'B,', utilities: 'D E,', education: 'P,' },
               ' 2025',
             ),
           },
         ),
+        by.industries.workForThemselves.eurostatNamaEmp.of({ public_admin: 0 }, 2024, {
+          at: 'Eurostat nama_10_a64_e, THS_PER, EMP_DC, SAL_DC and SELF_DC, NACE O, 2024',
+        }),
       ),
       estimatedBy(method.kindPayGroup),
     ),

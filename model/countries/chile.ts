@@ -107,7 +107,7 @@ export const chile = countryModel({
       2025,
       {
         at: 'EMP_TEMP_SEX_ECO_EST_NB, BA:460, making, building, mines and power, and market services, 2025',
-        note: 'Everyone at work, by the size of the place where they work, so a branch of a large company can count as small. Without farms and the state. 5% did not know the size and are left out',
+        note: 'Workers by the size of their workplace, outside farming and government. A branch of a large company can be small. We exclude 299,887 with unknown size. The shares cover 5,742,494 with a known size. The survey lacks these sizes in manufacturing — 10–19 (no row). The survey lacks these sizes in construction — 10–19 (no row). The survey lacks these sizes in mining and utilities — 10–19 (no row). The survey lacks these sizes in market services — 10–19 (no row).',
       },
     ),
     payWhereTheyCameFrom: estimatedBy(method.migrantsHome),

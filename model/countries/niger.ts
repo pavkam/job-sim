@@ -123,7 +123,7 @@ export const niger = countryModel({
       2017,
       {
         at: 'EMP_TEMP_SEX_ECO_EST_NB, BA:14071, making, building, mines and power, and market services, 2017',
-        note: note.peopleByWorkplaceSize2,
+        note: 'Workers by the size of their workplace, outside farming and government. A branch of a large company can be small. We exclude 67,305 with unknown size. The shares cover 990,860 with a known size. ILO flags 20–49, 50 or more in manufacturing as unreliable (U). The survey lacks these sizes in construction — 20–49 (blank, U), 50 or more (blank, U). In construction the total differs from the counts shown by 1,886 people. We leave that difference unassigned. ILO flags 10–19 in construction as unreliable (U). The survey lacks these sizes in mining and utilities — 10–19 (blank, U), 20–49 (blank, U). In mining and utilities the total differs from the counts shown by 1,588 people. We leave that difference unassigned. ILO flags 5–9, 50 or more in mining and utilities as unreliable (U). ILO flags 20–49, 50 or more in market services as unreliable (U).',
       },
     ),
     payWhereTheyCameFrom: estimatedBy(method.migrantsHome),

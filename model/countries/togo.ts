@@ -118,7 +118,7 @@ export const togo = countryModel({
       2017,
       {
         at: 'EMP_TEMP_SEX_ECO_EST_NB, BA:14123, making, building, mines and power, and market services, 2017',
-        note: note.peopleByWorkplaceSize2,
+        note: 'Workers by the size of their workplace, outside farming and government. A branch of a large company can be small. We exclude 74,093 with unknown size. The shares cover 1,092,583 with a known size. ILO flags 20–49 in manufacturing as unreliable (U). The survey lacks these sizes in construction — 50 or more (blank, U). In construction the total differs from the counts shown by 1,836 people. We leave that difference unassigned. ILO flags 10–19, 20–49, unknown size in construction as unreliable (U). The survey lacks these sizes in mining and utilities — 2–4 (blank, U), 5–9 (blank, U). In mining and utilities the total differs from the counts shown by 856 people. We leave that difference unassigned. ILO flags 1, 10–19, 20–49, 50 or more in mining and utilities as unreliable (U).',
       },
     ),
     payWhereTheyCameFrom: estimatedBy(method.migrantsHome),

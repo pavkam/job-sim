@@ -641,18 +641,20 @@ export const iceland = countryModel({
           },
           2025,
         ),
-        by.industries.workForThemselves.ilostatStatusKindStatusByRest.of({ mining: 0 }, 2021),
+        by.industries.workForThemselves.ilostatStatusKindStatusByRest.of({ mining: 0 }, 2021, {
+          at: 'EMP_TEMP_SEX_STE_ECO_NB_A; sex=SEX_T; STE_AGGREGATE_SLF over SLF and EES, ISIC rev. 4 B, 2021',
+        }),
         by.industries.workForThemselves.ilostatStatusKindStatusByRest.of(
-          { utilities: 0.03078, public_admin: 0.01227 },
+          { utilities: 0.03078 },
           2025,
           {
-            at: words(
-              'EMP_TEMP_SEX_STE_ECO_NB_A; sex=SEX_T; STE_AGGREGATE_SLF over SLF and EES, ISIC rev. 4 ',
-              { utilities: 'D E,', public_admin: 'O,' },
-              ' 2025',
-            ),
+            at: 'EMP_TEMP_SEX_STE_ECO_NB_A; sex=SEX_T; STE_AGGREGATE_SLF over SLF and EES, ISIC rev. 4 D E, 2025',
           },
         ),
+        by.industries.workForThemselves.eurostatNamaEmp.of({ public_admin: 0 }, 2025, {
+          at: 'Eurostat nama_10_a64_e, THS_PER, EMP_DC, SAL_DC and SELF_DC, NACE O, 2025',
+          note: 'Employment and pay both cover public administration alone. The domestic accounts count 15,120 people at work and 15,120 employees in 2025. They report 0 people working for themselves. These figures are provisional. The labour survey gives 1.23% for O in 2025. It uses a different way of counting workers.',
+        }),
       ),
       estimatedBy(method.kindPayGroup),
     ),

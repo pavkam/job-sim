@@ -109,6 +109,7 @@ export const guatemala = countryModel({
       2025,
       {
         at: 'EMP_TEMP_SEX_ECO_EST_NB, BA:660, making, building, mines and power, and market services, 2025',
+        note: 'Workers by the size of their workplace, outside farming and government. A branch of a large company can be small. The survey lacks these sizes in manufacturing — 10–19 (no row). The survey lacks these sizes in construction — 10–19 (no row). The survey lacks these sizes in mining and utilities — 10–19 (no row). The survey lacks these sizes in market services — 10–19 (no row).',
       },
     ),
     payWhereTheyCameFrom: estimatedBy(method.migrantsHome),

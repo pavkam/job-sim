@@ -111,7 +111,10 @@ export const poland = countryModel({
     workplaces: by.work.workplaces.eurostatCompanySize.of(
       { large: 0.4672, middle: 0.1561, small: 0.3767 },
       2024,
-      { at: 'sbs_sc_ovw, EMP_NR, B-S_X_O_S94, PL, 2024' },
+      {
+        at: 'sbs_sc_ovw, EMP_NR, B-S_X_O_S94, PL, 2024',
+        note: 'Everyone who works in a company, by the size of the whole company. Without farms and the state. The comparison survey BA:432 (2025) counts workplaces. Workers by the size of their workplace, outside farming and government. A branch of a large company can be small. We exclude 2,298,209 with unknown size. The shares cover 9,291,036 with a known size.',
+      },
     ),
     payWhereTheyCameFrom: estimatedBy(method.migrantsHome),
     workWhereTheyCameFrom: estimatedBy(method.migrantsHome),
@@ -679,13 +682,9 @@ export const poland = countryModel({
             ),
           },
         ),
-        by.industries.workForThemselves.ilostatStatusKindStatusByRest.of(
-          { public_admin: 0 },
-          2025,
-          {
-            at: 'EMP_TEMP_SEX_STE_ECO_NB_A; sex=SEX_T; STE_AGGREGATE_SLF over SLF and EES, ISIC rev. 4 O U, 2025',
-          },
-        ),
+        by.industries.workForThemselves.eurostatNamaEmp.of({ public_admin: 0 }, 2025, {
+          note: 'Employment and pay both cover public administration and international bodies. The domestic accounts count 1,240,500 people at work and 1,240,500 employees in 2025. They report 0 people working for themselves. The labour survey gives 0.00% for O + U in 2025. It uses a different way of counting workers.',
+        }),
       ),
       estimatedBy(method.kindPayGroup),
     ),

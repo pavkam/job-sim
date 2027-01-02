@@ -113,6 +113,7 @@ export const myanmar = countryModel({
       2015,
       {
         at: 'EMP_TEMP_SEX_ECO_EST_NB, BA:7009, making, building, mines and power, and market services, 2015',
+        note: 'Workers by the size of their workplace, outside farming and government. A branch of a large company can be small. We exclude 15,808 with unknown size. The shares cover 8,765,341 with a known size. ILO flags unknown size in manufacturing as unreliable (U). In construction the total differs from the counts shown by 1,857 people and the unknown group is blank. We leave that difference unassigned.',
       },
     ),
     payWhereTheyCameFrom: estimatedBy(method.migrantsHome),

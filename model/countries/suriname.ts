@@ -123,7 +123,7 @@ export const suriname = countryModel({
     workplaces: withRest(
       by.work.workplaces.iloWorkplaceSize.of({ large: 0.2156 }, 2022, {
         at: 'EMP_TEMP_SEX_ECO_EST_NB, BB:15691, making, building, mines and power, and market services, 2022',
-        note: note.peopleByWorkplaceSize4,
+        note: 'Workers by the size of their workplace, outside farming and government. A branch of a large company can be small. Reported counts are 43,355 in places with 1–4 people, 59,651 with 5–49 and 28,307 with 50 or more. Only the large share is observed. We allocate 40.15% of the middle group to 5–9, the median of 77 surveys. Allocating none or all puts the 1–9 share between 33.02% and 78.44%, and 10–49 between 0% and 45.43%. We exclude 6,558 with unknown size. The shares cover 131,313 with a known size. ILO flags 50 or more in construction as unreliable (U). In mining and utilities the total differs from the counts shown by 474 people and the unknown group is blank. We leave that difference unassigned.',
       }),
       estimatedBy(method.workplaceSizeSplit),
     ),

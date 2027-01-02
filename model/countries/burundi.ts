@@ -441,7 +441,7 @@ export const burundi = countryModel({
     paysEmployees: estimatedBy(method.fillMedian),
     workForThemselves: withRest(
       table.industries.workForThemselves.BDI,
-      estimatedBy(method.kindPayGroup, method.fillMedian),
+      estimatedBy(method.kindPayGroup, method.fillMedian, method.statusByRest),
     ),
     workers: estimatedBy(method.sectorSplitOwn),
     soldToHouseholds: estimatedBy(method.fillMedian),

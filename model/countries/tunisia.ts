@@ -103,7 +103,7 @@ export const tunisia = countryModel({
       2019,
       {
         at: 'EMP_TEMP_SEX_ECO_EST_NB, BA:743, making, building, mines and power, and market services, 2019',
-        note: 'Everyone at work, by the size of the place where they work, so a branch of a large company can count as small. Without farms and the state. 15% did not know the size and are left out',
+        note: 'Workers by the size of their workplace, outside farming and government. A branch of a large company can be small. We exclude 345,765 with unknown size. The shares cover 1,886,022 with a known size.',
       },
     ),
     payWhereTheyCameFrom: estimatedBy(method.migrantsHome),

@@ -82,6 +82,9 @@ export const afghanistan = countryModel({
     workplaces: by.work.workplaces.iloWorkplaceSize.of(
       { large: 0.02239, middle: 0.07016, small: 0.9074 },
       2021,
+      {
+        note: 'Workers by the size of their workplace, outside farming and government. A branch of a large company can be small. The survey lacks these sizes in manufacturing — 20–49 (no row), 50 or more (blank, U). In manufacturing the total differs from the counts shown by 1,429 people. We leave that difference unassigned. ILO flags 10–19 in manufacturing as unreliable (U). In construction the total differs from the counts shown by 761 people and the unknown group is blank. We leave that difference unassigned. The survey lacks these sizes in mining and utilities — 20–49 (blank, U), 50 or more (blank, U). In mining and utilities the total differs from the counts shown by 4,197 people. We leave that difference unassigned. ILO flags 1, 2–4, 10–19 in mining and utilities as unreliable (U). In market services the total differs from the counts shown by 685 people and the unknown group is blank. We leave that difference unassigned.',
+      },
     ),
     payWhereTheyCameFrom: estimatedBy(method.migrantsHome),
     workWhereTheyCameFrom: estimatedBy(method.migrantsHome),

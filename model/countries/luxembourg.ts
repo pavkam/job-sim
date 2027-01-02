@@ -602,28 +602,19 @@ export const luxembourg = countryModel({
           at: 'EMP_TEMP_SEX_STE_ECO_NB_A; sex=SEX_T; STE_AGGREGATE_SLF over SLF and EES, ISIC rev. 4 D E, 2024',
         }),
         by.industries.workForThemselves.ilostatStatusKindStatusByRest.of(
-          {
-            construction: 0.08154,
-            info_comms: 0.1758,
-            admin_support: 0.1319,
-            public_admin: 0.01371,
-            education: 0.04909,
-          },
+          { construction: 0.08154, info_comms: 0.1758, admin_support: 0.1319, education: 0.04909 },
           2025,
           {
             at: words(
               'EMP_TEMP_SEX_STE_ECO_NB_A; sex=SEX_T; STE_AGGREGATE_SLF over SLF and EES, ISIC rev. 4 ',
-              {
-                construction: 'F,',
-                info_comms: 'J,',
-                admin_support: 'N,',
-                public_admin: 'O U,',
-                education: 'P,',
-              },
+              { construction: 'F,', info_comms: 'J,', admin_support: 'N,', education: 'P,' },
               ' 2025',
             ),
           },
         ),
+        by.industries.workForThemselves.eurostatNamaEmp.of({ public_admin: 0 }, 2025, {
+          note: 'Employment and pay both cover public administration and international bodies. The domestic accounts count 33,560 people at work and 33,560 employees in 2025. They report 0 people working for themselves. These figures are provisional. The labour survey gives 1.37% for O + U in 2025. It uses a different way of counting workers.',
+        }),
       ),
       estimatedBy(method.fillMedian, method.kindPayGroup),
     ),

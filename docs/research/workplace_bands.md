@@ -2,13 +2,15 @@
 
 The app labels workplaces as 1–9, 10–49 and 50 or more people. Its [workplace records](../../src/contract/indicators/work.ts) describe the distribution of **workers**, so a large workplace counts once for each person there. They are separate from the [number of staff per establishment](place_sizes.md) and from [closures of companies](company_sizes.md).
 
-On 2 January 2027 I matched the [ILOSTAT employment table](https://rplumber.ilo.org/data/indicator/?id=EMP_TEMP_SEX_ECO_EST_NB_A&format=.csv&timefrom=2015) used by the [importer](../../scripts/data/workplaces.mjs) to the published country records, by survey, year and workplace size. All 216 values and all 21 comparisons reproduce to four significant digits. The comparison uses the same edition. It checks the arithmetic, while the labels and coverage need separate checks.
+On 2 January 2027 I matched the [ILOSTAT employment table](https://rplumber.ilo.org/data/indicator/?id=EMP_TEMP_SEX_ECO_EST_NB_A&format=.csv&timefrom=2015) used by the [importer](../../scripts/data/workplaces.mjs) to the published country records, by survey, year and workplace size. The previous rule reproduced all 216 values and all 21 comparisons to four significant digits. The comparison uses the same edition. It checks the arithmetic, while the labels and coverage need separate checks.
 
 | Role of the ILO series | Places | Values | What is being compared |
 | --- | ---: | ---: | --- |
-| Primary, detailed sizes | 62 | 186 | Three shares marked measured |
-| Primary, broad sizes | 10 | 30 | Two estimated shares and one measured share per country |
+| Earlier primary, detailed sizes | 62 | 186 | Three shares marked measured |
+| Earlier primary, broad sizes | 10 | 30 | Two estimated shares and one measured share per country |
 | Second series | 7 | 21 | A comparison with company statistics |
+
+After the correction, 61 primary surveys supply detailed sizes and 11 use the broad bands. Only Lesotho’s first two values change. The new entries have allocation limits, as do the other ten broad surveys. The 21 comparisons keep their values. Run `node scripts/data/verify_workplaces.mjs --detail` with the original ILO file and the built database to inspect the two layouts. The diagnostic totals below keep Lesotho’s incomplete detail in view. A missing row is separate from an explicit blank in the unknown group.
 
 ## Where is the 5–9 group?
 

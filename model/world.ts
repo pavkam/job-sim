@@ -1008,18 +1008,20 @@ export const wholeWorld: World = {
     workForThemselves: estimated(
       share(
         row(INDUSTRIES)([
-          0.8679, 0.2227, 0.3973, 0.417, 0.1979, 0.26, 0.114, 0.1076, 0.3608, 0.3559, 0.5873,
+          0.8679, 0.2227, 0.3973, 0.417, 0.1979, 0.26, 0.114, 0.1076, 0.1902, 0.3559, 0.5873,
           0.4878, 0.138, 0.1233, 0.4543, 0.125, 0.07575, 0.07161, 0.3322, 0.2827, 0.2629, 0.1661,
-          0.008522, 0.05383, 0.08933, 0.06115, 0.2614, 0.3877,
+          0.007835, 0.05383, 0.08933, 0.06115, 0.2614, 0.3877,
         ]),
       ),
       method.kindPayWorld,
       from.oursKindSum.at(
-        words(
-          'All ',
-          { 'mining real_estate': '190', 'utilities arts_sport': '191', rest: '192' },
-          ' countries together',
-        ),
+        words('', {
+          'mining real_estate': 'All 190 countries together',
+          'utilities arts_sport': 'All 191 countries together',
+          'construction public_admin':
+            'Workers in 180 countries with both industry employment and total workforce',
+          rest: 'All 192 countries together',
+        }),
         2026,
       ),
     ),

@@ -7,11 +7,18 @@
  */
 import { execFileSync } from 'node:child_process';
 import { mkdirSync } from 'node:fs';
+import { createHash } from 'node:crypto';
+import { pdfText } from './lib/pdf.mjs';
+import { domesticAccounts, domesticUrl, coverageOf, publicStatus, constructionShare, indianStatus, administrationSurvey, checkOfStatus, residualMethod, residualMaths } from './lib/work-status.mjs';
 import { donors, median } from './lib/fill.mjs';
 import { codesByName } from './lib/undata.mjs';
 import { curl } from './lib/download.mjs';
 import { existsSync, readFileSync, readTable, readdirSync, save, writeTable } from './lib/tables.mjs';
 
+// --review-status replays both status changes without downloads or writes.
+// --apply-status saves only those two industries and their dependent estimates.
+const applyStatus=process.argv.includes('--apply-status');
+const reviewStatus=applyStatus||process.argv.includes('--review-status');
 const RAW = 'data/raw/kind_pay';
 const UA = 'Mozilla/5.0 (X11; Linux x86_64; rv:140.0) Gecko/20100101 Firefox/140.0';
 const ME = 'researcher-1';
@@ -24,11 +31,23 @@ const ILO = (id) => 'https://rplumber.ilo.org/data/indicator/?id=' + id + '&type
 mkdirSync(RAW, { recursive: true });
 function get(name, url, ...more) {
   const path = RAW + '/' + name;
+  if(reviewStatus){
+    if(!existsSync(path)){throw new Error('Review needs the saved file '+path);}
+    return path;
+  }
   if (process.env.RESUME !== '1' || !existsSync(path)) {
     curl(['-g', '-sSL', '--fail', '--retry', '3', '-m', '280', '-A', UA, ...more, '-o', path, url]);
   }
   return path;
 }
+// Use a single cited finding from the national survey. Do not fetch a
+// substitute if the reviewed edition is missing.
+const plfs=RAW+'/plfs_2025.pdf';
+if(!existsSync(plfs)||createHash('sha256').update(readFileSync(plfs)).digest('hex')!=='134bf2de5e4b1142d3bae4899c90ec5be3bf5ec03a2ff4b3f7b0bba34eee0da7'){
+ throw new Error('Supply the reviewed 29 May 2026 PLFS 2025 release in '+plfs);
+}
+const construction=constructionShare(pdfText(plfs));
+const publicWorkers=get('public_workers.json',domesticUrl);
 const useva = get('useva_d1.csv', 'https://sdmx.oecd.org/public/rest/data/OECD.SDD.NAD,DSD_NASU@DF_USEVA_T1600,/A..D1+B2A3G+B1G+P1........?startPeriod=2019', '-H', 'Accept: application/vnd.sdmx.data+csv');
 const eurostat = get('eurostat_a64.json', EUROSTAT);
 const surveys = { fine: get('ste_ec2.csv.gz', ILO('EMP_TEMP_SEX_STE_EC2_NB_A')), broad: get('ste_eco.csv.gz', ILO('EMP_TEMP_SEX_STE_ECO_NB_A')) };
@@ -120,6 +139,13 @@ for (const r of readTable(useva, (l) => l.includes(',D1,') || l.includes(',B1G,'
 }
 /** Eurostat's own two letters. */
 const GEO = { EL: 'GRC', AT: 'AUT', BA: 'BIH', BE: 'BEL', BG: 'BGR', CH: 'CHE', CY: 'CYP', CZ: 'CZE', DE: 'DEU', DK: 'DNK', EE: 'EST', ES: 'ESP', FI: 'FIN', FR: 'FRA', HR: 'HRV', HU: 'HUN', IE: 'IRL', IS: 'ISL', IT: 'ITA', LT: 'LTU', LU: 'LUX', LV: 'LVA', ME: 'MNE', MK: 'MKD', MT: 'MLT', NL: 'NLD', NO: 'NOR', PL: 'POL', PT: 'PRT', RO: 'ROU', RS: 'SRB', SE: 'SWE', SI: 'SVN', SK: 'SVK', TR: 'TUR', UK: 'GBR' };
+const domestic=domesticAccounts(JSON.parse(readFileSync(publicWorkers,'utf8')),{...GEO,AL:'ALB',LI:'LIE',XK:'XKX'});
+const coverage=coverageOf(domestic);
+if(coverage.places.length!==34||coverage.pairs.length!==237||coverage.zero!==26||coverage.positive!==4||coverage.blank!==4){
+  throw new Error('Review the 2019–25 domestic headcounts before replacing worker shares');
+}
+const publicSurveys=new Map();
+const comparison=[];
 const europe = new Map();
 {
   const { id, size, dimension, value } = JSON.parse(readFileSync(eurostat, 'utf8'));
@@ -193,6 +219,12 @@ for (const [level, path] of Object.entries(surveys)) {
     const c = line.split(',');
     const item = { STE_AGGREGATE_SLF: 'SLF', STE_AGGREGATE_EES: 'EES', STE_AGGREGATE_X: 'X', STE_AGGREGATE_TOTAL: 'ALL' }[c[at.classif1]];
     const code = /^(?:EC2|ECO)_ISIC4_([A-Z]\d*|TOTAL)$/.exec(c[at.classif2] ?? '')?.[1];
+    if(level==='fine'&&item&&['O84','U99'].includes(code)&&c[at.sex]==='SEX_T'){
+      const id=c[at.ref_area]+' '+c[at.time];
+      const groups=publicSurveys.get(id)??publicSurveys.set(id,{}).get(id);
+      const group=groups[code]??={};
+      group[item==='ALL'?'TOTAL':item]={people:c[at.obs_value]===''?undefined:Math.round(Number(c[at.obs_value])*1000),flag:c[at.obs_status],survey:c[at.source]};
+    }
     if (item && code && isIso.has(c[at.ref_area]) && c[at.obs_value] !== '') {
       put(people[level], c[at.ref_area], Number(c[at.time]), item, code === 'TOTAL' ? '_T' : code, Number(c[at.obs_value]));
     }
@@ -261,7 +293,7 @@ const simulated = places.filter((iso) => labourShare.has(iso + '|'));
 
 const HEAD = {
   facts: ['iso3', 'indicator', 'category', 'value', 'unit', 'year', 'source_id', 'locator', 'quality', 'method_id', 'note'],
-  checks: ['iso3', 'indicator', 'category', 'check', 'second_source_id', 'second_value', 'difference_pct', 'result', 'checked_by', 'checked_on', 'note', 'second_year'],
+  checks: ['iso3', 'indicator', 'category', 'check', 'second_source_id', 'second_value', 'difference_pct', 'result', 'checked_by', 'checked_on', 'note', 'second_year','seen_value'],
 };
 const out = { facts: [], checks: [] };
 const r4 = (v) => Number(v.toPrecision(4));
@@ -315,30 +347,82 @@ for (const iso of places) {
     const own = selfEmployed(iso, kind);
     if (own) {
       tally.survey++;
+      let change;
+      if(iso==='IND'&&kind.id==='construction'){
+        change=indianStatus(construction,own);
+        out.checks.push({iso3:iso,indicator:OWN,category:kind.id,check:'total',second_source_id:'mospi_plfs_2025',second_value:construction.complement,second_year:2025,difference_pct:0,seen_value:change.value,result:'agrees',checked_by:'lead',checked_on:'2027-01-02',note:'Subtracting the two paid groups from the whole gives the published self-employed share. The independently coded ILO comparison disagrees.'});
+      }
+      if(kind.id==='public_admin'&&pay){
+        change=publicStatus(domestic.get(iso+' '+pay.year),pay,own);
+        if(iso==='AUT'&&change){
+          change.note+=' The Austrian survey changed in 2021. Its public administration figures rose sharply at that point. The reason is uncertain.';
+        }
+      }
+      if(change){
+        out.checks.push(checkOfStatus(iso,kind.id,change,own));
+        comparison.push({iso,category:kind.id,year:pay.year,codes:pay.codes,previous:own.value,series:change.keepSurvey?'comparison':'matched',value:change.keepSurvey?own.value:change.value});
+        if(!change.keepSurvey){
+          direct[OWN].get(kind.id).set(iso,change.value);
+          record(iso,OWN,kind.id,change.value,change.year,change.source,change.locator,change.quality,change.method,change.note);
+          continue;
+        }
+      }
       direct[OWN].get(kind.id).set(iso, own.value);
       record(iso, OWN, kind.id, own.value, own.year, 'ilostat_status_kind', (own.level === 'fine' ? 'EMP_TEMP_SEX_STE_EC2_NB_A' : 'EMP_TEMP_SEX_STE_ECO_NB_A') + '; sex=SEX_T; STE_AGGREGATE_SLF over SLF and EES, ISIC rev. 4 ' + own.codes.join(' ') + ', ' + own.year, own.exact ? 'measured' : 'estimated', own.exact ? (own.rest ? BY_REST : '') : 'm_kind_pay_group', [own.exact ? '' : 'Published only for a wider group: ' + own.codes.join(' '), own.rest ? 'So few are in one of the two that the survey leaves the number out. It is the total less the others' : ''].filter(Boolean).join('. '));
-      check(iso, OWN, kind.id, 'second_source', 'no_second_source', 'Only the ILO publishes this for so many countries');
+      const row=out.facts.at(-1);
+      if(change?.keepSurvey){
+        row.note=[row.note,change.note].filter(Boolean).join('. ');
+      }else if(kind.id==='public_admin'&&own.value>0.05&&own.level==='fine'){
+        const groups=publicSurveys.get(iso+' '+own.year);
+        const surveys=new Set(own.codes.flatMap(code=>Object.values(groups[code]??{}).map(c=>c.survey)));
+        if(surveys.size!==1){throw new Error('Check the administration survey in '+iso);}
+        const result=administrationSurvey(own.codes,groups);
+        if(r4(result.value)!==r4(own.value)){throw new Error('Review the combination of O84 and U99 in '+iso);}
+        row.note=result.note;
+        row.locator+=', survey '+[...surveys][0];
+        if(own.rest){row.quality='estimated';}
+        comparison.push({iso,category:kind.id,year:own.year,series:'survey',...result});
+      }
+      if(!change){check(iso, OWN, kind.id, 'second_source', 'no_second_source', 'Only the ILO publishes this for so many countries');}
     }
   }
 }
+const affected=row=>row.indicator===OWN&&['construction','public_admin'].includes(row.category);
+const key=row=>[row.iso3,row.indicator,row.category].join('|');
+const old=readTable('data/facts/labour_kind_pay.csv');
+const oldMap=new Map(old.map(r=>[key(r),r]));
 for (const indicator of [PAY, OWN]) {
   for (const kind of KINDS) {
     const values = direct[indicator].get(kind.id);
+    const status=affected({indicator,category:kind.id});
+    // Use the published donor shares and only the places with a stored
+    // estimate. A place with partial accounts may have labour income but
+    // lack the other records needed to simulate its workplaces.
+    const published=status?new Map([...values].map(([iso,v])=>[iso,r4(v)])):values;
     for (const iso of simulated.filter((p) => !values.has(p))) {
-      const from = donors(iso, values, meta);
+      const prior=oldMap.get([iso,indicator,kind.id].join('|'));
+      if(status&&reviewStatus&&!prior){continue;}
+      const from = donors(iso, published, meta);
+      if(status&&reviewStatus){
+        const members=prior.locator.split('). ').at(-1).split(', ').toSorted();
+        if(prior.method_id!=='m_fill_median'||members.join()!==from.d.map(item=>item.c).toSorted().join()){
+          throw new Error('Review the donor countries for '+iso+' '+kind.id);
+        }
+      }
       tally[indicator === PAY ? 'fill' : 'filledOwn']++;
       record(iso, indicator, kind.id, median(from.d.map((d) => d.v)), Number(today.slice(0, 4)), 'ours_fill', 'Median of ' + from.d.length + ' countries: ' + from.label, 'estimated', 'm_fill_median', '');
       check(iso, indicator, kind.id, 'second_source', 'no_second_source', 'A guess from similar countries');
     }
     // The world: all pay over all that is added, and all who work for themselves over all workers.
     let [top, bottom] = [0, 0];
-    const counted = places.filter((iso) => records.has([iso, indicator, kind.id].join('|')));
+    const counted = places.filter((iso) => records.has([iso, indicator, kind.id].join('|'))&&(!status||(workers.get(iso+'|'+kind.id)>0&&workforce.get(iso+'|')>0)));
     for (const iso of counted) {
       const weight = indicator === PAY ? (added.get(iso + '|' + kind.id) ?? 0) * gdp.get(iso + '|') : (workers.get(iso + '|' + kind.id) ?? 0) * (workforce.get(iso + '|') ?? 0);
       top += weight * records.get([iso, indicator, kind.id].join('|')).value;
       bottom += weight;
     }
-    record('WLD', indicator, kind.id, top / bottom, Number(today.slice(0, 4)), 'ours_kind_sum', 'All ' + counted.length + ' countries together', 'estimated', 'm_kind_pay_world', '');
+    const covered=status?'Workers in '+counted.length+' countries with both industry employment and total workforce':'All '+counted.length+' countries together';
+    record('WLD', indicator, kind.id, top / bottom, Number(today.slice(0, 4)), 'ours_kind_sum', covered, 'estimated', 'm_kind_pay_world', '');
     check('WLD', indicator, kind.id, 'second_source', 'no_second_source', 'Our own sum over countries');
   }
 }
@@ -355,6 +439,40 @@ for (const iso of places) {
     check(iso, PAY, '', 'total', agrees ? 'agrees' : 'differs_explained', 'All kinds of business, weighted by what they add in our own table, against the whole economy in the accounts.' + (agrees ? '' : iso === 'COL' ? ' The total that the publisher gives for all pay in this year is twice that of the year before, and more than all its own parts.' : ' Our table of what they add is from another year or source.'), { source: 'oecd_nasu', value: whole, ours: sum, year });
   }
 }
+if(reviewStatus){
+ const selected=out.facts.filter(affected);
+ const changes=selected.filter(r=>Number(oldMap.get(key(r))?.value)!==r.value);
+ const other=out.facts.filter(r=>!affected(r)&&Number(oldMap.get(key(r))?.value)!==r.value);
+ const additions=other.filter(r=>!oldMap.has(key(r)));
+ const unaffected=other.filter(r=>r.method_id!=='m_fill_median');
+ const unmatched=old.filter(r=>!records.has(key(r)));
+ const unrequested=selected.filter(r=>!oldMap.has(key(r))||(!['m_fill_median','m_kind_pay_world'].includes(r.method_id)&&!comparison.some(c=>c.iso===r.iso3&&c.category===r.category)&&Number(oldMap.get(key(r)).value)!==r.value));
+ const report={
+  coverage:{total:coverage.pairs.length,latest:coverage.places.length,zero:coverage.zero,positive:coverage.positive,blank:coverage.blank},
+  matched:comparison.filter(c=>c.series==='matched').length,
+  missingU:comparison.filter(c=>c.series==='comparison').map(c=>c.iso),
+  surveys:comparison.filter(c=>c.series==='survey').length,
+  changes:changes.map(r=>[r.iso3,r.category,Number(oldMap.get(key(r))?.value),r.value]),
+  excludedEstimates:other.length-additions.length,excludedAdditions:additions.length,excludedDirect:unaffected.length,missing:unmatched.length,unrequested:unrequested.length,
+ };
+ console.log(JSON.stringify(process.argv.includes('--detail')?{report,comparison,coverage,series:Object.fromEntries(domestic)}:report));
+ if(applyStatus){
+  if(unrequested.length||unmatched.length||unaffected.length||selected.length!==old.filter(affected).length||report.matched!==32||report.surveys!==16||report.missingU.toSorted().join(' ')!=='ALB BEL EST'){
+   throw new Error('Review the source coverage and all changed keys before publication');
+  }
+  const {keepEach}=await import('../world/records.mjs');
+  // Keep the original citations and text on donor rows and on
+  // unchanged industries. Only the new medians and world totals move.
+  const revised=selected.map(r=>{
+    const prior=oldMap.get(key(r));
+    if(r.method_id==='m_fill_median'){return {...prior,value:r.value};}
+    if(r.iso3==='WLD'||comparison.some(c=>c.iso===r.iso3&&c.category===r.category)){return r;}
+    return prior;
+  });
+  const checks=out.checks.filter(row=>affected(row)&&row.checked_by==='lead');
+  await keepEach([{by:'lead',mine:affected,facts:revised,checks,methods:[residualMethod],formulas:[residualMaths]}]);
+ }
+}else{
 out.facts.sort((a, b) => a.iso3.localeCompare(b.iso3) || a.indicator.localeCompare(b.indicator));
 writeTable('data/facts/' + NAME + '.csv', HEAD.facts, out.facts);
 writeTable('data/checks/' + NAME + '.csv', HEAD.checks, out.checks);
@@ -365,14 +483,17 @@ writeTable('data/sources/' + NAME + '.csv', ['source_id', 'title', 'publisher', 
   { source_id: 'ilostat_status_kind', title: 'Employment by status in employment and economic activity', publisher: 'International Labour Organization, ILOSTAT', url: 'https://ilostat.ilo.org/data/', accessed: today, licence: 'CC BY 4.0' },
 ]);
 writeTable('data/methods/' + NAME + '.csv', ['method_id', 'title', 'explanation', 'formula', 'inputs'], [
+  residualMethod,
   { method_id: 'm_kind_pay_group', title: 'Kinds of business that are published only together', explanation: 'Some accounts and surveys publish several of our kinds of business as one, for example hotels together with restaurants, or all factories. Then each of them gets the figure of the group. How they differ inside the group is not known from this source.', formula: 'share of the kind = share of the group', inputs: PAY + '|' + OWN },
   { method_id: BY_REST, title: 'Few people in one status: the total less the others', explanation: 'Surveys leave a number out where only few people gave that answer. It doesn’t mean that there are none. The International Labour Organization also publishes how many people work in the kind of business altogether. We take from it those whose status is published, and what is left belongs to the one that is missing.\n\nWhat it can’t say\nThe number stands on few people who were asked, so it can be some points off.', formula: 'work for themselves = all - employees - status not known', inputs: OWN },
   { method_id: 'm_kind_pay_world', title: 'The world: all countries together', explanation: 'For pay we add up what this kind of business pays in every country and divide by all that it adds. For people who work for themselves we add up the people and divide by all who work in this kind of business. Countries with a guess count with their guess.', formula: 'pay = sum(share x value added) / sum(value added); people = sum(share x workers) / sum(workers)', inputs: PAY + '|' + OWN + '|sector_value_added|employment_by_sector|gdp|workforce' },
 ]);
 writeTable('data/formulas/' + NAME + '.csv', ['method_id', 'formula_tex', 'where', 'numbers_tex', 'values'], [
+  residualMaths,
   { method_id: BY_REST, formula_tex: String.raw`s = \dfrac{N - E - X}{N - X}`, where: 's: part who work for themselves | N: all who work in the kind of business | E: employees | X: people whose status is not known', numbers_tex: '', values: '' },
 ]);
 const worst = compared.toSorted((a, b) => b.off - a.off);
 console.log(places.length, 'places', JSON.stringify(tally), '| second reading', compared.length, 'within 5 points', compared.filter((c) => c.off <= 0.05).length, 'worst', worst.slice(0, 8).map((w) => [w.iso, w.kind, w.source, w.off.toFixed(2)].join(' ')).join('; '));
 console.log('countries with pay from', [oecd, un].map((t, k) => new Set([...t.keys()].filter((i) => places.includes(i))).size + (k ? ' UN' : ' OECD')).join(', '), '| totals', totals.length, 'worst', totals.toSorted((a, b) => Math.abs(b.sum - b.whole) - Math.abs(a.sum - a.whole)).slice(0, 8).map((t) => t.iso + ' ' + t.sum.toFixed(3) + '/' + t.whole.toFixed(3)).join(', '));
 await save();
+}

@@ -116,7 +116,7 @@ export const burkinaFaso = countryModel({
       2023,
       {
         at: 'EMP_TEMP_SEX_ECO_EST_NB, BA:15678, making, building, mines and power, and market services, 2023',
-        note: note.peopleByWorkplaceSize2,
+        note: 'Workers by the size of their workplace, outside farming and government. A branch of a large company can be small. We exclude 189,124 with unknown size. The shares cover 2,728,973 with a known size. The survey lacks these sizes in construction — 20–49 (blank, U). In construction the total differs from the counts shown by 789 people. We leave that difference unassigned. ILO flags 10–19, 50 or more in construction as unreliable (U). ILO flags 20–49 in mining and utilities as unreliable (U).',
       },
     ),
     payWhereTheyCameFrom: estimatedBy(method.migrantsHome),

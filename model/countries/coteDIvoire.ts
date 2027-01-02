@@ -122,7 +122,7 @@ export const coteDIvoire = countryModel({
       2017,
       {
         at: 'EMP_TEMP_SEX_ECO_EST_NB, BA:14098, making, building, mines and power, and market services, 2017',
-        note: note.peopleByWorkplaceSize2,
+        note: 'Workers by the size of their workplace, outside farming and government. A branch of a large company can be small. We exclude 219,403 with unknown size. The shares cover 3,449,764 with a known size. ILO flags 20–49 in construction as unreliable (U). ILO flags 5–9, 10–19, 20–49, 50 or more in mining and utilities as unreliable (U).',
       },
     ),
     payWhereTheyCameFrom: estimatedBy(method.migrantsHome),

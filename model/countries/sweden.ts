@@ -581,16 +581,13 @@ export const sweden = countryModel({
           2025,
         ),
         by.industries.workForThemselves.ilostatStatusKindStatusByRest.of(
-          { mining: 0, utilities: 0.002801, public_admin: 0 },
+          { mining: 0, utilities: 0.002801 },
           2025,
-          {
-            at: words(
-              'EMP_TEMP_SEX_STE_ECO_NB_A; sex=SEX_T; STE_AGGREGATE_SLF over SLF and EES, ISIC rev. 4 ',
-              { mining: 'B,', utilities: 'D E,', public_admin: 'O,' },
-              ' 2025',
-            ),
-          },
         ),
+        by.industries.workForThemselves.eurostatNamaEmp.of({ public_admin: 0 }, 2025, {
+          at: 'Eurostat nama_10_a64_e, THS_PER, EMP_DC, SAL_DC and SELF_DC, NACE O, 2025',
+          note: 'Employment and pay both cover public administration alone. The domestic accounts count 265,000 people at work and 265,000 employees in 2025. They report 0 people working for themselves. The labour survey gives 0.00% for O in 2025. It uses a different way of counting workers.',
+        }),
       ),
       estimatedBy(method.kindPayGroup),
     ),

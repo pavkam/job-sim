@@ -107,6 +107,7 @@ export const fiji = countryModel({
       2024,
       {
         at: 'EMP_TEMP_SEX_ECO_EST_NB, BA:1135, making, building, mines and power, and market services, 2024',
+        note: 'Workers by the size of their workplace, outside farming and government. A branch of a large company can be small. The survey lacks these sizes in mining and utilities — 1 (blank, U). In mining and utilities the total differs from the counts shown by 90 people. We leave that difference unassigned. ILO flags 2–4 in mining and utilities as unreliable (U).',
       },
     ),
     payWhereTheyCameFrom: estimatedBy(method.migrantsHome),

@@ -826,13 +826,9 @@ export const averagePay2 = 'No usable earnings survey for this country.';
 export const averagePay3 =
   'The survey figure for this country is outside 0.5 to 1.0 times the labour cost per worker and was not used.';
 export const peopleByWorkplaceSize =
-  'Everyone at work, by the size of the place where they work, so a branch of a large company can count as small. Without farms and the state';
-export const peopleByWorkplaceSize2 =
-  'Everyone at work, by the size of the place where they work, so a branch of a large company can count as small. Without farms and the state. 6% did not know the size and are left out';
-export const peopleByWorkplaceSize3 =
   'Everyone who works in a company, by the size of the whole company. Without farms and the state';
-export const peopleByWorkplaceSize4 =
-  'The survey has places with 1 to 4, 5 to 49 and 50 or more. We split the middle one as in the middle country of 77';
+export const peopleByWorkplaceSize2 =
+  'Workers by the size of their workplace, outside farming and government. A branch of a large company can be small.';
 export const noncitizenMeanAge = 'Mean age of the workers without citizenship. All workers: 40.9';
 export const noncitizenMeanAge2 =
   'No ages by citizenship are published here: the mean age of all workers stands in';

@@ -5,7 +5,7 @@
 // Value added: TiVA VALU by activity (US dollars) over GDP in US dollars (World Bank, Taiwan from the IMF WEO).
 // Groups that TiVA does not split (trade, hotels and restaurants, finance, professional services, health and care) are
 // split by the employment shares of their kinds of business, as in economy_sectors.mjs.
-// Jobs: TiM EMPN (persons engaged) by activity over all persons engaged; the same groups split the same way.
+// Jobs: keep the ILO employment share in C and H. Use OECD TiM EMPN to apportion each of those two sections.
 // Second sources: the World Bank's manufacturing share of GDP (NV.IND.MANF.ZS) for value added, the ILO-based shares
 // we had for jobs. economy_sectors.mjs and labour_facts2.mjs leave these countries to this file.
 // Writes data/facts/economy_sectors_tiva.csv, data/checks/economy_sectors_tiva.csv, data/sources/economy_sectors_tiva.csv
@@ -13,6 +13,7 @@
 import { execFileSync } from 'node:child_process';
 import { mkdirSync } from 'node:fs';
 import { parseLine, toCsv } from './lib/csv.mjs';
+import { method as splitMethod, maths as splitMaths } from './lib/employment-split.mjs';
 import { curl } from './lib/download.mjs';
 import { existsSync, readFileSync, readTable, save, writeFileSync } from './lib/tables.mjs';
 
@@ -225,8 +226,9 @@ writeFileSync('data/methods/economy_sectors_tiva.csv', toCsv(['method_id', 'titl
   { method_id: 'm_tiva_share', title: 'Kinds of business from the OECD trade tables', explanation: 'The OECD builds tables of what each kind of business adds to the economy, for 76 countries, to follow trade through them. We take its value added for 2022 and divide by GDP of the same year.', formula: 'value added(kind) / GDP', inputs: 'oecd_tiva_2026|wb_gdp_usd' },
   { method_id: 'm_tiva_split', title: 'Kinds of business inside an OECD group', explanation: 'The OECD tables keep some kinds of business together, for example shops with wholesale or hospitals with care homes. We split such a group by how many people work in each part.', formula: 'value added(group) x jobs(kind) / jobs(group)', inputs: 'oecd_tiva_2026|employment_by_sector' },
   { method_id: 'm_tim_share', title: 'Jobs by kind of business from the OECD trade tables', explanation: 'The OECD counts the people who work in each kind of business, employees and self-employed, for its tables of trade in jobs. We take the share of each kind in all of them, for 2022.', formula: 'persons engaged(kind) / persons engaged(all)', inputs: 'oecd_tim_2025' },
-  { method_id: 'm_tim_split', title: 'Jobs inside an OECD group', explanation: 'Where the OECD keeps kinds of business together, we split the group with the shares its parts had in the figures we built from ILO surveys.', formula: 'jobs(group) x earlier share(kind) / earlier share(group)', inputs: 'oecd_tim_2025|employment_by_sector' },
+  splitMethod,
 ]));
+writeFileSync('data/formulas/methods.csv',toCsv(['method_id','formula_tex','where','numbers_tex','values'],[splitMaths]));
 writeFileSync('data/raw/tiva/covered.json', JSON.stringify({ sector_value_added: VA_USED, employment_by_sector: JOB_USED }));
 console.log(report.join('\n'));
 console.log('kept as before:', kept.join('; '));

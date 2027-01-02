@@ -518,16 +518,12 @@ export const montenegro = countryModel({
           2025,
         ),
         by.industries.workForThemselves.ilostatStatusKindStatusByRest.of(
-          { mining: 0, utilities: 0.01538, public_admin: 0 },
+          { mining: 0, utilities: 0.01538 },
           2025,
-          {
-            at: words(
-              'EMP_TEMP_SEX_STE_ECO_NB_A; sex=SEX_T; STE_AGGREGATE_SLF over SLF and EES, ISIC rev. 4 ',
-              { mining: 'B,', utilities: 'D E,', public_admin: 'O U,' },
-              ' 2025',
-            ),
-          },
         ),
+        by.industries.workForThemselves.eurostatNamaEmp.of({ public_admin: 0 }, 2025, {
+          note: 'Employment and pay both cover public administration and international bodies. The domestic accounts count 23,210 people at work and 23,210 employees in 2025. They report 0 people working for themselves. The labour survey gives 0.00% for O + U in 2025. It uses a different way of counting workers.',
+        }),
       ),
       estimatedBy(method.kindPayGroup),
     ),

@@ -457,7 +457,13 @@ export const belize = countryModel({
             ),
           },
         ),
-        by.industries.workForThemselves.ilostatStatusKindStatusByRest.of({ mining: 0.05469 }, 2019),
+        by.industries.workForThemselves.ilostatStatusKindStatusByRest.of(
+          { mining: 0.05469 },
+          2019,
+          {
+            at: 'EMP_TEMP_SEX_STE_ECO_NB_A; sex=SEX_T; STE_AGGREGATE_SLF over SLF and EES, ISIC rev. 4 B, 2019',
+          },
+        ),
       ),
       estimatedBy(method.kindPayGroup, method.fillMedian),
     ),

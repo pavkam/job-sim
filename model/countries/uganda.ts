@@ -123,7 +123,7 @@ export const uganda = countryModel({
     workplaces: withRest(
       by.work.workplaces.iloWorkplaceSize.of({ large: 0.05472 }, 2021, {
         at: 'EMP_TEMP_SEX_ECO_EST_NB, BA:13047, making, building, mines and power, and market services, 2021',
-        note: note.peopleByWorkplaceSize4,
+        note: 'Workers by the size of their workplace, outside farming and government. A branch of a large company can be small. Reported counts are 3,668,450 in places with 1–4 people, 998,646 with 5–49 and 270,185 with 50 or more. Only the large share is observed. We allocate 40.15% of the middle group to 5–9, the median of 77 surveys. Allocating none or all puts the 1–9 share between 74.30% and 94.53%, and 10–49 between 0% and 20.23%. We exclude 60,257 with unknown size. The shares cover 4,937,281 with a known size. ILO flags unknown size in manufacturing as unreliable (U). In mining and utilities the total differs from the counts shown by 1,357 people and the unknown group is blank. We leave that difference unassigned.',
       }),
       estimatedBy(method.workplaceSizeSplit),
     ),

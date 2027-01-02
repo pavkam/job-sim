@@ -21,7 +21,8 @@ const ours = (iso3, indicator) => {
   const row = parseLine(facts.find(line => line.startsWith(iso3 + ',' + indicator + ',,')) ?? '');
   return row.length > 1 && { value: Number(row[3]), year: row[5], source: row[6] };
 };
-const rows = [];
+// Preserve the model's allocation limits and other ranges derived from estimates.
+const rows = readFileSync('data/errors/published.csv','utf8').trimEnd().split(/\r?\n/).slice(1).map(parseLine).filter(cells=>!cells[5]);
 
 const hvs = pdfText(fetchTo('https://www.census.gov/housing/hvs/files/qtr425/Q425press.pdf', 'hvs2025q4.pdf'));
 quoteFrom(hvs, 'The Census release', 'The homeownership rate of 65.7 percent');

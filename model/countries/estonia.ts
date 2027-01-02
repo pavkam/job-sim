@@ -550,7 +550,13 @@ export const estonia = countryModel({
             ),
           },
         ),
-        by.industries.workForThemselves.ilostatStatusKindStatusByRest.of({ mining: 0.04941 }, 2024),
+        by.industries.workForThemselves.ilostatStatusKindStatusByRest.of(
+          { mining: 0.04941 },
+          2024,
+          {
+            at: 'EMP_TEMP_SEX_STE_ECO_NB_A; sex=SEX_T; STE_AGGREGATE_SLF over SLF and EES, ISIC rev. 4 B, 2024',
+          },
+        ),
         by.industries.workForThemselves.ilostatStatusKindStatusByRest.of(
           { utilities: 0.0107, public_admin: 0.001075, education: 0.02273 },
           2025,
@@ -559,6 +565,14 @@ export const estonia = countryModel({
               'EMP_TEMP_SEX_STE_ECO_NB_A; sex=SEX_T; STE_AGGREGATE_SLF over SLF and EES, ISIC rev. 4 ',
               { utilities: 'D E,', public_admin: 'O,', education: 'P,' },
               ' 2025',
+            ),
+            note: words(
+              'So few are in one of the two that the survey leaves the number out. It is the total less the ',
+              {
+                public_admin:
+                  'others. The domestic accounts count 42,700 people at work and 42,660 employees in 2025. The self-employed count is blank. The difference gives an estimated 40 people at published precision. These counts cover administration alone. Pay includes international bodies, whose headcounts are missing. We retain the survey share.',
+                rest: 'others',
+              },
             ),
           },
         ),

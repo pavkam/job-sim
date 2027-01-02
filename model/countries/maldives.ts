@@ -97,7 +97,7 @@ export const maldives = countryModel({
       2025,
       {
         at: 'EMP_TEMP_SEX_ECO_EST_NB, BA:17293, making, building, mines and power, and market services, 2025',
-        note: 'Everyone at work, by the size of the place where they work, so a branch of a large company can count as small. Without farms and the state. 21% did not know the size and are left out',
+        note: 'Workers by the size of their workplace, outside farming and government. A branch of a large company can be small. We exclude 78,162 with unknown size. The shares cover 298,689 with a known size. ILO flags unknown size in manufacturing as unreliable (U). In mining and utilities the total differs from the counts shown by 492 people. We leave that difference unassigned.',
       },
     ),
     payWhereTheyCameFrom: estimatedBy(method.migrantsHome),

@@ -93,13 +93,13 @@ export const workplaces = {
     'share',
     from.iloWorkplaceSize,
     'EMP_TEMP_SEX_ECO_EST_NB, BA:15715, making, building, mines and power, and market services, {year}',
-    { error: noneKnown, note: note.peopleByWorkplaceSize, method: method.workplaceSize },
+    { error: noneKnown, note: note.peopleByWorkplaceSize2, method: method.workplaceSize },
   ),
   eurostatCompanySize: measures(
     'share',
     from.eurostatCompanySize,
     'sbs_sc_ovw, EMP_NR, B-S_X_O_S94, AL, {year}',
-    { error: noneKnown, note: note.peopleByWorkplaceSize3, method: method.workplaceSize },
+    { error: noneKnown, note: note.peopleByWorkplaceSize, method: method.workplaceSize },
   ),
   oecdCompanySize: measures(
     'share',

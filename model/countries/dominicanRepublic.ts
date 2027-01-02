@@ -109,7 +109,7 @@ export const dominicanRepublic = countryModel({
       2025,
       {
         at: 'EMP_TEMP_SEX_ECO_EST_NB, BA:13413, making, building, mines and power, and market services, 2025',
-        note: 'Everyone at work, by the size of the place where they work, so a branch of a large company can count as small. Without farms and the state. 7% did not know the size and are left out',
+        note: 'Workers by the size of their workplace, outside farming and government. A branch of a large company can be small. We exclude 223,124 with unknown size. The shares cover 2,982,140 with a known size. ILO flags 2–4, 5–9 in mining and utilities as unreliable (U).',
       },
     ),
     payWhereTheyCameFrom: estimatedBy(method.migrantsHome),

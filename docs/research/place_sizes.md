@@ -35,9 +35,9 @@ The [ILOSTAT series](https://rplumber.ilo.org/data/indicator/?id=EMP_TEMP_SEX_EC
 
 The detailed counts for 10–19 and 20–49 already sum to 39,682. The file gives no separate 5–9 observation. These lines could reflect the survey's coding. They cannot establish that nobody works in a place of 5–9 people.
 
-The [published entry](../../model/countries/lesotho.ts) assigns **71.13%** to workplaces with 1–9 people. It comes from 145,564 workers in the detailed 1 and 2–4 bands divided by 204,650 with a reported size. The broad bands differ by one worker after rounding. Neither calculation supplies the missing 5–9 group.
+The previous entry assigned **71.13%** to workplaces with 1–9 people. It comes from 145,564 workers in the detailed 1 and 2–4 bands divided by 204,650 with a reported size. The broad bands differ by one worker after rounding. Neither calculation supplies the missing 5–9 group.
 
-Using the [split for incomplete surveys](workplace_bands.md#how-the-split-works) gives the following comparison for the 204,651 workers of known size.
+The [updated entry](../../model/countries/lesotho.ts) uses the median shown below and keeps the observed large band. Using the [split for incomplete surveys](workplace_bands.md#how-the-split-works) gives the following comparison for the 204,651 workers of known size.
 
 | Allocation of 5–49 to 5–9 | 1–9 | 10–49 | 50 or more |
 | --- | ---: | ---: | ---: |

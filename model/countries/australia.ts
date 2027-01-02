@@ -117,7 +117,7 @@ export const australia = countryModel({
       2021,
       {
         at: 'EMP_TEMP_SEX_ECO_EST_NB, BB:15747, making, building, mines and power, and market services, 2021',
-        note: 'Everyone at work, by the size of the place where they work, so a branch of a large company can count as small. Without farms and the state. 1% did not know the size and are left out',
+        note: 'Workers by the size of their workplace, outside farming and government. A branch of a large company can be small. We exclude 109,662 with unknown size. The shares cover 7,246,417 with a known size. In manufacturing the total differs from the counts shown by 4,671 people and the unknown group is blank. We leave that difference unassigned. ILO flags unknown size in construction as unreliable (U). In mining and utilities the total differs from the counts shown by 638 people and the unknown group is blank. We leave that difference unassigned. ILO flags 1, 2–4, 5–9, 10–19 in mining and utilities as unreliable (U).',
       },
     ),
     payWhereTheyCameFrom: estimatedBy(method.migrantsHome),

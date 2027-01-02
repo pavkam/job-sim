@@ -542,16 +542,13 @@ export const latvia = countryModel({
           2025,
         ),
         by.industries.workForThemselves.ilostatStatusKindStatusByRest.of(
-          { mining: 0.04041, utilities: 0.03272, public_admin: 0.002636 },
+          { mining: 0.04041, utilities: 0.03272 },
           2025,
-          {
-            at: words(
-              'EMP_TEMP_SEX_STE_ECO_NB_A; sex=SEX_T; STE_AGGREGATE_SLF over SLF and EES, ISIC rev. 4 ',
-              { mining: 'B,', utilities: 'D E,', public_admin: 'O,' },
-              ' 2025',
-            ),
-          },
         ),
+        by.industries.workForThemselves.eurostatNamaEmp.of({ public_admin: 0.0004613 }, 2025, {
+          at: 'Eurostat nama_10_a64_e, THS_PER, EMP_DC, SAL_DC and SELF_DC, NACE O, 2025',
+          note: 'Employment and pay both cover public administration alone. The domestic accounts count 65,030 people at work and 65,000 employees in 2025. They report 30 people working for themselves. The labour survey gives 0.26% for O in 2025. It uses a different way of counting workers.',
+        }),
       ),
       estimatedBy(method.kindPayGroup),
     ),

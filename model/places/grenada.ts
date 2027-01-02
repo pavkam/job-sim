@@ -364,7 +364,7 @@ export const grenada = placeOnMap({
     ),
     workForThemselves: withRest(
       table.industries.workForThemselves.GRD,
-      estimatedBy(method.kindPayGroup),
+      estimatedBy(method.kindPayGroup, method.statusByRest),
     ),
   },
 

@@ -62,6 +62,7 @@ export const seychelles = placeOnMap({
       2025,
       {
         at: 'EMP_TEMP_SEX_ECO_EST_NB, BA:2524, making, building, mines and power, and market services, 2025',
+        note: 'Workers by the size of their workplace, outside farming and government. A branch of a large company can be small. The survey lacks these sizes in mining and utilities — 1 (blank, U). In mining and utilities the total differs from the counts shown by 9 people. We leave that difference unassigned. ILO flags 2–4, 5–9, 10–19 in mining and utilities as unreliable (U).',
       },
     ),
     payWhereTheyCameFrom: estimatedBy(method.migrantsHome),

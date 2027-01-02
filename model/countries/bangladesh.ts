@@ -108,7 +108,7 @@ export const bangladesh = countryModel({
       2017,
       {
         at: 'EMP_TEMP_SEX_ECO_EST_NB, BA:673, making, building, mines and power, and market services, 2017',
-        note: 'Everyone at work, by the size of the place where they work, so a branch of a large company can count as small. Without farms and the state. 10% did not know the size and are left out',
+        note: 'Workers by the size of their workplace, outside farming and government. A branch of a large company can be small. We exclude 2,854,839 with unknown size. The shares cover 25,935,089 with a known size. The survey lacks these sizes in manufacturing — 20–49 (no row). The survey lacks these sizes in construction — 20–49 (no row). The survey lacks these sizes in mining and utilities — 20–49 (no row). The survey lacks these sizes in market services — 20–49 (no row).',
       },
     ),
     payWhereTheyCameFrom: estimatedBy(method.migrantsHome),

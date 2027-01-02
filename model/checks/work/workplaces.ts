@@ -11,8 +11,9 @@ export const workplaces: readonly Check[] = [
   )
     .own()
     .of({
-      'AFG AGO ARG ARM ATG AUS BEL BFA BGD BGR BHS BOL BRA CAN CHE CHL CIV COL CRI CYP CZE DEU DJI DNK DOM ECU ESP EST FIN FJI FRA GBR GEO GHA GMB GNB GRC GTM GUY HND HRV HUN IRL IRN ISL ISR ITA JAM JOR JPN KGZ KHM LAO LBN LBR LSO LTU LUX LVA MDA MDG MDV MKD MLI MLT MMR MNG MRT MWI NAM NCL NER NGA NLD NOR PAK PAN PER PRT PRY PSE ROU RWA SDN SLV SOM SUR SVN SWE SWZ SYC TGO TON TUN TUR UGA UKR URY USA VEN VNM VUT WSM XKX ZAF ZMB ZWE':
+      'AFG AGO ARG ARM ATG AUS BEL BFA BGD BGR BHS BOL BRA CAN CHE CHL CIV COL CRI CYP CZE DEU DJI DNK DOM ECU ESP EST FIN FJI FRA GBR GEO GHA GMB GNB GRC GTM GUY HND HRV HUN IRL IRN ISL ISR ITA JAM JOR JPN KGZ KHM LAO LBN LBR LTU LUX LVA MDA MDG MDV MKD MLI MLT MMR MNG MRT MWI NAM NCL NER NGA NLD NOR PAK PAN PER PRT PRY PSE ROU RWA SDN SLV SOM SUR SVN SWE SWZ SYC TGO TON TUN TUR UGA UKR URY USA VEN VNM VUT WSM XKX ZAF ZMB ZWE':
         every(3),
+      LSO: 'large',
     }),
   check(
     'second_source',
@@ -59,4 +60,22 @@ export const workplaces: readonly Check[] = [
       SRB: { small: [0.3448, -16.4, 2020] },
       SVK: { large: [0.3734, 7.79, 2020] },
     }),
+  check(
+    'total',
+    'agrees',
+    'researcher-2',
+    '2026-12-30',
+    'The three sizes add up to 1. We found no second source',
+  )
+    .own()
+    .with(['saw'], { LSO: { middle: [0.1939], small: [0.7113] } }),
+  check(
+    'total',
+    'agrees',
+    'lead',
+    '2027-01-02',
+    'Known sizes total 204,651. The three shares add to one before rounding. BA:13 omits 5–9 in all four activities. We used the split observed in the middle survey of 77. No independent survey of this split was available.',
+  )
+    .own()
+    .of({ LSO: 'middle small' }),
 ];

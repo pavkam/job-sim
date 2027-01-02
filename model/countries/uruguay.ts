@@ -102,6 +102,7 @@ export const uruguay = countryModel({
       2024,
       {
         at: 'EMP_TEMP_SEX_ECO_EST_NB, BA:16753, making, building, mines and power, and market services, 2024',
+        note: 'Workers by the size of their workplace, outside farming and government. A branch of a large company can be small. ILO flags 2–4 in mining and utilities as unreliable (U).',
       },
     ),
     payWhereTheyCameFrom: estimatedBy(method.migrantsHome),
