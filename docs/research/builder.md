@@ -1,12 +1,14 @@
 # Evidence under the scenario builder
 
-Some laws of the builder (`src/scenario/draw.ts`) were only our judgement until now: how fast AI gets better, the part of the time saved that costs jobs, and the new work that follows.
-- **Effects:** `ai_ability_growth`, `jobs_per_time_saved`, `new_work_per_job_lost`, `new_work_years_later` and `new_work_pay` in [`model/effects/labourBuilder.ts`](../../model/effects/labourBuilder.ts).
-- **Script:** `scripts/data/labour_builder.mjs`.
+The studies below inform three choices in the [scenario builder](../../src/scenario/draw.ts). How fast does AI improve? How much of the time saved costs jobs? What new work follows? The [effect records](../../model/effects/labourBuilder.ts) give reference values, ranges and sources. The [three stories](../../src/scenario/ready.ts) use different settings.
+
+The records are `ai_ability_growth`, `jobs_per_time_saved`, `new_work_per_job_lost`, `new_work_years_later` and `new_work_pay`.
 
 ## How fast AI gets better
 
-The builder's unit is **ability**. What AI reaches of a job is 1 − (1 − today)^ability, and the dial says how much ability rises each year. No published measure is a share of all work. Three come near it:
+The [index calculation](../../scripts/data/labour_builder.mjs) starts with the fraction of tasks seen in use, `c`. With **ability** `a` it counts `1 − (1 − c)ᵃ`. Today's ability is one. In a scenario the builder applies that curve separately within the tasks software and robots can reach. For example, if half the job requires hands, software can reach at most the other half. The dial sets the yearly growth in ability.
+
+These three measures describe different kinds of work.
 
 | Measure | 2024-2026 | Ability a year |
 |---|---|---|
@@ -16,11 +18,11 @@ The builder's unit is **ability**. What AI reaches of a job is 1 − (1 − toda
 
 - **The index is reproduced.** From Anthropic's first data we get 36.2% of 974 jobs with a quarter of their tasks seen and 4.1% with three quarters. Anthropic published 36% and 4%. Reaching 49% under the builder's law takes an ability of 1.87.
 - **When the horizon doubled.** Over those months, each doubling of METR's horizon coincided with a 19% rise in ability inferred from observed use and a 33% rise in ability inferred from GDPval. The comparison alone cannot establish cause.
-- **Proposal.**
-  - Default +77% a year: the index, including the quiet months up to February 2026.
-  - Low +35%: the rise per doubling, at the slower pace of 2019-2025.
-  - High +226%: GDPval.
-- **Compared with the builder.** All three are far faster than its 10% and 25%. At +77% a year, ability is 30 times today's within 6 years, so the year in which it stops matters more than the speed.
+- **Reference values.**
+  - Default +77% a year from the index, including the quiet months up to February 2026.
+  - Low +35% a year using the rise per doubling at the slower pace of 2019–2025.
+  - High +226% a year from GDPval.
+- **What the player sees.** The [dial](../../src/scenario/dials.ts) runs from 0% to 200% in five-point steps. “AI stops improving in 2027” uses 75%, the closest step to 77%. “Slow, then a leap” uses 10% and a separate threefold jump in 2030. “Robots join in” uses 35%. The high comparison of 226% is beyond the dial.
 - **The honest limit.**
   - The index counts tasks seen in use, so it also grows with more people using it and with every new sample.
   - GDPval covers chosen digital tasks.
@@ -29,7 +31,7 @@ The builder's unit is **ability**. What AI reaches of a job is 1 − (1 − toda
 
 ## The part of the time saved that costs jobs
 
-The builder loses U(d + (1 − d)U) of an occupation's jobs when machines do U of its work. Today d = 50%.
+When machines do a share U of the work in an occupation, the builder removes a share U(d + (1 − d)U) of its jobs. All three stories start with d = 50%.
 
 - **The industries of Bessen (2019).** In his model an industry's jobs change with its productivity by the elasticity of demand less 1. So d = 1 − elasticity.
   - When cotton, steel and cars were young, demand was elastic (2.1 to 6.8) and jobs grew: d was below 0.
@@ -41,7 +43,7 @@ The builder loses U(d + (1 − d)U) of an occupation's jobs when machines do U o
 - **Generative AI so far.**
   - Danish chatbot users saved 2.8% of their hours. Effects on hours or pay above 1% are ruled out (Humlum and Vestergaard), so d was at most about 0.35 there.
   - Census: AI-using firms rarely cut jobs (CES-WP-26-25).
-- **Proposal.** Default 0.5, low 0 (firms so far), high 0.85 (satiated industries).
+- **Reference values.** The default is 0.5, with a low of 0 from firms so far and a high of 0.85 from industries where demand has levelled off.
 - **The form.**
   - The direction fits. Demand satiates as use grows, so d rises (Bessen).
   - Occupations that were nearly all automated vanished, like telephone operators (Feigenbaum and Gross).
@@ -49,7 +51,7 @@ The builder loses U(d + (1 − d)U) of an occupation's jobs when machines do U o
 
 ## New work: how much, how soon, at what pay
 
-The builder's last question gives new jobs for each one lost, the years until they come, and their pay against the old. Today it is 40%, 3 years and 70%.
+For every 100 jobs lost, the first two stories assume 50 new jobs after two years, paying 80% of the old rate. “Robots join in” assumes 40 after three years, paying 70%. The [robot settings](../../src/scenario/judgements.ts) allow for machines doing some of the new work too. These choices describe jobs in total. They do not tell us which displaced workers get them.
 
 | | Default | Low | High | From |
 |---|---|---|---|---|

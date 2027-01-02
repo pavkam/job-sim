@@ -2,9 +2,11 @@
 
 [Access review, 1–2 January 2027](source_access.md). The number is the HTTP status for the policy file. A dash means no usable response. None of these is an explicit refusal in a rules file.
 
-Paths are the addresses at issue. IDs are source keys on those paths. History counts past observations. Checks counts references as the comparison source for current facts, including expired comparisons. An effect can cite more than one site. See [the next steps](source_routes.md) for what to do with each group. Zeroes can hide a [separate file host](source_access.md#files-on-a-different-site).
+Paths are the addresses at issue. Source IDs identify the sources on those paths. History counts past observations. Checks include every comparison of a current fact against a source on this site, even when the comparison has expired. Each estimate of an effect counts as one row per site it cites. The [summary](source_access.md) counts each row once across sites and also gives the number of distinct effects. See [the next steps](source_routes.md) for what to do with each group. Zeroes can hide a [separate file host](source_access.md#files-on-a-different-site).
 
-| Site | Rule | Paths | IDs | Facts | History | Checks | Effects | Group |
+The 250 rows citing `www.bls.gov` cover ten effects across groups of workers. The six citing `www.imf.org` cover four effects. One row cites both `data.imf.org` and `data.worldbank.org`. The 276 entries in the last numeric column therefore cover 275 rows and 33 distinct effects.
+
+| Site | Rule | Paths | Source IDs | Facts | History | Checks | Effect rows | Group |
 | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | --- |
 | api.imf.org | 502 | 45 | 30 | 19889 | 131 | 8507 | 2 | Fund |
 | argaamplus.s3.amazonaws.com | 403 | 1 | 1 | 0 | 0 | 1 | 0 | Records |

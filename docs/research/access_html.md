@@ -2,9 +2,9 @@
 
 [Access review, 1–2 January 2027](source_access.md). All returned HTTP 200 and a body beginning with an HTML doctype or tag. Some may be ordinary pages, others a challenge. The text parser alone would let requests through. Hold these paths until the response is understood.
 
-Paths are the addresses at issue. IDs are source keys on those paths. History counts past observations. Checks counts references as the comparison source for current facts, including expired comparisons. An effect can cite more than one site. See [the next steps](source_routes.md) for what to do with each group. Zeroes can hide a [separate file host](source_access.md#files-on-a-different-site).
+Paths are the addresses at issue. Source IDs identify the sources on those paths. History counts past observations. Checks include every comparison of a current fact against a source on this site, even when the comparison has expired. Each estimate of an effect counts as one row per site it cites. The [summary](source_access.md) counts each row once across sites and also gives the number of distinct effects. See [the next steps](source_routes.md) for what to do with each group. Zeroes can hide a [separate file host](source_access.md#files-on-a-different-site).
 
-| Site | Rule | Paths | IDs | Facts | History | Checks | Effects | Group |
+| Site | Rule | Paths | Source IDs | Facts | History | Checks | Effect rows | Group |
 | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | --- |
 | archive.treasury.gov.za | HTML | 1 | 1 | 0 | 0 | 0 | 0 | Review |
 | blmi.lmra.gov.bh | HTML | 1 | 1 | 1 | 0 | 0 | 0 | Review |

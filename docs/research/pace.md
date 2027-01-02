@@ -14,7 +14,7 @@ Today the shock differs between countries only in its start: a curve is moved by
 | `internet_use` | 207 countries | The most that software can reach |
 | `electricity_access` | 213 countries | The most that any machine can reach |
 
-**The sizes aren't fully comparable.** Eurostat and the OECD count the people in a whole company. The USA counts employees only, so people who work alone are missing and the small band is too low. Elsewhere workers told the size of the place where they work, so a branch of a large company can count as small. Compare countries of one source, not across.
+**The sizes aren't fully comparable.** Eurostat and the OECD count the people in a whole company. The USA counts employees only, so people who work alone are missing and the small band is too low. Elsewhere workers told the size of the place where they work, so a branch of a large company can count as small. Compare countries within each source. Check the [missing workplace sizes](workplace_bands.md) before using these shares to explain adoption.
 
 Already there: pay by group (`average_pay`, `pay_by_group`), what a company pays on top (`company_contribution_rate`), the rate of its loans (`lending_rate_companies`), prices (`inflation_this_year`), and how much of each job AI and robots could do.
 

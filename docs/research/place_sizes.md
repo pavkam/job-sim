@@ -35,9 +35,18 @@ The [ILOSTAT series](https://rplumber.ilo.org/data/indicator/?id=EMP_TEMP_SEX_EC
 
 The detailed counts for 10–19 and 20–49 already sum to 39,682. The file gives no separate 5–9 observation. These lines could reflect the survey's coding. They cannot establish that nobody works in a place of 5–9 people.
 
-The current small-workplace figure of 71.13% counts only the first four sizes. Allocating 40% of the broad middle group to 5–9, as in the existing rule for incomplete surveys, gives **78.88% small, 11.63% middle and 9.48% large** among workers with known workplace size. The first two shares are estimates. Allocating none or all of that group to small workplaces would give 71.13% or 90.52%. These are limits on that allocation alone. The unknown sizes could move the population share further.
+The [published entry](../../model/countries/lesotho.ts) assigns **71.13%** to workplaces with 1–9 people. It comes from 145,564 workers in the detailed 1 and 2–4 bands divided by 204,650 with a reported size. The broad bands differ by one worker after rounding. Neither calculation supplies the missing 5–9 group.
 
-## How it was checked
+Using the [split for incomplete surveys](workplace_bands.md#how-the-split-works) gives the following comparison for the 204,651 workers of known size.
+
+| Allocation of 5–49 to 5–9 | 1–9 | 10–49 | 50 or more |
+| --- | ---: | ---: | ---: |
+| Rounded rule, 40% | 78.88% | 11.63% | 9.48% |
+| Importer’s median, 2,789 / 6,946 | 78.91% | 11.60% | 9.48% |
+
+Only the last column is observed. Assigning none or all of the middle group to small workplaces would give 71.13% or 90.52%. Those limits apply only to the allocation among known sizes. The 66,997 unknown sizes could move the population share further.
+
+## How the European and US counts were checked
 
 Each number stands beside the same one a year before: 704 of 775 are within 15%, 19 moved more and stay open, 52 have no earlier year. That is the same office twice and not an independent source. The kinds together hold 99.9% of the employees and 99.6% of the places of the American count.
 
@@ -45,5 +54,5 @@ Each number stands beside the same one a year before: 704 of 775 are within 15%,
 
 - **Schools and care of the state are mostly missing in Europe,** because this statistic covers those who sell on the market. For a Dutch school it gives 0.9 people, probably because it sees mainly people who teach on their own. Don't use the European numbers for education, health and care as if they were all of it.
 - Banks and insurance aren't in the European table.
-- Nothing here for Asia, Africa and Latin America.
+- The number of workers per establishment by industry is still missing for Asia, Africa and Latin America. The separate Lesotho comparison counts workers in size bands.
 - A number below 1 means places where nobody works, as companies that only own a building.

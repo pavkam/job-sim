@@ -2,14 +2,18 @@
 
 On 1 January 2027 the project checked 1,611 web addresses at 548 sites. The [download rules](../../scripts/data/lib/download.mjs) stopped 164 paths on 54 sites. Another 45 paths on 22 sites need review. The other 1,402 paths cleared this first test. That tells us nothing yet about permission to reuse a table or whether the data themselves will load.
 
-| Result | Sites | Paths | Source IDs | Facts | Historical observations | Fact checks | Effects |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| [Matching rule](access_rules.md) | 19 | 28 | 21 | 131 | 0 | 3 | 28 |
-| [Policy unavailable](access_errors.md) | 35 | 136 | 142 | 51,791 | 335 | 18,498 | 33 |
-| [HTML instead of rules](access_html.md) | 22 | 45 | 38 | 1,703 | 0 | 2,152 | 2 |
-| Total requiring attention | 76 | 209 | 201 | 53,625 | 335 | 20,653 | 63 |
+| Result | Sites | Paths | Source IDs | Facts | Historical observations | Fact checks | Effect rows | Effect IDs |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| [Matching rule](access_rules.md) | 19 | 28 | 21 | 131 | 0 | 3 | 28 | 28 |
+| [Policy unavailable](access_errors.md) | 35 | 136 | 142 | 51,791 | 335 | 18,498 | 275 | 33 |
+| [HTML instead of rules](access_html.md) | 22 | 45 | 38 | 1,703 | 0 | 2,152 | 2 | 2 |
+| Total requiring attention | 76 | 209 | 201 | 53,625 | 335 | 20,653 | 305 | 63 |
 
-Read the counts by column. A fact and its check can appear separately. The same file may support many figures. The 63 distinct effects cite an affected source, which can be a paper used to test a rule. The 201 affected source IDs also appear in 201 checks of historical observations (100 IMF, 76 World Bank, 13 St Louis Fed, 8 BEA and 4 BLS), seven links between effects and zero published error ranges.
+Read the counts by column. A fact and its check can appear separately. Of the 201 affected source IDs, 137 supply facts, nine supply historical observations and 67 serve as comparison sources for facts. These groups overlap.
+
+**Why 305 rows describe 63 effects.** An effect can have different estimates for different groups of workers. For example, 250 rows cite the US Bureau of Labor Statistics site `www.bls.gov` for ten effects. The three site lists count a row once per site. Only `profit_abroad_reference` appears twice, once for the IMF and once for the World Bank. Counting it once takes the total from 306 to 305. In all, 23 source IDs support these rows, including studies used to test a rule.
+
+**Historical checks.** Six affected source IDs supply 201 comparisons with historical observations. The IMF accounts for 100, the World Bank 76, two St Louis Fed series 13, the BEA eight and the BLS four. Seven links between effects also cite affected sources. No published error range does.
 
 Of the 53,625 directly cited facts, [25,045 lack a current check by a second person](check_register.md). This includes 15,842 on the three IMF sites, 8,355 on the ILO and World Bank pages and 403 on BLS sites. These cases are already in the review backlog. Many of the other records have a comparison already but could still be hard to renew.
 
