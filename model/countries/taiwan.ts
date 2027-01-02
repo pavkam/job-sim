@@ -119,7 +119,7 @@ export const taiwan = countryModel({
     bornAbroadByGroup: estimatedBy(method.migrantsFill),
     withoutCitizenshipByGroup: estimatedBy(method.migrantsFill),
     ageWithoutCitizenship: estimatedBy(method.noncitizenAge),
-    fullTimeHours: estimatedBy(method.hoursFill),
+    fullTimeHours: estimatedBy(method.fullTimeHoursFill),
     yearsInTheJob: estimatedBy(method.fillMedian),
   },
 

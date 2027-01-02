@@ -166,7 +166,7 @@ export const singapore = countryModel({
     mustLeaveWithin: estimatedBy(method.mustLeave),
     ageWithoutCitizenship: estimatedBy(method.noncitizenAge),
     lowestPay: by.work.lowestPay.iloMinimumWageGuide.of(0, 2015),
-    fullTimeHours: estimatedBy(method.hoursFill),
+    fullTimeHours: estimatedBy(method.fullTimeHoursFill),
     agreementsCover: by.work.agreementsCover.ilostatAgreements.of(0.181, 2012, {
       at: 'ILR_CBCT_NOC_RT_A (XX:8299), 2012',
     }),

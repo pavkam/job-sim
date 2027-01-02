@@ -1,4 +1,5 @@
 import { check, type Check } from '../../kit/check';
+import * as from from '../../sources';
 
 export const placeStaysEmpty: readonly Check[] = [
   check(
@@ -42,6 +43,45 @@ export const placeStaysEmpty: readonly Check[] = [
       TUR: [0.27],
     }),
   check(
+    'recalculated',
+    'agrees',
+    'dev-2',
+    '2027-01-02',
+    'We divided the open places of each quarter by the people who start in a month and took the mean of {a} quarters. Places are counted on a day or as a mean and starts over three months, so it is a stock over a flow, and not a time that anybody measured',
+    from.eurostatOpenPlaces,
+  ).with(['value', 'off', 'year', 'saw', 'sawYear', 'a'], {
+    AUT: [2.209164478802215, -0.03780638904004041, 2026, 2.21, 2026, 47],
+    BEL: [2.4610015753194174, 0.04071444387876433, 2026, 2.46, 2026, 46],
+    BGR: [0.9136879685133847, -0.034139112321152076, 2026, 0.914, 2026, 47],
+    CHE: [1.1674698465965527, -0.21625242764505836, 2026, 1.17, 2026, 47],
+    CYP: [1.2864675703572446, -0.2738317552523628, 2026, 1.29, 2026, 47],
+    CZE: [4.330951230786484, 0.021968378440728742, 2026, 4.33, 2026, 47],
+    DEU: [2.2765825686863423, -0.1498873383183108, 2026, 2.28, 2026, 43],
+    ESP: [0.2733696123431362, 0.1353891366799198, 2026, 0.273, 2026, 47],
+    EST: [0.9117136415347683, -0.03139895452102248, 2025, 0.912, 2025, 44],
+    FIN: [0.7930132119726109, 0.0016660747302443824, 2026, 0.793, 2026, 47],
+    FRA: [0.9905957662195284, -0.04079049247948108, 2026, 0.991, 2026, 46],
+    GRC: [0.7449030574633725, -0.013012421023828047, 2026, 0.745, 2026, 47],
+    HRV: [1.1091079932279047, -0.080360970459048, 2026, 1.11, 2026, 47],
+    HUN: [1.4547768248533186, 0.3294361967805859, 2026, 1.45, 2026, 47],
+    IRL: [0.6289720730459063, -0.004439897312191743, 2026, 0.629, 2026, 47],
+    ISL: [1.491527265261403, 0.10250102425521934, 2026, 1.49, 2026, 30],
+    LTU: [1.1886998095909964, -0.10925969823558646, 2026, 1.19, 2026, 47],
+    LUX: [1.9769811723533801, -0.1524660427585811, 2026, 1.98, 2026, 46],
+    LVA: [1.732040883431823, 0.11797014056780242, 2026, 1.73, 2026, 47],
+    MKD: [1.180959488223922, 0.08131256134933373, 2026, 1.18, 2026, 47],
+    MLT: [2.331553610477241, 0.06667856125497362, 2026, 2.33, 2026, 39],
+    NLD: [1.8763192566945583, -0.19578421837455062, 2026, 1.88, 2026, 47],
+    NOR: [1.8285773045382288, -0.07774292140826367, 2026, 1.83, 2026, 47],
+    POL: [0.7698714214858727, -0.016698508328216732, 2026, 0.77, 2026, 47],
+    PRT: [0.5017787725816267, -0.044069206847263676, 2025, 0.502, 2025, 45],
+    ROU: [1.1153702314283511, -0.41337219389723234, 2026, 1.12, 2026, 47],
+    SVK: [1.2121418099131125, 0.17700908372830781, 2026, 1.21, 2026, 47],
+    SVN: [1.7022678926843458, 0.13340545202034093, 2026, 1.7, 2026, 47],
+    SWE: [1.1168212076350155, -0.2838207468736309, 2026, 1.12, 2026, 47],
+    TUR: [0.15540885922642672, 0.26378014608174905, 2026, 0.155, 2026, 8],
+  }),
+  check(
     'second_source',
     'no_second_source',
     'researcher-1',
@@ -50,6 +90,16 @@ export const placeStaysEmpty: readonly Check[] = [
   )
     .own()
     .of({ CAN: 'whole' }),
+  check(
+    'recalculated',
+    'agrees',
+    'dev-2',
+    '2027-01-02',
+    'We divided the open places of each month by a third of the people who had been in their job for one to three months, and took the mean of 133 months. People who started and left at once are missing, so places may fill faster',
+    from.statcanOpenPlaces,
+  ).with(['value', 'off', 'year', 'saw', 'sawYear'], {
+    CAN: [1.586584608073584, -0.21480452367397262, 2026, 1.59, 2026],
+  }),
   check(
     'second_source',
     'no_second_source',
@@ -77,4 +127,14 @@ export const placeStaysEmpty: readonly Check[] = [
   )
     .own()
     .of({ USA: 'whole' }),
+  check(
+    'recalculated',
+    'agrees',
+    'dev-2',
+    '2027-01-02',
+    'Table 3 of the paper: 20 working days on average from 2001 to 2006, over 26 in a month. It is worked out with a model of hiring by day, and it is old',
+    from.nber16265,
+  ).with(['value', 'off', 'year', 'saw', 'sawYear'], {
+    USA: [0.7692307692307693, 0.030009002700803755, 2006, 0.769, 2006],
+  }),
 ];

@@ -1834,10 +1834,11 @@ export const valueAdded = {
   COD: joined(
     listUnAmaBranches.of(
       row(columns5)([
-        0.25513, 0.0082863, 0.033437, 0.11502, 0.075937, 0.012189, 0.00078253, 0.0063976, 0.013531,
-        0.010863545522746135, 0.00039864879662604587, 0.031965807205304085, 0.0017902495401537137,
-        0.007461135635256522, 0.02126220621099223, 0.030331740827951842, 0.0446003801879515,
-        0.017539885235054873, 0.0008049131461341894, 0.0024643099968915845, 0.008471767694937333,
+        0.25716811858108113, 0.00624818141891892, 0.033437, 0.11502, 0.075937, 0.012189, 0.00078253,
+        0.0063976, 0.013531, 0.010863545522746135, 0.00039864879662604587, 0.031965807205304085,
+        0.0017902495401537137, 0.007461135635256522, 0.02126220621099223, 0.030331740827951842,
+        0.0446003801879515, 0.017539885235054873, 0.0008049131461341894, 0.0024643099968915845,
+        0.008471767694937333,
       ]),
       2024,
       {
@@ -1851,14 +1852,14 @@ export const valueAdded = {
           },
           ' over GDP, 2024',
         ),
-        note: words('', {
+        note: words('The ', {
           'mining utilities':
-            'Mining and utilities together are 26.3% of GDP. What the ground earns is 13.2% of GDP (World Bank, mean of 2019 to 2021); utilities of this size would usually add 0.8%.',
+            'published branch covers mining and utilities together. The World Bank estimate for oil, gas, coal and ores averaged 13.240% of GDP in 2019–2021. At current employment, utilities alone would normally add 0.625% of GDP. Mining takes the remainder because resource rents exceed 1% of GDP.',
           'wholesale retail hotels food_service':
-            'The branch, trade, hotels and restaurants, is 15.6% of GDP; inside it split by workers and what a worker adds in this kind of business elsewhere.',
+            'branch, trade, hotels and restaurants, is 15.6% of GDP; inside it split by workers and what a worker adds in this kind of business elsewhere.',
           'transport logistics info_comms':
-            'The branch, transport and communication, is 10.2% of GDP; inside it split by workers and what a worker adds in this kind of business elsewhere.',
-          rest: 'The branch, all other services, is 17.8% of GDP; inside it split by workers and what a worker adds in this kind of business elsewhere.',
+            'branch, transport and communication, is 10.2% of GDP; inside it split by workers and what a worker adds in this kind of business elsewhere.',
+          rest: 'branch, all other services, is 17.8% of GDP; inside it split by workers and what a worker adds in this kind of business elsewhere.',
         }),
       },
     ),
@@ -3843,9 +3844,9 @@ export const valueAdded = {
   LUX: joined(
     listUndataAccounts.of(
       row(columns16)([
-        0.0016445, 0.0070238, 0.042114, 0.032824, 0.036468, 0.0034426, 0.0068774, 0.0097153,
-        0.23231586627147063, 0.016910133728529397, 0.047766, 0.031731, 0.04789, 0.068268, 0.036265,
-        0.040221, 0.033952, 0.006662, 0.010473,
+        0.00035351285202487914, 0.008314787147975122, 0.042114, 0.032824, 0.036468, 0.0034426,
+        0.0068774, 0.0097153, 0.23231586627147063, 0.016910133728529397, 0.047766, 0.031731,
+        0.04789, 0.068268, 0.036265, 0.040221, 0.033952, 0.006662, 0.010473,
       ]),
       2025,
       {
@@ -3861,18 +3862,18 @@ export const valueAdded = {
           },
           ' over B.1*g, 2025',
         ),
-        note: words('The country reports ', {
+        note: words('The ', {
           'mining utilities':
-            'mining, electricity, gas, water and waste as 0.9% of GDP; inside it split by what the ground earns, 0.1% of GDP.',
+            'published branch covers mining and utilities together. The World Bank estimate for oil, gas, coal and ores averaged 0.069% of GDP in 2012–2014. At current employment, utilities alone would normally add 1.976% of GDP. Both estimates are scaled to 42.1% to fit the published branch.',
           'banking insurance':
-            'finance and insurance as 24.9% of GDP; inside it split by workers and what a worker adds in this kind of business elsewhere.',
+            'country reports finance and insurance as 24.9% of GDP; inside it split by workers and what a worker adds in this kind of business elsewhere.',
           'legal_account prof_other admin_support':
-            'professional services, support services as 12.7% of GDP; inside it split by workers and what a worker adds in this kind of business elsewhere.',
+            'country reports professional services, support services as 12.7% of GDP; inside it split by workers and what a worker adds in this kind of business elsewhere.',
           'public_admin education health social_care':
-            'the state and defence, education, health and social work as 17.9% of GDP; inside it split by workers and what a worker adds in this kind of business elsewhere.',
+            'country reports the state and defence, education, health and social work as 17.9% of GDP; inside it split by workers and what a worker adds in this kind of business elsewhere.',
           'arts_sport personal_household':
-            'other services as 1.7% of GDP; inside it split by workers and what a worker adds in this kind of business elsewhere.',
-          rest: 'trade, transport and storage, hotels and restaurants as 13.1% of GDP; inside it split by workers and what a worker adds in this kind of business elsewhere.',
+            'country reports other services as 1.7% of GDP; inside it split by workers and what a worker adds in this kind of business elsewhere.',
+          rest: 'country reports trade, transport and storage, hotels and restaurants as 13.1% of GDP; inside it split by workers and what a worker adds in this kind of business elsewhere.',
         }),
       },
     ),

@@ -2227,6 +2227,16 @@ export const agreements: readonly Check[] = [
     .own()
     .with(['value', 'saw'], { HRV: { european_economic_area: [2014, 2014] } }),
   check(
+    'second_source',
+    'agrees',
+    'dev-2',
+    '2027-01-02',
+    'The Croatian foreign ministry wrote on 11 April 2014 that the agreement “will be temporarily implemented as of 12 April”, before all had ratified it. The European Union gives 1 July 2013 for the entry into the EU itself. The two dates are apart',
+    from.croatiaEea2014,
+  ).with(['value', 'off', 'year', 'saw', 'sawYear'], {
+    HRV: { european_economic_area: [2014, 0, 2014, 2014, 2026] },
+  }),
+  check(
     'source_reread',
     'agrees',
     'lead',

@@ -7204,6 +7204,16 @@ export const workForThemselves: readonly Check[] = [
       EST: { public_admin: [0.0009368, 14.75, 2025, 0.001075] },
     }),
   check(
+    'recalculated',
+    'agrees',
+    'dev-2',
+    '2027-01-02',
+    'The labour force survey has 39.064 thousand at work and 39.022 thousand employees in 2025, and no line for unknown status. What remains is 0.1075%. Its own count is left out as too few. Eurostat’s domestic accounts leave 0.09368%, about 40 people',
+    from.ilostatStatusKind,
+  ).with(['value', 'off', 'year', 'saw', 'sawYear'], {
+    EST: { public_admin: [0.0010751587139054268, 0.014764084225760143, 2025, 0.001075, 2025] },
+  }),
+  check(
     'second_source',
     'agrees',
     'lead',
@@ -7217,6 +7227,14 @@ export const workForThemselves: readonly Check[] = [
       HUN: { public_admin: [0.007035, -100, 2025, 0, '348,350', '348,350', '0.70'] },
       LTU: { public_admin: [0, null, 2025, 0, '101,580', '101,580', '0.00'] },
     }),
+  check(
+    'recalculated',
+    'agrees',
+    'dev-2',
+    '2027-01-02',
+    'Eurostat’s domestic accounts count 152700 people at work in 2025 and as many employees. That leaves nobody, to the nearest hundred. The labour force survey asks people who live in Finland: there 0.09473% are left. Both counts of the self-employed are blank, so each share is what remains',
+    from.eurostatNamaEmp,
+  ).with(['value', 'year', 'saw', 'sawYear'], { FIN: { public_admin: [0, 2025, 0, 2025] } }),
   check(
     'second_source',
     'agrees',

@@ -99,7 +99,7 @@ export const papuaNewGuinea = countryModel({
     bornAbroadByGroup: estimatedBy(method.migrantsByGroup),
     withoutCitizenshipByGroup: estimatedBy(method.migrantsFill),
     ageWithoutCitizenship: estimatedBy(method.noncitizenAge),
-    fullTimeHours: estimatedBy(method.hoursFill),
+    fullTimeHours: estimatedBy(method.fullTimeHoursFill),
     payWhereTheyCameFrom: estimatedBy(method.migrantsHome),
     workWhereTheyCameFrom: estimatedBy(method.migrantsHome),
     yearsInTheJob: estimatedBy(method.fillMedian),

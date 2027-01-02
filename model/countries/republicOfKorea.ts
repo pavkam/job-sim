@@ -127,7 +127,7 @@ export const republicOfKorea = countryModel({
       { large: 0.3337, middle: 0.2268, small: 0.4395 },
       2020,
       {
-        note: 'Everyone who works in a company, by the size of the whole company. Without farms, banks and the state. The comparison survey BB:14110 (2019) counts workplaces. Workers by the size of their workplace, outside farming and government. A branch of a large company can be small. We exclude 4,045,300 with unknown size. The shares cover 13,827,742 with a known size. The survey lacks these sizes in mining and utilities — 1 (no row), 2–4 (blank, U). In mining and utilities the total differs from the counts shown by 4,257 people. We leave that difference unassigned. ILO flags 5–9, 10–19 in mining and utilities as unreliable (U).',
+        note: 'Everyone who works in a company, by the size of the whole company. Without farms, banks and the state. The published size classes add to 112.0% of the published total. The shares use the sum of those classes. The reason for the difference is unknown. The comparison survey BB:14110 (2019) counts workplaces. Workers by the size of their workplace, outside farming and government. A branch of a large company can be small. We exclude 4,045,300 with unknown size. The shares cover 13,827,742 with a known size. The survey lacks these sizes in mining and utilities — 1 (no row), 2–4 (blank, U). In mining and utilities the total differs from the counts shown by 4,257 people. We leave that difference unassigned. ILO flags 5–9, 10–19 in mining and utilities as unreliable (U).',
       },
     ),
     payWhereTheyCameFrom: estimatedBy(method.migrantsHome),
@@ -756,12 +756,12 @@ export const republicOfKorea = countryModel({
             education: 'P,',
             arts_sport: 'R,',
           },
-          ' YS1 of 2015 over B of 2014',
+          ' YS1_R of 2015 for entrants of 2014',
         ),
         2015,
-        'All businesses, people who work alone too. Those that opened in 2014, counted in 2015',
+        'All businesses, people who work alone too. The OECD publishes the survival rate for those that opened in 2014. The number still trading in 2015 is unavailable.',
       ),
-      method.businessSurvival,
+      method.reportedSurvival,
     ),
     businessesLeftAfter3: measured(
       share({
@@ -785,12 +785,12 @@ export const republicOfKorea = countryModel({
             education: 'P,',
             arts_sport: 'R,',
           },
-          ' YS3 of 2015 over B of 2012',
+          ' YS3_R of 2015 for entrants of 2012',
         ),
         2015,
-        'All businesses, people who work alone too. Those that opened in 2012, counted in 2015',
+        'All businesses, people who work alone too. The OECD publishes the survival rate for those that opened in 2012. The number still trading in 2015 is unavailable.',
       ),
-      method.businessSurvival,
+      method.reportedSurvival,
     ),
     businessesLeftAfter5: measured(
       share({ construction: 0.277, real_estate: 0.393, education: 0.244 }),
@@ -798,12 +798,12 @@ export const republicOfKorea = countryModel({
         words(
           'KOR, ',
           { construction: 'F,', real_estate: 'L,', education: 'P,' },
-          ' YS5 of 2015 over B of 2010',
+          ' YS5_R of 2015 for entrants of 2010',
         ),
         2015,
-        'All businesses, people who work alone too. Those that opened in 2010, counted in 2015',
+        'All businesses, people who work alone too. The OECD publishes the survival rate for those that opened in 2010. The number still trading in 2015 is unavailable.',
       ),
-      method.businessSurvival,
+      method.reportedSurvival,
     ),
     employersClose: measured(
       share({

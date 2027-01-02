@@ -68,7 +68,10 @@ export const ukraine = countryModel({
     workplaces: by.work.workplaces.eurostatCompanySize.of(
       { large: 0.4847, middle: 0.1227, small: 0.3926 },
       2024,
-      { at: 'sbs_sc_ovw, EMP_NR, B-S_X_O_S94, UA, 2024' },
+      {
+        at: 'sbs_sc_ovw, EMP_NR, B-S_X_O_S94, UA, 2024',
+        note: 'Everyone who works in a company, by the size of the whole company. Without farms and the state. The published size classes add to 98.7% of the published total. The shares use the sum of those classes. The reason for the difference is unknown.',
+      },
     ),
     payWhereTheyCameFrom: estimatedBy(method.migrantsHome),
     workWhereTheyCameFrom: estimatedBy(method.migrantsHome),

@@ -1852,12 +1852,14 @@ export const minimumWageToMiddlePay =
   'Minimum wage over the pay of the middle employee, part-time ones among them';
 export const minimumWageToMiddlePay2 =
   'Minimum wage over the pay of the middle employee, part-time ones among them. Above 1: more than half of all employees earn less than the minimum, so it does not hold for them';
-export const minimumWageToMiddlePay3 = 'Minimum wage over the pay of the middle full-time employee';
-export const minimumWageToMiddlePay4 =
-  'No legal minimum wage for the whole country. Agreements of unions and employers set the lowest pay';
+export const minimumWageToMiddlePay3 =
+  'Minimum wage over the pay of the middle employee, part-time ones among them. The ILO reports the nonfarm minimum (SMIG, I19:6285). The agricultural minimum is lower.';
+export const minimumWageToMiddlePay4 = 'Minimum wage over the pay of the middle full-time employee';
 export const minimumWageToMiddlePay5 =
-  'No legal minimum wage in 2015. The ILO has no amount for it in later years either';
+  'No legal minimum wage for the whole country. Agreements of unions and employers set the lowest pay';
 export const minimumWageToMiddlePay6 =
+  'The ILO guide reported no national minimum on 3 December 2015. This historical observation says nothing about later laws or particular occupations.';
+export const minimumWageToMiddlePay7 =
   'The minimum: one for the whole country. How middle pay stands to average pay is a guess itself';
 export const agreementCoverage =
   'Share of employees whose pay an agreement of unions and employers sets';
@@ -2174,6 +2176,8 @@ export const trainingYearsByLaw3 =
   'Teachers of the early years are listed apart. Nine countries let them begin with less';
 export const trainingYearsByLaw4 =
   'The shorter of the two ways in. Teachers at universities are not in the list';
+export const fullTimeHours =
+  'Median of weeks derived from ILO hours bands. Countries with a direct Eurostat week are excluded.';
 export const stockMarketCapShareGdp = 'Newest year published is 2018';
 export const foreignLiabilitiesShareGdp =
   'A financial centre: much of this belongs to companies and funds that only pass money through.';

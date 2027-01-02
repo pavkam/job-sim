@@ -99,7 +99,7 @@ export const albania = countryModel({
       { large: 0.5182, middle: 0.275, small: 0.2068 },
       2024,
       {
-        note: 'Everyone who works in a company, by the size of the whole company. Without farms and the state. The comparison survey BA:480 (2024) counts workplaces. Workers by the size of their workplace, outside farming and government. A branch of a large company can be small.',
+        note: 'Everyone who works in a company, by the size of the whole company. Without farms and the state. The published size classes add to 78.4% of the published total. The shares use the sum of those classes. The reason for the difference is unknown. The comparison survey BA:480 (2024) counts workplaces. Workers by the size of their workplace, outside farming and government. A branch of a large company can be small.',
       },
     ),
     payWhereTheyCameFrom: estimatedBy(method.migrantsHome),

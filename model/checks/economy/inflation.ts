@@ -647,4 +647,14 @@ export const inflation: readonly Check[] = [
   )
     .own()
     .with(['value', 'off'], { TWN: [0.0131, 26.6] }),
+  check(
+    'source_reread',
+    'agrees',
+    'dev-2',
+    '2027-01-02',
+    'We read the table of the same edition again. The average of the year, not its last month',
+    from.imfOutlook,
+  ).with(['value', 'off', 'year', 'saw', 'sawYear'], {
+    TWN: [0.01657958, -0.0025331724969879232, 2025, 0.01658, 2025],
+  }),
 ];

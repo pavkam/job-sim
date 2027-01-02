@@ -799,4 +799,22 @@ export const businessesLeftAfter3: readonly Check[] = [
         arts_sport: [0.313, -5.43, 2014],
       },
     }),
+  check(
+    'source_reread',
+    'agrees',
+    'dev-2',
+    '2027-01-02',
+    'For all businesses the table has no count of those still there, only its own rate. We read that rate, for the year named',
+    from.oecdBusinessDemography,
+  ).with(['value', 'off', 'year', 'saw', 'sawYear'], {
+    KOR: {
+      mining: [0.37799999999999995, -1.1102230246251565e-14, 2015, 0.378, 2015],
+      construction: [0.42200000000000004, 2.220446049250313e-14, 2015, 0.422, 2015],
+      info_comms: [0.40399999999999997, -1.1102230246251565e-14, 2015, 0.404, 2015],
+      real_estate: [0.47700000000000004, 2.220446049250313e-14, 2015, 0.477, 2015],
+      admin_support: [0.358, 0, 2015, 0.358, 2015],
+      education: [0.386, 0, 2015, 0.386, 2015],
+      arts_sport: [0.29600000000000004, 2.220446049250313e-14, 2015, 0.296, 2015],
+    },
+  }),
 ];

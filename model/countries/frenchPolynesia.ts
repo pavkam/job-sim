@@ -97,7 +97,7 @@ export const frenchPolynesia = countryModel({
     withoutCitizenship: estimatedBy(method.migrantsFill),
     bornAbroadByGroup: estimatedBy(method.migrantsFill),
     withoutCitizenshipByGroup: estimatedBy(method.migrantsFill),
-    fullTimeHours: estimatedBy(method.hoursFill),
+    fullTimeHours: estimatedBy(method.fullTimeHoursFill),
     payWhereTheyCameFrom: estimatedBy(method.migrantsHome),
     workWhereTheyCameFrom: estimatedBy(method.migrantsHome),
     yearsInTheJob: estimatedBy(method.fillMedian),

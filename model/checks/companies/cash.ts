@@ -231,4 +231,35 @@ export const cash: readonly Check[] = [
     .with(['value', 'off', 'year', 'saw', 'sawYear'], {
       COL: [0.12254506582014066, 0.03678842460461684, 2025, 0.1225, 2025],
     }),
+  check(
+    'recalculated',
+    'agrees',
+    'dev-2',
+    '2027-01-02',
+    'We divided the currency and deposits that companies hold, not those that they owe, by GDP of the same year in the same money',
+    from.oecdFinBs,
+  ).with(['value', 'off', 'year', 'saw', 'sawYear'], {
+    CAN: [0.29776686407270675, -0.01112690641144054, 2025, 0.2978, 2025],
+    CHE: [0.4242732543377544, -0.006303479199998296, 2025, 0.4243, 2025],
+    CHL: [0.14925357395645106, -0.031095809476844316, 2025, 0.1493, 2025],
+    GBR: [0.26238638058145025, -0.005190327191229027, 2025, 0.2624, 2025],
+    ISR: [0.42610580966911277, 0.0013634520330318978, 2025, 0.4261, 2025],
+    JPN: [0.5791101657187047, 0.0017554340709269312, 2025, 0.5791, 2025],
+    KOR: [0.3799349102849551, 0.009189335339576665, 2025, 0.3799, 2025],
+    MEX: [0.1063762342941747, -0.022336189685423502, 2025, 0.1064, 2025],
+    NOR: [0.22549390609912048, -0.002702395068521213, 2025, 0.2255, 2025],
+    NZL: [0.16664506542860713, 0.02705007719516761, 2024, 0.1666, 2024],
+    TUR: [0.13344690610028498, 0.035161994216625914, 2025, 0.1334, 2025],
+    USA: [0.177501698099104, 0.0009566755515555414, 2025, 0.1775, 2025],
+  }),
+  check(
+    'recalculated',
+    'agrees',
+    'dev-2',
+    '2027-01-02',
+    'We read the currency and deposits of companies at the end of 2025 again in the OECD’s table 720, not consolidated, for all currencies: 227.04 trillion pesos over a GDP of 1852.67 trillion at the World Bank. Money in pesos alone is 9.274% of GDP',
+    from.oecdFinBs,
+  ).with(['value', 'off', 'year', 'saw', 'sawYear'], {
+    COL: [0.12254506582014066, 0.03678842460461684, 2025, 0.1225, 2025],
+  }),
 ];

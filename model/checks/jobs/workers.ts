@@ -3209,6 +3209,19 @@ export const workers: readonly Check[] = [
   check(
     'recalculated',
     'agrees',
+    'job-shock-dev',
+    '2027-01-02',
+    'Nursery staff are 17.2% of all carers in the two tables of 2024, full-time and part-time together. The number of all carers is taken as given.',
+    from.japanWageStructure,
+  ).with(['value', 'off', 'year', 'saw', 'sawYear'], {
+    JPN: {
+      child_carers: [0.006465046776745812, 0.0007235382182724237, 2025, 0.006465, 2025],
+      health_carers: [0.031014953223254187, -0.00015081975113240276, 2025, 0.031015, 2025],
+    },
+  }),
+  check(
+    'recalculated',
+    'agrees',
     'reviewer-2',
     '2026-12-29',
     'The published count is {a}% of all workers. Ours is lowered by the stated rule, so that it fits into 90% of the teachers. Worked out again: the same number. Difference in percentage points.',

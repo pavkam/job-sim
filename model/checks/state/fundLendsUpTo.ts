@@ -12,4 +12,12 @@ export const fundLendsUpTo: readonly Check[] = [
   )
     .own()
     .with(['value', 'off', 'year'], { KWT: [0.1, 0, 2026] }),
+  check(
+    'recalculated',
+    'agrees',
+    'dev-2',
+    '2027-01-02',
+    'We read the amounts again and worked it out. All loans together over the fund',
+    from.kwtDecree2026,
+  ).with(['value', 'off', 'year', 'saw', 'sawYear'], { KWT: [0.1, 0, 2026, 0.1, 2026] }),
 ];

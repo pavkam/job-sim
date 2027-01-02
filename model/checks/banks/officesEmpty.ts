@@ -65,6 +65,14 @@ export const officesEmpty: readonly Check[] = [
     .own()
     .of({ TWN: 'whole' }),
   check(
+    'recalculated',
+    'agrees',
+    'dev-2',
+    '2027-01-02',
+    'We took the middle of the four neighbours named again. It is floor space that stands empty, over all office space. Nobody has counted it in this country',
+    from.shillingVacancy1992,
+  ).with(['value', 'off', 'year', 'saw', 'sawYear'], { TWN: [0.08125, 0, 2026, 0.08125, 2026] }),
+  check(
     'source_reread',
     'agrees',
     'developer-2',
@@ -91,4 +99,14 @@ export const officesEmpty: readonly Check[] = [
   )
     .own()
     .of({ WLD: 'whole' }),
+  check(
+    'recalculated',
+    'agrees',
+    'dev-2',
+    '2027-01-02',
+    'We took the mean of 180 countries again, each weighted by its GDP. Only three of them are published, and the others are our estimates',
+    from.shillingVacancy1992,
+  ).with(['value', 'off', 'year', 'saw', 'sawYear'], {
+    WLD: [0.10551621422091295, 0.015368929775316786, 2026, 0.1055, 2026],
+  }),
 ];

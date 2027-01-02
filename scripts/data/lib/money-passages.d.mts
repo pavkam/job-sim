@@ -1,0 +1,10 @@
+type Reading = [answer: string, file: string, passage: string];
+type Pattern = [file: string, pattern: RegExp, later?: number];
+export const AIMS: Record<string, Reading>;
+export const SHARED: Record<string, Reading>;
+export const FRANCS: Record<string, string>;
+export const LAWS: Record<string, Record<string, Reading>>;
+export const DOUBTS: Record<string, string>;
+export const NOTES: Record<string, string>;
+export const NUMBERS: Record<string, Record<string, Pattern>>;
+export const YEARS: Record<string, Pattern>;

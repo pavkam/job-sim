@@ -125,7 +125,10 @@ export const switzerland = countryModel({
     workplaces: by.work.workplaces.eurostatCompanySize.of(
       { large: 0.5906, middle: 0.2558, small: 0.1536 },
       2024,
-      { at: 'sbs_sc_ovw, EMP_NR, B-S_X_O_S94, CH, 2024' },
+      {
+        at: 'sbs_sc_ovw, EMP_NR, B-S_X_O_S94, CH, 2024',
+        note: 'Everyone who works in a company, by the size of the whole company. Without farms and the state. The published size classes add to 93.0% of the published total. The shares use the sum of those classes. The reason for the difference is unknown.',
+      },
     ),
     payWhereTheyCameFrom: estimatedBy(method.migrantsHome),
     workWhereTheyCameFrom: estimatedBy(method.migrantsHome),

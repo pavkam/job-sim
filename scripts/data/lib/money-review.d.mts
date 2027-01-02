@@ -1,0 +1,17 @@
+type Word = { x: number; y: number; right: number; bottom: number; text: string };
+type Row = { row: string; first: string; last: string };
+type Head = { column: string; count: number };
+type Place = { row: string; column: string; marks: number[] };
+export function fixed(value: number, places: number): number;
+export function digits(value: number, places: number): number;
+export function median(list: number[]): number;
+export function rowEnds(top: number, middles: number[]): number[];
+export function wordsOf(text: string): Word[];
+export function isMark(word: Word): boolean;
+export function findName(words: Word[], name: string): { x: number; y: number; marks: number[] }[];
+export function tablePage(words: Word[], rows: Row[], heads: Head[]): (name: string) => Place[];
+export function yearly(rates: number[]): number;
+export function follows(bank: Record<string, number>, loans: Record<string, number>): { points: number; pairs: number };
+export function ratesElsewhere(places: { money: string; trade: number; rate: number }[], mine: string): { rate: number; moneys: number };
+export function drift(ratios: number[]): { mean: number; most: number };
+export function boughtYearly(months: number[]): number;

@@ -101,7 +101,7 @@ export const cameroon = countryModel({
     withoutCitizenshipByGroup: estimatedBy(method.migrantsByGroup),
     ageWithoutCitizenship: estimatedBy(method.noncitizenAge),
     lowestPay: estimatedBy(method.minimumToMiddle),
-    fullTimeHours: estimatedBy(method.hoursFill),
+    fullTimeHours: estimatedBy(method.fullTimeHoursFill),
     agreementsCover: by.work.agreementsCover.ilostatAgreements.of(0.165, 2016, {
       at: 'ILR_CBCT_NOC_RT_A (XX:16048), 2016',
     }),

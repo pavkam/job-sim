@@ -6350,6 +6350,14 @@ export const crepon2013 = source({
   read: '2026-12-29',
   licence: 'open access; full paper read; published version doi 10.1093/qje/qjt001',
 });
+export const croatiaEea2014 = source({
+  id: 'croatia_eea_2014',
+  title: 'Croatia signs EEA Agreement, 11 April 2014',
+  publisher: 'Ministry of Foreign and European Affairs of the Republic of Croatia',
+  url: 'https://mvep.gov.hr/croatia-signs-eea-agreement/195123',
+  read: '2027-01-02',
+  licence: 'No licence stated; one date quoted, with attribution',
+});
 export const gautier2018 = source({
   id: 'gautier_2018',
   title:

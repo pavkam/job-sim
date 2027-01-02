@@ -4727,6 +4727,21 @@ export const paysEmployees: readonly Check[] = [
     USA: { banking: [0.48, 10.6] },
   }),
   check(
+    'recalculated',
+    'agrees',
+    'job-shock-dev',
+    '2027-01-02',
+    'Pay of employees over value added, both in money of {a}, industries M69_70. They also hold other kinds, which get the same share. Of pay, not of workers. The same tables as the record, read by other code.',
+    from.oecdSupplyUse,
+  ).with(['value', 'off', 'year', 'saw', 'sawYear', 'a'], {
+    ALB: { legal_account: [0.25400665564524344, 0.0026203327730067727, 2024, 0.254, 2024, 2024] },
+    BRA: { legal_account: [0.4106595445830813, -0.009850357175245072, 2021, 0.4107, 2021, 2021] },
+    COL: { legal_account: [0.336961819658814, -0.011329478096744339, 2023, 0.337, 2023, 2023] },
+    GEO: { legal_account: [0.8644127131460395, 0.0014707480378906013, 2023, 0.8644, 2023, 2023] },
+    PER: { legal_account: [0.41448918946613383, -0.0026080901968983383, 2024, 0.4145, 2024, 2024] },
+    ZAF: { legal_account: [0.5274458112227258, 0.008686238666255619, 2021, 0.5274, 2021, 2021] },
+  }),
+  check(
     'source_reread',
     'agrees',
     'researcher-2',
@@ -6900,6 +6915,173 @@ export const paysEmployees: readonly Check[] = [
       MAR: [0.3344, 11.3, 2024],
     }),
   check(
+    'recalculated',
+    'agrees',
+    'job-shock-dev',
+    '2027-01-02',
+    'Pay of employees over value added, both in money of {a}, industries A01 A02 A03. They hold all of this kind of business and nothing else. Of pay, not of workers. The same tables as the record, read by other code.',
+    from.eurostatNamaPay,
+  ).with(['value', 'off', 'year', 'saw', 'sawYear', 'a'], {
+    BIH: { agri: [0.19501485212449954, 0.007616474102323245, 2023, 0.195, 2023, 2023] },
+    SRB: { agri: [0.16113511135713035, 0.021794759236715144, 2025, 0.1611, 2025, 2025] },
+  }),
+  check(
+    'recalculated',
+    'agrees',
+    'job-shock-dev',
+    '2027-01-02',
+    'Pay of employees over value added, both in money of {a}, industries B. They hold all of this kind of business and nothing else. Of pay, not of workers. The same tables as the record, read by other code.',
+    from.eurostatNamaPay,
+  ).with(['value', 'off', 'year', 'saw', 'sawYear', 'a'], {
+    BIH: { mining: [0.8313289694017355, 0.0034848311963653344, 2023, 0.8313, 2023, 2023] },
+    MNE: { mining: [0.7025641025641026, -0.005109227995636623, 2025, 0.7026, 2025, 2025] },
+    SRB: { mining: [0.29903205507364955, 0.010720760417903819, 2025, 0.299, 2025, 2025] },
+  }),
+  check(
+    'recalculated',
+    'agrees',
+    'job-shock-dev',
+    '2027-01-02',
+    'Pay of employees over value added, both in money of {a}, industries F. They hold all of this kind of business and nothing else. Of pay, not of workers. The same tables as the record, read by other code.',
+    from.eurostatNamaPay,
+  ).with(['value', 'off', 'year', 'saw', 'sawYear', 'a'], {
+    BIH: { construction: [0.437058487999649, -0.009497140322800579, 2023, 0.4371, 2023, 2023] },
+    MNE: { construction: [0.757593984962406, -0.0007939595557004964, 2025, 0.7576, 2025, 2025] },
+    SRB: { construction: [0.5142087306690308, 0.0016979130748495663, 2025, 0.5142, 2025, 2025] },
+  }),
+  check(
+    'recalculated',
+    'agrees',
+    'job-shock-dev',
+    '2027-01-02',
+    'Pay of employees over value added, both in money of {a}, industries I. They also hold other kinds, which get the same share. Of pay, not of workers. The same tables as the record, read by other code.',
+    from.eurostatNamaPay,
+  ).with(['value', 'off', 'year', 'saw', 'sawYear', 'a'], {
+    BIH: {
+      hotels: [0.5798435798435799, 0.007516357982062516, 2023, 0.5798, 2023, 2023],
+      food_service: [0.5798435798435799, 0.007516357982062516, 2023, 0.5798, 2023, 2023],
+    },
+    MNE: {
+      hotels: [0.5186020293122886, 0.00039130587903279945, 2025, 0.5186, 2025, 2025],
+      food_service: [0.5186020293122886, 0.00039130587903279945, 2025, 0.5186, 2025, 2025],
+    },
+    SRB: {
+      hotels: [0.7656075042538111, 0.0009801794424113552, 2025, 0.7656, 2025, 2025],
+      food_service: [0.7656075042538111, 0.0009801794424113552, 2025, 0.7656, 2025, 2025],
+    },
+  }),
+  check(
+    'recalculated',
+    'agrees',
+    'job-shock-dev',
+    '2027-01-02',
+    'Pay of employees over value added, both in money of {a}, industries J58 J59_J60 J61 J62_J63. They hold all of this kind of business and nothing else. Of pay, not of workers. The same tables as the record, read by other code.',
+    from.eurostatNamaPay,
+  ).with(['value', 'off', 'year', 'saw', 'sawYear', 'a'], {
+    BIH: { info_comms: [0.5549483391683034, 0.008711329663624312, 2023, 0.5549, 2023, 2023] },
+    SRB: { info_comms: [0.5058052126758249, 0.0010305804319710177, 2025, 0.5058, 2025, 2025] },
+  }),
+  check(
+    'recalculated',
+    'agrees',
+    'job-shock-dev',
+    '2027-01-02',
+    'Pay of employees over value added, both in money of {a}, industries L. They hold all of this kind of business and nothing else. Of pay, not of workers. The same tables as the record, read by other code.',
+    from.eurostatNamaPay,
+  ).with(['value', 'off', 'year', 'saw', 'sawYear', 'a'], {
+    BIH: { real_estate: [0.048736376183903675, -0.007434994042521126, 2023, 0.04874, 2023, 2023] },
+    MNE: { real_estate: [0.09146910584282247, -0.0009775414644419556, 2025, 0.09147, 2025, 2025] },
+    SRB: { real_estate: [0.026726074310658734, -0.014686454699841534, 2025, 0.02673, 2025, 2025] },
+  }),
+  check(
+    'recalculated',
+    'agrees',
+    'job-shock-dev',
+    '2027-01-02',
+    'Pay of employees over value added, both in money of {a}, industries M69_M70. They also hold other kinds, which get the same share. Of pay, not of workers. The same tables as the record, read by other code.',
+    from.eurostatNamaPay,
+  ).with(['value', 'off', 'year', 'saw', 'sawYear', 'a'], {
+    BIH: { legal_account: [0.5171102661596959, 0.001985333532372735, 2023, 0.5171, 2023, 2023] },
+    SRB: { legal_account: [0.5120085128374158, 0.0016626635577665638, 2025, 0.512, 2025, 2025] },
+  }),
+  check(
+    'recalculated',
+    'agrees',
+    'job-shock-dev',
+    '2027-01-02',
+    'Pay of employees over value added, both in money of {a}, industries M69_M70 M71 M72 M73 M74_M75. They also hold other kinds, which get the same share. A code that holds other kinds too counts with its part of two-digit industries, here one half. Of pay, not of workers. The same tables as the record, read by other code.',
+    from.eurostatNamaPay,
+  ).with(['value', 'off', 'year', 'saw', 'sawYear', 'a'], {
+    BIH: { prof_other: [0.550190547283228, -0.0017180510308967278, 2023, 0.5502, 2023, 2023] },
+    SRB: { prof_other: [0.5176330134766818, 0.0063781832847498166, 2025, 0.5176, 2025, 2025] },
+  }),
+  check(
+    'recalculated',
+    'agrees',
+    'job-shock-dev',
+    '2027-01-02',
+    'Pay of employees over value added, both in money of {a}, industries N77 N78 N79 N80-N82. They hold all of this kind of business and nothing else. Of pay, not of workers. The same tables as the record, read by other code.',
+    from.eurostatNamaPay,
+  ).with(['value', 'off', 'year', 'saw', 'sawYear', 'a'], {
+    BIH: { admin_support: [0.6704196519959058, 0.0029313836374944557, 2023, 0.6704, 2023, 2023] },
+    SRB: {
+      admin_support: [0.7492999537241395, -0.000006175878886072184, 2025, 0.7493, 2025, 2025],
+    },
+  }),
+  check(
+    'recalculated',
+    'agrees',
+    'job-shock-dev',
+    '2027-01-02',
+    'Pay of employees over value added, both in money of 2023, industries O. They hold all of this kind of business and nothing else. Of pay, not of workers. The same tables as the record, read by other code.',
+    from.eurostatNamaPay,
+  ).with(['value', 'off', 'year', 'saw', 'sawYear'], {
+    BIH: { public_admin: [0.9323079571867198, 0.0008535006671417378, 2023, 0.9323, 2023] },
+  }),
+  check(
+    'recalculated',
+    'agrees',
+    'job-shock-dev',
+    '2027-01-02',
+    'Pay of employees over value added, both in money of {a}, industries P. They hold all of this kind of business and nothing else. Of pay, not of workers. The same tables as the record, read by other code.',
+    from.eurostatNamaPay,
+  ).with(['value', 'off', 'year', 'saw', 'sawYear', 'a'], {
+    BIH: { education: [0.9316749585406302, -0.0026877170086647695, 2023, 0.9317, 2023, 2023] },
+    SRB: { education: [0.8414765559228176, -0.0027859865932788885, 2025, 0.8415, 2025, 2025] },
+  }),
+  check(
+    'recalculated',
+    'agrees',
+    'job-shock-dev',
+    '2027-01-02',
+    'Pay of employees over value added, both in money of {a}, industries R90-R92 R93. They hold all of this kind of business and nothing else. Of pay, not of workers. The same tables as the record, read by other code.',
+    from.eurostatNamaPay,
+  ).with(['value', 'off', 'year', 'saw', 'sawYear', 'a'], {
+    BIH: { arts_sport: [0.4726883255980008, -0.002469727522580456, 2023, 0.4727, 2023, 2023] },
+    SRB: { arts_sport: [0.47966866865073365, -0.006531446584612244, 2025, 0.4797, 2025, 2025] },
+  }),
+  check(
+    'recalculated',
+    'agrees',
+    'job-shock-dev',
+    '2027-01-02',
+    'Pay of employees over value added, both in money of 2023, industries S94 S95 S96. They hold all of this kind of business and nothing else. Of pay, not of workers. The same tables as the record, read by other code.',
+    from.eurostatNamaPay,
+  ).with(['value', 'off', 'year', 'saw', 'sawYear'], {
+    BIH: { personal_household: [0.6745607333842629, -0.005820725724436926, 2023, 0.6746, 2023] },
+  }),
+  check(
+    'recalculated',
+    'agrees',
+    'job-shock-dev',
+    '2027-01-02',
+    'Pay of employees over value added, both in money of {a}, industries A. They hold all of this kind of business and nothing else. Of pay, not of workers. The same tables as the record, read by other code.',
+    from.oecdSupplyUse,
+  ).with(['value', 'off', 'year', 'saw', 'sawYear', 'a'], {
+    BRA: { agri: [0.11164553321434312, 0.040800371275184766, 2021, 0.1116, 2021, 2021] },
+    SGP: { agri: [0.47222222222222227, 0.0047061038166651414, 2022, 0.4722, 2022, 2022] },
+  }),
+  check(
     'second_source',
     'differs_open',
     'researcher-1',
@@ -6943,6 +7125,215 @@ export const paysEmployees: readonly Check[] = [
       },
       SRB: { admin_support: [0.6751, 11, 2024, 2024] },
     }),
+  check(
+    'recalculated',
+    'agrees',
+    'job-shock-dev',
+    '2027-01-02',
+    'Pay of employees over value added, both in money of {a}, industries B. They hold all of this kind of business and nothing else. Of pay, not of workers. The same tables as the record, read by other code.',
+    from.oecdSupplyUse,
+  ).with(['value', 'off', 'year', 'saw', 'sawYear', 'a'], {
+    BRA: { mining: [0.08292477410577899, 0.005757484055712858, 2021, 0.08292, 2021, 2021] },
+    IND: { mining: [0.24215632091747674, -0.018034303271374785, 2021, 0.2422, 2021, 2021] },
+    PER: { mining: [0.16883476739098732, 0.020596795608596175, 2024, 0.1688, 2024, 2024] },
+  }),
+  check(
+    'recalculated',
+    'agrees',
+    'job-shock-dev',
+    '2027-01-02',
+    'Pay of employees over value added, both in money of {a}, industries F. They hold all of this kind of business and nothing else. Of pay, not of workers. The same tables as the record, read by other code.',
+    from.oecdSupplyUse,
+  ).with(['value', 'off', 'year', 'saw', 'sawYear', 'a'], {
+    BRA: { construction: [0.47312539302317974, 0.005367369093156604, 2021, 0.4731, 2021, 2021] },
+    IND: { construction: [0.6859562185265601, -0.006382138985416841, 2021, 0.686, 2021, 2021] },
+    KAZ: { construction: [0.5916150875819097, 0.0025503012017757953, 2024, 0.5916, 2024, 2024] },
+    PER: { construction: [0.3297477367510935, 0.014478844735665852, 2024, 0.3297, 2024, 2024] },
+  }),
+  check(
+    'recalculated',
+    'agrees',
+    'job-shock-dev',
+    '2027-01-02',
+    'Pay of employees over value added, both in money of {a}, industries G. They also hold other kinds, which get the same share. Of pay, not of workers. The same tables as the record, read by other code.',
+    from.oecdSupplyUse,
+  ).with(['value', 'off', 'year', 'saw', 'sawYear', 'a'], {
+    BRA: { retail: [0.4885440850283007, 0.009024570788285224, 2021, 0.4885, 2021, 2021] },
+    IND: {
+      wholesale: [0.14956886838411715, -0.020809903665020002, 2021, 0.1496, 2021, 2021],
+      retail: [0.14956886838411715, -0.020809903665020002, 2021, 0.1496, 2021, 2021],
+    },
+    MAR: {
+      wholesale: [0.21410161457561844, 0.0007541221944906695, 2024, 0.2141, 2024, 2024],
+      retail: [0.21410161457561844, 0.0007541221944906695, 2024, 0.2141, 2024, 2024],
+    },
+    PER: {
+      wholesale: [0.2565252716747351, 0.009852504770013759, 2024, 0.2565, 2024, 2024],
+      retail: [0.2565252716747351, 0.009852504770013759, 2024, 0.2565, 2024, 2024],
+    },
+    SGP: {
+      wholesale: [0.20898976793382776, -0.004895725441256271, 2022, 0.209, 2022, 2022],
+      retail: [0.20898976793382776, -0.004895725441256271, 2022, 0.209, 2022, 2022],
+    },
+  }),
+  check(
+    'recalculated',
+    'agrees',
+    'job-shock-dev',
+    '2027-01-02',
+    'Pay of employees over value added, both in money of 2021, industries H. They also hold other kinds, which get the same share. Of pay, not of workers. The same tables as the record, read by other code.',
+    from.oecdSupplyUse,
+  ).with(['value', 'off', 'year', 'saw', 'sawYear'], {
+    BRA: { logistics: [0.520714243426895, 0.0027354382360122997, 2021, 0.5207, 2021] },
+    IND: { logistics: [0.3088987553122821, -0.0004029419611195628, 2021, 0.3089, 2021] },
+  }),
+  check(
+    'recalculated',
+    'agrees',
+    'job-shock-dev',
+    '2027-01-02',
+    'Pay of employees over value added, both in money of 2021, industries J58 J59_60 J61 J62_63. They hold all of this kind of business and nothing else. Of pay, not of workers. The same tables as the record, read by other code.',
+    from.oecdSupplyUse,
+  ).with(['value', 'off', 'year', 'saw', 'sawYear'], {
+    BRA: { info_comms: [0.4664519470307828, -0.010300743669289236, 2021, 0.4665, 2021] },
+  }),
+  check(
+    'recalculated',
+    'agrees',
+    'job-shock-dev',
+    '2027-01-02',
+    'Pay of employees over value added, both in money of {a}, industries K. They also hold other kinds, which get the same share. Of pay, not of workers. The same tables as the record, read by other code.',
+    from.oecdSupplyUse,
+  ).with(['value', 'off', 'year', 'saw', 'sawYear', 'a'], {
+    BRA: {
+      banking: [0.4499583937295324, -0.009245837881688423, 2021, 0.45, 2021, 2021],
+      insurance: [0.4499583937295324, -0.009245837881688423, 2021, 0.45, 2021, 2021],
+    },
+    IND: { banking: [0.3438292961367993, 0.008521273065542623, 2021, 0.3438, 2021, 2021] },
+    MAR: {
+      banking: [0.26441721726858686, 0.006511826243138508, 2024, 0.2644, 2024, 2024],
+      insurance: [0.26441721726858686, 0.006511826243138508, 2024, 0.2644, 2024, 2024],
+    },
+    PER: { banking: [0.2920283814829122, 0.00971968592884398, 2024, 0.292, 2024, 2024] },
+  }),
+  check(
+    'recalculated',
+    'agrees',
+    'job-shock-dev',
+    '2027-01-02',
+    'Pay of employees over value added, both in money of {a}, industries L. They hold all of this kind of business and nothing else. Of pay, not of workers. The same tables as the record, read by other code.',
+    from.oecdSupplyUse,
+  ).with(['value', 'off', 'year', 'saw', 'sawYear', 'a'], {
+    BRA: { real_estate: [0.013790539912647523, 0.003915247625263518, 2021, 0.01379, 2021, 2021] },
+    CHL: { real_estate: [0.035300345274966435, 0.0009781160522193133, 2023, 0.0353, 2023, 2023] },
+    IND: { real_estate: [0.03582989239794966, -0.0003003127277079187, 2021, 0.03583, 2021, 2021] },
+    KAZ: { real_estate: [0.04846953615357489, -0.0009569763257832875, 2024, 0.04847, 2024, 2024] },
+    PER: {
+      real_estate: [0.022619965311235307, -0.00015335439741415158, 2024, 0.02262, 2024, 2024],
+    },
+    SGP: { real_estate: [0.08908360436196672, 0.00404620786564891, 2022, 0.08908, 2022, 2022] },
+  }),
+  check(
+    'recalculated',
+    'agrees',
+    'job-shock-dev',
+    '2027-01-02',
+    'Pay of employees over value added, both in money of {a}, industries M. They also hold other kinds, which get the same share. Of pay, not of workers. The same tables as the record, read by other code.',
+    from.oecdSupplyUse,
+  ).with(['value', 'off', 'year', 'saw', 'sawYear', 'a'], {
+    BRA: { prof_other: [0.42400417359199793, 0.00098433773536577, 2021, 0.424, 2021, 2021] },
+    IND: { prof_other: [0.36559558563711475, -0.0012074296732000889, 2021, 0.3656, 2021, 2021] },
+    MAR: {
+      legal_account: [0.4733397452438481, 0.00839747387451073, 2024, 0.4733, 2024, 2024],
+      prof_other: [0.47333974524384803, 0.00839747387451073, 2024, 0.4733, 2024, 2024],
+    },
+    PER: { prof_other: [0.3834896337104167, -0.0027030742068556712, 2024, 0.3835, 2024, 2024] },
+  }),
+  check(
+    'recalculated',
+    'agrees',
+    'job-shock-dev',
+    '2027-01-02',
+    'Pay of employees over value added, both in money of 2021, industries N. They hold all of this kind of business and nothing else. Of pay, not of workers. The same tables as the record, read by other code.',
+    from.oecdSupplyUse,
+  ).with(['value', 'off', 'year', 'saw', 'sawYear'], {
+    BRA: { admin_support: [0.6436266218276567, 0.004136393358722401, 2021, 0.6436, 2021] },
+  }),
+  check(
+    'recalculated',
+    'agrees',
+    'job-shock-dev',
+    '2027-01-02',
+    'Pay of employees over value added, both in money of {a}, industries O. They hold all of this kind of business and nothing else. Of pay, not of workers. The same tables as the record, read by other code.',
+    from.oecdSupplyUse,
+  ).with(['value', 'off', 'year', 'saw', 'sawYear', 'a'], {
+    BRA: { public_admin: [0.8389013589945885, 0.00016199720926923789, 2021, 0.8389, 2021, 2021] },
+    KAZ: { public_admin: [0.7216866018528698, -0.0018564704351131667, 2024, 0.7217, 2024, 2024] },
+    PER: { public_admin: [0.8627813692655191, -0.002159334084483877, 2024, 0.8628, 2024, 2024] },
+    SGP: { public_admin: [0.9542089046270686, 0.0009332034236697595, 2022, 0.9542, 2022, 2022] },
+  }),
+  check(
+    'recalculated',
+    'agrees',
+    'job-shock-dev',
+    '2027-01-02',
+    'Pay of employees over value added, both in money of {a}, industries P. They hold all of this kind of business and nothing else. Of pay, not of workers. The same tables as the record, read by other code.',
+    from.oecdSupplyUse,
+  ).with(['value', 'off', 'year', 'saw', 'sawYear', 'a'], {
+    BRA: { education: [0.9310419883414843, 0.004510025938153639, 2021, 0.931, 2021, 2021] },
+    KAZ: { education: [0.6184064905415027, 0.0010495701006973945, 2024, 0.6184, 2024, 2024] },
+    PER: { education: [0.6691949106909337, -0.0007605064354931912, 2024, 0.6692, 2024, 2024] },
+    SGP: { education: [0.824670376465616, -0.0035920376359799278, 2022, 0.8247, 2022, 2022] },
+  }),
+  check(
+    'recalculated',
+    'agrees',
+    'job-shock-dev',
+    '2027-01-02',
+    'Pay of employees over value added, both in money of {a}, industries Q. They also hold other kinds, which get the same share. Of pay, not of workers. The same tables as the record, read by other code.',
+    from.oecdSupplyUse,
+  ).with(['value', 'off', 'year', 'saw', 'sawYear', 'a'], {
+    BRA: {
+      health: [0.7141536999456566, -0.006482785542338831, 2021, 0.7142, 2021, 2021],
+      social_care: [0.7141536999456566, -0.006482785542338831, 2021, 0.7142, 2021, 2021],
+    },
+    IND: {
+      health: [0.6309189936690076, 0.0030105672860436528, 2021, 0.6309, 2021, 2021],
+      social_care: [0.6309189936690076, 0.0030105672860436528, 2021, 0.6309, 2021, 2021],
+    },
+    MAR: {
+      health: [0.7321520856404578, -0.006543889585119977, 2024, 0.7322, 2024, 2024],
+      social_care: [0.7321520856404578, -0.006543889585119977, 2024, 0.7322, 2024, 2024],
+    },
+  }),
+  check(
+    'recalculated',
+    'agrees',
+    'job-shock-dev',
+    '2027-01-02',
+    'Pay of employees over value added, both in money of {a}, industries R. They hold all of this kind of business and nothing else. Of pay, not of workers. The same tables as the record, read by other code.',
+    from.oecdSupplyUse,
+  ).with(['value', 'off', 'year', 'saw', 'sawYear', 'a'], {
+    BRA: { arts_sport: [0.59036302476956, -0.006262742283191791, 2021, 0.5904, 2021, 2021] },
+    KAZ: { arts_sport: [0.5404730872814655, -0.004979226370860346, 2024, 0.5405, 2024, 2024] },
+    PER: { arts_sport: [0.28476205239497754, -0.013324299516315197, 2024, 0.2848, 2024, 2024] },
+    SGP: { arts_sport: [0.49536562401924883, -0.006939035274766692, 2022, 0.4954, 2022, 2022] },
+  }),
+  check(
+    'recalculated',
+    'agrees',
+    'job-shock-dev',
+    '2027-01-02',
+    'Pay of employees over value added, both in money of {a}, industries S T. They hold all of this kind of business and nothing else. Of pay, not of workers. The same tables as the record, read by other code.',
+    from.oecdSupplyUse,
+  ).with(['value', 'off', 'year', 'saw', 'sawYear', 'a'], {
+    BRA: {
+      personal_household: [0.7153500721344342, -0.006979013917496335, 2021, 0.7154, 2021, 2021],
+    },
+    KAZ: {
+      personal_household: [0.30110342308475985, 0.0011368597674810133, 2024, 0.3011, 2024, 2024],
+    },
+  }),
   check(
     'total',
     'differs_explained',
@@ -7022,6 +7413,266 @@ export const paysEmployees: readonly Check[] = [
       prof_other: [0.5248, 13.5, 2019, 2019],
       admin_support: [0.7506, 8, 2019, 2019],
     },
+  }),
+  check(
+    'recalculated',
+    'agrees',
+    'job-shock-dev',
+    '2027-01-02',
+    'Pay of employees over value added, both in money of {a}, industries I. They also hold other kinds, which get the same share. Of pay, not of workers. The same tables as the record, read by other code.',
+    from.oecdSupplyUse,
+  ).with(['value', 'off', 'year', 'saw', 'sawYear', 'a'], {
+    GEO: {
+      hotels: [0.27251381194939855, 0.005068605283864436, 2023, 0.2725, 2023, 2023],
+      food_service: [0.27251381194939855, 0.005068605283864436, 2023, 0.2725, 2023, 2023],
+    },
+    IND: {
+      hotels: [0.34628109618635716, -0.005458796893687001, 2021, 0.3463, 2021, 2021],
+      food_service: [0.34628109618635716, -0.005458796893687001, 2021, 0.3463, 2021, 2021],
+    },
+    MAR: {
+      hotels: [0.1432807676515762, -0.013421038676764141, 2024, 0.1433, 2024, 2024],
+      food_service: [0.1432807676515762, -0.013421038676764141, 2024, 0.1433, 2024, 2024],
+    },
+  }),
+  check(
+    'recalculated',
+    'agrees',
+    'job-shock-dev',
+    '2027-01-02',
+    'Pay of employees over value added, both in money of {a}, industries M69_70 M71 M72 M73 M74_75. They also hold other kinds, which get the same share. A code that holds other kinds too counts with its part of two-digit industries, here one half. Of pay, not of workers. The same tables as the record, read by other code.',
+    from.oecdSupplyUse,
+  ).with(['value', 'off', 'year', 'saw', 'sawYear', 'a'], {
+    GEO: { prof_other: [0.6421277366005632, 0.004319669921071245, 2023, 0.6421, 2023, 2023] },
+    ZAF: { prof_other: [0.5895996533751056, -0.000058789839629813656, 2021, 0.5896, 2021, 2021] },
+  }),
+  check(
+    'recalculated',
+    'agrees',
+    'job-shock-dev',
+    '2027-01-02',
+    'Pay of employees over value added, both in money of {a}, industries A01 A02 A03. They hold all of this kind of business and nothing else. Of pay, not of workers. The same tables as the record, read by other code.',
+    from.oecdSupplyUse,
+  ).with(['value', 'off', 'year', 'saw', 'sawYear', 'a'], {
+    IND: { agri: [0.14864713409134198, 0.0317187694091281, 2021, 0.1486, 2021, 2021] },
+    KAZ: { agri: [0.21884322235943754, 0.019754277622285876, 2024, 0.2188, 2024, 2024] },
+    PER: { agri: [0.111982890314696, -0.015276504735717289, 2024, 0.112, 2024, 2024] },
+  }),
+  check(
+    'recalculated',
+    'agrees',
+    'job-shock-dev',
+    '2027-01-02',
+    'Pay of employees over value added, both in money of {a}, industries C. They also hold other kinds, which get the same share. Of pay, not of workers. The same tables as the record, read by other code.',
+    from.oecdSupplyUse,
+  ).with(['value', 'off', 'year', 'saw', 'sawYear', 'a'], {
+    IND: { mfg_elec_veh: [0.2531498292202457, 0.01968756232544333, 2021, 0.2531, 2021, 2021] },
+    PER: { mfg_elec_veh: [0.23864365312607222, 0.018295526434286558, 2024, 0.2386, 2024, 2024] },
+    ZAF: { mfg_metal: [0.48671360856923707, 0.002796089837064919, 2021, 0.4867, 2021, 2021] },
+  }),
+  check(
+    'recalculated',
+    'agrees',
+    'job-shock-dev',
+    '2027-01-02',
+    'Pay of employees over value added, both in money of {a}, industries J. They hold all of this kind of business and nothing else. Of pay, not of workers. The same tables as the record, read by other code.',
+    from.oecdSupplyUse,
+  ).with(['value', 'off', 'year', 'saw', 'sawYear', 'a'], {
+    IND: { info_comms: [0.3622194777773627, 0.005377630414882262, 2021, 0.3622, 2021, 2021] },
+    KAZ: { info_comms: [0.4031712660761162, -0.007126469217211273, 2024, 0.4032, 2024, 2024] },
+  }),
+  check(
+    'recalculated',
+    'agrees',
+    'job-shock-dev',
+    '2027-01-02',
+    'Pay of employees over value added, both in money of 2024, industries B05 B06 B07 B08 B09. They hold all of this kind of business and nothing else. Of pay, not of workers. The same tables as the record, read by other code.',
+    from.oecdSupplyUse,
+  ).with(['value', 'off', 'year', 'saw', 'sawYear'], {
+    KAZ: { mining: [0.21570554139140943, 0.0025690270790024172, 2024, 0.2157, 2024] },
+  }),
+  check(
+    'recalculated',
+    'agrees',
+    'job-shock-dev',
+    '2027-01-02',
+    'Pay of employees over value added, both in money of {a}, industries N77 N78 N79 N80 N81 N82. They hold all of this kind of business and nothing else. Of pay, not of workers. The same tables as the record, read by other code.',
+    from.oecdSupplyUse,
+  ).with(['value', 'off', 'year', 'saw', 'sawYear', 'a'], {
+    KAZ: { admin_support: [0.5020981029056255, -0.0003778319805802788, 2024, 0.5021, 2024, 2024] },
+    PER: { admin_support: [0.36942592990754675, 0.007019466038649114, 2024, 0.3694, 2024, 2024] },
+    SGP: { admin_support: [0.5217421946578336, 0.008087916011789709, 2022, 0.5217, 2022, 2022] },
+  }),
+  check(
+    'recalculated',
+    'agrees',
+    'job-shock-dev',
+    '2027-01-02',
+    'Pay of employees over value added, both in money of 2025, industries A. They hold all of this kind of business and nothing else. Of pay, not of workers. The same tables as the record, read by other code.',
+    from.eurostatNamaPay,
+  ).with(['value', 'off', 'year', 'saw', 'sawYear'], {
+    MNE: { agri: [0.09818840579710146, -0.0016235898752769984, 2025, 0.09819, 2025] },
+  }),
+  check(
+    'recalculated',
+    'agrees',
+    'job-shock-dev',
+    '2027-01-02',
+    'Pay of employees over value added, both in money of 2025, industries C. They also hold other kinds, which get the same share. Of pay, not of workers. The same tables as the record, read by other code.',
+    from.eurostatNamaPay,
+  ).with(['value', 'off', 'year', 'saw', 'sawYear'], {
+    MNE: {
+      mfg_food: [0.5869789872545642, -0.0035796840606061586, 2025, 0.587, 2025],
+      mfg_light: [0.5869789872545642, -0.0035796840606061586, 2025, 0.587, 2025],
+      mfg_process: [0.5869789872545642, -0.0035796840606061586, 2025, 0.587, 2025],
+      mfg_metal: [0.5869789872545642, -0.0035796840606061586, 2025, 0.587, 2025],
+      mfg_elec_veh: [0.5869789872545642, -0.0035796840606061586, 2025, 0.587, 2025],
+    },
+  }),
+  check(
+    'recalculated',
+    'agrees',
+    'job-shock-dev',
+    '2027-01-02',
+    'Pay of employees over value added, both in money of 2025, industries G. They also hold other kinds, which get the same share. Of pay, not of workers. The same tables as the record, read by other code.',
+    from.eurostatNamaPay,
+  ).with(['value', 'off', 'year', 'saw', 'sawYear'], {
+    MNE: {
+      wholesale: [0.5734577239872247, -0.007371580257242716, 2025, 0.5735, 2025],
+      retail: [0.5734577239872247, -0.007371580257242716, 2025, 0.5735, 2025],
+    },
+  }),
+  check(
+    'recalculated',
+    'agrees',
+    'job-shock-dev',
+    '2027-01-02',
+    'Pay of employees over value added, both in money of 2025, industries H. They also hold other kinds, which get the same share. Of pay, not of workers. The same tables as the record, read by other code.',
+    from.eurostatNamaPay,
+  ).with(['value', 'off', 'year', 'saw', 'sawYear'], {
+    MNE: {
+      transport: [0.5817879878217548, -0.002064657656442037, 2025, 0.5818, 2025],
+      logistics: [0.5817879878217547, -0.0020646576564642416, 2025, 0.5818, 2025],
+    },
+  }),
+  check(
+    'recalculated',
+    'agrees',
+    'job-shock-dev',
+    '2027-01-02',
+    'Pay of employees over value added, both in money of 2025, industries J. They hold all of this kind of business and nothing else. Of pay, not of workers. The same tables as the record, read by other code.',
+    from.eurostatNamaPay,
+  ).with(['value', 'off', 'year', 'saw', 'sawYear'], {
+    MNE: { info_comms: [0.5496067755595886, 0.0012328165190256257, 2025, 0.5496, 2025] },
+  }),
+  check(
+    'recalculated',
+    'agrees',
+    'job-shock-dev',
+    '2027-01-02',
+    'Pay of employees over value added, both in money of 2025, industries K. They also hold other kinds, which get the same share. Of pay, not of workers. The same tables as the record, read by other code.',
+    from.eurostatNamaPay,
+  ).with(['value', 'off', 'year', 'saw', 'sawYear'], {
+    MNE: {
+      banking: [0.3864495492875836, 0.012823314592025348, 2025, 0.3864, 2025],
+      insurance: [0.3864495492875836, 0.012823314592025348, 2025, 0.3864, 2025],
+    },
+  }),
+  check(
+    'recalculated',
+    'agrees',
+    'job-shock-dev',
+    '2027-01-02',
+    'Pay of employees over value added, both in money of 2025, industries M. They also hold other kinds, which get the same share. Of pay, not of workers. The same tables as the record, read by other code.',
+    from.eurostatNamaPay,
+  ).with(['value', 'off', 'year', 'saw', 'sawYear'], {
+    MNE: {
+      legal_account: [0.7114049586776858, 0.0006970308807696668, 2025, 0.7114, 2025],
+      prof_other: [0.7114049586776858, 0.0006970308807696668, 2025, 0.7114, 2025],
+    },
+  }),
+  check(
+    'recalculated',
+    'agrees',
+    'job-shock-dev',
+    '2027-01-02',
+    'Pay of employees over value added, both in money of 2025, industries Q. They also hold other kinds, which get the same share. Of pay, not of workers. The same tables as the record, read by other code.',
+    from.eurostatNamaPay,
+  ).with(['value', 'off', 'year', 'saw', 'sawYear'], {
+    MNE: {
+      health: [0.8421750663129973, -0.0029605422705580864, 2025, 0.8422, 2025],
+      social_care: [0.8421750663129973, -0.0029605422705580864, 2025, 0.8422, 2025],
+    },
+  }),
+  check(
+    'recalculated',
+    'agrees',
+    'job-shock-dev',
+    '2027-01-02',
+    'Pay of employees over value added, both in money of 2024, industries J58 J59_60 J61 J62 J63. They hold all of this kind of business and nothing else. Of pay, not of workers. The same tables as the record, read by other code.',
+    from.oecdSupplyUse,
+  ).with(['value', 'off', 'year', 'saw', 'sawYear'], {
+    PER: { info_comms: [0.33619763694951665, -0.0007028704590572588, 2024, 0.3362, 2024] },
+  }),
+  check(
+    'recalculated',
+    'agrees',
+    'job-shock-dev',
+    '2027-01-02',
+    'Pay of employees over value added, both in money of 2024, industries S. They hold all of this kind of business and nothing else. Of pay, not of workers. The same tables as the record, read by other code.',
+    from.oecdSupplyUse,
+  ).with(['value', 'off', 'year', 'saw', 'sawYear'], {
+    PER: { personal_household: [0.394767481679337, -0.008236656702886869, 2024, 0.3948, 2024] },
+  }),
+  check(
+    'recalculated',
+    'agrees',
+    'job-shock-dev',
+    '2027-01-02',
+    'Pay of employees over value added, both in money of 2022, industries F41 F42 F43. They hold all of this kind of business and nothing else. Of pay, not of workers. The same tables as the record, read by other code.',
+    from.oecdSupplyUse,
+  ).with(['value', 'off', 'year', 'saw', 'sawYear'], {
+    SGP: { construction: [0.7014019462312386, 0.00027747807793687684, 2022, 0.7014, 2022] },
+  }),
+  check(
+    'recalculated',
+    'agrees',
+    'job-shock-dev',
+    '2027-01-02',
+    'Pay of employees over value added, both in money of 2022, industries J58 J59 J60 J61 J62 J63. They hold all of this kind of business and nothing else. Of pay, not of workers. The same tables as the record, read by other code.',
+    from.oecdSupplyUse,
+  ).with(['value', 'off', 'year', 'saw', 'sawYear'], {
+    SGP: { info_comms: [0.6896378313997088, 0.00548599183711751, 2022, 0.6896, 2022] },
+  }),
+  check(
+    'recalculated',
+    'agrees',
+    'job-shock-dev',
+    '2027-01-02',
+    'Pay of employees over value added, both in money of 2022, industries S94 S95 S96 T. They hold all of this kind of business and nothing else. Of pay, not of workers. The same tables as the record, read by other code.',
+    from.oecdSupplyUse,
+  ).with(['value', 'off', 'year', 'saw', 'sawYear'], {
+    SGP: { personal_household: [0.8995186233587616, 0.002070412313703862, 2022, 0.8995, 2022] },
+  }),
+  check(
+    'recalculated',
+    'agrees',
+    'job-shock-dev',
+    '2027-01-02',
+    'Pay of employees over value added, both in money of 2025, industries O U. They hold all of this kind of business and nothing else. Of pay, not of workers. The same tables as the record, read by other code.',
+    from.eurostatNamaPay,
+  ).with(['value', 'off', 'year', 'saw', 'sawYear'], {
+    SRB: { public_admin: [0.6735111707697932, 0.0016586146686314862, 2025, 0.6735, 2025] },
+  }),
+  check(
+    'recalculated',
+    'agrees',
+    'job-shock-dev',
+    '2027-01-02',
+    'Pay of employees over value added, both in money of 2025, industries S94 S95 S96 T. They hold all of this kind of business and nothing else. Of pay, not of workers. The same tables as the record, read by other code.',
+    from.eurostatNamaPay,
+  ).with(['value', 'off', 'year', 'saw', 'sawYear'], {
+    SRB: { personal_household: [0.47838599816110927, -0.0029268057881948195, 2025, 0.4784, 2025] },
   }),
   check(
     'second_source',

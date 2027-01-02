@@ -35,7 +35,7 @@ const listIlostatTemporary = guesses(
 
 export const temporaryByGroup = {
   AGO: listIlostatContracts.of(
-    row(GROUPS)([0.0145, 0.2288, 0.2955, 0.1933, 0.112, 0.3675, 0.323, 0.1056]),
+    row(GROUPS)([0.0145, 0.2288, 0.2955, 0.1933, 0.112, 0.3673, 0.3232, 0.1054]),
     2025,
   ),
   ALB: listIlostatContracts.of(
@@ -54,14 +54,14 @@ export const temporaryByGroup = {
     },
   ),
   ARM: listIlostatContracts.of(
-    row(GROUPS)([0.0779, 0.0214, 0.1225, 0.0217, 0.0058, 0.0247, 0.0345, 0.0131]),
+    row(GROUPS)([0.078, 0.0214, 0.1229, 0.0218, 0.0058, 0.0248, 0.0346, 0.0131]),
     2023,
     {
       at: 'Branches in EES_TEES_SEX_IND_JBC_NB_A, 2023; employees among the workers of each occupation: EES_TEES_SEX_OCU_NB_A 2017',
     },
   ),
   AUS: listOecdTemporary.of(
-    row(GROUPS)([0.0676, 0.0606, 0.0798, 0.0709, 0.0271, 0.0365, 0.0373, 0.0148]),
+    row(GROUPS)([0.0677, 0.0605, 0.0798, 0.0709, 0.0272, 0.0364, 0.0374, 0.0148]),
     2017,
   ),
   AUT: listEurostatTemporary.of(
@@ -69,7 +69,7 @@ export const temporaryByGroup = {
     2025,
   ),
   BDI: listIlostatContracts.of(
-    row(GROUPS)([0.0682, 0.4505, 0.6144, 0.4183, 0.2083, 0.3218, 0.4506, 0.2106]),
+    row(GROUPS)([0.0682, 0.4504, 0.6144, 0.4183, 0.2083, 0.3218, 0.4508, 0.2106]),
     2020,
   ),
   BEL: listEurostatTemporary.of(
@@ -80,7 +80,7 @@ export const temporaryByGroup = {
     },
   ),
   BFA: listIlostatContracts.of(
-    row(GROUPS)([0.0099, 0.2021, 0.2553, 0.1059, 0.0855, 0.449, 0.253, 0.1953]),
+    row(GROUPS)([0.0099, 0.2021, 0.2552, 0.1059, 0.0855, 0.449, 0.253, 0.1953]),
     2023,
     {
       at: 'Branches in EES_TEES_SEX_IND_JBC_NB_A, 2023; employees among the workers of each occupation: EES_TEES_SEX_OCU_NB_A 2025',
@@ -98,7 +98,7 @@ export const temporaryByGroup = {
     },
   ),
   BHS: listIlostatContracts.of(
-    row(GROUPS)([0.1498, 0.1602, 0.2265, 0.2309, 0.1795, 0.2146, 0.1911, 0.0899]),
+    row(GROUPS)([0.1498, 0.1606, 0.2265, 0.2309, 0.1794, 0.2146, 0.1911, 0.0899]),
     2024,
   ),
   BIH: listEurostatTemporary.of(
@@ -106,7 +106,7 @@ export const temporaryByGroup = {
     2025,
   ),
   BLR: listIlostatTemporary.of(
-    row(GROUPS)([0.9233, 0.9235, 0.941, 0.9205, 0.8532, 0.8961, 0.8911, 0.7715]),
+    row(GROUPS)([0.9233, 0.9234, 0.941, 0.9205, 0.8532, 0.8957, 0.8912, 0.7715]),
     2022,
     {
       at: 'The share of all employees, spread like the median of 82 countries with branches; employees among the workers of each occupation: EES_TEES_SEX_OCU_NB_A 2025',
@@ -117,7 +117,7 @@ export const temporaryByGroup = {
     2025,
   ),
   BRN: listIlostatContracts.of(
-    row(GROUPS)([0.3846, 0.6493, 0.604, 0.5262, 0.1057, 0.2288, 0.3075, 0.1578]),
+    row(GROUPS)([0.3846, 0.6485, 0.604, 0.5263, 0.1056, 0.2289, 0.3076, 0.1579]),
     2025,
   ),
   BWA: listIlostatContracts.of(
@@ -125,7 +125,7 @@ export const temporaryByGroup = {
     2024,
   ),
   CAN: listOecdTemporary.of(
-    row(GROUPS)([0.1779, 0.1045, 0.1315, 0.1045, 0.0387, 0.0545, 0.0515, 0.0234]),
+    row(GROUPS)([0.1783, 0.1046, 0.1318, 0.1047, 0.0388, 0.0544, 0.0517, 0.0235]),
     2025,
     {
       at: 'The share of all employees, spread like the median of 82 countries with branches; employees among the workers of each occupation: EES_TEES_SEX_OCU_NB_A 2014',
@@ -136,28 +136,28 @@ export const temporaryByGroup = {
     2025,
   ),
   CHL: listOecdTemporary.of(
-    row(GROUPS)([0.2897, 0.1774, 0.2473, 0.213, 0.1098, 0.1711, 0.162, 0.0709]),
+    row(GROUPS)([0.2897, 0.1772, 0.2474, 0.213, 0.1098, 0.1705, 0.1622, 0.0709]),
     2025,
     {
       at: 'The share of all employees, spread like the median of 82 countries with branches; employees among the workers of each occupation: EES_TEES_SEX_OCU_NB_A 2025',
     },
   ),
   CIV: listIlostatContracts.of(
-    row(GROUPS)([0.0722, 0.4573, 0.5581, 0.2238, 0.2435, 0.245, 0.465, 0.3701]),
+    row(GROUPS)([0.0722, 0.4574, 0.5581, 0.2237, 0.2434, 0.2454, 0.4652, 0.3703]),
     2019,
     {
       at: 'Branches in EES_TEES_SEX_IND_JBC_NB_A, 2019; employees among the workers of each occupation: EES_TEES_SEX_OCU_NB_A 2022',
     },
   ),
   CMR: listIlostatTemporary.of(
-    row(GROUPS)([0.0505, 0.1076, 0.1419, 0.0772, 0.0567, 0.1035, 0.102, 0.0037]),
+    row(GROUPS)([0.0506, 0.1076, 0.1421, 0.0774, 0.0568, 0.1032, 0.1022, 0.0037]),
     2014,
     {
       at: 'The share of all employees, spread like the median of 82 countries with branches; employees among the workers of each occupation: EES_TEES_SEX_OCU_NB_A 2021',
     },
   ),
   COD: listIlostatContracts.of(
-    row(GROUPS)([0.0153, 0.0656, 0.087, 0.0499, 0.0491, 0.0829, 0.0511, 0.0147]),
+    row(GROUPS)([0.0148, 0.0839, 0.0847, 0.0514, 0.0492, 0.0742, 0.0542, 0.0055]),
     2012,
     {
       at: 'Branches in EES_TEES_SEX_IND_JBC_NB_A, 2012; employees among the workers of each occupation: EES_TEES_SEX_OCU_NB_A 2020',
@@ -168,11 +168,11 @@ export const temporaryByGroup = {
     2025,
   ),
   COM: listIlostatContracts.of(
-    row(GROUPS)([0.0971, 0.4533, 0.484, 0.1604, 0.4854, 0.8437, 0.6662, 0.9289]),
+    row(GROUPS)([0.0971, 0.453, 0.4834, 0.1607, 0.4862, 0.8437, 0.6658, 0.9291]),
     2021,
   ),
   CPV: listIlostatTemporary.of(
-    row(GROUPS)([0.0685, 0.103, 0.1467, 0.1147, 0.0636, 0.1006, 0.1016, 0.0272]),
+    row(GROUPS)([0.0686, 0.103, 0.1469, 0.1149, 0.0638, 0.1004, 0.1019, 0.0272]),
     2015,
     {
       at: 'The share of all employees, spread like the median of 82 countries with branches; employees among the workers of each occupation: EES_TEES_SEX_OCU_NB_A 2019',
@@ -204,7 +204,7 @@ export const temporaryByGroup = {
     },
   ),
   DJI: listIlostatTemporary.of(
-    row(GROUPS)([0.1032, 0.1217, 0.1558, 0.0842, 0.0716, 0.098, 0.1278, 0.0554]),
+    row(GROUPS)([0.1034, 0.1219, 0.1563, 0.0845, 0.0718, 0.0979, 0.1282, 0.0555]),
     2025,
     {
       at: 'The share of all employees, spread like the median of 82 countries with branches; employees among the workers of each occupation: EES_TEES_SEX_OCU_NB_A 2017',
@@ -222,7 +222,7 @@ export const temporaryByGroup = {
     2025,
   ),
   DZA: listIlostatTemporary.of(
-    row(GROUPS)([0.2616, 0.255, 0.4127, 0.2782, 0.2256, 0.3146, 0.3729, 0.0767]),
+    row(GROUPS)([0.2618, 0.2549, 0.4135, 0.2791, 0.2262, 0.3141, 0.3737, 0.0768]),
     2013,
     {
       at: 'The share of all employees, spread like the median of 82 countries with branches; employees among the workers of each occupation: EES_TEES_SEX_OCU_NB_A 2017',
@@ -265,7 +265,7 @@ export const temporaryByGroup = {
     },
   ),
   FJI: listIlostatContracts.of(
-    row(GROUPS)([0.0295, 0.1811, 0.1736, 0.1809, 0.174, 0.1655, 0.1597, 0.0663]),
+    row(GROUPS)([0.0295, 0.18, 0.1737, 0.181, 0.1741, 0.1655, 0.1597, 0.0663]),
     2024,
   ),
   FRA: listEurostatTemporary.of(
@@ -273,7 +273,7 @@ export const temporaryByGroup = {
     2025,
   ),
   GAB: listIlostatContracts.of(
-    row(GROUPS)([0.1125, 0.3505, 0.3754, 0.2855, 0.1314, 0.2845, 0.3439, 0.1385]),
+    row(GROUPS)([0.1138, 0.3271, 0.3768, 0.2886, 0.1347, 0.2853, 0.3419, 0.1391]),
     2024,
   ),
   GBR: listIlostatContracts.of(
@@ -281,7 +281,7 @@ export const temporaryByGroup = {
     2025,
   ),
   GEO: listIlostatTemporary.of(
-    row(GROUPS)([0.0076, 0.0488, 0.0798, 0.0747, 0.032, 0.0479, 0.0468, 0.0195]),
+    row(GROUPS)([0.0076, 0.0488, 0.0799, 0.0747, 0.032, 0.0477, 0.0468, 0.0195]),
     2024,
     {
       at: 'The share of all employees, spread like the median of 82 countries with branches; employees among the workers of each occupation: EES_TEES_SEX_OCU_NB_A 2025',
@@ -292,11 +292,11 @@ export const temporaryByGroup = {
     2025,
   ),
   GMB: listIlostatContracts.of(
-    row(GROUPS)([0.0475, 0.0797, 0.1765, 0.0255, 0.0392, 0.0813, 0.0901, 0.0269]),
+    row(GROUPS)([0.0475, 0.0795, 0.1765, 0.0255, 0.0392, 0.0813, 0.0901, 0.0269]),
     2026,
   ),
   GNB: listIlostatContracts.of(
-    row(GROUPS)([0.0352, 0.137, 0.1483, 0.0589, 0.1106, 0.1153, 0.1111, 0.0398]),
+    row(GROUPS)([0.0352, 0.1369, 0.1484, 0.0589, 0.1106, 0.1153, 0.1111, 0.0398]),
     2018,
     {
       at: 'Branches in EES_TEES_SEX_IND_JBC_NB_A, 2018; employees among the workers of each occupation: EES_TEES_SEX_OCU_NB_A 2022',
@@ -329,7 +329,7 @@ export const temporaryByGroup = {
     },
   ),
   IDN: listIlostatTemporary.of(
-    row(GROUPS)([0.2126, 0.4433, 0.5692, 0.2995, 0.4826, 0.6884, 0.5968, 0.2103]),
+    row(GROUPS)([0.2126, 0.4433, 0.5693, 0.2995, 0.4828, 0.6877, 0.5971, 0.2103]),
     2019,
     {
       at: 'The share of all employees, spread like the median of 82 countries with branches; employees among the workers of each occupation: EES_TEES_SEX_OCU_NB_A 2024',
@@ -372,7 +372,7 @@ export const temporaryByGroup = {
     },
   ),
   JAM: listIlostatTemporary.of(
-    row(GROUPS)([0.0384, 0.0935, 0.1409, 0.1193, 0.0531, 0.0924, 0.0827, 0.0162]),
+    row(GROUPS)([0.0384, 0.0934, 0.141, 0.1193, 0.0532, 0.0921, 0.0828, 0.0162]),
     2023,
     {
       at: 'The share of all employees, spread like the median of 82 countries with branches; employees among the workers of each occupation: EES_TEES_SEX_OCU_NB_A 2024',
@@ -383,7 +383,7 @@ export const temporaryByGroup = {
     2025,
   ),
   JPN: listIlostatContracts.of(
-    row(GROUPS)([0.07, 0.0938, 0.1066, 0.1619, 0.1099, 0.1106, 0.0938, 0.0481]),
+    row(GROUPS)([0.0696, 0.0922, 0.1071, 0.1627, 0.1093, 0.1099, 0.0949, 0.0533]),
     2025,
     {
       at: 'Branches in EES_TEES_SEX_IND_JBC_NB_A, 2023; employees among the workers of each occupation: EES_TEES_SEX_OCU_NB_A 2023',
@@ -397,7 +397,7 @@ export const temporaryByGroup = {
     },
   ),
   KGZ: listIlostatContracts.of(
-    row(GROUPS)([0.011, 0.1672, 0.1825, 0.2239, 0.0558, 0.1686, 0.1389, 0.0627]),
+    row(GROUPS)([0.011, 0.1672, 0.1825, 0.2239, 0.0558, 0.1685, 0.139, 0.0627]),
     2023,
   ),
   KHM: listIlostatContracts.of(
@@ -405,14 +405,14 @@ export const temporaryByGroup = {
     2025,
   ),
   KOR: listOecdTemporary.of(
-    row(GROUPS)([0.0945, 0.2349, 0.3011, 0.2133, 0.1156, 0.137, 0.1821, 0.0901]),
+    row(GROUPS)([0.0947, 0.2351, 0.3018, 0.2139, 0.1159, 0.1368, 0.1827, 0.0903]),
     2025,
     {
       at: 'The share of all employees, spread like the median of 82 countries with branches; employees among the workers of each occupation: EES_TEES_SEX_OCU_NB_A 2025',
     },
   ),
   LAO: listIlostatContracts.of(
-    row(GROUPS)([0.0052, 0.0393, 0.2367, 0.0577, 0.0742, 0.1926, 0.1819, 0.0581]),
+    row(GROUPS)([0.0052, 0.0406, 0.2363, 0.0576, 0.0745, 0.2086, 0.1816, 0.058]),
     2022,
   ),
   LBR: listIlostatContracts.of(
@@ -449,15 +449,15 @@ export const temporaryByGroup = {
     },
   ),
   MDA: listIlostatTemporary.of(
-    row(GROUPS)([0.0322, 0.0888, 0.1241, 0.1096, 0.046, 0.0621, 0.0652, 0.0295]),
+    row(GROUPS)([0.0323, 0.0888, 0.1244, 0.1098, 0.0461, 0.062, 0.0655, 0.0296]),
     2025,
   ),
   MDG: listIlostatContracts.of(
-    row(GROUPS)([0.1851, 0.1871, 0.1682, 0.1149, 0.1527, 0.2173, 0.1837, 0.0635]),
+    row(GROUPS)([0.1851, 0.1871, 0.1682, 0.1149, 0.1527, 0.2172, 0.1837, 0.0635]),
     2022,
   ),
   MDV: listIlostatContracts.of(
-    row(GROUPS)([0.4354, 0.6662, 0.4262, 0.5378, 0.1972, 0.2375, 0.2493, 0.1541]),
+    row(GROUPS)([0.4354, 0.6663, 0.4262, 0.5375, 0.1989, 0.2367, 0.2489, 0.154]),
     2025,
   ),
   MEX: listIlostatContracts.of(
@@ -469,18 +469,18 @@ export const temporaryByGroup = {
     2025,
   ),
   MLI: listIlostatContracts.of(
-    row(GROUPS)([0.0064, 0.1843, 0.2833, 0.1222, 0.1554, 0.3311, 0.2018, 0.079]),
+    row(GROUPS)([0.0064, 0.1843, 0.2833, 0.1222, 0.1554, 0.3312, 0.2018, 0.0795]),
     2024,
   ),
   MLT: listEurostatTemporary.of(
-    row(GROUPS)([0.0847, 0.0652, 0.0938, 0.1244, 0.0851, 0.0846, 0.0742, 0.0311]),
+    row(GROUPS)([0.0847, 0.0651, 0.0938, 0.1244, 0.085, 0.0846, 0.0742, 0.0311]),
     2025,
     {
       at: 'lfsa_etgais / lfsa_egais, 2025, nine large occupation groups (OC6 hidden as too small, taken from what is left of the total), weighted by the employment of all countries pooled',
     },
   ),
   MMR: listIlostatContracts.of(
-    row(GROUPS)([0.1312, 0.2074, 0.2291, 0.0612, 0.0406, 0.1614, 0.1169, 0.0641]),
+    row(GROUPS)([0.1312, 0.2074, 0.2292, 0.0612, 0.0406, 0.1615, 0.1168, 0.064]),
     2020,
   ),
   MNE: listEurostatTemporary.of(
@@ -495,7 +495,7 @@ export const temporaryByGroup = {
     2025,
   ),
   MOZ: listIlostatContracts.of(
-    row(GROUPS)([0.0044, 0.0781, 0.1464, 0.0399, 0.0152, 0.0302, 0.0319, 0.0164]),
+    row(GROUPS)([0.0044, 0.078, 0.1465, 0.0399, 0.0152, 0.0302, 0.032, 0.0164]),
     2022,
   ),
   MUS: listIlostatContracts.of(
@@ -507,25 +507,25 @@ export const temporaryByGroup = {
     2024,
   ),
   NAM: listIlostatContracts.of(
-    row(GROUPS)([0.4223, 0.3859, 0.5111, 0.4788, 0.1494, 0.2385, 0.2627, 0.1163]),
+    row(GROUPS)([0.4228, 0.3867, 0.512, 0.4798, 0.1499, 0.2393, 0.2635, 0.1167]),
     2018,
     {
       at: 'Branches in EES_TEES_SEX_IND_JBC_NB_A, 2018; employees among the workers of each occupation: EES_TEES_SEX_OCU_NB_A 2023',
     },
   ),
   NER: listIlostatContracts.of(
-    row(GROUPS)([0.0451, 0.0818, 0.2541, 0.0869, 0.105, 0.1239, 0.2115, 0.0825]),
+    row(GROUPS)([0.0451, 0.0816, 0.2542, 0.087, 0.105, 0.1237, 0.2115, 0.0827]),
     2017,
     {
       at: 'Branches in EES_TEES_SEX_IND_JBC_NB_A, 2017; employees among the workers of each occupation: EES_TEES_SEX_OCU_NB_A 2022',
     },
   ),
   NGA: listIlostatContracts.of(
-    row(GROUPS)([0.0028, 0.0331, 0.009, 0.0043, 0.01, 0.0111, 0.0234, 0.0047]),
+    row(GROUPS)([0.0028, 0.0331, 0.009, 0.0043, 0.01, 0.0111, 0.0233, 0.0047]),
     2025,
   ),
   NIC: listIlostatTemporary.of(
-    row(GROUPS)([0.2063, 0.1294, 0.1845, 0.1479, 0.1045, 0.0764, 0.1725, 0.0856]),
+    row(GROUPS)([0.2067, 0.1296, 0.1851, 0.1484, 0.1049, 0.0763, 0.1732, 0.0859]),
     2012,
     {
       at: 'The share of all employees, spread like the median of 82 countries with branches; employees among the workers of each occupation: EES_TEES_SEX_OCU_NB_A 2014',
@@ -557,7 +557,7 @@ export const temporaryByGroup = {
     2025,
   ),
   PAN: listIlostatContracts.of(
-    row(GROUPS)([0.0736, 0.1025, 0.1515, 0.1683, 0.098, 0.1314, 0.1262, 0.0633]),
+    row(GROUPS)([0.0735, 0.1025, 0.1515, 0.1682, 0.098, 0.1314, 0.1263, 0.0633]),
     2025,
   ),
   PER: listIlostatContracts.of(
@@ -580,7 +580,7 @@ export const temporaryByGroup = {
     2025,
   ),
   PRY: listIlostatTemporary.of(
-    row(GROUPS)([0.1743, 0.4249, 0.5136, 0.3775, 0.3284, 0.5602, 0.4517, 0.2787]),
+    row(GROUPS)([0.1744, 0.425, 0.5141, 0.3782, 0.3292, 0.56, 0.4525, 0.2793]),
     2025,
   ),
   PSE: listIlostatContracts.of(
@@ -595,7 +595,7 @@ export const temporaryByGroup = {
     },
   ),
   RUS: listOecdTemporary.of(
-    row(GROUPS)([0.0681, 0.0894, 0.1152, 0.088, 0.0372, 0.0506, 0.053, 0.0186]),
+    row(GROUPS)([0.0682, 0.0893, 0.1152, 0.088, 0.0372, 0.0504, 0.053, 0.0186]),
     2020,
   ),
   RWA: listIlostatContracts.of(
@@ -626,7 +626,7 @@ export const temporaryByGroup = {
     2025,
   ),
   SOM: listIlostatContracts.of(
-    row(GROUPS)([0.2314, 0.5338, 0.2841, 0.2865, 0.2582, 0.3058, 0.3112, 0.081]),
+    row(GROUPS)([0.2314, 0.5338, 0.2841, 0.2865, 0.2583, 0.3057, 0.3111, 0.081]),
     2019,
   ),
   SRB: listEurostatTemporary.of(
@@ -634,7 +634,7 @@ export const temporaryByGroup = {
     2025,
   ),
   SUR: listIlostatContracts.of(
-    row(GROUPS)([0.4639, 0.3537, 0.3044, 0.3542, 0.2683, 0.3149, 0.2747, 0.1347]),
+    row(GROUPS)([0.4639, 0.3537, 0.3044, 0.3542, 0.2683, 0.3153, 0.2743, 0.1348]),
     2016,
     {
       at: 'Branches in EES_TEES_SEX_IND_JBC_NB_A, 2016; employees among the workers of each occupation: EES_TEES_SEX_OCU_NB_A 2022',
@@ -662,25 +662,25 @@ export const temporaryByGroup = {
     },
   ),
   SWZ: listIlostatContracts.of(
-    row(GROUPS)([0.158, 0.1322, 0.2402, 0.1614, 0.1075, 0.1514, 0.1256, 0.0637]),
+    row(GROUPS)([0.1581, 0.1319, 0.24, 0.1614, 0.1075, 0.1516, 0.1257, 0.0637]),
     2025,
   ),
   TGO: listIlostatContracts.of(
-    row(GROUPS)([0.0255, 0.2965, 0.4255, 0.1376, 0.2476, 0.3712, 0.3737, 0.2334]),
+    row(GROUPS)([0.0255, 0.2968, 0.4256, 0.1375, 0.247, 0.3727, 0.3735, 0.2338]),
     2017,
     {
       at: 'Branches in EES_TEES_SEX_IND_JBC_NB_A, 2017; employees among the workers of each occupation: EES_TEES_SEX_OCU_NB_A 2022',
     },
   ),
   TLS: listIlostatContracts.of(
-    row(GROUPS)([0.0118, 0.1267, 0.167, 0.0638, 0.116, 0.0848, 0.125, 0.0542]),
+    row(GROUPS)([0.0117, 0.1244, 0.1681, 0.0633, 0.1151, 0.1048, 0.124, 0.054]),
     2021,
     {
       at: 'Branches in EES_TEES_SEX_IND_JBC_NB_A, 2021; employees among the workers of each occupation: EES_TEES_SEX_OCU_NB_A 2022',
     },
   ),
   TON: listIlostatContracts.of(
-    row(GROUPS)([0.0984, 0.1148, 0.0531, 0.0291, 0.0222, 0.0283, 0.0288, 0.0117]),
+    row(GROUPS)([0.0986, 0.1143, 0.0531, 0.0292, 0.0223, 0.0283, 0.0289, 0.0118]),
     2023,
     {
       at: 'Branches in EES_TEES_SEX_IND_JBC_NB_A, 2023; employees among the workers of each occupation: EES_TEES_SEX_OCU_NB_A 2025',
@@ -695,11 +695,11 @@ export const temporaryByGroup = {
     2025,
   ),
   TZA: listIlostatContracts.of(
-    row(GROUPS)([0.0251, 0.2499, 0.2592, 0.1978, 0.2095, 0.4151, 0.3258, 0.1762]),
+    row(GROUPS)([0.0251, 0.2499, 0.2592, 0.1978, 0.2095, 0.4152, 0.3259, 0.176]),
     2025,
   ),
   UGA: listIlostatContracts.of(
-    row(GROUPS)([0.0328, 0.1145, 0.1664, 0.0588, 0.1202, 0.1906, 0.19, 0.073]),
+    row(GROUPS)([0.0328, 0.1142, 0.1664, 0.0588, 0.1202, 0.1907, 0.19, 0.0729]),
     2021,
   ),
   URY: listIlostatContracts.of(
@@ -710,7 +710,7 @@ export const temporaryByGroup = {
     },
   ),
   USA: listOecdTemporary.of(
-    row(GROUPS)([0.099, 0.057, 0.0729, 0.0576, 0.0227, 0.0308, 0.032, 0.0137]),
+    row(GROUPS)([0.0991, 0.0569, 0.0729, 0.0576, 0.0227, 0.0307, 0.0321, 0.0137]),
     2023,
   ),
   VNM: listIlostatContracts.of(
@@ -718,22 +718,22 @@ export const temporaryByGroup = {
     2024,
   ),
   VUT: listIlostatContracts.of(
-    row(GROUPS)([0.0546, 0.152, 0.1999, 0.095, 0.1424, 0.1199, 0.1075, 0.0433]),
+    row(GROUPS)([0.0547, 0.1518, 0.1999, 0.095, 0.1424, 0.1199, 0.1076, 0.0433]),
     2025,
   ),
   WSM: listIlostatContracts.of(
-    row(GROUPS)([0.0406, 0.0483, 0.1369, 0.0371, 0.0592, 0.0413, 0.0462, 0.0124]),
+    row(GROUPS)([0.0409, 0.0496, 0.1333, 0.0374, 0.06, 0.0416, 0.0468, 0.0125]),
     2017,
     {
       at: 'Branches in EES_TEES_SEX_IND_JBC_NB_A, 2017; employees among the workers of each occupation: EES_TEES_SEX_OCU_NB_A 2022',
     },
   ),
   YEM: listIlostatTemporary.of(
-    row(GROUPS)([0.265, 0.1629, 0.2582, 0.2045, 0.1442, 0.1004, 0.2363, 0.1214]),
+    row(GROUPS)([0.2654, 0.1631, 0.2592, 0.2052, 0.1448, 0.1004, 0.2372, 0.1218]),
     2014,
   ),
   ZAF: listIlostatTemporary.of(
-    row(GROUPS)([0.2128, 0.1291, 0.159, 0.128, 0.0494, 0.0686, 0.0657, 0.0303]),
+    row(GROUPS)([0.2133, 0.1292, 0.1594, 0.1282, 0.0495, 0.0685, 0.066, 0.0304]),
     2025,
   ),
   ZMB: listIlostatContracts.of(
@@ -745,27 +745,27 @@ export const temporaryByGroup = {
     2025,
   ),
   COK: listIlostatTemporary.of(
-    row(GROUPS)([0.1149, 0.1653, 0.2083, 0.1633, 0.074, 0.1043, 0.1085, 0.0399]),
+    row(GROUPS)([0.1149, 0.1651, 0.2084, 0.1632, 0.074, 0.1039, 0.1086, 0.04]),
     2023,
   ),
   GNQ: listIlostatTemporary.of(
-    row(GROUPS)([0.0285, 0.1427, 0.192, 0.1094, 0.0725, 0.1187, 0.119, 0.0588]),
+    row(GROUPS)([0.0285, 0.1425, 0.192, 0.1094, 0.0725, 0.1182, 0.1191, 0.0588]),
     2023,
   ),
   GRD: listIlostatTemporary.of(
-    row(GROUPS)([0.1327, 0.1195, 0.1475, 0.1294, 0.0578, 0.0875, 0.0863, 0.0286]),
+    row(GROUPS)([0.1328, 0.1194, 0.1476, 0.1294, 0.0579, 0.0872, 0.0865, 0.0286]),
     2023,
   ),
   KIR: listIlostatTemporary.of(
-    row(GROUPS)([0.1459, 0.1259, 0.2137, 0.2802, 0.1923, 0.2667, 0.2837, 0.096]),
+    row(GROUPS)([0.1459, 0.1259, 0.2137, 0.2802, 0.1924, 0.2659, 0.284, 0.0961]),
     2023,
   ),
   NRU: listIlostatTemporary.of(
-    row(GROUPS)([0.1077, 0.0689, 0.0865, 0.0676, 0.0268, 0.0375, 0.0398, 0.0151]),
+    row(GROUPS)([0.1077, 0.0689, 0.0865, 0.0676, 0.0268, 0.0373, 0.0399, 0.0151]),
     2024,
   ),
   SYC: listIlostatTemporary.of(
-    row(GROUPS)([0.1748, 0.121, 0.1744, 0.1752, 0.0748, 0.1036, 0.1026, 0.033]),
+    row(GROUPS)([0.1748, 0.1209, 0.1744, 0.1752, 0.0748, 0.1032, 0.1027, 0.033]),
     2025,
   ),
 } satisfies ByCountry;

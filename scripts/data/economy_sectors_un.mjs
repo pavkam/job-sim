@@ -17,6 +17,7 @@ import { toCsv } from './lib/csv.mjs';
 import { fewPeople } from './lib/few-people.mjs';
 import { median } from './lib/fill.mjs';
 import { tells } from './lib/per-worker.mjs';
+import { branchScale, miningAndPower } from './lib/mining-balance.ts';
 import { readRents, wdi } from './lib/rents.mjs';
 import { partIn, surveysOf } from './lib/surveys.mjs';
 import { readAccounts } from './lib/undata.mjs';
@@ -64,17 +65,6 @@ for (const s of SECTORS) {
 // The World Bank: rents of what comes out of the ground, and manufacturing as a second source.
 const factories = wdi('NV.IND.MANF.ZS');
 const rentOf = readRents();
-
-/**
- * What of mining and utilities together is mining: what the ground earns, or what so many miners would add, if that is more.
- * Utilities take what so many workers would add. What is left over goes to mining where the ground earns 1% of GDP or more,
- * and else to utilities, as where rivers make power for the neighbours.
- */
-const miningAndPower = (share, rent, byMiners, byPower) => {
-  const mining = rent ? Math.max(rent.v, Math.min(byMiners, 0.01)) : byMiners;
-  const over = Math.max(0, share - mining - byPower);
-  return (rent?.v ?? 0) >= 0.01 ? [mining + over, byPower] : [mining, byPower + over];
-};
 
 /** The sections of ISIC rev. 4 and the kinds of business in each. */
 const SECTION = {
@@ -267,7 +257,8 @@ const byBranches = (iso) => {
   };
   // Where banks' services are counted twice, the branches add up to more than the UN's own total: all are cut alike.
   const sum = Object.values(parts).reduce((a, x) => a + x, 0);
-  const size = Object.fromEntries(Object.entries(parts).map(([b, x]) => [b, (x * Math.min(1, v.va_total / sum, v.gdp / sum)) / v.gdp]));
+  const reduction = branchScale(sum, v.va_total, v.gdp);
+  const size = Object.fromEntries(Object.entries(parts).map(([b, x]) => [b, (x * reduction) / v.gdp]));
   if (Object.values(size).some((x) => x < 0)) {
     return 'a branch below 0';
   }
@@ -392,7 +383,7 @@ writeFileSync('data/methods/economy_sectors_un.csv', toCsv(['method_id', 'title'
     formula: 'value added of a kind = section / GDP * (workers of the kind * what one of them adds elsewhere) / the same summed over the section',
     inputs: 'employment_by_sector|sector_value_added' },
   { method_id: 'm_sector_un', title: 'Kinds of business from the seven branches of the UN',
-    explanation: 'This country does not report its sections. The UN publishes for every country how much farming, mining with electricity and water, manufacturing, building, trade with hotels and restaurants, transport with communication, and all other services add to GDP. Each branch keeps that size.\n\nInside a branch\nThe kinds of business share the branch by how many people work in each, times what a worker in that kind adds in the countries that tell them apart (the middle country). Where we have no count of the workers, the usual size of each kind counts instead. Where the newest labour survey finds nobody in a kind of business, its older surveys count too. If none of them finds anybody, we take no more than half of the smallest kind that the survey does count. If there is only one survey and nearly every country with a similar income has people there, we take their part of the section.\n\nMining, electricity and water\nAn oil well adds a lot with few workers, so workers say little here. The World Bank estimates what oil, gas, coal and ores earn above their cost. Utilities take what this many workers usually add there. What is left of the branch is mining where the ground earns 1% of GDP or more, and power from rivers and the like where it earns less.\n\nWhat it can\u2019t say\nSplits inside a branch are a reasoned guess. We tried it on the ' + tried.length + ' countries that report each section themselves. The middle one is ' + middle('mining') + ' points of GDP off in mining, ' + middle('banks') + ' in banks and insurers and ' + middle('homes') + ' in real estate. A place that lives from banks is further off.',
+    explanation: 'This country does not report its sections. The UN publishes for every country how much farming, mining with electricity and water, manufacturing, building, trade with hotels and restaurants, transport with communication, and all other services add to GDP. When the branches add up to more than total value added or GDP, we reduce every branch by the same fraction until their sum fits both totals. Otherwise each branch keeps its published size.\n\nInside a branch\nThe kinds of business share the branch by how many people work in each, times what a worker in that kind adds in the countries that tell them apart (the middle country). Where we have no count of the workers, the usual size of each kind counts instead. Where the newest labour survey finds nobody in a kind of business, its older surveys count too. If none of them finds anybody, we take no more than half of the smallest kind that the survey does count. If there is only one survey and nearly every country with a similar income has people there, we take their part of the section.\n\nMining, electricity and water\nAn oil well adds a lot with few workers, so workers say little here. The World Bank estimates what oil, gas, coal and ores earn above their cost. Utilities take what this many workers usually add there. What is left of the branch is mining where the ground earns 1% of GDP or more, and power from rivers and the like where it earns less.\n\nWhat it can\u2019t say\nSplits inside a branch are a reasoned guess. We tried it on the ' + tried.length + ' countries that report each section themselves. The middle one is ' + middle('mining') + ' points of GDP off in mining, ' + middle('banks') + ' in banks and insurers and ' + middle('homes') + ' in real estate. A place that lives from banks is further off.',
     formula: 'value added of a kind = branch / GDP * (workers of the kind * what one of them adds elsewhere) / the same summed over the branch; in mining, what the ground earns takes the place of the workers',
     inputs: 'employment_by_sector|sector_value_added|resource_rents_share_gdp' },
 ]));

@@ -2,6 +2,7 @@
 import { noneKnown } from '../../kit/number';
 import { guesses } from '../../kit/series';
 import * as method from '../../methods';
+import * as note from '../../notes';
 import * as from from '../../sources';
 import type { ByCountry } from '../../kit/estimate';
 
@@ -11,17 +12,17 @@ const listIlostatHours = guesses(
   'EES_TEES_SEX_HOW_NB_A, {code}, {year}, BA:15715, bands of weekly hours',
   { error: noneKnown, method: method.fullTimeHoursByBands },
 );
-const listIlostatHoursHoursFill = guesses(
+const listIlostatHoursFullTimeHoursFill = guesses(
   'ratio',
   from.ilostatHours,
   'EES_TEES_SEX_HOW_NB_A, middle of 22 countries of the same income',
-  { error: noneKnown, method: method.hoursFill },
+  { error: noneKnown, note: note.fullTimeHours, method: method.fullTimeHoursFill },
 );
 
-const shared = listIlostatHoursHoursFill.of(1.018, 2025, {
+const shared = listIlostatHoursFullTimeHoursFill.of(1.018, 2025, {
   at: 'EES_TEES_SEX_HOW_NB_A, middle of 39 countries of the same income',
 });
-const shared2 = listIlostatHoursHoursFill.of(1.018, 2025, {
+const shared2 = listIlostatHoursFullTimeHoursFill.of(1.018, 2025, {
   at: 'EES_TEES_SEX_HOW_NB_A, middle of 38 countries of the same income',
 });
 
@@ -56,7 +57,7 @@ export const fullTimeHours = {
   BGD: listIlostatHours.of(1, 2024, {
     at: 'EES_TEES_SEX_HOW_NB_A, BGD, 2024, BA:673, bands of weekly hours',
   }),
-  BHR: listIlostatHoursHoursFill.of(1.014, 2025),
+  BHR: listIlostatHoursFullTimeHoursFill.of(1.014, 2025),
   BHS: listIlostatHours.of(1, 2023, {
     at: 'EES_TEES_SEX_HOW_NB_A, BHS, 2023, BA:17, bands of weekly hours',
   }),
@@ -72,7 +73,7 @@ export const fullTimeHours = {
   BRA: listIlostatHours.of(1.022, 2025, {
     at: 'EES_TEES_SEX_HOW_NB_A, BRA, 2025, BX:6355, bands of weekly hours',
   }),
-  BRB: listIlostatHoursHoursFill.of(1.014, 2025),
+  BRB: listIlostatHoursFullTimeHoursFill.of(1.014, 2025),
   BRN: listIlostatHours.of(1, 2025, {
     at: 'EES_TEES_SEX_HOW_NB_A, BRN, 2025, BA:8230, bands of weekly hours',
   }),
@@ -148,7 +149,7 @@ export const fullTimeHours = {
   GTM: listIlostatHours.of(1.064, 2025, {
     at: 'EES_TEES_SEX_HOW_NB_A, GTM, 2025, BA:660, bands of weekly hours',
   }),
-  GUM: listIlostatHoursHoursFill.of(1.014, 2025),
+  GUM: listIlostatHoursFullTimeHoursFill.of(1.014, 2025),
   GUY: listIlostatHours.of(1, 2024, {
     at: 'EES_TEES_SEX_HOW_NB_A, GUY, 2024, BA:1214, bands of weekly hours',
   }),
@@ -200,7 +201,7 @@ export const fullTimeHours = {
   KOR: listIlostatHours.of(1.071, 2025, {
     at: 'EES_TEES_SEX_HOW_NB_A, KOR, 2025, BA:222, bands of weekly hours',
   }),
-  KWT: listIlostatHoursHoursFill.of(1.014, 2025),
+  KWT: listIlostatHoursFullTimeHoursFill.of(1.014, 2025),
   LAO: listIlostatHours.of(1.02, 2022, {
     at: 'EES_TEES_SEX_HOW_NB_A, LAO, 2022, BA:6651, bands of weekly hours',
   }),
@@ -283,7 +284,7 @@ export const fullTimeHours = {
   NZL: listIlostatHours.of(1.128, 2015, {
     at: 'EES_TEES_SEX_HOW_NB_A, NZL, 2015, BA:117, bands of weekly hours',
   }),
-  OMN: listIlostatHoursHoursFill.of(1.014, 2025),
+  OMN: listIlostatHoursFullTimeHoursFill.of(1.014, 2025),
   PAK: listIlostatHours.of(1, 2025, {
     at: 'EES_TEES_SEX_HOW_NB_A, PAK, 2025, BA:538, bands of weekly hours',
   }),
@@ -306,7 +307,7 @@ export const fullTimeHours = {
   PSE: listIlostatHours.of(1.001, 2025, {
     at: 'EES_TEES_SEX_HOW_NB_A, PSE, 2025, BA:592, bands of weekly hours',
   }),
-  PYF: listIlostatHoursHoursFill.of(1.014, 2025),
+  PYF: listIlostatHoursFullTimeHoursFill.of(1.014, 2025),
   QAT: listIlostatHours.of(1, 2015, {
     at: 'EES_TEES_SEX_HOW_NB_A, QAT, 2015, BA:696, bands of weekly hours',
   }),
@@ -316,14 +317,14 @@ export const fullTimeHours = {
   RWA: listIlostatHours.of(1.533, 2025, {
     at: 'EES_TEES_SEX_HOW_NB_A, RWA, 2025, BA:1590, bands of weekly hours',
   }),
-  SAU: listIlostatHoursHoursFill.of(1.014, 2025),
+  SAU: listIlostatHoursFullTimeHoursFill.of(1.014, 2025),
   SDN: listIlostatHours.of(1.021, 2022, {
     at: 'EES_TEES_SEX_HOW_NB_A, SDN, 2022, BA:1603, bands of weekly hours',
   }),
   SEN: listIlostatHours.of(1.005, 2025, {
     at: 'EES_TEES_SEX_HOW_NB_A, SEN, 2025, BA:13368, bands of weekly hours',
   }),
-  SGP: listIlostatHoursHoursFill.of(1.014, 2025),
+  SGP: listIlostatHoursFullTimeHoursFill.of(1.014, 2025),
   SLB: listIlostatHours.of(1.016, 2013, {
     at: 'EES_TEES_SEX_HOW_NB_A, SLB, 2013, BB:14050, bands of weekly hours',
   }),
@@ -341,7 +342,7 @@ export const fullTimeHours = {
   SWZ: listIlostatHours.of(1.022, 2025, {
     at: 'EES_TEES_SEX_HOW_NB_A, SWZ, 2025, BA:1672, bands of weekly hours',
   }),
-  TCD: listIlostatHoursHoursFill.of(1.1, 2025, {
+  TCD: listIlostatHoursFullTimeHoursFill.of(1.1, 2025, {
     at: 'EES_TEES_SEX_HOW_NB_A, middle of 19 countries of the same income',
   }),
   TGO: shared2,
@@ -364,7 +365,7 @@ export const fullTimeHours = {
   TUN: listIlostatHours.of(1.025, 2021, {
     at: 'EES_TEES_SEX_HOW_NB_A, TUN, 2021, BB:16926, bands of weekly hours',
   }),
-  TWN: listIlostatHoursHoursFill.of(1.014, 2025),
+  TWN: listIlostatHoursFullTimeHoursFill.of(1.014, 2025),
   TZA: listIlostatHours.of(1.01, 2025, {
     at: 'EES_TEES_SEX_HOW_NB_A, TZA, 2025, BA:1743, bands of weekly hours',
   }),

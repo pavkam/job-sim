@@ -1,4 +1,5 @@
 import { check, type Check } from '../../kit/check';
+import * as from from '../../sources';
 
 export const placesOfLargeClose: readonly Check[] = [
   check(
@@ -38,6 +39,43 @@ export const placesOfLargeClose: readonly Check[] = [
         personal_household: [0.03538, 0.09718],
       },
     }),
+  check(
+    'recalculated',
+    'agrees',
+    'dev-2',
+    '2027-01-02',
+    'We divided places that shut by all places of companies with 500 people or more at the start of each year. It counts places, not companies',
+    from.censusBds,
+  ).with(['value', 'off', 'year', 'saw', 'sawYear'], {
+    USA: {
+      mining: [0.0953, 0, 2023, 0.0953, 2023],
+      mfg_food: [0.02101, 0, 2023, 0.02101, 2023],
+      mfg_light: [0.04672, 0, 2023, 0.04672, 2023],
+      mfg_process: [0.03946, 0, 2023, 0.03946, 2023],
+      mfg_metal: [0.03978, 0, 2023, 0.03978, 2023],
+      mfg_elec_veh: [0.04341, 0, 2023, 0.04341, 2023],
+      utilities: [0.05101, 0, 2023, 0.05101, 2023],
+      construction: [0.05666, 0, 2023, 0.05666, 2023],
+      wholesale: [0.05803, 0, 2023, 0.05803, 2023],
+      retail: [0.03718, 0, 2023, 0.03718, 2023],
+      transport: [0.05546, 0, 2022, 0.05546, 2022],
+      logistics: [0.07112, 0, 2023, 0.07112, 2023],
+      hotels: [0.05743, 0, 2023, 0.05743, 2023],
+      food_service: [0.03513, 0, 2023, 0.03513, 2023],
+      info_comms: [0.1042, 0, 2023, 0.1042, 2023],
+      banking: [0.07556, 0, 2023, 0.07556, 2023],
+      insurance: [0.1568, 0, 2023, 0.1568, 2023],
+      real_estate: [0.05878, 0, 2023, 0.05878, 2023],
+      legal_account: [0.07763, 0, 2023, 0.07763, 2023],
+      prof_other: [0.07962, 0, 2023, 0.07962, 2023],
+      admin_support: [0.09485, 0, 2023, 0.09485, 2023],
+      education: [0.07555, 0, 2023, 0.07555, 2023],
+      health: [0.05999, 0, 2023, 0.05999, 2023],
+      social_care: [0.05899, 0, 2023, 0.05899, 2023],
+      arts_sport: [0.04647, 0, 2023, 0.04647, 2023],
+      personal_household: [0.06533, 0, 2023, 0.06533, 2023],
+    },
+  }),
   check(
     'range',
     'no_second_source',

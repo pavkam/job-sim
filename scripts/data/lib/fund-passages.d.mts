@@ -1,0 +1,10 @@
+type Reading = [answer: string | number, file: string, passage: string];
+type Sum = [file: string, pattern: RegExp, work: (numbers: number[], other?: number) => number, note: string, other?: [string, RegExp], decimal?: string];
+type Size = [file: string, pattern: RegExp, unit: number, currency: string, how?: string];
+export const FUND_RULES: Record<string, Record<string, Reading>>;
+export const FUND_NOTES: Record<string, string>;
+export const FUND_SUMS: Record<string, Record<string, Sum>>;
+export const SIZES: Record<string, Size>;
+export const SIZE_NOTES: Record<string, string>;
+export const NO_FUND: RegExp;
+export const SLUGS: Record<string, string>;

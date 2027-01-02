@@ -1,8 +1,9 @@
 // Value added in countries whose workers were counted anew where they work, after a published sum had been shared out by those who live there.
 // Luxembourg: half of its workers come from abroad every day. Each sum is shared again by the workers of today times what one of them adds
 // elsewhere, as economy_sectors_un.mjs does. Every published sum stays as it is. See docs/research/few_people.md.
-// Mining and utilities stay: what the ground earns tells them apart, not their workers.
+// Mining and utilities use the same resource rents as the original split, with the new workplace counts.
 // Run after economy_food_factories.mjs: node scripts/data/economy_shared_again.mjs. A second run finds nothing to do.
+import { miningAndPower, miningRents } from './lib/mining-balance.ts';
 import { keep, records } from '../world/records.mjs';
 import { middleOf, tells } from './lib/per-worker.mjs';
 
@@ -36,7 +37,7 @@ for (const row of added.filter(({ iso3, method_id: method, category }) => counte
 }
 const facts = [];
 const checks = [];
-for (const rows of [...sums.values()].filter(rows => rows.length > 1 && !rows.some(({ category }) => category === 'mining'))) {
+for (const rows of [...sums.values()].filter(rows => rows.length > 1)) {
   const [{ iso3 }] = rows;
   const people = rows.map(({ category }) => jobs.get(iso3).get(category));
   if (people.some(one => !(one > 0))) {
@@ -44,6 +45,17 @@ for (const rows of [...sums.values()].filter(rows => rows.length > 1 && !rows.so
   }
   const sum = rows.reduce((total, { value }) => total + Number(value), 0);
   const weights = rows.map(({ category }, k) => people[k] * worker(category));
+  const mining=rows.findIndex(r=>r.category==='mining');
+  const power=rows.findIndex(r=>r.category==='utilities');
+  let note;
+  if(mining!==-1) {
+    const rent=miningRents[iso3];
+    if(rows.length!==2 || power<0 || !rent) {throw new Error(iso3+' needs a documented resource split');}
+    const utilityEstimate=weights[power];
+    [weights[mining],weights[power]]=miningAndPower(sum,rent,weights[mining],utilityEstimate);
+    const cut=sum/(weights[mining]+weights[power]);
+    note='The published branch covers mining and utilities together. The World Bank estimate for oil, gas, coal and ores averaged '+(100*rent.v).toFixed(3)+'% of GDP in '+rent.from+'–'+rent.to+'. At current employment, utilities alone would normally add '+(100*utilityEstimate).toFixed(3)+'% of GDP. '+(cut<0.999999?'Both estimates are scaled to '+(100*cut).toFixed(1)+'% to fit the published branch.':'Mining takes the remainder because resource rents exceed 1% of GDP.');
+  }
   const whole = weights.reduce((a, b) => a + b, 0);
   // A change in one component has to come out of the others. Never drop
   // a balancing change just because it is small compared with that component.
@@ -53,7 +65,7 @@ for (const rows of [...sums.values()].filter(rows => rows.length > 1 && !rows.so
   rows.forEach((row, k) => {
     const value = values[k];
     console.log(`${iso3} ${row.category} ${(100 * row.value).toFixed(2)} -> ${(100 * value).toFixed(2)}% of GDP`);
-    facts.push({ ...row, value: String(value), note: row.note.replace(/ Nobody counted the workers.*$/s, '') });
+    facts.push({ ...row, value: String(value), note: note ?? row.note.replace(/ Nobody counted the workers.*$/s, '') });
     checks.push({ iso3, indicator: 'sector_value_added', category: row.category, check: 'total', result: 'agrees', checked_by: ME, checked_on: DONE_ON, note: `The ${rows.length} kinds of business of this sum still add up to ${(100 * sum).toFixed(2)}% of GDP. Shared again by the workers as they are counted now` });
   });
 }

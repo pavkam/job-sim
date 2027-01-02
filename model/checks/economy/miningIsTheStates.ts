@@ -19,6 +19,155 @@ export const miningIsTheStates: readonly Check[] = [
         'whole',
     }),
   check(
+    'recalculated',
+    'agrees',
+    'dev-2',
+    '2027-01-02',
+    'We divided what companies paid by what mining made for {a}, {b}, {c}, {d}, {e} again and took the middle. Reports cover the companies that take part, and the year of a report may not be the year of the accounts',
+    from.eitiSummary,
+  ).with(['value', 'off', 'year', 'saw', 'sawYear', 'a', 'b', 'c', 'd', 'e'], {
+    AFG: [
+      0.17430894108481615, 0.17755234759548877, 2019, 0.174, 2019, 2019, 2018, 2017, 2016, 2015,
+    ],
+    ALB: [
+      0.25833288610640753, 0.12902562263856776, 2022, 0.258, 2022, 2022, 2021, 2020, 2019, 2018,
+    ],
+    ARM: [0.39774900343162, -0.06306446441708413, 2022, 0.398, 2022, 2022, 2021, 2020, 2019, 2018],
+    BFA: [
+      0.17206920593808014, 0.040236010511729425, 2020, 0.172, 2020, 2020, 2018, 2017, 2016, 2015,
+    ],
+    CIV: [
+      0.2910132148537479, 0.004541186854956081, 2019, 0.291, 2019, 2019, 2018, 2017, 2016, 2015,
+    ],
+    CMR: [
+      0.8606542870461793, -0.04015249173294766, 2018, 0.861, 2018, 2018, 2017, 2016, 2015, 2014,
+    ],
+    COD: [
+      0.2560620299706148, 0.024230457271401384, 2021, 0.256, 2021, 2021, 2020, 2019, 2017, 2016,
+    ],
+    COL: [0.2938385931353954, -0.0549002940831933, 2020, 0.294, 2020, 2020, 2019, 2017, 2016, 2015],
+    DOM: [
+      0.20856069611885955, -0.2101932445648047, 2020, 0.209, 2020, 2020, 2019, 2018, 2017, 2016,
+    ],
+    GBR: [
+      0.10317204439295447, 0.16703339121793004, 2023, 0.103, 2023, 2023, 2022, 2021, 2020, 2019,
+    ],
+    GHA: [
+      0.15752131771979355, -0.3029634684850957, 2020, 0.158, 2020, 2020, 2019, 2018, 2017, 2016,
+    ],
+    GIN: [
+      0.1637777702097009, -0.13550596969457152, 2020, 0.164, 2020, 2020, 2019, 2018, 2017, 2016,
+    ],
+    GUY: [0.1618472826886537, -0.0942699452754936, 2022, 0.162, 2022, 2022, 2021, 2020, 2019, 2018],
+    KGZ: [1, 0, 2020, 1, 2020, 2020, 2019, 2018, 2017, 2016],
+    LBR: [
+      0.13994015452586672, -0.042746767238066585, 2023, 0.14, 2023, 2023, 2022, 2019, 2018, 2017,
+    ],
+    MDG: [0.2373165482649354, 0.13356466874911987, 2021, 0.237, 2021, 2021, 2020, 2019, 2018, 2017],
+    MLI: [0.24822764378178483, 0.0917918474938828, 2023, 0.248, 2023, 2023, 2022, 2021, 2020, 2019],
+    MMR: [0.5899248755898766, -0.01273295086836601, 2018, 0.59, 2018, 2018, 2017, 2016, 2015, 2014],
+    MNG: [0.36483860053669476, -0.044219031042525, 2022, 0.365, 2022, 2022, 2021, 2020, 2019, 2018],
+    MOZ: [
+      0.14516663631570192, 0.11492159703581084, 2021, 0.145, 2021, 2021, 2020, 2019, 2018, 2017,
+    ],
+    MRT: [
+      0.22481995309896854, -0.08002084490287276, 2022, 0.225, 2022, 2022, 2021, 2020, 2019, 2018,
+    ],
+    MWI: [
+      0.3946189481591694, -0.09646882046344674, 2023, 0.395, 2023, 2023, 2022, 2020, 2019, 2018,
+    ],
+    NGA: [
+      0.773880494214224, -0.015440024002066899, 2021, 0.774, 2021, 2021, 2020, 2019, 2018, 2017,
+    ],
+    PER: [
+      0.18591829870256554, -0.0439254287281976, 2020, 0.186, 2020, 2020, 2019, 2018, 2017, 2016,
+    ],
+    PHL: [
+      0.33553706110109766, -0.13777943419712724, 2021, 0.336, 2021, 2021, 2020, 2019, 2018, 2017,
+    ],
+    PNG: [
+      0.21914882207834901, 0.06795528691736497, 2022, 0.219, 2022, 2022, 2021, 2020, 2019, 2018,
+    ],
+    SEN: [
+      0.21387097918425865, -0.06029010081370911, 2024, 0.214, 2024, 2024, 2023, 2022, 2021, 2020,
+    ],
+    SLE: [
+      0.16482939569427682, -0.10339654892314032, 2023, 0.165, 2023, 2023, 2022, 2021, 2020, 2019,
+    ],
+    SUR: [
+      0.7138151404231377, -0.025890697039543387, 2024, 0.714, 2024, 2024, 2020, 2019, 2018, 2017,
+    ],
+    TCD: [
+      0.31708341669700085, 0.026314415457684426, 2019, 0.317, 2019, 2019, 2018, 2017, 2016, 2015,
+    ],
+    TGO: [0.42330615630295515, 0.0723773765851421, 2021, 0.423, 2021, 2021, 2020, 2019, 2018, 2017],
+    TJK: [
+      0.6270833863318606, 0.013299255480148098, 2021, 0.627, 2021, 2021, 2020, 2019, 2018, 2017,
+    ],
+    TTO: [
+      0.5411418182575765, 0.026214095670318294, 2022, 0.541, 2022, 2022, 2021, 2020, 2019, 2018,
+    ],
+    TZA: [
+      0.09793532236004344, -0.06599759179241049, 2022, 0.098, 2022, 2022, 2019, 2018, 2017, 2016,
+    ],
+    UKR: [
+      0.7870449563879441, 0.005712374579935897, 2021, 0.787, 2021, 2021, 2020, 2019, 2018, 2017,
+    ],
+    ZMB: [
+      0.42247573979723185, 0.11273454910707414, 2022, 0.422, 2022, 2022, 2021, 2020, 2019, 2018,
+    ],
+  }),
+  check(
+    'recalculated',
+    'agrees',
+    'dev-2',
+    '2027-01-02',
+    'We divided what companies paid by what mining made for {a}, {b} again and took the middle. Reports cover the companies that take part, and the year of a report may not be the year of the accounts',
+    from.eitiSummary,
+  ).with(['value', 'off', 'year', 'saw', 'sawYear', 'a', 'b'], {
+    AGO: [0.5560604855091995, 0.010878688704929473, 2022, 0.556, 2022, 2022, 2021],
+    GAB: [0.25779217632987805, -0.08055181012478485, 2022, 0.258, 2022, 2022, 2021],
+    SLB: [0.3748878153491452, -0.029915906894606437, 2015, 0.375, 2015, 2015, 2014],
+    UGA: [0.09978454940255707, -0.21545059744293438, 2021, 0.1, 2021, 2021, 2020],
+  }),
+  check(
+    'recalculated',
+    'agrees',
+    'dev-2',
+    '2027-01-02',
+    'We took the balance of the state with and without oil again, over mining, for 2025, 2024, 2023, 2022, 2021. A balance also moves with spending on oil, so it is not the same as what the state was paid',
+    from.imfMcdreo,
+  ).with(['value', 'off', 'year', 'saw', 'sawYear'], {
+    ARE: [0.5705445226149164, -0.07976836866612214, 2025, 0.571, 2025],
+    AZE: [0.6413105955335275, 0.04845484142395051, 2025, 0.641, 2025],
+  }),
+  check(
+    'recalculated',
+    'agrees',
+    'dev-2',
+    '2027-01-02',
+    'We divided what companies paid by what mining made for {a}, {b}, {c} again and took the middle. Reports cover the companies that take part, and the year of a report may not be the year of the accounts',
+    from.eitiSummary,
+  ).with(['value', 'off', 'year', 'saw', 'sawYear', 'a', 'b', 'c'], {
+    ARG: [0.18005635509416765, 0.03130838564868732, 2021, 0.18, 2021, 2021, 2020, 2018],
+    ECU: [0.4367535117538852, -0.056404632978213076, 2022, 0.437, 2022, 2022, 2021, 2020],
+    GTM: [0.14830357535200678, 0.20511848108566433, 2017, 0.148, 2017, 2017, 2015, 2014],
+    IDN: [0.2860129604604171, 0.004531629516457691, 2016, 0.286, 2016, 2016, 2015, 2014],
+    MEX: [0.5275965872026015, -0.0764039389012372, 2018, 0.528, 2018, 2018, 2017, 2016],
+    NER: [0.18942877186531398, 0.22686342080104893, 2020, 0.189, 2020, 2020, 2019, 2014],
+    TLS: [0.5223074642033128, 0.05890118837408309, 2022, 0.522, 2022, 2022, 2021, 2020],
+  }),
+  check(
+    'recalculated',
+    'agrees',
+    'dev-2',
+    '2027-01-02',
+    'We read the amounts again and divided them by what mining makes in the UN’s accounts. Oil and gas are not in it, but they are in what mining makes, so it is too low',
+    from.australiaMiningTaxes,
+  ).with(['value', 'off', 'year', 'saw', 'sawYear'], {
+    AUS: [0.18543803731840725, 0.2367769288687871, 2024, 0.185, 2024],
+  }),
+  check(
     'range',
     'agrees',
     'researcher-3',
@@ -151,6 +300,54 @@ export const miningIsTheStates: readonly Check[] = [
     ZWE: [0.225, 0, 0.225],
   }),
   check(
+    'recalculated',
+    'agrees',
+    'dev-2',
+    '2027-01-02',
+    'We took the balance of the state with and without oil again, over mining, for 2024, 2023, 2022, 2021. A balance also moves with spending on oil, so it is not the same as what the state was paid',
+    from.imfMcdreo,
+  ).with(['value', 'off', 'year', 'saw', 'sawYear'], {
+    BHR: [0.7781517162232972, 0.019500799909666355, 2024, 0.778, 2024],
+    DZA: [1, 0, 2024, 1, 2024],
+    IRN: [0.3082606112617584, 0.0846140460254663, 2024, 0.308, 2024],
+    IRQ: [0.9252246684730644, 0.024288483574519404, 2024, 0.925, 2024],
+    KAZ: [0.46425340096287127, 0.05461227648086986, 2024, 0.464, 2024],
+    OMN: [0.7583221974056435, 0.0425062540426735, 2024, 0.758, 2024],
+    QAT: [0.6577955365753161, -0.03107346879694939, 2024, 0.658, 2024],
+    SAU: [0.7182529696195668, 0.03523253754411648, 2024, 0.718, 2024],
+  }),
+  check(
+    'recalculated',
+    'agrees',
+    'dev-2',
+    '2027-01-02',
+    'We read the amounts again and divided them by what mining makes in the UN’s accounts. What ores and coal pay is not in it',
+    from.canadaEnergyFacts,
+  ).with(['value', 'off', 'year', 'saw', 'sawYear'], {
+    CAN: [0.1122402694859138, 0.2145263267087527, 2023, 0.112, 2023],
+  }),
+  check(
+    'recalculated',
+    'agrees',
+    'dev-2',
+    '2027-01-02',
+    'We read the amounts again and divided them by what mining makes in the UN’s accounts. Taxes of smaller mines are not in it',
+    from.dipresIfp2024q4,
+  ).with(['value', 'off', 'year', 'saw', 'sawYear'], {
+    CHL: [0.13176390633926965, -0.17885883388663038, 2024, 0.132, 2024],
+  }),
+  check(
+    'recalculated',
+    'agrees',
+    'dev-2',
+    '2027-01-02',
+    'We divided what companies paid by what mining made for {a}, {b}, {c}, {d} again and took the middle. Reports cover the companies that take part, and the year of a report may not be the year of the accounts',
+    from.eitiSummary,
+  ).with(['value', 'off', 'year', 'saw', 'sawYear', 'a', 'b', 'c', 'd'], {
+    COG: [0.7854999209373624, 0.06368419584235063, 2017, 0.785, 2017, 2017, 2016, 2015, 2014],
+    NLD: [0.9346820474072025, -0.034005624898136855, 2023, 0.935, 2023, 2023, 2022, 2018, 2017],
+  }),
+  check(
     'second_source',
     'agrees',
     'researcher-3',
@@ -172,4 +369,53 @@ export const miningIsTheStates: readonly Check[] = [
   )
     .own()
     .of({ 'KGZ KWT LBY TKM': 'whole' }),
+  check(
+    'recalculated',
+    'differs_open',
+    'dev-2',
+    '2027-01-02',
+    'We took the balance of the state with and without oil again, over mining, for 2023, 2022, 2021. It gives 1.2 times what mining makes, which can’t be, and is cut to all of it. Either the accounts make mining too small, or income from savings abroad is in the balance',
+    from.imfMcdreo,
+  ).with(['value', 'off', 'year', 'saw', 'sawYear'], { KWT: [1, 0, 2023, 1, 2023] }),
+  check(
+    'recalculated',
+    'differs_open',
+    'dev-2',
+    '2027-01-02',
+    'We took the balance of the state with and without oil again, over mining, for 2024, 2023, 2022, 2021. It gives {a} times what mining makes, which can’t be, and is cut to all of it. Either the accounts make mining too small, or income from savings abroad is in the balance',
+    from.imfMcdreo,
+  ).with(['value', 'off', 'year', 'saw', 'sawYear', 'a'], {
+    LBY: [1, 0, 2024, 1, 2024, 3.7],
+    TKM: [1, 0, 2024, 1, 2024, 3.4],
+  }),
+  check(
+    'recalculated',
+    'agrees',
+    'dev-2',
+    '2027-01-02',
+    'We read the amounts again and divided them by what mining makes in the UN’s accounts. It counts the state’s own share of the fields and dividends',
+    from.norwayPetroleumRevenue,
+  ).with(['value', 'off', 'year', 'saw', 'sawYear'], {
+    NOR: [0.6135973089718502, -0.06558485800485236, 2025, 0.614, 2025],
+  }),
+  check(
+    'recalculated',
+    'agrees',
+    'dev-2',
+    '2027-01-02',
+    'We read the amounts again and divided them by what mining makes in the UN’s accounts. A news agency quotes the ministry. What regions get is not in it',
+    from.tassMinfin2025,
+  ).with(['value', 'off', 'year', 'saw', 'sawYear'], {
+    RUS: [0.7225171758093458, -0.06678066260776827, 2024, 0.723, 2024],
+  }),
+  check(
+    'recalculated',
+    'agrees',
+    'dev-2',
+    '2027-01-02',
+    'We read the amounts again and divided them by what mining makes in the UN’s accounts. It sets a fiscal year of the federal state against the year before in the states, and company taxes are not in it',
+    from.usaMiningRevenue,
+  ).with(['value', 'off', 'year', 'saw', 'sawYear'], {
+    USA: [0.09822771473978169, 0.23236197936906677, 2024, 0.098, 2024],
+  }),
 ];

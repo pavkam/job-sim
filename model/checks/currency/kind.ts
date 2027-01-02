@@ -34,6 +34,18 @@ export const kind: readonly Check[] = [
     from.imfAr2026,
   ).with(['value'], { BGR: [NaN] }),
   check(
+    'source_reread',
+    'agrees',
+    'dev-2',
+    '2027-01-02',
+    'We read the row and the column from the place of the name on the page. The IMF lists it among the banks that aim at a rate of inflation',
+    from.imfAr2026,
+  ).with(['value', 'off', 'year', 'saw', 'sawYear'], {
+    EGY: { 'target.none.none': [1, 0, 2026, 1, 2026] },
+    TZA: { 'target.none.none': [1, 0, 2026, 1, 2026] },
+    UKR: { 'target.none.none': [1, 0, 2026, 1, 2026] },
+  }),
+  check(
     'second_source',
     'no_second_source',
     'researcher-1',

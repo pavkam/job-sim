@@ -34,6 +34,35 @@ export const severance: readonly Check[] = [
     .own()
     .of({ 'BOL CUB GUM MAC NCL OMN PYF TKM TON VEN WLD': every(3) }),
   check(
+    'recalculated',
+    'agrees',
+    'dev-2',
+    '2027-01-02',
+    'We took the highest of {a} countries at the same income level in the World Bank’s own table of 2020, where the law lets a company lay off one worker. It is what a law grants after that many years, turned from weeks of pay into months. That the highest stands for a country which allows no such layoff is a guess',
+    from.wbEmployingWorkers,
+  ).with(['value', 'off', 'year', 'saw', 'sawYear', 'a'], {
+    BOL: {
+      y1: [3, 0, 2019, 3, 2019, 43],
+      y5: [9.99999923076923, -0.000007692307701923085, 2019, 10, 2019, 43],
+      y10: [20.00000076923077, 0.000003846153839859312, 2019, 20, 2019, 43],
+    },
+    OMN: {
+      y1: [0.6923076923076924, 0.04446420631394332, 2019, 0.692, 2019, 5],
+      y5: [3.4615384615384617, -0.013331555792561733, 2019, 3.462, 2019, 5],
+      y10: [7.500000000000001, 2.220446049250313e-14, 2019, 7.5, 2019, 5],
+    },
+    TON: {
+      y1: [3.999999230769231, -0.00001923076922150102, 2019, 4, 2019, 12],
+      y5: [14.000000769230772, 0.000005494505517233961, 2019, 14, 2019, 12],
+      y10: [22.5, 0, 2019, 22.5, 2019, 12],
+    },
+    VEN: {
+      y1: [3, 0, 2019, 3, 2019, 43],
+      y5: [9.99999923076923, -0.000007692307701923085, 2019, 10, 2019, 43],
+      y10: [20.00000076923077, 0.000003846153839859312, 2019, 20, 2019, 43],
+    },
+  }),
+  check(
     'second_source',
     'agrees',
     'researcher-2',

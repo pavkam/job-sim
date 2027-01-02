@@ -109,7 +109,7 @@ export const togo = countryModel({
     withoutCitizenshipByGroup: estimatedBy(method.migrantsByGroup),
     ageWithoutCitizenship: estimatedBy(method.noncitizenAge),
     lowestPay: estimatedBy(method.minimumToMiddle),
-    fullTimeHours: estimatedBy(method.hoursFill),
+    fullTimeHours: estimatedBy(method.fullTimeHoursFill),
     agreementsCover: by.work.agreementsCover.ilostatAgreements.of(0.238, 2019, {
       at: 'ILR_CBCT_NOC_RT_A (XX:16058), 2019',
     }),

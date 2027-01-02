@@ -148,7 +148,15 @@ export const investmentShare: readonly Check[] = [
       LKA: [1, 0],
       LSO: [1, 0],
       LTU: [1, 0],
-      LUX: [1, 0],
+      LUX: {
+        farming: [1, 0],
+        trades: [1, 0],
+        services: [1, 0],
+        office: [1, 0],
+        knowledge: [1, 0],
+        executive: [1, 0],
+        care: [1, 0],
+      },
       LVA: [1, 0],
       MAC: [1, 0],
       MAR: [1, 0],
@@ -1192,7 +1200,6 @@ export const investmentShare: readonly Check[] = [
     },
     LUX: {
       farming: [0.002566, 0],
-      factory: [0.00786, 0],
       trades: [0.02436, 0],
       services: [0.03547, 0],
       office: [0.05207, 0],
@@ -2002,6 +2009,7 @@ export const investmentShare: readonly Check[] = [
       ISL: { factory: [1, 0, 0.043283] },
       ISR: { factory: [1, 0, 0.054941], trades: [1, 0, 0.069671], services: [1, 0, 0.068838] },
       LAO: { trades: [1, 0, 0.168092], office: [1, 0, 0.007143], care: [1, 0, 0.012632] },
+      LUX: { factory: [1, 0, 0.007857] },
       MDV: {
         factory: [1, 0, 0.012117],
         trades: [1, 0, 0.121388],
@@ -2165,6 +2173,7 @@ export const investmentShare: readonly Check[] = [
       office: [0.007143, 0, 0.007143],
       care: [0.01263, 0, 0.012632],
     },
+    LUX: { factory: [0.00786, 0, 0.007857] },
     MDV: {
       factory: [0.01212, 0, 0.012117],
       trades: [0.1214, 0, 0.121388],
@@ -2513,12 +2522,12 @@ export const investmentShare: readonly Check[] = [
         care: [0.012717, 0.999999],
       },
       LUX: {
-        factory: [0.007857, 0.999999],
-        trades: [0.024357, 0.999999],
-        services: [0.035469, 0.999999],
-        office: [0.052083, 0.999999],
-        knowledge: [0.69247, 0.999999],
-        executive: [0.073062, 0.999999],
+        factory: [0.007591, '1.000000'],
+        trades: [0.024433, '1.000000'],
+        services: [0.035472, '1.000000'],
+        office: [0.052164, '1.000000'],
+        knowledge: [0.692532, '1.000000'],
+        executive: [0.073107, '1.000000'],
         care: [0.112135, 0.999999],
       },
       MDG: {
@@ -3353,6 +3362,21 @@ export const investmentShare: readonly Check[] = [
     JOR: 'farming',
     PRT: 'farming factory knowledge executive',
     'TUR USA': 'factory trades services office knowledge executive care',
+  }),
+  check(
+    'recalculated',
+    'agrees',
+    'dev-2',
+    '2027-01-02',
+    'We fitted Guam’s jobs by business and group again in 40 rounds and handed what each business adds to its groups by what they earn there. Farmers get less than all of farming adds, so the limit on them changes nothing. That investment follows the same shares is assumed, and no source can test it',
+    from.teamLabourGroups,
+  ).with(['value', 'off', 'year', 'saw', 'sawYear'], {
+    GUM: {
+      farming: [0.01598980924586449, -0.0011929589462833512, 2025, 0.01599, 2025],
+      factory: [0.12665580410696928, -0.00015466541712916282, 2025, 0.126656, 2025],
+      services: [0.08263627870671302, 0.0003372703337722882, 2025, 0.082636, 2025],
+      knowledge: [0.33203669033931876, -0.000093260896005809, 2025, 0.332037, 2025],
+    },
   }),
   check(
     'recalculated',

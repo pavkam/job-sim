@@ -1,6 +1,9 @@
 // The floor under pay: the legal minimum wage over the pay of the middle employee, and how many employees have their pay set by an
 // agreement of unions and employers. OECD first, then ILO; no legal minimum is a fact of its own, 0.
 // Run: node scripts/data/pay_floor.mjs (RESUME=1 reuses the downloads in data/raw/pay_floor)
+// --scope verifies the saved edition and refreshes the coverage notes alone.
+import assert from 'node:assert/strict';
+import { keep, records } from '../world/records.mjs';
 import { mkdirSync } from 'node:fs';
 import { gunzipSync } from 'node:zlib';
 import { parseLine, quote } from './lib/csv.mjs';
@@ -8,11 +11,16 @@ import { quoteFrom } from './lib/pdf.mjs';
 import { curl } from './lib/download.mjs';
 import { existsSync, readFileSync, readTable, save, writeFileSync } from './lib/tables.mjs';
 
+const scopeOnly=process.argv.includes('--scope');
 const READ = '2026-12-30';
 const WHO = 'researcher-2';
 const RAW = 'data/raw/pay_floor/';
 mkdirSync(RAW, { recursive: true });
 const fetchTo = (url, file, extra = []) => {
+  if (scopeOnly) {
+    if (!existsSync(RAW+file)) {throw new Error('Need the archived '+RAW+file);}
+    return RAW+file;
+  }
   if (!(process.env.RESUME === '1' && existsSync(RAW + file))) {
     curl(['-sS', '-L', '--fail', '--max-time', '300', '-A', 'Mozilla/5.0 (data research)', ...extra, '-o', RAW + file, url]);
   }
@@ -54,7 +62,7 @@ const page = textOf(fetchTo(ILO_PAGE, 'ilo_how_many.html'));
 quoteFrom(page, 'ILO', 'including Singapore and Brunei, and also in Africa such as Ethiopia, Eritrea or Somalia');
 quoteFrom(page, 'ILO', 'no minimum wage exists in Qatar, Bahrain or the United Arab Emirates');
 for (const iso of ['SGP', 'BRN', 'ETH', 'ERI', 'SOM', 'ARE']) {
-  none[iso] = { year: 2015, source: 'ilo_minimum_wage_guide', locator: 'Minimum Wage Policy Guide, 1.2, 3 December 2015', note: 'No legal minimum wage in 2015. The ILO has no amount for it in later years either' };
+  none[iso] = { year: 2015, source: 'ilo_minimum_wage_guide', locator: 'Minimum Wage Policy Guide, 1.2, 3 December 2015', note: 'The ILO guide reported no national minimum on 3 December 2015. This historical observation says nothing about later laws or particular occupations.' };
 }
 
 // ---- (2) the minimum over the pay in the middle
@@ -69,7 +77,7 @@ for (const [into, rows] of [[minimum, ilo('EAR_INEE_NOC_NB_A')], [middle, ilo('E
 }
 /** Amounts that hold for one branch or one kind of work say nothing about a floor for all. */
 const PART_ONLY = { 'I19:3446': 'by branch', 'I19:3447': 'by kind of work', 'I19:6290': 'towns only', 'I19:6291': 'private sector only', 'I19:6296': 'private and oil sectors only' };
-const NOTE = { 'I19:3445': '. The minimum differs by region; the ILO gives one of them', 'I19:6295': '. The lowest rate outside farming in any region', 'I19:6292': '. The minimum of factories', 'I19:6287': '. The minimum of unskilled workers', 'I19:6309': '. The mean of the minimums by size of company' };
+const NOTE = { 'I19:6285': '. The ILO reports the nonfarm minimum (SMIG, I19:6285). The agricultural minimum is lower.', 'I19:3445': '. The minimum differs by region; the ILO gives one of them', 'I19:6295': '. The lowest rate outside farming in any region', 'I19:6292': '. The minimum of factories', 'I19:6287': '. The minimum of unskilled workers', 'I19:6309': '. The mean of the minimums by size of company' };
 const left = { currency: [], part: [], unsteady: [], unit: [] };
 const fromIlo = {};
 for (const iso of Object.keys(minimum).sort()) {
@@ -167,6 +175,26 @@ const SOURCES = [
 ];
 const TEX = [['m_minimum_to_middle', 'r = \\dfrac{M}{P}', 'r: minimum wage over middle pay [minimum_wage_to_middle_pay] | M: legal minimum wage for a month [minimum_wage] | P: pay for a month of the employee in the middle [middle_pay]', '', '']];
 const csv = (h, list) => h + '\n' + list.map((r) => r.map(quote).join(',')).join('\n') + '\n';
+if (scopeOnly) {
+  const relevant=([iso,indicator])=>indicator==='minimum_wage_to_middle_pay' && (none[iso]?.year===2015 || (!full[iso] && fromIlo[iso]?.minimum.kind==='I19:6285'));
+  const published=new Map((await records('facts')).filter(f=>f.indicator==='minimum_wage_to_middle_pay').map(f=>[f.iso3,f]));
+  const updates=facts.filter(relevant).map(([iso,, ,value,,year,source,,,,note])=>{
+    const row=published.get(iso);
+    assert(row,iso);
+    assert.deepEqual([Number(row.value),Number(row.year),row.source_id],[value,year,source],iso);
+    return {...row,note};
+  });
+  const selected=new Set(updates.map(r=>r.iso3));
+  assert.equal(selected.size,15);
+  assert.equal(updates.filter(f=>f.note.includes('I19:6285')).length,9);
+  const mine=f=>f.indicator==='minimum_wage_to_middle_pay' && selected.has(f.iso3);
+  if (process.argv.includes('--verify')) {
+    for(const f of updates) {assert.equal(f.note,published.get(f.iso3).note,f.iso3);}
+  } else {
+    await keep({by:'lead',mine,facts:updates});
+  }
+  console.log('Verified the scope and unchanged values of', [...selected].sort().join(' '));
+} else {
 writeFileSync('data/facts/labour_pay_floor.csv', csv('iso3,indicator,category,value,unit,year,source_id,locator,quality,method_id,note', facts));
 writeFileSync('data/checks/labour_pay_floor.csv', csv('iso3,indicator,category,check,second_source_id,second_value,difference_pct,result,checked_by,checked_on,note,second_year,compared_value', checks));
 writeFileSync('data/methods/pay_floor.csv', csv('method_id,title,explanation,formula,inputs', METHODS));
@@ -176,3 +204,4 @@ const have = new Set(formulas.map((l) => l.split(',')[0]));
 writeFileSync('data/formulas/methods.csv', [...formulas, ...TEX.filter((t) => !have.has(t[0])).map((t) => t.map(quote).join(','))].join('\n') + '\n');
 console.log(JSON.stringify({ facts: facts.length, leftOut: leftOut.join(' '), zero: Object.keys(none).length, oecd: Object.keys(full).length, ilo: Object.entries(floor).filter(([iso]) => !full[iso]).map(([iso, f]) => iso + ' ' + f.value.toFixed(2)).join(' '), left, coverage: facts.filter((f) => f[1] === 'agreement_coverage').length, open: checks.filter((c) => c[7] === 'differs_open').map((c) => c[0] + ' ' + c[1] + ' ' + c[5] + '/' + c[12]) }, null, 1));
 await save();
+}

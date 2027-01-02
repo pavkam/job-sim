@@ -1,4 +1,5 @@
 import { check, every, type Check } from '../../kit/check';
+import * as from from '../../sources';
 
 export const notice: readonly Check[] = [
   check(
@@ -32,6 +33,35 @@ export const notice: readonly Check[] = [
   )
     .own()
     .of({ 'BOL CUB GUM MAC NCL OMN PYF TKM TON VEN WLD': every(3) }),
+  check(
+    'recalculated',
+    'agrees',
+    'dev-2',
+    '2027-01-02',
+    'We took the highest of {a} countries at the same income level in the World Bank’s own table of 2020, where the law lets a company lay off one worker. It is what a law grants after that many years, turned from weeks of pay into months. That the highest stands for a country which allows no such layoff is a guess',
+    from.wbEmployingWorkers,
+  ).with(['value', 'off', 'year', 'saw', 'sawYear', 'a'], {
+    BOL: {
+      y1: [3, 0, 2019, 3, 2019, 43],
+      y5: [3, 0, 2019, 3, 2019, 43],
+      y10: [3.999999230769231, -0.00001923076922150102, 2019, 4, 2019, 43],
+    },
+    OMN: {
+      y1: [3, 0, 2019, 3, 2019, 5],
+      y5: [3, 0, 2019, 3, 2019, 5],
+      y10: [3, 0, 2019, 3, 2019, 5],
+    },
+    TON: {
+      y1: [0.9999999230769231, -0.000007692307690820854, 2019, 1, 2019, 12],
+      y5: [2.0000000769230772, 0.0000038461538620637725, 2019, 2, 2019, 12],
+      y10: [2.0000000769230772, 0.0000038461538620637725, 2019, 2, 2019, 12],
+    },
+    VEN: {
+      y1: [3, 0, 2019, 3, 2019, 43],
+      y5: [3, 0, 2019, 3, 2019, 43],
+      y10: [3.999999230769231, -0.00001923076922150102, 2019, 4, 2019, 43],
+    },
+  }),
   check(
     'recalculated',
     'agrees',

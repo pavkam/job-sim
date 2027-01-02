@@ -161,20 +161,20 @@ export const lowestPay = {
     'Minimum Wage Policy Guide, 1.2, 3 December {year}',
     {
       error: noneKnown,
-      note: 'No legal minimum wage in {year}. The ILO has no amount for it in later years either',
+      note: 'The ILO guide reported no national minimum on 3 December {year}. This historical observation says nothing about later laws or particular occupations.',
     },
   ),
   oecdMinimumWage: measures(
     'ratio',
     from.oecdMinimumWage,
     'DSD_EARNINGS@MIN2AVE, {code}, median, {year}',
-    { error: noneKnown, note: note.minimumWageToMiddlePay3 },
+    { error: noneKnown, note: note.minimumWageToMiddlePay4 },
   ),
   eurostatMinimumWageNotes: measures(
     'ratio',
     from.eurostatMinimumWageNotes,
     'Reference metadata of minimum wages: countries without a national minimum wage',
-    { error: noneKnown, note: note.minimumWageToMiddlePay4 },
+    { error: noneKnown, note: note.minimumWageToMiddlePay5 },
   ),
 };
 export const findWorkInAMonth = measures(

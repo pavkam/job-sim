@@ -1,17 +1,23 @@
 // Jobs with an end date: the share of employees who have one, and by kind of work the share of all workers.
 // Europe by occupation (Eurostat); elsewhere the country's own branches (ILO) and the gap between occupations within a branch.
 // Run: node scripts/data/temporary_jobs.mjs (RESUME=1 reuses the downloads in data/raw/temporary_jobs)
+// For a new set of employment weights in this same edition, run temporary_refresh.mjs.
+import { records } from '../world/records.mjs';
 import { mkdirSync } from 'node:fs';
 import { gunzipSync } from 'node:zlib';
 import { parseLine, quote } from './lib/csv.mjs';
 import { curl } from './lib/download.mjs';
-import { existsSync, readFileSync, readTable, readdirSync, save, writeFileSync } from './lib/tables.mjs';
+import { existsSync, readFileSync, readTable, save, writeFileSync } from './lib/tables.mjs';
 
 const READ = '2026-12-30';
 const WHO = 'researcher-2';
 const RAW = 'data/raw/temporary_jobs/';
 mkdirSync(RAW, { recursive: true });
 const fetchTo = (url, file, extra = []) => {
+  if (!import.meta.main) {
+    if (!existsSync(RAW + file)) {throw new Error('Need the original ' + RAW + file);}
+    return RAW + file;
+  }
   if (!(process.env.RESUME === '1' && existsSync(RAW + file))) {
     curl(['-sS', '-L', '--fail', '--max-time', '300', '-A', 'Mozilla/5.0 (data research)', ...extra, '-o', RAW + file, url]);
   }
@@ -168,16 +174,12 @@ for (const { id } of readTable('data/taxonomy/sectors.csv')) {
 }
 const bySector = {};
 const inSector = {};
-for (const file of readdirSync('data/facts').filter((f) => f.endsWith('.csv')).sort()) {
-  for (const l of readFileSync('data/facts/' + file, 'utf8').split('\n')) {
-    if (l.includes(',employment_by_sector,')) {
-      const c = parseLine(l);
-      (bySector[c[0]] ??= {})[c[2]] ??= Number(c[3]);
-    } else if (l.includes(',group_by_sector,')) {
-      const c = parseLine(l);
-      const [s, g] = c[2].split('|');
-      ((inSector[c[0]] ??= {})[s] ??= {})[g] ??= Number(c[3]);
-    }
+for (const {iso3,indicator,category,value} of await records('facts')) {
+  if (indicator === 'employment_by_sector') {
+    (bySector[iso3] ??= {})[category] = Number(value);
+  } else if (indicator === 'group_by_sector') {
+    const [sector, group] = category.split('|');
+    ((inSector[iso3] ??= {})[sector] ??= {})[group] = Number(value);
   }
 }
 const contracts = newest(ilo('EES_TEES_SEX_IND_JBC_NB_A').filter((r) => /_(PERM|TEMP)$/.test(r.classif2)), (r) => r.classif1.replace('IND_SECTOR_', '') + ' ' + r.classif2.replace('JBC_CONTRACT_', ''));
@@ -315,6 +317,8 @@ const TEX = [
   ['m_temporary_fill', 's_g = a_g\\, p_g, \\quad o(p_g) = k\\, \\operatorname{median}(o(p_{g,d}))', 's_g: share of the workers of group g whose job has an end date [temporary_share_by_group] | a_g: share of employees among them [employee_share] | p_g: share of its employees with an end date [share_of_employees] | p_{g,d}: the same in countries outside Europe with branches | o: odds, the share over one less the share [odds] | k: one common factor, so that the groups give back the share of all employees [common_factor]', '', ''],
 ];
 const csv = (h, list) => h + '\n' + list.map((r) => r.map(quote).join(',')).join('\n') + '\n';
+export {facts};
+if (import.meta.main) {
 writeFileSync('data/facts/labour_temporary.csv', csv('iso3,indicator,category,value,unit,year,source_id,locator,quality,method_id,note', facts));
 writeFileSync('data/checks/labour_temporary.csv', csv('iso3,indicator,category,check,second_source_id,second_value,difference_pct,result,checked_by,checked_on,note,second_year,compared_value', checks));
 writeFileSync('data/methods/temporary_jobs.csv', csv('method_id,title,explanation,formula,inputs', METHODS));
@@ -325,3 +329,4 @@ writeFileSync('data/formulas/methods.csv', [...formulas, ...TEX.filter((t) => !h
 const show = (iso) => iso + ' ' + (100 * wholes[iso].whole).toFixed(1) + '%: ' + GROUPS.map((g) => g + ' ' + (100 * (groups[iso]?.[g] ?? NaN)).toFixed(1)).join(', ');
 console.log(JSON.stringify({ facts: facts.length, europe: Object.keys(europe).length, branches: rest.length, only: Object.keys(wholes).length - Object.keys(europe).length - rest.length, both: both.length, miss, gap, noEmployees, open: checks.filter((c) => c[7] === 'differs_open').map((c) => c[0] + ' ' + c[5] + '/' + c[12]), agrees: checks.filter((c) => c[7] === 'agrees').length, show: ['ROU', 'DEU', 'ESP', 'USA', 'IND', 'KOR', 'NGA', 'JPN', 'ZAF'].filter((i) => wholes[i]).map(show) }, null, 1));
 await save();
+}

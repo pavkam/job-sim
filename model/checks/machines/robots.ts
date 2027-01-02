@@ -1,4 +1,5 @@
 import { check, every, type Check } from '../../kit/check';
+import * as from from '../../sources';
 
 export const robots: readonly Check[] = [
   check(
@@ -19,4 +20,14 @@ export const robots: readonly Check[] = [
   )
     .own()
     .of({ WLD: every(51) }),
+  check(
+    'recalculated',
+    'agrees',
+    'job-shock-dev',
+    '2027-01-02',
+    'The mean of the three other kinds of farm work, added up again. Those three are not checked yet.',
+    from.anthropicRobotExposure,
+  ).with(['value', 'off', 'year', 'saw', 'sawYear'], {
+    WLD: { subsistence: [0.5183333333333334, 0.06435006435008273, 2026, 0.518, 2026] },
+  }),
 ];

@@ -93,6 +93,20 @@ export const businessesLeftAfter5: readonly Check[] = [
       },
     }),
   check(
+    'source_reread',
+    'agrees',
+    'dev-2',
+    '2027-01-02',
+    'For all businesses the table has no count of those still there, only its own rate. We read that rate, for the year named',
+    from.oecdBusinessDemography,
+  ).with(['value', 'off', 'year', 'saw', 'sawYear'], {
+    KOR: {
+      construction: [0.27699999999999997, -2.220446049250313e-14, 2015, 0.277, 2015],
+      real_estate: [0.39299999999999996, -1.1102230246251565e-14, 2015, 0.393, 2015],
+      education: [0.244, 0, 2015, 0.244, 2015],
+    },
+  }),
+  check(
     'recalculated',
     'agrees',
     'researcher-1',

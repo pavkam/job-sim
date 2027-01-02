@@ -12,4 +12,12 @@ export const fundMayGive: readonly Check[] = [
   )
     .own()
     .with(['value', 'off', 'year'], { SGP: [0.5, 0, 2025] }),
+  check(
+    'recalculated',
+    'agrees',
+    'dev-2',
+    '2027-01-02',
+    'We read the amounts again and worked it out. The most that the state may spend of what is expected, not of what was earned',
+    from.sgpNirc,
+  ).with(['value', 'off', 'year', 'saw', 'sawYear'], { SGP: [0.5, 0, 2025, 0.5, 2025] }),
 ];

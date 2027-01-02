@@ -1,4 +1,5 @@
 import { check, type Check } from '../../kit/check';
+import * as from from '../../sources';
 
 export const peopleInClosingLargePlaces: readonly Check[] = [
   check(
@@ -38,6 +39,43 @@ export const peopleInClosingLargePlaces: readonly Check[] = [
         personal_household: [0.01497, 0.03567],
       },
     }),
+  check(
+    'recalculated',
+    'agrees',
+    'dev-2',
+    '2027-01-02',
+    'We divided people in places that shut by all staff of companies with 500 people or more at the start of each year. It counts people, not places',
+    from.censusBds,
+  ).with(['value', 'off', 'year', 'saw', 'sawYear'], {
+    USA: {
+      mining: [0.04408, 0, 2023, 0.04408, 2023],
+      mfg_food: [0.008629, 0, 2023, 0.008629, 2023],
+      mfg_light: [0.01805, 0, 2023, 0.01805, 2023],
+      mfg_process: [0.01625, 0, 2023, 0.01625, 2023],
+      mfg_metal: [0.01637, 0, 2023, 0.01637, 2023],
+      mfg_elec_veh: [0.011, 0, 2023, 0.011, 2023],
+      utilities: [0.02807, 0, 2023, 0.02807, 2023],
+      construction: [0.02439, 0, 2023, 0.02439, 2023],
+      wholesale: [0.03104, 0, 2023, 0.03104, 2023],
+      retail: [0.02078, 0, 2023, 0.02078, 2023],
+      transport: [0.01968, 0, 2022, 0.01968, 2022],
+      logistics: [0.02074, 0, 2023, 0.02074, 2023],
+      hotels: [0.02627, 0, 2023, 0.02627, 2023],
+      food_service: [0.02475, 0, 2023, 0.02475, 2023],
+      info_comms: [0.04132, 0, 2023, 0.04132, 2023],
+      banking: [0.04026, 0, 2023, 0.04026, 2023],
+      insurance: [0.04754, 0, 2023, 0.04754, 2023],
+      real_estate: [0.05229, 0, 2023, 0.05229, 2023],
+      legal_account: [0.03574, 0, 2023, 0.03574, 2023],
+      prof_other: [0.03288, 0, 2023, 0.03288, 2023],
+      admin_support: [0.03783, 0, 2023, 0.03783, 2023],
+      education: [0.008756, 0, 2023, 0.008756, 2023],
+      health: [0.01696, 0, 2023, 0.01696, 2023],
+      social_care: [0.03048, 0, 2023, 0.03048, 2023],
+      arts_sport: [0.01542, 0, 2023, 0.01542, 2023],
+      personal_household: [0.02685, 0, 2023, 0.02685, 2023],
+    },
+  }),
   check(
     'range',
     'no_second_source',

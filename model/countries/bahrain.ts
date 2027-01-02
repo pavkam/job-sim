@@ -115,7 +115,7 @@ export const bahrain = countryModel({
       ),
       method.mustLeave,
     ),
-    fullTimeHours: estimatedBy(method.hoursFill),
+    fullTimeHours: estimatedBy(method.fullTimeHoursFill),
     payWhereTheyCameFrom: estimatedBy(method.migrantsHome),
     workWhereTheyCameFrom: estimatedBy(method.migrantsHome),
     yearsInTheJob: estimatedBy(method.fillMedian),

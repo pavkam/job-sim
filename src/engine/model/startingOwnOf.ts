@@ -13,7 +13,7 @@ import { beginStarting, type Shared, type Starting, type Taste } from './startin
 
 /** What theory and the facts leave open, one end of it. */
 export interface StartingEnd {
-  /** How far apart people are in how much they sell. Asked from research (1667), until then a value of ours. */
+  /** How far apart people are in how much they sell. A scenario assumption. The US earnings comparison in docs/model/own-business.md tests its implications. */
   readonly differ: number;
   /** The chance a month to find out how good one is, and the chance a month to stop because of age, illness or moving. */
   readonly finds: number;

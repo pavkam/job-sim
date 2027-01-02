@@ -1448,7 +1448,7 @@ export const capitalBorrowed: Method = {
   id: 'm_capital_borrowed',
   title: 'Which part of companies is paid for with loans',
   explanation:
-    'What companies outside finance owe in loans and bonds, over that and what their shares are worth. Shares count at the value of the day, also those that aren’t traded, so the part falls when share prices rise. Bills that companies haven’t paid each other yet aren’t in it.',
+    'What companies outside finance owe in loans and bonds, over that and what their shares are worth. Shares count at the value of the day, also those that aren’t traded, so the part falls when share prices rise. Bills that companies haven’t paid each other yet aren’t in it.\n\nCoverage\nOECD table 710 nets out holdings between companies in this sector. For Brazil, Canada, Chile, Iceland, Japan, South Korea, New Zealand, Switzerland and the United States only table 720 was available. It includes these holdings. The two treatments can give very different shares for a country.',
   formula: '(loans + bonds) / (loans + bonds + shares)',
   inputs: ['company_capital_borrowed'],
   maths: {
@@ -1973,6 +1973,22 @@ export const fullTimeHoursByBands: Method = {
     ],
   },
 };
+export const fullTimeHoursFill: Method = {
+  id: 'm_full_time_hours_fill',
+  title: 'The full-time week without a survey',
+  explanation:
+    'We take the median ratio of full-time to average hours in countries of the same income group. We use only weeks estimated from ILO hours bands, after correction. The countries where Eurostat asks about full-time work are used to estimate that correction and are left out of this median. With fewer than four peers we use all countries with a week from the bands.',
+  formula: 'median of corrected full-time weeks divided by their own average weeks',
+  inputs: ['full_time_hours'],
+  maths: {
+    tex: String.raw`F = \operatorname{median}_{c \in C} F_c`,
+    where: [
+      'F: ratio of full-time to average hours [full_time_hours]',
+      'C: countries with an estimate from hours bands in the income group, or all such countries if there are fewer than four',
+      'F_c: corrected ratio in country c [full_time_hours]',
+    ],
+  },
+};
 export const benefitInsuranceOnly: Method = {
   id: 'm_benefit_insurance_only',
   title: 'Unemployment insurance only, not means-tested support',
@@ -2388,11 +2404,11 @@ export const homesSold: Method = {
 };
 export const hoursFill: Method = {
   id: 'm_hours_fill',
-  title: 'How long people work, where no survey was found',
+  title: 'Hours in an occupation without a survey',
   explanation:
     'This is a guess. We take the middle of the countries in the same region with the same income level. With fewer than four of them it is the middle of all with the same income level, and then of all.',
   formula: 'middle of similar countries',
-  inputs: ['hours_by_occupation', 'full_time_hours'],
+  inputs: ['hours_by_occupation'],
   maths: {
     tex: String.raw`q_o = \operatorname{median}_{c} q_{o,c}`,
     where: [
@@ -2714,7 +2730,7 @@ export const ownBusinessTakings: Method = {
   id: 'm_own_business_takings',
   title: 'What the middle business of one person takes in',
   explanation:
-    'Half of the businesses without employees take in more than this in a year and half less.\n\nThe tax records give only classes, such as $10,000 to $24,999. We look for the class that holds the middle one and place it inside on a scale of ratios, because twice as much is as large a step from 10,000 as from 20,000. So the number can be off by a part of its class.',
+    'Half of the businesses without employees take in more than this in a year and half less.\n\nThe tax records give only classes, such as $10,000 to $24,999. We look for the class that holds the middle one and place it inside on a scale of ratios, because twice as much is as large a step from 10,000 as from 20,000. So the number can be off by a part of its class.\n\nWhat owners earn\nThese are receipts before costs. In the 2024 US Census Survey of Income and Program Participation, self-employed people working all year for at least 35 hours a week had median earnings of $50,040 for 2023. The top tenth started at 5.21 times the median and 17.85% earned zero or lost money.\n\nOur examples assume how much sellers differ. The top tenth starts at 1.26 times the median with a sales spread of 0.4 and a year to learn, or 1.48 with a spread of 0.9 and three years. Both miss much of the observed spread. We have only head counts for year-to-year falls. Longitudinal weights and replicate errors remain unverified. These comparisons do not set a default.',
   formula: 'place of the middle one inside its class',
   inputs: ['own_business_small'],
   maths: {
@@ -3044,6 +3060,21 @@ export const rentRunningRule: Method = {
   inputs: ['rent_running_rule'],
   maths: { tex: String.raw`r = 1`, where: ['r: the rule that the source names for most leases'] },
 };
+export const reportedSurvival: Method = {
+  id: 'm_reported_survival',
+  title: 'Survival rate reported by the OECD',
+  explanation:
+    'The OECD reports the percentage of the original cohort still trading one, three or five years later. It publishes only a rate for these observations. We use the opening count to screen out cohorts below 100 businesses. The cohort can differ between durations.',
+  formula: 'reported survival percentage / 100',
+  inputs: [],
+  maths: {
+    tex: String.raw`s_k = R_k / 100`,
+    where: [
+      's_k: share still trading after k years [businesses_alive_after_1]',
+      'R_k: published percentage for the opening cohort after k years',
+    ],
+  },
+};
 export const actualRentAccounts: Method = {
   id: 'm_actual_rent_accounts',
   title: 'What tenants pay, of all that households spend',
@@ -3354,7 +3385,7 @@ export const sectorUn: Method = {
   id: 'm_sector_un',
   title: 'Kinds of business from the seven branches of the UN',
   explanation:
-    'This country does not report its sections. The UN publishes for every country how much farming, mining with electricity and water, manufacturing, building, trade with hotels and restaurants, transport with communication, and all other services add to GDP. Each branch keeps that size.\n\nInside a branch\nThe kinds of business share the branch by how many people work in each, times what a worker in that kind adds in the countries that tell them apart (the middle country). Where we have no count of the workers, the usual size of each kind counts instead. Where the newest labour survey finds nobody in a kind of business, its older surveys count too. If none of them finds anybody, we take no more than half of the smallest kind that the survey does count. If there is only one survey and nearly every country with a similar income has people there, we take their part of the section.\n\nMining, electricity and water\nAn oil well adds a lot with few workers, so workers say little here. The World Bank estimates what oil, gas, coal and ores earn above their cost. Utilities take what this many workers usually add there. What is left of the branch is mining where the ground earns 1% of GDP or more, and power from rivers and the like where it earns less.\n\nWhat it can’t say\nSplits inside a branch are a reasoned guess. We tried it on the 78 countries that report each section themselves. The middle one is 0.5 points of GDP off in mining, 1.6 in banks and insurers and 2.4 in real estate. A place that lives from banks is further off.',
+    'This country does not report its sections. The UN publishes for every country how much farming, mining with electricity and water, manufacturing, building, trade with hotels and restaurants, transport with communication, and all other services add to GDP. When the branches add up to more than total value added or GDP, we reduce every branch by the same fraction until their sum fits both totals. Otherwise each branch keeps its published size.\n\nInside a branch\nThe kinds of business share the branch by how many people work in each, times what a worker in that kind adds in the countries that tell them apart (the middle country). Where we have no count of the workers, the usual size of each kind counts instead. Where the newest labour survey finds nobody in a kind of business, its older surveys count too. If none of them finds anybody, we take no more than half of the smallest kind that the survey does count. If there is only one survey and nearly every country with a similar income has people there, we take their part of the section.\n\nMining, electricity and water\nAn oil well adds a lot with few workers, so workers say little here. The World Bank estimates what oil, gas, coal and ores earn above their cost. Utilities take what this many workers usually add there. What is left of the branch is mining where the ground earns 1% of GDP or more, and power from rivers and the like where it earns less.\n\nWhat it can’t say\nSplits inside a branch are a reasoned guess. We tried it on the 78 countries that report each section themselves. The middle one is 0.5 points of GDP off in mining, 1.6 in banks and insurers and 2.4 in real estate. A place that lives from banks is further off.',
   formula:
     'value added of a kind = branch / GDP * (workers of the kind * what one of them adds elsewhere) / the same summed over the branch; in mining, what the ground earns takes the place of the workers',
   inputs: ['employment_by_sector', 'sector_value_added', 'resource_rents_share_gdp'],

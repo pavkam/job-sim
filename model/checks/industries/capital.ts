@@ -5346,6 +5346,37 @@ export const capital: readonly Check[] = [
     },
   }),
   check(
+    'recalculated',
+    'agrees',
+    'job-shock-dev',
+    '2027-01-02',
+    'Added up from buildings other than homes, machines, and software and research (N112N, N11MN, N117N) in property, over its value added in 2023. All building there is building other than homes (N11KN equals N112N), so no homes had to be taken out.',
+    from.oecdFixedAssets,
+  ).with(['value', 'off', 'year', 'saw', 'sawYear'], {
+    AUS: { real_estate: [1.243434638548217, 0.002785792843562618, 2023, 1.2434, 2023] },
+  }),
+  check(
+    'recalculated',
+    'agrees',
+    'job-shock-dev',
+    '2027-01-02',
+    'Added up from buildings other than homes, machines, and software and research (N112N, N11MN, N117N) in property, over its value added in 2023. All building there is building other than homes (N11KN equals N112N), so no homes had to be taken out. All industries together are all assets less homes.',
+    from.oecdFixedAssets,
+  ).with(['value', 'off', 'year', 'saw', 'sawYear'], {
+    CAN: { real_estate: [0.38823796997094057, 0.009781033214983914, 2023, 0.3882, 2023] },
+  }),
+  check(
+    'recalculated',
+    'differs_explained',
+    'job-shock-dev',
+    '2027-01-02',
+    'Added up from buildings other than homes, machines, animals and plants, and software and research (N112N, N11MN, N115N, N117N), industry A, at what it costs to replace them in 2023, over value added of the same year. No homes are in any of them. The same office, other rows than the record. The parts are rounded to 0.1 million each, and that is the difference.',
+    from.eurostatNfaIndustry,
+  ).with(['value', 'off', 'year', 'saw', 'sawYear'], {
+    CYP: { agri: [3.1990533789113855, -0.007708595274424912, 2023, 3.1993, 2023] },
+    MLT: { agri: [15.086206896551726, -0.038385260060125326, 2023, 15.092, 2023] },
+  }),
+  check(
     'range',
     'differs_open',
     'researcher-1',
@@ -5354,6 +5385,258 @@ export const capital: readonly Check[] = [
   )
     .own()
     .of({ CYP: 'mining' }),
+  check(
+    'recalculated',
+    'agrees',
+    'job-shock-dev',
+    '2027-01-02',
+    'Added up from buildings other than homes, machines, animals and plants, and software and research (N112N, N11MN, N115N, N117N), industry B, at what it costs to replace them in {a}, over value added of the same year. No homes are in any of them. The same office, other rows than the record.',
+    from.eurostatNfaIndustry,
+  ).with(['value', 'off', 'year', 'saw', 'sawYear', 'a'], {
+    CYP: { mining: [40.2582056892779, 0.000014131972858599795, 2023, 40.2582, 2023, 2023] },
+    NOR: { mining: [0.9459814398755276, -0.0019619581894669835, 2022, 0.946, 2022, 2022] },
+  }),
+  check(
+    'recalculated',
+    'agrees',
+    'job-shock-dev',
+    '2027-01-02',
+    'Added up from buildings other than homes, machines, animals and plants, and software and research (N112N, N11MN, N115N, N117N), industry C, at what it costs to replace them in {a}, over value added of the same year. No homes are in any of them. The same office, other rows than the record.',
+    from.eurostatNfaIndustry,
+  ).with(['value', 'off', 'year', 'saw', 'sawYear', 'a'], {
+    CYP: {
+      mfg_food: [1.3155269720435752, 0.0020503263835180974, 2023, 1.3155, 2023, 2023],
+      mfg_light: [1.3155269720435752, 0.0020503263835180974, 2023, 1.3155, 2023, 2023],
+      mfg_process: [1.3155269720435752, 0.0020503263835180974, 2023, 1.3155, 2023, 2023],
+      mfg_metal: [1.3155269720435752, 0.0020503263835180974, 2023, 1.3155, 2023, 2023],
+      mfg_elec_veh: [1.3155269720435752, 0.0020503263835180974, 2023, 1.3155, 2023, 2023],
+    },
+    MLT: {
+      mfg_food: [1.8268138021905627, 0.0007555392250280235, 2023, 1.8268, 2023, 2023],
+      mfg_light: [1.8268138021905627, 0.0007555392250280235, 2023, 1.8268, 2023, 2023],
+      mfg_process: [1.8268138021905627, 0.0007555392250280235, 2023, 1.8268, 2023, 2023],
+      mfg_metal: [1.8268138021905627, 0.0007555392250280235, 2023, 1.8268, 2023, 2023],
+      mfg_elec_veh: [1.8268138021905627, 0.0007555392250280235, 2023, 1.8268, 2023, 2023],
+    },
+    NOR: {
+      mfg_food: [1.5819541238803287, -0.002899881142304217, 2022, 1.582, 2022, 2022],
+      mfg_light: [1.5819541238803287, -0.002899881142304217, 2022, 1.582, 2022, 2022],
+      mfg_process: [1.5819541238803287, -0.002899881142304217, 2022, 1.582, 2022, 2022],
+      mfg_metal: [1.5819541238803287, -0.002899881142304217, 2022, 1.582, 2022, 2022],
+      mfg_elec_veh: [1.5819541238803287, -0.002899881142304217, 2022, 1.582, 2022, 2022],
+    },
+  }),
+  check(
+    'recalculated',
+    'differs_explained',
+    'job-shock-dev',
+    '2027-01-02',
+    'Added up from buildings other than homes, machines, animals and plants, and software and research (N112N, N11MN, N115N, N117N), industry D+E, at what it costs to replace them in 2023, over value added of the same year. No homes are in any of them. The same office, other rows than the record. The parts are rounded to 0.1 million each, and that is the difference.',
+    from.eurostatNfaIndustry,
+  ).with(['value', 'off', 'year', 'saw', 'sawYear'], {
+    CYP: { utilities: [6.416789155642659, 0.004506438754137143, 2023, 6.4165, 2023] },
+  }),
+  check(
+    'recalculated',
+    'agrees',
+    'job-shock-dev',
+    '2027-01-02',
+    'Added up from buildings other than homes, machines, animals and plants, and software and research (N112N, N11MN, N115N, N117N), industry F, at what it costs to replace them in {a}, over value added of the same year. No homes are in any of them. The same office, other rows than the record.',
+    from.eurostatNfaIndustry,
+  ).with(['value', 'off', 'year', 'saw', 'sawYear', 'a'], {
+    CYP: { construction: [1.0218157097830791, 0.0015374616440633204, 2023, 1.0218, 2023, 2023] },
+    NOR: { construction: [0.9686397995003575, 0.00410897174865088, 2022, 0.9686, 2022, 2022] },
+  }),
+  check(
+    'recalculated',
+    'agrees',
+    'job-shock-dev',
+    '2027-01-02',
+    'Added up from buildings other than homes, machines, animals and plants, and software and research (N112N, N11MN, N115N, N117N), industry G, at what it costs to replace them in {a}, over value added of the same year. No homes are in any of them. The same office, other rows than the record.',
+    from.eurostatNfaIndustry,
+  ).with(['value', 'off', 'year', 'saw', 'sawYear', 'a'], {
+    CYP: {
+      wholesale: [0.9604698045402753, -0.0031437230322395315, 2023, 0.9605, 2023, 2023],
+      retail: [0.9604698045402753, -0.0031437230322395315, 2023, 0.9605, 2023, 2023],
+    },
+    MLT: {
+      wholesale: [0.9859991249453091, -0.00008874794025226507, 2023, 0.986, 2023, 2023],
+      retail: [0.9859991249453091, -0.00008874794025226507, 2023, 0.986, 2023, 2023],
+    },
+    NOR: {
+      wholesale: [0.6596123151477856, 0.0018670630360206886, 2022, 0.6596, 2022, 2022],
+      retail: [0.6596123151477856, 0.0018670630360206886, 2022, 0.6596, 2022, 2022],
+    },
+  }),
+  check(
+    'recalculated',
+    'differs_explained',
+    'job-shock-dev',
+    '2027-01-02',
+    'Added up from buildings other than homes, machines, animals and plants, and software and research (N112N, N11MN, N115N, N117N), industry H, at what it costs to replace them in 2023, over value added of the same year. No homes are in any of them. The same office, other rows than the record. The parts are rounded to 0.1 million each, and that is the difference.',
+    from.eurostatNfaIndustry,
+  ).with(['value', 'off', 'year', 'saw', 'sawYear'], {
+    CYP: {
+      transport: [3.14291204919608, 0.003565266516480925, 2023, 3.1428, 2023],
+      logistics: [3.14291204919608, 0.003565266516480925, 2023, 3.1428, 2023],
+    },
+  }),
+  check(
+    'recalculated',
+    'agrees',
+    'job-shock-dev',
+    '2027-01-02',
+    'Added up from buildings other than homes, machines, animals and plants, and software and research (N112N, N11MN, N115N, N117N), industry I, at what it costs to replace them in {a}, over value added of the same year. No homes are in any of them. The same office, other rows than the record.',
+    from.eurostatNfaIndustry,
+  ).with(['value', 'off', 'year', 'saw', 'sawYear', 'a'], {
+    CYP: {
+      hotels: [1.8799807197943446, -0.0010255428540051348, 2023, 1.88, 2023, 2023],
+      food_service: [1.8799807197943446, -0.0010255428540051348, 2023, 1.88, 2023, 2023],
+    },
+    NOR: {
+      hotels: [0.9272440242291127, 0.004748083381422852, 2022, 0.9272, 2022, 2022],
+      food_service: [0.9272440242291127, 0.004748083381422852, 2022, 0.9272, 2022, 2022],
+    },
+  }),
+  check(
+    'recalculated',
+    'agrees',
+    'job-shock-dev',
+    '2027-01-02',
+    'Added up from buildings other than homes, machines, animals and plants, and software and research (N112N, N11MN, N115N, N117N), industry J, at what it costs to replace them in {a}, over value added of the same year. No homes are in any of them. The same office, other rows than the record.',
+    from.eurostatNfaIndustry,
+  ).with(['value', 'off', 'year', 'saw', 'sawYear', 'a'], {
+    CYP: { info_comms: [1.1695353607419958, 0.003023577767913288, 2023, 1.1695, 2023, 2023] },
+    MLT: { info_comms: [0.7705958495135496, -0.0005386045224931024, 2023, 0.7706, 2023, 2023] },
+    NOR: { info_comms: [1.17795103750506, -0.004156408738542616, 2022, 1.178, 2022, 2022] },
+  }),
+  check(
+    'recalculated',
+    'differs_explained',
+    'job-shock-dev',
+    '2027-01-02',
+    'Added up from buildings other than homes, machines, animals and plants, and software and research (N112N, N11MN, N115N, N117N), industry K, at what it costs to replace them in 2023, over value added of the same year. No homes are in any of them. The same office, other rows than the record. The parts are rounded to 0.1 million each, and that is the difference.',
+    from.eurostatNfaIndustry,
+  ).with(['value', 'off', 'year', 'saw', 'sawYear'], {
+    CYP: {
+      banking: [0.29725514660012475, 0.018555383622054222, 2023, 0.2972, 2023],
+      insurance: [0.29725514660012475, 0.018555383622054222, 2023, 0.2972, 2023],
+    },
+  }),
+  check(
+    'recalculated',
+    'agrees',
+    'job-shock-dev',
+    '2027-01-02',
+    'Added up from buildings other than homes, machines, animals and plants, and software and research (N112N, N11MN, N115N, N117N), industry L, at what it costs to replace them in {a}, over value added of the same year. No homes are in any of them. The same office, other rows than the record.',
+    from.eurostatNfaIndustry,
+  ).with(['value', 'off', 'year', 'saw', 'sawYear', 'a'], {
+    CYP: { real_estate: [0.12346016972351494, -0.03225123602029756, 2023, 0.1235, 2023, 2023] },
+    MLT: { real_estate: [0.4560198435413089, 0.004351653795819921, 2023, 0.456, 2023, 2023] },
+    NOR: { real_estate: [1.9051023129093965, 0.00012140619372047468, 2022, 1.9051, 2022, 2022] },
+  }),
+  check(
+    'recalculated',
+    'agrees',
+    'job-shock-dev',
+    '2027-01-02',
+    'Added up from buildings other than homes, machines, animals and plants, and software and research (N112N, N11MN, N115N, N117N), industry M, at what it costs to replace them in {a}, over value added of the same year. No homes are in any of them. The same office, other rows than the record.',
+    from.eurostatNfaIndustry,
+  ).with(['value', 'off', 'year', 'saw', 'sawYear', 'a'], {
+    CYP: {
+      legal_account: [0.26535116761576827, -0.01839954191098503, 2023, 0.2654, 2023, 2023],
+      prof_other: [0.26535116761576827, -0.01839954191098503, 2023, 0.2654, 2023, 2023],
+    },
+    MLT: {
+      legal_account: [0.5604813824315984, -0.0033216000716485006, 2023, 0.5605, 2023, 2023],
+      prof_other: [0.5604813824315984, -0.0033216000716485006, 2023, 0.5605, 2023, 2023],
+    },
+    NOR: {
+      legal_account: [0.6105369661053697, 0.006055054114595393, 2022, 0.6105, 2022, 2022],
+      prof_other: [0.6105369661053697, 0.006055054114595393, 2022, 0.6105, 2022, 2022],
+    },
+  }),
+  check(
+    'recalculated',
+    'agrees',
+    'job-shock-dev',
+    '2027-01-02',
+    'Added up from buildings other than homes, machines, animals and plants, and software and research (N112N, N11MN, N115N, N117N), industry N, at what it costs to replace them in {a}, over value added of the same year. No homes are in any of them. The same office, other rows than the record.',
+    from.eurostatNfaIndustry,
+  ).with(['value', 'off', 'year', 'saw', 'sawYear', 'a'], {
+    CYP: { admin_support: [0.41620791191908846, 0.0019009896896848844, 2023, 0.4162, 2023, 2023] },
+    MLT: { admin_support: [2.7314622763806065, -0.0013810587367268923, 2023, 2.7315, 2023, 2023] },
+    NOR: { admin_support: [0.7723120229337201, 0.001556769871835506, 2022, 0.7723, 2022, 2022] },
+  }),
+  check(
+    'recalculated',
+    'agrees',
+    'job-shock-dev',
+    '2027-01-02',
+    'Added up from buildings other than homes, machines, animals and plants, and software and research (N112N, N11MN, N115N, N117N), industry O, at what it costs to replace them in {a}, over value added of the same year. No homes are in any of them. The same office, other rows than the record.',
+    from.eurostatNfaIndustry,
+  ).with(['value', 'off', 'year', 'saw', 'sawYear', 'a'], {
+    CYP: { public_admin: [3.476234156104069, 0.0009825701648091822, 2023, 3.4762, 2023, 2023] },
+    NOR: { public_admin: [6.967863602531421, -0.0005223592270175992, 2022, 6.9679, 2022, 2022] },
+  }),
+  check(
+    'recalculated',
+    'agrees',
+    'job-shock-dev',
+    '2027-01-02',
+    'Added up from buildings other than homes, machines, animals and plants, and software and research (N112N, N11MN, N115N, N117N), industry P, at what it costs to replace them in {a}, over value added of the same year. No homes are in any of them. The same office, other rows than the record.',
+    from.eurostatNfaIndustry,
+  ).with(['value', 'off', 'year', 'saw', 'sawYear', 'a'], {
+    CYP: { education: [0.9935085007727975, 0.0008556389328173708, 2023, 0.9935, 2023, 2023] },
+    MLT: { education: [0.9606164383561645, 0.0017112592301193885, 2023, 0.9606, 2023, 2023] },
+    NOR: { education: [2.7203098194591946, 0.0003609697163842185, 2022, 2.7203, 2022, 2022] },
+  }),
+  check(
+    'recalculated',
+    'agrees',
+    'job-shock-dev',
+    '2027-01-02',
+    'Added up from buildings other than homes, machines, animals and plants, and software and research (N112N, N11MN, N115N, N117N), industry Q, at what it costs to replace them in {a}, over value added of the same year. No homes are in any of them. The same office, other rows than the record.',
+    from.eurostatNfaIndustry,
+  ).with(['value', 'off', 'year', 'saw', 'sawYear', 'a'], {
+    CYP: {
+      health: [0.5962667101402022, -0.005582736843512404, 2023, 0.5963, 2023, 2023],
+      social_care: [0.5962667101402022, -0.005582736843512404, 2023, 0.5963, 2023, 2023],
+    },
+    MLT: {
+      health: [1.0873063170441004, 0.0005809844661586183, 2023, 1.0873, 2023, 2023],
+      social_care: [1.0873063170441004, 0.0005809844661586183, 2023, 1.0873, 2023, 2023],
+    },
+    NOR: {
+      health: [1.2300082750319716, 0.0006727668269590481, 2022, 1.23, 2022, 2022],
+      social_care: [1.2300082750319716, 0.0006727668269590481, 2022, 1.23, 2022, 2022],
+    },
+  }),
+  check(
+    'recalculated',
+    'differs_explained',
+    'job-shock-dev',
+    '2027-01-02',
+    'Added up from buildings other than homes, machines, animals and plants, and software and research (N112N, N11MN, N115N, N117N), industry R, at what it costs to replace them in 2023, over value added of the same year. No homes are in any of them. The same office, other rows than the record. The parts are rounded to 0.1 million each, and that is the difference.',
+    from.eurostatNfaIndustry,
+  ).with(['value', 'off', 'year', 'saw', 'sawYear'], {
+    CYP: { arts_sport: [4.160228156598393, 0.005484533615218723, 2023, 4.16, 2023] },
+  }),
+  check(
+    'recalculated',
+    'agrees',
+    'job-shock-dev',
+    '2027-01-02',
+    'Added up from buildings other than homes, machines, animals and plants, and software and research (N112N, N11MN, N115N, N117N), industry S+T, at what it costs to replace them in {a}, over value added of the same year. No homes are in any of them. The same office, other rows than the record.',
+    from.eurostatNfaIndustry,
+  ).with(['value', 'off', 'year', 'saw', 'sawYear', 'a'], {
+    CYP: {
+      personal_household: [0.6677696889477168, -0.004538941641674121, 2023, 0.6678, 2023, 2023],
+    },
+    NOR: {
+      personal_household: [1.0156237628988414, 0.0023397891730336795, 2022, 1.0156, 2022, 2022],
+    },
+  }),
   check(
     'second_source',
     'differs_open',
@@ -5420,5 +5703,113 @@ export const capital: readonly Check[] = [
       social_care: [0.1055, 0],
       arts_sport: [0.5637, 0.1],
     },
+  }),
+  check(
+    'recalculated',
+    'differs_explained',
+    'job-shock-dev',
+    '2027-01-02',
+    'Added up from buildings other than homes, machines, animals and plants, and software and research (N112N, N11MN, N115N, N117N), industry F, at what it costs to replace them in 2023, over value added of the same year. No homes are in any of them. The same office, other rows than the record. The parts are rounded to 0.1 million each, and that is the difference.',
+    from.eurostatNfaIndustry,
+  ).with(['value', 'off', 'year', 'saw', 'sawYear'], {
+    MLT: { construction: [1.4017352438543444, -0.011752346505133904, 2023, 1.4019, 2023] },
+  }),
+  check(
+    'recalculated',
+    'agrees',
+    'job-shock-dev',
+    '2027-01-02',
+    'Added up from buildings other than homes, machines, animals and plants, and software and research (N112N, N11MN, N115N, N117N), industry H, at what it costs to replace them in {a}, over value added of the same year. No homes are in any of them. The same office, other rows than the record.',
+    from.eurostatNfaIndustry,
+  ).with(['value', 'off', 'year', 'saw', 'sawYear', 'a'], {
+    MLT: {
+      transport: [2.364389036924248, -0.00046367263372149026, 2023, 2.3644, 2023, 2023],
+      logistics: [2.364389036924248, -0.00046367263372149026, 2023, 2.3644, 2023, 2023],
+    },
+    NOR: {
+      transport: [3.142595978062157, -0.00012798122073220952, 2022, 3.1426, 2022, 2022],
+      logistics: [3.142595978062157, -0.00012798122073220952, 2022, 3.1426, 2022, 2022],
+    },
+  }),
+  check(
+    'recalculated',
+    'differs_explained',
+    'job-shock-dev',
+    '2027-01-02',
+    'Added up from buildings other than homes, machines, animals and plants, and software and research (N112N, N11MN, N115N, N117N), industry I, at what it costs to replace them in 2023, over value added of the same year. No homes are in any of them. The same office, other rows than the record. The parts are rounded to 0.1 million each, and that is the difference.',
+    from.eurostatNfaIndustry,
+  ).with(['value', 'off', 'year', 'saw', 'sawYear'], {
+    MLT: {
+      hotels: [1.7926711668273865, 0.003970033882993995, 2023, 1.7926, 2023],
+      food_service: [1.7926711668273865, 0.003970033882993995, 2023, 1.7926, 2023],
+    },
+  }),
+  check(
+    'recalculated',
+    'agrees',
+    'job-shock-dev',
+    '2027-01-02',
+    'Added up from buildings other than homes, machines, animals and plants, and software and research (N112N, N11MN, N115N, N117N), industry K, at what it costs to replace them in {a}, over value added of the same year. No homes are in any of them. The same office, other rows than the record.',
+    from.eurostatNfaIndustry,
+  ).with(['value', 'off', 'year', 'saw', 'sawYear', 'a'], {
+    MLT: {
+      banking: [0.8156884256719694, -0.0014189442234302518, 2023, 0.8157, 2023, 2023],
+      insurance: [0.8156884256719694, -0.0014189442234302518, 2023, 0.8157, 2023, 2023],
+    },
+    NOR: {
+      banking: [0.8599883578184165, -0.001353742044585271, 2022, 0.86, 2022, 2022],
+      insurance: [0.8599883578184165, -0.001353742044585271, 2022, 0.86, 2022, 2022],
+    },
+  }),
+  check(
+    'recalculated',
+    'differs_explained',
+    'job-shock-dev',
+    '2027-01-02',
+    'Added up from buildings other than homes, machines, animals and plants, and software and research (N112N, N11MN, N115N, N117N), industry O, at what it costs to replace them in 2023, over value added of the same year. No homes are in any of them. The same office, other rows than the record. The parts are rounded to 0.1 million each, and that is the difference.',
+    from.eurostatNfaIndustry,
+  ).with(['value', 'off', 'year', 'saw', 'sawYear'], {
+    MLT: { public_admin: [4.456492637215528, 0.002078745523914627, 2023, 4.4564, 2023] },
+  }),
+  check(
+    'recalculated',
+    'agrees',
+    'job-shock-dev',
+    '2027-01-02',
+    'Added up from buildings other than homes, machines, animals and plants, and software and research (N112N, N11MN, N115N, N117N), industry R, at what it costs to replace them in {a}, over value added of the same year. No homes are in any of them. The same office, other rows than the record.',
+    from.eurostatNfaIndustry,
+  ).with(['value', 'off', 'year', 'saw', 'sawYear', 'a'], {
+    MLT: { arts_sport: [0.6946158896913986, 0.0022876031382956796, 2023, 0.6946, 2023, 2023] },
+    NOR: { arts_sport: [4.508434019674456, 0.0007545842084955012, 2022, 4.5084, 2022, 2022] },
+  }),
+  check(
+    'recalculated',
+    'differs_explained',
+    'job-shock-dev',
+    '2027-01-02',
+    'Added up from buildings other than homes, machines, animals and plants, and software and research (N112N, N11MN, N115N, N117N), industry S+T, at what it costs to replace them in 2023, over value added of the same year. No homes are in any of them. The same office, other rows than the record. The parts are rounded to 0.1 million each, and that is the difference.',
+    from.eurostatNfaIndustry,
+  ).with(['value', 'off', 'year', 'saw', 'sawYear'], {
+    MLT: { personal_household: [1.03925148334094, 0.043462008176753386, 2023, 1.0388, 2023] },
+  }),
+  check(
+    'recalculated',
+    'agrees',
+    'job-shock-dev',
+    '2027-01-02',
+    'Added up from buildings other than homes, machines, animals and plants, and software and research (N112N, N11MN, N115N, N117N), industry A, at what it costs to replace them in 2022, over value added of the same year. No homes are in any of them. The same office, other rows than the record.',
+    from.eurostatNfaIndustry,
+  ).with(['value', 'off', 'year', 'saw', 'sawYear'], {
+    NOR: { agri: [2.9690345072611803, 0.0011622519764387107, 2022, 2.969, 2022] },
+  }),
+  check(
+    'recalculated',
+    'agrees',
+    'job-shock-dev',
+    '2027-01-02',
+    'Added up from buildings other than homes, machines, animals and plants, and software and research (N112N, N11MN, N115N, N117N), industry D+E, at what it costs to replace them in 2022, over value added of the same year. No homes are in any of them. The same office, other rows than the record.',
+    from.eurostatNfaIndustry,
+  ).with(['value', 'off', 'year', 'saw', 'sawYear'], {
+    NOR: { utilities: [3.585952412900545, -0.001327024524666598, 2022, 3.586, 2022] },
   }),
 ];

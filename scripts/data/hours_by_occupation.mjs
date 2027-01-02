@@ -3,18 +3,22 @@
 // ILO: average weekly hours actually worked per employee by occupation (ISCO-08), from the labour force surveys of each country.
 // Second source: Eurostat, usual weekly hours by occupation. Not used for the values.
 // Run: node scripts/data/hours_by_occupation.mjs (RESUME=1 reuses the downloads in data/raw/hours_by_occupation, DRY=1 writes nothing)
+// --week replays the archived edition and updates just the wording and provenance of the lent full-time weeks.
+import assert from 'node:assert/strict';
 import { existsSync, mkdirSync, readFileSync } from 'node:fs';
 import { gunzipSync } from 'node:zlib';
 import { keep, records } from '../world/records.mjs';
 import { parseLine, readTable } from './lib/csv.mjs';
 import { curl } from './lib/download.mjs';
 
+const weekOnly=process.argv.includes('--week');
 const READ = '2026-12-31';
 const WHO = 'researcher-2';
 const RAW = 'data/raw/hours_by_occupation/';
 const INDICATOR = 'hours_by_occupation';
 mkdirSync(RAW, { recursive: true });
 function fetched(name, url) {
+  if (weekOnly) {return readFileSync(RAW+name);}
   if (!(process.env.RESUME === '1' && existsSync(RAW + name))) {
     curl(['-sS', '-L', '--fail', '--max-time', '300', '-A', 'Mozilla/5.0 (data research)', '-o', RAW + name, url]);
   }
@@ -215,7 +219,7 @@ for (const iso3 of places) {
   } else {
     const near = outside.filter((c) => about.get(c)?.income_level === about.get(iso3)?.income_level);
     const ring = near.length >= 4 ? near : outside;
-    facts.push({ ...base, value: r3(middle(ring.map(whole))), year: '2025', source_id: 'ilostat_hours', locator: 'EES_TEES_SEX_HOW_NB_A, middle of ' + ring.length + ' countries' + (ring === near ? ' of the same income' : ''), quality: 'estimated', method_id: 'm_hours_fill', note: '' });
+    facts.push({ ...base, value: r3(middle(ring.map(whole))), year: '2025', source_id: 'ilostat_hours', locator: 'EES_TEES_SEX_HOW_NB_A, middle of ' + ring.length + ' countries' + (ring === near ? ' of the same income' : ''), quality: 'estimated', method_id: 'm_full_time_hours_fill', note: 'Median of weeks derived from ILO hours bands. Countries with a direct Eurostat week are excluded.' });
     look(iso3, '', { indicator: FULL, check: 'second_source', result: 'no_second_source', note: 'Lent from similar countries, so there is nothing to compare it with' });
   }
 }
@@ -240,7 +244,8 @@ const sources = [
 const methods = [
   { method_id: 'm_hours_ratio', title: 'How long people in an occupation work', explanation: 'The hours that employees in this occupation worked in a week, over the hours of all employees of the country. 0.8 means a week that is a fifth shorter than the average.\n\nWhat it is for\nPay is published for a month. Somebody who works half the week earns half of it, and that isn\'t low pay for an hour. Pay for a month over this number is pay for an hour, against the average.\n\nWhat was left out\nThe newest survey since ' + OLDEST + ' counts, and 2020 only where there is no other, because many places were closed. Values that the ILO calls unreliable are left out. So are Belarus and Algeria: their tables hold a tenth of the hours and numbers of people.\n\nLimits\nThese are the hours of one week, with the weeks of people on leave in it. Teachers look shorter than they are where the survey was taken in the holidays.', formula: 'hours of employees in the occupation / hours of all employees', inputs: INDICATOR },
   { method_id: 'm_hours_of_group', title: 'How long people in an occupation work, by its group', explanation: 'The survey doesn\'t show this occupation alone, or too few were asked. So it takes the hours of the group that it belongs to. Doctors and nurses get the hours of all health professionals, for example.', formula: 'hours of employees in the group / hours of all employees', inputs: INDICATOR },
-  { method_id: 'm_hours_fill', title: 'How long people work, where no survey was found', explanation: 'This is a guess. We take the middle of the countries in the same region with the same income level. With fewer than four of them it is the middle of all with the same income level, and then of all.', formula: 'middle of similar countries', inputs: INDICATOR + '|' + FULL },
+  { method_id: 'm_hours_fill', title: 'Hours in an occupation without a survey', explanation: 'This is a guess. We take the middle of the countries in the same region with the same income level. With fewer than four of them it is the middle of all with the same income level, and then of all.', formula: 'middle of similar countries', inputs: INDICATOR },
+  { method_id: 'm_full_time_hours_fill', title: 'The full-time week without a survey', explanation: 'We take the median ratio of full-time to average hours in countries of the same income group. We use only weeks estimated from ILO hours bands, after correction. The countries where Eurostat asks about full-time work are used to estimate that correction and are left out of this median. With fewer than four peers we use all countries with a week from the bands.', formula: 'median of corrected full-time weeks divided by their own average weeks', inputs: FULL },
   { method_id: 'm_full_time_hours', title: 'A full-time week against the average one', explanation: 'The usual hours of employees who say that they work full time, over the usual hours of all employees. A minimum wage is held against full-time pay, and pay by kind of work is for everybody. This number leads from one to the other.', formula: 'usual hours full time / usual hours of all employees', inputs: FULL },
   { method_id: 'm_full_time_hours_by_bands', title: 'A full-time week against the average one, from how many work how long', explanation: 'The survey says how many employees worked 1 to 14 hours, 15 to 29 and so on. We take 35 hours and more as full time, the middle of each band as its hours (56 for 49 and more), and divide the full-time week by the average one.\n\nThe correction\nSomebody who works full time and took two days off looks like part time here, so the number comes out too high. In ' + both.length + ' European countries where people are also asked whether they work full time, it is ' + (100 / less - 100).toFixed(0) + '% too high in the middle. We take that off everywhere, and never go below 1.', formula: 'week of those with 35 hours and more / week of all x ' + less.toFixed(3), inputs: FULL },
 ];
@@ -249,10 +254,27 @@ const formulas = [
   maths('m_hours_ratio', 'q_o = \\frac{h_o}{h}', 'q_o: how long a week in occupation o is against the average; h_o: hours a week of its employees; h: hours a week of all employees'),
   maths('m_hours_of_group', 'q_o = \\frac{h_G}{h}', 'q_o: how long a week in occupation o is against the average; h_G: hours a week of employees in the group G that it belongs to; h: hours a week of all employees'),
   maths('m_hours_fill', 'q_o = \\operatorname{median}_{c} q_{o,c}', 'q_o: how long a week in occupation o is against the average; q_{o,c}: the same in a similar country c with a survey'),
+  maths('m_full_time_hours_fill', 'F = \\operatorname{median}_{c \\in C} F_c', 'F: ratio of full-time to average hours [full_time_hours] | C: countries with an estimate from hours bands in the income group, or all such countries if there are fewer than four | F_c: corrected ratio in country c [full_time_hours]'),
   maths('m_full_time_hours', 'F = \\frac{h_F}{h}', 'F: a full-time week against the average one; h_F: usual hours of employees who work full time; h: usual hours of all employees'),
   maths('m_full_time_hours_by_bands', 'F = \\max\\left(1,\\ k\\, \\frac{\\sum_{b \\ge 35} n_b\\, h_b / \\sum_{b \\ge 35} n_b}{\\sum_b n_b\\, h_b / \\sum_b n_b}\\right)', 'F: a full-time week against the average one; n_b: employees in band b of weekly hours; h_b: hours in the middle of the band; k: correction from the countries where both are known, ' + less.toFixed(3)),
 ];
-if (process.env.DRY !== '1') {
+if (weekOnly) {
+  const given=new Map((await records('facts')).filter(f=>f.indicator===FULL).map(f=>[f.iso3,f]));
+  const weeks=facts.filter(f=>f.indicator===FULL);
+  for(const row of weeks) {
+    const original=given.get(row.iso3);
+    assert(original && given.delete(row.iso3),row.iso3);
+    assert.deepEqual([Number(row.value),String(row.year),row.source_id,row.quality],[Number(original.value),original.year,original.source_id,original.quality],row.iso3);
+  }
+  assert.equal(given.size,0);
+  const mine=f=>f.indicator===FULL && ['m_hours_fill','m_full_time_hours_fill'].includes(f.method_id);
+  const lentWeeks=weeks.filter(mine);
+  console.log(weeks.length,'weeks unchanged,',lentWeeks.length,'peer estimates');
+  if (process.env.DRY!=='1') {
+    await keep({by:'lead',mine,facts:lentWeeks,methods:methods.filter(m=>['m_hours_fill','m_full_time_hours_fill'].includes(m.method_id)),
+      formulas:formulas.filter(m=>m.method_id==='m_full_time_hours_fill')});
+  }
+} else if (process.env.DRY !== '1') {
   const mine = (row) => row.indicator === INDICATOR || row.indicator === FULL;
   await keep({ by: WHO, mine, facts, checks, sources, methods, formulas });
 }

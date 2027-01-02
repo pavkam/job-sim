@@ -20,6 +20,161 @@ export const trainingByLaw: readonly Check[] = [
       'LVA MLT': 'teachers lawyers',
     }),
   check(
+    'source_reread',
+    'agrees',
+    'job-shock-dev',
+    '2027-01-02',
+    'The list of the Commission, read again by other code: the lowest level among all entries of the country for this work. The years at which a level begins are those of our method, not of the list.',
+    from.euRegulatedProfessions,
+  ).with(['value', 'off', 'year', 'saw', 'sawYear'], {
+    AUT: {
+      teachers: [4, 0, 2026, 4, 2026],
+      lawyers: [3, 0, 2026, 3, 2026],
+      primary_teach: [4, 0, 2026, 4, 2026],
+    },
+    BEL: {
+      teachers: [3, 0, 2026, 3, 2026],
+      lawyers: [4, 0, 2026, 4, 2026],
+      primary_teach: [3, 0, 2026, 3, 2026],
+    },
+    BGR: { lawyers: [4, 0, 2026, 4, 2026] },
+    CHE: {
+      elec_trades: [1, 0, 2026, 1, 2026],
+      teachers: [3, 0, 2026, 3, 2026],
+      lawyers: [4, 0, 2026, 4, 2026],
+      primary_teach: [3, 0, 2026, 3, 2026],
+    },
+    CYP: {
+      teachers: [3, 0, 2026, 3, 2026],
+      lawyers: [4, 0, 2026, 4, 2026],
+      primary_teach: [3, 0, 2026, 3, 2026],
+    },
+    CZE: {
+      teachers: [4, 0, 2026, 4, 2026],
+      lawyers: [4, 0, 2026, 4, 2026],
+      primary_teach: [4, 0, 2026, 4, 2026],
+    },
+    DEU: { elec_trades: [1, 0, 2026, 1, 2026], teachers: [4, 0, 2026, 4, 2026] },
+    DNK: {
+      elec_trades: [1, 0, 2026, 1, 2026],
+      teachers: [3, 0, 2026, 3, 2026],
+      lawyers: [4, 0, 2026, 4, 2026],
+      primary_teach: [3, 0, 2026, 3, 2026],
+    },
+    ESP: {
+      teachers: [3, 0, 2026, 3, 2026],
+      lawyers: [4, 0, 2026, 4, 2026],
+      primary_teach: [3, 0, 2026, 3, 2026],
+    },
+    EST: {
+      teachers: [4, 0, 2026, 4, 2026],
+      lawyers: [4, 0, 2026, 4, 2026],
+      primary_teach: [4, 0, 2026, 4, 2026],
+    },
+    FIN: {
+      teachers: [4, 0, 2026, 4, 2026],
+      lawyers: [4, 0, 2026, 4, 2026],
+      primary_teach: [4, 0, 2026, 4, 2026],
+    },
+    FRA: { elec_trades: [0, null, 2026, 0, 2026], lawyers: [3, 0, 2026, 3, 2026] },
+    GRC: {
+      elec_trades: [0, null, 2026, 0, 2026],
+      teachers: [3, 0, 2026, 3, 2026],
+      lawyers: [3, 0, 2026, 3, 2026],
+      primary_teach: [4, 0, 2026, 4, 2026],
+    },
+    HRV: {
+      teachers: [4, 0, 2026, 4, 2026],
+      lawyers: [4, 0, 2026, 4, 2026],
+      primary_teach: [4, 0, 2026, 4, 2026],
+    },
+    HUN: {
+      elec_trades: [0, null, 2026, 0, 2026],
+      teachers: [4, 0, 2026, 4, 2026],
+      lawyers: [4, 0, 2026, 4, 2026],
+      primary_teach: [4, 0, 2026, 4, 2026],
+    },
+    IRL: {
+      elec_trades: [3, 0, 2026, 3, 2026],
+      teachers: [4, 0, 2026, 4, 2026],
+      lawyers: [4, 0, 2026, 4, 2026],
+      primary_teach: [4, 0, 2026, 4, 2026],
+    },
+    ISL: {
+      elec_trades: [0, null, 2026, 0, 2026],
+      teachers: [4, 0, 2026, 4, 2026],
+      lawyers: [3, 0, 2026, 3, 2026],
+      primary_teach: [4, 0, 2026, 4, 2026],
+    },
+    ITA: {
+      elec_trades: [0, null, 2026, 0, 2026],
+      teachers: [4, 0, 2026, 4, 2026],
+      lawyers: [4, 0, 2026, 4, 2026],
+      primary_teach: [4, 0, 2026, 4, 2026],
+    },
+    LIE: {
+      teachers: [1, 0, 2026, 1, 2026],
+      lawyers: [3, 0, 2026, 3, 2026],
+      primary_teach: [1, 0, 2026, 1, 2026],
+    },
+    LTU: {
+      teachers: [3, 0, 2026, 3, 2026],
+      lawyers: [4, 0, 2026, 4, 2026],
+      primary_teach: [3, 0, 2026, 3, 2026],
+    },
+    LUX: {
+      elec_trades: [0, null, 2026, 0, 2026],
+      teachers: [3, 0, 2026, 3, 2026],
+      lawyers: [4, 0, 2026, 4, 2026],
+      primary_teach: [3, 0, 2026, 3, 2026],
+    },
+    LVA: { teachers: [4, 0, 2026, 4, 2026], lawyers: [4, 0, 2026, 4, 2026] },
+    MLT: { teachers: [3, 0, 2026, 3, 2026], lawyers: [3, 0, 2026, 3, 2026] },
+    NLD: {
+      teachers: [3, 0, 2026, 3, 2026],
+      lawyers: [4, 0, 2026, 4, 2026],
+      primary_teach: [4, 0, 2026, 4, 2026],
+    },
+    NOR: {
+      elec_trades: [0, null, 2026, 0, 2026],
+      teachers: [3, 0, 2026, 3, 2026],
+      lawyers: [4, 0, 2026, 4, 2026],
+      primary_teach: [3, 0, 2026, 3, 2026],
+    },
+    POL: {
+      elec_trades: [0, null, 2026, 0, 2026],
+      teachers: [3, 0, 2026, 3, 2026],
+      lawyers: [4, 0, 2026, 4, 2026],
+      primary_teach: [3, 0, 2026, 3, 2026],
+    },
+    PRT: {
+      teachers: [3, 0, 2026, 3, 2026],
+      lawyers: [3, 0, 2026, 3, 2026],
+      primary_teach: [3, 0, 2026, 3, 2026],
+    },
+    ROU: {
+      teachers: [0, null, 2026, 0, 2026],
+      lawyers: [4, 0, 2026, 4, 2026],
+      primary_teach: [0, null, 2026, 0, 2026],
+    },
+    SVK: {
+      elec_trades: [0, null, 2026, 0, 2026],
+      teachers: [4, 0, 2026, 4, 2026],
+      lawyers: [4, 0, 2026, 4, 2026],
+      primary_teach: [4, 0, 2026, 4, 2026],
+    },
+    SVN: {
+      teachers: [1, 0, 2026, 1, 2026],
+      lawyers: [4, 0, 2026, 4, 2026],
+      primary_teach: [4, 0, 2026, 4, 2026],
+    },
+    SWE: {
+      teachers: [3, 0, 2026, 3, 2026],
+      lawyers: [4, 0, 2026, 4, 2026],
+      primary_teach: [3, 0, 2026, 3, 2026],
+    },
+  }),
+  check(
     'second_source',
     'differs_explained',
     'researcher-2',
@@ -109,6 +264,30 @@ export const trainingByLaw: readonly Check[] = [
     .own()
     .of({ 'BRA IND': every(2), CHN: 'nurses' }),
   check(
+    'source_reread',
+    'agrees',
+    'job-shock-dev',
+    '2027-01-02',
+    'Read again in the source, which gives this number.',
+    from.braMedicine2014,
+  ).with(['value', 'off', 'year', 'saw', 'sawYear'], { BRA: { doctors: [6, 0, 2026, 6, 2026] } }),
+  check(
+    'source_reread',
+    'agrees',
+    'job-shock-dev',
+    '2027-01-02',
+    'Read again in the source, which gives this number.',
+    from.braHealthCourses2009,
+  ).with(['value', 'off', 'year', 'saw', 'sawYear'], { BRA: { nurses: [5, 0, 2026, 5, 2026] } }),
+  check(
+    'source_reread',
+    'agrees',
+    'job-shock-dev',
+    '2027-01-02',
+    'Read again in the source, which gives this number.',
+    from.chnNurses2008,
+  ).with(['value', 'off', 'year', 'saw', 'sawYear'], { CHN: { nurses: [3, 0, 2026, 3, 2026] } }),
+  check(
     'second_source',
     'differs_explained',
     'researcher-2',
@@ -140,6 +319,44 @@ export const trainingByLaw: readonly Check[] = [
     }),
   check(
     'source_reread',
+    'agrees',
+    'job-shock-dev',
+    '2027-01-02',
+    'Read again in the source: it asks for a paper or a registration and names no number of years.',
+    from.ethHealthExam,
+  ).with(['value', 'year', 'saw', 'sawYear'], {
+    ETH: { doctors: [0, 2026, 0, 2026], nurses: [0, 2026, 0, 2026] },
+  }),
+  check(
+    'source_reread',
+    'agrees',
+    'job-shock-dev',
+    '2027-01-02',
+    'Read again in the source, which gives this number.',
+    from.gbrNursingStandards,
+  ).with(['value', 'off', 'year', 'saw', 'sawYear'], { GBR: { nurses: [3, 0, 2026, 3, 2026] } }),
+  check(
+    'source_reread',
+    'agrees',
+    'job-shock-dev',
+    '2027-01-02',
+    'Read again in the source, which gives this number. It names the diploma four and not a number of years.',
+    from.idnTeacherLaw,
+  ).with(['value', 'off', 'year', 'saw', 'sawYear'], {
+    IDN: { teachers: [4, 0, 2026, 4, 2026], primary_teach: [4, 0, 2026, 4, 2026] },
+  }),
+  check(
+    'source_reread',
+    'agrees',
+    'job-shock-dev',
+    '2027-01-02',
+    'Read again in the source, which gives this number.',
+    from.indMedicineFaq,
+  ).with(['value', 'off', 'year', 'saw', 'sawYear'], {
+    IND: { doctors: [5.5, 0, 2026, 5.5, 2026] },
+  }),
+  check(
+    'source_reread',
     'no_second_source',
     'researcher-1',
     '2026-12-31',
@@ -148,6 +365,74 @@ export const trainingByLaw: readonly Check[] = [
     .own()
     .of({ JPN: 'child_carers' }),
   check(
+    'source_reread',
+    'agrees',
+    'job-shock-dev',
+    '2027-01-02',
+    'Read again in the source: it asks for a paper or a registration and names no number of years. A newspaper that quotes the commission, not the rule itself.',
+    from.kenTeacherRulesNews,
+  ).with(['value', 'year', 'saw', 'sawYear'], {
+    KEN: { teachers: [0, 2026, 0, 2026], primary_teach: [0, 2026, 0, 2026] },
+  }),
+  check(
+    'source_reread',
+    'agrees',
+    'job-shock-dev',
+    '2027-01-02',
+    'Read again in the source, which gives this number. The course of studies, not the act on doctors.',
+    from.kenMedicineCurriculum,
+  ).with(['value', 'off', 'year', 'saw', 'sawYear'], { KEN: { doctors: [6, 0, 2026, 6, 2026] } }),
+  check(
+    'source_reread',
+    'agrees',
+    'job-shock-dev',
+    '2027-01-02',
+    'Read again in the source: it asks for a paper or a registration and names no number of years.',
+    from.mexProfessions,
+  ).with(['value', 'year', 'saw', 'sawYear'], {
+    MEX: {
+      teachers: [0, 2026, 0, 2026],
+      doctors: [0, 2026, 0, 2026],
+      primary_teach: [0, 2026, 0, 2026],
+    },
+  }),
+  check(
+    'source_reread',
+    'agrees',
+    'job-shock-dev',
+    '2027-01-02',
+    'Read again in the source: it asks for a paper or a registration and names no number of years.',
+    from.mexNursingNorm,
+  ).with(['value', 'year', 'saw', 'sawYear'], { MEX: { nurses: [0, 2026, 0, 2026] } }),
+  check(
+    'source_reread',
+    'agrees',
+    'job-shock-dev',
+    '2027-01-02',
+    'Read again in the source, which gives this number.',
+    from.ngaTeacherStandards,
+  ).with(['value', 'off', 'year', 'saw', 'sawYear'], {
+    NGA: { teachers: [3, 0, 2026, 3, 2026], primary_teach: [3, 0, 2026, 3, 2026] },
+  }),
+  check(
+    'source_reread',
+    'agrees',
+    'job-shock-dev',
+    '2027-01-02',
+    'Read again in the source, which gives this number. That is four and a half years.',
+    from.ngaMedicalStandards,
+  ).with(['value', 'off', 'year', 'saw', 'sawYear'], {
+    NGA: { doctors: [4.5, 0, 2026, 4.5, 2026] },
+  }),
+  check(
+    'source_reread',
+    'agrees',
+    'job-shock-dev',
+    '2027-01-02',
+    'Read again in the source: it asks for a paper or a registration and names no number of years.',
+    from.ngaNursingAct,
+  ).with(['value', 'year', 'saw', 'sawYear'], { NGA: { nurses: [0, 2026, 0, 2026] } }),
+  check(
     'second_source',
     'no_second_source',
     'researcher-2',
@@ -155,5 +440,15 @@ export const trainingByLaw: readonly Check[] = [
     'Our stand-in. No list of all states was found that we may read',
   )
     .own()
-    .of({ USA: 'doctors nurses' }),
+    .of({ USA: every(2) }),
+  check(
+    'source_reread',
+    'agrees',
+    'job-shock-dev',
+    '2027-01-02',
+    'Read again in the source, which gives this number. At 30 units a year, which this page does not say. It is the law of one state and stands in for all.',
+    from.usaCaliforniaNurses,
+  ).with(['value', 'off', 'year', 'saw', 'sawYear'], {
+    USA: { nurses: [1.9333333333333333, -3.3333333333333326, 2026, 2, 2026] },
+  }),
 ];

@@ -1,4 +1,5 @@
 import { check, type Check } from '../../kit/check';
+import * as from from '../../sources';
 
 export const readyForAi: readonly Check[] = [
   check(
@@ -29,6 +30,33 @@ export const readyForAi: readonly Check[] = [
       VUT: [10],
       WSM: [10],
     }),
+  check(
+    'recalculated',
+    'agrees',
+    'job-shock-dev',
+    '2027-01-02',
+    'The middle of {a} places, chosen again from the words of the method. The indexes of the IMF behind it are not checked yet.',
+    from.imfAipi,
+  ).with(['value', 'off', 'year', 'saw', 'sawYear', 'a'], {
+    AFG: [0.297, 0, 2023, 0.297, 2023, 20],
+    CUB: [0.434, 0, 2023, 0.434, 2023, 15],
+    GUM: [0.727, 0, 2023, 0.727, 2023, 7],
+    MAC: [0.727, 0, 2023, 0.727, 2023, 7],
+    MDV: [0.491, 0, 2023, 0.491, 2023, 10],
+    NCL: [0.727, 0, 2023, 0.727, 2023, 7],
+    PRI: [0.5225, 0.09578544061301653, 2023, 0.522, 2023, 10],
+    PSE: [0.355, 0, 2023, 0.355, 2023, 41],
+    PYF: [0.727, 0, 2023, 0.727, 2023, 7],
+    SLB: [0.3695, 0.13550135501354532, 2023, 0.369, 2023, 10],
+    SOM: [0.297, 0, 2023, 0.297, 2023, 18],
+    STP: [0.352, 0, 2023, 0.352, 2023, 23],
+    TKM: [0.504, 0, 2023, 0.504, 2023, 13],
+    TON: [0.491, 0, 2023, 0.491, 2023, 10],
+    TWN: [0.727, 0, 2023, 0.727, 2023, 7],
+    UZB: [0.355, 0, 2023, 0.355, 2023, 41],
+    VUT: [0.3695, 0.13550135501354532, 2023, 0.369, 2023, 10],
+    WSM: [0.491, 0, 2023, 0.491, 2023, 10],
+  }),
   check('range', 'agrees', 'researcher-1', '2026-12-29', 'Between 0 and 1').own().of({
     'AGO ALB ARE ARG ARM AUS AUT AZE BDI BEL BEN BFA BGD BGR BHR BHS BIH BLR BLZ BOL BRA BRB BRN BTN BWA CAF CAN CHE CHL CHN CIV CMR COD COG COL COM CPV CRI CYP CZE DEU DJI DNK DOM DZA ECU EGY ESP EST ETH FIN FJI FRA GAB GBR GEO GHA GIN GMB GNB GRC GTM GUY HKG HND HRV HTI HUN IDN IND IRL IRN IRQ ISL ISR ITA JAM JOR JPN KAZ KEN KGZ KHM KOR KWT LAO LBN LBR LBY LCA LKA LSO LTU LUX LVA MAR MDA MDG MEX MKD MLI MLT MMR MNE MNG MOZ MRT MUS MWI MYS NAM NER NGA NIC NLD NOR NPL NZL OMN PAK PAN PER PHL PNG POL PRT PRY QAT ROU RUS RWA SAU SDN SEN SGP SLE SLV SRB SUR SVK SVN SWE SWZ SYC SYR TCD TGO THA TJK TLS TTO TUN TUR TZA UGA UKR URY USA VCT VEN VNM YEM ZAF ZMB ZWE':
       'whole',
@@ -209,4 +237,14 @@ export const readyForAi: readonly Check[] = [
   check('range', 'agrees', 'researcher-1', '2026-12-29', 'Between 0 and the US index')
     .own()
     .of({ WLD: 'whole' }),
+  check(
+    'recalculated',
+    'agrees',
+    'job-shock-dev',
+    '2027-01-02',
+    'Worked out again from the words of the method, with the workers of 180 places. Weighted by the workers of our records, which the ILO estimates, and not by those of the World Bank. That changes nothing in three digits. The indexes of the IMF behind it are not checked yet.',
+    from.imfAipi,
+  ).with(['value', 'off', 'year', 'saw', 'sawYear'], {
+    WLD: [0.5737368793864804, -0.04583982813929355, 2023, 0.574, 2023],
+  }),
 ];

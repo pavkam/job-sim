@@ -7,7 +7,7 @@ How many machines, buildings, roads and programs each kind of business works wit
 - **All of it against GDP** (business_capital_to_gdp). The middle of 35 countries is 1.8 years, from 1.0 (Poland) to 3.3 (Hungary).
 
 ## Choices
-- **Homes are left out.** They are a stock of their own. Korea, Australia and Canada publish homes for the whole economy only. In Korea they are part of property, which is larger than all homes, so they are taken out there. In Australia and Canada property is smaller than all homes, so they stand outside it and nothing is taken out.
+- **Homes are left out.** They are a stock of their own. Korea, Australia and Canada publish homes for the whole economy only. In Korea they are inside the industries, and property is larger than all homes, so all are taken out there. That part isn't proven. In Australia and Canada property holds none ([second look](checking_pay_shares.md#capital-88)).
 - **Kinds that share a section share its ratio.** The figures are read for sections of the industry list, so all factories have one ratio, and so do shops and wholesale.
 
 ## How gaps were filled
@@ -16,5 +16,5 @@ The median of the measured countries for that kind, marked estimated. It is not 
 ## What the numbers can't say
 - India, Brazil, China and all other countries outside Europe and the six above are filled from richer countries.
 - Value added of property holds the rent that owners would pay themselves, so its ratio is low.
-- No second source gives capital by kind of business. The total has two checks: the sections add up to it in Europe, and the Penn World Table, which measures something wider.
+- No second publisher was found for capital by kind of business. For 87 figures the parts were [added up again](checking_pay_shares.md#capital-88). The total has two checks: the sections add up to it in Europe, and the Penn World Table, which measures something wider.
 - Mining in Cyprus stands at 40 years of value added. The industry is tiny there, and the figure stays open.

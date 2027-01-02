@@ -61,9 +61,11 @@ In [trying.test.ts](../../src/engine/proofs/trying.test.ts), on 60 drawn kinds o
 
 | | Lowest tenth ends at | Highest tenth begins at | Nothing or a loss | Stays and earns over a quarter less a year later |
 | --- | --- | --- | --- | --- |
-| survey | 0 | 5.2 | 18% | 46% (by heads, 2022–23) |
-| rule, 0.4 apart, one year | 0.86 | 1.26 | 0.1% | 0 |
+| survey, 790 people | 0 | 5.21 | 17.85% | 45.9% of 268 by head count, 2022–23 |
+| rule, 0.4 apart, one year | 0.86 | 1.26 | 0.05% | 0 |
 | rule, 0.9 apart, three years | 0.58 | 1.48 | 2.7% | 0 |
+
+The survey ratios use the $50,040 median among those working all year for at least 35 hours a week. The top tenth begins at $260,706. The last column follows people in the group in both years with positive earnings at the start. The longitudinal weights and replicate files needed to confirm population rates and their uncertainty are missing. The two sales spreads and learning times are examples. We did not fit them to the earnings survey.
 
 **The rule misses both.** It speaks of one kind of business and the survey of all together, so part of the distance is between kinds. That can't explain who earns nothing, or that so many fall: in the rule somebody sells the same each month. What is missing is good and bad years, hours, money put in, and costs that run on. A wider spread of ability would hide that and not explain it. So the rule may say how many own businesses there are and what they bring together, as it says above, and not how far apart their owners are or how safe the income is. The survey can't tell ability from luck or learning either.
 

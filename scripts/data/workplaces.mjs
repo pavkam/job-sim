@@ -1,16 +1,21 @@
 // What sets the pace at which companies of a country can take up machines and AI: electricity, internet, and how many people work together.
 // Run: node scripts/data/workplaces.mjs (RESUME=1 reuses the downloads in data/raw/workplaces)
+import assert from 'node:assert/strict';
+import {keep,records} from '../world/records.mjs';
+import {sizeCoverage} from './lib/size-total.ts';
 import { mkdirSync } from 'node:fs';
 import { parseLine, quote } from './lib/csv.mjs';
 import { allocationRange, coverage, formula, splitDescription, splitMaths, workplaceSurvey } from './lib/workplace-bands.mjs';
 import { curl } from './lib/download.mjs';
 import { existsSync, readFileSync, readTable, save, writeTable, writeFileSync } from './lib/tables.mjs';
 
+const scopeOnly=process.argv.includes('--scope');
 const READ = '2026-12-30';
 const WHO = 'researcher-2';
 const RAW = 'data/raw/workplaces/';
 mkdirSync(RAW, { recursive: true });
 const fetchTo = (url, file, extra = []) => {
+  if(scopeOnly){return readFileSync(RAW+file,'utf8');}
   if (!(process.env.RESUME === '1' && existsSync(RAW + file))) {
     curl(['-sS', '-L', '--fail', '--max-time', '500', '-A', 'Mozilla/5.0 (data research)', ...extra, '-o', RAW + file, url]);
   }
@@ -42,10 +47,10 @@ for (const [id, indicator, source, note] of [
 // ---- people by size of the company or workplace they work in
 const BANDS = ['small', 'middle', 'large'];
 const sizes = {};
-const offer = (iso, year, values, source, locator, note) => {
+const offer = (iso, year, values, source, locator, note, headline) => {
   const total = BANDS.reduce((a, b) => a + values[b], 0);
   if (COUNTRIES.has(iso) && total > 0 && BANDS.every((b) => Number.isFinite(values[b]))) {
-    (sizes[iso] ??= []).push({ year, shares: Object.fromEntries(BANDS.map((b) => [b, values[b] / total])), source, locator, note });
+    (sizes[iso] ??= []).push({ year, shares: Object.fromEntries(BANDS.map((b) => [b, values[b] / total])), source, locator, note: note+sizeCoverage(total,headline) });
   }
 };
 
@@ -58,7 +63,7 @@ for (const geo of Object.keys(d.dimension.geo.category.index)) {
   for (const time of Object.keys(d.dimension.time.category.index).sort().reverse()) {
     const v = { small: cell('0-9', geo, time), middle: cell('10-19', geo, time) + cell('20-49', geo, time), large: cell('50-249', geo, time) + cell('GE250', geo, time) };
     if (ISO[geo] && BANDS.every((b) => Number.isFinite(v[b]))) {
-      offer(ISO[geo], time, v, 'eurostat_company_size', 'sbs_sc_ovw, EMP_NR, B-S_X_O_S94, ' + geo + ', ' + time, 'Everyone who works in a company, by the size of the whole company. Without farms and the state');
+      offer(ISO[geo], time, v, 'eurostat_company_size', 'sbs_sc_ovw, EMP_NR, B-S_X_O_S94, ' + geo + ', ' + time, 'Everyone who works in a company, by the size of the whole company. Without farms and the state', cell('TOTAL',geo,time));
       break;
     }
   }
@@ -78,7 +83,7 @@ for (const [iso, by] of Object.entries(oecd)) {
     const v = by[key];
     const values = { small: v.S1T9, middle: v.S10T49 ?? v.S10T19 + v.S20T49, large: v.S_GE50 ?? v.S50T249 + v.S_GE250 };
     if (BANDS.every((b) => values[b] > 0)) {
-      offer(iso, key.slice(0, 4), values, 'oecd_company_size', 'SDBS by size class, ' + key.slice(5) + ', BTNXK, ' + key.slice(0, 4), (key.endsWith('EMPN') ? 'Everyone who works in a company' : 'Employees') + ', by the size of the whole company. Without farms, banks and the state');
+      offer(iso, key.slice(0, 4), values, 'oecd_company_size', 'SDBS by size class, ' + key.slice(5) + ', BTNXK, ' + key.slice(0, 4), (key.endsWith('EMPN') ? 'Everyone who works in a company' : 'Employees') + ', by the size of the whole company. Without farms, banks and the state', v._T);
       break;
     }
   }
@@ -128,6 +133,25 @@ for (const [iso, list] of Object.entries(sizes).sort()) {
   }
 }
 
+if(scopeOnly) {
+  const reported=facts.filter(f=>f[1]==='people_by_workplace_size' && f[10].includes('The published size classes'));
+  const key=f=>f.iso3+'/'+f.category;
+  const held=new Map((await records('facts')).filter(f=>f.indicator==='people_by_workplace_size').map(f=>[key(f),f]));
+  const updates=reported.map(([iso3,,category,value,,year,source_id,,,,note])=>{
+    const f=held.get(iso3+'/'+category);
+    assert.deepEqual([Number(f.value),Number(f.year),f.source_id],[value,Number(year),source_id],key(f));
+    return {...f,note};
+  });
+  assert.deepEqual([...new Set(updates.map(r=>r.iso3))].sort(),['ALB','CHE','KOR','UKR']);
+  const ids=new Set(updates.map(key));
+  assert.equal(ids.size,12);
+  if(process.argv.includes('--verify')) {
+    for(const f of updates){assert.deepEqual(held.get(key(f)),f);}
+  } else {
+    await keep({by:'lead',mine:f=>f.indicator==='people_by_workplace_size'&&ids.has(key(f)),facts:updates});
+  }
+  console.log('Verified all',updates.length,'non-additive size observations');
+} else {
 const csv = (rows) => rows.map((r) => r.map((x) => quote(String(x))).join(',')).join('\n') + '\n';
 const order = (rows) => rows.sort((a, b) => (a[1] + a[0] < b[1] + b[0] ? -1 : a[1] + a[0] > b[1] + b[0] ? 1 : 0));
 writeFileSync('data/facts/labour_workplaces.csv', csv([['iso3', 'indicator', 'category', 'value', 'unit', 'year', 'source_id', 'locator', 'quality', 'method_id', 'note'], ...order(facts)]));
@@ -166,3 +190,4 @@ for (const f of facts) {
 }
 console.log(JSON.stringify({ count, unclear: unclear.filter((iso) => !sizes[iso]), split, five, checks: checks.reduce((a, c) => ((a[c[7]] = (a[c[7]] ?? 0) + 1), a), {}) }));
 await save();
+}

@@ -303,4 +303,16 @@ export const capital: readonly Check[] = [
     SVN: [2.082, 0, 2023],
     SWE: [2.193, 0, 2023],
   }),
+  check(
+    'recalculated',
+    'agrees',
+    'job-shock-dev',
+    '2027-01-02',
+    'Added up from buildings other than homes, machines, animals and plants, and software and research (N112N, N11MN, N115N, N117N), industry TOTAL, at what it costs to replace them in {a}, over GDP of the same year. No homes are in any of them. The same office, other rows than the record.',
+    from.eurostatNfaIndustry,
+  ).with(['value', 'off', 'year', 'saw', 'sawYear', 'a'], {
+    CYP: [1.2403369508482602, 0.0029791863468631163, 2023, 1.2403, 2023, 2023],
+    MLT: [1.3823935486644914, -0.00046667646909082094, 2023, 1.3824, 2023, 2023],
+    NOR: [1.5136679059179938, -0.0021202406029097176, 2022, 1.5137, 2022, 2022],
+  }),
 ];

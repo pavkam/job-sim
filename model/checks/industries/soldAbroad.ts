@@ -2674,6 +2674,17 @@ export const soldAbroad: readonly Check[] = [
   check(
     'recalculated',
     'agrees',
+    'dev-2',
+    '2027-01-02',
+    'We added up what left the ground and the country in 2024 from the trade records again: {a}% of GDP, over mining’s sales of {b}%. What mining buys is the middle of 9 countries, so the sales are a guess. Mining’s size is that of 2025, a year after the exports',
+    from.cepiiBaci,
+  ).with(['value', 'off', 'year', 'saw', 'sawYear', 'a', 'b'], {
+    AZE: { mining: [0.8079070277444451, 0.0008698780102900372, 2024, 0.8079, 2024, 29.15, 36.08] },
+    ZWE: { mining: [0.4092222422223124, 0.005435538199516365, 2024, 0.4092, 2024, 9.176, 22.42] },
+  }),
+  check(
+    'recalculated',
+    'agrees',
     'lead',
     '2027-01-02',
     'BACI HS22 January 2026 edition, 2024. Unrefined goods and rough gems in thousands of dollars converted to dollars over UN GDP and estimated mining sales per dollar of GDP. Median input share. Within the 95% limit. Compared at four significant digits.',
@@ -2710,6 +2721,17 @@ export const soldAbroad: readonly Check[] = [
   )
     .own()
     .of({ 'BWA LSO SLE SRB': 'mining' }),
+  check(
+    'recalculated',
+    'agrees',
+    'dev-2',
+    '2027-01-02',
+    'We added up what left the ground and the country in 2024 from the trade records again: {a}% of GDP, over mining’s sales of {b}%. What mining buys is the middle of 9 countries, so the sales are a guess',
+    from.cepiiBaci,
+  ).with(['value', 'off', 'year', 'saw', 'sawYear', 'a', 'b'], {
+    DZA: { mining: [0.7658122843267153, 0.001604116834075242, 2024, 0.7658, 2024, 13.11, 17.12] },
+    OMN: { mining: [0.7728503505761563, -0.006423783651676729, 2024, 0.7729, 2024, 38.07, 49.26] },
+  }),
   check(
     'range',
     'differs_open',

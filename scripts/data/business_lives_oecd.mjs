@@ -1,10 +1,12 @@
 // How many businesses open and close in a normal year, and how many new ones are still there later, for countries outside Europe that report to the OECD.
 // Run: node scripts/data/business_lives_oecd.mjs (RESUME=1 reuses the downloads in data/raw/business_lives_oecd). The same twelve numbers as business_lives.mjs.
 import { existsSync, mkdirSync } from 'node:fs';
-import { keep } from '../world/records.mjs';
+import assert from 'node:assert/strict';
+import { keep, records } from '../world/records.mjs';
 import { readTable } from './lib/csv.mjs';
 import { curl } from './lib/download.mjs';
 
+const scopeOnly=process.argv.includes('--scope');
 const READ = '2026-12-31';
 const RAW = 'data/raw/business_lives_oecd/';
 const SOURCE = 'oecd_business_demography';
@@ -68,8 +70,9 @@ const checks = [];
 const published = { compared: 0, off: [] };
 
 for (const [iso3, { who }] of Object.entries(COUNTRIES)) {
+  if (scopeOnly && iso3 !== 'KOR') {continue;}
   const name = RAW + iso3 + '.csv';
-  if (!(process.env.RESUME === '1' && existsSync(name))) {
+  if (!scopeOnly && !(process.env.RESUME === '1' && existsSync(name))) {
     curl(['-sS', '-L', '--fail', '--max-time', '500', '-A', 'Mozilla/5.0 (data research)', '-o', name, 'https://sdmx.oecd.org/public/rest/data/OECD.SDD.TPS,DSD_SDBSBD_ISIC4@DF_BD_API,/A.' + iso3 + '.ENT.._T....?startPeriod=2008&dimensionAtObservation=AllDimensions&format=csvfile']);
   }
   const cells = new Map();
@@ -133,11 +136,13 @@ for (const [iso3, { who }] of Object.entries(COUNTRIES)) {
       for (const age of [1, 3, 5]) {
         // Those counted in the last year before the pandemic, or the last year there is. A second group from five years earlier tests it.
         const alive = (year) => {
-          let v = read(kind, [['B', year - age], ['YS' + age, year]]);
+          const v = read(kind, [['B', year - age], ['YS' + age, year]]);
           if (!v && type === 'ENT_ALL') {
             const code = KINDS[kind].length === 1 ? KINDS[kind][0].find((c) => one('YS' + age + '_R', c, year) !== undefined) : undefined;
             const born = read(kind, [['B', year - age]]);
-            v = code && born ? [born[0], (born[0] * one('YS' + age + '_R', code, year)) / 100] : null;
+            if (!code || !born || born[0]<SMALL) {return undefined;}
+            const value=one('YS'+age+'_R',code,year)/100;
+            return value>=0 && value<=1 ? {year,value,code}:undefined;
           }
           return v && v[0] >= SMALL && v[1] <= v[0] ? { year, value: v[1] / v[0] } : undefined;
         };
@@ -154,7 +159,11 @@ for (const [iso3, { who }] of Object.entries(COUNTRIES)) {
           kind,
           found.value,
           [found.year],
-          { locator: iso3 + ', ' + codes(kind) + ', YS' + age + ' of ' + found.year + ' over B of ' + (found.year - age), method_id: 'm_business_survival', note: whose + '. Those that opened in ' + (found.year - age) + ', counted in ' + found.year },
+          found.code ? {
+            locator: iso3+', '+found.code+', YS'+age+'_R of '+found.year+' for entrants of '+(found.year-age),
+            method_id:'m_reported_survival',
+            note:whose+'. The OECD publishes the survival rate for those that opened in '+(found.year-age)+'. The number still trading in '+found.year+' is unavailable.'
+          } : { locator: iso3 + ', ' + codes(kind) + ', YS' + age + ' of ' + found.year + ' over B of ' + (found.year - age), method_id: 'm_business_survival', note: whose + '. Those that opened in ' + (found.year - age) + ', counted in ' + found.year },
           again && again.year !== found.year ? { value: again.value, year: again.year, note: 'The same office for those that opened in ' + (again.year - age) + ', ' + when + again.year + '. Not an independent source' } : undefined,
         );
       }
@@ -173,6 +182,27 @@ if (process.env.SHOW) {
 console.log(Object.entries(table).map(([k, v]) => k + ': ' + Object.entries(v).map(([c, l]) => c + ' ' + l.length).join(', ')).join('\n'));
 console.log('checks', JSON.stringify(checks.reduce((a, c) => ((a[c.result] = (a[c.result] ?? 0) + 1), a), {})), 'open:', checks.filter((c) => c.result === 'differs_open').map((c) => [c.iso3, c.indicator, c.category, c.difference_pct].join(' ')).join('; '));
 console.log('against printed rates', published.compared, 'off by more than a point:', published.off.length, published.off.slice(0, 15).join('; '));
-if (process.env.DRY !== '1') {
-  await keep({ by: 'researcher-2', mine, facts, checks, sources });
+const methods=[{method_id:'m_reported_survival',title:'Survival rate reported by the OECD',
+ explanation:'The OECD reports the percentage of the original cohort still trading one, three or five years later. It publishes only a rate for these observations. We use the opening count to screen out cohorts below 100 businesses. The cohort can differ between durations.',
+ formula:'reported survival percentage / 100',inputs:''}];
+const formulas=[{method_id:'m_reported_survival',formula_tex:'s_k = R_k / 100',where:'s_k: share still trading after k years [businesses_alive_after_1] | R_k: published percentage for the opening cohort after k years'}];
+if(scopeOnly) {
+ const selected=facts.filter(f=>f.method_id==='m_reported_survival');
+ const key=f=>[f.iso3,f.indicator,f.category].join('/');
+ const held=new Map((await records('facts')).filter(f=>f.iso3==='KOR'&&f.indicator.startsWith('businesses_alive_after_')).map(f=>[key(f),f]));
+ const updates=selected.map(f=>{
+   const old=held.get(key(f));
+   assert(old,key(f));
+   assert.deepEqual([Number(old.value),Number(old.year),old.source_id],[f.value,Number(f.year),f.source_id],key(f));
+   return {...old,method_id:f.method_id,note:f.note,locator:f.locator};
+ });
+ assert.equal(new Set(updates.map(key)).size,held.size);
+ if(process.argv.includes('--verify')){
+   for(const f of updates){assert.deepEqual(held.get(key(f)),f);}
+ } else {
+   await keep({by:'lead',mine:f=>held.has(key(f)),facts:updates,methods,formulas});
+ }
+ console.log('Published rates without survivor counts',updates.length);
+} else if (process.env.DRY !== '1') {
+  await keep({ by: 'researcher-2', mine, facts, checks, sources, methods, formulas });
 }

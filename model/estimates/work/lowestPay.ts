@@ -10,7 +10,7 @@ const listIlostatMinimumAndAverage = guesses(
   'ratio',
   from.ilostatMinimumAndAverage,
   'EAR_INEE_NOC_NB_A (FX:3278) 32000 / EAR_EMTA_SEX_ECO_NB_A (FA:13364) 61898, {year}, local money, over middle to average pay 0.8704',
-  { error: noneKnown, note: note.minimumWageToMiddlePay6, method: method.minimumFromAverage },
+  { error: noneKnown, note: note.minimumWageToMiddlePay7, method: method.minimumFromAverage },
 );
 const listIlostatMinimumWage = guesses(
   'ratio',
@@ -30,6 +30,7 @@ export const lowestPay = {
   }),
   BFA: listIlostatMinimumWage.of(0.75, 2024, {
     at: 'EAR_INEE_NOC_NB_A (FX:908) 45000 / EAR_EMTM_SEX_NB_A (BA:904) 60000, 2024, local money',
+    note: note.minimumWageToMiddlePay3,
   }),
   BGD: listIlostatMinimumWage.of(0.893, 2024, {
     at: 'EAR_INEE_NOC_NB_A (FX:3340) 12500 / EAR_EMTM_SEX_NB_A (BA:673) 14000, 2024, local money',
@@ -59,6 +60,7 @@ export const lowestPay = {
   }),
   CIV: listIlostatMinimumWage.of(0.741, 2022, {
     at: 'EAR_INEE_NOC_NB_A (FX:3325) 60000 / EAR_EMTM_SEX_NB_A (BB:16197) 81000, 2022, local money',
+    note: note.minimumWageToMiddlePay3,
   }),
   CMR: listIlostatMinimumWage.of(0.605, 2014, {
     at: 'EAR_INEE_NOC_NB_A (FX:3321) 36270 / EAR_EMTM_SEX_NB_A (BX:7419) 60000, 2014, local money',
@@ -175,6 +177,7 @@ export const lowestPay = {
   }),
   MLI: listIlostatMinimumWage.of(0.571, 2024, {
     at: 'EAR_INEE_NOC_NB_A (FX:3343) 40000 / EAR_EMTM_SEX_NB_A (BA:219) 70000, 2024, local money',
+    note: note.minimumWageToMiddlePay3,
   }),
   MLT: listIlostatMinimumWage.of(0.329, 2021, {
     at: 'EAR_INEE_NOC_NB_A (FX:3338) 785 / EAR_EMTM_SEX_NB_A (BB:342) 2385.817, 2021, local money',
@@ -194,6 +197,7 @@ export const lowestPay = {
   }),
   MRT: listIlostatMinimumWage.of(0.067, 2019, {
     at: 'EAR_INEE_NOC_NB_A (FX:3333) 3000 / EAR_EMTM_SEX_NB_A (BB:16077) 45000, 2019, local money',
+    note: note.minimumWageToMiddlePay3,
   }),
   MUS: listIlostatMinimumWage.of(0.6, 2024, {
     at: 'EAR_INEE_NOC_NB_A (FX:3330) 15000 / EAR_EMTM_SEX_NB_A (BA:82) 25000, 2024, local money',
@@ -251,6 +255,7 @@ export const lowestPay = {
   }),
   SEN: listIlostatMinimumWage.of(0.802, 2024, {
     at: 'EAR_INEE_NOC_NB_A (FX:3264) 64175 / EAR_EMTM_SEX_NB_A (BA:13368) 80000, 2024, local money',
+    note: note.minimumWageToMiddlePay3,
   }),
   SLE: listIlostatMinimumWage.of(0.641, 2018, {
     at: 'EAR_INEE_NOC_NB_A (FX:3285) 500000 / EAR_EMTM_SEX_NB_A (BX:15953) 779558.104, 2018, local money',
@@ -268,9 +273,11 @@ export const lowestPay = {
   }),
   TCD: listIlostatMinimumWage.of(0.8, 2022, {
     at: 'EAR_INEE_NOC_NB_A (FX:3273) 60000 / EAR_EMTM_SEX_NB_A (BB:15712) 75000, 2022, local money',
+    note: note.minimumWageToMiddlePay3,
   }),
   TGO: listIlostatMinimumWage.of(0.673, 2022, {
     at: 'EAR_INEE_NOC_NB_A (FX:3272) 35000 / EAR_EMTM_SEX_NB_A (BB:16196) 52000, 2022, local money',
+    note: note.minimumWageToMiddlePay3,
   }),
   THA: listIlostatMinimumWage.of(0.689, 2024, {
     at: 'EAR_INEE_NOC_NB_A (FX:3271) 8963 / EAR_EMTM_SEX_NB_A (BA:741) 13000, 2024, local money',
@@ -287,6 +294,7 @@ export const lowestPay = {
   }),
   TUN: listIlostatMinimumWage.of(0.539, 2019, {
     at: 'EAR_INEE_NOC_NB_A (FX:3265) 323.44 / EAR_EMTM_SEX_NB_A (BA:743) 600, 2019, local money',
+    note: note.minimumWageToMiddlePay3,
   }),
   TZA: listIlostatMinimumWage.of(0.5, 2024, {
     at: 'EAR_INEE_NOC_NB_A (FX:3259) 150000 / EAR_EMTM_SEX_NB_A (BA:1743) 300000, 2024, local money',
@@ -313,6 +321,7 @@ export const lowestPay = {
   }),
   WSM: listIlostatMinimumWage.of(0.554, 2022, {
     at: 'EAR_INEE_NOC_NB_A (FX:16105) 624 / EAR_EMTM_SEX_NB_A (BA:1794) 1125.8, 2022, local money',
+    note: note.minimumWageToMiddlePay3,
   }),
   ZMB: listIlostatMinimumAndAverage.of(0.52, 2024, {
     at: 'EAR_INEE_NOC_NB_A (FX:3252) 1300 / EAR_EMTA_SEX_ECO_NB_A (BA:2212) 4458.154, 2024, local money, over middle to average pay 0.5608',
